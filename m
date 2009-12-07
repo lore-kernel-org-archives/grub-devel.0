@@ -1,57 +1,56 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NHb8k-0004qd-NI
-	for mharc-grub-devel@gnu.org; Mon, 07 Dec 2009 05:48:26 -0500
+	id 1NHbPP-0008AX-NH
+	for mharc-grub-devel@gnu.org; Mon, 07 Dec 2009 06:05:39 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NHb8h-0004nB-Bx
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 05:48:23 -0500
+	id 1NHbPM-00088U-Oe
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 06:05:36 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NHb8c-0004iO-KW
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 05:48:22 -0500
-Received: from [199.232.76.173] (port=34418 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NHb8c-0004i3-5Y
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 05:48:18 -0500
-Received: from mail-fx0-f213.google.com ([209.85.220.213]:44480)
+	id 1NHbPL-00087d-HM
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 06:05:35 -0500
+Received: from [199.232.76.173] (port=38097 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NHbPL-00087Q-AY
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 06:05:35 -0500
+Received: from fg-out-1718.google.com ([72.14.220.152]:3305)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1NHb8b-00075y-Hi
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 05:48:17 -0500
-Received: by fxm5 with SMTP id 5so4434329fxm.8
-	for <grub-devel@gnu.org>; Mon, 07 Dec 2009 02:48:16 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1NHbPK-0008UN-KX
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 06:05:34 -0500
+Received: by fg-out-1718.google.com with SMTP id 19so569446fgg.12
+	for <grub-devel@gnu.org>; Mon, 07 Dec 2009 03:05:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from
 	:user-agent:mime-version:to:subject:references:in-reply-to
 	:x-enigmail-version:content-type;
-	bh=K5AIDcYL4h6U9jh9dM5sjYmluUNkK3iU6+d4S1/31tw=;
-	b=M9dSicDRS+Y81qtEiUzxI+yGppIgdaY1qhfGQnUd5n3ZuykgpPelKegC9h/VyYWxif
-	vyhfMnnjmyTsXtAXHMeEgmtYEP9GJyWbBvPhTNO9JEO4gY8vAAc7OYehhzNzwmqN0U3Q
-	yzwesflvtimqbg15R5bEyw2ExhOyAcKsy+gI4=
+	bh=xLc+n/w0s/3ZQIoxL6pWs5+Eu0vWZyRVSdvaESNxOTI=;
+	b=cI+ROkvGFWgrEyQyETjp0R4iMdvZc3kRY2ENsWQul2bbFJcfgcNhlQYk885/SERLWj
+	JzmzRZD/JRk1DtoYP/oexf1IHOMHb3SwhTsDNDSgoGwyAvkP0yV43ndCvvAbMhKXjp0T
+	TmgVCldLQApxWMbxc2LdgTMFZwCYCd1g4ySGY=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:x-enigmail-version:content-type;
-	b=go1e9Fg24a3NHYBmFGbr2hNmYYRXQJ2OXyGyqNj/4Xugx87+KxwFH7n8I/K62XVyG3
-	lz+vPW/MUaFeOW+j2Zhpgbjs72mkVzqJsxgBFz0eox8kX16uGTceubjKtkzWP2hl/AZx
-	cOaev6XSGMH0bfXWtjw0csFMenCD9Jmn1Suu4=
-Received: by 10.87.73.33 with SMTP id a33mr5586300fgl.26.1260182896554;
-	Mon, 07 Dec 2009 02:48:16 -0800 (PST)
+	b=vfRjmR417ia8A/HaA2KX2tSqsgCX75b/8Q+UVeabnp9mYoX5HilpZwZa35vghAiLez
+	jAuNlnEC8gObEZ7EpkQ8FJArk6pweauHmCXksp4ZUtxGmEOAZRj1YtAcyxtY2bChWH9U
+	SlWzT1BX5MmBLOmO4juFSb1r8SGJkzuDr/+Ag=
+Received: by 10.86.104.36 with SMTP id b36mr5605456fgc.42.1260183933580;
+	Mon, 07 Dec 2009 03:05:33 -0800 (PST)
 Received: from debian.bg45.phnet (94-12.0-85.cust.bluewin.ch [85.0.12.94])
-	by mx.google.com with ESMTPS id e20sm17116979fga.12.2009.12.07.02.48.15
+	by mx.google.com with ESMTPS id l12sm17158662fgb.5.2009.12.07.03.05.32
 	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Mon, 07 Dec 2009 02:48:15 -0800 (PST)
-Message-ID: <4B1CDD67.20801@gmail.com>
-Date: Mon, 07 Dec 2009 11:48:07 +0100
+	Mon, 07 Dec 2009 03:05:32 -0800 (PST)
+Message-ID: <4B1CE174.30006@gmail.com>
+Date: Mon, 07 Dec 2009 12:05:24 +0100
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
 MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <20091206.012146.124293458.davem@davemloft.net>	<20091206131026.GA24598@thorin>
-	<20091206.172252.144134315.davem@davemloft.net>
-In-Reply-To: <20091206.172252.144134315.davem@davemloft.net>
+References: <20091206.224847.24234540.davem@davemloft.net>
+In-Reply-To: <20091206.224847.24234540.davem@davemloft.net>
 X-Enigmail-Version: 0.95.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="------------enig9F51EC6FB68614A4EA266355"
+	boundary="------------enig6823D48C3CDD668A19347585"
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Broken common.rmk change
+Subject: Re: [PATCH]: Fix CDROM skipping in ieee1275 ofdisk iterator.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -64,49 +63,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 07 Dec 2009 10:48:23 -0000
+X-List-Received-Date: Mon, 07 Dec 2009 11:05:37 -0000
 
 This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig9F51EC6FB68614A4EA266355
+--------------enig6823D48C3CDD668A19347585
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
+Committed.
 David Miller wrote:
-> From: Robert Millan <rmh@aybabtu.com>
-> Date: Sun, 6 Dec 2009 14:10:26 +0100
+> I tried to surmise other ways to do this more cleanly, such as
+> resolving the path and looking for some device property inside of the
+> resulting node, but there simply isn't anything we can check for.
 >
 >  =20
->> grub-mkconfig generates a grub.cfg that relies on UUIDs instead
->> of hardcoding, etc.
->>    =20
->
-> Well, for one thing I don't use initrd's for my Linux kernels,
-> therefore specifying root devices via UUIDs isn't going to work.
->
->  =20
-The problem actually is the following:
-When we're in OS we know the OS device name but not the firmware device
-name. So we're able to generate correct root=3D for kernel command line
-but can only guess which names you would need for grub's set root=3D. The=
-
-solution we're going for is to have UUID of fs stored in grub.cfg and go
-through all partitions on boot and find the right one nd set it to root
-variable. As for passing root=3D kernel parameter the decision of using
-device name or UUID=3D is based on heuristics (sigh) but you can disable
-them altogether in /etc/default/grub:
-
-# Uncomment if you don't want GRUB to pass "root=3DUUID=3Dxxx" parameter =
-to
-Linux
-#GRUB_DISABLE_LINUX_UUID=3Dtrue
-
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
->  =20
-
+If you find a cleaner way we can commit it later. I was thinking of
+resolving path to hardware one and then querying hardware directly but
+it may conflict with OF. What do you think?
+How much work would be needed to make ata.mod work on sparc64?
+Which other drivers we would need to reasonably replace ofdisk (which
+would still be available as fallback)? In dumps in addition to ide I see
+protocols FP, ESP, SCSI, FAS, ISP, ULSA, SAS, SoC. ESP looks like
+SBUS-only so it can be fallbacked to OF considering number of users. I
+have no idea what FP,FAS, ISP, ULSA, SAS, SoC stand for and even if they
+are real protocols or just some weird pathnames. As for SCSI we
+definitely want it and already have scsi.mod but not the encapsulator of
+SCSI commands
 
 --=20
 Regards
@@ -114,7 +96,7 @@ Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
 
---------------enig9F51EC6FB68614A4EA266355
+--------------enig6823D48C3CDD668A19347585
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -123,11 +105,11 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.10 (GNU/Linux)
 Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
 
-iF4EAREKAAYFAksc3W0ACgkQNak7dOguQgmAewD/ew08dkJCIBtDS9omz0BjyQsC
-LR6nc+6pLBuHq6jb8X8A+wcvSwImzRI5jk9ra7H5ksTPNfnN/mbLHUiMHVLWX3AH
-=R6l4
+iF4EAREKAAYFAksc4XsACgkQNak7dOguQgnUOAD/dM1dVj/OOjUJG+JImbzd3Ml0
+PDd9AAuCEVb6qvcAN3gA/3x/A8CMmIPrOMMIAPhcJOgaacqkJ4eAjMj8XaOWK+sC
+=EMpk
 -----END PGP SIGNATURE-----
 
---------------enig9F51EC6FB68614A4EA266355--
+--------------enig6823D48C3CDD668A19347585--
 
 
