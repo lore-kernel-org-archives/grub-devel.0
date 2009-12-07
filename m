@@ -1,56 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NHlt9-0006HT-4V
-	for mharc-grub-devel@gnu.org; Mon, 07 Dec 2009 17:17:03 -0500
+	id 1NHmFx-0001G8-Jz
+	for mharc-grub-devel@gnu.org; Mon, 07 Dec 2009 17:40:37 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NHlt7-0006GG-Ti
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 17:17:01 -0500
+	id 1NHmFv-0001DW-8u
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 17:40:35 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NHlt2-00069V-W0
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 17:17:01 -0500
-Received: from [199.232.76.173] (port=48025 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NHlt2-00069D-Mu
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 17:16:56 -0500
-Received: from mail-ew0-f215.google.com ([209.85.219.215]:36296)
+	id 1NHmFq-00019M-B7
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 17:40:34 -0500
+Received: from [199.232.76.173] (port=33105 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NHmFq-00019E-4h
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 17:40:30 -0500
+Received: from smarthost01.mail.zen.net.uk ([212.23.3.140]:60331)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1NHlt2-00040a-FI
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 17:16:56 -0500
-Received: by ewy7 with SMTP id 7so6366408ewy.32
-	for <grub-devel@gnu.org>; Mon, 07 Dec 2009 14:16:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:x-enigmail-version:content-type;
-	bh=m34l7u26d/bkuG4Y3uuC3yLUnwV5vDKbiu9fAcJ1zjg=;
-	b=aSld30/rNNTrsS+iXaukR9PY2BBz2ueq+m/HsS8nTNnJBDer5CjYzWCOg+G6QSqii/
-	uvGhWNTJhaui1+i3/NU4pKpqD35mCG4JDq+UoTuSiY9X7i/ttKhLGuxpHo8H//UucQQ/
-	DqOFg0vQt4q9r/9aDKK4IcrNp2DbLxOhAjbwo=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=g2g5pcdWq2eob7zDlHpoVk10EGY7ODc8S5dQqVzQuKD8xdaYuJbbW6iAmR7VoomEfA
-	jhlwfwIzwhGJgtTq1ct9QMEhJmTt6tEO0HP6JvvPpDlDykr1hk9aw+qb0LP3rAvTq6Po
-	/8P31RcO4LXmf1hmWeGqiAxpR1Oxr1Od2/Img=
-Received: by 10.213.37.203 with SMTP id y11mr4235122ebd.29.1260224215196;
-	Mon, 07 Dec 2009 14:16:55 -0800 (PST)
-Received: from debian.bg45.phnet (gprs01.swisscom-mobile.ch [193.247.250.1])
-	by mx.google.com with ESMTPS id 15sm3658292ewy.4.2009.12.07.14.16.54
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Mon, 07 Dec 2009 14:16:54 -0800 (PST)
-Message-ID: <4B1D7ED2.2080609@gmail.com>
-Date: Mon, 07 Dec 2009 23:16:50 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
-MIME-Version: 1.0
+	(envelope-from <cjwatson@ubuntu.com>) id 1NHmFp-0005qf-Sg
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 17:40:30 -0500
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost01.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1NHmFo-0007D2-Ew
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 22:40:28 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) for grub-devel@gnu.org
+	id 1NHmFn-0002Yh-00; Mon, 07 Dec 2009 22:40:27 +0000
+Date: Mon, 7 Dec 2009 22:40:27 +0000
+From: Colin Watson <cjwatson@ubuntu.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <4B1D3D7E.5000909@gmail.com> <4B1D5C89.8080104@gmail.com>
-	<4B1D6AB9.8070105@gmail.com>
-In-Reply-To: <4B1D6AB9.8070105@gmail.com>
-X-Enigmail-Version: 0.95.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig0EB878A7085481C1FECA7752"
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Message-ID: <20091207224027.GJ6439@riva.ucam.org>
+References: <4B1D3D7E.5000909@gmail.com> <20091207192128.GG6439@riva.ucam.org>
+	<4B1D6563.3000807@gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <4B1D6563.3000807@gmail.com>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost01-IP: [82.69.40.219]
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
 Subject: Re: autogen.sh warnings
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -64,73 +47,58 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 07 Dec 2009 22:17:02 -0000
+X-List-Received-Date: Mon, 07 Dec 2009 22:40:35 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig0EB878A7085481C1FECA7752
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-Bruce Dubbs wrote:
-> Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
->
->> Thanks. I'll let someone more familiar with automake to review automak=
-e
->> parts. Just a comment to import_gcry
->
->>> These are generated by util/import_gcry.py by copying (and in some
->>> cases modifying) the files in lib/libgcrypt to lib/libgcrypt-grub. It=
-
->>> also creates cipher.h, memory.h, and types.h.
+On Mon, Dec 07, 2009 at 02:28:19PM -0600, Bruce Dubbs wrote:
+> Colin Watson wrote:
+>> On Mon, Dec 07, 2009 at 11:38:06AM -0600, Bruce Dubbs wrote:
+>>> configure.ac:176: required file `./config.rpath' not found
 >>>
->>> The warnings above appear to be spurious for autogen.sh
+>>> The can be fixed by `touch config.rpath`
+>>
+>> configure does actually run this, so I'd recommend copying the file from
+>> gettext or gnulib instead.
 >
->> crypto and experimental branches have newer import_gcry.py which has
->> less warning by skipping copying files unnecessary for grub2. If you
->> want to fix remaining warnings (on rsa, dsa, elgamal, primegen and ecc=
-)
->> implement assymetric cryptography support (it's planned but may need
->> changes to core to be useful, there are lower hanging fruits for
->> crypto).
+> The gettext version is a shell script about 670 lines long that is  
+> described:
 >
-> I'm not following you completely.  I am trying to clean up the build
-> environment, but not getting into the actual code. =20
-Some warnings need code changes to be correctly fixed.
-> I think the crypto was just recently merged into trunk, but I'm not
-> knowledgeable about the details yet to make any substantive changes.
+> # Output a system dependent set of variables, describing how to set the
+> # run time search path of shared libraries in an executable.
 >
-crypto isn't really in trunk, only libgcrypt import is. The crypto is in
-crypto and experimental
->   The warning about files being copied not being modules seemed to be
-> overkill. =20
-Such files are actually useless. And they (useless but copied files)
-have to be warned about. This way we notice if new import has new
-feature grub2 and/or import_gcry.py should be adjusted for. In
-experimental only 5 files are still in this situation.
-> Perhaps it could be left in and the WARNING changed to INFO.
-This is a problem, not just INFO.
+> I'm not sure GRUB uses or needs the output of config.rpath.  I was just  
+> suppressing a warning.
 
+It is very likely to be incorrect to suppress a warning about a missing
+executable by touching an empty file.
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+As I said, configure does use the output of config.rpath. You can verify
+this for yourself by searching the configure script. Whether it makes a
+practical difference probably depends on the platform.
 
+>> This is likely to be delicate since we're not actually using Automake as
+>> such, and we already have a separate Makefile.in which needs to not be
+>> overwritten. I think adding a Makefile.am would make it just too easy to
+>> clobber that by accident, even if it does suppress a warning message.
+>
+> You are probably right.  It looks like Makefile.in is basically  
+> destroyed.  Not good.  It looks like automake thinks it knows more than  
+> it's users
 
+Automake's warning is pretty much correct, as it happens. GRUB is really
+using it in a non-recommended way, but it is not at all straightforward
+to either avoid using it (since the gettext build system rather likes
+having it) or to use it properly (which involves a complete build system
+revamp).
 
---------------enig0EB878A7085481C1FECA7752
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+> and we'll have to live with the warning about missing  
+> SUBDIRS.  I think I could print out a message to ignore the spurious  
+> warning.
+>
+> Do you want a new patch?
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
+Seems reasonable, yes.
 
-iF4EAREKAAYFAksdftIACgkQNak7dOguQgkqRgD9GQsAEuI+wz3KimQEIsdOMqqK
-Bd9c1TmFl0NX+MZ/gCkA/RhTXddCAmBPN5V+vyuwo6djuhLiP0Qk/kppMsQBOvLf
-=1YHU
------END PGP SIGNATURE-----
-
---------------enig0EB878A7085481C1FECA7752--
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
 
