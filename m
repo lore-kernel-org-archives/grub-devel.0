@@ -1,43 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NHd14-0007dT-19
-	for mharc-grub-devel@gnu.org; Mon, 07 Dec 2009 07:48:38 -0500
+	id 1NHdZr-0001Gh-P1
+	for mharc-grub-devel@gnu.org; Mon, 07 Dec 2009 08:24:35 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NHd11-0007d7-B6
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 07:48:35 -0500
+	id 1NHdZp-0001D3-29
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 08:24:33 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NHd0w-0007bd-2a
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 07:48:34 -0500
-Received: from [199.232.76.173] (port=58755 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NHd0v-0007bU-Pc
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 07:48:29 -0500
-Received: from smarthost02.mail.zen.net.uk ([212.23.3.141]:47052)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <cjwatson@ubuntu.com>) id 1NHd0v-00010t-Gc
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 07:48:29 -0500
-Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost02.mail.zen.net.uk with esmtp (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>) id 1NHd0t-00069o-B5
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 12:48:28 +0000
-Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
-	(Debian)) for grub-devel@gnu.org
-	id 1NHd0q-0005y6-00; Mon, 07 Dec 2009 12:48:24 +0000
-Date: Mon, 7 Dec 2009 12:48:24 +0000
-From: Colin Watson <cjwatson@ubuntu.com>
+	id 1NHdZk-00015l-41
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 08:24:32 -0500
+Received: from [199.232.76.173] (port=58056 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NHdZj-00015b-Un
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 08:24:28 -0500
+Received: from flatline.sindominio.net ([82.144.4.26]:34738)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <jordi@gnu.org>) id 1NHdZj-0004u4-Ji
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 08:24:28 -0500
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by flatline.sindominio.net (Postfix) with ESMTP id 3D4EA262823
+	for <grub-devel@gnu.org>; Mon,  7 Dec 2009 14:24:22 +0100 (CET)
+X-Virus-Scanned: Debian amavisd-new at sindominio.net
+Received: from flatline.sindominio.net ([127.0.0.1])
+	by localhost (flatline.sindominio.net [127.0.0.1]) (amavisd-new,
+	port 10024) with ESMTP id vpc28mol3jqw for <grub-devel@gnu.org>;
+	Mon,  7 Dec 2009 14:24:15 +0100 (CET)
+Received: from nubol.oskuro.net (119.108.221.87.dynamic.jazztel.es
+	[87.221.108.119])
+	by flatline.sindominio.net (Postfix) with ESMTPA id 82E042627AF
+	for <grub-devel@gnu.org>; Mon,  7 Dec 2009 14:24:15 +0100 (CET)
+Received: by nubol.oskuro.net (Postfix, from userid 1000)
+	id 27C953AE813; Mon,  7 Dec 2009 14:24:13 +0100 (CET)
+Date: Mon, 7 Dec 2009 14:24:13 +0100
+From: Jordi Mallach <jordi@gnu.org>
 To: grub-devel@gnu.org
-Message-ID: <20091207124824.GA22549@riva.ucam.org>
-References: <2d460de70912011836maee8ab8m58b4c626e6240eb5@mail.gmail.com>
-	<20091202084721.GJ6439@riva.ucam.org>
-	<2d460de70912020101l26498693k2e7b8a8e94821cd1@mail.gmail.com>
-	<20091202101429.GL6439@riva.ucam.org>
-	<20091204213154.GO1528@thorin>
+Message-ID: <20091207132412.GA4991@nubol.oskuro.net>
+References: <20091205193102.GA25867@pina.cat> <20091205202423.GB32638@thorin>
+	<20091205204324.GA7066@pina.cat> <20091206002810.GA12045@pina.cat>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature"; boundary="6c2NcOVqGQ03X4Wi"
 Content-Disposition: inline
-In-Reply-To: <20091204213154.GO1528@thorin>
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Originating-Smarthost02-IP: [82.69.40.219]
+In-Reply-To: <20091206002810.GA12045@pina.cat>
+Organization: SinDominio
+X-Operating-System: Debian GNU/Linux sid (Linux 2.6.31-1-686 i686)
+User-Agent: Mutt/1.5.20 (2009-06-14)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] Fixed some typos
+Subject: Re: gettext: normal/*
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,33 +57,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 07 Dec 2009 12:48:35 -0000
+X-List-Received-Date: Mon, 07 Dec 2009 13:24:33 -0000
 
-On Fri, Dec 04, 2009 at 10:31:54PM +0100, Robert Millan wrote:
-> On Wed, Dec 02, 2009 at 10:14:29AM +0000, Colin Watson wrote:
-> > On Wed, Dec 02, 2009 at 10:01:44AM +0100, Richard Hartmann wrote:
-> > > On Wed, Dec 2, 2009 at 09:47, Colin Watson <cjwatson@ubuntu.com> wrote:
-> > > > Thanks for your patch. However, it appears to be against GRUB Legacy,
-> > > > which no longer has an upstream maintainer. The same typos aren't
-> > > > present in GRUB 2.
-> > > 
-> > > Correct, GRUB 2 is fine.
-> > > 
-> > > Personally, I think it's worth committing to legacy because _if_, for
-> > > whatever reason, there is another release, it will help a tiny bit. If not,
-> > > no harm is done and no one needs to care.
-> > 
-> > I'm not even sure how to go about committing to GRUB Legacy. :-) Is
-> > sftp://bzr.sv.gnu.org/srv/bzr/grub/trunk/grub-legacy/ likely to work, or
-> > is it meant to be a read-only mirror of something?
-> 
-> It's not clear there'll be another release of GRUB Legacy, but if there is,
-> I'd use that URI.
 
-OK. I've committed the patch at the head of this thread, then. Thanks,
-Richard.
+--6c2NcOVqGQ03X4Wi
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
--- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+On Sun, Dec 06, 2009 at 12:28:11AM +0000, Carles Pina i Estany wrote:
+> Is it fine to have a translatable string ended with a space? I think
+> that it's fine (same case than \n, even thought in this case msgfmt is
+> not warning).
+
+In my experience as a translator and as a i18n coordinator, I know that
+due to the fact msgfmt does not warn about the lack of the trailing space,
+it's very easy for translators to miss it and end up with a translated
+string that lacks it.
+
+IME, if it's not difficult to get rid of it, it better to do it for safety,
+because it's a common translator mistake.
+
+--=20
+Jordi Mallach P=E9rez  --  Debian developer     http://www.debian.org/
+jordi@sindominio.net     jordi@debian.org     http://www.sindominio.net/
+GnuPG public key information available at http://oskuro.net/
+
+--6c2NcOVqGQ03X4Wi
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: Digital signature
+Content-Disposition: inline
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.10 (GNU/Linux)
+
+iEYEARECAAYFAksdAfwACgkQJYSUupF6Il4SxACgxz7KzV5zndRdkPnGjWSJ+n0c
+14sAoO4sRSs9V+zrwx3etLlzQRHuZizj
+=T2f4
+-----END PGP SIGNATURE-----
+
+--6c2NcOVqGQ03X4Wi--
 
 
