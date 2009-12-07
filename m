@@ -1,38 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NHn9c-0003Zr-6d
-	for mharc-grub-devel@gnu.org; Mon, 07 Dec 2009 18:38:08 -0500
+	id 1NHnAD-0004No-MJ
+	for mharc-grub-devel@gnu.org; Mon, 07 Dec 2009 18:38:45 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NHn9X-0003TW-62
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 18:38:03 -0500
+	id 1NHnAB-0004Kt-82
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 18:38:43 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NHn9P-0003L4-AO
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 18:37:59 -0500
-Received: from [199.232.76.173] (port=36456 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NHn9P-0003Ki-61
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 18:37:55 -0500
-Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:57650
-	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <carles@pina.cat>) id 1NHn9O-0004iT-VN
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 18:37:55 -0500
-Received: from pinux (82-45-164-87.cable.ubr06.hari.blueyonder.co.uk
-	[82.45.164.87])
-	by mail.pina.cat (Postfix) with ESMTP id AE6DB28415527
-	for <grub-devel@gnu.org>; Tue,  8 Dec 2009 00:37:53 +0100 (CET)
-Received: by pinux (Postfix, from userid 1000)
-	id 4BEBD26EF; Mon,  7 Dec 2009 23:38:04 +0000 (GMT)
-Date: Mon, 7 Dec 2009 23:38:04 +0000
-From: Carles Pina i Estany <carles@pina.cat>
+	id 1NHnA6-0004DS-FJ
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 18:38:42 -0500
+Received: from [199.232.76.173] (port=36463 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NHnA5-0004D8-Vk
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 18:38:38 -0500
+Received: from smarthost01.mail.zen.net.uk ([212.23.3.140]:45729)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <cjwatson@ubuntu.com>) id 1NHnA5-0004kH-S7
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 18:38:38 -0500
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost01.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1NHnA4-0008Ct-SU
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 23:38:37 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) for grub-devel@gnu.org
+	id 1NHnA4-0002ws-00; Mon, 07 Dec 2009 23:38:36 +0000
+Date: Mon, 7 Dec 2009 23:38:36 +0000
+From: Colin Watson <cjwatson@ubuntu.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20091207233804.GA14236@pina.cat>
-References: <20091207140923.GA6439@riva.ucam.org>
-	<20091207201408.GA27276@pina.cat>
-	<20091207205420.GI6439@riva.ucam.org>
-	<20091207224630.GA31855@pina.cat>
+Message-ID: <20091207233836.GA10791@riva.ucam.org>
+References: <20091207140923.GA6439@riva.ucam.org> <4B1D7C04.1000503@gmail.com>
+	<20091207231203.GK6439@riva.ucam.org>
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="BOKacYhQ+x31HxR3"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20091207224630.GA31855@pina.cat>
-User-Agent: Mutt/1.5.20 (2009-06-14)
+In-Reply-To: <20091207231203.GK6439@riva.ucam.org>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost01-IP: [82.69.40.219]
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
 Subject: Re: Build failures on Ubuntu due to gettext
 X-BeenThere: grub-devel@gnu.org
@@ -47,59 +47,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 07 Dec 2009 23:38:04 -0000
+X-List-Received-Date: Mon, 07 Dec 2009 23:38:43 -0000
 
+Furthermore, the style I suggested is used in many other GNU projects.
+Here are just a few examples:
 
---BOKacYhQ+x31HxR3
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+  coreutils/src/du.c:994:       error (0, 0, "%s", _("invalid zero-length file name"));
+  diffutils/src/sdiff.c:853:  fprintf (stderr, "%s", _("\
+  diffutils/src/sdiff.c-854-ed:\tEdit then use both versions, each decorated with a header.\n\
+  glibc/inet/rcmd.c:178:                              __fxprintf(NULL, "%s", _("\
+  glibc/inet/rcmd.c-179-rcmd: socket: All ports in use\n"));
+  gnulib/lib/xalloc-die.c:34:  error (exit_failure, 0, "%s", _("memory exhausted"));
 
+Indeed, here's a commit from the gettext author using this style:
 
-Hi,
+  http://git.savannah.gnu.org/cgit/gettext.git/commit/?id=d5d1ae3b3c3ae2f837740e5f5d65326197ccdb98
 
-On Dec/07/2009, Carles Pina i Estany wrote:
-
-> So I would apply your patch, after understanding that it's only for
-
-one more thing Colin. What do you think to not apply your patch and
-apply the attached patch?
-
-It force that the argument 1 of _ and N_ is a c-format (in this way
-appears in grub.pot). This is, IMO, correct approach. And then msgfmt -c
-checks the number of arguments.
-
-If other projects are not using this approach they could have some
-reason, like _("File") is a menu label and not a C format string. In
-this cases, if this happens in Grub it's not making things worse.
-
-Using it we should have all checks about the number of arguments and we
-are not programming warning oriented.
-
-If it's a linguism and wide accepted to do in the other way I personally
-don't have any strong objection.
+(Look for close_stdout_status in lib/closeout.c.)
 
 -- 
-Carles Pina i Estany
-	http://pinux.info
-
---BOKacYhQ+x31HxR3
-Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="always_c_format.patch"
-
-=== modified file 'Makefile.in'
---- Makefile.in	2009-11-30 01:25:57 +0000
-+++ Makefile.in	2009-12-07 23:28:49 +0000
-@@ -477,7 +477,7 @@ genkernsyms.sh: genkernsyms.sh.in config
- 	$(SHELL) ./config.status
- 
- $(srcdir)/po/$(PACKAGE).pot: po/POTFILES po/POTFILES-shell
--	cd $(srcdir) && $(XGETTEXT) --from-code=utf-8 -o $@ -f $< --keyword=_ --keyword=N_
-+	cd $(srcdir) && $(XGETTEXT) --from-code=utf-8 -o $@ -f $< --keyword=_ --keyword=N_ --flag=N_:1:c-format --flag=_:1:c-format
- 	cd $(srcdir) && $(XGETTEXT) --from-code=utf-8 -o $@ -f po/POTFILES-shell -j --language=Shell
- 
- $(foreach lang, $(LINGUAS), $(srcdir)/po/$(lang).po): po/$(PACKAGE).pot
-
-
---BOKacYhQ+x31HxR3--
+Colin Watson                                       [cjwatson@ubuntu.com]
 
 
