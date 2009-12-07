@@ -1,37 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NHeZV-0006j5-IW
-	for mharc-grub-devel@gnu.org; Mon, 07 Dec 2009 09:28:17 -0500
+	id 1NHfCl-0004SZ-Ng
+	for mharc-grub-devel@gnu.org; Mon, 07 Dec 2009 10:08:51 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NHeZU-0006hc-7s
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 09:28:16 -0500
+	id 1NHfCi-0004Oo-MO
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 10:08:48 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NHeZP-0006ar-Jp
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 09:28:15 -0500
-Received: from [199.232.76.173] (port=48519 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NHeZO-0006aO-Tr
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 09:28:11 -0500
-Received: from smarthost02.mail.zen.net.uk ([212.23.3.141]:45630)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <cjwatson@ubuntu.com>) id 1NHeZO-0002nj-OV
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 09:28:11 -0500
-Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost02.mail.zen.net.uk with esmtp (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>) id 1NHeZM-0005Cq-F9
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 14:28:09 +0000
-Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
-	(Debian)) for grub-devel@gnu.org
-	id 1NHeZK-0006ga-00; Mon, 07 Dec 2009 14:28:06 +0000
-Date: Mon, 7 Dec 2009 14:28:06 +0000
-From: Colin Watson <cjwatson@ubuntu.com>
+	id 1NHfCd-0004JX-Kj
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 10:08:48 -0500
+Received: from [199.232.76.173] (port=60267 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NHfCd-0004JF-Gp
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 10:08:43 -0500
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:46072 helo=aybabtu.com)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh-ml@aybabtu.com>) id 1NHfCb-0007dm-RB
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 10:08:42 -0500
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh-ml@aybabtu.com>) id 1NHfCW-0002NH-73
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 16:08:37 +0100
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh-ml@aybabtu.com>) id 1NHfCR-00027f-P0
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 16:08:31 +0100
+Date: Mon, 7 Dec 2009 16:08:31 +0100
+From: Robert Millan <rmh@aybabtu.com>
 To: grub-devel@gnu.org
-Message-ID: <20091207142806.GB6439@riva.ucam.org>
+Message-ID: <20091207150831.GA8047@thorin>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Originating-Smarthost02-IP: [82.69.40.219]
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: [RFC] Dynamic device.map
+Subject: my plan for Multiboot 2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,164 +47,59 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 07 Dec 2009 14:28:16 -0000
+X-List-Received-Date: Mon, 07 Dec 2009 15:08:49 -0000
 
-As Robert said recently, we're trying to get rid of our reliance on
-device.map. Right now, it is still necessary to at least have entries in
-device.map for any disks you wish to use with GRUB, although they don't
-have to be particularly sensible; any bidirectional mapping will do (at
-least as long as the 'search' command works).
 
-I'd like to make it possible to run with no device.map at all, since
-that makes it possible to plug in new disks without having to
-reconfigure GRUB. Here's a draft patch to do this. I haven't supplied a
-ChangeLog entry yet since it isn't suitable for commit yet, as noted in
-TODO comments, but I'd welcome comments on the approach here.
+Hi,
 
-This does slow down (e.g.) grub-probe a little: on my laptop with a
-single hard disk, the median time for three runs of './grub-probe
---target=drive /' is 0.09 seconds, while the median time for three runs
-of './grub-probe --target=drive -m /boot/grub/device.map.invalid /' is
-0.18 seconds. I expect it would be worse on machines with many disks.
-For the most part, I doubt this is a significant problem (certainly not
-in e.g. grub-setup), but it will probably make a difference in scripts
-that call grub-probe many times, such as grub-mkconfig. I suggest that
-those should check whether the default device.map exists, and, if not,
-send the output of grub-mkdevicemap to a temporary file and use that as
-an ephemeral device.map cache.
+We have an obvious problem with the Multiboot 2 loader:  It's in
+severe bitrot.  Nobody complains because nobody uses it, which is
+understandable given that nobody programs for MB2, because it's not
+ready (both in spec and in implementation), and we don't improve it
+because nobody complains, etc.  You get the point :-)
 
-=== modified file 'conf/any-emu.rmk'
---- conf/any-emu.rmk	2009-11-26 00:08:42 +0000
-+++ conf/any-emu.rmk	2009-12-07 13:31:59 +0000
-@@ -40,7 +40,7 @@ grub_emu_SOURCES = commands/minicmd.c co
- 	fs/befs.c fs/befs_be.c fs/tar.c					\
- 	\
- 	util/console.c util/hostfs.c util/grub-emu.c util/misc.c	\
--	util/hostdisk.c util/getroot.c					\
-+	util/hostdisk.c util/getroot.c util/deviceiter.c		\
- 	\
- 	disk/raid.c disk/raid5_recover.c disk/raid6_recover.c		\
- 	disk/mdraid_linux.c disk/dmraid_nvidia.c disk/lvm.c		\
+I think the approach that was taken has proven wrong.  It might have
+worked with more manpower, but our time resources are scarce and we have
+other priorities.  In my opinion, as things stand now it is best if
+Multiboot 2 is developed by piggybacking on Multiboot 1 rather than as an
+isolated effort.  This idea is twofold: both in spec and in implementation.
 
-=== modified file 'conf/common.rmk'
---- conf/common.rmk	2009-11-25 23:10:02 +0000
-+++ conf/common.rmk	2009-12-07 13:32:14 +0000
-@@ -17,6 +17,7 @@ sbin_UTILITIES += grub-probe
- util/grub-probe.c_DEPENDENCIES = grub_probe_init.h
- grub_probe_SOURCES = gnulib/progname.c util/grub-probe.c	\
- 	util/hostdisk.c	util/misc.c util/getroot.c		\
-+	util/deviceiter.c					\
- 	kern/device.c kern/disk.c kern/err.c kern/misc.c	\
- 	kern/parser.c kern/partition.c kern/file.c		\
- 	\
+Here's my plan for Multiboot:
 
-=== modified file 'conf/i386-pc.rmk'
---- conf/i386-pc.rmk	2009-11-25 23:10:02 +0000
-+++ conf/i386-pc.rmk	2009-12-07 13:32:32 +0000
-@@ -93,6 +93,7 @@ util/i386/pc/grub-mkimage.c_DEPENDENCIES
- util/i386/pc/grub-setup.c_DEPENDENCIES = grub_setup_init.h
- grub_setup_SOURCES = gnulib/progname.c \
- 	util/i386/pc/grub-setup.c util/hostdisk.c	\
-+	util/deviceiter.c					\
- 	util/misc.c util/getroot.c kern/device.c kern/disk.c	\
- 	kern/err.c kern/misc.c kern/parser.c kern/partition.c	\
- 	kern/file.c kern/fs.c kern/env.c fs/fshelp.c		\
+  - Release Multiboot 1 as a standalone package, with no modifications.  I will
+    do this soon when I find some free time (and I think Vladimir had some
+    cleanup done to the package that isn't yet merged).
 
-=== modified file 'conf/sparc64-ieee1275.rmk'
---- conf/sparc64-ieee1275.rmk	2009-12-03 11:18:56 +0000
-+++ conf/sparc64-ieee1275.rmk	2009-12-07 13:32:43 +0000
-@@ -68,6 +68,7 @@ grub_mkimage_SOURCES = util/sparc64/ieee
- # For grub-setup.
- util/sparc64/ieee1275/grub-setup.c_DEPENDENCIES = grub_setup_init.h
- grub_setup_SOURCES = util/sparc64/ieee1275/grub-setup.c util/hostdisk.c	\
-+	util/deviceiter.c					\
- 	util/misc.c util/getroot.c kern/device.c kern/disk.c	\
- 	kern/err.c kern/misc.c kern/parser.c kern/partition.c	\
- 	kern/file.c kern/fs.c kern/env.c fs/fshelp.c		\
+  - Release a new revision of Multiboot 1, with only modifications that don't
+    alter the spec.  I.e. GRUB Legacy continues to be compliant, and we don't
+    change the signature.  These modifications would basically cope with the
+    fact that Multiboot 1 is also usable on non-BIOS platforms, take advantage
+    of modern 64-bit types to define equivalent structures, resolve some
+    ambiguities, etc.
 
-=== modified file 'util/hostdisk.c'
---- util/hostdisk.c	2009-11-23 20:30:56 +0000
-+++ util/hostdisk.c	2009-12-07 14:14:53 +0000
-@@ -23,6 +23,7 @@
- #include <grub/types.h>
- #include <grub/err.h>
- #include <grub/util/misc.h>
-+#include <grub/util/deviceiter.h>
- #include <grub/util/hostdisk.h>
- #include <grub/misc.h>
- #include <grub/i18n.h>
-@@ -551,6 +552,59 @@ static struct grub_disk_dev grub_util_bi
-   };
- 
- static void
-+make_dynamic_device_map (void)
-+{
-+  auto int NESTED_FUNC_ATTR process_device (const char *name, int is_floppy);
-+
-+  int NESTED_FUNC_ATTR process_device (const char *name, int is_floppy)
-+  {
-+    int num_fd = 0;
-+    int num_hd = 0;
-+    int drive;
-+    struct stat st;
-+
-+    drive = find_free_slot ();
-+    if (drive < 0)
-+      grub_util_error ("%s: Map table size exceeded", name);
-+
-+    /* TODO duplication from read_device_map */
-+#ifdef __MINGW32__
-+    (void) st;
-+    if (grub_util_get_disk_size (name) == -1LL)
-+#else
-+    if (stat (name, &st) == -1)
-+#endif
-+      {
-+	grub_util_info ("Cannot stat `%s', skipping", name);
-+	return 0;
-+      }
-+
-+    /* TODO abstract via something like grub_util_emit_devicemap_entry? */
-+    if (is_floppy)
-+      asprintf (&map[drive].drive, "fd%d", num_fd++);
-+    else
-+      asprintf (&map[drive].drive, "hd%d", num_hd++);
-+
-+    /* TODO duplication from read_device_map */
-+#ifdef __linux__
-+    /* On Linux, the devfs uses symbolic links horribly, and that
-+       confuses the interface very much, so use realpath to expand
-+       symbolic links.  */
-+    map[drive].device = xmalloc (PATH_MAX);
-+    if (! realpath (name, map[drive].device))
-+      grub_util_error ("Cannot get the real path of `%s'", name);
-+#else
-+    map[drive].device = xstrdup (name);
-+#endif
-+
-+    return 0;
-+  }
-+
-+  /* TODO implement --no-floppy properly */
-+  grub_util_iterate_devices (process_device, 0);
-+}
-+
-+static void
- read_device_map (const char *dev_map)
- {
-   FILE *fp;
-@@ -568,6 +622,7 @@ read_device_map (const char *dev_map)
-   if (! fp)
-     {
-       grub_util_info (_("Cannot open `%s'"), dev_map);
-+      make_dynamic_device_map ();
-       return;
-     }
- 
+  - Release a new version of Multiboot 1, with only the modifications necessary
+    for it to support non-i386 CPUs.  In principle, it should be possible to do
+    this without affecting the i386 definitions.  Hence GRUB Legacy continues
+    to be compliant.
 
-Thanks,
+  - Make loader/i386/multiboot.c CPU-independant, to the extent that this is
+    possible.  The idea is that the most amount of code that can be reasonably
+    shared, should be.
+
+  - Release a new version of Multiboot, based on Multiboot 1, this time
+    contemplating changes that break compatibility.  Proposed changes must
+    be accompanied with a patch for our loader before they're committed to
+    the spec.  The Multiboot 2 draft in the wiki is a good source of ideas
+    for improvements, although not necessarily the only one.
+
+  - Repeat last step untill we're satisfied with the result and can dub it
+    as "Multiboot 2".
 
 -- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+Robert Millan
+
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
