@@ -1,58 +1,58 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NHbny-0000JF-Io
-	for mharc-grub-devel@gnu.org; Mon, 07 Dec 2009 06:31:02 -0500
+	id 1NHc8Z-0006Pl-7t
+	for mharc-grub-devel@gnu.org; Mon, 07 Dec 2009 06:52:19 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NHbnw-0000ID-C0
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 06:31:00 -0500
+	id 1NHc8U-0006MN-Od
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 06:52:14 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NHbnr-0000EM-Fg
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 06:30:59 -0500
-Received: from [199.232.76.173] (port=40463 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NHbnr-0000E7-28
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 06:30:55 -0500
-Received: from mail-fx0-f213.google.com ([209.85.220.213]:63998)
+	id 1NHc8T-0006LW-O5
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 06:52:13 -0500
+Received: from [199.232.76.173] (port=55254 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NHc8T-0006LH-Ad
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 06:52:13 -0500
+Received: from fg-out-1718.google.com ([72.14.220.154]:9269)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1NHbnq-0001vZ-E6
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 06:30:54 -0500
-Received: by fxm5 with SMTP id 5so4466382fxm.8
-	for <grub-devel@gnu.org>; Mon, 07 Dec 2009 03:30:53 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1NHc8S-0003U6-M4
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 06:52:12 -0500
+Received: by fg-out-1718.google.com with SMTP id 19so581956fgg.12
+	for <grub-devel@gnu.org>; Mon, 07 Dec 2009 03:52:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from
 	:user-agent:mime-version:to:cc:subject:references:in-reply-to
 	:x-enigmail-version:content-type;
-	bh=MMVYX4X6DlnECuU+NnnUYYDDSedREL3sbMHdo0mSq6w=;
-	b=GY4yjaLMAAnlCo3E5s3ZGIv++GExYQTrzVM1KE/7CPZ7FKOS4J0tO1bAhRkUCEmVVz
-	67IG4B7RF3tRcO3xT3FyazkR8PNv7xYi4rT3ZkPIYzxJt0hYaKCYd6Rvzl4WHG6TmCqh
-	MzfSXEDO1bP8wzWftK1X233HsbQtE1jh02rYI=
+	bh=SsNPsPIhD04BsxEWO/JhooJ2ULMrJfp0VYmVum//ixA=;
+	b=mcVEZj3sEkoxJh62yTrJekEluRmPQzEaFeCLUGaE8UoHHEEp38D1lIw+3RDYcEOwEi
+	nx9KHIzL3qtxDFyO1wTycpBvpIbuZOAVMBs9p0AVMRyIZlWsNyCGE4uVNHWTVSokT5DP
+	Ea8+51lkcUAG5LIDvgVin+/c1nL5GsbV9mM94=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:user-agent:mime-version:to:cc:subject
 	:references:in-reply-to:x-enigmail-version:content-type;
-	b=xv4iCxpayTIL5LsmEvU5kI+mDAOyrqewQZMSLqFbt1PtZJW70e/F7zbRrnvlafxUF/
-	b9H/tAgYzoyzEmOivbLePOTukIsQ6nvOXyUWzhjfYwG0tpG9in8pvLIeXiajfV6Ve7he
-	4MR9F3/tYg5dCWYKL3aJQYv99vU9w759knEKM=
-Received: by 10.87.62.29 with SMTP id p29mr5631269fgk.31.1260185453307;
-	Mon, 07 Dec 2009 03:30:53 -0800 (PST)
+	b=WNJZBJuLRZHmNJ4SirXh9e3FpSczIakzeuoQLteCcM4mjx6lyAEVkLANVuNMV7lP6L
+	ubscSBLQ3Ws7snTLNCQqhsSsXaZCsMuzFnGkgd0q4ahJftSQsaJkyw43g0K+6I0fzNXJ
+	KjwT0XhICuhle3P792rcx4nMBWs9jbFyIgC0M=
+Received: by 10.86.210.32 with SMTP id i32mr5642316fgg.60.1260186731610;
+	Mon, 07 Dec 2009 03:52:11 -0800 (PST)
 Received: from debian.bg45.phnet (94-12.0-85.cust.bluewin.ch [85.0.12.94])
-	by mx.google.com with ESMTPS id 12sm28582829fgg.7.2009.12.07.03.30.52
+	by mx.google.com with ESMTPS id l19sm28579946fgb.18.2009.12.07.03.52.10
 	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Mon, 07 Dec 2009 03:30:52 -0800 (PST)
-Message-ID: <4B1CE764.8070003@gmail.com>
-Date: Mon, 07 Dec 2009 12:30:44 +0100
+	Mon, 07 Dec 2009 03:52:10 -0800 (PST)
+Message-ID: <4B1CEC61.8040306@gmail.com>
+Date: Mon, 07 Dec 2009 12:52:01 +0100
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
 MIME-Version: 1.0
 To: David Miller <davem@davemloft.net>
-References: <20091206131026.GA24598@thorin>	<20091206.172252.144134315.davem@davemloft.net>	<4B1CDD67.20801@gmail.com>
-	<20091207.031725.188441811.davem@davemloft.net>
-In-Reply-To: <20091207.031725.188441811.davem@davemloft.net>
+References: <20091206.224847.24234540.davem@davemloft.net>	<4B1CE174.30006@gmail.com>
+	<20091207.032118.35546400.davem@davemloft.net>
+In-Reply-To: <20091207.032118.35546400.davem@davemloft.net>
 X-Enigmail-Version: 0.95.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="------------enigE41E670E0EDD5A89CB256879"
+	boundary="------------enig33FA25ED2DA5F739B0FA508F"
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
 Cc: grub-devel@gnu.org
-Subject: Re: Broken common.rmk change
+Subject: Re: [PATCH]: Fix CDROM skipping in ieee1275 ofdisk iterator.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -65,56 +65,60 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 07 Dec 2009 11:31:01 -0000
+X-List-Received-Date: Mon, 07 Dec 2009 11:52:15 -0000
 
 This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigE41E670E0EDD5A89CB256879
+--------------enig33FA25ED2DA5F739B0FA508F
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
 David Miller wrote:
 > From: Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com>
-> Date: Mon, 07 Dec 2009 11:48:07 +0100
+> Date: Mon, 07 Dec 2009 12:05:24 +0100
 >
 >  =20
->> The problem actually is the following:
->> When we're in OS we know the OS device name but not the firmware devic=
-e
->> name. So we're able to generate correct root=3D for kernel command lin=
-e
->> but can only guess which names you would need for grub's set root=3D. =
-The
->> solution we're going for is to have UUID of fs stored in grub.cfg and =
-go
->> through all partitions on boot and find the right one nd set it to roo=
-t
->> variable. As for passing root=3D kernel parameter the decision of usin=
-g
->> device name or UUID=3D is based on heuristics (sigh) but you can disab=
-le
->> them altogether in /etc/default/grub:
->>
->> # Uncomment if you don't want GRUB to pass "root=3DUUID=3Dxxx" paramet=
-er to
->> Linux
->> #GRUB_DISABLE_LINUX_UUID=3Dtrue
+>> Committed.
+>> David Miller wrote:
+>>    =20
+>>> I tried to surmise other ways to do this more cleanly, such as
+>>> resolving the path and looking for some device property inside of the=
+
+>>> resulting node, but there simply isn't anything we can check for.
+>>>
+>>>  =20
+>>>      =20
+>> If you find a cleaner way we can commit it later. I was thinking of
+>> resolving path to hardware one and then querying hardware directly but=
+
+>> it may conflict with OF. What do you think?
 >>    =20
 >
-> UUIDs are convenient but can be very time consuming.
+> I don't think that is wise.
 >
-> Some sparc64 systems come with 10 or 20 block OpenFirmware device
-> aliases, and we're going probe all of them, one by one, to look for
-> the UUID.
+> We would then need two mappings, OF --> OS and OS --> OF for
+> device naming. =20
+I don't understand why we would need such a mapping. I meant to use full
+OF path which gives us where device is attached physically and so we can
+connect to it.
+> And all of that complexity for what?  This
+> silly cdrom issue where a simple strncmp() is solving the
+> problem quite well so far?
 >
-> The firmware device name is so trivially obtainable, especially on
-> ieee1275.  That's what the grub-ofpathname tool I wrote does on
-> sparc64.  And it's what the 'ofpathname' script used by powerpc on
-> grub does as well.
+> There are conventions for alias names created by default by
+> the firmware, so we should be OK with the patch I have written
+> here.
 >
 >  =20
-I think we can go for the approach Seth Goldberg proposed: UUID with
-hint. First we check if hinted device has correct UUID and if so we
-return it, if not we do the search
+The problem is that if user has defined additional aliases we fall into
+original problem.
+>> How much work would be needed to make ata.mod work on sparc64?
+>>    =20
+>
+> Probably a lot.
+>
+>  =20
+It already works on MIPS and AFAICT only thing it needs to work is PCI.
+Do you mean that accessing PCI on sparc is a lot of work?
 
 
 --=20
@@ -123,7 +127,7 @@ Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
 
---------------enigE41E670E0EDD5A89CB256879
+--------------enig33FA25ED2DA5F739B0FA508F
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -132,11 +136,11 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.10 (GNU/Linux)
 Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
 
-iF4EAREKAAYFAksc52sACgkQNak7dOguQgkumAEAhqt1u1dnXEFv4Idiq3uV6aG8
-l/93pX9IvO2G4OTQeaIBAJ0R0Fo7borwMPfUFHi2gjuzNOatp6QebMa4sUiCgB6v
-=MwbT
+iF4EAREKAAYFAksc7GkACgkQNak7dOguQglaawD/TOjSefE8H1BVPrc6qXPwtK26
+dP8MK3/HEdxzIRVhbBkA/RP9ShY195CNkmSoh6py9Aog3NvqBh/2M1zQFSo7AcMO
+=Ff5a
 -----END PGP SIGNATURE-----
 
---------------enigE41E670E0EDD5A89CB256879--
+--------------enig33FA25ED2DA5F739B0FA508F--
 
 
