@@ -1,40 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NHglO-0005LI-Sf
-	for mharc-grub-devel@gnu.org; Mon, 07 Dec 2009 11:48:43 -0500
+	id 1NHgqC-0000b7-23
+	for mharc-grub-devel@gnu.org; Mon, 07 Dec 2009 11:53:40 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NHglH-0005Id-V7
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 11:48:36 -0500
+	id 1NHgqA-0000ZB-Hj
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 11:53:38 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NHglB-0005G9-CL
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 11:48:34 -0500
-Received: from [199.232.76.173] (port=44029 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NHgl9-0005Fn-Bb
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 11:48:28 -0500
-Received: from smarthost02.mail.zen.net.uk ([212.23.3.141]:58670)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <cjwatson@ubuntu.com>) id 1NHgl8-0000ze-Tx
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 11:48:27 -0500
-Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost02.mail.zen.net.uk with esmtp (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>) id 1NHgl7-0004ln-Co
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 16:48:25 +0000
-Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
-	(Debian)) for grub-devel@gnu.org
-	id 1NHgl7-0007sj-00; Mon, 07 Dec 2009 16:48:25 +0000
-Date: Mon, 7 Dec 2009 16:48:24 +0000
-From: Colin Watson <cjwatson@ubuntu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20091207164824.GF6439@riva.ucam.org>
-References: <20090902014939.GM13423@riva.ucam.org>
-	<87vdjyac8a.wl%neal@walfield.org>
+	id 1NHgq5-0000UY-A0
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 11:53:37 -0500
+Received: from [199.232.76.173] (port=38364 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NHgq4-0000UN-JQ
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 11:53:32 -0500
+Received: from mail2-relais-roc.national.inria.fr ([192.134.164.83]:31456)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <samuel.thibault@labri.fr>)
+	id 1NHgq4-0001LW-Lj
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 11:53:32 -0500
+X-IronPort-AV: E=Sophos;i="4.47,356,1257116400"; d="scan'208";a="38162267"
+Received: from unknown (HELO const.ipv6) ([193.50.110.76])
+	by mail2-relais-roc.national.inria.fr with ESMTP/TLS/AES256-SHA;
+	07 Dec 2009 17:53:29 +0100
+Received: from samy by const.ipv6 with local (Exim 4.69)
+	(envelope-from <samuel.thibault@labri.fr>) id 1NHgq1-0002SU-38
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 17:53:29 +0100
+Date: Mon, 7 Dec 2009 17:53:29 +0100
+From: Samuel Thibault <samuel.thibault@ens-lyon.org>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Message-ID: <20091207165329.GE5040@const.bordeaux.inria.fr>
+References: <20091207150831.GA8047@thorin>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <87vdjyac8a.wl%neal@walfield.org>
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Originating-Smarthost02-IP: [82.69.40.219]
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] Introduce xasprintf
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20091207150831.GA8047@thorin>
+User-Agent: Mutt/1.5.12-2006-07-14
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: my plan for Multiboot 2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,40 +48,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 07 Dec 2009 16:48:37 -0000
+X-List-Received-Date: Mon, 07 Dec 2009 16:53:38 -0000
 
-On Fri, Sep 04, 2009 at 06:47:17PM +0200, Neal H. Walfield wrote:
-> At Wed, 2 Sep 2009 02:49:39 +0100,
-> Colin Watson wrote:
-> > +#ifndef HAVE_VASPRINTF
-> > +
-> > +int
-> > +vasprintf (char **buf, const char *fmt, va_list ap)
-> > +{
-> > +  /* Should be large enough.  */
-> > +  *buf = xmalloc (512);
-> > +
-> > +  return vsprintf (*buf, fmt, ap);
-> > +}
-> > +
-> > +#endif
-> 
-> Perhaps check that the number of characters is not more than 512 (if
-> so, panic).
+Robert Millan, le Mon 07 Dec 2009 16:08:31 +0100, a écrit :
+>   - Release a new revision of Multiboot 1, with only modifications that don't
+>     alter the spec.  I.e. GRUB Legacy continues to be compliant, and we don't
+>     change the signature.  These modifications would basically cope with the
+>     fact that Multiboot 1 is also usable on non-BIOS platforms, take advantage
+>     of modern 64-bit types to define equivalent structures, resolve some
+>     ambiguities, etc.
 
-I agree it's suboptimal, but I'm not sure this is possible without
-shipping our own vsprintf implementation, which I would like to avoid
-(gnulib does this properly, but it's much larger). Still, note that my
-patch didn't really add that xmalloc code - all I did was move it from
-the asprintf implementation - so this can be dealt with in a further
-change if we choose.
+I'm wondering about the multiboot_mod_list structure & 64bits: would
+mod_start/end, cmdline and pad become 64bits?
 
-I've gone ahead and committed this, since it's now well past 1.97 and I
-think this is a clear improvement.
-
-Thanks,
-
--- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+Samuel
 
 
