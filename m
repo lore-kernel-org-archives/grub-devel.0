@@ -1,40 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NHfCl-0004SZ-Ng
-	for mharc-grub-devel@gnu.org; Mon, 07 Dec 2009 10:08:51 -0500
+	id 1NHglO-0005LI-Sf
+	for mharc-grub-devel@gnu.org; Mon, 07 Dec 2009 11:48:43 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NHfCi-0004Oo-MO
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 10:08:48 -0500
+	id 1NHglH-0005Id-V7
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 11:48:36 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NHfCd-0004JX-Kj
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 10:08:48 -0500
-Received: from [199.232.76.173] (port=60267 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NHfCd-0004JF-Gp
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 10:08:43 -0500
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:46072 helo=aybabtu.com)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh-ml@aybabtu.com>) id 1NHfCb-0007dm-RB
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 10:08:42 -0500
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh-ml@aybabtu.com>) id 1NHfCW-0002NH-73
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 16:08:37 +0100
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh-ml@aybabtu.com>) id 1NHfCR-00027f-P0
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 16:08:31 +0100
-Date: Mon, 7 Dec 2009 16:08:31 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: grub-devel@gnu.org
-Message-ID: <20091207150831.GA8047@thorin>
+	id 1NHglB-0005G9-CL
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 11:48:34 -0500
+Received: from [199.232.76.173] (port=44029 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NHgl9-0005Fn-Bb
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 11:48:28 -0500
+Received: from smarthost02.mail.zen.net.uk ([212.23.3.141]:58670)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <cjwatson@ubuntu.com>) id 1NHgl8-0000ze-Tx
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 11:48:27 -0500
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost02.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1NHgl7-0004ln-Co
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 16:48:25 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) for grub-devel@gnu.org
+	id 1NHgl7-0007sj-00; Mon, 07 Dec 2009 16:48:25 +0000
+Date: Mon, 7 Dec 2009 16:48:24 +0000
+From: Colin Watson <cjwatson@ubuntu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20091207164824.GF6439@riva.ucam.org>
+References: <20090902014939.GM13423@riva.ucam.org>
+	<87vdjyac8a.wl%neal@walfield.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
+In-Reply-To: <87vdjyac8a.wl%neal@walfield.org>
 User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost02-IP: [82.69.40.219]
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: my plan for Multiboot 2
+Subject: Re: [PATCH] Introduce xasprintf
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,59 +47,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 07 Dec 2009 15:08:49 -0000
+X-List-Received-Date: Mon, 07 Dec 2009 16:48:37 -0000
 
+On Fri, Sep 04, 2009 at 06:47:17PM +0200, Neal H. Walfield wrote:
+> At Wed, 2 Sep 2009 02:49:39 +0100,
+> Colin Watson wrote:
+> > +#ifndef HAVE_VASPRINTF
+> > +
+> > +int
+> > +vasprintf (char **buf, const char *fmt, va_list ap)
+> > +{
+> > +  /* Should be large enough.  */
+> > +  *buf = xmalloc (512);
+> > +
+> > +  return vsprintf (*buf, fmt, ap);
+> > +}
+> > +
+> > +#endif
+> 
+> Perhaps check that the number of characters is not more than 512 (if
+> so, panic).
 
-Hi,
+I agree it's suboptimal, but I'm not sure this is possible without
+shipping our own vsprintf implementation, which I would like to avoid
+(gnulib does this properly, but it's much larger). Still, note that my
+patch didn't really add that xmalloc code - all I did was move it from
+the asprintf implementation - so this can be dealt with in a further
+change if we choose.
 
-We have an obvious problem with the Multiboot 2 loader:  It's in
-severe bitrot.  Nobody complains because nobody uses it, which is
-understandable given that nobody programs for MB2, because it's not
-ready (both in spec and in implementation), and we don't improve it
-because nobody complains, etc.  You get the point :-)
+I've gone ahead and committed this, since it's now well past 1.97 and I
+think this is a clear improvement.
 
-I think the approach that was taken has proven wrong.  It might have
-worked with more manpower, but our time resources are scarce and we have
-other priorities.  In my opinion, as things stand now it is best if
-Multiboot 2 is developed by piggybacking on Multiboot 1 rather than as an
-isolated effort.  This idea is twofold: both in spec and in implementation.
-
-Here's my plan for Multiboot:
-
-  - Release Multiboot 1 as a standalone package, with no modifications.  I will
-    do this soon when I find some free time (and I think Vladimir had some
-    cleanup done to the package that isn't yet merged).
-
-  - Release a new revision of Multiboot 1, with only modifications that don't
-    alter the spec.  I.e. GRUB Legacy continues to be compliant, and we don't
-    change the signature.  These modifications would basically cope with the
-    fact that Multiboot 1 is also usable on non-BIOS platforms, take advantage
-    of modern 64-bit types to define equivalent structures, resolve some
-    ambiguities, etc.
-
-  - Release a new version of Multiboot 1, with only the modifications necessary
-    for it to support non-i386 CPUs.  In principle, it should be possible to do
-    this without affecting the i386 definitions.  Hence GRUB Legacy continues
-    to be compliant.
-
-  - Make loader/i386/multiboot.c CPU-independant, to the extent that this is
-    possible.  The idea is that the most amount of code that can be reasonably
-    shared, should be.
-
-  - Release a new version of Multiboot, based on Multiboot 1, this time
-    contemplating changes that break compatibility.  Proposed changes must
-    be accompanied with a patch for our loader before they're committed to
-    the spec.  The Multiboot 2 draft in the wiki is a good source of ideas
-    for improvements, although not necessarily the only one.
-
-  - Repeat last step untill we're satisfied with the result and can dub it
-    as "Multiboot 2".
+Thanks,
 
 -- 
-Robert Millan
-
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+Colin Watson                                       [cjwatson@ubuntu.com]
 
 
