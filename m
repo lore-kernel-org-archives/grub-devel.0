@@ -1,40 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NHmFx-0001G8-Jz
-	for mharc-grub-devel@gnu.org; Mon, 07 Dec 2009 17:40:37 -0500
+	id 1NHmLd-00005b-FJ
+	for mharc-grub-devel@gnu.org; Mon, 07 Dec 2009 17:46:29 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NHmFv-0001DW-8u
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 17:40:35 -0500
+	id 1NHmLb-0008Ud-CK
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 17:46:27 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NHmFq-00019M-B7
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 17:40:34 -0500
-Received: from [199.232.76.173] (port=33105 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NHmFq-00019E-4h
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 17:40:30 -0500
-Received: from smarthost01.mail.zen.net.uk ([212.23.3.140]:60331)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <cjwatson@ubuntu.com>) id 1NHmFp-0005qf-Sg
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 17:40:30 -0500
-Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost01.mail.zen.net.uk with esmtp (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>) id 1NHmFo-0007D2-Ew
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 22:40:28 +0000
-Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
-	(Debian)) for grub-devel@gnu.org
-	id 1NHmFn-0002Yh-00; Mon, 07 Dec 2009 22:40:27 +0000
-Date: Mon, 7 Dec 2009 22:40:27 +0000
-From: Colin Watson <cjwatson@ubuntu.com>
+	id 1NHmLW-0008Oe-G5
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 17:46:26 -0500
+Received: from [199.232.76.173] (port=36582 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NHmLW-0008OP-BH
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 17:46:22 -0500
+Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:57724
+	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <carles@pina.cat>) id 1NHmLV-0006Ns-Qu
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 17:46:22 -0500
+Received: from pinux (82-45-164-87.cable.ubr06.hari.blueyonder.co.uk
+	[82.45.164.87])
+	by mail.pina.cat (Postfix) with ESMTP id 5538F28415526
+	for <grub-devel@gnu.org>; Mon,  7 Dec 2009 23:46:20 +0100 (CET)
+Received: by pinux (Postfix, from userid 1000)
+	id E974D156A1; Mon,  7 Dec 2009 22:46:30 +0000 (GMT)
+Date: Mon, 7 Dec 2009 22:46:30 +0000
+From: Carles Pina i Estany <carles@pina.cat>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20091207224027.GJ6439@riva.ucam.org>
-References: <4B1D3D7E.5000909@gmail.com> <20091207192128.GG6439@riva.ucam.org>
-	<4B1D6563.3000807@gmail.com>
+Message-ID: <20091207224630.GA31855@pina.cat>
+References: <20091207140923.GA6439@riva.ucam.org>
+	<20091207201408.GA27276@pina.cat>
+	<20091207205420.GI6439@riva.ucam.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <4B1D6563.3000807@gmail.com>
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Originating-Smarthost01-IP: [82.69.40.219]
+In-Reply-To: <20091207205420.GI6439@riva.ucam.org>
+User-Agent: Mutt/1.5.20 (2009-06-14)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: autogen.sh warnings
+Subject: Re: Build failures on Ubuntu due to gettext
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,58 +46,69 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 07 Dec 2009 22:40:35 -0000
+X-List-Received-Date: Mon, 07 Dec 2009 22:46:27 -0000
 
-On Mon, Dec 07, 2009 at 02:28:19PM -0600, Bruce Dubbs wrote:
-> Colin Watson wrote:
->> On Mon, Dec 07, 2009 at 11:38:06AM -0600, Bruce Dubbs wrote:
->>> configure.ac:176: required file `./config.rpath' not found
->>>
->>> The can be fixed by `touch config.rpath`
->>
->> configure does actually run this, so I'd recommend copying the file from
->> gettext or gnulib instead.
->
-> The gettext version is a shell script about 670 lines long that is  
-> described:
->
-> # Output a system dependent set of variables, describing how to set the
-> # run time search path of shared libraries in an executable.
->
-> I'm not sure GRUB uses or needs the output of config.rpath.  I was just  
-> suppressing a warning.
 
-It is very likely to be incorrect to suppress a warning about a missing
-executable by touching an empty file.
+Hi,
 
-As I said, configure does use the output of config.rpath. You can verify
-this for yourself by searching the configure script. Whether it makes a
-practical difference probably depends on the platform.
+On Dec/07/2009, Colin Watson wrote:
+> On Mon, Dec 07, 2009 at 08:14:08PM +0000, Carles Pina i Estany wrote:
 
->> This is likely to be delicate since we're not actually using Automake as
->> such, and we already have a separate Makefile.in which needs to not be
->> overwritten. I think adding a Makefile.am would make it just too easy to
->> clobber that by accident, even if it does suppress a warning message.
->
-> You are probably right.  It looks like Makefile.in is basically  
-> destroyed.  Not good.  It looks like automake thinks it knows more than  
-> it's users
+> > a) It's a bit of false security because it's not fixing the case of file
+> > normal/menu_text.c, line 191 (search the string "Use the %C and %C keys
+> > to") or menu_text.c line 374 (search for "The highlighted entry")
+> > (I agree that it's better than before... but not very solid)
+> 
+> Forget security, in this case; let's just think of it as a way to avoid
 
-Automake's warning is pretty much correct, as it happens. GRUB is really
-using it in a non-recommended way, but it is not at all straightforward
-to either avoid using it (since the gettext build system rather likes
-having it) or to use it properly (which involves a complete build system
-revamp).
+Ok, I'll forget about security (even when the name is not helping to
+forget about security :-) )
 
-> and we'll have to live with the warning about missing  
-> SUBDIRS.  I think I could print out a message to ignore the spurious  
-> warning.
->
-> Do you want a new patch?
+> > b) How would you translate and handle:
+> > grub_printf (_("Hello %s"), name);
+> 
+> -Wformat-security doesn't interfere with that. As its documentation
+> says:
+> 
+>   At present, this warns about calls to `printf' and `scanf' functions
+>   where the format string is not a string literal and there are no
+>   format arguments, as in `printf (foo);'.
 
-Seems reasonable, yes.
+I see now (not before)
+
+> > Using any different number of %X from msgid and msgstr ishalting
+> > msgfmt (so, if msgid contains 1 %s and 2 %d, msgstr 
+> > has to contain the same)
+> 
+> That only works for strings with the "c-format" attribute, which
+> xgettext only applies (and should only apply) to msgids that contain
+> "%". It helps for the string you mentioned earlier with %C in the msgid,
+
+right. Actually I was expecting that all strings in a C file would
+has c-format, but it's not the case:
+----
+#: normal/menu_entry.c:840
+#, c-format
+msgid "Possible %s are:"
+
+#: normal/menu_entry.c:1003
+msgid "Booting a command list"
+----
+
+And confirmed: if the translator adds %C in the second string
+("Booting a command list") msgfmt -c is not complaining.
+
+So I would apply your patch, after understanding that it's only for
+strings that doesn't have any %C (and in my opinion xgettext could
+add the c-format if it's in a C file, but we will not discuss it here
+now :-) , I guess that in some cases would not be correct)
+
+Your patch conflicts with my one (Subject: gettext: grub_printf_ and N_)
+but it's not a big problem. If you commit before I would adapt
+my one, else I would adapt your one. 
 
 -- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+Carles Pina i Estany
+	http://pinux.info
 
 
