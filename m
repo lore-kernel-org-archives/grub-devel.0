@@ -1,37 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NHZCt-0000Js-Da
-	for mharc-grub-devel@gnu.org; Mon, 07 Dec 2009 03:44:35 -0500
+	id 1NHahp-0004kz-JT
+	for mharc-grub-devel@gnu.org; Mon, 07 Dec 2009 05:20:37 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NHZCs-0000JV-23
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 03:44:34 -0500
+	id 1NHahm-0004km-Mi
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 05:20:34 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NHZCm-0000I6-Jp
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 03:44:32 -0500
-Received: from [199.232.76.173] (port=34460 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NHZCm-0000I0-Cq
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 03:44:28 -0500
-Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:50118
-	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <carles@pina.cat>) id 1NHZCl-0004pW-Ox
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 03:44:28 -0500
-Received: from pinux (82-45-164-87.cable.ubr06.hari.blueyonder.co.uk
-	[82.45.164.87])
-	by mail.pina.cat (Postfix) with ESMTP id 451E028415528
-	for <grub-devel@gnu.org>; Mon,  7 Dec 2009 09:44:26 +0100 (CET)
-Received: by pinux (Postfix, from userid 1000)
-	id 6685934B89; Mon,  7 Dec 2009 08:44:36 +0000 (GMT)
-Date: Mon, 7 Dec 2009 08:44:36 +0000
-From: Carles Pina i Estany <carles@pina.cat>
+	id 1NHahh-0004jp-9x
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 05:20:33 -0500
+Received: from [199.232.76.173] (port=46613 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NHahh-0004jW-46
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 05:20:29 -0500
+Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:50084)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <cjwatson@ubuntu.com>) id 1NHahg-0004uo-Or
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 05:20:28 -0500
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost03.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1NHahd-0000he-FF
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 10:20:27 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) for grub-devel@gnu.org
+	id 1NHahU-0004oj-00; Mon, 07 Dec 2009 10:20:16 +0000
+Date: Mon, 7 Dec 2009 10:20:16 +0000
+From: Colin Watson <cjwatson@ubuntu.com>
 To: grub-devel@gnu.org
-Message-ID: <20091207084436.GA23343@pina.cat>
-References: <20091206182228.GA15091@pina.cat> <20091207004951.GA21460@pina.cat>
+Message-ID: <20091207102016.GW6439@riva.ucam.org>
+References: <20091206.012146.124293458.davem@davemloft.net>
+	<20091206131026.GA24598@thorin>
+	<20091206.172252.144134315.davem@davemloft.net>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20091207004951.GA21460@pina.cat>
-User-Agent: Mutt/1.5.20 (2009-06-14)
+In-Reply-To: <20091206.172252.144134315.davem@davemloft.net>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost03-IP: [82.69.40.219]
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: gettext: commands/*
+Subject: Re: Broken common.rmk change
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,28 +48,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 07 Dec 2009 08:44:34 -0000
+X-List-Received-Date: Mon, 07 Dec 2009 10:20:35 -0000
 
-
-Hi,
-
-On Dec/07/2009, Carles Pina i Estany wrote:
-
-> And then implement grub_printf_:
-> ---------
-> int
-> grub_printf_ (const char *fmt, ...)
-> {
->   va_list ap;
->   int ret;
+On Sun, Dec 06, 2009 at 05:22:52PM -0800, David Miller wrote:
+> From: Robert Millan <rmh@aybabtu.com>
+> Date: Sun, 6 Dec 2009 14:10:26 +0100
 > 
->   va_start (ap, fmt);
->   ret = grub_vprintf (_(fmt), ap);
+> > grub-mkconfig generates a grub.cfg that relies on UUIDs instead
+> > of hardcoding, etc.
+> 
+> Well, for one thing I don't use initrd's for my Linux kernels,
+> therefore specifying root devices via UUIDs isn't going to work.
 
-actually I would better call grub_printf here instead of grub_vprintf
+Then don't use that feature of grub-mkconfig (i.e. set
+GRUB_DISABLE_LINUX_UUID=false in /etc/default/grub). That's independent
+of device.map handling, though.
 
 -- 
-Carles Pina i Estany
-	http://pinux.info
+Colin Watson                                       [cjwatson@ubuntu.com]
 
 
