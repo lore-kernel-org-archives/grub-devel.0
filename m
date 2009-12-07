@@ -1,37 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NHmq8-0000gW-Qm
-	for mharc-grub-devel@gnu.org; Mon, 07 Dec 2009 18:18:00 -0500
+	id 1NHmqz-0001tj-Mk
+	for mharc-grub-devel@gnu.org; Mon, 07 Dec 2009 18:18:53 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NHmq7-0000dZ-3c
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 18:17:59 -0500
+	id 1NHmqw-0001q7-CG
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 18:18:50 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NHmq1-0000Sp-Dg
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 18:17:57 -0500
-Received: from [199.232.76.173] (port=36401 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NHmq0-0000Sb-S1
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 18:17:52 -0500
-Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:49782
-	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <carles@pina.cat>) id 1NHmq0-00023i-Kg
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 18:17:52 -0500
-Received: from pinux (82-45-164-87.cable.ubr06.hari.blueyonder.co.uk
-	[82.45.164.87])
-	by mail.pina.cat (Postfix) with ESMTP id 6A60B28415527
-	for <grub-devel@gnu.org>; Tue,  8 Dec 2009 00:17:51 +0100 (CET)
-Received: by pinux (Postfix, from userid 1000)
-	id 0ECABC907C; Mon,  7 Dec 2009 23:18:02 +0000 (GMT)
-Date: Mon, 7 Dec 2009 23:18:02 +0000
-From: Carles Pina i Estany <carles@pina.cat>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20091207231802.GA7907@pina.cat>
-References: <20091207140923.GA6439@riva.ucam.org> <4B1D7C04.1000503@gmail.com>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <4B1D7C04.1000503@gmail.com>
-User-Agent: Mutt/1.5.20 (2009-06-14)
+	id 1NHmqu-0001nz-Pi
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 18:18:49 -0500
+Received: from [199.232.76.173] (port=54898 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NHmqu-0001nX-IV
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 18:18:48 -0500
+Received: from 74-93-104-97-washington.hfc.comcastbusiness.net
+	([74.93.104.97]:60626 helo=sunset.davemloft.net)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <davem@davemloft.net>) id 1NHmqt-0002Cq-EY
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 18:18:47 -0500
+Received: from localhost (localhost [127.0.0.1])
+	by sunset.davemloft.net (Postfix) with ESMTP id DC2F824C6E2;
+	Mon,  7 Dec 2009 15:18:45 -0800 (PST)
+Date: Mon, 07 Dec 2009 15:18:45 -0800 (PST)
+Message-Id: <20091207.151845.216943663.davem@davemloft.net>
+To: grub-devel@gnu.org, fzielcke@z-51.de
+From: David Miller <davem@davemloft.net>
+In-Reply-To: <1260223606.2983.2.camel@fz.local>
+References: <1260182362.2908.5.camel@fz.local>
+	<20091207.032434.220077475.davem@davemloft.net>
+	<1260223606.2983.2.camel@fz.local>
+X-Mailer: Mew version 6.2 on Emacs 23.1 / Mule 6.0 (HANACHIRUSATO)
+Mime-Version: 1.0
+Content-Type: Text/Plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: Build failures on Ubuntu due to gettext
+Cc: 
+Subject: Re: mkrelpath doesn't do what it should...
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,47 +45,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 07 Dec 2009 23:18:00 -0000
+X-List-Received-Date: Mon, 07 Dec 2009 23:18:50 -0000
 
+From: Felix Zielcke <fzielcke@z-51.de>
+Date: Mon, 07 Dec 2009 23:06:46 +0100
 
-Hi,
+> Am Montag, den 07.12.2009, 03:24 -0800 schrieb David Miller:
+>> In fact I don't see why these scripts don't do that, and relatively
+>> resolve the /boot directory whatever seperately. 
+> 
+> Because it's faster to just call once for the directory
+> make_system_path_relative_to_its_root() instead of once for every kernel
+> you have.
+> Colin even added caching for prepare_grub_to_access_device() because it
+> can be slow if you have many many kernels.
 
-On Dec/07/2009, Vladimir '??-coder/phcoder' Serbinenko wrote:
-> Colin Watson wrote:
-> > Ubuntu's GCC enables -Wformat-security by default. This causes GCC to
-> > (IMO rightly!) complain about constructs such as this:
-> >
-> >   grub_printf (_("foo"));
-> >
-> > ... because it's all too easy for a translator to (usually accidentally)
-> > insert % sequences which would cause printf to behave incorrectly. This
-> > should instead be:
-> >
-> >   grub_printf ("%s", _("foo"));
-> >
-> > Patch follows. I can't help thinking that this would be easier with a
-> > grub_puts, but perhaps that isn't worth it given the relatively small
-> > number of occurrences here?
-> >
-> > Also, should the line in notify_execution_failure instead be:
-> >
-> > -  grub_printf (_("Failed to boot default entries.\n"));
-> > +  grub_printf ("%s\n", _("Failed to boot default entries."));
-> >
-> > ... to get rid of the unsightly \n in this translated string?
-> >   
-> This warning is simply wrong in this context. And silencing it is
-> against gettext manual. Read
-> http://www.gnu.org/software/hello/manual/gettext/Preparing-Strings.html
-> http://www.gnu.org/software/hello/manual/gettext/c_002dformat-Flag.html#c_002dformat-Flag
-
-other solution that I like even more (but I have a problem to
-implement): use --flag=_:1:pass-c-format . So all strings will be
-c-format and msgfmt will check the number of parameters (even if the
-string doesn't have %C, will be c-format and msgfmt should complain if
-msgstr has a new %C)
--- 
-Carles Pina i Estany
-	http://pinux.info
+Ok, makes sense, thanks for explaining.
 
 
