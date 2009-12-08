@@ -1,58 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NHnk6-0007Ed-UM
-	for mharc-grub-devel@gnu.org; Mon, 07 Dec 2009 19:15:51 -0500
+	id 1NHnkh-00082Y-Ip
+	for mharc-grub-devel@gnu.org; Mon, 07 Dec 2009 19:16:27 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NHnk3-0007AO-Hv
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 19:15:47 -0500
+	id 1NHnkf-00080H-AZ
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 19:16:25 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NHnjx-000740-FO
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 19:15:45 -0500
-Received: from [199.232.76.173] (port=38939 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NHnjx-00073r-9d
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 19:15:41 -0500
-Received: from ey-out-1920.google.com ([74.125.78.149]:65036)
+	id 1NHnka-0007tc-8K
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 19:16:24 -0500
+Received: from [199.232.76.173] (port=38954 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NHnka-0007tM-11
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 19:16:20 -0500
+Received: from smarthost02.mail.zen.net.uk ([212.23.3.141]:56196)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1NHnjx-0008JT-BV
-	for grub-devel@gnu.org; Mon, 07 Dec 2009 19:15:41 -0500
-Received: by ey-out-1920.google.com with SMTP id 4so537023eyg.34
-	for <grub-devel@gnu.org>; Mon, 07 Dec 2009 16:15:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:x-enigmail-version:content-type;
-	bh=8Oy8eEefm6OmZz02j7Rsf8tXeSF2shJ6mEGcfqF7zmA=;
-	b=aQcDl3vLNfL2rqHpAnQ4vSowwlQ3F0hEZQk3NA5Oqx/uXLsYsMMMktgth8MIGeN3ke
-	4+/nrjb2/iRiYmKeG8hZdI8dT/HYK7T+jPkxM8K4LHux8fK+siFA3wy/WXXt8MhdLIhg
-	qcw8XPo8+d+4lC7zAw3rXCQmyHxNZX+/Vu/gQ=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=EQKZcAz/8y4l552UeZEr06Sj3F7NqidSHqgZ50ugvONBnxawV7Ht+UCFpvKrTgaDwT
-	Qaf8U5njr4AkOueU0L4d1emKoisZeG43uyhb9gWqRh/XMGmKJuVoYM509amXOJty2dgW
-	+fY71mJMODJJbFWW0dlIYEMZVjsh6NiQ4i7lA=
-Received: by 10.213.98.140 with SMTP id q12mr311634ebn.1.1260231339976;
-	Mon, 07 Dec 2009 16:15:39 -0800 (PST)
-Received: from debian.bg45.phnet (gprs01.swisscom-mobile.ch [193.247.250.1])
-	by mx.google.com with ESMTPS id 16sm92246ewy.6.2009.12.07.16.15.38
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Mon, 07 Dec 2009 16:15:39 -0800 (PST)
-Message-ID: <4B1D9AA2.6060505@gmail.com>
-Date: Tue, 08 Dec 2009 01:15:30 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
-MIME-Version: 1.0
+	(envelope-from <cjwatson@ubuntu.com>) id 1NHnka-0008Mq-5t
+	for grub-devel@gnu.org; Mon, 07 Dec 2009 19:16:20 -0500
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost02.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1NHnkW-0000aq-Sd
+	for grub-devel@gnu.org; Tue, 08 Dec 2009 00:16:19 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) for grub-devel@gnu.org
+	id 1NHnkP-0003Hc-00; Tue, 08 Dec 2009 00:16:09 +0000
+Date: Tue, 8 Dec 2009 00:16:09 +0000
+From: Colin Watson <cjwatson@ubuntu.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <20091207140923.GA6439@riva.ucam.org>
-	<4B1D7C04.1000503@gmail.com>	<20091207231203.GK6439@riva.ucam.org>	<20091207233836.GA10791@riva.ucam.org>
-	<4B1D96E0.1020004@gmail.com> <20091208001033.GQ6439@riva.ucam.org>
-In-Reply-To: <20091208001033.GQ6439@riva.ucam.org>
-X-Enigmail-Version: 0.95.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig3DFD659047D510B6CADCC7A0"
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Build failures on Ubuntu due to gettext
+Message-ID: <20091208001609.GR6439@riva.ucam.org>
+References: <4B1D3D7E.5000909@gmail.com> <4B1D5C89.8080104@gmail.com>
+	<4B1D6AB9.8070105@gmail.com> <4B1D8664.4070403@gmail.com>
+	<20091207235455.GL6439@riva.ucam.org> <4B1D9758.1020303@gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <4B1D9758.1020303@gmail.com>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost02-IP: [82.69.40.219]
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: autogen.sh warnings
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -65,57 +49,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 08 Dec 2009 00:15:48 -0000
+X-List-Received-Date: Tue, 08 Dec 2009 00:16:25 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig3DFD659047D510B6CADCC7A0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+On Tue, Dec 08, 2009 at 01:01:28AM +0100, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
+> Why can't Makefile.in moved to Makefile.am and then just let automake
+> mostly copy Makefile.am to Makefile.in ? (I'm automake newbie), just an idea
 
-Colin Watson wrote:
-> What on earth?! I said nothing of the kind! That would obviously be
-> completely insane.
-Sorry for having misunderstood you.
->  How did you arrive at that impression?
->  =20
-Extrapolation of proposed changes since a lot of patches in gettext
-threads were "samples".
-> My patch made the following transformation:
->
-> -  grub_printf (_("literal string"));
-> +  grub_printf ("%s", _("literal string"));
->
-> This was only necessary in five places, so I doubt that a function is
-> worth it.
->  =20
-Then it's not worth it. But again we haven't gettext'ized whole grub2
-yet to know for sure. Perhaps a macro so we can change it later if
-necessary?
-> Thanks,
->
->  =20
+I wouldn't recommend it. The syntax looks similar, but there are some
+slight differences, and Automake has its own ideas of what rules and
+variables you are and aren't allowed to override. Besides, there's quite
+a lot of stuff that Automake will output even with an entirely blank
+Makefile.am; I doubt it would be very much fun to try to merge that into
+the current Makefile.in without essentially doing a full port to
+Automake.
 
+(Now if only I had time to actually do such a port ...)
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
-
-
-
---------------enig3DFD659047D510B6CADCC7A0
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
-
-iF4EAREKAAYFAksdmqgACgkQNak7dOguQgnJPgEAp03wzpM3k8L1HheP87tUqNKE
-qoiZbLM6IqP5DM2tOTUA/R/sSIjQoxB5d3q5wcS8MnkEbKbw+bMP7cvj/kolYF9W
-=3a8x
------END PGP SIGNATURE-----
-
---------------enig3DFD659047D510B6CADCC7A0--
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
 
