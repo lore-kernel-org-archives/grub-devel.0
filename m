@@ -1,47 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NIMGD-0002A8-2u
-	for mharc-grub-devel@gnu.org; Wed, 09 Dec 2009 08:07:17 -0500
+	id 1NIUA5-00054v-6g
+	for mharc-grub-devel@gnu.org; Wed, 09 Dec 2009 16:33:29 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NIMGB-000283-4g
-	for grub-devel@gnu.org; Wed, 09 Dec 2009 08:07:15 -0500
+	id 1NIUA3-00053J-3s
+	for grub-devel@gnu.org; Wed, 09 Dec 2009 16:33:27 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NIMG5-00021b-IQ
-	for grub-devel@gnu.org; Wed, 09 Dec 2009 08:07:13 -0500
-Received: from [199.232.76.173] (port=48341 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NIMG5-00021V-FB
-	for grub-devel@gnu.org; Wed, 09 Dec 2009 08:07:09 -0500
-Received: from mail-pw0-f47.google.com ([209.85.160.47]:51076)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <nando4eva@gmail.com>) id 1NIMG4-0007Xq-Ti
-	for grub-devel@gnu.org; Wed, 09 Dec 2009 08:07:09 -0500
-Received: by pwi1 with SMTP id 1so1898526pwi.26
-	for <grub-devel@gnu.org>; Wed, 09 Dec 2009 05:07:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type;
-	bh=ZncbBvwjd1SPIPXwMPojNt2oa+OTa3heV0tvyVs5QNA=;
-	b=QyR3Ae7e6iXWurbFCebBLPPJ2gBJ6Zvy6hX4Im5n120wnntIqY0eDr4+gnkkhZWfcO
-	z4CctE7bLJGFwkKN45VdX2nBJZKUTHWc+4GCbsszf7XaxPTHr3bjhqVd9AxnWMuf2aQP
-	SdoosSe5h72V5XGXvt4pWlTRAjVRL2Lsg9Ck8=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=uZwb8s1RLLJtuSnU7R4s6cX0qRVbcHtQLzwE/4aTQRl9Pc1xNZMmdZ58tpYKSazfEv
-	jJ59o/EClbNu5Qep98GRF62ecgl2oNVJbtRCa7TypOso3tGgLejawyoLEnT69DtKyAy3
-	PbR4GBu9hGwl5oqStuBsfqLjjICQ+vNHsdSHQ=
-MIME-Version: 1.0
-Received: by 10.142.6.20 with SMTP id 20mr1189919wff.262.1260364027700; Wed, 
-	09 Dec 2009 05:07:07 -0800 (PST)
-In-Reply-To: <1NILvO-1xiLAG0@fwd04.aul.t-online.de>
-References: <4116f8730912090308r10531d96o62518575120dbcd8@mail.gmail.com>
-	<1NILvO-1xiLAG0@fwd04.aul.t-online.de>
-Date: Thu, 10 Dec 2009 00:07:07 +1100
-Message-ID: <4116f8730912090507v647ed1c4t5aea64119cd74a2e@mail.gmail.com>
-From: Nando <nando4eva@gmail.com>
+	id 1NIU9y-00052B-HH
+	for grub-devel@gnu.org; Wed, 09 Dec 2009 16:33:26 -0500
+Received: from [199.232.76.173] (port=40248 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NIU9y-000528-BU
+	for grub-devel@gnu.org; Wed, 09 Dec 2009 16:33:22 -0500
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:37682 helo=aybabtu.com)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh-ml@aybabtu.com>) id 1NIU9x-0001EJ-Tw
+	for grub-devel@gnu.org; Wed, 09 Dec 2009 16:33:22 -0500
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh-ml@aybabtu.com>) id 1NIU9s-0003BA-Rl
+	for grub-devel@gnu.org; Wed, 09 Dec 2009 22:33:18 +0100
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh-ml@aybabtu.com>) id 1NIU9n-0001qr-Vo
+	for grub-devel@gnu.org; Wed, 09 Dec 2009 22:33:11 +0100
+Date: Wed, 9 Dec 2009 22:33:11 +0100
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=00504502b22e28a655047a4b5eb6
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Easy grub2 installation for non Linux (Windows) systems?
+Message-ID: <20091209213311.GA7093@thorin>
+References: <20090902014939.GM13423@riva.ucam.org>
+	<87vdjyac8a.wl%neal@walfield.org>
+	<20091207164824.GF6439@riva.ucam.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20091207164824.GF6439@riva.ucam.org>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] Introduce xasprintf
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,86 +51,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 09 Dec 2009 13:07:15 -0000
+X-List-Received-Date: Wed, 09 Dec 2009 21:33:27 -0000
 
---00504502b22e28a655047a4b5eb6
-Content-Type: text/plain; charset=ISO-8859-1
+On Mon, Dec 07, 2009 at 04:48:24PM +0000, Colin Watson wrote:
+> 
+> I agree it's suboptimal, but I'm not sure this is possible without
+> shipping our own vsprintf implementation, which I would like to avoid
+> (gnulib does this properly, but it's much larger).
 
-Hi Christian,
+For util/ code size is not such a big deal.  Maintainability is much more
+important.
 
-Thank you. I'll keep an eye open for the 1.97 Cygwin package.
+If you need more Gnulib modules added, just let me know;  there's no problem
+with importing more of it.
 
-Regards,
-Nando
+-- 
+Robert Millan
 
-On Wed, Dec 9, 2009 at 11:45 PM, Christian Franke <
-Christian.Franke@t-online.de> wrote:
-
-> Nando wrote:
-> > For non Linux users, it is possible to load the grub2 package and
-> > modules on an ntfs filesystem? ...
-> >
->
-> Yes, GRUB 1.97 builds and runs out-of-the-box on Cygwin.
-> (Note: requires previous binutils-20080624-2 due to a regression in ld
-> from binutils-2.19.51-1)
->
-> 1.96 is available as a Cygwin package, 1.97 will be provided when
-> binutils regression is fixed.
->
-> --
-> Regards,
-> Christian Franke
->
->
->
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
-
---00504502b22e28a655047a4b5eb6
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-
-Hi Christian,<br><br>Thank you. I&#39;ll keep an eye open for the 1.97 Cygw=
-in package.<br><br>Regards,<br>Nando<br><br><div class=3D"gmail_quote">On W=
-ed, Dec 9, 2009 at 11:45 PM, Christian Franke <span dir=3D"ltr">&lt;<a href=
-=3D"mailto:Christian.Franke@t-online.de" target=3D"_blank">Christian.Franke=
-@t-online.de</a>&gt;</span> wrote:<br>
-<blockquote class=3D"gmail_quote" style=3D"border-left: 1px solid rgb(204, =
-204, 204); margin: 0pt 0pt 0pt 0.8ex; padding-left: 1ex;">
-<div>Nando wrote:<br>
-&gt; For non Linux users, it is possible to load the grub2 package and<br>
-</div>&gt; modules on an ntfs filesystem? ...<br>
-&gt;<br>
-<br>
-Yes, GRUB 1.97 builds and runs out-of-the-box on Cygwin.<br>
-(Note: requires previous binutils-20080624-2 due to a regression in ld<br>
-from binutils-2.19.51-1)<br>
-<br>
-1.96 is available as a Cygwin package, 1.97 will be provided when<br>
-binutils regression is fixed.<br>
-<br>
---<br>
-Regards,<br>
-Christian Franke<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
-/a><br>
-<a href=3D"http://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bla=
-nk">http://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
-</blockquote></div><br>
-
---00504502b22e28a655047a4b5eb6--
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
