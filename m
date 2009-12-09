@@ -1,48 +1,56 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NIVgm-0005uA-9Q
-	for mharc-grub-devel@gnu.org; Wed, 09 Dec 2009 18:11:20 -0500
+	id 1NIVxS-0005CV-Uj
+	for mharc-grub-devel@gnu.org; Wed, 09 Dec 2009 18:28:34 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NIVgk-0005sM-CS
-	for grub-devel@gnu.org; Wed, 09 Dec 2009 18:11:18 -0500
+	id 1NIVxQ-0005C5-Lb
+	for grub-devel@gnu.org; Wed, 09 Dec 2009 18:28:32 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NIVgf-0005nV-NC
-	for grub-devel@gnu.org; Wed, 09 Dec 2009 18:11:18 -0500
-Received: from [199.232.76.173] (port=47937 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NIVgf-0005nK-JF
-	for grub-devel@gnu.org; Wed, 09 Dec 2009 18:11:13 -0500
-Received: from mail-fx0-f213.google.com ([209.85.220.213]:37128)
+	id 1NIVxL-0005Ao-PY
+	for grub-devel@gnu.org; Wed, 09 Dec 2009 18:28:31 -0500
+Received: from [199.232.76.173] (port=42210 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NIVxL-0005Ai-HH
+	for grub-devel@gnu.org; Wed, 09 Dec 2009 18:28:27 -0500
+Received: from mail-yw0-f196.google.com ([209.85.211.196]:38111)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <richardvoigt@gmail.com>) id 1NIVgf-0001l8-0L
-	for grub-devel@gnu.org; Wed, 09 Dec 2009 18:11:13 -0500
-Received: by fxm5 with SMTP id 5so7369331fxm.8
-	for <grub-devel@gnu.org>; Wed, 09 Dec 2009 15:11:11 -0800 (PST)
+	(envelope-from <bruce.dubbs@gmail.com>) id 1NIVxL-00042x-7a
+	for grub-devel@gnu.org; Wed, 09 Dec 2009 18:28:27 -0500
+Received: by ywh34 with SMTP id 34so6955184ywh.1
+	for <grub-devel@gnu.org>; Wed, 09 Dec 2009 15:28:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=7Slk18qT3N1V2g49rfKWpVW1Q/bltNquKa8fXrwMJxI=;
-	b=lz9cJaNnPqszV9QACM6+9GGQPDdu3xTD8clqVNToD+63SGJi1zG1FV+WV0M5z1tnNr
-	Vv6yM0CVlNbyZHcPqkb9kbC4aRMFdKpxXt6gQxmq4Ekuq8+HOF3L4RwEn0IoQVWTv36q
-	3C4NOJWlRGVVOBzlNr+mFwlPB8ScF5LqJl0pI=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
 	:content-type:content-transfer-encoding;
-	b=SNtTD1XXf5qqiBLB1dB4JxmOX4BiJ7SfrFKDE6IVlFGNn9WNs17VdDZEfOYtiJFKdS
-	FS0QZy448gAzxDRqEO4XPyS4ebaf/gHAiVdORC2Xh8d+BZfHpXV0u/YmywUBNZo0ErqE
-	SgR390R4nmuVaPTrGnnXPriGK4zaQh0Je6lz4=
+	bh=n2fyA38BgB/awQruYOhmxiHtRr4x28OR1ofG7GBOEAc=;
+	b=sr8JAEihAG5fH6mlP5Dz4Ez6EMqGcZFFg6OHwi0gQdqZ7m/T37hEXgCdpSGtNF7YfW
+	13BfW5gHgYFUbJIeeFQ3ce/KU9m4kYXrdgR6e7VfavPFqerm4Kf2b/7PVN9GNmq3Kwbm
+	PIatgKwhWVKS1dauynldohi6BBq3N2L07XlUw=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	b=KFFJ4vb4HTud6pi5aQnTz/49DWktlQ76LXOS81p2wQB6RNtJBb/7WN9anKHlDBI3Vm
+	O2ht4GXrE8b7mVMi4JSdCZMdOKWTB9mxrb2j7PHu+212qVHt86ODf8RB4H96Em1j6QXJ
+	+hCFHv4jk4ICFcIXd/POHAlRpFE5RJGL308v8=
+Received: by 10.90.10.40 with SMTP id 40mr4896885agj.85.1260401303220;
+	Wed, 09 Dec 2009 15:28:23 -0800 (PST)
+Received: from ?192.168.0.75? (cpe-66-69-97-231.satx.res.rr.com [66.69.97.231])
+	by mx.google.com with ESMTPS id 14sm140926gxk.2.2009.12.09.15.28.22
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Wed, 09 Dec 2009 15:28:22 -0800 (PST)
+Message-ID: <4B203295.2020102@gmail.com>
+Date: Wed, 09 Dec 2009 17:28:21 -0600
+From: Bruce Dubbs <bruce.dubbs@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
+	rv:1.8.1.16) Gecko/20080722 SeaMonkey/1.1.11
 MIME-Version: 1.0
-Received: by 10.239.168.213 with SMTP id l21mr1088144hbe.26.1260400271149; 
-	Wed, 09 Dec 2009 15:11:11 -0800 (PST)
-In-Reply-To: <20091206182533.GB15091@pina.cat>
-References: <20091206182533.GB15091@pina.cat>
-Date: Wed, 9 Dec 2009 17:11:11 -0600
-Message-ID: <2e59e6970912091511g93a7716kacea87ef35b1b01f@mail.gmail.com>
-From: "richardvoigt@gmail.com" <richardvoigt@gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+References: <4B1D3D7E.5000909@gmail.com>	<20091207192128.GG6439@riva.ucam.org>
+	<20091209215253.GH7093@thorin>	<4B20225C.40807@gmail.com>
+	<1260398055.2881.14.camel@fz.local>
+In-Reply-To: <1260398055.2881.14.camel@fz.local>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: gettext: commands/hdparm.c
+Subject: Re: autogen.sh warnings
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,52 +63,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 09 Dec 2009 23:11:18 -0000
+X-List-Received-Date: Wed, 09 Dec 2009 23:28:33 -0000
 
-On Sun, Dec 6, 2009 at 12:25 PM, Carles Pina i Estany <carles@pina.cat> wro=
-te:
->
-> Hello,
->
-> commands/hdparm.c has some grub_printf's:
-> =C2=A0grub_printf ("Model: =C2=A0 =C2=A0\"%.40s\"\n", le16_to_char (tmp, =
-&idw[27], 40));
-> =C2=A0grub_printf ("Firmware: \"%.8s\"\n", =C2=A0le16_to_char (tmp, &idw[=
-23], 8));
-> =C2=A0grub_printf ("Serial: =C2=A0 \"%.20s\"\n", le16_to_char (tmp, &idw[=
-10], 20));
->
-> To have a proper alignment it needs to code something (dynamic "tab").
->
-> I could change it to:
-> =C2=A0grub_printf (_("Model:\t\"%.40s\"\n"), le16_to_char (tmp, &idw[27],=
- 40));
-> =C2=A0grub_printf (_("Firmware:\t\"%.8s\"\n"), =C2=A0le16_to_char (tmp, &=
-idw[23], 8));
-> =C2=A0grub_printf (_("Serial:\t\"%.20s\"\n"), le16_to_char (tmp, &idw[10]=
-, 20));
->
-> Or just don't translate Model/Firmware/Serial (leave like it's now)
->
-> Or do the dynamic coding that maybe it's not needed...
->
-> Thoughts?
+Felix Zielcke wrote:
+> Am Mittwoch, den 09.12.2009, 16:19 -0600 schrieb Bruce Dubbs:
+>> config.guess, config.sub, missing, mkinstalldirs, and install-sh are 
+>> only copied from /usr/share/automake-<version> as a part of automake. 
+>> AFAICT, they are not used in GRUB.  I'm pretty sure they are the same
+>> on 
+>> all architectures, but I could be wrong about that. 
+> 
+> config.guess and config.sub are used by configure.
 
-How about using the string width specifier to control padding?
+Called yes, and it will give errors if not present, but is the output 
+used?  Looking at configure, I don't think so.
 
-grub_printf ("%20s \"%.40s\"\n", _("Model:"), le16_to_char (tmp, &idw[27], =
-40));
+> mkinstalldirs is used by the generated Makefile.
 
->
-> --
-> Carles Pina i Estany
-> =C2=A0 =C2=A0 =C2=A0 =C2=A0http://pinux.info
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+It looks like a part of the generated install and dist targets.  Looking 
+at the code of mkinstalldirs, it fundamentally does a mkdir -p.  It can 
+change the permissions of the final directory, but that is not used by 
+the Makefile.  It does do some cleanup for NextStep and OpenStep and 
+makes sure that GNU mkdir is used on Sun.   The odds this will change in 
+the future are very small.
+
+> Looks like configure checks if install-sh is there but except of this it
+> isn't used.
+
+> missing isn't used because we don't use automake and maintainer mode.
+
+Looks that way to me too.
+
+   -- Bruce
+
+P.S.  Some may ask why I am putting so much into the warnings generated 
+by the build process.  There are a few reasons.  First, I feel that 
+persistent warnings tend to make developers ignore ALL warnings and that 
+makes it very easy to miss something relevant.  Second, it gives new 
+developers a feeling that the original developers paid attention to 
+details and will give confidence that the rest of the package is 
+correct.  Third, it scratches an itch for me.  :)
 
 
