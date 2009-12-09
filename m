@@ -1,44 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NIVDZ-0005AS-FB
-	for mharc-grub-devel@gnu.org; Wed, 09 Dec 2009 17:41:09 -0500
+	id 1NIVSb-0005Cg-Bx
+	for mharc-grub-devel@gnu.org; Wed, 09 Dec 2009 17:56:41 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NIVDX-00057j-Hp
-	for grub-devel@gnu.org; Wed, 09 Dec 2009 17:41:07 -0500
+	id 1NIVSZ-0005CC-Ra
+	for grub-devel@gnu.org; Wed, 09 Dec 2009 17:56:39 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NIVDS-00052d-Fk
-	for grub-devel@gnu.org; Wed, 09 Dec 2009 17:41:07 -0500
-Received: from [199.232.76.173] (port=40506 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NIVDS-00052Q-A0
-	for grub-devel@gnu.org; Wed, 09 Dec 2009 17:41:02 -0500
-Received: from fmailhost06.isp.att.net ([207.115.11.56]:47282)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <hansolofalcon@worldnet.att.net>) id 1NIVDR-0007q2-RR
-	for grub-devel@gnu.org; Wed, 09 Dec 2009 17:41:02 -0500
-Received: from who8
-	(h-67-101-196-217.nycmny83.dynamic.covad.net[67.101.196.217])
-	by worldnet.att.net (frfwmhc06) with SMTP
-	id <20091209224058H0600ma26ve>; Wed, 9 Dec 2009 22:40:58 +0000
-X-Originating-IP: [67.101.196.217]
-From: "Gregg C Levine" <hansolofalcon@worldnet.att.net>
-To: "'The development of GNU GRUB'" <grub-devel@gnu.org>
-Date: Wed, 9 Dec 2009 17:40:56 -0500
-Message-ID: <EF25D415E0AF4253AA989703A2797E7E@who8>
+	id 1NIVSV-0005BV-1P
+	for grub-devel@gnu.org; Wed, 09 Dec 2009 17:56:39 -0500
+Received: from [199.232.76.173] (port=53430 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NIVSU-0005BS-Sh
+	for grub-devel@gnu.org; Wed, 09 Dec 2009 17:56:34 -0500
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:36340 helo=aybabtu.com)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh-ml@aybabtu.com>) id 1NIVSU-0000bQ-Dr
+	for grub-devel@gnu.org; Wed, 09 Dec 2009 17:56:34 -0500
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh-ml@aybabtu.com>) id 1NIVSS-0003Tm-39
+	for grub-devel@gnu.org; Wed, 09 Dec 2009 23:56:32 +0100
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh-ml@aybabtu.com>) id 1NIVSR-0002WT-Ia
+	for grub-devel@gnu.org; Wed, 09 Dec 2009 23:56:31 +0100
+Date: Wed, 9 Dec 2009 23:56:31 +0100
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Message-ID: <20091209225631.GA9442@thorin>
+References: <4B1D3D7E.5000909@gmail.com> <20091207192128.GG6439@riva.ucam.org>
+	<20091209215253.GH7093@thorin> <4B20225C.40807@gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain;
-	charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
-X-Priority: 3 (Normal)
-X-MSMail-Priority: Normal
-X-Mailer: Microsoft Outlook, Build 10.0.6856
-Importance: Normal
-X-MimeOLE: Produced By Microsoft MimeOLE V6.00.2900.5579
-Thread-index: Acp5GtteBu7scL2bSH+cAP3dNQyQWgABSt8g
-In-Reply-To: <20091209215827.GI7093@thorin>
-X-Message-Flag: By seeing this message your computer has become one with the
-	Force and is now a Dark Jedi!
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: RE: Easy grub2 installation for non Linux (Windows) systems?
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <4B20225C.40807@gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: autogen.sh warnings
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,79 +50,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 09 Dec 2009 22:41:07 -0000
+X-List-Received-Date: Wed, 09 Dec 2009 22:56:40 -0000
 
-Hello!
-No disrespect towards Nando, or you of course Robert, but is it possible
-that the author of this project may have made himself deliberately =
-unaware
-of the GPLv3 license, and wasn't aware that it became the licensing =
-scheme
-(or model) behind everything we do now?
+On Wed, Dec 09, 2009 at 04:19:08PM -0600, Bruce Dubbs wrote:
+> Robert Millan wrote:
+>> On Mon, Dec 07, 2009 at 07:21:28PM +0000, Colin Watson wrote:
+>>> On Mon, Dec 07, 2009 at 11:38:06AM -0600, Bruce Dubbs wrote:
+>>>> configure.ac:176: required file `./config.rpath' not found
+>>>>
+>>>> The can be fixed by `touch config.rpath`
+>>> configure does actually run this, so I'd recommend copying the file from
+>>> gettext or gnulib instead.
+>>
+>> config.{guess,sub} are automatically updated.  Can't config.rpath be
+>> handled the same way?
+>>
+>> In any case, this warning is harmless AFAICT.
+>
+> Yes, it is harmless, but removing it is just more professional.  I don't  
+> have a problem with suppressing specific warnings if they have been  
+> considered and found inappropriate.
+>
+> I'm pretty sure config.rpath only exists for ld.  There is is only used
+> when linking an ELF executable with shared objects.  Since GRUB doesn't  
+> create any libraries, then it is not appropriate.  An empty config.rpath  
+> is not unreasonable in this case.
 
-For example Nando does it say when he got it started? Next question is =
-of
-course, Robert when did the GPLv3 license become fact? Ideally this =
-would be
-the reasoning, both mine and the author's.
+I wouldn't spend a lot of time with this.  If you think it's better to
+remove the config.rpath warning, I don't mind.  If you find an easy way
+to have autogen.sh update it, all the better.  I'd just like to avoid the
+burden of perpetually updating this file by hand.
 
---
-Gregg C Levine hansolofalcon@worldnet.att.net
-"The Force will be with you always." Obi-Wan Kenobi
-=A0=20
+-- 
+Robert Millan
 
-
-> -----Original Message-----
-> From: grub-devel-bounces+hansolofalcon=3Dworldnet.att.net@gnu.org
-[mailto:grub-devel-
-> bounces+hansolofalcon=3Dworldnet.att.net@gnu.org] On Behalf Of Robert =
-Millan
-> Sent: Wednesday, December 09, 2009 4:58 PM
-> To: The development of GNU GRUB
-> Subject: Re: Easy grub2 installation for non Linux (Windows) systems?
->=20
-> On Wed, Dec 09, 2009 at 10:08:10PM +1100, Nando wrote:
-> > Hi Grub2 Development team,
-> >
-> > I've worked with a colleague to successfully implement ICHxM SMBUS =
-PLL
-> > overclocking using grub2 as described here:
-> > http://forum.notebookreview.com/showthread.php?p=3D5569693
-> >
-> > This is great as it means an overclocked CPU state from the =
-bootloader,
-> > providing a somewhat universal solution regardless of operating =
-system
-being
-> > used. The module developed 'setfsb.mod' I presume must exist on a =
-Linux
-> > partition.
-> >
-> > For non Linux users, it is possible to load the grub2 package and
-modules on
-> > an ntfs filesystem? If so, is there some easy to follow instructions =
-on
-how
-> > to go about doing that?
->=20
-> Hi,
->=20
-> Note that if you combine GRUB with GPLv2-only code, the resulting =
-binaries
-> aren't legally distributable.  If the copyright holders of this GPLv2 =
-code
-> did this on purpose to prevent GPLv3 programs from using it, there =
-isn't
-much
-> that can be done.
->=20
-> However, chances are they just didn't consider this situation, and =
-it's
-> probably no problem to them to have these files relicensed to
-GPLv2-or-later.
->=20
-> --
-> Robert Millan
-
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
