@@ -1,43 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NI9Sl-0007yb-70
-	for mharc-grub-devel@gnu.org; Tue, 08 Dec 2009 18:27:23 -0500
+	id 1NIKP4-0005lo-PY
+	for mharc-grub-devel@gnu.org; Wed, 09 Dec 2009 06:08:18 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NI9Si-0007vY-SS
-	for grub-devel@gnu.org; Tue, 08 Dec 2009 18:27:20 -0500
+	id 1NIKP2-0005kZ-HX
+	for grub-devel@gnu.org; Wed, 09 Dec 2009 06:08:16 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NI9Sf-0007qD-2J
-	for grub-devel@gnu.org; Tue, 08 Dec 2009 18:27:20 -0500
-Received: from [199.232.76.173] (port=45608 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NI9Se-0007pQ-CJ
-	for grub-devel@gnu.org; Tue, 08 Dec 2009 18:27:16 -0500
-Received: from mail-pw0-f47.google.com ([209.85.160.47]:64444)
+	id 1NIKOx-0005h6-LZ
+	for grub-devel@gnu.org; Wed, 09 Dec 2009 06:08:15 -0500
+Received: from [199.232.76.173] (port=54292 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NIKOx-0005gz-AS
+	for grub-devel@gnu.org; Wed, 09 Dec 2009 06:08:11 -0500
+Received: from mail-px0-f183.google.com ([209.85.216.183]:53488)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <nando4eva@gmail.com>) id 1NI9Se-0006ga-5v
-	for grub-devel@gnu.org; Tue, 08 Dec 2009 18:27:16 -0500
-Received: by pwi1 with SMTP id 1so1466618pwi.26
-	for <grub-devel@gnu.org>; Tue, 08 Dec 2009 15:27:14 -0800 (PST)
+	(envelope-from <nando4eva@gmail.com>) id 1NIKOw-0002dH-RF
+	for grub-devel@gnu.org; Wed, 09 Dec 2009 06:08:11 -0500
+Received: by pxi13 with SMTP id 13so3630417pxi.24
+	for <grub-devel@gnu.org>; Wed, 09 Dec 2009 03:08:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:date:message-id:subject
 	:from:to:content-type;
-	bh=G1LySLLiDh/vE1LKjbTTHpVFO/mKohoATuFuGQwQOms=;
-	b=pDLNMH6ILMMMetxlJ9mUZ5mwaIKHchn+1nzp07OKV2UDtxOftcJnSDvuN3Mek8noMN
-	tSyQEKf8bVAm8aaJQQ5ohWn/LqCMwD35cIE/IpkFmEsbDzaMI3/F8gwk3w4tNG0XFyY/
-	4EG/I/CPdHxY7tlCBae508cF1kE+j+WNGcNjg=
+	bh=zZzy6clTaHYBCFtjiJ+9ibgtaUImviPMy21Oiw6LYiE=;
+	b=RCI3LeOYmasxioN8nrrENd2FhnBZ9NURqdYLYe9QeHxp5yceOrQDaYFKMlDBQcbRHA
+	pi2fKY2VxQig3wohju/L/EWmf9Z94vWqV3bwvyym+7OmE/PyjhcIebbVQzNqDWmHPUhz
+	uuyD22VSLgo5dTioqLqLpG/F3epg9kR5m7OHc=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:date:message-id:subject:from:to:content-type;
-	b=nWNvytYV+xXmF99r1ZwIMOWBDYY3WZzqhzDmK28Zv45alTRzaji/N2BacgbmqsbN8W
-	Hou1dxxN+g+x8pAQzVWlJC3TdeJj67UnCrsJ9R1ykKoLn6kDLW8OaTtDMqqA10Ihu73W
-	wZag67sd4JE43Hux4cBJMNuc/2uGHZL/iFM3s=
+	b=QBItlpviRqJD8AnE6FsShE1yI7WfSy4cNfXDFpGARnTuXQEfvv72XGnFpt9CMSWoWW
+	2lx0ziNHhw+SQErKWHqXhtCPEHoYidmpykozPhT6C2leEzep68gPlETzlYLr5/YnY+6T
+	zXHKntW6zB2q+yqQ5t4W2nsRzUYT8mkaiQ1ZI=
 MIME-Version: 1.0
-Received: by 10.142.8.9 with SMTP id 9mr912276wfh.67.1260314834685; Tue, 08 
-	Dec 2009 15:27:14 -0800 (PST)
-Date: Wed, 9 Dec 2009 10:27:14 +1100
-Message-ID: <4116f8730912081527x68a1b08fna00a51c761814e46@mail.gmail.com>
+Received: by 10.143.20.10 with SMTP id x10mr1073485wfi.224.1260356890096; Wed, 
+	09 Dec 2009 03:08:10 -0800 (PST)
+Date: Wed, 9 Dec 2009 22:08:10 +1100
+Message-ID: <4116f8730912090308r10531d96o62518575120dbcd8@mail.gmail.com>
 From: Nando <nando4eva@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=00504502ae3906cfbe047a3feaf1
+Content-Type: multipart/alternative; boundary=00504502cbe9b973c6047a49b4c0
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Request: hdparm module with -X <transfer mode>
+Subject: Easy grub2 installation for non Linux (Windows) systems?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,45 +50,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 08 Dec 2009 23:27:21 -0000
+X-List-Received-Date: Wed, 09 Dec 2009 11:08:17 -0000
 
---00504502ae3906cfbe047a3feaf1
+--00504502cbe9b973c6047a49b4c0
 Content-Type: text/plain; charset=ISO-8859-1
 
-Hi Grub2 Devel team,
+Hi Grub2 Development team,
 
-I was pleasantly surprised when I saw a hdparm module as part of grub2. So I
-tried the -X <transfer mode> parameter as is provided by the linux command
-line finding it isn't implemented. eg:
+I've worked with a colleague to successfully implement ICHxM SMBUS PLL
+overclocking using grub2 as described here:
+http://forum.notebookreview.com/showthread.php?p=5569693
 
-# hdparm -X udma5 /dev/sda
+This is great as it means an overclocked CPU state from the bootloader,
+providing a somewhat universal solution regardless of operating system being
+used. The module developed 'setfsb.mod' I presume must exist on a Linux
+partition.
 
-Can the development team consider adding this feature? A number of ppl's
-bios is incorrectly setting interfaces to UDMA2/MDMA2, particularly on pata
-optical drive interfaces which users are using a 2.5" HDDs instead via an
-optical bay caddy. The workaround being to wait for a (slow) Linux/Windows
-boot and then typing the above commandline. Doing this at the grub2
-bootloader level being more preferable.
+For non Linux users, it is possible to load the grub2 package and modules on
+an ntfs filesystem? If so, is there some easy to follow instructions on how
+to go about doing that?
 
 Nando
 
---00504502ae3906cfbe047a3feaf1
+--00504502cbe9b973c6047a49b4c0
 Content-Type: text/html; charset=ISO-8859-1
 Content-Transfer-Encoding: quoted-printable
 
-Hi Grub2 Devel team,<br><br>I was pleasantly surprised when I saw a hdparm =
-module as part of grub2. So I tried the -X &lt;transfer mode&gt; parameter =
-as is provided by the linux command line finding it isn&#39;t implemented. =
-eg:<br>
-<br># hdparm -X udma5 /dev/sda<br><br>Can the development team consider add=
-ing this feature? A number of ppl&#39;s bios is incorrectly setting interfa=
-ces to UDMA2/MDMA2, particularly on pata optical drive interfaces which use=
-rs are using a 2.5&quot; HDDs instead via an optical bay caddy. The workaro=
-und being to wait for a (slow) Linux/Windows boot and then typing the above=
- commandline. Doing this at the grub2 bootloader level being more preferabl=
-e.<br>
-<br>Nando<br>
+Hi Grub2 Development team,<br><br>I&#39;ve worked with a colleague to succe=
+ssfully implement ICHxM SMBUS PLL overclocking using grub2 as described her=
+e: <a href=3D"http://forum.notebookreview.com/showthread.php?p=3D5569693">h=
+ttp://forum.notebookreview.com/showthread.php?p=3D5569693</a><br>
+<br>This is great as it means an overclocked CPU state from the bootloader,=
+ providing a somewhat universal solution regardless of operating system bei=
+ng used. The module developed &#39;setfsb.mod&#39; I presume must exist on =
+a Linux partition. <br>
+<br>For non Linux users, it is possible to load the grub2 package and modul=
+es on an ntfs filesystem? If so, is there some easy to follow instructions =
+on how to go about doing that?<br><br>Nando<br>
 
---00504502ae3906cfbe047a3feaf1--
+--00504502cbe9b973c6047a49b4c0--
 
 
