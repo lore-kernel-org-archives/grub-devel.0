@@ -1,40 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NIV74-0006f4-FM
-	for mharc-grub-devel@gnu.org; Wed, 09 Dec 2009 17:34:26 -0500
+	id 1NIVDZ-0005AS-FB
+	for mharc-grub-devel@gnu.org; Wed, 09 Dec 2009 17:41:09 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NIV73-0006dh-Bl
-	for grub-devel@gnu.org; Wed, 09 Dec 2009 17:34:25 -0500
+	id 1NIVDX-00057j-Hp
+	for grub-devel@gnu.org; Wed, 09 Dec 2009 17:41:07 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NIV6y-0006ZP-Pz
-	for grub-devel@gnu.org; Wed, 09 Dec 2009 17:34:24 -0500
-Received: from [199.232.76.173] (port=59302 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NIV6y-0006ZF-LO
-	for grub-devel@gnu.org; Wed, 09 Dec 2009 17:34:20 -0500
-Received: from moutng.kundenserver.de ([212.227.17.8]:50969)
+	id 1NIVDS-00052d-Fk
+	for grub-devel@gnu.org; Wed, 09 Dec 2009 17:41:07 -0500
+Received: from [199.232.76.173] (port=40506 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NIVDS-00052Q-A0
+	for grub-devel@gnu.org; Wed, 09 Dec 2009 17:41:02 -0500
+Received: from fmailhost06.isp.att.net ([207.115.11.56]:47282)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1NIV6x-0007IY-UO
-	for grub-devel@gnu.org; Wed, 09 Dec 2009 17:34:20 -0500
-Received: from [85.180.4.144] (e180004144.adsl.alicedsl.de [85.180.4.144])
-	by mrelayeu.kundenserver.de (node=mrbap0) with ESMTP (Nemesis)
-	id 0LnDv3-1NzpY536dh-00hzZ2; Wed, 09 Dec 2009 23:34:16 +0100
-From: Felix Zielcke <fzielcke@z-51.de>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-In-Reply-To: <4B20225C.40807@gmail.com>
-References: <4B1D3D7E.5000909@gmail.com>
-	<20091207192128.GG6439@riva.ucam.org> <20091209215253.GH7093@thorin>
-	<4B20225C.40807@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Date: Wed, 09 Dec 2009 23:34:15 +0100
-Message-ID: <1260398055.2881.14.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.29.3 
-Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX18AdvIElu4HVQydqLVq6bD2MJdplibDcLGKDLj
-	0ljqFWnoH3rH/IxVyf5WLUxnSqSSS2loVBmX8ReYINI4PYIyaV
-	bNe17MydzeUSlf8z117QAdp8HlHHUFg
+	(envelope-from <hansolofalcon@worldnet.att.net>) id 1NIVDR-0007q2-RR
+	for grub-devel@gnu.org; Wed, 09 Dec 2009 17:41:02 -0500
+Received: from who8
+	(h-67-101-196-217.nycmny83.dynamic.covad.net[67.101.196.217])
+	by worldnet.att.net (frfwmhc06) with SMTP
+	id <20091209224058H0600ma26ve>; Wed, 9 Dec 2009 22:40:58 +0000
+X-Originating-IP: [67.101.196.217]
+From: "Gregg C Levine" <hansolofalcon@worldnet.att.net>
+To: "'The development of GNU GRUB'" <grub-devel@gnu.org>
+Date: Wed, 9 Dec 2009 17:40:56 -0500
+Message-ID: <EF25D415E0AF4253AA989703A2797E7E@who8>
+MIME-Version: 1.0
+Content-Type: text/plain;
+	charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
+X-Priority: 3 (Normal)
+X-MSMail-Priority: Normal
+X-Mailer: Microsoft Outlook, Build 10.0.6856
+Importance: Normal
+X-MimeOLE: Produced By Microsoft MimeOLE V6.00.2900.5579
+Thread-index: Acp5GtteBu7scL2bSH+cAP3dNQyQWgABSt8g
+In-Reply-To: <20091209215827.GI7093@thorin>
+X-Message-Flag: By seeing this message your computer has become one with the
+	Force and is now a Dark Jedi!
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: autogen.sh warnings
+Subject: RE: Easy grub2 installation for non Linux (Windows) systems?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,23 +51,79 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 09 Dec 2009 22:34:25 -0000
+X-List-Received-Date: Wed, 09 Dec 2009 22:41:07 -0000
 
-Am Mittwoch, den 09.12.2009, 16:19 -0600 schrieb Bruce Dubbs:
-> config.guess, config.sub, missing, mkinstalldirs, and install-sh are 
-> only copied from /usr/share/automake-<version> as a part of automake. 
-> AFAICT, they are not used in GRUB.  I'm pretty sure they are the same
-> on 
-> all architectures, but I could be wrong about that. 
+Hello!
+No disrespect towards Nando, or you of course Robert, but is it possible
+that the author of this project may have made himself deliberately =
+unaware
+of the GPLv3 license, and wasn't aware that it became the licensing =
+scheme
+(or model) behind everything we do now?
 
-config.guess and config.sub are used by configure.
-mkinstalldirs is used by the generated Makefile.
-Looks like configure checks if install-sh is there but except of this it
-isn't used.
-missing isn't used because we don't use automake and maintainer mode.
--- 
-Felix Zielcke
-Proud Debian Maintainer and GNU GRUB developer
+For example Nando does it say when he got it started? Next question is =
+of
+course, Robert when did the GPLv3 license become fact? Ideally this =
+would be
+the reasoning, both mine and the author's.
+
+--
+Gregg C Levine hansolofalcon@worldnet.att.net
+"The Force will be with you always." Obi-Wan Kenobi
+=A0=20
+
+
+> -----Original Message-----
+> From: grub-devel-bounces+hansolofalcon=3Dworldnet.att.net@gnu.org
+[mailto:grub-devel-
+> bounces+hansolofalcon=3Dworldnet.att.net@gnu.org] On Behalf Of Robert =
+Millan
+> Sent: Wednesday, December 09, 2009 4:58 PM
+> To: The development of GNU GRUB
+> Subject: Re: Easy grub2 installation for non Linux (Windows) systems?
+>=20
+> On Wed, Dec 09, 2009 at 10:08:10PM +1100, Nando wrote:
+> > Hi Grub2 Development team,
+> >
+> > I've worked with a colleague to successfully implement ICHxM SMBUS =
+PLL
+> > overclocking using grub2 as described here:
+> > http://forum.notebookreview.com/showthread.php?p=3D5569693
+> >
+> > This is great as it means an overclocked CPU state from the =
+bootloader,
+> > providing a somewhat universal solution regardless of operating =
+system
+being
+> > used. The module developed 'setfsb.mod' I presume must exist on a =
+Linux
+> > partition.
+> >
+> > For non Linux users, it is possible to load the grub2 package and
+modules on
+> > an ntfs filesystem? If so, is there some easy to follow instructions =
+on
+how
+> > to go about doing that?
+>=20
+> Hi,
+>=20
+> Note that if you combine GRUB with GPLv2-only code, the resulting =
+binaries
+> aren't legally distributable.  If the copyright holders of this GPLv2 =
+code
+> did this on purpose to prevent GPLv3 programs from using it, there =
+isn't
+much
+> that can be done.
+>=20
+> However, chances are they just didn't consider this situation, and =
+it's
+> probably no problem to them to have these files relicensed to
+GPLv2-or-later.
+>=20
+> --
+> Robert Millan
 
 
 
