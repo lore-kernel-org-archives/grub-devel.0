@@ -1,53 +1,29 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NIhRI-0003MH-95
-	for mharc-grub-devel@gnu.org; Thu, 10 Dec 2009 06:44:08 -0500
+	id 1NIhZ8-0001G8-06
+	for mharc-grub-devel@gnu.org; Thu, 10 Dec 2009 06:52:14 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NIhRF-0003Jj-VA
-	for grub-devel@gnu.org; Thu, 10 Dec 2009 06:44:05 -0500
+	id 1NIhZ5-0001Ep-0G
+	for grub-devel@gnu.org; Thu, 10 Dec 2009 06:52:11 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NIhRB-0003GA-1n
-	for grub-devel@gnu.org; Thu, 10 Dec 2009 06:44:05 -0500
-Received: from [199.232.76.173] (port=58079 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NIhRA-0003Fo-NL
-	for grub-devel@gnu.org; Thu, 10 Dec 2009 06:44:00 -0500
-Received: from sca-es-mail-2.sun.com ([192.18.43.133]:45365)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24) (Exim 4.60)
-	(envelope-from <Seth.Goldberg@Sun.COM>) id 1NIhRA-000819-D2
-	for grub-devel@gnu.org; Thu, 10 Dec 2009 06:44:00 -0500
-Received: from fe-sfbay-09.sun.com ([192.18.43.129])
-	by sca-es-mail-2.sun.com (8.13.7+Sun/8.12.9) with ESMTP id
-	nBABhvv3019293
-	for <grub-devel@gnu.org>; Thu, 10 Dec 2009 03:43:58 -0800 (PST)
-MIME-version: 1.0
-Content-type: multipart/mixed; boundary="Boundary_(ID_2+h5q99qGcPSOJhwkelyMw)"
-Received: from conversion-daemon.fe-sfbay-09.sun.com by fe-sfbay-09.sun.com
-	(Sun Java(tm) System Messaging Server 7u2-7.04 64bit (built Jul 2
-	2009))
-	id <0KUF00E00PX55Z00@fe-sfbay-09.sun.com> for grub-devel@gnu.org; Thu,
-	10 Dec 2009 03:43:57 -0800 (PST)
-Received: from kasha ([unknown] [10.1.48.74])
-	by fe-sfbay-09.sun.com (Sun Java(tm) System Messaging Server 7u2-7.04
-	64bit (built Jul 2 2009)) with ESMTPSA id
-	<0KUF00ANBPX9ND10@fe-sfbay-09.sun.com> for
-	grub-devel@gnu.org; Thu, 10 Dec 2009 03:43:57 -0800 (PST)
-Date: Thu, 10 Dec 2009 03:43:55 -0800 (PST)
-From: Seth Goldberg <Seth.Goldberg@Sun.COM>
-In-reply-to: <d019d53c0912092315w61ae25c1xc48fda0fa57e444@mail.gmail.com>
-Sender: Seth.Goldberg@Sun.COM
-X-X-Sender: sethg@"bergsoft.West.Sun.COM."
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-id: <alpine.GSO.2.00.0912100343480.1811@oretfbsg.Jrfg.Fha.PBZ>
-References: <20091206131026.GA24598@thorin>
-	<20091206.172252.144134315.davem@davemloft.net>
-	<20091207140516.GE5895@thorin>
-	<20091207.115033.240951842.davem@davemloft.net>
-	<20091207202339.GA10277@thorin> <4B1D7267.3080301@gmail.com>
-	<20091209214516.GE7093@thorin>
-	<d019d53c0912092315w61ae25c1xc48fda0fa57e444@mail.gmail.com>
-User-Agent: Alpine 2.00 (GSO 1167 2008-08-23)
-X-detected-operating-system: by monty-python.gnu.org: Solaris 10 (beta)
-Subject: Re: Broken common.rmk change
+	id 1NIhZ0-0001Cc-LQ
+	for grub-devel@gnu.org; Thu, 10 Dec 2009 06:52:10 -0500
+Received: from [199.232.76.173] (port=54430 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NIhZ0-0001CM-FV
+	for grub-devel@gnu.org; Thu, 10 Dec 2009 06:52:06 -0500
+Received: from neoduik.vrijschrift.org ([82.94.249.42]:36006)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <tp@vrijschrift.org>) id 1NIhZ0-0000dl-2r
+	for grub-devel@gnu.org; Thu, 10 Dec 2009 06:52:06 -0500
+Received: from tp by neoduik.vrijschrift.org with local (Exim 4.69 #1)
+	id 1NIhYx-0007JT-VF
+	for grub-devel@gnu.org; Thu, 10 Dec 2009 12:52:03 +0100
+From: Translation Project Robot <robot@translationproject.org>
+To: grub-devel@gnu.org
+Message-Id: <E1NIhYx-0007JT-VF@neoduik.vrijschrift.org>
+Sender: Translation Project <tp@vrijschrift.org>
+Date: Thu, 10 Dec 2009 12:52:03 +0100
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: New Chinese (simplified) PO file for 'grub' (version 1.97+20091122)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,49 +36,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 10 Dec 2009 11:44:06 -0000
+X-List-Received-Date: Thu, 10 Dec 2009 11:52:11 -0000
 
-  This message is in MIME format.  The first part should be readable text,
-  while the remaining parts are likely unreadable without MIME-aware tools.
+Hello, gentle maintainer.
 
---Boundary_(ID_2+h5q99qGcPSOJhwkelyMw)
-Content-type: TEXT/PLAIN; format=flowed; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by sca-es-mail-2.sun.com id nBABhvv3019293
+This is a message from the Translation Project robot.
 
+A revised PO file for textual domain 'grub' has been submitted
+by the Chinese (simplified) team of translators.  The file is available at:
 
-  That was my intent, yes.
+    http://translationproject.org/latest/grub/zh_CN.po
 
-  --S
+(We can arrange things so that in the future such files are automatically
+e-mailed to you when they arrive.  Ask at the address below if you want this.)
 
-Quoting BVK Chaitanya, who wrote the following on Thu, 10 Dec 2009:
+All other PO files for your package are available in:
 
-> On Thu, Dec 10, 2009 at 3:15 AM, Robert Millan <rmh@aybabtu.com> wrote:
->> On Mon, Dec 07, 2009 at 10:23:51PM +0100, Vladimir '=CF=86-coder/phcod=
-er' Serbinenko wrote:
->>> Seth proposed a hinting technique:
->>> search --fs_uuid ... -s root --hint hd0,1
->>> then hd0,1 will be checked first and only on failure it will revert t=
-o
->>> scanning
->
->
-> I assume, this --hint argument can be given multiple times, and while
-> searching their order is followed ???
->
->
->
-> regards,
-> --=20
-> bvk.chaitanya
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+    http://translationproject.org/latest/grub/
 
---Boundary_(ID_2+h5q99qGcPSOJhwkelyMw)--
+Please consider including all of these in your next release, whether
+official or a pretest.
+
+Whenever you have a new distribution with a new version number ready,
+containing a newer POT file, please send the URL of that distribution
+tarball to the address below.  The tarball may be just a pretest or a
+snapshot, it does not even have to compile.  It is just used by the
+translators when they need some extra translation context.
+
+The following HTML page has been updated:
+
+    http://translationproject.org/domain/grub.html
+
+If any question arises, please contact the translation coordinator.
+
+Thank you for all your work,
+
+                                The Translation Project robot, in the
+                                name of your translation coordinator.
+                                <coordinator@translationproject.org>
+
 
 
