@@ -1,43 +1,57 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NIXd7-0007qK-Qq
-	for mharc-grub-devel@gnu.org; Wed, 09 Dec 2009 20:15:41 -0500
+	id 1NIc9k-0008Qo-L1
+	for mharc-grub-devel@gnu.org; Thu, 10 Dec 2009 01:05:40 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NIXd5-0007pw-Qa
-	for grub-devel@gnu.org; Wed, 09 Dec 2009 20:15:39 -0500
+	id 1NIc9i-0008QY-8T
+	for grub-devel@gnu.org; Thu, 10 Dec 2009 01:05:38 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NIXd1-0007oL-CL
-	for grub-devel@gnu.org; Wed, 09 Dec 2009 20:15:39 -0500
-Received: from [199.232.76.173] (port=40662 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NIXd1-0007oI-5y
-	for grub-devel@gnu.org; Wed, 09 Dec 2009 20:15:35 -0500
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:48600 helo=aybabtu.com)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh-ml@aybabtu.com>) id 1NIXcy-0004sn-6s
-	for grub-devel@gnu.org; Wed, 09 Dec 2009 20:15:33 -0500
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh-ml@aybabtu.com>) id 1NIXcv-0003oD-Pu
-	for grub-devel@gnu.org; Thu, 10 Dec 2009 02:15:30 +0100
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh-ml@aybabtu.com>) id 1NIXcv-00045L-9G
-	for grub-devel@gnu.org; Thu, 10 Dec 2009 02:15:29 +0100
-Date: Thu, 10 Dec 2009 02:15:29 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20091210011529.GE15546@thorin>
-References: <4B19BB70.8010509@gmail.com> <20091205204327.GE32638@thorin>
-	<4B1AD3C0.1070302@gmail.com>
+	id 1NIc9d-0008Q6-IZ
+	for grub-devel@gnu.org; Thu, 10 Dec 2009 01:05:37 -0500
+Received: from [199.232.76.173] (port=45780 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NIc9d-0008Pv-CF
+	for grub-devel@gnu.org; Thu, 10 Dec 2009 01:05:33 -0500
+Received: from mail-gx0-f212.google.com ([209.85.217.212]:57795)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bruce.dubbs@gmail.com>) id 1NIc9c-0004Xe-Vl
+	for grub-devel@gnu.org; Thu, 10 Dec 2009 01:05:33 -0500
+Received: by gxk4 with SMTP id 4so12023018gxk.8
+	for <grub-devel@gnu.org>; Wed, 09 Dec 2009 22:05:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:content-type:content-transfer-encoding;
+	bh=T/aEQIo9Fr5ypMioYzUYbINsnMInem49Cots8UCqWXc=;
+	b=UI4MGQyWg5sC6TDj9yDyTfubPVU0M0MPl8tPPFDLwiLk7csDNMX8cWspJrQRUo/C4+
+	gYS0Z3ucfj48RvMWc1CNIB6GFbmHpVsWkC6hhxK4Os8bJMHMrnnec2tWC0mVk9jkpIdx
+	SU2wAfc30P/bKDQ8+yNECmEvssCeNzrUivvUY=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	b=wzcBlaTl725TG6XShiAbtZznEYyHYBoKvs5GCEBHpPujSjMutS2IM8bIu52O6ptjgI
+	preAne1ixSfAlkJr8pJCDSwSQGdOSnqIUZAmSb/lZbPYhqWmRYpicAp3P+WIjfEVOtOM
+	ScL32/ekNq7PojwUENN8LehBr1B6dq1LPVzIY=
+Received: by 10.150.125.24 with SMTP id x24mr18102519ybc.5.1260425131996;
+	Wed, 09 Dec 2009 22:05:31 -0800 (PST)
+Received: from ?192.168.0.75? (cpe-66-69-97-231.satx.res.rr.com [66.69.97.231])
+	by mx.google.com with ESMTPS id 9sm271855yxf.41.2009.12.09.22.05.30
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Wed, 09 Dec 2009 22:05:31 -0800 (PST)
+Message-ID: <4B208FAA.6020709@gmail.com>
+Date: Thu, 10 Dec 2009 00:05:30 -0600
+From: Bruce Dubbs <bruce.dubbs@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
+	rv:1.8.1.16) Gecko/20080722 SeaMonkey/1.1.11
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <4B1AD3C0.1070302@gmail.com>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: Documenting the GRUB configure (during build)
+To: The development of GNU GRUB <grub-devel@gnu.org>
+References: <4B1D3D7E.5000909@gmail.com>	<20091207192128.GG6439@riva.ucam.org>
+	<20091209215253.GH7093@thorin>	<4B20225C.40807@gmail.com>
+	<1260398055.2881.14.camel@fz.local>	<4B203295.2020102@gmail.com>
+	<1260404737.2881.27.camel@fz.local>
+In-Reply-To: <1260404737.2881.27.camel@fz.local>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: autogen.sh warnings
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,25 +64,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 10 Dec 2009 01:15:40 -0000
+X-List-Received-Date: Thu, 10 Dec 2009 06:05:39 -0000
 
-On Sat, Dec 05, 2009 at 03:42:24PM -0600, Bruce Dubbs wrote:
->
-> I'm afraid I don't agree that the solution to documenting changes is not  
-> to document anything.  That may be a little harsh, but I firmly believe  
-> that documentation is key to acceptance. 
+Felix Zielcke wrote:
+> Am Mittwoch, den 09.12.2009, 17:28 -0600 schrieb Bruce Dubbs:
+>> Felix Zielcke wrote:
+>>> Am Mittwoch, den 09.12.2009, 16:19 -0600 schrieb Bruce Dubbs:
 
-It's OK.  Well my concern is about long-term maintainability.  We're very
-busy all the time, and redundancy in our codebase often results in birot.
+>>> config.guess and config.sub are used by configure.
+>> Called yes, and it will give errors if not present, but is the output 
+>> used?  Looking at configure, I don't think so.
 
-Can I count on your commitment that you'll be around to adjust this
-documentation if it gets out of sync, etc?
+> Just looking at the second result for searching config.guess in
+> configure makes it pretty clear for what they're used:
 
--- 
-Robert Millan
+> { $as_echo "$as_me:${as_lineno-$LINENO}: checking build system type" >&5
+> $as_echo_n "checking build system type... " >&6; }
+> if test "${ac_cv_build+set}" = set; then :
+>   $as_echo_n "(cached) " >&6
+> else
+>   ac_build_alias=$build_alias
+> test "x$ac_build_alias" = x &&
+>   ac_build_alias=`$SHELL "$ac_aux_dir/config.guess"`
+> test "x$ac_build_alias" = x &&
+>   as_fn_error "cannot guess build type; you must specify one" "$LINENO" 5
 
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+> ac_cv_build=`$SHELL "$ac_aux_dir/config.sub" $ac_build_alias` ||
+>   as_fn_error "$SHELL $ac_aux_dir/config.sub $ac_build_alias failed" "$LINENO" 5
+> [...]
+> build=$ac_cv_build
+
+OK, I see now what config.sub does and it is ultimately defining host_os 
+and target_cpu used by grub in several .in files.
+
+On the other hand, config.guess is used to get build_cpu and build_os 
+and I don't see that being used at all right now by grub.
+
+One thing I think we can agree on is that tracing through 
+autoconf/automake generated files is not easy.  However, it's the only 
+way I know of to really understand what is going on.  The autoconf 
+manual really doesn't explain it very well, at least for me.  There are 
+several tutorials and books on autotools, but none that I've seen go 
+into the level of complexity required by grub.
+
+   -- Bruce
 
 
