@@ -1,45 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NIXJi-0007Lp-RW
-	for mharc-grub-devel@gnu.org; Wed, 09 Dec 2009 19:55:38 -0500
+	id 1NIXP6-000223-LA
+	for mharc-grub-devel@gnu.org; Wed, 09 Dec 2009 20:01:12 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NIXJg-0007Kr-NI
-	for grub-devel@gnu.org; Wed, 09 Dec 2009 19:55:36 -0500
+	id 1NIXP4-00021P-Cc
+	for grub-devel@gnu.org; Wed, 09 Dec 2009 20:01:10 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NIXJb-0007IW-6P
-	for grub-devel@gnu.org; Wed, 09 Dec 2009 19:55:35 -0500
-Received: from [199.232.76.173] (port=35534 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NIXJa-0007IG-Vf
-	for grub-devel@gnu.org; Wed, 09 Dec 2009 19:55:31 -0500
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:43833 helo=aybabtu.com)
+	id 1NIXP0-0001yk-Su
+	for grub-devel@gnu.org; Wed, 09 Dec 2009 20:01:10 -0500
+Received: from [199.232.76.173] (port=35640 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NIXP0-0001yh-Qt
+	for grub-devel@gnu.org; Wed, 09 Dec 2009 20:01:06 -0500
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:34648 helo=aybabtu.com)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh-ml@aybabtu.com>) id 1NIXJa-0003Iu-GM
-	for grub-devel@gnu.org; Wed, 09 Dec 2009 19:55:30 -0500
+	(Exim 4.60) (envelope-from <rmh-ml@aybabtu.com>) id 1NIXP0-0003nx-7o
+	for grub-devel@gnu.org; Wed, 09 Dec 2009 20:01:06 -0500
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh-ml@aybabtu.com>) id 1NIXJY-0003lb-Q3
-	for grub-devel@gnu.org; Thu, 10 Dec 2009 01:55:29 +0100
+	(envelope-from <rmh-ml@aybabtu.com>) id 1NIXOy-0003lo-LR
+	for grub-devel@gnu.org; Thu, 10 Dec 2009 02:01:04 +0100
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh-ml@aybabtu.com>) id 1NIXJX-00043a-D8
-	for grub-devel@gnu.org; Thu, 10 Dec 2009 01:55:27 +0100
-Date: Thu, 10 Dec 2009 01:55:27 +0100
+	(envelope-from <rmh-ml@aybabtu.com>) id 1NIXOx-000440-Vj
+	for grub-devel@gnu.org; Thu, 10 Dec 2009 02:01:03 +0100
+Date: Thu, 10 Dec 2009 02:01:03 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20091210005527.GB15546@thorin>
-References: <20091207142806.GB6439@riva.ucam.org>
-	<20091207172522.GA31361@riva.ucam.org>
-	<20091209214915.GF7093@thorin>
-	<20091209230443.GH6439@riva.ucam.org>
+Message-ID: <20091210010103.GC15546@thorin>
+References: <20091207150831.GA8047@thorin> <4B201BC7.2050703@gmail.com>
+	<20091209220351.GJ7093@thorin> <4B202212.2090201@gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20091209230443.GH6439@riva.ucam.org>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <4B202212.2090201@gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [RFC] Dynamic device.map
+Subject: Re: my plan for Multiboot 2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,33 +51,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 10 Dec 2009 00:55:36 -0000
+X-List-Received-Date: Thu, 10 Dec 2009 01:01:10 -0000
 
-On Wed, Dec 09, 2009 at 11:04:43PM +0000, Colin Watson wrote:
+On Wed, Dec 09, 2009 at 11:17:54PM +0100, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
+> >> I think cpu-independency should come after possible incompatible changes
+> >> since if we bring bad but compatible decision to non-x86 then it will be
+> >> difficult to eradicate.
+> >>     
+> >
+> > I don't understand very well;  could you give an example of problematic
+> > situation?
+> >
+> >   
 > 
-> I'm trying to figure out how to make Debian's grub-installer operate
-> without a device.map; it has various legacy bits and pieces that need
-> conversion, and I'm working on these.
-> 
-> Along the way, though, I noticed that grub-install still unconditionally
-> creates a device.map. This seems likely to become confusing if devices
-> are changing around a lot, since it's never updated. I'd like to get to
-> the point where it doesn't do this by default. How about we add support
-> for an option to disable this, and make grub-installer and the Debian
-> maintainer scripts pass it once they're ready? Some time later, we can
-> flip the default value.
+> The most obvious are feature bits: we have statically allocated 32 bits,
+> 16 optional, 16 required features. On platforms where OS needs a lot of
+> hardware info it may be too few.
+> Another problem is pointer-rich mbi which needs complicated processing
+> before it can be relocated. Since often it has to be done before
+> launching C code it makes startup assembly unnecessarily complex
 
-Why is this option necessary?  If we removed automated generation of
-device.map, user can still call grub-mkdevicemap manually.
-
-But first we'd need to figure out what we do with the "set root=xxx"
-backward compatibility hack.  Has it been a while long enough that
-we can remove support for GRUB installs that didn't come with UUID
-support?
-
-If we don't do anything on grub-mkconfig side and remove device.map, we'll
-end up with things like "set root=(/dev/sda1)" which is not just useless
-but also utterly confusing.
+It's not essential that we add non-x86 support first.  I only suggested it
+because then non-x86 platforms wouldn't have to wait for the whole drafting
+process, and I wouldn't want to discuss spec decisions with the pressure of
+having it ready ASAP in order to support new platforms.
 
 -- 
 Robert Millan
