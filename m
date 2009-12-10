@@ -1,42 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NIe8z-0004R7-97
-	for mharc-grub-devel@gnu.org; Thu, 10 Dec 2009 03:13:01 -0500
+	id 1NIg1E-0005rv-Pq
+	for mharc-grub-devel@gnu.org; Thu, 10 Dec 2009 05:13:08 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NIe8x-0004QF-CI
-	for grub-devel@gnu.org; Thu, 10 Dec 2009 03:12:59 -0500
+	id 1NIg1C-0005rM-Ca
+	for grub-devel@gnu.org; Thu, 10 Dec 2009 05:13:06 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NIe8s-0004Ly-PD
-	for grub-devel@gnu.org; Thu, 10 Dec 2009 03:12:59 -0500
-Received: from [199.232.76.173] (port=59527 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NIe8s-0004Lv-MW
-	for grub-devel@gnu.org; Thu, 10 Dec 2009 03:12:54 -0500
-Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:36870)
+	id 1NIg17-0005qc-7g
+	for grub-devel@gnu.org; Thu, 10 Dec 2009 05:13:05 -0500
+Received: from [199.232.76.173] (port=50006 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NIg17-0005qZ-1P
+	for grub-devel@gnu.org; Thu, 10 Dec 2009 05:13:01 -0500
+Received: from moutng.kundenserver.de ([212.227.126.171]:63545)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <cjwatson@ubuntu.com>) id 1NIe8s-0005v6-A6
-	for grub-devel@gnu.org; Thu, 10 Dec 2009 03:12:54 -0500
-Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost03.mail.zen.net.uk with esmtp (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>) id 1NIe8r-0007e6-Ba
-	for grub-devel@gnu.org; Thu, 10 Dec 2009 08:12:53 +0000
-Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
-	(Debian)) for grub-devel@gnu.org
-	id 1NIe8q-0004tM-00; Thu, 10 Dec 2009 08:12:52 +0000
-Date: Thu, 10 Dec 2009 08:12:52 +0000
-From: Colin Watson <cjwatson@ubuntu.com>
+	(envelope-from <fzielcke@z-51.de>) id 1NIg16-0007wn-JU
+	for grub-devel@gnu.org; Thu, 10 Dec 2009 05:13:00 -0500
+Received: from [85.180.30.212] (e180030212.adsl.alicedsl.de [85.180.30.212])
+	by mrelayeu.kundenserver.de (node=mreu2) with ESMTP (Nemesis)
+	id 0MJ0M1-1NL8r41osr-002VWA; Thu, 10 Dec 2009 11:12:59 +0100
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20091210081252.GI6439@riva.ucam.org>
-References: <20091207142806.GB6439@riva.ucam.org>
-	<20091207172522.GA31361@riva.ucam.org>
-	<20091209214915.GF7093@thorin>
-	<20091209230443.GH6439@riva.ucam.org>
-	<20091210005527.GB15546@thorin>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
 In-Reply-To: <20091210005527.GB15546@thorin>
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Originating-Smarthost03-IP: [82.69.40.219]
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+References: <20091207142806.GB6439@riva.ucam.org>
+	<20091207172522.GA31361@riva.ucam.org> <20091209214915.GF7093@thorin>
+	<20091209230443.GH6439@riva.ucam.org> <20091210005527.GB15546@thorin>
+Content-Type: text/plain; charset="UTF-8"
+Date: Thu, 10 Dec 2009 11:12:58 +0100
+Message-ID: <1260439978.2890.4.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.29.3 
+Content-Transfer-Encoding: 7bit
+X-Provags-ID: V01U2FsdGVkX19qwNPAIZ3wZ0DbqDYZ96OD5IpbUOE3Xg0rO5l
+	q4LDXR3jbfGoXXgKME3kMCHTJxeeFvirwrVcbqCSfWA6SqFDds
+	fPbFaToV8l1ByjaoYGwdw==
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
 Subject: Re: [RFC] Dynamic device.map
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -50,45 +47,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 10 Dec 2009 08:12:59 -0000
+X-List-Received-Date: Thu, 10 Dec 2009 10:13:06 -0000
 
-On Thu, Dec 10, 2009 at 01:55:27AM +0100, Robert Millan wrote:
-> On Wed, Dec 09, 2009 at 11:04:43PM +0000, Colin Watson wrote:
-> > I'm trying to figure out how to make Debian's grub-installer operate
-> > without a device.map; it has various legacy bits and pieces that need
-> > conversion, and I'm working on these.
-> > 
-> > Along the way, though, I noticed that grub-install still unconditionally
-> > creates a device.map. This seems likely to become confusing if devices
-> > are changing around a lot, since it's never updated. I'd like to get to
-> > the point where it doesn't do this by default. How about we add support
-> > for an option to disable this, and make grub-installer and the Debian
-> > maintainer scripts pass it once they're ready? Some time later, we can
-> > flip the default value.
-> 
-> Why is this option necessary?  If we removed automated generation of
-> device.map, user can still call grub-mkdevicemap manually.
-
-Certainly, but I would like to be able to deliver a system that does not
-generate a device.map by default.
-
+Am Donnerstag, den 10.12.2009, 01:55 +0100 schrieb Robert Millan:
 > But first we'd need to figure out what we do with the "set root=xxx"
 > backward compatibility hack.  Has it been a while long enough that
 > we can remove support for GRUB installs that didn't come with UUID
-> support?
-> 
-> If we don't do anything on grub-mkconfig side and remove device.map, we'll
-> end up with things like "set root=(/dev/sda1)" which is not just useless
-> but also utterly confusing.
+> support? 
 
-No, I don't think we will. grub-probe is perfectly capable of mapping
-/dev/sda1 to (hd0,1) even without device.map; it's just that that
-mapping will be solely dependent on device iteration order at the time
-you run grub-mkconfig. (As opposed to whatever device iteration order
-happened to be the first time you installed GRUB, for the
-nearly-everyone who never edited device.map by hand ...)
+Well we still have Arthur Marsh' bug open that search --fs-uuid fails
+with right UUID even though ls (hdx,y) shows it.
+
+https://savannah.gnu.org/bugs/?26834
+Also on Debian BTS and Launchpad.
+
+The good thing though is that only a grub_errno = GRUB_ERR_NONE; needs
+to be commited to have this fixed.
+Unfortunately he attached the full kern/device.c to the report not the
+patch Vladimir made for him.
 
 -- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+Felix Zielcke
+Proud Debian Maintainer and GNU GRUB developer
+
 
 
