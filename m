@@ -1,44 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NIXP6-000223-LA
-	for mharc-grub-devel@gnu.org; Wed, 09 Dec 2009 20:01:12 -0500
+	id 1NIXY3-0006JV-KK
+	for mharc-grub-devel@gnu.org; Wed, 09 Dec 2009 20:10:27 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NIXP4-00021P-Cc
-	for grub-devel@gnu.org; Wed, 09 Dec 2009 20:01:10 -0500
+	id 1NIXY2-0006Ii-54
+	for grub-devel@gnu.org; Wed, 09 Dec 2009 20:10:26 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NIXP0-0001yk-Su
-	for grub-devel@gnu.org; Wed, 09 Dec 2009 20:01:10 -0500
-Received: from [199.232.76.173] (port=35640 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NIXP0-0001yh-Qt
-	for grub-devel@gnu.org; Wed, 09 Dec 2009 20:01:06 -0500
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:34648 helo=aybabtu.com)
+	id 1NIXXx-0006G2-Ls
+	for grub-devel@gnu.org; Wed, 09 Dec 2009 20:10:25 -0500
+Received: from [199.232.76.173] (port=40809 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NIXXx-0006Fz-J8
+	for grub-devel@gnu.org; Wed, 09 Dec 2009 20:10:21 -0500
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:38221 helo=aybabtu.com)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh-ml@aybabtu.com>) id 1NIXP0-0003nx-7o
-	for grub-devel@gnu.org; Wed, 09 Dec 2009 20:01:06 -0500
+	(Exim 4.60) (envelope-from <rmh-ml@aybabtu.com>) id 1NIXXx-0004VR-7f
+	for grub-devel@gnu.org; Wed, 09 Dec 2009 20:10:21 -0500
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh-ml@aybabtu.com>) id 1NIXOy-0003lo-LR
-	for grub-devel@gnu.org; Thu, 10 Dec 2009 02:01:04 +0100
+	(envelope-from <rmh-ml@aybabtu.com>) id 1NIXXv-0003nW-IU
+	for grub-devel@gnu.org; Thu, 10 Dec 2009 02:10:19 +0100
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh-ml@aybabtu.com>) id 1NIXOx-000440-Vj
-	for grub-devel@gnu.org; Thu, 10 Dec 2009 02:01:03 +0100
-Date: Thu, 10 Dec 2009 02:01:03 +0100
+	(envelope-from <rmh-ml@aybabtu.com>) id 1NIXXv-00044j-2Q
+	for grub-devel@gnu.org; Thu, 10 Dec 2009 02:10:19 +0100
+Date: Thu, 10 Dec 2009 02:10:19 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20091210010103.GC15546@thorin>
-References: <20091207150831.GA8047@thorin> <4B201BC7.2050703@gmail.com>
-	<20091209220351.GJ7093@thorin> <4B202212.2090201@gmail.com>
+Message-ID: <20091210011019.GD15546@thorin>
+References: <20091207140923.GA6439@riva.ucam.org> <4B1D7C04.1000503@gmail.com>
+	<20091207231203.GK6439@riva.ucam.org>
+	<20091207233836.GA10791@riva.ucam.org> <4B1D96E0.1020004@gmail.com>
+	<20091208001033.GQ6439@riva.ucam.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <4B202212.2090201@gmail.com>
+In-Reply-To: <20091208001033.GQ6439@riva.ucam.org>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: my plan for Multiboot 2
+Subject: Re: Build failures on Ubuntu due to gettext
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,30 +52,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 10 Dec 2009 01:01:10 -0000
+X-List-Received-Date: Thu, 10 Dec 2009 01:10:26 -0000
 
-On Wed, Dec 09, 2009 at 11:17:54PM +0100, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
-> >> I think cpu-independency should come after possible incompatible changes
-> >> since if we bring bad but compatible decision to non-x86 then it will be
-> >> difficult to eradicate.
-> >>     
-> >
-> > I don't understand very well;  could you give an example of problematic
-> > situation?
-> >
-> >   
+On Tue, Dec 08, 2009 at 12:10:34AM +0000, Colin Watson wrote:
 > 
-> The most obvious are feature bits: we have statically allocated 32 bits,
-> 16 optional, 16 required features. On platforms where OS needs a lot of
-> hardware info it may be too few.
-> Another problem is pointer-rich mbi which needs complicated processing
-> before it can be relocated. Since often it has to be done before
-> launching C code it makes startup assembly unnecessarily complex
+> My patch made the following transformation:
+> 
+> -  grub_printf (_("literal string"));
+> +  grub_printf ("%s", _("literal string"));
+> 
+> This was only necessary in five places, so I doubt that a function is
+> worth it.
 
-It's not essential that we add non-x86 support first.  I only suggested it
-because then non-x86 platforms wouldn't have to wait for the whole drafting
-process, and I wouldn't want to discuss spec decisions with the pressure of
-having it ready ASAP in order to support new platforms.
+I think we all agree that it's safer to avoid gettextizing the template;
+furthemore I agree with Colin that this seems to be a correct approach,
+but our case is unusual in that we're very pressed for size.
+
+Even if we're only discussing a change in five places, I assume we're
+going to find this situation in lots of calls throurough GRUB code.  If
+this is so, it really calls for a solution that doesn't make GCC generate
+two memory references and pass two arguments.
+
+So first of all, how many times are we going to find similar calls that
+need to be adjusted in some way?  If we're going to find many of them (as
+I expect), I think this warrants adding a new function (which, btw, will
+also make GRUB slightly faster).
 
 -- 
 Robert Millan
