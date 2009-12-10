@@ -1,58 +1,56 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NIlkn-0005kC-S5
-	for mharc-grub-devel@gnu.org; Thu, 10 Dec 2009 11:20:33 -0500
+	id 1NIqO8-0003hG-SG
+	for mharc-grub-devel@gnu.org; Thu, 10 Dec 2009 16:17:28 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NIlkl-0005i5-Om
-	for grub-devel@gnu.org; Thu, 10 Dec 2009 11:20:31 -0500
+	id 1NIqO6-0003gg-NY
+	for grub-devel@gnu.org; Thu, 10 Dec 2009 16:17:26 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NIlkh-0005ev-5G
-	for grub-devel@gnu.org; Thu, 10 Dec 2009 11:20:31 -0500
-Received: from [199.232.76.173] (port=47419 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NIlkh-0005ej-1h
-	for grub-devel@gnu.org; Thu, 10 Dec 2009 11:20:27 -0500
-Received: from mail-yx0-f191.google.com ([209.85.210.191]:60725)
+	id 1NIqO2-0003gE-BV
+	for grub-devel@gnu.org; Thu, 10 Dec 2009 16:17:26 -0500
+Received: from [199.232.76.173] (port=51241 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NIqO1-0003gB-VX
+	for grub-devel@gnu.org; Thu, 10 Dec 2009 16:17:22 -0500
+Received: from mail-yw0-f177.google.com ([209.85.211.177]:58177)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bruce.dubbs@gmail.com>) id 1NIlkh-0007r3-7t
-	for grub-devel@gnu.org; Thu, 10 Dec 2009 11:20:27 -0500
-Received: by yxe29 with SMTP id 29so20956294yxe.14
-	for <grub-devel@gnu.org>; Thu, 10 Dec 2009 08:20:26 -0800 (PST)
+	(envelope-from <bruce.dubbs@gmail.com>) id 1NIqO1-0005cd-PN
+	for grub-devel@gnu.org; Thu, 10 Dec 2009 16:17:21 -0500
+Received: by ywh7 with SMTP id 7so279468ywh.24
+	for <grub-devel@gnu.org>; Thu, 10 Dec 2009 13:17:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from
 	:user-agent:mime-version:to:subject:references:in-reply-to
 	:content-type:content-transfer-encoding;
-	bh=rkHqNII7YMXG8kB6yc3we2TOiGfjK2obGJckiU6ZxgA=;
-	b=AA8YRoyFCtBGwCD6lc0f4+712WWivAGSk701rCGv4cfvrvmaV0lApcHjFmm5FI/Bnq
-	MIMrHuplFv7ac867rofianF9gM1vnS6z8c50BWRofei6wQxMtLzWshKyiFVhZbH2UM+Q
-	HrdZGRaMklSfOwYiZmpu6l9rX3sJ4dn8WqfX4=
+	bh=+JpfIRL4KutCPgk8sg+EPVP+Gqr61m8ShlWT+eEtaOQ=;
+	b=T5i57WJTUp3JwjyOcJ8+4mHYyiU9vynPdwFu2yo1ktRIY5WwqEfYVI1oDPQo1cz60P
+	m8tXn7Svu3m7jczqMg2oRj08o3tEiLC1R4AUui5Tq1BIiHoOSL22xPMTMV0pu0NAm/0T
+	6KV2MJbG3t0zYgO7aP0fUzzJOhtlt7lBYf2AY=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:content-type:content-transfer-encoding;
-	b=KcHOaUGnn/a1DEozDonP5nbOKScoXihtt+lmsL5PHGWJKt63J1qCVCgokx0ZJryK/v
-	obKtA4KxwCzDp0M2+BL1HqvVVWm77biU8tufJ7l9lXlNk3IHWY4ALWh+ALhPSm1IWdgW
-	HtYAXPSLZrmJhhpzMzy2zExD2QkhEoL67fEpc=
-Received: by 10.101.165.30 with SMTP id s30mr181637ano.77.1260462025864;
-	Thu, 10 Dec 2009 08:20:25 -0800 (PST)
+	b=VFouOAfzDxa5oEIwOhG2c2diVtAAM5B4TwLstvexfTbaBV42N1HtRlgC7zAliElSoH
+	e/YjsUk3o3d8AONnKduBqw/sFxsDMxGZLkk8ZVjxK5Phpt0vsGu3v3M46kZhJ2ppEc2r
+	n3I/OSZRHTxhmB9a1Sxpc0QBDZRK1XXqqrdGo=
+Received: by 10.151.88.42 with SMTP id q42mr1106572ybl.75.1260479840807;
+	Thu, 10 Dec 2009 13:17:20 -0800 (PST)
 Received: from ?192.168.0.75? (cpe-66-69-97-231.satx.res.rr.com [66.69.97.231])
-	by mx.google.com with ESMTPS id 8sm366936ywg.19.2009.12.10.08.20.22
+	by mx.google.com with ESMTPS id 8sm553782yxg.60.2009.12.10.13.17.19
 	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Thu, 10 Dec 2009 08:20:22 -0800 (PST)
-Message-ID: <4B211FC5.3080404@gmail.com>
-Date: Thu, 10 Dec 2009 10:20:21 -0600
+	Thu, 10 Dec 2009 13:17:19 -0800 (PST)
+Message-ID: <4B21655E.1050902@gmail.com>
+Date: Thu, 10 Dec 2009 15:17:18 -0600
 From: Bruce Dubbs <bruce.dubbs@gmail.com>
 User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
 	rv:1.8.1.16) Gecko/20080722 SeaMonkey/1.1.11
 MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <4B1D3D7E.5000909@gmail.com>	<20091207192128.GG6439@riva.ucam.org>
-	<20091209215253.GH7093@thorin>	<4B20225C.40807@gmail.com>
-	<1260398055.2881.14.camel@fz.local>	<4B203295.2020102@gmail.com>
-	<1260404737.2881.27.camel@fz.local>	<4B208FAA.6020709@gmail.com>
-	<1260440124.2890.5.camel@fz.local>
-In-Reply-To: <1260440124.2890.5.camel@fz.local>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+References: <4B19BB70.8010509@gmail.com>
+	<20091205204327.GE32638@thorin>	<4B1AD3C0.1070302@gmail.com>
+	<20091210011529.GE15546@thorin>
+In-Reply-To: <20091210011529.GE15546@thorin>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: autogen.sh warnings
+Subject: Re: Documenting the GRUB configure (during build)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -65,25 +63,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 10 Dec 2009 16:20:32 -0000
+X-List-Received-Date: Thu, 10 Dec 2009 21:17:26 -0000
 
-Felix Zielcke wrote:
-> Am Donnerstag, den 10.12.2009, 00:05 -0600 schrieb Bruce Dubbs:
->> On the other hand, config.guess is used to get build_cpu and build_os 
->> and I don't see that being used at all right now by grub. 
+Robert Millan wrote:
+> On Sat, Dec 05, 2009 at 03:42:24PM -0600, Bruce Dubbs wrote:
+>> I'm afraid I don't agree that the solution to documenting changes is not  
+>> to document anything.  That may be a little harsh, but I firmly believe  
+>> that documentation is key to acceptance. 
 > 
-> Well just after the part you quoted from me, I thought I made it clear
-> that the output of config.guess is used as an argument for config.sub
-> So you just need both. At least as long as autoconf doestn't get
-> changed.
+> It's OK.  Well my concern is about long-term maintainability.  We're very
+> busy all the time, and redundancy in our codebase often results in birot.
+> 
+> Can I count on your commitment that you'll be around to adjust this
+> documentation if it gets out of sync, etc?
 
-Exactly.  I originally said that config.guess was required by configure 
-even though the output not used.  As you pointed out to me, config.sub 
-output is used.
+Yes, I think you can.  I've always been interested in the boot process. 
+  I remember disassembling the boot sector back in the late '80s to see 
+what was going on.  That was before I knew about open source and the use 
+of the internet became generally available (I didn't have it).
 
-This all goes back to the overall build process.  I've been thinking 
-about it a lot, but I'm not ready to offer any suggestions yet.
+I went back to school late in life (91-93) and my dissertation was on 
+the effects of comments on the maintainability of source code.  :)
+
+Now I'm semi-retired and I think I can commit to a few years.  I don't 
+think my interest will wane.  :)
 
    -- Bruce
+
 
 
