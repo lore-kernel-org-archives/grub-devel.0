@@ -1,50 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NIqYd-0004DS-8a
-	for mharc-grub-devel@gnu.org; Thu, 10 Dec 2009 16:28:19 -0500
+	id 1NIszs-0005S2-3S
+	for mharc-grub-devel@gnu.org; Thu, 10 Dec 2009 19:04:36 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NIqYb-0004CQ-PG
-	for grub-devel@gnu.org; Thu, 10 Dec 2009 16:28:17 -0500
+	id 1NIszp-0005ON-H4
+	for grub-devel@gnu.org; Thu, 10 Dec 2009 19:04:33 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NIqYX-000479-M8
-	for grub-devel@gnu.org; Thu, 10 Dec 2009 16:28:17 -0500
-Received: from [199.232.76.173] (port=38460 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NIqYX-00046x-HI
-	for grub-devel@gnu.org; Thu, 10 Dec 2009 16:28:13 -0500
-Received: from sca-es-mail-1.sun.com ([192.18.43.132]:55968)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24) (Exim 4.60)
-	(envelope-from <Seth.Goldberg@Sun.COM>) id 1NIqYX-0006aQ-3d
-	for grub-devel@gnu.org; Thu, 10 Dec 2009 16:28:13 -0500
-Received: from fe-sfbay-09.sun.com ([192.18.43.129])
-	by sca-es-mail-1.sun.com (8.13.7+Sun/8.12.9) with ESMTP id
-	nBALSBbe027689
-	for <grub-devel@gnu.org>; Thu, 10 Dec 2009 13:28:11 -0800 (PST)
-MIME-version: 1.0
-Content-transfer-encoding: 7BIT
-Content-type: TEXT/PLAIN; CHARSET=US-ASCII; format=flowed
-Received: from conversion-daemon.fe-sfbay-09.sun.com by fe-sfbay-09.sun.com
-	(Sun Java(tm) System Messaging Server 7u2-7.04 64bit (built Jul 2
-	2009))
-	id <0KUG00J00GXK0Q00@fe-sfbay-09.sun.com> for grub-devel@gnu.org; Thu,
-	10 Dec 2009 13:28:11 -0800 (PST)
-Received: from kasha ([unknown] [10.1.48.74])
-	by fe-sfbay-09.sun.com (Sun Java(tm) System Messaging Server 7u2-7.04
-	64bit (built Jul 2 2009)) with ESMTPSA id
-	<0KUG001NLGYYEZD0@fe-sfbay-09.sun.com> for
-	grub-devel@gnu.org; Thu, 10 Dec 2009 13:28:11 -0800 (PST)
-Date: Thu, 10 Dec 2009 13:28:09 -0800 (PST)
-From: Seth Goldberg <Seth.Goldberg@Sun.COM>
-In-reply-to: <4B21655E.1050902@gmail.com>
-Sender: Seth.Goldberg@Sun.COM
-X-X-Sender: sethg@"bergsoft.West.Sun.COM."
+	id 1NIszk-0005FV-9f
+	for grub-devel@gnu.org; Thu, 10 Dec 2009 19:04:32 -0500
+Received: from [199.232.76.173] (port=49871 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NIszk-0005FD-3G
+	for grub-devel@gnu.org; Thu, 10 Dec 2009 19:04:28 -0500
+Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:35029
+	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <carles@pina.cat>) id 1NIszj-00041Y-Ct
+	for grub-devel@gnu.org; Thu, 10 Dec 2009 19:04:27 -0500
+Received: from pinux (82-45-164-87.cable.ubr06.hari.blueyonder.co.uk
+	[82.45.164.87])
+	by mail.pina.cat (Postfix) with ESMTP id 25FBA288F2FDA
+	for <grub-devel@gnu.org>; Fri, 11 Dec 2009 01:04:24 +0100 (CET)
+Received: by pinux (Postfix, from userid 1000)
+	id 5CF9D85CC; Fri, 11 Dec 2009 00:04:38 +0000 (GMT)
+Date: Fri, 11 Dec 2009 00:04:38 +0000
+From: Carles Pina i Estany <carles@pina.cat>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-id: <alpine.GSO.2.00.0912101327470.1811@oretfbsg.Jrfg.Fha.PBZ>
-References: <4B19BB70.8010509@gmail.com> <20091205204327.GE32638@thorin>
-	<4B1AD3C0.1070302@gmail.com> <20091210011529.GE15546@thorin>
-	<4B21655E.1050902@gmail.com>
-User-Agent: Alpine 2.00 (GSO 1167 2008-08-23)
-X-detected-operating-system: by monty-python.gnu.org: Solaris 10 (beta)
-Subject: Re: Documenting the GRUB configure (during build)
+Message-ID: <20091211000438.GA6244@pina.cat>
+References: <20091207140923.GA6439@riva.ucam.org> <4B1D7C04.1000503@gmail.com>
+	<20091207231203.GK6439@riva.ucam.org>
+	<20091207233836.GA10791@riva.ucam.org> <4B1D96E0.1020004@gmail.com>
+	<20091208001033.GQ6439@riva.ucam.org>
+	<20091210011019.GD15546@thorin>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20091210011019.GD15546@thorin>
+User-Agent: Mutt/1.5.20 (2009-06-14)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: Build failures on Ubuntu due to gettext
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -57,36 +48,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 10 Dec 2009 21:28:18 -0000
+X-List-Received-Date: Fri, 11 Dec 2009 00:04:33 -0000
 
 
-Quoting Bruce Dubbs, who wrote the following on Thu, 10 Dec 2009:
+Hi,
 
-> Robert Millan wrote:
->> On Sat, Dec 05, 2009 at 03:42:24PM -0600, Bruce Dubbs wrote:
->>> I'm afraid I don't agree that the solution to documenting changes is not 
->>> to document anything.  That may be a little harsh, but I firmly believe 
->>> that documentation is key to acceptance. 
->> 
->> It's OK.  Well my concern is about long-term maintainability.  We're very
->> busy all the time, and redundancy in our codebase often results in birot.
->> 
->> Can I count on your commitment that you'll be around to adjust this
->> documentation if it gets out of sync, etc?
->
-> Yes, I think you can.  I've always been interested in the boot process.  I 
-> remember disassembling the boot sector back in the late '80s to see what was 
-> going on.  That was before I knew about open source and the use of the 
-> internet became generally available (I didn't have it).
->
-> I went back to school late in life (91-93) and my dissertation was on the 
-> effects of comments on the maintainability of source code.  :)
->
-> Now I'm semi-retired and I think I can commit to a few years.  I don't think 
-> my interest will wane.  :)
+On Dec/10/2009, Robert Millan wrote:
+> On Tue, Dec 08, 2009 at 12:10:34AM +0000, Colin Watson wrote:
 
-  You're the dream-person to do this job.  And bless you for taking it on :).
+> Even if we're only discussing a change in five places, I assume we're
+> going to find this situation in lots of calls throurough GRUB code.
+> If this is so, it really calls for a solution that doesn't make GCC
+> generate two memory references and pass two arguments.
+> 
+> So first of all, how many times are we going to find similar calls
+> that
 
-  --S
+very rush numbers, based on my non-commited pending to improve patch to
+change commands/*:
+carles@pinux:~/grub2/grub/po$ grep -A 3 "\#\: commands\/" grub.pot |
+grep ^msgid | grep -c -v %
+86
+
+> need to be adjusted in some way?  If we're going to find many of them
+> (as I expect), I think this warrants adding a new function (which,
+> btw, will also make GRUB slightly faster).
+
+Plus about 10 in normal/* (aprox, 5 that Colin did and some more in
+another pending patch I guess)
+
+I haven't looked in other code yet.
+
+I think that Vladimir proposed to do it in a macro now and then properly
+count and implement as a function or not later.
+
+From: Vladimir
+Date: Tue, 08 Dec 2009 01:15:30 +0100
+> Then it's not worth it. But again we haven't gettext'ized whole grub2
+> yet to know for sure. Perhaps a macro so we can change it later if
+> necessary?
+
+So, for about 86 in commands/* and probably some more in normal/*:
+function now? Now a macro and then we review?
+
+Colin: for me you can commit your patch some way or another so you could
+compile in Ubuntu and I can commit soon more things.
+
+Thanks,
+
+-- 
+Carles Pina i Estany
+	http://pinux.info
 
 
