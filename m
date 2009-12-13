@@ -1,35 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NJdJQ-0001Aa-HO
-	for mharc-grub-devel@gnu.org; Sat, 12 Dec 2009 20:31:52 -0500
+	id 1NJja7-0003WV-Bo
+	for mharc-grub-devel@gnu.org; Sun, 13 Dec 2009 03:13:31 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NJdJO-0001AH-Lj
-	for grub-devel@gnu.org; Sat, 12 Dec 2009 20:31:50 -0500
+	id 1NJja4-0003VM-Eb
+	for grub-devel@gnu.org; Sun, 13 Dec 2009 03:13:28 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NJdJI-000179-MM
-	for grub-devel@gnu.org; Sat, 12 Dec 2009 20:31:49 -0500
-Received: from [199.232.76.173] (port=35106 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NJdJI-00016w-Gm
-	for grub-devel@gnu.org; Sat, 12 Dec 2009 20:31:44 -0500
-Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:47550
-	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <carles@pina.cat>) id 1NJdJH-0002vp-Qb
-	for grub-devel@gnu.org; Sat, 12 Dec 2009 20:31:44 -0500
-Received: from pinux (82-45-164-87.cable.ubr06.hari.blueyonder.co.uk
-	[82.45.164.87])
-	by mail.pina.cat (Postfix) with ESMTP id C0467288F2FDE
-	for <grub-devel@gnu.org>; Sun, 13 Dec 2009 02:31:40 +0100 (CET)
-Received: by pinux (Postfix, from userid 1000)
-	id D4A87D16C; Sun, 13 Dec 2009 01:31:55 +0000 (GMT)
-Date: Sun, 13 Dec 2009 01:31:55 +0000
-From: Carles Pina i Estany <carles@pina.cat>
-To: grub-devel@gnu.org
-Message-ID: <20091213013155.GA13074@pina.cat>
+	id 1NJja2-0003UT-Qn
+	for grub-devel@gnu.org; Sun, 13 Dec 2009 03:13:27 -0500
+Received: from [199.232.76.173] (port=57045 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NJja2-0003U2-Ju
+	for grub-devel@gnu.org; Sun, 13 Dec 2009 03:13:26 -0500
+Received: from web113201.mail.gq1.yahoo.com ([98.136.165.122]:35297)
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <love4boobies@yahoo.com>) id 1NJja2-0004z4-71
+	for grub-devel@gnu.org; Sun, 13 Dec 2009 03:13:26 -0500
+Received: (qmail 31649 invoked by uid 60001); 13 Dec 2009 08:13:22 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s1024;
+	t=1260692002; bh=yqJMEsrfYKJPSR5swKtTRHSE/sOKvVF2EXg9Gbj9ILg=;
+	h=Message-ID:X-YMail-OSG:Received:X-Mailer:References:Date:From:Subject:To:In-Reply-To:MIME-Version:Content-Type;
+	b=ltJhna0NAD4NIxqnNEyLa/tamOsk9SwkuCZmV6oV/5jhKh/Nw5hz0C75Mnp4mGBMc3+yPdteWHyztTiqNZI9EPnoAoShg3KibV7mk3vxxWkSMg8sIuZH6Q9Rblfou+4pydg0QzOhO+fci0Ub/+1BSZtCva/GGh/nTVodJWcFQkA=
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.com;
+	h=Message-ID:X-YMail-OSG:Received:X-Mailer:References:Date:From:Subject:To:In-Reply-To:MIME-Version:Content-Type;
+	b=QUyj3/kjvSXguwJVvRMeZYLkmsJsOVJ4uh4Tt4AQpvPw0sx2EkJSbQK4BfHAgOi6r/dLaUBb78Tqq/DJr6oPxkZRc8/ohj9mBlaaweDzlv/PbdquDPRPmaAjQiW5jiwEV5p91Y1moq96BZ0FF/RT7ThDbdCpis/Fn3f0EvxkoB4=;
+Message-ID: <998914.30654.qm@web113201.mail.gq1.yahoo.com>
+X-YMail-OSG: sXK3e7EVM1labs50ssCf2uJ_1pozluHukB9ykseZJzDyCx_brjXReBZBtk9NL4OPtDuc4qtxr78h1vDeASGE0ufkNiEanFOB.Vs_WtCar4K8QP_4MgydtJt.cRBHvKcaJ88SOviMDWK2A1rjtbesQuhtLC4SNqHaBiNn4S3v6TfcHVVwoayRGD5BtBRbcvwhcIS.j6XCSwrYmosfSVNgSqOJIHq4QcmhRMKcsrL8vZspDYA7GXFDPp0yR3.v0yjnO3U-
+Received: from [79.114.78.92] by web113201.mail.gq1.yahoo.com via HTTP;
+	Sun, 13 Dec 2009 00:13:21 PST
+X-Mailer: YahooMailRC/240.3 YahooMailWebService/0.8.100.260964
+References: <20091207150831.GA8047@thorin> <4B201BC7.2050703@gmail.com>
+	<20091209220351.GJ7093@thorin> <4B202212.2090201@gmail.com>
+	<20091210010103.GC15546@thorin>
+	<d019d53c0912092306i3ae430fbl8aee7120d05e2cb3@mail.gmail.com>
+Date: Sun, 13 Dec 2009 00:13:21 -0800 (PST)
+From: Bogdan <love4boobies@yahoo.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+In-Reply-To: <d019d53c0912092306i3ae430fbl8aee7120d05e2cb3@mail.gmail.com>
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="GvXjxJ+pjyke8COw"
-Content-Disposition: inline
-User-Agent: Mutt/1.5.20 (2009-06-14)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: gettext: print_timeout
+Content-Type: text/plain; charset=us-ascii
+X-detected-operating-system: by monty-python.gnu.org: FreeBSD 6.x (1)
+Subject: Re: my plan for Multiboot 2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,188 +51,17 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 13 Dec 2009 01:31:50 -0000
+X-List-Received-Date: Sun, 13 Dec 2009 08:13:28 -0000
+
+Is it just me or does this whole thing on abandoning Multiboot 2 seem like a terrible idea? (That's a retorical question since I've already talked to several people in the OSDev community about it.) The only reason why people still use Multiboot is because it's the best we've got. It's not flexible and it's way behind the needs of current OSes.
+
+Instead of several versions of Multiboot 1 popping up for other CPU architectures we could just have Multiboot 2. One day people will finally realise that no one can cope with Multiboot 1 anymore and by then we'll need to support both Multiboot 1 and Multiboot 2 in all kernels/boot loaders even for non-x86 architectures.
+
+Cheers,
+Bogdan
 
 
---GvXjxJ+pjyke8COw
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
 
-
-Hello,
-
-Find attached a patch about print_timeout.
-
-Until now print_timeout had some problems with multi-byte / multi-width
-characters. Now it's fixed, printing all sentence every time as
-commented in the IRC.
-
-I would like to comment two things:
-
-+  char *msg_formatted = grub_malloc (sizeof (char) *
-+                        (grub_strlen (msg) + 1 + 6));
-+                        /* 5: max string length that `timeout' can
-have.  */
-
-timeout is a int, so the maximum string length that can do is -32768
-(makes, no sense, I know). I could calculate the length of the string of
-the int in base 10 dividing by 10 multiple times but I think that
-allocating space for 6 position is more than enough, actually
-grub_strlen already allocates 2 sizeof (char) (because %d). I mean, I
-can add code to save some bytes in memory. Any better and simpler way?
-
-Other thing to clarify:
-+  print_spaces (GRUB_TERM_WIDTH - strwidth - 3);
-
-The line is printing spaces from the end of the string until the end of
-the line (GRUB_TERM_WIDTH). I'm not assuming that the new string with
-the new timeout is one char shorter like it happens in English because
-the plurals in some languages can break it.
-
-If ok I would commit.
-
--- 
-Carles Pina i Estany
-	http://pinux.info
-
---GvXjxJ+pjyke8COw
-Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="print_timeout.patch"
-
-=== modified file 'ChangeLog'
---- ChangeLog	2009-12-12 00:43:32 +0000
-+++ ChangeLog	2009-12-13 00:44:09 +0000
-@@ -1,3 +1,10 @@
-+2009-12-13  Carles Pina i Estany  <carles@pina.cat>
-+
-+	* normal/menu_text.c (utf8_to_ucs4): New definition.
-+	(print_message_indented): Use `utf8_to_ucs'.
-+	(print_timeout): Prints the whole string so avoid problems with
-+	multi-byte and multi-width characters.
-+
- 2009-12-12  Robert Millan  <rmh@aybabtu.com>
- 
- 	* gendistlist.sh (EXTRA_DISTFILES): Add `genvideolist.sh'.
-
-=== modified file 'normal/menu_text.c'
---- normal/menu_text.c	2009-12-08 00:08:52 +0000
-+++ normal/menu_text.c	2009-12-13 01:26:09 +0000
-@@ -77,35 +77,50 @@ getstringwidth (grub_uint32_t * str, con
-   return width;
- }
- 
-+static int
-+utf8_to_ucs4 (const char *msg, grub_uint32_t **unicode_msg,
-+			grub_uint32_t **last_position)
-+{
-+  grub_ssize_t msg_len = grub_strlen (msg);
-+
-+  *unicode_msg = grub_malloc (grub_strlen (msg) * sizeof (grub_uint32_t));
-+  
-+  if (!*unicode_msg)
-+    {
-+      grub_printf ("utf8_to_ucs4 ERROR1: %s", msg);
-+      return -1;
-+    }
-+
-+  msg_len = grub_utf8_to_ucs4 (*unicode_msg, msg_len,
-+  			      (grub_uint8_t *) msg, -1, 0);
-+
-+  *last_position = *unicode_msg + msg_len;
-+
-+  if (msg_len < 0)
-+    {
-+      grub_printf ("utf8_to_ucs4 ERROR2: %s", msg);
-+      grub_free (*unicode_msg);
-+    }
-+  return msg_len;
-+}
-+
- static void
- print_message_indented (const char *msg)
- {
-   const int line_len = GRUB_TERM_WIDTH - grub_getcharwidth ('m') * 15;
- 
-   grub_uint32_t *unicode_msg;
-+  grub_uint32_t *last_position;
- 
--  grub_ssize_t msg_len = grub_strlen (msg);
--
--  unicode_msg = grub_malloc (msg_len * sizeof (*unicode_msg));
-+  int msg_len;
- 
--  msg_len = grub_utf8_to_ucs4 (unicode_msg, msg_len,
--                              (grub_uint8_t *) msg, -1, 0);
--
--  if (!unicode_msg)
--    {
--      grub_printf ("print_message_indented ERROR1: %s", msg);
--      return;
--    }
-+  msg_len = utf8_to_ucs4 (msg, &unicode_msg, &last_position);
- 
-   if (msg_len < 0)
-     {
--      grub_printf ("print_message_indented ERROR2: %s", msg);
--      grub_free (unicode_msg);
-       return;
-     }
- 
--  const grub_uint32_t *last_position = unicode_msg + msg_len;
--
-   grub_uint32_t *current_position = unicode_msg;
- 
-   grub_uint32_t *next_new_line = unicode_msg;
-@@ -368,22 +383,39 @@ get_entry_number (const char *name)
- }
- 
- static void
--print_timeout (int timeout, int offset, int second_stage)
-+print_timeout (int timeout, int offset,
-+	       int second_stage __attribute__ ((unused)))
- {
-   const char *msg =
-     _("The highlighted entry will be booted automatically in %ds.");
--  const int msg_localized_len = grub_strlen (msg);
--  const int number_spaces = GRUB_TERM_WIDTH - msg_localized_len - 3;
- 
--  char *msg_end = grub_strchr (msg, '%');
-+  char *msg_formatted = grub_malloc (sizeof (char) *
-+                        (grub_strlen (msg) + 1 + 6));
-+                        /* 5: max string length that `timeout' can have.  */
-+
-+  grub_sprintf (msg_formatted, msg, timeout);
-+
-+  grub_uint32_t *unicode_msg;
-+  grub_uint32_t *last_position;
-+
-+  int msg_len = utf8_to_ucs4 (msg_formatted, &unicode_msg, &last_position);
-+  if (msg_len < 0)
-+    {
-+      return;
-+    }
- 
--  grub_gotoxy (second_stage ? (msg_end - msg + 3) : 3, GRUB_TERM_HEIGHT - 3);
--  grub_printf (second_stage ? msg_end : msg, timeout);
--  print_spaces (second_stage ? number_spaces : 0);
-+  grub_gotoxy (3, GRUB_TERM_HEIGHT - 3);
-+  grub_print_ucs4 (unicode_msg, last_position);
-+
-+  int strwidth = getstringwidth (unicode_msg, last_position);
-+
-+  print_spaces (GRUB_TERM_WIDTH - strwidth - 3);
-+  
-+  grub_free(unicode_msg);
- 
-   grub_gotoxy (GRUB_TERM_CURSOR_X, GRUB_TERM_FIRST_ENTRY_Y + offset);
-   grub_refresh ();
--};
-+}
- 
- /* Show the menu and handle menu entry selection.  Returns the menu entry
-    index that should be executed or -1 if no entry should be executed (e.g.,
-
-
---GvXjxJ+pjyke8COw--
+      
 
 
