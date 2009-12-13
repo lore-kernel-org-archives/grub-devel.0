@@ -1,58 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NJwZr-0005P1-4U
-	for mharc-grub-devel@gnu.org; Sun, 13 Dec 2009 17:06:07 -0500
+	id 1NJwii-0001sQ-9U
+	for mharc-grub-devel@gnu.org; Sun, 13 Dec 2009 17:15:16 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NJwZp-0005Om-Ji
-	for grub-devel@gnu.org; Sun, 13 Dec 2009 17:06:05 -0500
+	id 1NJwig-0001sC-Vg
+	for grub-devel@gnu.org; Sun, 13 Dec 2009 17:15:15 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NJwZl-0005MW-83
-	for grub-devel@gnu.org; Sun, 13 Dec 2009 17:06:05 -0500
-Received: from [199.232.76.173] (port=52129 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NJwZl-0005MT-0U
-	for grub-devel@gnu.org; Sun, 13 Dec 2009 17:06:01 -0500
-Received: from mail-fx0-f213.google.com ([209.85.220.213]:49343)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1NJwZk-0004L9-Gt
-	for grub-devel@gnu.org; Sun, 13 Dec 2009 17:06:00 -0500
-Received: by fxm5 with SMTP id 5so2694379fxm.8
-	for <grub-devel@gnu.org>; Sun, 13 Dec 2009 14:05:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:cc:subject:references:in-reply-to
-	:x-enigmail-version:content-type;
-	bh=Z8NSuxxqAStIraMZEKAvPjx2tG7HDjZk8J4m91GYp0Y=;
-	b=f2Yfgrkdyi0eZqFu/qJrw/buHR2kZ0TBjyWkbvm/HvGF4Oogg4VRwVWNaay2SJcmAc
-	PAbs0tJqagCFCjCqSUCVzgzyrQOGIx35D2cI5gJdtEcDQDSXhmQ/20oeXvxP1jD5mToS
-	2qwbKZFWKA98IHw4NZ5BErW0f3E4qQqov+OZc=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:cc:subject
-	:references:in-reply-to:x-enigmail-version:content-type;
-	b=bbWaRHn5J+ERRBrefbVFbIpz0ShVsx5sVJJLWtGqta/h6RpS9QUnaD0CpPLzK9XKjk
-	ZsAO4NwM2IJZW7xCM27oy+bc6eOzufYKkKra3Y4XmocWRhrafIG2Fl82qxosWVtFLk4u
-	VfoV+EVRsPKZOGYvaB911yhFMGm7bBYhEjMqw=
-Received: by 10.223.13.214 with SMTP id d22mr4642765faa.53.1260741959566;
-	Sun, 13 Dec 2009 14:05:59 -0800 (PST)
-Received: from debian.bg45.phnet (vpn-global-dhcp1-223.ethz.ch
-	[129.132.208.223])
-	by mx.google.com with ESMTPS id 12sm6564907fks.39.2009.12.13.14.05.57
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Sun, 13 Dec 2009 14:05:58 -0800 (PST)
-Message-ID: <4B25653E.7020100@gmail.com>
-Date: Sun, 13 Dec 2009 23:05:50 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
-MIME-Version: 1.0
-To: Robert Millan <rmh@aybabtu.com>
-References: <20091213210104.GA30191@thorin>
-In-Reply-To: <20091213210104.GA30191@thorin>
-X-Enigmail-Version: 0.95.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig1AF7539988C24F7D94699A67"
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH] mips & gfxterm kludge
+	id 1NJwib-0001rg-P0
+	for grub-devel@gnu.org; Sun, 13 Dec 2009 17:15:14 -0500
+Received: from [199.232.76.173] (port=45490 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NJwib-0001rd-JS
+	for grub-devel@gnu.org; Sun, 13 Dec 2009 17:15:09 -0500
+Received: from lo.gmane.org ([80.91.229.12]:54646)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
+	id 1NJwib-0004qZ-2x
+	for grub-devel@gnu.org; Sun, 13 Dec 2009 17:15:09 -0500
+Received: from list by lo.gmane.org with local (Exim 4.50) id 1NJwiW-0001sY-SV
+	for grub-devel@gnu.org; Sun, 13 Dec 2009 23:15:04 +0100
+Received: from mail.michael-prokop.at ([88.198.6.110])
+	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
+	id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Sun, 13 Dec 2009 23:15:04 +0100
+Received: from mika by mail.michael-prokop.at with local (Gmexim 0.1 (Debian))
+	id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Sun, 13 Dec 2009 23:15:04 +0100
+X-Injected-Via-Gmane: http://gmane.org/
+To: grub-devel@gnu.org
+From: Michael Prokop <mika@debian.org>
+Date: Sun, 13 Dec 2009 23:08:04 +0100
+Organization: http://grml.org/
+Message-ID: <2009-12-13T20-58-44@devnull.michael-prokop.at>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+X-Complaints-To: usenet@ger.gmane.org
+X-Gmane-NNTP-Posting-Host: mail.michael-prokop.at
+User-Agent: slrn/0.9.9 (Linux)
+Sender: news <news@ger.gmane.org>
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: execution of update-grub in chroots might fail
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -65,42 +51,185 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 13 Dec 2009 22:06:05 -0000
+X-List-Received-Date: Sun, 13 Dec 2009 22:15:15 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig1AF7539988C24F7D94699A67
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+[Please Cc me on replies as I'm not subscribed to the ML but
+read/write through gmane. Thanks]
 
-Robert Millan wrote:
-> Possible approach to solving mips / gfxterm kludge.
->
-> Comments?
->
->  =20
-It's already done cleanly when using some changes from gfxmenu branch
-(look at how it was solved in experimental)
+Hi,
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+as reported in #550337 update-grub might fail inside chroots.
+I'm providing detailed information about this issue in this mail as
+discussed on IRC in #grub.
 
 
+Situation
+=========
 
---------------enig1AF7539988C24F7D94699A67
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+For example postinst of memtest86+ uses:
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
+  if [ "$1" = "configure" ] && [ -x "`which update-grub2 2>/dev/null`" ] ; then
+      update-grub2
+  fi
 
-iF4EAREKAAYFAkslZUQACgkQNak7dOguQglLuQD/bnAJQMkceTBoLgMi0ldlU8aT
-XQpFC8G6CyyTG/D4hWwBALj5xpHOayqMaGaP4PkvkTHPISDs2Duvh7qgjqKsXurN
-=RIJZ
------END PGP SIGNATURE-----
+which is the recommended and suggested way to install grub menu entries.
 
---------------enig1AF7539988C24F7D94699A67--
+
+Problem
+=======
+
+When executing update-grub the command might fail. For example it
+*does* fail inside chroots on openvz containers (see end of mail for
+full details regarding the setup in question):
+
+  # update-grub2
+  grub-probe: error: cannot find a device for /.
+
+Then the installation of for example the memtest86+ package fails.
+Recommended fixes were (binded) mounting /proc, /sys and /dev, though
+this is already present and doesn't help.
+
+The problem is NOT the grub package itself (it installs and updates
+just fine). The problem exists in packages that call update-grub but
+don't have a clean interface *when* (and how) to execute it. See
+#481468 and #550337 for example.
+
+Affected: The problem affects at least (verified) current
+Debian/unstable and Debian/testing.
+
+
+Rationale
+=========
+
+People having to deal with chroots for deployments or building live
+systems usually want to ship grub as bootloader. Then grub needs to
+be installed as *package* inside the chroot *without* the need for
+an existing grub.cfg and having grub in the boot sector of any
+physical device of the build system. Instead grub is being used as
+bootloader on the later deployed system/live system instead. So grub
+being installed in a chroot without directly accessing/using it
+there is necessary and common practice. This works for the grub
+package itself just fine, but fails for any package that wants to
+install additional menu files through update-grub.
+
+Implementing the according logic (when to execute update-grub and
+when not) inside the non-grub packages isn't a reasonable approach
+IMHO because it would require changes in *any* single package as
+soon as *something* needs to be changed, instead of adjusting just
+the interface script once when necessary.
+
+
+What I'm searching for
+======================
+
+An official and clean way how packages can interact with grub
+without failing in situations like the mentioned openvz setup.
+
+Addon: It would be nice if there's a way to skip grub commands
+inside chroots completely (and that there's no need for mount --bind
+of /dev). It's often not needed as the hardware of the chroot
+doesn't match the system where grub is finally being used (for
+example also see #538118).
+
+
+Possible solutions
+==================
+
+1) Maintainer scripts of non-grub packages use 'update-grub || true'
+   so the grub-probe call doesn't cause the package to fail its
+   installation (which doesn't affect chroots only but is just
+   a workaround then).
+
+2) The grub package provides a way to disable any grub related
+   commands like update-grub, grub-install,... so they can be just
+   called by the maintainer scripts of non-grub packages without
+   having to deal with situations like openvz. (Could be realized by
+   preseeding and/or a configuration file.) Could be combined with a
+   dpkg trigger.
+
+3) grub-probe learns how to deal with the openvz situation (though
+   this might fail in other similar and existing situations and doesn't
+   really solve the interface issue AFAICT).
+
+4) The grub package provides an official interface to update-grub
+   for maintainer scripts. Like policy-rc.d exists for invoke-rc.d a
+   specific interface for grub would provide maintainers as well as
+   admins a way to configure grub setup and its command execution
+   according to their needs. Could be combined  with a dpkg trigger as
+   well.
+
+
+Details regarding /proc/mounts of the setup in question
+=======================================================
+
+On the host system:
+
+# mount
+/dev/md1 on / type ext3 (rw,errors=remount-ro)
+tmpfs on /lib/init/rw type tmpfs (rw,nosuid,mode=0755)
+proc on /proc type proc (rw,noexec,nosuid,nodev)
+sysfs on /sys type sysfs (rw,noexec,nosuid,nodev)
+procbususb on /proc/bus/usb type usbfs (rw)
+udev on /dev type tmpfs (rw,mode=0755)
+tmpfs on /dev/shm type tmpfs (rw,nosuid,nodev)
+devpts on /dev/pts type devpts (rw,noexec,nosuid,gid=5,mode=620)
+# cat /proc/mounts
+none /sys sysfs rw,nosuid,nodev,noexec 0 0
+none /proc proc rw,nosuid,nodev,noexec 0 0
+udev /dev tmpfs rw,size=10240k,mode=755 0 0
+/dev/md1 / ext3 rw,errors=remount-ro,data=ordered 0 0
+tmpfs /lib/init/rw tmpfs rw,nosuid,mode=755 0 0
+usbfs /proc/bus/usb usbfs rw,nosuid,nodev,noexec 0 0
+tmpfs /dev/shm tmpfs rw,nosuid,nodev 0 0
+devpts /dev/pts devpts rw,nosuid,noexec,gid=5,mode=620 0 0
+/var/lib/vz/private/3000 /var/lib/vz/root/3000 simfs rw 0 0
+tmpfs /var/lib/vz/root/3000/lib/init/rw tmpfs rw,nosuid,mode=755 0 0
+proc /var/lib/vz/root/3000/proc proc rw,nosuid,nodev,noexec 0 0
+sysfs /var/lib/vz/root/3000/sys sysfs rw,nosuid,nodev,noexec 0 0
+tmpfs /var/lib/vz/root/3000/dev/shm tmpfs rw,nosuid,nodev 0 0
+devpts /var/lib/vz/root/3000/dev/pts devpts rw,nosuid,noexec,gid=5,mode=620 0 0
+[...]
+
+Inside the openvz container:
+
+# vzctl enter 3001
+entered into VE 3001
+# mount
+tmpfs on /lib/init/rw type tmpfs (rw,nosuid,mode=0755)
+proc on /proc type proc (rw,noexec,nosuid,nodev)
+sysfs on /sys type sysfs (rw,noexec,nosuid,nodev)
+tmpfs on /dev/shm type tmpfs (rw,nosuid,nodev)
+devpts on /dev/pts type devpts (rw,noexec,nosuid,gid=5,mode=620)
+simfs on / type simfs (rw)
+# cat /proc/mounts
+simfs / simfs rw 0 0
+tmpfs /lib/init/rw tmpfs rw,nosuid,mode=755 0 0
+proc /proc proc rw,nosuid,nodev,noexec 0 0
+sysfs /sys sysfs rw,nosuid,nodev,noexec 0 0
+tmpfs /dev/shm tmpfs rw,nosuid,nodev 0 0
+devpts /dev/pts devpts rw,nosuid,noexec,mode=600 0 0
+
+Inside the chroot:
+
+# mount --bind /dev /grml/grml-live/grml_chroot/dev
+# chroot /grml/grml-live/grml_chroot
+# mount -t proc none /proc
+# mount -t sysfs none /sys
+# mount
+sysfs on /sys type sysfs (rw)
+none on /proc type proc (rw)
+none on /sys type sysfs (rw)
+# cat /proc/mounts
+simfs /dev simfs rw 0 0
+none /proc proc rw 0 0
+none /sys sysfs rw 0 0
+
+=====================================================================================
+
+If I can provide any further information/help/... please let me
+know, I can easily reproduce the above mentioned issue.
+
+-mika-
+
 
 
