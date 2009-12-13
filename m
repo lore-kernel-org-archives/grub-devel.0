@@ -1,41 +1,58 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NJvZ7-0005QU-Kq
-	for mharc-grub-devel@gnu.org; Sun, 13 Dec 2009 16:01:17 -0500
+	id 1NJwZr-0005P1-4U
+	for mharc-grub-devel@gnu.org; Sun, 13 Dec 2009 17:06:07 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NJvZ4-0005MR-Vl
-	for grub-devel@gnu.org; Sun, 13 Dec 2009 16:01:15 -0500
+	id 1NJwZp-0005Om-Ji
+	for grub-devel@gnu.org; Sun, 13 Dec 2009 17:06:05 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NJvZ0-0005HE-Kl
-	for grub-devel@gnu.org; Sun, 13 Dec 2009 16:01:14 -0500
-Received: from [199.232.76.173] (port=55944 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NJvYz-0005Gm-VN
-	for grub-devel@gnu.org; Sun, 13 Dec 2009 16:01:10 -0500
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:41713 helo=aybabtu.com)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh-ml@aybabtu.com>) id 1NJvYz-0007og-GT
-	for grub-devel@gnu.org; Sun, 13 Dec 2009 16:01:09 -0500
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh-ml@aybabtu.com>)
-	id 1NJvYw-0000Mg-3K; Sun, 13 Dec 2009 22:01:06 +0100
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh-ml@aybabtu.com>)
-	id 1NJvYu-0007r5-Gm; Sun, 13 Dec 2009 22:01:04 +0100
-Date: Sun, 13 Dec 2009 22:01:04 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: grub-devel@gnu.org
-Message-ID: <20091213210104.GA30191@thorin>
+	id 1NJwZl-0005MW-83
+	for grub-devel@gnu.org; Sun, 13 Dec 2009 17:06:05 -0500
+Received: from [199.232.76.173] (port=52129 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NJwZl-0005MT-0U
+	for grub-devel@gnu.org; Sun, 13 Dec 2009 17:06:01 -0500
+Received: from mail-fx0-f213.google.com ([209.85.220.213]:49343)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <phcoder@gmail.com>) id 1NJwZk-0004L9-Gt
+	for grub-devel@gnu.org; Sun, 13 Dec 2009 17:06:00 -0500
+Received: by fxm5 with SMTP id 5so2694379fxm.8
+	for <grub-devel@gnu.org>; Sun, 13 Dec 2009 14:05:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:cc:subject:references:in-reply-to
+	:x-enigmail-version:content-type;
+	bh=Z8NSuxxqAStIraMZEKAvPjx2tG7HDjZk8J4m91GYp0Y=;
+	b=f2Yfgrkdyi0eZqFu/qJrw/buHR2kZ0TBjyWkbvm/HvGF4Oogg4VRwVWNaay2SJcmAc
+	PAbs0tJqagCFCjCqSUCVzgzyrQOGIx35D2cI5gJdtEcDQDSXhmQ/20oeXvxP1jD5mToS
+	2qwbKZFWKA98IHw4NZ5BErW0f3E4qQqov+OZc=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:cc:subject
+	:references:in-reply-to:x-enigmail-version:content-type;
+	b=bbWaRHn5J+ERRBrefbVFbIpz0ShVsx5sVJJLWtGqta/h6RpS9QUnaD0CpPLzK9XKjk
+	ZsAO4NwM2IJZW7xCM27oy+bc6eOzufYKkKra3Y4XmocWRhrafIG2Fl82qxosWVtFLk4u
+	VfoV+EVRsPKZOGYvaB911yhFMGm7bBYhEjMqw=
+Received: by 10.223.13.214 with SMTP id d22mr4642765faa.53.1260741959566;
+	Sun, 13 Dec 2009 14:05:59 -0800 (PST)
+Received: from debian.bg45.phnet (vpn-global-dhcp1-223.ethz.ch
+	[129.132.208.223])
+	by mx.google.com with ESMTPS id 12sm6564907fks.39.2009.12.13.14.05.57
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Sun, 13 Dec 2009 14:05:58 -0800 (PST)
+Message-ID: <4B25653E.7020100@gmail.com>
+Date: Sun, 13 Dec 2009 23:05:50 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="W/nzBZO5zC0uMSeA"
-Content-Disposition: inline
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Cc: Vladimir Serbinenko <phcoder@gmail.com>
-Subject: [PATCH] mips & gfxterm kludge
+To: Robert Millan <rmh@aybabtu.com>
+References: <20091213210104.GA30191@thorin>
+In-Reply-To: <20091213210104.GA30191@thorin>
+X-Enigmail-Version: 0.95.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig1AF7539988C24F7D94699A67"
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH] mips & gfxterm kludge
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,103 +65,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 13 Dec 2009 21:01:16 -0000
+X-List-Received-Date: Sun, 13 Dec 2009 22:06:05 -0000
+
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig1AF7539988C24F7D94699A67
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+Robert Millan wrote:
+> Possible approach to solving mips / gfxterm kludge.
+>
+> Comments?
+>
+>  =20
+It's already done cleanly when using some changes from gfxmenu branch
+(look at how it was solved in experimental)
+
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
---W/nzBZO5zC0uMSeA
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
 
+--------------enig1AF7539988C24F7D94699A67
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
-Possible approach to solving mips / gfxterm kludge.
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.10 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
 
-Comments?
+iF4EAREKAAYFAkslZUQACgkQNak7dOguQglLuQD/bnAJQMkceTBoLgMi0ldlU8aT
+XQpFC8G6CyyTG/D4hWwBALj5xpHOayqMaGaP4PkvkTHPISDs2Duvh7qgjqKsXurN
+=RIJZ
+-----END PGP SIGNATURE-----
 
--- 
-Robert Millan
-
---W/nzBZO5zC0uMSeA
-Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="mips_gfxterm.diff"
-
-=== modified file 'term/gfxterm.c'
---- term/gfxterm.c	2009-10-24 19:01:27 +0000
-+++ term/gfxterm.c	2009-12-13 20:37:57 +0000
-@@ -27,7 +27,7 @@
- #include <grub/bitmap.h>
- #include <grub/command.h>
- 
--#define DEFAULT_VIDEO_MODE "1024x600"
-+#define DEFAULT_VIDEO_MODE	"640x480,800x600,1024x768,0x0"
- #define DEFAULT_BORDER_WIDTH	10
- 
- #define DEFAULT_STANDARD_COLOR  0x07
-
-=== modified file 'video/sm712.c'
---- video/sm712.c	2009-12-02 10:48:10 +0000
-+++ video/sm712.c	2009-12-13 20:33:44 +0000
-@@ -55,7 +55,7 @@ grub_video_sm712_video_fini (void)
- {
-   if (framebuffer.mapped)
-     grub_pci_device_unmap_range (framebuffer.dev, framebuffer.ptr,
--				 1024 * 600 * 2);
-+				 framebuffer.mode_info.width * framebuffer.mode_info.height * (framebuffer.mode_info.depth / 8));
- 
-   return grub_video_fb_fini ();
- }
-@@ -68,7 +68,7 @@ grub_video_sm712_setup (unsigned int wid
-   grub_err_t err;
-   int found = 0;
- 
--  int NESTED_FUNC_ATTR find_card (grub_pci_device_t dev, grub_pci_id_t pciid __attribute__ ((unused)))
-+  int NESTED_FUNC_ATTR find_card (grub_pci_device_t dev, grub_pci_id_t pciid)
-     {
-       grub_pci_address_t addr;
-       grub_uint32_t class;
-@@ -92,8 +92,16 @@ grub_video_sm712_setup (unsigned int wid
-   depth = (mode_type & GRUB_VIDEO_MODE_TYPE_DEPTH_MASK)
-           >> GRUB_VIDEO_MODE_TYPE_DEPTH_POS;
- 
--  if ((width != 1024 && width != 0) || (height != 600 && height != 0)
--      || (depth != 16 && depth != 0))
-+  if (width == 0)
-+    width = 1024;
-+
-+  if (height == 0)
-+    height = 600;
-+
-+  if (depth == 0)
-+    depth = 16;
-+
-+  if (width != 1024 || height != 600 || depth != 16)
-     return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
- 		       "Only 1024x600x16 is supported");
- 
-@@ -107,10 +115,10 @@ grub_video_sm712_setup (unsigned int wid
-     }
- 
-   /* Fill mode info details.  */
--  framebuffer.mode_info.width = 1024;
--  framebuffer.mode_info.height = 600;
-+  framebuffer.mode_info.width = width;
-+  framebuffer.mode_info.height = height;
-   framebuffer.mode_info.mode_type = GRUB_VIDEO_MODE_TYPE_RGB;
--  framebuffer.mode_info.bpp = 16;
-+  framebuffer.mode_info.bpp = depth;
-   framebuffer.mode_info.bytes_per_pixel = 2;
-   framebuffer.mode_info.pitch = 1024 * 2;
-   framebuffer.mode_info.number_of_colors = 256;
-@@ -126,7 +134,7 @@ grub_video_sm712_setup (unsigned int wid
-   /* We can safely discard volatile attribute.  */
-   framebuffer.ptr = (void *) grub_pci_device_map_range (framebuffer.dev,
- 							framebuffer.base,
--							1024 * 600 * 2);
-+							width * height * (depth / 8));
-   framebuffer.mapped = 1;
- 
-   err = grub_video_fb_create_render_target_from_pointer (&framebuffer.render_target, &framebuffer.mode_info, framebuffer.ptr);
-
-
---W/nzBZO5zC0uMSeA--
+--------------enig1AF7539988C24F7D94699A67--
 
 
