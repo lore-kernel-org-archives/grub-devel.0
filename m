@@ -1,44 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NJja7-0003WV-Bo
-	for mharc-grub-devel@gnu.org; Sun, 13 Dec 2009 03:13:31 -0500
+	id 1NJnp5-0007o0-EO
+	for mharc-grub-devel@gnu.org; Sun, 13 Dec 2009 07:45:15 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NJja4-0003VM-Eb
-	for grub-devel@gnu.org; Sun, 13 Dec 2009 03:13:28 -0500
+	id 1NJnp2-0007mv-QF
+	for grub-devel@gnu.org; Sun, 13 Dec 2009 07:45:12 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NJja2-0003UT-Qn
-	for grub-devel@gnu.org; Sun, 13 Dec 2009 03:13:27 -0500
-Received: from [199.232.76.173] (port=57045 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NJja2-0003U2-Ju
-	for grub-devel@gnu.org; Sun, 13 Dec 2009 03:13:26 -0500
-Received: from web113201.mail.gq1.yahoo.com ([98.136.165.122]:35297)
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <love4boobies@yahoo.com>) id 1NJja2-0004z4-71
-	for grub-devel@gnu.org; Sun, 13 Dec 2009 03:13:26 -0500
-Received: (qmail 31649 invoked by uid 60001); 13 Dec 2009 08:13:22 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s1024;
-	t=1260692002; bh=yqJMEsrfYKJPSR5swKtTRHSE/sOKvVF2EXg9Gbj9ILg=;
-	h=Message-ID:X-YMail-OSG:Received:X-Mailer:References:Date:From:Subject:To:In-Reply-To:MIME-Version:Content-Type;
-	b=ltJhna0NAD4NIxqnNEyLa/tamOsk9SwkuCZmV6oV/5jhKh/Nw5hz0C75Mnp4mGBMc3+yPdteWHyztTiqNZI9EPnoAoShg3KibV7mk3vxxWkSMg8sIuZH6Q9Rblfou+4pydg0QzOhO+fci0Ub/+1BSZtCva/GGh/nTVodJWcFQkA=
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.com;
-	h=Message-ID:X-YMail-OSG:Received:X-Mailer:References:Date:From:Subject:To:In-Reply-To:MIME-Version:Content-Type;
-	b=QUyj3/kjvSXguwJVvRMeZYLkmsJsOVJ4uh4Tt4AQpvPw0sx2EkJSbQK4BfHAgOi6r/dLaUBb78Tqq/DJr6oPxkZRc8/ohj9mBlaaweDzlv/PbdquDPRPmaAjQiW5jiwEV5p91Y1moq96BZ0FF/RT7ThDbdCpis/Fn3f0EvxkoB4=;
-Message-ID: <998914.30654.qm@web113201.mail.gq1.yahoo.com>
-X-YMail-OSG: sXK3e7EVM1labs50ssCf2uJ_1pozluHukB9ykseZJzDyCx_brjXReBZBtk9NL4OPtDuc4qtxr78h1vDeASGE0ufkNiEanFOB.Vs_WtCar4K8QP_4MgydtJt.cRBHvKcaJ88SOviMDWK2A1rjtbesQuhtLC4SNqHaBiNn4S3v6TfcHVVwoayRGD5BtBRbcvwhcIS.j6XCSwrYmosfSVNgSqOJIHq4QcmhRMKcsrL8vZspDYA7GXFDPp0yR3.v0yjnO3U-
-Received: from [79.114.78.92] by web113201.mail.gq1.yahoo.com via HTTP;
-	Sun, 13 Dec 2009 00:13:21 PST
-X-Mailer: YahooMailRC/240.3 YahooMailWebService/0.8.100.260964
-References: <20091207150831.GA8047@thorin> <4B201BC7.2050703@gmail.com>
-	<20091209220351.GJ7093@thorin> <4B202212.2090201@gmail.com>
-	<20091210010103.GC15546@thorin>
-	<d019d53c0912092306i3ae430fbl8aee7120d05e2cb3@mail.gmail.com>
-Date: Sun, 13 Dec 2009 00:13:21 -0800 (PST)
-From: Bogdan <love4boobies@yahoo.com>
+	id 1NJnoy-0007lW-Br
+	for grub-devel@gnu.org; Sun, 13 Dec 2009 07:45:12 -0500
+Received: from [199.232.76.173] (port=53294 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NJnoy-0007lA-57
+	for grub-devel@gnu.org; Sun, 13 Dec 2009 07:45:08 -0500
+Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:38089
+	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <carles@pina.cat>) id 1NJnox-0007tH-NE
+	for grub-devel@gnu.org; Sun, 13 Dec 2009 07:45:08 -0500
+Received: from pinux (82-45-164-87.cable.ubr06.hari.blueyonder.co.uk
+	[82.45.164.87])
+	by mail.pina.cat (Postfix) with ESMTP id 46CBE288F2FE7
+	for <grub-devel@gnu.org>; Sun, 13 Dec 2009 13:45:06 +0100 (CET)
+Received: by pinux (Postfix, from userid 1000)
+	id 44A7069A8; Sun, 13 Dec 2009 12:45:22 +0000 (GMT)
+Date: Sun, 13 Dec 2009 12:45:22 +0000
+From: Carles Pina i Estany <carles@pina.cat>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-In-Reply-To: <d019d53c0912092306i3ae430fbl8aee7120d05e2cb3@mail.gmail.com>
+Message-ID: <20091213124522.GA17683@pina.cat>
+References: <20091129183936.GB19323@pina.cat> <20091204212100.GK1528@thorin>
+	<20091204215558.GA13421@pina.cat> <20091212000451.GB13597@pina.cat>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-X-detected-operating-system: by monty-python.gnu.org: FreeBSD 6.x (1)
-Subject: Re: my plan for Multiboot 2
+Content-Disposition: inline
+In-Reply-To: <20091212000451.GB13597@pina.cat>
+User-Agent: Mutt/1.5.20 (2009-06-14)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: var=foo should be valid?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,17 +45,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 13 Dec 2009 08:13:28 -0000
-
-Is it just me or does this whole thing on abandoning Multiboot 2 seem like a terrible idea? (That's a retorical question since I've already talked to several people in the OSDev community about it.) The only reason why people still use Multiboot is because it's the best we've got. It's not flexible and it's way behind the needs of current OSes.
-
-Instead of several versions of Multiboot 1 popping up for other CPU architectures we could just have Multiboot 2. One day people will finally realise that no one can cope with Multiboot 1 anymore and by then we'll need to support both Multiboot 1 and Multiboot 2 in all kernels/boot loaders even for non-x86 architectures.
-
-Cheers,
-Bogdan
+X-List-Received-Date: Sun, 13 Dec 2009 12:45:13 -0000
 
 
+Hi,
 
-      
+On Dec/12/2009, Carles Pina i Estany wrote:
+
+> We should fix it. We have three options (maintaining the current
+> behaviour for the user):
+> 
+> 
+> a) simple_patch (just swapping that two lines)
+
+After talking with Robert last night and for the time being I've
+committed the simple one (r1933) to fix the current bug.
+
+-- 
+Carles Pina i Estany
+	http://pinux.info
 
 
