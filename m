@@ -1,39 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NK1Pj-0006Ls-KN
-	for mharc-grub-devel@gnu.org; Sun, 13 Dec 2009 22:15:59 -0500
+	id 1NK1Yj-00020X-E2
+	for mharc-grub-devel@gnu.org; Sun, 13 Dec 2009 22:25:17 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NK1Pi-0006Kg-5O
-	for grub-devel@gnu.org; Sun, 13 Dec 2009 22:15:58 -0500
+	id 1NK1Yh-0001zF-Ex
+	for grub-devel@gnu.org; Sun, 13 Dec 2009 22:25:15 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NK1Pc-0006H3-ID
-	for grub-devel@gnu.org; Sun, 13 Dec 2009 22:15:57 -0500
-Received: from [199.232.76.173] (port=42880 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NK1Pc-0006H0-DO
-	for grub-devel@gnu.org; Sun, 13 Dec 2009 22:15:52 -0500
-Received: from mga02.intel.com ([134.134.136.20]:12307)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <yi.zhu@intel.com>) id 1NK1Pc-0003mE-BJ
-	for grub-devel@gnu.org; Sun, 13 Dec 2009 22:15:52 -0500
-Received: from orsmga001.jf.intel.com ([10.7.209.18])
-	by orsmga101.jf.intel.com with ESMTP; 13 Dec 2009 19:14:28 -0800
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="4.47,392,1257148800"; d="scan'208";a="578458687"
-Received: from debian.sh.intel.com (HELO [10.239.13.180]) ([10.239.13.180])
-	by orsmga001.jf.intel.com with ESMTP; 13 Dec 2009 19:15:32 -0800
-From: Zhu Yi <yi.zhu@intel.com>
+	id 1NK1Yc-0001tL-If
+	for grub-devel@gnu.org; Sun, 13 Dec 2009 22:25:14 -0500
+Received: from [199.232.76.173] (port=59062 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NK1Yc-0001t2-Ae
+	for grub-devel@gnu.org; Sun, 13 Dec 2009 22:25:10 -0500
+Received: from norbert.marlboro.edu ([206.192.68.80]:48163)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <ml@isaac.cedarswampstudios.org>) id 1NK1Yc-0004fx-9Y
+	for grub-devel@gnu.org; Sun, 13 Dec 2009 22:25:10 -0500
+Received: from akbar.marlboro.edu (akbar.marlboro.edu [10.1.2.5])
+	by norbert.marlboro.edu (Postfix) with ESMTP id 4EF1BD14DC;
+	Sun, 13 Dec 2009 22:24:58 -0500 (EST)
+Received: from xyz.marlboro.edu (xyz.marlboro.edu [10.1.2.29])
+	by akbar.marlboro.edu (Postfix) with ESMTP id D81CC11E6F2;
+	Sun, 13 Dec 2009 22:24:56 -0500 (EST)
+Received: from [10.1.4.38] (mdhcp38.marlboro.edu [10.1.4.38])
+	by xyz.marlboro.edu (Postfix) with ESMTP id 539C43AC029;
+	Sun, 13 Dec 2009 22:24:47 -0500 (EST)
+Message-ID: <4B25B005.20206@isaac.cedarswampstudios.org>
+Date: Sun, 13 Dec 2009 22:24:53 -0500
+From: Isaac Dupree <ml@isaac.cedarswampstudios.org>
+User-Agent: Thunderbird 2.0.0.23 (X11/20090817)
+MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-In-Reply-To: <c202cdf80912131859q7d71ea4exbef85d74dfc1c878@mail.gmail.com>
-References: <1260523561-19086-1-git-send-email-yi.zhu@intel.com>
-	<1260524367.2832.10.camel@fz.local>	<1260758922.12157.281.camel@debian>
-	<c202cdf80912131859q7d71ea4exbef85d74dfc1c878@mail.gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Date: Mon, 14 Dec 2009 11:15:49 +0800
-Message-ID: <1260760549.12157.316.camel@debian>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.28.1 
+References: <1260523561-19086-1-git-send-email-yi.zhu@intel.com>	<1260524367.2832.10.camel@fz.local>	<1260758922.12157.281.camel@debian>	<c202cdf80912131859q7d71ea4exbef85d74dfc1c878@mail.gmail.com>
+	<2e59e6970912131908sd8e23bbu7caaaadbbd3815bd@mail.gmail.com>
+In-Reply-To: <2e59e6970912131908sd8e23bbu7caaaadbbd3815bd@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
+X-Marlboro-MailScanner-Information: Please contact techsupport@marlboro.edu
+	for more information
+X-Marlboro-MailScanner: Found to be clean, clean
+X-Marlboro-Information: Please contact techsupport@marlboro.edu for more
+	information
+X-Marlboro-MailScanner-ID: 4EF1BD14DC.A69A9
+X-Marlboro-SpamCheck: not spam, SpamAssassin (not cached, score=-1.799,
+	required 6, autolearn=disabled, ALL_TRUSTED -1.80, BAYES_50 0.00)
+X-Marlboro-MailScanner-From: ml@isaac.cedarswampstudios.org
+X-Marlboro-MailScanner-Watermark: 1261365898.5296@kWErE5RuGicvqT3Qpo7Ejw
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
 Subject: Re: [PATCH] Backup old boot sectors before installation
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -47,32 +59,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 14 Dec 2009 03:15:58 -0000
+X-List-Received-Date: Mon, 14 Dec 2009 03:25:16 -0000
 
-On Mon, 2009-12-14 at 10:59 +0800, kashyap garimella wrote:
->         In conclusion, I believe this backup feature is useful and
->         either
->         implementation should do the work. If we can merge the good
->         parts of
->         them, we can get a better one. I just curious why the thread
->         is stuck
->         since September. Any blocking issues with it? Can we keep the
->         topic
->         moving forward? Your comments are highly welcome.
->         
-> The reason is very simple. If you are good user, you should have
-> already backed up your copy on your own. And this feature is not
-> necessary. 
+richardvoigt@gmail.com wrote:
+> An automatic backup is valuable both for savvy users who know how but
+> forgot, and for those who will find the backup and restore procedures
+> online only after their computer is bricked.
 
-Is grub2 only designed for "good users"? I'm not. Or at least, Ubuntu
-update-grub2 script is not. It messes up with the two disks (with
-drivemap? not sure) in my laptop and overwrote PGP encrypted hard disk.
-That's the motivation for me to write this patch. Boot sectors are
-important. You know how to backup is one story. But when to backup is
-another and even important in this case.
+hmm....
+bootloader installation is often done by distro install-CDs.
 
-Thanks,
--yi
+Will the distro be smart enough to save these backups to the disk 
+somewhere sensible, rather than to the temporary in-memory filesystem?
 
+I'm... Just being paranoid enough to ask this question -- I never quite 
+trust by install CDs not to install a bootloader, because I have to find 
+the right place in the GUI install sequence to disable doing so (and 
+hope that disabling works -- as a supposedly "advanced" option, 
+sometimes it's not been tested enough).  Anything GRUB2 upstream can do 
+to make this less risky will make me happy!
 
 
