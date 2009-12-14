@@ -1,48 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NK1IA-0003Ya-Tj
-	for mharc-grub-devel@gnu.org; Sun, 13 Dec 2009 22:08:10 -0500
+	id 1NK1Pj-0006Ls-KN
+	for mharc-grub-devel@gnu.org; Sun, 13 Dec 2009 22:15:59 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NK1I9-0003YV-LU
-	for grub-devel@gnu.org; Sun, 13 Dec 2009 22:08:09 -0500
+	id 1NK1Pi-0006Kg-5O
+	for grub-devel@gnu.org; Sun, 13 Dec 2009 22:15:58 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NK1I4-0003Xl-TE
-	for grub-devel@gnu.org; Sun, 13 Dec 2009 22:08:09 -0500
-Received: from [199.232.76.173] (port=57772 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NK1I4-0003Xi-ME
-	for grub-devel@gnu.org; Sun, 13 Dec 2009 22:08:04 -0500
-Received: from mail-fx0-f213.google.com ([209.85.220.213]:38666)
+	id 1NK1Pc-0006H3-ID
+	for grub-devel@gnu.org; Sun, 13 Dec 2009 22:15:57 -0500
+Received: from [199.232.76.173] (port=42880 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NK1Pc-0006H0-DO
+	for grub-devel@gnu.org; Sun, 13 Dec 2009 22:15:52 -0500
+Received: from mga02.intel.com ([134.134.136.20]:12307)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <richardvoigt@gmail.com>) id 1NK1I4-0003EQ-Go
-	for grub-devel@gnu.org; Sun, 13 Dec 2009 22:08:04 -0500
-Received: by fxm5 with SMTP id 5so2823967fxm.8
-	for <grub-devel@gnu.org>; Sun, 13 Dec 2009 19:08:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type;
-	bh=rnb1gNfaMeOgaKwFmeMiO0MKRn5D+EIANEU5W6l88Tc=;
-	b=App1XWpXu2WqirHvS80+RIJsqYTEvaNC8YO7kWo5LrY6I7niA036N2ENkwxggvDU2W
-	/6Ihv7GnCbxnzHJEhW/eMSoWLT9Dg04geOgs6M9cqLtIdDPZHbIkgzuZhJ30OEBeXbCa
-	KZzXLRpH3QxKqKf1QT8MLZEsTNC69a1+5mTKk=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=xT8AOdu4/6i9uvq7AR9ctyRDSKXPh6ejAn6PeR1WxPwnKGDw3250uGUL1ZIIhSR7QV
-	CkeGqJNFT7f79FqCvO4+Bse1YQU/9b5K6n40d2W5YfVJGOvMRmt5+kOGpPWgCaTxcfVZ
-	lRYSAGsxqwz6I07kPHj4UimaxRNqgXbJQW6dY=
-MIME-Version: 1.0
-Received: by 10.239.190.227 with SMTP id y35mr440160hbh.212.1260760081944; 
-	Sun, 13 Dec 2009 19:08:01 -0800 (PST)
+	(envelope-from <yi.zhu@intel.com>) id 1NK1Pc-0003mE-BJ
+	for grub-devel@gnu.org; Sun, 13 Dec 2009 22:15:52 -0500
+Received: from orsmga001.jf.intel.com ([10.7.209.18])
+	by orsmga101.jf.intel.com with ESMTP; 13 Dec 2009 19:14:28 -0800
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="4.47,392,1257148800"; d="scan'208";a="578458687"
+Received: from debian.sh.intel.com (HELO [10.239.13.180]) ([10.239.13.180])
+	by orsmga001.jf.intel.com with ESMTP; 13 Dec 2009 19:15:32 -0800
+From: Zhu Yi <yi.zhu@intel.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
 In-Reply-To: <c202cdf80912131859q7d71ea4exbef85d74dfc1c878@mail.gmail.com>
 References: <1260523561-19086-1-git-send-email-yi.zhu@intel.com>
-	<1260524367.2832.10.camel@fz.local>
-	<1260758922.12157.281.camel@debian>
+	<1260524367.2832.10.camel@fz.local>	<1260758922.12157.281.camel@debian>
 	<c202cdf80912131859q7d71ea4exbef85d74dfc1c878@mail.gmail.com>
-Date: Sun, 13 Dec 2009 21:08:01 -0600
-Message-ID: <2e59e6970912131908sd8e23bbu7caaaadbbd3815bd@mail.gmail.com>
-From: "richardvoigt@gmail.com" <richardvoigt@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Content-Type: text/plain; charset="UTF-8"
+Date: Mon, 14 Dec 2009 11:15:49 +0800
+Message-ID: <1260760549.12157.316.camel@debian>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.28.1 
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
 Subject: Re: [PATCH] Backup old boot sectors before installation
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -56,35 +47,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 14 Dec 2009 03:08:09 -0000
+X-List-Received-Date: Mon, 14 Dec 2009 03:15:58 -0000
 
->> In conclusion, I believe this backup feature is useful and either
->> implementation should do the work. If we can merge the good parts of
->> them, we can get a better one. I just curious why the thread is stuck
->> since September. Any blocking issues with it? Can we keep the topic
->> moving forward? Your comments are highly welcome.
->>
-> The reason is very simple. If you are good user, you should have already
-> backed up your copy on your own. And this feature is not necessary.
+On Mon, 2009-12-14 at 10:59 +0800, kashyap garimella wrote:
+>         In conclusion, I believe this backup feature is useful and
+>         either
+>         implementation should do the work. If we can merge the good
+>         parts of
+>         them, we can get a better one. I just curious why the thread
+>         is stuck
+>         since September. Any blocking issues with it? Can we keep the
+>         topic
+>         moving forward? Your comments are highly welcome.
+>         
+> The reason is very simple. If you are good user, you should have
+> already backed up your copy on your own. And this feature is not
+> necessary. 
 
-That opinion was voiced, then countered and I think even the author of
-that opinion eventually retracted it.
+Is grub2 only designed for "good users"? I'm not. Or at least, Ubuntu
+update-grub2 script is not. It messes up with the two disks (with
+drivemap? not sure) in my laptop and overwrote PGP encrypted hard disk.
+That's the motivation for me to write this patch. Boot sectors are
+important. You know how to backup is one story. But when to backup is
+another and even important in this case.
 
-An automatic backup is valuable both for savvy users who know how but
-forgot, and for those who will find the backup and restore procedures
-online only after their computer is bricked.
+Thanks,
+-yi
 
-
->
-> -Garimella Kashyap
->
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
->
 
 
