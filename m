@@ -1,52 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NK1zs-0004Bb-I2
-	for mharc-grub-devel@gnu.org; Sun, 13 Dec 2009 22:53:20 -0500
+	id 1NK9XU-00045R-So
+	for mharc-grub-devel@gnu.org; Mon, 14 Dec 2009 06:56:32 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NK1zq-0004BO-9Z
-	for grub-devel@gnu.org; Sun, 13 Dec 2009 22:53:18 -0500
+	id 1NK9XR-00041L-RF
+	for grub-devel@gnu.org; Mon, 14 Dec 2009 06:56:29 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NK1zl-0004Aw-Oo
-	for grub-devel@gnu.org; Sun, 13 Dec 2009 22:53:17 -0500
-Received: from [199.232.76.173] (port=56743 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NK1zl-0004At-Jj
-	for grub-devel@gnu.org; Sun, 13 Dec 2009 22:53:13 -0500
-Received: from norbert.marlboro.edu ([206.192.68.80]:50132)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <ml@isaac.cedarswampstudios.org>) id 1NK1zl-0007OF-Dv
-	for grub-devel@gnu.org; Sun, 13 Dec 2009 22:53:13 -0500
-Received: from akbar.marlboro.edu (akbar.marlboro.edu [10.1.2.5])
-	by norbert.marlboro.edu (Postfix) with ESMTP id B89F536A033;
-	Sun, 13 Dec 2009 22:52:57 -0500 (EST)
-Received: from xyz.marlboro.edu (xyz.marlboro.edu [10.1.2.29])
-	by akbar.marlboro.edu (Postfix) with ESMTP id E47DE11E6F2;
-	Sun, 13 Dec 2009 22:52:56 -0500 (EST)
-Received: from [10.1.4.38] (mdhcp38.marlboro.edu [10.1.4.38])
-	by xyz.marlboro.edu (Postfix) with ESMTP id 9DF7F3AC029;
-	Sun, 13 Dec 2009 22:52:45 -0500 (EST)
-Message-ID: <4B25B694.6050602@isaac.cedarswampstudios.org>
-Date: Sun, 13 Dec 2009 22:52:52 -0500
-From: Isaac Dupree <ml@isaac.cedarswampstudios.org>
-User-Agent: Thunderbird 2.0.0.23 (X11/20090817)
-MIME-Version: 1.0
+	id 1NK9XM-0003wc-It
+	for grub-devel@gnu.org; Mon, 14 Dec 2009 06:56:29 -0500
+Received: from [199.232.76.173] (port=46742 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NK9XM-0003wN-9J
+	for grub-devel@gnu.org; Mon, 14 Dec 2009 06:56:24 -0500
+Received: from smarthost01.mail.zen.net.uk ([212.23.3.140]:58291)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <cjwatson@ubuntu.com>) id 1NK9XL-0007dl-Om
+	for grub-devel@gnu.org; Mon, 14 Dec 2009 06:56:24 -0500
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost01.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>)
+	id 1NK9XK-0000Zf-3J; Mon, 14 Dec 2009 11:56:22 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) id 1NK9XJ-00034S-00; Mon, 14 Dec 2009 11:56:21 +0000
+Date: Mon, 14 Dec 2009 11:56:21 +0000
+From: Colin Watson <cjwatson@ubuntu.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <1260523561-19086-1-git-send-email-yi.zhu@intel.com>	<1260524367.2832.10.camel@fz.local>	<1260758922.12157.281.camel@debian>	<c202cdf80912131859q7d71ea4exbef85d74dfc1c878@mail.gmail.com>	<2e59e6970912131908sd8e23bbu7caaaadbbd3815bd@mail.gmail.com>	<4B25B005.20206@isaac.cedarswampstudios.org>
-	<1260761730.12157.342.camel@debian>
-In-Reply-To: <1260761730.12157.342.camel@debian>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Marlboro-MailScanner-Information: Please contact techsupport@marlboro.edu
-	for more information
-X-Marlboro-MailScanner: Found to be clean, clean
-X-Marlboro-Information: Please contact techsupport@marlboro.edu for more
-	information
-X-Marlboro-MailScanner-ID: B89F536A033.A6F08
-X-Marlboro-SpamCheck: not spam, SpamAssassin (not cached, score=-1.799,
-	required 6, autolearn=disabled, ALL_TRUSTED -1.80, BAYES_50 0.00)
-X-Marlboro-MailScanner-From: ml@isaac.cedarswampstudios.org
-X-Marlboro-MailScanner-Watermark: 1261367580.85519@HVpa6ZBabGnxKwnENptFVg
+Message-ID: <20091214115621.GH5847@riva.ucam.org>
+References: <2009-12-13T20-58-44@devnull.michael-prokop.at>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <2009-12-13T20-58-44@devnull.michael-prokop.at>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost01-IP: [82.69.40.219]
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] Backup old boot sectors before installation
+Cc: Michael Prokop <mika@debian.org>
+Subject: Re: execution of update-grub in chroots might fail
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,22 +46,84 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 14 Dec 2009 03:53:18 -0000
+X-List-Received-Date: Mon, 14 Dec 2009 11:56:30 -0000
 
-Zhu Yi wrote:
-> On Mon, 2009-12-14 at 11:24 +0800, Isaac Dupree wrote:
->> hmm....
->> bootloader installation is often done by distro install-CDs.
->>
->> Will the distro be smart enough to save these backups to the disk 
->> somewhere sensible, rather than to the temporary in-memory
->> filesystem? 
+On Sun, Dec 13, 2009 at 11:08:04PM +0100, Michael Prokop wrote:
+> as reported in #550337 update-grub might fail inside chroots.
+> I'm providing detailed information about this issue in this mail as
+> discussed on IRC in #grub.
+
+update-grub is actually a Debian-specific wrapper around grub-mkconfig.
+While some of the issues you raise might be fixed in grub-mkconfig, I
+think that the necessary change may well actually be in the Debian
+packaging.
+
+> Situation
+> =========
 > 
-> The backup files will (normally) be stored in /boot/grub/ together with
-> grub.cfg and core.img.
+> For example postinst of memtest86+ uses:
+> 
+>   if [ "$1" = "configure" ] && [ -x "`which update-grub2 2>/dev/null`" ] ; then
+>       update-grub2
+>   fi
+> 
+> which is the recommended and suggested way to install grub menu entries.
 
-if it's there, then excellent, you are right.  After all, /boot/grub 
-needs to be permanently on the disk in order for the installed 
-bootloader to work, also :-)
+Recommended where? (This implies the existence of documentation on the
+subject, which I wasn't aware of ...)
+
+> Problem
+> =======
+> 
+> When executing update-grub the command might fail. For example it
+> *does* fail inside chroots on openvz containers (see end of mail for
+> full details regarding the setup in question):
+> 
+>   # update-grub2
+>   grub-probe: error: cannot find a device for /.
+> 
+> Then the installation of for example the memtest86+ package fails.
+> Recommended fixes were (binded) mounting /proc, /sys and /dev, though
+> this is already present and doesn't help.
+> 
+> The problem is NOT the grub package itself (it installs and updates
+> just fine). The problem exists in packages that call update-grub but
+> don't have a clean interface *when* (and how) to execute it. See
+> #481468 and #550337 for example.
+
+The simplest fix is to add '&& [ -e /boot/grub/grub.cfg ]' to the test
+in memtest86+; that is, if the configuration file hasn't been generated
+already, it shouldn't be updated. (This check is in the memtest86+
+postinst in Ubuntu.) This accounts for the OpenVZ problem as well as for
+other reasons why GRUB might not actually be being used as a boot
+loader.
+
+You're right that it is suboptimal that every package has to implement
+the check itself. My instinct is that the semantics of update-grub ought
+to change slightly, so that it really is an *update* - that is, it
+shouldn't by default generate a configuration file if there isn't one
+already. It could have a --force option (or better name?) for
+convenience, for use by the grub2 packaging itself, and for use by the
+installer. Anything much more complex than that smells of
+overengineering to me.
+
+Note, though, that care would need to be taken to ensure that
+grub-installer is changed in step; it's important to minimise the
+chances of consequential installer brokenness. There's little urgency on
+this so we could afford the time for a proper transition. For example,
+update-grub could accept but ignore the new option for a while; then,
+after the relevant version of grub2 has moved to testing, grub-installer
+could be updated to use it; then, at some later point, the default
+semantics of update-grub could change.
+
+If that's too complicated, we could just add an --if-exists option or
+something that does what memtest86+ and other similar packages need.
+There are very few packages in this boat, so it may not be worth very
+much effort to deal with them.
+
+Robert, Felix, what do you think?
+
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
 
