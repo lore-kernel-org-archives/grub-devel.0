@@ -1,45 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NJxFn-0001A5-Vn
-	for mharc-grub-devel@gnu.org; Sun, 13 Dec 2009 17:49:28 -0500
+	id 1NK0zX-0002UO-PN
+	for mharc-grub-devel@gnu.org; Sun, 13 Dec 2009 21:48:55 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NJxFm-00019d-Tn
-	for grub-devel@gnu.org; Sun, 13 Dec 2009 17:49:26 -0500
+	id 1NK0zT-0002Mk-Qa
+	for grub-devel@gnu.org; Sun, 13 Dec 2009 21:48:51 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NJxFi-00018c-Rr
-	for grub-devel@gnu.org; Sun, 13 Dec 2009 17:49:26 -0500
-Received: from [199.232.76.173] (port=38049 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NJxFi-00018W-O2
-	for grub-devel@gnu.org; Sun, 13 Dec 2009 17:49:22 -0500
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:51392 helo=aybabtu.com)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh-ml@aybabtu.com>) id 1NJxFi-0007Bq-Cc
-	for grub-devel@gnu.org; Sun, 13 Dec 2009 17:49:22 -0500
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh-ml@aybabtu.com>)
-	id 1NJxFe-0001AH-SZ; Sun, 13 Dec 2009 23:49:19 +0100
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh-ml@aybabtu.com>)
-	id 1NJxFb-0001vc-15; Sun, 13 Dec 2009 23:49:15 +0100
-Date: Sun, 13 Dec 2009 23:49:14 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: Vladimir =?utf-8?Q?'=CF=86-coder=2Fphcoder'?= Serbinenko
-	<phcoder@gmail.com>
-Message-ID: <20091213224914.GA7334@thorin>
-References: <20091213210104.GA30191@thorin> <4B25653E.7020100@gmail.com>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <4B25653E.7020100@gmail.com>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH] mips & gfxterm kludge
+	id 1NK0zP-0002CJ-7p
+	for grub-devel@gnu.org; Sun, 13 Dec 2009 21:48:51 -0500
+Received: from [199.232.76.173] (port=36445 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NK0zO-0002By-QG
+	for grub-devel@gnu.org; Sun, 13 Dec 2009 21:48:46 -0500
+Received: from mga09.intel.com ([134.134.136.24]:14174)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <yi.zhu@intel.com>) id 1NK0zO-00020f-FK
+	for grub-devel@gnu.org; Sun, 13 Dec 2009 21:48:46 -0500
+Received: from orsmga001.jf.intel.com ([10.7.209.18])
+	by orsmga102.jf.intel.com with ESMTP; 13 Dec 2009 18:47:47 -0800
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="4.47,392,1257148800"; d="scan'208";a="578452799"
+Received: from debian.sh.intel.com (HELO [10.239.13.180]) ([10.239.13.180])
+	by orsmga001.jf.intel.com with ESMTP; 13 Dec 2009 18:48:25 -0800
+From: Zhu Yi <yi.zhu@intel.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+In-Reply-To: <1260524367.2832.10.camel@fz.local>
+References: <1260523561-19086-1-git-send-email-yi.zhu@intel.com>
+	<1260524367.2832.10.camel@fz.local>
+Content-Type: text/plain; charset="UTF-8"
+Date: Mon, 14 Dec 2009 10:48:42 +0800
+Message-ID: <1260758922.12157.281.camel@debian>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.28.1 
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] Backup old boot sectors before installation
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,21 +46,65 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 13 Dec 2009 22:49:27 -0000
+X-List-Received-Date: Mon, 14 Dec 2009 02:48:52 -0000
 
-On Sun, Dec 13, 2009 at 11:05:50PM +0100, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
-> Robert Millan wrote:
-> > Possible approach to solving mips / gfxterm kludge.
-> >
-> > Comments?
-> >
-> >   
-> It's already done cleanly when using some changes from gfxmenu branch
-> (look at how it was solved in experimental)
+On Fri, 2009-12-11 at 17:39 +0800, Felix Zielcke wrote:
+> 
+> Someone already made a patch for this inside grub-setup
+> See here and also for the discussion of it:
+> http://lists.gnu.org/archive/html/grub-devel/2009-09/msg00242.html
 
-Oh, ok.
+Thanks. If I knew this patch, I won't try to write one my own. I did do
+some basic search and asked in #grub2 IRC before writing it though.
 
--- 
-Robert Millan
+Anyway, I did a quick review for Garimella's patch. Both the ideas of
+the two patches are the same: backup the mbr and boot sectors will be
+overwritten by core.img to a file before grub2 overwrites them. The
+implementations slightly differ in:
+
+1. The format of the backup file.
+
+The old boot sectors and the start of embed_region position is required
+for both patches. Garimella also added some redundant fields (i.e. image
+size and 0xff) for integrity checking. I think it's a good idea. But
+something like a md5/sha1 checksum should be even better.
+
+2. The image backup and recovery.
+
+Both of the patches choose to backup the old boot sectors in
+grub-setup.c. On the recovery, Garimella selected to do it in
+grub-setup.c and I used grub-install script with dd(1). I don't think
+this is a very big deal and either way is OK. The reason I choose
+grub-install is I want to keep the grub-setup.c as clean as possible.
+Because given the backup file format, one can recover it with dd(1) even
+without any help with grub-setup.
+
+3. The backup policy.
+
+Garimella's patch backups every time before grub-setup overwrote the
+boot sectors. There might be a problem when someone run
+grub-setup/grub-install twice. So the backup image ends up with the
+grub2 boot sectors. This makes the recovery for the "real" boot sectors
+impossible. My patch won't overwrite if a previous backup image already
+existed. grub-install will remove the backup image after a successful
+recovery.
+
+4. Blocklists installation.
+
+This is not very important because blocklists is not recommended. To be
+completeness, my patch backups the mbr if blocklists are used due to
+embedding is not possible. This will be detected by grub-install as
+well.
+
+
+In conclusion, I believe this backup feature is useful and either
+implementation should do the work. If we can merge the good parts of
+them, we can get a better one. I just curious why the thread is stuck
+since September. Any blocking issues with it? Can we keep the topic
+moving forward? Your comments are highly welcome.
+
+Thanks,
+-yi
+
 
 
