@@ -1,50 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NL2M0-0003MI-1o
-	for mharc-grub-devel@gnu.org; Wed, 16 Dec 2009 17:28:20 -0500
+	id 1NL3Z2-0000Cf-Tq
+	for mharc-grub-devel@gnu.org; Wed, 16 Dec 2009 18:45:52 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NL2Ly-0003KK-8R
-	for grub-devel@gnu.org; Wed, 16 Dec 2009 17:28:18 -0500
+	id 1NL3Z1-0000CS-Jl
+	for grub-devel@gnu.org; Wed, 16 Dec 2009 18:45:51 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NL2Lt-0003E1-M0
-	for grub-devel@gnu.org; Wed, 16 Dec 2009 17:28:17 -0500
-Received: from [199.232.76.173] (port=38689 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NL2Lt-0003Dg-Dg
-	for grub-devel@gnu.org; Wed, 16 Dec 2009 17:28:13 -0500
-Received: from mail-yw0-f202.google.com ([209.85.211.202]:40061)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <jordan.uggla@gmail.com>) id 1NL2Lt-0000AZ-5k
-	for grub-devel@gnu.org; Wed, 16 Dec 2009 17:28:13 -0500
-Received: by ywh40 with SMTP id 40so1586069ywh.26
-	for <grub-devel@gnu.org>; Wed, 16 Dec 2009 14:28:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:content-type;
-	bh=NEE7qxX5Hzz4HZ2s3ot1rKaLyx1ZbYb/4++0lDCAoVA=;
-	b=MReAr2uyroxSnyNTMY4BSsmNSj6B866N6KrKLggGfaSQgeCXofQJX8j66T8NNFbBKk
-	86q/KureOMUVAAGsuN/yGfJcRVOmB1GgNZvOobPhX9gi3+ny8ZkZ/rF8pOZ0LbimufCk
-	LlSEC9Vq/tOnGIM0DrcRqJgC2s3wFGx/qlMuY=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject
-	:content-type;
-	b=GU2iPNkJx5QGhYdPpFBMjcWAzJ4AReyfQwYPac4ADC5lQjKaIWblp/LmdFt5rKFkfG
-	B5tF/bAWGaUk/rpG+7q7HlSFJyJwD7oVDNKqvOuQUpc/Y0dS+TH0fJ/Ih78sYiBifh9X
-	Zr9DRgBbTu+PRVgLHky3GT3wbKObL+ND4AOtQ=
-Received: by 10.150.105.7 with SMTP id d7mr2592063ybc.331.1261002491533;
-	Wed, 16 Dec 2009 14:28:11 -0800 (PST)
-Received: from ?192.168.1.2? (adsl-99-155-194-157.dsl.pltn13.sbcglobal.net
-	[99.155.194.157])
-	by mx.google.com with ESMTPS id 23sm603516yxe.18.2009.12.16.14.28.08
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Wed, 16 Dec 2009 14:28:08 -0800 (PST)
-Message-ID: <4B295EF3.6050401@gmail.com>
-Date: Wed, 16 Dec 2009 14:28:03 -0800
-From: Jordan Uggla <jordan.uggla@gmail.com>
-User-Agent: Thunderbird 2.0.0.23 (X11/20090817)
+	id 1NL3Yw-0000BM-CH
+	for grub-devel@gnu.org; Wed, 16 Dec 2009 18:45:50 -0500
+Received: from [199.232.76.173] (port=32790 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NL3Yw-0000BJ-6p
+	for grub-devel@gnu.org; Wed, 16 Dec 2009 18:45:46 -0500
+Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:58396
+	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <carles@pina.cat>) id 1NL3Ys-00073m-Ke
+	for grub-devel@gnu.org; Wed, 16 Dec 2009 18:45:43 -0500
+Received: from pinux (82-45-164-87.cable.ubr06.hari.blueyonder.co.uk
+	[82.45.164.87])
+	by mail.pina.cat (Postfix) with ESMTP id C986E288F3009
+	for <grub-devel@gnu.org>; Thu, 17 Dec 2009 00:45:36 +0100 (CET)
+Received: by pinux (Postfix, from userid 1000)
+	id B5EBB9680; Wed, 16 Dec 2009 23:45:50 +0000 (GMT)
+Date: Wed, 16 Dec 2009 23:45:50 +0000
+From: Carles Pina i Estany <carles@pina.cat>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Message-ID: <20091216234550.GE6192@pina.cat>
+References: <20091214234808.GC29506@pina.cat>
+	<d019d53c0912160552k26b2346cqf27387e7eff82f48@mail.gmail.com>
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Content-Type: multipart/mixed; boundary="------------070502020308080604060405"
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Problems with grub-reboot/savedefault/default=saved
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+In-Reply-To: <d019d53c0912160552k26b2346cqf27387e7eff82f48@mail.gmail.com>
+User-Agent: Mutt/1.5.20 (2009-06-14)
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: Unittests
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -57,206 +46,140 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 16 Dec 2009 22:28:18 -0000
-
-This is a multi-part message in MIME format.
---------------070502020308080604060405
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-
-There are multiple problems with grub-reboot/savedefault/default=saved.
-
-1: grub-reboot doesn't restore the default after rebooting, making it 
-effectively equivalent to grub-set-default. This is because the 
-savedefault functionality currently saves the entry you boot from as the 
-new default even when grub-reboot is used. Because of problem #2 there is 
-no way ( outside manually editing the grub.cfg ) to use grub-reboot without 
-savedefault functionality also enabled ( and thus no configuration where grub-reboot isn't broken ). I've added a patch for this to 
-the bug report @ http://savannah.gnu.org/bugs/?28161 and as the first patch 
-attached to this email.
-
-2: Setting GRUB_DEFAULT=saved in /etc/default/grub also enables savedefault 
-functionality. There are many people who would want to use grub-reboot and 
-grub-set-default without savedefault. The second patch adds a separate 
-variable, GRUB_SAVEDEFAULT, for enabling savedefault.
-
-3: Savedefault functionality currently adds two lines ( one setting a 
-variable, the other saving it ) to every menu entry and with my patch for 
-fixing grub-reboot, an if statement as well. This clutters the menu entries 
-and makes it hard to write and maintain custom menu entries with 
-savedefault. The third patch moves this to a function "savedefault" defined 
-in 00_header so entries just have to have "savedefault", like in grub 
-legacy. And if the implementation of savedefault needs to change, custom 
-menu entries will still work unmodified.
-
-4: Even with the first grub-reboot fix the default is still not restored 
-when grubenv is not writable ( /boot on lvm for example ). Since 
-grub-reboot can't work without a writable grubenv it's at least safer to 
-boot into the "real" default instead of the "temporary" default. The 
-fourth patch sets default=$prev_saved_default if save_env fails. 
-Grub-reboot ( the utility ) should also complain when grubenv isn't 
-writable by grub. What is the best way to determine that grubenv likely is 
-or isn't writable by grub?
-
-5: Since grub2 uses menu entry titles for savedefault instead of numbers, 
-the default kernel booted won't be changed when the user installs a new 
-kernel. Using titles instead of numbers is good, but an unfortunate 
-consequence that users may not realize ( and was not true with savedefault 
-in grub-legacy ) is that if users set GRUB_SAVEDEFAULT=true they will never 
-actually boot any updated kernels unless they select them manually at the 
-grub menu. This could lead to not getting security updates for the kernel, 
-and with major upgrades could cause serious problems when the old kernel 
-doesn't work with newer userland components like Xorg. I can't think of a 
-good way to solve this problem.
-
--- 
-Jordan Uggla ( Jordan_U on irc.freenode.net )
-
---------------070502020308080604060405
-Content-Type: text/x-patch;
- name="fix1.patch"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline;
- filename="fix1.patch"
-
-=== modified file 'util/grub-mkconfig_lib.in'
---- old/util/grub-mkconfig_lib.in	2009-12-09 21:03:26 +0000
-+++ new/util/grub-mkconfig_lib.in	2009-12-16 20:12:30 +0000
-@@ -97,8 +97,10 @@
- save_default_entry ()
- {
-   if [ "x${GRUB_DEFAULT}" = "xsaved" ] ; then
--    echo 'saved_entry=${chosen}'
--    echo 'save_env saved_entry'
-+    echo 'if [ ${boot_once} != true ]; then'
-+    echo '	saved_entry=${chosen}'
-+    echo '	save_env saved_entry'
-+    echo 'fi'
-   fi
- }
- 
-
-=== modified file 'util/grub.d/00_header.in'
---- old/util/grub.d/00_header.in	2009-11-24 00:22:41 +0000
-+++ new/util/grub.d/00_header.in	2009-12-16 20:12:30 +0000
-@@ -46,6 +46,7 @@
-   save_env saved_entry
-   prev_saved_entry=
-   save_env prev_saved_entry
-+  boot_once=true
- fi
- EOF
- 
+X-List-Received-Date: Wed, 16 Dec 2009 23:45:51 -0000
 
 
---------------070502020308080604060405
-Content-Type: text/x-patch;
- name="fix2.patch"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline;
- filename="fix2.patch"
+Hi,
 
-=== modified file 'util/grub-mkconfig.in'
---- old/util/grub-mkconfig.in	2009-12-12 00:43:32 +0000
-+++ new/util/grub-mkconfig.in	2009-12-16 20:22:36 +0000
-@@ -220,7 +220,8 @@
-   GRUB_DISABLE_LINUX_UUID \
-   GRUB_DISABLE_LINUX_RECOVERY \
-   GRUB_GFXMODE \
--  GRUB_DISABLE_OS_PROBER
-+  GRUB_DISABLE_OS_PROBER \
-+  GRUB_SAVEDEFAULT
- 
- if test "x${grub_cfg}" != "x"; then
-   rm -f ${grub_cfg}.new
+On Dec/16/2009, BVK Chaitanya wrote:
+> On Tue, Dec 15, 2009 at 5:18 AM, Carles Pina i Estany <carles@pina.cat>=
+ wrote:
+> >
+> > Writing a unittest for gettext it's very easy: it just needs a couple=
+ of
+> > .mo and a script executing gettext "string" and checking that the res=
+ult
+> > is "string translated". Will get more interesting when ngettext will
+> > come too :-)
 
-=== modified file 'util/grub-mkconfig_lib.in'
---- old/util/grub-mkconfig_lib.in	2009-12-16 20:12:30 +0000
-+++ new/util/grub-mkconfig_lib.in	2009-12-16 20:22:36 +0000
-@@ -96,7 +96,7 @@
- 
- save_default_entry ()
- {
--  if [ "x${GRUB_DEFAULT}" = "xsaved" ] ; then
-+  if [ "x${GRUB_SAVEDEFAULT}" = "xtrue" ] ; then
-     echo 'if [ ${boot_once} != true ]; then'
-     echo '	saved_entry=${chosen}'
-     echo '	save_env saved_entry'
+when I said "it's very easy" I was thinking more like "you explain to me
+how the unittest infrastructure works and I write the test" more than
+the other way. But no problem at all if you want to write it!
 
+> I don't have much knowledge about how gettext works, but I tried to
+> add unit test today (in my local branch) and I couldn't get it working
+> :-(  Below is what I did, with some questions:
 
---------------070502020308080604060405
-Content-Type: text/x-patch;
- name="fix3.patch"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline;
- filename="fix3.patch"
+> 1.  I downloaded zh_CN.po from translationproject.org and placed it in
+> $(srcdir)/po/ directory.
 
-=== modified file 'util/grub-mkconfig_lib.in'
---- old/util/grub-mkconfig_lib.in	2009-12-16 20:22:36 +0000
-+++ new/util/grub-mkconfig_lib.in	2009-12-16 20:25:37 +0000
-@@ -97,10 +97,7 @@
- save_default_entry ()
- {
-   if [ "x${GRUB_SAVEDEFAULT}" = "xtrue" ] ; then
--    echo 'if [ ${boot_once} != true ]; then'
--    echo '	saved_entry=${chosen}'
--    echo '	save_env saved_entry'
--    echo 'fi'
-+    echo 'savedefault'
-   fi
- }
- 
+ok!
 
-=== modified file 'util/grub.d/00_header.in'
---- old/util/grub.d/00_header.in	2009-12-16 20:12:30 +0000
-+++ new/util/grub.d/00_header.in	2009-12-16 20:25:37 +0000
-@@ -48,6 +48,14 @@
-   save_env prev_saved_entry
-   boot_once=true
- fi
-+
-+function savedefault {
-+  if [ \${boot_once} != true ]; then
-+    saved_entry=\${chosen}
-+    save_env saved_entry
-+  fi
-+}
-+
- EOF
- 
- case ${GRUB_TERMINAL_INPUT}:${GRUB_TERMINAL_OUTPUT} in
+> 2.  I tried to build grub.pot, but build failed.
 
+ops...
 
---------------070502020308080604060405
-Content-Type: text/x-patch;
- name="fix4.patch"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline;
- filename="fix4.patch"
+>     Build rule for grub.pot assumes builddir =3D=3D srcdir, which is no=
+t
+>     true in my case.  Also, it looks like that command is trying to
+>     create grub.po in srcdir instead of builddir; is it normal? if we
+>     need grub.pot in srcdir, can we move this step into autogen.sh?
 
-=== modified file 'util/grub.d/00_header.in'
---- old/util/grub.d/00_header.in	2009-12-16 20:25:37 +0000
-+++ new/util/grub.d/00_header.in	2009-12-16 20:41:14 +0000
-@@ -43,10 +43,13 @@
- set default=${GRUB_DEFAULT}
- if [ \${prev_saved_entry} ]; then
-   saved_entry=\${prev_saved_entry}
--  save_env saved_entry
--  prev_saved_entry=
--  save_env prev_saved_entry
--  boot_once=true
-+  if save_env saved_entry; then
-+    prev_saved_entry=
-+    save_env prev_saved_entry
-+    boot_once=true
-+  else
-+    default=\${prev_saved_entry}
-+  fi
- fi
- 
- function savedefault {
+I'm not familiar with this part, Robert prepared the building system. Of
+course I can take a look next days or you can propose a patch.
 
+> 3. After fixing the grub.pot rule, I was able to get .mo files in
+> $(builddir)/po/
+> 4. Now I wanted to see if gettext could find the translations without
+> doing a make install, as below in $(builddir)
+>=20
+>     $ LANG=3D"zh_CN" TEXTDOMAINDIR=3D$(pwd) gettext grub "the core imag=
+e
+>     is too small"
+>=20
+>    It displayed only english version, even though zh_CN translation is
+> available :-(  Since the directory structure in /usr/share/locale is
+> different from $(builddir), I did "make install" and tried the gettext
+> command without setting TEXTDOMAINDIR, but still no success :-(
+>=20
+> What is wrong?  Can you provide any pointers?
 
---------------070502020308080604060405--
+This is not what I wanted to test using the unittest, but I can show a
+shell script that I did last june testing for these things.
+
+carles@pinux:~/grub2/oldgrub/grubprova$ cat test.sh=20
+#!/bin/bash
+
+export TEXTDOMAIN=3D"testscript"
+export TEXTDOMAINDIR=3D"./locale"
+echo $(gettext "hello world")
+
+And then:
+carles@pinux:~/grub2/oldgrub/grubprova$ find
+.
+./locale
+./locale/ca
+./locale/ca/LC_MESSAGES
+./locale/ca/LC_MESSAGES/testscript.mo
+./locale/ca_ES@euro.po
+./locale/test.pot
+./test.sh
+carles@pinux:~/grub2/oldgrub/grubprova$=20
+
+and it works:
+carles@pinux:~/grub2/oldgrub/grubprova$ ./test.sh=20
+hola m=F3n
+carles@pinux:~/grub2/oldgrub/grubprova$=20
+
+I'm not expert in this area, but $TEXTDOMAINDIR in my case is pointing
+to locale directory that needs to have the above hierarchy. Plus I think
+that you need to setup TEXTDOMAINDIR even if the files are correctly
+places in /usr/share/locale.
+
+But what I was thinking to test with the unittest is the gettext.mod,
+not outside. I could do semi-manually doing:
+a) Different .mo files with some strings (inside /boot/grub/locale/[.mo
+files])
+b) A Grub2 disk image with the script to check the gettext module.
+Mainly would do (I'll write in pseudo-Bash, would be in Grub script):
+-------
+set lang=3Dca
+TESTFAILED=3Dfalse
+if [ $(gettext "hello world") -ne "hola m=F3n" ]
+then
+	echo "Test failed 01!"
+	TESTFAILED=3Dtrue
+fi
+
+if [ ... ]
+then
+	echo "Test failed 02!"
+	TESTFAILED=3Dtrue
+fi
+
+set lang=3Des
+
+if [ ... ]
+then
+
+fi
+
+if [ $TESTFAILED -eq "true" ]
+then
+	echo "TESTS FAILEDS"
+fi
+-------
+
+So when I do changes in gettext module (like optimizse something, add
+support for plurals, etc. etc.) I would be sure that everything is all
+right.
+
+Was you thinking something like this?
+
+Thanks,
+
+--=20
+Carles Pina i Estany
+	http://pinux.info
 
 
