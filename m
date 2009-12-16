@@ -1,48 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NKpym-0001lZ-O7
-	for mharc-grub-devel@gnu.org; Wed, 16 Dec 2009 04:15:32 -0500
+	id 1NKq7b-0001Nl-Cx
+	for mharc-grub-devel@gnu.org; Wed, 16 Dec 2009 04:24:39 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NKpyk-0001js-QR
-	for grub-devel@gnu.org; Wed, 16 Dec 2009 04:15:30 -0500
+	id 1NKq7Z-0001ML-VD
+	for grub-devel@gnu.org; Wed, 16 Dec 2009 04:24:38 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NKpyg-0001iv-2g
-	for grub-devel@gnu.org; Wed, 16 Dec 2009 04:15:30 -0500
-Received: from [199.232.76.173] (port=42707 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NKpyf-0001io-TP
-	for grub-devel@gnu.org; Wed, 16 Dec 2009 04:15:25 -0500
-Received: from mail-gx0-f224.google.com ([209.85.217.224]:53037)
+	id 1NKq7U-0001KK-8Z
+	for grub-devel@gnu.org; Wed, 16 Dec 2009 04:24:36 -0500
+Received: from [199.232.76.173] (port=46224 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NKq7U-0001KH-4F
+	for grub-devel@gnu.org; Wed, 16 Dec 2009 04:24:32 -0500
+Received: from moutng.kundenserver.de ([212.227.126.186]:55734)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <nancydreaming@gmail.com>) id 1NKpyf-00086a-Ko
-	for grub-devel@gnu.org; Wed, 16 Dec 2009 04:15:25 -0500
-Received: by gxk24 with SMTP id 24so882377gxk.6
-	for <grub-devel@gnu.org>; Wed, 16 Dec 2009 01:15:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=ooxX2d9oOlbHPqrgADwDaCi/YOwR0GQReXNoztmmmEo=;
-	b=KrLN3Q3MTHBWPmJaaltdPZH4JCFNkhiivYPDX7mnrJjUj8smapKCqmrLqzge1YPyIl
-	fpEiFsggW4lPEqkJqcn9z8Eu6cgd5zJFBczyC7PYGJQUF+8GKaeD5aYkjZ3VsRlckUco
-	HjB7QPGNF+zdF+qbN5WiepegQgg+VX5BHzn8E=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=Rs22lVI+HGV8ojv9b28i6TvoFeXUncP/4sQ6/GpzAFa/jdcnKNE37WRm0EnU1p9jGr
-	vHwF4T0fin6b9q2QABRYSmxe5Rz3/AdLyn3EWlpgbfUyuh/JbTF7pl5I7+4TDShXpErF
-	mBqaUjooBvM9kX+qZnc2ZZJl0Q6lWjpAWnzW0=
-MIME-Version: 1.0
-Received: by 10.90.17.2 with SMTP id 2mr741505agq.116.1260954925059; Wed, 16 
-	Dec 2009 01:15:25 -0800 (PST)
-In-Reply-To: <4B28966B.4050900@gmail.com>
+	(envelope-from <fzielcke@z-51.de>) id 1NKq7T-0000S6-Ju
+	for grub-devel@gnu.org; Wed, 16 Dec 2009 04:24:31 -0500
+Received: from [85.180.29.209] (e180029209.adsl.alicedsl.de [85.180.29.209])
+	by mrelayeu.kundenserver.de (node=mreu1) with ESMTP (Nemesis)
+	id 0Lr6Nr-1Nz8gg1jn9-00eXBW; Wed, 16 Dec 2009 10:24:29 +0100
+From: Felix Zielcke <fzielcke@z-51.de>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+In-Reply-To: <bae050c10912160115l2c50b350hefa30189578f2785@mail.gmail.com>
 References: <bae050c10912160001r5236078cw72c5787143db51d3@mail.gmail.com>
 	<4B28966B.4050900@gmail.com>
-Date: Wed, 16 Dec 2009 17:15:24 +0800
-Message-ID: <bae050c10912160115l2c50b350hefa30189578f2785@mail.gmail.com>
-From: Nancy <nancydreaming@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+	<bae050c10912160115l2c50b350hefa30189578f2785@mail.gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Date: Wed, 16 Dec 2009 10:24:28 +0100
+Message-ID: <1260955468.3827.0.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.29.3.2 
+Content-Transfer-Encoding: 7bit
+X-Provags-ID: V01U2FsdGVkX1/2GXzxS+B6x7j/jZkj2YEYhzDEE/xG5E8mu0F
+	1c61RAqbA3P9dutfnHKayrShO4pkAHov8tzbVwpfBJlthc2iY7
+	wFnxLapLHX5+Dp+/Jb4cg==
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
 Subject: Re: Does grub support "nfsroot" linux kernel command line?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -56,20 +47,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 16 Dec 2009 09:15:31 -0000
+X-List-Received-Date: Wed, 16 Dec 2009 09:24:38 -0000
 
-> I believe that is a kernel or initrd issue and not a boot issue. =A0Once =
-the
-> kernel is loaded, grub's job is done. =A0You would never see a kernel pan=
-ic
-> from grub.
->
-Thanks for your information, Bruce.
-Do you mind tell me weather grub 1.97 support  bootp, tftpserver
-command?  any special configuration to compile those command in grub?
+Am Mittwoch, den 16.12.2009, 17:15 +0800 schrieb Nancy:
+> > I believe that is a kernel or initrd issue and not a boot issue.
+>  Once the
+> > kernel is loaded, grub's job is done.  You would never see a kernel
+> panic
+> > from grub.
+> >
+> Thanks for your information, Bruce.
+> Do you mind tell me weather grub 1.97 support  bootp, tftpserver
+> command?  any special configuration to compile those command in grub?
 
---=20
-Best wishes,
-Yu Rong Tan
+No it doestn't. There's no network support at all yet in GRUB 2.
+Only booting via PXE is currently supported.
+
+-- 
+Felix Zielcke
+Proud Debian Maintainer and GNU GRUB developer
+
 
 
