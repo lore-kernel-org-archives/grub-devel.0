@@ -1,35 +1,56 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NLhfM-0003Pi-NO
-	for mharc-grub-devel@gnu.org; Fri, 18 Dec 2009 13:35:04 -0500
+	id 1NLhsP-0001sK-66
+	for mharc-grub-devel@gnu.org; Fri, 18 Dec 2009 13:48:33 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NLhfK-0003O0-Vy
-	for grub-devel@gnu.org; Fri, 18 Dec 2009 13:35:03 -0500
+	id 1NLhsM-0001q2-MS
+	for grub-devel@gnu.org; Fri, 18 Dec 2009 13:48:30 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NLhfJ-0003Mp-Ry
-	for grub-devel@gnu.org; Fri, 18 Dec 2009 13:35:02 -0500
-Received: from [199.232.76.173] (port=57436 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NLhfJ-0003Mf-KE
-	for grub-devel@gnu.org; Fri, 18 Dec 2009 13:35:01 -0500
-Received: from 74-93-104-97-washington.hfc.comcastbusiness.net
-	([74.93.104.97]:40722 helo=sunset.davemloft.net)
+	id 1NLhsH-0001lH-No
+	for grub-devel@gnu.org; Fri, 18 Dec 2009 13:48:30 -0500
+Received: from [199.232.76.173] (port=45665 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NLhsH-0001l2-JQ
+	for grub-devel@gnu.org; Fri, 18 Dec 2009 13:48:25 -0500
+Received: from ey-out-1920.google.com ([74.125.78.145]:7778)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <davem@davemloft.net>) id 1NLhfJ-0008M9-5R
-	for grub-devel@gnu.org; Fri, 18 Dec 2009 13:35:01 -0500
-Received: from localhost (localhost [127.0.0.1])
-	by sunset.davemloft.net (Postfix) with ESMTP id 7A57A24C140;
-	Fri, 18 Dec 2009 10:35:02 -0800 (PST)
-Date: Fri, 18 Dec 2009 10:35:02 -0800 (PST)
-Message-Id: <20091218.103502.112588727.davem@davemloft.net>
-To: phcoder@gmail.com
-From: David Miller <davem@davemloft.net>
-In-Reply-To: <20091218.103313.189691866.davem@davemloft.net>
-References: <4B2BAB09.1070208@gmail.com>
-	<20091218.103313.189691866.davem@davemloft.net>
-X-Mailer: Mew version 6.3 on Emacs 23.1 / Mule 6.0 (HANACHIRUSATO)
-Mime-Version: 1.0
-Content-Type: Text/Plain; charset=iso-8859-7
-Content-Transfer-Encoding: base64
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+	(envelope-from <phcoder@gmail.com>) id 1NLhsG-0001YH-P1
+	for grub-devel@gnu.org; Fri, 18 Dec 2009 13:48:25 -0500
+Received: by ey-out-1920.google.com with SMTP id 4so871847eyg.34
+	for <grub-devel@gnu.org>; Fri, 18 Dec 2009 10:48:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:cc:subject:references:in-reply-to
+	:x-enigmail-version:content-type;
+	bh=wk/f985VYoqIic6BnXXVzo7Fe3YuQeXZjGYVqDYbZMg=;
+	b=FogIVAw5Kh2+Y8Y8/DTab2H7+QgDuxlziq189M0McJ7QcEoT/S5HC9NsyhgvSm4gBf
+	Gq//cV0scuBJXDOjG/sZOfI7JQ3lSPl23LCqktFPfB7rCIeKCdh/VMp1G3B1vr7tibko
+	wzcYn3z/DQEjHxJOYjJOJ5TKLHMtJ4dKoSKR4=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:cc:subject
+	:references:in-reply-to:x-enigmail-version:content-type;
+	b=IaSWs9DdxjxG1xEPJhbrxrYII0pyVhMFWeSWCfuRc5oHO/0g6/fizRDZMT96WWzTFd
+	RD/fwYMu0gZ18HzLMFTnL2OyI81Uuhntqmxx1pYJfO62CBwDIyv860lywOrRuGBD1W1T
+	vG2GWu6b1MKaBMH8Ka8VfeneU+WPrKlVMjRP4=
+Received: by 10.213.0.147 with SMTP id 19mr1257821ebb.86.1261162103056;
+	Fri, 18 Dec 2009 10:48:23 -0800 (PST)
+Received: from debian.bg45.phnet (gprs08.swisscom-mobile.ch [193.247.250.8])
+	by mx.google.com with ESMTPS id 16sm2103726ewy.14.2009.12.18.10.48.21
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Fri, 18 Dec 2009 10:48:22 -0800 (PST)
+Message-ID: <4B2BCE69.8060701@gmail.com>
+Date: Fri, 18 Dec 2009 19:48:09 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
+MIME-Version: 1.0
+To: David Miller <davem@davemloft.net>
+References: <4B2BAB09.1070208@gmail.com>	<20091218.103313.189691866.davem@davemloft.net>
+	<20091218.103502.112588727.davem@davemloft.net>
+In-Reply-To: <20091218.103502.112588727.davem@davemloft.net>
+X-Enigmail-Version: 0.95.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enigFC1474FB1D5408C6D99E581B"
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
 Cc: grub-devel@gnu.org
 Subject: Re: [PATCH] Don't open same disk twice on OpenFirmware.
 X-BeenThere: grub-devel@gnu.org
@@ -44,21 +65,65 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 18 Dec 2009 18:35:03 -0000
+X-List-Received-Date: Fri, 18 Dec 2009 18:48:31 -0000
 
-RnJvbTogRGF2aWQgTWlsbGVyIDxkYXZlbUBkYXZlbWxvZnQubmV0Pg0KRGF0ZTogRnJpLCAxOCBE
-ZWMgMjAwOSAxMDozMzoxMyAtMDgwMCAoUFNUKQ0KDQo+IEZyb206IFZsYWRpbWlyICf2LWNvZGVy
-L3BoY29kZXInIFNlcmJpbmVua28gPHBoY29kZXJAZ21haWwuY29tPg0KPiBEYXRlOiBGcmksIDE4
-IERlYyAyMDA5IDE3OjE3OjEzICswMTAwDQo+IA0KPj4gSGVsbG8sIGFsbC4gQWNjb3JkaW5nIHRv
-IERhdmlkIE1pbGxlciBzcGFyYydzIG9wZW5ib290IGRvZXNuJ3Qgc3VwcG9ydA0KPj4gb3Blbmlu
-ZyBzYW1lIGRpc2sgdHdpY2UuIFNvIEkgaW1wbGVtZW50ZWQgaGFuZGxlIHJldXNhZ2UgbG9naWMu
-IFRlc3RlZA0KPj4gb24gaW1hYyBnMw0KPiANCj4gQXQgYSBtaW5pbXVtIHlvdSBoYXZlIHRvIHNl
-ZWsgdG8gdGhlIGJlZ2lubmluZyBvZiB0aGUgZGV2aWNlDQo+IGFzIHRoYXQgaXMgb25lIG9mIHRo
-ZSBtYW55IHNpZGUgZWZmZWN0cyBvZiBvcGVubmluZyB0aGUNCj4gZGV2aWNlLg0KDQpJbiBmYWN0
-IHRoaXMgcHJvdmVzIHRoYXQgeW91ciBpZGVhIGNhbid0IGV2ZXIgd29yay4NCkVhY2ggb3Blbm5l
-ZCBpbnN0YW5jZSB3aWxsIGV4cGVjdCB0aGUgZmlsZSBvZmZzZXQNCnBvaW50ZXIgdG8gYmUgYXQg
-ZGlmZmVyZW50IGxvY2F0aW9ucy4NCg0KWW91IGNhbid0IHNoYXJlIG9wZW4gaW5zdGFuY2VzLCB0
-aGVyZWZvcmUuDQoNCldlIHJlYWxseSBqdXN0IGhhdmUgdG8gbWFrZSBzdXJlIEdSVUIgbmV2ZXIg
-dmlvbGF0ZXMNCnRoaXMgcmVzdHJpY3Rpb24uDQo=
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enigFC1474FB1D5408C6D99E581B
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+David Miller wrote:
+> From: David Miller <davem@davemloft.net>
+> Date: Fri, 18 Dec 2009 10:33:13 -0800 (PST)
+>
+>  =20
+>> From: Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com>
+>> Date: Fri, 18 Dec 2009 17:17:13 +0100
+>>
+>>    =20
+>>> Hello, all. According to David Miller sparc's openboot doesn't suppor=
+t
+>>> opening same disk twice. So I implemented handle reusage logic. Teste=
+d
+>>> on imac g3
+>>>      =20
+>> At a minimum you have to seek to the beginning of the device
+>> as that is one of the many side effects of openning the
+>> device.
+>>    =20
+>
+> In fact this proves that your idea can't ever work.
+> Each openned instance will expect the file offset
+> pointer to be at different locations.
+>
+> You can't share open instances, therefore.
+>
+> We really just have to make sure GRUB never violates
+> this restriction.
+>  =20
+Actually we don't open files, only disks and we explicitely seek to
+desired position. It was so even before my patch.
+
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
+
+
+
+--------------enigFC1474FB1D5408C6D99E581B
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.10 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
+
+iF4EAREKAAYFAksrzm8ACgkQNak7dOguQgnYxQEAsoXoUQCVPt/TWv+/IbHio83f
+m+eLvmP3O2EiOW+O1/0A/iCqLDS4dG+hDMb6vyodtUn2JPdhtwJn27hhr/TtrA0H
+=2Mqa
+-----END PGP SIGNATURE-----
+
+--------------enigFC1474FB1D5408C6D99E581B--
 
 
