@@ -1,29 +1,30 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NLhde-0001OQ-7V
-	for mharc-grub-devel@gnu.org; Fri, 18 Dec 2009 13:33:18 -0500
+	id 1NLhfM-0003Pi-NO
+	for mharc-grub-devel@gnu.org; Fri, 18 Dec 2009 13:35:04 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NLhdc-0001MS-EV
-	for grub-devel@gnu.org; Fri, 18 Dec 2009 13:33:16 -0500
+	id 1NLhfK-0003O0-Vy
+	for grub-devel@gnu.org; Fri, 18 Dec 2009 13:35:03 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NLhda-0001Jd-EE
-	for grub-devel@gnu.org; Fri, 18 Dec 2009 13:33:15 -0500
-Received: from [199.232.76.173] (port=57418 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NLhda-0001JK-6V
-	for grub-devel@gnu.org; Fri, 18 Dec 2009 13:33:14 -0500
+	id 1NLhfJ-0003Mp-Ry
+	for grub-devel@gnu.org; Fri, 18 Dec 2009 13:35:02 -0500
+Received: from [199.232.76.173] (port=57436 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NLhfJ-0003Mf-KE
+	for grub-devel@gnu.org; Fri, 18 Dec 2009 13:35:01 -0500
 Received: from 74-93-104-97-washington.hfc.comcastbusiness.net
-	([74.93.104.97]:40718 helo=sunset.davemloft.net)
+	([74.93.104.97]:40722 helo=sunset.davemloft.net)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <davem@davemloft.net>) id 1NLhdZ-0008GN-OV
-	for grub-devel@gnu.org; Fri, 18 Dec 2009 13:33:13 -0500
+	(envelope-from <davem@davemloft.net>) id 1NLhfJ-0008M9-5R
+	for grub-devel@gnu.org; Fri, 18 Dec 2009 13:35:01 -0500
 Received: from localhost (localhost [127.0.0.1])
-	by sunset.davemloft.net (Postfix) with ESMTP id 88D1E24C140;
-	Fri, 18 Dec 2009 10:33:13 -0800 (PST)
-Date: Fri, 18 Dec 2009 10:33:13 -0800 (PST)
-Message-Id: <20091218.103313.189691866.davem@davemloft.net>
+	by sunset.davemloft.net (Postfix) with ESMTP id 7A57A24C140;
+	Fri, 18 Dec 2009 10:35:02 -0800 (PST)
+Date: Fri, 18 Dec 2009 10:35:02 -0800 (PST)
+Message-Id: <20091218.103502.112588727.davem@davemloft.net>
 To: phcoder@gmail.com
 From: David Miller <davem@davemloft.net>
-In-Reply-To: <4B2BAB09.1070208@gmail.com>
+In-Reply-To: <20091218.103313.189691866.davem@davemloft.net>
 References: <4B2BAB09.1070208@gmail.com>
+	<20091218.103313.189691866.davem@davemloft.net>
 X-Mailer: Mew version 6.3 on Emacs 23.1 / Mule 6.0 (HANACHIRUSATO)
 Mime-Version: 1.0
 Content-Type: Text/Plain; charset=iso-8859-7
@@ -43,18 +44,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 18 Dec 2009 18:33:16 -0000
+X-List-Received-Date: Fri, 18 Dec 2009 18:35:03 -0000
 
-RnJvbTogVmxhZGltaXIgJ/YtY29kZXIvcGhjb2RlcicgU2VyYmluZW5rbyA8cGhjb2RlckBnbWFp
-bC5jb20+DQpEYXRlOiBGcmksIDE4IERlYyAyMDA5IDE3OjE3OjEzICswMTAwDQoNCj4gSGVsbG8s
-IGFsbC4gQWNjb3JkaW5nIHRvIERhdmlkIE1pbGxlciBzcGFyYydzIG9wZW5ib290IGRvZXNuJ3Qg
-c3VwcG9ydA0KPiBvcGVuaW5nIHNhbWUgZGlzayB0d2ljZS4gU28gSSBpbXBsZW1lbnRlZCBoYW5k
-bGUgcmV1c2FnZSBsb2dpYy4gVGVzdGVkDQo+IG9uIGltYWMgZzMNCg0KQXQgYSBtaW5pbXVtIHlv
-dSBoYXZlIHRvIHNlZWsgdG8gdGhlIGJlZ2lubmluZyBvZiB0aGUgZGV2aWNlDQphcyB0aGF0IGlz
-IG9uZSBvZiB0aGUgbWFueSBzaWRlIGVmZmVjdHMgb2Ygb3Blbm5pbmcgdGhlDQpkZXZpY2UuDQoN
-CkkgcmVhbGx5IGRvbid0IHRoaW5rIHRoaXMgaXMgYSBnb29kIGlkZWEsIHJlYWxseS4NCg0KV2Ug
-c291bGQganVzdCBlbmZvcmNlIHRoZSByZXN0cmljdGlvbiwgYW5kIHB1dCBhIGRlYnVnZ2luZw0K
-Y2hlY2sgdGhlcmUgdG8gbWFrZSBzdXJlIHRoZSBpbnZhcmlhbnQgaXMgbmV2ZXIgdmlvbGF0ZWQu
-DQo=
+RnJvbTogRGF2aWQgTWlsbGVyIDxkYXZlbUBkYXZlbWxvZnQubmV0Pg0KRGF0ZTogRnJpLCAxOCBE
+ZWMgMjAwOSAxMDozMzoxMyAtMDgwMCAoUFNUKQ0KDQo+IEZyb206IFZsYWRpbWlyICf2LWNvZGVy
+L3BoY29kZXInIFNlcmJpbmVua28gPHBoY29kZXJAZ21haWwuY29tPg0KPiBEYXRlOiBGcmksIDE4
+IERlYyAyMDA5IDE3OjE3OjEzICswMTAwDQo+IA0KPj4gSGVsbG8sIGFsbC4gQWNjb3JkaW5nIHRv
+IERhdmlkIE1pbGxlciBzcGFyYydzIG9wZW5ib290IGRvZXNuJ3Qgc3VwcG9ydA0KPj4gb3Blbmlu
+ZyBzYW1lIGRpc2sgdHdpY2UuIFNvIEkgaW1wbGVtZW50ZWQgaGFuZGxlIHJldXNhZ2UgbG9naWMu
+IFRlc3RlZA0KPj4gb24gaW1hYyBnMw0KPiANCj4gQXQgYSBtaW5pbXVtIHlvdSBoYXZlIHRvIHNl
+ZWsgdG8gdGhlIGJlZ2lubmluZyBvZiB0aGUgZGV2aWNlDQo+IGFzIHRoYXQgaXMgb25lIG9mIHRo
+ZSBtYW55IHNpZGUgZWZmZWN0cyBvZiBvcGVubmluZyB0aGUNCj4gZGV2aWNlLg0KDQpJbiBmYWN0
+IHRoaXMgcHJvdmVzIHRoYXQgeW91ciBpZGVhIGNhbid0IGV2ZXIgd29yay4NCkVhY2ggb3Blbm5l
+ZCBpbnN0YW5jZSB3aWxsIGV4cGVjdCB0aGUgZmlsZSBvZmZzZXQNCnBvaW50ZXIgdG8gYmUgYXQg
+ZGlmZmVyZW50IGxvY2F0aW9ucy4NCg0KWW91IGNhbid0IHNoYXJlIG9wZW4gaW5zdGFuY2VzLCB0
+aGVyZWZvcmUuDQoNCldlIHJlYWxseSBqdXN0IGhhdmUgdG8gbWFrZSBzdXJlIEdSVUIgbmV2ZXIg
+dmlvbGF0ZXMNCnRoaXMgcmVzdHJpY3Rpb24uDQo=
 
 
