@@ -1,35 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NLoKI-0000n2-Jm
-	for mharc-grub-devel@gnu.org; Fri, 18 Dec 2009 20:41:46 -0500
+	id 1NLoYd-00026O-NU
+	for mharc-grub-devel@gnu.org; Fri, 18 Dec 2009 20:56:35 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NLoKG-0000mL-72
-	for grub-devel@gnu.org; Fri, 18 Dec 2009 20:41:44 -0500
+	id 1NLoYb-00023P-9t
+	for grub-devel@gnu.org; Fri, 18 Dec 2009 20:56:33 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NLoKA-0000jC-Sk
-	for grub-devel@gnu.org; Fri, 18 Dec 2009 20:41:43 -0500
-Received: from [199.232.76.173] (port=39872 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NLoKA-0000j9-ME
-	for grub-devel@gnu.org; Fri, 18 Dec 2009 20:41:38 -0500
-Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:38756
+	id 1NLoYW-0001x6-Mt
+	for grub-devel@gnu.org; Fri, 18 Dec 2009 20:56:32 -0500
+Received: from [199.232.76.173] (port=46047 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NLoYW-0001x0-BG
+	for grub-devel@gnu.org; Fri, 18 Dec 2009 20:56:28 -0500
+Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:52574
 	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <carles@pina.cat>) id 1NLoK9-0001Jg-Ci
-	for grub-devel@gnu.org; Fri, 18 Dec 2009 20:41:38 -0500
+	(envelope-from <carles@pina.cat>) id 1NLoYV-0002Ux-Jx
+	for grub-devel@gnu.org; Fri, 18 Dec 2009 20:56:28 -0500
 Received: from pinux (82-45-164-87.cable.ubr06.hari.blueyonder.co.uk
 	[82.45.164.87])
-	by mail.pina.cat (Postfix) with ESMTP id E311F28415537
-	for <grub-devel@gnu.org>; Sat, 19 Dec 2009 02:41:35 +0100 (CET)
+	by mail.pina.cat (Postfix) with ESMTP id 48C7928415537
+	for <grub-devel@gnu.org>; Sat, 19 Dec 2009 02:56:26 +0100 (CET)
 Received: by pinux (Postfix, from userid 1000)
-	id 3C1BD9621; Sat, 19 Dec 2009 01:41:54 +0000 (GMT)
-Date: Sat, 19 Dec 2009 01:41:54 +0000
+	id 0906586A3; Sat, 19 Dec 2009 01:56:44 +0000 (GMT)
+Date: Sat, 19 Dec 2009 01:56:44 +0000
 From: Carles Pina i Estany <carles@pina.cat>
 To: grub-devel@gnu.org
-Message-ID: <20091219014154.GA15826@pina.cat>
+Message-ID: <20091219015644.GA20195@pina.cat>
+References: <20091219014154.GA15826@pina.cat>
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="IS0zKkzwUGydFO0o"
+Content-Type: multipart/mixed; boundary="mP3DRpeJDSE+ciuQ"
 Content-Disposition: inline
+In-Reply-To: <20091219014154.GA15826@pina.cat>
 User-Agent: Mutt/1.5.20 (2009-06-14)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: gettext: version string in normal/main.c
+Subject: Re: gettext: version string in normal/main.c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,30 +44,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 19 Dec 2009 01:41:44 -0000
+X-List-Received-Date: Sat, 19 Dec 2009 01:56:33 -0000
 
 
---IS0zKkzwUGydFO0o
+--mP3DRpeJDSE+ciuQ
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 
 
 Hi,
 
-I've gettextitzzed the version string.
+On Dec/19/2009, Carles Pina i Estany wrote:
 
-Something to improve before committing?
-It's all right?
+> Something to improve before committing?
 
-Thanks,
+New patch with a missing grub_free.
 
 -- 
 Carles Pina i Estany
 	http://pinux.info
 
---IS0zKkzwUGydFO0o
+--mP3DRpeJDSE+ciuQ
 Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="version_gettext.patch"
+Content-Disposition: attachment; filename="version_gettext2.patch"
 
 === modified file 'ChangeLog'
 --- ChangeLog	2009-12-19 00:05:41 +0000
@@ -109,31 +110,33 @@ Content-Disposition: attachment; filename="version_gettext.patch"
 
 === modified file 'normal/main.c'
 --- normal/main.c	2009-12-08 00:08:52 +0000
-+++ normal/main.c	2009-12-19 01:36:39 +0000
-@@ -385,22 +385,31 @@ read_config_file (const char *config)
++++ normal/main.c	2009-12-19 01:54:42 +0000
+@@ -385,22 +385,32 @@ read_config_file (const char *config)
  void
  grub_normal_init_page (void)
  {
 -  grub_uint8_t width, margin;
+-
+-#define TITLE ("GNU GRUB  version " PACKAGE_VERSION)
 +  grub_cls ();
 +  const char *msg = _("GNU GRUB  version %s");
  
--#define TITLE ("GNU GRUB  version " PACKAGE_VERSION)
-+  char *msg_formatted = grub_malloc (grub_strlen(msg) + grub_strlen(PACKAGE_VERSION));
- 
 -  width = grub_getwh () >> 8;
 -  margin = (width - (sizeof(TITLE) + 7)) / 2;
-+  grub_sprintf (msg_formatted, msg, PACKAGE_VERSION);
++  char *msg_formatted = grub_malloc (grub_strlen(msg) + grub_strlen(PACKAGE_VERSION));
  
 -  grub_cls ();
 -  grub_putchar ('\n');
++  grub_sprintf (msg_formatted, msg, PACKAGE_VERSION);
+ 
+-  while (margin--)
+-    grub_putchar (' ');
 +  grub_uint32_t *unicode_msg;
 +  grub_uint32_t *last_position;
 +  
 +  int msg_len;
  
--  while (margin--)
--    grub_putchar (' ');
+-  grub_printf ("%s\n\n", TITLE);
 +  msg_len = utf8_to_ucs4 (msg_formatted, &unicode_msg, &last_position);
 +  
 +  if (msg_len < 0)
@@ -141,14 +144,14 @@ Content-Disposition: attachment; filename="version_gettext.patch"
 +      return;
 +    }
  
--  grub_printf ("%s\n\n", TITLE);
+-#undef TITLE
 +  int posx = getstringwidth (unicode_msg, last_position);
 +  posx = (GRUB_TERM_WIDTH - posx) / 2;
 +  grub_gotoxy (posx, 1);
- 
--#undef TITLE
++
 +  grub_print_ucs4 (unicode_msg, last_position);
 +  grub_printf("\n\n");
++  grub_free (unicode_msg);
  }
  
  static int reader_nested;
@@ -247,6 +250,6 @@ Content-Disposition: attachment; filename="version_gettext.patch"
  normal/menu_text.c
 
 
---IS0zKkzwUGydFO0o--
+--mP3DRpeJDSE+ciuQ--
 
 
