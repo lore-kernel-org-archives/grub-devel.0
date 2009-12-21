@@ -1,29 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NMoc3-0000TS-68
-	for mharc-grub-devel@gnu.org; Mon, 21 Dec 2009 15:12:15 -0500
+	id 1NMqVI-0004wn-UI
+	for mharc-grub-devel@gnu.org; Mon, 21 Dec 2009 17:13:24 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NMoc0-0000SS-Bl
-	for grub-devel@gnu.org; Mon, 21 Dec 2009 15:12:12 -0500
+	id 1NMqVH-0004wa-EU
+	for grub-devel@gnu.org; Mon, 21 Dec 2009 17:13:23 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NMobv-0000Ql-OR
-	for grub-devel@gnu.org; Mon, 21 Dec 2009 15:12:11 -0500
-Received: from [199.232.76.173] (port=32925 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NMobv-0000Qb-Jz
-	for grub-devel@gnu.org; Mon, 21 Dec 2009 15:12:07 -0500
-Received: from neoduik.vrijschrift.org ([82.94.249.42]:55030)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <tp@vrijschrift.org>) id 1NMobu-0000pu-JJ
-	for grub-devel@gnu.org; Mon, 21 Dec 2009 15:12:06 -0500
-Received: from tp by neoduik.vrijschrift.org with local (Exim 4.69 #1)
-	id 1NMobs-0002Be-FW
-	for grub-devel@gnu.org; Mon, 21 Dec 2009 21:12:04 +0100
-From: Translation Project Robot <robot@translationproject.org>
-To: grub-devel@gnu.org
-Message-Id: <E1NMobs-0002Be-FW@neoduik.vrijschrift.org>
-Sender: Translation Project <tp@vrijschrift.org>
-Date: Mon, 21 Dec 2009 21:12:04 +0100
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: New Italian PO file for 'grub' (version 1.97+20091122)
+	id 1NMqVD-0004sQ-TV
+	for grub-devel@gnu.org; Mon, 21 Dec 2009 17:13:23 -0500
+Received: from [199.232.76.173] (port=41109 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NMqVD-0004s8-OY
+	for grub-devel@gnu.org; Mon, 21 Dec 2009 17:13:19 -0500
+Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:52476
+	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <carles@pina.cat>) id 1NMqVD-0005iZ-AV
+	for grub-devel@gnu.org; Mon, 21 Dec 2009 17:13:19 -0500
+Received: from pinux (82-45-164-87.cable.ubr06.hari.blueyonder.co.uk
+	[82.45.164.87])
+	by mail.pina.cat (Postfix) with ESMTP id DBA262890654F
+	for <grub-devel@gnu.org>; Mon, 21 Dec 2009 23:13:17 +0100 (CET)
+Received: by pinux (Postfix, from userid 1000)
+	id BDA27CB573; Mon, 21 Dec 2009 22:13:37 +0000 (GMT)
+Date: Mon, 21 Dec 2009 22:13:37 +0000
+From: Carles Pina i Estany <carles@pina.cat>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Message-ID: <20091221221337.GA26409@pina.cat>
+References: <20091206182228.GA15091@pina.cat> <4B1D8E54.5010702@gmail.com>
+	<20091221002140.GA8691@pina.cat> <4B2F6704.50107@gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <4B2F6704.50107@gmail.com>
+User-Agent: Mutt/1.5.20 (2009-06-14)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: gettext: commands/*
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -36,44 +45,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 21 Dec 2009 20:12:12 -0000
+X-List-Received-Date: Mon, 21 Dec 2009 22:13:23 -0000
 
-Hello, gentle maintainer.
 
-This is a message from the Translation Project robot.
+I've committed the patch. Notes:
 
-A revised PO file for textual domain 'grub' has been submitted
-by the Italian team of translators.  The file is available at:
+On Dec/21/2009, Vladimir '??-coder/phcoder' Serbinenko wrote:
+> === modified file 'commands/blocklist.c'
+> --- commands/blocklist.c	2009-06-10 21:04:23 +0000
+> +++ commands/blocklist.c	2009-12-21 00:09:02 +0000
+> @@ -87,7 +87,7 @@ grub_cmd_blocklist (grub_command_t cmd _
+>  
+>    if (! file->device->disk)
+>      return grub_error (GRUB_ERR_BAD_DEVICE,
+> -		       "this command is available only for disk devices.");
+> +		       "this command is available only for disk devices"); 
+> Capitalisation and full stop
 
-    http://translationproject.org/latest/grub/it.po
+I'll talk about this in a new thread.
 
-(We can arrange things so that in the future such files are automatically
-e-mailed to you when they arrive.  Ask at the address below if you want this.)
+>    cmd = grub_register_command ("halt", grub_cmd_halt,
+> -			       0, "halts the computer.  This command does not"
+> +			       0, "Halts the computer.  This command does not"
+>  			       " work on all firmware.");
+> I would rather say "On *every* firmware."
 
-All other PO files for your package are available in:
+I followed Watson suggestion
 
-    http://translationproject.org/latest/grub/
 
-Please consider including all of these in your next release, whether
-official or a pretest.
+>  static const struct grub_arg_option options[] =
+>    {
+> -    {"file", 'f', 0, "specify filename", 0, ARG_TYPE_PATHNAME},
+> +    {"file", 'f', 0, "Specify filename.", 0, ARG_TYPE_PATHNAME},
+> Filename for what?
 
-Whenever you have a new distribution with a new version number ready,
-containing a newer POT file, please send the URL of that distribution
-tarball to the address below.  The tarball may be just a pretest or a
-snapshot, it does not even have to compile.  It is just used by the
-translators when they need some extra translation context.
+I'll add a comment when I will gettextizze it.
 
-The following HTML page has been updated:
-
-    http://translationproject.org/domain/grub.html
-
-If any question arises, please contact the translation coordinator.
-
-Thank you for all your work,
-
-                                The Translation Project robot, in the
-                                name of your translation coordinator.
-                                <coordinator@translationproject.org>
-
+-- 
+Carles Pina i Estany
+	http://pinux.info
 
 
