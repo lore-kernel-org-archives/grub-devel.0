@@ -1,58 +1,56 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NMj91-0006yD-LA
-	for mharc-grub-devel@gnu.org; Mon, 21 Dec 2009 09:21:55 -0500
+	id 1NMkwu-00019t-OJ
+	for mharc-grub-devel@gnu.org; Mon, 21 Dec 2009 11:17:32 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NMj8z-0006xh-OB
-	for grub-devel@gnu.org; Mon, 21 Dec 2009 09:21:53 -0500
+	id 1NMkwt-00019i-NL
+	for grub-devel@gnu.org; Mon, 21 Dec 2009 11:17:31 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NMj8v-0006ww-ET
-	for grub-devel@gnu.org; Mon, 21 Dec 2009 09:21:53 -0500
-Received: from [199.232.76.173] (port=56382 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NMj8v-0006wt-4w
-	for grub-devel@gnu.org; Mon, 21 Dec 2009 09:21:49 -0500
-Received: from mail-fx0-f215.google.com ([209.85.220.215]:53755)
+	id 1NMkwn-00016w-PD
+	for grub-devel@gnu.org; Mon, 21 Dec 2009 11:17:29 -0500
+Received: from [199.232.76.173] (port=35275 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NMkwn-00016g-LT
+	for grub-devel@gnu.org; Mon, 21 Dec 2009 11:17:25 -0500
+Received: from mail-yx0-f191.google.com ([209.85.210.191]:40608)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1NMj8u-0000Dr-Mg
-	for grub-devel@gnu.org; Mon, 21 Dec 2009 09:21:48 -0500
-Received: by fxm7 with SMTP id 7so5239535fxm.9
-	for <grub-devel@gnu.org>; Mon, 21 Dec 2009 06:21:47 -0800 (PST)
+	(envelope-from <bruce.dubbs@gmail.com>) id 1NMkwn-00036k-Gn
+	for grub-devel@gnu.org; Mon, 21 Dec 2009 11:17:25 -0500
+Received: by yxe29 with SMTP id 29so14772336yxe.14
+	for <grub-devel@gnu.org>; Mon, 21 Dec 2009 08:17:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from
 	:user-agent:mime-version:to:subject:references:in-reply-to
-	:x-enigmail-version:content-type;
-	bh=bIxZ8KCnaHk6Z0mwwxgSqVLtCke0O2NY0+pv8rpGxvY=;
-	b=Y11HIgZWpoMroECyHnbQNq+IeVVwc8501t4fW2D247L5+TKL+9vcHEOkygo00pasfA
-	WDaMbPCtKOg9lFbytN1sl4AutvK3dYjj20iCdlQmjwl6I+vxUJHjFSl+vEeAID4wNhLW
-	AwPh6/Tld9PF7QeL8WFy12NGwGYHUJ4IJTNN0=
+	:content-type:content-transfer-encoding;
+	bh=h+m+P8jLGHzgeO6pcZtOD7COFF4Fgo8n+BgFXy7M3y0=;
+	b=nnRkghME4NS7iWUQhncuvgQEwZu2ERH2v4tAYe2yOT+rCs1NBsSZooE9kMSroI6AkK
+	nRE82MI/TCg9s2mYJzVYLet8JPMw0YyTp8vC8jBCFHtENF/qM1qvWS9WgVyyza6INIWY
+	UhyXElG5nF7WqIWPfhUSA7lGL2q2sBm8buHw4=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=v0KJ4lHvs24FY0hLV2QjwKjgLbPsmVEwy020MJfSd7d34CsaY1zycLpbbZQMiHIq9+
-	f6KkjlNeZKyEHNUi6PICSXHC9SIAT6ue37dHtLng7/Hs93BfjlWtsPqHQ/ELChks0sJ2
-	nna79Frcb0iN0317UxYpppKR0tOrefDHzABr0=
-Received: by 10.86.11.33 with SMTP id 33mr435390fgk.56.1261405307817;
-	Mon, 21 Dec 2009 06:21:47 -0800 (PST)
-Received: from debian.bg45.phnet (67-154.203-62.cust.bluewin.ch
-	[62.203.154.67])
-	by mx.google.com with ESMTPS id d6sm21514526fga.9.2009.12.21.06.21.44
+	:in-reply-to:content-type:content-transfer-encoding;
+	b=E7TbS1mNbB7NW/r/2JN/0a3RNcndnGx+I1scwVSbyETpr68PXpvmAG9mX+sr/EpljC
+	MXwecZwmVYhpBw8KHvtIgAHHC8j9+GbPtnDEOBnhuxi4IrOgL/oQRdyNVormWOWRlNgM
+	w+5ETBen566gK3fV6/sV1K4aBFumKBg2V8wLk=
+Received: by 10.150.37.7 with SMTP id k7mr11493313ybk.79.1261412244598;
+	Mon, 21 Dec 2009 08:17:24 -0800 (PST)
+Received: from ?192.168.0.75? (cpe-66-69-97-231.satx.res.rr.com [66.69.97.231])
+	by mx.google.com with ESMTPS id 35sm2392060yxh.33.2009.12.21.08.17.23
 	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Mon, 21 Dec 2009 06:21:44 -0800 (PST)
-Message-ID: <4B2F8471.6080801@gmail.com>
-Date: Mon, 21 Dec 2009 15:21:37 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
+	Mon, 21 Dec 2009 08:17:23 -0800 (PST)
+Message-ID: <4B2F9F92.2020203@gmail.com>
+Date: Mon, 21 Dec 2009 10:17:22 -0600
+From: Bruce Dubbs <bruce.dubbs@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
+	rv:1.8.1.16) Gecko/20080722 SeaMonkey/1.1.11
 MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <4AD76CA5.3070102@googlemail.com>	<20091015191618.GI28534@riva.ucam.org>	<4AD77D60.6010207@googlemail.com>
-	<4B1C36F6.1000504@googlemail.com> <4B27D378.1080805@googlemail.com>
-In-Reply-To: <4B27D378.1080805@googlemail.com>
-X-Enigmail-Version: 0.95.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enigDD5560E6D5D826050966FBAD"
+References: <20091206182228.GA15091@pina.cat>
+	<4B1D8E54.5010702@gmail.com>	<20091221002140.GA8691@pina.cat>
+	<4B2F6704.50107@gmail.com> <20091221123734.GE5847@riva.ucam.org>
+In-Reply-To: <20091221123734.GE5847@riva.ucam.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] create variables when exporting them
+Subject: Re: gettext: commands/*
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -65,114 +63,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 21 Dec 2009 14:21:53 -0000
+X-List-Received-Date: Mon, 21 Dec 2009 16:17:31 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigDD5560E6D5D826050966FBAD
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Colin Watson wrote:
+> On Mon, Dec 21, 2009 at 01:16:04PM +0100, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
+>> === modified file 'commands/halt.c'
+>> --- commands/halt.c	2009-12-03 23:07:29 +0000
+>> +++ commands/halt.c	2009-12-21 00:10:33 +0000
+>> @@ -35,7 +35,7 @@ static grub_command_t cmd;
+>>  GRUB_MOD_INIT(halt)
+>>  {
+>>    cmd = grub_register_command ("halt", grub_cmd_halt,
+>> -			       0, "halts the computer.  This command does not"
+>> +			       0, "Halts the computer.  This command does not"
+>>  			       " work on all firmware.");
+>> I would rather say "On *every* firmware."
+> 
+> That doesn't sound grammatical to this native speaker, because you use
+> "every" with singular count nouns and "firmware" isn't pluralisable -
+> I'm not sure of its exact grammatical category but it feels like a mass
+> noun to me. Besides, "does not work on all" feels more idiomatically
+> correct than "does not work on every".
+> 
+> "All firmware" is definitely better, but you could use "all firmware
+> implementations" if you wanted to be crystal-clear.
 
-Andreas Born wrote:
-> I just noticed that I forgot the header line of the diff. Sorry for tha=
-t.
-> New double checked version attached.
->
-Applied with stylistic fixes
-> The Changelog is still:
-> 2009-12-15 Andreas Born  <futur.andy@googlemail.com>
->
->      * kern/env.c (grub_env_export): Create nonexistent variables
-> before exporting.
->
-> Andreas Born schrieb:
->> Same here. Nothing changed as of r1917 and I didn't get any further
->> feedback either.
->> I've attached a rediffed version, too.
->>
->> Andreas Born schrieb:
->>> Here you go:
->>> ChangeLog:
->>> 2009-10-15  Andreas Born  <futur.andy@googlemail.com>
->>>
->>>       * kern/env.c (grub_env_export): Create nonexistent variables
->>> before exporting.
->>>
->>>
->>> The mixed indentation (tabs and spaces) in kern/env.c was a bit
->>> confusing.
->>>
->>> Andreas
->>>
->>> Colin Watson schrieb:
->>>> On Thu, Oct 15, 2009 at 08:40:37PM +0200, Andreas Born wrote:
->>>> =20
->>>>> This patch changes grub_env_export to create variables with empty
->>>>> value,  if necessary.
->>>>> This makes it possible to export variables before actually
->>>>> assigning  them any value and is the way bash behaves.
->>>>>    =20
->>>>
->>>> This makes sense to me (although bash is "too big and too slow" and
->>>> we'll never implement anything close to all of it, this is a pretty
->>>> cheap way to reduce confusion due to differences), although
->>>> probably for
->>>> post-1.97. A couple of nits:
->>>>
->>>> =20
->>>>>        * kern/env.c (grub_env_export): Create inexistent
->>>>> variables  before exporting.
->>>>>    =20
->>>>
->>>> "nonexistent"
->>>>
->>>> =20
->>>>> +  if (! var)
->>>>> +  {
->>>>> +    if (grub_env_set (name, "") !=3D GRUB_ERR_NONE)
->>>>> +        return grub_errno;
->>>>> +    var =3D grub_env_find (name);
->>>>> +  }       =20
->>>>
->>>> GNU brace style involves indenting the braces as well, thus:
->>>>
->>>>   if (! var)
->>>>     {
->>>>       if (grub_env_set (name, "") !=3D GRUB_ERR_NONE)
->>>>           return grub_errno;
->>>>       var =3D grub_env_find (name);
->>>>     }    =20
->>>
->>
->
-> -----------------------------------------------------------------------=
--
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
+I believe it would be also correct to say
 
+  This command does not work on some firmware implementations.
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+   -- Bruce
 
-
-
---------------enigDD5560E6D5D826050966FBAD
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
-
-iF4EAREKAAYFAksvhHcACgkQNak7dOguQgnjeQD+LBkroVavb5Le37ON5aCla0AR
-f/1+dTfA/C1pMVND9XkA/iqZ4dQF8VSI4Tev8RFXmEyDLPeMVuDgy+lyEnhxvozC
-=45FD
------END PGP SIGNATURE-----
-
---------------enigDD5560E6D5D826050966FBAD--
 
 
