@@ -1,49 +1,56 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NN7cJ-00067k-Eb
-	for mharc-grub-devel@gnu.org; Tue, 22 Dec 2009 11:29:47 -0500
+	id 1NN7du-0000Lo-HY
+	for mharc-grub-devel@gnu.org; Tue, 22 Dec 2009 11:31:26 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NN7cG-00062m-LL
-	for grub-devel@gnu.org; Tue, 22 Dec 2009 11:29:44 -0500
+	id 1NN7ds-0000HR-EE
+	for grub-devel@gnu.org; Tue, 22 Dec 2009 11:31:24 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NN7cC-0005wz-R9
-	for grub-devel@gnu.org; Tue, 22 Dec 2009 11:29:44 -0500
-Received: from [199.232.76.173] (port=55349 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NN7cC-0005wL-Eh
-	for grub-devel@gnu.org; Tue, 22 Dec 2009 11:29:40 -0500
-Received: from flatline.sindominio.net ([82.144.4.26]:57169)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <jordi@gnu.org>) id 1NN7cB-0002bH-Rc
-	for grub-devel@gnu.org; Tue, 22 Dec 2009 11:29:40 -0500
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by flatline.sindominio.net (Postfix) with ESMTP id C782134801F
-	for <grub-devel@gnu.org>; Tue, 22 Dec 2009 17:29:37 +0100 (CET)
-X-Virus-Scanned: Debian amavisd-new at sindominio.net
-Received: from flatline.sindominio.net ([127.0.0.1])
-	by localhost (flatline.sindominio.net [127.0.0.1]) (amavisd-new,
-	port 10024) with ESMTP id W2lPegDqnUqf for <grub-devel@gnu.org>;
-	Tue, 22 Dec 2009 17:29:34 +0100 (CET)
-Received: from nubol.oskuro.net (246.132.219.87.dynamic.jazztel.es
-	[87.219.132.246])
-	by flatline.sindominio.net (Postfix) with ESMTPA id 29E55348019
-	for <grub-devel@gnu.org>; Tue, 22 Dec 2009 17:29:34 +0100 (CET)
-Received: by nubol.oskuro.net (Postfix, from userid 1000)
-	id 40F9B3AE98E; Tue, 22 Dec 2009 17:29:31 +0100 (CET)
-Date: Tue, 22 Dec 2009 17:29:31 +0100
-From: Jordi Mallach <jordi@gnu.org>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20091222162931.GA26979@nubol.oskuro.net>
-References: <20091221221916.GA26517@pina.cat>
+	id 1NN7dn-000088-3K
+	for grub-devel@gnu.org; Tue, 22 Dec 2009 11:31:23 -0500
+Received: from [199.232.76.173] (port=55422 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NN7dm-00007s-UW
+	for grub-devel@gnu.org; Tue, 22 Dec 2009 11:31:18 -0500
+Received: from mail-bw0-f215.google.com ([209.85.218.215]:46312)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <phcoder@gmail.com>) id 1NN7dm-0002nB-HX
+	for grub-devel@gnu.org; Tue, 22 Dec 2009 11:31:18 -0500
+Received: by bwz7 with SMTP id 7so4644293bwz.26
+	for <grub-devel@gnu.org>; Tue, 22 Dec 2009 08:31:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:x-enigmail-version:content-type;
+	bh=fWBXx+PA7ObJtFks/o21ieA1347yC6pWyUHTvEgoPHQ=;
+	b=fnGCE0fglj4G3sx+uG7JKAhEaMYgB19NwaTK3e3yn0Ijkhwuy0qvUVYdYFlyhpl+wM
+	QMgoLRKrez7WRen1XDAge838/rdg5gkoKc4hE+xJ9xlapzZvzOAIFA1+cxPHFBA37Oog
+	wg18qBn/EOxc6U23EfEf+01fMPHDMvOqYhmBo=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	b=j1fJKmQqu4cKgXmqUC3nsCc3KpShmy+lBKz+Nq2b58MzJfiNEOXPEK5z4At9fKT6yJ
+	TpBHtHDc3BJdEUcnpFZa3DepbHjNv6NRADJVW+E/Mdg4E+CiRTnmHqmd3btAKiq+TBw4
+	RCeDnqlyJf6wVARlBWU4g5PLOSj5yaE/oqIZA=
+Received: by 10.204.6.24 with SMTP id 24mr25051bkx.25.1261499477059;
+	Tue, 22 Dec 2009 08:31:17 -0800 (PST)
+Received: from debian.bg45.phnet (27.65.202.62.cust.bluewin.ch [62.202.65.27])
+	by mx.google.com with ESMTPS id 16sm1944014bwz.3.2009.12.22.08.31.13
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Tue, 22 Dec 2009 08:31:14 -0800 (PST)
+Message-ID: <4B30F450.6040205@gmail.com>
+Date: Tue, 22 Dec 2009 17:31:12 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-In-Reply-To: <20091221221916.GA26517@pina.cat>
-Organization: SinDominio
-X-Operating-System: Debian GNU/Linux sid (Linux 2.6.31-1-686 i686)
-User-Agent: Mutt/1.5.20 (2009-06-14)
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: grub_error messages
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <4116f8730909260453j6bfc437eu856618c4e7b47916@mail.gmail.com>
+In-Reply-To: <4116f8730909260453j6bfc437eu856618c4e7b47916@mail.gmail.com>
+X-Enigmail-Version: 0.95.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig012D0E374F89CDD37273D9CB"
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: pci-e config register modification in grub
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,23 +63,71 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 22 Dec 2009 16:29:46 -0000
+X-List-Received-Date: Tue, 22 Dec 2009 16:31:24 -0000
 
-On Mon, Dec 21, 2009 at 10:19:16PM +0000, Carles Pina i Estany wrote:
-> b) At beginning I thought that we would not gettext error messages, but
-> I see that lot of these messages appears to the end user. Do we gettext
-> using N_(" ") and then where it's printed I use _(" ") ? I would say
-> yes.
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig012D0E374F89CDD37273D9CB
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-No! Don't use any of N_() or _() if the message isn't meant to be transla=
-ted.
-If it's extracted into the pot file but then it's not used by GRUB (not
-being marked with the necessary gettext call), it's a waste of time for
-translators, of course.
+Nando wrote:
+> Hi everyone,
+>
+> Wondering if grub2 can have an additional module added to do various
+> pci-e Configuration Register fixups/modifications before launching
+> into XP/Win7/Linux.=20
+Are PCI configuration registers enough? If not can you research the
+specifications?
+> Specifically I require:
+>
+> 1/ ability to modify PCI Bridge Configuration Registers for DIY ViDock
+> project <http://forum.notebookreview.com/showthread.php?p=3D5324240> to=
+
+> allow the video card to work [ current workaround is boot DOS, use
+> pcitool to do the mod, then use grub4dos to chainload the OS ]
+>
+> 2/ ability to restore a mini pci-e port's Extended PCI Configuration
+> registers config to reverse HP bios whitelisting of wifi cards (See
+> bottom of HP Mini pci-e wifi bios thread
+> <http://www.wimsbios.com/phpBB2/topic9388-105.html>. No current tool
+> can do this that I've found, with the DOS pcitool extending only to
+> the 00-FF pci-e configuration registers, not the extended registers.
+>
+> I'm running Ubuntu 9.04 with grub as the bootloader. Can these
+> features be added to grub via say the menu.lst file as well as some
+> config file that can store the dump for (2) above??
+>
+> Nando
+> -----------------------------------------------------------------------=
+-
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>  =20
+
 
 --=20
-Jordi Mallach P=E9rez  --  Debian developer     http://www.debian.org/
-jordi@sindominio.net     jordi@debian.org     http://www.sindominio.net/
-GnuPG public key information available at http://oskuro.net/
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
+
+
+
+--------------enig012D0E374F89CDD37273D9CB
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.10 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
+
+iF4EAREKAAYFAksw9FAACgkQNak7dOguQgnfwQEAgOLZfJ0yMz0dESvF0yOx39M4
+q0G0UJURnK64GTQC2wUA/1SbONaLJxLvKMrRHDLJbAEWNpS9akWD6fQwFUXuuVQn
+=tZGp
+-----END PGP SIGNATURE-----
+
+--------------enig012D0E374F89CDD37273D9CB--
 
 
