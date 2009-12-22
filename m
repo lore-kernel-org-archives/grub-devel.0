@@ -1,59 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NN8xf-0004e6-VQ
-	for mharc-grub-devel@gnu.org; Tue, 22 Dec 2009 12:55:56 -0500
+	id 1NN90n-0006Fz-Px
+	for mharc-grub-devel@gnu.org; Tue, 22 Dec 2009 12:59:09 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NN8xd-0004d1-Hg
-	for grub-devel@gnu.org; Tue, 22 Dec 2009 12:55:53 -0500
+	id 1NN90l-0006F1-Ft
+	for grub-devel@gnu.org; Tue, 22 Dec 2009 12:59:07 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NN8xX-0004bb-Qw
-	for grub-devel@gnu.org; Tue, 22 Dec 2009 12:55:52 -0500
-Received: from [199.232.76.173] (port=47706 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NN8xX-0004bU-LB
-	for grub-devel@gnu.org; Tue, 22 Dec 2009 12:55:47 -0500
-Received: from fg-out-1718.google.com ([72.14.220.158]:49609)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1NN8xW-00038i-Is
-	for grub-devel@gnu.org; Tue, 22 Dec 2009 12:55:47 -0500
-Received: by fg-out-1718.google.com with SMTP id e21so22605fga.12
-	for <grub-devel@gnu.org>; Tue, 22 Dec 2009 09:55:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:cc:subject:references:in-reply-to
-	:x-enigmail-version:content-type;
-	bh=gObP05XgvXVjtJNeb3lsIocVNE06978dQVZPBIB4C/k=;
-	b=BzNYAvwHyOYHQ3hWGwpb//D8zkLgNYhQhYco2qlxT/3V2F4JHY68Da5+AJqEEobVNJ
-	mjHecFkseCix7PYxxOuQhvSeqEzerPHhQlHXfhWV57miGlR9fbTVJMZ/n8jqeHer0Teh
-	6aLAvzjXB0oob7Lw8BWjRAwcZVVGVVCR5OxPU=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:cc:subject
-	:references:in-reply-to:x-enigmail-version:content-type;
-	b=fd2cwiTjDKZToRo7N9U+Hx102fZdpd5ndnk4sLBIkpOplUZw9wpFSbOQdgVdxjwK03
-	fNOBW6BqMNZHPjqxO4kBtpUCE+qHEK6RfUgKlMf59o8nzW2x4xmdB3HDO/YfsVpVQpyb
-	dOAVKH0bbBMnj6vlbYqFXS3R2BqKRhzjNKekA=
-Received: by 10.87.47.1 with SMTP id z1mr11656586fgj.71.1261504542048;
-	Tue, 22 Dec 2009 09:55:42 -0800 (PST)
-Received: from debian.bg45.phnet (27.65.202.62.cust.bluewin.ch [62.202.65.27])
-	by mx.google.com with ESMTPS id
-	e11sm15514595fga.4.2009.12.22.09.55.40
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Tue, 22 Dec 2009 09:55:41 -0800 (PST)
-Message-ID: <4B310813.8070607@gmail.com>
-Date: Tue, 22 Dec 2009 18:55:31 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
+	id 1NN90h-0006Cq-Qh
+	for grub-devel@gnu.org; Tue, 22 Dec 2009 12:59:07 -0500
+Received: from [199.232.76.173] (port=47742 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NN90h-0006Ce-E6
+	for grub-devel@gnu.org; Tue, 22 Dec 2009 12:59:03 -0500
+Received: from mail.gmx.net ([213.165.64.20]:39077)
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <ahpublic@gmx.net>) id 1NN90f-0003PP-Py
+	for grub-devel@gnu.org; Tue, 22 Dec 2009 12:59:02 -0500
+Received: (qmail 5299 invoked by uid 0); 22 Dec 2009 17:58:58 -0000
+Received: from 84.137.112.134 by www077.gmx.net with HTTP;
+	Tue, 22 Dec 2009 18:58:56 +0100 (CET)
+Content-Type: text/plain; charset="iso-8859-1"
+Date: Tue, 22 Dec 2009 18:58:56 +0100
+From: =?iso-8859-1?Q?=22Andr=E9_Heynatz=22?= <ahpublic@gmx.net>
+In-Reply-To: <1261502660.3138.12.camel@fz.local>
+Message-ID: <20091222175856.114800@gmx.net>
 MIME-Version: 1.0
+References: <20091222170208.19290@gmx.net> <1261502660.3138.12.camel@fz.local>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <d019d53c0912220809o18495db4paef3c035f334503f@mail.gmail.com>	<d019d53c0912220828o7c61fd1boe67982efb494837c@mail.gmail.com>
-	<4B30FCCA.1000304@labri.fr>
-In-Reply-To: <4B30FCCA.1000304@labri.fr>
-X-Enigmail-Version: 0.95.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig05DE6FA4D748BBFD7EA5AEEB"
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Cc: BVK Chaitanya <bvk.groups@gmail.com>
-Subject: Re: Fix for grub_assert_fail undefined on NetBSD and other platforms
+X-Authenticated: #10011330
+X-Flags: 0001
+X-Mailer: WWW-Mail 6100 (Global Message Exchange)
+X-Priority: 3
+X-Provags-ID: V01U2FsdGVkX1+TPFAdP+6TKPIi2tkYEUrptT7mpe7hrpdlp6a8xt
+	l+JGvlRYVD/Vf7f3Y00FoH6cjTwPlj0NYPhw== 
+Content-Transfer-Encoding: 8bit
+X-GMX-UID: t21Da7xNeSEqZKOh83QhtiN+IGRvb4D9
+X-FuHaFi: 0.52
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: How to install grub on fakeraid (raid 0) which spans 2 TB?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -66,69 +48,58 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 22 Dec 2009 17:55:53 -0000
-
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig05DE6FA4D748BBFD7EA5AEEB
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-Gr=C3=A9goire Sutre wrote:
-> Hi,
->
-> > Unfortunately, I couldn't test this on NetBSD, where old technique wa=
-s
-> > reported failing as GCC optimizations didn't happen.  Can Gr=C3=A9goi=
-re
-> > Sutr or anybody else try this out on NetBSD and confirm?
->
-> Thanks for looking into this.
->
-> I tested the second version of the patch.  Linking now works without
-> errors but I get new warnings:
->
-> ./include/grub/list.h:44: warning: 'error' attribute directive ignored
-This situation is acceptable. In unlikely case that cast is indeed bad
-you will get runtime error instead of compile error. But it would be a
-benefit if abort message would de improved by defining intermidiate
-macro while will pass __LINE__ and __FILE__ to bad_cast_real which will
-use it to tell developper where there is a problem
->
-> I attach the log of (./autogen.sh && ./configure && gmake grub-fstest
-> LDFLAGS=3D-lintl).  This is on NetBSD 5.0 with gcc 4.1.3 (the default).=
-
-> If I use gcc 4.4 instead, then I do not get any warning.
->
-> Gr=C3=A9goire
-> -----------------------------------------------------------------------=
--
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
+X-List-Received-Date: Tue, 22 Dec 2009 17:59:07 -0000
 
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+-------- Original-Nachricht --------
+> Datum: Tue, 22 Dec 2009 18:24:20 +0100
+> Von: Felix Zielcke <fzielcke@z-51.de>
+> An: The development of GNU GRUB <grub-devel@gnu.org>
+> Betreff: Re: How to install grub on fakeraid (raid 0) which spans 2 TB?
 
+> Am Dienstag, den 22.12.2009, 18:02 +0100 schrieb "André Heynatz":
+> > I have bought two 1 TB harddisks and one 2 TB harddisk (backup).
+> > I want to use the 1 TB harddisks in a RAID 0 array (Intel ICH8R
+> > Fakeraid).
+> > 
+> 
+> > I wanted to install Linux, then create the data partition with
+> > Win XP SP3 Disk Management Tool. The Linux install failed
+> > because Ubuntu wanted to install GRUB1 which is not part of
+> > the install CD. 
+> 
+> There was a bug that GRUB Legacy wasn't included on the karmic DVD but
+> that should have been fixed already. So make sure you use a fresh image
+> file.
+> 
+> > I wonder that Ubuntu uses GRUB2 at all at the
+> > moment because the FakeRaid support is still lacking which was
+> > known before release (a severe regression).
+> 
+> That's why grub-installer uses still GRUB Legacy in case /boot is on a
+> dmraid.
+> 
+> 
+> GRUB Legacy is complete dead for us, so if you want to have help for
+> that you have to ask at some Ubuntu place or somewhere else.
+> With GRUB 2 you could try the lucid (10.04) package out.
+> At least grub-probe should work there.
+> But I never tested if grub-setup works and so not if it actually boots
+> correctly from a dmraid.
+> 
+> -- 
+> Felix Zielcke
+> Proud Debian Maintainer and GNU GRUB developer
 
+I know my initial mail is very long. Please read it completely. At first I have tried GRUB1, then I have tried GRUB2 with the Lucid package - no success yet. The autodetection of operating systems is better in GRUB2, so I would prefer to use the new version. But it does not work even though dmraid is recognized. The configuration seems to be ok, but I cannot boot.
+With GRUB1 I had more success, but not with the partition order I chose because of a bug in the Windows XP SP3 Disk Management Tool. All details are in my post.
 
---------------enig05DE6FA4D748BBFD7EA5AEEB
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+Thanks for your help,
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
+André
 
-iF4EAREKAAYFAksxCBsACgkQNak7dOguQgmt+AEAlx3PQ5vHpswRUyKwvGO3BcMK
-BEu0DQ11C4x9k5Uh3F4BALkhynBsstJAyJ4eOLQ261s1exmD0QkLZiRJB5MDZ6eO
-=yxFi
------END PGP SIGNATURE-----
-
---------------enig05DE6FA4D748BBFD7EA5AEEB--
+-- 
+GRATIS für alle GMX-Mitglieder: Die maxdome Movie-FLAT!
+Jetzt freischalten unter http://portal.gmx.net/de/go/maxdome01
 
 
