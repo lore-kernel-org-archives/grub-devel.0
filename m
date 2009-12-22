@@ -1,41 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NN5ju-0004MU-In
-	for mharc-grub-devel@gnu.org; Tue, 22 Dec 2009 09:29:30 -0500
+	id 1NN7IV-0004qE-K3
+	for mharc-grub-devel@gnu.org; Tue, 22 Dec 2009 11:09:19 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NN5js-0004KN-5G
-	for grub-devel@gnu.org; Tue, 22 Dec 2009 09:29:28 -0500
+	id 1NN7IT-0004pn-Nj
+	for grub-devel@gnu.org; Tue, 22 Dec 2009 11:09:17 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NN5jm-0004FY-WF
-	for grub-devel@gnu.org; Tue, 22 Dec 2009 09:29:27 -0500
-Received: from [199.232.76.173] (port=42429 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NN5jm-0004FL-N9
-	for grub-devel@gnu.org; Tue, 22 Dec 2009 09:29:22 -0500
-Received: from moutng.kundenserver.de ([212.227.17.9]:60609)
+	id 1NN7IP-0004oK-GB
+	for grub-devel@gnu.org; Tue, 22 Dec 2009 11:09:17 -0500
+Received: from [199.232.76.173] (port=48494 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NN7IP-0004oH-Ak
+	for grub-devel@gnu.org; Tue, 22 Dec 2009 11:09:13 -0500
+Received: from mail-vw0-f176.google.com ([209.85.212.176]:45164)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1NN5jm-0006Kv-6c
-	for grub-devel@gnu.org; Tue, 22 Dec 2009 09:29:22 -0500
-Received: from [85.180.4.14] (e180004014.adsl.alicedsl.de [85.180.4.14])
-	by mrelayeu.kundenserver.de (node=mrbap0) with ESMTP (Nemesis)
-	id 0LvPmd-1O5joR2y03-01040S; Tue, 22 Dec 2009 15:29:20 +0100
-From: Felix Zielcke <fzielcke@z-51.de>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-In-Reply-To: <20091222151527.02af2a09@Prem6s>
-References: <20091222132535.4430f761@Prem6s>
-	<1261484882.3131.35.camel@fz.local> <20091222133622.63d27554@Prem6s>
-	<1261486043.3131.37.camel@fz.local> <20091222135130.0f8f0797@Prem6s>
-	<20091222151527.02af2a09@Prem6s>
-Content-Type: text/plain; charset="UTF-8"
-Date: Tue, 22 Dec 2009 15:29:19 +0100
-Message-ID: <1261492159.3131.60.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.29.3.2 
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V01U2FsdGVkX1+v5Q+yxnAArfj7arVTo15G8fW8hi9INXwjamB
-	bJISc8q8zwenZczR3kjc9/eC65obYev1lQH2S06G/O1tYsaZvg
-	DrDge3fwbnS++GS0eQBLMwfoCIvwldX
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: how 'default=saved' should work ?
+	(envelope-from <bvk.groups@gmail.com>) id 1NN7IN-0000Sp-2g
+	for grub-devel@gnu.org; Tue, 22 Dec 2009 11:09:13 -0500
+Received: by vws6 with SMTP id 6so2085092vws.14
+	for <grub-devel@gnu.org>; Tue, 22 Dec 2009 08:09:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:date:message-id:subject
+	:from:to:cc:content-type;
+	bh=pJkr9vO0QGxmo6RbJilJOmA3qSHTh25PTrgKmiBW1KQ=;
+	b=FWMC/OLRVXky+uqRFKC2aQ2uJJJZ5eKXzINV5eQKHInfUAPgkalKYz2MoLzPElE2ss
+	TDWTcK2Zd0lcBgATI7qcMKEbc8u5GD9wqP69pn/xTVUtoeZHy5dIcm7pN/D/SHZ9/Gu9
+	raqMW9sNuE6n73+rIKt1k3pgQULWlPYLnJZeY=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:date:message-id:subject:from:to:cc:content-type;
+	b=ntB3gzD+jv9LYIkOJdSUeud65KeWhxqVlsiK3d3idbnuVhi7B3ztJuwW06AnW0Cyyc
+	8YZG4nLKZ26E6PpMqHfFmuo8cW02vOSPk8DtZesI9Nlq//FhVd1wfAjEBbyeF0RK86wc
+	ziZZLTsJ8rJv4yoTWJ8dAHoWd/12tS4QLpBtE=
+MIME-Version: 1.0
+Received: by 10.220.122.212 with SMTP id m20mr9091042vcr.92.1261498147489; 
+	Tue, 22 Dec 2009 08:09:07 -0800 (PST)
+Date: Tue, 22 Dec 2009 21:39:07 +0530
+Message-ID: <d019d53c0912220809o18495db4paef3c035f334503f@mail.gmail.com>
+From: BVK Chaitanya <bvk.groups@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: multipart/mixed; boundary=0016e68f9c21f748da047b536c27
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Cc: gregoire.sutre@labri.fr
+Subject: Fix for grub_assert_fail undefined on NetBSD and other platforms
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,28 +51,94 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 22 Dec 2009 14:29:28 -0000
+X-List-Received-Date: Tue, 22 Dec 2009 16:09:18 -0000
 
-Am Dienstag, den 22.12.2009, 15:15 +0100 schrieb Fr=C3=A9d=C3=A9ric Boiteux=
-:
-> Le Tue, 22 Dec 2009 13:51:30 +0100,
-> Fr=C3=A9d=C3=A9ric Boiteux <fboiteux@calistel.com> a =C3=A9crit :
->=20
-> > > Ah a french page on the wiki has this.
-> > > Unfortunately I don't know more then 1-2 french words.
-> > > Would be nice if someone could note there that this currently only
-> > > applies to the experimental branch.
-> >=20
-> Done.
+--0016e68f9c21f748da047b536c27
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
 
-Thanks.
-> 	Fred.
+Hi
 
 
+Attached is the patch, which removes use of undefined grub_assert_fail
+function for catching bad-type-cast errors, with a better version
+__attribute__((error("msg"))) gcc extension.  With this extension, gcc
+can give the exact location of the bad type cast at compile time.
 
+Unfortunately, I couldn't test this on NetBSD, where old technique was
+reported failing as GCC optimizations didn't happen.  Can Gr=E9goire
+Sutr or anybody else try this out on NetBSD and confirm?
+
+
+thanks,
 --=20
-Felix Zielcke
-Proud Debian Maintainer and GNU GRUB developer
+bvk.chaitanya
 
+--0016e68f9c21f748da047b536c27
+Content-Type: text/plain; charset=US-ASCII; name="grub-assert-fail.patch.txt"
+Content-Disposition: attachment; filename="grub-assert-fail.patch.txt"
+Content-Transfer-Encoding: base64
+X-Attachment-Id: f_g3ivchn50
+
+PT09IG1vZGlmaWVkIGZpbGUgJ2luY2x1ZGUvZ3J1Yi9oYW5kbGVyLmgnCi0tLSBpbmNsdWRlL2dy
+dWIvaGFuZGxlci5oCTIwMDktMDMtMDEgMTc6NTE6NDQgKzAwMDAKKysrIGluY2x1ZGUvZ3J1Yi9o
+YW5kbGVyLmgJMjAwOS0xMi0yMiAxMzozNDozOCArMDAwMApAQCAtNTUsNiArNTUsNiBAQAogICAg
+IEdSVUJfRklFTERfTUFUQ0ggKHB0ciwgZ3J1Yl9oYW5kbGVyX3QsIG5hbWUpICYmIFwKICAgICBH
+UlVCX0ZJRUxEX01BVENIIChwdHIsIGdydWJfaGFuZGxlcl90LCBpbml0KSAmJiBcCiAgICAgR1JV
+Ql9GSUVMRF9NQVRDSCAocHRyLCBncnViX2hhbmRsZXJfdCwgZmluaSkpID8gXAotICAgKGdydWJf
+aGFuZGxlcl90KSBwdHIgOiBncnViX2Fzc2VydF9mYWlsICgpKQorICAgKGdydWJfaGFuZGxlcl90
+KSBwdHIgOiBncnViX2JhZF90eXBlX2Nhc3QgKCkpCiAKICNlbmRpZiAvKiAhIEdSVUJfSEFORExF
+Ul9IRUFERVIgKi8KCj09PSBtb2RpZmllZCBmaWxlICdpbmNsdWRlL2dydWIvbGlzdC5oJwotLS0g
+aW5jbHVkZS9ncnViL2xpc3QuaAkyMDA5LTExLTA5IDE0OjI1OjAzICswMDAwCisrKyBpbmNsdWRl
+L2dydWIvbGlzdC5oCTIwMDktMTItMjIgMTM6MzM6MDggKzAwMDAKQEAgLTIyLDYgKzIyLDcgQEAK
+IAogI2luY2x1ZGUgPGdydWIvc3ltYm9sLmg+CiAjaW5jbHVkZSA8Z3J1Yi90eXBlcy5oPgorI2lu
+Y2x1ZGUgPGdydWIvbWlzYy5oPgogCiBzdHJ1Y3QgZ3J1Yl9saXN0CiB7CkBAIC0zOSwzMSArNDAs
+MjcgQEAKIHZvaWQgRVhQT1JUX0ZVTkMoZ3J1Yl9saXN0X2luc2VydCkgKGdydWJfbGlzdF90ICpo
+ZWFkLCBncnViX2xpc3RfdCBpdGVtLAogCQkJCSAgICBncnViX2xpc3RfdGVzdF90IHRlc3QpOwog
+Ci0vKiBUaGlzIGZ1bmN0aW9uIGRvZXNuJ3QgZXhpc3QsIHNvIGlmIGFzc2VydGlvbiBpcyBmYWxz
+ZSBmb3Igc29tZSByZWFzb24sIHRoZQotICAgbGlua2VyIHdvdWxkIGZhaWwuICAqLwotI2lmZGVm
+IEFQUExFX0NDCi0vKiBUaGlzIGFwcHJvYWNoIGZhaWxzIHdpdGggQXBwbGUncyBnY2MuIFVzZSBn
+cnViX2Fib3J0LiAgKi8KLSNpbmNsdWRlIDxncnViL21pc2MuaD4KLXN0YXRpYyBpbmxpbmUgdm9p
+ZCAqCi1ncnViX2Fzc2VydF9mYWlsICh2b2lkKQorc3RhdGljIGlubGluZSB2b2lkICoKK2dydWJf
+YmFkX3R5cGVfY2FzdCAodm9pZCkgX19hdHRyaWJ1dGVfXyAoKGVycm9yKCJiYWQgdHlwZSBjYXN0
+IGJldHdlZW4gaW5jb21wYXRpYmxlIGdydWIgdHlwZXMiKSkpOworCitzdGF0aWMgaW5saW5lIHZv
+aWQgKgorZ3J1Yl9iYWRfdHlwZV9jYXN0ICh2b2lkKQogewotCWdydWJfYWJvcnQgKCk7Ci0JcmV0
+dXJuIDA7CisgIGdydWJfZmF0YWwgKCJiYWQgdHlwZSBjYXNlIGJldHdlZW4gaW5jb21wYXRpYmxl
+IGdydWIgdHlwZXMgZGV0ZWN0ZWQiKTsKKyAgZ3J1Yl9hYm9ydCAoKTsKKyAgcmV0dXJuIDA7CiB9
+Ci0jZWxzZQotZXh0ZXJuIHZvaWQqIGdydWJfYXNzZXJ0X2ZhaWwgKHZvaWQpOwotI2VuZGlmCiAK
+ICNkZWZpbmUgR1JVQl9GSUVMRF9NQVRDSChwdHIsIHR5cGUsIGZpZWxkKSBcCiAgICgoY2hhciAq
+KSAmKHB0ciktPmZpZWxkID09IChjaGFyICopICYoKHR5cGUpIChwdHIpKS0+ZmllbGQpCiAKICNk
+ZWZpbmUgR1JVQl9BU19MSVNUKHB0cikgXAogICAoR1JVQl9GSUVMRF9NQVRDSCAocHRyLCBncnVi
+X2xpc3RfdCwgbmV4dCkgPyBcCi0gICAoZ3J1Yl9saXN0X3QpIHB0ciA6IGdydWJfYXNzZXJ0X2Zh
+aWwgKCkpCisgICAoZ3J1Yl9saXN0X3QpIHB0ciA6IGdydWJfYmFkX3R5cGVfY2FzdCAoKSkKIAog
+I2RlZmluZSBHUlVCX0FTX0xJU1RfUChwcHRyKSBcCiAgIChHUlVCX0ZJRUxEX01BVENIICgqcHB0
+ciwgZ3J1Yl9saXN0X3QsIG5leHQpID8gXAotICAgKGdydWJfbGlzdF90ICopICh2b2lkICopIHBw
+dHIgOiBncnViX2Fzc2VydF9mYWlsICgpKQorICAgKGdydWJfbGlzdF90ICopICh2b2lkICopIHBw
+dHIgOiBncnViX2JhZF90eXBlX2Nhc3QgKCkpCiAKIHN0cnVjdCBncnViX25hbWVkX2xpc3QKIHsK
+QEAgLTc4LDEyICs3NSwxMiBAQAogI2RlZmluZSBHUlVCX0FTX05BTUVEX0xJU1QocHRyKSBcCiAg
+ICgoR1JVQl9GSUVMRF9NQVRDSCAocHRyLCBncnViX25hbWVkX2xpc3RfdCwgbmV4dCkgJiYgXAog
+ICAgIEdSVUJfRklFTERfTUFUQ0ggKHB0ciwgZ3J1Yl9uYW1lZF9saXN0X3QsIG5hbWUpKT8gXAot
+ICAgKGdydWJfbmFtZWRfbGlzdF90KSBwdHIgOiBncnViX2Fzc2VydF9mYWlsICgpKQorICAgKGdy
+dWJfbmFtZWRfbGlzdF90KSBwdHIgOiBncnViX2JhZF90eXBlX2Nhc3QgKCkpCiAKICNkZWZpbmUg
+R1JVQl9BU19OQU1FRF9MSVNUX1AocHB0cikgXAogICAoKEdSVUJfRklFTERfTUFUQ0ggKCpwcHRy
+LCBncnViX25hbWVkX2xpc3RfdCwgbmV4dCkgJiYgXAogICAgIEdSVUJfRklFTERfTUFUQ0ggKCpw
+cHRyLCBncnViX25hbWVkX2xpc3RfdCwgbmFtZSkpPyBcCi0gICAoZ3J1Yl9uYW1lZF9saXN0X3Qg
+KikgKHZvaWQgKikgcHB0ciA6IGdydWJfYXNzZXJ0X2ZhaWwgKCkpCisgICAoZ3J1Yl9uYW1lZF9s
+aXN0X3QgKikgKHZvaWQgKikgcHB0ciA6IGdydWJfYmFkX3R5cGVfY2FzdCAoKSkKIAogI2RlZmlu
+ZSBHUlVCX1BSSU9fTElTVF9QUklPX01BU0sJMHhmZgogI2RlZmluZSBHUlVCX1BSSU9fTElTVF9G
+TEFHX0FDVElWRQkweDEwMApAQCAtMTExLDEyICsxMDgsMTIgQEAKICAgKChHUlVCX0ZJRUxEX01B
+VENIIChwdHIsIGdydWJfcHJpb19saXN0X3QsIG5leHQpICYmIFwKICAgICBHUlVCX0ZJRUxEX01B
+VENIIChwdHIsIGdydWJfcHJpb19saXN0X3QsIG5hbWUpICYmIFwKICAgICBHUlVCX0ZJRUxEX01B
+VENIIChwdHIsIGdydWJfcHJpb19saXN0X3QsIHByaW8pKT8gXAotICAgKGdydWJfcHJpb19saXN0
+X3QpIHB0ciA6IGdydWJfYXNzZXJ0X2ZhaWwgKCkpCisgICAoZ3J1Yl9wcmlvX2xpc3RfdCkgcHRy
+IDogZ3J1Yl9iYWRfdHlwZV9jYXN0ICgpKQogCiAjZGVmaW5lIEdSVUJfQVNfUFJJT19MSVNUX1Ao
+cHB0cikgXAogICAoKEdSVUJfRklFTERfTUFUQ0ggKCpwcHRyLCBncnViX3ByaW9fbGlzdF90LCBu
+ZXh0KSAmJiBcCiAgICAgR1JVQl9GSUVMRF9NQVRDSCAoKnBwdHIsIGdydWJfcHJpb19saXN0X3Qs
+IG5hbWUpICYmIFwKICAgICBHUlVCX0ZJRUxEX01BVENIICgqcHB0ciwgZ3J1Yl9wcmlvX2xpc3Rf
+dCwgcHJpbykpPyBcCi0gICAoZ3J1Yl9wcmlvX2xpc3RfdCAqKSAodm9pZCAqKSBwcHRyIDogZ3J1
+Yl9hc3NlcnRfZmFpbCAoKSkKKyAgIChncnViX3ByaW9fbGlzdF90ICopICh2b2lkICopIHBwdHIg
+OiBncnViX2JhZF90eXBlX2Nhc3QgKCkpCiAKICNlbmRpZiAvKiAhIEdSVUJfTElTVF9IRUFERVIg
+Ki8KCg==
+--0016e68f9c21f748da047b536c27--
 
 
