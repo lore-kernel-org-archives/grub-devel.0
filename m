@@ -1,39 +1,29 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NNBJE-0006b1-Gc
-	for mharc-grub-devel@gnu.org; Tue, 22 Dec 2009 15:26:20 -0500
+	id 1NNFE2-0001nR-7Y
+	for mharc-grub-devel@gnu.org; Tue, 22 Dec 2009 19:37:14 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NNBJB-0006aa-5J
-	for grub-devel@gnu.org; Tue, 22 Dec 2009 15:26:17 -0500
+	id 1NNFDz-0001n0-Tr
+	for grub-devel@gnu.org; Tue, 22 Dec 2009 19:37:11 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NNBJ6-0006Zc-Ui
-	for grub-devel@gnu.org; Tue, 22 Dec 2009 15:26:16 -0500
-Received: from [199.232.76.173] (port=50518 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NNBJ6-0006ZZ-La
-	for grub-devel@gnu.org; Tue, 22 Dec 2009 15:26:12 -0500
-Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:47946
-	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <carles@pina.cat>) id 1NNBJ6-00020j-5t
-	for grub-devel@gnu.org; Tue, 22 Dec 2009 15:26:12 -0500
-Received: from pinux (82-45-164-87.cable.ubr06.hari.blueyonder.co.uk
-	[82.45.164.87])
-	by mail.pina.cat (Postfix) with ESMTP id 97929288FBA1E
-	for <grub-devel@gnu.org>; Tue, 22 Dec 2009 21:26:09 +0100 (CET)
-Received: by pinux (Postfix, from userid 1000)
-	id 66F9110213; Tue, 22 Dec 2009 20:26:30 +0000 (GMT)
-Date: Tue, 22 Dec 2009 20:26:30 +0000
-From: Carles Pina i Estany <carles@pina.cat>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20091222202630.GB25961@pina.cat>
-References: <20091221221916.GA26517@pina.cat>
-	<20091222162931.GA26979@nubol.oskuro.net>
-	<4B30F8A3.9040109@gmail.com>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <4B30F8A3.9040109@gmail.com>
-User-Agent: Mutt/1.5.20 (2009-06-14)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: grub_error messages
+	id 1NNFDu-0001mQ-B5
+	for grub-devel@gnu.org; Tue, 22 Dec 2009 19:37:10 -0500
+Received: from [199.232.76.173] (port=48890 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NNFDu-0001mN-5I
+	for grub-devel@gnu.org; Tue, 22 Dec 2009 19:37:06 -0500
+Received: from neoduik.vrijschrift.org ([82.94.249.42]:60636)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <tp@vrijschrift.org>) id 1NNFDu-0006Ax-3s
+	for grub-devel@gnu.org; Tue, 22 Dec 2009 19:37:06 -0500
+Received: from tp by neoduik.vrijschrift.org with local (Exim 4.69 #1)
+	id 1NNFDs-0002d6-5B
+	for grub-devel@gnu.org; Wed, 23 Dec 2009 01:37:04 +0100
+From: Translation Project Robot <robot@translationproject.org>
+To: grub-devel@gnu.org
+Message-Id: <E1NNFDs-0002d6-5B@neoduik.vrijschrift.org>
+Sender: Translation Project <tp@vrijschrift.org>
+Date: Wed, 23 Dec 2009 01:37:04 +0100
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: New Indonesian PO file for 'grub' (version 1.97+20091221)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,56 +36,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 22 Dec 2009 20:26:18 -0000
+X-List-Received-Date: Wed, 23 Dec 2009 00:37:12 -0000
 
+Hello, gentle maintainer.
 
-Hi,
+This is a message from the Translation Project robot.
 
-On Dec/22/2009, Vladimir '??-coder/phcoder' Serbinenko wrote:
-> Jordi Mallach wrote:
-> > On Mon, Dec 21, 2009 at 10:19:16PM +0000, Carles Pina i Estany wrote:
-> >   
-> >> b) At beginning I thought that we would not gettext error messages, but
-> >> I see that lot of these messages appears to the end user. Do we gettext
-> >> using N_(" ") and then where it's printed I use _(" ") ? I would say
-> >> yes.
-> >>     
-> >
-> > No! Don't use any of N_() or _() if the message isn't meant to be translated.
-> > If it's extracted into the pot file but then it's not used by GRUB (not
-> > being marked with the necessary gettext call), it's a waste of time for
-> > translators, of course.
-> >
-> >   
-> Jordi, I think you misunderstand. What Carles propose is to do real
-> gettext call in grub_error and not before calling it. We already use N_
-> for this purpose.
+A revised PO file for textual domain 'grub' has been submitted
+by the Indonesian team of translators.  The file is available at:
 
-Vladimir: you got my point.
+    http://translationproject.org/latest/grub/id.po
 
-In my mail I mixed a bit two messages:
-a) Asking confirmation that we will translate that messages (that my
-first thought was "not needed" but then I see that appears more than I
-was thinking)
+(We can arrange things so that in the future such files are automatically
+e-mailed to you when they arrive.  Ask at the address below if you want this.)
 
-b) Implementation.
+All other PO files for your package are available in:
 
-Vladimir and everybody: I think that these strings are printed by
-grub_print_error (void), (kern/err.c), in this way:
-        grub_err_printf ("error: %s\n", grub_errmsg);
+    http://translationproject.org/latest/grub/
 
-so we should NOT capitalise the message strings (in English, after colon
-is not capitalised). Plus I'm thinking to do:
-        grub_err_printf ("error: %s.\n", _(grub_errmsg));
+Please consider including all of these in your next release, whether
+official or a pretest.
 
-So the "." is not part of each string and we save some bytes.
+Whenever you have a new distribution with a new version number ready,
+containing a newer POT file, please send the URL of that distribution
+tarball to the address below.  The tarball may be just a pretest or a
+snapshot, it does not even have to compile.  It is just used by the
+translators when they need some extra translation context.
 
-What do you think?
+The following HTML page has been updated:
 
-I haven't tested what I said above...
+    http://translationproject.org/domain/grub.html
 
--- 
-Carles Pina i Estany
-	http://pinux.info
+If any question arises, please contact the translation coordinator.
+
+Thank you for all your work,
+
+                                The Translation Project robot, in the
+                                name of your translation coordinator.
+                                <coordinator@translationproject.org>
+
 
 
