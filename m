@@ -1,29 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NNFE2-0001nR-7Y
-	for mharc-grub-devel@gnu.org; Tue, 22 Dec 2009 19:37:14 -0500
+	id 1NNGZI-0000ZP-9e
+	for mharc-grub-devel@gnu.org; Tue, 22 Dec 2009 21:03:16 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NNFDz-0001n0-Tr
-	for grub-devel@gnu.org; Tue, 22 Dec 2009 19:37:11 -0500
+	id 1NNGZG-0000ZB-OR
+	for grub-devel@gnu.org; Tue, 22 Dec 2009 21:03:14 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NNFDu-0001mQ-B5
-	for grub-devel@gnu.org; Tue, 22 Dec 2009 19:37:10 -0500
-Received: from [199.232.76.173] (port=48890 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NNFDu-0001mN-5I
-	for grub-devel@gnu.org; Tue, 22 Dec 2009 19:37:06 -0500
-Received: from neoduik.vrijschrift.org ([82.94.249.42]:60636)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <tp@vrijschrift.org>) id 1NNFDu-0006Ax-3s
-	for grub-devel@gnu.org; Tue, 22 Dec 2009 19:37:06 -0500
-Received: from tp by neoduik.vrijschrift.org with local (Exim 4.69 #1)
-	id 1NNFDs-0002d6-5B
-	for grub-devel@gnu.org; Wed, 23 Dec 2009 01:37:04 +0100
-From: Translation Project Robot <robot@translationproject.org>
-To: grub-devel@gnu.org
-Message-Id: <E1NNFDs-0002d6-5B@neoduik.vrijschrift.org>
-Sender: Translation Project <tp@vrijschrift.org>
-Date: Wed, 23 Dec 2009 01:37:04 +0100
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: New Indonesian PO file for 'grub' (version 1.97+20091221)
+	id 1NNGZC-0000YG-Gy
+	for grub-devel@gnu.org; Tue, 22 Dec 2009 21:03:14 -0500
+Received: from [199.232.76.173] (port=52119 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NNGZC-0000YD-BA
+	for grub-devel@gnu.org; Tue, 22 Dec 2009 21:03:10 -0500
+Received: from smarthost01.mail.zen.net.uk ([212.23.3.140]:37751)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <cjwatson@ubuntu.com>) id 1NNGZC-0004n0-8F
+	for grub-devel@gnu.org; Tue, 22 Dec 2009 21:03:10 -0500
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost01.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1NNGZ7-00087H-77
+	for grub-devel@gnu.org; Wed, 23 Dec 2009 02:03:05 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) for grub-devel@gnu.org
+	id 1NNGZ6-000431-00; Wed, 23 Dec 2009 02:03:04 +0000
+Date: Wed, 23 Dec 2009 02:03:04 +0000
+From: Colin Watson <cjwatson@ubuntu.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Message-ID: <20091223020304.GS5847@riva.ucam.org>
+References: <4B295EF3.6050401@gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <4B295EF3.6050401@gmail.com>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost01-IP: [82.69.40.219]
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: Problems with grub-reboot/savedefault/default=saved
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -36,44 +46,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 23 Dec 2009 00:37:12 -0000
+X-List-Received-Date: Wed, 23 Dec 2009 02:03:14 -0000
 
-Hello, gentle maintainer.
+On Wed, Dec 16, 2009 at 02:28:03PM -0800, Jordan Uggla wrote:
+> There are multiple problems with grub-reboot/savedefault/default=saved.
 
-This is a message from the Translation Project robot.
+Hi,
 
-A revised PO file for textual domain 'grub' has been submitted
-by the Indonesian team of translators.  The file is available at:
+I do intend to follow up on this; however, due to Christmas holidays and
+the like it won't be until the new year. I'm just sending this message
+to let you know that I'm not ignoring this thread. I have a slightly
+modified version of this patch queued up for testing.
 
-    http://translationproject.org/latest/grub/id.po
+Thanks,
 
-(We can arrange things so that in the future such files are automatically
-e-mailed to you when they arrive.  Ask at the address below if you want this.)
-
-All other PO files for your package are available in:
-
-    http://translationproject.org/latest/grub/
-
-Please consider including all of these in your next release, whether
-official or a pretest.
-
-Whenever you have a new distribution with a new version number ready,
-containing a newer POT file, please send the URL of that distribution
-tarball to the address below.  The tarball may be just a pretest or a
-snapshot, it does not even have to compile.  It is just used by the
-translators when they need some extra translation context.
-
-The following HTML page has been updated:
-
-    http://translationproject.org/domain/grub.html
-
-If any question arises, please contact the translation coordinator.
-
-Thank you for all your work,
-
-                                The Translation Project robot, in the
-                                name of your translation coordinator.
-                                <coordinator@translationproject.org>
-
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
 
