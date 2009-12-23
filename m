@@ -1,50 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NNKIU-0004FO-Mc
-	for mharc-grub-devel@gnu.org; Wed, 23 Dec 2009 01:02:10 -0500
+	id 1NNLGS-0008RH-5s
+	for mharc-grub-devel@gnu.org; Wed, 23 Dec 2009 02:04:08 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NNKIR-0004F8-3Z
-	for grub-devel@gnu.org; Wed, 23 Dec 2009 01:02:07 -0500
+	id 1NNLGP-0008QL-PS
+	for grub-devel@gnu.org; Wed, 23 Dec 2009 02:04:06 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NNKIM-0004EZ-Q9
-	for grub-devel@gnu.org; Wed, 23 Dec 2009 01:02:06 -0500
-Received: from [199.232.76.173] (port=47823 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NNKIM-0004EQ-Ll
-	for grub-devel@gnu.org; Wed, 23 Dec 2009 01:02:02 -0500
-Received: from mail-vw0-f176.google.com ([209.85.212.176]:63858)
+	id 1NNLGK-0008Mz-F4
+	for grub-devel@gnu.org; Wed, 23 Dec 2009 02:04:04 -0500
+Received: from [199.232.76.173] (port=55697 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NNLGJ-0008MV-W3
+	for grub-devel@gnu.org; Wed, 23 Dec 2009 02:04:00 -0500
+Received: from mta2.srv.hcvlny.cv.net ([167.206.4.197]:51175)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bvk.groups@gmail.com>) id 1NNKIM-00044E-48
-	for grub-devel@gnu.org; Wed, 23 Dec 2009 01:02:02 -0500
-Received: by vws6 with SMTP id 6so2274406vws.14
-	for <grub-devel@gnu.org>; Tue, 22 Dec 2009 22:01:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:cc:content-type;
-	bh=iH31EsBd4Gq1VsW85Uw6EXYJNapGBdDE1KHf7Szl4NY=;
-	b=rvAbWselxDUmr7qyT426k6Cg+kASuvkqn62ujUekeiRWg9lQygG1uaLiqJFVbX6RTs
-	a+wz+AS/5el/BfJOosYFNDey0PbDQABOEAe1IF1esfnxcJnpNJJQLjx3VkYEJ1ZuDfn7
-	7DQdR1llKDk6IblkeQTKSSeAq6fW4PTl9CQ8M=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:cc:content-type;
-	b=UcWQL+f31ZJg9cDzIoESTkBKBDEWNkGdZvQVkn+Dqii4AtlMmkt8A0y19cFAfQmDrr
-	CiQvF8VbQcHnGRHE9SS9E2K3Wrp6q2zWhMRcKf69g2iuZPX59RwfTDsKhfujSjNQGOui
-	bvN7C8gMqX97LP5CitBCRhfVojGsd8fL9dXuU=
-MIME-Version: 1.0
-Received: by 10.220.123.219 with SMTP id q27mr86838vcr.65.1261548119363; Tue, 
-	22 Dec 2009 22:01:59 -0800 (PST)
-In-Reply-To: <4B310813.8070607@gmail.com>
-References: <d019d53c0912220809o18495db4paef3c035f334503f@mail.gmail.com>
-	<d019d53c0912220828o7c61fd1boe67982efb494837c@mail.gmail.com>
-	<4B30FCCA.1000304@labri.fr> <4B310813.8070607@gmail.com>
-Date: Wed, 23 Dec 2009 11:31:59 +0530
-Message-ID: <d019d53c0912222201k3bcd0288t74e048900b823347@mail.gmail.com>
-From: BVK Chaitanya <bvk.groups@gmail.com>
-To: =?ISO-8859-7?Q?Vladimir_=27=F6=2Dcoder=2Fphcoder=27_Serbinenko?=
-	<phcoder@gmail.com>
-Content-Type: multipart/mixed; boundary=001636e1e9f3858f2e047b5f0f4f
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: Fix for grub_assert_fail undefined on NetBSD and other platforms
+	(envelope-from <cjns1989@gmail.com>) id 1NNLGJ-0008Ka-F4
+	for grub-devel@gnu.org; Wed, 23 Dec 2009 02:03:59 -0500
+Received: from turki.gavron.org
+	(ool-45704694.dyn.optonline.net [69.112.70.148]) by
+	mta2.srv.hcvlny.cv.net
+	(Sun Java System Messaging Server 6.2-8.04 (built Feb 28 2007))
+	with ESMTP id <0KV300E33FMM47X0@mta2.srv.hcvlny.cv.net> for
+	grub-devel@gnu.org; Wed, 23 Dec 2009 02:03:58 -0500 (EST)
+Received: from gavron by turki.gavron.org with local (Exim 4.69)
+	(envelope-from <cjns1989@gmail.com>)
+	id 1NNLGH-0007y4-OI	for grub-devel@gnu.org;
+	Wed, 23 Dec 2009 02:03:57 -0500
+Date: Wed, 23 Dec 2009 02:03:57 -0500
+From: Chris Jones <cjns1989@gmail.com>
+In-reply-to: <4B1A24FD.9080802@gmail.com>
+To: grub-devel@gnu.org
+Mail-followup-to: grub-devel@gnu.org
+Message-id: <20091223070357.GC12357@turki.gavron.org>
+MIME-version: 1.0
+Content-type: text/plain; charset=utf-8
+Content-transfer-encoding: quoted-printable
+Content-disposition: inline
+References: <20091202202646.GD23641@turki.gavron.org>
+	<4B17D641.4070000@gmail.com> <20091203180151.GH23641@turki.gavron.org>
+	<4B181E7F.7030809@gmail.com> <20091203222523.GA2969@turki.gavron.org>
+	<4B184135.2090402@gmail.com> <20091205022656.GC2958@turki.gavron.org>
+	<4B1A24FD.9080802@gmail.com>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: Solaris 10 (beta)
+Subject: Re: [solved] Re: USB device not seen by grub
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -57,147 +54,79 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 23 Dec 2009 06:02:07 -0000
+X-List-Received-Date: Wed, 23 Dec 2009 07:04:06 -0000
 
---001636e1e9f3858f2e047b5f0f4f
-Content-Type: text/plain; charset=ISO-8859-7
-Content-Transfer-Encoding: quoted-printable
+On Sat, Dec 05, 2009 at 04:16:45AM EST, Vladimir '=CF=86-coder/phcoder' Ser=
+binenko wrote:
+> Chris Jones wrote:
 
-2009/12/22 Vladimir '=F6-coder/phcoder' Serbinenko <phcoder@gmail.com>:
->> ./include/grub/list.h:44: warning: 'error' attribute directive ignored
-> This situation is acceptable. In unlikely case that cast is indeed bad
-> you will get runtime error instead of compile error. But it would be a
-> benefit if abort message would de improved by defining intermidiate
-> macro while will pass __LINE__ and __FILE__ to bad_cast_real which will
-> use it to tell developper where there is a problem
+Hello Vladimir,
 
+[..]
 
-Attached patch has __LINE__ and __FILE__ tags added.
+> > Also, is there any way I can run the grub command line on a system
+> > that's already booted, so I can explore its possibities in a context
+> > where I have internet access, browse documentation, etc..?
+> >
+> >  =20
+> I'm working on it but the current problem is that I haven't found a
+> syscall in linux to get physical address of a page. Does anyone has a
+> suggestion?
 
-I ran indent on modified headers (list.h, handler.h) so patch has few
-coding style changes extra.
+Just curious as to whether anything came of this.
 
+One thing further regarding booting a kernel that lives on a USB stick,
+is that where it works fine when grub lives on the HDD, oddly enough, I
+have not been able to boot that same kernel from a CD image created via
+grub-mkrescue.
 
+What I was trying to do is have some means of booting the USB stick in
+the event the target machine has a bootable CD/DVD device and does not
+let you boot off of a USB device.
 
---=20
-bvk.chaitanya
+When I leave the debug=3Duhci tracing on, I can see that it is generating
+a few screenful of messages at:
 
---001636e1e9f3858f2e047b5f0f4f
-Content-Type: text/plain; charset=US-ASCII; name="grub-assert-fail.patch3.txt"
-Content-Disposition: attachment; filename="grub-assert-fail.patch3.txt"
-Content-Transfer-Encoding: base64
-X-Attachment-Id: f_g3jp1vwo1
+  uhci.c:403 ..................
 
-PT09IG1vZGlmaWVkIGZpbGUgJ2luY2x1ZGUvZ3J1Yi9oYW5kbGVyLmgnCi0tLSBpbmNsdWRlL2dy
-dWIvaGFuZGxlci5oCTIwMDktMDMtMDEgMTc6NTE6NDQgKzAwMDAKKysrIGluY2x1ZGUvZ3J1Yi9o
-YW5kbGVyLmgJMjAwOS0xMi0yMyAwNDoxNDoyOSArMDAwMApAQCAtMjcsOCArMjcsOCBAQAogewog
-ICBzdHJ1Y3QgZ3J1Yl9oYW5kbGVyICpuZXh0OwogICBjb25zdCBjaGFyICpuYW1lOwotICBncnVi
-X2Vycl90ICgqaW5pdCkgKHZvaWQpOwotICBncnViX2Vycl90ICgqZmluaSkgKHZvaWQpOworICAg
-IGdydWJfZXJyX3QgKCppbml0KSAodm9pZCk7CisgICAgZ3J1Yl9lcnJfdCAoKmZpbmkpICh2b2lk
-KTsKIH07CiB0eXBlZGVmIHN0cnVjdCBncnViX2hhbmRsZXIgKmdydWJfaGFuZGxlcl90OwogCkBA
-IC00MSwyMCArNDEsMjAgQEAKIH07CiB0eXBlZGVmIHN0cnVjdCBncnViX2hhbmRsZXJfY2xhc3Mg
-KmdydWJfaGFuZGxlcl9jbGFzc190OwogCi1leHRlcm4gZ3J1Yl9oYW5kbGVyX2NsYXNzX3QgRVhQ
-T1JUX1ZBUihncnViX2hhbmRsZXJfY2xhc3NfbGlzdCk7CitleHRlcm4gZ3J1Yl9oYW5kbGVyX2Ns
-YXNzX3QgRVhQT1JUX1ZBUiAoZ3J1Yl9oYW5kbGVyX2NsYXNzX2xpc3QpOwogCi12b2lkIEVYUE9S
-VF9GVU5DKGdydWJfaGFuZGxlcl9yZWdpc3RlcikgKGdydWJfaGFuZGxlcl9jbGFzc190IGNsYXNz
-LAotCQkJCQkgZ3J1Yl9oYW5kbGVyX3QgaGFuZGxlcik7Ci12b2lkIEVYUE9SVF9GVU5DKGdydWJf
-aGFuZGxlcl91bnJlZ2lzdGVyKSAoZ3J1Yl9oYW5kbGVyX2NsYXNzX3QgY2xhc3MsCi0JCQkJCSAg
-IGdydWJfaGFuZGxlcl90IGhhbmRsZXIpOwotZ3J1Yl9lcnJfdCBFWFBPUlRfRlVOQyhncnViX2hh
-bmRsZXJfc2V0X2N1cnJlbnQpIChncnViX2hhbmRsZXJfY2xhc3NfdCBjbGFzcywKLQkJCQkJCSAg
-Z3J1Yl9oYW5kbGVyX3QgaGFuZGxlcik7Cit2b2lkIEVYUE9SVF9GVU5DIChncnViX2hhbmRsZXJf
-cmVnaXN0ZXIpIChncnViX2hhbmRsZXJfY2xhc3NfdCBjbGFzcywKKwkJCQkJICBncnViX2hhbmRs
-ZXJfdCBoYW5kbGVyKTsKK3ZvaWQgRVhQT1JUX0ZVTkMgKGdydWJfaGFuZGxlcl91bnJlZ2lzdGVy
-KSAoZ3J1Yl9oYW5kbGVyX2NsYXNzX3QgY2xhc3MsCisJCQkJCSAgICBncnViX2hhbmRsZXJfdCBo
-YW5kbGVyKTsKK2dydWJfZXJyX3QgRVhQT1JUX0ZVTkMgKGdydWJfaGFuZGxlcl9zZXRfY3VycmVu
-dCkgKGdydWJfaGFuZGxlcl9jbGFzc190IGNsYXNzLAorCQkJCQkJICAgZ3J1Yl9oYW5kbGVyX3Qg
-aGFuZGxlcik7CiAKICNkZWZpbmUgR1JVQl9BU19IQU5ETEVSKHB0cikgXAogICAoKEdSVUJfRklF
-TERfTUFUQ0ggKHB0ciwgZ3J1Yl9oYW5kbGVyX3QsIG5leHQpICYmIFwKICAgICBHUlVCX0ZJRUxE
-X01BVENIIChwdHIsIGdydWJfaGFuZGxlcl90LCBuYW1lKSAmJiBcCiAgICAgR1JVQl9GSUVMRF9N
-QVRDSCAocHRyLCBncnViX2hhbmRsZXJfdCwgaW5pdCkgJiYgXAogICAgIEdSVUJfRklFTERfTUFU
-Q0ggKHB0ciwgZ3J1Yl9oYW5kbGVyX3QsIGZpbmkpKSA/IFwKLSAgIChncnViX2hhbmRsZXJfdCkg
-cHRyIDogZ3J1Yl9hc3NlcnRfZmFpbCAoKSkKKyAgIChncnViX2hhbmRsZXJfdCkgcHRyIDogZ3J1
-Yl9iYWRfdHlwZV9jYXN0IChfX0xJTkVfXywgX19GSUxFX18pKQogCiAjZW5kaWYgLyogISBHUlVC
-X0hBTkRMRVJfSEVBREVSICovCgo9PT0gbW9kaWZpZWQgZmlsZSAnaW5jbHVkZS9ncnViL2xpc3Qu
-aCcKLS0tIGluY2x1ZGUvZ3J1Yi9saXN0LmgJMjAwOS0xMS0wOSAxNDoyNTowMyArMDAwMAorKysg
-aW5jbHVkZS9ncnViL2xpc3QuaAkyMDA5LTEyLTIzIDA1OjU0OjM0ICswMDAwCkBAIC0yMiw2ICsy
-Miw3IEBACiAKICNpbmNsdWRlIDxncnViL3N5bWJvbC5oPgogI2luY2x1ZGUgPGdydWIvdHlwZXMu
-aD4KKyNpbmNsdWRlIDxncnViL21pc2MuaD4KIAogc3RydWN0IGdydWJfbGlzdAogewpAQCAtMzIs
-MzggKzMzLDM0IEBACiB0eXBlZGVmIGludCAoKmdydWJfbGlzdF9ob29rX3QpIChncnViX2xpc3Rf
-dCBpdGVtKTsKIHR5cGVkZWYgaW50ICgqZ3J1Yl9saXN0X3Rlc3RfdCkgKGdydWJfbGlzdF90IG5l
-d19pdGVtLCBncnViX2xpc3RfdCBpdGVtKTsKIAotdm9pZCBFWFBPUlRfRlVOQyhncnViX2xpc3Rf
-cHVzaCkgKGdydWJfbGlzdF90ICpoZWFkLCBncnViX2xpc3RfdCBpdGVtKTsKLXZvaWQgKiBFWFBP
-UlRfRlVOQyhncnViX2xpc3RfcG9wKSAoZ3J1Yl9saXN0X3QgKmhlYWQpOwotdm9pZCBFWFBPUlRf
-RlVOQyhncnViX2xpc3RfcmVtb3ZlKSAoZ3J1Yl9saXN0X3QgKmhlYWQsIGdydWJfbGlzdF90IGl0
-ZW0pOwotaW50IEVYUE9SVF9GVU5DKGdydWJfbGlzdF9pdGVyYXRlKSAoZ3J1Yl9saXN0X3QgaGVh
-ZCwgZ3J1Yl9saXN0X2hvb2tfdCBob29rKTsKLXZvaWQgRVhQT1JUX0ZVTkMoZ3J1Yl9saXN0X2lu
-c2VydCkgKGdydWJfbGlzdF90ICpoZWFkLCBncnViX2xpc3RfdCBpdGVtLAotCQkJCSAgICBncnVi
-X2xpc3RfdGVzdF90IHRlc3QpOwotCi0vKiBUaGlzIGZ1bmN0aW9uIGRvZXNuJ3QgZXhpc3QsIHNv
-IGlmIGFzc2VydGlvbiBpcyBmYWxzZSBmb3Igc29tZSByZWFzb24sIHRoZQotICAgbGlua2VyIHdv
-dWxkIGZhaWwuICAqLwotI2lmZGVmIEFQUExFX0NDCi0vKiBUaGlzIGFwcHJvYWNoIGZhaWxzIHdp
-dGggQXBwbGUncyBnY2MuIFVzZSBncnViX2Fib3J0LiAgKi8KLSNpbmNsdWRlIDxncnViL21pc2Mu
-aD4KK3ZvaWQgRVhQT1JUX0ZVTkMgKGdydWJfbGlzdF9wdXNoKSAoZ3J1Yl9saXN0X3QgKiBoZWFk
-LCBncnViX2xpc3RfdCBpdGVtKTsKK3ZvaWQgKkVYUE9SVF9GVU5DIChncnViX2xpc3RfcG9wKSAo
-Z3J1Yl9saXN0X3QgKiBoZWFkKTsKK3ZvaWQgRVhQT1JUX0ZVTkMgKGdydWJfbGlzdF9yZW1vdmUp
-IChncnViX2xpc3RfdCAqIGhlYWQsIGdydWJfbGlzdF90IGl0ZW0pOworaW50IEVYUE9SVF9GVU5D
-IChncnViX2xpc3RfaXRlcmF0ZSkgKGdydWJfbGlzdF90IGhlYWQsIGdydWJfbGlzdF9ob29rX3Qg
-aG9vayk7Cit2b2lkIEVYUE9SVF9GVU5DIChncnViX2xpc3RfaW5zZXJ0KSAoZ3J1Yl9saXN0X3Qg
-KiBoZWFkLCBncnViX2xpc3RfdCBpdGVtLAorCQkJCSAgICAgZ3J1Yl9saXN0X3Rlc3RfdCB0ZXN0
-KTsKKworc3RhdGljIGlubGluZSB2b2lkICpncnViX2JhZF90eXBlX2Nhc3QgKGludCBsaW5lLCBj
-b25zdCBjaGFyICpmaWxlKQorICBfX2F0dHJpYnV0ZV9fICgoZXJyb3IgKCJiYWQgdHlwZSBjYXN0
-IGJldHdlZW4gaW5jb21wYXRpYmxlIGdydWIgdHlwZXMiKSkpOworCiBzdGF0aWMgaW5saW5lIHZv
-aWQgKgotZ3J1Yl9hc3NlcnRfZmFpbCAodm9pZCkKK2dydWJfYmFkX3R5cGVfY2FzdCAoaW50IGxp
-bmUsIGNvbnN0IGNoYXIgKmZpbGUpCiB7Ci0JZ3J1Yl9hYm9ydCAoKTsKLQlyZXR1cm4gMDsKKyAg
-Z3J1Yl9mYXRhbCAoImVycm9yOiVzOiV1OiBiYWQgdHlwZSBjYXN0IGJldHdlZW4gaW5jb21wYXRp
-YmxlIGdydWIgdHlwZXMiLAorCSAgICAgIGZpbGUsIGxpbmUpOworICByZXR1cm4gMDsKIH0KLSNl
-bHNlCi1leHRlcm4gdm9pZCogZ3J1Yl9hc3NlcnRfZmFpbCAodm9pZCk7Ci0jZW5kaWYKIAogI2Rl
-ZmluZSBHUlVCX0ZJRUxEX01BVENIKHB0ciwgdHlwZSwgZmllbGQpIFwKICAgKChjaGFyICopICYo
-cHRyKS0+ZmllbGQgPT0gKGNoYXIgKikgJigodHlwZSkgKHB0cikpLT5maWVsZCkKIAogI2RlZmlu
-ZSBHUlVCX0FTX0xJU1QocHRyKSBcCiAgIChHUlVCX0ZJRUxEX01BVENIIChwdHIsIGdydWJfbGlz
-dF90LCBuZXh0KSA/IFwKLSAgIChncnViX2xpc3RfdCkgcHRyIDogZ3J1Yl9hc3NlcnRfZmFpbCAo
-KSkKKyAgIChncnViX2xpc3RfdCkgcHRyIDogZ3J1Yl9iYWRfdHlwZV9jYXN0IChfX0xJTkVfXywg
-X19GSUxFX18pKQogCiAjZGVmaW5lIEdSVUJfQVNfTElTVF9QKHBwdHIpIFwKICAgKEdSVUJfRklF
-TERfTUFUQ0ggKCpwcHRyLCBncnViX2xpc3RfdCwgbmV4dCkgPyBcCi0gICAoZ3J1Yl9saXN0X3Qg
-KikgKHZvaWQgKikgcHB0ciA6IGdydWJfYXNzZXJ0X2ZhaWwgKCkpCisgICAoZ3J1Yl9saXN0X3Qg
-KikgKHZvaWQgKikgcHB0ciA6IGdydWJfYmFkX3R5cGVfY2FzdCAoX19MSU5FX18sIF9fRklMRV9f
-KSkKIAogc3RydWN0IGdydWJfbmFtZWRfbGlzdAogewpAQCAtNzIsMTggKzY5LDE4IEBACiB9Owog
-dHlwZWRlZiBzdHJ1Y3QgZ3J1Yl9uYW1lZF9saXN0ICpncnViX25hbWVkX2xpc3RfdDsKIAotdm9p
-ZCAqIEVYUE9SVF9GVU5DKGdydWJfbmFtZWRfbGlzdF9maW5kKSAoZ3J1Yl9uYW1lZF9saXN0X3Qg
-aGVhZCwKK3ZvaWQgKkVYUE9SVF9GVU5DIChncnViX25hbWVkX2xpc3RfZmluZCkgKGdydWJfbmFt
-ZWRfbGlzdF90IGhlYWQsCiAJCQkJCSAgY29uc3QgY2hhciAqbmFtZSk7CiAKICNkZWZpbmUgR1JV
-Ql9BU19OQU1FRF9MSVNUKHB0cikgXAogICAoKEdSVUJfRklFTERfTUFUQ0ggKHB0ciwgZ3J1Yl9u
-YW1lZF9saXN0X3QsIG5leHQpICYmIFwKICAgICBHUlVCX0ZJRUxEX01BVENIIChwdHIsIGdydWJf
-bmFtZWRfbGlzdF90LCBuYW1lKSk/IFwKLSAgIChncnViX25hbWVkX2xpc3RfdCkgcHRyIDogZ3J1
-Yl9hc3NlcnRfZmFpbCAoKSkKKyAgIChncnViX25hbWVkX2xpc3RfdCkgcHRyIDogZ3J1Yl9iYWRf
-dHlwZV9jYXN0IChfX0xJTkVfXywgX19GSUxFX18pKQogCiAjZGVmaW5lIEdSVUJfQVNfTkFNRURf
-TElTVF9QKHBwdHIpIFwKICAgKChHUlVCX0ZJRUxEX01BVENIICgqcHB0ciwgZ3J1Yl9uYW1lZF9s
-aXN0X3QsIG5leHQpICYmIFwKICAgICBHUlVCX0ZJRUxEX01BVENIICgqcHB0ciwgZ3J1Yl9uYW1l
-ZF9saXN0X3QsIG5hbWUpKT8gXAotICAgKGdydWJfbmFtZWRfbGlzdF90ICopICh2b2lkICopIHBw
-dHIgOiBncnViX2Fzc2VydF9mYWlsICgpKQorICAgKGdydWJfbmFtZWRfbGlzdF90ICopICh2b2lk
-ICopIHBwdHIgOiBncnViX2JhZF90eXBlX2Nhc3QgKF9fTElORV9fLCBfX0ZJTEVfXykpCiAKICNk
-ZWZpbmUgR1JVQl9QUklPX0xJU1RfUFJJT19NQVNLCTB4ZmYKICNkZWZpbmUgR1JVQl9QUklPX0xJ
-U1RfRkxBR19BQ1RJVkUJMHgxMDAKQEAgLTk2LDExICs5MywxMSBAQAogfTsKIHR5cGVkZWYgc3Ry
-dWN0IGdydWJfcHJpb19saXN0ICpncnViX3ByaW9fbGlzdF90OwogCi12b2lkIEVYUE9SVF9GVU5D
-KGdydWJfcHJpb19saXN0X2luc2VydCkgKGdydWJfcHJpb19saXN0X3QgKmhlYWQsCi0JCQkJCSBn
-cnViX3ByaW9fbGlzdF90IGl0ZW0pOwordm9pZCBFWFBPUlRfRlVOQyAoZ3J1Yl9wcmlvX2xpc3Rf
-aW5zZXJ0KSAoZ3J1Yl9wcmlvX2xpc3RfdCAqIGhlYWQsCisJCQkJCSAgZ3J1Yl9wcmlvX2xpc3Rf
-dCBpdGVtKTsKIAogc3RhdGljIGlubGluZSB2b2lkCi1ncnViX3ByaW9fbGlzdF9yZW1vdmUgKGdy
-dWJfcHJpb19saXN0X3QgKmhlYWQsIGdydWJfcHJpb19saXN0X3QgaXRlbSkKK2dydWJfcHJpb19s
-aXN0X3JlbW92ZSAoZ3J1Yl9wcmlvX2xpc3RfdCAqIGhlYWQsIGdydWJfcHJpb19saXN0X3QgaXRl
-bSkKIHsKICAgaWYgKChpdGVtLT5wcmlvICYgR1JVQl9QUklPX0xJU1RfRkxBR19BQ1RJVkUpICYm
-IChpdGVtLT5uZXh0KSkKICAgICBpdGVtLT5uZXh0LT5wcmlvIHw9IEdSVUJfUFJJT19MSVNUX0ZM
-QUdfQUNUSVZFOwpAQCAtMTExLDEyICsxMDgsMTIgQEAKICAgKChHUlVCX0ZJRUxEX01BVENIIChw
-dHIsIGdydWJfcHJpb19saXN0X3QsIG5leHQpICYmIFwKICAgICBHUlVCX0ZJRUxEX01BVENIIChw
-dHIsIGdydWJfcHJpb19saXN0X3QsIG5hbWUpICYmIFwKICAgICBHUlVCX0ZJRUxEX01BVENIIChw
-dHIsIGdydWJfcHJpb19saXN0X3QsIHByaW8pKT8gXAotICAgKGdydWJfcHJpb19saXN0X3QpIHB0
-ciA6IGdydWJfYXNzZXJ0X2ZhaWwgKCkpCisgICAoZ3J1Yl9wcmlvX2xpc3RfdCkgcHRyIDogZ3J1
-Yl9iYWRfdHlwZV9jYXN0IChfX0xJTkVfXywgX19GSUxFX18pKQogCiAjZGVmaW5lIEdSVUJfQVNf
-UFJJT19MSVNUX1AocHB0cikgXAogICAoKEdSVUJfRklFTERfTUFUQ0ggKCpwcHRyLCBncnViX3By
-aW9fbGlzdF90LCBuZXh0KSAmJiBcCiAgICAgR1JVQl9GSUVMRF9NQVRDSCAoKnBwdHIsIGdydWJf
-cHJpb19saXN0X3QsIG5hbWUpICYmIFwKICAgICBHUlVCX0ZJRUxEX01BVENIICgqcHB0ciwgZ3J1
-Yl9wcmlvX2xpc3RfdCwgcHJpbykpPyBcCi0gICAoZ3J1Yl9wcmlvX2xpc3RfdCAqKSAodm9pZCAq
-KSBwcHRyIDogZ3J1Yl9hc3NlcnRfZmFpbCAoKSkKKyAgIChncnViX3ByaW9fbGlzdF90ICopICh2
-b2lkICopIHBwdHIgOiBncnViX2JhZF90eXBlX2Nhc3QgKF9fTElORV9fLCBfX0ZJTEVfXykpCiAK
-ICNlbmRpZiAvKiAhIEdSVUJfTElTVF9IRUFERVIgKi8KCg==
---001636e1e9f3858f2e047b5f0f4f--
+They're all basically the same as previously, giving some details like
+flags settings, addresses, completion codes, etc. for what appear to be
+USB 'transactions'.
+
+This is followed by exactly three identical sequences of entries at
+lines:
+
+  uhci.c:478 ..................
+  uhci.c:482=20
+  uhci.c:493=20
+  uhci.c:539=20
+  uhci.c:543
+
+In turn this is followed by a branch back to uhci.c:403 where the same
+messages as previously are displayed at the terminal.
+
+I must have let this run for about a half hour and even without tracing,
+the boot process never took off.
+
+Again this does not occur when I used the copy of grub that lives on the
+hard drive.
+
+The CD images were created with each of the versions of grub that I have
+on this machine, 1.96 that comes with debian 'lenny', 1.97 beta3, that
+comes with debian 'squeeze' at least when I installed it about two
+months ago, and 1.97 beta4 that calme with ubuntu 9.10.
+
+Incidentally, I just checked the exact spelling of grub-mkrescue and
+found that there is also a grub-mkimage, so maybe I'm using the wrong
+script.
+
+In any event, since I have pretty much abandoned this project of booting
+off of a USB stick for the time being, I am not too concerned about this
+being fixed or worked around, but I thought I might as well report that
+I ran into this problem.
+
+Thank you again for your help.
+
+CJ
 
 
