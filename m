@@ -1,48 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NNv2M-0006Dp-5s
-	for mharc-grub-devel@gnu.org; Thu, 24 Dec 2009 16:15:58 -0500
+	id 1NNv3y-0000OX-UA
+	for mharc-grub-devel@gnu.org; Thu, 24 Dec 2009 16:17:38 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NNv2J-00069r-US
-	for grub-devel@gnu.org; Thu, 24 Dec 2009 16:15:55 -0500
+	id 1NNv3w-0000LV-Jy
+	for grub-devel@gnu.org; Thu, 24 Dec 2009 16:17:36 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NNv2F-00060T-8A
-	for grub-devel@gnu.org; Thu, 24 Dec 2009 16:15:55 -0500
-Received: from [199.232.76.173] (port=34885 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NNv2E-00060K-UW
-	for grub-devel@gnu.org; Thu, 24 Dec 2009 16:15:50 -0500
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:40878 helo=aybabtu.com)
+	id 1NNv3r-0000CV-E5
+	for grub-devel@gnu.org; Thu, 24 Dec 2009 16:17:35 -0500
+Received: from [199.232.76.173] (port=34908 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NNv3q-0000CD-Rr
+	for grub-devel@gnu.org; Thu, 24 Dec 2009 16:17:30 -0500
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:40879 helo=aybabtu.com)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh-ml@aybabtu.com>) id 1NNv2E-0001iq-HW
-	for grub-devel@gnu.org; Thu, 24 Dec 2009 16:15:50 -0500
+	(Exim 4.60) (envelope-from <rmh-ml@aybabtu.com>) id 1NNv3q-0001rc-EE
+	for grub-devel@gnu.org; Thu, 24 Dec 2009 16:17:30 -0500
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh-ml@aybabtu.com>) id 1NNv2D-0008Su-51
-	for grub-devel@gnu.org; Thu, 24 Dec 2009 22:15:49 +0100
+	(envelope-from <rmh-ml@aybabtu.com>) id 1NNv3p-0008T7-19
+	for grub-devel@gnu.org; Thu, 24 Dec 2009 22:17:29 +0100
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh-ml@aybabtu.com>) id 1NNv2C-0003Be-JC
-	for grub-devel@gnu.org; Thu, 24 Dec 2009 22:15:48 +0100
-Date: Thu, 24 Dec 2009 22:15:48 +0100
+	(envelope-from <rmh-ml@aybabtu.com>) id 1NNv3o-0003CT-BZ
+	for grub-devel@gnu.org; Thu, 24 Dec 2009 22:17:28 +0100
+Date: Thu, 24 Dec 2009 22:17:28 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20091224211548.GF12122@thorin>
-References: <20091206131026.GA24598@thorin>
-	<20091206.172252.144134315.davem@davemloft.net>
-	<20091207140516.GE5895@thorin>
-	<20091207.115033.240951842.davem@davemloft.net>
-	<20091207202339.GA10277@thorin> <4B1D7267.3080301@gmail.com>
-	<20091209214516.GE7093@thorin>
+Message-ID: <20091224211728.GG12122@thorin>
+References: <20091207142806.GB6439@riva.ucam.org>
+	<20091207172522.GA31361@riva.ucam.org>
+	<20091209214915.GF7093@thorin>
+	<20091209230443.GH6439@riva.ucam.org>
+	<20091210005527.GB15546@thorin> <1260439978.2890.4.camel@fz.local>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20091209214516.GE7093@thorin>
+In-Reply-To: <1260439978.2890.4.camel@fz.local>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: Broken common.rmk change
+Subject: Re: [RFC] Dynamic device.map
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,24 +53,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 24 Dec 2009 21:15:56 -0000
+X-List-Received-Date: Thu, 24 Dec 2009 21:17:37 -0000
 
-On Wed, Dec 09, 2009 at 10:45:16PM +0100, Robert Millan wrote:
-> On Mon, Dec 07, 2009 at 10:23:51PM +0100, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
-> > Seth proposed a hinting technique:
-> > search --fs_uuid ... -s root --hint hd0,1
-> > then hd0,1 will be checked first and only on failure it will revert to
-> > scanning
+On Thu, Dec 10, 2009 at 11:12:58AM +0100, Felix Zielcke wrote:
+> Am Donnerstag, den 10.12.2009, 01:55 +0100 schrieb Robert Millan:
+> > But first we'd need to figure out what we do with the "set root=xxx"
+> > backward compatibility hack.  Has it been a while long enough that
+> > we can remove support for GRUB installs that didn't come with UUID
+> > support? 
 > 
-> Sounds good.
+> Well we still have Arthur Marsh' bug open that search --fs-uuid fails
+> with right UUID even though ls (hdx,y) shows it.
 
-Thinking a bit more, in the vast majority of times, $root variable is initially
-defined to the drive that contains the filesystem we want.  Partition might be
-wrong, but then again partition numbers are persistent.
-
-Maybe our problem can be solved by making grub-mkconfig a bit smarter, so that
-UUIDs are only used when /boot partition is in a different drive that the one
-we embed core.img to.
+Uhm ISTR Vladimir fixed this one.
 
 -- 
 Robert Millan
