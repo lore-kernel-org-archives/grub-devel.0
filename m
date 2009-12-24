@@ -1,46 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NNeSG-0000Pn-3p
-	for mharc-grub-devel@gnu.org; Wed, 23 Dec 2009 22:33:36 -0500
+	id 1NNeit-00028R-Lm
+	for mharc-grub-devel@gnu.org; Wed, 23 Dec 2009 22:50:47 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NNeSD-0000NB-QN
-	for grub-devel@gnu.org; Wed, 23 Dec 2009 22:33:33 -0500
+	id 1NNeis-00026X-JR
+	for grub-devel@gnu.org; Wed, 23 Dec 2009 22:50:46 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NNeS9-0000Jb-8A
-	for grub-devel@gnu.org; Wed, 23 Dec 2009 22:33:33 -0500
-Received: from [199.232.76.173] (port=50791 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NNeS9-0000JT-4G
-	for grub-devel@gnu.org; Wed, 23 Dec 2009 22:33:29 -0500
-Received: from iona.labri.fr ([147.210.8.143]:32805)
+	id 1NNein-0001y3-JW
+	for grub-devel@gnu.org; Wed, 23 Dec 2009 22:50:45 -0500
+Received: from [199.232.76.173] (port=58886 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NNein-0001xv-DF
+	for grub-devel@gnu.org; Wed, 23 Dec 2009 22:50:41 -0500
+Received: from sca-es-mail-1.sun.com ([192.18.43.132]:44065)
 	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <gregoire.sutre@labri.fr>) id 1NNeS8-0001ZK-P0
-	for grub-devel@gnu.org; Wed, 23 Dec 2009 22:33:29 -0500
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by iona.labri.fr (Postfix) with ESMTP id 2B82D36B7A
-	for <grub-devel@gnu.org>; Thu, 24 Dec 2009 04:33:27 +0100 (CET)
-X-Virus-Scanned: amavisd-new at labri.fr
-Received: from iona.labri.fr ([127.0.0.1])
-	by localhost (iona.labri.fr [127.0.0.1]) (amavisd-new, port 10027)
-	with LMTP id iupPIt2S+HAY for <grub-devel@gnu.org>;
-	Thu, 24 Dec 2009 04:33:27 +0100 (CET)
-Received: from [192.168.1.50] (c2433-1-88-160-112-182.fbx.proxad.net
-	[88.160.112.182])
-	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
-	(Client did not present a certificate)
-	by iona.labri.fr (Postfix) with ESMTP id F0C9136B74
-	for <grub-devel@gnu.org>; Thu, 24 Dec 2009 04:33:26 +0100 (CET)
-Message-ID: <4B32E106.60608@labri.fr>
-Date: Thu, 24 Dec 2009 04:33:26 +0100
-From: =?ISO-8859-1?Q?Gr=E9goire_Sutre?= <gregoire.sutre@labri.fr>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20090707)
-MIME-Version: 1.0
+	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24) (Exim 4.60)
+	(envelope-from <Seth.Goldberg@Sun.COM>) id 1NNein-0002je-4p
+	for grub-devel@gnu.org; Wed, 23 Dec 2009 22:50:41 -0500
+Received: from fe-sfbay-09.sun.com ([192.18.43.129])
+	by sca-es-mail-1.sun.com (8.13.7+Sun/8.12.9) with ESMTP id
+	nBO3ocf2023779
+	for <grub-devel@gnu.org>; Wed, 23 Dec 2009 19:50:39 -0800 (PST)
+MIME-version: 1.0
+Content-type: multipart/mixed; boundary="Boundary_(ID_CLUW+Sitt6RCyEXbzBpFqw)"
+Received: from conversion-daemon.fe-sfbay-09.sun.com by fe-sfbay-09.sun.com
+	(Sun Java(tm) System Messaging Server 7u2-7.04 64bit (built Jul 2
+	2009))
+	id <0KV500G0014XM100@fe-sfbay-09.sun.com> for grub-devel@gnu.org; Wed,
+	23 Dec 2009 19:50:38 -0800 (PST)
+Received: from kasha ([unknown] [10.1.48.74])
+	by fe-sfbay-09.sun.com (Sun Java(tm) System Messaging Server 7u2-7.04
+	64bit (built Jul 2 2009)) with ESMTPSA id
+	<0KV500DIS1CEDNF0@fe-sfbay-09.sun.com> for
+	grub-devel@gnu.org; Wed, 23 Dec 2009 19:50:38 -0800 (PST)
+Date: Wed, 23 Dec 2009 19:50:25 -0800 (PST)
+From: Seth Goldberg <Seth.Goldberg@Sun.COM>
+In-reply-to: <4B32E106.60608@labri.fr>
+Sender: Seth.Goldberg@Sun.COM
+X-X-Sender: sethg@"bergsoft.West.Sun.COM."
 To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <4B32821F.6050607@labri.fr>	<alpine.GSO.2.00.0912231416110.12423@oretfbsg.Jrfg.Fha.PBZ>	<4B32CA68.6090404@labri.fr>
+Message-id: <alpine.GSO.2.00.0912231948450.12423@oretfbsg.Jrfg.Fha.PBZ>
+References: <4B32821F.6050607@labri.fr>
+	<alpine.GSO.2.00.0912231416110.12423@oretfbsg.Jrfg.Fha.PBZ>
+	<4B32CA68.6090404@labri.fr>
 	<alpine.GSO.2.00.0912231806450.12423@oretfbsg.Jrfg.Fha.PBZ>
-In-Reply-To: <alpine.GSO.2.00.0912231806450.12423@oretfbsg.Jrfg.Fha.PBZ>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+	<4B32E106.60608@labri.fr>
+User-Agent: Alpine 2.00 (GSO 1167 2008-08-23)
+X-detected-operating-system: by monty-python.gnu.org: Solaris 10 (beta)
 Subject: Re: Non-static variables and nested function pointers [bug #28392]
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -54,59 +58,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 24 Dec 2009 03:33:34 -0000
+X-List-Received-Date: Thu, 24 Dec 2009 03:50:46 -0000
 
-Seth Goldberg wrote:
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
 
->  Exactly -- the presence of the execstack attribute in the segment is=20
-> merely a request -- the kernel is free to discard it, and many OSes do,=
+--Boundary_(ID_CLUW+Sitt6RCyEXbzBpFqw)
+Content-type: TEXT/PLAIN; format=flowed; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+X-MIME-Autoconverted: from 8bit to quoted-printable by sca-es-mail-1.sun.com id nBO3ocf2023779
+
+
+
+Quoting Gr=E9goire Sutre, who wrote the following on Thu, 24 Dec 2009:
+
+> Seth Goldberg wrote:
+>
+>>  Exactly -- the presence of the execstack attribute in the segment is=20
+>> merely a request -- the kernel is free to discard it, and many OSes do=
+, as=20
+>> you've found :).
+>
+> The problem is more complex: I tried a simple example with a pointer to=
+ a=20
+> nested function, and it runs without any segfault on NetBSD/i386.
+> This would suggest that, by default, the stack is executable -- at leas=
+t if=20
+> trampolines are used?
+
+  It depends how the page tables are configured on that kernel -- if the =
+NX bit=20
+isn't being set in page table entries on that platform, then the hardware=
 =20
-> as you've found :).
+support for execute-protection isn't enabled and you won't get any faults.
 
-The problem is more complex: I tried a simple example with a pointer to=20
-a nested function, and it runs without any segfault on NetBSD/i386.
-This would suggest that, by default, the stack is executable -- at least=20
-if trampolines are used?
+  --S
 
-The same example segfaults on Debian/amd64 if compiled with=20
--Wl,-z,noexecstack (and does not segfault otherwise).
-
-After some digging, I found threads in the archives of the mailing list=20
-on the problem of executable stack on NetBSD. This led to a patch that=20
-is now part of trunk if I'm not mistaken.
-
-http://lists.gnu.org/archive/html/grub-devel/2008-02/msg00095.html
-
-I will try to test on NetBSD/amd64 and report here (in a few days), as=20
-NetBSD's support for non-executable stack and heap seems better on amd64.
-
-Gr=E9goire
-
-
-#include <stdio.h>
-
-int apply(void (*hook) (int *))
-{
-    int a =3D 0;
-    hook(&a);
-    hook(&a);
-    return a;
-}
-
-int main (int argc, char *argv[])
-{
-    int j =3D 5;
-    int res;
-
-    void hook(int *n)
-    {
-       *n =3D *n + j;
-       j--;
-    }
-
-    res =3D apply(hook);
-    printf("result: %d, j=3D%d\n", res, j);
-    return 0;
-}
+--Boundary_(ID_CLUW+Sitt6RCyEXbzBpFqw)--
 
 
