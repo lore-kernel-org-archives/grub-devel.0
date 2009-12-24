@@ -1,42 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NNwBc-0007P8-RK
-	for mharc-grub-devel@gnu.org; Thu, 24 Dec 2009 17:29:37 -0500
+	id 1NNwKI-0004nW-2c
+	for mharc-grub-devel@gnu.org; Thu, 24 Dec 2009 17:38:34 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NNwBZ-0007Jt-TY
-	for grub-devel@gnu.org; Thu, 24 Dec 2009 17:29:34 -0500
+	id 1NNwKG-0004mW-DJ
+	for grub-devel@gnu.org; Thu, 24 Dec 2009 17:38:32 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NNwBS-00072L-5q
-	for grub-devel@gnu.org; Thu, 24 Dec 2009 17:29:30 -0500
-Received: from [199.232.76.173] (port=35846 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NNwBS-000727-0N
-	for grub-devel@gnu.org; Thu, 24 Dec 2009 17:29:26 -0500
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:43004 helo=aybabtu.com)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh-ml@aybabtu.com>) id 1NNwBR-0007hw-KV
-	for grub-devel@gnu.org; Thu, 24 Dec 2009 17:29:25 -0500
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh-ml@aybabtu.com>) id 1NNwBQ-0000By-AD
-	for grub-devel@gnu.org; Thu, 24 Dec 2009 23:29:24 +0100
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh-ml@aybabtu.com>) id 1NNwBP-0003Pb-Ff
-	for grub-devel@gnu.org; Thu, 24 Dec 2009 23:29:23 +0100
-Date: Thu, 24 Dec 2009 23:29:23 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20091224222923.GW12122@thorin>
-References: <d7ead6de0909010837k285d1a88tdee3d999d3cd57e2@mail.gmail.com>
+	id 1NNwKB-0004k1-St
+	for grub-devel@gnu.org; Thu, 24 Dec 2009 17:38:31 -0500
+Received: from [199.232.76.173] (port=52268 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NNwKB-0004js-Kq
+	for grub-devel@gnu.org; Thu, 24 Dec 2009 17:38:27 -0500
+Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:37680
+	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <carles@pina.cat>) id 1NNwKB-0008Jj-5n
+	for grub-devel@gnu.org; Thu, 24 Dec 2009 17:38:27 -0500
+Received: from pinux (unknown [192.168.0.108])
+	by mail.pina.cat (Postfix) with ESMTP id EF82C288FBA11
+	for <grub-devel@gnu.org>; Thu, 24 Dec 2009 23:38:12 +0100 (CET)
+Received: by pinux (Postfix, from userid 1000)
+	id 9595F9147; Thu, 24 Dec 2009 22:38:29 +0000 (GMT)
+Date: Thu, 24 Dec 2009 23:38:29 +0100
+From: Carles Pina i Estany <carles@pina.cat>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Message-ID: <20091224223829.GA5032@pina.cat>
+References: <20091213013155.GA13074@pina.cat> <20091224212335.GK12122@thorin>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <d7ead6de0909010837k285d1a88tdee3d999d3cd57e2@mail.gmail.com>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
+In-Reply-To: <20091224212335.GK12122@thorin>
+User-Agent: Mutt/1.5.20 (2009-06-14)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [RFC] Multiboot ammendment: non-VBE video
+Subject: Re: gettext: print_timeout
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,29 +43,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 24 Dec 2009 22:29:34 -0000
+X-List-Received-Date: Thu, 24 Dec 2009 22:38:32 -0000
 
-On Tue, Sep 01, 2009 at 05:37:11PM +0200, Vladimir 'phcoder' Serbinenko wrote:
-> Hello. I'm implementing video part of multiboot specification.
-> Currently the only defined interface is for providing VBE info. I
-> propose following way to set fields if video is non VBE:
-> vbe_control_info=0xffffffff
-> When vbe_control_info is set to 0xffffffff all VBE-specific fields are invalid
-> vbe_mode set to 0xffff
-> vbe_interface_seg=0xffff
-> vbe_interface_off=0xffff
-> vbe_interface_len=0xff
-> vbe_mode_info points to structure similar to vbe_mode_info but with
-> all vbe-specific fields set to zero. Remaining (valid) fields are
-> (full structur is in include/grub/i386/pc/vbe.h)
 
-This seems like one of these cases in which legacy gets in the way.  Why
-don't we just replace the legacy structure with something that doesn't need
-dummy fields?
+Hi,
+
+On Dec/24/2009, Robert Millan wrote:
+> On Sun, Dec 13, 2009 at 01:31:55AM +0000, Carles Pina i Estany wrote:
+> > 
+> > If ok I would commit.
+> 
+> Was this checked in?  ISTR having OKed it on IRC, but I don't see it
+> in ChangeLog.
+
+it's already applied but not in the way that I was suggesting in the
+patch. It's a commit from date 2009-12-19 (first one of that day).
+
+        (print_timeout): Use `print_message_indented' to print the message.
+        Deletes `second_stage' parameter.
+
+because print_timeout doesn't need the utf8_to_ucs4 code, this code 
+is inside prprint_message_indented. If some other function will 
+need to use this code I will factorize.
+
+(I could factorize now but then we will have an extra call 
+to one function, etc.)
 
 -- 
-Robert Millan
-
-  "Be the change you want to see in the world" -- Gandhi
+Carles Pina i Estany
+	http://pinux.info
 
 
