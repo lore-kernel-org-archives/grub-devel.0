@@ -1,47 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NNcwr-0002M9-Ac
-	for mharc-grub-devel@gnu.org; Wed, 23 Dec 2009 20:57:05 -0500
+	id 1NNcz1-0003Kh-EA
+	for mharc-grub-devel@gnu.org; Wed, 23 Dec 2009 20:59:19 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NNcwp-0002Lv-Tx
-	for grub-devel@gnu.org; Wed, 23 Dec 2009 20:57:03 -0500
+	id 1NNcyz-0003K1-JU
+	for grub-devel@gnu.org; Wed, 23 Dec 2009 20:59:17 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NNcwl-0002Io-27
-	for grub-devel@gnu.org; Wed, 23 Dec 2009 20:57:03 -0500
-Received: from [199.232.76.173] (port=37129 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NNcwk-0002If-V1
-	for grub-devel@gnu.org; Wed, 23 Dec 2009 20:56:58 -0500
-Received: from iona.labri.fr ([147.210.8.143]:38901)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <gregoire.sutre@labri.fr>) id 1NNcwk-00018d-DQ
-	for grub-devel@gnu.org; Wed, 23 Dec 2009 20:56:58 -0500
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by iona.labri.fr (Postfix) with ESMTP id 14D4B36B7A
-	for <grub-devel@gnu.org>; Thu, 24 Dec 2009 02:56:57 +0100 (CET)
-X-Virus-Scanned: amavisd-new at labri.fr
-Received: from iona.labri.fr ([127.0.0.1])
-	by localhost (iona.labri.fr [127.0.0.1]) (amavisd-new, port 10027)
-	with LMTP id EdAHWLfi8xRY for <grub-devel@gnu.org>;
-	Thu, 24 Dec 2009 02:56:57 +0100 (CET)
-Received: from [192.168.1.50] (c2433-1-88-160-112-182.fbx.proxad.net
-	[88.160.112.182])
-	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
-	(Client did not present a certificate)
-	by iona.labri.fr (Postfix) with ESMTP id DA7DB36B73
-	for <grub-devel@gnu.org>; Thu, 24 Dec 2009 02:56:56 +0100 (CET)
-Message-ID: <4B32CA68.6090404@labri.fr>
-Date: Thu, 24 Dec 2009 02:56:56 +0100
-From: =?ISO-8859-1?Q?Gr=E9goire_Sutre?= <gregoire.sutre@labri.fr>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20090707)
+	id 1NNcyu-0003HY-7Z
+	for grub-devel@gnu.org; Wed, 23 Dec 2009 20:59:16 -0500
+Received: from [199.232.76.173] (port=37175 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NNcyt-0003HK-Q6
+	for grub-devel@gnu.org; Wed, 23 Dec 2009 20:59:11 -0500
+Received: from mail.gmx.net ([213.165.64.20]:49392)
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <ahpublic@gmx.net>) id 1NNcyt-0001UQ-3e
+	for grub-devel@gnu.org; Wed, 23 Dec 2009 20:59:11 -0500
+Received: (qmail 28210 invoked by uid 0); 24 Dec 2009 01:59:08 -0000
+Received: from 84.137.54.214 by www164.gmx.net with HTTP;
+	Thu, 24 Dec 2009 02:59:05 +0100 (CET)
+Content-Type: text/plain; charset="iso-8859-1"
+Date: Thu, 24 Dec 2009 02:59:05 +0100
+From: =?iso-8859-1?Q?=22Andr=E9_Heynatz=22?= <ahpublic@gmx.net>
+In-Reply-To: <4B32BC89.6090501@gmail.com>
+Message-ID: <20091224015905.168420@gmx.net>
 MIME-Version: 1.0
+References: <20091222170208.19290@gmx.net> <4B31095D.1030409@gmail.com>
+	<20091223230542.287510@gmx.net> <4B32BC89.6090501@gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <4B32821F.6050607@labri.fr>
-	<alpine.GSO.2.00.0912231416110.12423@oretfbsg.Jrfg.Fha.PBZ>
-In-Reply-To: <alpine.GSO.2.00.0912231416110.12423@oretfbsg.Jrfg.Fha.PBZ>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: Non-static variables and nested function pointers [bug #28392]
+X-Authenticated: #10011330
+X-Flags: 0001
+X-Mailer: WWW-Mail 6100 (Global Message Exchange)
+X-Priority: 3
+X-Provags-ID: V01U2FsdGVkX1+1zpx6nLq1svxXUGPVamw01BrKnoNm4Mka8zQT87
+	bIonrK37qW5EU+CBCtBn2ybGg41pUcq6VldA== 
+Content-Transfer-Encoding: 8bit
+X-GMX-UID: 3vIHf4ELRkkNRLa462RqEhtudWkvKFO3
+X-FuHaFi: 0.57
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: How to install grub on fakeraid (raid 0) which spans 2 TB?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,30 +49,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 24 Dec 2009 01:57:04 -0000
+X-List-Received-Date: Thu, 24 Dec 2009 01:59:18 -0000
 
-Seth Goldberg wrote:
 
->   Your problem is probably lack of executable stack support, or at leas=
-t=20
-> you haven't linked your application with a linker mapfile that specifie=
-s=20
-> an executable stack -- the callbacks require the use of trampolines to=20
-> access local variables, which require an executable stack.
+> P ntfs  300 GB Windows XP SP3 32 Bit
+> P ntfs  300 GB Windows 7 32 Bit
+> P ext2  100 MB /boot
+> E
+> L swap    2 GB Linux swap
+> L ext4  250 GB Ubuntu Linux 9.10 (Karmic) 32 Bit
+> L ntfs 1100 GB data (for data exchange and storage)
+> L ext4   48 GB spare space for testing of new OSes
+> 
+> I like to use the first partition as /boot, but there is no requirement 
+> to do that.  I think you can use a logical partition too, but I'm not 
+> 100% sure.
+> 
+> GRUB normally uses a BIOS call as a part of its internal process.  The 
+> extended call is defined for up to 2^48 sectors.  That is far larger 
+> than any disk available today.  Any limitation, if it exists, is in the 
+> BIOS.
+> 
 
-Thanks a lot for your answer ! That explains it :-)
+I have applied the partition table mentioned above. Windows 7 Disk Management Tool does not allow to create an Extended Partition on the third Primary partition slot. Thus I used the Ubuntu installer to do it. At first I tried to install GRUB2 from Ubuntu 10.10 (Lucid), but the error message remains :-( Then I tried GRUB1 and succeeded, luckily. Probably there is a problem with the sector offset or the data partition is too large for GRUB1 to skip over. It is > 1 TB. In the actual scheme, the 1.1 TB data partition comes after the root partition (where GRUB is installed).
 
-I tried linking with -Wl,-z,execstack, but with no success, even though=20
-readelf shows a new header with this option:
+After a kernel update I have to call 'update-grub' manually, but I am happily doing this, it is only a minor glitch of Ubuntu 9.10.
 
-Type           Offset   VirtAddr   PhysAddr   FileSiz MemSiz  Flg Align
-GNU_STACK      0x000000 0x00000000 0x00000000 0x00000 0x00000 RWE 0x4
+If there is a new version of GRUB2 which supports dmraid devices, I happily test it. Maybe it is only a configuration issue, as GRUB2 has become quite flexible.
 
-But the problem may come from NetBSD's default policy of non-executable=20
-stack on i386 (http://www.netbsd.org/docs/kernel/non-exec.html).
+Now I know very well how to restore the GRUB bootloader, I have had much practise.
 
-I'll have to dig further...  Thanks again,
+Of course I will do a backup from my RAID0 system soon.
 
-Gr=E9goire
+The system is very fast. No need to wait for boot and shutdown anymore :-)
+
+
+-- 
+Preisknaller: GMX DSL Flatrate für nur 16,99 Euro/mtl.!
+http://portal.gmx.net/de/go/dsl02
 
 
