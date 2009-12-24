@@ -1,43 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NNv7k-0006fu-EX
-	for mharc-grub-devel@gnu.org; Thu, 24 Dec 2009 16:21:32 -0500
+	id 1NNv8Q-0007aG-AC
+	for mharc-grub-devel@gnu.org; Thu, 24 Dec 2009 16:22:14 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NNv7i-0006cw-KT
-	for grub-devel@gnu.org; Thu, 24 Dec 2009 16:21:30 -0500
+	id 1NNv8O-0007Xe-6E
+	for grub-devel@gnu.org; Thu, 24 Dec 2009 16:22:12 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NNv7d-0006TT-Sl
-	for grub-devel@gnu.org; Thu, 24 Dec 2009 16:21:30 -0500
-Received: from [199.232.76.173] (port=34257 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NNv7d-0006T0-GR
-	for grub-devel@gnu.org; Thu, 24 Dec 2009 16:21:25 -0500
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:45726 helo=aybabtu.com)
+	id 1NNv8J-0007Qo-77
+	for grub-devel@gnu.org; Thu, 24 Dec 2009 16:22:11 -0500
+Received: from [199.232.76.173] (port=34266 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NNv8J-0007QY-1S
+	for grub-devel@gnu.org; Thu, 24 Dec 2009 16:22:07 -0500
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:45728 helo=aybabtu.com)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh-ml@aybabtu.com>) id 1NNv7d-0002MK-7W
-	for grub-devel@gnu.org; Thu, 24 Dec 2009 16:21:25 -0500
+	(Exim 4.60) (envelope-from <rmh-ml@aybabtu.com>) id 1NNv8I-0002QK-J8
+	for grub-devel@gnu.org; Thu, 24 Dec 2009 16:22:06 -0500
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh-ml@aybabtu.com>)
-	id 1NNv7Y-0008TU-7O; Thu, 24 Dec 2009 22:21:20 +0100
+	(envelope-from <rmh-ml@aybabtu.com>) id 1NNv8H-0008Te-2D
+	for grub-devel@gnu.org; Thu, 24 Dec 2009 22:22:05 +0100
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh-ml@aybabtu.com>)
-	id 1NNv7X-0003DF-Lf; Thu, 24 Dec 2009 22:21:19 +0100
-Date: Thu, 24 Dec 2009 22:21:19 +0100
+	(envelope-from <rmh-ml@aybabtu.com>) id 1NNv8G-0003DM-74
+	for grub-devel@gnu.org; Thu, 24 Dec 2009 22:22:04 +0100
+Date: Thu, 24 Dec 2009 22:22:04 +0100
 From: Robert Millan <rmh@aybabtu.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20091224212119.GI12122@thorin>
-References: <1260523561-19086-1-git-send-email-yi.zhu@intel.com>
+To: grub-devel@gnu.org
+Message-ID: <20091224212204.GJ12122@thorin>
+References: <20091211232016.GA12276@thorin>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <1260523561-19086-1-git-send-email-yi.zhu@intel.com>
+In-Reply-To: <20091211232016.GA12276@thorin>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Cc: Zhu Yi <yi.zhu@intel.com>
-Subject: Re: [PATCH] Backup old boot sectors before installation
+Subject: Re: grub_elf32_size()
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,22 +49,60 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 24 Dec 2009 21:21:31 -0000
+X-List-Received-Date: Thu, 24 Dec 2009 21:22:12 -0000
 
-On Fri, Dec 11, 2009 at 05:26:01PM +0800, Zhu Yi wrote:
-> Add a feature to backup the old boot sectors before overwritting
-> them with grub2 boot and core images. Users can later recover the
-> previous boot sectors with grub-install --recover option.
+
+It seems this just didn't belong to relocator branch.  Nothing to see here ;-)
+
+On Sat, Dec 12, 2009 at 12:20:17AM +0100, Robert Millan wrote:
 > 
-> P.S. I found this might be a useful feature after I overwrote my
-> second PGP encrypted hard disk (Windows XP installed) boot sectors
-> by grub2 by mistake.
+> Not sure if I missed something obvious, but this commit (relocator branch)
+> seems to break compilation rather than fix it.  Was grub_elf32_size()
+> number of args meant to be changed?
+> 
+> -- 
+> Robert Millan
+> 
+>   The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+>   how) you may access your data; but nobody's threatening your freedom: we
+>   still allow you to remove your data and not access it at all."
 
-I think making a backup is a fine idea, but I'd rather avoid the "option
-creep".  It doesn't hurt to simply dump the files in /boot/grub/.  If user
-later discovers that valuable data was overwritten, she can figure out
-how to call dd just as she can figure out the right parameters for
-grub-install.
+> ------------------------------------------------------------
+> revno: 1899
+> committer: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
+> branch nick: relocators
+> timestamp: Thu 2009-12-03 22:45:41 +0100
+> message:
+>   Fix compilation issue for ppc
+> 
+> === modified file 'loader/powerpc/ieee1275/linux.c'
+> --- loader/powerpc/ieee1275/linux.c	2009-06-21 23:55:23 +0000
+> +++ loader/powerpc/ieee1275/linux.c	2009-12-03 21:45:41 +0000
+> @@ -110,7 +110,7 @@ grub_linux_load32 (grub_elf_t elf)
+>    if (entry == 0)
+>      entry = 0x01400000;
+>  
+> -  linux_size = grub_elf32_size (elf);
+> +  linux_size = grub_elf32_size (elf, 0);
+>    if (linux_size == 0)
+>      return grub_errno;
+>    /* Pad it; the kernel scribbles over memory beyond its load address.  */
+> @@ -160,7 +160,7 @@ grub_linux_load64 (grub_elf_t elf)
+>    if (entry == 0)
+>      entry = 0x01400000;
+>  
+> -  linux_size = grub_elf64_size (elf);
+> +  linux_size = grub_elf64_size (elf, 0);
+>    if (linux_size == 0)
+>      return grub_errno;
+>    /* Pad it; the kernel scribbles over memory beyond its load address.  */
+> 
+
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+
 
 -- 
 Robert Millan
