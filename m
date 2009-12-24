@@ -1,42 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NNv9v-0000mU-Sc
-	for mharc-grub-devel@gnu.org; Thu, 24 Dec 2009 16:23:47 -0500
+	id 1NNvEg-0000Ft-77
+	for mharc-grub-devel@gnu.org; Thu, 24 Dec 2009 16:28:42 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NNv9t-0000kA-Mm
-	for grub-devel@gnu.org; Thu, 24 Dec 2009 16:23:45 -0500
+	id 1NNvEe-0000CN-Ab
+	for grub-devel@gnu.org; Thu, 24 Dec 2009 16:28:40 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NNv9o-0000eN-H6
-	for grub-devel@gnu.org; Thu, 24 Dec 2009 16:23:45 -0500
-Received: from [199.232.76.173] (port=34302 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NNv9o-0000dq-8Y
-	for grub-devel@gnu.org; Thu, 24 Dec 2009 16:23:40 -0500
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:55241 helo=aybabtu.com)
+	id 1NNvEZ-0008TG-5h
+	for grub-devel@gnu.org; Thu, 24 Dec 2009 16:28:39 -0500
+Received: from [199.232.76.173] (port=32960 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NNvEZ-0008T5-24
+	for grub-devel@gnu.org; Thu, 24 Dec 2009 16:28:35 -0500
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:58168 helo=aybabtu.com)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh-ml@aybabtu.com>) id 1NNv9n-0002Zc-CH
-	for grub-devel@gnu.org; Thu, 24 Dec 2009 16:23:40 -0500
+	(Exim 4.60) (envelope-from <rmh-ml@aybabtu.com>) id 1NNvEY-00033R-LP
+	for grub-devel@gnu.org; Thu, 24 Dec 2009 16:28:34 -0500
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh-ml@aybabtu.com>) id 1NNv9l-0008Tp-3s
-	for grub-devel@gnu.org; Thu, 24 Dec 2009 22:23:37 +0100
+	(envelope-from <rmh-ml@aybabtu.com>)
+	id 1NNvEX-0008U8-6t; Thu, 24 Dec 2009 22:28:33 +0100
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh-ml@aybabtu.com>) id 1NNv9k-0003FR-9L
-	for grub-devel@gnu.org; Thu, 24 Dec 2009 22:23:36 +0100
-Date: Thu, 24 Dec 2009 22:23:36 +0100
+	(envelope-from <rmh-ml@aybabtu.com>)
+	id 1NNvEW-0003G6-FJ; Thu, 24 Dec 2009 22:28:32 +0100
+Date: Thu, 24 Dec 2009 22:28:32 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20091224212335.GK12122@thorin>
-References: <20091213013155.GA13074@pina.cat>
+Message-ID: <20091224212832.GL12122@thorin>
+References: <2009-12-13T20-58-44@devnull.michael-prokop.at>
+	<20091214115621.GH5847@riva.ucam.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20091213013155.GA13074@pina.cat>
+In-Reply-To: <20091214115621.GH5847@riva.ucam.org>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: gettext: print_timeout
+Cc: Michael Prokop <mika@debian.org>
+Subject: Re: execution of update-grub in chroots might fail
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,155 +51,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 24 Dec 2009 21:23:46 -0000
+X-List-Received-Date: Thu, 24 Dec 2009 21:28:40 -0000
 
-On Sun, Dec 13, 2009 at 01:31:55AM +0000, Carles Pina i Estany wrote:
+On Mon, Dec 14, 2009 at 11:56:21AM +0000, Colin Watson wrote:
+> The simplest fix is to add '&& [ -e /boot/grub/grub.cfg ]' to the test
+> in memtest86+;
+
+Uhm should we make this check part of update-grub?  Or even part of
+grub-mkconfig?
+
+> that is, if the configuration file hasn't been generated
+> already, it shouldn't be updated. (This check is in the memtest86+
+> postinst in Ubuntu.) This accounts for the OpenVZ problem as well as for
+> other reasons why GRUB might not actually be being used as a boot
+> loader.
 > 
-> If ok I would commit.
-
-Was this checked in?  ISTR having OKed it on IRC, but I don't see it
-in ChangeLog.
-
-
-> === modified file 'ChangeLog'
-> --- ChangeLog	2009-12-12 00:43:32 +0000
-> +++ ChangeLog	2009-12-13 00:44:09 +0000
-> @@ -1,3 +1,10 @@
-> +2009-12-13  Carles Pina i Estany  <carles@pina.cat>
-> +
-> +	* normal/menu_text.c (utf8_to_ucs4): New definition.
-> +	(print_message_indented): Use `utf8_to_ucs'.
-> +	(print_timeout): Prints the whole string so avoid problems with
-> +	multi-byte and multi-width characters.
-> +
->  2009-12-12  Robert Millan  <rmh@aybabtu.com>
->  
->  	* gendistlist.sh (EXTRA_DISTFILES): Add `genvideolist.sh'.
+> You're right that it is suboptimal that every package has to implement
+> the check itself. My instinct is that the semantics of update-grub ought
+> to change slightly, so that it really is an *update* - that is, it
+> shouldn't by default generate a configuration file if there isn't one
+> already. It could have a --force option (or better name?) for
+> convenience, for use by the grub2 packaging itself, and for use by the
+> installer. Anything much more complex than that smells of
+> overengineering to me.
 > 
-> === modified file 'normal/menu_text.c'
-> --- normal/menu_text.c	2009-12-08 00:08:52 +0000
-> +++ normal/menu_text.c	2009-12-13 01:26:09 +0000
-> @@ -77,35 +77,50 @@ getstringwidth (grub_uint32_t * str, con
->    return width;
->  }
->  
-> +static int
-> +utf8_to_ucs4 (const char *msg, grub_uint32_t **unicode_msg,
-> +			grub_uint32_t **last_position)
-> +{
-> +  grub_ssize_t msg_len = grub_strlen (msg);
-> +
-> +  *unicode_msg = grub_malloc (grub_strlen (msg) * sizeof (grub_uint32_t));
-> +  
-> +  if (!*unicode_msg)
-> +    {
-> +      grub_printf ("utf8_to_ucs4 ERROR1: %s", msg);
-> +      return -1;
-> +    }
-> +
-> +  msg_len = grub_utf8_to_ucs4 (*unicode_msg, msg_len,
-> +  			      (grub_uint8_t *) msg, -1, 0);
-> +
-> +  *last_position = *unicode_msg + msg_len;
-> +
-> +  if (msg_len < 0)
-> +    {
-> +      grub_printf ("utf8_to_ucs4 ERROR2: %s", msg);
-> +      grub_free (*unicode_msg);
-> +    }
-> +  return msg_len;
-> +}
-> +
->  static void
->  print_message_indented (const char *msg)
->  {
->    const int line_len = GRUB_TERM_WIDTH - grub_getcharwidth ('m') * 15;
->  
->    grub_uint32_t *unicode_msg;
-> +  grub_uint32_t *last_position;
->  
-> -  grub_ssize_t msg_len = grub_strlen (msg);
-> -
-> -  unicode_msg = grub_malloc (msg_len * sizeof (*unicode_msg));
-> +  int msg_len;
->  
-> -  msg_len = grub_utf8_to_ucs4 (unicode_msg, msg_len,
-> -                              (grub_uint8_t *) msg, -1, 0);
-> -
-> -  if (!unicode_msg)
-> -    {
-> -      grub_printf ("print_message_indented ERROR1: %s", msg);
-> -      return;
-> -    }
-> +  msg_len = utf8_to_ucs4 (msg, &unicode_msg, &last_position);
->  
->    if (msg_len < 0)
->      {
-> -      grub_printf ("print_message_indented ERROR2: %s", msg);
-> -      grub_free (unicode_msg);
->        return;
->      }
->  
-> -  const grub_uint32_t *last_position = unicode_msg + msg_len;
-> -
->    grub_uint32_t *current_position = unicode_msg;
->  
->    grub_uint32_t *next_new_line = unicode_msg;
-> @@ -368,22 +383,39 @@ get_entry_number (const char *name)
->  }
->  
->  static void
-> -print_timeout (int timeout, int offset, int second_stage)
-> +print_timeout (int timeout, int offset,
-> +	       int second_stage __attribute__ ((unused)))
->  {
->    const char *msg =
->      _("The highlighted entry will be booted automatically in %ds.");
-> -  const int msg_localized_len = grub_strlen (msg);
-> -  const int number_spaces = GRUB_TERM_WIDTH - msg_localized_len - 3;
->  
-> -  char *msg_end = grub_strchr (msg, '%');
-> +  char *msg_formatted = grub_malloc (sizeof (char) *
-> +                        (grub_strlen (msg) + 1 + 6));
-> +                        /* 5: max string length that `timeout' can have.  */
-> +
-> +  grub_sprintf (msg_formatted, msg, timeout);
-> +
-> +  grub_uint32_t *unicode_msg;
-> +  grub_uint32_t *last_position;
-> +
-> +  int msg_len = utf8_to_ucs4 (msg_formatted, &unicode_msg, &last_position);
-> +  if (msg_len < 0)
-> +    {
-> +      return;
-> +    }
->  
-> -  grub_gotoxy (second_stage ? (msg_end - msg + 3) : 3, GRUB_TERM_HEIGHT - 3);
-> -  grub_printf (second_stage ? msg_end : msg, timeout);
-> -  print_spaces (second_stage ? number_spaces : 0);
-> +  grub_gotoxy (3, GRUB_TERM_HEIGHT - 3);
-> +  grub_print_ucs4 (unicode_msg, last_position);
-> +
-> +  int strwidth = getstringwidth (unicode_msg, last_position);
-> +
-> +  print_spaces (GRUB_TERM_WIDTH - strwidth - 3);
-> +  
-> +  grub_free(unicode_msg);
->  
->    grub_gotoxy (GRUB_TERM_CURSOR_X, GRUB_TERM_FIRST_ENTRY_Y + offset);
->    grub_refresh ();
-> -};
-> +}
->  
->  /* Show the menu and handle menu entry selection.  Returns the menu entry
->     index that should be executed or -1 if no entry should be executed (e.g.,
+> Note, though, that care would need to be taken to ensure that
+> grub-installer is changed in step; it's important to minimise the
+> chances of consequential installer brokenness. There's little urgency on
+> this so we could afford the time for a proper transition. For example,
+> update-grub could accept but ignore the new option for a while; then,
+> after the relevant version of grub2 has moved to testing, grub-installer
+> could be updated to use it; then, at some later point, the default
+> semantics of update-grub could change.
 > 
+> If that's too complicated, we could just add an --if-exists option or
+> something that does what memtest86+ and other similar packages need.
+> There are very few packages in this boat, so it may not be worth very
+> much effort to deal with them.
+> 
+> Robert, Felix, what do you think?
 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
-
+I think it's fine to make this update conditional.  My only concern is that
+external packages have a mechanism to add their stuff into grub.cfg (this
+was one of the key motivations for initial grub-mkconfig design).
 
 -- 
 Robert Millan
