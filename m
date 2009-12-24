@@ -1,43 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NNw8K-0001dW-Ll
-	for mharc-grub-devel@gnu.org; Thu, 24 Dec 2009 17:26:12 -0500
+	id 1NNw9k-0003qZ-5h
+	for mharc-grub-devel@gnu.org; Thu, 24 Dec 2009 17:27:40 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NNw8I-0001ZO-Rf
-	for grub-devel@gnu.org; Thu, 24 Dec 2009 17:26:10 -0500
+	id 1NNw9i-0003nm-Gl
+	for grub-devel@gnu.org; Thu, 24 Dec 2009 17:27:38 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NNw8E-0001OF-QG
-	for grub-devel@gnu.org; Thu, 24 Dec 2009 17:26:10 -0500
-Received: from [199.232.76.173] (port=52837 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NNw8E-0001Nw-KC
-	for grub-devel@gnu.org; Thu, 24 Dec 2009 17:26:06 -0500
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:58748 helo=aybabtu.com)
+	id 1NNw9d-0003d6-E0
+	for grub-devel@gnu.org; Thu, 24 Dec 2009 17:27:37 -0500
+Received: from [199.232.76.173] (port=52855 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NNw9c-0003c3-H0
+	for grub-devel@gnu.org; Thu, 24 Dec 2009 17:27:32 -0500
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:58749 helo=aybabtu.com)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh-ml@aybabtu.com>) id 1NNw8E-0007QQ-94
-	for grub-devel@gnu.org; Thu, 24 Dec 2009 17:26:06 -0500
+	(Exim 4.60) (envelope-from <rmh-ml@aybabtu.com>) id 1NNw9b-0007XL-RP
+	for grub-devel@gnu.org; Thu, 24 Dec 2009 17:27:32 -0500
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh-ml@aybabtu.com>) id 1NNvpv-0000AR-VT
-	for grub-devel@gnu.org; Thu, 24 Dec 2009 23:07:12 +0100
+	(envelope-from <rmh-ml@aybabtu.com>) id 1NNw9a-0000Bb-Ew
+	for grub-devel@gnu.org; Thu, 24 Dec 2009 23:27:30 +0100
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh-ml@aybabtu.com>) id 1NNvpv-0003Kc-7I
-	for grub-devel@gnu.org; Thu, 24 Dec 2009 23:07:11 +0100
-Date: Thu, 24 Dec 2009 23:07:11 +0100
+	(envelope-from <rmh-ml@aybabtu.com>) id 1NNw9Z-0003Ol-Rx
+	for grub-devel@gnu.org; Thu, 24 Dec 2009 23:27:29 +0100
+Date: Thu, 24 Dec 2009 23:27:29 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20091224220711.GR12122@thorin>
-References: <20091222170208.19290@gmx.net>
+Message-ID: <20091224222729.GV12122@thorin>
+References: <4B30B34A.6030600@labri.fr> <4B30B922.2040304@gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20091222170208.19290@gmx.net>
+In-Reply-To: <4B30B922.2040304@gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: How to install grub on fakeraid (raid 0) which spans 2 TB?
+Subject: Re: boot directory prefix in grub-install (even with
+	--root-directory)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,33 +51,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 24 Dec 2009 22:26:11 -0000
+X-List-Received-Date: Thu, 24 Dec 2009 22:27:38 -0000
 
-On Tue, Dec 22, 2009 at 06:02:08PM +0100, "André Heynatz" wrote:
-> I wanted to install Linux, then create the data partition with
-> Win XP SP3 Disk Management Tool. The Linux install failed
-> because Ubuntu wanted to install GRUB1 which is not part of
-> the install CD. I wonder that Ubuntu uses GRUB2 at all at the
-> moment because the FakeRaid support is still lacking which was
-> known before release (a severe regression).
-> However, I *managed* to install GRUB1 manually by following the
-> steps in:
+On Tue, Dec 22, 2009 at 01:18:42PM +0100, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
+> Grégoire Sutre wrote:
+> > Hi,
+> >
+> > grub-install copies GRUB images into ${rootdir}/boot/grub (where
+> > ${rootdir} is empty by default and can be changed with --root-directory).
+> >
+> > To install GRUB files on a partition that contains a /boot file, one
+> > must specify a non-empty --root-directory, and grub files are then
+> > copied into /DIR/boot/grub.  Or one could mount the partition on a
+> > mount point of the form DIR/boot and specify --root-directory=DIR to
+> > force installation into the /grub directory of the partition.  Both
+> > solutions are not completely satisfactory.  Is there a better one?
+> >
+> > The problem arises e.g. with NetBSD which uses /boot for its own
+> > bootloader.  The script util/grub-install.in contains lines to take
+> > care of that situation (lines 160-172), but these lines rely on a
+> > variable ${host_os} that is not set.  This might be deprecated code
+> > from GRUB Legacy's grub-install, where ${host_os} is set by a
+> > configure substitution.
+> >
+> > An alternative solution would be to have grub-install install in
+> > ${rootdir}/grub, with ${rootdir} equal to /boot by default.  The
+> > default behavior (with no --root-directory) would be the same.
+> The main problem is with scripts already using --root-directory and
+> relying on existing behaviour. I propose add a new option
+> --grub-directory=DIR
+> which defaults to ROOTDIR/boot/grub
+> What do you think about this?
 
->2TiB disks on Windows is a no-go.  In theory it'd be possible to support
-legacy OSes using a variety of workarounds, but Microsoft, in their
-infinite wisdom, added checks in their bootloader and OS kernel with
-requirements that are incompatible with each other.  The only disk
-layouts that will satisfy both are always limited to 2 TiB.
+If we do this, I'd just replace the old option completely.  But a standalone
+--grub-directory is a bit more complex.
 
-(Yes, they actually have code in ntldr/bootmgr whose plain removal
-would make your setup work)
-
-> What can I do now?
-
-The fix is trivial, but without the Windows source code we don't have
-the freedom to help you.  I suggest you get rid of this proprietary OS,
-or if that's not possible, install a plain GNU/Linux and use a virtualization
-system like KVM or VirtualBox for your legacy compatibility needs.
+It seems to me that the current scheme is laid out this way because we didn't
+have grub-mkrelpath / make_path_relative_to_its_root() when designing it.  A
+proper solution would be to accept --grub-directory, then extract the relative
+prefix from it.
 
 -- 
 Robert Millan
