@@ -1,41 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NNuuE-0003gi-LK
-	for mharc-grub-devel@gnu.org; Thu, 24 Dec 2009 16:07:34 -0500
+	id 1NNuyc-000885-BA
+	for mharc-grub-devel@gnu.org; Thu, 24 Dec 2009 16:12:06 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NNuuD-0003gL-Gc
-	for grub-devel@gnu.org; Thu, 24 Dec 2009 16:07:33 -0500
+	id 1NNuyZ-00084a-2L
+	for grub-devel@gnu.org; Thu, 24 Dec 2009 16:12:03 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NNuu9-0003cm-6u
-	for grub-devel@gnu.org; Thu, 24 Dec 2009 16:07:33 -0500
-Received: from [199.232.76.173] (port=45238 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NNuu9-0003cg-1D
-	for grub-devel@gnu.org; Thu, 24 Dec 2009 16:07:29 -0500
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:44993 helo=aybabtu.com)
+	id 1NNuyU-0007yI-Bj
+	for grub-devel@gnu.org; Thu, 24 Dec 2009 16:12:02 -0500
+Received: from [199.232.76.173] (port=33992 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NNuyU-0007yB-9k
+	for grub-devel@gnu.org; Thu, 24 Dec 2009 16:11:58 -0500
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:38041 helo=aybabtu.com)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh-ml@aybabtu.com>) id 1NNuu8-000110-HS
-	for grub-devel@gnu.org; Thu, 24 Dec 2009 16:07:28 -0500
+	(Exim 4.60) (envelope-from <rmh-ml@aybabtu.com>) id 1NNuyT-0001OK-Su
+	for grub-devel@gnu.org; Thu, 24 Dec 2009 16:11:58 -0500
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh-ml@aybabtu.com>) id 1NNuu7-0008SL-1u
-	for grub-devel@gnu.org; Thu, 24 Dec 2009 22:07:27 +0100
+	(envelope-from <rmh-ml@aybabtu.com>) id 1NNuyS-0008Sf-Kb
+	for grub-devel@gnu.org; Thu, 24 Dec 2009 22:11:56 +0100
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh-ml@aybabtu.com>) id 1NNuu6-0003AM-Fh
-	for grub-devel@gnu.org; Thu, 24 Dec 2009 22:07:26 +0100
-Date: Thu, 24 Dec 2009 22:07:26 +0100
+	(envelope-from <rmh-ml@aybabtu.com>) id 1NNuyS-0003BD-2f
+	for grub-devel@gnu.org; Thu, 24 Dec 2009 22:11:56 +0100
+Date: Thu, 24 Dec 2009 22:11:56 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20091224210726.GC12122@thorin>
+Message-ID: <20091224211156.GD12122@thorin>
 References: <20091207150831.GA8047@thorin> <4B201BC7.2050703@gmail.com>
 	<20091209220351.GJ7093@thorin> <4B202212.2090201@gmail.com>
 	<20091210010103.GC15546@thorin>
 	<d019d53c0912092306i3ae430fbl8aee7120d05e2cb3@mail.gmail.com>
-	<998914.30654.qm@web113201.mail.gq1.yahoo.com>
-	<4B2567AB.3040107@gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <4B2567AB.3040107@gmail.com>
+In-Reply-To: <d019d53c0912092306i3ae430fbl8aee7120d05e2cb3@mail.gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -55,20 +52,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 24 Dec 2009 21:07:33 -0000
+X-List-Received-Date: Thu, 24 Dec 2009 21:12:03 -0000
 
-On Sun, Dec 13, 2009 at 11:16:11PM +0100, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
-> Bogdan wrote:
-> > Is it just me or does this whole thing on abandoning Multiboot 2 seem like a terrible idea? (That's a retorical question since I've already talked to several people in the OSDev community about it.) The only reason why people still use Multiboot is because it's the best we've got. It's not flexible and it's way behind the needs of current OSes.
-> >
-> >   
-> It's a misunderstanding. We don't abandon multiboot2. The draft we want
-> to discard isn't much better than multiboot1. But we will develop
-> multiboot1 in a way to become multiboot2 and to correspond to the need
-> of OSes.
+On Thu, Dec 10, 2009 at 12:36:24PM +0530, BVK Chaitanya wrote:
+> I don't have much knowledge in multiboot yet, but this case comes to my mind:
+> 
+> Since GRUB2 is extensible (using modules),
 
-Definitely.  We're driven by the needs of OS kernel developers.  We're not
-going to let legacy junk get in the way.
+Modules don't really make GRUB extensible.  We don't make any promises about
+ABI and it's very impractical to provide extensions as modules.
+
+However, since it's free software and everyone can modify it, it's easy to
+extend it at source level.  The grub-extras project does this.  Also, some
+basic support in the build system (grep for GRUB_CONTRIB) makes this very
+straightforward.
+
+> over time third party
+> modules would be developed and they may want to pass their own
+> parameters to kernels;  so we should provide some scheme to
+> differentiate standard (i.e, multiboot) parameters vs. non-standard
+> (i.e, third-party) parameters.
+
+OTOH, with Multiboot spec we need to be more careful.  I'm wary of it becoming
+"balkanized" by too many third party extensions.  This doesn't mean we can't
+implement extensions which are not in the spec in very specific situations
+(e.g. kernel of OpenSolaris is not spec compliant), though.
 
 -- 
 Robert Millan
