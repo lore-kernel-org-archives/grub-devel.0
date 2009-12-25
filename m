@@ -1,33 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NO9Fv-0004eN-2w
-	for mharc-grub-devel@gnu.org; Fri, 25 Dec 2009 07:26:55 -0500
+	id 1NO9I3-0005FX-0T
+	for mharc-grub-devel@gnu.org; Fri, 25 Dec 2009 07:29:07 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NO9Ft-0004e7-14
-	for grub-devel@gnu.org; Fri, 25 Dec 2009 07:26:53 -0500
+	id 1NO9I0-0005Eb-4n
+	for grub-devel@gnu.org; Fri, 25 Dec 2009 07:29:04 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NO9Fn-0004dM-EY
-	for grub-devel@gnu.org; Fri, 25 Dec 2009 07:26:51 -0500
-Received: from [199.232.76.173] (port=56949 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NO9Fn-0004dJ-7e
-	for grub-devel@gnu.org; Fri, 25 Dec 2009 07:26:47 -0500
-Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:33664
+	id 1NO9Hv-0005D1-NQ
+	for grub-devel@gnu.org; Fri, 25 Dec 2009 07:29:03 -0500
+Received: from [199.232.76.173] (port=56970 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NO9Hv-0005Cw-Io
+	for grub-devel@gnu.org; Fri, 25 Dec 2009 07:28:59 -0500
+Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:55463
 	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <carles@pina.cat>) id 1NO9Fm-0001Cb-IU
-	for grub-devel@gnu.org; Fri, 25 Dec 2009 07:26:47 -0500
+	(envelope-from <carles@pina.cat>) id 1NO9Hu-0001Xp-QK
+	for grub-devel@gnu.org; Fri, 25 Dec 2009 07:28:59 -0500
 Received: from pinux (unknown [192.168.0.108])
-	by mail.pina.cat (Postfix) with ESMTP id 7133D288F3009
-	for <grub-devel@gnu.org>; Fri, 25 Dec 2009 13:26:45 +0100 (CET)
+	by mail.pina.cat (Postfix) with ESMTP id 0593C288F2FE0
+	for <grub-devel@gnu.org>; Fri, 25 Dec 2009 13:28:58 +0100 (CET)
 Received: by pinux (Postfix, from userid 1000)
-	id 6B62310356; Fri, 25 Dec 2009 12:27:05 +0000 (GMT)
-Date: Fri, 25 Dec 2009 13:27:05 +0100
+	id 96A6B17C08; Fri, 25 Dec 2009 12:29:18 +0000 (GMT)
+Date: Fri, 25 Dec 2009 13:29:18 +0100
 From: Carles Pina i Estany <carles@pina.cat>
-To: grub-devel@gnu.org
-Message-ID: <20091225122705.GA17270@pina.cat>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Message-ID: <20091225122918.GB17270@pina.cat>
 References: <20091225115031.GA14251@pina.cat>
+ <4B34AD01.9010908@gmail.com>
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="mP3DRpeJDSE+ciuQ"
+Content-Type: multipart/mixed; boundary="cvVnyQ+4j833TQvp"
 Content-Disposition: inline
-In-Reply-To: <20091225115031.GA14251@pina.cat>
+In-Reply-To: <4B34AD01.9010908@gmail.com>
 User-Agent: Mutt/1.5.20 (2009-06-14)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
 Subject: Re: gettext: help commands
@@ -43,32 +44,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 25 Dec 2009 12:26:53 -0000
+X-List-Received-Date: Fri, 25 Dec 2009 12:29:04 -0000
 
 
---mP3DRpeJDSE+ciuQ
+--cvVnyQ+4j833TQvp
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 
 
 Hi,
 
-On Dec/25/2009, Carles Pina i Estany wrote:
+On Dec/25/2009, Vladimir '??-coder/phcoder' Serbinenko wrote:
 
-> Find attached a patch that gettextizze the output of:
+> >=== modified file 'commands/help.c'
+> >--- commands/help.c	2009-06-10 21:04:23 +0000
+> >+++ commands/help.c	2009-12-25 11:34:16 +0000
+> > grub_cmd_help (grub_extcmd_t ext __attribute__ ((unused)), int argc,
+> >@@ -48,7 +49,7 @@ grub_cmd_help (grub_extcmd_t ext __attri
+> > 		       (desclen < GRUB_TERM_WIDTH / 2 - 1
+> > 			? desclen : GRUB_TERM_WIDTH / 2 - 1));
+> > 
+> >-	  grub_printf ("%s%s", description, (cnt++) % 2 ? "\n" : " ");
+> >+	  grub_printf ("%s%s", _(description), (cnt++) % 2 ? "\n" : " ");
+> At this point description is already cut at half of terminal width.
+> You have to first translate and then cut the message and not the other
+> way round
 
-The patch that I wanted to send is the attached one.
+See attached one.
 
-It's the same one but without normal/menu_text.c changed as is not
-needed (will maybe be in the future).
 
 -- 
 Carles Pina i Estany
 	http://pinux.info
 
---mP3DRpeJDSE+ciuQ
+--cvVnyQ+4j833TQvp
 Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="gettext_help2.patch"
+Content-Disposition: attachment; filename="gettext_help3.patch"
 
 === modified file 'ChangeLog'
 --- ChangeLog	2009-12-25 00:04:51 +0000
@@ -102,7 +113,7 @@ Content-Disposition: attachment; filename="gettext_help2.patch"
 
 === modified file 'commands/help.c'
 --- commands/help.c	2009-06-10 21:04:23 +0000
-+++ commands/help.c	2009-12-25 11:34:16 +0000
++++ commands/help.c	2009-12-25 12:27:57 +0000
 @@ -21,6 +21,7 @@
  #include <grub/misc.h>
  #include <grub/term.h>
@@ -111,15 +122,15 @@ Content-Disposition: attachment; filename="gettext_help2.patch"
  
  static grub_err_t
  grub_cmd_help (grub_extcmd_t ext __attribute__ ((unused)), int argc,
-@@ -48,7 +49,7 @@ grub_cmd_help (grub_extcmd_t ext __attri
+@@ -44,7 +45,7 @@ grub_cmd_help (grub_extcmd_t ext __attri
+ 	     with the description followed by spaces.  */
+ 	  grub_memset (description, ' ', GRUB_TERM_WIDTH / 2 - 1);
+ 	  description[GRUB_TERM_WIDTH / 2 - 1] = '\0';
+-	  grub_memcpy (description, cmd->summary,
++	  grub_memcpy (description, _(cmd->summary),
  		       (desclen < GRUB_TERM_WIDTH / 2 - 1
  			? desclen : GRUB_TERM_WIDTH / 2 - 1));
  
--	  grub_printf ("%s%s", description, (cnt++) % 2 ? "\n" : " ");
-+	  grub_printf ("%s%s", _(description), (cnt++) % 2 ? "\n" : " ");
- 	}
-       return 0;
-     }
 @@ -65,8 +66,8 @@ grub_cmd_help (grub_extcmd_t ext __attri
  	      if (cmd->flags & GRUB_COMMAND_FLAG_EXTCMD)
  		grub_arg_show_help ((grub_extcmd_t) cmd->data);
@@ -294,6 +305,6 @@ Content-Disposition: attachment; filename="gettext_help2.patch"
  util/i386/pc/grub-setup.c
 
 
---mP3DRpeJDSE+ciuQ--
+--cvVnyQ+4j833TQvp--
 
 
