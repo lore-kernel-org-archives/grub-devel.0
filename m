@@ -1,39 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NODp5-0005rI-6h
-	for mharc-grub-devel@gnu.org; Fri, 25 Dec 2009 12:19:31 -0500
+	id 1NODrc-0000V0-Ku
+	for mharc-grub-devel@gnu.org; Fri, 25 Dec 2009 12:22:08 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NODp2-0005p7-PO
-	for grub-devel@gnu.org; Fri, 25 Dec 2009 12:19:28 -0500
+	id 1NODrb-0000TY-EB
+	for grub-devel@gnu.org; Fri, 25 Dec 2009 12:22:07 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NODox-0005kG-Db
-	for grub-devel@gnu.org; Fri, 25 Dec 2009 12:19:28 -0500
-Received: from [199.232.76.173] (port=35942 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NODox-0005k4-5j
-	for grub-devel@gnu.org; Fri, 25 Dec 2009 12:19:23 -0500
-Received: from moutng.kundenserver.de ([212.227.126.187]:54631)
+	id 1NODrV-0000Kw-EH
+	for grub-devel@gnu.org; Fri, 25 Dec 2009 12:22:06 -0500
+Received: from [199.232.76.173] (port=35979 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NODrV-0000K1-4K
+	for grub-devel@gnu.org; Fri, 25 Dec 2009 12:22:01 -0500
+Received: from moutng.kundenserver.de ([212.227.17.9]:63326)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1NODow-0003nr-K0
-	for grub-devel@gnu.org; Fri, 25 Dec 2009 12:19:22 -0500
+	(envelope-from <fzielcke@z-51.de>) id 1NODrU-00041Z-84
+	for grub-devel@gnu.org; Fri, 25 Dec 2009 12:22:00 -0500
 Received: from [85.180.33.184] (e180033184.adsl.alicedsl.de [85.180.33.184])
-	by mrelayeu.kundenserver.de (node=mreu0) with ESMTP (Nemesis)
-	id 0M53tq-1OC3JX1acY-00zOCQ; Fri, 25 Dec 2009 18:19:21 +0100
+	by mrelayeu.kundenserver.de (node=mrbap1) with ESMTP (Nemesis)
+	id 0LkBS6-1O02ij1kBm-00bcSj; Fri, 25 Dec 2009 18:21:59 +0100
 From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-In-Reply-To: <20091224212832.GL12122@thorin>
-References: <2009-12-13T20-58-44@devnull.michael-prokop.at>
-	<20091214115621.GH5847@riva.ucam.org> <20091224212832.GL12122@thorin>
+In-Reply-To: <20091224215526.GQ12122@thorin>
+References: <d019d53c0912220809o18495db4paef3c035f334503f@mail.gmail.com>
+	<20091224215526.GQ12122@thorin>
 Content-Type: text/plain; charset="UTF-8"
-Date: Fri, 25 Dec 2009 18:19:20 +0100
-Message-ID: <1261761560.3156.13.camel@fz.local>
+Date: Fri, 25 Dec 2009 18:21:58 +0100
+Message-ID: <1261761718.3156.15.camel@fz.local>
 Mime-Version: 1.0
 X-Mailer: Evolution 2.29.3.2 
 Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX1+Tl3RdmdUIQKFwki09Vq/X2pAzm6LYPocVXT6
-	8cFgCviS1DltWBb5hJGhZENI22K0cPaNU/TLYbrq0qzI7PiMif
-	+PCWHMaOl4tJhwaFgHY1w==
+X-Provags-ID: V01U2FsdGVkX1/DCPMsW2I5YaykwZUcwVKaS0PYhNZjdP+q4W/
+	PJl6A2BoFUDAtJWlzdzdWvoQFWmZthTI7wdpi5AAjj+i2OA2F+
+	93KTdvzuHA1p6TUqo0XuxrlCIZmZ9cl
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: execution of update-grub in chroots might fail
+Subject: Re: Fix for grub_assert_fail undefined on NetBSD and other platforms
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,77 +46,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 25 Dec 2009 17:19:29 -0000
+X-List-Received-Date: Fri, 25 Dec 2009 17:22:07 -0000
 
-Am Donnerstag, den 24.12.2009, 22:28 +0100 schrieb Robert Millan:
-> On Mon, Dec 14, 2009 at 11:56:21AM +0000, Colin Watson wrote:
-> > The simplest fix is to add '&& [ -e /boot/grub/grub.cfg ]' to the
-> test
-> > in memtest86+;
+Am Donnerstag, den 24.12.2009, 22:55 +0100 schrieb Robert Millan:
+> On Tue, Dec 22, 2009 at 09:39:07PM +0530, BVK Chaitanya wrote:
+> > Hi
+> > 
+> > 
+> > Attached is the patch, which removes use of undefined
+> grub_assert_fail
+> > function for catching bad-type-cast errors, with a better version
+> > __attribute__((error("msg"))) gcc extension.  With this extension,
+> gcc
+> > can give the exact location of the bad type cast at compile time.
 > 
-> Uhm should we make this check part of update-grub?  Or even part of
-> grub-mkconfig?
+> Is this really a kind of error we'd like to report at run time?  Sorry
+> if
+> I'm missing something, but if we need additional code to handle it,
+> and it
+> was known at compile time, why do we do this?
 
-I don't think grub-mkconfig should check for that. And if it does then
-we should make it optional by adding something like --update as option
-to it.
-If people of other distributions compile GRUB 2 they should be able to
-just use grub-mkconfig directly to create their initial config without
-much hassle.
+__attribute__ ((error)) still reports it at compile time just like the
+old grub_assert_fail method.
+But the advantage is that you can specify the error message instead of
+just getting a `ld: unknown symbol grub_assert_fail' error during
+linking. And as BVK said above also the exact location where this
+happened.
 
-> > that is, if the configuration file hasn't been generated
-> > already, it shouldn't be updated. (This check is in the memtest86+
-> > postinst in Ubuntu.) This accounts for the OpenVZ problem as well as
-> for
-> > other reasons why GRUB might not actually be being used as a boot
-> > loader.
-> > 
-> > You're right that it is suboptimal that every package has to
-> implement
-> > the check itself. My instinct is that the semantics of update-grub
-> ought
-> > to change slightly, so that it really is an *update* - that is, it
-> > shouldn't by default generate a configuration file if there isn't
-> one
-> > already. It could have a --force option (or better name?) for
-> > convenience, for use by the grub2 packaging itself, and for use by
-> the
-> > installer. Anything much more complex than that smells of
-> > overengineering to me.
-> > 
-> > Note, though, that care would need to be taken to ensure that
-> > grub-installer is changed in step; it's important to minimise the
-> > chances of consequential installer brokenness. There's little
-> urgency on
-> > this so we could afford the time for a proper transition. For
-> example,
-> > update-grub could accept but ignore the new option for a while;
-> then,
-> > after the relevant version of grub2 has moved to testing,
-> grub-installer
-> > could be updated to use it; then, at some later point, the default
-> > semantics of update-grub could change.
-> > 
-> > If that's too complicated, we could just add an --if-exists option
-> or
-> > something that does what memtest86+ and other similar packages need.
-> > There are very few packages in this boat, so it may not be worth
-> very
-> > much effort to deal with them.
-> > 
-> > Robert, Felix, what do you think?
-> 
-> I think it's fine to make this update conditional.  My only concern is
-> that
-> external packages have a mechanism to add their stuff into grub.cfg
-> (this
-> was one of the key motivations for initial grub-mkconfig design).
-> 
-
-In Debian at least they probable all rely that grub-pc etc. is installed
-first.
-If you have grub2 installed but no config then you probable don't want
-that e.g. memtest86+ suddenly creates it.
 -- 
 Felix Zielcke
 Proud Debian Maintainer and GNU GRUB developer
