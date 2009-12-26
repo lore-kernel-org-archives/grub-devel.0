@@ -1,36 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NOagG-000257-ES
-	for mharc-grub-devel@gnu.org; Sat, 26 Dec 2009 12:43:56 -0500
+	id 1NObcK-0002P7-6s
+	for mharc-grub-devel@gnu.org; Sat, 26 Dec 2009 13:43:56 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NOagE-00023F-3x
-	for grub-devel@gnu.org; Sat, 26 Dec 2009 12:43:54 -0500
+	id 1NObcI-0002Ot-BH
+	for grub-devel@gnu.org; Sat, 26 Dec 2009 13:43:54 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NOag8-0001xY-Fd
-	for grub-devel@gnu.org; Sat, 26 Dec 2009 12:43:52 -0500
-Received: from [199.232.76.173] (port=40795 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NOag8-0001xE-C6
-	for grub-devel@gnu.org; Sat, 26 Dec 2009 12:43:48 -0500
-Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:51627
-	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <carles@pina.cat>) id 1NOag7-0002P9-JQ
-	for grub-devel@gnu.org; Sat, 26 Dec 2009 12:43:48 -0500
-Received: from pinux (unknown [192.168.0.108])
-	by mail.pina.cat (Postfix) with ESMTPA id E495F2894B244
-	for <grub-devel@gnu.org>; Sat, 26 Dec 2009 18:43:45 +0100 (CET)
-Received: by pinux (Postfix, from userid 1000)
-	id 524A27367; Sat, 26 Dec 2009 17:44:06 +0000 (GMT)
-Date: Sat, 26 Dec 2009 18:44:06 +0100
-From: Carles Pina i Estany <carles@pina.cat>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20091226174406.GA28984@pina.cat>
-References: <20091226102027.GA12549@pina.cat> <20091226134116.GC20730@thorin>
+	id 1NObcD-0002OI-M0
+	for grub-devel@gnu.org; Sat, 26 Dec 2009 13:43:53 -0500
+Received: from [199.232.76.173] (port=43248 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NObcD-0002OF-H9
+	for grub-devel@gnu.org; Sat, 26 Dec 2009 13:43:49 -0500
+Received: from iona.labri.fr ([147.210.8.143]:37076)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <gregoire.sutre@labri.fr>) id 1NObcD-0007Ed-5X
+	for grub-devel@gnu.org; Sat, 26 Dec 2009 13:43:49 -0500
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by iona.labri.fr (Postfix) with ESMTP id 4534636B74
+	for <grub-devel@gnu.org>; Sat, 26 Dec 2009 19:43:46 +0100 (CET)
+X-Virus-Scanned: amavisd-new at labri.fr
+Received: from iona.labri.fr ([127.0.0.1])
+	by localhost (iona.labri.fr [127.0.0.1]) (amavisd-new, port 10027)
+	with LMTP id IO1I-1FZhbp9 for <grub-devel@gnu.org>;
+	Sat, 26 Dec 2009 19:43:46 +0100 (CET)
+Received: from [192.168.1.111] (c2433-1-88-160-112-182.fbx.proxad.net
+	[88.160.112.182])
+	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
+	(Client did not present a certificate)
+	by iona.labri.fr (Postfix) with ESMTP id E9FE236B67
+	for <grub-devel@gnu.org>; Sat, 26 Dec 2009 19:43:45 +0100 (CET)
+Message-ID: <4B365961.8070005@labri.fr>
+Date: Sat, 26 Dec 2009 19:43:45 +0100
+From: =?ISO-8859-1?Q?Gr=E9goire_Sutre?= <gregoire.sutre@labri.fr>
+Organization: CNRS / LaBRI
+User-Agent: Thunderbird 2.0.0.23 (X11/20091027)
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="tThc/1wpZn/ma/RB"
-Content-Disposition: inline
-In-Reply-To: <20091226134116.GC20730@thorin>
-User-Agent: Mutt/1.5.20 (2009-06-14)
+To: The development of GNU GRUB <grub-devel@gnu.org>
+References: <4B32821F.6050607@labri.fr>	<alpine.GSO.2.00.0912231416110.12423@oretfbsg.Jrfg.Fha.PBZ>
+	<20091224221243.GT12122@thorin>
+In-Reply-To: <20091224221243.GT12122@thorin>
+Content-Type: multipart/mixed; boundary="------------010601020304050609000908"
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: user messages
+Subject: Re: Non-static variables and nested function pointers [bug #28392]
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,257 +54,124 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 26 Dec 2009 17:43:54 -0000
+X-List-Received-Date: Sat, 26 Dec 2009 18:43:54 -0000
+
+This is a multi-part message in MIME format.
+--------------010601020304050609000908
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: quoted-printable
+
+Robert Millan wrote:
+>=20
+> The following snippet (kern/misc.c) comes to mind:
+>=20
+> #ifdef NEED_ENABLE_EXECUTE_STACK
+> /* Some gcc versions generate a call to this function
+>    in trampolines for nested functions.  */
+> void __enable_execute_stack (void *addr __attribute__ ((unused)))
+> {
+> }
+> #endif
+
+I was away from my email, sorry for the delay.  I hunted this
+segfault down in the meantime, and I came to the same
+conclusion.  If I remove `grub_CHECK_ENABLE_EXECUTE_STACK' from
+configure.ac then the segfault in grub-probe disappear.
 
 
---tThc/1wpZn/ma/RB
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+> We added this for NetBSD in fact.  In that platform, GCC generates refe=
+rences
+> to this function, which are usually satisfied by libc, but we don't lin=
+k with
+> libc, so we made it happy with an empty stub.
+
+Yes, I realized that this was NetBSD specific from the archives of the=20
+mailing list -- kind of ironic ;-)
+
+On my NetBSD/i386 5.0 system, if I compile the attached example, the=20
+symbol __enable_execute_stack does indeed appear in the executable=20
+(according to nm).  This holds for gcc 4.1.3 (the system's default=20
+compiler) and for gcc 4.4.1.  And the symbol __enable_execute_stack is=20
+found in libgcc_s.so.1.
 
 
-Hi,
+> But this is only supposed to happen when building real GRUB.  For util/
+> stuff, we should use the libc facility instead.  Maybe that's not the c=
+ase?
 
-On Dec/26/2009, Robert Millan wrote:
-> On Sat, Dec 26, 2009 at 11:20:27AM +0100, Carles Pina i Estany wrote:
-> >    cmd_linux = grub_register_command ("linux", grub_cmd_linux,
-> > -				     0, "Load linux.");
-> > +				     0, "Load a Linux kernel.");
-> 
-> The construct "Linux kernel" is very ambigous because it's not clear if
-> it means "the kernel known as Linux" or "the kernel of Linux".  Some
-> people missinterpret it as "the kernel of Linux", leading to the
-> long-standing confusion you probably heard about (but I'll paste
-> a link anyway, for the sake of everyone else ;-)):
-> 
->   http://www.gnu.org/gnu/linux-and-gnu.html
-
-yeap I heard.
-
-When I was writig that I was thinking it. I was interpreting as: "From
-the available kernels, load a Linux one.".  Like having multiple kernels
-and loading a Linux one.
-
-Never mind, it's ambigous.
-
-> But I agree it should be capitalized.  Please make that "Load Linux.".
-
-done (see attached patch).
+I guess that it's not the case: util programs that are linked with=20
+kern/misc.c do not use the libc's __enable_execute_stack (if=20
+NEED_ENABLE_EXECUTE_STACK is defined in config.h).
 
 
-> For consistency, these could read "Load XNU.".  If that's too confusing,
-> maybe "Load XNU (kernel of Darwin)" or something like that.  Vladimir what
-> do you think?
+In case that helps, and to continue the discussion regarding
+executable stack on NetBSD, I made a few experiments on i386 and
+amd64 on a simplified example (see below).  From what I could
+read, NetBSD implements memory protection with PaX.
 
-I send attached a new patch. Let me to comment here the relevant
-changes against the previous patch:
+* NetBSD/i386:
 
-=== modified file 'loader/i386/bsd.c'
---- loader/i386/bsd.c   2009-12-26 10:01:33 +0000
-+++ loader/i386/bsd.c   2009-12-26 17:38:12 +0000
-@@ -1280,15 +1280,15 @@ GRUB_MOD_INIT (bsd)
- {
-   cmd_freebsd = grub_register_extcmd ("kfreebsd", grub_cmd_freebsd,
-                                      GRUB_COMMAND_FLAG_BOTH,
--                                     "FILE", "Load kernel of FreeBSD.",
-+                                     "FILE", "Load FreeBSD kernel.",
-                                      freebsd_opts);
-   cmd_openbsd = grub_register_extcmd ("kopenbsd", grub_cmd_openbsd,
-                                      GRUB_COMMAND_FLAG_BOTH,
--                                     "FILE", "Load kernel of OpenBSD.",
-+                                     "FILE", "Load OpenBSD kernel.",
-                                      openbsd_opts);
-   cmd_netbsd = grub_register_extcmd ("knetbsd", grub_cmd_netbsd,
-                                     GRUB_COMMAND_FLAG_BOTH,
--                                    "FILE", "Load kernel of NetBSD.",
-+                                    "FILE", "Load NetBSD kernel.",
-                                     netbsd_opts);
+                  | with dummy __enable_execute_stack |
+                  |       no        |       yes       |
+-----------------+-----------------+-----------------+
+PaX MPROTECT off |       ok        |    segfault     |
+-----------------+-----------------+-----------------+
+PaX MPROTECT on  |    segfault     |    segfault     |
+-----------------+-----------------+-----------------+
 
-how it sounds? maybe easier to read (if correct) "Load NetBSD kernel."
-than other way?
+However, in all four cases, there is no segfault if the variable
+j in main is declared static.  And in that case, the generated=20
+executable does not contain the symbol __enable_execute_stack (according=20
+to nm).
 
-XNU now is:
-   cmd_kernel = grub_register_command ("xnu_kernel", grub_cmd_xnu_kernel, 0,
--                                     "Load a xnu kernel.");
-+                                     "Load XNU.");
-   cmd_kernel64 = grub_register_command ("xnu_kernel64", grub_cmd_xnu_kernel64,
--                                       0, "Load a 64-bit xnu kernel.");
-+                                       0, "Load 64-bit XNU.");
-   cmd_mkext = grub_register_command ("xnu_mkext", grub_cmd_xnu_mkext, 0,
-                                     "Load XNU extension package.");
-   cmd_kext = grub_register_command ("xnu_kext", grub_cmd_xnu_kext, 0,
+* NetBSD/amd64: in all four cases, no segfault.
 
-Vladimir, would you change something?
+Also, on NetBSD/amd64, the segfault problem I experienced in grub-probe=20
+completely disappears.
 
-Thanks,
+Gr=E9goire
 
--- 
-Carles Pina i Estany
-	http://pinux.info
+--------------010601020304050609000908
+Content-Type: text/x-csrc;
+ name="nested.c"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline;
+ filename="nested.c"
 
---tThc/1wpZn/ma/RB
-Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="messages02.patch"
+#include <stdio.h>
 
-=== modified file 'ChangeLog'
---- ChangeLog	2009-12-26 11:08:22 +0000
-+++ ChangeLog	2009-12-26 17:34:40 +0000
-@@ -1,5 +1,15 @@
- 2009-12-26  Carles Pina i Estany  <carles@pina.cat>
- 
-+	* loader/i386/efi/linux.c (GRUB_MOD_INIT): Improve command summary.
-+	* loader/i386/ieee1275/linux.c (GRUB_MOD_INIT): Likewise.
-+	* loader/i386/linux.c (GRUB_MOD_INIT): Likewise.
-+	* loader/i386/pc/linux.c (GRUB_MOD_INIT): Likewise.
-+	* loader/powerpc/ieee1275/linux.c (GRUB_MOD_INIT): Likewise.
-+	* loader/sparc64/ieee1275/linux.c (GRUB_MOD_INIT): Likewise.
-+	* loader/xnu.c (GRUB_MOD_INIT): Likewise.
-+
-+2009-12-26  Carles Pina i Estany  <carles@pina.cat>
-+
- 	* video/readers/jpeg.c (cmd): Declare.
- 	(grub_cmd_jpegtest): Use `grub_command_t' type.
- 	(GRUB_MOD_INIT): Fix arguments passed to `grub_register_command'.
-@@ -16,7 +26,7 @@
- 	Assign to `cmd'.
- 	(GRUB_MOD_FINI): Use `cmd' to unregister.
- 
--2009-12-26  Carles Pina i Estany  <carles@pina.cat>
-+2009-12-27  Carles Pina i Estany  <carles@pina.cat>
- 
- 	* efiemu/main.c (GRUB_MOD_INIT): Fix capitalizations and/or full
- 	stops.
+#ifdef BAD
+/* Some gcc versions generate a call to this function
+   in trampolines for nested functions.  */
+void __enable_execute_stack (void *addr __attribute__ ((unused)))
+{
+}
+#endif
 
-=== modified file 'loader/i386/bsd.c'
---- loader/i386/bsd.c	2009-12-26 10:01:33 +0000
-+++ loader/i386/bsd.c	2009-12-26 17:38:12 +0000
-@@ -1280,15 +1280,15 @@ GRUB_MOD_INIT (bsd)
- {
-   cmd_freebsd = grub_register_extcmd ("kfreebsd", grub_cmd_freebsd,
- 				      GRUB_COMMAND_FLAG_BOTH,
--				      "FILE", "Load kernel of FreeBSD.",
-+				      "FILE", "Load FreeBSD kernel.",
- 				      freebsd_opts);
-   cmd_openbsd = grub_register_extcmd ("kopenbsd", grub_cmd_openbsd,
- 				      GRUB_COMMAND_FLAG_BOTH,
--				      "FILE", "Load kernel of OpenBSD.",
-+				      "FILE", "Load OpenBSD kernel.",
- 				      openbsd_opts);
-   cmd_netbsd = grub_register_extcmd ("knetbsd", grub_cmd_netbsd,
- 				     GRUB_COMMAND_FLAG_BOTH,
--				     "FILE", "Load kernel of NetBSD.",
-+				     "FILE", "Load NetBSD kernel.",
- 				     netbsd_opts);
-   cmd_freebsd_loadenv =
-     grub_register_command ("kfreebsd_loadenv", grub_cmd_freebsd_loadenv,
+int apply(void (*hook) (int *))
+{
+   int a = 0;
+   hook(&a);
+   hook(&a);
+   return a;
+}
 
-=== modified file 'loader/i386/efi/linux.c'
---- loader/i386/efi/linux.c	2009-12-26 10:01:33 +0000
-+++ loader/i386/efi/linux.c	2009-12-26 17:35:01 +0000
-@@ -989,9 +989,9 @@ static grub_command_t cmd_linux, cmd_ini
- GRUB_MOD_INIT(linux)
- {
-   cmd_linux = grub_register_command ("linux", grub_cmd_linux,
--				     0, "Load linux.");
-+				     0, "Load Linux.");
-   cmd_initrd = grub_register_command ("initrd", grub_cmd_initrd,
--				      0, "Load initrd.");
-+				      0, "Load an initrd.");
-   my_mod = mod;
- }
- 
+int main (int argc, char *argv[])
+{
+   /* static */ int j = 5;
+   int res;
 
-=== modified file 'loader/i386/ieee1275/linux.c'
---- loader/i386/ieee1275/linux.c	2009-12-26 10:01:33 +0000
-+++ loader/i386/ieee1275/linux.c	2009-12-26 17:35:13 +0000
-@@ -276,9 +276,9 @@ static grub_command_t cmd_linux, cmd_ini
- GRUB_MOD_INIT(linux)
- {
-   cmd_linux = grub_register_command ("linux", grub_cmd_linux,
--				     0, "Load linux.");
-+				     0, "Load Linux.");
-   cmd_initrd = grub_register_command ("initrd", grub_cmd_initrd,
--				      0, "Load initrd.");
-+				      0, "Load an initrd.");
-   my_mod = mod;
- }
- 
+   void hook(int *n)
+   {
+      *n = *n + j;
+      j--;
+   }
 
-=== modified file 'loader/i386/linux.c'
---- loader/i386/linux.c	2009-12-26 10:01:33 +0000
-+++ loader/i386/linux.c	2009-12-26 17:35:32 +0000
-@@ -982,9 +982,9 @@ static grub_command_t cmd_linux, cmd_ini
- GRUB_MOD_INIT(linux)
- {
-   cmd_linux = grub_register_command ("linux", grub_cmd_linux,
--				     0, "Load linux.");
-+				     0, "Load Linux.");
-   cmd_initrd = grub_register_command ("initrd", grub_cmd_initrd,
--				      0, "Load initrd.");
-+				      0, "Load an initrd.");
-   my_mod = mod;
- }
- 
+   res = apply(hook);
+   printf("result: %d, j=%d\n", res, j);
+   return 0;
+}
 
-=== modified file 'loader/i386/pc/linux.c'
---- loader/i386/pc/linux.c	2009-12-26 10:01:33 +0000
-+++ loader/i386/pc/linux.c	2009-12-26 17:35:22 +0000
-@@ -383,10 +383,10 @@ GRUB_MOD_INIT(linux16)
- {
-   cmd_linux =
-     grub_register_command ("linux16", grub_cmd_linux,
--			   0, "Load linux.");
-+			   0, "Load Linux.");
-   cmd_initrd =
-     grub_register_command ("initrd16", grub_cmd_initrd,
--			   0, "Load initrd.");
-+			   0, "Load an initrd.");
-   my_mod = mod;
- }
- 
-
-=== modified file 'loader/powerpc/ieee1275/linux.c'
---- loader/powerpc/ieee1275/linux.c	2009-12-26 10:01:33 +0000
-+++ loader/powerpc/ieee1275/linux.c	2009-12-26 17:35:41 +0000
-@@ -349,7 +349,7 @@ static grub_command_t cmd_linux, cmd_ini
- GRUB_MOD_INIT(linux)
- {
-   cmd_linux = grub_register_command ("linux", grub_cmd_linux,
--				     0, "Load a linux kernel.");
-+				     0, "Load Linux.");
-   cmd_initrd = grub_register_command ("initrd", grub_cmd_initrd,
- 				      0, "Load an initrd.");
-   my_mod = mod;
-
-=== modified file 'loader/sparc64/ieee1275/linux.c'
---- loader/sparc64/ieee1275/linux.c	2009-12-26 10:01:33 +0000
-+++ loader/sparc64/ieee1275/linux.c	2009-12-26 17:35:57 +0000
-@@ -516,7 +516,7 @@ GRUB_MOD_INIT(linux)
-   fetch_translations ();
- 
-   cmd_linux = grub_register_command ("linux", grub_cmd_linux,
--				     0, "Load a linux kernel.");
-+				     0, "Load Linux.");
-   cmd_initrd = grub_register_command ("initrd", grub_cmd_initrd,
- 				      0, "Load an initrd".);
-   my_mod = mod;
-
-=== modified file 'loader/xnu.c'
---- loader/xnu.c	2009-12-26 10:01:33 +0000
-+++ loader/xnu.c	2009-12-26 17:38:41 +0000
-@@ -1404,9 +1404,9 @@ static grub_command_t cmd_kextdir, cmd_r
- GRUB_MOD_INIT(xnu)
- {
-   cmd_kernel = grub_register_command ("xnu_kernel", grub_cmd_xnu_kernel, 0,
--				      "Load a xnu kernel.");
-+				      "Load XNU.");
-   cmd_kernel64 = grub_register_command ("xnu_kernel64", grub_cmd_xnu_kernel64,
--					0, "Load a 64-bit xnu kernel.");
-+					0, "Load 64-bit XNU.");
-   cmd_mkext = grub_register_command ("xnu_mkext", grub_cmd_xnu_mkext, 0,
- 				     "Load XNU extension package.");
-   cmd_kext = grub_register_command ("xnu_kext", grub_cmd_xnu_kext, 0,
-
-
---tThc/1wpZn/ma/RB--
+--------------010601020304050609000908--
 
 
