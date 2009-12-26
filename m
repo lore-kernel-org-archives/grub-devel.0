@@ -1,49 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NOQHk-0002jT-DT
-	for mharc-grub-devel@gnu.org; Sat, 26 Dec 2009 01:37:56 -0500
+	id 1NOTky-0001EI-OV
+	for mharc-grub-devel@gnu.org; Sat, 26 Dec 2009 05:20:20 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NOQHh-0002hi-Ip
-	for grub-devel@gnu.org; Sat, 26 Dec 2009 01:37:53 -0500
+	id 1NOTkw-0001Dz-7S
+	for grub-devel@gnu.org; Sat, 26 Dec 2009 05:20:18 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NOQHf-0002fv-FQ
-	for grub-devel@gnu.org; Sat, 26 Dec 2009 01:37:52 -0500
-Received: from [199.232.76.173] (port=33249 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NOQHf-0002fl-7u
-	for grub-devel@gnu.org; Sat, 26 Dec 2009 01:37:51 -0500
-Received: from fg-out-1718.google.com ([72.14.220.159]:12647)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <richardvoigt@gmail.com>) id 1NOQHe-0002k8-TA
-	for grub-devel@gnu.org; Sat, 26 Dec 2009 01:37:51 -0500
-Received: by fg-out-1718.google.com with SMTP id 19so4488788fgg.12
-	for <grub-devel@gnu.org>; Fri, 25 Dec 2009 22:37:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=64dIptypTQbAGYcT+F+eAPcBf+lzWf2SzVpsKPdWQvE=;
-	b=n3AH/Rn5NhrGOdgFwInwID73fMpSwPD0/WIDPiXHOOPu+XtlT/IJXpysaz0kTPmwB5
-	on5bmemkBboZHvRJRSvoWPW08NbckEuSm40FG5ciBrcfWjUsPfLSLaCE9Lx5LTF/g4DP
-	hvZekim7/fwxolR8yi1LHO7Y4FgsA3dJbNFZI=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=EPNlBzPtokDDk+Yd0+OTWhzTArrh2n966DHDb1FJMJp1xGin3HUfsExTL80KYgHgs9
-	JJrxtMuZ1tRjXp+GTkKs/t2F3mMz/9r4gyBNQnKM4fBNaxx4uyk0LxycfYa2ZJwNhVND
-	ejC+PMne/slq5WBPHU+1g/RVNVlw+4NoL0hZk=
+	id 1NOTkp-0001DP-18
+	for grub-devel@gnu.org; Sat, 26 Dec 2009 05:20:15 -0500
+Received: from [199.232.76.173] (port=57485 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NOTko-0001DM-Oj
+	for grub-devel@gnu.org; Sat, 26 Dec 2009 05:20:10 -0500
+Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:52970
+	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <carles@pina.cat>) id 1NOTko-0003oR-3u
+	for grub-devel@gnu.org; Sat, 26 Dec 2009 05:20:10 -0500
+Received: from pinux (unknown [192.168.0.108])
+	by mail.pina.cat (Postfix) with ESMTPA id 5B1ED2894B244
+	for <grub-devel@gnu.org>; Sat, 26 Dec 2009 11:20:08 +0100 (CET)
+Received: by pinux (Postfix, from userid 1000)
+	id 00C808D3F; Sat, 26 Dec 2009 10:20:27 +0000 (GMT)
+Date: Sat, 26 Dec 2009 11:20:27 +0100
+From: Carles Pina i Estany <carles@pina.cat>
+To: grub-devel@gnu.org
+Message-ID: <20091226102027.GA12549@pina.cat>
 MIME-Version: 1.0
-Received: by 10.239.183.211 with SMTP id v19mr1477929hbg.107.1261809469469; 
-	Fri, 25 Dec 2009 22:37:49 -0800 (PST)
-In-Reply-To: <1261776099.7932.4.camel@fz.local>
-References: <12617757591183012492@webmail.mandic.com.br>
-	<1261776099.7932.4.camel@fz.local>
-Date: Sat, 26 Dec 2009 00:37:49 -0600
-Message-ID: <2e59e6970912252237h5a587ac9o7c6d0d48aad0811f@mail.gmail.com>
-From: "richardvoigt@gmail.com" <richardvoigt@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Grub is the bootloader used on Win7?
+Content-Type: multipart/mixed; boundary="17pEHd4RhPHOinZp"
+Content-Disposition: inline
+User-Agent: Mutt/1.5.20 (2009-06-14)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: user messages
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,53 +41,161 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 26 Dec 2009 06:37:54 -0000
+X-List-Received-Date: Sat, 26 Dec 2009 10:20:18 -0000
 
-On Fri, Dec 25, 2009 at 3:21 PM, Felix Zielcke <fzielcke@z-51.de> wrote:
-> Am Freitag, den 25.12.2009, 19:15 -0200 schrieb Renato S.Yamane:
->> Hi,
->>
->> I=C2=B4m a GNU/Linux user, but I have a computer with Windows too (fresh
->> install, with NO Linux installed)
->>
->> Recently, my RAID5 failed, sometimes I get a corrupetd system and I
->> see Windows loading GRUB!
->>
->> Anyone now if Windows7 is using Grub as default bootloader (because I
->> don=C2=B4t believe that Grub is installed on my BIOS)?
->>
->> - This is the first message error:
->> http://img31.imageshack.us/img31/7215/img0227s.jpg
->>
->> - When I press "Enter" I see this:
->> http://img10.imageshack.us/img10/5285/img0225jm.jpg
->>
->> - And this is the commands available:
->> http://img85.imageshack.us/img85/7056/img0229w.jpg
->>
->> Best regards and Merry Christimas!
->> Renato S. Yamane
->
-> Official Windows 7 from Microsoft unmodified, i.e. not some preinstalled
-> OEM Version does clearly not use GRUB4DOS nor plain GRUB Legacy nor GRUB
-> 2.
-> They still use bootmgr which they introduced with Vista, which is
-> basically though the old ntldr from NT4/2000/XP just a bit modified.
 
-SLIC is part of the mechanism Windows (many versions) uses to volume
-license to OEMs and enable OEM recovery disks which only work on a
-particular brand or model of computer.  The SLIC is supposed to be
-included in the system BIOS by the OEM... but software pirates
-sometimes patch the SLIC into the BIOS or use a hotpatch program to
-load it before booting into Windows (Windows can't tell whether the
-SLIC came legit from an OEM BIOS or from a user hack).  It looks like
-this system is running an illegal copy of Windows, or at the very
-least improperly activated.  Since Windows 7 was released only in
-October, there should still be time to get a refund from the company
-who sold you the fake copy of Windows, the Microsoft Anti-piracy
-hotline would probably be helpful in forcing the company to provide
-you with a legitimate copy.
+--17pEHd4RhPHOinZp
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-http://www.microsoft.com/piracy/reporting.mspx
+
+Hello,
+
+Find an attached patch.
+
+Linux should be always capitalized.
+
+All Linux loaders should have the same message: consistency, better LZMA
+and less work for translators.
+
+If you prefer another string tell me and I'll change.
+
+-- 
+Carles Pina i Estany
+	http://pinux.info
+
+--17pEHd4RhPHOinZp
+Content-Type: text/x-diff; charset=us-ascii
+Content-Disposition: attachment; filename="messages.patch"
+
+=== modified file 'ChangeLog'
+--- ChangeLog	2009-12-26 10:01:33 +0000
++++ ChangeLog	2009-12-26 10:16:01 +0000
+@@ -1,5 +1,15 @@
+ 2009-12-27  Carles Pina i Estany  <carles@pina.cat>
+ 
++	* loader/i386/efi/linux.c (GRUB_MOD_INIT): Improve command summary.
++	* loader/i386/ieee1275/linux.c (GRUB_MOD_INIT): Likewise.
++	* loader/i386/linux.c (GRUB_MOD_INIT): Likewise.
++	* loader/i386/pc/linux.c (GRUB_MOD_INIT): Likewise.
++	* loader/powerpc/ieee1275/linux.c (GRUB_MOD_INIT): Likewise.
++	* loader/sparc64/ieee1275/linux.c (GRUB_MOD_INIT): Likewise.
++	* loader/xnu.c (GRUB_MOD_INIT): Likewise.
++
++2009-12-27  Carles Pina i Estany  <carles@pina.cat>
++
+ 	* efiemu/main.c (GRUB_MOD_INIT): Fix capitalizations and/or full
+ 	stops.
+ 	* kern/corecmd.c (grub_register_core_commands): Likewise.
+
+=== modified file 'loader/i386/efi/linux.c'
+--- loader/i386/efi/linux.c	2009-12-26 10:01:33 +0000
++++ loader/i386/efi/linux.c	2009-12-26 10:11:47 +0000
+@@ -989,9 +989,9 @@ static grub_command_t cmd_linux, cmd_ini
+ GRUB_MOD_INIT(linux)
+ {
+   cmd_linux = grub_register_command ("linux", grub_cmd_linux,
+-				     0, "Load linux.");
++				     0, "Load a Linux kernel.");
+   cmd_initrd = grub_register_command ("initrd", grub_cmd_initrd,
+-				      0, "Load initrd.");
++				      0, "Load an initrd.");
+   my_mod = mod;
+ }
+ 
+
+=== modified file 'loader/i386/ieee1275/linux.c'
+--- loader/i386/ieee1275/linux.c	2009-12-26 10:01:33 +0000
++++ loader/i386/ieee1275/linux.c	2009-12-26 10:12:05 +0000
+@@ -276,9 +276,9 @@ static grub_command_t cmd_linux, cmd_ini
+ GRUB_MOD_INIT(linux)
+ {
+   cmd_linux = grub_register_command ("linux", grub_cmd_linux,
+-				     0, "Load linux.");
++				     0, "Load a Linux kernel.");
+   cmd_initrd = grub_register_command ("initrd", grub_cmd_initrd,
+-				      0, "Load initrd.");
++				      0, "Load an initrd.");
+   my_mod = mod;
+ }
+ 
+
+=== modified file 'loader/i386/linux.c'
+--- loader/i386/linux.c	2009-12-26 10:01:33 +0000
++++ loader/i386/linux.c	2009-12-26 10:10:15 +0000
+@@ -982,9 +982,9 @@ static grub_command_t cmd_linux, cmd_ini
+ GRUB_MOD_INIT(linux)
+ {
+   cmd_linux = grub_register_command ("linux", grub_cmd_linux,
+-				     0, "Load linux.");
++				     0, "Load a Linux kernel.");
+   cmd_initrd = grub_register_command ("initrd", grub_cmd_initrd,
+-				      0, "Load initrd.");
++				      0, "Load an initrd.");
+   my_mod = mod;
+ }
+ 
+
+=== modified file 'loader/i386/pc/linux.c'
+--- loader/i386/pc/linux.c	2009-12-26 10:01:33 +0000
++++ loader/i386/pc/linux.c	2009-12-26 10:12:34 +0000
+@@ -383,10 +383,10 @@ GRUB_MOD_INIT(linux16)
+ {
+   cmd_linux =
+     grub_register_command ("linux16", grub_cmd_linux,
+-			   0, "Load linux.");
++			   0, "Load a Linux kernel.");
+   cmd_initrd =
+     grub_register_command ("initrd16", grub_cmd_initrd,
+-			   0, "Load initrd.");
++			   0, "Load an initrd.");
+   my_mod = mod;
+ }
+ 
+
+=== modified file 'loader/powerpc/ieee1275/linux.c'
+--- loader/powerpc/ieee1275/linux.c	2009-12-26 10:01:33 +0000
++++ loader/powerpc/ieee1275/linux.c	2009-12-26 10:12:56 +0000
+@@ -349,7 +349,7 @@ static grub_command_t cmd_linux, cmd_ini
+ GRUB_MOD_INIT(linux)
+ {
+   cmd_linux = grub_register_command ("linux", grub_cmd_linux,
+-				     0, "Load a linux kernel.");
++				     0, "Load a Linux kernel.");
+   cmd_initrd = grub_register_command ("initrd", grub_cmd_initrd,
+ 				      0, "Load an initrd.");
+   my_mod = mod;
+
+=== modified file 'loader/sparc64/ieee1275/linux.c'
+--- loader/sparc64/ieee1275/linux.c	2009-12-26 10:01:33 +0000
++++ loader/sparc64/ieee1275/linux.c	2009-12-26 10:13:17 +0000
+@@ -516,7 +516,7 @@ GRUB_MOD_INIT(linux)
+   fetch_translations ();
+ 
+   cmd_linux = grub_register_command ("linux", grub_cmd_linux,
+-				     0, "Load a linux kernel.");
++				     0, "Load a Linux kernel.");
+   cmd_initrd = grub_register_command ("initrd", grub_cmd_initrd,
+ 				      0, "Load an initrd".);
+   my_mod = mod;
+
+=== modified file 'loader/xnu.c'
+--- loader/xnu.c	2009-12-26 10:01:33 +0000
++++ loader/xnu.c	2009-12-26 10:09:38 +0000
+@@ -1404,9 +1404,9 @@ static grub_command_t cmd_kextdir, cmd_r
+ GRUB_MOD_INIT(xnu)
+ {
+   cmd_kernel = grub_register_command ("xnu_kernel", grub_cmd_xnu_kernel, 0,
+-				      "Load a xnu kernel.");
++				      "Load a XNU kernel.");
+   cmd_kernel64 = grub_register_command ("xnu_kernel64", grub_cmd_xnu_kernel64,
+-					0, "Load a 64-bit xnu kernel.");
++					0, "Load a 64-bit XNU kernel.");
+   cmd_mkext = grub_register_command ("xnu_mkext", grub_cmd_xnu_mkext, 0,
+ 				     "Load XNU extension package.");
+   cmd_kext = grub_register_command ("xnu_kext", grub_cmd_xnu_kext, 0,
+
+
+--17pEHd4RhPHOinZp--
 
 
