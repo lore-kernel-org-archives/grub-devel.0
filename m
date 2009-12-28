@@ -1,36 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NOys3-0000fV-Kv
-	for mharc-grub-devel@gnu.org; Sun, 27 Dec 2009 14:33:43 -0500
+	id 1NP49R-0007gm-OK
+	for mharc-grub-devel@gnu.org; Sun, 27 Dec 2009 20:12:01 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NOys0-0000ei-PJ
-	for grub-devel@gnu.org; Sun, 27 Dec 2009 14:33:40 -0500
+	id 1NP49P-0007gB-UA
+	for grub-devel@gnu.org; Sun, 27 Dec 2009 20:12:00 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NOyru-0000cm-K0
-	for grub-devel@gnu.org; Sun, 27 Dec 2009 14:33:39 -0500
-Received: from [199.232.76.173] (port=47324 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NOyru-0000cW-Co
-	for grub-devel@gnu.org; Sun, 27 Dec 2009 14:33:34 -0500
-Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:34622
+	id 1NP49L-0007bs-Hk
+	for grub-devel@gnu.org; Sun, 27 Dec 2009 20:11:59 -0500
+Received: from [199.232.76.173] (port=58760 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NP49L-0007bj-Ao
+	for grub-devel@gnu.org; Sun, 27 Dec 2009 20:11:55 -0500
+Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:59990
 	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <carles@pina.cat>) id 1NOyrt-0005fr-UD
-	for grub-devel@gnu.org; Sun, 27 Dec 2009 14:33:34 -0500
+	(envelope-from <carles@pina.cat>) id 1NP49L-0004Au-Dq
+	for grub-devel@gnu.org; Sun, 27 Dec 2009 20:11:55 -0500
 Received: from pinux (unknown [192.168.0.78])
-	by mail.pina.cat (Postfix) with ESMTPA id F39A22894B244
-	for <grub-devel@gnu.org>; Sun, 27 Dec 2009 20:33:32 +0100 (CET)
+	by mail.pina.cat (Postfix) with ESMTPA id 6DF8C2894B244
+	for <grub-devel@gnu.org>; Mon, 28 Dec 2009 02:11:53 +0100 (CET)
 Received: by pinux (Postfix, from userid 1000)
-	id 81D8F9147; Sun, 27 Dec 2009 20:33:32 +0100 (CET)
-Date: Sun, 27 Dec 2009 20:33:32 +0100
+	id 46C9CDB97; Mon, 28 Dec 2009 02:11:52 +0100 (CET)
+Date: Mon, 28 Dec 2009 02:11:52 +0100
 From: Carles Pina i Estany <carles@pina.cat>
 To: grub-devel@gnu.org
-Message-ID: <20091227193332.GA3907@pina.cat>
-References: <20091227190627.GA11737@pina.cat>
+Message-ID: <20091228011152.GA15578@pina.cat>
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="azLHFNyN32YCQGCU"
+Content-Type: multipart/mixed; boundary="GvXjxJ+pjyke8COw"
 Content-Disposition: inline
-In-Reply-To: <20091227190627.GA11737@pina.cat>
 User-Agent: Mutt/1.5.20 (2009-06-14)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: help command
+Subject: [PATCH] macrofying
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,96 +41,73 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 27 Dec 2009 19:33:41 -0000
+X-List-Received-Date: Mon, 28 Dec 2009 01:12:00 -0000
 
 
---azLHFNyN32YCQGCU
+--GvXjxJ+pjyke8COw
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 
 
 Hi,
 
-On Dec/27/2009, Carles Pina i Estany wrote:
-
-> I'll fix soon (tonight / tomorrow).
-
-a patch idea is attached.
-
-Before all summaries was:
-COMMAND_NAME COMMAND_SUMMARY
-
-r1992 removed COMMAND_NAME from the COMMAND_SUMMARY (smaller, not
-redundant, etc.). But help without arguments was showing only
-COMMAND_SUMMARY. Now it shows the COMMAND_NAME concatenated with the
-summary.
-
-proposed patch is my natural approach. Alternatively one (tell me if you
-want) is using grub_memcpy two times (for cmd->name and
-summary_translated). I just like more the idea to format everything
-correctly and then copy checking the number of characters used.
+Attached a patch that macrofies some values. I don't see any reason that
+was not macrofied.
 
 -- 
 Carles Pina i Estany
 	http://pinux.info
 
---azLHFNyN32YCQGCU
+--GvXjxJ+pjyke8COw
 Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="help.patch"
+Content-Disposition: attachment; filename="macrofy.patch"
 
 === modified file 'ChangeLog'
---- ChangeLog	2009-12-26 23:43:21 +0000
-+++ ChangeLog	2009-12-27 19:30:55 +0000
-@@ -1,5 +1,10 @@
- 2009-12-27  Carles Pina i Estany  <carles@pina.cat>
+--- ChangeLog	2009-12-27 21:32:52 +0000
++++ ChangeLog	2009-12-28 00:10:40 +0000
+@@ -1,3 +1,9 @@
++2009-12-28  Carles Pina i Estany  <carles@pina.cat>
++
++	* loader/i386/efi/linux.c (grub_cmd_linux): Use GRUB_TERM_WIDTH and
++	GRUB_TERM_HEIGHT macros.
++	* loader/i386/ieee1275/linux.c (grub_linux_boot): Likewise.
++
+ 2009-12-27  Vladimir Serbinenko  <phcoder@gmail.com>
  
-+	* commands/help.c: Inclue `grub/mm.h'.
-+	(grub_cmd_help): Prepends cmd->name before cmd->summary.
-+
-+2009-12-27  Carles Pina i Estany  <carles@pina.cat>
-+
- 	* normal/cmdline.c (grub_cmdline_get): Print a space after prompt.
- 	* normal/main.c (grub_normal_read_line): Remove a space from the
- 	default prompt.
+ 	* normal/menu_text.c (grub_print_message_indented): Prevent
 
-=== modified file 'commands/help.c'
---- commands/help.c	2009-12-25 23:50:59 +0000
-+++ commands/help.c	2009-12-27 19:28:44 +0000
-@@ -22,6 +22,7 @@
- #include <grub/term.h>
- #include <grub/extcmd.h>
- #include <grub/i18n.h>
-+#include <grub/mm.h>
+=== modified file 'loader/i386/efi/linux.c'
+--- loader/i386/efi/linux.c	2009-12-26 23:36:59 +0000
++++ loader/i386/efi/linux.c	2009-12-28 00:09:05 +0000
+@@ -697,9 +697,9 @@ grub_cmd_linux (grub_command_t cmd __att
+   params->video_cursor_y = grub_getxy () & 0xff;
+   params->video_page = 0; /* ??? */
+   params->video_mode = grub_efi_system_table->con_out->mode->mode;
+-  params->video_width = (grub_getwh () >> 8);
++  params->video_width = GRUB_TERM_WIDTH;
+   params->video_ega_bx = 0;
+-  params->video_height = (grub_getwh () & 0xff);
++  params->video_height = GRUB_TERM_HEIGHT;
+   params->have_vga = 0;
+   params->font_size = 16; /* XXX */
  
- static grub_err_t
- grub_cmd_help (grub_extcmd_t ext __attribute__ ((unused)), int argc,
-@@ -40,15 +41,22 @@ grub_cmd_help (grub_extcmd_t ext __attri
- 	{
- 	  char description[GRUB_TERM_WIDTH / 2];
- 	  const char* summary_translated = _(cmd->summary);
--	  int desclen = grub_strlen (summary_translated);
-+	  int desclen = grub_strlen (cmd->name) + grub_strlen (" ") + 
-+	                grub_strlen (summary_translated) + 1;
-+
-+	  char* help_line = grub_malloc (desclen);
-+	  grub_sprintf (help_line, "%s %s", cmd->name, summary_translated);
-+	  help_line[desclen-1] = ' ';
+
+=== modified file 'loader/i386/ieee1275/linux.c'
+--- loader/i386/ieee1275/linux.c	2009-12-26 23:36:59 +0000
++++ loader/i386/ieee1275/linux.c	2009-12-28 00:08:56 +0000
+@@ -109,8 +109,8 @@ grub_linux_boot (void)
+   params->cl_magic = GRUB_LINUX_CL_MAGIC;
+   params->cl_offset = GRUB_OFW_LINUX_CL_OFFSET;
  
- 	  /* Make a string with a length of GRUB_TERM_WIDTH / 2 - 1 filled
- 	     with the description followed by spaces.  */
- 	  grub_memset (description, ' ', GRUB_TERM_WIDTH / 2 - 1);
- 	  description[GRUB_TERM_WIDTH / 2 - 1] = '\0';
--	  grub_memcpy (description, summary_translated,
-+	  grub_memcpy (description, help_line,
- 		       (desclen < GRUB_TERM_WIDTH / 2 - 1
- 			? desclen : GRUB_TERM_WIDTH / 2 - 1));
-+	  
-+	  grub_free (help_line);
+-  params->video_width = (grub_getwh () >> 8);
+-  params->video_height = (grub_getwh () & 0xff);
++  params->video_width = GRUB_TERM_WIDTH;
++  params->video_height = GRUB_TERM_HEIGHT;
+   params->font_size = 16;
  
- 	  grub_printf ("%s%s", description, (cnt++) % 2 ? "\n" : " ");
- 	}
+   params->ofw_signature = GRUB_LINUX_OFW_SIGNATURE;
 
 
---azLHFNyN32YCQGCU--
+--GvXjxJ+pjyke8COw--
 
 
