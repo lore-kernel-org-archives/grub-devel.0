@@ -1,40 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NP9Vo-0003uj-RN
-	for mharc-grub-devel@gnu.org; Mon, 28 Dec 2009 01:55:28 -0500
+	id 1NPD8b-00016G-Qk
+	for mharc-grub-devel@gnu.org; Mon, 28 Dec 2009 05:47:45 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NP9Vk-0003t3-GV
-	for grub-devel@gnu.org; Mon, 28 Dec 2009 01:55:24 -0500
+	id 1NPD8Z-00014f-7K
+	for grub-devel@gnu.org; Mon, 28 Dec 2009 05:47:43 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NP9Vf-0003px-A8
-	for grub-devel@gnu.org; Mon, 28 Dec 2009 01:55:23 -0500
-Received: from [199.232.76.173] (port=48436 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NP9Vf-0003pt-23
-	for grub-devel@gnu.org; Mon, 28 Dec 2009 01:55:19 -0500
-Received: from mga14.intel.com ([143.182.124.37]:30087)
+	id 1NPD8U-00012B-Ay
+	for grub-devel@gnu.org; Mon, 28 Dec 2009 05:47:42 -0500
+Received: from [199.232.76.173] (port=52863 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NPD8U-000122-4N
+	for grub-devel@gnu.org; Mon, 28 Dec 2009 05:47:38 -0500
+Received: from moutng.kundenserver.de ([212.227.126.186]:60730)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <yi.zhu@intel.com>) id 1NP9Ve-0002fe-Pe
-	for grub-devel@gnu.org; Mon, 28 Dec 2009 01:55:18 -0500
-Received: from azsmga001.ch.intel.com ([10.2.17.19])
-	by azsmga102.ch.intel.com with ESMTP; 27 Dec 2009 22:55:15 -0800
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="4.47,316,1257148800"; d="scan'208";a="227070192"
-Received: from debian.sh.intel.com (HELO [10.239.13.65]) ([10.239.13.65])
-	by azsmga001.ch.intel.com with ESMTP; 27 Dec 2009 22:55:14 -0800
-From: Zhu Yi <yi.zhu@intel.com>
-To: Robert Millan <rmh@aybabtu.com>
-In-Reply-To: <20091224212119.GI12122@thorin>
-References: <1260523561-19086-1-git-send-email-yi.zhu@intel.com>
-	<20091224212119.GI12122@thorin>
+	(envelope-from <fzielcke@z-51.de>) id 1NPD8T-0000hc-G0
+	for grub-devel@gnu.org; Mon, 28 Dec 2009 05:47:37 -0500
+Received: from [85.180.12.33] (e180012033.adsl.alicedsl.de [85.180.12.33])
+	by mrelayeu.kundenserver.de (node=mreu1) with ESMTP (Nemesis)
+	id 0MTtCv-1NYOCQ3tNB-00QoqR; Mon, 28 Dec 2009 11:47:32 +0100
+From: Felix Zielcke <fzielcke@z-51.de>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+In-Reply-To: <714466.91538.qm@web88207.mail.re2.yahoo.com>
+References: <714466.91538.qm@web88207.mail.re2.yahoo.com>
 Content-Type: text/plain; charset="UTF-8"
-Date: Mon, 28 Dec 2009 14:55:14 +0800
-Message-ID: <1261983314.6037.84.camel@debian>
+Date: Mon, 28 Dec 2009 11:47:30 +0100
+Message-ID: <1261997250.3183.13.camel@fz.local>
 Mime-Version: 1.0
-X-Mailer: Evolution 2.28.1 
+X-Mailer: Evolution 2.29.3.2 
 Content-Transfer-Encoding: 7bit
+X-Provags-ID: V01U2FsdGVkX1/5oPy4idBr+TEK6olYD7QV6tNjkJFbBEYX6dh
+	OnIxoKxaqO+5cqWGDIxeeMXIV5rAO3jcxcF876l8VgensEmhjw
+	bR509WysksulikF8Y5jGg==
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] Backup old boot sectors before installation
+Subject: Re: grub-setup: error: no mapping exists for ... in GRUB2 v1.97.1
+ on fake (IMSM) RAID
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,36 +46,58 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 28 Dec 2009 06:55:25 -0000
+X-List-Received-Date: Mon, 28 Dec 2009 10:47:43 -0000
 
-On Fri, 2009-12-25 at 05:21 +0800, Robert Millan wrote:
-> I think making a backup is a fine idea, but I'd rather avoid the "option
-> creep".  It doesn't hurt to simply dump the files in /boot/grub/.  If user
-> later discovers that valuable data was overwritten, she can figure out
-> how to call dd just as she can figure out the right parameters for
-> grub-install.
+Am Sonntag, den 27.12.2009, 17:50 -0800 schrieb Lapohos Tibor:
+> Thanks for your reply.
+>  
+> What the OROM says is that both of my volumes are bootable. 
+> /dev/md126 corresponds to Volume0, and its first partition (ext4) has
+> the boot flag set.
+>  
+> My problem is that I cannot get grub2 installed on the device at all.
+> I did try, as you suggested, to set
 
-OK. My only concern is the start position of grub core.img (as in disk
-sectors) is a variable (see find_usable_region_xxx). This ends up the
-backup file is not a simple dump. I used below format in my patch.
+You're problem is that you're using metadata 1.x and not the older
+default 0.90. Which we don't support yet.
 
-<512 bytes MBR> + <U64 start position> + <sizeof(core.img) old sectors>
+I made a Baazar branch for metadata 1.x support, but it's still broken.
+At least RAID != 1.
+But I tested RAID 1 only with grub-probe, not actual booting from it.
+And it's a bit complicated to get grub-probe working, because the
+devicename must macht the name stored in the superblock.
+If you want to try it nevertheless:
 
-Option 2 is to put the start position in a separated file.
+bzr co http://bzr.savannah.gnu.org/r/grub/people/fzielcke/raid
 
-Option 3 is to use the information in boot.img (as I used in my patch as
-a verification method) to get the start position, i.e. `od -j92 -N8 -An
--td8 $grubdir/boot.img`.
+> (hd0) /dev/md126
+>  
+> in the  device.map file and then issue
+>  
+> > grub-install --modules=raid /dev/md126
+>  
+> but I still get the same error message(s):
+>  
+> grub-probe: error: no mapping exists for 'md126'
+> grub-setup: error: no mapping exists for 'md126'
 
-Option 4 is to backup everything from MBR to the end of core.img
-(including the holes in the middle). This ends up with a bigger image.
+device.map isn't used at all for mdraid devices.
 
-Option 1~3 requires the recover has the knowledge of the backup file
-format somehow, but a simple dd is enough for option 4. What do you
-think?
+> What is interesting is that, at the grub shell, I can do
+>  
+> grub> probe -l (hd0,1)
+>  
+> it returns "OS" which is the label I set for it, so the device can,
+> under certain circumstances, definitely be detected. Nevertheless,
+> grub-install does not seem to behave the same way. 
 
-Thanks,
--yi
+(hdX,Y) devices are normal disk devices though and not the RAID ones.
+They're (mdX) and (mdX,Y) so it only works with RAID 1, but only by
+using one disk of them.
+
+-- 
+Felix Zielcke
+Proud Debian Maintainer and GNU GRUB developer
 
 
 
