@@ -1,45 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NPNi2-0003f5-O3
-	for mharc-grub-devel@gnu.org; Mon, 28 Dec 2009 17:05:02 -0500
+	id 1NPQwL-0000AP-BE
+	for mharc-grub-devel@gnu.org; Mon, 28 Dec 2009 20:32:01 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NPNi0-0003d0-HG
-	for grub-devel@gnu.org; Mon, 28 Dec 2009 17:05:00 -0500
+	id 1NPQwK-0000AC-6t
+	for grub-devel@gnu.org; Mon, 28 Dec 2009 20:32:00 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NPNhv-0003Yu-O2
-	for grub-devel@gnu.org; Mon, 28 Dec 2009 17:04:59 -0500
-Received: from [199.232.76.173] (port=42343 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NPNhv-0003Yn-JC
-	for grub-devel@gnu.org; Mon, 28 Dec 2009 17:04:55 -0500
-Received: from nereid.marlboro.edu ([206.192.68.76]:56448)
+	id 1NPQwE-00009F-5P
+	for grub-devel@gnu.org; Mon, 28 Dec 2009 20:31:58 -0500
+Received: from [199.232.76.173] (port=50584 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NPQwE-00009B-2L
+	for grub-devel@gnu.org; Mon, 28 Dec 2009 20:31:54 -0500
+Received: from iona.labri.fr ([147.210.8.143]:57585)
 	by monty-python.gnu.org with esmtps
 	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <ml@isaac.cedarswampstudios.org>) id 1NPNhu-0005eB-SL
-	for grub-devel@gnu.org; Mon, 28 Dec 2009 17:04:55 -0500
-Received: from [192.168.1.102] (71-10-224-192.dhcp.oxfr.ma.charter.com
-	[71.10.224.192]) (Authenticated sender: idupree)
-	by nereid.marlboro.edu (Postfix) with ESMTPSA id 821692340E3;
-	Mon, 28 Dec 2009 17:04:31 -0500 (EST)
-Message-ID: <4B392B6E.2060807@isaac.cedarswampstudios.org>
-Date: Mon, 28 Dec 2009 17:04:30 -0500
-From: Isaac Dupree <ml@isaac.cedarswampstudios.org>
-User-Agent: Thunderbird 2.0.0.23 (X11/20090817)
+	(envelope-from <gregoire.sutre@labri.fr>) id 1NPQwD-00074y-DE
+	for grub-devel@gnu.org; Mon, 28 Dec 2009 20:31:53 -0500
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by iona.labri.fr (Postfix) with ESMTP id 54CD236BAB
+	for <grub-devel@gnu.org>; Tue, 29 Dec 2009 02:31:48 +0100 (CET)
+X-Virus-Scanned: amavisd-new at labri.fr
+Received: from iona.labri.fr ([127.0.0.1])
+	by localhost (iona.labri.fr [127.0.0.1]) (amavisd-new, port 10027)
+	with LMTP id tbhoF48sjJjt for <grub-devel@gnu.org>;
+	Tue, 29 Dec 2009 02:31:48 +0100 (CET)
+Received: from [192.168.1.111] (c2433-1-88-160-112-182.fbx.proxad.net
+	[88.160.112.182])
+	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
+	(Client did not present a certificate)
+	by iona.labri.fr (Postfix) with ESMTP id 7A1EA36BAA
+	for <grub-devel@gnu.org>; Tue, 29 Dec 2009 02:31:47 +0100 (CET)
+Message-ID: <4B395C02.9060500@labri.fr>
+Date: Tue, 29 Dec 2009 02:31:46 +0100
+From: =?ISO-8859-1?Q?Gr=E9goire_Sutre?= <gregoire.sutre@labri.fr>
+Organization: CNRS / LaBRI
+User-Agent: Thunderbird 2.0.0.23 (X11/20091027)
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <1260523561-19086-1-git-send-email-yi.zhu@intel.com>	<20091224212119.GI12122@thorin>
-	<1261983314.6037.84.camel@debian>
-In-Reply-To: <1261983314.6037.84.camel@debian>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Marlboro-Information: Please contact techsupport@marlboro.edu for more
-	information
-X-Marlboro-MailScanner-ID: 821692340E3.A10DC
-X-Marlboro-MailScanner: clean
-X-Marlboro-SpamCheck: not spam, SpamAssassin (not cached, score=-4.399,
-	required 5.5, autolearn=disabled, ALL_TRUSTED -1.80, BAYES_00 -2.60)
-X-Marlboro-MailScanner-From: ml@isaac.cedarswampstudios.org
-X-Marlboro-MailScanner-Watermark: 1262642673.33477@F7iMrZfC9nP1vOyF9J5Kpg
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <4B37B094.7040102@labri.fr>
+In-Reply-To: <4B37B094.7040102@labri.fr>
+Content-Type: multipart/mixed; boundary="------------000708070809080700030001"
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] Backup old boot sectors before installation
+Subject: Re: [PATCH] grub-probe support for NetBSD
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,48 +53,321 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 28 Dec 2009 22:05:01 -0000
+X-List-Received-Date: Tue, 29 Dec 2009 01:32:00 -0000
 
-Zhu Yi wrote:
-> On Fri, 2009-12-25 at 05:21 +0800, Robert Millan wrote:
->> I think making a backup is a fine idea, but I'd rather avoid the "option
->> creep".  It doesn't hurt to simply dump the files in /boot/grub/.  If user
->> later discovers that valuable data was overwritten, she can figure out
->> how to call dd just as she can figure out the right parameters for
->> grub-install.
-> 
-> OK. My only concern is the start position of grub core.img (as in disk
-> sectors) is a variable (see find_usable_region_xxx). This ends up the
-> backup file is not a simple dump. I used below format in my patch.
-> 
-> <512 bytes MBR> + <U64 start position> + <sizeof(core.img) old sectors>
-> 
-> Option 2 is to put the start position in a separated file.
-> 
-> Option 3 is to use the information in boot.img (as I used in my patch as
-> a verification method) to get the start position, i.e. `od -j92 -N8 -An
-> -td8 $grubdir/boot.img`.
-> 
-> Option 4 is to backup everything from MBR to the end of core.img
-> (including the holes in the middle). This ends up with a bigger image.
-> 
-> Option 1~3 requires the recover has the knowledge of the backup file
-> format somehow, but a simple dd is enough for option 4. What do you
-> think?
+This is a multi-part message in MIME format.
+--------------000708070809080700030001
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: quoted-printable
 
-If the partitioning had been changed in the mean time, 4 would overwrite 
-it with the older values. Similar problem for a weird setup with 
-partitions in between (I dunno, might be possible with GPT or other 
-weirdness).
+Hi,
 
-I think option 2 or 3 is soundest.  Option 2 would have three separate 
-files of information, (right?), and there must be a pretty 
-straightforwards `dd` option to skip to the correct start position. 
-Option 3 would omit the "start position" file... but that file is really 
-cheap, maybe we'd better keep things simple for restorers and stick with 
-three separate files.(Or, we could do something weird like putting 
-start-position somewhere in the filename of the backup.)
+Here is a new version of the patch (the change log remains the same as=20
+in the original email).  The new version does not attempt to read from a=20
+floppy device in grub_util_biosdisk_open.  Indeed, on NetBSD, reading=20
+from the floppy device (e.g. cat /dev/fd0a) takes a _long_ time to abort=20
+when there is no floppy in the drive.
 
--Isaac
+With this patch (and with a few other changes [1] discussed here or on=20
+bug-grub), I could successfully install grub with grub-install on a USB=20
+stick (and then boot from it) on NetBSD 5.0 i386 and amd64.
+
+Regards,
+
+Gr=E9goire
+
+[1]=20
+http://pkgsrc-wip.cvs.sourceforge.net/viewvc/pkgsrc-wip/wip/grub2-current=
+/patches/
+
+--------------000708070809080700030001
+Content-Type: text/plain;
+ name="patch-grub-probe-netbsd"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline;
+ filename="patch-grub-probe-netbsd"
+
+--- util/getroot.c.orig	2009-12-29 00:43:31.000000000 +0100
++++ util/getroot.c
+@@ -266,8 +266,14 @@ find_root_device (const char *dir, dev_t
+ 	  char *cwd;
+ 
+ 	  cwd = xgetcwd ();
++#if defined(__NetBSD__)
++	  /* Convert this block device to its character (raw) device */
++	  res = xmalloc (strlen (cwd) + strlen (ent->d_name) + 3);
++	  sprintf (res, "%s/r%s", cwd, ent->d_name);
++#else
+ 	  res = xmalloc (strlen (cwd) + strlen (ent->d_name) + 2);
+ 	  sprintf (res, "%s/%s", cwd, ent->d_name);
++#endif
+ 	  strip_extra_slashes (res);
+ 	  free (cwd);
+ 
+--- util/grub-probe.c.orig	2009-12-29 00:43:31.000000000 +0100
++++ util/grub-probe.c
+@@ -111,7 +111,7 @@ probe (const char *path, char *device_na
+ 
+   if (path == NULL)
+     {
+-#if defined(__FreeBSD__) || defined(__FreeBSD_kernel__)
++#if defined(__FreeBSD__) || defined(__FreeBSD_kernel__) || defined(__NetBSD__)
+       if (! grub_util_check_char_device (device_name))
+         grub_util_error ("%s is not a character device.\n", device_name);
+ #else
+--- util/hostdisk.c.orig	2009-12-29 00:43:31.000000000 +0100
++++ util/hostdisk.c
+@@ -97,6 +97,15 @@ struct hd_geometry
+ # include <sys/disk.h>
+ #endif
+ 
++#if defined(__NetBSD__)
++# include <sys/ioctl.h>
++# include <sys/disklabel.h>    /* struct disklabel */
++# include <util.h>    /* getrawpartition */
++# ifndef RAW_FLOPPY_MAJOR
++#  define RAW_FLOPPY_MAJOR	9
++# endif /* ! RAW_FLOPPY_MAJOR */
++#endif
++
+ struct
+ {
+   char *drive;
+@@ -191,16 +200,20 @@ grub_util_biosdisk_open (const char *nam
+     return GRUB_ERR_NONE;
+   }
+ #elif defined(__linux__) || defined(__CYGWIN__) || defined(__FreeBSD__) || \
+-      defined(__FreeBSD_kernel__) || defined(__APPLE__)
++      defined(__FreeBSD_kernel__) || defined(__APPLE__) || defined(__NetBSD__)
+   {
++# if defined(__NetBSD__)
++    struct disklabel label;
++# else
+     unsigned long long nr;
++# endif
+     int fd;
+ 
+     fd = open (map[drive].device, O_RDONLY);
+     if (fd == -1)
+       return grub_error (GRUB_ERR_BAD_DEVICE, "cannot open `%s' while attempting to get disk size", map[drive].device);
+ 
+-# if defined(__FreeBSD__) || defined(__FreeBSD_kernel__) || defined(__APPLE__)
++# if defined(__FreeBSD__) || defined(__FreeBSD_kernel__) || defined(__APPLE__) || defined(__NetBSD__)
+     if (fstat (fd, &st) < 0 || ! S_ISCHR (st.st_mode))
+ # else
+     if (fstat (fd, &st) < 0 || ! S_ISBLK (st.st_mode))
+@@ -214,6 +227,11 @@ grub_util_biosdisk_open (const char *nam
+     if (ioctl (fd, DIOCGMEDIASIZE, &nr))
+ # elif defined(__APPLE__)
+     if (ioctl (fd, DKIOCGETBLOCKCOUNT, &nr))
++# elif defined(__NetBSD__)
++    /* Do not attempt to read from a floppy device as it may take a long
++       time before aborting if there is no floppy in the drive.  */
++    if ((major(st.st_rdev) == RAW_FLOPPY_MAJOR) ||
++	ioctl (fd, DIOCGDINFO, &label))
+ # else
+     if (ioctl (fd, BLKGETSIZE64, &nr))
+ # endif
+@@ -224,14 +242,16 @@ grub_util_biosdisk_open (const char *nam
+ 
+     close (fd);
+ 
+-#if defined (__APPLE__)
++# if defined (__APPLE__)
+     disk->total_sectors = nr;
+-#else
++# elif defined(__NetBSD__)
++    disk->total_sectors = label.d_secperunit;
++# else
+     disk->total_sectors = nr / 512;
+ 
+     if (nr % 512)
+       grub_util_error ("unaligned device size");
+-#endif
++# endif
+ 
+     grub_util_info ("the size of %s is %llu", name, disk->total_sectors);
+ 
+@@ -683,7 +703,7 @@ make_device_name (int drive, int dos_par
+     dos_part_str = xasprintf (",%d", dos_part + 1);
+ 
+   if (bsd_part >= 0)
+-    bsd_part_str = xasprintf (",%c", dos_part + 'a');
++    bsd_part_str = xasprintf (",%c", bsd_part + 'a');
+ 
+   ret = xasprintf ("%s%s%s", map[drive].drive,
+                    dos_part_str ? : "",
+@@ -853,6 +873,26 @@ convert_system_partition_to_system_disk 
+     }
+   return path;
+ 
++#elif defined(__NetBSD__)
++  /* NetBSD uses "/dev/r[wsc]d[0-9]+[a-z]".  */
++  char *path = xstrdup (os_dev);
++  if (strncmp ("/dev/rwd", path, 8) == 0 ||
++      strncmp ("/dev/rsd", path, 8) == 0 ||
++      strncmp ("/dev/rcd", path, 8) == 0)
++    {
++      char *q;
++      q = path + strlen(path) - 1;    /* last character */
++      if (grub_isalpha(*q) && grub_isdigit(*(q-1)))
++        {
++          int rawpart;
++          rawpart = getrawpartition();
++          if (rawpart < 0)
++            rawpart = 3;    /* default on i386 */
++          *q = 'a' + rawpart;
++        }
++    }
++  return path;
++
+ #else
+ # warning "The function `convert_system_partition_to_system_disk' might not work on your OS correctly."
+   return xstrdup (os_dev);
+@@ -923,7 +963,7 @@ grub_util_biosdisk_get_grub_dev (const c
+       == 0)
+     return make_device_name (drive, -1, -1);
+ 
+-#if defined(__FreeBSD__) || defined(__FreeBSD_kernel__) || defined(__APPLE__)
++#if defined(__FreeBSD__) || defined(__FreeBSD_kernel__) || defined(__APPLE__) || defined(__NetBSD__)
+   if (! S_ISCHR (st.st_mode))
+ #else
+   if (! S_ISBLK (st.st_mode))
+@@ -1107,6 +1147,133 @@ grub_util_biosdisk_get_grub_dev (const c
+     return make_device_name (drive, dos_part, bsd_part);
+   }
+ 
++#elif defined(__NetBSD__)
++  /* NetBSD uses "/dev/r[wsc]d[0-9]+[a-z]".  */
++  /* Adaptation of the Linux code above.
++     Here, get the start sector of a partition from the disklabel, and
++     compare it with each partition GRUB recognizes.  */
++  {
++    char *name;
++    grub_disk_t disk;
++    int fd;
++    struct disklabel label;
++    int index;
++    u_int32_t p_offset;
++    int dos_part = -1;
++    int bsd_part = -1;
++    auto int find_partition (grub_disk_t disk,
++			     const grub_partition_t partition);
++
++    int find_partition (grub_disk_t disk __attribute__ ((unused)),
++			const grub_partition_t partition)
++      {
++ 	struct grub_msdos_partition *pcdata = NULL;
++
++	if (strcmp (partition->partmap->name, "part_msdos") == 0)
++	  pcdata = partition->data;
++
++	if (pcdata)
++	  {
++	    if (pcdata->bsd_part < 0)
++	      grub_util_info ("DOS partition %d starts from %lu",
++			      pcdata->dos_part, partition->start);
++	    else
++	      grub_util_info ("BSD partition %d,%c starts from %lu",
++			      pcdata->dos_part, pcdata->bsd_part + 'a',
++			      partition->start);
++	  }
++	else
++	  {
++	      grub_util_info ("Partition %d starts from %lu",
++			      partition->index, partition->start);
++	  }
++
++	if (p_offset == partition->start)
++	  {
++	    if (pcdata)
++	      {
++		dos_part = pcdata->dos_part;
++		bsd_part = pcdata->bsd_part;
++	      }
++	    else
++	      {
++		dos_part = partition->index;
++		bsd_part = -1;
++	      }
++	    return 1;
++	  }
++
++	return 0;
++      }
++
++    name = make_device_name (drive, -1, -1);
++
++    /*
++     * Since os_dev and convert_system_partition_to_system_disk (os_dev) are
++     * different, we know that os_dev is of the form /dev/[wsc]d[0-9]+[a-z].
++     */
++
++    index = os_dev[strlen(os_dev) - 1] - 'a';
++
++    fd = open (os_dev, O_RDONLY);
++    if (fd == -1)
++      {
++	grub_error (GRUB_ERR_BAD_DEVICE, "cannot open `%s' while attempting to get disk label", os_dev);
++	free (name);
++	return 0;
++      }
++
++    if (ioctl (fd, DIOCGDINFO, &label))
++      {
++	grub_error (GRUB_ERR_BAD_DEVICE,
++		    "cannot get disk label of `%s'", os_dev);
++	close (fd);
++	free (name);
++	return 0;
++      }
++
++    close (fd);
++
++    if (index >= label.d_npartitions)
++      {
++	grub_error (GRUB_ERR_BAD_DEVICE,
++		    "no disk label entry for `%s'", os_dev);
++	close (fd);
++	free (name);
++	return 0;
++      }
++
++    p_offset = label.d_partitions[index].p_offset;
++    grub_util_info ("%s starts from %lu", os_dev, p_offset);
++
++    if (p_offset == 0)
++      return name;    /* use whole disk */
++
++    grub_util_info ("opening the device %s", name);
++    disk = grub_disk_open (name);
++    free (name);
++
++    if (! disk)
++      return 0;
++
++    grub_partition_iterate (disk, find_partition);
++    if (grub_errno != GRUB_ERR_NONE)
++      {
++	grub_disk_close (disk);
++	return 0;
++      }
++
++    if (dos_part < 0)
++      {
++	grub_disk_close (disk);
++	grub_error (GRUB_ERR_BAD_DEVICE,
++		    "cannot find the partition of `%s'", os_dev);
++	return 0;
++      }
++
++    return make_device_name (drive, dos_part, bsd_part);
++  }
++
+ #else
+ # warning "The function `grub_util_biosdisk_get_grub_dev' might not work on your OS correctly."
+   return make_device_name (drive, -1, -1);
+
+--------------000708070809080700030001--
 
 
