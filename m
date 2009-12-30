@@ -1,44 +1,60 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NQ02v-0005uf-M7
-	for mharc-grub-devel@gnu.org; Wed, 30 Dec 2009 10:01:09 -0500
+	id 1NQ3I0-0001zr-5K
+	for mharc-grub-devel@gnu.org; Wed, 30 Dec 2009 13:28:56 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NQ02u-0005u6-B2
-	for grub-devel@gnu.org; Wed, 30 Dec 2009 10:01:08 -0500
+	id 1NQ3Hy-0001zc-7o
+	for grub-devel@gnu.org; Wed, 30 Dec 2009 13:28:54 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NQ02p-0005tP-5J
-	for grub-devel@gnu.org; Wed, 30 Dec 2009 10:01:08 -0500
-Received: from [199.232.76.173] (port=34401 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NQ02o-0005tL-W0
-	for grub-devel@gnu.org; Wed, 30 Dec 2009 10:01:03 -0500
-Received: from iona.labri.fr ([147.210.8.143]:38809)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <gregoire.sutre@labri.fr>) id 1NQ02o-0006pS-At
-	for grub-devel@gnu.org; Wed, 30 Dec 2009 10:01:02 -0500
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by iona.labri.fr (Postfix) with ESMTP id 1DC0B36B7A
-	for <grub-devel@gnu.org>; Wed, 30 Dec 2009 16:01:01 +0100 (CET)
-X-Virus-Scanned: amavisd-new at labri.fr
-Received: from iona.labri.fr ([127.0.0.1])
-	by localhost (iona.labri.fr [127.0.0.1]) (amavisd-new, port 10027)
-	with LMTP id P1MUCGWJJ0C7 for <grub-devel@gnu.org>;
-	Wed, 30 Dec 2009 16:01:01 +0100 (CET)
-Received: from [192.168.1.50] (c2433-1-88-160-112-182.fbx.proxad.net
-	[88.160.112.182])
-	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
-	(Client did not present a certificate)
-	by iona.labri.fr (Postfix) with ESMTP id E225D36B4E
-	for <grub-devel@gnu.org>; Wed, 30 Dec 2009 16:01:00 +0100 (CET)
-Message-ID: <4B3B6B2D.70503@labri.fr>
-Date: Wed, 30 Dec 2009 16:01:01 +0100
-From: =?ISO-8859-1?Q?Gr=E9goire_Sutre?= <gregoire.sutre@labri.fr>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20090707)
+	id 1NQ3Hs-0001yK-NK
+	for grub-devel@gnu.org; Wed, 30 Dec 2009 13:28:52 -0500
+Received: from [199.232.76.173] (port=43664 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NQ3Hs-0001y5-Hj
+	for grub-devel@gnu.org; Wed, 30 Dec 2009 13:28:48 -0500
+Received: from mail-fx0-f228.google.com ([209.85.220.228]:49761)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <phcoder@gmail.com>) id 1NQ3Hs-0001aZ-35
+	for grub-devel@gnu.org; Wed, 30 Dec 2009 13:28:48 -0500
+Received: by fxm28 with SMTP id 28so3523215fxm.26
+	for <grub-devel@gnu.org>; Wed, 30 Dec 2009 10:28:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:x-enigmail-version:content-type;
+	bh=nJwin6QI6ulyiM7dVtJ67YGIz1tcQu4b2CHpvvC3ix8=;
+	b=OJKyEZwtpu0SplXPHOIZ9YHAfSJeCkSDxcfEhyYjisMZbORv4KDxHJwJKrg0YYgzVn
+	SuS9frVWV5tfPVOpgCUHd0nXPC0SsrI6pFNubQ78bDcQ5fzoaiRmmAXaVyizRRRhRhj3
+	5ayZ3ZjmPxA/JwPUckLMDn+yxtux1yWdJFdxs=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	b=fz40o+R7AWVBIox331rozCX+pMQG6JOBd2lQ5+Ak4F1XuUIUaNbuFHkRrCuKCYccrj
+	RKj11DRUX7XhG7I3pvZIMSk/tBZXkFq8smx2RuhII9au+Spzoyw1375IQWjJu3fi2KiT
+	7MPapslfDYyN6IflG0O84eqkQ/vBhz/3bPnTY=
+Received: by 10.87.68.28 with SMTP id v28mr24246258fgk.38.1262197725440;
+	Wed, 30 Dec 2009 10:28:45 -0800 (PST)
+Received: from debian.bg45.phnet (55-154.2-85.cust.bluewin.ch [85.2.154.55])
+	by mx.google.com with ESMTPS id e11sm32100613fga.14.2009.12.30.10.28.43
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Wed, 30 Dec 2009 10:28:43 -0800 (PST)
+Message-ID: <4B3B9BD4.3090800@gmail.com>
+Date: Wed, 30 Dec 2009 19:28:36 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
 MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Config file generation failure on Linux
+References: <4B157A71.5060402@gmail.com>
+	<4B157B51.2060402@gmail.com>	<4B1582CD.2020906@gmail.com>
+	<4B159518.8060709@gmail.com>	<4B15A877.1080604@gmail.com>
+	<4B171489.4050009@gmail.com>	<4B17A304.5000204@gmail.com>	<ea1996ba0912282027t6e7aef96q8d4d00ebd58b9417@mail.gmail.com>	<4B398DD5.3070804@gmail.com>
+	<ea1996ba0912282127l17bc365di41958c22750d250@mail.gmail.com>
+In-Reply-To: <ea1996ba0912282127l17bc365di41958c22750d250@mail.gmail.com>
+X-Enigmail-Version: 0.95.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig96F7696CE75949722CB3B37F"
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: grub.info
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,51 +67,106 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 30 Dec 2009 15:01:08 -0000
+X-List-Received-Date: Wed, 30 Dec 2009 18:28:54 -0000
 
-Hi,
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig96F7696CE75949722CB3B37F
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Config file generation with grub-mkconfig fails on Linux when grub is=20
-not installed in the same prefix as gettext, since the script=20
-util/grub.d/10_linux.in contains:
+Bruce O. Benson wrote:
+>
+>
+> 2009/12/29 Bruce Dubbs <bruce.dubbs@gmail.com
+> <mailto:bruce.dubbs@gmail.com>>
+>
+>     Bruce O. Benson wrote:
+>
+>                 I have examined the hierarchy of the manual and it
+>                 currently has the
+>                 structure below.  I also did some research and propose
+>                 a different
+>                 layout, also shown below.
+>
+>
+>         The current layout of the grub2 manual is actually here:
+>
+>         http://grub.enbug.org/Manual
+>
+>
+>     >From one Bruce to another:
+>
+>     The content of bzr trunk/docs has a file, grub.texi.  Line 6 says:
+>
+>      @settitle GNU GRUB Manual @value{VERSION}
+>
+>     The wiki is indeed helpful, but not the official GRUB Manual.
+>      Both 'Manuals' are terribly incomplete.
+>     =20
+>
+>
+> Yes Bruce, I certainly stand corrected.  My post probably sounded more
+> presumptuous than helpful.
+>
+> If I:
+> - ...merged the contents of both existing documents into a new one...
+> - ...that adhered to the outline you enumerated...
+> - ...assigned copyright to FSF...
+> - ...rendered in texi, html, and pdf.
+>
+> ...Would that be useful for someone to check in to trunk/docs?  I
+> don't wanna get deep into a piece of work like that if it's not wanted.=
 
-. ${bindir}/gettext.sh
+>
+Be careful when merging with documents from wiki. Don't use content
+written by someone else. Histors of http://grub.enbug.org/Manual lists
+only 100 last revisions. It contains only you, Felix, chernomor
+<http://grub.enbug.org/chernomor>, Karl Kashofer and Chris Kandle.
+Assuming you sign copyright assignment then:
+-chernomor's contribution is just wrong
+-Karl's contribution is a link to another document
+So these 2 should be just removed
+Chris' edit is correct but copyright-insignificant so it should be kept
+and needs no assignment
+Unfortunately I was unable to check revision prior to r48
+>
+> Yours,
+> Bruce
+> --=20
+> Bruce O. Benson, mailto:bbenson@gmail.com <mailto:bbenson@gmail.com> |
+> http://www.tux.org
+> Donating spare CPU to science: Folding@home Team Debian (#2019)
+>
+> -----------------------------------------------------------------------=
+-
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>  =20
 
-A possible patch is given below, but there are surely other ways to deal=20
-with it.  The patch simply falls back to echo instead of gettext if the=20
-gettext binary cannot be found.
 
-Thanks for your time,
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
 
-Gr=E9goire
 
---- util/grub.d/10_linux.in.orig	2009-12-30 15:37:01.000000000 +0100
-+++ util/grub.d/10_linux.in
-@@ -22,7 +22,12 @@ bindir=3D@bindir@
-  libdir=3D@libdir@
-  . ${libdir}/grub/grub-mkconfig_lib
 
--. ${bindir}/gettext.sh
-+if $(which gettext >/dev/null 2>/dev/null) ; then
-+  gettext=3D"gettext"
-+else
-+  gettext=3D"echo"
-+fi
-+
-  export TEXTDOMAIN=3D@PACKAGE@
-  export TEXTDOMAINDIR=3D@localedir@
+--------------enig96F7696CE75949722CB3B37F
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
-@@ -54,9 +59,9 @@ linux_entry ()
-    recovery=3D"$3"
-    args=3D"$4"
-    if ${recovery} ; then
--    title=3D"$(gettext "%s, with Linux %s (recovery mode)")"
-+    title=3D"$(${gettext} "%s, with Linux %s (recovery mode)")"
-    else
--    title=3D"$(gettext "%s, with Linux %s")"
-+    title=3D"$(${gettext} "%s, with Linux %s")"
-    fi
-    printf "menuentry \"${title}\" {\n" "${os}" "${version}"
-    if [ -z "${prepare_boot_cache}" ]; then
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.10 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
+
+iF4EAREKAAYFAks7m9oACgkQNak7dOguQgkJ3AD7BZ9x8mG2qNqZbDhUIv0cXbIy
+eEQQfe/mq7wGAAI/yw8A/3fvxQX2tJPkF21lfbMZHjZX/Y+iYb+B6aPHkdyrdKk/
+=aGFm
+-----END PGP SIGNATURE-----
+
+--------------enig96F7696CE75949722CB3B37F--
 
 
