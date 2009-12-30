@@ -1,44 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NQ6fA-0006HJ-72
-	for mharc-grub-devel@gnu.org; Wed, 30 Dec 2009 17:05:04 -0500
+	id 1NQ84y-0007yd-EQ
+	for mharc-grub-devel@gnu.org; Wed, 30 Dec 2009 18:35:48 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NQ6f8-0006Fv-Gd
-	for grub-devel@gnu.org; Wed, 30 Dec 2009 17:05:02 -0500
+	id 1NQ84w-0007yQ-TO
+	for grub-devel@gnu.org; Wed, 30 Dec 2009 18:35:46 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NQ6f3-0006EY-L4
-	for grub-devel@gnu.org; Wed, 30 Dec 2009 17:05:01 -0500
-Received: from [199.232.76.173] (port=45766 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NQ6f3-0006EV-Ez
-	for grub-devel@gnu.org; Wed, 30 Dec 2009 17:04:57 -0500
-Received: from iona.labri.fr ([147.210.8.143]:52211)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <gregoire.sutre@labri.fr>) id 1NQ6f3-0003kj-04
-	for grub-devel@gnu.org; Wed, 30 Dec 2009 17:04:57 -0500
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by iona.labri.fr (Postfix) with ESMTP id 5851F36B7A
-	for <grub-devel@gnu.org>; Wed, 30 Dec 2009 23:04:55 +0100 (CET)
-X-Virus-Scanned: amavisd-new at labri.fr
-Received: from iona.labri.fr ([127.0.0.1])
-	by localhost (iona.labri.fr [127.0.0.1]) (amavisd-new, port 10027)
-	with LMTP id E4TyjnKbKNSY for <grub-devel@gnu.org>;
-	Wed, 30 Dec 2009 23:04:55 +0100 (CET)
-Received: from [192.168.1.108] (c2433-1-88-160-112-182.fbx.proxad.net
-	[88.160.112.182])
-	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
-	(Client did not present a certificate)
-	by iona.labri.fr (Postfix) with ESMTP id 133B536B74
-	for <grub-devel@gnu.org>; Wed, 30 Dec 2009 23:04:55 +0100 (CET)
-Message-ID: <4B3BCE86.2050005@labri.fr>
-Date: Wed, 30 Dec 2009 23:04:54 +0100
-From: =?ISO-8859-1?Q?Gr=E9goire_Sutre?= <gregoire.sutre@labri.fr>
-Organization: CNRS / LaBRI
-User-Agent: Thunderbird 2.0.0.23 (X11/20091027)
+	id 1NQ84r-0007xv-EI
+	for grub-devel@gnu.org; Wed, 30 Dec 2009 18:35:45 -0500
+Received: from [199.232.76.173] (port=35133 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NQ84r-0007xs-8Z
+	for grub-devel@gnu.org; Wed, 30 Dec 2009 18:35:41 -0500
+Received: from mail-yx0-f191.google.com ([209.85.210.191]:46133)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bbenson@gmail.com>) id 1NQ84q-0002Ws-Sm
+	for grub-devel@gnu.org; Wed, 30 Dec 2009 18:35:41 -0500
+Received: by yxe29 with SMTP id 29so35107267yxe.14
+	for <grub-devel@gnu.org>; Wed, 30 Dec 2009 15:35:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type;
+	bh=lnyymTqw3nPCeJm0qo1RrtWYbECrZtI9Kgm8BZKU9BA=;
+	b=ULlpO4RxAnqDJGpG7MS0WVFOnPJP/JdTP8QC3APrmDhw1extaN12fw70rJh+hg3ooC
+	HPfWDm0TDbpJjKRWJ4ngXItCck8YBmIwbuTX8173qdBgs+uiz5c2GI8C3VqV3qY7+K5r
+	gS1nl/4+wf14E6EvcXR2K7sqC7NFly09v6eWE=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type;
+	b=tTrHNUvAVfQPQtU2EWaOWXUxX36HI2KWh344bOg9aYadDXm7JNjWQm3kPdV7C5RY3I
+	hihI49W7atu/gMERUF1tbkpAXsGmQh1xYXDiO4qfS5KLwyneyuk3I4vXfEpMDryIlOl9
+	exMxcmAaDuIxy6amGR0AuGlG/sHQftNVrizwc=
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="------------030401060304070003020106"
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: [PATCH] Handling of TARGET_IMG_LDFLAGS_AC in configure (bug #28335)
+Received: by 10.100.246.25 with SMTP id t25mr15128226anh.4.1262216139977; Wed, 
+	30 Dec 2009 15:35:39 -0800 (PST)
+In-Reply-To: <4B3B9BD4.3090800@gmail.com>
+References: <4B157A71.5060402@gmail.com> <4B1582CD.2020906@gmail.com>
+	<4B159518.8060709@gmail.com> <4B15A877.1080604@gmail.com>
+	<4B171489.4050009@gmail.com> <4B17A304.5000204@gmail.com>
+	<ea1996ba0912282027t6e7aef96q8d4d00ebd58b9417@mail.gmail.com>
+	<4B398DD5.3070804@gmail.com>
+	<ea1996ba0912282127l17bc365di41958c22750d250@mail.gmail.com>
+	<4B3B9BD4.3090800@gmail.com>
+Date: Wed, 30 Dec 2009 18:35:39 -0500
+Message-ID: <ea1996ba0912301535o358544bbq81f8982fe6a2a6f8@mail.gmail.com>
+From: "Bruce O. Benson" <bbenson@gmail.com>
+To: grub-devel@gnu.org
+Content-Type: multipart/alternative; boundary=0016e68deb35a73593047bfa98cc
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: grub.info
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,83 +59,101 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 30 Dec 2009 22:05:02 -0000
+X-List-Received-Date: Wed, 30 Dec 2009 23:35:47 -0000
 
-This is a multi-part message in MIME format.
---------------030401060304070003020106
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+--0016e68deb35a73593047bfa98cc
+Content-Type: text/plain; charset=ISO-8859-7
 Content-Transfer-Encoding: quoted-printable
 
-Hi,
+2009/12/30 Vladimir '=F6-coder/phcoder' Serbinenko <phcoder@gmail.com>
 
-The following patch fixes bug report #28335.
+>
+> Bruce O. Benson wrote:
+> >
+> > ...Would that be useful for someone to check in to trunk/docs?  I
+> > don't wanna get deep into a piece of work like that if it's not wanted.
+> >
+> Be careful when merging with documents from wiki. Don't use content
+> written by someone else. Histors of http://grub.enbug.org/Manual lists
+> only 100 last revisions. It contains only you, Felix, chernomor
+> <http://grub.enbug.org/chernomor>, Karl Kashofer and Chris Kandle.
+> Assuming you sign copyright assignment then:
+> -chernomor's contribution is just wrong
+> -Karl's contribution is a link to another document
+> So these 2 should be just removed
+> Chris' edit is correct but copyright-insignificant so it should be kept
+> and needs no assignment
+> Unfortunately I was unable to check revision prior to r48
+>
 
-http://savannah.gnu.org/bugs/?28335
+It would be unfortunate to lose the names.
 
-The definitions and uses of TARGET_IMG_LDFLAGS_AC have been changed so=20
-that, in all cases, a number is supposed to be appended to it.
+OK I'm going to:
+- insert statements of assignment for myself in the history log.
+- insert a contributors section at the end.
+- name the authors collectively as "GRUB Documentation Contributors"
+- Insert an invariant version of the FDL, according to the FDL howto.
+- insert a statement indicating contributions presume assignment of
+copyright to FSF.  This is specifically due to to GRUB being an FSF
+project.  Anybody else can change that.
+- insert a statement encouraging contribution and addition of author names
+to the contributions section so names are not lost.
+- insert other relevant FSF doc recommendations
+- supporting texinfo in wiki comment
 
-In particular, in the case where a linker script if present (lines=20
-311-314), the definition of TARGET_IMG_LDFLAGS_AC is now the same as the=20
-definition of TARGET_IMG_LDFLAGS.
+If the brz repo guys want to use another manual, then perhaps the wiki page
+could be moved to "QuickStart" or something fitting.
 
-Best regards,
+My Best,
+Bruce
 
-Gr=E9goire
+--0016e68deb35a73593047bfa98cc
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
---------------030401060304070003020106
-Content-Type: text/plain;
- name="ChangeLog-configure-LDFLAGS_AC"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline;
- filename="ChangeLog-configure-LDFLAGS_AC"
+<br><br><div class=3D"gmail_quote">2009/12/30 Vladimir &#39;=CF=86-coder/ph=
+coder&#39; Serbinenko <span dir=3D"ltr">&lt;<a href=3D"mailto:phcoder@gmail=
+.com">phcoder@gmail.com</a>&gt;</span><br><blockquote class=3D"gmail_quote"=
+ style=3D"border-left: 1px solid rgb(204, 204, 204); margin: 0pt 0pt 0pt 0.=
+8ex; padding-left: 1ex;">
+<br><div class=3D"im">Bruce O. Benson wrote:<br>
+&gt;<br>
+&gt; ...Would that be useful for someone to check in to trunk/docs? =C2=A0I=
+<br>
+&gt; don&#39;t wanna get deep into a piece of work like that if it&#39;s no=
+t wanted.<br>
+&gt;<br>
+</div>Be careful when merging with documents from wiki. Don&#39;t use conte=
+nt<br>
+written by someone else. Histors of <a href=3D"http://grub.enbug.org/Manual=
+" target=3D"_blank">http://grub.enbug.org/Manual</a> lists<br>
+only 100 last revisions. It contains only you, Felix, chernomor<br>
+&lt;<a href=3D"http://grub.enbug.org/chernomor" target=3D"_blank">http://gr=
+ub.enbug.org/chernomor</a>&gt;, Karl Kashofer and Chris Kandle.<br>
+Assuming you sign copyright assignment then:<br>
+-chernomor&#39;s contribution is just wrong<br>
+-Karl&#39;s contribution is a link to another document<br>
+So these 2 should be just removed<br>
+Chris&#39; edit is correct but copyright-insignificant so it should be kept=
+<br>
+and needs no assignment<br>
+Unfortunately I was unable to check revision prior to r48<br></blockquote><=
+div><br>It would be unfortunate to lose the names.<br><br>OK I&#39;m going =
+to:<br>- insert statements of assignment for myself in the history log.<br>
+- insert a contributors section at the end.<br>- name the authors collectiv=
+ely as &quot;GRUB Documentation Contributors&quot;<br>- Insert an invariant=
+ version of the FDL, according to the FDL howto. <br>- insert a statement i=
+ndicating contributions presume assignment of copyright to FSF.=C2=A0 This =
+is specifically due to to GRUB being an FSF project.=C2=A0 Anybody else can=
+ change that.<br>
+- insert a statement encouraging contribution and addition of author names =
+to the contributions section so names are not lost.=C2=A0 <br>- insert othe=
+r relevant FSF doc recommendations<br>- supporting texinfo in wiki comment<=
+br>
+<br>If the brz repo guys want to use another manual, then perhaps the wiki =
+page could be moved to &quot;QuickStart&quot; or something fitting.<br><br>=
+My Best,<br>Bruce<br></div></div>
 
-2009-12-30 Gregoire Sutre  <gregoire.sutre@labri.fr>
-
-	* configure.ac: all definitions and uses of TARGET_IMG_LDFLAGS_AC now
-	expect a number appended to it.
-	* acinclude.m4 (grub_PROG_OBJCOPY_ABSOLUTE): ${TARGET_IMG_LDFLAGS_AC}
-	expects a number appended to it.
-
---------------030401060304070003020106
-Content-Type: text/plain;
- name="patch-configure-LDFLAGS_AC"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline;
- filename="patch-configure-LDFLAGS_AC"
-
---- acinclude.m4.orig	2009-12-30 22:05:08.000000000 +0100
-+++ acinclude.m4	2009-12-30 21:56:05.000000000 +0100
-@@ -93,7 +93,7 @@
- fi
- grub_cv_prog_objcopy_absolute=yes
- for link_addr in 0x2000 0x8000 0x7C00; do
--  if AC_TRY_COMMAND([${CC-cc} ${CFLAGS} -nostdlib ${TARGET_IMG_LDFLAGS_AC} -Wl,-Ttext -Wl,$link_addr conftest.o -o conftest.exec]); then :
-+  if AC_TRY_COMMAND([${CC-cc} ${CFLAGS} -nostdlib ${TARGET_IMG_LDFLAGS_AC}$link_addr conftest.o -o conftest.exec]); then :
-   else
-     AC_MSG_ERROR([${CC-cc} cannot link at address $link_addr])
-   fi
---- configure.ac.orig	2009-12-30 22:34:06.000000000 +0100
-+++ configure.ac	2009-12-30 22:37:04.000000000 +0100
-@@ -311,7 +311,7 @@
- if test -f "${srcdir}/conf/${target_cpu}-${platform}-${host_os}-img-ld.sc"; then
-   TARGET_IMG_LDSCRIPT='$(top_srcdir)'"/conf/${target_cpu}-${platform}-${host_os}-img-ld.sc"
-   TARGET_IMG_LDFLAGS="-Wl,-T${TARGET_IMG_LDSCRIPT}  -Wl,-Ttext,"
--  TARGET_IMG_LDFLAGS_AC="-Wl,-T${srcdir}/conf/${target_cpu}-${platform}-${host_os}-img-ld.sc"
-+  TARGET_IMG_LDFLAGS_AC="-Wl,-T${srcdir}/conf/${target_cpu}-${platform}-${host_os}-img-ld.sc  -Wl,-Ttext,"
- else
-   TARGET_IMG_LDSCRIPT=
-   TARGET_IMG_LDFLAGS='-Wl,-N  -Wl,-Ttext,'
-@@ -446,7 +446,7 @@
- if test "x$target_cpu" = xi386; then
-   if test ! -z "$TARGET_IMG_LDSCRIPT"; then
-     # Check symbols provided by linker script.
--    CFLAGS="$TARGET_CFLAGS -nostdlib $TARGET_IMG_LDFLAGS_AC -Wl,-Ttext,8000,--defsym,___main=0x8100"
-+    CFLAGS="$TARGET_CFLAGS -nostdlib ${TARGET_IMG_LDFLAGS_AC}8000,--defsym,___main=0x8100"
-   fi
-   if test "x$TARGET_APPLE_CC" != x1 ; then
-     grub_CHECK_BSS_START_SYMBOL
-
---------------030401060304070003020106--
+--0016e68deb35a73593047bfa98cc--
 
 
