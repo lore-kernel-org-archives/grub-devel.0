@@ -1,45 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NPw1T-0000kn-Me
-	for mharc-grub-devel@gnu.org; Wed, 30 Dec 2009 05:43:23 -0500
+	id 1NQ02v-0005uf-M7
+	for mharc-grub-devel@gnu.org; Wed, 30 Dec 2009 10:01:09 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NPw1R-0000kL-Bm
-	for grub-devel@gnu.org; Wed, 30 Dec 2009 05:43:21 -0500
+	id 1NQ02u-0005u6-B2
+	for grub-devel@gnu.org; Wed, 30 Dec 2009 10:01:08 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NPw1M-0000hD-4G
-	for grub-devel@gnu.org; Wed, 30 Dec 2009 05:43:20 -0500
-Received: from [199.232.76.173] (port=43176 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NPw1L-0000h4-Ua
-	for grub-devel@gnu.org; Wed, 30 Dec 2009 05:43:16 -0500
-Received: from moutng.kundenserver.de ([212.227.126.187]:54080)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1NPw1L-0006kT-PC
-	for grub-devel@gnu.org; Wed, 30 Dec 2009 05:43:16 -0500
-Received: from [85.180.28.2] (e180028002.adsl.alicedsl.de [85.180.28.2])
-	by mrelayeu.kundenserver.de (node=mreu0) with ESMTP (Nemesis)
-	id 0LwVKN-1O1mXf29ex-017wH3; Wed, 30 Dec 2009 11:43:12 +0100
-From: Felix Zielcke <fzielcke@z-51.de>
+	id 1NQ02p-0005tP-5J
+	for grub-devel@gnu.org; Wed, 30 Dec 2009 10:01:08 -0500
+Received: from [199.232.76.173] (port=34401 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NQ02o-0005tL-W0
+	for grub-devel@gnu.org; Wed, 30 Dec 2009 10:01:03 -0500
+Received: from iona.labri.fr ([147.210.8.143]:38809)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <gregoire.sutre@labri.fr>) id 1NQ02o-0006pS-At
+	for grub-devel@gnu.org; Wed, 30 Dec 2009 10:01:02 -0500
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by iona.labri.fr (Postfix) with ESMTP id 1DC0B36B7A
+	for <grub-devel@gnu.org>; Wed, 30 Dec 2009 16:01:01 +0100 (CET)
+X-Virus-Scanned: amavisd-new at labri.fr
+Received: from iona.labri.fr ([127.0.0.1])
+	by localhost (iona.labri.fr [127.0.0.1]) (amavisd-new, port 10027)
+	with LMTP id P1MUCGWJJ0C7 for <grub-devel@gnu.org>;
+	Wed, 30 Dec 2009 16:01:01 +0100 (CET)
+Received: from [192.168.1.50] (c2433-1-88-160-112-182.fbx.proxad.net
+	[88.160.112.182])
+	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
+	(Client did not present a certificate)
+	by iona.labri.fr (Postfix) with ESMTP id E225D36B4E
+	for <grub-devel@gnu.org>; Wed, 30 Dec 2009 16:01:00 +0100 (CET)
+Message-ID: <4B3B6B2D.70503@labri.fr>
+Date: Wed, 30 Dec 2009 16:01:01 +0100
+From: =?ISO-8859-1?Q?Gr=E9goire_Sutre?= <gregoire.sutre@labri.fr>
+User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20090707)
+MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-In-Reply-To: <ea1996ba0912291839i3990dee1q76c56cf03af750d2@mail.gmail.com>
-References: <4B157A71.5060402@gmail.com> <4B1582CD.2020906@gmail.com>
-	<4B159518.8060709@gmail.com> <4B15A877.1080604@gmail.com>
-	<4B171489.4050009@gmail.com> <4B17A304.5000204@gmail.com>
-	<ea1996ba0912282027t6e7aef96q8d4d00ebd58b9417@mail.gmail.com>
-	<4B398DD5.3070804@gmail.com>
-	<ea1996ba0912282127l17bc365di41958c22750d250@mail.gmail.com>
-	<4B3A2230.7020200@gmail.com>
-	<ea1996ba0912291839i3990dee1q76c56cf03af750d2@mail.gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Date: Wed, 30 Dec 2009 11:43:11 +0100
-Message-ID: <1262169791.2728.1.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.29.3.2 
-Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX1/MWM4gLSBimL7CP5RL7Bx3j3qi/jqopqsWInz
-	lNO1+KXGU4y3+EGmSNNw1j6qs2ff67GBYZLF8hYwEMM0f8L8xh
-	qhmQYSqJBJWs+RU+daIwA==
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: grub.info
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Config file generation failure on Linux
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,21 +51,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 30 Dec 2009 10:43:21 -0000
+X-List-Received-Date: Wed, 30 Dec 2009 15:01:08 -0000
 
-Am Dienstag, den 29.12.2009, 21:39 -0500 schrieb Bruce O. Benson:
+Hi,
 
-> 
-> Someone on the list can chime in if they want and are able to check my
-> work in to svn (in whole or part).  Then I can release copyright.
+Config file generation with grub-mkconfig fails on Linux when grub is=20
+not installed in the same prefix as gettext, since the script=20
+util/grub.d/10_linux.in contains:
 
-It works the other way. You have to first assign copyright to FSF before
-we can commit your things to Bazaar, if they're copyright relevant. (We
-don't use anymore SVN now for a long time.)
+. ${bindir}/gettext.sh
 
--- 
-Felix Zielcke
-Proud Debian Maintainer and GNU GRUB developer
+A possible patch is given below, but there are surely other ways to deal=20
+with it.  The patch simply falls back to echo instead of gettext if the=20
+gettext binary cannot be found.
 
+Thanks for your time,
+
+Gr=E9goire
+
+--- util/grub.d/10_linux.in.orig	2009-12-30 15:37:01.000000000 +0100
++++ util/grub.d/10_linux.in
+@@ -22,7 +22,12 @@ bindir=3D@bindir@
+  libdir=3D@libdir@
+  . ${libdir}/grub/grub-mkconfig_lib
+
+-. ${bindir}/gettext.sh
++if $(which gettext >/dev/null 2>/dev/null) ; then
++  gettext=3D"gettext"
++else
++  gettext=3D"echo"
++fi
++
+  export TEXTDOMAIN=3D@PACKAGE@
+  export TEXTDOMAINDIR=3D@localedir@
+
+@@ -54,9 +59,9 @@ linux_entry ()
+    recovery=3D"$3"
+    args=3D"$4"
+    if ${recovery} ; then
+-    title=3D"$(gettext "%s, with Linux %s (recovery mode)")"
++    title=3D"$(${gettext} "%s, with Linux %s (recovery mode)")"
+    else
+-    title=3D"$(gettext "%s, with Linux %s")"
++    title=3D"$(${gettext} "%s, with Linux %s")"
+    fi
+    printf "menuentry \"${title}\" {\n" "${os}" "${version}"
+    if [ -z "${prepare_boot_cache}" ]; then
 
 
