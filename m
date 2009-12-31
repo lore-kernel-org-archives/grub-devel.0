@@ -1,40 +1,54 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NQOJ1-0008Nd-5G
-	for mharc-grub-devel@gnu.org; Thu, 31 Dec 2009 11:55:23 -0500
+	id 1NQPOV-0001wU-72
+	for mharc-grub-devel@gnu.org; Thu, 31 Dec 2009 13:05:07 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NQOJ0-0008NF-1F
-	for grub-devel@gnu.org; Thu, 31 Dec 2009 11:55:22 -0500
+	id 1NQPOU-0001wH-3B
+	for grub-devel@gnu.org; Thu, 31 Dec 2009 13:05:06 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NQOIv-0008L8-BS
-	for grub-devel@gnu.org; Thu, 31 Dec 2009 11:55:21 -0500
-Received: from [199.232.76.173] (port=33360 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NQOIv-0008Ky-6T
-	for grub-devel@gnu.org; Thu, 31 Dec 2009 11:55:17 -0500
-Received: from smtp4-g21.free.fr ([212.27.42.4]:49958)
+	id 1NQPOP-0001ux-H7
+	for grub-devel@gnu.org; Thu, 31 Dec 2009 13:05:05 -0500
+Received: from [199.232.76.173] (port=35137 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NQPOP-0001ut-BY
+	for grub-devel@gnu.org; Thu, 31 Dec 2009 13:05:01 -0500
+Received: from mail-yw0-f177.google.com ([209.85.211.177]:47839)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <blusseau@zetam.org>) id 1NQOIu-0007O4-8H
-	for grub-devel@gnu.org; Thu, 31 Dec 2009 11:55:16 -0500
-Received: from smtp4-g21.free.fr (localhost [127.0.0.1])
-	by smtp4-g21.free.fr (Postfix) with ESMTP id 008CA4C8146
-	for <grub-devel@gnu.org>; Thu, 31 Dec 2009 17:55:12 +0100 (CET)
-Received: from yves.private.network (mar06-2-88-175-100-234.fbx.proxad.net
-	[88.175.100.234])
-	by smtp4-g21.free.fr (Postfix) with ESMTP id 04AB94C80FF
-	for <grub-devel@gnu.org>; Thu, 31 Dec 2009 17:55:10 +0100 (CET)
-Received: from yves.private.network (localhost [127.0.0.1])
-	by yves.private.network (Postfix) with ESMTP id 9FB3C265FAE
-	for <grub-devel@gnu.org>; Thu, 31 Dec 2009 17:55:09 +0100 (CET)
-Mime-Version: 1.0
-Content-Type: multipart/mixed; boundary=MIMEBOUNDARY
+	(envelope-from <bbenson@gmail.com>) id 1NQPOP-0005pn-4r
+	for grub-devel@gnu.org; Thu, 31 Dec 2009 13:05:01 -0500
+Received: by ywh7 with SMTP id 7so3540561ywh.24
+	for <grub-devel@gnu.org>; Thu, 31 Dec 2009 10:05:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type;
+	bh=4BsjrarYF6dGmGGaU7P967I6BQaYO5GxIlaR/2kLj60=;
+	b=g8cY43gnTvk4Hf3IM6DS2ChlWzB7dbw+tAEMzJOkxK118BAdz5SmX08oE9oyOwS7Jm
+	I6Zbo3xiFAO3BnMRghHCyIFi2z4U49eOSakkKqPTzlD7Hnh65xotx1sHvrcEof95UiD9
+	HdEHWegLJ9N641hl52Xn99MhAo6yEUqRRhGFI=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type;
+	b=UGcUN/QgrEcOm0PWr4ajPI6bqsns/sPgpAFqLLJuk+u3mjeP9vFYAoWKm6p/w+eR9V
+	rUBk/kikJ4sqmRDbAMImIuNts363VCn17h1qvMVxZm47bBq4Uew0jz7sHKjE5fJRwucC
+	M4C/3AsG8bCnA2GpM8PNzN9oFfDfNzlORa+Ac=
+MIME-Version: 1.0
+Received: by 10.101.175.8 with SMTP id c8mr4908902anp.30.1262282687583; Thu, 
+	31 Dec 2009 10:04:47 -0800 (PST)
+In-Reply-To: <4B3C8A19.90603@gmail.com>
+References: <4B157A71.5060402@gmail.com> <4B17A304.5000204@gmail.com>
+	<ea1996ba0912282027t6e7aef96q8d4d00ebd58b9417@mail.gmail.com>
+	<4B398DD5.3070804@gmail.com>
+	<ea1996ba0912282127l17bc365di41958c22750d250@mail.gmail.com>
+	<4B3B9BD4.3090800@gmail.com>
+	<ea1996ba0912301535o358544bbq81f8982fe6a2a6f8@mail.gmail.com>
+	<4B3BE74F.1090403@gmail.com>
+	<ea1996ba0912301630rd53524fu9c13ae52d1d5cb5d@mail.gmail.com>
+	<4B3C8A19.90603@gmail.com>
+Date: Thu, 31 Dec 2009 13:04:47 -0500
+Message-ID: <ea1996ba0912311004v78310a0qc161e9eb0a951912@mail.gmail.com>
+From: "Bruce O. Benson" <bbenson@gmail.com>
 To: grub-devel@gnu.org
-From: Yves Blusseau <blusseau@zetam.org>
-Date: Thu, 31 Dec 2009 17:55:09 +0100
-Message-ID: <20091231165509.28764.95501.stgit@yves.private.network>
-In-Reply-To: <20091231165323.28764.29229.stgit@yves.private.network>
-References: <20091231165323.28764.29229.stgit@yves.private.network>
-User-Agent: StGit/0.15-rc4-1-g9ba6
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: [PATCH 3/3] Compilation with external intl library
+Content-Type: multipart/alternative; boundary=001636c5bd0b3317ba047c0a17d6
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: grub.info
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,58 +61,89 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 31 Dec 2009 16:55:22 -0000
+X-List-Received-Date: Thu, 31 Dec 2009 18:05:06 -0000
 
-This is a MIME message.
+--001636c5bd0b3317ba047c0a17d6
+Content-Type: text/plain; charset=ISO-8859-7
+Content-Transfer-Encoding: quoted-printable
 
---MIMEBOUNDARY
-Content-Disposition: inline
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+2009/12/31 Vladimir '=F6-coder/phcoder' Serbinenko <phcoder@gmail.com>
 
-2009-12-31  Yves Blusseau  <blusseau@zetam.org>
+> Bruce O. Benson wrote:
+> >
+> > 2009/12/30 Bruce Dubbs <bruce.dubbs@gmail.com
+> > <mailto:bruce.dubbs@gmail.com>>
+> >
+> >     Bruce O. Benson wrote:
+> > All contributors can safely, legally add/merge/move stuff there if
+> > desired, delete anything/everything I wrote, add attributions I could
+> > not find, etc.
+> >
+> It's not how it works. For the documentation to be accepted to GNU
+> project contributors have to sign legal papers.
+> Now I'm going to comment on value of manual:
+> "Installation via Package Management" is distribution-specific so it's
+> inappropriate for upstream manual
+> "Building / Installation from Source" is a part of INSTALL and we
+> already have this
+> "Utilities" - description of tools is inappropriate. User doesn't care
+> if it's ELF or text file but how to use them.
+> "Pre-Boot" - is wrong. MBR doesn't point anywhere it's executable code.
+> "grub-rescue" part is wrong too
+> "Lua shell" is part of grub-extras, not grub itself.
+> In whole the manual is vague, contains inappropriate or inexact
+> information.
+> If we merge any part of this manual into bzr we would need to proofread
+> every patch
+>
 
-	* util/mkisofs/mkisofs.c: fix a warning about a bad cast when NLS
-	is disabled
----
- ChangeLog.bad-cast     |    6 ++++++
- util/mkisofs/mkisofs.c |    2 +-
- 2 files changed, 7 insertions(+), 1 deletions(-)
- create mode 100644 ChangeLog.bad-cast
+This is the typical problem of contributing complaints vs. code.
 
---MIMEBOUNDARY
-Content-Disposition: attachment; filename=bad-cast.patch
-MIME-Version: 1.0
-Content-Type: text/plain; name=bad-cast.patch; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+--001636c5bd0b3317ba047c0a17d6
+Content-Type: text/html; charset=ISO-8859-7
+Content-Transfer-Encoding: quoted-printable
 
-diff --git a/ChangeLog.bad-cast b/ChangeLog.bad-cast
-new file mode 100644
-index 0000000..97ee16b
---- /dev/null
-+++ b/ChangeLog.bad-cast
-@@ -0,0 +1,6 @@
-+Compilation with external intl library
-+
-+2009-12-31  Yves Blusseau  <blusseau@zetam.org>
-+
-+	* util/mkisofs/mkisofs.c: fix a warning about a bad cast when NLS
-+	is disabled
-diff --git a/util/mkisofs/mkisofs.c b/util/mkisofs/mkisofs.c
-index 4ed091b..57e77dd 100644
---- a/util/mkisofs/mkisofs.c
-+++ b/util/mkisofs/mkisofs.c
-@@ -490,7 +490,7 @@ void usage(){
- 	  int comma;
- 	  int len;
- 	  unsigned int j;
--	  char *arg;
-+	  const char *arg;
- 
- 	  printf ("  ");
- 
+<br><div class=3D"gmail_quote">2009/12/31 Vladimir &#39;=F6-coder/phcoder&#=
+39; Serbinenko <span dir=3D"ltr">&lt;<a href=3D"mailto:phcoder@gmail.com">p=
+hcoder@gmail.com</a>&gt;</span><br><blockquote class=3D"gmail_quote" style=
+=3D"border-left: 1px solid rgb(204, 204, 204); margin: 0pt 0pt 0pt 0.8ex; p=
+adding-left: 1ex;">
+<div class=3D"im">Bruce O. Benson wrote:<br>
+&gt;<br>
+&gt; 2009/12/30 Bruce Dubbs &lt;<a href=3D"mailto:bruce.dubbs@gmail.com">br=
+uce.dubbs@gmail.com</a><br>
+</div>&gt; &lt;mailto:<a href=3D"mailto:bruce.dubbs@gmail.com">bruce.dubbs@=
+gmail.com</a>&gt;&gt;<br>
+<div><div></div><div class=3D"h5">&gt;<br>
+&gt; =A0 =A0 Bruce O. Benson wrote:<br>
+&gt; All contributors can safely, legally add/merge/move stuff there if<br>
+&gt; desired, delete anything/everything I wrote, add attributions I could<=
+br>
+&gt; not find, etc.<br>
+&gt;<br>
+</div></div>It&#39;s not how it works. For the documentation to be accepted=
+ to GNU<br>
+project contributors have to sign legal papers.<br>
+Now I&#39;m going to comment on value of manual:<br>
+&quot;Installation via Package Management&quot; is distribution-specific so=
+ it&#39;s<br>
+inappropriate for upstream manual<br>
+&quot;Building / Installation from Source&quot; is a part of INSTALL and we=
+<br>
+already have this<br>
+&quot;Utilities&quot; - description of tools is inappropriate. User doesn&#=
+39;t care<br>
+if it&#39;s ELF or text file but how to use them.<br>
+&quot;Pre-Boot&quot; - is wrong. MBR doesn&#39;t point anywhere it&#39;s ex=
+ecutable code.<br>
+&quot;grub-rescue&quot; part is wrong too<br>
+&quot;Lua shell&quot; is part of grub-extras, not grub itself.<br>
+In whole the manual is vague, contains inappropriate or inexact information=
+.<br>
+If we merge any part of this manual into bzr we would need to proofread<br>
+every patch<br></blockquote><div><br>This is the typical problem of contrib=
+uting complaints vs. code. <br></div></div>
 
---MIMEBOUNDARY--
+--001636c5bd0b3317ba047c0a17d6--
 
 
