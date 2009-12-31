@@ -1,54 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NQPOV-0001wU-72
-	for mharc-grub-devel@gnu.org; Thu, 31 Dec 2009 13:05:07 -0500
+	id 1NQPoq-00032L-T2
+	for mharc-grub-devel@gnu.org; Thu, 31 Dec 2009 13:32:20 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NQPOU-0001wH-3B
-	for grub-devel@gnu.org; Thu, 31 Dec 2009 13:05:06 -0500
+	id 1NQPop-000328-CO
+	for grub-devel@gnu.org; Thu, 31 Dec 2009 13:32:19 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NQPOP-0001ux-H7
-	for grub-devel@gnu.org; Thu, 31 Dec 2009 13:05:05 -0500
-Received: from [199.232.76.173] (port=35137 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NQPOP-0001ut-BY
-	for grub-devel@gnu.org; Thu, 31 Dec 2009 13:05:01 -0500
-Received: from mail-yw0-f177.google.com ([209.85.211.177]:47839)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bbenson@gmail.com>) id 1NQPOP-0005pn-4r
-	for grub-devel@gnu.org; Thu, 31 Dec 2009 13:05:01 -0500
-Received: by ywh7 with SMTP id 7so3540561ywh.24
-	for <grub-devel@gnu.org>; Thu, 31 Dec 2009 10:05:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type;
-	bh=4BsjrarYF6dGmGGaU7P967I6BQaYO5GxIlaR/2kLj60=;
-	b=g8cY43gnTvk4Hf3IM6DS2ChlWzB7dbw+tAEMzJOkxK118BAdz5SmX08oE9oyOwS7Jm
-	I6Zbo3xiFAO3BnMRghHCyIFi2z4U49eOSakkKqPTzlD7Hnh65xotx1sHvrcEof95UiD9
-	HdEHWegLJ9N641hl52Xn99MhAo6yEUqRRhGFI=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=UGcUN/QgrEcOm0PWr4ajPI6bqsns/sPgpAFqLLJuk+u3mjeP9vFYAoWKm6p/w+eR9V
-	rUBk/kikJ4sqmRDbAMImIuNts363VCn17h1qvMVxZm47bBq4Uew0jz7sHKjE5fJRwucC
-	M4C/3AsG8bCnA2GpM8PNzN9oFfDfNzlORa+Ac=
-MIME-Version: 1.0
-Received: by 10.101.175.8 with SMTP id c8mr4908902anp.30.1262282687583; Thu, 
-	31 Dec 2009 10:04:47 -0800 (PST)
-In-Reply-To: <4B3C8A19.90603@gmail.com>
-References: <4B157A71.5060402@gmail.com> <4B17A304.5000204@gmail.com>
-	<ea1996ba0912282027t6e7aef96q8d4d00ebd58b9417@mail.gmail.com>
-	<4B398DD5.3070804@gmail.com>
-	<ea1996ba0912282127l17bc365di41958c22750d250@mail.gmail.com>
-	<4B3B9BD4.3090800@gmail.com>
-	<ea1996ba0912301535o358544bbq81f8982fe6a2a6f8@mail.gmail.com>
-	<4B3BE74F.1090403@gmail.com>
-	<ea1996ba0912301630rd53524fu9c13ae52d1d5cb5d@mail.gmail.com>
-	<4B3C8A19.90603@gmail.com>
-Date: Thu, 31 Dec 2009 13:04:47 -0500
-Message-ID: <ea1996ba0912311004v78310a0qc161e9eb0a951912@mail.gmail.com>
-From: "Bruce O. Benson" <bbenson@gmail.com>
+	id 1NQPol-00031X-U2
+	for grub-devel@gnu.org; Thu, 31 Dec 2009 13:32:19 -0500
+Received: from [199.232.76.173] (port=37021 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NQPol-00031U-Nq
+	for grub-devel@gnu.org; Thu, 31 Dec 2009 13:32:15 -0500
+Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:56859
+	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <carles@pina.cat>) id 1NQPok-0003PY-Vb
+	for grub-devel@gnu.org; Thu, 31 Dec 2009 13:32:15 -0500
+Received: from pinux (unknown [192.168.0.78])
+	by mail.pina.cat (Postfix) with ESMTPA id 92DE42894B244
+	for <grub-devel@gnu.org>; Thu, 31 Dec 2009 19:32:02 +0100 (CET)
+Received: by pinux (Postfix, from userid 1000)
+	id BDB3CEE1FA; Thu, 31 Dec 2009 19:31:56 +0100 (CET)
+Date: Thu, 31 Dec 2009 19:31:56 +0100
+From: Carles Pina i Estany <carles@pina.cat>
 To: grub-devel@gnu.org
-Content-Type: multipart/alternative; boundary=001636c5bd0b3317ba047c0a17d6
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: grub.info
+Message-ID: <20091231183156.GA25874@pina.cat>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="GvXjxJ+pjyke8COw"
+Content-Disposition: inline
+User-Agent: Mutt/1.5.20 (2009-06-14)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: [PATCH] macrofy (multiterm branch)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,89 +41,185 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 31 Dec 2009 18:05:06 -0000
+X-List-Received-Date: Thu, 31 Dec 2009 18:32:20 -0000
 
---001636c5bd0b3317ba047c0a17d6
-Content-Type: text/plain; charset=ISO-8859-7
-Content-Transfer-Encoding: quoted-printable
 
-2009/12/31 Vladimir '=F6-coder/phcoder' Serbinenko <phcoder@gmail.com>
+--GvXjxJ+pjyke8COw
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-> Bruce O. Benson wrote:
-> >
-> > 2009/12/30 Bruce Dubbs <bruce.dubbs@gmail.com
-> > <mailto:bruce.dubbs@gmail.com>>
-> >
-> >     Bruce O. Benson wrote:
-> > All contributors can safely, legally add/merge/move stuff there if
-> > desired, delete anything/everything I wrote, add attributions I could
-> > not find, etc.
-> >
-> It's not how it works. For the documentation to be accepted to GNU
-> project contributors have to sign legal papers.
-> Now I'm going to comment on value of manual:
-> "Installation via Package Management" is distribution-specific so it's
-> inappropriate for upstream manual
-> "Building / Installation from Source" is a part of INSTALL and we
-> already have this
-> "Utilities" - description of tools is inappropriate. User doesn't care
-> if it's ELF or text file but how to use them.
-> "Pre-Boot" - is wrong. MBR doesn't point anywhere it's executable code.
-> "grub-rescue" part is wrong too
-> "Lua shell" is part of grub-extras, not grub itself.
-> In whole the manual is vague, contains inappropriate or inexact
-> information.
-> If we merge any part of this manual into bzr we would need to proofread
-> every patch
->
 
-This is the typical problem of contributing complaints vs. code.
+Hi,
 
---001636c5bd0b3317ba047c0a17d6
-Content-Type: text/html; charset=ISO-8859-7
-Content-Transfer-Encoding: quoted-printable
+Find an attached patch to macrofy pos >> 8 and pos & 0xff in multiter.
+In my opinion should be macrofied, it's more clear.
 
-<br><div class=3D"gmail_quote">2009/12/31 Vladimir &#39;=F6-coder/phcoder&#=
-39; Serbinenko <span dir=3D"ltr">&lt;<a href=3D"mailto:phcoder@gmail.com">p=
-hcoder@gmail.com</a>&gt;</span><br><blockquote class=3D"gmail_quote" style=
-=3D"border-left: 1px solid rgb(204, 204, 204); margin: 0pt 0pt 0pt 0.8ex; p=
-adding-left: 1ex;">
-<div class=3D"im">Bruce O. Benson wrote:<br>
-&gt;<br>
-&gt; 2009/12/30 Bruce Dubbs &lt;<a href=3D"mailto:bruce.dubbs@gmail.com">br=
-uce.dubbs@gmail.com</a><br>
-</div>&gt; &lt;mailto:<a href=3D"mailto:bruce.dubbs@gmail.com">bruce.dubbs@=
-gmail.com</a>&gt;&gt;<br>
-<div><div></div><div class=3D"h5">&gt;<br>
-&gt; =A0 =A0 Bruce O. Benson wrote:<br>
-&gt; All contributors can safely, legally add/merge/move stuff there if<br>
-&gt; desired, delete anything/everything I wrote, add attributions I could<=
-br>
-&gt; not find, etc.<br>
-&gt;<br>
-</div></div>It&#39;s not how it works. For the documentation to be accepted=
- to GNU<br>
-project contributors have to sign legal papers.<br>
-Now I&#39;m going to comment on value of manual:<br>
-&quot;Installation via Package Management&quot; is distribution-specific so=
- it&#39;s<br>
-inappropriate for upstream manual<br>
-&quot;Building / Installation from Source&quot; is a part of INSTALL and we=
-<br>
-already have this<br>
-&quot;Utilities&quot; - description of tools is inappropriate. User doesn&#=
-39;t care<br>
-if it&#39;s ELF or text file but how to use them.<br>
-&quot;Pre-Boot&quot; - is wrong. MBR doesn&#39;t point anywhere it&#39;s ex=
-ecutable code.<br>
-&quot;grub-rescue&quot; part is wrong too<br>
-&quot;Lua shell&quot; is part of grub-extras, not grub itself.<br>
-In whole the manual is vague, contains inappropriate or inexact information=
-.<br>
-If we merge any part of this manual into bzr we would need to proofread<br>
-every patch<br></blockquote><div><br>This is the typical problem of contrib=
-uting complaints vs. code. <br></div></div>
+-- 
+Carles Pina i Estany
+	http://pinux.info
 
---001636c5bd0b3317ba047c0a17d6--
+--GvXjxJ+pjyke8COw
+Content-Type: text/x-diff; charset=us-ascii
+Content-Disposition: attachment; filename="macrofy.patch"
+
+=== modified file 'include/grub/term.h'
+--- include/grub/term.h	2009-12-25 02:37:20 +0000
++++ include/grub/term.h	2009-12-30 18:17:55 +0000
+@@ -32,6 +32,8 @@
+ #define GRUB_TERM_ESC		'\e'
+ #define GRUB_TERM_TAB		'\t'
+ #define GRUB_TERM_BACKSPACE	8
++#define GETX(XY)		(XY >> 8)
++#define GETY(XY)		(XY & 0xff)
+ 
+ #ifndef ASM_FILE
+ 
+
+=== modified file 'loader/i386/efi/linux.c'
+--- loader/i386/efi/linux.c	2009-12-26 21:16:14 +0000
++++ loader/i386/efi/linux.c	2009-12-30 18:19:32 +0000
+@@ -700,8 +700,8 @@ grub_cmd_linux (grub_command_t cmd __att
+       if (grub_strcmp (term->name, "vga_text") == 0)
+ 	{
+ 	  grub_uint16_t pos = grub_term_getxy (term);
+-	  params->video_cursor_x = pos >> 8;
+-	  params->video_cursor_y = pos & 0xff;
++	  params->video_cursor_x = GETX (pos);
++	  params->video_cursor_y = GETY (pos);
+ 	  params->video_width = grub_term_width (term);
+ 	  params->video_height = grub_term_height (term);
+ 	  found = 1;
+@@ -711,8 +711,8 @@ grub_cmd_linux (grub_command_t cmd __att
+ 	if (grub_strcmp (term->name, "console") == 0)
+ 	  {
+ 	    grub_uint16_t pos = grub_term_getxy (term);
+-	    params->video_cursor_x = pos >> 8;
+-	    params->video_cursor_y = pos & 0xff;
++	    params->video_cursor_x = GETX (pos);
++	    params->video_cursor_y = GETY (pos);
+ 	    params->video_width = grub_term_width (term);
+ 	    params->video_height = grub_term_height (term);
+ 	    found = 1;
+
+=== modified file 'loader/i386/ieee1275/linux.c'
+--- loader/i386/ieee1275/linux.c	2009-12-28 21:06:30 +0000
++++ loader/i386/ieee1275/linux.c	2009-12-30 18:20:17 +0000
+@@ -116,8 +116,8 @@ grub_linux_boot (void)
+       if (grub_strcmp (term->name, "vga_text") == 0)
+ 	{
+ 	  grub_uint16_t pos = grub_term_getxy (term);
+-	  params->video_cursor_x = pos >> 8;
+-	  params->video_cursor_y = pos & 0xff;
++	  params->video_cursor_x = GETX (pos);
++	  params->video_cursor_y = GETY (pos);
+ 	  params->video_width = grub_term_width (term);
+ 	  params->video_height = grub_term_height (term);
+ 	  found = 1;
+@@ -127,8 +127,8 @@ grub_linux_boot (void)
+ 	if (grub_strcmp (term->name, "console") == 0)
+ 	  {
+ 	    grub_uint16_t pos = grub_term_getxy (term);
+-	    params->video_cursor_x = pos >> 8;
+-	    params->video_cursor_y = pos & 0xff;
++	    params->video_cursor_x = GETX (pos);
++	    params->video_cursor_y = GETY (pos);
+ 	    params->video_width = grub_term_width (term);
+ 	    params->video_height = grub_term_height (term);
+ 	    found = 1;
+
+=== modified file 'loader/i386/linux.c'
+--- loader/i386/linux.c	2009-12-24 23:07:52 +0000
++++ loader/i386/linux.c	2009-12-30 18:18:24 +0000
+@@ -554,8 +554,8 @@ grub_linux_boot (void)
+ 	if (grub_strcmp (term->name, "vga_text") == 0)
+ 	  {
+ 	    grub_uint16_t pos = grub_term_getxy (term);
+-	    params->video_cursor_x = pos >> 8;
+-	    params->video_cursor_y = pos & 0xff;
++	    params->video_cursor_x = GETX (pos);
++	    params->video_cursor_y = GETY (pos);
+ 	    found = 1;
+ 	  }
+       if (!found)
+@@ -563,8 +563,8 @@ grub_linux_boot (void)
+ 	  if (grub_strcmp (term->name, "console") == 0)
+ 	  {
+ 	    grub_uint16_t pos = grub_term_getxy (term);
+-	    params->video_cursor_x = pos >> 8;
+-	    params->video_cursor_y = pos & 0xff;
++	    params->video_cursor_x = GETX (pos);
++	    params->video_cursor_y = GETY (pos);
+ 	    found = 1;
+ 	  }
+       if (!found)
+
+=== modified file 'normal/menu_entry.c'
+--- normal/menu_entry.c	2009-12-25 15:28:31 +0000
++++ normal/menu_entry.c	2009-12-30 18:19:09 +0000
+@@ -1098,7 +1098,7 @@ complete (struct screen *screen, int con
+ 
+ 	if (*p)
+ 	  grub_putcode (GRUB_TERM_DISP_RIGHT, screen->terms[i].term);
+-	grub_term_gotoxy (screen->terms[i].term, pos >> 8, pos & 0xFF);
++	grub_term_gotoxy (screen->terms[i].term, GETX (pos), GETY (pos));
+       }
+ 
+   if (insert)
+@@ -1132,7 +1132,7 @@ clear_completions (struct per_term_scree
+       grub_putcode ('\n', term_screen->term);
+     }
+ 
+-  grub_term_gotoxy (term_screen->term, pos >> 8, pos & 0xFF);
++  grub_term_gotoxy (term_screen->term, GETX (pos), GETY (pos));
+   grub_term_refresh (term_screen->term);
+ }
+ 
+
+=== modified file 'term/efi/console.c'
+--- term/efi/console.c	2009-12-24 23:13:03 +0000
++++ term/efi/console.c	2009-12-30 18:19:46 +0000
+@@ -137,7 +137,7 @@ grub_console_checkkey (void)
+ 	grub_printf ("scan_code=%x,unicode_char=%x  ",
+ 		     (unsigned) key.scan_code,
+ 		     (unsigned) key.unicode_char);
+-	grub_gotoxy (xy >> 8, xy & 0xff);
++	grub_gotoxy (GETX(xy), GETY(xy));
+       }
+       break;
+ 
+
+=== modified file 'term/i386/pc/vga.c'
+--- term/i386/pc/vga.c	2009-06-10 21:04:23 +0000
++++ term/i386/pc/vga.c	2009-12-30 18:27:04 +0000
+@@ -379,8 +379,8 @@ grub_vga_putchar (grub_uint32_t c)
+ 
+       show = 0;
+       grub_gotoxy (0, 0);
+-      grub_printf ("[%u:%u]", (unsigned) (pos >> 8), (unsigned) (pos & 0xff));
+-      grub_gotoxy (pos >> 8, pos & 0xff);
++      grub_printf ("[%u:%u]", (unsigned) (GETX (pos)), (unsigned) (GETY (pos));
++      grub_gotoxy (GETX (pos), GETY (pos));
+       show = 1;
+     }
+ #endif
+
+=== modified file 'term/i386/pc/vga_text.c'
+--- term/i386/pc/vga_text.c	2009-12-24 23:13:03 +0000
++++ term/i386/pc/vga_text.c	2009-12-30 18:18:40 +0000
+@@ -54,9 +54,9 @@ update_cursor (void)
+ {
+   unsigned int pos = grub_curr_y * COLS + grub_curr_x;
+   grub_outb (CRTC_CURSOR_ADDR_HIGH, CRTC_ADDR_PORT);
+-  grub_outb (pos >> 8, CRTC_DATA_PORT);
++  grub_outb (GETX (pos), CRTC_DATA_PORT);
+   grub_outb (CRTC_CURSOR_ADDR_LOW, CRTC_ADDR_PORT);
+-  grub_outb (pos & 0xFF, CRTC_DATA_PORT);
++  grub_outb (GETY (pos), CRTC_DATA_PORT);
+ }
+ 
+ static void
+
+
+--GvXjxJ+pjyke8COw--
 
 
