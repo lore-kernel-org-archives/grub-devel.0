@@ -1,43 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NQjmd-00032a-Ut
-	for mharc-grub-devel@gnu.org; Fri, 01 Jan 2010 10:51:23 -0500
+	id 1NQk5n-0003V9-Mn
+	for mharc-grub-devel@gnu.org; Fri, 01 Jan 2010 11:11:11 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NQjmb-00030K-N9
-	for grub-devel@gnu.org; Fri, 01 Jan 2010 10:51:21 -0500
+	id 1NQk5m-0003Se-29
+	for grub-devel@gnu.org; Fri, 01 Jan 2010 11:11:10 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NQjmW-0002z4-Br
-	for grub-devel@gnu.org; Fri, 01 Jan 2010 10:51:20 -0500
-Received: from [199.232.76.173] (port=36620 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NQjmW-0002z1-6y
-	for grub-devel@gnu.org; Fri, 01 Jan 2010 10:51:16 -0500
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:55544 helo=aybabtu.com)
+	id 1NQk5h-0003Iz-7x
+	for grub-devel@gnu.org; Fri, 01 Jan 2010 11:11:09 -0500
+Received: from [199.232.76.173] (port=34382 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NQk5h-0003Ir-5N
+	for grub-devel@gnu.org; Fri, 01 Jan 2010 11:11:05 -0500
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:52486 helo=aybabtu.com)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh-ml@aybabtu.com>) id 1NQjmU-0001i4-Uf
-	for grub-devel@gnu.org; Fri, 01 Jan 2010 10:51:15 -0500
+	(Exim 4.60) (envelope-from <rmh-ml@aybabtu.com>) id 1NQk5g-000549-NP
+	for grub-devel@gnu.org; Fri, 01 Jan 2010 11:11:05 -0500
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh-ml@aybabtu.com>) id 1NQjmQ-0006XP-FF
-	for grub-devel@gnu.org; Fri, 01 Jan 2010 16:51:10 +0100
+	(envelope-from <rmh-ml@aybabtu.com>) id 1NQjnO-0006XY-NB
+	for grub-devel@gnu.org; Fri, 01 Jan 2010 16:52:10 +0100
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh-ml@aybabtu.com>) id 1NQjmP-0000RP-Rq
-	for grub-devel@gnu.org; Fri, 01 Jan 2010 16:51:09 +0100
-Date: Fri, 1 Jan 2010 16:51:09 +0100
+	(envelope-from <rmh-ml@aybabtu.com>) id 1NQjnN-0000RX-TU
+	for grub-devel@gnu.org; Fri, 01 Jan 2010 16:52:09 +0100
+Date: Fri, 1 Jan 2010 16:52:09 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20100101155109.GA1629@thorin>
-References: <20100101022253.GA7318@thorin>
-	<E1NQjZz-0006tf-G8@fencepost.gnu.org>
+Message-ID: <20100101155209.GB1629@thorin>
+References: <20091228011737.GA17321@pina.cat> <20100101122234.GN3692@thorin>
+	<20100101131051.GA23110@pina.cat>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <E1NQjZz-0006tf-G8@fencepost.gnu.org>
+In-Reply-To: <20100101131051.GA23110@pina.cat>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: Year 2010
+Subject: Re: [PATCH] spaces (label, UUID)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,26 +50,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 01 Jan 2010 15:51:21 -0000
+X-List-Received-Date: Fri, 01 Jan 2010 16:11:10 -0000
 
-On Fri, Jan 01, 2010 at 10:38:19AM -0500, Alfred M. Szmidt wrote:
->    Now that we changed year, the usual mess with Copyright lines
->    strikes again.
+On Fri, Jan 01, 2010 at 02:10:51PM +0100, Carles Pina i Estany wrote:
 > 
->    Remember that when committing copyright-significant changes,
->    copyright lines should be updated.  I'll review existing files for
->    all the updates that could have been missed during 2009.
+> Hi,
 > 
->    Please keep in mind to add 2010 to the list where appropiate!
+> On Jan/01/2010, Robert Millan wrote:
+> > On Mon, Dec 28, 2009 at 02:17:37AM +0100, Carles Pina i Estany wrote:
+> > > === modified file 'normal/misc.c'
+> > > --- normal/misc.c	2009-12-20 23:32:15 +0000
+> > > +++ normal/misc.c	2009-12-28 01:15:34 +0000
+> > > @@ -68,7 +68,10 @@ grub_normal_print_device_info (const cha
+> > >  	      if (grub_errno == GRUB_ERR_NONE)
+> > >  		{
+> > >  		  if (label && grub_strlen (label))
+> > > -		    grub_printf_ (N_("- Label %s"), label);
+> > > +		    {
+> > > +		      grub_putchar (' ');
+> > > +		      grub_printf_ (N_("- Label \"%s\""), label);
+> > > +		    }
 > 
-> The current practise is to update all files at the start of the new
-> year; not just the files one modifies during the year.  A useful way
-> of doing it is to use gnulib's update-copyright module.
+> > Why not just add a space before the -?
+> > 
+> > Uhm, I guess I know the answer in advance :-)
+> 
+> I think that you thought about half of the reasons :-)
+> 
+> > Carles, we shouldn't avoid changing translatable strings at the cost
+> > of making the code bigger or less efficient.  It's not hard for
+> > translators to reuse the old string.
+> 
+> This is half of the reason (and not too bad: this translation will
+> appear as "fuzzy" so it's not everything lost)
+> 
+> The other reason:
+> http://lists.gnu.org/archive/html/grub-devel/2009-12/msg00131.html
+> 
+> Avoiding to have trailing spaces helps the translators (they will do
+> less mistakes).
+> 
+> Of course makes the code slightly bigger (source code and binary)
 
-Hi Alfred,
-
-Since it's not a lot of effort, I prefer to strive for correctness.  But
-thanks for the tip :-)
+Meh, ok.  I hope we don't have a lot of these...
 
 -- 
 Robert Millan
