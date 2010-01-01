@@ -1,30 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NQjaR-0007M9-3H
-	for mharc-grub-devel@gnu.org; Fri, 01 Jan 2010 10:38:47 -0500
+	id 1NQjmd-00032a-Ut
+	for mharc-grub-devel@gnu.org; Fri, 01 Jan 2010 10:51:23 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NQjaP-0007Lg-8X
-	for grub-devel@gnu.org; Fri, 01 Jan 2010 10:38:45 -0500
+	id 1NQjmb-00030K-N9
+	for grub-devel@gnu.org; Fri, 01 Jan 2010 10:51:21 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NQjaK-0007Kv-5B
-	for grub-devel@gnu.org; Fri, 01 Jan 2010 10:38:44 -0500
-Received: from [199.232.76.173] (port=55790 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NQjaJ-0007Ks-TK
-	for grub-devel@gnu.org; Fri, 01 Jan 2010 10:38:39 -0500
-Received: from [140.186.70.10] (port=41933 helo=fencepost.gnu.org)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <ams@gnu.org>) id 1NQjaJ-0008Cl-IU
-	for grub-devel@gnu.org; Fri, 01 Jan 2010 10:38:39 -0500
-Received: from ams by fencepost.gnu.org with local (Exim 4.69)
-	(envelope-from <ams@gnu.org>)
-	id 1NQjZz-0006tf-G8; Fri, 01 Jan 2010 10:38:19 -0500
-From: "Alfred M. Szmidt" <ams@gnu.org>
+	id 1NQjmW-0002z4-Br
+	for grub-devel@gnu.org; Fri, 01 Jan 2010 10:51:20 -0500
+Received: from [199.232.76.173] (port=36620 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NQjmW-0002z1-6y
+	for grub-devel@gnu.org; Fri, 01 Jan 2010 10:51:16 -0500
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:55544 helo=aybabtu.com)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh-ml@aybabtu.com>) id 1NQjmU-0001i4-Uf
+	for grub-devel@gnu.org; Fri, 01 Jan 2010 10:51:15 -0500
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh-ml@aybabtu.com>) id 1NQjmQ-0006XP-FF
+	for grub-devel@gnu.org; Fri, 01 Jan 2010 16:51:10 +0100
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh-ml@aybabtu.com>) id 1NQjmP-0000RP-Rq
+	for grub-devel@gnu.org; Fri, 01 Jan 2010 16:51:09 +0100
+Date: Fri, 1 Jan 2010 16:51:09 +0100
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-CC: grub-devel@gnu.org
-In-reply-to: <20100101022253.GA7318@thorin> (message from Robert Millan on
-	Fri, 1 Jan 2010 03:22:53 +0100)
+Message-ID: <20100101155109.GA1629@thorin>
 References: <20100101022253.GA7318@thorin>
-Message-Id: <E1NQjZz-0006tf-G8@fencepost.gnu.org>
-Date: Fri, 01 Jan 2010 10:38:19 -0500
+	<E1NQjZz-0006tf-G8@fencepost.gnu.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <E1NQjZz-0006tf-G8@fencepost.gnu.org>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
 Subject: Re: Year 2010
 X-BeenThere: grub-devel@gnu.org
@@ -39,20 +50,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 01 Jan 2010 15:38:45 -0000
+X-List-Received-Date: Fri, 01 Jan 2010 15:51:21 -0000
 
-   Now that we changed year, the usual mess with Copyright lines
-   strikes again.
+On Fri, Jan 01, 2010 at 10:38:19AM -0500, Alfred M. Szmidt wrote:
+>    Now that we changed year, the usual mess with Copyright lines
+>    strikes again.
+> 
+>    Remember that when committing copyright-significant changes,
+>    copyright lines should be updated.  I'll review existing files for
+>    all the updates that could have been missed during 2009.
+> 
+>    Please keep in mind to add 2010 to the list where appropiate!
+> 
+> The current practise is to update all files at the start of the new
+> year; not just the files one modifies during the year.  A useful way
+> of doing it is to use gnulib's update-copyright module.
 
-   Remember that when committing copyright-significant changes,
-   copyright lines should be updated.  I'll review existing files for
-   all the updates that could have been missed during 2009.
+Hi Alfred,
 
-   Please keep in mind to add 2010 to the list where appropiate!
+Since it's not a lot of effort, I prefer to strive for correctness.  But
+thanks for the tip :-)
 
-The current practise is to update all files at the start of the new
-year; not just the files one modifies during the year.  A useful way
-of doing it is to use gnulib's update-copyright module.
+-- 
+Robert Millan
 
+  "Be the change you want to see in the world" -- Gandhi
 
 
