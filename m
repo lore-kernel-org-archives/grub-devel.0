@@ -1,42 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NQgB4-0004mh-Ug
-	for mharc-grub-devel@gnu.org; Fri, 01 Jan 2010 07:00:23 -0500
+	id 1NQgBv-0005Eb-An
+	for mharc-grub-devel@gnu.org; Fri, 01 Jan 2010 07:01:15 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NQgB3-0004mb-20
-	for grub-devel@gnu.org; Fri, 01 Jan 2010 07:00:21 -0500
+	id 1NQgBu-0005EJ-BD
+	for grub-devel@gnu.org; Fri, 01 Jan 2010 07:01:14 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NQgAz-0004m5-22
-	for grub-devel@gnu.org; Fri, 01 Jan 2010 07:00:20 -0500
-Received: from [199.232.76.173] (port=43813 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NQgAy-0004m2-QR
-	for grub-devel@gnu.org; Fri, 01 Jan 2010 07:00:16 -0500
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:40295 helo=aybabtu.com)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh-ml@aybabtu.com>) id 1NQgAy-000658-91
-	for grub-devel@gnu.org; Fri, 01 Jan 2010 07:00:16 -0500
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh-ml@aybabtu.com>) id 1NQgAv-0005vA-FW
-	for grub-devel@gnu.org; Fri, 01 Jan 2010 13:00:13 +0100
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh-ml@aybabtu.com>) id 1NQgAs-0001EF-A0
-	for grub-devel@gnu.org; Fri, 01 Jan 2010 13:00:10 +0100
-Date: Fri, 1 Jan 2010 13:00:10 +0100
-From: Robert Millan <rmh@aybabtu.com>
+	id 1NQgBq-0005BZ-Ta
+	for grub-devel@gnu.org; Fri, 01 Jan 2010 07:01:14 -0500
+Received: from [199.232.76.173] (port=43826 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NQgBq-0005BW-O0
+	for grub-devel@gnu.org; Fri, 01 Jan 2010 07:01:10 -0500
+Received: from smarthost02.mail.zen.net.uk ([212.23.3.141]:53328)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <cjwatson@ubuntu.com>) id 1NQgBq-00069H-AQ
+	for grub-devel@gnu.org; Fri, 01 Jan 2010 07:01:10 -0500
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost02.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1NQgBn-0005Pr-Ba
+	for grub-devel@gnu.org; Fri, 01 Jan 2010 12:01:07 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) for grub-devel@gnu.org
+	id 1NQgBm-0001Mg-00; Fri, 01 Jan 2010 12:01:06 +0000
+Date: Fri, 1 Jan 2010 12:01:06 +0000
+From: Colin Watson <cjwatson@ubuntu.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20100101120010.GH3692@thorin>
-References: <B0439EDC-CAB4-4CB5-9853-629EB27EC787@zetam.org>
+Message-ID: <20100101120106.GV5847@riva.ucam.org>
+References: <4B39CC24.9060607@gmail.com> <20100101093222.GU5847@riva.ucam.org>
+	<20100101115256.GG3692@thorin>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <B0439EDC-CAB4-4CB5-9853-629EB27EC787@zetam.org>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20100101115256.GG3692@thorin>
 User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost02-IP: [82.69.40.219]
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] compilation with external intl library
+Subject: Re: [PATCH] switch from sprintf to asprintf and snprintf
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,41 +48,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 01 Jan 2010 12:00:21 -0000
+X-List-Received-Date: Fri, 01 Jan 2010 12:01:14 -0000
 
-On Wed, Dec 30, 2009 at 11:23:38AM +0100, Yves Blusseau wrote:
-> Hi,
+On Fri, Jan 01, 2010 at 12:52:56PM +0100, Robert Millan wrote:
+> On Fri, Jan 01, 2010 at 09:32:24AM +0000, Colin Watson wrote:
+> > On Tue, Dec 29, 2009 at 10:30:12AM +0100, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
+> > > +char *EXPORT_FUNC(grub_asprintf) (const char *fmt, ...)
+> > > +     __attribute__ ((format (printf, 1, 2)));
+> > 
+> > It's very confusing that you've made grub_asprintf have a dramatically
+> > different interface from asprintf. Perhaps you could call this
+> > grub_xasprintf instead?
 > 
-> this is the patch to "fix" compilation with external intl library. It fix the #28356 bug (http://savannah.gnu.org/bugs/?28356).
-> 
-> I follow strictly the guideline of gettext, and now we can compile grub with external intl library.
-> 
-> Some enhancements;
-> 	- We can disable NLS (Native Language Support) with the --disable-nls configure flag.
-> 	- We can choose where the external intl library is with the --with-libintl-prefix configure flag.
-> 
-> Under linux the gettext macro detect that the gettext function is in libc and so don't add any flags (like before).
-> On other platform like Mac OSX, the macro add the proper compile and link flags (ex: -lintl -liconv -lc  -Wl,-framework -Wl,CoreFoundation in OSX)
-> 
-> Best Regards,
-> Yves Blusseau
-> 
-> PS: if it ok i'll commit this patch and will add another one to make on error if the intl library can't be use and show alternative to compile grub.
+> Is it feasible to implement the same interface as asprintf instead?
 
-Hi Yves,
-
-Please can you adjust your mailer so that it marks text attachments as
-text/plain?  It currently sets Content-Type: application/octet-stream which
-makes it hard to send a context-reply with my mailer.
-
-I had other comments, but in particular, config.rpath shouldn't be imported
-statically.
-
-Thanks!
+asprintf is not really the ideal interface; most people forget to handle
+errors when using it, and it's verbose even when used well. If there's a
+single approach to out-of-memory errors that's appropriate throughout,
+then something like xasprintf is much better.
 
 -- 
-Robert Millan
-
-  "Be the change you want to see in the world" -- Gandhi
+Colin Watson                                       [cjwatson@ubuntu.com]
 
 
