@@ -1,38 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NR0RH-0006rP-Gb
-	for mharc-grub-devel@gnu.org; Sat, 02 Jan 2010 04:38:27 -0500
+	id 1NR12P-0004Mk-Ji
+	for mharc-grub-devel@gnu.org; Sat, 02 Jan 2010 05:16:49 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NR0RE-0006qv-Ty
-	for grub-devel@gnu.org; Sat, 02 Jan 2010 04:38:24 -0500
+	id 1NR12M-0004MW-Vg
+	for grub-devel@gnu.org; Sat, 02 Jan 2010 05:16:47 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NR0R9-0006qL-5Q
-	for grub-devel@gnu.org; Sat, 02 Jan 2010 04:38:23 -0500
-Received: from [199.232.76.173] (port=57843 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NR0R9-0006qI-09
-	for grub-devel@gnu.org; Sat, 02 Jan 2010 04:38:19 -0500
-Received: from moutng.kundenserver.de ([212.227.17.9]:50794)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1NR0R8-0005Rm-7j
-	for grub-devel@gnu.org; Sat, 02 Jan 2010 04:38:18 -0500
-Received: from [85.180.8.170] (e180008170.adsl.alicedsl.de [85.180.8.170])
-	by mrelayeu.kundenserver.de (node=mrbap2) with ESMTP (Nemesis)
-	id 0MJVXP-1NNzdE1ywN-003Eva; Sat, 02 Jan 2010 10:38:15 +0100
-From: Felix Zielcke <fzielcke@z-51.de>
+	id 1NR12H-0004Lv-35
+	for grub-devel@gnu.org; Sat, 02 Jan 2010 05:16:45 -0500
+Received: from [199.232.76.173] (port=47863 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NR12G-0004Ls-SU
+	for grub-devel@gnu.org; Sat, 02 Jan 2010 05:16:40 -0500
+Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:35177
+	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <carles@pina.cat>) id 1NR12G-0000VJ-Fz
+	for grub-devel@gnu.org; Sat, 02 Jan 2010 05:16:40 -0500
+Received: from pinux (unknown [192.168.0.78])
+	by mail.pina.cat (Postfix) with ESMTPA id 05D7A2894B244
+	for <grub-devel@gnu.org>; Sat,  2 Jan 2010 11:16:37 +0100 (CET)
+Received: by pinux (Postfix, from userid 1000)
+	id ED7C72465D; Sat,  2 Jan 2010 11:16:34 +0100 (CET)
+Date: Sat, 2 Jan 2010 11:16:34 +0100
+From: Carles Pina i Estany <carles@pina.cat>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-In-Reply-To: <20100101230531.540b4f22@pbmiha.malagasy.com>
-References: <20100101230531.540b4f22@pbmiha.malagasy.com>
-Content-Type: text/plain; charset="UTF-8"
-Date: Sat, 02 Jan 2010 10:38:14 +0100
-Message-ID: <1262425094.2862.0.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.29.3.2 
-Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX199tmPpgFe/N6Kg9ryofFfS5vidBxhn50nK4iL
-	LUctqEDlb0Q4UvkNHCVhx6ml8dkKgT6mRujJ+GzOFvNBEJHeeI
-	PzC6I2TazvUTYqp+N3MF5S1+k2IE2L8
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: revert in grub2
+Message-ID: <20100102101634.GA6476@pina.cat>
+References: <20091228011737.GA17321@pina.cat> <20100101122234.GN3692@thorin>
+	<20100101131051.GA23110@pina.cat>
+	<4B3EA995.7030807@isaac.cedarswampstudios.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <4B3EA995.7030807@isaac.cedarswampstudios.org>
+User-Agent: Mutt/1.5.20 (2009-06-14)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] spaces (label, UUID)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,39 +45,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 02 Jan 2010 09:38:25 -0000
+X-List-Received-Date: Sat, 02 Jan 2010 10:16:47 -0000
 
-Am Freitag, den 01.01.2010, 23:05 +0300 schrieb Mihamina Rakotomandimby:
-> Manao ahoana, Hello, Bonjour,
-> 
-> How to reproduce the "revert" LILO feature with GRUB2?
-> 
-> I believe everyone here knows what it is, but a quick explanation for
-> those not knowing:
-> With LILO, I can setup a default image to boot on.
-> But, I also can setup the next entry to boot on, that may be different
-> to the default one.
-> After that first following boot, the default entry will be used.
-> 
-> What usage? 
-> It is usefull for me when testing a kernel on a remote
-> server. I set the default to a reliable boot image. I set the "revert"
-> to the testing one. I boot: it boots on the "revert" one.
-> If it ever doesnt boot, I initiate a hard reboot (electric cutoff) and
-> then it boots on the safe one.
-> 
-> I play with LILO just for that feature, I would like to switch to
-> GRUB.
-> 
-> Misaotra, Thanks, Merci.
 
-Experimental branch has grub-reboot to boot an entry only once for the
-next reboot. But unfortunately this currently due to a bug just defaults
-to grub-set-default, i.e. always boot that entry then.
+Hi,
+
+On Jan/01/2010, Isaac Dupree wrote:
+> Carles Pina i Estany wrote:
+> >>>+		      grub_putchar (' ');
+> >>>+		      grub_printf_ (N_("- Label \"%s\""), label);
+> >>>...
+> >Avoiding to have trailing spaces helps the translators (they will do
+> >less mistakes).
+> 
+> In this case it is a space at the beginning, not the end of the
+> string -- does it still have this problem for translators? Or are
+
+I would say that it's the same kind of problem.
+
+> you perhaps just trying to make code a bit more consistent re:
+> beginning/end of strings?
+
+This is true too.
 
 -- 
-Felix Zielcke
-Proud Debian Maintainer and GNU GRUB developer
-
+Carles Pina i Estany
+	http://pinux.info
 
 
