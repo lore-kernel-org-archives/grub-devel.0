@@ -1,45 +1,33 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NQoHC-0007OI-8e
-	for mharc-grub-devel@gnu.org; Fri, 01 Jan 2010 15:39:14 -0500
+	id 1NQreS-0004EG-1e
+	for mharc-grub-devel@gnu.org; Fri, 01 Jan 2010 19:15:28 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NQoH9-0007Ld-DK
-	for grub-devel@gnu.org; Fri, 01 Jan 2010 15:39:11 -0500
-Received: from [199.232.76.173] (port=39984 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NQoH7-0007KW-UH
-	for grub-devel@gnu.org; Fri, 01 Jan 2010 15:39:09 -0500
-Received: from static-104-36.blueline.mg ([41.204.104.36]:35572
-	helo=mail.blueline.mg) by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mihamina@gulfsat.mg>) id 1NQoH7-00045n-6y
-	for grub-devel@gnu.org; Fri, 01 Jan 2010 15:39:09 -0500
-Received: from localhost (spamassassin.malagasy.com [41.204.104.47])
-	by mail.blueline.mg (Postfix) with ESMTP id 6B2BBFA20
-	for <grub-devel@gnu.org>; Fri,  1 Jan 2010 23:05:52 +0300 (EAT)
-X-Virus-Scanned: par antivirus.malagasy.com
-X-Spam-Score: -1.128
-Received: from mail.blueline.mg ([41.204.104.38])
-	by localhost (spamassassin.malagasy.com [41.204.104.47]) (amavisd-new,
-	port 10024) with ESMTP id 1FjBJ2bbXfTs for <grub-devel@gnu.org>;
-	Fri,  1 Jan 2010 23:09:38 +0300 (EAT)
-Received: from pbmiha.malagasy.com (freedsl-1.blueline.mg [41.204.101.82])
-	by mail.blueline.mg (Postfix) with ESMTP id 805B8FA1D
-	for <grub-devel@gnu.org>; Fri,  1 Jan 2010 23:05:46 +0300 (EAT)
-Received: from localhost ([127.0.0.1] helo=pbmiha.malagasy.com)
-	by pbmiha.malagasy.com with esmtp (Exim 4.69)
-	(envelope-from <mihamina@gulfsat.mg>) id 1NQnka-0005jo-27
-	for grub-devel@gnu.org; Fri, 01 Jan 2010 23:05:32 +0300
-Date: Fri, 1 Jan 2010 23:05:31 +0300
-From: Mihamina Rakotomandimby <mihamina@gulfsat.mg>
-To: grub-devel@gnu.org
-Message-ID: <20100101230531.540b4f22@pbmiha.malagasy.com>
-Organization: Gulfsat
-X-Mailer: Claws Mail 3.7.2 (GTK+ 2.18.3; x86_64-pc-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.4-2.6
-X-Greylist: delayed 1990 seconds by postgrey-1.27 at monty-python;
-	Fri, 01 Jan 2010 15:39:00 EST
-Subject: revert in grub2
+	id 1NQreQ-0004E1-9G
+	for grub-devel@gnu.org; Fri, 01 Jan 2010 19:15:26 -0500
+Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
+	id 1NQreL-0004Co-Dt
+	for grub-devel@gnu.org; Fri, 01 Jan 2010 19:15:25 -0500
+Received: from [199.232.76.173] (port=47718 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NQreL-0004CZ-8v
+	for grub-devel@gnu.org; Fri, 01 Jan 2010 19:15:21 -0500
+Received: from fencepost.gnu.org ([140.186.70.10]:44236)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <ams@gnu.org>) id 1NQreL-0002dy-6r
+	for grub-devel@gnu.org; Fri, 01 Jan 2010 19:15:21 -0500
+Received: from ams by fencepost.gnu.org with local (Exim 4.69)
+	(envelope-from <ams@gnu.org>)
+	id 1NQreL-0002gu-1G; Fri, 01 Jan 2010 19:15:21 -0500
+From: "Alfred M. Szmidt" <ams@gnu.org>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+CC: grub-devel@gnu.org
+In-reply-to: <20100101155109.GA1629@thorin> (message from Robert Millan on
+	Fri, 1 Jan 2010 16:51:09 +0100)
+References: <20100101022253.GA7318@thorin>
+	<E1NQjZz-0006tf-G8@fencepost.gnu.org> <20100101155109.GA1629@thorin>
+Message-Id: <E1NQreL-0002gu-1G@fencepost.gnu.org>
+Date: Fri, 01 Jan 2010 19:15:21 -0500
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: Year 2010
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,33 +40,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 01 Jan 2010 20:39:11 -0000
+X-List-Received-Date: Sat, 02 Jan 2010 00:15:26 -0000
 
-Manao ahoana, Hello, Bonjour,
+   Since it's not a lot of effort, I prefer to strive for correctness.  But
+   thanks for the tip :-)
 
-How to reproduce the "revert" LILO feature with GRUB2?
+It wasn't a `tip', it is what is recommended by the FSF lawyers.  From
+(maint)Copyright Notices:
 
-I believe everyone here knows what it is, but a quick explanation for
-those not knowing:
-With LILO, I can setup a default image to boot on.
-But, I also can setup the next entry to boot on, that may be different
-to the default one.
-After that first following boot, the default entry will be used.
-
-What usage? 
-It is usefull for me when testing a kernel on a remote
-server. I set the default to a reliable boot image. I set the "revert"
-to the testing one. I boot: it boots on the "revert" one.
-If it ever doesnt boot, I initiate a hard reboot (electric cutoff) and
-then it boots on the safe one.
-
-I play with LILO just for that feature, I would like to switch to GRUB.
-
-Misaotra, Thanks, Merci.
-
--- 
-       Architecte Informatique chez Blueline/Gulfsat:
-    Administration Systeme, Recherche & Developpement
-                +261 34 29 155 34 / +261 33 11 207 36
+| To update the list of year numbers, add each year in which you have
+| made nontrivial changes to the package.  (Here we assume you're using
+| a publicly accessible revision control server, so that every revision
+| installed is also immediately and automatically published.)  When you
+| add the new year, it is not required to keep track of which files have
+| seen significant changes in the new year and which have not.  It is
+| recommended and simpler to add the new year to all files in the
+| package, and be done with it for the rest of the year.
 
 
