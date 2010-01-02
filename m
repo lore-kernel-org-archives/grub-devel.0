@@ -1,47 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NR2RF-0002aP-20
-	for mharc-grub-devel@gnu.org; Sat, 02 Jan 2010 06:46:33 -0500
+	id 1NR3Yr-0001xJ-S2
+	for mharc-grub-devel@gnu.org; Sat, 02 Jan 2010 07:58:29 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NR2RC-0002ZX-Re
-	for grub-devel@gnu.org; Sat, 02 Jan 2010 06:46:30 -0500
+	id 1NR3Yp-0001xE-V5
+	for grub-devel@gnu.org; Sat, 02 Jan 2010 07:58:27 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NR2R7-0002Uv-PJ
-	for grub-devel@gnu.org; Sat, 02 Jan 2010 06:46:30 -0500
-Received: from [199.232.76.173] (port=37980 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NR2R7-0002Um-Lv
-	for grub-devel@gnu.org; Sat, 02 Jan 2010 06:46:25 -0500
-Received: from iona.labri.fr ([147.210.8.143]:53430)
+	id 1NR3Yk-0001we-Rs
+	for grub-devel@gnu.org; Sat, 02 Jan 2010 07:58:26 -0500
+Received: from [199.232.76.173] (port=60072 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NR3Yk-0001wb-LV
+	for grub-devel@gnu.org; Sat, 02 Jan 2010 07:58:22 -0500
+Received: from iona.labri.fr ([147.210.8.143]:52717)
 	by monty-python.gnu.org with esmtps
 	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <gregoire.sutre@labri.fr>) id 1NR2R7-0007sp-5B
-	for grub-devel@gnu.org; Sat, 02 Jan 2010 06:46:25 -0500
+	(envelope-from <gregoire.sutre@labri.fr>) id 1NR3Yj-0005kW-U9
+	for grub-devel@gnu.org; Sat, 02 Jan 2010 07:58:22 -0500
 Received: from localhost (localhost.localdomain [127.0.0.1])
-	by iona.labri.fr (Postfix) with ESMTP id D64A736B74
-	for <grub-devel@gnu.org>; Sat,  2 Jan 2010 12:46:23 +0100 (CET)
+	by iona.labri.fr (Postfix) with ESMTP id 71A1836B6D
+	for <grub-devel@gnu.org>; Sat,  2 Jan 2010 13:58:20 +0100 (CET)
 X-Virus-Scanned: amavisd-new at labri.fr
 Received: from iona.labri.fr ([127.0.0.1])
 	by localhost (iona.labri.fr [127.0.0.1]) (amavisd-new, port 10027)
-	with LMTP id pXO-6+ZjIe-h for <grub-devel@gnu.org>;
-	Sat,  2 Jan 2010 12:46:23 +0100 (CET)
+	with LMTP id ziyh1KusZ2Du for <grub-devel@gnu.org>;
+	Sat,  2 Jan 2010 13:58:20 +0100 (CET)
 Received: from [192.168.1.50] (c2433-1-88-160-112-182.fbx.proxad.net
 	[88.160.112.182])
 	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
 	(Client did not present a certificate)
-	by iona.labri.fr (Postfix) with ESMTP id A987036B6F
-	for <grub-devel@gnu.org>; Sat,  2 Jan 2010 12:46:23 +0100 (CET)
-Message-ID: <4B3F320F.8060008@labri.fr>
-Date: Sat, 02 Jan 2010 12:46:23 +0100
-From: =?UTF-8?B?R3LDqWdvaXJlIFN1dHJl?= <gregoire.sutre@labri.fr>
+	by iona.labri.fr (Postfix) with ESMTP id 444B936B67
+	for <grub-devel@gnu.org>; Sat,  2 Jan 2010 13:58:20 +0100 (CET)
+Message-ID: <4B3F42EC.1010100@labri.fr>
+Date: Sat, 02 Jan 2010 13:58:20 +0100
+From: =?ISO-8859-1?Q?Gr=E9goire_Sutre?= <gregoire.sutre@labri.fr>
 User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20090707)
 MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <4B37B094.7040102@labri.fr>	<4B395C02.9060500@labri.fr>	<20100101113953.GC3692@thorin>	<4B3F2F90.2020308@labri.fr>
-	<4B3F3090.9090706@gmail.com>
-In-Reply-To: <4B3F3090.9090706@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] grub-probe support for NetBSD
+Subject: Disable -Werror when error attribute generates warnings
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,15 +51,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 02 Jan 2010 11:46:31 -0000
+X-List-Received-Date: Sat, 02 Jan 2010 12:58:28 -0000
 
-Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
+Hi,
 
-> One byte is cheap. No need for gimmicks just to save one byte. You can
-> always allocate with +3
+With an older version of gcc that does not understand the error=20
+attribute, gcc generates warnings when compiling files that include=20
+include/grub/list.h.  Since TARGET_CFLAGS contains -Werror by default,=20
+the build of modules fails.
 
-Ok :-)
+The following patch checks whether the C compiler supports the error=20
+attribute without warning, and disables -Werror if that is not the case=20
+(as otherwise the build will fail).
 
-Gr=C3=A9goire
+http://pkgsrc-wip.cvs.sourceforge.net/viewvc/*checkout*/pkgsrc-wip/wip/gr=
+ub2-current/patches/patch-gcc-warning-on-error-attribute
+
+This is merely a suggestion.  I'm no autoconf expert, and I'm not even=20
+sure that this kind of check is a good idea, as configure has the option=20
+--disable-werror that can be used anyway.
+
+Gr=E9goire
+
+p.s. I did not see this problem when I tested the patch discussed in the=20
+thread [1] as I focused on building utilities at that time, sorry.
+
+[1] http://lists.gnu.org/archive/html/grub-devel/2009-12/msg00324.html
 
 
