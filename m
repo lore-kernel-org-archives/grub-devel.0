@@ -1,40 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NRGKu-00005Y-HI
-	for mharc-grub-devel@gnu.org; Sat, 02 Jan 2010 21:36:56 -0500
+	id 1NRGcL-00074q-8N
+	for mharc-grub-devel@gnu.org; Sat, 02 Jan 2010 21:54:57 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NRGKs-0008Ue-Mb
-	for grub-devel@gnu.org; Sat, 02 Jan 2010 21:36:54 -0500
+	id 1NRGcI-00074B-VI
+	for grub-devel@gnu.org; Sat, 02 Jan 2010 21:54:54 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NRGKo-0008Rg-2v
-	for grub-devel@gnu.org; Sat, 02 Jan 2010 21:36:54 -0500
-Received: from [199.232.76.173] (port=42832 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NRGKo-0008Ra-0N
-	for grub-devel@gnu.org; Sat, 02 Jan 2010 21:36:50 -0500
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:55934 helo=aybabtu.com)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh-ml@aybabtu.com>) id 1NRGKn-0000c6-RH
-	for grub-devel@gnu.org; Sat, 02 Jan 2010 21:36:50 -0500
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh-ml@aybabtu.com>) id 1NRGKh-0005Qf-3L
-	for grub-devel@gnu.org; Sun, 03 Jan 2010 03:36:43 +0100
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh-ml@aybabtu.com>) id 1NRGKe-0001AB-44
-	for grub-devel@gnu.org; Sun, 03 Jan 2010 03:36:40 +0100
-Date: Sun, 3 Jan 2010 03:36:40 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: grub-devel@gnu.org
-Message-ID: <20100103023640.GA4446@thorin>
+	id 1NRGcE-00073V-1f
+	for grub-devel@gnu.org; Sat, 02 Jan 2010 21:54:54 -0500
+Received: from [199.232.76.173] (port=50539 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NRGcD-00073S-Sj
+	for grub-devel@gnu.org; Sat, 02 Jan 2010 21:54:49 -0500
+Received: from iona.labri.fr ([147.210.8.143]:56982)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <gregoire.sutre@labri.fr>) id 1NRGcD-0004fs-L4
+	for grub-devel@gnu.org; Sat, 02 Jan 2010 21:54:49 -0500
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by iona.labri.fr (Postfix) with ESMTP id 8397736B79
+	for <grub-devel@gnu.org>; Sun,  3 Jan 2010 03:54:46 +0100 (CET)
+X-Virus-Scanned: amavisd-new at labri.fr
+Received: from iona.labri.fr ([127.0.0.1])
+	by localhost (iona.labri.fr [127.0.0.1]) (amavisd-new, port 10027)
+	with LMTP id xyU1lx+9pviU for <grub-devel@gnu.org>;
+	Sun,  3 Jan 2010 03:54:46 +0100 (CET)
+Received: from [192.168.1.50] (c2433-1-88-160-112-182.fbx.proxad.net
+	[88.160.112.182])
+	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
+	(Client did not present a certificate)
+	by iona.labri.fr (Postfix) with ESMTP id 5713B36B78
+	for <grub-devel@gnu.org>; Sun,  3 Jan 2010 03:54:46 +0100 (CET)
+Message-ID: <4B4006F9.30402@labri.fr>
+Date: Sun, 03 Jan 2010 03:54:49 +0100
+From: =?ISO-8859-1?Q?Gr=E9goire_Sutre?= <gregoire.sutre@labri.fr>
+User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20090707)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: ExperimentalBranch
+Subject: Check for device type (block/character) in grub-setup?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,21 +51,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 03 Jan 2010 02:36:55 -0000
+X-List-Received-Date: Sun, 03 Jan 2010 02:54:55 -0000
 
+Hi,
 
-Hi!
+I'm wondering why there is no check for device type (block/character) in=20
+grub-setup.c whereas the function probe() in grub-probe.c exits with=20
+error if the device is not of the expected type. Shouldn't there be a=20
+similar check in grub-setup?
 
-I wrote a small page in the wiki to document the experimental branch:
+Currently, on NetBSD (with in-progress patches), grub-setup fails with=20
+an `out of disk error' on a block device as the detected disk size is 0,=20
+whereas grub-probe exits gracefully with an error message telling that=20
+the input device is not a character device.  I guess that a similar=20
+behavior could be observed on FreeBSD, but I can't actually test this.
 
-  http://grub.enbug.org/ExperimentalBranch
+Thanks,
 
-It's being linked from GRUB website now.  Feel free to improve and/or
-point users to it.
-
--- 
-Robert Millan
-
-  "Be the change you want to see in the world" -- Gandhi
+Gr=E9goire
 
 
