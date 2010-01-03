@@ -1,40 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NRYQP-0001mn-8E
-	for mharc-grub-devel@gnu.org; Sun, 03 Jan 2010 16:55:49 -0500
+	id 1NRYpV-0006hN-7X
+	for mharc-grub-devel@gnu.org; Sun, 03 Jan 2010 17:21:45 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NRYQM-0001kb-TV
-	for grub-devel@gnu.org; Sun, 03 Jan 2010 16:55:46 -0500
+	id 1NRYpS-0006f3-KG
+	for grub-devel@gnu.org; Sun, 03 Jan 2010 17:21:42 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NRYQI-0001hG-9y
-	for grub-devel@gnu.org; Sun, 03 Jan 2010 16:55:46 -0500
-Received: from [199.232.76.173] (port=33440 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NRYQI-0001gz-0f
-	for grub-devel@gnu.org; Sun, 03 Jan 2010 16:55:42 -0500
-Received: from smarthost02.mail.zen.net.uk ([212.23.3.141]:51979)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <cjwatson@ubuntu.com>) id 1NRYQH-00038E-Iz
-	for grub-devel@gnu.org; Sun, 03 Jan 2010 16:55:41 -0500
-Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost02.mail.zen.net.uk with esmtp (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>) id 1NRYQG-0002x1-Oj
-	for grub-devel@gnu.org; Sun, 03 Jan 2010 21:55:40 +0000
-Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
-	(Debian)) for grub-devel@gnu.org
-	id 1NRYQE-0007UM-00; Sun, 03 Jan 2010 21:55:38 +0000
-Date: Sun, 3 Jan 2010 21:55:37 +0000
-From: Colin Watson <cjwatson@ubuntu.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20100103215531.GZ5847@riva.ucam.org>
-References: <4B3F42EC.1010100@labri.fr> <20100102153738.GX5847@riva.ucam.org>
-	<20100103164614.GE27698@thorin>
+	id 1NRYpN-0006ae-PB
+	for grub-devel@gnu.org; Sun, 03 Jan 2010 17:21:42 -0500
+Received: from [199.232.76.173] (port=33606 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NRYpN-0006aI-Is
+	for grub-devel@gnu.org; Sun, 03 Jan 2010 17:21:37 -0500
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:57371 helo=aybabtu.com)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh-ml@aybabtu.com>) id 1NRYpN-0003Uy-AK
+	for grub-devel@gnu.org; Sun, 03 Jan 2010 17:21:37 -0500
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh-ml@aybabtu.com>) id 1NRYpK-0005WI-9U
+	for grub-devel@gnu.org; Sun, 03 Jan 2010 23:21:34 +0100
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh-ml@aybabtu.com>) id 1NRYpH-0006w2-U0
+	for grub-devel@gnu.org; Sun, 03 Jan 2010 23:21:31 +0100
+Date: Sun, 3 Jan 2010 23:21:31 +0100
+From: Robert Millan <rmh@aybabtu.com>
+To: grub-devel@gnu.org
+Message-ID: <20100103222131.GA26625@thorin>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20100103164614.GE27698@thorin>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Originating-Smarthost02-IP: [82.69.40.219]
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: Disable -Werror when error attribute generates warnings
+Subject: loader/efi/appleloader.c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,22 +47,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 03 Jan 2010 21:55:47 -0000
+X-List-Received-Date: Sun, 03 Jan 2010 22:21:43 -0000
 
-On Sun, Jan 03, 2010 at 05:46:14PM +0100, Robert Millan wrote:
-> On Sat, Jan 02, 2010 at 03:37:38PM +0000, Colin Watson wrote:
-> > 2010-01-02  Colin Watson  <cjwatson@ubuntu.com>
-> > 
-> > 	* include/grub/misc.h (GNUC_PREREQ): New macro.
-> >         (ATTRIBUTE_ERROR): New macro.
-> >         * include/grub/list.h (grub_bad_type_cast_real): Use
-> >         ATTRIBUTE_ERROR.
-> 
-> Looks fine.  Please remember to update copyright year in misc.h.
 
-OK, thanks; committed with that change.
+Hi,
+
+I've removed loader/efi/appleloader.c, because it contained blobs of
+binary data.  If someone can provide a satisfactory explanation for
+them, it can be added back.  However, this command seems to be seldom
+needed.
+
+Please keep in mind binary blobs or other kind of obfuscated data is not
+acceptable in GRUB.  If it's machine code, we need its source code.  If
+it's a magic signature, we need a comment and/or macro explaining that,
+etc.
 
 -- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+Robert Millan
+
+  "Be the change you want to see in the world" -- Gandhi
 
 
