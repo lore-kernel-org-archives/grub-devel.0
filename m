@@ -1,34 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NRDF1-0005dc-9d
-	for mharc-grub-devel@gnu.org; Sat, 02 Jan 2010 18:18:39 -0500
+	id 1NRGKu-00005Y-HI
+	for mharc-grub-devel@gnu.org; Sat, 02 Jan 2010 21:36:56 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NRDEz-0005dD-EH
-	for grub-devel@gnu.org; Sat, 02 Jan 2010 18:18:37 -0500
+	id 1NRGKs-0008Ue-Mb
+	for grub-devel@gnu.org; Sat, 02 Jan 2010 21:36:54 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NRDEu-0005Xq-QH
-	for grub-devel@gnu.org; Sat, 02 Jan 2010 18:18:37 -0500
-Received: from [199.232.76.173] (port=59621 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NRDEu-0005Xi-Ly
-	for grub-devel@gnu.org; Sat, 02 Jan 2010 18:18:32 -0500
-Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:51286
-	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <carles@pina.cat>) id 1NRDEu-0001y5-8c
-	for grub-devel@gnu.org; Sat, 02 Jan 2010 18:18:32 -0500
-Received: from pinux (unknown [192.168.0.78])
-	by mail.pina.cat (Postfix) with ESMTPA id D6CDF2894B244
-	for <grub-devel@gnu.org>; Sun,  3 Jan 2010 00:18:30 +0100 (CET)
-Received: by pinux (Postfix, from userid 1000)
-	id D76AB9682; Sun,  3 Jan 2010 00:18:29 +0100 (CET)
-Date: Sun, 3 Jan 2010 00:18:29 +0100
-From: Carles Pina i Estany <carles@pina.cat>
+	id 1NRGKo-0008Rg-2v
+	for grub-devel@gnu.org; Sat, 02 Jan 2010 21:36:54 -0500
+Received: from [199.232.76.173] (port=42832 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NRGKo-0008Ra-0N
+	for grub-devel@gnu.org; Sat, 02 Jan 2010 21:36:50 -0500
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:55934 helo=aybabtu.com)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh-ml@aybabtu.com>) id 1NRGKn-0000c6-RH
+	for grub-devel@gnu.org; Sat, 02 Jan 2010 21:36:50 -0500
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh-ml@aybabtu.com>) id 1NRGKh-0005Qf-3L
+	for grub-devel@gnu.org; Sun, 03 Jan 2010 03:36:43 +0100
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh-ml@aybabtu.com>) id 1NRGKe-0001AB-44
+	for grub-devel@gnu.org; Sun, 03 Jan 2010 03:36:40 +0100
+Date: Sun, 3 Jan 2010 03:36:40 +0100
+From: Robert Millan <rmh@aybabtu.com>
 To: grub-devel@gnu.org
-Message-ID: <20100102231829.GA31808@pina.cat>
+Message-ID: <20100103023640.GA4446@thorin>
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="bp/iNruPH9dso1Pn"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-User-Agent: Mutt/1.5.20 (2009-06-14)
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: change strings main window
+Subject: ExperimentalBranch
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -41,69 +47,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 02 Jan 2010 23:18:37 -0000
+X-List-Received-Date: Sun, 03 Jan 2010 02:36:55 -0000
 
 
---bp/iNruPH9dso1Pn
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Hi!
 
+I wrote a small page in the wiki to document the experimental branch:
 
-Hi,
+  http://grub.enbug.org/ExperimentalBranch
 
-Main window says "Press enter to boot the selected OS".
-
-Problems:
-a) not all entries are booting an OS (e.g. change colors)
-b) Grub usually loads a Kernel, not an OS
-c) (I thought to change because this one): some users maybe doesn't know
-what "OS" means
-
-Find a patch that re-words it a bit and makes more accurate.
+It's being linked from GRUB website now.  Feel free to improve and/or
+point users to it.
 
 -- 
-Carles Pina i Estany
-	http://pinux.info
+Robert Millan
 
---bp/iNruPH9dso1Pn
-Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="change_text.patch"
-
-=== modified file 'ChangeLog'
---- ChangeLog	2010-01-02 15:19:57 +0000
-+++ ChangeLog	2010-01-02 23:08:06 +0000
-@@ -1,3 +1,7 @@
-+2010-01-03  Carles Pina i Estany  <carles@pina.cat>
-+
-+	* normal/menu_text.c (print_message): Change messages.
-+
- 2010-01-02  Colin Watson  <cjwatson@ubuntu.com>
- 
- 	* term/i386/pc/at_keyboard.c
-
-=== modified file 'normal/menu_text.c'
---- normal/menu_text.c	2010-01-01 17:58:00 +0000
-+++ normal/menu_text.c	2010-01-02 23:08:00 +0000
-@@ -214,7 +214,7 @@ entry is highlighted.\n");
- 
-       grub_free (msg_translated);
- 
--      grub_print_message_indented (_("Press enter to boot the selected OS, \
-+      grub_print_message_indented (_("Press enter to select an option, \
- \'e\' to edit the commands before booting or \'c\' for a command-line.\n"), STANDARD_MARGIN, STANDARD_MARGIN);
- 
-       if (nested)
-@@ -385,7 +385,7 @@ static void
- print_timeout (int timeout, int offset)
- {
-   const char *msg =
--    _("The highlighted entry will be booted automatically in %ds.");
-+    _("The highlighted entry will be selected automatically in %ds.");
- 
-   grub_gotoxy (0, GRUB_TERM_HEIGHT - 3);
- 
-
-
---bp/iNruPH9dso1Pn--
+  "Be the change you want to see in the world" -- Gandhi
 
 
