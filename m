@@ -1,43 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NRTgp-0000zn-KH
-	for mharc-grub-devel@gnu.org; Sun, 03 Jan 2010 11:52:27 -0500
+	id 1NRTjp-0002Zz-9P
+	for mharc-grub-devel@gnu.org; Sun, 03 Jan 2010 11:55:33 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NRTgo-0000zF-It
-	for grub-devel@gnu.org; Sun, 03 Jan 2010 11:52:26 -0500
+	id 1NRTjn-0002YI-1V
+	for grub-devel@gnu.org; Sun, 03 Jan 2010 11:55:31 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NRTgk-0000x3-1M
-	for grub-devel@gnu.org; Sun, 03 Jan 2010 11:52:26 -0500
-Received: from [199.232.76.173] (port=46174 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NRTgj-0000wy-Um
-	for grub-devel@gnu.org; Sun, 03 Jan 2010 11:52:21 -0500
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:49019 helo=aybabtu.com)
+	id 1NRTjh-0002Xi-Lg
+	for grub-devel@gnu.org; Sun, 03 Jan 2010 11:55:29 -0500
+Received: from [199.232.76.173] (port=46233 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NRTjh-0002Xf-Gf
+	for grub-devel@gnu.org; Sun, 03 Jan 2010 11:55:25 -0500
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:38832 helo=aybabtu.com)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh-ml@aybabtu.com>) id 1NRTgj-0002zw-H2
-	for grub-devel@gnu.org; Sun, 03 Jan 2010 11:52:21 -0500
+	(Exim 4.60) (envelope-from <rmh-ml@aybabtu.com>) id 1NRTjh-000486-4O
+	for grub-devel@gnu.org; Sun, 03 Jan 2010 11:55:25 -0500
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh-ml@aybabtu.com>) id 1NRTgh-0002I4-Or
-	for grub-devel@gnu.org; Sun, 03 Jan 2010 17:52:20 +0100
+	(envelope-from <rmh-ml@aybabtu.com>) id 1NRTjc-0002JY-Km
+	for grub-devel@gnu.org; Sun, 03 Jan 2010 17:55:20 +0100
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh-ml@aybabtu.com>) id 1NRTgh-0005TD-3F
-	for grub-devel@gnu.org; Sun, 03 Jan 2010 17:52:19 +0100
-Date: Sun, 3 Jan 2010 17:52:19 +0100
+	(envelope-from <rmh-ml@aybabtu.com>) id 1NRTjb-0005Tu-Pc
+	for grub-devel@gnu.org; Sun, 03 Jan 2010 17:55:19 +0100
+Date: Sun, 3 Jan 2010 17:55:19 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20100103165219.GH27698@thorin>
-References: <4B4006F9.30402@labri.fr>
+Message-ID: <20100103165519.GI27698@thorin>
+References: <4B3B6B2D.70503@labri.fr> <20100101120336.GI3692@thorin>
+	<4B3F52C1.6030201@labri.fr> <20100103165008.GG27698@thorin>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <4B4006F9.30402@labri.fr>
+In-Reply-To: <20100103165008.GG27698@thorin>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: Check for device type (block/character) in grub-setup?
+Subject: Re: Config file generation failure on Linux (gettext.sh)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,23 +50,14 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 03 Jan 2010 16:52:26 -0000
+X-List-Received-Date: Sun, 03 Jan 2010 16:55:31 -0000
 
-On Sun, Jan 03, 2010 at 03:54:49AM +0100, Grégoire Sutre wrote:
-> Hi,
->
-> I'm wondering why there is no check for device type (block/character) in  
-> grub-setup.c whereas the function probe() in grub-probe.c exits with  
-> error if the device is not of the expected type. Shouldn't there be a  
-> similar check in grub-setup?
+On Sun, Jan 03, 2010 at 05:50:08PM +0100, Robert Millan wrote:
+> As long as the script complains appropiately and exits non-zero if gettext
+> was installed, I would consider it robust (keep in mind grub.cfg isn't
+    ^^^
 
-Yes.
-
-> I guess that a similar  
-> behavior could be observed on FreeBSD, but I can't actually test this.
-
-Please make the code generic if possible (i.e. accept both character and
-block devices).
+I meant "wasn't" of course.
 
 -- 
 Robert Millan
