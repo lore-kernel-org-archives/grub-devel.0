@@ -1,53 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NRebv-0002Lf-4r
-	for mharc-grub-devel@gnu.org; Sun, 03 Jan 2010 23:32:07 -0500
+	id 1NRj9x-000142-TJ
+	for mharc-grub-devel@gnu.org; Mon, 04 Jan 2010 04:23:33 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NRebt-0002JM-8N
-	for grub-devel@gnu.org; Sun, 03 Jan 2010 23:32:05 -0500
+	id 1NRj9u-00012d-Br
+	for grub-devel@gnu.org; Mon, 04 Jan 2010 04:23:30 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NRebn-0002F4-Ux
-	for grub-devel@gnu.org; Sun, 03 Jan 2010 23:32:04 -0500
-Received: from [199.232.76.173] (port=47896 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NRebn-0002Ew-Oz
-	for grub-devel@gnu.org; Sun, 03 Jan 2010 23:31:59 -0500
-Received: from n17.bullet.mail.mud.yahoo.com ([68.142.206.144]:39348)
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <tibor.lapohos@rogers.com>) id 1NRebn-0000vk-40
-	for grub-devel@gnu.org; Sun, 03 Jan 2010 23:31:59 -0500
-Received: from [209.191.108.96] by n17.bullet.mail.mud.yahoo.com with NNFMP;
-	04 Jan 2010 04:31:58 -0000
-Received: from [76.13.13.26] by t3.bullet.mud.yahoo.com with NNFMP;
-	04 Jan 2010 04:31:58 -0000
-Received: from [68.142.237.89] by t3.bullet.mail.ac4.yahoo.com with NNFMP;
-	04 Jan 2010 04:31:58 -0000
-Received: from [216.252.110.140] by t5.bullet.re3.yahoo.com with NNFMP;
-	04 Jan 2010 04:31:58 -0000
-Received: from [127.0.0.1] by omp210.mail.re3.yahoo.com with NNFMP;
-	04 Jan 2010 04:31:58 -0000
-X-Yahoo-Newman-Property: ymail-3
-X-Yahoo-Newman-Id: 234327.98505.bm@omp210.mail.re3.yahoo.com
-Received: (qmail 83860 invoked by uid 60001); 4 Jan 2010 04:31:58 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=rogers.com; s=s1024;
-	t=1262579518; bh=BBIJP7qvfonuE7BN74q9w0LVZtYJAjMZ/SKzFtcH5eg=;
-	h=Message-ID:X-YMail-OSG:Received:X-Mailer:Date:From:Subject:To:MIME-Version:Content-Type;
-	b=h5BqsNTQXLeqCd5xYqzHAJJ3djanMXgrgzB4Uv9O+N56PLddOSMayLlQwrQJZD4MSqa7GMuZzQDB418ebZjVEktkRTLy3jRE/YTlnKFulPOJh5v3T/ngKxQaNy1PgqItRdhxdxX7myJVQndV6X940hrJcCvPD3YGxgO/L33PakE=
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=rogers.com;
-	h=Message-ID:X-YMail-OSG:Received:X-Mailer:Date:From:Subject:To:MIME-Version:Content-Type;
-	b=r8ysxP/qn7iiiLaL7VegnhyvjUfyzLz4ioLlMIGwE/mBdkHExgFpwzHv6Z6QRI0gnva3ozSiLVWRyJz+l5+M5ihgi2zjKJ/PMjTs7xTQTS900Jv7Akgp3U/GMKZdRavKmbnsrCNIjf+Wz5pssu4Qd5zi2nbEwRqZav3Z3GyS/2Q=;
-Message-ID: <124395.83609.qm@web88208.mail.re2.yahoo.com>
-X-YMail-OSG: 5UQn3ZwVM1lhCZ52FBmwEytM3IVv0j7skQMz_9jOicOI..hM9bdjf1.zjUqfhpNvXA.22V7U_crcqARAEXiOdagSmfuNEmJkIFuykPkjKRRhrWgPr7xwy3o7AWIVK15_Pj62uykE9mcyIE0Ql_YVyuVALbvTh99VQ.uVm7_2yD8KSsZtPh2L9PhZJbQdgwyDhjYX3oThwtEN4bm9z_zn5RlweJI43usoAxMs0Kd3OY66Fcv4N0Pusy3aO.Oy.5JwDs3I6H87of6Rcb4foJVv7PkNPX9QZ3txPW.q2dyzcaMKKW2mfRI5I188_2s-
-Received: from [99.224.176.102] by web88208.mail.re2.yahoo.com via HTTP;
-	Sun, 03 Jan 2010 20:31:58 PST
-X-Mailer: YahooMailClassic/9.0.20 YahooMailWebService/0.8.100.260964
-Date: Sun, 3 Jan 2010 20:31:58 -0800 (PST)
-From: Lapohos Tibor <tibor.lapohos@rogers.com>
+	id 1NRj9p-00011P-8n
+	for grub-devel@gnu.org; Mon, 04 Jan 2010 04:23:29 -0500
+Received: from [199.232.76.173] (port=39441 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NRj9p-00011M-2J
+	for grub-devel@gnu.org; Mon, 04 Jan 2010 04:23:25 -0500
+Received: from moutng.kundenserver.de ([212.227.126.186]:58651)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <fzielcke@z-51.de>) id 1NRj9o-0004v2-Rm
+	for grub-devel@gnu.org; Mon, 04 Jan 2010 04:23:25 -0500
+Received: from [85.180.25.245] (e180025245.adsl.alicedsl.de [85.180.25.245])
+	by mrelayeu.kundenserver.de (node=mreu1) with ESMTP (Nemesis)
+	id 0LnFph-1O8Cqi1bCf-00hHAO; Mon, 04 Jan 2010 10:23:21 +0100
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="0-1927573769-1262579518=:83609"
-X-detected-operating-system: by monty-python.gnu.org: FreeBSD 4.7-5.2 (or
-	MacOS X 10.2-10.4) (2)
+In-Reply-To: <7729.57142.qm@web88207.mail.re2.yahoo.com>
+References: <7729.57142.qm@web88207.mail.re2.yahoo.com>
+Content-Type: text/plain; charset="UTF-8"
+Date: Mon, 04 Jan 2010 10:23:20 +0100
+Message-ID: <1262597000.2752.7.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.29.3.2 
+Content-Transfer-Encoding: 7bit
+X-Provags-ID: V01U2FsdGVkX1/MaGzb4qK61IlIOYr1XHZU5wBi7gbO1W0T3jb
+	zx82S3ZcX9fv/p50WBmH1WOR4PYcUFMUWwPhd8j6yzm1teIRkX
+	5zirmDk9/hWjGgD6oLIPg==
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
 Subject: Re: grub-setup: error: no mapping exists for ... in GRUB2 v1.97.1
-	on fake (IMSM) RAID
+ on fake (IMSM) RAID
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,116 +46,85 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 04 Jan 2010 04:32:05 -0000
+X-List-Received-Date: Mon, 04 Jan 2010 09:23:30 -0000
 
---0-1927573769-1262579518=:83609
-Content-Type: multipart/alternative; boundary="0-582173567-1262579518=:83609"
+Please use proper quoting. It doestn't make it easier to read if your
+answer is directly below my sentences without any special quoting.
 
---0-582173567-1262579518=:83609
-Content-Type: text/plain; charset=us-ascii
+Am Sonntag, den 03.01.2010, 20:29 -0800 schrieb Lapohos Tibor:
+> 
+> Thanks for your help. Please see my further questions below.
 
-.... forgot the files. Sorry,
-Tibor
---0-582173567-1262579518=:83609
-Content-Type: text/html; charset=us-ascii
+>  
+> Based on your input, I cannot make this work, right?
+> 
 
-<table cellspacing="0" cellpadding="0" border="0" ><tr><td valign="top" style="font: inherit;"><P class=plainMail>... forgot the files. Sorry,</DIV>
-<P class=plainMail>Tibor</DIV></td></tr></table>
---0-582173567-1262579518=:83609--
---0-1927573769-1262579518=:83609
-Content-Type: text/plain; name="dev_md127.txt"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="dev_md127.txt"
+No.
+Probable we could implement support for the newly added metadata
+formats, but that's IMO very very low priority.
+The normal ones are more important, especially now that 1.1 became the
+default instead of 0.90.
 
-L2Rldi9tZDEyNzoKICAgICAgICBWZXJzaW9uIDogaW1zbQogICAgIFJhaWQg
-TGV2ZWwgOiBjb250YWluZXIKICBUb3RhbCBEZXZpY2VzIDogMgoKV29ya2lu
-ZyBEZXZpY2VzIDogMgoKCiAgICAgICAgICAgVVVJRCA6IDQ2YTRmYzYwOjIx
-NTU0ZGUxOjFlZGZhZDBmOmMxMzdkZGFjCiAgTWVtYmVyIEFycmF5cyA6Cgog
-ICAgTnVtYmVyICAgTWFqb3IgICBNaW5vciAgIFJhaWREZXZpY2UKCiAgICAg
-ICAwICAgICAgIDggICAgICAgIDAgICAgICAgIC0gICAgICAgIC9kZXYvc2Rh
-CiAgICAgICAxICAgICAgIDggICAgICAgMTYgICAgICAgIC0gICAgICAgIC9k
-ZXYvc2RiCg==
+> I made a Baazar branch for metadata 1.x support, but it's still
+> broken.
+> At least RAID != 1.
+>  
+> So it works for RAID 1, and it is "broken" for the other RAID levels?
 
---0-1927573769-1262579518=:83609
-Content-Type: text/plain; name="dev_md127-E.txt"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="dev_md127-E.txt"
+It seems so. I haven't found out why exactly yet.
 
-L2Rldi9tZDEyNzoKICAgICAgICAgIE1hZ2ljIDogSW50ZWwgUmFpZCBJU00g
-Q2ZnIFNpZy4KICAgICAgICBWZXJzaW9uIDogMS4yLjAwCiAgICBPcmlnIEZh
-bWlseSA6IGFkMTM5MmJiCiAgICAgICAgIEZhbWlseSA6IGFkMTM5MmJiCiAg
-ICAgR2VuZXJhdGlvbiA6IDAwMDAwNDE2CiAgICAgICAgICAgVVVJRCA6IDQ2
-YTRmYzYwOjIxNTU0ZGUxOjFlZGZhZDBmOmMxMzdkZGFjCiAgICAgICBDaGVj
-a3N1bSA6IDBlZjA0NjM2IGNvcnJlY3QKICAgIE1QQiBTZWN0b3JzIDogMgog
-ICAgICAgICAgRGlza3MgOiAyCiAgIFJBSUQgRGV2aWNlcyA6IDIKCiAgRGlz
-azAwIFNlcmlhbCA6IDlWUzJBQTdNCiAgICAgICAgICBTdGF0ZSA6IGFjdGl2
-ZQogICAgICAgICAgICAgSWQgOiAwMDAwMDAwMAogICAgVXNhYmxlIFNpemUg
-OiAyOTMwMjcyNjU0ICgxMzk3LjI2IEdpQiAxNTAwLjMwIEdCKQoKW1ZvbHVt
-ZTBdOgogICAgICAgICAgIFVVSUQgOiBiNTI5ZTRkNjoxZmI1MzdhYTpkMDBk
-ZGNhYjo0NmUzN2EzYQogICAgIFJBSUQgTGV2ZWwgOiAxCiAgICAgICAgTWVt
-YmVycyA6IDIKICAgICAgVGhpcyBTbG90IDogMAogICAgIEFycmF5IFNpemUg
-OiAyNTE2NTgyNDAwICgxMjAwLjAwIEdpQiAxMjg4LjQ5IEdCKQogICBQZXIg
-RGV2IFNpemUgOiAyNTE2NTgyNjY0ICgxMjAwLjAwIEdpQiAxMjg4LjQ5IEdC
-KQogIFNlY3RvciBPZmZzZXQgOiAwCiAgICBOdW0gU3RyaXBlcyA6IDk4MzA0
-MDAKICAgICBDaHVuayBTaXplIDogNjQgS2lCCiAgICAgICBSZXNlcnZlZCA6
-IDAKICBNaWdyYXRlIFN0YXRlIDogaWRsZQogICAgICBNYXAgU3RhdGUgOiBu
-b3JtYWwKICAgIERpcnR5IFN0YXRlIDogY2xlYW4KCltWb2x1bWUxXToKICAg
-ICAgICAgICBVVUlEIDogNjk4ZTliODQ6YTBiMGU3Mzk6ZWU0NTM5YTM6YmZk
-NWQ0MWYKICAgICBSQUlEIExldmVsIDogMAogICAgICAgIE1lbWJlcnMgOiAy
-CiAgICAgIFRoaXMgU2xvdCA6IDAKICAgICBBcnJheSBTaXplIDogODI3MzY5
-NDcyICgzOTQuNTIgR2lCIDQyMy42MSBHQikKICAgUGVyIERldiBTaXplIDog
-NDEzNjg1MDAwICgxOTcuMjYgR2lCIDIxMS44MSBHQikKICBTZWN0b3IgT2Zm
-c2V0IDogMjUxNjU4Njc2MAogICAgTnVtIFN0cmlwZXMgOiAxNjE1OTU2CiAg
-ICAgQ2h1bmsgU2l6ZSA6IDEyOCBLaUIKICAgICAgIFJlc2VydmVkIDogMAog
-IE1pZ3JhdGUgU3RhdGUgOiBpZGxlCiAgICAgIE1hcCBTdGF0ZSA6IG5vcm1h
-bAogICAgRGlydHkgU3RhdGUgOiBjbGVhbgoKICBEaXNrMDEgU2VyaWFsIDog
-OVZTMjlWSzUKICAgICAgICAgIFN0YXRlIDogYWN0aXZlCiAgICAgICAgICAg
-ICBJZCA6IDAwMDEwMDAwCiAgICBVc2FibGUgU2l6ZSA6IDI5MzAyNzI2NTQg
-KDEzOTcuMjYgR2lCIDE1MDAuMzAgR0IpCg==
+> But I tested RAID 1 only with grub-probe, not actual booting from it.
+> And it's a bit complicated to get grub-probe working, because the
+> devicename must macht the name stored in the superblock.
+>  
+> Would I need to be able to achieve all this as I am assembling the
+> RAID devices?
+> 
 
---0-1927573769-1262579518=:83609
-Content-Type: text/plain; name="dev_md126.txt"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="dev_md126.txt"
+You can also just rename the device files afterwards, but before you run
+grub-install or update-grub/grub-mkconfig.
 
-L2Rldi9tZDEyNjoKICAgICAgQ29udGFpbmVyIDogL2Rldi9tZC9pbXNtMCwg
-bWVtYmVyIDAKICAgICBSYWlkIExldmVsIDogcmFpZDEKICAgICBBcnJheSBT
-aXplIDogMTI1ODI5MTIwMCAoMTIwMC4wMCBHaUIgMTI4OC40OSBHQikKICBV
-c2VkIERldiBTaXplIDogMTI1ODI5MTMzMiAoMTIwMC4wMCBHaUIgMTI4OC40
-OSBHQikKICAgUmFpZCBEZXZpY2VzIDogMgogIFRvdGFsIERldmljZXMgOiAy
-CgogICAgVXBkYXRlIFRpbWUgOiBTdW4gSmFuICAzIDIyOjMzOjU3IDIwMTAK
-ICAgICAgICAgIFN0YXRlIDogY2xlYW4KIEFjdGl2ZSBEZXZpY2VzIDogMgpX
-b3JraW5nIERldmljZXMgOiAyCiBGYWlsZWQgRGV2aWNlcyA6IDAKICBTcGFy
-ZSBEZXZpY2VzIDogMAoKICBEZWx0YSBEZXZpY2VzIDogMzI1OTQsICgtMzI1
-OTItPjIpCiAgICAgIE5ldyBMZXZlbCA6IC11bmtub3duLQogIE5ldyBDaHVu
-a3NpemUgOiAwSwoKCiAgICAgICAgICAgVVVJRCA6IGI1MjllNGQ2OjFmYjUz
-N2FhOmQwMGRkY2FiOjQ2ZTM3YTNhCiAgICBOdW1iZXIgICBNYWpvciAgIE1p
-bm9yICAgUmFpZERldmljZSBTdGF0ZQogICAgICAgMSAgICAgICA4ICAgICAg
-ICAwICAgICAgICAwICAgICAgYWN0aXZlIHN5bmMgICAvZGV2L3NkYQogICAg
-ICAgMCAgICAgICA4ICAgICAgIDE2ICAgICAgICAxICAgICAgYWN0aXZlIHN5
-bmMgICAvZGV2L3NkYgo=
+> If you want to try it nevertheless:
+> 
+> bzr co http://bzr.savannah.gnu.org/r/grub/people/fzielcke/raid
+> 
+> 
+> Thanks, I'll give it a shot once I get a better grasp of what I'm
+> doing.
+> 
+> 
+> device.map isn't used at all for mdraid devices.
+> 
+> But my device is not "mdraid" type device, is it? The kernel does not
+> detect it as it loads and starts running. The "mdraid" devices would
+> be formed of "fd" type partitions, would they not?
+> 
 
---0-1927573769-1262579518=:83609
-Content-Type: text/plain; name="dev_md125.txt"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="dev_md125.txt"
+No. mdraid devices can have any partition type you want. As with any
+Linux filesystem etc. pp.
+fd has only the special meaning that Linux autoassembles them. But the
+prefered method is to let mdadm inside the initrd/initramfs handle it.
+And then it doestn't matter at all what partition type you use.
 
-L2Rldi9tZDEyNToKICAgICAgQ29udGFpbmVyIDogL2Rldi9tZC9pbXNtMCwg
-bWVtYmVyIDEKICAgICBSYWlkIExldmVsIDogcmFpZDAKICAgICBBcnJheSBT
-aXplIDogNDEzNjg0NzM2ICgzOTQuNTIgR2lCIDQyMy42MSBHQikKICAgUmFp
-ZCBEZXZpY2VzIDogMgogIFRvdGFsIERldmljZXMgOiAyCgogICAgICAgICAg
-U3RhdGUgOiBjbGVhbgogQWN0aXZlIERldmljZXMgOiAyCldvcmtpbmcgRGV2
-aWNlcyA6IDIKIEZhaWxlZCBEZXZpY2VzIDogMAogIFNwYXJlIERldmljZXMg
-OiAwCgogICAgIENodW5rIFNpemUgOiAxMjhLCgogIERlbHRhIERldmljZXMg
-OiAzMjUzMiwgKC0zMjUzMC0+MikKICAgICAgTmV3IExldmVsIDogLXVua25v
-d24tCiAgTmV3IENodW5rc2l6ZSA6IDBLCgoKICAgICAgICAgICBVVUlEIDog
-Njk4ZTliODQ6YTBiMGU3Mzk6ZWU0NTM5YTM6YmZkNWQ0MWYKICAgIE51bWJl
-ciAgIE1ham9yICAgTWlub3IgICBSYWlkRGV2aWNlIFN0YXRlCiAgICAgICAx
-ICAgICAgIDggICAgICAgIDAgICAgICAgIDAgICAgICBhY3RpdmUgc3luYyAg
-IC9kZXYvc2RhCiAgICAgICAwICAgICAgIDggICAgICAgMTYgICAgICAgIDEg
-ICAgICBhY3RpdmUgc3luYyAgIC9kZXYvc2RiCg==
+/dev/mdXXX and /dev/md/XXX are all mdraid devices. As long as mdadm -Q
+--detail works on it. Doestn't matter what mdraid metadata you use.
 
---0-1927573769-1262579518=:83609--
+> 
+> (hdX,Y) devices are normal disk devices though and not the RAID ones.
+> They're (mdX) and (mdX,Y) so it only works with RAID 1, but only by
+> using one disk of them.
+>  
+> OK, I understand this. But then I must ask, how come the grub shell
+> (got into by booting from a usb key) lists (hdX,Y) devices for all
+> these "imsm" contained devices and partitions?
+
+Ok I should have written (hdx,y) devices are normal BIOS devices.
+
+> Thanks again for your help,
+> Tibor 
+-- 
+Felix Zielcke
+Proud Debian Maintainer and GNU GRUB developer
 
 
 
