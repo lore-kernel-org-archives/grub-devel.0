@@ -1,47 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NReZk-0001QU-FE
-	for mharc-grub-devel@gnu.org; Sun, 03 Jan 2010 23:29:52 -0500
+	id 1NRebv-0002Lf-4r
+	for mharc-grub-devel@gnu.org; Sun, 03 Jan 2010 23:32:07 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NReZh-0001Nb-GY
-	for grub-devel@gnu.org; Sun, 03 Jan 2010 23:29:49 -0500
+	id 1NRebt-0002JM-8N
+	for grub-devel@gnu.org; Sun, 03 Jan 2010 23:32:05 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NReZd-0001JU-Lw
-	for grub-devel@gnu.org; Sun, 03 Jan 2010 23:29:49 -0500
-Received: from [199.232.76.173] (port=56273 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NReZd-0001JK-IQ
-	for grub-devel@gnu.org; Sun, 03 Jan 2010 23:29:45 -0500
-Received: from n8.bullet.re3.yahoo.com ([68.142.237.93]:28297)
+	id 1NRebn-0002F4-Ux
+	for grub-devel@gnu.org; Sun, 03 Jan 2010 23:32:04 -0500
+Received: from [199.232.76.173] (port=47896 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NRebn-0002Ew-Oz
+	for grub-devel@gnu.org; Sun, 03 Jan 2010 23:31:59 -0500
+Received: from n17.bullet.mail.mud.yahoo.com ([68.142.206.144]:39348)
 	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <tibor.lapohos@rogers.com>) id 1NReZd-0000UE-3V
-	for grub-devel@gnu.org; Sun, 03 Jan 2010 23:29:45 -0500
-Received: from [68.142.237.90] by n8.bullet.re3.yahoo.com with NNFMP;
-	04 Jan 2010 04:29:44 -0000
-Received: from [216.252.110.140] by t6.bullet.re3.yahoo.com with NNFMP;
-	04 Jan 2010 04:29:44 -0000
+	(envelope-from <tibor.lapohos@rogers.com>) id 1NRebn-0000vk-40
+	for grub-devel@gnu.org; Sun, 03 Jan 2010 23:31:59 -0500
+Received: from [209.191.108.96] by n17.bullet.mail.mud.yahoo.com with NNFMP;
+	04 Jan 2010 04:31:58 -0000
+Received: from [76.13.13.26] by t3.bullet.mud.yahoo.com with NNFMP;
+	04 Jan 2010 04:31:58 -0000
+Received: from [68.142.237.89] by t3.bullet.mail.ac4.yahoo.com with NNFMP;
+	04 Jan 2010 04:31:58 -0000
+Received: from [216.252.110.140] by t5.bullet.re3.yahoo.com with NNFMP;
+	04 Jan 2010 04:31:58 -0000
 Received: from [127.0.0.1] by omp210.mail.re3.yahoo.com with NNFMP;
-	04 Jan 2010 04:29:44 -0000
+	04 Jan 2010 04:31:58 -0000
 X-Yahoo-Newman-Property: ymail-3
-X-Yahoo-Newman-Id: 127675.98505.bm@omp210.mail.re3.yahoo.com
-Received: (qmail 58268 invoked by uid 60001); 4 Jan 2010 04:29:44 -0000
+X-Yahoo-Newman-Id: 234327.98505.bm@omp210.mail.re3.yahoo.com
+Received: (qmail 83860 invoked by uid 60001); 4 Jan 2010 04:31:58 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=rogers.com; s=s1024;
-	t=1262579384; bh=2Z8X6BVFzixuJr3Tk7KRNzUkJ81TJsUkUJxRHPBW068=;
-	h=Message-ID:X-YMail-OSG:Received:X-Mailer:Date:From:Subject:To:In-Reply-To:MIME-Version:Content-Type;
-	b=rZFzyx5XlcoPkpQJTnfBdkJBQi1kusNaUHqdoPUf/PfJ4R3VWvEq8ZTzlCmFaEm6L5FG0Pr9rwY81by6OcD0WFVt5sgBJNLhpmnTBqVmS4x7NkCXKWD9qLwHJ0RUKtNzYe4XwYyEWSlb5zdDq2+JBZYn/9BHsefm7PX98qQZIn8=
+	t=1262579518; bh=BBIJP7qvfonuE7BN74q9w0LVZtYJAjMZ/SKzFtcH5eg=;
+	h=Message-ID:X-YMail-OSG:Received:X-Mailer:Date:From:Subject:To:MIME-Version:Content-Type;
+	b=h5BqsNTQXLeqCd5xYqzHAJJ3djanMXgrgzB4Uv9O+N56PLddOSMayLlQwrQJZD4MSqa7GMuZzQDB418ebZjVEktkRTLy3jRE/YTlnKFulPOJh5v3T/ngKxQaNy1PgqItRdhxdxX7myJVQndV6X940hrJcCvPD3YGxgO/L33PakE=
 DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=rogers.com;
-	h=Message-ID:X-YMail-OSG:Received:X-Mailer:Date:From:Subject:To:In-Reply-To:MIME-Version:Content-Type;
-	b=PyjSyKqGCA+7hMFH1R4rSxjiWoNLlgnNOc9ug6tRZ6qfBBT2uqekV59J2IkqstGIceWtk01ijENk79vtDtbj9lzMAd4jarlK5KYGb/yrGwVzT558A9NUfc8na6tqlGZFVxatSztAAKuSsEL+PNFYDVfLESZoarmWguiXn9sIuis=;
-Message-ID: <7729.57142.qm@web88207.mail.re2.yahoo.com>
-X-YMail-OSG: Bos5dYUVM1nwXE64HEgCWA2.32sPIqV5rDj6KXYRLW3kJYngR.wzpYhplxmItX7Ro3DqIwFv4U9Ipn4HcqdsO6tPSSPowjw0pNAvo0s2jXYofpsUQffyrlLutzR7AC8fBPEOhJrKlUQUSQ4X0tRZJck3xzM_yJnd1tyz3Lio3Zt.VkmpvxAdeRP_xRjHNvI842yCtqW_DFkiiWSt3YwJDzJInFG775HERbmQYJf90fiFPIEasF2PmpXRfpyO_qr8eDw5OCXeLLP_bPM05FgKhV7oMZwdFRZfIg0qmvKJRRSNjoRvnBkSiiVCl2KSUZUuhCTAnGmgQVvnrA7uAmKznsRH1Kni0lQ_ecC9aPMW2ISeYggX9gfnBUArAYTSIpeTtKwCnOFv3lXhFi08I0JR0TBSECbi7H6AId7XRNeFY1ZM_7xFhMl5wn6olfqM7l303OfRubg-
-Received: from [99.224.176.102] by web88207.mail.re2.yahoo.com via HTTP;
-	Sun, 03 Jan 2010 20:29:43 PST
+	h=Message-ID:X-YMail-OSG:Received:X-Mailer:Date:From:Subject:To:MIME-Version:Content-Type;
+	b=r8ysxP/qn7iiiLaL7VegnhyvjUfyzLz4ioLlMIGwE/mBdkHExgFpwzHv6Z6QRI0gnva3ozSiLVWRyJz+l5+M5ihgi2zjKJ/PMjTs7xTQTS900Jv7Akgp3U/GMKZdRavKmbnsrCNIjf+Wz5pssu4Qd5zi2nbEwRqZav3Z3GyS/2Q=;
+Message-ID: <124395.83609.qm@web88208.mail.re2.yahoo.com>
+X-YMail-OSG: 5UQn3ZwVM1lhCZ52FBmwEytM3IVv0j7skQMz_9jOicOI..hM9bdjf1.zjUqfhpNvXA.22V7U_crcqARAEXiOdagSmfuNEmJkIFuykPkjKRRhrWgPr7xwy3o7AWIVK15_Pj62uykE9mcyIE0Ql_YVyuVALbvTh99VQ.uVm7_2yD8KSsZtPh2L9PhZJbQdgwyDhjYX3oThwtEN4bm9z_zn5RlweJI43usoAxMs0Kd3OY66Fcv4N0Pusy3aO.Oy.5JwDs3I6H87of6Rcb4foJVv7PkNPX9QZ3txPW.q2dyzcaMKKW2mfRI5I188_2s-
+Received: from [99.224.176.102] by web88208.mail.re2.yahoo.com via HTTP;
+	Sun, 03 Jan 2010 20:31:58 PST
 X-Mailer: YahooMailClassic/9.0.20 YahooMailWebService/0.8.100.260964
-Date: Sun, 3 Jan 2010 20:29:43 -0800 (PST)
+Date: Sun, 3 Jan 2010 20:31:58 -0800 (PST)
 From: Lapohos Tibor <tibor.lapohos@rogers.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-In-Reply-To: <1261997250.3183.13.camel@fz.local>
 MIME-Version: 1.0
-Content-Type: multipart/alternative; boundary="0-1691261478-1262579383=:57142"
-X-detected-operating-system: by monty-python.gnu.org: FreeBSD 6.x (1)
+Content-Type: multipart/mixed; boundary="0-1927573769-1262579518=:83609"
+X-detected-operating-system: by monty-python.gnu.org: FreeBSD 4.7-5.2 (or
+	MacOS X 10.2-10.4) (2)
 Subject: Re: grub-setup: error: no mapping exists for ... in GRUB2 v1.97.1
 	on fake (IMSM) RAID
 X-BeenThere: grub-devel@gnu.org
@@ -56,140 +60,116 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 04 Jan 2010 04:29:50 -0000
+X-List-Received-Date: Mon, 04 Jan 2010 04:32:05 -0000
 
---0-1691261478-1262579383=:57142
-Content-Type: text/plain; charset=iso-8859-1
-Content-Transfer-Encoding: quoted-printable
+--0-1927573769-1262579518=:83609
+Content-Type: multipart/alternative; boundary="0-582173567-1262579518=:83609"
 
-Thanks for your help. Please see my further questions below.
+--0-582173567-1262579518=:83609
+Content-Type: text/plain; charset=us-ascii
 
---- On Mon, 12/28/09, Felix Zielcke <fzielcke@z-51.de> wrote:
-
-
-From: Felix Zielcke fzielcke@z-51.de
-
-
-You're problem is that you're using metadata 1.x and not the older
-default 0.90. Which we don't support yet.
-=A0
-In my understanding the superblock of the container has "imsm" metadata, wh=
-ich is different from the v0.9x and v1.x versions. Please take a look at th=
-e outputs obtained by
-> mdadm -D /dev/md12[765]
-attached to this message.=20
-=A0
-Based on your input, I cannot make this work, right?
-
-
-I made a Baazar branch for metadata 1.x support, but it's still broken.
-At least RAID !=3D 1.
-=A0
-So it works for RAID 1, and it is "broken" for the other RAID levels?
-
-
-But I tested RAID 1 only with grub-probe, not actual booting from it.
-And it's a bit complicated to get grub-probe working, because the
-devicename must macht the name stored in the superblock.
-=A0
-Would I need to be able to achieve all this as I am assembling the RAID dev=
-ices?
-
-
-If you want to try it nevertheless:
-
-bzr co http://bzr.savannah.gnu.org/r/grub/people/fzielcke/raid
-
-
-Thanks, I'll give it a shot once I get a better grasp of what I'm doing.
-
-
-device.map isn't used at all for mdraid devices.
-
-But my device is not=A0"mdraid" type device,=A0is it? The kernel does not d=
-etect it as it loads and starts running. The "mdraid" devices would be form=
-ed of "fd" type partitions, would they not?
-
-=A0
-
-(hdX,Y) devices are normal disk devices though and not the RAID ones.
-They're (mdX) and (mdX,Y) so it only works with RAID 1, but only by
-using one disk of them.
-=A0
-OK, I understand this. But then I must ask, how come the grub shell (got in=
-to by booting from a usb key) lists (hdX,Y) devices for all these "imsm" co=
-ntained devices and partitions?
-=A0
-Thanks again for your help,
+.... forgot the files. Sorry,
 Tibor
---0-1691261478-1262579383=:57142
-Content-Type: text/html; charset=iso-8859-1
-Content-Transfer-Encoding: quoted-printable
+--0-582173567-1262579518=:83609
+Content-Type: text/html; charset=us-ascii
 
-<table cellspacing=3D"0" cellpadding=3D"0" border=3D"0" ><tr><td valign=3D"=
-top" style=3D"font: inherit;">Thanks for your help. Please see my further q=
-uestions below.<BR><BR>--- On <B>Mon, 12/28/09, Felix Zielcke <I>&lt;fzielc=
-ke@z-51.de&gt;</I></B> wrote:<BR>
-<BLOCKQUOTE style=3D"BORDER-LEFT: rgb(16,16,255) 2px solid; PADDING-LEFT: 5=
-px; MARGIN-LEFT: 5px"><BR>From: Felix Zielcke <A href=3D"mailto:fzielcke@z-=
-51.de">fzielcke@z-51.de</A><BR>
-<DIV class=3DplainMail><BR>You're problem is that you're using metadata 1.x=
- and not the older<BR>default 0.90. Which we don't support yet.</DIV>
-<DIV class=3DplainMail>&nbsp;</DIV></BLOCKQUOTE>
-<DIV class=3DplainMail>In my understanding the superblock of the container =
-has "imsm" metadata, which is different from the v0.9x and v1.x versions. P=
-lease take a look at the outputs obtained by</DIV>
-<DIV class=3DplainMail>&gt; mdadm -D /dev/md12[765]</DIV>
-<DIV class=3DplainMail>attached to this message. </DIV>
-<DIV class=3DplainMail>&nbsp;</DIV>
-<DIV class=3DplainMail>Based on your input, I cannot make this work, right?=
-</DIV>
-<BLOCKQUOTE style=3D"BORDER-LEFT: rgb(16,16,255) 2px solid; PADDING-LEFT: 5=
-px; MARGIN-LEFT: 5px">
-<DIV class=3DplainMail><BR>I made a Baazar branch for metadata 1.x support,=
- but it's still broken.<BR>At least RAID !=3D 1.</DIV>
-<DIV class=3DplainMail>&nbsp;</DIV></BLOCKQUOTE>
-<DIV class=3DplainMail>So it works for RAID 1, and it is "broken" for the o=
-ther RAID levels?</DIV>
-<BLOCKQUOTE style=3D"BORDER-LEFT: rgb(16,16,255) 2px solid; PADDING-LEFT: 5=
-px; MARGIN-LEFT: 5px">
-<DIV class=3DplainMail><BR>But I tested RAID 1 only with grub-probe, not ac=
-tual booting from it.<BR>And it's a bit complicated to get grub-probe worki=
-ng, because the<BR>devicename must macht the name stored in the superblock.=
-</DIV>
-<DIV class=3DplainMail>&nbsp;</DIV></BLOCKQUOTE>
-<DIV class=3DplainMail>Would I need to be able to achieve all this as I am =
-assembling the RAID devices?</DIV>
-<BLOCKQUOTE style=3D"BORDER-LEFT: rgb(16,16,255) 2px solid; PADDING-LEFT: 5=
-px; MARGIN-LEFT: 5px">
-<DIV class=3DplainMail><BR>If you want to try it nevertheless:<BR><BR>bzr c=
-o <A href=3D"http://bzr.savannah.gnu.org/r/grub/people/fzielcke/raid" targe=
-t=3D_blank>http://bzr.savannah.gnu.org/r/grub/people/fzielcke/raid</A><BR><=
-BR></DIV></BLOCKQUOTE>
-<DIV class=3DplainMail>Thanks, I'll give it a shot once I get a better gras=
-p of what I'm doing.</DIV>
-<BLOCKQUOTE style=3D"BORDER-LEFT: rgb(16,16,255) 2px solid; PADDING-LEFT: 5=
-px; MARGIN-LEFT: 5px">
-<DIV class=3DplainMail><BR>device.map isn't used at all for mdraid devices.=
-<BR></DIV></BLOCKQUOTE>
-<DIV class=3DplainMail>But my device is not&nbsp;"mdraid" type device,&nbsp=
-;is it? The kernel does not detect it as it loads and starts running. The "=
-mdraid" devices would be formed of "fd" type partitions, would they not?</D=
-IV>
-<BLOCKQUOTE style=3D"BORDER-LEFT: rgb(16,16,255) 2px solid; PADDING-LEFT: 5=
-px; MARGIN-LEFT: 5px">
-<DIV class=3DplainMail>&nbsp;</DIV>
-<DIV class=3DplainMail><BR>(hdX,Y) devices are normal disk devices though a=
-nd not the RAID ones.<BR>They're (mdX) and (mdX,Y) so it only works with RA=
-ID 1, but only by<BR>using one disk of them.</DIV>
-<DIV class=3DplainMail>&nbsp;</DIV></BLOCKQUOTE>
-<DIV class=3DplainMail>OK, I understand this. But then I must ask, how come=
- the grub shell (got into by booting from a usb key) lists (hdX,Y) devices =
-for all these "imsm" contained devices and partitions?</DIV>
-<DIV class=3DplainMail>&nbsp;</DIV>
-<DIV class=3DplainMail>Thanks again for your help,</DIV>
-<DIV class=3DplainMail>Tibor</DIV></td></tr></table>
---0-1691261478-1262579383=:57142--
+<table cellspacing="0" cellpadding="0" border="0" ><tr><td valign="top" style="font: inherit;"><P class=plainMail>... forgot the files. Sorry,</DIV>
+<P class=plainMail>Tibor</DIV></td></tr></table>
+--0-582173567-1262579518=:83609--
+--0-1927573769-1262579518=:83609
+Content-Type: text/plain; name="dev_md127.txt"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="dev_md127.txt"
+
+L2Rldi9tZDEyNzoKICAgICAgICBWZXJzaW9uIDogaW1zbQogICAgIFJhaWQg
+TGV2ZWwgOiBjb250YWluZXIKICBUb3RhbCBEZXZpY2VzIDogMgoKV29ya2lu
+ZyBEZXZpY2VzIDogMgoKCiAgICAgICAgICAgVVVJRCA6IDQ2YTRmYzYwOjIx
+NTU0ZGUxOjFlZGZhZDBmOmMxMzdkZGFjCiAgTWVtYmVyIEFycmF5cyA6Cgog
+ICAgTnVtYmVyICAgTWFqb3IgICBNaW5vciAgIFJhaWREZXZpY2UKCiAgICAg
+ICAwICAgICAgIDggICAgICAgIDAgICAgICAgIC0gICAgICAgIC9kZXYvc2Rh
+CiAgICAgICAxICAgICAgIDggICAgICAgMTYgICAgICAgIC0gICAgICAgIC9k
+ZXYvc2RiCg==
+
+--0-1927573769-1262579518=:83609
+Content-Type: text/plain; name="dev_md127-E.txt"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="dev_md127-E.txt"
+
+L2Rldi9tZDEyNzoKICAgICAgICAgIE1hZ2ljIDogSW50ZWwgUmFpZCBJU00g
+Q2ZnIFNpZy4KICAgICAgICBWZXJzaW9uIDogMS4yLjAwCiAgICBPcmlnIEZh
+bWlseSA6IGFkMTM5MmJiCiAgICAgICAgIEZhbWlseSA6IGFkMTM5MmJiCiAg
+ICAgR2VuZXJhdGlvbiA6IDAwMDAwNDE2CiAgICAgICAgICAgVVVJRCA6IDQ2
+YTRmYzYwOjIxNTU0ZGUxOjFlZGZhZDBmOmMxMzdkZGFjCiAgICAgICBDaGVj
+a3N1bSA6IDBlZjA0NjM2IGNvcnJlY3QKICAgIE1QQiBTZWN0b3JzIDogMgog
+ICAgICAgICAgRGlza3MgOiAyCiAgIFJBSUQgRGV2aWNlcyA6IDIKCiAgRGlz
+azAwIFNlcmlhbCA6IDlWUzJBQTdNCiAgICAgICAgICBTdGF0ZSA6IGFjdGl2
+ZQogICAgICAgICAgICAgSWQgOiAwMDAwMDAwMAogICAgVXNhYmxlIFNpemUg
+OiAyOTMwMjcyNjU0ICgxMzk3LjI2IEdpQiAxNTAwLjMwIEdCKQoKW1ZvbHVt
+ZTBdOgogICAgICAgICAgIFVVSUQgOiBiNTI5ZTRkNjoxZmI1MzdhYTpkMDBk
+ZGNhYjo0NmUzN2EzYQogICAgIFJBSUQgTGV2ZWwgOiAxCiAgICAgICAgTWVt
+YmVycyA6IDIKICAgICAgVGhpcyBTbG90IDogMAogICAgIEFycmF5IFNpemUg
+OiAyNTE2NTgyNDAwICgxMjAwLjAwIEdpQiAxMjg4LjQ5IEdCKQogICBQZXIg
+RGV2IFNpemUgOiAyNTE2NTgyNjY0ICgxMjAwLjAwIEdpQiAxMjg4LjQ5IEdC
+KQogIFNlY3RvciBPZmZzZXQgOiAwCiAgICBOdW0gU3RyaXBlcyA6IDk4MzA0
+MDAKICAgICBDaHVuayBTaXplIDogNjQgS2lCCiAgICAgICBSZXNlcnZlZCA6
+IDAKICBNaWdyYXRlIFN0YXRlIDogaWRsZQogICAgICBNYXAgU3RhdGUgOiBu
+b3JtYWwKICAgIERpcnR5IFN0YXRlIDogY2xlYW4KCltWb2x1bWUxXToKICAg
+ICAgICAgICBVVUlEIDogNjk4ZTliODQ6YTBiMGU3Mzk6ZWU0NTM5YTM6YmZk
+NWQ0MWYKICAgICBSQUlEIExldmVsIDogMAogICAgICAgIE1lbWJlcnMgOiAy
+CiAgICAgIFRoaXMgU2xvdCA6IDAKICAgICBBcnJheSBTaXplIDogODI3MzY5
+NDcyICgzOTQuNTIgR2lCIDQyMy42MSBHQikKICAgUGVyIERldiBTaXplIDog
+NDEzNjg1MDAwICgxOTcuMjYgR2lCIDIxMS44MSBHQikKICBTZWN0b3IgT2Zm
+c2V0IDogMjUxNjU4Njc2MAogICAgTnVtIFN0cmlwZXMgOiAxNjE1OTU2CiAg
+ICAgQ2h1bmsgU2l6ZSA6IDEyOCBLaUIKICAgICAgIFJlc2VydmVkIDogMAog
+IE1pZ3JhdGUgU3RhdGUgOiBpZGxlCiAgICAgIE1hcCBTdGF0ZSA6IG5vcm1h
+bAogICAgRGlydHkgU3RhdGUgOiBjbGVhbgoKICBEaXNrMDEgU2VyaWFsIDog
+OVZTMjlWSzUKICAgICAgICAgIFN0YXRlIDogYWN0aXZlCiAgICAgICAgICAg
+ICBJZCA6IDAwMDEwMDAwCiAgICBVc2FibGUgU2l6ZSA6IDI5MzAyNzI2NTQg
+KDEzOTcuMjYgR2lCIDE1MDAuMzAgR0IpCg==
+
+--0-1927573769-1262579518=:83609
+Content-Type: text/plain; name="dev_md126.txt"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="dev_md126.txt"
+
+L2Rldi9tZDEyNjoKICAgICAgQ29udGFpbmVyIDogL2Rldi9tZC9pbXNtMCwg
+bWVtYmVyIDAKICAgICBSYWlkIExldmVsIDogcmFpZDEKICAgICBBcnJheSBT
+aXplIDogMTI1ODI5MTIwMCAoMTIwMC4wMCBHaUIgMTI4OC40OSBHQikKICBV
+c2VkIERldiBTaXplIDogMTI1ODI5MTMzMiAoMTIwMC4wMCBHaUIgMTI4OC40
+OSBHQikKICAgUmFpZCBEZXZpY2VzIDogMgogIFRvdGFsIERldmljZXMgOiAy
+CgogICAgVXBkYXRlIFRpbWUgOiBTdW4gSmFuICAzIDIyOjMzOjU3IDIwMTAK
+ICAgICAgICAgIFN0YXRlIDogY2xlYW4KIEFjdGl2ZSBEZXZpY2VzIDogMgpX
+b3JraW5nIERldmljZXMgOiAyCiBGYWlsZWQgRGV2aWNlcyA6IDAKICBTcGFy
+ZSBEZXZpY2VzIDogMAoKICBEZWx0YSBEZXZpY2VzIDogMzI1OTQsICgtMzI1
+OTItPjIpCiAgICAgIE5ldyBMZXZlbCA6IC11bmtub3duLQogIE5ldyBDaHVu
+a3NpemUgOiAwSwoKCiAgICAgICAgICAgVVVJRCA6IGI1MjllNGQ2OjFmYjUz
+N2FhOmQwMGRkY2FiOjQ2ZTM3YTNhCiAgICBOdW1iZXIgICBNYWpvciAgIE1p
+bm9yICAgUmFpZERldmljZSBTdGF0ZQogICAgICAgMSAgICAgICA4ICAgICAg
+ICAwICAgICAgICAwICAgICAgYWN0aXZlIHN5bmMgICAvZGV2L3NkYQogICAg
+ICAgMCAgICAgICA4ICAgICAgIDE2ICAgICAgICAxICAgICAgYWN0aXZlIHN5
+bmMgICAvZGV2L3NkYgo=
+
+--0-1927573769-1262579518=:83609
+Content-Type: text/plain; name="dev_md125.txt"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="dev_md125.txt"
+
+L2Rldi9tZDEyNToKICAgICAgQ29udGFpbmVyIDogL2Rldi9tZC9pbXNtMCwg
+bWVtYmVyIDEKICAgICBSYWlkIExldmVsIDogcmFpZDAKICAgICBBcnJheSBT
+aXplIDogNDEzNjg0NzM2ICgzOTQuNTIgR2lCIDQyMy42MSBHQikKICAgUmFp
+ZCBEZXZpY2VzIDogMgogIFRvdGFsIERldmljZXMgOiAyCgogICAgICAgICAg
+U3RhdGUgOiBjbGVhbgogQWN0aXZlIERldmljZXMgOiAyCldvcmtpbmcgRGV2
+aWNlcyA6IDIKIEZhaWxlZCBEZXZpY2VzIDogMAogIFNwYXJlIERldmljZXMg
+OiAwCgogICAgIENodW5rIFNpemUgOiAxMjhLCgogIERlbHRhIERldmljZXMg
+OiAzMjUzMiwgKC0zMjUzMC0+MikKICAgICAgTmV3IExldmVsIDogLXVua25v
+d24tCiAgTmV3IENodW5rc2l6ZSA6IDBLCgoKICAgICAgICAgICBVVUlEIDog
+Njk4ZTliODQ6YTBiMGU3Mzk6ZWU0NTM5YTM6YmZkNWQ0MWYKICAgIE51bWJl
+ciAgIE1ham9yICAgTWlub3IgICBSYWlkRGV2aWNlIFN0YXRlCiAgICAgICAx
+ICAgICAgIDggICAgICAgIDAgICAgICAgIDAgICAgICBhY3RpdmUgc3luYyAg
+IC9kZXYvc2RhCiAgICAgICAwICAgICAgIDggICAgICAgMTYgICAgICAgIDEg
+ICAgICBhY3RpdmUgc3luYyAgIC9kZXYvc2RiCg==
+
+--0-1927573769-1262579518=:83609--
 
 
 
