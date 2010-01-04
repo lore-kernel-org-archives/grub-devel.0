@@ -1,39 +1,56 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NRj9x-000142-TJ
-	for mharc-grub-devel@gnu.org; Mon, 04 Jan 2010 04:23:33 -0500
+	id 1NRlyP-00033S-H3
+	for mharc-grub-devel@gnu.org; Mon, 04 Jan 2010 07:23:49 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NRj9u-00012d-Br
-	for grub-devel@gnu.org; Mon, 04 Jan 2010 04:23:30 -0500
+	id 1NRlyN-00033F-EM
+	for grub-devel@gnu.org; Mon, 04 Jan 2010 07:23:47 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NRj9p-00011P-8n
-	for grub-devel@gnu.org; Mon, 04 Jan 2010 04:23:29 -0500
-Received: from [199.232.76.173] (port=39441 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NRj9p-00011M-2J
-	for grub-devel@gnu.org; Mon, 04 Jan 2010 04:23:25 -0500
-Received: from moutng.kundenserver.de ([212.227.126.186]:58651)
+	id 1NRlyI-00031F-F3
+	for grub-devel@gnu.org; Mon, 04 Jan 2010 07:23:46 -0500
+Received: from [199.232.76.173] (port=34921 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NRlyI-00031C-9Q
+	for grub-devel@gnu.org; Mon, 04 Jan 2010 07:23:42 -0500
+Received: from mail-bw0-f215.google.com ([209.85.218.215]:52305)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1NRj9o-0004v2-Rm
-	for grub-devel@gnu.org; Mon, 04 Jan 2010 04:23:25 -0500
-Received: from [85.180.25.245] (e180025245.adsl.alicedsl.de [85.180.25.245])
-	by mrelayeu.kundenserver.de (node=mreu1) with ESMTP (Nemesis)
-	id 0LnFph-1O8Cqi1bCf-00hHAO; Mon, 04 Jan 2010 10:23:21 +0100
-From: Felix Zielcke <fzielcke@z-51.de>
+	(envelope-from <phcoder@gmail.com>) id 1NRlyH-0000Qd-9w
+	for grub-devel@gnu.org; Mon, 04 Jan 2010 07:23:41 -0500
+Received: by bwz7 with SMTP id 7so10298053bwz.26
+	for <grub-devel@gnu.org>; Mon, 04 Jan 2010 04:23:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:x-enigmail-version:content-type;
+	bh=Bde6cxFJH6irq4TmckP2ec20FA59UxTHdd3mnYUCfVY=;
+	b=oO7j4OTLLs4fiHBpHzE0TqLa2SHCD18CLcvLP8oJmP+hSSdWFOHpSS868IdbaUsj/z
+	1ao8ITJgBASZjc9TmnYhdlce36LceulNhBiVbklj0Ef3AhQP6AW0EE/6kvhWK9MyLqYG
+	FD+WXDhXFhCR6/gCrE7/VouEaKjaPYFE7Yz3M=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	b=b4xf3F7fahMI7mogWtg+cOGZp6YggWvDxN2XwnqRnAaLb6NO9xzdLgCHEkOJgfxS6B
+	5SrI/5r0NZxeo75YjP7wrczbJlv8clNI5fI/FvD9q95rhDUAv8h/yk37p7lGE+EI5q4E
+	KmxljIg3FcBUCLzuvpohA8lUqMeIWRo/101B4=
+Received: by 10.204.9.131 with SMTP id l3mr510991bkl.38.1262607817956;
+	Mon, 04 Jan 2010 04:23:37 -0800 (PST)
+Received: from debian.bg45.phnet ([81.62.107.61])
+	by mx.google.com with ESMTPS id 14sm5097651bwz.9.2010.01.04.04.23.36
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Mon, 04 Jan 2010 04:23:36 -0800 (PST)
+Message-ID: <4B41DDBE.6020805@gmail.com>
+Date: Mon, 04 Jan 2010 13:23:26 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
+MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-In-Reply-To: <7729.57142.qm@web88207.mail.re2.yahoo.com>
-References: <7729.57142.qm@web88207.mail.re2.yahoo.com>
-Content-Type: text/plain; charset="UTF-8"
-Date: Mon, 04 Jan 2010 10:23:20 +0100
-Message-ID: <1262597000.2752.7.camel@fz.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.29.3.2 
-Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX1/MaGzb4qK61IlIOYr1XHZU5wBi7gbO1W0T3jb
-	zx82S3ZcX9fv/p50WBmH1WOR4PYcUFMUWwPhd8j6yzm1teIRkX
-	5zirmDk9/hWjGgD6oLIPg==
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: grub-setup: error: no mapping exists for ... in GRUB2 v1.97.1
- on fake (IMSM) RAID
+References: <20100103222131.GA26625@thorin>
+In-Reply-To: <20100103222131.GA26625@thorin>
+X-Enigmail-Version: 0.95.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enigC48B6EE46CE12B39E0F687EC"
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: loader/efi/appleloader.c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,85 +63,64 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 04 Jan 2010 09:23:30 -0000
+X-List-Received-Date: Mon, 04 Jan 2010 12:23:47 -0000
 
-Please use proper quoting. It doestn't make it easier to read if your
-answer is directly below my sentences without any special quoting.
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enigC48B6EE46CE12B39E0F687EC
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Am Sonntag, den 03.01.2010, 20:29 -0800 schrieb Lapohos Tibor:
-> 
-> Thanks for your help. Please see my further questions below.
+Robert Millan wrote:
+> Hi,
+>
+> I've removed loader/efi/appleloader.c, because it contained blobs of
+> binary data.  If someone can provide a satisfactory explanation for
+> them, it can be added back.  However, this command seems to be seldom
+> needed.
+>
+> Please keep in mind binary blobs or other kind of obfuscated data is no=
+t
+> acceptable in GRUB.  If it's machine code, we need its source code.  If=
 
->  
-> Based on your input, I cannot make this work, right?
-> 
+> it's a magic signature, we need a comment and/or macro explaining that,=
 
-No.
-Probable we could implement support for the newly added metadata
-formats, but that's IMO very very low priority.
-The normal ones are more important, especially now that 1.1 became the
-default instead of 0.90.
+> etc.
+>
+>  =20
+They are device identifiers in EFI format. E.g. This
+static grub_uint8_t devpath_5[] =3D {
+    0x01, 0x03, 0x18, 0x00, 0x0B, 0x00, 0x00, 0x00,
+    0x00, 0x40, 0xCB, 0xFF, 0x00, 0x00, 0x00, 0x00,
+    0xFF, 0xBF, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00,
+    0x04, 0x06, 0x14, 0x00, 0xEB, 0x85, 0x05, 0x2B,
+    0xB8, 0xD8, 0xA9, 0x49, 0x8B, 0x8C, 0xE2, 0x1B,
+    0x01, 0xAE, 0xF2, 0xB7, 0x7F, 0xFF, 0x04, 0x00,
+};
 
-> I made a Baazar branch for metadata 1.x support, but it's still
-> broken.
-> At least RAID != 1.
->  
-> So it works for RAID 1, and it is "broken" for the other RAID levels?
+Means MMIO(EfiMemoryMappedIO,
+0xffcb4000-0xffffbfff)/PIWGVolume(2B0585EB-D8B8-49A9-8B8CE21B01AEF2B7)
+I can add necessary prototypes and structures
 
-It seems so. I haven't found out why exactly yet.
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
 
-> But I tested RAID 1 only with grub-probe, not actual booting from it.
-> And it's a bit complicated to get grub-probe working, because the
-> devicename must macht the name stored in the superblock.
->  
-> Would I need to be able to achieve all this as I am assembling the
-> RAID devices?
-> 
 
-You can also just rename the device files afterwards, but before you run
-grub-install or update-grub/grub-mkconfig.
 
-> If you want to try it nevertheless:
-> 
-> bzr co http://bzr.savannah.gnu.org/r/grub/people/fzielcke/raid
-> 
-> 
-> Thanks, I'll give it a shot once I get a better grasp of what I'm
-> doing.
-> 
-> 
-> device.map isn't used at all for mdraid devices.
-> 
-> But my device is not "mdraid" type device, is it? The kernel does not
-> detect it as it loads and starts running. The "mdraid" devices would
-> be formed of "fd" type partitions, would they not?
-> 
+--------------enigC48B6EE46CE12B39E0F687EC
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
-No. mdraid devices can have any partition type you want. As with any
-Linux filesystem etc. pp.
-fd has only the special meaning that Linux autoassembles them. But the
-prefered method is to let mdadm inside the initrd/initramfs handle it.
-And then it doestn't matter at all what partition type you use.
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.10 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
 
-/dev/mdXXX and /dev/md/XXX are all mdraid devices. As long as mdadm -Q
---detail works on it. Doestn't matter what mdraid metadata you use.
+iF4EAREKAAYFAktB3ccACgkQNak7dOguQgmkqAD/R0euo0uuHeYDdRieIMyOeSMN
+qibxQs4Umu3N+4/TAOQA/Arfix/IxEqTWrZ0TZD76xjhXuUkfsSzeGcSJE70k89q
+=+EHH
+-----END PGP SIGNATURE-----
 
-> 
-> (hdX,Y) devices are normal disk devices though and not the RAID ones.
-> They're (mdX) and (mdX,Y) so it only works with RAID 1, but only by
-> using one disk of them.
->  
-> OK, I understand this. But then I must ask, how come the grub shell
-> (got into by booting from a usb key) lists (hdX,Y) devices for all
-> these "imsm" contained devices and partitions?
-
-Ok I should have written (hdx,y) devices are normal BIOS devices.
-
-> Thanks again for your help,
-> Tibor 
--- 
-Felix Zielcke
-Proud Debian Maintainer and GNU GRUB developer
-
+--------------enigC48B6EE46CE12B39E0F687EC--
 
 
