@@ -1,48 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NRZgE-0005ZM-15
-	for mharc-grub-devel@gnu.org; Sun, 03 Jan 2010 18:16:14 -0500
+	id 1NRbo8-00088X-5M
+	for mharc-grub-devel@gnu.org; Sun, 03 Jan 2010 20:32:32 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NRZgC-0005Y4-9V
-	for grub-devel@gnu.org; Sun, 03 Jan 2010 18:16:12 -0500
+	id 1NRbo6-00085C-5B
+	for grub-devel@gnu.org; Sun, 03 Jan 2010 20:32:30 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NRZg7-0005UQ-8m
-	for grub-devel@gnu.org; Sun, 03 Jan 2010 18:16:11 -0500
-Received: from [199.232.76.173] (port=51567 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NRZg7-0005UB-66
-	for grub-devel@gnu.org; Sun, 03 Jan 2010 18:16:07 -0500
-Received: from iona.labri.fr ([147.210.8.143]:53004)
+	id 1NRbo1-0007vb-2J
+	for grub-devel@gnu.org; Sun, 03 Jan 2010 20:32:29 -0500
+Received: from [199.232.76.173] (port=52565 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NRbo0-0007vR-On
+	for grub-devel@gnu.org; Sun, 03 Jan 2010 20:32:24 -0500
+Received: from iona.labri.fr ([147.210.8.143]:43608)
 	by monty-python.gnu.org with esmtps
 	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <gregoire.sutre@labri.fr>) id 1NRZg6-0003Wb-MS
-	for grub-devel@gnu.org; Sun, 03 Jan 2010 18:16:07 -0500
+	(envelope-from <gregoire.sutre@labri.fr>) id 1NRbnz-00046K-FN
+	for grub-devel@gnu.org; Sun, 03 Jan 2010 20:32:24 -0500
 Received: from localhost (localhost.localdomain [127.0.0.1])
-	by iona.labri.fr (Postfix) with ESMTP id E9B0836B79
-	for <grub-devel@gnu.org>; Mon,  4 Jan 2010 00:16:04 +0100 (CET)
+	by iona.labri.fr (Postfix) with ESMTP id 4873936B7E
+	for <grub-devel@gnu.org>; Mon,  4 Jan 2010 02:32:05 +0100 (CET)
 X-Virus-Scanned: amavisd-new at labri.fr
 Received: from iona.labri.fr ([127.0.0.1])
 	by localhost (iona.labri.fr [127.0.0.1]) (amavisd-new, port 10027)
-	with LMTP id BMVUYnc7cbB6 for <grub-devel@gnu.org>;
-	Mon,  4 Jan 2010 00:16:04 +0100 (CET)
+	with LMTP id 2uXy6kqj-ABi for <grub-devel@gnu.org>;
+	Mon,  4 Jan 2010 02:32:05 +0100 (CET)
 Received: from [192.168.1.111] (c2433-1-88-160-112-182.fbx.proxad.net
 	[88.160.112.182])
 	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
 	(Client did not present a certificate)
-	by iona.labri.fr (Postfix) with ESMTP id 9A10436B78
-	for <grub-devel@gnu.org>; Mon,  4 Jan 2010 00:16:04 +0100 (CET)
-Message-ID: <4B412533.10207@labri.fr>
-Date: Mon, 04 Jan 2010 00:16:03 +0100
+	by iona.labri.fr (Postfix) with ESMTP id BEE0636B79
+	for <grub-devel@gnu.org>; Mon,  4 Jan 2010 02:32:04 +0100 (CET)
+Message-ID: <4B414514.7080704@labri.fr>
+Date: Mon, 04 Jan 2010 02:32:04 +0100
 From: =?ISO-8859-1?Q?Gr=E9goire_Sutre?= <gregoire.sutre@labri.fr>
 Organization: CNRS / LaBRI
 User-Agent: Thunderbird 2.0.0.23 (X11/20091027)
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <4B3B6B2D.70503@labri.fr>
-	<20100101120336.GI3692@thorin>	<4B3F52C1.6030201@labri.fr>
-	<20100103165008.GG27698@thorin> <20100103165519.GI27698@thorin>
-In-Reply-To: <20100103165519.GI27698@thorin>
-Content-Type: multipart/mixed; boundary="------------050009080904010401040100"
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <4B37B094.7040102@labri.fr>
+In-Reply-To: <4B37B094.7040102@labri.fr>
+Content-Type: multipart/mixed; boundary="------------080306070809000702010401"
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: Config file generation failure on Linux (gettext.sh)
+Subject: Re: [PATCH] grub-probe support for NetBSD
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,105 +53,472 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 03 Jan 2010 23:16:12 -0000
+X-List-Received-Date: Mon, 04 Jan 2010 01:32:30 -0000
 
 This is a multi-part message in MIME format.
---------------050009080904010401040100
+--------------080306070809000702010401
 Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: quoted-printable
 
-Robert Millan wrote:
-> On Sun, Jan 03, 2010 at 05:50:08PM +0100, Robert Millan wrote:
->> As long as the script complains appropiately and exits non-zero if get=
-text
->> was installed, I would consider it robust (keep in mind grub.cfg isn't
->     ^^^
->=20
-> I meant "wasn't" of course.
+Hi,
 
-Ok, here is the new patch.  This one also takes care of 10_kfreebsd, as=20
-it uses gettext in the same way as 10_linux.  Please let me know if I=20
-missed something.
+This the new version of the patch adding grub-probe (and grub-setup)=20
+support for NetBSD.  The main changes are:
+
+- in function grub_util_biosdisk_get_grub_dev(), merge of the new
+   NetBSD code with the original Linux code.
+
+- re-enabled disk size detection for floppy.  This is done as for the
+   other devices via the disklabel.  Hence, the floppy must have been
+   labeled before, which is the recommended usage according to [1].
+   I couldn't find another way to get the disk size for floppies.
+   For the record, an example of successfull installation on a floppy
+   (with grub-install) is also attached.
+
+- as the floppy driver takes a long time to abort when the floppy drive
+   is empty, the option NORETRY is set on the floppy driver.  The running
+   time of grub-probe gets divided by 6 (30s instead of 3 minutes).  It
+   is still long, but is also due to the fact that grub-probe tries to
+   read the floppy 4 times.  Of course, this is only if the device map
+   contains a floppy device, and grub-install --no-floppy does not suffer
+   from this problem.
 
 Thanks,
 
 Gr=E9goire
 
---------------050009080904010401040100
+[1] http://www.netbsd.org/docs/guide/en/chap-rmmedia.html
+
+--------------080306070809000702010401
 Content-Type: text/plain;
- name="patch-10_linux-gettext"
+ name="patch-grub-probe-netbsd"
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline;
- filename="patch-10_linux-gettext"
+ filename="patch-grub-probe-netbsd"
 
---- configure.ac.orig	2010-01-03 23:34:44.000000000 +0100
+Description: adds support for NetBSD in GRUB utilities.
+See: http://lists.gnu.org/archive/html/grub-devel/2009-12/msg00432.html
+
+Change log
+----------
+2010-??-??  Gregoire Sutre  <gregoire.sutre@labri.fr>
+
+	Add grub-probe support for NetBSD.
+
+	* util/getroot.c (find_root_device): Convert block device to
+	character device on NetBSD.
+	* util/probe.c (probe): Require character device on NetBSD.
+	* util/hostdisk.c: NetBSD specific headers.
+	(configure_device_driver): new function to tune device driver
+	parameters (currently only for NetBSD floppy driver).
+	(grub_util_biosdisk_open): NetBSD specific code (get disk size
+	via disklabel ioctl).
+	(open_device): call configure_device_driver on NetBSD.
+	(convert_system_partition_to_system_disk): NetBSD specific code.
+	(device_is_wholedisk): Likewise.
+	(grub_util_biosdisk_get_grub_dev): Likewise.
+	(make_device_name): Fixed a typo in bsd_part_str.
+	* configure.ac: check for opendisk() and getrawpartition() on
+	NetBSD and set LIBUTIL.
+	* Makefile.in: add LIBUTIL to LIBS.
+
+--- util/getroot.c.orig	2010-01-02 14:42:38.000000000 +0100
++++ util/getroot.c
+@@ -264,10 +264,17 @@ find_root_device (const char *dir, dev_t
+ 	  /* Found!  */
+ 	  char *res;
+ 	  char *cwd;
++#if defined(__NetBSD__)
++	  /* Convert this block device to its character (raw) device.  */
++	  const char *template = "%s/r%s";
++#else
++	  /* Keep the device name as it is.  */
++	  const char *template = "%s/%s";
++#endif
+ 
+ 	  cwd = xgetcwd ();
+-	  res = xmalloc (strlen (cwd) + strlen (ent->d_name) + 2);
+-	  sprintf (res, "%s/%s", cwd, ent->d_name);
++	  res = xmalloc (strlen (cwd) + strlen (ent->d_name) + 3);
++	  sprintf (res, template, cwd, ent->d_name);
+ 	  strip_extra_slashes (res);
+ 	  free (cwd);
+ 
+--- util/grub-probe.c.orig	2010-01-02 14:42:38.000000000 +0100
++++ util/grub-probe.c
+@@ -111,7 +111,7 @@ probe (const char *path, char *device_na
+ 
+   if (path == NULL)
+     {
+-#if defined(__FreeBSD__) || defined(__FreeBSD_kernel__)
++#if defined(__FreeBSD__) || defined(__FreeBSD_kernel__) || defined(__NetBSD__)
+       if (! grub_util_check_char_device (device_name))
+         grub_util_error ("%s is not a character device.\n", device_name);
+ #else
+--- util/hostdisk.c.orig	2010-01-02 14:42:38.000000000 +0100
++++ util/hostdisk.c
+@@ -97,6 +97,18 @@ struct hd_geometry
+ # include <sys/disk.h>
+ #endif
+ 
++#if defined(__NetBSD__)
++# include <sys/ioctl.h>
++# include <sys/disklabel.h>    /* struct disklabel */
++# ifdef HAVE_GETRAWPARTITION
++#  include <util.h>    /* getrawpartition */
++# endif /* HAVE_GETRAWPARTITION */
++# include <sys/fdio.h>
++# ifndef RAW_FLOPPY_MAJOR
++#  define RAW_FLOPPY_MAJOR	9
++# endif /* ! RAW_FLOPPY_MAJOR */
++#endif /* defined(__NetBSD__) */
++
+ struct
+ {
+   char *drive;
+@@ -121,6 +133,31 @@ have_devfs (void)
+ }
+ #endif /* __linux__ */
+ 
++#if defined(__NetBSD__)
++/* Adjust device driver parameters.  This function should be called just
++   after successfully opening the device.  For now, it simply prevents the
++   floppy driver from retrying operations on failure, as otherwise the
++   driver takes a while to abort when there is no floppy in the drive.  */
++static void
++configure_device_driver (int fd)
++{
++  struct stat st;
++
++  if (fstat (fd, &st) < 0 || ! S_ISCHR (st.st_mode))
++    return;
++  if (major(st.st_rdev) == RAW_FLOPPY_MAJOR)
++    {
++      int floppy_opts;
++
++      if (ioctl (fd, FDIOCGETOPTS, &floppy_opts) == -1)
++	return;
++      floppy_opts |= FDOPT_NORETRY;
++      if (ioctl (fd, FDIOCSETOPTS, &floppy_opts) == -1)
++	return;
++    }
++}
++#endif /* defined(__NetBSD__) */
++
+ static int
+ find_grub_drive (const char *name)
+ {
+@@ -191,16 +228,20 @@ grub_util_biosdisk_open (const char *nam
+     return GRUB_ERR_NONE;
+   }
+ #elif defined(__linux__) || defined(__CYGWIN__) || defined(__FreeBSD__) || \
+-      defined(__FreeBSD_kernel__) || defined(__APPLE__)
++      defined(__FreeBSD_kernel__) || defined(__APPLE__) || defined(__NetBSD__)
+   {
++# if defined(__NetBSD__)
++    struct disklabel label;
++# else
+     unsigned long long nr;
++# endif
+     int fd;
+ 
+     fd = open (map[drive].device, O_RDONLY);
+     if (fd == -1)
+       return grub_error (GRUB_ERR_BAD_DEVICE, "cannot open `%s' while attempting to get disk size", map[drive].device);
+ 
+-# if defined(__FreeBSD__) || defined(__FreeBSD_kernel__) || defined(__APPLE__)
++# if defined(__FreeBSD__) || defined(__FreeBSD_kernel__) || defined(__APPLE__) || defined(__NetBSD__)
+     if (fstat (fd, &st) < 0 || ! S_ISCHR (st.st_mode))
+ # else
+     if (fstat (fd, &st) < 0 || ! S_ISBLK (st.st_mode))
+@@ -214,6 +255,9 @@ grub_util_biosdisk_open (const char *nam
+     if (ioctl (fd, DIOCGMEDIASIZE, &nr))
+ # elif defined(__APPLE__)
+     if (ioctl (fd, DKIOCGETBLOCKCOUNT, &nr))
++# elif defined(__NetBSD__)
++    configure_device_driver (fd);
++    if (ioctl (fd, DIOCGDINFO, &label) == -1)
+ # else
+     if (ioctl (fd, BLKGETSIZE64, &nr))
+ # endif
+@@ -224,14 +268,16 @@ grub_util_biosdisk_open (const char *nam
+ 
+     close (fd);
+ 
+-#if defined (__APPLE__)
++# if defined (__APPLE__)
+     disk->total_sectors = nr;
+-#else
++# elif defined(__NetBSD__)
++    disk->total_sectors = label.d_secperunit;
++# else
+     disk->total_sectors = nr / 512;
+ 
+     if (nr % 512)
+       grub_util_error ("unaligned device size");
+-#endif
++# endif
+ 
+     grub_util_info ("the size of %s is %llu", name, disk->total_sectors);
+ 
+@@ -398,6 +444,10 @@ open_device (const grub_disk_t disk, gru
+     }
+ #endif /* ! __linux__ */
+ 
++#if defined(__NetBSD__)
++  configure_device_driver (fd);
++#endif /* defined(__NetBSD__) */
++
+ #if defined(__linux__) && (!defined(__GLIBC__) || \
+         ((__GLIBC__ < 2) || ((__GLIBC__ == 2) && (__GLIBC_MINOR__ < 1))))
+   /* Maybe libc doesn't have large file support.  */
+@@ -683,7 +733,7 @@ make_device_name (int drive, int dos_par
+     dos_part_str = xasprintf (",%d", dos_part + 1);
+ 
+   if (bsd_part >= 0)
+-    bsd_part_str = xasprintf (",%c", dos_part + 'a');
++    bsd_part_str = xasprintf (",%c", bsd_part + 'a');
+ 
+   ret = xasprintf ("%s%s%s", map[drive].drive,
+                    dos_part_str ? : "",
+@@ -853,6 +903,27 @@ convert_system_partition_to_system_disk 
+     }
+   return path;
+ 
++#elif defined(__NetBSD__)
++  /* NetBSD uses "/dev/r[wsc]d[0-9]+[a-z]".  */
++  char *path = xstrdup (os_dev);
++  if (strncmp ("/dev/rwd", path, 8) == 0 ||
++      strncmp ("/dev/rsd", path, 8) == 0 ||
++      strncmp ("/dev/rcd", path, 8) == 0)
++    {
++      char *q;
++      q = path + strlen(path) - 1;    /* last character */
++      if (grub_isalpha(*q) && grub_isdigit(*(q-1)))
++        {
++          int rawpart = -1;
++# ifdef HAVE_GETRAWPARTITION
++          rawpart = getrawpartition();
++# endif /* HAVE_GETRAWPARTITION */
++          if (rawpart >= 0)
++            *q = 'a' + rawpart;
++        }
++    }
++  return path;
++
+ #else
+ # warning "The function `convert_system_partition_to_system_disk' might not work on your OS correctly."
+   return xstrdup (os_dev);
+@@ -871,6 +942,26 @@ device_is_wholedisk (const char *os_dev)
+ }
+ #endif
+ 
++#if defined(__NetBSD__)
++/* Try to determine whether a given device name corresponds to a whole disk.
++   This function should give in most cases a definite answer, but it may
++   actually give an approximate one in the following sense: if the return
++   value is 0 then the device name does not correspond to a whole disk.  */
++static int
++device_is_wholedisk (const char *os_dev)
++{
++  int len = strlen (os_dev);
++  int rawpart = -1;
++
++# ifdef HAVE_GETRAWPARTITION
++  rawpart = getrawpartition();
++# endif /* HAVE_GETRAWPARTITION */
++  if (rawpart < 0)
++    return 1;
++  return (os_dev[len - 1] == ('a' + rawpart));
++}
++#endif /* defined(__NetBSD__) */
++
+ static int
+ find_system_device (const char *os_dev)
+ {
+@@ -923,14 +1014,14 @@ grub_util_biosdisk_get_grub_dev (const c
+       == 0)
+     return make_device_name (drive, -1, -1);
+ 
+-#if defined(__FreeBSD__) || defined(__FreeBSD_kernel__) || defined(__APPLE__)
++#if defined(__FreeBSD__) || defined(__FreeBSD_kernel__) || defined(__APPLE__) || defined(__NetBSD__)
+   if (! S_ISCHR (st.st_mode))
+ #else
+   if (! S_ISBLK (st.st_mode))
+ #endif
+     return make_device_name (drive, -1, -1);
+ 
+-#if defined(__linux__) || defined(__CYGWIN__)
++#if defined(__linux__) || defined(__CYGWIN__) || defined(__NetBSD__)
+   /* Linux counts partitions uniformly, whether a BSD partition or a DOS
+      partition, so mapping them to GRUB devices is not trivial.
+      Here, get the start sector of a partition by HDIO_GETGEO, and
+@@ -938,12 +1029,24 @@ grub_util_biosdisk_get_grub_dev (const c
+ 
+      Cygwin /dev/sdXN emulation uses Windows partition mapping. It
+      does not count the extended partition and missing primary
+-     partitions.  Use same method as on Linux here.  */
++     partitions.  Use same method as on Linux here.
++
++     For NetBSD, proceed as for Linux, except that the start sector is
++     obtained from the disk label.  */
+   {
+     char *name;
+     grub_disk_t disk;
+     int fd;
++# if !defined(__NetBSD__)
++    const char *disk_info_msg = "geometry";
+     struct hd_geometry hdg;
++    unsigned long p_offset;
++# else /* defined(__NetBSD__) */
++    const char *disk_info_msg = "label";
++    struct disklabel label;
++    int index;
++    u_int32_t p_offset;
++# endif /* !defined(__NetBSD__) */
+     int dos_part = -1;
+     int bsd_part = -1;
+     auto int find_partition (grub_disk_t disk,
+@@ -973,7 +1076,7 @@ grub_util_biosdisk_get_grub_dev (const c
+ 			      partition->index, partition->start);
+ 	  }
+ 
+-	if (hdg.start == partition->start)
++	if (p_offset == partition->start)
+ 	  {
+ 	    if (pcdata)
+ 	      {
+@@ -993,21 +1096,33 @@ grub_util_biosdisk_get_grub_dev (const c
+ 
+     name = make_device_name (drive, -1, -1);
+ 
++# if !defined(__NetBSD__)
+     if (MAJOR (st.st_rdev) == FLOPPY_MAJOR)
+       return name;
++# else /* defined(__NetBSD__) */
++    /* Since os_dev and convert_system_partition_to_system_disk (os_dev) are
++     * different, we know that os_dev is of the form /dev/r[wsc]d[0-9]+[a-z]
++     * and in particular it cannot be a floppy device.  */
++    index = os_dev[strlen(os_dev) - 1] - 'a';
++# endif /* !defined(__NetBSD__) */
+ 
+     fd = open (os_dev, O_RDONLY);
+     if (fd == -1)
+       {
+-	grub_error (GRUB_ERR_BAD_DEVICE, "cannot open `%s' while attempting to get disk geometry", os_dev);
++	grub_error (GRUB_ERR_BAD_DEVICE, "cannot open `%s' while attempting to get disk %s", os_dev, disk_info_msg);
+ 	free (name);
+ 	return 0;
+       }
+ 
++# if !defined(__NetBSD__)
+     if (ioctl (fd, HDIO_GETGEO, &hdg))
++# else /* defined(__NetBSD__) */
++    configure_device_driver (fd);
++    if (ioctl (fd, DIOCGDINFO, &label) == -1)
++# endif /* !defined(__NetBSD__) */
+       {
+ 	grub_error (GRUB_ERR_BAD_DEVICE,
+-		    "cannot get geometry of `%s'", os_dev);
++		    "cannot get disk %s of `%s'", disk_info_msg, os_dev);
+ 	close (fd);
+ 	free (name);
+ 	return 0;
+@@ -1015,9 +1130,22 @@ grub_util_biosdisk_get_grub_dev (const c
+ 
+     close (fd);
+ 
+-    grub_util_info ("%s starts from %lu", os_dev, hdg.start);
++# if !defined(__NetBSD__)
++    p_offset = hdg.start;
++# else /* defined(__NetBSD__) */
++    if (index >= label.d_npartitions)
++      {
++	grub_error (GRUB_ERR_BAD_DEVICE,
++		    "no disk label entry for `%s'", os_dev);
++	free (name);
++	return 0;
++      }
++    p_offset = label.d_partitions[index].p_offset;
++# endif /* !defined(__NetBSD__) */
++
++    grub_util_info ("%s starts from %lu", os_dev, p_offset);
+ 
+-    if (hdg.start == 0 && device_is_wholedisk (os_dev))
++    if (p_offset == 0 && device_is_wholedisk (os_dev))
+       return name;
+ 
+     grub_util_info ("opening the device %s", name);
+--- configure.ac.orig	2010-01-02 14:42:26.000000000 +0100
 +++ configure.ac
-@@ -179,6 +179,7 @@ test "x$GCC" = xyes || AC_MSG_ERROR([GCC
+@@ -208,6 +208,20 @@ AC_CHECK_FUNCS(memmove sbrk strdup lstat
+ AC_CHECK_HEADERS(sys/mkdev.h sys/sysmacros.h malloc.h termios.h sys/types.h)
+ AC_CHECK_HEADERS(unistd.h string.h strings.h sys/stat.h sys/fcntl.h)
  
- AC_GNU_SOURCE
- AM_GNU_GETTEXT([external])
-+AC_PATH_PROG([GETTEXTBIN], [gettext], [echo])
- AC_SYS_LARGEFILE
- 
- # Identify characteristics of the host architecture.
---- util/grub.d/10_kfreebsd.in.orig	2010-01-02 14:42:38.000000000 +0100
-+++ util/grub.d/10_kfreebsd.in
-@@ -20,9 +20,14 @@ prefix=@prefix@
- exec_prefix=@exec_prefix@
- bindir=@bindir@
- libdir=@libdir@
-+gettext=@GETTEXTBIN@
- . ${libdir}/grub/grub-mkconfig_lib
- 
--. ${bindir}/gettext.sh
-+if [ "x${gettext}" != "xecho" ] && ! test -x "${gettext}" ; then
-+  echo "10_kfreebsd: error: \`${gettext}' is missing." >&2
-+  exit 1
-+fi
++# For opendisk() and getrawpartition() on NetBSD.
++# Used in util/deviceiter.c and in util/hostdisk.c.
++AC_CHECK_HEADER([util.h], [
++  AC_CHECK_LIB([util], [opendisk], [
++    LIBUTIL="-lutil"
++    AC_DEFINE(HAVE_OPENDISK, 1, [Define if opendisk() in -lutil can be used])
++  ])
++  AC_CHECK_LIB([util], [getrawpartition], [
++    LIBUTIL="-lutil"
++    AC_DEFINE(HAVE_GETRAWPARTITION, 1, [Define if getrawpartition() in -lutil can be used])
++  ])
++])
++AC_SUBST([LIBUTIL])
 +
- export TEXTDOMAIN=@PACKAGE@
- export TEXTDOMAINDIR=@localedir@
+ #
+ # Check for target programs.
+ #
+--- Makefile.in.orig	2010-01-02 14:42:01.000000000 +0100
++++ Makefile.in
+@@ -44,6 +44,9 @@ pkglibdir =  $(libdir)/`echo @PACKAGE_TA
+ # Internationalization library.
+ LIBINTL = @LIBINTL@
  
-@@ -37,7 +42,7 @@ kfreebsd_entry ()
-   version="$2"
-   recovery="$3"	# not used yet
-   args="$4"	# not used yet
--  title="$(gettext "%s, with kFreeBSD %s")"
-+  title="$(${gettext} "%s, with kFreeBSD %s")"
-   printf "menuentry \"${title}\" {\n" "${os}" "${version}"
-   if [ -z "${prepare_boot_cache}" ]; then
-     prepare_boot_cache="$(prepare_grub_to_access_device ${GRUB_DEVICE_BOOT} | sed -e "s/^/\t/")"
---- util/grub.d/10_linux.in.orig	2010-01-02 14:42:38.000000000 +0100
-+++ util/grub.d/10_linux.in
-@@ -20,9 +20,14 @@ prefix=@prefix@
- exec_prefix=@exec_prefix@
- bindir=@bindir@
- libdir=@libdir@
-+gettext=@GETTEXTBIN@
- . ${libdir}/grub/grub-mkconfig_lib
- 
--. ${bindir}/gettext.sh
-+if [ "x${gettext}" != "xecho" ] && ! test -x "${gettext}" ; then
-+  echo "10_linux: error: \`${gettext}' is missing." >&2
-+  exit 1
-+fi
++# Util library.
++LIBUTIL = @LIBUTIL@
 +
- export TEXTDOMAIN=@PACKAGE@
- export TEXTDOMAINDIR=@localedir@
+ XGETTEXT = @XGETTEXT@
+ MSGMERGE = @MSGMERGE@
+ MSGFMT = @MSGFMT@
+@@ -75,7 +78,7 @@ MKDIR_P = @MKDIR_P@
  
-@@ -54,9 +59,9 @@ linux_entry ()
-   recovery="$3"
-   args="$4"
-   if ${recovery} ; then
--    title="$(gettext "%s, with Linux %s (recovery mode)")"
-+    title="$(${gettext} "%s, with Linux %s (recovery mode)")"
-   else
--    title="$(gettext "%s, with Linux %s")"
-+    title="$(${gettext} "%s, with Linux %s")"
-   fi
-   printf "menuentry \"${title}\" {\n" "${os}" "${version}"
-   if [ -z "${prepare_boot_cache}" ]; then
+ mkinstalldirs = $(srcdir)/mkinstalldirs
+ 
+-LIBS = @LIBS@ $(LIBINTL)
++LIBS = @LIBS@ $(LIBINTL) $(LIBUTIL)
+ 
+ CC = @CC@
+ CFLAGS = @CFLAGS@
 
---------------050009080904010401040100--
+--------------080306070809000702010401
+Content-Type: text/plain;
+ name="Grub-Install-Floppy-NetBSD.txt"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline;
+ filename="Grub-Install-Floppy-NetBSD.txt"
+
+Example Installation of GRUB 2 on a common 1440 KB floppy
+*with grub-install* on NetBSD 5.0 i386/amd64
+
+Format the floppy with:
+$ fdformat -f /dev/rfd0a
+
+Install a standard floppy disk label with:
+$ disklabel -rw fd0a floppy
+
+Create a filesystem on the floppy with:
+$ newfs -m 0 /dev/rfd0a
+
+Mount this filesystem e.g. on /mnt with:
+$ mount /dev/fd0a /mnt
+
+Finally, install grub with:
+$ grub2-install --force --root-directory=/mnt/grub /dev/rfd0a
+
+--------------080306070809000702010401--
 
 
