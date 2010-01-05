@@ -1,50 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NSEup-0007ap-Bu
-	for mharc-grub-devel@gnu.org; Tue, 05 Jan 2010 14:18:03 -0500
+	id 1NSF6e-0000KP-00
+	for mharc-grub-devel@gnu.org; Tue, 05 Jan 2010 14:30:16 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NSEun-0007ZU-N2
-	for grub-devel@gnu.org; Tue, 05 Jan 2010 14:18:01 -0500
+	id 1NSF6b-0000H0-DN
+	for grub-devel@gnu.org; Tue, 05 Jan 2010 14:30:13 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NSEuj-0007VZ-8E
-	for grub-devel@gnu.org; Tue, 05 Jan 2010 14:18:01 -0500
-Received: from [199.232.76.173] (port=53655 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NSEuj-0007VG-0b
-	for grub-devel@gnu.org; Tue, 05 Jan 2010 14:17:57 -0500
-Received: from n77.bullet.mail.sp1.yahoo.com ([98.136.44.45]:39604)
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <tibor.lapohos@rogers.com>) id 1NSEui-0007pa-Ea
-	for grub-devel@gnu.org; Tue, 05 Jan 2010 14:17:56 -0500
-Received: from [216.252.122.217] by n77.bullet.mail.sp1.yahoo.com with NNFMP;
-	05 Jan 2010 19:16:45 -0000
-Received: from [68.142.237.90] by t2.bullet.sp1.yahoo.com with NNFMP;
-	05 Jan 2010 19:16:45 -0000
-Received: from [66.196.97.136] by t6.bullet.re3.yahoo.com with NNFMP;
-	05 Jan 2010 19:16:45 -0000
-Received: from [127.0.0.1] by omp109.mail.re3.yahoo.com with NNFMP;
-	05 Jan 2010 19:16:45 -0000
-X-Yahoo-Newman-Property: ymail-3
-X-Yahoo-Newman-Id: 482756.79609.bm@omp109.mail.re3.yahoo.com
-Received: (qmail 16576 invoked by uid 60001); 5 Jan 2010 19:16:45 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=rogers.com; s=s1024;
-	t=1262719005; bh=GLN5H5/ep+UTF0u0Gr/LyLr9dcAuWvWoePJQMHu3pfQ=;
-	h=Message-ID:X-YMail-OSG:Received:X-Mailer:Date:From:Subject:To:In-Reply-To:MIME-Version:Content-Type;
-	b=o/0dT5rOC+Rc/sGKyIM7OUun/QV/o8k3Vvi/nvWCvsoJbj5l7RLNWmHI6fqm+gj+WdYfDcPBNTPQAr2OaxfMWEyEScs9RIzPWuD6TNySW+Pdq9lc67Kef3otdWyuIWnOIiJjW+XerizvSckOyWcaDWQ3LUG0JfioVChz4AXfduI=
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=rogers.com;
-	h=Message-ID:X-YMail-OSG:Received:X-Mailer:Date:From:Subject:To:In-Reply-To:MIME-Version:Content-Type;
-	b=vi0gTSKbA16Cnn6O7szYnP4gBeIjdoKR78u8ovXh0kcA9INNUaA5yLqubu+XNe37fYkZ6DO/+t2E/6BKJ++nkLp+aUA/LSIGIdiVl6j++ME3M2DI/sevtAHlVDYnrqDLhryjQqNwky+nKkT99Go6q28K+kAF7BjsmZw0sqHevOQ=;
-Message-ID: <358918.15835.qm@web88204.mail.re2.yahoo.com>
-X-YMail-OSG: MVkOLQ0VM1l75jj4.Mtl7hnjT93_nsAV1pbNFIx.UCyr6HPFAN4jRn9VNQLllDmazDq7aEE_ZSEUTu68M4FKipPOZ.FagwqEfjd8eQuAvgEj6CY52GgZ2YYFixtYjfyaWI7fTEtZRoapJQ04QTOnud8TPa_9aWbx3zrFxwPM.4h3qqsEsEFN7nUcG.WZtM7ZorgunP.W4oiaN78_wkzrrE0dVCqNdXi73FDuCwv1oCf8z8xwnb9W9shHTZ5V8t6Bc31ZcHE7YQoejnI6SSGpolZ3U7d7YrJ53trodBjEWq_DzYDy4vEFmpqP2GpZSvdd2z5JVqXhOlKvRZrWLx.W_pjDew--
-Received: from [209.29.35.122] by web88204.mail.re2.yahoo.com via HTTP;
-	Tue, 05 Jan 2010 11:16:45 PST
-X-Mailer: YahooMailClassic/9.0.20 YahooMailWebService/0.8.100.260964
-Date: Tue, 5 Jan 2010 11:16:45 -0800 (PST)
-From: Lapohos Tibor <tibor.lapohos@rogers.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-In-Reply-To: <321078.3571.qm@web88205.mail.re2.yahoo.com>
+	id 1NSF6W-000096-9i
+	for grub-devel@gnu.org; Tue, 05 Jan 2010 14:30:12 -0500
+Received: from [199.232.76.173] (port=60406 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NSF6W-00008k-1q
+	for grub-devel@gnu.org; Tue, 05 Jan 2010 14:30:08 -0500
+Received: from mx20.gnu.org ([199.232.41.8]:35607)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <hwpeters@jamadots.com>)
+	id 1NSF6V-0004DA-Dk
+	for grub-devel@gnu.org; Tue, 05 Jan 2010 14:30:07 -0500
+Received: from qsmtp2.america.net ([69.60.160.245])
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <hwpeters@jamadots.com>) id 1NSF6S-0005iM-6j
+	for grub-devel@gnu.org; Tue, 05 Jan 2010 14:30:04 -0500
+Received: from [74.221.55.209] (helo=[192.168.1.64])
+	by qsmtp2.america.net with esmtp (Exim 4.69)
+	(envelope-from <hwpeters@jamadots.com>) id 1NSEbk-0002XV-J6
+	for grub-devel@gnu.org; Tue, 05 Jan 2010 13:58:20 -0500
+Message-ID: <4B438BCA.60805@jamadots.com>
+Date: Tue, 05 Jan 2010 13:58:18 -0500
+From: "Henry W. Peters" <hwpeters@jamadots.com>
+User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20090706)
 MIME-Version: 1.0
-Content-Type: multipart/alternative; boundary="0-1706604910-1262719005=:15835"
-X-detected-operating-system: by monty-python.gnu.org: FreeBSD 6.x (1)
-Subject: Re: GRUB Faq
+To: The development of GNU GRUB <grub-devel@gnu.org>
+References: <321078.3571.qm@web88205.mail.re2.yahoo.com>	<4B437FCD.4040609@jamadots.com>
+	<1262715378.2635.8.camel@fz.local>
+In-Reply-To: <1262715378.2635.8.camel@fz.local>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by mx20.gnu.org: Windows 98 (1)
+X-Greylist: delayed 1900 seconds by postgrey-1.27 at nadesico;
+	Tue, 05 Jan 2010 14:30:03 EST
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
+	seldom 2.4 (older, 4)
+Subject: Re: GRUB update problems
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -57,103 +52,122 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 05 Jan 2010 19:18:02 -0000
-
---0-1706604910-1262719005=:15835
-Content-Type: text/plain; charset=iso-8859-1
-Content-Transfer-Encoding: quoted-printable
-
-Sorry for the=A0former=A0silly lines. I've just realized, I wrote based on =
-a document made of what you, developers, are saying, with my=A0formatting o=
-n top.
-=A0
-To clarify, I was talking about the headings:
-=A0
-Building / Installation from Source
-Build Prerequisites
-Example grub.cfg for RAID (and I see you have already done most of what I w=
-as thinking of)
-=A0
-respectively.
-=A0
-Regards,
-Tibor
-
---- On Tue, 1/5/10, Lapohos Tibor <tibor.lapohos@rogers.com> wrote:
-
-
-From: Lapohos Tibor <tibor.lapohos@rogers.com>
-Subject: Re: GRUB Faq
-To: "The development of GNU GRUB" <grub-devel@gnu.org>
-Date: Tuesday, January 5, 2010, 11:12 AM
+X-List-Received-Date: Tue, 05 Jan 2010 19:30:14 -0000
 
 
 
+Felix Zielcke wrote:
+> Am Dienstag, den 05.01.2010, 13:07 -0500 schrieb Henry W. Peters:
+>   
+>> I run Debian Lenny sid/squeeze, the updater this morning just
+>> "updated" 
+>> my GRUB2 version... (not sure of the version).
+>>     
+>
+> normally it doestn't make sense to have stable (lenny), testing
+> (squeeze) and unstable (sid) in /etc/apt/sources.list
+> Usually you only use one of them.
+>
+>   
+>> I probably need to get the display resolution in GRUB to correspond to
+>>
+>> my ACTUAL desktop resolution... I'm guessing; so, until GRUB  works
+>> out 
+>> what appears to me, to be a 'bug' (?), or I can know what to do to 
+>> remedy... perhaps there is a workaround someone can suggest?
+>>     
+>
+> I think you didn't set a device in the debconf prompt which asked for
+> one.
+> You need to run grub-install to update it. Else the graphical terminal
+> won't get anymore enabled by update-grub/grub-mkconfig.
+>
+> And also check GRUB_GFXMODE in /etc/default/grub, which is the
+> resolution for GRUB if the graphical terminal is enabled.
+>
+>   
+Not to seem ungrateful, but grubspeak is not too helpful at the moment, 
+but nonetheless, I did try several of your suggestions (perhaps not 
+correctly, because of maybe not understanding too well?)"
+
+# grub-install
+install_device not specified.
+Usage: grub-install [OPTION] install_device
+Install GRUB on your drive.
+
+  -h, --help              print this message and exit
+  -v, --version           print the version information and exit
+  --modules=MODULES       pre-load specified modules MODULES
+  --root-directory=DIR    install GRUB images under the directory DIR
+                          instead of the root directory
+  --grub-setup=FILE       use FILE as grub-setup
+  --grub-mkimage=FILE     use FILE as grub-mkimage
+  --grub-mkdevicemap=FILE use FILE as grub-mkdevicemap
+  --grub-probe=FILE       use FILE as grub-probe
+  --no-floppy             do not probe any floppy drive
+  --recheck               probe a device map even if it already exists
+  --force                 install even if problems are detected
+  --disk-module=MODULE    disk module to use
+
+INSTALL_DEVICE can be a GRUB device name or a system device filename.
+
+grub-install copies GRUB images into the DIR/boot directory specified by
+--root-directory, and uses grub-setup to install grub into the boot
+sector.
+
+Report bugs to <bug-grub@gnu.org>.
+
+This was the message I got... I have no clue as to what "grub-install 
+[OPTION] install_device" means... this is to say, what is the option?
+
+Then I did check the /etc/default/grub file, & this is what I got (I 
+took out the '# at the GRUB_GFXMODE=1440x900' & changed the 
+resolution... I tried doing an '#update-grub' both in the terminal while 
+booted & at startup in the recovery mode. Nothing seems to change... 
+maybe it's the 'install_device not specified.' problem??
 
 
+# If you change this file, run 'update-grub' afterwards to update
+# /boot/grub/grub.cfg.
 
+GRUB_DEFAULT=0
+GRUB_TIMEOUT=30
+GRUB_DISTRIBUTOR=`lsb_release -i -s 2> /dev/null || echo Debian`
+GRUB_CMDLINE_LINUX_DEFAULT="quiet"
+GRUB_CMDLINE_LINUX="splash vga=795"
 
-Inspired by=A0my own problems, in a seIfish way, I=A0would suggest "Grub2 a=
-nd RAID" + section 3.8.
-=A0
-Also, I think sections 2.2.5 and 2.2.6 could take a bit of a touch-up, or e=
-xtension, if you will. Especially the last sentence of 2.2.6. IMHO, the rea=
-l thing is to be able to do everything from scratch. If the how-tos are exp=
-lained=A0 a bit more, a better understanding of other related subjects beco=
-mes =A0possible.
-=A0
-Regards,
-Tibor
+# Uncomment to disable graphical terminal (grub-pc only)
+#GRUB_TERMINAL=console
 
+# The resolution used on graphical terminal
+# note that you can use only modes which your graphic card supports via VBE
+# you can see them in real GRUB with the command `vbeinfo'
+GRUB_GFXMODE=1440x900
 
------Inline Attachment Follows-----
+# Uncomment if you don't want GRUB to pass "root=UUID=xxx" parameter to 
+Linux
+#GRUB_DISABLE_LINUX_UUID=true
 
-
-=A0
---0-1706604910-1262719005=:15835
-Content-Type: text/html; charset=iso-8859-1
-Content-Transfer-Encoding: quoted-printable
-
-<table cellspacing=3D"0" cellpadding=3D"0" border=3D"0" ><tr><td valign=3D"=
-top" style=3D"font: inherit;"><DIV>Sorry for the&nbsp;former&nbsp;silly lin=
-es. I've just realized, I wrote based on a document made of what you, devel=
-opers, are saying, with my&nbsp;formatting on top.</DIV>
-<DIV>&nbsp;</DIV>
-<DIV>To clarify, I was talking about the headings:</DIV>
-<DIV>&nbsp;</DIV>
-<DIV>Building / Installation from Source</DIV>
-<DIV>Build Prerequisites</DIV>
-<DIV>Example grub.cfg for RAID (and I see you have already done most of wha=
-t I was thinking of)</DIV>
-<DIV>&nbsp;</DIV>
-<DIV>respectively.</DIV>
-<DIV>&nbsp;</DIV>
-<DIV>Regards,</DIV>
-<DIV>Tibor<BR><BR>--- On <B>Tue, 1/5/10, Lapohos Tibor <I>&lt;tibor.lapohos=
-@rogers.com&gt;</I></B> wrote:<BR></DIV>
-<BLOCKQUOTE style=3D"PADDING-LEFT: 5px; MARGIN-LEFT: 5px; BORDER-LEFT: rgb(=
-16,16,255) 2px solid"><BR>From: Lapohos Tibor &lt;tibor.lapohos@rogers.com&=
-gt;<BR>Subject: Re: GRUB Faq<BR>To: "The development of GNU GRUB" &lt;grub-=
-devel@gnu.org&gt;<BR>Date: Tuesday, January 5, 2010, 11:12 AM<BR><BR>
-<DIV id=3Dyiv1746981409>
-<TABLE cellSpacing=3D0 cellPadding=3D0 border=3D0>
-<TBODY>
-<TR>
-<TD vAlign=3Dtop>
-<DIV>Inspired by&nbsp;my own problems, in a seIfish way, I&nbsp;would sugge=
-st "Grub2 and RAID" + section 3.8.</DIV>
-<DIV>&nbsp;</DIV>
-<DIV>Also, I think sections 2.2.5 and 2.2.6 could take a bit of a touch-up,=
- or extension, if you will. Especially the last sentence of 2.2.6. IMHO, th=
-e real thing is to be able to do everything from scratch. If the how-tos ar=
-e explained&nbsp; a bit more, a better understanding of other related subje=
-cts becomes &nbsp;possible.</DIV>
-<DIV>&nbsp;</DIV>
-<DIV>Regards,</DIV>
-<DIV>Tibor<BR><BR></DIV></TD></TR></TBODY></TABLE></DIV><BR>-----Inline Att=
-achment Follows-----<BR><BR>
-<DIV class=3DplainMail>&nbsp;</DIV></BLOCKQUOTE></td></tr></table>
---0-1706604910-1262719005=:15835--
-
+# Uncomment to disable generation of recovery mode menu entries
+#GRUB_DISABLE_LINUX_RECOVERY="true"
+>> & one more note, I also had a problem with GRUB (or what ever...) when
+>> I 
+>> hit the restart/shut down routine... it would sometimes only do a log 
+>> off, & then I would have to do a restart from the log on screen,
+>> well... 
+>> it's back with this recent version of GRUB.
+>>     
+>
+> This has nothing to do with GRUB.
+>   
+>> Any helpful help appreciated.
+>>
+>> Henry
+>>
+>>
+>> _______________________________________________
+>>     
+>
+>   
 
 
