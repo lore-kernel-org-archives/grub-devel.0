@@ -1,57 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NS12b-0007L7-J4
-	for mharc-grub-devel@gnu.org; Mon, 04 Jan 2010 23:29:09 -0500
+	id 1NS2at-0002Nw-P4
+	for mharc-grub-devel@gnu.org; Tue, 05 Jan 2010 01:08:39 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NS12Z-0007Hi-6J
-	for grub-devel@gnu.org; Mon, 04 Jan 2010 23:29:07 -0500
+	id 1NS2ar-0002LR-EP
+	for grub-devel@gnu.org; Tue, 05 Jan 2010 01:08:37 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NS12Y-0007Gq-Gh
-	for grub-devel@gnu.org; Mon, 04 Jan 2010 23:29:06 -0500
-Received: from [199.232.76.173] (port=52769 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NS0Ke-0006wH-RN
-	for grub-devel@gnu.org; Mon, 04 Jan 2010 22:43:45 -0500
-Received: from mx20.gnu.org ([199.232.41.8]:5006)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <richardvoigt@gmail.com>)
-	id 1NRzJV-0005lO-Cw
-	for grub-devel@gnu.org; Mon, 04 Jan 2010 21:38:29 -0500
-Received: from fg-out-1718.google.com ([72.14.220.153])
-	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <richardvoigt@gmail.com>) id 1NRuLR-0003sH-V8
-	for grub-devel@gnu.org; Mon, 04 Jan 2010 16:20:10 -0500
-Received: by fg-out-1718.google.com with SMTP id 16so1666270fgg.12
-	for <grub-devel@gnu.org>; Mon, 04 Jan 2010 13:19:07 -0800 (PST)
+	id 1NS2am-0002CD-19
+	for grub-devel@gnu.org; Tue, 05 Jan 2010 01:08:36 -0500
+Received: from [199.232.76.173] (port=44851 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NS2al-0002Bn-Se
+	for grub-devel@gnu.org; Tue, 05 Jan 2010 01:08:31 -0500
+Received: from mail-yx0-f177.google.com ([209.85.210.177]:46647)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bruce.dubbs@gmail.com>) id 1NS2al-00025s-IY
+	for grub-devel@gnu.org; Tue, 05 Jan 2010 01:08:31 -0500
+Received: by yxe7 with SMTP id 7so15172039yxe.25
+	for <grub-devel@gnu.org>; Mon, 04 Jan 2010 22:08:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type;
-	bh=e4l30KVw7jjVLTZ2QmVkBUeWTpGHQI1vQl7eIaitm0s=;
-	b=blouMGt0Yq6NFxkG3ugUcMy7KfjL2+kDy5nZEMIoTdBYhU5Vwz18QNPcdaEm/cKKb6
-	4m3YTTxpI0qifeRRPUVgHLetAS5M8wcglrBly/6JoSrmXtlRPAlRnJ1ePLhBwmC2zKeC
-	8nlhY9Hq5jZ8MFGFw1whv5vReW25JqxfioA+w=
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:content-type
+	:content-transfer-encoding;
+	bh=rU32CppAJkeoGE2l4yRTbFQNBNa3UdTUNsk641CXVl8=;
+	b=jOq6ZAL9yNMoiqnwB7G67crVDOpz0VL3DDa5/LMj3PScxEm3a9svOOXbV9zc7CdD5p
+	JBJH4PmVhpOFduw/ks1/hDNnz2r5Q6YHWfJEtn+aaOOyJFrtd0ZmLJ1EWrvc9I/zyhQR
+	7Xvo6b8HD0AjyjGjXR9L5Cy1XytwYxDFU5mRc=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=a6iPDNYXbXu9+n33veaFekhb438oPHhte1fIJYo6D01FXdeE6uKWVou5qTUuNl0mGA
-	4h17KWLOawLs1euLtnZLSiikS0hzTWnhMlOZ4pkj5Z/jxWXsdUuf2phMM5GGC3Biqbb/
-	rLrLb7M22AsnAjW1OiE7rbjyO7PL56T5usYic=
+	h=message-id:date:from:user-agent:mime-version:to:subject
+	:content-type:content-transfer-encoding;
+	b=WZ57afmpI4jQbX/3Z9MMh0MMna/oH8KqHmIrEOyO5w2AMAFPEi9yWXDnBmDm4sTK0s
+	HKxxhRZa2OTR1Q9cwzM74noFnFGuEZ/bHXV3DzUNYJ3X1UZOHOHWZBQSvTa5YU1g3fSG
+	JPMVm4sQl0Bel0x0gfodf+yxxLCWxGbWIaucs=
+Received: by 10.150.117.3 with SMTP id p3mr36590446ybc.287.1262671709819;
+	Mon, 04 Jan 2010 22:08:29 -0800 (PST)
+Received: from ?192.168.0.75? (cpe-24-174-183-197.satx.res.rr.com
+	[24.174.183.197])
+	by mx.google.com with ESMTPS id 21sm6522067ywh.16.2010.01.04.22.08.28
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Mon, 04 Jan 2010 22:08:29 -0800 (PST)
+Message-ID: <4B42D75C.9000404@gmail.com>
+Date: Tue, 05 Jan 2010 00:08:28 -0600
+From: Bruce Dubbs <bruce.dubbs@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
+	rv:1.8.1.16) Gecko/20080722 SeaMonkey/1.1.11
 MIME-Version: 1.0
-Received: by 10.239.151.74 with SMTP id q10mr1185468hbb.202.1262639946764; 
-	Mon, 04 Jan 2010 13:19:06 -0800 (PST)
-In-Reply-To: <4B40C73D.2010503@isaac.cedarswampstudios.org>
-References: <d7ead6de0909010837k285d1a88tdee3d999d3cd57e2@mail.gmail.com>
-	<20091224222923.GW12122@thorin> <4B389F6E.70902@gmail.com>
-	<20100101113010.GA3692@thorin> <4B3F8FC0.3040004@gmail.com>
-	<20100103161352.GA27698@thorin>
-	<4B40C73D.2010503@isaac.cedarswampstudios.org>
-Date: Mon, 4 Jan 2010 15:19:06 -0600
-Message-ID: <2e59e6971001041319g648271e6i470362f84dc4a28b@mail.gmail.com>
-From: "richardvoigt@gmail.com" <richardvoigt@gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-X-detected-operating-system: by mx20.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
-	seldom 2.4 (older, 4)
-Subject: Re: [RFC] Multiboot ammendment: non-VBE video
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: GRUB Faq
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -64,48 +60,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 05 Jan 2010 04:29:07 -0000
+X-List-Received-Date: Tue, 05 Jan 2010 06:08:37 -0000
 
-On Sun, Jan 3, 2010 at 10:35 AM, Isaac Dupree
-<ml@isaac.cedarswampstudios.org> wrote:
-> Robert Millan wrote:
->>>
->>> In this case color_info is defined as following:
->>
->> I'd appreciate if a native English speaker confirms this, but I believe
->> this should say "as follows" (same for the other instances of this
->> construct).
->
-> "as follows" reads naturally to me, as a native speaker (also checked:
-> online dictionaries mention the phrase "as follows" without saying it's
-> specific to my area -- northeast U.S. -- so I think it's right to use)
+I've been working on grub.texi and I notice a reference to 
+http://www.gnu.org/software/grub/grub-faq.html.  I will change that to
+grub-2-faq.en.html before I submit it.
 
-+1 for as follows
+I think we should come up with a new list of FAQs here and agree on the 
+answers.  I'll be glad to format it.
 
->
->>> +@samp{framebuffer_palette_addr} contains address of array of
->>> @samp{framebuffer_palette_num_colors} following structures:
->>
->> There seems to be some word missing here.
->
-> "the following structures"?
-> "as follows" would also work well if "structures" isn't an important word to
-> keep?
-> wait, it's like saying "array of 3 following structures", each of the same
-> type. hmm. "@samp{framebuffer_palette_num_colors} structures as follows"?
+The current questions are:
 
-How about this?
+Why do you need to rewrite GRUB?
+What is the status of GRUB 2?
 
-XYZZY contains _the_ address of _an_ array of N structures which follow
+I would remove both of these and and start with:
 
->
-> -Isaac
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+I have questions about GRUB2!
+What operating systems does GRUB2 support?
+What hardware platforms does GRUB2 support?
+How does GRUB2 differ from GRUB Legacy (GRUB1)?
+How do I create a GRUB2 boot floppy?
+How do I create a GRUB2 boot CD-ROM?
+
+How are partitions specified? That seems to be very different from the 
+notation in my operating system...
+
+How do I uninstall GRUB2 from my hard disk drive?
+I installed GRUB, but it just hangs up. What now?
+-----------
+
+What others would you suggest?
+
+By the way, validator.w3.org says grub-2-faq.en.html has 24 errors, but 
+that cascades errors.  I only see 5 errors.  I imagine the page is 
+formatted by a standard header + body + standard footer, but there is 
+one html error in the header too:
+
+...
+alt="image of the Head of a GNU" width="129" height"122" />
+
+height is missing an = sign.
+
+   -- Bruce
 
 
