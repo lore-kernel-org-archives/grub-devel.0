@@ -1,37 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NSDoN-0000tS-Uk
-	for mharc-grub-devel@gnu.org; Tue, 05 Jan 2010 13:07:20 -0500
+	id 1NSDxH-0005eV-EN
+	for mharc-grub-devel@gnu.org; Tue, 05 Jan 2010 13:16:31 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NSDoM-0000sT-Ar
-	for grub-devel@gnu.org; Tue, 05 Jan 2010 13:07:18 -0500
+	id 1NSDxF-0005b0-BR
+	for grub-devel@gnu.org; Tue, 05 Jan 2010 13:16:29 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NSDoH-0000s2-Kh
-	for grub-devel@gnu.org; Tue, 05 Jan 2010 13:07:18 -0500
-Received: from [199.232.76.173] (port=50620 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NSDoH-0000rz-FE
-	for grub-devel@gnu.org; Tue, 05 Jan 2010 13:07:13 -0500
-Received: from qsmtp3.america.net ([69.60.160.246]:49392)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <hwpeters@jamadots.com>)
-	id 1NSDoH-0005JJ-2m
-	for grub-devel@gnu.org; Tue, 05 Jan 2010 13:07:13 -0500
-Received: from [74.221.55.209] (helo=[192.168.1.64])
-	by qsmtp3.america.net with esmtp (Exim 4.69)
-	(envelope-from <hwpeters@jamadots.com>) id 1NSDoE-0001yl-OV
-	for grub-devel@gnu.org; Tue, 05 Jan 2010 13:07:10 -0500
-Message-ID: <4B437FCD.4040609@jamadots.com>
-Date: Tue, 05 Jan 2010 13:07:09 -0500
-From: "Henry W. Peters" <hwpeters@jamadots.com>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20090706)
-MIME-Version: 1.0
+	id 1NSDxA-0005Qq-6k
+	for grub-devel@gnu.org; Tue, 05 Jan 2010 13:16:28 -0500
+Received: from [199.232.76.173] (port=33231 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NSDxA-0005Qf-3G
+	for grub-devel@gnu.org; Tue, 05 Jan 2010 13:16:24 -0500
+Received: from moutng.kundenserver.de ([212.227.17.10]:51073)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <fzielcke@z-51.de>) id 1NSDx9-0000ME-HU
+	for grub-devel@gnu.org; Tue, 05 Jan 2010 13:16:23 -0500
+Received: from [85.180.21.217] (e180021217.adsl.alicedsl.de [85.180.21.217])
+	by mrelayeu.kundenserver.de (node=mrbap2) with ESMTP (Nemesis)
+	id 0MRzqc-1NLBiT0yxm-00TKJm; Tue, 05 Jan 2010 19:16:19 +0100
+From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GNU GRUB <grub-devel@gnu.org>
+In-Reply-To: <4B437FCD.4040609@jamadots.com>
 References: <321078.3571.qm@web88205.mail.re2.yahoo.com>
-In-Reply-To: <321078.3571.qm@web88205.mail.re2.yahoo.com>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+	<4B437FCD.4040609@jamadots.com>
+Content-Type: text/plain; charset="UTF-8"
+Date: Tue, 05 Jan 2010 19:16:18 +0100
+Message-ID: <1262715378.2635.8.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.29.3.2 
 Content-Transfer-Encoding: 7bit
+X-Provags-ID: V01U2FsdGVkX1+wHzKJc0HEe9obStAAZwJ4yT3EquDG3hWKEoS
+	3MXhx6Gqm8PJz6px/soP5dVJaJUcSS9ykrKMA9SskfCrh3xnJ2
+	NV/nLKW4wJfQji8NYTgJjq94pgapHnq
 X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: GRUB update problems
+Subject: Re: GRUB update problems
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,40 +46,53 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 05 Jan 2010 18:07:18 -0000
+X-List-Received-Date: Tue, 05 Jan 2010 18:16:29 -0000
 
-I run Debian Lenny sid/squeeze, the updater this morning just "updated" 
-my GRUB2 version... (not sure of the version).
+Am Dienstag, den 05.01.2010, 13:07 -0500 schrieb Henry W. Peters:
+> I run Debian Lenny sid/squeeze, the updater this morning just
+> "updated" 
+> my GRUB2 version... (not sure of the version).
 
-Anyway, I have a Dell S1909 WX monitor at resolution 1440 x 900 
-(analogue) at 60 Hz. (the recommended resolution). I do dual boot with 
-Windows XP (sp3) & besides a GNOME desktop, I have xfce installed. So I 
-use GRUB bootloader.
+normally it doestn't make sense to have stable (lenny), testing
+(squeeze) and unstable (sid) in /etc/apt/sources.list
+Usually you only use one of them.
 
-Since I got this monitor (I previously used Ubuntu distro), I have had a 
-problem with it & Linux... (i.e., not in Windows). I discovered that I 
-needed to change the display resolution via the 'Startup-Manager.' This 
-apparently changes the resolution in GRUB. With the last two versions of 
-GRUB, this worked fairly well, the  vertical lines (like a double 
-shifted image) almost completely disappeared. This "newest" version of 
-GRUB, the lines are back full force, & no parameter that I set in the 
-'Startup-Manager' helps... (though, as a side note...  when set to so 
-work with working monitor res. the text in the startup routine was too 
-tiny for words (to be read)). It appears to be two display drivers 
-conflicting... (????)
+> I probably need to get the display resolution in GRUB to correspond to
+> 
+> my ACTUAL desktop resolution... I'm guessing; so, until GRUB  works
+> out 
+> what appears to me, to be a 'bug' (?), or I can know what to do to 
+> remedy... perhaps there is a workaround someone can suggest?
 
-I probably need to get the display resolution in GRUB to correspond to 
-my ACTUAL desktop resolution... I'm guessing; so, until GRUB  works out 
-what appears to me, to be a 'bug' (?), or I can know what to do to 
-remedy... perhaps there is a workaround someone can suggest?
+I think you didn't set a device in the debconf prompt which asked for
+one.
+You need to run grub-install to update it. Else the graphical terminal
+won't get anymore enabled by update-grub/grub-mkconfig.
 
-& one more note, I also had a problem with GRUB (or what ever...) when I 
-hit the restart/shut down routine... it would sometimes only do a log 
-off, & then I would have to do a restart from the log on screen, well... 
-it's back with this recent version of GRUB.
+And also check GRUB_GFXMODE in /etc/default/grub, which is the
+resolution for GRUB if the graphical terminal is enabled.
 
-Any helpful help appreciated.
+> & one more note, I also had a problem with GRUB (or what ever...) when
+> I 
+> hit the restart/shut down routine... it would sometimes only do a log 
+> off, & then I would have to do a restart from the log on screen,
+> well... 
+> it's back with this recent version of GRUB.
 
-Henry
+This has nothing to do with GRUB.
+> Any helpful help appreciated.
+> 
+> Henry
+> 
+> 
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+
+-- 
+Felix Zielcke
+Proud Debian Maintainer and GNU GRUB developer
+
 
 
