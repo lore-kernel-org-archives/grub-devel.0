@@ -1,62 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NSM5X-0002q7-Pf
-	for mharc-grub-devel@gnu.org; Tue, 05 Jan 2010 21:57:35 -0500
+	id 1NSRuH-0008Sr-NQ
+	for mharc-grub-devel@gnu.org; Wed, 06 Jan 2010 04:10:21 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NSM5U-0002nl-3O
-	for grub-devel@gnu.org; Tue, 05 Jan 2010 21:57:32 -0500
+	id 1NSRuF-0008Qe-Hj
+	for grub-devel@gnu.org; Wed, 06 Jan 2010 04:10:19 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NSM5O-0002lj-Ri
-	for grub-devel@gnu.org; Tue, 05 Jan 2010 21:57:31 -0500
-Received: from [199.232.76.173] (port=55751 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NSM5O-0002lb-NH
-	for grub-devel@gnu.org; Tue, 05 Jan 2010 21:57:26 -0500
-Received: from mx20.gnu.org ([199.232.41.8]:49394)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <bruce.dubbs@gmail.com>)
-	id 1NSM5M-0006hY-3M
-	for grub-devel@gnu.org; Tue, 05 Jan 2010 21:57:26 -0500
-Received: from mail-yx0-f177.google.com ([209.85.210.177])
-	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bruce.dubbs@gmail.com>) id 1NSM5A-0003zl-Sh
-	for grub-devel@gnu.org; Tue, 05 Jan 2010 21:57:13 -0500
-Received: by yxe7 with SMTP id 7so16271118yxe.25
-	for <grub-devel@gnu.org>; Tue, 05 Jan 2010 18:57:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=qpoNVvkmzF6GYgl0lJAsGIXRUBZdn6D4vxbALro1GIY=;
-	b=dPEXt3Xhlh6GiSEkjk4Ar63dxDfnXgbRWcq/BFLhWraMV99iGfsWRa41c6BE7hcbGg
-	FpWJK8Erasxqh1+GKvzlWDqiYD88YQqPggJYK0mW+Kw0Sse/TMPhxUxOy5239oOA/P8n
-	sfmIgQC5cFGWfqyEMgFjomjjg+WDLViMLBerU=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=Aio7/efbSZxVNAH2Tcv3IkiN9AOkl9+pP+QSBhnG5fMcJsmL4T/sZI5mC/CmPUBvsj
-	7TpNqp0rf8Jl0UUlYotnAJb9RDsx9mMOurB05VWg8Uhbpp46Lcza3gVraURy86VabvMA
-	XxBFqfZljJs88HlmLM16pjJq/KljIC7cJYYgE=
-Received: by 10.100.23.33 with SMTP id 33mr13105808anw.16.1262746222850;
-	Tue, 05 Jan 2010 18:50:22 -0800 (PST)
-Received: from ?192.168.0.75? (cpe-24-174-183-197.satx.res.rr.com
-	[24.174.183.197])
-	by mx.google.com with ESMTPS id 5sm8098524yxg.10.2010.01.05.18.50.21
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Tue, 05 Jan 2010 18:50:22 -0800 (PST)
-Message-ID: <4B43FA6D.2040007@gmail.com>
-Date: Tue, 05 Jan 2010 20:50:21 -0600
-From: Bruce Dubbs <bruce.dubbs@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
-	rv:1.8.1.16) Gecko/20080722 SeaMonkey/1.1.11
-MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <358918.15835.qm@web88204.mail.re2.yahoo.com>
-In-Reply-To: <358918.15835.qm@web88204.mail.re2.yahoo.com>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by mx20.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
-	seldom 2.4 (older, 4)
-Subject: Re: GRUB Faq
+	id 1NSRuB-0008Lu-Pp
+	for grub-devel@gnu.org; Wed, 06 Jan 2010 04:10:19 -0500
+Received: from [199.232.76.173] (port=37110 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NSRuB-0008Lm-M1
+	for grub-devel@gnu.org; Wed, 06 Jan 2010 04:10:15 -0500
+Received: from mga01.intel.com ([192.55.52.88]:17920)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <yi.zhu@intel.com>) id 1NSRuB-0003pt-8Q
+	for grub-devel@gnu.org; Wed, 06 Jan 2010 04:10:15 -0500
+Received: from fmsmga001.fm.intel.com ([10.253.24.23])
+	by fmsmga101.fm.intel.com with ESMTP; 06 Jan 2010 01:09:40 -0800
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="4.49,226,1262592000"; d="scan'208";a="761748803"
+Received: from debian.sh.intel.com (HELO localhost.localdomain)
+	([10.239.13.65])
+	by fmsmga001.fm.intel.com with ESMTP; 06 Jan 2010 01:10:02 -0800
+From: Zhu Yi <yi.zhu@intel.com>
+To: rmh@aybabtu.com
+Date: Wed,  6 Jan 2010 17:10:03 +0800
+Message-Id: <1262769004-21960-1-git-send-email-yi.zhu@intel.com>
+X-Mailer: git-send-email 1.6.3.3
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Cc: grub-devel@gnu.org, Zhu Yi <yi.zhu@intel.com>,
+	Zhu Yi <chuyee@octavia.sh.intel.com>
+Subject: [PATCH 1/2] Backup old boot sectors before installation
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -69,25 +43,81 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 06 Jan 2010 02:57:32 -0000
+X-List-Received-Date: Wed, 06 Jan 2010 09:10:19 -0000
 
-Lapohos Tibor wrote:
+From: Zhu Yi <chuyee@octavia.sh.intel.com>
 
-> To clarify, I was talking about the headings:
-> 
-> Building / Installation from Source Build Prerequisites Example
+Make grub-setup backup the old boot sectors into a file
+(bootsectors.bak) before overwriting it. The backup image starts from
+the MBR to the end of core.img position (including embed regions).
+This makes it possible for a user to later restore it with dd or
+other methods.
 
-This is covered in the INSTALL file.  I've submitted a new one, but it 
-hasn't been committed.
+Signed-off-by: Zhu Yi <yi.zhu@intel.com>
+---
+ util/i386/pc/grub-setup.c |   33 +++++++++++++++++++++++++++++++++
+ 1 files changed, 33 insertions(+), 0 deletions(-)
 
-In the meantime you can get most of what you need from:
+diff --git a/util/i386/pc/grub-setup.c b/util/i386/pc/grub-setup.c
+index c536be0..b045e23 100644
+--- a/util/i386/pc/grub-setup.c
++++ b/util/i386/pc/grub-setup.c
+@@ -53,6 +53,7 @@ static const grub_gpt_part_type_t grub_gpt_partition_type_bios_boot = GRUB_GPT_P
+ 
+ #define DEFAULT_BOOT_FILE	"boot.img"
+ #define DEFAULT_CORE_FILE	"core.img"
++#define DEFAULT_BACKUP_FILE	"bootsectors.bak"
+ 
+ /* This is the blocklist used in the diskboot image.  */
+ struct boot_blocklist
+@@ -396,6 +397,33 @@ setup (const char *dir,
+   block->len = 0;
+   block->segment = 0;
+ 
++  int grub_disk_backup(grub_disk_t disk, grub_size_t size, const char *path)
++  {
++    char *tmp_buf;
++
++    grub_util_info ("opening the backup file `%s'", path);
++    fp = fopen (path, "wb");
++    if (! fp)
++      return -1;
++
++    tmp_buf = xmalloc (size);
++    if (grub_disk_read (disk, 0, 0, size, tmp_buf) != GRUB_ERR_NONE) {
++      fclose (fp);
++      return -1;
++    }
++
++    grub_util_write_image (tmp_buf, size, fp);
++
++    fclose (fp);
++    return 0;
++  }
++
++  /* Backup old boot sectors */
++  if (grub_disk_backup (dest_dev->disk,
++			GRUB_DISK_SECTOR_SIZE * embed_region.start + core_size,
++			grub_util_get_path (dir, DEFAULT_BACKUP_FILE)))
++    grub_util_error ("failed to backup previous boot sectors");
++
+   /* Write the core image onto the disk.  */
+   if (grub_disk_write (dest_dev->disk, embed_region.start, 0, core_size, core_img))
+     grub_util_error ("%s", grub_errmsg);
+@@ -548,6 +576,11 @@ unable_to_embed:
+   grub_util_write_image (core_img, GRUB_DISK_SECTOR_SIZE * 2, fp);
+   fclose (fp);
+ 
++  /* Backup MBR only */
++  if (grub_disk_backup (dest_dev->disk, GRUB_DISK_SECTOR_SIZE,
++			grub_util_get_path (dir, DEFAULT_BACKUP_FILE)))
++    grub_util_error ("failed to backup previous boot sectors");
++
+   /* Write the boot image onto the disk.  */
+   if (grub_disk_write (dest_dev->disk, 0, 0, GRUB_DISK_SECTOR_SIZE, boot_img))
+     grub_util_error ("%s", grub_errmsg);
+-- 
+1.5.3.6
 
-http://www.linuxfromscratch.org/lfs/view/development/chapter06/grub.html
-http://www.linuxfromscratch.org/lfs/view/development/chapter08/grub.html
-
-It covers the basics, but many distros add a lot of customization and 
-automation that is not in the above links.
-
-   -- Bruce
 
 
