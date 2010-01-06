@@ -1,49 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NSX08-0000VE-Le
-	for mharc-grub-devel@gnu.org; Wed, 06 Jan 2010 09:36:44 -0500
+	id 1NSYfE-000857-6G
+	for mharc-grub-devel@gnu.org; Wed, 06 Jan 2010 11:23:16 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NSX06-0000U0-I9
-	for grub-devel@gnu.org; Wed, 06 Jan 2010 09:36:42 -0500
+	id 1NSYfB-00083l-Lh
+	for grub-devel@gnu.org; Wed, 06 Jan 2010 11:23:13 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NSX02-0000RH-NN
-	for grub-devel@gnu.org; Wed, 06 Jan 2010 09:36:42 -0500
-Received: from [199.232.76.173] (port=43239 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NSX02-0000R7-BD
-	for grub-devel@gnu.org; Wed, 06 Jan 2010 09:36:38 -0500
-Received: from n8.bullet.re3.yahoo.com ([68.142.237.93]:37762)
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <tibor.lapohos@rogers.com>) id 1NSX01-0007WQ-V1
-	for grub-devel@gnu.org; Wed, 06 Jan 2010 09:36:38 -0500
-Received: from [68.142.237.89] by n8.bullet.re3.yahoo.com with NNFMP;
-	06 Jan 2010 14:36:36 -0000
-Received: from [66.196.97.133] by t5.bullet.re3.yahoo.com with NNFMP;
-	06 Jan 2010 14:36:36 -0000
-Received: from [127.0.0.1] by omp106.mail.re3.yahoo.com with NNFMP;
-	06 Jan 2010 14:36:36 -0000
-X-Yahoo-Newman-Property: ymail-3
-X-Yahoo-Newman-Id: 212587.8404.bm@omp106.mail.re3.yahoo.com
-Received: (qmail 89683 invoked by uid 60001); 6 Jan 2010 14:36:36 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=rogers.com; s=s1024;
-	t=1262788596; bh=4LWzgiAzzlPodACnD+8+FgIO5vZ3x+Mor9b/ts6QxSI=;
-	h=Message-ID:X-YMail-OSG:Received:X-Mailer:Date:From:Subject:To:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	b=6Ud9XOSjCTr2iQntRuo4QaXXzRz9qstb/1/b1kSFu54nqYdWob8BXcKIFUCQ8WUiuuw9+b1NLzSnMu1n3F0Fss2o2hjS0X22o8iRjUFUS9OQprTRkUSYX4+PQEdOsKcHsnRoUhjAP2DBARmGLsNgrNL3hXemjQnLkKM2J5ZRf7U=
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=rogers.com;
-	h=Message-ID:X-YMail-OSG:Received:X-Mailer:Date:From:Subject:To:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	b=PwtINN8rfJ0G1S84/YTtNz7ohvWWtF63r8zhTJJnKDYeqIHth/1PAbuceNAKpSBhBw6cq6nVsferP7tdje59O+Dc6HYXw2HCny/MVjezviz1srI9kPuusiOpiocgkYOv4Y3eyxNTM1RPaktLwQDiDS9YrrGkQU/hz1efqH3pCjo=;
-Message-ID: <9002.89135.qm@web88201.mail.re2.yahoo.com>
-X-YMail-OSG: kSCYdWYVM1lD38WFKIuACLOJF4vLlEjampPTT2QxFrrEGN6uZYcY_zkT.fP7bXtJTr_MCGeUV3Z3e5dpywjTjZvIJev_C3xqQBwC9wLPGhalr1e95hcEpcsrOsD1HCWpn3RiXc2CIbGL0rA9qaHM7RZWgloS3WB7QXiKC2LOR03zKSWrFDpL_freMvEo5j3ItFH1NiXzbOCs68FSOXw0CMGHPvL7M3SjGR6hvXhp2WZDdpnqubLxSG52WffPMB_IVytUfsGwvYZ8wIX4Q4BFzdvmmMU_FfPETY_2zVeggM5w_fi7sCgGQohIRXfZFBBa.9tfoaDaq25Ok7.oGYVI6MzrC2V8tPVymRpm_I.aCynhGgksPx9QFrtDNJBfnPGlJY.FnRb.1H_Ctw--
-Received: from [209.29.35.122] by web88201.mail.re2.yahoo.com via HTTP;
-	Wed, 06 Jan 2010 06:36:35 PST
-X-Mailer: YahooMailClassic/9.0.20 YahooMailWebService/0.8.100.260964
-Date: Wed, 6 Jan 2010 06:36:35 -0800 (PST)
-From: Lapohos Tibor <tibor.lapohos@rogers.com>
-To: help-grub@gnu.org, grub-devel@gnu.org
+	id 1NSYf6-00081U-AK
+	for grub-devel@gnu.org; Wed, 06 Jan 2010 11:23:12 -0500
+Received: from [199.232.76.173] (port=50502 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NSYf6-00081R-33
+	for grub-devel@gnu.org; Wed, 06 Jan 2010 11:23:08 -0500
+Received: from smarthost01.mail.zen.net.uk ([212.23.3.140]:36179)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <cjwatson@ubuntu.com>) id 1NSYf5-0006P4-Qx
+	for grub-devel@gnu.org; Wed, 06 Jan 2010 11:23:08 -0500
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost01.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1NSYf2-0000Zk-PT
+	for grub-devel@gnu.org; Wed, 06 Jan 2010 16:23:06 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) for grub-devel@gnu.org
+	id 1NSYJ5-0007dW-00; Wed, 06 Jan 2010 16:00:23 +0000
+Date: Wed, 6 Jan 2010 16:00:23 +0000
+From: Colin Watson <cjwatson@ubuntu.com>
+To: grub-devel@gnu.org
+Message-ID: <20100106160023.GS5847@riva.ucam.org>
+References: <20091207142806.GB6439@riva.ucam.org>
+	<20091207172522.GA31361@riva.ucam.org>
+	<20091209214915.GF7093@thorin>
+	<20091209230443.GH6439@riva.ucam.org>
+	<20091210005527.GB15546@thorin>
+	<20091210081252.GI6439@riva.ucam.org>
+	<20091224211827.GH12122@thorin> <20091226132551.GA20730@thorin>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: FreeBSD 6.x (1)
-Cc: 
-Subject: Re: Embedding area too small... (GRUB2 on software RAID1)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20091226132551.GA20730@thorin>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost01-IP: [82.69.40.219]
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: [RFC] Dynamic device.map
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,21 +52,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 06 Jan 2010 14:36:43 -0000
+X-List-Received-Date: Wed, 06 Jan 2010 16:23:14 -0000
 
-Please find a correction to the description of the problem.
+On Sat, Dec 26, 2009 at 02:25:51PM +0100, Robert Millan wrote:
+> On Thu, Dec 24, 2009 at 10:18:27PM +0100, Robert Millan wrote:
+> > Colin Watson wrote:
+> > > No, I don't think we will. grub-probe is perfectly capable of mapping
+> > > /dev/sda1 to (hd0,1) even without device.map;
+> > 
+> > I wasn't very fond of this because it's BIOS-specific.  But I guess we can
+> > live with it.
+> 
+> On second thought, I'm really not convinced we need this kind of logic.  It
+> seems a lot like a workaround.
+> 
+> Just leave it with (/dev/foo).
 
---- On Tue, 1/5/10, Lapohos Tibor <tibor.lapohos@rogers.com> wrote:
+You mean literally with the parentheses? I don't understand, since /dev/
+names will be unintelligible to GRUB when running outside an operating
+system.
 
-> ... and I got a warning and an=A0error message:=20
-> "Embedding area is too small for
-> core.img." and ...
+> If you remove device.map generation from grub-install, you can remove
+> the backward compatibility hack while at it.
 
-It rather reads: "Your embedding area is unusually small.  core.img won't f=
-it in it."
+Which backward compatibility hack?
 
-Thanks again,
-Tibor
+> In the future, we can rely on the initial value of $root as well, but this
+> would require some rework (disk / partition split).
 
+Would you mind elaborating on this? I would like to get this sorted out
+and am willing to work on it.
+
+Sorry to be stupid,
+
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
 
