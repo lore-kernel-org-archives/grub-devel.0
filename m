@@ -1,45 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NSYfE-000857-6G
-	for mharc-grub-devel@gnu.org; Wed, 06 Jan 2010 11:23:16 -0500
+	id 1NSaIG-0004Gw-Lx
+	for mharc-grub-devel@gnu.org; Wed, 06 Jan 2010 13:07:40 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NSYfB-00083l-Lh
-	for grub-devel@gnu.org; Wed, 06 Jan 2010 11:23:13 -0500
+	id 1NSaIE-0004FL-Vu
+	for grub-devel@gnu.org; Wed, 06 Jan 2010 13:07:39 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NSYf6-00081U-AK
-	for grub-devel@gnu.org; Wed, 06 Jan 2010 11:23:12 -0500
-Received: from [199.232.76.173] (port=50502 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NSYf6-00081R-33
-	for grub-devel@gnu.org; Wed, 06 Jan 2010 11:23:08 -0500
-Received: from smarthost01.mail.zen.net.uk ([212.23.3.140]:36179)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <cjwatson@ubuntu.com>) id 1NSYf5-0006P4-Qx
-	for grub-devel@gnu.org; Wed, 06 Jan 2010 11:23:08 -0500
-Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost01.mail.zen.net.uk with esmtp (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>) id 1NSYf2-0000Zk-PT
-	for grub-devel@gnu.org; Wed, 06 Jan 2010 16:23:06 +0000
-Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
-	(Debian)) for grub-devel@gnu.org
-	id 1NSYJ5-0007dW-00; Wed, 06 Jan 2010 16:00:23 +0000
-Date: Wed, 6 Jan 2010 16:00:23 +0000
-From: Colin Watson <cjwatson@ubuntu.com>
-To: grub-devel@gnu.org
-Message-ID: <20100106160023.GS5847@riva.ucam.org>
-References: <20091207142806.GB6439@riva.ucam.org>
-	<20091207172522.GA31361@riva.ucam.org>
-	<20091209214915.GF7093@thorin>
-	<20091209230443.GH6439@riva.ucam.org>
-	<20091210005527.GB15546@thorin>
-	<20091210081252.GI6439@riva.ucam.org>
-	<20091224211827.GH12122@thorin> <20091226132551.GA20730@thorin>
+	id 1NSaIA-0004AK-NV
+	for grub-devel@gnu.org; Wed, 06 Jan 2010 13:07:38 -0500
+Received: from [199.232.76.173] (port=57819 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NSaIA-0004A9-I5
+	for grub-devel@gnu.org; Wed, 06 Jan 2010 13:07:34 -0500
+Received: from iona.labri.fr ([147.210.8.143]:54262)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <gregoire.sutre@labri.fr>) id 1NSaIA-0006yj-6F
+	for grub-devel@gnu.org; Wed, 06 Jan 2010 13:07:34 -0500
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by iona.labri.fr (Postfix) with ESMTP id 0364836B83
+	for <grub-devel@gnu.org>; Wed,  6 Jan 2010 19:07:30 +0100 (CET)
+X-Virus-Scanned: amavisd-new at labri.fr
+Received: from iona.labri.fr ([127.0.0.1])
+	by localhost (iona.labri.fr [127.0.0.1]) (amavisd-new, port 10027)
+	with LMTP id ioEh+OU52Itx for <grub-devel@gnu.org>;
+	Wed,  6 Jan 2010 19:07:29 +0100 (CET)
+Received: from [192.168.1.50] (c2433-1-88-160-112-182.fbx.proxad.net
+	[88.160.112.182])
+	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
+	(Client did not present a certificate)
+	by iona.labri.fr (Postfix) with ESMTP id CA86136B81
+	for <grub-devel@gnu.org>; Wed,  6 Jan 2010 19:07:29 +0100 (CET)
+Message-ID: <4B44D161.8040702@labri.fr>
+Date: Wed, 06 Jan 2010 19:07:29 +0100
+From: =?ISO-8859-1?Q?Gr=E9goire_Sutre?= <gregoire.sutre@labri.fr>
+User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20090707)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20091226132551.GA20730@thorin>
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Originating-Smarthost01-IP: [82.69.40.219]
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [RFC] Dynamic device.map
+Subject: Invalid symbol table on NetBSD boot
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,40 +51,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 06 Jan 2010 16:23:14 -0000
+X-List-Received-Date: Wed, 06 Jan 2010 18:07:39 -0000
 
-On Sat, Dec 26, 2009 at 02:25:51PM +0100, Robert Millan wrote:
-> On Thu, Dec 24, 2009 at 10:18:27PM +0100, Robert Millan wrote:
-> > Colin Watson wrote:
-> > > No, I don't think we will. grub-probe is perfectly capable of mapping
-> > > /dev/sda1 to (hd0,1) even without device.map;
-> > 
-> > I wasn't very fond of this because it's BIOS-specific.  But I guess we can
-> > live with it.
-> 
-> On second thought, I'm really not convinced we need this kind of logic.  It
-> seems a lot like a workaround.
-> 
-> Just leave it with (/dev/foo).
+Hi,
 
-You mean literally with the parentheses? I don't understand, since /dev/
-names will be unintelligible to GRUB when running outside an operating
-system.
+When booting a NetBSD 5.0 (i386 or amd64) kernel with knetbsd (as per
+docs/grub.cfg), the first message displayed by the NetBSD kernel is:
 
-> If you remove device.map generation from grub-install, you can remove
-> the backward compatibility hack while at it.
+[ Kernel symbol table invalid! ]
 
-Which backward compatibility hack?
+and after boot, the device /dev/ksyms is not configured.  The same
+problem occurs with multiboot instead of knetbsd (for i386 only, as the
+NetBSD kernel does not support multiboot on amd64).
 
-> In the future, we can rely on the initial value of $root as well, but this
-> would require some rework (disk / partition split).
+However, the system after boot seems to work fine.  This issue
+apparently only affects the in-kernel debugger.
 
-Would you mind elaborating on this? I would like to get this sorted out
-and am willing to work on it.
+A similar problem is mentioned in the archives of the mailing list [1].=20
+  I tried to adapt the patch given in [1] to the current trunk, but with=20
+no luck.  And the patch focuses on multiboot, so I guess it would not=20
+solve the problem with knetbsd.  This stuff is way above my head=20
+anyway...  But I'd happy to help by testing :-)
 
-Sorry to be stupid,
+Thanks for your help,
 
--- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+Gr=E9goire
+
+[1] http://lists.gnu.org/archive/html/grub-devel/2008-09/msg00194.html
+
 
 
