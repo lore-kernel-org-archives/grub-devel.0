@@ -1,37 +1,58 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NSdlv-0003HI-Mi
-	for mharc-grub-devel@gnu.org; Wed, 06 Jan 2010 16:50:31 -0500
+	id 1NSecM-0006Is-Fn
+	for mharc-grub-devel@gnu.org; Wed, 06 Jan 2010 17:44:42 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NSdlu-0003GQ-Js
-	for grub-devel@gnu.org; Wed, 06 Jan 2010 16:50:30 -0500
+	id 1NSecL-0006IM-2X
+	for grub-devel@gnu.org; Wed, 06 Jan 2010 17:44:41 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NSdlp-00039z-FK
-	for grub-devel@gnu.org; Wed, 06 Jan 2010 16:50:29 -0500
-Received: from [199.232.76.173] (port=43183 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NSdlp-00039l-As
-	for grub-devel@gnu.org; Wed, 06 Jan 2010 16:50:25 -0500
-Received: from qsmtp5.america.net ([69.60.160.248]:49092)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <hwpeters@jamadots.com>) id 1NSdlo-0005XS-Uw
-	for grub-devel@gnu.org; Wed, 06 Jan 2010 16:50:25 -0500
-Received: from [74.221.63.253] (helo=[192.168.1.64])
-	by qsmtp5.america.net with esmtp (Exim 4.68)
-	(envelope-from <hwpeters@jamadots.com>) id 1NSdlm-0002OD-CZ
-	for grub-devel@gnu.org; Wed, 06 Jan 2010 16:50:22 -0500
-Message-ID: <4B45059C.10806@jamadots.com>
-Date: Wed, 06 Jan 2010 16:50:20 -0500
-From: "Henry W. Peters" <hwpeters@jamadots.com>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20090706)
+	id 1NSecF-0006FH-RS
+	for grub-devel@gnu.org; Wed, 06 Jan 2010 17:44:40 -0500
+Received: from [199.232.76.173] (port=50071 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NSecF-0006F9-Ku
+	for grub-devel@gnu.org; Wed, 06 Jan 2010 17:44:35 -0500
+Received: from mail-gx0-f217.google.com ([209.85.217.217]:62524)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bruce.dubbs@gmail.com>) id 1NSecF-0004IW-52
+	for grub-devel@gnu.org; Wed, 06 Jan 2010 17:44:35 -0500
+Received: by gxk9 with SMTP id 9so39550024gxk.8
+	for <grub-devel@gnu.org>; Wed, 06 Jan 2010 14:44:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:content-type:content-transfer-encoding;
+	bh=jJGmNZ6Lx7yG9Cy8n1IoxWigVqbS0RROBMlTD10tnVE=;
+	b=XbrDAjocxB19cCkDgw89E0q3J7yRF67izfRUJyb4+V+13Ys73MjDNX8bUUiieCYMdm
+	1z34tHkrLGOEgRqDGI+Z281CZkId9exWjA9ixhUC/R1oTyuke02G6lAERgQCzM0xm+If
+	I2RYN0SC8G4ZQYPQZxoXJQ9Zoz1pbD7OT1iT4=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	b=emKGKpRR6lOCnIChvAN7kImRX4HME1jonff1EX+te4gMVGMf0xdv+XxBzCAGR5XUkh
+	Hw70jxbhAKExzqO2rXqfmHCgC3iMo3QDUnuHiUyBeKoe2VfngnOK119qNIjrUXk0Zs+q
+	qtByvk+JnSz25oejYoW9wYCERWcIUVNJp7R10=
+Received: by 10.91.122.9 with SMTP id z9mr2598061agm.20.1262817874454;
+	Wed, 06 Jan 2010 14:44:34 -0800 (PST)
+Received: from ?192.168.0.75? (cpe-24-174-183-197.satx.res.rr.com
+	[24.174.183.197])
+	by mx.google.com with ESMTPS id 9sm7319428ywe.41.2010.01.06.14.44.33
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Wed, 06 Jan 2010 14:44:33 -0800 (PST)
+Message-ID: <4B451250.6090409@gmail.com>
+Date: Wed, 06 Jan 2010 16:44:32 -0600
+From: Bruce Dubbs <bruce.dubbs@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
+	rv:1.8.1.16) Gecko/20080722 SeaMonkey/1.1.11
 MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <321078.3571.qm@web88205.mail.re2.yahoo.com>	<4B437FCD.4040609@jamadots.com>	<1262715378.2635.8.camel@fz.local>	<4B438BCA.60805@jamadots.com>	<1262724652.2635.14.camel@fz.local>
-	<4B43D81C.5000009@jamadots.com>
-In-Reply-To: <4B43D81C.5000009@jamadots.com>
+References: <4B44EF19.7040504@gmail.com> <4B44F5D7.5000903@gmail.com>
+	<4B44FFD3.8090702@gmail.com>
+In-Reply-To: <4B44FFD3.8090702@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: Solaris 9
-Subject: Re: GRUB update problems
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+X-Greylist: delayed 71652 seconds by postgrey-1.27 at monty-python;
+	Wed, 06 Jan 2010 17:44:35 EST
+Subject: Re: [BRANCH] Bidi support.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,75 +65,18 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 06 Jan 2010 21:50:31 -0000
+X-List-Received-Date: Wed, 06 Jan 2010 22:44:41 -0000
 
-Henry W. Peters wrote:
-> Felix Zielcke wrote:
->> Am Dienstag, den 05.01.2010, 13:58 -0500 schrieb Henry W. Peters:
->>  
->>> Then I did check the /etc/default/grub file, & this is what I got (I 
->>> took out the '# at the GRUB_GFXMODE=1440x900' & changed the 
->>> resolution... I tried doing an '#update-grub' both in the terminal
->>> while booted & at startup in the recovery mode. Nothing seems to 
->>> change... maybe it's the 'install_device not specified.' problem??
->>>     
->>
->> Well if running update-grub shows an error about video.lst, then you
->> must run grub-install first.
->>
->> Else check the generated /boot/grub/grub.cfg
->> It should contain something like that:
->>
->> if loadfont /usr/share/grub/unicode.pf2 ; then
->>   set gfxmode=1440x900
->>   insmod gfxterm
->>   insmod vbe
->>   if terminal_output gfxterm ; then true ; else
->>     # For backward compatibility with versions of terminal.mod that 
->> don't
->>     # understand terminal_output
->>     terminal gfxterm
->>   fi
->> fi
->>
->>   
-> Felix,
->
-> Thanks very much, I will try this.
->
-> Henry
+Vladimir 'φ-coder/phcoder' Serbinenko wrote:
+> Bruce Dubbs wrote:
 
+>> Is there a location where the grub.cfg file that generated the image
+>> can be viewed?
 
-Well now I'm in deep ...., fortunately, I had some trouble installing 
-Debian Lenny, & someone recommended 'PMagic' CD & it allowed me to boot 
-in to my Linux OS.
+  Attached. Mostly based on Colin's overlay grub.cfg.
 
-In booting up this afternoon, I first got:
+Excellent.  It helps me a lot.
 
-"Grub loading
-error the symbol 'grub_puts' not found
-grub rescue>_" (the under score here was a blinking cursor)
-
-Then I made some changes in the BIOS to set another hd to boot... & got:
-
-"GRUB loading please wait...
-Error 15" (& right here, all stop as far as loading went).
-
-When I got back on line via the PMagic disk, I tried reinstalling GRUB 
-via the synaptic package manager... that didn't work either
-
-Previously, I looked at the file Felix suggested (/boot/grub/grub.cfg), 
-& there was no such parameters as he indicated there might be.
-
-I tried to follow the grub_install suggestions, to no avail (& probably 
-messed something up).
-
-What is recommended fix... & can I go back to the previous version of 
-grub some how...? It, at least connected with my startup manager (i.e., 
-changed the given, but limited resolutions of the GRUB & start up, 
-making my 1440 x 900 monitor useable at that res.).
-
-Thanks,
-Henry
+   -- Bruce
 
 
