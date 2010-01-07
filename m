@@ -1,49 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NSvIm-0003aM-Ge
-	for mharc-grub-devel@gnu.org; Thu, 07 Jan 2010 11:33:36 -0500
+	id 1NSwCZ-0004ut-FL
+	for mharc-grub-devel@gnu.org; Thu, 07 Jan 2010 12:31:15 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NSvIk-0003Y8-78
-	for grub-devel@gnu.org; Thu, 07 Jan 2010 11:33:34 -0500
+	id 1NSwCX-0004ti-IA
+	for grub-devel@gnu.org; Thu, 07 Jan 2010 12:31:13 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NSvIj-0003XD-A8
-	for grub-devel@gnu.org; Thu, 07 Jan 2010 11:33:33 -0500
-Received: from [199.232.76.173] (port=41649 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NSvIj-0003Wz-5D
-	for grub-devel@gnu.org; Thu, 07 Jan 2010 11:33:33 -0500
-Received: from gator297.hostgator.com ([74.53.228.114]:37046)
+	id 1NSwCS-0004r4-Es
+	for grub-devel@gnu.org; Thu, 07 Jan 2010 12:31:12 -0500
+Received: from [199.232.76.173] (port=35633 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NSwCS-0004qv-2G
+	for grub-devel@gnu.org; Thu, 07 Jan 2010 12:31:08 -0500
+Received: from iona.labri.fr ([147.210.8.143]:39292)
 	by monty-python.gnu.org with esmtps
 	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <colin@gibibit.com>) id 1NSvIi-00047O-LY
-	for grub-devel@gnu.org; Thu, 07 Jan 2010 11:33:32 -0500
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=default; d=gibibit.com;
-	h=Received:Date:From:To:Subject:Message-ID:In-Reply-To:References:X-Mailer:Mime-Version:Content-Type;
-	b=BEzJ2UhbCnfzKkcq2wpzLVaqfcuWZOEpbfS/f0keTASvuZSCKRmtcS1H+apDB8oxLs0x9CDE5uQztDJ6zhlV+Xp2eH6VCPac0uscdn7Lo+y+rX/oRhoJU3NMDUdSUIJU;
-Received: from c-67-185-87-185.hsd1.wa.comcast.net ([67.185.87.185]:55381
-	helo=svelte)
-	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
-	(Exim 4.69) (envelope-from <colin@gibibit.com>) id 1NSvIf-0000kT-7K
-	for grub-devel@gnu.org; Thu, 07 Jan 2010 10:33:29 -0600
-Date: Thu, 7 Jan 2010 08:33:24 -0800
-From: Colin D Bennett <colin@gibibit.com>
-To: grub-devel@gnu.org
-Message-ID: <20100107083324.18b34fc4@svelte>
-In-Reply-To: <1262878076.11765.15.camel@fz.local>
-References: <20100107195957.793f75e7@shiva.selfip.org>
-	<20100107151345.GE3010@turki.gavron.org>
-	<1262878076.11765.15.camel@fz.local>
-X-Mailer: Claws Mail 3.7.2 (GTK+ 2.18.3; x86_64-pc-linux-gnu)
-Mime-Version: 1.0
-Content-Type: multipart/signed; micalg=PGP-SHA1;
-	boundary="Sig_/2r0wrtCMKbVcmXZ=PVpFjUG";
-	protocol="application/pgp-signature"
-X-AntiAbuse: This header was added to track abuse,
-	please include it with any abuse report
-X-AntiAbuse: Primary Hostname - gator297.hostgator.com
-X-AntiAbuse: Original Domain - gnu.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - gibibit.com
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: GRUB 1.98 available in debian lenny, How to get fancy terminal ?
+	(envelope-from <gregoire.sutre@labri.fr>) id 1NSwCR-0005j6-Jb
+	for grub-devel@gnu.org; Thu, 07 Jan 2010 12:31:07 -0500
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by iona.labri.fr (Postfix) with ESMTP id 18FB836B8A
+	for <grub-devel@gnu.org>; Thu,  7 Jan 2010 18:31:03 +0100 (CET)
+X-Virus-Scanned: amavisd-new at labri.fr
+Received: from iona.labri.fr ([127.0.0.1])
+	by localhost (iona.labri.fr [127.0.0.1]) (amavisd-new, port 10027)
+	with LMTP id pZRFAt-yfhvI for <grub-devel@gnu.org>;
+	Thu,  7 Jan 2010 18:31:03 +0100 (CET)
+Received: from [147.210.129.1] (laptop-147-210-129-1.labri.fr [147.210.129.1])
+	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
+	(Client did not present a certificate)
+	by iona.labri.fr (Postfix) with ESMTP id 03FC736B6F
+	for <grub-devel@gnu.org>; Thu,  7 Jan 2010 18:31:03 +0100 (CET)
+Message-ID: <4B461A56.3020506@labri.fr>
+Date: Thu, 07 Jan 2010 18:31:02 +0100
+From: =?UTF-8?B?R3LDqWdvaXJlIFN1dHJl?= <gregoire.sutre@labri.fr>
+Organization: CNRS / LaBRI
+User-Agent: Thunderbird 2.0.0.23 (X11/20091027)
+MIME-Version: 1.0
+To: The development of GNU GRUB <grub-devel@gnu.org>
+References: <4B4006F9.30402@labri.fr> <20100103165219.GH27698@thorin>
+In-Reply-To: <20100103165219.GH27698@thorin>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: Check for device type (block/character) in grub-setup?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,46 +53,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 07 Jan 2010 16:33:34 -0000
+X-List-Received-Date: Thu, 07 Jan 2010 17:31:13 -0000
 
---Sig_/2r0wrtCMKbVcmXZ=PVpFjUG
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: quoted-printable
-
-On Thu, 07 Jan 2010 16:27:56 +0100
-Felix Zielcke <fzielcke@z-51.de> wrote:
-
-> Am Donnerstag, den 07.01.2010, 10:13 -0500 schrieb Chris Jones:
+Robert Millan wrote:
+> On Sun, Jan 03, 2010 at 03:54:49AM +0100, Gr=C3=A9goire Sutre wrote:
+>> Hi,
+>>
+>> I'm wondering why there is no check for device type (block/character) =
+in =20
+>> grub-setup.c whereas the function probe() in grub-probe.c exits with =20
+>> error if the device is not of the expected type. Shouldn't there be a =
+=20
+>> similar check in grub-setup?
 >=20
-> The only docs about it that exist currently are the ones on Colin's
-> site AFAIK:
-> http://grub.gibibit.com/
-> But they're outdated now, the theme format has been changed and
-> Colin's current themes don't work anymore AFAIK
+> Yes.
+>=20
+>> I guess that a similar =20
+>> behavior could be observed on FreeBSD, but I can't actually test this.
+>=20
+> Please make the code generic if possible (i.e. accept both character an=
+d
+> block devices).
 
-BTW, the theme document is also on the wiki at
-<http://grub.enbug.org/ThemeFormat>.
+I don't understand what you mean here.  I assumed that it's better to=20
+use character devices when accessing disks in GRUB utils, isn't it so?=20
+Moreover, at least on NetBSD, when a block device is mounted, it cannot=20
+be opened (device busy), and this would be a problem with grub-probe.
 
-I am about to build GRUB for testing again, from the experimental
-branch, and I can migrate my example themes to the new format.  It
-looks from the source like the changes are mostly related to allowing
-proportional position/size specifications.
+However, from a user view-point, it could be nice on NetBSD to accept=20
+stripped device names (e.g. only `wd0d' or even `wd0') and automatically=20
+get the associated device file (with opendisk(3)). This is what system=20
+tools do, e.g. `disklabel wd0' or `fdisk wd0' actually opens=20
+`/dev/rwd0d' (on i386).
 
-Regards,
-Colin
-
---Sig_/2r0wrtCMKbVcmXZ=PVpFjUG
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Disposition: attachment; filename=signature.asc
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.9 (GNU/Linux)
-
-iEYEARECAAYFAktGDNQACgkQokx8fzcGbYdOBQCfYz49czi2F2BVdHpKqQ/3SpK+
-DKIAniLmhl7uRn7ODORz0riwuKH0efrD
-=Sshu
------END PGP SIGNATURE-----
-
---Sig_/2r0wrtCMKbVcmXZ=PVpFjUG--
+Gr=C3=A9goire
 
 
