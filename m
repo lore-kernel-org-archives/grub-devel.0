@@ -1,48 +1,57 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NT0DR-0001qo-SP
-	for mharc-grub-devel@gnu.org; Thu, 07 Jan 2010 16:48:25 -0500
+	id 1NT0gp-0004m8-O9
+	for mharc-grub-devel@gnu.org; Thu, 07 Jan 2010 17:18:47 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NT0DQ-0001pL-No
-	for grub-devel@gnu.org; Thu, 07 Jan 2010 16:48:24 -0500
+	id 1NT0go-0004lD-7R
+	for grub-devel@gnu.org; Thu, 07 Jan 2010 17:18:46 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NT0DL-0001iE-Pf
-	for grub-devel@gnu.org; Thu, 07 Jan 2010 16:48:24 -0500
-Received: from [199.232.76.173] (port=55298 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NT0DL-0001ho-AR
-	for grub-devel@gnu.org; Thu, 07 Jan 2010 16:48:19 -0500
-Received: from mx20.gnu.org ([199.232.41.8]:26185)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh-ml@aybabtu.com>) id 1NT0DK-0005lj-MQ
-	for grub-devel@gnu.org; Thu, 07 Jan 2010 16:48:18 -0500
-Received: from xvm-190-8.ghst.net ([217.70.190.8] helo=aybabtu.com)
-	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <rmh-ml@aybabtu.com>) id 1NT0DK-0001F2-0m
-	for grub-devel@gnu.org; Thu, 07 Jan 2010 16:48:18 -0500
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh-ml@aybabtu.com>) id 1NT0DJ-0001Uw-E5
-	for grub-devel@gnu.org; Thu, 07 Jan 2010 22:48:17 +0100
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh-ml@aybabtu.com>) id 1NT0DI-0006z3-JH
-	for grub-devel@gnu.org; Thu, 07 Jan 2010 22:48:16 +0100
-Date: Thu, 7 Jan 2010 22:48:16 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20100107214816.GB26788@thorin>
-References: <20100107195957.793f75e7@shiva.selfip.org>
+	id 1NT0gi-0004iG-SS
+	for grub-devel@gnu.org; Thu, 07 Jan 2010 17:18:44 -0500
+Received: from [199.232.76.173] (port=49965 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NT0gi-0004i9-L2
+	for grub-devel@gnu.org; Thu, 07 Jan 2010 17:18:40 -0500
+Received: from mail-yw0-f177.google.com ([209.85.211.177]:36307)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bruce.dubbs@gmail.com>) id 1NT0gi-0008OY-D2
+	for grub-devel@gnu.org; Thu, 07 Jan 2010 17:18:40 -0500
+Received: by ywh7 with SMTP id 7so10383491ywh.24
+	for <grub-devel@gnu.org>; Thu, 07 Jan 2010 14:18:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:content-type:content-transfer-encoding;
+	bh=zv83m2mhvUEHX1mVu3lkBLVmuDOTHpBkSJINnFelies=;
+	b=u+zI0UNERXc4yrdtNpHwV/RnJwXxqKmOmU3mLE7YWkpbpHKTkihfv+j0vY0EGnc4d2
+	sm5O7tC29ClWtN8SvWNn1d1RCaFzPbDOWwJSrcDsVzCkhAsUqRBx917KcuiRoFxw30IR
+	pthSpRRiaTDRdWpSsSzcsbR3nQr+6wBQE7eXA=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	b=J62pZ7MkxoGS/0pySFrCKFntHdyoyonZLG6mnHLvNGLiv2gZ+fJaW9BW2EwzHGvoWh
+	+vm8bkFmxypoXIC0pH9t3NmRRDBO5vdtqgFQLOY0OJtM/KB0zudCd2NlpVaT7/FYBwM4
+	WWLYvbBy2wquT5mlixwMJ+/UA3Y01vwvxDuSE=
+Received: by 10.150.169.19 with SMTP id r19mr43211424ybe.111.1262902719358;
+	Thu, 07 Jan 2010 14:18:39 -0800 (PST)
+Received: from ?192.168.0.75? (cpe-24-174-183-197.satx.res.rr.com
+	[24.174.183.197])
+	by mx.google.com with ESMTPS id 4sm7724557ywi.57.2010.01.07.14.18.38
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Thu, 07 Jan 2010 14:18:38 -0800 (PST)
+Message-ID: <4B465DBD.6010400@gmail.com>
+Date: Thu, 07 Jan 2010 16:18:37 -0600
+From: Bruce Dubbs <bruce.dubbs@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
+	rv:1.8.1.16) Gecko/20080722 SeaMonkey/1.1.11
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20100107195957.793f75e7@shiva.selfip.org>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by mx20.gnu.org: GNU/Linux 2.6 (newer, 3)
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: GRUB 1.98 available in debian lenny, How to get fancy terminal ?
+To: The development of GNU GRUB <grub-devel@gnu.org>
+References: <20091207142806.GB6439@riva.ucam.org>	<20091207172522.GA31361@riva.ucam.org>	<20091209214915.GF7093@thorin>	<20091209230443.GH6439@riva.ucam.org>	<20091210005527.GB15546@thorin>	<20091210081252.GI6439@riva.ucam.org>	<20091224211827.GH12122@thorin>
+	<20091226132551.GA20730@thorin>	<20100106160023.GS5847@riva.ucam.org>
+	<20100107213010.GE26340@thorin>
+In-Reply-To: <20100107213010.GE26340@thorin>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [RFC] Dynamic device.map
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,18 +64,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 07 Jan 2010 21:48:25 -0000
+X-List-Received-Date: Thu, 07 Jan 2010 22:18:46 -0000
 
-On Thu, Jan 07, 2010 at 07:59:57PM +0530, J. Bakshi wrote:
-> Hello everyone,
+Robert Millan wrote:
+> On Wed, Jan 06, 2010 at 04:00:23PM +0000, Colin Watson wrote:
+>>> Just leave it with (/dev/foo).
+>> You mean literally with the parentheses? I don't understand, since /dev/
+>> names will be unintelligible to GRUB when running outside an operating
+>> system.
 > 
-> I am happy to see the availability of grub 1.98
+> Yes.  This just means we'd have "set root=(/dev/foo)" statements in grub.cfg,
+> but those are just meant as a backward compatibility hack for pre-UUID GRUB
+> installs.
 
-That's very unlikely.  I don't recall having released 1.98 yet ;-)
+Are you are implying that UUID will be the only way?  I don't use 
+initrd's on my systems so I need root=(hd0,x) or root=(/dev/foo).
+AFAIK initrd is the only way to load with UUIDs.
 
--- 
-Robert Millan
-
-  "Be the change you want to see in the world" -- Gandhi
+   -- Bruce
 
 
