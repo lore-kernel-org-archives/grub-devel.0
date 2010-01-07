@@ -1,30 +1,30 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NSzbC-00081M-5r
-	for mharc-grub-devel@gnu.org; Thu, 07 Jan 2010 16:08:54 -0500
+	id 1NSzj3-0007Ur-TR
+	for mharc-grub-devel@gnu.org; Thu, 07 Jan 2010 16:17:01 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NSzbA-0007yF-5c
-	for grub-devel@gnu.org; Thu, 07 Jan 2010 16:08:52 -0500
+	id 1NSzj1-0007PT-JI
+	for grub-devel@gnu.org; Thu, 07 Jan 2010 16:16:59 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NSzb3-0007q8-Ov
-	for grub-devel@gnu.org; Thu, 07 Jan 2010 16:08:50 -0500
-Received: from [199.232.76.173] (port=60918 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NSzb3-0007pW-Am
-	for grub-devel@gnu.org; Thu, 07 Jan 2010 16:08:45 -0500
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:45448 helo=aybabtu.com)
+	id 1NSziw-0007Fp-JQ
+	for grub-devel@gnu.org; Thu, 07 Jan 2010 16:16:58 -0500
+Received: from [199.232.76.173] (port=56666 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NSziw-0007FI-D6
+	for grub-devel@gnu.org; Thu, 07 Jan 2010 16:16:54 -0500
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:46316 helo=aybabtu.com)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh-ml@aybabtu.com>) id 1NSzb2-0007gL-C5
-	for grub-devel@gnu.org; Thu, 07 Jan 2010 16:08:44 -0500
+	(Exim 4.60) (envelope-from <rmh-ml@aybabtu.com>) id 1NSziv-0002RU-WA
+	for grub-devel@gnu.org; Thu, 07 Jan 2010 16:16:54 -0500
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh-ml@aybabtu.com>) id 1NSzaz-0001LY-Oy
-	for grub-devel@gnu.org; Thu, 07 Jan 2010 22:08:41 +0100
+	(envelope-from <rmh-ml@aybabtu.com>) id 1NSzit-0001MC-MF
+	for grub-devel@gnu.org; Thu, 07 Jan 2010 22:16:51 +0100
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh-ml@aybabtu.com>) id 1NSzaz-0006s4-8n
-	for grub-devel@gnu.org; Thu, 07 Jan 2010 22:08:41 +0100
-Date: Thu, 7 Jan 2010 22:08:41 +0100
+	(envelope-from <rmh-ml@aybabtu.com>) id 1NSzis-0006sn-T6
+	for grub-devel@gnu.org; Thu, 07 Jan 2010 22:16:50 +0100
+Date: Thu, 7 Jan 2010 22:16:50 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20100107210841.GA26340@thorin>
+Message-ID: <20100107211650.GB26340@thorin>
 References: <4B4259D3.5020004@gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
@@ -37,7 +37,7 @@ X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [RFC] Tagged mbi
+Subject: Multiboot 2 branch (Re: [RFC] Tagged mbi)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,21 +50,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 07 Jan 2010 21:08:52 -0000
+X-List-Received-Date: Thu, 07 Jan 2010 21:16:59 -0000
 
 On Mon, Jan 04, 2010 at 10:12:51PM +0100, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
-> Hello. Currently mbi contains a lot of pointers and substructures. It's
-> has various problems like:
-> -Unused fields occupy space if any subsequent fields is used.
-> -Difficult to relocate since it may be spilled all over the memory
-> -It's unstraightforward to e.g. specify 2 framebuffers
+> --- include/multiboot.h	2010-01-02 17:50:06 +0000
+> +++ include/multiboot.h	2010-01-02 21:06:42 +0000
+> @@ -31,8 +31,11 @@
+>  /* This should be in %eax.  */
+>  #define MULTIBOOT_BOOTLOADER_MAGIC		0x2BADB002
+>  
+> +/* This should be in %eax.  */
+> +#define MULTIBOOT_BOOTLOADER_MAGIC_TAGGED	0x3BADB002
 
-Seems like there's a problem indeed.
+I created a branch for backward-incompatible changes, it's in
+/branches/multiboot2.
 
-> I propose to use tagged MBI.
+This does NOT mean that backward-incompatible changes are postponed.  The
+draft in /branches/multiboot2 is already implemented in latest GRUB trunk.
+Further changes to this draft can be implemented in GRUB inmediately.
 
-Can you provide a short explanation on this proposed solution?  You explained
-the problem, but not the solution.
+So the workflow is basically:
+
+  - Non-incompatible ammendments can go in /trunk/multiboot.
+
+  - Incompatible ammendments can go in /branches/multiboot2.  This branch
+    can (and should) be periodically resynced with /trunk/multiboot.
+
+  - In both cases, ammendments should be accompanied by changes to the
+    example kernel (when this makes sense, of course).
+
+  - The master copies of multiboot.h and multiboot2.h are in those
+    respective branches.  GRUB shouldn't need to diverge from them, as
+    all the GRUB-specific declarations are split in <grub/*> namespace
+    already.
 
 -- 
 Robert Millan
