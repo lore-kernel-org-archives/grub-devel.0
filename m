@@ -1,35 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NSnY0-0005hq-98
-	for mharc-grub-devel@gnu.org; Thu, 07 Jan 2010 03:16:48 -0500
+	id 1NStUy-0007EC-5x
+	for mharc-grub-devel@gnu.org; Thu, 07 Jan 2010 09:38:04 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NSnXy-0005h5-PG
-	for grub-devel@gnu.org; Thu, 07 Jan 2010 03:16:46 -0500
+	id 1NStUw-0007E6-CA
+	for grub-devel@gnu.org; Thu, 07 Jan 2010 09:38:02 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NSnXt-0005b7-PG
-	for grub-devel@gnu.org; Thu, 07 Jan 2010 03:16:45 -0500
-Received: from [199.232.76.173] (port=50386 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NSnXt-0005ag-GX
-	for grub-devel@gnu.org; Thu, 07 Jan 2010 03:16:41 -0500
-Received: from mga01.intel.com ([192.55.52.88]:10527)
+	id 1NStUs-0007Do-UM
+	for grub-devel@gnu.org; Thu, 07 Jan 2010 09:38:02 -0500
+Received: from [199.232.76.173] (port=55098 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NStUs-0007Dl-ME
+	for grub-devel@gnu.org; Thu, 07 Jan 2010 09:37:58 -0500
+Received: from mail-yw0-f177.google.com ([209.85.211.177]:55953)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <yi.zhu@intel.com>) id 1NSnXt-0003nt-1u
-	for grub-devel@gnu.org; Thu, 07 Jan 2010 03:16:41 -0500
-Received: from fmsmga002.fm.intel.com ([10.253.24.26])
-	by fmsmga101.fm.intel.com with ESMTP; 07 Jan 2010 00:16:03 -0800
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="4.49,233,1262592000"; d="scan'208";a="529210377"
-Received: from debian.sh.intel.com (HELO localhost.localdomain)
-	([10.239.13.65])
-	by fmsmga002.fm.intel.com with ESMTP; 07 Jan 2010 00:15:59 -0800
-From: Zhu Yi <yi.zhu@intel.com>
-To: rmh@aybabtu.com
-Date: Thu,  7 Jan 2010 16:16:36 +0800
-Message-Id: <1262852196-1691-1-git-send-email-yi.zhu@intel.com>
-X-Mailer: git-send-email 1.6.3.3
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Cc: grub-devel@gnu.org, Zhu Yi <yi.zhu@intel.com>
-Subject: [PATCH V3] Backup old boot sectors before installation
+	(envelope-from <bakshi12@gmail.com>) id 1NStUs-0006QI-Da
+	for grub-devel@gnu.org; Thu, 07 Jan 2010 09:37:58 -0500
+Received: by ywh7 with SMTP id 7so9849342ywh.24
+	for <grub-devel@gnu.org>; Thu, 07 Jan 2010 06:37:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:date:from:to:subject
+	:message-id:x-mailer:mime-version:content-type
+	:content-transfer-encoding;
+	bh=cub9nS4tr9n5UcMJLClcyvyRbTaHZGMUp+afSawHtxs=;
+	b=V2lVmek+rARM0qMIEPAqf28BX8uNU7gjHQajfa3+06obQKG25pdLrD/PujI8PGOIOx
+	0SW+hSytgttPpAzx9bY6/G6wFd8oHZTwZXhzA/d5rkFFruD5vxO3ny+HTmHms21i1df2
+	ups+ixxPfDZspd9QoWYHkdZ1sOjfWxMeGLK3A=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=date:from:to:subject:message-id:x-mailer:mime-version:content-type
+	:content-transfer-encoding;
+	b=h8IlrRsTPDcYNxiKKGxHJLnofRkpWc8qroWhWfq1Wot3ZSpNMDmYQRdcQb+eb3Xx6j
+	pLUwOWouUl75mbWzlj358LD7bP3vA/S7ZknQOh2O5UfOqH61eJJrvtGbU9JlFApbNiK/
+	4lwCv6jqjC0FRgZOTkv0GnKV5CTjUe4vvpCDc=
+Received: by 10.151.18.40 with SMTP id v40mr3741878ybi.11.1262875075937;
+	Thu, 07 Jan 2010 06:37:55 -0800 (PST)
+Received: from shiva.selfip.org ([115.187.54.23])
+	by mx.google.com with ESMTPS id 9sm7548140ywf.50.2010.01.07.06.37.52
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Thu, 07 Jan 2010 06:37:55 -0800 (PST)
+Date: Thu, 7 Jan 2010 19:59:57 +0530
+From: "J. Bakshi" <bakshi12@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20100107195957.793f75e7@shiva.selfip.org>
+X-Mailer: Claws Mail 3.7.3 (GTK+ 2.18.3; i486-pc-linux-gnu)
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: GRUB 1.98 available in debian lenny, How to get fancy terminal ?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,187 +58,12 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 07 Jan 2010 08:16:47 -0000
+X-List-Received-Date: Thu, 07 Jan 2010 14:38:02 -0000
 
-Make grub-setup backup the old boot sectors into a file
-(bootsectors.bak) before overwriting it. The backup image starts from
-the MBR to the end of core.img position (including embed regions).
-This makes it possible for a user to later restore it.
+Hello everyone,
 
-A new option -o|--restore (with optional argument) is added for
-grub-setup to restore the backup image into the install device.
-A simple `dd` won't work when partitioning has been changed after
-the backup. The --restore option only restores the MBR and the boot
-sectors overwritten by core.img (embed region is excluded).
+I am happy to see the availability of grub 1.98 in debian lenny after the up-gradation I did yesterday night. The /boot/grub folder now contains  unicode.pf2, unicode.ppf as well as GRUBtheme folder containing winter etc. theme. Is there any doc to configure the themes, vga terminal etc, so that I can do some experiment with all these cool features ?
 
-Signed-off-by: Zhu Yi <yi.zhu@intel.com>
-diff --git a/util/i386/pc/grub-setup.c b/util/i386/pc/grub-setup.c
-index c536be0..e8dc2b7 100644
---- a/util/i386/pc/grub-setup.c
-+++ b/util/i386/pc/grub-setup.c
-@@ -53,6 +53,7 @@ static const grub_gpt_part_type_t grub_gpt_partition_type_bios_boot = GRUB_GPT_P
- 
- #define DEFAULT_BOOT_FILE	"boot.img"
- #define DEFAULT_CORE_FILE	"core.img"
-+#define DEFAULT_BACKUP_FILE	"bootsectors.bak"
- 
- /* This is the blocklist used in the diskboot image.  */
- struct boot_blocklist
-@@ -85,7 +86,7 @@ grub_refresh (void)
- 
- static void
- setup (const char *dir,
--       const char *boot_file, const char *core_file,
-+       const char *boot_file, const char *core_file, const char *restore_file,
-        const char *root, const char *dest, int must_embed, int force, int fs_probe)
- {
-   char *boot_path, *core_path, *core_path_dev;
-@@ -396,6 +397,59 @@ setup (const char *dir,
-   block->len = 0;
-   block->segment = 0;
- 
-+  int grub_disk_backup(grub_disk_t disk, const char *file)
-+  {
-+    char *path = grub_util_get_path (dir, file);
-+    char *buf;
-+    grub_size_t size;
-+
-+    grub_util_info ("opening backup file `%s'", path);
-+    fp = fopen (path, "wb");
-+    if (! fp) {
-+      free (path);
-+      return -1;
-+    }
-+
-+    size = GRUB_DISK_SECTOR_SIZE * embed_region.start + core_size;
-+    buf = xmalloc (size);
-+    if (grub_disk_read (disk, 0, 0, size, buf) != GRUB_ERR_NONE) {
-+      free (path);
-+      fclose (fp);
-+      return -1;
-+    }
-+
-+    grub_util_write_image (buf, size, fp);
-+
-+    free (buf);
-+    free (path);
-+    fclose (fp);
-+    return 0;
-+  }
-+
-+  void grub_disk_restore(grub_disk_t disk, const char *path)
-+  {
-+    size_t size = grub_util_get_image_size (path);
-+    char *img;
-+
-+    if (size != GRUB_DISK_SECTOR_SIZE * embed_region.start + core_size)
-+      grub_util_error ("Invalid backup image `%s'", path);
-+
-+    img = grub_util_read_image (path);
-+    grub_disk_write (disk, 0, 0, GRUB_DISK_SECTOR_SIZE, img);
-+    grub_disk_write (disk, embed_region.start, 0, core_size,
-+		     img + GRUB_DISK_SECTOR_SIZE * embed_region.start);
-+    free (img);
-+  }
-+
-+  if (restore_file) {
-+    grub_disk_restore (dest_dev->disk, restore_file);
-+    goto finish;
-+  }
-+
-+  /* Backup old boot sectors */
-+  if (grub_disk_backup (dest_dev->disk, DEFAULT_BACKUP_FILE))
-+    grub_util_error ("failed to backup previous boot sectors");
-+
-   /* Write the core image onto the disk.  */
-   if (grub_disk_write (dest_dev->disk, embed_region.start, 0, core_size, core_img))
-     grub_util_error ("%s", grub_errmsg);
-@@ -571,6 +625,7 @@ static struct option options[] =
-     {"directory", required_argument, 0, 'd'},
-     {"device-map", required_argument, 0, 'm'},
-     {"root-device", required_argument, 0, 'r'},
-+    {"restore", optional_argument, 0, 'o'},
-     {"force", no_argument, 0, 'f'},
-     {"skip-fs-probe", no_argument, 0, 's'},
-     {"help", no_argument, 0, 'h'},
-@@ -596,6 +651,7 @@ DEVICE must be a GRUB device (e.g. ``(hd0,1)'').\n\
-   -d, --directory=DIR     use GRUB files in the directory DIR [default=%s]\n\
-   -m, --device-map=FILE   use FILE as the device map [default=%s]\n\
-   -r, --root-device=DEV   use DEV as the root device [default=guessed]\n\
-+  -o, --restore[=FILE]    restore boot sectors from backup image [default=%s]\n\
-   -f, --force             install even if problems are detected\n\
-   -s, --skip-fs-probe     do not probe for filesystems in DEVICE\n\
-   -h, --help              display this message and exit\n\
-@@ -605,7 +661,8 @@ DEVICE must be a GRUB device (e.g. ``(hd0,1)'').\n\
- Report bugs to <%s>.\n\
- ",
- 	    DEFAULT_BOOT_FILE, DEFAULT_CORE_FILE, DEFAULT_DIRECTORY,
--	    DEFAULT_DEVICE_MAP, PACKAGE_BUGREPORT);
-+	    DEFAULT_DEVICE_MAP, DEFAULT_DIRECTORY "/" DEFAULT_BACKUP_FILE,
-+	    PACKAGE_BUGREPORT);
- 
-   exit (status);
- }
-@@ -627,6 +684,7 @@ main (int argc, char *argv[])
- {
-   char *boot_file = 0;
-   char *core_file = 0;
-+  char *restore_file = 0;
-   char *dir = 0;
-   char *dev_map = 0;
-   char *root_dev = 0;
-@@ -638,7 +696,7 @@ main (int argc, char *argv[])
-   /* Check for options.  */
-   while (1)
-     {
--      int c = getopt_long (argc, argv, "b:c:d:m:r:hVvf", options, 0);
-+      int c = getopt_long (argc, argv, "b:c:d:m:r:o::hVvfs", options, 0);
- 
-       if (c == -1)
- 	break;
-@@ -680,6 +738,17 @@ main (int argc, char *argv[])
- 	    root_dev = xstrdup (optarg);
- 	    break;
- 
-+	  case 'o':
-+	    if (restore_file)
-+	      free (restore_file);
-+
-+	    if (optarg)
-+	      restore_file = xstrdup (optarg);
-+	    else
-+	      restore_file = grub_util_get_path (dir ? dir : DEFAULT_DIRECTORY,
-+						 DEFAULT_BACKUP_FILE);
-+	    break;
-+
- 	  case 'f':
- 	    force = 1;
- 	    break;
-@@ -788,7 +857,7 @@ main (int argc, char *argv[])
- 	{
- 	  setup (dir ? : DEFAULT_DIRECTORY,
- 		 boot_file ? : DEFAULT_BOOT_FILE,
--		 core_file ? : DEFAULT_CORE_FILE,
-+		 core_file ? : DEFAULT_CORE_FILE, restore_file,
- 		 root_dev, grub_util_get_grub_dev (devicelist[i]), 1, force, fs_probe);
- 	}
-     }
-@@ -797,7 +866,7 @@ main (int argc, char *argv[])
-   /* Do the real work.  */
-     setup (dir ? : DEFAULT_DIRECTORY,
- 	   boot_file ? : DEFAULT_BOOT_FILE,
--	   core_file ? : DEFAULT_CORE_FILE,
-+	   core_file ? : DEFAULT_CORE_FILE, restore_file,
- 	   root_dev, dest_dev, must_embed, force, fs_probe);
- 
-   /* Free resources.  */
-@@ -806,6 +875,7 @@ main (int argc, char *argv[])
- 
-   free (boot_file);
-   free (core_file);
-+  free (restore_file);
-   free (dir);
-   free (dev_map);
-   free (root_dev);
+with regards
 
 
