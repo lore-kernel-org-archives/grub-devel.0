@@ -1,47 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NT1SP-0000Bz-V6
-	for mharc-grub-devel@gnu.org; Thu, 07 Jan 2010 18:07:57 -0500
+	id 1NT2xy-0008Cv-6D
+	for mharc-grub-devel@gnu.org; Thu, 07 Jan 2010 19:44:38 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NT1SN-0000B3-KK
-	for grub-devel@gnu.org; Thu, 07 Jan 2010 18:07:55 -0500
+	id 1NT2xx-0008C9-91
+	for grub-devel@gnu.org; Thu, 07 Jan 2010 19:44:37 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NT1SJ-00009M-8c
-	for grub-devel@gnu.org; Thu, 07 Jan 2010 18:07:55 -0500
-Received: from [199.232.76.173] (port=47467 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NT1SJ-00009G-3f
-	for grub-devel@gnu.org; Thu, 07 Jan 2010 18:07:51 -0500
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:57866 helo=aybabtu.com)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh-ml@aybabtu.com>) id 1NT1SI-0000BU-L7
-	for grub-devel@gnu.org; Thu, 07 Jan 2010 18:07:50 -0500
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh-ml@aybabtu.com>) id 1NT1SE-0001in-BC
-	for grub-devel@gnu.org; Fri, 08 Jan 2010 00:07:46 +0100
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh-ml@aybabtu.com>) id 1NT1SD-0007Ba-RF
-	for grub-devel@gnu.org; Fri, 08 Jan 2010 00:07:45 +0100
-Date: Fri, 8 Jan 2010 00:07:45 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20100107230745.GA27613@thorin>
-References: <20100107195957.793f75e7@shiva.selfip.org>
-	<20100107151345.GE3010@turki.gavron.org>
-	<1262878076.11765.15.camel@fz.local>
-	<20100107083324.18b34fc4@svelte> <20100107214738.GA26788@thorin>
-	<20100107143824.20fc97fe@svelte>
+	id 1NT2xs-0008A9-LJ
+	for grub-devel@gnu.org; Thu, 07 Jan 2010 19:44:36 -0500
+Received: from [199.232.76.173] (port=42613 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NT2xs-0008A4-6l
+	for grub-devel@gnu.org; Thu, 07 Jan 2010 19:44:32 -0500
+Received: from iona.labri.fr ([147.210.8.143]:53661)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <gregoire.sutre@labri.fr>) id 1NT2xr-0004eh-MS
+	for grub-devel@gnu.org; Thu, 07 Jan 2010 19:44:31 -0500
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by iona.labri.fr (Postfix) with ESMTP id 3849936B6F
+	for <grub-devel@gnu.org>; Fri,  8 Jan 2010 01:44:26 +0100 (CET)
+X-Virus-Scanned: amavisd-new at labri.fr
+Received: from iona.labri.fr ([127.0.0.1])
+	by localhost (iona.labri.fr [127.0.0.1]) (amavisd-new, port 10027)
+	with LMTP id 9MJE2MdKpctr for <grub-devel@gnu.org>;
+	Fri,  8 Jan 2010 01:44:26 +0100 (CET)
+Received: from [192.168.1.50] (c2433-1-88-160-112-182.fbx.proxad.net
+	[88.160.112.182])
+	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
+	(Client did not present a certificate)
+	by iona.labri.fr (Postfix) with ESMTP id E349736B6D
+	for <grub-devel@gnu.org>; Fri,  8 Jan 2010 01:44:25 +0100 (CET)
+Message-ID: <4B467FE9.3040200@labri.fr>
+Date: Fri, 08 Jan 2010 01:44:25 +0100
+From: =?UTF-8?B?R3LDqWdvaXJlIFN1dHJl?= <gregoire.sutre@labri.fr>
+User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20090707)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20100107143824.20fc97fe@svelte>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
+To: The development of GNU GRUB <grub-devel@gnu.org>
+References: <4B44D161.8040702@labri.fr> <20100107213604.GF26340@thorin>
+In-Reply-To: <20100107213604.GF26340@thorin>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: GRUB 1.98 available in debian lenny, How to get fancy terminal ?
+Subject: Re: Invalid symbol table on NetBSD boot
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,18 +53,72 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 07 Jan 2010 23:07:56 -0000
+X-List-Received-Date: Fri, 08 Jan 2010 00:44:37 -0000
 
-On Thu, Jan 07, 2010 at 02:38:24PM -0800, Colin D Bennett wrote:
-> 
-> When you say “existing fonts” do you mean there is a font other than
-> unifont?
+Robert Millan wrote:
 
-Not that we currently provide.
+> I suggest you test if GRUB Legacy's Multiboot loader supports this
+> properly, as the code I used derives from that.
 
--- 
-Robert Millan
+Yes, the problem disappears with GRUB Legacy's multiboot.  Moreover, I=20
+noticed another issue: the command line is stripped (first word missing)=20
+with GRUB 2's multiboot. Here are the logs.  After setting the root=20
+variable appropriately, I get:
 
-  "Be the change you want to see in the world" -- Gandhi
+--- With GRUB Legacy ---------------------------------------------------
+
+grub> kernel /netbsd.generic -z root=3Dwd0a
+    [Multiboot-elf, ...]
+grub> boot
+
+And everything works as expected: silent boot (-z), root device not=20
+asked by the kernel, /dev/ksyms working.  The kernel says (dmesg):
+
+multiboot: Information structure flags: 0x000003e7
+multiboot: Boot loader: GNU GRUB 0.97
+multiboot: Command line: /netbsd.generic -z root=3Dwd0a
+multiboot: 638 KB lower memory, 1562048 KB upper memory
+multiboot: Symbol table at 0xc0b980d4, length 519152 bytes
+multiboot: String table at 0xc0c16cc4, length 505776 bytes
+
+--- With GRUB 2 -------------------------------------------------------
+
+grub> multiboot /netbsd.generic -z root=3Dwd0a
+grub> boot
+
+And the kernel here does not boot silently, but takes into account=20
+`root=3Dwd0a'.  As reported before, /dev/ksyms does not work.  The kernel=
+=20
+says (dmesg):
+
+multiboot: Information structure flags: 0x00000247
+multiboot: Boot loader: GRUB 1.97
+multiboot: Command line: -z root=3Dwd0a
+multiboot: 638 KB lower memory, 1562048 KB upper memory
+
+Nothing regarding symbol or string tables.  See also how the command=20
+line seen by the kernel is missing `/netbsd.generic' w.r.t. GRUB Legacy.=20
+  If I use
+
+grub> multiboot /netbsd.generic dummy -z root=3Dwd0a
+
+then the kernel boots silently (-z), and command line reported by the=20
+kernel is `dummy -z root=3Dwd0a'.
+-----------------------------------------------------------------------
+
+
+> I believe NetBSD kernel developers (that'd be jmmv) implemented Multibo=
+ot
+> support in order to avoid duplication of efforts.
+
+AFAICS, it's implemented only for i386 in NetBSD stable.
+
+> I think it's appropiate
+> to consider knetbsd loader as "legacy" and resolve this problem in our
+> multiboot loader.
+
+Ok.
+
+Gr=C3=A9goire
 
 
