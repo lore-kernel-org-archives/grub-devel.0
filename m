@@ -1,46 +1,57 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NT2xy-0008Cv-6D
-	for mharc-grub-devel@gnu.org; Thu, 07 Jan 2010 19:44:38 -0500
+	id 1NT7Ng-0002QS-FG
+	for mharc-grub-devel@gnu.org; Fri, 08 Jan 2010 00:27:28 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NT2xx-0008C9-91
-	for grub-devel@gnu.org; Thu, 07 Jan 2010 19:44:37 -0500
+	id 1NT7Nf-0002PL-0l
+	for grub-devel@gnu.org; Fri, 08 Jan 2010 00:27:27 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NT2xs-0008A9-LJ
-	for grub-devel@gnu.org; Thu, 07 Jan 2010 19:44:36 -0500
-Received: from [199.232.76.173] (port=42613 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NT2xs-0008A4-6l
-	for grub-devel@gnu.org; Thu, 07 Jan 2010 19:44:32 -0500
-Received: from iona.labri.fr ([147.210.8.143]:53661)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <gregoire.sutre@labri.fr>) id 1NT2xr-0004eh-MS
-	for grub-devel@gnu.org; Thu, 07 Jan 2010 19:44:31 -0500
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by iona.labri.fr (Postfix) with ESMTP id 3849936B6F
-	for <grub-devel@gnu.org>; Fri,  8 Jan 2010 01:44:26 +0100 (CET)
-X-Virus-Scanned: amavisd-new at labri.fr
-Received: from iona.labri.fr ([127.0.0.1])
-	by localhost (iona.labri.fr [127.0.0.1]) (amavisd-new, port 10027)
-	with LMTP id 9MJE2MdKpctr for <grub-devel@gnu.org>;
-	Fri,  8 Jan 2010 01:44:26 +0100 (CET)
-Received: from [192.168.1.50] (c2433-1-88-160-112-182.fbx.proxad.net
-	[88.160.112.182])
-	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
-	(Client did not present a certificate)
-	by iona.labri.fr (Postfix) with ESMTP id E349736B6D
-	for <grub-devel@gnu.org>; Fri,  8 Jan 2010 01:44:25 +0100 (CET)
-Message-ID: <4B467FE9.3040200@labri.fr>
-Date: Fri, 08 Jan 2010 01:44:25 +0100
-From: =?UTF-8?B?R3LDqWdvaXJlIFN1dHJl?= <gregoire.sutre@labri.fr>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20090707)
+	id 1NT7Na-0002MA-31
+	for grub-devel@gnu.org; Fri, 08 Jan 2010 00:27:26 -0500
+Received: from [199.232.76.173] (port=37076 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NT7NZ-0002M3-Uh
+	for grub-devel@gnu.org; Fri, 08 Jan 2010 00:27:21 -0500
+Received: from mail-yw0-f177.google.com ([209.85.211.177]:46155)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bruce.dubbs@gmail.com>) id 1NT7NZ-0001LT-Ll
+	for grub-devel@gnu.org; Fri, 08 Jan 2010 00:27:21 -0500
+Received: by ywh7 with SMTP id 7so10720799ywh.24
+	for <grub-devel@gnu.org>; Thu, 07 Jan 2010 21:27:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:content-type:content-transfer-encoding;
+	bh=HyazsaIGNrvvjk8Opehv0gFg451GbSu+bxJ/dH7VTPo=;
+	b=WpS8el1t/1a8N+2ZnmXSWQefZEt3nDpRadDH64jnZGZ87CXSF0cBUww5Gv8of+/LRO
+	hiYjce7wh0SgVlnwcId/5FKuIaHbKjOak81uknMiT6HfRWj8GOlgspPzEUyhwAB9HBsQ
+	719zcifdqD3gp5nVVGcgV5oaXMVmAtcJmFdH4=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	b=BfT6HY5qQ6Rpl7kpj7M/jgJsrb81OgAhcTgX7P9s/M6bPgo68jBPvColNtI86qN5RS
+	celsnWcyXmNSk9BTJpgXe5nGW7R8/hZupDypRek+f1DIn+NKrnnQqXzRzhWWLeV9lhMP
+	KjNNirz4LRvFYz/KikR/xdgycmkq1G+Az1msM=
+Received: by 10.150.117.14 with SMTP id p14mr2151642ybc.76.1262928438711;
+	Thu, 07 Jan 2010 21:27:18 -0800 (PST)
+Received: from ?192.168.0.75? (cpe-24-174-183-197.satx.res.rr.com
+	[24.174.183.197])
+	by mx.google.com with ESMTPS id 5sm9119305yxd.17.2010.01.07.21.27.17
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Thu, 07 Jan 2010 21:27:17 -0800 (PST)
+Message-ID: <4B46C234.2010506@gmail.com>
+Date: Thu, 07 Jan 2010 23:27:16 -0600
+From: Bruce Dubbs <bruce.dubbs@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
+	rv:1.8.1.16) Gecko/20080722 SeaMonkey/1.1.11
 MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <4B44D161.8040702@labri.fr> <20100107213604.GF26340@thorin>
-In-Reply-To: <20100107213604.GF26340@thorin>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: Invalid symbol table on NetBSD boot
+References: <20091207172522.GA31361@riva.ucam.org>	<20091209214915.GF7093@thorin>	<20091209230443.GH6439@riva.ucam.org>	<20091210005527.GB15546@thorin>	<20091210081252.GI6439@riva.ucam.org>	<20091224211827.GH12122@thorin>
+	<20091226132551.GA20730@thorin>	<20100106160023.GS5847@riva.ucam.org>	<20100107213010.GE26340@thorin>
+	<4B465DBD.6010400@gmail.com> <20100107223309.GD5847@riva.ucam.org>
+In-Reply-To: <20100107223309.GD5847@riva.ucam.org>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [RFC] Dynamic device.map
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,72 +64,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 08 Jan 2010 00:44:37 -0000
+X-List-Received-Date: Fri, 08 Jan 2010 05:27:27 -0000
 
-Robert Millan wrote:
+Colin Watson wrote:
+> On Thu, Jan 07, 2010 at 04:18:37PM -0600, Bruce Dubbs wrote:
+>> Robert Millan wrote:
+>>> On Wed, Jan 06, 2010 at 04:00:23PM +0000, Colin Watson wrote:
+>>>>> Just leave it with (/dev/foo).
+>>>> You mean literally with the parentheses? I don't understand, since /dev/
+>>>> names will be unintelligible to GRUB when running outside an operating
+>>>> system.
+>>> Yes.  This just means we'd have "set root=(/dev/foo)" statements in grub.cfg,
+>>> but those are just meant as a backward compatibility hack for pre-UUID GRUB
+>>> installs.
+>> Are you are implying that UUID will be the only way?  I don't use  
+>> initrd's on my systems so I need root=(hd0,x) or root=(/dev/foo).
+>> AFAIK initrd is the only way to load with UUIDs.
+> 
+> I think you're mixing up two different things. There are two 'root'
+> variables involved:
+> 
+>   1) GRUB's 'root' variable, its base for filesystem operations
+>   2) The root= parameter passed to the Linux kernel, which identifies
+>      the desired root filesystem
+> 
+> Robert is talking about 1), but whether you use an initrd/initramfs is
+> only relevant to 2).
 
-> I suggest you test if GRUB Legacy's Multiboot loader supports this
-> properly, as the code I used derives from that.
+OK, I didn't realize set root was capable of using UUIDs.  I did know 
+that the two root entries were different.  I got that mixed up with the 
+search command combined with the root=UUID=... which I think needs initrd.
 
-Yes, the problem disappears with GRUB Legacy's multiboot.  Moreover, I=20
-noticed another issue: the command line is stripped (first word missing)=20
-with GRUB 2's multiboot. Here are the logs.  After setting the root=20
-variable appropriately, I get:
+Do I have it right now?
 
---- With GRUB Legacy ---------------------------------------------------
+Should 'set root' be renamed to 'set grubroot'?  I think something like 
+that would prevent some confusion.
 
-grub> kernel /netbsd.generic -z root=3Dwd0a
-    [Multiboot-elf, ...]
-grub> boot
-
-And everything works as expected: silent boot (-z), root device not=20
-asked by the kernel, /dev/ksyms working.  The kernel says (dmesg):
-
-multiboot: Information structure flags: 0x000003e7
-multiboot: Boot loader: GNU GRUB 0.97
-multiboot: Command line: /netbsd.generic -z root=3Dwd0a
-multiboot: 638 KB lower memory, 1562048 KB upper memory
-multiboot: Symbol table at 0xc0b980d4, length 519152 bytes
-multiboot: String table at 0xc0c16cc4, length 505776 bytes
-
---- With GRUB 2 -------------------------------------------------------
-
-grub> multiboot /netbsd.generic -z root=3Dwd0a
-grub> boot
-
-And the kernel here does not boot silently, but takes into account=20
-`root=3Dwd0a'.  As reported before, /dev/ksyms does not work.  The kernel=
-=20
-says (dmesg):
-
-multiboot: Information structure flags: 0x00000247
-multiboot: Boot loader: GRUB 1.97
-multiboot: Command line: -z root=3Dwd0a
-multiboot: 638 KB lower memory, 1562048 KB upper memory
-
-Nothing regarding symbol or string tables.  See also how the command=20
-line seen by the kernel is missing `/netbsd.generic' w.r.t. GRUB Legacy.=20
-  If I use
-
-grub> multiboot /netbsd.generic dummy -z root=3Dwd0a
-
-then the kernel boots silently (-z), and command line reported by the=20
-kernel is `dummy -z root=3Dwd0a'.
------------------------------------------------------------------------
+   -- Bruce
 
 
-> I believe NetBSD kernel developers (that'd be jmmv) implemented Multibo=
-ot
-> support in order to avoid duplication of efforts.
 
-AFAICS, it's implemented only for i386 in NetBSD stable.
-
-> I think it's appropiate
-> to consider knetbsd loader as "legacy" and resolve this problem in our
-> multiboot loader.
-
-Ok.
-
-Gr=C3=A9goire
 
 
