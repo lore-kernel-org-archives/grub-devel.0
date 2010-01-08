@@ -1,44 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NTMUm-0007p1-Fa
-	for mharc-grub-devel@gnu.org; Fri, 08 Jan 2010 16:35:48 -0500
+	id 1NTN46-0002lb-3N
+	for mharc-grub-devel@gnu.org; Fri, 08 Jan 2010 17:12:18 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NTMUl-0007of-Cb
-	for grub-devel@gnu.org; Fri, 08 Jan 2010 16:35:47 -0500
+	id 1NTN45-0002l8-Ah
+	for grub-devel@gnu.org; Fri, 08 Jan 2010 17:12:17 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NTMUg-0007nY-Kk
-	for grub-devel@gnu.org; Fri, 08 Jan 2010 16:35:46 -0500
-Received: from [199.232.76.173] (port=37006 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NTMUg-0007nO-EV
-	for grub-devel@gnu.org; Fri, 08 Jan 2010 16:35:42 -0500
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:57627 helo=aybabtu.com)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh-ml@aybabtu.com>) id 1NTMUf-0003uE-KG
-	for grub-devel@gnu.org; Fri, 08 Jan 2010 16:35:41 -0500
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh-ml@aybabtu.com>) id 1NTMUc-0005FM-4l
-	for grub-devel@gnu.org; Fri, 08 Jan 2010 22:35:38 +0100
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh-ml@aybabtu.com>) id 1NTMUb-0005t5-Jj
-	for grub-devel@gnu.org; Fri, 08 Jan 2010 22:35:37 +0100
-Date: Fri, 8 Jan 2010 22:35:37 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20100108213537.GA22519@thorin>
-References: <4B44D161.8040702@labri.fr> <20100107213604.GF26340@thorin>
-	<4B467FE9.3040200@labri.fr>
+	id 1NTN41-0002iq-PA
+	for grub-devel@gnu.org; Fri, 08 Jan 2010 17:12:17 -0500
+Received: from [199.232.76.173] (port=48209 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NTN41-0002ij-LZ
+	for grub-devel@gnu.org; Fri, 08 Jan 2010 17:12:13 -0500
+Received: from mail-fx0-f228.google.com ([209.85.220.228]:50521)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <richardvoigt@gmail.com>) id 1NTN41-0008GN-Am
+	for grub-devel@gnu.org; Fri, 08 Jan 2010 17:12:13 -0500
+Received: by fxm28 with SMTP id 28so11039810fxm.26
+	for <grub-devel@gnu.org>; Fri, 08 Jan 2010 14:12:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=wgETrN5I+7BzN20WJHCTAYq/wD/iHQl4K85UZkDcFQI=;
+	b=EJdyPoz1xSs32iYrkSP8ShcaqY+GUs5PDFNcMUy1KSyyBwHdBvWh4RORnXWzcrH7f8
+	uI8VJrCvIRm6qfJWvqShxQMxRBM2lBEovjnTT23KpYnKHZLlo0AYyrTnoL7tO6bmuwqq
+	yoRVF2Fe6ngM4lthm26KVeQKjpFQXsqXlpIZM=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=J42Zc6Kk0wSBQRq+ZnB7uP9KebHKzXdOJ6zb+I9q6PBhNa1Zpwl3iHGV/MqYl/pk1w
+	nWx234duqWULkhEznbpxwYh4+F4jsDS8dZPzD50GeWO4SCdUvh9hSfT8avc0VXkKHOTz
+	3RPwkXwqYk5TxJn9N0h22r7lGScyGQ4f70iDM=
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <4B467FE9.3040200@labri.fr>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: Invalid symbol table on NetBSD boot
+Received: by 10.239.168.153 with SMTP id k25mr557351hbe.68.1262988731397; Fri, 
+	08 Jan 2010 14:12:11 -0800 (PST)
+In-Reply-To: <20100107194031.GO12029@thorin>
+References: <4B42D75C.9000404@gmail.com> <20100107194031.GO12029@thorin>
+Date: Fri, 8 Jan 2010 16:12:11 -0600
+Message-ID: <2e59e6971001081412k283f0640ye41e433f7cd4bf8c@mail.gmail.com>
+From: "richardvoigt@gmail.com" <richardvoigt@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: GRUB Faq
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,41 +55,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 08 Jan 2010 21:35:47 -0000
+X-List-Received-Date: Fri, 08 Jan 2010 22:12:17 -0000
 
-On Fri, Jan 08, 2010 at 01:44:25AM +0100, Grégoire Sutre wrote:
-> Robert Millan wrote:
+On Thu, Jan 7, 2010 at 1:40 PM, Robert Millan <rmh@aybabtu.com> wrote:
+> On Tue, Jan 05, 2010 at 12:08:28AM -0600, Bruce Dubbs wrote:
+>> I've been working on grub.texi and I notice a reference to
+>> http://www.gnu.org/software/grub/grub-faq.html. =C2=A0I will change that=
+ to
+>> grub-2-faq.en.html before I submit it.
 >
->> I suggest you test if GRUB Legacy's Multiboot loader supports this
->> properly, as the code I used derives from that.
+> Actually, I'd rather ditch the old FAQ and replace it completely.
 >
-> Yes, the problem disappears with GRUB Legacy's multiboot.  Moreover, I  
-> noticed another issue: the command line is stripped (first word missing)  
-> with GRUB 2's multiboot. Here are the logs.  After setting the root  
-> variable appropriately, I get:
+> In general, references to "GRUB 2" need to disappear from the website, wi=
+ki
+> and documentation. =C2=A0Now that GRUB Legacy is completely obsolete it's=
+ not
+> necessary to make the distinction in most contexts.
+
+Development may have ended, but as long as there is a single boot
+device supported by GRUB legacy and not GRUB 2 (whether certain RAID
+flavors, floppies, filesystems with small embedding area, etc) legacy
+isn't obsolete.  And given the number of users who still have it
+installed, I suggest that removing documentation for legacy is a
+mistake.
+
+Consider either:
+(1) Moving the old FAQ to a new URL, and putting a link on the top of
+the new FAQ.
+or
+(2) Adding a link to the GRUB 2 FAQ prominently on top of the GRUB
+Legacy FAQ, which stays where it is.
+
+The second option is probably better since there are anchors in the
+page, allowing links from outside to specific parts of the page.
+Replacing the page will break all such links.
+
 >
-> --- With GRUB Legacy ---------------------------------------------------
-> grub> kernel /netbsd.generic -z root=wd0a
-> [...]
-> --- With GRUB 2 -------------------------------------------------------
-> grub> multiboot /netbsd.generic -z root=wd0a
-
-There was an intentional backward-incompatible (but still compatible with
-the specification) change.  The equivalent command on GRUB 2 would be:
-
-grub> multiboot /netbsd.generic /netbsd.generic -z root=wd0a
-
-First argument is the file being open;  in GRUB Legacy it's implicitly also
-the first arg passed to payload, which is less flexible than letting user
-specify it.  It doesn't have to be the filename at all, and usually the
-payload doesn't need this information.
-
-I'm not sure if this explains your missing word problem, but it sounds like
-it could be related.
-
--- 
-Robert Millan
-
-  "Be the change you want to see in the world" -- Gandhi
+> Would you be interested in adapting the website?
+>
+> --
+> Robert Millan
+>
+> =C2=A0"Be the change you want to see in the world" -- Gandhi
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
 
