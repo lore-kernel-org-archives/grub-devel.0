@@ -1,46 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NUk1I-00086j-II
-	for mharc-grub-devel@gnu.org; Tue, 12 Jan 2010 11:55:04 -0500
+	id 1NUlr9-00065Y-PR
+	for mharc-grub-devel@gnu.org; Tue, 12 Jan 2010 13:52:43 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NUk1H-00086Y-SQ
-	for grub-devel@gnu.org; Tue, 12 Jan 2010 11:55:03 -0500
+	id 1NUlr7-00063N-S0
+	for grub-devel@gnu.org; Tue, 12 Jan 2010 13:52:41 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NUk1D-00085s-E4
-	for grub-devel@gnu.org; Tue, 12 Jan 2010 11:55:03 -0500
-Received: from [199.232.76.173] (port=58697 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NUk1D-00085p-Bh
-	for grub-devel@gnu.org; Tue, 12 Jan 2010 11:54:59 -0500
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:55235 helo=aybabtu.com)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh-ml@aybabtu.com>) id 1NUk1C-000661-Rg
-	for grub-devel@gnu.org; Tue, 12 Jan 2010 11:54:59 -0500
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh-ml@aybabtu.com>) id 1NUk1B-00048T-GD
-	for grub-devel@gnu.org; Tue, 12 Jan 2010 17:54:57 +0100
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh-ml@aybabtu.com>) id 1NUk1A-0002r4-TG
-	for grub-devel@gnu.org; Tue, 12 Jan 2010 17:54:56 +0100
-Date: Tue, 12 Jan 2010 17:54:56 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20100112165456.GB8739@thorin>
-References: <d7ead6de0909010837k285d1a88tdee3d999d3cd57e2@mail.gmail.com>
-	<20091224222923.GW12122@thorin> <4B389F6E.70902@gmail.com>
-	<20100101113010.GA3692@thorin> <4B3F8FC0.3040004@gmail.com>
+	id 1NUlr2-0005vH-65
+	for grub-devel@gnu.org; Tue, 12 Jan 2010 13:52:40 -0500
+Received: from [199.232.76.173] (port=48119 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NUlr2-0005v1-10
+	for grub-devel@gnu.org; Tue, 12 Jan 2010 13:52:36 -0500
+Received: from mail-fx0-f228.google.com ([209.85.220.228]:62892)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <gregoire.sutre@gmail.com>) id 1NUlr1-0006av-Gc
+	for grub-devel@gnu.org; Tue, 12 Jan 2010 13:52:35 -0500
+Received: by fxm28 with SMTP id 28so14200600fxm.26
+	for <grub-devel@gnu.org>; Tue, 12 Jan 2010 10:52:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:content-type
+	:content-transfer-encoding;
+	bh=Eu5K//JPPNg+vArmY3+qtgmz8FolyWNJ85nsn1L6edA=;
+	b=GwRboFfGUhC2KfkH3Sx45tjdxrEE5dC9JWQlKQ/G7ZbwganhexH3kmyfn+Qx+/6I2Y
+	tL177VsQ7fTAMJUre5Er0yrzI+BvEn2DH3BZZ4DZT1Xobde6J1dD/decUv7OM/e47Kx5
+	Qzu1mIGtdhFicroxcSfi/riHzP7KwFGIVsrrQ=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject
+	:content-type:content-transfer-encoding;
+	b=GfVSs7p1HszMt5pRuBC/wvYer1Y/TsD0TfpSP9LcMQgoUsbI2/1lbwPK1Fp2QPyUFY
+	PvA2VhViPlffpAHKMXeTK+s3+SJNdu6IHY/Ad5KSrRouSNlJgelRCHtjtetRGqRMmKSs
+	fIetZrfQm+5r+NrEzPVxfi/imWjSy3S0i8lYY=
+Received: by 10.223.14.13 with SMTP id e13mr11589696faa.85.1263322353516;
+	Tue, 12 Jan 2010 10:52:33 -0800 (PST)
+Received: from ?147.210.129.1? (laptop-147-210-129-1.labri.fr [147.210.129.1])
+	by mx.google.com with ESMTPS id
+	14sm10384798fxm.15.2010.01.12.10.52.32
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Tue, 12 Jan 2010 10:52:33 -0800 (PST)
+Message-ID: <4B4CC4EF.5000104@gmail.com>
+Date: Tue, 12 Jan 2010 19:52:31 +0100
+From: =?ISO-8859-1?Q?Gr=E9goire_Sutre?= <gregoire.sutre@gmail.com>
+User-Agent: Thunderbird 2.0.0.23 (X11/20091027)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <4B3F8FC0.3040004@gmail.com>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Multiboot video in GRUB (Re: [RFC] Multiboot ammendment: non-VBE
-	video)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Build error: "ENABLE_NLS" is not defined
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,39 +59,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 12 Jan 2010 16:55:04 -0000
+X-List-Received-Date: Tue, 12 Jan 2010 18:52:42 -0000
 
-On Sat, Jan 02, 2010 at 07:26:08PM +0100, Vladimir 'Ï†-coder/phcoder' Serbinenko wrote:
-> === added file 'ChangeLog.efiboot'
-> --- ChangeLog.efiboot	1970-01-01 00:00:00 +0000
-> +++ ChangeLog.efiboot	2010-01-02 01:48:33 +0000
-> @@ -0,0 +1,19 @@
-> +2009-11-28  Vladimir Serbinenko  <phcoder@gmail.com>
-> +
-> +	Multiboot support on i386-efi.
-> +
-> +	* conf/i386-efi.rmk (pkglib_MODULES): Add multiboot.mod.
-> +	(multiboot_mod_SOURCES): New variable.
-> +	(multiboot_mod_CFLAGS): Likewise.
-> +	(multiboot_mod_LDFLAGS): Likewise.
-> +	(multiboot_mod_ASFLAGS): Likewise.
-> +	* include/grub/i386/multiboot.h (grub_multiboot_real_boot): Explicitly
-> +	declare as regparm (3).
-> +	(grub_multiboot2_real_boot): Likewise.
-> +	(grub_multiboot_boot): Finish boot services.
-> +	(grub_fill_multiboot_mmap): Explicitly parse memory map types.
-> +	(grub_multiboot): Declare as noreturn to avoid finishing console.
-> +	* loader/multiboot_loader.c (grub_cmd_multiboot_loader): Enable
-> +	multiboot1 on i386-efi and disable multiboot2 on this platform.
-> +	(grub_cmd_module_loader): Likewise.
+Hi,
 
-Could the EFI parts be split into a separate patch?  I definitely want both
-things, but they're separate changes, would be good to have the additional
-granularity if possible.
+When NLS is disabled or not supported, the macro ENABLE_NLS is not 
+defined, and this breaks compilation of GRUB modules as they are 
+compiled with -Werror -Wundef by default.  This is with bazaar trunk.
 
--- 
-Robert Millan
+$ ./autogen.sh && ./configure && gmake
+[...]
+gcc -Ikern -I./kern -nostdinc -isystem /usr/include -I./include -I. 
+-I./include -Wall -W  -Os -DGRUB_MACHINE_PCBIOS=1 -Wall -W -Wshadow 
+-Wpointer-arith -Wmissing-prototypes                -Wundef 
+-Wstrict-prototypes -g -falign-jumps=1 -falign-loops=1 
+-falign-functions=1 -mno-mmx -mno-sse -mno-sse2 -mno-3dnow -m32 
+-fno-stack-protector -mno-stack-arg-probe -Werror -fno-builtin -mrtd 
+-mregparm=3 -m32   -MD -c -o kernel_img-kern_err.o kern/err.c
+In file included from kern/err.c:23:
+./include/grub/i18n.h:29:5: error: "ENABLE_NLS" is not defined
+gmake: *** [kernel_img-kern_err.o] Error 1
 
-  "Be the change you want to see in the world" -- Gandhi
+A possible fix consists in replacing the #if ENABLE_NLS by #if 
+defined(ENABLE_NLS).  There are not many instances, so they can be 
+changed manually, but the following command did the trick for me 
+(assuming sed is GNU sed):
+
+find . -name '*.[ch]' -exec sed -i -e 's, ENABLE_NLS, 
+defined(ENABLE_NLS),g' '{}' ';'
+
+Best,
+
+Grégoire
 
 
