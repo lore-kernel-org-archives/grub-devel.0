@@ -1,52 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NUmSs-0002Xt-Ev
-	for mharc-grub-devel@gnu.org; Tue, 12 Jan 2010 14:31:42 -0500
+	id 1NUnpo-00085A-W4
+	for mharc-grub-devel@gnu.org; Tue, 12 Jan 2010 15:59:29 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NUmSr-0002Xn-EW
-	for grub-devel@gnu.org; Tue, 12 Jan 2010 14:31:41 -0500
+	id 1NUnpn-000825-8n
+	for grub-devel@gnu.org; Tue, 12 Jan 2010 15:59:27 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NUmSm-0002XG-DN
-	for grub-devel@gnu.org; Tue, 12 Jan 2010 14:31:40 -0500
-Received: from [199.232.76.173] (port=41341 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NUmSm-0002XD-88
-	for grub-devel@gnu.org; Tue, 12 Jan 2010 14:31:36 -0500
-Received: from mail-fx0-f228.google.com ([209.85.220.228]:59350)
+	id 1NUnpi-0007sI-D0
+	for grub-devel@gnu.org; Tue, 12 Jan 2010 15:59:26 -0500
+Received: from [199.232.76.173] (port=58381 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NUnpi-0007rs-4c
+	for grub-devel@gnu.org; Tue, 12 Jan 2010 15:59:22 -0500
+Received: from mail-fx0-f228.google.com ([209.85.220.228]:36162)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <gregoire.sutre@gmail.com>) id 1NUmSl-000273-Ra
-	for grub-devel@gnu.org; Tue, 12 Jan 2010 14:31:36 -0500
-Received: by fxm28 with SMTP id 28so14242704fxm.26
-	for <grub-devel@gnu.org>; Tue, 12 Jan 2010 11:31:34 -0800 (PST)
+	(envelope-from <richardvoigt@gmail.com>) id 1NUnph-0003FH-Kt
+	for grub-devel@gnu.org; Tue, 12 Jan 2010 15:59:21 -0500
+Received: by fxm28 with SMTP id 28so14337717fxm.26
+	for <grub-devel@gnu.org>; Tue, 12 Jan 2010 12:59:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=nOLUrREkY4lFBuQAxqSYOSOnbpVfwzEdPpoor8SEFXM=;
-	b=BbgDt2WxGe3CfRNRdBJ0t4BLhzQ0IIZFNzFTm4T93eklrPwTdCYz5veK5dZT1ljY+B
-	Yru92DnVU6VRngF2eNE9YcmNS5kEf0Ns1YzPvKgk0txYtsMeRZ6Nb14eZqVyDBrBUGWO
-	NfTt4kK1DkM7ETM1yOZ25G7vNqVsFpRjmpgXI=
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=e2MEswVmoKgzVg2koaOMQTc2JLAkOmD+GsyF1rvvrxA=;
+	b=Kxt1SV06IIK7jAS1G4VuntXOm61WTMODev06vDqRZtfifRncEnDBilmBzChpYR9Wtf
+	wNYUJADn89oTuA1ay1yWYIRU+UZi/q7cL3SVgTkrwmgCryusp61qjYeI0ObcuLRFUgvK
+	vaHksmens86M+d4qrST7GbtZ3RIL86SaPdIoc=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=HbQdbKo1mI3wVtMaSUG+UCJsnYonEp04oyMhpGNE3dx3c+Te8PUmcjQUrFQHOnn0j1
-	Cnaqq7zeVp1dzPngcFQX3Lo83ZQB52uJhnQN+rGxYgBMVlMNGN5V+SiUYih+FQG4GLVb
-	wMmKz0grrdt9/Trq0GcDLj+BEjTeQEy6z0mVs=
-Received: by 10.223.6.9 with SMTP id 9mr379412fax.84.1263324693949;
-	Tue, 12 Jan 2010 11:31:33 -0800 (PST)
-Received: from ?147.210.129.1? (laptop-147-210-129-1.labri.fr [147.210.129.1])
-	by mx.google.com with ESMTPS id 13sm10398278fxm.1.2010.01.12.11.31.33
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Tue, 12 Jan 2010 11:31:33 -0800 (PST)
-Message-ID: <4B4CCE14.7060706@gmail.com>
-Date: Tue, 12 Jan 2010 20:31:32 +0100
-From: =?UTF-8?B?R3LDqWdvaXJlIFN1dHJl?= <gregoire.sutre@gmail.com>
-User-Agent: Thunderbird 2.0.0.23 (X11/20091027)
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=WODgz/B9o4vHajPSOErsnSWupoHO7obxxOnzDfs1AuHqqupvEGoCz9CZNJBtSnqxMp
+	2e+qRcG7hTEQXJYfkXtUyjU3pSise5Li60f7OkOu3U7hSBTgqiOsXtijsOayLsxW98K4
+	4iTSs5H6s9UEOvK5X8oYzWG2EycbdiDbZCV4o=
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
+Received: by 10.239.145.149 with SMTP id s21mr1667949hba.141.1263329956922; 
+	Tue, 12 Jan 2010 12:59:16 -0800 (PST)
+In-Reply-To: <4B4CCE14.7060706@gmail.com>
 References: <4B4CC4EF.5000104@gmail.com>
 	<2e59e6971001121109t5314e819t30ee70bb509254e2@mail.gmail.com>
-In-Reply-To: <2e59e6971001121109t5314e819t30ee70bb509254e2@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+	<4B4CCE14.7060706@gmail.com>
+Date: Tue, 12 Jan 2010 14:59:16 -0600
+Message-ID: <2e59e6971001121259w18ebb724i52ed5ad6a791d00a@mail.gmail.com>
+From: "richardvoigt@gmail.com" <richardvoigt@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: Build error: "ENABLE_NLS" is not defined
 X-BeenThere: grub-devel@gnu.org
@@ -61,35 +57,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 12 Jan 2010 19:31:41 -0000
+X-List-Received-Date: Tue, 12 Jan 2010 20:59:27 -0000
 
-richardvoigt@gmail.com wrote:
+2010/1/12 Gr=C3=A9goire Sutre <gregoire.sutre@gmail.com>:
+> richardvoigt@gmail.com wrote:
+>
+>> This fix breaks when ENABLE_NLS is defined as 0.
+>
+> AFAICS, in the implementation of AM_GNU_GETTEXT, ENABLE_NLS is either not
+> defined or set to 1.
+>
+> But I agree that my proposed fix is too dependent on the implementation o=
+f
+> AM_GNU_GETTEXT, which may change.
+>
+> Another option would be to replace #if ENABLE_NLS by #if defined(ENABLE_N=
+LS)
+> && ENABLE_NLS.
 
-> This fix breaks when ENABLE_NLS is defined as 0.
+I know the C compiler short-circuits &&, if the preprocessor does also
+then this looks like the best solution.  If not, then nested #if.
 
-AFAICS, in the implementation of AM_GNU_GETTEXT, ENABLE_NLS is either 
-not defined or set to 1.
+>
+>> This gcc bug is blocking a better solution:
+>> http://gcc.gnu.org/bugzilla/show_bug.cgi?id=3D38105
+>
+> I didn't know that this was a gcc bug. =C2=A0It felt like a normal behavi=
+or to me
+> to get an error with both -Wundef and -Werror in that case. =C2=A0From th=
+e gcc
+> man page:
+>
+> =C2=A0-Werror
+> =C2=A0 =C2=A0 Make all warnings into errors.
+>
+> =C2=A0-Wundef
+> =C2=A0 =C2=A0 Warn if an undefined identifier is evaluated in an #if dire=
+ctive.
 
-But I agree that my proposed fix is too dependent on the implementation 
-of AM_GNU_GETTEXT, which may change.
+And -Wno-error=3Dundef is supposed to change the severity of that class
+of warning back to non-fatal.  But it currently doesn't.
 
-Another option would be to replace #if ENABLE_NLS by #if 
-defined(ENABLE_NLS) && ENABLE_NLS.
-
-> This gcc bug is blocking a better solution:
-> http://gcc.gnu.org/bugzilla/show_bug.cgi?id=38105
-
-I didn't know that this was a gcc bug.  It felt like a normal behavior 
-to me to get an error with both -Wundef and -Werror in that case.  From 
-the gcc man page:
-
-  -Werror
-      Make all warnings into errors.
-
-  -Wundef
-      Warn if an undefined identifier is evaluated in an #if directive.
-
-
-Grégoire
+>
+>
+> Gr=C3=A9goire
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
 
