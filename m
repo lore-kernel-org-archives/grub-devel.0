@@ -1,41 +1,55 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NUqWU-0002XJ-J2
-	for mharc-grub-devel@gnu.org; Tue, 12 Jan 2010 18:51:42 -0500
+	id 1NUrcx-0005y5-Ds
+	for mharc-grub-devel@gnu.org; Tue, 12 Jan 2010 20:02:27 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NUqWT-0002WP-4W
-	for grub-devel@gnu.org; Tue, 12 Jan 2010 18:51:41 -0500
+	id 1NUrcv-0005xr-GT
+	for grub-devel@gnu.org; Tue, 12 Jan 2010 20:02:25 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NUqWO-0002Ur-Ct
-	for grub-devel@gnu.org; Tue, 12 Jan 2010 18:51:40 -0500
-Received: from [199.232.76.173] (port=51159 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NUqWO-0002Uo-8b
-	for grub-devel@gnu.org; Tue, 12 Jan 2010 18:51:36 -0500
-Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:48230)
+	id 1NUrcu-0005xV-KN
+	for grub-devel@gnu.org; Tue, 12 Jan 2010 20:02:24 -0500
+Received: from [199.232.76.173] (port=43557 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NUrcu-0005xR-Du
+	for grub-devel@gnu.org; Tue, 12 Jan 2010 20:02:24 -0500
+Received: from ey-out-1920.google.com ([74.125.78.149]:2255)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <cjwatson@ubuntu.com>) id 1NUqWN-0004vI-Ll
-	for grub-devel@gnu.org; Tue, 12 Jan 2010 18:51:36 -0500
-Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost03.mail.zen.net.uk with esmtp (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>) id 1NUqWM-0008Fm-5I
-	for grub-devel@gnu.org; Tue, 12 Jan 2010 23:51:34 +0000
-Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
-	(Debian)) for grub-devel@gnu.org
-	id 1NUqWL-0003Rc-00; Tue, 12 Jan 2010 23:51:33 +0000
-Date: Tue, 12 Jan 2010 23:51:33 +0000
-From: Colin Watson <cjwatson@ubuntu.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20100112235133.GM5847@riva.ucam.org>
-References: <20100112214743.GA3945@pina.cat>
-	<20100112225354.GL5847@riva.ucam.org>
-	<20100112232959.GA6071@pina.cat>
+	(envelope-from <gregoire.sutre@gmail.com>) id 1NUrct-0003N7-Sj
+	for grub-devel@gnu.org; Tue, 12 Jan 2010 20:02:24 -0500
+Received: by ey-out-1920.google.com with SMTP id 4so3992111eyg.34
+	for <grub-devel@gnu.org>; Tue, 12 Jan 2010 17:02:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:content-type:content-transfer-encoding;
+	bh=cLQsXQFbi6DMXY+BpM9gjrLTSNc2IqsjBqq0winYjrU=;
+	b=hjIqcP6WucP9sXiKayKJcsIK+SW8ra+1jSpPO003rD2TNBwtB5ltZbSLGZd2H5YBJ5
+	Liiz6CMyKyegXW2XEla6dyuH6p/yUeUcJj4CR7SuY3WXclzeBYDZLYmvp1tVA+0n7Vpn
+	zGH4JIxwsgiANIiS8UAVxSjeE4rPfAdhstZ3k=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	b=ilB9SVNjh4oDcbvdRADzfRYSRffFDTrVWulfBeknBDBaRhoGUI38NJbxBt9a+9AMlk
+	fmLaP/g6dVG37xvcNn3l5RPCLEhZy43S36jUy+BuWUjxtB9tJYpOxNOSLhc/QsWLb8d4
+	4GZiWUYAOuX7b+yirUL660wmbM6iExvpWBA6g=
+Received: by 10.216.93.77 with SMTP id k55mr391203wef.196.1263344542999;
+	Tue, 12 Jan 2010 17:02:22 -0800 (PST)
+Received: from ?192.168.1.50? (c2433-1-88-160-112-182.fbx.proxad.net
+	[88.160.112.182])
+	by mx.google.com with ESMTPS id 5sm8250154eyf.6.2010.01.12.17.02.22
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Tue, 12 Jan 2010 17:02:22 -0800 (PST)
+Message-ID: <4B4D1B9E.3070505@gmail.com>
+Date: Wed, 13 Jan 2010 02:02:22 +0100
+From: =?UTF-8?B?R3LDqWdvaXJlIFN1dHJl?= <gregoire.sutre@gmail.com>
+User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20090707)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20100112232959.GA6071@pina.cat>
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Originating-Smarthost03-IP: [82.69.40.219]
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: keyboard layouts
+To: The development of GNU GRUB <grub-devel@gnu.org>
+References: <4B4CC4EF.5000104@gmail.com>	<2e59e6971001121109t5314e819t30ee70bb509254e2@mail.gmail.com>	<4B4CCE14.7060706@gmail.com>
+	<2e59e6971001121259w18ebb724i52ed5ad6a791d00a@mail.gmail.com>
+In-Reply-To: <2e59e6971001121259w18ebb724i52ed5ad6a791d00a@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: Build error: "ENABLE_NLS" is not defined
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,67 +62,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 12 Jan 2010 23:51:41 -0000
+X-List-Received-Date: Wed, 13 Jan 2010 01:02:26 -0000
 
-On Tue, Jan 12, 2010 at 11:29:59PM +0000, Carles Pina i Estany wrote:
-> On Jan/12/2010, Colin Watson wrote:
-> > the gfxboot-theme-ubuntu package in Ubuntu, specifically the
-> > scrape-console-setup script.  It makes use of console-setup to process
-> > XKB keymaps into a form that can then be run through loadkeys and
-> > reformatted so that gfxboot can use them.  A similar approach might be
-> > feasible in GRUB.
+richardvoigt@gmail.com wrote:
+
+>> Another option would be to replace #if ENABLE_NLS by #if defined(ENABLE_NLS)
+>> && ENABLE_NLS.
 > 
-> Legal question: gfxboot-theme-ubuntu is licensed under GPL 2. I
-> understand that this means that we cannot share code. In the other hand,
-> I think that you are the author, so you could give the copyright of this
-> code to the FSF if needed. Is it possible?
+> I know the C compiler short-circuits &&, if the preprocessor does also
+> then this looks like the best solution.  If not, then nested #if.
 
-GPL 2 or later, actually, so we could share it.  But yes, I'd be willing
-to assign for the purposes of a GRUB derivative of scrape-console-setup,
-if you chose to use that source.  I did not write all of
-gfxboot-theme-ubuntu by any means, but I wrote both the scrape-* scripts
-there from scratch.
+Yes the preprocessor also short-circuits (I tested a small example to be 
+sure, with gcc 4.1 and gcc 4.4).  So the automatic replacement command 
+becomes:
 
-console-setup is also GPL 2 or later, but you'd have to ask Anton
-Zinoviev if you chose to copy it.
+find . -name '*.[ch]' -exec sed -i -e 's, ENABLE_NLS, 
+(defined(ENABLE_NLS) \&\& ENABLE_NLS),g' '{}' ';'
 
-> Integration question: some of that code is done using Perl. Actually are
-> quite small scripts (373 lines the longer one). I don't know if we want
-> to add Perl as a Grub dependency :-/, or if it's worth. We can redo the
-> script in C.
+Grégoire
 
-scrape-console-setup is really only incidentally in Perl; it's not that
-complicated and could be done in any reasonable language.  You'd need to
-rewrite much of it for GRUB's keymaps anyway.
+p.s. By the way, this kind of contruct appears in the autoconf manual 
+for a similar problem (middle of page):
 
-ckbcomp, though, is very complicated and difficult to reimplement.  If
-you were going to reimplement it, then it might be worth looking at
-something like embedding a partial XKB parser in GRUB after all ...
-
-To my knowledge, there is no serious alternative to XKB as a source of
-keymaps.  The old-style Linux keymaps (console-data et al) are long
-since moribund, and XKB is what nearly everyone will be using on their
-running systems anyway so it's good to be consistent with those keymaps
-as far as possible.
-
-> Ok, the process of scrape-console-setup (I have not been able to test it
-> yet) is to use ckbcomp to convert from XKB keymaps to the "loadkeys"
-> keymaps, and then does some process on this second keymaps.
-
-Yes.  The reason is, as you say, that the loadkeys format is a lot
-closer to what a boot loader tends to want.  Processing XKB is fairly
-hard (although GRUB is more sophisticated than gfxboot, so who knows).
-
-> Can you write in two lines the format of the layout that gfxboot use?
-> (else I will try to generate it soon...)
-
-You can look at gfxboot-theme-ubuntu/keytables.inc for the generated
-version.  It's a series of arrays of [ level1 level2 level3 level4 ]
-keycodes.
-
-(Not quite two lines but I hope you don't mind ...)
-
--- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+http://www.gnu.org/software/autoconf/manual/html_node/Generic-Declarations.html#Generic-Declarations
 
 
