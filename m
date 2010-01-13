@@ -1,32 +1,56 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NUzSs-0005go-9V
-	for mharc-grub-devel@gnu.org; Wed, 13 Jan 2010 04:24:34 -0500
+	id 1NV60o-0004Ld-1q
+	for mharc-grub-devel@gnu.org; Wed, 13 Jan 2010 11:24:02 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NUzSr-0005gj-1i
-	for grub-devel@gnu.org; Wed, 13 Jan 2010 04:24:33 -0500
+	id 1NV60l-0004K2-Mv
+	for grub-devel@gnu.org; Wed, 13 Jan 2010 11:23:59 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NUzSl-0005gX-AV
-	for grub-devel@gnu.org; Wed, 13 Jan 2010 04:24:32 -0500
-Received: from [199.232.76.173] (port=48145 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NUzSl-0005gU-78
-	for grub-devel@gnu.org; Wed, 13 Jan 2010 04:24:27 -0500
-Received: from smtpout01s1.x-echo.com ([193.252.149.37]:35486)
+	id 1NV60h-0004H9-LA
+	for grub-devel@gnu.org; Wed, 13 Jan 2010 11:23:59 -0500
+Received: from [199.232.76.173] (port=42811 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NV60h-0004H3-Dg
+	for grub-devel@gnu.org; Wed, 13 Jan 2010 11:23:55 -0500
+Received: from fg-out-1718.google.com ([72.14.220.152]:7248)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <blusseau@zetam.org>) id 1NUzSj-0003wW-Fb
-	for grub-devel@gnu.org; Wed, 13 Jan 2010 04:24:26 -0500
-Message-ID: <4B4D9132.2030106@zetam.org>
-Date: Wed, 13 Jan 2010 10:24:02 +0100
-From: Yves Blusseau <blusseau@zetam.org>
-User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; fr;
-	rv:1.9.1.5) Gecko/20091204 Lightning/1.0b2pre Thunderbird/3.0
+	(envelope-from <phcoder@gmail.com>) id 1NV60g-0005BY-CB
+	for grub-devel@gnu.org; Wed, 13 Jan 2010 11:23:55 -0500
+Received: by fg-out-1718.google.com with SMTP id 19so17114fgg.12
+	for <grub-devel@gnu.org>; Wed, 13 Jan 2010 08:23:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:x-enigmail-version:content-type;
+	bh=UbfQLobytsLsTIfE0zSBE2Yeaw+LLFhfzUmujciLreo=;
+	b=sV/ViksPxFpgeMbFu5pdTwslKZh0RMmFG4eDyTnKGnb5atM3HxT/ed4kIbQkoa68yC
+	rPjj0B9HTyX7odnUg8JQX+3B75K7JBJv+BiL63C/rBX8F69MiWCKVNxyvhFilxvEmcA+
+	U4/TmEoPb2+xA6u00jzO9ZjMlSKzIazRzbfvY=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	b=uXhiHgWAmf0YW7A5aXEPuYZXFwSb9c6gUfHlYW2blDZu3jxPpP9oNPwDc3kSXVfn2V
+	sv3f8aupjvTqHtgTSwOXseMlycWS49mTu97MHOQ4R6aE6r6vyCGfk9Y5h7tLeeNQwh/q
+	FH8HdjVj5Q42n3jCQEhlRcgETRsIoseVVrllE=
+Received: by 10.86.239.21 with SMTP id m21mr5877158fgh.27.1263399832491;
+	Wed, 13 Jan 2010 08:23:52 -0800 (PST)
+Received: from debian.bg45.phnet (189-71.203-62.cust.bluewin.ch
+	[62.203.71.189])
+	by mx.google.com with ESMTPS id 12sm3199399fgg.22.2010.01.13.08.23.48
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Wed, 13 Jan 2010 08:23:49 -0800 (PST)
+Message-ID: <4B4DF38D.9070108@gmail.com>
+Date: Wed, 13 Jan 2010 17:23:41 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-References: <20100112214743.GA3945@pina.cat>
-In-Reply-To: <20100112214743.GA3945@pina.cat>
-Content-Type: multipart/signed; protocol="application/pkcs7-signature";
-	micalg=sha1; boundary="------------ms070803000909040300060506"
-X-AV-Checked: ClamAV using ClamSMTP
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+To: The development of GNU GRUB <grub-devel@gnu.org>
+References: <20100112214743.GA3945@pina.cat> <4B4D9132.2030106@zetam.org>
+In-Reply-To: <4B4D9132.2030106@zetam.org>
+X-Enigmail-Version: 0.95.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig51885998E4637748C4849CC5"
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: keyboard layouts
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -40,112 +64,80 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 13 Jan 2010 09:24:33 -0000
+X-List-Received-Date: Wed, 13 Jan 2010 16:24:00 -0000
 
-This is a cryptographically signed message in MIME format.
-
---------------ms070803000909040300060506
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig51885998E4637748C4849CC5
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-Hi
-
-Le 12/01/2010 22:47, Carles Pina i Estany a =E9crit :
-> Plan:
-> - Use the X11 layouts that usually are in /usr/share/X11/xkb/symbols .
-> - Create a new module that reads the layout from an environtment variab=
-le.
+Yves Blusseau wrote:
+> Hi
 >
-> * Approach 1
-> The module will load the layout from /usr/share/X11/xkb/symbols/XX
-> replacing the array map that currently exists in
-> term/i386/pc/at_keyboard.c
+> Le 12/01/2010 22:47, Carles Pina i Estany a =C3=A9crit :
+>> Plan:
+>> - Use the X11 layouts that usually are in /usr/share/X11/xkb/symbols .=
+
+>> - Create a new module that reads the layout from an environtment
+>> variable.
+>>
+>> * Approach 1
+>> The module will load the layout from /usr/share/X11/xkb/symbols/XX
+>> replacing the array map that currently exists in
+>> term/i386/pc/at_keyboard.c
+>>
+>>   =20
+> But where are this X11 keyboard layouts in non linux platform
+> (windows, Mac OSX, etc...) ?
+X11 is freely distribuable so there is no reason not to rely on them.
+Even if some platforms use other formats (XML-like OSX' .keylayout, or
+"ultra-portable" and "readable" windows' .dll) there shouldn't be any
+problem installing XKB layouts as optional GRUB2 prerequisite.
+On another note we support windows and OSX as long as they don't force
+us taking bad decisions or slow thedeveloppement
+>> * Approach 2
+>> Small program (I guess that you prefer C, Python would be nice too) th=
+at
+>> when Grub is installed would process the /usr/share/X11/xkb/symbols
+>> files and generates the files that Grub will read. Code to read this
+>> files would be much easier than before.
+>>
+>>   =20
+> Same thing.
 >
->   =20
-But where are this X11 keyboard layouts in non linux platform (windows,=20
-Mac OSX, etc...) ?
-> * Approach 2
-> Small program (I guess that you prefer C, Python would be nice too) tha=
-t
-> when Grub is installed would process the /usr/share/X11/xkb/symbols
-> files and generates the files that Grub will read. Code to read this
-> files would be much easier than before.
+> Regards,
+> Yves Blusseau
 >
->   =20
-Same thing.
+> -----------------------------------------------------------------------=
+-
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>  =20
 
-Regards,
-Yves Blusseau
+
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
---------------ms070803000909040300060506
-Content-Type: application/pkcs7-signature; name="smime.p7s"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="smime.p7s"
-Content-Description: S/MIME Cryptographic Signature
 
-MIAGCSqGSIb3DQEHAqCAMIACAQExCzAJBgUrDgMCGgUAMIAGCSqGSIb3DQEHAQAAoIIJTzCC
-AwIwggJroAMCAQICEAMAOQUZKD6tTRh30DfkC/0wDQYJKoZIhvcNAQEFBQAwYjELMAkGA1UE
-BhMCWkExJTAjBgNVBAoTHFRoYXd0ZSBDb25zdWx0aW5nIChQdHkpIEx0ZC4xLDAqBgNVBAMT
-I1RoYXd0ZSBQZXJzb25hbCBGcmVlbWFpbCBJc3N1aW5nIENBMB4XDTA5MDQxNDEzMzA0NloX
-DTEwMDQxNDEzMzA0NlowRDEfMB0GA1UEAxMWVGhhd3RlIEZyZWVtYWlsIE1lbWJlcjEhMB8G
-CSqGSIb3DQEJARYSYmx1c3NlYXVAemV0YW0ub3JnMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A
-MIIBCgKCAQEAnHsh2NH/5qb24DH07hhK/dO+to+NYeISv+Bv09Jlwk2yVKfBGjBAsk/o0cGt
-eMjrS+8XuxmhRavOkZRq05eg7jIxj/goVYk77OAVpHwbrvGF50QZdToe7WosgzKmp0Kj1CRs
-xRETiCr37Z82EaHi7UriR7lh9sAcjdBLBK/esI84BITMj1X0hwninr5z+aQJhxxK3LNzV5ak
-LMTCHhjm3zbDfy23FdQd38zlZZF7BX8DLjMopYQHrMy0dW9jG3wK56+Y1KerpxFKaaF6Vbe7
-d3qw1T+L6p+MPLkSo+gMpXR9XsVonYLw+ci/Rye+b48p1/BLd8dPFj8FzfyS9z4KuQIDAQAB
-o1MwUTAPBgNVHQ8BAf8EBQMDB/mAMBEGCWCGSAGG+EIBAQQEAwIFoDAdBgNVHREEFjAUgRJi
-bHVzc2VhdUB6ZXRhbS5vcmcwDAYDVR0TAQH/BAIwADANBgkqhkiG9w0BAQUFAAOBgQA0MvI4
-LNOjcHDzAEPfF/8lnh92rvTwF1kUFrKSVWRaZRNwGoVqnFf8xVZdFbzslKj2pJnU1jBxHhnz
-1HxbmRXU0eUloZktCPfcKy+EMnQa5bvMMH3NaKdoAsj6fabJIqRMRs6kr/4hnYY6V6U6fhja
-z8UMueP4Ru/v6zncwMmfpTCCAwIwggJroAMCAQICEAMAOQUZKD6tTRh30DfkC/0wDQYJKoZI
-hvcNAQEFBQAwYjELMAkGA1UEBhMCWkExJTAjBgNVBAoTHFRoYXd0ZSBDb25zdWx0aW5nIChQ
-dHkpIEx0ZC4xLDAqBgNVBAMTI1RoYXd0ZSBQZXJzb25hbCBGcmVlbWFpbCBJc3N1aW5nIENB
-MB4XDTA5MDQxNDEzMzA0NloXDTEwMDQxNDEzMzA0NlowRDEfMB0GA1UEAxMWVGhhd3RlIEZy
-ZWVtYWlsIE1lbWJlcjEhMB8GCSqGSIb3DQEJARYSYmx1c3NlYXVAemV0YW0ub3JnMIIBIjAN
-BgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAnHsh2NH/5qb24DH07hhK/dO+to+NYeISv+Bv
-09Jlwk2yVKfBGjBAsk/o0cGteMjrS+8XuxmhRavOkZRq05eg7jIxj/goVYk77OAVpHwbrvGF
-50QZdToe7WosgzKmp0Kj1CRsxRETiCr37Z82EaHi7UriR7lh9sAcjdBLBK/esI84BITMj1X0
-hwninr5z+aQJhxxK3LNzV5akLMTCHhjm3zbDfy23FdQd38zlZZF7BX8DLjMopYQHrMy0dW9j
-G3wK56+Y1KerpxFKaaF6Vbe7d3qw1T+L6p+MPLkSo+gMpXR9XsVonYLw+ci/Rye+b48p1/BL
-d8dPFj8FzfyS9z4KuQIDAQABo1MwUTAPBgNVHQ8BAf8EBQMDB/mAMBEGCWCGSAGG+EIBAQQE
-AwIFoDAdBgNVHREEFjAUgRJibHVzc2VhdUB6ZXRhbS5vcmcwDAYDVR0TAQH/BAIwADANBgkq
-hkiG9w0BAQUFAAOBgQA0MvI4LNOjcHDzAEPfF/8lnh92rvTwF1kUFrKSVWRaZRNwGoVqnFf8
-xVZdFbzslKj2pJnU1jBxHhnz1HxbmRXU0eUloZktCPfcKy+EMnQa5bvMMH3NaKdoAsj6fabJ
-IqRMRs6kr/4hnYY6V6U6fhjaz8UMueP4Ru/v6zncwMmfpTCCAz8wggKooAMCAQICAQ0wDQYJ
-KoZIhvcNAQEFBQAwgdExCzAJBgNVBAYTAlpBMRUwEwYDVQQIEwxXZXN0ZXJuIENhcGUxEjAQ
-BgNVBAcTCUNhcGUgVG93bjEaMBgGA1UEChMRVGhhd3RlIENvbnN1bHRpbmcxKDAmBgNVBAsT
-H0NlcnRpZmljYXRpb24gU2VydmljZXMgRGl2aXNpb24xJDAiBgNVBAMTG1RoYXd0ZSBQZXJz
-b25hbCBGcmVlbWFpbCBDQTErMCkGCSqGSIb3DQEJARYccGVyc29uYWwtZnJlZW1haWxAdGhh
-d3RlLmNvbTAeFw0wMzA3MTcwMDAwMDBaFw0xMzA3MTYyMzU5NTlaMGIxCzAJBgNVBAYTAlpB
-MSUwIwYDVQQKExxUaGF3dGUgQ29uc3VsdGluZyAoUHR5KSBMdGQuMSwwKgYDVQQDEyNUaGF3
-dGUgUGVyc29uYWwgRnJlZW1haWwgSXNzdWluZyBDQTCBnzANBgkqhkiG9w0BAQEFAAOBjQAw
-gYkCgYEAxKY8VXNV+065yplaHmjAdQRwnd/p/6Me7L3N9VvyGna9fww6YfK/Uc4B1OVQCjDX
-AmNaLIkVcI7dyfArhVqqP3FWy688Cwfn8R+RNiQqE88r1fOCdz0Dviv+uxg+B79AgAJk16em
-u59l0cUqVIUPSAR/p7bRPGEEQB5kGXJgt/sCAwEAAaOBlDCBkTASBgNVHRMBAf8ECDAGAQH/
-AgEAMEMGA1UdHwQ8MDowOKA2oDSGMmh0dHA6Ly9jcmwudGhhd3RlLmNvbS9UaGF3dGVQZXJz
-b25hbEZyZWVtYWlsQ0EuY3JsMAsGA1UdDwQEAwIBBjApBgNVHREEIjAgpB4wHDEaMBgGA1UE
-AxMRUHJpdmF0ZUxhYmVsMi0xMzgwDQYJKoZIhvcNAQEFBQADgYEASIzRUIPqCy7MDaNmrGcP
-f6+svsIXoUOWlJ1/TCG4+DYfqi2fNi/A9BxQIJNwPP2t4WFiw9k6GX6EsZkbAMUaC4J0niVQ
-lGLH2ydxVyWN3amcOY6MIE9lX5Xa9/eH1sYITq726jTlEBpbNU1341YheILcIRk13iSx0x1G
-/11fZU8xggNxMIIDbQIBATB2MGIxCzAJBgNVBAYTAlpBMSUwIwYDVQQKExxUaGF3dGUgQ29u
-c3VsdGluZyAoUHR5KSBMdGQuMSwwKgYDVQQDEyNUaGF3dGUgUGVyc29uYWwgRnJlZW1haWwg
-SXNzdWluZyBDQQIQAwA5BRkoPq1NGHfQN+QL/TAJBgUrDgMCGgUAoIIB0DAYBgkqhkiG9w0B
-CQMxCwYJKoZIhvcNAQcBMBwGCSqGSIb3DQEJBTEPFw0xMDAxMTMwOTI0MDJaMCMGCSqGSIb3
-DQEJBDEWBBSHX22uqGzyz/6n3jGK8aS+Up3skDBfBgkqhkiG9w0BCQ8xUjBQMAsGCWCGSAFl
-AwQBAjAKBggqhkiG9w0DBzAOBggqhkiG9w0DAgICAIAwDQYIKoZIhvcNAwICAUAwBwYFKw4D
-AgcwDQYIKoZIhvcNAwICASgwgYUGCSsGAQQBgjcQBDF4MHYwYjELMAkGA1UEBhMCWkExJTAj
-BgNVBAoTHFRoYXd0ZSBDb25zdWx0aW5nIChQdHkpIEx0ZC4xLDAqBgNVBAMTI1RoYXd0ZSBQ
-ZXJzb25hbCBGcmVlbWFpbCBJc3N1aW5nIENBAhADADkFGSg+rU0Yd9A35Av9MIGHBgsqhkiG
-9w0BCRACCzF4oHYwYjELMAkGA1UEBhMCWkExJTAjBgNVBAoTHFRoYXd0ZSBDb25zdWx0aW5n
-IChQdHkpIEx0ZC4xLDAqBgNVBAMTI1RoYXd0ZSBQZXJzb25hbCBGcmVlbWFpbCBJc3N1aW5n
-IENBAhADADkFGSg+rU0Yd9A35Av9MA0GCSqGSIb3DQEBAQUABIIBADR45Op9CENZsM2j6q4V
-2s+6mQiCLdbWRJ4AlEzPHSm07jltNEoumBoljjl70Tlsr2wOP5QTzx2Mdwo/+5qx1eETxX6/
-rq6nWoquOSyiARTVE2jaeZFsHiIgqYyhRSuocJAe0g/UW0Irx5ky3s46e29uIMIL3PGNKvb1
-rCBW5zSzkzrduWa55bjhXWu/rKLUCHVRgFZMlTSjB8xvlD9pH8SQODWf1+FH4wpwP8nHA4pL
-6a+nIUg0fLX7SRzKPhFgIgr2Sqf6PI72jz22jNJ787Ji9MlGgYoZ8rsIsFl06isqZqbUIsLS
-zdvnTB2yYCxAlY3tH2y6YaxjSJkDSDxxYJ4AAAAAAAA=
---------------ms070803000909040300060506--
+--------------enig51885998E4637748C4849CC5
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.10 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
+
+iF4EAREKAAYFAktN85MACgkQNak7dOguQglHWgD/eOgPQLXlETH1LbvHoQbYGW1+
+HE0qdWmgweexOFnE6GMBAKzRfE98IsjlSuuAxcPQiX2kE+KLbHJnfFEor5sHqUH5
+=CnSz
+-----END PGP SIGNATURE-----
+
+--------------enig51885998E4637748C4849CC5--
 
 
