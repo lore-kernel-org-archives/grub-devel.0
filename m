@@ -1,63 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NVOqv-0001DH-FA
-	for mharc-grub-devel@gnu.org; Thu, 14 Jan 2010 07:31:05 -0500
+	id 1NVQWd-00005v-VO
+	for mharc-grub-devel@gnu.org; Thu, 14 Jan 2010 09:18:16 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NVOqs-0001Cc-Ni
-	for grub-devel@gnu.org; Thu, 14 Jan 2010 07:31:02 -0500
+	id 1NVQWc-0008Vs-DQ
+	for grub-devel@gnu.org; Thu, 14 Jan 2010 09:18:14 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NVOqn-00017e-G2
-	for grub-devel@gnu.org; Thu, 14 Jan 2010 07:31:01 -0500
-Received: from [199.232.76.173] (port=53469 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NVOqn-00017T-AS
-	for grub-devel@gnu.org; Thu, 14 Jan 2010 07:30:57 -0500
-Received: from mx20.gnu.org ([199.232.41.8]:10393)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <phcoder@gmail.com>) id 1NVOFm-0006rM-PV
-	for grub-devel@gnu.org; Thu, 14 Jan 2010 06:52:42 -0500
-Received: from mail-bw0-f215.google.com ([209.85.218.215])
-	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1NVO5e-0004bi-4u
-	for grub-devel@gnu.org; Thu, 14 Jan 2010 06:42:14 -0500
-Received: by bwz7 with SMTP id 7so17440346bwz.26
-	for <grub-devel@gnu.org>; Thu, 14 Jan 2010 03:42:12 -0800 (PST)
+	id 1NVQWX-0008P7-Sy
+	for grub-devel@gnu.org; Thu, 14 Jan 2010 09:18:14 -0500
+Received: from [199.232.76.173] (port=52855 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NVQWX-0008Ou-G7
+	for grub-devel@gnu.org; Thu, 14 Jan 2010 09:18:09 -0500
+Received: from mail-qy0-f178.google.com ([209.85.221.178]:37372)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bvk.groups@gmail.com>) id 1NVQWX-0001eX-78
+	for grub-devel@gnu.org; Thu, 14 Jan 2010 09:18:09 -0500
+Received: by mail-qy0-f178.google.com with SMTP id 8so13229499qyk.24
+	for <grub-devel@gnu.org>; Thu, 14 Jan 2010 06:18:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:x-enigmail-version:content-type;
-	bh=D6sPB6PTftgR1IuAg78TgGit+/U2Q3RJ22Y137IrPkI=;
-	b=unxnlMU0vQi0h4/6WxvhLxPjcNFAE7IfLgd+IYke4PakikNROLR5fcNYBNnl3uPTB/
-	SeKdrz/kiJJcNjeFnsmNK71vcZUBhE4tmgGQkUKEd4uh0ZZkbSMjrnM/vfUUnlTS6XxW
-	AgDtG+xZgBRg+AXVmAQFvEVETRs0m4PBdYspw=
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type;
+	bh=MJsUV6QTSYyLY6UlGQVq0w2KZebOqz/XnZwGTWwA+FI=;
+	b=vok73JIFwGsEOvyD9+b/pqT1XhxTkQVmkwyIEeu8xcwPm2J05LpUj4pVniWvdyWk0c
+	npUb6S7FSoc+UkpQayy0R+kBrw14dStpp+K2I/n21va6wYzEBUQcxZZSYe9rKS6CSSyd
+	Bh1R+DhwYcAeVKV1klCfIbLEtZ+s4T6ubTOUM=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=GbN6lK404/Vd9xdutFmB3KXxhdvEXyDQfiJRR8wZluVcI8cGynttOIIx3cL6KR4+FI
-	P9URCFxGgJrw7NC2nBxAOMIiEeJvcoYN4bjk0meZaMPyeWKMcnVmuZONOdNUjyLssHtl
-	E5IzmgKFPbCVRQ9UIJGw/zj6ds0ocTohZMSXE=
-Received: by 10.204.7.197 with SMTP id e5mr363983bke.184.1263469332341;
-	Thu, 14 Jan 2010 03:42:12 -0800 (PST)
-Received: from debian.bg45.phnet (125-115.203-62.cust.bluewin.ch
-	[62.203.115.125])
-	by mx.google.com with ESMTPS id 14sm262159bwz.1.2010.01.14.03.42.09
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Thu, 14 Jan 2010 03:42:10 -0800 (PST)
-Message-ID: <4B4F030A.4030105@gmail.com>
-Date: Thu, 14 Jan 2010 12:42:02 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type;
+	b=p5+HZ2o2ZDvQcFb8zVObopHflkB81jrFBBfYXjHX/O4zG91NDIIPX0iGg2w+/JnnrY
+	u6YyQyJhngKFeBsx5sKfQZgClAHfIO3PerLAmolJXBFcbmT3sm5xoxCyLj3Bb8Fc3E7P
+	SqI50OIoLZ74MSHYFmLm1KoyDZMHTQETyWtuw=
 MIME-Version: 1.0
+Received: by 10.220.122.19 with SMTP id j19mr873351vcr.108.1263478688875; Thu, 
+	14 Jan 2010 06:18:08 -0800 (PST)
+In-Reply-To: <d019d53c1001120224o11e3670mb2956a37a21436c4@mail.gmail.com>
+References: <d019d53c1001080813p24f2999as3cfd3af56ef535bc@mail.gmail.com>
+	<d019d53c1001092157l75fd6bf7ta990f2504eb4c0df@mail.gmail.com>
+	<d019d53c1001120224o11e3670mb2956a37a21436c4@mail.gmail.com>
+Date: Thu, 14 Jan 2010 19:48:08 +0530
+Message-ID: <d019d53c1001140618m609ce12buc321c47f314c9967@mail.gmail.com>
+From: BVK Chaitanya <bvk.groups@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <4B4A160B.6010908@gmail.com>
-In-Reply-To: <4B4A160B.6010908@gmail.com>
-X-Enigmail-Version: 0.95.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig32D84CC5C44903CD290DB343"
-X-detected-operating-system: by mx20.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
-	seldom 2.4 (older, 4)
-Subject: Re: [PATCH] Manipulate mbi in abstract way
+Content-Type: text/plain; charset=ISO-8859-1
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [PATC] Unit testing framework adjusted over trunk
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -70,41 +55,18 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 14 Jan 2010 12:31:02 -0000
+X-List-Received-Date: Thu, 14 Jan 2010 14:18:15 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig32D84CC5C44903CD290DB343
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Hi,
 
-Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
-> It cleans up some mess in grub_multiboot and allows easier code sharing=
 
-> with upcomming tagged mbi
->
->  =20
-Reviewed on IRC, tested with Hurd and NetBSD. Comitted
-
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+This has been committed to trunk with some minor changes.  Its been
+reviewed by Vladimir (over IRC).
 
 
 
---------------enig32D84CC5C44903CD290DB343
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
-
-iF4EAREKAAYFAktPAxAACgkQNak7dOguQgkS1wEAprIHXy5POqpJP44nfLDj2oN+
-c0BFV8lZoDpT6ZY7NhsBAKpI85LwW7/0JCqoc/5gca9udOgPr1gxrkcM6OkfHFwQ
-=CjYz
------END PGP SIGNATURE-----
-
---------------enig32D84CC5C44903CD290DB343--
+thanks,
+-- 
+bvk.chaitanya
 
 
