@@ -1,54 +1,58 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NVRm7-0004rB-FC
-	for mharc-grub-devel@gnu.org; Thu, 14 Jan 2010 10:38:19 -0500
+	id 1NVSwz-0008M5-Kh
+	for mharc-grub-devel@gnu.org; Thu, 14 Jan 2010 11:53:37 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NVRm5-0004qH-MR
-	for grub-devel@gnu.org; Thu, 14 Jan 2010 10:38:17 -0500
+	id 1NVSwx-0008L0-U3
+	for grub-devel@gnu.org; Thu, 14 Jan 2010 11:53:35 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NVRm0-0004oC-Rm
-	for grub-devel@gnu.org; Thu, 14 Jan 2010 10:38:17 -0500
-Received: from [199.232.76.173] (port=45916 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NVRm0-0004o7-HN
-	for grub-devel@gnu.org; Thu, 14 Jan 2010 10:38:12 -0500
-Received: from mail-fx0-f228.google.com ([209.85.220.228]:55047)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1NVRm0-0002lG-4n
-	for grub-devel@gnu.org; Thu, 14 Jan 2010 10:38:12 -0500
-Received: by fxm28 with SMTP id 28so16299942fxm.26
-	for <grub-devel@gnu.org>; Thu, 14 Jan 2010 07:38:10 -0800 (PST)
+	id 1NVSwt-0008Is-6s
+	for grub-devel@gnu.org; Thu, 14 Jan 2010 11:53:35 -0500
+Received: from [199.232.76.173] (port=44500 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NVSwt-0008In-0m
+	for grub-devel@gnu.org; Thu, 14 Jan 2010 11:53:31 -0500
+Received: from mx20.gnu.org ([199.232.41.8]:23829)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <gregoire.sutre@gmail.com>)
+	id 1NVSws-00034u-An
+	for grub-devel@gnu.org; Thu, 14 Jan 2010 11:53:30 -0500
+Received: from mail-fx0-f228.google.com ([209.85.220.228])
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <gregoire.sutre@gmail.com>) id 1NVSwr-0007AG-B3
+	for grub-devel@gnu.org; Thu, 14 Jan 2010 11:53:29 -0500
+Received: by fxm28 with SMTP id 28so16382956fxm.26
+	for <grub-devel@gnu.org>; Thu, 14 Jan 2010 08:53:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:x-enigmail-version:content-type;
-	bh=7/TQnPQyZr7GwW0N+tUYCGp23JZxgPEw8g2AtqaXUCE=;
-	b=b6b5dtJ8gqpSJ4oVdC4RpoFQgijF/xi18vtcp4LRESyrcqhalx8D3IokaxjIlgpr5S
-	Nlf+RQ0Vqt8J9AuNrCWmw/z+Ra42wS+kqXn1lAJZrsg98t/KRBjNIZ2c/QQNil77K+yK
-	p3hyBXUcby8RurEJpr4epVZPtfNsUHE/W9GXI=
+	:user-agent:mime-version:to:subject:content-type
+	:content-transfer-encoding;
+	bh=O6x2BbVMRytkkqPeafBMrg/3h7rY3WHGhoCLWaKpt5g=;
+	b=mLaIOeccBHVzkobKrnvuLnx817kKc9TfaxDumue2C2UerzLfEX7gRWj00KblXmSmVY
+	Ju7SDsv6KLgNpEaq7TskAanQyqNSMjm3mCMs6WUDi6PCZWTIKx1nNqhvE8/oWtz5hy6b
+	n8cYSW9f/7T6Pul47Wa43QRE4Uui8Qg2IRcFE=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:user-agent:mime-version:to:subject
-	:x-enigmail-version:content-type;
-	b=h5EHOGRjbTTCeLj28AVfKzWdOXMjg5WhoQWC+P1L3mroLSbMHjmPYR89HVOOAiXZ/Q
-	IFMH19CO2iMf4TAq7UazP3GNbikng/zgPOiFDWH/z0VjZeUiDpsE8X/wx4N/YhEST5g/
-	YWYhM0PYi6bQHXeujQX8vl1Oi5bZ9jjZwEsEk=
-Received: by 10.87.73.4 with SMTP id a4mr1184591fgl.76.1263483490560;
-	Thu, 14 Jan 2010 07:38:10 -0800 (PST)
-Received: from debian.bg45.phnet (125-115.203-62.cust.bluewin.ch
-	[62.203.115.125])
-	by mx.google.com with ESMTPS id l12sm1931291fgb.0.2010.01.14.07.38.09
+	:content-type:content-transfer-encoding;
+	b=fxAG7WpAQbXK7P1P2WgG8wx40udjYJXphnXjCATAoeuyjbJrpGRrAxT9bz+tp/mgrj
+	6HmWF/PY8YXqjA7hQog14IgNTXSUqZJNoxEmZAgtYGsD7+ZbziFVNjLmPRLeNp9RNvMc
+	HEUOSi77nroRFKHdDobniTdJ9AtyE8nZ37uzE=
+Received: by 10.223.13.202 with SMTP id d10mr404436faa.40.1263488007455;
+	Thu, 14 Jan 2010 08:53:27 -0800 (PST)
+Received: from ?147.210.129.1? (laptop-147-210-129-1.labri.fr [147.210.129.1])
+	by mx.google.com with ESMTPS id 15sm461048fxm.6.2010.01.14.08.53.26
 	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Thu, 14 Jan 2010 07:38:10 -0800 (PST)
-Message-ID: <4B4F3A5A.6080103@gmail.com>
-Date: Thu, 14 Jan 2010 16:38:02 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
+	Thu, 14 Jan 2010 08:53:26 -0800 (PST)
+Message-ID: <4B4F4C05.8070003@gmail.com>
+Date: Thu, 14 Jan 2010 17:53:25 +0100
+From: =?ISO-8859-1?Q?Gr=E9goire_Sutre?= <gregoire.sutre@gmail.com>
+User-Agent: Thunderbird 2.0.0.23 (X11/20091027)
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-X-Enigmail-Version: 0.95.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enigA30DCAAD58BCE7C4267C9CC0"
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: [PATCH] Command-line format clarification
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by mx20.gnu.org: GNU/Linux 2.6 (newer, 2)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
+	seldom 2.4 (older, 4)
+Subject: [multiboot] command-line format
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,55 +65,60 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 14 Jan 2010 15:38:17 -0000
+X-List-Received-Date: Thu, 14 Jan 2010 16:53:36 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigA30DCAAD58BCE7C4267C9CC0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Hi,
 
-There is some amount of confusion regarding command line format. I
-propose following clarification:
-=3D=3D=3D modified file 'doc/multiboot.texi'
---- doc/multiboot.texi    2010-01-12 16:49:46 +0000
-+++ doc/multiboot.texi    2010-01-14 15:36:23 +0000
-@@ -707,7 +707,11 @@
- If bit 2 of the @samp{flags} longword is set, the @samp{cmdline} field
- is valid, and contains the physical address of the command line to
- be passed to the kernel. The command line is a normal C-style
--zero-terminated string.
-+zero-terminated string. The exact format of command line is left to
-+OS developpers. General-purpose boot loaders should allow user a complet=
-e
-+control on command line independently of other factors like image name.
-+Boot loaders with specific payload in mind may completely or partially
-generate
-+it algorithmically.
-=20
- If bit 3 of the @samp{flags} is set, then the @samp{mods} fields
- indicate to the kernel what boot modules were loaded along with the
+Vladimir just sent a patch regarding this issue, but I had this long 
+(sorry!) email almost finished already, so here it is.  And this might 
+give more context for Vladimir's email.
 
+As mentioned in a previous thread, I had some problems getting multiboot 
+options recognized by the NetBSD kernel, and this was actually due to 
+the fact that GRUB Legacy implicitly passes the booted file as first 
+argument whereas GRUB 2 doesn't [1].
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+I started a thread on NetBSD's port-i386 mailing list [2] on the format 
+of the multiboot command-line, and the discussion moved towards the 
+change in GRUB regarding the first argument (booted kernel in GRUB 
+Legacy, removed in GRUB 2).  I ended up doing tests with Xen, which is 
+also multiboot-compliant, and Xen also skips the first argument in its 
+command-line parsing code (well, it's a bit more complex, see [3] for 
+details if you're interested).
 
+In the end, it may be the case that most multiboot-compliant kernels out 
+there still assume that the first argument is the booted file name, and 
+skip it without even looking at it.  Do you know of any kernel that does 
+not make this assumption?
 
+There are also other multiboot-compliant boot loaders (e.g. NetBSD's 
+boot loader).  Apart from GRUB 2, do you know of another boot-loader 
+that does not put the booted file name as first argument?
 
---------------enigA30DCAAD58BCE7C4267C9CC0
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+I understand that the specification does not enforce the boot loader to 
+follow a specific command-line format.  And, in a perfect world, 
+developers should follow the specification, disregarding any particular 
+implementation of the specification.  But I guess we don't live in a 
+perfect world ;-)
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
+The reference implementation (GRUB legacy) for the specification led 
+kernel developers to assume a specific command-line format.  And for the 
+sake of backward compatibility, all multiboot command-lines for those 
+kernels should contain the booted file name as first argument.  So why 
+not change the specification in this way, i.e. require that the 
+command-line starts with the booted file name?  I believe that this 
+would merely amount to writing down what most users of the specification 
+had already in mind...
 
-iF4EAREKAAYFAktPOmAACgkQNak7dOguQgksbQD/cFgf+bA8+vacwUXZA85Y8dwG
-9Sx45qDFKZrp1l9y7fEBAMBqRXytUm32KjQymGaFjYeJybsjxOojh8BYa+cpr0Am
-=39FO
------END PGP SIGNATURE-----
+Grégoire
 
---------------enigA30DCAAD58BCE7C4267C9CC0--
+p.s. I guess that there are not many GRUB developers on the NetBSD
+mailing lists, and, for my part, this topic is new...  Feel free to
+intervene :-)
+
+[1] http://lists.gnu.org/archive/html/grub-devel/2010-01/msg00146.html
+[2] http://mail-index.netbsd.org/port-i386/2010/01/09/msg001747.html
+[3] http://mail-index.netbsd.org/port-i386/2010/01/14/msg001768.html
+
 
 
