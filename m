@@ -1,57 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NVoMJ-0000Zv-DD
-	for mharc-grub-devel@gnu.org; Fri, 15 Jan 2010 10:45:11 -0500
+	id 1NVopf-00064Q-3d
+	for mharc-grub-devel@gnu.org; Fri, 15 Jan 2010 11:15:31 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NVoMF-0000Zq-Ju
-	for grub-devel@gnu.org; Fri, 15 Jan 2010 10:45:07 -0500
+	id 1NVopd-00064I-V9
+	for grub-devel@gnu.org; Fri, 15 Jan 2010 11:15:29 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NVoMA-0000Zc-93
-	for grub-devel@gnu.org; Fri, 15 Jan 2010 10:45:06 -0500
-Received: from [199.232.76.173] (port=52029 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NVoM9-0000ZZ-Ts
-	for grub-devel@gnu.org; Fri, 15 Jan 2010 10:45:01 -0500
-Received: from mail-bw0-f215.google.com ([209.85.218.215]:35498)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1NVoM9-0007N8-CY
-	for grub-devel@gnu.org; Fri, 15 Jan 2010 10:45:01 -0500
-Received: by bwz7 with SMTP id 7so718569bwz.26
-	for <grub-devel@gnu.org>; Fri, 15 Jan 2010 07:44:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:x-enigmail-version:content-type;
-	bh=9dRM/2Miq+yzpxhSQndCK9fmTuqbkU7x82b5t2HFp0E=;
-	b=bE8iTq7LZGSrwRSkQWUYW/gE62aB0HmvanFede9qhetNzTNhmiQaWxhbbSU8q20fK0
-	bs5qyW3MhgIlaxWJiWZ26FgMRP8X980cXbpM+BmvUW1WVB2RkQBW7FLICZl9s6VLF5x0
-	KZysDmjF043snQlf/q+OOiQH/SEZGCDR1vUKA=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=EDnG9P4Pl8J+EhWeTS4M5Wyc6eoucwIw8jqWFnCbFNpMSKNz1p9gRt6A1BQpsiVnNw
-	rGnAWsHry21q94Lzk4WapdhyNMKtLKMtabUw8w0Eo1PAtIU4+QkUe15TLjhyYASx7D4U
-	Otrn9dcrn3HeT4O5i9uSt7dm5zm4a1q/bRcUE=
-Received: by 10.204.49.82 with SMTP id u18mr1396156bkf.47.1263570298987;
-	Fri, 15 Jan 2010 07:44:58 -0800 (PST)
-Received: from debian.bg45.phnet (113-93.203-62.cust.bluewin.ch
-	[62.203.93.113])
-	by mx.google.com with ESMTPS id 14sm952271bwz.5.2010.01.15.07.44.57
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Fri, 15 Jan 2010 07:44:57 -0800 (PST)
-Message-ID: <4B508D72.3050508@gmail.com>
-Date: Fri, 15 Jan 2010 16:44:50 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
+	id 1NVopZ-00062l-BA
+	for grub-devel@gnu.org; Fri, 15 Jan 2010 11:15:29 -0500
+Received: from [199.232.76.173] (port=56858 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NVopZ-00062i-8j
+	for grub-devel@gnu.org; Fri, 15 Jan 2010 11:15:25 -0500
+Received: from mx20.gnu.org ([199.232.41.8]:28588)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh-ml@aybabtu.com>) id 1NVopY-0007TO-VT
+	for grub-devel@gnu.org; Fri, 15 Jan 2010 11:15:25 -0500
+Received: from xvm-190-8.ghst.net ([217.70.190.8] helo=aybabtu.com)
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <rmh-ml@aybabtu.com>) id 1NVopX-00030Y-FE
+	for grub-devel@gnu.org; Fri, 15 Jan 2010 11:15:23 -0500
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh-ml@aybabtu.com>) id 1NVopI-0005ID-7e
+	for grub-devel@gnu.org; Fri, 15 Jan 2010 17:15:08 +0100
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh-ml@aybabtu.com>) id 1NVopH-0005mh-Ld
+	for grub-devel@gnu.org; Fri, 15 Jan 2010 17:15:07 +0100
+Date: Fri, 15 Jan 2010 17:15:07 +0100
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Message-ID: <20100115161507.GA22087@thorin>
+References: <4B4F4C05.8070003@gmail.com>
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <4B4F305D.3080200@gmail.com> <4B5080BB.90204@gmail.com>
-In-Reply-To: <4B5080BB.90204@gmail.com>
-X-Enigmail-Version: 0.95.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enigBC84146EB3EC39BA4EBEDC3F"
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Multiboot video support
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <4B4F4C05.8070003@gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by mx20.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
+	seldom 2.4 (older, 4)
+Subject: Re: [multiboot] command-line format
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -64,230 +56,73 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 15 Jan 2010 15:45:08 -0000
+X-List-Received-Date: Fri, 15 Jan 2010 16:15:30 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigBC84146EB3EC39BA4EBEDC3F
-Content-Type: multipart/mixed;
- boundary="------------060606070700080304060807"
-
-This is a multi-part message in MIME format.
---------------060606070700080304060807
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-Vladimir 'phi-coder/phcoder' Serbinenko wrote:
-> Added EGA text support
->  =20
-Non-VBE parts reviewed and comitted. Resending VBE parts.
+On Thu, Jan 14, 2010 at 05:53:25PM +0100, Grégoire Sutre wrote:
 >
->  =20
+> As mentioned in a previous thread, I had some problems getting multiboot  
+> options recognized by the NetBSD kernel, and this was actually due to  
+> the fact that GRUB Legacy implicitly passes the booted file as first  
+> argument whereas GRUB 2 doesn't [1].
+>
+> I started a thread on NetBSD's port-i386 mailing list [2] on the format  
+> of the multiboot command-line, and the discussion moved towards the  
+> change in GRUB regarding the first argument (booted kernel in GRUB  
+> Legacy, removed in GRUB 2).  I ended up doing tests with Xen, which is  
+> also multiboot-compliant, and Xen also skips the first argument in its  
+> command-line parsing code (well, it's a bit more complex, see [3] for  
+> details if you're interested).
+>
+> In the end, it may be the case that most multiboot-compliant kernels out  
+> there still assume that the first argument is the booted file name, and  
+> skip it without even looking at it.  Do you know of any kernel that does  
+> not make this assumption?
 
+Hi Grégoire,
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+This might sound contradictory to you, but we did this change precisely with
+those kernels in mind.  We didn't do this just because we're pedantic when
+reading the spec!  Our goal was to improve support for these situations.  I
+will explain this:
 
+GRUB Legacy used to pass this information implicitly as you point out.  As a
+result, most of these kernels just skip the first parameter, but there are
+also a few (like the kernel of OpenSolaris) which make use of the information
+in it (to find some other files I think).
 
---------------060606070700080304060807
-Content-Type: text/x-diff;
- name="mbivid.diff"
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: inline;
- filename="mbivid.diff"
+The problem we found is that because the file path parameter was implicit,
+user was unable to modify it.  As a result, it became impossible to e.g.
+load kernel of OpenSolaris from one device/path and its associated files
+from somewhere else.  We wanted to provide the best user experience on
+those platforms (Multiboot is our primary target, it's the boot protocol of
+the GNU system and is much more important for GRUB than Linux loaders),
+and this limitation was deemed unacceptable.
 
-=3D=3D=3D added file 'ChangeLog.mbivid'
---- ChangeLog.mbivid	1970-01-01 00:00:00 +0000
-+++ ChangeLog.mbivid	2010-01-15 15:35:51 +0000
-@@ -0,0 +1,9 @@
-+2010-01-14  Vladimir Serbinenko  <phcoder@gmail.com>
-+
-+	VBE multiboot support.
-+
-+	* loader/i386/multiboot_mbi.c (HAS_VBE): New constant.
-+	(grub_multiboot_get_mbi_size) [HAS_VBE]: Account for VBE structures.
-+	(grub_multiboot_make_mbi) [HAS_VBE]: Likewise.
-+	(fill_vbe_info) [HAS_VBE]: New function.
-+	(retrieve_video_parameters) [HAS_VBE]: Call fill_vbe_info.
+With this change, we provided more flexibility.  If users want to retain
+the old protocol, they can still do this.  For example if a kernel just
+ignores first parameter:
 
-=3D=3D=3D modified file 'loader/i386/multiboot.c'
---- loader/i386/multiboot.c	2010-01-15 15:30:57 +0000
-+++ loader/i386/multiboot.c	2010-01-15 15:31:45 +0000
-@@ -20,7 +20,6 @@
- /*
-  *  FIXME: The following features from the Multiboot specification still=
+  multiboot /kernel unused foo bar
 
-  *         need to be implemented:
-- *  - VBE support
-  *  - symbol table
-  *  - drives table
-  *  - ROM configuration table
+Or if it really wants to know the pathname:
 
-=3D=3D=3D modified file 'loader/i386/multiboot_mbi.c'
---- loader/i386/multiboot_mbi.c	2010-01-15 15:30:57 +0000
-+++ loader/i386/multiboot_mbi.c	2010-01-15 15:32:50 +0000
-@@ -35,9 +35,11 @@
- #include <grub/i386/pc/vbe.h>
- #define DEFAULT_VIDEO_MODE "text"
- #define HAS_VGA_TEXT 1
-+#define HAS_VBE 1
- #else
- #define DEFAULT_VIDEO_MODE "auto"
- #define HAS_VGA_TEXT 0
-+#define HAS_VBE 0
- #endif
-=20
- struct module
-@@ -91,6 +93,10 @@
-   return sizeof (struct multiboot_info) + ALIGN_UP (cmdline_size, 4)
-     + modcnt * sizeof (struct multiboot_mod_list) + total_modcmd
-     + ALIGN_UP (sizeof(PACKAGE_STRING), 4) + grub_get_multiboot_mmap_len=
- ()
-+#if HAS_VBE
-+    + sizeof (struct grub_vbe_info_block)
-+    + sizeof (struct grub_vbe_mode_info_block)
-+#endif
-     + 256 * sizeof (struct multiboot_color);
- }
-=20
-@@ -153,6 +159,78 @@
-   return err;
- }
-=20
-+#if HAS_VBE
-+static grub_err_t
-+fill_vbe_info (struct multiboot_info *mbi, grub_uint8_t *ptrorig,
-+	       grub_uint32_t ptrdest, int fill_generic)
-+{
-+  grub_vbe_status_t status;
-+  grub_uint32_t vbe_mode;
-+  void *scratch =3D (void *) GRUB_MEMORY_MACHINE_SCRATCH_ADDR;
-+  struct grub_vbe_mode_info_block *mode_info;
-+   =20
-+  status =3D grub_vbe_bios_get_controller_info (scratch);
-+  if (status !=3D GRUB_VBE_STATUS_OK)
-+    return grub_error (GRUB_ERR_IO, "Can't get controller info.");
-+ =20
-+  mbi->vbe_control_info =3D ptrdest;
-+  grub_memcpy (ptrorig, scratch, sizeof (struct grub_vbe_info_block));
-+  ptrorig +=3D sizeof (struct grub_vbe_info_block);
-+  ptrdest +=3D sizeof (struct grub_vbe_info_block);
-+ =20
-+  status =3D grub_vbe_bios_get_mode (scratch);
-+  vbe_mode =3D *(grub_uint32_t *) scratch;
-+  if (status !=3D GRUB_VBE_STATUS_OK)
-+    return grub_error (GRUB_ERR_IO, "can't get VBE mode");
-+  mbi->vbe_mode =3D vbe_mode;
-+
-+  mode_info =3D (struct grub_vbe_mode_info_block *) ptrorig;
-+  mbi->vbe_mode_info =3D ptrdest;
-+  /* get_mode_info isn't available for mode 3.  */
-+  if (vbe_mode =3D=3D 3)
-+    {
-+      grub_memset (mode_info, 0, sizeof (struct grub_vbe_mode_info_block=
-));
-+      mode_info->memory_model =3D GRUB_VBE_MEMORY_MODEL_TEXT;
-+      mode_info->x_resolution =3D 80;
-+      mode_info->y_resolution =3D 25;
-+    }
-+  else
-+    {
-+      status =3D grub_vbe_bios_get_mode_info (vbe_mode, scratch);
-+      if (status !=3D GRUB_VBE_STATUS_OK)
-+	return grub_error (GRUB_ERR_IO, "can't get mode info");
-+      grub_memcpy (mode_info, scratch,
-+		   sizeof (struct grub_vbe_mode_info_block));
-+    }
-+  ptrorig +=3D sizeof (struct grub_vbe_mode_info_block);
-+  ptrdest +=3D sizeof (struct grub_vbe_mode_info_block);
-+     =20
-+  /* FIXME: retrieve those.  */
-+  mbi->vbe_interface_seg =3D 0;
-+  mbi->vbe_interface_off =3D 0;
-+  mbi->vbe_interface_len =3D 0;
-+ =20
-+  mbi->flags |=3D MULTIBOOT_INFO_VBE_INFO;
-+
-+  if (fill_generic && mode_info->memory_model =3D=3D GRUB_VBE_MEMORY_MOD=
-EL_TEXT)
-+    {
-+      mbi->framebuffer_addr =3D 0xb8000;
-+
-+      mbi->framebuffer_pitch =3D 2 * mode_info->x_resolution;=09
-+      mbi->framebuffer_width =3D mode_info->x_resolution;
-+      mbi->framebuffer_height =3D mode_info->y_resolution;
-+
-+      mbi->framebuffer_bpp =3D 16;
-+
-+      mbi->framebuffer_type =3D MULTIBOOT_FRAMEBUFFER_TYPE_EGA_TEXT;
-+
-+      mbi->flags |=3D MULTIBOOT_INFO_FRAMEBUFFER_INFO;
-+    }
-+
-+  return GRUB_ERR_NONE;
-+}
-+#endif
-+
- static grub_err_t
- retrieve_video_parameters (struct multiboot_info *mbi,
- 			   grub_uint8_t *ptrorig, grub_uint32_t ptrdest)
-@@ -173,8 +251,13 @@
-   grub_video_get_palette (0, ARRAY_SIZE (palette), palette);
-=20
-   driv_id =3D grub_video_get_driver_id ();
-+#if HAS_VGA_TEXT
-+  if (driv_id =3D=3D GRUB_VIDEO_DRIVER_NONE)
-+    return fill_vbe_info (mbi, ptrorig, ptrdest, 1);
-+#else
-   if (driv_id =3D=3D GRUB_VIDEO_DRIVER_NONE)
-     return GRUB_ERR_NONE;
-+#endif
-=20
-   err =3D grub_video_get_info_and_fini (&mode_info, &framebuffer);
-   if (err)
-@@ -222,6 +305,11 @@
-=20
-   mbi->flags |=3D MULTIBOOT_INFO_FRAMEBUFFER_INFO;
-=20
-+#if HAS_VBE
-+  if (driv_id =3D=3D GRUB_VIDEO_DRIVER_VBE)
-+    return fill_vbe_info (mbi, ptrorig, ptrdest, 0);
-+#endif
-+
-   return GRUB_ERR_NONE;
- }
-=20
-@@ -308,6 +396,12 @@
-       grub_print_error ();
-       grub_errno =3D GRUB_ERR_NONE;
-     }
-+#if HAS_VBE
-+  ptrorig +=3D sizeof (struct grub_vbe_info_block);
-+  ptrdest +=3D sizeof (struct grub_vbe_info_block);
-+  ptrorig +=3D sizeof (struct grub_vbe_mode_info_block);
-+  ptrdest +=3D sizeof (struct grub_vbe_mode_info_block);
-+#endif
-=20
-   return GRUB_ERR_NONE;
- }
+  multiboot /kernel /kernel foo bar
 
+One might think that this is an unnecessary burden, but the fact is that
+users generally don't need to type any of this by hand (or even edit grub.cfg
+by hand).  We provide the grub-mkconfig utility which is extensible and can
+support this for a variety of different kernels.  So when someone writes a
+script snippet for kernel of NetBSD or kernel of OpenSolaris (e.g.
+10_knetbsd.in and 10_kopensolaris.in), they can make GRUB add a dummy
+parameter for the kernel to skip (NetBSD's) or a file path for the kernel
+to rely on (OpenSolaris').
 
---------------060606070700080304060807--
+P.S: please forward this message to the relevant NetBSD mailing list(s) if
+you think this is appropiate.  TIA
 
---------------enigBC84146EB3EC39BA4EBEDC3F
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+-- 
+Robert Millan
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
-
-iF4EAREKAAYFAktQjXgACgkQNak7dOguQgkI8QEAosAXxxlPmEn5LnYix1rwMBiw
-7XoaG4+qpClzVYjuHFIBAJManJGisbFpieDAKYjliQyKsMzRLxl7bWCMkLJnQQAE
-=5+7V
------END PGP SIGNATURE-----
-
---------------enigBC84146EB3EC39BA4EBEDC3F--
+  "Be the change you want to see in the world" -- Gandhi
 
 
