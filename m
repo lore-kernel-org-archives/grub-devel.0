@@ -1,46 +1,56 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NVdY6-0001Dk-CV
-	for mharc-grub-devel@gnu.org; Thu, 14 Jan 2010 23:12:38 -0500
+	id 1NVnVr-0000Xo-CF
+	for mharc-grub-devel@gnu.org; Fri, 15 Jan 2010 09:50:59 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NVdY3-0001DD-PR
-	for grub-devel@gnu.org; Thu, 14 Jan 2010 23:12:35 -0500
+	id 1NVnVp-0000Wa-3X
+	for grub-devel@gnu.org; Fri, 15 Jan 2010 09:50:57 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NVdXy-00019u-S3
-	for grub-devel@gnu.org; Thu, 14 Jan 2010 23:12:35 -0500
-Received: from [199.232.76.173] (port=38661 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NVdXy-00019m-OQ
-	for grub-devel@gnu.org; Thu, 14 Jan 2010 23:12:30 -0500
-Received: from mail-qy0-f178.google.com ([209.85.221.178]:50628)
+	id 1NVnVk-0000Vs-Ks
+	for grub-devel@gnu.org; Fri, 15 Jan 2010 09:50:56 -0500
+Received: from [199.232.76.173] (port=53848 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NVnVk-0000Vp-EE
+	for grub-devel@gnu.org; Fri, 15 Jan 2010 09:50:52 -0500
+Received: from mail-bw0-f215.google.com ([209.85.218.215]:44538)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bvk.groups@gmail.com>) id 1NVdXy-0005zr-8p
-	for grub-devel@gnu.org; Thu, 14 Jan 2010 23:12:30 -0500
-Received: by qyk8 with SMTP id 8so310463qyk.24
-	for <grub-devel@gnu.org>; Thu, 14 Jan 2010 20:12:29 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1NVnVj-0008HF-Ib
+	for grub-devel@gnu.org; Fri, 15 Jan 2010 09:50:52 -0500
+Received: by bwz7 with SMTP id 7so660030bwz.26
+	for <grub-devel@gnu.org>; Fri, 15 Jan 2010 06:50:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type;
-	bh=CW0YVdsv/6xzUoI2jUk+ZW0TjgfY+2sSfxNRRJmESNg=;
-	b=CImWrhSKF7sllyAMnBZ30fEDoqvUhCRouyvJCcXYsqmL2H49JOYNpG9+ertAHaaTCC
-	X9NTn4AxaK5n6Uiv9aJBVmDMb4VDlK5aDqlcftYjlPZr4iGCDDH882nQkJ0igF0WmjZh
-	URiqrFYK489VJTuWiyyhCPpb+w/CtUrLqdXOU=
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:x-enigmail-version:content-type;
+	bh=ze/qjrnJ83LA46+snJW+uT9T2omhUDdSMzkHKHL1iCQ=;
+	b=dIjt6HqN/MkzZniVLNr4q91xwtTibfT1ibX8L6mX1qwmIAeT7EYWHcfimika9ds71j
+	E1MiyQ5bUL3LN7KU8T9pgZwgvTZ774s5gtFkU7I6yOIjF0A8OUWCF+DWotUuPDXaqQit
+	4UbHeD5jtLUEaHNOJe8cf+pRVk5Y21QFaoZV8=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=mPk5AZwEW7WmDJ4mJsiPYV+mYgHQHjb4LqRvJL2iULP56WNp6KQCFfwOUP30Gftwzr
-	AIxHbN8HqnYt8d9r6WiYsk3p3kL9ipdqXgleoHuDE51hYKzcRD1ompGbksP3ZuuRZodd
-	8gGr8OtvR4xP2rVhQ9lDbfmNSimmypjXrT9xg=
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	b=DdSQJv3qJJVs8DTOsOk7i9R1PpJtV6KC5ZPoUqPq+8OQGif4Y2QLHRv7aY4gXG1pE1
+	ZUel8efCE9J+M1Ea6eQlAoxU0T/4EuAwjNZqoYNClrfgry2ieW3Jce2aY4h5u1c+bTiw
+	o9lrCLdR4jX/ezq9qvNX4Tj/1Mgj1PkaGiHYw=
+Received: by 10.87.11.25 with SMTP id o25mr64446fgi.23.1263567049387;
+	Fri, 15 Jan 2010 06:50:49 -0800 (PST)
+Received: from debian.bg45.phnet (113-93.203-62.cust.bluewin.ch
+	[62.203.93.113])
+	by mx.google.com with ESMTPS id e11sm4631595fga.4.2010.01.15.06.50.44
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Fri, 15 Jan 2010 06:50:46 -0800 (PST)
+Message-ID: <4B5080BB.90204@gmail.com>
+Date: Fri, 15 Jan 2010 15:50:35 +0100
+From: Vladimir 'phi-coder/phcoder' Serbinenko <phcoder@gmail.com>
+User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
 MIME-Version: 1.0
-Received: by 10.220.89.212 with SMTP id f20mr1735696vcm.92.1263528749170; Thu, 
-	14 Jan 2010 20:12:29 -0800 (PST)
-In-Reply-To: <d019d53c1001082127q43e7064cgc639fda1089f7275@mail.gmail.com>
-References: <d019d53c1001082127q43e7064cgc639fda1089f7275@mail.gmail.com>
-Date: Fri, 15 Jan 2010 09:42:29 +0530
-Message-ID: <d019d53c1001142012g1bbd8b73we637f9d3853e0f1f@mail.gmail.com>
-From: BVK Chaitanya <bvk.groups@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary=001636310789420312047d2c360a
+References: <4B4F305D.3080200@gmail.com>
+In-Reply-To: <4B4F305D.3080200@gmail.com>
+X-Enigmail-Version: 0.95.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enigD4C2A2E393B3D5D7E2713FD2"
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Some tests using unit-testing-framework
+Subject: Re: [PATCH] Multiboot video support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,185 +63,658 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 15 Jan 2010 04:12:35 -0000
+X-List-Received-Date: Fri, 15 Jan 2010 14:50:57 -0000
 
---001636310789420312047d2c360a
-Content-Type: text/plain; charset=ISO-8859-1
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enigD4C2A2E393B3D5D7E2713FD2
+Content-Type: multipart/mixed;
+ boundary="------------080108010700040905040205"
 
-An updated patch for the same is attached.  Its been updated to the
-latest trunk (with unit-testing-framework).
+This is a multi-part message in MIME format.
+--------------080108010700040905040205
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+Added EGA text support
 
 
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
 
--- 
-bvk.chaitanya
 
---001636310789420312047d2c360a
-Content-Type: text/plain; charset=US-ASCII; name="some-testcases.patch.txt"
-Content-Disposition: attachment; filename="some-testcases.patch.txt"
-Content-Transfer-Encoding: base64
-X-Attachment-Id: f_g4ggbo1x1
+--------------080108010700040905040205
+Content-Type: text/x-diff;
+ name="mbivid.diff"
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline;
+ filename="mbivid.diff"
 
-PT09IGFkZGVkIGZpbGUgJ0NoYW5nZUxvZy5zb21lLXRlc3RjYXNlcycKLS0tIENoYW5nZUxvZy5z
-b21lLXRlc3RjYXNlcwkxOTcwLTAxLTAxIDAwOjAwOjAwICswMDAwCisrKyBDaGFuZ2VMb2cuc29t
-ZS10ZXN0Y2FzZXMJMjAxMC0wMS0wOSAwNDo1NjoyNSArMDAwMApAQCAtMCwwICsxLDIyIEBACisy
-MDEwLTAxLTA5ICBCVksgQ2hhaXRhbnlhICA8YnZrQGRib29rPgorCisJQWRkZWQgc29tZSB0ZXN0
-Y2FzZXMuCisKKwkqIHRlc3RzL2dydWJfc2NyaXB0X3ZhcnMxLmluOiBUZXN0Y2FzZSBmb3IgZGlm
-ZmVyZW50IHR5cGVzIG9mCisJdmFyaWFibGUgZXhwYW5zaW9ucyBhbmQgYXJndW1lbnRzLgorCSog
-dGVzdHMvZ3J1Yl9zY3JpcHRfZWNobzEuaW46IExpa2V3aXNlLgorCSogdGVzdHMvZ3J1Yl9zY3Jp
-cHRfZWNob19rZXl3b3Jkcy5pbjogTGlrZXdpc2UuCisKKwkqIHRlc3RzL2dydWJfc2NyaXB0X2Zv
-cjEuaW46IEdSVUIgc2NyaXB0IHRlc3RjYXNlIGZvciBmb3ItbG9vcC4KKworCSogdGVzdHMvZ3J1
-Yl9zY3JpcHRfZnVuY3Rpb25zMS5pbjogR1JVQiBzY3JpcHQgdGVzdGNhc2UgZm9yCisJZnVuY3Rp
-b25zLgorCisJKiB0ZXN0cy9ncnViX3NjcmlwdF9nZXR0ZXh0MS5pbjogR1JVQiBzY3JpcHQgdGVz
-dGNhc2UgZm9yIGdldHRleHQuCisKKwkqIHRlc3RzL2dydWJfc3ByaW50Zi5jOiBXaGl0ZWJveCB0
-ZXN0Y2FzZSBmb3IgZ3J1Yl9zcHJpbnRmCisJcm91dGluZS4KKworCSogY29uZi90ZXN0cy5ybWs6
-IEJ1aWxkIHJ1bGVzIGZvciBhYm92ZSB0ZXN0Y2FzZXMuCisKKwoKPT09IG1vZGlmaWVkIGZpbGUg
-J2NvbmYvdGVzdHMucm1rJwotLS0gY29uZi90ZXN0cy5ybWsJMjAxMC0wMS0xMiAxMDoxOTo0MCAr
-MDAwMAorKysgY29uZi90ZXN0cy5ybWsJMjAxMC0wMS0xNSAwNDowNToxOSArMDAwMApAQCAtMzcs
-MTEgKzM3LDQzIEBACiBjaGVja19TQ1JJUFRTICs9IGV4YW1wbGVfZ3J1Yl9zY3JpcHRfdGVzdAog
-ZXhhbXBsZV9ncnViX3NjcmlwdF90ZXN0X1NPVVJDRVMgPSB0ZXN0cy9leGFtcGxlX2dydWJfc2Ny
-aXB0X3Rlc3QuaW4KIAorIworIyBSdWxlcyBmb3IgcmVhbCB0ZXN0cworIworCitjaGVja19VVElM
-SVRJRVMgKz0gZ3J1Yl9zcHJpbnRmCitncnViX3NwcmludGZfU09VUkNFUyA9IHRlc3RzL2dydWJf
-c3ByaW50Zi5jIGtlcm4vbWlzYy5jIGtlcm4vbGlzdC5jIHRlc3RzL2xpYi90ZXN0LmMgdGVzdHMv
-bGliL3VuaXRfdGVzdC5jCitncnViX3NwcmludGZfQ0ZMQUdTICA9IC1Xbm8tZXJyb3IgLVduby1m
-b3JtYXQKKworY2hlY2tfU0NSSVBUUyArPSBncnViX3NjcmlwdF9lY2hvMQorZ3J1Yl9zY3JpcHRf
-ZWNobzFfU09VUkNFUyA9IHRlc3RzL2dydWJfc2NyaXB0X2VjaG8xLmluCisKK2NoZWNrX1NDUklQ
-VFMgKz0gZ3J1Yl9zY3JpcHRfZWNob19rZXl3b3JkcworZ3J1Yl9zY3JpcHRfZWNob19rZXl3b3Jk
-c19TT1VSQ0VTID0gdGVzdHMvZ3J1Yl9zY3JpcHRfZWNob19rZXl3b3Jkcy5pbgorCitjaGVja19T
-Q1JJUFRTICs9IGdydWJfc2NyaXB0X2ZvcjEKK2dydWJfc2NyaXB0X2ZvcjFfU09VUkNFUyA9IHRl
-c3RzL2dydWJfc2NyaXB0X2ZvcjEuaW4KKworY2hlY2tfU0NSSVBUUyArPSBncnViX3NjcmlwdF9m
-dW5jdGlvbnMxCitncnViX3NjcmlwdF9mdW5jdGlvbnMxX1NPVVJDRVMgPSB0ZXN0cy9ncnViX3Nj
-cmlwdF9mdW5jdGlvbnMxLmluCisKK2NoZWNrX1NDUklQVFMgKz0gZ3J1Yl9zY3JpcHRfdmFyczEK
-K2dydWJfc2NyaXB0X3ZhcnMxX1NPVVJDRVMgPSB0ZXN0cy9ncnViX3NjcmlwdF92YXJzMS5pbgor
-CitjaGVja19TQ1JJUFRTICs9IGdydWJfc2NyaXB0X2dldHRleHQxCitncnViX3NjcmlwdF9nZXR0
-ZXh0MV9TT1VSQ0VTID0gdGVzdHMvZ3J1Yl9zY3JpcHRfZ2V0dGV4dDEuaW4KIAogIyBMaXN0IG9m
-IHRlc3RzIHRvIGV4ZWN1dGUgb24gIm1ha2UgY2hlY2siCiBTQ1JJUFRFRF9URVNUUyAgICA9IGV4
-YW1wbGVfc2NyaXB0ZWRfdGVzdAogU0NSSVBURURfVEVTVFMgICArPSBleGFtcGxlX2dydWJfc2Ny
-aXB0X3Rlc3QKK1NDUklQVEVEX1RFU1RTICAgKz0gZ3J1Yl9zY3JpcHRfZWNobzEKK1NDUklQVEVE
-X1RFU1RTICAgKz0gZ3J1Yl9zY3JpcHRfZWNob19rZXl3b3JkcworU0NSSVBURURfVEVTVFMgICAr
-PSBncnViX3NjcmlwdF9mb3IxCitTQ1JJUFRFRF9URVNUUyAgICs9IGdydWJfc2NyaXB0X2Z1bmN0
-aW9uczEKK1NDUklQVEVEX1RFU1RTICAgKz0gZ3J1Yl9zY3JpcHRfdmFyczEKK1NDUklQVEVEX1RF
-U1RTICAgKz0gZ3J1Yl9zY3JpcHRfZ2V0dGV4dDEKIFVOSVRfVEVTVFMgICAgICAgID0gZXhhbXBs
-ZV91bml0X3Rlc3QKK1VOSVRfVEVTVFMgICAgICAgKz0gZ3J1Yl9zcHJpbnRmCiBGVU5DVElPTkFM
-X1RFU1RTICA9IGV4YW1wbGVfZnVuY3Rpb25hbF90ZXN0Lm1vZAogCiAjIGRlcGVuZGVuY2llcyBi
-ZXR3ZWVuIHRlc3RzIGFuZCB0ZXN0aW5nLXRvb2xzCgo9PT0gbW9kaWZpZWQgZmlsZSAna2Vybi9t
-aXNjLmMnCi0tLSBrZXJuL21pc2MuYwkyMDEwLTAxLTA1IDE1OjI3OjQxICswMDAwCisrKyBrZXJu
-L21pc2MuYwkyMDEwLTAxLTE1IDA0OjAzOjU1ICswMDAwCkBAIC03NDMsNiArNzQzLDcgQEAKIAkg
-ICAgICBjID0gJ3gnOwogCSAgICAgIGxvbmdsb25nZm10IHw9IChzaXplb2YgKHZvaWQgKikgPT0g
-c2l6ZW9mIChsb25nIGxvbmcpKTsKIAkgICAgICAvKiBGYWxsIHRocm91Z2guICovCisJICAgIGNh
-c2UgJ1gnOgogCSAgICBjYXNlICd4JzoKIAkgICAgY2FzZSAndSc6CiAJICAgICAgdW5zaWcgPSAx
-OwoKPT09IGFkZGVkIGZpbGUgJ3Rlc3RzL2dydWJfc2NyaXB0X2VjaG8xLmluJwotLS0gdGVzdHMv
-Z3J1Yl9zY3JpcHRfZWNobzEuaW4JMTk3MC0wMS0wMSAwMDowMDowMCArMDAwMAorKysgdGVzdHMv
-Z3J1Yl9zY3JpcHRfZWNobzEuaW4JMjAxMC0wMS0wOCAxNzo0MDoxMyArMDAwMApAQCAtMCwwICsx
-LDE2IEBACisjISBAYnVpbGRkaXJAL2dydWItc2hlbGwtdGVzdGVyCisKK2Zvbz1iYXIKK2VjaG8g
-JGZvbyAke2Zvb30KK2VjaG8gIiRmb28iICIke2Zvb30iCitlY2hvICckZm9vJyAnJHtmb299Jwor
-ZWNobyBhJGZvb2IgYSR7Zm9vfWIKK2VjaG8gYWIiY2QiZWYkZm9vJ2doJ2lqJHtmb299a2xcIG1u
-XCJvcFwncXJcJHN0XCh1dlw8d3hcPnl6XCkKKworZm9vPWMKK2Jhcj1oCitlY2hvIGUiJGZvbyIk
-e2Jhcn1vCitlIiRmb28iJHtiYXJ9byBoZWxsbyB3b3JsZAorCitmb289ZWNobworJGZvbyAxMjM0
-Cgo9PT0gYWRkZWQgZmlsZSAndGVzdHMvZ3J1Yl9zY3JpcHRfZWNob19rZXl3b3Jkcy5pbicKLS0t
-IHRlc3RzL2dydWJfc2NyaXB0X2VjaG9fa2V5d29yZHMuaW4JMTk3MC0wMS0wMSAwMDowMDowMCAr
-MDAwMAorKysgdGVzdHMvZ3J1Yl9zY3JpcHRfZWNob19rZXl3b3Jkcy5pbgkyMDEwLTAxLTA4IDE3
-OjM5OjQ1ICswMDAwCkBAIC0wLDAgKzEsMyBAQAorIyEgQGJ1aWxkZGlyQC9ncnViLXNoZWxsLXRl
-c3RlcgorCitlY2hvIGlmIHRoZW4gZWxzZSBmaSBmb3IgZG8gZG9uZQoKPT09IGFkZGVkIGZpbGUg
-J3Rlc3RzL2dydWJfc2NyaXB0X2ZvcjEuaW4nCi0tLSB0ZXN0cy9ncnViX3NjcmlwdF9mb3IxLmlu
-CTE5NzAtMDEtMDEgMDA6MDA6MDAgKzAwMDAKKysrIHRlc3RzL2dydWJfc2NyaXB0X2ZvcjEuaW4J
-MjAxMC0wMS0wOCAxNzo0MDo1OCArMDAwMApAQCAtMCwwICsxLDI3IEBACisjISBAYnVpbGRkaXJA
-L2dydWItc2hlbGwtdGVzdGVyCisKK2ZvciB4IGluIG9uZSB0d28gJ3RocmVlIDMnICJmb3VyIDQi
-IGZpdmUgc2l4LTY7IGRvIGVjaG8gJHg7IGRvbmUKKworZm9yIHggaW4gb25lIHR3byAndGhyZWUg
-MycgImZvdXIgNCIgZml2ZSBzaXgtNgorZG8KKwllY2hvICR4Citkb25lCisKK2Zvbz0iMSAyIgor
-Zm9yIHggaW4gYWIke2Zvb31jZDsgZG8gZWNobyAkeDsgZG9uZQorZm9yIHggaW4gImFiJHtmb299
-Y2QiOyBkbyBlY2hvICR4OyBkb25lCisKK2E9Im9uZSB0d28gdGhyZWUiCit5PWZvbworZWNobyAk
-eQorZm9yIHkgaW4gJGE7IGRvCisgICAgZWNobyAkeQorZG9uZQorZWNobyAkeQorCisKK2I9Im9u
-ZSB0d28gdGhyZWUiCitmb3IgeiBpbiAkYjsgZG8KKyAgICBlY2hvICR6Citkb25lCitlY2hvICR6
-Cgo9PT0gYWRkZWQgZmlsZSAndGVzdHMvZ3J1Yl9zY3JpcHRfZnVuY3Rpb25zMS5pbicKLS0tIHRl
-c3RzL2dydWJfc2NyaXB0X2Z1bmN0aW9uczEuaW4JMTk3MC0wMS0wMSAwMDowMDowMCArMDAwMAor
-KysgdGVzdHMvZ3J1Yl9zY3JpcHRfZnVuY3Rpb25zMS5pbgkyMDEwLTAxLTA4IDE3OjQwOjI2ICsw
-MDAwCkBAIC0wLDAgKzEsMTggQEAKKyMhIEBidWlsZGRpckAvZ3J1Yi1zaGVsbC10ZXN0ZXIKKwor
-ZnVuY3Rpb24gZm9vIHsgZWNobyBmb287IH07IGZvbworZnVuY3Rpb24gZm9vMgoreworICAgIGVj
-aG8gZm9vMgorfQorZm9vMgorCitmdW5jdGlvbiBiYXIgeyBlY2hvIG9uZTsgaWYgdHJ1ZTsgdGhl
-biBlY2hvIHllczsgZWxzZSBlY2hvIG5vOyBmaTsgZWNobyBiYXI7IGZvbzsgfTsgYmFyCitmdW5j
-dGlvbiBiYXIKK3sKKyAgICBmb287CisgICAgZm9vMjsKKyAgICBiYXI7Cit9CisKKwoKPT09IGFk
-ZGVkIGZpbGUgJ3Rlc3RzL2dydWJfc2NyaXB0X2dldHRleHQxLmluJwotLS0gdGVzdHMvZ3J1Yl9z
-Y3JpcHRfZ2V0dGV4dDEuaW4JMTk3MC0wMS0wMSAwMDowMDowMCArMDAwMAorKysgdGVzdHMvZ3J1
-Yl9zY3JpcHRfZ2V0dGV4dDEuaW4JMjAxMC0wMS0wOCAxNzo0MDowMiArMDAwMApAQCAtMCwwICsx
-LDQgQEAKKyMhIEBidWlsZGRpckAvZ3J1Yi1zaGVsbC10ZXN0ZXIgLS1tb2R1bGVzPWdldHRleHQK
-KworZ2V0dGV4dCAiaGVsbG8gd29ybGQiCisKCj09PSBhZGRlZCBmaWxlICd0ZXN0cy9ncnViX3Nj
-cmlwdF92YXJzMS5pbicKLS0tIHRlc3RzL2dydWJfc2NyaXB0X3ZhcnMxLmluCTE5NzAtMDEtMDEg
-MDA6MDA6MDAgKzAwMDAKKysrIHRlc3RzL2dydWJfc2NyaXB0X3ZhcnMxLmluCTIwMTAtMDEtMDgg
-MTc6NDE6MDggKzAwMDAKQEAgLTAsMCArMSwxMCBAQAorIyEgQGJ1aWxkZGlyQC9ncnViLXNoZWxs
-LXRlc3RlcgorCit2YXI9Zm9vCitlY2hvICR2YXIKK2VjaG8gIiR2YXIiCitlY2hvICR7dmFyfQor
-ZWNobyAiJHt2YXJ9IgorCisKKwoKPT09IGFkZGVkIGZpbGUgJ3Rlc3RzL2dydWJfc3ByaW50Zi5j
-JwotLS0gdGVzdHMvZ3J1Yl9zcHJpbnRmLmMJMTk3MC0wMS0wMSAwMDowMDowMCArMDAwMAorKysg
-dGVzdHMvZ3J1Yl9zcHJpbnRmLmMJMjAxMC0wMS0wOCAxNzozODo0NCArMDAwMApAQCAtMCwwICsx
-LDE2MiBAQAorI2luY2x1ZGUgPHN0ZGlvLmg+CisjaW5jbHVkZSA8c3RkYXJnLmg+CisjaW5jbHVk
-ZSA8c3RkbGliLmg+CisjaW5jbHVkZSA8c3RyaW5nLmg+CisKKyNpbmNsdWRlIDxncnViL3Rlc3Qu
-aD4KKyNpbmNsdWRlIDxncnViL21pc2MuaD4KKworI2RlZmluZSBURVNUKHR5cGUsZm10LHZhbCkg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICBcCisgIGRvIHsgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIFwKKyAgICBpbnQgcjEsIHIyOyAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgXAorICAgIGNoYXIgYjFbMTAyNF07ICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBcCisgICAgY2hhciBiMlsxMDI0XTsg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIFwKKyAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgXAorICAgIGIxWzBdID0gYjJb
-MF0gPSAnXDAnOyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBcCisgICAgcjEgPSBzcHJp
-bnRmIChiMSwgZm10LCB2YWwpOyAgICAgICAgICAgICAgICAgICAgICAgIFwKKyAgICByMiA9IGdy
-dWJfc3ByaW50ZiAoYjIsIGZtdCwgdmFsKTsgICAgICAgICAgICAgICAgICAgXAorICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBcCisgICAgZ3J1
-Yl90ZXN0X2Fzc2VydCAoc3RyY21wIChiMSwgYjIpID09IDAsICAgICAgICAgICAgIFwKKyAgICAg
-ICAgICAgICAgICAgICAgICAiZm9yIChcIiVzXCIsInR5cGUiKSAiICAgICAgICAgICAgXAorICAg
-ICAgICAgICAgICAgICAgICAgICJyZXN1bHQgc2hvdWxkIGJlIChcIiVzXCIsJWQpICIgICBcCisg
-ICAgICAgICAgICAgICAgICAgICAgImJ1dCBnb3QgKFwiJXNcIiwlZCkiLCAgICAgICAgICAgIFwK
-KyAgICAgICAgICAgICAgICAgICAgICBmbXQsIHZhbCwgYjEsIHIxLCBiMiwgcjIpOyAgICAgICAg
-XAorICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICBcCisgICAgZ3J1Yl90ZXN0X2Fzc2VydCAocjEgPT0gcjIsICAgICAgICAgICAgICAgICAgICAg
-ICAgIFwKKyAgICAgICAgICAgICAgICAgICAgICAiZm9yIChcIiVzXCIsInR5cGUiKSAiICAgICAg
-ICAgICAgXAorICAgICAgICAgICAgICAgICAgICAgICJyZXN1bHQgc2hvdWxkIGJlIChcIiVzXCIs
-JWQpICIgICBcCisgICAgICAgICAgICAgICAgICAgICAgImJ1dCBnb3QgKFwiJXNcIiwlZCkiLCAg
-ICAgICAgICAgIFwKKyAgICAgICAgICAgICAgICAgICAgICBmbXQsIHZhbCwgYjEsIHIxLCBiMiwg
-cjIpOyAgICAgICAgXAorICB9IHdoaWxlICgwKQorCisjZGVmaW5lIEQoZm10LHYpIFRFU1QoIiVk
-IixmbXQsdikKKyNkZWZpbmUgVShmbXQsdikgVEVTVCgiJXUiLGZtdCx2KQorI2RlZmluZSB4KGZt
-dCx2KSBURVNUKCIleCIsZm10LHYpCisjZGVmaW5lIFgoZm10LHYpIFRFU1QoIiVYIixmbXQsdikK
-KyNkZWZpbmUgUChmbXQsdikgVEVTVCgiJXAiLGZtdCx2KQorI2RlZmluZSBTKGZtdCxzKSBURVNU
-KCIlcyIsZm10LHMpCisKK3N0YXRpYyB2b2lkCitzcHJpbnRmX2NoZWNrcyAodm9pZCkKK3sKKyAg
-RCAoIiVkIiwgLTEpOworICBEICgiJWQiLCAwKTsKKyAgRCAoIiVkIiwgMSk7CisgIEQgKCIlNWQi
-LCAtMSk7CisgIEQgKCIlNWQiLCAwKTsKKyAgRCAoIiU1ZCIsIDEpOworICBEICgiJS01ZCIsIC0x
-KTsKKyAgRCAoIiUtNWQiLCAwKTsKKyAgRCAoIiUtNWQiLCAxKTsKKyAgRCAoIiUuNWQiLCAtMSk7
-CisgIEQgKCIlLjVkIiwgMCk7CisgIEQgKCIlLjVkIiwgMSk7CisgIEQgKCIlNS4wZCIsIC0xKTsK
-KyAgRCAoIiU1LjBkIiwgMCk7CisgIEQgKCIlNS4wZCIsIDEpOworICBEICgiJS01LjBkIiwgLTEp
-OworICBEICgiJS01LjBkIiwgMCk7CisgIEQgKCIlLTUuMGQiLCAxKTsKKworICBVICgiJWQiLCAt
-MSk7CisgIFUgKCIlZCIsIDApOworICBVICgiJWQiLCAxKTsKKyAgVSAoIiU1ZCIsIC0xKTsKKyAg
-VSAoIiU1ZCIsIDApOworICBVICgiJTVkIiwgMSk7CisgIFUgKCIlLTVkIiwgLTEpOworICBVICgi
-JS01ZCIsIDApOworICBVICgiJS01ZCIsIDEpOworICBVICgiJS41ZCIsIC0xKTsKKyAgVSAoIiUu
-NWQiLCAwKTsKKyAgVSAoIiUuNWQiLCAxKTsKKyAgVSAoIiU1LjBkIiwgLTEpOworICBVICgiJTUu
-MGQiLCAwKTsKKyAgVSAoIiU1LjBkIiwgMSk7CisgIFUgKCIlLTUuMGQiLCAtMSk7CisgIFUgKCIl
-LTUuMGQiLCAwKTsKKyAgVSAoIiUtNS4wZCIsIDEpOworCisgIHggKCIlZCIsIC0xKTsKKyAgeCAo
-IiVkIiwgMCk7CisgIHggKCIlZCIsIDEpOworICB4ICgiJTVkIiwgLTEpOworICB4ICgiJTVkIiwg
-MCk7CisgIHggKCIlNWQiLCAxKTsKKyAgeCAoIiUtNWQiLCAtMSk7CisgIHggKCIlLTVkIiwgMCk7
-CisgIHggKCIlLTVkIiwgMSk7CisgIHggKCIlLjVkIiwgLTEpOworICB4ICgiJS41ZCIsIDApOwor
-ICB4ICgiJS41ZCIsIDEpOworICB4ICgiJTUuMGQiLCAtMSk7CisgIHggKCIlNS4wZCIsIDApOwor
-ICB4ICgiJTUuMGQiLCAxKTsKKyAgeCAoIiUtNS4wZCIsIC0xKTsKKyAgeCAoIiUtNS4wZCIsIDAp
-OworICB4ICgiJS01LjBkIiwgMSk7CisKKyAgWCAoIiVkIiwgLTEpOworICBYICgiJWQiLCAwKTsK
-KyAgWCAoIiVkIiwgMSk7CisgIFggKCIlNWQiLCAtMSk7CisgIFggKCIlNWQiLCAwKTsKKyAgWCAo
-IiU1ZCIsIDEpOworICBYICgiJS01ZCIsIC0xKTsKKyAgWCAoIiUtNWQiLCAwKTsKKyAgWCAoIiUt
-NWQiLCAxKTsKKyAgWCAoIiUuNWQiLCAtMSk7CisgIFggKCIlLjVkIiwgMCk7CisgIFggKCIlLjVk
-IiwgMSk7CisgIFggKCIlNS4wZCIsIC0xKTsKKyAgWCAoIiU1LjBkIiwgMCk7CisgIFggKCIlNS4w
-ZCIsIDEpOworICBYICgiJS01LjBkIiwgLTEpOworICBYICgiJS01LjBkIiwgMCk7CisgIFggKCIl
-LTUuMGQiLCAxKTsKKworICBQICgiJXAiLCBOVUxMKTsKKyAgUCAoIiVwIiwgc3ByaW50Zl9jaGVj
-a3MpOworCisgIFMgKCIlcyIsIChjaGFyICopIE5VTEwpOworICBTICgiJXMiLCAiYWJjZCIpOwor
-ICBTICgiJTEwcyIsICJhYmNkIik7CisgIFMgKCIlMTAuNXMiLCAiYWJjZGVmZ2giKTsKKyAgUyAo
-IiUxMC41cyIsICJhYiIpOworICBTICgiJTIuNXMiLCAiYSIpOworICBTICgiJTIuNXMiLCAiYWJj
-ZGVmZ2giKTsKKworICBEICgiJTQuMmQiLCAxKTsKKyAgRCAoIiU0LjJkIiwgMTIpOworICBEICgi
-JTQuMmQiLCAxMjMpOworICBEICgiJTQuMmQiLCAxMjM0KTsKKyAgRCAoIiU0LjJkIiwgMTIzNDUp
-OworICBEICgiJTMuM2QiLCAxMik7CisgIEQgKCIlMy4zZCIsIDEyMyk7CisgIEQgKCIlMy4zZCIs
-IDEyMzQpOworICBEICgiJTIuNGQiLCAxMjM0NSk7CisgIEQgKCIlMi40ZCIsIDEyMzQpOworICBE
-ICgiJTIuNGQiLCAxMjMpOworICBEICgiJTIuNGQiLCAxMik7CisgIEQgKCIlMi40ZCIsIDEpOwor
-ICBEICgiJS4wZCIsIDApOworICBEICgiJS4wZCIsIDEpOworCisgIFMgKCIlNC4ycyIsICIxIik7
-CisgIFMgKCIlNC4ycyIsICIxMiIpOworICBTICgiJTQuMnMiLCAiMTIzIik7CisgIFMgKCIlNC4y
-cyIsICIxMjM0Iik7CisgIFMgKCIlNC4ycyIsICIxMjM0NSIpOworICBTICgiJTMuM3MiLCAiMTIi
-KTsKKyAgUyAoIiUzLjNzIiwgIjEyMyIpOworICBTICgiJTMuM3MiLCAiMTIzNCIpOworICBTICgi
-JTIuNHMiLCAiMTIzNDUiKTsKKyAgUyAoIiUyLjRzIiwgIjEyMzQiKTsKKyAgUyAoIiUyLjRzIiwg
-IjEyMyIpOworICBTICgiJTIuNHMiLCAiMTIiKTsKKyAgUyAoIiUyLjRzIiwgIjEiKTsKKworICAv
-KiBhZGQgZmV3IG1vcmUgaGVyZSwgaWYgbmVjZXNzYXJ5ICAqLworfQorCitHUlVCX1VOSVRfVEVT
-VCAoImdydWJfc3ByaW50ZiIsIHNwcmludGZfY2hlY2tzKTsKCg==
---001636310789420312047d2c360a--
+=3D=3D=3D added file 'ChangeLog.mbivid'
+--- ChangeLog.mbivid	1970-01-01 00:00:00 +0000
++++ ChangeLog.mbivid	2010-01-14 14:44:14 +0000
+@@ -0,0 +1,24 @@
++2010-01-14  Vladimir Serbinenko  <phcoder@gmail.com>
++
++	Video multiboot support.
++
++	* include/grub/multiboot.h (grub_multiboot_set_accepts_video):
++	New prototype.
++	* include/grub/video.h (grub_video_driver_id): New type.
++	(grub_video_adapter): New member 'id'. All users updated.
++	(grub_video_get_driver_id): New proto.
++	* include/multiboot.h: Resynced with multiboot specification.
++	* include/multiboot2.h: Likewise.
++	* loader/i386/multiboot.c (UNSUPPORTED_FLAGS): Support video flags.
++	(grub_multiboot): Parse MULTIBOOT_VIDEO_MODE fields.
++	* loader/i386/multiboot_mbi.c (DEFAULT_VIDEO_MODE): New constant.
++	(HAS_VGA_TEXT): Likewise.
++	(HAS_VBE): Likewise.
++	(accepts_video): New variable.
++	(grub_multiboot_set_accepts_video): New function.
++	(grub_multiboot_get_mbi_size): Account for video structures.
++	(set_video_mode): New function.
++	(fill_vbe_info) [HAS_VBE]: Likewise.
++	(retrieve_video_parameters): Likewise.
++	(grub_multiboot_make_mbi): Fill video fields.
++	* video/video.c (grub_video_get_driver_id): New function.
+
+=3D=3D=3D modified file 'include/grub/multiboot.h'
+--- include/grub/multiboot.h	2010-01-10 17:58:18 +0000
++++ include/grub/multiboot.h	2010-01-14 14:26:47 +0000
+@@ -35,6 +35,8 @@
+ void grub_multiboot (int argc, char *argv[]);
+ void grub_module (int argc, char *argv[]);
+=20
++void grub_multiboot_set_accepts_video (int val);
++
+ grub_size_t grub_multiboot_get_mbi_size (void);
+ grub_err_t grub_multiboot_make_mbi (void *orig, grub_uint32_t dest,
+ 				    grub_off_t buf_off, grub_size_t bufsize);
+
+=3D=3D=3D modified file 'include/grub/video.h'
+--- include/grub/video.h	2009-08-14 12:41:58 +0000
++++ include/grub/video.h	2010-01-14 14:22:33 +0000
+@@ -159,10 +159,19 @@
+   grub_uint8_t a; /* Reserved bits value (0-255).  */
+ };
+=20
++typedef enum grub_video_driver_id
++  {
++    GRUB_VIDEO_DRIVER_NONE,
++    GRUB_VIDEO_DRIVER_VBE,
++    GRUB_VIDEO_DRIVER_EFI_UGA,
++    GRUB_VIDEO_DRIVER_EFI_GOP
++  } grub_video_driver_id_t;
++
+ struct grub_video_adapter
+ {
+   /* The video adapter name.  */
+   const char *name;
++  grub_video_driver_id_t id;
+=20
+   /* Initialize the video adapter.  */
+   grub_err_t (*init) (void);
+@@ -310,4 +319,7 @@
+ 				int NESTED_FUNC_ATTR (*hook) (grub_video_adapter_t p,
+ 							      struct grub_video_mode_info *mode_info));
+=20
++grub_video_driver_id_t
++grub_video_get_driver_id (void);
++
+ #endif /* ! GRUB_VIDEO_HEADER */
+
+=3D=3D=3D modified file 'include/multiboot.h'
+--- include/multiboot.h	2010-01-07 19:55:16 +0000
++++ include/multiboot.h	2010-01-15 12:54:32 +0000
+@@ -85,10 +85,12 @@
+ #define MULTIBOOT_INFO_APM_TABLE		0x00000400
+=20
+ /* Is there video information?  */
+-#define MULTIBOOT_INFO_VIDEO_INFO		0x00000800
++#define MULTIBOOT_INFO_VBE_INFO		        0x00000800
++#define MULTIBOOT_INFO_FRAMEBUFFER_INFO	        0x00001000
+=20
+ #ifndef ASM_FILE
+=20
++typedef unsigned char		multiboot_uint8_t;
+ typedef unsigned short		multiboot_uint16_t;
+ typedef unsigned int		multiboot_uint32_t;
+ typedef unsigned long long	multiboot_uint64_t;
+@@ -187,9 +189,43 @@
+   multiboot_uint16_t vbe_interface_seg;
+   multiboot_uint16_t vbe_interface_off;
+   multiboot_uint16_t vbe_interface_len;
++
++  multiboot_uint64_t framebuffer_addr;
++  multiboot_uint32_t framebuffer_pitch;
++  multiboot_uint32_t framebuffer_width;
++  multiboot_uint32_t framebuffer_height;
++  multiboot_uint8_t framebuffer_bpp;
++#define MULTIBOOT_FRAMEBUFFER_TYPE_INDEXED 0
++#define MULTIBOOT_FRAMEBUFFER_TYPE_RGB     1
++#define MULTIBOOT_FRAMEBUFFER_TYPE_EGA_TEXT	2
++  multiboot_uint8_t framebuffer_type;
++  union
++  {
++    struct
++    {
++      multiboot_uint32_t framebuffer_palette_addr;
++      multiboot_uint16_t framebuffer_palette_num_colors;
++    };
++    struct
++    {
++      multiboot_uint8_t framebuffer_red_field_position;
++      multiboot_uint8_t framebuffer_red_mask_size;
++      multiboot_uint8_t framebuffer_green_field_position;
++      multiboot_uint8_t framebuffer_green_mask_size;
++      multiboot_uint8_t framebuffer_blue_field_position;
++      multiboot_uint8_t framebuffer_blue_mask_size;
++    };
++  };
+ };
+ typedef struct multiboot_info multiboot_info_t;
+=20
++struct multiboot_color
++{
++  multiboot_uint8_t red;
++  multiboot_uint8_t green;
++  multiboot_uint8_t blue;
++};
++
+ struct multiboot_mmap_entry
+ {
+   multiboot_uint32_t size;
+
+=3D=3D=3D modified file 'include/multiboot2.h'
+--- include/multiboot2.h	2010-01-07 21:05:25 +0000
++++ include/multiboot2.h	2010-01-15 12:54:48 +0000
+@@ -85,10 +85,12 @@
+ #define MULTIBOOT_INFO_APM_TABLE		0x00000400
+=20
+ /* Is there video information?  */
+-#define MULTIBOOT_INFO_VIDEO_INFO		0x00000800
++#define MULTIBOOT_INFO_VBE_INFO		        0x00000800
++#define MULTIBOOT_INFO_FRAMEBUFFER_INFO	        0x00001000
+=20
+ #ifndef ASM_FILE
+=20
++typedef unsigned char		multiboot_uint8_t;
+ typedef unsigned short		multiboot_uint16_t;
+ typedef unsigned int		multiboot_uint32_t;
+ typedef unsigned long long	multiboot_uint64_t;
+@@ -187,9 +189,43 @@
+   multiboot_uint16_t vbe_interface_seg;
+   multiboot_uint16_t vbe_interface_off;
+   multiboot_uint16_t vbe_interface_len;
++
++  multiboot_uint64_t framebuffer_addr;
++  multiboot_uint32_t framebuffer_pitch;
++  multiboot_uint32_t framebuffer_width;
++  multiboot_uint32_t framebuffer_height;
++  multiboot_uint8_t framebuffer_bpp;
++#define MULTIBOOT_FRAMEBUFFER_TYPE_INDEXED 0
++#define MULTIBOOT_FRAMEBUFFER_TYPE_RGB     1
++#define MULTIBOOT_FRAMEBUFFER_TYPE_EGA_TEXT	2
++  multiboot_uint8_t framebuffer_type;
++  union
++  {
++    struct
++    {
++      multiboot_uint32_t framebuffer_palette_addr;
++      multiboot_uint16_t framebuffer_palette_num_colors;
++    };
++    struct
++    {
++      multiboot_uint8_t framebuffer_red_field_position;
++      multiboot_uint8_t framebuffer_red_mask_size;
++      multiboot_uint8_t framebuffer_green_field_position;
++      multiboot_uint8_t framebuffer_green_mask_size;
++      multiboot_uint8_t framebuffer_blue_field_position;
++      multiboot_uint8_t framebuffer_blue_mask_size;
++    };
++  };
+ };
+ typedef struct multiboot_info multiboot_info_t;
+=20
++struct multiboot_color
++{
++  multiboot_uint8_t red;
++  multiboot_uint8_t green;
++  multiboot_uint8_t blue;
++};
++
+ struct multiboot_mmap_entry
+ {
+   multiboot_uint32_t size;
+
+=3D=3D=3D modified file 'loader/i386/multiboot.c'
+--- loader/i386/multiboot.c	2010-01-14 21:08:31 +0000
++++ loader/i386/multiboot.c	2010-01-15 14:49:11 +0000
+@@ -20,7 +20,6 @@
+ /*
+  *  FIXME: The following features from the Multiboot specification still=
+
+  *         need to be implemented:
+- *  - VBE support
+  *  - symbol table
+  *  - drives table
+  *  - ROM configuration table
+@@ -28,13 +27,11 @@
+  */
+=20
+ /* The bits in the required part of flags field we don't support.  */
+-#define UNSUPPORTED_FLAGS			0x0000fffc
++#define UNSUPPORTED_FLAGS			0x0000fff8
+=20
+ #include <grub/loader.h>
+ #include <grub/machine/loader.h>
+ #include <grub/multiboot.h>
+-#include <grub/machine/init.h>
+-#include <grub/machine/memory.h>
+ #include <grub/cpu/multiboot.h>
+ #include <grub/elf.h>
+ #include <grub/aout.h>
+@@ -90,8 +87,6 @@
+   if (err)
+     return err;
+=20
+-  grub_video_set_mode ("text", NULL);
+-
+   grub_relocator32_boot (grub_multiboot_payload_orig,
+ 			 grub_multiboot_payload_dest,
+ 			 state);
+@@ -235,6 +230,34 @@
+   else if (grub_multiboot_load_elf (file, buffer) !=3D GRUB_ERR_NONE)
+     goto fail;
+=20
++  if (header->flags & MULTIBOOT_VIDEO_MODE)
++    {
++      switch (header->mode_type)
++	{
++	case 1:
++	  grub_env_set ("gfxpayload", "text");
++	  break;
++
++	case 0:
++	  {
++	    char buf[sizeof ("XXXXXXXXXXxXXXXXXXXXXxXXXXXXXXXX,XXXXXXXXXXxXXXXX=
+XXXXX,auto")];
++	    if (header->depth && header->width && header->height)
++	      grub_sprintf (buf, "%dx%dx%d,%dx%d,auto", header->width,
++			    header->height, header->depth, header->width,
++			    header->height);
++	    else if (header->width && header->height)
++	      grub_sprintf (buf, "%dx%d,auto", header->width, header->height);
++	    else
++	      grub_sprintf (buf, "auto");
++
++	    grub_env_set ("gfxpayload", buf);
++	    break;
++	  }
++	}
++    }
++
++  grub_multiboot_set_accepts_video (!!(header->flags & MULTIBOOT_VIDEO_M=
+ODE));
++
+   grub_multiboot_set_bootdev ();
+=20
+   grub_loader_set (grub_multiboot_boot, grub_multiboot_unload, 0);
+
+=3D=3D=3D modified file 'loader/i386/multiboot_mbi.c'
+--- loader/i386/multiboot_mbi.c	2010-01-10 17:58:18 +0000
++++ loader/i386/multiboot_mbi.c	2010-01-15 14:45:03 +0000
+@@ -29,6 +29,18 @@
+ #include <grub/mm.h>
+ #include <grub/misc.h>
+ #include <grub/env.h>
++#include <grub/video.h>
++
++#if defined (GRUB_MACHINE_PCBIOS) || defined (GRUB_MACHINE_COREBOOT) || =
+defined (GRUB_MACHINE_QEMU)
++#include <grub/i386/pc/vbe.h>
++#define DEFAULT_VIDEO_MODE "text"
++#define HAS_VGA_TEXT 1
++#define HAS_VBE 1
++#else
++#define DEFAULT_VIDEO_MODE "auto"
++#define HAS_VGA_TEXT 0
++#define HAS_VBE 0
++#endif
+=20
+ struct module
+ {
+@@ -46,6 +58,13 @@
+ static char *cmdline =3D NULL;
+ static grub_uint32_t bootdev;
+ static int bootdev_set;
++static int accepts_video;
++
++void
++grub_multiboot_set_accepts_video (int val)
++{
++  accepts_video =3D val;
++}
+=20
+ /* Return the length of the Multiboot mmap that will be needed to alloca=
+te
+    our platform's map.  */
+@@ -73,7 +92,12 @@
+ {
+   return sizeof (struct multiboot_info) + ALIGN_UP (cmdline_size, 4)
+     + modcnt * sizeof (struct multiboot_mod_list) + total_modcmd
+-    + ALIGN_UP (sizeof(PACKAGE_STRING), 4) + grub_get_multiboot_mmap_len=
+ ();
++    + ALIGN_UP (sizeof(PACKAGE_STRING), 4) + grub_get_multiboot_mmap_len=
+ ()
++#if HAS_VBE
++    + sizeof (struct grub_vbe_info_block)
++    + sizeof (struct grub_vbe_mode_info_block)
++#endif
++    + 256 * sizeof (struct multiboot_color);
+ }
+=20
+ /* Fill previously allocated Multiboot mmap.  */
+@@ -106,6 +130,189 @@
+   grub_mmap_iterate (hook);
+ }
+=20
++static grub_err_t
++set_video_mode (void)
++{
++  grub_err_t err;
++  const char *modevar;
++
++  if (accepts_video || !HAS_VGA_TEXT)
++    {
++      modevar =3D grub_env_get ("gfxpayload");
++      if (! modevar || *modevar =3D=3D 0)
++	err =3D grub_video_set_mode (DEFAULT_VIDEO_MODE, 0);
++      else
++	{
++	  char *tmp;
++	  tmp =3D grub_malloc (grub_strlen (modevar)
++			     + sizeof (DEFAULT_VIDEO_MODE) + 1);
++	  if (! tmp)
++	    return grub_errno;
++	  grub_sprintf (tmp, "%s;" DEFAULT_VIDEO_MODE, modevar);
++	  err =3D grub_video_set_mode (tmp, 0);
++	  grub_free (tmp);
++	}
++    }
++  else
++    err =3D grub_video_set_mode ("text", 0);
++
++  return err;
++}
++
++#if HAS_VBE
++static grub_err_t
++fill_vbe_info (struct multiboot_info *mbi, grub_uint8_t *ptrorig,
++	       grub_uint32_t ptrdest, int fill_generic)
++{
++  grub_vbe_status_t status;
++  grub_uint32_t vbe_mode;
++  void *scratch =3D (void *) GRUB_MEMORY_MACHINE_SCRATCH_ADDR;
++  struct grub_vbe_mode_info_block *mode_info;
++   =20
++  status =3D grub_vbe_bios_get_controller_info (scratch);
++  if (status !=3D GRUB_VBE_STATUS_OK)
++    return grub_error (GRUB_ERR_IO, "Can't get controller info.");
++ =20
++  mbi->vbe_control_info =3D ptrdest;
++  grub_memcpy (ptrorig, scratch, sizeof (struct grub_vbe_info_block));
++  ptrorig +=3D sizeof (struct grub_vbe_info_block);
++  ptrdest +=3D sizeof (struct grub_vbe_info_block);
++ =20
++  status =3D grub_vbe_bios_get_mode (scratch);
++  vbe_mode =3D *(grub_uint32_t *) scratch;
++  if (status !=3D GRUB_VBE_STATUS_OK)
++    return grub_error (GRUB_ERR_IO, "can't get VBE mode");
++  mbi->vbe_mode =3D vbe_mode;
++
++  mode_info =3D (struct grub_vbe_mode_info_block *) ptrorig;
++  mbi->vbe_mode_info =3D ptrdest;
++  /* get_mode_info isn't available for mode 3.  */
++  if (vbe_mode =3D=3D 3)
++    {
++      grub_memset (mode_info, 0, sizeof (struct grub_vbe_mode_info_block=
+));
++      mode_info->memory_model =3D GRUB_VBE_MEMORY_MODEL_TEXT;
++      mode_info->x_resolution =3D 80;
++      mode_info->y_resolution =3D 25;
++    }
++  else
++    {
++      status =3D grub_vbe_bios_get_mode_info (vbe_mode, scratch);
++      if (status !=3D GRUB_VBE_STATUS_OK)
++	return grub_error (GRUB_ERR_IO, "can't get mode info");
++      grub_memcpy (mode_info, scratch,
++		   sizeof (struct grub_vbe_mode_info_block));
++    }
++  ptrorig +=3D sizeof (struct grub_vbe_mode_info_block);
++  ptrdest +=3D sizeof (struct grub_vbe_mode_info_block);
++     =20
++  /* FIXME: retrieve those.  */
++  mbi->vbe_interface_seg =3D 0;
++  mbi->vbe_interface_off =3D 0;
++  mbi->vbe_interface_len =3D 0;
++ =20
++  mbi->flags |=3D MULTIBOOT_INFO_VBE_INFO;
++
++  if (fill_generic && mode_info->memory_model =3D=3D GRUB_VBE_MEMORY_MOD=
+EL_TEXT)
++    {
++      mbi->framebuffer_addr =3D 0xb8000;
++
++      mbi->framebuffer_pitch =3D 2 * mode_info->x_resolution;=09
++      mbi->framebuffer_width =3D mode_info->x_resolution;
++      mbi->framebuffer_height =3D mode_info->y_resolution;
++
++      mbi->framebuffer_bpp =3D 16;
++
++      mbi->framebuffer_type =3D MULTIBOOT_FRAMEBUFFER_TYPE_EGA_TEXT;
++
++      mbi->flags |=3D MULTIBOOT_INFO_FRAMEBUFFER_INFO;
++    }
++
++  return GRUB_ERR_NONE;
++}
++#endif
++
++static grub_err_t
++retrieve_video_parameters (struct multiboot_info *mbi,
++			   grub_uint8_t *ptrorig, grub_uint32_t ptrdest)
++{
++  grub_err_t err;
++  struct grub_video_mode_info mode_info;
++  void *framebuffer;
++  grub_video_driver_id_t driv_id;
++  struct grub_video_palette_data palette[256];
++
++  err =3D set_video_mode ();
++  if (err)
++    {
++      grub_print_error ();
++      grub_errno =3D GRUB_ERR_NONE;
++    }
++
++  grub_video_get_palette (0, ARRAY_SIZE (palette), palette);
++
++  driv_id =3D grub_video_get_driver_id ();
++#if HAS_VGA_TEXT
++  if (driv_id =3D=3D GRUB_VIDEO_DRIVER_NONE)
++    return fill_vbe_info (mbi, ptrorig, ptrdest, 1);
++#else
++  if (driv_id =3D=3D GRUB_VIDEO_DRIVER_NONE)
++    return GRUB_ERR_NONE;
++#endif
++
++  err =3D grub_video_get_info_and_fini (&mode_info, &framebuffer);
++  if (err)
++    return err;
++
++  mbi->framebuffer_addr =3D (grub_addr_t) framebuffer;
++  mbi->framebuffer_pitch =3D mode_info.pitch;
++
++  mbi->framebuffer_width =3D mode_info.width;
++  mbi->framebuffer_height =3D mode_info.height;
++
++  mbi->framebuffer_bpp =3D mode_info.bpp;
++     =20
++  if (mode_info.mode_type & GRUB_VIDEO_MODE_TYPE_INDEX_COLOR)
++    {
++      struct multiboot_color *mb_palette;
++      unsigned i;
++      mbi->framebuffer_type =3D MULTIBOOT_FRAMEBUFFER_TYPE_INDEXED;
++      mbi->framebuffer_palette_addr =3D ptrdest;
++      mbi->framebuffer_palette_num_colors =3D mode_info.number_of_colors=
+;
++      if (mbi->framebuffer_palette_num_colors > ARRAY_SIZE (palette))
++	mbi->framebuffer_palette_num_colors =3D ARRAY_SIZE (palette);
++      mb_palette =3D (struct multiboot_color *) ptrorig;
++      for (i =3D 0; i < mbi->framebuffer_palette_num_colors; i++)
++	{
++	  mb_palette[i].red =3D palette[i].r;
++	  mb_palette[i].green =3D palette[i].g;
++	  mb_palette[i].blue =3D palette[i].b;
++	}
++      ptrorig +=3D mbi->framebuffer_palette_num_colors
++	* sizeof (struct multiboot_color);
++      ptrdest +=3D mbi->framebuffer_palette_num_colors
++	* sizeof (struct multiboot_color);
++    }
++  else
++    {
++      mbi->framebuffer_type =3D MULTIBOOT_FRAMEBUFFER_TYPE_RGB;
++      mbi->framebuffer_red_field_position =3D mode_info.green_field_pos;=
+
++      mbi->framebuffer_red_mask_size =3D mode_info.green_mask_size;
++      mbi->framebuffer_green_field_position =3D mode_info.green_field_po=
+s;
++      mbi->framebuffer_green_mask_size =3D mode_info.green_mask_size;
++      mbi->framebuffer_blue_field_position =3D mode_info.blue_field_pos;=
+
++      mbi->framebuffer_blue_mask_size =3D mode_info.blue_mask_size;
++    }
++
++  mbi->flags |=3D MULTIBOOT_INFO_FRAMEBUFFER_INFO;
++
++#if HAS_VBE
++  if (driv_id =3D=3D GRUB_VIDEO_DRIVER_VBE)
++    return fill_vbe_info (mbi, ptrorig, ptrdest, 0);
++#endif
++
++  return GRUB_ERR_NONE;
++}
++
+ grub_err_t
+ grub_multiboot_make_mbi (void *orig, grub_uint32_t dest, grub_off_t buf_=
+off,
+ 			 grub_size_t bufsize)
+@@ -117,6 +324,7 @@
+   unsigned i;
+   struct module *cur;
+   grub_size_t mmap_size;
++  grub_err_t err;
+=20
+   if (bufsize < grub_multiboot_get_mbi_size ())
+     return grub_error (GRUB_ERR_OUT_OF_MEMORY, "mbi buffer is too small"=
+);
+@@ -182,6 +390,19 @@
+       mbi->flags |=3D MULTIBOOT_INFO_BOOTDEV;
+     }
+=20
++  err =3D retrieve_video_parameters (mbi, ptrorig, ptrdest);
++  if (err)
++    {
++      grub_print_error ();
++      grub_errno =3D GRUB_ERR_NONE;
++    }
++#if HAS_VBE
++  ptrorig +=3D sizeof (struct grub_vbe_info_block);
++  ptrdest +=3D sizeof (struct grub_vbe_info_block);
++  ptrorig +=3D sizeof (struct grub_vbe_mode_info_block);
++  ptrdest +=3D sizeof (struct grub_vbe_mode_info_block);
++#endif
++
+   return GRUB_ERR_NONE;
+ }
+=20
+
+=3D=3D=3D modified file 'video/efi_gop.c'
+--- video/efi_gop.c	2009-12-24 22:53:05 +0000
++++ video/efi_gop.c	2010-01-14 14:22:33 +0000
+@@ -353,6 +353,7 @@
+ static struct grub_video_adapter grub_video_gop_adapter =3D
+   {
+     .name =3D "EFI GOP driver",
++    .id =3D GRUB_VIDEO_DRIVER_EFI_GOP,
+=20
+     .init =3D grub_video_gop_init,
+     .fini =3D grub_video_gop_fini,
+
+=3D=3D=3D modified file 'video/efi_uga.c'
+--- video/efi_uga.c	2009-12-24 22:53:05 +0000
++++ video/efi_uga.c	2010-01-14 14:22:33 +0000
+@@ -300,6 +300,7 @@
+ static struct grub_video_adapter grub_video_uga_adapter =3D
+   {
+     .name =3D "EFI UGA driver",
++    .id =3D GRUB_VIDEO_DRIVER_EFI_UGA,
+=20
+     .init =3D grub_video_uga_init,
+     .fini =3D grub_video_uga_fini,
+
+=3D=3D=3D modified file 'video/i386/pc/vbe.c'
+--- video/i386/pc/vbe.c	2009-12-24 22:53:05 +0000
++++ video/i386/pc/vbe.c	2010-01-14 14:22:33 +0000
+@@ -557,6 +557,7 @@
+ static struct grub_video_adapter grub_video_vbe_adapter =3D
+   {
+     .name =3D "VESA BIOS Extension Video Driver",
++    .id =3D GRUB_VIDEO_DRIVER_VBE,
+=20
+     .init =3D grub_video_vbe_init,
+     .fini =3D grub_video_vbe_fini,
+
+=3D=3D=3D modified file 'video/video.c'
+--- video/video.c	2009-12-24 22:53:05 +0000
++++ video/video.c	2010-01-14 14:22:33 +0000
+@@ -93,6 +93,14 @@
+   return grub_video_adapter_active->get_info (mode_info);
+ }
+=20
++grub_video_driver_id_t
++grub_video_get_driver_id (void)
++{
++  if (! grub_video_adapter_active)
++    return GRUB_VIDEO_DRIVER_NONE;
++  return grub_video_adapter_active->id;
++}
++
+ /* Get information about active video mode.  */
+ grub_err_t
+ grub_video_get_info_and_fini (struct grub_video_mode_info *mode_info,
+
+
+--------------080108010700040905040205--
+
+--------------enigD4C2A2E393B3D5D7E2713FD2
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.10 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
+
+iF4EAREKAAYFAktQgMMACgkQNak7dOguQgmr4QEAjITrGogfx6RvghSDME2xpynZ
+excALpMRdL2mUHVJQnIA/0Ymg4OucmnO0R829AJ/XF+vANwhlGOVwR2YVx7v9hdx
+=cUF+
+-----END PGP SIGNATURE-----
+
+--------------enigD4C2A2E393B3D5D7E2713FD2--
 
 
