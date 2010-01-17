@@ -1,50 +1,54 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NWWFX-0006u8-I2
-	for mharc-grub-devel@gnu.org; Sun, 17 Jan 2010 09:37:07 -0500
+	id 1NWZSF-0005Ek-DV
+	for mharc-grub-devel@gnu.org; Sun, 17 Jan 2010 13:02:27 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NWWFV-0006sh-Eg
-	for grub-devel@gnu.org; Sun, 17 Jan 2010 09:37:05 -0500
+	id 1NWZSD-0005ES-Lj
+	for grub-devel@gnu.org; Sun, 17 Jan 2010 13:02:25 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NWWFQ-0006pk-Le
-	for grub-devel@gnu.org; Sun, 17 Jan 2010 09:37:05 -0500
-Received: from [199.232.76.173] (port=41670 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NWWFQ-0006pe-GF
-	for grub-devel@gnu.org; Sun, 17 Jan 2010 09:37:00 -0500
-Received: from mx20.gnu.org ([199.232.41.8]:6031)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <ml@isaac.cedarswampstudios.org>)
-	id 1NWWFP-0002C5-Qf
-	for grub-devel@gnu.org; Sun, 17 Jan 2010 09:37:00 -0500
-Received: from nereid.marlboro.edu ([206.192.68.76])
-	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <ml@isaac.cedarswampstudios.org>) id 1NWWFL-0005R8-Vw
-	for grub-devel@gnu.org; Sun, 17 Jan 2010 09:36:56 -0500
-Received: from [192.168.1.102] (71-10-224-192.dhcp.oxfr.ma.charter.com
-	[71.10.224.192]) (Authenticated sender: idupree)
-	by nereid.marlboro.edu (Postfix) with ESMTPSA id C4F11234087;
-	Sun, 17 Jan 2010 09:36:37 -0500 (EST)
-Message-ID: <4B532073.2000706@isaac.cedarswampstudios.org>
-Date: Sun, 17 Jan 2010 09:36:35 -0500
-From: Isaac Dupree <ml@isaac.cedarswampstudios.org>
-User-Agent: Thunderbird 2.0.0.23 (X11/20090817)
+	id 1NWZS9-0005B2-CG
+	for grub-devel@gnu.org; Sun, 17 Jan 2010 13:02:25 -0500
+Received: from [199.232.76.173] (port=35099 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NWZS9-0005Au-3s
+	for grub-devel@gnu.org; Sun, 17 Jan 2010 13:02:21 -0500
+Received: from mail-ew0-f224.google.com ([209.85.219.224]:44708)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <gregoire.sutre@gmail.com>) id 1NWZS8-0007On-Go
+	for grub-devel@gnu.org; Sun, 17 Jan 2010 13:02:20 -0500
+Received: by ewy24 with SMTP id 24so2703710ewy.26
+	for <grub-devel@gnu.org>; Sun, 17 Jan 2010 10:02:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:content-type:content-transfer-encoding;
+	bh=UqulOk4AAdLMSxglYimRPKkyBU5lmfr9I2orTdfYMMg=;
+	b=i/3WicoE/S72oO9tBzm/3YHplNn266XzJQWGyDUFMPR59rlmXBdDw3O4ANuQT7T/rG
+	FF8Hv7NOUG3aanAhkQcStnVBCCW1yYkYHbI9E9QZ4zAOI+2o+47bJl4WjvHDVdbBFAzN
+	7eEZfn4NOOiZgwFEdlDp63W51E+/SUQBmZVYg=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	b=eajkYDHPzIw+I7lqNqb/93mCuf9csIqGgQ7m+5MLqRe4YJlL5WnqbWZM/WxWeORo3A
+	ZYUcthbrQAnMy2LAzxv8VibFEF6XXlKcjl7Jlj6b5KZZUvumVeRsasp8SQ78rYllAOBT
+	coIP86miq/OtJ4ACSjJIR4PW8vYzXl0CXrO64=
+Received: by 10.213.100.131 with SMTP id y3mr5390307ebn.91.1263751338576;
+	Sun, 17 Jan 2010 10:02:18 -0800 (PST)
+Received: from ?192.168.1.111? (c2433-1-88-160-112-182.fbx.proxad.net
+	[88.160.112.182])
+	by mx.google.com with ESMTPS id 24sm5110386eyx.46.2010.01.17.10.02.17
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Sun, 17 Jan 2010 10:02:18 -0800 (PST)
+Message-ID: <4B5350A8.5040108@gmail.com>
+Date: Sun, 17 Jan 2010 19:02:16 +0100
+From: =?UTF-8?B?R3LDqWdvaXJlIFN1dHJl?= <gregoire.sutre@gmail.com>
+User-Agent: Thunderbird 2.0.0.23 (X11/20091027)
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <000001ca9756$fae87380$f0b95a80$@com>
-In-Reply-To: <000001ca9756$fae87380$f0b95a80$@com>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Marlboro-Information: Please contact techsupport@marlboro.edu for more
-	information
-X-Marlboro-MailScanner-ID: C4F11234087.A3B53
-X-Marlboro-MailScanner: clean
-X-Marlboro-SpamCheck: not spam, SpamAssassin (not cached, score=-2.91,
-	required 5.5, autolearn=disabled, ALL_TRUSTED -1.80, BAYES_05 -1.11)
-X-Marlboro-MailScanner-From: ml@isaac.cedarswampstudios.org
-X-Marlboro-MailScanner-Watermark: 1264343798.65075@ULgBmphSJ1W7BzPhIkReyg
-X-detected-operating-system: by mx20.gnu.org: GNU/Linux 2.6 (newer, 3)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
-	seldom 2.4 (older, 4)
-Subject: Re: Trouble booting from a large USB hard drive
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <4B4F4C05.8070003@gmail.com> <20100115161507.GA22087@thorin>
+In-Reply-To: <20100115161507.GA22087@thorin>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [multiboot] command-line format
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -57,28 +61,59 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 17 Jan 2010 14:37:06 -0000
+X-List-Received-Date: Sun, 17 Jan 2010 18:02:25 -0000
 
-Daniel Richard G. wrote:
-> What all but confirmed it for me was an ingenious solution I saw posted 
-> somewhere: an out-of-order partition table. Put the Linux partitions first on 
+Hi Robert,
 
-I accidentally have an out-of-order partition table and I was surprised 
-that such a thing is possible (vs. that everything gets automatically 
-numbered in order).  Nevertheless, it is a useful feature, though not 
-obvious how to control with 'gparted' and the like.  "extended 
-partitions" probably add a bit of complication too.
+Thanks for your detailed explanation, it was really helpful to me.  I 
+understand that for compatibility with some platforms, GRUB must provide 
+a way to specify two potentially different file parameters:
 
-> With all that said, I don't consider this to be a bug in GRUB, and this is not 
-> meant to be taken as a bug report. (I presume grub-pc can't work around such 
-> limitations in the BIOS, because there isn't enough room in the MBR to stuff 
-> in a disk-reading library that makes BIOS disk calls unnecessary.) Rather, I 
-> think it is a corner case of which users should be aware---and perhaps GRUB 
-> and/or the Ubuntu installer could do a better job of warning the user
+(a) the GRUB path to the booted file; this path does not appear in the 
+multiboot command-line.
+(b) the path that shall be passed to the booted file; this path (if any) 
+is the first argument in the multiboot command-line.
 
-if grub-install, which doesn't have code space limitations, could 
-possibly check for it, it would be a great help.  But is it possible for 
-  a running system to check the BIOS like that? (or possible for grub to 
-check somehow on a non-running system in a safe testing sort of manner?)
+However, my first post in this thread was more about the multiboot 
+specification itself.  In light of your explanations, I would re-phrase 
+my suggestion as follows: in the multiboot specification, require that 
+the first argument of the MB command-line be a path to the booted file 
+*in a notation that is specific to the booted kernel*.  Or, if this is 
+too constraining or too confusing, simply ask that the first argument is 
+an informative string that does not contain kernel options (i.e. it can 
+safely be skipped).  This way, the specification would be closer to the 
+reference implementation (GRUB Legacy), and, more importantly, to what 
+multiboot-compliant kernels already *assume* about the format of the 
+command-line (NetBSD, OpenSolaris, Xen, others?).
+
+
+For GRUB 2, this could be implemented by a multiboot command that, by 
+default, behaves as GRUB Legacy, but also offers a way to modify the 
+implicit first argument of the multiboot command-line.  Something like:
+
+multiboot $path[;$ospath] ...
+
+(a) $path is the GRUB path to the booted file.
+(b) $ospath is the path that shall be passed to the booted file.
+
+By default, if there is no ';' in the first argument, $ospath is set to 
+the value that GRUB Legacy would have used.  Maybe a GRUB shell variable 
+`multiboot_ospath' would be better than this ';' marker.
+
+This way, we keep the extra flexibility of having different paths, but 
+we also:
+
+- keep backward compatibility with GRUB Legacy: kernels can still assume 
+that the first argument of the multiboot command-line is not a kernel 
+option.
+- don't force users to repeat the path for kernels that are happy with 
+the way GRUB Legacy worked (all of them except OpenSolaris?).  I agree 
+that this point is of no concern to most users, but in some cases 
+grub-mkconfig does not work (e.g. grub-mkconfig does not support 
+--root-directory at the moment), and some users prefer the flexibility 
+of the command line anyway.
+
+Grégoire
+
 
 
