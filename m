@@ -1,35 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NWK0x-0003q9-Bq
-	for mharc-grub-devel@gnu.org; Sat, 16 Jan 2010 20:33:15 -0500
+	id 1NWRqe-000796-Jo
+	for mharc-grub-devel@gnu.org; Sun, 17 Jan 2010 04:55:08 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NWK0u-0003q1-CJ
-	for grub-devel@gnu.org; Sat, 16 Jan 2010 20:33:12 -0500
+	id 1NWRqc-00078i-Lb
+	for grub-devel@gnu.org; Sun, 17 Jan 2010 04:55:06 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NWK0p-0003kB-6T
-	for grub-devel@gnu.org; Sat, 16 Jan 2010 20:33:12 -0500
-Received: from [199.232.76.173] (port=53787 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NWK0p-0003jz-2z
-	for grub-devel@gnu.org; Sat, 16 Jan 2010 20:33:07 -0500
-Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:43109
-	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <carles@pina.cat>) id 1NWK0o-00025A-A6
-	for grub-devel@gnu.org; Sat, 16 Jan 2010 20:33:06 -0500
-Received: from pinux (82-45-164-87.cable.ubr06.hari.blueyonder.co.uk
-	[82.45.164.87])
-	by mail.pina.cat (Postfix) with ESMTPA id 2F2582894B248
-	for <grub-devel@gnu.org>; Sun, 17 Jan 2010 02:33:03 +0100 (CET)
-Received: by pinux (Postfix, from userid 1000)
-	id A0F9192BD6; Sun, 17 Jan 2010 02:33:01 +0100 (CET)
-Date: Sun, 17 Jan 2010 01:33:01 +0000
-From: Carles Pina i Estany <carles@pina.cat>
-To: grub-devel@gnu.org
-Message-ID: <20100117013301.GA23801@pina.cat>
-MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="k+w/mQv8wyuph6w0"
-Content-Disposition: inline
-User-Agent: Mutt/1.5.20 (2009-06-14)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: keyboard_layouts proof of concept
+	id 1NWRqZ-00077x-0w
+	for grub-devel@gnu.org; Sun, 17 Jan 2010 04:55:06 -0500
+Received: from [199.232.76.173] (port=56397 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NWRqY-00077s-Oy
+	for grub-devel@gnu.org; Sun, 17 Jan 2010 04:55:02 -0500
+Received: from mercav16.na.sas.com ([149.173.6.153]:25409)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <oss@teragram.com>) id 1NWRqY-0004iG-Fx
+	for grub-devel@gnu.org; Sun, 17 Jan 2010 04:55:02 -0500
+X-TM-IMSS-Message-ID: <3deb3fcd00103899@mercav16.na.sas.com>
+Received: from tempo.in.teragram.com ([172.25.89.16]) by mercav16.na.sas.com
+	([10.19.9.246]) with ESMTP (TREND IMSS SMTP Service 7.0;
+	TLS: TLSv1/SSLv3,256bits,AES256-SHA) id 3deb3fcd00103899 ;
+	Sun, 17 Jan 2010 04:25:16 -0500
+Received: from vmw0314.na.sas.com ([10.32.13.105] helo=vmw0314 ident=dgomez)
+	by tempo with esmtp (Exim 4.63) (envelope-from <oss@teragram.com>)
+	id 1NWRNk-0002yl-54; Sun, 17 Jan 2010 04:25:16 -0500
+From: "Daniel Richard G." <oss@teragram.com>
+To: <grub-devel@gnu.org>
+Date: Sun, 17 Jan 2010 04:25:16 -0500
+Organization: Teragram Linguistic Technologies (a division of SAS)
+Message-ID: <000001ca9756$fae87380$f0b95a80$@com>
+X-Mailer: Microsoft Office Outlook 12.0
+Thread-Index: AcqXVvoPSRay+9wRTAucA4v1geKLow==
+Content-Language: en-us
+X-detected-operating-system: by monty-python.gnu.org: Windows 2000 SP4, XP SP1+
+X-Greylist: delayed 1782 seconds by postgrey-1.27 at monty-python;
+	Sun, 17 Jan 2010 04:55:01 EST
+Subject: Trouble booting from a large USB hard drive
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,218 +47,65 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 17 Jan 2010 01:33:12 -0000
+X-List-Received-Date: Sun, 17 Jan 2010 09:55:06 -0000
+
+I recently installed Ubuntu Linux to a 500GB external hard drive, with GRUB2, 
+and at first could not boot the system due to a GRUB "unknown filesystem" 
+error. Resolving this problem led to some interesting revelations that I 
+wanted to share here.
+
+Initially, the hard drive in question was partitioned to have a large (>400GB) 
+FAT32 partition at the beginning. Knowing that Windows would only mount the 
+first partition when the drive was plugged in, I figured this was the way to 
+make the USB drive usable as a data vehicle on non-Linux systems. After that 
+partition came ones for swap, root, and /home.
+
+After installing Ubuntu, and rebooting, I got the GRUB error. This was on an 
+HP laptop; later on, I connected the same drive to a Dell desktop 
+machine---and lo, Ubuntu booted!
+
+I believe that the cause of the problem with the HP laptop was a good 
+ol'-fashioned BIOS barrier (a la "don't put /boot more than 8.4GB/33GB/137GB 
+from the start of the disk"). The laptop was a fairly recent model---an HP 
+EliteBook 6930p---but I'm guessing the code to boot from USB devices didn't 
+have all the LBA workarounds and whatnot that have been standard in IDE/SATA 
+boot code for years.
+
+What all but confirmed it for me was an ingenious solution I saw posted 
+somewhere: an out-of-order partition table. Put the Linux partitions first on 
+the disk, then the big FAT32 partition---but the FAT32 partition is /dev/sdx1, 
+and the Linux partitions are /dev/sdx{2,3,4}. Windows mounts the FAT32 
+partition and ignores the others, just as intended, and Ubuntu boots 
+flawlessly on the HP laptop.
+
+Aside: All this is also covered in a GRUB bug report at
+
+    https://savannah.gnu.org/bugs/?27069
 
 
---k+w/mQv8wyuph6w0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+With all that said, I don't consider this to be a bug in GRUB, and this is not 
+meant to be taken as a bug report. (I presume grub-pc can't work around such 
+limitations in the BIOS, because there isn't enough room in the MBR to stuff 
+in a disk-reading library that makes BIOS disk calls unnecessary.) Rather, I 
+think it is a corner case of which users should be aware---and perhaps GRUB 
+and/or the Ubuntu installer could do a better job of warning the user if the 
+disk layout may lead to that. Beyond that, broader awareness/support/use of 
+out-of-order partition tables [for large USB drives in similar usage 
+scenarios] doesn't seem like a bad idea.
+
+(Which is not to say I'm certain of all this; that it's a BIOS barrier issue 
+is only my hypothesis, consistent with what I've observed. Folks here might be 
+aware of something else that may have been going on.)
 
 
-Hi,
+--Daniel
 
-I've done a test, mainly to get more feedback from you.
-
-Find it attached.
-
-What it does:
-a) It defines a new Kernel symbol to be used from at_keyboard.c and from
-the new module keyboard_layouts.
-
-b) When the new module "wants" it changes the active keyboard_layouts.
-
-Big question:
-* How to deal with USB keyboards? One option would be to add a middle
-layer who receive some Grub key code and layouts are based on this
-level. I have not looked into it yet
-
-(doing some tests I renamed somethiing in the USB module, this is just a
-test to avoid some clashes before)
-
-If the proof of concept approach is the correct one I would define and
-export a structure who would have the keymap and keymap_shift, instead
-of having to export one variable per thing. Plus will be more scalable
-for dead keys.
-
-When this looks fine, my idea is to use the output of ckbcomp to prepare
-the files that will be in /boot/grub/layouts and that Grub (the new
-module) will read easily. Something like grub-mklayouts. 
-
-I will think and implement other fancy things that we would need, like
-changing between keyboards easily. I just want to go step by step and
-maybe have something for trunk soon.
-
-Now (only for some time) and tomorrow I'll be on the IRC, so feel free
-to comment here (better for archiving) or there (better for questions
-and answers).
-
-Thanks,
 
 -- 
-Carles Pina i Estany
-	http://pinux.info
-
---k+w/mQv8wyuph6w0
-Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="keyboard_layouts.patch"
-
-=== modified file 'conf/common.rmk'
---- conf/common.rmk	2010-01-14 14:04:44 +0000
-+++ conf/common.rmk	2010-01-17 01:12:20 +0000
-@@ -647,6 +647,12 @@ gettext_mod_SOURCES = gettext/gettext.c
- gettext_mod_CFLAGS = $(COMMON_CFLAGS)
- gettext_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
-+# For keyboard_layouts.mod
-+pkglib_MODULES += keyboard_layouts.mod
-+keyboard_layouts_mod_SOURCES = keyboard_layouts/keyboard_layouts.c
-+keyboard_layouts_mod_CFLAGS = $(COMMON_CFLAGS)
-+keyboard_layouts_mod_LDFLAGS = $(COMMON_LDFLAGS)
-+
- # Misc.
- pkglib_MODULES += xnu_uuid.mod
- 
-
-=== modified file 'include/grub/term.h'
---- include/grub/term.h	2010-01-09 22:42:17 +0000
-+++ include/grub/term.h	2010-01-17 01:16:32 +0000
-@@ -197,6 +197,7 @@ extern struct grub_term_output *EXPORT_V
- extern struct grub_term_input *EXPORT_VAR(grub_term_inputs_disabled);
- extern struct grub_term_output *EXPORT_VAR(grub_term_outputs);
- extern struct grub_term_input *EXPORT_VAR(grub_term_inputs);
-+extern char *EXPORT_VAR(grub_keyboard_map);
- 
- static inline void
- grub_term_register_input (const char *name __attribute__ ((unused)),
-
-=== modified file 'kern/term.c'
---- kern/term.c	2009-12-27 21:35:40 +0000
-+++ kern/term.c	2010-01-17 01:17:34 +0000
-@@ -30,6 +30,8 @@ struct grub_term_input *grub_term_inputs
- 
- void (*grub_newline_hook) (void) = NULL;
- 
-+char* grub_keyboard_map = NULL;
-+
- /* Put a Unicode character.  */
- void
- grub_putcode (grub_uint32_t code, struct grub_term_output *term)
-
-=== added directory 'keyboard_layouts'
-=== added file 'keyboard_layouts/keyboard_layouts.c'
---- keyboard_layouts/keyboard_layouts.c	1970-01-01 00:00:00 +0000
-+++ keyboard_layouts/keyboard_layouts.c	2010-01-17 01:12:31 +0000
-@@ -0,0 +1,36 @@
-+#include <grub/types.h>
-+#include <grub/misc.h>
-+#include <grub/mm.h>
-+#include <grub/err.h>
-+#include <grub/dl.h>
-+#include <grub/normal.h>
-+#include <grub/file.h>
-+#include <grub/kernel.h>
-+#include <grub/i18n.h>
-+
-+#include <grub/term.h>
-+
-+static grub_err_t
-+grub_cmd_load_keyboardlayout (grub_command_t cmd __attribute__ ((unused)),
-+			      int argc, char **args)
-+{
-+  if (argc != 1)
-+    return grub_error (GRUB_ERR_BAD_ARGUMENT, "usage: load_keyboard layout");
-+
-+  grub_printf ("Load layout %s", args[0]);
-+  
-+  grub_keyboard_map [2] = 'X';	/* '1' is 'X'.  */
-+  return 0;
-+}
-+
-+GRUB_MOD_INIT (keyboard_layouts)
-+{
-+  grub_register_command_p1 ("load_keyboard", grub_cmd_load_keyboardlayout,
-+  			    N_("layout"),
-+			    N_("Set ups the new layout."));
-+}
-+
-+GRUB_MOD_FINI (keyboard_layouts)
-+{
-+  /* TODO: Restore the default layout.  */
-+}
-
-=== modified file 'term/i386/pc/at_keyboard.c'
---- term/i386/pc/at_keyboard.c	2010-01-09 22:42:17 +0000
-+++ term/i386/pc/at_keyboard.c	2010-01-17 00:59:51 +0000
-@@ -22,6 +22,7 @@
- #include <grub/i386/io.h>
- #include <grub/misc.h>
- #include <grub/term.h>
-+#include <grub/mm.h>
- 
- static short at_keyboard_status = 0;
- 
-@@ -40,7 +41,7 @@ static grub_uint8_t led_status;
- #define KEYBOARD_LED_NUM		(1 << 1)
- #define KEYBOARD_LED_CAPS		(1 << 2)
- 
--static char keyboard_map[128] =
-+static char keyboard_map_default[128] =
- {
-   '\0', GRUB_TERM_ESC, '1', '2', '3', '4', '5', '6',
-   '7', '8', '9', '0', '-', '=', GRUB_TERM_BACKSPACE, GRUB_TERM_TAB,
-@@ -213,12 +214,12 @@ grub_at_keyboard_getkey_noblock (void)
- 	break;
-       default:
- 	if (at_keyboard_status & (KEYBOARD_STATUS_CTRL_L | KEYBOARD_STATUS_CTRL_R))
--	  key = keyboard_map[code] - 'a' + 1;
-+	  key = grub_keyboard_map[code] - 'a' + 1;
- 	else if ((at_keyboard_status & (KEYBOARD_STATUS_SHIFT_L | KEYBOARD_STATUS_SHIFT_R))
- 	    && keyboard_map_shift[code])
- 	  key = keyboard_map_shift[code];
- 	else
--	  key = keyboard_map[code];
-+	  key = grub_keyboard_map[code];
- 
- 	if (key == 0)
- 	  grub_dprintf ("atkeyb", "Unknown key 0x%x detected\n", code);
-@@ -279,6 +280,8 @@ static struct grub_term_input grub_at_ke
- GRUB_MOD_INIT(at_keyboard)
- {
-   grub_term_register_input ("at_keyboard", &grub_at_keyboard_term);
-+
-+  grub_keyboard_map = keyboard_map_default;
- }
- 
- GRUB_MOD_FINI(at_keyboard)
-
-=== modified file 'term/usb_keyboard.c'
---- term/usb_keyboard.c	2009-11-23 15:31:54 +0000
-+++ term/usb_keyboard.c	2010-01-16 21:15:46 +0000
-@@ -28,7 +28,7 @@
- #include <grub/time.h>
- 
- 
--static char keyboard_map[128] =
-+static char keyboard_map_usb[128] =
-   {
-     '\0', '\0', '\0', '\0', 'a', 'b', 'c', 'd',
-     'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l',
-@@ -152,11 +152,11 @@ grub_usb_keyboard_checkkey (void)
- 
-   /* Check if the Control or Shift key was pressed.  */
-   if (data[0] & 0x01 || data[0] & 0x10)
--    key = keyboard_map[data[2]] - 'a' + 1;
-+    key = keyboard_map_usb[data[2]] - 'a' + 1;
-   else if (data[0] & 0x02 || data[0] & 0x20)
-     key = keyboard_map_shift[data[2]];
-   else
--    key = keyboard_map[data[2]];
-+    key = keyboard_map_usb[data[2]];
- 
-   if (key == 0)
-     grub_printf ("Unknown key 0x%x detected\n", data[2]);
+Daniel Richard G. || danielg@teragram.com || Software Developer
+Teragram Linguistic Technologies (a division of SAS)
+http://www.teragram.com/
 
 
---k+w/mQv8wyuph6w0--
 
 
