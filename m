@@ -1,54 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NWgJc-0006ty-7t
-	for mharc-grub-devel@gnu.org; Sun, 17 Jan 2010 20:22:00 -0500
+	id 1NWgpR-0001TZ-GD
+	for mharc-grub-devel@gnu.org; Sun, 17 Jan 2010 20:54:53 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NWgJa-0006sp-6o
-	for grub-devel@gnu.org; Sun, 17 Jan 2010 20:21:58 -0500
+	id 1NWgpQ-0001Se-4B
+	for grub-devel@gnu.org; Sun, 17 Jan 2010 20:54:52 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NWgJV-0006qT-R5
-	for grub-devel@gnu.org; Sun, 17 Jan 2010 20:21:57 -0500
-Received: from [199.232.76.173] (port=50122 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NWgJV-0006qM-K3
-	for grub-devel@gnu.org; Sun, 17 Jan 2010 20:21:53 -0500
-Received: from mail-ew0-f224.google.com ([209.85.219.224]:39830)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <gregoire.sutre@gmail.com>) id 1NWgJV-0000e3-9L
-	for grub-devel@gnu.org; Sun, 17 Jan 2010 20:21:53 -0500
-Received: by ewy24 with SMTP id 24so2996178ewy.26
-	for <grub-devel@gnu.org>; Sun, 17 Jan 2010 17:21:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=f5aQ3pU6TRz9zYGH6Thd+lO0sVR7lrI8+zpuZWUZOdI=;
-	b=w05vmxS3XA4kwryElIqwthTV6dJSWahokHiRNmDtQRz5EJp52RQu14ic+NUJ6k32Gr
-	qpcMy/LY/ZShQmJlOO1NFW1rxaMWO3trFWLV2J8G5Qv+V+P0bCwXY28t+mm4m8dlZAAV
-	05NXIgr/sQLE6bb27LT77STQhYVIXD1cVhROE=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=lpjkPEkbA0Z7WfNUXCrPj8EUZR/UhEho5fsMF0HCFDPjn6/OiMJ1EN/E90t7PrB1zU
-	KyqZp1cPaMzyCH+2lWidPK60qu/OtnBoSUw6og7yPCGsMRj9GRG3KWR5ir2y5FWVPjeF
-	ghzVpH6eiyxJxVniR4vPGCYcI3/QYSZWNTcww=
-Received: by 10.213.50.76 with SMTP id y12mr2313823ebf.39.1263777711838;
-	Sun, 17 Jan 2010 17:21:51 -0800 (PST)
-Received: from ?192.168.1.50? (c2433-1-88-160-112-182.fbx.proxad.net
-	[88.160.112.182])
-	by mx.google.com with ESMTPS id 7sm5047919eyg.1.2010.01.17.17.21.50
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Sun, 17 Jan 2010 17:21:51 -0800 (PST)
-Message-ID: <4B53B7AE.3020006@gmail.com>
-Date: Mon, 18 Jan 2010 02:21:50 +0100
-From: =?ISO-8859-1?Q?Gr=E9goire_Sutre?= <gregoire.sutre@gmail.com>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20090707)
-MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <000001ca9756$fae87380$f0b95a80$@com>
-In-Reply-To: <000001ca9756$fae87380$f0b95a80$@com>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Trouble booting from a large USB hard drive
+	id 1NWgpL-0001Pq-G4
+	for grub-devel@gnu.org; Sun, 17 Jan 2010 20:54:51 -0500
+Received: from [199.232.76.173] (port=35996 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NWgpL-0001Pk-CN
+	for grub-devel@gnu.org; Sun, 17 Jan 2010 20:54:47 -0500
+Received: from mercav16.na.sas.com ([149.173.6.153]:3066)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <oss@teragram.com>) id 1NWgpK-0005zt-VO
+	for grub-devel@gnu.org; Sun, 17 Jan 2010 20:54:47 -0500
+X-TM-IMSS-Message-ID: <4175191400105f27@mercav16.na.sas.com>
+Received: from tempo.in.teragram.com ([172.25.89.16]) by mercav16.na.sas.com
+	([10.19.9.246]) with ESMTP (TREND IMSS SMTP Service 7.0;
+	TLS: TLSv1/SSLv3,256bits,AES256-SHA) id 4175191400105f27 ;
+	Sun, 17 Jan 2010 20:54:43 -0500
+Received: from vmw0314.na.sas.com ([10.32.13.105] helo=vmw0314 ident=dgomez)
+	by tempo with esmtp (Exim 4.63) (envelope-from <oss@teragram.com>)
+	id 1NWgpG-0007ZL-Qb
+	for grub-devel@gnu.org; Sun, 17 Jan 2010 20:54:42 -0500
+From: "Daniel Richard G." <oss@teragram.com>
+To: "'The development of GNU GRUB'" <grub-devel@gnu.org>
+References: <000001ca9756$fae87380$f0b95a80$@com>	<4B532073.2000706@isaac.cedarswampstudios.org>	<000701ca97b5$f39bcff0$dad36fd0$@com>
+	<20100118000715.GT5847@riva.ucam.org>
+In-Reply-To: <20100118000715.GT5847@riva.ucam.org>
+Date: Sun, 17 Jan 2010 20:54:42 -0500
+Organization: Teragram Linguistic Technologies (a division of SAS)
+Message-ID: <000e01ca97e1$3406ff30$9c14fd90$@com>
+X-Mailer: Microsoft Office Outlook 12.0
+Thread-Index: AcqX0mNlQWfTRZwFQNSN671gy4Sd8QAASmVg
+Content-Language: en-us
+X-detected-operating-system: by monty-python.gnu.org: Windows 2000 SP4, XP SP1+
+Subject: RE: Trouble booting from a large USB hard drive
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,28 +49,92 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 18 Jan 2010 01:21:58 -0000
+X-List-Received-Date: Mon, 18 Jan 2010 01:54:52 -0000
 
-Daniel Richard G. wrote:
+Colin Watson wrote:
+>
+> Unfortunately, I rather suspect that the very problem
+> being addressed
+> there means that we won't be able to implement your
+> idea automatically.
+> Artificially renumbering the partitions of an existing
+> operating system
+> while installing Ubuntu would be likely to break that
+> operating system
+> in many cases (as a convenient simple example,
+> consider a Unix-based
+> system referring to that partition in /etc/fstab using
+> traditional
+> device names rather than UUIDs), and we have no way I
+> can imagine to
+> tell whether that's going to be the case or not.
 
-> Knowing that Windows would only mount the 
-> first partition when the drive was plugged in
+I was just thinking of the narrow case of a new partition table, perhaps 
+narrowed even further to USB drives (unless there's an advantage to the odd 
+order with IDE/SATA/SCSI disks). If the user is only modifying an existing 
+table, I agree that the numbering shouldn't be touched.
 
-Does this only apply to external hard drives?  I've always put Linux as 
-my first partition on my single hard drive without any problem (now it's 
-with XP, but AFAIR also with 98SE before).  I mean first partition both 
-``logically'' and ``physically'', e.g. what I have now is:
+> There are many
+> different possible BIOS limitations (see
+> http://tldp.org/HOWTO/Large-Disk-HOWTO-4.html) and I
+> doubt that we can
+> sensibly warn about all of them or even necessarily
+> evaluate accurately
+> which is the most likely.
 
-    Device Boot      Start         End      Blocks   Id  System
-/dev/sda1   *           1        2611    20972826   83  Linux
-/dev/sda2            2612        4569    15727635    7  HPFS/NTFS
+Well, the most recent barrier (aside from the one at 2TiB that's just around 
+the corner) of 137GB dates back to 2001... I suppose you could check the BIOS 
+release date via DMI and warn about smaller limits if it's anywhere near that 
+old. Are machines of this vintage even a worthwhile concern? I thought I'd 
+read somewhere that not even overseas digital-divide charities will bother 
+with such hardware.
 
-And if I remember right, the Windows installer (booting from a windows 
-install CD) had the bad habit of renumbering the primary partitions if 
-their logical order was not consistent with their physical order.  At 
-least it did it once, and I've never played with out-of-order partition 
-tables since ;-)
+> GRUB might be able to avoid the problem you describe
+> by using ata.mod,
+> provided that its core.img is embedded just before the
+> first partition,
+> as recommended, rather than being installed in a
+> partition boot record
+> past the BIOS barrier.
 
-Grégoire
+This isn't the norm? Was I wrong about there not being enough space before the 
+first partition to store non-BIOS disk-reading routines? This wasn't the case 
+with the Karmic install, so I presumed there wasn't a way to do it.
+
+> For all kinds of reasons, I would love to have a way
+> to detect these
+> kinds of BIOS limitation in software, but I've never
+> found a sensible
+> way to do it.  The best suggestion I've heard is to
+> read the BIOS
+> software version using DMI or similar and then check
+> it against some
+> kind of giant database, but I don't have the resources
+> (time or
+> expertise, really) to build up such a database, and I
+> don't even know
+> whether BIOS version numbering is reliable enough to
+> make it practical.
+
+And it's somewhat moot anyway, since disks can be moved between systems 
+(though this is less likely with fixed disks, of course). I'm thinking the 
+reasonable thing to do would be to show a warning if /boot is beyond 137GB (or 
+maybe 33GB? 8.4GB?) on a USB disk unconditionally, and maybe on fixed disks if 
+the BIOS is detected as being older than a certain date (much as how the 
+kernel doesn't use ACPI if the BIOS predates 2000/2001).
+
+Beyond that, having the partitioner support out-of-order numbering would be 
+great, though I don't see an obvious way of doing it in the 
+manual-partitioning dialog. It would be easier to support it as a canned 
+layout option, perhaps available only for USB disks. But I also like to have a 
+separate /home, and that means manual partitioning, so....
+
+(I'll be happy to file a wishlist bug report against ubuntu-installer if we 
+can figure what would be reasonable for it to do.)
+
+
+--Daniel
+
+
 
 
