@@ -1,42 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NWw90-0003EJ-UP
-	for mharc-grub-devel@gnu.org; Mon, 18 Jan 2010 13:16:06 -0500
+	id 1NWxET-0008A4-PX
+	for mharc-grub-devel@gnu.org; Mon, 18 Jan 2010 14:25:49 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NWw8z-0003DZ-8x
-	for grub-devel@gnu.org; Mon, 18 Jan 2010 13:16:05 -0500
+	id 1NWxEQ-00088A-NV
+	for grub-devel@gnu.org; Mon, 18 Jan 2010 14:25:46 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NWw8u-0003BC-Ak
-	for grub-devel@gnu.org; Mon, 18 Jan 2010 13:16:04 -0500
-Received: from [199.232.76.173] (port=49030 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NWw8u-0003B5-5l
-	for grub-devel@gnu.org; Mon, 18 Jan 2010 13:16:00 -0500
-Received: from mercav16.na.sas.com ([149.173.6.153]:52492)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <oss@teragram.com>) id 1NWw8t-00052u-OT
-	for grub-devel@gnu.org; Mon, 18 Jan 2010 13:15:59 -0500
-X-TM-IMSS-Message-ID: <44f76e1a00110071@mercav16.na.sas.com>
-Received: from tempo.in.teragram.com ([172.25.89.16]) by mercav16.na.sas.com
-	([10.19.9.246]) with ESMTP (TREND IMSS SMTP Service 7.0;
-	TLS: TLSv1/SSLv3,256bits,AES256-SHA) id 44f76e1a00110071 ;
-	Mon, 18 Jan 2010 13:15:57 -0500
-Received: from vmw0314.na.sas.com ([10.32.13.105] helo=vmw0314 ident=dgomez)
-	by tempo with esmtp (Exim 4.63) (envelope-from <oss@teragram.com>)
-	id 1NWw8q-0002eA-Mp
-	for grub-devel@gnu.org; Mon, 18 Jan 2010 13:15:56 -0500
-From: "Daniel Richard G." <oss@teragram.com>
-To: "'The development of GNU GRUB'" <grub-devel@gnu.org>
-References: <000001ca9756$fae87380$f0b95a80$@com>	<4B532073.2000706@isaac.cedarswampstudios.org>	<000701ca97b5$f39bcff0$dad36fd0$@com>	<20100118000715.GT5847@riva.ucam.org>	<000e01ca97e1$3406ff30$9c14fd90$@com>
-	<20100118123813.GU5847@riva.ucam.org>
-In-Reply-To: <20100118123813.GU5847@riva.ucam.org>
-Date: Mon, 18 Jan 2010 13:15:56 -0500
-Organization: Teragram Linguistic Technologies (a division of SAS)
-Message-ID: <001001ca986a$4790fcc0$d6b2f640$@com>
-X-Mailer: Microsoft Office Outlook 12.0
-Thread-Index: AcqYO5vtQQC9Una+T9++fGS3t2/h7AAJr2tQ
-Content-Language: en-us
-X-detected-operating-system: by monty-python.gnu.org: Windows 2000 SP4, XP SP1+
-Subject: RE: Trouble booting from a large USB hard drive
+	id 1NWxEL-00084p-8n
+	for grub-devel@gnu.org; Mon, 18 Jan 2010 14:25:46 -0500
+Received: from [199.232.76.173] (port=54423 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NWxEL-00084g-2Y
+	for grub-devel@gnu.org; Mon, 18 Jan 2010 14:25:41 -0500
+Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:54358
+	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <carles@pina.cat>) id 1NWxEJ-0001eB-Sd
+	for grub-devel@gnu.org; Mon, 18 Jan 2010 14:25:40 -0500
+Received: from pinux (82-45-164-87.cable.ubr06.hari.blueyonder.co.uk
+	[82.45.164.87])
+	by mail.pina.cat (Postfix) with ESMTPA id A406B2894B248
+	for <grub-devel@gnu.org>; Mon, 18 Jan 2010 20:25:38 +0100 (CET)
+Received: by pinux (Postfix, from userid 1000)
+	id B805015588; Mon, 18 Jan 2010 20:25:37 +0100 (CET)
+Date: Mon, 18 Jan 2010 19:25:37 +0000
+From: Carles Pina i Estany <carles@pina.cat>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Message-ID: <20100118192537.GA14242@pina.cat>
+References: <20100118001016.GA12122@pina.cat> <4B54600A.4050904@gmail.com>
+	<20100118135335.GA28365@pinux.info> <4B547786.7050509@gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <4B547786.7050509@gmail.com>
+User-Agent: Mutt/1.5.20 (2009-06-14)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: keyboard layout patches
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,80 +45,66 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 18 Jan 2010 18:16:05 -0000
-
-Colin Watson wrote:
->
-> Unfortunately it seems that often even recent machines
-> suffer from them.
-> The date doesn't appear to be a good guideline.
-
-BIOS barriers for IDE/SATA/SCSI disks, still? Nine years on since 137GB?
-
-Now that's just laziness...
-
-> I believe, but am not sure, that ata.mod is not quite
-> stable enough for
-> universal use yet.  If it were I imagine we'd be using
-> it instead of
-> biosdisk.mod.
->
-> I don't believe there's room for both methods at once,
-> but one or the
-> other should just about fit.
-
-There's also the need to interface with the USB bus. If all that can be 
-squeezed in before the first partition, then heck, this whole issue goes away.
-
-> I just have no idea even how to assess what is
-> reasonable to warn about
-> here, and am reluctant to make changes based on
-> guesswork.  I also
-> really, *really* don't want to scare people into
-> attempting to make
-> complicated and perhaps even risky partitioning
-> changes when in fact
-> their BIOS would support their current layout just
-> fine.  This is why
-> I've never done anything about this problem, although
-> it and its friends
-> have been around for some time.
-
-For that reason, I would lean toward only doing it for USB disks (and only 
-then for new partition tables). Aside from those being inherently mobile, an 
-installation of Ubuntu to a USB disk can be presumed to be a "portable 
-desktop" use case (the larger cousin of the live-desktop thumbdrive scenario), 
-and guiding the user toward a partition layout that is compatible with some 
-least-common-denominator BIOS would be to their benefit.
-
-Consider a traveler, hooking up their trusty USB-based Ubuntu system to a 
-hotel PC in Tijuana, booting it up, and getting the "unknown filesystem" 
-error...
-
-> I'd much rather do this in manual partitioning.
-> Canned layout options
-> are highly contended and I want to reserve them only
-> for the most
-> important and widespread options.
-
-Okay. It'll take some thinking to figure out what widget(s) would best expose 
-that functionality.
-
-> I'm not sure what's reasonable yet, but feel free to
-> file a wishlist bug
-> on the partman-base package in Ubuntu for some kind of
-> way to renumber
-> partitions.  If you referenced this thread, that would
-> be good for when
-> we come back to this in the future (as I'm not sure
-> I'll be able to
-> attend to this straight away).
-
-Okay, I'll put something together for that.
+X-List-Received-Date: Mon, 18 Jan 2010 19:25:47 -0000
 
 
---Daniel
+Hi,
 
+On Jan/18/2010, Vladimir '??-coder/phcoder' Serbinenko wrote:
+> Carles Pina i Estany wrote:
 
+> > Actually if prefix (that it's a variable) is "/" then args[0] acts as a
+> > filename.  Would be like "///test/filename" and it's a valid directory.
+> >
+> >   
+> Perhaps we should remove prefix variables altogether.
+
+I understand that you mean that the user would type:
+
+load_keyboard /boot/grub/layouts/es
+right? (in the shell or the config file)
+
+Comments on this?
+
+(I don't like it, I would even prefer to have the prefix hardcoded or
+like it's now)
+
+> >> Can you think of a way to restoring keyboard map to English?
+> >>     
+> >
+> > unloading the module restores the original keyboard (so, English one). I save
+> > the original one when the module is loaded.
+> >
+> >   
+> I mean imagine that you're in a face to a grub with klingon keyboard
+> how would you find your way out?
+
+Klingon is my primary layout! :-)
+
+I have different things to say and we could discuss quite long, but
+let's jump to the ideas:
+
+a) very short term: what about to register a command to "something"
+(like "1234", numbers doesn't usually change between keyboard, right? or
+"**" for the keypad -I should check that it works, but would fix if it
+doesn't) that reverts to English?
+
+b) medium term: as you suggested some days ago on IRC: Shift+Shift, or
+Ctrl+Shift or something like this reverts to English.
+
+I'm not sure about the infrastructure needed for b)
+
+> Also keyboard_layouts is pretty small. Perhaps we can just make
+> *_keyboard depend on it and put US keyboard into it as default and shave
+> some complexity this way
+
+How it would work in rescue mode and at_keyboard? I mean, extreme cases
+that Grub for some reason could not reach the keyboard layout file.
+
+The complexitity that we save is very reduced.
+
+-- 
+Carles Pina i Estany
+	http://pinux.info
 
 
