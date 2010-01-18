@@ -1,43 +1,56 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NWqsE-0000yU-TJ
-	for mharc-grub-devel@gnu.org; Mon, 18 Jan 2010 07:38:26 -0500
+	id 1NWrWv-0007wm-NT
+	for mharc-grub-devel@gnu.org; Mon, 18 Jan 2010 08:20:29 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NWqsD-0000xe-5H
-	for grub-devel@gnu.org; Mon, 18 Jan 2010 07:38:25 -0500
+	id 1NWrWt-0007vR-8Z
+	for grub-devel@gnu.org; Mon, 18 Jan 2010 08:20:27 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NWqs8-0000vG-8j
-	for grub-devel@gnu.org; Mon, 18 Jan 2010 07:38:24 -0500
-Received: from [199.232.76.173] (port=35154 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NWqs8-0000vA-3d
-	for grub-devel@gnu.org; Mon, 18 Jan 2010 07:38:20 -0500
-Received: from smarthost02.mail.zen.net.uk ([212.23.3.141]:57757)
+	id 1NWrWo-0007rv-JP
+	for grub-devel@gnu.org; Mon, 18 Jan 2010 08:20:26 -0500
+Received: from [199.232.76.173] (port=39264 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NWrWo-0007rl-F4
+	for grub-devel@gnu.org; Mon, 18 Jan 2010 08:20:22 -0500
+Received: from mail-bw0-f219.google.com ([209.85.218.219]:61880)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <cjwatson@ubuntu.com>) id 1NWqs7-0003f2-2f
-	for grub-devel@gnu.org; Mon, 18 Jan 2010 07:38:19 -0500
-Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost02.mail.zen.net.uk with esmtp (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>) id 1NWqs2-0004sn-Cy
-	for grub-devel@gnu.org; Mon, 18 Jan 2010 12:38:14 +0000
-Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
-	(Debian)) for grub-devel@gnu.org
-	id 1NWqs1-0005dy-00; Mon, 18 Jan 2010 12:38:13 +0000
-Date: Mon, 18 Jan 2010 12:38:13 +0000
-From: Colin Watson <cjwatson@ubuntu.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20100118123813.GU5847@riva.ucam.org>
-References: <000001ca9756$fae87380$f0b95a80$@com>
-	<4B532073.2000706@isaac.cedarswampstudios.org>
-	<000701ca97b5$f39bcff0$dad36fd0$@com>
-	<20100118000715.GT5847@riva.ucam.org>
-	<000e01ca97e1$3406ff30$9c14fd90$@com>
+	(envelope-from <phcoder@gmail.com>) id 1NWrWl-00088N-Qk
+	for grub-devel@gnu.org; Mon, 18 Jan 2010 08:20:21 -0500
+Received: by bwz19 with SMTP id 19so1426979bwz.8
+	for <grub-devel@gnu.org>; Mon, 18 Jan 2010 05:20:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:x-enigmail-version:content-type;
+	bh=CuGCOFZh56svDPAnro5xkGxEV6lH+9TJi4JtT0LvLEU=;
+	b=iPVAFRdDJDCmp/CuvzHhc6ugJxKerwPmuerpK879+tkJM8vyb/lGPNGxNYRtcf7Prv
+	ZnDVY4NvjV/+knVI5shXOjBnqynraClkdR+yiLa8B5IbhWuN0hDGIQ5mb9eEXj+nwTHr
+	pwbzymvdyPPpPAeiVL1VvJU160VMMqhKnuKyM=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	b=HxXRed76yoVtq7NAGYYGtP2BKgL4qum1fzQfLpgYX2GMG8Fl2y2NzSYRDIIwqFRNTQ
+	ym/z1lv8YE6YTRCtBAGPzsHTdriejVCaTcC9QkunzVf5+vyqI1XsmSFBBbMhRE0e5sQy
+	XEQ3VGcQVR2DUcTR54iUJ4qMvNzU65OvtePeI=
+Received: by 10.204.175.81 with SMTP id w17mr3393092bkz.125.1263820818840;
+	Mon, 18 Jan 2010 05:20:18 -0800 (PST)
+Received: from debian.bg45.phnet (252-249.2-85.cust.bluewin.ch [85.2.249.252])
+	by mx.google.com with ESMTPS id 15sm1319948bwz.0.2010.01.18.05.20.16
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Mon, 18 Jan 2010 05:20:17 -0800 (PST)
+Message-ID: <4B54600A.4050904@gmail.com>
+Date: Mon, 18 Jan 2010 14:20:10 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <000e01ca97e1$3406ff30$9c14fd90$@com>
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Originating-Smarthost02-IP: [82.69.40.219]
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: Trouble booting from a large USB hard drive
+To: The development of GNU GRUB <grub-devel@gnu.org>
+References: <20100118001016.GA12122@pina.cat>
+In-Reply-To: <20100118001016.GA12122@pina.cat>
+X-Enigmail-Version: 0.95.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enigFB649420A92EB8B9C002D430"
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: keyboard layout patches
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,87 +63,123 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 18 Jan 2010 12:38:25 -0000
+X-List-Received-Date: Mon, 18 Jan 2010 13:20:27 -0000
 
-On Sun, Jan 17, 2010 at 08:54:42PM -0500, Daniel Richard G. wrote:
-> Colin Watson wrote:
-> > There are many different possible BIOS limitations (see
-> > http://tldp.org/HOWTO/Large-Disk-HOWTO-4.html) and I doubt that we
-> > can sensibly warn about all of them or even necessarily evaluate
-> > accurately which is the most likely.
-> 
-> Well, the most recent barrier (aside from the one at 2TiB that's just around 
-> the corner) of 137GB dates back to 2001... I suppose you could check the BIOS 
-> release date via DMI and warn about smaller limits if it's anywhere near that 
-> old. Are machines of this vintage even a worthwhile concern? I thought I'd 
-> read somewhere that not even overseas digital-divide charities will bother 
-> with such hardware.
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enigFB649420A92EB8B9C002D430
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Unfortunately it seems that often even recent machines suffer from them.
-The date doesn't appear to be a good guideline.
+Carles Pina i Estany wrote:
+> Hello,
+>
+> I've done a first version of keyboard_layout. Find a patch attached, or=
 
-> > GRUB might be able to avoid the problem you describe by using
-> > ata.mod, provided that its core.img is embedded just before the
-> > first partition, as recommended, rather than being installed in a
-> > partition boot record past the BIOS barrier.
-> 
-> This isn't the norm? Was I wrong about there not being enough space before the 
-> first partition to store non-BIOS disk-reading routines? This wasn't the case 
-> with the Karmic install, so I presumed there wasn't a way to do it.
+> check the branch:
+> bzr.savannah.gnu.org/srv/bzr/grub/people/cpina/keyboard_layouts
+>
+> I've tested only in at_keyboard. Using something like:
+>
+> insmod at_keyboard
+> terminal_input at_keyboard
+> insmod keyboard_layouts
+> set keymaps_dir=3D/boot/grub/layouts
+> load_keyboard es
+>
+> and before I generate the file called "es" and copied into
+> /boot/grub/layouts using grub-mklayout es
+>
+> How could grub-mkinstall (00_header.in) know the current keyboard in th=
+e
+> system?=20
+setxkbmap -print will give you the x layout but it won't work outside of =
+X.
+> I wold tweak 00_header.in to generate the keymap file and setup
+> it.
+>  =20
+It may be executed by a daemon with no X available.
+> Comments about the current patch are welcomed, I would change it on nex=
+t
+> days.
+>
+> Some days ago I read:
+> "There are 2 hard problems in computer science: cache invalidation,
+> naming things, and off-by-1 errors."
+>
+> Don't hesitate to tell me how would you rename some things, I'll do.
+> I'm not happy with the name of some variables/functions but I cannot
+> think about it today :-)
+>
+>  =20
 
-I believe, but am not sure, that ata.mod is not quite stable enough for
-universal use yet.  If it were I imagine we'd be using it instead of
-biosdisk.mod.
++/* Layout file format constants.  */
++static const char file_magic[7] =3D { 'G', 'R', 'U', 'B', 'L', 'A', 'Y' =
+};
 
-I don't believe there's room for both methods at once, but one or the
-other should just about fit.
+Don't use misaligned magics.
 
-> > For all kinds of reasons, I would love to have a way to detect these
-> > kinds of BIOS limitation in software, but I've never found a
-> > sensible way to do it.  The best suggestion I've heard is to read
-> > the BIOS software version using DMI or similar and then check it
-> > against some kind of giant database, but I don't have the resources
-> > (time or expertise, really) to build up such a database, and I don't
-> > even know whether BIOS version numbering is reliable enough to make
-> > it practical.
-> 
-> And it's somewhat moot anyway, since disks can be moved between systems 
-> (though this is less likely with fixed disks, of course). I'm thinking the 
-> reasonable thing to do would be to show a warning if /boot is beyond 137GB (or 
-> maybe 33GB? 8.4GB?) on a USB disk unconditionally, and maybe on fixed disks if 
-> the BIOS is detected as being older than a certain date (much as how the 
-> kernel doesn't use ACPI if the BIOS predates 2000/2001).
++  prefix =3D grub_env_get ("keymaps_dir");
++  if (!prefix)
++    return grub_error (GRUB_ERR_READ_ERROR,
++		       "`keymaps_dir' variable not set up");
++
++  filename =3D
++    grub_malloc (grub_strlen (prefix) + grub_strlen ("/") +
++		 grub_strlen (args[0]) + 1);
+Can you add support for complete filenames?
++  grub_sprintf (filename, "%s/%s", prefix, args[0]);
 
-I just have no idea even how to assess what is reasonable to warn about
-here, and am reluctant to make changes based on guesswork.  I also
-really, *really* don't want to scare people into attempting to make
-complicated and perhaps even risky partitioning changes when in fact
-their BIOS would support their current layout just fine.  This is why
-I've never done anything about this problem, although it and its friends
-have been around for some time.
++  sprintf (command, CKBCOMP " %s", keymap);
++
++  fp =3D popen (command, "r");
++
+Opens the possibility to execute any code by specifying layouts like |rm =
+-rf /
++  for (i=3D 0; i < 128; i++)
++    {
++      keyboard_map_normal[i] =3D '\0';
++      keyboard_map_shift[i] =3D '\0';
++    }
+use memset
++  grub_util_write_image ("GRUBLAY", 7, fp);
++  grub_util_write_image ((char *) &version, 4, fp);
 
-> Beyond that, having the partitioner support out-of-order numbering would be 
-> great, though I don't see an obvious way of doing it in the 
-> manual-partitioning dialog. It would be easier to support it as a canned 
-> layout option, perhaps available only for USB disks. But I also like to have a 
-> separate /home, and that means manual partitioning, so....
+should be macroified and put somewhere in a header instead of duplicating=
 
-I'd much rather do this in manual partitioning.  Canned layout options
-are highly contended and I want to reserve them only for the most
-important and widespread options.
 
-> (I'll be happy to file a wishlist bug report against ubuntu-installer if we 
-> can figure what would be reasonable for it to do.)
+Can you think of a way to restoring keyboard map to English?
+> Cheers,
+>
+>  =20
+> -----------------------------------------------------------------------=
+-
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
 
-I'm not sure what's reasonable yet, but feel free to file a wishlist bug
-on the partman-base package in Ubuntu for some kind of way to renumber
-partitions.  If you referenced this thread, that would be good for when
-we come back to this in the future (as I'm not sure I'll be able to
-attend to this straight away).
 
-Thanks,
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
 
--- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+
+
+--------------enigFB649420A92EB8B9C002D430
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.10 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
+
+iF4EAREKAAYFAktUYBAACgkQNak7dOguQgkSdQEAtMGBuEJTW8RakZPOCaU/vAdr
+3nCGfATAEQgQdYHrfeEA/075Xulq0rsqEPSo+jdodj1DZojPu2XyoWw22NpzChoY
+=5aKd
+-----END PGP SIGNATURE-----
+
+--------------enigFB649420A92EB8B9C002D430--
 
 
