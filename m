@@ -1,41 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NWh4X-0006QK-5W
-	for mharc-grub-devel@gnu.org; Sun, 17 Jan 2010 21:10:29 -0500
+	id 1NWmmc-0005sS-0H
+	for mharc-grub-devel@gnu.org; Mon, 18 Jan 2010 03:16:22 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NWh4V-0006Q7-TE
-	for grub-devel@gnu.org; Sun, 17 Jan 2010 21:10:27 -0500
+	id 1NWmmV-0005rF-OV
+	for grub-devel@gnu.org; Mon, 18 Jan 2010 03:16:16 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NWh4R-0006Pb-5r
-	for grub-devel@gnu.org; Sun, 17 Jan 2010 21:10:27 -0500
-Received: from [199.232.76.173] (port=39700 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NWh4R-0006PY-0O
-	for grub-devel@gnu.org; Sun, 17 Jan 2010 21:10:23 -0500
-Received: from mercav16.na.sas.com ([149.173.6.153]:4592)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <oss@teragram.com>) id 1NWh4P-0008QM-BJ
-	for grub-devel@gnu.org; Sun, 17 Jan 2010 21:10:22 -0500
-X-TM-IMSS-Message-ID: <418325a300106146@mercav16.na.sas.com>
-Received: from tempo.in.teragram.com ([172.25.89.16]) by mercav16.na.sas.com
-	([10.19.9.246]) with ESMTP (TREND IMSS SMTP Service 7.0;
-	TLS: TLSv1/SSLv3,256bits,AES256-SHA) id 418325a300106146 ;
-	Sun, 17 Jan 2010 21:10:04 -0500
-Received: from vmw0314.na.sas.com ([10.32.13.105] helo=vmw0314 ident=dgomez)
-	by tempo with esmtp (Exim 4.63) (envelope-from <oss@teragram.com>)
-	id 1NWh47-0001HG-Ka
-	for grub-devel@gnu.org; Sun, 17 Jan 2010 21:10:03 -0500
-From: "Daniel Richard G." <oss@teragram.com>
-To: "'The development of GNU GRUB'" <grub-devel@gnu.org>
-References: <000001ca9756$fae87380$f0b95a80$@com> <4B53B7AE.3020006@gmail.com>
-In-Reply-To: <4B53B7AE.3020006@gmail.com>
-Date: Sun, 17 Jan 2010 21:10:03 -0500
-Organization: Teragram Linguistic Technologies (a division of SAS)
-Message-ID: <000f01ca97e3$58e20be0$0aa623a0$@com>
-X-Mailer: Microsoft Office Outlook 12.0
-Thread-Index: AcqX3LnXCPXWRFNETXeO+MSZTnHWjwABIX9A
-Content-Language: en-us
-X-detected-operating-system: by monty-python.gnu.org: Windows 2000 SP4, XP SP1+
-Subject: RE: Trouble booting from a large USB hard drive
+	id 1NWmmP-0005pU-SB
+	for grub-devel@gnu.org; Mon, 18 Jan 2010 03:16:13 -0500
+Received: from [199.232.76.173] (port=37922 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NWmmO-0005pA-GZ
+	for grub-devel@gnu.org; Mon, 18 Jan 2010 03:16:08 -0500
+Received: from mx20.gnu.org ([199.232.41.8]:43615)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <fzielcke@z-51.de>) id 1NWmmN-0005sy-Jz
+	for grub-devel@gnu.org; Mon, 18 Jan 2010 03:16:07 -0500
+Received: from moutng.kundenserver.de ([212.227.126.187])
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <fzielcke@z-51.de>) id 1NWmmK-0006hd-QD
+	for grub-devel@gnu.org; Mon, 18 Jan 2010 03:16:05 -0500
+Received: from [85.180.19.61] (e180019061.adsl.alicedsl.de [85.180.19.61])
+	by mrelayeu.kundenserver.de (node=mreu2) with ESMTP (Nemesis)
+	id 0MPKwG-1NSMvx20LA-004PVl; Mon, 18 Jan 2010 09:16:02 +0100
+From: Felix Zielcke <fzielcke@z-51.de>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+In-Reply-To: <20100118001016.GA12122@pina.cat>
+References: <20100118001016.GA12122@pina.cat>
+Content-Type: text/plain; charset="UTF-8"
+Date: Mon, 18 Jan 2010 09:15:59 +0100
+Message-ID: <1263802559.2728.9.camel@fz.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.28.2 
+Content-Transfer-Encoding: 7bit
+X-Provags-ID: V01U2FsdGVkX1/arCza7v0BjkeXR8S11fUQE5KUntOuq/Q8+Yt
+	ykOUj3a85Z6riu1sTgygcpgolB1bKCRIzcmIfX8NT232bVVKnb
+	2TyqsdZMj3p9muQsmKL1g==
+X-detected-operating-system: by mx20.gnu.org: Genre and OS details not
+	recognized.
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
+	seldom 2.4 (older, 4)
+Subject: Re: keyboard layout patches
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,42 +51,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 18 Jan 2010 02:10:28 -0000
+X-List-Received-Date: Mon, 18 Jan 2010 08:16:16 -0000
 
-Grégoire Sutre wrote:
->
-> > Knowing that Windows would only mount the
-> > first partition when the drive was plugged in
->
-> Does this only apply to external hard drives?
+Am Montag, den 18.01.2010, 00:10 +0000 schrieb Carles Pina i Estany:
+> Hello,
+> 
+> I've done a first version of keyboard_layout. Find a patch attached, or
+> check the branch:
+> bzr.savannah.gnu.org/srv/bzr/grub/people/cpina/keyboard_layouts
 
-Windows treats removable and fixed drives (as distinguished by what is called 
-the "removable media bit") differently, the difference being that it will 
-mount all the partitions of a fixed disk (presuming they are of a compatible 
-partition type and filesystem), whereas for a removable disk, it will mount 
-only the first one and ignore all the others. I've seen Windows tools out 
-there that can flip the removable-media bit on a USB drive, with the raison 
-d'etre of allowing users to work with multiple partitions on same.
+Nice work, though I haven't yet looked at the patch itself.
 
-(Note: For the purposes of this discussion, Windows "mounting a partition" 
-means "an icon for it appears in My Computer when I plug the disk in")
+> 
+> How could grub-mkinstall (00_header.in) know the current keyboard in the
+> system? I wold tweak 00_header.in to generate the keymap file and setup
+> it.
 
-> I've always put Linux as
-> my first partition on my single hard drive without any
-> problem (now it's
-> with XP, but AFAIR also with 98SE before).  I mean
-> first partition both
-> ``logically'' and ``physically'', e.g. what I have now
-> is:
-
-That's a different scenario, that of Windows "skipping over" partitions that 
-it doesn't know about to get to those that it does. I don't know anything 
-about that---I thought Windows just gave up at the first non-Windows partition 
-it encounters, because that would be such a Windows-y thing for it to do :-]
+I think that's completely distribution specific and maybe even can
+depend on the window manager/desktop enviromnent you use (if you use
+one).
+So I suggest to just use a variable in /etc/default/grub for that.
 
 
---Daniel
-
+-- 
+Felix Zielcke
+Proud Debian Maintainer and GNU GRUB developer
 
 
 
