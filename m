@@ -1,52 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NXBhg-0006Fj-GJ
-	for mharc-grub-devel@gnu.org; Tue, 19 Jan 2010 05:52:56 -0500
+	id 1NXBtj-0001oc-OH
+	for mharc-grub-devel@gnu.org; Tue, 19 Jan 2010 06:05:24 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NXBhd-0006FC-MT
-	for grub-devel@gnu.org; Tue, 19 Jan 2010 05:52:53 -0500
+	id 1NXBte-0001li-Db
+	for grub-devel@gnu.org; Tue, 19 Jan 2010 06:05:19 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NXBhY-0006F0-V4
-	for grub-devel@gnu.org; Tue, 19 Jan 2010 05:52:53 -0500
-Received: from [199.232.76.173] (port=57666 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NXBhY-0006Ex-N6
-	for grub-devel@gnu.org; Tue, 19 Jan 2010 05:52:48 -0500
-Received: from mail-fx0-f228.google.com ([209.85.220.228]:36418)
+	id 1NXBtY-0001in-JI
+	for grub-devel@gnu.org; Tue, 19 Jan 2010 06:05:17 -0500
+Received: from [199.232.76.173] (port=46049 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NXBtY-0001iZ-C4
+	for grub-devel@gnu.org; Tue, 19 Jan 2010 06:05:12 -0500
+Received: from smarthost02.mail.zen.net.uk ([212.23.3.141]:58489)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <hramrach@gmail.com>) id 1NXBhY-0006o1-9A
-	for grub-devel@gnu.org; Tue, 19 Jan 2010 05:52:48 -0500
-Received: by fxm28 with SMTP id 28so1862989fxm.26
-	for <grub-devel@gnu.org>; Tue, 19 Jan 2010 02:52:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:sender:received:in-reply-to
-	:references:from:date:x-google-sender-auth:message-id:subject:to
-	:content-type:content-transfer-encoding;
-	bh=hYnijCYqs1Pe4v8MVIqDnCJB6iFMg6C/VAQErAWoKd4=;
-	b=oRBw+Ao971m/Q+E1ITuca9ww0PIFywXSkc8tpg8I7wbZRLt6wiTm/OCm2Z4xVAKcp6
-	Anwy13MzwzNX8xiR4OIm9iBqHiSMPPIMKDQfEWMBB9LfymifWrRXBcx1CXPV2MVN7zWy
-	maHDgCdW04UrrfO9xIu/e/FFHvJJa4rrD8LmQ=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:sender:in-reply-to:references:from:date
-	:x-google-sender-auth:message-id:subject:to:content-type
-	:content-transfer-encoding;
-	b=mz+n+MtijqJp9SUA4b1yVq66h3d9+kIQDHVv6CiQEXK1XYsasx8SyMi/vviBW3Hugg
-	CZ6UxftR7kE6cp9674vuWqxfFLwMhdgUxPU+AHHH/2uyV1oKtwo0oBpHZW+FSWI4UUbk
-	SLre7XJfObYaVg6NrTVVzGT1LXRybTxdngYLw=
-MIME-Version: 1.0
-Sender: hramrach@gmail.com
-Received: by 10.239.132.145 with SMTP id 17mr758054hbr.170.1263898367123; Tue, 
-	19 Jan 2010 02:52:47 -0800 (PST)
-In-Reply-To: <d019d53c1001182021s71dc9688v9fb34b84e0fd0e1b@mail.gmail.com>
-References: <d019d53c1001140131v7c451e56o9f21e3cd2d2eb3ea@mail.gmail.com> 
-	<20100118094915.342a0469@svelte>
-	<d019d53c1001182021s71dc9688v9fb34b84e0fd0e1b@mail.gmail.com>
-From: Michal Suchanek <hramrach@centrum.cz>
-Date: Tue, 19 Jan 2010 11:52:27 +0100
-X-Google-Sender-Auth: 5c33cfcaa9399045
-Message-ID: <a5d587fb1001190252g466c5d11xb9069dfac394207b@mail.gmail.com>
+	(envelope-from <cjwatson@ubuntu.com>) id 1NXBtX-0001V0-0x
+	for grub-devel@gnu.org; Tue, 19 Jan 2010 06:05:11 -0500
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost02.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1NXBtI-0008BE-4V
+	for grub-devel@gnu.org; Tue, 19 Jan 2010 11:04:56 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) for grub-devel@gnu.org
+	id 1NXBtH-0005iC-00; Tue, 19 Jan 2010 11:04:55 +0000
+Date: Tue, 19 Jan 2010 11:04:55 +0000
+From: Colin Watson <cjwatson@ubuntu.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Message-ID: <20100119110455.GZ5847@riva.ucam.org>
+References: <d019d53c1001140131v7c451e56o9f21e3cd2d2eb3ea@mail.gmail.com>
+	<20100118094915.342a0469@svelte>
+	<20100118181536.GV5847@riva.ucam.org>
+	<d019d53c1001182027l402dddf9u75efa6e70539a73@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <d019d53c1001182027l402dddf9u75efa6e70539a73@mail.gmail.com>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost02-IP: [82.69.40.219]
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
 Subject: Re: Bazaar workflow for GRUB
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -60,40 +49,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 19 Jan 2010 10:52:54 -0000
+X-List-Received-Date: Tue, 19 Jan 2010 11:05:21 -0000
 
-2010/1/19 BVK Chaitanya <bvk.groups@gmail.com>:
-> On Mon, Jan 18, 2010 at 11:19 PM, Colin D Bennett <colin@gibibit.com> wro=
-te:
+On Tue, Jan 19, 2010 at 09:57:07AM +0530, BVK Chaitanya wrote:
+> On Mon, Jan 18, 2010 at 11:45 PM, Colin Watson <cjwatson@ubuntu.com> wrote:
+> > I recommend using a checkout for trunk, because that way bzr takes out a
+> > write lock on the branch when you start committing and doesn't release
+> > it until it's finished; it also warns you immediately if you're out of
+> > date rather than making you commit and try to push before you find out.
+> > This is a much more robust workflow for shared branches in my
+> > experience.
+> 
+> These are the exact features I want for the trunk branch.  How
+> different is a checkout from a branch?
 
->>>
->>> # create a patch and send to mailing list
->>> grub$ bzr diff -r submit: > ~/my-issue-fix.diff
->>
->> Why not use =E2=80=9Cbzr send -o ~/my-issue-fix.patch=E2=80=9D to create=
- a merge
->> directive+patch+revision bundle? =C2=A0The benefit of bzr send over plai=
-n bzr
->> diff is that individual revisions within the change are preserved,
->> which can provide richer history. =C2=A0Merge directives can simply be
->> applied with =E2=80=9Cbzr merge my-issue-fix.patch=E2=80=9D.
->>
->
-> I haven't seen anybody sending "bzr send" patches in the ML, so I
+The best answer is probably to point you at 'bzr help checkouts'.
 
-Perhaps they did not know or did not need to. AFAICT there isn't any
-rebase feature in bzr so sending these is the only option for longer
-lasting local branches.
+> Can i create feature *branch*es from a *checkout*, like in:
+> 
+> bzr checkout sftp://bvk@bzr.sv.gnu.org/srv/bzr/grub/trunk/grub trunk
+> bzr branch trunk feature-foo
 
-> didn't want to introduce something new. =C2=A0Is its format compatible wi=
-th
-> regular patch tool?
+Yes.
 
-Yes, they do include something that looks like a regular patch.
-Did not try applying it, though.
+> How different would such a feature branch be, from regular branch?
 
-Thanks
+No difference.
 
-Michal
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
 
