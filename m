@@ -1,44 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NXMZh-0006Fb-5R
-	for mharc-grub-devel@gnu.org; Tue, 19 Jan 2010 17:29:25 -0500
+	id 1NXMeV-0008VG-0W
+	for mharc-grub-devel@gnu.org; Tue, 19 Jan 2010 17:34:23 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NXMZf-0006F4-Oa
-	for grub-devel@gnu.org; Tue, 19 Jan 2010 17:29:23 -0500
+	id 1NXMeT-0008Ua-HY
+	for grub-devel@gnu.org; Tue, 19 Jan 2010 17:34:21 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NXMZa-0006BL-Kj
-	for grub-devel@gnu.org; Tue, 19 Jan 2010 17:29:23 -0500
-Received: from [199.232.76.173] (port=40284 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NXMZa-0006BF-Hz
-	for grub-devel@gnu.org; Tue, 19 Jan 2010 17:29:18 -0500
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:50420 helo=aybabtu.com)
+	id 1NXMeL-0008RV-W2
+	for grub-devel@gnu.org; Tue, 19 Jan 2010 17:34:18 -0500
+Received: from [199.232.76.173] (port=43824 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NXMeL-0008RL-Lh
+	for grub-devel@gnu.org; Tue, 19 Jan 2010 17:34:13 -0500
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:47565 helo=aybabtu.com)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh-ml@aybabtu.com>) id 1NXMZa-00040Y-2p
-	for grub-devel@gnu.org; Tue, 19 Jan 2010 17:29:18 -0500
+	(Exim 4.60) (envelope-from <rmh-ml@aybabtu.com>) id 1NXMeL-0004Pv-5j
+	for grub-devel@gnu.org; Tue, 19 Jan 2010 17:34:13 -0500
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh-ml@aybabtu.com>) id 1NXMZX-0008ML-7F
-	for grub-devel@gnu.org; Tue, 19 Jan 2010 23:29:15 +0100
+	(envelope-from <rmh-ml@aybabtu.com>) id 1NXMeI-0008Mh-GU
+	for grub-devel@gnu.org; Tue, 19 Jan 2010 23:34:10 +0100
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh-ml@aybabtu.com>) id 1NXMZW-0002FW-Lu
-	for grub-devel@gnu.org; Tue, 19 Jan 2010 23:29:14 +0100
-Date: Tue, 19 Jan 2010 23:29:14 +0100
+	(envelope-from <rmh-ml@aybabtu.com>) id 1NXMeG-0002GN-Vk
+	for grub-devel@gnu.org; Tue, 19 Jan 2010 23:34:08 +0100
+Date: Tue, 19 Jan 2010 23:34:08 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20100119222914.GB8599@thorin>
-References: <4B39CC24.9060607@gmail.com> <20100101093222.GU5847@riva.ucam.org>
-	<20100101115256.GG3692@thorin> <4B52FC6F.5060100@gmail.com>
+Message-ID: <20100119223408.GC8599@thorin>
+References: <131780341001050857t6794b2a5o18be810f5bc30d11@mail.gmail.com>
+	<131780341001050915g6025cca3m60b433d168c8b3bc@mail.gmail.com>
+	<131780341001110917i110752f5s9327165d2f38aa9a@mail.gmail.com>
+	<131780341001190437h6389172cs66cc2cbf4d86ec06@mail.gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <4B52FC6F.5060100@gmail.com>
+In-Reply-To: <131780341001190437h6389172cs66cc2cbf4d86ec06@mail.gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] switch from sprintf to asprintf and snprintf
+Subject: Re: EFI boot problem with MBP 5,4
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,31 +52,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 19 Jan 2010 22:29:24 -0000
+X-List-Received-Date: Tue, 19 Jan 2010 22:34:22 -0000
 
-On Sun, Jan 17, 2010 at 01:02:55PM +0100, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
-> Robert Millan wrote:
-> > On Fri, Jan 01, 2010 at 09:32:24AM +0000, Colin Watson wrote:
-> >   
-> >> On Tue, Dec 29, 2009 at 10:30:12AM +0100, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
-> >>     
-> >>> +char *EXPORT_FUNC(grub_asprintf) (const char *fmt, ...)
-> >>> +     __attribute__ ((format (printf, 1, 2)));
-> >>>       
-> >> It's very confusing that you've made grub_asprintf have a dramatically
-> >> different interface from asprintf. Perhaps you could call this
-> >> grub_xasprintf instead?
-> >>     
-> >
-> > Is it feasible to implement the same interface as asprintf instead?
-> >
-> >   
-> it's feasible but the only advantage it gives is the return value nobody
-> uses anyway
+On Tue, Jan 19, 2010 at 12:37:57PM +0000, Daire Byrne wrote:
+> Is this just a kernel bug that I should report or can grub work around
+> this? It seems to be a unique incomparability with the EFI firmware in
+> the latest MBP because grub-efi can boot kernels with this patch on
+> earlier macbooks (e.g. MBP4,1).
 
-What about consistency with what programmers expect?
+Given this note in commit log:
 
-If you don't want the return value, you can just discard it.
+>     [...]  This is somewhat hacky, but it
+>     appears to be the only way to do this that does not break some some
+>     set of existing bootloaders.
+
+I think you should report it to them.
 
 -- 
 Robert Millan
