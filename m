@@ -1,50 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NXDLV-0004Fu-IN
-	for mharc-grub-devel@gnu.org; Tue, 19 Jan 2010 07:38:09 -0500
+	id 1NXFPE-0001YU-Hj
+	for mharc-grub-devel@gnu.org; Tue, 19 Jan 2010 09:50:08 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NXDLT-0004FG-IA
-	for grub-devel@gnu.org; Tue, 19 Jan 2010 07:38:07 -0500
+	id 1NXFPC-0001W2-Rz
+	for grub-devel@gnu.org; Tue, 19 Jan 2010 09:50:06 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NXDLP-0004EO-Ra
-	for grub-devel@gnu.org; Tue, 19 Jan 2010 07:38:07 -0500
-Received: from [199.232.76.173] (port=56910 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NXDLP-0004EC-KI
-	for grub-devel@gnu.org; Tue, 19 Jan 2010 07:38:03 -0500
-Received: from mail-bw0-f219.google.com ([209.85.218.219]:60388)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <daire.byrne@gmail.com>) id 1NXDLP-0004UV-4f
-	for grub-devel@gnu.org; Tue, 19 Jan 2010 07:38:03 -0500
-Received: by bwz19 with SMTP id 19so2288036bwz.8
-	for <grub-devel@gnu.org>; Tue, 19 Jan 2010 04:37:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=qHys2uFmbmXHlvJvRQZ0+gzOR6Id8CV8j5llywsLHhs=;
-	b=tI2cqE7jUAUfRVNLqX9o5y+u10a+ETLGiGwz/jHr7Z+EwR9OPwjK1H5N4lPZfrozwS
-	rKNUlMLFmFUuvMMDBbgtAmHhtFK3mr/2C1E7vMZhWww/LTpUCgf3XKcZEXmNZx90eHmy
-	slVdW5CrcVxh0kZTcm2v8GMem0sKXyxP0fAt4=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=O9ed8AK7OyZUqxtd1bS3mIOZhNDMRKURMoZcnV3/P/9rtnpHnrzr/mFUFHWzVWTZOZ
-	nO9dBc9+aQt7XhtjZc972YyoCI6i7+jGy1hL4i4mjxdelfpeD3fG+O1RxKxZzvOzs8nn
-	dbatYp7RnypZtbNkRUKYNcvvLLbM97Tbi3JxM=
-MIME-Version: 1.0
-Received: by 10.204.137.142 with SMTP id w14mr4248247bkt.22.1263904678085; 
-	Tue, 19 Jan 2010 04:37:58 -0800 (PST)
-In-Reply-To: <131780341001110917i110752f5s9327165d2f38aa9a@mail.gmail.com>
-References: <131780341001050857t6794b2a5o18be810f5bc30d11@mail.gmail.com>
-	<131780341001050915g6025cca3m60b433d168c8b3bc@mail.gmail.com>
-	<131780341001110917i110752f5s9327165d2f38aa9a@mail.gmail.com>
-Date: Tue, 19 Jan 2010 12:37:57 +0000
-Message-ID: <131780341001190437h6389172cs66cc2cbf4d86ec06@mail.gmail.com>
-From: Daire Byrne <daire.byrne@gmail.com>
+	id 1NXFPC-0001Un-1f
+	for grub-devel@gnu.org; Tue, 19 Jan 2010 09:50:06 -0500
+Received: from [199.232.76.173] (port=33580 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NXFPB-0001Ua-SK
+	for grub-devel@gnu.org; Tue, 19 Jan 2010 09:50:05 -0500
+Received: from gator297.hostgator.com ([74.53.228.114]:45626)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <colin@gibibit.com>) id 1NXFPB-0004JX-Ca
+	for grub-devel@gnu.org; Tue, 19 Jan 2010 09:50:05 -0500
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=default; d=gibibit.com;
+	h=Received:Date:From:To:Subject:Message-ID:In-Reply-To:References:X-Mailer:Mime-Version:Content-Type;
+	b=iWLH+xqEOUJFi/rp3XaXfjW6v8Hs4aqe6wId4gt/MphT1fFQOWDVZBFVGHXXEaCJLhDD6I5Dygv6MX46vjk9eWGKbbTACV8QmEHuc4BbaFx0VW2i8pf3vhYmAuY65LeK;
+Received: from c-67-185-87-185.hsd1.wa.comcast.net ([67.185.87.185]:60624
+	helo=svelte)
+	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
+	(Exim 4.69) (envelope-from <colin@gibibit.com>) id 1NXFP7-0008Er-8R
+	for grub-devel@gnu.org; Tue, 19 Jan 2010 08:50:01 -0600
+Date: Tue, 19 Jan 2010 06:49:59 -0800
+From: Colin D Bennett <colin@gibibit.com>
 To: grub-devel@gnu.org
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
+Message-ID: <20100119064959.315b5c14@svelte>
+In-Reply-To: <a5d587fb1001190252g466c5d11xb9069dfac394207b@mail.gmail.com>
+References: <d019d53c1001140131v7c451e56o9f21e3cd2d2eb3ea@mail.gmail.com>
+	<20100118094915.342a0469@svelte>
+	<d019d53c1001182021s71dc9688v9fb34b84e0fd0e1b@mail.gmail.com>
+	<a5d587fb1001190252g466c5d11xb9069dfac394207b@mail.gmail.com>
+X-Mailer: Claws Mail 3.7.2 (GTK+ 2.18.3; x86_64-pc-linux-gnu)
+Mime-Version: 1.0
+Content-Type: multipart/signed; micalg=PGP-SHA1;
+	boundary="Sig_/bvtDHeDEPB7z=CIVSCsoh/z";
+	protocol="application/pgp-signature"
+X-AntiAbuse: This header was added to track abuse,
+	please include it with any abuse report
+X-AntiAbuse: Primary Hostname - gator297.hostgator.com
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - gibibit.com
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: EFI boot problem with MBP 5,4
+Subject: Re: Bazaar workflow for GRUB
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -57,87 +57,90 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 19 Jan 2010 12:38:07 -0000
+X-List-Received-Date: Tue, 19 Jan 2010 14:50:07 -0000
 
-Robert,
+--Sig_/bvtDHeDEPB7z=CIVSCsoh/z
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-I had some time to do the bisect work. It looks like this kernel patch
-broke booting by grub-efi on MBP5,4 from v2.6.31 onwards:
+On Tue, 19 Jan 2010 11:52:27 +0100
+Michal Suchanek <hramrach@centrum.cz> wrote:
 
-ceefccc93932b920a8ec6f35f596db05202a12fe is the first bad commit
-commit ceefccc93932b920a8ec6f35f596db05202a12fe
-Author: H. Peter Anvin <hpa@zytor.com>
-Date:   Mon May 11 16:12:16 2009 -0700
+> 2010/1/19 BVK Chaitanya <bvk.groups@gmail.com>:
+> > On Mon, Jan 18, 2010 at 11:19 PM, Colin D Bennett
+> > <colin@gibibit.com> wrote:
+>=20
+> >>>
+> >>> # create a patch and send to mailing list
+> >>> grub$ bzr diff -r submit: > ~/my-issue-fix.diff
+> >>
+> >> Why not use =E2=80=9Cbzr send -o ~/my-issue-fix.patch=E2=80=9D to crea=
+te a merge
+> >> directive+patch+revision bundle? =C2=A0The benefit of bzr send over
+> >> plain bzr diff is that individual revisions within the change are
+> >> preserved, which can provide richer history. =C2=A0Merge directives can
+> >> simply be applied with =E2=80=9Cbzr merge my-issue-fix.patch=E2=80=9D.
+> >>
+> >
+> > I haven't seen anybody sending "bzr send" patches in the ML, so I
+>=20
+> Perhaps they did not know or did not need to. AFAICT there isn't any
+> rebase feature in bzr so sending these is the only option for longer
+> lasting local branches.
 
-    x86: default CONFIG_PHYSICAL_START and CONFIG_PHYSICAL_ALIGN to 16 MB
+There is actually a =E2=80=98rebase=E2=80=99 plugin for bzr (=E2=80=9Cbzr b=
+ranch lp:bzr-rebase
+$HOME/.bazaar/plugins/rebase=E2=80=9D to install for a user).  I'm not sure=
+ how
+=E2=80=98bzr send=E2=80=99 is in some way more useful if a rebase operation=
+ was not
+available, however.
 
-    Default CONFIG_PHYSICAL_START and CONFIG_PHYSICAL_ALIGN each to 16 MB,
-    so that both non-relocatable and relocatable kernels are loaded at
-    16 MB by a non-relocating bootloader.  This is somewhat hacky, but it
-    appears to be the only way to do this that does not break some some
-    set of existing bootloaders.
+> > didn't want to introduce something new. =C2=A0Is its format compatible
+> > with regular patch tool?
+>=20
+> Yes, they do include something that looks like a regular patch.
+> Did not try applying it, though.
 
-    We want to avoid the bottom 16 MB because of large page breakup,
-    memory holes, and ZONE_DMA.  Embedded systems may need to reduce this,
-    or update their bootloaders to be aware of the new min_alignment field.
+The output of =E2=80=98bzr send=E2=80=99 normally includes three parts:
 
-    [ Impact: performance improvement, avoids problems on some systems ]
+1. Merge directive.  This specifies what branch the patch is against
+as well as other information about it.  This can be the only part if the
+changes are available in a publicly accessible branch.
 
-    Signed-off-by: H. Peter Anvin <hpa@zytor.com>
+2. Patch.  This is standard unified diff format and can be applied with
+the patch command.
 
-Is this just a kernel bug that I should report or can grub work around
-this? It seems to be a unique incomparability with the EFI firmware in
-the latest MBP because grub-efi can boot kernels with this patch on
-earlier macbooks (e.g. MBP4,1).
+3. Revision bundle.  This contains the actual complete revision data
+for the changes.  Each individual committed revision including log
+messages, renamed files, merge history, etc., is included in the
+revision bundle.  This is a chunk of binary data encoded to ASCII.
+When the revision bundle is provided, no public branch containing the
+patch's changes is required to be available.
 
-Daire
+In short, the =E2=80=98bzr send=E2=80=99 output can be treated as a standar=
+d patch for
+review purposes as well as for application using the patch command,
+but using =E2=80=98bzr merge=E2=80=99 for merge these special patches provi=
+des richer
+history and much better automatic merges than would be obtained by
+using the standard patch command.
 
-On Mon, Jan 11, 2010 at 5:17 PM, Daire Byrne <daire.byrne@gmail.com> wrote:
-> Robert,
->
-> On Tue, Jan 5, 2010 at 5:15 PM, Daire Byrne <daire.byrne@gmail.com> wrote=
-:
->>> It looks like recent kernels (namely 2.6.31 and 2.6.32) can't find the
->>> initrd when booting from grub (efi) on a macbook pro 5,4 giving the
->>> error:
->>>
->>> =A0RAMDISK: Couldn't find valid RAM disk image starting at 0.
->>>
->>> The 2.6.30 kernel does not seem to suffer from this so something must
->>> have changed in 2.6.31+. I also tested all three kernels on a MBP4,1
->>> and they all boot fine from grub - they find and load the initrd. In al=
-l
->>> cases the grub.cfg and initrd remained the same and only the kernel
->>> was changed. This could be a kernel issue but the fact that they all
->>> boot on a MBP4,1 makes me think it is a EFI1.1 vs EFI 2.0 thing.
->>>
->>> As an aside I can get the nvidia module working with MBP5,4+2.6.30 but
->>> a MBP4,1+2.6.30 can't find the vbios. Is this a known thing and is
->>> there a possible fix for it?
->>>
->>
->>Perhaps you could run a regression test (aka bisect) on Linux source? =A0=
-This
->>would help us figure out the problem (whether it's a bug in Linux, in GRU=
-B
->>or in your firmware).
->
-> I haven't yet had time to dig into this deeper and do the required
-> bisect work yet but when searching for similar reports I did find a
-> report about elilo not being able to boot since kernel 2.6.30.
->
-> =A0http://bugzilla.kernel.org/show_bug.cgi?id=3D14658
-> =A0http://marc.info/?l=3Dlinux-kernel&m=3D125951310317648&w=3D4
->
-> It doesn't look like the proposed patch actually fixed the issue.
-> Either way that patch is now in 2.6.32 and yet it does not resolve the
-> ramdisk loading error on my MPB5,4 (btw I'm using a 64bit kernel +
-> EFI). I will try and do the bisect investigation but I'm still quite
-> new to git+kernel.org repos so it may take me some time. Because
-> 2.6.32 boots on a MBP4,1 I assume that there is something in 2.6.31+
-> that does not like newer 64bit EFI Mac firmwares.
->
-> Daire
->
+Regards,
+Colin
+
+--Sig_/bvtDHeDEPB7z=CIVSCsoh/z
+Content-Type: application/pgp-signature; name=signature.asc
+Content-Disposition: attachment; filename=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.9 (GNU/Linux)
+
+iEYEARECAAYFAktVxpcACgkQokx8fzcGbYf7EgCfWv4CyEdB2H0S19lUuku1EN9O
+MhsAn2BCOK5iTecp2i6SBwz1awUAMzbe
+=ke9+
+-----END PGP SIGNATURE-----
+
+--Sig_/bvtDHeDEPB7z=CIVSCsoh/z--
 
 
