@@ -1,43 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NXMxf-0003W7-4c
-	for mharc-grub-devel@gnu.org; Tue, 19 Jan 2010 17:54:11 -0500
+	id 1NXN0L-0006SP-T4
+	for mharc-grub-devel@gnu.org; Tue, 19 Jan 2010 17:56:57 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NXMxc-0003TY-Pe
-	for grub-devel@gnu.org; Tue, 19 Jan 2010 17:54:08 -0500
+	id 1NXN0J-0006Qn-Ss
+	for grub-devel@gnu.org; Tue, 19 Jan 2010 17:56:56 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NXMxY-0003OA-4M
-	for grub-devel@gnu.org; Tue, 19 Jan 2010 17:54:08 -0500
-Received: from [199.232.76.173] (port=49311 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NXMxX-0003O1-PD
-	for grub-devel@gnu.org; Tue, 19 Jan 2010 17:54:03 -0500
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:45092 helo=aybabtu.com)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh-ml@aybabtu.com>) id 1NXMxX-00061j-Fk
-	for grub-devel@gnu.org; Tue, 19 Jan 2010 17:54:03 -0500
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh-ml@aybabtu.com>) id 1NXMxU-0000DI-BD
-	for grub-devel@gnu.org; Tue, 19 Jan 2010 23:54:01 +0100
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh-ml@aybabtu.com>) id 1NXMxO-0002KB-LO
-	for grub-devel@gnu.org; Tue, 19 Jan 2010 23:53:54 +0100
-Date: Tue, 19 Jan 2010 23:53:54 +0100
-From: Robert Millan <rmh@aybabtu.com>
+	id 1NXN0E-0006NC-UY
+	for grub-devel@gnu.org; Tue, 19 Jan 2010 17:56:55 -0500
+Received: from [199.232.76.173] (port=47745 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NXN0E-0006My-K7
+	for grub-devel@gnu.org; Tue, 19 Jan 2010 17:56:50 -0500
+Received: from smarthost01.mail.zen.net.uk ([212.23.3.140]:35106)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <cjwatson@ubuntu.com>) id 1NXN0E-0006AM-8y
+	for grub-devel@gnu.org; Tue, 19 Jan 2010 17:56:50 -0500
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost01.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1NXN0D-00036i-6N
+	for grub-devel@gnu.org; Tue, 19 Jan 2010 22:56:49 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) for grub-devel@gnu.org
+	id 1NXN0C-00034P-00; Tue, 19 Jan 2010 22:56:48 +0000
+Date: Tue, 19 Jan 2010 22:56:48 +0000
+From: Colin Watson <cjwatson@ubuntu.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20100119225354.GG8599@thorin>
-References: <4B50A373.3060203@gmail.com>
+Message-ID: <20100119225648.GH5847@riva.ucam.org>
+References: <4B39CC24.9060607@gmail.com> <20100101093222.GU5847@riva.ucam.org>
+	<20100101115256.GG3692@thorin> <4B52FC6F.5060100@gmail.com>
+	<20100119222914.GB8599@thorin>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <4B50A373.3060203@gmail.com>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
+In-Reply-To: <20100119222914.GB8599@thorin>
 User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost01-IP: [82.69.40.219]
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] Add 2 more E820 to ACPI specification
+Subject: Re: [PATCH] switch from sprintf to asprintf and snprintf
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,32 +49,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 19 Jan 2010 22:54:09 -0000
+X-List-Received-Date: Tue, 19 Jan 2010 22:56:56 -0000
 
-On Fri, Jan 15, 2010 at 06:18:43PM +0100, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
-> Hello. This defines 2 more types for mmap_type in a way to match E820
-> values. As grub legacy and grub2 both just pass E820 values through it
-> shouldn't be any problem.
+On Tue, Jan 19, 2010 at 11:29:14PM +0100, Robert Millan wrote:
+> On Sun, Jan 17, 2010 at 01:02:55PM +0100, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
+> > Robert Millan wrote:
+> > > On Fri, Jan 01, 2010 at 09:32:24AM +0000, Colin Watson wrote:
+> > >> On Tue, Dec 29, 2009 at 10:30:12AM +0100, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
+> > >>> +char *EXPORT_FUNC(grub_asprintf) (const char *fmt, ...)
+> > >>> +     __attribute__ ((format (printf, 1, 2)));
+> > >>
+> > >> It's very confusing that you've made grub_asprintf have a dramatically
+> > >> different interface from asprintf. Perhaps you could call this
+> > >> grub_xasprintf instead?
+> > >
+> > > Is it feasible to implement the same interface as asprintf instead?
+> > 
+> > it's feasible but the only advantage it gives is the return value nobody
+> > uses anyway
+> 
+> What about consistency with what programmers expect?
+> 
+> If you don't want the return value, you can just discard it.
 
-Note that although Multiboot's memory map format is modelled after e820,
-it is defined by us, not by BIOS vendors.
+asprintf is not really an advantageous interface to emulate.  It
+requires tedious manual error handling and hardly anyone gets it right
+(GRUB didn't get it right across the board, before I converted it to
+xasprintf!), not to mention that error_code = function (&string, ...) is
+unpleasant to start with.  xasprintf is a much nicer interface; simply
+returning the string is what most programmers *actually* expect unless
+they've already bent their brains around asprintf.
 
-> -value of 1 indicates available @sc{ram}, and all other values currently
-> +value of 1 indicates available @sc{ram}, value of 3 indicates usable memory
-> +holding ACPI information,
-
-I'm concerned about increasing the amount of arch-specific references; what do
-Multiboot kernels that use ACPI currently do?
-
-> value of 4 indicates reserved memory which needs to
-> +be preserved on hibernation and all other values currently
->  indicated a reserved area.
-
-What's the difference between this reserved memory and a reserved area?
+The only variance from xasprintf seems to be what the error behaviour
+ought to be.
 
 -- 
-Robert Millan
-
-  "Be the change you want to see in the world" -- Gandhi
+Colin Watson                                       [cjwatson@ubuntu.com]
 
 
