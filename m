@@ -1,42 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NXMXO-0004zc-4t
-	for mharc-grub-devel@gnu.org; Tue, 19 Jan 2010 17:27:02 -0500
+	id 1NXMZh-0006Fb-5R
+	for mharc-grub-devel@gnu.org; Tue, 19 Jan 2010 17:29:25 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NXMXL-0004yy-Qv
-	for grub-devel@gnu.org; Tue, 19 Jan 2010 17:26:59 -0500
+	id 1NXMZf-0006F4-Oa
+	for grub-devel@gnu.org; Tue, 19 Jan 2010 17:29:23 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NXMXH-0004xe-FN
-	for grub-devel@gnu.org; Tue, 19 Jan 2010 17:26:59 -0500
-Received: from [199.232.76.173] (port=40256 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NXMXH-0004xa-Ab
-	for grub-devel@gnu.org; Tue, 19 Jan 2010 17:26:55 -0500
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:34260 helo=aybabtu.com)
+	id 1NXMZa-0006BL-Kj
+	for grub-devel@gnu.org; Tue, 19 Jan 2010 17:29:23 -0500
+Received: from [199.232.76.173] (port=40284 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NXMZa-0006BF-Hz
+	for grub-devel@gnu.org; Tue, 19 Jan 2010 17:29:18 -0500
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:50420 helo=aybabtu.com)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh-ml@aybabtu.com>) id 1NXMXH-0003nr-32
-	for grub-devel@gnu.org; Tue, 19 Jan 2010 17:26:55 -0500
+	(Exim 4.60) (envelope-from <rmh-ml@aybabtu.com>) id 1NXMZa-00040Y-2p
+	for grub-devel@gnu.org; Tue, 19 Jan 2010 17:29:18 -0500
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh-ml@aybabtu.com>) id 1NXMXD-0008ME-Rl
-	for grub-devel@gnu.org; Tue, 19 Jan 2010 23:26:52 +0100
+	(envelope-from <rmh-ml@aybabtu.com>) id 1NXMZX-0008ML-7F
+	for grub-devel@gnu.org; Tue, 19 Jan 2010 23:29:15 +0100
 Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh-ml@aybabtu.com>) id 1NXMXD-0002FL-6Y
-	for grub-devel@gnu.org; Tue, 19 Jan 2010 23:26:51 +0100
-Date: Tue, 19 Jan 2010 23:26:51 +0100
+	(envelope-from <rmh-ml@aybabtu.com>) id 1NXMZW-0002FW-Lu
+	for grub-devel@gnu.org; Tue, 19 Jan 2010 23:29:14 +0100
+Date: Tue, 19 Jan 2010 23:29:14 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20100119222651.GA8599@thorin>
-References: <20100118210353.u0mrvwbf4cw8o48s@legacy.mxes.net>
+Message-ID: <20100119222914.GB8599@thorin>
+References: <4B39CC24.9060607@gmail.com> <20100101093222.GU5847@riva.ucam.org>
+	<20100101115256.GG3692@thorin> <4B52FC6F.5060100@gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20100118210353.u0mrvwbf4cw8o48s@legacy.mxes.net>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <4B52FC6F.5060100@gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: RFC: Support Linux command line variants in grub-mkconfig
+Subject: Re: [PATCH] switch from sprintf to asprintf and snprintf
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,38 +51,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 19 Jan 2010 22:27:00 -0000
+X-List-Received-Date: Tue, 19 Jan 2010 22:29:24 -0000
 
-On Mon, Jan 18, 2010 at 09:03:53PM +0000, Martin Orr wrote:
-> I would like to be able to choose between alternative Linux command  
-> lines in my GRUB menu (specifically, I want a "selinux=0" option, but I  
-> can imagine that people might want other things).  I could add an extra  
-> script to /etc/grub.d to do this, but then I have to copy the logic in  
-> 10_linux to detect what kernel versions are available, and they do not  
-> appear in the correct place in the menu.  It would be simpler if you  
-> could specify variant command lines in /etc/default/grub and have them  
-> handled automatically in 10_linux.
->
-> The attached patch allows (for example) the following configuration in  
-> /etc/default/grub:
-> GRUB_LINUX_VARIANTS="noselinux kms"
->
-> GRUB_CMDLINE_LINUX_noselinux="selinux=0"
-> GRUB_LABEL_LINUX_noselinux="SELinux disabled"
->
-> GRUB_CMDLINE_LINUX_kms="i915.modesetting=1"
-> GRUB_LABEL_LINUX_kms="KMS enabled"
->
-> This patch is only intended as a demonstration: various details of the  
-> implementation still need to be sorted out, such as  
-> internationalization.  Suggestions of wildly different  
-> approaches/configuration interfaces are welcome.
+On Sun, Jan 17, 2010 at 01:02:55PM +0100, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
+> Robert Millan wrote:
+> > On Fri, Jan 01, 2010 at 09:32:24AM +0000, Colin Watson wrote:
+> >   
+> >> On Tue, Dec 29, 2009 at 10:30:12AM +0100, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
+> >>     
+> >>> +char *EXPORT_FUNC(grub_asprintf) (const char *fmt, ...)
+> >>> +     __attribute__ ((format (printf, 1, 2)));
+> >>>       
+> >> It's very confusing that you've made grub_asprintf have a dramatically
+> >> different interface from asprintf. Perhaps you could call this
+> >> grub_xasprintf instead?
+> >>     
+> >
+> > Is it feasible to implement the same interface as asprintf instead?
+> >
+> >   
+> it's feasible but the only advantage it gives is the return value nobody
+> uses anyway
 
-I think this is growing severely overengineered.  It is already more
-complex than it needs to be.
+What about consistency with what programmers expect?
 
-The scripts in /etc/grub.d *are* config files.  There's no reason you
-can't edit them to suit your needs.
+If you don't want the return value, you can just discard it.
 
 -- 
 Robert Millan
