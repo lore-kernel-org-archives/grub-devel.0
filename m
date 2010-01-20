@@ -1,57 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NXk8X-0000QD-WC
-	for mharc-grub-devel@gnu.org; Wed, 20 Jan 2010 18:38:58 -0500
+	id 1NXk97-0001CC-7k
+	for mharc-grub-devel@gnu.org; Wed, 20 Jan 2010 18:39:33 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NXk8W-0000NK-9l
-	for grub-devel@gnu.org; Wed, 20 Jan 2010 18:38:56 -0500
+	id 1NXk95-0001Ad-Pd
+	for grub-devel@gnu.org; Wed, 20 Jan 2010 18:39:31 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NXk8R-0000FX-Tk
-	for grub-devel@gnu.org; Wed, 20 Jan 2010 18:38:55 -0500
-Received: from [199.232.76.173] (port=45648 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NXk8R-0000F7-GL
-	for grub-devel@gnu.org; Wed, 20 Jan 2010 18:38:51 -0500
-Received: from mail-ew0-f209.google.com ([209.85.219.209]:37824)
+	id 1NXk90-00013l-LZ
+	for grub-devel@gnu.org; Wed, 20 Jan 2010 18:39:31 -0500
+Received: from [199.232.76.173] (port=45659 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NXk90-00013U-F0
+	for grub-devel@gnu.org; Wed, 20 Jan 2010 18:39:26 -0500
+Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:33626)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <gregoire.sutre@gmail.com>) id 1NXk8Q-0003w9-Oy
-	for grub-devel@gnu.org; Wed, 20 Jan 2010 18:38:51 -0500
-Received: by ewy1 with SMTP id 1so3743755ewy.8
-	for <grub-devel@gnu.org>; Wed, 20 Jan 2010 15:38:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=bfZ9SJwoJwQrhH8AEax47fCs++3Zrkhas6o6kBH9X5Q=;
-	b=Z1IcKDbdDaCipIejdGsSGhh7wUKFRoVa2Qwf5SRkFzU+VNaiR3jr3W/EuzZSR+CeCw
-	E0/JoYWj9jrf8R0SOKy8gA3SzA20fmiUwGQx70jC51V9TJvEBhVaEjwGiQF7bARsAish
-	RfV1TNlHwjSozIb6WybFZJXDoSgb6SQ+mxo1Q=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=xtrRyvMqJfcABXuxGic32e2CLS9MStMa0HABXNDhQDitq8soJHtV4hOFQ/MvmmAkC7
-	PnSLy9+l/lgL9jVGji52OJoDopZRKHlCyro2jkLhBAG1CgLJKFPoG7IAA58p7KQbuaXr
-	gETHpcNcQhK4p1y4cpZDbf7LHJg6O4Mbm38Y4=
-Received: by 10.213.98.205 with SMTP id r13mr571119ebn.89.1264030722456;
-	Wed, 20 Jan 2010 15:38:42 -0800 (PST)
-Received: from ?192.168.1.50? (c2433-1-88-160-112-182.fbx.proxad.net
-	[88.160.112.182])
-	by mx.google.com with ESMTPS id 5sm174041eyh.24.2010.01.20.15.38.41
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Wed, 20 Jan 2010 15:38:42 -0800 (PST)
-Message-ID: <4B579401.9020700@gmail.com>
-Date: Thu, 21 Jan 2010 00:38:41 +0100
-From: =?UTF-8?B?R3LDqWdvaXJlIFN1dHJl?= <gregoire.sutre@gmail.com>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20090707)
-MIME-Version: 1.0
+	(envelope-from <cjwatson@ubuntu.com>) id 1NXk90-00042p-3u
+	for grub-devel@gnu.org; Wed, 20 Jan 2010 18:39:26 -0500
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost03.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1NXk8y-0000xV-Jp
+	for grub-devel@gnu.org; Wed, 20 Jan 2010 23:39:24 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) for grub-devel@gnu.org
+	id 1NXk8x-0005dV-00; Wed, 20 Jan 2010 23:39:23 +0000
+Date: Wed, 20 Jan 2010 23:39:22 +0000
+From: Colin Watson <cjwatson@ubuntu.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <4B4F2EE2.6090405@gmail.com>
-	<4B4F332A.6020504@gmail.com>	<4B4F6A01.6090605@gmail.com>
-	<20100119224305.GF8599@thorin>
-	<alpine.GSO.2.00.1001191656370.1606@oretfbsg.Jrfg.Fha.PBZ>
-In-Reply-To: <alpine.GSO.2.00.1001191656370.1606@oretfbsg.Jrfg.Fha.PBZ>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [multiboot] abstractmbi, modules
+Message-ID: <20100120233922.GT5847@riva.ucam.org>
+References: <20100120233042.GA4749@pina.cat>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20100120233042.GA4749@pina.cat>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost03-IP: [82.69.40.219]
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: handling "/"
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -64,23 +46,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 20 Jan 2010 23:38:56 -0000
+X-List-Received-Date: Wed, 20 Jan 2010 23:39:32 -0000
 
-Seth Goldberg wrote:
+On Wed, Jan 20, 2010 at 11:30:42PM +0000, Carles Pina i Estany wrote:
+> I've seen a couple of patches about handling "/".
+> 
+> In Linux (I think that it's up to Linux, but maybe is libc?) things like
+> ///bin///// are valid. Or things like /var/tmp//
+> 
+> Is this not everywhere? I've not verified if POSIX paths says this, but
+> would avoid the things that has been patching and unpatching today.
 
->   The latest version of Solaris xVM (based on Xen 3.4) is bootable from 
-> GRUB2, so that confirms that the bug was fixed in 3.4, so please give 
-> that a try.
+POSIX says:
 
-Indeed, Xen 3.4.2 (i386) boots fine with GRUB 2.  For the record, the 
-command I used is:
+  Multiple successive <slash> characters are considered to be the same
+  as one <slash>, except for the case of exactly two leading <slash>
+  characters.
 
-grub> multiboot (...)/xen.gz
-grub> module (...)/netbsd-XEN3PAE_DOM0.gz /netbsd-XEN3PAE_DOM0.gz console=pc
-grub> boot
+(Two leading <slash> characters are implementation-defined; I think this
+is for compatibility with the way some systems handle network mounts.)
 
-Thanks,
+However, many people feel that multiple contiguous slashes are inelegant
+anyway, and strive to avoid them.
 
-Grégoire
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
 
