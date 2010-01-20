@@ -1,44 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NXkA9-0002Tz-7S
-	for mharc-grub-devel@gnu.org; Wed, 20 Jan 2010 18:40:37 -0500
+	id 1NXkGx-0003qY-1Q
+	for mharc-grub-devel@gnu.org; Wed, 20 Jan 2010 18:47:39 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NXkA7-0002Ro-K8
-	for grub-devel@gnu.org; Wed, 20 Jan 2010 18:40:35 -0500
+	id 1NXkGv-0003oq-H9
+	for grub-devel@gnu.org; Wed, 20 Jan 2010 18:47:37 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NXkA3-0002Lx-EA
-	for grub-devel@gnu.org; Wed, 20 Jan 2010 18:40:35 -0500
-Received: from [199.232.76.173] (port=39794 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NXkA3-0002Lc-9t
-	for grub-devel@gnu.org; Wed, 20 Jan 2010 18:40:31 -0500
-Received: from nereid.marlboro.edu ([206.192.68.76]:60366)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <ml@isaac.cedarswampstudios.org>) id 1NXkA2-0004D5-S9
-	for grub-devel@gnu.org; Wed, 20 Jan 2010 18:40:31 -0500
-Received: from [192.168.1.102] (71-10-224-192.dhcp.oxfr.ma.charter.com
-	[71.10.224.192]) (Authenticated sender: idupree)
-	by nereid.marlboro.edu (Postfix) with ESMTPSA id F2FC7234084;
-	Wed, 20 Jan 2010 18:40:14 -0500 (EST)
-Message-ID: <4B57945E.3030108@isaac.cedarswampstudios.org>
-Date: Wed, 20 Jan 2010 18:40:14 -0500
-From: Isaac Dupree <ml@isaac.cedarswampstudios.org>
-User-Agent: Thunderbird 2.0.0.23 (X11/20090817)
+	id 1NXkGr-0003jR-4w
+	for grub-devel@gnu.org; Wed, 20 Jan 2010 18:47:37 -0500
+Received: from [199.232.76.173] (port=57550 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NXkGq-0003jI-Si
+	for grub-devel@gnu.org; Wed, 20 Jan 2010 18:47:32 -0500
+Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:48364
+	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <carles@pina.cat>) id 1NXkGq-0005Ce-BW
+	for grub-devel@gnu.org; Wed, 20 Jan 2010 18:47:32 -0500
+Received: from pinux (82-45-164-87.cable.ubr06.hari.blueyonder.co.uk
+	[82.45.164.87])
+	by mail.pina.cat (Postfix) with ESMTPA id 24579288F2FA0
+	for <grub-devel@gnu.org>; Thu, 21 Jan 2010 00:37:39 +0100 (CET)
+Received: by pinux (Postfix, from userid 1000)
+	id 49E6354686; Thu, 21 Jan 2010 00:37:38 +0100 (CET)
+Date: Wed, 20 Jan 2010 23:37:38 +0000
+From: Carles Pina i Estany <carles@pina.cat>
+To: grub-devel@gnu.org
+Message-ID: <20100120233738.GB4749@pina.cat>
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <20100120233042.GA4749@pina.cat>
-In-Reply-To: <20100120233042.GA4749@pina.cat>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Marlboro-Information: Please contact techsupport@marlboro.edu for more
-	information
-X-Marlboro-MailScanner-ID: F2FC7234084.AFCF8
-X-Marlboro-MailScanner: clean
-X-Marlboro-SpamCheck: not spam, SpamAssassin (not cached, score=-1.799,
-	required 5.5, autolearn=disabled, ALL_TRUSTED -1.80, BAYES_50 0.00)
-X-Marlboro-MailScanner-From: ml@isaac.cedarswampstudios.org
-X-Marlboro-MailScanner-Watermark: 1264635616.2625@ytluTDgx16IZ/qT7tW/5iw
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/1.5.20 (2009-06-14)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: handling "/"
+Subject: comment about grub_error, capitalisation and one commit
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,16 +42,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 20 Jan 2010 23:40:36 -0000
+X-List-Received-Date: Wed, 20 Jan 2010 23:47:37 -0000
 
-Carles Pina i Estany wrote:
-> Is this not everywhere? I've not verified if POSIX paths says this, but
-> would avoid the things that has been patching and unpatching today.
 
-I believe it is POSIX mandated paths behavior.  (Windows on the other 
-hand has limitations on the number of slashes/backslashes... I heard 
-somewhere that it allows two but not three-or-more)
+Hi,
 
--Isaac
+grub_error strings are printed by kern/err.c and are printed after ":"
+like:
+Error: %s
+
+(talking from memory)
+
+One commit from Robert did:
+----
+   if (argc == 0)
+   -    return grub_error (GRUB_ERR_BAD_ARGUMENT, "no initrd specified");
+   +    return grub_error (GRUB_ERR_BAD_ARGUMENT, "No initrd specified");
+	 
+   if (!loaded)
+   -    return grub_error (GRUB_ERR_BAD_ARGUMENT, "You need to load the kernel first.");
+    +    return grub_error (GRUB_ERR_BAD_ARGUMENT, "You need to load Linux first.");
+----
+
+This should not be capitalised.
+
+rmh@aybabtu.com-20100120012906-xlsv7y7f9go2e3ig
+Wed 2010-01-20 01:29:06 +0000
+----
+	* loader/mips/linux.c (grub_cmd_initrd)
+	(GRUB_MOD_INIT(linux)): Adjust and gettextize a few strings.
+----
+
+So:
+a) if someone has a better idea to avoid this mistake again than paying
+attention I can implement.
+b) Robert: I reverse it, fine?
+
+Cheers,
+
+-- 
+Carles Pina i Estany
+	http://pinux.info
 
 
