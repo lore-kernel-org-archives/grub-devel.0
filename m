@@ -1,44 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NXNnQ-00082P-Bs
-	for mharc-grub-devel@gnu.org; Tue, 19 Jan 2010 18:47:40 -0500
+	id 1NXO2k-0008GR-ND
+	for mharc-grub-devel@gnu.org; Tue, 19 Jan 2010 19:03:30 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NXNnO-000824-6u
-	for grub-devel@gnu.org; Tue, 19 Jan 2010 18:47:38 -0500
+	id 1NXO2j-0008Fn-FY
+	for grub-devel@gnu.org; Tue, 19 Jan 2010 19:03:29 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NXNnJ-00081i-LT
-	for grub-devel@gnu.org; Tue, 19 Jan 2010 18:47:37 -0500
-Received: from [199.232.76.173] (port=59170 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NXNnJ-00081d-Ep
-	for grub-devel@gnu.org; Tue, 19 Jan 2010 18:47:33 -0500
-Received: from xvm-190-8.ghst.net ([217.70.190.8]:41186 helo=aybabtu.com)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh-ml@aybabtu.com>) id 1NXNnI-00052B-Tt
-	for grub-devel@gnu.org; Tue, 19 Jan 2010 18:47:33 -0500
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtp (Exim 4.69)
-	(envelope-from <rmh-ml@aybabtu.com>) id 1NXNnH-0000O8-G8
-	for grub-devel@gnu.org; Wed, 20 Jan 2010 00:47:31 +0100
-Received: from rmh by thorin with local (Exim 4.69)
-	(envelope-from <rmh-ml@aybabtu.com>) id 1NXNnF-0002rt-Ce
-	for grub-devel@gnu.org; Wed, 20 Jan 2010 00:47:29 +0100
-Date: Wed, 20 Jan 2010 00:47:29 +0100
-From: Robert Millan <rmh@aybabtu.com>
+	id 1NXO2e-0008D7-I0
+	for grub-devel@gnu.org; Tue, 19 Jan 2010 19:03:29 -0500
+Received: from [199.232.76.173] (port=59122 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NXO2e-0008Cx-70
+	for grub-devel@gnu.org; Tue, 19 Jan 2010 19:03:24 -0500
+Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:60858
+	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <carles@pina.cat>) id 1NXO2d-0006KC-LN
+	for grub-devel@gnu.org; Tue, 19 Jan 2010 19:03:23 -0500
+Received: from pinux (82-45-164-87.cable.ubr06.hari.blueyonder.co.uk
+	[82.45.164.87])
+	by mail.pina.cat (Postfix) with ESMTPA id 588D9288F3017
+	for <grub-devel@gnu.org>; Wed, 20 Jan 2010 01:03:20 +0100 (CET)
+Received: by pinux (Postfix, from userid 1000)
+	id 86B5ECB9AA; Wed, 20 Jan 2010 01:03:19 +0100 (CET)
+Date: Wed, 20 Jan 2010 00:03:19 +0000
+From: Carles Pina i Estany <carles@pina.cat>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20100119234729.GQ8599@thorin>
-References: <4B4F4C05.8070003@gmail.com> <20100115161507.GA22087@thorin>
-	<4B5350A8.5040108@gmail.com> <20100117182205.GA9602@thorin>
-	<2e59e6971001171139t6e160e62racf34f08c3a38449@mail.gmail.com>
+Message-ID: <20100120000319.GC32001@pina.cat>
+References: <20100118001016.GA12122@pina.cat> <4B54600A.4050904@gmail.com>
+	<20100118135335.GA28365@pinux.info> <4B547786.7050509@gmail.com>
+	<20100118192537.GA14242@pina.cat> <20100119232130.GM8599@thorin>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <2e59e6971001171139t6e160e62racf34f08c3a38449@mail.gmail.com>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.18 (2008-05-17)
+In-Reply-To: <20100119232130.GM8599@thorin>
+User-Agent: Mutt/1.5.20 (2009-06-14)
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [multiboot] command-line format
+Subject: Re: keyboard layout patches
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,54 +46,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 19 Jan 2010 23:47:38 -0000
+X-List-Received-Date: Wed, 20 Jan 2010 00:03:29 -0000
 
-On Sun, Jan 17, 2010 at 01:39:48PM -0600, richardvoigt@gmail.com wrote:
+
+Hi,
+
+On Jan/20/2010, Robert Millan wrote:
+> On Mon, Jan 18, 2010 at 07:25:37PM +0000, Carles Pina i Estany wrote:
+> > > Also keyboard_layouts is pretty small. Perhaps we can just make
+> > > *_keyboard depend on it and put US keyboard into it as default and shave
+> > > some complexity this way
+> > 
+> > How it would work in rescue mode and at_keyboard? I mean, extreme cases
+> > that Grub for some reason could not reach the keyboard layout file.
 > 
-> I think a bootloader with "universal" in its name should be doing
-> everything possible to avoid this.  If I want to multiboot between
-> Linux, NetBSD, OpenSolaris, and OpenBSD, do I load my MBR with the BSD
-> fork of GRUB, the Linux fork of GRUB, or the Solaris fork of GRUB?
+> What's the total size we're talking about?
 
-It doesn't matter, because whichever version of GRUB you use should
-generate a grub.cfg that uses multiboot command with appropiate
-parameters.
+Layout files are 268 bytes (128 for standard layout, 128 for shift and
+some headers, 8 bytes for filemagic, 4 bytes for version)
 
-> I think that defaulting the first parameter to the value used by what,
-> 90% of kernels, but providing a way to override it (I like the
-> variable idea) will be the least surprising for users.  The path is
-> filesystem-relative anyway, so GRUB isn't required to know how the
-> kernel names its devices, nor do changes to grub device addressing
-> change the parameter passed.
-
-Filesystem-relative paths still reflect GRUB's view and aren't really a good
-solution for system tools (which deals with absolute paths and mount points
-instead).  And even then, there are details like weird characters, slashes,
-case sensitivity, etc which might differ.
-
-If you still want GRUB's point of view, you can simply replace:
-
-	GRUB_PATH=$(make_system_path_relative_to_its_root ${SYSTEM_PATH})
-	prepare_grub_to_access_device ${SYSTEM_PATH}
-	echo "multiboot ${GRUB_PATH}"
-
-with:
-
-	GRUB_PATH=$(make_system_path_relative_to_its_root ${SYSTEM_PATH})
-	prepare_grub_to_access_device ${SYSTEM_PATH}
-	echo "multiboot ${GRUB_PATH} ${GRUB_PATH}"
-
-in your mkconfig script.  But it is much more straightforward to simply do:
-
-	GRUB_PATH=$(make_system_path_relative_to_its_root ${SYSTEM_PATH})
-	prepare_grub_to_access_device ${SYSTEM_PATH}
-	echo "multiboot ${GRUB_PATH}	${SYSTEM_PATH}"
-
-Then your system tools obtain a path that makes sense to them.
+keyboard_layouts.mod is 3164. Aprox 520 with error messages, maybe now
+is too much detailed.
 
 -- 
-Robert Millan
-
-  "Be the change you want to see in the world" -- Gandhi
+Carles Pina i Estany
+	http://pinux.info
 
 
