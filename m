@@ -1,32 +1,32 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NXRBo-0003uo-K5
-	for mharc-grub-devel@gnu.org; Tue, 19 Jan 2010 22:25:04 -0500
+	id 1NXRCW-0004Jx-QR
+	for mharc-grub-devel@gnu.org; Tue, 19 Jan 2010 22:25:48 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NXRBn-0003uA-6j
-	for grub-devel@gnu.org; Tue, 19 Jan 2010 22:25:03 -0500
+	id 1NXRCV-0004JH-1W
+	for grub-devel@gnu.org; Tue, 19 Jan 2010 22:25:47 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NXRBi-0003ro-R0
-	for grub-devel@gnu.org; Tue, 19 Jan 2010 22:25:02 -0500
-Received: from [199.232.76.173] (port=38807 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NXRBi-0003rg-Ml
-	for grub-devel@gnu.org; Tue, 19 Jan 2010 22:24:58 -0500
-Received: from hurricane.eginity.com ([207.218.123.225]:56708
+	id 1NXRCQ-0004GF-G4
+	for grub-devel@gnu.org; Tue, 19 Jan 2010 22:25:46 -0500
+Received: from [199.232.76.173] (port=41090 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NXRCQ-0004G8-3t
+	for grub-devel@gnu.org; Tue, 19 Jan 2010 22:25:42 -0500
+Received: from hurricane.eginity.com ([207.218.123.225]:56713
 	helo=zazu.eginity.com) by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <debian@dan.merillat.org>) id 1NXRBi-0007Gi-DR
-	for grub-devel@gnu.org; Tue, 19 Jan 2010 22:24:58 -0500
+	(envelope-from <debian@dan.merillat.org>) id 1NXRCP-0007LT-Ns
+	for grub-devel@gnu.org; Tue, 19 Jan 2010 22:25:41 -0500
 Received: from [192.168.1.51] (208.eginity.com [207.218.123.208])
 	(Authenticated sender: dmerillat@eginity.com)
-	by zazu.eginity.com (Postfix) with ESMTPSA id 666724940
-	for <grub-devel@gnu.org>; Tue, 19 Jan 2010 22:24:57 -0500 (EST)
-Message-ID: <4B567789.5000606@dan.merillat.org>
-Date: Tue, 19 Jan 2010 22:24:57 -0500
+	by zazu.eginity.com (Postfix) with ESMTPSA id 297374940
+	for <grub-devel@gnu.org>; Tue, 19 Jan 2010 22:25:41 -0500 (EST)
+Message-ID: <4B5677B4.1050000@dan.merillat.org>
+Date: Tue, 19 Jan 2010 22:25:40 -0500
 From: Dan Merillat <debian@dan.merillat.org>
 User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20090707)
 MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
 References: <4B565B20.9050603@dan.merillat.org>
-	<20100120021249.GP5847@riva.ucam.org>
-In-Reply-To: <20100120021249.GP5847@riva.ucam.org>
+	<20100120014408.GO5847@riva.ucam.org>
+In-Reply-To: <20100120014408.GO5847@riva.ucam.org>
 Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
@@ -43,78 +43,66 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 20 Jan 2010 03:25:03 -0000
+X-List-Received-Date: Wed, 20 Jan 2010 03:25:47 -0000
 
 Colin Watson wrote:
->> Seriously though, where did someone see sizeof(p->next) and think it was
->> a valid idiom?  It allocates a pointer, not a structure.  I've never
->> seen it used before, and a quick rgrep shows it to be an anomaly in the
->> grub source as well.  It happens to work on 32bit processors for tiny
->> structures because the default alignment for malloc is 8 bytes - and
->> struct part_ent is two pointers.  You end up overflowing into the
->> padding and not trashing anything.
+> On Tue, Jan 19, 2010 at 08:23:44PM -0500, Dan Merillat wrote:
+>> And here's a freebie to avoid a null pointer deref that -lefence pointed
+>> out:
+
+> (Nit: stick to the prevailing whitespace style.)
+
+:)  Glad that's the worst problem with my submission.
+
+> grub_lvm_memberlist just constructs its return value from lv->vg->pvs,
+> so we'll need to look at how that's constructed.  The only time pv->disk
+> is assigned a non-NULL value is in grub_lvm_scan_device:
 > 
-> I think you're a bit overly critical here, although the patch is still
-> sound.  Here's the code from current trunk:
-
-I thought the Kayne West reference would have indicated that it was 
-mostly tongue in cheek.  The question was more serious than critical 
-though - is there code out there that uses that for linked lists?  I've 
-never seen that particular idiom, but it wouldn't be the first time 
-something that just happens to work has been passed on as gospel.
-
->       p = grub_malloc (sizeof (p->next) + grub_strlen (disk->name) + 1 +
->                        grub_strlen (partition_name) + 1);
+>   /* Match the device we are currently reading from with the right
+>      PV. */
+>   if (vg->pvs)
+>     for (pv = vg->pvs; pv; pv = pv->next)
+>       {
+>         if (! grub_memcmp (pv->id, pv_id, GRUB_LVM_ID_STRLEN))
+>           {
+>             /* This could happen to LVM on RAID, pv->disk points to the
+>                raid device, we shouldn't change it.  */
+>             if (! pv->disk)
+>               pv->disk = grub_disk_open (name);
+>             break;
+>           }
+>       }
 > 
-> sizeof (p->next) is perfectly reasonable on the face of it because the
-> structure being allocated is:
-> 
->   struct part_ent
->   {
->     struct part_ent *next;
->     char name[0];
->   };
+> So it's possible for pv->disk to be NULL if that PV doesn't have an LVM
+> signature (as I interpret this).  That's either an error condition or an
+> indication that we aren't managing to understand LVM well enough.  If
+> you can reproduce this it would be useful if you could clarify which.
 
-Previously, the code looked like this:
-   struct part_ent
-   {
-     struct part_ent *next;
-     char *name;
-   } *ents;
+Ok, here goes - grub_lvm_scan_device is called once ("md0"), it finds
+the LVM signature, searches the vg list to see if we've seen this vg
+before, creates a new vg, pv list (disk = NULL) etc.
 
-...
+Then it attaches the disk with this name to the appropriate pv entry in
+that code snippet you posted.
 
-Two pointers, with ->name referencing the return from asprintf:
+So the only way for a PV->disk to be attached is if it is called by name
+in grub_lvm_scan_device().
 
-p = grub_malloc(sizeof(p->next));
-...
-p->name=grub_asprintf ("%s,%s", disk->name, partition_name);
+I'm running the following setup:
+/dev/md0 pv0 contains lv_root
+/dev/sdb2 pv1 contains lv_test1, lv_test2, etc.
 
-The bug was that you only were allocating the first pointer and not the 
-char *.  which happened to work on x86 due to malloc padding everything 
-to 8 bytes.
+invoke as:
+# grub-probe -t abstraction /
 
-> To allocate a new instance of this structure, it does look at a quick
-> glance as though we need the size of the next pointer, plus however much
-> is going to be needed for name; so I can easily understand why it was
-> written this way and I think you're going a bit overboard in your
-> criticism.
+Grub discovers / is on /dev/md0, probes md0 for LVM information, never
+looks at other disks, segfaults on a null pointer dereference because
+pv1 disk = NULL.
 
-> The reason that it breaks is, of course, because of padding within the
-> struct needed to ensure alignment.  Easily forgotten.
+So either you can ignore it via my patch, or add a loop to get disks by
+ID and add their information to the pvs.
 
-Actually, it was a flat-out bug on every processor before, hence my 
-criticism.  The current code has a very subtle bug on some unusual 
-systems with alignment larger than the pointer size.  - Worse, it'd only 
-show up for certain length strings!
-
- > I've committed your patches now.
-
-If it looks like:
-     p = grub_malloc (sizeof (*p) + grub_strlen (disk->name) + 1 +
-                    grub_strlen (partition_name) + 1);
-
-then it should be correct.
+Does my analysis make sense?
 
 
 
