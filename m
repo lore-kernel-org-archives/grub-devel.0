@@ -1,51 +1,58 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NXelb-0007iU-75
-	for mharc-grub-devel@gnu.org; Wed, 20 Jan 2010 12:54:55 -0500
+	id 1NXevt-0002HR-3C
+	for mharc-grub-devel@gnu.org; Wed, 20 Jan 2010 13:05:33 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NXelZ-0007hp-76
-	for grub-devel@gnu.org; Wed, 20 Jan 2010 12:54:53 -0500
+	id 1NXevq-0002Gn-O8
+	for grub-devel@gnu.org; Wed, 20 Jan 2010 13:05:30 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NXelU-0007fl-6l
-	for grub-devel@gnu.org; Wed, 20 Jan 2010 12:54:52 -0500
-Received: from [199.232.76.173] (port=40314 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NXelT-0007fe-SJ
-	for grub-devel@gnu.org; Wed, 20 Jan 2010 12:54:47 -0500
-Received: from fed1rmmtao105.cox.net ([68.230.241.41]:55270)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <joey+lists@kidfixit.com>) id 1NXelG-0007Rk-9y
-	for grub-devel@gnu.org; Wed, 20 Jan 2010 12:54:47 -0500
-Received: from fed1rmimpo01.cox.net ([70.169.32.71]) by fed1rmmtao105.cox.net
+	id 1NXevl-0002Fc-Gb
+	for grub-devel@gnu.org; Wed, 20 Jan 2010 13:05:29 -0500
+Received: from [199.232.76.173] (port=46755 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NXevl-0002FZ-BC
+	for grub-devel@gnu.org; Wed, 20 Jan 2010 13:05:25 -0500
+Received: from mx20.gnu.org ([199.232.41.8]:10135)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <joey+lists@kidfixit.com>)
+	id 1NXevj-0000hn-VR
+	for grub-devel@gnu.org; Wed, 20 Jan 2010 13:05:24 -0500
+Received: from fed1rmmtao101.cox.net ([68.230.241.45])
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <joey+lists@kidfixit.com>) id 1NXevH-0004Zf-T8
+	for grub-devel@gnu.org; Wed, 20 Jan 2010 13:04:56 -0500
+Received: from fed1rmimpo03.cox.net ([70.169.32.75]) by fed1rmmtao101.cox.net
 	(InterMail vM.8.00.01.00 201-2244-105-20090324) with ESMTP
-	id <20100120175118.DOS12229.fed1rmmtao105.cox.net@fed1rmimpo01.cox.net>
-	for <grub-devel@gnu.org>; Wed, 20 Jan 2010 12:51:18 -0500
+	id <20100120180453.ZSIS4995.fed1rmmtao101.cox.net@fed1rmimpo03.cox.net>;
+	Wed, 20 Jan 2010 13:04:53 -0500
 Received: from mail.phx1.kidfixit.com ([68.110.127.170])
-	by fed1rmimpo01.cox.net with bizsmtp
-	id XtrH1d00J3gixDg03trHv3; Wed, 20 Jan 2010 12:51:18 -0500
-X-VR-Score: -130.00
-X-Authority-Analysis: v=1.1 cv=4cmh2gL1a6RJOvq2diO5/mV5P7W7DelkioqUudxRLMU=
-	c=1 sm=1 a=NwOrOqlm90QA:10 a=wuBMPUXIKj/V06tqseGGQw==:17
-	a=2kunECdjFTCZq8nkKGIA:9 a=r9XpS3QeMl2n-Wu-KHMuYEmjNV4A:4
-	a=wuBMPUXIKj/V06tqseGGQw==:117
+	by fed1rmimpo03.cox.net with bizsmtp
+	id Xu4r1d00C3gixDg04u4sl6; Wed, 20 Jan 2010 13:04:52 -0500
+X-VR-Score: -80.00
+X-Authority-Analysis: v=1.1 cv=tFsbg6ins7CCNpnljIJNduQMDmn6okYQ4EWCOqLKcEg=
+	c=1 sm=1 a=lhwuyfxdlfwA:10 a=wuBMPUXIKj/V06tqseGGQw==:17
+	a=2gE2PFwcAAAA:8
+	a=wxtmbciIaJuGdxacfmgA:9 a=6IK3W7ebOnIiMQMrus8A:7
+	a=v3iSIb-pdAImlTI_boV-oEjh5m0A:4 a=wuBMPUXIKj/V06tqseGGQw==:117
 X-CM-Score: 0.00
 Received: from toolshiner.phx1.kidfixit.com (unknown [10.1.0.2])
 	(using TLSv1 with cipher ADH-AES256-SHA (256/256 bits))
 	(No client certificate requested)
-	by mail.phx1.kidfixit.com (Postfix) with ESMTP id 1D1DB808C421
-	for <grub-devel@gnu.org>; Wed, 20 Jan 2010 17:30:31 +0000 (UTC)
-References: <20100118210353.u0mrvwbf4cw8o48s@legacy.mxes.net>
-	<20100119222651.GA8599@thorin>
-	<20100120110152.mk10lag4084ww40s@legacy.mxes.net>
-Message-ID: <cone.1264008630.475590.22847.1000@toolshiner.phx1.kidfixit.com>
+	by mail.phx1.kidfixit.com (Postfix) with ESMTP id E7CE9808C421;
+	Wed, 20 Jan 2010 17:44:04 +0000 (UTC)
+References: <9002.89135.qm@web88201.mail.re2.yahoo.com>
+Message-ID: <cone.1264009444.792129.22847.1000@toolshiner.phx1.kidfixit.com>
 X-Mailer: http://www.courier-mta.org/cone/
 From: Joey Korkames <joey+lists@kidfixit.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Date: Wed, 20 Jan 2010 10:30:30 -0700
+Date: Wed, 20 Jan 2010 10:44:04 -0700
 Mime-Version: 1.0
-Content-Type: text/plain; format=flowed; charset="US-ASCII"
+Content-Type: text/plain; format=flowed; charset="ISO-8859-1"
 Content-Disposition: inline
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: Solaris 10 (beta)
-Subject: Re: RFC: Support Linux command line variants in grub-mkconfig
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by mx20.gnu.org: Solaris 10 (beta)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
+	seldom 2.4 (older, 4)
+Cc: tibor.lapohos@rogers.com
+Subject: Re: Embedding area too small... (GRUB2 on software RAID1)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,54 +65,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 20 Jan 2010 17:54:53 -0000
+X-List-Received-Date: Wed, 20 Jan 2010 18:05:31 -0000
 
->> I think this is growing severely overengineered.  It is already more
->> complex than it needs to be.
->>
->> The scripts in /etc/grub.d *are* config files.  There's no reason you
->> can't edit them to suit your needs.
+Lapohos Tibor writes:
+
+>> ... and I got a warning and an error message: 
+>> "Embedding area is too small for
+>> core.img." and ...
 > 
-> I agree that my solution does seem rather overengineered.
+> It rather reads: "Your embedding area is unusually small.  core.img won't fit in it."
 > 
-> My problem is that while /etc/grub.d/* may be config files in some 
-> technical sense, they don't behave like them.  In particular for most 
-> config files, changes you make are largely "orthogonal" to the rest of 
-> the file whereas my changes to /etc/grub.d are mixed in with complex 
-> logic which I have no interest in changing.  Combined with frequent 
-> changes to the default version of the file, this makes merging new 
-> versions a burden.
-> 
-> My patch reduces the configuration needed to set up variant command 
-> lines to a few lines  in /etc/default/grub, which are indeed orthogonal 
-> to the rest of the file.
->
- 
-To solve this exact problem I distribute my own grub.d/01_custom_entries and 
-grub.d/40_custom_vars hooks on my systems. They rely on a ruby script that globs 
-/boot/vmlinu* (and other operating systems kernels) and builds a hash of 
-entries for every kernel and for all the variants of the command line I want 
-or need on the systems. Because the entries come first, I can just 
-index-count _my_ menu items and know they'll always be "first" and because 
-the vars hook is at the end of the mkconfig run, I can "set default=3" from 
-there and know it won't be overruled by the stock hooks.
 
-The fact is that this patch would make it seem weird that none of the 
-_other_ kernel types in grub.d will have variants either. Leading to a 
-proliferation of GRUB_FOOBAROS_VARIANTS= in /etc/default/grub. Bourne 
-shell is simply the wrong language for this kind of thing (no 
-hashes/dictonaries/multi-dimensional-arrays) but it's all that can be 
-demanded by any OS to support grub-mkconfig.
+I found the error message accurate, but ultimately unhelpful when I got it.
+I had to read the grub-setup source code to understand what the heck this 
+really means.
 
-IMHO, the default mkconfig stuff shipped with grub should be considered a 
-reference implementation that can be kept simple and working on all 
-distros _of_ all OS's but its certainly not the only way to generate a good 
-config for your site. Patching the stock system to your specific needs might 
-make less burden for you now but more for everyone else down the road.
+The "embedding area" is the space between your MBR and your first 
+partition. Loading up grub-mkimage with raid support or other goodies will 
+make core.img too big to fit in this space (on a typical disk 
+partitioned with just about any tool). So I rebuilt my disks with the first 
+partition offset a few MiBs from the beginning of the disk.
 
--joey
+example:
+parted -s /dev/sda mkpart primary 5m 50%
+parted -s /dev/sda mkpart primary 50% 100%
 
-
-
+Another solution is to label your disks with GPT (with a hybrid MBR). Your 
+embedding space should then be a real GPT partition with a GRUB type.
+http://grub.enbug.org/BIOS_Boot_Partition
 
 
