@@ -1,63 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NXeFD-00080j-A3
-	for mharc-grub-devel@gnu.org; Wed, 20 Jan 2010 12:21:27 -0500
+	id 1NXelb-0007iU-75
+	for mharc-grub-devel@gnu.org; Wed, 20 Jan 2010 12:54:55 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NXeF9-0007yl-Oi
-	for grub-devel@gnu.org; Wed, 20 Jan 2010 12:21:23 -0500
+	id 1NXelZ-0007hp-76
+	for grub-devel@gnu.org; Wed, 20 Jan 2010 12:54:53 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NXeF5-0007u4-3D
-	for grub-devel@gnu.org; Wed, 20 Jan 2010 12:21:22 -0500
-Received: from [199.232.76.173] (port=48750 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NXeF4-0007tt-D7
-	for grub-devel@gnu.org; Wed, 20 Jan 2010 12:21:18 -0500
-Received: from mx20.gnu.org ([199.232.41.8]:8088)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <gregoire.sutre@gmail.com>)
-	id 1NXeF1-0000kV-SK
-	for grub-devel@gnu.org; Wed, 20 Jan 2010 12:21:18 -0500
-Received: from mail-ew0-f209.google.com ([209.85.219.209])
-	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <gregoire.sutre@gmail.com>) id 1NXeDR-0001zp-Cv
-	for grub-devel@gnu.org; Wed, 20 Jan 2010 12:19:37 -0500
-Received: by ewy1 with SMTP id 1so3323271ewy.8
-	for <grub-devel@gnu.org>; Wed, 20 Jan 2010 09:19:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=uhVKhGP6bcb+phuhLND/jK8EJIw0rPT7aDPu+eYYTFE=;
-	b=gE6ETa6dyHsq72Ifv+QTlLQu06xWCw7a6L5WkpYfFiTFZasclCe36GgLFTp30/7FOk
-	WPEvP5dnOi8G3BtX9oyg2ewVFVfcdyrnWWoLmFQQNYPLYV2tcEKiv4HPke3e8aytrAg9
-	dU5b1j7Iw5DwP32K67mGe+TvpJW4N7nq1Fi3k=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=mK0hDGf8hzU8zwFkb9//0gRRkt84TDgfzNEHhv2mBG747pxdo/SWG8Ve3jr9e9SCm7
-	oVawksJhqcJU9oMCTUwHTF2O7rgaPjg47x38MISzkYfDzPK5VORYQpcw1RtEdnfZalrD
-	MDzrz8G7Tdo+BHXNllbOVSsruCZw3iF3WNyGM=
-Received: by 10.213.45.147 with SMTP id e19mr1210755ebf.17.1264007970947;
-	Wed, 20 Jan 2010 09:19:30 -0800 (PST)
-Received: from ?147.210.129.1? (laptop-147-210-129-1.labri.fr [147.210.129.1])
-	by mx.google.com with ESMTPS id 28sm155555eyg.4.2010.01.20.09.19.28
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Wed, 20 Jan 2010 09:19:29 -0800 (PST)
-Message-ID: <4B573B1F.6050605@gmail.com>
-Date: Wed, 20 Jan 2010 18:19:27 +0100
-From: =?ISO-8859-1?Q?Gr=E9goire_Sutre?= <gregoire.sutre@gmail.com>
-User-Agent: Thunderbird 2.0.0.23 (X11/20091027)
-MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <4B4F4C05.8070003@gmail.com>
-	<20100115161507.GA22087@thorin>	<4B5350A8.5040108@gmail.com>
-	<20100117182205.GA9602@thorin>	<2e59e6971001171139t6e160e62racf34f08c3a38449@mail.gmail.com>
-	<20100119234729.GQ8599@thorin>
-In-Reply-To: <20100119234729.GQ8599@thorin>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by mx20.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [multiboot] command-line format
+	id 1NXelU-0007fl-6l
+	for grub-devel@gnu.org; Wed, 20 Jan 2010 12:54:52 -0500
+Received: from [199.232.76.173] (port=40314 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NXelT-0007fe-SJ
+	for grub-devel@gnu.org; Wed, 20 Jan 2010 12:54:47 -0500
+Received: from fed1rmmtao105.cox.net ([68.230.241.41]:55270)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <joey+lists@kidfixit.com>) id 1NXelG-0007Rk-9y
+	for grub-devel@gnu.org; Wed, 20 Jan 2010 12:54:47 -0500
+Received: from fed1rmimpo01.cox.net ([70.169.32.71]) by fed1rmmtao105.cox.net
+	(InterMail vM.8.00.01.00 201-2244-105-20090324) with ESMTP
+	id <20100120175118.DOS12229.fed1rmmtao105.cox.net@fed1rmimpo01.cox.net>
+	for <grub-devel@gnu.org>; Wed, 20 Jan 2010 12:51:18 -0500
+Received: from mail.phx1.kidfixit.com ([68.110.127.170])
+	by fed1rmimpo01.cox.net with bizsmtp
+	id XtrH1d00J3gixDg03trHv3; Wed, 20 Jan 2010 12:51:18 -0500
+X-VR-Score: -130.00
+X-Authority-Analysis: v=1.1 cv=4cmh2gL1a6RJOvq2diO5/mV5P7W7DelkioqUudxRLMU=
+	c=1 sm=1 a=NwOrOqlm90QA:10 a=wuBMPUXIKj/V06tqseGGQw==:17
+	a=2kunECdjFTCZq8nkKGIA:9 a=r9XpS3QeMl2n-Wu-KHMuYEmjNV4A:4
+	a=wuBMPUXIKj/V06tqseGGQw==:117
+X-CM-Score: 0.00
+Received: from toolshiner.phx1.kidfixit.com (unknown [10.1.0.2])
+	(using TLSv1 with cipher ADH-AES256-SHA (256/256 bits))
+	(No client certificate requested)
+	by mail.phx1.kidfixit.com (Postfix) with ESMTP id 1D1DB808C421
+	for <grub-devel@gnu.org>; Wed, 20 Jan 2010 17:30:31 +0000 (UTC)
+References: <20100118210353.u0mrvwbf4cw8o48s@legacy.mxes.net>
+	<20100119222651.GA8599@thorin>
+	<20100120110152.mk10lag4084ww40s@legacy.mxes.net>
+Message-ID: <cone.1264008630.475590.22847.1000@toolshiner.phx1.kidfixit.com>
+X-Mailer: http://www.courier-mta.org/cone/
+From: Joey Korkames <joey+lists@kidfixit.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Date: Wed, 20 Jan 2010 10:30:30 -0700
+Mime-Version: 1.0
+Content-Type: text/plain; format=flowed; charset="US-ASCII"
+Content-Disposition: inline
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: Solaris 10 (beta)
+Subject: Re: RFC: Support Linux command line variants in grub-mkconfig
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -70,36 +58,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 20 Jan 2010 17:21:24 -0000
+X-List-Received-Date: Wed, 20 Jan 2010 17:54:53 -0000
 
-Hi Robert,
-
-> On Sun, Jan 17, 2010 at 01:39:48PM -0600, richardvoigt@gmail.com wrote:
->> I think a bootloader with "universal" in its name should be doing
->> everything possible to avoid this.  If I want to multiboot between
->> Linux, NetBSD, OpenSolaris, and OpenBSD, do I load my MBR with the BSD
->> fork of GRUB, the Linux fork of GRUB, or the Solaris fork of GRUB?
+>> I think this is growing severely overengineered.  It is already more
+>> complex than it needs to be.
+>>
+>> The scripts in /etc/grub.d *are* config files.  There's no reason you
+>> can't edit them to suit your needs.
 > 
-> It doesn't matter, because whichever version of GRUB you use should
-> generate a grub.cfg that uses multiboot command with appropiate
-> parameters.
+> I agree that my solution does seem rather overengineered.
+> 
+> My problem is that while /etc/grub.d/* may be config files in some 
+> technical sense, they don't behave like them.  In particular for most 
+> config files, changes you make are largely "orthogonal" to the rest of 
+> the file whereas my changes to /etc/grub.d are mixed in with complex 
+> logic which I have no interest in changing.  Combined with frequent 
+> changes to the default version of the file, this makes merging new 
+> versions a burden.
+> 
+> My patch reduces the configuration needed to set up variant command 
+> lines to a few lines  in /etc/default/grub, which are indeed orthogonal 
+> to the rest of the file.
+>
+ 
+To solve this exact problem I distribute my own grub.d/01_custom_entries and 
+grub.d/40_custom_vars hooks on my systems. They rely on a ruby script that globs 
+/boot/vmlinu* (and other operating systems kernels) and builds a hash of 
+entries for every kernel and for all the variants of the command line I want 
+or need on the systems. Because the entries come first, I can just 
+index-count _my_ menu items and know they'll always be "first" and because 
+the vars hook is at the end of the mkconfig run, I can "set default=3" from 
+there and know it won't be overruled by the stock hooks.
 
-According to my little experience, I believe that GRUB should not rely 
-too much on an automatic generation of a correct grub.cfg.  This 
-requires an os-prober command that (1) is available on the system 
-installing GRUB, which is not always the case, and (2) can detect other 
-installed Oses correctly, which is not always the case as well.
+The fact is that this patch would make it seem weird that none of the 
+_other_ kernel types in grub.d will have variants either. Leading to a 
+proliferation of GRUB_FOOBAROS_VARIANTS= in /etc/default/grub. Bourne 
+shell is simply the wrong language for this kind of thing (no 
+hashes/dictonaries/multi-dimensional-arrays) but it's all that can be 
+demanded by any OS to support grub-mkconfig.
 
-What if I want to install GRUB to some removable drive or floppy disk 
-for the purpose of rescuing systems with a damaged MBR?  You cannot hope 
-to generate a grub.cfg that will universally work, so in that case you 
-must use the GRUB shell.
+IMHO, the default mkconfig stuff shipped with grub should be considered a 
+reference implementation that can be kept simple and working on all 
+distros _of_ all OS's but its certainly not the only way to generate a good 
+config for your site. Patching the stock system to your specific needs might 
+make less burden for you now but more for everyone else down the road.
 
-As you mentionned in a previous email, it is important to keep the GRUB 
-shell user-friendly.  Requiring users to duplicate the first argument of 
-multiboot commands is not my idea of user-friendliness.  But I agree 
-that it works.
+-joey
 
-Grégoire
+
+
 
 
