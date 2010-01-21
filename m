@@ -1,38 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NXuJe-0001tJ-2l
-	for mharc-grub-devel@gnu.org; Thu, 21 Jan 2010 05:31:06 -0500
+	id 1NXwwy-0008DT-HW
+	for mharc-grub-devel@gnu.org; Thu, 21 Jan 2010 08:19:52 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NXuJW-0001nw-Fx
-	for grub-devel@gnu.org; Thu, 21 Jan 2010 05:30:58 -0500
+	id 1NXwww-0008C8-4P
+	for grub-devel@gnu.org; Thu, 21 Jan 2010 08:19:50 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NXuJK-0001g2-TO
-	for grub-devel@gnu.org; Thu, 21 Jan 2010 05:30:51 -0500
-Received: from [199.232.76.173] (port=44455 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NXuJK-0001fu-Jk
-	for grub-devel@gnu.org; Thu, 21 Jan 2010 05:30:46 -0500
-Received: from moutng.kundenserver.de ([212.227.17.10]:56195)
+	id 1NXwwv-0008Be-N9
+	for grub-devel@gnu.org; Thu, 21 Jan 2010 08:19:49 -0500
+Received: from [199.232.76.173] (port=43580 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NXwwv-0008BU-Dv
+	for grub-devel@gnu.org; Thu, 21 Jan 2010 08:19:49 -0500
+Received: from ey-out-1920.google.com ([74.125.78.149]:54206)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <edgar.soldin@web.de>) id 1NXuJJ-0006Ng-MT
-	for grub-devel@gnu.org; Thu, 21 Jan 2010 05:30:46 -0500
-Received: from [192.168.100.121] (xdsl-78-34-172-113.netcologne.de
-	[78.34.172.113])
-	by mrelayeu.kundenserver.de (node=mrbap0) with ESMTP (Nemesis)
-	id 0MC7YO-1Ngfig2bEu-009TkE; Thu, 21 Jan 2010 11:28:38 +0100
-Message-ID: <4B582C4F.2000805@web.de>
-Date: Thu, 21 Jan 2010 11:28:31 +0100
-From: edgar.soldin@web.de
-User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
-	rv:1.9.1.5) Gecko/20091204 Thunderbird/3.0
+	(envelope-from <evgenyz@gmail.com>) id 1NXwwu-0000EB-To
+	for grub-devel@gnu.org; Thu, 21 Jan 2010 08:19:49 -0500
+Received: by ey-out-1920.google.com with SMTP id 26so13834eyw.34
+	for <grub-devel@gnu.org>; Thu, 21 Jan 2010 05:19:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:date:message-id:subject
+	:from:to:content-type;
+	bh=TZsgyIr+I330kKjxM58KuUT6MGoqV5UqWef4zNy3AGk=;
+	b=t7YF728Dt1fjiQUtMi/F92eODRn0rOhy5r7OMUBvZT7uWBWp6K7OHBN0zehtF3m12M
+	qjCuaXue7YmKOgLIsXI7cnYzuGRykvuvoGyoa/ZmTc+K2S/VS/XHIzkZ21xatm0gZkbv
+	MjdfYah+Ktxs4NSoi7X8HtAf8aiCvNK34u3rQ=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	b=syR/JzzAVziRoT/hTNpMRgJruJbAo4UKNms0fc+lxVAxICJw/RCnSrFp1y0jNgH3Ez
+	K5SPwRGe8n4fzsK/NHqH3judiK1mST9RhICvP6GHdyT2OQv5THA8/5l7v16oL0vfXNnf
+	zNp4/REsr8bz9qXykHyXNRO2IqaQb7j73REM4=
 MIME-Version: 1.0
+Received: by 10.216.87.134 with SMTP id y6mr533428wee.20.1264079987377; Thu, 
+	21 Jan 2010 05:19:47 -0800 (PST)
+Date: Thu, 21 Jan 2010 19:19:47 +0600
+Message-ID: <dd80fa511001210519t1a866220v7eb909868ae0cda7@mail.gmail.com>
+From: Evgeny K <evgenyz@gmail.com>
 To: grub-devel@gnu.org
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Provags-ID: V01U2FsdGVkX19j/BItpzamcIAfBtLdRBnxkIAPT4Fironyp/A
-	7asxIfAXHoi9cXalyWk36yl476rDahjfqrZzevX84pafqJ3rfW
-	nh9hzFBmKryaJ1f11ZRjg==
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Fwd: compile trunk with lua and gfxmenu
+Content-Type: text/plain; charset=ISO-8859-1
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: grub-mkfont and DejaVu font problems
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,25 +50,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 21 Jan 2010 10:30:59 -0000
+X-List-Received-Date: Thu, 21 Jan 2010 13:19:50 -0000
 
-Anybody on this matter?  .. Thanks again, ede
+Hello!
 
+I'm currently developing a path to font functionality of grub2. Anti-aliased
+fonts (currently 8 bit AA, but probably sub-pixel AA for LCD too).
 
--------- Original Message --------
+There is one problem with DejaVuSansMono*.ttf fonts. When I'm trying
+to render glyphs with grub-mkfont's way, all of the glyphs are rendered
+with baseline in the middle so glyph sticks to the top of the bitmap.
 
-over the weekend I tried to figure out how to compile gfxmenu and lua
-together with grub from trunk. I didn't find an easy way. I tried to
-make an extra package similar to lua out of gfxmenu but stopped as I
-didn't knew how to integrate the missing header files.
+While "grub-mkfont -v -v" still able to show complete glyph (i.e. glyph
+image is not truncated) in the grub menu glyphs overlaps.
 
-My knowledge so far is how to check out, build grub trunk with
-grub-extras (incl. lua). How to checkout experimental including gfxmenu
-and build it. Trying to build experimental with grub-extras/lua results
-in an grub sprintf not found error.
+FreeSans*.ttf (as example) does not have such problem.
 
-Is there a way I missed, a documentation I overlooked?
+Does anybody know what the problem with DejaVu family might be?
 
-Thank´s ede
+Best regards, Evgeny.
 
 
