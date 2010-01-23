@@ -1,43 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NYZ9G-00066B-66
-	for mharc-grub-devel@gnu.org; Sat, 23 Jan 2010 01:07:06 -0500
+	id 1NYcqp-0007ml-7h
+	for mharc-grub-devel@gnu.org; Sat, 23 Jan 2010 05:04:19 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NYZ9E-00065Q-81
-	for grub-devel@gnu.org; Sat, 23 Jan 2010 01:07:04 -0500
+	id 1NYcql-0007ka-Ru
+	for grub-devel@gnu.org; Sat, 23 Jan 2010 05:04:15 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NYZ99-00062l-QU
-	for grub-devel@gnu.org; Sat, 23 Jan 2010 01:07:03 -0500
-Received: from [199.232.76.173] (port=59090 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NYZ99-00062b-Lr
-	for grub-devel@gnu.org; Sat, 23 Jan 2010 01:06:59 -0500
-Received: from mail-qy0-f178.google.com ([209.85.221.178]:61778)
+	id 1NYcqg-0007hj-9h
+	for grub-devel@gnu.org; Sat, 23 Jan 2010 05:04:14 -0500
+Received: from [199.232.76.173] (port=52971 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NYcqg-0007hV-1X
+	for grub-devel@gnu.org; Sat, 23 Jan 2010 05:04:10 -0500
+Received: from smarthost02.mail.zen.net.uk ([212.23.3.141]:59848)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bvk.groups@gmail.com>) id 1NYZ99-0006Pq-3S
-	for grub-devel@gnu.org; Sat, 23 Jan 2010 01:06:59 -0500
-Received: by qyk8 with SMTP id 8so1069183qyk.24
-	for <grub-devel@gnu.org>; Fri, 22 Jan 2010 22:06:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:date:message-id:subject
-	:from:to:content-type;
-	bh=cRscbznmMnVHbx3zgoXjSLwkhcPcCwi4KsoMr+dmSmk=;
-	b=XkVe3C4vXskJcUiaXlxgXBXxvEAVhcAbaVkDsQ8/VWgmlsgTrRsHrtsv5Xz8SO+DkY
-	xFsd3aP1c9JzY1WPqCA8Iw7UPNuCp+0F7sDnk/FUBnu/9LGw2CNqdViu4GrSroFHpLyx
-	e3AvE+wfZxPBx1XRDRliJw2mWIQjBXdOomlfk=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:date:message-id:subject:from:to:content-type;
-	b=tXtyyqa4cpI8987r+i/ZTXSVnpG25sB/qDXSMZZ00yB0w6Aq7OU5X4kzs7VX4QVDdn
-	D8kEGIvgqZhKNBjt+EbTDAr3ILE1T8CNY2Li4+7sJIdnf4x7CjY6oZgKR/tDfDxtfpYp
-	kZNFqD0T0b8RN8KhSY1d2yR0d6rGjhvrKa2ZE=
+	(envelope-from <cjwatson@ubuntu.com>) id 1NYcqf-0004FO-GP
+	for grub-devel@gnu.org; Sat, 23 Jan 2010 05:04:09 -0500
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost02.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1NYcqe-0008CP-0g
+	for grub-devel@gnu.org; Sat, 23 Jan 2010 10:04:08 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) for grub-devel@gnu.org
+	id 1NYcqd-0008N4-00; Sat, 23 Jan 2010 10:04:07 +0000
+Date: Sat, 23 Jan 2010 10:04:07 +0000
+From: Colin Watson <cjwatson@ubuntu.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Message-ID: <20100123100407.GE6676@riva.ucam.org>
+References: <d019d53c1001222206w396d466fj964773040a2607c4@mail.gmail.com>
 MIME-Version: 1.0
-Received: by 10.220.121.214 with SMTP id i22mr331599vcr.5.1264226818391; Fri, 
-	22 Jan 2010 22:06:58 -0800 (PST)
-Date: Sat, 23 Jan 2010 11:36:58 +0530
-Message-ID: <d019d53c1001222206w396d466fj964773040a2607c4@mail.gmail.com>
-From: BVK Chaitanya <bvk.groups@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary=005045016cf76cff90047dcebec1
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Fix for "underquoted definition of grub_*" in acinclude.m4
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <d019d53c1001222206w396d466fj964773040a2607c4@mail.gmail.com>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost02-IP: [82.69.40.219]
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: Fix for "underquoted definition of grub_*" in acinclude.m4
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,127 +46,15 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 23 Jan 2010 06:07:04 -0000
+X-List-Received-Date: Sat, 23 Jan 2010 10:04:16 -0000
 
---005045016cf76cff90047dcebec1
-Content-Type: text/plain; charset=ISO-8859-1
+On Sat, Jan 23, 2010 at 11:36:58AM +0530, BVK Chaitanya wrote:
+> Attached patch fixes the underquoted definition warning (as in below
+> example) generated during autogen.sh phase.
 
-Hi,
-
-
-Attached patch fixes the underquoted definition warning (as in below
-example) generated during autogen.sh phase.
-
-Example warning:
-
-acinclude.m4:39: warning: underquoted definition of grub_ASM_USCORE
-acinclude.m4:39:   run info '(automake)Extending aclocal'
-acinclude.m4:39:   or see
-http://sources.redhat.com/automake/automake.html#Extending-aclocal
-
-
+Looks good to me.
 
 -- 
-bvk.chaitanya
-
---005045016cf76cff90047dcebec1
-Content-Type: text/plain; charset=US-ASCII; name="underquote-fix.patch.txt"
-Content-Disposition: attachment; filename="underquote-fix.patch.txt"
-Content-Transfer-Encoding: base64
-X-Attachment-Id: f_g4rzy8gl0
-
-PT09IG1vZGlmaWVkIGZpbGUgJ2FjaW5jbHVkZS5tNCcKLS0tIGFjaW5jbHVkZS5tNAkyMDEwLTAx
-LTE4IDE2OjIyOjAzICswMDAwCisrKyBhY2luY2x1ZGUubTQJMjAxMC0wMS0yMyAwNjowMjo1NSAr
-MDAwMApAQCAtMTQsNyArMTQsNyBAQAogCiAKIGRubCBDaGVjayB3aGV0aGVyIHRhcmdldCBjb21w
-aWxlciBpcyB3b3JraW5nCi1BQ19ERUZVTihncnViX1BST0dfVEFSR0VUX0NDLAorQUNfREVGVU4o
-W2dydWJfUFJPR19UQVJHRVRfQ0NdLAogW0FDX01TR19DSEVDS0lORyhbd2hldGhlciB0YXJnZXQg
-Y29tcGlsZXIgaXMgd29ya2luZ10pCiBBQ19DQUNIRV9WQUwoZ3J1Yl9jdl9wcm9nX3RhcmdldF9j
-YywKIFtBQ19MSU5LX0lGRUxTRShbQUNfTEFOR19QUk9HUkFNKFtbCkBAIC0zNiw3ICszNiw3IEBA
-CiBkbmwgY29tcGlsaW5nIHRvIGFzc2VtYmxlci4KIGRubCBXcml0dGVuIGJ5IFBhdmVsIFJvc2tp
-bi4gQmFzZWQgb24gZ3J1Yl9BU01fRVhUX0Mgd3JpdHRlbiBieQogZG5sIEVyaWNoIEJvbGV5biBh
-bmQgbW9kaWZpZWQgYnkgWW9zaGlub3JpIEsuIE9rdWppLgotQUNfREVGVU4oZ3J1Yl9BU01fVVND
-T1JFLAorQUNfREVGVU4oW2dydWJfQVNNX1VTQ09SRV0sCiBbQUNfUkVRVUlSRShbQUNfUFJPR19D
-Q10pCiBBQ19NU0dfQ0hFQ0tJTkcoW2lmIEMgc3ltYm9scyBnZXQgYW4gdW5kZXJzY29yZSBhZnRl
-ciBjb21waWxhdGlvbl0pCiBBQ19DQUNIRV9WQUwoZ3J1Yl9jdl9hc21fdXNjb3JlLApAQCAtNzUs
-NyArNzUsNyBAQAogCiBkbmwgU29tZSB2ZXJzaW9ucyBvZiBgb2JqY29weSAtTyBiaW5hcnknIHZh
-cnkgdGhlaXIgb3V0cHV0IGRlcGVuZGluZwogZG5sIG9uIHRoZSBsaW5rIGFkZHJlc3MuCi1BQ19E
-RUZVTihncnViX1BST0dfT0JKQ09QWV9BQlNPTFVURSwKK0FDX0RFRlVOKFtncnViX1BST0dfT0JK
-Q09QWV9BQlNPTFVURV0sCiBbQUNfTVNHX0NIRUNLSU5HKFt3aGV0aGVyICR7T0JKQ09QWX0gd29y
-a3MgZm9yIGFic29sdXRlIGFkZHJlc3Nlc10pCiBBQ19DQUNIRV9WQUwoZ3J1Yl9jdl9wcm9nX29i
-amNvcHlfYWJzb2x1dGUsCiBbY2F0ID4gY29uZnRlc3QuYyA8PFxFT0YKQEAgLTExOSw3ICsxMTks
-NyBAQAogCiBkbmwgU3VwcGx5IC0tYnVpbGQtaWQ9bm9uZSB0byBsZCBpZiBidWlsZGluZyBtb2R1
-bGVzLgogZG5sIFRoaXMgc3VwcHJlc3NlcyB3YXJuaW5ncyBmcm9tIGxkIG9uIHNvbWUgc3lzdGVt
-cwotQUNfREVGVU4oZ3J1Yl9QUk9HX0xEX0JVSUxEX0lEX05PTkUsCitBQ19ERUZVTihbZ3J1Yl9Q
-Uk9HX0xEX0JVSUxEX0lEX05PTkVdLAogW0FDX01TR19DSEVDS0lORyhbd2hldGhlciBsaW5rZXIg
-YWNjZXB0cyAtLWJ1aWxkLWlkPW5vbmVdKQogQUNfQ0FDSEVfVkFMKGdydWJfY3ZfcHJvZ19sZF9i
-dWlsZF9pZF9ub25lLAogW3NhdmVfTERGTEFHUz0iJExERkxBR1MiCkBAIC0xNTAsNyArMTUwLDcg
-QEAKIGRubCBXZSBvbmx5IHN1cHBvcnQgdGhlIG5ld2VyIHZlcnNpb25zLCBiZWNhdXNlIHRoZSBv
-bGQgdmVyc2lvbnMgY2F1c2UKIGRubCBtYWpvciBwYWluLCBieSByZXF1aXJpbmcgbWFudWFsIGFz
-c2VtYmx5IHRvIGdldCAxNi1iaXQgaW5zdHJ1Y3Rpb25zIGludG8KIGRubCBhc20gZmlsZXMuCi1B
-Q19ERUZVTihncnViX0kzODZfQVNNX0FERFIzMiwKK0FDX0RFRlVOKFtncnViX0kzODZfQVNNX0FE
-RFIzMl0sCiBbQUNfUkVRVUlSRShbQUNfUFJPR19DQ10pCiBBQ19SRVFVSVJFKFtncnViX0kzODZf
-QVNNX1BSRUZJWF9SRVFVSVJFTUVOVF0pCiBBQ19NU0dfQ0hFQ0tJTkcoW2ZvciAuY29kZTE2IGFk
-ZHIzMiBhc3NlbWJsZXIgc3VwcG9ydF0pCkBAIC0xNzgsNyArMTc4LDcgQEAKIAogZG5sIGNoZWNr
-IGlmIG91ciBjb21waWxlciBpcyBhcHBsZSBjYwogZG5sIGJlY2F1c2UgaXQgcmVxdWlyZXMgbnVt
-ZXJvdXMgd29ya2Fyb3VuZHMKLUFDX0RFRlVOKGdydWJfYXBwbGVfY2MsCitBQ19ERUZVTihbZ3J1
-Yl9hcHBsZV9jY10sCiBbQUNfUkVRVUlSRShbQUNfUFJPR19DQ10pCiBBQ19NU0dfQ0hFQ0tJTkco
-W3doZXRoZXIgb3VyIGNvbXBpbGVyIGlzIGFwcGxlIGNjXSkKIEFDX0NBQ0hFX1ZBTChncnViX2N2
-X2FwcGxlX2NjLApAQCAtMTkzLDcgKzE5Myw3IEBACiAKIGRubCBjaGVjayBpZiBvdXIgdGFyZ2V0
-IGNvbXBpbGVyIGlzIGFwcGxlIGNjCiBkbmwgYmVjYXVzZSBpdCByZXF1aXJlcyBudW1lcm91cyB3
-b3JrYXJvdW5kcwotQUNfREVGVU4oZ3J1Yl9hcHBsZV90YXJnZXRfY2MsCitBQ19ERUZVTihbZ3J1
-Yl9hcHBsZV90YXJnZXRfY2NdLAogW0FDX1JFUVVJUkUoW0FDX1BST0dfQ0NdKQogQUNfTVNHX0NI
-RUNLSU5HKFt3aGV0aGVyIG91ciB0YXJnZXQgY29tcGlsZXIgaXMgYXBwbGUgY2NdKQogQUNfQ0FD
-SEVfVkFMKGdydWJfY3ZfYXBwbGVfdGFyZ2V0X2NjLApAQCAtMjEwLDcgKzIxMCw3IEBACiBkbmwg
-TGF0ZXIgdmVyc2lvbnMgb2YgR0FTIHJlcXVpcmVzIHRoYXQgYWRkcjMyIGFuZCBkYXRhMzIgcHJl
-Zml4ZXMKIGRubCBhcHBlYXIgaW4gdGhlIHNhbWUgbGluZXMgYXMgdGhlIGluc3RydWN0aW9ucyB0
-aGV5IG1vZGlmeSwgd2hpbGUKIGRubCBlYXJsaWVyIHZlcnNpb25zIHJlcXVpcmVzIHRoYXQgdGhl
-eSBhcHBlYXIgaW4gc2VwYXJhdGUgbGluZXMuCi1BQ19ERUZVTihncnViX0kzODZfQVNNX1BSRUZJ
-WF9SRVFVSVJFTUVOVCwKK0FDX0RFRlVOKFtncnViX0kzODZfQVNNX1BSRUZJWF9SRVFVSVJFTUVO
-VF0sCiBbQUNfUkVRVUlSRShbQUNfUFJPR19DQ10pCiBBQ19NU0dfQ0hFQ0tJTkcoZG5sCiBbd2hl
-dGhlciBhZGRyMzIgbXVzdCBiZSBpbiB0aGUgc2FtZSBsaW5lIGFzIHRoZSBpbnN0cnVjdGlvbl0p
-CkBAIC0yNDYsNyArMjQ2LDcgQEAKIAogZG5sIE9sZGVyIHZlcnNpb25zIG9mIEdBUyByZXF1aXJl
-IHRoYXQgYWJzb2x1dGUgaW5kaXJlY3QgY2FsbHMvanVtcHMgYXJlCiBkbmwgbm90IHByZWZpeGVk
-IHdpdGggYConLCB3aGlsZSBsYXRlciB2ZXJzaW9ucyB3YXJuIGlmIG5vdCBwcmVmaXhlZC4KLUFD
-X0RFRlVOKGdydWJfSTM4Nl9BU01fQUJTT0xVVEVfV0lUSE9VVF9BU1RFUklTSywKK0FDX0RFRlVO
-KFtncnViX0kzODZfQVNNX0FCU09MVVRFX1dJVEhPVVRfQVNURVJJU0tdLAogW0FDX1JFUVVJUkUo
-W0FDX1BST0dfQ0NdKQogQUNfTVNHX0NIRUNLSU5HKGRubAogW3doZXRoZXIgYW4gYWJzb2x1dGUg
-aW5kaXJlY3QgY2FsbC9qdW1wIG11c3Qgbm90IGJlIHByZWZpeGVkIHdpdGggYW4gYXN0ZXJpc2td
-KQpAQCAtMjc2LDcgKzI3Niw3IEBACiAKIGRubCBDaGVjayB3aGF0IHN5bWJvbCBpcyBkZWZpbmVk
-IGFzIGEgYnNzIHN0YXJ0IHN5bWJvbC4KIGRubCBXcml0dGVuIGJ5IE1pY2hhZWwgSG9obW90aCBh
-bmQgWW9zaGlub3JpIEsuIE9rdWppLgotQUNfREVGVU4oZ3J1Yl9DSEVDS19CU1NfU1RBUlRfU1lN
-Qk9MLAorQUNfREVGVU4oW2dydWJfQ0hFQ0tfQlNTX1NUQVJUX1NZTUJPTF0sCiBbQUNfUkVRVUlS
-RShbQUNfUFJPR19DQ10pCiBBQ19NU0dfQ0hFQ0tJTkcoW2lmIF9fYnNzX3N0YXJ0IGlzIGRlZmlu
-ZWQgYnkgdGhlIGNvbXBpbGVyXSkKIEFDX0NBQ0hFX1ZBTChncnViX2N2X2NoZWNrX3VzY29yZV91
-c2NvcmVfYnNzX3N0YXJ0X3N5bWJvbCwKQEAgLTMyMCw3ICszMjAsNyBAQAogCiBkbmwgQ2hlY2sg
-d2hhdCBzeW1ib2wgaXMgZGVmaW5lZCBhcyBhbiBlbmQgc3ltYm9sLgogZG5sIFdyaXR0ZW4gYnkg
-WW9zaGlub3JpIEsuIE9rdWppLgotQUNfREVGVU4oZ3J1Yl9DSEVDS19FTkRfU1lNQk9MLAorQUNf
-REVGVU4oW2dydWJfQ0hFQ0tfRU5EX1NZTUJPTF0sCiBbQUNfUkVRVUlSRShbQUNfUFJPR19DQ10p
-CiBBQ19NU0dfQ0hFQ0tJTkcoW2lmIGVuZCBpcyBkZWZpbmVkIGJ5IHRoZSBjb21waWxlcl0pCiBB
-Q19DQUNIRV9WQUwoZ3J1Yl9jdl9jaGVja19lbmRfc3ltYm9sLApAQCAtMzUyLDcgKzM1Miw3IEBA
-CiBdKQogCiBkbmwgQ2hlY2sgaWYgdGhlIEMgY29tcGlsZXIgZ2VuZXJhdGVzIGNhbGxzIHRvIGBf
-X2VuYWJsZV9leGVjdXRlX3N0YWNrKCknLgotQUNfREVGVU4oZ3J1Yl9DSEVDS19FTkFCTEVfRVhF
-Q1VURV9TVEFDSyxbCitBQ19ERUZVTihbZ3J1Yl9DSEVDS19FTkFCTEVfRVhFQ1VURV9TVEFDS10s
-WwogQUNfTVNHX0NIRUNLSU5HKFt3aGV0aGVyIGAkQ0MnIGdlbmVyYXRlcyBjYWxscyB0byBgX19l
-bmFibGVfZXhlY3V0ZV9zdGFjaygpJ10pCiBBQ19MQU5HX0NPTkZURVNUKFtbCiB2b2lkIGYgKGlu
-dCAoKnApICh2b2lkKSk7CkBAIC0zNzksNyArMzc5LDcgQEAKIAogDAogZG5sIENoZWNrIGlmIHRo
-ZSBDIGNvbXBpbGVyIHN1cHBvcnRzIGAtZnN0YWNrLXByb3RlY3RvcicuCi1BQ19ERUZVTihncnVi
-X0NIRUNLX1NUQUNLX1BST1RFQ1RPUixbCitBQ19ERUZVTihbZ3J1Yl9DSEVDS19TVEFDS19QUk9U
-RUNUT1JdLFsKIFsjIFNtYXNoaW5nIHN0YWNrIHByb3RlY3Rvci4KIHNzcF9wb3NzaWJsZT15ZXNd
-CiBBQ19NU0dfQ0hFQ0tJTkcoW3doZXRoZXIgYCRDQycgYWNjZXB0cyBgLWZzdGFjay1wcm90ZWN0
-b3InXSkKQEAgLTM5OCw3ICszOTgsNyBAQAogXSkKIAogZG5sIENoZWNrIGlmIHRoZSBDIGNvbXBp
-bGVyIHN1cHBvcnRzIGAtbXN0YWNrLWFyZy1wcm9iZScgKEN5Z3dpbikuCi1BQ19ERUZVTihncnVi
-X0NIRUNLX1NUQUNLX0FSR19QUk9CRSxbCitBQ19ERUZVTihbZ3J1Yl9DSEVDS19TVEFDS19BUkdf
-UFJPQkVdLFsKIFsjIFNtYXNoaW5nIHN0YWNrIGFyZyBwcm9iZS4KIHNhcF9wb3NzaWJsZT15ZXNd
-CiBBQ19NU0dfQ0hFQ0tJTkcoW3doZXRoZXIgYCRDQycgYWNjZXB0cyBgLW1zdGFjay1hcmctcHJv
-YmUnXSkKQEAgLTQxNCw3ICs0MTQsNyBAQAogXSkKIAogZG5sIENoZWNrIGlmIGxuIGNhbiBoYW5k
-bGUgZGlyZWN0b3JpZXMgcHJvcGVybHkgKG1pbmd3KS4KLUFDX0RFRlVOKGdydWJfQ0hFQ0tfTElO
-S19ESVIsWworQUNfREVGVU4oW2dydWJfQ0hFQ0tfTElOS19ESVJdLFsKIEFDX01TR19DSEVDS0lO
-Ryhbd2hldGhlciBsbiBjYW4gaGFuZGxlIGRpcmVjdG9yaWVzIHByb3Blcmx5XSkKIFtta2RpciB0
-ZXN0ZGlyIDI+L2Rldi9udWxsCiBjYXNlICRzcmNkaXIgaW4KQEAgLTQzMiw3ICs0MzIsNyBAQAog
-XSkKIAogZG5sIENoZWNrIGlmIHRoZSBDIGNvbXBpbGVyIHN1cHBvcnRzIGAtZlBJRScuCi1BQ19E
-RUZVTihncnViX0NIRUNLX1BJRSxbCitBQ19ERUZVTihbZ3J1Yl9DSEVDS19QSUVdLFsKIFsjIFBv
-c2l0aW9uIGluZGVwZW5kZW50IGV4ZWN1dGFibGUuCiBwaWVfcG9zc2libGU9eWVzXQogQUNfTVNH
-X0NIRUNLSU5HKFt3aGV0aGVyIGAkQ0MnIGhhcyBgLWZQSUUnIGFzIGRlZmF1bHRdKQoK
---005045016cf76cff90047dcebec1--
+Colin Watson                                       [cjwatson@ubuntu.com]
 
 
