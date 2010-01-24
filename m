@@ -1,43 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NZ6Wt-0008ME-NF
-	for mharc-grub-devel@gnu.org; Sun, 24 Jan 2010 12:45:43 -0500
+	id 1NZ7Kg-0005p7-Ew
+	for mharc-grub-devel@gnu.org; Sun, 24 Jan 2010 13:37:10 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NZ6Wr-0008Ln-VF
-	for grub-devel@gnu.org; Sun, 24 Jan 2010 12:45:42 -0500
+	id 1NZ7Ke-0005nq-7t
+	for grub-devel@gnu.org; Sun, 24 Jan 2010 13:37:08 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NZ6Wm-0008L9-2D
-	for grub-devel@gnu.org; Sun, 24 Jan 2010 12:45:40 -0500
-Received: from [199.232.76.173] (port=40213 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NZ6Wl-0008L3-Se
-	for grub-devel@gnu.org; Sun, 24 Jan 2010 12:45:35 -0500
-Received: from mail-bw0-f215.google.com ([209.85.218.215]:63178)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <skodabenz@gmail.com>) id 1NZ6Wk-0004Sa-Tp
-	for grub-devel@gnu.org; Sun, 24 Jan 2010 12:45:35 -0500
-Received: by bwz7 with SMTP id 7so2169347bwz.26
-	for <grub-devel@gnu.org>; Sun, 24 Jan 2010 09:45:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:from:date:message-id
-	:subject:to:content-type;
-	bh=2cuciK80hKHyYITr+upam0vDZ8R0de2q6gnoz7Fyd64=;
-	b=Iqfi83wUou7ZpiigiWez+5WVaIvIBfraFQbGEaKV+w6lc+Nc9wNNKS/kWMey96cVRT
-	s0mEstJrGrqr728iZcs50mY5/VT3cqRXpmdimzIhmgbEhIglMLqapX5Pc/RfpJW0o7bn
-	mqsbaxJ/T6cS/YDpmTpffRd2xhn1MQU0PQ0BM=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:from:date:message-id:subject:to:content-type;
-	b=IXbS3IrGwCrJE9uNWjWuyVgLoMbHqBt5DKhuh3HB0+jpcfcG8OU7ZFIBVo+iFi4QTu
-	gsuCsQssMzbtePU1zbx3gav073CjtbcA94uA2Ne1Di2/U0Nygc7I9v/U7+lryJsELyBD
-	GVet5dz4x8MmebgeLUB2d1KaIDezxTmur4MTM=
+	id 1NZ7KZ-0005lC-N6
+	for grub-devel@gnu.org; Sun, 24 Jan 2010 13:37:07 -0500
+Received: from [199.232.76.173] (port=41134 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43)
+	id 1NZ7KT-0005il-6z; Sun, 24 Jan 2010 13:36:57 -0500
+Received: from xvm-190-8.ghst.net ([217.70.190.8]:56651 helo=aybabtu.com)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh-ml@aybabtu.com>)
+	id 1NZ7KS-0002qX-J6; Sun, 24 Jan 2010 13:36:57 -0500
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtp (Exim 4.69)
+	(envelope-from <rmh-ml@aybabtu.com>)
+	id 1NZ7KO-0004qd-7O; Sun, 24 Jan 2010 19:36:52 +0100
+Received: from rmh by thorin with local (Exim 4.69)
+	(envelope-from <rmh-ml@aybabtu.com>)
+	id 1NZ7KN-000245-MU; Sun, 24 Jan 2010 19:36:51 +0100
+Date: Sun, 24 Jan 2010 19:36:51 +0100
+From: Robert Millan <rmh@aybabtu.com>
+To: info-gnu@gnu.org, grub-devel@gnu.org
+Message-ID: <20100124183651.GA7907@thorin>
 MIME-Version: 1.0
-Received: by 10.204.155.76 with SMTP id r12mr276875bkw.175.1264355131115; Sun, 
-	24 Jan 2010 09:45:31 -0800 (PST)
-From: "KESHAV P.R." <skodabenz@gmail.com>
-Date: Sun, 24 Jan 2010 23:15:11 +0530
-Message-ID: <3c6a49541001240945u56f01b6fn405d5aa1cfcc47cf@mail.gmail.com>
-To: grub-devel@gnu.org
-Content-Type: multipart/mixed; boundary=0015175df2b675cad0047dec9e9a
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Changes in GRUB help
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="dc+cDN39EJAMEtIO"
+Content-Disposition: inline
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Cc: 
+Subject: Announcing GRUB 1.97.2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,88 +49,133 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 24 Jan 2010 17:45:42 -0000
+X-List-Received-Date: Sun, 24 Jan 2010 18:37:08 -0000
 
---0015175df2b675cad0047dec9e9a
-Content-Type: multipart/alternative; boundary=0015175df2b675cac7047dec9e98
 
---0015175df2b675cac7047dec9e98
-Content-Type: text/plain; charset=UTF-8
+--dc+cDN39EJAMEtIO
+Content-Type: multipart/mixed; boundary="n8g4imXOkfNTN/H1"
+Content-Disposition: inline
 
-Hi, I am Keshav from India. First of all, thank you to all the GRUB and
-GRUB2 developers. I am no programmer but I do know a few technical details
-of a computer. I have been using GRUB2 for few months now, in both BIOS-GPT
-mode and UEFI-X64-GPT mode. It is working in both modes perfectly although
-some utilities like grub-mkconfig create more BIOS compatible grub.cfg and
-the likes. I do not own any Apple Mac ( both PowerPC or Intel ). My UEFI is
-tianocore.org EDK DUET - not EDK2 -
-http://tiano-efi-duet-folder-sk.4shared.com - EDK_UEFI64 option ) . I would
-like to recommend few changes and features in GRUB2 as follows :-
 
-* Add scrolling support for help command in GRUB2 command-line (very
-annoying - not able to see all possible commands) .
-
-* Add a utility that converts grub.conf or menu.lst to grub.cfg .
-
-* Add support for Fedora's initramfs (semi-patch attached) - name like
-initramfs-2.6.31.9-174.fc12.x86_64.img .
-
-* Add a minimalist text editor (similar to GNU nano) to edit grub.cfg using
-GRUB2 command-line.
-
-Please document grub-extras in grub.enbug.org website.
-
-For those interested I have written few linux shell scripts that can compile
-and setup GRUB2 in BIOS and/or UEFI modes. Please go to
-http://grub2-linux-scripts-sk.4shared.com to download them. Feel free to
-recommend changes to them, but with info as to how to do it  (I am not so
-good in shell scripting either). Thank you all again.
-
---0015175df2b675cac7047dec9e98
-Content-Type: text/html; charset=UTF-8
+--n8g4imXOkfNTN/H1
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-Hi, I am Keshav from India. First of all, thank you to all the GRUB and GRU=
-B2 developers. I am no
-programmer but I do know a few technical details of a computer. I have been=
- using GRUB2 for few months now, in both BIOS-GPT mode and UEFI-X64-GPT mod=
-e. It is working in both modes perfectly although some utilities like grub-=
-mkconfig create more BIOS compatible grub.cfg and the likes. I do not own a=
-ny Apple Mac ( both PowerPC or Intel ). My UEFI is <a href=3D"http://tianoc=
-ore.org">tianocore.org</a> EDK DUET - not EDK2 - <a href=3D"http://tiano-ef=
-i-duet-folder-sk.4shared.com">http://tiano-efi-duet-folder-sk.4shared.com</=
-a> - EDK_UEFI64 option ) . I would like to recommend few changes and featur=
-es in GRUB2 as follows :-<br>
 
-<br>* Add scrolling support for help command in GRUB2 command-line (very an=
-noying - not able to see all possible commands) .<br><br>* Add a utility th=
-at converts grub.conf or menu.lst to grub.cfg .<br><br>* Add support for Fe=
-dora&#39;s initramfs (semi-patch attached) - name like initramfs-2.6.31.9-1=
-74.fc12.x86_64.img .<br>
+Hi,
 
-<br>* Add a minimalist text editor (similar to GNU nano) to edit grub.cfg u=
-sing GRUB2 command-line.<br><br>Please document grub-extras in <a href=3D"h=
-ttp://grub.enbug.org">grub.enbug.org</a> website.<br><br>For those interest=
-ed I have written few linux shell scripts that can compile and setup GRUB2 =
-in BIOS and/or UEFI modes. Please go to <a href=3D"http://grub2-linux-scrip=
-ts-sk.4shared.com">http://grub2-linux-scripts-sk.4shared.com</a> to downloa=
-d them. Feel free to recommend changes to them, but with info as to how to =
-do it=C2=A0 (I am not so good in shell scripting either). Thank you all aga=
-in.<br>
+GNU GRUB version 1.97.2 has been released.
 
+GRUB, also known as the GRand Unified Bootloader, is a modular, portable
+bootloader that supports a number of platforms, including standard BIOS-bas=
+ed
+PCs, IEEE-1275 platforms (such as the OLPC and some PowerPC/Sparc64 hardwar=
+e)
+and coreboot, the free (as in freedom) pre-boot initialization framework.
 
---0015175df2b675cac7047dec9e98--
---0015175df2b675cad0047dec9e9a
-Content-Type: application/octet-stream; name="grub-1.97.1-initramfs.patch"
-Content-Disposition: attachment; filename="grub-1.97.1-initramfs.patch"
-Content-Transfer-Encoding: base64
-X-Attachment-Id: f_g4u3uaqg0
+  <http://www.gnu.org/software/grub/>
 
-ZGlmZiAtdU5yIGdydWItMS45Ny4xLW9yaWcvdXRpbC9ncnViLmQvMTBfbGludXguaW4gZ3J1Yi0x
-Ljk3LjEvdXRpbC9ncnViLmQvMTBfbGludXguaW4KLQkgICAiaW5pdHJkLSR7YWx0X3ZlcnNpb259
-LmltZyIgImluaXRyZC0ke2FsdF92ZXJzaW9ufSI7IGRvCisJICAgImluaXRyZC0ke2FsdF92ZXJz
-aW9ufS5pbWciICJpbml0cmQtJHthbHRfdmVyc2lvbn0iIFwKKyAgICAgICAgICAgImluaXRyYW1m
-cy0ke3ZlcnNpb259LmltZyIgOyBkbwo=
---0015175df2b675cad0047dec9e9a--
+This is a bug-fix release for a number of problems (excerpt from NEWS file
+is attached) that were found after GRUB 1.97.1 was released.
+
+Most importantly, it fixes two problems with header files of BSD origin:
+
+  - A number of header declarations had their copyright/license headers
+    missing.  They had been imported in GRUB Legacy many years ago, and
+    recently found their way into the 1.97 release.  Vladimir Serbinenko
+    spotted this problem and fixed it by tracking down the header origin
+    and adding the missing copyright and license.
+
+  - In one of those cases (the bootinfo structure, used for booting the ker=
+nel
+    of FreeBSD), the original license was the unrevised BSD license with
+    advertisement clause [*], which made it impossible for 3rd parties to
+    comply with GPL requirements and legally distribute GRUB.  Again,
+    Vladimir fixed this by rewriting the bootinfo struct declaration.
+
+[*] http://www.gnu.org/philosophy/bsd.html
+
+We apologize for the inconvenience; the GRUB project is very strict with
+license verification, even more with GRUB 2 than with GRUB Legacy, but in
+this case the problem was introduced very early in GRUB Legacy history.
+
+To the best of our knowledge, all issues are resolved now, but if you were =
+to
+find any other problem, please don't hesitate to contact grub-devel or mail
+me directly about it.
+
+A source tarball for the new release can be found at:
+
+  http://alpha.gnu.org/gnu/grub/grub-1.97.2.tar.gz
+
+and its GPG detached signature [*]:
+
+  http://alpha.gnu.org/gnu/grub/grub-1.97.2.tar.gz.sig
+
+[*] You can use either of the above signature file to verify that
+the corresponding file (without the .sig suffix) is intact.  First,
+be sure to download both the .sig file and the corresponding tarball.
+Then, run a command like this:
+
+  gpg --verify grub-1.97.2.tar.gz.sig
+
+If that command fails because you don't have the required public key,
+then run this command to import it:
+
+  gpg --keyserver keys.gnupg.net --recv-keys DEA2C38E
+
+and rerun the `gpg --verify' command.
+
+This release was bootstrapped with the following tools:
+  Autoconf 2.61
+  Ruby 1.8.7
+
+GCC 4.4 is the recommended version for building it, although any version
+starting with 4.1.3 is supported in this release.
+
+--=20
+Robert Millan
+
+  "Be the change you want to see in the world" -- Gandhi
+
+--n8g4imXOkfNTN/H1
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: attachment; filename=NEWS
+
+New in 1.97.2:
+
+* Fix a few 4 GiB limits.
+
+* Fix license problems with a few BSD headers.
+
+* Lots of misc bugfixes.
+
+--n8g4imXOkfNTN/H1--
+
+--dc+cDN39EJAMEtIO
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: Digital signature
+Content-Disposition: inline
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.9 (GNU/Linux)
+
+iQIcBAEBCgAGBQJLXJNDAAoJELd1onhloKnOc1EP/29jId1mzum6+yX9ctzZODCR
+NiP/6WVVDj8Ez2DFTwavy0GypTK9itzfHF5tlq1NyrGVbBhvVX7g+m9C2FY2P3uI
+AmZQLWYxh7OaVmif3Lzb7y2pz2X9e0puAlhWTsEylse/7dhEvTYFVVUatHdVyhH/
+mZWGqXpE0tajl5RX+42jtSpq04Mqz193/4qWvJO6Yf172im0bIV1y1rX0J9zsNdZ
+y2gHi6gQ8pqE+hgsYYTxEcPSlEywe+RT1204rGNlXE4Zaf3Pq8FyCsq2qs27GpAe
+trW0p//OOJlxlJW4al8wWP/C6cIig9fg6EwrsuhKQU71tOGESRl5j7z00pFclJ6T
+p38n7mjLr2ajlVGKnRmrFoQz8bN5JZ4o3VvSxILgqwWHrGAah2Tps4Ir0IriqsG7
+NdqkthT0jojlo9VSKWrMCAVlaR2u5uT06h/spQZtgCmSUx6KryDxsc13Apdzdek0
+poLUJt6SpoBMPRTlo1wtjHKDzx5x4AdlxzPMBKHrPDP3qjMK4iMmBQ9ILKuomjpZ
+CVKsAZ93MhV32JrS8et5cM5vHT//DZS8SYo2rA8VIpkla4bIphcdlHdozd/0oU6w
+lbgiTIIBo6ztGOosgiW5DRkkQP8ODGIkLWhiT6oqmw30t4pD+pwrSo59GJf4rFMk
+5e3tnod3I7Z9ikaeyrXt
+=wIdM
+-----END PGP SIGNATURE-----
+
+--dc+cDN39EJAMEtIO--
 
 
