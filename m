@@ -1,53 +1,56 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NZBuF-0001aI-Ma
-	for mharc-grub-devel@gnu.org; Sun, 24 Jan 2010 18:30:11 -0500
+	id 1NZCye-00031L-Ud
+	for mharc-grub-devel@gnu.org; Sun, 24 Jan 2010 19:38:48 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NZBuD-0001YP-7w
-	for grub-devel@gnu.org; Sun, 24 Jan 2010 18:30:09 -0500
+	id 1NZCyd-00030n-JK
+	for grub-devel@gnu.org; Sun, 24 Jan 2010 19:38:47 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NZBu8-0001WW-6F
-	for grub-devel@gnu.org; Sun, 24 Jan 2010 18:30:08 -0500
-Received: from [199.232.76.173] (port=34193 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NZBu8-0001WT-0v
-	for grub-devel@gnu.org; Sun, 24 Jan 2010 18:30:04 -0500
-Received: from mail-fx0-f215.google.com ([209.85.220.215]:56435)
+	id 1NZCyZ-0002zY-3R
+	for grub-devel@gnu.org; Sun, 24 Jan 2010 19:38:47 -0500
+Received: from [199.232.76.173] (port=48196 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NZCyY-0002zV-Ry
+	for grub-devel@gnu.org; Sun, 24 Jan 2010 19:38:42 -0500
+Received: from mail-yw0-f177.google.com ([209.85.211.177]:65492)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <hramrach@gmail.com>) id 1NZBu7-0004JK-LK
-	for grub-devel@gnu.org; Sun, 24 Jan 2010 18:30:03 -0500
-Received: by fxm7 with SMTP id 7so1292453fxm.8
-	for <grub-devel@gnu.org>; Sun, 24 Jan 2010 15:30:01 -0800 (PST)
+	(envelope-from <bruce.dubbs@gmail.com>) id 1NZCyY-0008Qn-HW
+	for grub-devel@gnu.org; Sun, 24 Jan 2010 19:38:42 -0500
+Received: by ywh7 with SMTP id 7so2544572ywh.24
+	for <grub-devel@gnu.org>; Sun, 24 Jan 2010 16:38:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:sender:received:in-reply-to
-	:references:from:date:x-google-sender-auth:message-id:subject:to
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
 	:content-type:content-transfer-encoding;
-	bh=8VXLpns3fObCmzhCNi4P7YP2uuYgRNB/yY2KlCCzc20=;
-	b=m7Q98dAoAwQRJuYkloHXfy3nksNsoqNGluSBYu8+erXE4aXdadt8mBj0BbvRs1FeYH
-	V3nALtjztMTYf7ksnAgq7/48EhW/lciLZgz6p9WRVTl/L14vJjAB1VPqWz9yduzZotf8
-	LqBShaoVBnm0KPJI8w/GyoksoHWZJTrbWPLF8=
+	bh=W3pXis0g6L4oDZZss6GK++cwwEHzyKm3LX1UlW1T9/k=;
+	b=aGKA/RFlwWGP/tRzgvLA9lPr7Uj2cC2FBYM8FC+CB7kLohfgYlBDHiZRQnQZycGhXd
+	Po94A41ZcJrVhEpxMFcr/u5nK/PJbSO+14zmDz8auqQ1YQyGOEEjAPkJFjwwBQ4q9RFl
+	dBUinrgOOdkCAAfp7UvW+5zM6Pn4LYOyxJm1M=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:sender:in-reply-to:references:from:date
-	:x-google-sender-auth:message-id:subject:to:content-type
-	:content-transfer-encoding;
-	b=tY/p7FPIu5Rb+0TmPy93RkqKfjqBfD24E3ltbo9ZeEfprIvMPt9EO5UyE9U2RyHl5t
-	X3yrH8A0WmViKHaGbQqFqkwZoCTf8Qq/3MSmrwSSrI12RNQD2OQ1NXQ+b+l9kVK0O0cW
-	MMVrGj2CKtW1QmeDRb8LHs/HigpxdTj3kJn2I=
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	b=JwWH47qpapY5izk9L6fARp8i+Dvhry9ingiH9JfXcrMNb+BBkR3eUDJ/WcvaPOvMyP
+	gc0C6fwru5ExqOnpEJnuzXbmkFhk/sUWDXmbA4asCnr7SBdJSbZ/+MkPL5ZbLRskOzyj
+	GsD1Lweo1QecKl5dPk/T8eiHAfweHa0upHaWY=
+Received: by 10.101.132.25 with SMTP id j25mr7053055ann.79.1264379921609;
+	Sun, 24 Jan 2010 16:38:41 -0800 (PST)
+Received: from ?192.168.0.75? (cpe-24-174-183-197.satx.res.rr.com
+	[24.174.183.197])
+	by mx.google.com with ESMTPS id 8sm1454934yxg.42.2010.01.24.16.38.40
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Sun, 24 Jan 2010 16:38:41 -0800 (PST)
+Message-ID: <4B5CE810.7060407@gmail.com>
+Date: Sun, 24 Jan 2010 18:38:40 -0600
+From: Bruce Dubbs <bruce.dubbs@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
+	rv:1.8.1.16) Gecko/20080722 SeaMonkey/1.1.11
 MIME-Version: 1.0
-Sender: hramrach@gmail.com
-Received: by 10.239.189.68 with SMTP id s4mr672393hbh.188.1264375801134; Sun, 
-	24 Jan 2010 15:30:01 -0800 (PST)
-In-Reply-To: <4B5CB61A.4080705@gmail.com>
-References: <4B4F305D.3080200@gmail.com>
-	<a5d587fb1001200343h7acabd82y77aaba4cb801dc87@mail.gmail.com> 
-	<20100124190228.GA8204@thorin> <4B5CB61A.4080705@gmail.com>
-From: Michal Suchanek <hramrach@centrum.cz>
-Date: Mon, 25 Jan 2010 00:29:41 +0100
-X-Google-Sender-Auth: b4da13fa47f0e8ff
-Message-ID: <a5d587fb1001241529j2f467d78u876e34b2cb32617f@mail.gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+References: <20090804201512.GA15811@thorin>	<d7ead6de0908170600p418e4badu885a8245f2c33ce1@mail.gmail.com>	<20090817140657.GP32551@thorin>	<d7ead6de0908170734w5d0bd66dqc01fd427bb76c4a@mail.gmail.com>	<d7ead6de0908231557k4d41cd6dh3aecb6167d4747ba@mail.gmail.com>	<d7ead6de0908240639we4c66eeuf6084153f53c7d94@mail.gmail.com>	<alpine.GSO.2.00.0908251335390.399388@oretfbsg.Jrfg.Fha.PBZ>	<d7ead6de0908251412we8e0d3fy7c7b79be2e8df90a@mail.gmail.com>	<20100122165300.GA14428@thorin>
+	<4B59E869.700@gmail.com> <20100124204118.GA10054@thorin>
+In-Reply-To: <20100124204118.GA10054@thorin>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Multiboot video support
+Subject: Re: [PATCH] nested partitions
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,46 +63,74 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 24 Jan 2010 23:30:10 -0000
+X-List-Received-Date: Mon, 25 Jan 2010 00:38:47 -0000
 
-2010/1/24 Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com>:
-> Robert Millan wrote:
->> On Wed, Jan 20, 2010 at 12:43:38PM +0100, Michal Suchanek wrote:
->>
->>> Shouldn't the structure also include the framebuffer orientation?
->>>
->>> If framebuffer transform support is included in grub it would be good
->>> to pass the orientation the user specified for grub graphics output to
->>> the OS so that the OS console output is displayed the same way
->>> automatically.
->>>
->>
->> Makes sense. =C2=A0Can you draft a proposal?
->>
->>
-> There is a big difference between orientation and the rest of fields:
-> orientation is configuration variable whereas other fields are a
-> hardware information. We need to draw aline of what we want and what we
-> don't want to pass, otherwise, we may end up passing font, background
-> images and even logos.
->
+Robert Millan wrote:
+> On Fri, Jan 22, 2010 at 07:03:21PM +0100, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
 
-Unlike font, background image or logos the orientation of the screen
-is hardware property. Unfortunately, few screens allow determining
-this property in software so you have to rely on user input in most
-cases.
+>> Partition types are easily screwed. Why not just check for the presence
+>> of the label?
+> 
+> I have a feeling I already explained this somewhere.  Doesn't seem to be in
+> this thread, maybe on IRC?  Anyway, it won't hurt to ellaborate on it...
+> 
+> First of all, the whole label type proliferation problem is inherently
+> impossible to resolve by technical means.  Labels overlap each other,
+> they can coexist without any garantee that the user expects them to be
+> there at all or include meaningful data.
 
-Have you looked at the patch?
+There is a fairly long thread at util-linux-ng that discusses this 
+problem in the context of very slow and very small devices.  It starts 
+approximately at
 
-The framebuffer transform is represented as a bit field which could be
-added to the mode flags.
+http://marc.info/?l=util-linux-ng&m=126353611105795&w=2
 
-I am not sure if that is the best approach, though. OSes might refuse
-modes with unknown flags and this is not really mode specific so
-perhaps separate flags would be better.
+The ultimate solution was to not search for multiple partition type 
+signatures on small devices.
 
-Thanks
+> You *can't* reliably check for any partition label.  
 
-Michal
+...
+
+> So instead of supporting things like:
+> 
+>   (hd0,1)
+>   (hd0,2)
+> 
+>   (ambigous; what does this mean in an hybrid MSDOS/GPT ?  What about other
+>   hybrid schemes?  GRUB can't tell!)
+> 
+> ... we could support:
+> 
+>   (hd0,msdos1)
+>   (hd0,gpt1)
+>   (hd0,msdos2)
+>   (hd0,gpt2)
+> 
+> whose meaning is pretty clear.  Then the user can nest as much as they like,
+> but they will also have to deal with the problem of identifiing the labels.
+
+I like this idea, but wonder if it would be useful to have something 
+like (grub drive, partition type, filesystem type) for each partition to 
+consider.  For example:
+
+(hd0,gpt1,ext2)
+
+> Minix: (hd0,msdos1,msdos1)
+> 
+> Solaris: (hd0,msdos2,sun1)
+> 
+> *BSD: (hd0,msdos3,bsd1)
+
+> With this approach, the burden is no longer in GRUB.  Then I don't care
+> how weird disk layouts can become, because GRUB doesn't have to probe
+> them.  We can even support things like this if it makes users happy:
+> 
+>   (hd0,bsd2,msdos1,sun1,apple4,msdos1)
+
+Can you translate that.  I don't understand.
+
+   -- Bruce
+
 
 
