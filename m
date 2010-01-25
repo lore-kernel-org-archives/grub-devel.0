@@ -1,34 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NZY1m-0007lE-9L
-	for mharc-grub-devel@gnu.org; Mon, 25 Jan 2010 18:07:26 -0500
+	id 1NZYVB-0003Uy-RM
+	for mharc-grub-devel@gnu.org; Mon, 25 Jan 2010 18:37:49 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NZY1j-0007l6-5D
-	for grub-devel@gnu.org; Mon, 25 Jan 2010 18:07:23 -0500
+	id 1NZYV9-0003Tf-UT
+	for grub-devel@gnu.org; Mon, 25 Jan 2010 18:37:47 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NZY1e-0007kQ-Vi
-	for grub-devel@gnu.org; Mon, 25 Jan 2010 18:07:22 -0500
-Received: from [199.232.76.173] (port=40453 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NZY1e-0007kM-Ol
-	for grub-devel@gnu.org; Mon, 25 Jan 2010 18:07:18 -0500
-Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:50421
-	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <carles@pina.cat>) id 1NZY1d-0002B3-LN
-	for grub-devel@gnu.org; Mon, 25 Jan 2010 18:07:18 -0500
-Received: from pinux (unknown [82.45.164.87])
-	by mail.pina.cat (Postfix) with ESMTPA id 09813288F3087
-	for <grub-devel@gnu.org>; Tue, 26 Jan 2010 00:07:16 +0100 (CET)
-Received: by pinux (Postfix, from userid 1000)
-	id DB29E8677; Mon, 25 Jan 2010 23:07:14 +0000 (GMT)
-Date: Mon, 25 Jan 2010 23:07:14 +0000
-From: Carles Pina i Estany <carles@pina.cat>
-To: grub-devel@gnu.org
-Message-ID: <20100125230714.GA4817@pina.cat>
+	id 1NZYV5-0003Q1-Fs
+	for grub-devel@gnu.org; Mon, 25 Jan 2010 18:37:47 -0500
+Received: from [199.232.76.173] (port=44149 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NZYV5-0003Pv-Bk
+	for grub-devel@gnu.org; Mon, 25 Jan 2010 18:37:43 -0500
+Received: from mail-ew0-f224.google.com ([209.85.219.224]:45190)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <gregoire.sutre@gmail.com>) id 1NZYV4-0005zm-Us
+	for grub-devel@gnu.org; Mon, 25 Jan 2010 18:37:43 -0500
+Received: by ewy24 with SMTP id 24so4788452ewy.26
+	for <grub-devel@gnu.org>; Mon, 25 Jan 2010 15:37:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:content-type
+	:content-transfer-encoding;
+	bh=pXEHNaZmUcaMpC150jy7TPq92xeRS83rLxv6eYzthoQ=;
+	b=e8fJC/Jx9L+OC/VZ38NFJ/PtuMlGJPFpN24b+FMZzieFELCtqWSFBGh6aS6XWtG/rt
+	+gcaBdJ4T0eFe9xUAKS+4tBMW1mwFzU2mZb/iJHeuClHbdKt6Ikdl2igV0a2K4DB1bEb
+	9uGNuy6s5LVCynWYkaMYcrX+oI1+h0eZR37hI=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject
+	:content-type:content-transfer-encoding;
+	b=TspwUOSAF6UErDIRtqqtIQsjvp8ua8KIwIGDrxoKOGy9D6ZxWfkmRiMBbnfsGWULUN
+	uM/k+RASmFmY1mTM+YSIZ8HufZ/yumnFizrMr8W6bClWUP9yC1UeeMnWE6t46S5jhue6
+	w9o8gSpx4vSMBWEznSdHXYyvo4R8+I8lPCJLU=
+Received: by 10.213.40.19 with SMTP id i19mr1506129ebe.45.1264462661420;
+	Mon, 25 Jan 2010 15:37:41 -0800 (PST)
+Received: from ?192.168.1.50? (c2433-1-88-160-112-182.fbx.proxad.net
+	[88.160.112.182])
+	by mx.google.com with ESMTPS id 14sm4863675ewy.3.2010.01.25.15.37.40
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Mon, 25 Jan 2010 15:37:41 -0800 (PST)
+Message-ID: <4B5E2B44.2060106@gmail.com>
+Date: Tue, 26 Jan 2010 00:37:40 +0100
+From: =?ISO-8859-1?Q?Gr=E9goire_Sutre?= <gregoire.sutre@gmail.com>
+User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20090707)
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="LZvS9be/3tNcYl/X"
-Content-Disposition: inline
-User-Agent: Mutt/1.5.20 (2009-06-14)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: macrofy fontcontants
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Multiboot's boot_device field specification + implementation bug
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -41,307 +59,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 25 Jan 2010 23:07:23 -0000
+X-List-Received-Date: Mon, 25 Jan 2010 23:37:48 -0000
+
+Hi,
+
+I'm trying to understand the specification of the multiboot boot_device 
+field.  How should this information be interpreted by a kernel that uses 
+a native (non-DOS) disk label?  For instance, if the MBI passed to the 
+NetBSD kernel says part1=5 and part2=part3=0xFF, does this mean:
+
+- 6th partition in the NetBSD disk-label, or
+- 6th partition in the DOS disk label (MBR)?
+
+The specification says that part1 specifies the top-level partition 
+number.  However there may be several top-level disk-labels.  For 
+instance: take a disk with a DOS disk-label (in the MBR) but without any 
+  UFS partition in it, and install a NetBSD disk-label on the disk.  The 
+NetBSD disk-label will be written in the second sector of the disk, and 
+both disk-labels will be independent and top-level.  For a NetBSD 
+kernel, the top-level disklabel will be the NetBSD one, and for other 
+kernels the top-level disk-label may be the DOS one.
 
 
---LZvS9be/3tNcYl/X
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+On a related note, experiments with the multiboot example kernel show 
+that setting root in GRUB has an impact on the value of the boot_device 
+field:
 
+(a) set root=(hd1,2,a) ; multiboot /mbtest ; boot
+     --> boot_device = 0x810100ff
 
-Hello,
+(b) multiboot (hd1,2,a)/mbtest ; boot
+     --> boot_device = 0x8000ffff
 
-Find attached a way to macrofy the constants from font files between
-util and grub kernel.
+According to the spec, (a) is correct but (b) is wrong.  It looks like 
+the boot_device field of MBI is set using the value of $root.
 
-Comments, name changes, etc. are welcomed.
+Best regards,
 
--- 
-Carles Pina i Estany
-	http://pinux.info
+Grégoire
 
---LZvS9be/3tNcYl/X
-Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="font_constants.patch"
-
-=== modified file 'ChangeLog'
---- ChangeLog	2010-01-25 17:04:22 +0000
-+++ ChangeLog	2010-01-25 23:03:56 +0000
-@@ -1,3 +1,12 @@
-+2010-01-25  Carles Pina i Estany  <carles@pina.cat>
-+
-+	* font/font.c: Include `grub/fontformat.h.
-+	Remove font file format constants.
-+	(grub_font_load): Use the new constant names.
-+	* include/grub/fontformat.h: New file.
-+	* util/grub-mkfont.c: Include `grub/fontformat.c'.
-+	(write_font_pf2): Use the new macros instead of hardcoded literals.
-+
- 2010-01-25  Colin Watson  <cjwatson@ubuntu.com>
- 
- 	* util/hostdisk.c (open_device): Add trailing newline to debug
-
-=== modified file 'font/font.c'
---- font/font.c	2010-01-20 20:53:43 +0000
-+++ font/font.c	2010-01-25 23:04:38 +0000
-@@ -26,6 +26,7 @@
- #include <grub/types.h>
- #include <grub/video.h>
- #include <grub/bitmap.h>
-+#include <grub/fontformat.h>
- 
- #ifdef USE_ASCII_FAILBACK
- #include "ascii.h"
-@@ -89,19 +90,6 @@ struct font_file_section
-   int eof;
- };
- 
--/* Font file format constants.  */
--static const char pff2_magic[4] = { 'P', 'F', 'F', '2' };
--static const char section_names_file[4] = { 'F', 'I', 'L', 'E' };
--static const char section_names_font_name[4] = { 'N', 'A', 'M', 'E' };
--static const char section_names_point_size[4] = { 'P', 'T', 'S', 'Z' };
--static const char section_names_weight[4] = { 'W', 'E', 'I', 'G' };
--static const char section_names_max_char_width[4] = { 'M', 'A', 'X', 'W' };
--static const char section_names_max_char_height[4] = { 'M', 'A', 'X', 'H' };
--static const char section_names_ascent[4] = { 'A', 'S', 'C', 'E' };
--static const char section_names_descent[4] = { 'D', 'E', 'S', 'C' };
--static const char section_names_char_index[4] = { 'C', 'H', 'I', 'X' };
--static const char section_names_data[4] = { 'D', 'A', 'T', 'A' };
--
- /* Replace unknown glyphs with a rounded question mark.  */
- static grub_uint8_t unknown_glyph_bitmap[] =
- {
-@@ -460,7 +448,8 @@ grub_font_load (const char *filename)
- #if FONT_DEBUG >= 3
-   grub_printf("opened FILE section\n");
- #endif
--  if (grub_memcmp (section.name, section_names_file, 4) != 0)
-+  if (grub_memcmp (section.name, FONT_FORMAT_SECTION_NAMES_FILE,
-+  		   sizeof(FONT_FORMAT_SECTION_NAMES_FILE) - 1) != 0)
-     {
-       grub_error (GRUB_ERR_BAD_FONT,
-                   "font file format error: 1st section must be FILE");
-@@ -489,7 +478,7 @@ grub_font_load (const char *filename)
-   grub_printf("read magic ok\n");
- #endif
- 
--  if (grub_memcmp (magic, pff2_magic, 4) != 0)
-+  if (grub_memcmp (magic, FONT_FORMAT_PFF2_MAGIC, 4) != 0)
-     {
-       grub_error (GRUB_ERR_BAD_FONT, "invalid font magic %x %x %x %x",
-                   magic[0], magic[1], magic[2], magic[3]);
-@@ -529,18 +518,22 @@ grub_font_load (const char *filename)
-                   section.name[2], section.name[3]);
- #endif
- 
--      if (grub_memcmp (section.name, section_names_font_name, 4) == 0)
-+      if (grub_memcmp (section.name, FONT_FORMAT_SECTION_NAMES_FONT_NAME,
-+      		       sizeof(FONT_FORMAT_SECTION_NAMES_FONT_NAME) - 1) == 0)
-         {
-           font->name = read_section_as_string (&section);
-           if (!font->name)
-             goto fail;
-         }
--      else if (grub_memcmp (section.name, section_names_point_size, 4) == 0)
-+      else if (grub_memcmp (section.name,
-+      			    FONT_FORMAT_SECTION_NAMES_POINT_SIZE,
-+			    sizeof(FONT_FORMAT_SECTION_NAMES_POINT_SIZE) - 1) == 0)
-         {
-           if (read_section_as_short (&section, &font->point_size) != 0)
-             goto fail;
-         }
--      else if (grub_memcmp (section.name, section_names_weight, 4) == 0)
-+      else if (grub_memcmp (section.name, FONT_FORMAT_SECTION_NAMES_WEIGHT,
-+      			    sizeof(FONT_FORMAT_SECTION_NAMES_WEIGHT) - 1) == 0)
-         {
-           char *wt;
-           wt = read_section_as_string (&section);
-@@ -553,32 +546,42 @@ grub_font_load (const char *filename)
-             font->weight = FONT_WEIGHT_BOLD;
-           grub_free (wt);
-         }
--      else if (grub_memcmp (section.name, section_names_max_char_width, 4) == 0)
-+      else if (grub_memcmp (section.name,
-+      	       FONT_FORMAT_SECTION_NAMES_MAX_CHAR_WIDTH,
-+	       sizeof(FONT_FORMAT_SECTION_NAMES_MAX_CHAR_WIDTH) - 1) == 0)
-         {
-           if (read_section_as_short (&section, &font->max_char_width) != 0)
-             goto fail;
-         }
--      else if (grub_memcmp (section.name, section_names_max_char_height, 4) == 0)
-+      else if (grub_memcmp (section.name,
-+      	       FONT_FORMAT_SECTION_NAMES_MAX_CHAR_HEIGHT,
-+	       sizeof(FONT_FORMAT_SECTION_NAMES_MAX_CHAR_HEIGHT) - 1) == 0)
-         {
-           if (read_section_as_short (&section, &font->max_char_height) != 0)
-             goto fail;
-         }
--      else if (grub_memcmp (section.name, section_names_ascent, 4) == 0)
-+      else if (grub_memcmp (section.name,
-+      	       FONT_FORMAT_SECTION_NAMES_ASCENT,
-+	       sizeof(FONT_FORMAT_SECTION_NAMES_ASCENT) - 1) == 0)
-         {
-           if (read_section_as_short (&section, &font->ascent) != 0)
-             goto fail;
-         }
--      else if (grub_memcmp (section.name, section_names_descent, 4) == 0)
-+      else if (grub_memcmp (section.name, FONT_FORMAT_SECTION_NAMES_DESCENT,
-+      			    sizeof(FONT_FORMAT_SECTION_NAMES_DESCENT) - 1) == 0)
-         {
-           if (read_section_as_short (&section, &font->descent) != 0)
-             goto fail;
-         }
--      else if (grub_memcmp (section.name, section_names_char_index, 4) == 0)
-+      else if (grub_memcmp (section.name,
-+      			    FONT_FORMAT_SECTION_NAMES_CHAR_INDEX,
-+			    sizeof(FONT_FORMAT_SECTION_NAMES_CHAR_INDEX) - 1) == 0)
-         {
-           if (load_font_index (file, section.length, font) != 0)
-             goto fail;
-         }
--      else if (grub_memcmp (section.name, section_names_data, 4) == 0)
-+      else if (grub_memcmp (section.name, FONT_FORMAT_SECTION_NAMES_DATA,
-+      			    sizeof(FONT_FORMAT_SECTION_NAMES_DATA) - 1) == 0)
-         {
-           /* When the DATA section marker is reached, we stop reading.  */
-           break;
-
-=== added file 'include/grub/fontformat.h'
---- include/grub/fontformat.h	1970-01-01 00:00:00 +0000
-+++ include/grub/fontformat.h	2010-01-25 22:58:28 +0000
-@@ -0,0 +1,38 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2010 Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+#ifndef GRUB_FONT_FORMAT_HEADER
-+#define GRUB_FONT_FORMAT_HEADER	1
-+
-+/* FONT_FORMAT_PFF2_MAGIC use only 4 relevants bytes and the \0.  */
-+#define FONT_FORMAT_PFF2_MAGIC "PFF2"
-+#define FONT_FORMAT_SECTION_NAMES_FILE "FILE"
-+#define FONT_FORMAT_SECTION_NAMES_FONT_NAME "NAME"
-+#define FONT_FORMAT_SECTION_NAMES_POINT_SIZE "PTSZ"
-+#define FONT_FORMAT_SECTION_NAMES_WEIGHT "WEIG"
-+#define FONT_FORMAT_SECTION_NAMES_MAX_CHAR_WIDTH "MAXW"
-+#define FONT_FORMAT_SECTION_NAMES_MAX_CHAR_HEIGHT "MAXH"
-+#define FONT_FORMAT_SECTION_NAMES_ASCENT "ASCE"
-+#define FONT_FORMAT_SECTION_NAMES_DESCENT "DESC"
-+#define FONT_FORMAT_SECTION_NAMES_CHAR_INDEX "CHIX"
-+#define FONT_FORMAT_SECTION_NAMES_DATA "DATA"
-+#define FONT_FORMAT_SECTION_NAMES_FAMILY "FAMI"
-+#define FONT_FORMAT_SECTION_NAMES_SLAN "SLAN"
-+
-+#endif /* ! GRUB_FONT_FORMAT_HEADER */
-+
-
-=== modified file 'util/grub-mkfont.c'
---- util/grub-mkfont.c	2010-01-18 19:34:26 +0000
-+++ util/grub-mkfont.c	2010-01-25 22:51:57 +0000
-@@ -20,6 +20,7 @@
- #include <grub/types.h>
- #include <grub/util/misc.h>
- #include <grub/i18n.h>
-+#include <grub/fontformat.h>
- 
- #include <stdio.h>
- #include <stdlib.h>
-@@ -392,9 +393,10 @@ write_font_pf2 (struct grub_font_info *f
-   offset = 0;
- 
-   leng = grub_cpu_to_be32 (4);
--  grub_util_write_image ("FILE", 4, file);
-+  grub_util_write_image (FONT_FORMAT_SECTION_NAMES_FILE,
-+  			 sizeof(FONT_FORMAT_SECTION_NAMES_FILE) - 1, file);
-   grub_util_write_image ((char *) &leng, 4, file);
--  grub_util_write_image ("PFF2", 4, file);
-+  grub_util_write_image (FONT_FORMAT_PFF2_MAGIC, 4, file);
-   offset += 12;
- 
-   if (! font_info->name)
-@@ -416,20 +418,25 @@ write_font_pf2 (struct grub_font_info *f
-   font_name = xasprintf ("%s %s %d", font_info->name, &style_name[1],
- 			 font_info->size);
- 
--  write_string_section ("NAME", font_name, &offset, file);
--  write_string_section ("FAMI", font_info->name, &offset, file);
--  write_string_section ("WEIG",
-+  write_string_section (FONT_FORMAT_SECTION_NAMES_FONT_NAME,
-+  			font_name, &offset, file);
-+  write_string_section (FONT_FORMAT_SECTION_NAMES_FAMILY,
-+  			font_info->name, &offset, file);
-+  write_string_section (FONT_FORMAT_SECTION_NAMES_WEIGHT,
- 			(font_info->style & FT_STYLE_FLAG_BOLD) ?
- 			"bold" : "normal",
- 			&offset, file);
--  write_string_section ("SLAN",
-+  write_string_section (FONT_FORMAT_SECTION_NAMES_SLAN,
- 			(font_info->style & FT_STYLE_FLAG_ITALIC) ?
- 			"italic" : "normal",
- 			&offset, file);
- 
--  write_be16_section ("PTSZ", font_info->size, &offset, file);
--  write_be16_section ("MAXW", font_info->max_width, &offset, file);
--  write_be16_section ("MAXH", font_info->max_height, &offset, file);
-+  write_be16_section (FONT_FORMAT_SECTION_NAMES_POINT_SIZE,
-+  		      font_info->size, &offset, file);
-+  write_be16_section (FONT_FORMAT_SECTION_NAMES_MAX_CHAR_WIDTH,
-+  		      font_info->max_width, &offset, file);
-+  write_be16_section (FONT_FORMAT_SECTION_NAMES_MAX_CHAR_HEIGHT,
-+  		      font_info->max_height, &offset, file);
- 
-   if (! font_info->desc)
-     {
-@@ -447,8 +454,10 @@ write_font_pf2 (struct grub_font_info *f
- 	font_info->asce = font_info->max_y;
-     }
- 
--  write_be16_section ("ASCE", font_info->asce, &offset, file);
--  write_be16_section ("DESC", font_info->desc, &offset, file);
-+  write_be16_section (FONT_FORMAT_SECTION_NAMES_ASCENT,
-+  		      font_info->asce, &offset, file);
-+  write_be16_section (FONT_FORMAT_SECTION_NAMES_DESCENT,
-+  		      font_info->desc, &offset, file);
- 
-   if (font_verbosity > 0)
-     {
-@@ -479,7 +488,9 @@ write_font_pf2 (struct grub_font_info *f
-     printf ("Number of glyph: %d\n", num);
- 
-   leng = grub_cpu_to_be32 (num * 9);
--  grub_util_write_image ("CHIX", 4, file);
-+  grub_util_write_image (FONT_FORMAT_SECTION_NAMES_CHAR_INDEX,
-+  			 sizeof(FONT_FORMAT_SECTION_NAMES_CHAR_INDEX) - 1,
-+			 file);
-   grub_util_write_image ((char *) &leng, 4, file);
-   offset += 8 + num * 9 + 8;
- 
-@@ -495,7 +506,7 @@ write_font_pf2 (struct grub_font_info *f
-     }
- 
-   leng = 0xffffffff;
--  grub_util_write_image ("DATA", 4, file);
-+  grub_util_write_image (FONT_FORMAT_SECTION_NAMES_DATA, 4, file);
-   grub_util_write_image ((char *) &leng, 4, file);
- 
-   for (cur = font_info->glyph; cur; cur = cur->next)
-
-
---LZvS9be/3tNcYl/X--
 
 
