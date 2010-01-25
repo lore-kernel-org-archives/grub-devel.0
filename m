@@ -1,62 +1,55 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NZKGp-0005vw-Kw
-	for mharc-grub-devel@gnu.org; Mon, 25 Jan 2010 03:26:03 -0500
+	id 1NZLDO-0005i4-KS
+	for mharc-grub-devel@gnu.org; Mon, 25 Jan 2010 04:26:34 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NZKGj-0005up-Mi
-	for grub-devel@gnu.org; Mon, 25 Jan 2010 03:25:57 -0500
+	id 1NZLDM-0005gq-U7
+	for grub-devel@gnu.org; Mon, 25 Jan 2010 04:26:33 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NZKGd-0005tS-BK
-	for grub-devel@gnu.org; Mon, 25 Jan 2010 03:25:56 -0500
-Received: from [199.232.76.173] (port=41754 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NZKGc-0005tJ-Mb
-	for grub-devel@gnu.org; Mon, 25 Jan 2010 03:25:50 -0500
-Received: from mx20.gnu.org ([199.232.41.8]:46296)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <gregoire.sutre@gmail.com>)
-	id 1NZKGc-0006bD-5p
-	for grub-devel@gnu.org; Mon, 25 Jan 2010 03:25:50 -0500
-Received: from mail-ew0-f226.google.com ([209.85.219.226])
-	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <gregoire.sutre@gmail.com>) id 1NZKGa-0001X0-7H
-	for grub-devel@gnu.org; Mon, 25 Jan 2010 03:25:48 -0500
-Received: by ewy26 with SMTP id 26so1722150ewy.8
-	for <grub-devel@gnu.org>; Mon, 25 Jan 2010 00:25:46 -0800 (PST)
+	id 1NZLDH-0005dh-ON
+	for grub-devel@gnu.org; Mon, 25 Jan 2010 04:26:32 -0500
+Received: from [199.232.76.173] (port=50256 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NZLDH-0005dY-Ij
+	for grub-devel@gnu.org; Mon, 25 Jan 2010 04:26:27 -0500
+Received: from mail-fx0-f215.google.com ([209.85.220.215]:38661)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <hramrach@gmail.com>) id 1NZLDH-0004Fg-6l
+	for grub-devel@gnu.org; Mon, 25 Jan 2010 04:26:27 -0500
+Received: by fxm7 with SMTP id 7so1598927fxm.8
+	for <grub-devel@gnu.org>; Mon, 25 Jan 2010 01:26:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
+	h=domainkey-signature:mime-version:sender:received:in-reply-to
+	:references:from:date:x-google-sender-auth:message-id:subject:to
 	:content-type:content-transfer-encoding;
-	bh=gGlc8dhX3KH/GVSHEmf3ptEwmRmZxHA82tJSpgQDdwA=;
-	b=dqeL+BZGK/Ch3S7uIBZkPjxDgshze2kb4YtNaon3DQnh7sCddow3ThNOY/+u411qS9
-	hzVGry+NK+lACuWy7jgiiVs+tHMoIFLC03xJAibq/guX6Teui1gWcKPa2EDQkco2BNql
-	7OnhIIlBgJWRAAnm8gP41rLZzlFaJllb6tkOU=
+	bh=TAZaw9QSERdrrlahGWqfwo2M4K8sQOINyFC6SK4gS50=;
+	b=SR9C8EkurRq1y3kpzT90xdVCe598vY5ke6P0HO2XzGtQIkreozyptsQUZ5PabY0kHW
+	dKcOyVMRNnXWwzJu/ywX8EZiUMuUCAhIjPJT1nVnbgiCo2cQP6gFFa9QINb/M/1OzF9O
+	7+GShvZS+fAO6F5V83pUMk2b179sMK6pMytwc=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=EWaHQemCjmi/V0WqiReyGl9+G4hfocqiZ7rJ9mBXV4O6yURlOfTAa/QQYsXsImEJ9l
-	/g34ADqxf9zsH6BIhiuMmmEeCW/naMTqWzg1y/IsinBGN8Or+2JwSt1w1db78JVw778L
-	U9n19etRXNOF9LzAIbhhZLyty44hsvKhciV1o=
-Received: by 10.213.97.65 with SMTP id k1mr5377037ebn.32.1264407945807;
-	Mon, 25 Jan 2010 00:25:45 -0800 (PST)
-Received: from ?192.168.1.50? (c2433-1-88-160-112-182.fbx.proxad.net
-	[88.160.112.182])
-	by mx.google.com with ESMTPS id 14sm4339935ewy.15.2010.01.25.00.25.45
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Mon, 25 Jan 2010 00:25:45 -0800 (PST)
-Message-ID: <4B5D5588.4080503@gmail.com>
-Date: Mon, 25 Jan 2010 09:25:44 +0100
-From: =?UTF-8?B?R3LDqWdvaXJlIFN1dHJl?= <gregoire.sutre@gmail.com>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20090707)
+	h=mime-version:sender:in-reply-to:references:from:date
+	:x-google-sender-auth:message-id:subject:to:content-type
+	:content-transfer-encoding;
+	b=lONDROYJDmEEfGsztFaRkqWlPRksnGT0/YSu3kN6oO27YRZ8zVrr/JwuogbauDARPa
+	C+p9tjPvjNuAaTFW2Ie94ljlUq/w9oar7UBo7fGTHA/XdoLyjySOHB+LLgnX+T0dPARL
+	5hkHIwdVWTNmxkr8mR/Trgrw67Nfk7X9aUEaA=
 MIME-Version: 1.0
+Sender: hramrach@gmail.com
+Received: by 10.239.136.18 with SMTP id f18mr694600hbf.64.1264411586084; Mon, 
+	25 Jan 2010 01:26:26 -0800 (PST)
+In-Reply-To: <20100125073709.GC13584@thorin>
+References: <4B4F305D.3080200@gmail.com>
+	<a5d587fb1001200343h7acabd82y77aaba4cb801dc87@mail.gmail.com> 
+	<20100124190228.GA8204@thorin> <4B5CB61A.4080705@gmail.com> 
+	<a5d587fb1001241529j2f467d78u876e34b2cb32617f@mail.gmail.com> 
+	<20100125073709.GC13584@thorin>
+From: Michal Suchanek <hramrach@centrum.cz>
+Date: Mon, 25 Jan 2010 10:26:06 +0100
+X-Google-Sender-Auth: ea335301ab68b532
+Message-ID: <a5d587fb1001250126y1a0893b0l75aaf4393b05c50@mail.gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <20090804201512.GA15811@thorin>	<d7ead6de0908170600p418e4badu885a8245f2c33ce1@mail.gmail.com>	<20090817140657.GP32551@thorin>	<d7ead6de0908170734w5d0bd66dqc01fd427bb76c4a@mail.gmail.com>	<d7ead6de0908231557k4d41cd6dh3aecb6167d4747ba@mail.gmail.com>	<d7ead6de0908240639we4c66eeuf6084153f53c7d94@mail.gmail.com>	<alpine.GSO.2.00.0908251335390.399388@oretfbsg.Jrfg.Fha.PBZ>	<d7ead6de0908251412we8e0d3fy7c7b79be2e8df90a@mail.gmail.com>	<20100122165300.GA14428@thorin>
-	<4B59E869.700@gmail.com> <20100124204118.GA10054@thorin>
-In-Reply-To: <20100124204118.GA10054@thorin>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by mx20.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
-	seldom 2.4 (older, 4)
-Subject: Re: [PATCH] nested partitions
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] Multiboot video support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -69,25 +62,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 25 Jan 2010 08:25:59 -0000
+X-List-Received-Date: Mon, 25 Jan 2010 09:26:33 -0000
 
-Robert Millan wrote:
+2010/1/25 Robert Millan <rmh@aybabtu.com>:
+> On Mon, Jan 25, 2010 at 12:29:41AM +0100, Michal Suchanek wrote:
+>> 2010/1/24 Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com>=
+:
+>> > There is a big difference between orientation and the rest of fields:
+>> > orientation is configuration variable whereas other fields are a
+>> > hardware information. [...]
+>>
+>> Unlike font, background image or logos the orientation of the screen
+>> is hardware property.
+>
+> I think nobody wants font, background image or logos to be part of the
+> transferred data, as it's clearly overkill.
 
-> With this approach, the burden is no longer in GRUB.  Then I don't care
-> how weird disk layouts can become, because GRUB doesn't have to probe
-> them.  We can even support things like this if it makes users happy:
-> 
->   (hd0,bsd2,msdos1,sun1,apple4,msdos1)
+Well, it would be actually nice if people with specific needs (such as
+large high-contrast fonts) could set this once for good. This would
+improve usability greatly for them. However, propagating such setting
+throughout the system is somewhat unrealistic given the multitude of
+UI toolkits involved. Even if that was solved (or left to integrators
+who want to support this feature) the problem is that in a complex
+theme (which are planned for grub) you can no longer point at
+particular font size, color and background color and say with
+confidence this is what the user wants. We would be in the same boat
+as Mozilla trying to determine "system colors" from the current GTK
+theme and failing for odd themes (like a theme using black text and
+background color and relying on background bitmap). Also there are
+going to be multiple styles in a layout and it is not obvious which to
+choose.
 
-I like this generic approach very much.  And as you said, in 
-non-straightforward disk layouts, the responsibility of finding the 
-appropriate path to access a given partition is left to the user.
+Thanks
 
-In all generality, the links between labels is a graph, for instance in 
-your example above, the two occurrences of msdos1 could be the same 
-partition.  How does the probing code work regarding this?  Does 
-partition_iterate terminate if the graph has cycles?
-
-Grégoire
+Michal
 
 
