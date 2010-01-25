@@ -1,42 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NZLyG-0003Hk-Gk
-	for mharc-grub-devel@gnu.org; Mon, 25 Jan 2010 05:15:00 -0500
+	id 1NZMOr-0006im-M9
+	for mharc-grub-devel@gnu.org; Mon, 25 Jan 2010 05:42:29 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NZLyE-0003HV-3i
-	for grub-devel@gnu.org; Mon, 25 Jan 2010 05:14:58 -0500
+	id 1NZMOo-0006he-2K
+	for grub-devel@gnu.org; Mon, 25 Jan 2010 05:42:26 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NZLy8-0003HG-2s
-	for grub-devel@gnu.org; Mon, 25 Jan 2010 05:14:56 -0500
-Received: from [199.232.76.173] (port=55348 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NZLy7-0003HD-Qq
-	for grub-devel@gnu.org; Mon, 25 Jan 2010 05:14:51 -0500
-Received: from smarthost01.mail.zen.net.uk ([212.23.3.140]:41779)
+	id 1NZMOn-0006hE-64
+	for grub-devel@gnu.org; Mon, 25 Jan 2010 05:42:25 -0500
+Received: from [199.232.76.173] (port=35182 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NZMOm-0006h6-Vi
+	for grub-devel@gnu.org; Mon, 25 Jan 2010 05:42:25 -0500
+Received: from qw-out-1920.google.com ([74.125.92.146]:15191)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <cjwatson@ubuntu.com>) id 1NZLy7-0001nz-E5
-	for grub-devel@gnu.org; Mon, 25 Jan 2010 05:14:51 -0500
-Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost01.mail.zen.net.uk with esmtp (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>) id 1NZLy3-0007s7-NL
-	for grub-devel@gnu.org; Mon, 25 Jan 2010 10:14:47 +0000
-Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
-	(Debian)) for grub-devel@gnu.org
-	id 1NZLy3-0006cA-00; Mon, 25 Jan 2010 10:14:47 +0000
-Date: Mon, 25 Jan 2010 10:14:46 +0000
-From: Colin Watson <cjwatson@ubuntu.com>
-To: grub-devel@gnu.org
-Message-ID: <20100125101446.GG6676@riva.ucam.org>
-References: <201001182117.41329.szymon@janc.net.pl>
-	<20100118205508.GX5847@riva.ucam.org>
-	<201001202250.25774.szymon@janc.net.pl>
-	<20100125075533.GG13584@thorin>
+	(envelope-from <bvk.groups@gmail.com>) id 1NZMOm-0006It-N1
+	for grub-devel@gnu.org; Mon, 25 Jan 2010 05:42:24 -0500
+Received: by qw-out-1920.google.com with SMTP id 9so68606qwj.24
+	for <grub-devel@gnu.org>; Mon, 25 Jan 2010 02:42:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=uNancShYl+X4XemGz4ZqpI4jTtQfcc8sOxqeiGBUJ00=;
+	b=l0HDpkggrI4yU+K7pL8RK/fQOcfVa0ejHwPGmaOfrxTYpi3Qpn9NGZnNJu61ml5rxM
+	tFbh0jYnkJrvYjA+Apg4ZwHuIhj0FiGzEzLSx/KI8QMG/d/1cyTwmiIAha+/notd0AOZ
+	1VUk2Mp6m92qs+KFabvG43yIbs4GKqnRu7bN4=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=c7ogYiWmwY9whrW7pM5U5ysr9Vn5dTzpsxnrGlgo4e+u6cLimPsX5ZrgVcj2ZnIGco
+	la8gBufa1Y0TtIAPVR+5sxQH0jKzDG+0NMJ40q0qISHfSMd62CnPWhL61I3fimjgWpl6
+	TFasD1qP+jeXv0FzqcS5VfElK5i8VGTGhex90=
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20100125075533.GG13584@thorin>
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Originating-Smarthost01-IP: [82.69.40.219]
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] make 'sleep --interruptible 0' interruptible
+Received: by 10.220.122.68 with SMTP id k4mr385483vcr.6.1264416143138; Mon, 25 
+	Jan 2010 02:42:23 -0800 (PST)
+In-Reply-To: <20100125075722.GH13584@thorin>
+References: <d019d53c1001180745g7deb2d02n51b371b0f2b6d5d@mail.gmail.com>
+	<d019d53c1001222109p3237329an85dfceeb2824d115@mail.gmail.com>
+	<20100125075722.GH13584@thorin>
+Date: Mon, 25 Jan 2010 16:12:23 +0530
+Message-ID: <d019d53c1001250242h4879f773p8cd42f502ed8e035@mail.gmail.com>
+From: BVK Chaitanya <bvk.groups@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] [RESEND] GRUB script lexer rewrite using flex
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,59 +57,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 25 Jan 2010 10:14:58 -0000
+X-List-Received-Date: Mon, 25 Jan 2010 10:42:26 -0000
 
-On Mon, Jan 25, 2010 at 08:55:33AM +0100, Robert Millan wrote:
-> On Wed, Jan 20, 2010 at 10:50:25PM +0100, Szymon Janc wrote:
-> > Colin Watson wrote:
-> > > On the PC architecture, you can't check for Escape without having some
-> > > kind of delay.  Only modifier keys can be checked instantaneously.
-> > > 
-> > > http://bazaar.launchpad.net/~ubuntu-core-dev/ubuntu/lucid/grub2/lucid/annot
-> > > ate/head%3A/debian/patches/951_sleep_shift.diff has an alternative patch
-> > >  which may be helpful, and links to previous discussions.
-> > 
-> > Hmm now I see that this trivial case is no so trivial at all. Yet it would be 
-> > nice to have unified sollution for GRUB_HIDDEN_TIMEOUT.
-> > 
-> > Maybe extra command especially for user interactivity? It would combine 
-> > functionality of sleep and keystatus without need to worry about restrictions 
-> > mentioned in previous discussion.
-> > I know that this is somewhat redundant but it looks like it would be very hard 
-> > for 'clean' solution.
-> 
-> We're going to migrate to hardware drivers (at_keyboard / usb_keyboard) in the
-> near future.  I guess this resolves the stated problem, so I wouldn't invest a
-> lot of effort in finding other solutions to it.
+On Mon, Jan 25, 2010 at 1:27 PM, Robert Millan <rmh@aybabtu.com> wrote:
+> On Sat, Jan 23, 2010 at 10:39:47AM +0530, BVK Chaitanya wrote:
+>> Attached is the updated patch with changes as per review comments (by
+>> phcoder). =A0With these changes sh.mod file size is reduced from 38K to
+>> 28K :-)
+>
+> Very nice! =A0But I thought the flex-based rewrite would involve some siz=
+e
+> increase. =A0Has this changed, or I'm missing something?
+>
 
-If anything, at_keyboard currently makes the problem worse.
+Yes, original non-flex lexer was only 15K.  So we still have around
+15K increase.
 
-The reason we can tell instantaneously whether a modifier key is held
-down is that the BIOS remembers that state and exposes it in a magic
-memory location.  For other keys, we just get make and break keycodes
-when those keys are pressed and released respectively.  at_keyboard
-deals with modifiers by tracking make and break keycodes, but this does
-not cope with the case where a modifier key was held down when GRUB
-starts.  In the case of a very short timeout, it is much more common for
-a modifier key to be already held down when GRUB starts (i.e. user
-presses the power button and then leans on Shift until something
-happens), rather than the user managing to press the modifier key in
-just the right window of time.
+First flex-lexer version resulted in 38K, but after implementing code
+review suggestions, it came down to 28K.  I guess the reason might be
+because I replaced some macros with functions.
 
-I think that, on BIOS systems, at_keyboard should "import" the state of
-modifier keys from the BIOS when it starts up, and then track make and
-break keycodes from then on.  That would deal with the regression from
-the BIOS-based driver, at the cost of reintroducing a small dependency
-on the BIOS (but it would just be at startup time and would consist only
-of checking a memory location).
 
-Either way, it's still not possible to check for non-modifier keys
-without having some kind of delay, since the BIOS hasn't tracked those
-keys from system startup for us, so the stated problem still stands.  As
-far as I know, this problem is simply insoluble in GRUB on BIOS-based
-systems.  (The problem isn't unique to BIOS either.)
 
--- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+--=20
+bvk.chaitanya
 
 
