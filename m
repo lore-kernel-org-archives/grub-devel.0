@@ -1,33 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NZMWM-00048I-FZ
-	for mharc-grub-devel@gnu.org; Mon, 25 Jan 2010 05:50:14 -0500
+	id 1NZOtw-0000dD-UQ
+	for mharc-grub-devel@gnu.org; Mon, 25 Jan 2010 08:22:44 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NZMWI-00042u-6u
-	for grub-devel@gnu.org; Mon, 25 Jan 2010 05:50:10 -0500
+	id 1NZOtu-0000cj-ME
+	for grub-devel@gnu.org; Mon, 25 Jan 2010 08:22:42 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NZMWD-0003y8-Kj
-	for grub-devel@gnu.org; Mon, 25 Jan 2010 05:50:09 -0500
-Received: from [199.232.76.173] (port=46388 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NZMWD-0003xi-BN
-	for grub-devel@gnu.org; Mon, 25 Jan 2010 05:50:05 -0500
-Received: from smtpout01s1.x-echo.com ([193.252.149.37]:59808)
+	id 1NZOtq-0000aN-AV
+	for grub-devel@gnu.org; Mon, 25 Jan 2010 08:22:42 -0500
+Received: from [199.232.76.173] (port=42819 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NZOtq-0000aH-1Z
+	for grub-devel@gnu.org; Mon, 25 Jan 2010 08:22:38 -0500
+Received: from mail-bw0-f219.google.com ([209.85.218.219]:33330)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <blusseau@zetam.org>) id 1NZMWC-00071i-SV
-	for grub-devel@gnu.org; Mon, 25 Jan 2010 05:50:05 -0500
-Message-ID: <4B5D771E.2040609@zetam.org>
-Date: Mon, 25 Jan 2010 11:49:02 +0100
-From: Yves Blusseau <blusseau@zetam.org>
-User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; fr;
-	rv:1.9.1.5) Gecko/20091204 Lightning/1.0b2pre Thunderbird/3.0
+	(envelope-from <skodabenz@gmail.com>) id 1NZOtp-0003OJ-Aa
+	for grub-devel@gnu.org; Mon, 25 Jan 2010 08:22:37 -0500
+Received: by bwz19 with SMTP id 19so2682686bwz.8
+	for <grub-devel@gnu.org>; Mon, 25 Jan 2010 05:22:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:from:date:message-id
+	:subject:to:content-type;
+	bh=6MHNrfNOnzhoUclieIufvEjwLQs+HTDiKtjkxmIwdBM=;
+	b=pZ67LOC1WOnjDDq+zoD0jTDPjsOpthdB5eAEpjbU+2GOAu76XhBgXAGvX4cx4ypjbF
+	GBOw2IcQzVu5fsGWUT+GtK+PwNASF6ZH7Fz/Epf6qBTlYZZbpAuelPpnjHMerjAtH7Kr
+	Gvi5Ypv1ZhoK0I5lQldwjHuE1UzCbLIi0ZIWA=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:from:date:message-id:subject:to:content-type;
+	b=wlY7j1uGGuB7L8CaoRqNOU9ATvmPW4s3rzaPnL2W8S3hOyttvlQLS8Fh1X5Ie67dn9
+	78lDFCzrTruA70iR9pOWoUnEXysO0+s5wMqR4/gxdjy5uJQvBGJzMf0E5GgtJTOLy38C
+	apfam8ASzR/OEgAc+EHW2LTO1+2JwTfbaba3s=
 MIME-Version: 1.0
+Received: by 10.204.34.143 with SMTP id l15mr398539bkd.169.1264425756139; Mon, 
+	25 Jan 2010 05:22:36 -0800 (PST)
+From: "KESHAV P.R." <skodabenz@gmail.com>
+Date: Mon, 25 Jan 2010 18:52:16 +0530
+Message-ID: <3c6a49541001250522m3ae8370fp6efaf8cba788a59e@mail.gmail.com>
 To: grub-devel@gnu.org
-References: <4B5D6A18.2040204@gmail.com>
-In-Reply-To: <4B5D6A18.2040204@gmail.com>
-Content-Type: multipart/signed; protocol="application/pkcs7-signature";
-	micalg=sha1; boundary="------------ms080009080708030408010709"
-X-AV-Checked: ClamAV using ClamSMTP
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] Fix use of ENABLE_NLS (which is not always defined)
+Content-Type: multipart/alternative; boundary=000325555b560a21ac047dfd10c6
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: Changes in GRUB help
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -40,93 +50,84 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 25 Jan 2010 10:50:10 -0000
+X-List-Received-Date: Mon, 25 Jan 2010 13:22:42 -0000
 
-This is a cryptographically signed message in MIME format.
+--000325555b560a21ac047dfd10c6
+Content-Type: text/plain; charset=UTF-8
 
---------------ms080009080708030408010709
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+>
+> Date: Mon, 25 Jan 2010 09:08:45 +0100
+> From: Robert Millan <rmh@aybabtu.com>
+> Subject: Re: Changes in GRUB help
+> To: The development of GNU GRUB <grub-devel@gnu.org>
+> Message-ID: <20100125080845.GI13584@thorin>
+> Content-Type: text/plain; charset=us-ascii
+>
+> On Sun, Jan 24, 2010 at 11:15:11PM +0530, KESHAV P.R. wrote:
+> > * Add support for Fedora's initramfs (semi-patch attached) - name like
+> > initramfs-2.6.31.9-174.fc12.x86_64.img .
+>
+> Your patch looks like it ought to work;  have you tested it?
+>
+> > Please document grub-extras in grub.enbug.org website.
+>
+> You can do that if you like; it's a wiki.
+>
+> --
+> Robert Millan
+>
+
+Yes, the patch definitely works. It is part of Fedora's GRUB2 src-rpm
+package. But I changed the 10_linux.in file manually before compiling grub2.
+The strange thing is that even without any initrd line in the menuentry, the
+Fedora system boots successfully (my guess is that the Fedora's kernel
+searches for its compatible initramfs file without relying on grub or
+grub2).
+
+As for documenting grub-extras, I don't know how to use a wiki . Also please
+change the behavior of the "help" command as soon as possible. Thank you.
+
+--000325555b560a21ac047dfd10c6
+Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-Le 25/01/2010 10:53, Gr=E9goire Sutre a =E9crit :
-> ENABLE_NLS is defined in AM_GNU_GETTEXT and the documentation of this=20
-> macro [2] does not require ENABLE_NLS to be defined when gettext is=20
-> not available.  However, uses of ENABLE_NLS assume it to be defined,=20
-> which is not correct.
+<div class=3D"gmail_quote"><blockquote class=3D"gmail_quote" style=3D"margi=
+n: 0pt 0pt 0pt 0.8ex; border-left: 1px solid rgb(204, 204, 204); padding-le=
+ft: 1ex;">
+Date: Mon, 25 Jan 2010 09:08:45 +0100<br>
+From: Robert Millan &lt;<a href=3D"mailto:rmh@aybabtu.com">rmh@aybabtu.com<=
+/a>&gt;<br>
+Subject: Re: Changes in GRUB help<br>
+To: The development of GNU GRUB &lt;<a href=3D"mailto:grub-devel@gnu.org">g=
+rub-devel@gnu.org</a>&gt;<br>
+Message-ID: &lt;20100125080845.GI13584@thorin&gt;<br>
+Content-Type: text/plain; charset=3Dus-ascii<br>
+<br>
+On Sun, Jan 24, 2010 at 11:15:11PM +0530, KESHAV P.R. wrote:<br>
+&gt; * Add support for Fedora&#39;s initramfs (semi-patch attached) - name =
+like<br>
+&gt; initramfs-2.6.31.9-174.fc12.x86_64.img .<br>
+<br>
+Your patch looks like it ought to work; =C2=A0have you tested it?<br>
+<br>
+&gt; Please document grub-extras in <a href=3D"http://grub.enbug.org" targe=
+t=3D"_blank">grub.enbug.org</a> website.<br>
+<br>
+You can do that if you like; it&#39;s a wiki.<br>
+<br>
+--<br>
+Robert Millan<br></blockquote><div><br>Yes, the patch definitely works. It =
+is part of Fedora&#39;s GRUB2 src-rpm package. But I changed the <a href=3D=
+"http://10_linux.in">10_linux.in</a> file manually before compiling grub2. =
+The strange thing is that even without any initrd line in the menuentry, th=
+e Fedora system boots successfully (my guess is that the Fedora&#39;s kerne=
+l searches for its compatible initramfs file without relying on grub or gru=
+b2). <br>
 
-Seems good for me, any objections ?
+</div></div><br>As for documenting grub-extras, I don&#39;t know how to use=
+ a wiki . Also please change the behavior of the &quot;help&quot; command a=
+s soon as possible. Thank you.<br>
 
-Yves Blusseau
-
-
---------------ms080009080708030408010709
-Content-Type: application/pkcs7-signature; name="smime.p7s"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="smime.p7s"
-Content-Description: S/MIME Cryptographic Signature
-
-MIAGCSqGSIb3DQEHAqCAMIACAQExCzAJBgUrDgMCGgUAMIAGCSqGSIb3DQEHAQAAoIIJTzCC
-AwIwggJroAMCAQICEAMAOQUZKD6tTRh30DfkC/0wDQYJKoZIhvcNAQEFBQAwYjELMAkGA1UE
-BhMCWkExJTAjBgNVBAoTHFRoYXd0ZSBDb25zdWx0aW5nIChQdHkpIEx0ZC4xLDAqBgNVBAMT
-I1RoYXd0ZSBQZXJzb25hbCBGcmVlbWFpbCBJc3N1aW5nIENBMB4XDTA5MDQxNDEzMzA0NloX
-DTEwMDQxNDEzMzA0NlowRDEfMB0GA1UEAxMWVGhhd3RlIEZyZWVtYWlsIE1lbWJlcjEhMB8G
-CSqGSIb3DQEJARYSYmx1c3NlYXVAemV0YW0ub3JnMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A
-MIIBCgKCAQEAnHsh2NH/5qb24DH07hhK/dO+to+NYeISv+Bv09Jlwk2yVKfBGjBAsk/o0cGt
-eMjrS+8XuxmhRavOkZRq05eg7jIxj/goVYk77OAVpHwbrvGF50QZdToe7WosgzKmp0Kj1CRs
-xRETiCr37Z82EaHi7UriR7lh9sAcjdBLBK/esI84BITMj1X0hwninr5z+aQJhxxK3LNzV5ak
-LMTCHhjm3zbDfy23FdQd38zlZZF7BX8DLjMopYQHrMy0dW9jG3wK56+Y1KerpxFKaaF6Vbe7
-d3qw1T+L6p+MPLkSo+gMpXR9XsVonYLw+ci/Rye+b48p1/BLd8dPFj8FzfyS9z4KuQIDAQAB
-o1MwUTAPBgNVHQ8BAf8EBQMDB/mAMBEGCWCGSAGG+EIBAQQEAwIFoDAdBgNVHREEFjAUgRJi
-bHVzc2VhdUB6ZXRhbS5vcmcwDAYDVR0TAQH/BAIwADANBgkqhkiG9w0BAQUFAAOBgQA0MvI4
-LNOjcHDzAEPfF/8lnh92rvTwF1kUFrKSVWRaZRNwGoVqnFf8xVZdFbzslKj2pJnU1jBxHhnz
-1HxbmRXU0eUloZktCPfcKy+EMnQa5bvMMH3NaKdoAsj6fabJIqRMRs6kr/4hnYY6V6U6fhja
-z8UMueP4Ru/v6zncwMmfpTCCAwIwggJroAMCAQICEAMAOQUZKD6tTRh30DfkC/0wDQYJKoZI
-hvcNAQEFBQAwYjELMAkGA1UEBhMCWkExJTAjBgNVBAoTHFRoYXd0ZSBDb25zdWx0aW5nIChQ
-dHkpIEx0ZC4xLDAqBgNVBAMTI1RoYXd0ZSBQZXJzb25hbCBGcmVlbWFpbCBJc3N1aW5nIENB
-MB4XDTA5MDQxNDEzMzA0NloXDTEwMDQxNDEzMzA0NlowRDEfMB0GA1UEAxMWVGhhd3RlIEZy
-ZWVtYWlsIE1lbWJlcjEhMB8GCSqGSIb3DQEJARYSYmx1c3NlYXVAemV0YW0ub3JnMIIBIjAN
-BgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAnHsh2NH/5qb24DH07hhK/dO+to+NYeISv+Bv
-09Jlwk2yVKfBGjBAsk/o0cGteMjrS+8XuxmhRavOkZRq05eg7jIxj/goVYk77OAVpHwbrvGF
-50QZdToe7WosgzKmp0Kj1CRsxRETiCr37Z82EaHi7UriR7lh9sAcjdBLBK/esI84BITMj1X0
-hwninr5z+aQJhxxK3LNzV5akLMTCHhjm3zbDfy23FdQd38zlZZF7BX8DLjMopYQHrMy0dW9j
-G3wK56+Y1KerpxFKaaF6Vbe7d3qw1T+L6p+MPLkSo+gMpXR9XsVonYLw+ci/Rye+b48p1/BL
-d8dPFj8FzfyS9z4KuQIDAQABo1MwUTAPBgNVHQ8BAf8EBQMDB/mAMBEGCWCGSAGG+EIBAQQE
-AwIFoDAdBgNVHREEFjAUgRJibHVzc2VhdUB6ZXRhbS5vcmcwDAYDVR0TAQH/BAIwADANBgkq
-hkiG9w0BAQUFAAOBgQA0MvI4LNOjcHDzAEPfF/8lnh92rvTwF1kUFrKSVWRaZRNwGoVqnFf8
-xVZdFbzslKj2pJnU1jBxHhnz1HxbmRXU0eUloZktCPfcKy+EMnQa5bvMMH3NaKdoAsj6fabJ
-IqRMRs6kr/4hnYY6V6U6fhjaz8UMueP4Ru/v6zncwMmfpTCCAz8wggKooAMCAQICAQ0wDQYJ
-KoZIhvcNAQEFBQAwgdExCzAJBgNVBAYTAlpBMRUwEwYDVQQIEwxXZXN0ZXJuIENhcGUxEjAQ
-BgNVBAcTCUNhcGUgVG93bjEaMBgGA1UEChMRVGhhd3RlIENvbnN1bHRpbmcxKDAmBgNVBAsT
-H0NlcnRpZmljYXRpb24gU2VydmljZXMgRGl2aXNpb24xJDAiBgNVBAMTG1RoYXd0ZSBQZXJz
-b25hbCBGcmVlbWFpbCBDQTErMCkGCSqGSIb3DQEJARYccGVyc29uYWwtZnJlZW1haWxAdGhh
-d3RlLmNvbTAeFw0wMzA3MTcwMDAwMDBaFw0xMzA3MTYyMzU5NTlaMGIxCzAJBgNVBAYTAlpB
-MSUwIwYDVQQKExxUaGF3dGUgQ29uc3VsdGluZyAoUHR5KSBMdGQuMSwwKgYDVQQDEyNUaGF3
-dGUgUGVyc29uYWwgRnJlZW1haWwgSXNzdWluZyBDQTCBnzANBgkqhkiG9w0BAQEFAAOBjQAw
-gYkCgYEAxKY8VXNV+065yplaHmjAdQRwnd/p/6Me7L3N9VvyGna9fww6YfK/Uc4B1OVQCjDX
-AmNaLIkVcI7dyfArhVqqP3FWy688Cwfn8R+RNiQqE88r1fOCdz0Dviv+uxg+B79AgAJk16em
-u59l0cUqVIUPSAR/p7bRPGEEQB5kGXJgt/sCAwEAAaOBlDCBkTASBgNVHRMBAf8ECDAGAQH/
-AgEAMEMGA1UdHwQ8MDowOKA2oDSGMmh0dHA6Ly9jcmwudGhhd3RlLmNvbS9UaGF3dGVQZXJz
-b25hbEZyZWVtYWlsQ0EuY3JsMAsGA1UdDwQEAwIBBjApBgNVHREEIjAgpB4wHDEaMBgGA1UE
-AxMRUHJpdmF0ZUxhYmVsMi0xMzgwDQYJKoZIhvcNAQEFBQADgYEASIzRUIPqCy7MDaNmrGcP
-f6+svsIXoUOWlJ1/TCG4+DYfqi2fNi/A9BxQIJNwPP2t4WFiw9k6GX6EsZkbAMUaC4J0niVQ
-lGLH2ydxVyWN3amcOY6MIE9lX5Xa9/eH1sYITq726jTlEBpbNU1341YheILcIRk13iSx0x1G
-/11fZU8xggNxMIIDbQIBATB2MGIxCzAJBgNVBAYTAlpBMSUwIwYDVQQKExxUaGF3dGUgQ29u
-c3VsdGluZyAoUHR5KSBMdGQuMSwwKgYDVQQDEyNUaGF3dGUgUGVyc29uYWwgRnJlZW1haWwg
-SXNzdWluZyBDQQIQAwA5BRkoPq1NGHfQN+QL/TAJBgUrDgMCGgUAoIIB0DAYBgkqhkiG9w0B
-CQMxCwYJKoZIhvcNAQcBMBwGCSqGSIb3DQEJBTEPFw0xMDAxMjUxMDQ5MDJaMCMGCSqGSIb3
-DQEJBDEWBBQVXyBq2nx/Mfca6Et6mVwag5GhvjBfBgkqhkiG9w0BCQ8xUjBQMAsGCWCGSAFl
-AwQBAjAKBggqhkiG9w0DBzAOBggqhkiG9w0DAgICAIAwDQYIKoZIhvcNAwICAUAwBwYFKw4D
-AgcwDQYIKoZIhvcNAwICASgwgYUGCSsGAQQBgjcQBDF4MHYwYjELMAkGA1UEBhMCWkExJTAj
-BgNVBAoTHFRoYXd0ZSBDb25zdWx0aW5nIChQdHkpIEx0ZC4xLDAqBgNVBAMTI1RoYXd0ZSBQ
-ZXJzb25hbCBGcmVlbWFpbCBJc3N1aW5nIENBAhADADkFGSg+rU0Yd9A35Av9MIGHBgsqhkiG
-9w0BCRACCzF4oHYwYjELMAkGA1UEBhMCWkExJTAjBgNVBAoTHFRoYXd0ZSBDb25zdWx0aW5n
-IChQdHkpIEx0ZC4xLDAqBgNVBAMTI1RoYXd0ZSBQZXJzb25hbCBGcmVlbWFpbCBJc3N1aW5n
-IENBAhADADkFGSg+rU0Yd9A35Av9MA0GCSqGSIb3DQEBAQUABIIBAFHyo2mXq6oUdDJm+WcG
-Df4KuIKgoNiHSDdbiocKZw69w14iDgTsOHiK/Si5DIjSCzja9crTQ7sKsUToeh4/bw7qsLgT
-t7EJShBOj+4rY206hgDWm0h4Bnpngp51NfP21OjrMwjGOnFOqj286rQpSEdl3/qQIqhUZD3b
-eerA4A0iBpA9wap8BNwlFq7lz6vzS6bRobvijI8mVMo522bVNFyYHAKnw+u8rKrW0nWiPA9Q
-ol0mXWqXxYyNPg9B/ClcGULEYZkTx1p7qqT3CZjni5ysmxcJONmQiEAWuDFP1YhbwMNVXoUd
-uYi27G5jEOuWrBaAvV+9L7AoEYH2QR8FLBwAAAAAAAA=
---------------ms080009080708030408010709--
+--000325555b560a21ac047dfd10c6--
 
 
