@@ -1,51 +1,57 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NZgdJ-0000Rp-G9
-	for mharc-grub-devel@gnu.org; Tue, 26 Jan 2010 03:18:45 -0500
+	id 1NZhSL-0006ql-1k
+	for mharc-grub-devel@gnu.org; Tue, 26 Jan 2010 04:11:29 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NZgdD-0000QN-UD
-	for grub-devel@gnu.org; Tue, 26 Jan 2010 03:18:40 -0500
+	id 1NZhSG-0006oR-Vd
+	for grub-devel@gnu.org; Tue, 26 Jan 2010 04:11:25 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NZgdC-0000PO-0t
-	for grub-devel@gnu.org; Tue, 26 Jan 2010 03:18:38 -0500
-Received: from [199.232.76.173] (port=60647 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NZgdB-0000PA-1u
-	for grub-devel@gnu.org; Tue, 26 Jan 2010 03:18:37 -0500
-Received: from mx20.gnu.org ([199.232.41.8]:42266)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <bvk.groups@gmail.com>)
-	id 1NZgdA-0005yB-5D
-	for grub-devel@gnu.org; Tue, 26 Jan 2010 03:18:36 -0500
-Received: from qw-out-1920.google.com ([74.125.92.145])
-	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bvk.groups@gmail.com>) id 1NZgd7-0002fs-LC
-	for grub-devel@gnu.org; Tue, 26 Jan 2010 03:18:33 -0500
-Received: by qw-out-1920.google.com with SMTP id 5so167561qwc.24
-	for <grub-devel@gnu.org>; Tue, 26 Jan 2010 00:18:31 -0800 (PST)
+	id 1NZhSC-0006m7-4p
+	for grub-devel@gnu.org; Tue, 26 Jan 2010 04:11:24 -0500
+Received: from [199.232.76.173] (port=56516 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NZhSC-0006m4-0J
+	for grub-devel@gnu.org; Tue, 26 Jan 2010 04:11:20 -0500
+Received: from mail-bw0-f215.google.com ([209.85.218.215]:54735)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <phcoder@gmail.com>) id 1NZhSB-0006Oe-IE
+	for grub-devel@gnu.org; Tue, 26 Jan 2010 04:11:19 -0500
+Received: by bwz7 with SMTP id 7so1207127bwz.26
+	for <grub-devel@gnu.org>; Tue, 26 Jan 2010 01:11:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:date:message-id:subject
-	:from:to:content-type;
-	bh=R6UJfZe+NprV+chW8BEACZxKvy0ZTrY3itgYv7nB3+k=;
-	b=j3AzvyPcYRiSJ5JtewFH4t8fva4SqqYC4/87gQBTWM+npwYc+jCYna56e00rvWIVhj
-	kW98mHQotjmPSBPQSNq44JtJj839KlANVdGcxV2OIZEmm5A8ctUkAdp9y2uvSVJY2oAl
-	ul/K/K3y/2AeujA67zO9I92Kj9tOoCvcHx3u8=
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:x-enigmail-version:content-type;
+	bh=tctWtDpAYynHWv4Y3IC4j9bvKyEaMg3PmjIG3+bb3Wo=;
+	b=IfUJmfANeNhbR/PsT34jRmhwQYj50M1pxYHqxxlRR6OEepSH32fqN+uYMm6l2TuIfO
+	jZbaGdS6da9orTf8ClSolAfEWdV1U75ModI5k4dwU3pJlt4mmsiRXjTIe6OgpAUvmV3C
+	gXtxR5TDtRVnSsLFS43+q3MCb1NzkhrE6xvWo=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:date:message-id:subject:from:to:content-type;
-	b=FZUebTtxTh5x7RRvHQC5gMRH/ArTFxRl5iIHq+ev86ugV24sY6y/V4GvpgloBbOVqZ
-	g5Byfp245JKpyT96SpanY/GWuS6Tq55TKba2sOQfd7/PTFs9uc80Cu5InlszDBoHlAK0
-	Sbj9Iwiec/afQ2sbSp09qZuYSwEFIGhqpQUJg=
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	b=BKKMGosAOGK/ZLAUnXuikHQAevrsf6UXOoq1OL1S4Dz+7926fFI97YUQGU9JZZPOup
+	MCeMxkm7deoXC0FlKSawWcqViduIPcLAwJ/PvHp9iWNjcE7wxSO2xLaHkVxHGFLlT2XN
+	AH5Ay8+1W52O56U9n6QtybJsLnNfjV0gYvucc=
+Received: by 10.204.10.9 with SMTP id n9mr654788bkn.41.1264497077877;
+	Tue, 26 Jan 2010 01:11:17 -0800 (PST)
+Received: from debian.bg45.phnet (gprs33.swisscom-mobile.ch [193.247.250.33])
+	by mx.google.com with ESMTPS id 14sm2535628bwz.13.2010.01.26.01.11.15
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Tue, 26 Jan 2010 01:11:16 -0800 (PST)
+Message-ID: <4B5EB1A5.5040200@gmail.com>
+Date: Tue, 26 Jan 2010 10:11:01 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
 MIME-Version: 1.0
-Received: by 10.220.121.168 with SMTP id h40mr1148502vcr.13.1264493911332; 
-	Tue, 26 Jan 2010 00:18:31 -0800 (PST)
-Date: Tue, 26 Jan 2010 13:48:31 +0530
-Message-ID: <d019d53c1001260018l75c981b6re9e1c3cbfcb99168@mail.gmail.com>
-From: BVK Chaitanya <bvk.groups@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary=001636d33d1367d764047e0cee29
-X-detected-operating-system: by mx20.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6,
-	seldom 2.4 (older, 4)
-Subject: [PATCH] Making parenthesis part of word;
-	fixes set root=(hd1,1) issue
+To: The development of GNU GRUB <grub-devel@gnu.org>
+References: <dd80fa511001210519t1a866220v7eb909868ae0cda7@mail.gmail.com>	<4B585690.8090602@gmail.com>
+	<1264160815.29881.61.camel@EK>
+In-Reply-To: <1264160815.29881.61.camel@EK>
+X-Enigmail-Version: 0.95.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig997A5096B81F77FD34657FBF"
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: Antialiased fonts patch.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,64 +64,89 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 26 Jan 2010 08:18:40 -0000
+X-List-Received-Date: Tue, 26 Jan 2010 09:11:25 -0000
 
---001636d33d1367d764047e0cee29
-Content-Type: text/plain; charset=ISO-8859-1
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig997A5096B81F77FD34657FBF
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi,
+Evgeny Kolesnikov wrote:
+> Here is the path for anti-aliased fonts.
+>
+>  =20
+At first I was completely against antialiasing support because of
+performance impact. But it being optional decreases the later. However
+there is one problem: your patch relies on text_layer to be RGBA8888
+which was a mistake. RGBA8888 for text layer is vastly inefficient
+especially on 16-bit framebuffer and CPUs with small cache. I had plans
+to switch it to indexed color. Do you really need 8bits and 4 aren't
+enough? If 4 are enough we could make text_layer IA44 (indexed-4 bits,
+alpha 4 bits) if you need 8 bits we can do IA88. I'm not sure which one
+is faster: firs one is more cache-efficient, second one requires less
+ALU. Are you interested in implementing this?
+> Everything my path does is:
+>
+> 1) Enriches grub-mkfont with ability to write (and debug with -vv)=20
+> pff3 (as I call it now) font format. There are 2 differences between
+> pff2 and pff3 formats: FILE magic (PFF2 becomes PFF3) and DATA block
+> entires size multiples by 8 (1bit -> 8bit). In other words PFF3 stores
+> 8-bit alpha channel instead of 1-bit.
+> And grub-mkfont will still be able to generate pff2, of course.
+>
+>  =20
+And by default grub-mkfont should generate not antialiased font for
+performance reasons. But user or theme creator can choose to use
+antialiased fonts if they wish.
+> 2) Adds pff3 format parsing and drawing ability to font.c.
+> And of course pff2 still there; actually as you can understand 95% of
+> code is reused because of such a little differences in formats.
+>
+> Drawing itself implemented pretty straightforward: on each glyph
+> drawing A channel (from glyph) and foreground color are converted to
+> RGBA buffer and then blended in RGBA_8888 mode.
+>
+> As far as I understand writing custom blitter for now will not worth it=
+
+> in terms of efficiency.
+>
+>  =20
+> When I test it I was unable to see performance difference between 1-bit=
+
+> fonts and my version. They both flickers a little.
+>
+> Files affected: /font/font.c and /util/grub-mkfont.c.
+>
+>  =20
+> -----------------------------------------------------------------------=
+-
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
 
 
-Recent lexer-rewrite merge into experimental has an issue, that it
-rejects "set root=(hd1,1)" statement (because its not valid syntax in
-BASH, which is what GRUB script was trying to emulate).  Attached
-patch fixes this issue, by treating parenthesis as valid word
-alphabets.
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
 
--- 
-bvk.chaitanya
+--------------enig997A5096B81F77FD34657FBF
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
---001636d33d1367d764047e0cee29
-Content-Type: text/plain; charset=US-ASCII; 
-	name="make-parenthesis-as-valid-word-chars.patch.txt"
-Content-Disposition: attachment; 
-	filename="make-parenthesis-as-valid-word-chars.patch.txt"
-Content-Transfer-Encoding: base64
-X-Attachment-Id: f_g4wez9ma0
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.10 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
 
-PT09IG1vZGlmaWVkIGZpbGUgJ0NoYW5nZUxvZy5sZXhlci1yZXdyaXRlJwotLS0gQ2hhbmdlTG9n
-LmxleGVyLXJld3JpdGUJMjAxMC0wMS0yMiAxMzozNzoyNyArMDAwMAorKysgQ2hhbmdlTG9nLmxl
-eGVyLXJld3JpdGUJMjAxMC0wMS0yNSAxNjozMDozOCArMDAwMApAQCAtMSwzICsxLDggQEAKKzIw
-MTAtMDEtMjUgIEJWSyBDaGFpdGFueWEgIDxidmsuZ3JvdXBzQGdtYWlsLmNvbT4KKworCSogc2Ny
-aXB0L3l5bGV4Lmw6IEFjY2VwdCBwYXJlbnRoZXNpcyBhcyBwYXJ0IG9mIHdvcmQuCisJKiBzY3Jp
-cHQvcGFyc2VyLnk6IFJlbW92ZSBHUlVCX1BBUlNFUl9UT0tFTl97TFBBUixSUEFSfSB0b2tlbnMu
-CisKIDIwMTAtMDEtMTAgIEJWSyBDaGFpdGFueWEgIDxidmsuZ3JvdXBzQGdtYWlsLmNvbT4KIAog
-CSogY29uZi9hbnktZW11LnJtazogQnVpbGQgcnVsZSB1cGRhdGVzLgoKPT09IG1vZGlmaWVkIGZp
-bGUgJ3NjcmlwdC9wYXJzZXIueScKLS0tIHNjcmlwdC9wYXJzZXIueQkyMDEwLTAxLTIzIDA0OjQ2
-OjA1ICswMDAwCisrKyBzY3JpcHQvcGFyc2VyLnkJMjAxMC0wMS0yNSAxNDozNzozMyArMDAwMApA
-QCAtNDUsOCArNDUsNiBAQAogJXRva2VuIEdSVUJfUEFSU0VSX1RPS0VOX1BJUEUgICAgInwiCiAl
-dG9rZW4gR1JVQl9QQVJTRVJfVE9LRU5fQU1QICAgICAiJiIKICV0b2tlbiBHUlVCX1BBUlNFUl9U
-T0tFTl9TRU1JICAgICI7IgotJXRva2VuIEdSVUJfUEFSU0VSX1RPS0VOX0xQQVIgICAgIigiCi0l
-dG9rZW4gR1JVQl9QQVJTRVJfVE9LRU5fUlBBUiAgICAiKSIKICV0b2tlbiBHUlVCX1BBUlNFUl9U
-T0tFTl9MQlIgICAgICJ7IgogJXRva2VuIEdSVUJfUEFSU0VSX1RPS0VOX1JCUiAgICAgIn0iCiAl
-dG9rZW4gR1JVQl9QQVJTRVJfVE9LRU5fTk9UICAgICAiISIKCj09PSBtb2RpZmllZCBmaWxlICdz
-Y3JpcHQveXlsZXgubCcKLS0tIHNjcmlwdC95eWxleC5sCTIwMTAtMDEtMjMgMDQ6NDQ6MzIgKzAw
-MDAKKysrIHNjcmlwdC95eWxleC5sCTIwMTAtMDEtMjUgMTQ6MzI6MTAgKzAwMDAKQEAgLTEyOCw3
-ICsxMjgsNyBAQAogQkxBTksgICAgICAgICAgIFsgXHRdCiBDT01NRU5UICAgICAgICAgXlsgXHRd
-KiMuKiQKIAotQ0hBUiAgICAgICAgICAgIFtefCYkOygpPD4gXHRcblwnXCJcXF0KK0NIQVIgICAg
-ICAgICAgICBbXnwmJDs8PiBcdFxuXCdcIlxcXQogRElHSVRTICAgICAgICAgIFtbOmRpZ2l0Ol1d
-KwogTkFNRSAgICAgICAgICAgIFtbOmFscGhhOl1fXVtbOmFsbnVtOl1bOmRpZ2l0Ol1fXSoKIApA
-QCAtMTU3LDggKzE1Nyw2IEBACiAifCIgICAgICAgICAgICAgeyBSRUNPUkQ7IHJldHVybiBHUlVC
-X1BBUlNFUl9UT0tFTl9QSVBFOyAgICB9CiAiJiIgICAgICAgICAgICAgeyBSRUNPUkQ7IHJldHVy
-biBHUlVCX1BBUlNFUl9UT0tFTl9BTVA7ICAgICB9CiAiOyIgICAgICAgICAgICAgeyBSRUNPUkQ7
-IHJldHVybiBHUlVCX1BBUlNFUl9UT0tFTl9TRU1JOyAgICB9Ci0iKCIgICAgICAgICAgICAgeyBS
-RUNPUkQ7IHJldHVybiBHUlVCX1BBUlNFUl9UT0tFTl9MUEFSOyAgICB9Ci0iKSIgICAgICAgICAg
-ICAgeyBSRUNPUkQ7IHJldHVybiBHUlVCX1BBUlNFUl9UT0tFTl9SUEFSOyAgICB9CiAiPCIgICAg
-ICAgICAgICAgeyBSRUNPUkQ7IHJldHVybiBHUlVCX1BBUlNFUl9UT0tFTl9MVDsgICAgICB9CiAi
-PiIgICAgICAgICAgICAgeyBSRUNPUkQ7IHJldHVybiBHUlVCX1BBUlNFUl9UT0tFTl9HVDsgICAg
-ICB9CiAKCg==
---001636d33d1367d764047e0cee29--
+iF4EAREKAAYFAktesa8ACgkQNak7dOguQgleZAD/e5JICTYv1BLX9cfoXveL4TOQ
+OyVQFk0wZTq0yVnYvrkA/3Dmsb4q9lljFkumsO27JRRq3tfKjBmgzXHUoui8IvLq
+=MeR9
+-----END PGP SIGNATURE-----
+
+--------------enig997A5096B81F77FD34657FBF--
 
 
