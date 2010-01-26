@@ -1,48 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NZplV-0000u0-Py
-	for mharc-grub-devel@gnu.org; Tue, 26 Jan 2010 13:03:49 -0500
+	id 1NZrKj-0008Sz-Cf
+	for mharc-grub-devel@gnu.org; Tue, 26 Jan 2010 14:44:17 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NZplT-0000oW-7w
-	for grub-devel@gnu.org; Tue, 26 Jan 2010 13:03:47 -0500
+	id 1NZrKh-0008QZ-Fz
+	for grub-devel@gnu.org; Tue, 26 Jan 2010 14:44:15 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NZplO-0000fY-Mg
-	for grub-devel@gnu.org; Tue, 26 Jan 2010 13:03:46 -0500
-Received: from [199.232.76.173] (port=45129 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NZplO-0000fI-Gc
-	for grub-devel@gnu.org; Tue, 26 Jan 2010 13:03:42 -0500
-Received: from sca-es-mail-1.sun.com ([192.18.43.132]:37398)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24) (Exim 4.60)
-	(envelope-from <Seth.Goldberg@Sun.COM>) id 1NZplN-0007eU-Qn
-	for grub-devel@gnu.org; Tue, 26 Jan 2010 13:03:42 -0500
-Received: from fe-sfbay-09.sun.com ([192.18.43.129])
-	by sca-es-mail-1.sun.com (8.13.7+Sun/8.12.9) with ESMTP id
-	o0QI3dlD013031
-	for <grub-devel@gnu.org>; Tue, 26 Jan 2010 10:03:39 -0800 (PST)
-MIME-version: 1.0
-Content-transfer-encoding: 7BIT
-Content-type: text/plain; CHARSET=US-ASCII; delsp=yes; format=flowed
-Received: from conversion-daemon.fe-sfbay-09.sun.com by fe-sfbay-09.sun.com
-	(Sun Java(tm) System Messaging Server 7u2-7.04 64bit (built Jul 2
-	2009))
-	id <0KWV00E007FSRF00@fe-sfbay-09.sun.com> for grub-devel@gnu.org; Tue,
-	26 Jan 2010 10:03:39 -0800 (PST)
-Received: from [192.168.253.2]
-	(65-37-57-130.nrp4fair.roc.ny.frontiernet.net [65.37.57.130])
-	by fe-sfbay-09.sun.com
-	(Sun Java(tm) System Messaging Server 7u2-7.04 64bit (built Jul 2
-	2009)) with ESMTPSA id <0KWV00HCK8TINMB0@fe-sfbay-09.sun.com> for
-	grub-devel@gnu.org; Tue, 26 Jan 2010 10:03:21 -0800 (PST)
-Date: Tue, 26 Jan 2010 13:03:17 -0500
-From: Seth Goldberg <Seth.Goldberg@Sun.COM>
-In-reply-to: <20100126170818.GA30854@thorin>
-Sender: Seth.Goldberg@Sun.COM
+	id 1NZrKc-0008JF-BP
+	for grub-devel@gnu.org; Tue, 26 Jan 2010 14:44:14 -0500
+Received: from [199.232.76.173] (port=49490 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NZrKc-0008J3-5k
+	for grub-devel@gnu.org; Tue, 26 Jan 2010 14:44:10 -0500
+Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:56978
+	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <carles@pina.cat>) id 1NZrKb-0002r5-K7
+	for grub-devel@gnu.org; Tue, 26 Jan 2010 14:44:09 -0500
+Received: from pinux (unknown [82.45.164.87])
+	by mail.pina.cat (Postfix) with ESMTPA id 23D97288F305F
+	for <grub-devel@gnu.org>; Tue, 26 Jan 2010 20:44:08 +0100 (CET)
+Received: by pinux (Postfix, from userid 1000)
+	id 3427027CA4; Tue, 26 Jan 2010 19:44:07 +0000 (GMT)
+Date: Tue, 26 Jan 2010 19:44:07 +0000
+From: Carles Pina i Estany <carles@pina.cat>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-id: <B7CCE83A-09B9-44C7-AAB4-C44912D288EC@sun.com>
-X-Mailer: iPhone Mail (7D11)
-References: <20100126170818.GA30854@thorin>
-X-detected-operating-system: by monty-python.gnu.org: Solaris 10 (beta)
-Subject: Re: PXE directory listing incorrectly reported as "success"
+Message-ID: <20100126194407.GB31591@pina.cat>
+References: <dd80fa511001210519t1a866220v7eb909868ae0cda7@mail.gmail.com>
+	<4B585690.8090602@gmail.com> <1264160815.29881.61.camel@EK>
+	<4B5EB1A5.5040200@gmail.com> <1264500247.3195.22.camel@EK>
+	<4B5ED93A.4040000@gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <4B5ED93A.4040000@gmail.com>
+User-Agent: Mutt/1.5.20 (2009-06-14)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: Antialiased fonts patch.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,47 +46,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 26 Jan 2010 18:03:47 -0000
+X-List-Received-Date: Tue, 26 Jan 2010 19:44:16 -0000
 
 
-  How about returning one entry named 'pxe/tftp doesn't support  
-directory listing' :).
+Hi,
 
-   --S
+On Jan/26/2010, Vladimir '??-coder/phcoder' Serbinenko wrote:
+> Evgeny Kolesnikov wrote:
 
-On Jan 26, 2010, at 12:08 PM, Robert Millan <rmh@aybabtu.com> wrote:
+> > So I can suggest to make division: 1-bit & indexed text layer vs
+> > 8(32)-bit & RGBA layer. First is for speed, second (and third) 
+> > is for beauty 
+> Splitting speed/niceness is ok as long as they share most of the code
+> and "speed" is default.
 
->
-> Hi,
->
-> It appears that directory listing isn't supported by TFTP protocol (so
-> says our wiki).
->
-> Our pxe.c implements grub_pxefs_dir() as a dummy stub that returns
-> GRUB_ERR_NONE.  This is obviously wrong, as it prevents the user from
-> noticing that there was a problem, and silently reports an "empty"
-> directory.  Instead, it should call grub_error ().
->
-> Unfortunately, kern/fs.c relies on grub_pxefs_dir() returning
-> GRUB_ERR_NONE in order to consider probing to be succesful.  If pxe
-> returned an error, it wouldn't be considered a valid filesystem by
-> the kernel.
->
-> So I'm wondering, what would be a good solution to this?  We could add
-> a proper probe() function and switch all filesystems to it, but only
-> for the benefit of pxe it seems a bit overkill.
->
-> Does someone have a better idea?
->
-> -- 
-> Robert Millan
->
->  "Be the change you want to see in the world" -- Gandhi
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
+how much slower would be? (just for curiosity). 10 ms per screen or 20
+seconds?
+
+> Perhaps we can have a variable:
+> set i_want_to_waste_time_in_booter=yes
+
+I suggest "set i_want_high_quality_fonts=yes" (well, withought i_want).
+I would say that mainly everybody knows that "high quality something"
+usually has some payback.
+
+> But before we can go to such length for beauty we would need native
+> drivers first. No matter how you antialias if VBE accepts only
+> 1024x768 which is stretched to 1280x800, it won't have any effect.
+> Hence you need to port native drivers to grub.
+
+I understand and agree.
+
+-- 
+Carles Pina i Estany
+	http://pinux.info
 
 
