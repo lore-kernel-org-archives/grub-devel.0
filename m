@@ -1,52 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NZYVB-0003Uy-RM
-	for mharc-grub-devel@gnu.org; Mon, 25 Jan 2010 18:37:49 -0500
+	id 1NZc5k-0004xm-Cl
+	for mharc-grub-devel@gnu.org; Mon, 25 Jan 2010 22:27:48 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NZYV9-0003Tf-UT
-	for grub-devel@gnu.org; Mon, 25 Jan 2010 18:37:47 -0500
+	id 1NZc5i-0004wR-6O
+	for grub-devel@gnu.org; Mon, 25 Jan 2010 22:27:46 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NZYV5-0003Q1-Fs
-	for grub-devel@gnu.org; Mon, 25 Jan 2010 18:37:47 -0500
-Received: from [199.232.76.173] (port=44149 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NZYV5-0003Pv-Bk
-	for grub-devel@gnu.org; Mon, 25 Jan 2010 18:37:43 -0500
-Received: from mail-ew0-f224.google.com ([209.85.219.224]:45190)
+	id 1NZc5d-0004vi-Qs
+	for grub-devel@gnu.org; Mon, 25 Jan 2010 22:27:45 -0500
+Received: from [199.232.76.173] (port=47938 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NZc5d-0004vc-KO
+	for grub-devel@gnu.org; Mon, 25 Jan 2010 22:27:41 -0500
+Received: from mail-fx0-f216.google.com ([209.85.220.216]:63583)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <gregoire.sutre@gmail.com>) id 1NZYV4-0005zm-Us
-	for grub-devel@gnu.org; Mon, 25 Jan 2010 18:37:43 -0500
-Received: by ewy24 with SMTP id 24so4788452ewy.26
-	for <grub-devel@gnu.org>; Mon, 25 Jan 2010 15:37:42 -0800 (PST)
+	(envelope-from <richardvoigt@gmail.com>) id 1NZc5d-0007er-9K
+	for grub-devel@gnu.org; Mon, 25 Jan 2010 22:27:41 -0500
+Received: by fxm8 with SMTP id 8so3287895fxm.26
+	for <grub-devel@gnu.org>; Mon, 25 Jan 2010 19:27:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:content-type
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type
 	:content-transfer-encoding;
-	bh=pXEHNaZmUcaMpC150jy7TPq92xeRS83rLxv6eYzthoQ=;
-	b=e8fJC/Jx9L+OC/VZ38NFJ/PtuMlGJPFpN24b+FMZzieFELCtqWSFBGh6aS6XWtG/rt
-	+gcaBdJ4T0eFe9xUAKS+4tBMW1mwFzU2mZb/iJHeuClHbdKt6Ikdl2igV0a2K4DB1bEb
-	9uGNuy6s5LVCynWYkaMYcrX+oI1+h0eZR37hI=
+	bh=6QG6qFghJ0ABnjiNZUv0aAcmM1XHoWUNpMBaMDyJ35U=;
+	b=xD0vzE2EN1lAg79NRlep88E58hWD7EgRKMRTzMxZPjbFez2YpYQfgBhJBezXR13wQ1
+	B/Q5qDWIqZdhsJEdfT//x06I8MnZGpVxPv10lFCuj8sCLgfJPTLqFFY+uRA8oYncc3Ru
+	eXle3M3uc6Nwpz/Lhgwmp/aV9UV744tR5/nCA=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
 	:content-type:content-transfer-encoding;
-	b=TspwUOSAF6UErDIRtqqtIQsjvp8ua8KIwIGDrxoKOGy9D6ZxWfkmRiMBbnfsGWULUN
-	uM/k+RASmFmY1mTM+YSIZ8HufZ/yumnFizrMr8W6bClWUP9yC1UeeMnWE6t46S5jhue6
-	w9o8gSpx4vSMBWEznSdHXYyvo4R8+I8lPCJLU=
-Received: by 10.213.40.19 with SMTP id i19mr1506129ebe.45.1264462661420;
-	Mon, 25 Jan 2010 15:37:41 -0800 (PST)
-Received: from ?192.168.1.50? (c2433-1-88-160-112-182.fbx.proxad.net
-	[88.160.112.182])
-	by mx.google.com with ESMTPS id 14sm4863675ewy.3.2010.01.25.15.37.40
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Mon, 25 Jan 2010 15:37:41 -0800 (PST)
-Message-ID: <4B5E2B44.2060106@gmail.com>
-Date: Tue, 26 Jan 2010 00:37:40 +0100
-From: =?ISO-8859-1?Q?Gr=E9goire_Sutre?= <gregoire.sutre@gmail.com>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20090707)
+	b=h+nQ7N9pELmDgyfCS3HSNTjVyCmGIlTkyMEgPAYPw+WZ3KGW8J1OgWcH6rdEtKH/fR
+	slzigzbgt7zPlWiI/Y7nI7vK9wjPTTwiHvPTA1mrRPZgYbCnGLce/7961tYdugrc5HgC
+	1tK9Qd6wKBAibpSXCduXB0oXrh8cU18sejxXw=
 MIME-Version: 1.0
+Received: by 10.239.189.13 with SMTP id r13mr839609hbh.92.1264476459958; Mon, 
+	25 Jan 2010 19:27:39 -0800 (PST)
+In-Reply-To: <20100125212254.GP6676@riva.ucam.org>
+References: <3c6a49541001250522m3ae8370fp6efaf8cba788a59e@mail.gmail.com>
+	<2e59e6971001251312t36354e3dpeecbfc9fa88a13ee@mail.gmail.com>
+	<20100125212254.GP6676@riva.ucam.org>
+Date: Mon, 25 Jan 2010 21:27:39 -0600
+Message-ID: <2e59e6971001251927q50d66a43m8e6f4c703df188bf@mail.gmail.com>
+From: "richardvoigt@gmail.com" <richardvoigt@gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Multiboot's boot_device field specification + implementation bug
+Subject: Re: Changes in GRUB help
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,44 +57,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 25 Jan 2010 23:37:48 -0000
+X-List-Received-Date: Tue, 26 Jan 2010 03:27:46 -0000
 
-Hi,
+On Mon, Jan 25, 2010 at 3:22 PM, Colin Watson <cjwatson@ubuntu.com> wrote:
+> On Mon, Jan 25, 2010 at 03:12:51PM -0600, richardvoigt@gmail.com wrote:
+>> On Mon, Jan 25, 2010 at 7:22 AM, KESHAV P.R. <skodabenz@gmail.com> wrote=
+:
+>> > Yes, the patch definitely works. It is part of Fedora's GRUB2 src-rpm
+>> > package. But I changed the 10_linux.in file manually before compiling =
+grub2.
+>> > The strange thing is that even without any initrd line in the menuentr=
+y, the
+>> > Fedora system boots successfully (my guess is that the Fedora's kernel
+>> > searches for its compatible initramfs file without relying on grub or
+>> > grub2).
+>>
+>> Linux initramfs is inside the kernel binary, not a separate file, and
+>> so needs no extra support from the bootloader.
+>
+> Linux *can* behave this way if you want it to, but most distributions do
+> not set it up like that. =C2=A0This mode is usually only used by self-bui=
+lt
+> kernels, and it's not universal even there since sometimes it's more
+> convenient to be able to change the initramfs separately.
 
-I'm trying to understand the specification of the multiboot boot_device 
-field.  How should this information be interpreted by a kernel that uses 
-a native (non-DOS) disk label?  For instance, if the MBI passed to the 
-NetBSD kernel says part1=5 and part2=part3=0xFF, does this mean:
+Linux 2.6 MUST have an initramfs.  You can either embed one inside the
+kernel or let the kernel create one dynamically with hardcoded
+content.
 
-- 6th partition in the NetBSD disk-label, or
-- 6th partition in the DOS disk label (MBR)?
+I suspect you're thinking of initrd, which is optional.  After
+creating or copying the initramfs from within the kernel image (thus
+establishing a ramfs mount point), the kernel will decode and copy the
+content of any initrd selected by the bootloader to the mounted ramfs.
 
-The specification says that part1 specifies the top-level partition 
-number.  However there may be several top-level disk-labels.  For 
-instance: take a disk with a DOS disk-label (in the MBR) but without any 
-  UFS partition in it, and install a NetBSD disk-label on the disk.  The 
-NetBSD disk-label will be written in the second sector of the disk, and 
-both disk-labels will be independent and top-level.  For a NetBSD 
-kernel, the top-level disklabel will be the NetBSD one, and for other 
-kernels the top-level disk-label may be the DOS one.
-
-
-On a related note, experiments with the multiboot example kernel show 
-that setting root in GRUB has an impact on the value of the boot_device 
-field:
-
-(a) set root=(hd1,2,a) ; multiboot /mbtest ; boot
-     --> boot_device = 0x810100ff
-
-(b) multiboot (hd1,2,a)/mbtest ; boot
-     --> boot_device = 0x8000ffff
-
-According to the spec, (a) is correct but (b) is wrong.  It looks like 
-the boot_device field of MBI is set using the value of $root.
-
-Best regards,
-
-Grégoire
-
+>
+> --
+> Colin Watson =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 [=
+cjwatson@ubuntu.com]
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
 
