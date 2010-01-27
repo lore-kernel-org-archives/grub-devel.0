@@ -1,41 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Na4I3-0000UD-Jw
-	for mharc-grub-devel@gnu.org; Wed, 27 Jan 2010 04:34:23 -0500
+	id 1NaBE2-000255-Go
+	for mharc-grub-devel@gnu.org; Wed, 27 Jan 2010 11:58:42 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Na4I0-0000T8-FM
-	for grub-devel@gnu.org; Wed, 27 Jan 2010 04:34:20 -0500
+	id 1NaBE1-00023y-6E
+	for grub-devel@gnu.org; Wed, 27 Jan 2010 11:58:41 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Na4Hz-0000Sj-N5
-	for grub-devel@gnu.org; Wed, 27 Jan 2010 04:34:19 -0500
-Received: from [199.232.76.173] (port=45096 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Na4Hz-0000Sc-Fl
-	for grub-devel@gnu.org; Wed, 27 Jan 2010 04:34:19 -0500
-Received: from mail.sigmos.de ([89.28.140.11]:52204)
+	id 1NaBDw-00020o-NJ
+	for grub-devel@gnu.org; Wed, 27 Jan 2010 11:58:40 -0500
+Received: from [199.232.76.173] (port=41439 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NaBDw-00020f-Fl
+	for grub-devel@gnu.org; Wed, 27 Jan 2010 11:58:36 -0500
+Received: from mail-vw0-f41.google.com ([209.85.212.41]:55596)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <chris@ilovelinux.de>) id 1Na4Hy-0008W1-Os
-	for grub-devel@gnu.org; Wed, 27 Jan 2010 04:34:19 -0500
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.sigmos.de (Postfix) with ESMTP id 94A5A1318A98
-	for <grub-devel@gnu.org>; Wed, 27 Jan 2010 10:34:17 +0100 (CET)
-Received: from mail.sigmos.de ([127.0.0.1])
-	by localhost (mail.sigmos.de [127.0.0.1]) (amavisd-maia, port 10024)
-	with ESMTP id 22315-01 for <grub-devel@gnu.org>;
-	Wed, 27 Jan 2010 10:34:17 +0100 (CET)
-Received: from tux.localnet (fb4-pool-1.dv-nr.fh-frankfurt.de [194.95.82.249])
-	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
-	(No client certificate requested)
-	(Authenticated sender: chris@ilovelinux.de)
-	by mail.sigmos.de (Postfix) with ESMTP id C80D21318A97
-	for <grub-devel@gnu.org>; Wed, 27 Jan 2010 10:34:16 +0100 (CET)
-To: grub-devel@gnu.org
-From: Christian Schmitt <chris@ilovelinux.de>
-Date: Wed, 27 Jan 2010 10:36:41 +0100
+	(envelope-from <bvk.groups@gmail.com>) id 1NaBDw-0005CX-5s
+	for grub-devel@gnu.org; Wed, 27 Jan 2010 11:58:36 -0500
+Received: by vws8 with SMTP id 8so243672vws.0
+	for <grub-devel@gnu.org>; Wed, 27 Jan 2010 08:58:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type;
+	bh=4bk2wAF1P0MiYsi7kym/uCeqUhzYQbYuznkTEgEiIEc=;
+	b=jh4EJeezZhpF/ZpphIeCakTrdyfdD+5cu/b0rX3elS+fRmR0sss8h5q76INYC6P+Wx
+	AYaLEUipfVD+oCO4AU4M3WLf5SZBp0n242OME07dmeu4Jc+9DiqOwBvYO467z6Miw12+
+	6uXxBC4AD4PWtZ4CbFyGETnKBMbKfy+CT0rrU=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type;
+	b=NFB8jldR1wD3Q4okenM5t762AKZopdTFKixmI4S8rvU9xI14m5WGAunDz0NOyrUeMr
+	mGZGmaC7VF/o76nul55rATMZltvBAJ/H0i+Sv847DYvdVyQUYWmuZEKlTWOYOdV5NpKH
+	QedBVx4iaO33hEDFrzqTtJ5CTojKhqberkkh4=
 MIME-Version: 1.0
-Content-Type: Multipart/Mixed;
-  boundary="Boundary-00=_pkAYL2sc4C0XMra"
-Message-Id: <201001271036.41690.chris@ilovelinux.de>
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: [PATCH] grub-install PPC fixes
+Received: by 10.220.123.215 with SMTP id q23mr3259433vcr.119.1264611514909; 
+	Wed, 27 Jan 2010 08:58:34 -0800 (PST)
+In-Reply-To: <d019d53c1001260550v5d34dd30q356dc7471ef72498@mail.gmail.com>
+References: <d019d53c1001260550v5d34dd30q356dc7471ef72498@mail.gmail.com>
+Date: Wed, 27 Jan 2010 22:28:34 +0530
+Message-ID: <d019d53c1001270858l21675ca5i79d0274823dcb3c8@mail.gmail.com>
+From: BVK Chaitanya <bvk.groups@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: multipart/mixed; boundary=001636c93488200437047e285089
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Fwd: On boot tests
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,68 +53,62 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 27 Jan 2010 09:34:20 -0000
+X-List-Received-Date: Wed, 27 Jan 2010 16:58:41 -0000
 
---Boundary-00=_pkAYL2sc4C0XMra
-Content-Type: text/plain;
-  charset="utf-8"
-Content-Transfer-Encoding: 7bit
+--001636c93488200437047e285089
+Content-Type: text/plain; charset=ISO-8859-7
+Content-Transfer-Encoding: quoted-printable
 
-Hello,
+FYI
 
-the latest trunk version of Grub works now nicely on my PPC machine, however, 
-grub-install needs some fixes. The following patch changes the hardcoded 
-ofpathname and nvsetenv paths to something more flexible.
-The most important change however ist that the script now passes the "boot-
-device" variable properly to nvsetenv. The old version did not produce an 
-error, but the change was not written to nvram.
 
-I hope this patch gets applied.
+---------- Forwarded message ----------
+From: BVK Chaitanya <bvk.groups@gmail.com>
+Date: 2010/1/26
+Subject: On boot tests
+To: Vladimir '=F6-coder/phcoder' Serbinenko <phcoder@gmail.com>
 
-Changelog:
-"util/ieee1275/grub-install.in: do not hardcode ofpathname and nvsetenv paths 
-and fix nvsetenv call to actually write the boot device to NVRAM"
 
-Cheers,
-Chris
+Hi Vladimir,
 
---Boundary-00=_pkAYL2sc4C0XMra
-Content-Type: text/x-patch;
-  charset="utf-8";
-  name="grub-install_ppc.patch"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment;
-	filename="grub-install_ppc.patch"
 
---- util/ieee1275/grub-install.in	2010-01-27 09:21:05.000000000 +0100
-+++ util/ieee1275/grub-install.in.new	2010-01-27 09:32:58.000000000 +0100
-@@ -46,8 +46,8 @@
- debug=no
- update_nvram=yes
- 
--ofpathname=/usr/sbin/ofpathname
--nvsetenv=/sbin/nvsetenv
-+ofpathname=`which ofpathname`
-+nvsetenv=`which nvsetenv`
- 
- # Usage: usage
- # Print the usage.
-@@ -216,11 +216,11 @@
-     }
- 
-     # Point boot-device at the new grub install
--    boot_device="boot-device $ofpath:$partno,\\grub"
--    "$nvsetenv" "$boot_device" || {
-+    boot_device="$ofpath:$partno,\\grub"
-+    "$nvsetenv" boot-device "$boot_device" || {
- 	echo "$nvsetenv failed."
- 	echo "You will have to set boot-device manually.  At the Open Firmware prompt, type:"
--	echo "  setenv $boot_device"
-+	echo "  setenv boot-device $boot_device"
- 	exit 1
-     }
- fi
+Let me know what you think of the attached linux boot testcase. =A0It is
+similar to what you have done, except that it does everything only
+using shell script commands.
 
---Boundary-00=_pkAYL2sc4C0XMra--
+
+thanks,
+--
+bvk.chaitanya
+
+
+
+--=20
+bvk.chaitanya
+
+--001636c93488200437047e285089
+Content-Type: application/octet-stream; name="test_boot_linux.in"
+Content-Disposition: attachment; filename="test_boot_linux.in"
+Content-Transfer-Encoding: base64
+X-Attachment-Id: f_g4wqsezy0
+
+IyEgL2Jpbi9iYXNoCgojIGRvd25sb2FkIHZtbGludXogYW5kIGluaXRyZCBmaWxlcwp0ZXN0IC1m
+IEBidWlsZGRpckAvdm1saW51eiB8fCB3Z2V0IC1jIGh0dHA6Ly9mdHAudXMuZGViaWFuLm9yZy9k
+ZWJpYW4vZGlzdHMvdGVzdGluZy9tYWluL2luc3RhbGxlci1pMzg2L2N1cnJlbnQvaW1hZ2VzL2hk
+LW1lZGlhL3ZtbGludXoKdGVzdCAtZiBAYnVpbGRkaXJAL2luaXRyZC5neiB8fCB3Z2V0IC1jIGh0
+dHA6Ly9mdHAudXMuZGViaWFuLm9yZy9kZWJpYW4vZGlzdHMvdGVzdGluZy9tYWluL2luc3RhbGxl
+ci1pMzg2L2N1cnJlbnQvaW1hZ2VzL2hkLW1lZGlhL2luaXRyZC5negoKc2NyaXB0PWBta3RlbXBg
+CmNobW9kIGEreCAkc2NyaXB0CgpjYXQgPiRzY3JpcHQgPDxFT0YKIyEvYmluL3NoCmVjaG8gImBi
+YXNlbmFtZSAkMGA6IFBBU1MiID4vZGV2L3R0eVMwCnBvd2Vyb2ZmCkVPRgoKIyB1cGRhdGUgaW5p
+dHJkLmltZyB3aXRoIHNjcmlwdApkaXI9YG1rdGVtcCAtZGAKemNhdCBpbml0cmQuZ3ogfCAoY2Qg
+JGRpcjsgY3BpbyAtaSkgMj4vZGV2L251bGwKbWtkaXIgLXAgJGRpci9ib290L2dydWIKY3AgJHNj
+cmlwdCAkZGlyL2Jvb3QvZ3J1Yi9pbml0Cm5ld2luaXRyZD1gbWt0ZW1wYAooY2QgJGRpciAmJiBm
+aW5kIC4gfCBjcGlvICAtbyAtSCBuZXdjIHwgZ3ppcCkgPiRuZXdpbml0cmQgMj4vZGV2L251bGwK
+CkZJTEVTPSIvYm9vdC92bWxpbnV6PXZtbGludXogL2Jvb3QvaW5pdHJkLmd6PSR7bmV3aW5pdHJk
+fSAvYm9vdC9pbml0PSRzY3JpcHQiCkBidWlsZGRpckAvZ3J1Yi1zaGVsbCAtLWluY2x1ZGUtZmls
+ZXM9IiRGSUxFUyIgLS1ib290PWNkIDw8RU9GCmxpbnV4IC9ib290L3ZtbGludXogaW5pdD0vYm9v
+dC9ncnViL2luaXQgcGFuaWM9MQppbml0cmQgL2Jvb3QvaW5pdHJkLmd6CmJvb3QKaGFsdApFT0YK
+CmV4aXQgMAo=
+--001636c93488200437047e285089--
 
 
