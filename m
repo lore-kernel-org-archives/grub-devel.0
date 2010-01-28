@@ -1,46 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NaLEt-0005dw-NF
-	for mharc-grub-devel@gnu.org; Wed, 27 Jan 2010 22:40:15 -0500
+	id 1NaSox-0004yV-Oe
+	for mharc-grub-devel@gnu.org; Thu, 28 Jan 2010 06:45:59 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NaLEr-0005dh-Fd
-	for grub-devel@gnu.org; Wed, 27 Jan 2010 22:40:13 -0500
+	id 1NaSov-0004xu-P6
+	for grub-devel@gnu.org; Thu, 28 Jan 2010 06:45:57 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NaLEm-0005dJ-Tn
-	for grub-devel@gnu.org; Wed, 27 Jan 2010 22:40:13 -0500
-Received: from [199.232.76.173] (port=38469 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NaLEm-0005dG-MV
-	for grub-devel@gnu.org; Wed, 27 Jan 2010 22:40:08 -0500
-Received: from lo.gmane.org ([80.91.229.12]:53648)
+	id 1NaSop-0004uo-O2
+	for grub-devel@gnu.org; Thu, 28 Jan 2010 06:45:57 -0500
+Received: from [199.232.76.173] (port=36571 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NaSop-0004uh-HO
+	for grub-devel@gnu.org; Thu, 28 Jan 2010 06:45:51 -0500
+Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:39289)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <gcbgd-grub-devel@m.gmane.org>) id 1NaLEm-0003W0-9Y
-	for grub-devel@gnu.org; Wed, 27 Jan 2010 22:40:08 -0500
-Received: from list by lo.gmane.org with local (Exim 4.69)
-	(envelope-from <gcbgd-grub-devel@m.gmane.org>) id 1NaLEj-0006Md-Iz
-	for grub-devel@gnu.org; Thu, 28 Jan 2010 04:40:05 +0100
-Received: from cpe-74-68-136-131.nyc.res.rr.com ([74.68.136.131])
-	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
-	id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Thu, 28 Jan 2010 04:40:05 +0100
-Received: from wsmithgnu by cpe-74-68-136-131.nyc.res.rr.com with local
-	(Gmexim 0.1 (Debian)) id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Thu, 28 Jan 2010 04:40:05 +0100
-X-Injected-Via-Gmane: http://gmane.org/
-To: grub-devel@gnu.org
-From: Wesley Smith <wsmithgnu@gmail.com>
-Date: Thu, 28 Jan 2010 03:37:44 +0000 (UTC)
-Message-ID: <loom.20100128T041511-405@post.gmane.org>
-Mime-Version: 1.0
+	(envelope-from <cjwatson@ubuntu.com>) id 1NaSoo-0006ap-5i
+	for grub-devel@gnu.org; Thu, 28 Jan 2010 06:45:50 -0500
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost03.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1NaSom-0007Us-4r
+	for grub-devel@gnu.org; Thu, 28 Jan 2010 11:45:48 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) for grub-devel@gnu.org
+	id 1NaSol-0004Af-00; Thu, 28 Jan 2010 11:45:47 +0000
+Date: Thu, 28 Jan 2010 11:45:47 +0000
+From: Colin Watson <cjwatson@ubuntu.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Message-ID: <20100128114547.GI4409@riva.ucam.org>
+References: <loom.20100128T041511-405@post.gmane.org>
+MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
-X-Complaints-To: usenet@ger.gmane.org
-X-Gmane-NNTP-Posting-Host: sea.gmane.org
-User-Agent: Loom/3.14 (http://gmane.org/)
-X-Loom-IP: 74.68.136.131 (Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.1.7) Gecko/20100106 Ubuntu/9.10 (karmic) Firefox/3.5.7)
-Sender: news <news@ger.gmane.org>
+Content-Disposition: inline
+In-Reply-To: <loom.20100128T041511-405@post.gmane.org>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost03-IP: [82.69.40.219]
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Is it possible to have grub2's boot.img as my MBR,
-	but have it look in a separate partition for core.img?
+Subject: Re: Is it possible to have grub2's boot.img as my MBR, but have it
+	look in a separate partition for core.img?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,24 +47,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 28 Jan 2010 03:40:13 -0000
+X-List-Received-Date: Thu, 28 Jan 2010 11:45:58 -0000
 
-I am sorry to bother you, but reading the docs has not helped, and Googling has
-turned up only other people suffering from the same problem, but not the
-solution to it.
+On Thu, Jan 28, 2010 at 03:37:44AM +0000, Wesley Smith wrote:
+> I am sorry to bother you, but reading the docs has not helped, and Googling has
+> turned up only other people suffering from the same problem, but not the
+> solution to it.
+> 
+> I have a multiboot system that I would like to use Grub to manage. The version
+> of Grub shipping with my Linux distro is Grub2, and it installs its equivalent
+> of core.img into the remaining sectors on the first track after the MBR but
+> before the first partition. Unfortunately, those sectors are needed by another
+> program.
+> 
+> I have a separate primary /boot partition, with the rest of my Linux distro
+> stored in an LVM. If I could only keep boot.img as my MBR but have it look in
+> the /boot partition for core.img rather than having it read an embedded one from
+> the sectors immediately following the MBR, everything would work fine. Is this
+> possible with Grub2?
 
-I have a multiboot system that I would like to use Grub to manage. The version
-of Grub shipping with my Linux distro is Grub2, and it installs its equivalent
-of core.img into the remaining sectors on the first track after the MBR but
-before the first partition. Unfortunately, those sectors are needed by another
-program.
+Yes, you can do this by using 'grub-install /dev/sda1' (or whatever the
+device name for your /boot partition is).
 
-I have a separate primary /boot partition, with the rest of my Linux distro
-stored in an LVM. If I could only keep boot.img as my MBR but have it look in
-the /boot partition for core.img rather than having it read an embedded one from
-the sectors immediately following the MBR, everything would work fine. Is this
-possible with Grub2?
+Note that this setup typically requires the use of blocklists, which are
+inherently unreliable.  For example, you may find that you need to
+re-run grub-install after certain filesystem operations; see the "And
+blocklists?" section of http://grub.enbug.org/BIOS_Boot_Partition for a
+description of the problem.  This problem was present in GRUB Legacy as
+well, although it did not warn about it.
 
-
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
 
