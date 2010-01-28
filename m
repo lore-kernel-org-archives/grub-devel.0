@@ -1,37 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NabA7-000356-Jk
-	for mharc-grub-devel@gnu.org; Thu, 28 Jan 2010 15:40:23 -0500
+	id 1NacEf-0005jz-3P
+	for mharc-grub-devel@gnu.org; Thu, 28 Jan 2010 16:49:09 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NabA5-00034Q-3V
-	for grub-devel@gnu.org; Thu, 28 Jan 2010 15:40:21 -0500
+	id 1NacEd-0005j2-JC
+	for grub-devel@gnu.org; Thu, 28 Jan 2010 16:49:07 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Nab9x-00031t-4Q
-	for grub-devel@gnu.org; Thu, 28 Jan 2010 15:40:18 -0500
-Received: from [199.232.76.173] (port=34599 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Nab9w-00031k-Rl
-	for grub-devel@gnu.org; Thu, 28 Jan 2010 15:40:12 -0500
-Received: from smtp.domeneshop.no ([194.63.248.54]:58161)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <christian@auby.no>) id 1Nab9w-0002BK-Gt
-	for grub-devel@gnu.org; Thu, 28 Jan 2010 15:40:12 -0500
-Received: from hybellovas250.grm.hia.no ([128.39.61.250] helo=[192.168.1.5])
-	by smtp.domeneshop.no with esmtpsa (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <christian@auby.no>) id 1Nab9u-0000CG-Ka
-	for grub-devel@gnu.org; Thu, 28 Jan 2010 21:40:10 +0100
-Message-ID: <4B61F61F.6050308@auby.no>
-Date: Thu, 28 Jan 2010 21:39:59 +0100
-From: Christian Auby <christian@auby.no>
-User-Agent: Mozilla/5.0 (Windows; U; Windows NT 6.1; en-US;
-	rv:1.9.1.7) Gecko/20100111 Thunderbird/3.0.1
-MIME-Version: 1.0
+	id 1NacEc-0005iI-9S
+	for grub-devel@gnu.org; Thu, 28 Jan 2010 16:49:07 -0500
+Received: from [199.232.76.173] (port=52449 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NacEb-0005iF-Vz
+	for grub-devel@gnu.org; Thu, 28 Jan 2010 16:49:06 -0500
+Received: from mail.sigmos.de ([89.28.140.11]:43483)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <chris@ilovelinux.de>) id 1NacEX-0006Vx-3k
+	for grub-devel@gnu.org; Thu, 28 Jan 2010 16:49:01 -0500
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.sigmos.de (Postfix) with ESMTP id 4914113182D9
+	for <grub-devel@gnu.org>; Thu, 28 Jan 2010 22:48:54 +0100 (CET)
+Received: from mail.sigmos.de ([127.0.0.1])
+	by localhost (mail.sigmos.de [127.0.0.1]) (amavisd-maia, port 10024)
+	with ESMTP id 30082-05 for <grub-devel@gnu.org>;
+	Thu, 28 Jan 2010 22:48:54 +0100 (CET)
+Received: from chris.localnet (e183144096.adsl.alicedsl.de [85.183.144.96])
+	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
+	(No client certificate requested)
+	(Authenticated sender: chris@ilovelinux.de)
+	by mail.sigmos.de (Postfix) with ESMTP id CBEA113182D8
+	for <grub-devel@gnu.org>; Thu, 28 Jan 2010 22:48:53 +0100 (CET)
+From: Christian Schmitt <chris@ilovelinux.de>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <33C38D96CF554E46AFD88D0352173498@who8>
-In-Reply-To: <33C38D96CF554E46AFD88D0352173498@who8>
-X-Enigmail-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
+Date: Thu, 28 Jan 2010 22:48:52 +0100
+User-Agent: KMail/1.13.0 (Linux/2.6.32-gentoo-r2; KDE/4.3.95; x86_64; ; )
+References: <201001271036.41690.chris@ilovelinux.de>
+In-Reply-To: <201001271036.41690.chris@ilovelinux.de>
+MIME-Version: 1.0
+Content-Type: Text/Plain;
+  charset="iso-8859-6"
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: PlayStation 3 liberated
+Message-Id: <201001282248.52403.chris@ilovelinux.de>
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] grub-install PPC fixes
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,111 +52,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 28 Jan 2010 20:40:21 -0000
+X-List-Received-Date: Thu, 28 Jan 2010 21:49:07 -0000
 
-Running Linux on PS3 was easy already at launch, as the central CPU is a
-standard PowerPC and "other OS" was officially supported. The Cell part
-is not needed for operation, nor is it that useful for general purpose
-computing. (Read up on SPEs if interested.)
+Hello,
 
-At that time Linux had to obey the hyper visor's every whim, including
-no GPU access.
+I'm sorry for not supplying a proper Changelog directly. Well, here it goes:
 
-The exploit is available here (linked earlier in thread):
-http://geohotps3.blogspot.com/
+2010-01-28  Christian Schmitt  <chris@ilovelinux.de>
 
-In fact this exploit runs from Linux on the PS3.
+        * util/ieee1275/grub-install.in: fix the nvsetenv call to actually 
+write the boot device to NVRAM. It did not produce an error but nothing was 
+written. Now it is also in accordance with the nvsetenv 	manpage.
+Do not hardcode ofpathname and nvsetenv paths as these can be different 		
+on some systems.
 
-I have not tested it as I have no PS3. It also requires hardware-poking.
-(literally)
 
-There's more info available on this wiki:
 
-http://wiki.ps2dev.org/
-
-The issue isn't as much as getting Grub to work, but finding an exploit
-that works without hardware interaction.
-
-Christian
-
-On 1/28/2010 9:25 PM, Gregg C Levine wrote:
-> Hello!
-> Not quite correct.
-> The PS3 runs the Cell processor, who is a descendant of the PowerPC.
-> Currently, (as far as I know) the PS3 is the only commercial system to be
-> using it. IBM may be using it on their systems that get sold under one of
-> their many trade names.
+On Wednesday 27 January 2010 10:36:41 Christian Schmitt wrote:
+> Hello,
 > 
-> Anyway the way he did the supposed liberation has been called into doubt by
-> people claiming to be familiar with this event.
+> the latest trunk version of Grub works now nicely on my PPC machine,
+> however, grub-install needs some fixes. The following patch changes the
+> hardcoded ofpathname and nvsetenv paths to something more flexible.
+> The most important change however ist that the script now passes the "boot-
+> device" variable properly to nvsetenv. The old version did not produce an
+> error, but the change was not written to nvram.
 > 
-> Robert where did you find this bit of news? I came across it on the nearly
-> recent entries into the Hack A Day site, http://hackaday.com the decidedly
-> rude and probably not correct in most cases are doing that.
-> --
-> Gregg C Levine hansolofalcon@worldnet.att.net
-> "The Force will be with you always." Obi-Wan Kenobi
->   
+> I hope this patch gets applied.
 > 
+> Changelog:
+> "util/ieee1275/grub-install.in: do not hardcode ofpathname and nvsetenv
+> paths and fix nvsetenv call to actually write the boot device to NVRAM"
 > 
->> -----Original Message-----
->> From: grub-devel-bounces+hansolofalcon=worldnet.att.net@gnu.org
-> [mailto:grub-devel-
->> bounces+hansolofalcon=worldnet.att.net@gnu.org] On Behalf Of Robert Millan
->> Sent: Thursday, January 28, 2010 9:45 AM
->> To: grub-devel@gnu.org
->> Subject: PlayStation 3 liberated
->>
->>
->> Maybe you heard the recent news that the handcuffware in Sony PS3 has been
->> recently broken:
->>
->>   http://geohotps3.blogspot.com/2010/01/heres-your-silver-platter.html
->>
->> This is somewhat relevant to GRUB:  It is now possible to port free
-> operating
->> systems to the PS3, but they will need a bootloader.  And GRUB already has
->> two key pieces:
->>
->>   - PowerPC support on other platforms
->>
->>   - Operation mode that starts GRUB as a userland process (grub-emu)
->>
->> With the PS3 exploit, it is possible to get full access to physical
-> memory.  My
->> understanding of PowerPC architecture is very limited, but I believe this
-> would
->> allow grub-emu to:
->>
->>   - Rise privilege level
->>
->>   - Disable interrupts
->>
->>   - Setup 1:1 MMU map
->>
->> Thereby obtaining full control of the hardware.
->>
->> I think it would be feasible to make a GSoC project for this, or at least
-> the
->> beginning of it.  Let me know if you'd like to be a mentor this summer.
->>
->> --
->> Robert Millan
->>
->>   "Be the change you want to see in the world" -- Gandhi
->>
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> http://lists.gnu.org/mailman/listinfo/grub-devel
-> 
-> 
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
-> 
+> Cheers,
+> Chris
 
 
