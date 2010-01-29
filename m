@@ -1,48 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NanYy-000688-BL
-	for mharc-grub-devel@gnu.org; Fri, 29 Jan 2010 04:54:52 -0500
+	id 1NaoP9-0006Sm-MK
+	for mharc-grub-devel@gnu.org; Fri, 29 Jan 2010 05:48:47 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NanYx-00067e-1F
-	for grub-devel@gnu.org; Fri, 29 Jan 2010 04:54:51 -0500
+	id 1NaoP6-0006Q4-KZ
+	for grub-devel@gnu.org; Fri, 29 Jan 2010 05:48:44 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NanYs-00065u-3P
-	for grub-devel@gnu.org; Fri, 29 Jan 2010 04:54:50 -0500
-Received: from [199.232.76.173] (port=42469 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NanYr-00065p-T8
-	for grub-devel@gnu.org; Fri, 29 Jan 2010 04:54:45 -0500
-Received: from lo.gmane.org ([80.91.229.12]:52240)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <gcbgd-grub-devel@m.gmane.org>) id 1NanYr-00084X-De
-	for grub-devel@gnu.org; Fri, 29 Jan 2010 04:54:45 -0500
-Received: from list by lo.gmane.org with local (Exim 4.69)
-	(envelope-from <gcbgd-grub-devel@m.gmane.org>) id 1NanYi-0006HT-84
-	for grub-devel@gnu.org; Fri, 29 Jan 2010 10:54:38 +0100
-Received: from cpe-98-14-168-185.nyc.res.rr.com ([98.14.168.185])
-	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
-	id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Fri, 29 Jan 2010 10:54:36 +0100
-Received: from wsmithgnu by cpe-98-14-168-185.nyc.res.rr.com with local
-	(Gmexim 0.1 (Debian)) id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Fri, 29 Jan 2010 10:54:36 +0100
-X-Injected-Via-Gmane: http://gmane.org/
-To: grub-devel@gnu.org
-From: Wesley Smith <wsmithgnu@gmail.com>
-Date: Fri, 29 Jan 2010 09:54:13 +0000 (UTC)
-Message-ID: <loom.20100129T103510-963@post.gmane.org>
-References: <loom.20100128T041511-405@post.gmane.org>	<20100128114547.GI4409@riva.ucam.org>
-	<loom.20100129T063831-47@post.gmane.org> <4B627DE0.90902@gmail.com>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
-X-Complaints-To: usenet@ger.gmane.org
-X-Gmane-NNTP-Posting-Host: sea.gmane.org
-User-Agent: Loom/3.14 (http://gmane.org/)
-X-Loom-IP: 98.14.168.185 (Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.1.7) Gecko/20100106 Ubuntu/9.10 (karmic) Firefox/3.5.7)
-Sender: news <news@ger.gmane.org>
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: Is it possible to have grub2's boot.img as my MBR, but have	it
-	look in a separate partition for core.img?
+	id 1NaoP2-0006ML-KY
+	for grub-devel@gnu.org; Fri, 29 Jan 2010 05:48:41 -0500
+Received: from [199.232.76.173] (port=41758 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NaoP2-0006M1-C4
+	for grub-devel@gnu.org; Fri, 29 Jan 2010 05:48:40 -0500
+Received: from edge1.acronis.com ([91.195.23.132]:28032)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_MD5:16)
+	(Exim 4.60) (envelope-from <Georgy.Buranov@acronis.com>)
+	id 1NaoP1-0004xw-OE
+	for grub-devel@gnu.org; Fri, 29 Jan 2010 05:48:40 -0500
+From: Georgy Buranov <Georgy.Buranov@acronis.com>
+To: "grub-devel@gnu.org" <grub-devel@gnu.org>
+Date: Fri, 29 Jan 2010 13:26:50 +0300
+Thread-Topic: Grub2 on UEFI
+Thread-Index: AcqgzZHi/iKAqxHyQNK0yNJRsL43FQ==
+Message-ID: <41BA663C8B2F72499F48B0EF991C188E0479378002@RU-EXSTRCL1.ru.corp.acronis.com>
+Accept-Language: ru-RU, en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+acceptlanguage: ru-RU, en-US
+Content-Type: multipart/alternative;
+	boundary="_000_41BA663C8B2F72499F48B0EF991C188E0479378002RUEXSTRCL1ruc_"
+MIME-Version: 1.0
+X-detected-operating-system: by monty-python.gnu.org: Windows 2000 SP4, XP SP1+
+X-Greylist: delayed 1257 seconds by postgrey-1.27 at monty-python;
+	Fri, 29 Jan 2010 05:48:38 EST
+Subject: Grub2 on UEFI
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,38 +45,206 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 29 Jan 2010 09:54:51 -0000
+X-List-Received-Date: Fri, 29 Jan 2010 10:48:45 -0000
 
-Bruce Dubbs <bruce.dubbs <at> gmail.com> writes:
+--_000_41BA663C8B2F72499F48B0EF991C188E0479378002RUEXSTRCL1ruc_
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 
-> ...
-> I'm not a core GRUB developer, but how would you do it?  Let's see, you 
-> have 512 bytes minus some space for the partition table.  You want to 
-> access the file system in the space.  Lets see, is that fat, ext, 
-> reiser, jfs, xfs, ntfs, lvm, raid, or something else?  Do you want a 
-> splash screen with that?  Somebody will.  Are you booting over a serial 
-> line? A network card?  Do you want that for linux, one of the bsd's, 
-> windows, solaris, or beos?  Is that for intel, sparc, or powerpc?
+Hello all.
 
-Yes, I think I see your point, Bruce, but I am still not convinced that what I
-am describing is infeasible. If you can create a bootable partition with a PBR
-that knows how to find and assemble its core.img from the same partition, you
-could conceivably create an MBR that just loads and hands off control to that
-partition's PBR.
+I am now researching GRUB2 working on UEFI and I can't figure out even basi=
+c things. There is not much documentation in Wiki, so any help is appreciat=
+ed.
 
-Anyway, I have a solution now that is close enough and still indirectly lets me
-use Grub2, so I guess I am satisfied.
+Note: My UEFI implementation is on 64bit Intel Motherboard, so it differs f=
+rom Apple's EFI
 
-Thank you to all who replied.
+The basic questions are:
 
 
-> Remember, you have about 448 bytes...
-> 
->    -- Bruce
-> 
+*         What about chainloading in grub2? Does it support loading another=
+ EFI loader? Particularly, I want to load Windows Boot Manager (in term of =
+EFI that's EFI file) from GRUB?
 
 
 
+*         What about  device names in grub2 for EFI? The problem  is that o=
+ld device names were based on BIOS device names, and it seems that in EFI i=
+t's not the same. For example, what disk is hd0?
 
+
+*         If it possible to exit grub with EFI ERROR to process loading the=
+ next loader?
+
+There are actually much more questions than that so if anyone was working w=
+ith EFI, it would be great
+
+Regards,
+Georgy
+
+--_000_41BA663C8B2F72499F48B0EF991C188E0479378002RUEXSTRCL1ruc_
+Content-Type: text/html; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
+
+<html xmlns:v=3D"urn:schemas-microsoft-com:vml" xmlns:o=3D"urn:schemas-micr=
+osoft-com:office:office" xmlns:w=3D"urn:schemas-microsoft-com:office:word" =
+xmlns:m=3D"http://schemas.microsoft.com/office/2004/12/omml" xmlns=3D"http:=
+//www.w3.org/TR/REC-html40">
+
+<head>
+<meta http-equiv=3DContent-Type content=3D"text/html; charset=3Dus-ascii">
+<meta name=3DGenerator content=3D"Microsoft Word 12 (filtered medium)">
+<style>
+<!--
+ /* Font Definitions */
+ @font-face
+	{font-family:Wingdings;
+	panose-1:5 0 0 0 0 0 0 0 0 0;}
+@font-face
+	{font-family:"Cambria Math";
+	panose-1:2 4 5 3 5 4 6 3 2 4;}
+@font-face
+	{font-family:Calibri;
+	panose-1:2 15 5 2 2 2 4 3 2 4;}
+ /* Style Definitions */
+ p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{margin:0cm;
+	margin-bottom:.0001pt;
+	font-size:11.0pt;
+	font-family:"Calibri","sans-serif";}
+a:link, span.MsoHyperlink
+	{mso-style-priority:99;
+	color:blue;
+	text-decoration:underline;}
+a:visited, span.MsoHyperlinkFollowed
+	{mso-style-priority:99;
+	color:purple;
+	text-decoration:underline;}
+p.MsoListParagraph, li.MsoListParagraph, div.MsoListParagraph
+	{mso-style-priority:34;
+	margin-top:0cm;
+	margin-right:0cm;
+	margin-bottom:0cm;
+	margin-left:36.0pt;
+	margin-bottom:.0001pt;
+	font-size:11.0pt;
+	font-family:"Calibri","sans-serif";}
+span.EmailStyle17
+	{mso-style-type:personal-compose;
+	font-family:"Calibri","sans-serif";
+	color:windowtext;}
+.MsoChpDefault
+	{mso-style-type:export-only;}
+@page Section1
+	{size:612.0pt 792.0pt;
+	margin:2.0cm 42.5pt 2.0cm 3.0cm;}
+div.Section1
+	{page:Section1;}
+ /* List Definitions */
+ @list l0
+	{mso-list-id:1885674182;
+	mso-list-type:hybrid;
+	mso-list-template-ids:-2041943520 67698689 67698691 67698693 67698689 6769=
+8691 67698693 67698689 67698691 67698693;}
+@list l0:level1
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0B7;
+	mso-level-tab-stop:none;
+	mso-level-number-position:left;
+	text-indent:-18.0pt;
+	font-family:Symbol;}
+ol
+	{margin-bottom:0cm;}
+ul
+	{margin-bottom:0cm;}
+-->
+</style>
+<!--[if gte mso 9]><xml>
+ <o:shapedefaults v:ext=3D"edit" spidmax=3D"1026" />
+</xml><![endif]--><!--[if gte mso 9]><xml>
+ <o:shapelayout v:ext=3D"edit">
+  <o:idmap v:ext=3D"edit" data=3D"1" />
+ </o:shapelayout></xml><![endif]-->
+</head>
+
+<body lang=3DEN-US link=3Dblue vlink=3Dpurple>
+
+<div class=3DSection1>
+
+<p class=3DMsoNormal>Hello all.<o:p></o:p></p>
+
+<p class=3DMsoNormal><o:p>&nbsp;</o:p></p>
+
+<p class=3DMsoNormal>I am now researching GRUB2 working on UEFI and I can't
+figure out even basic things. There is not much documentation in Wiki, so a=
+ny
+help is appreciated.<o:p></o:p></p>
+
+<p class=3DMsoNormal><o:p>&nbsp;</o:p></p>
+
+<p class=3DMsoNormal>Note: My UEFI implementation is on 64bit Intel Motherb=
+oard,
+so it differs from Apple's EFI<o:p></o:p></p>
+
+<p class=3DMsoNormal><o:p>&nbsp;</o:p></p>
+
+<p class=3DMsoNormal>The basic questions are:<o:p></o:p></p>
+
+<p class=3DMsoNormal><o:p>&nbsp;</o:p></p>
+
+<p class=3DMsoListParagraph style=3D'text-indent:-18.0pt;mso-list:l0 level1=
+ lfo1'><![if !supportLists]><span
+style=3D'font-family:Symbol'><span style=3D'mso-list:Ignore'>&middot;<span
+style=3D'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=
+&nbsp;&nbsp;
+</span></span></span><![endif]>What about chainloading in grub2? Does it
+support loading another EFI loader? Particularly, I want to load Windows Bo=
+ot
+Manager (in term of EFI that's EFI file) from GRUB?<o:p></o:p></p>
+
+<p class=3DMsoListParagraph><o:p>&nbsp;</o:p></p>
+
+<p class=3DMsoListParagraph style=3D'text-indent:-18.0pt;mso-list:l0 level1=
+ lfo1'><![if !supportLists]><span
+style=3D'font-family:Symbol'><span style=3D'mso-list:Ignore'>&middot;<span
+style=3D'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=
+&nbsp;&nbsp;
+</span></span></span><![endif]>What about &nbsp;device names in grub2 for E=
+FI?
+The problem&nbsp; is that old device names were based on BIOS device names,=
+ and
+it seems that in EFI it's not the same. For example, what disk is hd0?<o:p>=
+</o:p></p>
+
+<p class=3DMsoNormal><o:p>&nbsp;</o:p></p>
+
+<p class=3DMsoListParagraph style=3D'text-indent:-18.0pt;mso-list:l0 level1=
+ lfo1'><![if !supportLists]><span
+style=3D'font-family:Symbol'><span style=3D'mso-list:Ignore'>&middot;<span
+style=3D'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=
+&nbsp;&nbsp;
+</span></span></span><![endif]>If it possible to exit grub with EFI ERROR t=
+o
+process loading the next loader?<o:p></o:p></p>
+
+<p class=3DMsoNormal><o:p>&nbsp;</o:p></p>
+
+<p class=3DMsoNormal>There are actually much more questions than that so if
+anyone was working with EFI, it would be great<o:p></o:p></p>
+
+<p class=3DMsoNormal><o:p>&nbsp;</o:p></p>
+
+<p class=3DMsoNormal>Regards,<o:p></o:p></p>
+
+<p class=3DMsoNormal>Georgy<o:p></o:p></p>
+
+</div>
+
+</body>
+
+</html>
+
+--_000_41BA663C8B2F72499F48B0EF991C188E0479378002RUEXSTRCL1ruc_--
 
 
