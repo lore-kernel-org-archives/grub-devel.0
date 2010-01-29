@@ -1,38 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NaoP9-0006Sm-MK
-	for mharc-grub-devel@gnu.org; Fri, 29 Jan 2010 05:48:47 -0500
+	id 1Naomd-0000iL-35
+	for mharc-grub-devel@gnu.org; Fri, 29 Jan 2010 06:13:03 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NaoP6-0006Q4-KZ
-	for grub-devel@gnu.org; Fri, 29 Jan 2010 05:48:44 -0500
+	id 1NaomZ-0000ho-Tt
+	for grub-devel@gnu.org; Fri, 29 Jan 2010 06:12:59 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NaoP2-0006ML-KY
-	for grub-devel@gnu.org; Fri, 29 Jan 2010 05:48:41 -0500
-Received: from [199.232.76.173] (port=41758 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NaoP2-0006M1-C4
-	for grub-devel@gnu.org; Fri, 29 Jan 2010 05:48:40 -0500
-Received: from edge1.acronis.com ([91.195.23.132]:28032)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_MD5:16)
-	(Exim 4.60) (envelope-from <Georgy.Buranov@acronis.com>)
-	id 1NaoP1-0004xw-OE
-	for grub-devel@gnu.org; Fri, 29 Jan 2010 05:48:40 -0500
-From: Georgy Buranov <Georgy.Buranov@acronis.com>
-To: "grub-devel@gnu.org" <grub-devel@gnu.org>
-Date: Fri, 29 Jan 2010 13:26:50 +0300
-Thread-Topic: Grub2 on UEFI
-Thread-Index: AcqgzZHi/iKAqxHyQNK0yNJRsL43FQ==
-Message-ID: <41BA663C8B2F72499F48B0EF991C188E0479378002@RU-EXSTRCL1.ru.corp.acronis.com>
-Accept-Language: ru-RU, en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-acceptlanguage: ru-RU, en-US
-Content-Type: multipart/alternative;
-	boundary="_000_41BA663C8B2F72499F48B0EF991C188E0479378002RUEXSTRCL1ruc_"
+	id 1NaomV-0000hR-0l
+	for grub-devel@gnu.org; Fri, 29 Jan 2010 06:12:59 -0500
+Received: from [199.232.76.173] (port=39222 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NaomU-0000hO-R4
+	for grub-devel@gnu.org; Fri, 29 Jan 2010 06:12:54 -0500
+Received: from mail-fx0-f216.google.com ([209.85.220.216]:43215)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <hramrach@gmail.com>) id 1NaomU-00014z-D4
+	for grub-devel@gnu.org; Fri, 29 Jan 2010 06:12:54 -0500
+Received: by fxm8 with SMTP id 8so2246997fxm.26
+	for <grub-devel@gnu.org>; Fri, 29 Jan 2010 03:12:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:sender:received:in-reply-to
+	:references:from:date:x-google-sender-auth:message-id:subject:to
+	:content-type:content-transfer-encoding;
+	bh=o8jQWl8gn+E0mUN6jg3KRpYHlaWOPIx0xhD2VUllKTs=;
+	b=gQ7KuD3y+uFQdwqI3FzROo/Sa90nBqIRmNMDH+XyM4FoLE26+YBq8vQLGR4+krqAJv
+	35BkI4EGajCUUXNhxtlsPrKtxTq3Aq0iTfDlNWrn8InEVSNpBZwB0wpue7bWv24DeMNV
+	+cwPlxHBihJAvXLUR5ltItyew0TWJVkXFtCnE=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:sender:in-reply-to:references:from:date
+	:x-google-sender-auth:message-id:subject:to:content-type
+	:content-transfer-encoding;
+	b=OBlxIEjsmhQWptIPLxPEZfSmNUp118FqDLHXoyKE/bSf9A6qGAyYxyfF1D9G428gMO
+	ZA96lnmalxjCLCvzdwT19bU+kEzuBglYFfQ02zrNBpZmw95EHdwCD5WSbMHRNdHZBzaf
+	q/uqshT8Ban9YR3Sdm4dEBW31tCE7mwHBSzUk=
 MIME-Version: 1.0
-X-detected-operating-system: by monty-python.gnu.org: Windows 2000 SP4, XP SP1+
-X-Greylist: delayed 1257 seconds by postgrey-1.27 at monty-python;
-	Fri, 29 Jan 2010 05:48:38 EST
-Subject: Grub2 on UEFI
+Sender: hramrach@gmail.com
+Received: by 10.239.167.66 with SMTP id f2mr56924hbe.143.1264763572132; Fri, 
+	29 Jan 2010 03:12:52 -0800 (PST)
+In-Reply-To: <41BA663C8B2F72499F48B0EF991C188E0479378002@RU-EXSTRCL1.ru.corp.acronis.com>
+References: <41BA663C8B2F72499F48B0EF991C188E0479378002@RU-EXSTRCL1.ru.corp.acronis.com>
+From: Michal Suchanek <hramrach@centrum.cz>
+Date: Fri, 29 Jan 2010 12:12:32 +0100
+X-Google-Sender-Auth: ceb9f39ac0281db6
+Message-ID: <a5d587fb1001290312u56cafcafn4533a543454d1a88@mail.gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: Grub2 on UEFI
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,206 +58,63 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 29 Jan 2010 10:48:45 -0000
+X-List-Received-Date: Fri, 29 Jan 2010 11:13:00 -0000
 
---_000_41BA663C8B2F72499F48B0EF991C188E0479378002RUEXSTRCL1ruc_
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
-
-Hello all.
-
-I am now researching GRUB2 working on UEFI and I can't figure out even basi=
-c things. There is not much documentation in Wiki, so any help is appreciat=
+On 29 January 2010 11:26, Georgy Buranov <Georgy.Buranov@acronis.com> wrote=
+:
+> Hello all.
+>
+>
+>
+> I am now researching GRUB2 working on UEFI and I can't figure out even ba=
+sic
+> things. There is not much documentation in Wiki, so any help is appreciat=
 ed.
+>
+>
+>
+> Note: My UEFI implementation is on 64bit Intel Motherboard, so it differs
+> from Apple's EFI
+>
+>
+>
+> The basic questions are:
+>
+>
+>
+> =C2=B7=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 What about chainlo=
+ading in grub2? Does it support loading another
+> EFI loader? Particularly, I want to load Windows Boot Manager (in term of
+> EFI that's EFI file) from GRUB?
 
-Note: My UEFI implementation is on 64bit Intel Motherboard, so it differs f=
-rom Apple's EFI
+On Apple EFI I can chainload just fine, this should be no different on UEFI=
+.
 
-The basic questions are:
+>
+>
+>
+> =C2=B7=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 What about =C2=A0d=
+evice names in grub2 for EFI? The problem=C2=A0 is that
+> old device names were based on BIOS device names, and it seems that in EF=
+I
+> it's not the same. For example, what disk is hd0?
 
+Unfortunately, the disk order is firmware specific and nothing can be
+done about that. You should look at disk content or use UUIDs.
 
-*         What about chainloading in grub2? Does it support loading another=
- EFI loader? Particularly, I want to load Windows Boot Manager (in term of =
-EFI that's EFI file) from GRUB?
+>
+>
+>
+> =C2=B7=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 If it possible to =
+exit grub with EFI ERROR to process loading the
+> next loader?
+>
 
+Exiting grub is in itself an error, an OS loader should never end.
+So look for some quit command.
 
+Thanks
 
-*         What about  device names in grub2 for EFI? The problem  is that o=
-ld device names were based on BIOS device names, and it seems that in EFI i=
-t's not the same. For example, what disk is hd0?
-
-
-*         If it possible to exit grub with EFI ERROR to process loading the=
- next loader?
-
-There are actually much more questions than that so if anyone was working w=
-ith EFI, it would be great
-
-Regards,
-Georgy
-
---_000_41BA663C8B2F72499F48B0EF991C188E0479378002RUEXSTRCL1ruc_
-Content-Type: text/html; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
-
-<html xmlns:v=3D"urn:schemas-microsoft-com:vml" xmlns:o=3D"urn:schemas-micr=
-osoft-com:office:office" xmlns:w=3D"urn:schemas-microsoft-com:office:word" =
-xmlns:m=3D"http://schemas.microsoft.com/office/2004/12/omml" xmlns=3D"http:=
-//www.w3.org/TR/REC-html40">
-
-<head>
-<meta http-equiv=3DContent-Type content=3D"text/html; charset=3Dus-ascii">
-<meta name=3DGenerator content=3D"Microsoft Word 12 (filtered medium)">
-<style>
-<!--
- /* Font Definitions */
- @font-face
-	{font-family:Wingdings;
-	panose-1:5 0 0 0 0 0 0 0 0 0;}
-@font-face
-	{font-family:"Cambria Math";
-	panose-1:2 4 5 3 5 4 6 3 2 4;}
-@font-face
-	{font-family:Calibri;
-	panose-1:2 15 5 2 2 2 4 3 2 4;}
- /* Style Definitions */
- p.MsoNormal, li.MsoNormal, div.MsoNormal
-	{margin:0cm;
-	margin-bottom:.0001pt;
-	font-size:11.0pt;
-	font-family:"Calibri","sans-serif";}
-a:link, span.MsoHyperlink
-	{mso-style-priority:99;
-	color:blue;
-	text-decoration:underline;}
-a:visited, span.MsoHyperlinkFollowed
-	{mso-style-priority:99;
-	color:purple;
-	text-decoration:underline;}
-p.MsoListParagraph, li.MsoListParagraph, div.MsoListParagraph
-	{mso-style-priority:34;
-	margin-top:0cm;
-	margin-right:0cm;
-	margin-bottom:0cm;
-	margin-left:36.0pt;
-	margin-bottom:.0001pt;
-	font-size:11.0pt;
-	font-family:"Calibri","sans-serif";}
-span.EmailStyle17
-	{mso-style-type:personal-compose;
-	font-family:"Calibri","sans-serif";
-	color:windowtext;}
-.MsoChpDefault
-	{mso-style-type:export-only;}
-@page Section1
-	{size:612.0pt 792.0pt;
-	margin:2.0cm 42.5pt 2.0cm 3.0cm;}
-div.Section1
-	{page:Section1;}
- /* List Definitions */
- @list l0
-	{mso-list-id:1885674182;
-	mso-list-type:hybrid;
-	mso-list-template-ids:-2041943520 67698689 67698691 67698693 67698689 6769=
-8691 67698693 67698689 67698691 67698693;}
-@list l0:level1
-	{mso-level-number-format:bullet;
-	mso-level-text:\F0B7;
-	mso-level-tab-stop:none;
-	mso-level-number-position:left;
-	text-indent:-18.0pt;
-	font-family:Symbol;}
-ol
-	{margin-bottom:0cm;}
-ul
-	{margin-bottom:0cm;}
--->
-</style>
-<!--[if gte mso 9]><xml>
- <o:shapedefaults v:ext=3D"edit" spidmax=3D"1026" />
-</xml><![endif]--><!--[if gte mso 9]><xml>
- <o:shapelayout v:ext=3D"edit">
-  <o:idmap v:ext=3D"edit" data=3D"1" />
- </o:shapelayout></xml><![endif]-->
-</head>
-
-<body lang=3DEN-US link=3Dblue vlink=3Dpurple>
-
-<div class=3DSection1>
-
-<p class=3DMsoNormal>Hello all.<o:p></o:p></p>
-
-<p class=3DMsoNormal><o:p>&nbsp;</o:p></p>
-
-<p class=3DMsoNormal>I am now researching GRUB2 working on UEFI and I can't
-figure out even basic things. There is not much documentation in Wiki, so a=
-ny
-help is appreciated.<o:p></o:p></p>
-
-<p class=3DMsoNormal><o:p>&nbsp;</o:p></p>
-
-<p class=3DMsoNormal>Note: My UEFI implementation is on 64bit Intel Motherb=
-oard,
-so it differs from Apple's EFI<o:p></o:p></p>
-
-<p class=3DMsoNormal><o:p>&nbsp;</o:p></p>
-
-<p class=3DMsoNormal>The basic questions are:<o:p></o:p></p>
-
-<p class=3DMsoNormal><o:p>&nbsp;</o:p></p>
-
-<p class=3DMsoListParagraph style=3D'text-indent:-18.0pt;mso-list:l0 level1=
- lfo1'><![if !supportLists]><span
-style=3D'font-family:Symbol'><span style=3D'mso-list:Ignore'>&middot;<span
-style=3D'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=
-&nbsp;&nbsp;
-</span></span></span><![endif]>What about chainloading in grub2? Does it
-support loading another EFI loader? Particularly, I want to load Windows Bo=
-ot
-Manager (in term of EFI that's EFI file) from GRUB?<o:p></o:p></p>
-
-<p class=3DMsoListParagraph><o:p>&nbsp;</o:p></p>
-
-<p class=3DMsoListParagraph style=3D'text-indent:-18.0pt;mso-list:l0 level1=
- lfo1'><![if !supportLists]><span
-style=3D'font-family:Symbol'><span style=3D'mso-list:Ignore'>&middot;<span
-style=3D'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=
-&nbsp;&nbsp;
-</span></span></span><![endif]>What about &nbsp;device names in grub2 for E=
-FI?
-The problem&nbsp; is that old device names were based on BIOS device names,=
- and
-it seems that in EFI it's not the same. For example, what disk is hd0?<o:p>=
-</o:p></p>
-
-<p class=3DMsoNormal><o:p>&nbsp;</o:p></p>
-
-<p class=3DMsoListParagraph style=3D'text-indent:-18.0pt;mso-list:l0 level1=
- lfo1'><![if !supportLists]><span
-style=3D'font-family:Symbol'><span style=3D'mso-list:Ignore'>&middot;<span
-style=3D'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=
-&nbsp;&nbsp;
-</span></span></span><![endif]>If it possible to exit grub with EFI ERROR t=
-o
-process loading the next loader?<o:p></o:p></p>
-
-<p class=3DMsoNormal><o:p>&nbsp;</o:p></p>
-
-<p class=3DMsoNormal>There are actually much more questions than that so if
-anyone was working with EFI, it would be great<o:p></o:p></p>
-
-<p class=3DMsoNormal><o:p>&nbsp;</o:p></p>
-
-<p class=3DMsoNormal>Regards,<o:p></o:p></p>
-
-<p class=3DMsoNormal>Georgy<o:p></o:p></p>
-
-</div>
-
-</body>
-
-</html>
-
---_000_41BA663C8B2F72499F48B0EF991C188E0479378002RUEXSTRCL1ruc_--
+Michal
 
 
