@@ -1,45 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NacEf-0005jz-3P
-	for mharc-grub-devel@gnu.org; Thu, 28 Jan 2010 16:49:09 -0500
+	id 1Najeb-0002pq-HP
+	for mharc-grub-devel@gnu.org; Fri, 29 Jan 2010 00:44:25 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NacEd-0005j2-JC
-	for grub-devel@gnu.org; Thu, 28 Jan 2010 16:49:07 -0500
+	id 1NajeZ-0002pd-CS
+	for grub-devel@gnu.org; Fri, 29 Jan 2010 00:44:23 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1NacEc-0005iI-9S
-	for grub-devel@gnu.org; Thu, 28 Jan 2010 16:49:07 -0500
-Received: from [199.232.76.173] (port=52449 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NacEb-0005iF-Vz
-	for grub-devel@gnu.org; Thu, 28 Jan 2010 16:49:06 -0500
-Received: from mail.sigmos.de ([89.28.140.11]:43483)
+	id 1NajeU-0002ng-BZ
+	for grub-devel@gnu.org; Fri, 29 Jan 2010 00:44:22 -0500
+Received: from [199.232.76.173] (port=51973 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NajeU-0002nX-8l
+	for grub-devel@gnu.org; Fri, 29 Jan 2010 00:44:18 -0500
+Received: from lo.gmane.org ([80.91.229.12]:38973)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <chris@ilovelinux.de>) id 1NacEX-0006Vx-3k
-	for grub-devel@gnu.org; Thu, 28 Jan 2010 16:49:01 -0500
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.sigmos.de (Postfix) with ESMTP id 4914113182D9
-	for <grub-devel@gnu.org>; Thu, 28 Jan 2010 22:48:54 +0100 (CET)
-Received: from mail.sigmos.de ([127.0.0.1])
-	by localhost (mail.sigmos.de [127.0.0.1]) (amavisd-maia, port 10024)
-	with ESMTP id 30082-05 for <grub-devel@gnu.org>;
-	Thu, 28 Jan 2010 22:48:54 +0100 (CET)
-Received: from chris.localnet (e183144096.adsl.alicedsl.de [85.183.144.96])
-	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
-	(No client certificate requested)
-	(Authenticated sender: chris@ilovelinux.de)
-	by mail.sigmos.de (Postfix) with ESMTP id CBEA113182D8
-	for <grub-devel@gnu.org>; Thu, 28 Jan 2010 22:48:53 +0100 (CET)
-From: Christian Schmitt <chris@ilovelinux.de>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Date: Thu, 28 Jan 2010 22:48:52 +0100
-User-Agent: KMail/1.13.0 (Linux/2.6.32-gentoo-r2; KDE/4.3.95; x86_64; ; )
-References: <201001271036.41690.chris@ilovelinux.de>
-In-Reply-To: <201001271036.41690.chris@ilovelinux.de>
-MIME-Version: 1.0
-Content-Type: Text/Plain;
-  charset="iso-8859-6"
+	(envelope-from <gcbgd-grub-devel@m.gmane.org>) id 1NajeT-0002Gb-Jj
+	for grub-devel@gnu.org; Fri, 29 Jan 2010 00:44:17 -0500
+Received: from list by lo.gmane.org with local (Exim 4.69)
+	(envelope-from <gcbgd-grub-devel@m.gmane.org>) id 1NajeP-0008An-VQ
+	for grub-devel@gnu.org; Fri, 29 Jan 2010 06:44:14 +0100
+Received: from cpe-98-14-168-185.nyc.res.rr.com ([98.14.168.185])
+	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
+	id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Fri, 29 Jan 2010 06:44:13 +0100
+Received: from wsmithgnu by cpe-98-14-168-185.nyc.res.rr.com with local
+	(Gmexim 0.1 (Debian)) id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Fri, 29 Jan 2010 06:44:13 +0100
+X-Injected-Via-Gmane: http://gmane.org/
+To: grub-devel@gnu.org
+From: Wesley Smith <wsmithgnu@gmail.com>
+Date: Fri, 29 Jan 2010 05:43:53 +0000 (UTC)
+Message-ID: <loom.20100129T063831-47@post.gmane.org>
+References: <loom.20100128T041511-405@post.gmane.org>
+	<20100128114547.GI4409@riva.ucam.org>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
-Message-Id: <201001282248.52403.chris@ilovelinux.de>
+X-Complaints-To: usenet@ger.gmane.org
+X-Gmane-NNTP-Posting-Host: sea.gmane.org
+User-Agent: Loom/3.14 (http://gmane.org/)
+X-Loom-IP: 98.14.168.185 (Mozilla/5.0 (X11; U; Linux x86_64; en-US;
+	rv:1.9.1.3) Gecko/20091020 Ubuntu/9.10 (karmic) Firefox/3.5.3)
+Sender: news <news@ger.gmane.org>
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] grub-install PPC fixes
+Subject: Re: Is it possible to have grub2's boot.img as my MBR, but have
+	it	look in a separate partition for core.img?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,39 +55,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 28 Jan 2010 21:49:07 -0000
+X-List-Received-Date: Fri, 29 Jan 2010 05:44:23 -0000
 
-Hello,
+Colin Watson <cjwatson <at> ubuntu.com> writes:
 
-I'm sorry for not supplying a proper Changelog directly. Well, here it goes:
+> ...
+> Yes, you can do this by using 'grub-install /dev/sda1' (or whatever the
+> device name for your /boot partition is).
 
-2010-01-28  Christian Schmitt  <chris@ilovelinux.de>
+Thanks for your help, but no, it appears you cannot do this by simply using
+"grub-install /dev/sdx". I tried this, and yes, it did make the target
+partition bootable (it contained a Grub loader in its PBR). However, to ensure
+the disk MBR had also been updated and was now getting its core.img file from
+the /boot partition and not from the sectors immediately following it, I built
+a dummy track containing just the MBR post-"grub-install" and nothing but zeros
+after, and then I copied it to /dev/sda:
 
-        * util/ieee1275/grub-install.in: fix the nvsetenv call to actually 
-write the boot device to NVRAM. It did not produce an error but nothing was 
-written. Now it is also in accordance with the nvsetenv 	manpage.
-Do not hardcode ofpathname and nvsetenv paths as these can be different 		
-on some systems.
+dd if=/dev/zero of=/track.image bs=512 count=63
+dd if=/dev/sda of=/track.image bs=512 count=1 conv=notrunc
+dd if=/track.image of=/dev/sda bs=512 count=63
 
+If the MBR no longer needs the embedded core.img, then it being replaced with
+empty sectors shouldn't bother Grub the slightest. Unfortunately, upon reboot I
+was greeted only with the word "GRUB" and a blinking cursor, which I took to
+mean it couldn't find core.img and was unable to proceed.
 
+It would be nice if Grub2 could both make a partition bootable and also install
+an MBR that relied on that partition (rather than the embedded core.img). I
+know this is "dangerous," but it is necessary sometimes, and it was not at all
+difficult to accomplish with legacy Grub.
 
-On Wednesday 27 January 2010 10:36:41 Christian Schmitt wrote:
-> Hello,
+> Note that this setup typically requires the use of blocklists, which are
+> inherently unreliable.  For example, you may find that you need to
+> re-run grub-install after certain filesystem operations; see the "And
+> blocklists?" section of http://grub.enbug.org/BIOS_Boot_Partition for a
+> description of the problem.  This problem was present in GRUB Legacy as
+> well, although it did not warn about it.
 > 
-> the latest trunk version of Grub works now nicely on my PPC machine,
-> however, grub-install needs some fixes. The following patch changes the
-> hardcoded ofpathname and nvsetenv paths to something more flexible.
-> The most important change however ist that the script now passes the "boot-
-> device" variable properly to nvsetenv. The old version did not produce an
-> error, but the change was not written to nvram.
-> 
-> I hope this patch gets applied.
-> 
-> Changelog:
-> "util/ieee1275/grub-install.in: do not hardcode ofpathname and nvsetenv
-> paths and fix nvsetenv call to actually write the boot device to NVRAM"
-> 
-> Cheers,
-> Chris
+
+
+
 
 
