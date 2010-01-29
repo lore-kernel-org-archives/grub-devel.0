@@ -1,37 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Nas1k-0001jB-NG
-	for mharc-grub-devel@gnu.org; Fri, 29 Jan 2010 09:40:52 -0500
+	id 1NauF2-0003Nf-VM
+	for mharc-grub-devel@gnu.org; Fri, 29 Jan 2010 12:02:45 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Nas1i-0001j4-Hf
-	for grub-devel@gnu.org; Fri, 29 Jan 2010 09:40:50 -0500
+	id 1NauEz-0003Mu-6D
+	for grub-devel@gnu.org; Fri, 29 Jan 2010 12:02:41 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Nas1g-0001ht-Po
-	for grub-devel@gnu.org; Fri, 29 Jan 2010 09:40:49 -0500
-Received: from [199.232.76.173] (port=48972 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Nas1g-0001hm-Lf
-	for grub-devel@gnu.org; Fri, 29 Jan 2010 09:40:48 -0500
-Received: from edge1.acronis.com ([91.195.23.132]:57431)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_MD5:16)
-	(Exim 4.60) (envelope-from <Georgy.Buranov@acronis.com>)
-	id 1Nas1g-0001Cs-7d
-	for grub-devel@gnu.org; Fri, 29 Jan 2010 09:40:48 -0500
-From: Georgy Buranov <Georgy.Buranov@acronis.com>
-To: "grub-devel@gnu.org" <grub-devel@gnu.org>
-Date: Fri, 29 Jan 2010 17:39:40 +0300
-Thread-Topic: Grub2 on UEFI
-Thread-Index: Acqg2oXioXB4Zl+UQp6ar7iuZYI9hgAFPY2A
-Message-ID: <41BA663C8B2F72499F48B0EF991C188E0479378257@RU-EXSTRCL1.ru.corp.acronis.com>
-References: <e18fdcb5-b179-44b7-ada5-1b72c4d3a429@edge1.acronis.com>
-In-Reply-To: <e18fdcb5-b179-44b7-ada5-1b72c4d3a429@edge1.acronis.com>
-Accept-Language: ru-RU, en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-acceptlanguage: ru-RU, en-US
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	id 1NauEv-0003Ln-4M
+	for grub-devel@gnu.org; Fri, 29 Jan 2010 12:02:40 -0500
+Received: from [199.232.76.173] (port=34287 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NauEt-0003Lh-Vg
+	for grub-devel@gnu.org; Fri, 29 Jan 2010 12:02:36 -0500
+Received: from mail-bw0-f215.google.com ([209.85.218.215]:51052)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <hramrach@gmail.com>) id 1NauEt-0005u8-EO
+	for grub-devel@gnu.org; Fri, 29 Jan 2010 12:02:35 -0500
+Received: by bwz7 with SMTP id 7so1140949bwz.26
+	for <grub-devel@gnu.org>; Fri, 29 Jan 2010 09:02:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:sender:received:in-reply-to
+	:references:date:x-google-sender-auth:message-id:subject:from:to
+	:content-type; bh=CubGjLe/i4QDkvVD6h1BHGKcNUlnqo/Q9Fkc+zMoAEE=;
+	b=vO6UtoXIgNaWuEKvw17eoRZn82W8x1FNWbhF90MVoXfCWa69+ae88iu+usvgNP2kuk
+	JrkIfr/kKyjqxAjV/sXPHLoVchBFmuk6qItG4eGXAMhZm9cpUnxJJPuCB6kza5b+6xka
+	cAxTitmQyxnIP5YAr73hQO0TlgyXmR19Xw7No=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:sender:in-reply-to:references:date
+	:x-google-sender-auth:message-id:subject:from:to:content-type;
+	b=G4IIQUbeERrRRBeU4ooQI6ggPRe/Fk2UIC3dgM/pKP9s1E9CevZo4enyhkvR4q7mMB
+	5lEFR3bTr4RzXpJcv9qOhd96ekLwZk1zhayQCT1+FKbWqKfTK9Zb8G4IYq14ydMmHWrM
+	tMcejcbOebrGQPYm8s2VwmYKKMzWKmqvYteLA=
 MIME-Version: 1.0
-X-detected-operating-system: by monty-python.gnu.org: Windows 2000 SP4, XP SP1+
+Sender: hramrach@gmail.com
+Received: by 10.239.159.19 with SMTP id w19mr93227hbc.138.1264784554428; Fri, 
+	29 Jan 2010 09:02:34 -0800 (PST)
+In-Reply-To: <41BA663C8B2F72499F48B0EF991C188E0479378257@RU-EXSTRCL1.ru.corp.acronis.com>
+References: <e18fdcb5-b179-44b7-ada5-1b72c4d3a429@edge1.acronis.com>
+	<41BA663C8B2F72499F48B0EF991C188E0479378257@RU-EXSTRCL1.ru.corp.acronis.com>
+Date: Fri, 29 Jan 2010 18:02:34 +0100
+X-Google-Sender-Auth: c1836d49b506a3a4
+Message-ID: <a5d587fb1001290902g3c031211v7e20c37219ffbfda@mail.gmail.com>
+From: Michal Suchanek <hramrach@centrum.cz>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: Grub2 on UEFI
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -45,39 +56,55 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 29 Jan 2010 14:40:51 -0000
+X-List-Received-Date: Fri, 29 Jan 2010 17:02:41 -0000
 
-> ?????????????????? What about chainloading in grub2? Does it support load=
-ing another
-> EFI loader? Particularly, I want to load Windows Boot Manager (in term of
-> EFI that's EFI file) from GRUB?
-
-> On Apple EFI I can chainload just fine, this should be no different on UE=
-FI.
-
-What do you mean by chainloading in case of UEFI? For example, I got EFI Sy=
-stem Partition and 3 OS Loaders there (eLilo, GRUB2 and Windows Boot Manage=
-r).=20
-
-/EFI/Boot/GRUB/bootx64.efi
-/EFI/Boot/eLilo/bootx64.efi
-/EFI/Boot/Microsoft/bootx64.efi
-
-I need a way to load both Boot Manager and eLilo for grub. Can you please s=
-how me the example of config file?
-
+On 29/01/2010, Georgy Buranov <Georgy.Buranov@acronis.com> wrote:
+> > ?????????????????? What about chainloading in grub2? Does it support loading another
+>
+> > EFI loader? Particularly, I want to load Windows Boot Manager (in term of
+>  > EFI that's EFI file) from GRUB?
 >
 >
+> > On Apple EFI I can chainload just fine, this should be no different on UEFI.
 >
-> ?????????????????? If it possible to exit grub with EFI ERROR to process =
-loading the
-> next loader?
 >
+> What do you mean by chainloading in case of UEFI? For example, I got EFI System Partition and 3 OS Loaders there (eLilo, GRUB2 and Windows Boot Manager).
+>
+>  /EFI/Boot/GRUB/bootx64.efi
+>  /EFI/Boot/eLilo/bootx64.efi
+>  /EFI/Boot/Microsoft/bootx64.efi
+>
+>  I need a way to load both Boot Manager and eLilo for grub. Can you please show me the example of config file?
 
-> Exiting grub is in itself an error, an OS loader should never end.
-> So look for some quit command.
+The command to use is chainloader or similar (as opposed to the
+'linux' command used to load a Linux kernel) and it takes the name of
+other .efi image as the parameter. You can try it in the grub
+commandline.
 
-Why? I think it was in old BIOS times. EFI was a boot order concept, in one=
- loader is failed, another one is trying to boot.
+If you want to put that in a menu look at the existing config and the
+scripts in your distro that generate it. Editing the config file is
+generally useless as it is usually generated by a script.
+
+>
+>  >
+>  >
+>  >
+>  > ?????????????????? If it possible to exit grub with EFI ERROR to process loading the
+>  > next loader?
+>  >
+>
+>
+>  > Exiting grub is in itself an error, an OS loader should never end.
+>  > So look for some quit command.
+>
+>
+> Why? I think it was in old BIOS times. EFI was a boot order concept, in one loader is failed, another one is trying to boot.
+
+If the boot loader exited it has obviously not loaded any OS hence it
+has failed.
+
+Thanks
+
+Michal
 
 
