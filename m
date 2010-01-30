@@ -1,53 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Nb5fr-0000Ar-1o
-	for mharc-grub-devel@gnu.org; Sat, 30 Jan 2010 00:15:11 -0500
+	id 1NbD7e-0005BL-Nr
+	for mharc-grub-devel@gnu.org; Sat, 30 Jan 2010 08:12:22 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Nb5fo-0000Ae-Kk
-	for grub-devel@gnu.org; Sat, 30 Jan 2010 00:15:08 -0500
-Received: from [199.232.76.173] (port=60453 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Nb5fo-0000AW-0F
-	for grub-devel@gnu.org; Sat, 30 Jan 2010 00:15:08 -0500
+	id 1NbD7d-0005BA-59
+	for grub-devel@gnu.org; Sat, 30 Jan 2010 08:12:21 -0500
+Received: from [199.232.76.173] (port=46730 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NbD7c-0005Ap-Om
+	for grub-devel@gnu.org; Sat, 30 Jan 2010 08:12:20 -0500
 Received: from Debian-exim by monty-python.gnu.org with spam-scanned (Exim
-	4.60) (envelope-from <bruce.dubbs@gmail.com>) id 1Nb5fn-0002S2-4b
-	for grub-devel@gnu.org; Sat, 30 Jan 2010 00:15:07 -0500
-Received: from mail-yx0-f186.google.com ([209.85.210.186]:62808)
+	4.60) (envelope-from <hramrach@gmail.com>) id 1NbD7b-0001qT-AA
+	for grub-devel@gnu.org; Sat, 30 Jan 2010 08:12:20 -0500
+Received: from mail-fx0-f216.google.com ([209.85.220.216]:42285)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bruce.dubbs@gmail.com>) id 1Nb5fm-0002Re-Ip
-	for grub-devel@gnu.org; Sat, 30 Jan 2010 00:15:06 -0500
-Received: by yxe16 with SMTP id 16so978877yxe.26
-	for <grub-devel@gnu.org>; Fri, 29 Jan 2010 21:15:05 -0800 (PST)
+	(envelope-from <hramrach@gmail.com>) id 1NbD7a-0001qE-St
+	for grub-devel@gnu.org; Sat, 30 Jan 2010 08:12:19 -0500
+Received: by fxm8 with SMTP id 8so3269494fxm.26
+	for <grub-devel@gnu.org>; Sat, 30 Jan 2010 05:12:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:content-type
-	:content-transfer-encoding;
-	bh=zHb3XqB74AoUty95y6jbMCkTKUni98C3s8HgLeufUeI=;
-	b=S7GwDjeEzgB9CjYZbbxr2lo7E0xhCJ0ukSX2HlL4OMp3XS04fxYUt64iJEMT43Fbei
-	msbM6BqQBfMwZIgEf/k0J0GcmGWBdUsP0V10KyE0MHSAU5JWJ/9qqM9Z0VL6kdo7i2Q8
-	gqk4w13zYW3g8n338CGZ1+Mr3/UixS3AcNIjA=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject
+	h=domainkey-signature:mime-version:sender:received:in-reply-to
+	:references:from:date:x-google-sender-auth:message-id:subject:to
 	:content-type:content-transfer-encoding;
-	b=VW5FF6hYKSODQCqbT6/y8LHeg4P1ra5oNO4UoL9TvdJXnww7QyHo3sCOeDeiLlPwKs
-	L50Suvlv2hx2ZeOf6bME+n11tYTYEF2wpljpgQwvfXTl/64h6nbKqeBj3hd07SDHDsuI
-	vIYybSerGpMoYrNlcZvSl4Kjj50psFf/y9qXQ=
-Received: by 10.101.158.10 with SMTP id k10mr2229359ano.87.1264828505576;
-	Fri, 29 Jan 2010 21:15:05 -0800 (PST)
-Received: from ?192.168.0.75? (cpe-24-174-183-197.satx.res.rr.com
-	[24.174.183.197])
-	by mx.google.com with ESMTPS id 22sm977288ywh.30.2010.01.29.21.15.04
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Fri, 29 Jan 2010 21:15:05 -0800 (PST)
-Message-ID: <4B63C058.6070901@gmail.com>
-Date: Fri, 29 Jan 2010 23:15:04 -0600
-From: Bruce Dubbs <bruce.dubbs@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
-	rv:1.8.1.16) Gecko/20080722 SeaMonkey/1.1.11
+	bh=ivNIGsZy7L9uByyl/fCz5VCkgkW4MZGB4yL4WpTZXQ8=;
+	b=qXrJqhyJtWDTU1zFs/JrZx4xYy6efytyi8jmyWUIm5xm2TY8xhlX5p8bFwZDb5qfly
+	UJm5eR62mfxXEGN4A727JayJ83ArW1j/nl3+CNvgRkbOGMefpo1U98M4T8E45LtVXoeF
+	tWn5GYz9Djzg/bpjpvNv/6xwtK1kpT7UaVTY0=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:sender:in-reply-to:references:from:date
+	:x-google-sender-auth:message-id:subject:to:content-type
+	:content-transfer-encoding;
+	b=TAqhhE8HHhY7MIiWt3vOMaPXQUsm6qSuWyTNY6YdjboQ4Ea6UzupdXfGjJ0Op/qXTZ
+	I5iRXaZ6d4yzfbdfqZMVlKxd03wq19PEbCEa8Go7AwvTvAp/w5NiyCEmf8XVcRLjB/yF
+	EwAEcP7RJAv7BYeHqS8snPR6Eih5/IrelJiNY=
 MIME-Version: 1.0
+Sender: hramrach@gmail.com
+Received: by 10.239.187.209 with SMTP id m17mr111174hbh.148.1264857137236; 
+	Sat, 30 Jan 2010 05:12:17 -0800 (PST)
+In-Reply-To: <4B63C058.6070901@gmail.com>
+References: <4B63C058.6070901@gmail.com>
+From: Michal Suchanek <hramrach@centrum.cz>
+Date: Sat, 30 Jan 2010 14:11:57 +0100
+X-Google-Sender-Auth: 548055c4d7fcdc27
+Message-ID: <a5d587fb1001300511j5de8c76atd210a551265c0c76@mail.gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: GRUB FAQ
+Subject: Re: GRUB FAQ
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,26 +58,57 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 30 Jan 2010 05:15:09 -0000
+X-List-Received-Date: Sat, 30 Jan 2010 13:12:21 -0000
 
-I'm working on updating the GRUB FAQ.  So far I've got the following 
-questions.  Does anyone have any corrections or additional questions?
+On 30 January 2010 06:15, Bruce Dubbs <bruce.dubbs@gmail.com> wrote:
+> I'm working on updating the GRUB FAQ. =C2=A0So far I've got the following
+> questions. =C2=A0Does anyone have any corrections or additional questions=
+?
 
-After I define the questions, I'll work on the answers.  :)
+Ones that are missing would be:
 
-   -- Bruce
+* Do I have to install grub on my hardrive?
+
+Because it should be noted that with some bootloaders it is not quite
+easy or even possible at all to load the OS from a disk/partition
+different from the one where the loader is installed but GRUB can
+easily run form a rescue CD or an USB stick (or perhaps PXE - can it
+already?). This is something that may not be obvious to people coming
+from such simplistic bootloaders and it is one of the major advantages
+of GRUB.
+
+This brings the networking issues:
+
+* Can grub be loaded over the network (such as over PXE) ?
+
+  It most likely can as there is a kernel for pxelinux for loading any
+floppy image and emulating a floppy so it should work like this at the
+very least.
+
+* Can grub load the system from the network?
+
+I think it is somewhat possible with some additional PXE module not
+part of grub mainline but I have never tried for myself.
+
+These questions seem to be somewhat x86-pc-centric.
+
+The ones concerning support for different platforms would be:
+
+* What platforms does grub support?
 
 
-1.  I have questions about GRUB!
-2.  Why did you need to rewrite GRUB?
-3.  How does GNU GRUB differ from GRUB Legacy?
-4.  Where is the documentation?
-5.  Can GRUB boot my operating system from large hard disks?
-6.  How are partitions specified?  It seems to be
-     very different from the notation in my operating system.
-7.  How can I boot Windows (or DOS) from a non-first disk?
-8.  Can I install GRUB to a partition boot sector?
-9.  How do I uninstall GRUB from my hard disk drive?
-10. I installed GRUB, but it just hangs up.  What now?
+* How do I install/run grub on my computer?
+
+This is non-obvious. Installing on different platforms varies wildly.
+
+For example, Apple's EFI is somewhat supported as it somewhat conforms
+to the EFI standard but I could not get a conclusive answer how to run
+grub on Apple x86 hardware. When I find a way that works on one
+computer it would fail on another.
+
+
+Thanks
+
+Michal
 
 
