@@ -1,56 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NbDop-0007bK-Kf
-	for mharc-grub-devel@gnu.org; Sat, 30 Jan 2010 08:56:59 -0500
+	id 1NbI24-0000W2-Co
+	for mharc-grub-devel@gnu.org; Sat, 30 Jan 2010 13:26:56 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NbDoo-0007ZL-I0
-	for grub-devel@gnu.org; Sat, 30 Jan 2010 08:56:58 -0500
-Received: from [199.232.76.173] (port=57789 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NbDoo-0007Ys-7D
-	for grub-devel@gnu.org; Sat, 30 Jan 2010 08:56:58 -0500
+	id 1NbI21-0000Vu-Vy
+	for grub-devel@gnu.org; Sat, 30 Jan 2010 13:26:54 -0500
+Received: from [199.232.76.173] (port=51725 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NbI20-0000Vm-I2
+	for grub-devel@gnu.org; Sat, 30 Jan 2010 13:26:52 -0500
 Received: from Debian-exim by monty-python.gnu.org with spam-scanned (Exim
-	4.60) (envelope-from <plr.vincent@gmail.com>) id 1NbDon-0007LC-AB
-	for grub-devel@gnu.org; Sat, 30 Jan 2010 08:56:57 -0500
-Received: from mail-ew0-f228.google.com ([209.85.219.228]:55224)
+	4.60) (envelope-from <swapnil.pict@gmail.com>) id 1NbI20-0003zD-1d
+	for grub-devel@gnu.org; Sat, 30 Jan 2010 13:26:52 -0500
+Received: from mail-pz0-f188.google.com ([209.85.222.188]:43144)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <plr.vincent@gmail.com>) id 1NbDon-0007L2-1r
-	for grub-devel@gnu.org; Sat, 30 Jan 2010 08:56:57 -0500
-Received: by ewy28 with SMTP id 28so385952ewy.8
-	for <grub-devel@gnu.org>; Sat, 30 Jan 2010 05:56:54 -0800 (PST)
+	(envelope-from <swapnil.pict@gmail.com>) id 1NbI1z-0003yp-Og
+	for grub-devel@gnu.org; Sat, 30 Jan 2010 13:26:51 -0500
+Received: by pzk26 with SMTP id 26so831687pzk.26
+	for <grub-devel@gnu.org>; Sat, 30 Jan 2010 10:26:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:from:to:subject:date
-	:user-agent:references:in-reply-to:mime-version:content-type
-	:content-transfer-encoding:message-id;
-	bh=UAFQJR9xTdt368NqoAgn5N95JNsi2kWzKW8E0ycsymQ=;
-	b=dcx0eOpVFvNLqObJSaMCD/zA2UtmmhIur2Strl+eScPx05rCrU5l+NUKSrjIPArmyt
-	9T0NAIYW7cpmo1nsN3zWolMnidsVn0iv2HTuWPVEkH+jMRfcwU/gg1lxfU3Qm9AcejAn
-	Zr0Xtzdz0M8BD2k6RAOtBPwlYmnYZ+Uog5qSk=
+	h=domainkey-signature:mime-version:received:date:message-id:subject
+	:from:to:content-type;
+	bh=O9Ghz4OBSp5SlSc7l/Mbj/jG8RN2YndTroyPcsv+VZc=;
+	b=WY0PUvTuSrNeR4grA8Hgf6zRptnMuK1YYfR+PhY5qkrYt82xmGxMYM8C9tnDwoL3FO
+	reQGrPILwj/0epKQoPfYyVRbu6dztiZ8jEgz0YOoH/9if7W3C/NQ8z9VrKYFcZU9JAMp
+	0u0dsaJPvuoKLXrqwgGHyIcjI4CdA5xR0Ut/o=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=from:to:subject:date:user-agent:references:in-reply-to:mime-version
-	:content-type:content-transfer-encoding:message-id;
-	b=jD7XPtFw1bQJyxCndaIzrMpsVm79U+WOhzGB/MCX25LqCFPGh3WQtaQhPg3Cty8uk0
-	fAUcpmdGvUpEEGbFyZgqywt4ZA5uZ5PEPOKWMJB4k9UvmFfFxYDouXk3FOk9fmqoyfLU
-	SmxmyT7bfjiLiWrK1qiprz6bXDifg0w+NziPE=
-Received: by 10.213.100.165 with SMTP id y37mr2056809ebn.71.1264859814664;
-	Sat, 30 Jan 2010 05:56:54 -0800 (PST)
-Received: from x2.localnet (ALille-154-1-82-137.w86-207.abo.wanadoo.fr
-	[86.207.39.137])
-	by mx.google.com with ESMTPS id 16sm2153679ewy.2.2010.01.30.05.56.52
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Sat, 30 Jan 2010 05:56:53 -0800 (PST)
-From: Vincent Pelletier <plr.vincent@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Date: Sat, 30 Jan 2010 14:57:07 +0100
-User-Agent: KMail/1.12.4 (Linux/2.6.30-1-amd64; KDE/4.3.4; x86_64; ; )
-References: <4B63C058.6070901@gmail.com>
-	<a5d587fb1001300511j5de8c76atd210a551265c0c76@mail.gmail.com>
-In-Reply-To: <a5d587fb1001300511j5de8c76atd210a551265c0c76@mail.gmail.com>
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	b=sTN3X7C4BUkclVWkImAhpDAlwNfD7glA91ENw98dLWjoJrIjzK60YGVrCfNexGnO7l
+	TJSgAyUSEp6QmvZbcjHq4pTiC36nVtj03B0abISVcYm+EPgQcOrxTwLI+1+ujqXioVJO
+	wTJP3gVif/YBqHq4n7TquyDeu7Gv2L/baQ+Vo=
 MIME-Version: 1.0
-Content-Type: Text/Plain;
-  charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <201001301457.08913.plr.vincent@gmail.com>
+Received: by 10.142.6.32 with SMTP id 32mr1647025wff.6.1264876010373; Sat, 30 
+	Jan 2010 10:26:50 -0800 (PST)
+Date: Sat, 30 Jan 2010 23:56:50 +0530
+Message-ID: <b2ac5deb1001301026g7648d4cbp3b2319796f18d217@mail.gmail.com>
+From: Swapnil Pimpale <swapnil.pict@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: GRUB FAQ
+Subject: Setting of PE bit reboots the system
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -63,32 +50,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 30 Jan 2010 13:56:58 -0000
+X-List-Received-Date: Sat, 30 Jan 2010 18:26:54 -0000
 
-Le samedi 30 janvier 2010 14:11:57, Michal Suchanek a =C3=A9crit :
-> * Do I have to install grub on my hardrive?
-[...]
-> This brings the networking issues:
+Hi all,
 
-A different understanding of the same wording leads to a yet another questi=
-on:
+I am working on GRUB 2 on Intel Core 2 Duo architecture. As a part of
+my academic project, I need to bring up the second core.
+When the second core comes up, I need to switch from real mode to
+protected mode.
+For this, I am trying to set the PE bit of cr0 register. But, whenever
+I set the PE bit the system reboots.
 
-  Can I install grub on a disk image ?
+Is there any solution on this problem?
 
-Actually, a friend of mine is trying to achieve it, and found no simple way=
-=2E..
-The use case is being able to continue generating flash card images from=20
-script. Something along the lines of debootstrap + tweaks to folders (incl.=
-=20
-replacing config files etc) + wraping the result in a disk image and=20
-installing a bootloader (grub 1 before, and now trying with grub 2).
-
-I didn't even try to search, so maybe he just didn't find the right bit of=
-=20
-information - which I think means it should be made more visible, as in a F=
-AQ.
-
-=2D-=20
-Vincent Pelletier
+Thanks,
+Swapnil Pimpale.
 
 
