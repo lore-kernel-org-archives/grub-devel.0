@@ -1,46 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Nc1dY-0002Ig-EO
-	for mharc-grub-devel@gnu.org; Mon, 01 Feb 2010 14:08:40 -0500
+	id 1Nc2TO-000772-Pa
+	for mharc-grub-devel@gnu.org; Mon, 01 Feb 2010 15:02:14 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Nc1dW-0002Hs-PR
-	for grub-devel@gnu.org; Mon, 01 Feb 2010 14:08:38 -0500
-Received: from [199.232.76.173] (port=55073 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Nc1dV-0002H4-Ph
-	for grub-devel@gnu.org; Mon, 01 Feb 2010 14:08:37 -0500
+	id 1Nc2TN-00076h-CS
+	for grub-devel@gnu.org; Mon, 01 Feb 2010 15:02:13 -0500
+Received: from [199.232.76.173] (port=35229 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Nc2TL-00076X-Ug
+	for grub-devel@gnu.org; Mon, 01 Feb 2010 15:02:11 -0500
 Received: from Debian-exim by monty-python.gnu.org with spam-scanned (Exim
-	4.60) (envelope-from <karvonen.jorma@gmail.com>) id 1Nc1dT-0000PX-1i
-	for grub-devel@gnu.org; Mon, 01 Feb 2010 14:08:37 -0500
-Received: from mail-fx0-f216.google.com ([209.85.220.216]:56517)
+	4.60) (envelope-from <gburanov@gmail.com>) id 1Nc2TJ-0001kv-0q
+	for grub-devel@gnu.org; Mon, 01 Feb 2010 15:02:11 -0500
+Received: from mail-bw0-f215.google.com ([209.85.218.215]:51901)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <karvonen.jorma@gmail.com>) id 1Nc1dS-0000PL-O0
-	for grub-devel@gnu.org; Mon, 01 Feb 2010 14:08:34 -0500
-Received: by fxm8 with SMTP id 8so5084814fxm.26
-	for <grub-devel@gnu.org>; Mon, 01 Feb 2010 11:08:33 -0800 (PST)
+	(envelope-from <gburanov@gmail.com>) id 1Nc2TI-0001kp-OC
+	for grub-devel@gnu.org; Mon, 01 Feb 2010 15:02:08 -0500
+Received: by bwz7 with SMTP id 7so3037713bwz.26
+	for <grub-devel@gnu.org>; Mon, 01 Feb 2010 12:02:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type;
-	bh=QfKlrhrFfMB9OfaSYqYd4p+XA1QWA9LLwRyZJTsOb1c=;
-	b=NZz7iaj8/hyHPg1EVceowrv/i3jIVHtkHPpvqmTwqqstY84y//c2I/uE4mP8qM2K4b
-	ghn1IgOehwgL8Fhr94eZ6RHOkvkaRTIoO3hlr8rIF4M1KpjQSUb6CSiqAiILsGzFLq8g
-	YOpbw0IyGXox0AyF6dBBkKhWnbv8TRmF2dWIQ=
+	:from:date:message-id:subject:to:cc:content-type;
+	bh=ttpp5gDfnC5haJEsO86zQKum7BnCU5aQ4JomzQmjyuI=;
+	b=MrW3A8vs5IaakbbGM1OwoL+iT8MLmOQGsfYHycX4wbBLqQQ+3TIE/Cm3GUOdlyR+Zb
+	iRpcIRcpdOpF3BIbF9ggNTrSo5uHzpztq1zrRL/alQCassnky4xx4duDyuRGP1BxemPU
+	nEwNGpQFXH7meJWZ18v0iJKoxBthMDZivTs/s=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=rlY+LzOyc1rubMsC4brSMqCGpFojR013LHHaCNrXtVmlA/wdp9FY7fY4pzRlgpeTp8
-	cLf8Mo2EFg0OgWgBgyVZrRlEhqSh7j9/pekVe4flSLxQTgyWUqPFURR8GFb5MikjZO8m
-	rAfczq1GwHHhqkyc0g+4AHDsIlBegVq82tTWQ=
+	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
+	:cc:content-type;
+	b=piFejZh1OiBZApmNXh/2n2m1WXHPANCrpF8VHMPPb245twElYlkA5cLGT0sEVU14Wx
+	e/Z2MNydjprJLgUUnDghSpMNcL0m+C89gN/r1tEspZIdfZgIa2xiYuLrHFTYwbDu3fVF
+	ZGLZLh0OZe7B6h+iltQiQRCq0RmKfCQYb+tjM=
 MIME-Version: 1.0
-Received: by 10.223.58.198 with SMTP id i6mr5064961fah.28.1265051313545; Mon, 
-	01 Feb 2010 11:08:33 -0800 (PST)
-In-Reply-To: <79829cc61002011021w333fc348i194b1093db9896e4@mail.gmail.com>
-References: <79829cc61002011021w333fc348i194b1093db9896e4@mail.gmail.com>
-Date: Mon, 1 Feb 2010 21:08:33 +0200
-Message-ID: <79829cc61002011108n66c7ba3dt23367c5f93990ece@mail.gmail.com>
-From: Jorma Karvonen <karvonen.jorma@gmail.com>
-To: grub-devel@gnu.org
-Content-Type: text/plain; charset=ISO-8859-1
+Received: by 10.204.33.69 with SMTP id g5mr265934bkd.167.1265054527319; Mon, 
+	01 Feb 2010 12:02:07 -0800 (PST)
+In-Reply-To: <4B66F393.9090205@gmail.com>
+References: <28743023.11265007634572.JavaMail.root@wombat> 
+	<4B66DCF8.7030500@rfc2549.org> <4B66DF9C.4060802@gmail.com> 
+	<d516a67d1002010608i3878891pd909bb6230dd699f@mail.gmail.com> 
+	<4B66F393.9090205@gmail.com>
+From: George Buranov <gburanov@gmail.com>
+Date: Mon, 1 Feb 2010 23:01:47 +0300
+Message-ID: <d516a67d1002011201k33a628b6o2d939eb1d3843adb@mail.gmail.com>
+To: =?ISO-8859-7?Q?Vladimir_=27=F6=2Dcoder=2Fphcoder=27_Serbinenko?=
+	<phcoder@gmail.com>
+Content-Type: multipart/alternative; boundary=00032555930ab8f02f047e8f750d
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: The next TestGettext step?
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: Build GRUB for UEFI (not EFI), 64 bit
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,23 +58,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 01 Feb 2010 19:08:39 -0000
+X-List-Received-Date: Mon, 01 Feb 2010 20:02:13 -0000
 
-Hello,
+--00032555930ab8f02f047e8f750d
+Content-Type: text/plain; charset=ISO-8859-1
 
-I rebooted the system and tried to umount /dev/shm and now it did not fail.
+Hm hm that sounds very interesing. Can you please send me your compiled EFI
+file? I will test it on my UEFI. If it work than it's the problem of my
+compilation, if not then it's the problem of my UEFI implementation
 
-Then I tried the test run:
+Regards,
+Georgy
 
-img$ sudo ./test.sh
-Enabling BIOS support ...
-(null): error: cannot open .///moddep.lst.
-qemu: could not open disk image test.iso
+>
 
-Where should I find that moddep.lst and test.iso ?
+> I tested with 64-bit qemu-tianocore actually, and in this case it's not
+> an emulation.
+> > Regards,
+> > Georgy
+> >
+>
 
-br,
+--00032555930ab8f02f047e8f750d
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
 
-Jorma Karvonen
+Hm hm that sounds very interesing. Can you please send me your compiled EFI=
+ file? I will test it on my UEFI. If it work than it&#39;s the problem of m=
+y compilation, if not then it&#39;s the problem of my UEFI implementation<d=
+iv>
+
+=A0=A0<br clear=3D"all">Regards,<br>Georgy<br>
+<br>&gt;<br><div class=3D"gmail_quote"><blockquote class=3D"gmail_quote" st=
+yle=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex;"><div=
+ class=3D"im">I tested with 64-bit qemu-tianocore actually, and in this cas=
+e it&#39;s not<br>
+
+
+an emulation.<br>
+</div><div class=3D"im">&gt; Regards,<br>
+&gt; Georgy<br>
+&gt;<br></div></blockquote></div></div>
+
+--00032555930ab8f02f047e8f750d--
 
 
