@@ -1,42 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NcLFr-0000Fk-Ky
-	for mharc-grub-devel@gnu.org; Tue, 02 Feb 2010 11:05:31 -0500
+	id 1NcLYt-0003z3-F6
+	for mharc-grub-devel@gnu.org; Tue, 02 Feb 2010 11:25:11 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NcLFp-0000FP-Ix
-	for grub-devel@gnu.org; Tue, 02 Feb 2010 11:05:29 -0500
-Received: from [199.232.76.173] (port=32843 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NcLFo-0000FH-Gr
-	for grub-devel@gnu.org; Tue, 02 Feb 2010 11:05:28 -0500
+	id 1NcLYr-0003yt-TU
+	for grub-devel@gnu.org; Tue, 02 Feb 2010 11:25:09 -0500
+Received: from [199.232.76.173] (port=39296 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NcLYq-0003yg-IL
+	for grub-devel@gnu.org; Tue, 02 Feb 2010 11:25:08 -0500
 Received: from Debian-exim by monty-python.gnu.org with spam-scanned (Exim
-	4.60) (envelope-from <samuel.thibault@labri.fr>) id 1NcLFm-000317-5y
-	for grub-devel@gnu.org; Tue, 02 Feb 2010 11:05:28 -0500
-Received: from mail2-relais-roc.national.inria.fr ([192.134.164.83]:47550)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <samuel.thibault@labri.fr>)
-	id 1NcLFj-0002wU-SB
-	for grub-devel@gnu.org; Tue, 02 Feb 2010 11:05:26 -0500
-X-IronPort-AV: E=Sophos;i="4.49,391,1262559600"; d="scan'208";a="42705134"
-Received: from unknown (HELO const.ipv6) ([193.50.110.76])
-	by mail2-relais-roc.national.inria.fr with ESMTP/TLS/AES256-SHA;
-	02 Feb 2010 17:04:48 +0100
-Received: from samy by const.ipv6 with local (Exim 4.71)
-	(envelope-from <samuel.thibault@labri.fr>) id 1NcLFA-0001pM-Po
-	for grub-devel@gnu.org; Tue, 02 Feb 2010 17:04:48 +0100
-Date: Tue, 2 Feb 2010 17:04:48 +0100
-From: Samuel Thibault <samuel.thibault@ens-lyon.org>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20100202160448.GJ6401@const.bordeaux.inria.fr>
-References: <20100202130916.GH6401@const.bordeaux.inria.fr>
-	<1265119787.2605.2.camel@fz.local>
+	4.60) (envelope-from <J.Witvliet@MINDEF.NL>) id 1NcLYp-0005Xm-SK
+	for grub-devel@gnu.org; Tue, 02 Feb 2010 11:25:08 -0500
+Received: from mx3-out.mindef.nl ([217.169.229.19]:62407)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <J.Witvliet@MINDEF.NL>) id 1NcLYp-0005Xa-H7
+	for grub-devel@gnu.org; Tue, 02 Feb 2010 11:25:07 -0500
+Received: from somewhere by someone
+Received: from somewhere by someone
+Received: from somewhere by someone
+Received: from somewhere by someone
+Received: from somewhere by someone
+From: <J.Witvliet@MINDEF.NL>
+To: <grub-devel@gnu.org>
+Date: Tue, 2 Feb 2010 17:23:38 +0100
+Accept-Language: en-US, nl-NL
+Content-Language: en-US
+acceptlanguage: en-US, nl-NL
+Content-Type: multipart/alternative;
+	boundary="_000_62B7731D46267A49B8D6BBB8FA854240274B1FC94BVAD4202modnl_"
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <1265119787.2605.2.camel@fz.local>
-User-Agent: Mutt/1.5.12-2006-07-14
-X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: beep support?
+Message-Id: <20100202162506.49B2117B884@mx3-out.mindef.nl>
+X-detected-operating-system: by monty-python.gnu.org: FreeBSD 6.x (1)
+Subject: smartcard
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,21 +43,79 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 02 Feb 2010 16:05:29 -0000
+X-List-Received-Date: Tue, 02 Feb 2010 16:25:10 -0000
 
-Felix Zielcke, le Tue 02 Feb 2010 15:09:47 +0100, a écrit :
-> Am Dienstag, den 02.02.2010, 14:09 +0100 schrieb Samuel Thibault:
-> > Some blind people have asked me about beep support.  I think at some
-> > point there was somebody working on a module to get sound support, but
-> > there isn't such thing in the main grub2 source, only
-> > case '\a': /* FIXME */ break;
-> > ...
-> 
-> There's play command in commands/i386/pc/play.c but I still don't know
-> what file format it actual plays.
+--_000_62B7731D46267A49B8D6BBB8FA854240274B1FC94BVAD4202modnl_
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="ISO-8859-1"
 
-Ah, that's it. Shouldn't the FIXME mentioned above use play?
+Hi all,
 
-Samuel
+Just browsing through the feature / todo lists, but noticed only some remar=
+ks about tpm...
+Any plans  for including support for smartcards or etokens?
+
+Hans
+
+(please, disregard any meaningless disclaimers attached automagically below=
+ ;-)
+
+______________________________________________________________________
+Dit bericht kan informatie bevatten die niet voor u is bestemd. Indien u ni=
+et de geadresseerde bent of dit bericht abusievelijk aan u is toegezonden, =
+wordt u verzocht dat aan de afzender te melden en het bericht te verwijdere=
+n. De Staat aanvaardt geen aansprakelijkheid voor schade, van welke aard oo=
+k, die verband houdt met risico's verbonden aan het elektronisch verzenden =
+van berichten.
+
+This message may contain information that is not intended for you. If you a=
+re not the addressee or if this message was sent to you by mistake, you are=
+ requested to inform the sender and delete the message. The State accepts n=
+o liability for damage of any kind resulting from the risks inherent in the=
+ electronic transmission of messages.
+
+--_000_62B7731D46267A49B8D6BBB8FA854240274B1FC94BVAD4202modnl_
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset="ISO-8859-1"
+
+<html>
+<head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dus-ascii">
+<meta name=3D"Generator" content=3D"Microsoft Exchange Server">
+<!-- converted from rtf -->
+<style><!-- .EmailQuote { margin-left: 1pt; padding-left: 4pt; border-left:=
+ #800000 2px solid; } --></style>
+</head>
+<body>
+<font face=3D"Arial, sans-serif" size=3D"2">
+<div>Hi all,</div>
+<div>&nbsp;</div>
+<div>Just browsing through the feature / todo lists, but noticed only some =
+remarks about tpm...</div>
+<div>Any plans&nbsp; for including support for smartcards or etokens?</div>
+<div>&nbsp;</div>
+<div>Hans</div>
+<div>&nbsp;</div>
+<div>(please, disregard any meaningless disclaimers attached automagically =
+below ;-)</div>
+<div>&nbsp;</div>
+</font>
+
+<HR>Dit bericht kan informatie bevatten die niet voor u is bestemd. Indien =
+u niet de geadresseerde bent of dit bericht abusievelijk aan u is toegezond=
+en, wordt u verzocht dat aan de afzender te melden en het bericht te verwij=
+deren. De Staat aanvaardt geen aansprakelijkheid voor schade, van welke aar=
+d ook, die verband houdt met risico&#39;s verbonden aan het elektronisch ve=
+rzenden van berichten.<BR>
+<BR>
+This message may contain information that is not intended for you. If you a=
+re not the addressee or if this message was sent to you by mistake, you are=
+ requested to inform the sender and delete the message. The State accepts n=
+o liability for damage of any kind resulting from the risks inherent in the=
+ electronic transmission of messages.<BR>
+</body>
+</html>
+
+--_000_62B7731D46267A49B8D6BBB8FA854240274B1FC94BVAD4202modnl_--
 
 
