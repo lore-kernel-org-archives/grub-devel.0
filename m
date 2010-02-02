@@ -1,36 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NcLYt-0003z3-F6
-	for mharc-grub-devel@gnu.org; Tue, 02 Feb 2010 11:25:11 -0500
+	id 1NcRMg-0001lc-81
+	for mharc-grub-devel@gnu.org; Tue, 02 Feb 2010 17:36:58 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NcLYr-0003yt-TU
-	for grub-devel@gnu.org; Tue, 02 Feb 2010 11:25:09 -0500
-Received: from [199.232.76.173] (port=39296 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NcLYq-0003yg-IL
-	for grub-devel@gnu.org; Tue, 02 Feb 2010 11:25:08 -0500
+	id 1NcRMd-0001jP-T6
+	for grub-devel@gnu.org; Tue, 02 Feb 2010 17:36:55 -0500
+Received: from [199.232.76.173] (port=33260 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NcRMd-0001ip-GD
+	for grub-devel@gnu.org; Tue, 02 Feb 2010 17:36:55 -0500
 Received: from Debian-exim by monty-python.gnu.org with spam-scanned (Exim
-	4.60) (envelope-from <J.Witvliet@MINDEF.NL>) id 1NcLYp-0005Xm-SK
-	for grub-devel@gnu.org; Tue, 02 Feb 2010 11:25:08 -0500
-Received: from mx3-out.mindef.nl ([217.169.229.19]:62407)
+	4.60) (envelope-from <carles@pina.cat>) id 1NcRMZ-0003Ht-JY
+	for grub-devel@gnu.org; Tue, 02 Feb 2010 17:36:54 -0500
+Received: from relay1-d.mail.gandi.net ([217.70.183.193]:47403)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <J.Witvliet@MINDEF.NL>) id 1NcLYp-0005Xa-H7
-	for grub-devel@gnu.org; Tue, 02 Feb 2010 11:25:07 -0500
-Received: from somewhere by someone
-Received: from somewhere by someone
-Received: from somewhere by someone
-Received: from somewhere by someone
-Received: from somewhere by someone
-From: <J.Witvliet@MINDEF.NL>
-To: <grub-devel@gnu.org>
-Date: Tue, 2 Feb 2010 17:23:38 +0100
-Accept-Language: en-US, nl-NL
-Content-Language: en-US
-acceptlanguage: en-US, nl-NL
-Content-Type: multipart/alternative;
-	boundary="_000_62B7731D46267A49B8D6BBB8FA854240274B1FC94BVAD4202modnl_"
+	(envelope-from <carles@pina.cat>) id 1NcRMY-0003H4-ON
+	for grub-devel@gnu.org; Tue, 02 Feb 2010 17:36:51 -0500
+Received: from mail.pina.cat (197.Red-80-32-81.staticIP.rima-tde.net
+	[80.32.81.197])
+	by relay1-d.mail.gandi.net (Postfix) with ESMTPA id 0D5572552F9
+	for <grub-devel@gnu.org>; Tue,  2 Feb 2010 23:36:41 +0100 (CET)
+Received: from pinux (cpc2-hari6-0-0-cust86.hari.cable.virginmedia.com
+	[82.45.164.87])
+	by mail.pina.cat (Postfix) with ESMTPA id 632F1288FBA26
+	for <grub-devel@gnu.org>; Tue,  2 Feb 2010 23:36:41 +0100 (CET)
+Received: by pinux (Postfix, from userid 1000)
+	id 8CE6B869AC; Tue,  2 Feb 2010 22:36:40 +0000 (GMT)
+Date: Tue, 2 Feb 2010 22:36:40 +0000
+From: Carles Pina i Estany <carles@pina.cat>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Message-ID: <20100202223640.GC1764@pina.cat>
+References: <20100201213214.GA25719@pina.cat>
+	<20100202004351.GE14665@turki.gavron.org>
 MIME-Version: 1.0
-Message-Id: <20100202162506.49B2117B884@mx3-out.mindef.nl>
-X-detected-operating-system: by monty-python.gnu.org: FreeBSD 6.x (1)
-Subject: smartcard
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20100202004351.GE14665@turki.gavron.org>
+User-Agent: Mutt/1.5.20 (2009-06-14)
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: Simplified Chinese screenshots
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,79 +49,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 02 Feb 2010 16:25:10 -0000
+X-List-Received-Date: Tue, 02 Feb 2010 22:36:56 -0000
 
---_000_62B7731D46267A49B8D6BBB8FA854240274B1FC94BVAD4202modnl_
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="ISO-8859-1"
 
-Hi all,
+Hi,
 
-Just browsing through the feature / todo lists, but noticed only some remar=
-ks about tpm...
-Any plans  for including support for smartcards or etokens?
+On Feb/01/2010, Chris Jones wrote:
+> On Mon, Feb 01, 2010 at 04:32:14PM EST, Carles Pina i Estany wrote:
+> > 
+> > Hi,
+> > 
+> > Aron Xu sent me some screenshots of Grub booting time in Chinese:
+> > 
+> > http://carles.lastdot.org/Screenshot-QEMU.png
+> > http://carles.lastdot.org/Screenshot-QEMU-1.png
+> > http://carles.lastdot.org/Screenshot-QEMU-2.png
+> 
+> Thanks for posting this -- quite impressive. It would be nice to
+> upload a few such multi-lingual screenshots to a grub-gallery section
+> of the wiki, don't you think..?
 
-Hans
+When more translations will be done I will consider/do it. If someone
+wants to do please go ahead :-)
 
-(please, disregard any meaningless disclaimers attached automagically below=
- ;-)
+> Nice to see that there are users who are able to do some useful stuff
+> with the new grub, especially since lately, I have seen a couple of
+> trolls spreading some pretty inane FUD about the new grub on the
+> debian-user mailing list.
 
-______________________________________________________________________
-Dit bericht kan informatie bevatten die niet voor u is bestemd. Indien u ni=
-et de geadresseerde bent of dit bericht abusievelijk aan u is toegezonden, =
-wordt u verzocht dat aan de afzender te melden en het bericht te verwijdere=
-n. De Staat aanvaardt geen aansprakelijkheid voor schade, van welke aard oo=
-k, die verband houdt met risico's verbonden aan het elektronisch verzenden =
-van berichten.
+I haven't read the insane FUD(s). One important thing that we are on it
+(Bruce I think) is writing documentation. Ok, we usually don't like it,
+but the time spent writting http://grub.enbug.org/TestGettext payedback
+very fast with the screenshots and I hope that more translators testing
+the translations... and people understanding a bit how it works or how
+to test it.
 
-This message may contain information that is not intended for you. If you a=
-re not the addressee or if this message was sent to you by mistake, you are=
- requested to inform the sender and delete the message. The State accepts n=
-o liability for damage of any kind resulting from the risks inherent in the=
- electronic transmission of messages.
+(This is my only my opinion)
 
---_000_62B7731D46267A49B8D6BBB8FA854240274B1FC94BVAD4202modnl_
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/html; charset="ISO-8859-1"
-
-<html>
-<head>
-<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dus-ascii">
-<meta name=3D"Generator" content=3D"Microsoft Exchange Server">
-<!-- converted from rtf -->
-<style><!-- .EmailQuote { margin-left: 1pt; padding-left: 4pt; border-left:=
- #800000 2px solid; } --></style>
-</head>
-<body>
-<font face=3D"Arial, sans-serif" size=3D"2">
-<div>Hi all,</div>
-<div>&nbsp;</div>
-<div>Just browsing through the feature / todo lists, but noticed only some =
-remarks about tpm...</div>
-<div>Any plans&nbsp; for including support for smartcards or etokens?</div>
-<div>&nbsp;</div>
-<div>Hans</div>
-<div>&nbsp;</div>
-<div>(please, disregard any meaningless disclaimers attached automagically =
-below ;-)</div>
-<div>&nbsp;</div>
-</font>
-
-<HR>Dit bericht kan informatie bevatten die niet voor u is bestemd. Indien =
-u niet de geadresseerde bent of dit bericht abusievelijk aan u is toegezond=
-en, wordt u verzocht dat aan de afzender te melden en het bericht te verwij=
-deren. De Staat aanvaardt geen aansprakelijkheid voor schade, van welke aar=
-d ook, die verband houdt met risico&#39;s verbonden aan het elektronisch ve=
-rzenden van berichten.<BR>
-<BR>
-This message may contain information that is not intended for you. If you a=
-re not the addressee or if this message was sent to you by mistake, you are=
- requested to inform the sender and delete the message. The State accepts n=
-o liability for damage of any kind resulting from the risks inherent in the=
- electronic transmission of messages.<BR>
-</body>
-</html>
-
---_000_62B7731D46267A49B8D6BBB8FA854240274B1FC94BVAD4202modnl_--
+-- 
+Carles Pina i Estany
+	http://pinux.info
 
 
