@@ -1,33 +1,56 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NdP45-00059I-DD
-	for mharc-grub-devel@gnu.org; Fri, 05 Feb 2010 09:21:45 -0500
+	id 1NdRB6-00055z-PP
+	for mharc-grub-devel@gnu.org; Fri, 05 Feb 2010 11:37:08 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NdP43-00059D-UH
-	for grub-devel@gnu.org; Fri, 05 Feb 2010 09:21:43 -0500
-Received: from [199.232.76.173] (port=60454 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NdP43-000595-Iw
-	for grub-devel@gnu.org; Fri, 05 Feb 2010 09:21:43 -0500
+	id 1NdRB4-00055T-NO
+	for grub-devel@gnu.org; Fri, 05 Feb 2010 11:37:06 -0500
+Received: from [199.232.76.173] (port=42788 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NdRB3-00055D-OC
+	for grub-devel@gnu.org; Fri, 05 Feb 2010 11:37:05 -0500
 Received: from Debian-exim by monty-python.gnu.org with spam-scanned (Exim
-	4.60) (envelope-from <gburanov@gmail.com>) id 1NdP42-0005bv-22
-	for grub-devel@gnu.org; Fri, 05 Feb 2010 09:21:43 -0500
-Received: from aa.81.b6.static.xlhost.com ([207.182.129.170]:42046
-	helo=wombat.diezmil.com) by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <gburanov@gmail.com>) id 1NdP3j-0005U7-2Y
-	for grub-devel@gnu.org; Fri, 05 Feb 2010 09:21:41 -0500
-Received: from wombat (wombat [127.0.0.1])
-	by wombat.diezmil.com (8.14.2/8.14.2) with ESMTP id o15EJ4v6030624
-	for <grub-devel@gnu.org>; Fri, 5 Feb 2010 09:19:04 -0500
-Date: Fri, 5 Feb 2010 09:19:04 -0500
-From: gburanov@gmail.com
-To: grub-devel@gnu.org
-Message-ID: <10334381.21265379544463.JavaMail.root@wombat>
-In-Reply-To: <20100204183114.GV4409@riva.ucam.org>
+	4.60) (envelope-from <phcoder@gmail.com>) id 1NdRB0-0001dF-TD
+	for grub-devel@gnu.org; Fri, 05 Feb 2010 11:37:05 -0500
+Received: from mail-bw0-f219.google.com ([209.85.218.219]:41819)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <phcoder@gmail.com>) id 1NdRB0-0001cD-1J
+	for grub-devel@gnu.org; Fri, 05 Feb 2010 11:37:02 -0500
+Received: by bwz19 with SMTP id 19so1435361bwz.8
+	for <grub-devel@gnu.org>; Fri, 05 Feb 2010 08:37:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:x-enigmail-version:content-type;
+	bh=D+CL6mLXCutosCeahp5Q3/lbnpGqPbpX0TzAv4Io5HA=;
+	b=DZAUr0jjoN7RP7kXRdxsFIVZdA3Ivu90RoEvsx3+TwJiSLV7GvKDCuBZZTRX++i8ZD
+	zar3LHcT0koiyNOIgChisl7Hw2lzAdatKLTdJ8Dtu6eLbpa4TiyGM7Y5V57nahNxf99F
+	R66orNDQX1leZ0uB4zsQJUa18j9WEgZESlF/8=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	b=OzUnqAA2T7DihvOIFiYvywNjY0Y5jZJVoffiyTJphAibRBY/YfzqOB4UeIiKjYCKe/
+	HwTurUxRvcoccDQYKPogqvXqcmRgTxDzWXl6cQ21QJkUrjIcMzVTrPNVHDeGUoYAHdn+
+	J13QqtnahO/1u0puQpWp2/fhwFZ8i+HmDCHH0=
+Received: by 10.204.144.86 with SMTP id y22mr1895259bku.43.1265387820312;
+	Fri, 05 Feb 2010 08:37:00 -0800 (PST)
+Received: from debian.bg45.phnet (gprs41.swisscom-mobile.ch [193.247.250.41])
+	by mx.google.com with ESMTPS id 14sm709615bwz.5.2010.02.05.08.36.55
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Fri, 05 Feb 2010 08:36:56 -0800 (PST)
+Message-ID: <4B6C491B.4080104@gmail.com>
+Date: Fri, 05 Feb 2010 17:36:43 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: Re: Search GPT partition in GRUB
+To: The development of GNU GRUB <grub-devel@gnu.org>
+References: <87iqae3bd0.wl%jir@sekiba.com>
+In-Reply-To: <87iqae3bd0.wl%jir@sekiba.com>
+X-Enigmail-Version: 0.95.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enigE187B28A170E79853AE9CB6C"
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] a new filessytem module for nilfs2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -40,48 +63,76 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 05 Feb 2010 14:21:44 -0000
+X-List-Received-Date: Fri, 05 Feb 2010 16:37:07 -0000
 
-> The NTFS "UUID" (actually the volume serial number rather than a proper
-> UUID) is 64 bits long, so we have a space of 2^64 possible UUIDs. That's
-> very close to the number of stars in the observable universe.  I believe
-> that the volume serial number is typically generated based on the date
-> and some amount of randomness, although of course I can't verify that
-> for certain from Microsoft's implementation (linux-ntfs simply generates
-> a 64-bit random number).
-> 
-> Even with fairly conservative assumptions, though, the probability of an
-> NTFS volume serial number collision is extremely small.  The probability
-> of an NTFS volume serial number collision *on the same machine* - well,
-> I rather expect that it's on the same general order as the probability
-> of an asteroid dropping on your head.  I wouldn't worry about it if I
-> were you!
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enigE187B28A170E79853AE9CB6C
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Hello Colin
-Thank you very much for the answer!  However, last night I was investigating NTFS volume serial number and GPT GUIDs.
-  1) Volume serial number in NTFS is only 32 bits long (not 64), althought the reserved space is really 64 bit (this is done for the compatibility with FAT), where they got only 32 bits for volume serial number.
-  2) The worse thing is that this number is not really designed to be unique (there is no single document where it's written to be unique). In the old times, MS used volume label to create serial number, which is not unique for sure. Now they use timestamp.
-  3) Now, the worsiest sting is that 3rd part software sometimes does not change it (cause it's not documented that is must be unique). For example, you backup the volume and restore it to the free space on the same drive - and, gotcha, the serial is the same.
+Hello
+Jiro SEKIBA wrote:
+> Hi,
+>
+> This is a patch to support nilfs2 filesystem.
+> I would like you to review the patch.
+>
+> I've checked with revno 2153 and kvm(qemu) environment.
+>
+> Also the patch has already an ability to boot the kernel from
+> the nilfs partition, I have a following ToDo list to improve the module=
+=2E
+>  =20
+Is your code written from scratch or is it based on some other code? If
+later can you tell exactly which so we can verify license compatibility?
+> 1. revision check for future disk layout changes
+> 2. CRC check for superblock to ensure the partition is a nilfs2 partiti=
+on
+> 3. CRC check latest log block to ensure valid log=20
+> 4. search the latest log in case unclean unmount happened
+>
+> nilfs2 stands for New Implementation of Log Filesystem version2.
+> nilfs2 has been merged into linux main line kernel since 2.6.30.
+>
+> Please give me any comments or advice.
+>
+> thank you very much in advance
+>  =20
+> -----------------------------------------------------------------------=
+-
+>
+>
+>  =20
+> -----------------------------------------------------------------------=
+-
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>  =20
 
 
-> > It would be ideal if we can search the GPT partition/disk by GUID -
-> > that's what we got NTFS GUID for =)
-> 
-> That would be nice, and it might not be all that difficult to implement,
-> but of course it would take up extra precious space in the core image.
-> I don't think it's really necessary in this case.
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
 
-The GPT GUID, on the other side, is DOCUMENTED to be unique. So, it's much better way to use it. I am not so familiar to grub, but I guess we can add GPT GUID support as additional module, so it will not take extra space for that.
 
-I guess I need to write GPT GUID support for the GRUB (in sore image or as separate module), because we still need this in our own product.
 
-There is one problem - I never wrote smth for grub before =) It seems you are familiar with grub - and know the place in the code where do I need to make changes. Maybe we can contact by mail, and I will write the implementation?
+--------------enigE187B28A170E79853AE9CB6C
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
-Regards,
-Georgy
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.10 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
 
---
-This message was sent on behalf of gburanov@gmail.com at openSubscriber.com
-http://www.opensubscriber.com/message/grub-devel@gnu.org/13378639.html
+iF4EAREKAAYFAktsSSIACgkQNak7dOguQglnkQD/UvqaGsj8HJygZbDqkIeDWPLd
+yAtUVZGCAYxO+RYOPcAA/0pjU+q6BKXg1zmnRBxssAmT/qFI4epAtNrWbIf7yuW0
+=vkjT
+-----END PGP SIGNATURE-----
+
+--------------enigE187B28A170E79853AE9CB6C--
 
 
