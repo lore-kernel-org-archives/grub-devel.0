@@ -1,37 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NeByD-0000WV-JJ
-	for mharc-grub-devel@gnu.org; Sun, 07 Feb 2010 13:34:57 -0500
+	id 1NeF5v-00046d-0f
+	for mharc-grub-devel@gnu.org; Sun, 07 Feb 2010 16:55:07 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NeByA-0000WD-By
-	for grub-devel@gnu.org; Sun, 07 Feb 2010 13:34:54 -0500
-Received: from [199.232.76.173] (port=34843 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NeBy9-0000W5-1M
-	for grub-devel@gnu.org; Sun, 07 Feb 2010 13:34:53 -0500
+	id 1NeF5s-00045H-TT
+	for grub-devel@gnu.org; Sun, 07 Feb 2010 16:55:04 -0500
+Received: from [199.232.76.173] (port=39455 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NeF5s-00044x-FV
+	for grub-devel@gnu.org; Sun, 07 Feb 2010 16:55:04 -0500
 Received: from Debian-exim by monty-python.gnu.org with spam-scanned (Exim
-	4.60) (envelope-from <cjwatson@ubuntu.com>) id 1NeBy7-0000EF-1B
-	for grub-devel@gnu.org; Sun, 07 Feb 2010 13:34:52 -0500
-Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:41583)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <cjwatson@ubuntu.com>) id 1NeBy6-0000Dz-Mr
-	for grub-devel@gnu.org; Sun, 07 Feb 2010 13:34:50 -0500
-Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost03.mail.zen.net.uk with esmtp (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>) id 1NeBy5-0004Au-LU
-	for grub-devel@gnu.org; Sun, 07 Feb 2010 18:34:49 +0000
-Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
-	(Debian)) for grub-devel@gnu.org
-	id 1NeBy5-0004FU-00; Sun, 07 Feb 2010 18:34:49 +0000
-Date: Sun, 7 Feb 2010 18:34:48 +0000
-From: Colin Watson <cjwatson@ubuntu.com>
-To: grub-devel@gnu.org
-Message-ID: <20100207183448.GF4409@riva.ucam.org>
+	4.60) (envelope-from <samuel.thibault@ens-lyon.org>)
+	id 1NeF5r-0002JX-2S
+	for grub-devel@gnu.org; Sun, 07 Feb 2010 16:55:04 -0500
+Received: from solo.fdn.fr ([80.67.169.19]:35425)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <samuel.thibault@ens-lyon.org>) id 1NeF5q-0002Gn-LD
+	for grub-devel@gnu.org; Sun, 07 Feb 2010 16:55:02 -0500
+Received: from const.ipv6 (youpi.is-a-geek.org [80.67.176.89])
+	(using TLSv1 with cipher AES256-SHA (256/256 bits))
+	(Client did not present a certificate)
+	by solo.fdn.fr (Postfix) with ESMTP id 427E0444A8;
+	Sun,  7 Feb 2010 22:54:50 +0100 (CET)
+Received: from samy by const.ipv6 with local (Exim 4.71)
+	(envelope-from <samuel.thibault@ens-lyon.org>)
+	id 1NeF5d-00041K-Gk; Sun, 07 Feb 2010 22:54:49 +0100
+Date: Sun, 7 Feb 2010 22:54:49 +0100
+From: Samuel Thibault <samuel.thibault@ens-lyon.org>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Message-ID: <20100207215449.GH4925@const.famille.thibault.fr>
+References: <20100202130916.GH6401@const.bordeaux.inria.fr>
+	<1265119787.2605.2.camel@fz.local>
+	<20100202230043.GA7619@const.famille.thibault.fr>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Originating-Smarthost03-IP: [82.69.40.219]
+In-Reply-To: <20100202230043.GA7619@const.famille.thibault.fr>
+User-Agent: Mutt/1.5.12-2006-07-14
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: NEWS updates
+Cc: subdino2004@yahoo.fr
+Subject: Re: beep support?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,39 +52,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 07 Feb 2010 18:34:55 -0000
+X-List-Received-Date: Sun, 07 Feb 2010 21:55:05 -0000
 
-I took the urge to update NEWS a bit in trunk, with various things I
-could identify as important from ChangeLog.  Omissions are probably just
-because I didn't understand the change in question, so please fill
-anything in that I missed!
+Samuel Thibault, le Wed 03 Feb 2010 00:00:43 +0100, a =E9crit :
+> Felix Zielcke, le Tue 02 Feb 2010 15:09:47 +0100, a =E9crit :
+> > There's play command in commands/i386/pc/play.c but I still don't kno=
+w
+> > what file format it actual plays.
+>=20
+> Ok, reading the source code told me how it works.
 
-=== modified file 'NEWS'
---- NEWS	2009-12-21 21:15:38 +0000
-+++ NEWS	2010-02-07 18:27:03 +0000
-@@ -1,5 +1,20 @@
- New in 1.98:
- 
-+* Graphical menu support.
-+
-+* MIPS support.
-+
-+* Saved default menu entry support, with new utilities `grub-reboot' and
-+  `grub-set-default'.
-+
-+* Unit testing framework.
-+
-+* Support for multiple terminals.
-+
-+* Encrypted password support, with a new utility `grub-mkpasswd-pbkdf2'.
-+
-+* `grub-mkfloppy' removed; use `grub-mkrescue' to create floppy images.
-+
- * Add grub-probe support for GNU/Hurd.
- 
- * Add support for gettext.
+I'm more and more considering extending the play command a bit: for now
+it takes a file name as parameter and plays it. However this is far
+from user-friendly, needs to access /boot already, and one typically
+just wants to play a few notes, so a separate file seems overkill to
+me. It would perhaps be good to be able to use the following two
+syntaxes:
 
--- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+play (hd0,1)/boot/grub/melody
+or
+play 120 440 1
+
+BTW, the tempo part of the play command currently depends on the value
+of GRUB_TICKS_PER_SECOND, shouldn't it be independent from it by using
+the patch below, so that with a base tempo 60 and a duration 1, one gets
+one second?
+
+Samuel
+
+2010-02-07  Samuel Thibault  <samuel.thibault@ens-lyon.org>
+
+        * commands/i386/pc/play.c (BASE_TEMPO): Set to 60 *
+        GRUB_TICKS_PER_SECOND.
+
+--- commands/i386/pc/play.c	2010-01-03 22:05:07 +0000
++++ commands/i386/pc/play.c	2010-02-07 21:48:43 +0000
+@@ -29,7 +29,7 @@
+ #include <grub/command.h>
+ #include <grub/i18n.h>
+=20
+-#define BASE_TEMPO 120
++#define BASE_TEMPO (60 * GRUB_TICKS_PER_SECOND)
+=20
+ /* The speaker port.  */
+ #define SPEAKER			0x61
+
 
 
