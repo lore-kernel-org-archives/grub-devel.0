@@ -1,43 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Ne61B-0006lp-OY
-	for mharc-grub-devel@gnu.org; Sun, 07 Feb 2010 07:13:37 -0500
+	id 1Ne8FY-0000J6-HU
+	for mharc-grub-devel@gnu.org; Sun, 07 Feb 2010 09:36:36 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Ne618-0006jp-OS
-	for grub-devel@gnu.org; Sun, 07 Feb 2010 07:13:34 -0500
-Received: from [199.232.76.173] (port=36560 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Ne617-0006iz-MT
-	for grub-devel@gnu.org; Sun, 07 Feb 2010 07:13:33 -0500
+	id 1Ne8FW-0000IY-WF
+	for grub-devel@gnu.org; Sun, 07 Feb 2010 09:36:35 -0500
+Received: from [199.232.76.173] (port=60246 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Ne8FW-0000II-KL
+	for grub-devel@gnu.org; Sun, 07 Feb 2010 09:36:34 -0500
 Received: from Debian-exim by monty-python.gnu.org with spam-scanned (Exim
-	4.60) (envelope-from <Christian.Franke@t-online.de>)
-	id 1Ne612-0001yJ-Ei
-	for grub-devel@gnu.org; Sun, 07 Feb 2010 07:13:33 -0500
-Received: from mailout09.t-online.de ([194.25.134.84]:50875)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <Christian.Franke@t-online.de>) id 1Ne611-0001xj-Rn
-	for grub-devel@gnu.org; Sun, 07 Feb 2010 07:13:28 -0500
-Received: from fwd01.aul.t-online.de (fwd01.aul.t-online.de )
-	by mailout09.t-online.de with smtp 
-	id 1Ne5pV-0003Bb-3c; Sun, 07 Feb 2010 13:01:33 +0100
-Received: from [10.3.2.2]
-	(GorodwZv8hMv-iT211d29cN+IySzMGy4g7qBdBPZ8TLEMfjiPrmAjXdmNTlBoLbggf@[217.235.253.93])
-	by fwd01.aul.t-online.de
-	with esmtp id 1Ne5pK-15Bywi0; Sun, 7 Feb 2010 13:01:22 +0100
-Message-ID: <4B6EAB93.7090102@t-online.de>
-Date: Sun, 07 Feb 2010 13:01:23 +0100
-From: Christian Franke <Christian.Franke@t-online.de>
-User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
-	rv:1.9.1.7) Gecko/20100104 SeaMonkey/2.0.2
+	4.60) (envelope-from <arne@rfc2549.org>) id 1Ne8FV-0001kB-6O
+	for grub-devel@gnu.org; Sun, 07 Feb 2010 09:36:34 -0500
+Received: from mail.blinkt.de ([88.198.169.219]:22245)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <arne@rfc2549.org>) id 1Ne8FU-0001jb-LG
+	for grub-devel@gnu.org; Sun, 07 Feb 2010 09:36:33 -0500
+Received: from dslb-084-062-196-102.pools.arcor-ip.net ([84.62.196.102]
+	helo=styx.local)
+	by mail.blinkt.de with esmtpsa (TLSv1:CAMELLIA256-SHA:256)
+	(Exim 4.70 (FreeBSD)) (envelope-from <arne@rfc2549.org>)
+	id 1Ne8FS-000KbT-Uh; Sun, 07 Feb 2010 15:36:31 +0100
+Message-ID: <4B6ECFED.5080908@rfc2549.org>
+Date: Sun, 07 Feb 2010 15:36:29 +0100
+From: Arne Schwabe <arne@rfc2549.org>
+User-Agent: Mozilla/5.0 (Macintosh; U; Intel Mac OS X 10.6; de;
+	rv:1.9.1.5) Gecko/20091121 Thunderbird/3.0 Mnenhy/0.7.6.0
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <20100125080620.GA14131@thorin> <4B5DFB57.5020703@t-online.de>
-	<4B6E0B4F.9030209@gmail.com>
-In-Reply-To: <4B6E0B4F.9030209@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ID: GorodwZv8hMv-iT211d29cN+IySzMGy4g7qBdBPZ8TLEMfjiPrmAjXdmNTlBoLbggf
-X-TOI-MSGID: 584d4d8c-0a67-413e-8a11-d046aac18370
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: On gratuitous modularization
+To: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+References: <28743023.11265007634572.JavaMail.root@wombat>	<4B66DCF8.7030500@rfc2549.org>
+	<4B66DF9C.4060802@gmail.com> <4B6BEAF5.6000303@rfc2549.org>
+	<4B6C0C6B.7070403@gmail.com> <4B6D9368.4090806@rfc2549.org>
+	<4B6D978C.3030208@gmail.com>
+In-Reply-To: <4B6D978C.3030208@gmail.com>
+X-Enigmail-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Cc: The development of GNU GRUB <grub-devel@gnu.org>, gburanov@gmail.com
+Subject: Re: Build GRUB for UEFI (not EFI), 64 bit
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,68 +52,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 07 Feb 2010 12:13:34 -0000
+X-List-Received-Date: Sun, 07 Feb 2010 14:36:35 -0000
 
-Vladimir 'φ-coder/phcoder' Serbinenko wrote:
-> Christian Franke wrote:
->    
->> Hi Robert,
+
+>>> You need to
+>>> insmod efi_gop
+>>> or (for older systems)
+>>> insmod efi_uga
+>>>       
+>> With either efi_gop or efi_uga loaded the system simply goes black as
+>> soon as I use "boot". Any idea or pointers to debugging?
 >>
->> Robert Millan wrote:
->>
->>      
->>> Please be careful when adding modules.  I see that too often new modules
->>> are added without any real need to host this code separately.
->>>
->>> ...
->>> kern/disk.c:        struct grub_disk_ata_pass_through_parms *);
->>>
->>> this seems unnecessary.  ata_pthru is very small.  If it's only used
->>> by hdparm,
->>> why not just merge it?  This also avoids the additional code in kernel.
->>>
->>>
->>>        
->> The module ata_pthru.mod exists only to keep ata.mod small, see:
->> http://lists.gnu.org/archive/html/grub-devel/2009-02/msg00091.html
->>
->> Keeping the ata.mod specific pass-through function separate from
->> hdparm.mod was intentional. Merging this function into hdparm.mod
->> would only make sense if ata.mod will the only ATA access module with
->> pass-through functionality in the future. Hdparm.mod would then depend
->> on ata.mod. A 'hdparm -h' would load ata.mod and disable biosdisk access.
->>
->> I hope we will eventually have an ahci.mod :-)
->>
->>      
-> Are the parameters of current ata_pass_through ATA-specific or would
-> they be the same on AHCI?
->    
+>>     
+> Try running "videotest"
+>   
+>
+isnmod efi_gop followed by videotest
 
-Like e.g. the Linux HDIO_DRIVE_TASKFILE ioctl, the ata_pass_through() 
-parameters are not controller or transport specific. It should work with 
-any possible future implementation of ATA pass-through functionality, e.g.
-- native AHCI driver
-- other native drivers
-- SAT (ANSI INCITS 431-2007) ATA pass through command for:
--- SATA drives behind USB-bridges with SAT support, or:
--- SATA drives in SAS enclosures
+That somewhat works. I get a black screen with a red square and
+white/light blue (could be my monitor) square. And then the computer hangs.
 
-Merging ata_pthru.mod into hdparm.mod would make hdparm specific to one 
-(outdated) class of controllers: the traditional IDE-controller (T13/1510D).
+With efi_uga. videotest just says that no videomode is available or
+something similar.
 
-
->> BTW: I agree that using a global function pointer
->> 'grub_disk_ata_pass_through' is a hack. A cleaner design would be
->> possible with a grub_disk_dev.ioctl(.) call.
->>
->>      
-
-Such an ioctl() call would IMO be the best way to handle such device 
-class specific extra functionality.
-
--- 
-Christian Franke
-
+Arne
 
 
