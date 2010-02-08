@@ -1,43 +1,55 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NeIcJ-0005ZL-QP
-	for mharc-grub-devel@gnu.org; Sun, 07 Feb 2010 20:40:47 -0500
+	id 1NeRhh-0005Pk-9q
+	for mharc-grub-devel@gnu.org; Mon, 08 Feb 2010 06:22:57 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NeIcI-0005ZG-QQ
-	for grub-devel@gnu.org; Sun, 07 Feb 2010 20:40:46 -0500
-Received: from [199.232.76.173] (port=42766 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NeIcI-0005Z8-EZ
-	for grub-devel@gnu.org; Sun, 07 Feb 2010 20:40:46 -0500
+	id 1NeRhe-0005Ol-6Y
+	for grub-devel@gnu.org; Mon, 08 Feb 2010 06:22:54 -0500
+Received: from [199.232.76.173] (port=38636 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NeRhd-0005OW-Fd
+	for grub-devel@gnu.org; Mon, 08 Feb 2010 06:22:53 -0500
 Received: from Debian-exim by monty-python.gnu.org with spam-scanned (Exim
-	4.60) (envelope-from <kinpaa@gmail.com>) id 1NeIcH-000793-PK
-	for grub-devel@gnu.org; Sun, 07 Feb 2010 20:40:46 -0500
-Received: from mail-iw0-f172.google.com ([209.85.223.172]:46605)
+	4.60) (envelope-from <phcoder@gmail.com>) id 1NeRhX-0002Zg-Ut
+	for grub-devel@gnu.org; Mon, 08 Feb 2010 06:22:53 -0500
+Received: from mail-ew0-f228.google.com ([209.85.219.228]:36134)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <kinpaa@gmail.com>) id 1NeIcH-00078r-Hy
-	for grub-devel@gnu.org; Sun, 07 Feb 2010 20:40:45 -0500
-Received: by iwn2 with SMTP id 2so2568228iwn.10
-	for <grub-devel@gnu.org>; Sun, 07 Feb 2010 17:40:44 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1NeRhX-0002ZL-Km
+	for grub-devel@gnu.org; Mon, 08 Feb 2010 06:22:47 -0500
+Received: by ewy28 with SMTP id 28so1861330ewy.8
+	for <grub-devel@gnu.org>; Mon, 08 Feb 2010 03:22:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:date:message-id:subject
-	:from:to:content-type;
-	bh=RTYGmYtIvU7RGAWW2lwPfWeHlm8tB0P5Pnd1QWS32zs=;
-	b=CUiH/bjBlPhmyXvkStDcyXDQys92VrgaCsUfPAejppBucFdPNPY4X0EhJTOmIXHa2s
-	Wkiwx66l+7AzSehkU717VFRdVFl7l5QL3gXb8iKY0yVPxV9xsotNYFlf3leAU4XzcVqV
-	xvq/hDyiAdB7BTVqZOtTd2ATz1m4YfiE9L110=
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:x-enigmail-version:content-type;
+	bh=18VCGj6UV8yj9CXVUkf5u9H8rE+UEdCmTQb0s5F50yM=;
+	b=mdYpHaTNw+CSEtFAhcZC5QkUnYxMbxQh2D3VSal35OQgXXPIvpG3CSrhEa+e7l4OS5
+	xXmJGIy49Gwj/tukORSgNcEfKutJj0jbyvW3XA44s13/6QYWl1J/U3x9/CTS98sZ3ubl
+	wVkf/thRaieSUGQrDohamdPAbKQuQ4D+a6SGA=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:date:message-id:subject:from:to:content-type;
-	b=XCp30sRVdEDE4rD6T0akCvNauE3vXTWfUd6N48nCPy6cFQFPZ3fONUVtimK8bOxcnK
-	0/HC0hJd5SAmP8xO32IXPCdmpdaPl5GuWf2QzzJ4xG2TRwvnYD+v2SnFj6esQ5zH7LcW
-	Vll9kYn1bdUn4MkenGcBYb20UukXE0hQZHN60=
+	h=message-id:date:from:user-agent:mime-version:to:subject
+	:x-enigmail-version:content-type;
+	b=hN3rguZh87mGF72lyFzWC0RGZa29GEYIsXTSAaRgk1A7K2CFaGqpmFboeUj0kaDkg7
+	h5T6THui07coUE1uMAPBmbqKUmcDH4paw6P8+/kWRQkABszIpyPFEAnhBFlyn7M2ydeo
+	SucGXwIQHqDrF94f6fJTWXWtTY36y2NJs31X4=
+Received: by 10.213.97.25 with SMTP id j25mr3730976ebn.12.1265628165089;
+	Mon, 08 Feb 2010 03:22:45 -0800 (PST)
+Received: from debian.bg45.phnet (26-170.203-62.cust.bluewin.ch
+	[62.203.170.26])
+	by mx.google.com with ESMTPS id 28sm6437702eyg.36.2010.02.08.03.22.43
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Mon, 08 Feb 2010 03:22:44 -0800 (PST)
+Message-ID: <4B6FF3FC.10003@gmail.com>
+Date: Mon, 08 Feb 2010 12:22:36 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
 MIME-Version: 1.0
-Received: by 10.231.155.18 with SMTP id q18mr3566511ibw.80.1265593244250; Sun, 
-	07 Feb 2010 17:40:44 -0800 (PST)
-Date: Mon, 8 Feb 2010 07:10:44 +0530
-Message-ID: <97c3ddb11002071740p2e8c6cf3ucb4361fd3d0a91b7@mail.gmail.com>
-From: kiran pawar <kinpaa@gmail.com>
-To: grub-devel@gnu.org
-Content-Type: multipart/alternative; boundary=001636d34255c0f551047f0ce3bb
+To: The development of GRUB 2 <grub-devel@gnu.org>
+X-Enigmail-Version: 0.95.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig03CCB6EAEFC9687612FB3910"
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: regarding dividing video RAM
+Subject: [RFT] [PATCH] Use call-method and not interpret for
+	cursor-on/cursor-off
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,36 +62,82 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 08 Feb 2010 01:40:46 -0000
+X-List-Received-Date: Mon, 08 Feb 2010 11:22:54 -0000
 
---001636d34255c0f551047f0ce3bb
-Content-Type: text/plain; charset=ISO-8859-1
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig03CCB6EAEFC9687612FB3910
+Content-Type: multipart/mixed;
+ boundary="------------080509010105070907010208"
 
-Hi all,
-  I am working on grub-1.97~beta4. As part of my academic project, I have to
-divide video RAM so that only half of screen can show the grub and kernel
-booting display messages.
-  On searching I found that there is parameter like  height = 25 and width =
-80.
-  But on changing height or width value, screen is not divided as I want.
- Is there any way by which I can divide video RAM(0xb800) ? Also display the
-messages in only lower half of the laptop screen(15.4") ?
-
---001636d34255c0f551047f0ce3bb
-Content-Type: text/html; charset=ISO-8859-1
+This is a multi-part message in MIME format.
+--------------080509010105070907010208
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-Hi all,<div>=A0=A0I am working on grub-1.97~beta4. As part of my=A0academic=
- project, I have to divide video RAM so that only half of screen can show t=
-he grub and kernel booting display=A0messages.</div><div>=A0=A0On searching=
- I found that there is parameter like =A0height =3D 25 and width =3D 80.=A0=
-</div>
-<div>=A0=A0But on changing height or width value, screen is not divided as =
-I want.</div><div>=A0Is there any way by which I can divide video RAM(0xb80=
-0) ? Also display the messages in only lower half of the laptop screen(15.4=
-&quot;) ?=A0</div>
-<div><div><br></div></div>
+This should make cursor-on/-off cleaner
 
---001636d34255c0f551047f0ce3bb--
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
+
+
+--------------080509010105070907010208
+Content-Type: text/x-diff;
+ name="cursor.diff"
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline;
+ filename="cursor.diff"
+
+=3D=3D=3D modified file 'term/ieee1275/ofconsole.c'
+--- term/ieee1275/ofconsole.c	2010-01-22 19:42:02 +0000
++++ term/ieee1275/ofconsole.c	2010-02-08 11:06:56 +0000
+@@ -322,10 +322,26 @@
+ grub_ofconsole_setcursor (int on)
+ {
+   /* Understood by the Open Firmware flavour in OLPC.  */
++
++  struct cursor_args
++  {
++    struct grub_ieee1275_common_hdr common;
++    grub_ieee1275_cell_t method;
++    grub_ieee1275_cell_t device;
++    grub_ieee1275_cell_t catch_result;
++  }
++  args;
++  int status;
++
++  INIT_IEEE1275_COMMON (&args.common, "call-method", 2, 1);
++  args.device =3D (grub_ieee1275_cell_t) stdout_ihandle;
++
+   if (on)
+-    grub_ieee1275_interpret ("cursor-on", 0);
++    args.method =3D (grub_ieee1275_cell_t) "cursor-on";
+   else
+-    grub_ieee1275_interpret ("cursor-off", 0);
++    args.method =3D (grub_ieee1275_cell_t) "cursor-off";
++
++  status =3D IEEE1275_CALL_ENTRY_FN (&args);
+ }
+=20
+ static void
+
+
+--------------080509010105070907010208--
+
+--------------enig03CCB6EAEFC9687612FB3910
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.10 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
+
+iF4EAREKAAYFAktv9AIACgkQNak7dOguQgnvQgD+LYDufq29qrUGO0fz32eIpLtT
+kDMc00T/LHgOPmxzFjYA/1viKzef8WPOtSr5wTa0CVGiVQmjQu8wnKw4bBpJAGdx
+=MgqA
+-----END PGP SIGNATURE-----
+
+--------------enig03CCB6EAEFC9687612FB3910--
 
 
