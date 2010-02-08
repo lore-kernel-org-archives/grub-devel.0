@@ -1,45 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NeF5v-00046d-0f
-	for mharc-grub-devel@gnu.org; Sun, 07 Feb 2010 16:55:07 -0500
+	id 1NeIcJ-0005ZL-QP
+	for mharc-grub-devel@gnu.org; Sun, 07 Feb 2010 20:40:47 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NeF5s-00045H-TT
-	for grub-devel@gnu.org; Sun, 07 Feb 2010 16:55:04 -0500
-Received: from [199.232.76.173] (port=39455 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NeF5s-00044x-FV
-	for grub-devel@gnu.org; Sun, 07 Feb 2010 16:55:04 -0500
+	id 1NeIcI-0005ZG-QQ
+	for grub-devel@gnu.org; Sun, 07 Feb 2010 20:40:46 -0500
+Received: from [199.232.76.173] (port=42766 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NeIcI-0005Z8-EZ
+	for grub-devel@gnu.org; Sun, 07 Feb 2010 20:40:46 -0500
 Received: from Debian-exim by monty-python.gnu.org with spam-scanned (Exim
-	4.60) (envelope-from <samuel.thibault@ens-lyon.org>)
-	id 1NeF5r-0002JX-2S
-	for grub-devel@gnu.org; Sun, 07 Feb 2010 16:55:04 -0500
-Received: from solo.fdn.fr ([80.67.169.19]:35425)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <samuel.thibault@ens-lyon.org>) id 1NeF5q-0002Gn-LD
-	for grub-devel@gnu.org; Sun, 07 Feb 2010 16:55:02 -0500
-Received: from const.ipv6 (youpi.is-a-geek.org [80.67.176.89])
-	(using TLSv1 with cipher AES256-SHA (256/256 bits))
-	(Client did not present a certificate)
-	by solo.fdn.fr (Postfix) with ESMTP id 427E0444A8;
-	Sun,  7 Feb 2010 22:54:50 +0100 (CET)
-Received: from samy by const.ipv6 with local (Exim 4.71)
-	(envelope-from <samuel.thibault@ens-lyon.org>)
-	id 1NeF5d-00041K-Gk; Sun, 07 Feb 2010 22:54:49 +0100
-Date: Sun, 7 Feb 2010 22:54:49 +0100
-From: Samuel Thibault <samuel.thibault@ens-lyon.org>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20100207215449.GH4925@const.famille.thibault.fr>
-References: <20100202130916.GH6401@const.bordeaux.inria.fr>
-	<1265119787.2605.2.camel@fz.local>
-	<20100202230043.GA7619@const.famille.thibault.fr>
+	4.60) (envelope-from <kinpaa@gmail.com>) id 1NeIcH-000793-PK
+	for grub-devel@gnu.org; Sun, 07 Feb 2010 20:40:46 -0500
+Received: from mail-iw0-f172.google.com ([209.85.223.172]:46605)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <kinpaa@gmail.com>) id 1NeIcH-00078r-Hy
+	for grub-devel@gnu.org; Sun, 07 Feb 2010 20:40:45 -0500
+Received: by iwn2 with SMTP id 2so2568228iwn.10
+	for <grub-devel@gnu.org>; Sun, 07 Feb 2010 17:40:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:date:message-id:subject
+	:from:to:content-type;
+	bh=RTYGmYtIvU7RGAWW2lwPfWeHlm8tB0P5Pnd1QWS32zs=;
+	b=CUiH/bjBlPhmyXvkStDcyXDQys92VrgaCsUfPAejppBucFdPNPY4X0EhJTOmIXHa2s
+	Wkiwx66l+7AzSehkU717VFRdVFl7l5QL3gXb8iKY0yVPxV9xsotNYFlf3leAU4XzcVqV
+	xvq/hDyiAdB7BTVqZOtTd2ATz1m4YfiE9L110=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	b=XCp30sRVdEDE4rD6T0akCvNauE3vXTWfUd6N48nCPy6cFQFPZ3fONUVtimK8bOxcnK
+	0/HC0hJd5SAmP8xO32IXPCdmpdaPl5GuWf2QzzJ4xG2TRwvnYD+v2SnFj6esQ5zH7LcW
+	Vll9kYn1bdUn4MkenGcBYb20UukXE0hQZHN60=
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-In-Reply-To: <20100202230043.GA7619@const.famille.thibault.fr>
-User-Agent: Mutt/1.5.12-2006-07-14
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Cc: subdino2004@yahoo.fr
-Subject: Re: beep support?
+Received: by 10.231.155.18 with SMTP id q18mr3566511ibw.80.1265593244250; Sun, 
+	07 Feb 2010 17:40:44 -0800 (PST)
+Date: Mon, 8 Feb 2010 07:10:44 +0530
+Message-ID: <97c3ddb11002071740p2e8c6cf3ucb4361fd3d0a91b7@mail.gmail.com>
+From: kiran pawar <kinpaa@gmail.com>
+To: grub-devel@gnu.org
+Content-Type: multipart/alternative; boundary=001636d34255c0f551047f0ce3bb
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: regarding dividing video RAM
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,50 +50,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 07 Feb 2010 21:55:05 -0000
+X-List-Received-Date: Mon, 08 Feb 2010 01:40:46 -0000
 
-Samuel Thibault, le Wed 03 Feb 2010 00:00:43 +0100, a =E9crit :
-> Felix Zielcke, le Tue 02 Feb 2010 15:09:47 +0100, a =E9crit :
-> > There's play command in commands/i386/pc/play.c but I still don't kno=
-w
-> > what file format it actual plays.
->=20
-> Ok, reading the source code told me how it works.
+--001636d34255c0f551047f0ce3bb
+Content-Type: text/plain; charset=ISO-8859-1
 
-I'm more and more considering extending the play command a bit: for now
-it takes a file name as parameter and plays it. However this is far
-from user-friendly, needs to access /boot already, and one typically
-just wants to play a few notes, so a separate file seems overkill to
-me. It would perhaps be good to be able to use the following two
-syntaxes:
+Hi all,
+  I am working on grub-1.97~beta4. As part of my academic project, I have to
+divide video RAM so that only half of screen can show the grub and kernel
+booting display messages.
+  On searching I found that there is parameter like  height = 25 and width =
+80.
+  But on changing height or width value, screen is not divided as I want.
+ Is there any way by which I can divide video RAM(0xb800) ? Also display the
+messages in only lower half of the laptop screen(15.4") ?
 
-play (hd0,1)/boot/grub/melody
-or
-play 120 440 1
+--001636d34255c0f551047f0ce3bb
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
 
-BTW, the tempo part of the play command currently depends on the value
-of GRUB_TICKS_PER_SECOND, shouldn't it be independent from it by using
-the patch below, so that with a base tempo 60 and a duration 1, one gets
-one second?
+Hi all,<div>=A0=A0I am working on grub-1.97~beta4. As part of my=A0academic=
+ project, I have to divide video RAM so that only half of screen can show t=
+he grub and kernel booting display=A0messages.</div><div>=A0=A0On searching=
+ I found that there is parameter like =A0height =3D 25 and width =3D 80.=A0=
+</div>
+<div>=A0=A0But on changing height or width value, screen is not divided as =
+I want.</div><div>=A0Is there any way by which I can divide video RAM(0xb80=
+0) ? Also display the messages in only lower half of the laptop screen(15.4=
+&quot;) ?=A0</div>
+<div><div><br></div></div>
 
-Samuel
-
-2010-02-07  Samuel Thibault  <samuel.thibault@ens-lyon.org>
-
-        * commands/i386/pc/play.c (BASE_TEMPO): Set to 60 *
-        GRUB_TICKS_PER_SECOND.
-
---- commands/i386/pc/play.c	2010-01-03 22:05:07 +0000
-+++ commands/i386/pc/play.c	2010-02-07 21:48:43 +0000
-@@ -29,7 +29,7 @@
- #include <grub/command.h>
- #include <grub/i18n.h>
-=20
--#define BASE_TEMPO 120
-+#define BASE_TEMPO (60 * GRUB_TICKS_PER_SECOND)
-=20
- /* The speaker port.  */
- #define SPEAKER			0x61
-
+--001636d34255c0f551047f0ce3bb--
 
 
