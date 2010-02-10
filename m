@@ -1,37 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NfAvn-0007OC-IV
-	for mharc-grub-devel@gnu.org; Wed, 10 Feb 2010 06:40:31 -0500
+	id 1NfFom-0007s4-HG
+	for mharc-grub-devel@gnu.org; Wed, 10 Feb 2010 11:53:36 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NfAvk-0007MO-1T
-	for grub-devel@gnu.org; Wed, 10 Feb 2010 06:40:28 -0500
-Received: from [199.232.76.173] (port=42108 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NfAvj-0007Li-6Y
-	for grub-devel@gnu.org; Wed, 10 Feb 2010 06:40:27 -0500
+	id 1NfFoi-0007pc-Le
+	for grub-devel@gnu.org; Wed, 10 Feb 2010 11:53:32 -0500
+Received: from [199.232.76.173] (port=35308 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NfFoi-0007pF-67
+	for grub-devel@gnu.org; Wed, 10 Feb 2010 11:53:32 -0500
 Received: from Debian-exim by monty-python.gnu.org with spam-scanned (Exim
-	4.60) (envelope-from <cjwatson@ubuntu.com>) id 1NfAvg-00047s-UI
-	for grub-devel@gnu.org; Wed, 10 Feb 2010 06:40:26 -0500
-Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:47973)
+	4.60) (envelope-from <u0103a@gmail.com>) id 1NfFoh-0004GV-A2
+	for grub-devel@gnu.org; Wed, 10 Feb 2010 11:53:31 -0500
+Received: from mail-iw0-f195.google.com ([209.85.223.195]:44743)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <cjwatson@ubuntu.com>) id 1NfAvf-00047K-Ir
-	for grub-devel@gnu.org; Wed, 10 Feb 2010 06:40:23 -0500
-Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost03.mail.zen.net.uk with esmtp (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>)
-	id 1NfAve-00025k-0a; Wed, 10 Feb 2010 11:40:22 +0000
-Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
-	(Debian)) id 1NfAvd-0004w8-00; Wed, 10 Feb 2010 11:40:21 +0000
-Date: Wed, 10 Feb 2010 11:40:21 +0000
-From: Colin Watson <cjwatson@ubuntu.com>
-To: grub-devel@gnu.org
-Message-ID: <20100210114021.GF4409@riva.ucam.org>
+	(envelope-from <u0103a@gmail.com>) id 1NfFoh-0004GN-1O
+	for grub-devel@gnu.org; Wed, 10 Feb 2010 11:53:31 -0500
+Received: by iwn33 with SMTP id 33so255387iwn.5
+	for <grub-devel@gnu.org>; Wed, 10 Feb 2010 08:53:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:message-id:subject:from:to:content-type;
+	bh=gX5cugDQhYfnZWzIb/1KncD2ORNFHbUzSP8hZksFR94=;
+	b=JOPj4eU/jo2E5olDHteYwRz8d3ngnDcR33LaM+w9VeOp9BCfy7xmxcTORR3byKBIUZ
+	/vC0plnpFBGvaeoM2kC+p0FPTMYYS54CtGTljAcR0m2BqSLZ9uj23b+i7+oxOmqg6QlI
+	GEz2ENLt83VyEQQxcXBQZyPKIey/o+HygalwM=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type;
+	b=WH3NSpQVdZLSv2c8iYmfLcXNeYmRCow9EL20D8ivl6JiC7pUxHk+ON7KLtACrS5BLE
+	ahlsH3y1hLeTcohfNxHyxX34/trR+R/5Jum4AU/MC6EJnUwGKV8qVFbZUkPrlNKp5phT
+	AmrlK8fv+75aYkfRHCieDoBIyKY+we8Mqcias=
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Originating-Smarthost03-IP: [82.69.40.219]
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 3)
-Cc: Colin King <colin.king@ubuntu.com>
-Subject: [PATCH] Trim a few bytes from boot.img
+Received: by 10.231.167.65 with SMTP id p1mr905782iby.20.1265820809680; Wed, 
+	10 Feb 2010 08:53:29 -0800 (PST)
+In-Reply-To: <dede62f41002091654v62f399faxca68b73dd4b06e56@mail.gmail.com>
+References: <dede62f41002091654v62f399faxca68b73dd4b06e56@mail.gmail.com>
+Date: Wed, 10 Feb 2010 11:53:29 -0500
+Message-ID: <91157db91002100853j3c04b335w7ee1d7784d39d3be@mail.gmail.com>
+From: Ginki lu <u0103a@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary=001636d3448db5da04047f41dfce
+X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: error with grub2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,86 +53,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 10 Feb 2010 11:40:28 -0000
+X-List-Received-Date: Wed, 10 Feb 2010 16:53:33 -0000
 
-A while back, I was looking for eight extra bytes in boot.img so that I
-could put a keyboard modifier check in there, allowing me to avoid
-printing "GRUB loading" by default, which my boss^3 has been asking me
-for, without crippling debugging in the process.  I knew I could find a
-few by shortening error messages (e.g. "Hard Disk" -> "HD"), but I asked
-Colin King, one of our kernel hackers, if he could find a nicer
-approach.  He came up with a patch which I massaged a bit into this.
-What do people think?
+--001636d3448db5da04047f41dfce
+Content-Type: text/plain; charset=ISO-8859-1
 
-It seems as if it might be generally useful to have a bit of spare space
-in here, although I would certainly appreciate it if people didn't use
-it all at once. ;-)
+On Tue, Feb 9, 2010 at 7:54 PM, mierdatutis mi <mmm286@gmail.com> wrote:
 
-2010-02-10  Colin King  <colin.king@ubuntu.com>
-2010-02-10  Colin Watson  <cjwatson@ubuntu.com>
+> Hi,
+>
+> I've reinstalled grub2 in my kubuntu. Iarchive/index.php/t-1215062.html
+> have kubuntu and windows xp. Now, when I choose the option "Windows_xp" it
+> says me:
+>
+> Error: no such device: ACB00A7FB00A506E
+>
+> Any help?
+> Many thanks!
+> _______________________________________________
+>
+> Can you still boot into kubuntu?
 
-	Shrink the pre-partition-table part of boot.img by eight bytes.
+--001636d3448db5da04047f41dfce
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
 
-	* boot/i386/pc/boot.S (ERR): New macro.
-	(chs_mode): Use ERR.
-	(geometry_error): Likewise.
-	(hd_probe_error): Remove.  This is only used once, so we wrwite
-	it inline instead.
-	(read_error): Instead of printing read_error_string, just set up
-	%si and fall through to ...
-	(error_message): ... this new function, also used by ERR.
+<br><br>
+<div class=3D"gmail_quote">On Tue, Feb 9, 2010 at 7:54 PM, mierdatutis mi <=
+span dir=3D"ltr">&lt;<a href=3D"mailto:mmm286@gmail.com">mmm286@gmail.com</=
+a>&gt;</span> wrote:<br>
+<blockquote class=3D"gmail_quote" style=3D"PADDING-LEFT: 1ex; MARGIN: 0px 0=
+px 0px 0.8ex; BORDER-LEFT: #ccc 1px solid">Hi,<br><br>I&#39;ve reinstalled =
+grub2 in my kubuntu. Iarchive/index.php/t-1215062.html have kubuntu and win=
+dows xp. Now, when I choose the option &quot;Windows_xp&quot; it says me:<b=
+r>
+<br>Error: no such device: ACB00A7FB00A506E<br><br>Any help?<br>Many thanks=
+! <br>_______________________________________________<br><br></blockquote>
+<div>Can you still boot into kubuntu?</div>
+<div>=A0</div>
+<div>=A0</div>
+<div>=A0</div>
+<div>=A0</div></div><br>
 
-=== modified file 'boot/i386/pc/boot.S'
---- boot/i386/pc/boot.S	2010-01-03 22:05:07 +0000
-+++ boot/i386/pc/boot.S	2010-02-10 11:32:08 +0000
-@@ -27,6 +27,7 @@
- 
- 	/* Print message string */
- #define MSG(x)	movw $x, %si; call LOCAL(message)
-+#define ERR(x)	movw $x, %si; jmp LOCAL(error_message)
- 
- 	.file	"boot.S"
- 
-@@ -233,7 +234,7 @@ LOCAL(chs_mode):
- 	jz	LOCAL(floppy_probe)
- 
- 	/* Nope, we definitely have a hard disk, and we're screwed. */
--	jmp	LOCAL(hd_probe_error)
-+	ERR(hd_probe_error_string)
- 
- LOCAL(final_init):
- 	/* set the mode to zero */
-@@ -360,22 +361,15 @@ LOCAL(copy_buffer):
-  * BIOS Geometry translation error (past the end of the disk geometry!).
-  */
- LOCAL(geometry_error):
--	MSG(geometry_error_string)
--	jmp	LOCAL(general_error)
--
--/*
-- * Disk probe failure.
-- */
--LOCAL(hd_probe_error):
--	MSG(hd_probe_error_string)
--	jmp	LOCAL(general_error)
-+	ERR(geometry_error_string)
- 
- /*
-  * Read error on the disk.
-  */
- LOCAL(read_error):
--	MSG(read_error_string)
--
-+	movw	$read_error_string, %si
-+LOCAL(error_message):
-+	call	LOCAL(message)
- LOCAL(general_error):
- 	MSG(general_error_string)
- 
-
-Thanks,
-
--- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+--001636d3448db5da04047f41dfce--
 
 
