@@ -1,46 +1,57 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NfFom-0007s4-HG
-	for mharc-grub-devel@gnu.org; Wed, 10 Feb 2010 11:53:36 -0500
+	id 1NfOZu-0007Tt-EN
+	for mharc-grub-devel@gnu.org; Wed, 10 Feb 2010 21:14:50 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NfFoi-0007pc-Le
-	for grub-devel@gnu.org; Wed, 10 Feb 2010 11:53:32 -0500
-Received: from [199.232.76.173] (port=35308 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NfFoi-0007pF-67
-	for grub-devel@gnu.org; Wed, 10 Feb 2010 11:53:32 -0500
+	id 1NfOZs-0007Sq-9d
+	for grub-devel@gnu.org; Wed, 10 Feb 2010 21:14:48 -0500
+Received: from [199.232.76.173] (port=59174 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NfOZr-0007SQ-SB
+	for grub-devel@gnu.org; Wed, 10 Feb 2010 21:14:47 -0500
 Received: from Debian-exim by monty-python.gnu.org with spam-scanned (Exim
-	4.60) (envelope-from <u0103a@gmail.com>) id 1NfFoh-0004GV-A2
-	for grub-devel@gnu.org; Wed, 10 Feb 2010 11:53:31 -0500
-Received: from mail-iw0-f195.google.com ([209.85.223.195]:44743)
+	4.60) (envelope-from <phcoder@gmail.com>) id 1NfOZr-0003Fm-5N
+	for grub-devel@gnu.org; Wed, 10 Feb 2010 21:14:47 -0500
+Received: from mail-bw0-f219.google.com ([209.85.218.219]:42569)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <u0103a@gmail.com>) id 1NfFoh-0004GN-1O
-	for grub-devel@gnu.org; Wed, 10 Feb 2010 11:53:31 -0500
-Received: by iwn33 with SMTP id 33so255387iwn.5
-	for <grub-devel@gnu.org>; Wed, 10 Feb 2010 08:53:29 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1NfOZp-0003F8-TW
+	for grub-devel@gnu.org; Wed, 10 Feb 2010 21:14:46 -0500
+Received: by bwz19 with SMTP id 19so655525bwz.8
+	for <grub-devel@gnu.org>; Wed, 10 Feb 2010 18:14:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type;
-	bh=gX5cugDQhYfnZWzIb/1KncD2ORNFHbUzSP8hZksFR94=;
-	b=JOPj4eU/jo2E5olDHteYwRz8d3ngnDcR33LaM+w9VeOp9BCfy7xmxcTORR3byKBIUZ
-	/vC0plnpFBGvaeoM2kC+p0FPTMYYS54CtGTljAcR0m2BqSLZ9uj23b+i7+oxOmqg6QlI
-	GEz2ENLt83VyEQQxcXBQZyPKIey/o+HygalwM=
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:x-enigmail-version:content-type;
+	bh=0LvbzM5sAUFh1bYu3lTXihghgyyvjudtgZg5DxFS8Pw=;
+	b=O77JVzXRkpM8j4qjEl3Lk9fFtFWwywzh3Kl/QvnvRd/zn3qAPGRF8pSnN5Qj8vKuLF
+	O/hPacUusClWn4fuRMLlGBvVg3SIwCKmQP5PJsQbg0TZLiGo8acCDglu0rOmJ3yprySo
+	CRAgfp49hpMbc4c+6RFlMo9PaG/wHIwYf4bR0=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=WH3NSpQVdZLSv2c8iYmfLcXNeYmRCow9EL20D8ivl6JiC7pUxHk+ON7KLtACrS5BLE
-	ahlsH3y1hLeTcohfNxHyxX34/trR+R/5Jum4AU/MC6EJnUwGKV8qVFbZUkPrlNKp5phT
-	AmrlK8fv+75aYkfRHCieDoBIyKY+we8Mqcias=
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	b=c2U+2iwWAobVXre3SD2vaYONHfFd8/8fFMrTRa8ZfaTI290jJd5sgoJgsJqk/JLYe9
+	igtIkpXYZfLg0So4kopEaxynkBJrnCV+y3LLDG3XlbN5vMLhCIIfRAuIeYJ+EExErxs7
+	A+19/RdrVCoPbFrMEgyWMddORv/ACm7rSBu2c=
+Received: by 10.204.16.194 with SMTP id p2mr764194bka.32.1265854481184;
+	Wed, 10 Feb 2010 18:14:41 -0800 (PST)
+Received: from debian.bg45.phnet (gprs27.swisscom-mobile.ch [193.247.250.27])
+	by mx.google.com with ESMTPS id 16sm835272bwz.11.2010.02.10.18.14.35
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Wed, 10 Feb 2010 18:14:37 -0800 (PST)
+Message-ID: <4B736801.2090108@gmail.com>
+Date: Thu, 11 Feb 2010 03:14:25 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
 MIME-Version: 1.0
-Received: by 10.231.167.65 with SMTP id p1mr905782iby.20.1265820809680; Wed, 
-	10 Feb 2010 08:53:29 -0800 (PST)
-In-Reply-To: <dede62f41002091654v62f399faxca68b73dd4b06e56@mail.gmail.com>
-References: <dede62f41002091654v62f399faxca68b73dd4b06e56@mail.gmail.com>
-Date: Wed, 10 Feb 2010 11:53:29 -0500
-Message-ID: <91157db91002100853j3c04b335w7ee1d7784d39d3be@mail.gmail.com>
-From: Ginki lu <u0103a@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=001636d3448db5da04047f41dfce
+To: grub-devel@gnu.org
+References: <20100201213214.GA25719@pina.cat>	<20100202004351.GE14665@turki.gavron.org>	<20100202223640.GC1764@pina.cat>
+	<20100203034228.GD18536@turki.gavron.org>
+In-Reply-To: <20100203034228.GD18536@turki.gavron.org>
+X-Enigmail-Version: 0.95.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig44349DB39BB9ABBC052D1C50"
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: error with grub2
+Subject: Re: Simplified Chinese screenshots
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,48 +64,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 10 Feb 2010 16:53:33 -0000
+X-List-Received-Date: Thu, 11 Feb 2010 02:14:48 -0000
 
---001636d3448db5da04047f41dfce
-Content-Type: text/plain; charset=ISO-8859-1
-
-On Tue, Feb 9, 2010 at 7:54 PM, mierdatutis mi <mmm286@gmail.com> wrote:
-
-> Hi,
->
-> I've reinstalled grub2 in my kubuntu. Iarchive/index.php/t-1215062.html
-> have kubuntu and windows xp. Now, when I choose the option "Windows_xp" it
-> says me:
->
-> Error: no such device: ACB00A7FB00A506E
->
-> Any help?
-> Many thanks!
-> _______________________________________________
->
-> Can you still boot into kubuntu?
-
---001636d3448db5da04047f41dfce
-Content-Type: text/html; charset=ISO-8859-1
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig44349DB39BB9ABBC052D1C50
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-<br><br>
-<div class=3D"gmail_quote">On Tue, Feb 9, 2010 at 7:54 PM, mierdatutis mi <=
-span dir=3D"ltr">&lt;<a href=3D"mailto:mmm286@gmail.com">mmm286@gmail.com</=
-a>&gt;</span> wrote:<br>
-<blockquote class=3D"gmail_quote" style=3D"PADDING-LEFT: 1ex; MARGIN: 0px 0=
-px 0px 0.8ex; BORDER-LEFT: #ccc 1px solid">Hi,<br><br>I&#39;ve reinstalled =
-grub2 in my kubuntu. Iarchive/index.php/t-1215062.html have kubuntu and win=
-dows xp. Now, when I choose the option &quot;Windows_xp&quot; it says me:<b=
-r>
-<br>Error: no such device: ACB00A7FB00A506E<br><br>Any help?<br>Many thanks=
-! <br>_______________________________________________<br><br></blockquote>
-<div>Can you still boot into kubuntu?</div>
-<div>=A0</div>
-<div>=A0</div>
-<div>=A0</div>
-<div>=A0</div></div><br>
+Chris Jones wrote:
+> I wish I could.. elegant scripts like Bengali, Tamil, would be such a
+> nice addition to the usual 7-bit ascii sreenshots.=20
+>
+>  =20
+I already have bidi and most script-independent diacritics (engine which
+automatically places them in right place). I'll implement Hebrew and
+Arabic, perhaps Syriac and Thaana if it won't be a lot of overhead over
+Hebrew and Arabic but I'm not familiar with Indic scripts other than the
+general guidelines (replacing vowel, standalone vowel, virama).
+Other problem is hat for now bidi and nice diacritics are limited to gfxm=
+enu
 
---001636d3448db5da04047f41dfce--
+
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
+
+
+
+--------------enig44349DB39BB9ABBC052D1C50
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.10 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
+
+iF4EAREKAAYFAktzaAgACgkQNak7dOguQglVbQD/SMcTRlBQPV7JVV9m8nkqnp9X
+wcfP2MklB7Yce+eDBwYA/AvMT+BOTTOxZWIC/kyp4rmdE6qDq70ZRx7eb5bvJKdO
+=BWSs
+-----END PGP SIGNATURE-----
+
+--------------enig44349DB39BB9ABBC052D1C50--
 
 
