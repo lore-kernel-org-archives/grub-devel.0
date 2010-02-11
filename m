@@ -1,46 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NfVTQ-0005ej-09
-	for mharc-grub-devel@gnu.org; Thu, 11 Feb 2010 04:36:36 -0500
+	id 1NfW9G-0003B3-BZ
+	for mharc-grub-devel@gnu.org; Thu, 11 Feb 2010 05:19:50 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NfVTN-0005dZ-ML
-	for grub-devel@gnu.org; Thu, 11 Feb 2010 04:36:33 -0500
-Received: from [199.232.76.173] (port=33545 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NfVTM-0005cj-7d
-	for grub-devel@gnu.org; Thu, 11 Feb 2010 04:36:32 -0500
+	id 1NfW9E-0003Ay-OC
+	for grub-devel@gnu.org; Thu, 11 Feb 2010 05:19:48 -0500
+Received: from [199.232.76.173] (port=51661 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NfW9D-0003Aq-2l
+	for grub-devel@gnu.org; Thu, 11 Feb 2010 05:19:47 -0500
 Received: from Debian-exim by monty-python.gnu.org with spam-scanned (Exim
-	4.60) (envelope-from <hramrach@gmail.com>) id 1NfVTI-00007d-K8
-	for grub-devel@gnu.org; Thu, 11 Feb 2010 04:36:31 -0500
-Received: from fg-out-1718.google.com ([72.14.220.158]:45062)
+	4.60) (envelope-from <hramrach@gmail.com>) id 1NfW9C-0004GR-2P
+	for grub-devel@gnu.org; Thu, 11 Feb 2010 05:19:46 -0500
+Received: from fg-out-1718.google.com ([72.14.220.159]:6157)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <hramrach@gmail.com>) id 1NfVTI-00007N-7P
-	for grub-devel@gnu.org; Thu, 11 Feb 2010 04:36:28 -0500
-Received: by fg-out-1718.google.com with SMTP id e21so193787fga.12
-	for <grub-devel@gnu.org>; Thu, 11 Feb 2010 01:36:25 -0800 (PST)
+	(envelope-from <hramrach@gmail.com>) id 1NfW9B-0004GL-7w
+	for grub-devel@gnu.org; Thu, 11 Feb 2010 05:19:45 -0500
+Received: by fg-out-1718.google.com with SMTP id l26so261362fgb.12
+	for <grub-devel@gnu.org>; Thu, 11 Feb 2010 02:19:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:sender:received:from:date
-	:x-google-sender-auth:message-id:subject:to:content-type;
-	bh=XykoexV04OEkCLj+iFJeJF0UGNLeoPHrtfQCLc9/AKY=;
-	b=JYPepuTILIlIdQdsBUKewb8k4udQbi2VtKmDEjlItQipqNTZP/gDkVtHDkl/gxrU9t
-	DI9uId7/v7hslpvCQJPC8n8lJFSu44o9poQs1X/I8/A8HKu2tf922k+j0yEt5oj5/wSC
-	PbJjLl64tMHeSktnKF7Fgo3JhI3aDRP+esSHE=
+	h=domainkey-signature:mime-version:sender:received:in-reply-to
+	:references:from:date:x-google-sender-auth:message-id:subject:to
+	:content-type:content-transfer-encoding;
+	bh=zZCCtEKg/8aFQkK0tVM7z7fxy/czxJC6idVsMDBtuv4=;
+	b=mHgneEir4aHKOj7TeAqG1+5/4HCyxLB6HXc83Xf1uKjizafInTgcJPfSXQ+bA+6lW9
+	vuA8+Zr4De7AVWyAtkyMhpPbohhH3k5hpwazYqj6wQw/nC7eNoGGnRyzgpw17VMpZQXh
+	iqMvsBhGgY1HPRWv8zQuQ3F3WiSYhyvU6V/uA=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:sender:from:date:x-google-sender-auth:message-id
-	:subject:to:content-type;
-	b=CkJG9KMp7Auv60zZM2NDPN5tKKb7gJY9BLDT5kU/M1On61YIaHTfCTPOBnEi2ni31O
-	jHKpFBKfk/gVZUXOp3YlJ9KC70Y93fl6sUUildtKDk8WIlNHJcH7Y0iHRcxtXjEKrHPI
-	ATZ9PKXfzKEo58//W+chkJDRmxmJotiIoKYrY=
+	h=mime-version:sender:in-reply-to:references:from:date
+	:x-google-sender-auth:message-id:subject:to:content-type
+	:content-transfer-encoding;
+	b=lWxvmYihhCs9UcTERAc0AuE0L/Ox+1oSGIrpQEQ8Of9IN/+fjVJ4tT7Oh5JobvwJuX
+	T4BK5Q94AVWd7HgZpBoSRIi4Od5BRubwdM5rkRTc0OdF5nMZ6bHkM7Gdh9n+D0CuS0Nq
+	5+s+I6LhbqbxmmJdnyzqcuAryIGX07z8lJvEs=
 MIME-Version: 1.0
 Sender: hramrach@gmail.com
-Received: by 10.239.193.139 with SMTP id j11mr177855hbi.127.1265880984232; 
-	Thu, 11 Feb 2010 01:36:24 -0800 (PST)
+Received: by 10.239.155.1 with SMTP id g1mr173052hbc.88.1265883584204; Thu, 11 
+	Feb 2010 02:19:44 -0800 (PST)
+In-Reply-To: <4B736F82.7010005@gmail.com>
+References: <a5d587fb0908280103s1aa2dc21gf0f6363d3bbdec6d@mail.gmail.com> 
+	<4B736F82.7010005@gmail.com>
 From: Michal Suchanek <hramrach@centrum.cz>
-Date: Thu, 11 Feb 2010 10:36:04 +0100
-X-Google-Sender-Auth: f851febe6873038f
-Message-ID: <a5d587fb1002110136l420b5745l655ab8bac8d5026e@mail.gmail.com>
+Date: Thu, 11 Feb 2010 11:19:24 +0100
+X-Google-Sender-Auth: 1032b6c5c505b506
+Message-ID: <a5d587fb1002110219x13bff081td17c4e8ae9d0cb0a@mail.gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
 Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Grub2 usability [Was: Simplified Chinese screenshots]
+Subject: Re: [RFC] Framebuffer rotation patch
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,68 +59,136 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 11 Feb 2010 09:36:33 -0000
+X-List-Received-Date: Thu, 11 Feb 2010 10:19:49 -0000
 
-On 3 February 2010 04:42, Chris Jones <cjns1989@gmail.com> wrote:
-> On Tue, Feb 02, 2010 at 05:36:40PM EST, Carles Pina i Estany wrote:
+2010/2/11 Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com>:
+> Michal Suchanek wrote:
+>> Hello
 >>
->> Hi,
+>> Sending a preliminary framebuffer rotation patch.
 >>
->> On Feb/01/2010, Chris Jones wrote:
->> > On Mon, Feb 01, 2010 at 04:32:14PM EST, Carles Pina i Estany wrote:
->> > >
->> > > Hi,
->> > >
->> > > Aron Xu sent me some screenshots of Grub booting time in Chinese:
->> > >
->> > > http://carles.lastdot.org/Screenshot-QEMU.png
->> > > http://carles.lastdot.org/Screenshot-QEMU-1.png
->> > > http://carles.lastdot.org/Screenshot-QEMU-2.png
->> >
->> > Thanks for posting this -- quite impressive. It would be nice to
->> > upload a few such multi-lingual screenshots to a grub-gallery section
->> > of the wiki, don't you think..?
+>> You can use videotest to see 4 tiles rotated from the same bitmap data.
 >>
->> When more translations will be done I will consider/do it. If someone
->> wants to do please go ahead :-)
->
-> I wish I could.. elegant scripts like Bengali, Tamil, would be such a
-> nice addition to the usual 7-bit ascii sreenshots.
->
->> > Nice to see that there are users who are able to do some useful stuff
->> > with the new grub, especially since lately, I have seen a couple of
->> > trolls spreading some pretty inane FUD about the new grub on the
->> > debian-user mailing list.
 >>
->> I haven't read the insane FUD(s). One important thing that we are on it
->> (Bruce I think) is writing documentation. Ok, we usually don't like it,
->> but the time spent writting http://grub.enbug.org/TestGettext payedback
->> very fast with the screenshots and I hope that more translators testing
->> the translations... and people understanding a bit how it works or how
->> to test it.
->
-> Inane, not insane.. But I thought I'd mention the fact that on usually
-> fairly rational mailing lists such as debian's, there appears to be a
-> trend right now.. some inexperienced user hoses his box, complains, and
-> a few would-be gurus start spreading rumors..
->
+> +char leaf_data[] =3D { 0x00, 0x0f, 0xe0, 0x00,
+> + =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 0=
+x00, 0x7f, 0xfc, 0x00,
+> + =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 0=
+x01, 0xff, 0xff, 0x00,
+> + =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 0=
+x03, 0xff, 0xff, 0x80,
+> This is a blob. Could it be generated automatically at build time?
 
-I haven't read those FUDs but it's completely true that it's much more
-likely to get your box hosed if you install grub2 than any other boot
-loader I tried so far.
+How less of a blob it would be if it was included as a bitmap?
 
-There has been no issue with grub legacy for ages (probably due to
-lack of any development whatsoever) but there were at least two
-different bugs in Debian grub2 packages which would render a box
-unbootable by just upgrading grub2.
+This is just a shape used for the video tests.
 
-The fact is that grub2 is usable for may things but is still under
-development and so far is not stable, at least not at the level of
-stability users expect from stable or even testing Debian packages.
+There are some X tools for working with bitmaps/pixmaps which could
+generate this from a viewable file but they are usually not available
+on Windows and other non-X platforms AFAIK.
 
-I would gladly recommend grub2 rescue disk as a backup solution or
-feature preview but grub2 as the primary bootloader is a pain in the
-backside.
+> +
+> + =C2=A0sans =3D grub_font_get ("Helvetica Bold 14");
+> Please use free font rather than Helvetica
+
+I am pretty sure I did not choose the fonts, they must have been there
+before I started with modifications to the tests.
+
+> Could you split addition of videotests from the rest of the patch?
+> - =C2=A0 =C2=A0unsigned int x;
+> - =C2=A0 =C2=A0unsigned int y;
+> - =C2=A0 =C2=A0unsigned int width;
+> - =C2=A0 =C2=A0unsigned int height;
+> + =C2=A0 =C2=A0int x;
+> + =C2=A0 =C2=A0int y;
+> + =C2=A0 =C2=A0int width;
+> + =C2=A0 =C2=A0int height;
+> Why do you need negative values?
+
+I don't need the negative values everywhere but this change was to
+align the typing so that casts are not required.
+
+> +/* Supported operations are simple and easy to understand.
+> + * MIRROR =C2=A0| =C2=A0swap image across (around) the vertical axis
+> + * FLIP =C2=A0 =C2=A0- =C2=A0swap image across the horizontal axis - ups=
+ide down
+> + * SWAP =C2=A0 =C2=A0/ =C2=A0swap image across the x=3Dy axis - swap the=
+ x and y coordinates
+> It's just a D_8 group. Could you add a comment to functions what they do
+> in group theoretical sense? It would make the code easier to follow and
+
+Obviously it is a group, any set of transforms closed on composition is.
+
+And according to Wikipedia it's actually called D4.
+
+> compute transformations for mathematicians. Perhaps another
+> representation of D_8 would result in more efficient code?
+
+If you have clearer explanation or more efficient code please share.
+
+> +static inline void grub_swap_int(int *a, int *b) { int tmp =3D *a; *a =
+=3D
+> *b; *b =3D tmp; }
+> +static inline void grub_swap_unsigned(unsigned *a, unsigned *b) {
+> unsigned tmp =3D *a; *a =3D *b; *b =3D tmp; }
+> +
+> With typeof macro this can be made type-neutral avoiding potential mistak=
+es.
+
+OK, I will look at typeof.
+
+> +static inline long
+> +grub_min (long x, long y)
+> +{
+> + =C2=A0if (x > y)
+> + =C2=A0 =C2=A0return y;
+> + =C2=A0else
+> + =C2=A0 =C2=A0return x;
+> +}
+> +
+> Same here
+> +
+> + =C2=A0int transform;
+> I would prefer an enum
+
+This is a bit field. How does it transform into an enum?
+
+> Skipping term/gfxterm.c since it has to be adjusted for gfxmenu-related
+> gfxterm.c updates.
+> - =C2=A0 =C2=A0 =C2=A0 =C2=A0 set_pixel (dst, x + i, y + j, dst_color);
+> - =C2=A0 =C2=A0 =C2=A0 }
+> + =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (transform & FB_TRAN_SWAP)
+> + =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0set_pixel (dst, x + j*dy, y + =
+i*dx, dst_color);
+> + =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0else
+> + =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0set_pixel (dst, x + i*dx, y + =
+j*dy, dst_color);
+> + =C2=A0 =C2=A0 =C2=A0 =C2=A0}
+> Could you split it into 4 functions? I understand it's the slow fallback
+> function but still it should be kept as fast as possible. Perhaps you
+> could consider compiling same file with different #define's to obtain
+> function variants
+
+I would rather get a patch with minimal changes first so that it's
+obvious what it does.
+
+I can look into separating this later.
+
+> =C2=A0grub_err_t
+> -grub_video_fb_set_viewport (unsigned int x, unsigned int y,
+> - =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 unsigned int width, unsigned int height)
+> +grub_video_fb_set_viewport (int x, int y, int width, int height)
+> =C2=A0{
+> You don't check for x < 0 and y < 0
+
+Indeed, should check for those.
+
+>> Known issues:
+>>
+>> - font glyphs and terminal do not rotate properly
+
+This should be working already.
 
 Thanks
 
