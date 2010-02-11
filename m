@@ -1,43 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NfYfA-0002z0-76
-	for mharc-grub-devel@gnu.org; Thu, 11 Feb 2010 08:00:56 -0500
+	id 1NfZAN-0000te-F2
+	for mharc-grub-devel@gnu.org; Thu, 11 Feb 2010 08:33:11 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NfYf8-0002xP-Gb
-	for grub-devel@gnu.org; Thu, 11 Feb 2010 08:00:54 -0500
-Received: from [199.232.76.173] (port=41089 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NfYf7-0002wV-Lx
-	for grub-devel@gnu.org; Thu, 11 Feb 2010 08:00:54 -0500
-Received: from Debian-exim by monty-python.gnu.org with spam-scanned (Exim
-	4.60) (envelope-from <gburanov@gmail.com>) id 1NfYf5-00024e-Tp
-	for grub-devel@gnu.org; Thu, 11 Feb 2010 08:00:52 -0500
-Received: from mail-bw0-f219.google.com ([209.85.218.219]:63950)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <gburanov@gmail.com>) id 1NfYf5-00024K-8X
-	for grub-devel@gnu.org; Thu, 11 Feb 2010 08:00:51 -0500
-Received: by bwz19 with SMTP id 19so252260bwz.8
-	for <grub-devel@gnu.org>; Thu, 11 Feb 2010 05:00:50 -0800 (PST)
+	id 1NfZAL-0000tS-7a
+	for grub-devel@gnu.org; Thu, 11 Feb 2010 08:33:09 -0500
+Received: from [140.186.70.92] (port=37044 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NfZA6-0000mz-DH
+	for grub-devel@gnu.org; Thu, 11 Feb 2010 08:33:08 -0500
+Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
+	(envelope-from <hramrach@gmail.com>) id 1NfZ9O-0002QE-G3
+	for grub-devel@gnu.org; Thu, 11 Feb 2010 08:32:10 -0500
+Received: from mail-fx0-f215.google.com ([209.85.220.215]:58447)
+	by eggs.gnu.org with esmtp (Exim 4.69)
+	(envelope-from <hramrach@gmail.com>) id 1NfZ9O-0002Q2-7u
+	for grub-devel@gnu.org; Thu, 11 Feb 2010 08:32:10 -0500
+Received: by fxm7 with SMTP id 7so1325544fxm.8
+	for <grub-devel@gnu.org>; Thu, 11 Feb 2010 05:31:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:from:date:message-id
-	:subject:to:content-type;
-	bh=XCjq/IAQf+7Vj3m2exumXhyhvOywDcja7wMaRsBCoaM=;
-	b=hT76WPSo2zgRsRU1Y4lNKTL61VxRSpvdN6U2geq5Wn9d+PHccKEuNfFy16Ip0XQFAA
-	8SCnZhifciZerFXuZuQ9I5/mcNIed6fEBILr0Q75ter3RnKJgKUMKkLwJirJudfSp8UD
-	g8ReESTzwIfmu6wM+1YbMo2tZNsJpp94ovkLk=
+	h=domainkey-signature:mime-version:sender:received:in-reply-to
+	:references:from:date:x-google-sender-auth:message-id:subject:to
+	:content-type; bh=uXaiEunryvsd2liPB+AfosppUEQtFP7F5Z1qvCbxfTE=;
+	b=gXAeYzgJOVcn3r0a0vuc9ScuIV40fYdngS2MJDHfYHQUpN8wt88Pnio9g1vGJAPYa9
+	3n1g57m4GXAiGI9AED/f6JoYtPlmpft827WrIivghirk215eUq4ztKF5APR6DQxOhwad
+	Dn2RE/JC1U3rXO0Lh+H9PVvBxJWgCopVkLoAY=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:from:date:message-id:subject:to:content-type;
-	b=coDRKs6kU/w6/Oe+LBr6wNDYM8LFoRbBCvIR5Mn5iJWa3qBr8X1+Ts5G8oyIKYaH+1
-	6VGGnVxnGyw/W79zK8TndCg2XEJ8MOCpyikkZ/LhdIvMHCBISRCrzAkVkSbs/R5dDFro
-	iJTvfSj6bnjwDIdnZVsNp7Dxwk2NQ7XfTjNQE=
+	h=mime-version:sender:in-reply-to:references:from:date
+	:x-google-sender-auth:message-id:subject:to:content-type;
+	b=Mf2bs0Sz6pvXPyANSNXEYBErVOngNkjinxYRksNVyM3X1BiV/yjsBq/76ATJ8heQv7
+	H4B73yyhQo/8GyQfU9hkseRfMqxpp3kkwPqyoyH1C42xMpgfdapG0mKHzFD4YDncrIqB
+	PtNBg8E27buQIHk8FPH/LDP8pzFRNljEzEwn4=
 MIME-Version: 1.0
-Received: by 10.204.42.6 with SMTP id q6mr1176227bke.120.1265893250260; Thu, 
-	11 Feb 2010 05:00:50 -0800 (PST)
-From: George Buranov <gburanov@gmail.com>
-Date: Thu, 11 Feb 2010 16:00:30 +0300
-Message-ID: <d516a67d1002110500k55b33e6fo4b3056b6c5dbbbcb@mail.gmail.com>
+Sender: hramrach@gmail.com
+Received: by 10.239.189.7 with SMTP id r7mr207565hbh.116.1265895079177; Thu, 
+	11 Feb 2010 05:31:19 -0800 (PST)
+In-Reply-To: <1264500247.3195.22.camel@EK>
+References: <dd80fa511001210519t1a866220v7eb909868ae0cda7@mail.gmail.com> 
+	<4B585690.8090602@gmail.com> <1264160815.29881.61.camel@EK> 
+	<4B5EB1A5.5040200@gmail.com> <1264500247.3195.22.camel@EK>
+From: Michal Suchanek <hramrach@centrum.cz>
+Date: Thu, 11 Feb 2010 14:30:59 +0100
+X-Google-Sender-Auth: 80a24e7000c7bd16
+Message-ID: <a5d587fb1002110530h377d8de7sab7ec1b22de07be4@mail.gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=000325556c92815f91047f52bd33
-X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: [patch] GRUB possible patches
+Content-Type: text/plain; charset=UTF-8
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: Antialiased fonts patch.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,117 +57,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 11 Feb 2010 13:00:54 -0000
+X-List-Received-Date: Thu, 11 Feb 2010 13:33:09 -0000
 
---000325556c92815f91047f52bd33
-Content-Type: text/plain; charset=ISO-8859-1
+On 26 January 2010 11:04, Evgeny Kolesnikov <evgenyz@gmail.com> wrote:
+> Hi,
+>
+>> At first I was completely against antialiasing support because of
+>> performance impact. But it being optional decreases the later. However
+>> there is one problem: your patch relies on text_layer to be RGBA8888
+>> which was a mistake. RGBA8888 for text layer is vastly inefficient
+>> especially on 16-bit framebuffer and CPUs with small cache. I had plans
+>> to switch it to indexed color. Do you really need 8bits and 4 aren't
+>> enough?
+>
+> I use 8-bit in order to give GRUB ability to look and feel exactly
+> as other parts of OS, so yes, 8 bits are required. If one can't allow
 
-Hello eveybody.
+Grub will never look and feel exactly as the OS unless you import
+GTK/QT, its themes, freetype, ...
 
-I am currently start investigation (and fixing the things that don't work
-for me =))
+> this for his system - he can use 1-bit fonts. I don't really care about
+> such situation just because other parts of desktop on such a system will
+> be awful too.
 
-So, I got two for today, one is fix, and one is morelike a question, I am
-more than sure it's my mistake.
+In fact I think that 4bit antialiasing should suffice. 16 tones of the
+same color should be more than enough for most cases. Still I am not
+sure that it will make the rendering really faster than 8bit AA.
 
-What's the correct way of applying patches to grub2? Am I correct that all I
-need is to post the patch to this mailing list and than some guys are
-applying them?:)
+Only testing on various  real hardware can possibly answer the
+question if and when one of the methods is faster. I would even expect
+that none is overall faster and that system exist where either is.
 
-1) IMHO that's clearly a bug. Actually, I am not sure how did it work before
-=)
+Thanks
 
-=== modified file 'disk/efi/efidisk.c'
---- disk/efi/efidisk.c  2010-01-20 08:12:47 +0000
-+++ disk/efi/efidisk.c  2010-02-11 10:58:49 +0000
-@@ -825,7 +825,7 @@
-          if (! disk)
-            return 1;
-
--         if (disk->id == GRUB_DISK_DEVICE_EFIDISK_ID)
-+         if (disk->dev && disk->dev->id == GRUB_DISK_DEVICE_EFIDISK_ID)
-            {
-              struct grub_efidisk_data *d;
-
-2) That's more interesting. I nocticed that when I try to browse CD (ISO
-9660 format) all files are ended with ";1". This basically crashed loading
-everything (including grub.cfg file). I fixed this by this stupid hack, but
-maybe somebody knows where is the clue?
-
-http://picasaweb.google.com/lh/photo/psaYCXsX_M77pdG4_qeFGw?feat=directlink
-
-=== modified file 'fs/iso9660.c'
---- fs/iso9660.c        2010-01-27 03:11:20 +0000
-+++ fs/iso9660.c        2010-02-11 11:11:36 +0000
-@@ -638,6 +638,9 @@
-             if (filename_alloc)
-               grub_free (oldname);
-
-+            int hookedFile = grub_strlen (filename);
-+            filename[hookedFile - 2] = '\0';
-+
-             filename_alloc = 1;
-           }
-
-
-Regards,
-Georgy
-
---000325556c92815f91047f52bd33
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-
-Hello eveybody.<br><br>I am currently start investigation (and fixing the t=
-hings that don&#39;t work for me =3D))<br><br>So, I got two for today, one =
-is fix, and one is morelike a question, I am more than sure it&#39;s my mis=
-take.<br>
-
-
-
-
-<br>What&#39;s the correct way of applying patches to grub2? Am I correct t=
-hat all I need is to post the patch to this mailing list and than some guys=
- are applying them?:)<br><br>1) IMHO that&#39;s clearly a bug. Actually, I =
-am not sure how did it work before =3D)<br>
-
-
-
-<br>=3D=3D=3D modified file &#39;disk/efi/efidisk.c&#39;<br>
---- disk/efi/efidisk.c=A0 2010-01-20 08:12:47 +0000<br>+++ disk/efi/efidisk=
-.c=A0 2010-02-11 10:58:49 +0000<br>@@ -825,7 +825,7 @@<br>=A0=A0=A0=A0=A0=
-=A0=A0=A0=A0 if (! disk)<br>=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 return 1;<br>=
-<br>-=A0=A0=A0=A0=A0=A0=A0=A0 if (disk-&gt;id =3D=3D GRUB_DISK_DEVICE_EFIDI=
-SK_ID)<br>
-
-
-
-
-+=A0=A0=A0=A0=A0=A0=A0=A0 if (disk-&gt;dev &amp;&amp; disk-&gt;dev-&gt;id =
-=3D=3D GRUB_DISK_DEVICE_EFIDISK_ID)<br>=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 {<=
-br>=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 struct grub_efidisk_data *d;<br>=
-<br>2) That&#39;s more interesting. I nocticed that when I try to browse CD=
- (ISO 9660 format) all files are ended with &quot;;1&quot;. This basically =
-crashed loading everything (including grub.cfg file). I fixed this by this =
-stupid hack, but maybe somebody knows where is the clue?<br>
-
-<br><a href=3D"http://picasaweb.google.com/lh/photo/psaYCXsX_M77pdG4_qeFGw?=
-feat=3Ddirectlink">http://picasaweb.google.com/lh/photo/psaYCXsX_M77pdG4_qe=
-FGw?feat=3Ddirectlink</a><br><br>=3D=3D=3D modified file &#39;fs/iso9660.c&=
-#39;<br>
-
---- fs/iso9660.c=A0=A0=A0=A0=A0=A0=A0 2010-01-27 03:11:20 +0000<br>+++ fs/i=
-so9660.c=A0=A0=A0=A0=A0=A0=A0 2010-02-11 11:11:36 +0000<br>@@ -638,6 +638,9=
- @@<br>=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 if (filename_alloc)<br>=A0=A0=
-=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 grub_free (oldname);<br><br>+=A0=A0=A0=
-=A0=A0=A0=A0=A0=A0=A0=A0 int hookedFile =3D grub_strlen (filename);<br>
-
-+=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 filename[hookedFile - 2] =3D &#39;\0&#39=
-;;<br>+<br>=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 filename_alloc =3D 1;<br>=
-=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 }<br><br><br clear=3D"all">Regards,<br>
-
-
-Georgy<br>
-
---000325556c92815f91047f52bd33--
+Michal
 
 
