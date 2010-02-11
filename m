@@ -1,57 +1,56 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NfOZu-0007Tt-EN
-	for mharc-grub-devel@gnu.org; Wed, 10 Feb 2010 21:14:50 -0500
+	id 1NfP4o-0002hV-Ux
+	for mharc-grub-devel@gnu.org; Wed, 10 Feb 2010 21:46:47 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NfOZs-0007Sq-9d
-	for grub-devel@gnu.org; Wed, 10 Feb 2010 21:14:48 -0500
-Received: from [199.232.76.173] (port=59174 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NfOZr-0007SQ-SB
-	for grub-devel@gnu.org; Wed, 10 Feb 2010 21:14:47 -0500
+	id 1NfP4m-0002fI-S2
+	for grub-devel@gnu.org; Wed, 10 Feb 2010 21:46:44 -0500
+Received: from [199.232.76.173] (port=44402 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NfP4m-0002f9-91
+	for grub-devel@gnu.org; Wed, 10 Feb 2010 21:46:44 -0500
 Received: from Debian-exim by monty-python.gnu.org with spam-scanned (Exim
-	4.60) (envelope-from <phcoder@gmail.com>) id 1NfOZr-0003Fm-5N
-	for grub-devel@gnu.org; Wed, 10 Feb 2010 21:14:47 -0500
-Received: from mail-bw0-f219.google.com ([209.85.218.219]:42569)
+	4.60) (envelope-from <phcoder@gmail.com>) id 1NfP4k-0005G0-V0
+	for grub-devel@gnu.org; Wed, 10 Feb 2010 21:46:44 -0500
+Received: from mail-bw0-f219.google.com ([209.85.218.219]:47903)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <phcoder@gmail.com>) id 1NfOZp-0003F8-TW
-	for grub-devel@gnu.org; Wed, 10 Feb 2010 21:14:46 -0500
-Received: by bwz19 with SMTP id 19so655525bwz.8
-	for <grub-devel@gnu.org>; Wed, 10 Feb 2010 18:14:41 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1NfP4j-0005Fk-DV
+	for grub-devel@gnu.org; Wed, 10 Feb 2010 21:46:41 -0500
+Received: by bwz19 with SMTP id 19so666834bwz.8
+	for <grub-devel@gnu.org>; Wed, 10 Feb 2010 18:46:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from
 	:user-agent:mime-version:to:subject:references:in-reply-to
 	:x-enigmail-version:content-type;
-	bh=0LvbzM5sAUFh1bYu3lTXihghgyyvjudtgZg5DxFS8Pw=;
-	b=O77JVzXRkpM8j4qjEl3Lk9fFtFWwywzh3Kl/QvnvRd/zn3qAPGRF8pSnN5Qj8vKuLF
-	O/hPacUusClWn4fuRMLlGBvVg3SIwCKmQP5PJsQbg0TZLiGo8acCDglu0rOmJ3yprySo
-	CRAgfp49hpMbc4c+6RFlMo9PaG/wHIwYf4bR0=
+	bh=GqB594WD6e73Ta7DGBCJopE0O8C0Yg0T9Q5kgCF0BTM=;
+	b=p1pecSTMyq6eMP9ESyVkiWZhQUFGPGJ1oWRMKAoDWyDg28mmVa0bHsWrqxFIlQLBGt
+	Ix7+FRqVIxDaY+tDWS5UFloEh+trdRxPTZu+qOCgF8ac014u8f5SgQIZZ/VFQaTE26OC
+	B7laI10K+ZZivg5CwzWs6TzZK2UrKZ5XmKX5o=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:x-enigmail-version:content-type;
-	b=c2U+2iwWAobVXre3SD2vaYONHfFd8/8fFMrTRa8ZfaTI290jJd5sgoJgsJqk/JLYe9
-	igtIkpXYZfLg0So4kopEaxynkBJrnCV+y3LLDG3XlbN5vMLhCIIfRAuIeYJ+EExErxs7
-	A+19/RdrVCoPbFrMEgyWMddORv/ACm7rSBu2c=
-Received: by 10.204.16.194 with SMTP id p2mr764194bka.32.1265854481184;
-	Wed, 10 Feb 2010 18:14:41 -0800 (PST)
+	b=YuvCUUmPl6KtdSTvqd050LAPeP+6vA1M/AoRBblC2GC4Nmn3M66GehHf1ChKrHIebY
+	+eVtsEC3xIers1NYpleX8pS0MFEmjqn4fhG58AgsREpv6lV4Z3ouiWDn2mPtTdNXBpqx
+	OUnxalaUIMwHCxod1IhV2dWuz1c/XDojpNrVk=
+Received: by 10.204.2.206 with SMTP id 14mr738862bkk.189.1265856399857;
+	Wed, 10 Feb 2010 18:46:39 -0800 (PST)
 Received: from debian.bg45.phnet (gprs27.swisscom-mobile.ch [193.247.250.27])
-	by mx.google.com with ESMTPS id 16sm835272bwz.11.2010.02.10.18.14.35
+	by mx.google.com with ESMTPS id 16sm846352bwz.7.2010.02.10.18.46.34
 	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Wed, 10 Feb 2010 18:14:37 -0800 (PST)
-Message-ID: <4B736801.2090108@gmail.com>
-Date: Thu, 11 Feb 2010 03:14:25 +0100
+	Wed, 10 Feb 2010 18:46:38 -0800 (PST)
+Message-ID: <4B736F82.7010005@gmail.com>
+Date: Thu, 11 Feb 2010 03:46:26 +0100
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-References: <20100201213214.GA25719@pina.cat>	<20100202004351.GE14665@turki.gavron.org>	<20100202223640.GC1764@pina.cat>
-	<20100203034228.GD18536@turki.gavron.org>
-In-Reply-To: <20100203034228.GD18536@turki.gavron.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <a5d587fb0908280103s1aa2dc21gf0f6363d3bbdec6d@mail.gmail.com>
+In-Reply-To: <a5d587fb0908280103s1aa2dc21gf0f6363d3bbdec6d@mail.gmail.com>
 X-Enigmail-Version: 0.95.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="------------enig44349DB39BB9ABBC052D1C50"
+	boundary="------------enig07E6341AF66D5318FBC0EB2F"
 X-detected-operating-system: by monty-python.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Simplified Chinese screenshots
+Subject: Re: [RFC] Framebuffer rotation patch
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -64,25 +63,116 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 11 Feb 2010 02:14:48 -0000
+X-List-Received-Date: Thu, 11 Feb 2010 02:46:45 -0000
 
 This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig44349DB39BB9ABBC052D1C50
+--------------enig07E6341AF66D5318FBC0EB2F
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-Chris Jones wrote:
-> I wish I could.. elegant scripts like Bengali, Tamil, would be such a
-> nice addition to the usual 7-bit ascii sreenshots.=20
+Michal Suchanek wrote:
+> Hello
+>
+> Sending a preliminary framebuffer rotation patch.
+>
+> You can use videotest to see 4 tiles rotated from the same bitmap data.=
+
 >
 >  =20
-I already have bidi and most script-independent diacritics (engine which
-automatically places them in right place). I'll implement Hebrew and
-Arabic, perhaps Syriac and Thaana if it won't be a lot of overhead over
-Hebrew and Arabic but I'm not familiar with Indic scripts other than the
-general guidelines (replacing vowel, standalone vowel, virama).
-Other problem is hat for now bidi and nice diacritics are limited to gfxm=
-enu
++char leaf_data[] =3D { 0x00, 0x0f, 0xe0, 0x00,
++                     0x00, 0x7f, 0xfc, 0x00,
++                     0x01, 0xff, 0xff, 0x00,
++                     0x03, 0xff, 0xff, 0x80,
+This is a blob. Could it be generated automatically at build time?
++
++  sans =3D grub_font_get ("Helvetica Bold 14");
+Please use free font rather than Helvetica
+Could you split addition of videotests from the rest of the patch?
+-    unsigned int x;
+-    unsigned int y;
+-    unsigned int width;
+-    unsigned int height;
++    int x;
++    int y;
++    int width;
++    int height;
+Why do you need negative values?
++/* Supported operations are simple and easy to understand.
++ * MIRROR  |  swap image across (around) the vertical axis
++ * FLIP    -  swap image across the horizontal axis - upside down
++ * SWAP    /  swap image across the x=3Dy axis - swap the x and y coordi=
+nates
+It's just a D_8 group. Could you add a comment to functions what they do
+in group theoretical sense? It would make the code easier to follow and
+compute transformations for mathematicians. Perhaps another
+representation of D_8 would result in more efficient code?
++static inline void grub_swap_int(int *a, int *b) { int tmp =3D *a; *a =3D=
+
+*b; *b =3D tmp; }
++static inline void grub_swap_unsigned(unsigned *a, unsigned *b) {
+unsigned tmp =3D *a; *a =3D *b; *b =3D tmp; }
++
+With typeof macro this can be made type-neutral avoiding potential mistak=
+es.
++static inline long
++grub_min (long x, long y)
++{
++  if (x > y)
++    return y;
++  else
++    return x;
++}
++
+Same here
++
++  int transform;
+I would prefer an enum
+Skipping term/gfxterm.c since it has to be adjusted for gfxmenu-related
+gfxterm.c updates.
+-         set_pixel (dst, x + i, y + j, dst_color);
+-       }
++          if (transform & FB_TRAN_SWAP)
++            set_pixel (dst, x + j*dy, y + i*dx, dst_color);
++          else
++            set_pixel (dst, x + i*dx, y + j*dy, dst_color);
++        }
+Could you split it into 4 functions? I understand it's the slow fallback
+function but still it should be kept as fast as possible. Perhaps you
+could consider compiling same file with different #define's to obtain
+function variants
+ grub_err_t
+-grub_video_fb_set_viewport (unsigned int x, unsigned int y,
+-                           unsigned int width, unsigned int height)
++grub_video_fb_set_viewport (int x, int y, int width, int height)
+ {
+You don't check for x < 0 and y < 0
+> Known issues:
+>
+> - font glyphs and terminal do not rotate properly
+> - no accelerated blitters for rotated modes, at least the 1bit blitter
+> should work
+>
+>  =20
+> To be done
+>
+> - split out signed rectangle patch that changes graphics coordinates
+> from unsigned to signed
+> - make up some naming scheme and rename functions and macros accordingl=
+y
+> - make up some acceptable way to specify framebnuffer rotation in the
+> environment like gfxmode
+>
+> Thanks
+>
+> Michal
+>  =20
+> -----------------------------------------------------------------------=
+-
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
 
 
 --=20
@@ -91,7 +181,7 @@ Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
 
---------------enig44349DB39BB9ABBC052D1C50
+--------------enig07E6341AF66D5318FBC0EB2F
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -100,11 +190,11 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.10 (GNU/Linux)
 Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
 
-iF4EAREKAAYFAktzaAgACgkQNak7dOguQglVbQD/SMcTRlBQPV7JVV9m8nkqnp9X
-wcfP2MklB7Yce+eDBwYA/AvMT+BOTTOxZWIC/kyp4rmdE6qDq70ZRx7eb5bvJKdO
-=BWSs
+iF4EAREKAAYFAktzb4gACgkQNak7dOguQgniegD+I2JhpIXF7Ra2b85GOq31MGgq
+UDlX4No2xJji/hSUvYIBAKj1NN8hIbAzCdJGA5snM+lUdQmPAPf23OvcR5T3mK5L
+=baaJ
 -----END PGP SIGNATURE-----
 
---------------enig44349DB39BB9ABBC052D1C50--
+--------------enig07E6341AF66D5318FBC0EB2F--
 
 
