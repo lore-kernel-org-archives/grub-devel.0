@@ -1,46 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NgdaC-00013j-4G
-	for mharc-grub-devel@gnu.org; Sun, 14 Feb 2010 07:28:16 -0500
+	id 1Ngiuh-0007zN-Sw
+	for mharc-grub-devel@gnu.org; Sun, 14 Feb 2010 13:09:47 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Ngda8-00012Y-OH
-	for grub-devel@gnu.org; Sun, 14 Feb 2010 07:28:12 -0500
-Received: from [140.186.70.92] (port=36349 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Ngda7-00011c-3w
-	for grub-devel@gnu.org; Sun, 14 Feb 2010 07:28:11 -0500
+	id 1Ngiuf-0007yo-Ml
+	for grub-devel@gnu.org; Sun, 14 Feb 2010 13:09:45 -0500
+Received: from [140.186.70.92] (port=34292 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Ngiuf-0007yO-4u
+	for grub-devel@gnu.org; Sun, 14 Feb 2010 13:09:45 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <hramrach@gmail.com>) id 1Ngda6-0000Y0-Gp
-	for grub-devel@gnu.org; Sun, 14 Feb 2010 07:28:11 -0500
-Received: from mail-fx0-f217.google.com ([209.85.220.217]:64343)
+	(envelope-from <samuel.thibault@ens-lyon.org>) id 1Ngiue-0004FS-51
+	for grub-devel@gnu.org; Sun, 14 Feb 2010 13:09:45 -0500
+Received: from solo.fdn.fr ([80.67.169.19]:53380)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <hramrach@gmail.com>) id 1Ngda6-0000Xv-9d
-	for grub-devel@gnu.org; Sun, 14 Feb 2010 07:28:10 -0500
-Received: by fxm9 with SMTP id 9so523202fxm.30
-	for <grub-devel@gnu.org>; Sun, 14 Feb 2010 04:28:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:sender:received:from:date
-	:x-google-sender-auth:message-id:subject:to:content-type;
-	bh=fZkpeYjfdwUAH0Tm87tFDkr0GqecFK3YcyPHEA45mr4=;
-	b=Rsr126ydWizV2TjGp9UQH22U2uuwwfiTbWwho6jc/qUkbyk7Qd3qGvyvW1qLdiL0X1
-	9J8fl9tSM3e2UbK3IJjgtec98KdupQ7xaiJ6GgpN6XNaAF8rIffO3vBGJuoFXoQNQvV8
-	AibRtSMGzR/rDfGaw/pZ1yVKYVuwtbvU6oSrM=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:sender:from:date:x-google-sender-auth:message-id
-	:subject:to:content-type;
-	b=LkcrFwernaIDs7XE1D3PaP4Iovjp7+IUE7Zgw4SdiMvmCvrNE7T9+0xde187UQYmqy
-	8RxRAKvY1bQHUvBE3bymvAiLTwsNfwh4Yek8jzZQ1R5tUn2q/NeqXsAJD+owkwZoYp/8
-	sy9IRHt28rl3c3yw9OeuLGmABBQSGC/iqhURc=
+	(envelope-from <samuel.thibault@ens-lyon.org>) id 1Ngiud-0004FA-Rj
+	for grub-devel@gnu.org; Sun, 14 Feb 2010 13:09:44 -0500
+Received: from const.ipv6 (youpi.is-a-geek.org [80.67.176.89])
+	(using TLSv1 with cipher AES256-SHA (256/256 bits))
+	(Client did not present a certificate)
+	by solo.fdn.fr (Postfix) with ESMTP id 1D0F744238
+	for <grub-devel@gnu.org>; Sun, 14 Feb 2010 19:09:40 +0100 (CET)
+Received: from samy by const.ipv6 with local (Exim 4.71)
+	(envelope-from <samuel.thibault@ens-lyon.org>) id 1NgiuZ-0006kP-BS
+	for grub-devel@gnu.org; Sun, 14 Feb 2010 19:09:39 +0100
+Date: Sun, 14 Feb 2010 19:09:39 +0100
+From: Samuel Thibault <samuel.thibault@ens-lyon.org>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Message-ID: <20100214180939.GS4975@const.famille.thibault.fr>
+References: <20100202130916.GH6401@const.bordeaux.inria.fr>
+	<1265119787.2605.2.camel@fz.local>
+	<20100202230043.GA7619@const.famille.thibault.fr>
+	<4B6C4CB2.1040805@gmail.com>
+	<20100205181118.GE5621@const.c.hospitality.swisscom.com>
 MIME-Version: 1.0
-Sender: hramrach@gmail.com
-Received: by 10.239.160.84 with SMTP id b20mr376967hbd.103.1266150489260; Sun, 
-	14 Feb 2010 04:28:09 -0800 (PST)
-From: Michal Suchanek <hramrach@centrum.cz>
-Date: Sun, 14 Feb 2010 13:26:45 +0100
-X-Google-Sender-Auth: e4bc93c4d2876151
-Message-ID: <a5d587fb1002140426s4a33a70fn936686689608a5f6@mail.gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary=0016363b9f562503fb047f8ea2f1
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: scrolling bug
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20100205181118.GE5621@const.c.hospitality.swisscom.com>
+User-Agent: Mutt/1.5.12-2006-07-14
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: beep support?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,71 +51,55 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 14 Feb 2010 12:28:12 -0000
+X-List-Received-Date: Sun, 14 Feb 2010 18:09:45 -0000
 
---0016363b9f562503fb047f8ea2f1
-Content-Type: text/plain; charset=UTF-8
+Samuel Thibault, le Fri 05 Feb 2010 19:11:18 +0100, a =C3=A9crit :
+> Vladimir '=CF=86-coder/phcoder' Serbinenko, le Fri 05 Feb 2010 17:52:02=
+ +0100, a =C3=A9crit :
+> > Could you detail at which events beep should be produced and propose =
+a
+> > patch to add appropriate hooks?
+>=20
+> A beep just when the menu is first drawn is already a good thing and is
+> trivial to add by just calling play in the main menu.
 
-Hello
+Here is a proposed patch.  Is the GRUB_INIT_TUNE variable name Ok?
 
-while trying to merge the recent changes with the framebuffer rotation
-patches I found that terminal without a background picture does not
-work for me in non-default directions.
+Samuel
 
-I have not found the major issue which causes the part which is
-scrolled to not get redrawn but I noticed that scrolling does not work
-as expected - there is some off-by-one error in determining the
-scrolled area which will likely cause memory adjacent to the render
-target's framebuffer to be overwritten if the whole render target is
-scrolled.
+2010-02-14  Samuel Thibault  <samuel.thibault@ens-lyon.org>
 
-So far I have tracked this to r2112
+	* util/grub-mkconfig.in: Export GRUB_INIT_TUNE.
+	* util/grub.d/00_header.in: Handle GRUB_INIT_TUNE.
 
-Attaching a small patch which includes a crude visual scroll test in
-the videotest command.
+--- util/grub-mkconfig.in	2010-02-10 18:53:13 +0000
++++ util/grub-mkconfig.in	2010-02-14 18:05:11 +0000
+@@ -222,7 +222,8 @@ export GRUB_DEFAULT \
+   GRUB_GFXMODE \
+   GRUB_THEME \
+   GRUB_GFXPAYLOAD_LINUX \
+-  GRUB_DISABLE_OS_PROBER
++  GRUB_DISABLE_OS_PROBER \
++  GRUB_INIT_TUNE
+=20
+ if test "x${grub_cfg}" !=3D "x"; then
+   rm -f ${grub_cfg}.new
 
-Before r2112 the area to the left is solid blue after (second)
-scrolling but after the change the area is striped and right part of
-the red frame is overwritten.
+=3D=3D=3D modified file 'util/grub.d/00_header.in'
+--- util/grub.d/00_header.in	2010-02-03 00:24:07 +0000
++++ util/grub.d/00_header.in	2010-02-14 17:55:04 +0000
+@@ -158,3 +158,11 @@ else
+ set timeout=3D${GRUB_TIMEOUT}
+ EOF
+ fi
++
++# Play an initial tune
++if [ "x${GRUB_INIT_TUNE}" !=3D "x" ] ; then
++  cat << EOF
++insmod play
++play ${GRUB_INIT_TUNE}
++EOF
++fi
 
-Thanks
-
-Michal
-
---0016363b9f562503fb047f8ea2f1
-Content-Type: text/x-diff; charset=US-ASCII; name="scrolltest.patch"
-Content-Disposition: attachment; filename="scrolltest.patch"
-Content-Transfer-Encoding: base64
-X-Attachment-Id: f_g5nt65st0
-
-PT09IG1vZGlmaWVkIGZpbGUgJ2NvbW1hbmRzL3ZpZGVvdGVzdC5jJwotLS0gY29tbWFuZHMvdmlk
-ZW90ZXN0LmMJMjAxMC0wMi0wMyAwMDoyNDowNyArMDAwMAorKysgY29tbWFuZHMvdmlkZW90ZXN0
-LmMJMjAxMC0wMi0xMyAyMzoxMjoxNCArMDAwMApAQCAtNjAsNiArNjAsNDUgQEAKIAogICBncnVi
-X3ZpZGVvX3NldF9hY3RpdmVfcmVuZGVyX3RhcmdldCAoR1JVQl9WSURFT19SRU5ERVJfVEFSR0VU
-X0RJU1BMQVkpOwogCisjZGVmaW5lIEJPUkRFUiAzMgorI2RlZmluZSBJTkMxIDIKKyNkZWZpbmUg
-SU5DMiA0CisgIHggKz0gQk9SREVSOworICB5ICs9IEJPUkRFUjsKKyAgd2lkdGggLT0gMiogQk9S
-REVSOworICBoZWlnaHQgLT0gMiogQk9SREVSOworICBjb2xvciA9IGdydWJfdmlkZW9fbWFwX3Jn
-YiAoMjU1LCAwLCAwKTsKKyAgZ3J1Yl92aWRlb19maWxsX3JlY3QgKGNvbG9yLCB4IC0xLCB5IC0x
-LCB3aWR0aCArMiwgaGVpZ2h0ICsyKTsKKyAgZ3J1Yl92aWRlb19zZXRfdmlld3BvcnQgKHgsIHks
-IHdpZHRoLCBoZWlnaHQpOworCisgIGNvbG9yID0gZ3J1Yl92aWRlb19tYXBfcmdiICgwLCAwLCAw
-KTsKKyAgZ3J1Yl92aWRlb19maWxsX3JlY3QgKGNvbG9yLCAwLCAwLCB3aWR0aCwgaGVpZ2h0KTsK
-KworICBjb2xvciA9IGdydWJfdmlkZW9fbWFwX3JnYiAoMCwgMjU1LCAwKTsKKyAgZ3J1Yl92aWRl
-b19maWxsX3JlY3QgKGNvbG9yLCBCT1JERVIsIEJPUkRFUiwgd2lkdGggLSAyKiBCT1JERVIsIGhl
-aWdodCAtIDIqIEJPUkRFUik7CisgIGNvbG9yID0gZ3J1Yl92aWRlb19tYXBfcmdiICgwLCAwLCAw
-KTsKKyAgZ3J1Yl92aWRlb19maWxsX3JlY3QgKGNvbG9yLCBCT1JERVIgKyAxLCBCT1JERVIgKyAx
-LCB3aWR0aCAtIDIqIEJPUkRFUiAtMiAsIGhlaWdodCAtIDIqIEJPUkRFUiAtMik7CisgIGNvbG9y
-ID0gZ3J1Yl92aWRlb19tYXBfcmdiICgwLCAyNTUsIDApOworICBncnViX3ZpZGVvX2ZpbGxfcmVj
-dCAoY29sb3IsIEJPUkRFUiArIDIsIEJPUkRFUiArIDIsIHdpZHRoIC0gMiogQk9SREVSIC00ICwg
-aGVpZ2h0IC0gMiogQk9SREVSIC00KTsKKworICBjb2xvciA9IGdydWJfdmlkZW9fbWFwX3JnYiAo
-MCwgMCwgMjU1KTsKKworICBmb3IoaT0wOyBpPEJPUkRFUjsgaSs9IElOQzEpCisgICAgZ3J1Yl92
-aWRlb19zY3JvbGwoY29sb3IsIC1JTkMxLCAwKTsKKyAgZ3J1Yl9nZXRrZXkoKTsKKworICBmb3Io
-aT0wOyBpPEJPUkRFUjsgaSs9IElOQzIpCisgICAgZ3J1Yl92aWRlb19zY3JvbGwoY29sb3IsIElO
-QzIsIDApOworICBncnViX2dldGtleSgpOworCisgIGZvcihpPTA7IGk8Qk9SREVSOyBpKz0gSU5D
-MSkKKyAgICBncnViX3ZpZGVvX3Njcm9sbChjb2xvciwgMCwgLUlOQzEpOworICBncnViX2dldGtl
-eSgpOworCisgIGZvcihpPTA7IGk8Qk9SREVSOyBpKz0gSU5DMikKKyAgICBncnViX3ZpZGVvX3Nj
-cm9sbChjb2xvciwgMCwgSU5DMik7CisgIGdydWJfZ2V0a2V5KCk7CisKICAgY29sb3IgPSBncnVi
-X3ZpZGVvX21hcF9yZ2IgKDAsIDAsIDApOwogICBncnViX3ZpZGVvX2ZpbGxfcmVjdCAoY29sb3Is
-IDAsIDAsIHdpZHRoLCBoZWlnaHQpOwogCgo=
---0016363b9f562503fb047f8ea2f1--
 
 
