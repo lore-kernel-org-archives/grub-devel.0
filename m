@@ -1,56 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NhRyM-0003ya-QH
-	for mharc-grub-devel@gnu.org; Tue, 16 Feb 2010 13:16:34 -0500
+	id 1NhSSS-00076q-Hb
+	for mharc-grub-devel@gnu.org; Tue, 16 Feb 2010 13:47:40 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NhRyL-0003xw-J9
-	for grub-devel@gnu.org; Tue, 16 Feb 2010 13:16:33 -0500
-Received: from [140.186.70.92] (port=58711 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NhRyK-0003xB-Lk
-	for grub-devel@gnu.org; Tue, 16 Feb 2010 13:16:33 -0500
+	id 1NhSSQ-000743-R7
+	for grub-devel@gnu.org; Tue, 16 Feb 2010 13:47:38 -0500
+Received: from [140.186.70.92] (port=48522 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NhSSM-0006x2-P2
+	for grub-devel@gnu.org; Tue, 16 Feb 2010 13:47:38 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1NhRyK-0008OD-2X
-	for grub-devel@gnu.org; Tue, 16 Feb 2010 13:16:32 -0500
-Received: from mail-bw0-f219.google.com ([209.85.218.219]:64826)
+	(envelope-from <ml@isaac.cedarswampstudios.org>) id 1NhSSL-0003Qc-Ra
+	for grub-devel@gnu.org; Tue, 16 Feb 2010 13:47:34 -0500
+Received: from nereid.marlboro.edu ([206.192.68.76]:46162)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1NhRyJ-0008O5-SR
-	for grub-devel@gnu.org; Tue, 16 Feb 2010 13:16:32 -0500
-Received: by bwz19 with SMTP id 19so4218341bwz.8
-	for <grub-devel@gnu.org>; Tue, 16 Feb 2010 10:16:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:x-enigmail-version:content-type;
-	bh=6MiN73Z6WuBrH++egPnQp0GztcaErI9TXpKAGFCfwr4=;
-	b=VIAsfRoIEDI6DEIdYJYsXdvNtOycPEITZacBab12tBabk5QMPcY1Fv7zAkSTYTttWi
-	Imb1hG8XiMdEPcurBtHx8G+R75L7ADFtRwtvINhB8d1SACTV2tvgh5IjAyPBxAEA95Xj
-	mMatvdTN43YoQIxPU9heSv2zR9nev5kWRuv9c=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=B63Kmxz74hTSkhP/vio04JWwJy8Z2tE3fPSJUEerwUYrjvCsTfx/HKSJRDAKQevFGO
-	9fixzVCQ+3JcT6vM2WXJveCBdeGAnuxmY/J1Z34NMdc+EdbQK8PymKApQaDJXJm0U7iX
-	iQQ+tS8kzZIXUhWix1fcvKNnVMeeZGkMb0KSE=
-Received: by 10.204.25.194 with SMTP id a2mr398428bkc.191.1266344187642;
-	Tue, 16 Feb 2010 10:16:27 -0800 (PST)
-Received: from debian.bg45.phnet ([81.62.76.105])
-	by mx.google.com with ESMTPS id 14sm3258070bwz.1.2010.02.16.10.16.26
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Tue, 16 Feb 2010 10:16:26 -0800 (PST)
-Message-ID: <4B7AE0F3.1000706@gmail.com>
-Date: Tue, 16 Feb 2010 19:16:19 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
+	(envelope-from <ml@isaac.cedarswampstudios.org>) id 1NhSSL-0003QY-LZ
+	for grub-devel@gnu.org; Tue, 16 Feb 2010 13:47:33 -0500
+Received: from [192.168.1.103] (71-10-224-192.dhcp.oxfr.ma.charter.com
+	[71.10.224.192]) (Authenticated sender: idupree)
+	by nereid.marlboro.edu (Postfix) with ESMTPSA id 426C22341DA;
+	Tue, 16 Feb 2010 13:47:21 -0500 (EST)
+Message-ID: <4B7AE847.8010908@isaac.cedarswampstudios.org>
+Date: Tue, 16 Feb 2010 13:47:35 -0500
+From: Isaac Dupree <ml@isaac.cedarswampstudios.org>
+User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
+	rv:1.9.1.7) Gecko/20100120 Shredder/3.0.1
 MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <201002161906.07800.szymon@janc.net.pl>
-In-Reply-To: <201002161906.07800.szymon@janc.net.pl>
-X-Enigmail-Version: 0.95.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig6ACAB98134F1E3AABB83845B"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] transparent file reader
+References: <a5d587fb0908280103s1aa2dc21gf0f6363d3bbdec6d@mail.gmail.com>	<4B736F82.7010005@gmail.com>	<a5d587fb1002110219x13bff081td17c4e8ae9d0cb0a@mail.gmail.com>	<4B742B70.3080303@gmail.com>	<a5d587fb1002130929q42ec9b5exa560098a0087c552@mail.gmail.com>	<4B7A9075.9050400@gmail.com>	<a5d587fb1002160752x62ed5780mfd176230b91c2a50@mail.gmail.com>	<4B7ADDF6.3090500@isaac.cedarswampstudios.org>
+	<2e59e6971002161015v55254370y6e3c84cd20126d50@mail.gmail.com>
+In-Reply-To: <2e59e6971002161015v55254370y6e3c84cd20126d50@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Marlboro-Information: Please contact techsupport@marlboro.edu for more
+	information
+X-Marlboro-MailScanner-ID: 426C22341DA.A0946
+X-Marlboro-MailScanner: clean
+X-Marlboro-SpamCheck: not spam, SpamAssassin (not cached, score=-1.94,
+	required 5.5, autolearn=disabled, ALL_TRUSTED -1.80, BAYES_20 -0.74,
+	J_CHICKENPOX_43 0.60)
+X-Marlboro-MailScanner-From: ml@isaac.cedarswampstudios.org
+X-Marlboro-MailScanner-Watermark: 1266950842.05564@7itiWy/acg9T5q/DEvR2AQ
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: [Off-topic] C++ enums
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -63,78 +53,72 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 16 Feb 2010 18:16:33 -0000
+X-List-Received-Date: Tue, 16 Feb 2010 18:47:39 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig6ACAB98134F1E3AABB83845B
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-Szymon Janc wrote:
-> Hello,
+On 02/16/10 13:15, richardvoigt@gmail.com wrote:
+> On Tue, Feb 16, 2010 at 12:03 PM, Isaac Dupree
+> <ml@isaac.cedarswampstudios.org>  wrote:
+>> On 02/16/10 10:52, Michal Suchanek wrote:
+>>>>
+>>>> enum allows it just fine
+>>>
+>>> Not here:
+>>>
+>>> typedef enum t1 { BTI1 = 1,
+>>
+>> typo, should be "BIT1". then it works. (In C.  Also remember not to get
+>> confused by the fact that it doesn't work in C++, for type-related reasons
 >
-> Attached patch makes file reader transparent. It should make adding new=
- filters=20
-> to file reader easier.
+> Says who?
+
+OK, I guess I'll get into it, since you asked...
+
+> Comeau is perfectly happy with this code, in strict C++ mode:
 >
-> - gzio.h is gone
-> - gzio is no more transparent, transparency is handled in grub_file_ope=
-n()
-> - renamed GRUB_ERR_BAD_GZIP_DATA to GRUB_ERR_BAD_IOFILTER_DATA, it will=
- be
->  used by other ios like xzio
->
->  =20
-I like the patch however few comments:
-1) How are filters ordered?
-2) How would I selectively disable a filter. E.g. for hexdump or when
-payload expects compressed data?
+> enum flags
+> {
+>    BIT1 = 1,
+>    BIT2 = 2,
+>    BIT12 = BIT1 | BIT2
+> };
 
-+/* Registered filters list.  */
-+static grub_io_filter_t grub_io_filter_list =3D NULL;
-+
-+void grub_io_register(grub_io_filter_t filter)
-+{
-+   filter->next =3D grub_io_filter_list;
-+   grub_io_filter_list =3D filter;
-+}
-+
+In C and C++, enums are their own type distinct from int.  In C, there 
+exist implicit conversions both from and to all enum types and int.  In 
+C++, there only exist implicit conversions from enum types to int. 
+Bitwise and arithmetic operators only operate on int, not enum types 
+(unless a C++ operator overload is declared); these operators appear to 
+work with enums because of all the implicit conversion.
 
-list.h can be used for this.
+Your example works even in C++ because the right-hand side of an "=" in 
+an enum-declaration is of type int, rather than the enum type (as you 
+can see from the fact that you can put "1" there as well).  Now BIT1, 
+BIT2, and BIT12 are all (in C++) values (rvalues) of type "flags" (note 
+this does not apply to the left-hand sides in the enum declaration that 
+define their constant values, but it does apply to those right-hand sides).
 
-> What do You think about it?
->
->
->  =20
-> -----------------------------------------------------------------------=
--
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
+Now try and combine your with this main function:
 
+int main(int argc, char** argv) {
+         flags foo1 = BIT1; // fine
+         flags foo12 = BIT12; // fine
+         int   bar = BIT1 | BIT2; // fine
+         flags baz = BIT1 | BIT2; // error
+         return 0 ;
+}
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+(If you want to see it compile in C, add "typedef enum flags flags;" 
+before main().)
 
+See http://www.parashift.com/c++-faq-lite/newbie.html#faq-29.19 for some 
+discussion by a C++ expert.  And then return to GRUB2 coding where none 
+of this matters.  The only weird thing about enums in C is that they're 
+not guaranteed by the standard to be isomorphic to type "int"; each enum 
+might correspond to a different-size, (possibly even 
+different-signedness), integral type, if this is possible given the 
+range of values in the particular "enum{...};" declaration. (This weird 
+thing also affects C++ but I omitted it in the above explanation of enum 
+versus integral types.)
 
-
---------------enig6ACAB98134F1E3AABB83845B
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
-
-iF4EAREKAAYFAkt64PkACgkQNak7dOguQgnNpgD/Y9VvV7TNRaMi51etzvYIre+l
-te/TML2orNv2U27xjyQA/3uGQgNFN0zxrEECCltj4STbqKCh2RAyMRtBBxh5wSgT
-=inu4
------END PGP SIGNATURE-----
-
---------------enig6ACAB98134F1E3AABB83845B--
+-Isaac
 
 
