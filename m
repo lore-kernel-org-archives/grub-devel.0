@@ -1,46 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NhRQN-0003uB-Dp
-	for mharc-grub-devel@gnu.org; Tue, 16 Feb 2010 12:41:27 -0500
+	id 1NhRm2-0001Dn-I7
+	for mharc-grub-devel@gnu.org; Tue, 16 Feb 2010 13:03:50 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NhRQM-0003rc-1q
-	for grub-devel@gnu.org; Tue, 16 Feb 2010 12:41:26 -0500
-Received: from [140.186.70.92] (port=32925 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NhRQL-0003qF-A7
-	for grub-devel@gnu.org; Tue, 16 Feb 2010 12:41:25 -0500
+	id 1NhRm1-0001DM-7j
+	for grub-devel@gnu.org; Tue, 16 Feb 2010 13:03:49 -0500
+Received: from [140.186.70.92] (port=47383 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NhRm0-0001D2-LO
+	for grub-devel@gnu.org; Tue, 16 Feb 2010 13:03:48 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <mrabran@linux.vnet.ibm.com>) id 1NhRQK-0003sQ-7V
-	for grub-devel@gnu.org; Tue, 16 Feb 2010 12:41:25 -0500
-Received: from e24smtp05.br.ibm.com ([32.104.18.26]:53241)
+	(envelope-from <ml@isaac.cedarswampstudios.org>) id 1NhRm0-0006Rv-0r
+	for grub-devel@gnu.org; Tue, 16 Feb 2010 13:03:48 -0500
+Received: from nereid.marlboro.edu ([206.192.68.76]:35763)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <mrabran@linux.vnet.ibm.com>) id 1NhRQJ-0003qG-TW
-	for grub-devel@gnu.org; Tue, 16 Feb 2010 12:41:24 -0500
-Received: from mailhub1.br.ibm.com (mailhub1.br.ibm.com [9.18.232.109])
-	by e24smtp05.br.ibm.com (8.14.3/8.13.1) with ESMTP id o1GHTID4030511
-	for <grub-devel@gnu.org>; Tue, 16 Feb 2010 15:29:18 -0200
-Received: from d24av01.br.ibm.com (d24av01.br.ibm.com [9.8.31.91])
-	by mailhub1.br.ibm.com (8.13.8/8.13.8/NCO v10.0) with ESMTP id
-	o1GHhq4v971244
-	for <grub-devel@gnu.org>; Tue, 16 Feb 2010 15:43:52 -0200
-Received: from d24av01.br.ibm.com (loopback [127.0.0.1])
-	by d24av01.br.ibm.com (8.14.3/8.13.1/NCO v10.0 AVout) with ESMTP id
-	o1GHfAjw002626
-	for <grub-devel@gnu.org>; Tue, 16 Feb 2010 15:41:10 -0200
-Received: from [9.8.6.232] ([9.8.6.232])
-	by d24av01.br.ibm.com (8.14.3/8.13.1/NCO v10.0 AVin) with ESMTP id
-	o1GHf9Ie002622
-	for <grub-devel@gnu.org>; Tue, 16 Feb 2010 15:41:10 -0200
-From: Manoel Rebelo Abraches <mrabran@linux.vnet.ibm.com>
+	(envelope-from <ml@isaac.cedarswampstudios.org>) id 1NhRlz-0006RW-UX
+	for grub-devel@gnu.org; Tue, 16 Feb 2010 13:03:47 -0500
+Received: from [192.168.1.103] (71-10-224-192.dhcp.oxfr.ma.charter.com
+	[71.10.224.192]) (Authenticated sender: idupree)
+	by nereid.marlboro.edu (Postfix) with ESMTPSA id 4F5552341DA;
+	Tue, 16 Feb 2010 13:03:20 -0500 (EST)
+Message-ID: <4B7ADDF6.3090500@isaac.cedarswampstudios.org>
+Date: Tue, 16 Feb 2010 13:03:34 -0500
+From: Isaac Dupree <ml@isaac.cedarswampstudios.org>
+User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
+	rv:1.9.1.7) Gecko/20100120 Shredder/3.0.1
+MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-In-Reply-To: <1265913384.1810.23.camel@abranches-laptop>
-References: <1265913384.1810.23.camel@abranches-laptop>
-Content-Type: multipart/mixed; boundary="=-NVtBCFqW+CFR18dbnCVM"
-Date: Tue, 16 Feb 2010 15:41:09 -0200
-Message-ID: <1266342069.22852.5.camel@abranches-laptop>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.28.1 
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6, seldom 2.4 (older,
-	4)
-Subject: Re: [PATCH] delete and backspace; unimplemented keys
+References: <a5d587fb0908280103s1aa2dc21gf0f6363d3bbdec6d@mail.gmail.com>
+	<4B736F82.7010005@gmail.com>	<a5d587fb1002110219x13bff081td17c4e8ae9d0cb0a@mail.gmail.com>
+	<4B742B70.3080303@gmail.com>	<a5d587fb1002130929q42ec9b5exa560098a0087c552@mail.gmail.com>
+	<4B7A9075.9050400@gmail.com>
+	<a5d587fb1002160752x62ed5780mfd176230b91c2a50@mail.gmail.com>
+In-Reply-To: <a5d587fb1002160752x62ed5780mfd176230b91c2a50@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+X-Marlboro-Information: Please contact techsupport@marlboro.edu for more
+	information
+X-Marlboro-MailScanner-ID: 4F5552341DA.A00FE
+X-Marlboro-MailScanner: clean
+X-Marlboro-SpamCheck: not spam, SpamAssassin (not cached, score=-1.199,
+	required 5.5, autolearn=disabled, ALL_TRUSTED -1.80, BAYES_50 0.00,
+	J_CHICKENPOX_43 0.60)
+X-Marlboro-MailScanner-From: ml@isaac.cedarswampstudios.org
+X-Marlboro-MailScanner-Watermark: 1266948200.50889@AMsv4SmPfcJl+IcmCkPwNg
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: [RFC] Framebuffer rotation patch
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,116 +56,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 16 Feb 2010 17:41:26 -0000
+X-List-Received-Date: Tue, 16 Feb 2010 18:03:49 -0000
 
+On 02/16/10 10:52, Michal Suchanek wrote:
+>> enum allows it just fine
+>
+> Not here:
+>
+> typedef enum t1 { BTI1 =3D 1,
 
---=-NVtBCFqW+CFR18dbnCVM
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 7bit
+typo, should be "BIT1". then it works. (In C.  Also remember not to get=20
+confused by the fact that it doesn't work in C++, for type-related=20
+reasons that we don't need to get into here because GRUB is written in C.=
+)
 
-Hi.
-As talked with phcoder in #grub on freenode, there is a cleaner version
-of the first patch, taking in consideration the recent changes in
-ofconsole.
-There is also a little fix to get the "~" character when the "DEL" key
-is pressed. 
+>        BIT2 =3D 2,
+>        BIT12 =3D BIT1 + BIT2} t;
+>
+> int main(int argc, char** argv) { return 0 ; }
+>
+> testenum.c:3: error: =E2=80=98BIT1=E2=80=99 undeclared here (not in a f=
+unction)
 
-On Thu, 2010-02-11 at 16:36 -0200, Manoel Rebelo Abraches wrote:
-> Hello.
-> We have made those simple patches to fix some problems with
-> unimplemented keys in ieee1275 terminals.
-> The first patch (ofconsole_keys) implements the "backspace" and "delete"
-> keys.
-> The second one (ofconsole_unimplemented_keys) will clean the buffer of
-> unknown keys and prevent garbage to show up in the screen. This patch
-> was tested in both P5 and P6 machines.
-> Please review and let me know your opinion about it.
-> Thank you.
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
-
-
--- 
-Best Regards,
-
-Manoel Rebelo Abranches
-Software engineer
-IBM - Linux Technology Center - Brazil
-
---=-NVtBCFqW+CFR18dbnCVM
-Content-Disposition: attachment; filename="ofconsole_keys.patch"
-Content-Type: text/x-patch; name="ofconsole_keys.patch"; charset="UTF-8"
-Content-Transfer-Encoding: 7bit
-
-=== modified file 'ChangeLog'
---- ChangeLog	2010-02-14 17:36:26 +0000
-+++ ChangeLog	2010-02-16 16:41:50 +0000
-@@ -130,6 +130,11 @@
- 
- 	* util/grub-mkrawimage.c (generate_image): Add forgotten ALIGN_UP.
- 
-+2010-02-16  Manoel Rebelo Abranches <mrabran@br.ibm.com>
-+
-+	* term/ieee1275/ofconsole.c (grub_ofconsole_readkey): Add some
-+	unimplemented keys.
-+
- 2010-02-10  Vladimir Serbinenko  <phcoder@gmail.com>
- 
- 	Pass SIMPLE framebuffer size in bytes and not 64K blocks.
-
-=== modified file 'term/ieee1275/ofconsole.c'
---- term/ieee1275/ofconsole.c	2010-02-14 13:52:10 +0000
-+++ term/ieee1275/ofconsole.c	2010-02-16 19:15:34 +0000
-@@ -202,9 +202,16 @@
- 
-   grub_ieee1275_read (stdin_ihandle, &c, 1, &actual);
- 
--  if (actual > 0 && c == '\e')
-+  if (actual > 0)
-+    switch(c)
-     {
-       grub_uint64_t start;
-+      case 0x7f:
-+        /* Backspace: Ctrl-h.  */
-+        c=8; 
-+        break;
-+      case '\e':
-+
-       grub_ieee1275_read (stdin_ihandle, &c, 1, &actual);
- 
-       /* On 9600 we have to wait up to 12 milliseconds.  */
-@@ -247,7 +254,25 @@
- 	  /* Left: Ctrl-b.  */
- 	  c = GRUB_TERM_LEFT;
- 	  break;
-+  	  case '3':
-+
-+            grub_ieee1275_read (stdin_ihandle, &c, 1, &actual);
-+            /* On 9600 we have to wait up to 12 milliseconds.  */
-+            start = grub_get_time_ms ();
-+            while (actual <= 0 && grub_get_time_ms () - start < 12)
-+              grub_ieee1275_read (stdin_ihandle, &c, 1, &actual);
-+
-+            if (actual <= 0)
-+  	      return 0;
-+  	    
-+            /* Delete: Ctrl-d.  */
-+            if (c == '~')
-+  	      c = 4;
-+            else
-+              return 0;
-+  	    break;
- 	}
-+      break;
-     }
- 
-   *key = c;
-
-
---=-NVtBCFqW+CFR18dbnCVM--
-
+-Isaac
 
 
