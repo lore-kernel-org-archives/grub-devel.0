@@ -1,46 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NhTGo-0004ro-Iw
-	for mharc-grub-devel@gnu.org; Tue, 16 Feb 2010 14:39:42 -0500
+	id 1NhTaI-0000vI-T4
+	for mharc-grub-devel@gnu.org; Tue, 16 Feb 2010 14:59:50 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NhTGm-0004pc-AQ
-	for grub-devel@gnu.org; Tue, 16 Feb 2010 14:39:40 -0500
-Received: from [140.186.70.92] (port=34620 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NhTGl-0004pE-LP
-	for grub-devel@gnu.org; Tue, 16 Feb 2010 14:39:40 -0500
+	id 1NhTaH-0000t9-E9
+	for grub-devel@gnu.org; Tue, 16 Feb 2010 14:59:49 -0500
+Received: from [140.186.70.92] (port=60672 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NhTaG-0000rF-CU
+	for grub-devel@gnu.org; Tue, 16 Feb 2010 14:59:48 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <Seth.Goldberg@Sun.COM>) id 1NhTGk-0000p0-JB
-	for grub-devel@gnu.org; Tue, 16 Feb 2010 14:39:39 -0500
-Received: from sca-es-mail-2.sun.com ([192.18.43.133]:59357)
+	(envelope-from <szymon@janc.net.pl>) id 1NhTaF-0002sc-Gh
+	for grub-devel@gnu.org; Tue, 16 Feb 2010 14:59:48 -0500
+Received: from stallman.rootnode.net ([89.248.165.10]:45490)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <Seth.Goldberg@Sun.COM>) id 1NhTGk-0000ot-7m
-	for grub-devel@gnu.org; Tue, 16 Feb 2010 14:39:38 -0500
-Received: from fe-sfbay-10.sun.com ([192.18.43.129])
-	by sca-es-mail-2.sun.com (8.13.7+Sun/8.12.9) with ESMTP id
-	o1GJdaN0028458
-	for <grub-devel@gnu.org>; Tue, 16 Feb 2010 11:39:37 -0800 (PST)
-MIME-version: 1.0
-Content-transfer-encoding: 7BIT
-Content-type: TEXT/PLAIN; CHARSET=US-ASCII; format=flowed
-Received: from conversion-daemon.fe-sfbay-10.sun.com by fe-sfbay-10.sun.com
-	(Sun Java(tm) System Messaging Server 7u2-7.04 64bit (built Jul 2
-	2009))
-	id <0KXY0030091TK400@fe-sfbay-10.sun.com> for grub-devel@gnu.org; Tue,
-	16 Feb 2010 11:39:36 -0800 (PST)
-Received: from kasha ([unknown] [10.1.48.74])
-	by fe-sfbay-10.sun.com (Sun Java(tm) System Messaging Server 7u2-7.04
-	64bit (built Jul 2 2009)) with ESMTPSA id
-	<0KXY00D1B99TJBD0@fe-sfbay-10.sun.com> for
-	grub-devel@gnu.org; Tue, 16 Feb 2010 11:39:29 -0800 (PST)
-Date: Tue, 16 Feb 2010 11:38:28 -0800 (PST)
-From: Seth Goldberg <Seth.Goldberg@Sun.COM>
-In-reply-to: <201002161906.07800.szymon@janc.net.pl>
-Sender: Seth.Goldberg@Sun.COM
-X-X-Sender: sethg@"bergsoft.West.Sun.COM."
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-id: <alpine.GSO.2.00.1002161137470.16579@oretfbsg.Jrfg.Fha.PBZ>
+	(envelope-from <szymon@janc.net.pl>) id 1NhTaF-0002sU-6l
+	for grub-devel@gnu.org; Tue, 16 Feb 2010 14:59:47 -0500
+Received: from athlon.localnet (chello087207210055.chello.pl [87.207.210.55])
+	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
+	(No client certificate requested)
+	by stallman.rootnode.net (Exchange) with ESMTP id 86FD65D118
+	for <grub-devel@gnu.org>; Tue, 16 Feb 2010 20:59:45 +0100 (CET)
+From: Szymon Janc <szymon@janc.net.pl>
+To: grub-devel@gnu.org
+Date: Tue, 16 Feb 2010 21:00:09 +0100
+User-Agent: KMail/1.12.4 (Linux/2.6.32-trunk-686; KDE/4.3.4; i686; ; )
 References: <201002161906.07800.szymon@janc.net.pl>
-User-Agent: Alpine 2.00 (GSO 1167 2008-08-23)
-X-detected-operating-system: by eggs.gnu.org: Solaris 10 (beta)
+	<alpine.GSO.2.00.1002161137470.16579@oretfbsg.Jrfg.Fha.PBZ>
+In-Reply-To: <alpine.GSO.2.00.1002161137470.16579@oretfbsg.Jrfg.Fha.PBZ>
+MIME-Version: 1.0
+Content-Type: Text/Plain;
+  charset="utf-8"
+Message-Id: <201002162100.09215.szymon@janc.net.pl>
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: [PATCH] transparent file reader
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -54,35 +45,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 16 Feb 2010 19:39:40 -0000
+X-List-Received-Date: Tue, 16 Feb 2010 19:59:49 -0000
 
+Dnia wtorek 16 luty 2010 o 20:38:28 Seth Goldberg napisa=C5=82(a):
+>   How do consumers of this interface determine the underlying cause of =
+the
+> problem?  Sometimes, more layering creates more problems than it solves=
+.
+> Think about how you determine the message to display when getting a ret=
+urn
+> value from a function.
 
-  How do consumers of this interface determine the underlying cause of the 
-problem?  Sometimes, more layering creates more problems than it solves. 
-Think about how you determine the message to display when getting a return 
-value from a function.
+Right, should check grub_errno when filter returns null file handler.
+I'll add that in next version of patch.
 
-  --S
-
-Quoting Szymon Janc, who wrote the following on Tue, 16 Feb 2010:
-
-> Hello,
->
-> Attached patch makes file reader transparent. It should make adding new filters
-> to file reader easier.
->
-> - gzio.h is gone
-> - gzio is no more transparent, transparency is handled in grub_file_open()
-> - renamed GRUB_ERR_BAD_GZIP_DATA to GRUB_ERR_BAD_IOFILTER_DATA, it will be
-> used by other ios like xzio
->
->
-> What do You think about it?
->
->
-> -- 
-> Szymon K. Janc
-> szymon@janc.net.pl // GG: 1383435
->
+--=20
+Szymon K. Janc
+szymon@janc.net.pl // GG: 1383435
 
 
