@@ -1,48 +1,58 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NhNWa-00076D-Kj
-	for mharc-grub-devel@gnu.org; Tue, 16 Feb 2010 08:31:36 -0500
+	id 1NhNjb-00048U-90
+	for mharc-grub-devel@gnu.org; Tue, 16 Feb 2010 08:45:03 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NhNWZ-00075k-GU
-	for grub-devel@gnu.org; Tue, 16 Feb 2010 08:31:35 -0500
-Received: from [140.186.70.92] (port=51398 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NhNWY-00075W-V7
-	for grub-devel@gnu.org; Tue, 16 Feb 2010 08:31:35 -0500
+	id 1NhNjZ-00047D-77
+	for grub-devel@gnu.org; Tue, 16 Feb 2010 08:45:01 -0500
+Received: from [140.186.70.92] (port=46210 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NhNjX-00045Q-75
+	for grub-devel@gnu.org; Tue, 16 Feb 2010 08:45:00 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <richardvoigt@gmail.com>) id 1NhNWV-0002fh-P9
-	for grub-devel@gnu.org; Tue, 16 Feb 2010 08:31:34 -0500
-Received: from mail-fx0-f215.google.com ([209.85.220.215]:45578)
+	(envelope-from <phcoder@gmail.com>) id 1NhNjW-0004bE-H6
+	for grub-devel@gnu.org; Tue, 16 Feb 2010 08:44:59 -0500
+Received: from fg-out-1718.google.com ([72.14.220.156]:18969)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <richardvoigt@gmail.com>) id 1NhNWV-0002fN-4o
-	for grub-devel@gnu.org; Tue, 16 Feb 2010 08:31:31 -0500
-Received: by fxm7 with SMTP id 7so6306687fxm.8
-	for <grub-devel@gnu.org>; Tue, 16 Feb 2010 05:31:25 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1NhNjW-0004b1-80
+	for grub-devel@gnu.org; Tue, 16 Feb 2010 08:44:58 -0500
+Received: by fg-out-1718.google.com with SMTP id e12so840832fga.12
+	for <grub-devel@gnu.org>; Tue, 16 Feb 2010 05:44:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=KSvwsCGxzQHtTbmiTGTRonoz81F+9dExW19i54T8aiU=;
-	b=ZNSi8dqZmXHg6xeArbXu8+UQTWLvjreGMgr62z6daVk55pXuwRxidcGgkYAdOtNXA3
-	FNBRA7kwwndW66ACeboQYiqJAuy+emKbzKk8/5+FEEZQoazPE+hcaMJ8RVGnhYlYtCqR
-	NY3D3ojja8AsEdeP2eY/tIcbcQhLgg8Rrh3Eo=
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:x-enigmail-version:content-type;
+	bh=p5QKUdLRXBL5HT9HIfS6UxN9gzjvabgMBrhDAwLJHf8=;
+	b=Ify3fE1oPVR3uTLp79eSIaruaTSIqXzF9zfsM7PARplaYCHjAR0Si+8Pwp0BoqqdJ1
+	b5ZWoqkj+gIKTIEpXHfkep17tP7nA2mxSmvVQovRd0JSl05+9yM8NHlDhM9zaUrXkz7F
+	C3YZtxtxSPFPzD3Nvibms020GkY6oQZ0/ht+A=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=fPRHsVTHevT9/T/2YfMOt/IgbYhoHsAzSZHzPZlqdF/6TIXvHmTqLAuaVqK3vc5rjw
-	vXixW/lAdddAMD3OgYYj+rQMZ5PQYmcxz4QS+y5wUg0GqkACp9vTf3wAxvK+3lSmgl+h
-	Ebqh+e1HpgZ7gRanPupVIti0UP8UxBjIRg9m4=
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	b=iMcj0x/rT/hMb76VV56NrfMNZqVuM34ivDd4WmnH/pzAiHYJg2RiHZekcvnM1JHIld
+	r/B3jGIVL8QBmYJjs2m7ASO21jOc7yPqIiGyr48MnAMLnHaV1e6JSGANvXfE1xIJ/It1
+	qxazmnJhi9lUUT797QPNkCmx+CdeNKIgkaOsk=
+Received: by 10.86.126.9 with SMTP id y9mr11662834fgc.12.1266327895798;
+	Tue, 16 Feb 2010 05:44:55 -0800 (PST)
+Received: from debian.bg45.phnet ([81.62.76.105])
+	by mx.google.com with ESMTPS id e3sm8919192fga.16.2010.02.16.05.44.54
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Tue, 16 Feb 2010 05:44:55 -0800 (PST)
+Message-ID: <4B7AA14D.507@gmail.com>
+Date: Tue, 16 Feb 2010 14:44:45 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
 MIME-Version: 1.0
-Received: by 10.239.149.8 with SMTP id h8mr696384hbb.10.1266327084777; Tue, 16 
-	Feb 2010 05:31:24 -0800 (PST)
-In-Reply-To: <4B7A93BD.9010607@gmail.com>
-References: <20100214000510.GA10702@pina.cat> <4B7A93BD.9010607@gmail.com>
-Date: Tue, 16 Feb 2010 07:31:24 -0600
-Message-ID: <2e59e6971002160531k43d67b71rc26d2a2f83c5da24@mail.gmail.com>
-From: "richardvoigt@gmail.com" <richardvoigt@gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+References: <201002042201.17127.szymon@janc.net.pl> ,
+	<4B7A99A4.6090806@gmail.com>
+	<835ef9791a743a0bc02df541c23d7ae6@webmail.rootnode.net>
+In-Reply-To: <835ef9791a743a0bc02df541c23d7ae6@webmail.rootnode.net>
+X-Enigmail-Version: 0.95.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig85D280A11F13596AFE4B551A"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: avoid possible overflow?
+Subject: Re: [PATCH][UPDATED] support for xz compression format
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,68 +65,83 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 16 Feb 2010 13:31:35 -0000
+X-List-Received-Date: Tue, 16 Feb 2010 13:45:01 -0000
 
-2010/2/16 Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com>:
-> Carles Pina i Estany wrote:
->> Hello,
->>
->> The common pattern when doing a search by bisection is something like:
->> + =C2=A0 =C2=A0 =C2=A0current =3D min + (max - min) / 2;
->>
->> Instead of the first natural idea:
->> - =C2=A0 =C2=A0 =C2=A0current =3D (max + min) / 2;
->>
->> To avoid overflows.
->>
->> In gettext/gettext.c it's used in the "incorrect" way. It's not a big
->> problem since would happen only with .mo files with lot of strings, like
->> number that int represents in that architecture divided by 2 (aprox
->> aprox.).
->>
->> See the attached file for a patch if we want to patch.
->>
-> You forgot to make the same change before the loop. But actually it
-> doesn't matter because overflow in this statement:
-> =C2=A0internal_position =3D offsettranslation + position * 8;
-> is reached well before the overflow in bisecting. Anyway this
-> mattersonly for >4GiB files and unless we put videos in .po I don't see
-> how this limit would be reached. So I prefer readability and would
-> reject this patch.
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig85D280A11F13596AFE4B551A
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-There's a very readable way to express the "better" code that's immune
-to the overflow:
-
-int const range =3D max - min; /* or unsigned int, if min and max are
-declared that way */
-current =3D min + range / 2;
-
-
->> Else I would at least add a comment that we simplified because we
->> consider that will not happen.
->>
->> Thanks,
->>
->>
->> ------------------------------------------------------------------------
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> http://lists.gnu.org/mailman/listinfo/grub-devel
+Szymon Janc wrote:
+> On Tue, 16 Feb 2010 14:12:04 +0100  Vladimir '=CF=86-coder/phcoder' Ser=
+binenko=20
+> <phcoder@gmail.com> wrote
 >
+>  =20
+>> First of all: could you use unified diff? (-u option)
+>>    =20
 >
-> --
-> Regards
-> Vladimir '=CF=86-coder/phcoder' Serbinenko
+> Sure, will use that in future.
 >
+>  =20
+>> grub2-1.98~experimental.20100120/conf/xzembed.rmk
+>> I don't see a need for either separate .rmk or separate module
+>>
+>> + static grub_uint8_t inbuf[XZBUFSIZ];
+>> + static grub_uint8_t outbuf[XZBUFSIZ];
+>> Avoid static variables. It will fail if user e.g. mounts xz file as a
+>> loopback then opens xz'ed file on this loopback. Just put buffers in
+>> grub_xzio
+>> +   if (! file)
+>> +   {
+>> +       grub_error (GRUB_ERR_OUT_OF_MEMORY, "out of memory");
+>> +     return 0;
+>> grub_error is already issued by grub_malloc, no need to put the same
+>> code here.
+>>    =20
 >
+> I think You have reviewed old patch, not the updated one :-)
+>
+>  =20
+Right. Many comments still apply though. Reviewing new one (in addition
+to old comments):
++ #define VLI_MAX_DIGITS 9
+Are you sure it's 9? It gives only 63 and not 64 bits
++   if (! test_header(file) || ! test_footer(file))
++   {
+Seeking to the end of file is very expensive on pxe. Can it be skipped?
+grub_xzio_read seems to ignore file->offset. Have you tested seeking?
+
+> -----------------------------------------------------------------------=
+-
 >
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > http://lists.gnu.org/mailman/listinfo/grub-devel
->
->
+>  =20
+
+
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
+
+
+
+--------------enig85D280A11F13596AFE4B551A
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.10 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
+
+iF0EAREKAAYFAkt6oVMACgkQNak7dOguQglKLwEAg9zbskP7ZzOsGlWfK3WCyA83
+TvxfHwhar3JCIlRbQ4YA+PU0VPf/dQeRQ629MFR2qrpzC/THAQ+srvga1emrPbc=
+=gPPL
+-----END PGP SIGNATURE-----
+
+--------------enig85D280A11F13596AFE4B551A--
 
 
