@@ -1,55 +1,56 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NhRxG-0003MV-0E
-	for mharc-grub-devel@gnu.org; Tue, 16 Feb 2010 13:15:26 -0500
+	id 1NhRyM-0003ya-QH
+	for mharc-grub-devel@gnu.org; Tue, 16 Feb 2010 13:16:34 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NhRxD-0003M0-W5
-	for grub-devel@gnu.org; Tue, 16 Feb 2010 13:15:24 -0500
-Received: from [140.186.70.92] (port=35596 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NhRxD-0003Lq-7g
-	for grub-devel@gnu.org; Tue, 16 Feb 2010 13:15:23 -0500
+	id 1NhRyL-0003xw-J9
+	for grub-devel@gnu.org; Tue, 16 Feb 2010 13:16:33 -0500
+Received: from [140.186.70.92] (port=58711 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NhRyK-0003xB-Lk
+	for grub-devel@gnu.org; Tue, 16 Feb 2010 13:16:33 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <richardvoigt@gmail.com>) id 1NhRxC-0008Fh-NG
-	for grub-devel@gnu.org; Tue, 16 Feb 2010 13:15:23 -0500
-Received: from fg-out-1718.google.com ([72.14.220.152]:22643)
+	(envelope-from <phcoder@gmail.com>) id 1NhRyK-0008OD-2X
+	for grub-devel@gnu.org; Tue, 16 Feb 2010 13:16:32 -0500
+Received: from mail-bw0-f219.google.com ([209.85.218.219]:64826)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <richardvoigt@gmail.com>) id 1NhRxC-0008Fc-H1
-	for grub-devel@gnu.org; Tue, 16 Feb 2010 13:15:22 -0500
-Received: by fg-out-1718.google.com with SMTP id 19so71966fgg.12
-	for <grub-devel@gnu.org>; Tue, 16 Feb 2010 10:15:21 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1NhRyJ-0008O5-SR
+	for grub-devel@gnu.org; Tue, 16 Feb 2010 13:16:32 -0500
+Received: by bwz19 with SMTP id 19so4218341bwz.8
+	for <grub-devel@gnu.org>; Tue, 16 Feb 2010 10:16:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=c29/+beZbGISoncbJ7XTrNXkZ6ILSePAVf3JwGdyJUg=;
-	b=duGlnZSHRkl753DKHD4iEh4VFWrKQArXkkZDM2XmPJ3W1uh4SshamUqu1o44uSPrkG
-	bEdqttJv963rwBbvxhrLfKoOhOZP5RfKds1H21QAgCQefhtsikySPQ0914l9XgeMJESk
-	3P1yUi8x76kyR96ZdBDiWNavagmAgHr3IK1EA=
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:x-enigmail-version:content-type;
+	bh=6MiN73Z6WuBrH++egPnQp0GztcaErI9TXpKAGFCfwr4=;
+	b=VIAsfRoIEDI6DEIdYJYsXdvNtOycPEITZacBab12tBabk5QMPcY1Fv7zAkSTYTttWi
+	Imb1hG8XiMdEPcurBtHx8G+R75L7ADFtRwtvINhB8d1SACTV2tvgh5IjAyPBxAEA95Xj
+	mMatvdTN43YoQIxPU9heSv2zR9nev5kWRuv9c=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=ftjw2DM044/xLq6X/pbyKCvT4RfpuDKVgllx79bBhcJ6zPQuPCZwJDykT9OqkVDhVa
-	OiM47CLWBwQJzXUdHq2HElNd2/XKqmP9pcKpEobD9ZhpSZWA5DbY6Y2nP0xSRM0a80jA
-	Se0NZjcUofzhNLFI7BALmmZegXPEy66dJtrJY=
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	b=B63Kmxz74hTSkhP/vio04JWwJy8Z2tE3fPSJUEerwUYrjvCsTfx/HKSJRDAKQevFGO
+	9fixzVCQ+3JcT6vM2WXJveCBdeGAnuxmY/J1Z34NMdc+EdbQK8PymKApQaDJXJm0U7iX
+	iQQ+tS8kzZIXUhWix1fcvKNnVMeeZGkMb0KSE=
+Received: by 10.204.25.194 with SMTP id a2mr398428bkc.191.1266344187642;
+	Tue, 16 Feb 2010 10:16:27 -0800 (PST)
+Received: from debian.bg45.phnet ([81.62.76.105])
+	by mx.google.com with ESMTPS id 14sm3258070bwz.1.2010.02.16.10.16.26
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Tue, 16 Feb 2010 10:16:26 -0800 (PST)
+Message-ID: <4B7AE0F3.1000706@gmail.com>
+Date: Tue, 16 Feb 2010 19:16:19 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
 MIME-Version: 1.0
-Received: by 10.239.187.132 with SMTP id l4mr685904hbh.87.1266344121268; Tue, 
-	16 Feb 2010 10:15:21 -0800 (PST)
-In-Reply-To: <4B7ADDF6.3090500@isaac.cedarswampstudios.org>
-References: <a5d587fb0908280103s1aa2dc21gf0f6363d3bbdec6d@mail.gmail.com>
-	<4B736F82.7010005@gmail.com>
-	<a5d587fb1002110219x13bff081td17c4e8ae9d0cb0a@mail.gmail.com>
-	<4B742B70.3080303@gmail.com>
-	<a5d587fb1002130929q42ec9b5exa560098a0087c552@mail.gmail.com>
-	<4B7A9075.9050400@gmail.com>
-	<a5d587fb1002160752x62ed5780mfd176230b91c2a50@mail.gmail.com>
-	<4B7ADDF6.3090500@isaac.cedarswampstudios.org>
-Date: Tue, 16 Feb 2010 12:15:21 -0600
-Message-ID: <2e59e6971002161015v55254370y6e3c84cd20126d50@mail.gmail.com>
-From: "richardvoigt@gmail.com" <richardvoigt@gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+References: <201002161906.07800.szymon@janc.net.pl>
+In-Reply-To: <201002161906.07800.szymon@janc.net.pl>
+X-Enigmail-Version: 0.95.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig6ACAB98134F1E3AABB83845B"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [RFC] Framebuffer rotation patch
+Subject: Re: [PATCH] transparent file reader
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -62,34 +63,78 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 16 Feb 2010 18:15:24 -0000
+X-List-Received-Date: Tue, 16 Feb 2010 18:16:33 -0000
 
-On Tue, Feb 16, 2010 at 12:03 PM, Isaac Dupree
-<ml@isaac.cedarswampstudios.org> wrote:
-> On 02/16/10 10:52, Michal Suchanek wrote:
->>>
->>> enum allows it just fine
->>
->> Not here:
->>
->> typedef enum t1 { BTI1 =3D 1,
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig6ACAB98134F1E3AABB83845B
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+Szymon Janc wrote:
+> Hello,
 >
-> typo, should be "BIT1". then it works. (In C. =C2=A0Also remember not to =
-get
-> confused by the fact that it doesn't work in C++, for type-related reason=
-s
+> Attached patch makes file reader transparent. It should make adding new=
+ filters=20
+> to file reader easier.
+>
+> - gzio.h is gone
+> - gzio is no more transparent, transparency is handled in grub_file_ope=
+n()
+> - renamed GRUB_ERR_BAD_GZIP_DATA to GRUB_ERR_BAD_IOFILTER_DATA, it will=
+ be
+>  used by other ios like xzio
+>
+>  =20
+I like the patch however few comments:
+1) How are filters ordered?
+2) How would I selectively disable a filter. E.g. for hexdump or when
+payload expects compressed data?
 
-Says who?
++/* Registered filters list.  */
++static grub_io_filter_t grub_io_filter_list =3D NULL;
++
++void grub_io_register(grub_io_filter_t filter)
++{
++   filter->next =3D grub_io_filter_list;
++   grub_io_filter_list =3D filter;
++}
++
 
-Comeau is perfectly happy with this code, in strict C++ mode:
+list.h can be used for this.
 
-enum flags
-{
-  BIT1 =3D 1,
-  BIT2 =3D 2,
-  BIT12 =3D BIT1 | BIT2
-};
+> What do You think about it?
+>
+>
+>  =20
+> -----------------------------------------------------------------------=
+-
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
 
-int main(int argc, char** argv) { return 0 ; }
+
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
+
+
+
+--------------enig6ACAB98134F1E3AABB83845B
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.10 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
+
+iF4EAREKAAYFAkt64PkACgkQNak7dOguQgnNpgD/Y9VvV7TNRaMi51etzvYIre+l
+te/TML2orNv2U27xjyQA/3uGQgNFN0zxrEECCltj4STbqKCh2RAyMRtBBxh5wSgT
+=inu4
+-----END PGP SIGNATURE-----
+
+--------------enig6ACAB98134F1E3AABB83845B--
 
 
