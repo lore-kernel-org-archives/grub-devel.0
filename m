@@ -1,52 +1,55 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NhVFJ-0002O1-Op
-	for mharc-grub-devel@gnu.org; Tue, 16 Feb 2010 16:46:17 -0500
+	id 1NhVN1-0002ig-Pz
+	for mharc-grub-devel@gnu.org; Tue, 16 Feb 2010 16:54:15 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NhVFI-0002NT-Ow
-	for grub-devel@gnu.org; Tue, 16 Feb 2010 16:46:16 -0500
-Received: from [140.186.70.92] (port=42787 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NhVFI-0002Mp-1L
-	for grub-devel@gnu.org; Tue, 16 Feb 2010 16:46:16 -0500
+	id 1NhVN0-0002i5-FR
+	for grub-devel@gnu.org; Tue, 16 Feb 2010 16:54:14 -0500
+Received: from [140.186.70.92] (port=55630 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NhVMz-0002he-CI
+	for grub-devel@gnu.org; Tue, 16 Feb 2010 16:54:13 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <richardvoigt@gmail.com>) id 1NhVFG-00049F-Q5
-	for grub-devel@gnu.org; Tue, 16 Feb 2010 16:46:15 -0500
-Received: from mail-fx0-f215.google.com ([209.85.220.215]:40128)
+	(envelope-from <hramrach@gmail.com>) id 1NhVMy-0004eJ-GL
+	for grub-devel@gnu.org; Tue, 16 Feb 2010 16:54:13 -0500
+Received: from mail-fx0-f215.google.com ([209.85.220.215]:52471)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <richardvoigt@gmail.com>) id 1NhVFG-00049B-Kn
-	for grub-devel@gnu.org; Tue, 16 Feb 2010 16:46:14 -0500
-Received: by fxm7 with SMTP id 7so6894410fxm.8
-	for <grub-devel@gnu.org>; Tue, 16 Feb 2010 13:46:13 -0800 (PST)
+	(envelope-from <hramrach@gmail.com>) id 1NhVMy-0004eF-A9
+	for grub-devel@gnu.org; Tue, 16 Feb 2010 16:54:12 -0500
+Received: by fxm7 with SMTP id 7so6903611fxm.8
+	for <grub-devel@gnu.org>; Tue, 16 Feb 2010 13:54:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=Ip1CzbwpZfJOJkCuWHE+DaXbYYRoN9Y5iYKq2cTP9Kc=;
-	b=ag/SJVoJOl3VgxBiIi7YWyXrprqGPApdSkVbjMOB8s2lQ9G5MU1nVrb3GcUaDuwipl
-	c5TBibzWySVKtn2B0QH7Rju0zglW5ldZp7UAxWo9nXtbBdXrshXnnBnPNVRqeCtx9B4b
-	5YaErzVlEkR4yIMzpCWeixmiXQcd7sRGUaLNo=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	h=domainkey-signature:mime-version:sender:received:in-reply-to
+	:references:from:date:x-google-sender-auth:message-id:subject:to
 	:content-type:content-transfer-encoding;
-	b=m7KDIIvIPPUPEWAyW0eVf6l4xfi1+5zwPgmZKCyfwNjtdyK5Px9oxj7YHuVigBWQ3Z
-	EzqwARXIOrmTFtJfOPewJQAUOWpwT37UM2vRUoN2ROUqaFgcswTNrIlucMTHSPjTQ/o7
-	ZipZhzkBF6XutctMaLPPdmwY1isWY2WdOYXlo=
+	bh=545imGttw/evIk8iWrZTdduE/+ZuVAGJ2pQlCsSn7tM=;
+	b=Bc/9cQqCfPF3HIqXR60v+cZ3vhsTqzFdErLqhFnVrVCaSCtIgcYfiK/bNiEnpT/emt
+	Xzkh/+X949bSIMBAfXEE5rlYnXrika6pT3WE+NkbiSPHvlwqJEqxcOA9BiZW0UlaxWp7
+	nsUwIcwfAvM2mR8GtJzl/O8vuL2iEs5F39krg=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:sender:in-reply-to:references:from:date
+	:x-google-sender-auth:message-id:subject:to:content-type
+	:content-transfer-encoding;
+	b=ktHRGYHdUCTY4QxB8O3CKy74cBkwQfFwyxzzgkkexzas/wKvGUouOgH122ymvpRw9I
+	3jDuMGDRi+Du/v8JFeNALyuYlYzss5zm9UZfNKwvDUUaObdjjID0Zxk580U2GIjtGQkt
+	ST6u1ncpE7pXoZb+k0msWcqMy2eAiGToOjE28=
 MIME-Version: 1.0
-Received: by 10.239.137.211 with SMTP id m19mr807799hbm.34.1266356773383; Tue, 
-	16 Feb 2010 13:46:13 -0800 (PST)
-In-Reply-To: <alpine.GSO.2.00.1002161325590.16579@oretfbsg.Jrfg.Fha.PBZ>
-References: <201002042201.17127.szymon@janc.net.pl>
-	<835ef9791a743a0bc02df541c23d7ae6@webmail.rootnode.net>
-	<4B7AA14D.507@gmail.com> <201002161958.09505.szymon@janc.net.pl>
-	<2e59e6971002161311r2a9b1f6fn9b910f52d61f42c@mail.gmail.com>
-	<alpine.GSO.2.00.1002161325590.16579@oretfbsg.Jrfg.Fha.PBZ>
-Date: Tue, 16 Feb 2010 15:46:13 -0600
-Message-ID: <2e59e6971002161346q5fd381b1qd1162167cb15a354@mail.gmail.com>
-From: "richardvoigt@gmail.com" <richardvoigt@gmail.com>
+Sender: hramrach@gmail.com
+Received: by 10.239.136.133 with SMTP id h5mr710432hbh.126.1266357251158; Tue, 
+	16 Feb 2010 13:54:11 -0800 (PST)
+In-Reply-To: <a5d587fb1002161305w711b2ebct23acb08505e318@mail.gmail.com>
+References: <a5d587fb0908280103s1aa2dc21gf0f6363d3bbdec6d@mail.gmail.com> 
+	<4B736F82.7010005@gmail.com>
+	<a5d587fb1002160808r30f64be3sa865ff3cf2d42ff9@mail.gmail.com> 
+	<4B7AC60B.1060804@gmail.com>
+	<a5d587fb1002161305w711b2ebct23acb08505e318@mail.gmail.com>
+From: Michal Suchanek <hramrach@centrum.cz>
+Date: Tue, 16 Feb 2010 22:53:51 +0100
+X-Google-Sender-Auth: ccc4b0ca86f53960
+Message-ID: <a5d587fb1002161353v824091am5dce63bea8d845a3@mail.gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH][UPDATED] support for xz compression format
+Subject: Re: [RFC] Framebuffer rotation patch
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,82 +62,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 16 Feb 2010 21:46:16 -0000
+X-List-Received-Date: Tue, 16 Feb 2010 21:54:14 -0000
 
-On Tue, Feb 16, 2010 at 3:28 PM, Seth Goldberg <Seth.Goldberg@sun.com> wrot=
-e:
-> y
->
-> Quoting richardvoigt@gmail.com, who wrote the following on Tue, 16 Feb 20=
-10:
->
->> On Tue, Feb 16, 2010 at 12:58 PM, Szymon Janc <szymon@janc.net.pl> wrote=
-:
+On 16 February 2010 22:05, Michal Suchanek <hramrach@centrum.cz> wrote:
+> 2010/2/16 Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com>:
+>> Michal Suchanek wrote:
+>>>> With typeof macro this can be made type-neutral avoiding potential mis=
+takes.
+>>>> +static inline long
+>>>> +grub_min (long x, long y)
+>>>> +{
+>>>> + =C2=A0if (x > y)
+>>>> + =C2=A0 =C2=A0return y;
+>>>> + =C2=A0else
+>>>> + =C2=A0 =C2=A0return x;
+>>>> +}
+>>>> +
+>>>>
 >>>
->>> Dnia wtorek 16 luty 2010 o 14:44:45 Vladimir '=CF=86-coder/phcoder' Ser=
-binenko
->>> napisa=C5=82(a):
+>>> I don't see how typeof would be used. As I understand the docs it can
+>>> only set types relative to something what is already defined (and in
+>>> some cases actually dereference/call it) and there is nothing defined
+>>> at the point these functions are declared to copy the type from.
 >>>
->>>> + #define VLI_MAX_DIGITS 9
->>>> Are you sure it's 9? It gives only 63 and not 64 bits
->>>
->>> It is a limitation of xz format.
->>>
->>>> + =C2=A0 if (! test_header(file) || ! test_footer(file))
->>>> + =C2=A0 {
->>>> Seeking to the end of file is very expensive on pxe. Can it be skipped=
-?
->>>
->>> xz stores uncompressed data size at the end of file, without it file si=
-ze
->>> can't
->>> be set.
->>>
->>> gzio has same issue, it reads last 4 bytes of file to determine
->>> uncompressed
->>> data size.
+>> #include <stdio.h>
+>> #define swap(a,b) {typeof (a) mytemp ## __LINE__; mytemp ## __LINE__ =3D
+>> b; b =3D a; a =3D mytemp ## __LINE__; }
 >>
->> Then maybe use of a more sensible format should be strongly
->> encouraged. =C2=A0For sequentially accessed devices like tape, it may be
->> expensive to return to the header to add the size. =C2=A0For flash memor=
-y,
->> it may require an overwrite (and flash memory has fast random access,
->> this is pretty much the only case to prefer a footer). =C2=A0And formats
->> which support pipelining of course can't rewind to update a header.
->> But in general the archive will be read many times for each time it is
->> created, so it's best to put the size in the place which is best for
->> the decompressor.
->>
->> Since gzip format allows decompression in pipeline mode, it's a
->> virtual certainty that nothing from the footer is required for
->> processing.
 >
-> =C2=A0I know I've said this before, but it bears repeating: Don't forget =
-about
-> network booting! =C2=A0This is precisely the problem for which we came up=
- with a
-> different solution for loading large compressed archives via tftp when PX=
-E
-> booting. =C2=A0The assumption, of course, is that you can size a buffer m=
-aximally
-> (with some sane maximum) =C2=A0then shrink it once the archive has been
-> decompressed. =C2=A0That's what we do and it's served us will with Legacy=
- GRUB
-> for years now.
+> Unlike inlines this pollutes the local namespace with unexpected
+> identifiers.. Perhaps the temporary variable should be at least
+> prefixed with an underscore or something.
+>
+> But if that is ok then perhaps the existing functions in
+> include/grub/misc.h should be converted.
+>
+> There is grub_max, grub_abs and grub_div_roundup already.
 
-In the case of .xz, there appear to be block headers, where the
-uncompressed size is stored up front.  So as long as separate blocks
-can go into independent memory allocations, there'd be no need to
-oversize the buffer.
+Hmm, we don't have stdio.h in grub.
 
->
-> =C2=A0--S
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
->
+Perhaps it's no that good idea after all.
+
+Thanks
+
+Michal
 
 
