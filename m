@@ -1,39 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NhScJ-0005I3-Fd
-	for mharc-grub-devel@gnu.org; Tue, 16 Feb 2010 13:57:51 -0500
+	id 1NhSqd-00079V-SN
+	for mharc-grub-devel@gnu.org; Tue, 16 Feb 2010 14:12:39 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NhScH-0005Gy-Ra
-	for grub-devel@gnu.org; Tue, 16 Feb 2010 13:57:49 -0500
-Received: from [140.186.70.92] (port=50676 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NhScH-0005GX-3W
-	for grub-devel@gnu.org; Tue, 16 Feb 2010 13:57:49 -0500
+	id 1NhSqc-00078c-Di
+	for grub-devel@gnu.org; Tue, 16 Feb 2010 14:12:38 -0500
+Received: from [140.186.70.92] (port=43520 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NhSqb-00078H-Lq
+	for grub-devel@gnu.org; Tue, 16 Feb 2010 14:12:38 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <szymon@janc.net.pl>) id 1NhScG-0004Ps-Ay
-	for grub-devel@gnu.org; Tue, 16 Feb 2010 13:57:49 -0500
-Received: from stallman.rootnode.net ([89.248.165.10]:55924)
+	(envelope-from <szymon@janc.net.pl>) id 1NhSqZ-0006FP-5x
+	for grub-devel@gnu.org; Tue, 16 Feb 2010 14:12:36 -0500
+Received: from stallman.rootnode.net ([89.248.165.10]:39079)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <szymon@janc.net.pl>) id 1NhScG-0004Pm-1C
-	for grub-devel@gnu.org; Tue, 16 Feb 2010 13:57:48 -0500
+	(envelope-from <szymon@janc.net.pl>) id 1NhSqY-0006FC-Uu
+	for grub-devel@gnu.org; Tue, 16 Feb 2010 14:12:35 -0500
 Received: from athlon.localnet (chello087207210055.chello.pl [87.207.210.55])
 	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
 	(No client certificate requested)
-	by stallman.rootnode.net (Exchange) with ESMTP id 6E8FF5D10A
-	for <grub-devel@gnu.org>; Tue, 16 Feb 2010 19:57:46 +0100 (CET)
+	by stallman.rootnode.net (Exchange) with ESMTP id 76B6C46EFC
+	for <grub-devel@gnu.org>; Tue, 16 Feb 2010 20:12:33 +0100 (CET)
 From: Szymon Janc <szymon@janc.net.pl>
 To: grub-devel@gnu.org
-Date: Tue, 16 Feb 2010 19:58:09 +0100
+Date: Tue, 16 Feb 2010 20:12:56 +0100
 User-Agent: KMail/1.12.4 (Linux/2.6.32-trunk-686; KDE/4.3.4; i686; ; )
-References: <201002042201.17127.szymon@janc.net.pl>
-	<835ef9791a743a0bc02df541c23d7ae6@webmail.rootnode.net>
-	<4B7AA14D.507@gmail.com>
-In-Reply-To: <4B7AA14D.507@gmail.com>
+References: <201002161906.07800.szymon@janc.net.pl>
+	<4B7AE0F3.1000706@gmail.com>
+In-Reply-To: <4B7AE0F3.1000706@gmail.com>
 MIME-Version: 1.0
 Content-Type: Text/Plain;
   charset="utf-8"
-Message-Id: <201002161958.09505.szymon@janc.net.pl>
+Message-Id: <201002162012.56973.szymon@janc.net.pl>
 Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH][UPDATED] support for xz compression format
+Subject: Re: [PATCH] transparent file reader
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,29 +45,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 16 Feb 2010 18:57:50 -0000
+X-List-Received-Date: Tue, 16 Feb 2010 19:12:38 -0000
 
-Dnia wtorek 16 luty 2010 o 14:44:45 Vladimir '=CF=86-coder/phcoder' Serbi=
+Dnia wtorek 16 luty 2010 o 19:16:19 Vladimir '=CF=86-coder/phcoder' Serbi=
 nenko=20
 napisa=C5=82(a):
 
-> + #define VLI_MAX_DIGITS 9
-> Are you sure it's 9? It gives only 63 and not 64 bits
-It is a limitation of xz format.
+> I like the patch however few comments:
+> 1) How are filters ordered?
 
-> +   if (! test_header(file) || ! test_footer(file))
-> +   {
-> Seeking to the end of file is very expensive on pxe. Can it be skipped?
-xz stores uncompressed data size at the end of file, without it file size=
- can't=20
-be set.
+Filters are tested in order that last registered filter is tested first. =
+First=20
+match stop further tests.
 
-gzio has same issue, it reads last 4 bytes of file to determine uncompres=
-sed=20
-data size.
+> 2) How would I selectively disable a filter. E.g. for hexdump or when
+> payload expects compressed data?
 
-> grub_xzio_read seems to ignore file->offset. Have you tested seeking?
-Yes, seeking is not implemented yet. It's on my TODO list.
+Currently one would have to unregister filters before calling grub_file_o=
+pen()
+and reregister them afterwards. However this can mix up filters order. No=
+t=20
+a best option.
+
+I was thinking about something like:
+grub_file_open("name", NO_XFILTER|NO_YFILTER);
+grub_file_open("name",NO_ALL);
+to allow selectable filters or fopen() style maybe.
+
+And a priority based filter registration if there is a need for that.
 
 
 --=20
