@@ -1,47 +1,58 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NiV9j-0004ft-0K
-	for mharc-grub-devel@gnu.org; Fri, 19 Feb 2010 10:52:39 -0500
+	id 1NimOW-00089V-5q
+	for mharc-grub-devel@gnu.org; Sat, 20 Feb 2010 05:17:04 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NiV9d-0004f5-Ju
-	for grub-devel@gnu.org; Fri, 19 Feb 2010 10:52:33 -0500
-Received: from [140.186.70.92] (port=50965 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NiV9b-0004eM-MR
-	for grub-devel@gnu.org; Fri, 19 Feb 2010 10:52:32 -0500
+	id 1NimOT-00088Z-9B
+	for grub-devel@gnu.org; Sat, 20 Feb 2010 05:17:01 -0500
+Received: from [140.186.70.92] (port=43046 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NimOS-00087z-1I
+	for grub-devel@gnu.org; Sat, 20 Feb 2010 05:17:00 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <richardvoigt@gmail.com>) id 1NiV9b-0008QF-6y
-	for grub-devel@gnu.org; Fri, 19 Feb 2010 10:52:31 -0500
-Received: from fg-out-1718.google.com ([72.14.220.156]:52058)
+	(envelope-from <phcoder@gmail.com>) id 1NimOR-0002lm-ML
+	for grub-devel@gnu.org; Sat, 20 Feb 2010 05:17:00 -0500
+Received: from mail-ew0-f228.google.com ([209.85.219.228]:57207)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <richardvoigt@gmail.com>) id 1NiV9a-0008PL-W2
-	for grub-devel@gnu.org; Fri, 19 Feb 2010 10:52:31 -0500
-Received: by fg-out-1718.google.com with SMTP id 19so294959fgg.12
-	for <grub-devel@gnu.org>; Fri, 19 Feb 2010 07:52:25 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1NimOR-0002lZ-HW
+	for grub-devel@gnu.org; Sat, 20 Feb 2010 05:16:59 -0500
+Received: by ewy28 with SMTP id 28so930735ewy.8
+	for <grub-devel@gnu.org>; Sat, 20 Feb 2010 02:16:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type;
-	bh=Ajh5RxoIhq/GKbY5QUz7cryMrOLMvmafXGnY60PB9/M=;
-	b=FqYhiz07OU1w20xfKfOT2/ZKZLdH9y6/j0MGgPSQ0rChOfkFBm6p1pjuNqiyNAp7yI
-	Xu6NxzR7LyU6QQfQ0trknpIOne+CNBBDPeQ8p25ml8P0S4zNDEpI0PdGPrl94sHr8kul
-	lGwnzI89vUSkUZE61MuBcEFWZ9uZv076qXAxs=
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:x-enigmail-version:content-type;
+	bh=bKfSdBEMEZMIDa2xQjQJxMK83URC10Nrsi3HzdOlYLE=;
+	b=agw7b45CERjGflmvCZGg+lN0s/jiDi1lZLnJIR64YlahbqlEclfkSsH3RKzVhcgOuf
+	85px2IGlbPOO3LLATH7etcIuR0Hruvv3yVa6Bfs+AqJTsLiXR1Qb7A17CspvfUWF0JSo
+	x1HgUogN2d8I5Pdh996+6Pmv9ejg7nCcU60e0=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=c717/WvNATFJ3CqnsXM9PY03FCjV7sX6axkqzyen8oxFCpmIwOq2QOAWv4TffNfNxQ
-	v2bTn4kK2LkWWhhk/79Qb993QbThbbuAVN6HsETpHjbrd4kFgz32gyv1SI9wx0QvnzzQ
-	5lG70RjzuP7K/Qw/EFCdLZCyQvbdC30IFHBAs=
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	b=GFhumXXKIDJoZv/mUWGPWr+Z1wqg/xj5FXQz2CaHyOZazkg9GaHAttdOqBCY7+Z7ja
+	M7n7rO0ksdv7Rwd0qB7x7BgZaNlNy5PfpIeGoaAvbKEiRYxIuMewGcGA3PnoJfYerncF
+	mb2Ii9NXk8d6p2/6/U+iMkrJ4SLQQgG/mO5WE=
+Received: by 10.213.100.226 with SMTP id z34mr1815934ebn.74.1266661017063;
+	Sat, 20 Feb 2010 02:16:57 -0800 (PST)
+Received: from debian.bg45.phnet ([81.62.151.15])
+	by mx.google.com with ESMTPS id 14sm686460ewy.3.2010.02.20.02.16.54
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Sat, 20 Feb 2010 02:16:54 -0800 (PST)
+Message-ID: <4B7FB68F.9060508@gmail.com>
+Date: Sat, 20 Feb 2010 11:16:47 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
 MIME-Version: 1.0
-Received: by 10.239.187.82 with SMTP id k18mr1290998hbh.5.1266594744821; Fri, 
-	19 Feb 2010 07:52:24 -0800 (PST)
-In-Reply-To: <fecbf8581002180224id69f632h25de19c656c4f8e0@mail.gmail.com>
-References: <fecbf8581002180224id69f632h25de19c656c4f8e0@mail.gmail.com>
-Date: Fri, 19 Feb 2010 09:52:24 -0600
-Message-ID: <2e59e6971002190752x2ade2d1dp565f4de33785779c@mail.gmail.com>
-From: "richardvoigt@gmail.com" <richardvoigt@gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
+References: <a5d587fb1002140426s4a33a70fn936686689608a5f6@mail.gmail.com>
+	<a5d587fb1002161525lfc54576wff83e58614028ed5@mail.gmail.com>
+	<a5d587fb1002161546x51d54ebeg5dfe82c6a49672c8@mail.gmail.com>
+In-Reply-To: <a5d587fb1002161546x51d54ebeg5dfe82c6a49672c8@mail.gmail.com>
+X-Enigmail-Version: 0.95.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig5427A72D2B0CC884D9B25724"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Lead-up message 'Welcome to GRUB!' inverted text printed
-	lowlevel via BIOS ?!?
+Subject: Re: [patch] scrolling bug
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,43 +65,53 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 19 Feb 2010 15:52:34 -0000
+X-List-Received-Date: Sat, 20 Feb 2010 10:17:01 -0000
 
-On Thu, Feb 18, 2010 at 4:24 AM, Robo L <robo.om1ld@gmail.com> wrote:
-> Hi All
-> I have a problem with remove the message "Welcome to GRUB!" in text Mode.
-> In source 1.96 I remove Welcome text message, when call function
-> grub_printf().
-> In gfx mod is all OK, but If I not initialize gfx mode grub steel show
-> "Welcome to GRUB!" inverted (black on white)
-> I mean, that Grub print via lowlevel printig (int 0x10) with proprietary
-> string data.
-> Please can You tell me what is a reason? How is a solution? Is it a correct
-> by the licence?
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig5427A72D2B0CC884D9B25724
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-The license does not allow you to install or run GRUB on a computer
-without telling the user, if that's what you're after.
-
-The license lets you remove the welcome message, but you still MUST
-inform the user of their GPL rights to the copy of GRUB you've given
-them (and if you are using a copy of GRUB modified to remove the
-welcome message, then you are responsible for meeting the GPL source
-code copy requirements yourself, and can't simply direct users to an
-official download page).
-
-
+Michal Suchanek wrote:
+> Apparently it is the case.
 >
-> Many thanks
-> Robo
-> --
-> -----------------------------------------
-> E=mc2
+> Please test/apply.
+>  =20
+Thanks for debugging. However your patch uselessly falls back to slower
+version. I fixed the bug.
+> Thanks
+>
+> Michal
+>  =20
+> -----------------------------------------------------------------------=
+-
 >
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > http://lists.gnu.org/mailman/listinfo/grub-devel
->
->
+
+
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
+
+
+
+--------------enig5427A72D2B0CC884D9B25724
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.10 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
+
+iF4EAREKAAYFAkt/tpQACgkQNak7dOguQgnjvQD+JZ5nL/cTZR8UXmcUD2KbYSTA
+P9V/QmuiYRLZNKdm7dYA/2DDSnS8q4a4Qw6xJPhWt26pJRHFMgl/L/PdhnNekBYX
+=IwEn
+-----END PGP SIGNATURE-----
+
+--------------enig5427A72D2B0CC884D9B25724--
 
 
