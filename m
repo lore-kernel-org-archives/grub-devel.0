@@ -1,58 +1,57 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NimOW-00089V-5q
-	for mharc-grub-devel@gnu.org; Sat, 20 Feb 2010 05:17:04 -0500
+	id 1NimfD-0004vr-E3
+	for mharc-grub-devel@gnu.org; Sat, 20 Feb 2010 05:34:19 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NimOT-00088Z-9B
-	for grub-devel@gnu.org; Sat, 20 Feb 2010 05:17:01 -0500
-Received: from [140.186.70.92] (port=43046 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NimOS-00087z-1I
-	for grub-devel@gnu.org; Sat, 20 Feb 2010 05:17:00 -0500
+	id 1NimfB-0004vG-S5
+	for grub-devel@gnu.org; Sat, 20 Feb 2010 05:34:17 -0500
+Received: from [140.186.70.92] (port=53016 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NimfA-0004uu-Pm
+	for grub-devel@gnu.org; Sat, 20 Feb 2010 05:34:17 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1NimOR-0002lm-ML
-	for grub-devel@gnu.org; Sat, 20 Feb 2010 05:17:00 -0500
-Received: from mail-ew0-f228.google.com ([209.85.219.228]:57207)
+	(envelope-from <phcoder@gmail.com>) id 1NimfA-0004kk-LT
+	for grub-devel@gnu.org; Sat, 20 Feb 2010 05:34:17 -0500
+Received: from mail-ew0-f228.google.com ([209.85.219.228]:32935)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1NimOR-0002lZ-HW
-	for grub-devel@gnu.org; Sat, 20 Feb 2010 05:16:59 -0500
-Received: by ewy28 with SMTP id 28so930735ewy.8
-	for <grub-devel@gnu.org>; Sat, 20 Feb 2010 02:16:57 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1NimfA-0004kd-G6
+	for grub-devel@gnu.org; Sat, 20 Feb 2010 05:34:16 -0500
+Received: by ewy28 with SMTP id 28so937537ewy.8
+	for <grub-devel@gnu.org>; Sat, 20 Feb 2010 02:34:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from
 	:user-agent:mime-version:to:subject:references:in-reply-to
 	:x-enigmail-version:content-type;
-	bh=bKfSdBEMEZMIDa2xQjQJxMK83URC10Nrsi3HzdOlYLE=;
-	b=agw7b45CERjGflmvCZGg+lN0s/jiDi1lZLnJIR64YlahbqlEclfkSsH3RKzVhcgOuf
-	85px2IGlbPOO3LLATH7etcIuR0Hruvv3yVa6Bfs+AqJTsLiXR1Qb7A17CspvfUWF0JSo
-	x1HgUogN2d8I5Pdh996+6Pmv9ejg7nCcU60e0=
+	bh=S8P5+NWXBL5omY26m6dBNZb1JM7RdyVDevC2A4JtTl0=;
+	b=xyCB6il2CwUfZkuFQBwJGcejX8g9tknWbzglsdoMfNMcI7bfkzIVbKosgjAIAD1c28
+	emdtw3D68DQ5jowpBTo4XkJZVAZ7jWkdS7ShpZkPOHNsdcBz4/mJ0wBikeKGsd8Ciiaz
+	PO1b8BwDul8UwcNmcQ4UpBkQUVwCYFrhB+olg=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:x-enigmail-version:content-type;
-	b=GFhumXXKIDJoZv/mUWGPWr+Z1wqg/xj5FXQz2CaHyOZazkg9GaHAttdOqBCY7+Z7ja
-	M7n7rO0ksdv7Rwd0qB7x7BgZaNlNy5PfpIeGoaAvbKEiRYxIuMewGcGA3PnoJfYerncF
-	mb2Ii9NXk8d6p2/6/U+iMkrJ4SLQQgG/mO5WE=
-Received: by 10.213.100.226 with SMTP id z34mr1815934ebn.74.1266661017063;
-	Sat, 20 Feb 2010 02:16:57 -0800 (PST)
+	b=Bpomy3MYcq2kJIgil/Fpg0JuPkE+/KoD0HcC9tdltmDMOTrLpBmyFfyngYCjwExmyR
+	vx8SINEvGfrlqpNGc2f9nu9439r/msADstFkMHTEsoAA2m0d/0bL1sZJH6qv5zI6NAxr
+	kM7nDJBNnSZpHoT+j8N7duYY3UvcGRo+jtHEE=
+Received: by 10.213.100.129 with SMTP id y1mr1854262ebn.47.1266662054987;
+	Sat, 20 Feb 2010 02:34:14 -0800 (PST)
 Received: from debian.bg45.phnet ([81.62.151.15])
-	by mx.google.com with ESMTPS id 14sm686460ewy.3.2010.02.20.02.16.54
+	by mx.google.com with ESMTPS id 15sm690239ewy.8.2010.02.20.02.34.12
 	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Sat, 20 Feb 2010 02:16:54 -0800 (PST)
-Message-ID: <4B7FB68F.9060508@gmail.com>
-Date: Sat, 20 Feb 2010 11:16:47 +0100
+	Sat, 20 Feb 2010 02:34:13 -0800 (PST)
+Message-ID: <4B7FBA9D.7020202@gmail.com>
+Date: Sat, 20 Feb 2010 11:34:05 +0100
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
 MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <a5d587fb1002140426s4a33a70fn936686689608a5f6@mail.gmail.com>
-	<a5d587fb1002161525lfc54576wff83e58614028ed5@mail.gmail.com>
-	<a5d587fb1002161546x51d54ebeg5dfe82c6a49672c8@mail.gmail.com>
-In-Reply-To: <a5d587fb1002161546x51d54ebeg5dfe82c6a49672c8@mail.gmail.com>
+References: <fecbf8581002180224id69f632h25de19c656c4f8e0@mail.gmail.com>
+In-Reply-To: <fecbf8581002180224id69f632h25de19c656c4f8e0@mail.gmail.com>
 X-Enigmail-Version: 0.95.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="------------enig5427A72D2B0CC884D9B25724"
+	boundary="------------enig900D10E814C7544C6CA0E482"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [patch] scrolling bug
+Subject: Re: Lead-up message 'Welcome to GRUB!' inverted text printed
+ lowlevel via BIOS ?!?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -65,24 +64,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 20 Feb 2010 10:17:01 -0000
+X-List-Received-Date: Sat, 20 Feb 2010 10:34:18 -0000
 
 This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig5427A72D2B0CC884D9B25724
+--------------enig900D10E814C7544C6CA0E482
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-Michal Suchanek wrote:
-> Apparently it is the case.
+Robo L wrote:
 >
-> Please test/apply.
->  =20
-Thanks for debugging. However your patch uselessly falls back to slower
-version. I fixed the bug.
-> Thanks
+> I mean, that Grub print via lowlevel printig (int 0x10) with
+> proprietary string data.
+It's true that most BIOSes are proprietary and we're against non-free
+firmware. Unfortunately, however, most motherboards around aren't
+supported by any free firmware so we have to cope with what we have. We
+encourage you to use motherboards with free firmware. I'm aware of 3
+categories of such:
+1) Coreboot has made a great job in freeing x86-based mobos. You can
+consult their list here: http://www.coreboot.org/Supported_Motherboards
+2) Touchbook by always innovating
+http://alwaysinnovating.com/home/index.htm claims to use U-Boot and
+supply the complete sources. I haven't checked this claim however
+3) Yeeloong by Lemote http://www.lemote.com/english/yeeloong.html. It
+uses PMON, soon GRUB will work as firmware on it too (big parts are done)=
+
+On BIOS grub uses its interrupts by default because this interface
+usually supports the hardware user has and on coreimg stage it allows to
+shave off few bytes. However we move to using our own drivers since
+firmware interface is often buggy and/or incomplete.
 >
-> Michal
->  =20
+> Please can You tell me what is a reason? How is a solution? Is it a
+> correct by the licence?
+GRUB doesn't link with BIOS
+>
+> Many thanks
+>
+> Robo
+>
+> --=20
+> -----------------------------------------
+> E=3Dmc2
 > -----------------------------------------------------------------------=
 -
 >
@@ -90,6 +111,7 @@ version. I fixed the bug.
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > http://lists.gnu.org/mailman/listinfo/grub-devel
+>  =20
 
 
 --=20
@@ -98,7 +120,7 @@ Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
 
---------------enig5427A72D2B0CC884D9B25724
+--------------enig900D10E814C7544C6CA0E482
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -107,11 +129,11 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.10 (GNU/Linux)
 Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
 
-iF4EAREKAAYFAkt/tpQACgkQNak7dOguQgnjvQD+JZ5nL/cTZR8UXmcUD2KbYSTA
-P9V/QmuiYRLZNKdm7dYA/2DDSnS8q4a4Qw6xJPhWt26pJRHFMgl/L/PdhnNekBYX
-=IwEn
+iF4EAREKAAYFAkt/uqMACgkQNak7dOguQglnOQEApuwmwV4LJostsGqXRG3V4u+g
+xL+ytcqMdKQnG90O+GAA/0MRHZPVeYPGjNK74M5GagR2K8qNFIfgKMQnM/b87dho
+=/sUG
 -----END PGP SIGNATURE-----
 
---------------enig5427A72D2B0CC884D9B25724--
+--------------enig900D10E814C7544C6CA0E482--
 
 
