@@ -1,45 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NjHue-0001Kd-2m
-	for mharc-grub-devel@gnu.org; Sun, 21 Feb 2010 14:56:20 -0500
+	id 1NjIJK-0000L6-B0
+	for mharc-grub-devel@gnu.org; Sun, 21 Feb 2010 15:21:50 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NjHuc-0001KA-Fy
-	for grub-devel@gnu.org; Sun, 21 Feb 2010 14:56:18 -0500
-Received: from [140.186.70.92] (port=54325 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NjHub-0001JY-Cq
-	for grub-devel@gnu.org; Sun, 21 Feb 2010 14:56:17 -0500
+	id 1NjIJJ-0000KS-2c
+	for grub-devel@gnu.org; Sun, 21 Feb 2010 15:21:49 -0500
+Received: from [140.186.70.92] (port=43179 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NjIJI-0000Jz-B6
+	for grub-devel@gnu.org; Sun, 21 Feb 2010 15:21:48 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <robo.om1ld@gmail.com>) id 1NjHua-0003Yc-U2
-	for grub-devel@gnu.org; Sun, 21 Feb 2010 14:56:17 -0500
-Received: from mail-fx0-f213.google.com ([209.85.220.213]:59235)
+	(envelope-from <cjwatson@ubuntu.com>) id 1NjIJH-0006AK-IQ
+	for grub-devel@gnu.org; Sun, 21 Feb 2010 15:21:48 -0500
+Received: from smarthost01.mail.zen.net.uk ([212.23.3.140]:42958)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <robo.om1ld@gmail.com>) id 1NjHua-0003YM-D7
-	for grub-devel@gnu.org; Sun, 21 Feb 2010 14:56:16 -0500
-Received: by fxm5 with SMTP id 5so1829284fxm.9
-	for <grub-devel@gnu.org>; Sun, 21 Feb 2010 11:56:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type;
-	bh=p1HPxj0hh/m9256NbXwHnsPwq8xMWsy22yIU9TtChhA=;
-	b=lwRrSboHhQmBPhh813LMHQ7e58uo4h0VX3Fdzit/uEOCFDpN74K0GV54YCwPaHyjvw
-	clQ1PhX5Rf15hnjXEQz+AEezH+rS4KxoTIALV7mbPwSLFw62JMNbHmV55SZc+U0lThSJ
-	WL/31YLbR8k5uFRPKrY3NCeAVJG7fFGqJoQAY=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=SfWN8T4/hLnOOw3uPAh8A4yNN2eZXwkV3Fahx/X+I4BL8jkVGzBbjCZVgUWnGuU2Nh
-	3ozAEaUQ1ilFQ1R+iUvmS6iDva4245YMAjVab7E7PlXPAQ9kITlPcpSJ6spfQWv81nT4
-	jAzlWm6G4Tgmjnx8rF1LeGqOqvzk4OQInm4fw=
-MIME-Version: 1.0
-Received: by 10.102.17.28 with SMTP id 28mr10083080muq.120.1266782175340; Sun, 
-	21 Feb 2010 11:56:15 -0800 (PST)
-In-Reply-To: <fecbf8581002210200pe0a4d81n4751042bfc1cf90d@mail.gmail.com>
-References: <fecbf8581002210200pe0a4d81n4751042bfc1cf90d@mail.gmail.com>
-Date: Sun, 21 Feb 2010 20:56:15 +0100
-Message-ID: <fecbf8581002211156q18e706b0u89edaab760ccb4f4@mail.gmail.com>
-From: Robo L <robo.om1ld@gmail.com>
+	(envelope-from <cjwatson@ubuntu.com>) id 1NjIJH-0006AE-CQ
+	for grub-devel@gnu.org; Sun, 21 Feb 2010 15:21:47 -0500
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost01.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1NjIJG-0003k8-AA
+	for grub-devel@gnu.org; Sun, 21 Feb 2010 20:21:46 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) for grub-devel@gnu.org
+	id 1NjIJF-0001Xv-00; Sun, 21 Feb 2010 20:21:45 +0000
+Date: Sun, 21 Feb 2010 20:21:45 +0000
+From: Colin Watson <cjwatson@ubuntu.com>
 To: grub-devel@gnu.org
-Content-Type: multipart/alternative; boundary=00163646b99a91a7bf048021b5c5
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+Message-ID: <20100221202145.GS4409@riva.ucam.org>
+References: <fecbf8581002210200pe0a4d81n4751042bfc1cf90d@mail.gmail.com>
+	<fecbf8581002211156q18e706b0u89edaab760ccb4f4@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <fecbf8581002211156q18e706b0u89edaab760ccb4f4@mail.gmail.com>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost01-IP: [82.69.40.219]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
 Subject: Re: Lead-up message 'Welcome to GRUB!' inverted text printed
 	lowlevel via BIOS ?!?
 X-BeenThere: grub-devel@gnu.org
@@ -54,43 +48,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 21 Feb 2010 19:56:18 -0000
+X-List-Received-Date: Sun, 21 Feb 2010 20:21:49 -0000
 
---00163646b99a91a7bf048021b5c5
-Content-Type: text/plain; charset=ISO-8859-1
+On Sun, Feb 21, 2010 at 08:56:15PM +0100, Robo L wrote:
+> I found this function and make comment long ago
+> After compilations welcome text not exist in binaries and GRUB still printed
+> Welcome.
+> Must be other function. I search in asm code, but still unsuccessfully.
 
-Hi Colins,
+No, that's the only place it comes from.  If you're still seeing it,
+then you haven't properly reinstalled the rebuilt version, somehow.
+Perhaps you didn't run grub-install, or perhaps you ran it with the
+wrong destination.
 
-I found this function and make comment long ago
-After compilations welcome text not exist in binaries and GRUB still printed
-Welcome.
-Must be other function. I search in asm code, but still unsuccessfully.
+> btw: This function do not print Inverted.
 
-Rebuild or reedit binaries is like a last kick of dead :-)
+It's called as follows:
 
-btw: This function do not print Inverted.
+  grub_setcolorstate (GRUB_TERM_COLOR_HIGHLIGHT);
+  grub_printf ("Welcome to GRUB!\n\n");
+  grub_setcolorstate (GRUB_TERM_COLOR_STANDARD);
 
-Robo
+The grub_setcolorstate calls are what causes the message to be printed
+in inverse video.
 
---00163646b99a91a7bf048021b5c5
-Content-Type: text/html; charset=ISO-8859-2
-Content-Transfer-Encoding: quoted-printable
-
-<span><span title=3D"Hi Colins,">Hi Colins,<br><br></span><span title=3D"tu=
-to funkciu som nasiel a spravil komentova=BB uz d=E1vno">I found this funct=
-ion and make comment long ago<br></span><span title=3D"V binarke po kompilo=
-vani neexistuje.">After compilations welcome text not exist in binaries and=
- GRUB still printed Welcome. <br>
-
-</span><span title=3D"This function do not print inverted"></span></span><s=
-pan><span title=3D"It is wrong way."></span></span>Must be other function. =
-I search in asm code, but still unsuccessfully.<br clear=3D"all">
-<br>Rebuild or reedit binaries is like a <span id=3D"result_box" class=3D"s=
-hort_text"><span title=3D"posledn=FD kopanec mrtveho">last kick of dead :-)=
-</span></span><br><br><span><span title=3D"This function do not print inver=
-ted">btw: This function do not print Inverted.<br>
-</span><span title=3D"It is wrong way."></span></span><br>Robo<br>
-
---00163646b99a91a7bf048021b5c5--
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
 
