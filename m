@@ -1,50 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Nir5u-0002v7-K7
-	for mharc-grub-devel@gnu.org; Sat, 20 Feb 2010 10:18:10 -0500
+	id 1Nj8cb-0001f4-QB
+	for mharc-grub-devel@gnu.org; Sun, 21 Feb 2010 05:01:05 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Nir5t-0002uX-9l
-	for grub-devel@gnu.org; Sat, 20 Feb 2010 10:18:09 -0500
-Received: from [140.186.70.92] (port=53367 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Nir5s-0002u9-B0
-	for grub-devel@gnu.org; Sat, 20 Feb 2010 10:18:08 -0500
+	id 1Nj8cZ-0001ex-Ad
+	for grub-devel@gnu.org; Sun, 21 Feb 2010 05:01:03 -0500
+Received: from [140.186.70.92] (port=40889 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Nj8cX-0001em-Vl
+	for grub-devel@gnu.org; Sun, 21 Feb 2010 05:01:02 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <richardvoigt@gmail.com>) id 1Nir5r-0001Lr-9K
-	for grub-devel@gnu.org; Sat, 20 Feb 2010 10:18:08 -0500
-Received: from fg-out-1718.google.com ([72.14.220.157]:36225)
+	(envelope-from <robo.om1ld@gmail.com>) id 1Nj8cV-0001gG-LG
+	for grub-devel@gnu.org; Sun, 21 Feb 2010 05:01:01 -0500
+Received: from mail-fx0-f213.google.com ([209.85.220.213]:54830)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <richardvoigt@gmail.com>) id 1Nir5r-0001Ld-2G
-	for grub-devel@gnu.org; Sat, 20 Feb 2010 10:18:07 -0500
-Received: by fg-out-1718.google.com with SMTP id l26so151984fgb.12
-	for <grub-devel@gnu.org>; Sat, 20 Feb 2010 07:18:06 -0800 (PST)
+	(envelope-from <robo.om1ld@gmail.com>) id 1Nj8cV-0001fu-Gb
+	for grub-devel@gnu.org; Sun, 21 Feb 2010 05:00:59 -0500
+Received: by fxm5 with SMTP id 5so1471579fxm.9
+	for <grub-devel@gnu.org>; Sun, 21 Feb 2010 02:00:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=/mQI8FHr21vhciWy2qMgXhgY7f+/4egzeC6fPZonDLs=;
-	b=jOVyhvIuh9zykbak7WaQ54u7PBS//Zxg3He1ITpwBZ87Bh/1aSBgrT73jdIawXYvHk
-	F50ELKYdylHmOYoWps2xGV8IEj5F9fR7eJEeU52/DlZP9Eo8C5nc3bPZtdx0lKz7QxxN
-	+EcslDrJF+ss7ACb5R5Yk4riMKsEJ/mLckq20=
+	h=domainkey-signature:mime-version:received:date:message-id:subject
+	:from:to:content-type;
+	bh=gk7nMRJdzzk1KFNdnmBYl2o1fxcuGaz18tTgbo2JsCg=;
+	b=pmGxG/aHV36B/o5GbyorDjAM4efY+cvbCb/eGlt/gbbj2u2mvTmzBNFXbJgOCGnYbk
+	RoVNyxyqqvF1eBT7Me56DNxmakun7dGjp00ieHmTxwRglOm7LZ4N2CyzVIwTw8Ee/5wv
+	a9u2Sk1siYZWh1VkJx2AaGs5dI9Xx7L0guSbI=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=BIrkMnxm1KWzwWKhfeVSR3Uj5oDCTypspqfpg2kds7imvOp55lb/nKRuBQPzEcs0pH
-	ibZUjnhW9x/FV1CceVbEVaak57fkNm5tYBn3mp9Wiaf7MwXutsOK6Nx2tsihp+9DMbo9
-	+JZ39VORRgNiaUABb/MtoaWZUOu/aKBJxiRnM=
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	b=OKp54G3aY5nBTwWT/KU69oqE4Eb3PnaY557pIMo1wsjcCiP8vwWoYfM96uMPpldiIy
+	4zKB1pGyMgzOa8jRC9oRNAyeq+5tw2xb32RUa9w+ONnoR1InHu6rt4pTAEB2NgWyKx0p
+	IjwGODWZQ0svA0zcd8Z0CZn3APZacawBl3jo0=
 MIME-Version: 1.0
-Received: by 10.239.189.137 with SMTP id t9mr1390354hbh.176.1266679085716; 
-	Sat, 20 Feb 2010 07:18:05 -0800 (PST)
-In-Reply-To: <4B7FBA9D.7020202@gmail.com>
-References: <fecbf8581002180224id69f632h25de19c656c4f8e0@mail.gmail.com>
-	<4B7FBA9D.7020202@gmail.com>
-Date: Sat, 20 Feb 2010 09:18:05 -0600
-Message-ID: <2e59e6971002200718h2b7741c2l1b2ecb2992aab23c@mail.gmail.com>
-From: "richardvoigt@gmail.com" <richardvoigt@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Received: by 10.103.80.31 with SMTP id h31mr3067097mul.8.1266746457169; Sun, 
+	21 Feb 2010 02:00:57 -0800 (PST)
+Date: Sun, 21 Feb 2010 11:00:57 +0100
+Message-ID: <fecbf8581002210200pe0a4d81n4751042bfc1cf90d@mail.gmail.com>
+From: Robo L <robo.om1ld@gmail.com>
+To: grub-devel@gnu.org
+Content-Type: multipart/alternative; boundary=0016e65b624899a1ee0480196403
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Lead-up message 'Welcome to GRUB!' inverted text printed
-	lowlevel via BIOS ?!?
+Subject: Lead-up message 'Welcome to GRUB!' inverted text printed lowlevel
+	via BIOS ?!?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -57,75 +51,64 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 20 Feb 2010 15:18:09 -0000
+X-List-Received-Date: Sun, 21 Feb 2010 10:01:03 -0000
 
-2010/2/20 Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com>:
-> Robo L wrote:
->>
->> I mean, that Grub print via lowlevel printig (int 0x10) with
->> proprietary string data.
-> It's true that most BIOSes are proprietary and we're against non-free
-> firmware. Unfortunately, however, most motherboards around aren't
-> supported by any free firmware so we have to cope with what we have. We
+--0016e65b624899a1ee0480196403
+Content-Type: text/plain; charset=ISO-8859-1
 
-How is any of this relevant to the OP's question?  I think it is,
-somewhat, but you haven't made the connection.
+Hi all,
 
-Also, the OP doesn't appear to be looking for a better way to print
-the welcome message, or to understand why the welcome message is
-printing via int 0x10, but actually to remove the welcome message.
+Firstly I would like to thank everyone for the reply and Your time.
 
-About the only legitimate case I can think of is if the BIOS is
-redirecting output to a serial port and the presence of a welcome
-message confuses an automated system on the other end of the serial
-link that isn't expecting it.
+I would like to clarify the issue.
+First I need to hide the very first Welcom message because I need to hide
+GRUB for other users of MS Windows on my PC. I need it only for myself.
+Richard: redirection is not good idea for me, becouse II need classical
+console. I wrote a module with hidden password (secret process - no response
+on console - silent) If match then redirect to boot linux. The nature of the
+process is that another user on my PC not venture a guess that there is a
+GRUB and secound linux OS!
 
+As a second I would like to understand how it works with the printing,
+because I spent much time reversed analysis and still I can not understand
+who, where and when print the first inverted message "Welcome to GRUB!".
 
-> encourage you to use motherboards with free firmware. I'm aware of 3
-> categories of such:
-> 1) Coreboot has made a great job in freeing x86-based mobos. You can
-> consult their list here: http://www.coreboot.org/Supported_Motherboards
-> 2) Touchbook by always innovating
-> http://alwaysinnovating.com/home/index.htm claims to use U-Boot and
-> supply the complete sources. I haven't checked this claim however
-> 3) Yeeloong by Lemote http://www.lemote.com/english/yeeloong.html. It
-> uses PMON, soon GRUB will work as firmware on it too (big parts are done)
-> On BIOS grub uses its interrupts by default because this interface
-> usually supports the hardware user has and on coreimg stage it allows to
-> shave off few bytes. However we move to using our own drivers since
-> firmware interface is often buggy and/or incomplete.
->>
->> Please can You tell me what is a reason? How is a solution? Is it a
->> correct by the licence?
-> GRUB doesn't link with BIOS
->>
->> Many thanks
->>
->> Robo
->>
->> --
->> -----------------------------------------
->> E=3Dmc2
->> ------------------------------------------------------------------------
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> http://lists.gnu.org/mailman/listinfo/grub-devel
->>
->
->
-> --
-> Regards
-> Vladimir '=CF=86-coder/phcoder' Serbinenko
->
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
->
+Who, where and how much bothers me more than the original problem.
+
+btw: for test I remove all Welcome message from binary (search for full
+disk, MBR too) files and message is still printing :-)
+
+Robo
+-- 
+-----------------------------------------
+E=mc2
+
+--0016e65b624899a1ee0480196403
+Content-Type: text/html; charset=ISO-8859-1
+
+<br clear="all">Hi all,<br>
+<br>
+Firstly I would like to thank everyone for the reply and Your time.<br>
+<br>
+I would like to clarify the issue.<br>
+First I need to hide the very first Welcom message because I need to
+hide GRUB for other users of MS Windows on my PC. I need it only for
+myself. Richard: redirection is not good idea for me, becouse II need classical console. I wrote a
+module with hidden password (secret process - no response on console -
+silent) If match then redirect to boot linux. The nature of the process
+is that another user on my PC not venture a guess that there is a GRUB and secound linux OS!<br>
+<br>
+As a second I would like to understand how it works with the printing,
+because I spent much time reversed analysis and still I can not
+understand who, where and when print the first inverted message
+&quot;Welcome to GRUB!&quot;.<br>
+<br>
+Who, where and how much bothers me more than the original problem.<br>
+<br>
+btw: for test I remove all Welcome message from binary (search for full disk, MBR too) files and message is still printing :-)<br>
+<br>
+Robo<br>-- <br>-----------------------------------------<br>E=mc2<br>
+
+--0016e65b624899a1ee0480196403--
 
 
