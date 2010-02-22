@@ -1,57 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NjeDo-00039u-6h
-	for mharc-grub-devel@gnu.org; Mon, 22 Feb 2010 14:45:36 -0500
+	id 1Njgp9-00049F-8f
+	for mharc-grub-devel@gnu.org; Mon, 22 Feb 2010 17:32:19 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NjeDm-00039h-Pm
-	for grub-devel@gnu.org; Mon, 22 Feb 2010 14:45:34 -0500
-Received: from [140.186.70.92] (port=56046 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NjeDl-00039S-Us
-	for grub-devel@gnu.org; Mon, 22 Feb 2010 14:45:34 -0500
+	id 1Njgp7-00047B-10
+	for grub-devel@gnu.org; Mon, 22 Feb 2010 17:32:17 -0500
+Received: from [140.186.70.92] (port=51323 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Njgp5-00046j-O7
+	for grub-devel@gnu.org; Mon, 22 Feb 2010 17:32:16 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1NjeDl-0000tm-Fh
-	for grub-devel@gnu.org; Mon, 22 Feb 2010 14:45:33 -0500
-Received: from mail-bw0-f219.google.com ([209.85.218.219]:55545)
+	(envelope-from <ml@isaac.cedarswampstudios.org>) id 1Njgp4-000154-2g
+	for grub-devel@gnu.org; Mon, 22 Feb 2010 17:32:15 -0500
+Received: from nereid.marlboro.edu ([206.192.68.76]:40666)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1NjeDl-0000tX-Al
-	for grub-devel@gnu.org; Mon, 22 Feb 2010 14:45:33 -0500
-Received: by bwz19 with SMTP id 19so2102398bwz.26
-	for <grub-devel@gnu.org>; Mon, 22 Feb 2010 11:45:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:x-enigmail-version:content-type;
-	bh=tMXTXdbfqFBJvTFy+HFjPiSx4mLoEv3cJ0UDKhmzb8I=;
-	b=mlmGwKfBrEPgeQJ9x7YhLh7xkpgdxMXhJPPmInpUPmerhBSMuvuzG1t83NFrpSl4yP
-	NE7SyKJTxmu9qIRf7649pcgcNxBMW10w6pCLY/Vd06QamYhdzlgZ0wHmbp+SEIs96uOH
-	v0hyxGtaMRXdLUcqtORNoAWcf+dGsqcSpd0J0=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=SiUMY6E7ivDKOIqD4rMUux+1SmnwFwMLii+cNtLlDvhc3Y0HUOPiGZYJZ4L+vGz365
-	9aYsLA3sq4bSRBH8LEnrcfHwowwpc+0rJTJ92C4aenlf1tHuuQ++ubIb3yhE219gk4QC
-	nodE417qyrpel6gPm5m83RT3WemmFzFgiBpJ4=
-Received: by 10.204.33.206 with SMTP id i14mr1223453bkd.52.1266867930069;
-	Mon, 22 Feb 2010 11:45:30 -0800 (PST)
-Received: from debian.bg45.phnet (gprs13.swisscom-mobile.ch [193.247.250.13])
-	by mx.google.com with ESMTPS id 14sm1319604bwz.14.2010.02.22.11.45.27
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Mon, 22 Feb 2010 11:45:28 -0800 (PST)
-Message-ID: <4B82DECF.9030705@gmail.com>
-Date: Mon, 22 Feb 2010 20:45:19 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
+	(envelope-from <ml@isaac.cedarswampstudios.org>) id 1Njgp3-00014q-V9
+	for grub-devel@gnu.org; Mon, 22 Feb 2010 17:32:14 -0500
+Received: from [192.168.1.105] (unknown [71.10.224.192])
+	(Authenticated sender: idupree)
+	by nereid.marlboro.edu (Postfix) with ESMTPSA id 3932F2341DA;
+	Mon, 22 Feb 2010 17:31:38 -0500 (EST)
+Message-ID: <4B8305CF.8020009@isaac.cedarswampstudios.org>
+Date: Mon, 22 Feb 2010 17:31:43 -0500
+From: Isaac Dupree <ml@isaac.cedarswampstudios.org>
+User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
+	rv:1.9.1.7) Gecko/20100120 Shredder/3.0.1
 MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <fecbf8581002221120u34903b68mbccf3240f205cd7e@mail.gmail.com>
-In-Reply-To: <fecbf8581002221120u34903b68mbccf3240f205cd7e@mail.gmail.com>
-X-Enigmail-Version: 0.95.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig8235A9B9E5CEA990C1A4B7FD"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Lead-up message 'Welcome to GRUB!' inverted text printed
- lowlevel via BIOS ?!?
+References: <fecbf8581002210200pe0a4d81n4751042bfc1cf90d@mail.gmail.com>
+	<2e59e6971002211238v48a08607rc4bec0c5b9ea88e5@mail.gmail.com>
+In-Reply-To: <2e59e6971002211238v48a08607rc4bec0c5b9ea88e5@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+X-Marlboro-Information: Please contact techsupport@marlboro.edu for more
+	information
+X-Marlboro-MailScanner-ID: 3932F2341DA.A7403
+X-Marlboro-MailScanner: clean
+X-Marlboro-SpamCheck: not spam, SpamAssassin (not cached, score=-2.91,
+	required 5.5, autolearn=disabled, ALL_TRUSTED -1.80, BAYES_05 -1.11)
+X-Marlboro-MailScanner-From: ml@isaac.cedarswampstudios.org
+X-Marlboro-MailScanner-Watermark: 1267482702.29497@SHPZ6etN65Y58cY2CiW/MA
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Licensing Re: Lead-up message 'Welcome to GRUB!' ...
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -64,62 +52,107 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 22 Feb 2010 19:45:34 -0000
+X-List-Received-Date: Mon, 22 Feb 2010 22:32:17 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig8235A9B9E5CEA990C1A4B7FD
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-Robo L wrote:
-> Hi all
-> Thanks for reply.
-> Colins:
-> It is a possible, I must check it. I tell You soon.
-> Richard,
-> I see, that I must stop it. Licence is Licence, but for my experience
-> I check it what is a solution.
+On 02/21/10 15:38, richardvoigt@gmail.com wrote:
+> On Sun, Feb 21, 2010 at 4:00 AM, Robo L<robo.om1ld@gmail.com>  wrote:
+>>
+>> Hi all,
+>>
+>> Firstly I would like to thank everyone for the reply and Your time.
+>>
+>> I would like to clarify the issue.
+>> First I need to hide the very first Welcom message because I need to h=
+ide
+>> GRUB for other users of MS Windows on my PC. I need it only for myself=
+.
 >
-> btw: my way isn't security through obscurity, although it might seem so=
-=2E
-It is. And pretty lousy one actually. It's enough to compare capacity of
-device as mentioned in device manager to total size of partitions to see
-that there is something more. And knowing that there is something else
-it's enough to boot from grub on external storage or launch any disk util=
-ity
-> Thanks all for,
+> I'm not entirely certain, but:
 >
-> Robo
-> -----------------------------------------------------------------------=
--
+> (1) I think GRUB is licensed under GPLv3 or higher only
+
+yes
+
+> (2) GPLv3 covers what were considered to be loopholes in GPLv2
+> (firmware enforced signature, software-as-a-service)
+> therefore
+
+well, GPLv3 is not identical to GPLv2, but I don't think the differences=20
+are important to this issue.
+
+> (3) Your use of GRUB (copying it into the boot record) requires you to
+> provide your users with notice of their GPL rights to your version of
+> GRUB.
+
+No, I think it probably does not.  Firstly, because Robo L may not be=20
+"conveying" the program (see definition in GPLv3), and if not, cannot=20
+possibly be violating GPLv3.
+
+http://www.fsf.org/licensing/licenses/gpl-faq.html#GPLRequireSourcePosted=
+Public
+
+Secondly, even if installing it to the hard disk of a computer that is=20
+shared between you and other people (or other corporations) is=20
+"conveying", GPLv3 Section 5 says, "d) If the work has interactive user=20
+interfaces, each must display Appropriate Legal Notices; however, if the=20
+Program has interactive interfaces that do not display Appropriate Legal=20
+Notices, your work need not make them do so."
+
+I didn't check whether mainstream GRUB interaction displays Appropriate=20
+Legal Notices.  ("Welcome to GRUB!" is most certainly NOT an Appropriate=20
+Legal Notice.)  If it doesn't, you're free.  If it does, I think you=20
+still do not need to display Appropriate Legal Notices until=20
+"interactive user interfaces" have been activated; say, by typing in the=20
+secret code that activates them.  In section 0. Definitions, "An=20
+interactive user interface displays =E2=80=9CAppropriate Legal Notices=E2=
+=80=9D to the=20
+extent that it includes a convenient and prominently visible feature=20
+that [says it's GPLed, etc.].  If the interface presents a list of user=20
+commands or options, such as a menu, a prominent item in the list meets=20
+this criterion."  I don't see "interactive user interfaces" defined=20
+anywhere in the GPL or mentioned in GPL-FAQ, so I am hardly sure whether=20
+a secret password-entry system that only interacts by secretly reading a=20
+password (and then brings up the "real" interactive interface) would=20
+count as an interactive interface in its own right that must tell the=20
+user about itself even when they don't know the password... The=20
+Affero-GPL is written with further language about interaction, but as I=20
+guess that the normal GPL wouldn't make a GPL'd SSH server program have=20
+to break the SSH protocol in order to fulfill Legal Notices, there must=20
+be some limits on what is considered "interaction"...
+
+I doubt the GPL was written with surreptitious installation of software=20
+on other people's computers in mind... well, maybe it was
+
 >
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->  =20
+> So one can hardly say that "another user on my PC not venture a guess
+> that there is a GRUB" if you are required to tell them that GRUB is
+> there and offer them the source code.
+>
+>> Richard: redirection is not good idea for me, becouse II need classica=
+l
+>> console. I wrote a module with hidden password (secret process - no re=
+sponse
+>> on console - silent) If match then redirect to boot linux. The nature =
+of the
+>> process is that another user on my PC not venture a guess that there i=
+s a
+>> GRUB and secound linux OS!
+>
+> Security through obscurity is never a good idea and especially not
+> when you have to give away the source code.
 
+You have to give the source code when requested, or distribute it=20
+on-disk along with the binary... neither of which compromise security=20
+here.  It's not a secret algorithm; it's a secret that GRUB is there at=20
+all. (GPLv3 section 5.d , if obeyed strictly, might break this secret --=20
+but that is all).
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
-
-
-
---------------enig8235A9B9E5CEA990C1A4B7FD
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
-
-iF4EAREKAAYFAkuC3tQACgkQNak7dOguQgl4HAD/f/IFIBtgBk32YJeSaVklKx7J
-2PIgiSZ2NFMggrmc8f4A/1E0P3DEVcTDlEJIRQEU5NFQv/i7dGRTQATjbpxlnPvj
-=eA4f
------END PGP SIGNATURE-----
-
---------------enig8235A9B9E5CEA990C1A4B7FD--
+Depending what Robo L's threat model is, this "no messages until secret=20
+code entered" may be sufficient security.  Suppose it's to prevent other=20
+people from giving Robo a hard time about using Linux (they'd never=20
+suspect it in the first place! Or, they wouldn't mind terribly much if=20
+they found out.).  Or suppose it's part of spying on these people (and=20
+getting caught means Robo runs away but has succeeded in doing some=20
+spying in the meantime).
 
 
