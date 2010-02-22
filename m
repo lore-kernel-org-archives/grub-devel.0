@@ -1,56 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NjbjU-0003kz-PD
-	for mharc-grub-devel@gnu.org; Mon, 22 Feb 2010 12:06:08 -0500
+	id 1Njdpc-0002ks-2I
+	for mharc-grub-devel@gnu.org; Mon, 22 Feb 2010 14:20:36 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NjbjS-0003jf-SM
-	for grub-devel@gnu.org; Mon, 22 Feb 2010 12:06:06 -0500
-Received: from [140.186.70.92] (port=38963 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NjbjS-0003iw-21
-	for grub-devel@gnu.org; Mon, 22 Feb 2010 12:06:06 -0500
+	id 1Njdpa-0002kZ-AT
+	for grub-devel@gnu.org; Mon, 22 Feb 2010 14:20:34 -0500
+Received: from [140.186.70.92] (port=41756 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NjdpZ-0002kO-92
+	for grub-devel@gnu.org; Mon, 22 Feb 2010 14:20:33 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <bruce.dubbs@gmail.com>) id 1NjbjP-0006wD-Bi
-	for grub-devel@gnu.org; Mon, 22 Feb 2010 12:06:05 -0500
-Received: from mail-yx0-f175.google.com ([209.85.210.175]:35653)
+	(envelope-from <robo.om1ld@gmail.com>) id 1NjdpX-0006Mi-37
+	for grub-devel@gnu.org; Mon, 22 Feb 2010 14:20:33 -0500
+Received: from mail-bw0-f219.google.com ([209.85.218.219]:60759)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <bruce.dubbs@gmail.com>) id 1NjbjO-0006vq-GY
-	for grub-devel@gnu.org; Mon, 22 Feb 2010 12:06:03 -0500
-Received: by yxe5 with SMTP id 5so3406794yxe.24
-	for <grub-devel@gnu.org>; Mon, 22 Feb 2010 09:06:00 -0800 (PST)
+	(envelope-from <robo.om1ld@gmail.com>) id 1NjdpW-0006MV-TO
+	for grub-devel@gnu.org; Mon, 22 Feb 2010 14:20:31 -0500
+Received: by bwz19 with SMTP id 19so2076974bwz.26
+	for <grub-devel@gnu.org>; Mon, 22 Feb 2010 11:20:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=n0dXF5i467ji4BYFGdkfOrbVso2NAr4WQmZ46kYJ8rc=;
-	b=puKZT0L6XGAIR1Il5vilRM5naFYQ9+7yHh/xAvlYaqiitQEK/MAL0DUKIuqooFHRTp
-	9QY+pvxKtcXpFHhaq0zy9eE7Ztwxq/X8Rei6vbrV7X/M9FRmU5URbS0Gg/JOZain0Aqu
-	FSCuemGbmAZGYMJjM5jc/Sq95dwzMfkPlMKsE=
+	h=domainkey-signature:mime-version:received:date:message-id:subject
+	:from:to:content-type;
+	bh=lrefEmWtmooP6SK/QtKyM8YPdxUCvtmV6Q5BCbkgUX8=;
+	b=NemrhPC7iffH9RA6b6S326KJgJlrIi5PRMOc8vdHuB0Koa71+LvVwOUCu87kgemw72
+	cjJWfN7+dLkK7YhkY1e6RNQ0Fz836FfaMpLH6YAyDwL+faSOxWHQC9U5QcgQM85+FtrF
+	dhNLT+ra4VsfbDpJQsorXGzIZKnDKeCb0kRaw=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=gDw2uoabZzrpsr0ndfpoGRUAKjfCc2RH2UaGigbJkClUQXdqGXumj9l31oDaiT0pIE
-	X38W6FHMuqqMghfoiKxEN8KYJfW80nmTENjCMzzuk8G/y/4laQbXhx/X0BJkRy8AkPFf
-	soVs6Bxj1Vi2zYBklY06xexhevg1sfKE7Ugrc=
-Received: by 10.101.157.32 with SMTP id j32mr1617110ano.209.1266858359787;
-	Mon, 22 Feb 2010 09:05:59 -0800 (PST)
-Received: from ?192.168.0.75? (cpe-24-174-180-111.satx.res.rr.com
-	[24.174.180.111])
-	by mx.google.com with ESMTPS id 20sm963801ywh.18.2010.02.22.09.05.58
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Mon, 22 Feb 2010 09:05:58 -0800 (PST)
-Message-ID: <4B82B976.3040002@gmail.com>
-Date: Mon, 22 Feb 2010 11:05:58 -0600
-From: Bruce Dubbs <bruce.dubbs@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
-	rv:1.8.1.16) Gecko/20080722 SeaMonkey/1.1.11
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	b=T2MVK0MruCQZjZEKwmKsD2DG57iOH7baMFuCZElMPtwjN0FdYhNN1C4jMhB8hF4xNR
+	9mwkISFVS3kEs3/hMHS64sG21m5zfv6/HQ298Ufsy9C5LwlfN48W2u9DmMbz0cf//W4d
+	3AzcEaAzqTwriZZgODVNgcBDp1AZhhd3AFmjE=
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <1266676785.2348.47.camel@x200>
-	<20100222102637.GT4409@riva.ucam.org>
-In-Reply-To: <20100222102637.GT4409@riva.ucam.org>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
+Received: by 10.102.16.15 with SMTP id 15mr11021mup.38.1266866428553; Mon, 22 
+	Feb 2010 11:20:28 -0800 (PST)
+Date: Mon, 22 Feb 2010 20:20:28 +0100
+Message-ID: <fecbf8581002221120u34903b68mbccf3240f205cd7e@mail.gmail.com>
+From: Robo L <robo.om1ld@gmail.com>
+To: grub-devel@gnu.org
+Content-Type: multipart/alternative; boundary=00163646be3a73abce04803553ac
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: pointers to bzr location
+Subject: Lead-up message 'Welcome to GRUB!' inverted text printed lowlevel
+	via BIOS ?!?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -63,43 +51,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 22 Feb 2010 17:06:07 -0000
+X-List-Received-Date: Mon, 22 Feb 2010 19:20:34 -0000
 
-Colin Watson wrote:
-> On Sat, Feb 20, 2010 at 08:39:45AM -0600, Dustin Kirkland wrote:
->> http://www.gnu.org/software/grub/grub-2-download.en.html
->> led me to
->> http://savannah.gnu.org/bzr/?group=grub
->>
->> which says:
->>
->>   Anonymous read-only access
->>   bzr branch http://bzr.savannah.gnu.org/r/grub
->>   .
->>   Note: these paths are the default paths. Maybe the project is using a 
->>   different layout.
->>
->> Indeed, this did not work:
->>
->> $ bzr branch http://bzr.savannah.gnu.org/r/grub
->> bzr: ERROR: Not a branch: "http://bzr.savannah.gnu.org/r/grub/.bzr/branch/": location is a repository.    
-> 
-> The correct URL for the trunk is:
-> 
->   http://bzr.savannah.gnu.org/r/grub/trunk/grub
-> 
-> You can guess this by looking at the first URL in a web browser.
-> Unfortunately the text on Savannah is autogenerated by the Savannah
-> software, and I don't think we can change it.  Maybe it would be best to
-> copy the text onto
-> http://www.gnu.org/software/grub/grub-2-download.en.html and correct it?
+--00163646be3a73abce04803553ac
+Content-Type: text/plain; charset=ISO-8859-1
 
-I already did this in a complete rewrite of the web site.  It seems to 
-commit fine to cvs, but the site never got updated.  I thought the site 
-autogenerated from cvs head, but It didn't work.
+Hi all
+Thanks for reply.
+Colins:
+It is a possible, I must check it. I tell You soon.
+Richard,
+I see, that I must stop it. Licence is Licence, but for my experience I
+check it what is a solution.
 
-   -- Bruce
+btw: my way isn't security through obscurity, although it might seem so.
+Thanks all for,
 
+Robo
 
+--00163646be3a73abce04803553ac
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+
+Hi all<br>Thanks for reply.<br>Colins:<br>It is a possible, I must check it=
+. I tell You soon.<br>Richard,<br>I see, that I must stop it. Licence is Li=
+cence, but for my experience I check it what is a solution.<br><br>btw: my =
+way isn&#39;t security through obscurity, although it might seem so.<br cle=
+ar=3D"all">
+Thanks all for,<br><br>Robo<br>
+
+--00163646be3a73abce04803553ac--
 
 
