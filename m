@@ -1,47 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NjIZR-0004pl-NJ
-	for mharc-grub-devel@gnu.org; Sun, 21 Feb 2010 15:38:29 -0500
+	id 1NjVUy-0004Cu-NF
+	for mharc-grub-devel@gnu.org; Mon, 22 Feb 2010 05:26:44 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NjIZP-0004nu-MD
-	for grub-devel@gnu.org; Sun, 21 Feb 2010 15:38:27 -0500
-Received: from [140.186.70.92] (port=51110 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NjIZP-0004nM-1E
-	for grub-devel@gnu.org; Sun, 21 Feb 2010 15:38:27 -0500
+	id 1NjVUv-0004Au-IE
+	for grub-devel@gnu.org; Mon, 22 Feb 2010 05:26:41 -0500
+Received: from [140.186.70.92] (port=60665 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NjVUu-00049m-DM
+	for grub-devel@gnu.org; Mon, 22 Feb 2010 05:26:40 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <richardvoigt@gmail.com>) id 1NjIZO-0007WD-JF
-	for grub-devel@gnu.org; Sun, 21 Feb 2010 15:38:26 -0500
-Received: from mail-fx0-f213.google.com ([209.85.220.213]:64522)
+	(envelope-from <cjwatson@ubuntu.com>) id 1NjVUt-0005IP-K5
+	for grub-devel@gnu.org; Mon, 22 Feb 2010 05:26:40 -0500
+Received: from smarthost02.mail.zen.net.uk ([212.23.3.141]:46790)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <richardvoigt@gmail.com>) id 1NjIZO-0007W3-Ec
-	for grub-devel@gnu.org; Sun, 21 Feb 2010 15:38:26 -0500
-Received: by fxm5 with SMTP id 5so1858102fxm.9
-	for <grub-devel@gnu.org>; Sun, 21 Feb 2010 12:38:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type;
-	bh=qXIxMsig7cYFreboLBlPA02+YLIm8WU8bZrM4xl+GZg=;
-	b=Tkr7zwjgd4gsRdWNLq3KttqN9elgTt92wJi/wWC/5WaE+SFltofv02goI15Ek0nAo8
-	2qgMoK7q1boFquu1sy7sGJRSFgVvEUsnyKkT7J8BLpUlqkTtnu2FQjU9GHrA9YUdaQcN
-	qhpBsL+PMfMkdzxyNNh8b/zDzj/QBg68k5bOo=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=JoTYjf6Zut0MnbKZjr3XNs8PT57rUYWPSRmfdnnpNVhkvnsGC0ywZY/Pm1fmPcqw75
-	otzv8Y4BkvTyiRuwc+Jg4xauCBYU72UJSiyxF1vFmSAsa/X+/OL8HFBVWNlo84jSYLY0
-	Gk55ChNP0MHghuGzFUfl+vwYzRfCWB9e5zR30=
-MIME-Version: 1.0
-Received: by 10.239.177.197 with SMTP id w5mr1460016hbf.79.1266784705112; Sun, 
-	21 Feb 2010 12:38:25 -0800 (PST)
-In-Reply-To: <fecbf8581002210200pe0a4d81n4751042bfc1cf90d@mail.gmail.com>
-References: <fecbf8581002210200pe0a4d81n4751042bfc1cf90d@mail.gmail.com>
-Date: Sun, 21 Feb 2010 14:38:25 -0600
-Message-ID: <2e59e6971002211238v48a08607rc4bec0c5b9ea88e5@mail.gmail.com>
-From: "richardvoigt@gmail.com" <richardvoigt@gmail.com>
+	(envelope-from <cjwatson@ubuntu.com>) id 1NjVUt-0005IL-Fj
+	for grub-devel@gnu.org; Mon, 22 Feb 2010 05:26:39 -0500
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost02.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>)
+	id 1NjVUs-00086Z-HQ; Mon, 22 Feb 2010 10:26:38 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) id 1NjVUr-00067v-00; Mon, 22 Feb 2010 10:26:37 +0000
+Date: Mon, 22 Feb 2010 10:26:37 +0000
+From: Colin Watson <cjwatson@ubuntu.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Lead-up message 'Welcome to GRUB!' inverted text printed
-	lowlevel via BIOS ?!?
+Message-ID: <20100222102637.GT4409@riva.ucam.org>
+References: <1266676785.2348.47.camel@x200>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1266676785.2348.47.camel@x200>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost02-IP: [82.69.40.219]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Cc: kirkland@canonical.com
+Subject: Re: pointers to bzr location
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,39 +46,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 21 Feb 2010 20:38:27 -0000
+X-List-Received-Date: Mon, 22 Feb 2010 10:26:42 -0000
 
-On Sun, Feb 21, 2010 at 4:00 AM, Robo L <robo.om1ld@gmail.com> wrote:
->
-> Hi all,
->
-> Firstly I would like to thank everyone for the reply and Your time.
->
-> I would like to clarify the issue.
-> First I need to hide the very first Welcom message because I need to hide
-> GRUB for other users of MS Windows on my PC. I need it only for myself.
+On Sat, Feb 20, 2010 at 08:39:45AM -0600, Dustin Kirkland wrote:
+> http://www.gnu.org/software/grub/grub-2-download.en.html
+> led me to
+> http://savannah.gnu.org/bzr/?group=grub
+> 
+> which says:
+> 
+>   Anonymous read-only access
+>   bzr branch http://bzr.savannah.gnu.org/r/grub
+>   .
+>   Note: these paths are the default paths. Maybe the project is using a 
+>   different layout.
+> 
+> Indeed, this did not work:
+> 
+> $ bzr branch http://bzr.savannah.gnu.org/r/grub
+> bzr: ERROR: Not a branch: "http://bzr.savannah.gnu.org/r/grub/.bzr/branch/": location is a repository.    
 
-I'm not entirely certain, but:
+The correct URL for the trunk is:
 
-(1) I think GRUB is licensed under GPLv3 or higher only
-(2) GPLv3 covers what were considered to be loopholes in GPLv2
-(firmware enforced signature, software-as-a-service)
-therefore
-(3) Your use of GRUB (copying it into the boot record) requires you to
-provide your users with notice of their GPL rights to your version of
-GRUB.
+  http://bzr.savannah.gnu.org/r/grub/trunk/grub
 
-So one can hardly say that "another user on my PC not venture a guess
-that there is a GRUB" if you are required to tell them that GRUB is
-there and offer them the source code.
+You can guess this by looking at the first URL in a web browser.
+Unfortunately the text on Savannah is autogenerated by the Savannah
+software, and I don't think we can change it.  Maybe it would be best to
+copy the text onto
+http://www.gnu.org/software/grub/grub-2-download.en.html and correct it?
 
-> Richard: redirection is not good idea for me, becouse II need classical
-> console. I wrote a module with hidden password (secret process - no response
-> on console - silent) If match then redirect to boot linux. The nature of the
-> process is that another user on my PC not venture a guess that there is a
-> GRUB and secound linux OS!
-
-Security through obscurity is never a good idea and especially not
-when you have to give away the source code.
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
 
