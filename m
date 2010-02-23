@@ -1,57 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Njplx-0007WM-2r
-	for mharc-grub-devel@gnu.org; Tue, 23 Feb 2010 03:05:37 -0500
+	id 1NjtDP-00088M-7a
+	for mharc-grub-devel@gnu.org; Tue, 23 Feb 2010 06:46:11 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Njplw-0007W9-9B
-	for grub-devel@gnu.org; Tue, 23 Feb 2010 03:05:36 -0500
-Received: from [140.186.70.92] (port=42756 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Njplv-0007W0-27
-	for grub-devel@gnu.org; Tue, 23 Feb 2010 03:05:35 -0500
+	id 1NjtDM-00088E-OP
+	for grub-devel@gnu.org; Tue, 23 Feb 2010 06:46:08 -0500
+Received: from [140.186.70.92] (port=40630 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NjtDL-000884-BU
+	for grub-devel@gnu.org; Tue, 23 Feb 2010 06:46:08 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1Njplt-0005je-Fw
-	for grub-devel@gnu.org; Tue, 23 Feb 2010 03:05:34 -0500
-Received: from mail-bw0-f219.google.com ([209.85.218.219]:32878)
+	(envelope-from <edgar.soldin@web.de>) id 1NjtDJ-0007Zp-Lp
+	for grub-devel@gnu.org; Tue, 23 Feb 2010 06:46:07 -0500
+Received: from moutng.kundenserver.de ([212.227.126.187]:51527)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1Njpls-0005jU-Uq
-	for grub-devel@gnu.org; Tue, 23 Feb 2010 03:05:33 -0500
-Received: by bwz19 with SMTP id 19so2481460bwz.26
-	for <grub-devel@gnu.org>; Tue, 23 Feb 2010 00:05:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:x-enigmail-version:content-type;
-	bh=6aAx556/2LDxGUT+xpJ1CnztLQwN9zg2hajTJT5gUbo=;
-	b=IqeKZOLLPPAZ2NVeVAbFFJIVZoIoJbry5l2PQTtufXnBWRnq33Z3eYDZowlMGMOsIp
-	selkHP3nD99YXRBrhzOB8FKUE8BAIFq+XB4jHFE1raloVNtse6SqdDBQ3r8v3pg9KR0m
-	w9BXG18Ie4EB/QlBluL04IqiRSz6JcNraOdU0=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=im0AyUvnExHaPYzBgF/fW0QTkQ2AgSE4DggUJD08YBhkHDr9xsa88suyXsjCmCNCqw
-	IxhKGUWLgxpchIE2F06K/kpyexMC+6sJSCbsVpoOY6T9GFm8dioQa73fZ90vaoLJV7pI
-	+EJJMiWLxahLYlTLQw5isGmp/Zj8dujhoo3y0=
-Received: by 10.204.32.198 with SMTP id e6mr589898bkd.169.1266912331063;
-	Tue, 23 Feb 2010 00:05:31 -0800 (PST)
-Received: from debian.bg45.phnet (gprs27.swisscom-mobile.ch [193.247.250.27])
-	by mx.google.com with ESMTPS id 15sm1616507bwz.0.2010.02.23.00.05.29
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Tue, 23 Feb 2010 00:05:30 -0800 (PST)
-Message-ID: <4B838C3E.5030304@gmail.com>
-Date: Tue, 23 Feb 2010 09:05:18 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
+	(envelope-from <edgar.soldin@web.de>) id 1NjtDJ-0007Vx-9j
+	for grub-devel@gnu.org; Tue, 23 Feb 2010 06:46:05 -0500
+Received: from [192.168.100.121] (xdsl-78-34-177-171.netcologne.de
+	[78.34.177.171])
+	by mrelayeu.kundenserver.de (node=mreu1) with ESMTP (Nemesis)
+	id 0Lno43-1NHOdU2VDD-00hndd; Tue, 23 Feb 2010 12:38:15 +0100
+Message-ID: <4B83BE21.5070104@web.de>
+Date: Tue, 23 Feb 2010 12:38:09 +0100
+From: edgar.soldin@web.de
+User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
+	rv:1.9.1.7) Gecko/20100111 Thunderbird/3.0.1
 MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <d04e16b71002221540p5664441auc4b1deb61839ecfd@mail.gmail.com>
-	<alpine.GSO.2.00.1002221856060.1590@oretfbsg.Jrfg.Fha.PBZ>
-In-Reply-To: <alpine.GSO.2.00.1002221856060.1590@oretfbsg.Jrfg.Fha.PBZ>
-X-Enigmail-Version: 0.95.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig0349C848EDDC975EB36E801F"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Warning messages
+References: <fecbf8581002210200pe0a4d81n4751042bfc1cf90d@mail.gmail.com>	<2e59e6971002211238v48a08607rc4bec0c5b9ea88e5@mail.gmail.com>	<4B8305CF.8020009@isaac.cedarswampstudios.org>
+	<2e59e6971002221643v18f77fc4y82d9491a0451cfb3@mail.gmail.com>
+In-Reply-To: <2e59e6971002221643v18f77fc4y82d9491a0451cfb3@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Provags-ID: V01U2FsdGVkX19jekKMZOw5Lvm7hi+NNCa9okeB8tXKafNYyWw
+	HbYwmFUcJ+2QqZQx8PDm6tDHpwwMP9RkQi07sMMK0oTzKvelgn
+	T/bN6yneNJSNd+6myGxdg==
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: Licensing Re: Lead-up message 'Welcome to GRUB!' ...
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -64,95 +48,173 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 23 Feb 2010 08:05:36 -0000
+X-List-Received-Date: Tue, 23 Feb 2010 11:46:09 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig0349C848EDDC975EB36E801F
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+What is this all about?
 
-Seth Goldberg wrote:
-> Hi,
->
->  Are these no-prototype warnings normal/expected?
->
-GRUB team doesn't manage files under lib/libgcrypt(-grub), they are
-imported unmodified from libgcrypt. If you want them fixed, feel free to
-contact libgcrypt team and the change will propagate on next resync
->
-> gcc-4.3.2 -Itests/lib -I../tests/lib -nostdinc -isystem
-> /usr/lib/gcc/i386-pc-solaris2.11/4.3.2/include -I../include -I.
-> -I./include -Wall -W  -Os -DGRUB_MACHINE_PCBIOS=3D1 -Wall -W -Wshadow
-> -Wpointer-arith -Wmissing-prototypes          -Wundef
-> -Wstrict-prototypes -g -falign-jumps=3D1 -falign-loops=3D1
-> -falign-functions=3D1 -mno-mmx -mno-sse -mno-sse2 -mno-3dnow -fno-commo=
-n
-> -m32 -fno-stack-protector -mno-stack-arg-probe -Werror -fno-builtin
-> -mrtd -mregparm=3D3-m32 -MD -c -o
-> functional_test_mod-tests_lib_functional_test.o
-> ../tests/lib/functional_test.c
-> ../lib/libgcrypt-grub/cipher/camellia.c:447: warning: no previous
-> prototype for 'camellia_setup128'
-> ../lib/libgcrypt-grub/cipher/camellia.c:658: warning: no previous
-> prototype for 'camellia_setup256'
-> gcc-4.3.2 -Itests/lib -I../tests/lib -nostdinc -isystem
-> /usr/lib/gcc/i386-pc-solaris2.11/4.3.2/include -I../include -I.
-> -I./include -Wall -W  -Os -DGRUB_MACHINE_PCBIOS=3D1 -Wall -W -Wshadow
-> -Wpointer-arith -Wmissing-prototypes                -Wundef
-> -Wstrict-prototypes -g -falign-jumps=3D1 -falign-loops=3D1
-> -falign-functions=3D1 -mno-mmx -mno-sse -mno-sse2 -mno-3dnow -fno-commo=
-n
-> -m32 -fno-stack-protector -mno-stack-arg-probe -Werror -fno-builtin
-> -mrtd -mregparm=3D3 -m32 -MD -c -o functional_test_mod-tests_lib_test.o=
+There are two topics here.
+A) How can he remove the message?
+B) Is removing it a violation of the license?
 
-> ../tests/lib/test.c
-> ../lib/libgcrypt-grub/cipher/camellia.c:944: warning: no previous
-> prototype for 'camellia_setup192'
-> ../lib/libgcrypt-grub/cipher/camellia.c: In function 'camellia_setup192=
-':
-> ../lib/libgcrypt-grub/cipher/camellia.c:949: warning: implicit
-> declaration of function 'memcpy'
-> ../lib/libgcrypt-grub/cipher/camellia.c: At top level:
-> ../lib/libgcrypt-grub/cipher/camellia.c:966: warning: no previous
-> prototype for 'camellia_encrypt128'
-> ../lib/libgcrypt-grub/cipher/camellia.c:1056: warning: no previous
-> prototype for 'camellia_decrypt128'
-> ../lib/libgcrypt-grub/cipher/camellia.c:1149: warning: no previous
-> prototype for 'camellia_encrypt256'
-> ../lib/libgcrypt-grub/cipher/camellia.c:1263: warning: no previous
-> prototype for 'camellia_decrypt256'
+Answer to the first question A is already given.
+
+Answer to B is short, but plain simple.
+GPL gives everybody the right to modify the software as he/she wants to.
+Only if the resulting software is given to others, the distributor is 
+enforced to inform them of the license and offer the sourcecode. Hence, 
+he is perfectly in his rights to remove the message. If the resulting 
+grub is given to others he must inform them of the license and offer the 
+sourcecode. A printed flyer naming software and license does it 
+perfectly well. And again. Only if he distributes the software. Does he 
+use it in his own company, the there is no need to tell anybody.
+There is no obligation enforced by the GPL that says that a software 
+name or license has to be printed on screen or such. It merely states
+
+> d) If the work has interactive user interfaces, each must display Appropriate Legal Notices; however, if the Program has interactive interfaces that do not display Appropriate Legal Notices, your work need not make them do so.
+
+It says if user interfaces show legal info, he's is not allowed to 
+remove them. It doesn't say anything about the visibility of interfaces. 
+Hence, if they are not shown (e.g. boot without pressing special keys), 
+then there is no legal information.
+
+Kind regards ede
+
+
+On 23.02.2010 01:43, richardvoigt@gmail.com wrote:
+> On Mon, Feb 22, 2010 at 4:31 PM, Isaac Dupree
+> <ml@isaac.cedarswampstudios.org>  wrote:
+>> On 02/21/10 15:38, richardvoigt@gmail.com wrote:
+>>>
+>>> On Sun, Feb 21, 2010 at 4:00 AM, Robo L<robo.om1ld@gmail.com>    wrote:
+>>>>
+>>>> Hi all,
+>>>>
+>>>> Firstly I would like to thank everyone for the reply and Your time.
+>>>>
+>>>> I would like to clarify the issue.
+>>>> First I need to hide the very first Welcom message because I need to hide
+>>>> GRUB for other users of MS Windows on my PC. I need it only for myself.
+>>>
+>>> I'm not entirely certain, but:
+>>>
+>>> (1) I think GRUB is licensed under GPLv3 or higher only
+>>
+>> yes
+>>
+>>> (2) GPLv3 covers what were considered to be loopholes in GPLv2
+>>> (firmware enforced signature, software-as-a-service)
+>>> therefore
+>>
+>> well, GPLv3 is not identical to GPLv2, but I don't think the differences are
+>> important to this issue.
+>>
+>>> (3) Your use of GRUB (copying it into the boot record) requires you to
+>>> provide your users with notice of their GPL rights to your version of
+>>> GRUB.
+>>
+>> No, I think it probably does not.  Firstly, because Robo L may not be
+>> "conveying" the program (see definition in GPLv3), and if not, cannot
+>> possibly be violating GPLv3.
 >
+> You're right, the loophole I mentioned in #2 was plugged in AGPL in a
+> way that only covers over-the-network use and thus probably not Robo's
+> scenario.
 >
->  --S
+>>
+>> http://www.fsf.org/licensing/licenses/gpl-faq.html#GPLRequireSourcePostedPublic
+>>
+>> Secondly, even if installing it to the hard disk of a computer that is
+>> shared between you and other people (or other corporations) is "conveying",
+>> GPLv3 Section 5 says, "d) If the work has interactive user interfaces, each
+>> must display Appropriate Legal Notices; however, if the Program has
+>> interactive interfaces that do not display Appropriate Legal Notices, your
+>> work need not make them do so."
+>>
+>> I didn't check whether mainstream GRUB interaction displays Appropriate
+>> Legal Notices.  ("Welcome to GRUB!" is most certainly NOT an Appropriate
+>> Legal Notice.)  If it doesn't, you're free.  If it does, I think you still
+>
+> I never meant to suggest that removing the message was forbidden, just
+> that if there is a requirement to offer source code to the users then
+> it's pointless to hide the message.
+>
+>> do not need to display Appropriate Legal Notices until "interactive user
+>> interfaces" have been activated; say, by typing in the secret code that
+>> activates them.  In section 0. Definitions, "An interactive user interface
+>
+> Anything that accepts a secret code and responds to it is an
+> interactive user interface.
+>
+>> displays “Appropriate Legal Notices” to the extent that it includes a
+>> convenient and prominently visible feature that [says it's GPLed, etc.].  If
+>> the interface presents a list of user commands or options, such as a menu, a
+>> prominent item in the list meets this criterion."  I don't see "interactive
+>> user interfaces" defined anywhere in the GPL or mentioned in GPL-FAQ, so I
+>> am hardly sure whether a secret password-entry system that only interacts by
+>> secretly reading a password (and then brings up the "real" interactive
+>> interface) would count as an interactive interface in its own right that
+>> must tell the user about itself even when they don't know the password...
+>> The Affero-GPL is written with further language about interaction, but as I
+>> guess that the normal GPL wouldn't make a GPL'd SSH server program have to
+>> break the SSH protocol in order to fulfill Legal Notices, there must be some
+>> limits on what is considered "interaction"...
+>>
+>> I doubt the GPL was written with surreptitious installation of software on
+>> other people's computers in mind... well, maybe it was
+>
+> It definitely covers putting a copy on someone else's computer.  But
+> Robo said he's installing it on his own computer.  And GPLv3 doesn't
+> seem to put restrictions on that like AGPLv3 does.
+>
+>>
+>>>
+>>> So one can hardly say that "another user on my PC not venture a guess
+>>> that there is a GRUB" if you are required to tell them that GRUB is
+>>> there and offer them the source code.
+>>>
+>>>> Richard: redirection is not good idea for me, becouse II need classical
+>>>> console. I wrote a module with hidden password (secret process - no
+>>>> response
+>>>> on console - silent) If match then redirect to boot linux. The nature of
+>>>> the
+>>>> process is that another user on my PC not venture a guess that there is a
+>>>> GRUB and secound linux OS!
+>>>
+>>> Security through obscurity is never a good idea and especially not
+>>> when you have to give away the source code.
+>>
+>> You have to give the source code when requested, or distribute it on-disk
+>> along with the binary... neither of which compromise security here.  It's
+>
+> I doubt that putting a copy on a hidden partition satisfies the GPL.
+> Here, let me sell you some GPL software on a DVD, oh yeah there's an
+> advertisement video on a second track and the source code is embedded
+> via stenography.
+>
+>> not a secret algorithm; it's a secret that GRUB is there at all. (GPLv3
+>> section 5.d , if obeyed strictly, might break this secret -- but that is
+>> all).
+>
+> The secret password to activate GRUB may be in the source code, or
+> possibly the algorithm for locating it on the disk is.  Using a
+> one-way hash could fix that problem of course.
+>
+>>
+>> Depending what Robo L's threat model is, this "no messages until secret code
+>> entered" may be sufficient security.  Suppose it's to prevent other people
+>> from giving Robo a hard time about using Linux (they'd never suspect it in
+>> the first place! Or, they wouldn't mind terribly much if they found out.).
+>>   Or suppose it's part of spying on these people (and getting caught means
+>> Robo runs away but has succeeded in doing some spying in the meantime).
+>
+> That last one sounds at least as illegal as GPL violation.  In most
+> places if computer use is being monitored then the user has to be
+> informed of the possibility.
 >
 >
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > http://lists.gnu.org/mailman/listinfo/grub-devel
->
-
-
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
-
-
-
---------------enig0349C848EDDC975EB36E801F
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
-
-iF4EAREKAAYFAkuDjEYACgkQNak7dOguQglPZAEAmX4eI7//9fD+rjqOBjPK9RUT
-vsvtODLqe9lJZYiQPaMBAIeTdvReml2srHBjKiKnYQm7OIH/5f79isNkv33TBCWa
-=XDv3
------END PGP SIGNATURE-----
-
---------------enig0349C848EDDC975EB36E801F--
 
 
