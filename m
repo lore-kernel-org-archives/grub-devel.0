@@ -1,48 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NkmX5-0002dx-5Q
-	for mharc-grub-devel@gnu.org; Thu, 25 Feb 2010 17:50:11 -0500
+	id 1Nl74j-0006uN-1N
+	for mharc-grub-devel@gnu.org; Fri, 26 Feb 2010 15:46:17 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NkmX3-0002ds-DV
-	for grub-devel@gnu.org; Thu, 25 Feb 2010 17:50:09 -0500
-Received: from [140.186.70.92] (port=43778 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NkmX1-0002di-KP
-	for grub-devel@gnu.org; Thu, 25 Feb 2010 17:50:08 -0500
+	id 1Nl74g-0006tY-Qk
+	for grub-devel@gnu.org; Fri, 26 Feb 2010 15:46:14 -0500
+Received: from [140.186.70.92] (port=42147 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Nl74b-0006rf-Ui
+	for grub-devel@gnu.org; Fri, 26 Feb 2010 15:46:14 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <gcbgd-grub-devel@m.gmane.org>) id 1NkmX1-0001g2-6V
-	for grub-devel@gnu.org; Thu, 25 Feb 2010 17:50:07 -0500
-Received: from lo.gmane.org ([80.91.229.12]:34190)
-	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <gcbgd-grub-devel@m.gmane.org>) id 1NkmX0-0001fw-QV
-	for grub-devel@gnu.org; Thu, 25 Feb 2010 17:50:07 -0500
-Received: from list by lo.gmane.org with local (Exim 4.69)
-	(envelope-from <gcbgd-grub-devel@m.gmane.org>) id 1NkmWx-0002ye-FJ
-	for grub-devel@gnu.org; Thu, 25 Feb 2010 23:50:03 +0100
-Received: from cpe-70-123-135-151.austin.res.rr.com ([70.123.135.151])
-	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
-	id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Thu, 25 Feb 2010 23:50:03 +0100
-Received: from anthony by cpe-70-123-135-151.austin.res.rr.com with local
-	(Gmexim 0.1 (Debian)) id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Thu, 25 Feb 2010 23:50:03 +0100
-X-Injected-Via-Gmane: http://gmane.org/
+	(envelope-from <colin@gibibit.com>) id 1Nl74a-00038A-GN
+	for grub-devel@gnu.org; Fri, 26 Feb 2010 15:46:09 -0500
+Received: from gateway10.websitewelcome.com ([64.5.50.8]:58522)
+	by eggs.gnu.org with smtp (Exim 4.69)
+	(envelope-from <colin@gibibit.com>) id 1Nl74a-00037o-C4
+	for grub-devel@gnu.org; Fri, 26 Feb 2010 15:46:08 -0500
+Received: (qmail 7817 invoked from network); 26 Feb 2010 20:48:01 -0000
+Received: from gator297.hostgator.com (74.53.228.114)
+	by gateway10.websitewelcome.com with SMTP; 26 Feb 2010 20:48:01 -0000
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=default; d=gibibit.com;
+	h=Received:Date:From:To:Subject:Message-ID:In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:Content-Transfer-Encoding;
+	b=HH5oqtb7Z13tcva536LLMXsoRTvr+iFism5vNvGFSTYfNU5HVjHQ+3ITsZ84heACDPtsfaIl5dNSk90oIOjkJKl1CkaOgmjAW9Ja6B+K1OzFZtAZc5tc/VUjqxyPax5U;
+Received: from c-67-185-87-185.hsd1.wa.comcast.net ([67.185.87.185]:56261
+	helo=svelte)
+	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
+	(Exim 4.69) (envelope-from <colin@gibibit.com>) id 1Nl74X-0008Rt-6Y
+	for grub-devel@gnu.org; Fri, 26 Feb 2010 14:46:05 -0600
+Date: Fri, 26 Feb 2010 12:46:02 -0800
+From: Colin D Bennett <colin@gibibit.com>
 To: grub-devel@gnu.org
-From: Anthony Liguori <anthony@codemonkey.ws>
-Date: Thu, 25 Feb 2010 16:43:22 -0600
-Message-ID: <4B86FD0A.3080903@codemonkey.ws>
-References: <1266676133.2348.30.camel@x200> <4B86D25B.8040700@gmail.com>
+Message-ID: <20100226124602.50f846ec@svelte>
+In-Reply-To: <a5d587fb1002180550n2b1a05c2ja5e32174c97a3f77@mail.gmail.com>
+References: <a5d587fb1002180550n2b1a05c2ja5e32174c97a3f77@mail.gmail.com>
+X-Mailer: Claws Mail 3.7.2 (GTK+ 2.18.3; x86_64-pc-linux-gnu)
 Mime-Version: 1.0
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Complaints-To: usenet@dough.gmane.org
-X-Gmane-NNTP-Posting-Host: cpe-70-123-135-151.austin.res.rr.com
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.1.5) Gecko/20091209 Fedora/3.0-4.fc12 Lightning/1.0pre
-	Thunderbird/3.0
-In-Reply-To: <4B86D25B.8040700@gmail.com>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse,
+	please include it with any abuse report
+X-AntiAbuse: Primary Hostname - gator297.hostgator.com
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - gibibit.com
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-Cc: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-Subject: Re: [PATCH] locate the qemu binary in the grub-shell test
+Subject: Re: gfxmenu status? [was: Serial and graphical console at the same
+ time]
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,91 +56,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 25 Feb 2010 22:50:09 -0000
+X-List-Received-Date: Fri, 26 Feb 2010 20:46:15 -0000
 
-On 02/25/2010 01:41 PM, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
-> Dustin Kirkland wrote:
->> The grub-shell test assumes that qemu-system-i386 will be the binary
->> used, and that it's available on the system.  Actually, on amd64/x86_64
->> systems, the appropriate binary is qemu-system-x86_64.
-> Currently grub-shell supports only i386-pc target and the right qemu
-> architecture to test it with is system-i386. qemu-system-x86_64 is
-> appropriate only for amd64-specific tests (you can have a look at my
-> bootchecks branch). Architecture of build has nothing to do with
-> architecture of target: you can very well cross-compile for i386-pc from
-> mips. It's not any different than cross-compiling to i386-pc from x86_64
-> (the only difference is that you use biarch compiler)
+On Thu, 18 Feb 2010 14:50:15 +0100
+Michal Suchanek <hramrach@centrum.cz> wrote:
 
-Actually, there is no qemu-system-i386 (it's just qemu).  But 
-'qemu-system-x86_64 -cpu qemu32' is absolutely identical to 'qemu' as 
-far as the guest is concerned.
+> On 18 February 2010 01:48, Colin Watson <cjwatson@ubuntu.com> wrote:
+> > On Wed, Feb 17, 2010 at 05:37:16PM -0700, Joey Korkames wrote:
+> >> Christian Auby writes:
+> >>> How would I go about setting up grub2 with both serial console and
+> >>> graphical console?
+> >>
+> >> You can't run simultaneous consoles with a stock grub2 build.
+> >> The experimental branch does support it though:
+> >> http://robertmh.wordpress.com/2009/12/25/multiple-grub-terminals/#comment-520
+> >
+> > The relevant code was merged into trunk on 2010-01-09.
+> >
+> 
+> How does the gfxmenu work in this case?
+> 
+> And how does it work in the simpler cases, anyway?
+> 
+> Is there some documentation or at least samples?
+> 
+> Everywhere it's said the menu is MVC based. I am not expert on MVC but
+> I don't see anything remotely reminiscent of MV separation, the wiki
+> pages describe just a UI toolkit without most of the MVC parts.
 
-The proper thing to do would be to try 'qemu qemu-system-i386 
-qemu-system-x86_64' and for the last one, append a -cpu qemu32.
+I think that only the menu/menuitems are the model, but there are two
+views on the menu model: (1) the text-mode menu and (2) the graphical
+menu.  The GUI component model is fairly limited at this point but
+there's no reason it couldn't be expanded to a wider variety of widgets
+that might support MVC (for instance a text area that uses a model
+separate from its view).
 
 Regards,
-
-Anthony Liguori
-
->> Furthermore, an
->> appropriate error should be thrown if neither executable is found.
->>
->> 2010-02-20  Dustin Kirkland<kirkland@canonical.com>
->>
->>          * tests/util/grub-shell.in: locate the appropriate qemu system
->>            binary, and exit non-zero, with an error message, if none are
->>            found
->>
->> diff -Nur -x '*.orig' -x '*~' lucid/tests/util/grub-shell.in lucid.new/tests/util/grub-shell.in
->> --- lucid/tests/util/grub-shell.in	2010-02-20 07:58:35.062756000 -0600
->> +++ lucid.new/tests/util/grub-shell.in	2010-02-20 08:22:07.797858157 -0600
->> @@ -92,6 +92,18 @@
->>       esac
->>   done
->>
->> +qemu=
->> +for i in qemu-system-i386 qemu-system-x86_64; do
->> +    if which ${i}>/dev/null; then
->> +	qemu=${i}
->> +	break
->> +    fi
->> +done
->> +if [ "x${qemu}" = x ]; then
->> +    echo "qemu is not installed" 1>&2
->> +    exit 1
->> +fi
->> +
->>   if [ "x${source}" = x ] ; then
->>       tmpfile=`mktemp`
->>       while read; do
->> @@ -135,8 +147,7 @@
->>   cp ${isofile} ${fdafile}
->>
->>   outfile=`mktemp`
->> -qemu-system-i386 ${qemuopts} -nographic -serial stdio -hda ${hdafile} -fda ${fdafile} -cdrom ${isofile} -boot ${bootdev} | tr -d "\r">${outfile}
->> -
->> +${qemu} ${qemuopts} -nographic -serial stdio -hda ${hdafile} -fda ${fdafile} -cdrom ${isofile} -boot ${bootdev} | tr -d "\r">${outfile}
->>   cat $outfile
->>
->>   rm -f ${tmpfile} ${outfile} ${cfgfile} ${isofile} ${hdafile} ${fdafile}
->>
->>
->> ------------------------------------------------------------------------
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> http://lists.gnu.org/mailman/listinfo/grub-devel
->>
->
->
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
-
-
+Colin
 
 
