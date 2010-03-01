@@ -1,44 +1,55 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NmAQZ-0003L5-8Z
-	for mharc-grub-devel@gnu.org; Mon, 01 Mar 2010 13:33:11 -0500
+	id 1NmAYw-0007EM-Ah
+	for mharc-grub-devel@gnu.org; Mon, 01 Mar 2010 13:41:50 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NmAQY-0003K5-8E
-	for grub-devel@gnu.org; Mon, 01 Mar 2010 13:33:10 -0500
-Received: from [140.186.70.92] (port=45461 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NmAQX-0003JI-GZ
-	for grub-devel@gnu.org; Mon, 01 Mar 2010 13:33:09 -0500
+	id 1NmAYu-0007BE-Hx
+	for grub-devel@gnu.org; Mon, 01 Mar 2010 13:41:48 -0500
+Received: from [140.186.70.92] (port=59351 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NmAYt-00079B-Cw
+	for grub-devel@gnu.org; Mon, 01 Mar 2010 13:41:47 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <nando4eva@gmail.com>) id 1NmAQW-0005Rs-CC
-	for grub-devel@gnu.org; Mon, 01 Mar 2010 13:33:09 -0500
-Received: from mail-yw0-f172.google.com ([209.85.211.172]:43377)
+	(envelope-from <phcoder@gmail.com>) id 1NmAYs-0006dr-Ef
+	for grub-devel@gnu.org; Mon, 01 Mar 2010 13:41:47 -0500
+Received: from mail-bw0-f212.google.com ([209.85.218.212]:50531)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <nando4eva@gmail.com>) id 1NmAQW-0005RV-85
-	for grub-devel@gnu.org; Mon, 01 Mar 2010 13:33:08 -0500
-Received: by ywh2 with SMTP id 2so1500349ywh.24
-	for <grub-devel@gnu.org>; Mon, 01 Mar 2010 10:33:07 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1NmAYs-0006dl-5M
+	for grub-devel@gnu.org; Mon, 01 Mar 2010 13:41:46 -0500
+Received: by bwz4 with SMTP id 4so2085890bwz.8
+	for <grub-devel@gnu.org>; Mon, 01 Mar 2010 10:41:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:message-id:subject:from:to:content-type;
-	bh=va790tF7ER6AqDW944UyWXelDJaQtkJiCH85JKFOksI=;
-	b=B9/FfV+mw5YjFYkL3AEGrp74ropEEXwOqqV9M+au25D1rkZ1cvvbY00idj+2A0iFXU
-	LESnCyqsyuBN5HW9RPfuZUWq/MXPfR2GiHmhDS2fv5vyef/jV8w7ISKrpl9AFHpTB8a2
-	gf2k8exgH20nocO2EqueB0QrZ/LVsHxqVEHKU=
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:x-enigmail-version:content-type;
+	bh=iY6ivIyJVowJh9kZa86vj54s3jf8hECPRA8PZQk5qSk=;
+	b=T8MTiLlGs66Ch56oe+tIlYpmDNgcR0+ytsaVrgC3wA68zkjBZFHMQzhUDzPYXqxBK0
+	Set2tbuF7UqUQX1JyMJxKq0+nTCfYVBn6bJrDM83KRcBCtLG8t3iq0dJxuhif6Lb9o50
+	iPj/PQ0Fg5TR5IB4HRE3jX0a3UfUuBQyG/5uw=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=abaxWBtpN1xL1A6GkBwH+9I6hP+NXW7AVvFvtQ4iMYdz2S4UOm+pulR6iPyRYkFioI
-	kDCHMk9JgyktSmwL0M5uYx6chmoU8keS2EH+ZVQdbiACnGP9378OztddzXKfEiB7fhad
-	KrTNOVM8nGZdyrkq18FNg8vnwENQV53f2VaJk=
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	b=rqycPTdwI7DMXRKXu4DMPXaPeMU5+gCGMScCyLzkngf2/EI6sYDtOXuxLV/CSVvUji
+	h87LsTpb2+TzD3+SLr5Kkbi5/I4wX1W3jniceXobsBbyxenbCeFSvveX9az8FZirtYd/
+	jRZXSqZbsdM4MGY81k1WKDHq0MSmnzGcsj0VI=
+Received: by 10.204.38.80 with SMTP id a16mr3232777bke.199.1267468901697;
+	Mon, 01 Mar 2010 10:41:41 -0800 (PST)
+Received: from debian.bg45.phnet (gprs27.swisscom-mobile.ch [193.247.250.27])
+	by mx.google.com with ESMTPS id 14sm2259080bwz.2.2010.03.01.10.41.39
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Mon, 01 Mar 2010 10:41:40 -0800 (PST)
+Message-ID: <4B8C0A58.2080901@gmail.com>
+Date: Mon, 01 Mar 2010 19:41:28 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
 MIME-Version: 1.0
-Received: by 10.101.184.7 with SMTP id l7mr4314730anp.125.1267468387052; Mon, 
-	01 Mar 2010 10:33:07 -0800 (PST)
-In-Reply-To: <4B8C021D.2010505@gmail.com>
-References: <4B8C021D.2010505@gmail.com>
-Date: Tue, 2 Mar 2010 05:33:06 +1100
-Message-ID: <4116f8731003011033v5a4b521xabd356e699609b69@mail.gmail.com>
-From: Nando <nando4eva@gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=001636988b17f96dd10480c17af5
+References: <4B8C021D.2010505@gmail.com>
+	<4116f8731003011033v5a4b521xabd356e699609b69@mail.gmail.com>
+In-Reply-To: <4116f8731003011033v5a4b521xabd356e699609b69@mail.gmail.com>
+X-Enigmail-Version: 0.95.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enigB4C9545022DF2D03E3AA05E4"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: New maintainer. 1.98 release.
 X-BeenThere: grub-devel@gnu.org
@@ -53,70 +64,75 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 01 Mar 2010 18:33:10 -0000
+X-List-Received-Date: Mon, 01 Mar 2010 18:41:48 -0000
 
---001636988b17f96dd10480c17af5
-Content-Type: text/plain; charset=ISO-8859-7
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enigB4C9545022DF2D03E3AA05E4
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-Hi Vlad,
-
-Have the  'setpci' and "hdparm -X udma5" (set IDE transfer mode) been taken
-out of patch status and incorporated for release in 1.98? setpci in
-particularly will be very welcome for various PCI fixups.
-
-Regards,
-Nando
-
-2010/3/2 Vladimir '=F6-coder/phcoder' Serbinenko <phcoder@gmail.com>
-
-> Hello, all. First of all I would like to announce that I was appointed
-> as a co-maintainer of GRUB.
-> I will release 1.98 in 24 hours. Feel free to update NEWS before then
+Nando wrote:
+> Hi Vlad,
 >
-> --
-> Regards
-> Vladimir '=F6-coder/phcoder' Serbinenko
+> Have the  'setpci' and "hdparm -X udma5" (set IDE transfer mode) been
+> taken out of patch status and incorporated for release in 1.98? setpci
+> in particularly will be very welcome for various PCI fixups.
+>
+hdparm -X was only discussed but never implemented. setpci is in 1.98
+> Regards,
+> Nando
+>
+> 2010/3/2 Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com
+> <mailto:phcoder@gmail.com>>
+>
+>     Hello, all. First of all I would like to announce that I was appoin=
+ted
+>     as a co-maintainer of GRUB.
+>     I will release 1.98 in 24 hours. Feel free to update NEWS before th=
+en
+>
+>     --
+>     Regards
+>     Vladimir '=CF=86-coder/phcoder' Serbinenko
 >
 >
+>
+>     _______________________________________________
+>     Grub-devel mailing list
+>     Grub-devel@gnu.org <mailto:Grub-devel@gnu.org>
+>     http://lists.gnu.org/mailman/listinfo/grub-devel
+>
+>
+> -----------------------------------------------------------------------=
+-
 >
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > http://lists.gnu.org/mailman/listinfo/grub-devel
->
->
+>  =20
 
---001636988b17f96dd10480c17af5
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
 
-Hi Vlad,<br><br>Have the=C2=A0 &#39;setpci&#39; and &quot;hdparm -X udma5&q=
-uot; (set IDE transfer mode) been taken out of patch status and incorporate=
-d for release in 1.98? setpci in particularly will be very welcome for vari=
-ous PCI fixups.<br>
-<br>Regards,<br>Nando<br><br><div class=3D"gmail_quote">2010/3/2 Vladimir &=
-#39;=CF=86-coder/phcoder&#39; Serbinenko <span dir=3D"ltr">&lt;<a href=3D"m=
-ailto:phcoder@gmail.com">phcoder@gmail.com</a>&gt;</span><br><blockquote cl=
-ass=3D"gmail_quote" style=3D"border-left: 1px solid rgb(204, 204, 204); mar=
-gin: 0pt 0pt 0pt 0.8ex; padding-left: 1ex;">
-Hello, all. First of all I would like to announce that I was appointed<br>
-as a co-maintainer of GRUB.<br>
-I will release 1.98 in 24 hours. Feel free to update NEWS before then<br>
-<br>
---<br>
-Regards<br>
-<font color=3D"#888888">Vladimir &#39;=CF=86-coder/phcoder&#39; Serbinenko<=
-br>
-<br>
-<br>
-</font><br>_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
-<a href=3D"http://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bla=
-nk">http://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
-<br></blockquote></div><br>
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
 
---001636988b17f96dd10480c17af5--
+
+
+--------------enigB4C9545022DF2D03E3AA05E4
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.10 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
+
+iF4EAREKAAYFAkuMCl4ACgkQNak7dOguQgn8IwD/QVCHTa60y8O4tgzXR44xWCAT
+K+em1ec2KQBvHFes5IgBAJBRDqZ8kKTjtNyxOr/OFIpjVmJlIpeSxZSvD6JY9jxz
+=f8qH
+-----END PGP SIGNATURE-----
+
+--------------enigB4C9545022DF2D03E3AA05E4--
 
 
