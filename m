@@ -1,46 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NmYrR-0003lH-9U
-	for mharc-grub-devel@gnu.org; Tue, 02 Mar 2010 15:38:33 -0500
+	id 1NmeJY-0008PR-2K
+	for mharc-grub-devel@gnu.org; Tue, 02 Mar 2010 21:27:56 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NmYrP-0003k4-6c
-	for grub-devel@gnu.org; Tue, 02 Mar 2010 15:38:31 -0500
-Received: from [140.186.70.92] (port=39877 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NmYrO-0003jU-FG
-	for grub-devel@gnu.org; Tue, 02 Mar 2010 15:38:30 -0500
+	id 1NmeJW-0008PF-He
+	for grub-devel@gnu.org; Tue, 02 Mar 2010 21:27:54 -0500
+Received: from [140.186.70.92] (port=45884 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NmeJU-0008P7-No
+	for grub-devel@gnu.org; Tue, 02 Mar 2010 21:27:53 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <colin@gibibit.com>) id 1NmYrN-00064A-EC
-	for grub-devel@gnu.org; Tue, 02 Mar 2010 15:38:30 -0500
-Received: from gateway07.websitewelcome.com ([67.18.62.18]:59660)
-	by eggs.gnu.org with smtp (Exim 4.69)
-	(envelope-from <colin@gibibit.com>) id 1NmYrN-00063v-8G
-	for grub-devel@gnu.org; Tue, 02 Mar 2010 15:38:29 -0500
-Received: (qmail 13944 invoked from network); 2 Mar 2010 20:40:32 -0000
-Received: from gator297.hostgator.com (74.53.228.114)
-	by gateway07.websitewelcome.com with SMTP; 2 Mar 2010 20:40:32 -0000
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=default; d=gibibit.com;
-	h=Received:Date:From:To:Subject:Message-ID:X-Mailer:Mime-Version:Content-Type;
-	b=iDrU307WwMFHik8iCvmuXMr/rekReL79qAIciKupb4xAC28kKx4SpB0f2LOwPxVDKS6vk0HtcdBS1Lo8kbAInXG7e8C4nE+iiObpisZpTp1RLX3aia+6UAlWQz2SeXcy;
-Received: from spk.venturedesignservices.com ([65.61.115.34]:2741 helo=svelte)
-	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
-	(Exim 4.69) (envelope-from <colin@gibibit.com>) id 1NmYrJ-0000cC-PC
-	for grub-devel@gnu.org; Tue, 02 Mar 2010 14:38:25 -0600
-Date: Tue, 2 Mar 2010 12:38:23 -0800
-From: Colin D Bennett <colin@gibibit.com>
-To: grub-devel@gnu.org
-Message-ID: <20100302123823.338103b7@svelte>
-X-Mailer: Claws Mail 3.7.2 (GTK+ 2.18.3; x86_64-pc-linux-gnu)
+	(envelope-from <sfrase6@comcast.net>) id 1NmeJU-0007K1-Ey
+	for grub-devel@gnu.org; Tue, 02 Mar 2010 21:27:52 -0500
+Received: from qmta04.westchester.pa.mail.comcast.net ([76.96.62.40]:56394)
+	by eggs.gnu.org with esmtp (Exim 4.69)
+	(envelope-from <sfrase6@comcast.net>) id 1NmeJU-0007Jv-CD
+	for grub-devel@gnu.org; Tue, 02 Mar 2010 21:27:52 -0500
+Received: from omta22.westchester.pa.mail.comcast.net ([76.96.62.73])
+	by qmta04.westchester.pa.mail.comcast.net with comcast
+	id oR1a1d0051ap0As54STrV1; Wed, 03 Mar 2010 02:27:51 +0000
+Received: from [192.168.1.8] ([69.248.248.90])
+	by omta22.westchester.pa.mail.comcast.net with comcast
+	id oSVW1d00B1xm2lR3iSVWz7; Wed, 03 Mar 2010 02:29:30 +0000
+From: "Scott C. Frase" <sfrase6@comcast.net>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+In-Reply-To: <1266079556.2506.16.camel@ogre>
+References: <1266079556.2506.16.camel@ogre>
+Content-Type: text/plain; charset="UTF-8"
+Date: Tue, 02 Mar 2010 16:27:31 -0500
+Message-ID: <1267565251.3363.5.camel@ogre>
 Mime-Version: 1.0
-Content-Type: multipart/signed; micalg=PGP-SHA1;
-	boundary="Sig_/fQ6q_PSDODsvoUXJHKiwV5i";
-	protocol="application/pgp-signature"
-X-AntiAbuse: This header was added to track abuse,
-	please include it with any abuse report
-X-AntiAbuse: Primary Hostname - gator297.hostgator.com
-X-AntiAbuse: Original Domain - gnu.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - gibibit.com
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Suggestion: concise summary as 1st line of commit message
+X-Mailer: Evolution 2.28.2 (2.28.2-1.fc12) 
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: long wait to boot kernel with GPT and 4.5TB array
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,55 +45,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 02 Mar 2010 20:38:31 -0000
+X-List-Received-Date: Wed, 03 Mar 2010 02:27:54 -0000
 
---Sig_/fQ6q_PSDODsvoUXJHKiwV5i
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: quoted-printable
+On Sat, 2010-02-13 at 11:45 -0500, Scott C. Frase wrote:
+> Hi,
+> I'm new to this list with a bit of a problem.  I recently installed
+> Fedora 12, x86-64 on my Dell SC1430. I am using a 3ware 9650SE RAID card
+> with 4-1.5TB drives attached. The RAID array is partitioned using GPT:
+> GNU Parted 1.9.0
+> Using /dev/sda
+> Welcome to GNU Parted! Type 'help' to view a list of commands.
+> (parted) p 
+> Model: AMCC 9650SE-4LP DISK (scsi)
+> Disk /dev/sda: 4500GB
+> Sector size (logical/physical): 512B/512B
+> Partition Table: gpt
+> 
+> Number Start End Size File system Name Flags
+> 1 17.9kB 210MB 210MB ext4 boot
+> 2 210MB 4500GB 4500GB lvm
+> 
+> F12 64-bit installs fine. However, when the box boots, the initial grub
+> screen loads, goes black and then the system hangs for almost three
+> minutes until the kernel starts loading. 
 
-I would like to suggest that the first line of all commit messages
-consist of a brief summary (80 or fewer characters) of the commit.
+Guys,
+To close this thread, I was barking up the wrong tree thinking that this
+was a grub problem.  Turns out there was a conflict between my NVidia
+8800GT PCIe card and a 3ware 965SE PCIe RAID card.  Once I move the
+NVidia to a different slot, the box booted normally.
 
-This would make it a thousand times easier to see what changes are
-actually taking place from the VCS log.  Currently you see things like:
+scott
 
-2220: Colin Watson 2010-02-25 2010-02-25  Jordan Uggla  <jordan.ugg...
-2219: Vladimir 'phcoder... 2010-02-24 2010-02-24  Vladimir Serbinen...
-2218: Vladimir 'phcoder... 2010-02-24 2010-02-24  Vladimir Serbinen...
-2217: Vladimir 'phcoder... 2010-02-24 Remove trailing spaces in ker...
-2216: Colin Watson 2010-02-24 2010-02-24  Joey Korkames  <joey+list...
-2215: Vladimir 'phcoder... 2010-02-22 2010-02-20  Vladimir Serbinen...
-2214: carles 2010-02-20 2010-02-20  Carles Pina i Estany  <carles@p...
-2213: Manoel Rebelo Abr... 2010-02-20 2010-02-20  Manoel Rebelo Abr...
-
-Now there is exactly one revision in this log excerpt that you can
-actually guess something about its content/purpose, revision 2217.
-(This is probably just because no changelog entry was required, and so a
-single line commit message was sufficient.)
-
-It's important to have sufficient detail in the commit messages,
-but I think that a concise summary as the first line, instead of
-repeating the committer/author name (which is already part of the
-commit metadata and is shown separately by all VCS tools) would be
-tremendously helpful.
-
-Are there any objections?
-
-Regards,
-Colin
-
---Sig_/fQ6q_PSDODsvoUXJHKiwV5i
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Disposition: attachment; filename=signature.asc
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.9 (GNU/Linux)
-
-iEYEARECAAYFAkuNdz8ACgkQokx8fzcGbYf8NgCeN+8yR9iDDW1WDrjr8G5Bgpwh
-QlYAnj4Nb70Bo9xt0HRzIB5TFUDjKYRj
-=jclL
------END PGP SIGNATURE-----
-
---Sig_/fQ6q_PSDODsvoUXJHKiwV5i--
 
 
