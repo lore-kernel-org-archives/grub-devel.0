@@ -1,38 +1,58 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NmvWk-00030x-V8
-	for mharc-grub-devel@gnu.org; Wed, 03 Mar 2010 15:50:43 -0500
+	id 1NnCxX-00028D-2D
+	for mharc-grub-devel@gnu.org; Thu, 04 Mar 2010 10:27:31 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NmvWj-00030a-58
-	for grub-devel@gnu.org; Wed, 03 Mar 2010 15:50:41 -0500
-Received: from [140.186.70.92] (port=38850 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NmvWi-00030N-5T
-	for grub-devel@gnu.org; Wed, 03 Mar 2010 15:50:40 -0500
+	id 1NnCxT-00025w-5w
+	for grub-devel@gnu.org; Thu, 04 Mar 2010 10:27:27 -0500
+Received: from [140.186.70.92] (port=46314 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NnCxS-00025M-4H
+	for grub-devel@gnu.org; Thu, 04 Mar 2010 10:27:26 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <Christian.Franke@t-online.de>) id 1NmvWg-0003Pj-EG
-	for grub-devel@gnu.org; Wed, 03 Mar 2010 15:50:40 -0500
-Received: from mailout07.t-online.de ([194.25.134.83]:39263)
+	(envelope-from <phcoder@gmail.com>) id 1NnCxR-0000q7-Cg
+	for grub-devel@gnu.org; Thu, 04 Mar 2010 10:27:26 -0500
+Received: from fg-out-1718.google.com ([72.14.220.155]:62306)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <Christian.Franke@t-online.de>) id 1NmvWg-0003PX-0V
-	for grub-devel@gnu.org; Wed, 03 Mar 2010 15:50:38 -0500
-Received: from fwd03.aul.t-online.de (fwd03.aul.t-online.de )
-	by mailout07.t-online.de with smtp 
-	id 1NmvWd-0005BD-J6; Wed, 03 Mar 2010 21:50:35 +0100
-Received: from [10.3.2.2]
-	(GW4OB6ZGQh1fFZ5nxuHJTd9lN6XwD-uCL1Si89LJM+gbsghjZx8I-ftx7-9XIXaQxl@[217.235.230.32])
-	by fwd03.aul.t-online.de
-	with esmtp id 1NmvWO-1BZgK80; Wed, 3 Mar 2010 21:50:20 +0100
-Message-ID: <4B8ECB8D.9040106@t-online.de>
-Date: Wed, 03 Mar 2010 21:50:21 +0100
-From: Christian Franke <Christian.Franke@t-online.de>
-User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
-	rv:1.9.1.7) Gecko/20100104 SeaMonkey/2.0.2
+	(envelope-from <phcoder@gmail.com>) id 1NnCxR-0000pt-7r
+	for grub-devel@gnu.org; Thu, 04 Mar 2010 10:27:25 -0500
+Received: by fg-out-1718.google.com with SMTP id 19so86434fgg.12
+	for <grub-devel@gnu.org>; Thu, 04 Mar 2010 07:27:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:x-enigmail-version:content-type;
+	bh=JVVG0UD2bX7j/Oz/vmAMdaZbLtyKQnMXiVIuJBWkUUE=;
+	b=h19WmPQqzmyy1gFPZcIwzI2X3x+nfn586OQqIL4OfdfEJRAkCXqEQXl6j62e5gc8/c
+	u8mQdUEeT3cc2OqWhNJMz6Q4UZD1FnBhiQnDauu18cdGadsPvXZvmldIK8mmNBYf3/jc
+	UUoByWYjjubOGQ5Vct6Zr2rJPsuBfnWKyV/5M=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	b=uU87ABWcz39LnB74NUEY+hViWWL8Qncx4JhEhQTCt3eiwkiYVNp8oAT+7Kk2HotRkT
+	Z29okB5eDBG7mKvWsPSH+Nun4M6amdjq3pKJb5kE60uZ9o2E8aWTrluF7KGIMFLCcKhK
+	dwX16GPca6G7u0livnenyBH6TlL2tn3qv/tSM=
+Received: by 10.87.2.15 with SMTP id e15mr687561fgi.22.1267716442828;
+	Thu, 04 Mar 2010 07:27:22 -0800 (PST)
+Received: from debian.bg45.phnet (hg-public-dock-165-dhcp.ethz.ch
+	[82.130.80.165])
+	by mx.google.com with ESMTPS id e3sm1333795fga.8.2010.03.04.07.27.21
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Thu, 04 Mar 2010 07:27:21 -0800 (PST)
+Message-ID: <4B8FD153.2020900@gmail.com>
+Date: Thu, 04 Mar 2010 16:27:15 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Content-Type: multipart/mixed; boundary="------------080506090904070000020800"
-X-ID: GW4OB6ZGQh1fFZ5nxuHJTd9lN6XwD-uCL1Si89LJM+gbsghjZx8I-ftx7-9XIXaQxl
-X-TOI-MSGID: 4fe2a122-e651-4b13-b81e-22268bda7dc2
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: [PATCH] Add missing include to fix build on Cygwin
+To: The development of GNU GRUB <grub-devel@gnu.org>
+References: <1267557014.2403.6.camel@jordan-desktop>
+	<20100302201023.GA10685@pina.cat>
+In-Reply-To: <20100302201023.GA10685@pina.cat>
+X-Enigmail-Version: 0.95.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig7FA457844AA7F07109B18820"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] Add missing dependencies to INSTALL
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,48 +65,55 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 03 Mar 2010 20:50:41 -0000
+X-List-Received-Date: Thu, 04 Mar 2010 15:27:27 -0000
 
-This is a multi-part message in MIME format.
---------------080506090904070000020800
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig7FA457844AA7F07109B18820
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-This fixes a regression in grub-pe2elf which breaks build on Cygwin.
+Carles Pina i Estany wrote:
+> Hi,
+>
+> On Mar/02/2010, Jordan Uggla wrote:
+>  =20
+>> Gettext and qemu ( for make-check ) are missing from INSTALL,
+>>    =20
+>
+> AFAIK gettext is not a requirement, is it?
+>
+>  =20
+Currently installing on gettext-less system creates various build bugs.
+So for 1.98 we don't support this configuration. In future it may change
+if someone fixes those problems
+> If it's a requirement it could be just optional, but I would leave as a=
 
-
-2010-03-03  Christian Franke<franke@computer.org>
-
-	* util/grub-pe2elf.c: Add missing include "progname.h".
-	This fixes build on Cygwin.
-
-
--- 
-Regards,
-Christian Franke
-
-
---------------080506090904070000020800
-Content-Type: text/x-diff;
- name="grub-1.98-pe2elf.patch"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment;
- filename="grub-1.98-pe2elf.patch"
-
-=== modified file 'util/grub-pe2elf.c'
---- util/grub-pe2elf.c	2010-01-16 00:26:52 +0000
-+++ util/grub-pe2elf.c	2010-03-03 19:54:44 +0000
-@@ -29,6 +29,8 @@
- #include <stdlib.h>
- #include <getopt.h>
- 
-+#include "progname.h"
-+
- static struct option options[] = {
-   {"help", no_argument, 0, 'h'},
-   {"version", no_argument, 0, 'V'},
+> requirement since I understand that gettext is mainly everywhere.
+>
+>
+>  =20
 
 
---------------080506090904070000020800--
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
+
+
+
+--------------enig7FA457844AA7F07109B18820
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.10 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
+
+iF4EAREKAAYFAkuP0VgACgkQNak7dOguQgnfnAD+JkCQrhUf28y3UF/hazylYs74
+ue03CmiAbFt1DPope6MA/jkhaFOoth7eV7Q9auTctKD8msAfg6PfF2zldBSSU9hl
+=1EKs
+-----END PGP SIGNATURE-----
+
+--------------enig7FA457844AA7F07109B18820--
 
 
