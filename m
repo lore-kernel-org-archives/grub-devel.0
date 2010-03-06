@@ -1,52 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NnuEv-0005p0-Ou
-	for mharc-grub-devel@gnu.org; Sat, 06 Mar 2010 08:40:21 -0500
+	id 1NnuQb-0001KL-Uy
+	for mharc-grub-devel@gnu.org; Sat, 06 Mar 2010 08:52:26 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NnuEu-0005oN-BQ
-	for grub-devel@gnu.org; Sat, 06 Mar 2010 08:40:20 -0500
-Received: from [140.186.70.92] (port=51002 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NnuEt-0005no-2Y
-	for grub-devel@gnu.org; Sat, 06 Mar 2010 08:40:19 -0500
+	id 1NnuQZ-0001Jl-O4
+	for grub-devel@gnu.org; Sat, 06 Mar 2010 08:52:23 -0500
+Received: from [140.186.70.92] (port=47788 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NnuQY-0001JY-Il
+	for grub-devel@gnu.org; Sat, 06 Mar 2010 08:52:23 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <elhamrastgoo@gmail.com>) id 1NnuEs-0007IC-Fb
-	for grub-devel@gnu.org; Sat, 06 Mar 2010 08:40:18 -0500
-Received: from mail-bw0-f222.google.com ([209.85.218.222]:39083)
+	(envelope-from <elhamrastgoo@gmail.com>) id 1NnuQX-0008JV-ND
+	for grub-devel@gnu.org; Sat, 06 Mar 2010 08:52:22 -0500
+Received: from mail-bw0-f222.google.com ([209.85.218.222]:37840)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <elhamrastgoo@gmail.com>) id 1NnuEr-0007I5-S7
-	for grub-devel@gnu.org; Sat, 06 Mar 2010 08:40:18 -0500
-Received: by bwz22 with SMTP id 22so1378732bwz.8
-	for <grub-devel@gnu.org>; Sat, 06 Mar 2010 05:40:16 -0800 (PST)
+	(envelope-from <elhamrastgoo@gmail.com>) id 1NnuQX-0008JP-3Z
+	for grub-devel@gnu.org; Sat, 06 Mar 2010 08:52:21 -0500
+Received: by bwz22 with SMTP id 22so1385518bwz.8
+	for <grub-devel@gnu.org>; Sat, 06 Mar 2010 05:52:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:mime-version:message-id:date
 	:content-type:x-mailer:from:x-fid:x-priority:to:subject;
-	bh=aDaA7+1zQ7IKyFtnLSBva8IR7yr26ofw6xSkf7C3sJ8=;
-	b=c2v+x3gIIjV22nPyNxZvqllTh+NXUsTkXRNyExhndNRSAH61lYdmrJb/BHoQn8EkH5
-	fv8LUB4cp+wSmT+EBY40uIUo7nt7K0Kh1pjAXt79kd+/q+ohGIZmg7sRKT3xtzhTqlbQ
-	j+8M+tjK5ifXXu4go/yjL8iKQUmaPWjuni7J0=
+	bh=DiNrvJkal45im6CPUvWQRvzOibtvO+zLSdJe1YWKQAo=;
+	b=CjiyhuNUYnmHM6oyzD4ezVaoTZoOE+DNwL3/A9YkoeiVozb1t/r/oxtskufMTKTXmI
+	fuFAQ5w/D2pdSWSr8w+P9GCA7beqRJKyQ/h8zu7/OOPsQQjW9kD30lVzJ+aYbJaKg7Jd
+	cFIbjy6/VXxC7lr+PVvn12fd9DjUK14xvOqE0=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:message-id:date:content-type:x-mailer:from:x-fid
 	:x-priority:to:subject;
-	b=TRn5h6bSP59i1iNP+d6FuoS+NFkkPtDz3k+aXgWjm6lrvEj2h5mu5dXtw4ozo2UKEy
-	KO8GUSClQ4aC2M8eyTjhxPMuBnn3v4wYX6Btw+TLT6VNR5kCqtE+9dkzmAylBvpBoTMA
-	14EKrZXXcYH5p+/hgeRiddSPB00JIsmDn8DiU=
-Received: by 10.204.34.201 with SMTP id m9mr804265bkd.118.1267882816601;
-	Sat, 06 Mar 2010 05:40:16 -0800 (PST)
+	b=axqa4nK1HR0GiEh+TIsqfu6CLqfQJRSahyeB/KXTRhWz+kwxYHOT/A6USbp4bIVEa8
+	VYdpo1vlH8M81GCUQRy/6YNjNtqwKKN+lvSD4TNR7UUUPo+QuAkG9pfSzk9UppqSoMLB
+	RsR6hSzVpSXHmT5+bgeZGrRnGBBvFrGHAdErA=
+Received: by 10.204.29.21 with SMTP id o21mr1710210bkc.145.1267883539780;
+	Sat, 06 Mar 2010 05:52:19 -0800 (PST)
 Received: from Rastgoo ([81.28.34.226])
-	by mx.google.com with ESMTPS id s17sm6306069bkd.10.2010.03.06.05.40.13
-	(version=SSLv3 cipher=RC4-MD5); Sat, 06 Mar 2010 05:40:16 -0800 (PST)
+	by mx.google.com with ESMTPS id a11sm6353077bkc.3.2010.03.06.05.52.14
+	(version=SSLv3 cipher=RC4-MD5); Sat, 06 Mar 2010 05:52:19 -0800 (PST)
 MIME-Version: 1.0
-Message-Id: <4B925B4A.000017.00240@RASTGOO>
-Date: Sat, 6 Mar 2010 17:10:26 +0330 (Iran Standard Time)
+Message-Id: <4B925E19.000020.00240@RASTGOO>
+Date: Sat, 6 Mar 2010 17:22:25 +0330 (Iran Standard Time)
 Content-Type: Multipart/related; charset="iso-8859-1";
 	type="multipart/alternative";
-	boundary="------------Boundary-00=_EN4VO2Q1VA4000000000"
+	boundary="------------Boundary-00=_D75VFQR2QL8000000000"
 X-Mailer: IncrediMail (6044475)
 From: "Eli" <elhamrastgoo@gmail.com>
 X-FID: FLAVOR00-NONE-0000-0000-000000000000
 X-Priority: 3
 To: <grub-devel@gnu.org>
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Fopen in password.c
+Subject: Use fopen in password.c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,25 +59,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 06 Mar 2010 13:40:20 -0000
+X-List-Received-Date: Sat, 06 Mar 2010 13:52:24 -0000
 
 
---------------Boundary-00=_EN4VO2Q1VA4000000000
+--------------Boundary-00=_D75VFQR2QL8000000000
 Content-Type: Multipart/Alternative;
-  boundary="------------Boundary-00=_EN4VJDU1VA4000000000"
+  boundary="------------Boundary-00=_D75VA0V2QL8000000000"
 
 
---------------Boundary-00=_EN4VJDU1VA4000000000
+--------------Boundary-00=_D75VA0V2QL8000000000
 Content-Type: Text/Plain;
   charset="iso-8859-1"
 Content-Transfer-Encoding: quoted-printable
 
 I want to open file in password.c by fopen command,=0D
-I add stdio.h to this file, But  grub does not  build and this error  bec=
-ome
-apparent:=0D
+I add stdio.h to this file, But  in buitting grub this error is appared:=0D
 <Fopen in password is not defined>
---------------Boundary-00=_EN4VJDU1VA4000000000
+--------------Boundary-00=_D75VA0V2QL8000000000
 Content-Type: Text/HTML;
   charset="iso-8859-1"
 Content-Transfer-Encoding: quoted-printable
@@ -105,11 +103,10 @@ idth=3D"100%">
 <TD style=3D"POSITION: relative; DIRECTION: ltr; FONT-SIZE: 12pt" id=3DIN=
 CREDITEXTREGION width=3D"100%">
 <DIV style=3D"PADDING-LEFT: 2px" id=3DINCREDI_TEXT_AREA>
-<DIV>I want to open file in password.c by fopen command,<BR>I add stdio.h=
- to this file, But&nbsp; grub does not&nbsp; build and this error&nbsp; b=
-ecome apparent:<BR>&lt;Fopen in password is not defined&gt;</DIV>
-<DIV>&nbsp;</DIV>
-<DIV>&nbsp;</DIV></DIV></TD></TR>
+<DIV>I want to open file in password.c by fopen command,</DIV>
+<DIV>I add stdio.h to this file, But&nbsp; in buitting grub&nbsp;this err=
+or&nbsp;is appared:</DIV>
+<DIV>&lt;Fopen in password is not defined&gt;</DIV></DIV></TD></TR>
 <TR>
 <TD id=3DINCREDIFOOTER width=3D"100%">
 <TABLE cellSpacing=3D0 cellPadding=3D0 width=3D"100%">
@@ -120,15 +117,15 @@ ecome apparent:<BR>&lt;Fopen in password is not defined&gt;</DIV>
 TABLE></TD></TR></TBODY></TABLE><SPAN id=3DIncrediStamp><A href=3D"http:/=
 /www.incredimail.com/?id=3D606430&amp;rui=3D124084639"><SPAN name=3D"imgC=
 ache" border=3D"0"><IMG border=3D0 alt=3D"FREE Animations for your email =
-- by IncrediMail! Click Here!" src=3D"cid:CD2F46A0-1CDD-4762-9B50-8F50708=
-0D783"></SPAN></A></SPAN></BODY></HTML>
---------------Boundary-00=_EN4VJDU1VA4000000000--
+- by IncrediMail! Click Here!" src=3D"cid:F9B2C2C2-D87D-430F-BB04-76E878D=
+042DD"></SPAN></A></SPAN></BODY></HTML>
+--------------Boundary-00=_D75VA0V2QL8000000000--
 
---------------Boundary-00=_EN4VO2Q1VA4000000000
+--------------Boundary-00=_D75VFQR2QL8000000000
 Content-Type: image/gif;
   name="stampa_girl_line_en.gif"
 Content-Transfer-Encoding: base64
-Content-ID: <CD2F46A0-1CDD-4762-9B50-8F507080D783>
+Content-ID: <F9B2C2C2-D87D-430F-BB04-76E878D042DD>
 
 R0lGODlh3AGMANUAAPb6/JCLqvaVHrkZTQEAAPI6X9iIT7JpYPmxmXWIxIUROax2i85OcmYPMcjV
 5tnZ2bjI3am30NB5FWt7trNmCyxQggAA/1lll9eQfFBcj5ZWYv3Os5Sm6HVzm4aY2AJFd+qhhvS6
@@ -946,7 +943,7 @@ G8BIC8uxXM7mfM7oHMiQbDlAC7GjHA+AnM7yPM/0DMXrXAX2m8/6vM/83M/+/M8AHdACPdAEXdAG
 fdAIndAKvdD9PM71/NAQHdH3zKviEM8RfdEYrc6/TNH1YNEZ/dEgrb0TzdHPEFEhfdIoDQA1SdL0
 EAFVQ6UwHdMyPdM0baVkEAQAOw==
 
---------------Boundary-00=_EN4VO2Q1VA4000000000--
+--------------Boundary-00=_D75VFQR2QL8000000000--
 
 
 
