@@ -1,37 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NoO3H-0008I8-Ee
-	for mharc-grub-devel@gnu.org; Sun, 07 Mar 2010 16:30:19 -0500
+	id 1NoO8f-00028C-3o
+	for mharc-grub-devel@gnu.org; Sun, 07 Mar 2010 16:35:53 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NoO3F-0008Ga-9L
-	for grub-devel@gnu.org; Sun, 07 Mar 2010 16:30:17 -0500
-Received: from [140.186.70.92] (port=42131 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NoO3D-0008Fq-P4
-	for grub-devel@gnu.org; Sun, 07 Mar 2010 16:30:16 -0500
+	id 1NoO8c-00027X-PU
+	for grub-devel@gnu.org; Sun, 07 Mar 2010 16:35:50 -0500
+Received: from [140.186.70.92] (port=51883 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NoO8a-00027O-E1
+	for grub-devel@gnu.org; Sun, 07 Mar 2010 16:35:50 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <colin@howarth.de>) id 1NoO3C-000507-Pe
-	for grub-devel@gnu.org; Sun, 07 Mar 2010 16:30:15 -0500
-Received: from moutng.kundenserver.de ([212.227.126.171]:49399)
+	(envelope-from <cjwatson@ubuntu.com>) id 1NoO8T-0005Y7-Tx
+	for grub-devel@gnu.org; Sun, 07 Mar 2010 16:35:48 -0500
+Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:41439)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <colin@howarth.de>) id 1NoO3C-000500-Ct
-	for grub-devel@gnu.org; Sun, 07 Mar 2010 16:30:14 -0500
-Received: from [192.168.0.5] (e181103008.adsl.alicedsl.de [85.181.103.8])
-	by mrelayeu.kundenserver.de (node=mreu2) with ESMTP (Nemesis)
-	id 0MJYJr-1NrOzQ2ahX-0032r6; Sun, 07 Mar 2010 22:30:12 +0100
-From: Colin Howarth <colin@howarth.de>
+	(envelope-from <cjwatson@ubuntu.com>) id 1NoO8T-0005Xp-OF
+	for grub-devel@gnu.org; Sun, 07 Mar 2010 16:35:41 -0500
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost03.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1NoO8R-0002Zf-Sc
+	for grub-devel@gnu.org; Sun, 07 Mar 2010 21:35:40 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) for grub-devel@gnu.org
+	id 1NoO8Q-0000C9-00; Sun, 07 Mar 2010 21:35:38 +0000
+Date: Sun, 7 Mar 2010 21:35:37 +0000
+From: Colin Watson <cjwatson@ubuntu.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Message-ID: <20100307213537.GW4409@riva.ucam.org>
+References: <0e64124582f7b0f75407b97a98fb788a.squirrel@linuxbsdos.com>
+MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 7 Mar 2010 22:30:12 +0100
-Message-Id: <50CB6C52-7E83-4423-9DF8-E4EB67E3B156@howarth.de>
-To: grub-devel@gnu.org
-Mime-Version: 1.0 (Apple Message framework v1077)
-X-Mailer: Apple Mail (2.1077)
-X-Provags-ID: V01U2FsdGVkX1+4tHwjQcTQncwaZhVaW3fDlnxHjQEZGXHvdkA
-	8B03cEiqOPrGltMmnslq7KBnvWmJA5F3lU2GR0ZjQK2LgE2MFF
-	t+bgV9/M77sIN6UDrft0A==
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-Subject: Problems compiling/running Grub 1.97.2 on Mac OS X 10.6.2 on intel
-	MacBook Pro
+Content-Disposition: inline
+In-Reply-To: <0e64124582f7b0f75407b97a98fb788a.squirrel@linuxbsdos.com>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost03-IP: [82.69.40.219]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: Grub-devel Digest, Vol 73, Issue 9
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,62 +46,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 07 Mar 2010 21:30:17 -0000
+X-List-Received-Date: Sun, 07 Mar 2010 21:35:51 -0000
 
-Hi,
+On Sun, Mar 07, 2010 at 01:34:15PM -0700, finid@linuxbsdos.com wrote:
+> "Encrypted password support, with a new utility `grub-mkpasswd-pbkdf2'."
+> 
+> Dose this mean that GRUB 1.98 now has support for password-protection (of
+> the bootloader), or is this something completely different?
 
-I've had a look at the archives, but it's not clear to me which problems =
-are current.
+1.97 had basic authentication support, but the password had to be in
+cleartext in grub.cfg.  1.98 permits encrypting the password in
+grub.cfg.  It's not hooked up for convenient use in grub-mkconfig yet,
+so will require some manual work.
 
-I do:
+For directions on use, see:
 
-./configure --with-platform=3Defi --target=3Di386
+  http://grub.enbug.org/Authentication
 
-(i386 instead of x86_64) because the FreeType libs (installed in =
-/usr/local/fink/lib/freetype219 are 32 bit libraries.
-
-
-
-Compilation nevertheless fails with:
-
-ld: warning: in /usr/local/fink/lib/libfreetype.dylib, file is not of =
-required architecture
-
-unless I insert liberal sprinklings of  " -arch i386 -m32 " in all the =
-CCFLAGS and LDFLAGS (in the Makefile).
-
-
-
-
-Then, when compilation succeeds, actually running
-
-./grub-mkimage -d . -o grub.efi part_gpt hfsplus fat ext2 normal sh =
-chain boot configfile linux
-
-also fails due to the "unknown" symbol _memcmp.
-
-memcmp IS in stdlib. But one of the flags set during the ./configure is =
-" -nostdlib "
-
-
-If I remove all "-nostdlib" from ./configure I get:
-
-checking whether target compiler is working... no
-configure: error: cannot compile for the target
-
-
-
-gcc is version 4.2.1 (Apple Inc. build 5646) (dot 1)
-
-
-
-
-Is there currently a working version for Mac OS X 10.6.2?
-
-
-Any pointers much appreciated!
-
-
-colin=
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
 
