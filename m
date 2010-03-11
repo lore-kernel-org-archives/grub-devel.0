@@ -1,48 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NpogM-0007x2-KX
-	for mharc-grub-devel@gnu.org; Thu, 11 Mar 2010 15:08:34 -0500
+	id 1NppIo-0002e5-9y
+	for mharc-grub-devel@gnu.org; Thu, 11 Mar 2010 15:48:18 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NpogK-0007se-An
-	for grub-devel@gnu.org; Thu, 11 Mar 2010 15:08:32 -0500
-Received: from [140.186.70.92] (port=58497 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NpogJ-0007qa-CI
-	for grub-devel@gnu.org; Thu, 11 Mar 2010 15:08:31 -0500
+	id 1NppIl-0002bn-TB
+	for grub-devel@gnu.org; Thu, 11 Mar 2010 15:48:16 -0500
+Received: from [140.186.70.92] (port=33731 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NppIi-0002Yr-ME
+	for grub-devel@gnu.org; Thu, 11 Mar 2010 15:48:15 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <Seth.Goldberg@Sun.COM>) id 1NpogI-0004zv-6d
-	for grub-devel@gnu.org; Thu, 11 Mar 2010 15:08:31 -0500
-Received: from sca-es-mail-2.sun.com ([192.18.43.133]:45847)
-	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <Seth.Goldberg@Sun.COM>) id 1NpogH-0004ze-Ub
-	for grub-devel@gnu.org; Thu, 11 Mar 2010 15:08:30 -0500
-Received: from fe-sfbay-10.sun.com ([192.18.43.129])
-	by sca-es-mail-2.sun.com (8.13.7+Sun/8.12.9) with ESMTP id
-	o2BK8RP3022906
-	for <grub-devel@gnu.org>; Thu, 11 Mar 2010 12:08:27 -0800 (PST)
-MIME-version: 1.0
-Content-transfer-encoding: 7BIT
-Content-type: TEXT/PLAIN; CHARSET=US-ASCII; format=flowed
-Received: from conversion-daemon.fe-sfbay-10.sun.com by fe-sfbay-10.sun.com
-	(Sun Java(tm) System Messaging Server 7u2-7.04 64bit (built Jul 2
-	2009))
-	id <0KZ400D00VKLNW00@fe-sfbay-10.sun.com> for grub-devel@gnu.org; Thu,
-	11 Mar 2010 12:08:27 -0800 (PST)
-Received: from bergsoft ([unknown] [129.153.3.87])
-	by fe-sfbay-10.sun.com (Sun Java(tm) System Messaging Server 7u2-7.04
-	64bit (built Jul 2 2009)) with ESMTPSA id
-	<0KZ400F88VXRRBD0@fe-sfbay-10.sun.com> for
-	grub-devel@gnu.org; Thu, 11 Mar 2010 12:08:16 -0800 (PST)
-Date: Thu, 11 Mar 2010 12:07:57 -0800 (PST)
-From: Seth Goldberg <Seth.Goldberg@Sun.COM>
-In-reply-to: <4B994CCA.4010908@isaac.cedarswampstudios.org>
-Sender: Seth.Goldberg@Sun.COM
-X-X-Sender: sethg@bergsoft.local
+	(envelope-from <tg@herc.mirbsd.org>) id 1NppIh-0000Bp-OW
+	for grub-devel@gnu.org; Thu, 11 Mar 2010 15:48:12 -0500
+Received: from static-87-79-237-121.netcologne.de ([87.79.237.121]:9418
+	helo=herc.mirbsd.org) by eggs.gnu.org with esmtp (Exim 4.69)
+	(envelope-from <tg@herc.mirbsd.org>) id 1NppIh-0000Ax-BR
+	for grub-devel@gnu.org; Thu, 11 Mar 2010 15:48:11 -0500
+Received: from herc.mirbsd.org (tg@localhost [IPv6:::1])
+	by herc.mirbsd.org (8.14.3/8.14.3) with ESMTP id o2BKdrCX021463
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NO)
+	for <grub-devel@gnu.org>; Thu, 11 Mar 2010 20:39:56 GMT
+Received: (from tg@localhost)
+	by herc.mirbsd.org (8.14.3/8.14.3/Submit) id o2BKdqk8026081;
+	Thu, 11 Mar 2010 20:39:52 GMT
+Received: by S/MIME Plugin for MirBSD 10 Kv#10uAB-20091226 i386;
+	Thu Mar 11 20:39:51 UTC 2010
+Date: Thu, 11 Mar 2010 20:39:51 +0000 (UTC)
+From: Thorsten Glaser <tg@mirbsd.org>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-id: <alpine.GSO.2.00.1003111207110.108853@oretfbsg.ybpny>
-References: <3c6a49541003110643y505bb8bdn187e1883c044e23f@mail.gmail.com>
-	<4B994CCA.4010908@isaac.cedarswampstudios.org>
-User-Agent: Alpine 2.00 (GSO 1167 2008-08-23)
-X-detected-operating-system: by eggs.gnu.org: Solaris 10 (beta)
-Subject: Re: [patch] search for partition using GPT GUID
+In-Reply-To: <20100311145615.GD23806@riva.ucam.org>
+Message-ID: <Pine.BSM.4.64L.1003112039041.30877@herc.mirbsd.org>
+References: <3c6a49541003110620q186fca42ka92b66380598194f@mail.gmail.com>
+	<20100311145615.GD23806@riva.ucam.org>
+X-Message-Flag: Your mailer is broken. Get an update at
+	http://www.washington.edu/pine/getpine/pcpine.html for free.
+MIME-Version: 1.0
+Content-Type: TEXT/PLAIN; charset=US-ASCII
+X-detected-operating-system: by eggs.gnu.org: OpenBSD 3.0-3.9
+Subject: Re: GIT mirror of BZR repo
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,45 +48,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 11 Mar 2010 20:08:32 -0000
+X-List-Received-Date: Thu, 11 Mar 2010 20:48:16 -0000
 
+Hi,
 
-  If this is to be supported, I highly recommend a GRUB2 commands that allows 
-the dumping of the current GPT partitions and their GUIDs so that if one needs 
-to "look up" the GUID of a partition whose index is known they can do that 
-without booting an OS (if one is even bootable!).
+AFAIK, Roland Mas from FusionForge is currently working on bzr-git,
+which would provide access to a bzr repo via git transports.
 
-  --S
-
-Quoting Isaac Dupree, who wrote the following on Thu, 11 Mar 2010:
-
-> On 03/11/10 09:43, KESHAV P.R. wrote:
->> GPT GUID is one of the best FILESYSTEM-INDEPENDENT way of uniquely
->> identifying a partition.
->
-> I am not sure if Linux supports gpt-uuids (I didn't find any hints of it via 
-> google!), but this sounds like it could be great news for Linux encrypted 
-> swap -- the current enc-swap recommendations destroy the partition contents 
-> on every boot, with a new random encryption-key and new `mkswap` inside it, 
-> so you have to refer to it like /dev/sda5.  And then "/dev/sda5" partition 
-> gets destroyed on every boot, so the failure mode for wrong-partition is even 
-> worse than normal.  But with a UUID stored outside the partition, it would be 
-> more possible to uniquely identify that partition.  (Or a different 
-> encrypted-swap format, but no one seems interested in doing that :-( )
->
->> Maybe even the GPT Disk GUID can be used to reference a
->> GPT disk (instead of confusion over whether it is (hd1) or (hd2) and
->> so on.
->
-> oh, interesting, that could perhaps be nice for something
->
-> -Isaac
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+bye,
+//mirabilos
+-- 
+FWIW, I'm quite impressed with mksh interactively. I thought it was much
+*much* more bare bones. But it turns out it beats the living hell out of
+ksh93 in that respect. I'd even consider it for my daily use if I hadn't
+wasted half my life on my zsh setup. :-) -- Frank Terbeck in #!/bin/mksh
 
 
