@@ -1,42 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Npkev-0002gB-8q
-	for mharc-grub-devel@gnu.org; Thu, 11 Mar 2010 10:50:49 -0500
+	id 1Npl4z-0003wo-2Z
+	for mharc-grub-devel@gnu.org; Thu, 11 Mar 2010 11:17:45 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Npket-0002e8-5q
-	for grub-devel@gnu.org; Thu, 11 Mar 2010 10:50:47 -0500
-Received: from [140.186.70.92] (port=37916 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Npker-0002d6-Vu
-	for grub-devel@gnu.org; Thu, 11 Mar 2010 10:50:46 -0500
+	id 1Npl4y-0003wD-6e
+	for grub-devel@gnu.org; Thu, 11 Mar 2010 11:17:44 -0500
+Received: from [140.186.70.92] (port=44005 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Npl4w-0003va-V4
+	for grub-devel@gnu.org; Thu, 11 Mar 2010 11:17:43 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <skodabenz@gmail.com>) id 1Npkeq-0002jd-AT
-	for grub-devel@gnu.org; Thu, 11 Mar 2010 10:50:45 -0500
-Received: from mail-bw0-f219.google.com ([209.85.218.219]:40345)
+	(envelope-from <cjwatson@ubuntu.com>) id 1Npl4v-0005ZI-SZ
+	for grub-devel@gnu.org; Thu, 11 Mar 2010 11:17:42 -0500
+Received: from smarthost01.mail.zen.net.uk ([212.23.3.140]:44489)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <skodabenz@gmail.com>) id 1Npkeq-0002jV-4z
-	for grub-devel@gnu.org; Thu, 11 Mar 2010 10:50:44 -0500
-Received: by bwz19 with SMTP id 19so164125bwz.26
-	for <grub-devel@gnu.org>; Thu, 11 Mar 2010 07:50:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:date:message-id:subject
-	:from:to:content-type;
-	bh=NkZgXzqZkfBXK3P7a9ZDg4w8mCuVccw1WPx5FZFLPeY=;
-	b=WJlbZ0yoaitEDqB6LadplEGq4CESUXLLrna8UEgFZOKAIXbQECTbH4Gvx+/lfQB+JO
-	+vtzJRfMO4pbz/dlP6CH/ujF4rg115kIWL/vYBF7Jb5lMaW/Ewkblp5KL5kVP+XhmOLD
-	RMB5zvZ14M4xKiK434ab7475mNOIpjiLOdxLI=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:date:message-id:subject:from:to:content-type;
-	b=G21ORzTzlzkGeGq2xGLqtm1/IZpmoS8lzqsr1VN7apY8Aj+K8xZYESjgRJ3SSrbNlV
-	mCsYXhKf8pEUGLBASGZUucrRp0FxrNTdQ/xmJcnVJCksW9RytE+Ke43j4btkwADlQn2q
-	7xK19cPeeZyjbyB8n15p+hqEGMkioYyvU6WnY=
+	(envelope-from <cjwatson@ubuntu.com>) id 1Npl4v-0005Z9-Ny
+	for grub-devel@gnu.org; Thu, 11 Mar 2010 11:17:41 -0500
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost01.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1Npl4u-0000ik-E4
+	for grub-devel@gnu.org; Thu, 11 Mar 2010 16:17:40 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) for grub-devel@gnu.org
+	id 1Npl4t-0003cz-00; Thu, 11 Mar 2010 16:17:39 +0000
+Date: Thu, 11 Mar 2010 16:17:38 +0000
+From: Colin Watson <cjwatson@ubuntu.com>
+To: grub-devel@gnu.org
+Message-ID: <20100311161738.GE23806@riva.ucam.org>
+References: <3c6a49541003110750l149cee72uc06103fa03c67254@mail.gmail.com>
 MIME-Version: 1.0
-Received: by 10.204.34.131 with SMTP id l3mr466080bkd.36.1268322642705; Thu, 
-	11 Mar 2010 07:50:42 -0800 (PST)
-Date: Thu, 11 Mar 2010 21:20:42 +0530
-Message-ID: <3c6a49541003110750l149cee72uc06103fa03c67254@mail.gmail.com>
-From: "KESHAV P.R." <skodabenz@gmail.com>
-To: grub-devel <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <3c6a49541003110750l149cee72uc06103fa03c67254@mail.gmail.com>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost01-IP: [82.69.40.219]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
 Subject: Re: GIT mirror of BZR repo
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -50,52 +46,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 11 Mar 2010 15:50:47 -0000
+X-List-Received-Date: Thu, 11 Mar 2010 16:17:44 -0000
 
-I changed .bzr/branch/branch.conf
+On Thu, Mar 11, 2010 at 09:20:42PM +0530, KESHAV P.R. wrote:
+> I changed .bzr/branch/branch.conf
+> 
+> parent_location = http://bzr.savannah.gnu.org/r/grub/trunk/grub/
+> 
+> to
+> 
+> parent_location = https://code.launchpad.net/~vcs-imports/grub/grub2-bzr
 
-parent_location = http://bzr.savannah.gnu.org/r/grub/trunk/grub/
+bzr+ssh://bazaar.launchpad.net/~vcs-imports/grub/grub2-bzr
 
-to
-
-parent_location = https://code.launchpad.net/~vcs-imports/grub/grub2-bzr
-
-Response time is faster but the amount of data downloaded is way too
-much for the size of the patch, downloaded 2100 KB for updating from
-rev 2250 to 2251. I use bzr only for grub2 repo. If u guys have any
-plans for a git repo (or mirror) , I will be glad to change over to
-it.
-
-What exactly is bzr downloading in this 2100 KB apart from this patch ?
-
-[keshav@keshav-laptop grub2_BZR]$ bzr diff -r2250..2251
-=== modified file 'ChangeLog'
---- ChangeLog	2010-03-07 22:02:13 +0000
-+++ ChangeLog	2010-03-08 22:20:02 +0000
-@@ -1,3 +1,8 @@
-+2010-03-08  Matt Kraai  <kraai@ftbfs.org>
-+
-+	* util/i386/pc/grub-setup.c (setup): Fix a grammatical error (Debian
-+	bug #559005).
-+
- 2010-03-07  Vladimir Serbinenko  <phcoder@gmail.com>
-
- 	* genmoddep.awk: Output all missing symbols and not only first.
-
-=== modified file 'util/i386/pc/grub-setup.c'
---- util/i386/pc/grub-setup.c	2010-01-16 00:39:14 +0000
-+++ util/i386/pc/grub-setup.c	2010-03-08 22:20:02 +0000
-@@ -418,7 +418,7 @@
-
-   grub_util_warn (_("Embedding is not possible.  GRUB can only be
-installed in this "
- 		    "setup by using blocklists.  However, blocklists are UNRELIABLE and "
--		    "its use is discouraged."));
-+		    "their use is discouraged."));
-   if (! force)
-     grub_util_error (_("if you really want blocklists, use --force"));
-
-
-[keshav@keshav-laptop grub2_BZR]$
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
 
