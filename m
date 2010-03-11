@@ -1,39 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NplZM-0001yO-Kk
-	for mharc-grub-devel@gnu.org; Thu, 11 Mar 2010 11:49:08 -0500
+	id 1NpmDp-0000XY-Eg
+	for mharc-grub-devel@gnu.org; Thu, 11 Mar 2010 12:30:57 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NplZI-0001vD-U7
-	for grub-devel@gnu.org; Thu, 11 Mar 2010 11:49:05 -0500
-Received: from [140.186.70.92] (port=41387 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NplZH-0001Vk-VS
-	for grub-devel@gnu.org; Thu, 11 Mar 2010 11:49:04 -0500
+	id 1NpmDn-0000Ux-7h
+	for grub-devel@gnu.org; Thu, 11 Mar 2010 12:30:55 -0500
+Received: from [140.186.70.92] (port=53728 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NpmDm-0000Ta-0r
+	for grub-devel@gnu.org; Thu, 11 Mar 2010 12:30:54 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <cjwatson@ubuntu.com>) id 1NplLC-0007cQ-2H
-	for grub-devel@gnu.org; Thu, 11 Mar 2010 11:34:30 -0500
-Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:36902)
+	(envelope-from <skodabenz@gmail.com>) id 1NpmDl-0005Rd-4w
+	for grub-devel@gnu.org; Thu, 11 Mar 2010 12:30:53 -0500
+Received: from mail-bw0-f219.google.com ([209.85.218.219]:59905)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <cjwatson@ubuntu.com>) id 1NplLB-0007cM-Tv
-	for grub-devel@gnu.org; Thu, 11 Mar 2010 11:34:30 -0500
-Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost03.mail.zen.net.uk with esmtp (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>) id 1NplLA-0001CM-Fw
-	for grub-devel@gnu.org; Thu, 11 Mar 2010 16:34:28 +0000
-Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
-	(Debian)) for grub-devel@gnu.org
-	id 1NplL9-0003ln-00; Thu, 11 Mar 2010 16:34:27 +0000
-Date: Thu, 11 Mar 2010 16:34:27 +0000
-From: Colin Watson <cjwatson@ubuntu.com>
-To: grub-devel@gnu.org
-Message-ID: <20100311163427.GA14356@riva.ucam.org>
-References: <3c6a49541003110750l149cee72uc06103fa03c67254@mail.gmail.com>
-	<20100311161738.GE23806@riva.ucam.org>
+	(envelope-from <skodabenz@gmail.com>) id 1NpmDk-0005RX-Uq
+	for grub-devel@gnu.org; Thu, 11 Mar 2010 12:30:53 -0500
+Received: by bwz19 with SMTP id 19so271600bwz.26
+	for <grub-devel@gnu.org>; Thu, 11 Mar 2010 09:30:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:date:message-id:subject
+	:from:to:content-type;
+	bh=VJWylOOpXThb4vAWuGP8vn2MNzESdWFdDOlJOLP3wm4=;
+	b=vcKo3A8ZPblU2NG52gam52VbpLjkyWbtL68ef8vebrjzJLBNlaTTQOJMCYqshHWWqp
+	a7pwwBp+aOU85c2QBBIElK2xvJL00JkInNUrr0vI2vKDx3FJfRyyWyBdMpSnLME/Xd40
+	orbcR0pVb5uMkyo67Q8HyzHM5MgtNco3gVirs=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	b=ffp5ru0GZ7mA1CS2f+icEjD0mrtcA86AnQe+CMNYJk2zeZCCkNkHPY5n5VFaPwV92D
+	lb45jzEseZYxvpn+Udgzieo02i2sxt/f6UKPqU1aSrrhiwHrK7ndpogz+cJIQBRPIhYM
+	CZSmEnz1evwBRCkmA5ySNX3GJY5s03bhKAra0=
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20100311161738.GE23806@riva.ucam.org>
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Originating-Smarthost03-IP: [82.69.40.219]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Received: by 10.204.141.156 with SMTP id m28mr3959167bku.207.1268328651922; 
+	Thu, 11 Mar 2010 09:30:51 -0800 (PST)
+Date: Thu, 11 Mar 2010 23:00:51 +0530
+Message-ID: <3c6a49541003110930x2aa419fex92bd5a396e36f79a@mail.gmail.com>
+From: "KESHAV P.R." <skodabenz@gmail.com>
+To: grub-devel <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: GIT mirror of BZR repo
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -47,31 +50,10 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 11 Mar 2010 16:49:05 -0000
+X-List-Received-Date: Thu, 11 Mar 2010 17:30:55 -0000
 
-On Thu, Mar 11, 2010 at 04:17:38PM +0000, Colin Watson wrote:
-> On Thu, Mar 11, 2010 at 09:20:42PM +0530, KESHAV P.R. wrote:
-> > I changed .bzr/branch/branch.conf
-> > 
-> > parent_location = http://bzr.savannah.gnu.org/r/grub/trunk/grub/
-> > 
-> > to
-> > 
-> > parent_location = https://code.launchpad.net/~vcs-imports/grub/grub2-bzr
-> 
-> bzr+ssh://bazaar.launchpad.net/~vcs-imports/grub/grub2-bzr
-
-Actually, forget that, since that requires authentication.  Run this
-command instead of editing .bzr/branch/branch.conf by hand:
-
-  bzr pull --remember lp:grub/grub2
-
-If you have further queries about file transfer sizes, please ask a
-mailing list or IRC channel specific to Bazaar; it is free software, and
-like all software no doubt it can and should be improved.  This is not
-the right place to ask about the fine details.
-
--- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+Thanks for the commands. It works faster now. Please include
+grub-extras also ( http://bzr.savannah.gnu.org/r/grub-extras/ ) in
+launchpad.
 
 
