@@ -1,38 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Nq3Hz-0005HJ-6P
-	for mharc-grub-devel@gnu.org; Fri, 12 Mar 2010 06:44:23 -0500
+	id 1Nq3QB-0001o1-6G
+	for mharc-grub-devel@gnu.org; Fri, 12 Mar 2010 06:52:51 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Nq3Hw-0005G1-6C
-	for grub-devel@gnu.org; Fri, 12 Mar 2010 06:44:20 -0500
-Received: from [140.186.70.92] (port=43133 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Nq3Hu-0005FA-Bp
-	for grub-devel@gnu.org; Fri, 12 Mar 2010 06:44:18 -0500
+	id 1Nq3Q9-0001nt-Px
+	for grub-devel@gnu.org; Fri, 12 Mar 2010 06:52:49 -0500
+Received: from [140.186.70.92] (port=35871 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Nq3Q9-0001nl-27
+	for grub-devel@gnu.org; Fri, 12 Mar 2010 06:52:49 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <skodabenz@gmail.com>) id 1Nq3Ht-0001kM-BN
-	for grub-devel@gnu.org; Fri, 12 Mar 2010 06:44:18 -0500
-Received: from mail-bw0-f219.google.com ([209.85.218.219]:60857)
+	(envelope-from <skodabenz@gmail.com>) id 1Nq3Q8-0002Te-2x
+	for grub-devel@gnu.org; Fri, 12 Mar 2010 06:52:48 -0500
+Received: from mail-bw0-f219.google.com ([209.85.218.219]:46424)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <skodabenz@gmail.com>) id 1Nq3Ht-0001kB-4N
-	for grub-devel@gnu.org; Fri, 12 Mar 2010 06:44:17 -0500
-Received: by bwz19 with SMTP id 19so994434bwz.26
-	for <grub-devel@gnu.org>; Fri, 12 Mar 2010 03:44:15 -0800 (PST)
+	(envelope-from <skodabenz@gmail.com>) id 1Nq3Q7-0002Ta-St
+	for grub-devel@gnu.org; Fri, 12 Mar 2010 06:52:48 -0500
+Received: by bwz19 with SMTP id 19so1000463bwz.26
+	for <grub-devel@gnu.org>; Fri, 12 Mar 2010 03:52:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:date:message-id:subject
 	:from:to:content-type;
 	bh=1p18v5REphiPe+kMcA8GElIV4HHnLUxKIQWrFbm9KpM=;
-	b=jQx4gtejPoVLhMn8CyIhpOGCmg7GxOf58Q7WW/pORgAb9/Z0N/tfHhN5XacyzaVxK0
-	etME6segf1Ofa3yxY/AOHI9M5IRchVEgmhdZshoYcgNYN8HiO9+SU6KBUS1PiWi8FztT
-	lcIPiR8PZb1jsKvImah6NhdJP+Ivehgn6WoqI=
+	b=t1P6VGHFWfBtzcqZXhRslQJmX3zRXs4eqN66yeh747nBvveImot0SpD2HNrmH5wao9
+	oZ32zFd2Qo7OQtTD9cJsvt6ARgMPNBrhn+24/G+Hz0S4uXFmTFWfkT+5g4PC4hpPSGSK
+	uU/+xxWb7N9DEP5BW1fT0lz9eJ0PPgZ5Z0cBw=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:date:message-id:subject:from:to:content-type;
-	b=YMoLIkYgEqzJrUQ6rAkmgsZRokY7xeTZAgbAuH9m01/t+lfSxSq/wdpbXBkaE5yxJA
-	sBFaFgAQmRRv3nUnZI0+G0dEQ4k6GODHugAq3bJUe6fcha7wXM5iqsXjdvhc/sxHljrN
-	SSi/hWDpUzN9cIV08D+KuFZjthN3oG/3tRJ9Y=
+	b=MsdbfWUZtHMBSwbnoQOM5mHuSwChuYVjUMUzfQ7j91Vm9mAgdm/aeSTTMF2woaTBGq
+	BH0Oqlrnb/Cy8ZwzoEskNwkTyYU6cWX0mnprav4M94shxglnx3AyeO2yU3NzZDgGdimY
+	GYPWXamQtkSZgYxnpxoSTIpi242Ug/QUqvNW8=
 MIME-Version: 1.0
-Received: by 10.204.33.16 with SMTP id f16mr1174578bkd.11.1268394255775; Fri, 
-	12 Mar 2010 03:44:15 -0800 (PST)
-Date: Fri, 12 Mar 2010 17:14:15 +0530
-Message-ID: <3c6a49541003120344w6afebd17v7bc3869e3933805@mail.gmail.com>
+Received: by 10.204.144.156 with SMTP id z28mr870046bku.188.1268394766367; 
+	Fri, 12 Mar 2010 03:52:46 -0800 (PST)
+Date: Fri, 12 Mar 2010 17:22:46 +0530
+Message-ID: <3c6a49541003120352s54150befn209b16817af351a0@mail.gmail.com>
 From: "KESHAV P.R." <skodabenz@gmail.com>
 To: grub-devel <grub-devel@gnu.org>
 Content-Type: text/plain; charset=UTF-8
@@ -50,7 +50,7 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 12 Mar 2010 11:44:20 -0000
+X-List-Received-Date: Fri, 12 Mar 2010 11:52:50 -0000
 
 My mail is actually a reply to the request for a use case from grub2
 developers for for the gpt_guid.diff patch ( patch -
