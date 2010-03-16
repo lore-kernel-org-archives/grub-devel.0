@@ -1,43 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NrW9L-0007Iy-3U
-	for mharc-grub-devel@gnu.org; Tue, 16 Mar 2010 08:45:31 -0400
+	id 1NrY1H-0004G6-5Q
+	for mharc-grub-devel@gnu.org; Tue, 16 Mar 2010 10:45:19 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NrW9J-0007Hx-OP
-	for grub-devel@gnu.org; Tue, 16 Mar 2010 08:45:29 -0400
-Received: from [140.186.70.92] (port=39133 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NrW9I-0007GX-2Z
-	for grub-devel@gnu.org; Tue, 16 Mar 2010 08:45:29 -0400
+	id 1NrY1C-0004F4-VL
+	for grub-devel@gnu.org; Tue, 16 Mar 2010 10:45:15 -0400
+Received: from [140.186.70.92] (port=58576 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NrY15-0004CI-9O
+	for grub-devel@gnu.org; Tue, 16 Mar 2010 10:45:14 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <deepak.vankadaru@gmail.com>) id 1NrW9G-00032U-VE
-	for grub-devel@gnu.org; Tue, 16 Mar 2010 08:45:28 -0400
-Received: from mail-iw0-f175.google.com ([209.85.223.175]:54953)
+	(envelope-from <gregoire.sutre@gmail.com>) id 1NrY12-0002T8-D4
+	for grub-devel@gnu.org; Tue, 16 Mar 2010 10:45:06 -0400
+Received: from mail-bw0-f211.google.com ([209.85.218.211]:42860)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <deepak.vankadaru@gmail.com>) id 1NrW9G-00032B-Qp
-	for grub-devel@gnu.org; Tue, 16 Mar 2010 08:45:26 -0400
-Received: by iwn5 with SMTP id 5so959305iwn.24
-	for <grub-devel@gnu.org>; Tue, 16 Mar 2010 05:45:25 -0700 (PDT)
+	(envelope-from <gregoire.sutre@gmail.com>) id 1NrY12-0002Sk-3Z
+	for grub-devel@gnu.org; Tue, 16 Mar 2010 10:45:04 -0400
+Received: by bwz3 with SMTP id 3so12227bwz.9
+	for <grub-devel@gnu.org>; Tue, 16 Mar 2010 07:45:01 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:from:date:message-id
-	:subject:to:content-type;
-	bh=DWcdnH+qrmG/QmYWLkos2Wq8dGVlxKUSzpna7EilroM=;
-	b=BMswcTRbLPjEWicFNj21BDTLNZr5jXgviXvwC7GUJsAo4l7RDKnLvmbIio94vAYlzO
-	CRXNfWiav9H61051RDZMNs0XbDrUtwjyGLLNwdUMM6EVGzoIf3LrmaJTJQYqN8QBYVyZ
-	SzG8H0cxECSvXWclWVcBf42Pt/NdbTKebxcv4=
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:content-type;
+	bh=2ZpgKDh++J87ee7XHLA503tAqDcYwtGEsYYYc5zmayo=;
+	b=S+4YpLn/QYUcaOK1Q3Wlpy92LnsFKHbAJgPj9izUbRu7gY7tYQgjiE9TucTAiA5vkl
+	Qdcc9AqW+jPd2FzIg7KjMrkSwKRHshRNFAi4sSBc5bc+a7Z40Zr/Wwm98CzzRYvkdNH2
+	ZdNMkUrYIqZrz4lke1/H04KjLAeb60jaoDAFg=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:from:date:message-id:subject:to:content-type;
-	b=h2SLVUlTGCYL5KRcqyn76wsYpC9fW/VTlJeyqKqDAK+nPZpH1I37MlV5bpDxGD96OI
-	6+eiKJ/n3rrYAcXK4MMDziCdjJfjRTxOCg+SFmb+gEIew6eqHGXrlOjeBqr4v9z3RVXn
-	BzhkM2o+erXK0557RcMo9rBSAYoX+EvS//xYg=
+	h=message-id:date:from:user-agent:mime-version:to:subject
+	:content-type;
+	b=lYcFz6YPznTn7B20kcZjYK/T5IEtxT404n1yjHSg+Tg00n9w9F+ueKAClL0lqnHSeV
+	ILIoO8/KxpOPdBxBwUyrGpqR9xiRpMADsOHZXKprabkMbHlYwXGrIIMC9HZG+maURUsc
+	TuSsGsavjEpzRUMp2cwoa4zYMSzjvho5/jh4A=
+Received: by 10.204.21.197 with SMTP id k5mr17090bkb.28.1268750684807;
+	Tue, 16 Mar 2010 07:44:44 -0700 (PDT)
+Received: from [147.210.129.1] (laptop-147-210-129-1.labri.fr [147.210.129.1])
+	by mx.google.com with ESMTPS id
+	x16sm26297481bku.11.2010.03.16.07.44.41
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Tue, 16 Mar 2010 07:44:41 -0700 (PDT)
+Message-ID: <4B9F9977.1040904@gmail.com>
+Date: Tue, 16 Mar 2010 15:45:11 +0100
+From: =?ISO-8859-1?Q?Gr=E9goire_Sutre?= <gregoire.sutre@gmail.com>
+User-Agent: Thunderbird 2.0.0.23 (X11/20091027)
 MIME-Version: 1.0
-Received: by 10.231.147.18 with SMTP id j18mr597314ibv.82.1268743525288; Tue, 
-	16 Mar 2010 05:45:25 -0700 (PDT)
-From: Deepak Vankadaru <deepak.vankadaru@gmail.com>
-Date: Tue, 16 Mar 2010 18:15:05 +0530
-Message-ID: <affa79921003160545k33c4403dg1845774c154bf453@mail.gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary=001485ec0e5822ccec0481ea5fbf
+Content-Type: multipart/mixed; boundary="------------040700030207080906010401"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: [PATCH] support for "elif" in grub script
+Subject: [PATCH] Lexer sed post-processing instead of pragmas 
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,107 +57,92 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 16 Mar 2010 12:45:30 -0000
+X-List-Received-Date: Tue, 16 Mar 2010 14:45:16 -0000
 
---001485ec0e5822ccec0481ea5fbf
-Content-Type: multipart/alternative; boundary=001485ec0e5822cce30481ea5fbd
+This is a multi-part message in MIME format.
+--------------040700030207080906010401
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 8bit
 
---001485ec0e5822cce30481ea5fbd
-Content-Type: text/plain; charset=ISO-8859-1
+Hi,
 
-Hi
+The lexer code in script/yylex.l uses pragmas that are not supported by
+gcc < 4.2.  However, without these pragmas, the build fails because of
+warnings in the lexer code generated by flex (recall that some targets
+are built with -Werror by default).
 
-This is my patch submission after a while. I have submitted fixes for
-grub_printf in the past, which is still pending on merge conflicts.
+I've discussed this issue with sethmeisterg on irc.  Of course, dropping
+compatibility with gcc 4.1.3 is a possible solution, but we believe that
+a better alternative would be to modify the generated lexer so that it
+does not trigger any warning.
 
-Attached patch contains changes on top of "for-loops" branch to support
-"elif" construct in grub script. Please review and let me know if anything
-else needs to be done to get this comitted.
+There are already some sed commands in conf/common.rmk that remove
+#includes from the generated lexer.  The attached patch extends the sed
+post-processing of the lexer to get rid of the warnings, and removes the
+pragmas.  This way, grub can still be compiled with gcc 4.1.3 (which is
+the current required version in INSTALL).
 
-Thanks
-Deepak
+The patch also replaces the non-portable -i sed option with temporary
+files.
 
---001485ec0e5822cce30481ea5fbd
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
+Thanks for your comments,
 
-Hi<br><br>This is my patch submission after a while. I have submitted fixes=
- for grub_printf in the past, which is still pending on merge conflicts.<br=
-><br>Attached patch contains changes on top of &quot;for-loops&quot; branch=
- to support &quot;elif&quot; construct in grub script. Please review and le=
-t me know if anything else needs to be done to get this comitted. <br>
+Grégoire
 
-<br>Thanks<br>Deepak<br><br>
 
---001485ec0e5822cce30481ea5fbd--
---001485ec0e5822ccec0481ea5fbf
-Content-Type: application/octet-stream; name="elif.diff"
-Content-Disposition: attachment; filename="elif.diff"
-Content-Transfer-Encoding: base64
-X-Attachment-Id: f_g6up2tj00
+--------------040700030207080906010401
+Content-Type: text/x-patch;
+ name="lexer_no_pragma.diff"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline;
+ filename="lexer_no_pragma.diff"
 
-PT09IG1vZGlmaWVkIGZpbGUgJ2NvbmYvdGVzdHMucm1rJwotLS0gY29uZi90ZXN0cy5ybWsJMjAx
-MC0wMS0yMyAwNTozMzo0MSArMDAwMAorKysgY29uZi90ZXN0cy5ybWsJMjAxMC0wMy0xNiAxMTo1
-Njo1MyArMDAwMApAQCAtNTMsNiArNTMsOSBAQAogY2hlY2tfU0NSSVBUUyArPSBncnViX3Njcmlw
-dF9mb3IxCiBncnViX3NjcmlwdF9mb3IxX1NPVVJDRVMgPSB0ZXN0cy9ncnViX3NjcmlwdF9mb3Ix
-LmluCiAKK2NoZWNrX1NDUklQVFMgKz0gZ3J1Yl9zY3JpcHRfaWYKK2dydWJfc2NyaXB0X2lmX1NP
-VVJDRVMgPSB0ZXN0cy9ncnViX3NjcmlwdF9pZi5pbgorCiAjIExpc3Qgb2YgdGVzdHMgdG8gZXhl
-Y3V0ZSBvbiAibWFrZSBjaGVjayIKICMgU0NSSVBURURfVEVTVFMgICAgPSBleGFtcGxlX3Njcmlw
-dGVkX3Rlc3QKICMgU0NSSVBURURfVEVTVFMgICArPSBleGFtcGxlX2dydWJfc2NyaXB0X3Rlc3QK
-QEAgLTYzLDYgKzY2LDcgQEAKIFNDUklQVEVEX1RFU1RTICs9IGdydWJfc2NyaXB0X2VjaG9fa2V5
-d29yZHMKIFNDUklQVEVEX1RFU1RTICs9IGdydWJfc2NyaXB0X3ZhcnMxCiBTQ1JJUFRFRF9URVNU
-UyArPSBncnViX3NjcmlwdF9mb3IxCitTQ1JJUFRFRF9URVNUUyArPSBncnViX3NjcmlwdF9pZgog
-CiAjIGRlcGVuZGVuY2llcyBiZXR3ZWVuIHRlc3RzIGFuZCB0ZXN0aW5nLXRvb2xzCiAkKFNDUklQ
-VEVEX1RFU1RTKTogZ3J1Yi1zaGVsbCBncnViLXNoZWxsLXRlc3RlcgoKPT09IG1vZGlmaWVkIGZp
-bGUgJ3NjcmlwdC9wYXJzZXIueScKLS0tIHNjcmlwdC9wYXJzZXIueQkyMDEwLTAxLTIzIDA1OjMz
-OjQxICswMDAwCisrKyBzY3JpcHQvcGFyc2VyLnkJMjAxMC0wMy0xNiAxMjoxNjo1NSArMDAwMApA
-QCAtNzYsNyArNzYsNyBAQAogJXRva2VuIDxhcmc+IEdSVUJfUEFSU0VSX1RPS0VOX1dPUkQgICAg
-ICAid29yZCIKIAogJXR5cGUgPGFyZ2xpc3Q+IHdvcmQgYXJndW1lbnQgYXJndW1lbnRzMCBhcmd1
-bWVudHMxCi0ldHlwZSA8Y21kPiBzY3JpcHRfaW5pdCBzY3JpcHQgZ3J1YmNtZCBpZmNtZCBmb3Jj
-bWQgY29tbWFuZAorJXR5cGUgPGNtZD4gc2NyaXB0X2luaXQgc2NyaXB0IGdydWJjbWQgaWZjbGF1
-c2UgaWZjbWQgZm9yY21kIGNvbW1hbmQKICV0eXBlIDxjbWQ+IGNvbW1hbmRzMSBtZW51ZW50cnkg
-c3RhdGVtZW50CiAKICVwdXJlLXBhcnNlcgpAQCAtMjI2LDE4ICsyMjYsMjggQEAKICAgICAgICAg
-ICAgfQogOwogCi1pZjogImlmIiB7IGdydWJfc2NyaXB0X2xleGVyX3JlZiAoc3RhdGUtPmxleGVy
-c3RhdGUpOyB9CitpZmNtZDogImlmIgorCXsKKwkgIGdydWJfc2NyaXB0X2xleGVyX3JlZiAoc3Rh
-dGUtPmxleGVyc3RhdGUpOworCX0KKwlpZmNsYXVzZSAiZmkiCisJeworCSAgJCQgPSAkMzsKKwkg
-IGdydWJfc2NyaXB0X2xleGVyX2RlcmVmIChzdGF0ZS0+bGV4ZXJzdGF0ZSk7CisJfQogOwotaWZj
-bWQ6IGlmIGNvbW1hbmRzMSBkZWxpbWl0ZXJzMSAidGhlbiIgY29tbWFuZHMxIGRlbGltaXRlcnMx
-ICJmaSIKLSAgICAgICB7Ci0gICAgICAgICAkJCA9IGdydWJfc2NyaXB0X2NyZWF0ZV9jbWRpZiAo
-c3RhdGUsICQyLCAkNSwgMCk7Ci0gICAgICAgICBncnViX3NjcmlwdF9sZXhlcl9kZXJlZiAoc3Rh
-dGUtPmxleGVyc3RhdGUpOwotICAgICAgIH0KLSAgICAgfCBpZiBjb21tYW5kczEgZGVsaW1pdGVy
-czEgInRoZW4iIGNvbW1hbmRzMSBkZWxpbWl0ZXJzMSAiZWxzZSIgY29tbWFuZHMxIGRlbGltaXRl
-cnMxICJmaSIKLSAgICAgICB7Ci0gICAgICAgICAkJCA9IGdydWJfc2NyaXB0X2NyZWF0ZV9jbWRp
-ZiAoc3RhdGUsICQyLCAkNSwgJDgpOwotICAgICAgICAgZ3J1Yl9zY3JpcHRfbGV4ZXJfZGVyZWYg
-KHN0YXRlLT5sZXhlcnN0YXRlKTsKLSAgICAgICB9CitpZmNsYXVzZTogY29tbWFuZHMxIGRlbGlt
-aXRlcnMxICJ0aGVuIiBjb21tYW5kczEgZGVsaW1pdGVyczEKKwkgIHsKKwkgICAgJCQgPSBncnVi
-X3NjcmlwdF9jcmVhdGVfY21kaWYgKHN0YXRlLCAkMSwgJDQsIDApOworCSAgfQorCXwgY29tbWFu
-ZHMxIGRlbGltaXRlcnMxICJ0aGVuIiBjb21tYW5kczEgZGVsaW1pdGVyczEgImVsc2UiIGNvbW1h
-bmRzMSBkZWxpbWl0ZXJzMQorCSAgeworCSAgICAkJCA9IGdydWJfc2NyaXB0X2NyZWF0ZV9jbWRp
-ZiAoc3RhdGUsICQxLCAkNCwgJDcpOworCSAgfQorCXwgY29tbWFuZHMxIGRlbGltaXRlcnMxICJ0
-aGVuIiBjb21tYW5kczEgZGVsaW1pdGVyczEgImVsaWYiIGlmY2xhdXNlCisJICB7CisJICAgICQk
-ID0gZ3J1Yl9zY3JpcHRfY3JlYXRlX2NtZGlmIChzdGF0ZSwgJDEsICQ0LCAkNyk7CisJICB9CiA7
-CiAKIGZvcmNtZDogImZvciIgIm5hbWUiCgo9PT0gYWRkZWQgZmlsZSAndGVzdHMvZ3J1Yl9zY3Jp
-cHRfaWYuaW4nCi0tLSB0ZXN0cy9ncnViX3NjcmlwdF9pZi5pbgkxOTcwLTAxLTAxIDAwOjAwOjAw
-ICswMDAwCisrKyB0ZXN0cy9ncnViX3NjcmlwdF9pZi5pbgkyMDEwLTAzLTE2IDEyOjE3OjQ5ICsw
-MDAwCkBAIC0wLDAgKzEsMzEgQEAKKyMhIEBidWlsZGRpckAvZ3J1Yi1zaGVsbC10ZXN0ZXIKKwor
-I2Jhc2ljIGlmLCBleGVjdXRlCitpZiB0cnVlOyB0aGVuIGVjaG8geWVzOyBmaQorCisjYmFzaWMg
-aWYsIG5vIGV4ZWN1dGlvbgoraWYgZmFsc2U7IHRoZW4gZWNobyBubzsgZmkKKworI2lmIGVsc2Us
-IGV4ZWN1dGUgaWYgcGF0aAoraWYgdHJ1ZTsgdGhlbiBlY2hvIHllczsgZWxzZSBlY2hvIG5vOyBm
-aQorCisjaWYgZWxzZSwgZXhlY3V0ZSBlbHNlIHBhdGgKK2lmIGZhbHNlOyB0aGVuIGVjaG8gbm87
-IGVsc2UgZWNobyB5ZXM7IGZpCisKKyNpZiBlbGlmLCBleGVjdXRlIGVsaWYKK2lmIGZhbHNlOyB0
-aGVuIGVjaG8gbm87IGVsaWYgdHJ1ZTsgdGhlbiBlY2hvIHllczsgZmkKKworI2lmIGVsaWYgZWxz
-ZSwgZXhlY3V0ZSBlbHNlCitpZiBmYWxzZTsgdGhlbiBlY2hvIG5vOyBlbGlmIGZhbHNlOyB0aGVu
-IGVjaG8gbm87IGVsc2UgZWNobyB5ZXM7IGZpCisKKyNpZiBlbGlmKDEpIGVsaWYoMiksIGV4ZWN1
-dGUgZWxpZigyKQoraWYgZmFsc2U7IHRoZW4gZWNobyBubzsgZWxpZiBmYWxzZTsgdGhlbiBlY2hv
-IG5vOyBlbGlmIHRydWU7IHRoZW4gZWNobyB5ZXM7IGZpCisKKyNpZiBlbGlmKDEpIGVsaWYoMikg
-ZWxzZSwgZXhlY3V0ZSBlbHNlCitpZiBmYWxzZTsgdGhlbiBlY2hvIG5vOyBlbGlmIGZhbHNlOyB0
-aGVuIGVjaG8gbm87IGVsaWYgZmFsc2U7IHRoZW4gZWNobyBubzsgZWxzZSBlY2hvIHllczsgZmkK
-KworI2lmIHtpZiBlbGlmIGVsc2V9LCBleGVjdXRlIGVsaWYKK2lmIHRydWU7IHRoZW4gaWYgZmFs
-c2U7IHRoZW4gZWNobyBubzsgZWxpZiB0cnVlOyB0aGVuIGVjaG8geWVzOyBlbHNlIGVjaG8gbm87
-IGZpOyBmaQorCisjaWYge2lmIGVsaWZ9IGVsc2UsIGV4ZWN1dGUgZWxpZi4gb2Zjb3Vyc2Ugbm8g
-ZGFuZ2xpbmctZWxzZSBwcm9ibGVtIGR1ZSB0byAiZmkiCitpZiB0cnVlOyB0aGVuIGlmIGZhbHNl
-OyB0aGVuIGVjaG8gbm87IGVsaWYgdHJ1ZTsgdGhlbiBlY2hvIHllczsgZmk7IGVsc2UgZWNobyBu
-bzsgZmkKCg==
---001485ec0e5822ccec0481ea5fbf--
+=== modified file 'conf/common.rmk'
+--- conf/common.rmk	2010-03-14 16:50:55 +0000
++++ conf/common.rmk	2010-03-16 14:13:32 +0000
+@@ -95,10 +95,21 @@
+ grub_bin2h_SOURCES = gnulib/progname.c util/bin2h.c
+ 
+ # For the lexer.
++lex_fix_includes = '/^\#include[[:space:]]*<(stdio|string|errno|stdlib|unistd)\.h>/d'
++lex_fix_h  = '/^(static)?[[:space:]]*void[[:space:]]*yy_flex_strncpy[[:space:]]*\(.*\)[[:space:]]*;$$/d'
++lex_fix_c1 = '/^(static)?[[:space:]]*void[[:space:]]*yy_fatal_error[[:space:]]*\(.*\)[[:space:]]*;$$/d'
++lex_fix_c2 = '/^(static)?[[:space:]]*(int|void)[[:space:]]*yy(get_column|set_column|_fatal_error)[[:space:]]*\(.*\)$$/,/^}$$/d'
++lex_fix_c3 = '/^static[[:space:]]*void[[:space:]]*yy_flex_strncpy[[:space:]]*\(.*\)$$/{\
++s/yyscanner/yyscanner __attribute__ ((unused))/;\
++};'
++
+ grub_script.yy.c grub_script.yy.h: script/yylex.l
+ 	$(LEX) -o grub_script.yy.c --header-file=grub_script.yy.h $(srcdir)/script/yylex.l
+-	sed -i 's/^#include.*\(<stdio\.h>\|<string\.h>\|<errno\.h>\|<stdlib\.h>\|<unistd\.h>\)//g' grub_script.yy.h
+-	sed -i 's/^#include.*\(<stdio\.h>\|<string\.h>\|<errno\.h>\|<stdlib\.h>\|<unistd\.h>\)//g' grub_script.yy.c
++	mv grub_script.yy.h grub_script.yy.h.tmp
++	mv grub_script.yy.c grub_script.yy.c.tmp
++	sed -r -e $(lex_fix_includes) -e $(lex_fix_h) grub_script.yy.h.tmp > grub_script.yy.h
++	sed -r -e $(lex_fix_includes) -e $(lex_fix_c1) -e $(lex_fix_c2) -e $(lex_fix_c3) grub_script.yy.c.tmp > grub_script.yy.c
++	rm grub_script.yy.h.tmp grub_script.yy.c.tmp
+ DISTCLEANFILES += grub_script.yy.c grub_script.yy.h
+ 
+ # For grub-script-check.
+
+=== modified file 'script/yylex.l'
+--- script/yylex.l	2010-01-25 16:31:14 +0000
++++ script/yylex.l	2010-03-16 14:11:34 +0000
+@@ -94,12 +94,6 @@
+ #define fprintf(...) 0
+ #define exit(...)
+ 
+-#pragma GCC diagnostic warning "-Wunused-variable"
+-#pragma GCC diagnostic warning "-Wunused-function"
+-#pragma GCC diagnostic warning "-Wunused-parameter"
+-#pragma GCC diagnostic warning "-Wstrict-prototypes"
+-#pragma GCC diagnostic warning "-Wmissing-prototypes"
+-
+ }
+ 
+ %option ecs
+
+
+--------------040700030207080906010401--
 
 
