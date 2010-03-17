@@ -1,55 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Nrgot-0002CE-BF
-	for mharc-grub-devel@gnu.org; Tue, 16 Mar 2010 20:09:07 -0400
+	id 1NrnpK-0002Nb-Co
+	for mharc-grub-devel@gnu.org; Wed, 17 Mar 2010 03:38:02 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Nrgoq-00028U-2K
-	for grub-devel@gnu.org; Tue, 16 Mar 2010 20:09:04 -0400
-Received: from [140.186.70.92] (port=36576 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Nrgoo-0001cn-MF
-	for grub-devel@gnu.org; Tue, 16 Mar 2010 20:09:03 -0400
+	id 1NrnpE-0002Mb-Mj
+	for grub-devel@gnu.org; Wed, 17 Mar 2010 03:37:57 -0400
+Received: from [140.186.70.92] (port=50572 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NrnpC-0002MD-TP
+	for grub-devel@gnu.org; Wed, 17 Mar 2010 03:37:55 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <gregoire.sutre@gmail.com>) id 1NrgfI-0004HQ-Kg
-	for grub-devel@gnu.org; Tue, 16 Mar 2010 19:59:15 -0400
-Received: from mail-bw0-f211.google.com ([209.85.218.211]:65316)
-	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <gregoire.sutre@gmail.com>)
-	id 1NrgfG-0004GS-Ds; Tue, 16 Mar 2010 19:59:10 -0400
-Received: by bwz3 with SMTP id 3so551155bwz.9
-	for <multiple recipients>; Tue, 16 Mar 2010 16:59:09 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:cc:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=1TerRbNtcuet2O/2OdTqjvb2Q+JSPo3SQI1aphoCJJc=;
-	b=V4j5bbRycFeLgkKKFZoqUuwMTHgwq25Rsp6Rh08ZfAwW7h5c/3QCj70JuEXhONJt8e
-	gmzXvXwdh/5zo/QUJP/ORt8HLjgaoNGAXPusLzUjedvZ+M/+kOqKVV2k/7tYTCV2oP7i
-	y5Y/P+pQ8bqPD43+uDRNnOh6QBRGoUGEUk9CE=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:cc:subject
-	:references:in-reply-to:content-type:content-transfer-encoding;
-	b=pheVsVuYtnHCQwiyzhgqYX2Y42tyW6cOPEp34J4NE9FptbHx2MlYg3LFOAO2mJbU75
-	U8vOOVMKxroCQxtZQC4XGzjgyXwOpy/hFH0ZDKptSo/JRi2LQAWCpMWlxXFqU4tbcQwd
-	pTV6zHUavZD+zX2QNloJwoc71MR2ylDDD4cLQ=
-Received: by 10.204.2.210 with SMTP id 18mr353214bkk.15.1268783949064;
-	Tue, 16 Mar 2010 16:59:09 -0700 (PDT)
-Received: from [192.168.1.50] (c2433-1-88-160-112-182.fbx.proxad.net
-	[88.160.112.182])
-	by mx.google.com with ESMTPS id l1sm28238039bkl.14.2010.03.16.16.59.08
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Tue, 16 Mar 2010 16:59:08 -0700 (PDT)
-Message-ID: <4BA01B4B.3010909@gmail.com>
-Date: Wed, 17 Mar 2010 00:59:07 +0100
-From: =?ISO-8859-1?Q?Gr=E9goire_Sutre?= <gregoire.sutre@gmail.com>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20090707)
-MIME-Version: 1.0
-To: bug-gnulib@gnu.org
-References: <4B5D6A18.2040204@gmail.com>
-In-Reply-To: <4B5D6A18.2040204@gmail.com>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] Fix use of ENABLE_NLS (which is not always defined)
+	(envelope-from <fboiteux@calistel.com>) id 1Nrnp7-00052K-Cl
+	for grub-devel@gnu.org; Wed, 17 Mar 2010 03:37:51 -0400
+Received: from chatel.calistel.com ([217.108.195.9]:39564
+	helo=obiou.calistel.com) by eggs.gnu.org with esmtp (Exim 4.69)
+	(envelope-from <fboiteux@calistel.com>) id 1Nrnp2-00051e-J7
+	for grub-devel@gnu.org; Wed, 17 Mar 2010 03:37:45 -0400
+Received: by obiou.calistel.com (Postfix, from userid 1001)
+	id 386CF4C; Wed, 17 Mar 2010 08:37:41 +0100 (CET)
+Received: from localhost (localhost [127.0.0.1])
+	by obiou.calistel.com (Postfix) with ESMTP id DD07F4B
+	for <grub-devel@gnu.org>; Wed, 17 Mar 2010 08:37:36 +0100 (CET)
+X-Virus-Scanned: Debian amavisd-new at obiou.calistel.com
+Received: from obiou.calistel.com ([127.0.0.1])
+	by localhost (obiou.calistel.com [127.0.0.1]) (amavisd-new, port 10024)
+	with LMTP id qgqNgTWX-Sdq for <grub-devel@gnu.org>;
+	Wed, 17 Mar 2010 08:37:35 +0100 (CET)
+Received: from prem6s (prem6s.calistel.com [10.99.0.196])
+	(using TLSv1 with cipher DHE-RSA-AES128-SHA (128/128 bits))
+	(Client did not present a certificate)
+	by obiou.calistel.com (Postfix) with ESMTPS id 5419D12
+	for <grub-devel@gnu.org>; Wed, 17 Mar 2010 08:37:35 +0100 (CET)
+Date: Wed, 17 Mar 2010 08:37:31 +0100
+From: =?UTF-8?B?RnLDqWTDqXJpYw==?= Boiteux <fboiteux@calistel.com>
+To: grub-devel@gnu.org
+Message-ID: <20100317083731.4fd72c13@prem6s>
+Organization: Calistel
+X-Mailer: Claws Mail 3.7.5 (GTK+ 2.18.6; i486-pc-linux-gnu)
+Mime-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 1)
+Subject: save default working with Grub 1.98 ?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -62,27 +52,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 17 Mar 2010 00:09:04 -0000
+X-List-Received-Date: Wed, 17 Mar 2010 07:37:58 -0000
 
-Hi,
+	Hello,
 
-I just discovered your answers [1, 2] on this subject (I'm not
-registered to the bug-gnulib mailing list).  Thanks for the
-explanations.  I take note that Gnulib does not support use of -Wundef.
+  I installed last year Grub2 from Debian 'experimental' repository to
+get =C2=AB=C2=A0default=3Dsaved=C2=A0=C2=BB feature, it worked well, and re=
+cently I updated it
+to 1.98 release (from official =C2=AB=C2=A0unstable=C2=A0=C2=BB repository)=
+, and now I get
+a strange behaviour :
+the menu always preselects the entry saved with old Grub2 version, but
+if I choose another one, the new entry isn't saved.
 
-I just want to add that I find it good practice to avoid evaluating
-undefined identifiers in #if directives.
+Does it means that Grub2 1.98 doesn't support yet entry saving ? or
+should I look at my conf more carefully for a misconfiguration ?
 
-> In fact, any package which makes good use of Autoconf cannot support 
-> -Wundef.
-
-I don't see why.  Could you please elaborate?
-
-Best regards,
-
-Grégoire Sutre
-
-[1] http://lists.gnu.org/archive/html/bug-gnulib/2010-01/msg00316.html
-[2] http://lists.gnu.org/archive/html/bug-gnulib/2010-01/msg00319.html
+  Thanks for your advice,
+	Fred.
 
 
