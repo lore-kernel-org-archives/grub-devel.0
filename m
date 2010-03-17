@@ -1,53 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Nrvss-00077x-FU
-	for mharc-grub-devel@gnu.org; Wed, 17 Mar 2010 12:14:14 -0400
+	id 1Nrz1j-0000Jv-0W
+	for mharc-grub-devel@gnu.org; Wed, 17 Mar 2010 15:35:35 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Nrvsp-00075A-Hd
-	for grub-devel@gnu.org; Wed, 17 Mar 2010 12:14:11 -0400
-Received: from [140.186.70.92] (port=50317 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Nrvsm-00071x-Jw
-	for grub-devel@gnu.org; Wed, 17 Mar 2010 12:14:11 -0400
+	id 1Nrz1f-0000F5-Rb
+	for grub-devel@gnu.org; Wed, 17 Mar 2010 15:35:31 -0400
+Received: from [140.186.70.92] (port=58162 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Nrz1e-0000Co-93
+	for grub-devel@gnu.org; Wed, 17 Mar 2010 15:35:31 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <bruce.dubbs@gmail.com>) id 1Nrvsl-0001a0-KE
-	for grub-devel@gnu.org; Wed, 17 Mar 2010 12:14:08 -0400
-Received: from mail-vw0-f41.google.com ([209.85.212.41]:46151)
+	(envelope-from <mkdutchman@gmail.com>) id 1Nrz1c-0001pz-U6
+	for grub-devel@gnu.org; Wed, 17 Mar 2010 15:35:30 -0400
+Received: from mail-px0-f194.google.com ([209.85.216.194]:45665)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <bruce.dubbs@gmail.com>) id 1Nrvsl-0001Zq-G6
-	for grub-devel@gnu.org; Wed, 17 Mar 2010 12:14:07 -0400
-Received: by vws18 with SMTP id 18so228505vws.0
-	for <grub-devel@gnu.org>; Wed, 17 Mar 2010 09:14:06 -0700 (PDT)
+	(envelope-from <mkdutchman@gmail.com>) id 1Nrz1c-0001pp-Oz
+	for grub-devel@gnu.org; Wed, 17 Mar 2010 15:35:28 -0400
+Received: by pxi32 with SMTP id 32so1059397pxi.1
+	for <grub-devel@gnu.org>; Wed, 17 Mar 2010 12:35:27 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:content-type
-	:content-transfer-encoding;
-	bh=3w0MFGc9R4VprldjQjMBs0sO/SOpNUrTxHPvFZ9+zwE=;
-	b=pnXMcGPS7rlbszf1Reqj5A60cDSBPpdE3TJNtk2mbtPL/QHmDtlq7yYkI3fbLZJIlE
-	0GbUi0fSOx0ue3UzFmeLFZhC/kqmpmlH061C0RpJJRDpgpU8khmrUiYchvw1HfScGrDY
-	E8vSCKH66ZWUlSw7pDQ2Y+GZPTMtr57i/yCOg=
+	h=domainkey-signature:mime-version:received:date:message-id:subject
+	:from:to:content-type;
+	bh=jdMKZqJomnoR6ql/rA2L0J+UQRtw5Q7EWQ9Jt5xv7JM=;
+	b=Vyrsc8ALj737DwOAzhtJW7oFOK6xA5gbZKXDVo04bnk8cS6NSk8W4tgs7JW9IFgLGK
+	87cErN7lvUZoHbzWcB2bDnvQ2rrkBnLfYhndaXXr1RIEsBcEmnE72bsGxsucKR5D82Wg
+	F85tVRc9CWQ764gzCHtU7fzCRQ+YcATPW09vk=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject
-	:content-type:content-transfer-encoding;
-	b=AUbRSIx65kiyrC0KrdpkC/GhZIm0AhimN4XfvBWSnm7xTRJEk8PQ4giPYFwo9F5wTk
-	eKEpNk3GsbyUvWD9+wtNz0uw4lYQ59896TyZR+wv2FYKTMkLnhLRLS9b/1kwCeQqu5MU
-	zQ5bqghOsn8sk3qvjxY4IPG1H6fQO3N/t3NVs=
-Received: by 10.220.121.136 with SMTP id h8mr442746vcr.84.1268842446592;
-	Wed, 17 Mar 2010 09:14:06 -0700 (PDT)
-Received: from [192.168.0.75] (cpe-24-174-180-111.satx.res.rr.com
-	[24.174.180.111])
-	by mx.google.com with ESMTPS id 22sm1376296ywh.46.2010.03.17.09.14.05
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Wed, 17 Mar 2010 09:14:05 -0700 (PDT)
-Message-ID: <4BA0FFCC.3000109@gmail.com>
-Date: Wed, 17 Mar 2010 11:14:04 -0500
-From: Bruce Dubbs <bruce.dubbs@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
-	rv:1.8.1.16) Gecko/20080722 SeaMonkey/1.1.11
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	b=uNZmbF6DQwFZlCkSSmbaE/xpsvYq+b+FgA35KNAdqI/67TJa58UpXplaUO6eMTkt5p
+	JZyW+hiS25y4TE/0fPBfn26Vfh9s2C3wClNULRMIrq0Z0ceVTN19xZ8GsR6J3X8KW0mA
+	g4CIXffLkA0Uyoiz8hYtU2NY4/97fH+H/xCT4=
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
+Received: by 10.115.67.25 with SMTP id u25mr1489965wak.213.1268854527746; Wed, 
+	17 Mar 2010 12:35:27 -0700 (PDT)
+Date: Wed, 17 Mar 2010 15:35:27 -0400
+Message-ID: <205f60411003171235k765d8f16ma604334d59127e24@mail.gmail.com>
+From: Melvin King <mkdutchman@gmail.com>
+To: grub-devel@gnu.org
+Content-Type: multipart/alternative; boundary=0016363b940c65e5bf0482043717
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Broken build
+Subject: Newbie looking for pcmcia support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,25 +50,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 17 Mar 2010 16:14:11 -0000
+X-List-Received-Date: Wed, 17 Mar 2010 19:35:32 -0000
 
-With the addition of the internationalization code, building GRUB in a 
-separate directory fails.
+--0016363b940c65e5bf0482043717
+Content-Type: text/plain; charset=ISO-8859-1
 
-mkdir build
-cd build
-../configure
-make
+Hi,
+I'm mostly new to all of this so not exactly sure where to start, but what
+I'd like to do/see would be PCMCIA support for grub, so as to be able to use
+PCMCIA network cards. I am somewhat overwhelmed by browsing through the
+source code, so will probably be needing advice on how to get started.
 
-cd .. && /usr/bin/xgettext -ctranslate --from-code=utf-8 -o 
-../po/grub.pot -f ../po/POTFILES --keyword=_ --keyword=N_
-/usr/bin/xgettext: error while opening "../po/POTFILES" for reading: No 
-such file or directory
-make: *** [../po/grub.pot] Error 1
+Any tips, suggestions and advice would be appreciated.
 
+Mel
 
-This is a regression from GRUB-1.97.2
+--0016363b940c65e5bf0482043717
+Content-Type: text/html; charset=ISO-8859-1
 
-   -- Bruce
+Hi,<br>I&#39;m mostly new to all of this so not exactly sure where to
+start, but what I&#39;d like to do/see would be PCMCIA support for grub, so
+as to be able to use PCMCIA network cards. I am somewhat overwhelmed by
+browsing through the source code, so will probably be needing advice on
+how to get started.<br>
+<br>Any tips, suggestions and advice would be appreciated.<br><br>Mel
+
+--0016363b940c65e5bf0482043717--
 
 
