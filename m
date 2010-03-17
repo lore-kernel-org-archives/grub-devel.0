@@ -1,45 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NrnpK-0002Nb-Co
-	for mharc-grub-devel@gnu.org; Wed, 17 Mar 2010 03:38:02 -0400
+	id 1NrqI1-0007lx-7N
+	for mharc-grub-devel@gnu.org; Wed, 17 Mar 2010 06:15:49 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NrnpE-0002Mb-Mj
-	for grub-devel@gnu.org; Wed, 17 Mar 2010 03:37:57 -0400
-Received: from [140.186.70.92] (port=50572 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NrnpC-0002MD-TP
-	for grub-devel@gnu.org; Wed, 17 Mar 2010 03:37:55 -0400
+	id 1NrqHv-0007jR-Lf
+	for grub-devel@gnu.org; Wed, 17 Mar 2010 06:15:44 -0400
+Received: from [140.186.70.92] (port=39837 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NrqHr-0007eG-75
+	for grub-devel@gnu.org; Wed, 17 Mar 2010 06:15:41 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <fboiteux@calistel.com>) id 1Nrnp7-00052K-Cl
-	for grub-devel@gnu.org; Wed, 17 Mar 2010 03:37:51 -0400
-Received: from chatel.calistel.com ([217.108.195.9]:39564
-	helo=obiou.calistel.com) by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <fboiteux@calistel.com>) id 1Nrnp2-00051e-J7
-	for grub-devel@gnu.org; Wed, 17 Mar 2010 03:37:45 -0400
-Received: by obiou.calistel.com (Postfix, from userid 1001)
-	id 386CF4C; Wed, 17 Mar 2010 08:37:41 +0100 (CET)
-Received: from localhost (localhost [127.0.0.1])
-	by obiou.calistel.com (Postfix) with ESMTP id DD07F4B
-	for <grub-devel@gnu.org>; Wed, 17 Mar 2010 08:37:36 +0100 (CET)
-X-Virus-Scanned: Debian amavisd-new at obiou.calistel.com
-Received: from obiou.calistel.com ([127.0.0.1])
-	by localhost (obiou.calistel.com [127.0.0.1]) (amavisd-new, port 10024)
-	with LMTP id qgqNgTWX-Sdq for <grub-devel@gnu.org>;
-	Wed, 17 Mar 2010 08:37:35 +0100 (CET)
-Received: from prem6s (prem6s.calistel.com [10.99.0.196])
-	(using TLSv1 with cipher DHE-RSA-AES128-SHA (128/128 bits))
-	(Client did not present a certificate)
-	by obiou.calistel.com (Postfix) with ESMTPS id 5419D12
-	for <grub-devel@gnu.org>; Wed, 17 Mar 2010 08:37:35 +0100 (CET)
-Date: Wed, 17 Mar 2010 08:37:31 +0100
-From: =?UTF-8?B?RnLDqWTDqXJpYw==?= Boiteux <fboiteux@calistel.com>
-To: grub-devel@gnu.org
-Message-ID: <20100317083731.4fd72c13@prem6s>
-Organization: Calistel
-X-Mailer: Claws Mail 3.7.5 (GTK+ 2.18.6; i486-pc-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 1)
-Subject: save default working with Grub 1.98 ?
+	(envelope-from <cjwatson@ubuntu.com>) id 1Nrq3s-0003mp-1A
+	for grub-devel@gnu.org; Wed, 17 Mar 2010 06:01:13 -0400
+Received: from smarthost01.mail.zen.net.uk ([212.23.3.140]:33507)
+	by eggs.gnu.org with esmtp (Exim 4.69)
+	(envelope-from <cjwatson@ubuntu.com>) id 1Nrq3r-0003mg-Se
+	for grub-devel@gnu.org; Wed, 17 Mar 2010 06:01:11 -0400
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost01.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1Nrq3p-0002UI-3a
+	for grub-devel@gnu.org; Wed, 17 Mar 2010 10:01:09 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) for grub-devel@gnu.org
+	id 1Nrq3o-0001wQ-00; Wed, 17 Mar 2010 10:01:08 +0000
+Date: Wed, 17 Mar 2010 10:01:08 +0000
+From: Colin Watson <cjwatson@ubuntu.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Message-ID: <20100317100108.GN20777@riva.ucam.org>
+References: <20100317083731.4fd72c13@prem6s>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20100317083731.4fd72c13@prem6s>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost01-IP: [82.69.40.219]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: save default working with Grub 1.98 ?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,23 +47,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 17 Mar 2010 07:37:58 -0000
+X-List-Received-Date: Wed, 17 Mar 2010 10:15:45 -0000
 
-	Hello,
+On Wed, Mar 17, 2010 at 08:37:31AM +0100, Frédéric Boiteux wrote:
+>   I installed last year Grub2 from Debian 'experimental' repository to
+> get « default=saved » feature, it worked well, and recently I updated it
+> to 1.98 release (from official « unstable » repository), and now I get
+> a strange behaviour :
+> the menu always preselects the entry saved with old Grub2 version, but
+> if I choose another one, the new entry isn't saved.
+> 
+> Does it means that Grub2 1.98 doesn't support yet entry saving ? or
+> should I look at my conf more carefully for a misconfiguration ?
 
-  I installed last year Grub2 from Debian 'experimental' repository to
-get =C2=AB=C2=A0default=3Dsaved=C2=A0=C2=BB feature, it worked well, and re=
-cently I updated it
-to 1.98 release (from official =C2=AB=C2=A0unstable=C2=A0=C2=BB repository)=
-, and now I get
-a strange behaviour :
-the menu always preselects the entry saved with old Grub2 version, but
-if I choose another one, the new entry isn't saved.
+1.98 only saves the selected entry as the default if you also have
+GRUB_SAVEDEFAULT=true.  In other words, there are two separate controls:
 
-Does it means that Grub2 1.98 doesn't support yet entry saving ? or
-should I look at my conf more carefully for a misconfiguration ?
+  GRUB_DEFAULT=saved
+    use saved entry as the default
+  GRUB_SAVEDEFAULT=true
+    save entry as default when selected
 
-  Thanks for your advice,
-	Fred.
+The reason for the separation is that this means that you can use
+GRUB_DEFAULT=saved on its own so that grub-reboot and grub-set-default
+work, but without having the default changing merely because you
+selected a different entry interactively.  This wasn't extensively
+documented because both these controls were new in 1.98, so it only
+affected upgrades from experimental versions (well, and the backport in
+Ubuntu 9.10).
+
+Regards,
+
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
 
