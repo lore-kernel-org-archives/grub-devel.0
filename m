@@ -1,43 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NsAgw-0004lC-Ug
-	for mharc-grub-devel@gnu.org; Thu, 18 Mar 2010 04:02:55 -0400
+	id 1NsAkX-00073M-BF
+	for mharc-grub-devel@gnu.org; Thu, 18 Mar 2010 04:06:37 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NsAgt-0004hs-B2
-	for grub-devel@gnu.org; Thu, 18 Mar 2010 04:02:51 -0400
-Received: from [140.186.70.92] (port=42644 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NsAgp-0004ft-Sw
-	for grub-devel@gnu.org; Thu, 18 Mar 2010 04:02:49 -0400
+	id 1NsAkV-00072e-Oj
+	for grub-devel@gnu.org; Thu, 18 Mar 2010 04:06:35 -0400
+Received: from [140.186.70.92] (port=43146 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NsAkG-0006wa-E3
+	for grub-devel@gnu.org; Thu, 18 Mar 2010 04:06:35 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <mariovazq@gmail.com>) id 1NsAgo-00014T-Dv
-	for grub-devel@gnu.org; Thu, 18 Mar 2010 04:02:47 -0400
-Received: from mail-gx0-f217.google.com ([209.85.217.217]:37688)
+	(envelope-from <mariovazq@gmail.com>) id 1NsAk8-0001PK-OS
+	for grub-devel@gnu.org; Thu, 18 Mar 2010 04:06:18 -0400
+Received: from mail-gy0-f169.google.com ([209.85.160.169]:37344)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <mariovazq@gmail.com>) id 1NsAgo-00014O-B0
-	for grub-devel@gnu.org; Thu, 18 Mar 2010 04:02:46 -0400
-Received: by gxk9 with SMTP id 9so1083008gxk.8
-	for <grub-devel@gnu.org>; Thu, 18 Mar 2010 01:02:45 -0700 (PDT)
+	(envelope-from <mariovazq@gmail.com>) id 1NsAk8-0001PG-IU
+	for grub-devel@gnu.org; Thu, 18 Mar 2010 04:06:12 -0400
+Received: by gyb13 with SMTP id 13so1687902gyb.0
+	for <grub-devel@gnu.org>; Thu, 18 Mar 2010 01:06:12 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:date:message-id:subject
 	:from:to:content-type;
-	bh=MmHnskjCr/ppKkFwQo1wRgJ7spBDAIgEbq2bgSFw8jg=;
-	b=rZnIK6BTx/+XNzMiHVD+JM0XI/9G/RFwTp4kuPgNIykn0/lkmhafecLc+fGwwqFW07
-	wjlCFYgTemdmMj5S5kY/LEsxr7U5V5GaCUeoZ7EIuE5kzGiRrWyGuBZzJEJR3hhgwHTL
-	a9m80pXYmiEeuvLjnPjIABhf8idWtwhDWaFj4=
+	bh=FjR+b7pWW4A8WoD/QYAZzI2P9qTMg3A9E4PA6M3MKeQ=;
+	b=O4ODBtFnbL3pa0GDs4kkO93ePUnQIuQmGyJa+D39nNgQhEtn/71NEle5GyciPh32TK
+	ooNrzJANEhUx6mzAG5Ll2ZVxvO7F/zCH5vmqQpHrRjK40fmbB9IVlN294DdE80PKt1vQ
+	inn2QV5X44oRRlYKo1J+u3lYfLVyLmXCIndAA=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:date:message-id:subject:from:to:content-type;
-	b=UfCjQK7YP+Q52EuXw2yHib5UedYCOyr+6b+LyFkkSAKGbUBFQjo/u70bQ0fYWFlwEw
-	lM+27E+UBVUThzPh39OGJq8gh9Lr7C9OT1xZ/CLDHWg6wc147WyAVnkmqQjE2QEPSxnk
-	QnfTna3ohMcUMpMh6Dv1znJ3O6zajR7Qz6+4Q=
+	b=N4vDL46IzZJZHZKebzEttXmOQis3aJ7Whse5QJ+mWMzxtALyM2zK+wPeW8uVvELJrE
+	fTX9Vt70nv+qdZLgvp8WMyodBzu0Phd5e7ZiYdOWv0u30ynFTrR9enDJr4ISHBvK/xut
+	ZE7bf9I9hl1xIDELpb1kRACqXcGTQ/lEKNI1Q=
 MIME-Version: 1.0
-Received: by 10.150.187.17 with SMTP id k17mr2405453ybf.134.1268899365079; 
-	Thu, 18 Mar 2010 01:02:45 -0700 (PDT)
-Date: Thu, 18 Mar 2010 04:02:45 -0400
-Message-ID: <c2106971003180102p4889aa51l1c29e017a187d571@mail.gmail.com>
+Received: by 10.91.203.38 with SMTP id f38mr822421agq.18.1268899571840; Thu, 
+	18 Mar 2010 01:06:11 -0700 (PDT)
+Date: Thu, 18 Mar 2010 04:06:11 -0400
+Message-ID: <c2106971003180106q40740c7bu1c8e2aacadf814d8@mail.gmail.com>
 From: Mario Vazquez <mariovazq@gmail.com>
 To: grub-devel@gnu.org
-Content-Type: multipart/mixed; boundary=000e0cd6adeee94f3904820ea7cf
+Content-Type: multipart/mixed; boundary=001636b2b50d3c392304820eb4d8
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: GRUB_HIDDEN_TIMEOUT may cause double timeout count
+Subject: grub themes fail to load due to missing dependencies
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,41 +50,59 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 18 Mar 2010 08:02:51 -0000
+X-List-Received-Date: Thu, 18 Mar 2010 08:06:35 -0000
 
---000e0cd6adeee94f3904820ea7cf
+--001636b2b50d3c392304820eb4d8
 Content-Type: text/plain; charset=ISO-8859-1
 
-Currently in grub 1.98 if a user enables the GRUB_HIDDEN_TIMEOUT entry
-in  /etc/default/grub. The following code will be executed from
-/etc/grub.d/00_header.
+Grub 1.98 comes with the gfxmenu patch. The code used to include the
+entries in 00_header currently only adds the theme name, but nothing
+else. Due to either a bug or feature, currently grub do not load
+dependencies automatically. This means that when using a theme, it
+will not load the image modules or fonts required by the selected
+theme, causing it to fail to load at all.
 
-if sleep$verbose --interruptible ${GRUB_HIDDEN_TIMEOUT} ; then
- set timeout=${GRUB_TIMEOUT}
- fi
+I included a patch that searches the theme directory, and add the
+entries just before the theme file.
 
-That code performs the hidden timeout.  Either when it expires, or is
-aborted with a key, it will start the regular timeout also.  This
-behavior can be reproduced.
+How to reproduce:
+ 1. Put a GRUB_THEME entry with your theme in /etc/default/grub.
+ 2. Generate your grub.cfg with grub-mkconfig
+ 3. Reboot
+ 4. The theme will not load at all.
 
-Here is a patch that changes that ${GRUB_TIMEOUT} to 0.
+The patch was tested against both grub 1.98 and trunk r2263
+https://savannah.gnu.org/bugs/?29251
 
-More info here: https://savannah.gnu.org/bugs/?29250
-
---000e0cd6adeee94f3904820ea7cf
-Content-Type: text/x-patch; charset=US-ASCII; name="hidden-timeout-fix.patch"
-Content-Disposition: attachment; filename="hidden-timeout-fix.patch"
+--001636b2b50d3c392304820eb4d8
+Content-Type: text/x-patch; charset=US-ASCII; name="gfxmenu-dependencies.patch"
+Content-Disposition: attachment; filename="gfxmenu-dependencies.patch"
 Content-Transfer-Encoding: base64
-X-Attachment-Id: file1
+X-Attachment-Id: file0
 
 ZGlmZiAtdXIgZ3J1Yi0xLjk4Lm9yaWcvdXRpbC9ncnViLmQvMDBfaGVhZGVyLmluIGdydWItMS45
 OC91dGlsL2dydWIuZC8wMF9oZWFkZXIuaW4KLS0tIGdydWItMS45OC5vcmlnL3V0aWwvZ3J1Yi5k
-LzAwX2hlYWRlci5pbgkyMDEwLTAzLTExIDAwOjM2OjA1Ljc2NjczMDM3NCAtMDQwMAorKysgZ3J1
-Yi0xLjk4L3V0aWwvZ3J1Yi5kLzAwX2hlYWRlci5pbgkyMDEwLTAzLTExIDAwOjQwOjQ5LjA0NjIw
-Mzg4OCAtMDQwMApAQCAtMTUwLDcgKzE1MCw3IEBACiAgIGZpCiAgIGNhdCA8PCBFT0YKIGlmIHNs
-ZWVwJHZlcmJvc2UgLS1pbnRlcnJ1cHRpYmxlICR7R1JVQl9ISURERU5fVElNRU9VVH0gOyB0aGVu
-Ci0gIHNldCB0aW1lb3V0PSR7R1JVQl9USU1FT1VUfQorICBzZXQgdGltZW91dD0wCiBmaQogRU9G
-CiBlbHNlCg==
---000e0cd6adeee94f3904820ea7cf--
+LzAwX2hlYWRlci5pbgkyMDEwLTAzLTEyIDEyOjU0OjEyLjY4NjU4OTY4MSAtMDQwMAorKysgZ3J1
+Yi0xLjk4L3V0aWwvZ3J1Yi5kLzAwX2hlYWRlci5pbgkyMDEwLTAzLTEzIDAxOjU1OjA0LjQyNTQz
+NzY3MyAtMDQwMApAQCAtMTA4LDYgKzEwOCwyOCBAQAogCSYmIGlzX3BhdGhfcmVhZGFibGVfYnlf
+Z3J1YiAkR1JVQl9USEVNRTsgdGhlbgogICAgIGVjaG8gIkZvdW5kIHRoZW1lOiAkR1JVQl9USEVN
+RSIgPiYyCiAgICAgcHJlcGFyZV9ncnViX3RvX2FjY2Vzc19kZXZpY2UgYCR7Z3J1Yl9wcm9iZX0g
+LS10YXJnZXQ9ZGV2aWNlICRHUlVCX1RIRU1FYCB8IHNlZCAtZSAicy9eLyAgLyIKKyAgICB0aGVt
+ZV9kaXI9YGRpcm5hbWUgJEdSVUJfVEhFTUVgCisgICAgb2xkX3JlYWRlcj0ibnVsbCIKKyAgICAj
+IGFkZCBhbnkgZm9udCBkZXBlbmRlbmN5CisgICAgZm9yIGYgaW4gJHt0aGVtZV9kaXJ9LyoucGYy
+IDsgZG8KKyAgICAgICAgaWYgWyAtZSAkZiBdIDsgdGhlbgorICAgICAgICAgICAgZWNobyAiICBs
+b2FkZm9udCAoXCRyb290KWBtYWtlX3N5c3RlbV9wYXRoX3JlbGF0aXZlX3RvX2l0c19yb290ICRm
+YCIKKyAgICAgICAgZmkKKyAgICBkb25lIAorICAgICMgYWRkaW5nIGluc21vZCBkZXBlbmRlbmNp
+ZXMgZm9yIGltYWdlcworICAgIGZvciBmIGluICR7dGhlbWVfZGlyfS8qLntqcGcsanBlZyxwbmcs
+dGdhfSA7IGRvCisgICAgICAgIGlmIFsgLWUgJGYgXSA7IHRoZW4KKyAgICAgICAgICAgIGNhc2Ug
+JGYgaW4KKyAgICAgICAgICAgICAgICAqLnBuZykgICAgICAgICByZWFkZXI9cG5nIDs7CisgICAg
+ICAgICAgICAgICAgKi50Z2EpICAgICAgICAgcmVhZGVyPXRnYSA7OworICAgICAgICAgICAgICAg
+ICouanBnfCouanBlZykgIHJlYWRlcj1qcGVnIDs7CisgICAgICAgICAgICBlc2FjCisgICAgICAg
+ICAgICBpZiBbICRvbGRfcmVhZGVyICE9ICRyZWFkZXIgXSA7IHRoZW4KKyAgICAgICAgICAgICAg
+IGVjaG8gIiAgaW5zbW9kICR7cmVhZGVyfSIKKyAgICAgICAgICAgICAgICBvbGRfcmVhZGVyPSRy
+ZWFkZXIKKyAgICAgICAgICAgIGZpCisgICAgICAgICBmaQorICAgIGRvbmUgCiAgICAgY2F0IDw8
+IEVPRgogICBpbnNtb2QgZ2Z4bWVudQogICBzZXQgdGhlbWU9KFwkcm9vdClgbWFrZV9zeXN0ZW1f
+cGF0aF9yZWxhdGl2ZV90b19pdHNfcm9vdCAkR1JVQl9USEVNRWAK
+--001636b2b50d3c392304820eb4d8--
 
 
