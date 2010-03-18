@@ -1,43 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NsB6X-0005Mi-A7
-	for mharc-grub-devel@gnu.org; Thu, 18 Mar 2010 04:29:21 -0400
+	id 1NsIzY-0000Zf-NP
+	for mharc-grub-devel@gnu.org; Thu, 18 Mar 2010 12:54:40 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NsB6V-0005Kq-C4
-	for grub-devel@gnu.org; Thu, 18 Mar 2010 04:29:19 -0400
-Received: from [140.186.70.92] (port=55853 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NsB6T-0005Je-RB
-	for grub-devel@gnu.org; Thu, 18 Mar 2010 04:29:18 -0400
+	id 1NsIzV-0000Xd-VC
+	for grub-devel@gnu.org; Thu, 18 Mar 2010 12:54:38 -0400
+Received: from [140.186.70.92] (port=37834 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NsIzT-0000Vz-UF
+	for grub-devel@gnu.org; Thu, 18 Mar 2010 12:54:37 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <mariovazq@gmail.com>) id 1NsB6S-0003ic-AU
-	for grub-devel@gnu.org; Thu, 18 Mar 2010 04:29:17 -0400
-Received: from mail-gx0-f217.google.com ([209.85.217.217]:40462)
+	(envelope-from <mariovazq@gmail.com>) id 1NsIzS-0003Ej-Sh
+	for grub-devel@gnu.org; Thu, 18 Mar 2010 12:54:35 -0400
+Received: from mail-pz0-f182.google.com ([209.85.222.182]:42019)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <mariovazq@gmail.com>) id 1NsB6S-0003iQ-7s
-	for grub-devel@gnu.org; Thu, 18 Mar 2010 04:29:16 -0400
-Received: by gxk9 with SMTP id 9so1093553gxk.8
-	for <grub-devel@gnu.org>; Thu, 18 Mar 2010 01:29:15 -0700 (PDT)
+	(envelope-from <mariovazq@gmail.com>) id 1NsIzS-0003Ef-Nh
+	for grub-devel@gnu.org; Thu, 18 Mar 2010 12:54:34 -0400
+Received: by pzk12 with SMTP id 12so1225293pzk.14
+	for <grub-devel@gnu.org>; Thu, 18 Mar 2010 09:54:33 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:date:message-id:subject
 	:from:to:content-type;
-	bh=h/VJpe5B3iUgJXmcX1i3FankpX7V0evrd63yxwCuY3U=;
-	b=t0smHzJaL1C/cHockvtQ5NH7n5kTxUxfeDnwXjGRrTbsBQRq/zPRm60PlAVeYgdynl
-	Ab9Nqc/GqlKbsY5UwqkaDBcl7MT6GKkMsvayU+cvL62j8bdnu+pNXdUDw29I3b4X5mBA
-	c8lWe/IxmBT4H3ZQRP3tyrsojX60Q+cy6vgCM=
+	bh=HL1LpcS2eB8HiT/zW1h0HwRtWcGOifxaXq7XJrQ7an8=;
+	b=pBGlUt7hsiBgoZnnPFRcFVesHpMkGU4ObY4mP4dEigsKQOf+KHrHYZnqtxR7l6lGN4
+	nbHXenmt1xkV0Bh3nMzqOwwHNlLv+94Y4gd+3WUuA8tlTRhiR7zC+Ab7FJiPHI+rjl4B
+	VeYzd4+Zp8kDtUKeEGXAEqVDUqafmmXHPCIHE=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:date:message-id:subject:from:to:content-type;
-	b=UrG066amRkqYavoETHaVMoYr5P+Q+GyZddSjUAI43IxZT23R9Yl/CI6HvkGrjFT1Ir
-	CQ0zPocLH7s4Fpt5EOl8GygCblP0fX2rTCMdVeU5x1ylTN6OIBQWgn5Kdtg2TXXst/JZ
-	GsDJ6hN+x9AtWtW/Z2smJCoqFqL1YDs+9cTo4=
+	b=X3jMcK62kO7uGORrLtf4Mxn9dCoQFy5PC/+6IAe6mqsP1g2onZSSI8sJza091mXUvp
+	wQd6Tin1D6IRHbBK9orA9fZ5okz9tXdcBDFbumu9Dts1Wnm2xf77UFHzr0MUp0VZqsx0
+	9I7/FOj5UfNEe2ByqRVcIN06mO3WonkbA0zeo=
 MIME-Version: 1.0
-Received: by 10.101.2.40 with SMTP id e40mr3393042ani.120.1268900955334; Thu, 
-	18 Mar 2010 01:29:15 -0700 (PDT)
-Date: Thu, 18 Mar 2010 04:29:15 -0400
-Message-ID: <c2106971003180129p72b79a9bka9d5656f368d3820@mail.gmail.com>
+Received: by 10.142.196.17 with SMTP id t17mr1426649wff.118.1268931272956; 
+	Thu, 18 Mar 2010 09:54:32 -0700 (PDT)
+Date: Thu, 18 Mar 2010 12:54:32 -0400
+Message-ID: <c2106971003180954u23844209v7226706329b16c83@mail.gmail.com>
 From: Mario Vazquez <mariovazq@gmail.com>
 To: grub-devel@gnu.org
-Content-Type: multipart/mixed; boundary=0016368e3073b2aaab04820f0675
+Content-Type: multipart/mixed; boundary=000e0cd15316c4dce10482161536
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Feature Request: provide easy way to configure background images
+Subject: RE: grub themes fail to load due to missing dependencies
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,54 +50,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 18 Mar 2010 08:29:19 -0000
+X-List-Received-Date: Thu, 18 Mar 2010 16:54:38 -0000
 
---0016368e3073b2aaab04820f0675
+--000e0cd15316c4dce10482161536
 Content-Type: text/plain; charset=ISO-8859-1
 
-Grub 1.98 include code in 00_header.in and grub-mkconfig.in to add
-theme entries to /boot/grub.cfg, but it does not provide a similar
-method for adding background images (wallpapers).
+In my previous post the patch was recognized as binary.  Included the
+patch with a description entry to see if this time is recognized
+correctly.
 
-The patch included adds some lines just over GRUB_THEME entriens in
-00_header.in to handle the background image.  It will also look for
-the image format and insert the module required by it.
-
-I got parts of this patch (code) from somewhere else, but can't remember from.
-https://savannah.gnu.org/bugs/index.php?29252
-
---0016368e3073b2aaab04820f0675
-Content-Type: text/x-patch; charset=US-ASCII; name="background-image-in-mkconfig.patch"
-Content-Disposition: attachment; 
-	filename="background-image-in-mkconfig.patch"
+--000e0cd15316c4dce10482161536
+Content-Type: application/octet-stream; name="gfxmenu-dependencies.patch"
+Content-Disposition: attachment; filename="gfxmenu-dependencies.patch"
 Content-Transfer-Encoding: base64
-X-Attachment-Id: file0
+X-Attachment-Id: f_g6xsss0h0
 
-ZGlmZiAtdXJOIGdydWItMS45OC5vcmlnL3V0aWwvZ3J1Yi5kLzAwX2hlYWRlci5pbiBncnViLTEu
-OTgvdXRpbC9ncnViLmQvMDBfaGVhZGVyLmluCi0tLSBncnViLTEuOTgub3JpZy91dGlsL2dydWIu
-ZC8wMF9oZWFkZXIuaW4JMjAxMC0wMy0xMCAyMDozMDo1Ni4zMTk2MDgzMjUgLTA0MDAKKysrIGdy
-dWItMS45OC91dGlsL2dydWIuZC8wMF9oZWFkZXIuaW4JMjAxMC0wMy0xMCAyMzowMToyMC44NTY2
-MTI3MDEgLTA0MDAKQEAgLTEwNCw2ICsxMDQsMjAgQEAKICAgICB0ZXJtaW5hbCBnZnh0ZXJtCiAg
-IGZpCiBFT0YKK2lmIFsgeCRHUlVCX0JBQ0tHUk9VTkQgIT0geCBdICYmIFsgLWYgJEdSVUJfQkFD
-S0dST1VORCBdIFwKKwkmJiBpc19wYXRoX3JlYWRhYmxlX2J5X2dydWIgJEdSVUJfQkFDS0dST1VO
-RDsgdGhlbgorICAgIGVjaG8gIkZvdW5kIGJhY2tncm91bmQ6ICRHUlVCX0JBQ0tHUk9VTkQiID4m
-MgorICAgIGNhc2UgJEdSVUJfQkFDS0dST1VORCBpbiAKKyAgICAgICAgKi5wbmcpICAgICAgICAg
-cmVhZGVyPXBuZyA7OworICAgICAgICAqLnRnYSkgICAgICAgICByZWFkZXI9dGdhIDs7CisgICAg
-ICAgICouanBnfCouanBlZykgIHJlYWRlcj1qcGVnIDs7CisgICAgZXNhYworICAgIHByZXBhcmVf
-Z3J1Yl90b19hY2Nlc3NfZGV2aWNlIGAke2dydWJfcHJvYmV9IC0tdGFyZ2V0PWRldmljZSAkR1JV
-Ql9CQUNLR1JPVU5EYCB8IHNlZCAtZSAicy9eLyAgLyIKKyAgICBjYXQgPDwgRU9GCisgIGluc21v
-ZCAkcmVhZGVyCisgIGJhY2tncm91bmRfaW1hZ2UgKFwkcm9vdClgbWFrZV9zeXN0ZW1fcGF0aF9y
-ZWxhdGl2ZV90b19pdHNfcm9vdCAkR1JVQl9CQUNLR1JPVU5EYAorRU9GCitmaQogaWYgWyB4JEdS
-VUJfVEhFTUUgIT0geCBdICYmIFsgLWYgJEdSVUJfVEhFTUUgXSBcCiAJJiYgaXNfcGF0aF9yZWFk
-YWJsZV9ieV9ncnViICRHUlVCX1RIRU1FOyB0aGVuCiAgICAgZWNobyAiRm91bmQgdGhlbWU6ICRH
-UlVCX1RIRU1FIiA+JjIKZGlmZiAtdXJOIGdydWItMS45OC5vcmlnL3V0aWwvZ3J1Yi1ta2NvbmZp
-Zy5pbiBncnViLTEuOTgvdXRpbC9ncnViLW1rY29uZmlnLmluCi0tLSBncnViLTEuOTgub3JpZy91
-dGlsL2dydWItbWtjb25maWcuaW4JMjAxMC0wMy0xMCAyMDozMDo1Ni4zMTk2MDgzMjUgLTA0MDAK
-KysrIGdydWItMS45OC91dGlsL2dydWItbWtjb25maWcuaW4JMjAxMC0wMy0xMCAyMDozNDowMC42
-ODk1ODIyNjEgLTA0MDAKQEAgLTIyMCw2ICsyMjAsNyBAQAogICBHUlVCX0RJU0FCTEVfTElOVVhf
-VVVJRCBcCiAgIEdSVUJfRElTQUJMRV9MSU5VWF9SRUNPVkVSWSBcCiAgIEdSVUJfR0ZYTU9ERSBc
-CisgIEdSVUJfQkFDS0dST1VORCBcCiAgIEdSVUJfVEhFTUUgXAogICBHUlVCX0dGWFBBWUxPQURf
-TElOVVggXAogICBHUlVCX0RJU0FCTEVfT1NfUFJPQkVSIFwK
---0016368e3073b2aaab04820f0675--
+RGVzY3JpcHRpb246IEFkZHMgZGVwZW5kZW5jeSBjaGVja2luZyBvZiBmb250IGFuZCBpbWFnZXMg
+dXNlZCBieSBzZWxlY3RlZCB0aGVtZQoKZGlmZiAtdXIgZ3J1Yi0xLjk4Lm9yaWcvdXRpbC9ncnVi
+LmQvMDBfaGVhZGVyLmluIGdydWItMS45OC91dGlsL2dydWIuZC8wMF9oZWFkZXIuaW4KLS0tIGdy
+dWItMS45OC5vcmlnL3V0aWwvZ3J1Yi5kLzAwX2hlYWRlci5pbgkyMDEwLTAzLTEyIDEyOjU0OjEy
+LjY4NjU4OTY4MSAtMDQwMAorKysgZ3J1Yi0xLjk4L3V0aWwvZ3J1Yi5kLzAwX2hlYWRlci5pbgky
+MDEwLTAzLTEzIDAxOjU1OjA0LjQyNTQzNzY3MyAtMDQwMApAQCAtMTA4LDYgKzEwOCwyOCBAQAog
+CSYmIGlzX3BhdGhfcmVhZGFibGVfYnlfZ3J1YiAkR1JVQl9USEVNRTsgdGhlbgogICAgIGVjaG8g
+IkZvdW5kIHRoZW1lOiAkR1JVQl9USEVNRSIgPiYyCiAgICAgcHJlcGFyZV9ncnViX3RvX2FjY2Vz
+c19kZXZpY2UgYCR7Z3J1Yl9wcm9iZX0gLS10YXJnZXQ9ZGV2aWNlICRHUlVCX1RIRU1FYCB8IHNl
+ZCAtZSAicy9eLyAgLyIKKyAgICB0aGVtZV9kaXI9YGRpcm5hbWUgJEdSVUJfVEhFTUVgCisgICAg
+b2xkX3JlYWRlcj0ibnVsbCIKKyAgICAjIGFkZCBhbnkgZm9udCBkZXBlbmRlbmN5CisgICAgZm9y
+IGYgaW4gJHt0aGVtZV9kaXJ9LyoucGYyIDsgZG8KKyAgICAgICAgaWYgWyAtZSAkZiBdIDsgdGhl
+bgorICAgICAgICAgICAgZWNobyAiICBsb2FkZm9udCAoXCRyb290KWBtYWtlX3N5c3RlbV9wYXRo
+X3JlbGF0aXZlX3RvX2l0c19yb290ICRmYCIKKyAgICAgICAgZmkKKyAgICBkb25lIAorICAgICMg
+YWRkaW5nIGluc21vZCBkZXBlbmRlbmNpZXMgZm9yIGltYWdlcworICAgIGZvciBmIGluICR7dGhl
+bWVfZGlyfS8qLntqcGcsanBlZyxwbmcsdGdhfSA7IGRvCisgICAgICAgIGlmIFsgLWUgJGYgXSA7
+IHRoZW4KKyAgICAgICAgICAgIGNhc2UgJGYgaW4KKyAgICAgICAgICAgICAgICAqLnBuZykgICAg
+ICAgICByZWFkZXI9cG5nIDs7CisgICAgICAgICAgICAgICAgKi50Z2EpICAgICAgICAgcmVhZGVy
+PXRnYSA7OworICAgICAgICAgICAgICAgICouanBnfCouanBlZykgIHJlYWRlcj1qcGVnIDs7Cisg
+ICAgICAgICAgICBlc2FjCisgICAgICAgICAgICBpZiBbICRvbGRfcmVhZGVyICE9ICRyZWFkZXIg
+XSA7IHRoZW4KKyAgICAgICAgICAgICAgIGVjaG8gIiAgaW5zbW9kICR7cmVhZGVyfSIKKyAgICAg
+ICAgICAgICAgICBvbGRfcmVhZGVyPSRyZWFkZXIKKyAgICAgICAgICAgIGZpCisgICAgICAgICBm
+aQorICAgIGRvbmUgCiAgICAgY2F0IDw8IEVPRgogICBpbnNtb2QgZ2Z4bWVudQogICBzZXQgdGhl
+bWU9KFwkcm9vdClgbWFrZV9zeXN0ZW1fcGF0aF9yZWxhdGl2ZV90b19pdHNfcm9vdCAkR1JVQl9U
+SEVNRWAK
+--000e0cd15316c4dce10482161536--
 
 
