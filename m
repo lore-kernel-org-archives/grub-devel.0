@@ -1,62 +1,54 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Ns2xT-0002am-P1
-	for mharc-grub-devel@gnu.org; Wed, 17 Mar 2010 19:47:27 -0400
+	id 1Ns3Cv-0006h2-Pq
+	for mharc-grub-devel@gnu.org; Wed, 17 Mar 2010 20:03:25 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Ns2xR-0002Y6-N1
-	for grub-devel@gnu.org; Wed, 17 Mar 2010 19:47:25 -0400
-Received: from [140.186.70.92] (port=49585 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Ns2xQ-0002WQ-7i
-	for grub-devel@gnu.org; Wed, 17 Mar 2010 19:47:25 -0400
+	id 1Ns3Cu-0006gx-3G
+	for grub-devel@gnu.org; Wed, 17 Mar 2010 20:03:24 -0400
+Received: from [140.186.70.92] (port=55568 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Ns3Cs-0006gl-QW
+	for grub-devel@gnu.org; Wed, 17 Mar 2010 20:03:23 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <carlespina@gmail.com>) id 1Ns2xP-0007Ft-6Z
-	for grub-devel@gnu.org; Wed, 17 Mar 2010 19:47:24 -0400
-Received: from mail-bw0-f221.google.com ([209.85.218.221]:56048)
+	(envelope-from <phcoder@gmail.com>) id 1Ns3Cr-0008Kt-LX
+	for grub-devel@gnu.org; Wed, 17 Mar 2010 20:03:22 -0400
+Received: from mail-bw0-f221.google.com ([209.85.218.221]:40637)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <carlespina@gmail.com>) id 1Ns2xO-0007Fm-TF
-	for grub-devel@gnu.org; Wed, 17 Mar 2010 19:47:23 -0400
-Received: by bwz21 with SMTP id 21so1706663bwz.15
-	for <grub-devel@gnu.org>; Wed, 17 Mar 2010 16:47:21 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1Ns3Cr-0008Ki-CN
+	for grub-devel@gnu.org; Wed, 17 Mar 2010 20:03:21 -0400
+Received: by bwz21 with SMTP id 21so1717081bwz.15
+	for <grub-devel@gnu.org>; Wed, 17 Mar 2010 17:03:20 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:sender:received:received
-	:received:date:from:to:subject:message-id:references:mime-version
-	:content-type:content-disposition:in-reply-to:user-agent;
-	bh=R6XQwLNbvSmbNaTAP6qndUHBkCCtSPRs+EP9/MWnX+w=;
-	b=KUiL+iMbLTSa3ufOQiVqZ/SHbEZwkGl4rh8GcHDDWjbCKWcnZR7Dle4rZIb2FQjord
-	W6RCIQp4AglORVw3TSxBYzmucbSl450dPXTGZ1zrPKEoMepf0TnpSNEO8udt2sbR2Z8V
-	S9b5a3zuHxzbn0Fm0vmWe42jeuBzRbQkBU7ck=
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:x-enigmail-version:content-type;
+	bh=nhwDT+uP0i697ETNPRRz6LbCHXCxZAd4oIVy9Hq4MEo=;
+	b=thFsW11VGiBXIWCdG7NoHGY0n5Fb6seZCXqS5tjw8AQMoLTNEs476Jv1HfEJMeLwUI
+	NxWDQ/7AWGjtmES7FXOcaGXUUuoJUEkwURCBsl3zgGPzpNU8ID8KJlgqlIf3hdyYLiTA
+	npnfynfCz7Ana6VmBpHcpqGLGHeAWKO8J/WvM=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=sender:date:from:to:subject:message-id:references:mime-version
-	:content-type:content-disposition:in-reply-to:user-agent;
-	b=G9dWre3m5kkYThYgTvZdb12Y/48Jvr520bvn8eu8G2l3zN4OoKjyXVVckaZyaKZc6D
-	0qHxBlCCeLxM/qLBDsfMfF0+OBeEyKABlMBfZqnChz/VK5OAincnb4PXbYZl2Vn1UW9/
-	IzTmp/EXcpvbE5J8tFlbGf8K1sixqaPpYZV90=
-Received: by 10.204.2.196 with SMTP id 4mr482928bkk.121.1268869641238;
-	Wed, 17 Mar 2010 16:47:21 -0700 (PDT)
-Received: from mail.pina.cat (197.Red-80-32-81.staticIP.rima-tde.net
-	[80.32.81.197])
-	by mx.google.com with ESMTPS id a11sm32840694bkc.21.2010.03.17.16.47.20
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	b=ZfGbQf3B0egc1+a9hD1D+ee7uVrV71m9iNM9yQPMRr3+4weUXWMZ6D+nguv1Q5KiMv
+	ojQomdAlUvT83On1WBmuIaxM3BX7vG/MsVFJQxwhhd98FTqi175n4wNtvWEtcERXfbgb
+	y82UUrwlGZ5BRrpl3osniN5M06RxCsKEE5aRg=
+Received: by 10.204.4.135 with SMTP id 7mr1882471bkr.99.1268870600077;
+	Wed, 17 Mar 2010 17:03:20 -0700 (PDT)
+Received: from debian.bg45.phnet (gprs37.swisscom-mobile.ch [193.247.250.37])
+	by mx.google.com with ESMTPS id 16sm5016218bwz.1.2010.03.17.17.03.17
 	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Wed, 17 Mar 2010 16:47:20 -0700 (PDT)
-Sender: Carles Pina i Estany <carlespina@gmail.com>
-Received: from pinux (cpc2-hari6-0-0-cust86.hari.cable.virginmedia.com
-	[82.45.164.87])
-	by mail.pina.cat (Postfix) with ESMTPA id C292E288F2FEE
-	for <grub-devel@gnu.org>; Thu, 18 Mar 2010 00:47:18 +0100 (CET)
-Received: from pinux (localhost.localdomain [127.0.0.1])
-	by pinux (Postfix) with ESMTP id 2EC56894F9E
-	for <grub-devel@gnu.org>; Wed, 17 Mar 2010 23:47:18 +0000 (GMT)
-Received: by pinux (Postfix, from userid 1000)
-	id 7E554894F9B; Wed, 17 Mar 2010 23:12:11 +0000 (GMT)
-Date: Wed, 17 Mar 2010 23:12:11 +0000
-From: Carles Pina i Estany <carles@pina.cat>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20100317231211.GA30386@pina.cat>
-References: <4BA0FFCC.3000109@gmail.com>
+	Wed, 17 Mar 2010 17:03:18 -0700 (PDT)
+Message-ID: <4BA16DBB.7060704@gmail.com>
+Date: Thu, 18 Mar 2010 01:03:07 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <4BA0FFCC.3000109@gmail.com>
-User-Agent: Mutt/1.5.20 (2009-06-14)
+To: The development of GNU GRUB <grub-devel@gnu.org>
+References: <4BA0FFCC.3000109@gmail.com> <20100317231211.GA30386@pina.cat>
+In-Reply-To: <20100317231211.GA30386@pina.cat>
+X-Enigmail-Version: 0.95.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig0CDEC1E70025626B44124447"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: Broken build
 X-BeenThere: grub-devel@gnu.org
@@ -71,24 +63,61 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 17 Mar 2010 23:47:25 -0000
+X-List-Received-Date: Thu, 18 Mar 2010 00:03:24 -0000
+
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig0CDEC1E70025626B44124447
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+Carles Pina i Estany wrote:
+> Hi,
+>
+> On Mar/17/2010, Bruce Dubbs wrote:
+>  =20
+>> With the addition of the internationalization code, building GRUB in
+>> a separate directory fails.
+>>    =20
+>
+> I'll take a look into it "soon" (next days or next week)
+>
+> Probably it's an easy thing, if someone checks it before please report
+> :-)
+>  =20
+        cd $(srcdir) && $(XGETTEXT) -ctranslate --from-code=3Dutf-8 -o $@=
+
+-f $< --keyword=3D_ --keyword=3DN_
+to
+        cd $(srcdir) && $(XGETTEXT) -ctranslate --from-code=3Dutf-8 -o $@=
+
+-f po/POTFILES --keyword=3D_ --keyword=3DN_
+Feel free to test & commit
+
+> Thanks for the report,
+>
+>  =20
 
 
-Hi,
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
 
-On Mar/17/2010, Bruce Dubbs wrote:
-> With the addition of the internationalization code, building GRUB in
-> a separate directory fails.
 
-I'll take a look into it "soon" (next days or next week)
 
-Probably it's an easy thing, if someone checks it before please report
-:-)
+--------------enig0CDEC1E70025626B44124447
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
-Thanks for the report,
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.10 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
 
--- 
-Carles Pina i Estany
-	http://pinux.info
+iF4EAREKAAYFAkuhbcIACgkQNak7dOguQgnFIgD9HWuk9VS65LOMSyAA9Yxvdv9y
++vKUeXYGhr0bJL65uboA/3uozdC4viyIPcRW+LXKPWbqHakJGeXQKPTDGp0/nkp2
+=lYM0
+-----END PGP SIGNATURE-----
+
+--------------enig0CDEC1E70025626B44124447--
 
 
