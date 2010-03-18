@@ -1,56 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Ns41p-0004EE-0C
-	for mharc-grub-devel@gnu.org; Wed, 17 Mar 2010 20:56:01 -0400
+	id 1Ns4D4-0001gT-L2
+	for mharc-grub-devel@gnu.org; Wed, 17 Mar 2010 21:07:38 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Ns41n-0004DG-Be
-	for grub-devel@gnu.org; Wed, 17 Mar 2010 20:55:59 -0400
-Received: from [140.186.70.92] (port=55995 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Ns41m-0004CW-20
-	for grub-devel@gnu.org; Wed, 17 Mar 2010 20:55:58 -0400
+	id 1Ns4D2-0001ei-EB
+	for grub-devel@gnu.org; Wed, 17 Mar 2010 21:07:36 -0400
+Received: from [140.186.70.92] (port=50281 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Ns4D1-0001db-7r
+	for Grub-devel@gnu.org; Wed, 17 Mar 2010 21:07:36 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <bruce.dubbs@gmail.com>) id 1Ns41k-0004e1-VH
-	for grub-devel@gnu.org; Wed, 17 Mar 2010 20:55:57 -0400
-Received: from mail-yx0-f194.google.com ([209.85.210.194]:39703)
+	(envelope-from <famcool@gmail.com>) id 1Ns4Cz-0005gG-Kh
+	for Grub-devel@gnu.org; Wed, 17 Mar 2010 21:07:35 -0400
+Received: from mail-px0-f194.google.com ([209.85.216.194]:56073)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <bruce.dubbs@gmail.com>) id 1Ns41k-0004dv-Rs
-	for grub-devel@gnu.org; Wed, 17 Mar 2010 20:55:56 -0400
-Received: by yxe32 with SMTP id 32so878918yxe.24
-	for <grub-devel@gnu.org>; Wed, 17 Mar 2010 17:55:56 -0700 (PDT)
+	(envelope-from <famcool@gmail.com>) id 1Ns4Cz-0005g5-GM
+	for Grub-devel@gnu.org; Wed, 17 Mar 2010 21:07:33 -0400
+Received: by pxi32 with SMTP id 32so1257957pxi.1
+	for <Grub-devel@gnu.org>; Wed, 17 Mar 2010 18:07:31 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=TU3A9kuPCRy464IxMvl1NCFuQEXaFR0Fi3mcVZGweJU=;
-	b=diR22EdixntI7mpobXC04jWcJAJcblbhwrrFVDsHpBMa23gVrM7r6Y5IbEIoaxDEgq
-	lUxzCbH8FpfKRiFcNJ8oeN5fpk9Zg5T0Jgl8g2SRDMddk9LJlpBVIlTEVjxDeALg0h2F
-	e9apZUxh7lVCO2PU8v/U8ycfj76Xj6ZGFiqG8=
+	h=domainkey-signature:mime-version:received:from:date:message-id
+	:subject:to:content-type;
+	bh=i63thMNGkpEOu8PbAvfc8zfzePzVjNfV5SM7tLRo50M=;
+	b=vZCayUds+WTPayd4deseJX0Q0r7sIG1To3I+8csQz/z5y0yPLy4VnG4uKmRxEJzslS
+	vxcksRlW+OXjZhWjQCUKBqOEdatiZaEJpcUjXnUwWciQbA9GFqvojWWrhtxqWGK3iSI0
+	FAlOVX3OSfv/dyENhN+bgZdpg2cHsy9CyLOsw=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=N1Mn3bGHArwqUvQazpdxSCt1OLPohy1HdxXyi3wApj2lqB9s0NcTW3LhDLbmQKZAtk
-	uPqqxkAqlzG7xHU2B9NRSLdbuwTCV2epPqI9OA5lRRvQJb7dIJXeeao7dP3y/lfNlO47
-	cTEJkHnD8K/iSe+ReBDeYdh+iZMilwibr6WEU=
-Received: by 10.150.47.13 with SMTP id u13mr6059482ybu.239.1268873756112;
-	Wed, 17 Mar 2010 17:55:56 -0700 (PDT)
-Received: from [192.168.0.75] (cpe-24-174-180-111.satx.res.rr.com
-	[24.174.180.111])
-	by mx.google.com with ESMTPS id 5sm870538yxg.10.2010.03.17.17.55.54
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Wed, 17 Mar 2010 17:55:54 -0700 (PDT)
-Message-ID: <4BA17A19.60301@gmail.com>
-Date: Wed, 17 Mar 2010 19:55:53 -0500
-From: Bruce Dubbs <bruce.dubbs@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
-	rv:1.8.1.16) Gecko/20080722 SeaMonkey/1.1.11
+	h=mime-version:from:date:message-id:subject:to:content-type;
+	b=s9YtfdS69oQ5bstimJ1Ys22hDzRInmZnL6R7uKdzOueKAYK000ZzBrHAzDymt9F5Tt
+	qXEU19p5ouZ/aAdQQ8SG7sU+L4GTQznxG89IFtxjAOLP4KkI2dRqnNl0Hb83cnVKkLPD
+	hGvzORfUO5n+Ano7Y5fg08wKQkJpyOcWVYbA8=
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <4BA0FFCC.3000109@gmail.com> <20100317231211.GA30386@pina.cat>
-	<4BA16DBB.7060704@gmail.com>
-In-Reply-To: <4BA16DBB.7060704@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Received: by 10.143.24.15 with SMTP id b15mr947823wfj.41.1268874451107; Wed, 
+	17 Mar 2010 18:07:31 -0700 (PDT)
+From: Fam Zheng <famcool@gmail.com>
+Date: Thu, 18 Mar 2010 09:07:11 +0800
+Message-ID: <81ad598c1003171807m5aaae29bhc5abc3d9e3e80637@mail.gmail.com>
+To: Grub-devel@gnu.org
+Content-Type: multipart/alternative; boundary=001636e0ac62ec3fc7048208dad3
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Broken build
+Cc: 
+Subject: Minix subpartition support.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -63,67 +51,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 18 Mar 2010 00:55:59 -0000
+X-List-Received-Date: Thu, 18 Mar 2010 01:07:36 -0000
 
-Vladimir 'φ-coder/phcoder' Serbinenko wrote:
-> Carles Pina i Estany wrote:
->> Hi,
->>
->> On Mar/17/2010, Bruce Dubbs wrote:
->>   
->>> With the addition of the internationalization code, building GRUB in
->>> a separate directory fails.
->>>     
->> I'll take a look into it "soon" (next days or next week)
->>
->> Probably it's an easy thing, if someone checks it before please report
->> :-)
->>   
->         cd $(srcdir) && $(XGETTEXT) -ctranslate --from-code=utf-8 -o $@
-> -f $< --keyword=_ --keyword=N_
-> to
->         cd $(srcdir) && $(XGETTEXT) -ctranslate --from-code=utf-8 -o $@
-> -f po/POTFILES --keyword=_ --keyword=N_
-> Feel free to test & commit
+--001636e0ac62ec3fc7048208dad3
+Content-Type: text/plain; charset=ISO-8859-1
 
-I don't think so.  When generated, the makefile has:
+Hi,
 
-$(srcdir)/po/$(PACKAGE).pot: po/POTFILES po/POTFILES-shell
-    cd $(srcdir) && $(XGETTEXT) -ctranslate --from-code=utf-8 -o $@ -f 
-$< --keyword=_ --keyword=N_
+As I'm trying around minix.mod, I found that if a partition is made with
+LINUX mkfs.minix, it's well supported by GRUB and can be recognized when
+root (hdX,Y).
 
-which when instantiated by make is:
+But when it comes to the partition minix is installed in, GRUB can't
+recognize any more,
+I think the reason is in this case the partition is subpartition'ed into
+three. Then how can I access the files in those subpartitions, do I have to
+modify the minix module?
 
-../po/grub.pot: po/POTFILES po/POTFILES-shell
-   cd .. && /usr/bin/xgettext -ctranslate --from-code=utf-8 \
-            -o ../po/grub.pot -f po/POTFILES --keyword=_ --keyword=N_
+-- 
+Best Regards!
 
-/usr/bin/xgettext: cannot create output file "../po/grub.pot": No such 
-file or directory
+Fam
 
-If I change this to:
+--001636e0ac62ec3fc7048208dad3
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
 
-po/grub.pot: $(srcdir)/po/POTFILES $(srcdir)/po/POTFILES-shell
-   mkdir -p po
-   $(XGETTEXT) -ctranslate --from-code=utf-8 -o $@ \
-   -f $< --keyword=_ --keyword=N
+Hi,<div><br></div><div>As I&#39;m trying around minix.mod, I found that if =
+a partition is made with LINUX mkfs.minix, it&#39;s well supported by GRUB =
+and can be recognized when root (hdX,Y).</div><div><br></div><div>But when =
+it comes to the partition minix is installed in, GRUB can&#39;t recognize a=
+ny more,</div>
 
-I get the error:
+<div>I think the reason is in this case the partition is subpartition&#39;e=
+d into three. Then how can I access the files in those subpartitions, do I =
+have to modify the minix module?</div><div><div><br>-- <br>Best Regards!</d=
+iv>
 
-   /usr/bin/xgettext: error while opening "commands/acpi.c" for reading: 
-No such file or directory
+<div><br></div><div>Fam<br><br>
+</div></div>
 
-We need something like:
-
-po/grub.pot: $(srcdir)/po/POTFILES $(srcdir)/po/POTFILES-shell
-   mkdir -p po
-   DIR=$PWD
-   cd $(srcdir) && $(XGETTEXT) -ctranslate --from-code=utf-8 \
-     -o $(DIR)/$@ -f po/POTFILES --keyword=_ --keyword=N
-
-The use of $< is wrong here because of the cd command.
-
-
-   -- Bruce
+--001636e0ac62ec3fc7048208dad3--
 
 
