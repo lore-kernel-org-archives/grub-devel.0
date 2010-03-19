@@ -1,43 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NsIzY-0000Zf-NP
-	for mharc-grub-devel@gnu.org; Thu, 18 Mar 2010 12:54:40 -0400
+	id 1NsaiX-0005Cc-Jw
+	for mharc-grub-devel@gnu.org; Fri, 19 Mar 2010 07:50:17 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NsIzV-0000Xd-VC
-	for grub-devel@gnu.org; Thu, 18 Mar 2010 12:54:38 -0400
-Received: from [140.186.70.92] (port=37834 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NsIzT-0000Vz-UF
-	for grub-devel@gnu.org; Thu, 18 Mar 2010 12:54:37 -0400
+	id 1NsaiV-00059E-5N
+	for grub-devel@gnu.org; Fri, 19 Mar 2010 07:50:15 -0400
+Received: from [140.186.70.92] (port=47276 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NsaiT-00057H-DF
+	for grub-devel@gnu.org; Fri, 19 Mar 2010 07:50:14 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <mariovazq@gmail.com>) id 1NsIzS-0003Ej-Sh
-	for grub-devel@gnu.org; Thu, 18 Mar 2010 12:54:35 -0400
-Received: from mail-pz0-f182.google.com ([209.85.222.182]:42019)
+	(envelope-from <cjwatson@ubuntu.com>) id 1NsaiS-0005FH-2y
+	for grub-devel@gnu.org; Fri, 19 Mar 2010 07:50:13 -0400
+Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:50777)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <mariovazq@gmail.com>) id 1NsIzS-0003Ef-Nh
-	for grub-devel@gnu.org; Thu, 18 Mar 2010 12:54:34 -0400
-Received: by pzk12 with SMTP id 12so1225293pzk.14
-	for <grub-devel@gnu.org>; Thu, 18 Mar 2010 09:54:33 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:date:message-id:subject
-	:from:to:content-type;
-	bh=HL1LpcS2eB8HiT/zW1h0HwRtWcGOifxaXq7XJrQ7an8=;
-	b=pBGlUt7hsiBgoZnnPFRcFVesHpMkGU4ObY4mP4dEigsKQOf+KHrHYZnqtxR7l6lGN4
-	nbHXenmt1xkV0Bh3nMzqOwwHNlLv+94Y4gd+3WUuA8tlTRhiR7zC+Ab7FJiPHI+rjl4B
-	VeYzd4+Zp8kDtUKeEGXAEqVDUqafmmXHPCIHE=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:date:message-id:subject:from:to:content-type;
-	b=X3jMcK62kO7uGORrLtf4Mxn9dCoQFy5PC/+6IAe6mqsP1g2onZSSI8sJza091mXUvp
-	wQd6Tin1D6IRHbBK9orA9fZ5okz9tXdcBDFbumu9Dts1Wnm2xf77UFHzr0MUp0VZqsx0
-	9I7/FOj5UfNEe2ByqRVcIN06mO3WonkbA0zeo=
-MIME-Version: 1.0
-Received: by 10.142.196.17 with SMTP id t17mr1426649wff.118.1268931272956; 
-	Thu, 18 Mar 2010 09:54:32 -0700 (PDT)
-Date: Thu, 18 Mar 2010 12:54:32 -0400
-Message-ID: <c2106971003180954u23844209v7226706329b16c83@mail.gmail.com>
-From: Mario Vazquez <mariovazq@gmail.com>
+	(envelope-from <cjwatson@ubuntu.com>) id 1NsaiR-0005F7-Qq
+	for grub-devel@gnu.org; Fri, 19 Mar 2010 07:50:12 -0400
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost03.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1NsaiQ-0005As-2b
+	for grub-devel@gnu.org; Fri, 19 Mar 2010 11:50:10 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) for grub-devel@gnu.org
+	id 1NsaiP-0008S0-00; Fri, 19 Mar 2010 11:50:09 +0000
+Date: Fri, 19 Mar 2010 11:50:09 +0000
+From: Colin Watson <cjwatson@ubuntu.com>
 To: grub-devel@gnu.org
-Content-Type: multipart/mixed; boundary=000e0cd15316c4dce10482161536
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: RE: grub themes fail to load due to missing dependencies
+Message-ID: <20100319115008.GV20777@riva.ucam.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost03-IP: [82.69.40.219]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: [PATCH] Fix locale installation
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,46 +44,75 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 18 Mar 2010 16:54:38 -0000
+X-List-Received-Date: Fri, 19 Mar 2010 11:50:15 -0000
 
---000e0cd15316c4dce10482161536
-Content-Type: text/plain; charset=ISO-8859-1
+(cpina, if you're reading, I'd particularly appreciate your review.)
 
-In my previous post the patch was recognized as binary.  Included the
-patch with a description entry to see if this time is recognized
-correctly.
+As far as I can see, locale installation is just wrong right now.
+${pkglibdir}/locale/*.mo never exists, and copying files from
+${grubdir}/locale/ to ${grubdir}/locale/ is pretty odd too ...
 
---000e0cd15316c4dce10482161536
-Content-Type: application/octet-stream; name="gfxmenu-dependencies.patch"
-Content-Disposition: attachment; filename="gfxmenu-dependencies.patch"
-Content-Transfer-Encoding: base64
-X-Attachment-Id: f_g6xsss0h0
+I think this patch matches reality rather better.
 
-RGVzY3JpcHRpb246IEFkZHMgZGVwZW5kZW5jeSBjaGVja2luZyBvZiBmb250IGFuZCBpbWFnZXMg
-dXNlZCBieSBzZWxlY3RlZCB0aGVtZQoKZGlmZiAtdXIgZ3J1Yi0xLjk4Lm9yaWcvdXRpbC9ncnVi
-LmQvMDBfaGVhZGVyLmluIGdydWItMS45OC91dGlsL2dydWIuZC8wMF9oZWFkZXIuaW4KLS0tIGdy
-dWItMS45OC5vcmlnL3V0aWwvZ3J1Yi5kLzAwX2hlYWRlci5pbgkyMDEwLTAzLTEyIDEyOjU0OjEy
-LjY4NjU4OTY4MSAtMDQwMAorKysgZ3J1Yi0xLjk4L3V0aWwvZ3J1Yi5kLzAwX2hlYWRlci5pbgky
-MDEwLTAzLTEzIDAxOjU1OjA0LjQyNTQzNzY3MyAtMDQwMApAQCAtMTA4LDYgKzEwOCwyOCBAQAog
-CSYmIGlzX3BhdGhfcmVhZGFibGVfYnlfZ3J1YiAkR1JVQl9USEVNRTsgdGhlbgogICAgIGVjaG8g
-IkZvdW5kIHRoZW1lOiAkR1JVQl9USEVNRSIgPiYyCiAgICAgcHJlcGFyZV9ncnViX3RvX2FjY2Vz
-c19kZXZpY2UgYCR7Z3J1Yl9wcm9iZX0gLS10YXJnZXQ9ZGV2aWNlICRHUlVCX1RIRU1FYCB8IHNl
-ZCAtZSAicy9eLyAgLyIKKyAgICB0aGVtZV9kaXI9YGRpcm5hbWUgJEdSVUJfVEhFTUVgCisgICAg
-b2xkX3JlYWRlcj0ibnVsbCIKKyAgICAjIGFkZCBhbnkgZm9udCBkZXBlbmRlbmN5CisgICAgZm9y
-IGYgaW4gJHt0aGVtZV9kaXJ9LyoucGYyIDsgZG8KKyAgICAgICAgaWYgWyAtZSAkZiBdIDsgdGhl
-bgorICAgICAgICAgICAgZWNobyAiICBsb2FkZm9udCAoXCRyb290KWBtYWtlX3N5c3RlbV9wYXRo
-X3JlbGF0aXZlX3RvX2l0c19yb290ICRmYCIKKyAgICAgICAgZmkKKyAgICBkb25lIAorICAgICMg
-YWRkaW5nIGluc21vZCBkZXBlbmRlbmNpZXMgZm9yIGltYWdlcworICAgIGZvciBmIGluICR7dGhl
-bWVfZGlyfS8qLntqcGcsanBlZyxwbmcsdGdhfSA7IGRvCisgICAgICAgIGlmIFsgLWUgJGYgXSA7
-IHRoZW4KKyAgICAgICAgICAgIGNhc2UgJGYgaW4KKyAgICAgICAgICAgICAgICAqLnBuZykgICAg
-ICAgICByZWFkZXI9cG5nIDs7CisgICAgICAgICAgICAgICAgKi50Z2EpICAgICAgICAgcmVhZGVy
-PXRnYSA7OworICAgICAgICAgICAgICAgICouanBnfCouanBlZykgIHJlYWRlcj1qcGVnIDs7Cisg
-ICAgICAgICAgICBlc2FjCisgICAgICAgICAgICBpZiBbICRvbGRfcmVhZGVyICE9ICRyZWFkZXIg
-XSA7IHRoZW4KKyAgICAgICAgICAgICAgIGVjaG8gIiAgaW5zbW9kICR7cmVhZGVyfSIKKyAgICAg
-ICAgICAgICAgICBvbGRfcmVhZGVyPSRyZWFkZXIKKyAgICAgICAgICAgIGZpCisgICAgICAgICBm
-aQorICAgIGRvbmUgCiAgICAgY2F0IDw8IEVPRgogICBpbnNtb2QgZ2Z4bWVudQogICBzZXQgdGhl
-bWU9KFwkcm9vdClgbWFrZV9zeXN0ZW1fcGF0aF9yZWxhdGl2ZV90b19pdHNfcm9vdCAkR1JVQl9U
-SEVNRWAK
---000e0cd15316c4dce10482161536--
+2010-03-19  Colin Watson  <cjwatson@ubuntu.com>
+
+	* util/grub-install.in: Copy .mo files from @datadir@/locale, to
+	match where 'make install' puts them.
+	* util/i386/efi/grub-install.in: Likewise.
+
+=== modified file 'util/grub-install.in'
+--- util/grub-install.in	2010-02-03 00:24:07 +0000
++++ util/grub-install.in	2010-03-19 01:04:39 +0000
+@@ -32,6 +32,7 @@ platform=@platform@
+ host_os=@host_os@
+ font=@datadir@/@PACKAGE_TARNAME@/ascii.pf2
+ pkglibdir=${libdir}/`echo ${PACKAGE_TARNAME}/${target_cpu}-${platform} | sed ${transform}`
++localedir=@datadir@/locale
+ 
+ grub_setup=${sbindir}/`echo grub-setup | sed ${transform}`
+ if [ "${target_cpu}-${platform}" = "i386-pc" ] || [ "${target_cpu}-${platform}" = "sparc64-ieee1275" ] || [ "${target_cpu}-${platform}" = "mips-yeeloong" ] ; then
+@@ -263,9 +264,9 @@ fi
+ 
+ # Copy gettext files
+ mkdir -p ${grubdir}/locale/
+-for file in ${grubdir}/locale/*.mo ${pkglibdir}/locale/*.mo; do
+-    if test -f "$file"; then
+-        cp -f "$file" ${grubdir}/locale/
++for dir in ${localedir}/*; do
++    if test -f "$dir/LC_MESSAGES/grub.mo"; then
++        cp -f "$dir/LC_MESSAGES/grub.mo" "${grubdir}/locale/${dir##*/}.mo"
+     fi
+ done
+ 
+
+=== modified file 'util/i386/efi/grub-install.in'
+--- util/i386/efi/grub-install.in	2010-03-04 14:12:34 +0000
++++ util/i386/efi/grub-install.in	2010-03-19 01:04:36 +0000
+@@ -31,6 +31,7 @@ target_cpu=@target_cpu@
+ platform=@platform@
+ host_os=@host_os@
+ pkglibdir=${libdir}/`echo ${PACKAGE_TARNAME}/${target_cpu}-${platform} | sed ${transform}`
++localedir=@datadir@/locale
+ 
+ grub_mkimage=${bindir}/`echo grub-mkimage | sed ${transform}`
+ grub_mkdevicemap=${sbindir}/`echo grub-mkdevicemap | sed ${transform}`
+@@ -182,9 +183,9 @@ done
+ 
+ # Copy gettext files
+ mkdir -p ${grubdir}/locale/
+-for file in ${grubdir}/locale/*.mo ${pkglibdir}/locale/*.mo; do
+-    if test -f "$file"; then
+-        cp -f "$file" ${grubdir}/locale/
++for dir in ${localedir}/*; do
++    if test -f "$dir/LC_MESSAGES/grub.mo"; then
++        cp -f "$dir/LC_MESSAGES/grub.mo" "${grubdir}/locale/${dir##*/}.mo"
+     fi
+ done
+ 
+
+Thanks,
+
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
 
