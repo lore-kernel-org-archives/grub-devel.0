@@ -1,36 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Nu72u-0002U8-BJ
-	for mharc-grub-devel@gnu.org; Tue, 23 Mar 2010 12:33:36 -0400
+	id 1Nu7Eb-00085Q-Li
+	for mharc-grub-devel@gnu.org; Tue, 23 Mar 2010 12:45:41 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Nu72r-0002RZ-UM
-	for grub-devel@gnu.org; Tue, 23 Mar 2010 12:33:33 -0400
-Received: from [140.186.70.92] (port=34980 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Nu72m-0002Iv-F4
-	for grub-devel@gnu.org; Tue, 23 Mar 2010 12:33:33 -0400
+	id 1Nu7Ea-00083L-Ah
+	for grub-devel@gnu.org; Tue, 23 Mar 2010 12:45:40 -0400
+Received: from [140.186.70.92] (port=50819 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Nu7EZ-000817-1o
+	for grub-devel@gnu.org; Tue, 23 Mar 2010 12:45:40 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <P@draigBrady.com>) id 1Nu72j-0004Ei-Cb
-	for grub-devel@gnu.org; Tue, 23 Mar 2010 12:33:28 -0400
-Received: from mail1.slb.deg.dub.stisp.net ([84.203.253.98]:10039)
-	by eggs.gnu.org with smtp (Exim 4.69)
-	(envelope-from <P@draigBrady.com>) id 1Nu72i-0004EN-VQ
-	for grub-devel@gnu.org; Tue, 23 Mar 2010 12:33:25 -0400
-Received: (qmail 26493 invoked from network); 23 Mar 2010 16:33:22 -0000
-Received: from unknown (HELO ?192.168.2.25?) (84.203.137.218)
-	by mail1.slb.deg.dub.stisp.net with SMTP; 23 Mar 2010 16:33:22 -0000
-Message-ID: <4BA8EC3C.1050209@draigBrady.com>
-Date: Tue, 23 Mar 2010 16:28:44 +0000
-From: =?ISO-8859-1?Q?P=E1draig_Brady?= <P@draigBrady.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
-	rv:1.9.1.8) Gecko/20100227 Thunderbird/3.0.3
+	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1Nu7EX-00068u-HG
+	for grub-devel@gnu.org; Tue, 23 Mar 2010 12:45:38 -0400
+Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:54656)
+	by eggs.gnu.org with esmtp (Exim 4.69)
+	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1Nu7EX-00068h-C4
+	for grub-devel@gnu.org; Tue, 23 Mar 2010 12:45:37 -0400
+Received: from relay1.zedat.fu-berlin.de ([130.133.4.67])
+	by outpost1.zedat.fu-berlin.de (Exim 4.69)
+	for grub-devel@gnu.org with esmtp
+	(envelope-from <glaubitz@physik.fu-berlin.de>)
+	id <1Nu7EW-0001nb-02>; Tue, 23 Mar 2010 17:45:36 +0100
+Received: from mx.physik.fu-berlin.de ([160.45.64.218])
+	by relay1.zedat.fu-berlin.de (Exim 4.69)
+	for grub-devel@gnu.org with esmtp
+	(envelope-from <glaubitz@physik.fu-berlin.de>)
+	id <1Nu7EV-0002I0-Tq>; Tue, 23 Mar 2010 17:45:35 +0100
+Received: from z6.physik.fu-berlin.de ([160.45.66.66])
+	by mx.physik.fu-berlin.de with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.69) (envelope-from <glaubitz@physik.fu-berlin.de>)
+	id 1Nu7EV-000221-Of
+	for grub-devel@gnu.org; Tue, 23 Mar 2010 17:45:35 +0100
+Received: from glaubitz by z6.physik.fu-berlin.de with local (Exim 4.71 #1
+	(Debian)) id 1Nu7EV-0003d5-NM
+	for <grub-devel@gnu.org>; Tue, 23 Mar 2010 17:45:35 +0100
+Date: Tue, 23 Mar 2010 17:45:35 +0100
+To: grub-devel@gnu.org
+Message-ID: <20100323164535.GC27981@physik.fu-berlin.de>
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <OFF44221D0.F1FDFA40-ON482576EF.0025FC08-482576EF.002693B0@zte.com.cn>
-In-Reply-To: <OFF44221D0.F1FDFA40-ON482576EF.0025FC08-482576EF.002693B0@zte.com.cn>
-X-Enigmail-Version: 1.0.1
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: FreeBSD 4.6-4.9
-Subject: Re: grub2 architecture
+Content-Type: multipart/mixed; boundary="eJnRUKwClWJh1Khz"
+Content-Disposition: inline
+User-Agent: Mutt/1.5.20 (2009-06-14)
+From: Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+X-Originating-IP: 160.45.64.218
+X-ZEDAT-Hint: A
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: [PATCH] Grammar fix for loadable module support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,22 +56,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 23 Mar 2010 16:33:34 -0000
+X-List-Received-Date: Tue, 23 Mar 2010 16:45:40 -0000
 
-On 23/03/10 07:00, yu.haifeng2@zte.com.cn wrote:
-> 
-> I am a newboy,I want to join the designing,but I donn't known the
-> grub2'architecture,
-> despite of having reading most of the code of the grub legacy.
-> 
-> Aynone can help me?
 
-A very old high level summary
-(wow grub2 is in dev a long time)
+--eJnRUKwClWJh1Khz
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-http://www.pixelbeat.orgs/docs/disk/
+Hi,
 
-cheers,
-Pádraig.
+my machine just stopped at boot because of a GRUB error with the error
+message:
+
+"error: the symbol 'grub_env_find' not found."
+
+The grammar of that error message is a bit weird so I changed the
+sentence into a more common grammar for error messages:
+
+"error: symbol not found: 'grub_env_find'."
+
+Please find the attached mini patch ;).
+
+Adrian
+
+--eJnRUKwClWJh1Khz
+Content-Type: text/x-diff; charset=us-ascii
+Content-Disposition: attachment; filename="0001_loadable_module_support_grammar_fix.patch"
+
+--- kern/dl.c	2010-03-23 17:10:21.000000000 +0100
++++ kern/dl.c.new2	2010-03-23 17:13:56.000000000 +0100
+@@ -348,7 +348,7 @@
+ 	      sym->st_value = (Elf_Addr) grub_dl_resolve_symbol (name);
+ 	      if (! sym->st_value)
+ 		return grub_error (GRUB_ERR_BAD_MODULE,
+-				   "the symbol `%s' not found", name);
++				   "symbol not found: `%s'", name);
+ 	    }
+ 	  else
+ 	    {
+
+--eJnRUKwClWJh1Khz--
 
 
