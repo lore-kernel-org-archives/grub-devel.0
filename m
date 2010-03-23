@@ -1,39 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NtyB6-0005Ts-LB
-	for mharc-grub-devel@gnu.org; Tue, 23 Mar 2010 03:05:28 -0400
+	id 1Nu72u-0002U8-BJ
+	for mharc-grub-devel@gnu.org; Tue, 23 Mar 2010 12:33:36 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NtyB5-0005TD-7b
-	for grub-devel@gnu.org; Tue, 23 Mar 2010 03:05:27 -0400
-Received: from [140.186.70.92] (port=36882 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NtyB2-0005SN-N3
-	for grub-devel@gnu.org; Tue, 23 Mar 2010 03:05:25 -0400
+	id 1Nu72r-0002RZ-UM
+	for grub-devel@gnu.org; Tue, 23 Mar 2010 12:33:33 -0400
+Received: from [140.186.70.92] (port=34980 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Nu72m-0002Iv-F4
+	for grub-devel@gnu.org; Tue, 23 Mar 2010 12:33:33 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <yu.haifeng2@zte.com.cn>) id 1NtyB0-0007co-D5
-	for grub-devel@gnu.org; Tue, 23 Mar 2010 03:05:24 -0400
-Received: from out1.zte.com.cn ([202.103.147.172]:47490 helo=mx7.zte.com.cn)
-	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <yu.haifeng2@zte.com.cn>) id 1NtyAy-0007aj-BE
-	for grub-devel@gnu.org; Tue, 23 Mar 2010 03:05:22 -0400
-Received: from [192.168.168.1] by [192.168.168.16] with StormMail ESMTP id
-	84131.89294773; Tue, 23 Mar 2010 15:02:36 +0800 (CST)
-Received: from notes_smtp.zte.com.cn ([10.30.1.239])
-	by mse2.zte.com.cn with ESMTP id o2N6xxhT043758
-	for <grub-devel@gnu.org>; Tue, 23 Mar 2010 15:00:06 +0800 (CST)
-	(envelope-from yu.haifeng2@zte.com.cn)
-To: grub-devel@gnu.org
+	(envelope-from <P@draigBrady.com>) id 1Nu72j-0004Ei-Cb
+	for grub-devel@gnu.org; Tue, 23 Mar 2010 12:33:28 -0400
+Received: from mail1.slb.deg.dub.stisp.net ([84.203.253.98]:10039)
+	by eggs.gnu.org with smtp (Exim 4.69)
+	(envelope-from <P@draigBrady.com>) id 1Nu72i-0004EN-VQ
+	for grub-devel@gnu.org; Tue, 23 Mar 2010 12:33:25 -0400
+Received: (qmail 26493 invoked from network); 23 Mar 2010 16:33:22 -0000
+Received: from unknown (HELO ?192.168.2.25?) (84.203.137.218)
+	by mail1.slb.deg.dub.stisp.net with SMTP; 23 Mar 2010 16:33:22 -0000
+Message-ID: <4BA8EC3C.1050209@draigBrady.com>
+Date: Tue, 23 Mar 2010 16:28:44 +0000
+From: =?ISO-8859-1?Q?P=E1draig_Brady?= <P@draigBrady.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
+	rv:1.9.1.8) Gecko/20100227 Thunderbird/3.0.3
 MIME-Version: 1.0
-X-Mailer: Lotus Notes Release 6.5.6 March 06, 2007
-Message-ID: <OFF44221D0.F1FDFA40-ON482576EF.0025FC08-482576EF.002693B0@zte.com.cn>
-From: yu.haifeng2@zte.com.cn
-Date: Tue, 23 Mar 2010 15:00:18 +0800
-X-MIMETrack: Serialize by Router on notes_smtp/zte_ltd(Release 6.5.4|March 27,
-	2005) at 2010-03-23 14:59:57,
-	Serialize complete at 2010-03-23 14:59:57
-Content-Type: multipart/alternative;
-	boundary="=_alternative 002693A3482576EF_="
-X-MAIL: mse2.zte.com.cn o2N6xxhT043758
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: grub2 architecture
+To: The development of GNU GRUB <grub-devel@gnu.org>
+References: <OFF44221D0.F1FDFA40-ON482576EF.0025FC08-482576EF.002693B0@zte.com.cn>
+In-Reply-To: <OFF44221D0.F1FDFA40-ON482576EF.0025FC08-482576EF.002693B0@zte.com.cn>
+X-Enigmail-Version: 1.0.1
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: FreeBSD 4.6-4.9
+Subject: Re: grub2 architecture
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,53 +43,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 23 Mar 2010 07:05:27 -0000
+X-List-Received-Date: Tue, 23 Mar 2010 16:33:34 -0000
 
-This is a multipart message in MIME format.
---=_alternative 002693A3482576EF_=
-Content-Type: text/plain; charset="US-ASCII"
+On 23/03/10 07:00, yu.haifeng2@zte.com.cn wrote:
+> 
+> I am a newboy,I want to join the designing,but I donn't known the
+> grub2'architecture,
+> despite of having reading most of the code of the grub legacy.
+> 
+> Aynone can help me?
 
-I am a newboy,I want to join the designing,but I donn't known the 
-grub2'architecture,
-despite of having reading most of the code of the grub legacy.
+A very old high level summary
+(wow grub2 is in dev a long time)
 
-Aynone can help me?
+http://www.pixelbeat.orgs/docs/disk/
 
-Thanks.
-
-
-
-
-
---------------------------------------------------------
-ZTE Information Security Notice: The information contained in this mail is solely property of the sender's organization. This mail communication is confidential. Recipients named above are obligated to maintain secrecy and are not permitted to disclose the contents of this communication to others.
-This email and any files transmitted with it are confidential and intended solely for the use of the individual or entity to whom they are addressed. If you have received this email in error please notify the originator of the message. Any views expressed in this message are those of the individual sender.
-This message has been scanned for viruses and Spam by ZTE Anti-Spam system.
-
---=_alternative 002693A3482576EF_=
-Content-Type: text/html; charset="US-ASCII"
-
-
-<br><font size=2 face="sans-serif">I am a newboy,I want to join the designing,but
-I donn't known the grub2'architecture,</font>
-<br><font size=2 face="sans-serif">despite of having reading most of the
-code of the grub legacy.</font>
-<br>
-<br><font size=2 face="sans-serif">Aynone can help me?</font>
-<br>
-<br><font size=2 face="sans-serif">Thanks.<br>
-</font>
-<table>
-<tr>
-<td>
-<div align=center></div>
-<td></table>
-<br><br><pre>
---------------------------------------------------------
-ZTE&nbsp;Information&nbsp;Security&nbsp;Notice:&nbsp;The&nbsp;information&nbsp;contained&nbsp;in&nbsp;this&nbsp;mail&nbsp;is&nbsp;solely&nbsp;property&nbsp;of&nbsp;the&nbsp;sender's&nbsp;organization.&nbsp;This&nbsp;mail&nbsp;communication&nbsp;is&nbsp;confidential.&nbsp;Recipients&nbsp;named&nbsp;above&nbsp;are&nbsp;obligated&nbsp;to&nbsp;maintain&nbsp;secrecy&nbsp;and&nbsp;are&nbsp;not&nbsp;permitted&nbsp;to&nbsp;disclose&nbsp;the&nbsp;contents&nbsp;of&nbsp;this&nbsp;communication&nbsp;to&nbsp;others.
-This&nbsp;email&nbsp;and&nbsp;any&nbsp;files&nbsp;transmitted&nbsp;with&nbsp;it&nbsp;are&nbsp;confidential&nbsp;and&nbsp;intended&nbsp;solely&nbsp;for&nbsp;the&nbsp;use&nbsp;of&nbsp;the&nbsp;individual&nbsp;or&nbsp;entity&nbsp;to&nbsp;whom&nbsp;they&nbsp;are&nbsp;addressed.&nbsp;If&nbsp;you&nbsp;have&nbsp;received&nbsp;this&nbsp;email&nbsp;in&nbsp;error&nbsp;please&nbsp;notify&nbsp;the&nbsp;originator&nbsp;of&nbsp;the&nbsp;message.&nbsp;Any&nbsp;views&nbsp;expressed&nbsp;in&nbsp;this&nbsp;message&nbsp;are&nbsp;those&nbsp;of&nbsp;the&nbsp;individual&nbsp;sender.
-This&nbsp;message&nbsp;has&nbsp;been&nbsp;scanned&nbsp;for&nbsp;viruses&nbsp;and&nbsp;Spam&nbsp;by&nbsp;ZTE&nbsp;Anti-Spam&nbsp;system.
-</pre>
---=_alternative 002693A3482576EF_=--
+cheers,
+Pádraig.
 
 
