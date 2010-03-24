@@ -1,39 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NuQ9p-0002NX-4q
-	for mharc-grub-devel@gnu.org; Wed, 24 Mar 2010 08:58:01 -0400
+	id 1NuT7j-00074v-PY
+	for mharc-grub-devel@gnu.org; Wed, 24 Mar 2010 12:08:03 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NuQ9m-0002M1-H0
-	for grub-devel@gnu.org; Wed, 24 Mar 2010 08:57:58 -0400
-Received: from [140.186.70.92] (port=49158 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NuQ9l-0002L3-74
-	for grub-devel@gnu.org; Wed, 24 Mar 2010 08:57:58 -0400
+	id 1NuT7f-00073Z-Ly
+	for grub-devel@gnu.org; Wed, 24 Mar 2010 12:07:59 -0400
+Received: from [140.186.70.92] (port=33566 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NuT7c-00071l-HD
+	for grub-devel@gnu.org; Wed, 24 Mar 2010 12:07:58 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <cjwatson@ubuntu.com>) id 1NuQ9j-000063-LT
-	for grub-devel@gnu.org; Wed, 24 Mar 2010 08:57:57 -0400
-Received: from smarthost01.mail.zen.net.uk ([212.23.3.140]:41279)
+	(envelope-from <avarus@fastmail.fm>) id 1NuT7W-0000RA-JQ
+	for grub-devel@gnu.org; Wed, 24 Mar 2010 12:07:52 -0400
+Received: from out2.smtp.messagingengine.com ([66.111.4.26]:54883)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <cjwatson@ubuntu.com>) id 1NuQ9j-00005m-H4
-	for grub-devel@gnu.org; Wed, 24 Mar 2010 08:57:55 -0400
-Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost01.mail.zen.net.uk with esmtp (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>) id 1NuQ9h-0003sV-9M
-	for grub-devel@gnu.org; Wed, 24 Mar 2010 12:57:53 +0000
-Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
-	(Debian)) for grub-devel@gnu.org
-	id 1NuQ9g-0008SU-00; Wed, 24 Mar 2010 12:57:52 +0000
-Date: Wed, 24 Mar 2010 12:57:51 +0000
-From: Colin Watson <cjwatson@ubuntu.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20100324125751.GN20777@riva.ucam.org>
-References: <20100323164535.GC27981@physik.fu-berlin.de>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20100323164535.GC27981@physik.fu-berlin.de>
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Originating-Smarthost01-IP: [82.69.40.219]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] Grammar fix for loadable module support
+	(envelope-from <avarus@fastmail.fm>) id 1NuT7W-0000R6-GH
+	for grub-devel@gnu.org; Wed, 24 Mar 2010 12:07:50 -0400
+Received: from compute1.internal (compute1.internal [10.202.2.41])
+	by gateway1.messagingengine.com (Postfix) with ESMTP id 73244EA351
+	for <grub-devel@gnu.org>; Wed, 24 Mar 2010 12:07:50 -0400 (EDT)
+Received: from heartbeat2.messagingengine.com ([10.202.2.161])
+	by compute1.internal (MEProxy); Wed, 24 Mar 2010 12:07:50 -0400
+DKIM-Signature: v=1; a=rsa-sha1; c=relaxed/relaxed; d=messagingengine.com;
+	h=subject:from:to:content-type:date:message-id:mime-version:content-transfer-encoding;
+	s=smtpout; bh=4FvX9cu0NHXd7CXdpoKleAVMY7Q=;
+	b=J/fgakVUcOA54bukUfNVkaUbzPocQVmhjBeWYrioG0ePfHYfeV45nlqTZQxXr6Nqla1SVqGEF9bGJSY4Lfw1qplMf9S7vZes2vmgYgdgYQ0uGOdbBeO9kkB1KjnWLfKAxK967m68y/a5ZlM25a4In7ApC2/H55RQsMB1xMZD1aQ=
+X-Sasl-enc: pb/XeqJWxDkxCq6syGTOQErS7ThsrHUFucb+/px/opvM 1269446870
+Received: from [192.171.192.188] (wllt1465.nerc-wallingford.ac.uk
+	[192.171.192.188])
+	by mail.messagingengine.com (Postfix) with ESMTPSA id 058AA486E3
+	for <grub-devel@gnu.org>; Wed, 24 Mar 2010 12:07:49 -0400 (EDT)
+From: Tim Booth <avarus@fastmail.fm>
+To: "grub-devel@gnu.org" <grub-devel@gnu.org>
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+x-sasl-enc: ZfbtIL9DQ422jBqrqRy402CObuxyzgRfYlUPNNO6eIIE 1269365734
+x-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+Content-Type: text/plain
+Date: Wed, 24 Mar 2010 16:08:33 +0000
+Message-Id: <1269446913.8288.384.camel@barsukas>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.3.1 
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+Subject: Chainloading GRUB2 from Lilo
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,30 +56,60 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 24 Mar 2010 12:57:59 -0000
+X-List-Received-Date: Wed, 24 Mar 2010 16:08:00 -0000
 
-On Tue, Mar 23, 2010 at 05:45:35PM +0100, Adrian Glaubitz wrote:
-> my machine just stopped at boot because of a GRUB error with the error
-> message:
-> 
-> "error: the symbol 'grub_env_find' not found."
+Hi All,
 
-(This probably means that you didn't run grub-install properly, so the
-core image has got out of sync with your filesystem.)
+Sorry to clog up the developer list with my questions but I've scoured
+the documentation and not found an answer.
 
-> The grammar of that error message is a bit weird so I changed the
-> sentence into a more common grammar for error messages:
-> 
-> "error: symbol not found: 'grub_env_find'."
-> 
-> Please find the attached mini patch ;).
+I've hit this known problem:
+http://sourceforge.net/apps/mediawiki/bootinfoscript/index.php?title=Boot_Problems:Windows_Writes_To_MBR
 
-Makes sense to this native speaker, thanks!  I've committed your patch.
-Please include a ChangeLog entry next time.
+Where broken software on Windows is clobbering GRUB2.  Modifying the
+corporate Windows installation is not an option, so I'm trying to use
+Lilo in the MBR and immediately chainload Grub.
 
-Regards,
+Now I could install Grub into the (Ubuntu) Linux partition, but it seems
+rather simpler to just ask Lilo to chainload core.img.  As far as I can
+tell, the only way to do this is to use lnxboot.img, telling lilo that
+core.img is an initrd. - ie. like this:
+
+---my /etc/lilo.conf---
+# Very basic LILO chainloader config
+boot = /dev/sda
+lba32
+default = chainload_grub2
+timeout = 0
+
+image = /boot/grub/lnxboot.img 
+  append = "prefix=(hd0,5)/boot/grub"
+  root=/dev/hda5
+  initrd = /boot/grub/core.img
+  label = chainload_grub2
+---end---
+
+But when Grub loads the prefix is set to (hd0,1)/boot/grub and I just
+get a recovery prompt and have to do:
+
+set prefix=(hd0,5)/boot/grub
+insmod normal
+normal
+
+So, is there any way to get the correct prefix passed through?  I know
+there are other ways to attack this problem, but as the fix needs to be
+maintained on many machines I'm looking for something as simple as
+possible, and this is the simplest I can come up with, so I thought I'd
+ask this list before abandoning the idea completely.
+
+Cheers,
+
+TIM
 
 -- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+To Err is human.
+To Arrr is Pirate!
+
+
 
 
