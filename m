@@ -1,57 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NvBKK-000310-6k
-	for mharc-grub-devel@gnu.org; Fri, 26 Mar 2010 11:20:00 -0400
+	id 1NvBMG-0004SY-FZ
+	for mharc-grub-devel@gnu.org; Fri, 26 Mar 2010 11:22:00 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NvBKI-00030p-Ou
-	for grub-devel@gnu.org; Fri, 26 Mar 2010 11:19:58 -0400
-Received: from [140.186.70.92] (port=40915 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NvBKH-00030R-0S
-	for grub-devel@gnu.org; Fri, 26 Mar 2010 11:19:57 -0400
+	id 1NvBME-0004Re-PX
+	for grub-devel@gnu.org; Fri, 26 Mar 2010 11:21:58 -0400
+Received: from [140.186.70.92] (port=41336 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NvBMD-0004QN-AB
+	for grub-devel@gnu.org; Fri, 26 Mar 2010 11:21:58 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1NvBKG-0008Cr-2M
-	for grub-devel@gnu.org; Fri, 26 Mar 2010 11:19:56 -0400
-Received: from mail-bw0-f219.google.com ([209.85.218.219]:56133)
+	(envelope-from <famcool@gmail.com>) id 1NvBMB-0008Tz-Px
+	for grub-devel@gnu.org; Fri, 26 Mar 2010 11:21:57 -0400
+Received: from mail-pv0-f169.google.com ([74.125.83.169]:39554)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1NvBKF-0008Ck-Ox
-	for grub-devel@gnu.org; Fri, 26 Mar 2010 11:19:56 -0400
-Received: by bwz19 with SMTP id 19so285624bwz.26
-	for <grub-devel@gnu.org>; Fri, 26 Mar 2010 08:19:54 -0700 (PDT)
+	(envelope-from <famcool@gmail.com>) id 1NvBMB-0008Tg-L3
+	for grub-devel@gnu.org; Fri, 26 Mar 2010 11:21:55 -0400
+Received: by pvg2 with SMTP id 2so5750925pvg.0
+	for <grub-devel@gnu.org>; Fri, 26 Mar 2010 08:21:52 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:x-enigmail-version:content-type;
-	bh=79/ZM9lmqzVBDFZLSHkdCo+qsr7y/Nx/sTlc5mtKvhs=;
-	b=EEsBSaGgGrjG7Y+FBuIKrTlwPd1LUZe3YcQ3yLUTJjgrp3sXe9wxKRFz0EeoGkggFW
-	QKcYHJrFwG19KvZmAgiAe5NMso0j+jPuO/qOADu1xNMXo2CFbgbwTkHfH4NUhHMSQRx8
-	Z7+cdwEodEukj/S70jwH9VbRPePoBE9VAKHzw=
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:from:date:received:message-id:subject:to:content-type;
+	bh=z5BOtHyDFLWUR+q/mP4TFsYfWmlS6KW+QACIxqMnq4c=;
+	b=ovhscMVbVx5+TC1tCLgqV/yyyaQbuTQ51euWourWNONinnugQqAV6YNLykLulHaVP9
+	Y5709AnrhEaHkXzBQ69Tqq8ip47Gbhp6qGvAt4XECnXByG+S75J4OlkfMmqrzpDJwNO2
+	NfHhiocFDs8A/kTgaXUAtXvudDUCp5uVFz+W0=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=F2GYj2aixNM5LCI9ZPGxxccEPWp4on1AQlqA+EZTUF7n7L0yzZ7oTdxiIbD3VCHzNU
-	OCaeOHy3ceNFeb4tVTXFAmyr/HJcObuFsmLdHyGJIT5JWg0Vzbkbr768DGz9pd7AbuGX
-	PW7xBJLKRByWTUqf/LbRPT89iCKaLX+IV2Zrc=
-Received: by 10.204.144.156 with SMTP id z28mr1255695bku.188.1269616794418;
-	Fri, 26 Mar 2010 08:19:54 -0700 (PDT)
-Received: from debian.bg45.phnet (gprs29.swisscom-mobile.ch [193.247.250.29])
-	by mx.google.com with ESMTPS id 16sm582919bwz.1.2010.03.26.08.19.51
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Fri, 26 Mar 2010 08:19:53 -0700 (PDT)
-Message-ID: <4BACD094.1080604@gmail.com>
-Date: Fri, 26 Mar 2010 16:19:48 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
+	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
+	:content-type;
+	b=tQNWbDmm2olR1vJFsGh2lDzSsnRbkLgHWBagnQ41EYyH03/y2ftGlHQ5ZHC9d2occm
+	0hj6VimmY1iJh+2J3M+795RWWIfBQk6OGcnyuj4Pxhh9val+IttCvMW51CKE4MZAuPV2
+	RUjVeK/Jwwp1Og91/mA0ApYjieWxWPtHUVYoY=
 MIME-Version: 1.0
+Received: by 10.142.212.2 with HTTP; Fri, 26 Mar 2010 08:21:32 -0700 (PDT)
+In-Reply-To: <4BACCBFF.7010807@gmail.com>
+References: <81ad598c1003171807m5aaae29bhc5abc3d9e3e80637@mail.gmail.com> 
+	<4BACCBFF.7010807@gmail.com>
+From: Fam Zheng <famcool@gmail.com>
+Date: Fri, 26 Mar 2010 23:21:32 +0800
+Received: by 10.142.151.23 with SMTP id y23mr482067wfd.110.1269616912465; Fri, 
+	26 Mar 2010 08:21:52 -0700 (PDT)
+Message-ID: <81ad598c1003260821w334281f3uf852403d569f42e0@mail.gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <d019d53c1003220518o740bb2fbh73999257c71ac55d@mail.gmail.com>
-In-Reply-To: <d019d53c1003220518o740bb2fbh73999257c71ac55d@mail.gmail.com>
-X-Enigmail-Version: 0.95.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig7F18CC7D0534610883359757"
+Content-Type: multipart/alternative; boundary=000e0cd154a411817f0482b5b961
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [BUG][PATCH] Bug fix and a test case for the last
- semicolon	behavior in grub-script
+Subject: Re: Minix subpartition support.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -64,56 +55,74 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 26 Mar 2010 15:19:59 -0000
+X-List-Received-Date: Fri, 26 Mar 2010 15:21:59 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig7F18CC7D0534610883359757
-Content-Type: text/plain; charset=UTF-8
+--000e0cd154a411817f0482b5b961
+Content-Type: text/plain; charset=ISO-8859-7
 Content-Transfer-Encoding: quoted-printable
 
-BVK Chaitanya wrote:
-> Hi,
+Thank you for the notify, I'll check it soon.
+
+2010/3/26 Vladimir '=F6-coder/phcoder' Serbinenko <phcoder@gmail.com>
+
+>
+> minix.mod handles only minixfs. Partititions are handled by respective
+> partition modules. I've just merged subpartitions support. Since minix
+> subpartition is actually msdos subpartition it may work as is. Please tes=
+t
 >
 >
-> GRUB script has a bug in identifying semicolon character at the end of
-> a command line; it raises an unnecessary syntax error.  Attached patch
-> has a fix and a test case for that bug.
+> --
+> Regards
+> Vladimir '=F6-coder/phcoder' Serbinenko
 >
-> It is pushed into branches/semicolon-test branch.
 >
->  =20
-Please commit
->
->  =20
-> -----------------------------------------------------------------------=
--
 >
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > http://lists.gnu.org/mailman/listinfo/grub-devel
+>
+>
 
 
 --=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+Best Regards!
+Fam
 
+--000e0cd154a411817f0482b5b961
+Content-Type: text/html; charset=ISO-8859-7
+Content-Transfer-Encoding: quoted-printable
 
+Thank you for the notify, I&#39;ll check it soon.<br><br><div class=3D"gmai=
+l_quote">2010/3/26 Vladimir &#39;=F6-coder/phcoder&#39; Serbinenko <span di=
+r=3D"ltr">&lt;<a href=3D"mailto:phcoder@gmail.com">phcoder@gmail.com</a>&gt=
+;</span><br>
 
---------------enig7F18CC7D0534610883359757
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+<blockquote class=3D"gmail_quote" style=3D"border-left: 1px solid rgb(204, =
+204, 204); margin: 0pt 0pt 0pt 0.8ex; padding-left: 1ex;"><div><div></div><=
+div class=3D"h5"><br>
+</div></div>minix.mod handles only minixfs. Partititions are handled by res=
+pective<br>
+partition modules. I&#39;ve just merged subpartitions support. Since minix<=
+br>
+subpartition is actually msdos subpartition it may work as is. Please test<=
+br><div><div class=3D"h5">
+<br>
+<br>
+--<br>
+Regards<br>
+Vladimir &#39;=F6-coder/phcoder&#39; Serbinenko<br>
+<br>
+<br>
+</div></div><br>_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
+<a href=3D"http://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bla=
+nk">http://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
+<br></blockquote></div><br><br clear=3D"all"><br>-- <br>Best Regards!<br>Fa=
+m<br>
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
-
-iF4EAREKAAYFAkus0JUACgkQNak7dOguQglvVwD/UO6hjK7+eeg+ZiJFN3gc3km1
-QRq5pyd2ucCioj0zLOQA/01FheyxcgQHEYrBKZT1b6aE8HSMNS9uy/pdakcICjEk
-=xB3B
------END PGP SIGNATURE-----
-
---------------enig7F18CC7D0534610883359757--
+--000e0cd154a411817f0482b5b961--
 
 
