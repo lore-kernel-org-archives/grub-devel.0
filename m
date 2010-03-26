@@ -1,56 +1,57 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NvBCw-0005ZD-FT
-	for mharc-grub-devel@gnu.org; Fri, 26 Mar 2010 11:12:22 -0400
+	id 1NvBId-0001Yj-4A
+	for mharc-grub-devel@gnu.org; Fri, 26 Mar 2010 11:18:15 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NvBCt-0005Y3-JH
-	for grub-devel@gnu.org; Fri, 26 Mar 2010 11:12:19 -0400
-Received: from [140.186.70.92] (port=33954 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NvBCp-0005Sy-6c
-	for grub-devel@gnu.org; Fri, 26 Mar 2010 11:12:18 -0400
+	id 1NvBIZ-0001UX-Rf
+	for grub-devel@gnu.org; Fri, 26 Mar 2010 11:18:11 -0400
+Received: from [140.186.70.92] (port=40582 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NvBIU-0001Oc-Js
+	for grub-devel@gnu.org; Fri, 26 Mar 2010 11:18:07 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1NvBCG-0006ys-Ph
-	for grub-devel@gnu.org; Fri, 26 Mar 2010 11:11:41 -0400
-Received: from mail-bw0-f219.google.com ([209.85.218.219]:52092)
+	(envelope-from <phcoder@gmail.com>) id 1NvBIT-0007xF-Gx
+	for grub-devel@gnu.org; Fri, 26 Mar 2010 11:18:06 -0400
+Received: from mail-bw0-f219.google.com ([209.85.218.219]:37662)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1NvBCG-0006ym-L5
-	for grub-devel@gnu.org; Fri, 26 Mar 2010 11:11:40 -0400
-Received: by bwz19 with SMTP id 19so278138bwz.26
-	for <grub-devel@gnu.org>; Fri, 26 Mar 2010 08:11:39 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1NvBIT-0007xB-BB
+	for grub-devel@gnu.org; Fri, 26 Mar 2010 11:18:05 -0400
+Received: by bwz19 with SMTP id 19so284025bwz.26
+	for <grub-devel@gnu.org>; Fri, 26 Mar 2010 08:18:04 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from
 	:user-agent:mime-version:to:subject:references:in-reply-to
 	:x-enigmail-version:content-type;
-	bh=4oL9p+fV1Mh0qvovkUnTS3+hfun7bb04luNfuJQ1uzk=;
-	b=ZQIqKxqxbqoZzdCBgKRzibsnmiKBJ1aRUJOMtfowdjA4xf/CyevBfSQySuZz0a5PiJ
-	eOJ3gXlcc9xcIYpyiaaYEYc2HJCm2+SKMhd+iXI2uaDsf7bViyETrz/BxT3fdby7x3oN
-	Wt4DmWkFlolXMNc/3itI8RU9+zDx67U113t0c=
+	bh=EFB7vxWeb8O+3V06wFJeLEZFJje2k22K/Ei5y/5uK4Y=;
+	b=JkeCqm4zK69cG+tqYejOXjup33uukMxNf/NwVMnT/PbO0XPbOcyWOq/Z+e+Wa5RhZL
+	FBglVLhHIDnC6WAKKibRzhpRaGyrAiAjyO0h76VQnQl/NgbM4XScQ28tLwx4FizM/iFL
+	8WmLJUeEQZHX0QlUyclUtHyM4xS3Kj2fHUczM=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:x-enigmail-version:content-type;
-	b=vXjRJGD0AiPlCJVUws7IBzx7/4DTUwBnE+q2xKlFDFZWw3JsxyWZLVnHzkelO/hcaF
-	+LJ1A4QHJAxPjhPz2HsvcDqBPnKGoi6pvU6l+kBamBV8y8C4Puwg1ie4Ywy6LrCsy2p8
-	GyYz4cVPBHAm9Wefgx9X+JEpI591d1ZApGFAI=
-Received: by 10.204.130.72 with SMTP id r8mr1843383bks.25.1269616299290;
-	Fri, 26 Mar 2010 08:11:39 -0700 (PDT)
+	b=C2tK16+ZPrnLPktbBSWtN4JKgE4Cx5ty1CxuO9/r7Wo796cDYVhg9zxRM03xO9WTGa
+	97PyMWT5oJOHvQ1dhJzRk5xi+ZmGmTjaF3Unw1JnY2hFEfgHnNl+BcynTMVk0vJvNQLs
+	iz7l03iK+0xx1E85t/JbKl87FA4ye9XxQQhAc=
+Received: by 10.204.81.80 with SMTP id w16mr1797370bkk.84.1269616684206;
+	Fri, 26 Mar 2010 08:18:04 -0700 (PDT)
 Received: from debian.bg45.phnet (gprs29.swisscom-mobile.ch [193.247.250.29])
-	by mx.google.com with ESMTPS id 16sm573950bwz.13.2010.03.26.08.11.36
+	by mx.google.com with ESMTPS id 16sm577678bwz.13.2010.03.26.08.18.02
 	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Fri, 26 Mar 2010 08:11:37 -0700 (PDT)
-Message-ID: <4BACCE9E.2020504@gmail.com>
-Date: Fri, 26 Mar 2010 16:11:26 +0100
+	Fri, 26 Mar 2010 08:18:03 -0700 (PDT)
+Message-ID: <4BACD01A.1060304@gmail.com>
+Date: Fri, 26 Mar 2010 16:17:46 +0100
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
 MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <BE86E58CC8204E068EBBEBF0F5AEA589@venomobile>
-In-Reply-To: <BE86E58CC8204E068EBBEBF0F5AEA589@venomobile>
+References: <d019d53c1003220512o4bf8b4bdhfb3d56b0364f14bf@mail.gmail.com>
+In-Reply-To: <d019d53c1003220512o4bf8b4bdhfb3d56b0364f14bf@mail.gmail.com>
 X-Enigmail-Version: 0.95.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="------------enigC3ACC0839A0977AD7EAB3E7C"
+	boundary="------------enigDF4C4CD5E342202E68650EA1"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: User input in grub2 module
+Subject: Re: [PATCH] A testcase for blank lines in grub script (debian bug
+ #572302)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -63,34 +64,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 26 Mar 2010 15:12:19 -0000
+X-List-Received-Date: Fri, 26 Mar 2010 15:18:12 -0000
 
 This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigC3ACC0839A0977AD7EAB3E7C
+--------------enigDF4C4CD5E342202E68650EA1
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-venom00 wrote:
-> Hello, I'm making a GRUB2 module and I need to take user input (paramet=
-ers
-> are not good in my case), is there a sort of getc() or scanf()? Somethi=
-ng
-> like grub_scanf() maybe. I've been looking for it without results.
+BVK Chaitanya wrote:
+> Hi,
+>
+>
+> Attached is a test case for the bug #572302, blank lines being not
+> accepted by grub-script.   It is also pushed into
+> branches/blanklines-test branch.
 >
 >  =20
-grub_getkey, grub_checkkey, grub_password_get, grub_cmdline_get
-
-> Thanks in advance,
-> venom00
->
->
+Please commit.
+In general the bugfixes which are small, clear, clean and unlikely to
+create other problems can go into trunk directly. The same goes for the
+corresponding testcases if they should succeed on any sane platform
+>  =20
+> -----------------------------------------------------------------------=
+-
 >
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > http://lists.gnu.org/mailman/listinfo/grub-devel
->
->  =20
 
 
 --=20
@@ -99,7 +100,7 @@ Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
 
---------------enigC3ACC0839A0977AD7EAB3E7C
+--------------enigDF4C4CD5E342202E68650EA1
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -108,11 +109,11 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.10 (GNU/Linux)
 Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
 
-iF4EAREKAAYFAkuszqUACgkQNak7dOguQgm/uwD/W/R9JxmKbKixMOiIuP9AWlZG
-r44/XVyJqqQn9P2GrC0BAJQIxos6UNJ/9JqDOfiNBnEhVmQ4F0Mu3mq6xJBM/nWK
-=S/uW
+iF4EAREKAAYFAkus0CUACgkQNak7dOguQgn65AD+OuDwMkrBat2KtH0/Mil4ZZXZ
+l/p8iJLDNUF2CgKXz2QA/j0qKPor2fv8ujDbKeBPpiH8GALPhRImx8PDt9DgtIyK
+=rRgk
 -----END PGP SIGNATURE-----
 
---------------enigC3ACC0839A0977AD7EAB3E7C--
+--------------enigDF4C4CD5E342202E68650EA1--
 
 
