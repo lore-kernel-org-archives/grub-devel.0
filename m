@@ -1,44 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NvQ0c-0007tv-RG
-	for mharc-grub-devel@gnu.org; Sat, 27 Mar 2010 03:00:38 -0400
+	id 1NvUp7-0000qJ-4j
+	for mharc-grub-devel@gnu.org; Sat, 27 Mar 2010 08:09:05 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NvQ0b-0007tn-Lu
-	for grub-devel@gnu.org; Sat, 27 Mar 2010 03:00:37 -0400
-Received: from [140.186.70.92] (port=48056 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NvQ0a-0007te-0q
-	for grub-devel@gnu.org; Sat, 27 Mar 2010 03:00:36 -0400
+	id 1NvUp4-0000p2-CK
+	for grub-devel@gnu.org; Sat, 27 Mar 2010 08:09:02 -0400
+Received: from [140.186.70.92] (port=50431 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NvUp1-0000nS-Vp
+	for grub-devel@gnu.org; Sat, 27 Mar 2010 08:09:01 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <info.emj@fr.oleane.com>) id 1NvQ0T-0006wm-H1
-	for grub-devel@gnu.org; Sat, 27 Mar 2010 03:00:35 -0400
-Received: from smtp19.orange.fr ([80.12.242.17]:47771)
+	(envelope-from <jordi@gnu.org>) id 1NvUoy-0007F7-13
+	for grub-devel@gnu.org; Sat, 27 Mar 2010 08:08:59 -0400
+Received: from flatline.sindominio.net ([82.144.4.26]:55427)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <info.emj@fr.oleane.com>) id 1NvQ0R-0006vx-F0
-	for grub-devel@gnu.org; Sat, 27 Mar 2010 03:00:28 -0400
-Received: from me-wanadoo.net (localhost [127.0.0.1])
-	by mwinf1909.orange.fr (SMTP Server) with ESMTP id C2FE51C00100
-	for <grub-devel@gnu.org>; Sat, 27 Mar 2010 08:00:23 +0100 (CET)
-Received: from me-wanadoo.net (localhost [127.0.0.1])
-	by mwinf1909.orange.fr (SMTP Server) with ESMTP id B15291C00178
-	for <grub-devel@gnu.org>; Sat, 27 Mar 2010 08:00:23 +0100 (CET)
-Received: from [192.168.5.100] (AOrleans-251-1-13-175.w90-19.abo.wanadoo.fr
-	[90.19.124.175])
-	by mwinf1909.orange.fr (SMTP Server) with ESMTP id 72A211C00100
-	for <grub-devel@gnu.org>; Sat, 27 Mar 2010 08:00:23 +0100 (CET)
-X-ME-UUID: 20100327070023469.72A211C00100@mwinf1909.orange.fr
-Message-ID: <4BADAD1E.3060605@fr.oleane.com>
-Date: Sat, 27 Mar 2010 08:00:46 +0100
-From: "info.emj@fr.oleane.com" <info.emj@fr.oleane.com>
-User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; fr;
-	rv:1.9.1.8) Gecko/20100227 Thunderbird/3.0.3
+	(envelope-from <jordi@gnu.org>) id 1NvUox-0007Em-0T
+	for grub-devel@gnu.org; Sat, 27 Mar 2010 08:08:55 -0400
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by flatline.sindominio.net (Postfix) with ESMTP id 3B9F334803C
+	for <grub-devel@gnu.org>; Sat, 27 Mar 2010 13:08:53 +0100 (CET)
+X-Virus-Scanned: Debian amavisd-new at sindominio.net
+Received: from flatline.sindominio.net ([127.0.0.1])
+	by localhost (flatline.sindominio.net [127.0.0.1]) (amavisd-new,
+	port 10024) with ESMTP id Dh2nc4VpGrpA for <grub-devel@gnu.org>;
+	Sat, 27 Mar 2010 13:08:46 +0100 (CET)
+Received: from nubol.oskuro.net (59.41.19.95.dynamic.jazztel.es [95.19.41.59])
+	by flatline.sindominio.net (Postfix) with ESMTPA id BFDA434802A
+	for <grub-devel@gnu.org>; Sat, 27 Mar 2010 13:08:45 +0100 (CET)
+Received: by nubol.oskuro.net (Postfix, from userid 1000)
+	id 663B43AE41B; Sat, 27 Mar 2010 12:29:55 +0100 (CET)
+Date: Sat, 27 Mar 2010 12:29:54 +0100
+From: Jordi Mallach <jordi@gnu.org>
+To: grub-devel@gnu.org
+Message-ID: <20100327112954.GA2376@nubol.oskuro.net>
+References: <20100319235656.GA1677@pina.cat> <4BACDA08.4050503@gmail.com>
+	<20100327005416.GA14529@pina.cat>
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <4BA7ED2A.4020608@fr.oleane.com> <4BACD843.30801@gmail.com>
-In-Reply-To: <4BACD843.30801@gmail.com>
-Content-Type: multipart/alternative;
-	boundary="------------020009040500040400010709"
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: GRUB2 and software RAID1 = insmod linux
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+In-Reply-To: <20100327005416.GA14529@pina.cat>
+Organization: SinDominio
+X-Operating-System: Debian GNU/Linux sid (Linux 2.6.32-3-686 i686)
+User-Agent: Mutt/1.5.20 (2009-06-14)
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: gettext util
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,185 +55,60 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 27 Mar 2010 07:00:37 -0000
+X-List-Received-Date: Sat, 27 Mar 2010 12:09:02 -0000
 
-This is a multi-part message in MIME format.
---------------020009040500040400010709
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
+Hi Carles,
 
+On Sat, Mar 27, 2010 at 12:54:16AM +0000, Carles Pina i Estany wrote:
+> > According to gettext manual usage messages must be internationalised =
+on
+> > per-option basis to allow reuse of e.g. --help desciption and to avoi=
+d
+> > the whole big message to be marked as fuzzy if only one option change=
+s.
+>=20
+> I'm surprised, specially because if I get the gettext project as a
+> reference:
+> http://git.savannah.gnu.org/cgit/gettext.git/tree/gettext-runtime/src/g=
+ettext.c?id=3Dc81a5234a673f6fbc0f8b7ea8f18ef73021b0a2e#n252
+>=20
+> They are not doing. Other projects that I can remember where my LUG has
+> done things (e.g. tar) is not done in this way.
+>=20
+> I don't have any probem to change in Grub, I just wonder if people is
+> expecting it :-/
+>=20
+> I'm adding Jordi Mallach to the CC
 
-Just a word to thanks you for your (short but) efficient answer.
+Whether gettext itself is doing it or not, I'll stick to my experience.
+As a translator, I am *really* fed up of trying to fish in a huge help
+output to find a tiny change that made the whole string fuzzy and so on.
 
+This is now less of a problem with the tools that support showing the
+"previous" string (#|), but it's a huge pain nevertheless.
 
+If you want to make translator's life easier, I'd totally go with
+per option messages. If alignment is a problem (how?), I guess translatio=
+n
+comments could be useful to describe how the translated string should loo=
+k
+like.
 
-Le 26/03/2010 16:52, Vladimir '=CF=86-coder/phcoder' Serbinenko a =C3=A9c=
-rit :
-> info.emj@fr.oleane.com wrote:
->   =20
->> Hello list,
->>
->> it's not a devel question, but seems this is a not-so-bad place to
->> expose my problem. Searching with google and inside this list's
->> archives didn't gave me any clue.
->>
->> I want: Debian Lenny + GRUB2 + RAID1 on boot+root partition
->>
->> With GRUB legacy I do:
->> root (hd0,0)
->> setup (hd0)
->> setup (hd1)
->> and everything works fine. I can boot nearly in every cases (inverted
->> disks, disconnect disk, and some other weird things). Nice.
->>
->> With GRUB 2 I do:
->> grub-install /dev/sda    # from the right /dev/md0 partition
->> and when I reboot I have "error: cannot find C/H/S values".
->> I just type "insmod linux" then "normal" then wizzzzz the system is
->> loaded correctly.
->> I tested with GRUB_PRELOAD_MODULES=3D"linux" in /etc/default/grub then
->> update-grub but this didn't corrected the problem (obvious for me, but
->> I may be wrong, so I tested).
->>
->> note: I tested with GRUB2 1.96 and 1.97 from the Debian Lenny regular
->> repository and backport.
->>
->>     =20
-> This problem was fixed in 1.98
->   =20
->>
->> My question: how can I explain to GRUB2 I don't want to type "insmod
->> linux" and "normal" ?
->>
->>
->>
->> The next step will be to install GRUB2 on both disks to allow booting
->> from either one.
->>
->> And my final step will be to write a small GRUB2-RAID howto nicely
->> fited for GRUB2's wiki. Because hey, sparse documentation  :-)
->>
->>
->>
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> http://lists.gnu.org/mailman/listinfo/grub-devel
->>
->>     =20
->
->   =20
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->   =20
+I assume you mean:
 
+  --help                          Show this help string.
+  --eggs                          Get two eggs from the fridge, crack the=
+m
+                                  and put them on hot olive oil.
 
---------------020009040500040400010709
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+It'd be difficult to align "Show" with "Get". I'd say that this depends a
+lot on the editor you use. Emacs at least makes it easy to calculate if
+you got it right or wrong.
 
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
-<html>
-<head>
-  <meta content=3D"text/html; charset=3DUTF-8" http-equiv=3D"Content-Type=
-">
-  <title></title>
-</head>
-<body bgcolor=3D"#ffffff" text=3D"#000000">
-<br>
-Just a word to thanks you for your (short but) efficient answer.<br>
-<br>
-<br>
-<br>
-Le 26/03/2010 16:52, Vladimir '=CF=86-coder/phcoder' Serbinenko a =C3=A9c=
-rit=C2=A0:
-<blockquote cite=3D"mid:4BACD843.30801@gmail.com" type=3D"cite">
-  <pre wrap=3D""><a class=3D"moz-txt-link-abbreviated" href=3D"mailto:inf=
-o.emj@fr.oleane.com">info.emj@fr.oleane.com</a> wrote:
-  </pre>
-  <blockquote type=3D"cite">
-    <pre wrap=3D"">
-Hello list,
-
-it's not a devel question, but seems this is a not-so-bad place to
-expose my problem. Searching with google and inside this list's
-archives didn't gave me any clue.
-
-I want: Debian Lenny + GRUB2 + RAID1 on boot+root partition
-
-With GRUB legacy I do:
-root (hd0,0)
-setup (hd0)
-setup (hd1)
-and everything works fine. I can boot nearly in every cases (inverted
-disks, disconnect disk, and some other weird things). Nice.
-
-With GRUB 2 I do:
-grub-install /dev/sda    # from the right /dev/md0 partition
-and when I reboot I have "error: cannot find C/H/S values".
-I just type "insmod linux" then "normal" then wizzzzz the system is
-loaded correctly.
-I tested with GRUB_PRELOAD_MODULES=3D"linux" in /etc/default/grub then
-update-grub but this didn't corrected the problem (obvious for me, but
-I may be wrong, so I tested).
-
-note: I tested with GRUB2 1.96 and 1.97 from the Debian Lenny regular
-repository and backport.
-
-    </pre>
-  </blockquote>
-  <pre wrap=3D"">This problem was fixed in 1.98
-  </pre>
-  <blockquote type=3D"cite">
-    <pre wrap=3D"">
-
-My question: how can I explain to GRUB2 I don't want to type "insmod
-linux" and "normal" ?
-
-
-
-The next step will be to install GRUB2 on both disks to allow booting
-from either one.
-
-And my final step will be to write a small GRUB2-RAID howto nicely
-fited for GRUB2's wiki. Because hey, sparse documentation  :-)
-
-
-
-
-_______________________________________________
-Grub-devel mailing list
-<a class=3D"moz-txt-link-abbreviated" href=3D"mailto:Grub-devel@gnu.org">=
-Grub-devel@gnu.org</a>
-<a class=3D"moz-txt-link-freetext" href=3D"http://lists.gnu.org/mailman/l=
-istinfo/grub-devel">http://lists.gnu.org/mailman/listinfo/grub-devel</a>
-
-    </pre>
-  </blockquote>
-  <pre wrap=3D"">
-
-  </pre>
-  <pre wrap=3D"">
-<fieldset class=3D"mimeAttachmentHeader"></fieldset>
-_______________________________________________
-Grub-devel mailing list
-<a class=3D"moz-txt-link-abbreviated" href=3D"mailto:Grub-devel@gnu.org">=
-Grub-devel@gnu.org</a>
-<a class=3D"moz-txt-link-freetext" href=3D"http://lists.gnu.org/mailman/l=
-istinfo/grub-devel">http://lists.gnu.org/mailman/listinfo/grub-devel</a>
-  </pre>
-</blockquote>
-<br>
-</body>
-</html>
-
---------------020009040500040400010709--
-
-
+Jordi
+--=20
+Jordi Mallach P=E9rez  --  Debian developer     http://www.debian.org/
+jordi@sindominio.net     jordi@debian.org     http://www.sindominio.net/
+GnuPG public key information available at http://oskuro.net/
 
 
