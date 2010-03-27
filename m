@@ -1,55 +1,55 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NvBxd-0000s9-Jo
-	for mharc-grub-devel@gnu.org; Fri, 26 Mar 2010 12:00:37 -0400
+	id 1NvKJS-0000uk-Ry
+	for mharc-grub-devel@gnu.org; Fri, 26 Mar 2010 20:55:42 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NvBxY-0000rN-EF
-	for grub-devel@gnu.org; Fri, 26 Mar 2010 12:00:32 -0400
-Received: from [140.186.70.92] (port=42142 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NvBxT-0000ok-7O
-	for grub-devel@gnu.org; Fri, 26 Mar 2010 12:00:31 -0400
+	id 1NvKJQ-0000uZ-7h
+	for grub-devel@gnu.org; Fri, 26 Mar 2010 20:55:40 -0400
+Received: from [140.186.70.92] (port=38925 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NvKJN-0000uR-Jv
+	for grub-devel@gnu.org; Fri, 26 Mar 2010 20:55:38 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1NvBxQ-00060B-7X
-	for grub-devel@gnu.org; Fri, 26 Mar 2010 12:00:26 -0400
-Received: from mail-bw0-f219.google.com ([209.85.218.219]:62098)
+	(envelope-from <carles@pina.cat>) id 1NvKJM-0007s1-1i
+	for grub-devel@gnu.org; Fri, 26 Mar 2010 20:55:37 -0400
+Received: from relay2-v.mail.gandi.net ([217.70.178.76]:58655)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1NvBxQ-000607-2Y
-	for grub-devel@gnu.org; Fri, 26 Mar 2010 12:00:24 -0400
-Received: by bwz19 with SMTP id 19so325839bwz.26
-	for <grub-devel@gnu.org>; Fri, 26 Mar 2010 09:00:23 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:x-enigmail-version:content-type;
-	bh=lj/vnCJyepvLodasuqfqeP5JywtZxFJnGi4rNkdtYGI=;
-	b=Yasafjyg2jaMy8KdjSm7LrWoG+iWB7igz7UOZ3GjxCQ6ZdNd5uEhLMxhu/QtGt+4DW
-	I++pcTnOBR0JHlxIeg8jao0Vh62RsIfMiy8kHbxc03NUddYoJNVRtVy+8ejw3fpJKl2m
-	lf9WAdt01vpy26Fi56cB5cNwXsc/cJDP54GZI=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=qfBkgzfXS2mUgu/cADSwjbDRmcBNPrsW4jIJ9FkfiXJEHRiuCxOAzivT5amrNVUojN
-	veWVlFuoVLK4m1+WkOHERnE8/Ttq4ZzqRc5y5lxdVfJb5/WBPei//50e213hp1uKCR/n
-	iRYUepKI+Q+9nO10riQnwBpm2czexnmTBliJo=
-Received: by 10.204.33.149 with SMTP id h21mr1297054bkd.203.1269619221565;
-	Fri, 26 Mar 2010 09:00:21 -0700 (PDT)
-Received: from debian.bg45.phnet (gprs29.swisscom-mobile.ch [193.247.250.29])
-	by mx.google.com with ESMTPS id 15sm627059bwz.0.2010.03.26.09.00.19
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Fri, 26 Mar 2010 09:00:20 -0700 (PDT)
-Message-ID: <4BACDA08.4050503@gmail.com>
-Date: Fri, 26 Mar 2010 17:00:08 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
-MIME-Version: 1.0
+	(envelope-from <carles@pina.cat>)
+	id 1NvKJL-0007rh-Qs; Fri, 26 Mar 2010 20:55:36 -0400
+X-Originating-IP: 217.70.178.42
+Received: from mfilter2-d.gandi.net (mfilter2-d.gandi.net [217.70.178.42])
+	by relay2-v.mail.gandi.net (Postfix) with ESMTP id 6205F135D8;
+	Sat, 27 Mar 2010 01:55:32 +0100 (CET)
+X-Virus-Scanned: Debian amavisd-new at mfilter2-d.gandi.net
+Received: from relay2-v.mail.gandi.net ([217.70.178.76])
+	by mfilter2-d.gandi.net (mfilter2-d.gandi.net [217.70.178.42])
+	(amavisd-new, port 10024)
+	with ESMTP id qUjoCHLi40OC; Sat, 27 Mar 2010 01:55:30 +0100 (CET)
+X-Originating-IP: 80.32.81.197
+Received: from mail.pina.cat (197.Red-80-32-81.staticIP.rima-tde.net
+	[80.32.81.197]) (Authenticated sender: pina@pina.cat)
+	by relay2-v.mail.gandi.net (Postfix) with ESMTPSA id D03B8135D7;
+	Sat, 27 Mar 2010 01:55:19 +0100 (CET)
+Received: from pinux (cpc2-hari6-0-0-cust86.hari.cable.virginmedia.com
+	[82.45.164.87])
+	by mail.pina.cat (Postfix) with ESMTPA id 13915288F2F58;
+	Sat, 27 Mar 2010 01:55:18 +0100 (CET)
+Received: from pinux (localhost.localdomain [127.0.0.1])
+	by pinux (Postfix) with ESMTP id C600E723BB;
+	Sat, 27 Mar 2010 00:55:16 +0000 (GMT)
+Received: by pinux (Postfix, from userid 1000)
+	id AAD63723BF; Sat, 27 Mar 2010 00:54:16 +0000 (GMT)
+Date: Sat, 27 Mar 2010 00:54:16 +0000
+From: Carles Pina i Estany <carles@pina.cat>
 To: The development of GNU GRUB <grub-devel@gnu.org>
+Message-ID: <20100327005416.GA14529@pina.cat>
 References: <20100319235656.GA1677@pina.cat>
-In-Reply-To: <20100319235656.GA1677@pina.cat>
-X-Enigmail-Version: 0.95.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enigBE92C8D071B17694E31F8515"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+ <4BACDA08.4050503@gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <4BACDA08.4050503@gmail.com>
+User-Agent: Mutt/1.5.20 (2009-06-14)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Cc: jordi@gnu.org
 Subject: Re: gettext util
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -63,67 +63,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 26 Mar 2010 16:00:33 -0000
-
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigBE92C8D071B17694E31F8515
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-Carles Pina i Estany wrote:
-> Hello,
->
-> Last January I asked for ok to commit this to trunk:
-> http://lists.gnu.org/archive/html/grub-devel/2010-01/msg00373.html
->
-> I've redone the patch (some offsets, Changelog, I removed the
-> translation of two lines talking about glyphs that we said that was not=
-
-> needed I think). See the attached patch.
->
-> Do I commit?
->  =20
-According to gettext manual usage messages must be internationalised on
-per-option basis to allow reuse of e.g. --help desciption and to avoid
-the whole big message to be marked as fuzzy if only one option changes.
-Another problem is unclear or ayabtu sentences. "Not enough pathname" is
-surely one of them. Can a native English speaker review this part?
-> I cannot remember if with this patch was absolutely everything
-> gettextizzed in utils, I'll review when it's done. I have the feeling
-> that I left something that may require some discussion.
->
-> Thanks,
->
->  =20
-> -----------------------------------------------------------------------=
--
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
+X-List-Received-Date: Sat, 27 Mar 2010 00:55:40 -0000
 
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+Hello,
 
+On Mar/26/2010, Vladimir '??-coder/phcoder' Serbinenko wrote:
+> Carles Pina i Estany wrote:
+> > Hello,
+> >
+> > Last January I asked for ok to commit this to trunk:
+> > http://lists.gnu.org/archive/html/grub-devel/2010-01/msg00373.html
+> >
+> > I've redone the patch (some offsets, Changelog, I removed the
+> > translation of two lines talking about glyphs that we said that was not
+> > needed I think). See the attached patch.
+> >
+> > Do I commit?
+> >   
+> According to gettext manual usage messages must be internationalised on
+> per-option basis to allow reuse of e.g. --help desciption and to avoid
+> the whole big message to be marked as fuzzy if only one option changes.
 
+I'm surprised, specially because if I get the gettext project as a
+reference:
+http://git.savannah.gnu.org/cgit/gettext.git/tree/gettext-runtime/src/gettext.c?id=c81a5234a673f6fbc0f8b7ea8f18ef73021b0a2e#n252
 
---------------enigBE92C8D071B17694E31F8515
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+They are not doing. Other projects that I can remember where my LUG has
+done things (e.g. tar) is not done in this way.
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
+I don't have any probem to change in Grub, I just wonder if people is
+expecting it :-/
 
-iF4EAREKAAYFAkus2g8ACgkQNak7dOguQgl2rgEAq29R0KutPoOQiBvV2RtNyRg/
-kCcV2sVaZUrq4+EaZA8BALkhWtcWX5loVe+tqazRYTloSxJpNCmR4fBaeahNCNkP
-=XuQ2
------END PGP SIGNATURE-----
+I'm adding Jordi Mallach to the CC
 
---------------enigBE92C8D071B17694E31F8515--
+> Another problem is unclear or ayabtu sentences. "Not enough pathname" is
+> surely one of them. Can a native English speaker review this part?
+
+I'll try to review it. Have you spotted some other one?
+
+Cheers,
+
+-- 
+Carles Pina i Estany
+	http://pinux.info
 
 
