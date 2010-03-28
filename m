@@ -1,44 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NvfFa-0006lM-IX
-	for mharc-grub-devel@gnu.org; Sat, 27 Mar 2010 19:17:06 -0400
+	id 1Nvrol-00028D-Jo
+	for mharc-grub-devel@gnu.org; Sun, 28 Mar 2010 08:42:15 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NvfFY-0006kY-Nh
-	for grub-devel@gnu.org; Sat, 27 Mar 2010 19:17:04 -0400
-Received: from [140.186.70.92] (port=41758 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NvfFX-0006je-2u
-	for grub-devel@gnu.org; Sat, 27 Mar 2010 19:17:04 -0400
+	id 1Nvroi-00026E-JC
+	for grub-devel@gnu.org; Sun, 28 Mar 2010 08:42:12 -0400
+Received: from [140.186.70.92] (port=36478 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Nvrog-00024M-Qg
+	for grub-devel@gnu.org; Sun, 28 Mar 2010 08:42:11 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <cjwatson@ubuntu.com>) id 1NvfFV-00040o-3e
-	for grub-devel@gnu.org; Sat, 27 Mar 2010 19:17:03 -0400
-Received: from smarthost01.mail.zen.net.uk ([212.23.3.140]:35773)
+	(envelope-from <phcoder@gmail.com>) id 1Nvrof-0004aQ-J5
+	for grub-devel@gnu.org; Sun, 28 Mar 2010 08:42:10 -0400
+Received: from mail-fx0-f224.google.com ([209.85.220.224]:35889)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <cjwatson@ubuntu.com>) id 1NvfFU-00040d-Q4
-	for grub-devel@gnu.org; Sat, 27 Mar 2010 19:17:01 -0400
-Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost01.mail.zen.net.uk with esmtp (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>) id 1NvfFT-0000Ud-FU
-	for grub-devel@gnu.org; Sat, 27 Mar 2010 23:16:59 +0000
-Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
-	(Debian)) for grub-devel@gnu.org
-	id 1NvfFS-0003ia-00; Sat, 27 Mar 2010 23:16:58 +0000
-Date: Sat, 27 Mar 2010 23:16:58 +0000
-From: Colin Watson <cjwatson@ubuntu.com>
-To: grub-devel@gnu.org
-Message-ID: <20100327231658.GM20468@riva.ucam.org>
-References: <20100319235656.GA1677@pina.cat> <4BACDA08.4050503@gmail.com>
-	<20100327005416.GA14529@pina.cat>
-	<20100327112954.GA2376@nubol.oskuro.net>
-	<20100327214237.GA19079@pina.cat>
-	<20100327222050.GL20468@riva.ucam.org>
-	<20100327223639.GA20496@pina.cat>
+	(envelope-from <phcoder@gmail.com>) id 1Nvrof-0004a6-EC
+	for grub-devel@gnu.org; Sun, 28 Mar 2010 08:42:09 -0400
+Received: by fxm24 with SMTP id 24so68791fxm.26
+	for <grub-devel@gnu.org>; Sun, 28 Mar 2010 05:42:07 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:x-enigmail-version:content-type;
+	bh=RRYbCRPdULXko6qRej4/InpweFeqcXFF56aX1nL2CIQ=;
+	b=AZXmKp9kklHT0PFwCPaIxuTfKNMVmSF3lkrm+rYzn4d6BcQXsbr5qaVVDvJaVLtMQp
+	4S92Mq2r4vBRG5PyS6fgP+6/VXfA958WjMSEoaEay7p8ZsnmjhGKJH/oMmiZfcHQOQui
+	A5mFWjvf39ZUahXgT9BQBcvE0lJftjwdnWYxw=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject
+	:x-enigmail-version:content-type;
+	b=ozRijP1omU6BpkQqB9LMzGx0wO2S+vG+//6ULC2h9xYxVTXo2QY5ffd74WdAtV1JpO
+	+SgXt6t0bOMUzkSdNvS3xo12/PM3UNOSeyQZI0yrdeKtwCNypG3ZzYvQNRPHGue6ioYM
+	xTL3+33jB9jbZT3xZlsnJqm7YGg+UbZbpSHPA=
+Received: by 10.223.63.203 with SMTP id c11mr3497133fai.94.1269780127757;
+	Sun, 28 Mar 2010 05:42:07 -0700 (PDT)
+Received: from debian.bg45.phnet ([81.62.10.50])
+	by mx.google.com with ESMTPS id z10sm6943657fka.1.2010.03.28.05.42.06
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Sun, 28 Mar 2010 05:42:06 -0700 (PDT)
+Message-ID: <4BAF4E95.5080501@gmail.com>
+Date: Sun, 28 Mar 2010 14:41:57 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20100327223639.GA20496@pina.cat>
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Originating-Smarthost01-IP: [82.69.40.219]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: gettext util
+To: The development of GRUB 2 <grub-devel@gnu.org>
+X-Enigmail-Version: 0.95.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enigA4C86E76AEBF7A33E0B9E7B8"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Switching multiboot2 to tagged
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,59 +60,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 27 Mar 2010 23:17:05 -0000
+X-List-Received-Date: Sun, 28 Mar 2010 12:42:13 -0000
 
-On Sat, Mar 27, 2010 at 10:36:39PM +0000, Carles Pina i Estany wrote:
-> On Mar/27/2010, Colin Watson wrote:
-> > On Sat, Mar 27, 2010 at 09:42:37PM +0000, Carles Pina i Estany wrote:
-> > > I have not seen any program (again, yet, maybe Grub will be the first
-> > > one) to split the messages in this way.
-> > 
-> > man-db does this, and it's fantastic.  It vastly reduces the number of
-> > translation changes I have to deal with.  It wasn't practical until I
-> > switched to the argp option parsing library which deals with a lot of
-> > the presentation issues, so that may be why a lot of programs that just
-> > use simple help output functions don't do it, but certainly as a
-> > maintainer it's vastly easier once it's done, and I haven't heard any
-> > complaints from translators.
-> 
-> I understand that you mean to use something like:
-> http://www.faqs.org/docs/learnc/x948.html
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enigA4C86E76AEBF7A33E0B9E7B8
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-I haven't read that particular document in detail, but yes, that's the
-library and general pattern of code I mean.
+Hello, all. As nobody voiced any opposition to moving to tagged
+multiboot it's done. Spec is available at
+http://bzr.savannah.gnu.org/r/grub/branches/multiboot2/
+and implementation is already in grub2 mainline (as multiboot2 command).
+To the best of my knowledge all fields are properly aligned and the
+whole is quite portable except "machine state" section which will have
+to be rewritten for every architecture. If you're interested in seeing
+multiboot2 spec on your favorite (or non-fvorite) ISA feel free to
+propose ammendments.
+Some of information which seems deprecated in multiboot1 wasn't carried
+over to tagged version. If you disagree about their deprecation feel
+free to propose ammendments. They weren't removed because of being
+considered harmful but because updating them seemed like a waste of time.=
 
-Here's one of my examples, from a file chosen because it doesn't contain
-very much else other than option parsing:
+Also I'm aware that at least some people want more tags. Feel free to
+propose new ones.
+In short all ammendment ideas are welcome.
 
-  http://bazaar.launchpad.net/~cjwatson/man-db/trunk/annotate/head%3A/src/lexgrog_test.c
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
 
-> > > Comment: sadly our grub.po already has someo of these long messages.
-> > > Would you change it and "force" the translators to change?
-> > 
-> > Well, such a change would be one-time and would be not much more
-> > painful than any addition of an option under the long-message system.
-> 
-> So, how it looks if I try to migrate to argp for the utils/* programs?
-> 
-> Probably I will not have lot of time on next days/weeks, but I will try
-> to migrate one of the utils/ program to discuss on it and then do the
-> same with the other ones.
 
-I'm not one of the maintainers, but I think that would be a good idea.
 
-> Unless someone complains (please, do soon rather than later :-) ) that
-> argp would introduce some problems. I'm thinking with portability
-> problems or something like this.
+--------------enigA4C86E76AEBF7A33E0B9E7B8
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
-As far as I know it should be fine; it's in Gnulib, which strives for
-portability and is generally much more clueful about it than most
-projects, so I'd give it good odds of being portable.  I'm not deeply
-familiar with how GRUB imports Gnulib code; it can't be quite standard
-since we don't use Automake, so perhaps Vladimir should comment on
-whether there are difficulties with any particular modules.
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.10 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
 
--- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+iF4EAREKAAYFAkuvTp0ACgkQNak7dOguQglOyQD/UhpkNFQyyz+1Musht1Z4WbBU
+lUBOi/SgToJQGwpjq0oA/1QAivlOia1UawkBeS2HBNgYKe0mPovVLJgkgsz9r8p8
+=nyBI
+-----END PGP SIGNATURE-----
+
+--------------enigA4C86E76AEBF7A33E0B9E7B8--
 
 
