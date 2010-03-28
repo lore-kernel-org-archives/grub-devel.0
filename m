@@ -1,57 +1,58 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NvsOx-0004WR-PK
-	for mharc-grub-devel@gnu.org; Sun, 28 Mar 2010 09:19:39 -0400
+	id 1Nw0dO-00047d-Bp
+	for mharc-grub-devel@gnu.org; Sun, 28 Mar 2010 18:07:06 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NvsOw-0004WJ-60
-	for grub-devel@gnu.org; Sun, 28 Mar 2010 09:19:38 -0400
-Received: from [140.186.70.92] (port=49937 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NvsOt-0004WA-S5
-	for grub-devel@gnu.org; Sun, 28 Mar 2010 09:19:36 -0400
+	id 1Nw0dM-00046A-1E
+	for grub-devel@gnu.org; Sun, 28 Mar 2010 18:07:04 -0400
+Received: from [140.186.70.92] (port=53131 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Nw0dK-00044W-3k
+	for grub-devel@gnu.org; Sun, 28 Mar 2010 18:07:03 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1NvsOs-0000yG-Ja
-	for grub-devel@gnu.org; Sun, 28 Mar 2010 09:19:35 -0400
-Received: from fg-out-1718.google.com ([72.14.220.157]:4515)
+	(envelope-from <carles@pina.cat>) id 1Nw0dI-0006s1-BB
+	for grub-devel@gnu.org; Sun, 28 Mar 2010 18:07:01 -0400
+Received: from relay1-d.mail.gandi.net ([217.70.183.193]:47044)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1NvsOs-0000yC-E3
-	for grub-devel@gnu.org; Sun, 28 Mar 2010 09:19:34 -0400
-Received: by fg-out-1718.google.com with SMTP id d23so568078fga.12
-	for <grub-devel@gnu.org>; Sun, 28 Mar 2010 06:19:33 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:x-enigmail-version:content-type;
-	bh=7YokZ/fhbZq2eb/VnJYXHmviYrkYQ/G8DNTtO5zCbJk=;
-	b=HKPxc3ZEZ6toey91v4Jm9JNuXZ4pIadGk5i8fVyUpcaJk7fjCIPGInp2sImhuJN2dJ
-	MFJyQ7eUBjMxxtIkAKSUBEWeOay24vJ+fLjl/spDvq1N2qEq8rVSHq+AGsq5KSDmaToo
-	dz7Nrd/GxN4QbzQWSeS/7fxRBZxx9c7Bfwk3s=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=LmnLq7hlZFPOsxZv3SpoCJknonZPdxKBnabjI8+8qHHWgvf+Sk+XZo/E3g85P01QHz
-	n13/nyA1nm1AowkhOoeMpi94tKHqA4euyF6S97dE5HsaF7NoADHX2Ur/I15tWuHIPHDU
-	1FU07fPPPTQ9/uDWv6oMIWcVU2iXbqUn3W9QE=
-Received: by 10.86.6.16 with SMTP id 16mr1393225fgf.55.1269782373377;
-	Sun, 28 Mar 2010 06:19:33 -0700 (PDT)
-Received: from debian.bg45.phnet ([81.62.10.50])
-	by mx.google.com with ESMTPS id d13sm7017248fka.32.2010.03.28.06.19.32
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Sun, 28 Mar 2010 06:19:32 -0700 (PDT)
-Message-ID: <4BAF575D.3090603@gmail.com>
-Date: Sun, 28 Mar 2010 15:19:25 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
-MIME-Version: 1.0
+	(envelope-from <carles@pina.cat>) id 1Nw0dI-0006rf-6W
+	for grub-devel@gnu.org; Sun, 28 Mar 2010 18:07:00 -0400
+X-Originating-IP: 217.70.178.42
+Received: from mfilter2-d.gandi.net (mfilter2-d.gandi.net [217.70.178.42])
+	by relay1-d.mail.gandi.net (Postfix) with ESMTP id CEE3A2552FA
+	for <grub-devel@gnu.org>; Mon, 29 Mar 2010 00:06:56 +0200 (CEST)
+X-Virus-Scanned: Debian amavisd-new at mfilter2-d.gandi.net
+Received: from relay1-d.mail.gandi.net ([217.70.183.193])
+	by mfilter2-d.gandi.net (mfilter2-d.gandi.net [217.70.178.42])
+	(amavisd-new, port 10024)
+	with ESMTP id t4IACCunOumT for <grub-devel@gnu.org>;
+	Mon, 29 Mar 2010 00:06:54 +0200 (CEST)
+X-Originating-IP: 80.32.81.197
+Received: from mail.pina.cat (197.Red-80-32-81.staticIP.rima-tde.net
+	[80.32.81.197]) (Authenticated sender: pina@pina.cat)
+	by relay1-d.mail.gandi.net (Postfix) with ESMTPSA id 7F63C2552F8
+	for <grub-devel@gnu.org>; Mon, 29 Mar 2010 00:06:54 +0200 (CEST)
+Received: from pinux (cpc2-hari6-0-0-cust86.hari.cable.virginmedia.com
+	[82.45.164.87])
+	by mail.pina.cat (Postfix) with ESMTPA id 53A9C288F3019
+	for <grub-devel@gnu.org>; Mon, 29 Mar 2010 00:06:53 +0200 (CEST)
+Received: from pinux (localhost.localdomain [127.0.0.1])
+	by pinux (Postfix) with ESMTP id 88983723BB
+	for <grub-devel@gnu.org>; Sun, 28 Mar 2010 23:06:52 +0100 (BST)
+Received: by pinux (Postfix, from userid 1000)
+	id 3CABD87F891; Sun, 28 Mar 2010 23:05:52 +0100 (BST)
+Date: Sun, 28 Mar 2010 23:05:52 +0100
+From: Carles Pina i Estany <carles@pina.cat>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <4BAF4E95.5080501@gmail.com>
-	<183886.30279.qm@web113216.mail.gq1.yahoo.com>
-In-Reply-To: <183886.30279.qm@web113216.mail.gq1.yahoo.com>
-X-Enigmail-Version: 0.95.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig6C844CEA20F0741763D2834A"
+Message-ID: <20100328220552.GA17773@pina.cat>
+References: <20100319235656.GA1677@pina.cat> <4BACDA08.4050503@gmail.com>
+	<20100327005416.GA14529@pina.cat>
+	<20100327112954.GA2376@nubol.oskuro.net>
+	<20100327214237.GA19079@pina.cat> <4BAF5031.7050807@gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <4BAF5031.7050807@gmail.com>
+User-Agent: Mutt/1.5.20 (2009-06-14)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Switching multiboot2 to tagged
+Subject: Re: gettext util
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -64,74 +65,53 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 28 Mar 2010 13:19:38 -0000
-
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig6C844CEA20F0741763D2834A
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-Bogdan wrote:
-> Sorry for the top-down reply, Yahoo! is stupid like that. Anyway, I saw=
- a firmware tag somewhere in a patch. What happened to that?
->
->  =20
-It's not in current multiboot2. It had few problems like usage of memory
-map for some of firmware calls. Please use new thread per idea to
-discuss ammendments.
-> Cheers,
-> Bogdan
->
->
-> ----- Original Message ----
-> From: Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com>
-> To: The development of GRUB 2 <grub-devel@gnu.org>
-> Sent: Sun, March 28, 2010 3:41:57 PM
-> Subject: Switching multiboot2 to tagged
->
-> Hello, all. As nobody voiced any opposition to moving to tagged
-> multiboot it's done. Spec is available at
-> http://bzr.savannah.gnu.org/r/grub/branches/multiboot2/
-> and implementation is already in grub2 mainline (as multiboot2 command)=
-=2E
-> To the best of my knowledge all fields are properly aligned and the
-> whole is quite portable except "machine state" section which will have
-> to be rewritten for every architecture. If you're interested in seeing
-> multiboot2 spec on your favorite (or non-fvorite) ISA feel free to
-> propose ammendments.
-> Some of information which seems deprecated in multiboot1 wasn't carried=
-
-> over to tagged version. If you disagree about their deprecation feel
-> free to propose ammendments. They weren't removed because of being
-> considered harmful but because updating them seemed like a waste of tim=
-e.
-> Also I'm aware that at least some people want more tags. Feel free to
-> propose new ones.
-> In short all ammendment ideas are welcome.
->
->  =20
+X-List-Received-Date: Sun, 28 Mar 2010 22:07:04 -0000
 
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+Hello,
 
+On Mar/28/2010, Vladimir '??-coder/phcoder' Serbinenko wrote:
+> Carles Pina i Estany wrote:
 
+> > b) Makes the alignment more difficult
+> >   
+> Why not just do like
+> 
+> "  -h, --help                %s\n"
+> "  -V, --version             %s\n"
+> "  -v, --verbose             %s\n", _("display this message and exit"), _ ("print version information and exit"), _("print verbose messages")
 
---------------enig6C844CEA20F0741763D2834A
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+My reasons for argp:
+a) if someone/something else can take care of counting how many spaces
+before the short options, to write the "," and space and the long
+option, etc. then is something that we don't need to think and do. Good for
+consistency between Grub programs and other utilities
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
+b) to not have some presentation things in Grub code (spaces, tabs,
+etc.)
 
-iF4EAREKAAYFAkuvV2MACgkQNak7dOguQgn2owD/WoZ0aSZI4hAEudCnUXUaGvQ8
-7KYcMM2+WDOCFY8uNFAA/1VaC6VWW+EIYOm5v5YuaTy8UbcBfnEvJQjCnUsCzoHU
-=IPHn
------END PGP SIGNATURE-----
+(main one:)
+c) using above way is very easy to do mistakes and swap the description
+and the command of some option, let's say, updating things OR options
+that depends of the platform/compiler options. It needs two ifdef in two
+places instead of only one in argp and more clear, since the argp structure is
+like:
 
---------------enig6C844CEA20F0741763D2834A--
+/* The options we understand. */
+static struct argp_option options[] = {
+{"verbose",  'v', 0,      0,  "Produce verbose output" },
+{"quiet",    'q', 0,      0,  "Don't produce any output" },
+
+All my reasons are valid if the implementation in Grub doesn't have
+special problems, else I would re-consider...
+
+Probably I'm forgetting some more positive things and missing some negative
+ones.
+
+Cheers,
+
+-- 
+Carles Pina i Estany
+	http://pinux.info
 
 
