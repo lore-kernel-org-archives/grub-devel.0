@@ -1,41 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Nw3w8-0004Yz-Vl
-	for mharc-grub-devel@gnu.org; Sun, 28 Mar 2010 21:38:41 -0400
+	id 1Nw5Va-0001SQ-0b
+	for mharc-grub-devel@gnu.org; Sun, 28 Mar 2010 23:19:22 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Nw3w7-0004Yu-EG
-	for grub-devel@gnu.org; Sun, 28 Mar 2010 21:38:39 -0400
-Received: from [140.186.70.92] (port=41539 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Nw3w5-0004Yg-QK
-	for grub-devel@gnu.org; Sun, 28 Mar 2010 21:38:38 -0400
+	id 1Nw5VY-0001SF-3x
+	for grub-devel@gnu.org; Sun, 28 Mar 2010 23:19:20 -0400
+Received: from [140.186.70.92] (port=55345 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Nw5VV-0001S7-9D
+	for grub-devel@gnu.org; Sun, 28 Mar 2010 23:19:19 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <yu.haifeng2@zte.com.cn>) id 1Nw3w4-0007Md-NP
-	for grub-devel@gnu.org; Sun, 28 Mar 2010 21:38:37 -0400
-Received: from mx7.zte.com.cn ([202.103.147.169]:32773)
+	(envelope-from <btrotter@gmail.com>) id 1Nw5VT-0005yY-4q
+	for grub-devel@gnu.org; Sun, 28 Mar 2010 23:19:17 -0400
+Received: from mail-vw0-f41.google.com ([209.85.212.41]:59810)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <yu.haifeng2@zte.com.cn>)
-	id 1Nw3w0-0007Ll-8d; Sun, 28 Mar 2010 21:38:33 -0400
-Received: from [192.168.168.1] by [192.168.168.15] with StormMail ESMTP id
-	64572.562793135; Mon, 29 Mar 2010 09:38:23 +0800 (CST)
-Received: from notes_smtp.zte.com.cn ([10.30.1.239])
-	by mse2.zte.com.cn with ESMTP id o2T1c1fm032818;
-	Mon, 29 Mar 2010 09:38:02 +0800 (CST)
-	(envelope-from yu.haifeng2@zte.com.cn)
-In-Reply-To: <4BA8EC3C.1050209@draigBrady.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
+	(envelope-from <btrotter@gmail.com>) id 1Nw5VS-0005yL-Vq
+	for grub-devel@gnu.org; Sun, 28 Mar 2010 23:19:15 -0400
+Received: by vws20 with SMTP id 20so5523904vws.0
+	for <grub-devel@gnu.org>; Sun, 28 Mar 2010 20:19:13 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:date:received:message-id
+	:subject:from:to:content-type:content-transfer-encoding;
+	bh=yVuRJA2bi+pmETZoYDAXrzv/1lkYapeJikTmBDmjFME=;
+	b=HpTTIMpqobvEmLZbJ8U9WEE7zbhEBJ+IUsZRV8/nQrZjAarza4dQQ0kJg/74pCkdVP
+	wbCXGOyjB6VuMiLUjmYQW0aU6cODlRgHN3MHCT/YBAoYVME43vTZUUyg78oogR+7M5LY
+	qn3ARfJRc5ZyxIYESPjUjjwE8Y51h5Q5K8498=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	b=ri7BHudQqN8h9gBkpbP+zzC0lqvlyEeDLswBKEadtCHTc7k+H4l+JxfnNCXGgthrTp
+	/2Ol/Pe4sDPk0SlQ8yibvuFRgHKsgN0VOnjytoejgP5SJka2atmE4cE/78aKjUvGC8mc
+	CfujiEp/glo/5XdlOMdEwJPQwegY5fK9QE5hU=
 MIME-Version: 1.0
-X-Mailer: Lotus Notes Release 6.5.6 March 06, 2007
-Message-ID: <OF67935F8F.A9C82681-ON482576F5.000522A0-482576F5.00092418@zte.com.cn>
-From: yu.haifeng2@zte.com.cn
-Date: Mon, 29 Mar 2010 09:38:28 +0800
-X-MIMETrack: Serialize by Router on notes_smtp/zte_ltd(Release 6.5.4|March 27,
-	2005) at 2010-03-29 09:37:57,
-	Serialize complete at 2010-03-29 09:37:57
-Content-Type: multipart/related; boundary="=_related 00092415482576F5_="
-X-MAIL: mse2.zte.com.cn o2T1c1fm032818
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
-	grub-devel-bounces+yu.haifeng2=zte.com.cn@gnu.org
-Subject: =?gb2312?b?tPC4tDogUmU6IGdydWIyIGFyY2hpdGVjdHVyZQ==?=
+Received: by 10.220.112.19 with HTTP; Sun, 28 Mar 2010 20:19:13 -0700 (PDT)
+Date: Mon, 29 Mar 2010 13:49:13 +1030
+Received: by 10.220.108.79 with SMTP id e15mr2476538vcp.141.1269832753656; 
+	Sun, 28 Mar 2010 20:19:13 -0700 (PDT)
+Message-ID: <b1ebdcad1003282019y48cede03u97a40b6ade1009e4@mail.gmail.com>
+From: Brendan Trotter <btrotter@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Multiboot2 Suggestions
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,260 +53,131 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 29 Mar 2010 01:38:39 -0000
+X-List-Received-Date: Mon, 29 Mar 2010 03:19:20 -0000
 
-This is a multipart message in MIME format.
---=_related 00092415482576F5_=
-Content-Type: multipart/alternative; boundary="=_alternative 00092417482576F5_="
+Hi,
+
+2010/3/28 Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com>:
+> Also I'm aware that at least some people want more tags. Feel free to
+> propose new ones.
+> In short all ammendment ideas are welcome.
+
+Here's my list.. :-)
+
+1) If GRUB was using a serial port as a console device (e.g. on a
+headless system) it'd be nice if the OS could continue using the same
+serial port with the same configuration instead of resetting the
+serial port, etc. A new tag (for 80x86, "8250/6550 compatible" serial
+ports) would include base I/O port, the serial line configuration
+(e.g. 8 data bits, no stop bit, no parity), the baud rate (e.g. 9600),
+the IRQ number (if known/used by the boot loader) and the protocol
+being used (ASCII, VT100, etc). If the boot loader doesn't know which
+IRQ the serial port uses (e.g. it uses polling) then it sets the IRQ
+number to 0xFFFFFFFF. Where the serial port has a different interface
+(e.g. if the serial port uses MMIO or if it's not "8250/6550
+compatible") a different tag with different fields are used to
+describe it. The same idea should be used for any other console device
+in future. For example, if a boot loader supports parallel ports or
+"telnet+ethernet" or something in future then a new tag describing it
+is created; and if a boot loader supports new protocols for existing
+devices then they should added to the documentation (e.g. if a boot
+loader supports a Braille terminal connected to serial port, then a
+new protocol type is added to the existing serial port tags).
+
+2) The "OS image format" information should be expanded, so that the
+OS can tell the boot loader if it supports "8250/6550 compatible"
+serial ports (and which protocols), and any other console devices (for
+the same reason the "OS image format" already has flags, etc for
+video).
+
+3) There should be an (optional?) "critical error notification method"
+tag that tells the OS which method/s it can/should use to tell the
+user it encountered a problem before it was able to setup it's console
+output. For example, can/should the OS return to the boot loader, or
+use the "PC speaker" to beep, or make a PS/2 keyboard's LEDs flash, or
+something else.
+
+4) The section on "Machine State" is missing lots of information, and
+needs to indicate the state of *all* hardware on all architectures
+(regardles of firmware type). For example; for 80x86/PC it should say
+that PCI devices are left in an undefined state (so that the boot
+loader is not responsible for configuring PCI devices if the firmware
+didn't for any reason), except for any PCI device that is indirectly
+mentioned in the multi-boot information (e.g. if there's a serial port
+tag then the OS can assume that serial port is configured, if there's
+a video information tag then the OS can assume the video cards is
+configured, etc).
+
+5) The boot loader should always provide a "memory map". If the boot
+loader is unable to get a memory map from the firmware then the boot
+loader constructs a fake memory map from any/all information it can
+find, including known areas that aren't RAM. For e.g. on "80x86 BIOS"
+if "int 0x15, eax=3D0xE820" isn't supported, then other BIOS functions
+are used to find usable RAM and the boot loader creates an entry that
+marks the area from 0x000A0000 to 0x000FFFFF as "system" or "unknown".
+The "mem_upper/mem_lower" tag should removed from the specification.
+
+6) For any areas that aren't mentioned in the memory map, the OS can
+assume these areas are safe to use when configuring memory mapped PCI
+device's BARs. For 80x86 this means that if "int 0x15, eax=3D0xE820"
+leaves holes in the area from 0x000A0000 to 0x000FFFFF (which is
+almost always the case) then the boot loader creates entries that
+describe these areas as "unknown", so that the area/s are mentioned in
+the memory map and the OS doesn't assume the area can be used for PCI
+devices.
+
+7) The memory map needs more "area types". Any RAM that is reported by
+firmware as faulty should use "area type 5" so that the OS can know
+that some RAM is faulty, and (for e.g.) could tell a system
+administrator about it. Also, "area type 0xFFFFFFFF" should be used
+for "unknown", as this allows the OS to determine the difference
+between "boot loader doesn't know what the area is" and "boot loader
+does know what the area is but the area type is defined in a newer
+version of the multi-boot specification".
+
+8) Any RAM that is not immediately usable by the OS should not be
+reported as "usable RAM" in the memory map. An example of this is the
+"ACPI reclaimable" area (which is RAM that isn't usable until the OS
+has finished using the ACPI tables). RAM used to store the multi-boot
+information, RAM used to store the "kernel" and RAM used to store any
+modules should be treated in the same way. I suggest using "area type
+0xFFFFFFFE =3D RAM used for multi-boot information" and "area type
+0xFFFFFFFD =3D RAM used for kernel/modules". This makes it much easier
+to write a kernel's early initialisation code, because it can use RAM
+without worrying about trashing data that is needed by the kernel/OS
+later.
+
+9) The "boot device" tag needs to be revised. If the firmware was not
+"PC BIOS" it doesn't make any sense; and even if the firmware was "PC
+BIOS" the OS is unlikely to care (and there's cases where the BIOS
+device number still doesn't make sense if the OS does care - e.g. "El
+Torito" boot CD emulating a floppy disk or hard disk). The "boot
+device" tag should be removed, and (potentially) replaced by one or
+more new tags that describes how the boot device is accessed - e.g.
+one tag for "PCI_bus/device/function then controller_device_number and
+partition", another tag for "PCI_bus/device/function then
+protocol/IP_address/port", etc.
+
+10) The word used for "kernel" should be changed. There is currently
+no reason why the boot loader couldn't be used to load an extra (OS
+specific) stage which in turn starts (one of) the OSs real kernel/s;
+and no reason why the real kernel/s couldn't be loaded by the boot
+loader as a module. Unfortunately, because the specification uses the
+word "kernel" people who are new to OS development and/or multi-boot
+make the mistake of assuming that "kernel" must be the OS's kernel. I
+propose the world "kernel" should be changed to "initial module" (or
+something else) to avoid confusion.
+
+11) The multi-boot specification should say which tags are required
+(e.g. "boot loader name", "memory map"); which tags must be present
+under certain circumstances (e.g. "serial port" must be present *if*
+the boot loader used a serial port as a console device); and which
+tags are optional (and may be included or omitted by the boot loader).
+For the current draft this is unclear.
 
 
---=_alternative 00092417482576F5_=
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: base64
+Cheers
 
-UMOhZHJhaWcsDQpUaGFua3MgZm9yIHRoZSByZXBseS4NClNvLHRoZSBvbmx5IHdheSBpcyB0byBh
-bmFseXNlIHRoZSBjb2RlLg0KSSBkb3VidCBvcGVuIHNvdXJjZSBzb2Z0d2FyZSAsc3VjaCBhcyBn
-cnViMiwgZG9lc24ndCBuZWVkIHNvZnR3YXJlIA0KZGVzaWduLGVzcGVjaWFsbHkgYXJjaGl0ZWN0
-dXJlIGRlc2lnbj8NCkJ1dCBob3cgY2FuIHRob3NlIHBlb3BsZSBtYWRlIGNvbnRyaWJ1dGlvbnMg
-ZGVzaWduIHRoZSB3aG9sZSBzb2Z0d2FyZSANCnRvZ2VhdGhlcj8NCg0KDQoNCg0KWXUgSGFpRmVu
-ZyDkvZnmtbfls7ANClJGSUQgUiAmIEQgRGVwYXJ0bWVudA0KDQpQcm9kdWN0IE1hcmtldGluZyBT
-eXN0ZW0gDQrkuqflk4HluILlnLrkvZPns7sNCjEwL0YsIDQgQnVpbGRpbmcsIFdhbnNodW4gUGxh
-emEsIFpob25naHVhbiBSb2FkIFdlc3QsIA0KVGlhbmppbiwgDQpQLlIuQ2hpbmEsIDMwMDMwMA0K
-VGVsOis4Ni0yMi0yNDg5MzIzMQ0KRmF4Ois4Ni0yMi0yNDg5Mzc4NQ0KRW1haWw6eXUuaGFpZmVu
-ZzJAenRlLmNvbS5jbiANCg0KDQoNCg0KDQpQw6FkcmFpZyBCcmFkeSA8UEBkcmFpZ0JyYWR5LmNv
-bT4gDQrlj5Hku7bkuro6ICBncnViLWRldmVsLWJvdW5jZXMreXUuaGFpZmVuZzI9enRlLmNvbS5j
-bkBnbnUub3JnDQoyMDEwLTAzLTI0IDAwOjI4DQror7fnrZTlpI0g57uZDQpUaGUgZGV2ZWxvcG1l
-bnQgb2YgR05VIEdSVUIgPGdydWItZGV2ZWxAZ251Lm9yZz4NCg0KDQrmlLbku7bkuroNClRoZSBk
-ZXZlbG9wbWVudCBvZiBHTlUgR1JVQiA8Z3J1Yi1kZXZlbEBnbnUub3JnPg0K5oqE6YCBDQoNCuS4
-u+mimA0KUmU6IGdydWIyIGFyY2hpdGVjdHVyZQ0KDQoNCg0KDQoNCg0KT24gMjMvMDMvMTAgMDc6
-MDAsIHl1LmhhaWZlbmcyQHp0ZS5jb20uY24gd3JvdGU6DQo+IA0KPiBJIGFtIGEgbmV3Ym95LEkg
-d2FudCB0byBqb2luIHRoZSBkZXNpZ25pbmcsYnV0IEkgZG9ubid0IGtub3duIHRoZQ0KPiBncnVi
-MidhcmNoaXRlY3R1cmUsDQo+IGRlc3BpdGUgb2YgaGF2aW5nIHJlYWRpbmcgbW9zdCBvZiB0aGUg
-Y29kZSBvZiB0aGUgZ3J1YiBsZWdhY3kuDQo+IA0KPiBBeW5vbmUgY2FuIGhlbHAgbWU/DQoNCkEg
-dmVyeSBvbGQgaGlnaCBsZXZlbCBzdW1tYXJ5DQood293IGdydWIyIGlzIGluIGRldiBhIGxvbmcg
-dGltZSkNCg0KaHR0cDovL3d3dy5waXhlbGJlYXQub3Jncy9kb2NzL2Rpc2svDQoNCmNoZWVycywN
-ClDDoWRyYWlnLg0KDQoNCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fDQpHcnViLWRldmVsIG1haWxpbmcgbGlzdA0KR3J1Yi1kZXZlbEBnbnUub3JnDQpodHRw
-Oi8vbGlzdHMuZ251Lm9yZy9tYWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwNCg0KDQoNCg0KDQot
-LS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQ0K
-WlRFIEluZm9ybWF0aW9uIFNlY3VyaXR5IE5vdGljZTogVGhlIGluZm9ybWF0aW9uIGNvbnRhaW5l
-ZCBpbiB0aGlzIG1haWwgaXMgc29sZWx5IHByb3BlcnR5IG9mIHRoZSBzZW5kZXIncyBvcmdhbml6
-YXRpb24uIFRoaXMgbWFpbCBjb21tdW5pY2F0aW9uIGlzIGNvbmZpZGVudGlhbC4gUmVjaXBpZW50
-cyBuYW1lZCBhYm92ZSBhcmUgb2JsaWdhdGVkIHRvIG1haW50YWluIHNlY3JlY3kgYW5kIGFyZSBu
-b3QgcGVybWl0dGVkIHRvIGRpc2Nsb3NlIHRoZSBjb250ZW50cyBvZiB0aGlzIGNvbW11bmljYXRp
-b24gdG8gb3RoZXJzLg0KVGhpcyBlbWFpbCBhbmQgYW55IGZpbGVzIHRyYW5zbWl0dGVkIHdpdGgg
-aXQgYXJlIGNvbmZpZGVudGlhbCBhbmQgaW50ZW5kZWQgc29sZWx5IGZvciB0aGUgdXNlIG9mIHRo
-ZSBpbmRpdmlkdWFsIG9yIGVudGl0eSB0byB3aG9tIHRoZXkgYXJlIGFkZHJlc3NlZC4gSWYgeW91
-IGhhdmUgcmVjZWl2ZWQgdGhpcyBlbWFpbCBpbiBlcnJvciBwbGVhc2Ugbm90aWZ5IHRoZSBvcmln
-aW5hdG9yIG9mIHRoZSBtZXNzYWdlLiBBbnkgdmlld3MgZXhwcmVzc2VkIGluIHRoaXMgbWVzc2Fn
-ZSBhcmUgdGhvc2Ugb2YgdGhlIGluZGl2aWR1YWwgc2VuZGVyLg0KVGhpcyBtZXNzYWdlIGhhcyBi
-ZWVuIHNjYW5uZWQgZm9yIHZpcnVzZXMgYW5kIFNwYW0gYnkgWlRFIEFudGktU3BhbSBzeXN0ZW0u
-DQo=
---=_alternative 00092417482576F5_=
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: base64
-
-DQo8YnI+PHR0Pjxmb250IHNpemU9Mj5Qw6FkcmFpZzwvZm9udD48L3R0Pjxmb250IHNpemU9MiBm
-YWNlPSJzYW5zLXNlcmlmIj4sPC9mb250Pg0KPGJyPjxmb250IHNpemU9MiBmYWNlPSJzYW5zLXNl
-cmlmIj5UaGFua3MgZm9yIHRoZSByZXBseS48L2ZvbnQ+DQo8YnI+PGZvbnQgc2l6ZT0yIGZhY2U9
-InNhbnMtc2VyaWYiPlNvLHRoZSBvbmx5IHdheSBpcyB0byBhbmFseXNlIHRoZSBjb2RlLjwvZm9u
-dD4NCjxicj48Zm9udCBzaXplPTIgZmFjZT0ic2Fucy1zZXJpZiI+SSBkb3VidCBvcGVuIHNvdXJj
-ZSBzb2Z0d2FyZSAsc3VjaCBhcw0KZ3J1YjIsIGRvZXNuJ3QgbmVlZCBzb2Z0d2FyZSBkZXNpZ24s
-ZXNwZWNpYWxseSBhcmNoaXRlY3R1cmUgZGVzaWduPzwvZm9udD4NCjxicj48Zm9udCBzaXplPTIg
-ZmFjZT0ic2Fucy1zZXJpZiI+QnV0IGhvdyBjYW4gdGhvc2UgcGVvcGxlIG1hZGUgY29udHJpYnV0
-aW9ucw0KZGVzaWduIHRoZSB3aG9sZSBzb2Z0d2FyZSB0b2dlYXRoZXI/PGJyPg0KPC9mb250Pg0K
-PHRhYmxlPg0KPHRyPg0KPHRkPg0KPGRpdiBhbGlnbj1jZW50ZXI+PGltZyBzcmM9Y2lkOl8yXzAz
-NkY3MTZDMDM2RjZEQjAwMDA5MjExQzQ4MjU3NkY1PjwvZGl2Pg0KPHRkPjxmb250IHNpemU9Mj48
-YnI+DQo8L2ZvbnQ+DQo8dGFibGUgd2lkdGg9MTAwJT4NCjx0cj4NCjx0ZCBjb2xzcGFuPTI+PGZv
-bnQgc2l6ZT0yIGZhY2U9IkFyaWFsIj48Yj5ZdSBIYWlGZW5nIOS9mea1t+WzsDwvYj48L2ZvbnQ+
-DQo8YnI+PGZvbnQgc2l6ZT0xIGZhY2U9IkFyaWFsIj5SRklEIFIgJmFtcDsgRCBEZXBhcnRtZW50
-PC9mb250Pg0KPHRyPg0KPHRkIHJvd3NwYW49Mj48aW1nIHNyYz1jaWQ6XzJfMDM2Rjk0MDgwMzZG
-OTA0QzAwMDkyMTFDNDgyNTc2RjU+DQo8dGQ+PGZvbnQgc2l6ZT0yIGNvbG9yPSM5MDkwOTAgZmFj
-ZT0iQXJpYWwiPjxiPlByb2R1Y3QgTWFya2V0aW5nIFN5c3RlbQ0KPC9iPjwvZm9udD4NCjx0cj4N
-Cjx0ZD48Zm9udCBzaXplPTIgY29sb3I9IzkwOTA5MCBmYWNlPSJBcmlhbCI+PGI+5Lqn5ZOB5biC
-5Zy65L2T57O7PC9iPjwvZm9udD4NCjx0cj4NCjx0ZCBjb2xzcGFuPTI+PGZvbnQgc2l6ZT0xIGZh
-Y2U9IkFyaWFsIj4xMC9GLCA0IEJ1aWxkaW5nLCBXYW5zaHVuIFBsYXphLA0KWmhvbmdodWFuIFJv
-YWQgV2VzdCwgPGJyPg0KVGlhbmppbiwgPGJyPg0KUC5SLkNoaW5hLCAzMDAzMDA8YnI+DQpUZWw6
-Kzg2LTIyLTI0ODkzMjMxPGJyPg0KRmF4Ois4Ni0yMi0yNDg5Mzc4NTxicj4NCkVtYWlsOnl1Lmhh
-aWZlbmcyQHp0ZS5jb20uY24gPC9mb250PjwvdGFibGU+DQo8YnI+PC90YWJsZT4NCjxicj4NCjxi
-cj4NCjxicj4NCjxicj4NCjx0YWJsZSB3aWR0aD0xMDAlPg0KPHRyIHZhbGlnbj10b3A+DQo8dGQg
-d2lkdGg9MzQlPjxmb250IHNpemU9MSBmYWNlPSJzYW5zLXNlcmlmIj48Yj5Qw6FkcmFpZyBCcmFk
-eSAmbHQ7UEBkcmFpZ0JyYWR5LmNvbSZndDs8L2I+DQo8L2ZvbnQ+DQo8YnI+PGZvbnQgc2l6ZT0x
-IGZhY2U9InNhbnMtc2VyaWYiPuWPkeS7tuS6ujogJm5ic3A7Z3J1Yi1kZXZlbC1ib3VuY2VzK3l1
-LmhhaWZlbmcyPXp0ZS5jb20uY25AZ251Lm9yZzwvZm9udD4NCjxwPjxmb250IHNpemU9MSBmYWNl
-PSJzYW5zLXNlcmlmIj4yMDEwLTAzLTI0IDAwOjI4PC9mb250Pg0KPHRhYmxlIGJvcmRlcj4NCjx0
-ciB2YWxpZ249dG9wPg0KPHRkIGJnY29sb3I9d2hpdGU+DQo8ZGl2IGFsaWduPWNlbnRlcj48Zm9u
-dCBzaXplPTEgZmFjZT0ic2Fucy1zZXJpZiI+6K+3562U5aSNIOe7mTxicj4NClRoZSBkZXZlbG9w
-bWVudCBvZiBHTlUgR1JVQiAmbHQ7Z3J1Yi1kZXZlbEBnbnUub3JnJmd0OzwvZm9udD48L2Rpdj48
-L3RhYmxlPg0KPGJyPg0KPHRkIHdpZHRoPTY1JT4NCjx0YWJsZSB3aWR0aD0xMDAlPg0KPHRyIHZh
-bGlnbj10b3A+DQo8dGQ+DQo8ZGl2IGFsaWduPXJpZ2h0Pjxmb250IHNpemU9MSBmYWNlPSJzYW5z
-LXNlcmlmIj7mlLbku7bkuro8L2ZvbnQ+PC9kaXY+DQo8dGQ+PGZvbnQgc2l6ZT0xIGZhY2U9InNh
-bnMtc2VyaWYiPlRoZSBkZXZlbG9wbWVudCBvZiBHTlUgR1JVQiAmbHQ7Z3J1Yi1kZXZlbEBnbnUu
-b3JnJmd0OzwvZm9udD4NCjx0ciB2YWxpZ249dG9wPg0KPHRkPg0KPGRpdiBhbGlnbj1yaWdodD48
-Zm9udCBzaXplPTEgZmFjZT0ic2Fucy1zZXJpZiI+5oqE6YCBPC9mb250PjwvZGl2Pg0KPHRkPg0K
-PHRyIHZhbGlnbj10b3A+DQo8dGQ+DQo8ZGl2IGFsaWduPXJpZ2h0Pjxmb250IHNpemU9MSBmYWNl
-PSJzYW5zLXNlcmlmIj7kuLvpopg8L2ZvbnQ+PC9kaXY+DQo8dGQ+PGZvbnQgc2l6ZT0xIGZhY2U9
-InNhbnMtc2VyaWYiPlJlOiBncnViMiBhcmNoaXRlY3R1cmU8L2ZvbnQ+PC90YWJsZT4NCjxicj4N
-Cjx0YWJsZT4NCjx0ciB2YWxpZ249dG9wPg0KPHRkPg0KPHRkPjwvdGFibGU+DQo8YnI+PC90YWJs
-ZT4NCjxicj4NCjxicj4NCjxicj48dHQ+PGZvbnQgc2l6ZT0yPk9uIDIzLzAzLzEwIDA3OjAwLCB5
-dS5oYWlmZW5nMkB6dGUuY29tLmNuIHdyb3RlOjxicj4NCiZndDsgPGJyPg0KJmd0OyBJIGFtIGEg
-bmV3Ym95LEkgd2FudCB0byBqb2luIHRoZSBkZXNpZ25pbmcsYnV0IEkgZG9ubid0IGtub3duIHRo
-ZTxicj4NCiZndDsgZ3J1YjInYXJjaGl0ZWN0dXJlLDxicj4NCiZndDsgZGVzcGl0ZSBvZiBoYXZp
-bmcgcmVhZGluZyBtb3N0IG9mIHRoZSBjb2RlIG9mIHRoZSBncnViIGxlZ2FjeS48YnI+DQomZ3Q7
-IDxicj4NCiZndDsgQXlub25lIGNhbiBoZWxwIG1lPzxicj4NCjxicj4NCkEgdmVyeSBvbGQgaGln
-aCBsZXZlbCBzdW1tYXJ5PGJyPg0KKHdvdyBncnViMiBpcyBpbiBkZXYgYSBsb25nIHRpbWUpPGJy
-Pg0KPGJyPg0KaHR0cDovL3d3dy5waXhlbGJlYXQub3Jncy9kb2NzL2Rpc2svPGJyPg0KPGJyPg0K
-Y2hlZXJzLDxicj4NClDDoWRyYWlnLjxicj4NCjxicj4NCjxicj4NCl9fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fPGJyPg0KR3J1Yi1kZXZlbCBtYWlsaW5nIGxp
-c3Q8YnI+DQpHcnViLWRldmVsQGdudS5vcmc8YnI+DQpodHRwOi8vbGlzdHMuZ251Lm9yZy9tYWls
-bWFuL2xpc3RpbmZvL2dydWItZGV2ZWw8YnI+DQo8YnI+DQo8L2ZvbnQ+PC90dD4NCjxicj4NCjxi
-cj48cHJlPg0KLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0t
-LS0tLS0tLS0NClpURSZuYnNwO0luZm9ybWF0aW9uJm5ic3A7U2VjdXJpdHkmbmJzcDtOb3RpY2U6
-Jm5ic3A7VGhlJm5ic3A7aW5mb3JtYXRpb24mbmJzcDtjb250YWluZWQmbmJzcDtpbiZuYnNwO3Ro
-aXMmbmJzcDttYWlsJm5ic3A7aXMmbmJzcDtzb2xlbHkmbmJzcDtwcm9wZXJ0eSZuYnNwO29mJm5i
-c3A7dGhlJm5ic3A7c2VuZGVyJ3MmbmJzcDtvcmdhbml6YXRpb24uJm5ic3A7VGhpcyZuYnNwO21h
-aWwmbmJzcDtjb21tdW5pY2F0aW9uJm5ic3A7aXMmbmJzcDtjb25maWRlbnRpYWwuJm5ic3A7UmVj
-aXBpZW50cyZuYnNwO25hbWVkJm5ic3A7YWJvdmUmbmJzcDthcmUmbmJzcDtvYmxpZ2F0ZWQmbmJz
-cDt0byZuYnNwO21haW50YWluJm5ic3A7c2VjcmVjeSZuYnNwO2FuZCZuYnNwO2FyZSZuYnNwO25v
-dCZuYnNwO3Blcm1pdHRlZCZuYnNwO3RvJm5ic3A7ZGlzY2xvc2UmbmJzcDt0aGUmbmJzcDtjb250
-ZW50cyZuYnNwO29mJm5ic3A7dGhpcyZuYnNwO2NvbW11bmljYXRpb24mbmJzcDt0byZuYnNwO290
-aGVycy4NClRoaXMmbmJzcDtlbWFpbCZuYnNwO2FuZCZuYnNwO2FueSZuYnNwO2ZpbGVzJm5ic3A7
-dHJhbnNtaXR0ZWQmbmJzcDt3aXRoJm5ic3A7aXQmbmJzcDthcmUmbmJzcDtjb25maWRlbnRpYWwm
-bmJzcDthbmQmbmJzcDtpbnRlbmRlZCZuYnNwO3NvbGVseSZuYnNwO2ZvciZuYnNwO3RoZSZuYnNw
-O3VzZSZuYnNwO29mJm5ic3A7dGhlJm5ic3A7aW5kaXZpZHVhbCZuYnNwO29yJm5ic3A7ZW50aXR5
-Jm5ic3A7dG8mbmJzcDt3aG9tJm5ic3A7dGhleSZuYnNwO2FyZSZuYnNwO2FkZHJlc3NlZC4mbmJz
-cDtJZiZuYnNwO3lvdSZuYnNwO2hhdmUmbmJzcDtyZWNlaXZlZCZuYnNwO3RoaXMmbmJzcDtlbWFp
-bCZuYnNwO2luJm5ic3A7ZXJyb3ImbmJzcDtwbGVhc2UmbmJzcDtub3RpZnkmbmJzcDt0aGUmbmJz
-cDtvcmlnaW5hdG9yJm5ic3A7b2YmbmJzcDt0aGUmbmJzcDttZXNzYWdlLiZuYnNwO0FueSZuYnNw
-O3ZpZXdzJm5ic3A7ZXhwcmVzc2VkJm5ic3A7aW4mbmJzcDt0aGlzJm5ic3A7bWVzc2FnZSZuYnNw
-O2FyZSZuYnNwO3Rob3NlJm5ic3A7b2YmbmJzcDt0aGUmbmJzcDtpbmRpdmlkdWFsJm5ic3A7c2Vu
-ZGVyLg0KVGhpcyZuYnNwO21lc3NhZ2UmbmJzcDtoYXMmbmJzcDtiZWVuJm5ic3A7c2Nhbm5lZCZu
-YnNwO2ZvciZuYnNwO3ZpcnVzZXMmbmJzcDthbmQmbmJzcDtTcGFtJm5ic3A7YnkmbmJzcDtaVEUm
-bmJzcDtBbnRpLVNwYW0mbmJzcDtzeXN0ZW0uDQo8L3ByZT4=
---=_alternative 00092417482576F5_=--
-
---=_related 00092415482576F5_=
-Content-Type: image/jpeg
-Content-ID: <_2_036F716C036F6DB00009211C482576F5>
-Content-Transfer-Encoding: base64
-
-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
-f//Z
---=_related 00092415482576F5_=
-Content-Type: image/jpeg
-Content-ID: <_2_036F9408036F904C0009211C482576F5>
-Content-Transfer-Encoding: base64
-
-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
-YA0lgCYA5gDuAJgCYAmAJgCYAmAJgCYAmAP/2Q==
---=_related 00092415482576F5_=--
+Brendan
 
 
