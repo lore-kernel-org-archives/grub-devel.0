@@ -1,46 +1,54 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Nw5Va-0001SQ-0b
-	for mharc-grub-devel@gnu.org; Sun, 28 Mar 2010 23:19:22 -0400
+	id 1NwKQg-00038h-SH
+	for mharc-grub-devel@gnu.org; Mon, 29 Mar 2010 15:15:18 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Nw5VY-0001SF-3x
-	for grub-devel@gnu.org; Sun, 28 Mar 2010 23:19:20 -0400
-Received: from [140.186.70.92] (port=55345 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Nw5VV-0001S7-9D
-	for grub-devel@gnu.org; Sun, 28 Mar 2010 23:19:19 -0400
+	id 1NwKMb-0001t4-M3
+	for grub-devel@gnu.org; Mon, 29 Mar 2010 15:11:05 -0400
+Received: from [140.186.70.92] (port=57755 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NwKMa-0001rY-FO
+	for grub-devel@gnu.org; Mon, 29 Mar 2010 15:11:05 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <btrotter@gmail.com>) id 1Nw5VT-0005yY-4q
-	for grub-devel@gnu.org; Sun, 28 Mar 2010 23:19:17 -0400
-Received: from mail-vw0-f41.google.com ([209.85.212.41]:59810)
+	(envelope-from <phcoder@gmail.com>) id 1NwKMZ-0006Zd-IK
+	for grub-devel@gnu.org; Mon, 29 Mar 2010 15:11:04 -0400
+Received: from mail-bw0-f219.google.com ([209.85.218.219]:49299)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <btrotter@gmail.com>) id 1Nw5VS-0005yL-Vq
-	for grub-devel@gnu.org; Sun, 28 Mar 2010 23:19:15 -0400
-Received: by vws20 with SMTP id 20so5523904vws.0
-	for <grub-devel@gnu.org>; Sun, 28 Mar 2010 20:19:13 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>)
+	id 1NwKMZ-0006ZM-9a; Mon, 29 Mar 2010 15:11:03 -0400
+Received: by bwz19 with SMTP id 19so1832796bwz.26
+	for <multiple recipients>; Mon, 29 Mar 2010 12:11:01 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:date:received:message-id
-	:subject:from:to:content-type:content-transfer-encoding;
-	bh=yVuRJA2bi+pmETZoYDAXrzv/1lkYapeJikTmBDmjFME=;
-	b=HpTTIMpqobvEmLZbJ8U9WEE7zbhEBJ+IUsZRV8/nQrZjAarza4dQQ0kJg/74pCkdVP
-	wbCXGOyjB6VuMiLUjmYQW0aU6cODlRgHN3MHCT/YBAoYVME43vTZUUyg78oogR+7M5LY
-	qn3ARfJRc5ZyxIYESPjUjjwE8Y51h5Q5K8498=
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:cc:subject:x-enigmail-version
+	:content-type; bh=Hswlq1eVIf8k0xKdQa4FtdLnkXpnYTZftveEnJjWca0=;
+	b=I32sMA9l/Ui3nwrUYkJrlpmOXbGVn3NDP8lFYa6wLJMHAopphXlf3SUR1x+yRFRiEe
+	FJPqi4f2sQGu7/xJSpDrWZaojakPullxDcyHW1NtP9Y1+yHQNOBlENxQmd3DRivzhATP
+	lSLiE62HrDkJr9+7e0TGe4chQxfejAIi+EEnY=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	b=ri7BHudQqN8h9gBkpbP+zzC0lqvlyEeDLswBKEadtCHTc7k+H4l+JxfnNCXGgthrTp
-	/2Ol/Pe4sDPk0SlQ8yibvuFRgHKsgN0VOnjytoejgP5SJka2atmE4cE/78aKjUvGC8mc
-	CfujiEp/glo/5XdlOMdEwJPQwegY5fK9QE5hU=
+	h=message-id:date:from:user-agent:mime-version:to:cc:subject
+	:x-enigmail-version:content-type;
+	b=Ku7v6cDNW7ng7gA1hV3+FHAfb2tn4wlKSZ/obZfivhHC5IcOcdLY0dolb8ICu4I3/H
+	si9FF9kretHCyhN9ehCp3MPoTbWJsKpzGJNzHW3Rj4aNproyECT+e7yl+Qm040I1uTow
+	Gg0nUaluCurwS/6S/XJ9YnK3SfUt+0pMTrstk=
+Received: by 10.204.130.211 with SMTP id u19mr7688441bks.41.1269889861111;
+	Mon, 29 Mar 2010 12:11:01 -0700 (PDT)
+Received: from debian.bg45.phnet (gprs57.swisscom-mobile.ch [193.247.250.57])
+	by mx.google.com with ESMTPS id 14sm2317650bwz.14.2010.03.29.12.10.58
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Mon, 29 Mar 2010 12:11:00 -0700 (PDT)
+Message-ID: <4BB0FB37.2060906@gmail.com>
+Date: Mon, 29 Mar 2010 21:10:47 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
 MIME-Version: 1.0
-Received: by 10.220.112.19 with HTTP; Sun, 28 Mar 2010 20:19:13 -0700 (PDT)
-Date: Mon, 29 Mar 2010 13:49:13 +1030
-Received: by 10.220.108.79 with SMTP id e15mr2476538vcp.141.1269832753656; 
-	Sun, 28 Mar 2010 20:19:13 -0700 (PDT)
-Message-ID: <b1ebdcad1003282019y48cede03u97a40b6ade1009e4@mail.gmail.com>
-From: Brendan Trotter <btrotter@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+To: The development of GRUB 2 <grub-devel@gnu.org>
+X-Enigmail-Version: 0.95.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enigF1F095FFF5F8767CD3288023"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Multiboot2 Suggestions
+Cc: gnu-prog-discuss@gnu.org
+Subject: GRUB and Google Summer of Code
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,131 +61,55 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 29 Mar 2010 03:19:20 -0000
+X-List-Received-Date: Mon, 29 Mar 2010 19:11:05 -0000
 
-Hi,
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enigF1F095FFF5F8767CD3288023
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-2010/3/28 Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com>:
-> Also I'm aware that at least some people want more tags. Feel free to
-> propose new ones.
-> In short all ammendment ideas are welcome.
+Hello, all. As every year GNU participates as umbrella organisation at
+Google Summer of Code. So if you willing to be a student or a mentor
+feel free to discuss the ideas here. Just few ideas to start with:
+-USB. It needs a lot of fixing and EHCI port.
+-AHCI. Really needed
+-Some other hardware which may contain something bootable. We will
+probably have a network subsystem contributed by IBM before Summer so
+making more cards to work would be a good project
+-Multiboot mission. Port widespread payloads to multiboot (FreeBSD,
+Linux, ...)
+-New port. The best idea now is probably ARM. More info follow in
+separate e-mail
+-Better video cards support
+-Native windows and ReactOS loading (not chainloading)
+-Parted integration
+-Booting time reductions by various means like using multicore and
+parallely loading and decompressing
+Have a look at https://savannah.gnu.org/task/?group=3Dgrub
+This list is only an entry point into discussion. Feel free to propose.
+Also some of items may be too small for a SoC. They can be bundled togeth=
+er
 
-Here's my list.. :-)
-
-1) If GRUB was using a serial port as a console device (e.g. on a
-headless system) it'd be nice if the OS could continue using the same
-serial port with the same configuration instead of resetting the
-serial port, etc. A new tag (for 80x86, "8250/6550 compatible" serial
-ports) would include base I/O port, the serial line configuration
-(e.g. 8 data bits, no stop bit, no parity), the baud rate (e.g. 9600),
-the IRQ number (if known/used by the boot loader) and the protocol
-being used (ASCII, VT100, etc). If the boot loader doesn't know which
-IRQ the serial port uses (e.g. it uses polling) then it sets the IRQ
-number to 0xFFFFFFFF. Where the serial port has a different interface
-(e.g. if the serial port uses MMIO or if it's not "8250/6550
-compatible") a different tag with different fields are used to
-describe it. The same idea should be used for any other console device
-in future. For example, if a boot loader supports parallel ports or
-"telnet+ethernet" or something in future then a new tag describing it
-is created; and if a boot loader supports new protocols for existing
-devices then they should added to the documentation (e.g. if a boot
-loader supports a Braille terminal connected to serial port, then a
-new protocol type is added to the existing serial port tags).
-
-2) The "OS image format" information should be expanded, so that the
-OS can tell the boot loader if it supports "8250/6550 compatible"
-serial ports (and which protocols), and any other console devices (for
-the same reason the "OS image format" already has flags, etc for
-video).
-
-3) There should be an (optional?) "critical error notification method"
-tag that tells the OS which method/s it can/should use to tell the
-user it encountered a problem before it was able to setup it's console
-output. For example, can/should the OS return to the boot loader, or
-use the "PC speaker" to beep, or make a PS/2 keyboard's LEDs flash, or
-something else.
-
-4) The section on "Machine State" is missing lots of information, and
-needs to indicate the state of *all* hardware on all architectures
-(regardles of firmware type). For example; for 80x86/PC it should say
-that PCI devices are left in an undefined state (so that the boot
-loader is not responsible for configuring PCI devices if the firmware
-didn't for any reason), except for any PCI device that is indirectly
-mentioned in the multi-boot information (e.g. if there's a serial port
-tag then the OS can assume that serial port is configured, if there's
-a video information tag then the OS can assume the video cards is
-configured, etc).
-
-5) The boot loader should always provide a "memory map". If the boot
-loader is unable to get a memory map from the firmware then the boot
-loader constructs a fake memory map from any/all information it can
-find, including known areas that aren't RAM. For e.g. on "80x86 BIOS"
-if "int 0x15, eax=3D0xE820" isn't supported, then other BIOS functions
-are used to find usable RAM and the boot loader creates an entry that
-marks the area from 0x000A0000 to 0x000FFFFF as "system" or "unknown".
-The "mem_upper/mem_lower" tag should removed from the specification.
-
-6) For any areas that aren't mentioned in the memory map, the OS can
-assume these areas are safe to use when configuring memory mapped PCI
-device's BARs. For 80x86 this means that if "int 0x15, eax=3D0xE820"
-leaves holes in the area from 0x000A0000 to 0x000FFFFF (which is
-almost always the case) then the boot loader creates entries that
-describe these areas as "unknown", so that the area/s are mentioned in
-the memory map and the OS doesn't assume the area can be used for PCI
-devices.
-
-7) The memory map needs more "area types". Any RAM that is reported by
-firmware as faulty should use "area type 5" so that the OS can know
-that some RAM is faulty, and (for e.g.) could tell a system
-administrator about it. Also, "area type 0xFFFFFFFF" should be used
-for "unknown", as this allows the OS to determine the difference
-between "boot loader doesn't know what the area is" and "boot loader
-does know what the area is but the area type is defined in a newer
-version of the multi-boot specification".
-
-8) Any RAM that is not immediately usable by the OS should not be
-reported as "usable RAM" in the memory map. An example of this is the
-"ACPI reclaimable" area (which is RAM that isn't usable until the OS
-has finished using the ACPI tables). RAM used to store the multi-boot
-information, RAM used to store the "kernel" and RAM used to store any
-modules should be treated in the same way. I suggest using "area type
-0xFFFFFFFE =3D RAM used for multi-boot information" and "area type
-0xFFFFFFFD =3D RAM used for kernel/modules". This makes it much easier
-to write a kernel's early initialisation code, because it can use RAM
-without worrying about trashing data that is needed by the kernel/OS
-later.
-
-9) The "boot device" tag needs to be revised. If the firmware was not
-"PC BIOS" it doesn't make any sense; and even if the firmware was "PC
-BIOS" the OS is unlikely to care (and there's cases where the BIOS
-device number still doesn't make sense if the OS does care - e.g. "El
-Torito" boot CD emulating a floppy disk or hard disk). The "boot
-device" tag should be removed, and (potentially) replaced by one or
-more new tags that describes how the boot device is accessed - e.g.
-one tag for "PCI_bus/device/function then controller_device_number and
-partition", another tag for "PCI_bus/device/function then
-protocol/IP_address/port", etc.
-
-10) The word used for "kernel" should be changed. There is currently
-no reason why the boot loader couldn't be used to load an extra (OS
-specific) stage which in turn starts (one of) the OSs real kernel/s;
-and no reason why the real kernel/s couldn't be loaded by the boot
-loader as a module. Unfortunately, because the specification uses the
-word "kernel" people who are new to OS development and/or multi-boot
-make the mistake of assuming that "kernel" must be the OS's kernel. I
-propose the world "kernel" should be changed to "initial module" (or
-something else) to avoid confusion.
-
-11) The multi-boot specification should say which tags are required
-(e.g. "boot loader name", "memory map"); which tags must be present
-under certain circumstances (e.g. "serial port" must be present *if*
-the boot loader used a serial port as a console device); and which
-tags are optional (and may be included or omitted by the boot loader).
-For the current draft this is unclear.
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
-Cheers
 
-Brendan
+--------------enigF1F095FFF5F8767CD3288023
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.10 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
+
+iF4EAREKAAYFAkuw+z0ACgkQNak7dOguQglnuQD9Gu+o9tYG90F8/BMT24Kl/4uN
+G38sGjUxHKRuy5rCKLsBAL3StE6x7wp4qsEduZoovT8uJZ+XGQSApdiS3dTmfv6r
+=TRBS
+-----END PGP SIGNATURE-----
+
+--------------enigF1F095FFF5F8767CD3288023--
 
 
