@@ -1,50 +1,55 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NwcTd-0001wO-Nh
-	for mharc-grub-devel@gnu.org; Tue, 30 Mar 2010 10:31:33 -0400
+	id 1NwfCx-0008Gy-09
+	for mharc-grub-devel@gnu.org; Tue, 30 Mar 2010 13:26:31 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NwcTc-0001vM-0B
-	for grub-devel@gnu.org; Tue, 30 Mar 2010 10:31:32 -0400
-Received: from [140.186.70.92] (port=33923 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NwcTa-0001ud-Su
-	for grub-devel@gnu.org; Tue, 30 Mar 2010 10:31:31 -0400
+	id 1NwfCu-0008GJ-Ho
+	for grub-devel@gnu.org; Tue, 30 Mar 2010 13:26:28 -0400
+Received: from [140.186.70.92] (port=34520 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NwfCs-0008FL-Kd
+	for grub-devel@gnu.org; Tue, 30 Mar 2010 13:26:27 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <hramrach@gmail.com>) id 1NwcTZ-0001hn-Mv
-	for grub-devel@gnu.org; Tue, 30 Mar 2010 10:31:30 -0400
-Received: from mail-fx0-f224.google.com ([209.85.220.224]:47222)
+	(envelope-from <phcoder@gmail.com>) id 1NwfCq-0003xb-Nr
+	for grub-devel@gnu.org; Tue, 30 Mar 2010 13:26:26 -0400
+Received: from mail-bw0-f219.google.com ([209.85.218.219]:65356)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <hramrach@gmail.com>) id 1NwcTZ-0001gx-I1
-	for grub-devel@gnu.org; Tue, 30 Mar 2010 10:31:29 -0400
-Received: by fxm24 with SMTP id 24so6251fxm.26
-	for <grub-devel@gnu.org>; Tue, 30 Mar 2010 07:31:24 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1NwfCq-0003xI-IV
+	for grub-devel@gnu.org; Tue, 30 Mar 2010 13:26:24 -0400
+Received: by bwz19 with SMTP id 19so1745bwz.26
+	for <grub-devel@gnu.org>; Tue, 30 Mar 2010 10:26:23 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:sender:received:in-reply-to
-	:references:from:date:x-google-sender-auth:received:message-id
-	:subject:to:content-type:content-transfer-encoding;
-	bh=xV+es7idoOcLe5bPPwVI+hnz3d+GVDZrqTzhWnbHX5M=;
-	b=bG+XS9tmIfGT52AjzhOQKuDRudf1NM8wEiqc609VyKVh72q/v1fbL2WnCJPwDlvl/1
-	n53V6t/HVOkbzp8w0j3SGOCnaKZD57Ek1zVJAhtwrIRUI6cefxs5ICaz/MfO6U11CByr
-	xYJFMTRn3Fvo1kKq96gmTvvavsSa5EqgQ2pJs=
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:x-enigmail-version:content-type;
+	bh=0Z72eX5FgNNorncgJoVwJNJ+ucUQLoepaB0zLjGpwnc=;
+	b=vDmPMox9DuaTUO8w9IAdw4ZKjVk0UI2K8hr8v4Lx6hQPyTY3y4svTTCNO5+19po+T9
+	sWPCF1hLdmsyLKD4WvrYhBzAb0z/ZAfkC5bZs43qPR2LiCkowgvW8rVuFxpNCWhkPIim
+	dHQR1hA47b3zpmdbC8u/ml/hXyjaj456e8iJE=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:sender:in-reply-to:references:from:date
-	:x-google-sender-auth:message-id:subject:to:content-type
-	:content-transfer-encoding;
-	b=AouytlDSa1kHm8MDNhEMWBCKEyUSxEfWLvov05SQ62ciu5orzh/X9L0FYZYq2w6cA2
-	bLopKUBnsKqIMDAqDFam5vM1evvX+fb9w5doR5rzju4ZykJtpbNqitvzzC1rryPV+32I
-	Pw/SI1QVAWbNeOsqBNSN6oeDhvf1ZtdC89FNY=
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	b=Nl2Gw2bz6W9cc8Rlea1MR+qg33EV3CUUHZsZS5FDMchvZhpCR8DrFgHySCRKIS7KWx
+	EQQuLOaISISMb/qkULJ+8NqFC8/x+/eLRkChQ/oJRZJb89xWfQvXulOZ97YH8VNTEAUc
+	8pXh2ZWh24YpPxIBGS70MsWpDF+L0XcABE0Vw=
+Received: by 10.204.6.66 with SMTP id 2mr2614220bky.138.1269969983347;
+	Tue, 30 Mar 2010 10:26:23 -0700 (PDT)
+Received: from debian.bg45.phnet (gprs49.swisscom-mobile.ch [193.247.250.49])
+	by mx.google.com with ESMTPS id 15sm3097338bwz.8.2010.03.30.10.26.21
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Tue, 30 Mar 2010 10:26:22 -0700 (PDT)
+Message-ID: <4BB23431.3000007@gmail.com>
+Date: Tue, 30 Mar 2010 19:26:09 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
 MIME-Version: 1.0
-Sender: hramrach@gmail.com
-Received: by 10.239.182.198 with HTTP; Tue, 30 Mar 2010 07:31:04 -0700 (PDT)
-In-Reply-To: <4BB0FB37.2060906@gmail.com>
-References: <4BB0FB37.2060906@gmail.com>
-From: Michal Suchanek <hramrach@centrum.cz>
-Date: Tue, 30 Mar 2010 16:31:04 +0200
-X-Google-Sender-Auth: 19312e8221cd7036
-Received: by 10.239.141.65 with SMTP id b1mr598151hba.28.1269959484135; Tue, 
-	30 Mar 2010 07:31:24 -0700 (PDT)
-Message-ID: <a5d587fb1003300731g3f8ad93asb3516c8cf5517af2@mail.gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+References: <4BB0FB37.2060906@gmail.com>
+	<a5d587fb1003300731g3f8ad93asb3516c8cf5517af2@mail.gmail.com>
+In-Reply-To: <a5d587fb1003300731g3f8ad93asb3516c8cf5517af2@mail.gmail.com>
+X-Enigmail-Version: 0.95.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig7822A4A02B1CB88E122E0401"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: GRUB and Google Summer of Code
 X-BeenThere: grub-devel@gnu.org
@@ -59,19 +64,65 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 30 Mar 2010 14:31:32 -0000
+X-List-Received-Date: Tue, 30 Mar 2010 17:26:29 -0000
 
-2010/3/29 Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com>:
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig7822A4A02B1CB88E122E0401
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-> -Some other hardware which may contain something bootable. We will
-> probably have a network subsystem contributed by IBM before Summer so
+Michal Suchanek wrote:
+> 2010/3/29 Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com=
+>:
+>
+>  =20
+>> -Some other hardware which may contain something bootable. We will
+>> probably have a network subsystem contributed by IBM before Summer so
+>>    =20
+>
+> Is there some more information about this network  subsystem available?=
 
-Is there some more information about this network  subsystem available?
+>
+>  =20
+No, I don't know more details myself except that I provided few
+skeletons for it. When IBM is ready we'll  hear from them. Until
+thentrying to push would only have negative results
+> This sounds interesting.
+>  =20
+Yes, it does
+> Thanks
+>
+> Michal
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
+>  =20
 
-This sounds interesting.
 
-Thanks
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
 
-Michal
+
+
+--------------enig7822A4A02B1CB88E122E0401
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.10 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
+
+iF4EAREKAAYFAkuyNDkACgkQNak7dOguQgnyiwEApLtnqa5GWPMaImHzNeGN8Prf
+R7XZZU7eeeZ1/tB9A1AA/2lnAsVu7yL6ICdrkS16U1P7im5viUbKgq8Tg/Bqyt6t
+=IzBt
+-----END PGP SIGNATURE-----
+
+--------------enig7822A4A02B1CB88E122E0401--
 
 
