@@ -1,44 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Nwvlc-00014w-JS
-	for mharc-grub-devel@gnu.org; Wed, 31 Mar 2010 07:07:24 -0400
+	id 1Nwx1O-00005C-96
+	for mharc-grub-devel@gnu.org; Wed, 31 Mar 2010 08:27:46 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Nwvlb-00014H-8i
-	for grub-devel@gnu.org; Wed, 31 Mar 2010 07:07:23 -0400
-Received: from [140.186.70.92] (port=54923 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NwvlY-000149-Ct
-	for grub-devel@gnu.org; Wed, 31 Mar 2010 07:07:22 -0400
+	id 1Nwx1L-0008Uv-Ih
+	for grub-devel@gnu.org; Wed, 31 Mar 2010 08:27:43 -0400
+Received: from [140.186.70.92] (port=44564 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Nwx1J-0008Qy-9J
+	for grub-devel@gnu.org; Wed, 31 Mar 2010 08:27:42 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <bvk.groups@gmail.com>) id 1NwvlV-00022P-O4
-	for grub-devel@gnu.org; Wed, 31 Mar 2010 07:07:20 -0400
-Received: from mail-pz0-f191.google.com ([209.85.222.191]:41500)
+	(envelope-from <casey.mcginty@gmail.com>) id 1Nwx1H-0005Qq-TP
+	for grub-devel@gnu.org; Wed, 31 Mar 2010 08:27:41 -0400
+Received: from mail-qy0-f194.google.com ([209.85.221.194]:34805)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <bvk.groups@gmail.com>) id 1NwvlV-00021w-J7
-	for grub-devel@gnu.org; Wed, 31 Mar 2010 07:07:17 -0400
-Received: by pzk29 with SMTP id 29so5078381pzk.27
-	for <grub-devel@gnu.org>; Wed, 31 Mar 2010 04:07:15 -0700 (PDT)
+	(envelope-from <casey.mcginty@gmail.com>) id 1Nwx1H-0005QN-Qu
+	for grub-devel@gnu.org; Wed, 31 Mar 2010 08:27:39 -0400
+Received: by qyk32 with SMTP id 32so26392qyk.12
+	for <grub-devel@gnu.org>; Wed, 31 Mar 2010 05:27:38 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:date:received:message-id
-	:subject:from:to:content-type;
-	bh=dDAAxElz2SnyIyWFY6xs0hNdAooDkIx2WLE0fGgw7mQ=;
-	b=ovpymj7COdZQ6KEJLg6JAXpBwiNoDhimbRvTl2isQIy87Yme8UXF+0fv19jWynO269
-	mCNvlirLXYWKIfcMgWTYQr0csiZOfqLqT9E3aT3w7zwbOxStfoBP3zREwbop9FPUD3lk
-	HfVsLR6W/jX6JUIQSPp8BFlfMd4VTG3lWna/g=
+	h=domainkey-signature:mime-version:received:from:date:received
+	:message-id:subject:to:content-type;
+	bh=0QqYDlFmLrq35AxBeQ/Tj/dg6SLVmyeeKDoj9k8h0z0=;
+	b=a4QDaZklST+2N9r04ff4NINc1nyewR6w0+wQcTdloShzo4fQcm/kCChgeoFzeJnZKr
+	1DiN0F2gJBAkRY8j0/pkBMVuARI8v4JUwSysy0Xgc4tmPztZPv9fSbmOKzZnP9B1ixN6
+	/kcve1XOXG3lRpOlmzn9iUIkEjWte772LmUFY=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:date:message-id:subject:from:to:content-type;
-	b=ALh//QLBJfsa5gbJ4I1epyTRGyQ5PvDEAfVYwxJ/Lyfv305nEbaygTpflMWdqeN+be
-	430rBpUltEx80TSAp8THoW+D6ROgUz6PnKge9WzwT9cUn/5VQGzZtSaHWDoeY+pEfTl2
-	rK7v2cKAqNf5ayRB1F+DoSJiLq99FW0bjsj3E=
+	h=mime-version:from:date:message-id:subject:to:content-type;
+	b=knRQ7FdrsWJSY4mwEMJ/Nad7lnOEVuV/V2jIQc7qp1U6++De5YaBf5YFIwII0Y0KUP
+	YkrqTez/9SDn1coVTeeGrb6/DBgfmWGefjTFRs3de8bVP/6tLOW1M4YyTbPGrApeq7WI
+	1FQPostTci5P7GsSpEx7qHGkuc3Lzw3SiYt0k=
 MIME-Version: 1.0
-Received: by 10.114.133.12 with HTTP; Wed, 31 Mar 2010 04:07:15 -0700 (PDT)
-Date: Wed, 31 Mar 2010 16:37:15 +0530
-Received: by 10.114.162.25 with SMTP id k25mr74924wae.163.1270033635865; Wed, 
-	31 Mar 2010 04:07:15 -0700 (PDT)
-Message-ID: <u2td019d53c1003310407o107e730fjbdc23d855c4374ed@mail.gmail.com>
-From: BVK Chaitanya <bvk.groups@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
+Received: by 10.229.233.202 with HTTP; Wed, 31 Mar 2010 05:27:17 -0700 (PDT)
+From: Casey McGinty <casey.mcginty@gmail.com>
+Date: Wed, 31 Mar 2010 02:27:17 -1000
+Received: by 10.229.211.75 with SMTP id gn11mr1700079qcb.34.1270038457549; 
+	Wed, 31 Mar 2010 05:27:37 -0700 (PDT)
+Message-ID: <g2wae3f58471003310527uca19e85bpe6ecd68239121789@mail.gmail.com>
+To: grub-devel@gnu.org
+Content-Type: multipart/alternative; boundary=0016361e899c1d3616048317df8b
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: New build system for GRUB
+Subject: Disable grub2 from writing to HDD
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,95 +51,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 31 Mar 2010 11:07:23 -0000
+X-List-Received-Date: Wed, 31 Mar 2010 12:27:44 -0000
+
+--0016361e899c1d3616048317df8b
+Content-Type: text/plain; charset=ISO-8859-1
 
 Hi,
 
+I'm running a flash-based system w/ grub2. I do not want grub2 writing to my
+boot partition? How can I prevent the grubenv file from being written in any
+(and all) cases?
 
-New automake based build system for GRUB is now available in
-branches/automake branch.  Build system now has new dependency on GNU
-Automake and GNU Autogen.  Autogen is used to convert a modules.def
-definitions file into an automake makefile (modules.am) which is
-included by Makefile.am
+Thank you.
+Casey McGinty
 
-This modules.def definitions file is specially tailored to meet the
-needs of GRUB requirements.  For example GRUB requirements includes,
+--0016361e899c1d3616048317df8b
+Content-Type: text/html; charset=ISO-8859-1
 
-1.  Some module FOO should be built only on, say i386-pc, i386-qemu,
-i386-coreboot, but not on others.
-
-This can be specified in modules.def file as,
-
-module = {
-  name = FOO;
-  source = foo.c;
-  i386-pc;
-  i386-qemu;
-  i386-coreboot;
-};
-
-There are tags for each platform, and we can have tags for groups of
-platforms, like i386 to mean i386-*, x86 to mean i386-* and x86_64-*,
-etc.
-
-2.  Some module BAR should be built with files efi/xyz.c efi/bar.c
-when built for x86 efi platforms, ieee1275/bar.c for sparc-ieee275,
-and bar.c for the rest of platforms.
-
-This can be specified in modules.def file as,
-
-module = {
-  name = BAR;
-  source = bar.c;
-
-  x86-efi = efi/bar.c;
-  x86-efi = efi/xyz.c;
-
-  sparc-ieee1275 = ieee1275/bar.c;
-
-  common;
-};
+Hi,<br><br>I&#39;m running a flash-based system w/ grub2. I do not want grub2 writing to my boot partition? How can I prevent the grubenv file from being written in any (and all) cases?<br><br>Thank you.<br>Casey McGinty<br>
 
 
-Notice that tags can be used not just to enable the module for a
-platform, but also to list the source files too, if necessary.  For
-platforms that are enabled without explicit sources (in the example,
-common tag enables all platforms), sources listed under "source" name
-will be used.
-
-Note that we can have multiple source files embedded in quotes on single line.
-
-3.  Different flags are for different builds.
-
-This is achieved as:
-
-module = {
-  name = BAZ;
-  source = baz.c;
-
-  cppflags = -Iincludedir;
-
-  i386_cppflags = -Ii386_includes;
-};
-
-I believe this is self explanatory.
-
-
-
-Though I started for above goals in mind, I ended up extending it for
-other GRUB components also (i.e, .img files, scripts, programs,
-libraries, test scripts and test programs, man pages).  Please go
-through modules.am and grub-core/modules.am files for the examples.
-
-This GNU Autogen definitions is processed with a template file,
-Makefile.tpl generated by gentpl.rb script.  Let me know your
-comments.
-
-
-
-
-thanks,
--- 
-bvk.chaitanya
+--0016361e899c1d3616048317df8b--
 
 
