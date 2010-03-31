@@ -1,52 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NwgSj-00065W-BB
-	for mharc-grub-devel@gnu.org; Tue, 30 Mar 2010 14:46:53 -0400
+	id 1Nwvlc-00014w-JS
+	for mharc-grub-devel@gnu.org; Wed, 31 Mar 2010 07:07:24 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NwgSg-000652-UN
-	for grub-devel@gnu.org; Tue, 30 Mar 2010 14:46:51 -0400
-Received: from [140.186.70.92] (port=56936 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NwgSf-00064d-JN
-	for grub-devel@gnu.org; Tue, 30 Mar 2010 14:46:50 -0400
+	id 1Nwvlb-00014H-8i
+	for grub-devel@gnu.org; Wed, 31 Mar 2010 07:07:23 -0400
+Received: from [140.186.70.92] (port=54923 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NwvlY-000149-Ct
+	for grub-devel@gnu.org; Wed, 31 Mar 2010 07:07:22 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <trustlix@linux.vnet.ibm.com>) id 1NwgSd-0000S3-Ry
-	for grub-devel@gnu.org; Tue, 30 Mar 2010 14:46:49 -0400
-Received: from e24smtp03.br.ibm.com ([32.104.18.24]:52160)
+	(envelope-from <bvk.groups@gmail.com>) id 1NwvlV-00022P-O4
+	for grub-devel@gnu.org; Wed, 31 Mar 2010 07:07:20 -0400
+Received: from mail-pz0-f191.google.com ([209.85.222.191]:41500)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <trustlix@linux.vnet.ibm.com>) id 1NwgSd-0000Rg-Fg
-	for grub-devel@gnu.org; Tue, 30 Mar 2010 14:46:47 -0400
-Received: from mailhub1.br.ibm.com (mailhub1.br.ibm.com [9.18.232.109])
-	by e24smtp03.br.ibm.com (8.14.3/8.13.1) with ESMTP id o2UIeK8M004887
-	for <grub-devel@gnu.org>; Tue, 30 Mar 2010 15:40:20 -0300
-Received: from d24av05.br.ibm.com (d24av05.br.ibm.com [9.18.232.44])
-	by mailhub1.br.ibm.com (8.13.8/8.13.8/NCO v10.0) with ESMTP id
-	o2UIo2oQ618914
-	for <grub-devel@gnu.org>; Tue, 30 Mar 2010 15:50:02 -0300
-Received: from d24av05.br.ibm.com (loopback [127.0.0.1])
-	by d24av05.br.ibm.com (8.14.3/8.13.1/NCO v10.0 AVout) with ESMTP id
-	o2UIkgh6014542
-	for <grub-devel@gnu.org>; Tue, 30 Mar 2010 15:46:42 -0300
-Received: from trstlx.localnet ([9.78.145.21])
-	by d24av05.br.ibm.com (8.14.3/8.13.1/NCO v10.0 AVin) with ESMTP id
-	o2UIkfcS014531
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NO)
-	for <grub-devel@gnu.org>; Tue, 30 Mar 2010 15:46:42 -0300
-From: Alex Zanetti de Lima <trustlix@linux.vnet.ibm.com>
-Organization: IBM
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Date: Tue, 30 Mar 2010 15:46:30 -0300
-User-Agent: KMail/1.12.4 (Linux/2.6.29-gentoo-r5.trtlx; KDE/4.3.4; i686; ; )
-References: <4BB0FB37.2060906@gmail.com>
-	<a5d587fb1003300731g3f8ad93asb3516c8cf5517af2@mail.gmail.com>
-	<4BB23431.3000007@gmail.com>
-In-Reply-To: <4BB23431.3000007@gmail.com>
+	(envelope-from <bvk.groups@gmail.com>) id 1NwvlV-00021w-J7
+	for grub-devel@gnu.org; Wed, 31 Mar 2010 07:07:17 -0400
+Received: by pzk29 with SMTP id 29so5078381pzk.27
+	for <grub-devel@gnu.org>; Wed, 31 Mar 2010 04:07:15 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:date:received:message-id
+	:subject:from:to:content-type;
+	bh=dDAAxElz2SnyIyWFY6xs0hNdAooDkIx2WLE0fGgw7mQ=;
+	b=ovpymj7COdZQ6KEJLg6JAXpBwiNoDhimbRvTl2isQIy87Yme8UXF+0fv19jWynO269
+	mCNvlirLXYWKIfcMgWTYQr0csiZOfqLqT9E3aT3w7zwbOxStfoBP3zREwbop9FPUD3lk
+	HfVsLR6W/jX6JUIQSPp8BFlfMd4VTG3lWna/g=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	b=ALh//QLBJfsa5gbJ4I1epyTRGyQ5PvDEAfVYwxJ/Lyfv305nEbaygTpflMWdqeN+be
+	430rBpUltEx80TSAp8THoW+D6ROgUz6PnKge9WzwT9cUn/5VQGzZtSaHWDoeY+pEfTl2
+	rK7v2cKAqNf5ayRB1F+DoSJiLq99FW0bjsj3E=
 MIME-Version: 1.0
-Content-Type: Text/Plain;
-  charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <201003301546.30857.trustlix@linux.vnet.ibm.com>
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6, seldom 2.4 (older,
-	4)
-Subject: Re: GRUB and Google Summer of Code
+Received: by 10.114.133.12 with HTTP; Wed, 31 Mar 2010 04:07:15 -0700 (PDT)
+Date: Wed, 31 Mar 2010 16:37:15 +0530
+Received: by 10.114.162.25 with SMTP id k25mr74924wae.163.1270033635865; Wed, 
+	31 Mar 2010 04:07:15 -0700 (PDT)
+Message-ID: <u2td019d53c1003310407o107e730fjbdc23d855c4374ed@mail.gmail.com>
+From: BVK Chaitanya <bvk.groups@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: New build system for GRUB
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,83 +51,95 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 30 Mar 2010 18:46:51 -0000
+X-List-Received-Date: Wed, 31 Mar 2010 11:07:23 -0000
 
-On Tue 30 Mar 2010 (14:26) Vladimir '=CF=86-coder/phcoder' Serbinenko said=
-=20
-> Michal Suchanek wrote:
-> > 2010/3/29 Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com=
->:
-> >> -Some other hardware which may contain something bootable. We will
-> >> probably have a network subsystem contributed by IBM before Summer so
-> >
-> > Is there some more information about this network  subsystem available?
->=20
-> No, I don't know more details myself except that I provided few
-> skeletons for it. When IBM is ready we'll  hear from them. Until
-> thentrying to push would only have negative results
+Hi,
 
-Hi, I'm one of the guys working with grub2 at IBM. That's my first mail to =
-the=20
-list :)
 
-The default bootloader for PPC machines is still Yaboot (at least on RHEL a=
-nd=20
-SLES), and our main goal here at IBM is to contribute code to grub2 to make=
- it=20
-Yaboot's replacement for PPC systems (specifically IBM POWER5, POWER6 and P=
-OWER7=20
-machines).
+New automake based build system for GRUB is now available in
+branches/automake branch.  Build system now has new dependency on GNU
+Automake and GNU Autogen.  Autogen is used to convert a modules.def
+definitions file into an automake makefile (modules.am) which is
+included by Makefile.am
 
-The most important feature that we were lacking in grub2, from a PPC=20
-perspective, was netboot. We ported bootp/tftp support from yaboot to grub2=
-, but=20
-the implementation was PPC specific, relying upon OFW's obp-tftp package to=
-=20
-handle all network communication.
+This modules.def definitions file is specially tailored to meet the
+needs of GRUB requirements.  For example GRUB requirements includes,
 
-We discussed that with Vladimir, who pointed out the following drawbacks:
-1) Current implementation was BOOTP/TFTP only. No support for other protoco=
-ls.
-2) Almost no shared code between architectures.
-3) 100% dependent on OFW.
+1.  Some module FOO should be built only on, say i386-pc, i386-qemu,
+i386-coreboot, but not on others.
 
-We are now working on a network infrastructure that could be shared by all=
-=20
-platforms, including protocols, device drivers, etc. Gpxe project is a good=
-=20
-start point, and most of things are being developed based on it.
+This can be specified in modules.def file as,
 
-Chances are that we'll have something working on x86 soon, and then we'll s=
-tart=20
-adding support for PPC (access to PCI bus via OFW, VIO, device drivers for =
-some=20
-very specific cards like ehea, etc).
+module = {
+  name = FOO;
+  source = foo.c;
+  i386-pc;
+  i386-qemu;
+  i386-coreboot;
+};
 
-So far Manoel Abranches is the only person (part-time) actually developing =
-code=20
-and he's doing that based on the skeletons created by Vladimir (am still ge=
-tting=20
-some approvals from IBM legal to contribute code...).
+There are tags for each platform, and we can have tags for groups of
+platforms, like i386 to mean i386-*, x86 to mean i386-* and x86_64-*,
+etc.
 
-Cheers,
-=2D-
-Alex Zanetti de Lima (trustlix)
+2.  Some module BAR should be built with files efi/xyz.c efi/bar.c
+when built for x86 efi platforms, ieee1275/bar.c for sparc-ieee275,
+and bar.c for the rest of platforms.
 
->=20
-> > This sounds interesting.
->=20
-> Yes, it does
->=20
-> > Thanks
-> >
-> > Michal
-> >
-> >
-> > _______________________________________________
-> > Grub-devel mailing list
-> > Grub-devel@gnu.org
-> > http://lists.gnu.org/mailman/listinfo/grub-devel
->=20
+This can be specified in modules.def file as,
+
+module = {
+  name = BAR;
+  source = bar.c;
+
+  x86-efi = efi/bar.c;
+  x86-efi = efi/xyz.c;
+
+  sparc-ieee1275 = ieee1275/bar.c;
+
+  common;
+};
+
+
+Notice that tags can be used not just to enable the module for a
+platform, but also to list the source files too, if necessary.  For
+platforms that are enabled without explicit sources (in the example,
+common tag enables all platforms), sources listed under "source" name
+will be used.
+
+Note that we can have multiple source files embedded in quotes on single line.
+
+3.  Different flags are for different builds.
+
+This is achieved as:
+
+module = {
+  name = BAZ;
+  source = baz.c;
+
+  cppflags = -Iincludedir;
+
+  i386_cppflags = -Ii386_includes;
+};
+
+I believe this is self explanatory.
+
+
+
+Though I started for above goals in mind, I ended up extending it for
+other GRUB components also (i.e, .img files, scripts, programs,
+libraries, test scripts and test programs, man pages).  Please go
+through modules.am and grub-core/modules.am files for the examples.
+
+This GNU Autogen definitions is processed with a template file,
+Makefile.tpl generated by gentpl.rb script.  Let me know your
+comments.
+
+
+
+
+thanks,
+-- 
+bvk.chaitanya
 
 
