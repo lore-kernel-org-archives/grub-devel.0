@@ -1,34 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NxQ3s-0007kg-VK
-	for mharc-grub-devel@gnu.org; Thu, 01 Apr 2010 15:28:17 -0400
+	id 1NxQxk-0002iw-LL
+	for mharc-grub-devel@gnu.org; Thu, 01 Apr 2010 16:26:00 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NxQ3r-0007jY-SZ
-	for grub-devel@gnu.org; Thu, 01 Apr 2010 15:28:15 -0400
-Received: from [140.186.70.92] (port=37341 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NxQ3q-0007iF-MD
-	for grub-devel@gnu.org; Thu, 01 Apr 2010 15:28:15 -0400
+	id 1NxQxj-0002iQ-20
+	for grub-devel@gnu.org; Thu, 01 Apr 2010 16:25:59 -0400
+Received: from [140.186.70.92] (port=39538 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NxQxh-0002hu-SR
+	for grub-devel@gnu.org; Thu, 01 Apr 2010 16:25:58 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <donahue95@comcast.net>) id 1NxQ3p-0007A7-GW
-	for grub-devel@gnu.org; Thu, 01 Apr 2010 15:28:14 -0400
-Received: from qmta04.westchester.pa.mail.comcast.net ([76.96.62.40]:33906)
-	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <donahue95@comcast.net>) id 1NxQ3p-00079h-DQ
-	for grub-devel@gnu.org; Thu, 01 Apr 2010 15:28:13 -0400
-Received: from omta14.westchester.pa.mail.comcast.net ([76.96.62.60])
-	by qmta04.westchester.pa.mail.comcast.net with comcast
-	id 0BvJ1e0061HzFnQ54KUCqf; Thu, 01 Apr 2010 19:28:12 +0000
-Received: from [192.168.0.4] ([69.242.201.158])
-	by omta14.westchester.pa.mail.comcast.net with comcast
-	id 0KUB1e00S3RZVhR3aKUBm7; Thu, 01 Apr 2010 19:28:12 +0000
-From: Drake Donahue <donahue95@comcast.net>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-In-Reply-To: <105814123160@192.168.2.69>
-References: <4BB4D0DD.3070106@gmail.com>  <105814123160@192.168.2.69>
-Content-Type: multipart/mixed; boundary="=-JF6tek4T2Kk259OEGENl"
-Date: Thu, 01 Apr 2010 15:28:10 -0400
-Message-Id: <1270150090.5654.3.camel@oddman.donahues.us.>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.26.3 
+	(envelope-from <scdbackup@gmx.net>) id 1NxQxg-0004nH-GE
+	for grub-devel@gnu.org; Thu, 01 Apr 2010 16:25:57 -0400
+Received: from mail.gmx.net ([213.165.64.20]:38050)
+	by eggs.gnu.org with smtp (Exim 4.69)
+	(envelope-from <scdbackup@gmx.net>) id 1NxQxg-0004n7-47
+	for grub-devel@gnu.org; Thu, 01 Apr 2010 16:25:56 -0400
+Received: (qmail invoked by alias); 01 Apr 2010 20:25:49 -0000
+Received: from 165.126.46.212.adsl.ncore.de (HELO 192.168.2.69)
+	[212.46.126.165]
+	by mail.gmx.net (mp069) with SMTP; 01 Apr 2010 22:25:49 +0200
+X-Authenticated: #2145628
+X-Provags-ID: V01U2FsdGVkX1+LbVIQUJ+LPTzWwNxLPCEBaQgbI2pwuSJ0StXzx4
+	/yhXtAtmu/D1Sh
+Date: Thu, 01 Apr 2010 22:25:01 +0200
+From: "Thomas Schmitt" <scdbackup@gmx.net>
+To: grub-devel@gnu.org
+References: <4BB4E47C.1040709@gmail.com>
+In-Reply-To: <4BB4E47C.1040709@gmail.com>
+Message-Id: <105802396924361@192.168.2.69>
+X-Y-GMX-Trusted: 0
+X-FuHaFi: 0.46000000000000002
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
 Subject: Re: How to prepare an ISO 9660 CD for booting via GRUB ?
@@ -44,90 +44,72 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 01 Apr 2010 19:28:16 -0000
+X-List-Received-Date: Thu, 01 Apr 2010 20:25:59 -0000
+
+Hi,
+
+> GRUB2 iso generated with grub-mkrescue is a bit special: it can be boot
+> as either CD, HDD or floppy. For CD boot it follows El Torito no
+> emulation boot.
+
+Ahum ... grub-1.98/util/grub-mkrescue.in :
+
+  iso_uuid=$(date +%Y-%m-%d-%H-%M-%S-00)
+  grub_mkisofs_arguments="${grub_mkisofs_arguments} --modification-date=$(echo ${iso_uuid} | sed -e s/-//g)"
+  [...]
+  grub_mkisofs_arguments="${grub_mkisofs_arguments} -b boot/grub/i386-pc/eltorito.img -boot-info-table \
+                --embedded-boot ${embed_img}"
+  [...]
+  grub-mkisofs ${grub_mkisofs_arguments} --protective-msdos-label -o ${output_image} -r ${iso9660_dir} ${source}
 
 
---=-JF6tek4T2Kk259OEGENl
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Do i get it right that there are two
+boot files:
+- eltorito.img for CD
+- ${embed_img} for MBR style booting
 
-On Thu, 2010-04-01 at 19:59 +0200, Thomas Schmitt wrote:
-> Hi,
-> 
-> > Your question is how to make a cd with grub on it ?
-> 
-> Yes.
-> 
-> GNU xorriso is like cdrtools + growisofs in
-> one single binary.
-> My question about GRUB on CD shall improve the
-> mkisofs-like aspect of xorriso. I am able to
-> influence ISO image production in any detail.
-> But i need instructions how to prepare it so
-> that a PC BIOS starts GRUB correctly.
-> 
-> I expect a BIOS to ignore the first 16 blocks
-> of a CD unless an El Torito record points to
-> an address in there.
-> 
-> Robert Millan's example
-> > >    cat boot.img core.img>  tmp
-> > >    mkisofs --embedded-boot tmp -o grub.iso -r somedir
-> places GRUB files into those 16 blocks.
-> But it does not produce an El Torito record
-> when run with his latest mkisofs and a dummy
-> file "tmp".
-> So either his mkisofs wants to see real GRUB
-> files or my theory about BIOS + CD + GRUB is
-> wrong.
-> 
-> 
-> > menuentry "ISO Live - Ubuntu 9.10 Karmic AMD64" {
-> > insmod loopback
-> > insmod iso9660
-> > set isofile="/iso/lucid-desktop-amd64.iso"
-> 
-> Interesting example. It is astounding what one
-> can do with a bootloader nowadays.
-> 
-> It would be in my current focus of interest,
-> if that ISO image itself is equipped with
-> GRUB and boots from real CD. In that case i
-> would like to know an URL for downloading it.
-> 
-> 
-> Have a nice day :)
-> 
-> Thomas
-> 
-> 
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
-Attached is a script I use to make a legacy grub booting cd that
-provides an alternate way to boot the system it was built on. 
+I don't see the -no-emul-boot option, though.
+Are you sure it is effectively used ?
+man mkisofs says -b is by default floppy
+emulation.
 
---=-JF6tek4T2Kk259OEGENl
-Content-Disposition: attachment; filename="grubcd"
-Content-Type: text/plain; name="grubcd"; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+For comparison, this is the official ISOLINUX
+production gesture which already works 
+with xorriso:
+  mkisofs -o output.iso \
+      -b isolinux/isolinux.bin -c isolinux/boot.cat \
+      -no-emul-boot -boot-load-size 4 -boot-info-table \
+      root-of-iso-tree
 
-mkdir iso
-#mkdir -p iso/boot/grub
-cp -rf /boot/ iso/boot/
-rm iso/boot/grub/menu.lst
-cp iso/boot/grub/grub.conf iso/boot/grub/menu.lst
-rm iso/boot/grub/grub.conf*
-mkisofs -R -b boot/grub/stage2_eltorito -no-emul-boot -boot-load-size 4 -boot-info-table -o grub.iso iso
-#genisoimage -R -b boot/grub/stage2_eltorito \ -input-charset iso8859-1 \ -V "iso" \ -no-emul-boot \ -boot-load-size 4 -boot-info-table -o grub.iso iso 
+So if there is indeed a -no-emul-boot option in
+grub-mkrescue then it seems to be mainly about
+implementing option --embedded-boot combinable
+with the El Torito option -b.
 
-#This produces a file named grub.iso, which then can be burned into a CD (or a DVD). mkisofs has already set up the disc to boot from the boot/grub/stage2_eltorito file, so there is no need to setup GRUB on the disc. (Note that the -boot-load-size 4 bit is required for compatibility with the BIOS on many older machines.)
 
-Y#ou can use the device `(cd)' to access a CD-ROM in your config file. This is not required; GRUB automatically sets the root device to `(cd)' when booted from a CD-ROM. It is only necessary to refer to `(cd)' if you want to access other drives as well. 
+These seem to be Robert's novelties:
 
---=-JF6tek4T2Kk259OEGENl--
+  --modification-date         Override modification date
+     Probably ECMA-119, 8.4.27,
+     Volume Modification Date and Time
+     (BP 831 to 847 of Primary Volume Descriptor)
+
+  --protective-msdos-label    Patch a protective DOS-style label in the image
+     What is this ?
+     How does it look and at what address
+     to write it ?
+
+
+> I'll happily discuss GRUB and
+> xorriso collaboration. Would you mind joining our IRC channel?
+
+I would prefer e-mail. Public or private.
+It's so nicely asynchronous.
+
+
+Have a nice day :)
+
+Thomas
 
 
 
