@@ -1,36 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NxSEb-0007Ft-5B
-	for mharc-grub-devel@gnu.org; Thu, 01 Apr 2010 17:47:29 -0400
+	id 1NxSXW-0007cK-9N
+	for mharc-grub-devel@gnu.org; Thu, 01 Apr 2010 18:07:02 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NxSEZ-0007E3-12
-	for grub-devel@gnu.org; Thu, 01 Apr 2010 17:47:27 -0400
-Received: from [140.186.70.92] (port=35169 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NxSEX-0007Cm-Md
-	for grub-devel@gnu.org; Thu, 01 Apr 2010 17:47:26 -0400
+	id 1NxSXT-0007bw-TO
+	for grub-devel@gnu.org; Thu, 01 Apr 2010 18:07:00 -0400
+Received: from [140.186.70.92] (port=54055 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NxSXP-0007bQ-RG
+	for grub-devel@gnu.org; Thu, 01 Apr 2010 18:06:58 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <donahue95@comcast.net>) id 1NxSEV-0002qy-I3
-	for grub-devel@gnu.org; Thu, 01 Apr 2010 17:47:25 -0400
-Received: from qmta08.westchester.pa.mail.comcast.net ([76.96.62.80]:60187)
-	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <donahue95@comcast.net>) id 1NxSEU-0002qs-Uv
-	for grub-devel@gnu.org; Thu, 01 Apr 2010 17:47:23 -0400
-Received: from omta04.westchester.pa.mail.comcast.net ([76.96.62.35])
-	by qmta08.westchester.pa.mail.comcast.net with comcast
-	id 0BjJ1e0050ldTLk58MnPlh; Thu, 01 Apr 2010 21:47:23 +0000
-Received: from [192.168.0.4] ([69.242.201.158])
-	by omta04.westchester.pa.mail.comcast.net with comcast
-	id 0MnP1e0023RZVhR3QMnPq7; Thu, 01 Apr 2010 21:47:23 +0000
-From: Drake Donahue <donahue95@comcast.net>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-In-Reply-To: <105802505211081@192.168.2.69>
-References: <1270150090.5654.3.camel@oddman.donahues.us.>
-	<105802505211081@192.168.2.69>
-Content-Type: text/plain
-Date: Thu, 01 Apr 2010 17:47:21 -0400
-Message-Id: <1270158441.5744.1.camel@oddman.donahues.us.>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.26.3 
-Content-Transfer-Encoding: 7bit
+	(envelope-from <scdbackup@gmx.net>) id 1NxSXG-00058o-Cb
+	for grub-devel@gnu.org; Thu, 01 Apr 2010 18:06:48 -0400
+Received: from mail.gmx.net ([213.165.64.20]:56806)
+	by eggs.gnu.org with smtp (Exim 4.69)
+	(envelope-from <scdbackup@gmx.net>) id 1NxSXF-00058Z-VD
+	for grub-devel@gnu.org; Thu, 01 Apr 2010 18:06:46 -0400
+Received: (qmail invoked by alias); 01 Apr 2010 22:06:44 -0000
+Received: from 165.126.46.212.adsl.ncore.de (HELO 192.168.2.69)
+	[212.46.126.165]
+	by mail.gmx.net (mp071) with SMTP; 02 Apr 2010 00:06:44 +0200
+X-Authenticated: #2145628
+X-Provags-ID: V01U2FsdGVkX1+FO+ImY/yFW6BQ7AlMbqxbtFzLu1Wh64HzMqtGKs
+	7i7FmXRitlFf8I
+Date: Fri, 02 Apr 2010 00:05:56 +0200
+From: "Thomas Schmitt" <scdbackup@gmx.net>
+To: grub-devel@gnu.org
+References: <4BB505BF.80707@gmail.com>
+In-Reply-To: <4BB505BF.80707@gmail.com>
+Message-Id: <10580264889772@192.168.2.69>
+X-Y-GMX-Trusted: 0
+X-FuHaFi: 0.54000000000000004
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
 Subject: Re: How to prepare an ISO 9660 CD for booting via GRUB ?
@@ -46,51 +44,77 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 01 Apr 2010 21:47:27 -0000
+X-List-Received-Date: Thu, 01 Apr 2010 22:07:00 -0000
 
-On Thu, 2010-04-01 at 22:43 +0200, Thomas Schmitt wrote:
-> Hi,
-> 
-> Drake Donahue wrote:
-> > Attached is a script I use to make a legacy grub booting cd that
-> > provides an alternate way to boot the system it was built on. 
-> > [...]
-> > mkisofs -R -b boot/grub/stage2_eltorito -no-emul-boot -boot-load-size 4
-> > -boot-info-table -o grub.iso iso
-> 
-> This resembles a reply of Joerg Schilling to the
-> example given by Robert Millan. Joerg wrote
-> January 10 on cdwrite@other.debian.org mailing
-> list:
-> >>   mkisofs -V "$volid" -o xxx.iso -R -b boot/grub/stage2_eltorito
-> >> -no-emul-boot -boot-load-size 4 -boot-info-table somedir
-> 
-> Is that GRUB2 or GRUB-Legacy ?
-> (I'd like to support both. But GRUB2 is of
->  course first goal.)
-> 
-> Well, i see the same options as with ISOLINUX.
-> So this gesture should already be possible
-> by xorriso:
->   xorriso -as mkisofs ...above.options...
-> 
-> Is there by chance a resulting image available
-> which i could test and examine ?
-> (The smaller the better. Booting up to a GRUB
->  menu would suffice.)
-> 
-> 
-run the script it generates the image, presuming on a linux system
-> Have a nice day :)
-> 
-> Thomas
-> 
-> 
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
+Hi,
+
+Vladimir '?-coder/phcoder' Serbinenko wrote:
+> - Is it possible to declare the whole iso for hard-disk emulation for
+> providing emulating image for buggy BIOSes
+
+libisofs.h describes type ELTORITO_HARD_DISC_EMUL
+with API call iso_image_set_boot_image().
+http://bazaar.launchpad.net/%7Elibburnia-team/libisofs/scdbackup/annotate/head%3A/libisofs/libisofs.h
+
+To my knowledge this is not tested yet.
+xorriso surely has no option to trigger it.
+But that is easily implemented as soon as a
+sincere tester shows up.
+
+
+> - Is it possible to have HFS support in xorriso? It would allow merging
+> PPC grub-mkrescue into generic one.
+
+Ouch.
+
+In principle it should work like Joliet:
+A complete second directory tree that co-exists
+with the ECMA-119/RockRidge tree. They only
+share data file contents.
+But i have no clue of HFS. Actually i use any
+possible excuse to not start working on UDF.
+
+I can promise to help integrating HFS into
+libisofs if somebody shows up who has the
+necessary HFS knowledge and comprehensive
+testing capabilities.
+
+
+>>   --modification-date         Override modification date
+> this is needed to know the creation date (which is use as disk
+> identifier in GRUB) before image is complete.
+
+Should not be a big problem. libisofs will get a
+new API call for that.
+Are there more add-on options which i should
+implement ?
+
+
+>>   --protective-msdos-label    Patch a protective DOS-style label
+> This one adds a simple partition table spanning across whole image of
+> type 0xCD
+
+To bytes 446 - 509 of the image ?
+Type 0xCD in byte 450 ?
+Eventually into the data provided by 
+--embedded-boot ?
+(Does it make sense without --embedded-boot ?)
+
+Syslinux isohybrid rounds up the image size
+to full MB. (I understand because it sets
+64 heads * 32 sectors = 2048 * 512 bytes
+per cylinder)
+Is that necessary with --protective-msdos-label ?
+
+There must also a curb of nominal cylinder count
+(bytes 452,453) to 10 bits.
+
+Does that sound reasonable ?
+
+
+Have a nice day :)
+
+Thomas
 
 
 
