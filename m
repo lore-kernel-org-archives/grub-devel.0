@@ -1,55 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NxP3J-0003YZ-Fh
-	for mharc-grub-devel@gnu.org; Thu, 01 Apr 2010 14:23:37 -0400
+	id 1NxQ3s-0007kg-VK
+	for mharc-grub-devel@gnu.org; Thu, 01 Apr 2010 15:28:17 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NxP3H-0003Xd-85
-	for grub-devel@gnu.org; Thu, 01 Apr 2010 14:23:35 -0400
-Received: from [140.186.70.92] (port=59055 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NxP3C-0003UM-H1
-	for grub-devel@gnu.org; Thu, 01 Apr 2010 14:23:34 -0400
+	id 1NxQ3r-0007jY-SZ
+	for grub-devel@gnu.org; Thu, 01 Apr 2010 15:28:15 -0400
+Received: from [140.186.70.92] (port=37341 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NxQ3q-0007iF-MD
+	for grub-devel@gnu.org; Thu, 01 Apr 2010 15:28:15 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1NxP35-0007ot-NI
-	for grub-devel@gnu.org; Thu, 01 Apr 2010 14:23:24 -0400
-Received: from mail-bw0-f219.google.com ([209.85.218.219]:44275)
+	(envelope-from <donahue95@comcast.net>) id 1NxQ3p-0007A7-GW
+	for grub-devel@gnu.org; Thu, 01 Apr 2010 15:28:14 -0400
+Received: from qmta04.westchester.pa.mail.comcast.net ([76.96.62.40]:33906)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1NxP34-0007oP-Mc
-	for grub-devel@gnu.org; Thu, 01 Apr 2010 14:23:22 -0400
-Received: by bwz19 with SMTP id 19so157870bwz.26
-	for <grub-devel@gnu.org>; Thu, 01 Apr 2010 11:23:19 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:x-enigmail-version:content-type;
-	bh=UZPDD+3aGM7kmYy4VA0zjiqPel4jNNQ6wrFeoK0ecSU=;
-	b=MLPrRCJNG05gx7LL7qjlG6tsyxZdt2AQhlwrNkYSB1bHwqP1KCDhS/qJND3MI5XM8W
-	H3V8l9HcEzyNtSv+scOeC6NGgpfWZ36QY56mBC8UuwHomw0zMBg+1k0crPOS2IcbBLMk
-	ObQ3yM0PL4uw78UuG5ggFOJ4Bk1kXL/YDGPn0=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=WzYYxC+1VhdzmliJLGyDZs7VXrgWts4DHCOJ4pEUUL8ollw+xn5C5845dzjQ1LfAnB
-	KKBBYgOL0Dbs0OJtKIEPkjYnCAuLwkWWtLERXvdRKE5Bk5wfG9hhJqDcw+7Zsjdlqzcn
-	GA+oYk3JcyzTA48mcF/cE3zgQnEiT1mEQ7eqo=
-Received: by 10.204.45.201 with SMTP id g9mr1739839bkf.89.1270146198287;
-	Thu, 01 Apr 2010 11:23:18 -0700 (PDT)
-Received: from debian.bg45.phnet (gprs17.swisscom-mobile.ch [193.247.250.17])
-	by mx.google.com with ESMTPS id 15sm4360889bwz.0.2010.04.01.11.23.15
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Thu, 01 Apr 2010 11:23:16 -0700 (PDT)
-Message-ID: <4BB4E47C.1040709@gmail.com>
-Date: Thu, 01 Apr 2010 20:22:52 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
-MIME-Version: 1.0
+	(envelope-from <donahue95@comcast.net>) id 1NxQ3p-00079h-DQ
+	for grub-devel@gnu.org; Thu, 01 Apr 2010 15:28:13 -0400
+Received: from omta14.westchester.pa.mail.comcast.net ([76.96.62.60])
+	by qmta04.westchester.pa.mail.comcast.net with comcast
+	id 0BvJ1e0061HzFnQ54KUCqf; Thu, 01 Apr 2010 19:28:12 +0000
+Received: from [192.168.0.4] ([69.242.201.158])
+	by omta14.westchester.pa.mail.comcast.net with comcast
+	id 0KUB1e00S3RZVhR3aKUBm7; Thu, 01 Apr 2010 19:28:12 +0000
+From: Drake Donahue <donahue95@comcast.net>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <105811540531718@192.168.2.69>
-In-Reply-To: <105811540531718@192.168.2.69>
-X-Enigmail-Version: 0.95.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enigA7855A9A8D5D3768255C33C9"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+In-Reply-To: <105814123160@192.168.2.69>
+References: <4BB4D0DD.3070106@gmail.com>  <105814123160@192.168.2.69>
+Content-Type: multipart/mixed; boundary="=-JF6tek4T2Kk259OEGENl"
+Date: Thu, 01 Apr 2010 15:28:10 -0400
+Message-Id: <1270150090.5654.3.camel@oddman.donahues.us.>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.26.3 
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
 Subject: Re: How to prepare an ISO 9660 CD for booting via GRUB ?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -63,58 +44,90 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 01 Apr 2010 18:23:35 -0000
+X-List-Received-Date: Thu, 01 Apr 2010 19:28:16 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigA7855A9A8D5D3768255C33C9
-Thomas Schmitt wrote: 
 
+--=-JF6tek4T2Kk259OEGENl
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
+
+On Thu, 2010-04-01 at 19:59 +0200, Thomas Schmitt wrote:
 > Hi,
->
-> i would like to learn how GNU xorriso can make
-> use of GRUB.
->
-> Are there any specs available, or an example
-> of a GRUB enhanced ISO 9660 image that boots
-> from CD on PC BIOSes ?
->  =20
-GRUB2 iso generated with grub-mkrescue is a bit special: it can be boot
-as either CD, HDD or floppy. For CD boot it follows El Torito no
-emulation boot. For booting from HDD or floppy it adds bootcode into
-begining of iso image. I think you fond only the second part and missed
-the first part
-> I know about ECMA-119 (ISO 9660) and El Torito
-> CD booting specs, but few about GRUB.
->
->
-> In january 2010 Robert Millan announced
-> GNU isofsmk. In the course of the following
-> discussions he wrote:
->  =20
-Robert is unavailable right now but I'll happily discuss GRUB and
-xorriso collaboration. Would you mind joining our IRC channel?
+> 
+> > Your question is how to make a cd with grub on it ?
+> 
+> Yes.
+> 
+> GNU xorriso is like cdrtools + growisofs in
+> one single binary.
+> My question about GRUB on CD shall improve the
+> mkisofs-like aspect of xorriso. I am able to
+> influence ISO image production in any detail.
+> But i need instructions how to prepare it so
+> that a PC BIOS starts GRUB correctly.
+> 
+> I expect a BIOS to ignore the first 16 blocks
+> of a CD unless an El Torito record points to
+> an address in there.
+> 
+> Robert Millan's example
+> > >    cat boot.img core.img>  tmp
+> > >    mkisofs --embedded-boot tmp -o grub.iso -r somedir
+> places GRUB files into those 16 blocks.
+> But it does not produce an El Torito record
+> when run with his latest mkisofs and a dummy
+> file "tmp".
+> So either his mkisofs wants to see real GRUB
+> files or my theory about BIOS + CD + GRUB is
+> wrong.
+> 
+> 
+> > menuentry "ISO Live - Ubuntu 9.10 Karmic AMD64" {
+> > insmod loopback
+> > insmod iso9660
+> > set isofile="/iso/lucid-desktop-amd64.iso"
+> 
+> Interesting example. It is astounding what one
+> can do with a bootloader nowadays.
+> 
+> It would be in my current focus of interest,
+> if that ISO image itself is equipped with
+> GRUB and boots from real CD. In that case i
+> would like to know an URL for downloading it.
+> 
+> 
+> Have a nice day :)
+> 
+> Thomas
+> 
+> 
+> 
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+Attached is a script I use to make a legacy grub booting cd that
+provides an alternate way to boot the system it was built on. 
 
+--=-JF6tek4T2Kk259OEGENl
+Content-Disposition: attachment; filename="grubcd"
+Content-Type: text/plain; name="grubcd"; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+mkdir iso
+#mkdir -p iso/boot/grub
+cp -rf /boot/ iso/boot/
+rm iso/boot/grub/menu.lst
+cp iso/boot/grub/grub.conf iso/boot/grub/menu.lst
+rm iso/boot/grub/grub.conf*
+mkisofs -R -b boot/grub/stage2_eltorito -no-emul-boot -boot-load-size 4 -boot-info-table -o grub.iso iso
+#genisoimage -R -b boot/grub/stage2_eltorito \ -input-charset iso8859-1 \ -V "iso" \ -no-emul-boot \ -boot-load-size 4 -boot-info-table -o grub.iso iso 
 
+#This produces a file named grub.iso, which then can be burned into a CD (or a DVD). mkisofs has already set up the disc to boot from the boot/grub/stage2_eltorito file, so there is no need to setup GRUB on the disc. (Note that the -boot-load-size 4 bit is required for compatibility with the BIOS on many older machines.)
 
+Y#ou can use the device `(cd)' to access a CD-ROM in your config file. This is not required; GRUB automatically sets the root device to `(cd)' when booted from a CD-ROM. It is only necessary to refer to `(cd)' if you want to access other drives as well. 
 
---------------enigA7855A9A8D5D3768255C33C9
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+--=-JF6tek4T2Kk259OEGENl--
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
-
-iF4EAREKAAYFAku05IoACgkQNak7dOguQgnhyQD/cdRkF+bl8HYjM2TdCi6ifIOx
-f1zTKfoIUhahKkqp/BwBAIAX9g+lw9fnerSxmEqUa0o37DZ2QTgeRkrV9fv9da8j
-=4JiD
------END PGP SIGNATURE-----
-
---------------enigA7855A9A8D5D3768255C33C9--
 
 
