@@ -1,34 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NxQxk-0002iw-LL
-	for mharc-grub-devel@gnu.org; Thu, 01 Apr 2010 16:26:00 -0400
+	id 1NxRFL-0006bk-3a
+	for mharc-grub-devel@gnu.org; Thu, 01 Apr 2010 16:44:11 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NxQxj-0002iQ-20
-	for grub-devel@gnu.org; Thu, 01 Apr 2010 16:25:59 -0400
-Received: from [140.186.70.92] (port=39538 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NxQxh-0002hu-SR
-	for grub-devel@gnu.org; Thu, 01 Apr 2010 16:25:58 -0400
+	id 1NxRFJ-0006bR-5W
+	for grub-devel@gnu.org; Thu, 01 Apr 2010 16:44:09 -0400
+Received: from [140.186.70.92] (port=38908 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NxRFG-0006as-Lv
+	for grub-devel@gnu.org; Thu, 01 Apr 2010 16:44:08 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <scdbackup@gmx.net>) id 1NxQxg-0004nH-GE
-	for grub-devel@gnu.org; Thu, 01 Apr 2010 16:25:57 -0400
-Received: from mail.gmx.net ([213.165.64.20]:38050)
+	(envelope-from <scdbackup@gmx.net>) id 1NxRFD-0006XJ-JK
+	for grub-devel@gnu.org; Thu, 01 Apr 2010 16:44:04 -0400
+Received: from mail.gmx.net ([213.165.64.20]:56668)
 	by eggs.gnu.org with smtp (Exim 4.69)
-	(envelope-from <scdbackup@gmx.net>) id 1NxQxg-0004n7-47
-	for grub-devel@gnu.org; Thu, 01 Apr 2010 16:25:56 -0400
-Received: (qmail invoked by alias); 01 Apr 2010 20:25:49 -0000
+	(envelope-from <scdbackup@gmx.net>) id 1NxRFD-0006Ww-4P
+	for grub-devel@gnu.org; Thu, 01 Apr 2010 16:44:03 -0400
+Received: (qmail invoked by alias); 01 Apr 2010 20:44:00 -0000
 Received: from 165.126.46.212.adsl.ncore.de (HELO 192.168.2.69)
 	[212.46.126.165]
-	by mail.gmx.net (mp069) with SMTP; 01 Apr 2010 22:25:49 +0200
+	by mail.gmx.net (mp040) with SMTP; 01 Apr 2010 22:44:00 +0200
 X-Authenticated: #2145628
-X-Provags-ID: V01U2FsdGVkX1+LbVIQUJ+LPTzWwNxLPCEBaQgbI2pwuSJ0StXzx4
-	/yhXtAtmu/D1Sh
-Date: Thu, 01 Apr 2010 22:25:01 +0200
+X-Provags-ID: V01U2FsdGVkX19mTV4Sr9Zm1Sch2+0x/jjsLaKvYpS3RQRhUh0POA
+	lcMNHEFA9tE07h
+Date: Thu, 01 Apr 2010 22:43:12 +0200
 From: "Thomas Schmitt" <scdbackup@gmx.net>
 To: grub-devel@gnu.org
-References: <4BB4E47C.1040709@gmail.com>
-In-Reply-To: <4BB4E47C.1040709@gmail.com>
-Message-Id: <105802396924361@192.168.2.69>
+References: <1270150090.5654.3.camel@oddman.donahues.us.>
+In-Reply-To: <1270150090.5654.3.camel@oddman.donahues.us.>
+Message-Id: <105802505211081@192.168.2.69>
 X-Y-GMX-Trusted: 0
-X-FuHaFi: 0.46000000000000002
+X-FuHaFi: 0.56000000000000005
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
 Subject: Re: How to prepare an ISO 9660 CD for booting via GRUB ?
@@ -44,67 +44,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 01 Apr 2010 20:25:59 -0000
+X-List-Received-Date: Thu, 01 Apr 2010 20:44:09 -0000
 
 Hi,
 
-> GRUB2 iso generated with grub-mkrescue is a bit special: it can be boot
-> as either CD, HDD or floppy. For CD boot it follows El Torito no
-> emulation boot.
+Drake Donahue wrote:
+> Attached is a script I use to make a legacy grub booting cd that
+> provides an alternate way to boot the system it was built on. 
+> [...]
+> mkisofs -R -b boot/grub/stage2_eltorito -no-emul-boot -boot-load-size 4
+> -boot-info-table -o grub.iso iso
 
-Ahum ... grub-1.98/util/grub-mkrescue.in :
+This resembles a reply of Joerg Schilling to the
+example given by Robert Millan. Joerg wrote
+January 10 on cdwrite@other.debian.org mailing
+list:
+>>   mkisofs -V "$volid" -o xxx.iso -R -b boot/grub/stage2_eltorito
+>> -no-emul-boot -boot-load-size 4 -boot-info-table somedir
 
-  iso_uuid=$(date +%Y-%m-%d-%H-%M-%S-00)
-  grub_mkisofs_arguments="${grub_mkisofs_arguments} --modification-date=$(echo ${iso_uuid} | sed -e s/-//g)"
-  [...]
-  grub_mkisofs_arguments="${grub_mkisofs_arguments} -b boot/grub/i386-pc/eltorito.img -boot-info-table \
-                --embedded-boot ${embed_img}"
-  [...]
-  grub-mkisofs ${grub_mkisofs_arguments} --protective-msdos-label -o ${output_image} -r ${iso9660_dir} ${source}
+Is that GRUB2 or GRUB-Legacy ?
+(I'd like to support both. But GRUB2 is of
+ course first goal.)
 
+Well, i see the same options as with ISOLINUX.
+So this gesture should already be possible
+by xorriso:
+  xorriso -as mkisofs ...above.options...
 
-Do i get it right that there are two
-boot files:
-- eltorito.img for CD
-- ${embed_img} for MBR style booting
-
-I don't see the -no-emul-boot option, though.
-Are you sure it is effectively used ?
-man mkisofs says -b is by default floppy
-emulation.
-
-For comparison, this is the official ISOLINUX
-production gesture which already works 
-with xorriso:
-  mkisofs -o output.iso \
-      -b isolinux/isolinux.bin -c isolinux/boot.cat \
-      -no-emul-boot -boot-load-size 4 -boot-info-table \
-      root-of-iso-tree
-
-So if there is indeed a -no-emul-boot option in
-grub-mkrescue then it seems to be mainly about
-implementing option --embedded-boot combinable
-with the El Torito option -b.
-
-
-These seem to be Robert's novelties:
-
-  --modification-date         Override modification date
-     Probably ECMA-119, 8.4.27,
-     Volume Modification Date and Time
-     (BP 831 to 847 of Primary Volume Descriptor)
-
-  --protective-msdos-label    Patch a protective DOS-style label in the image
-     What is this ?
-     How does it look and at what address
-     to write it ?
-
-
-> I'll happily discuss GRUB and
-> xorriso collaboration. Would you mind joining our IRC channel?
-
-I would prefer e-mail. Public or private.
-It's so nicely asynchronous.
+Is there by chance a resulting image available
+which i could test and examine ?
+(The smaller the better. Booting up to a GRUB
+ menu would suffice.)
 
 
 Have a nice day :)
