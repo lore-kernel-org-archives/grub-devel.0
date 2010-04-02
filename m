@@ -1,57 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NxgJ3-0007yo-Mp
-	for mharc-grub-devel@gnu.org; Fri, 02 Apr 2010 08:49:01 -0400
+	id 1NxkPn-0001So-Jf
+	for mharc-grub-devel@gnu.org; Fri, 02 Apr 2010 13:12:15 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NxgIT-0007p9-Gd
-	for grub-devel@gnu.org; Fri, 02 Apr 2010 08:48:25 -0400
-Received: from [140.186.70.92] (port=60070 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NxgIS-0007nj-1R
-	for grub-devel@gnu.org; Fri, 02 Apr 2010 08:48:25 -0400
+	id 1NxkOg-0000WT-QX
+	for grub-devel@gnu.org; Fri, 02 Apr 2010 13:11:06 -0400
+Received: from [140.186.70.92] (port=44963 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NxkOf-0000Up-2V
+	for grub-devel@gnu.org; Fri, 02 Apr 2010 13:11:06 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1NxgIQ-0004pM-Do
-	for grub-devel@gnu.org; Fri, 02 Apr 2010 08:48:23 -0400
-Received: from mail-bw0-f217.google.com ([209.85.218.217]:47294)
-	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1NxgIQ-0004pB-8y
-	for grub-devel@gnu.org; Fri, 02 Apr 2010 08:48:22 -0400
-Received: by bwz9 with SMTP id 9so1443100bwz.9
-	for <grub-devel@gnu.org>; Fri, 02 Apr 2010 05:48:21 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:x-enigmail-version:content-type;
-	bh=7tKuHzGD67aOLpdkTeBesPBOhCv5AryVaYu9eAsicZY=;
-	b=Jw9YKOAoiUvO6FAiRMqS9ZT2W1A/ciaazqOfOXYmvzc3QYNqGP4ou7xBZKfCGfQ2No
-	WOzN9XX2Aucvb1AvdWc4qRJhzWff/M0PBfJsEgkrrLoo6v30hC8DniCV/68K8RKoSCLn
-	+bTANAQZL4/iHPdOdkZAvROyMfSYJv6+dLrlc=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=Hh14OfhRz90gvxNCqIAMU9ji9dW9e956YFTM8tEpa7GxHKdWfyYbTVOMRR9/hJjbY/
-	0Fau1zARFVmN5F+O1IJSsYzI4IEZzw8atgB/UMdrNY33v7YR7DFFnO6r7S0jnZkTs/8U
-	hREByMyVUmNndC1RCfO8D9w/H4fw8ca2fGz60=
-Received: by 10.204.133.27 with SMTP id d27mr3072016bkt.51.1270212501066;
-	Fri, 02 Apr 2010 05:48:21 -0700 (PDT)
-Received: from debian.bg45.phnet (89-37.203-62.cust.bluewin.ch [62.203.37.89])
-	by mx.google.com with ESMTPS id 14sm4540003bwz.14.2010.04.02.05.48.19
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Fri, 02 Apr 2010 05:48:19 -0700 (PDT)
-Message-ID: <4BB5E78C.10108@gmail.com>
-Date: Fri, 02 Apr 2010 14:48:12 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
-MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <4BB0FB37.2060906@gmail.com>	<a5d587fb1003300731g3f8ad93asb3516c8cf5517af2@mail.gmail.com>	<4BB23431.3000007@gmail.com>	<201003301546.30857.trustlix@linux.vnet.ibm.com>	<k2ia5d587fb1004010911k63c36366rc4cd25a344ab60f5@mail.gmail.com>	<4BB5093F.3030402@gmail.com>
-	<4BB53659.6010606@isaac.cedarswampstudios.org>
-In-Reply-To: <4BB53659.6010606@isaac.cedarswampstudios.org>
-X-Enigmail-Version: 0.95.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enigCB1F604BD7B850BE1B6A5151"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: GRUB and network (was Re: GRUB and Google Summer of Code)
+	(envelope-from <scdbackup@gmx.net>) id 1NxkOd-0001hf-IY
+	for grub-devel@gnu.org; Fri, 02 Apr 2010 13:11:04 -0400
+Received: from mail.gmx.net ([213.165.64.20]:55453)
+	by eggs.gnu.org with smtp (Exim 4.69)
+	(envelope-from <scdbackup@gmx.net>) id 1NxkOd-0001h4-3y
+	for grub-devel@gnu.org; Fri, 02 Apr 2010 13:11:03 -0400
+Received: (qmail invoked by alias); 02 Apr 2010 17:10:57 -0000
+Received: from 165.126.46.212.adsl.ncore.de (HELO 192.168.2.69)
+	[212.46.126.165]
+	by mail.gmx.net (mp008) with SMTP; 02 Apr 2010 19:10:57 +0200
+X-Authenticated: #2145628
+X-Provags-ID: V01U2FsdGVkX18tJ0NGNKQtk6i0l1D+DGfE9r3A4y+DLhJiVBtm2/
+	ViVi8XNHg+aPdE
+Date: Fri, 02 Apr 2010 19:10:10 +0200
+From: "Thomas Schmitt" <scdbackup@gmx.net>
+To: grub-devel@gnu.org
+References: <4BB5DA32.8000401@gmail.com>
+In-Reply-To: <4BB5DA32.8000401@gmail.com>
+Message-Id: <10582138382459@192.168.2.69>
+X-Y-GMX-Trusted: 0
+X-FuHaFi: 0.53000000000000003
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: How to prepare an ISO 9660 CD for booting via GRUB ?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -64,61 +44,73 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 02 Apr 2010 12:48:25 -0000
+X-List-Received-Date: Fri, 02 Apr 2010 17:11:07 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigCB1F604BD7B850BE1B6A5151
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Hi,
 
-Isaac Dupree wrote:
-> On 04/01/10 16:59, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
->>> There is already some crypto imported for password support so adding
->>> enough to have SSL would hopefully not be too difficult.
->>>
->> Not true. Although we have ciphers and hashes we don't have either
->> asymetric algorithms or random generator. The first is easy to import
->> but generating random numbers involves gathering entropy which is
->> cornerstone of network cryptography. Without a good random number
->> generator most SSL algorithms will only make the user happier without
->> adding any security against attacker.
->
-> Is it reasonable to generate some random data during grub-install, and
-> write it to the disk, where GRUB will then use it?
-It is possible but there following problems:
-1) This file has to be kept secret. In cases when one can be reasonably
-sure GRUB wasn't tempered with but isn't sure it's still secret (e.g.
-distribution of signed file), it's pretty much useless.
-2) You can never ever use same entropy twice. So you will need to save
-some kind of pointer where the last used entropy is. And when all
-entropy was used we're back at square one. It's possible to save the
-random number generator state instead but then random number isn't often
-reseeded and so the smallest flaw in its algorithm is relatively easily
-usable.
->   Maybe in combination with real-time clock,=20
-Point of random numbers is being unpredictable. RTC is predictable as a
-clock.
+Vladimir:
+> 1.96 is way too old. Please disregard.
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+Ok. I got grub-1.98.tar.gz yesterday when looking
+for the current grub-mkrescue.
+
+> Feel free to ask. But please use current versions.
+
+The urge to upgrade might earn you a whining user.
+
+I will backup the 31.5 kB of pre-partition space
+and the Debian partition. So hopefully i can
+always roll back.
 
 
+------------------------------------------------
 
---------------enigCB1F604BD7B850BE1B6A5151
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+> > What number of sectors/head and heads/cylinder
+> 63/255 as its what is reported on most harddisks. Most modern tools will
+> ignore this field altogether so putting just anything sane is enough
+> [...]
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
+Ok. I'll assume 63/255 and truncate C/H/S
+shortly before 8 GB.
 
-iF4EAREKAAYFAku155IACgkQNak7dOguQgmgkQD/RoNPgTgnR1dNp9dSrGM8S5yx
-zlLmyJKBRcX9/DYRkOEBAIK6PpuLNb+dBY8u54l08MSP8F9fbBwXNEGsznlGN8/Z
-=5+DT
------END PGP SIGNATURE-----
 
---------------enigCB1F604BD7B850BE1B6A5151--
+------------------------------------------------
+
+> http://developer.apple.com/legacy/mac/library/documentation/mac/Files/Files-2.html
+
+The interesting part seems to begin at
+  http://developer.apple.com/legacy/mac/library/documentation/mac/Files/Files-99.html
+(I hate that "Legacy Document" overlay)
+
+
+> Bad news are that it needs B* trees
+
+Do i find that in Knuth's "The Art of
+Computer Programming" ?
+Yep. Volume 3, page 474 looks very similar.
+Brand new art of the 1970s. :))
+
+> and isn't compatible with embedded
+> boot trick.
+
+Because of the Master Directory Block at
+block 3 and because the Partition Map at
+block 0 is not compatible with a PC MBR ?
+
+> Just being sorted is mostly enough. Trouble is that HFS uses its own way
+> of sorting.
+
+We will have to learn how to express our file
+objects as Node Records.
+And how do the tree keys map to a hierarchical
+file naming system with directories ?
+
+------------------------------------------------
+
+
+Have a nice day :)
+
+Thomas
+
 
 
