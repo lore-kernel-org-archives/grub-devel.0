@@ -1,54 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Ny9rv-0002Ag-2k
-	for mharc-grub-devel@gnu.org; Sat, 03 Apr 2010 16:22:59 -0400
+	id 1NyABW-00071C-0H
+	for mharc-grub-devel@gnu.org; Sat, 03 Apr 2010 16:43:14 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Ny9rs-00024r-9l
-	for grub-devel@gnu.org; Sat, 03 Apr 2010 16:22:56 -0400
-Received: from [140.186.70.92] (port=50639 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Ny9rq-00022D-NC
-	for grub-devel@gnu.org; Sat, 03 Apr 2010 16:22:55 -0400
+	id 1NyABT-000717-P4
+	for grub-devel@gnu.org; Sat, 03 Apr 2010 16:43:11 -0400
+Received: from [140.186.70.92] (port=55479 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NyABR-0006zt-Ka
+	for grub-devel@gnu.org; Sat, 03 Apr 2010 16:43:10 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1Ny9rp-0001sq-2j
-	for grub-devel@gnu.org; Sat, 03 Apr 2010 16:22:54 -0400
-Received: from mail-bw0-f223.google.com ([209.85.218.223]:64575)
+	(envelope-from <rout.mail@gmail.com>) id 1NyABQ-0003H3-E5
+	for grub-devel@gnu.org; Sat, 03 Apr 2010 16:43:09 -0400
+Received: from mail-fx0-f212.google.com ([209.85.220.212]:33786)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1Ny9ro-0001sd-Rl
-	for grub-devel@gnu.org; Sat, 03 Apr 2010 16:22:53 -0400
-Received: by bwz23 with SMTP id 23so192074bwz.26
-	for <grub-devel@gnu.org>; Sat, 03 Apr 2010 13:22:49 -0700 (PDT)
+	(envelope-from <rout.mail@gmail.com>) id 1NyABQ-0003Gx-9H
+	for grub-devel@gnu.org; Sat, 03 Apr 2010 16:43:08 -0400
+Received: by fxm4 with SMTP id 4so1242370fxm.26
+	for <grub-devel@gnu.org>; Sat, 03 Apr 2010 13:43:07 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:x-enigmail-version:content-type;
-	bh=HZOoG6G4SB19s6g5o5kOV5Ou0oOL0s8PtEGgnxX0npk=;
-	b=GFLc5UBq7kYQixFWWzojboiC5t+m2wuCH8w6fzareQwCjto8EP+h11hj/GD9ed9sZ4
-	WiduNqzdhnDS4IUuigziG8DfDAY9OSInOmpudpxSjbcUm3iaUze19CpkpTSWm3Te4QFi
-	HBOobLUpzDl2d4LFsJ83E5C95/8UC5giQCur0=
+	h=domainkey-signature:mime-version:sender:received:in-reply-to
+	:references:from:date:x-google-sender-auth:received:message-id
+	:subject:to:content-type:content-transfer-encoding;
+	bh=DhKUD25NIQynyqQ6XpZtt+xABK8fhQmW6MnU4+c3pZo=;
+	b=PQEqloSuX0h1hmCy2/mxp3a5URASrh3+tKv6iuUHcjQ+U7jfmTYxIGBuSE5FNqF5td
+	96xS+xV39uup5oloCtcBXpDppWwjn3+potKC23Yw2tn3+xgIoLFQ5g+O16yrQLwFGJ6d
+	NSVXbTNdwtId+929MA1A/vX8hZ2ZPvXM1laW0=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=Tg4Gh6GiiJZlwxRRZ3EuP4I//yjTdr82KZno+sEKD8KHTHIUWqcFQGi5B9aCyIq88c
-	JCHwumoGNlYhFnBBOLZUiVWL92FCC6VhoM4ZtJj/ZvkjxTOp2DdZ/LWOoS4+UyrpLGRf
-	YRaToi0G0QmhFg89kzyeCdy5FpNPhiHDpSPQw=
-Received: by 10.204.6.25 with SMTP id 25mr4474658bkx.135.1270326169243;
-	Sat, 03 Apr 2010 13:22:49 -0700 (PDT)
-Received: from debian.bg45.phnet (57.92.63.81.cust.bluewin.ch [81.63.92.57])
-	by mx.google.com with ESMTPS id 14sm5040590bwz.6.2010.04.03.13.22.47
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Sat, 03 Apr 2010 13:22:48 -0700 (PDT)
-Message-ID: <4BB7A38E.5040805@gmail.com>
-Date: Sat, 03 Apr 2010 22:22:38 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
+	h=mime-version:sender:in-reply-to:references:from:date
+	:x-google-sender-auth:message-id:subject:to:content-type
+	:content-transfer-encoding;
+	b=G6nURsbT4pizlKxR9ph3i113IX9GREOmmBRjQZTiPLtWAStdj9xnnxgHd/irKDY+sY
+	G/Vty2ifBd/Cmm+L0HLlPpZffVo3ccXVZvXcKHx3OixvN77bVPM3E5ssOFWtZ5q+4lwZ
+	pElLXicLw3CYeza0fvSZZ8oU/3+5xZdd5iXhU=
 MIME-Version: 1.0
+Sender: rout.mail@gmail.com
+Received: by 10.103.49.18 with HTTP; Sat, 3 Apr 2010 13:42:47 -0700 (PDT)
+In-Reply-To: <4BB7A38E.5040805@gmail.com>
+References: <s2u46ebe57a1004031306l77b9aca0vaecb01cd151ebc4@mail.gmail.com> 
+	<4BB7A38E.5040805@gmail.com>
+From: =?UTF-8?Q?Bernon=2C_R=C3=A9mi?= <rout.mail+grub@gmail.com>
+Date: Sat, 3 Apr 2010 22:42:47 +0200
+X-Google-Sender-Auth: 9215a1fe60ff35bb
+Received: by 10.102.216.24 with SMTP id o24mr2007859mug.67.1270327387136; Sat, 
+	03 Apr 2010 13:43:07 -0700 (PDT)
+Message-ID: <m2i46ebe57a1004031342x3659c3edqcccc344fdb59e62d@mail.gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <s2u46ebe57a1004031306l77b9aca0vaecb01cd151ebc4@mail.gmail.com>
-In-Reply-To: <s2u46ebe57a1004031306l77b9aca0vaecb01cd151ebc4@mail.gmail.com>
-X-Enigmail-Version: 0.95.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig2C85E54A8D29DC68BCD5E5A4"
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: Grub UEFI memory allocation patch
 X-BeenThere: grub-devel@gnu.org
@@ -63,45 +60,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 03 Apr 2010 20:22:56 -0000
+X-List-Received-Date: Sat, 03 Apr 2010 20:43:12 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig2C85E54A8D29DC68BCD5E5A4
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Actually, I've read the answer you made to someone who had the same
+memory issue as I had, and I tried the newreloc branch, but it doesn't
+even build when targeting efi platform. The "loader/i386/efi/linux.c"
+file is missing in this branch.
 
-Bernon wrote:
-> I've also found parts of the code in loader/i386/linux.c that were
-> looking for free pages in the memory map, which is already done by the
-> EFI memory allocation function.
-> Actually, i've managed to make it working, by letting EFI find free
-> memory pages and allocate them, but i dont really know how important
-> this 0x10000 address is.
->
->  =20
-It is important and we have an experimental stuff in my newreloc branch
-to workaround the problem. It was already explained on the list
+I will look for explanation  about this part of code, in the mailing
+list archives, however, as i said, the fix works fine for me. The only
+error i have noticed, occurs on shutdown, and also occurs when i boot
+using elilo.
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
-
-
-
---------------enig2C85E54A8D29DC68BCD5E5A4
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
-
-iF4EAREKAAYFAku3o5UACgkQNak7dOguQgkfUQEAvS73Lpd3e4Y3FTYlHagL8Kyf
-C+2K0UlFS5BaCeS9YowA/i2df9Nyjr8XXQP4ASzTMWueO30lkbXXCnUU+rpoJxZG
-=nojn
------END PGP SIGNATURE-----
-
---------------enig2C85E54A8D29DC68BCD5E5A4--
+Regards,
+R=C3=A9mi Bernon
 
 
