@@ -1,49 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NyKhl-0007hk-Ne
-	for mharc-grub-devel@gnu.org; Sun, 04 Apr 2010 03:57:13 -0400
+	id 1NyOeD-0003km-3c
+	for mharc-grub-devel@gnu.org; Sun, 04 Apr 2010 08:09:49 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NyKhj-0007eN-Gv
-	for grub-devel@gnu.org; Sun, 04 Apr 2010 03:57:11 -0400
-Received: from [140.186.70.92] (port=59358 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NyKhh-0007XZ-4E
-	for grub-devel@gnu.org; Sun, 04 Apr 2010 03:57:10 -0400
+	id 1NyOeA-0003ho-3r
+	for grub-devel@gnu.org; Sun, 04 Apr 2010 08:09:46 -0400
+Received: from [140.186.70.92] (port=36731 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NyOe8-0003gY-IC
+	for grub-devel@gnu.org; Sun, 04 Apr 2010 08:09:45 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <btrotter@gmail.com>) id 1NyKhe-0004Os-Hs
-	for grub-devel@gnu.org; Sun, 04 Apr 2010 03:57:08 -0400
-Received: from mail-vw0-f41.google.com ([209.85.212.41]:58174)
-	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <btrotter@gmail.com>) id 1NyKhe-0004On-DN
-	for grub-devel@gnu.org; Sun, 04 Apr 2010 03:57:06 -0400
-Received: by vws4 with SMTP id 4so1764267vws.0
-	for <grub-devel@gnu.org>; Sun, 04 Apr 2010 00:57:05 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:received:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=mKCQvfzVfI0eJSfJwIkymSxqUqK65ftLG9gZbRAgYck=;
-	b=ZtfEQmrnPLZicDlMdZREPpOjlbTGBFwarVkCjjHsC6LtL98f6E9G321/R236E1xUIu
-	sqETYeA46afd3yX6pDWUZo0nXjLtHuENBv0hGj3IJCb0Cx6OTthkT7eFjwmmKArSofUS
-	MC2i6Ew3zNX5paiQPFY5+Nwfxgx++IrcDYXR8=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=xbZrGOmNw/DpW7YZiP6Gj1Lp5CxXDEahUj0ZHHXwrFqV0nmDeHemRD7h32G6gHUUgR
-	HgJJ0INTNOrOdu3CxwkPICu/nWWQe1WoN5Sgq1eKB4wfDf6VUMUkbABC2nen9Lk+0Gey
-	s/yCWq37jUpFUWam33QYNCOd0Jg/tqf5fh7EA=
-MIME-Version: 1.0
-Received: by 10.220.112.19 with HTTP; Sun, 4 Apr 2010 00:57:05 -0700 (PDT)
-In-Reply-To: <4BB73D72.6080806@gmail.com>
+	(envelope-from <love4boobies@yahoo.com>) id 1NyOe7-0007ws-6u
+	for grub-devel@gnu.org; Sun, 04 Apr 2010 08:09:44 -0400
+Received: from web113213.mail.gq1.yahoo.com ([98.136.164.166]:40138)
+	by eggs.gnu.org with smtp (Exim 4.69)
+	(envelope-from <love4boobies@yahoo.com>) id 1NyOe6-0007wk-UO
+	for grub-devel@gnu.org; Sun, 04 Apr 2010 08:09:43 -0400
+Received: (qmail 98231 invoked by uid 60001); 4 Apr 2010 12:09:41 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s1024;
+	t=1270382981; bh=iMVVF1RBlirzXgTV1fgNSfgBFRCpVRYDkD+T455P8bw=;
+	h=Message-ID:X-YMail-OSG:Received:X-Mailer:References:Date:From:Subject:To:In-Reply-To:MIME-Version:Content-Type;
+	b=36nKNPMFeoeJII4bseDsHUouHY1ujcCWdR0NQEVk1r7DLkHGqCp2tUjgp3LuFJU5fn9705wCK/B5eobPj2S2CBMahyAzFMbGxUFsxBFoIufz3Wjo3YAah5hUr5mQSEy8m/qrdTwSRBVudBBpvEcTljMuuTLDEwsw1P1l7DamCNU=
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.com;
+	h=Message-ID:X-YMail-OSG:Received:X-Mailer:References:Date:From:Subject:To:In-Reply-To:MIME-Version:Content-Type;
+	b=kxyufIyEw20Gk7MLoAENSdlVgBMD22+lBp9UNzVN9aevJhLBcSS4E5amxufvXGoMneiMfcd1icVdjXp0fVKtviPeUlk3ctKJQd9cDCVxOVkPzygnb1R3es1fwFNPTzCpmp8jv1ue3xFLH1aKfEcLMW80JdumMlMcn/0Co1zqoaA=;
+Message-ID: <419466.97212.qm@web113213.mail.gq1.yahoo.com>
+X-YMail-OSG: hKTek8EVM1lBL3VQ34gFAfL2ehyBuUA.Xd.hJzIvavfm7nl
+	Lz7TW4GzGA24DaSPX8NwzDOlFkB2LO8TPR4DGaB6RjmCKNDNMFzBUVq_eOOp
+	1_GQIXlIJ0KMIY.hbnQupVaVc8kPwJ8SMSqVawhG28swhsxVAsJkD1Pu2uT3
+	_saAWOsUjoQGYGnp4m_M9WLiSkk0X.PKxOUCmJnBKH5q4DlIpwKtsz4p_eR0
+	NmSVTZ3iLCUekY4cs09lbDXwbQEBTVzcQp9f1oy50xtKqecCfwrkLXQkXqYz
+	2s6.x4Ck-
+Received: from [86.123.128.64] by web113213.mail.gq1.yahoo.com via HTTP;
+	Sun, 04 Apr 2010 05:09:41 PDT
+X-Mailer: YahooMailRC/324.3 YahooMailWebService/0.8.100.260964
 References: <b1ebdcad1003282019y48cede03u97a40b6ade1009e4@mail.gmail.com>
-	<4BB73D72.6080806@gmail.com>
-Date: Sun, 4 Apr 2010 17:27:05 +0930
-Received: by 10.220.48.22 with SMTP id p22mr1911577vcf.213.1270367825412; Sun, 
-	04 Apr 2010 00:57:05 -0700 (PDT)
-Message-ID: <x2yb1ebdcad1004040057r5563b731k826da5abcdc12f2b@mail.gmail.com>
-From: Brendan Trotter <btrotter@gmail.com>
+Date: Sun, 4 Apr 2010 05:09:41 -0700 (PDT)
+From: Bogdan <love4boobies@yahoo.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-7
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+In-Reply-To: <b1ebdcad1003282019y48cede03u97a40b6ade1009e4@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+X-detected-operating-system: by eggs.gnu.org: FreeBSD 6.x (1)
 Subject: Re: Multiboot2 Suggestions
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -57,221 +53,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 04 Apr 2010 07:57:12 -0000
+X-List-Received-Date: Sun, 04 Apr 2010 12:09:46 -0000
 
-Hi,
+This thread has the right name so I'll just reply here.
 
-2010/4/3 Vladimir '=F6-coder/phcoder' Serbinenko <phcoder@gmail.com>:
-> Brendan Trotter wrote:
->> 1) If GRUB was using a serial port as a console device (e.g. on a
->> headless system) it'd be nice if the OS could continue using the same
->> serial port with the same configuration instead of resetting the
->> serial port, etc. A new tag (for 80x86, "8250/6550 compatible" serial
->> ports) would include base I/O port, the serial line configuration
->> (e.g. 8 data bits, no stop bit, no parity), the baud rate (e.g. 9600),
->>
-> The kernel can read data bits, stop bits, parity and divisor from
-> registers itself. I think it's more useful to supply a base frequency
-> since there are a lot of "almost compatible" cards which differ only in
-> base frequency.
+0) It should be specified in Multiboot 2 that Multiboot 1 can optionally be
+supported by boot loaders when a different magic number is used.
 
-You're right.
+1) The boot loader should calibrate timers that need this. I don't know about
+other architectures, but in x86(-64) systems, these are the RDTSC and the
+LAPIC. Needless to say, this must also be done when such hardware is
+present.
 
->> the IRQ number (if known/used by the boot loader) and the protocol
->> being used (ASCII, VT100, etc).
-> I think it's more useful to supply directly usable strings termcap
-> strings rather than an abstract ID
+2) I've seen this proposed before and turned down but it's my list of suggestions
+and I'm free to repeat it :) A language tag passed by the boot loader would be
+nice - that way Multiboot-compliant boot loaders could have a simple menu to
+select the language for any of the operating systems installed. It would make
+it easier for the user, who otherwise needs to know what to pass to cmdline.
 
-Here's an example termcap string:
+3) On x86-64 systems, the boot loader should be able to boot in long mode.
+I remember talking to Vladimir on IRC about paging and he said he prefered
+to always have the simplest form of paging initialized by the boot loader --
+disabled in the case of protected mode and identity-mapped in the case of
+long mode. I think that is fair.
 
-ca|concept100|c100|concept|c104|concept100-4p|HDS Concept-100:\
-             :al=3D3*\E^R:am:bl=3D^G:cd=3D16*\E^C:ce=3D16\E^U:cl=3D2*^L:cm=
-=3D\Ea%+ %+ :\
-             :co#80:.cr=3D9^M:db:dc=3D16\E^A:dl=3D3*\E^B:do=3D^J:ei=3D\E\20=
-0:eo:im=3D\E^P:in:\
-             :ip=3D16*:is=3D\EU\Ef\E7\E5\E8\El\ENH\EK\E\200\Eo&\200\Eo\47\E=
-:k1=3D\E5:\
-             :k2=3D\E6:k3=3D\E7:kb=3D^h:kd=3D\E<:ke=3D\Ex:kh=3D\E?:kl=3D\E>=
-:kr=3D\E=3D:ks=3D\EX:\
-             :ku=3D\E;:le=3D^H:li#24:mb=3D\EC:me=3D\EN\200:mh=3D\EE:mi:mk=
-=3D\EH:mp=3D\EI:\
-             :mr=3D\ED:nd=3D\E=3D:pb#9600:rp=3D0.2*\Er%.%+ :se=3D\Ed\Ee:sf=
-=3D^J:so=3D\EE\ED:\
-             :.ta=3D8\t:te=3D\Ev    \200\200\200\200\200\200\Ep\r\n:\
-             :ti=3D\EU\Ev  8p\Ep\r:ue=3D\Eg:ul:up=3D\E;:us=3D\EG:\
-             :vb=3D\Ek\200\200\200\200\200\200\200\200\200\200\200\200\200\=
-200\EK:\
-             :ve=3D\Ew:vs=3D\EW:vt#8:xn:\
-             :bs:cr=3D^M:dC#9:dT#8:nl=3D^J:ta=3D^I:pt:
-
-Making sense out of arbitrary termcap strings isn't easy - it would
-add a large amount of mess to early OS initialisation code (which
-typically doesn't even have C library functions to rely on). A single
-integer saying "which protocol" is much easier to parse and use,
-especially as only a few standard protocols (e.g. VT100) would need to
-be supported.
-
->> =A0If the boot loader doesn't know which
->> IRQ the serial port uses (e.g. it uses polling) then it sets the IRQ
->> number to 0xFFFFFFFF.
->>
->> Where the serial port has a different interface
->> (e.g. if the serial port uses MMIO or if it's not "8250/6550
->> compatible") a different tag with different fields are used to
->> describe it.
-> I think it's more useful to have an I/O selector since yeeloong serial in=
-terface is basically the same, just attached differently
-
-An I/O selector (for "8250/6550 compatible") makes sense, and
-different tags for "not 8250/6550 compatible" serial ports.
-
-> I think we need following fields:
-> 1) I/O space selector (e.g. 0 =3D 32-bit MMIO, 1 =3D 64-bit MMIO, 2 =3D i=
-386 I/O)
-
-For 32-bit MMIO you could use 64-bit MMIO with the high bits of the
-"address in I/O space" set to zero.
-
-> 2) IRQ type selector (0 =3D None, 1 =3D standard platform interrupt)
-> 3) 16-bit padding
-> 4) address in I/O space (up to 64-bits)
-> 5) Base frequency in Hz (32-bit)
-> 6) IRQ (32-bit or even 64-bit since it's not excluded some platforms woul=
-d use 64-bit IRQ ids, though I'm not aware of such).
-
-Looks good to me.
-
->> "telnet+ethernet"
-> It would need network tag first
-
-Just an example of a different tag for a different type of console device.
-
->> 2) The "OS image format" information should be expanded, so that the
->> OS can tell the boot loader if it supports "8250/6550 compatible"
->> serial ports (and which protocols), and any other console devices (for
->> the same reason the "OS image format" already has flags, etc for
->> video).
->>
-> Console flags tag is for this
-
-Yes - the console flags tag needs to be expanded...
-
->> 3) There should be an (optional?) "critical error notification method"
->> tag that tells the OS which method/s it can/should use to tell the
->> user it encountered a problem before it was able to setup it's console
->> output. For example, can/should the OS return to the boot loader, or
->> use the "PC speaker" to beep, or make a PS/2 keyboard's LEDs flash, or
->> something else.
->>
-> Processing such a selector may prove as difficult as setting up a
-> console based on console tags. So I doubt its usefullness
-
-I currently use "PC speaker" as my "critical error notification
-method" - it's about 15 instructions that use I/O ports only and
-doesn't require memory allocations or anything else. I doubt setting
-keyboard LEDs (for a PS/2 keyboard) would be much larger or rely on
-anything more than I/O ports.
-
-In comparison, my video setup code is around 64 KiB of code that
-starts with trying to get EDID information from the monitor, filtering
-a list of video modes (from VGA and/or VBE), allocating several MiB of
-RAM for video buffers and font data, scaling font data, etc. If
-there's a problem setting up the memory management it's all useless
-and I fall back to the "critical error notification method" so the
-user knows the OS failed to initialise something (e.g. couldn't
-allocate several MiB of RAM).
-
-Alternatively, (for my OS) for headless systems; I use RTS/CTS and the
-VT100 "identify" command to detect if anything is listening on the
-serial port (and if it's a terminal or something else). When nothing
-is listening on the other end the OS can't talk so it uses the PC
-speaker as a fallback (but continues monitoring the serial port).
-Basically if something goes wrong at any stage, the OS beeps, and the
-user can plug a terminal in afterwards to find out what went wrong
-(rather than having no idea what caused the problem, then connecting a
-terminal and rebooting to see if it happens again while they are
-watching).
-
->> 5) The boot loader should always provide a "memory map". If the boot
->> loader is unable to get a memory map from the firmware then the boot
->> loader constructs a fake memory map from any/all information it can
->> find, including known areas that aren't RAM. For e.g. on "80x86 BIOS"
->> if "int 0x15, eax=3D0xE820" isn't supported, then other BIOS functions
->> are used to find usable RAM and the boot loader creates an entry that
->> marks the area from 0x000A0000 to 0x000FFFFF as "system" or "unknown".
->>
-> Where bootloader gets memory map from isn't part of specification and I
-> see no reason to change that
-
-The examples are examples (intended to illustrate why/how the boot
-loader would create a memory map when the firmware doesn't provide
-one; rather than intended for inclusion in the spec).
-
->> 7) The memory map needs more "area types". Any RAM that is reported by
->> firmware as faulty should use "area type 5" so that the OS can know
->> that some RAM is faulty, and (for e.g.) could tell a system
->> administrator about it. Also, "area type 0xFFFFFFFF" should be used
->> for "unknown", as this allows the OS to determine the difference
->> between "boot loader doesn't know what the area is" and "boot loader
->> does know what the area is but the area type is defined in a newer
->> version of the multi-boot specification".
->>
-> What's the difference between type 2 and "type 5"
-
-For a server environment, would your OS automatically send an email to
-an administrator warning them that an area of memory is marked as
-"system"?
-
->> 8) Any RAM that is not immediately usable by the OS should not be
->> reported as "usable RAM" in the memory map. An example of this is the
->> "ACPI reclaimable" area (which is RAM that isn't usable until the OS
->> has finished using the ACPI tables). RAM used to store the multi-boot
->> information, RAM used to store the "kernel" and RAM used to store any
->> modules should be treated in the same way. I suggest using "area type
->> 0xFFFFFFFE =3D RAM used for multi-boot information" and "area type
->> 0xFFFFFFFD =3D RAM used for kernel/modules". This makes it much easier
->> to write a kernel's early initialisation code, because it can use RAM
->> without worrying about trashing data that is needed by the kernel/OS
->> later.
->>
-> kernel should know itself what it asked bootloader to do. MBI now is a
-> single chunk. Further than that there are only elf section tag and
-> module tags which refer to external memory. I think it should be easily
-> trackable now.
-
-Unfortunately a lot of OSs are written by C programmers who do the
-absolute minimum to setup paging in a small piece of startup code
-written in assembly, before jumping to their "main()". This means they
-allocate RAM for page tables, etc before they've parsed or checked
-anything; usually by searching the memory map for the first "usable"
-area and using the first pages of that area.
-
-Unfortunately I'm often the person that needs to explain to them that
-"usable" doesn't mean usable; and that their code only works by
-accident (and their initialisation code could overwrite things needed
-by the OS later if it's booted by a different multi-boot compliant
-boot loader; including future versions of GRUB and not excluding
-non-GRUB boot loaders); and that the only memory they can safely use
-before determining what is usable and what isn't is the space in their
-".bss", which usually happens to be linked to a virtual address (e.g.
-above 0xC00000000) and not the address it's actually loaded at.The
-other alternative is for the initialisation code to copy everything
-from the "usable" areas into their ".bss" so that they can assume that
-"usable" means usable (but there's no maximum size for the multi-boot
-information and no way to know how big "big enough" is, and this won't
-work if there's any extra modules).
-
-Basically, regardless of how the OS handles the problem, the "small
-piece of startup code written in assembly" ends up being an ugly mess.
-
-If multi-boot guaranteed that "usable" actually did mean usable then
-the problem goes away. Alternatively you could rename it, so that
-"type 1 =3D potentially usable maybe" so that beginners realise they're
-screwed before they write their dodgy code... ;-)
+Regards,
+Bogdan
 
 
-Cheers,
-
-Brendan
+      
 
 
