@@ -1,49 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NyXaM-0007ba-T7
-	for mharc-grub-devel@gnu.org; Sun, 04 Apr 2010 17:42:26 -0400
+	id 1NyfCW-0002yx-4s
+	for mharc-grub-devel@gnu.org; Mon, 05 Apr 2010 01:50:20 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NyXaK-0007b8-LE
-	for grub-devel@gnu.org; Sun, 04 Apr 2010 17:42:24 -0400
-Received: from [140.186.70.92] (port=59374 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NyXaI-0007b0-F3
-	for grub-devel@gnu.org; Sun, 04 Apr 2010 17:42:23 -0400
+	id 1NyfCT-0002yr-Lu
+	for grub-devel@gnu.org; Mon, 05 Apr 2010 01:50:17 -0400
+Received: from [140.186.70.92] (port=41758 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NyfCR-0002yh-5c
+	for grub-devel@gnu.org; Mon, 05 Apr 2010 01:50:16 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <richardvoigt@gmail.com>) id 1NyXaG-0004b8-Qb
-	for grub-devel@gnu.org; Sun, 04 Apr 2010 17:42:22 -0400
-Received: from mail-vw0-f41.google.com ([209.85.212.41]:65251)
+	(envelope-from <evgenyz@gmail.com>) id 1NyfCP-0006NR-S2
+	for grub-devel@gnu.org; Mon, 05 Apr 2010 01:50:15 -0400
+Received: from mail-fx0-f227.google.com ([209.85.220.227]:53907)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <richardvoigt@gmail.com>) id 1NyXaG-0004ax-NZ
-	for grub-devel@gnu.org; Sun, 04 Apr 2010 17:42:20 -0400
-Received: by vws4 with SMTP id 4so1914039vws.0
-	for <grub-devel@gnu.org>; Sun, 04 Apr 2010 14:42:19 -0700 (PDT)
+	(envelope-from <evgenyz@gmail.com>) id 1NyfCP-0006NH-NG
+	for grub-devel@gnu.org; Mon, 05 Apr 2010 01:50:13 -0400
+Received: by fxm27 with SMTP id 27so659218fxm.8
+	for <grub-devel@gnu.org>; Sun, 04 Apr 2010 22:50:11 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:received:message-id:subject:from:to:content-type;
-	bh=z5vMYIu9FdOSKRsl++Fgyely/SWJaLRUnQqMwpzEXMs=;
-	b=MJHZS4FsCs72+6fdUArkAVyGFvFGZewq6zN/UKbWm1cbZnuSQB0fKmQCN8JVBxdVwL
-	lX72NLn5q6ugXJCt8ZXV5IoecYqGv/a31sSZpHzZEOpVwasSSeoxk6QT70acWs3hp/Ad
-	/n5lFH//+s0CtJW+h4/46eTuVrzyrURCtnbII=
+	h=domainkey-signature:received:received:subject:from:to:in-reply-to
+	:references:content-type:date:message-id:mime-version:x-mailer
+	:content-transfer-encoding;
+	bh=03/BQgv8ObBs0/YoOkzlUhljZZPVftL7akj3p3pLDvQ=;
+	b=P2Rqzy+KLG3c7ST7gmUQOXkXYxgEElASGtbx7i55mBVbvOu8YfZ7MqBd+nOaqCZsod
+	9z/+EREzlqU++wtSoa9a5UlIId4eSCuqnMy1kybiArcO2RqeKjmCXeJ7NW+g5neo8VQw
+	4OCnMTUciVGTElL7xLN2R4C4txEN8qE3ItG20=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=rw/VDqYFZCHM1BtHqxdzY1vBVIFD7w5XTk8eOTjwKn0Fl2rTkMd07CUkqRV4hnbdPV
-	RCb8W3xT/KzJA35KDByFEcgUOXaB/qQtVlhtY9e8Zr5MIvoAq4Wqs3/D+d6sZugXmo23
-	TpZBwfJgFSkmuYGe1MRnYlLxFhmxZO6s9w6js=
-MIME-Version: 1.0
-Received: by 10.220.124.42 with HTTP; Sun, 4 Apr 2010 14:42:19 -0700 (PDT)
-In-Reply-To: <x2yb1ebdcad1004040057r5563b731k826da5abcdc12f2b@mail.gmail.com>
-References: <b1ebdcad1003282019y48cede03u97a40b6ade1009e4@mail.gmail.com>
-	<4BB73D72.6080806@gmail.com>
-	<x2yb1ebdcad1004040057r5563b731k826da5abcdc12f2b@mail.gmail.com>
-Date: Sun, 4 Apr 2010 16:42:19 -0500
-Received: by 10.220.126.166 with SMTP id c38mr2188101vcs.49.1270417339310; 
-	Sun, 04 Apr 2010 14:42:19 -0700 (PDT)
-Message-ID: <m2r2e59e6971004041442va78721cbwd0a76bdb56812469@mail.gmail.com>
-From: "richardvoigt@gmail.com" <richardvoigt@gmail.com>
+	h=subject:from:to:in-reply-to:references:content-type:date:message-id
+	:mime-version:x-mailer:content-transfer-encoding;
+	b=gdimAhJfzVx+T8JUxY9hGm0XpNrY3x+cUCFpwYjKc0ys4j0WGk4zrZtwrsg4SRSs1M
+	Sw7Jk8KrfODNgEsL572I3K/UXCDpCxGUTZ/2dgTiGCOUAOZJlPOM99Foy/PVyd0BgY/2
+	Low/RdL/0yqWzqWGaB+aiPmImY3VTDAT0xhZ4=
+Received: by 10.87.13.6 with SMTP id q6mr7207219fgi.19.1270446609904;
+	Sun, 04 Apr 2010 22:50:09 -0700 (PDT)
+Received: from [78.140.16.69] (main-nat.tomgate.net [88.204.14.4])
+	by mx.google.com with ESMTPS id 4sm15474572fge.28.2010.04.04.22.50.07
+	(version=SSLv3 cipher=RC4-MD5); Sun, 04 Apr 2010 22:50:08 -0700 (PDT)
+From: Evgeny Kolesnikov <evgenyz@gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
+In-Reply-To: <4BB65231.10205@gmail.com>
+References: <1267019540.8797.9.camel@EK>  <4BB65231.10205@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Date: Mon, 05 Apr 2010 12:50:06 +0700
+Message-ID: <1270446606.2581.41.camel@EK>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.28.1 
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Multiboot2 Suggestions
+Subject: Re: [PATCH] Font antialiasing v2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,58 +59,80 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 04 Apr 2010 21:42:24 -0000
+X-List-Received-Date: Mon, 05 Apr 2010 05:50:17 -0000
 
->>> 8) Any RAM that is not immediately usable by the OS should not be
->>> reported as "usable RAM" in the memory map. An example of this is the
->>> "ACPI reclaimable" area (which is RAM that isn't usable until the OS
->>> has finished using the ACPI tables). RAM used to store the multi-boot
->>> information, RAM used to store the "kernel" and RAM used to store any
->>> modules should be treated in the same way. I suggest using "area type
->>> 0xFFFFFFFE = RAM used for multi-boot information" and "area type
->>> 0xFFFFFFFD = RAM used for kernel/modules". This makes it much easier
->>> to write a kernel's early initialisation code, because it can use RAM
->>> without worrying about trashing data that is needed by the kernel/OS
->>> later.
->>>
->> kernel should know itself what it asked bootloader to do. MBI now is a
->> single chunk. Further than that there are only elf section tag and
->> module tags which refer to external memory. I think it should be easily
->> trackable now.
->
-> Unfortunately a lot of OSs are written by C programmers who do the
-> absolute minimum to setup paging in a small piece of startup code
-> written in assembly, before jumping to their "main()". This means they
-> allocate RAM for page tables, etc before they've parsed or checked
-> anything; usually by searching the memory map for the first "usable"
-> area and using the first pages of that area.
->
-> Unfortunately I'm often the person that needs to explain to them that
-> "usable" doesn't mean usable; and that their code only works by
-> accident (and their initialisation code could overwrite things needed
-> by the OS later if it's booted by a different multi-boot compliant
-> boot loader; including future versions of GRUB and not excluding
-> non-GRUB boot loaders); and that the only memory they can safely use
-> before determining what is usable and what isn't is the space in their
-> ".bss", which usually happens to be linked to a virtual address (e.g.
-> above 0xC00000000) and not the address it's actually loaded at.The
-> other alternative is for the initialisation code to copy everything
-> from the "usable" areas into their ".bss" so that they can assume that
-> "usable" means usable (but there's no maximum size for the multi-boot
-> information and no way to know how big "big enough" is, and this won't
-> work if there's any extra modules).
->
-> Basically, regardless of how the OS handles the problem, the "small
-> piece of startup code written in assembly" ends up being an ugly mess.
->
-> If multi-boot guaranteed that "usable" actually did mean usable then
-> the problem goes away. Alternatively you could rename it, so that
-> "type 1 = potentially usable maybe" so that beginners realise they're
-> screwed before they write their dodgy code... ;-)
+On Fri, 2010-04-02 at 22:23 +0200, Vladimir 'φ-coder/phcoder' Serbinenko
+wrote:
 
-This does sound like there ought to be different codes for "usable -
-unused" vs "usable - valid".  I think the original objection may have
-been to enumerating all the different kinds of "usable - valid"
-regions which could snowball into a very large number of IDs.
+> -	for (j = font_info->ranges[i * 2]; j <= font_info->ranges[i * 2 + 1];
+> -	     j++)
+> -	  add_char (font_info, face, j);
+> +	      for (j = font_info->ranges[i * 2]; j <= font_info->ranges[i * 2 + 1]; j++)
+> +	        add_char (font_info, face, j);
+> 
+> Can you fix the style of your patch to avoid hunks like these? (Hint:
+> GNU indent)
+
+Most of sources related to font functionality contains awful mix of
+spaces and tabs. Should I fix this? Strictly use spaces everywhere? 
+
+> -  glyph_bitmap.mode_info.blit_format = GRUB_VIDEO_BLIT_FORMAT_1BIT_PACKED;
+> -  glyph_bitmap.mode_info.bpp = 1;
+> -
+> -  /* Really 1 bit per pixel.  */
+> -  glyph_bitmap.mode_info.bytes_per_pixel = 0;
+> -
+> These bits need to be filled even if blit_format is set
+
+OK. 
+
+> +#define FONT_FORMAT_STORAGE_PACK_MASK 0x0F
+> +#define FONT_FORMAT_STORAGE_PACKED 1
+> +#define FONT_FORMAT_STORAGE_DEPTH_MASK 0xF0
+> +#define FONT_FORMAT_STORAGE_1BIT 0
+> +#define FONT_FORMAT_STORAGE_8BIT_GRAY 32
+> Using entire byte for this is quite a waste. It's better to use 2 or 3 last bit as STORAGE_FORMAT
+
+This byte is already wasted with packed/unpacked bit. 
+3 bits actually, others as reserved. And I used reserved ones.
+See http://grub.gibibit.com/New_font_format (PFF2 spec, CHIX, item 2).
+
+> Also I doubt usefulness of a font in which only some glyphs are anti-aliased. Perhaps we could move antialiasing flags to file header and shave off few bytes?
+
+Yes this makes sense. I.e. substitution glyph for unknown symbol 
+have no AA. Also frames and other geometry can benefit from this.
+Anyway this byte is already wasted in original spec.
+
+Moreover I thinking about transparent gz or xz reader for font
+file. This will drastically reduce the size.
+
+> Another point is that although storage_flags are present since some time trying to use antialised fonts in older grub will result in garbage. I prefer to put PFF3 signature if any flag is used. It will also allow more freedom it fields specification,
+
+Well, generally I agree. This will be more evident in case of troubles.
+
+> +  fgcolor = grub_video_fb_map_rgba (src->mode_info->fg_red,
+> +				    src->mode_info->fg_green,
+> +				    src->mode_info->fg_blue,
+> +				    src->mode_info->fg_alpha);
+> background color isn't handled correctly (it's not always transparent)
+> +  grub_uint8_t fa, a;
+
+Actually it always 0x00000000. See grub_font_draw_glyph: 
+there is only FG color in declaration.
+
+Moreover I don't think that bg color is useful because
+we handle alpha channel correctly for fg and mask itself,
+so anyone can blit glyph onto everything he want.
+
+Also filling rectangle with color below text and then
+rendering only fg mask will be way more fast.
+
+But if you insist we should fix grub_font_draw_glyph and all
+it's callers at first place. How exactly?
+
+> Please avoid mixing declarations and code
+
+OK.
+
 
 
