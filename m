@@ -1,37 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Nz6vm-0000iA-OV
-	for mharc-grub-devel@gnu.org; Tue, 06 Apr 2010 07:26:54 -0400
+	id 1Nz74V-0003yr-0t
+	for mharc-grub-devel@gnu.org; Tue, 06 Apr 2010 07:35:55 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Nz6vk-0000hn-QP
-	for grub-devel@gnu.org; Tue, 06 Apr 2010 07:26:52 -0400
-Received: from [140.186.70.92] (port=36253 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Nz6vj-0000hP-EW
-	for grub-devel@gnu.org; Tue, 06 Apr 2010 07:26:52 -0400
+	id 1Nz74T-0003xh-6M
+	for grub-devel@gnu.org; Tue, 06 Apr 2010 07:35:53 -0400
+Received: from [140.186.70.92] (port=33571 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Nz74R-0003wa-E7
+	for grub-devel@gnu.org; Tue, 06 Apr 2010 07:35:52 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <scdbackup@gmx.net>) id 1Nz6vi-0006p3-48
-	for grub-devel@gnu.org; Tue, 06 Apr 2010 07:26:51 -0400
-Received: from mail.gmx.net ([213.165.64.20]:52592)
-	by eggs.gnu.org with smtp (Exim 4.69)
-	(envelope-from <scdbackup@gmx.net>) id 1Nz6vh-0006of-Mo
-	for grub-devel@gnu.org; Tue, 06 Apr 2010 07:26:50 -0400
-Received: (qmail invoked by alias); 06 Apr 2010 11:26:46 -0000
-Received: from 165.126.46.212.adsl.ncore.de (HELO 192.168.2.69)
-	[212.46.126.165]
-	by mail.gmx.net (mp053) with SMTP; 06 Apr 2010 13:26:46 +0200
-X-Authenticated: #2145628
-X-Provags-ID: V01U2FsdGVkX19aweBfTYVahfDlgNRy0W8R79kGMFbGthYW6/3ljX
-	orJfOYmLp8fEvO
-Date: Tue, 06 Apr 2010 13:26:00 +0200
-From: "Thomas Schmitt" <scdbackup@gmx.net>
-To: grub-devel@gnu.org
-References: <4BB74D95.2020002@gmail.com>
-In-Reply-To: <4BB74D95.2020002@gmail.com>
-Message-Id: <105894334819100@192.168.2.69>
-X-Y-GMX-Trusted: 0
-X-FuHaFi: 0.55000000000000004
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: How to prepare an ISO 9660 CD for booting via GRUB ?
+	(envelope-from <bvk.groups@gmail.com>) id 1Nz74N-0007pj-0I
+	for grub-devel@gnu.org; Tue, 06 Apr 2010 07:35:51 -0400
+Received: from mail-pz0-f184.google.com ([209.85.222.184]:46048)
+	by eggs.gnu.org with esmtp (Exim 4.69)
+	(envelope-from <bvk.groups@gmail.com>) id 1Nz74M-0007pX-N8
+	for grub-devel@gnu.org; Tue, 06 Apr 2010 07:35:46 -0400
+Received: by pzk14 with SMTP id 14so34084pzk.14
+	for <grub-devel@gnu.org>; Tue, 06 Apr 2010 04:35:45 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:date:received:message-id
+	:subject:from:to:content-type;
+	bh=JlIaO0hSk9elWWBHRrwyxIh7PNLtV1IzYSYFSh8fg5k=;
+	b=f85LD/fssid4ZmwC3NIHKKTYasdbt7ClL4HjXaJcFnbIH9ruYWcMCiQljWjhkjmJHb
+	+/nhMWBBxkFTrXn0J7HbYf3A7ZUiTMIVG5m8LWKyqcUIdZ9MQQMPdSrvcjFtVg2/oMlN
+	v6cuQu04MQgG0Hd58LlrBrnTxBtne77ZjxyLQ=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	b=Kp3JWMrlngVOkOitI2JrkUyrmnP1a96XkRA+A4m27XvHssNdER1cApZ36GJ7hUwVFC
+	eLKCNxvJUN1u8t5d/pH3B8X1rS4AvaaISWtX+VfLbfKgdhQcrrtuheS/SUuuuxTovBXz
+	lYQA9wDao4CE0CMDzp3z+YNlTlSSqQtMpWR8I=
+MIME-Version: 1.0
+Received: by 10.142.186.8 with HTTP; Tue, 6 Apr 2010 04:35:45 -0700 (PDT)
+Date: Tue, 6 Apr 2010 17:05:45 +0530
+Received: by 10.143.194.3 with SMTP id w3mr2405378wfp.259.1270553745626; Tue, 
+	06 Apr 2010 04:35:45 -0700 (PDT)
+Message-ID: <s2ud019d53c1004060435g2f8a7eb2rfc0fbea41088d745@mail.gmail.com>
+From: BVK Chaitanya <bvk.groups@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: multipart/mixed; boundary=000e0cd482c4ad165404838fd85a
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: [PATCH] Fix for FreeBSD build
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,108 +51,127 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 06 Apr 2010 11:26:53 -0000
+X-List-Received-Date: Tue, 06 Apr 2010 11:35:53 -0000
 
-Hi,
+--000e0cd482c4ad165404838fd85a
+Content-Type: text/plain; charset=ISO-8859-1
 
-i have roughly implemented the missing options
-of grub-mkisofs in xorriso and am now comparing
-the results.
-
-The ISO image by xorriso boots from CD and from
-USB stick. Are there other media types which
-would impose a further challenge ?
-
-If so: are there testers who would be willing
-to try my ISO image (1.9 MB) on such media ?
+Hi
 
 
-------------------------------------------------
-
-It seems that grub-mkisofs does not comply much
-to the partition table prescription given by
-Vladimir.
-
-The image made by grub-mkisofs has 1550336 bytes
-= 757 * 2048 , 3028 * 512.
-It bears as partition table:
-
-0000660                                    0080
-0000700 0000 00cd 0000 0001 0000 ffff ffff 0000
-0000720 0000 0000 0000 0000 0000 0000 0000 0000
-*
-0000760 0000 0000 0000 0000 0000 0000 0000 aa55
-
-(od -x regrettably produces big-endian 16 bit.
- One has to swap:  00cd  is actually  cd 00 .)
+Below patch fixes build failure on FreeBSD.  FreeBSD ships with very
+old version of flex (in /usr/bin), which is now obsolete.  This patch
+adds a configure time check for flex version to be >= 2.5.35.  FreeBSD
+users can build GRUB by specifying LEX=/usr/local/bin/flex to
+configure command line (similar to CFLAGS, etc) for building with more
+recent flex.
 
 
-The xorriso image is currently a bit larger
-(see below).
+-- 
+bvk.chaitanya
 
-1966080 bytes
-= 960 * 2048 , 3840 * 2048
-xorriso -toc reports:
-ISO session  :   1 ,        32 ,       754s , ISOIMAGE
+--000e0cd482c4ad165404838fd85a
+Content-Type: text/plain; charset=US-ASCII; name="freebsd-fixes.patch.txt"
+Content-Disposition: attachment; filename="freebsd-fixes.patch.txt"
+Content-Transfer-Encoding: base64
+X-Attachment-Id: f_g7omrna10
 
-Partition table:
-
-Image size is 32 + 754 = 786 * 2048 = 3144 * 512
-= 0x0C48
-I insert 0x00000C47 as end LBA (= 0c47 0000).
-End C/H/S is c0,h49,s57 (= 31xx 0039).
-
-0000660                                    0080
-0000700 0002 31cd 0039 0001 0000 0c47 0000 0000
-0000720 0000 0000 0000 0000 0000 0000 0000 0000
-*
-0000760 0000 0000 0000 0000 0000 0000 0000 aa55
-
-Vladimir: does that look ok for you ?
-Is 0x0C47 correct to depict image size 0x0C48 ?
-Is my C/H/S computation ok ?
-(I understand Wikipedia that way, but am not
-sure.)
-
--------------------------------------------------
-
-xorriso produces a larger image because of 64 kB
-multi-session preparations, of 300 kB end padding
-and of padding to full 32 kB blocks.
-Most of this overhead can already be prevented.
-I will see whether i can strip the output to
-its net size of 754 sectors.
-
-Nevertheless, neither the image of grub-mkisofs
-nor of xorriso fit on a vanilla floppy disk.
- 
-Is it worth to sacrifice multi-session history
-capabilities in order to save 64 kB ?
-(If i do not duplicate the ISO superblock then
- i cannot mount older sessions of a multi-session
- ISO image.)
-
-
-------------------------------------------------
-
-Compatibility question:
-
-Is the help text of grub-mkisofs
-  --protective-msdos-label    Patch a protective DOS-style label in the image
-essential to any frontend of grub-mkisofs ?
-
-I would prefer to print something more neutral.
-Like:
-  --protective-msdos-label    Patch System Area by partition table
-Any DOS connotation should be obvious by the
-option name already.
-
--------------------------------------------------
-
-
-Have a nice day :)
-
-Thomas
-
+IyBCYXphYXIgbWVyZ2UgZGlyZWN0aXZlIGZvcm1hdCAyIChCYXphYXIgMC45MCkKIyByZXZpc2lv
+bl9pZDogYnZrLmdyb3Vwc0BnbWFpbC5jb20tMjAxMDA0MDYwOTA5MTEtNzNyOHBzbmR0eWdpdmgz
+MQojIHRhcmdldF9icmFuY2g6IC4uL21haW5saW5lLwojIHRlc3RhbWVudF9zaGExOiAxN2M1M2Ni
+MzJiMmFkYTQyN2UxNDczZjg5ZWE2ZmZhNWFiODZkNjFkCiMgdGltZXN0YW1wOiAyMDEwLTA0LTA2
+IDE0OjM5OjMyICswNTMwCiMgYmFzZV9yZXZpc2lvbl9pZDogYnZrLmdyb3Vwc0BnbWFpbC5jb20t
+MjAxMDA0MDUxOTQ3MzItXAojICAgYjBwMzRmMmwxaW45a2pobgojIAojIEJlZ2luIHBhdGNoCj09
+PSBtb2RpZmllZCBmaWxlICdjb25mL2NvbW1vbi5ybWsnCi0tLSBjb25mL2NvbW1vbi5ybWsJMjAx
+MC0wMy0yOCAyMDoyMDozMiArMDAwMAorKysgY29uZi9jb21tb24ucm1rCTIwMTAtMDQtMDYgMDk6
+MDk6MTEgKzAwMDAKQEAgLTY1Myw3ICs2NTMsNyBAQAogIyBGb3Igc2gubW9kLgogc2hfbW9kX1NP
+VVJDRVMgPSBzY3JpcHQvbWFpbi5jIHNjcmlwdC9zY3JpcHQuYyBzY3JpcHQvZXhlY3V0ZS5jIFwK
+IAlzY3JpcHQvZnVuY3Rpb24uYyBzY3JpcHQvbGV4ZXIuYyBncnViX3NjcmlwdC50YWIuYyBncnVi
+X3NjcmlwdC55eS5jCi1zaF9tb2RfQ0ZMQUdTID0gJChDT01NT05fQ0ZMQUdTKSAkKFBPU0lYX0NG
+TEFHUykKK3NoX21vZF9DRkxBR1MgPSAkKENPTU1PTl9DRkxBR1MpICQoUE9TSVhfQ0ZMQUdTKSAt
+V25vLWVycm9yCiBzaF9tb2RfTERGTEFHUyA9ICQoQ09NTU9OX0xERkxBR1MpCiAKIGlmbmVxICgs
+ICQoRk9OVF9TT1VSQ0UpKQoKPT09IG1vZGlmaWVkIGZpbGUgJ2NvbmZpZ3VyZS5hYycKLS0tIGNv
+bmZpZ3VyZS5hYwkyMDEwLTAzLTE0IDE2OjUwOjU1ICswMDAwCisrKyBjb25maWd1cmUuYWMJMjAx
+MC0wNC0wNiAwOTowOToxMSArMDAwMApAQCAtMTcwLDExICsxNzAsNiBAQAogICBBQ19NU0dfRVJS
+T1IoW2NtcCBpcyBub3QgZm91bmRdKQogZmkKIAotQUNfQ0hFQ0tfUFJPR1MoW0xFWF0sIFtmbGV4
+XSkKLWlmIHRlc3QgIngkTEVYIiA9IHg7IHRoZW4KLSAgQUNfTVNHX0VSUk9SKFtmbGV4IGlzIG5v
+dCBmb3VuZF0pCi1maQotCiBBQ19DSEVDS19QUk9HUyhbWUFDQ10sIFtiaXNvbl0pCiBpZiB0ZXN0
+ICJ4JFlBQ0MiID0geDsgdGhlbgogICBBQ19NU0dfRVJST1IoW2Jpc29uIGlzIG5vdCBmb3VuZF0p
+CkBAIC0xODgsMTAgKzE4MywyMyBAQAogZG9uZQogCiBBQ19QUk9HX0lOU1RBTEwKK0FDX1BST0df
+U0VECiBBQ19QUk9HX0FXSworQUNfUFJPR19MRVgKIEFDX1BST0dfTUFLRV9TRVQKIEFDX1BST0df
+TUtESVJfUAogCitpZiB0ZXN0ICJ4JExFWCIgPSB4OyB0aGVuCisgIEFDX01TR19FUlJPUihbZmxl
+eCBpcyBub3QgZm91bmRdKQorZWxzZQorICB2ZXJzaW9uPWAkTEVYIC0tdmVyc2lvbiAyPi9kZXYv
+bnVsbCB8ICRTRUQgLWUgJ3MvZmxleC8vJyAtZSAncy92ZXJzaW9uLy8nIHwgJEFXSyAtRiAiLiIg
+J3sgcHJpbnRmICIlZCIsICQxICogMTAwMDAgKyAkMiAqIDEwMCArICQzO30nYAorICBpZiB0ZXN0
+IC1uICIkdmVyc2lvbiIgLWEgIiR2ZXJzaW9uIiAtZ2UgMjA1MzU7IHRoZW4KKyAgICA6CisgIGVs
+c2UKKyAgICBBQ19NU0dfRVJST1IoW2ZsZXggaXMgdG9vIG9sZC4gR1JVQiByZXF1aXJlcyAyLjUu
+MzUgb3IgYWJvdmVdKQorICBmaQorZmkKKwogIyBUaGVzZSBhcmUgbm90IGEgIm11c3QiLgogQUNf
+UEFUSF9QUk9HKFJVQlksIHJ1YnkpCiBBQ19QQVRIX1BST0coTUFLRUlORk8sIG1ha2VpbmZvKQoK
+PT09IG1vZGlmaWVkIGZpbGUgJ3NjcmlwdC95eWxleC5sJwotLS0gc2NyaXB0L3l5bGV4LmwJMjAx
+MC0wMy0yOCAyMDoyMDozMiArMDAwMAorKysgc2NyaXB0L3l5bGV4LmwJMjAxMC0wNC0wNiAwOTow
+OToxMSArMDAwMApAQCAtODYsMTIgKzg2LDYgQEAKICNkZWZpbmUgZXhpdCguLi4pCiAjZW5kaWYK
+IAotI3ByYWdtYSBHQ0MgZGlhZ25vc3RpYyB3YXJuaW5nICItV3VudXNlZC12YXJpYWJsZSIKLSNw
+cmFnbWEgR0NDIGRpYWdub3N0aWMgd2FybmluZyAiLVd1bnVzZWQtZnVuY3Rpb24iCi0jcHJhZ21h
+IEdDQyBkaWFnbm9zdGljIHdhcm5pbmcgIi1XdW51c2VkLXBhcmFtZXRlciIKLSNwcmFnbWEgR0ND
+IGRpYWdub3N0aWMgd2FybmluZyAiLVdzdHJpY3QtcHJvdG90eXBlcyIKLSNwcmFnbWEgR0NDIGRp
+YWdub3N0aWMgd2FybmluZyAiLVdtaXNzaW5nLXByb3RvdHlwZXMiCi0KIH0KIAogJW9wdGlvbiBl
+Y3MKCiMgQmVnaW4gYnVuZGxlCkl5QkNZWHBoWVhJZ2NtVjJhWE5wYjI0Z1luVnVaR3hsSUhZMENp
+TUtRbHBvT1RGQldTWlRXZFNYVkJFQUJ2M2ZnRUFRVnYvLy8zK3YKMzhyLy8vLytZQXB2bnF6N3Jq
+QUFCUlFuTjN1N3lQUUUzWTZwWFlPRWtrSk5nS2FKN1U5VEpreW50VXdUMU1JOUQxR28yb0dHVTJr
+dwowR3BOUTlSbzBCb0FhQUdJQUhsRElBQURRQTQwWk1qQ01RRENhREFKb05BeVpOR1RJWVFHRWlT
+YUNOS2ZxYklrL1ZOcVlua2dhRFFBCkdFQUFEUUJGUkl5UFNwNEV6Vk5oSHFNRlBSTlBVRDFESUFO
+QUFBRWtnQ0FJMHlFeEFJTlJHaG9BeU5HZ0FaUFVKeDQvTnA1dG0zZlMKeFpJcSszUFlPK0s5SU5H
+emZzYytTa0RpL2hkSCtteFhKenhqSUY1MGdPSHRLdTVCNXNwTWxGcm1FcGF2Sk0wM1lyT1lXWlBh
+VDR6bgpKcGcwN0duc0tJak0veCs3N1Y5SHNRYlAxUFVYL1JmU2NRMlR1TVN1RFlhQTFxeWRac1hX
+Z3VPY2hIdlJZaGdOcGpUWVp1SFlGMWFjCklyQkRtK0luNVNnbnJ0MUhlRXUrRG9SWWt3b3RiWCtJ
+MTRtU3QzSjVhY21TSFJiUktRN0h2QnlxL1hpSDlPTHRmTGFWSmVpV2oxQzUKZHNFRUR4b2xSVDlM
+Y3I2SjFXNUJzOEtjSTUxRExKTW5jT1kxRlMwcUVwcERZd1lNRHVCNFBqdks3SDJrTlRzUWF6N25G
+VUVuakZRbApRbVZDT0V0eXAzMlZTZUJBNllLYjNMRnpyNVFpWm1BOUo4Q1AxeFErZm8wQVZVeThq
+MmJvYkM5dXAvc1NScWxNQm00aUtoY3ZpRVE1CjRHa0pCV2RRbGc2QW1Fa0ZzeUI2R3NUVzZLbkJn
+c3hyeVM0aEdnUUxiUWtXcTlid1JuSk5EMnFvaUlodUZiWmJISXU0djRuS1o0dDgKNGEycUdaNERN
+Q0lZS29LVEVSS1Vwa0lZdzdMRWtWbWdSTUxJQUZTVDZEN3hLakdnaFcwUU0xQ0xJOGZyaWtJdnFs
+a1Z2RUp6bXJ6dQpIUkJGQ0phSXY4TEFWQkVoRFRFdDF0RURpWkdCT2hKWnFvTTRHYjVFYmJQblh5
+RWRpTnZmSXlmZHNDYzF6SHdUSU1tcFFJaUtPV29TCmtsVUFXc0hsbEJGd0hCMTUrY044N1FSTDNQ
+U0hCUUxpNEd2blRiU09tMTNNSlgxRVpaa1B5cTdRZThUbHlRc2F5ajhnOUEzaEdSUVIKZTY0ZzdW
+V1NFWTN0TXVrSW9TR2tWa2pqMDBrZStKcUllWHNyRmM0T1FhM0VhQWFJcVIyYzVTdUltdVRSS25L
+RnVsSDQyVmVjRjFESwpaaDBIT1lxUHNSSGdJU1lnUkhGdXhkZFoxZVQ0bXVwSVJaU3ZWYVRsVHJH
+aFVNc2t1OUp4Wnh6THhFRERuSklLaVZpazZmYnV2d3B6Ckx4d3lxbnJrcWJpMjU0NFJzSXZ2TGZj
+Z2pyd09CQzFRTUdOQW1PRVRLbmV1MU9RaTZlNmZZdEViQmRGbHpPU1dKdUx0cFhwRkhFT2kKM0ZU
+aGdZbE03ODdtTUJFQkRGOW1vUWVMS1NRaHlGSmxDK3NvUU4xS01Sd3RnbFFvK0JQSmhsT3dScUow
+UzZtVXJsYmV4TWxlWVM0bwpybklGYWd0Zno1M3c0RWR5M0hnTnBoaXcwV2FKQUN2RitHSm5mZGFR
+SUpJY01ycnpKK2FOV0JzRTVPSTJrcFpQRVF0aGRpazdCUEhUCkxubGcvUWFJMkpGMllpeTBRNGdX
+M1BxWGJxRmxzSldNYTNDTEdUVnVuREJ1NmRLYTFXcE1ZakNWQ2tvRVc1SElyd1pQTUkwNXJvWEsK
+NWE3OXBZNDc3N2NERXl5RFlOaEY5bFMwMjNaMWcwandFUmVteWJBS21YQ0FqRXZjYVppR3NMMXJr
+d2k4bVoweW9rN0RqcE41RXR0SQpFRzBDeENqQXh5S0dkU1JnWndXNUpkaEU4cG1MdVVaMjRVTm90
+Qm94ZDlaVTlxcktTRVV6MEY0eW0rcTZnbzNlZ2hvN3Rpb1M0QTh1CjRMS3VTeWdRa1dtQ2lZblFS
+OEVvaUs2NEZ0WWp4RmVicmNpZ2hoNDRFVHFJakpSVy9HQTlPWlEwMUhrSHhlR3hvRUVNRnNTeTBu
+aHUKc0s2RHlKUWJSeEZpNm9qVldpUDJYMzBCeUNZTVdCQklIWWcyalNDUVlBNENWQVNRUUVJVTBR
+RlFPYUNvU3FtREN3N0c2YmEwaDYwRApETHZoZWlGaW5mRFkwNU1hWU53cTF3b2N5dUJWdUlZRWlP
+aVV6ckV0TDB6TXlHR1pBd3dWbUVQRDBYUDRCSUQ0YTMxREl0OHNreUxDCjRzNmhIaG9sQ2FUL0R2
+TmVZYUZkd0NmM1BQdUg1bUVYSSsrQzBtT1A0S0E5Uk16RzRaUXVWaFVPOXRZd3d1S2xMOTRxMEh2
+Njc3aUMKMHgyT3NMVVlNSUs5V2lFd2xidUpEMUFKYXdlSUh3SUFnSXVBN29HS01BeEZiQkFaNWtL
+Y0ttVUNFZ29SRU9wK0xIbFFkUldXbnVuOApXVFgrMXFpYU15cThGWWwxSkFyZ1c4MkZIaUVnZzRO
+K1lrZldJcWc0L055OEUyZkRrT043enMwSFI3S0hicWI4OGNOM1Zvb3lrKzd1CjJsbzhsWlFGbk1J
+MXk1U3djSVpBNEFaRUJCQU5Semh5QUt0V3NXYlFTTUkwR0J3Rnh0MVRMQXZaODRqYTJtckZUekVR
+dlBIVFlzS2IKTlc3aWZaREcwY2F2OGd2djdnaGJBR0R6UjZpQlVEcDBaREpsWDFKaDk2ODNkbWdI
+TFkwVU9FTmNnY2J4RFZRdXc4TjY3cENUKzdzZApTOG84c09SQXM1bG5ETmJTcHpralVoeG5zRXZo
+eExnRStNc2hXRXhkVGFKQlBKOThLYVE3bGs3aU9kb01JbU56MmZackdEOUxyK1QxCnh4N2h4UXg2
+TVo5eFVlSHVSNzBSbXpJK0FNT0diN2RrYmhMTHVsS3d0TUlvMnk2MmVtbGlzbHB3ZEN2R2NDT3lJ
+T3NlSHNEd2RLRmEKaERtOGVEbzV0L0VJQWV2cHVYREJCc0NZU1lNK2ZJSEk1K0hoSkM4d3A1aElL
+QXdVVUVCMlFvQ1VBWlJYQTI2OE1kWEhkUVJQd1hqMQpKdDRrY2loNGtPdHBVSTBsUjUxSitWMVQ1
+MVFONWVRUVhXVldSZ2IwSFRyd0VleUhvZWp6Tzg5eDhpRUFmTjZIZ3d3UmNkWkc4M2hJClJnTHhS
+T1VxRS9nZy8wNkVVM0NjQW5KV0dvVFhHQWh2RFltdGNWbEtIbU95czRseHJNeXM0YlFlbXBzTVE1
+aEpoUUZPbzJJTEJHNEkKRjM0U1ZJRXpnV01TK2NObVZWMUJiQ0FLUkpSMkpaRGJRRVFhdUFLUkZv
+bmpTRVMrOEJrS0dTS1JDWVRhSkVLaGRUM21kazhyeUNEbApNNEJ6TjF2b0ZBV0FEWUpLMEFZRU5i
+Q3VvNFhNRUEzQ1NLUWtLbWxZQmtFSE5uUWtuR2w0Q1l6Z3ltbHk0S0NtRTBGeTZGYUlaZ0RtCklj
+bkFyVVRCNHQrb1NvbnNSaXJIS3NiWVRkZE51VVVMREFHRUVlZGlDZ0hHbkgwRzZDTjNaR3JsYzlB
+bFloUFRDRDRnOUluNVRHaUkKdEtHVVRaTURQY3MwSXB1N0FkMWxsQ0NRUm1Rb0NLWXhLY2s3WUNL
+S2JoTUZZbXlrVHVDWFJNbHc0WWlQZUlaRHhMTUxoSHQxRzBhZwprWjQ1aDZnOUJhZWVpNTRJYWph
+NXA1dzRMS0tUaVdoQ0dsWUF4dUhqQ3d0Q0tXUUhqMDFCdUdmTzB1bW0zY2k1Qm1CdEEwd2hHVU5i
+CkJtR1pOZUk2cE9TdEE0Q0dDb2w3MDIyWVIzMThBZ0kzQ0lnOUgwaUlCaURnd0RrSmFCSmJDSlFW
+QXQzaGdBK0ZvbFJDaXlGTUhyTVIKN0h6SnhqOUUxMUMraklTTUJIRTNHcWhNRkJMRSt3UGk1WkNK
+b0M5Q1J3VzVMeEpZU0pzdXJBUXRFUWVKZVJRT2doZ01Ba3JSR3E5QwozRnVOeVU1S0V4Z1lSNHIz
+RjNKRk9GQ1ExSmRVRVE9PQo=
+--000e0cd482c4ad165404838fd85a--
 
 
