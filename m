@@ -1,37 +1,58 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NzVzJ-0005ev-Ar
-	for mharc-grub-devel@gnu.org; Wed, 07 Apr 2010 10:12:13 -0400
+	id 1NzX4U-000508-Fr
+	for mharc-grub-devel@gnu.org; Wed, 07 Apr 2010 11:21:38 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NzVzH-0005eK-Kh
-	for grub-devel@gnu.org; Wed, 07 Apr 2010 10:12:11 -0400
-Received: from [140.186.70.92] (port=46260 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NzVzE-0005cX-I5
-	for grub-devel@gnu.org; Wed, 07 Apr 2010 10:12:11 -0400
+	id 1NzX4S-0004zL-OG
+	for grub-devel@gnu.org; Wed, 07 Apr 2010 11:21:36 -0400
+Received: from [140.186.70.92] (port=58551 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NzX4Q-0004xq-QG
+	for grub-devel@gnu.org; Wed, 07 Apr 2010 11:21:35 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <scdbackup@gmx.net>) id 1NzVzC-0003aa-Q3
-	for grub-devel@gnu.org; Wed, 07 Apr 2010 10:12:08 -0400
-Received: from mail.gmx.net ([213.165.64.20]:46470)
-	by eggs.gnu.org with smtp (Exim 4.69)
-	(envelope-from <scdbackup@gmx.net>) id 1NzVzC-0003a0-Ax
-	for grub-devel@gnu.org; Wed, 07 Apr 2010 10:12:06 -0400
-Received: (qmail invoked by alias); 07 Apr 2010 14:11:58 -0000
-Received: from 165.126.46.212.adsl.ncore.de (HELO 192.168.2.69)
-	[212.46.126.165]
-	by mail.gmx.net (mp005) with SMTP; 07 Apr 2010 16:11:58 +0200
-X-Authenticated: #2145628
-X-Provags-ID: V01U2FsdGVkX18FMvpI5aQFTrZyyVlvjTals5feVYYm0Q2/qqevc8
-	ebfnQ+b7IhYEbj
-Date: Wed, 07 Apr 2010 16:11:12 +0200
-From: "Thomas Schmitt" <scdbackup@gmx.net>
-To: grub-devel@gnu.org
-References: <4BBC7EC7.7010501@gmail.com>
-In-Reply-To: <4BBC7EC7.7010501@gmail.com>
-Message-Id: <105865055614914@192.168.2.69>
-X-Y-GMX-Trusted: 0
-X-FuHaFi: 0.53000000000000003
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: How to prepare an ISO 9660 CD for booting via GRUB ?
+	(envelope-from <phcoder@gmail.com>) id 1NzX4P-0004Fp-Gu
+	for grub-devel@gnu.org; Wed, 07 Apr 2010 11:21:34 -0400
+Received: from mail-bw0-f223.google.com ([209.85.218.223]:48200)
+	by eggs.gnu.org with esmtp (Exim 4.69)
+	(envelope-from <phcoder@gmail.com>) id 1NzX4P-0004Fh-9C
+	for grub-devel@gnu.org; Wed, 07 Apr 2010 11:21:33 -0400
+Received: by bwz23 with SMTP id 23so986164bwz.26
+	for <grub-devel@gnu.org>; Wed, 07 Apr 2010 08:21:32 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:cc:subject:references:in-reply-to
+	:x-enigmail-version:content-type;
+	bh=1X1oks9H8IU9qwErIDZm+6OmkrhKSJP2Ste9Sos50Ys=;
+	b=nvIhuh3tVjVInppR7rkovR70vmP02WwCtHgVslsfI2vK1RgL3crJX3v3kcpblQl7lr
+	UZI+TmxoZfn/AX3A/cOfXDFVtvauaKS/Gw/vYKEEeYLkmWSR2B0wZHV8tSgFL805M5GW
+	mdvedp0T57GfrJii1DMNeXMDBke+njmuLQRYs=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:cc:subject
+	:references:in-reply-to:x-enigmail-version:content-type;
+	b=VKWvxkB1zEDqrFFUKSidyuvP23BrYlioXRWnLkgh4G4BJaMfUwsZkZ/H8CqeAqcOlf
+	W3BNoFWl5hNvx5Oh2EUb4dteRq8IZtBEsq+78eamO4JB5t/ZyvyGmS+Hjlb/T7a5Q7iK
+	BZWDG7Hn2WIiKmhfjAreYN8pwuIBKyzYGdacw=
+Received: by 10.204.6.25 with SMTP id 25mr9192004bkx.135.1270653691986;
+	Wed, 07 Apr 2010 08:21:31 -0700 (PDT)
+Received: from debian.bg45.phnet (149-144.203-62.cust.bluewin.ch
+	[62.203.144.149])
+	by mx.google.com with ESMTPS id 15sm7326583bwz.4.2010.04.07.08.21.30
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Wed, 07 Apr 2010 08:21:31 -0700 (PDT)
+Message-ID: <4BBCA2F3.7020202@gmail.com>
+Date: Wed, 07 Apr 2010 17:21:23 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
+MIME-Version: 1.0
+To: The development of GNU GRUB <grub-devel@gnu.org>
+References: <k2jfa1ffe461004060637i8d6470d6wff26eb40433de382@mail.gmail.com>
+In-Reply-To: <k2jfa1ffe461004060637i8d6470d6wff26eb40433de382@mail.gmail.com>
+X-Enigmail-Version: 0.95.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig7B9947C59041BC4FBED570AB"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+Cc: ubuntu-users@lists.ubuntu.com
+Subject: Re: grub2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,71 +65,52 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 07 Apr 2010 14:12:12 -0000
+X-List-Received-Date: Wed, 07 Apr 2010 15:21:36 -0000
 
-Hi,
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig7B9947C59041BC4FBED570AB
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-> > Are there other media types [...] ?
-> Floppy. (supported for image sizes smaller than 1.44 MiB)
-> [...]
-> We probably need a way to choose a subset of modules for floppies
-
-If i squeeze out the overhead, then xorriso
-writes 754 * 2048 bytes rather than 757 * 2048
-by grub-mkisofs.
-
-At the end of grub-mkrescue i have now:
-
-  ## prog=grub-mkisofs
-  prog="xorriso -as mkisofs -no-emul-boot -no-pad"
-    
-  # This creates an image without multi-session/Blu-ray overhead
-  # by hiding the random access capability of the target file.
-  $prog ${grub_mkisofs_arguments} --protective-msdos-label -r ${iso9660_dir} ${source} | cat > ${output_image}
-
-
-(Possibly the 3 blocks difference comes from
- obsolete RockRidge "RR" entries written by
- mkisofs.)
-
-------------------------------------------------
-
-A first tarball is available with the necessary
-program enhancements:
-  http://www.gnu.org/software/xorriso/xorriso-0.5.3.tar.gz
-For overall info see
-  http://www.gnu.org/software/xorriso/xorriso_eng.html
-
-Build:
-  ./configure ; make
-Installation is not mandatory. One may use it
-by the absolute path of ./xorriso/xorriso .
-E.g.:
-  prog="/home/thomas/xorriso-0.5.3/xorriso/xorriso -as mkisofs -no-emul-boot -no-pad"
-
-There is still no support for option
-  --modification-date=
-and option -r is still ignored.
-(I will implement "reasonable Rock Ridge" soon.
- Although it is an odd thing.)
+ed ramani wrote:
+> Hi, I have a problem on my dual mode installation, win7 and ubuntu
+> 9.10. When I hibernate in win 7 the pc, after a few hours, boots
+> itself on automatically into the os selected. Is there a fix for this.
+> I have the latest SW and bios installed.
+>
+This mailing list isn't a support ML. Please use help-grub or IRC
+> Also, would it be possible, in a dual boot system, to use the win 7
+> boot loader instead of the ubuntu or grub loader.
+> -----------------------------------------------------------------------=
+-
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>  =20
 
 
-------------------------------------------------
-
-> > Is it worth to sacrifice multi-session history
-> > capabilities in order to save 64 kB ?
-> Perhaps as an option, not as default.
-
-It turned out that writing to a recognizable
-random-access file or block device brings an
-overhead of 64 kB to 126 kB.
-Normally not a problem with contemporary media.
-But if floppies are of interest ...
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
-Have a nice day :)
 
-Thomas
+--------------enig7B9947C59041BC4FBED570AB
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.10 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
+
+iF4EAREKAAYFAku8ovkACgkQNak7dOguQgnNIwD/XU2si7vxz+Og6PpHlQlla8/n
+CslR2dlKyPByrfPdoXoBAJyTQtAVyDNJzoQzCBtivp0YDGUibC/f6lCh2vcSgVog
+=89im
+-----END PGP SIGNATURE-----
+
+--------------enig7B9947C59041BC4FBED570AB--
 
 
