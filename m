@@ -1,47 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NzUpj-000332-SS
-	for mharc-grub-devel@gnu.org; Wed, 07 Apr 2010 08:58:15 -0400
+	id 1NzVzJ-0005ev-Ar
+	for mharc-grub-devel@gnu.org; Wed, 07 Apr 2010 10:12:13 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Nz8yi-00052F-Uj
-	for grub-devel@gnu.org; Tue, 06 Apr 2010 09:38:04 -0400
-Received: from [140.186.70.92] (port=59674 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Nz8yg-00051G-V2
-	for Grub-devel@gnu.org; Tue, 06 Apr 2010 09:38:04 -0400
+	id 1NzVzH-0005eK-Kh
+	for grub-devel@gnu.org; Wed, 07 Apr 2010 10:12:11 -0400
+Received: from [140.186.70.92] (port=46260 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NzVzE-0005cX-I5
+	for grub-devel@gnu.org; Wed, 07 Apr 2010 10:12:11 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <edramani@googlemail.com>) id 1Nz8yc-0007qN-4X
-	for Grub-devel@gnu.org; Tue, 06 Apr 2010 09:38:02 -0400
-Received: from mail-ew0-f214.google.com ([209.85.219.214]:39205)
-	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <edramani@googlemail.com>) id 1Nz8yb-0007q5-WD
-	for Grub-devel@gnu.org; Tue, 06 Apr 2010 09:37:58 -0400
-Received: by ewy6 with SMTP id 6so138900ewy.32
-	for <Grub-devel@gnu.org>; Tue, 06 Apr 2010 06:37:55 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=googlemail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:date:received:message-id
-	:subject:from:to:content-type;
-	bh=vnGPcr6sf5H0wqpmzhoQtd44HheIXOpTNg0uA5PBiow=;
-	b=JZs42RH3Dfgdt0xEuT3h0yzYOeweaT5+WnoCO7igZ9HHjudicpUyYRBpj2mrdh1Jpw
-	FULHv8Hl2WG/OmY/inW8rAlU4At8/U6n2w08Wr0Tmedm7sM7ziNFjjS+oGydz96QtaIh
-	ti/rXStNW9lkDUucvx7UTVlXi9UifgkrREXAk=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=googlemail.com; s=gamma;
-	h=mime-version:date:message-id:subject:from:to:content-type;
-	b=sPfROh4MUpBmEyzWcS6x1juHQWv8Pienymmz11xOV6f1+PmNZEh/4knFdswvThimIu
-	Ddv9aeHf6dSCdbqyESLWgJEPv30pphJ+mmlMXAi6pb5/QoR2Ie4BbUJHS6EtmtgyJq7L
-	XrRyW9oXSi9RTGz7GXQ+N4DRZVYBSGMI+b/lc=
-MIME-Version: 1.0
-Received: by 10.213.34.138 with HTTP; Tue, 6 Apr 2010 06:37:55 -0700 (PDT)
-Date: Tue, 6 Apr 2010 15:37:55 +0200
-Received: by 10.213.37.11 with SMTP id v11mr4144528ebd.60.1270561075804; Tue, 
-	06 Apr 2010 06:37:55 -0700 (PDT)
-Message-ID: <k2jfa1ffe461004060637i8d6470d6wff26eb40433de382@mail.gmail.com>
-From: ed ramani <edramani@googlemail.com>
-To: Grub-devel@gnu.org, ubuntu-users@lists.ubuntu.com
-Content-Type: multipart/alternative; boundary=00148530ad8396bfea0483918d22
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Mailman-Approved-At: Wed, 07 Apr 2010 08:58:13 -0400
-Cc: 
-Subject: grub2
+	(envelope-from <scdbackup@gmx.net>) id 1NzVzC-0003aa-Q3
+	for grub-devel@gnu.org; Wed, 07 Apr 2010 10:12:08 -0400
+Received: from mail.gmx.net ([213.165.64.20]:46470)
+	by eggs.gnu.org with smtp (Exim 4.69)
+	(envelope-from <scdbackup@gmx.net>) id 1NzVzC-0003a0-Ax
+	for grub-devel@gnu.org; Wed, 07 Apr 2010 10:12:06 -0400
+Received: (qmail invoked by alias); 07 Apr 2010 14:11:58 -0000
+Received: from 165.126.46.212.adsl.ncore.de (HELO 192.168.2.69)
+	[212.46.126.165]
+	by mail.gmx.net (mp005) with SMTP; 07 Apr 2010 16:11:58 +0200
+X-Authenticated: #2145628
+X-Provags-ID: V01U2FsdGVkX18FMvpI5aQFTrZyyVlvjTals5feVYYm0Q2/qqevc8
+	ebfnQ+b7IhYEbj
+Date: Wed, 07 Apr 2010 16:11:12 +0200
+From: "Thomas Schmitt" <scdbackup@gmx.net>
+To: grub-devel@gnu.org
+References: <4BBC7EC7.7010501@gmail.com>
+In-Reply-To: <4BBC7EC7.7010501@gmail.com>
+Message-Id: <105865055614914@192.168.2.69>
+X-Y-GMX-Trusted: 0
+X-FuHaFi: 0.53000000000000003
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: How to prepare an ISO 9660 CD for booting via GRUB ?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,25 +44,71 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 06 Apr 2010 13:38:05 -0000
+X-List-Received-Date: Wed, 07 Apr 2010 14:12:12 -0000
 
---00148530ad8396bfea0483918d22
-Content-Type: text/plain; charset=ISO-8859-1
+Hi,
 
-Hi, I have a problem on my dual mode installation, win7 and ubuntu 9.10.
-When I hibernate in win 7 the pc, after a few hours, boots itself on
-automatically into the os selected. Is there a fix for this. I have the
-latest SW and bios installed.
+> > Are there other media types [...] ?
+> Floppy. (supported for image sizes smaller than 1.44 MiB)
+> [...]
+> We probably need a way to choose a subset of modules for floppies
 
-Also, would it be possible, in a dual boot system, to use the win 7 boot
-loader instead of the ubuntu or grub loader.
+If i squeeze out the overhead, then xorriso
+writes 754 * 2048 bytes rather than 757 * 2048
+by grub-mkisofs.
 
---00148530ad8396bfea0483918d22
-Content-Type: text/html; charset=ISO-8859-1
+At the end of grub-mkrescue i have now:
 
-Hi, I have a problem on my dual mode installation, win7 and ubuntu 9.10. When I hibernate in win 7 the pc, after a few hours, boots itself on automatically into the os selected. Is there a fix for this. I have the latest SW and bios installed.<br>
-<br>Also, would it be possible, in a dual boot system, to use the win 7 boot loader instead of the ubuntu or grub loader.<br>
+  ## prog=grub-mkisofs
+  prog="xorriso -as mkisofs -no-emul-boot -no-pad"
+    
+  # This creates an image without multi-session/Blu-ray overhead
+  # by hiding the random access capability of the target file.
+  $prog ${grub_mkisofs_arguments} --protective-msdos-label -r ${iso9660_dir} ${source} | cat > ${output_image}
 
---00148530ad8396bfea0483918d22--
+
+(Possibly the 3 blocks difference comes from
+ obsolete RockRidge "RR" entries written by
+ mkisofs.)
+
+------------------------------------------------
+
+A first tarball is available with the necessary
+program enhancements:
+  http://www.gnu.org/software/xorriso/xorriso-0.5.3.tar.gz
+For overall info see
+  http://www.gnu.org/software/xorriso/xorriso_eng.html
+
+Build:
+  ./configure ; make
+Installation is not mandatory. One may use it
+by the absolute path of ./xorriso/xorriso .
+E.g.:
+  prog="/home/thomas/xorriso-0.5.3/xorriso/xorriso -as mkisofs -no-emul-boot -no-pad"
+
+There is still no support for option
+  --modification-date=
+and option -r is still ignored.
+(I will implement "reasonable Rock Ridge" soon.
+ Although it is an odd thing.)
+
+
+------------------------------------------------
+
+> > Is it worth to sacrifice multi-session history
+> > capabilities in order to save 64 kB ?
+> Perhaps as an option, not as default.
+
+It turned out that writing to a recognizable
+random-access file or block device brings an
+overhead of 64 kB to 126 kB.
+Normally not a problem with contemporary media.
+But if floppies are of interest ...
+
+
+Have a nice day :)
+
+Thomas
+
 
 
