@@ -1,49 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1NzpPc-0000Yq-1T
-	for mharc-grub-devel@gnu.org; Thu, 08 Apr 2010 06:56:40 -0400
+	id 1NzpQv-0001DB-Rz
+	for mharc-grub-devel@gnu.org; Thu, 08 Apr 2010 06:58:01 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1NzpPa-0000Xu-1n
-	for grub-devel@gnu.org; Thu, 08 Apr 2010 06:56:38 -0400
-Received: from [140.186.70.92] (port=49612 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1NzpPX-0000WP-Cu
-	for grub-devel@gnu.org; Thu, 08 Apr 2010 06:56:36 -0400
+	id 1NzpQu-0001Cm-Jd
+	for grub-devel@gnu.org; Thu, 08 Apr 2010 06:58:00 -0400
+Received: from [140.186.70.92] (port=49857 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1NzpQs-0001Bl-6T
+	for grub-devel@gnu.org; Thu, 08 Apr 2010 06:58:00 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <hramrach@gmail.com>) id 1NzpPU-0000U5-7K
-	for grub-devel@gnu.org; Thu, 08 Apr 2010 06:56:35 -0400
-Received: from mail-fx0-f212.google.com ([209.85.220.212]:48522)
+	(envelope-from <avarus@fastmail.fm>) id 1NzpQo-0000eG-Sd
+	for grub-devel@gnu.org; Thu, 08 Apr 2010 06:57:57 -0400
+Received: from out2.smtp.messagingengine.com ([66.111.4.26]:37350)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <hramrach@gmail.com>) id 1NzpPT-0000TZ-Tl
-	for grub-devel@gnu.org; Thu, 08 Apr 2010 06:56:32 -0400
-Received: by fxm4 with SMTP id 4so2018605fxm.26
-	for <grub-devel@gnu.org>; Thu, 08 Apr 2010 03:56:29 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:sender:received:from:date
-	:x-google-sender-auth:received:message-id:subject:to:content-type
-	:content-transfer-encoding;
-	bh=VYkGb/dgpwOe7Prfts8jWGc+3qsJg+YwiE52e40VBI0=;
-	b=hTj0nqSjigv3QgOmsf3GHdmzWrG/JgSOnKc7jVnjkSiR7QU+N8DIOYa2+cgdlRVPVg
-	/d4DUGqg14QoVse9roAvJ8wVhlMr5+P9HLbyGpE54Y/NUsXu9ItSh4XWpAFeeqboZJaK
-	x/ZTNpw23FU8I6IDNFeW2CKTRRkYx674na34M=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:sender:from:date:x-google-sender-auth:message-id
-	:subject:to:content-type:content-transfer-encoding;
-	b=l6lWqZyOC3J7WkJFs5hTKgim6JNlLlve5qFAsNywVw+0eG5oHgRnXZHxEfUweCZVwS
-	OtjM9PcWBLTVtxS6LrRLFlk1inXgG0UKgSoPdbbnBJTMIVafD80GUMCrXBdXOhnUb2Fm
-	XINcltvxAesqTDebWEe9VmMct+Vy4vauq+MwQ=
-MIME-Version: 1.0
-Sender: hramrach@gmail.com
-Received: by 10.239.182.198 with HTTP; Thu, 8 Apr 2010 03:56:09 -0700 (PDT)
-From: Michal Suchanek <hramrach@centrum.cz>
-Date: Thu, 8 Apr 2010 12:56:09 +0200
-X-Google-Sender-Auth: 7394bf39a2742038
-Received: by 10.239.188.19 with SMTP id n19mr1003110hbh.170.1270724189299; 
-	Thu, 08 Apr 2010 03:56:29 -0700 (PDT)
-Message-ID: <i2ka5d587fb1004080356gbf02706alf5d68ad090fe71a2@mail.gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
+	(envelope-from <avarus@fastmail.fm>) id 1NzpQo-0000e2-PV
+	for grub-devel@gnu.org; Thu, 08 Apr 2010 06:57:54 -0400
+Received: from compute2.internal (compute2.internal [10.202.2.42])
+	by gateway1.messagingengine.com (Postfix) with ESMTP id 17532EABA2
+	for <grub-devel@gnu.org>; Thu,  8 Apr 2010 06:57:53 -0400 (EDT)
+Received: from heartbeat1.messagingengine.com ([10.202.2.160])
+	by compute2.internal (MEProxy); Thu, 08 Apr 2010 06:57:53 -0400
+DKIM-Signature: v=1; a=rsa-sha1; c=relaxed/relaxed; d=messagingengine.com;
+	h=subject:from:to:in-reply-to:references:content-type:date:message-id:mime-version:content-transfer-encoding;
+	s=smtpout; bh=rGVbyw0yL/60Ab63jr6B1S0g86k=;
+	b=KrLUr0tRN8QGmyONinZQpd7r1cBdw2Khi//Hu1MN+x7xEl9hUfdbEZfP/RaETk5rr1t/YBSnLYt21WVCGAAjk2TzKaIDbw4IlZq+Phi38Nx7eSQm3YvBGQKudEuGBUQDWn7YYWAtc8CGBFskornt25Da4/orIvj5FHJvZNS25tY=
+X-Sasl-enc: jSAEUgGCHtqocR2MYvWlPrXYMVrpwWVZXllfzSObMDh3 1270724272
+Received: from [192.171.192.188] (wllt1465.nerc-wallingford.ac.uk
+	[192.171.192.188])
+	by mail.messagingengine.com (Postfix) with ESMTPSA id 992644A91DC
+	for <grub-devel@gnu.org>; Thu,  8 Apr 2010 06:57:52 -0400 (EDT)
+From: Tim Booth <avarus@fastmail.fm>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+In-Reply-To: <4BB64B1F.7010307@gmail.com>
+References: <1269446913.8288.384.camel@barsukas> <4BB64B1F.7010307@gmail.com>
 Content-Type: text/plain; charset=UTF-8
+Date: Thu, 08 Apr 2010 11:57:55 +0100
+Message-Id: <1270724275.8367.161.camel@barsukas>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.3.1 
 Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Update builds broken
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: Grub data clobbered by Novell ZENworks (was: Chainloading
+	GRUB2 from Lilo)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,254 +54,117 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 08 Apr 2010 10:56:38 -0000
+X-List-Received-Date: Thu, 08 Apr 2010 10:58:00 -0000
 
-Hello
+Hi Vladimir,
 
-When the source is updated rebuilding grub fails.
+Thanks for your response.  I think my original question was more to do
+with using lnxboot.img than with Lilo per se, but I totally agree that
+my "solution" stinks.  If there is an easy workaround within Grub then
+that would save a lot of hassle.
 
-The build descends into the source directory (..) to remake something
-but fails nonetheless.
+Following your suggestion I made the two files and a quick hexdump+diff
+reveals that sector 6 has been overwritten.  This begins with the
+characters ZISD and thus led me to the good explanation here:
 
-Either these rules to descend into source directory are useless and
-should be removed or they are broken and should be updated to actually
-bring the source into buildable shape. Note that running autogen.sh in
-the source directory manually fixes the issue.
+http://www.novell.com/communities/node/5839/grub-and-zisd
 
-Thanks
+I have an older version than documented above, so moving the sector
+doesn't help and sector 6 just gets clobbered every time.
 
-Michal
+The fix suggested on the site shifts up 13 sectors to sector 17.  This
+suggests that newer versions of ZISD use a lot more space and just may
+not fit alongside Grub2 at all, but I don't have such a version to try.
 
-$ make
-cd .. && aclocal
-/usr/share/aclocal/gtkgl.m4:4: warning: underquoted definition of AM_PATH_G=
-TKGL
-/usr/share/aclocal/gtkgl.m4:4:   run info '(automake)Extending aclocal'
-/usr/share/aclocal/gtkgl.m4:4:   or see
-http://sources.redhat.com/automake/automake.html#Extending-aclocal
-configure.ac:42: warning: AC_ARG_PROGRAM was called before AC_CANONICAL_TAR=
-GET
-../../lib/autoconf/general.m4:1819: AC_CANONICAL_TARGET is expanded from...
-configure.ac:42: the top level
-cd .. && autoconf
-configure.ac:42: warning: AC_ARG_PROGRAM was called before AC_CANONICAL_TAR=
-GET
-../../lib/autoconf/general.m4:1819: AC_CANONICAL_TARGET is expanded from...
-configure.ac:42: the top level
-/bin/sh ./config.status --recheck
-running CONFIG_SHELL=3D/bin/sh /bin/sh ../configure
---prefix=3D/scratch/grub2-bin  --no-create --no-recursion
-checking for a BSD-compatible install... /usr/bin/install -c
-checking whether build environment is sane... yes
-checking for a thread-safe mkdir -p... /bin/mkdir -p
-checking for gawk... gawk
-checking whether make sets $(MAKE)... yes
-checking build system type... x86_64-unknown-linux-gnu
-checking host system type... x86_64-unknown-linux-gnu
-checking target system type... x86_64-unknown-linux-gnu
-checking for cmp... cmp
-checking for flex... flex
-checking for bison... bison
-checking for gawk... (cached) gawk
-checking whether make sets $(MAKE)... (cached) yes
-checking for ruby... /usr/bin/ruby
-checking for makeinfo... /usr/bin/makeinfo
-checking for gcc... gcc
-checking whether the C compiler works... yes
-checking for C compiler default output file name... a.out
-checking for suffix of executables...
-checking whether we are cross compiling... no
-checking for suffix of object files... o
-checking whether we are using the GNU C compiler... yes
-checking whether gcc accepts -g... yes
-checking for gcc option to accept ISO C89... none needed
-checking for style of include used by make... GNU
-checking dependency style of gcc... none
-checking how to run the C preprocessor... gcc -E
-checking for grep that handles long lines and -e... /bin/grep
-checking for egrep... /bin/grep -E
-checking for ANSI C header files... yes
-checking for sys/types.h... yes
-checking for sys/stat.h... yes
-checking for stdlib.h... yes
-checking for string.h... yes
-checking for memory.h... yes
-checking for strings.h... yes
-checking for inttypes.h... yes
-checking for stdint.h... yes
-checking for unistd.h... yes
-checking minix/config.h usability... no
-checking minix/config.h presence... no
-checking for minix/config.h... no
-checking whether it is safe to define __EXTENSIONS__... yes
-checking whether NLS is requested... yes
-checking for msgfmt... /usr/bin/msgfmt
-checking for gmsgfmt... /usr/bin/msgfmt
-checking for xgettext... /usr/bin/xgettext
-checking for msgmerge... /usr/bin/msgmerge
-checking for ld used by GCC... /usr/bin/ld
-checking if the linker (/usr/bin/ld) is GNU ld... yes
-checking for shared library run path origin... done
-checking for CFPreferencesCopyAppValue... no
-checking for CFLocaleCopyCurrent... no
-checking for GNU gettext in libc... yes
-checking whether to use NLS... yes
-checking where the gettext function comes from... libc
-checking for special C compiler options needed for large files... no
-checking for _FILE_OFFSET_BITS value needed for large files... no
-checking whether byte ordering is bigendian... no
-checking size of void *... 8
-checking size of long... 8
-checking whether our compiler is apple cc... no
-checking for help2man... no
-checking for posix_memalign... yes
-checking for memalign... yes
-checking for asprintf... yes
-checking for vasprintf... yes
-checking whether sys/types.h defines makedev... yes
-checking for dirent.h that defines DIR... yes
-checking for library containing opendir... none required
-checking for memmove... yes
-checking for sbrk... yes
-checking for strdup... yes
-checking for lstat... yes
-checking for getuid... yes
-checking for getgid... yes
-checking sys/mkdev.h usability... no
-checking sys/mkdev.h presence... no
-checking for sys/mkdev.h... no
-checking sys/sysmacros.h usability... yes
-checking sys/sysmacros.h presence... yes
-checking for sys/sysmacros.h... yes
-checking malloc.h usability... yes
-checking malloc.h presence... yes
-checking for malloc.h... yes
-checking termios.h usability... yes
-checking termios.h presence... yes
-checking for termios.h... yes
-checking for sys/types.h... (cached) yes
-checking for unistd.h... (cached) yes
-checking for string.h... (cached) yes
-checking for strings.h... (cached) yes
-checking for sys/stat.h... (cached) yes
-checking sys/fcntl.h usability... yes
-checking sys/fcntl.h presence... yes
-checking for sys/fcntl.h... yes
-checking limits.h usability... yes
-checking limits.h presence... yes
-checking for limits.h... yes
-checking for objcopy... objcopy
-checking for strip... strip
-checking for nm... nm
-checking whether -falign-loops works... yes
-checking whether -fno-dwarf2-cfi-asm works... no
-checking whether our target compiler is apple cc... no
-checking for command to convert module to ELF format...
-checking whether `gcc' generates calls to `__enable_execute_stack()'... no
-checking whether `gcc' has `-fPIE' as default... no
-checking whether `gcc' accepts `-fstack-protector'... yes
-checking whether `gcc' accepts `-mstack-arg-probe'... yes
-checking for __bswapsi2... yes
-checking for __bswapdi2... yes
-checking for __ashldi3... yes
-checking for __ashrdi3... yes
-checking for __lshrdi3... yes
-checking for __trampoline_setup... no
-checking for __ucmpdi2... yes
-checking for _restgpr_14_x... no
-checking whether target compiler is working... yes
-checking whether objcopy works for absolute addresses... yes
-checking whether linker accepts --build-id=3Dnone... yes
-checking if C symbols get an underscore after compilation... no
-checking if __bss_start is defined by the compiler... yes
-checking if edata is defined by the compiler... yes
-checking if _edata is defined by the compiler... yes
-checking if end is defined by the compiler... yes
-checking if _end is defined by the compiler... yes
-checking whether addr32 must be in the same line as the instruction... yes
-checking for .code16 addr32 assembler support... yes
-checking whether an absolute indirect call/jump must not be prefixed
-with an asterisk... no
-checking whether options required for efiemu work... yes
-checking whether -nostdinc -isystem works... yes
-checking for freetype-config... freetype-config
-checking ft2build.h usability... yes
-checking ft2build.h presence... yes
-checking for ft2build.h... yes
-checking whether ln can handle directories properly... yes
-configure: creating ./config.status
-*******************************************************
-GRUB2 will be compiled with following components:
-Platform: i386-pc
-With memory debugging: No
-efiemu runtime: Yes
-grub-fstest: Yes
-grub-mkfont: Yes
-*******************************************************
-/bin/sh ./config.status
-config.status: creating Makefile
-config.status: creating gensymlist.sh
-config.status: creating genkernsyms.sh
-config.status: creating stamp-h
-config.status: creating config.h
-config.status: linking ../include/grub/i386 to include/grub/cpu
-config.status: linking ../include/grub/i386/pc to include/grub/machine
-config.status: executing depfiles commands
-config.status: executing po-directories commands
-cd .. && autoheader
-configure.ac:42: warning: AC_ARG_PROGRAM was called before AC_CANONICAL_TAR=
-GET
-../../lib/autoconf/general.m4:1819: AC_CANONICAL_TARGET is expanded from...
-configure.ac:42: the top level
-echo timestamp > ../stamp-h.in
-gcc -Ignulib -I../gnulib -I. -I./include -I../gnulib -I../include
--Wall -W -DGRUB_LIBDIR=3D\"/scratch/grub2-bin/lib/`echo grub/i386-pc |
-sed 's,x,x,'`\" -DLOCALEDIR=3D\"\" -DGRUB_MACHINE_PCBIOS=3D1 -DGRUB_UTIL=3D=
-1
--DGRUB_KERNEL_MACHINE_LINK_ADDR=3D0x8200 -MD -c -o
-grub_mkimage-gnulib_progname.o ../gnulib/progname.c
-gcc -Iutil -I../util -I. -I./include -I../gnulib -I../include -Wall -W
--DGRUB_LIBDIR=3D\"/scratch/grub2-bin/lib/`echo grub/i386-pc | sed
-'s,x,x,'`\" -DLOCALEDIR=3D\"\" -DGRUB_MACHINE_PCBIOS=3D1 -DGRUB_UTIL=3D1
--DGRUB_KERNEL_MACHINE_LINK_ADDR=3D0x8200 -MD -c -o
-grub_mkimage-util_grub_mkrawimage.o ../util/grub-mkrawimage.c
-gcc -Iutil -I../util -I. -I./include -I../gnulib -I../include -Wall -W
--DGRUB_LIBDIR=3D\"/scratch/grub2-bin/lib/`echo grub/i386-pc | sed
-'s,x,x,'`\" -DLOCALEDIR=3D\"\" -DGRUB_MACHINE_PCBIOS=3D1 -DGRUB_UTIL=3D1
--DGRUB_KERNEL_MACHINE_LINK_ADDR=3D0x8200 -MD -c -o
-grub_mkimage-util_misc.o ../util/misc.c
-In file included from ../include/grub/handler.h:23,
-                 from ../include/grub/term.h:41,
-                 from ../util/misc.c:42:
-../include/grub/list.h: In function =E2=80=98grub_prio_list_remove=E2=80=99=
-:
-../include/grub/list.h:107: error: =E2=80=98GRUB_FILE=E2=80=99 undeclared (=
-first use
-in this function)
-../include/grub/list.h:107: error: (Each undeclared identifier is
-reported only once
-../include/grub/list.h:107: error: for each function it appears in.)
-In file included from ../util/misc.c:42:
-../include/grub/term.h: In function =E2=80=98grub_term_register_input=E2=80=
-=99:
-../include/grub/term.h:206: error: =E2=80=98GRUB_FILE=E2=80=99 undeclared (=
-first use
-in this function)
-../include/grub/term.h: In function =E2=80=98grub_term_register_output=E2=
-=80=99:
-../include/grub/term.h:221: error: =E2=80=98GRUB_FILE=E2=80=99 undeclared (=
-first use
-in this function)
-../include/grub/term.h: In function =E2=80=98grub_term_unregister_input=E2=
-=80=99:
-../include/grub/term.h:235: error: =E2=80=98GRUB_FILE=E2=80=99 undeclared (=
-first use
-in this function)
-../include/grub/term.h: In function =E2=80=98grub_term_unregister_output=E2=
-=80=99:
-../include/grub/term.h:243: error: =E2=80=98GRUB_FILE=E2=80=99 undeclared (=
-first use
-in this function)
-make: *** [grub_mkimage-util_misc.o] Error 1
+In my case there is only one sector changed, but I have no way to stop
+that particular sector being clobbered.  Is there a way to make Grub
+skip that sector?
+
+Cheers,
+
+TIM
+
+On Fri, 2010-04-02 at 21:53 +0200, Vladimir '=CF=86-coder/phcoder' Serbin=
+enko
+wrote:=20
+> Tim Booth wrote:
+> > Hi All,
+> >
+> > Sorry to clog up the developer list with my questions but I've scoure=
+d
+> > the documentation and not found an answer.
+> >
+> > I've hit this known problem:
+> > http://sourceforge.net/apps/mediawiki/bootinfoscript/index.php?title=3D=
+Boot_Problems:Windows_Writes_To_MBR
+> >
+> > Where broken software on Windows is clobbering GRUB2.  Modifying the
+> > corporate Windows installation is not an option, so I'm trying to use
+> > Lilo in the MBR and immediately chainload Grub.
+> >  =20
+> Asking such a lilo question on GRUB list is annoying, especially that
+> it's not a real solution.
+> Could you try installing grub to mbr, then dump the MBR gap with
+> dd if=3D/dev/sda of=3Dbefore.bin count=3D64
+> <let windows do its anti-competitive job>
+> dd if=3D/dev/sda of=3Dafter.bin count=3D64
+> Then send both files to me? Or just say which sectors are modified.
+> It was reported that only sectore number 32 is modified. If it's
+> confirmed we can avoid using it unless we need the whole MBR gap (very
+> uncommon)
+>=20
+> > Now I could install Grub into the (Ubuntu) Linux partition, but it se=
+ems
+> > rather simpler to just ask Lilo to chainload core.img.  As far as I c=
+an
+> > tell, the only way to do this is to use lnxboot.img, telling lilo tha=
+t
+> > core.img is an initrd. - ie. like this:
+> >
+> > ---my /etc/lilo.conf---
+> > # Very basic LILO chainloader config
+> > boot =3D /dev/sda
+> > lba32
+> > default =3D chainload_grub2
+> > timeout =3D 0
+> >
+> > image =3D /boot/grub/lnxboot.img=20
+> >   append =3D "prefix=3D(hd0,5)/boot/grub"
+> >   root=3D/dev/hda5
+> >   initrd =3D /boot/grub/core.img
+> >   label =3D chainload_grub2
+> > ---end---
+> >
+> > But when Grub loads the prefix is set to (hd0,1)/boot/grub and I just
+> > get a recovery prompt and have to do:
+> >
+> > set prefix=3D(hd0,5)/boot/grub
+> > insmod normal
+> > normal
+> >
+> > So, is there any way to get the correct prefix passed through?  I kno=
+w
+> > there are other ways to attack this problem, but as the fix needs to =
+be
+> > maintained on many machines I'm looking for something as simple as
+> > possible, and this is the simplest I can come up with, so I thought I=
+'d
+> > ask this list before abandoning the idea completely.
+> >
+> > Cheers,
+> >
+> > TIM
+> >
+> >  =20
+>=20
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+--=20
+To Err is human.
+To Arrr is Pirate!
+
 
 
