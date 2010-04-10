@@ -1,36 +1,57 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1O0WFJ-0000rU-50
-	for mharc-grub-devel@gnu.org; Sat, 10 Apr 2010 04:40:53 -0400
+	id 1O0YZF-00045T-T0
+	for mharc-grub-devel@gnu.org; Sat, 10 Apr 2010 07:09:37 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1O0WFG-0000pM-8s
-	for grub-devel@gnu.org; Sat, 10 Apr 2010 04:40:50 -0400
-Received: from [140.186.70.92] (port=60670 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1O0WFE-0000o7-CB
-	for grub-devel@gnu.org; Sat, 10 Apr 2010 04:40:49 -0400
+	id 1O0YZE-00045E-74
+	for grub-devel@gnu.org; Sat, 10 Apr 2010 07:09:36 -0400
+Received: from [140.186.70.92] (port=39984 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1O0YZB-00044v-5Z
+	for grub-devel@gnu.org; Sat, 10 Apr 2010 07:09:34 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <simon.kitching@xnet.co.nz>) id 1O0WFC-0003tI-Bg
-	for grub-devel@gnu.org; Sat, 10 Apr 2010 04:40:48 -0400
-Received: from ananke.wxnz.net ([58.28.4.122]:52669)
+	(envelope-from <phcoder@gmail.com>) id 1O0YYy-0006Ad-RK
+	for grub-devel@gnu.org; Sat, 10 Apr 2010 07:09:22 -0400
+Received: from mail-fx0-f212.google.com ([209.85.220.212]:51951)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <simon.kitching@xnet.co.nz>) id 1O0WFC-0003sS-2y
-	for grub-devel@gnu.org; Sat, 10 Apr 2010 04:40:46 -0400
-Received: from [192.168.1.81] (ip-118-90-14-220.xdsl.xnet.co.nz
-	[118.90.14.220])
-	by ananke.wxnz.net (Postfix) with ESMTP id 9C08E170731
-	for <grub-devel@gnu.org>; Sat, 10 Apr 2010 20:40:40 +1200 (NZST)
-From: Simon Kitching <simon.kitching@xnet.co.nz>
-To: grub-devel@gnu.org
-In-Reply-To: <4BBB7650.5090600@isaac.cedarswampstudios.org>
-References: <1270542164.5667.36.camel@simon-laptop>
-	<4BBB7650.5090600@isaac.cedarswampstudios.org>
-Content-Type: text/plain; charset="UTF-8"
-Date: Sat, 10 Apr 2010 20:40:29 +1200
-Message-ID: <1270888829.15996.8.camel@simon-laptop>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.28.3 
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: search and boot using GPT GUID values
+	(envelope-from <phcoder@gmail.com>) id 1O0YYy-0006AY-Mm
+	for grub-devel@gnu.org; Sat, 10 Apr 2010 07:09:20 -0400
+Received: by fxm4 with SMTP id 4so3478079fxm.26
+	for <grub-devel@gnu.org>; Sat, 10 Apr 2010 04:09:19 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:x-enigmail-version:content-type;
+	bh=OvJNjV8D4F5Qogo/Wfm6irgFKeg7aYSzvBB/61KbwtM=;
+	b=IFwQD6T83Vr9xb6Um96jmultZASzyvObPU9XauvCmSflTEcFzYH4TZwPuEAx6Ny3fK
+	85bptm2LBKUpjfK4EsnPG10e6f3IGv8FO8NmohN3JqKmve/ZZmGTBgVznqLVwGy2Pshg
+	ESo9XtipSN/A3CDqsQBvCML5gpyGRbX4SjRiE=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	b=DhpAOQP3GmeXbTi2MV2LEzLwOlUdnNV6PZSOvyzGw7kKGntNwU6+oX8n4D+6nhwBFl
+	50TF5N8BKlwE15F7VgNgDmuf/S5iEL4oTMc6YDbiUX0X8vHJa6F0fcCmnvN2h/QjtTyS
+	oMIAfZEA0uqMRNPxp8v6XpJ1U34aT81pryDMI=
+Received: by 10.223.17.150 with SMTP id s22mr1259142faa.14.1270897759555;
+	Sat, 10 Apr 2010 04:09:19 -0700 (PDT)
+Received: from debian.bg45.phnet ([81.62.19.134])
+	by mx.google.com with ESMTPS id 31sm4779488fkt.19.2010.04.10.04.09.18
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Sat, 10 Apr 2010 04:09:18 -0700 (PDT)
+Message-ID: <4BC05C52.6010000@gmail.com>
+Date: Sat, 10 Apr 2010 13:09:06 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
+MIME-Version: 1.0
+To: The development of GNU GRUB <grub-devel@gnu.org>
+References: <alpine.GSO.2.00.1004091552240.164768@oretfbsg.ybpny>
+	<106358413511036@192.168.2.69>
+In-Reply-To: <106358413511036@192.168.2.69>
+X-Enigmail-Version: 0.95.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig7FB95E3F7685B5017DD2B3B9"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: How to prepare an ISO 9660 CD for booting via GRUB ?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,52 +64,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 10 Apr 2010 08:40:50 -0000
+X-List-Received-Date: Sat, 10 Apr 2010 11:09:36 -0000
 
-On Tue, 2010-04-06 at 13:58 -0400, Isaac Dupree wrote:
-> On 04/06/10 04:22, Simon Kitching wrote:
-> > So what do you think about
-> >    (a) adding root=GUID as a kernel option
-> 
-> That's something you need to ask Linux folks, not GRUB folks.  For 
-> non-initrd usage, it sounds plausible to me that you'd have a chance of 
-> achieving some linux-kernel-change (as long as you restrict the 
-> code-bloat to when GPT or a similar partition-table-format-with-uuids is 
-> enabled in the kernel-config).  But it ought to work in common initrds 
-> too, not just non-initrd mode! (Distributors, such as Debian, I think 
-> are the people who arrange initrds currently...)  So you have a few 
-> people to chase down, and ask, and possibly follow up by sending patches 
-> to, etc... good luck! Be ingenious in response to flames!
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig7FB95E3F7685B5017DD2B3B9
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Yes, I'm willing to have a go at the linux side of this (and have my
-flame-proof underwear ready). I just wanted to see if anyone here was
-going to tell me this (or some equivalent functionality) already exists,
-or it was a stupid idea for other reasons.
-
-Good point about having to fix with-initrd case as well as
-without-initrd; it certainly would be inconsistent otherwise.
-
-I don't expect to make *rapid* progress on this, but IMO it's worth a
-try.
-
-> 
-> >    (b) optionally using the search command from (1) above
-> > so that something like the following can be done:
-> 
-> gpt-guid has been discussed on this GRUB list quite recently -- did you 
-> see Vladmir's post?
-> http://www.mail-archive.com/grub-devel@gnu.org/msg15345.html
-> 
-
-Thanks for the link; I just subscribed recently and had missed that
-thread. That is exactly the functionality I was looking for, and I'm
-glad the general concept seems to meet with support (although there were
-some concerns about the details of the proposed patch). I'll test George
-Buranov's patch and add feedback on that thread.
-
-Regards,
-Simon
+Thomas Schmitt wrote:
+> Hi,
+>
+> me:
+>  =20
+>>> What about operating systems other than GNU/Linux
+>>> and FreeBSD ?
+>>>      =20
+>
+>  =20
+I've tested it on FreeBSD and grub-mkrescue worked fine with xorrisofs
+except:
+1) you need to use gmake instead of make
+2) libisofs/util.c: In function 'iso_iconv':
+libisofs/util.c:116: warning: passing argument 2 of 'libiconv' from
+incompatible pointer type
+Changing
+#define ICONV_CONST
+to
+#define ICONV_CONST const
+fixed this warning
 
 
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
+
+
+
+--------------enig7FB95E3F7685B5017DD2B3B9
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.10 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
+
+iF4EAREKAAYFAkvAXF0ACgkQNak7dOguQgnn8wD/VZNu6+gAr9Z94b6K+zL9ErX4
++vRbHcz7lWTNAb7sAxcBAIZB5MhnOxWEKB6I0fXN7JHwEOtaRB8wv+RfyWJ4uUnQ
+=LUbN
+-----END PGP SIGNATURE-----
+
+--------------enig7FB95E3F7685B5017DD2B3B9--
 
 
