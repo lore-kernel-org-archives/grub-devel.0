@@ -1,37 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1O0VGv-0003LU-LE
-	for mharc-grub-devel@gnu.org; Sat, 10 Apr 2010 03:38:30 -0400
+	id 1O0WFJ-0000rU-50
+	for mharc-grub-devel@gnu.org; Sat, 10 Apr 2010 04:40:53 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1O0VGq-0003Kj-EK
-	for grub-devel@gnu.org; Sat, 10 Apr 2010 03:38:25 -0400
-Received: from [140.186.70.92] (port=35924 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1O0VGn-0003KS-7X
-	for grub-devel@gnu.org; Sat, 10 Apr 2010 03:38:22 -0400
+	id 1O0WFG-0000pM-8s
+	for grub-devel@gnu.org; Sat, 10 Apr 2010 04:40:50 -0400
+Received: from [140.186.70.92] (port=60670 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1O0WFE-0000o7-CB
+	for grub-devel@gnu.org; Sat, 10 Apr 2010 04:40:49 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <scdbackup@gmx.net>) id 1O0VGl-0001lc-92
-	for grub-devel@gnu.org; Sat, 10 Apr 2010 03:38:20 -0400
-Received: from mail.gmx.net ([213.165.64.20]:50322)
-	by eggs.gnu.org with smtp (Exim 4.69)
-	(envelope-from <scdbackup@gmx.net>) id 1O0VGk-0001l1-Ss
-	for grub-devel@gnu.org; Sat, 10 Apr 2010 03:38:19 -0400
-Received: (qmail invoked by alias); 10 Apr 2010 07:38:16 -0000
-Received: from 165.126.46.212.adsl.ncore.de (HELO 192.168.2.69)
-	[212.46.126.165]
-	by mail.gmx.net (mp001) with SMTP; 10 Apr 2010 09:38:16 +0200
-X-Authenticated: #2145628
-X-Provags-ID: V01U2FsdGVkX1+sNFlV592sSEDt7EC4NodVJmId1MeL43AU/PbTuc
-	TSVjJXxIER9kQQ
-Date: Sat, 10 Apr 2010 09:37:31 +0200
-From: "Thomas Schmitt" <scdbackup@gmx.net>
+	(envelope-from <simon.kitching@xnet.co.nz>) id 1O0WFC-0003tI-Bg
+	for grub-devel@gnu.org; Sat, 10 Apr 2010 04:40:48 -0400
+Received: from ananke.wxnz.net ([58.28.4.122]:52669)
+	by eggs.gnu.org with esmtp (Exim 4.69)
+	(envelope-from <simon.kitching@xnet.co.nz>) id 1O0WFC-0003sS-2y
+	for grub-devel@gnu.org; Sat, 10 Apr 2010 04:40:46 -0400
+Received: from [192.168.1.81] (ip-118-90-14-220.xdsl.xnet.co.nz
+	[118.90.14.220])
+	by ananke.wxnz.net (Postfix) with ESMTP id 9C08E170731
+	for <grub-devel@gnu.org>; Sat, 10 Apr 2010 20:40:40 +1200 (NZST)
+From: Simon Kitching <simon.kitching@xnet.co.nz>
 To: grub-devel@gnu.org
-References: <alpine.GSO.2.00.1004091552240.164768@oretfbsg.ybpny>
-In-Reply-To: <alpine.GSO.2.00.1004091552240.164768@oretfbsg.ybpny>
-Message-Id: <106358413511036@192.168.2.69>
-X-Y-GMX-Trusted: 0
-X-FuHaFi: 0.64000000000000001
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: How to prepare an ISO 9660 CD for booting via GRUB ?
+In-Reply-To: <4BBB7650.5090600@isaac.cedarswampstudios.org>
+References: <1270542164.5667.36.camel@simon-laptop>
+	<4BBB7650.5090600@isaac.cedarswampstudios.org>
+Content-Type: text/plain; charset="UTF-8"
+Date: Sat, 10 Apr 2010 20:40:29 +1200
+Message-ID: <1270888829.15996.8.camel@simon-laptop>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.28.3 
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: search and boot using GPT GUID values
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,36 +43,52 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 10 Apr 2010 07:38:25 -0000
+X-List-Received-Date: Sat, 10 Apr 2010 08:40:50 -0000
 
-Hi,
+On Tue, 2010-04-06 at 13:58 -0400, Isaac Dupree wrote:
+> On 04/06/10 04:22, Simon Kitching wrote:
+> > So what do you think about
+> >    (a) adding root=GUID as a kernel option
+> 
+> That's something you need to ask Linux folks, not GRUB folks.  For 
+> non-initrd usage, it sounds plausible to me that you'd have a chance of 
+> achieving some linux-kernel-change (as long as you restrict the 
+> code-bloat to when GPT or a similar partition-table-format-with-uuids is 
+> enabled in the kernel-config).  But it ought to work in common initrds 
+> too, not just non-initrd mode! (Distributors, such as Debian, I think 
+> are the people who arrange initrds currently...)  So you have a few 
+> people to chase down, and ask, and possibly follow up by sending patches 
+> to, etc... good luck! Be ingenious in response to flames!
 
-me:
-> > What about operating systems other than GNU/Linux
-> > and FreeBSD ?
+Yes, I'm willing to have a go at the linux side of this (and have my
+flame-proof underwear ready). I just wanted to see if anyone here was
+going to tell me this (or some equivalent functionality) already exists,
+or it was a stupid idea for other reasons.
 
-Seth Goldberg:
-> I agree, selfishly :). 
+Good point about having to fix with-initrd case as well as
+without-initrd; it certainly would be inconsistent otherwise.
 
-Do you use some of the other OSes ?
-If so, would you mind to try what happens if
-you do
+I don't expect to make *rapid* progress on this, but IMO it's worth a
+try.
 
-  tar xzf xorriso-0.5.3.tar.gz
-  cd xorriso-0.5.3
-  ./configure
-  make
-  xorriso/xorriso -version
+> 
+> >    (b) optionally using the search command from (1) above
+> > so that something like the following can be done:
+> 
+> gpt-guid has been discussed on this GRUB list quite recently -- did you 
+> see Vladmir's post?
+> http://www.mail-archive.com/grub-devel@gnu.org/msg15345.html
+> 
 
-The build system is autotools based. It should
-suffice for most systems.
-It does compile on all Debian buildd targets
-and it did on Solaris a year ago.
+Thanks for the link; I just subscribed recently and had missed that
+thread. That is exactly the functionality I was looking for, and I'm
+glad the general concept seems to meet with support (although there were
+some concerns about the details of the proposed patch). I'll test George
+Buranov's patch and add feedback on that thread.
 
+Regards,
+Simon
 
-Have a nice day :)
-
-Thomas
 
 
 
