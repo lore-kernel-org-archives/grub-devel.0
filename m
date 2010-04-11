@@ -1,39 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1O111X-0004EV-Hs
-	for mharc-grub-devel@gnu.org; Sun, 11 Apr 2010 13:32:43 -0400
+	id 1O12r0-0005cc-Bd
+	for mharc-grub-devel@gnu.org; Sun, 11 Apr 2010 15:29:58 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1O111V-0004EG-Qy
-	for grub-devel@gnu.org; Sun, 11 Apr 2010 13:32:41 -0400
-Received: from [140.186.70.92] (port=42285 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1O111U-0004Du-BL
-	for grub-devel@gnu.org; Sun, 11 Apr 2010 13:32:41 -0400
+	id 1O12qy-0005bO-Nz
+	for grub-devel@gnu.org; Sun, 11 Apr 2010 15:29:56 -0400
+Received: from [140.186.70.92] (port=44456 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1O12qx-0005aE-4s
+	for grub-devel@gnu.org; Sun, 11 Apr 2010 15:29:56 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <cjwatson@ubuntu.com>) id 1O111S-00024G-Vq
-	for grub-devel@gnu.org; Sun, 11 Apr 2010 13:32:40 -0400
-Received: from smarthost02.mail.zen.net.uk ([212.23.3.141]:49718)
+	(envelope-from <szymon@janc.net.pl>) id 1O12qv-0005rd-FD
+	for grub-devel@gnu.org; Sun, 11 Apr 2010 15:29:55 -0400
+Received: from stallman.rootnode.net ([89.248.165.10]:50305)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <cjwatson@ubuntu.com>) id 1O111S-000244-RF
-	for grub-devel@gnu.org; Sun, 11 Apr 2010 13:32:38 -0400
-Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost02.mail.zen.net.uk with esmtp (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>) id 1O111P-0006Iq-3L
-	for grub-devel@gnu.org; Sun, 11 Apr 2010 17:32:35 +0000
-Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
-	(Debian)) for grub-devel@gnu.org
-	id 1O111O-0005Al-00; Sun, 11 Apr 2010 18:32:34 +0100
-Date: Sun, 11 Apr 2010 18:32:34 +0100
-From: Colin Watson <cjwatson@ubuntu.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20100411173234.GD11833@riva.ucam.org>
-References: <4BC1C092.3010807@gmail.com> <10635786816111@192.168.2.69>
+	(envelope-from <szymon@janc.net.pl>) id 1O12qv-0005qx-9g
+	for grub-devel@gnu.org; Sun, 11 Apr 2010 15:29:53 -0400
+Received: from athlon.localnet (chello089077013017.chello.pl [89.77.13.17])
+	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
+	(No client certificate requested)
+	by stallman.rootnode.net (Exchange) with ESMTP id C1A0EB649
+	for <grub-devel@gnu.org>; Sun, 11 Apr 2010 21:29:49 +0200 (CEST)
+From: Szymon Janc <szymon@janc.net.pl>
+To: grub-devel@gnu.org
+Date: Sun, 11 Apr 2010 21:30:17 +0200
+User-Agent: KMail/1.13.2 (Linux/2.6.32-4-686; KDE/4.4.2; i686; ; )
+References: <201004082355.28650.szymon@janc.net.pl>
+In-Reply-To: <201004082355.28650.szymon@janc.net.pl>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <10635786816111@192.168.2.69>
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Originating-Smarthost02-IP: [82.69.40.219]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: How to prepare an ISO 9660 CD for booting via GRUB ?
+Content-Type: Multipart/Mixed;
+  boundary="Boundary-00=_JNiwL/FkyU3A3Or"
+Message-Id: <201004112130.17489.szymon@janc.net.pl>
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] support for xz compression
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,24 +43,83 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 11 Apr 2010 17:32:42 -0000
+X-List-Received-Date: Sun, 11 Apr 2010 19:29:57 -0000
 
-On Sun, Apr 11, 2010 at 02:56:37PM +0200, Thomas Schmitt wrote:
-> > /usr/include/sys/cygwin.h:typedef unsigned long __uid32_t;
-> > So you need to use %lu or %lx on cygwin.
-> 
-> Ahum.
-> Although "(int)" would technically suffice and
-> "(unsigned long)" would suffice for all known
-> cases, i ponder whether i should use
->   "%.f", (double) ...
+--Boundary-00=_JNiwL/FkyU3A3Or
+Content-Type: Text/Plain;
+  charset="iso-8859-2"
+Content-Transfer-Encoding: quoted-printable
 
-C99 has uintmax_t and %ju.  If you don't want to rely on C99, unsigned
-long long and %llu would probably be best.
+Dnia czwartek 08 kwiecie=F1 2010 o 23:55:28 Szymon Janc napisa=B3(a):
+> Hello,
+>=20
+> New version with various fixes, most noticable : seek support, respect =
+not
+> easly seekable flag, BCJ support.
 
-I wouldn't use FP for this.
+Attached is a small fix for xzio read to act in grub way, not posix like.
 
--- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+
+--=20
+Szymon K. Janc
+szymon@janc.net.pl // GG: 1383435
+
+--Boundary-00=_JNiwL/FkyU3A3Or
+Content-Type: text/x-patch;
+  charset="UTF-8";
+  name="07a_xzio_fix.diff"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment;
+	filename="07a_xzio_fix.diff"
+
+=== modified file 'io/xzio.c'
+--- io/xzio.c	2010-04-08 21:44:23 +0000
++++ io/xzio.c	2010-04-10 22:46:52 +0000
+@@ -245,8 +245,6 @@
+   int offset_lock;
+   grub_uint8_t current_offset;
+ 
+-  xzio->buf.out_size = len >= XZBUFSIZ ? XZBUFSIZ : len;
+-
+   /* If seek backward need to reset decoder and start from beginning of file.
+      TODO Possible improvement by jumping blocks.  */
+   if (file->offset < xzio->saved_offset)
+@@ -259,18 +257,19 @@
+       grub_file_seek (xzio->file, 0);
+     }
+ 
+-  offset_lock = (file->offset == xzio->saved_offset) ? 1 : 0;
+-  current_offset = xzio->saved_offset;
+-
+-  while (len >= xzio->buf.out_size)
++  while (len > 0)
+     {
++      xzio->buf.out_size = len >= XZBUFSIZ ? XZBUFSIZ : len;
++
++      offset_lock = (file->offset == xzio->saved_offset) ? 1 : 0;
++      current_offset = xzio->saved_offset;
++
+       /* Feed input.  */
+       if (xzio->buf.in_pos == xzio->buf.in_size)
+ 	{
+ 	  readret = grub_file_read (xzio->file, xzio->inbuf, XZBUFSIZ);
+ 	  if (readret < 0)
+ 	    return -1;
+-
+ 	  xzio->buf.in_size = readret;
+ 	  xzio->buf.in_pos = 0;
+ 	}
+@@ -317,7 +316,7 @@
+ 	}
+       xzio->buf.out_pos = 0;
+ 
+-      if (xzret == XZ_STREAM_END) /* Stream end, EOF.  */
++      if (xzret == XZ_STREAM_END)	/* Stream end, EOF.  */
+ 	break;
+     }
+ 
+
+
+--Boundary-00=_JNiwL/FkyU3A3Or--
 
 
