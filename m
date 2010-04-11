@@ -1,54 +1,56 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1O0uHI-0002eH-WC
-	for mharc-grub-devel@gnu.org; Sun, 11 Apr 2010 06:20:33 -0400
+	id 1O0wHx-0003hE-Mb
+	for mharc-grub-devel@gnu.org; Sun, 11 Apr 2010 08:29:21 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1O0uHG-0002dD-VJ
-	for grub-devel@gnu.org; Sun, 11 Apr 2010 06:20:31 -0400
-Received: from [140.186.70.92] (port=37688 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1O0uHF-0002cF-Dh
-	for grub-devel@gnu.org; Sun, 11 Apr 2010 06:20:30 -0400
+	id 1O0wHv-0003gX-TH
+	for grub-devel@gnu.org; Sun, 11 Apr 2010 08:29:20 -0400
+Received: from [140.186.70.92] (port=58499 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1O0wHu-0003fW-AI
+	for grub-devel@gnu.org; Sun, 11 Apr 2010 08:29:19 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <hramrach@gmail.com>) id 1O0uHD-0006kW-Be
-	for grub-devel@gnu.org; Sun, 11 Apr 2010 06:20:29 -0400
-Received: from fg-out-1718.google.com ([72.14.220.157]:55174)
+	(envelope-from <phcoder@gmail.com>) id 1O0wHs-0008Bt-AJ
+	for grub-devel@gnu.org; Sun, 11 Apr 2010 08:29:18 -0400
+Received: from mail-bw0-f223.google.com ([209.85.218.223]:39835)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <hramrach@gmail.com>) id 1O0uHC-0006k8-2m
-	for grub-devel@gnu.org; Sun, 11 Apr 2010 06:20:26 -0400
-Received: by fg-out-1718.google.com with SMTP id l26so191004fgb.12
-	for <grub-devel@gnu.org>; Sun, 11 Apr 2010 03:20:24 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1O0wHs-00088t-3g
+	for grub-devel@gnu.org; Sun, 11 Apr 2010 08:29:16 -0400
+Received: by mail-bw0-f223.google.com with SMTP id 23so1132166bwz.26
+	for <grub-devel@gnu.org>; Sun, 11 Apr 2010 05:29:15 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:sender:received:in-reply-to
-	:references:from:date:x-google-sender-auth:received:message-id
-	:subject:to:content-type:content-transfer-encoding;
-	bh=xUQr4b0LriSCe24Wu9Y2a4fWs4BqZiQKAzGgiH7oS3Y=;
-	b=QUPJcBL4cuDtdE8Sgxfnzi+mxlz379ukKw1Q6hzVFD61cDrzrsRlfmQL0KpREe+JlT
-	muoX71iE/n/Yl5xmqBOFBpodMiBQJJPN+Qnxha/Y5e31ehe27IB+rGPKKmLIeZiDUiJo
-	oaGeCHKKXAG7yIjpWN3JJw1Wl2jRLGEjwhLUI=
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:x-enigmail-version:content-type;
+	bh=I8yfvhUBsrmWqp1lGH73AU0g2o274VGPMG8md4z/JzI=;
+	b=ihhkJ4gna0Xy/UEnsnha7KQMK+3VlYHZzkrVbp676TwvM5Rd2/Anp3GlmiNpNdJUTp
+	gT630469Mz1i0fwFDQB1q/mmll81iMEYpO2N7/8nlEKX7XjKRUUwVI+OiK1ssH9nUbp7
+	2B3G0prDEB2N1BJIb5VSEW0b3gng0XzpbL+64=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:sender:in-reply-to:references:from:date
-	:x-google-sender-auth:message-id:subject:to:content-type
-	:content-transfer-encoding;
-	b=b5/oW8nPmtNQrsx8El90Q6fhoFx/NY0vZcutlMdj43Yl0dTJJ5UX9pLQsskxxPlXKz
-	3QJEIbBsLBKAHvhLwFi/s9NXxJr1FixG+dBFvOquM1lzDSiqpt0EgIlZwjYPrdr8xXoW
-	Ao6nlqMqbJPmMgLv3WDkPi+vw4rD3anhVQHy8=
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	b=hbq4fm1YHT0FlgzmNvueMOO7Cam5ospMOp8m/8gO22jv7kYtmfHtWpaBTmmMEhkIiY
+	JG1PcxyoQwt0XpsO0takIkQ7F518dEmeqz52ApcwFPXaZNt4AnB7mzp11QgX9iuotXFr
+	M/5U7Y+Eaxn4EldvKeKGo2vhMqvJ2aUNtMdrg=
+Received: by 10.204.36.208 with SMTP id u16mr2934562bkd.168.1270988955604;
+	Sun, 11 Apr 2010 05:29:15 -0700 (PDT)
+Received: from debian.bg45.phnet (113-35.77-83.cust.bluewin.ch [83.77.35.113])
+	by mx.google.com with ESMTPS id 13sm1290940bwz.15.2010.04.11.05.29.14
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Sun, 11 Apr 2010 05:29:14 -0700 (PDT)
+Message-ID: <4BC1C092.3010807@gmail.com>
+Date: Sun, 11 Apr 2010 14:29:06 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
 MIME-Version: 1.0
-Sender: hramrach@gmail.com
-Received: by 10.239.182.198 with HTTP; Sun, 11 Apr 2010 03:20:04 -0700 (PDT)
-In-Reply-To: <20100409125638.7fd2bd84@svelte>
-References: <1267019540.8797.9.camel@EK> <4BB65231.10205@gmail.com> 
-	<1270446606.2581.41.camel@EK> <4BBF69BF.1060105@gmail.com> 
-	<20100409125638.7fd2bd84@svelte>
-From: Michal Suchanek <hramrach@centrum.cz>
-Date: Sun, 11 Apr 2010 12:20:04 +0200
-X-Google-Sender-Auth: 70e4fa9966aa038d
-Received: by 10.239.190.75 with SMTP id w11mr218868hbh.205.1270981224102; Sun, 
-	11 Apr 2010 03:20:24 -0700 (PDT)
-Message-ID: <h2la5d587fb1004110320h75dfeb1dj27b1aeae9eab2bb5@mail.gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+References: <4BC10638.5070907@gmail.com> <106354008331269@192.168.2.69>
+In-Reply-To: <106354008331269@192.168.2.69>
+X-Enigmail-Version: 0.95.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enigB2AB0FD69A1F8EF1128D68E3"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Font antialiasing v2
+Subject: Re: How to prepare an ISO 9660 CD for booting via GRUB ?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,87 +63,152 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 11 Apr 2010 10:20:31 -0000
+X-List-Received-Date: Sun, 11 Apr 2010 12:29:20 -0000
 
-2010/4/9 Colin D Bennett <colin@gibibit.com>:
-> On Fri, 09 Apr 2010 19:54:07 +0200
-> Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> wrote:
->
->> Evgeny Kolesnikov wrote:
->> > On Fri, 2010-04-02 at 22:23 +0200, Vladimir '=CF=86-coder/phcoder'
->> > Serbinenko wrote:
->> >
->> >> +#define FONT_FORMAT_STORAGE_PACK_MASK 0x0F
->> >> +#define FONT_FORMAT_STORAGE_PACKED 1
->> >> +#define FONT_FORMAT_STORAGE_DEPTH_MASK 0xF0
->> >> +#define FONT_FORMAT_STORAGE_1BIT 0
->> >> +#define FONT_FORMAT_STORAGE_8BIT_GRAY 32
->> >> Using entire byte for this is quite a waste. It's better to use 2
->> >> or 3 last bit as STORAGE_FORMAT
->> >
->> > This byte is already wasted with packed/unpacked bit.
->> > 3 bits actually, others as reserved. And I used reserved ones.
->> > See http://grub.gibibit.com/New_font_format (PFF2 spec, CHIX, item
->> > 2).
->> >
->> >
->> Well "current" doesn't mean "best possible". I want to know motivation
->> behind this packed/unpacked bit.
->
-> Certainly I don't claim that PFF2 is the best possible. =C2=A0It was just=
- a
-> first attempt that should be adapted and improved.
->
-> Having storage flags for each character may or may not be helpful (we
-> could easily require entire fonts to be either compressed or
-> uncompressed), but that is just how it was initially specified.
->
-> I will explain below the motivation behind the idea of "compressed
-> character blocks".
->
->> Mixing compression and font engine will make the code more complex and
->> bug prone. It's better to put compression layer below the font and
->> make font subsystem unaware of it. The only exception is if
->> compression takes advantage of knowing font structures.
->
-> My aim was to make it more practical to have full Unicode fonts of a
-> decent size. =C2=A0Compressing the font would greatly decrease the disk
-> space required, but if the entire font file was compressed using, for
-> instance, GZip, then (generally speaking) the entire file would
-> have to be decompressed to use the font. =C2=A0This would probably make i=
-t
-> far too slow to display the GRUB menu when a few fonts were loaded.
->
-> In my thoughts on font compression, there are a couple of opposing
-> factors:
->
-> - Compressing too little data produces poorer compression since there
-> is less redundancy to eliminate. =C2=A0Consider the extreme case of
-> compressing each glyph by itself with GZip.
->
-> - Compressing too much data means that more time is spent
-> decompressing glyphs at runtime that will not be used (in general, a
-> small fraction a Unicode font would be used at once in GRUB). =C2=A0Consi=
-der
-> the extreme case of compressing the entire font as a single unit with
-> GZip.
->
-> By compressing blocks of characters, where each block contains a number
-> of characters that represents a compromise between too little data for
-> good compression on disk and too much data for wasted time decompressing
-> unused glyphs, good compression and good runtime performance can be
-> attained.
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enigB2AB0FD69A1F8EF1128D68E3
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Isn't gzip already compressed in fixed sized blocks?
+Thomas Schmitt wrote:
+> Hi,
+>
+> many thanks for testing xorriso in new
+> situations.=20
+>
+>
+>  =20
+>> 1) It tries to build even if no iconv is present
+>>    =20
+>
+> The tests in configure.ac resp. acinclude.m4
+> are too lax, obviously. They aim for finding
+> out whether one needs -liconv or not. But they
+> don't assure that iconv() works.
+> I will have to make experiments with a
+> non-existing dummy function, as it seems
+> impossible to disable iconv() on Linux.
+>
+>  =20
+I think what you should check for is iconv.h since this missing header
+caused compilation problem. Moreover it covers the case of libiconv w/o
+libiconv-devel.
+>  =20
+>> 2) I needed to explicitly add LIBS=3D-liconv to configure depstite
+>> configure properly detecting the need of -liconv. In some commands
+>> actually -liconv was double: one from configure and another from LIBS
+>> but somewhere it's not propagated properly
+>>    =20
+>
+> This sounds a bit like a bug in autotools.
+>
+> But in the log you sent, i only find them in
+> pairs. Obviously one from LIBS=3D and one from
+>   dnl GNU iconv has no function iconv() but libiconv() and a macro icon=
+v()
+>   AC_CHECK_LIB(iconv, libiconv, , )
+>
+> Are you sure that the lack of -liconv was not
+> due to libiconv missing initially ?
+>
+>  =20
+You're right it was some leftover in build directory. When I rebuild
+from clean untar it worked fine.
+>  =20
+>> 3) A ton of warnings.
+>>    =20
+>
+> The implementation of the isspace() family seems
+> not to be liked by the compiler. Shrug.
+>
+> I found legitimate warnings about putting out
+> uid_t and gid_t by printf formatter "%d".
+> (Question is whether (int) is a suitable cast
+>  in this case.)
+>  =20
+/usr/include/sys/cygwin.h:typedef unsigned long __uid32_t;
+So you need to use %lu or %lx on cygwin.
+> Then there is the intentional warning that no
+> MMC system adapter is available for operating
+> optical drives directly.
+>   libburn/sg.c:42: warning: unused variable INTENTIONAL_COMPILER_WARNIN=
+G
+>   libburn/sg.c:39: warning: unused variable This_libburn_will_not_be_ab=
+le_to_operate_on_real_CD_drives
+>
+> This does not hamper the GRUB use case. One will
+> just need cdrecord for burning the CD, rather
+> than letting xorriso do:
+>   xorriso -as cdrecord -v dev=3D... blank=3Das_needed my_grub.iso
+>
+>
+> ------------------------------------------------
+>
+> So mainly the LIBS=3D-liconv remains as build
+> obstacle.
+>
+> I have changed the iconv detection code in
+> configure.ac meanwhile (to care for the "const"
+> ambiguity on FreeBSD). A new tarball
+>   http://www.gnu.org/software/xorriso/xorriso-0.5.3.tar.gz
+> is uploaded.
+>
+>   cat xorriso/xorriso_timestamp.h
+> should say
+>   #define Xorriso_timestamP "2010.04.10.180103"
+> or later.
+>
+> Could you please try it on cygwin without LIBS=3D
+> (but libiconv installed) and send me the log of
+> the failing compile run ?
+>
+>  =20
+I've tested with previous tarball. I'll retest on both systems with new o=
+ne.
+> If nothing else helps then i plan to set
+>   LIBS=3D"$LIBS -liconv"
+> in a special cygwin case in acinclude.m4.
+> (Do you know a reliable test pattern for cygwin ?
+>  Like *-*-linux* for Linux.)
+>
+> For now the double -liconv options give me hope
+> that it could work without that.
+>
+>
+> Have a nice day :)
+>
+> Thomas
+>
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
+>  =20
 
-I mean what you want is gzip random block access rather than stream
-access, and it's been already done, at least in Linux cloop.
 
-It is also general enough that it could be used for other files, not
-only fonts and can work separate of the font system.
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
 
-Thanks
 
-Michal
+
+--------------enigB2AB0FD69A1F8EF1128D68E3
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.10 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
+
+iF4EAREKAAYFAkvBwJgACgkQNak7dOguQgl7FwD/cNp8stYSe1vFEdmOEnbm2lDP
+9D1jYuYn5+Y+pdOLn6YA/1H2q+tQGIqslyqth5oJiG/craikKLLjCTcA/4p6fDn4
+=/RHv
+-----END PGP SIGNATURE-----
+
+--------------enigB2AB0FD69A1F8EF1128D68E3--
 
 
