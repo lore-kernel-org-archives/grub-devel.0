@@ -1,53 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1O0xfO-0008JO-DF
-	for mharc-grub-devel@gnu.org; Sun, 11 Apr 2010 09:57:38 -0400
+	id 1O111X-0004EV-Hs
+	for mharc-grub-devel@gnu.org; Sun, 11 Apr 2010 13:32:43 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1O0xfN-0008JA-1Y
-	for grub-devel@gnu.org; Sun, 11 Apr 2010 09:57:37 -0400
-Received: from [140.186.70.92] (port=53003 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1O0xfL-0008Iw-PZ
-	for grub-devel@gnu.org; Sun, 11 Apr 2010 09:57:36 -0400
+	id 1O111V-0004EG-Qy
+	for grub-devel@gnu.org; Sun, 11 Apr 2010 13:32:41 -0400
+Received: from [140.186.70.92] (port=42285 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1O111U-0004Du-BL
+	for grub-devel@gnu.org; Sun, 11 Apr 2010 13:32:41 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <hramrach@gmail.com>) id 1O0xfK-0006UI-JT
-	for grub-devel@gnu.org; Sun, 11 Apr 2010 09:57:35 -0400
-Received: from fg-out-1718.google.com ([72.14.220.156]:65363)
+	(envelope-from <cjwatson@ubuntu.com>) id 1O111S-00024G-Vq
+	for grub-devel@gnu.org; Sun, 11 Apr 2010 13:32:40 -0400
+Received: from smarthost02.mail.zen.net.uk ([212.23.3.141]:49718)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <hramrach@gmail.com>) id 1O0xfK-0006U4-Eu
-	for grub-devel@gnu.org; Sun, 11 Apr 2010 09:57:34 -0400
-Received: by fg-out-1718.google.com with SMTP id d23so746025fga.12
-	for <grub-devel@gnu.org>; Sun, 11 Apr 2010 06:57:33 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:sender:received:in-reply-to
-	:references:from:date:x-google-sender-auth:received:message-id
-	:subject:to:content-type:content-transfer-encoding;
-	bh=cotYmdGhwr6FYtFV+UxMlIvs7TB+cyi+o9iatR286wQ=;
-	b=U7bC86HvJvP1KB3WDN/DCCfYx/InUVl1y4h4oGCqel6HgJexgVMbIiQ1ugSyiHk8KO
-	ftuNzWC3OSSgBVSUttVxcTGdZdWHZAM7M276OhjKE/90OBaE5/OoWy0ruIMs1EutVH8o
-	mHYCcz43Zt/39V2Rxz0p/1s9uDiFjf+V0fMWY=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:sender:in-reply-to:references:from:date
-	:x-google-sender-auth:message-id:subject:to:content-type
-	:content-transfer-encoding;
-	b=K3sNSUs3b26pMsKcKF8HQAyZy6yA+Jj9sZzldA3AV4lEevNvK5Ttc/e+6Myl4wmf9G
-	uLGVmsdLgFKAYiazinaQ2tcLP4yMgUmSMIVQb2bmzzTvr42zfMQVUdREyzdDZAAStcYX
-	Q0L4yCfEY/8XkIHDQ21rQZhydU++gdGLfit0E=
-MIME-Version: 1.0
-Sender: hramrach@gmail.com
-Received: by 10.239.182.198 with HTTP; Sun, 11 Apr 2010 06:57:13 -0700 (PDT)
-In-Reply-To: <4BBF9995.5000908@gmail.com>
-References: <i2ka5d587fb1004080356gbf02706alf5d68ad090fe71a2@mail.gmail.com> 
-	<4BBF9995.5000908@gmail.com>
-From: Michal Suchanek <hramrach@centrum.cz>
-Date: Sun, 11 Apr 2010 15:57:13 +0200
-X-Google-Sender-Auth: 95743ed8a61c1697
-Received: by 10.239.160.19 with SMTP id a19mr224386hbd.165.1270994253200; Sun, 
-	11 Apr 2010 06:57:33 -0700 (PDT)
-Message-ID: <i2oa5d587fb1004110657zb69c4ce3o856c980eee3f26ad@mail.gmail.com>
+	(envelope-from <cjwatson@ubuntu.com>) id 1O111S-000244-RF
+	for grub-devel@gnu.org; Sun, 11 Apr 2010 13:32:38 -0400
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost02.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1O111P-0006Iq-3L
+	for grub-devel@gnu.org; Sun, 11 Apr 2010 17:32:35 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) for grub-devel@gnu.org
+	id 1O111O-0005Al-00; Sun, 11 Apr 2010 18:32:34 +0100
+Date: Sun, 11 Apr 2010 18:32:34 +0100
+From: Colin Watson <cjwatson@ubuntu.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Update builds broken
+Message-ID: <20100411173234.GD11833@riva.ucam.org>
+References: <4BC1C092.3010807@gmail.com> <10635786816111@192.168.2.69>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <10635786816111@192.168.2.69>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost02-IP: [82.69.40.219]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: How to prepare an ISO 9660 CD for booting via GRUB ?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,36 +46,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 11 Apr 2010 13:57:37 -0000
+X-List-Received-Date: Sun, 11 Apr 2010 17:32:42 -0000
 
-2010/4/9 Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com>:
-> Michal Suchanek wrote:
->> Hello
->>
->> When the source is updated rebuilding grub fails.
->>
->> The build descends into the source directory (..) to remake something
->> but fails nonetheless.
->>
->> Either these rules to descend into source directory are useless and
->> should be removed or they are broken and should be updated to actually
->> bring the source into buildable shape. Note that running autogen.sh in
->> the source directory manually fixes the issue.
->>
->>
-> I've applied my old maintainer-clean patch which fixed a problem in
-> RMKFILES evaluation. This might be related. Please retest
+On Sun, Apr 11, 2010 at 02:56:37PM +0200, Thomas Schmitt wrote:
+> > /usr/include/sys/cygwin.h:typedef unsigned long __uid32_t;
+> > So you need to use %lu or %lx on cygwin.
+> 
+> Ahum.
+> Although "(int)" would technically suffice and
+> "(unsigned long)" would suffice for all known
+> cases, i ponder whether i should use
+>   "%.f", (double) ...
 
-Not helping.
+C99 has uintmax_t and %ju.  If you don't want to rely on C99, unsigned
+long long and %llu would probably be best.
 
-When you revert to something like 1.97, build and revert to current
-again and rebuild the build fails. Maybe it will fix building revision
-*after* the patch but there is no way how to test that because the
-failure only occurs ofter major changes - probably adding and removing
-sources.
+I wouldn't use FP for this.
 
-Thanks
-
-Michal
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
 
