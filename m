@@ -1,44 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1O15Kr-0000kE-So
-	for mharc-grub-devel@gnu.org; Sun, 11 Apr 2010 18:08:57 -0400
+	id 1O17DM-0005TQ-0w
+	for mharc-grub-devel@gnu.org; Sun, 11 Apr 2010 20:09:20 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1O15Kq-0000jP-1k
-	for grub-devel@gnu.org; Sun, 11 Apr 2010 18:08:56 -0400
-Received: from [140.186.70.92] (port=35704 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1O15Ko-0000ia-32
-	for grub-devel@gnu.org; Sun, 11 Apr 2010 18:08:55 -0400
+	id 1O17DK-0005RV-Ah
+	for grub-devel@gnu.org; Sun, 11 Apr 2010 20:09:18 -0400
+Received: from [140.186.70.92] (port=57967 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1O17DI-0005Oq-PZ
+	for grub-devel@gnu.org; Sun, 11 Apr 2010 20:09:17 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <jordan.uggla@gmail.com>) id 1O15Km-0003fv-I4
-	for grub-devel@gnu.org; Sun, 11 Apr 2010 18:08:53 -0400
-Received: from mail-vw0-f41.google.com ([209.85.212.41]:33532)
+	(envelope-from <cjwatson@ubuntu.com>) id 1O17DG-0004EJ-Sj
+	for grub-devel@gnu.org; Sun, 11 Apr 2010 20:09:16 -0400
+Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:51530)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <jordan.uggla@gmail.com>) id 1O15Km-0003fq-Dt
-	for grub-devel@gnu.org; Sun, 11 Apr 2010 18:08:52 -0400
-Received: by vws15 with SMTP id 15so1172615vws.0
-	for <grub-devel@gnu.org>; Sun, 11 Apr 2010 15:08:51 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:from:date:received
-	:message-id:subject:to:content-type;
-	bh=+ORi/ASR/MOfI8Q2uMs0gGothg9pAXpKUFWaSBzu68I=;
-	b=atYEQMxpxZQgqmznwNSZJxANn3RinuG3kABvQnGdkjKA06SXxNNK9dJQMPhd0NqHPy
-	p++OXzyXyNTxQNQYlO9Bie/7Kuj42cVFgnzGGHzx0LwZGpwJoe6yTGGq2XXpo0SH/ciq
-	mj+VmzLM8grdMpyXPxA/5N1oRdLeO02dSwmek=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:from:date:message-id:subject:to:content-type;
-	b=ZtHeQkc+3iWP1jLqO+l40XbM7KJF00JZ6+tz513tB/aO3Lw7FeKjH96knvA64SRWov
-	rPrYXfiMvRxWOPwxdTWelyPZWCzidyou2jffnxcVk6FOT+vhdcwVumKwEu7oCYFQ2BfX
-	qzLCEzbZ5HC5tGCNgVbZp6mQtEJsGi0U8zONo=
-MIME-Version: 1.0
-Received: by 10.220.106.201 with HTTP; Sun, 11 Apr 2010 15:08:30 -0700 (PDT)
-From: Jordan Uggla <jordan.uggla@gmail.com>
-Date: Sun, 11 Apr 2010 15:08:30 -0700
-Received: by 10.220.107.167 with SMTP id b39mr1549819vcp.16.1271023730238; 
-	Sun, 11 Apr 2010 15:08:50 -0700 (PDT)
-Message-ID: <y2v9dd6c8711004111508xf2bf2e72m60c6da9a928fa74d@mail.gmail.com>
+	(envelope-from <cjwatson@ubuntu.com>) id 1O17DG-0004EA-HR
+	for grub-devel@gnu.org; Sun, 11 Apr 2010 20:09:14 -0400
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost03.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>)
+	id 1O17DE-0002bL-38; Mon, 12 Apr 2010 00:09:13 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) id 1O17D8-0000bv-00; Mon, 12 Apr 2010 01:09:06 +0100
+Date: Mon, 12 Apr 2010 01:09:06 +0100
+From: Colin Watson <cjwatson@ubuntu.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: "standard" for loop bootable iso images.
+Message-ID: <20100412000906.GG11833@riva.ucam.org>
+References: <20100410211015.GA26131@pina.cat>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20100410211015.GA26131@pina.cat>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost03-IP: [82.69.40.219]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Cc: marcos@softastur.org, malditoastur@gmail.com
+Subject: Re: escape strings in grub.cfg
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,43 +46,89 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 11 Apr 2010 22:08:56 -0000
+X-List-Received-Date: Mon, 12 Apr 2010 00:09:18 -0000
 
-Super GRUB2 disk 1.98s1 will include an option that will look for loop
-bootable iso files in /boot-isos/ on all devices and, for supported
-distributions, present a menu allowing you to boot from them.
-Currently the lua script that does this has to search for specific
-files on the iso to try to guess the distribution, and from there uses
-distribution-specific hard coded paths and kernel parameters. This is
-sub-optimal for many reasons, among them that new distributions need
-to be added to the script manually and even old ones may need updating
-for newer versions of the distribution. (This was the case for grml.)
+On Sat, Apr 10, 2010 at 10:10:15PM +0100, Carles Pina i Estany wrote:
+> Last weekend, the Asturian team found a bug in Grub. Thanks for the
+> debugging. The string that appears in grub.cfg for "Loading the initram"
+> in Asturian is "Cargando'l discu RAM inicial...". So grub.cfg looks
+> like:
+>         echo    Cargando'l discu RAM inicial...
+> 
+> This is syntactically invalid because the character "'".
+> 
+> Easy work around: generate the line like:
+> 	echo 	"Cargando'l discu RAM inicial..."
+> 
+> New problem: in some language, this string could have a double quote
+> inside.
+> 
+> New solution: escape the double quotes strings when they are used in
+> gettext and always use these strings with double quotes.
+> 
+> See the attached patch.
+> 
+> I'm not convinced of the patch, does anybody has a cleaner idea/patch?
 
-On the supergrub mailing list I proposed that distributions include a
-loopback.cfg, which would be a regular grub.cfg with the addition of
-extra kernel parameters needed to loop mount the iso file. To boot
-such an iso from grub you would loop mount the iso, set
-root=(loop-device), export a variable $iso_path with the path to the
-iso file, and then "configfile /boot/grub/loopback.cfg". You then get
-the distribution's full, up to date, list of options, and no
-special-casing of distributions is required.
+This doesn't cover everything - you've just moved the goalposts a bit.
+Here's the relevant bit of the lexer:
 
-Creating a suitable loopback.cfg is fairly easy, especially if the
-live distribution already uses grub2.  As an example, here is a commit
-modifying grml's grub.cfg so that it can be used normally or as a
-loopback.cfg (so they only have to maintain one file):
-http://tinyurl.com/y52w5se
+<SQUOTE>{
+  \'            {
+                  yy_pop_state (yyscanner);
+                  ARG (GRUB_SCRIPT_ARG_TYPE_SQSTR);
+                }
+  [^\']+        { COPY (yytext, yyleng); }
+}
 
-Adrian responded to my proposal pointing me to
-http://mgerards.net/blog/?p=16 and suggesting I ask here if there had
-been any progress with that idea. That post suggests having a
-multiboot bootloader on the iso, passing the iso path to the
-bootloader via the multiboot cmdline.
+<DQUOTE>{
+  \"            {
+                  yy_pop_state (yyscanner);
+                  ARG (GRUB_SCRIPT_ARG_TYPE_DQSTR);
+                }
+  \$            {
+                  yy_push_state (VAR, yyscanner);
+                  ARG (GRUB_SCRIPT_ARG_TYPE_DQSTR);
+                }
+  \\\\          { COPY ("\\", 1); }
+  \\\"          { COPY ("\"", 1); }
+  \\\n          { /* ignore */ }
+  [^\"$\\\n]+   { COPY (yytext, yyleng); }
+  (.|\n)        { COPY (yytext, yyleng); }
+}
 
-Any comments on either proposal, or an entirely different one, are
-welcome and encouraged.
+In other words, only ' is special (as a terminator) when reading a
+single-quoted string, and the sequences " $ \\ \" \n are special inside
+a double-quoted string.  (Incidentally, I think there's another bug
+here; if $ is special, \$ should be special as well.)
+
+Given this, wouldn't you be better off using single-quotes instead?
+You'd then end up with:
+
+          echo    'Cargando'\''l discu RAM inicial...'
+
+... where the construction used to escape ' is "close quotes, literal ',
+reopen quotes".  (Tested in grub-emu.)
+
+> +gettext_escape_double_quotes ()
+> +{
+> +  echo -n $(gettext $@) | sed 's/\"/\\\"/'
+> +}
+
+This is underquoted, and in any case the 'echo -n' is redundant since
+gettext itself already writes to standard output and $() substitution
+strips trailing newlines.  $@ requires special treatment, and that sed
+s/// command needs /g.  With my suggestion, I'd recommend:
+
+  gettext_quoted () {
+    gettext "$@" | sed "s/'/'\\\\''/g"
+  }
+
+... and then make sure it's enclosed in '' rather than "" wherever it's
+used (or modify the sed to put single-quotes at the start and end, if
+that works out neater).
 
 -- 
-Jordan Uggla (Jordan_U on irc.freenode.net)
+Colin Watson                                       [cjwatson@ubuntu.com]
 
 
