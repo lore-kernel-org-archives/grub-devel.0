@@ -1,59 +1,31 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1O1E8B-0000Li-16
-	for mharc-grub-devel@gnu.org; Mon, 12 Apr 2010 03:32:27 -0400
+	id 1O1JzU-0003Gv-IV
+	for mharc-grub-devel@gnu.org; Mon, 12 Apr 2010 09:47:52 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1O1E80-0000J9-0m
-	for grub-devel@gnu.org; Mon, 12 Apr 2010 03:32:16 -0400
-Received: from [140.186.70.92] (port=45639 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1O1E7v-0000I0-5f
-	for grub-devel@gnu.org; Mon, 12 Apr 2010 03:32:12 -0400
+	id 1O1JzS-0003Fn-DW
+	for grub-devel@gnu.org; Mon, 12 Apr 2010 09:47:50 -0400
+Received: from [140.186.70.92] (port=41518 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1O1JzQ-0003Ef-R6
+	for grub-devel@gnu.org; Mon, 12 Apr 2010 09:47:49 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1O1E7l-0005Yj-3H
-	for grub-devel@gnu.org; Mon, 12 Apr 2010 03:32:02 -0400
-Received: from mail-bw0-f223.google.com ([209.85.218.223]:55085)
+	(envelope-from <blusseau@zetam.org>) id 1O1JzP-0005Ww-CP
+	for grub-devel@gnu.org; Mon, 12 Apr 2010 09:47:48 -0400
+Received: from smtpout01s1.x-echo.com ([193.252.149.37]:50470)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1O1E7k-0005YP-U8
-	for grub-devel@gnu.org; Mon, 12 Apr 2010 03:32:01 -0400
-Received: by bwz23 with SMTP id 23so1902830bwz.26
-	for <grub-devel@gnu.org>; Mon, 12 Apr 2010 00:31:59 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:cc:subject:references:in-reply-to
-	:x-enigmail-version:content-type;
-	bh=XYApiBuSeRCN6mabxuaKSxBDoiZXPhEL0SAUf07qEw0=;
-	b=ac3vpyI0qosKYseTyhqc7KAlMWfJyJDYRtm8UouZYs6T5Q5tGl3ZEY4sRS2Iu7iW5m
-	slXs1eLkZpTf6oKf2seGnynTa3alBBmAUeKXerY3uaozHOEYBeGHG0JD4DYygBm6OSjA
-	ttA6mk0u1YWTu1QYbh9TLNAvKu3fCpxyeQ3Bw=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:cc:subject
-	:references:in-reply-to:x-enigmail-version:content-type;
-	b=MR3yBf56G2MG5WP6dAkc2yYH4qDsdAjcbWK51GyzkYYAO6ecfBYtMzvBkNPCI2XPxa
-	XnTRkbCEgpJI2eAZwBVT4n3oKgOLzXhxHaBcG0tKwesqYTvz4uE0cn6/hpCIOZjQ8Z2Z
-	oizCe7W74dHMQtCdxQbb4azlE2W1Eh0vferbU=
-Received: by 10.204.5.140 with SMTP id 12mr4382215bkv.34.1271057519051;
-	Mon, 12 Apr 2010 00:31:59 -0700 (PDT)
-Received: from debian.bg45.phnet (hg-public-dock-69-dhcp.ethz.ch
-	[82.130.80.69])
-	by mx.google.com with ESMTPS id 16sm1641536bwz.1.2010.04.12.00.31.57
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Mon, 12 Apr 2010 00:31:57 -0700 (PDT)
-Message-ID: <4BC2CC6C.9050205@gmail.com>
-Date: Mon, 12 Apr 2010 09:31:56 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
+	(envelope-from <blusseau@zetam.org>) id 1O1JzP-0005W2-4F
+	for grub-devel@gnu.org; Mon, 12 Apr 2010 09:47:47 -0400
+Message-ID: <4BC321D2.2060802@zetam.org>
+Date: Mon, 12 Apr 2010 15:36:18 +0200
+From: Yves Blusseau <blusseau@zetam.org>
+User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; fr;
+	rv:1.9.2.2pre) Gecko/20100302 Lightning/1.0b2pre Lanikai/3.1b1
 MIME-Version: 1.0
-To: Colin D Bennett <colin@gibibit.com>
-References: <1267019540.8797.9.camel@EK>	<4BB65231.10205@gmail.com>	<1270446606.2581.41.camel@EK>	<4BBF69BF.1060105@gmail.com>
-	<20100409125638.7fd2bd84@svelte>
-In-Reply-To: <20100409125638.7fd2bd84@svelte>
-X-Enigmail-Version: 0.95.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enigBE6F23BCE663A6F1CF132519"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] Font antialiasing v2
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: multipart/signed; protocol="application/pkcs7-signature";
+	micalg=sha1; boundary="------------ms020806020602010900070601"
+X-AV-Checked: ClamAV using ClamSMTP
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Problem compiling grub 1.98 on MacOSX
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -66,75 +38,114 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 12 Apr 2010 07:32:17 -0000
+X-List-Received-Date: Mon, 12 Apr 2010 13:47:50 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigBE6F23BCE663A6F1CF132519
-Content-Type: text/plain; charset=UTF-8
+This is a cryptographically signed message in MIME format.
+
+--------------ms020806020602010900070601
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: quoted-printable
 
+  Hi,
 
->> Mixing compression and font engine will make the code more complex and=
+i have an error when trying to compile grub 1.98 on MacOSX 10.6.2:
 
->> bug prone. It's better to put compression layer below the font and
->> make font subsystem unaware of it. The only exception is if
->> compression takes advantage of knowing font structures.
->>    =20
->
-> My aim was to make it more practical to have full Unicode fonts of a
-> decent size.  Compressing the font would greatly decrease the disk
-> space required, but if the entire font file was compressed using, for
-> instance, GZip, then (generally speaking) the entire file would
-> have to be decompressed to use the font.  This would probably make it
-> far too slow to display the GRUB menu when a few fonts were loaded.
->
-> In my thoughts on font compression, there are a couple of opposing
-> factors:
->
-> - Compressing too little data produces poorer compression since there
-> is less redundancy to eliminate.  Consider the extreme case of
-> compressing each glyph by itself with GZip.
->
-> - Compressing too much data means that more time is spent
-> decompressing glyphs at runtime that will not be used (in general, a
-> small fraction a Unicode font would be used at once in GRUB).  Consider=
+gcc-4.2 -Iboot/i386/pc -I./boot/i386/pc -I./include -I. -I./include=20
+-Wall -W -DASM_FILE=3D1 -nostdinc -fno-builtin  -Os=20
+-DGRUB_MACHINE_PCBIOS=3D1 -Wall -W -Wshadow -Wpointer-arith=20
+-Wmissing-prototypes                -Wundef -Wstrict-prototypes -g=20
+-falign-jumps=3D1 -falign-loops=3D1 -falign-functions=3D1 -mno-mmx -mno-s=
+se=20
+-mno-sse2 -mno-3dnow -DAPPLE_CC=3D1 -fnested-functions -m32 -m32 =20
+-DGRUB_FILE=3D\"boot/i386/pc/diskboot.S\" -MD -c -o=20
+diskboot_img-boot_i386_pc_diskboot.o boot/i386/pc/diskboot.S
+gcc-4.2 -o diskboot.exec diskboot_img-boot_i386_pc_diskboot.o -nostdlib  =
 
-> the extreme case of compressing the entire font as a single unit with
-> GZip.
->
->  =20
-This issue should be handled at compress time by choosing to compress by
-blocks of desired size. This way font layer doesn't need to care anymore.=
+-m32  -nostdlib -nostdlib -static -Wl,-preload -Wl,-segalign,20=20
+-Wl,-image_base,0x8000
+ld_classic: diskboot_img-boot_i386_pc_diskboot.o illegal reference to=20
+debug section, from non-debug section (__TEXT,__text) via relocation=20
+entry (5) to section (__DWARF,__debug_line)
+collect2: ld returned 1 exit status
+make: *** [diskboot.exec] Error 1
 
-> By compressing blocks of characters, where each block contains a number=
 
-> of characters that represents a compromise between too little data for
-> good compression on disk and too much data for wasted time decompressin=
-g
-> unused glyphs, good compression and good runtime performance can be
-> attained.
->  =20
+If i had .byte 0 at the end of boot/i386/pc/diskboot.S the error is=20
+removed but the size of diskboot.img is 544 bytes instead of 512.
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+Best regards,
+Yves Blusseau
 
 
 
---------------enigBE6F23BCE663A6F1CF132519
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+--------------ms020806020602010900070601
+Content-Type: application/pkcs7-signature; name="smime.p7s"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="smime.p7s"
+Content-Description: S/MIME Cryptographic Signature
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
-
-iF4EAREKAAYFAkvCzGwACgkQNak7dOguQgn+ewD/arnANwoSP9dbGzEwE5W8bBXU
-5ZgtoJG5qzoYOFea6cQA/2/mWKRh4NHDCeQzVh3/jiDm2RGiGPfsZ6PJ2nSxjUGV
-=odb4
------END PGP SIGNATURE-----
-
---------------enigBE6F23BCE663A6F1CF132519--
+MIAGCSqGSIb3DQEHAqCAMIACAQExCzAJBgUrDgMCGgUAMIAGCSqGSIb3DQEHAQAAoIIJTzCC
+AwIwggJroAMCAQICEAMAOQUZKD6tTRh30DfkC/0wDQYJKoZIhvcNAQEFBQAwYjELMAkGA1UE
+BhMCWkExJTAjBgNVBAoTHFRoYXd0ZSBDb25zdWx0aW5nIChQdHkpIEx0ZC4xLDAqBgNVBAMT
+I1RoYXd0ZSBQZXJzb25hbCBGcmVlbWFpbCBJc3N1aW5nIENBMB4XDTA5MDQxNDEzMzA0NloX
+DTEwMDQxNDEzMzA0NlowRDEfMB0GA1UEAxMWVGhhd3RlIEZyZWVtYWlsIE1lbWJlcjEhMB8G
+CSqGSIb3DQEJARYSYmx1c3NlYXVAemV0YW0ub3JnMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A
+MIIBCgKCAQEAnHsh2NH/5qb24DH07hhK/dO+to+NYeISv+Bv09Jlwk2yVKfBGjBAsk/o0cGt
+eMjrS+8XuxmhRavOkZRq05eg7jIxj/goVYk77OAVpHwbrvGF50QZdToe7WosgzKmp0Kj1CRs
+xRETiCr37Z82EaHi7UriR7lh9sAcjdBLBK/esI84BITMj1X0hwninr5z+aQJhxxK3LNzV5ak
+LMTCHhjm3zbDfy23FdQd38zlZZF7BX8DLjMopYQHrMy0dW9jG3wK56+Y1KerpxFKaaF6Vbe7
+d3qw1T+L6p+MPLkSo+gMpXR9XsVonYLw+ci/Rye+b48p1/BLd8dPFj8FzfyS9z4KuQIDAQAB
+o1MwUTAPBgNVHQ8BAf8EBQMDB/mAMBEGCWCGSAGG+EIBAQQEAwIFoDAdBgNVHREEFjAUgRJi
+bHVzc2VhdUB6ZXRhbS5vcmcwDAYDVR0TAQH/BAIwADANBgkqhkiG9w0BAQUFAAOBgQA0MvI4
+LNOjcHDzAEPfF/8lnh92rvTwF1kUFrKSVWRaZRNwGoVqnFf8xVZdFbzslKj2pJnU1jBxHhnz
+1HxbmRXU0eUloZktCPfcKy+EMnQa5bvMMH3NaKdoAsj6fabJIqRMRs6kr/4hnYY6V6U6fhja
+z8UMueP4Ru/v6zncwMmfpTCCAwIwggJroAMCAQICEAMAOQUZKD6tTRh30DfkC/0wDQYJKoZI
+hvcNAQEFBQAwYjELMAkGA1UEBhMCWkExJTAjBgNVBAoTHFRoYXd0ZSBDb25zdWx0aW5nIChQ
+dHkpIEx0ZC4xLDAqBgNVBAMTI1RoYXd0ZSBQZXJzb25hbCBGcmVlbWFpbCBJc3N1aW5nIENB
+MB4XDTA5MDQxNDEzMzA0NloXDTEwMDQxNDEzMzA0NlowRDEfMB0GA1UEAxMWVGhhd3RlIEZy
+ZWVtYWlsIE1lbWJlcjEhMB8GCSqGSIb3DQEJARYSYmx1c3NlYXVAemV0YW0ub3JnMIIBIjAN
+BgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAnHsh2NH/5qb24DH07hhK/dO+to+NYeISv+Bv
+09Jlwk2yVKfBGjBAsk/o0cGteMjrS+8XuxmhRavOkZRq05eg7jIxj/goVYk77OAVpHwbrvGF
+50QZdToe7WosgzKmp0Kj1CRsxRETiCr37Z82EaHi7UriR7lh9sAcjdBLBK/esI84BITMj1X0
+hwninr5z+aQJhxxK3LNzV5akLMTCHhjm3zbDfy23FdQd38zlZZF7BX8DLjMopYQHrMy0dW9j
+G3wK56+Y1KerpxFKaaF6Vbe7d3qw1T+L6p+MPLkSo+gMpXR9XsVonYLw+ci/Rye+b48p1/BL
+d8dPFj8FzfyS9z4KuQIDAQABo1MwUTAPBgNVHQ8BAf8EBQMDB/mAMBEGCWCGSAGG+EIBAQQE
+AwIFoDAdBgNVHREEFjAUgRJibHVzc2VhdUB6ZXRhbS5vcmcwDAYDVR0TAQH/BAIwADANBgkq
+hkiG9w0BAQUFAAOBgQA0MvI4LNOjcHDzAEPfF/8lnh92rvTwF1kUFrKSVWRaZRNwGoVqnFf8
+xVZdFbzslKj2pJnU1jBxHhnz1HxbmRXU0eUloZktCPfcKy+EMnQa5bvMMH3NaKdoAsj6fabJ
+IqRMRs6kr/4hnYY6V6U6fhjaz8UMueP4Ru/v6zncwMmfpTCCAz8wggKooAMCAQICAQ0wDQYJ
+KoZIhvcNAQEFBQAwgdExCzAJBgNVBAYTAlpBMRUwEwYDVQQIEwxXZXN0ZXJuIENhcGUxEjAQ
+BgNVBAcTCUNhcGUgVG93bjEaMBgGA1UEChMRVGhhd3RlIENvbnN1bHRpbmcxKDAmBgNVBAsT
+H0NlcnRpZmljYXRpb24gU2VydmljZXMgRGl2aXNpb24xJDAiBgNVBAMTG1RoYXd0ZSBQZXJz
+b25hbCBGcmVlbWFpbCBDQTErMCkGCSqGSIb3DQEJARYccGVyc29uYWwtZnJlZW1haWxAdGhh
+d3RlLmNvbTAeFw0wMzA3MTcwMDAwMDBaFw0xMzA3MTYyMzU5NTlaMGIxCzAJBgNVBAYTAlpB
+MSUwIwYDVQQKExxUaGF3dGUgQ29uc3VsdGluZyAoUHR5KSBMdGQuMSwwKgYDVQQDEyNUaGF3
+dGUgUGVyc29uYWwgRnJlZW1haWwgSXNzdWluZyBDQTCBnzANBgkqhkiG9w0BAQEFAAOBjQAw
+gYkCgYEAxKY8VXNV+065yplaHmjAdQRwnd/p/6Me7L3N9VvyGna9fww6YfK/Uc4B1OVQCjDX
+AmNaLIkVcI7dyfArhVqqP3FWy688Cwfn8R+RNiQqE88r1fOCdz0Dviv+uxg+B79AgAJk16em
+u59l0cUqVIUPSAR/p7bRPGEEQB5kGXJgt/sCAwEAAaOBlDCBkTASBgNVHRMBAf8ECDAGAQH/
+AgEAMEMGA1UdHwQ8MDowOKA2oDSGMmh0dHA6Ly9jcmwudGhhd3RlLmNvbS9UaGF3dGVQZXJz
+b25hbEZyZWVtYWlsQ0EuY3JsMAsGA1UdDwQEAwIBBjApBgNVHREEIjAgpB4wHDEaMBgGA1UE
+AxMRUHJpdmF0ZUxhYmVsMi0xMzgwDQYJKoZIhvcNAQEFBQADgYEASIzRUIPqCy7MDaNmrGcP
+f6+svsIXoUOWlJ1/TCG4+DYfqi2fNi/A9BxQIJNwPP2t4WFiw9k6GX6EsZkbAMUaC4J0niVQ
+lGLH2ydxVyWN3amcOY6MIE9lX5Xa9/eH1sYITq726jTlEBpbNU1341YheILcIRk13iSx0x1G
+/11fZU8xggNxMIIDbQIBATB2MGIxCzAJBgNVBAYTAlpBMSUwIwYDVQQKExxUaGF3dGUgQ29u
+c3VsdGluZyAoUHR5KSBMdGQuMSwwKgYDVQQDEyNUaGF3dGUgUGVyc29uYWwgRnJlZW1haWwg
+SXNzdWluZyBDQQIQAwA5BRkoPq1NGHfQN+QL/TAJBgUrDgMCGgUAoIIB0DAYBgkqhkiG9w0B
+CQMxCwYJKoZIhvcNAQcBMBwGCSqGSIb3DQEJBTEPFw0xMDA0MTIxMzM2MThaMCMGCSqGSIb3
+DQEJBDEWBBRUuK8m0a6FSLNVqXYW/8QpAEHR0zBfBgkqhkiG9w0BCQ8xUjBQMAsGCWCGSAFl
+AwQBAjAKBggqhkiG9w0DBzAOBggqhkiG9w0DAgICAIAwDQYIKoZIhvcNAwICAUAwBwYFKw4D
+AgcwDQYIKoZIhvcNAwICASgwgYUGCSsGAQQBgjcQBDF4MHYwYjELMAkGA1UEBhMCWkExJTAj
+BgNVBAoTHFRoYXd0ZSBDb25zdWx0aW5nIChQdHkpIEx0ZC4xLDAqBgNVBAMTI1RoYXd0ZSBQ
+ZXJzb25hbCBGcmVlbWFpbCBJc3N1aW5nIENBAhADADkFGSg+rU0Yd9A35Av9MIGHBgsqhkiG
+9w0BCRACCzF4oHYwYjELMAkGA1UEBhMCWkExJTAjBgNVBAoTHFRoYXd0ZSBDb25zdWx0aW5n
+IChQdHkpIEx0ZC4xLDAqBgNVBAMTI1RoYXd0ZSBQZXJzb25hbCBGcmVlbWFpbCBJc3N1aW5n
+IENBAhADADkFGSg+rU0Yd9A35Av9MA0GCSqGSIb3DQEBAQUABIIBADKsIHJqUxZHbP1X1ga0
+k3f320Kdxtl1wSPDBcN2mx3QlKlkNqoUGcfMNXwkUGhsX0XQ/yH0LP3Se/YKZC53adYCQkH6
+qb0WvtrIdnJxLuuqmiEiJz54p0Sux2S3Kmx+o8M3INeAJNsT3zyve8Fju4A/sePqOhLjxiIw
+unBvgDjw15Cy9FZKeHBp+/Tczwc5tuvaXED+2mZ82Y05cmn76vrYFZKmfv+b4IwkKuyFuwxQ
+sFuZodUYhLS8MGNtVZRO26064lyTEbNt90PP60/oDzKyJCFPbXGKanj+W2KGIkWtXtA+ASee
+NMgxPU36VrtWRyyaen1d+EULaAupd4q8ErIAAAAAAAA=
+--------------ms020806020602010900070601--
 
 
