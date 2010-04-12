@@ -1,39 +1,59 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1O17DM-0005TQ-0w
-	for mharc-grub-devel@gnu.org; Sun, 11 Apr 2010 20:09:20 -0400
+	id 1O1E8B-0000Li-16
+	for mharc-grub-devel@gnu.org; Mon, 12 Apr 2010 03:32:27 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1O17DK-0005RV-Ah
-	for grub-devel@gnu.org; Sun, 11 Apr 2010 20:09:18 -0400
-Received: from [140.186.70.92] (port=57967 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1O17DI-0005Oq-PZ
-	for grub-devel@gnu.org; Sun, 11 Apr 2010 20:09:17 -0400
+	id 1O1E80-0000J9-0m
+	for grub-devel@gnu.org; Mon, 12 Apr 2010 03:32:16 -0400
+Received: from [140.186.70.92] (port=45639 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1O1E7v-0000I0-5f
+	for grub-devel@gnu.org; Mon, 12 Apr 2010 03:32:12 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <cjwatson@ubuntu.com>) id 1O17DG-0004EJ-Sj
-	for grub-devel@gnu.org; Sun, 11 Apr 2010 20:09:16 -0400
-Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:51530)
+	(envelope-from <phcoder@gmail.com>) id 1O1E7l-0005Yj-3H
+	for grub-devel@gnu.org; Mon, 12 Apr 2010 03:32:02 -0400
+Received: from mail-bw0-f223.google.com ([209.85.218.223]:55085)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <cjwatson@ubuntu.com>) id 1O17DG-0004EA-HR
-	for grub-devel@gnu.org; Sun, 11 Apr 2010 20:09:14 -0400
-Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost03.mail.zen.net.uk with esmtp (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>)
-	id 1O17DE-0002bL-38; Mon, 12 Apr 2010 00:09:13 +0000
-Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
-	(Debian)) id 1O17D8-0000bv-00; Mon, 12 Apr 2010 01:09:06 +0100
-Date: Mon, 12 Apr 2010 01:09:06 +0100
-From: Colin Watson <cjwatson@ubuntu.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20100412000906.GG11833@riva.ucam.org>
-References: <20100410211015.GA26131@pina.cat>
+	(envelope-from <phcoder@gmail.com>) id 1O1E7k-0005YP-U8
+	for grub-devel@gnu.org; Mon, 12 Apr 2010 03:32:01 -0400
+Received: by bwz23 with SMTP id 23so1902830bwz.26
+	for <grub-devel@gnu.org>; Mon, 12 Apr 2010 00:31:59 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:cc:subject:references:in-reply-to
+	:x-enigmail-version:content-type;
+	bh=XYApiBuSeRCN6mabxuaKSxBDoiZXPhEL0SAUf07qEw0=;
+	b=ac3vpyI0qosKYseTyhqc7KAlMWfJyJDYRtm8UouZYs6T5Q5tGl3ZEY4sRS2Iu7iW5m
+	slXs1eLkZpTf6oKf2seGnynTa3alBBmAUeKXerY3uaozHOEYBeGHG0JD4DYygBm6OSjA
+	ttA6mk0u1YWTu1QYbh9TLNAvKu3fCpxyeQ3Bw=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:cc:subject
+	:references:in-reply-to:x-enigmail-version:content-type;
+	b=MR3yBf56G2MG5WP6dAkc2yYH4qDsdAjcbWK51GyzkYYAO6ecfBYtMzvBkNPCI2XPxa
+	XnTRkbCEgpJI2eAZwBVT4n3oKgOLzXhxHaBcG0tKwesqYTvz4uE0cn6/hpCIOZjQ8Z2Z
+	oizCe7W74dHMQtCdxQbb4azlE2W1Eh0vferbU=
+Received: by 10.204.5.140 with SMTP id 12mr4382215bkv.34.1271057519051;
+	Mon, 12 Apr 2010 00:31:59 -0700 (PDT)
+Received: from debian.bg45.phnet (hg-public-dock-69-dhcp.ethz.ch
+	[82.130.80.69])
+	by mx.google.com with ESMTPS id 16sm1641536bwz.1.2010.04.12.00.31.57
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Mon, 12 Apr 2010 00:31:57 -0700 (PDT)
+Message-ID: <4BC2CC6C.9050205@gmail.com>
+Date: Mon, 12 Apr 2010 09:31:56 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20100410211015.GA26131@pina.cat>
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Originating-Smarthost03-IP: [82.69.40.219]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-Cc: marcos@softastur.org, malditoastur@gmail.com
-Subject: Re: escape strings in grub.cfg
+To: Colin D Bennett <colin@gibibit.com>
+References: <1267019540.8797.9.camel@EK>	<4BB65231.10205@gmail.com>	<1270446606.2581.41.camel@EK>	<4BBF69BF.1060105@gmail.com>
+	<20100409125638.7fd2bd84@svelte>
+In-Reply-To: <20100409125638.7fd2bd84@svelte>
+X-Enigmail-Version: 0.95.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enigBE6F23BCE663A6F1CF132519"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH] Font antialiasing v2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,89 +66,75 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 12 Apr 2010 00:09:18 -0000
+X-List-Received-Date: Mon, 12 Apr 2010 07:32:17 -0000
 
-On Sat, Apr 10, 2010 at 10:10:15PM +0100, Carles Pina i Estany wrote:
-> Last weekend, the Asturian team found a bug in Grub. Thanks for the
-> debugging. The string that appears in grub.cfg for "Loading the initram"
-> in Asturian is "Cargando'l discu RAM inicial...". So grub.cfg looks
-> like:
->         echo    Cargando'l discu RAM inicial...
-> 
-> This is syntactically invalid because the character "'".
-> 
-> Easy work around: generate the line like:
-> 	echo 	"Cargando'l discu RAM inicial..."
-> 
-> New problem: in some language, this string could have a double quote
-> inside.
-> 
-> New solution: escape the double quotes strings when they are used in
-> gettext and always use these strings with double quotes.
-> 
-> See the attached patch.
-> 
-> I'm not convinced of the patch, does anybody has a cleaner idea/patch?
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enigBE6F23BCE663A6F1CF132519
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-This doesn't cover everything - you've just moved the goalposts a bit.
-Here's the relevant bit of the lexer:
 
-<SQUOTE>{
-  \'            {
-                  yy_pop_state (yyscanner);
-                  ARG (GRUB_SCRIPT_ARG_TYPE_SQSTR);
-                }
-  [^\']+        { COPY (yytext, yyleng); }
-}
+>> Mixing compression and font engine will make the code more complex and=
 
-<DQUOTE>{
-  \"            {
-                  yy_pop_state (yyscanner);
-                  ARG (GRUB_SCRIPT_ARG_TYPE_DQSTR);
-                }
-  \$            {
-                  yy_push_state (VAR, yyscanner);
-                  ARG (GRUB_SCRIPT_ARG_TYPE_DQSTR);
-                }
-  \\\\          { COPY ("\\", 1); }
-  \\\"          { COPY ("\"", 1); }
-  \\\n          { /* ignore */ }
-  [^\"$\\\n]+   { COPY (yytext, yyleng); }
-  (.|\n)        { COPY (yytext, yyleng); }
-}
+>> bug prone. It's better to put compression layer below the font and
+>> make font subsystem unaware of it. The only exception is if
+>> compression takes advantage of knowing font structures.
+>>    =20
+>
+> My aim was to make it more practical to have full Unicode fonts of a
+> decent size.  Compressing the font would greatly decrease the disk
+> space required, but if the entire font file was compressed using, for
+> instance, GZip, then (generally speaking) the entire file would
+> have to be decompressed to use the font.  This would probably make it
+> far too slow to display the GRUB menu when a few fonts were loaded.
+>
+> In my thoughts on font compression, there are a couple of opposing
+> factors:
+>
+> - Compressing too little data produces poorer compression since there
+> is less redundancy to eliminate.  Consider the extreme case of
+> compressing each glyph by itself with GZip.
+>
+> - Compressing too much data means that more time is spent
+> decompressing glyphs at runtime that will not be used (in general, a
+> small fraction a Unicode font would be used at once in GRUB).  Consider=
 
-In other words, only ' is special (as a terminator) when reading a
-single-quoted string, and the sequences " $ \\ \" \n are special inside
-a double-quoted string.  (Incidentally, I think there's another bug
-here; if $ is special, \$ should be special as well.)
+> the extreme case of compressing the entire font as a single unit with
+> GZip.
+>
+>  =20
+This issue should be handled at compress time by choosing to compress by
+blocks of desired size. This way font layer doesn't need to care anymore.=
 
-Given this, wouldn't you be better off using single-quotes instead?
-You'd then end up with:
+> By compressing blocks of characters, where each block contains a number=
 
-          echo    'Cargando'\''l discu RAM inicial...'
+> of characters that represents a compromise between too little data for
+> good compression on disk and too much data for wasted time decompressin=
+g
+> unused glyphs, good compression and good runtime performance can be
+> attained.
+>  =20
 
-... where the construction used to escape ' is "close quotes, literal ',
-reopen quotes".  (Tested in grub-emu.)
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
 
-> +gettext_escape_double_quotes ()
-> +{
-> +  echo -n $(gettext $@) | sed 's/\"/\\\"/'
-> +}
 
-This is underquoted, and in any case the 'echo -n' is redundant since
-gettext itself already writes to standard output and $() substitution
-strips trailing newlines.  $@ requires special treatment, and that sed
-s/// command needs /g.  With my suggestion, I'd recommend:
 
-  gettext_quoted () {
-    gettext "$@" | sed "s/'/'\\\\''/g"
-  }
+--------------enigBE6F23BCE663A6F1CF132519
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
-... and then make sure it's enclosed in '' rather than "" wherever it's
-used (or modify the sed to put single-quotes at the start and end, if
-that works out neater).
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.10 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
 
--- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+iF4EAREKAAYFAkvCzGwACgkQNak7dOguQgn+ewD/arnANwoSP9dbGzEwE5W8bBXU
+5ZgtoJG5qzoYOFea6cQA/2/mWKRh4NHDCeQzVh3/jiDm2RGiGPfsZ6PJ2nSxjUGV
+=odb4
+-----END PGP SIGNATURE-----
+
+--------------enigBE6F23BCE663A6F1CF132519--
 
 
