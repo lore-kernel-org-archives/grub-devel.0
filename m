@@ -1,37 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1O1j88-0001Ta-V1
-	for mharc-grub-devel@gnu.org; Tue, 13 Apr 2010 12:38:28 -0400
+	id 1O1lV9-00053r-Bk
+	for mharc-grub-devel@gnu.org; Tue, 13 Apr 2010 15:10:23 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1O1j86-0001SV-N8
-	for grub-devel@gnu.org; Tue, 13 Apr 2010 12:38:26 -0400
-Received: from [140.186.70.92] (port=60709 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1O1j85-0001SH-AZ
-	for grub-devel@gnu.org; Tue, 13 Apr 2010 12:38:26 -0400
+	id 1O1lV7-00052x-3J
+	for grub-devel@gnu.org; Tue, 13 Apr 2010 15:10:21 -0400
+Received: from [140.186.70.92] (port=56743 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1O1lV4-00052l-V5
+	for grub-devel@gnu.org; Tue, 13 Apr 2010 15:10:19 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <scdbackup@gmx.net>) id 1O1j83-0005ps-Cl
-	for grub-devel@gnu.org; Tue, 13 Apr 2010 12:38:25 -0400
-Received: from mail.gmx.net ([213.165.64.20]:53263)
-	by eggs.gnu.org with smtp (Exim 4.69)
-	(envelope-from <scdbackup@gmx.net>) id 1O1j83-0005pW-0R
-	for grub-devel@gnu.org; Tue, 13 Apr 2010 12:38:23 -0400
-Received: (qmail invoked by alias); 13 Apr 2010 16:38:12 -0000
-Received: from 165.126.46.212.adsl.ncore.de (HELO 192.168.2.69)
-	[212.46.126.165]
-	by mail.gmx.net (mp008) with SMTP; 13 Apr 2010 18:38:12 +0200
-X-Authenticated: #2145628
-X-Provags-ID: V01U2FsdGVkX18rtfsYYwUrvX5iAHcr9lm2NOGmtfO4cfMKPCKk1l
-	1wgfE4VectLXAc
-Date: Tue, 13 Apr 2010 18:37:28 +0200
-From: "Thomas Schmitt" <scdbackup@gmx.net>
+	(envelope-from <Christian.Franke@t-online.de>) id 1O1lV3-0004uX-AP
+	for grub-devel@gnu.org; Tue, 13 Apr 2010 15:10:18 -0400
+Received: from mailout05.t-online.de ([194.25.134.82]:55083)
+	by eggs.gnu.org with esmtp (Exim 4.69)
+	(envelope-from <Christian.Franke@t-online.de>) id 1O1lV3-0004uF-5Y
+	for grub-devel@gnu.org; Tue, 13 Apr 2010 15:10:17 -0400
+Received: from fwd02.aul.t-online.de (fwd02.aul.t-online.de )
+	by mailout05.t-online.de with smtp 
+	id 1O1lV0-0007UK-3X; Tue, 13 Apr 2010 21:10:14 +0200
+Received: from [192.168.2.100]
+	(bRDgdaZfZhz9fF+mo4f9lVtIJJFuWmfRe3yfN-BFx4wn7YRwWCX+O3HGjugceIEwEk@[217.235.169.166])
+	by fwd02.aul.t-online.de
+	with esmtp id 1O1lUm-1hjr040; Tue, 13 Apr 2010 21:10:00 +0200
+Message-ID: <4BC4C189.6020409@t-online.de>
+Date: Tue, 13 Apr 2010 21:10:01 +0200
+From: Christian Franke <Christian.Franke@t-online.de>
+User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
+	rv:1.9.1.8) Gecko/20100205 SeaMonkey/2.0.3
+MIME-Version: 1.0
 To: grub-devel@gnu.org
-References: <4BC48E12.6070506@zetam.org>
-In-Reply-To: <4BC48E12.6070506@zetam.org>
-Message-Id: <106336843611168@192.168.2.69>
-X-Y-GMX-Trusted: 0
-X-FuHaFi: 0.56999999999999995
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: Compilation error of xorriso on MacOSX
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ID: bRDgdaZfZhz9fF+mo4f9lVtIJJFuWmfRe3yfN-BFx4wn7YRwWCX+O3HGjugceIEwEk
+X-TOI-MSGID: 30139d39-803a-4c3c-88c3-a72e68626797
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: NEED_REGISTER_FRAME_INFO can be replaced by -static-libgcc
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,49 +46,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 13 Apr 2010 16:38:27 -0000
+X-List-Received-Date: Tue, 13 Apr 2010 19:10:21 -0000
 
 Hi,
 
-Yves Blusseau wrote:
-> http://www.mail-archive.com/autoconf@gnu.org/msg13241.html
-> there a VL_LIB_READLINE macro
+a note regarding this fix:
 
-Ahum. A whole family of libraries.
-Not only libreadline but also libedit, and
-libeditline. This can become as interesting as
-the situation with iconv.
-But to our luck, libreadline is only nice to
-have, not essential as is iconv.
+2010-04-11  Vladimir Serbinenko <...>
 
-So i now rather run a test build of all the
-desired libreadline functions and the <*.h>
-files. If that fails, then i flatly disable
-readline.
-(acinclude.m4 : LIBBURNIA_ASSERT_READLINE)
+         Fix cygwin compilation.
 
-The new configure test for suitable libreadline
-is ready and uploaded as xorriso-0.5.3.tar.gz.
-Version timestamp :  2010.04.13.154201
-(or later)
+         * configure.ac: Define NEED_REGISTER_FRAME_INFO.
+         * include/grub/misc.h (__register_frame_info)
+         [NEED_REGISTER_FRAME_INFO && !UTIL]: New export.
+         (__deregister_frame_info) [NEED_REGISTER_FRAME_INFO && !UTIL]: 
+Likewise.
+         * kern/misc.c (__register_frame_info)
+         [NEED_REGISTER_FRAME_INFO && !UTIL]: New empty function.
+         (__deregister_frame_info) [NEED_REGISTER_FRAME_INFO && !UTIL]: 
+Likewise.
 
 
-> I will make a MacPorts file so that xorriso can be build without problems on
-> OSX.
+--- configure.ac    2010-04-11 14:14:51 +0000
++++ configure.ac    2010-04-12 14:58:44 +0000
+@@ -376,7 +376,11 @@
+  # For platforms where ELF is not the default link format.
+  AC_MSG_CHECKING([for command to convert module to ELF format])
+  case "${host_os}" in
+-  cygwin) TARGET_OBJ2ELF='grub-pe2elf' ;;
++  cygwin) TARGET_OBJ2ELF='grub-pe2elf';
++# FIXME: put proper test here
++  AC_DEFINE([NEED_REGISTER_FRAME_INFO], 1,
++        [Define to 1 if GCC generates calls to __register_frame_info()])
++  ;;
+    *) ;;
 
-Please wait with publishing until version 0.5.4
-gets released.
-I am currently working through the list of
-minor problems. This should be done within a
-few days.
-(In general version 0.X.even is for production
- whereas 0.X.odd is merry development. Next
- development cycle will be 0.5.4 and 0.5.5.)
 
+The *_frame_info symbols are set undefined to force linkage of the 
+libgcc_s shared library or dll.
 
-Have a nice day :)
+This can be prevented by TARGET_LDFLAGS=-static-libgcc. To build from 
+grub-1.98 tarball on Cygwin, run configure with this argument.
 
-Thomas
+May also be necessary on other build platforms when -shared-libgcc is 
+the default. It may be possible simply set -static-libgcc unconditionally.
+
+-- 
+Regards,
+Christian Franke
 
 
 
