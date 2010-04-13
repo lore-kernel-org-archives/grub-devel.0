@@ -1,56 +1,57 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1O1ljQ-0000zA-Gq
-	for mharc-grub-devel@gnu.org; Tue, 13 Apr 2010 15:25:08 -0400
+	id 1O1ns0-00047t-QH
+	for mharc-grub-devel@gnu.org; Tue, 13 Apr 2010 17:42:08 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1O1ljO-0000yw-W2
-	for grub-devel@gnu.org; Tue, 13 Apr 2010 15:25:07 -0400
-Received: from [140.186.70.92] (port=58190 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1O1ljM-0000yj-JH
-	for grub-devel@gnu.org; Tue, 13 Apr 2010 15:25:05 -0400
+	id 1O1nry-00047o-Pq
+	for grub-devel@gnu.org; Tue, 13 Apr 2010 17:42:06 -0400
+Received: from [140.186.70.92] (port=53496 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1O1nrw-00047g-Gq
+	for grub-devel@gnu.org; Tue, 13 Apr 2010 17:42:05 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1O1ljK-0006rc-NY
-	for grub-devel@gnu.org; Tue, 13 Apr 2010 15:25:04 -0400
-Received: from mail-bw0-f223.google.com ([209.85.218.223]:64303)
+	(envelope-from <carles@pina.cat>) id 1O1nrv-0002Mc-2C
+	for grub-devel@gnu.org; Tue, 13 Apr 2010 17:42:04 -0400
+Received: from relay1-d.mail.gandi.net ([217.70.183.193]:54818)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1O1ljK-0006rF-F3
-	for grub-devel@gnu.org; Tue, 13 Apr 2010 15:25:02 -0400
-Received: by bwz23 with SMTP id 23so4032947bwz.26
-	for <grub-devel@gnu.org>; Tue, 13 Apr 2010 12:25:01 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:x-enigmail-version:content-type;
-	bh=3JOeO+v/v30ob+lGzpmKJpLMHm+1581d/lR0wX0KRJM=;
-	b=jYoWJpZSyQldywOw0AJlubCVaA/DvVNhlmt864inY9WCOg833BiON1aiELZqyYAX4d
-	vw6oVaC8q3xDDspPjQ+EdbnQYUq5KOYwk8dNpxTQskn4bTqMPdpkXGuAe5d0bN+ExmkK
-	y43S04Rf87BCNtpYE9nZnQUm1aX/y2644hpMk=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=ip89EhSQkRlomsRmMaBsXYUHz1YB4ZFPS5YItr9CduxvysrfImfoetTmPd8qdGQ29V
-	4sCi3YRuxUCuoO2PFMueTW8qG6L4NXffZiHNxZBwMfe/bfTl2+THsxmSF1HKQ11DZFfB
-	AhFqeCzLfqDDW9y8LZUlJ/ZXhaHZeQmk/kyRY=
-Received: by 10.204.33.131 with SMTP id h3mr1721690bkd.53.1271186700798;
-	Tue, 13 Apr 2010 12:25:00 -0700 (PDT)
-Received: from debian.bg45.phnet (gprs59.swisscom-mobile.ch [193.247.250.59])
-	by mx.google.com with ESMTPS id 13sm2580493bwz.15.2010.04.13.12.24.58
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Tue, 13 Apr 2010 12:24:59 -0700 (PDT)
-Message-ID: <4BC4C4FA.2050005@gmail.com>
-Date: Tue, 13 Apr 2010 21:24:42 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
-MIME-Version: 1.0
+	(envelope-from <carles@pina.cat>) id 1O1nru-0002MQ-Sp
+	for grub-devel@gnu.org; Tue, 13 Apr 2010 17:42:03 -0400
+X-Originating-IP: 217.70.178.45
+Received: from mfilter4-d.gandi.net (mfilter4-d.gandi.net [217.70.178.45])
+	by relay1-d.mail.gandi.net (Postfix) with ESMTP id 2DCFF2552FB;
+	Tue, 13 Apr 2010 23:41:59 +0200 (CEST)
+X-Virus-Scanned: Debian amavisd-new at mfilter4-d.gandi.net
+Received: from relay1-d.mail.gandi.net ([217.70.183.193])
+	by mfilter4-d.gandi.net (mfilter4-d.gandi.net [217.70.178.45])
+	(amavisd-new, port 10024)
+	with ESMTP id DJXlgx0vjCJq; Tue, 13 Apr 2010 23:41:55 +0200 (CEST)
+X-Originating-IP: 80.32.81.197
+Received: from mail.pina.cat (197.Red-80-32-81.staticIP.rima-tde.net
+	[80.32.81.197]) (Authenticated sender: pina@pina.cat)
+	by relay1-d.mail.gandi.net (Postfix) with ESMTPSA id C4B7A2552F5;
+	Tue, 13 Apr 2010 23:41:50 +0200 (CEST)
+Received: from pinux (cpc2-hari6-0-0-cust86.hari.cable.virginmedia.com
+	[82.45.164.87])
+	by mail.pina.cat (Postfix) with ESMTPA id 725E5288F2F5E;
+	Tue, 13 Apr 2010 23:34:46 +0200 (CEST)
+Received: from pinux (localhost.localdomain [127.0.0.1])
+	by pinux (Postfix) with ESMTP id 68E81894F9E;
+	Tue, 13 Apr 2010 22:33:09 +0100 (BST)
+Received: by pinux (Postfix, from userid 1000)
+	id 526C2894F9A; Tue, 13 Apr 2010 22:31:27 +0100 (BST)
+Date: Tue, 13 Apr 2010 22:31:27 +0100
+From: Carles Pina i Estany <carles@pina.cat>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <4BC4C189.6020409@t-online.de>
-In-Reply-To: <4BC4C189.6020409@t-online.de>
-X-Enigmail-Version: 0.95.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig0A49AA781F9355F515758BE4"
+Message-ID: <20100413213127.GD31498@pina.cat>
+References: <20100410211015.GA26131@pina.cat>
+	<20100412000906.GG11833@riva.ucam.org>
+	<20100413130419.GA9578@riva.ucam.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20100413130419.GA9578@riva.ucam.org>
+User-Agent: Mutt/1.5.20 (2009-06-14)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: NEED_REGISTER_FRAME_INFO can be replaced by -static-libgcc
+Cc: marcos@softastur.org, malditoastur@gmail.com
+Subject: Re: escape strings in grub.cfg
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -63,58 +64,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 13 Apr 2010 19:25:07 -0000
-
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig0A49AA781F9355F515758BE4
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-Christian Franke wrote:
-> Hi,
->
-> a note regarding this fix:
->
-
->
-> The *_frame_info symbols are set undefined to force linkage of the
-> libgcc_s shared library or dll.
->
-> This can be prevented by TARGET_LDFLAGS=3D-static-libgcc. To build from=
-
-> grub-1.98 tarball on Cygwin, run configure with this argument.
->
-> May also be necessary on other build platforms when -shared-libgcc is
-> the default. It may be possible simply set -static-libgcc
-> unconditionally.
->
-We already supply -lgcc --static-libgcc. Do you know why it still had
-issues?
-And I also doubt usefullness of pulling these functions since reference
-to them is purely dummy: no relocation uses it so it will only increase
-code size. Another concern is the behviour of these functions in grub
-environment if they ever get called.
-
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+X-List-Received-Date: Tue, 13 Apr 2010 21:42:07 -0000
 
 
+Hi,
 
---------------enig0A49AA781F9355F515758BE4
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+On Apr/13/2010, Colin Watson wrote:
+> On Mon, Apr 12, 2010 at 01:09:06AM +0100, Colin Watson wrote:
+> > With my suggestion, I'd recommend:
+> > 
+> >   gettext_quoted () {
+> >     gettext "$@" | sed "s/'/'\\\\''/g"
+> >   }
+> > 
+> > ... and then make sure it's enclosed in '' rather than "" wherever it's
+> > used (or modify the sed to put single-quotes at the start and end, if
+> > that works out neater).
+> 
+> I've gone ahead and committed a patch based on this to trunk, and I'll
+> backport it to Ubuntu Lucid shortly as well.  Testing welcome!
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
+thanks Colin, I'll do some tests as well.
 
-iF4EAREKAAYFAkvExQYACgkQNak7dOguQglDzQEAggJelYsuaoAhVGLXtYi1TH3I
-ZWb3sAcbZfbwILRKpSoA/2Mcjuf+3xGeFTFAga9dkG1rgBe7SiT19GXquMMAFO/Y
-=nQ7Y
------END PGP SIGNATURE-----
-
---------------enig0A49AA781F9355F515758BE4--
+-- 
+Carles Pina i Estany
+	http://pinux.info
 
 
