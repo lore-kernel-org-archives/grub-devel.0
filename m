@@ -1,57 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1O1fKn-0007yj-5x
-	for mharc-grub-devel@gnu.org; Tue, 13 Apr 2010 08:35:17 -0400
+	id 1O1foQ-0003Ay-QJ
+	for mharc-grub-devel@gnu.org; Tue, 13 Apr 2010 09:05:54 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1O1fKk-0007xh-UC
-	for grub-devel@gnu.org; Tue, 13 Apr 2010 08:35:15 -0400
-Received: from [140.186.70.92] (port=54637 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1O1fKj-0007wp-EE
-	for grub-devel@gnu.org; Tue, 13 Apr 2010 08:35:14 -0400
+	id 1O1foP-0003At-Bh
+	for grub-devel@gnu.org; Tue, 13 Apr 2010 09:05:53 -0400
+Received: from [140.186.70.92] (port=48692 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1O1fnW-0002wH-F0
+	for grub-devel@gnu.org; Tue, 13 Apr 2010 09:05:52 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1O1fKd-0003ds-RB
-	for grub-devel@gnu.org; Tue, 13 Apr 2010 08:35:13 -0400
-Received: from mail-bw0-f223.google.com ([209.85.218.223]:60360)
+	(envelope-from <cjwatson@ubuntu.com>) id 1O1fmv-0000lJ-A8
+	for grub-devel@gnu.org; Tue, 13 Apr 2010 09:04:26 -0400
+Received: from smarthost02.mail.zen.net.uk ([212.23.3.141]:35527)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1O1fKd-0003dW-5L
-	for grub-devel@gnu.org; Tue, 13 Apr 2010 08:35:07 -0400
-Received: by bwz23 with SMTP id 23so3571711bwz.26
-	for <grub-devel@gnu.org>; Tue, 13 Apr 2010 05:35:05 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:x-enigmail-version:content-type;
-	bh=chDePGPiTaDRBPW+MXu8iIAoBrsyfbMorVSlU9Se4TU=;
-	b=CNsa/hBW6TIALQgmsRWsKiy3E+fGIHbdd0MW7ojyf8LQSQjx4MxLEEPsXdeWn56ed1
-	YJLgh+zbwiwVkmyGpqONecm1prljYFihqmUr84ykQJutQwDL9mJZ9QcCBgLi38IUvJc9
-	QArVxmTavxiYd8mNpiV07KFVaKRET5d6b9tUk=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=bPGBTLkDsBqBYTM3oLUVh7pvD6+UpozkvOHmA1mBgUpTKdxZwKHp79DAYuOceRv+3X
-	Ta4K21r3gQR41Le7PuVSe/qxUwa+yLuRq47dx6A5BaRkkBSTrsHlS6k8hsrLazkhGyf7
-	0RkBdFLS0uVFODOApc2l5uMjj1AKoLErKtooA=
-Received: by 10.204.144.86 with SMTP id y22mr6398967bku.39.1271162103893;
-	Tue, 13 Apr 2010 05:35:03 -0700 (PDT)
-Received: from debian.bg45.phnet (hg-public-dock-69-dhcp.ethz.ch
-	[82.130.80.69])
-	by mx.google.com with ESMTPS id 16sm2362768bwz.5.2010.04.13.05.35.01
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Tue, 13 Apr 2010 05:35:03 -0700 (PDT)
-Message-ID: <4BC464EE.4070801@gmail.com>
-Date: Tue, 13 Apr 2010 14:34:54 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
-MIME-Version: 1.0
+	(envelope-from <cjwatson@ubuntu.com>) id 1O1fmv-0000lA-5A
+	for grub-devel@gnu.org; Tue, 13 Apr 2010 09:04:21 -0400
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost02.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>)
+	id 1O1fmu-0003YI-3s; Tue, 13 Apr 2010 13:04:20 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) id 1O1fmt-0002bR-00; Tue, 13 Apr 2010 14:04:19 +0100
+Date: Tue, 13 Apr 2010 14:04:19 +0100
+From: Colin Watson <cjwatson@ubuntu.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <4BC45B28.8000401@zetam.org> <106334060327668@192.168.2.69>
-In-Reply-To: <106334060327668@192.168.2.69>
-X-Enigmail-Version: 0.95.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig63FD18DB8853317B0564A1FF"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Compilation error of xorriso on MacOSX
+Message-ID: <20100413130419.GA9578@riva.ucam.org>
+References: <20100410211015.GA26131@pina.cat>
+	<20100412000906.GG11833@riva.ucam.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20100412000906.GG11833@riva.ucam.org>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost02-IP: [82.69.40.219]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Cc: marcos@softastur.org, malditoastur@gmail.com
+Subject: Re: escape strings in grub.cfg
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -64,46 +47,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 13 Apr 2010 12:35:15 -0000
+X-List-Received-Date: Tue, 13 Apr 2010 13:05:53 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig63FD18DB8853317B0564A1FF
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+On Mon, Apr 12, 2010 at 01:09:06AM +0100, Colin Watson wrote:
+> With my suggestion, I'd recommend:
+> 
+>   gettext_quoted () {
+>     gettext "$@" | sed "s/'/'\\\\''/g"
+>   }
+> 
+> ... and then make sure it's enclosed in '' rather than "" wherever it's
+> used (or modify the sed to put single-quotes at the start and end, if
+> that works out neater).
 
-Thomas Schmitt wrote:
-> i would try
->
->   make clean
->   export LDFLAGS=3D"-L/opt/local/lib"
->   ./configure ...options...
->   make
->  =20
-You need to add CFLAGS=3D-I/opt/local/include too. Otherwise you risk
-hitting e.g. different structures in library and application. But
-optimally there should be a configure option for this. I don't know how
-to make it properly with autotools though.
+I've gone ahead and committed a patch based on this to trunk, and I'll
+backport it to Ubuntu Lucid shortly as well.  Testing welcome!
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
-
-
-
---------------enig63FD18DB8853317B0564A1FF
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
-
-iF4EAREKAAYFAkvEZPQACgkQNak7dOguQglJtQEAnOASFysQ4ewj2iAKBnkZGvSm
-YQkh4XA/vdZ7W7u0bKMBAJIYfggF72/X3Hm8pDXpg2hygRMl6Wj1/HO5XTUFaq2L
-=d/eL
------END PGP SIGNATURE-----
-
---------------enig63FD18DB8853317B0564A1FF--
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
 
