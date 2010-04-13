@@ -1,54 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1O1Qdl-0005nZ-K6
-	for mharc-grub-devel@gnu.org; Mon, 12 Apr 2010 16:53:53 -0400
+	id 1O1c1U-0000dY-Kz
+	for mharc-grub-devel@gnu.org; Tue, 13 Apr 2010 05:03:08 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1O1Qdj-0005m8-PM
-	for grub-devel@gnu.org; Mon, 12 Apr 2010 16:53:51 -0400
-Received: from [140.186.70.92] (port=36223 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1O1Qdi-0005kx-De
-	for grub-devel@gnu.org; Mon, 12 Apr 2010 16:53:51 -0400
+	id 1O1UOF-0006xy-4q
+	for grub-devel@gnu.org; Mon, 12 Apr 2010 20:54:07 -0400
+Received: from [140.186.70.92] (port=45802 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1O1UOD-0006xB-GM
+	for grub-devel@gnu.org; Mon, 12 Apr 2010 20:54:06 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <hramrach@gmail.com>) id 1O1Qdg-0004J8-Jq
-	for grub-devel@gnu.org; Mon, 12 Apr 2010 16:53:50 -0400
-Received: from mail-bw0-f217.google.com ([209.85.218.217]:62387)
+	(envelope-from <screennameless@gmail.com>) id 1O1UO3-0002CN-Ug
+	for grub-devel@gnu.org; Mon, 12 Apr 2010 20:54:04 -0400
+Received: from mail-yw0-f191.google.com ([209.85.211.191]:40515)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <hramrach@gmail.com>) id 1O1Qdg-0004Iz-EU
-	for grub-devel@gnu.org; Mon, 12 Apr 2010 16:53:48 -0400
-Received: by bwz9 with SMTP id 9so4643874bwz.9
-	for <grub-devel@gnu.org>; Mon, 12 Apr 2010 13:53:47 -0700 (PDT)
+	(envelope-from <screennameless@gmail.com>) id 1O1UO3-0002C3-Rp
+	for grub-devel@gnu.org; Mon, 12 Apr 2010 20:53:55 -0400
+Received: by ywh29 with SMTP id 29so8281170ywh.14
+	for <grub-devel@gnu.org>; Mon, 12 Apr 2010 17:53:54 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:sender:received:in-reply-to
-	:references:from:date:x-google-sender-auth:received:message-id
-	:subject:to:content-type:content-transfer-encoding;
-	bh=Pd9n5J3TWSuQfIUKXx8iBpQz/mHvcQRhXMPwexoPClk=;
-	b=BPm1ahyep4j5EiVTV0NX142EL+9fNbCKwNR1DprjkLhYbD48V2XpcTpBe0IItlmHrn
-	Z3PdPCHlI87za9/RMIEWPbDoShSt8r7LbI5nJem51r2DpoPh4hHJJdXXqFA7FF8QVtDL
-	dR/yUJdoZ5fs2/R9VwJ50H2cPp+t82ix0Dx8Y=
+	h=domainkey-signature:mime-version:received:from:date:received
+	:message-id:subject:to:content-type;
+	bh=LBeYMo6MiufWSe59c6H/0A1np5o8X2qylGGNnQA2o9I=;
+	b=XYTUeXehLdEhbHQWT7zGEXmt05SrX3wJget0ENxW1lSLWdZT2V31OBmPpXL0E25Kdo
+	dB7aIW3G4+EZtuFiV1Ylgcp8KkoPPYMz/2ah661Utd/Oz8mKo40M1qJ+5DVrOcp4+uNY
+	vFrpkrvhcjnhvpcf4R2nX8XKnBoiOnaiZyd30=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:sender:in-reply-to:references:from:date
-	:x-google-sender-auth:message-id:subject:to:content-type
-	:content-transfer-encoding;
-	b=q5Fx+eF/AcO60Z8dG+p86mf/HX0PykHmghmYaXOoim2XDc60szvXNiiNOndPMd+gwo
-	aioQlNqyuBNE0BX140aM3FxzTWk8pWZ5vpN335e1jC9vxkzvxsFHxSXp3udvdCuhmOEW
-	9A9+81dbj+DZUNqvl6o/AFzw0U42Ox4101dKg=
+	h=mime-version:from:date:message-id:subject:to:content-type;
+	b=FGQ0O8S9QcPQlbcGZfThkuqAD3q3k2vnNe24582U87umsU5tBxf3+LuNMbP5x7Wajm
+	+GiM0Gd56QZHYvZhE5hgZpJH5GlYMKVbo6BALvcacnxHK3+WLV/ON2OZpvQaGplYbUAn
+	8DrN6RTFtIPuD9JPDvIh2N0pHhk50emoe9JOk=
 MIME-Version: 1.0
-Sender: hramrach@gmail.com
-Received: by 10.204.51.144 with HTTP; Mon, 12 Apr 2010 13:53:27 -0700 (PDT)
-In-Reply-To: <201004122013.57030.szymon@janc.net.pl>
-References: <1267019540.8797.9.camel@EK>
-	<p2pa5d587fb1004121024x6dc23bbva67922fe73d7ce09@mail.gmail.com>
-	<4BC35898.3090005@gmail.com> <201004122013.57030.szymon@janc.net.pl>
-From: Michal Suchanek <hramrach@centrum.cz>
-Date: Mon, 12 Apr 2010 22:53:27 +0200
-X-Google-Sender-Auth: d3305de147b8864c
-Received: by 10.204.9.6 with SMTP id j6mr5652545bkj.37.1271105627188; Mon, 12 
-	Apr 2010 13:53:47 -0700 (PDT)
-Message-ID: <s2wa5d587fb1004121353t42e2f83bod3be644442a8d04d@mail.gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Received: by 10.100.10.15 with HTTP; Mon, 12 Apr 2010 17:53:32 -0700 (PDT)
+From: Caleb Godwin <screennameless@gmail.com>
+Date: Mon, 12 Apr 2010 20:53:32 -0400
+Received: by 10.101.27.3 with SMTP id e3mr8640972anj.123.1271120032639; Mon, 
+	12 Apr 2010 17:53:52 -0700 (PDT)
+Message-ID: <y2z81928d011004121753o4392c891l7235908da06598d4@mail.gmail.com>
+To: grub-devel@gnu.org
+Content-Type: multipart/alternative; boundary=001636b2b96004377e048413b264
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Font antialiasing v2
+X-Mailman-Approved-At: Tue, 13 Apr 2010 05:03:06 -0400
+Subject: Chainloading to Truecrypt?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,46 +52,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 12 Apr 2010 20:53:52 -0000
+X-List-Received-Date: Tue, 13 Apr 2010 00:54:07 -0000
 
-On 12 April 2010 20:13, Szymon Janc <szymon@janc.net.pl> wrote:
-> Dnia poniedzia=C5=82ek 12 kwiecie=C5=84 2010 o 19:30:00 Vladimir '=CF=86-=
-coder/phcoder'
-> Serbinenko napisa=C5=82(a):
->> > You can also buffer the block offsets so that you can seek in the part
->> > of the file you have seen already.
->>
->> Decompressor is stateful so you'll need to save the sate as well which
->> may eat more RAM than decompressing the whole uncompressed file. It also
->> doesn't solve the issue of retrieving e.g. the last character from
->> compressed file without retrieving all preceding ones
->
-> I think that Michal was refering to cache already read blocks metadata (w=
-hich
-> is not a bad idea if file is often seek back and forward).
+--001636b2b96004377e048413b264
+Content-Type: text/plain; charset=ISO-8859-1
 
-I am not sure we are talking about the same thing here.
+I'm almost certain that this question has been asked before, but it didn't
+really help at all. So, I have two partitions; 1) A TrueCrypt-encrypted
+Windows 7 partition, and 2) A dm-crypt/LUKS encrypted Ubuntu 9.10 partition.
 
-Most compression formats don't compress the whole file, they compress
-only fixed sized parts of the file =3D blocks. This is because there is
-a fixed limit on the dictionary size and other technical reasons. The
-other reason is that if you have a tar archive or something like that
-it looks differently in different places so applying blanket
-compression to the whole thing might not be that much of a win anyway.
+I am trying to keep my bootloader simple in that it will load GRUB
+automatically, then if I choose 'Windows 7', it'll load the Truecrypt
+bootloader and allow me to enter my password. Unfortunately, the old method
+of copying the truecrypt MBR to a file and booting from that only produces a
+"Truecrypt bootloader corrupted" error. And, since GRUB2 doesn't support
+booting from ISO's, I can't boot from the Truecrypt rescue ISO.
 
-So you could seek in the file if you knew where these blocks start but
-they are different size after compression and  it is not required to
-store an index in the compressed file (and probably is not in most) as
-the next block simply starts after the previous one and you know the
-previous block ended when you finish decompressing it. However, there
-is no reason to throw away the information once you obtain it by
-decompressing some blocks.
+Any ideas? I've tried everything.
+Thanks!
 
-I guess there is no more metadata to be gained at this level but you
-could mean other blocks at some other level.
+-- 
+I just saved a bunch of money on my car insurance by threatening my agent
+with a golf club. --xkcd
 
-Thanks
+--001636b2b96004377e048413b264
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
 
-Michal
+I&#39;m almost certain that this question has been asked before, but it did=
+n&#39;t really help at all. So, I have two partitions; 1) A TrueCrypt-encry=
+pted Windows 7 partition, and 2) A dm-crypt/LUKS encrypted Ubuntu 9.10 part=
+ition.<br>
+
+<br>I am trying to keep my bootloader simple in that it will load GRUB auto=
+matically, then if I choose &#39;Windows 7&#39;, it&#39;ll load the Truecry=
+pt bootloader and allow me to enter my password. Unfortunately, the old met=
+hod of copying the truecrypt MBR to a file and booting from that only produ=
+ces a &quot;Truecrypt bootloader corrupted&quot; error. And, since GRUB2 do=
+esn&#39;t support booting from ISO&#39;s, I can&#39;t boot from the Truecry=
+pt rescue ISO.<br>
+
+<br>Any ideas? I&#39;ve tried everything.<br>Thanks!<br clear=3D"all"><br>-=
+- <br>I just saved a bunch of money on my car insurance by threatening my a=
+gent with a golf club. --xkcd<br>
+
+--001636b2b96004377e048413b264--
 
 
