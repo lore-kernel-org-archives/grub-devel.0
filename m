@@ -1,52 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1O1uSE-0001Sj-0r
-	for mharc-grub-devel@gnu.org; Wed, 14 Apr 2010 00:43:58 -0400
+	id 1O1zwp-0002tn-6t
+	for mharc-grub-devel@gnu.org; Wed, 14 Apr 2010 06:35:55 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1O1uSC-0001Sc-2x
-	for grub-devel@gnu.org; Wed, 14 Apr 2010 00:43:56 -0400
-Received: from [140.186.70.92] (port=52169 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1O1uS9-0001ST-PX
-	for grub-devel@gnu.org; Wed, 14 Apr 2010 00:43:54 -0400
+	id 1O1zwm-0002tE-CO
+	for grub-devel@gnu.org; Wed, 14 Apr 2010 06:35:52 -0400
+Received: from [140.186.70.92] (port=38507 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1O1zwk-0002ro-4i
+	for grub-devel@gnu.org; Wed, 14 Apr 2010 06:35:51 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <bvk.groups@gmail.com>) id 1O1uS7-0007yD-UO
-	for grub-devel@gnu.org; Wed, 14 Apr 2010 00:43:53 -0400
-Received: from mail-pw0-f41.google.com ([209.85.160.41]:65467)
+	(envelope-from <Christian.Franke@t-online.de>) id 1O1zwe-0006Fo-FG
+	for grub-devel@gnu.org; Wed, 14 Apr 2010 06:35:45 -0400
+Received: from mailout08.t-online.de ([194.25.134.20]:39463)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <bvk.groups@gmail.com>) id 1O1uS7-0007y6-Pe
-	for grub-devel@gnu.org; Wed, 14 Apr 2010 00:43:51 -0400
-Received: by pwi2 with SMTP id 2so7554642pwi.0
-	for <grub-devel@gnu.org>; Tue, 13 Apr 2010 21:43:50 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:date:received:message-id:subject:from:to:cc:content-type
-	:content-transfer-encoding;
-	bh=2mha1ceNtTUsF44fbPTkvHBQj5nqVT+B2xwP4SBw/dQ=;
-	b=ZniaDUR8qWAXNJKIlt24HzuFMZPMS2zoYwHoXylOf0YqJbVnX7Kgfp0OZll3HoQ4Dq
-	pnEu7FTJt5sjPJ28FnlhOVbtGUnQjs6btsOD6Cq2lbdyi49/qP78q1thrk0Nf9uM9DMA
-	2NJm1kIUGTplzMusRXqdZz7fbdJ1Ri1VolY80=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:cc:content-type:content-transfer-encoding;
-	b=BRvAlkUyLD7talvxTzxKUY3tDJtlFyD5eu/P8FrEqLU+vlanZofCDVh+WTUR3jCUhx
-	qNT0fF+OOPhhZj+/WdLy5wAb3FdJiVNzOEqGRJQ4a9xiYYKbW0iJvXGQ8F8eRVImMiq0
-	pvbpD6rZ3GGvqloA+SAl/SwDqR/aRbZ+oUO4Q=
+	(envelope-from <Christian.Franke@t-online.de>) id 1O1zwd-0006Fi-TI
+	for grub-devel@gnu.org; Wed, 14 Apr 2010 06:35:44 -0400
+Received: from fwd02.aul.t-online.de (fwd02.aul.t-online.de )
+	by mailout08.t-online.de with smtp 
+	id 1O1zwc-0001IT-6b; Wed, 14 Apr 2010 12:35:42 +0200
+Received: from [192.168.2.100]
+	(Gcl+KwZlYhMzddwD2Cjxm5g7kW+RA8UOfGPkzWopjUtGZmTY6ZVT-CmFY1Z508OQ42@[217.235.186.228])
+	by fwd02.aul.t-online.de
+	with esmtp id 1O1zwY-1KMyJ60; Wed, 14 Apr 2010 12:35:38 +0200
+Message-ID: <4BC59A74.5080900@t-online.de>
+Date: Wed, 14 Apr 2010 12:35:32 +0200
+From: Christian Franke <Christian.Franke@t-online.de>
+User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
+	rv:1.9.1.8) Gecko/20100205 SeaMonkey/2.0.3
 MIME-Version: 1.0
-Received: by 10.142.186.8 with HTTP; Tue, 13 Apr 2010 21:43:34 -0700 (PDT)
-In-Reply-To: <y2jd019d53c1004120949keebac3b1if422251578736821@mail.gmail.com>
-References: <20100410211015.GA26131@pina.cat>
-	<20100412000906.GG11833@riva.ucam.org>
-	<y2jd019d53c1004120949keebac3b1if422251578736821@mail.gmail.com>
-Date: Wed, 14 Apr 2010 10:13:34 +0530
-Received: by 10.142.122.9 with SMTP id u9mr3073144wfc.339.1271220214376; Tue, 
-	13 Apr 2010 21:43:34 -0700 (PDT)
-Message-ID: <i2zd019d53c1004132143y119bcc06u713d2f26772361b1@mail.gmail.com>
-From: BVK Chaitanya <bvk.groups@gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Cc: marcos@softastur.org, malditoastur@gmail.com
-Subject: Re: escape strings in grub.cfg
+References: <4BC4C189.6020409@t-online.de> <4BC4C4FA.2050005@gmail.com>
+In-Reply-To: <4BC4C4FA.2050005@gmail.com>
+Content-Type: multipart/mixed; boundary="------------000401050604040208060007"
+X-ID: Gcl+KwZlYhMzddwD2Cjxm5g7kW+RA8UOfGPkzWopjUtGZmTY6ZVT-CmFY1Z508OQ42
+X-TOI-MSGID: b5c77559-c6d3-4146-b8fa-0743039cb049
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: NEED_REGISTER_FRAME_INFO can be replaced by -static-libgcc
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,30 +47,91 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 14 Apr 2010 04:43:56 -0000
+X-List-Received-Date: Wed, 14 Apr 2010 10:35:52 -0000
 
-On Mon, Apr 12, 2010 at 10:19 PM, BVK Chaitanya <bvk.groups@gmail.com> wrot=
-e:
-> On Mon, Apr 12, 2010 at 5:39 AM, Colin Watson <cjwatson@ubuntu.com> wrote=
-:
+This is a multi-part message in MIME format.
+--------------000401050604040208060007
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+
+Vladimir 'φ-coder/phcoder' Serbinenko wrote:
+> Christian Franke wrote:
+>    
+>
+>> The *_frame_info symbols are set undefined to force linkage of the
+>> libgcc_s shared library or dll.
 >>
->> In other words, only ' is special (as a terminator) when reading a
->> single-quoted string, and the sequences " $ \\ \" \n are special inside
->> a double-quoted string. =A0(Incidentally, I think there's another bug
->> here; if $ is special, \$ should be special as well.)
+>> This can be prevented by TARGET_LDFLAGS=-static-libgcc. To build from
+>> grub-1.98 tarball on Cygwin, run configure with this argument.
 >>
+>> May also be necessary on other build platforms when -shared-libgcc is
+>> the default. It may be possible simply set -static-libgcc
+>> unconditionally.
+>>
+>>      
+> We already supply -lgcc --static-libgcc. Do you know why it still had
+> issues?
+>    
+
+The above is only set when linking the kernel image.
+
+According to 'gcc -dumpspecs' of Cygwin gcc 4.3.4-3, options '-u 
+___[de]register_frame_info' are always passed to the linker if 
+-static-libgcc is not specified. This is Cygwin and MinGW specific: In 
+the exe startup code these symbols are loaded only if present, so the 
+DLL must be forced to load first.
+
+As a consequence, the symbols are also set undefined when the GRUB 
+pre-*.o files are generated with 'ld -r'.
+
+The attached patch works for me with the bzr revision preceding the 
+NEED_REGISTER_FRAME_INFO fix.
+
+
+> And I also doubt usefullness of pulling these functions since reference
+> to them is purely dummy: no relocation uses it so it will only increase
+> code size. Another concern is the behviour of these functions in grub
+> environment if they ever get called.
 >
->
-> Nice catch! =A0There is indeed a bug. =A0We cannot escape $ in dquote
-> strings currently, this needs to be fixed.
->
+>    
+
+AFAICS from the gcc source, the functions are used in EH stack unwinding 
+code in libgcc. The compiler itself does not generate calls to these 
+functions.
 
 
-FYI, this bug is fixed in mainline.
+-- 
+Regards,
+Christian Franke
 
 
+--------------000401050604040208060007
+Content-Type: text/x-diff;
+ name="grub2-static-libgcc.patch"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment;
+ filename="grub2-static-libgcc.patch"
 
---=20
-bvk.chaitanya
+=== modified file 'Makefile.in'
+--- Makefile.in	2010-04-10 23:14:31 +0000
++++ Makefile.in	2010-04-14 08:04:34 +0000
+@@ -98,12 +98,12 @@
+ OBJCONV = @OBJCONV@
+ TARGET_CPPFLAGS = @TARGET_CPPFLAGS@ -I$(srcdir)/include -I$(builddir) -I$(builddir)/include \
+ 	-Wall -W
+-TARGET_LDFLAGS = -nostdlib @TARGET_LDFLAGS@
++TARGET_LDFLAGS = -nostdlib -static-libgcc @TARGET_LDFLAGS@
+ TARGET_IMG_LDSCRIPT = @TARGET_IMG_LDSCRIPT@
+ TARGET_IMG_LDFLAGS = -nostdlib @TARGET_IMG_LDFLAGS@
+ TARGET_IMG_CFLAGS = @TARGET_IMG_CFLAGS@
+ TARGET_OBJ2ELF = @TARGET_OBJ2ELF@
+-kernel_img_LDFLAGS = -static-libgcc -lgcc
++kernel_img_LDFLAGS = -lgcc
+ EXEEXT = @EXEEXT@
+ OBJCOPY = @OBJCOPY@
+ STRIP = @STRIP@
+
+
+--------------000401050604040208060007--
 
 
