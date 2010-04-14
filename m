@@ -1,54 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1O1ns0-00047t-QH
-	for mharc-grub-devel@gnu.org; Tue, 13 Apr 2010 17:42:08 -0400
+	id 1O1uSE-0001Sj-0r
+	for mharc-grub-devel@gnu.org; Wed, 14 Apr 2010 00:43:58 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1O1nry-00047o-Pq
-	for grub-devel@gnu.org; Tue, 13 Apr 2010 17:42:06 -0400
-Received: from [140.186.70.92] (port=53496 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1O1nrw-00047g-Gq
-	for grub-devel@gnu.org; Tue, 13 Apr 2010 17:42:05 -0400
+	id 1O1uSC-0001Sc-2x
+	for grub-devel@gnu.org; Wed, 14 Apr 2010 00:43:56 -0400
+Received: from [140.186.70.92] (port=52169 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1O1uS9-0001ST-PX
+	for grub-devel@gnu.org; Wed, 14 Apr 2010 00:43:54 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <carles@pina.cat>) id 1O1nrv-0002Mc-2C
-	for grub-devel@gnu.org; Tue, 13 Apr 2010 17:42:04 -0400
-Received: from relay1-d.mail.gandi.net ([217.70.183.193]:54818)
+	(envelope-from <bvk.groups@gmail.com>) id 1O1uS7-0007yD-UO
+	for grub-devel@gnu.org; Wed, 14 Apr 2010 00:43:53 -0400
+Received: from mail-pw0-f41.google.com ([209.85.160.41]:65467)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <carles@pina.cat>) id 1O1nru-0002MQ-Sp
-	for grub-devel@gnu.org; Tue, 13 Apr 2010 17:42:03 -0400
-X-Originating-IP: 217.70.178.45
-Received: from mfilter4-d.gandi.net (mfilter4-d.gandi.net [217.70.178.45])
-	by relay1-d.mail.gandi.net (Postfix) with ESMTP id 2DCFF2552FB;
-	Tue, 13 Apr 2010 23:41:59 +0200 (CEST)
-X-Virus-Scanned: Debian amavisd-new at mfilter4-d.gandi.net
-Received: from relay1-d.mail.gandi.net ([217.70.183.193])
-	by mfilter4-d.gandi.net (mfilter4-d.gandi.net [217.70.178.45])
-	(amavisd-new, port 10024)
-	with ESMTP id DJXlgx0vjCJq; Tue, 13 Apr 2010 23:41:55 +0200 (CEST)
-X-Originating-IP: 80.32.81.197
-Received: from mail.pina.cat (197.Red-80-32-81.staticIP.rima-tde.net
-	[80.32.81.197]) (Authenticated sender: pina@pina.cat)
-	by relay1-d.mail.gandi.net (Postfix) with ESMTPSA id C4B7A2552F5;
-	Tue, 13 Apr 2010 23:41:50 +0200 (CEST)
-Received: from pinux (cpc2-hari6-0-0-cust86.hari.cable.virginmedia.com
-	[82.45.164.87])
-	by mail.pina.cat (Postfix) with ESMTPA id 725E5288F2F5E;
-	Tue, 13 Apr 2010 23:34:46 +0200 (CEST)
-Received: from pinux (localhost.localdomain [127.0.0.1])
-	by pinux (Postfix) with ESMTP id 68E81894F9E;
-	Tue, 13 Apr 2010 22:33:09 +0100 (BST)
-Received: by pinux (Postfix, from userid 1000)
-	id 526C2894F9A; Tue, 13 Apr 2010 22:31:27 +0100 (BST)
-Date: Tue, 13 Apr 2010 22:31:27 +0100
-From: Carles Pina i Estany <carles@pina.cat>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20100413213127.GD31498@pina.cat>
+	(envelope-from <bvk.groups@gmail.com>) id 1O1uS7-0007y6-Pe
+	for grub-devel@gnu.org; Wed, 14 Apr 2010 00:43:51 -0400
+Received: by pwi2 with SMTP id 2so7554642pwi.0
+	for <grub-devel@gnu.org>; Tue, 13 Apr 2010 21:43:50 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:received:message-id:subject:from:to:cc:content-type
+	:content-transfer-encoding;
+	bh=2mha1ceNtTUsF44fbPTkvHBQj5nqVT+B2xwP4SBw/dQ=;
+	b=ZniaDUR8qWAXNJKIlt24HzuFMZPMS2zoYwHoXylOf0YqJbVnX7Kgfp0OZll3HoQ4Dq
+	pnEu7FTJt5sjPJ28FnlhOVbtGUnQjs6btsOD6Cq2lbdyi49/qP78q1thrk0Nf9uM9DMA
+	2NJm1kIUGTplzMusRXqdZz7fbdJ1Ri1VolY80=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:cc:content-type:content-transfer-encoding;
+	b=BRvAlkUyLD7talvxTzxKUY3tDJtlFyD5eu/P8FrEqLU+vlanZofCDVh+WTUR3jCUhx
+	qNT0fF+OOPhhZj+/WdLy5wAb3FdJiVNzOEqGRJQ4a9xiYYKbW0iJvXGQ8F8eRVImMiq0
+	pvbpD6rZ3GGvqloA+SAl/SwDqR/aRbZ+oUO4Q=
+MIME-Version: 1.0
+Received: by 10.142.186.8 with HTTP; Tue, 13 Apr 2010 21:43:34 -0700 (PDT)
+In-Reply-To: <y2jd019d53c1004120949keebac3b1if422251578736821@mail.gmail.com>
 References: <20100410211015.GA26131@pina.cat>
 	<20100412000906.GG11833@riva.ucam.org>
-	<20100413130419.GA9578@riva.ucam.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20100413130419.GA9578@riva.ucam.org>
-User-Agent: Mutt/1.5.20 (2009-06-14)
+	<y2jd019d53c1004120949keebac3b1if422251578736821@mail.gmail.com>
+Date: Wed, 14 Apr 2010 10:13:34 +0530
+Received: by 10.142.122.9 with SMTP id u9mr3073144wfc.339.1271220214376; Tue, 
+	13 Apr 2010 21:43:34 -0700 (PDT)
+Message-ID: <i2zd019d53c1004132143y119bcc06u713d2f26772361b1@mail.gmail.com>
+From: BVK Chaitanya <bvk.groups@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
 Cc: marcos@softastur.org, malditoastur@gmail.com
 Subject: Re: escape strings in grub.cfg
@@ -64,30 +59,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 13 Apr 2010 21:42:07 -0000
+X-List-Received-Date: Wed, 14 Apr 2010 04:43:56 -0000
+
+On Mon, Apr 12, 2010 at 10:19 PM, BVK Chaitanya <bvk.groups@gmail.com> wrot=
+e:
+> On Mon, Apr 12, 2010 at 5:39 AM, Colin Watson <cjwatson@ubuntu.com> wrote=
+:
+>>
+>> In other words, only ' is special (as a terminator) when reading a
+>> single-quoted string, and the sequences " $ \\ \" \n are special inside
+>> a double-quoted string. =A0(Incidentally, I think there's another bug
+>> here; if $ is special, \$ should be special as well.)
+>>
+>
+>
+> Nice catch! =A0There is indeed a bug. =A0We cannot escape $ in dquote
+> strings currently, this needs to be fixed.
+>
 
 
-Hi,
+FYI, this bug is fixed in mainline.
 
-On Apr/13/2010, Colin Watson wrote:
-> On Mon, Apr 12, 2010 at 01:09:06AM +0100, Colin Watson wrote:
-> > With my suggestion, I'd recommend:
-> > 
-> >   gettext_quoted () {
-> >     gettext "$@" | sed "s/'/'\\\\''/g"
-> >   }
-> > 
-> > ... and then make sure it's enclosed in '' rather than "" wherever it's
-> > used (or modify the sed to put single-quotes at the start and end, if
-> > that works out neater).
-> 
-> I've gone ahead and committed a patch based on this to trunk, and I'll
-> backport it to Ubuntu Lucid shortly as well.  Testing welcome!
 
-thanks Colin, I'll do some tests as well.
 
--- 
-Carles Pina i Estany
-	http://pinux.info
+--=20
+bvk.chaitanya
 
 
