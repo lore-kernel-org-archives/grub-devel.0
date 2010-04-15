@@ -1,56 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1O2TSr-0003HT-4h
-	for mharc-grub-devel@gnu.org; Thu, 15 Apr 2010 14:06:57 -0400
+	id 1O2U3j-0006g4-Eq
+	for mharc-grub-devel@gnu.org; Thu, 15 Apr 2010 14:45:03 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1O2TSo-0003Dm-Nw
-	for grub-devel@gnu.org; Thu, 15 Apr 2010 14:06:54 -0400
-Received: from [140.186.70.92] (port=37413 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1O2TSm-00039D-28
-	for grub-devel@gnu.org; Thu, 15 Apr 2010 14:06:54 -0400
+	id 1O2U3g-0006dz-Bx
+	for grub-devel@gnu.org; Thu, 15 Apr 2010 14:45:00 -0400
+Received: from [140.186.70.92] (port=49081 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1O2U3H-0005Wq-4n
+	for grub-devel@gnu.org; Thu, 15 Apr 2010 14:44:59 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1O2Rq0-0000Lz-2F
-	for grub-devel@gnu.org; Thu, 15 Apr 2010 12:23:17 -0400
-Received: from mail-bw0-f225.google.com ([209.85.218.225]:48732)
+	(envelope-from <szymon@janc.net.pl>) id 1O2U2P-0008UA-Dy
+	for grub-devel@gnu.org; Thu, 15 Apr 2010 14:44:33 -0400
+Received: from stallman.rootnode.net ([89.248.165.10]:53811)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1O2Rpz-0000Le-R8
-	for grub-devel@gnu.org; Thu, 15 Apr 2010 12:22:43 -0400
-Received: by bwz25 with SMTP id 25so1606343bwz.8
-	for <grub-devel@gnu.org>; Thu, 15 Apr 2010 09:22:42 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:x-enigmail-version:content-type;
-	bh=C2CYKbD2tQgb6YfoQjXH7vrLtH0hW6SpjFLW/Zj0xGU=;
-	b=bW6UZLqwCCWWMHvm26x6idlMAbthZcNu+OnVfhjUmlymFvtw80WOII3mN0D1RNZQqa
-	sGVj0IaOXVdK0g+8uKVwQH/WbW49KNjjml3wfBOY1w20aBmffBRci9cDnJgRdxme7vBS
-	tJe56ZyyBQhwYzHJqaLzSnGortzgsaMhWiYpo=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=e+rrw74gOQAKBgCEDDUykRIjj94dWMIkbcpiQ4lUAP+ORGgrCh+gYpqC5ZK5t+I+bC
-	TGTWS6adgNNK8/TiAulZw82Fsg2z/gmg9Itag1m9dUlHWnGB5VOkDa1S8hx3HvbeML3c
-	gbIwZRb0pwko6cK4YD5QweZsKtkxHT3/AP6OM=
-Received: by 10.204.163.16 with SMTP id y16mr299506bkx.177.1271348562485;
-	Thu, 15 Apr 2010 09:22:42 -0700 (PDT)
-Received: from debian.bg45.phnet (gprs19.swisscom-mobile.ch [193.247.250.19])
-	by mx.google.com with ESMTPS id 16sm1296114bwz.13.2010.04.15.09.22.37
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Thu, 15 Apr 2010 09:22:40 -0700 (PDT)
-Message-ID: <4BC73D44.6020307@gmail.com>
-Date: Thu, 15 Apr 2010 18:22:28 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
-MIME-Version: 1.0
+	(envelope-from <szymon@janc.net.pl>) id 1O2U2P-0008St-7x
+	for grub-devel@gnu.org; Thu, 15 Apr 2010 14:43:41 -0400
+Received: from athlon.localnet (chello089077013017.chello.pl [89.77.13.17])
+	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
+	(No client certificate requested)
+	by stallman.rootnode.net (Exchange) with ESMTP id 540515E9B
+	for <grub-devel@gnu.org>; Thu, 15 Apr 2010 20:43:38 +0200 (CEST)
+From: Szymon Janc <szymon@janc.net.pl>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <87iq7wk74w.wl%jir@sekiba.com>
-In-Reply-To: <87iq7wk74w.wl%jir@sekiba.com>
-X-Enigmail-Version: 0.95.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig0963D6CBB9A90CA1D0EEEA62"
+Date: Thu, 15 Apr 2010 20:43:50 +0200
+User-Agent: KMail/1.13.2 (Linux/2.6.32-4-686; KDE/4.4.2; i686; ; )
+References: <201004082355.28650.szymon@janc.net.pl>
+	<201004112130.17489.szymon@janc.net.pl>
+In-Reply-To: <201004112130.17489.szymon@janc.net.pl>
+MIME-Version: 1.0
+Content-Type: Multipart/Mixed;
+  boundary="Boundary-00=_m51xLnJV2jgN05w"
+Message-Id: <201004152043.50223.szymon@janc.net.pl>
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCHv3] a new filesystem module for nilfs2
+Subject: Re: [PATCH] support for xz compression
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -63,108 +44,74 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 15 Apr 2010 18:06:55 -0000
+X-List-Received-Date: Thu, 15 Apr 2010 18:45:01 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig0963D6CBB9A90CA1D0EEEA62
-Content-Type: text/plain; charset=UTF-8
+--Boundary-00=_m51xLnJV2jgN05w
+Content-Type: Text/Plain;
+  charset="iso-8859-2"
 Content-Transfer-Encoding: quoted-printable
 
-Jiro SEKIBA wrote:
-> Hi,
->
-> This is a revised patch to support nilfs2, a log file system.
-> The patch is basically just a retrofit of the one I sent before
-> against current tree.
->
-> I've checked it both on qemu and qemu-system-ppc with grub-fstest.
->  =20
-Thanks for your effort.
-I recommend running indent on all new files
+Dnia niedziela 11 kwiecie=F1 2010 o 21:30:17 Szymon Janc napisa=B3(a):
 
-+ * Copyright (C) 2010 Jiro SEKIBA <jir@unicus.jp>=20
-+ */
-This should go into=20
-+ *  Copyright (C) 2003,2004,2005,2007,2008,2010  Free Software Foundatio=
-n, Inc.
+> Attached is a small fix for xzio read to act in grub way, not posix lik=
+e.
 
-Because of legal reason.
-You can of course add a notion like:
-/* Wrtitten by Jiro SEKIBA <jir@unicus.jp>. */
-
-+/* nilfs btree node flag  */
-Please add a full stop. Some of th
-
-+} __attribute__ ((packed));
-Most structures in nilfs like in most modern FS need no __attribute__ ((p=
-acked)). And adding it inflicts performance penalty on RISC.
-+/** nilfs_fs.h **/
-Your code doesn't look derived from any other nilfs implementation. I thi=
-nk these comments are only confusing.
-+	{
-+	  s =3D 0;
-+	  goto out;
-+	}
-I think it would be slightly more clear by putting *indexp =3D index; ret=
-urn 1; here.
-
-+  /* assume sizeof(struct grub_nilfs2_cpfile_header) <=20
-+                     sizeof(struct grub_nilfs2_checkpoint)
-+  */
-Capitalize and add a full stop please.
-+      if(grub_errno)
-+	{
-+	  grub_error(GRUB_ERR_BAD_FS,"disk read error\n");
-+	  return -1;
-No need to run grub_error if grub_errno is already set
-+	{
-+	  grub_error(GRUB_ERR_BAD_FS,"btree corruption\n");
-+	  return -1;
-+	}
-What do you think about possible fallback to iterate over all nodes in ca=
-se of fs corruption?
-+    grub_error(GRUB_ERR_BAD_FS,"btree lookup failure");
-+    return GRUB_ERR_BAD_FS;
-can be just done with:
-return grub_error(GRUB_ERR_BAD_FS, "btree lookup failure");
-
-> Thanks,
->
-> Regards,
->  =20
-> -----------------------------------------------------------------------=
--
->
->
-> -----------------------------------------------------------------------=
--
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
+Attached patch fix a nasty seek bug introduced by previous fix.=20
+If You are brave enough to test xzio don't forget to apply this fix.=20
 
 
 --=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+Szymon K. Janc
+szymon@janc.net.pl // GG: 1383435
+
+--Boundary-00=_m51xLnJV2jgN05w
+Content-Type: text/x-patch;
+  charset="UTF-8";
+  name="07b_xzio_fix2.diff"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment;
+	filename="07b_xzio_fix2.diff"
+
+=== modified file 'io/xzio.c'
+--- io/xzio.c	2010-04-10 22:47:20 +0000
++++ io/xzio.c	2010-04-15 18:35:28 +0000
+@@ -243,7 +243,7 @@
+   enum xz_ret xzret;
+   grub_xzio_t xzio = file->data;
+   int offset_lock;
+-  grub_uint8_t current_offset;
++  grub_off_t current_offset;
+ 
+   /* If seek backward need to reset decoder and start from beginning of file.
+      TODO Possible improvement by jumping blocks.  */
+@@ -257,13 +257,13 @@
+       grub_file_seek (xzio->file, 0);
+     }
+ 
++  offset_lock = (file->offset == xzio->saved_offset) ? 1 : 0;
++  current_offset = xzio->saved_offset;
++
+   while (len > 0)
+     {
+       xzio->buf.out_size = len >= XZBUFSIZ ? XZBUFSIZ : len;
+ 
+-      offset_lock = (file->offset == xzio->saved_offset) ? 1 : 0;
+-      current_offset = xzio->saved_offset;
+-
+       /* Feed input.  */
+       if (xzio->buf.in_pos == xzio->buf.in_size)
+ 	{
+@@ -298,7 +298,7 @@
+ 	}
+       else
+ 	{
+-	  grub_uint8_t new_offset = current_offset + xzio->buf.out_pos;
++	  grub_off_t new_offset = current_offset + xzio->buf.out_pos;
+ 
+ 	  if (file->offset > new_offset)
+ 	    current_offset = new_offset;
 
 
-
---------------enig0963D6CBB9A90CA1D0EEEA62
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
-
-iF4EAREKAAYFAkvHPUoACgkQNak7dOguQgnSLAD/f8EmLRMglt+AY26oCOJRX8av
-QWSDFT8h62nNnnXgc2QA/1VDY3bZlftdh2Oi9YXyXX6qvEvtA3XXaFL1G4g6jzYi
-=P748
------END PGP SIGNATURE-----
-
---------------enig0963D6CBB9A90CA1D0EEEA62--
+--Boundary-00=_m51xLnJV2jgN05w--
 
 
