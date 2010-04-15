@@ -1,37 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1O2U3j-0006g4-Eq
-	for mharc-grub-devel@gnu.org; Thu, 15 Apr 2010 14:45:03 -0400
+	id 1O2UQw-0003rL-UZ
+	for mharc-grub-devel@gnu.org; Thu, 15 Apr 2010 15:09:03 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1O2U3g-0006dz-Bx
-	for grub-devel@gnu.org; Thu, 15 Apr 2010 14:45:00 -0400
-Received: from [140.186.70.92] (port=49081 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1O2U3H-0005Wq-4n
-	for grub-devel@gnu.org; Thu, 15 Apr 2010 14:44:59 -0400
+	id 1O2UQv-0003qT-22
+	for grub-devel@gnu.org; Thu, 15 Apr 2010 15:09:01 -0400
+Received: from [140.186.70.92] (port=35854 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1O2UQJ-00021j-Sr
+	for grub-devel@gnu.org; Thu, 15 Apr 2010 15:09:00 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <szymon@janc.net.pl>) id 1O2U2P-0008UA-Dy
-	for grub-devel@gnu.org; Thu, 15 Apr 2010 14:44:33 -0400
-Received: from stallman.rootnode.net ([89.248.165.10]:53811)
+	(envelope-from <helgeingfred@gmail.com>) id 1O2UOu-0005Ts-3s
+	for grub-devel@gnu.org; Thu, 15 Apr 2010 15:08:21 -0400
+Received: from ey-out-1920.google.com ([74.125.78.147]:12027)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <szymon@janc.net.pl>) id 1O2U2P-0008St-7x
-	for grub-devel@gnu.org; Thu, 15 Apr 2010 14:43:41 -0400
-Received: from athlon.localnet (chello089077013017.chello.pl [89.77.13.17])
-	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
-	(No client certificate requested)
-	by stallman.rootnode.net (Exchange) with ESMTP id 540515E9B
-	for <grub-devel@gnu.org>; Thu, 15 Apr 2010 20:43:38 +0200 (CEST)
-From: Szymon Janc <szymon@janc.net.pl>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Date: Thu, 15 Apr 2010 20:43:50 +0200
-User-Agent: KMail/1.13.2 (Linux/2.6.32-4-686; KDE/4.4.2; i686; ; )
-References: <201004082355.28650.szymon@janc.net.pl>
-	<201004112130.17489.szymon@janc.net.pl>
-In-Reply-To: <201004112130.17489.szymon@janc.net.pl>
+	(envelope-from <helgeingfred@gmail.com>) id 1O2UOt-0005TY-Ri
+	for grub-devel@gnu.org; Thu, 15 Apr 2010 15:06:56 -0400
+Received: by ey-out-1920.google.com with SMTP id 4so143884eyg.34
+	for <grub-devel@gnu.org>; Thu, 15 Apr 2010 12:06:54 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:date:received:message-id
+	:subject:from:to:content-type;
+	bh=/XF4Jii+SJ8bXcErAwDlR1VLA5VaPG1Pwc2L9uATwrQ=;
+	b=CrWBQohytINImDTCA27kPwcH/cdSY9CLIhfQz5zEbfXT4kfZMYp0mCoydkWJ8K6W5+
+	TD1XMH/6kmLk/B/zncqEDjfdZfIx/CfGwxBGaA9G++5eIFXsbU1CCf1OfP6FxpwZPrgi
+	RunBLu7yIu1r3n5mIxDiy/4tCQNj2g8IeThew=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	b=awktCowvuTijUOzCInGQ+JvKA8SNEqCwl82/V0QeoKPctLS2qgZ+Ko+bQBqc0emmRp
+	eNIQ1ONWbrkWACjwoSTbjq7Qx2QwKQm6n4qofhQQ/01KwbMHcvpgn3cTsDK0u+IwKY0r
+	ZOMsYgldntHcwp4Z/AryUubsvHIl1i3lOgFV4=
 MIME-Version: 1.0
-Content-Type: Multipart/Mixed;
-  boundary="Boundary-00=_m51xLnJV2jgN05w"
-Message-Id: <201004152043.50223.szymon@janc.net.pl>
+Received: by 10.213.20.81 with HTTP; Thu, 15 Apr 2010 12:06:54 -0700 (PDT)
+Date: Thu, 15 Apr 2010 21:06:54 +0200
+Received: by 10.213.100.20 with SMTP id w20mr4090247ebn.49.1271358414220; Thu, 
+	15 Apr 2010 12:06:54 -0700 (PDT)
+Message-ID: <k2tee09c6711004151206l4b40ff71y92e7909aec0dffc3@mail.gmail.com>
+From: Helge Fredriksen <helgeingfred@gmail.com>
+To: grub-devel@gnu.org
+Content-Type: multipart/alternative; boundary=00504502c718a96e2a04844b32b0
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] support for xz compression
+Subject: Constructing a dual boot system
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,74 +51,87 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 15 Apr 2010 18:45:01 -0000
+X-List-Received-Date: Thu, 15 Apr 2010 19:09:01 -0000
 
---Boundary-00=_m51xLnJV2jgN05w
-Content-Type: Text/Plain;
-  charset="iso-8859-2"
+--00504502c718a96e2a04844b32b0
+Content-Type: text/plain; charset=ISO-8859-1
+
+Hello!
+
+We have developed our own stripped version of a Ubuntu 8.04 system that
+launch our own software at boot time. The distro is so small that it fits to
+a 1.5 Gb partition. The PC is setup with only one partition /dev/sda1.  We
+tailor this PC the way we like it and then makes an installer when we want
+to deploy.
+
+Our installer works in the following way:
+
+* Take a dd copy of /dev/sda to a image file.
+* Store this image in a Slax environment, and create a slax bootable CD
+image.
+* When installing, the slax environment starts a script upon startup where
+the user can make some choises on IP address, name of PC etc.
+* The whole template image of /dev/sda is copied directly to /dev/sda on the
+target PC.
+* The partition table is a bit altered, adding a swap partition and a giving
+the rest of the space to /dev/sda3
+
+Now, this has worked quite fine until many customers require us to make this
+a multi boot system, where the existing Windows installation is kept.
+
+I managed to use ntfsresize to shrink the existing partition and use parted
+to delete the existing + add a new smaller windows partition.
+
+My idea then was to add another bootable partition immediatly following the
+windows partition (/dev/sda2). I thought that copying the template PC
+/dev/sda1 into this partition should then enable me to boot from here
+instead! Then I could just add another entry into menu.grub with hd(0,0) as
+boot entry to allow me to get to the Windows booting of /dev/sda1.
+
+But I'm not able to boot the Linux kernel in /dev/sda2 after doing this dd
+copy. Any ideas why?
+
+Any help or links to further reading on how to solve this problem would be
+much appreciated.
+
+Best regards,
+Helge Fredriksen
+
+--00504502c718a96e2a04844b32b0
+Content-Type: text/html; charset=ISO-8859-1
 Content-Transfer-Encoding: quoted-printable
 
-Dnia niedziela 11 kwiecie=F1 2010 o 21:30:17 Szymon Janc napisa=B3(a):
+Hello!<div><br></div><div>We have developed our own stripped version of a U=
+buntu 8.04 system that launch our own software at boot time. The distro is =
+so small that it fits to a 1.5 Gb partition. The PC is setup with only one =
+partition /dev/sda1. =A0We tailor this PC the way we like it and then makes=
+ an installer when we want to deploy.</div>
+<div><br></div><div>Our installer works in the following way:</div><div><br=
+></div><div>* Take a dd copy of /dev/sda to a image file.</div><div>* Store=
+ this image in a Slax environment, and create a slax bootable CD image.</di=
+v>
+<div>* When installing, the slax environment starts a script upon startup w=
+here the user can make some choises on IP address, name of PC etc.</div><di=
+v>* The whole template image of /dev/sda is copied directly to /dev/sda on =
+the target PC.</div>
+<div>* The partition table is a bit altered, adding a swap partition and a =
+giving the rest of the space to /dev/sda3</div><div><br></div><div>Now, thi=
+s has worked quite fine until many customers require us to make this a mult=
+i boot system, where the existing Windows installation is kept.</div>
+<div><br></div><div>I managed to use ntfsresize to shrink the existing part=
+ition and use parted to delete the existing + add a new smaller windows par=
+tition.</div><div><br></div><div>My idea then was to add another bootable p=
+artition immediatly following the windows partition (/dev/sda2). I thought =
+that copying the template PC /dev/sda1 into this partition should then enab=
+le me to boot from here instead! Then I could just add another entry into m=
+enu.grub with hd(0,0) as boot entry to allow me to get to the Windows booti=
+ng of /dev/sda1.</div>
+<div><br></div><div>But I&#39;m not able to boot the Linux kernel in /dev/s=
+da2 after doing this dd copy. Any ideas why?</div><div><br></div><div>Any h=
+elp or links to further reading on how to solve this problem would be much =
+appreciated.</div>
+<div><br></div><div>Best regards,</div><div>Helge Fredriksen</div>
 
-> Attached is a small fix for xzio read to act in grub way, not posix lik=
-e.
-
-Attached patch fix a nasty seek bug introduced by previous fix.=20
-If You are brave enough to test xzio don't forget to apply this fix.=20
-
-
---=20
-Szymon K. Janc
-szymon@janc.net.pl // GG: 1383435
-
---Boundary-00=_m51xLnJV2jgN05w
-Content-Type: text/x-patch;
-  charset="UTF-8";
-  name="07b_xzio_fix2.diff"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment;
-	filename="07b_xzio_fix2.diff"
-
-=== modified file 'io/xzio.c'
---- io/xzio.c	2010-04-10 22:47:20 +0000
-+++ io/xzio.c	2010-04-15 18:35:28 +0000
-@@ -243,7 +243,7 @@
-   enum xz_ret xzret;
-   grub_xzio_t xzio = file->data;
-   int offset_lock;
--  grub_uint8_t current_offset;
-+  grub_off_t current_offset;
- 
-   /* If seek backward need to reset decoder and start from beginning of file.
-      TODO Possible improvement by jumping blocks.  */
-@@ -257,13 +257,13 @@
-       grub_file_seek (xzio->file, 0);
-     }
- 
-+  offset_lock = (file->offset == xzio->saved_offset) ? 1 : 0;
-+  current_offset = xzio->saved_offset;
-+
-   while (len > 0)
-     {
-       xzio->buf.out_size = len >= XZBUFSIZ ? XZBUFSIZ : len;
- 
--      offset_lock = (file->offset == xzio->saved_offset) ? 1 : 0;
--      current_offset = xzio->saved_offset;
--
-       /* Feed input.  */
-       if (xzio->buf.in_pos == xzio->buf.in_size)
- 	{
-@@ -298,7 +298,7 @@
- 	}
-       else
- 	{
--	  grub_uint8_t new_offset = current_offset + xzio->buf.out_pos;
-+	  grub_off_t new_offset = current_offset + xzio->buf.out_pos;
- 
- 	  if (file->offset > new_offset)
- 	    current_offset = new_offset;
-
-
---Boundary-00=_m51xLnJV2jgN05w--
+--00504502c718a96e2a04844b32b0--
 
 
