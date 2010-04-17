@@ -1,41 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1O3Abp-0005eI-3g
-	for mharc-grub-devel@gnu.org; Sat, 17 Apr 2010 12:11:05 -0400
+	id 1O3CCf-0001Xq-86
+	for mharc-grub-devel@gnu.org; Sat, 17 Apr 2010 13:53:13 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1O3Abm-0005dc-V9
-	for grub-devel@gnu.org; Sat, 17 Apr 2010 12:11:03 -0400
-Received: from [140.186.70.92] (port=52288 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1O3Abl-0005co-8m
-	for grub-devel@gnu.org; Sat, 17 Apr 2010 12:11:02 -0400
+	id 1O3CCd-0001XL-47
+	for grub-devel@gnu.org; Sat, 17 Apr 2010 13:53:11 -0400
+Received: from [140.186.70.92] (port=37455 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1O3CCb-0001X3-GD
+	for grub-devel@gnu.org; Sat, 17 Apr 2010 13:53:10 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <Christian.Franke@t-online.de>) id 1O3Abk-0004Gd-2z
-	for grub-devel@gnu.org; Sat, 17 Apr 2010 12:11:01 -0400
-Received: from mailout07.t-online.de ([194.25.134.83]:39150)
-	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <Christian.Franke@t-online.de>) id 1O3Abj-0004GN-KY
-	for grub-devel@gnu.org; Sat, 17 Apr 2010 12:11:00 -0400
-Received: from fwd09.aul.t-online.de (fwd09.aul.t-online.de )
-	by mailout07.t-online.de with smtp 
-	id 1O3Abh-0006fu-Ao; Sat, 17 Apr 2010 18:10:57 +0200
-Received: from [192.168.2.100]
-	(Z4maCkZArhaQ+mAsBMNa8vPzc6onQ6I-QQTPlI9KTB-NTo1l5SANDJOx+PO-rH9QSZ@[217.235.212.215])
-	by fwd09.aul.t-online.de
-	with esmtp id 1O3AbW-1BYa800; Sat, 17 Apr 2010 18:10:46 +0200
-Message-ID: <4BC9DD7F.3030701@t-online.de>
-Date: Sat, 17 Apr 2010 18:10:39 +0200
-From: Christian Franke <Christian.Franke@t-online.de>
-User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
-	rv:1.9.1.9) Gecko/20100317 SeaMonkey/2.0.4
-MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <4BC60B1D.8080609@t-online.de> <4BC9D233.9090307@gmail.com>
-In-Reply-To: <4BC9D233.9090307@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ID: Z4maCkZArhaQ+mAsBMNa8vPzc6onQ6I-QQTPlI9KTB-NTo1l5SANDJOx+PO-rH9QSZ
-X-TOI-MSGID: 3667b23c-2bb9-4557-9352-5079f2da184b
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] Fix Cygwin path handling
+	(envelope-from <scdbackup@gmx.net>) id 1O3CCZ-0004JS-Hr
+	for grub-devel@gnu.org; Sat, 17 Apr 2010 13:53:09 -0400
+Received: from mail.gmx.net ([213.165.64.20]:56038)
+	by eggs.gnu.org with smtp (Exim 4.69)
+	(envelope-from <scdbackup@gmx.net>) id 1O3CCZ-0004J9-2h
+	for grub-devel@gnu.org; Sat, 17 Apr 2010 13:53:07 -0400
+Received: (qmail invoked by alias); 17 Apr 2010 17:53:03 -0000
+Received: from 165.126.46.212.adsl.ncore.de (HELO 192.168.2.69)
+	[212.46.126.165]
+	by mail.gmx.net (mp014) with SMTP; 17 Apr 2010 19:53:03 +0200
+X-Authenticated: #2145628
+X-Provags-ID: V01U2FsdGVkX18a+E5Qqv4a7CMyfe4YtSNrbqpa8OA0lDDgEIiRZ6
+	aHnIMMI/DigWiE
+Date: Sat, 17 Apr 2010 19:52:20 +0200
+From: "Thomas Schmitt" <scdbackup@gmx.net>
+To: grub-devel@gnu.org
+References: <4BC9CBD1.8020008@gmail.com>
+In-Reply-To: <4BC9CBD1.8020008@gmail.com>
+Message-Id: <10640994327740@192.168.2.69>
+X-Y-GMX-Trusted: 0
+X-FuHaFi: 0.53000000000000003
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: How to prepare an ISO 9660 CD for booting via GRUB ?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,60 +44,114 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 17 Apr 2010 16:11:03 -0000
+X-List-Received-Date: Sat, 17 Apr 2010 17:53:11 -0000
 
-Vladimir 'φ-coder/phcoder' Serbinenko wrote:
-> Christian Franke wrote:
->    
->> The Cywin path handling is broken since
->> make_system_path_relative_to_its_root() functionality was moved from
->> the lib script to misc.c.
->>
->> This patch should fix this. It reuses the Cygwin specific code from
->> getroot.c:grub_get_prefix() which apparently is a different
->> implementation of the same function.
->>
->> I would suggest to remove grub_get_prefix(), it is now only used in
->> grub-emu.c and sparc64/ieee1275/grub-setup.c. Not included in the
->> patch, should be done in a separate commit.
->>
->>
->> 2010-04-14  Christian Franke<franke@computer.org>
->>
->>      * util/grub-mkconfig_lib.in (make_system_path_relative_to_its_root):
->>      Remove broken Cygwin path conversion.
->>      * util/misc.c: [__CYGWIN__] Add include and define.
->>      [__CYGWIN__] (get_win32_path): Copy function from getroot.c, modify
->>      for Cygwin 1.7.
->>      
-> Please avoid duplicating code. Rather than that rename get_win32_path to
-> grub_get_win32_path and remove static attribute
->    
+Hi,
 
-Normally I would have done that but duplication was intentional in this 
-case:
-The getroot.c:get_win32_path() can later be removed together with 
-grub_get_prefix(), see my suggestion above. The patch takes this into 
-account and adds new private misc.c:get_win32_path() and so avoids 
-unnecessary temporary changes to misc.h and getroot.c.
+Vladimir Serbinenko:
+> efi booting [...] it's basically standard no-emul
+> eltorito except:
+> platform_id[0] = 0xef;
 
-The actual code duplication happened when 
-misc.c:make_system_path_relative_to_its_root() was added instead of 
-moving and reusing getroot.c:grub_get_prefix() :-)
+I assume you mean the Platform ID as of El Torito
+specs about the Boot Catalog and its Validation
+Entry. (Chapter 2, figure 2)
+
+That should be easy to test.
+In libisofs/eltorito.c, there is a line
+    ve->platform_id[0] = 0; /* 0: 80x86, 1: PowerPC, 2: Mac */
+
+A bit more work will be to make this controllable
+by the libisofs API.
 
 
-BTW: My last commits to grub codebase were before the move to bzr.
+> No isolinux patching (could this one be disabled by default?)
 
-As far as I understand "Bazaar workflow for GRUB" 
-(http://lists.gnu.org/archive/html/grub-devel/2010-01/msg00175.html) 
-such changes should be 'bzr push'ed to e.g. '.../branches/feature-foo' 
-(e.g. '.../branches/cygwin-path' in this case) after review has finished.
+You mean mkisofs -boot-info-table ?
+(Code in libisofs/eltorito.c :
+  int patch_boot_image(uint8_t *buf, Ecma119Image *t, size_t imgsize)
+)
 
-Is this workflow still valid or is there a more current document?
+Just yesterday i moved that setting from option
+-b to option -boot-info-table, which was a noop.
+So if you omit -boot-info-table then patching
+should be disabled.
 
--- 
-Regards,
-Christian Franke
+Before i release xorriso-0.5.4 i will make a
+(dummy) test.
+
+
+> load_sectors should be set to the size of whole
+> image instead of just 4 sectors 
+
+You mean mkisofs -boot-load-size ?
+This is implemented in -as mkisofs emulation.
+For a test you may set it manually.
+Unit is 512 bytes. Default is 4.
+
+
+> Can we have a --efi-boot <image> option which will do this?
+
+This shall then determine the -boot-load-size
+from the size of the <image> file ?
+Should be possible.
+
+But it seems more natural to state
+
+  -b <image> --efi-boot
+
+in comparison to traditional
+
+  -b <image> -boot-info-table
+
+
+Whatever, except the small hardcoded change in
+ libisofs/eltorito.c
+the currently uploaded xorriso-0.5.3 with time
+stamp 2010.04.17.171232 should already be able
+to produce such an ISO image.
+If a missing option -boot-info-table causes
+problems, then i will solve them soon.
+
+Please make a test. I can only check by od,
+but have no idea how to prepare something that
+would really boot.
+
+
+------------------------------------------------
+
+> On another note: can it be ensured that boot images and files boot/grub
+> directory? I've come across a bug which seems to be triggered by images
+> being after 2GiB mark on DVD.
+
+There seem words missing around "directory".
+
+Do i get it right that you want the LBA of the
+boot catalog and the boot image to be as low
+as possible ?
+
+I will have to explore how i can achieve that.
+
+------------------------------------------------
+
+
+Today i released libisofs-0.6.30. It will be the
+fundament of libisoburn-0.5.4, which i plan to
+release in the next few days, together with GNU
+xorriso-0.5.4.
+Then we can urge distribution maintainers to
+update their packages.
+
+
+The API change for adjustable Platform ID would
+become part of libisofs-0.6.32 and xorriso-0.5.6.
+
+------------------------------------------------
+
+
+Have a nice day :)
+
+Thomas
 
 
 
