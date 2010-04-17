@@ -1,34 +1,56 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1O3FRS-00009t-51
-	for mharc-grub-devel@gnu.org; Sat, 17 Apr 2010 17:20:42 -0400
+	id 1O3FVG-0000nm-Pp
+	for mharc-grub-devel@gnu.org; Sat, 17 Apr 2010 17:24:38 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1O3FRQ-00009m-WF
-	for grub-devel@gnu.org; Sat, 17 Apr 2010 17:20:41 -0400
-Received: from [140.186.70.92] (port=58205 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1O3FRP-00009P-NO
-	for grub-devel@gnu.org; Sat, 17 Apr 2010 17:20:40 -0400
+	id 1O3FVF-0000nQ-6B
+	for grub-devel@gnu.org; Sat, 17 Apr 2010 17:24:37 -0400
+Received: from [140.186.70.92] (port=58753 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1O3FVC-0000my-HL
+	for grub-devel@gnu.org; Sat, 17 Apr 2010 17:24:35 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <simon.kitching@xnet.co.nz>) id 1O3FRN-0006GY-TM
-	for grub-devel@gnu.org; Sat, 17 Apr 2010 17:20:39 -0400
-Received: from ananke.wxnz.net ([58.28.4.122]:39398)
+	(envelope-from <phcoder@gmail.com>) id 1O3FVA-0006pF-74
+	for grub-devel@gnu.org; Sat, 17 Apr 2010 17:24:33 -0400
+Received: from fg-out-1718.google.com ([72.14.220.154]:63590)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <simon.kitching@xnet.co.nz>) id 1O3FRN-0006Fy-9I
-	for grub-devel@gnu.org; Sat, 17 Apr 2010 17:20:37 -0400
-Received: from [192.168.1.64] (ip-118-90-46-87.xdsl.xnet.co.nz [118.90.46.87])
-	by ananke.wxnz.net (Postfix) with ESMTP id 5D0A51708D6
-	for <grub-devel@gnu.org>; Sun, 18 Apr 2010 09:20:34 +1200 (NZST)
-From: Simon Kitching <simon.kitching@xnet.co.nz>
+	(envelope-from <phcoder@gmail.com>) id 1O3FV9-0006p5-VO
+	for grub-devel@gnu.org; Sat, 17 Apr 2010 17:24:32 -0400
+Received: by fg-out-1718.google.com with SMTP id e12so1000528fga.12
+	for <grub-devel@gnu.org>; Sat, 17 Apr 2010 14:24:27 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:x-enigmail-version:content-type;
+	bh=hBzKZQyjL7X0fYofZATV0h3iRHNDnio7uwKqruOsay8=;
+	b=W3BsT1DKky3n71OHuVIKEe+wNMzZDjyP3nzuVTWvvE0LUCnoJP6bC9I6LE7mqTDwLM
+	5Sz3pzZcP5SFjJpV8spn2n5gnInAeS4QhTq04Hii1b8ZZsAe/CnuuQMQwOv59ulP1FM8
+	zs9dok4dSFU2eP3c7aAdjwb5Fnb/C1HcbQWDc=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	b=MTu+1wZXGZYBSKa6t9sG0A2sSk72pwcylCNtnWNM7fjWmx3IZ8d1MTNDk08yL/TGyc
+	Gg1cBGhOTDcqc2hz39kZNjZ/mwSfdTeHsqca5D6v8riivCycJo8J2zxd408BUkUVHU3J
+	9LbaG8HSdJBOSc1WwKjn23CxVhr8OYVn3DLx8=
+Received: by 10.87.1.7 with SMTP id d7mr2573226fgi.75.1271539467533;
+	Sat, 17 Apr 2010 14:24:27 -0700 (PDT)
+Received: from debian.bg45.phnet (52.115.63.81.cust.bluewin.ch [81.63.115.52])
+	by mx.google.com with ESMTPS id 12sm2412032fgg.4.2010.04.17.14.24.26
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Sat, 17 Apr 2010 14:24:26 -0700 (PDT)
+Message-ID: <4BCA2701.5050703@gmail.com>
+Date: Sat, 17 Apr 2010 23:24:17 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
+MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-In-Reply-To: <4BC9D645.7000008@gmail.com>
-References: <1271482788.16191.4.camel@simon-laptop>
-	<4BC9D645.7000008@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Date: Sun, 18 Apr 2010 09:20:23 +1200
-Message-ID: <1271539223.16191.60.camel@simon-laptop>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.28.3 
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+References: <1271482788.16191.4.camel@simon-laptop>	<4BC9D645.7000008@gmail.com>
+	<1271539223.16191.60.camel@simon-laptop>
+In-Reply-To: <1271539223.16191.60.camel@simon-laptop>
+X-Enigmail-Version: 0.95.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enigD2BFEE59B83A294C415A883B"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: Grub overview/tutorial available
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -42,88 +64,64 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 17 Apr 2010 21:20:41 -0000
+X-List-Received-Date: Sat, 17 Apr 2010 21:24:37 -0000
 
-On Sat, 2010-04-17 at 17:39 +0200, Vladimir '=CF=86-coder/phcoder' Serbin=
-enko
-wrote:
-> Simon Kitching wrote:
-> > Hi All,
-> >
-> > Just FYI, I've written up what I've learned about Grub during the las=
-t
-> > few weeks and put it up here:
-> >
-> > http://people.apache.org/~skitching/MineOfInformation/linux/Booting_L=
-inux_on_x86_with_Grub2.html
-> >
-> > This is more detailed than simple "user level", but doesn't get into =
-any
-> > code details. More at the "advanced sysadmin" level perhaps.
-> >
-> > Any feedback/corrections welcome; I'm fairly new to Grub so probably
-> > have some mistakes in there.
-> >  =20
-> "This tool(grub-emu) can be used to install Grub." <--- wrong (outdated=
-)
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enigD2BFEE59B83A294C415A883B
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Fixed.
 
-> " Note also that there are a few commands that can be run in the =E2=80=
-=9Cgrub
-> shell=E2=80=9D that are not available in a real Grub environment (becau=
-se they
-> would be pointless)," <--- likewise
+>
+> I wrote this because in the command list documentation
+> (http://grub.enbug.org/CommandList), there is reference to a "loopback"=
 
-Fixed.
+> command as a replacement for grub legacy 'device' command, and I can't
+> see what use that would have in a real grub boot enviroment.
+>
+>  =20
+Retrieving files from fs image or tar(.gz) archives.
+> Grub-emu doesn't work for me, and I eventually got tired of rebooting m=
+y
+> (only) PC to test things. Should have tried harder though :-(.
+>
+>  =20
+qemu
+> Thanks for your comments. Thanks also to Seth...
+>
+> Regards,
+> Simon
+>
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
+>  =20
 
-I wrote this because in the command list documentation
-(http://grub.enbug.org/CommandList), there is reference to a "loopback"
-command as a replacement for grub legacy 'device' command, and I can't
-see what use that would have in a real grub boot enviroment.
 
-But as I'm not really sure about this, I'll just delete this section.
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
 
-> insmod /boot/grub/normal.mod normal <-- only one of 2 arguments and it
-> won't set prefix resulting in further problems. Correct action is:
->=20
-> set prefix=3D(<disk>)/boot/grub
-> insmod normal
-> normal
->=20
-> 'Grub =E2=80=9Clegacy=E2=80=9D (the 0.x series) could only boot kernels=
- that support the
-> =E2=80=9Cmultiboot=E2=80=9D specification.' <--- grub legacy has a linu=
-x loader too
-> 'As Grub2 boots kernels by invoking a helper module (=E2=80=9Clinux=E2=80=
-=9D, =E2=80=9Cxnu=E2=80=9D,
-> =E2=80=9Cbsd=E2=80=9D), it can boot any kernel for which the appropriat=
-e helper module
-> has been written. Of course if a kernel supports multiboot, then writin=
-g
-> such a helper module is much simpler!'
-> Modules are NOT ''helpers'. They are separate loaders. and multiboot
-> needs no 'helpers'
 
-Fixed.
 
->=20
->     linux $root/mykernel root=3Dxyz ---->  linux ($root)/mykernel root=3D=
-xyz
->=20
-> ' search =E2=80=93set=3DMYDEV =E2=80=93 search.label mylabel MYDEV' at =
-very least actually
-> try the commands you supply
+--------------enigD2BFEE59B83A294C415A883B
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
-Fixed.
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.10 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
 
-Grub-emu doesn't work for me, and I eventually got tired of rebooting my
-(only) PC to test things. Should have tried harder though :-(.
+iF4EAREKAAYFAkvKJwcACgkQNak7dOguQglQCgD8CLblT72tCZtuH6JIX6UfEau+
+M3EJhpCHPnkrRxDmyxgA/jBFGjBovbcvXWN5vjrioMwsHlL94cIbl6qv5yrHw4b1
+=INDW
+-----END PGP SIGNATURE-----
 
-Thanks for your comments. Thanks also to Seth...
-
-Regards,
-Simon
-
+--------------enigD2BFEE59B83A294C415A883B--
 
 
