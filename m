@@ -1,38 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1O3n7D-0008Lz-Fz
-	for mharc-grub-devel@gnu.org; Mon, 19 Apr 2010 05:18:03 -0400
+	id 1O3nVX-0002MN-2k
+	for mharc-grub-devel@gnu.org; Mon, 19 Apr 2010 05:43:11 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1O3n7A-0008JY-Kc
-	for grub-devel@gnu.org; Mon, 19 Apr 2010 05:18:00 -0400
-Received: from [140.186.70.92] (port=37681 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1O3n78-0008I2-Ve
-	for grub-devel@gnu.org; Mon, 19 Apr 2010 05:17:59 -0400
+	id 1O3nVU-0002JW-8K
+	for grub-devel@gnu.org; Mon, 19 Apr 2010 05:43:08 -0400
+Received: from [140.186.70.92] (port=58747 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1O3nVS-0002I5-JC
+	for grub-devel@gnu.org; Mon, 19 Apr 2010 05:43:07 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <cjwatson@ubuntu.com>) id 1O3n77-0002JO-7k
-	for grub-devel@gnu.org; Mon, 19 Apr 2010 05:17:58 -0400
-Received: from smarthost02.mail.zen.net.uk ([212.23.3.141]:37940)
+	(envelope-from <baishuwei@gmail.com>) id 1O3nVQ-0006nQ-9J
+	for grub-devel@gnu.org; Mon, 19 Apr 2010 05:43:06 -0400
+Received: from mail-iw0-f202.google.com ([209.85.223.202]:63486)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <cjwatson@ubuntu.com>) id 1O3n77-0002J4-28
-	for grub-devel@gnu.org; Mon, 19 Apr 2010 05:17:57 -0400
-Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost02.mail.zen.net.uk with esmtp (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>) id 1O3n75-0006tJ-ER
-	for grub-devel@gnu.org; Mon, 19 Apr 2010 09:17:55 +0000
-Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
-	(Debian)) for grub-devel@gnu.org
-	id 1O3n74-0001hl-00; Mon, 19 Apr 2010 10:17:54 +0100
-Date: Mon, 19 Apr 2010 10:17:54 +0100
-From: Colin Watson <cjwatson@ubuntu.com>
-To: grub-devel@gnu.org
-Message-ID: <20100419091754.GN11833@riva.ucam.org>
-References: <u2jf3566d61004190106od2513c63te63341d5854c5f1d@mail.gmail.com>
+	(envelope-from <baishuwei@gmail.com>) id 1O3nVQ-0006nJ-2I
+	for grub-devel@gnu.org; Mon, 19 Apr 2010 05:43:04 -0400
+Received: by iwn40 with SMTP id 40so3231293iwn.1
+	for <grub-devel@gnu.org>; Mon, 19 Apr 2010 02:43:03 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:received:message-id:subject:from:to:content-type;
+	bh=o2I1bAN5KoN7TfVOzW74CzgfII4uWbDDinzWypp4RSM=;
+	b=in/XLGanWtuoMVDVG3x9cxBGPfJRce/TSpg4clXASfzVL1biejDCoRH/NIOXlTRRQ2
+	qEGzl1qDYb3Y91T3TeG0iQyEjk+xKZZzFhYBvpaRYs9bvbDUQzhgHcOhdjuwei0ehsqN
+	2qtbNEt3J32tyQlL1mfFOGdHz2/6XyfWOgYAc=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type;
+	b=UDcM5EJdoTuIsZmF6go2T13+t/66lcp1qxGsrayZsLVvqn6eIjiuhs7HZyhohsaWbA
+	uvjW+SE16j+EiCkXjKws03mQo2uvR2T0MTbS6fKkKwBWcSmYnCpmLilu9XzKkK87vfmp
+	CA4lZsscF7mq80b3xdUoDNPfBmmGPuKRiIBDs=
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <u2jf3566d61004190106od2513c63te63341d5854c5f1d@mail.gmail.com>
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Originating-Smarthost02-IP: [82.69.40.219]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Received: by 10.231.183.67 with HTTP; Mon, 19 Apr 2010 02:43:02 -0700 (PDT)
+In-Reply-To: <p2gd019d53c1004190145k1c6d3da9ta6f7b2ee191f53b7@mail.gmail.com>
+References: <u2jf3566d61004190106od2513c63te63341d5854c5f1d@mail.gmail.com>
+	<p2gd019d53c1004190145k1c6d3da9ta6f7b2ee191f53b7@mail.gmail.com>
+Date: Mon, 19 Apr 2010 17:43:02 +0800
+Received: by 10.231.153.149 with SMTP id k21mr1828918ibw.17.1271670182749; 
+	Mon, 19 Apr 2010 02:43:02 -0700 (PDT)
+Message-ID: <g2zf3566d61004190243je98d4506pc170e21d4326532@mail.gmail.com>
+From: Bai Shuwei <baishuwei@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: how to compile the grub legacy on AMD64
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -46,49 +55,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 19 Apr 2010 09:18:00 -0000
+X-List-Received-Date: Mon, 19 Apr 2010 09:43:08 -0000
 
-On Mon, Apr 19, 2010 at 04:06:32PM +0800, Bai Shuwei wrote:
->     When i compile grub on my AMD64, i get the error for configure
-> command without options.
+On 19 April 2010 16:45, BVK Chaitanya <bvk.groups@gmail.com> wrote:
+> GRUB Legacy is obsolete.
+>
+I know GRUB legacy is obsolete, but as my some job based on it. So i
+cannot switch to grub-2 now. My host is AMD64 system, and i use the
+qemu-system-i386  + ram_disk. I use grub command to test them. But
+now, when i use the apt-get install grub, all changed. The grub is
+removed and the grub 2.0 is installed. So i cannot test my job. So i
+have to rebuild the grub v1.0. The stage1, stage2, and grub are
+compiled for 32bits. But i will use the grub --device-map=.. on AMD64.
+So how i compile it on my host(AMD64) and a grub (64bit) will be
+generated ?
 
-To save other people's time, you should always quote exact error
-messages rather than paraphrasing them like this.
+> If you are interested in learning GRUB, I would suggest to explore GRUB-2.
+>
+>
+>
+> --
+> bvk.chaitanya
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
-> And it is successful when i use the ./configure --host=i386-linux, i
-> use the cross-compile tool. But i get the 32bits binary grub.
 
-Well, that is what the Debian package does too even on amd64, so you're
-in good company.
-
-Leaving out configure options at least ought to get you something that
-basically works - if it doesn't, it's a bug - but the options used by
-your distribution's packaging will generally be better.
-
-Anyway, I don't believe that GRUB Legacy worked on amd64 without
-patches, and it certainly doesn't work on modern toolchains without
-patches.  Those patches are in the Debian source package and probably
-elsewhere.
-
-> And the grub2.0 has replace grub1.0 in the apt mirror. I cannot
-> download the grub from source mirror.
-
-Again, detail - several different distributions use apt, so it's only
-meaningful to talk about an apt mirror when you also say what
-distribution you're using.  If it's Debian, then while the grub package
-does now depend on grub-pc (i.e. GRUB 2), you should still find that
-'apt-get source grub' gets you the source package for GRUB Legacy.  In
-fact, I'm not aware of an apt-using distribution for which this is
-untrue.
-
-Since this is the development list for GRUB 2 and few people here are
-interested in hacking on GRUB Legacy any more, a different question to
-you: why do you need to use GRUB Legacy rather than GRUB 2?  What could
-we improve so that you can use GRUB 2 instead?
-
-Regards,
 
 -- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+Love other people, as same as love yourself!
+Don't think all the time, do it by your hands!
+
+E-Mail: baishuwei@gmail.com
 
 
