@@ -1,44 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1O3m12-0001kj-Db
-	for mharc-grub-devel@gnu.org; Mon, 19 Apr 2010 04:07:36 -0400
+	id 1O3mcJ-0005dQ-RS
+	for mharc-grub-devel@gnu.org; Mon, 19 Apr 2010 04:46:07 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1O3m11-0001kX-0E
-	for grub-devel@gnu.org; Mon, 19 Apr 2010 04:07:35 -0400
-Received: from [140.186.70.92] (port=57779 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1O3m0V-0001XF-SB
-	for grub-devel@gnu.org; Mon, 19 Apr 2010 04:07:34 -0400
+	id 1O3mcH-0005cv-Vm
+	for grub-devel@gnu.org; Mon, 19 Apr 2010 04:46:06 -0400
+Received: from [140.186.70.92] (port=39546 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1O3mcF-0005ar-5T
+	for grub-devel@gnu.org; Mon, 19 Apr 2010 04:46:05 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <baishuwei@gmail.com>) id 1O3m03-0000Pd-HC
-	for grub-devel@gnu.org; Mon, 19 Apr 2010 04:06:59 -0400
-Received: from mail-iw0-f202.google.com ([209.85.223.202]:61355)
+	(envelope-from <bvk.groups@gmail.com>) id 1O3mc9-0002kc-SA
+	for grub-devel@gnu.org; Mon, 19 Apr 2010 04:45:58 -0400
+Received: from mail-pw0-f41.google.com ([209.85.160.41]:63878)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <baishuwei@gmail.com>) id 1O3m02-0000PE-9F
-	for grub-devel@gnu.org; Mon, 19 Apr 2010 04:06:34 -0400
-Received: by iwn40 with SMTP id 40so3181534iwn.1
-	for <grub-devel@gnu.org>; Mon, 19 Apr 2010 01:06:32 -0700 (PDT)
+	(envelope-from <bvk.groups@gmail.com>) id 1O3mc9-0002kM-MG
+	for grub-devel@gnu.org; Mon, 19 Apr 2010 04:45:57 -0400
+Received: by pwi2 with SMTP id 2so3997078pwi.0
+	for <grub-devel@gnu.org>; Mon, 19 Apr 2010 01:45:56 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:date:received:message-id
-	:subject:from:to:content-type;
-	bh=rK1DZOUvv2c8aprBlvy9TAtzXLTaspFPq+O9BmlrEeo=;
-	b=U/fI/myKjhP93282XaGzbZaR8J6BwXLGy6EwD47dwUdz6rQA891fZwikhCWs5MkMaQ
-	toBT+kN7KvK2jo33DMcKGt0spbjfEcTntFq5I2kINgBp88h9M7asf0bmTH1BUjS0aaAc
-	X9tHY6qLogauCvmXiiSOtujHIGmrfRgGm6PRI=
+	h=domainkey-signature:mime-version:received:in-reply-to:references
+	:date:received:message-id:subject:from:to:content-type;
+	bh=KzVTwr1Ee5aXbrLp/HMJos1+CczXMuJVYebdWK5fTVo=;
+	b=tAwFwNIN13haw/M8VjEwStslfI7NXUjKqN+4mqjjBC8ztEQvM5DnwNRgaQrVH3+mve
+	sCjTPgQWCCyDb0hWFxpoPO3iNDIz+OWDE1uRcnx4ayt2YZLwBARSM//I6gTapDa0phxT
+	uBoEDY1uUeaojexQrpxxyjO8MNGt45cLLmf8g=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:date:message-id:subject:from:to:content-type;
-	b=RbSY+w7JKHSm4aQpLfZo6W3cTFrTPUEL+W2klEoyDH9rYeoilxNrqTFLMOfGniCJ7d
-	JVtt/V+dGk8WJLdlHfhPGJjNcxgLXR/wtCZEqpdGZSNmxWTqsXHcBtY9ppFmIKLZgElA
-	F4yNA1oJ4o8+mMnWpm1e2InjpJB+fHrTguJzg=
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type;
+	b=uBcT2ootEnWm5dKzWmpOmqUX5I9AhoIMcXAbTc89qCjwk1e9uxCC4XcxfcjsbOvmeD
+	tQ5Cq4PvEVLt9v2eg7m3D1ZLBVUIioV8/cuh02nEeJbHjJhYsthLpy8+1R2BNELIyP06
+	FurB8w8Z1OtzGUI5wetvN1UpVCbL7roiU8NWg=
 MIME-Version: 1.0
-Received: by 10.231.183.67 with HTTP; Mon, 19 Apr 2010 01:06:32 -0700 (PDT)
-Date: Mon, 19 Apr 2010 16:06:32 +0800
-Received: by 10.231.161.143 with SMTP id r15mr1800385ibx.62.1271664392376; 
-	Mon, 19 Apr 2010 01:06:32 -0700 (PDT)
-Message-ID: <u2jf3566d61004190106od2513c63te63341d5854c5f1d@mail.gmail.com>
-From: Bai Shuwei <baishuwei@gmail.com>
-To: grub-devel@gnu.org
+Received: by 10.142.156.10 with HTTP; Mon, 19 Apr 2010 01:45:55 -0700 (PDT)
+In-Reply-To: <u2jf3566d61004190106od2513c63te63341d5854c5f1d@mail.gmail.com>
+References: <u2jf3566d61004190106od2513c63te63341d5854c5f1d@mail.gmail.com>
+Date: Mon, 19 Apr 2010 14:15:55 +0530
+Received: by 10.142.67.29 with SMTP id p29mr1762173wfa.138.1271666755885; Mon, 
+	19 Apr 2010 01:45:55 -0700 (PDT)
+Message-ID: <p2gd019d53c1004190145k1c6d3da9ta6f7b2ee191f53b7@mail.gmail.com>
+From: BVK Chaitanya <bvk.groups@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
 Content-Type: text/plain; charset=ISO-8859-1
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: how to compile the grub legacy on AMD64
+Subject: Re: how to compile the grub legacy on AMD64
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,35 +54,15 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 19 Apr 2010 08:07:35 -0000
+X-List-Received-Date: Mon, 19 Apr 2010 08:46:06 -0000
 
-HI, All:
-    When i compile grub on my AMD64, i get the error for configure
-command without options. And it is successful when i use the
-./configure --host=i386-linux, i use the cross-compile tool. But i get
-the 32bits binary grub.
+GRUB Legacy is obsolete.
 
- grub$ file grub-0.97/grub/grub
-grub-0.97/grub/grub: ELF 32-bit LSB executable, Intel 80386, version 1
-(SYSV), dynamically linked (uses shared libs), not stripped
-
-I want to run the grub tool on the AMD64 system. But the grub will not
-work on my system.  And the grub2.0 has replace grub1.0 in the apt
-mirror. I cannot download the grub from source mirror. So i want to
-know how to compile the grub-v1.0 on my AMD64 to generate grub command
-run on my system, or where i can download the old grub package,
-thanks!
-
-Best regards
-
-Bai Shuwei
+If you are interested in learning GRUB, I would suggest to explore GRUB-2.
 
 
 
 -- 
-Love other people, as same as love yourself!
-Don't think all the time, do it by your hands!
-
-E-Mail: baishuwei@gmail.com
+bvk.chaitanya
 
 
