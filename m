@@ -1,36 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1O50hz-00019z-TV
-	for mharc-grub-devel@gnu.org; Thu, 22 Apr 2010 14:01:03 -0400
+	id 1O530h-00061L-J0
+	for mharc-grub-devel@gnu.org; Thu, 22 Apr 2010 16:28:31 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1O50hy-00018q-56
-	for grub-devel@gnu.org; Thu, 22 Apr 2010 14:01:02 -0400
-Received: from [140.186.70.92] (port=54335 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1O50hw-00017d-Pk
-	for grub-devel@gnu.org; Thu, 22 Apr 2010 14:01:01 -0400
+	id 1O530f-0005vz-1U
+	for grub-devel@gnu.org; Thu, 22 Apr 2010 16:28:29 -0400
+Received: from [140.186.70.92] (port=41490 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1O530d-0005ss-JL
+	for grub-devel@gnu.org; Thu, 22 Apr 2010 16:28:28 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <scdbackup@gmx.net>) id 1O50hu-000198-Tw
-	for grub-devel@gnu.org; Thu, 22 Apr 2010 14:01:00 -0400
-Received: from mail.gmx.net ([213.165.64.20]:48815)
-	by eggs.gnu.org with smtp (Exim 4.69)
-	(envelope-from <scdbackup@gmx.net>) id 1O50hu-00017s-Fp
-	for grub-devel@gnu.org; Thu, 22 Apr 2010 14:00:58 -0400
-Received: (qmail invoked by alias); 22 Apr 2010 18:00:55 -0000
-Received: from 165.126.46.212.adsl.ncore.de (HELO 192.168.2.69)
-	[212.46.126.165]
-	by mail.gmx.net (mp021) with SMTP; 22 Apr 2010 20:00:55 +0200
-X-Authenticated: #2145628
-X-Provags-ID: V01U2FsdGVkX19aicFJ4glaqTQ2kZgKQdf9mIYEU2ayTv57kRtPnm
-	nmMDldI/ClqfoN
-Date: Thu, 22 Apr 2010 20:00:13 +0200
-From: "Thomas Schmitt" <scdbackup@gmx.net>
-To: grub-devel@gnu.org
-References: <4BCD962C.5010603@gmail.com>
-In-Reply-To: <4BCD962C.5010603@gmail.com>
-Message-Id: <10646747054989@192.168.2.69>
-X-Y-GMX-Trusted: 0
-X-FuHaFi: 0.56999999999999995
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
+	(envelope-from <seth.goldberg@oracle.com>) id 1O530c-0002J0-2P
+	for grub-devel@gnu.org; Thu, 22 Apr 2010 16:28:27 -0400
+Received: from rcsinet10.oracle.com ([148.87.113.121]:26097)
+	by eggs.gnu.org with esmtp (Exim 4.69)
+	(envelope-from <seth.goldberg@oracle.com>) id 1O530b-0002If-S7
+	for grub-devel@gnu.org; Thu, 22 Apr 2010 16:28:26 -0400
+Received: from acsinet15.oracle.com (acsinet15.oracle.com [141.146.126.227])
+	by rcsinet10.oracle.com (Switch-3.4.2/Switch-3.4.1) with ESMTP id
+	o3MKSJZb007214
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
+	for <grub-devel@gnu.org>; Thu, 22 Apr 2010 20:28:20 GMT
+Received: from acsmt355.oracle.com (acsmt355.oracle.com [141.146.40.155])
+	by acsinet15.oracle.com (Switch-3.4.2/Switch-3.4.1) with ESMTP id
+	o3M91Bub027136
+	for <grub-devel@gnu.org>; Thu, 22 Apr 2010 20:28:16 GMT
+Received: from abhmt018.oracle.com by acsmt354.oracle.com
+	with ESMTP id 182322491271968086; Thu, 22 Apr 2010 13:28:06 -0700
+Received: from bergsoft (/129.153.3.87)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Thu, 22 Apr 2010 13:28:06 -0700
+Date: Thu, 22 Apr 2010 13:27:55 -0700 (PDT)
+From: Seth Goldberg <seth.goldberg@oracle.com>
+X-X-Sender: sethg@bergsoft.local
+To: The development of GNU GRUB <grub-devel@gnu.org>
+In-Reply-To: <10646747054989@192.168.2.69>
+Message-ID: <alpine.GSO.2.00.1004221325460.101348@oretfbsg.ybpny>
+References: <4BCD962C.5010603@gmail.com> <10646747054989@192.168.2.69>
+User-Agent: Alpine 2.00 (GSO 1167 2008-08-23)
+MIME-Version: 1.0
+Content-Type: TEXT/PLAIN; format=flowed; charset=US-ASCII
+X-Auth-Type: Internal IP
+X-Source-IP: acsinet15.oracle.com [141.146.126.227]
+X-CT-RefId: str=0001.0A090201.4BD0B165.00B3:SCFMA922111,ss=1,fgs=0
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
 Subject: Re: xorriso and EFI boot images
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -44,93 +55,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 22 Apr 2010 18:01:02 -0000
-
-Hi,
-
-the fresh development upload of xorriso-0.5.5
-with timestamp 2010.04.22.160615 implements the
-wish about --efi-boot :
-
-Vladimir Serbinenko wrote 17 Apr 2010:
-> I would like to have efi+bios cd with 2 eltorito
-> entries: one with platformid=0 and another one with platformid=0xef.
-> [...]
-> I would like that on hybrid BIOS always come in
-> default entry to avoid hitting BIOS bugs
-> In case of just EFI the Section header entry and Section entry become
-> Validation entry and default entry.
-
-So now xorriso -as mkisofs has this provisory
-behavior:
-
--b is for 80x86 BIOS images, platform ID 0.
-Options -boot-load-size, -no-emul-boot,
--boot-info-table affect this -b boot image.
-
---efi-boot is for EFI images, platform id 0xef.
-Hardcoded are: no emulation, no boot info table.
-The load size is obtained from the size of the
-EFI image file and rounded up to full 512 byte
-blocks.
-
-Prone to change is the current rule that the
-EFI image always is second if a BIOS image is
-present. I will probably make this depending on
-the sequence of options in future.
-Please take care in grub-mkrescue to express
-your desired sorting by giving -b before
---efi-boot.
-
-------------------------------------------------
+X-List-Received-Date: Thu, 22 Apr 2010 20:28:29 -0000
 
 
-Quote from El Torito 1.0 paragraph 2.3
-"The section header has an identification string.
- If the BIOS understands the ID, string it may
- choose to boot the system using one of these
- entries in place of the INITIAL/DEFAULT entry."
 
-What does that mean: "the BIOS understands" ?
-Do we have to write something particular in
-there for EFI ?
-Any idea what one would have to write in case of
-a 80x86-BIOS image ?
+Quoting Thomas Schmitt, who wrote the following on Thu, 22 Apr 2010:
 
-The Validation Entry has an ID too.
-But that is defined as quite meaningless:
-"This is intended to identify the
- manufacturer/developer of the CD-ROM."
+> Hi,
+>
+> the fresh development upload of xorriso-0.5.5
+> with timestamp 2010.04.22.160615 implements the
+> wish about --efi-boot :
 
-------------------------------------------------
+  BTW, See Fedora's genisoimage for a good example of how they do it. (And this 
+page that references mkisofs as the command (which they clearly changed to 
+genisoimage)): 
+http://fedoraproject.org/wiki/User:Pjones/BootableCDsForBIOSAndUEFI
 
-
-Currently libisofs is able to write and read up
-to 32 boot images. It writes each image entry
-into an own section, but i plan to allow sections
-of more than one image entry and user provided
-ID strings.
-
-xorriso on the other hand got only a primitive
-extension efi_path, which lives beneath bin_path.
-This is not flexible. So i plan for improvements.
-Nevertheless, the option sequence
-  -b ... --efi-boot ...
-is promised to always lead to Vladimir's intended
-boot catalog structure.
-
-------------------------------------------------
-
-
-I tested with dummy boot images.
-The boot catalog entries seem to be ok.
-Now i am curious whether i misunderstood the
-specs somewhere or whether it really would boot.
-
-
-Have a nice day :)
-
-Thomas
-
+  --S
 
 
