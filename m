@@ -1,54 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1O8CL5-0006Gv-VE
-	for mharc-grub-devel@gnu.org; Sat, 01 May 2010 09:02:36 -0400
+	id 1O8GTQ-0003Xy-GY
+	for mharc-grub-devel@gnu.org; Sat, 01 May 2010 13:27:28 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1O8CL2-0006Fz-Ty
-	for grub-devel@gnu.org; Sat, 01 May 2010 09:02:32 -0400
-Received: from [140.186.70.92] (port=57978 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1O8CL1-0006Fd-M9
-	for grub-devel@gnu.org; Sat, 01 May 2010 09:02:32 -0400
+	id 1O8GTL-0003Qw-S9
+	for grub-devel@gnu.org; Sat, 01 May 2010 13:27:23 -0400
+Received: from [140.186.70.92] (port=59552 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1O8GTI-0003MR-Nr
+	for grub-devel@gnu.org; Sat, 01 May 2010 13:27:21 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1O8CL0-0002Jo-FL
-	for grub-devel@gnu.org; Sat, 01 May 2010 09:02:31 -0400
-Received: from mail-bw0-f223.google.com ([209.85.218.223]:47495)
+	(envelope-from <jacobopantoja@gmail.com>) id 1O8GTH-0007BR-Cy
+	for grub-devel@gnu.org; Sat, 01 May 2010 13:27:20 -0400
+Received: from fg-out-1718.google.com ([72.14.220.158]:12645)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1O8CL0-0002Jd-AB
-	for grub-devel@gnu.org; Sat, 01 May 2010 09:02:30 -0400
-Received: by bwz23 with SMTP id 23so610073bwz.26
-	for <grub-devel@gnu.org>; Sat, 01 May 2010 06:02:29 -0700 (PDT)
+	(envelope-from <jacobopantoja@gmail.com>) id 1O8GTH-0007BK-7J
+	for grub-devel@gnu.org; Sat, 01 May 2010 13:27:19 -0400
+Received: by fg-out-1718.google.com with SMTP id e21so570203fga.12
+	for <grub-devel@gnu.org>; Sat, 01 May 2010 10:27:18 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:cc:subject:x-enigmail-version
-	:content-type; bh=E8yR2ara+8tOOavwX9Os+71mQkNFndxvUAlhLDMkTw4=;
-	b=bWNkMIt7hbe55BGyuHAVy0YXtROsBxPTFJVqGdF8Z143LlcVDggYC+vfNIH5yiZpJN
-	7ycE1Km4ZgIqg0mrjMdOghH9O8TXoahQxhYqzO7O4CEbmNGin7fovggW9VzrbUQRMoI+
-	CsDxznRD2DdCTH/C5eEfK8ITxLc/vZU1S+B9I=
+	h=domainkey-signature:received:mime-version:received:in-reply-to
+	:references:from:date:message-id:subject:to:cc:content-type;
+	bh=FekTc75dQ6aAG6psOOmtqJomhTl8MZalCuyWgJyPTzg=;
+	b=GdEl5dkOJnMmLp42itEU2dHxVS2NEoE4eRpyYZbaC6BqVgpFoBfqWNxWo7aEz/rkQV
+	G9qHHVaRIWr1CBuRYrYRXQsKYt9lsno6qDsLDJF4e/wtoX6OT79Pc2i1D5/cakVJ1em0
+	CoZYIpz7izOi/7wPxm9ofRd8orYH1tjDa98RU=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:cc:subject
-	:x-enigmail-version:content-type;
-	b=SNBPdsallDiF+MDlFN8E/Z4s4YswMOfDLrt83snfCn8CB0QdfLhO3NuCiMM9mCOhUc
-	jhkwz33Vdf6IKoibzhjnxmQf7Wj0oWukwyD4pFoWO2N8UoIR2HDAw/AGr9ucLvgDF5YS
-	Jol2nTPHjbkfRV9cFV5oKmAFeXZInMIywH9SA=
-Received: by 10.204.132.196 with SMTP id c4mr7978927bkt.5.1272718945853;
-	Sat, 01 May 2010 06:02:25 -0700 (PDT)
-Received: from debian.bg45.phnet ([81.62.128.60])
-	by mx.google.com with ESMTPS id 16sm1002364bwz.13.2010.05.01.06.02.24
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Sat, 01 May 2010 06:02:25 -0700 (PDT)
-Message-ID: <4BDC2653.6080304@gmail.com>
-Date: Sat, 01 May 2010 15:02:11 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
+	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
+	:cc:content-type;
+	b=oeKonX701a5N/pXiqJXp7XwBYl7KnVQ/4fgmCXGBk006aYSVuDtqqM64ru0PmsFRNv
+	Sa0acuCvgUGRmJkMhNHamxqpteq2UXycsjxDUfe9eFM5y6UOyw4osX2TkMdPrmFgsucV
+	sopxBLztlqE+TUxTRrki7M4TSyUGkHuScJbHQ=
+Received: by 10.239.183.74 with SMTP id t10mr1167984hbg.85.1272734838083; Sat, 
+	01 May 2010 10:27:18 -0700 (PDT)
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-X-Enigmail-Version: 0.95.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig7A9A76057A4900D1B0AC033F"
+Received: by 10.239.152.201 with HTTP; Sat, 1 May 2010 10:26:58 -0700 (PDT)
+In-Reply-To: <4BDBFD31.3030403@gmail.com>
+References: <AANLkTimXVphOUkbFXr5whFI8-CPSDofMG9WaQuw50_d8@mail.gmail.com> 
+	<4BDBFD31.3030403@gmail.com>
+From: Jacobo Pantoja <jacobopantoja@gmail.com>
+Date: Sat, 1 May 2010 19:26:58 +0200
+Message-ID: <AANLkTimv0Pi4YsB4WKQtZa0-xjXuwe-WPeWUWM9d9abI@mail.gmail.com>
+To: =?UTF-8?Q?Vladimir_=27=CF=86=2Dcoder=2Fphcoder=27_Serbinenko?=
+	<phcoder@gmail.com>
+Content-Type: multipart/alternative; boundary=001485f7c150ead18204858bab4a
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Cc: andi.mundt@web.de
-Subject: Coreboot multiboot breakage. Splitting of multiboot port
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: USB keyboard crashes
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,36 +57,85 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 01 May 2010 13:02:33 -0000
+X-List-Received-Date: Sat, 01 May 2010 17:27:25 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig7A9A76057A4900D1B0AC033F
+--001485f7c150ead18204858bab4a
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Hello, I discovered that coreboot gives a chunk of 0xff instead of
-correct mbi which breaks grub2. So I decided to split multiboot and
-coreboot ports and now coreboot port uses LBIO. Please retest bzr trunk
-if you were hitting coreboot issues
+2010/5/1 Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com>
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+> Jacobo Pantoja wrote:
+> > Hi,
+> >
+> Please subscribe to the list before posting and don't cross-post to
+> different grub lists.
+> >
+> > With the USB Legacy Support DISABLED (thus being the keyboard purely US=
+B)
+> > - I've wrote in grub.cfg "insmod uhci ; insmod usb_keyboard ;
+> > terminal_input usb_keyboard". The computer restarts every time. Then
+> > I've deleted commands until no restarts, and I've noticed that loading
+> > uhci goes right, but loading usb_keyboard then leads to a restart.
+> > - I've wrote in grub.cfg "insmod ohci ; insmod usb_keyboard ;
+> > terminal_input usb_keyboard". The computer hangs on starting.
+> > With the USB Legacy Support ENABLED
+> > - I've gone to GRUB console and typed lots of combinations.
+> > - I can confirm that loading usb_keyboard without loading anything
+> > before leads to a restart.
+> > - Loading usb_keyboard AFTER loading uhci is the same.
+> > - Loading usb_keyboard AFTER loading OHCI does not restart the
+> > computer, but it stops responding. However, loading usb_keyboard
+> > throws the message "HID found", but the keyboard doesn't work and grub
+> > do not continue executing.
+> >
+> Have you tried disconnecting mouse?
+>
 
+Yes, same result
 
+--001485f7c150ead18204858bab4a
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
---------------enig7A9A76057A4900D1B0AC033F
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+<br><br><div class=3D"gmail_quote">2010/5/1 Vladimir &#39;=CF=86-coder/phco=
+der&#39; Serbinenko <span dir=3D"ltr">&lt;<a href=3D"mailto:phcoder@gmail.c=
+om">phcoder@gmail.com</a>&gt;</span><br><blockquote class=3D"gmail_quote" s=
+tyle=3D"margin: 0pt 0pt 0pt 0.8ex; border-left: 1px solid rgb(204, 204, 204=
+); padding-left: 1ex;">
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
+Jacobo Pantoja wrote:<br>
+&gt; Hi,<br>
+&gt;<br>
+Please subscribe to the list before posting and don&#39;t cross-post to<br>
+different grub lists.<br>
+<div class=3D"im">&gt;<br>
+&gt; With the USB Legacy Support DISABLED (thus being the keyboard purely U=
+SB)<br>
+&gt; - I&#39;ve wrote in grub.cfg &quot;insmod uhci ; insmod usb_keyboard ;=
+<br>
+&gt; terminal_input usb_keyboard&quot;. The computer restarts every time. T=
+hen<br>
+&gt; I&#39;ve deleted commands until no restarts, and I&#39;ve noticed that=
+ loading<br>
+&gt; uhci goes right, but loading usb_keyboard then leads to a restart.<br>
+&gt; - I&#39;ve wrote in grub.cfg &quot;insmod ohci ; insmod usb_keyboard ;=
+<br>
+&gt; terminal_input usb_keyboard&quot;. The computer hangs on starting.<br>
+&gt; With the USB Legacy Support ENABLED<br>
+&gt; - I&#39;ve gone to GRUB console and typed lots of combinations.<br>
+&gt; - I can confirm that loading usb_keyboard without loading anything<br>
+&gt; before leads to a restart.<br>
+&gt; - Loading usb_keyboard AFTER loading uhci is the same.<br>
+&gt; - Loading usb_keyboard AFTER loading OHCI does not restart the<br>
+&gt; computer, but it stops responding. However, loading usb_keyboard<br>
+&gt; throws the message &quot;HID found&quot;, but the keyboard doesn&#39;t=
+ work and grub<br>
+&gt; do not continue executing.<br>
+&gt;<br>
+</div>Have you tried disconnecting mouse?<br></blockquote><div><br>Yes, sam=
+e result <br></div></div>
 
-iF4EAREKAAYFAkvcJl8ACgkQNak7dOguQglyAgD+MtqwqNyfSFO15zsSbD5/Zc58
-nzVqKZr3RpjtH/szSywA/jM4F4JBDOS65xFPGDKmt9ExAXau5KDE0n/J6O32y2cv
-=FOAq
------END PGP SIGNATURE-----
-
---------------enig7A9A76057A4900D1B0AC033F--
+--001485f7c150ead18204858bab4a--
 
 
