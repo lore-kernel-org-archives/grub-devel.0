@@ -1,52 +1,57 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1O8Gbw-00021t-Lu
-	for mharc-grub-devel@gnu.org; Sat, 01 May 2010 13:36:16 -0400
+	id 1O8IYQ-0001e4-Ta
+	for mharc-grub-devel@gnu.org; Sat, 01 May 2010 15:40:46 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1O8Gbu-00020v-S2
-	for grub-devel@gnu.org; Sat, 01 May 2010 13:36:14 -0400
-Received: from [140.186.70.92] (port=46480 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1O8Gbt-00020e-Ph
-	for grub-devel@gnu.org; Sat, 01 May 2010 13:36:14 -0400
+	id 1O8IYP-0001dz-R6
+	for grub-devel@gnu.org; Sat, 01 May 2010 15:40:45 -0400
+Received: from [140.186.70.92] (port=54079 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1O8IYO-0001dp-De
+	for grub-devel@gnu.org; Sat, 01 May 2010 15:40:45 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <jacobopantoja@gmail.com>) id 1O8Gbs-00087N-Gs
-	for grub-devel@gnu.org; Sat, 01 May 2010 13:36:13 -0400
-Received: from fg-out-1718.google.com ([72.14.220.159]:51243)
+	(envelope-from <phcoder@gmail.com>) id 1O8IYM-0005cl-WC
+	for grub-devel@gnu.org; Sat, 01 May 2010 15:40:44 -0400
+Received: from mail-bw0-f223.google.com ([209.85.218.223]:60577)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <jacobopantoja@gmail.com>) id 1O8Gbs-00087A-8j
-	for grub-devel@gnu.org; Sat, 01 May 2010 13:36:12 -0400
-Received: by fg-out-1718.google.com with SMTP id e21so338388fga.12
-	for <grub-devel@gnu.org>; Sat, 01 May 2010 10:36:11 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1O8IYM-0005cb-Pf
+	for grub-devel@gnu.org; Sat, 01 May 2010 15:40:42 -0400
+Received: by bwz23 with SMTP id 23so719788bwz.26
+	for <grub-devel@gnu.org>; Sat, 01 May 2010 12:40:41 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:mime-version:received:in-reply-to
-	:references:from:date:message-id:subject:to:cc:content-type;
-	bh=owBWs+n/HQrMG1Hdj2sb8uX1QGu3h5VI3Ut0TxO0WXU=;
-	b=AX6dL5XjIkq19e2ysCB+dtuTN2qNLYCaCDSsQvwVdQo7GI5HwIYkmPrtzx4qT0AmOg
-	exHh7PsQSoVequgZ4gICste37RG1dpgijP8oXk8ZtYcenDUomQjcSMnRG2jllHp7jmBl
-	w/XJiMbE//p7j1gSrUSiqZ54EDAiURb6ZTfN0=
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:x-enigmail-version:content-type;
+	bh=9fzXepZjmLm++YqE0GURGuAgwD7w0MNnaO67jzFHZnw=;
+	b=oYyK2CHu8pgQheC5pojwxd6Xf4nXNxPT168HTnIU5Q02BUtsQVoONpz5mA5qSafXAm
+	wyxwg7NHAQrOc1LlI0Krus02C+TXZyt0QKkqDrpNY9kDcyjgVhOSTmi6GQ32EsocCkNQ
+	Y7tj/oKsyIkk08hvgqwbWACZZQyQJZLjTrerc=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
-	:cc:content-type;
-	b=BCbOT1G/XMhMUfRnc/UXzr9a6owDi6Dw244vgWZhD2BibPbSeIB25d8AA+cEwzhuWC
-	EiS3hHNeMsHVUVZ4n8Gx+kPpoQiP1BDsU8KCP0FutVBQ25NVbfe4ftJo/dAo3vqf2r3Z
-	0C0QFCexIB4xADmvfPJNY7+fDfyxVi6OwPYWE=
-Received: by 10.239.187.131 with SMTP id l3mr1112551hbh.104.1272735371127; 
-	Sat, 01 May 2010 10:36:11 -0700 (PDT)
-MIME-Version: 1.0
-Received: by 10.239.152.201 with HTTP; Sat, 1 May 2010 10:35:51 -0700 (PDT)
-In-Reply-To: <4BDC6555.8000200@gmail.com>
-References: <AANLkTimXVphOUkbFXr5whFI8-CPSDofMG9WaQuw50_d8@mail.gmail.com> 
-	<4BDBFD31.3030403@gmail.com>
-	<AANLkTimv0Pi4YsB4WKQtZa0-xjXuwe-WPeWUWM9d9abI@mail.gmail.com> 
-	<4BDC6555.8000200@gmail.com>
-From: Jacobo Pantoja <jacobopantoja@gmail.com>
-Date: Sat, 1 May 2010 19:35:51 +0200
-Message-ID: <AANLkTilyNxMYrZyfbicB47dnONA5hdA1TqZgeXp5uKjb@mail.gmail.com>
-To: =?UTF-8?Q?Vladimir_=27=CF=86=2Dcoder=2Fphcoder=27_Serbinenko?=
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	b=VUfmIDAqbmiQ4l0ePYkpb13JPuXffGJOsPTRMZ5s9YpMOK1DKxXSNDv7LK1ytUAE2F
+	n4J4PgkZAWQl0QubuzLe6WFgNSKGVLhU9VnVc4lNvBkIRmY8an/5ifh448fbjHZ8ggh3
+	hkP25G/snzasl+4PFmN7dPMqju4BKAXs6PaqU=
+Received: by 10.204.154.153 with SMTP id o25mr596582bkw.68.1272742841674;
+	Sat, 01 May 2010 12:40:41 -0700 (PDT)
+Received: from debian.bg45.phnet ([81.62.128.60])
+	by mx.google.com with ESMTPS id 13sm1104736bwz.7.2010.05.01.12.40.36
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Sat, 01 May 2010 12:40:40 -0700 (PDT)
+Message-ID: <4BDC8394.80906@gmail.com>
+Date: Sat, 01 May 2010 21:40:04 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
-Content-Type: multipart/alternative; boundary=001485f873f8b06c0b04858bcbc3
+User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
+MIME-Version: 1.0
+To: The development of GNU GRUB <grub-devel@gnu.org>
+References: <4BC60B1D.8080609@t-online.de>	<4BD4F04D.8030005@gmail.com>	<4BD52EE8.5020403@t-online.de>	<4BD53918.9030609@gmail.com>
+	<4BD5687C.1020507@t-online.de>
+In-Reply-To: <4BD5687C.1020507@t-online.de>
+X-Enigmail-Version: 0.95.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enigFED2401D1CBE7D1E113A1EF2"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: USB keyboard crashes
+Subject: Re: [PATCH] Fix Cygwin path handling
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,75 +64,64 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 01 May 2010 17:36:15 -0000
+X-List-Received-Date: Sat, 01 May 2010 19:40:46 -0000
 
---001485f873f8b06c0b04858bcbc3
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enigFED2401D1CBE7D1E113A1EF2
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-I'll try, but I may need some help.
-
-2010/5/1 Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com>
+Committed
+Christian Franke wrote:
+> Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
+>>
+>> I actually seen the '/' case and have incorrectly assumed it's always
+>> so. However there is still one case when you patch changes the
+>> behaviour:
+>> $ grub-mkrelpath /
+>>
+>> $ ./grub-mkrelpath /
+>> /
+>> Although:
+>> $ ./grub-mkrelpath /mnt/boot/
+>>
+>> $ grub-mkrelpath /mnt/boot/
+>>
+>>
+>>   =20
+>
+> I actually did not test the "/" corner case, sorry. New patch attached.=
 
 >
-> >
-> >     > - Loading usb_keyboard AFTER loading uhci is the same.
-> >     > - Loading usb_keyboard AFTER loading OHCI does not restart the
-> >     > computer, but it stops responding. However, loading usb_keyboard
-> >     > throws the message "HID found", but the keyboard doesn't work
-> >     and grub
-> >     > do not continue executing.
-> >     >
-> >     Have you tried disconnecting mouse?
-> >
-> >
-> > Yes, same result
-> Can you upgrade to bzr trunk?
+> -----------------------------------------------------------------------=
+-
 >
-> --
-> Regards
-> Vladimir '=CF=86-coder/phcoder' Serbinenko
->
->
->
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
 
---001485f873f8b06c0b04858bcbc3
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
 
-I&#39;ll try, but I may need some help.<br><br><div class=3D"gmail_quote">2=
-010/5/1 Vladimir &#39;=CF=86-coder/phcoder&#39; Serbinenko <span dir=3D"ltr=
-">&lt;<a href=3D"mailto:phcoder@gmail.com">phcoder@gmail.com</a>&gt;</span>=
-<br><blockquote class=3D"gmail_quote" style=3D"margin: 0pt 0pt 0pt 0.8ex; b=
-order-left: 1px solid rgb(204, 204, 204); padding-left: 1ex;">
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
 
-<div class=3D"im"><br>
-&gt;<br>
-&gt; =C2=A0 =C2=A0 &gt; - Loading usb_keyboard AFTER loading uhci is the sa=
-me.<br>
-&gt; =C2=A0 =C2=A0 &gt; - Loading usb_keyboard AFTER loading OHCI does not =
-restart the<br>
-&gt; =C2=A0 =C2=A0 &gt; computer, but it stops responding. However, loading=
- usb_keyboard<br>
-&gt; =C2=A0 =C2=A0 &gt; throws the message &quot;HID found&quot;, but the k=
-eyboard doesn&#39;t work<br>
-&gt; =C2=A0 =C2=A0 and grub<br>
-&gt; =C2=A0 =C2=A0 &gt; do not continue executing.<br>
-&gt; =C2=A0 =C2=A0 &gt;<br>
-&gt; =C2=A0 =C2=A0 Have you tried disconnecting mouse?<br>
-&gt;<br>
-&gt;<br>
-&gt; Yes, same result<br>
-</div>Can you upgrade to bzr trunk?<br>
-<font color=3D"#888888"><br>
---<br>
-Regards<br>
-</font><div><div></div><div class=3D"h5">Vladimir &#39;=CF=86-coder/phcoder=
-&#39; Serbinenko<br>
-<br>
-<br>
-</div></div></blockquote></div><br>
 
---001485f873f8b06c0b04858bcbc3--
+
+--------------enigFED2401D1CBE7D1E113A1EF2
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.10 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
+
+iF4EAREKAAYFAkvcg5oACgkQNak7dOguQgmGUgEAiVHHMOvidt7Ke6g+iJf0IA1h
+o4ShWCCE/Q2+MgFaXFwA/iLkwD3GrDEftHNrux8mZuJXY8Vi+nPtY502ZKtcfwin
+=Mvbx
+-----END PGP SIGNATURE-----
+
+--------------enigFED2401D1CBE7D1E113A1EF2--
 
 
