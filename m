@@ -1,41 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1O9hUT-0001la-UM
-	for mharc-grub-devel@gnu.org; Wed, 05 May 2010 12:30:30 -0400
+	id 1O9iX7-0007g3-8B
+	for mharc-grub-devel@gnu.org; Wed, 05 May 2010 13:37:17 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1O9LZh-0001C3-2U
-	for grub-devel@gnu.org; Tue, 04 May 2010 13:06:25 -0400
-Received: from [140.186.70.92] (port=43537 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1O9LZc-0001AB-43
-	for grub-devel@gnu.org; Tue, 04 May 2010 13:06:24 -0400
+	id 1O9iX5-0007e1-6w
+	for grub-devel@gnu.org; Wed, 05 May 2010 13:37:15 -0400
+Received: from [140.186.70.92] (port=45109 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1O9iX2-0007bC-UQ
+	for grub-devel@gnu.org; Wed, 05 May 2010 13:37:14 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <danchev@spnet.net>) id 1O9LZa-00074L-6f
-	for grub-devel@gnu.org; Tue, 04 May 2010 13:06:19 -0400
-Received: from rho3.spnet.net ([212.50.12.4]:33507)
+	(envelope-from <seth.goldberg@Oracle.COM>) id 1O9iX1-0002N4-KL
+	for grub-devel@gnu.org; Wed, 05 May 2010 13:37:12 -0400
+Received: from rcsinet10.oracle.com ([148.87.113.121]:27979)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <danchev@spnet.net>) id 1O9LZa-00073S-0T
-	for grub-devel@gnu.org; Tue, 04 May 2010 13:06:18 -0400
-Received: from spnet-webmail by rho3.spnet.net with local (Exim 4.69)
-	(envelope-from <danchev@spnet.net>)
-	id 1O9LZV-0004xa-U1; Tue, 04 May 2010 20:06:13 +0300
-Received: from 92-247-226-85.spectrumnet.bg (92-247-226-85.spectrumnet.bg
-	[92.247.226.85]) by webmail.spnet.net (Horde Framework) with HTTP;
-	Tue, 04 May 2010 20:06:13 +0300
-Message-ID: <20100504200613.26016vzqbqahnbph@webmail.spnet.net>
-Date: Tue, 04 May 2010 20:06:13 +0300
-From: "George Danchev" <danchev@spnet.net>
-To: "Thomas Schmitt" <scdbackup@gmx.net>
-References: <106148805210978@192.168.2.69>
-In-Reply-To: <106148805210978@192.168.2.69>
+	(envelope-from <seth.goldberg@Oracle.COM>) id 1O9iX1-0002MT-ES
+	for grub-devel@gnu.org; Wed, 05 May 2010 13:37:11 -0400
+Received: from acsinet15.oracle.com (acsinet15.oracle.com [141.146.126.227])
+	by rcsinet10.oracle.com (Switch-3.4.2/Switch-3.4.1) with ESMTP id
+	o45Hb7PT001525
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
+	for <grub-devel@gnu.org>; Wed, 5 May 2010 17:37:09 GMT
+Received: from acsmt355.oracle.com (acsmt355.oracle.com [141.146.40.155])
+	by acsinet15.oracle.com (Switch-3.4.2/Switch-3.4.1) with ESMTP id
+	o45HNGlq004556 for <grub-devel@gnu.org>; Wed, 5 May 2010 17:37:07 GMT
+Received: from abhmt005.oracle.com by acsmt355.oracle.com
+	with ESMTP id 239773111273081025; Wed, 05 May 2010 10:37:05 -0700
+Received: from bergsoft (/129.153.3.87)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Wed, 05 May 2010 10:37:05 -0700
+Date: Wed, 5 May 2010 10:36:43 -0700 (PDT)
+From: Seth Goldberg <seth.goldberg@Oracle.COM>
+X-X-Sender: sethg@bergsoft.local
+To: The development of GNU GRUB <grub-devel@gnu.org>
+In-Reply-To: <p2gd019d53c1005050158qe8e19b40xf96805ab877b4d12@mail.gmail.com>
+Message-ID: <alpine.GSO.2.00.1005051014300.101373@oretfbsg.ybpny>
+References: <p2gd019d53c1005050158qe8e19b40xf96805ab877b4d12@mail.gmail.com>
+User-Agent: Alpine 2.00 (GSO 1167 2008-08-23)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=windows-1251; DelSp="Yes"; format="flowed"
-Content-Disposition: inline
-Content-Transfer-Encoding: 7bit
-User-Agent: Internet Messaging Program (IMP) H3 (4.2)
-X-bounce-key: spectrumnets-1;danchev@spnet.net;1272992778;edb0f6b7;
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 1)
-X-Mailman-Approved-At: Wed, 05 May 2010 12:30:27 -0400
-Cc: mario.danic@gmail.com, grub-devel@gnu.org
-Subject: Re: Request to update Debian libburnia packages
+Content-Type: TEXT/PLAIN; charset=US-ASCII; format=flowed
+X-Auth-Type: Internal IP
+X-Source-IP: acsinet15.oracle.com [141.146.126.227]
+X-CT-RefId: str=0001.0A090206.4BE1ACC5.00D1:SCFMA922111,ss=1,fgs=0
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] Function parameters support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,28 +54,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 04 May 2010 17:06:25 -0000
+X-List-Received-Date: Wed, 05 May 2010 17:37:15 -0000
 
-Quoting "Thomas Schmitt" <scdbackup@gmx.net>:
+Hi!
+
+Quoting BVK Chaitanya, who wrote the following on Wed, 5 May 2010:
 
 > Hi,
 >
-> the recent release of xorriso provides features
-> which are waited for by GRUB developer Vladimir
-> Serbinenko. He wants to base grub-mkrescue on it
-> as soon as it is included in Debian.
 >
-> So please update the Debian packages by
->   http://files.libburnia-project.org/releases/libisofs-0.6.32.tar.gz
->   http://files.libburnia-project.org/releases/libburn-0.8.0.pl00.tar.gz
->   http://files.libburnia-project.org/releases/libisoburn-0.5.6.pl00.tar.gz
-> and give me and/or grub-devel@gnu.org a note.
+> Attached patch adds function parameters ($1, $2, etc. and $#) support
+> to GRUB script..  Shell expansion for "$@" and $@ specials is not yet
+> available.
 
-Hello guys,
+   This is a *great* start, but can you please add support for $* as well as a 
+shift operator (though shift is not as useful when there are no looping 
+constructs) so I can do something like this:
 
-I just managed to upload the latest libburnia packages to Debian unstable.
+function old_multiboot {
+   multiboot $1 $*
+   # or
+   kern=$1
+   shift
+   multiboot $kern $kern $*
+}
 
-Sorry for the delay.
+  (This duplicates the first argument, important for booting multiboot kernels 
+that need to see the name of the multiboot kernel file).
 
+    Also: Do you think there's value in supporting $0, where that 
+expands to the function name?
+
+  Thanks!
+  --S
 
 
