@@ -1,38 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1O9l1v-0006ST-IN
-	for mharc-grub-devel@gnu.org; Wed, 05 May 2010 16:17:15 -0400
+	id 1OAGim-00054l-FV
+	for mharc-grub-devel@gnu.org; Fri, 07 May 2010 02:07:36 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1O9l1t-0006Qz-1f
-	for grub-devel@gnu.org; Wed, 05 May 2010 16:17:13 -0400
-Received: from [140.186.70.92] (port=53819 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1O9l1q-0006PW-UU
-	for grub-devel@gnu.org; Wed, 05 May 2010 16:17:12 -0400
+	id 1OAGik-000529-1n
+	for grub-devel@gnu.org; Fri, 07 May 2010 02:07:34 -0400
+Received: from [140.186.70.92] (port=60858 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OAGih-0004zx-GM
+	for grub-devel@gnu.org; Fri, 07 May 2010 02:07:33 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <Christian.Franke@t-online.de>) id 1O9l1p-0005ZM-Ac
-	for grub-devel@gnu.org; Wed, 05 May 2010 16:17:10 -0400
-Received: from mailout06.t-online.de ([194.25.134.19]:59655)
+	(envelope-from <bvk.groups@gmail.com>) id 1OAGib-0003zN-NM
+	for grub-devel@gnu.org; Fri, 07 May 2010 02:07:26 -0400
+Received: from mail-vw0-f41.google.com ([209.85.212.41]:43284)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <Christian.Franke@t-online.de>) id 1O9l1p-0005ZA-2T
-	for grub-devel@gnu.org; Wed, 05 May 2010 16:17:09 -0400
-Received: from fwd03.aul.t-online.de (fwd03.aul.t-online.de )
-	by mailout06.t-online.de with smtp 
-	id 1O9l1i-0002pM-Hv; Wed, 05 May 2010 22:17:02 +0200
-Received: from [192.168.2.100]
-	(EIZcS2Z1ohHh+bm6Rnek8SNkBmgGBfm4RRAYSb2LZgGIVC2HtDHivpL4bMDbRcswMj@[79.224.112.76])
-	by fwd03.aul.t-online.de
-	with esmtp id 1O9l1h-01pZCK0; Wed, 5 May 2010 22:17:01 +0200
-Message-ID: <4BE1D239.8090207@t-online.de>
-Date: Wed, 05 May 2010 22:16:57 +0200
-From: Christian Franke <Christian.Franke@t-online.de>
-User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
-	rv:1.9.1.9) Gecko/20100317 SeaMonkey/2.0.4
+	(envelope-from <bvk.groups@gmail.com>) id 1OAGib-0003zC-Kb
+	for grub-devel@gnu.org; Fri, 07 May 2010 02:07:25 -0400
+Received: by vws10 with SMTP id 10so127807vws.0
+	for <grub-devel@gnu.org>; Thu, 06 May 2010 23:07:24 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:received:in-reply-to
+	:references:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=cjyCPOlgtYQbgiKwuxh7H8XxaQGHa5T+TZH7xLupoFg=;
+	b=Rwg4nKJ1iJSohRA2vUxNsID2zzd/OkPiaTYEHWTcaaKNw73iqFuUTeucd0MnPrPbfv
+	R8lVNyJj2MHpuTuNRgvK4tchMX6nT+Ge+tzsQtKH6KndpJcEZ4Sndok+sfhFgNWPTnLA
+	x+TJUUN51ObAu/t/5ZIWR7XGwsEzwnAcu9NeM=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=AWSWZz1J4j0tclkXLCAAeTnOvGQhTfBkBn27WHfMBmRMcqyxMUZ6qxrSXpIunQpWmm
+	1tUlbrfbIhBPu+2x7HvtWSCOVVDMmO9l7aDkDLp1BJ0NtvCDLabSxEaOZnV8rhq+VkXh
+	4YyBrrZnxxa39QA9PRYD6cGn3bk1MU2k63Vkk=
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Content-Type: multipart/mixed; boundary="------------000802080102030308020908"
-X-ID: EIZcS2Z1ohHh+bm6Rnek8SNkBmgGBfm4RRAYSb2LZgGIVC2HtDHivpL4bMDbRcswMj
-X-TOI-MSGID: 4e48a03f-84e2-4939-8574-3814a73d5af2
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: [PATCH] Fix grub.d/10_windows for Cygwin 1.7
+Received: by 10.220.63.68 with SMTP id a4mr4608287vci.129.1273212444034; Thu, 
+	06 May 2010 23:07:24 -0700 (PDT)
+Received: by 10.220.81.132 with HTTP; Thu, 6 May 2010 23:07:23 -0700 (PDT)
+In-Reply-To: <alpine.GSO.2.00.1005051100400.101373@oretfbsg.ybpny>
+References: <g2pd019d53c1005050341q742954dl191748df5e6203ea@mail.gmail.com>
+	<alpine.GSO.2.00.1005051100400.101373@oretfbsg.ybpny>
+Date: Fri, 7 May 2010 11:37:23 +0530
+Message-ID: <l2jd019d53c1005062307vdbeae917u4acd50d025a14149@mail.gmail.com>
+From: BVK Chaitanya <bvk.groups@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] break command support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,108 +57,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 05 May 2010 20:17:13 -0000
+X-List-Received-Date: Fri, 07 May 2010 06:07:34 -0000
 
-This is a multi-part message in MIME format.
---------------000802080102030308020908
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+On Wed, May 5, 2010 at 11:31 PM, Seth Goldberg <seth.goldberg@oracle.com> w=
+rote:
+>
+> =A0According to the bash manpage if [n] is larger than the # of enclosing
+> loops, all loops are exited -- the patch you posted prints an error messa=
+ge.
+> I'd prefer the bash behvior, if that's OK.
+>
 
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
-<html>
-<head>
-
-<meta http-equiv="content-type" content="text/html; charset=ISO-8859-1">
-</head>
-<body bgcolor="#ffffff" text="#000000">
-This change is already included in Cygwin package grub-1.98-2.<br>
-<br>
--- <br>
-Regards,<br>
-Christian Franke<br>
-<br>
-</body>
-</html>
-
---------------000802080102030308020908
-Content-Type: text/x-patch;
- name="grub2-10_windows.patch"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment;
- filename="grub2-10_windows.patch"
-
-=== modified file 'ChangeLog'
---- ChangeLog	2010-05-05 19:19:55 +0000
-+++ ChangeLog	2010-05-05 20:09:01 +0000
-@@ -1,3 +1,9 @@
-+2010-05-05  Christian Franke  <franke@computer.org>
-+
-+	* util/grub.d/10_windows.in: Use path names instead of
-+	drive letters to prevent warning from Cygwin 1.7.
-+	Add drivemap command to menuentry if needed.
-+
- 2010-05-05  Vladimir Serbinenko  <phcoder@gmail.com>
- 
- 	* video/readers/jpeg.c: Indented.
-
-=== modified file 'util/grub.d/10_windows.in'
---- util/grub.d/10_windows.in	2009-11-20 08:41:20 +0000
-+++ util/grub.d/10_windows.in	2010-05-05 12:22:43 +0000
-@@ -28,8 +28,8 @@
- 
- # Try C: even if current system is on other partition.
- case "$SYSTEMDRIVE" in
--  [Cc]:)     dirlist="C:"              ;;
--  [D-Zd-z]:) dirlist="C: $SYSTEMDRIVE" ;;
-+  [Cc]:)     drives="C:"              ;;
-+  [D-Zd-z]:) drives="C: $SYSTEMDRIVE" ;;
-   *) exit 0 ;;
- esac
- 
-@@ -51,7 +51,13 @@
- }
- 
- 
--for dir in $dirlist ; do
-+for drv in $drives ; do
-+
-+  # Convert to Cygwin path.
-+  dir=`cygpath "$drv"`
-+  test -n "$dir" || continue
-+
-+  needmap=
- 
-   # Check for Vista bootmgr.
-   if [ -f "$dir"/bootmgr -a -f "$dir"/boot/bcd ] ; then
-@@ -60,6 +66,7 @@
-   # Check for NTLDR.
-   elif [ -f "$dir"/ntldr -a -f "$dir"/ntdetect.com -a -f "$dir"/boot.ini ] ; then
-     OS=`get_os_name_from_boot_ini "$dir"/boot.ini` || OS="Windows NT/2000/XP loader"
-+    needmap=t
- 
-   else
-     continue
-@@ -68,14 +75,16 @@
-   # Get boot /dev/ice.
-   dev=`${grub_probe} -t device "$dir" 2>/dev/null` || continue
- 
--  echo "Found $OS on $dir ($dev)" >&2
-+  echo "Found $OS on $drv ($dev)" >&2
-   cat << EOF
- menuentry "$OS" {
- EOF
- 
-   save_default_entry | sed -e 's,^,\t,'
-   prepare_grub_to_access_device "$dev" | sed 's,^,\t,'
--
-+  test -z "$needmap" || cat <<EOF
-+	drivemap -s (hd0) \$root
-+EOF
-   cat << EOF
- 	chainloader +1
- }
+My intention is also to be consistent with bash behavior.  I just
+missed that case;  it is now fixed in people/bvk/break-cmd branch.
 
 
---------------000802080102030308020908--
+thanks,
+--=20
+bvk.chaitanya
 
 
