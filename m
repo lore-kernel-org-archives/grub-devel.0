@@ -1,58 +1,56 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OB6z7-0001o5-MD
-	for mharc-grub-devel@gnu.org; Sun, 09 May 2010 09:55:57 -0400
+	id 1OB6zl-0002Ku-PL
+	for mharc-grub-devel@gnu.org; Sun, 09 May 2010 09:56:37 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1OB6z4-0001m8-Lz
-	for grub-devel@gnu.org; Sun, 09 May 2010 09:55:54 -0400
-Received: from [140.186.70.92] (port=48664 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OB6z1-0001cs-QZ
-	for grub-devel@gnu.org; Sun, 09 May 2010 09:55:54 -0400
+	id 1OB6zg-0002I7-Qo
+	for grub-devel@gnu.org; Sun, 09 May 2010 09:56:33 -0400
+Received: from [140.186.70.92] (port=48611 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OB6ze-0001VS-Tr
+	for grub-devel@gnu.org; Sun, 09 May 2010 09:56:32 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1OB6tZ-0007mZ-V8
-	for grub-devel@gnu.org; Sun, 09 May 2010 09:50:15 -0400
-Received: from fg-out-1718.google.com ([72.14.220.155]:55167)
+	(envelope-from <phcoder@gmail.com>) id 1OB6k2-0006fg-OK
+	for grub-devel@gnu.org; Sun, 09 May 2010 09:40:23 -0400
+Received: from fg-out-1718.google.com ([72.14.220.158]:5770)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1OB6tZ-0007mQ-Jb
-	for grub-devel@gnu.org; Sun, 09 May 2010 09:50:13 -0400
-Received: by fg-out-1718.google.com with SMTP id 22so482273fge.12
-	for <grub-devel@gnu.org>; Sun, 09 May 2010 06:50:12 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1OB6k2-0006fb-Ig
+	for grub-devel@gnu.org; Sun, 09 May 2010 09:40:22 -0400
+Received: by fg-out-1718.google.com with SMTP id 22so480632fge.12
+	for <grub-devel@gnu.org>; Sun, 09 May 2010 06:40:21 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from
 	:user-agent:mime-version:to:subject:references:in-reply-to
 	:x-enigmail-version:content-type;
-	bh=Gyre4DJRpR7w4jC2D1Hjc/Rvn11IYODKAU7Tbn/8c3M=;
-	b=XQMq2Wb4Y0r0vFK4gLj2wbVqdteFNU315N3WY/JAtizQi9PCbj7jiyY69iWyd4zMcV
-	AqFjjYGQvveYfM6d0pEGqwa/S8ZpnFt/rtk13Dg8zLIf/lx9rB5NgEe9O2NyfdkBmTuk
-	ez0d1Z1uSJaHjOvFTUIregpF3386xQBwL0HNw=
+	bh=fP8GndcUS+rTN4AA3bXaY/BxZZ8jjT7bmIoyjUMwJxs=;
+	b=bJ8mHlAce/J0GvTcUgNlBlHlqK8/zDpCSrOAYQk+JIywG0boBTN7HViMnvLwI/Dl8U
+	vP7BrMkiOARN72IExdTw9OdGFUYnAZLYCwroJ0FLbfFtdBr1iMiNIb8gI5KtufJwjAGG
+	bmnpvXU0StCj/q8i/qTZMqXMaeLAiyYYUUJac=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:x-enigmail-version:content-type;
-	b=g4oxRqYtXg1V9i8dEUlZBhc+sCOU6YjoC28R5ycZdpAwKuV4+OnaYRWfxWD2xHJhda
-	ecDBYJL9LFSuU9vT7/PYWpLFTiS+qEiRXyoNN6SMjFOMQ/dWfzMGqcbkCmJvP1wRz3vs
-	WKpnjeSh4IGbBxXicqleMG910HKqJTX7Old9Y=
-Received: by 10.87.71.21 with SMTP id y21mr7114569fgk.69.1273413012378;
-	Sun, 09 May 2010 06:50:12 -0700 (PDT)
+	b=ON2xf3KCCh1s2VR9kTcyRN6OBKQsBSf2hjMqQARvVEI9ezLkoiD9cUv0vX8ohdkg8L
+	GZ/CV485tORRKcL6MGvvZuX6kDRkJaxROXXFP0jIBEvrYwPHjHvjPlzUJkoeyhfiuooX
+	K8eTrHP4c/T3NZuJV3JJR4FyL1MhWDreLbiHk=
+Received: by 10.87.71.7 with SMTP id y7mr7463278fgk.63.1273412421801;
+	Sun, 09 May 2010 06:40:21 -0700 (PDT)
 Received: from debian.bg45.phnet (4-97.203-62.cust.bluewin.ch [62.203.97.4])
-	by mx.google.com with ESMTPS id e3sm6635590fga.29.2010.05.09.06.50.10
+	by mx.google.com with ESMTPS id d6sm6669564fga.13.2010.05.09.06.40.20
 	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Sun, 09 May 2010 06:50:10 -0700 (PDT)
-Message-ID: <4BE6BD8C.5070305@gmail.com>
-Date: Sun, 09 May 2010 15:50:04 +0200
+	Sun, 09 May 2010 06:40:20 -0700 (PDT)
+Message-ID: <4BE6BB3D.4040501@gmail.com>
+Date: Sun, 09 May 2010 15:40:13 +0200
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
 MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <1268605383.2839.26.camel@homenes1><4BB657BB.60801@gmail.com>	<1270669741.2732.129.camel@homenes1><4BBCED68.3080900@gmail.com>	<1270762038.2730.37.camel@homenes1><4BC892C3.3090507@gmail.com>	<1271794445.4221.93.camel@pracovna>
-	<4BD34B76.9010202@gmail.com>
-	<5E5E52BFA90345D3AFD840B586167C96@pracovna>
-In-Reply-To: <5E5E52BFA90345D3AFD840B586167C96@pracovna>
+References: <p2gd019d53c1005050158qe8e19b40xf96805ab877b4d12@mail.gmail.com>
+In-Reply-To: <p2gd019d53c1005050158qe8e19b40xf96805ab877b4d12@mail.gmail.com>
 X-Enigmail-Version: 0.95.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="------------enig11691B0BD59361DA42CB2092"
+	boundary="------------enig984F772D5C27C0AB85858E27"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [Patch] [bug #26237] multiple problems with usb devices
+Subject: Re: [PATCH] Function parameters support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -65,87 +63,62 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 09 May 2010 13:55:55 -0000
+X-List-Received-Date: Sun, 09 May 2010 13:56:33 -0000
 
 This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig11691B0BD59361DA42CB2092
+--------------enig984F772D5C27C0AB85858E27
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-Ale=C5=A1 Nesrsta wrote:
->>> Additionally, specification says that bit 31 (FIT) should be set to o=
-ne
->>> if any change of FRAME_INTERVAL occurs - but I think it is necessary
->>> only if OHCI is in operational state - which is not in our case.
->> It can be done. Thanks.
-> As I wrote, it is most probably not our case, (GRUB is setting controll=
-er
-> in STOP state and nobody takes care about immediate impact of such
-> setting,
-> there are delays between set of FRAME_INTERVAL register and real
-> start of first communication transaction) so don't hurry with such
-> change...:-)
-> (Because if you set FIT bit, you should also wait for FRT bit in regist=
-er
-> FRAME_REMAINING to be set by OHCI controller as the reaction.
-> But it should happen in next start of frame, i.e. max. after 1ms.)
+BVK Chaitanya wrote:
+> Hi,
 >
-Ok, let's just keep it in mind but since it doesn't create any real
-problems keep it the simple way.
->>   ...
->> I think the real problem are channels. I have suspicion that only firs=
-t
->> channel of UHCI works. Another possible problem are the legacy support=
+>
+> Attached patch adds function parameters ($1, $2, etc. and $#) support
+> to GRUB script..  Shell expansion for "$@" and $@ specials is not yet
+> available.
+>
+> PS:  It needs to be applied over my earlier, remove grub_script_cmdbloc=
+k patch.
+>
+>  =20
 
->> bits in EHCI controller.
-> It looks like good idea. I also told myself that I have to first
-> discover how are
-> GRUB modules usb and usbms working with USB ports of USB controller,
-> how are they looking for connected USB mass storage device.
-> So I try first to more study actual related source code.
->
-> Another source of problem could be not only legacy support itself but
-> EHCI set up made by BIOS. If I good understood leading part of EHCI
-> specification, if EHCI is enabled - working, all USB 2.0 capable device=
-s
-> are not "seen" on UHCI/OHCI but on EHCI only. So, if BIOS enables EHCI
-> to be working, none USB mass storage device will be reported on UHCI
-> or OHCI ports. And all USB mass storage that I have are USB 2.0
-> capable...
-> If it is in this way, I don't see any simple way how to avoid it
-> (maybe except
-> disabling USB 2.0 support in BIOS if it is possible).
-> But maybe it is my misunderstanding only.
-Perhaps we can shutdown EHCI somehow? Do you know of reliable way to
-completely reset all USB controllers?
-Currently on Yeeloong ohci partially works but is able to retrieve
-string only from webcam. I suppose that webcam wasn't used by pmon so
-grub was able to assign an address to it itself. But maybe webcam is
-simply on another controller (one of controller is Geode which differs a
-bit from normal OHCI).
-When I run grub without pmon detect_dev is correct but it's not possible
-to send or receive anything and frame number stays 0xffff. I guess I
-need to launch OHCI somehow.
->
-> (If you will be find something sooner than me, inform me, please,
-> thanks in advance.)
-I also had to add old way of end detection because otherwise it hanged
-sometimes.
-Also in few places you had:
-grub_le_to_cpu32 (&var)
-instead of
-grub_le_to_cpu32 (var)
->
-> Best regards
-> Ales
->
->
++	  grub_error (GRUB_ERR_BAD_ARGUMENT, "bad variabe name substitution");
+typo
+The only place where new scope is added or removed is:
++  grub_list_push (GRUB_AS_LIST_P (&scope), GRUB_AS_LIST (&new_scope));
++
++  ret =3D grub_script_execute (func->func);
++
++  grub_list_pop (GRUB_AS_LIST_P (&scope));
++
+So you can actually do sth like:
+int current_script_argc;
+char *current_script_args;
+
+And have an update function with:
+saved_args =3D current_script_args;
+saved_argc =3D current_script_argc;
+current_script_args =3D ..
+current_script_argsc =3D ...;
+ret =3D ....;
+current_script_args =3D saved_args;
+current_script_argc =3D saved_argc;
+
+-  grub_env_set ("?", errnobuf);
++  grub_script_env_set ("?", errnobuf);
+Any use of this change?
+
+=20
+
+>  =20
+> -----------------------------------------------------------------------=
+-
 >
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > http://lists.gnu.org/mailman/listinfo/grub-devel
->
 
 
 --=20
@@ -154,7 +127,7 @@ Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
 
---------------enig11691B0BD59361DA42CB2092
+--------------enig984F772D5C27C0AB85858E27
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -163,11 +136,11 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.10 (GNU/Linux)
 Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
 
-iF4EAREKAAYFAkvmvZIACgkQNak7dOguQgkm9gD/QcdY5Hd5QYmV9FosgtoM20hu
-YEnMOjipe5vgIGzNg60A/iGPCNF5ivBXydvYLhO8nH64AfbpFklXD2jyl8FN/k9E
-=H8wB
+iF4EAREKAAYFAkvmu0IACgkQNak7dOguQglhigD+KFrwRFfV9d28UYKdefHprLue
+K+xvAj6Vlw4r6z+izOoBAIjXVENAX8WM6Gptw8UXDFp47l2+0O/SCli/HNGAPf99
+=qwK7
 -----END PGP SIGNATURE-----
 
---------------enig11691B0BD59361DA42CB2092--
+--------------enig984F772D5C27C0AB85858E27--
 
 
