@@ -1,36 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OCTGe-0006oA-SP
-	for mharc-grub-devel@gnu.org; Thu, 13 May 2010 03:55:40 -0400
-Received: from [140.186.70.92] (port=36286 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OCTGZ-0006mt-NP
-	for grub-devel@gnu.org; Thu, 13 May 2010 03:55:38 -0400
+	id 1OCfhc-0002SB-Ab
+	for mharc-grub-devel@gnu.org; Thu, 13 May 2010 17:12:20 -0400
+Received: from [140.186.70.92] (port=52970 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OCfhZ-0002QE-0m
+	for grub-devel@gnu.org; Thu, 13 May 2010 17:12:18 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <cjwatson@ubuntu.com>) id 1OCTGY-0005yU-65
-	for grub-devel@gnu.org; Thu, 13 May 2010 03:55:35 -0400
-Received: from smarthost01.mail.zen.net.uk ([212.23.3.140]:50140)
+	(envelope-from <seth.goldberg@oracle.com>) id 1OCfhV-0000Yf-28
+	for grub-devel@gnu.org; Thu, 13 May 2010 17:12:16 -0400
+Received: from rcsinet10.oracle.com ([148.87.113.121]:30492)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <cjwatson@ubuntu.com>) id 1OCTGY-0005yA-00
-	for grub-devel@gnu.org; Thu, 13 May 2010 03:55:34 -0400
-Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost01.mail.zen.net.uk with esmtp (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>) id 1OCTGV-0006UK-Sj
-	for grub-devel@gnu.org; Thu, 13 May 2010 07:55:32 +0000
-Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
-	(Debian)) for grub-devel@gnu.org
-	id 1OCTGT-0002U0-00; Thu, 13 May 2010 08:55:29 +0100
-Date: Thu, 13 May 2010 08:55:29 +0100
-From: Colin Watson <cjwatson@ubuntu.com>
-To: grub-devel@gnu.org
-Message-ID: <20100513075528.GD21862@riva.ucam.org>
-References: <AANLkTilP6B7FC_-a5ag1JbwqlEaDUY7RJ74Jjs34H1GM@mail.gmail.com>
+	(envelope-from <seth.goldberg@oracle.com>) id 1OCfhU-0000YR-TQ
+	for grub-devel@gnu.org; Thu, 13 May 2010 17:12:13 -0400
+Received: from acsinet15.oracle.com (acsinet15.oracle.com [141.146.126.227])
+	by rcsinet10.oracle.com (Switch-3.4.2/Switch-3.4.1) with ESMTP id
+	o4DLC5uQ021587
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
+	for <grub-devel@gnu.org>; Thu, 13 May 2010 21:12:07 GMT
+Received: from acsmt355.oracle.com (acsmt355.oracle.com [141.146.40.155])
+	by acsinet15.oracle.com (Switch-3.4.2/Switch-3.4.1) with ESMTP id
+	o4DK8KWo031128
+	for <grub-devel@gnu.org>; Thu, 13 May 2010 21:12:05 GMT
+Received: from abhmt006.oracle.com by acsmt353.oracle.com
+	with ESMTP id 263291511273785024; Thu, 13 May 2010 14:10:24 -0700
+Received: from kasha (/10.1.48.74) by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Thu, 13 May 2010 14:10:24 -0700
+Date: Thu, 13 May 2010 14:09:53 -0700 (PDT)
+From: Seth Goldberg <seth.goldberg@oracle.com>
+X-X-Sender: sethg@bergsoft.local
+To: The development of GNU GRUB <grub-devel@gnu.org>
+In-Reply-To: <4BDC2653.6080304@gmail.com>
+Message-ID: <alpine.GSO.2.00.1005131407560.102552@oretfbsg.ybpny>
+References: <4BDC2653.6080304@gmail.com>
+User-Agent: Alpine 2.00 (GSO 1167 2008-08-23)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <AANLkTilP6B7FC_-a5ag1JbwqlEaDUY7RJ74Jjs34H1GM@mail.gmail.com>
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Originating-Smarthost01-IP: [82.69.40.219]
+Content-Type: TEXT/PLAIN; format=flowed; charset=US-ASCII
+X-Auth-Type: Internal IP
+X-Source-IP: acsinet15.oracle.com [141.146.126.227]
+X-CT-RefId: str=0001.0A090204.4BEC6B28.0128:SCFMA922111,ss=1,fgs=0
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: grub-mkrescue without --image-type=floppy?
+Subject: Multiboot2 Amendment Proposal
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,19 +51,137 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 13 May 2010 07:55:39 -0000
+X-List-Received-Date: Thu, 13 May 2010 21:12:18 -0000
 
-On Wed, May 12, 2010 at 08:31:12PM +0200, C. P. Ghost wrote:
-> How does one create a floppy image with grub-mkrescue?
-> 
-> Old documentation says that there's a --image-type=floppy
-> option, but it isn't there on grub-1.98. Do I have to use the
-> grub-mkrescue script from an older version (say, grub-1.96)
-> to create floppy images, or is there a better way?
+Hi,
 
-You don't need an option any more - the images produced by grub-mkrescue
-in 1.98 are valid floppy images as well as CD-ROM images.
+   Below, please find a proposal for amending the multiboot2 spec to add some 
+new tags that will be useful for passing essential information to a 
+multiboot2-compliant OS.  I welcome your comments.
 
--- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+  Thanks,
+  --S
+
+-------------------8<-----------------------
+@(#)mb2_amendment.txt [1.9  10/05/13]
+
+Multiboot 2 Amendment Proposal
+------------------------------
+
+1. Firmware-provided Data Structures
+
+    GRUB2 should be able to include information in the multiboot information
+    structure that specifies the addresses of certain firmware data structures
+    that the platform makes available.  To support this, I propose 3 new tags,
+    __types 11-13__ with the following form:
+
+    a. UEFI System Table
+
+         +---------------------------+
+    u32  | type = 11                 |
+    u32  | size = 8 + 8              |
+    u64  | UEFI System Table address |
+         +---------------------------+
+
+    b. ACPI Table
+
+         +---------------------------+
+    u32  | type = 12                 |
+    u32  | size = 8 + 8              |
+    u64  | RSDP structure address    |
+         +---------------------------+
+
+    c. SMBIOS Information
+
+         +--------------------------------------+
+    u32  | type = 13                            |
+    u32  | size = 8 + 8                         |
+    u64  | SMBIOS Entry Point structure address |
+         +--------------------------------------+
+
+     See section 2.1.1 of the SMBIOS Reference Specification (DSP0134)
+     version 2.6.1 (dated March 17, 2009) for details of the SMBIOS
+     entry point structure.
+
+
+    Note: On UEFI systems, the ACPI RSDP and SMBIOS entry point structure are
+    available via the UEFI System Table.
+
+
+2. Memory tags for UEFI (or, more generally, "Firmware runtime support")
+
+    Some firmware types support providing extended information on memory
+    regions, including cacheability attributes as well as denoting
+    regions as being required for runtime firmware invokations.
+    To support runtime firmware invocations, the operating system must carefully
+    construct a proper virtual address environment.  To construct the proper
+    environment for runtime firmware calls, the operating system needs to know
+    which memory areas firmware defines as required for runtime. This proposal
+    adds a new entry version and format to the existing tag 6 (Memory Map) to
+    identify these regions.
+
+    a. entry_version = 1
+         Memory regions that are described by system firmware with details
+         such as cacheability attributes and/or firmware runtime memory must
+         use this entry_version and format to convey the information to the
+         operating system.
+
+         +------------------------------------+
+    u32  | type = 6 (Memory Map)              |
+    u32  | size = 8 + entry_size * <N>        |
+    u32  | entry_size = 24                    |
+    u32  | entry_version = 1                  |
+    u64  | entry#1:base_physaddr              |
+    u64  | entry#1:length                     |
+    u32  | entry#1:type                       |
+    u32  | entry#1:attributes                 |
+    ...    ...
+    u64  | entry#N:base_physaddr              |
+    u64  | entry#N:length                     |
+    u32  | entry#N:type                       |
+    u32  | entry#N:attributes                 |
+         +------------------------------------+
+
+    attributes are a set of flags, bitwise-ORed together (the meaning of each
+    flag is that the memory region _supports_ the particular attribute (not that
+    one MUST use that attribute when accessing it)):
+    MB2_MEMATTR_CACHE_UC   = 0x00000001 (Uncacheable)
+    MB2_MEMATTR_CACHE_WC   = 0x00000002 (Write combining)
+    MB2_MEMATTR_CACHE_WT   = 0x00000004 (Write through)
+    MB2_MEMATTR_CACHE_WB   = 0x00000008 (Write back)
+    MB2_MEMATTR_PROT_WP    = 0x00000100 (Write-protected)
+    MB2_MEMATTR_PROT_RP    = 0x00000200 (Read-protected)
+    MB2_MEMATTR_PROT_XP    = 0x00000400 (Execute-protected)
+    MB2_MEMATTR_FW_RUNTIME = 0x00010000 (Required for runtime firmware calls)
+
+    Note that the form of the entry is such that code that only knows how
+    to deal with entry_version 0 entries should still work (assuming that
+    code uses entry_size to traverse the entries).
+
+
+3. Network information
+
+    Network information is noticeable absent from the multiboot specs.  This
+    proposal aims to start its inclusion by enabling the boot loader to pass
+    information about the network configuration via a DHCP ACK structure (which
+    may be real or faked). This proposal adds a new tag, __type=14__.
+
+    b. DHCP ACK packet
+
+         +--------------------------+
+    u32  | type = 14                |
+    u32  | size = 8 + 4 + <N>       |  <N> is the packet length, rounded up to
+    u32  | flags                    |      a 4-byte boundary.
+    u8[1]| DHCP ACK packet - Byte 1 |
+    ...    ...
+    u8[N]| DHCP ACK packet - Byte N |
+         +--------------------------+
+
+    The packet is stored in network byte order.  Note that this can be a DHCPv4
+    or DHCPv6 packet.  It is the consumer's responsibility to decode the packet.
+
+    flags are currently defined as:
+    0 = Real DHCP ACK (this DHCP ACK was received during system boot)
+    1 = Fake DHCP ACK (this DHCP ACK contains information that should be used
+        to statically configure the packet-specified NIC)
 
