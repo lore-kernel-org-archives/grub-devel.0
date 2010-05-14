@@ -1,21 +1,21 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OCuip-0000c9-Fj
-	for mharc-grub-devel@gnu.org; Fri, 14 May 2010 09:14:35 -0400
-Received: from [140.186.70.92] (port=44148 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OCuIc-0007ZX-JN
-	for grub-devel@gnu.org; Fri, 14 May 2010 08:47:31 -0400
+	id 1OCuiq-0000cP-3J
+	for mharc-grub-devel@gnu.org; Fri, 14 May 2010 09:14:36 -0400
+Received: from [140.186.70.92] (port=33551 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OCuPl-00011Q-8j
+	for grub-devel@gnu.org; Fri, 14 May 2010 08:54:54 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <imp@bsdimp.com>) id 1OCuIa-0005fD-Vg
-	for grub-devel@gnu.org; Fri, 14 May 2010 08:47:30 -0400
-Received: from bsdimp.com ([199.45.160.85]:60103 helo=harmony.bsdimp.com)
+	(envelope-from <imp@bsdimp.com>) id 1OCuPj-0006rG-Dj
+	for grub-devel@gnu.org; Fri, 14 May 2010 08:54:53 -0400
+Received: from bsdimp.com ([199.45.160.85]:63591 helo=harmony.bsdimp.com)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <imp@bsdimp.com>) id 1OCuIa-0005f0-Hy
-	for grub-devel@gnu.org; Fri, 14 May 2010 08:47:28 -0400
+	(envelope-from <imp@bsdimp.com>) id 1OCuPi-0006r2-So
+	for grub-devel@gnu.org; Fri, 14 May 2010 08:54:51 -0400
 Received: from localhost (localhost [127.0.0.1])
-	by harmony.bsdimp.com (8.14.3/8.14.1) with ESMTP id o4EChoot057756;
-	Fri, 14 May 2010 06:43:50 -0600 (MDT) (envelope-from imp@bsdimp.com)
-Date: Fri, 14 May 2010 06:44:09 -0600 (MDT)
-Message-Id: <20100514.064409.634347869525783787.imp@bsdimp.com>
+	by harmony.bsdimp.com (8.14.3/8.14.1) with ESMTP id o4ECnooI057852;
+	Fri, 14 May 2010 06:49:50 -0600 (MDT) (envelope-from imp@bsdimp.com)
+Date: Fri, 14 May 2010 06:50:12 -0600 (MDT)
+Message-Id: <20100514.065012.460114267423767720.imp@bsdimp.com>
 To: phcoder@gmail.com
 From: "M. Warner Losh" <imp@bsdimp.com>
 In-Reply-To: <4BECEE31.3060004@gmail.com>
@@ -43,25 +43,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 14 May 2010 12:47:32 -0000
+X-List-Received-Date: Fri, 14 May 2010 12:54:54 -0000
 
 SW4gbWVzc2FnZTogPDRCRUNFRTMxLjMwNjAwMDRAZ21haWwuY29tPg0KICAgICAgICAgICAgVmxh
 ZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28gPHBoY29kZXJAZ21haWwuY29tPiB3
-cml0ZXM6DQo6IFllcyBhbmQgTm8uIG11bHRpYm9vdDIgZGVzY3JpYmVzIHNvbWUgYXNwZWN0cyBv
-ZiB0aGUgaG9zdCBzeXN0ZW0NCjogaGFyZHdhcmUgYnV0IEkndmUgbmV2ZXIgaGVhcmQgb2YgZGV2
-aWNlIHRyZWVzIG91dHNpZGUgb2YgSUVFRTEyNzUgb3INCjogeG51LCB3aGVyZSBpdCdzIHByb2Jh
-Ymx5IGEgaGlzdG9yaWNhbCBsZWZ0b3Zlci4NCg0KSXQgaXMgZmFyIGZyb20gYSBoaXN0b3JpY2Fs
-IGxlZnQtb3Zlci4gIExpbnV4IGNyaXRpY2FsbHkgZGVwZW5kcyBvbg0KdGhlIGJvb3QgbG9hZGVy
-IG9uIFBvd2VyUEMgdG8gcHJvdmlkZSBpdCB3aXRoIGEgdHJlZSBvZiBkZXZpY2VzIHRoYXQNCml0
-IGNhbm5vdCBvdGhlcndpc2UgcHJvYmUuICBPbiBvdGhlciBhcmNoaXRlY3R1cmVzLCBpdCBpcyBi
-ZWNvbWluZyBhbg0Kb3B0aW9uYWwgd2F5IHRvIHNwZWNpZnkgdGhlIGRldmljZSB0cmVlIGFzIHdl
-bGwuICBUaGVyZSBhcmUgbWFueQ0KZGlmZmVyZW50IGltcGxlbWVudGF0aW9ucyBvZiB0aGlzLCBz
-aW5jZSBwcmltYXJpbHkgaXQgaXMganVzdCBkYXRhIGFuZA0KYm9vdCBsb2FkZXJzIGFyZSBnb29k
-IGF0IHByb3ZpZGluZyBiaW5hcnkgYmxvYnMgdG8gdGhlIGtlcm5lbC4uLg0KDQpJbiBhZGRpdGlv
-biwgUmFmYWwgSmF3YXJza2kgaGFzIHBvcnRlZCB0aGlzIHRlY2hub2xvZ3kgdG8gRnJlZUJTRC4N
-CkhlJ3MgcHJlc2VudGluZyBhIHBhcGVyIG9uIGl0IHRvZGF5IGF0IEJTRGNhbjoNCglodHRwOi8v
-d3d3LmJzZGNhbi5vcmcvMjAxMC9zY2hlZHVsZS9ldmVudHMvMTcxLmVuLmh0bWwNCkkndmUgcmV2
-aWV3ZWQgdGhlIHdvcmssIGFuZCBpdCBnb2VzIGEgbG9uZyB3YXkgdG93YXJkcyBtYWtpbmcgc29t
-ZSBvZg0KdGhlIG1vcmUgc3R1cGlkIGFuZCByZXBldGl0aXZlIHBhcnRzIG9mIGRvaW5nIGEgcG9y
-dCB0byBhIG5ldyBlbWJlZGRlZA0KYXJjaGl0ZWN0dXJlIGVhc3kuDQoNCldhcm5lcg0K
+cml0ZXM6DQo6IDIpIEtlZXAgdGhlIHRoaW5ncyBhcyBhZHZhbmNlZCBhcyB0aGV5IG5lZWQgdG8g
+YnV0IG5vdCBtb3JlIGFkdmFuY2VkLg0KOiBFLmcuIHdoZW4geW91IHN1cHBseSBhbiBpbmZvIGFi
+b3V0IHNlcmlhbCBwb3J0IHlvdSB0ZWxsOiBpdCdzIGF0IEkvTw0KOiBwb3J0IE4gcmF0aGVyIHRo
+YW46IGl0J3MgaW4gUENJIGJhciBYIG9mIGRldmljZSBZIG9mZnNldCBGLiBTaW5jZSBpZiBPUw0K
+OiBkb2Vzbid0IHN1cHBvcnQgUENJIHRoaXMgaW5mbyBpcyB1c2VsZXNzIGFuZCBpZiBpdCBkb2Vz
+IGl0IHdpbGwgZmluZCBvdXQNCjogdGhhdCB0aGlzIGFkZHJlc3MgaXMgYWN0dWFsbHkgYSBwYXJ0
+IG9mIFBDSSBiYXIuIFRoaXMgY2FuIGJlIGRpc2N1c3NlZA0KOiB0aG91Z2guDQoNCkZEVCwgYnR3
+LCBpcyBleGFjdGx5IHRoaXMuICBJdCB0ZWxscyB0aGUgT1Mgd2hhdCBoYXJkd2FyZSBpcyBwcmVz
+ZW50LA0Kd2hhdCByZXNvdXJjZXMgaXQgY29uc3VtZXMsIHdoYXQgY29ubmVjdGlvbnMgYmV0d2Vl
+biB0aGUgaGFyZHdhcmUNCnRoZXJlIGlzIChpbXBvcnRhbnQgZm9yIGludGVycnVwdHMsIHdoaWNo
+IGRvbid0IGZvbGxvdywgbmVjZXNzYXJpbHksDQp0aGUgYnVzIGhpZXJhcmNoeSkuICBJdCB0ZWxs
+cyB5b3UgYWJvdXQgUENJIGhvc3QgYnJpZGdlcywgYW5kDQppbnRlcmVzdGluZyB0aGluZ3MgYWJv
+dXQgdGhlIGRldmljZXMgb24gdGhlIFBDSSBidXMsIGJ1dCBvbmx5IHRvIHRoZQ0KZXh0ZW50IHRo
+YXQgdGhlIGhhcmR3YXJlIGl0c2VsZiBjYW4ndCBpbXBhcnQgdGhpcyBpbmZvcm1hdGlvbi4gIEl0
+DQphbHNvIG9mZmVycyBmaXJtd2FyZSBpbmRlcGVuZGVuY2UsIHNvIHRoZSBrZXJuZWwgZG9lc24n
+dCBjYXJlIHdoZXJlIGl0DQpib290ZWQsIG9yIHdoYXQgYm9vdGVkIGl0LCBhdCBsZWFzdCB0byBh
+IGxhcmdlIGV4dGVudC4NCg0KQWdhaW4sIFJhZmFsIEphd2Fyc2tpJ3Mgd29yayBpbiB0aGlzIGFy
+ZWEgaW4gRnJlZUJTRCBpcyBtYXR1cmUuICBXaGlsZQ0KaGUgaGFzIG9ubHkgYWRhcHRlZCBpdCB0
+byBQb3dlclBDIGFuZCBBUk0sIGl0IHdvdWxkIGJlIGVhc3kgdG8gZXhwYW5kDQp0byBpbmNsdWRl
+IGkzODYsIGFtZDY0IGFuZCBNSVBTLiAgSXQgaXMgcXVpdGUgYSBiaXQgbGVzcyByZWxldmFudCB0
+bw0KeDg2LCBob3dldmVyLCBzaW5jZSBBQ1BJIHByb3ZpZGVzIG5lYXJseSBhbGwgdGhlIGluZm9y
+bWF0aW9uIHRoYXQNCndvdWxkIGJlIGluIGFuIEZEVC4NCg0KV2FybmVyDQo=
 
