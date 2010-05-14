@@ -1,56 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OCoQu-0000cC-O8
-	for mharc-grub-devel@gnu.org; Fri, 14 May 2010 02:31:41 -0400
-Received: from [140.186.70.92] (port=53416 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OCoQo-0000bx-E0
-	for grub-devel@gnu.org; Fri, 14 May 2010 02:31:35 -0400
+	id 1OCpTc-0001ma-TG
+	for mharc-grub-devel@gnu.org; Fri, 14 May 2010 03:38:33 -0400
+Received: from [140.186.70.92] (port=40209 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OCpTQ-0000d6-UI
+	for grub-devel@gnu.org; Fri, 14 May 2010 03:38:28 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1OCoQm-0001qN-Mg
-	for grub-devel@gnu.org; Fri, 14 May 2010 02:31:33 -0400
-Received: from fg-out-1718.google.com ([72.14.220.153]:63732)
+	(envelope-from <sh.yaron@gmail.com>) id 1OCpQp-00039I-Mi
+	for grub-devel@gnu.org; Fri, 14 May 2010 03:35:41 -0400
+Received: from mail-fx0-f41.google.com ([209.85.161.41]:52799)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1OCoQm-0001qG-DQ
-	for grub-devel@gnu.org; Fri, 14 May 2010 02:31:32 -0400
-Received: by fg-out-1718.google.com with SMTP id e12so1188637fga.12
-	for <grub-devel@gnu.org>; Thu, 13 May 2010 23:31:31 -0700 (PDT)
+	(envelope-from <sh.yaron@gmail.com>) id 1OCpQp-00039A-73
+	for grub-devel@gnu.org; Fri, 14 May 2010 03:35:39 -0400
+Received: by fxm20 with SMTP id 20so395277fxm.0
+	for <grub-devel@gnu.org>; Fri, 14 May 2010 00:35:38 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:cc:subject:references:in-reply-to
-	:x-enigmail-version:content-type;
-	bh=0M9FjU1OM0N3dcUEGghUrtRTsrFCIucDfh5bjNzQjgg=;
-	b=Tgr2izzF+t0VCcFS4iHKus9SaAogTrpRLo+MnByaUWfa9iFyBv/gnPMPLZlVPe90Xl
-	p/TSCTWiD1V8HxXkD2F7WExEc4r5X74GrgzNXG7h+dF7ZfKvIj4xFUbEUq7udMGjH4Rk
-	VWo6EWwgTZ0cP/kzMeqj5Sf3MCD9GA79vCQP0=
+	h=domainkey-signature:received:mime-version:received:in-reply-to
+	:references:from:date:message-id:subject:to:content-type;
+	bh=rdL45FS4+o9ecZzFf0XHPqFGQyAmSgSCP2fPHZA9WnI=;
+	b=qwVD3W5o8KaLAWDs1AeiM48w+v4x2bLDg2crG8n3XCO8y2Cg6Xa8bpR5D/qZQIIkIb
+	1giz6FnLfhiAbz71dxY2CeB15z/CwF0D/Oz1vqp2SIxN10Af9TsY7JCVBUL6rbVIdhad
+	oipqcGXNztJFe+mKiDq1NlXmSskmdbP0yY9Z8=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:cc:subject
-	:references:in-reply-to:x-enigmail-version:content-type;
-	b=NqXkaF5EWjK4acFbsB8/Dk+miru60QJpPnzzLuBIp01JnzIx6Xin9MVTBStJFBK602
-	9n5ytARpC9SaQlRjuBgE6BhYZzNcDuGi5UT3pOch5TPNM7U6OqkqhcuKb1lZewjCts3k
-	HDIToNcMDsUO7A1Xvx2ctbjYU+aa/zWSoFVoY=
-Received: by 10.87.66.15 with SMTP id t15mr2024242fgk.37.1273818691531;
-	Thu, 13 May 2010 23:31:31 -0700 (PDT)
-Received: from debian.bg45.phnet (public-docking-hg-4-194.ethz.ch
-	[129.132.244.194])
-	by mx.google.com with ESMTPS id h2sm2830492fkh.55.2010.05.13.23.31.30
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Thu, 13 May 2010 23:31:30 -0700 (PDT)
-Message-ID: <4BECEE31.3060004@gmail.com>
-Date: Fri, 14 May 2010 08:31:13 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
+	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
+	:content-type;
+	b=nXNCUhnpu7TqOfIRl9F4Owszg/tGRO6S398TUh5tUo/VP5hXPpHJRxEmx9wrVgOd27
+	Aa6yjU1gDXIUw7Tnezxo2ktxtyhE6wEnWvzSGdrSDb8DfaV0xQWmO/TzoqkW/GP2Br7H
+	ER/h+crEJPbixMAFTVemcqhAIV2ZVJX8w6MlM=
+Received: by 10.223.17.150 with SMTP id s22mr1129728faa.14.1273822537142; Fri, 
+	14 May 2010 00:35:37 -0700 (PDT)
 MIME-Version: 1.0
-To: Andrew Reilly <areilly@bigpond.net.au>
-References: <4BE98FB5.3060906@gmail.com>
-	<20100514020055.GB89230@duncan.reilly.home>
-In-Reply-To: <20100514020055.GB89230@duncan.reilly.home>
-X-Enigmail-Version: 0.95.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig167EF57E5A1AF8B901523CAB"
+Received: by 10.223.103.135 with HTTP; Fri, 14 May 2010 00:35:17 -0700 (PDT)
+In-Reply-To: <4BEC9A20.7030501@gmail.com>
+References: <AANLkTim5RckpAPdymRh9PzvIeETpJv_-Xs2JoNAv9KYt@mail.gmail.com> 
+	<4BEC9A20.7030501@gmail.com>
+From: Yaron Shahrabani <sh.yaron@gmail.com>
+Date: Fri, 14 May 2010 10:35:17 +0300
+Message-ID: <AANLkTinP8l363y8zESL8otSu3vdEb5xFfeih0SpWgvvf@mail.gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary=001517476344d5543c048688eb8f
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Cc: The development of GRUB 2 <grub-devel@gnu.org>, freebsd-arch@freebsd.org
-Subject: Re: [RFC] Multiboot2 drafting
+Subject: Re: RTL Languages support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -63,61 +52,169 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 14 May 2010 06:31:36 -0000
+X-List-Received-Date: Fri, 14 May 2010 07:38:29 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig167EF57E5A1AF8B901523CAB
-Andrew Reilly wrote: 
+--001517476344d5543c048688eb8f
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-> Hi there,
+2010/5/14 Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com>
+
+> =E2=80=8E=E2=80=8F=D7=82=D7=A9=D7=9C=D7=95=D7=9D, =D7=99=D7=A8=D7=95=D7=
+=9F.
 >
-> I know next to nothing about GRUB, and have not yet read the
-> multiboot spec, but I wonder if you could comment on how or
-> whether this is related to either the Open Firmware Device Tree
-> or the Flattened Device Tree used in various embedded OS ports.
-> It would be cool if there were some convergence going on...
+You spelled it perfectly!
+
+> I hope I spelled your name correctly
+> Yaron Shahrabani wrote:
+> > Hello everyone
+> > I would like to ask if anyone has any experience with translation of
+> > grub to RTL language
+> >
+> No such translation has been made yet.
+> > The thing is that if the app lacks of RTL capability we should
+> > consider providing grub in English only for Hebrew users (also Arabic
+> > and Persian in that case)
+> I implemented RTL support for grub. It's now in experimental branch. And
+> we need a translation to an RTL language to test the code.
+> Currently it supports bidi and shaping but not ligatures (they are
+> tricky). It's enough for Hebrew and Thaana and almost enough for Arabic.
+> Experimental branch is available at
+> http://bzr.savannah.gnu.org/r/grub/branches/experimental/. Just grab it,
+> compile and then do the translation and grub should be to put glyphs in
+> right order. If it doesn't, it's a bug, please report.
+> Be sure to use gfxterm (insmod vbe; loadfont /unifont.pf2) because VGA
+> doesn't support any non-ASCII characters.
 >
->  =20
-Yes and No. multiboot2 describes some aspects of the host system
-hardware but I've never heard of device trees outside of IEEE1275 or
-xnu, where it's probably a historical leftover. If this specification is
-clear and share some of our goals we can think of collaboration. Our
-goals in this direction:
-1) Allow the same kernel load on all machines implementing the same ISA.
-This will require supplying info about machine.
-2) Keep the things as advanced as they need to but not more advanced.
-E.g. when you supply an info about serial port you tell: it's at I/O
-port N rather than: it's in PCI bar X of device Y offset F. Since if OS
-doesn't support PCI this info is useless and if it does it will find out
-that this address is actually a part of PCI bar. This can be discussed
-though.
-3) Firmware independency. Ideally OS shouldn't care at all which
-firmware it's running on. In some cases we may add pointers to firmware
-interfaces if there are good reasons for it but it's not the goal
-
-So if it's something clean and nice we should try integrating it. If
-it's however yet another firmware-dependant overkill interface it should
-be avoided.
-
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+I got into some building problems
+I installed flex and bison becuase I didn't have them and tried to build
+using "make"
+I got the following error:
+make: *** No rule to make target `grub_script.tab.h', needed by
+`all-local'.  Stop.
+There were some warning before but I guess they weren't so critical
+Do you have any idea what I should do next?
+I branched the 1603 revision from savannah
 
 
+> http://lists.gnu.org/archive/html/grub-devel/2010-01/msg00092.html
+>
+> >
+> > If nobody is familiar with that issue I will need some help with
+> > checking this out myself, what should I do?
+> >
+>
+> > Kind regards,
+> > Yaron Shahrabani
+> > -----------------------------------------------------------------------=
+-
+> >
+> > _______________________________________________
+> > Grub-devel mailing list
+> > Grub-devel@gnu.org
+> > http://lists.gnu.org/mailman/listinfo/grub-devel
+> >
+>
+>
+> --
+> Regards
+> Vladimir '=CF=86-coder/phcoder' Serbinenko
+>
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
+>
 
---------------enig167EF57E5A1AF8B901523CAB
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+--001517476344d5543c048688eb8f
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
+<div dir=3D"ltr"><div class=3D"gmail_quote">2010/5/14 Vladimir &#39;=CF=86-=
+coder/phcoder&#39; Serbinenko <span dir=3D"ltr">&lt;<a href=3D"mailto:phcod=
+er@gmail.com">phcoder@gmail.com</a>&gt;</span><br><blockquote class=3D"gmai=
+l_quote" style=3D"margin: 0pt 0pt 0pt 0.8ex; border-left: 1px solid rgb(204=
+, 204, 204); padding-left: 1ex;">
 
-iF4EAREKAAYFAkvs7kEACgkQNak7dOguQgnDjwD/aZSHgDD4gj3k3ZnlE69boV2o
-YLdM2mZckB7juyGmVbUA/Rra3VpsJInbJxFUGOxRg5Creh1g3ythHLB9YJkg0TsK
-=ayn6
------END PGP SIGNATURE-----
+=E2=80=8E=E2=80=8F=D7=82=D7=A9=D7=9C=D7=95=D7=9D, =D7=99=D7=A8=D7=95=D7=9F.=
+<br></blockquote><div>You spelled it perfectly! <br></div><blockquote class=
+=3D"gmail_quote" style=3D"margin: 0pt 0pt 0pt 0.8ex; border-left: 1px solid=
+ rgb(204, 204, 204); padding-left: 1ex;">
+I hope I spelled your name correctly<br>
+<div class=3D"im">Yaron Shahrabani wrote:<br>
+&gt; Hello everyone<br>
+&gt; I would like to ask if anyone has any experience with translation of<b=
+r>
+&gt; grub to RTL language<br>
+&gt;<br>
+</div>No such translation has been made yet.<br>
+<div class=3D"im">&gt; The thing is that if the app lacks of RTL capability=
+ we should<br>
+&gt; consider providing grub in English only for Hebrew users (also Arabic<=
+br>
+&gt; and Persian in that case)<br>
+</div>I implemented RTL support for grub. It&#39;s now in experimental bran=
+ch. And<br>
+we need a translation to an RTL language to test the code.<br>
+Currently it supports bidi and shaping but not ligatures (they are<br>
+tricky). It&#39;s enough for Hebrew and Thaana and almost enough for Arabic=
+.<br>
+Experimental branch is available at<br>
+<a href=3D"http://bzr.savannah.gnu.org/r/grub/branches/experimental/" targe=
+t=3D"_blank">http://bzr.savannah.gnu.org/r/grub/branches/experimental/</a>.=
+ Just grab it,<br>
+compile and then do the translation and grub should be to put glyphs in<br>
+right order. If it doesn&#39;t, it&#39;s a bug, please report.<br>
+Be sure to use gfxterm (insmod vbe; loadfont /unifont.pf2) because VGA<br>
+doesn&#39;t support any non-ASCII characters.<br></blockquote><div>I got in=
+to some building problems<br>I installed flex and bison becuase I didn&#39;=
+t have them and tried to build using &quot;make&quot;<br>I got the followin=
+g error:<br>
 
---------------enig167EF57E5A1AF8B901523CAB--
+make: *** No rule to make target `grub_script.tab.h&#39;, needed by `all-lo=
+cal&#39;.=C2=A0 Stop.<br>There were some warning before but I guess they we=
+ren&#39;t so critical<br>Do you have any idea what I should do next?<br>I b=
+ranched the 1603 revision from savannah<br>
+
+=C2=A0</div><blockquote class=3D"gmail_quote" style=3D"margin: 0pt 0pt 0pt =
+0.8ex; border-left: 1px solid rgb(204, 204, 204); padding-left: 1ex;">
+<a href=3D"http://lists.gnu.org/archive/html/grub-devel/2010-01/msg00092.ht=
+ml" target=3D"_blank">http://lists.gnu.org/archive/html/grub-devel/2010-01/=
+msg00092.html</a><br>
+<div class=3D"im"><br>
+&gt;<br>
+&gt; If nobody is familiar with that issue I will need some help with<br>
+&gt; checking this out myself, what should I do?<br>
+&gt;<br>
+<br>
+&gt; Kind regards,<br>
+&gt; Yaron Shahrabani<br>
+</div>&gt; ----------------------------------------------------------------=
+--------<br>
+&gt;<br>
+&gt; _______________________________________________<br>
+&gt; Grub-devel mailing list<br>
+&gt; <a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
+&gt; <a href=3D"http://lists.gnu.org/mailman/listinfo/grub-devel" target=3D=
+"_blank">http://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
+&gt;<br>
+<br>
+<br>
+--<br>
+Regards<br>
+<font color=3D"#888888">Vladimir &#39;=CF=86-coder/phcoder&#39; Serbinenko<=
+br>
+<br>
+<br>
+</font><br>_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
+<a href=3D"http://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bla=
+nk">http://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
+<br></blockquote></div><br></div>
+
+--001517476344d5543c048688eb8f--
 
