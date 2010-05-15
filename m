@@ -1,52 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1ODAHt-0008JX-HS
-	for mharc-grub-devel@gnu.org; Sat, 15 May 2010 01:51:49 -0400
-Received: from [140.186.70.92] (port=42652 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1ODAHq-0008IN-Ad
-	for grub-devel@gnu.org; Sat, 15 May 2010 01:51:47 -0400
+	id 1ODBXL-0007xC-Fi
+	for mharc-grub-devel@gnu.org; Sat, 15 May 2010 03:11:51 -0400
+Received: from [140.186.70.92] (port=41930 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1ODBXE-0007um-K9
+	for grub-devel@gnu.org; Sat, 15 May 2010 03:11:50 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <bruce.dubbs@gmail.com>) id 1ODAHp-0003Dy-57
-	for grub-devel@gnu.org; Sat, 15 May 2010 01:51:46 -0400
-Received: from mail-yw0-f197.google.com ([209.85.211.197]:56661)
+	(envelope-from <cjwatson@ubuntu.com>) id 1ODBX4-0003je-6k
+	for grub-devel@gnu.org; Sat, 15 May 2010 03:11:44 -0400
+Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:55363)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <bruce.dubbs@gmail.com>) id 1ODAHp-0003Df-2G
-	for grub-devel@gnu.org; Sat, 15 May 2010 01:51:45 -0400
-Received: by ywh35 with SMTP id 35so195506ywh.24
-	for <grub-devel@gnu.org>; Fri, 14 May 2010 22:51:43 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=+erzhUHHkz8U60qjusFNG/ViZEApmgCGayPm9bBqHaI=;
-	b=CIzqPNWRWjoaT3L3IDzAb3JyYQr8BRUZ1lHX3XY0tRQmShfEHBXxL3yxTMA7QoMpU8
-	ye8Js0iu9r3zJvm5L4qyO0PrhTldT2DMUede111EQAnzS0kicChJ2DYEaIWahgAiG8w6
-	wgAU3ktZXWhUmzmfAgoFpnvXQFxsgZiJcS5qs=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=TZ8jewv/sNs0vqC4TbZp+dZ/+0TAyfYMSyeX/XrDN/Y6n6kwdgniEKq0PA1kRjpJbp
-	SOWaaUcS9uFWGKbUsQfAElExeeeX9qA7dlXF41fmPpQuX7l4dXRpBoXLAW5pWbnH2g2Z
-	Dq+oboUBc1HZ/QECBff/OZXCJur5Rcy44ZCSY=
-Received: by 10.151.5.9 with SMTP id h9mr2989516ybi.403.1273902703660;
-	Fri, 14 May 2010 22:51:43 -0700 (PDT)
-Received: from [192.168.0.75] (cpe-24-174-180-111.satx.res.rr.com
-	[24.174.180.111])
-	by mx.google.com with ESMTPS id p5sm24326771ybe.12.2010.05.14.22.51.42
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Fri, 14 May 2010 22:51:42 -0700 (PDT)
-Message-ID: <4BEE366D.5080400@gmail.com>
-Date: Sat, 15 May 2010 00:51:41 -0500
-From: Bruce Dubbs <bruce.dubbs@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
-	rv:1.8.1.16) Gecko/20080722 SeaMonkey/1.1.11
-MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
+	(envelope-from <cjwatson@ubuntu.com>) id 1ODBX3-0003ix-Oj
+	for grub-devel@gnu.org; Sat, 15 May 2010 03:11:33 -0400
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost03.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1ODBX1-0007F6-On
+	for grub-devel@gnu.org; Sat, 15 May 2010 07:11:31 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) for grub-devel@gnu.org
+	id 1ODBWx-00033h-00; Sat, 15 May 2010 08:11:27 +0100
+Date: Sat, 15 May 2010 08:11:27 +0100
+From: Colin Watson <cjwatson@ubuntu.com>
+To: grub-devel@gnu.org
+Message-ID: <20100515071117.GG21862@riva.ucam.org>
 References: <AANLkTilXGzpim5IoA4zEsVH9BkTXw9ABllDOARPn5DAh@mail.gmail.com>
-	<20100514221332.366ff2a8@svelte>
-In-Reply-To: <20100514221332.366ff2a8@svelte>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+	<AANLkTimE2LigB9CGerONiqCWgF3yVpzQD0u-ZiQ53q3O@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <AANLkTimE2LigB9CGerONiqCWgF3yVpzQD0u-ZiQ53q3O@mail.gmail.com>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost03-IP: [82.69.40.219]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
 Subject: Re: grub2 back to lilo ?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -60,64 +44,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 15 May 2010 05:51:47 -0000
+X-List-Received-Date: Sat, 15 May 2010 07:11:51 -0000
 
-Colin D Bennett wrote:
-> Perhaps instead of pre-generating the entire GRUB configuration
-> (e.g. from a particular Distro like Ubuntu 9.10) things could be
-> inserted into the main grub.cfg at GRUB boot time.
+On Sat, May 15, 2010 at 08:02:22AM +0530, BVK Chaitanya wrote:
+> I tend to agree.  IIRC, with grub-legacy (on debian), we could simply
+> add any user customizations at the end of the menu.lst (after auto
+> generated list markers) which would remain there even after
+> update-grub operations.  Thus user had an easier way to add his
+> customizations (without even need to run update-grub).
 > 
-> Here's just a portion of what Ubuntu 10.04 puts in the generated
-> grub.cfg (of course with a stern warning not to hand modify the file):
+> With GRUB2 that simplicity is not there anymore.
 
-The warning is a bit too strong.  It should be more like "Don't modify 
-by hand unless you know what you are doing."
+Simplicity ... except when it broke.  Which it did, all the time.  Let's
+not follow the model of those marker comments!
 
-I personally think that grub-mkconfig goes too far.  At least the 
-distros go too far in completely overwriting grub.cfg.  They make 
-assumptions that the users don't know what they're doing.  That is not 
-always true.  If there is an existing grub.cfg, the user should at least 
-be given a prompt that grub.cfg is going to be overwritten and given a 
-chance to bail out.
-
-> ### BEGIN /etc/grub.d/10_linux ###
-> menuentry 'Ubuntu, with Linux 2.6.32-22-generic' --class ubuntu --class
-> gnu-linux --class gnu --class os { recordfail
->         insmod ext2
->         set root='(hd0,3)'
->         search --no-floppy --fs-uuid --set
-> 534672c7-9930-407e-a13d-66a8e873a842 linux   /vmlinuz-2.6.32-22-generic
-> root=UUID=a5c8657b-e206-47d5-8cc2-30cc6cbfc77e ro   quiet splash
-> initrd  /initrd.img-2.6.32-22-generic
-> }
-> ### etc. etc.
-> 
-> 
-> Now what if specific OS parts could be separated out into another file,
-> which could be referred to by GRUB at boot time.  Something like:
-> 
-> --- grub.cfg
-> 
-> # General settings
-> set timeout=10
-> set root='(hd0,3)'
-> 
-> # OS-specific parts
-> include ubuntu-10.04.cfg
-> include macos.cfg
-> include windows_xp.cfg
-
-This is a reasonable thing to do, but where are the include files found? 
-  I would suggest grub/config.d/
-
-Is there anything that goes in these include files other than menuentries?
-
-One problem is that many distros install in one partition, including 
-/boot.  You then have the same problem of having to access another 
-partition of various types (reiser, ext4, jfs, xfs, etc) on possibly a 
-different drive to find the other /boot partitions.  If we can educate 
-user and distros to always have a dedicated small /boot partition, then 
-there are several good options.
-
-   -- Bruce
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
