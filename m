@@ -1,49 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1ODFd0-0003VN-Lx
-	for mharc-grub-devel@gnu.org; Sat, 15 May 2010 07:33:58 -0400
-Received: from [140.186.70.92] (port=40533 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1ODFcx-0003To-A9
-	for grub-devel@gnu.org; Sat, 15 May 2010 07:33:56 -0400
+	id 1ODGAO-0007fA-KC
+	for mharc-grub-devel@gnu.org; Sat, 15 May 2010 08:08:28 -0400
+Received: from [140.186.70.92] (port=36911 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1ODGAL-0007eu-Jo
+	for grub-devel@gnu.org; Sat, 15 May 2010 08:08:26 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <jarno.ilari.suni@gmail.com>) id 1ODFcv-0003xm-PT
-	for grub-devel@gnu.org; Sat, 15 May 2010 07:33:55 -0400
-Received: from mail-ew0-f216.google.com ([209.85.219.216]:54775)
+	(envelope-from <phcoder@gmail.com>) id 1ODGAJ-0008Qa-Fd
+	for grub-devel@gnu.org; Sat, 15 May 2010 08:08:25 -0400
+Received: from mail-fx0-f41.google.com ([209.85.161.41]:42847)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <jarno.ilari.suni@gmail.com>) id 1ODFcv-0003xh-Kb
-	for grub-devel@gnu.org; Sat, 15 May 2010 07:33:53 -0400
-Received: by ewy8 with SMTP id 8so1052098ewy.8
-	for <grub-devel@gnu.org>; Sat, 15 May 2010 04:33:52 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1ODGAJ-0008QU-At
+	for grub-devel@gnu.org; Sat, 15 May 2010 08:08:23 -0400
+Received: by fxm20 with SMTP id 20so1665419fxm.0
+	for <grub-devel@gnu.org>; Sat, 15 May 2010 05:08:21 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:received:in-reply-to
-	:references:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=fuWaW9Vf/rROodf3eXz5wOdi8pPYRxo023kgkCZYE1s=;
-	b=EuFQ2U0xUgRi4F8LGh0gU4QrW1+mDLqDH++/3k/vAXzbvP+Lbc7cfVklOjhTJsRkaD
-	wuPoU3dLTagwf1ZEaV9vO0n2hSbYsIprFUVufaLOaf5irvzZKpT6ZS6j8mJJhJ0KhuYU
-	82EgrypCA8+u7a0GNij3w5VYA0s9PfGhtr9VE=
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:x-enigmail-version:content-type;
+	bh=Oux4ZZQkRz9+fruKRn4JokZwGtLPM1v/gggKuIkzH5A=;
+	b=tqOWGau5lQZZuw6+vPztyhFlrgmufK+Rn4O2wd9aOD7iKI+QPFjLsF0HrdvVJ5GA88
+	h5k2J9jG43WZ+dxlpJaIyIxmICzxoHPL7lwiolzy2HTp/y39vPmyeV+XZevQMu6UVI6Z
+	OoYL053SMusyHKfJUwoK+GtJcw1+h16bwreFw=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=jh66lQLarSRg3W1gxawps67Ha0oTYy2LpG4UO4wNYS7enAp3npdft02mH3Zu06zdzS
-	d93goA3FhQdx8sKUSUB555LUESQWv000VWu7TvehSFOzhGpcu82PLMPsZEO/Fu9oZn1L
-	ziJZdsA5yU9rs/l5SjIhRy8nZGuN7bwHdDEKI=
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	b=gFT1G2801mp8rcGMZ9h+KPUr11inx64hci2C4Tyy+Y7fC4mV89mTFIG8UWgXmgKMem
+	WLPRp+PPFg+M71K09S4ArHP6ELi1XYZ995j3GBULk0iU8nJjAvX2ahNUxqs671YKpcvr
+	9Z4hJEJUrMxgnwT/zxD291aiSK0QoACC+17yA=
+Received: by 10.102.165.3 with SMTP id n3mr1694270mue.21.1273925301180;
+	Sat, 15 May 2010 05:08:21 -0700 (PDT)
+Received: from debian.bg45.phnet ([81.62.151.183])
+	by mx.google.com with ESMTPS id j9sm13939607mue.17.2010.05.15.05.08.17
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Sat, 15 May 2010 05:08:20 -0700 (PDT)
+Message-ID: <4BEE8E91.2030809@gmail.com>
+Date: Sat, 15 May 2010 14:07:45 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
 MIME-Version: 1.0
-Received: by 10.213.41.198 with SMTP id p6mr1016061ebe.43.1273923231873; Sat, 
-	15 May 2010 04:33:51 -0700 (PDT)
-Received: by 10.213.6.194 with HTTP; Sat, 15 May 2010 04:33:51 -0700 (PDT)
-In-Reply-To: <4BE6D092.5020601@gmail.com>
-References: <AANLkTina5mpGyO4qAFYYbWR6x2hGD8t8pa2PIxOquGOJ@mail.gmail.com>
-	<4BE6C049.2000108@gmail.com>
-	<AANLkTikr2cfSxHBZPJDLcWATH1t4zvfXSxhXPrGd6qGK@mail.gmail.com>
-	<4BE6D092.5020601@gmail.com>
-Date: Sat, 15 May 2010 14:33:51 +0300
-Message-ID: <AANLkTilINHZ_PwYsULzzBlGdd6iX4x1065le-oZIgEn8@mail.gmail.com>
-From: Jarno Suni <jarno.ilari.suni@gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-7
-Content-Transfer-Encoding: quoted-printable
+References: <AANLkTilXGzpim5IoA4zEsVH9BkTXw9ABllDOARPn5DAh@mail.gmail.com>
+In-Reply-To: <AANLkTilXGzpim5IoA4zEsVH9BkTXw9ABllDOARPn5DAh@mail.gmail.com>
+X-Enigmail-Version: 0.95.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enigB832DC24886493F43CC2F2AD"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Adding support for top grub menu
+Subject: Re: grub2 back to lilo ?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,47 +60,94 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 15 May 2010 11:33:56 -0000
+X-List-Received-Date: Sat, 15 May 2010 12:08:26 -0000
 
-2010/5/9 Vladimir '=F6-coder/phcoder' Serbinenko <phcoder@gmail.com>:
-> Jarno Suni wrote:
->> 2010/5/9 Vladimir '=F6-coder/phcoder' Serbinenko <phcoder@gmail.com>:
->>
->>
->>> I don't understand what you're exactly saying but if you install
->>> os-prober grub will discover other OS in update-grub.
->>>
->>
->> But if you use os-prober, I suppose it finds all kernels installed in
->> all distributions and makes the grub menu too big. And the
->> distributions found by os-prober can not update the grub menu, when
->> they get new kernel.
->>
->>
->> I want to chainload grubs to make menus more tidy and modular, but
->> installing the top grub could be more elegant.
->>
->> The top menu grub partition is independent of the operating system
->> installed so the menu would continue to exist even if all partitions
->> of all distributions and other operating systems were reformated; on
->> the other hand any linux distribution that has grub 2 could be used to
->> maintain the top grub. My approach uses chainloading grubs, but if I
->> have understood correctly, installing to boot sector of a partition is
->> not recommended.
->>
->>
-> For this case install tools to generate grub.cfg for each distro without
-> installing actual grub and then in main grub.cfg:
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enigB832DC24886493F43CC2F2AD
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+bc w wrote:
+> Hi
 >
-> menuentry "OS 1" {
-> =A0 search -s -l <label1>
-> =A0 configfile /boot/grub/grub.cfg
-> }
-> ...
-
-What would that do exactly? What is that <label1>?
+>      I think the problem proposed by this article is very important.
+>
+>     The article URL is
+> http://www.linuxplanet.com/linuxplanet/tutorials/7004/1/
+>                              =20
+> http://www.linuxplanet.com/linuxplanet/tutorials/7004/2/
+>
+>
+First of all this list is plain text only. No HTML.
+Secondly if you don't like grub.cfg autogeneration you can simply remove
+grub-mkconfig and edit grub.cfg manually as much as you want or rather
+every time you need it, or rather every time you have any autodetectable
+changes.
+grub-mkconfig is just a convenience tool meant to have uniform grub.cfg
+handling across distributions. But any distribution or user may choose
+either to use it or not.
+Old way of modifying menu.lst is unsuitable due to grub2 having much
+more flexible syntax.
+I consider current default way sane and it takes better argument than "I
+feel comfortable with XYZ" to change. But it's only a default, feel free
+to change on your computer
+>     It said
+>
+> "In the distant past, Linux used a boot loader called lilo. Lilo was a
+> pain, because whenever you changed anything, like adding a new kernel,
+> you had to reboot into the distro where you originally installed lilo
+> to update your disk's boot partition. You couldn't run lilo from
+> anywhere else because of version incompatibilities. If you forgot
+> which distro was the one allowed to run lilo, you were in trouble.
+>
+> In 2001, grub changed that -- you could make a small shared partition
+> for /boot and update it from anywhere. Huge improvement!
+>
+> Now, 9 years later, we have grub2 -- and we're back to the bad old
+> days of lilo."
+>
+> "Instead, you're supposed to edit files inside //etc/grub.d/, plus
+> another file, //etc/default/grub/. That's all very well ... except
+> that those directories aren't accessible to other distros. If you've
+> set up grub on your Ubuntu 9.10 partition but you're currently running
+> 10.04, or Fedora or Gentoo, what happens if you need to add a new
+> grub2 entry? Apparently you're supposed to reboot back to Ubuntu 9.10,
+> and lord help you if you forget and accidentally run update-grub from
+> some other system. Ouch! Is this a case of "Those who don't remember
+> the past are doomed to repeat it?""
+>
+>
+> How can we solve this problem?
+>
+> -----------------------------------------------------------------------=
+-
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>  =20
 
 
 --=20
-http://www.iki.fi/8/
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
+
+
+
+--------------enigB832DC24886493F43CC2F2AD
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.10 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
+
+iF4EAREKAAYFAkvujpgACgkQNak7dOguQgk63gD/cSR8fjszCCCsueF3vDG1/FbJ
+4y57vGhEDPSIzG0Cm3EA/1cjadD9FdhVEfPWMd+ITYbiIHD256zHBacj9b/jop0f
+=yUXe
+-----END PGP SIGNATURE-----
+
+--------------enigB832DC24886493F43CC2F2AD--
 
