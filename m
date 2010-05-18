@@ -1,53 +1,33 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OEMwb-0002EH-A6
-	for mharc-grub-devel@gnu.org; Tue, 18 May 2010 09:34:49 -0400
-Received: from [140.186.70.92] (port=45359 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OEMwW-00028A-UL
-	for grub-devel@gnu.org; Tue, 18 May 2010 09:34:46 -0400
+	id 1OEORL-0000UL-6i
+	for mharc-grub-devel@gnu.org; Tue, 18 May 2010 11:10:39 -0400
+Received: from [140.186.70.92] (port=47040 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OEORH-0000U6-6Q
+	for grub-devel@gnu.org; Tue, 18 May 2010 11:10:36 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <frombenny@gmail.com>) id 1OEMwF-0007N5-As
-	for grub-devel@gnu.org; Tue, 18 May 2010 09:34:29 -0400
-Received: from mail-ww0-f41.google.com ([74.125.82.41]:58930)
-	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <frombenny@gmail.com>) id 1OEMwF-0007Mf-5V
-	for grub-devel@gnu.org; Tue, 18 May 2010 09:34:27 -0400
-Received: by wwa36 with SMTP id 36so3205762wwa.0
-	for <grub-devel@gnu.org>; Tue, 18 May 2010 06:34:25 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=AEnyoLvVizJXOngZCl0IRXrPLrd0fogE/ddPzp0JovM=;
-	b=YpY6nsyjdcD8GfzVtI7H+Q/4pMf95d77NHNLxWITat3zGGzKQ6LkKnaafpBv6NQSB1
-	1wm0GBlWBKDD1uoDsNuKkf9HJj4EHFkwU764puh7oFjSATvblhJIJadBE0xFwQniiqPP
-	fuKNk6gKFkKJVAi2UGfDDeLMS2S2LMaFE3AN0=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=Xr67cLQbHQ0cgmaAOXBoM75odWlpOZXqqz05pb7Y4yqWcXpltyXOr0ux3upSQ374Jv
-	wQon1rrh5iLjQPQAwcNc/6TLd3qiX9GdE3+rTyQT6zTWVo63FFmThJtu095yhSLafpcv
-	fOkzy+5sv3TufYnQgskY9MbRwSAQ0I8EC+QKk=
-Received: by 10.227.127.132 with SMTP id g4mr6312223wbs.177.1274189665470;
-	Tue, 18 May 2010 06:34:25 -0700 (PDT)
-Received: from [192.168.1.2] (cho49-1-89-90-10-184.dsl.club-internet.fr
-	[89.90.10.184])
-	by mx.google.com with ESMTPS id e82sm2386801wej.16.2010.05.18.06.34.24
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Tue, 18 May 2010 06:34:25 -0700 (PDT)
-Message-ID: <4BF29760.4020206@gmail.com>
-Date: Tue, 18 May 2010 15:34:24 +0200
-From: Frombenny <frombenny@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; fr-FR;
-	rv:1.9.1.9) Gecko/20100423 Thunderbird/3.0.4
-MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <mailman.0.1274102495.27675.grub-devel@gnu.org>
-	<4BF23DD1.6090604@pricom.com.au>
-In-Reply-To: <4BF23DD1.6090604@pricom.com.au>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: GRUB2 facility to boot ISOs?
+	(envelope-from <scdbackup@gmx.net>) id 1OEORF-0008Gc-C3
+	for grub-devel@gnu.org; Tue, 18 May 2010 11:10:35 -0400
+Received: from mail.gmx.net ([213.165.64.20]:57729)
+	by eggs.gnu.org with smtp (Exim 4.69)
+	(envelope-from <scdbackup@gmx.net>) id 1OEIVj-0004Bq-5g
+	for grub-devel@gnu.org; Tue, 18 May 2010 04:50:55 -0400
+Received: (qmail invoked by alias); 18 May 2010 08:50:32 -0000
+Received: from 165.126.46.212.adsl.ncore.de (HELO 192.168.2.69)
+	[212.46.126.165]
+	by mail.gmx.net (mp008) with SMTP; 18 May 2010 10:50:32 +0200
+X-Authenticated: #2145628
+X-Provags-ID: V01U2FsdGVkX18g6Ycxl8QgvWmaniAGnTf6PfR+QjhmuPm7o3WShm
+	WQ+JJGULWfvQ1H
+Date: Tue, 18 May 2010 10:49:56 +0200
+From: "Thomas Schmitt" <scdbackup@gmx.net>
+To: grub-devel@gnu.org
+References: <4BF1B631.1030207@gmail.com>
+In-Reply-To: <4BF1B631.1030207@gmail.com>
+Message-Id: <106269888817561@192.168.2.69>
+X-Y-GMX-Trusted: 0
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: Migrations to xorriso
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,46 +40,81 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 18 May 2010 13:34:46 -0000
+X-List-Received-Date: Tue, 18 May 2010 15:10:37 -0000
 
-Here's an example to launch an iso of gpartedlivecd from Grub2. I always 
-add it on my 40_custom file :
+Hi,
 
-menuentry "ISO Live - GParted Live" {
-insmod loopback
-insmod iso9660
-set isofile="/iso/gparted-live-0.5.2-1.iso"
-loopback loop (hd0,5)$isofile
-set gfxpayload=800x600x16, 800x600
-linux (loop)/live/vmlinuz locale=fr_FR keyb=fr console-setup/layoutcode=fr gl_kbd=fr gl_lang=fr_FR gl_numlk=off gl_batch boot=live union=aufs noswap noprompt ip=frommedia toram=filesystem.squashfs findiso=$isofile
-initrd (loop)/live/initrd.img
-}
+while my local bzr upgrade problems still persist
+i can view grub-mkrescue.in at 
+  https://code.launchpad.net/~vcs-imports/grub/grub2-bzr
 
-There are others examples on this page : 
-http://doc.ubuntu-fr.org/tutoriel/grub2_lancer_des_images_iso
 
-You can use the soft here : http://liveusb.info/ to launch one or more 
-iso(s) from an USB key.
+> xorriso -pathspecs on -as mkisofs
 
-In short, Grub2 have made a great job yet.. Now to spread it, it depends 
-on linux distributions to implement it in their isos.
+I would make this
+  xorriso -report_about HINT -as mkisofs -graft-points
 
-Benoit
+Option -report_about HINT will reduce verbosity
+to the level of messages about unusual events
+and remedy proposals.
 
-Le 18/05/2010 09:12, Philip Rhoades a écrit :
-> People,
->
-> I started this thread quite a while ago (I have asked LQ why it has 
-> another user's name on it):
->
-> http://www.linuxquestions.org/questions/linux-software-2/booting-of-raw-iso-from-grub-lilo-though-preferably-grub-367901/ 
->
->
-> but haven't ever gotten a workable response.  I realise that ISOs from 
-> different distros are set up differently but is it a 
-> feasible/desirable feature to think about for GRUB2?
->
-> Thanks,
->
-> Phil.
+Since xorriso is run in mkisofs emulation, it
+seems clearer to use -graft-points rather than
+xorriso option -pathspecs.
+
+
+> -as mkisofs ${grub_mkisofs_arguments} --protective-msdos-label
+> -o ${output_image} -r ${iso9660_dir} ${source}
+
+The potential content of ${grub_mkisofs_arguments}
+looks good so far.
+I assume you have already tested your use cases.
+
+
+There remain opportunities for result size
+reduction:
+
+The result will be up to 426 kB larger than the
+one of grub-mkisofs. (Modern mkisofs or
+genisoimage would give you 300 kB extra.)
+
+------------------------------------------------
+
+You may add mkisofs option
+  -no-pad
+to avoid trailing padding of 300 kB which is only
+needed if you later burn the image to a CD in
+write mode TAO.
+Alternatively you could allow option -no-pad in
+the option interpreter of grub-mkrescue rather
+than issueing:
+    -*) 
+        echo "Unrecognized option \`$option'" 1>&2
+
+The burn program can eventually add padding.
+xorriso -as cdrecord will by default use write
+mode SAO if the file size is detectable.
+
+------------------------------------------------
+
+Another 64 to 126 kB can be saved by hiding the
+fact that the target is a random access file.
+One would replace
+    -o ${output_image}
+by
+    | cat >${output_image}
+This deprives the result of the capability to
+show on overwriteable media a table-of-content
+with older sessions.
+
+------------------------------------------------
+
+In my tests the size reduced result was 4 kB
+smaller than the result from grub-mkisofs.
+
+
+Have a nice day :)
+
+Thomas
+
 
