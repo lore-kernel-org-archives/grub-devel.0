@@ -1,37 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OEMJR-0006iL-DL
-	for mharc-grub-devel@gnu.org; Tue, 18 May 2010 08:54:21 -0400
-Received: from [140.186.70.92] (port=49650 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OEMJO-0006gS-Tj
-	for grub-devel@gnu.org; Tue, 18 May 2010 08:54:19 -0400
+	id 1OEMLw-0008Su-Fg
+	for mharc-grub-devel@gnu.org; Tue, 18 May 2010 08:56:56 -0400
+Received: from [140.186.70.92] (port=50165 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OEMLs-0008RV-Rc
+	for grub-devel@gnu.org; Tue, 18 May 2010 08:56:54 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <cjwatson@ubuntu.com>) id 1OEMJN-00007f-3q
-	for grub-devel@gnu.org; Tue, 18 May 2010 08:54:18 -0400
-Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:34947)
+	(envelope-from <cjwatson@ubuntu.com>) id 1OEMLp-0000cz-GT
+	for grub-devel@gnu.org; Tue, 18 May 2010 08:56:51 -0400
+Received: from smarthost02.mail.zen.net.uk ([212.23.3.141]:46382)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <cjwatson@ubuntu.com>) id 1OEMJM-00007G-Oo
-	for grub-devel@gnu.org; Tue, 18 May 2010 08:54:17 -0400
+	(envelope-from <cjwatson@ubuntu.com>) id 1OEMLp-0000cq-AM
+	for grub-devel@gnu.org; Tue, 18 May 2010 08:56:49 -0400
 Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost03.mail.zen.net.uk with esmtp (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>) id 1OEMJK-00074s-RK
-	for grub-devel@gnu.org; Tue, 18 May 2010 12:54:14 +0000
+	by smarthost02.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>)
+	id 1OEMLo-0001Z9-12; Tue, 18 May 2010 12:56:48 +0000
 Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
-	(Debian)) for grub-devel@gnu.org
-	id 1OEMJK-0005M6-00; Tue, 18 May 2010 13:54:14 +0100
-Date: Tue, 18 May 2010 13:54:14 +0100
+	(Debian)) id 1OEMLn-0005NY-00; Tue, 18 May 2010 13:56:47 +0100
+Date: Tue, 18 May 2010 13:56:47 +0100
 From: Colin Watson <cjwatson@ubuntu.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20100518125414.GO21862@riva.ucam.org>
-References: <20100518120311.GL21862@riva.ucam.org>
-	<106270736515853@192.168.2.69>
+To: grub-devel@gnu.org
+Message-ID: <20100518125647.GA20607@riva.ucam.org>
+References: <20100518121723.GM21862@riva.ucam.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <106270736515853@192.168.2.69>
+In-Reply-To: <20100518121723.GM21862@riva.ucam.org>
 User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Originating-Smarthost03-IP: [82.69.40.219]
+X-Originating-Smarthost02-IP: [82.69.40.219]
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: Using efi image on USB stick
+Cc: Surbhi Palande <surbhi.palande@canonical.com>,
+	Anthony DeRobertis <anthony@derobert.net>,
+	Joey Hess <joeyh@debian.org>, 540786@bugs.debian.org,
+	Robert Wohlrab <robert.wohlrab@gmx.de>
+Subject: Re: btrfs-probe branch
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,38 +46,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 18 May 2010 12:54:20 -0000
+X-List-Received-Date: Tue, 18 May 2010 12:56:55 -0000
 
-On Tue, May 18, 2010 at 02:44:09PM +0200, Thomas Schmitt wrote:
-> Colin Watson wrote:
-> > http://fedoraproject.org/wiki/Anaconda/Features/UEFI :
-> "Many BIOS implementations, ... do not correctly
->  handle the multiple El-Torito boot blocks"
-> 
-> El Torito specs (of 1995) talk of "BIOS with
-> Single Boot-Image capability" in contrast to
-> "BIOS with Multiple Boot-Image capability".
-> I interpret the following statement as a
-> prescription that single-boot BIOSes shall ignore
-> further boot images:
-> "Single-Image INT 19 knows nothing about
->  multiple-images, nor does it know about their
->  possible entries listed in the Booting Catalog."
+On Tue, May 18, 2010 at 01:17:24PM +0100, Colin Watson wrote:
+> (Vladimir cited a rumour to the effect that libblkid may be able to
+> handle this, but I haven't been able to find any evidence of it knowing
+> how to deal with mount points at all.  We can always revisit this
+> later.)
 
-I agree with you on the theory, but as we know the world is full of
-buggy BIOSes and it's often hard for users to deal with this when
-they're at the level of their rescue CD not working.  I was just
-wondering if you had any more practical information.
-
-> > I guess all we can do is test ...
-> 
-> Maybe one should publish a little test image
-> which is alread yknown to work on some systems.
-> (I could test with a 64 bit AMD quadcore and an
->  old 32 bit AMD of 2004.)
-
-Yes - I was planning to do this at some point as well.  I need to get
-round to upgrading xorriso first.
+Scott James Remnant chased this up.  'blkid -o list' shows mount points,
+but this is implemented in the blkid command-line tool rather than in
+the libblkid library.  I don't think it would be significantly easier
+for grub-probe to parse the output of a command-line tool than for it to
+just parse /proc/self/mountinfo, and it certainly wouldn't be any
+quicker, so I suggest staying with the approach in my branch until some
+appropriate feature is available in libblkid or another common library.
 
 -- 
 Colin Watson                                       [cjwatson@ubuntu.com]
