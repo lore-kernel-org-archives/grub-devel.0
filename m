@@ -1,51 +1,33 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OE8As-0004lv-UI
-	for mharc-grub-devel@gnu.org; Mon, 17 May 2010 17:48:35 -0400
-Received: from [140.186.70.92] (port=55191 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OE8Am-0004eX-9L
-	for grub-devel@gnu.org; Mon, 17 May 2010 17:48:33 -0400
+	id 1OEG8d-0004SU-H9
+	for mharc-grub-devel@gnu.org; Tue, 18 May 2010 02:18:47 -0400
+Received: from [140.186.70.92] (port=33515 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OEG8W-0004SF-Rh
+	for grub-devel@gnu.org; Tue, 18 May 2010 02:18:45 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1OE8Ah-0005vs-G0
-	for grub-devel@gnu.org; Mon, 17 May 2010 17:48:28 -0400
-Received: from mail-ew0-f216.google.com ([209.85.219.216]:42408)
-	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1OE8Ah-0005vj-A7
-	for grub-devel@gnu.org; Mon, 17 May 2010 17:48:23 -0400
-Received: by ewy8 with SMTP id 8so1657426ewy.8
-	for <grub-devel@gnu.org>; Mon, 17 May 2010 14:48:22 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:cc:subject:x-enigmail-version
-	:content-type; bh=OywGE/9Y77ls/0mGefV9K/UCMc+JDU54Gi6sYwrX6A8=;
-	b=FuKVWy4bD6XeER6jutsu9fq1gYkc5dbGp3qGOycYA3XkD3rMTsUU5Ha38+lAhsYkxd
-	owOETIOr6Cg8rG2/xFUOxWakOxYFcl4sbOwV3nKghH1+010yl75o7Ok3WBgshcjwGsCR
-	z3HHl8vKMNJDHUsV9fnL1pT2tyGj8upxS97Hk=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:cc:subject
-	:x-enigmail-version:content-type;
-	b=CXxa25NLivj9sAMCi0l5u7aP+GUk3S3P9WxXT3OHG49sSEV/OVgUBs8aR3tH3Ox+Yu
-	JjtMDmfmoEf2A5KI4tenNuwo4WxX5qY9A62UCFfigPDc1I+W8yt+alNKmROeIKW6ypxd
-	Rb5dbKTMRrXs06ILJmlAGtIPYf7BFNhxU3GPM=
-Received: by 10.213.47.74 with SMTP id m10mr2960424ebf.38.1274132902307;
-	Mon, 17 May 2010 14:48:22 -0700 (PDT)
-Received: from debian.bg45.phnet (gprs33.swisscom-mobile.ch [193.247.250.33])
-	by mx.google.com with ESMTPS id 16sm3042769ewy.15.2010.05.17.14.48.19
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Mon, 17 May 2010 14:48:21 -0700 (PDT)
-Message-ID: <4BF1B99C.5050807@gmail.com>
-Date: Mon, 17 May 2010 23:48:12 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
+	(envelope-from <phil@pricom.com.au>) id 1OEG8R-0004kL-RW
+	for grub-devel@gnu.org; Tue, 18 May 2010 02:18:40 -0400
+Received: from 203-206-181-78.perm.iinet.net.au ([203.206.181.78]:37261
+	helo=prix.pricom.com.au) by eggs.gnu.org with smtp (Exim 4.69)
+	(envelope-from <phil@pricom.com.au>) id 1OEG8R-0004hz-1t
+	for grub-devel@gnu.org; Tue, 18 May 2010 02:18:35 -0400
+Received: (qmail 13411 invoked from network); 18 May 2010 05:18:16 -0000
+Received: from unknown (HELO prix.pricom.com.au) (127.0.0.1)
+	by prix.pricom.com.au with SMTP; 18 May 2010 05:18:15 -0000
+Message-ID: <4BF22317.5070204@pricom.com.au>
+Date: Tue, 18 May 2010 15:18:15 +1000
+From: Philip Rhoades <phil@pricom.com.au>
+Organization: Pricom Pty Ltd
+User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
+	rv:1.9.1.8) Gecko/20100301 Fedora/3.0.3-1.fc12 Thunderbird/3.0.3
 MIME-Version: 1.0
-To: Thomas Schmitt <scdbackup@gmx.net>
-X-Enigmail-Version: 0.95.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enigEB709B29CC2F03A18C0D0F38"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Cc: The development of GRUB 2 <grub-devel@gnu.org>
-Subject: Using efi image on USB stick
+To: grub-devel@gnu.org
+References: <mailman.0.1274102495.27675.grub-devel@gnu.org>
+In-Reply-To: <mailman.0.1274102495.27675.grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: Linux 2.6? (barebone, rare!)
+Subject: Using GRUB2 to access/change GRUB legacy partitions
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,55 +40,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 17 May 2010 21:48:33 -0000
+X-List-Received-Date: Tue, 18 May 2010 06:18:45 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigEB709B29CC2F03A18C0D0F38
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+People,
 
-Thanks to Seth Goldberg's and Jordan Uggla's testing it was discovered
-how to make same iso bootable on EFI as both cdrom and usb stick. For
-this it's needed in addition to el-torito to add a partition table with
-a partition type 0xef pointing to the EFI image. What do you think the
-best way to make it work with protective partition? Perhaps we should
-have 3 partitions: protective1, EFI image, protective2. Perhaps we'll
-need to have a fat partition with a stadard FAT partition type for
-i386-ieee1275 (pure speculation, nothing checked yet). And MBR has space
-only for 4 entries. I see following possibilities for this case:
-1) Forcing FAT partitions to follow each other. It will probably be
-tricky to implement and will mainly offset the problem
-2) Leaving some space unprotected. Not good because it won't be possible
-to safely add partitions to stick after DD'ing
-3) Using GPT. Tricky because of backup GPT copy at disk end and doesn't
-solve all the problems.
-4) Using extened partition. IMHO it's the best way. We can have one
-extended partition spanning accross the whole iso (marked as bootable to
-workaround bugs in some BIOSes).  EBR will be placed into 2 sector which
-is currently occupied by kernel.img but kernel.img can be moved anywhere
-on iso9660. This way we have unlimited number of partitions available
-for usage and leace the user 3 primary slots and unlimited number of
-secondary partitions.
+I have a Gateway LT30 netbook that I am using for on the road that does 
+everything I want:
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+- WiFi
 
+- Broadband Wireless
 
+with Fedora 13 - except:
 
---------------enigEB709B29CC2F03A18C0D0F38
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+- sound input is a problem (maybe it is a faulty microphone but I am not 
+sure
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
+- F13 is a bit slow on this little computer
 
-iF4EAREKAAYFAkvxuaIACgkQNak7dOguQglMhwEApwngjfGu3NTM5o6CAkGpWkNW
-Il/yXb8uxwjkNnyJ3+YA/R1rD9oh9TrJydsNNZBRuVdM1wOA3D52NfS5yzgTg+6J
-=dATh
------END PGP SIGNATURE-----
+so I have been checking out LOTS of the other distros.  F13 uses GRUB 
+legacy.  Most of the other distros have a problem either installing or 
+actually running and some use GRUB2.  GRUB2 imports all the setup stuff 
+I have for GRUB legacy on F13 (/dev/sda1) but if I want to simply delete 
+the new distro from it's partition and go back to F13 with GRUB legacy, 
+I have to boot on an F13 Live CD and run GRUB from a shell to reset the 
+system to boot from the /dev/sda1 (hd0,0) partition.  After doing this a 
+lot I am wondering if there isn't an easier way of doing it?  Shouldn't 
+I be able to restore the original setup from the newly installed distro 
+running GRUB2?  (I have Googled and looked through the GRUB mail archives).
 
---------------enigEB709B29CC2F03A18C0D0F38--
+Thanks,
+
+Phil.
+-- 
+Philip Rhoades
+
+GPO Box 3411
+Sydney NSW	2001
+Australia
+E-mail:  phil@pricom.com.au
 
