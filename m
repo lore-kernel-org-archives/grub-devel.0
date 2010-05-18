@@ -1,39 +1,33 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OELq2-0004jR-GS
-	for mharc-grub-devel@gnu.org; Tue, 18 May 2010 08:23:58 -0400
-Received: from [140.186.70.92] (port=40513 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OELpz-0004j6-LK
-	for grub-devel@gnu.org; Tue, 18 May 2010 08:23:56 -0400
+	id 1OEMAI-0000nx-NF
+	for mharc-grub-devel@gnu.org; Tue, 18 May 2010 08:44:54 -0400
+Received: from [140.186.70.92] (port=47674 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OEMAG-0000nk-1G
+	for grub-devel@gnu.org; Tue, 18 May 2010 08:44:53 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <cjwatson@ubuntu.com>) id 1OELpx-0002UQ-75
-	for grub-devel@gnu.org; Tue, 18 May 2010 08:23:55 -0400
-Received: from smarthost02.mail.zen.net.uk ([212.23.3.141]:44611)
-	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <cjwatson@ubuntu.com>) id 1OELpx-0002U7-2Q
-	for grub-devel@gnu.org; Tue, 18 May 2010 08:23:53 -0400
-Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost02.mail.zen.net.uk with esmtp (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>)
-	id 1OELpu-0006qY-PI; Tue, 18 May 2010 12:23:50 +0000
-Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
-	(Debian)) id 1OELpt-000567-00; Tue, 18 May 2010 13:23:49 +0100
-Date: Tue, 18 May 2010 13:23:49 +0100
-From: Colin Watson <cjwatson@ubuntu.com>
+	(envelope-from <scdbackup@gmx.net>) id 1OEMAE-0006O4-3T
+	for grub-devel@gnu.org; Tue, 18 May 2010 08:44:51 -0400
+Received: from mail.gmx.net ([213.165.64.20]:51239)
+	by eggs.gnu.org with smtp (Exim 4.69)
+	(envelope-from <scdbackup@gmx.net>) id 1OEMAD-0006Na-KB
+	for grub-devel@gnu.org; Tue, 18 May 2010 08:44:50 -0400
+Received: (qmail invoked by alias); 18 May 2010 12:44:46 -0000
+Received: from 165.126.46.212.adsl.ncore.de (HELO 192.168.2.69)
+	[212.46.126.165]
+	by mail.gmx.net (mp008) with SMTP; 18 May 2010 14:44:46 +0200
+X-Authenticated: #2145628
+X-Provags-ID: V01U2FsdGVkX1/mj9J8NX3ms5aC/j665pvtWtbdlmzE73PJhPN52z
+	bjX0b3RI3121he
+Date: Tue, 18 May 2010 14:44:09 +0200
+From: "Thomas Schmitt" <scdbackup@gmx.net>
 To: grub-devel@gnu.org
-Message-ID: <20100518122349.GN21862@riva.ucam.org>
-References: <20100518121723.GM21862@riva.ucam.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20100518121723.GM21862@riva.ucam.org>
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Originating-Smarthost02-IP: [82.69.40.219]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-Cc: Anthony DeRobertis <anthony@derobert.net>,
-	Surbhi Palande <surbhi.palande@canonical.com>,
-	Joey Hess <joeyh@debian.org>, 540786@bugs.debian.org,
-	Robert Wohlrab <robert.wohlrab@gmx.de>
-Subject: Re: btrfs-probe branch
+References: <20100518120311.GL21862@riva.ucam.org>
+In-Reply-To: <20100518120311.GL21862@riva.ucam.org>
+Message-Id: <106270736515853@192.168.2.69>
+X-Y-GMX-Trusted: 0
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: Using efi image on USB stick
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,20 +40,63 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 18 May 2010 12:23:57 -0000
+X-List-Received-Date: Tue, 18 May 2010 12:44:53 -0000
 
-On Tue, May 18, 2010 at 01:17:24PM +0100, Colin Watson wrote:
-> I've done basic testing, but would appreciate testing from others as
-> well.  For those who don't want to bother checking it out from revision
-> control, the patch follows.  It's against trunk, but should apply with
-> only a little bit of fuzz to 1.98; just note that in that case you'll
-> need to apply the patch for kern/emu/hostdisk.c to util/hostdisk.c
-> instead.
+Hi,
 
-Err, just checking whether you were paying attention ... obviously I
-meant "you'll need to apply the patch for kern/emu/getroot.c to
-util/getroot.c instead".
+Colin Watson wrote:
+> I don't know how well
+> BIOSes handle MBR partition tables on CD-ROMs.
 
--- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+According to ECMA-119 (aka ISO 9660) the first
+32 kB of an image are "System Area" with
+arbitrary custom content.
+El Torito specs mention that this area may
+contain a bootable disk image. (Figure 1,
+case "Multiple Boot-Image Configuration").
+To my view, a bootable disk image may well begin
+by an MBR which does not necessarily have to
+describe the geometry of the entire CD.
+The BIOS learns the positions of boot images from
+the El Torito boot catalog. The position of the
+boot catalog is given by the El Torito record in
+sector 17 (decimal) of the CD.
+
+So it seems natural that the BIOS should not
+interpret the system area of a CD unless the
+boot catalog points to it as boot image.
+Currently the xorriso generated boot catalogs
+do not point to the system area.
+But even if they would, then the bytes at the
+position of a partition table should not be
+interpreted as partition table of the CD.
+
+
+> http://fedoraproject.org/wiki/Anaconda/Features/UEFI :
+"Many BIOS implementations, ... do not correctly
+ handle the multiple El-Torito boot blocks"
+
+El Torito specs (of 1995) talk of "BIOS with
+Single Boot-Image capability" in contrast to
+"BIOS with Multiple Boot-Image capability".
+I interpret the following statement as a
+prescription that single-boot BIOSes shall ignore
+further boot images:
+"Single-Image INT 19 knows nothing about
+ multiple-images, nor does it know about their
+ possible entries listed in the Booting Catalog."
+
+
+> I guess all we can do is test ...
+
+Maybe one should publish a little test image
+which is alread yknown to work on some systems.
+(I could test with a 64 bit AMD quadcore and an
+ old 32 bit AMD of 2004.)
+
+
+Have a nice day :)
+
+Thomas
+
 
