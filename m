@@ -1,52 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OEqkG-0007wq-RP
-	for mharc-grub-devel@gnu.org; Wed, 19 May 2010 17:24:04 -0400
-Received: from [140.186.70.92] (port=60742 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OEqkD-0007us-Gp
-	for grub-devel@gnu.org; Wed, 19 May 2010 17:24:02 -0400
+	id 1OErAP-0000IO-ML
+	for mharc-grub-devel@gnu.org; Wed, 19 May 2010 17:51:05 -0400
+Received: from [140.186.70.92] (port=54021 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OErAM-0000D7-Gk
+	for grub-devel@gnu.org; Wed, 19 May 2010 17:51:03 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1OEqkA-00080i-Fp
-	for grub-devel@gnu.org; Wed, 19 May 2010 17:24:01 -0400
-Received: from mail-wy0-f169.google.com ([74.125.82.169]:37497)
+	(envelope-from <seth.goldberg@oracle.com>) id 1OEqy9-0000sm-N3
+	for grub-devel@gnu.org; Wed, 19 May 2010 17:38:27 -0400
+Received: from rcsinet10.oracle.com ([148.87.113.121]:36923)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1OEqkA-00080d-63
-	for grub-devel@gnu.org; Wed, 19 May 2010 17:23:58 -0400
-Received: by wyb33 with SMTP id 33so105783wyb.0
-	for <grub-devel@gnu.org>; Wed, 19 May 2010 14:23:57 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:x-enigmail-version:content-type;
-	bh=gObeE548IRuFMfw2MwfDVgRX+hR8TJtlh4ydJN0IfKo=;
-	b=Y7sN3Qrxmw79VND5TgSLQ5YWk8osoNITjFSiLC9yphTXMkN4iiPXyPz3/xB2tu/8oq
-	OF4WkNj2djdyQiYD7/ZRTkUsPsXDiWZjkkYQzkiEK7CdeA6bsZUZiGoVTE9OYQvxYczL
-	nClECyvAe4vaGoYL8zQDwfqQYch5gmHgX6Zq0=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=W6H9HYG6i6dhdWUcorQ4WtlyGA/jurwW+2xvc0hOP9AZf0t1Ocmsb2/Wxhzb6fXxjt
-	JaqZAxpgf1cAs2s71i8bYFv1hBr2wHfs8Vk6uEBXBdxoPdxK0wrWBSedVEOtqBgoKeuT
-	b3hOC6gUMgfbfpRj2ZpVsrCCHs6oOP5i3/xzQ=
-Received: by 10.216.87.65 with SMTP id x43mr5529289wee.208.1274304237338;
-	Wed, 19 May 2010 14:23:57 -0700 (PDT)
-Received: from debian.bg45.phnet (gprs35.swisscom-mobile.ch [193.247.250.35])
-	by mx.google.com with ESMTPS id i6sm21207424gve.5.2010.05.19.14.23.54
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Wed, 19 May 2010 14:23:56 -0700 (PDT)
-Message-ID: <4BF456E0.8090009@gmail.com>
-Date: Wed, 19 May 2010 23:23:44 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
-MIME-Version: 1.0
+	(envelope-from <seth.goldberg@oracle.com>) id 1OEqy9-0000sW-Ff
+	for grub-devel@gnu.org; Wed, 19 May 2010 17:38:25 -0400
+Received: from rcsinet15.oracle.com (rcsinet15.oracle.com [148.87.113.117])
+	by rcsinet10.oracle.com (Switch-3.4.2/Switch-3.4.1) with ESMTP id
+	o4JLcL1A003730
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
+	for <grub-devel@gnu.org>; Wed, 19 May 2010 21:38:22 GMT
+Received: from acsmt354.oracle.com (acsmt354.oracle.com [141.146.40.154])
+	by rcsinet15.oracle.com (Switch-3.4.2/Switch-3.4.1) with ESMTP id
+	o4JLcIC6027452
+	for <grub-devel@gnu.org>; Wed, 19 May 2010 21:38:18 GMT
+Received: from abhmt005.oracle.com by acsmt353.oracle.com
+	with ESMTP id 252040471274304995; Wed, 19 May 2010 14:36:35 -0700
+Received: from bergsoft (/129.153.3.87)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Wed, 19 May 2010 14:36:34 -0700
+Date: Wed, 19 May 2010 14:35:56 -0700 (PDT)
+From: Seth Goldberg <seth.goldberg@oracle.com>
+X-X-Sender: sethg@bergsoft.local
 To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <4BF1B631.1030207@gmail.com> <106227837017031@192.168.2.69>
-In-Reply-To: <106227837017031@192.168.2.69>
-X-Enigmail-Version: 0.95.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig818ECC394174D4057D729A65"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+In-Reply-To: <4BF453B0.4000003@gmail.com>
+Message-ID: <alpine.GSO.2.00.1005191434100.102552@oretfbsg.ybpny>
+References: <4BF43084.9060702@isaac.cedarswampstudios.org>
+	<106227877626403@192.168.2.69> <4BF453B0.4000003@gmail.com>
+User-Agent: Alpine 2.00 (GSO 1167 2008-08-23)
+MIME-Version: 1.0
+Content-Type: MULTIPART/MIXED;
+	BOUNDARY="-559023410-1782774990-1274304957=:102552"
+X-Auth-Type: Internal IP
+X-Source-IP: rcsinet15.oracle.com [148.87.113.117]
+X-CT-RefId: str=0001.0A090208.4BF45A4F.0008:SCFMA4539811,ss=1,fgs=0
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
 Subject: Re: Migrations to xorriso
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -60,90 +54,82 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 19 May 2010 21:24:03 -0000
+X-List-Received-Date: Wed, 19 May 2010 21:51:04 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig818ECC394174D4057D729A65
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
 
-Thomas Schmitt wrote:
-> Hi,
->
-> reviewing my grub-mkrescue 1.98 test script
-> i see these options which will cause the files
-> in /boot to have low block addresses:
->
->    xorriso ... -as mkisofs ... \
->    --sort-weight 0 / --sort-weight 1 /boot \
->    ...
->
-> The boot catalog gets a low LBA by default.
->
-> I remember Vladimir mentioned that some BIOSes
-> need low addresses.
-> So probably one should add these options to
-> grub-mkrescue.in.
->
->  =20
-Ok, will do.
-> Vladimir Serbinenko wrote:
->  =20
->> @Thomas: grub-mkisofs was partially translated. Could you look into
->> reusing translation strings for xorriso?
->>    =20
->
-> Currently there is no internationalization in
-> xorriso. I would probably need some advise and
-> an interested translator to make it ready for
-> that.
->
->  =20
-Actually it seems that xorriso doesn't have a lot of common strings with
-grub-mkisofs so probably there is no much value in reusing strings.
-As for advice: you already have automake so adding gettext should be
-easy change in Makefile.am followed by marking all translatable strings
-with _() and including proper header.
-But the hic is if xorriso uses any like
-printf("Device %s is %s.", devname, valid ? "valid" : "invalid");
-will need to be changed to:
-printf(valid ?_("Device %s is valid."):_("Device %s is invalid."), devnam=
-e);
-since string operations are untranslatable.
-
->
-> Have a nice day :)
->
-> Thomas
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
->  =20
+---559023410-1782774990-1274304957=:102552
+Content-Type: TEXT/PLAIN; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: QUOTED-PRINTABLE
 
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+Quoting Vladimir '=CF=86-coder/phcoder' Serbinenko, who wrote the following=
+ on...:
 
+> Thomas Schmitt wrote:
+>> Hi,
+>>
+>> Isaac Dupree wrote:
+>>
+>>> What size range are the whole images?
+>>>
+>>
+>> The minimum output of grub-mkrescue 1.98 with
+>> xorriso is 1544192 bytes.
+>> grub-mkisofs: 1550336
+>> genisoimage:  1859584 (-307200 with -no-pad)
+>>
+>> One may add lots of other files, of course.
+>>
+>>
+>>
+>>> Also I guess no one compresses whole ISOs
+>>>
+>>
+>> It makes few sense to compress the ISO as a
+>> whole. But one could compress some files in it.
+>>
+>> One could implement a reader for H. Peter Anvin's
+>> zisofs format in GRUB's ISO 9660 reader - if not
+>> present already.
+>> zisofs is a transparent content compression of
+>> single files. A reader is implemented in the
+>> Linux kernel. See macro CONFIG_ZISOFS in
+>> fs/isofs/*.[ch].
+>> An authorised description is given in
+>> doc/zisofs_format.txt of xorriso resp. in
+>>   http://bazaar.launchpad.net/~libburnia-team/libisofs/scdbackup/annotat=
+e/head:/doc/zisofs_format.txt
+>> The ISO 9660 directory tree stays uncompressed.
+>> Compressed and uncompressed files can be mixed.
+>>
+>> xorriso can produce zisofs compressed data files
+>> on the fly (needs zlib).
+>> A grub-mkrescue 1.98 image with all files
+>> compressed has 884736 bytes. But one would have
+>> to leave those files uncompressed which are
+>> needed for reading ISO 9660 and zisofs
+>> compression.
+>>
+>>
+> I'm not sure that zisofs is useful for grub. We already have support for
+> .gz files. xz support is coming. Compressing explicitly we would avoid
+> to accidently compressing files we need uncompressed. Also we're more
+> fs-independent.
+> Implementing zisofs reader may have some value but isn't a priority.
 
+  For the record, Solaris uses a ISO9660 filesystem image with individual=
+=20
+compressed files, but this is mainly useful for being able to have a boot=
+=20
+archive that grub2 does not have to completely decompress before loading=20
+into memory (so we get the benefit of a nearly-compressed filesystem image)=
+=20
+without the overhead (taking the overhead on read operations).  The value t=
+o=20
+grub2, though, is unknown.
 
---------------enig818ECC394174D4057D729A65
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
-
-iF0EAREKAAYFAkv0VucACgkQNak7dOguQgk3LAD4lRIDWXVbiR1JPMTd6hslFg3T
-kOEmVoEHeznXdHppugD5AV1ENw7VE915f+aaM27A3bZksc21unqMIk3B5AAbT6s=
-=0iXQ
------END PGP SIGNATURE-----
-
---------------enig818ECC394174D4057D729A65--
+  --S
+---559023410-1782774990-1274304957=:102552--
 
