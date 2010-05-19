@@ -1,36 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OEi9e-0002jQ-Qc
-	for mharc-grub-devel@gnu.org; Wed, 19 May 2010 08:13:42 -0400
-Received: from [140.186.70.92] (port=50993 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OEi9c-0002iA-EQ
-	for grub-devel@gnu.org; Wed, 19 May 2010 08:13:41 -0400
+	id 1OEibt-0003n3-Km
+	for mharc-grub-devel@gnu.org; Wed, 19 May 2010 08:42:53 -0400
+Received: from [140.186.70.92] (port=41880 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OEibo-0003dg-2Y
+	for grub-devel@gnu.org; Wed, 19 May 2010 08:42:50 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <cjwatson@ubuntu.com>) id 1OEi9b-0000rZ-2x
-	for grub-devel@gnu.org; Wed, 19 May 2010 08:13:40 -0400
-Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:54335)
+	(envelope-from <bvk.groups@gmail.com>) id 1OEiZY-0005IH-LM
+	for grub-devel@gnu.org; Wed, 19 May 2010 08:40:33 -0400
+Received: from mail-vw0-f41.google.com ([209.85.212.41]:40128)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <cjwatson@ubuntu.com>) id 1OEi9a-0000ql-IZ
-	for grub-devel@gnu.org; Wed, 19 May 2010 08:13:38 -0400
-Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost03.mail.zen.net.uk with esmtp (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>) id 1OEi9Y-0004j8-K1
-	for grub-devel@gnu.org; Wed, 19 May 2010 12:13:36 +0000
-Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
-	(Debian)) for grub-devel@gnu.org
-	id 1OEi9Y-0007D5-00; Wed, 19 May 2010 13:13:36 +0100
-Date: Wed, 19 May 2010 13:13:36 +0100
-From: Colin Watson <cjwatson@ubuntu.com>
-To: grub-devel@gnu.org
-Message-ID: <20100519121335.GU21862@riva.ucam.org>
-References: <20100519120150.287390@gmx.net>
+	(envelope-from <bvk.groups@gmail.com>) id 1OEiZY-0005ID-Hm
+	for grub-devel@gnu.org; Wed, 19 May 2010 08:40:28 -0400
+Received: by vws12 with SMTP id 12so1698803vws.0
+	for <grub-devel@gnu.org>; Wed, 19 May 2010 05:40:28 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:received:in-reply-to
+	:references:date:message-id:subject:from:to:content-type;
+	bh=IzGE9ybB3/cVFp+/J0N25XAxpyTzwSwaMG0HZaUef0M=;
+	b=TaHJNmv5Gxxiz0rm1TuJLVnfXCVSBLEXitkIaHptFhH9Ibm0Fih35DevsyfbrRhWNS
+	+JjfJ1zvB5Je81IgaRzGaSH0yVoBTzCx233v2Gg7cIBYaDnNu4kjLPIQjDcZhAjKxx1d
+	6LaxKiiE2yy9tUECpcTJraq5LrM1ak2hvbIPE=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type;
+	b=JpvDS1Xn0R81pWfMlnonkW1poc5J3pomAHPtWEO+2Y0d0MIvJaHAsIi+OgB2WlEmpD
+	FAXaX2E4jXSHEMXs0KuZxx3VRLTnTlFUZ1Avy/Q4VeOJGRXdcudd9q3uU1P7uEXFnSu3
+	QcdfF1YYQIFuIYuhalScBLKSsza+vAEi+ndzo=
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20100519120150.287390@gmx.net>
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Originating-Smarthost03-IP: [82.69.40.219]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: Migrations to xorriso
+Received: by 10.220.59.10 with SMTP id j10mr4401916vch.131.1274272827880; Wed, 
+	19 May 2010 05:40:27 -0700 (PDT)
+Received: by 10.220.81.132 with HTTP; Wed, 19 May 2010 05:40:27 -0700 (PDT)
+In-Reply-To: <4BF2CC74.7020305@gmail.com>
+References: <p2gd019d53c1005050158qe8e19b40xf96805ab877b4d12@mail.gmail.com>
+	<alpine.GSO.2.00.1005051014300.101373@oretfbsg.ybpny>
+	<AANLkTimHbtbED6Dn4AcmHFC-6qlpRppECjnW0YtMvwaB@mail.gmail.com>
+	<4BF2CC74.7020305@gmail.com>
+Date: Wed, 19 May 2010 18:10:27 +0530
+Message-ID: <AANLkTintOgg0Ky_d1vnCpxc6JP8LLRsZo-ivs_44Pr1o@mail.gmail.com>
+From: BVK Chaitanya <bvk.groups@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] Function parameters support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,33 +54,12 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 19 May 2010 12:13:41 -0000
+X-List-Received-Date: Wed, 19 May 2010 12:42:51 -0000
 
-On Wed, May 19, 2010 at 02:01:50PM +0200, Thomas Schmitt wrote:
-> would the following changes be acceptable for
-> grub-mkrescue ?
-> 
-> - Option  --xorriso=PROGFILE  allows to use a
->   particular binary as xorriso program.
->   This will avoid the need to install xorriso.
->   One can just unpack and build it in some
->   directory and use .../xorriso/xorriso
->   as binary.
+Committed into exp.
 
-This is in line with other options already in GRUB utility scripts, so
-seems sensible.
 
-> - Option --diet saves about 400 kB of image
->   size without losing much benefit.
-
-I don't have much of an opinion on this; but if it doesn't lose much,
-why would it not be the default?  Or, put another way, why would
-somebody want to turn this option off?
-
-> +    "${xorriso}" -report_about HINT -as mkisofs -graft-points -no-pad ${grub_mkisofs_arguments} --protective-msdos-label -r ${iso9660_dir} ${source} | cat >"${output_image}"
-
-Useless use of cat.
 
 -- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+bvk.chaitanya
 
