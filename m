@@ -1,52 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OEqNP-0003lM-IO
-	for mharc-grub-devel@gnu.org; Wed, 19 May 2010 17:00:27 -0400
-Received: from [140.186.70.92] (port=49950 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OEqNN-0003jU-1W
-	for grub-devel@gnu.org; Wed, 19 May 2010 17:00:26 -0400
+	id 1OEqX7-0006px-V6
+	for mharc-grub-devel@gnu.org; Wed, 19 May 2010 17:10:30 -0400
+Received: from [140.186.70.92] (port=58131 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OEqX5-0006o0-CP
+	for grub-devel@gnu.org; Wed, 19 May 2010 17:10:28 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1OEqNL-0005TE-F1
-	for grub-devel@gnu.org; Wed, 19 May 2010 17:00:24 -0400
-Received: from mail-wy0-f169.google.com ([74.125.82.169]:40257)
+	(envelope-from <phcoder@gmail.com>) id 1OEqX3-0006Uu-Ce
+	for grub-devel@gnu.org; Wed, 19 May 2010 17:10:27 -0400
+Received: from mail-wy0-f169.google.com ([74.125.82.169]:42024)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1OEqNK-0005T4-TK
-	for grub-devel@gnu.org; Wed, 19 May 2010 17:00:23 -0400
-Received: by wyb33 with SMTP id 33so86019wyb.0
-	for <grub-devel@gnu.org>; Wed, 19 May 2010 14:00:21 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1OEqX3-0006Uq-8J
+	for grub-devel@gnu.org; Wed, 19 May 2010 17:10:25 -0400
+Received: by wyb33 with SMTP id 33so94593wyb.0
+	for <grub-devel@gnu.org>; Wed, 19 May 2010 14:10:24 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from
 	:user-agent:mime-version:to:subject:references:in-reply-to
 	:x-enigmail-version:content-type;
-	bh=MPjAjWQW4m8xEaibl2ubAsd2gs47QiwTzL/lBPV6g3k=;
-	b=JdSSeSrUQ47iIkdzRr2mEGHcLv0k5iQfOHBtI+lZWl9F7OEtCwv/b0jwGAw7P18PmY
-	j32jSFbvYlfM9x8eUEHxi8XbhXYPGrRYDohITGvIPrPz2KcpEOyvasOO2TbPeYgKHytX
-	iw18w+seH8H9tUuK5p/FS0j7WSdMnDGKhWT8o=
+	bh=x5Pwnr8eZgXMrZ1izVtxHNQ3bXEwxp86jGhs7sL+/n4=;
+	b=jpZ8vvX/SyJsIof9ZmsAo1cMGLP9KZhnzx6Iqt2yI8zlIXbPVsKPTvOPlzG0n7Wvr8
+	cxSnGVWSmqxDdYUJTDmraIW5Xkk/sS6ppI9JwiKGWtWBHVm9dM1UfH+NY5+ZiUhhdJHQ
+	iocApKYtSL/4p8VFBGPRTz0fxmnzsWsemio+w=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:x-enigmail-version:content-type;
-	b=CL45aaJwVM5dYZHmViuAJY2i1DpcPOLwo/4owCq4wRjvo7el8v69VvQ3u02himnRrW
-	TFFP0fPfzIhQeXeUBXGOFu9zeKA3ZaFqpwwX/l9twjP5XmM1BZjr1k04a3//1NOzhX0P
-	kuqatAwzMPqqUWAfKcyO9RmYuNtNnZg5HeamU=
-Received: by 10.216.87.142 with SMTP id y14mr51821wee.163.1274302821767;
-	Wed, 19 May 2010 14:00:21 -0700 (PDT)
+	b=bZw/Qja7EoImdfIzx96dMEioliDcuAvuEeQnF+DM6l7p/qv88VNhcNAYjvRbyuaAkb
+	n3yqfdyCbElQefukspXmt36kVvbSygs80YzzAZqZFhUMPUpZUPAXS3UClG7guep0Yfpv
+	PU5enoIcX1YBzVvVAvE5jIYUSkp6TdXXyqojE=
+Received: by 10.227.137.67 with SMTP id v3mr8453296wbt.92.1274303424245;
+	Wed, 19 May 2010 14:10:24 -0700 (PDT)
 Received: from debian.bg45.phnet (gprs35.swisscom-mobile.ch [193.247.250.35])
 	by mx.google.com with ESMTPS id
-	t12sm21203335gvd.21.2010.05.19.14.00.19
+	i34sm21075689gve.9.2010.05.19.14.10.20
 	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Wed, 19 May 2010 14:00:21 -0700 (PDT)
-Message-ID: <4BF45158.4090102@gmail.com>
-Date: Wed, 19 May 2010 23:00:08 +0200
+	Wed, 19 May 2010 14:10:23 -0700 (PDT)
+Message-ID: <4BF453B0.4000003@gmail.com>
+Date: Wed, 19 May 2010 23:10:08 +0200
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
 MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <20100519120150.287390@gmx.net>
-In-Reply-To: <20100519120150.287390@gmx.net>
+References: <4BF43084.9060702@isaac.cedarswampstudios.org>
+	<106227877626403@192.168.2.69>
+In-Reply-To: <106227877626403@192.168.2.69>
 X-Enigmail-Version: 0.95.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="------------enig8F2F75B43326BCA787C10973"
+	boundary="------------enig1B11097A514855B1AF1DCCCD"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: Migrations to xorriso
 X-BeenThere: grub-devel@gnu.org
@@ -61,64 +62,75 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 19 May 2010 21:00:26 -0000
+X-List-Received-Date: Wed, 19 May 2010 21:10:28 -0000
 
 This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig8F2F75B43326BCA787C10973
+--------------enig1B11097A514855B1AF1DCCCD
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
 Thomas Schmitt wrote:
 > Hi,
 >
-> would the following changes be acceptable for
-> grub-mkrescue ?
+> Isaac Dupree wrote:
+>  =20
+>> What size range are the whole images?=20
+>>    =20
 >
-> - Option  --xorriso=3DPROGFILE  allows to use a
->   particular binary as xorriso program.
->   This will avoid the need to install xorriso.
->   One can just unpack and build it in some
->   directory and use .../xorriso/xorriso
->   as binary.
+> The minimum output of grub-mkrescue 1.98 with
+> xorriso is 1544192 bytes.
+> grub-mkisofs: 1550336
+> genisoimage:  1859584 (-307200 with -no-pad)
+>
+> One may add lots of other files, of course.
+>
 >
 >  =20
-This can go in. I'll commit it when I have time.
-
-I'm thinking to allow passing arbitrary options to xorriso by just
-putting it on command line.
-Do you recommend to switching to native xorriso interface? It would
-allow to burn disk from grub-mkisofs by passing recording options to
-xorriso.
-> - Option --diet saves about 400 kB of image
->   size without losing much benefit.
+>> Also I guess no one compresses whole ISOs
+>>    =20
 >
-> I attach an untested patch to illustrate the
-> intended changes.
-> If ok in principle, then i would do
-> beautifications and make some tests.
+> It makes few sense to compress the ISO as a
+> whole. But one could compress some files in it.
 >
-> Nevertheless, a GRUB expert should make own
-> tests afterwards. So maybe Vladimir wants=20
-> to take it just as proposal for an own=20
-> more qualified change.
+> One could implement a reader for H. Peter Anvin's
+> zisofs format in GRUB's ISO 9660 reader - if not
+> present already.
+> zisofs is a transparent content compression of
+> single files. A reader is implemented in the
+> Linux kernel. See macro CONFIG_ZISOFS in
+> fs/isofs/*.[ch].
+> An authorised description is given in
+> doc/zisofs_format.txt of xorriso resp. in
+>   http://bazaar.launchpad.net/~libburnia-team/libisofs/scdbackup/annota=
+te/head:/doc/zisofs_format.txt
+> The ISO 9660 directory tree stays uncompressed.
+> Compressed and uncompressed files can be mixed.
+>
+> xorriso can produce zisofs compressed data files
+> on the fly (needs zlib).
+> A grub-mkrescue 1.98 image with all files
+> compressed has 884736 bytes. But one would have
+> to leave those files uncompressed which are
+> needed for reading ISO 9660 and zisofs
+> compression.
 >
 >  =20
-This size saving matters only for floppies. Perhaps we should add an
-option --pcfloppy which will additionally disable all other platforms.
-Also I find the way of configuring with "| cat >" quite ugly. Is there a
-reason not to have an option for this behaviour?
+I'm not sure that zisofs is useful for grub. We already have support for
+=2Egz files. xz support is coming. Compressing explicitly we would avoid
+to accidently compressing files we need uncompressed. Also we're more
+fs-independent.
+Implementing zisofs reader may have some value but isn't a priority.
 > Have a nice day :)
 >
 > Thomas
->
->  =20
-> -----------------------------------------------------------------------=
--
+> =20
 >
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > http://lists.gnu.org/mailman/listinfo/grub-devel
+>
+>  =20
 
 
 --=20
@@ -127,7 +139,7 @@ Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
 
---------------enig8F2F75B43326BCA787C10973
+--------------enig1B11097A514855B1AF1DCCCD
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -136,10 +148,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.10 (GNU/Linux)
 Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
 
-iF4EAREKAAYFAkv0UV4ACgkQNak7dOguQgm9SwEAwDFGwziWx/7fcSpuxT/NQ0Mp
-z14AbxtHU9bHXtlo84EA/0hbJVe9OegSxyqSe4nDDHYWPRxRiFLl3ihsbDvWEwjE
-=Mw0n
+iF4EAREKAAYFAkv0U7YACgkQNak7dOguQgnHCAEAmvMLsZHY9FY4T2E2OE7EMMjy
+Szia2MiQyL+GRuliopkA/1SHHiFNMEwTG0wUDnzpdpBhMBhROlt2yYLSby0hViyi
+=1RlT
 -----END PGP SIGNATURE-----
 
---------------enig8F2F75B43326BCA787C10973--
+--------------enig1B11097A514855B1AF1DCCCD--
 
