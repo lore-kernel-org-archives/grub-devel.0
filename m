@@ -1,35 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OEhyR-0005q5-L8
-	for mharc-grub-devel@gnu.org; Wed, 19 May 2010 08:02:07 -0400
-Received: from [140.186.70.92] (port=38790 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OEhyO-0005pH-2h
-	for grub-devel@gnu.org; Wed, 19 May 2010 08:02:05 -0400
+	id 1OEi9e-0002jQ-Qc
+	for mharc-grub-devel@gnu.org; Wed, 19 May 2010 08:13:42 -0400
+Received: from [140.186.70.92] (port=50993 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OEi9c-0002iA-EQ
+	for grub-devel@gnu.org; Wed, 19 May 2010 08:13:41 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <scdbackup@gmx.net>) id 1OEhyF-0006dX-B8
-	for grub-devel@gnu.org; Wed, 19 May 2010 08:02:03 -0400
-Received: from mail.gmx.net ([213.165.64.20]:53493)
-	by eggs.gnu.org with smtp (Exim 4.69)
-	(envelope-from <scdbackup@gmx.net>) id 1OEhyE-0006cr-V7
-	for grub-devel@gnu.org; Wed, 19 May 2010 08:01:55 -0400
-Received: (qmail 20445 invoked by uid 0); 19 May 2010 12:01:52 -0000
-Received: from 212.46.126.165 by www152.gmx.net with HTTP;
-	Wed, 19 May 2010 14:01:50 +0200 (CEST)
-Content-Type: multipart/mixed; boundary="========GMX287391274270510574256"
-Date: Wed, 19 May 2010 14:01:50 +0200
-From: "Thomas Schmitt" <scdbackup@gmx.net>
-Message-ID: <20100519120150.287390@gmx.net>
-MIME-Version: 1.0
+	(envelope-from <cjwatson@ubuntu.com>) id 1OEi9b-0000rZ-2x
+	for grub-devel@gnu.org; Wed, 19 May 2010 08:13:40 -0400
+Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:54335)
+	by eggs.gnu.org with esmtp (Exim 4.69)
+	(envelope-from <cjwatson@ubuntu.com>) id 1OEi9a-0000ql-IZ
+	for grub-devel@gnu.org; Wed, 19 May 2010 08:13:38 -0400
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost03.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1OEi9Y-0004j8-K1
+	for grub-devel@gnu.org; Wed, 19 May 2010 12:13:36 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) for grub-devel@gnu.org
+	id 1OEi9Y-0007D5-00; Wed, 19 May 2010 13:13:36 +0100
+Date: Wed, 19 May 2010 13:13:36 +0100
+From: Colin Watson <cjwatson@ubuntu.com>
 To: grub-devel@gnu.org
-X-Authenticated: #2145628
-X-Flags: 0001
-X-Mailer: WWW-Mail 6100 (Global Message Exchange)
-X-Priority: 3
-X-Provags-ID: V01U2FsdGVkX1/0DtxLZT/0huUdoRhgUWKlCglcNMSVTp5PlC3t17
-	Dlp5SoWpEYRWj28KsGbcXpns1+C87uy6NEIg== 
-X-GMX-UID: QaaaeA4+eWUkWC7bSW9nbjgjL0tsZo0O
-X-FuHaFi: 0.65000000000000002
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
+Message-ID: <20100519121335.GU21862@riva.ucam.org>
+References: <20100519120150.287390@gmx.net>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20100519120150.287390@gmx.net>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost03-IP: [82.69.40.219]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
 Subject: Re: Migrations to xorriso
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -43,101 +43,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 19 May 2010 12:02:05 -0000
+X-List-Received-Date: Wed, 19 May 2010 12:13:41 -0000
 
---========GMX287391274270510574256
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+On Wed, May 19, 2010 at 02:01:50PM +0200, Thomas Schmitt wrote:
+> would the following changes be acceptable for
+> grub-mkrescue ?
+> 
+> - Option  --xorriso=PROGFILE  allows to use a
+>   particular binary as xorriso program.
+>   This will avoid the need to install xorriso.
+>   One can just unpack and build it in some
+>   directory and use .../xorriso/xorriso
+>   as binary.
 
-Hi,
+This is in line with other options already in GRUB utility scripts, so
+seems sensible.
 
-would the following changes be acceptable for
-grub-mkrescue ?
+> - Option --diet saves about 400 kB of image
+>   size without losing much benefit.
 
-- Option  --xorriso=PROGFILE  allows to use a
-  particular binary as xorriso program.
-  This will avoid the need to install xorriso.
-  One can just unpack and build it in some
-  directory and use .../xorriso/xorriso
-  as binary.
+I don't have much of an opinion on this; but if it doesn't lose much,
+why would it not be the default?  Or, put another way, why would
+somebody want to turn this option off?
 
-- Option --diet saves about 400 kB of image
-  size without losing much benefit.
+> +    "${xorriso}" -report_about HINT -as mkisofs -graft-points -no-pad ${grub_mkisofs_arguments} --protective-msdos-label -r ${iso9660_dir} ${source} | cat >"${output_image}"
 
-I attach an untested patch to illustrate the
-intended changes.
-If ok in principle, then i would do
-beautifications and make some tests.
-
-Nevertheless, a GRUB expert should make own
-tests afterwards. So maybe Vladimir wants 
-to take it just as proposal for an own 
-more qualified change.
-
-
-Have a nice day :)
-
-Thomas
+Useless use of cat.
 
 -- 
-GRATIS für alle GMX-Mitglieder: Die maxdome Movie-FLAT!
-Jetzt freischalten unter http://portal.gmx.net/de/go/maxdome01
-
---========GMX287391274270510574256
-Content-Type: text/x-patch;
- charset="iso-8859-15";
- name="grub-mkrescue.in.ts.patch"
-Content-Transfer-Encoding: 8bit
-Content-Disposition: attachment; filename="grub-mkrescue.in.ts.patch"
-
---- grub-mkrescue.in	2010-05-18 10:02:06.000000000 +0200
-+++ grub-mkrescue.in.ts	2010-05-19 13:53:18.000000000 +0200
-@@ -38,6 +38,9 @@ efi32_dir=${libdir}/$(echo ${PACKAGE_TAR
- efi64_dir=${libdir}/$(echo ${PACKAGE_TARNAME} | sed ${transform})/x86_64-efi
- rom_directory=
- 
-+xorriso=xorriso
-+diet=no
-+
- # Usage: usage
- # Print the usage.
- usage () {
-@@ -50,6 +53,8 @@ Make GRUB rescue image.
-   --output=FILE           save output in FILE [required]
-   --modules=MODULES       pre-load specified modules MODULES
-   --rom-directory=DIR     save rom images in DIR [optional]
-+  --xorriso=PROGFILE      use PROGFILE as xorriso program [optional]
-+  --diet                  apply size reducing measures [optional]
- 
- $0 generates a bootable rescue image with specified source files or directories.
- 
-@@ -78,6 +83,10 @@ for option in "$@"; do
- 	PATH=${override_dir}:$PATH
- 	export PATH
- 	;;
-+    --xorriso=*)
-+	xorriso=`echo "${option}/" | sed 's/--xorriso=//'` ;;
-+    --diet)
-+	diet=yes ;;
-     -*)
- 	echo "Unrecognized option \`$option'" 1>&2
- 	usage
-@@ -254,7 +263,14 @@ if [ -e "${iso9660_dir}/boot/coreboot.el
- fi
- 
- # build iso image
--xorriso -pathspecs on -as mkisofs ${grub_mkisofs_arguments} --protective-msdos-label -o ${output_image} -r ${iso9660_dir} ${source}
-+if [ "${diet}" = yes ]; then
-+    if [ -e "${output_image}" ]; then
-+        rm "${output_image}" || exit 1
-+    fi
-+    "${xorriso}" -report_about HINT -as mkisofs -graft-points -no-pad ${grub_mkisofs_arguments} --protective-msdos-label -r ${iso9660_dir} ${source} | cat >"${output_image}"
-+else
-+    "${xorriso}" -report_about HINT -as mkisofs -graft-points ${grub_mkisofs_arguments} --protective-msdos-label -o "${output_image}" -r ${iso9660_dir} ${source}
-+fi
- rm -rf ${iso9660_dir}
- 
- rm -f ${embed_img}
-
---========GMX287391274270510574256--
+Colin Watson                                       [cjwatson@ubuntu.com]
 
