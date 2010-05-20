@@ -1,52 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OFBqx-0002zt-SK
-	for mharc-grub-devel@gnu.org; Thu, 20 May 2010 15:56:23 -0400
-Received: from [140.186.70.92] (port=51614 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OFBqt-0002yO-8t
-	for grub-devel@gnu.org; Thu, 20 May 2010 15:56:21 -0400
+	id 1OFFIQ-0000W6-8X
+	for mharc-grub-devel@gnu.org; Thu, 20 May 2010 19:36:58 -0400
+Received: from [140.186.70.92] (port=59279 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OFFIM-0000Vl-CS
+	for grub-devel@gnu.org; Thu, 20 May 2010 19:36:55 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <hramrach@gmail.com>) id 1OFBqo-0001zx-5m
-	for grub-devel@gnu.org; Thu, 20 May 2010 15:56:18 -0400
-Received: from mail-fx0-f41.google.com ([209.85.161.41]:58580)
+	(envelope-from <bruce.edge@gmail.com>) id 1OFFIK-0003Hn-2W
+	for grub-devel@gnu.org; Thu, 20 May 2010 19:36:54 -0400
+Received: from mail-px0-f169.google.com ([209.85.212.169]:46831)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <hramrach@gmail.com>) id 1OFBqn-0001zi-Sg
-	for grub-devel@gnu.org; Thu, 20 May 2010 15:56:14 -0400
-Received: by fxm9 with SMTP id 9so189894fxm.0
-	for <grub-devel@gnu.org>; Thu, 20 May 2010 12:56:12 -0700 (PDT)
+	(envelope-from <bruce.edge@gmail.com>) id 1OFFII-0003HS-Md
+	for grub-devel@gnu.org; Thu, 20 May 2010 19:36:51 -0400
+Received: by pxi12 with SMTP id 12so353645pxi.0
+	for <grub-devel@gnu.org>; Thu, 20 May 2010 16:36:48 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:mime-version:sender:received
-	:in-reply-to:references:from:date:x-google-sender-auth:message-id
-	:subject:to:cc:content-type:content-transfer-encoding;
-	bh=4+syxKKkXgFaMWzLfMBkd4GHPRblydVVu3Dc3+w3S1Q=;
-	b=tlyO4fg+Q4d1wwFaLXYIEPaFmcIRgn2txqajtu0Q42R+Me/QTku22O6I2Ky3jAGdy1
-	PxjiUIqAaX0hxdsxENV0IaVOp7DPYV8cM9N8xncjQUYzRf7WwrW1eT4CXX/2qbDDpURU
-	HwIV/yUa2gQADuo+5MjeCIEsjU0fETd52SQIo=
+	h=domainkey-signature:mime-version:received:received:date:message-id
+	:subject:from:to:content-type;
+	bh=YUCfEf1q1S48YMVdxNVMiNSaqTpf3W/awLxrcpHk3kA=;
+	b=keiA95CaZBVBWUx1dCK5JsZPSOyULe10PTmKZVJFLpWEieE1zUKSbFdrbPVTht2Ot2
+	vVLAvS0UI31s0CIkqWhUb+8bKErjUx6pTfEepj1GsUtUWqAPV35CHG94R8IrzNwvMxao
+	r5kAAmBUQZymq16Zzun1hXGIsQR9gbthJ8wr4=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:sender:in-reply-to:references:from:date
-	:x-google-sender-auth:message-id:subject:to:cc:content-type
-	:content-transfer-encoding;
-	b=J89LnF2CQlyUMW5b9+yqFeO/jbCt87Z4TEQxG3En0kZmC8K0aSnVY8CIopMi6NolJN
-	8Z/+RLq8IiBHBvK0j9TnTDD2c7PclYPFY/Lm+OEjtTGEdeU1ZyPSnO/9GgT+eu1kFs2C
-	UslwYddfVO90tPmH8TNXaX8fqvH22ft36Rmpk=
-Received: by 10.239.189.147 with SMTP id t19mr55084hbh.64.1274385370110; Thu, 
-	20 May 2010 12:56:10 -0700 (PDT)
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	b=LKcdtfL2vGHe0cw+MkRLXfF+WWl6FI3SRajmhxUfwtra3ZQWbukcqEbe+cZ8w2Bcji
+	5ylaSUke4I3WsfKMECs69AF62hRfeiz7hesVJPrUdJbbRhGg3VTNn7GXwjx4EPrLz+Mi
+	wIMHdSWKNMkBogWsqt9RwN1IRs30OBZIpz/yA=
 MIME-Version: 1.0
-Sender: hramrach@gmail.com
-Received: by 10.239.182.198 with HTTP; Thu, 20 May 2010 12:55:50 -0700 (PDT)
-In-Reply-To: <20100520184336.GB21862@riva.ucam.org>
-References: <20100520173554.GA21862@riva.ucam.org>
-	<20100520111302.07f58484@svelte> 
-	<20100520184336.GB21862@riva.ucam.org>
-From: Michal Suchanek <hramrach@centrum.cz>
-Date: Thu, 20 May 2010 21:55:50 +0200
-X-Google-Sender-Auth: Wuv2AeIBWAiQ_XaOMj3hoQFZ4DI
-Message-ID: <AANLkTilCKTh_HbUuwDCYo_QJULvfxsQKoD5Jc2tuRe2e@mail.gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Received: by 10.140.82.42 with SMTP id f42mr565429rvb.146.1274398608700; Thu, 
+	20 May 2010 16:36:48 -0700 (PDT)
+Received: by 10.140.178.12 with HTTP; Thu, 20 May 2010 16:36:48 -0700 (PDT)
+Date: Thu, 20 May 2010 16:36:48 -0700
+Message-ID: <AANLkTinJBFqnIcHO7YKOMm-bWu0XoTxHlbIIp53AnAaK@mail.gmail.com>
+From: Bruce Edge <bruce.edge@gmail.com>
+To: grub-devel@gnu.org
+Content-Type: multipart/alternative; boundary=000e0cd1549e5fb60804870f0c7f
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Cc: Colin D Bennett <colin@gibibit.com>
-Subject: Re: Converting Ubuntu CDs to GRUB
+Subject: update-grub & Xen boot stanza generation
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,238 +48,276 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 20 May 2010 19:56:22 -0000
+X-List-Received-Date: Thu, 20 May 2010 23:36:56 -0000
 
-On 20 May 2010 20:43, Colin Watson <cjwatson@ubuntu.com> wrote:
-> On Thu, May 20, 2010 at 11:13:02AM -0700, Colin D Bennett wrote:
->> On Thu, 20 May 2010 18:35:54 +0100
->> Colin Watson <cjwatson@ubuntu.com> wrote:
->> > I've written up a brief description of our needs here:
->> >
->> > =C2=A0 https://wiki.ubuntu.com/FoundationsTeam/Specs/MaverickCDBoot
->> >
->> > I think that the extensions we'd need in gfxmenu amount to:
->> >
->> > =C2=A0 * Supplementary menu support, with menus bound to keys
->>
->> How do you envision these supplementary menus? =C2=A0Are they pop-up men=
-us
->> spatially separate from the main boot menu?
->
-> Yes - e.g. the function-key menus across the bottom in your
-> http://grub.gibibit.com/Theme_ubuntu1_menu.jpg (which I notice are just
-> stubs in the theme right now).
->
+--000e0cd1549e5fb60804870f0c7f
+Content-Type: text/plain; charset=ISO-8859-1
 
-IMHO there should be a possiblility to bind actions (=3D scripts) with
-descriptions to keys, and a possibility to print this list of actions
-somewhere on-screen, automatically. I mean when somebody adds a custom
-keybinding it would automatically appear in the list of keybindings
-because it would be automatically generated from the actual grub
-state, not manually drawn in Gimp.
+Hi
+Apologies in advance if this is already in the works.
 
->> > =C2=A0 =C2=A0* Either scrolling menus or grid menus, preferably grid
->>
->> Would this grid be a grid of boot menu entries, like the rEFIt screen
->> shot I linked to above?
->
-> No, I'm thinking of a menu offering the ability to select the user's
-> language. =C2=A0The list of languages will be too long to fit vertically =
-on
-> the screen; in gfxboot, rendering that list as a pop-up grid menu has
-> worked well for us.
+I wanted to provide an etc/grub.d rule for generating boot stanzas for Xen
+based systems such that it would end up in the upstream grub release.
+If this conforms to the appropriate conventions, could someone possibly add
+it ?
 
-I guess a scrolling menu is probably easier and can be the same as the
-kernel menu and just about any other menu the user already knows. Do
-all the languages available fit on the screen? Is this scalable to all
-world languages?
-
-A scrollable menu with PgUp/PgDn which allows skimming a page of
-language names at a time seems easier to me, both the implemenataion
-and the usability. Skimming through a table quickly is not that easy.
-If the number of languages is really large you could split them by
-continent similar to what Debian doses with location/timezone in their
-installer.
-
->
->> > =C2=A0 * The ability to bind functions to menus to process selections
->>
->> Currently menu items each run the code defined by the GRUB 'menuitem'
->> command. =C2=A0Would you want something different to happen that can't b=
-e
->> implemented this way?
->
-> That's for main boot menu items. =C2=A0I wouldn't expect this would be ri=
-ght
-> for secondary pop-up menus. =C2=A0For something like language selection, =
-I
-> don't think you'd want to write a menuentry stanza for each one;
-> instead, you'd want a single function that's called with the menu
-> selection as an argument, and it wouldn't implicitly terminate by
-> booting a kernel.
-
-Yes, the implicit termination is a problem. That could be configurable
-per menu if we had multiple menus I guess. Otherwise I don't see why
-the menu items for languages cannot be autogenerated by a script. A
-specialized selection would save some config size, though.
-
->
-> (I get the sense I may have skipped a few steps in my explanation of
-> what I'm trying to achieve. =C2=A0Let me know if you want me to back up.)
->
->> > =C2=A0 * Checkbox widgets
->>
->> Should checkbox widgets be able to be part of a menu? =C2=A0How should
->> checkboxes by selected/deselected? =C2=A0By navigating to them and press=
-ing
->> Enter, or via a dedicated hotkey?
->
-> I'm thinking of something like:
->
-> =C2=A0/-----------------\
-> =C2=A0| [x] Expert mode |
-> =C2=A0| [ ] acpi=3Doff =C2=A0 =C2=A0|
-> =C2=A0| [x] noapic =C2=A0 =C2=A0 =C2=A0|
-> =C2=A0\-----------------/
-> =C2=A0F6 Other Options
->
-> In gfxboot, I used Space or Enter to toggle a checkbox and Escape to
-> dismiss the menu. =C2=A0I'm not sure this is ideal.
-
-This is probably the expected way. Ideally it should be customizable
-as should be all the keybindings so that people with odd input devices
-can still use grub with proper configuraion.
-
-While a specialized radio button would be nice they can be also
-scripted as generic items so long as the menu is sufficiently
-configurable from insisde grub I guess.
-
->
->> > Needless to say I'm willing to take on the bulk of the work here, but
->> > I'm very new to gfxmenu and I would greatly appreciate review from
->> > those who've spent more time thinking about it and hacking on it. =C2=
-=A0In
->> > particular, I'd appreciate thoughts on how this kind of thing might
->> > best be represented in extensions to the theme format.
->>
->> There are different possible approaches to setting up special menus.
->> One possibility is to create the various menus/menu items in grub.cfg
->> and then simply have the theme set up the menu widget which will then
->> use the menu data defined in grub.cfg to create/navigate the menu tree.
->
-> I was thinking that grub.cfg should define the actions bound to menu
-> items, but that the theme should declare the menus themselves.
-
-You can't easily have manu items without menus, especially if you want
-to split them into multiple separate menus.
-
-I would think that a menu should be a list of items ( currently we
-have an implicit menu which implicitly gets all items defined with
-menuitem).
-
-Also the menus should be included in some layout which specifies the
-help texts and such, drawing the help texts in Gimp is not quite
-optimal.
-It should be possible to switch between multiple layouts because there
-is no way how you could fit all installer menus in a single layout.
-
-I find a stack of layouts quite appealing as when the user enters some
-submenu (like select language or select extra boot options) and later
-leaves it the previous menu will get displayed automatically because
-it was "below" the submenu.
-
->
->> Another possibility is to explicitly instantiate widgets in the theme
->> for specific purposes. =C2=A0For instance, you could create checkbox wid=
-gets
->> and somehow associate each one with a GRUB environment variable name,
->> which would be set according to the checkbox state.
->
-> In the case I have in mind, I'd want to be able to aggregate the whole
-> lot into a single variable because the end goal is to substitute them
-> into the kernel command line. =C2=A0That was one reason I was thinking of=
- a
-> function: it could be given the list of internal values corresponding to
-> checked boxes, and concatenate them into a single variable. =C2=A0(Or
-> something similar with a single environment variable hook for all the
-> checkboxes in a menu at once would work too.)
-
-I don't think that something of this complexity can be easily solved
-with a specialized checkbox widget. You should probably create an item
-with associated script which takes care of integrating the state of
-the option into the kernel parameters.
-
-The item in question could possibly change appearance on its own and
-the associated script would just check its state and act accordingly.
-
-> Choices often need to be translated, and in this context we'll need to
-> be able to change the language at run-time: so the easy way to handle
-> internal vs. human-readable choices (which I agree we need) is to regard
-> English as just another translation, and then handle the whole thing via
-> gettext. =C2=A0Then language_options or whatever can just be space-separa=
-ted.
-
-Handling translations is somewhat problematic at this point and I have
-no idea how it would be done except by basically rebuilding the menu
-each time it is translated. Perhaps as a first iteration you could
-just define the menus in the different languages and switch to a
-different menu when the language changes.
-
-Also gettext is not really the way to translate things. It is based on
-taking an arbitrary English string (or a number correstponding to such
-string) and looking up a corresponding string in a different language.
-The problem is that while English has singular and plural some
-languages have more than that. It's similar for English ordianals,
-there are more than two forms - 1st, 2nd, 3rd, 4th .. And there are
-other issues of stuff not mapping from English to other languages
-nicely.
-
-It should work for whole menu items and help texts but may not for
-printf format strings and such.
-
->
-> (Although the language_options choices always need to be displayed in
-> the language corresponding to each choice, of course, so I suppose there
-> would only be one "translation" there. =C2=A0You have this right above, b=
-ut
-> the way I sometimes explain this to Anglophones who haven't thought
-> about the problem is to ask them whether they'd recognise "=E8=8B=B1=E8=
-=AF=AD" if they
-> saw it in a menu ...)
-
-Yes, the first character looks familiar. I have not encountered the
-second one when trying to search for readable translation in Asian
-programs, it's usually something like =E8=8B=B1=E8=AA=9E or =E8=8B=B1=E6=96=
-=87 but I am not an expert.
-
->
->> Another thought: =C2=A0I think it would be really fantastic to do some o=
-f the
->> more complex widget work in Lua. =C2=A0I have created some test widgets =
-that
->> are written 100% in Lua and do animation, etc. =C2=A0It makes it much ea=
-sier
->> to do things like manipulating lists, and creating widgets with
->> customized behavior.
->
-> I'm not opposed to Lua, but have no experience with it in GRUB, and I'm
-> conscious that it's not enabled in the Debian package right now and so
-> I'd sort of be reversing a decision made by Robert and Felix in their
-> absence, which niggles at me. =C2=A0If it really makes things very much
-> easier, I wouldn't mind using it for this; if possible I would prefer
-> not to design in a way that actually requires it, though?
->
-
-Lua is not going to be the official scripting language for Grub due to
-copyright reasons and proabaly also due to maintainers not really
-liking the language. I have no idea if or when there would be a
-replacement. That does not mean you cannot enable it in your packages
-and use it for the more advanced scripting. It would make things quite
-a bit easier I imagine as the grub shell scripting is modelled after
-Bourne shell scripting and comes with all the shortcoming this has for
-handling data structures more complex than scalars or strings.
+It's basically a copy of etc/grub.d/10_linux and adds checks for dom0
+capable kernels. I picked "09_" as I assumed that one would want to default
+to the Xen boot entry, but that may be a matter of some debate.
 
 Thanks
 
-Michal
+-Bruce
+
+
+#!/bin/bash -e
+#===============================================================================
+#
+#          FILE:  09_xen
+#
+#         USAGE:  update-grub ... with this in /etc/grub.d
+#
+#   DESCRIPTION: Generate grub2 boot stanza for Xen systems
+#                               Xen boot entries are automatically added to
+grub.cfg
+#                               The 09-... name prefix puts the Xen boot
+entries before
+#                               the linux kernel entries
+#
+#       OPTIONS:  ---
+#  REQUIREMENTS:  --- grub2, Xen hypervisor
+#          BUGS:  --- probably
+#         NOTES:  --- Copied from 10_linux with a few hacks to make ir work
+for Xen.
+#                                       Incorporated suggestions to only do
+this for valid dom0 kernels
+#        AUTHOR:  Bruce Edge (BRE), bruce.edge@lsi.com
+#       COMPANY:  LSI
+#       VERSION:  1.0
+#       CREATED:  05/19/2010 02:32:34 PM PDT
+#      REVISION:  ---
+#===============================================================================
+
+prefix=/usr
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+. ${libdir}/grub/update-grub_lib
+
+if [ "x${GRUB_DISTRIBUTOR}" = "x" ] ; then
+  OS=GNU/Linux
+else
+  OS="${GRUB_DISTRIBUTOR}"
+fi
+
+# Source grub defaults
+. /etc/default/grub
+
+# loop-AES arranges things so that /dev/loop/X can be our root device, but
+# the initrds that Linux uses don't like that.
+case ${GRUB_DEVICE} in
+  /dev/loop/*|/dev/loop[0-9])
+    GRUB_DEVICE=`losetup ${GRUB_DEVICE} | sed -e
+"s/^[^(]*(\([^)]\+\)).*/\1/"`
+  ;;
+esac
+
+if [ "x${GRUB_DEVICE_UUID}" = "x" ] || [ "x${GRUB_DISABLE_LINUX_UUID}" =
+"xtrue" ] \
+    || ! test -e "/dev/disk/by-uuid/${GRUB_DEVICE_UUID}" ; then
+  LINUX_ROOT_DEVICE=${GRUB_DEVICE}
+else
+  LINUX_ROOT_DEVICE=UUID=${GRUB_DEVICE_UUID}
+fi
+
+test_gt ()
+{
+  local a=`echo $1 | sed -e
+"s,.*/vmlinu[zx]-,,g;s/[._-]\(pre\|rc\|test\|git\|old\)/~\1/g"`
+  local b=`echo $2 | sed -e
+"s,.*/vmlinu[zx]-,,g;s/[._-]\(pre\|rc\|test\|git\|old\)/~\1/g"`
+  if [ "x$b" = "x" ] ; then
+    return 0
+  fi
+  dpkg --compare-versions "$a" gt "$b"
+  return $?
+}
+
+find_latest ()
+{
+  local a=""
+  for i in $@ ; do
+    if test_gt "$i" "$a" ; then
+      a="$i"
+    fi
+  done
+  echo "$a"
+}
+
+list=`for i in /boot/vmlinu[xz]-* /vmlinu[xz]-* ; do
+        if grub_file_is_not_garbage "$i" && grep -q 'DOM0=y'
+${i/vmlinu[xz]/config} ; then echo -n "$i " ; fi
+      done`
+
+while [ "x$list" != "x" ] ; do
+  linux=`find_latest $list`
+  echo "Found linux image: $linux" >&2
+  basename=`basename $linux`
+  dirname=`dirname $linux`
+  rel_dirname=`make_system_path_relative_to_its_root $dirname`
+  version=`echo $basename | sed -e "s,^[^0-9]*-,,g"`
+  alt_version=`echo $version | sed -e "s,\.old$,,g"`
+  linux_root_device_thisversion="${LINUX_ROOT_DEVICE}"
+
+  initrd=
+  for i in "initrd.img-${version}" "initrd-${version}.img" \
+           "initrd.img-${alt_version}" "initrd-${alt_version}.img"; do
+    if test -e "${dirname}/${i}" ; then
+      initrd="$i"
+      break
+    fi
+  done
+  if test -n "${initrd}" ; then
+    echo "Found initrd image: ${dirname}/${initrd}" >&2
+  else
+    # "UUID=" magic is parsed by initrds.  Since there's no initrd, it can't
+work here.
+    linux_root_device_thisversion=${GRUB_DEVICE}
+  fi
+
+  cat << EOF
+  insmod lvm
+  set root=(system-dom0_0)
+menuentry "Xen ${OS}, linux ${version}" {
+        multiboot dummy=dummy /boot/xen.gz $GRUB_CMDLINE_XEN_DEFAULT
+        module ${rel_dirname}/${basename}
+root=${linux_root_device_thisversion} $GRUB_CMDLINE_LINUX_DEFAULT
+EOF
+  if test -n "${initrd}" ; then
+    cat << EOF
+        module ${rel_dirname}/${initrd} ${rel_dirname}/${initrd}
+EOF
+  fi
+  cat << EOF
+}
+EOF
+
+  list=`echo $list | tr ' ' '\n' | grep -vx $linux | tr '\n' ' '`
+done
+
+--000e0cd1549e5fb60804870f0c7f
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+
+Hi<div>Apologies in advance if this is already in the works.</div><div><br>=
+</div><div>I wanted to provide an etc/grub.d rule for generating boot stanz=
+as for Xen based systems such that it would end up in the upstream grub rel=
+ease.</div>
+<div>If this conforms to the appropriate conventions, could someone possibl=
+y add it ?</div><div><br></div><div>It&#39;s basically a copy of etc/grub.d=
+/10_linux and adds checks for dom0 capable kernels. I picked &quot;09_&quot=
+; as I assumed that one would want to default to the Xen boot entry, but th=
+at may be a matter of some debate.</div>
+<div><br></div><div>Thanks</div><div><br clear=3D"all">-Bruce<br>
+</div><div><br></div><div><br></div><div><div>#!/bin/bash -e</div><div>#=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D</div><div>#</div><div># =A0 =A0 =A0 =A0 =A0FILE: =A009_xen</div><=
+div>#=A0</div><div>
+# =A0 =A0 =A0 =A0 USAGE: =A0update-grub ... with this in /etc/grub.d</div><=
+div>#=A0</div><div># =A0 DESCRIPTION: Generate grub2 boot stanza for Xen sy=
+stems</div><div># =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =
+=A0 Xen boot entries are automatically added to grub.cfg</div>
+<div># =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 The 09-.=
+.. name prefix puts the Xen boot entries before=A0</div><div># =A0 =A0 =A0 =
+=A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 the linux kernel entries</d=
+iv><div>#=A0</div><div># =A0 =A0 =A0 OPTIONS: =A0---</div><div># =A0REQUIRE=
+MENTS: =A0--- grub2, Xen hypervisor</div>
+<div># =A0 =A0 =A0 =A0 =A0BUGS: =A0--- probably</div><div># =A0 =A0 =A0 =A0=
+ NOTES: =A0--- Copied from 10_linux with a few hacks to make ir work for Xe=
+n.</div><div># =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =
+=A0 =A0 =A0 =A0 Incorporated suggestions to only do this for valid dom0 ker=
+nels</div>
+<div># =A0 =A0 =A0 =A0AUTHOR: =A0Bruce Edge (BRE), <a href=3D"mailto:bruce.=
+edge@lsi.com">bruce.edge@lsi.com</a>=A0</div><div># =A0 =A0 =A0 COMPANY: =
+=A0LSI</div><div># =A0 =A0 =A0 VERSION: =A01.0</div><div># =A0 =A0 =A0 CREA=
+TED: =A005/19/2010 02:32:34 PM PDT</div>
+<div># =A0 =A0 =A0REVISION: =A0---</div><div>#=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D</div><div><br>=
+</div><div>prefix=3D/usr</div><div>exec_prefix=3D${prefix}</div><div>libdir=
+=3D${exec_prefix}/lib</div>
+<div>. ${libdir}/grub/update-grub_lib</div><div><br></div><div>if [ &quot;x=
+${GRUB_DISTRIBUTOR}&quot; =3D &quot;x&quot; ] ; then</div><div>=A0=A0OS=3DG=
+NU/Linux</div><div>else</div><div>=A0=A0OS=3D&quot;${GRUB_DISTRIBUTOR}&quot=
+;</div><div>
+fi</div><div><br></div><div># Source grub defaults</div><div>. /etc/default=
+/grub</div><div><br></div><div># loop-AES arranges things so that /dev/loop=
+/X can be our root device, but</div><div># the initrds that Linux uses don&=
+#39;t like that.</div>
+<div>case ${GRUB_DEVICE} in</div><div>=A0=A0/dev/loop/*|/dev/loop[0-9])</di=
+v><div>=A0=A0 =A0GRUB_DEVICE=3D`losetup ${GRUB_DEVICE} | sed -e &quot;s/^[^=
+(]*(\([^)]\+\)).*/\1/&quot;`</div><div>=A0=A0;;</div><div>esac</div><div><b=
+r></div><div>
+if [ &quot;x${GRUB_DEVICE_UUID}&quot; =3D &quot;x&quot; ] || [ &quot;x${GRU=
+B_DISABLE_LINUX_UUID}&quot; =3D &quot;xtrue&quot; ] \</div><div>=A0=A0 =A0|=
+| ! test -e &quot;/dev/disk/by-uuid/${GRUB_DEVICE_UUID}&quot; ; then</div><=
+div>=A0=A0LINUX_ROOT_DEVICE=3D${GRUB_DEVICE}</div>
+<div>else</div><div>=A0=A0LINUX_ROOT_DEVICE=3DUUID=3D${GRUB_DEVICE_UUID}</d=
+iv><div>fi</div><div><br></div><div>test_gt ()</div><div>{</div><div>=A0=A0=
+local a=3D`echo $1 | sed -e &quot;s,.*/vmlinu[zx]-,,g;s/[._-]\(pre\|rc\|tes=
+t\|git\|old\)/~\1/g&quot;`</div>
+<div>=A0=A0local b=3D`echo $2 | sed -e &quot;s,.*/vmlinu[zx]-,,g;s/[._-]\(p=
+re\|rc\|test\|git\|old\)/~\1/g&quot;`</div><div>=A0=A0if [ &quot;x$b&quot; =
+=3D &quot;x&quot; ] ; then</div><div>=A0=A0 =A0return 0</div><div>=A0=A0fi<=
+/div><div>=A0=A0dpkg --compare-versions &quot;$a&quot; gt &quot;$b&quot;</d=
+iv>
+<div>=A0=A0return $?</div><div>}</div><div><br></div><div>find_latest ()</d=
+iv><div>{</div><div>=A0=A0local a=3D&quot;&quot;</div><div>=A0=A0for i in $=
+@ ; do</div><div>=A0=A0 =A0if test_gt &quot;$i&quot; &quot;$a&quot; ; then<=
+/div><div>=A0=A0 =A0 =A0a=3D&quot;$i&quot;</div>
+<div>=A0=A0 =A0fi</div><div>=A0=A0done</div><div>=A0=A0echo &quot;$a&quot;<=
+/div><div>}</div><div><br></div><div>list=3D`for i in /boot/vmlinu[xz]-* /v=
+mlinu[xz]-* ; do</div><div>=A0=A0 =A0 =A0 =A0if grub_file_is_not_garbage &q=
+uot;$i&quot; &amp;&amp; grep -q &#39;DOM0=3Dy&#39; ${i/vmlinu[xz]/config} ;=
+ then echo -n &quot;$i &quot; ; fi</div>
+<div>=A0=A0 =A0 =A0done`</div><div><br></div><div>while [ &quot;x$list&quot=
+; !=3D &quot;x&quot; ] ; do</div><div>=A0=A0linux=3D`find_latest $list`</di=
+v><div>=A0=A0echo &quot;Found linux image: $linux&quot; &gt;&amp;2</div><di=
+v>=A0=A0basename=3D`basename $linux`</div>
+<div>=A0=A0dirname=3D`dirname $linux`</div><div>=A0=A0rel_dirname=3D`make_s=
+ystem_path_relative_to_its_root $dirname`</div><div>=A0=A0version=3D`echo $=
+basename | sed -e &quot;s,^[^0-9]*-,,g&quot;`</div><div>=A0=A0alt_version=
+=3D`echo $version | sed -e &quot;s,\.old$,,g&quot;`</div>
+<div>=A0=A0linux_root_device_thisversion=3D&quot;${LINUX_ROOT_DEVICE}&quot;=
+</div><div><br></div><div>=A0=A0initrd=3D</div><div>=A0=A0for i in &quot;in=
+itrd.img-${version}&quot; &quot;initrd-${version}.img&quot; \</div><div>=A0=
+=A0 =A0 =A0 =A0 =A0 &quot;initrd.img-${alt_version}&quot; &quot;initrd-${al=
+t_version}.img&quot;; do</div>
+<div>=A0=A0 =A0if test -e &quot;${dirname}/${i}&quot; ; then</div><div>=A0=
+=A0 =A0 =A0initrd=3D&quot;$i&quot;</div><div>=A0=A0 =A0 =A0break</div><div>=
+=A0=A0 =A0fi</div><div>=A0=A0done</div><div>=A0=A0if test -n &quot;${initrd=
+}&quot; ; then</div><div>=A0=A0 =A0echo &quot;Found initrd image: ${dirname=
+}/${initrd}&quot; &gt;&amp;2</div>
+<div>=A0=A0else</div><div>=A0=A0 =A0# &quot;UUID=3D&quot; magic is parsed b=
+y initrds. =A0Since there&#39;s no initrd, it can&#39;t work here.</div><di=
+v>=A0=A0 =A0linux_root_device_thisversion=3D${GRUB_DEVICE}</div><div>=A0=A0=
+fi</div><div><br></div>
+<div>=A0=A0cat &lt;&lt; EOF</div><div>=A0=A0insmod lvm</div><div>=A0=A0set =
+root=3D(system-dom0_0)</div><div>menuentry &quot;Xen ${OS}, linux ${version=
+}&quot; {</div><div>=A0=A0 =A0 =A0 =A0multiboot dummy=3Ddummy /boot/xen.gz =
+$GRUB_CMDLINE_XEN_DEFAULT</div>
+<div>=A0=A0 =A0 =A0 =A0module ${rel_dirname}/${basename} root=3D${linux_roo=
+t_device_thisversion} $GRUB_CMDLINE_LINUX_DEFAULT</div><div>EOF</div><div>=
+=A0=A0if test -n &quot;${initrd}&quot; ; then</div><div>=A0=A0 =A0cat &lt;&=
+lt; EOF</div><div>=A0=A0 =A0 =A0 =A0module ${rel_dirname}/${initrd} ${rel_d=
+irname}/${initrd}</div>
+<div>EOF</div><div>=A0=A0fi</div><div>=A0=A0cat &lt;&lt; EOF</div><div>}</d=
+iv><div>EOF</div><div><br></div><div>=A0=A0list=3D`echo $list | tr &#39; &#=
+39; &#39;\n&#39; | grep -vx $linux | tr &#39;\n&#39; &#39; &#39;`</div><div=
+>done</div>
+<div><br></div></div>
+
+--000e0cd1549e5fb60804870f0c7f--
 
