@@ -1,35 +1,31 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OF25S-0005kU-G2
-	for mharc-grub-devel@gnu.org; Thu, 20 May 2010 05:30:42 -0400
-Received: from [140.186.70.92] (port=47086 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OF25P-0005kO-KL
-	for grub-devel@gnu.org; Thu, 20 May 2010 05:30:40 -0400
+	id 1OF2rl-0005vr-Gz
+	for mharc-grub-devel@gnu.org; Thu, 20 May 2010 06:20:37 -0400
+Received: from [140.186.70.92] (port=48995 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OF2rh-0005u7-Fe
+	for grub-devel@gnu.org; Thu, 20 May 2010 06:20:34 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <scdbackup@gmx.net>) id 1OF25N-00035w-Gv
-	for grub-devel@gnu.org; Thu, 20 May 2010 05:30:39 -0400
-Received: from mail.gmx.net ([213.165.64.20]:36728)
+	(envelope-from <scdbackup@gmx.net>) id 1OF2rf-0003M2-HG
+	for grub-devel@gnu.org; Thu, 20 May 2010 06:20:33 -0400
+Received: from mail.gmx.net ([213.165.64.20]:43629)
 	by eggs.gnu.org with smtp (Exim 4.69)
-	(envelope-from <scdbackup@gmx.net>) id 1OF25N-00035Y-6J
-	for grub-devel@gnu.org; Thu, 20 May 2010 05:30:37 -0400
-Received: (qmail 17770 invoked by uid 0); 20 May 2010 09:30:35 -0000
-Received: from 212.46.126.165 by www061.gmx.net with HTTP;
-	Thu, 20 May 2010 11:30:33 +0200 (CEST)
-Content-Type: multipart/mixed; boundary="========GMX88111274347833133980"
-Date: Thu, 20 May 2010 11:30:33 +0200
-From: "Thomas Schmitt" <scdbackup@gmx.net>
-Message-ID: <20100520093033.88110@gmx.net>
-MIME-Version: 1.0
-To: grub-devel@gnu.org
+	(envelope-from <scdbackup@gmx.net>) id 1OEzJ2-000315-SH
+	for grub-devel@gnu.org; Thu, 20 May 2010 02:32:33 -0400
+Received: (qmail invoked by alias); 20 May 2010 06:32:26 -0000
+Received: from 165.126.46.212.adsl.ncore.de (HELO 192.168.2.69)
+	[212.46.126.165]
+	by mail.gmx.net (mp041) with SMTP; 20 May 2010 08:32:26 +0200
 X-Authenticated: #2145628
-X-Flags: 0001
-X-Mailer: WWW-Mail 6100 (Global Message Exchange)
-X-Priority: 3
-X-Provags-ID: V01U2FsdGVkX1/4nHgMLOH4YEXj9E/gK5TDJrZr7pg3lXpCJEqbZ0
-	ycZI4Se8xe9OWZmg9hNWA9S5wUSSh86rC9tA== 
-X-GMX-UID: CzjGc14WMmA6XjfRS2FnyGE5MjQ1N52t
-X-FuHaFi: 0.56000000000000005
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
+X-Provags-ID: V01U2FsdGVkX1/wbzA0IRnwX9F5GyKPzduuFVqn74jLlTOd3oZLN1
+	NK9Oks4+2VhSNn
+Date: Thu, 20 May 2010 08:31:50 +0200
+From: "Thomas Schmitt" <scdbackup@gmx.net>
+To: grub-devel@gnu.org
+References: <4BF456E0.8090009@gmail.com>
+In-Reply-To: <4BF456E0.8090009@gmail.com>
+Message-Id: <106233764226982@192.168.2.69>
+X-Y-GMX-Trusted: 0
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
 Subject: Re: Migrations to xorriso
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -43,142 +39,94 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 20 May 2010 09:30:41 -0000
-
---========GMX88111274347833133980
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+X-List-Received-Date: Thu, 20 May 2010 10:20:34 -0000
 
 Hi,
 
-attached is an updated patch to summarize my
-current proposal for grub-mkrescue. 
-
-My reply to mails of Vladimir and Seth seems
-still stuck in eggs.gnu.org. (At least that
-was the culprit last time.)
-
-The current proposal follows Vladimir's idea:
 > I'm thinking to allow passing arbitrary options to xorriso by just
 > putting it on command line.
+> Do you recommend to switching to native xorriso interface?
 
-It would give the user control over option
--no-pad (saves 300 kB) and allow to switch from
-mkisofs emulation to the native xorriso command
-set.
- 
+There are differences how file names without "="
+are handled.
+xorriso maps /my/dir to /my/dir.
+xorriso -as mkisofs maps /my/dir to /dir.
+Since i expect scripts to operate grub-mkrescue,
+i would be cautious with this change.
 
------------------------------------------------
-New ponderings:
------------------------------------------------
+Lifting the ban on -*) would allow the user to
+switch to xorriso CLI by giving argument "--".
+grub-mkrescue would just have to put any unknown
+argument into ${source}.
+E.g.
+  grub-mkrescue \
+      --output=result.iso \
+      -no-pad /my/os /my/payload \
+      -- \
+      -set_filter_r --zisofs /payload --
 
-The following statement in the proposed help text
-is due to the way how extra arguments are handled
-via variable $source:
-
-"Be aware that source paths must be single words.
- Quotation marks will not work."
-
-If grub-mkrescue options would be prescribed to
-precede any source paths or xorriso options, then
-we could use a while loop, shift and "$@",
-rather than a for loop and ${source}.
-
-while test -n "$1"; do
-    case "$1" in
-    ...
-    --modules=*)
-        modules=`echo "$1" | sed 's/--modules=//'`
-        shift
-        ;;
-    ...
-    *)
-        break ;;
-    esac
-done
-...
-${xorriso} ... "$@"
+(I imagine that /os would be able to read the
+ zisofs compressed /payload after booting.)
 
 
-This would be safe for nearly all filenames.
-(Newlines are still not allowed then.)
+> This size saving matters only for floppies.
+> Perhaps we should add an
+> option --pcfloppy which will additionally
+> disable all other platforms.
 
-Question is whether support for apple-ish file
-names is worth a change in the rules for
-grub-mkrescue.
+Sounds like a good idea.
+
+
+> Also I find the way of configuring with "| cat >" quite ugly. Is there a
+> reason not to have an option for this behaviour?
+
+It happens automatically deep under xorriso.
+xorriso sees the output file as libburn drive.
+libburn recognizes the file type and chooses
+an appropriate drive model: overwriteable
+or sequential. xorriso then reacts on this
+choice.
+
+I could introduce an option. But one would then
+have to wait for the next xorriso release to
+become available in Debian.
+So for now it seems better to use cat, if a
+thorough diet is desired.
+
+
+> > internationalization
+> [...] gettext [...] 
+> But the hic is if xorriso uses any like
+> printf("Device %s is %s.", devname, valid ? "valid" : "invalid");
+
+I would have to review the code for this.
+xorriso -report_about HINT will not issue much
+entertaining messages anyway.
+(In general i believe it helps world peace if
+ everybody learns some english.)
+
+
+Seth Goldberg wrote:
+> Solaris uses a ISO9660 filesystem image with individual
+> compressed files, [...]
+> The value to grub2, though, is unknown.
+
+Compression seems appealing for CD images
+with large payload or for old USB sticks.
+Since the files of GRUB are small, one can
+restrict compression to the other files of
+the image, so that GRUB is not affected.
+
+zisofs has the advantage to allow random
+access inside the compressed files. User space
+does not have to be aware of it. I have even
+experienced better read speed on slow media.
+The compression ratio is slightly inferior to
+plain gzip, though.
 
 
 Have a nice day :)
 
 Thomas
 
--- 
-GRATIS für alle GMX-Mitglieder: Die maxdome Movie-FLAT!
-Jetzt freischalten unter http://portal.gmx.net/de/go/maxdome01
-
---========GMX88111274347833133980
-Content-Type: text/x-patch;
- charset="iso-8859-15";
- name="grub-mkrescue.in.ts2.patch"
-Content-Transfer-Encoding: 8bit
-Content-Disposition: attachment; filename="grub-mkrescue.in.ts2.patch"
-
---- grub-mkrescue.in	2010-05-18 10:02:06.000000000 +0200
-+++ grub-mkrescue.in.ts2	2010-05-20 09:34:56.000000000 +0200
-@@ -38,6 +38,8 @@ efi32_dir=${libdir}/$(echo ${PACKAGE_TAR
- efi64_dir=${libdir}/$(echo ${PACKAGE_TARNAME} | sed ${transform})/x86_64-efi
- rom_directory=
- 
-+xorriso=xorriso
-+
- # Usage: usage
- # Print the usage.
- usage () {
-@@ -50,10 +52,15 @@ Make GRUB rescue image.
-   --output=FILE           save output in FILE [required]
-   --modules=MODULES       pre-load specified modules MODULES
-   --rom-directory=DIR     save rom images in DIR [optional]
-+  --xorriso=PROGFILE      use PROGFILE as xorriso program [optional]
- 
--$0 generates a bootable rescue image with specified source files or directories.
-+$0 generates a bootable rescue image with specified source files, source
-+directories, or mkisofs options listed by: xorriso -as mkisofs -help
-+Option -- switches to native xorriso command mode.
-+Be aware that source paths must be single words. Quotation marks will not work.
- 
- Report bugs to <bug-grub@gnu.org>.
-+Mail xorriso support requests to <bug-xorriso@gnu.org>.
- EOF
- }
- 
-@@ -78,11 +85,8 @@ for option in "$@"; do
- 	PATH=${override_dir}:$PATH
- 	export PATH
- 	;;
--    -*)
--	echo "Unrecognized option \`$option'" 1>&2
--	usage
--	exit 1
--	;;
-+    --xorriso=*)
-+	xorriso=`echo "${option}/" | sed 's/--xorriso=//'` ;;
-     *)
- 	source="${source} ${option}" ;;
-     esac
-@@ -254,7 +258,12 @@ if [ -e "${iso9660_dir}/boot/coreboot.el
- fi
- 
- # build iso image
--xorriso -pathspecs on -as mkisofs ${grub_mkisofs_arguments} --protective-msdos-label -o ${output_image} -r ${iso9660_dir} ${source}
-+"${xorriso}" -report_about HINT -as mkisofs -graft-points \
-+             ${grub_mkisofs_arguments} --protective-msdos-label -r \
-+             --sort-weight 0 / --sort-weight 1 /boot \
-+             -o "${output_image}" \
-+             ${iso9660_dir} ${source}
-+
- rm -rf ${iso9660_dir}
- 
- rm -f ${embed_img}
-
---========GMX88111274347833133980--
 
