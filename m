@@ -1,43 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OF4lr-0004UP-El
-	for mharc-grub-devel@gnu.org; Thu, 20 May 2010 08:22:39 -0400
-Received: from [140.186.70.92] (port=52709 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OF4ld-0004Kn-Fp
-	for grub-devel@gnu.org; Thu, 20 May 2010 08:22:36 -0400
+	id 1OF5VQ-000893-LC
+	for mharc-grub-devel@gnu.org; Thu, 20 May 2010 09:09:44 -0400
+Received: from [140.186.70.92] (port=60819 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OF5Uy-0007xh-RZ
+	for grub-devel@gnu.org; Thu, 20 May 2010 09:09:43 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <skodabenz@gmail.com>) id 1OF4lQ-0007DX-Di
-	for grub-devel@gnu.org; Thu, 20 May 2010 08:22:25 -0400
-Received: from mail-vw0-f41.google.com ([209.85.212.41]:40967)
+	(envelope-from <phcoder@gmail.com>) id 1OF5Ua-0006ay-3a
+	for grub-devel@gnu.org; Thu, 20 May 2010 09:09:16 -0400
+Received: from fg-out-1718.google.com ([72.14.220.155]:62964)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <skodabenz@gmail.com>) id 1OF4lQ-0007Cm-AT
-	for grub-devel@gnu.org; Thu, 20 May 2010 08:22:12 -0400
-Received: by vws12 with SMTP id 12so2748836vws.0
-	for <grub-devel@gnu.org>; Thu, 20 May 2010 05:22:10 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1OF5UZ-0006a7-Uw
+	for grub-devel@gnu.org; Thu, 20 May 2010 09:08:52 -0400
+Received: by fg-out-1718.google.com with SMTP id 16so477190fgg.12
+	for <grub-devel@gnu.org>; Thu, 20 May 2010 06:08:51 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:mime-version:received:from:date
-	:message-id:subject:to:content-type:content-transfer-encoding;
-	bh=HeEiAWbJnRQtb7lhAZSmb6W+/6k0TAluc4/+anRizFo=;
-	b=Nlmnbk5D9uTHtR87SybivoA/9GlnSgr5onAt1A7oABp9GvM7ThZiY3xCB8tbYB3v0x
-	X+6K9rB39o1PHnEDmi4y5nM+VWpLuh1Fhhnfx/o3YjE7nMAiCw1fYmWRagISfP48DeRJ
-	QMKrsJk40qbU9AOGAVKdbluwGDCYt1l+izhT8=
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:x-enigmail-version:content-type;
+	bh=Z/Y2/CClNDD009XRLEJ8qZEvAcXdS9YKarAUAQQ9PsU=;
+	b=SThonISUr1JQzPszkvV/iQGce9zVlAMo8r4hbMI7AHmViycb+VrQNztktRW0SDkLCK
+	CiYkWGCLkqz1916+iqvh/eGaq5rZNeFfrSg2Kh7XdSqwui8TWCZo07M2EqVZqvg69J3h
+	WxyC/yPRUkIhrT/Z1ONCmGbY3tnrtGHumVg2M=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:from:date:message-id:subject:to:content-type
-	:content-transfer-encoding;
-	b=XWdvSL7Nf5yHtcrQN4dcLmstK8hCApqXNNAyyVsf8O7oEqhgKWz2Jlozgt1eJnUZPR
-	zOYTGnY/g6JJdCAT1TJbHKZ1maNVkItTBWxheeaQYU5cHOpek0e6+CQ4w7PqUtWFUYVH
-	OZfjm/wUHcr/j/Tnb26+btTNh75Fao2YFzEdY=
-Received: by 10.220.108.20 with SMTP id d20mr5224597vcp.225.1274358130223; 
-	Thu, 20 May 2010 05:22:10 -0700 (PDT)
+	h=message-id:date:from:user-agent:mime-version:to:subject
+	:x-enigmail-version:content-type;
+	b=pa+aOLOdjqyuKN/ON2PdBKnk7zyMbN5o3/L02YOrj2yP1vkPnAX+SPMrGn9BGLCwqH
+	tdmxZcRvb3dEheEBquY3qkEMXrHkdo06MZ9fo4crbnpyZf8auqXBcvWYGdCaCHSRk86I
+	5V9TIwYn9mU9W6F2oBP8RvHKANTgvOjd8dvlU=
+Received: by 10.102.182.18 with SMTP id e18mr69526muf.85.1274360930863;
+	Thu, 20 May 2010 06:08:50 -0700 (PDT)
+Received: from debian.bg45.phnet (public-docking-hg-2-006.ethz.ch
+	[129.132.247.6])
+	by mx.google.com with ESMTPS id 24sm28923908bkr.12.2010.05.20.06.08.49
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Thu, 20 May 2010 06:08:50 -0700 (PDT)
+Message-ID: <4BF5345A.5010103@gmail.com>
+Date: Thu, 20 May 2010 15:08:42 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
 MIME-Version: 1.0
-Received: by 10.220.159.148 with HTTP; Thu, 20 May 2010 05:21:49 -0700 (PDT)
-From: "KESHAV P.R." <skodabenz@gmail.com>
-Date: Thu, 20 May 2010 17:51:49 +0530
-Message-ID: <AANLkTikHI6UxK98DZXWqxu9MK7-2N2TsCNBYewu64UMv@mail.gmail.com>
-To: grub-devel <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+To: The development of GRUB 2 <grub-devel@gnu.org>
+X-Enigmail-Version: 0.95.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig4EC13D55A8ADE970135BD62E"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: grub2 not compiling - grub_gettext error
+Subject: GCC 4.5
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,69 +58,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 20 May 2010 12:22:36 -0000
+X-List-Received-Date: Thu, 20 May 2010 13:09:43 -0000
 
-Compiling grub2 for x86_64-UEFI
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig4EC13D55A8ADE970135BD62E
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-./configure --with-platform=3Defi --target=3Dx86_64
---program-transform-name=3Ds,grub,grub2, --enable-efiemu
---enable-mm-debug --enable-grub-fstest --enable-grub-mkfont
---disable-nls --prefix=3D/grub2_efi_x64
+Hello, all. I've noticed that GCC 4.5 is released and is available in
+debian. With this version -mregparam=3D3 bug is fixed. So I intend to
+remove all NESTED_FUNC_ATTR and use -mregparm=3D3 only on gcc >=3D4.5 and=
 
-and i386-BIOS
+-mregparam=3D1 otherwise. This has the disadvatantage of increasing binar=
+y
+size with pre-4.5 gcc but it also greatly reduces the bug surface and so
+will eventually result in better quality. Any oppositions?
+I do not intend to require gcc 4.5, only highly recommend it.
 
-./configure --with-platform=3Dpc --enable-efiemu
---program-transform-name=3Ds,grub,grub2, --enable-grub-emu-usb
---enable-mm-debug --enable-grub-fstest --enable-grub-mkfont
---disable-nls --prefix=3D/grub2_BIOS
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
 
-gives the following errors :-
 
-x86_64-UEFI
 
-In file included from ../loader/efi/chainloader.c:36:0:
-../include/grub/i18n.h:52:1: error: =E2=80=98grub_gettext=E2=80=99 redeclar=
-ed as
-different kind of symbol
-../include/grub/i18n.h:25:22: note: previous declaration of
-=E2=80=98grub_gettext=E2=80=99 was here
-make: *** [chain_mod-loader_efi_chainloader.o] Error 1
+--------------enig4EC13D55A8ADE970135BD62E
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
-i386-BIOS
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.10 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
 
-In file included from ../commands/i386/pc/drivemap.c:29:0:
-../include/grub/i18n.h:52:1: error: =E2=80=98grub_gettext=E2=80=99 redeclar=
-ed as
-different kind of symbol
-../include/grub/i18n.h:25:22: note: previous declaration of
-=E2=80=98grub_gettext=E2=80=99 was here
-make: *** [drivemap_mod-commands_i386_pc_drivemap.o] Error 1
+iF4EAREKAAYFAkv1NGAACgkQNak7dOguQgm9FAD/a3SAgHL880EAFoyyZtcbLMtd
+Vzs7xMPeP3EIMnSt0l0BALSRk6ZvrDrNGaarTdZFNU2cjRiUhTwjT52tHRJTpQhq
+=YihH
+-----END PGP SIGNATURE-----
 
-I am not a programmer, but after checking bzr log I guess grub2 bzr
-revision 2381 is the culprit.
-
-I also have one more question, can ruby 1.9 and python3 be used to
-compile grub2? I read that python3 is incompatible with python2. When
-I tried to compile grub2 bzr r2384 with python2 and ruby 1.9, I got
-the following errors while using autogen.sh command :
-
-genmk.rb: warning: shadowing outer local variable - util
-genmk.rb: warning: shadowing outer local variable - program
-
-lines repeating many times but the configure still continues. With
-ruby 1.8 these errors do not occur. I use Archlinux x86_64 (it is a
-rolling release distro) and the ruby version currently available is
-1.9.1 . Can these errors be ignored or will they affect the compiled
-program?
-
-In GRUB2 Manual http://grub.enbug.org/Manual , the grub2 shell help
-command is described as "a command that annoyingly scrolls all the
-useful commands past your screen size". Any idea of introducing a
-pagebreak option like "help -b" that will wait for the user to press
-down arrow key or the spacebar or the like to read the entire list of
-commands. On the other hand the entire list of commands can be seen by
-pressing just <TAB> at grub> prompt, although the list looks awkward.
-This "srcolling past screen" behaviour of help command will become a
-problem in case of grub rescue shell as tab completion does not exist
-in that. So please change it. Thank you.
+--------------enig4EC13D55A8ADE970135BD62E--
 
