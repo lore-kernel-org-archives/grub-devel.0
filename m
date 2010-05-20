@@ -1,51 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OF5VQ-000893-LC
-	for mharc-grub-devel@gnu.org; Thu, 20 May 2010 09:09:44 -0400
-Received: from [140.186.70.92] (port=60819 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OF5Uy-0007xh-RZ
-	for grub-devel@gnu.org; Thu, 20 May 2010 09:09:43 -0400
+	id 1OF84J-0005Xf-AX
+	for mharc-grub-devel@gnu.org; Thu, 20 May 2010 11:53:55 -0400
+Received: from [140.186.70.92] (port=51808 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OF84A-0005PZ-Id
+	for grub-devel@gnu.org; Thu, 20 May 2010 11:53:53 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1OF5Ua-0006ay-3a
-	for grub-devel@gnu.org; Thu, 20 May 2010 09:09:16 -0400
-Received: from fg-out-1718.google.com ([72.14.220.155]:62964)
+	(envelope-from <bruce.dubbs@gmail.com>) id 1OF845-0000ej-M9
+	for grub-devel@gnu.org; Thu, 20 May 2010 11:53:46 -0400
+Received: from mail-gx0-f220.google.com ([209.85.217.220]:65200)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1OF5UZ-0006a7-Uw
-	for grub-devel@gnu.org; Thu, 20 May 2010 09:08:52 -0400
-Received: by fg-out-1718.google.com with SMTP id 16so477190fgg.12
-	for <grub-devel@gnu.org>; Thu, 20 May 2010 06:08:51 -0700 (PDT)
+	(envelope-from <bruce.dubbs@gmail.com>) id 1OF845-0000eY-Ha
+	for grub-devel@gnu.org; Thu, 20 May 2010 11:53:41 -0400
+Received: by gxk20 with SMTP id 20so5330220gxk.12
+	for <grub-devel@gnu.org>; Thu, 20 May 2010 08:53:40 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:x-enigmail-version:content-type;
-	bh=Z/Y2/CClNDD009XRLEJ8qZEvAcXdS9YKarAUAQQ9PsU=;
-	b=SThonISUr1JQzPszkvV/iQGce9zVlAMo8r4hbMI7AHmViycb+VrQNztktRW0SDkLCK
-	CiYkWGCLkqz1916+iqvh/eGaq5rZNeFfrSg2Kh7XdSqwui8TWCZo07M2EqVZqvg69J3h
-	WxyC/yPRUkIhrT/Z1ONCmGbY3tnrtGHumVg2M=
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:content-type:content-transfer-encoding;
+	bh=BZbYpHw/8w43wkpI1/glNa3z1ECPVeuRta9+LudpKUQ=;
+	b=V7T+jxgmIphNhSCYeH0nw7cb+radF1jXtUuIZ6kIlntNaZBz/KMf0C7GWMXCITruhl
+	75ohGUX0q+45EAiB/Sg3HB/9aRDud76WzVxpwTiSrpRPBg3rdg6/tSVzu3fGE1ZE2bnn
+	7FA/UTmiS4w9GK1PVcp/e/Qu7keokiXwUbCuY=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject
-	:x-enigmail-version:content-type;
-	b=pa+aOLOdjqyuKN/ON2PdBKnk7zyMbN5o3/L02YOrj2yP1vkPnAX+SPMrGn9BGLCwqH
-	tdmxZcRvb3dEheEBquY3qkEMXrHkdo06MZ9fo4crbnpyZf8auqXBcvWYGdCaCHSRk86I
-	5V9TIwYn9mU9W6F2oBP8RvHKANTgvOjd8dvlU=
-Received: by 10.102.182.18 with SMTP id e18mr69526muf.85.1274360930863;
-	Thu, 20 May 2010 06:08:50 -0700 (PDT)
-Received: from debian.bg45.phnet (public-docking-hg-2-006.ethz.ch
-	[129.132.247.6])
-	by mx.google.com with ESMTPS id 24sm28923908bkr.12.2010.05.20.06.08.49
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	b=DvAAX/jL8GURcwmhm/ukRVnhMUL03un/2pHD7zIBP+2z2GinUh2u1bqM3dOxBdqukl
+	F9/fQt+yR5EUssulnPqxaI8A5mt1bArXEiqg4OuZwErGyy+ixICBCoWhUQWm/JLo5iCc
+	lSjWnB7/h7iCHEBxBhzEvcjR++9Yadu1fd9a8=
+Received: by 10.91.31.6 with SMTP id i6mr711387agj.197.1274370820085;
+	Thu, 20 May 2010 08:53:40 -0700 (PDT)
+Received: from [192.168.0.75] (cpe-24-174-180-111.satx.res.rr.com
+	[24.174.180.111])
+	by mx.google.com with ESMTPS id 13sm3630gxk.12.2010.05.20.08.53.38
 	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Thu, 20 May 2010 06:08:50 -0700 (PDT)
-Message-ID: <4BF5345A.5010103@gmail.com>
-Date: Thu, 20 May 2010 15:08:42 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
+	Thu, 20 May 2010 08:53:38 -0700 (PDT)
+Message-ID: <4BF55B01.7010707@gmail.com>
+Date: Thu, 20 May 2010 10:53:37 -0500
+From: Bruce Dubbs <bruce.dubbs@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
+	rv:1.8.1.16) Gecko/20080722 SeaMonkey/1.1.11
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-X-Enigmail-Version: 0.95.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig4EC13D55A8ADE970135BD62E"
+To: The development of GNU GRUB <grub-devel@gnu.org>
+References: <4BF5345A.5010103@gmail.com>
+In-Reply-To: <4BF5345A.5010103@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: GCC 4.5
+Subject: Re: GCC 4.5
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,42 +59,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 20 May 2010 13:09:43 -0000
+X-List-Received-Date: Thu, 20 May 2010 15:53:53 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig4EC13D55A8ADE970135BD62E
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Vladimir 'φ-coder/phcoder' Serbinenko wrote:
+> Hello, all. I've noticed that GCC 4.5 is released and is available in
+> debian. With this version -mregparam=3 bug is fixed. So I intend to
+> remove all NESTED_FUNC_ATTR and use -mregparm=3 only on gcc >=4.5 and
+> -mregparam=1 otherwise. This has the disadvatantage of increasing binary
+> size with pre-4.5 gcc but it also greatly reduces the bug surface and so
+> will eventually result in better quality. Any oppositions?
+> I do not intend to require gcc 4.5, only highly recommend it.
 
-Hello, all. I've noticed that GCC 4.5 is released and is available in
-debian. With this version -mregparam=3D3 bug is fixed. So I intend to
-remove all NESTED_FUNC_ATTR and use -mregparm=3D3 only on gcc >=3D4.5 and=
+There have been reports of problems with -Os in gcc-4.5.0.  In one case, 
+the linux kernel is not functional. Specifically the file 
+arch/x86/kernel/tsc.c causes a kernel panic.
 
--mregparam=3D1 otherwise. This has the disadvatantage of increasing binar=
-y
-size with pre-4.5 gcc but it also greatly reduces the bug surface and so
-will eventually result in better quality. Any oppositions?
-I do not intend to require gcc 4.5, only highly recommend it.
+I advise caution in this area.
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
-
-
-
---------------enig4EC13D55A8ADE970135BD62E
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
-
-iF4EAREKAAYFAkv1NGAACgkQNak7dOguQgm9FAD/a3SAgHL880EAFoyyZtcbLMtd
-Vzs7xMPeP3EIMnSt0l0BALSRk6ZvrDrNGaarTdZFNU2cjRiUhTwjT52tHRJTpQhq
-=YihH
------END PGP SIGNATURE-----
-
---------------enig4EC13D55A8ADE970135BD62E--
+   -- Bruce
 
