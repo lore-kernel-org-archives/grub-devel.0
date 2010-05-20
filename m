@@ -1,43 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OEwuw-00014g-QU
-	for mharc-grub-devel@gnu.org; Wed, 19 May 2010 23:59:30 -0400
-Received: from [140.186.70.92] (port=50957 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OEwus-0000xm-7X
-	for grub-devel@gnu.org; Wed, 19 May 2010 23:59:28 -0400
+	id 1OF25S-0005kU-G2
+	for mharc-grub-devel@gnu.org; Thu, 20 May 2010 05:30:42 -0400
+Received: from [140.186.70.92] (port=47086 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OF25P-0005kO-KL
+	for grub-devel@gnu.org; Thu, 20 May 2010 05:30:40 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <seth.goldberg@oracle.com>) id 1OEwuq-0004u9-T8
-	for grub-devel@gnu.org; Wed, 19 May 2010 23:59:26 -0400
-Received: from rcsinet10.oracle.com ([148.87.113.121]:48187)
-	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <seth.goldberg@oracle.com>) id 1OEwuq-0004ts-MH
-	for grub-devel@gnu.org; Wed, 19 May 2010 23:59:24 -0400
-Received: from acsinet15.oracle.com (acsinet15.oracle.com [141.146.126.227])
-	by rcsinet10.oracle.com (Switch-3.4.2/Switch-3.4.1) with ESMTP id
-	o4K3xK4u006919
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
-	for <grub-devel@gnu.org>; Thu, 20 May 2010 03:59:21 GMT
-Received: from acsmt353.oracle.com (acsmt353.oracle.com [141.146.40.153])
-	by acsinet15.oracle.com (Switch-3.4.2/Switch-3.4.1) with ESMTP id
-	o4K3iQg1001180
-	for <grub-devel@gnu.org>; Thu, 20 May 2010 03:59:19 GMT
-Received: from abhmt004.oracle.com by acsmt355.oracle.com
-	with ESMTP id 283141141274327941; Wed, 19 May 2010 20:59:01 -0700
-Received: from bergsoft (/129.153.3.87)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Wed, 19 May 2010 20:59:01 -0700
-Date: Wed, 19 May 2010 20:58:21 -0700 (PDT)
-From: Seth Goldberg <seth.goldberg@oracle.com>
-X-X-Sender: sethg@bergsoft.local
-To: grub-devel@gnu.org
-Message-ID: <alpine.GSO.2.00.1005192055440.102552@oretfbsg.ybpny>
-User-Agent: Alpine 2.00 (GSO 1167 2008-08-23)
+	(envelope-from <scdbackup@gmx.net>) id 1OF25N-00035w-Gv
+	for grub-devel@gnu.org; Thu, 20 May 2010 05:30:39 -0400
+Received: from mail.gmx.net ([213.165.64.20]:36728)
+	by eggs.gnu.org with smtp (Exim 4.69)
+	(envelope-from <scdbackup@gmx.net>) id 1OF25N-00035Y-6J
+	for grub-devel@gnu.org; Thu, 20 May 2010 05:30:37 -0400
+Received: (qmail 17770 invoked by uid 0); 20 May 2010 09:30:35 -0000
+Received: from 212.46.126.165 by www061.gmx.net with HTTP;
+	Thu, 20 May 2010 11:30:33 +0200 (CEST)
+Content-Type: multipart/mixed; boundary="========GMX88111274347833133980"
+Date: Thu, 20 May 2010 11:30:33 +0200
+From: "Thomas Schmitt" <scdbackup@gmx.net>
+Message-ID: <20100520093033.88110@gmx.net>
 MIME-Version: 1.0
-Content-Type: TEXT/PLAIN; format=flowed; charset=US-ASCII
-X-Auth-Type: Internal IP
-X-Source-IP: acsinet15.oracle.com [141.146.126.227]
-X-CT-RefId: str=0001.0A090208.4BF4B399.017F:SCFMA922111,ss=1,fgs=0
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: uppermem (again)
+To: grub-devel@gnu.org
+X-Authenticated: #2145628
+X-Flags: 0001
+X-Mailer: WWW-Mail 6100 (Global Message Exchange)
+X-Priority: 3
+X-Provags-ID: V01U2FsdGVkX1/4nHgMLOH4YEXj9E/gK5TDJrZr7pg3lXpCJEqbZ0
+	ycZI4Se8xe9OWZmg9hNWA9S5wUSSh86rC9tA== 
+X-GMX-UID: CzjGc14WMmA6XjfRS2FnyGE5MjQ1N52t
+X-FuHaFi: 0.56000000000000005
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: Migrations to xorriso
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,15 +43,142 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 20 May 2010 03:59:28 -0000
+X-List-Received-Date: Thu, 20 May 2010 09:30:41 -0000
+
+--========GMX88111274347833133980
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
 Hi,
 
-  There was a discussion in Feb 2009 about uppermem.  I'd like to revive that 
-discussion.  It's a valuable command, and we use it during testing to limit 
-the amount of memory used to test low-memory conditions without having to 
-remove physical memory, so let's add it to GRUB2.
+attached is an updated patch to summarize my
+current proposal for grub-mkrescue. 
 
-  Thanks,
-  --S
+My reply to mails of Vladimir and Seth seems
+still stuck in eggs.gnu.org. (At least that
+was the culprit last time.)
+
+The current proposal follows Vladimir's idea:
+> I'm thinking to allow passing arbitrary options to xorriso by just
+> putting it on command line.
+
+It would give the user control over option
+-no-pad (saves 300 kB) and allow to switch from
+mkisofs emulation to the native xorriso command
+set.
+ 
+
+-----------------------------------------------
+New ponderings:
+-----------------------------------------------
+
+The following statement in the proposed help text
+is due to the way how extra arguments are handled
+via variable $source:
+
+"Be aware that source paths must be single words.
+ Quotation marks will not work."
+
+If grub-mkrescue options would be prescribed to
+precede any source paths or xorriso options, then
+we could use a while loop, shift and "$@",
+rather than a for loop and ${source}.
+
+while test -n "$1"; do
+    case "$1" in
+    ...
+    --modules=*)
+        modules=`echo "$1" | sed 's/--modules=//'`
+        shift
+        ;;
+    ...
+    *)
+        break ;;
+    esac
+done
+...
+${xorriso} ... "$@"
+
+
+This would be safe for nearly all filenames.
+(Newlines are still not allowed then.)
+
+Question is whether support for apple-ish file
+names is worth a change in the rules for
+grub-mkrescue.
+
+
+Have a nice day :)
+
+Thomas
+
+-- 
+GRATIS für alle GMX-Mitglieder: Die maxdome Movie-FLAT!
+Jetzt freischalten unter http://portal.gmx.net/de/go/maxdome01
+
+--========GMX88111274347833133980
+Content-Type: text/x-patch;
+ charset="iso-8859-15";
+ name="grub-mkrescue.in.ts2.patch"
+Content-Transfer-Encoding: 8bit
+Content-Disposition: attachment; filename="grub-mkrescue.in.ts2.patch"
+
+--- grub-mkrescue.in	2010-05-18 10:02:06.000000000 +0200
++++ grub-mkrescue.in.ts2	2010-05-20 09:34:56.000000000 +0200
+@@ -38,6 +38,8 @@ efi32_dir=${libdir}/$(echo ${PACKAGE_TAR
+ efi64_dir=${libdir}/$(echo ${PACKAGE_TARNAME} | sed ${transform})/x86_64-efi
+ rom_directory=
+ 
++xorriso=xorriso
++
+ # Usage: usage
+ # Print the usage.
+ usage () {
+@@ -50,10 +52,15 @@ Make GRUB rescue image.
+   --output=FILE           save output in FILE [required]
+   --modules=MODULES       pre-load specified modules MODULES
+   --rom-directory=DIR     save rom images in DIR [optional]
++  --xorriso=PROGFILE      use PROGFILE as xorriso program [optional]
+ 
+-$0 generates a bootable rescue image with specified source files or directories.
++$0 generates a bootable rescue image with specified source files, source
++directories, or mkisofs options listed by: xorriso -as mkisofs -help
++Option -- switches to native xorriso command mode.
++Be aware that source paths must be single words. Quotation marks will not work.
+ 
+ Report bugs to <bug-grub@gnu.org>.
++Mail xorriso support requests to <bug-xorriso@gnu.org>.
+ EOF
+ }
+ 
+@@ -78,11 +85,8 @@ for option in "$@"; do
+ 	PATH=${override_dir}:$PATH
+ 	export PATH
+ 	;;
+-    -*)
+-	echo "Unrecognized option \`$option'" 1>&2
+-	usage
+-	exit 1
+-	;;
++    --xorriso=*)
++	xorriso=`echo "${option}/" | sed 's/--xorriso=//'` ;;
+     *)
+ 	source="${source} ${option}" ;;
+     esac
+@@ -254,7 +258,12 @@ if [ -e "${iso9660_dir}/boot/coreboot.el
+ fi
+ 
+ # build iso image
+-xorriso -pathspecs on -as mkisofs ${grub_mkisofs_arguments} --protective-msdos-label -o ${output_image} -r ${iso9660_dir} ${source}
++"${xorriso}" -report_about HINT -as mkisofs -graft-points \
++             ${grub_mkisofs_arguments} --protective-msdos-label -r \
++             --sort-weight 0 / --sort-weight 1 /boot \
++             -o "${output_image}" \
++             ${iso9660_dir} ${source}
++
+ rm -rf ${iso9660_dir}
+ 
+ rm -f ${embed_img}
+
+--========GMX88111274347833133980--
 
