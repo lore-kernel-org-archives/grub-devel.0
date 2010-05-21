@@ -1,55 +1,54 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OFWpi-0004Q2-Q3
-	for mharc-grub-devel@gnu.org; Fri, 21 May 2010 14:20:30 -0400
-Received: from [140.186.70.92] (port=47361 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OFWpf-0004Mp-9t
-	for grub-devel@gnu.org; Fri, 21 May 2010 14:20:28 -0400
+	id 1OFbvn-0002NO-Qz
+	for mharc-grub-devel@gnu.org; Fri, 21 May 2010 19:47:07 -0400
+Received: from [140.186.70.92] (port=50212 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OFbvl-0002LZ-4t
+	for grub-devel@gnu.org; Fri, 21 May 2010 19:47:06 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1OFWpc-0004q5-UM
-	for grub-devel@gnu.org; Fri, 21 May 2010 14:20:26 -0400
-Received: from mail-ew0-f216.google.com ([209.85.219.216]:58445)
+	(envelope-from <starous@volny.cz>) id 1OFbvj-00005s-0I
+	for grub-devel@gnu.org; Fri, 21 May 2010 19:47:04 -0400
+Received: from smtp-out4.iol.cz ([194.228.2.92]:48987)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1OFWpb-0004pq-Qh
-	for grub-devel@gnu.org; Fri, 21 May 2010 14:20:24 -0400
-Received: by ewy8 with SMTP id 8so279817ewy.8
-	for <grub-devel@gnu.org>; Fri, 21 May 2010 11:20:23 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:x-enigmail-version:content-type;
-	bh=7zl8UOglAr32JwqkfNV75cdF54W7dTXbW/273iI0vc4=;
-	b=FgdVwgeCJiP4xFIqjFD6e+B9+BVcG/MgJuzrDXcYdFzsrHtaG5AD5ylYgCWEjj87vN
-	u1vJVifyUyS0hnZ7lVZwqHmsRRXQS0pHwQGAUBsH1QRrYpjUWShb3r5rr/kUK8Ibr88q
-	Dk3mXfn9oekhqw3jhXQmSi0+Bf4Z6OGVmMeYw=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=uePR/BzzCmLggUXvn3XOYIv7djXkiiRqMcejqUSDA2sFEEAlBUbUACpWoA1ZAk86Mv
-	WzeWLhaf8o7dI2MOz2+JNYSVKZQ2s6oOa+YeQ3zskG3V/iYEUhtp8ixFweXABS9SKN/Y
-	PQg3GSgqb7RMuy601d9UclEK55RcD8kvPt8bg=
-Received: by 10.213.68.193 with SMTP id w1mr719818ebi.92.1274466022858;
-	Fri, 21 May 2010 11:20:22 -0700 (PDT)
-Received: from debian.bg45.phnet (gprs29.swisscom-mobile.ch [193.247.250.29])
-	by mx.google.com with ESMTPS id 14sm615027ewy.10.2010.05.21.11.20.21
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Fri, 21 May 2010 11:20:22 -0700 (PDT)
-Message-ID: <4BF6CED4.1060706@gmail.com>
-Date: Fri, 21 May 2010 20:20:04 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
-MIME-Version: 1.0
+	(envelope-from <starous@volny.cz>) id 1OFbvi-00005R-NX
+	for grub-devel@gnu.org; Fri, 21 May 2010 19:47:02 -0400
+Received: from antivir6.iol.cz (unknown [192.168.30.215])
+	by smtp-out4.iol.cz (Postfix) with ESMTP id 8B568CE49E9
+	for <grub-devel@gnu.org>; Fri, 21 May 2010 23:46:59 +0000 (UTC)
+Received: from localhost (antivir6.iol.cz [127.0.0.1])
+	by antivir6.iol.cz (Postfix) with ESMTP id 78C0C720057
+	for <grub-devel@gnu.org>; Sat, 22 May 2010 01:46:59 +0200 (CEST)
+X-Virus-Scanned: amavisd-new at iol.cz
+Received: from antivir6.iol.cz ([127.0.0.1])
+	by localhost (antivir6.iol.cz [127.0.0.1]) (amavisd-new, port 10224)
+	with LMTP id 8rLVyNTZEAMD for <grub-devel@gnu.org>;
+	Sat, 22 May 2010 01:46:59 +0200 (CEST)
+Received: from port4.iol.cz (unknown [192.168.30.94])
+	by antivir6.iol.cz (Postfix) with ESMTP id 4FB2A720055
+	for <grub-devel@gnu.org>; Sat, 22 May 2010 01:46:59 +0200 (CEST)
+X-SBRS: None
+X-SBRS-none: None
+X-RECVLIST: MTA-OUT-IOL
+X-IronPort-Anti-Spam-Filtered: true
+X-IronPort-Anti-Spam-Result: AqkCACK49ktVRnXk/2dsb2JhbAAHhBPZeIJ2AYIbBA
+Received: from 228.117.broadband3.iol.cz (HELO [192.168.6.160])
+	([85.70.117.228])
+	by port4.iol.cz with ESMTP; 22 May 2010 01:46:59 +0200
+From: =?UTF-8?Q?Ale=C5=A1?= Nesrsta <starous@volny.cz>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <4BF65BB0.6010303@gmail.com>
-	<20100521105714.GD21862@riva.ucam.org>	<4BF67A58.5070702@gmail.com>
-	<20100521131653.GE21862@riva.ucam.org>
-In-Reply-To: <20100521131653.GE21862@riva.ucam.org>
-X-Enigmail-Version: 0.95.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig4E01C73A52FDE546257EE36B"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Option handling in grub-mkconfig
+In-Reply-To: <1271794445.4221.93.camel@pracovna>
+References: <1268605383.2839.26.camel@homenes1> <4BB657BB.60801@gmail.com>
+	<1270669741.2732.129.camel@homenes1> <4BBCED68.3080900@gmail.com>
+	<1270762038.2730.37.camel@homenes1>  <4BC892C3.3090507@gmail.com>
+	<1271794445.4221.93.camel@pracovna>
+Content-Type: text/plain
+Date: Sat, 22 May 2010 01:46:57 +0200
+Message-Id: <1274485618.18038.56.camel@pracovna>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.3.1 
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6, seldom 2.4 (older,
+	4)
+Subject: Re: [Patch] [bug #26237] multiple problems with usb devices
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -62,53 +61,76 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 21 May 2010 18:20:28 -0000
+X-List-Received-Date: Fri, 21 May 2010 23:47:06 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig4E01C73A52FDE546257EE36B
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Hi Vladimir,
 
-Colin Watson wrote:
-> On Fri, May 21, 2010 at 02:19:36PM +0200, Gr=C3=A9goire Sutre wrote:
->  =20
->> Thanks for the patch, it works fine.  I'm just wondering: Is keeping
->> `-o' worth the extra complication?
->>    =20
->
-> I think so.  It's probably stuck in a number of people's heads by now.
->
-> If we want to simplify things, we should use something like getopt(1) a=
-s
-> I think I proposed a while back, although that's not entirely without
-> its problems.
-What are the problems with getopt? Cross-vendor compatibility? Can it be
-alleviated the gnulib way?
->   TBH I don't think the complication here is a big deal;
-> it's just one option and it doesn't change often.
->
->  =20
+I have some news - I made extensive testing and researching and I
+discovered some things related to OHCI and generally to USB MS or USB
+itself.
 
+I tried to fix them and it looks like I was probably successful in some
+cases:
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+- multiple LUNs related bug (meaning of value from device & coding into
+CBW)
+- bulk transport toggling related bug - on devices with endpoints with
+the same "low" nuber (e.g. 01 & 81)
+- bug related to devices with max. packet size for control pipe 0 lower
+than 64
+- problem with one kind of OHCI BIOS legacy support maybe solved
+- another bug - some devices hangs because of Bulk-only Mass Storage
+Reset used during opening when it is not expected by device
+- my OHCI done-head loop should not hang anymore - timeout was added
+- "ls" should not hang anymore on USB MS device with not ready unit -
+timeout was added in SCSI open unit ready loop
+- experimentally added support for another subclasses of USB MS devices
+(as all are SCSI based - it possibly should work, at least it is working
+with one my device with subclass SFF-8070i - but I don't have another
+devices to test)
 
+In fact, all my USB MS devices are working now with grub2 with exception
+of one camera which have not Bulk-Only but CBI protocol.
 
+What I was not solved till now:
+- Some devices are not working on UHCI
+- If I connect some device and load uhci module, I cannot connect
+another device without rebooting. On OHCI it is possible without
+rebooting in this sequence:
+	rmmod usbms
+	rmmod ohci
+	(unplug old device and plug new one)
+	insmod ohci
+	insmod usbms
+- It looks like my OHCI is not properly reporting STALL state of pipe -
+it is probably reason why done-head loop hanged if some problem happened
+in communication.
 
---------------enig4E01C73A52FDE546257EE36B
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+I want to prepare patch and send it here but I cannot get actual bzr
+code. I would want have it at least because grub_memalign problem is not
+solved in last grub version wich I have (1.98) and I have to solve it by
+some workarounds (maybe it is also reason why UHCI does not work
+properly on my computer, I did not any workaround in its code yet).
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
+I cannot get actual bzr code because of this error:
+$ bzr get http://bzr.savannah.gnu.org/r/grub
+bzr: ERROR: Not a branch:
+"http://bzr.savannah.gnu.org/r/grub/.bzr/branch/".
 
-iF4EAREKAAYFAkv2ztQACgkQNak7dOguQglLaAD/WuWBUqgCslHShKejyD2zJ3Rg
-i20pWhqfJoTW+TjjqtsA/0b0mN9qyBoYmuXTz55cBYv5Oazzhedz60tXmi5tg4x3
-=oPhc
------END PGP SIGNATURE-----
+I tried to found some advice in man bzr and forums but I was not
+successful. It looks like problem is that there is really not existing
+folder ".../r/.bzr/branch" (I found "branch-lock" and "repository" only)
+- should I use some another address or some option ?
+Do You have some experiences with such problem ?
+Could You put me in right direction...?
 
---------------enig4E01C73A52FDE546257EE36B--
+(I tried to download CVS source code - it works - but it looks outdated.
+I also tried register ssh public code and made access via ssh to
+sftp://starous@bzr.savannah.gnu.org/srv/bzr/grub - but I cannot login,
+there is ssh debug message that it is not possible to find
+authentication method...)
+
+Best regards
+Ales
+
 
