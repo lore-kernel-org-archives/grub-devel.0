@@ -1,52 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OFNsW-0008I0-L7
-	for mharc-grub-devel@gnu.org; Fri, 21 May 2010 04:46:48 -0400
-Received: from [140.186.70.92] (port=58092 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OFNsS-0008Hj-DU
-	for grub-devel@gnu.org; Fri, 21 May 2010 04:46:45 -0400
+	id 1OFPAG-0007TO-Bj
+	for mharc-grub-devel@gnu.org; Fri, 21 May 2010 06:09:12 -0400
+Received: from [140.186.70.92] (port=40091 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OFPAB-0007Rw-Gg
+	for grub-devel@gnu.org; Fri, 21 May 2010 06:09:09 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <gregoire.sutre@gmail.com>) id 1OFMC7-0003R0-Ei
-	for grub-devel@gnu.org; Fri, 21 May 2010 02:59:18 -0400
-Received: from mail-ww0-f41.google.com ([74.125.82.41]:35234)
+	(envelope-from <gregoire.sutre@gmail.com>) id 1OFPA9-0002OI-RK
+	for grub-devel@gnu.org; Fri, 21 May 2010 06:09:07 -0400
+Received: from mail-wy0-f169.google.com ([74.125.82.169]:64681)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <gregoire.sutre@gmail.com>) id 1OFMC5-0003Ou-85
-	for grub-devel@gnu.org; Fri, 21 May 2010 02:58:53 -0400
-Received: by wwi14 with SMTP id 14so477855wwi.0
-	for <grub-devel@gnu.org>; Thu, 20 May 2010 23:58:49 -0700 (PDT)
+	(envelope-from <gregoire.sutre@gmail.com>) id 1OFPA9-0002OA-N4
+	for grub-devel@gnu.org; Fri, 21 May 2010 06:09:05 -0400
+Received: by wyb32 with SMTP id 32so317674wyb.0
+	for <grub-devel@gnu.org>; Fri, 21 May 2010 03:09:05 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=N8/U+mISb52Ptuc4445eX6opdShIicPnW5QDUiSCTyw=;
-	b=BzHKbMjQvWzovkMaW1g/p1PNktHF64ItJdG8XLY6pNCvo2cejwWbT8F+5v+zj0wjUJ
-	vaTldUdVw/7UcK8/NwaOKExx5qMDBxh4XQ0AyNsS/qVLgTAZ8V42h9aZRS2oopMP28oW
-	QUYrS2a/bMUhBXMB8M7aMytO7EqdyVJLsFjzI=
+	:user-agent:mime-version:to:subject:content-type
+	:content-transfer-encoding;
+	bh=WqtuySaIKwGntNVQu4/1sL/j92Yt4zud+/RThG0XQnE=;
+	b=oAds8FiAlnMf32cD7EK0WX1qsc7dOpsl8YdgwtBZU2pqHuZYJ3jX31cposVboQlPpC
+	mkmFDTgG+NiaHMTgbERj1wRL2VL0xCOtWYsEpm7cfCSNyodMPGMpsgPjYoSfpnCUiTHC
+	ozQqv4nMhkbgkolDRZEPhagWOsKIPMn6Db53o=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=CaytNMFUlzmNRp/rB9mtCOUNjuB+2vsuG2731kJZ2G4KY3zwmanlcmjuQHFMhet5/6
-	vVgCR8E3xgW4MFQYdke+fGSQnfM/kvkpFJpASxUrqK6hEcSRqfLzCtaVnV8W8AWoXQ11
-	jcfbru6JFKux3DFaUNDHDvBz3lVlow7jZEmRI=
-Received: by 10.227.138.134 with SMTP id a6mr1008598wbu.14.1274425129414;
-	Thu, 20 May 2010 23:58:49 -0700 (PDT)
-Received: from [192.168.1.108] (c2433-1-88-160-112-182.fbx.proxad.net
+	h=message-id:date:from:user-agent:mime-version:to:subject
+	:content-type:content-transfer-encoding;
+	b=L25uCsUHj8cl25l/aeZMc4J9LaKLTlEt/q7xbLNloi3NNiu+ZmE9/ROJQP9I49BB+z
+	9HKnEJeBsd10enPFVUL3L2xzbtMYZplKgTBTAxdTmA1wYDTH3g6Ft3yHMCSzcamGoOYM
+	UA/8Fgi9XH8ki1D5GdSoU3XUmF6z2wbQSzzlE=
+Received: by 10.227.152.212 with SMTP id h20mr1107700wbw.176.1274436544828;
+	Fri, 21 May 2010 03:09:04 -0700 (PDT)
+Received: from [192.168.1.50] (c2433-1-88-160-112-182.fbx.proxad.net
 	[88.160.112.182])
-	by mx.google.com with ESMTPS id h22sm5211172wbh.21.2010.05.20.23.58.48
+	by mx.google.com with ESMTPS id f8sm6260139wbe.11.2010.05.21.03.09.04
 	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Thu, 20 May 2010 23:58:48 -0700 (PDT)
-Message-ID: <4BF62F28.30009@gmail.com>
-Date: Fri, 21 May 2010 08:58:48 +0200
+	Fri, 21 May 2010 03:09:04 -0700 (PDT)
+Message-ID: <4BF65BB0.6010303@gmail.com>
+Date: Fri, 21 May 2010 12:08:48 +0200
 From: =?ISO-8859-1?Q?Gr=E9goire_Sutre?= <gregoire.sutre@gmail.com>
-User-Agent: Thunderbird 2.0.0.23 (X11/20091027)
+User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
+	rv:1.9.1.9) Gecko/20100411 Icedove/3.0.4
 MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <AANLkTinJBFqnIcHO7YKOMm-bWu0XoTxHlbIIp53AnAaK@mail.gmail.com>	<alpine.GSO.2.00.1005201644430.102552@oretfbsg.ybpny>	<AANLkTiltZllVpbQgBY281M0Jwuabl3EFbm23ycASIs5q@mail.gmail.com>	<alpine.GSO.2.00.1005201658470.102552@oretfbsg.ybpny>
-	<AANLkTil6-beDJLfR3nAQKM216vMZkaZiH9NjzAt2UEo0@mail.gmail.com>
-In-Reply-To: <AANLkTil6-beDJLfR3nAQKM216vMZkaZiH9NjzAt2UEo0@mail.gmail.com>
 Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: update-grub & Xen boot stanza generation
+Subject: Option handling in grub-mkconfig
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,21 +57,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 21 May 2010 08:46:46 -0000
+X-List-Received-Date: Fri, 21 May 2010 10:09:10 -0000
 
-Bruce Edge wrote:
+Hi,
 
-> I actually had the kernel arg=val repeated twice originally, but the 
-> xen-devel guys said to use dummy=dummy.
+The processing of option `-o' in grub-mkconfig only works when
+it is the first option.  The code is:
 
-Maybe the xen-devel guys meant the following grub command:
+# Check the arguments.
+for option in "$@"; do
+     case "$option" in
+[...]
+     -o)
+	shift
+	grub_cfg=$1
+	;;
+     --output=*)
+	grub_cfg=`echo "$option" | sed 's/--output=//'`
+	;;
 
-multiboot /boot/xen.gz dummy=dummy [other options]
 
-which will pass to xen the following multiboot-protocol command-line in
-the multiboot information structure:
+For instance:
 
-dummy=dummy [other options]
+grub-mkconfig -o /tmp/tata -o /tmp/titi
+rm: invalid option -- 'o'
+Try `rm --help' for more information.
+
+grub-mkconfig --output=/tmp/tata -o /tmp/titi
+rm: invalid option -- 'o'
+Try `rm --help' for more information.
+
+
+AFAICS, other scripts (grub-install, grub-mkrescue) only support the
+long option (--output=FILE).
+
+The simpler solution would be to get rid of `-o' in grub-mkconfig,
+but this would break some user/distribution scripts (e.g. Debian's
+update-grub).
+
+What do you think?
 
 Grégoire
 
