@@ -1,44 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OGamZ-0003ea-KU
-	for mharc-grub-devel@gnu.org; Mon, 24 May 2010 12:45:40 -0400
-Received: from [140.186.70.92] (port=52781 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OGamV-0003bm-C9
-	for grub-devel@gnu.org; Mon, 24 May 2010 12:45:36 -0400
+	id 1OGarz-00061U-CS
+	for mharc-grub-devel@gnu.org; Mon, 24 May 2010 12:51:15 -0400
+Received: from [140.186.70.92] (port=45445 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OGarv-0005x5-Df
+	for grub-devel@gnu.org; Mon, 24 May 2010 12:51:13 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <ml@isaac.cedarswampstudios.org>) id 1OGamT-0004pe-2Q
-	for grub-devel@gnu.org; Mon, 24 May 2010 12:45:35 -0400
-Received: from babylon.hostgo.com ([65.19.169.34]:57612)
+	(envelope-from <cpghost@cordula.ws>) id 1OGarj-0005Xq-Vo
+	for grub-devel@gnu.org; Mon, 24 May 2010 12:51:03 -0400
+Received: from mail-ww0-f41.google.com ([74.125.82.41]:52803)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <ml@isaac.cedarswampstudios.org>) id 1OGamS-0004p0-Ty
-	for grub-devel@gnu.org; Mon, 24 May 2010 12:45:33 -0400
-Received: from 71-10-224-192.dhcp.oxfr.ma.charter.com ([71.10.224.192]
-	helo=[192.168.1.102])
-	by babylon.hostgo.com with esmtpsa (TLSv1:AES256-SHA:256) (Exim 4.69)
-	(envelope-from <ml@isaac.cedarswampstudios.org>)
-	id 1OGamM-0002EE-8J; Mon, 24 May 2010 12:45:26 -0400
-Message-ID: <4BFAAD24.2090102@isaac.cedarswampstudios.org>
-Date: Mon, 24 May 2010 12:45:24 -0400
-From: Isaac Dupree <ml@isaac.cedarswampstudios.org>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.1.9) Gecko/20100330 Shredder/3.0.4
+	(envelope-from <cpghost@cordula.ws>) id 1OGarj-0005XO-Rj
+	for grub-devel@gnu.org; Mon, 24 May 2010 12:50:59 -0400
+Received: by wwi14 with SMTP id 14so2776054wwi.0
+	for <grub-devel@gnu.org>; Mon, 24 May 2010 09:50:57 -0700 (PDT)
 MIME-Version: 1.0
+Received: by 10.216.159.8 with SMTP id r8mr3810793wek.198.1274719854499; Mon, 
+	24 May 2010 09:50:54 -0700 (PDT)
+Received: by 10.216.28.209 with HTTP; Mon, 24 May 2010 09:50:53 -0700 (PDT)
+X-Originating-IP: [93.203.38.95]
+In-Reply-To: <4BF9CEB4.40502@gmail.com>
+References: <AANLkTikUe1KfFG2RPDESO4gyQksic6bpZGRL-b5SqjmJ@mail.gmail.com>
+	<4BF42759.1010503@gmail.com>
+	<AANLkTilM_rdrTmH_NP-TZYGX2vrtnc4XSQ-zse_sKffd@mail.gmail.com>
+	<AANLkTik2lzjb6fSQtQxKLT74tZT29E8ED5xf3fwK6wyA@mail.gmail.com>
+	<4BF43302.6080106@gmail.com>
+	<AANLkTikfVzzQnIUyOKr6SqAuanrDSB_uoHV-3aWLBz8e@mail.gmail.com>
+	<4BF43A0A.80801@gmail.com> <4BF8FA66.5060702@gmail.com>
+	<AANLkTimP8a1A5Q6gso-0se9QKXg12umFDQQGhsZGUXfZ@mail.gmail.com>
+	<4BF9CEB4.40502@gmail.com>
+Date: Mon, 24 May 2010 18:50:53 +0200
+Message-ID: <AANLkTinku7g0kMhF0uTl4towftMcH1iGoopta7bAkkT7@mail.gmail.com>
+From: "C. P. Ghost" <cpghost@cordula.ws>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <AANLkTinJBFqnIcHO7YKOMm-bWu0XoTxHlbIIp53AnAaK@mail.gmail.com>	<4BF5CB75.20101@gmail.com>	<AANLkTinAUJcvAdvzZQNpvRAVDUkEf_PMyZe3EGFVqeyH@mail.gmail.com>	<4BF5D564.6090701@gmail.com>
-	<cone.1274676537.299695.12334.1000@toolshiner.phx1.kidfixit.com>
-In-Reply-To: <cone.1274676537.299695.12334.1000@toolshiner.phx1.kidfixit.com>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse,
-	please include it with any abuse report
-X-AntiAbuse: Primary Hostname - babylon.hostgo.com
-X-AntiAbuse: Original Domain - gnu.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - isaac.cedarswampstudios.org
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4-2.6
-Subject: Re: update-grub & Xen boot stanza generation
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: Are BSD partitions not supported?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,25 +48,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 24 May 2010 16:45:37 -0000
+X-List-Received-Date: Mon, 24 May 2010 16:51:14 -0000
 
-On 05/24/10 00:48, Joey Korkames wrote:
->>>  This is aready worked on but the problem is that it generates too much
->>> entries. If you have 5 different versions of hypervisor and 10
->>> different
->>> kernels you have 100 entries.
->>>
->>>
->>> What if I add a max_entries option. Say, don't generate more than 4
->>> stanzas total. Although I suppose then I need to go through and pick
->>> the most recent kernel and hypervisor versions.
->>>
->> It feels like a kludgy solution
+2010/5/24 Gr=E9goire Sutre <gregoire.sutre@gmail.com>:
+> On 05/23/2010 05:44 PM, C. P. Ghost wrote:
+>
+>> With bsdlabel_v3.diff, and the image I've posted here, I get dropped
+>> into grub_rescue. This breaks Vladimir's second patch on FreeBSD.
+>> :-(
+>
+> Thanks for testing the patch. =A0But I honestly don't understand why it
+> does not work on your system.
+>
+> I could reproduce the problem with trunk on your image by installing
+> grub (trunk) on a USB key and by running:
+>
+> qemu -hda /dev/sdf -hdb /mnt/exchange/bsddisk.img
+> grub> insmod part_bsd
+> grub> ls (hd1,msdos2,bsd1)
+> =A0 =A0 =A0 =A0Partition hd1,msdos2,bsd1: Unknown filesystem
+>
+>
+> However, if I build the patched version (with bsdlabel_v3.diff) and
+> re-install grub on the USB key, I get:
+>
+> qemu -hda /dev/sdf -hdb /mnt/exchange/bsddisk.img
+> grub> insmod part_bsd
+> grub> ls (hd1,msdos2,bsd1)
+> =A0 =A0 =A0 =A0Partition hd1,msdos2,bsd1: Filesystem type ufs2 - Last
+> modification time
+> =A02010-05-20 16:11:12 Thursday, UUID 4bf55bb9a21a9565
+> grub> ls (hd1,msdos2,bsd1)/
+> README boot/
+> grub> cat (hd1,msdos2,bsd1)/README
+> This file is on a UFS2 filesystem.
 
-It seems like the non-kludgy setup (while avoiding quadratic menu sizes) 
-would be one in which, in one menu you pick which Xen hypervisor, and in 
-the next menu you pick which Xen kernel. Is that feasible to implement? 
-useful?
+That's very strange...
 
--Isaac
+I'm away from my test machine right now, but I'll provide
+a diskimage with the v3 patch later, as soon as I can.
+
+I don't think it's related to me using md(4) devices instead
+of USB keys, but there's the slight possibility that it may
+be the cause (?). I'll also test both v2 and v3 images on a
+USB key as well with real hardware to see if it matters.
+
+Thanks,
+-cpghost.
+
+--=20
+Cordula's Web. http://www.cordula.ws/
 
