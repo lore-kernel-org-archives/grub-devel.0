@@ -1,41 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OH8HY-0001IM-5V
-	for mharc-grub-devel@gnu.org; Wed, 26 May 2010 00:31:52 -0400
-Received: from [140.186.70.92] (port=57662 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OH8HS-0001GT-H2
-	for grub-devel@gnu.org; Wed, 26 May 2010 00:31:49 -0400
+	id 1OH9ra-0001Yn-8f
+	for mharc-grub-devel@gnu.org; Wed, 26 May 2010 02:13:10 -0400
+Received: from [140.186.70.92] (port=51780 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OH9rR-0001W3-LP
+	for grub-devel@gnu.org; Wed, 26 May 2010 02:13:03 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <bvk.groups@gmail.com>) id 1OH8HO-0008FY-RB
-	for grub-devel@gnu.org; Wed, 26 May 2010 00:31:43 -0400
-Received: from mail-vw0-f41.google.com ([209.85.212.41]:54159)
+	(envelope-from <matthew.003@me.com>) id 1OH9rQ-00058A-J7
+	for grub-devel@gnu.org; Wed, 26 May 2010 02:13:01 -0400
+Received: from asmtpout025.mac.com ([17.148.16.100]:40342)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <bvk.groups@gmail.com>) id 1OH8HO-0008F9-OW
-	for grub-devel@gnu.org; Wed, 26 May 2010 00:31:42 -0400
-Received: by vws13 with SMTP id 13so175075vws.0
-	for <grub-devel@gnu.org>; Tue, 25 May 2010 21:31:40 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:received:date:message-id
-	:subject:from:to:content-type;
-	bh=1jA+IuBSlh6kkQCGrqqUiFuCI548GIijCYTREOQ8x6M=;
-	b=YylKI3RDfo7Qref28PiOse84FMN0dziy7coZL0Z0TedsFNV0T7kY2h5Va3vZ2aOIr5
-	PXp9+/W4ojCwwd69l4zz2GxNyrFcZzoYCM5R1YrdHBYD/cQCpjqeb2U7Nf+QPvwL5v++
-	qQ7cji4jBS9SWcOB4m9W+b7ikuAZHTQTjVN1c=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:date:message-id:subject:from:to:content-type;
-	b=SEDZ+G6oSm+SF9wHnGWaIYtugqe5G5sxT3JKtGsywMI6dxFQvWhnlD3gbDEPkgSe/3
-	bt48R31wvHEp38GDoslLotyMbgMVlVn9Na7IYOLVqJfkRP24bsz2F2q4OHcQtP5zUJMb
-	vVGp6JnFPb5oFGBqCr4rlQmeVHRXLXaltOobw=
-MIME-Version: 1.0
-Received: by 10.220.59.74 with SMTP id k10mr4301205vch.259.1274848298774; Tue, 
-	25 May 2010 21:31:38 -0700 (PDT)
-Received: by 10.220.108.129 with HTTP; Tue, 25 May 2010 21:31:38 -0700 (PDT)
-Date: Wed, 26 May 2010 10:01:38 +0530
-Message-ID: <AANLkTilbiqmlTCF7H1qnD5UFSPZbDQx9hSUh3V0DNjIG@mail.gmail.com>
-From: BVK Chaitanya <bvk.groups@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary=0023543a2a80fdb241048777bf0f
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: [PATCH] Mainline build fixes for emu platform
+	(envelope-from <matthew.003@me.com>) id 1OH9rQ-00057D-Dj
+	for grub-devel@gnu.org; Wed, 26 May 2010 02:13:00 -0400
+MIME-version: 1.0
+Content-transfer-encoding: 7BIT
+Content-type: text/plain; charset=us-ascii
+Received: from [192.168.0.102]
+	(d199-126-224-116.abhsia.telus.net [199.126.224.116])
+	by asmtp025.mac.com (Sun Java(tm) System Messaging Server 6.3-8.01
+	(built Dec
+	16 2008; 32bit)) with ESMTPSA id <0L30008YHJXEEG80@asmtp025.mac.com> for
+	grub-devel@gnu.org; Tue, 25 May 2010 23:12:53 -0700 (PDT)
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 spamscore=0
+	ipscore=0 phishscore=0 bulkscore=0 adultscore=0 classifier=spam
+	adjust=0
+	reason=mlx engine=6.0.2-1004200000 definitions=main-1005250224
+X-Proofpoint-Virus-Version: vendor=fsecure
+	engine=1.12.8161:2.4.5,1.2.40,4.0.166
+	definitions=2010-05-26_01:2010-02-06, 2010-05-25,
+	2010-05-25 signatures=0
+From: Matthew Ratzke <matthew.003@me.com>
+Date: Wed, 26 May 2010 00:11:35 -0600
+Message-id: <BDD7E8A4-023D-4C7D-85BD-3331B67C41F6@me.com>
+To: grub-devel@gnu.org
+X-Mailer: Apple Mail (2.1078)
+X-detected-operating-system: by eggs.gnu.org: Solaris 10 (1203?)
+Subject: Grub 1.98 will not compile on any system.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,60 +47,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 26 May 2010 04:31:50 -0000
+X-List-Received-Date: Wed, 26 May 2010 06:13:06 -0000
 
---0023543a2a80fdb241048777bf0f
-Content-Type: text/plain; charset=ISO-8859-1
+I have attempted to compile grub2 version 1.98 on fedora 13, ubuntu 10.04 and Mac OS X.
 
-Hi,
+I always seem to get the same errors:
 
+./autogen.sh :
 
-Attached patch fixes mainline build failures for emu platform on
-sparc64-linux-gnu and freebsd platforms.  On freebsd GCC still reports
-some warnings, which can be suppressed using TARGET_CFLAGS=-Wno-error
-for now.  I will handle them later.
+AC_ARG_PROGRAM was called before AC_CANONICAL_TARGET
 
+C file isnt a module: dsa.c, rsa.c primegen.c, ecc.c, elgamal.c
 
--- 
-bvk.chaitanya
+./configure :
 
---0023543a2a80fdb241048777bf0f
-Content-Type: text/x-diff; charset=US-ASCII; name="emu-build-fixes.patch"
-Content-Disposition: attachment; filename="emu-build-fixes.patch"
-Content-Transfer-Encoding: base64
-X-Attachment-Id: f_g9nng5wq0
+checking for makeinfo... no <--- I cant seem to find a way to install this.
 
-PT09IG1vZGlmaWVkIGZpbGUgJ2NvbmYvYW55LWVtdS5ybWsnCi0tLSBjb25mL2FueS1lbXUucm1r
-CTIwMTAtMDUtMDYgMDM6MTU6MzkgKzAwMDAKKysrIGNvbmYvYW55LWVtdS5ybWsJMjAxMC0wNS0y
-NiAwNDoxNjoyOSArMDAwMApAQCAtMSw2ICsxLDggQEAKICMgLSotIG1ha2VmaWxlIC0qLQogCi1D
-T01NT05fQ0ZMQUdTICs9IC1ub3N0ZGluYyAtaXN5c3RlbSAkKHNoZWxsICQoVEFSR0VUX0NDKSAt
-cHJpbnQtZmlsZS1uYW1lPWluY2x1ZGUpCitpZmVxICgkKHRhcmdldF9jcHUpLCBzcGFyYzY0KQor
-Q09NTU9OX0xERkxBR1MgKz0gLW1uby1yZWxheAorZW5kaWYKIAoga2VybmVsX2ltZ19SRUxPQ0FU
-QUJMRSA9IHllcwogcGtnbGliX1BST0dSQU1TID0ga2VybmVsLmltZwpAQCAtNDUsNiArNDcsOSBA
-QAogZW5kaWYKIAogZ3J1Yl9lbXVfTERGTEFHUyA9ICQoTElCQ1VSU0VTKQoraWZlcSAoJCh0YXJn
-ZXRfY3B1KSwgc3BhcmM2NCkKK2dydWJfZW11X0xERkxBR1MgKz0gLW02NCAtbW5vLXJlbGF4Citl
-bmRpZgogCiBpZmVxICgkKGVuYWJsZV9ncnViX2VtdV91c2IpLCB5ZXMpCiBrZXJuZWxfaW1nX0hF
-QURFUlMgKz0gbGlidXNiLmgKCj09PSBtb2RpZmllZCBmaWxlICdpbmNsdWRlL2dydWIvY2FjaGUu
-aCcKLS0tIGluY2x1ZGUvZ3J1Yi9jYWNoZS5oCTIwMTAtMDItMDYgMjM6NTI6MzEgKzAwMDAKKysr
-IGluY2x1ZGUvZ3J1Yi9jYWNoZS5oCTIwMTAtMDUtMjYgMDM6NTU6MzUgKzAwMDAKQEAgLTIzLDcg
-KzIzLDggQEAKICNpbmNsdWRlIDxncnViL3N5bWJvbC5oPgogI2luY2x1ZGUgPGdydWIvdHlwZXMu
-aD4KIAotI2lmIGRlZmluZWQgKF9faTM4Nl9fKSB8fCBkZWZpbmVkIChfX3g4Nl82NF9fKQorI2lm
-IGRlZmluZWQgKF9faTM4Nl9fKSB8fCBkZWZpbmVkIChfX3g4Nl82NF9fKSB8fCBcCisgIChkZWZp
-bmVkIChHUlVCX01BQ0hJTkVfRU1VKSAmJiBHUlVCX01BQ0hJTkVfRU1VKQogc3RhdGljIGlubGlu
-ZSB2b2lkCiBncnViX2FyY2hfc3luY19jYWNoZXMgKHZvaWQgKmFkZHJlc3MgX19hdHRyaWJ1dGVf
-XyAoKHVudXNlZCkpLAogCQkgICAgICAgZ3J1Yl9zaXplX3QgbGVuIF9fYXR0cmlidXRlX18gKCh1
-bnVzZWQpKSkKCj09PSBtb2RpZmllZCBmaWxlICdpbmNsdWRlL2dydWIvZW11L21pc2MuaCcKLS0t
-IGluY2x1ZGUvZ3J1Yi9lbXUvbWlzYy5oCTIwMTAtMDUtMDYgMDM6MTU6MzkgKzAwMDAKKysrIGlu
-Y2x1ZGUvZ3J1Yi9lbXUvbWlzYy5oCTIwMTAtMDUtMjYgMDM6Mzk6MTUgKzAwMDAKQEAgLTQ2LDUg
-KzQ2LDYgQEAKICNlbmRpZgogCiBjaGFyICogRVhQT1JUX0ZVTkMoeGFzcHJpbnRmKSAoY29uc3Qg
-Y2hhciAqZm10LCAuLi4pOworY2hhciAqIGNhbm9uaWNhbGl6ZV9maWxlX25hbWUgKGNvbnN0IGNo
-YXIgKnBhdGgpOwogCiAjZW5kaWYgLyogR1JVQl9FTVVfTUlTQ19IICovCgo9PT0gbW9kaWZpZWQg
-ZmlsZSAndXRpbC9taXNjLmMnCi0tLSB1dGlsL21pc2MuYwkyMDEwLTA1LTIwIDIyOjE2OjEwICsw
-MDAwCisrKyB1dGlsL21pc2MuYwkyMDEwLTA1LTI2IDAzOjE4OjEyICswMDAwCkBAIC0yMTQsMTQg
-KzIxNCw2IEBACiAKICNlbmRpZgogCi0jaWYgIShkZWZpbmVkIChfX2kzODZfXykgfHwgZGVmaW5l
-ZCAoX194ODZfNjRfXykpICYmIEdSVUJfTk9fTU9EVUxFUwotdm9pZAotZ3J1Yl9hcmNoX3N5bmNf
-Y2FjaGVzICh2b2lkICphZGRyZXNzIF9fYXR0cmlidXRlX18gKCh1bnVzZWQpKSwKLQkJICAgICAg
-IGdydWJfc2l6ZV90IGxlbiBfX2F0dHJpYnV0ZV9fICgodW51c2VkKSkpCi17Ci19Ci0jZW5kaWYK
-LQogI2lmZGVmIF9fTUlOR1czMl9fCiAKIHZvaWQgc3luYyAodm9pZCkKCg==
---0023543a2a80fdb241048777bf0f--
+minix/config.h is missing
+
+CFPreferencesCopyAppValue.... no
+CFLocaleCopyCurrent... no
+
+sys/mkdev.h is missing
+and a whole bunch of other header files are missing
+
+can anyone help me or send me a generic 1.98 pre-compiled?
+
 
