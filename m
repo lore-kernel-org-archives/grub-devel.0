@@ -1,48 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OI4Oz-0004tk-5M
-	for mharc-grub-devel@gnu.org; Fri, 28 May 2010 14:35:25 -0400
-Received: from [140.186.70.92] (port=40935 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OI4OP-0004dz-6n
-	for grub-devel@gnu.org; Fri, 28 May 2010 14:35:21 -0400
+	id 1OI5PQ-0002rU-32
+	for mharc-grub-devel@gnu.org; Fri, 28 May 2010 15:39:56 -0400
+Received: from [140.186.70.92] (port=40336 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OI5PN-0002qC-Qo
+	for grub-devel@gnu.org; Fri, 28 May 2010 15:39:54 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <bakshi12@gmail.com>) id 1OI4OF-0008G1-Sf
-	for grub-devel@gnu.org; Fri, 28 May 2010 14:34:40 -0400
-Received: from mail-pv0-f169.google.com ([74.125.83.169]:53716)
+	(envelope-from <phcoder@gmail.com>) id 1OI5PM-0000ym-Qs
+	for grub-devel@gnu.org; Fri, 28 May 2010 15:39:53 -0400
+Received: from mail-fx0-f41.google.com ([209.85.161.41]:44498)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <bakshi12@gmail.com>) id 1OI4OF-0008Fg-O9
-	for grub-devel@gnu.org; Fri, 28 May 2010 14:34:39 -0400
-Received: by pvc21 with SMTP id 21so1471956pvc.0
-	for <grub-devel@gnu.org>; Fri, 28 May 2010 11:34:37 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1OI5PM-0000yb-Ha
+	for grub-devel@gnu.org; Fri, 28 May 2010 15:39:52 -0400
+Received: by fxm11 with SMTP id 11so1375601fxm.0
+	for <grub-devel@gnu.org>; Fri, 28 May 2010 12:39:51 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:date:from:to:subject
-	:message-id:x-mailer:mime-version:content-type
-	:content-transfer-encoding;
-	bh=0k1ds9DJmd7yWnZaswTj3DeY58GmiygBmNjmtsXk7zw=;
-	b=xBPoDQm42oiK2uSYZAbz8gKlpTlElpneW/tbWgmlM08zuymcLc7OmPy0LWTEFUn0N2
-	Th50srJbjLRiCU4m9iYbcL+YA20jInPChKwic5meqO8SZhWyNHd1tNIwyqkcA1IunJ5J
-	nl40vzwHKFT+PSoBLcWuoE/qWBr/IsyB5/LOg=
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:x-enigmail-version:content-type;
+	bh=cqdutPT/ZzMXXW/bJ/+yP4mVGXx/RvUa00qTGJweMSU=;
+	b=ae3uWEAIRBRqaxxzJu8Rznq4jehnNfm+GUDARW5fO3XXAmlR1GVWJDosfLp9bMK05c
+	HviO3AsCX1VK6+E1wp1opsM8uiJFDcdRpAaFyHdl0n9nnmXqScqxBevCZdgsvYweoGmz
+	43nCa+FnYeE8aun3Fw/J//fk5qmjb55sl9QGk=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=date:from:to:subject:message-id:x-mailer:mime-version:content-type
-	:content-transfer-encoding;
-	b=d+rgG2DAZ4b5l4rPuOQFsVDJsr+RbkCXgWUbehcx1MHfJUWxH8fNTfv9xbAyxonn8g
-	9u0XcypPnT2Twsr4AsYgO05hK5TsuIx5lhrhX6pGFjznMWn9RuJdV8MqQT/MdYoQhYgO
-	FUsRIMY33Kagv7eP9XBcfY+f0B24f+tL0FI4w=
-Received: by 10.115.144.3 with SMTP id w3mr592492wan.7.1275071677714;
-	Fri, 28 May 2010 11:34:37 -0700 (PDT)
-Received: from shiva.selfip.org ([113.21.77.61])
-	by mx.google.com with ESMTPS id b6sm21631347wam.21.2010.05.28.11.34.36
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	b=J1xIa7qtLnJE5kOdMljgiJ8e6ItAYTnBOefsfaDhD5b+Aui4gTJB1YM3xmViUYNU7s
+	QklpWFyOns9dOP4GFG9hFMLre8n07UrGCiwGZMmYeSfa3sMLrB/QgMEIwN+Cafkod1pt
+	fXNTc/Kc6fcsqmz/VmHyuA7zFbFxyRynxxVEM=
+Received: by 10.223.23.67 with SMTP id q3mr854000fab.59.1275075589962;
+	Fri, 28 May 2010 12:39:49 -0700 (PDT)
+Received: from debian.bg45.phnet ([81.62.101.162])
+	by mx.google.com with ESMTPS id r12sm13231644fah.8.2010.05.28.12.39.48
 	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Fri, 28 May 2010 11:34:37 -0700 (PDT)
-Date: Sat, 29 May 2010 00:04:29 +0530
-From: "J. Bakshi" <bakshi12@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20100529000429.54631190@shiva.selfip.org>
-X-Mailer: Claws Mail 3.7.6 (GTK+ 2.20.1; i486-pc-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+	Fri, 28 May 2010 12:39:49 -0700 (PDT)
+Message-ID: <4C001BFD.8090706@gmail.com>
+Date: Fri, 28 May 2010 21:39:41 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
+MIME-Version: 1.0
+To: The development of GNU GRUB <grub-devel@gnu.org>
+References: <20100529000429.54631190@shiva.selfip.org>
+In-Reply-To: <20100529000429.54631190@shiva.selfip.org>
+X-Enigmail-Version: 0.95.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig3EAA4928FD5E52BFA586DEC6"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: error : file name required
+Subject: Re: error : file name required
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,37 +60,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 28 May 2010 18:35:22 -0000
+X-List-Received-Date: Fri, 28 May 2010 19:39:54 -0000
 
-Dear list,
-
-I have already have a pendrive with grub installed ( 1.96 ) with
-different linux distro like puppy, backtrack etc... as well as memtest,dban, 
-hdt and so on. I am trying to boot the debain iso image with grub
-loopback facility. So I have placed the iso in my pen drive ( which has two partitions) and added the following in the grub.cfg 
-
-`````````````````````````````
-menuentry "debian-testing-amd64-netinst.iso" {
-set root=(hd0,2)
-loopback /debian-testing-amd64-netinst.iso
-linux (loop)/install.amd/vmlinuz vga=normal --
-initrd (loop)/install.amd/initrd.gz
-}
-````````````````````````
-
-I confirm that I have already tested the iso image through "mount -o
-loop" about the presence of install.amd/vmlinuz and
-install.amd/initrd.gz
-
-But grub reports with this loopback iso as
-
-``````````````````````````````````
-error: file name required
-`````````````````````````````````````
-
-What file name grub is looking for ? Any clue ?
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig3EAA4928FD5E52BFA586DEC6
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
 
-Thanks 
+> ``````````````````````````````````
+> error: file name required
+> `````````````````````````````````````
+>
+> What file name grub is looking for ? Any clue ?
+>
+>  =20
+It's not the first time you misuse the list. This time the answer is
+"this is not an appropriate list. use hep-grub@gnu.org or IRC
+irc.freenode.net#grub"
 
+
+
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
+
+
+
+--------------enig3EAA4928FD5E52BFA586DEC6
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.10 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
+
+iF4EAREKAAYFAkwAHAMACgkQNak7dOguQgks5QEAu05QRmuu8hrb3XYK8DsqW0jc
+Ym3gwfSt73TqBGOpliEA/i3VDQ3ROIAozRf68jTU9OfT7F0NuC0W0yTxYoHWD/zZ
+=f6+d
+-----END PGP SIGNATURE-----
+
+--------------enig3EAA4928FD5E52BFA586DEC6--
 
