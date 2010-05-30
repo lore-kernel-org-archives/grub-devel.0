@@ -1,55 +1,59 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OIljU-0001uw-O9
-	for mharc-grub-devel@gnu.org; Sun, 30 May 2010 12:51:28 -0400
-Received: from [140.186.70.92] (port=47476 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OIljP-0001tu-I5
-	for grub-devel@gnu.org; Sun, 30 May 2010 12:51:26 -0400
+	id 1OIr13-00027f-VV
+	for mharc-grub-devel@gnu.org; Sun, 30 May 2010 18:29:58 -0400
+Received: from [140.186.70.92] (port=39950 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OIqzQ-0001DT-5v
+	for grub-devel@gnu.org; Sun, 30 May 2010 18:29:54 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <starous@volny.cz>) id 1OIljM-0002ZE-Cx
-	for grub-devel@gnu.org; Sun, 30 May 2010 12:51:22 -0400
-Received: from smtp-out4.iol.cz ([194.228.2.92]:57857)
+	(envelope-from <phcoder@gmail.com>) id 1OIqxl-0007xX-0H
+	for grub-devel@gnu.org; Sun, 30 May 2010 18:26:36 -0400
+Received: from mail-fx0-f41.google.com ([209.85.161.41]:55541)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <starous@volny.cz>) id 1OIljL-0002Yn-Mw
-	for grub-devel@gnu.org; Sun, 30 May 2010 12:51:20 -0400
-Received: from antivir6.iol.cz (unknown [192.168.30.215])
-	by smtp-out4.iol.cz (Postfix) with ESMTP id 0AC58CE422F
-	for <grub-devel@gnu.org>; Sun, 30 May 2010 16:51:17 +0000 (UTC)
-Received: from localhost (antivir6.iol.cz [127.0.0.1])
-	by antivir6.iol.cz (Postfix) with ESMTP id EBF12720058
-	for <grub-devel@gnu.org>; Sun, 30 May 2010 18:51:16 +0200 (CEST)
-X-Virus-Scanned: amavisd-new at iol.cz
-Received: from antivir6.iol.cz ([127.0.0.1])
-	by localhost (antivir6.iol.cz [127.0.0.1]) (amavisd-new, port 10224)
-	with LMTP id eLeJR0PNd6eP for <grub-devel@gnu.org>;
-	Sun, 30 May 2010 18:51:16 +0200 (CEST)
-Received: from port3.iol.cz (unknown [192.168.30.93])
-	by antivir6.iol.cz (Postfix) with ESMTP id B44EE720057
-	for <grub-devel@gnu.org>; Sun, 30 May 2010 18:51:16 +0200 (CEST)
-X-SBRS: None
-X-SBRS-none: None
-X-RECVLIST: MTA-OUT-IOL
-X-IronPort-Anti-Spam-Filtered: true
-X-IronPort-Anti-Spam-Result: Aq4BAI80AkxVRnXk/2dsb2JhbAAHgxCBAcl0j1mEK2sE
-Received: from 228.117.broadband3.iol.cz (HELO [192.168.6.160])
-	([85.70.117.228])
-	by port3.iol.cz with ESMTP; 30 May 2010 18:51:15 +0200
-From: =?UTF-8?Q?Ale=C5=A1?= Nesrsta <starous@volny.cz>
+	(envelope-from <phcoder@gmail.com>) id 1OIqxk-0007xK-F6
+	for grub-devel@gnu.org; Sun, 30 May 2010 18:26:32 -0400
+Received: by fxm11 with SMTP id 11so2537551fxm.0
+	for <grub-devel@gnu.org>; Sun, 30 May 2010 15:26:30 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:x-enigmail-version:content-type;
+	bh=3hzxL3QNJUvYZg3eKoyv30npnrt6I692RFWN9xkypzs=;
+	b=QspiXrMLnIC3B5hpNIpp+uApTibu8ubzWcIsWFHxaq9UG5QjSNDy6Ja3ycZ2n54qTg
+	xIXshiI1hqEGKCJB0dYRmYO+0iNNq+uqcRNbQIZlQgWbk8lmthcdNlp9pERn4EJJdy7v
+	GiyrbLlR0GmbNPcTnFMzClVgufsp+LlJWEdIs=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	b=NA4tcS0NPh4PrVBnbHQJgyfuTvxNmwUzklN4QDXPZXxGCHo990nBchB2jmxSMKl19D
+	2trB8zeTjqjjwB5FmdoAO2WE9iHHCg1IhK4HQczKU2D5MPl6k+HLzEKkTOc0ow7RqfkX
+	vIbNoNvPGh0zkZfQo/3F0S1oJgP5UqQJ5z0J4=
+Received: by 10.223.45.22 with SMTP id c22mr4361436faf.107.1275258390507;
+	Sun, 30 May 2010 15:26:30 -0700 (PDT)
+Received: from debian.bg45.phnet (169-205.2-85.cust.bluewin.ch [85.2.205.169])
+	by mx.google.com with ESMTPS id 13sm34096188fad.7.2010.05.30.15.26.25
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Sun, 30 May 2010 15:26:28 -0700 (PDT)
+Message-ID: <4C02E60A.3060407@gmail.com>
+Date: Mon, 31 May 2010 00:26:18 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
+MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-In-Reply-To: <1274813892.18826.36.camel@pracovna>
-References: <1268605383.2839.26.camel@homenes1> <4BB657BB.60801@gmail.com>
-	<1270669741.2732.129.camel@homenes1> <4BBCED68.3080900@gmail.com>
-	<1270762038.2730.37.camel@homenes1> <4BC892C3.3090507@gmail.com>
-	<1271794445.4221.93.camel@pracovna>	<1274485618.18038.56.camel@pracovna>
-	<4BF86523.4090509@gmail.com> <1274610426.5231.67.camel@pracovna>
-	<4BF93F58.3080307@gmail.com> <1274634978.6742.13.camel@pracovna>
-	<4BF9839A.2030704@gmail.com>  <1274813892.18826.36.camel@pracovna>
-Content-Type: multipart/mixed; boundary="=-gGyHnhUSNfEAIpSW4BAR"
-Date: Sun, 30 May 2010 18:51:14 +0200
-Message-Id: <1275238274.6704.21.camel@pracovna>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6, seldom 2.4 (older,
-	4)
+References: <1268605383.2839.26.camel@homenes1>
+	<4BB657BB.60801@gmail.com>	<1270669741.2732.129.camel@homenes1>
+	<4BBCED68.3080900@gmail.com>	<1270762038.2730.37.camel@homenes1>
+	<4BC892C3.3090507@gmail.com>	<1271794445.4221.93.camel@pracovna>	<1274485618.18038.56.camel@pracovna>	<4BF86523.4090509@gmail.com>
+	<1274610426.5231.67.camel@pracovna>	<4BF93F58.3080307@gmail.com>
+	<1274634978.6742.13.camel@pracovna>	<4BF9839A.2030704@gmail.com>
+	<1274813892.18826.36.camel@pracovna>
+	<1275238274.6704.21.camel@pracovna>
+In-Reply-To: <1275238274.6704.21.camel@pracovna>
+X-Enigmail-Version: 0.95.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enigD4511BB636DE67993AC1D511"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: [Patch] [bug #26237] multiple problems with usb devices
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -63,684 +67,1744 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 30 May 2010 16:51:26 -0000
+X-List-Received-Date: Sun, 30 May 2010 22:29:54 -0000
+
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enigD4511BB636DE67993AC1D511
+Content-Type: multipart/mixed;
+ boundary="------------070805010601030902010102"
+
+This is a multi-part message in MIME format.
+--------------070805010601030902010102
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+Ale=C5=A1 Nesrsta wrote:
+Hello, Ale=C5=A1. I've seen that your assignment was completed. I added y=
+ou
+to grub contributors. Feel free to create a branch in branches/usb.
+Right now I'm busy but next week I should be able to assist. Perhaps
+even this week. Right now I send uncommitted changes sitting in my
+yeeloongfw branch. It's largely your rebased changes + few other things
+like shutting the controller down before booting OS to avoid memory used
+by OS to be clobbered by e.g. HCCA.
+Branch usb should contain pci improvements + your usb changes. If you
+have trouble with bzr or are short on time me (or perhaps someone else)
+can give a hand.
+This branch can go into mainline. Since mainline usb is in deplorable
+state there is no need to pass this changes through experimental at all.
+Merging into mainline doesn't mean that no further developpement should
+be done on usb, just that this part is already a huge improvement.
+
+>
+> Remaining problems:
+>
+> 1.
+> Some devices (at least my BUFFALO USB clip drive flash disk, more
+> precisely "ID 0ea0:2168 Ours Technology, Inc. Transcend JetFlash 2.0 /
+> Astone USB Drive") cannot transfer 4KB data blocks independent on
+> controller OHCI/UHCI - my workaround is not good.
+> But it is probably problem with low priority - device is working finall=
+y
+> but it is slower than another device.
+>
+>  =20
+Agreed
+> 2.
+> Some devices (at least my APACER cardreader "ID 058f:6366 Alcor Micro
+> Corp. Multi Flash Reader") are not working on UHCI. Such device does no=
+t
+> accept any control message and UHCI returns status 0x450007 - it means
+> STALL during sending SETUP packet.
+> It looks to be the same problem as described by Vladimir: "I have
+> somewhat similar issue with Geode OHCI controller right now: devices an=
+d
+> speeds are correctly seen but trying to send a message results in a hal=
+t
+> in first TD and error code 5.".
+>  =20
+The problem was that the port was plainly off due to Geode reaction on
+incorrect writes differring from that of other controllers.
+> But I have problem on UHCI, not on OHCI - on computer with OHCI is this=
+
+> device working well (it is normal USB Mass Storage Bulk-Only device wit=
+h
+> SCSI subclass)! Maybe it depends on "combined controllers" UHCI-EHCI,
+> OHCI-EHCI (?) - device is working on computer with OHCI only computer
+> and it is not working on computer with UHCI-EHCI controller. But any
+> other device is working well on both computers... I don't understand, I=
+
+> currently have no idea what can be wrong. Does anybody know...?
+>
+>  =20
+Does this device work under OS on this computer? Some ports are plainly
+underpowered.
+> 3.
+> There is not working USB hub support, GRUB does not see device connecte=
+d
+> via USB hub - does anybody know some details or have some specification=
+
+> of USB Hub class ? I cannot find it on USB site (maybe I have not
+> sufficient patience...).
+>
+>
+> I will probably focus in OHCI speed-up now, i.e. I try to do some other=
+
+> handling of ED to prevent changes in OHCI registers which are slowing
+> down OHCI performance (OHCI is approx. 3 times slower than UHCI now fro=
+m
+> this reason).
+>  =20
+How useful would the interrupts be for this matter? If the answer is
+"very useful" I can implement them. Also we need some restructuring of
+code of both ohci and grub in general to decrease the wait time. I think
+specifically all the waits in init sequence. If system has 2 OHCI
+controllers currently you need to wait twice as long as with 1
+controllers while it's possible to init them in parallel and not wait
+longer than in the case of one controller.
+>
+> Best regards
+> Ales
+>
+>  =20
+> -----------------------------------------------------------------------=
+-
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
 
 
---=-gGyHnhUSNfEAIpSW4BAR
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
-
-Hi,
-
-there is some new patch which includes:
-
-- OHCI power and configuration counter check patch sent by Vladimir in
-the meantime
-
-- simple handling of unrecoverable OHCI error (not tested yet - I cannot
-set OHCI into unrec. error state...)
-
-- (I hope) proper toggle bit handling also in error states - ohci.c,
-uhci.c, usbtrans.c, usbtrans.h
-
-- some changes in OHCI DoneHead handling (it is partialy related to
-toggle bit handling)
-
-- some changes in bulk transfers error handling in usbms, should be more
-close to specification now
-
-- scsi.c simple workaround related to problem with device which cannot
-transfer 4KB blocks - but it is disabled. It works but transfer is very
-slow when this workaround is active - I don't know why. It is little bit
-surprising - device works better without this workaround... So I
-disabled it.
-
-Patch is made against files taken from revision 2391 (should be the same
-as in 1.98 release) patched by my previous patch usb_patch_100523_0.
-Don't use my intermediate "toggle" patch from 25 May 2010.
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
-Remaining problems:
+--------------070805010601030902010102
+Content-Type: text/x-diff;
+ name="usb.diff"
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline;
+ filename="usb.diff"
 
-1.
-Some devices (at least my BUFFALO USB clip drive flash disk, more
-precisely "ID 0ea0:2168 Ours Technology, Inc. Transcend JetFlash 2.0 /
-Astone USB Drive") cannot transfer 4KB data blocks independent on
-controller OHCI/UHCI - my workaround is not good.
-But it is probably problem with low priority - device is working finally
-but it is slower than another device.
+=3D=3D=3D modified file 'boot/mips/yeeloong/fwstart.S'
+--- boot/mips/yeeloong/fwstart.S	2010-05-22 14:58:45 +0000
++++ boot/mips/yeeloong/fwstart.S	2010-05-25 01:08:42 +0000
+@@ -381,7 +381,6 @@
+ no_cs5536:	.asciz "No CS5536 found.\n\r"
+ cs5536_found:	.asciz "CS5536 at "
+ sm_failed: .asciz "SM transaction failed.\n\r"
+-not_implemented: .asciz "Nothing more is implemented. Bye.\n\r"
+ unhandled_tlb_refill:	.asciz "Unhandled TLB refill.\n\r"
+ unhandled_cache_error:	.asciz "Unhandled cache error.\n\r"
+ unhandled_exception:	.asciz "Unhandled exception.\n\r"
 
-2.
-Some devices (at least my APACER cardreader "ID 058f:6366 Alcor Micro
-Corp. Multi Flash Reader") are not working on UHCI. Such device does not
-accept any control message and UHCI returns status 0x450007 - it means
-STALL during sending SETUP packet.
-It looks to be the same problem as described by Vladimir: "I have
-somewhat similar issue with Geode OHCI controller right now: devices and
-speeds are correctly seen but trying to send a message results in a halt
-in first TD and error code 5.".
-But I have problem on UHCI, not on OHCI - on computer with OHCI is this
-device working well (it is normal USB Mass Storage Bulk-Only device with
-SCSI subclass)! Maybe it depends on "combined controllers" UHCI-EHCI,
-OHCI-EHCI (?) - device is working on computer with OHCI only computer
-and it is not working on computer with UHCI-EHCI controller. But any
-other device is working well on both computers... I don't understand, I
-currently have no idea what can be wrong. Does anybody know...?
-
-3.
-There is not working USB hub support, GRUB does not see device connected
-via USB hub - does anybody know some details or have some specification
-of USB Hub class ? I cannot find it on USB site (maybe I have not
-sufficient patience...).
-
-
-I will probably focus in OHCI speed-up now, i.e. I try to do some other
-handling of ED to prevent changes in OHCI registers which are slowing
-down OHCI performance (OHCI is approx. 3 times slower than UHCI now from
-this reason).
-
-
-Best regards
-Ales
-
-
---=-gGyHnhUSNfEAIpSW4BAR
-Content-Disposition: attachment; filename=usb_patch_100530_0
-Content-Type: text/x-patch; name=usb_patch_100530_0; charset=utf-8
-Content-Transfer-Encoding: 7bit
-
-diff -urB ./grub/bus/usb/ohci.c ./grub_patched/bus/usb/ohci.c
---- ./grub/bus/usb/ohci.c	2010-05-30 15:09:07.000000000 +0200
-+++ ./grub_patched/bus/usb/ohci.c	2010-05-28 19:02:38.000000000 +0200
-@@ -103,6 +103,11 @@
- #define GRUB_OHCI_RHUB_PORT_POWER_MASK 0x300
- #define GRUB_OHCI_RHUB_PORT_ALL_POWERED 0x200
- 
-+#define GRUB_OHCI_SET_PORT_ENABLE (1 << 1)
-+#define GRUB_OHCI_CLEAR_PORT_ENABLE (1 << 0)
-+#define GRUB_OHCI_SET_PORT_RESET (1 << 4)
-+#define GRUB_OHCI_SET_PORT_RESET_STATUS_CHANGE (1 << 20)
-+
- static grub_uint32_t
- grub_ohci_readreg32 (struct grub_ohci *o, grub_ohci_reg_t reg)
+=3D=3D=3D modified file 'bus/usb/ohci.c'
+--- bus/usb/ohci.c	2010-05-22 22:17:51 +0000
++++ bus/usb/ohci.c	2010-05-30 15:29:38 +0000
+@@ -27,6 +27,7 @@
+ #include <grub/cpu/io.h>
+ #include <grub/time.h>
+ #include <grub/cs5536.h>
++#include <grub/loader.h>
+=20
+ struct grub_ohci_hcca
  {
-@@ -234,7 +239,7 @@
- 
-   /* Misc. pre-sets. */
-   o->hcca->donehead = 0;
--  grub_ohci_writereg32 (o, GRUB_OHCI_REG_INTSTATUS, (1 << 1)); /* Clears WDH */
-+  grub_ohci_writereg32 (o, GRUB_OHCI_REG_INTSTATUS, 0x7f); /* Clears everything */
-   grub_ohci_writereg32 (o, GRUB_OHCI_REG_CONTROLHEAD, 0);
-   grub_ohci_writereg32 (o, GRUB_OHCI_REG_CONTROLCURR, 0);
-   grub_ohci_writereg32 (o, GRUB_OHCI_REG_BULKHEAD, 0);
-@@ -351,8 +356,10 @@
-       break;
-     }
- 
-+#if 0 /* Always generate interrupt */
-   /* Generate no interrupts.  */
-   token |= 7 << 21;
-+#endif
- 
-   /* Set the token.  */
-   token |= toggle << 24;
-@@ -395,9 +402,11 @@
+@@ -96,7 +97,11 @@
+   GRUB_OHCI_REG_FRAME_INTERVAL,
+   GRUB_OHCI_REG_PERIODIC_START =3D 16,
+   GRUB_OHCI_REG_RHUBA =3D 18,
+-  GRUB_OHCI_REG_RHUBPORT =3D 21
++  GRUB_OHCI_REG_RHUBPORT =3D 21,
++  GRUB_OHCI_REG_LEGACY_CONTROL =3D 0x100,
++  GRUB_OHCI_REG_LEGACY_INPUT =3D 0x104,
++  GRUB_OHCI_REG_LEGACY_OUTPUT =3D 0x108,
++  GRUB_OHCI_REG_LEGACY_STATUS =3D 0x10c
+ } grub_ohci_reg_t;
+=20
+ #define GRUB_OHCI_RHUB_PORT_POWER_MASK 0x300
+@@ -195,7 +200,7 @@
+   if (! o)
+     return 1;
+=20
+-  o->iobase =3D grub_pci_device_map_range (dev, base, 0x100);
++  o->iobase =3D grub_pci_device_map_range (dev, base, 0x800);
+=20
+   grub_dprintf ("ohci", "base=3D%p\n", o->iobase);
+=20
+@@ -212,10 +217,48 @@
+   if ((revision & 0xFF) !=3D 0x10)
+     goto fail;
+=20
+-  grub_ohci_writereg32 (o, GRUB_OHCI_REG_RHUBA,
+-			(grub_ohci_readreg32 (o, GRUB_OHCI_REG_RHUBA)
+-			 & ~GRUB_OHCI_RHUB_PORT_POWER_MASK)
+-			| GRUB_OHCI_RHUB_PORT_ALL_POWERED);
++
++  {
++    grub_uint32_t control;
++    /* Check SMM/BIOS ownership of OHCI (SMM =3D USB Legacy Support driv=
+er for BIOS) */
++    control =3D grub_ohci_readreg32 (o, GRUB_OHCI_REG_CONTROL);
++    if ((control & 0x100) !=3D 0)
++      {
++	unsigned i;
++	grub_dprintf("ohci", "OHCI is owned by SMM\n");
++	/* Do change of ownership */
++	/* Ownership change request */
++	grub_ohci_writereg32 (o, GRUB_OHCI_REG_CMDSTATUS, (1<<3)); /* XXX: Magi=
+c.  */
++	/* Waiting for SMM deactivation */
++	for (i=3D0; i < 10; i++)
++	  {
++	    if ((grub_ohci_readreg32 (o, GRUB_OHCI_REG_CONTROL) & 0x100) =3D=3D=
+ 0)
++	      {
++		grub_dprintf("ohci", "Ownership changed normally.\n");
++		break;
++	      }
++	    grub_millisleep (100);
++          }
++	if (i >=3D 10)
++	  {
++	    grub_ohci_writereg32 (o, GRUB_OHCI_REG_CONTROL,
++				  grub_ohci_readreg32 (o, GRUB_OHCI_REG_CONTROL) & ~0x100);
++	    grub_dprintf("ohci", "Ownership changing timeout, change forced !\n=
+");
++	  }
++      }
++    else if (((control & 0x100) =3D=3D 0) &&=20
++	     ((control & 0xc0) !=3D 0)) /* Not owned by SMM nor reset */
++      {
++	grub_dprintf("ohci", "OHCI is owned by BIOS\n");
++	/* Do change of ownership - not implemented yet... */
++	/* In fact we probably need to do nothing ...? */
++      }
++    else
++      {
++	grub_dprintf("ohci", "OHCI is not owned by SMM nor BIOS\n");
++	/* We can setup OHCI. */
++      } =20
++  }
+=20
+   /* Suspend the OHCI by issuing a reset.  */
+   grub_ohci_writereg32 (o, GRUB_OHCI_REG_CMDSTATUS, 1); /* XXX: Magic.  =
+*/
+@@ -232,15 +275,58 @@
+ 			GRUB_OHCI_PERIODIC_START);
+=20
+   /* Setup the HCCA.  */
++  o->hcca->donehead =3D 0;
+   grub_ohci_writereg32 (o, GRUB_OHCI_REG_HCCA, o->hcca_addr);
+   grub_dprintf ("ohci", "OHCI HCCA\n");
+=20
++  /* Misc. pre-sets. */
++  o->hcca->donehead =3D 0;
++  grub_ohci_writereg32 (o, GRUB_OHCI_REG_INTSTATUS, (1 << 1)); /* Clears=
+ WDH */
++  grub_ohci_writereg32 (o, GRUB_OHCI_REG_CONTROLHEAD, 0);
++  grub_ohci_writereg32 (o, GRUB_OHCI_REG_CONTROLCURR, 0);
++  grub_ohci_writereg32 (o, GRUB_OHCI_REG_BULKHEAD, 0);
++  grub_ohci_writereg32 (o, GRUB_OHCI_REG_BULKCURR, 0);
++
++  /* Check OHCI Legacy Support */
++  if ((revision & 0x100) !=3D 0)
++    {
++      grub_dprintf ("ohci", "Legacy Support registers detected\n");
++      grub_dprintf ("ohci", "Current state of legacy control reg.: 0x%04=
+x\n",
++		    grub_ohci_readreg32 (o, GRUB_OHCI_REG_LEGACY_CONTROL));
++      grub_ohci_writereg32 (o, GRUB_OHCI_REG_LEGACY_CONTROL,
++			    (grub_ohci_readreg32 (o, GRUB_OHCI_REG_LEGACY_CONTROL)) & ~1);
++      grub_dprintf ("ohci", "OHCI Legacy Support disabled.\n");
++    }
++
+   /* Enable the OHCI.  */
+   grub_ohci_writereg32 (o, GRUB_OHCI_REG_CONTROL,
+ 			(2 << 6));
+   grub_dprintf ("ohci", "OHCI enable: 0x%02x\n",
+ 		(grub_ohci_readreg32 (o, GRUB_OHCI_REG_CONTROL) >> 6) & 3);
+=20
++  /* Power on all ports */
++  grub_ohci_writereg32 (o, GRUB_OHCI_REG_RHUBA,
++                       (grub_ohci_readreg32 (o, GRUB_OHCI_REG_RHUBA)
++                        & ~GRUB_OHCI_RHUB_PORT_POWER_MASK)
++                       | GRUB_OHCI_RHUB_PORT_ALL_POWERED);
++  /* Wait for stable power (100ms) and stable attachment (100ms) */
++  /* I.e. minimum wait time should be probably 200ms. */
++  /* We assume that device is attached when ohci is loaded. */
++  /* Some devices take long time to power-on or indicate attach. */
++  /* Here is some experimental value which should probably mostly work. =
+*/
++  /* Cameras with manual USB mode selection and maybe some other similar=
+
++   * devices will not work in some cases - they are repowered during
++   * ownership change and then they are starting slowly and mostly they
++   * are wanting select proper mode again...
++   * The same situation can be on computers where BIOS not set-up OHCI
++   * to be at least powered USB bus (maybe it is Yeelong case...?)
++   * Possible workaround could be for example some prompt
++   * for user with confirmation of proper USB device connection.
++   * Another workaround - "rmmod usbms", "rmmod ohci", proper start
++   * and configuration of USB device and then "insmod ohci"
++   * and "insmod usbms". */
++  grub_millisleep (500);=09
++
+   /* Link to ohci now that initialisation is successful.  */
+   o->next =3D ohci;
+   ohci =3D o;
+@@ -317,13 +403,29 @@
+   token |=3D toggle << 24;
+   token |=3D 1 << 25;
+=20
++  /* Set "Not accessed" error code */
++  token |=3D 15 << 28;
++
+   buffer =3D data;
+   buffer_end =3D buffer + size - 1;
+=20
++  /* Set correct buffer values in TD if zero transfer occurs */
++  if (size)
++    {
++      buffer =3D (grub_uint32_t) data;
++      buffer_end =3D buffer + size - 1;
++      td->buffer =3D grub_cpu_to_le32 (buffer);
++      td->buffer_end =3D grub_cpu_to_le32 (buffer_end);
++    }
++  else=20
++    {
++      td->buffer =3D 0;
++      td->buffer_end =3D 0;
++    }
++
++  /* Set the rest of TD */
+   td->token =3D grub_cpu_to_le32 (token);
+-  td->buffer =3D grub_cpu_to_le32 (buffer);
+   td->next_td =3D 0;
+-  td->buffer_end =3D grub_cpu_to_le32 (buffer_end);
+ }
+=20
+ static grub_usb_err_t
+@@ -342,7 +444,9 @@
+   grub_uint32_t status;
+   grub_uint32_t control;
    grub_usb_err_t err;
-   grub_uint8_t errcode = 0;
-   grub_ohci_td_t tderr = NULL;
--  int i, j;
-+  int i;
-   grub_uint64_t maxtime;
-   int err_timeout = 0;
-+  int err_unrec = 0;
-+  grub_uint32_t intstatus;
- 
+-  int i;
++  int i, j;
++  grub_uint64_t maxtime;
++  int err_timeout =3D 0;
+=20
    /* Allocate an Endpoint Descriptor.  */
-   ed = grub_memalign (16, sizeof (*ed));
-@@ -424,11 +433,13 @@
-       td_list[i].next_td = grub_cpu_to_le32 (&td_list[i + 1]);
+   ed_chunk =3D grub_memalign_dma32 (256, sizeof (*ed));
+@@ -375,13 +479,25 @@
+ 					     + (i + 1) * sizeof (td_list[0]));
      }
- 
-+#if 0 /* Better will be enable interrupt on all TDs. */
-   /* The last-1 TD token we should change to enable interrupt when TD finishes.
-    * As OHCI interrupts are disabled, it does only setting of WDH bit in
-    * HcInterruptStatus register - and that is what we want to safely detect
-    * normal end of all transactions. */
-   td_list[transfer->transcnt - 1].token &= ~(7 << 21);
-+#endif
- 
-   td_list[transfer->transcnt].token = 0;
-   td_list[transfer->transcnt].buffer = 0;
-@@ -530,44 +541,49 @@
-     }
- 
-   grub_dprintf ("ohci", "wait for completion\n");
--  grub_dprintf ("ohci", "control=0x%02x status=0x%02x\n",
-+  grub_dprintf ("ohci", "begin: control=0x%02x status=0x%02x\n\t\t intstatus=0x%02x\n",
-   grub_ohci_readreg32 (o, GRUB_OHCI_REG_CONTROL),
--  grub_ohci_readreg32 (o, GRUB_OHCI_REG_CMDSTATUS));
-+  grub_ohci_readreg32 (o, GRUB_OHCI_REG_CMDSTATUS),
-+  grub_ohci_readreg32 (o, GRUB_OHCI_REG_INTSTATUS));
- 
-   /* Starting time for timeout - feel free to change the value,
-    * I have no idea about correct value ...
-    * It is workaround only because it looks like my OHCI does not
--   * inicate properly STALL or NAK (or both...) - or there is
-+   * indicate properly STALL or NAK (or both...) - or there is
-    * some mistake somewhere... */
-   maxtime = grub_get_time_ms () + 1000;
--	
+=20
++  /* The last-1 TD token we should change to enable interrupt when TD fi=
+nishes.
++   * As OHCI interrupts are disabled, it does only setting of WDH bit in=
+
++   * HcInterruptStatus register - and that is what we want to safely det=
+ect
++   * normal end of all transactions. */
++  td_list[transfer->transcnt - 1].token &=3D ~(7 << 21);
 +
-   /* Wait until the transfer is completed or STALLs.  */
-   do
++  td_list[transfer->transcnt].token =3D 0;
++  td_list[transfer->transcnt].buffer =3D 0;
++  td_list[transfer->transcnt].buffer_end =3D 0;
++  td_list[transfer->transcnt].next_td =3D
++    (grub_uint32_t) &td_list[transfer->transcnt];
++ =20
+   /* Setup the Endpoint Descriptor.  */
+=20
+   /* Set the device address.  */
+   target =3D transfer->devaddr;
+=20
+-  /* Set the endpoint.  */
+-  target |=3D transfer->endpoint << 7;
++  /* Set the endpoint. It should be masked, we need 4 bits only. */
++  target |=3D (transfer->endpoint & 15) << 7;
+=20
+   /* Set the device speed.  */
+   target |=3D (transfer->dev->speed =3D=3D GRUB_USB_SPEED_LOW) << 13;
+@@ -400,6 +516,30 @@
+=20
+   grub_dprintf ("ohci", "program OHCI\n");
+=20
++  /* Disable the Control and Bulk lists.  */
++  control =3D grub_ohci_readreg32 (o, GRUB_OHCI_REG_CONTROL);
++  control &=3D ~(3 << 4);
++  grub_ohci_writereg32 (o, GRUB_OHCI_REG_CONTROL, control);
++
++  /* Clear BulkListFilled and ControlListFilled.  */
++  status =3D grub_ohci_readreg32 (o, GRUB_OHCI_REG_CMDSTATUS);
++  status &=3D ~(3 << 1);
++  grub_ohci_writereg32 (o, GRUB_OHCI_REG_CMDSTATUS, status);
++
++  /* Now we should wait for start of next frame. Because we are not usin=
+g
++   * interrupt, we reset SF bit and wait when it goes to 1. */
++  /* SF bit reset. (SF bit indicates Start Of Frame (SOF) packet) */
++  grub_ohci_writereg32 (o, GRUB_OHCI_REG_INTSTATUS, (1<<2));
++  /* Wait for new SOF */
++  while ((grub_ohci_readreg32 (o, GRUB_OHCI_REG_INTSTATUS) & 0x4) =3D=3D=
+ 0);
++  /* Now it should be safe to change CONTROL and BULK lists. */
++
++  /* This we do for safety's sake - it should be done in previous call
++   * of grub_ohci_transfer and nobody should change it in meantime...
++   * It should be done before start of control or bulk OHCI list. */  =20
++  o->hcca->donehead =3D 0;
++  grub_ohci_writereg32 (o, GRUB_OHCI_REG_INTSTATUS, (1 << 1)); /* Clears=
+ WDH */
++
+   /* Program the OHCI to actually transfer.  */
+   switch (transfer->type)
      {
--      grub_cpu_idle ();
+@@ -407,24 +547,17 @@
+       {
+ 	grub_dprintf ("ohci", "add to bulk list\n");
+=20
+-	status =3D grub_ohci_readreg32 (o, GRUB_OHCI_REG_CMDSTATUS);
+-	control =3D grub_ohci_readreg32 (o, GRUB_OHCI_REG_CONTROL);
 -
--      /* Detected a HALT.  */
--      if (grub_le_to_cpu32 (ed->td_head) & 1)
--        break;
--  
--      if ((grub_ohci_readreg32 (o, GRUB_OHCI_REG_INTSTATUS) & 0x2) != 0)
-+      /* Check transfer status */
-+      intstatus = grub_ohci_readreg32 (o, GRUB_OHCI_REG_INTSTATUS);
-+      if ((intstatus & 0x2) != 0)
-         {
--          if ((grub_le_to_cpu32 (o->hcca->donehead) & ~0xf)
--               == (grub_uint32_t) &td_list[transfer->transcnt - 1])
--            break;
+-	/* Disable the Control and Bulk lists.  */
+-	control &=3D ~(3 << 4);
+-	grub_ohci_writereg32 (o, GRUB_OHCI_REG_CONTROL, control);
 -
--          /* Done Head can be updated on some another place if ED is halted. */          
--          if (grub_le_to_cpu32 (ed->td_head) & 1)
--            break;
+-	/* Clear BulkListFilled.  */
+-	status &=3D ~(1 << 2);
+-	grub_ohci_writereg32 (o, GRUB_OHCI_REG_CMDSTATUS, status);
 -
--          /* If there is not HALT in ED, it is not correct, so debug it, reset
--           * donehead and WDH and continue waiting. */
--          grub_dprintf ("ohci", "Incorrect HccaDoneHead=0x%08x\n",
-+          grub_dprintf ("ohci", "Current HccaDoneHead=0x%08x\n",
-                         o->hcca->donehead);
-+          /* Remember last successful TD */
-+          tderr = (grub_ohci_td_t)
-+            (grub_le_to_cpu32 (o->hcca->donehead) & ~0xf);
-+          /* Reset DoneHead */
-           o->hcca->donehead = 0;
-           grub_ohci_writereg32 (o, GRUB_OHCI_REG_INTSTATUS, (1 << 1));
-+          /* if TD is last, finish */
-+          if (tderr == (grub_ohci_td_t) &td_list[transfer->transcnt - 1])
-+            break;
-           continue;
-         }
-+
-+      if ((intstatus & 0x10) != 0)
-+        { /* Unrecoverable error - only reset can help...! */
-+          err_unrec = 1;
-+          break;
-+        }
-+
++	/* Set BulkList Head and Current */
+ 	grub_ohci_writereg32 (o, GRUB_OHCI_REG_BULKHEAD, ed_addr);
++	grub_ohci_writereg32 (o, GRUB_OHCI_REG_BULKCURR, 0);
+=20
+ 	/* Enable the Bulk list.  */
++	control =3D grub_ohci_readreg32 (o, GRUB_OHCI_REG_CONTROL);
+ 	control |=3D 1 << 5;
+ 	grub_ohci_writereg32 (o, GRUB_OHCI_REG_CONTROL, control);
+=20
+ 	/* Set BulkListFilled.  */
++	status =3D grub_ohci_readreg32 (o, GRUB_OHCI_REG_CMDSTATUS);
+ 	status |=3D 1 << 2;
+ 	grub_ohci_writereg32 (o, GRUB_OHCI_REG_CMDSTATUS, status);
+=20
+@@ -433,21 +566,9 @@
+=20
+     case GRUB_USB_TRANSACTION_TYPE_CONTROL:
+       {
+-	grub_dprintf ("ohci", "add to control list\n");
+-	status =3D grub_ohci_readreg32 (o, GRUB_OHCI_REG_CMDSTATUS);
+-	control =3D grub_ohci_readreg32 (o, GRUB_OHCI_REG_CONTROL);
+-
+-	/* Disable the Control and Bulk lists.  */
+-	control &=3D ~(3 << 4);
+-	grub_ohci_writereg32 (o, GRUB_OHCI_REG_CONTROL, control);
+-
+-	/* Clear ControlListFilled.  */
+-	status &=3D ~(1 << 1);
+-	grub_ohci_writereg32 (o, GRUB_OHCI_REG_CMDSTATUS, status);
+-
++	/* Set ControlList Head and Current */
+ 	grub_ohci_writereg32 (o, GRUB_OHCI_REG_CONTROLHEAD, ed_addr);
+-	grub_ohci_writereg32 (o, GRUB_OHCI_REG_CONTROLHEAD+1,
+-			      ed_addr);
++	grub_ohci_writereg32 (o, GRUB_OHCI_REG_CONTROLCURR, 0);
+=20
+ 	/* Enable the Control list.  */
+ 	control |=3D 1 << 4;
+@@ -465,36 +586,77 @@
+ 		grub_ohci_readreg32 (o, GRUB_OHCI_REG_CONTROL),
+ 		grub_ohci_readreg32 (o, GRUB_OHCI_REG_CMDSTATUS));
+=20
++  /* Safety measure to avoid a hang. */
++  maxtime =3D grub_get_time_ms () + 1000;
++=09
+   /* Wait until the transfer is completed or STALLs.  */
+-  while ((ed->td_head & ~0xf) !=3D (ed->td_tail & ~0xf))
++  do
+     {
+       grub_cpu_idle ();
+=20
+-      grub_dprintf ("ohci", "head=3D0x%02x tail=3D0x%02x\n", ed->td_head=
+, ed->td_tail);
+-
+-      /* Detected a STALL.  */
+-      if (ed->td_head & 1)
 +      /* Detected a HALT.  */
 +      if (grub_le_to_cpu32 (ed->td_head) & 1)
 +        break;
++ =20
++      if ((grub_ohci_readreg32 (o, GRUB_OHCI_REG_INTSTATUS) & 0x2) !=3D =
+0)
++        {
++          if ((grub_le_to_cpu32 (o->hcca->donehead) & ~0xf)
++	      =3D=3D td_list_addr + (transfer->transcnt - 1) * sizeof (td_list[=
+0]))
++	    break;
 +
-       /* Timeout ? */
-       if (grub_get_time_ms () > maxtime)
-       	{
-@@ -577,9 +593,49 @@
-       	  err_timeout = 1;
-       	  break;
-       	}
++          /* Done Head can be updated on some another place if ED is hal=
+ted. */         =20
++          if (grub_le_to_cpu32 (ed->td_head) & 1)
++            break;
 +
-+      grub_cpu_idle ();
++          /* If there is not HALT in ED, it is not correct, so debug it,=
+ reset
++           * donehead and WDH and continue waiting. */
++          grub_dprintf ("ohci", "Incorrect HccaDoneHead=3D0x%08x\n",
++                        o->hcca->donehead);
++          o->hcca->donehead =3D 0;
++          grub_ohci_writereg32 (o, GRUB_OHCI_REG_INTSTATUS, (1 << 1));
++          continue;
++        }
++      /* Timeout ? */
++      if (grub_get_time_ms () > maxtime)
++      	{
++	  /* Disable the Control and Bulk lists.  */
++  	  grub_ohci_writereg32 (o, GRUB_OHCI_REG_CONTROL,
++	  grub_ohci_readreg32 (o, GRUB_OHCI_REG_CONTROL) & ~(3 << 4));
++      	  err_timeout =3D 1;
++      	  break;
++      	}
++
++      if ((ed->td_head & ~0xf) =3D=3D (ed->td_tail & ~0xf))
+ 	break;
      }
-   while (1);
-+  
-+  grub_dprintf ("ohci", "end: control=0x%02x status=0x%02x\n\t\t intstatus=0x%02x\n",
-+    grub_ohci_readreg32 (o, GRUB_OHCI_REG_CONTROL),
-+    grub_ohci_readreg32 (o, GRUB_OHCI_REG_CMDSTATUS),
-+    grub_ohci_readreg32 (o, GRUB_OHCI_REG_INTSTATUS));
+-
+-  grub_dprintf ("ohci", "complete\n");
+-
+-/*   if (ed->td_head & 1) */
+-/*     err =3D GRUB_USB_ERR_STALL; */
+-/*   else if (ed->td */
+-
+-
+-  if (ed->td_head & 1)
+-    {
++  while (1);
 +
-+  if (!tderr)
++  if (err_timeout)
 +    {
-+      /* It means that something wrong happened,
-+       * it could be:
-+       * - timeout and no TD processed
-+       * - some or unrecoverable error and no TD processed
-+       * - something unexpected... :-( */
-+      /* Try look into DONEHEAD reg., but there should be also zero */
-+      grub_dprintf("ohci", "HCCA DoneHead is zero, something is bad!\n");
-+      tderr = (grub_ohci_td_t)
-+                (grub_ohci_readreg32 (o, GRUB_OHCI_REG_DONEHEAD) & ~0xf);
-+    }
-+  
-+  /* Remember last processed transaction (TD) - it is necessary for
-+   * proper setting of toggle bit in next transaction. */
-+  transfer->last_trans = ((grub_uint32_t)tderr - (grub_uint32_t)td_list) / sizeof (*td_list);
-+  /* The expression above maybe will not work on Yeeloong because
-+   * of DMA memory mapping. (?) I.e., maybe we will need to have some
-+   * additional informations in TDs. */
-+  
-+  /* Check correct value in last_trans */
-+  /* It could happen if timeout happens and no TD was retired */
-+  if (transfer->last_trans >= transfer->transcnt || !tderr)
-+    {
-+      grub_dprintf("ohci", "tder==0 or out of TDs range!\n");
-+      grub_dprintf("ohci", "tderr=%p, td_list=%p,\n\t\t last_trans=%d, transcnt=%d\n",
-+                   tderr, td_list, transfer->last_trans, transfer->transcnt);
-+      /* We should set something valid... */
-+      transfer->last_trans = -1; /* Probably no TD done */
-+      tderr = &td_list[0]; 
-+    }
- 
-+  /* In case of timeout do not detect error from TD */    
-   if (err_timeout)
-     {
-       err = GRUB_ERR_TIMEOUT;
-@@ -590,15 +646,19 @@
-       grub_le_to_cpu32(ed->next_ed));
-     }
-   		
-+  /* In case of unrecoverable error do not detect error from TD */    
-+  else if (err_unrec)
-+    {
-+      err = GRUB_USB_ERR_UNRECOVERABLE;
-+      grub_dprintf("ohci", "Unrecoverable error, target=%08x, head=%08x\n\t\ttail=%08x, next=%08x\n",
++      err =3D GRUB_ERR_TIMEOUT;
++      grub_dprintf("ohci", "Timeout, target=3D%08x, head=3D%08x\n\t\ttai=
+l=3D%08x, next=3D%08x\n",
 +      grub_le_to_cpu32(ed->target),
 +      grub_le_to_cpu32(ed->td_head),
 +      grub_le_to_cpu32(ed->td_tail),
 +      grub_le_to_cpu32(ed->next_ed));
 +    }
-+  		
-   else if (grub_le_to_cpu32 (ed->td_head) & 1)
-     {
--      tderr = (grub_ohci_td_t)
--                (grub_ohci_readreg32 (o, GRUB_OHCI_REG_DONEHEAD) & ~0xf);
--      if (tderr == 0)
--        /* If DONEHEAD==0 it means that correct address is in HCCA.
--         * It should be always now! */
--        tderr = (grub_ohci_td_t) (grub_le_to_cpu32 (o->hcca->donehead) & ~0xf);
--
-       errcode = grub_le_to_cpu32 (tderr->token) >> 28;
-       
++  else if (grub_le_to_cpu32 (ed->td_head) & 1)
++    {
++      grub_uint32_t td_err_addr;
+       grub_uint8_t errcode;
+-      grub_ohci_td_t tderr;
+-      grub_uint32_t td_err_addr;
++      grub_ohci_td_t tderr =3D NULL;
+=20
+-      td_err_addr =3D grub_ohci_readreg32 (o, GRUB_OHCI_REG_DONEHEAD);
++      td_err_addr =3D (grub_ohci_readreg32 (o, GRUB_OHCI_REG_DONEHEAD) &=
+ ~0xf);
++      if (td_err_addr =3D=3D 0)
++        /* If DONEHEAD=3D=3D0 it means that correct address is in HCCA.
++         * It should be always now! */
++        td_err_addr =3D (grub_le_to_cpu32 (o->hcca->donehead) & ~0xf);
+=20
+       tderr =3D (grub_ohci_td_t) ((char *) td_list
+ 				+ (td_err_addr - td_list_addr));
+-      errcode =3D tderr->token >> 28;
++=20
++      errcode =3D grub_le_to_cpu32 (tderr->token) >> 28;     =20
++      grub_dprintf ("ohci", "OHCI errcode=3D0x%02x\n", errcode);
+=20
        switch (errcode)
-@@ -645,17 +705,17 @@
+ 	{
+@@ -540,11 +702,17 @@
  	case 8:
  	  /* XXX: Data overrun error.  */
- 	  err = GRUB_USB_ERR_DATA;
--	  j = ((grub_uint32_t)tderr - (grub_uint32_t)td_list) / sizeof (*td_list);
--	  grub_dprintf ("ohci", "Overrun, failed TD address: %p, index: %d\n", tderr, j);
-+	  grub_dprintf ("ohci", "Overrun, failed TD address: %p, index: %d\n",
-+	                tderr, transfer->last_trans);
+ 	  err =3D GRUB_USB_ERR_DATA;
++	  j =3D ((grub_uint32_t)tderr - (grub_uint32_t)td_list) / sizeof (*td_l=
+ist);
++	  grub_dprintf ("ohci", "Overrun, failed TD address: %p, index: %d\n", =
+tderr, j);
  	  break;
- 
+=20
  	case 9:
  	  /* XXX: Data underrun error.  */
- 	  err = GRUB_USB_ERR_DATA;
-+	  grub_dprintf ("ohci", "Underrun, failed TD address: %p, index: %d\n",
-+	                tderr, transfer->last_trans);
- 	  grub_dprintf ("ohci", "Underrun, number of not transferred bytes: %d\n",
- 	                1 + grub_le_to_cpu32 (tderr->buffer_end) - grub_le_to_cpu32 (tderr->buffer));
--	  j = ((grub_uint32_t)tderr - (grub_uint32_t)td_list) / sizeof (*td_list);
--	  grub_dprintf ("ohci", "Underrun, failed TD address: %p, index: %d\n", tderr, j);
+ 	  err =3D GRUB_USB_ERR_DATA;
++	  grub_dprintf ("ohci", "Underrun, number of not transferred bytes: %d\=
+n",
++	                1 + grub_le_to_cpu32 (tderr->buffer_end) - grub_le_to_c=
+pu32 (tderr->buffer));
++	  j =3D ((grub_uint32_t)tderr - (grub_uint32_t)td_list) / sizeof (*td_l=
+ist);
++	  grub_dprintf ("ohci", "Underrun, failed TD address: %p, index: %d\n",=
+ tderr, j);
  	  break;
- 
+=20
  	case 10:
-@@ -707,7 +767,8 @@
-   /* SF bit reset. (SF bit indicates Start Of Frame (SOF) packet) */
-   grub_ohci_writereg32 (o, GRUB_OHCI_REG_INTSTATUS, (1<<2));
-   /* Wait for new SOF */
--  while ((grub_ohci_readreg32 (o, GRUB_OHCI_REG_INTSTATUS) & 0x4) == 0);
-+  while (((grub_ohci_readreg32 (o, GRUB_OHCI_REG_INTSTATUS) & 0x4) == 0)
-+         && !err_unrec);
-   /* Now it should be safe to change CONTROL and BULK lists. */
-   
-   /* Important cleaning. */
-@@ -718,6 +779,28 @@
-   grub_ohci_writereg32 (o, GRUB_OHCI_REG_BULKHEAD, 0);
-   grub_ohci_writereg32 (o, GRUB_OHCI_REG_BULKCURR, 0);
- 
-+  if (err_unrec)
+@@ -582,42 +750,74 @@
+=20
+   /* Clear BulkListFilled and ControlListFilled.  */
+   status =3D grub_ohci_readreg32 (o, GRUB_OHCI_REG_CMDSTATUS);
+-  status &=3D ~((1 << 2) | (1 << 3));
++  status &=3D ~(3 << 1);
+   grub_ohci_writereg32 (o, GRUB_OHCI_REG_CMDSTATUS, status);
+-
++ =20
++  /* Set ED to be skipped - for safety */
++  ed->target |=3D grub_cpu_to_le32 (1 << 14);
++
++  /* Now we should wait for start of next frame.
++   * It is necessary because we will invalidate pointer to ED and it
++   * can be on OHCI active till SOF!
++   * Because we are not using interrupt, we reset SF bit and wait when
++   * it goes to 1. */
++  /* SF bit reset. (SF bit indicates Start Of Frame (SOF) packet) */
++  grub_ohci_writereg32 (o, GRUB_OHCI_REG_INTSTATUS, (1<<2));
++  /* Wait for new SOF */
++  while ((grub_ohci_readreg32 (o, GRUB_OHCI_REG_INTSTATUS) & 0x4) =3D=3D=
+ 0);
++  /* Now it should be safe to change CONTROL and BULK lists. */
++ =20
++  /* Important cleaning. */
++  o->hcca->donehead =3D 0;
++  grub_ohci_writereg32 (o, GRUB_OHCI_REG_INTSTATUS, (1 << 1)); /* Clears=
+ WDH */
++  grub_ohci_writereg32 (o, GRUB_OHCI_REG_CONTROLHEAD, 0);
++  grub_ohci_writereg32 (o, GRUB_OHCI_REG_CONTROLCURR, 0);
++  grub_ohci_writereg32 (o, GRUB_OHCI_REG_BULKHEAD, 0);
++  grub_ohci_writereg32 (o, GRUB_OHCI_REG_BULKCURR, 0);
++
++  grub_dprintf ("ohci", "OHCI finished, freeing, err=3D0x%02x\n",
++                err);
++ =20
+   /* XXX */
+-  grub_free (td_list);
+-  grub_free (ed);
++  grub_dma_free (td_list_chunk);
++  grub_dma_free (ed_chunk);
+=20
+   return err;
+ }
+=20
++#define GRUB_OHCI_SET_PORT_ENABLE (1 << 1)
++#define GRUB_OHCI_CLEAR_PORT_ENABLE (1 << 0)
++#define GRUB_OHCI_SET_PORT_RESET (1 << 4)
++#define GRUB_OHCI_SET_PORT_RESET_STATUS_CHANGE (1 << 20)
++
+ static grub_err_t
+ grub_ohci_portstatus (grub_usb_controller_t dev,
+ 		      unsigned int port, unsigned int enable)
+ {
+    struct grub_ohci *o =3D (struct grub_ohci *) dev->data;
+-   grub_uint32_t status;
+-
+-   /* Reset the port.  */
+-   status =3D grub_ohci_readreg32 (o, GRUB_OHCI_REG_RHUBPORT + port);
+-   status |=3D (1 << 4); /* XXX: Magic.  */
+-   grub_ohci_writereg32 (o, GRUB_OHCI_REG_RHUBPORT + port, status);
+-   grub_millisleep (100);
++
++   grub_dprintf ("ohci", "begin of portstatus=3D0x%02x\n",
++                 grub_ohci_readreg32 (o, GRUB_OHCI_REG_RHUBPORT + port))=
+;
++
++   grub_ohci_writereg32 (o, GRUB_OHCI_REG_RHUBPORT + port,
++			 GRUB_OHCI_SET_PORT_RESET);
++   grub_millisleep (50); /* For root hub should be nominaly 50ms */
+=20
+    /* End the reset signaling.  */
+-   status =3D grub_ohci_readreg32 (o, GRUB_OHCI_REG_RHUBPORT + port);
+-   status |=3D (1 << 20); /* XXX: Magic.  */
+-   grub_ohci_writereg32 (o, GRUB_OHCI_REG_RHUBPORT + port, status);
+-   grub_millisleep (10);
+-
+-   /* Enable the port.  */
+-   status =3D grub_ohci_readreg32 (o, GRUB_OHCI_REG_RHUBPORT + port);
+-   status |=3D (enable << 1); /* XXX: Magic.  */
+-   grub_ohci_writereg32 (o, GRUB_OHCI_REG_RHUBPORT + port, status);
+-
+-   status =3D grub_ohci_readreg32 (o, GRUB_OHCI_REG_RHUBPORT + port);
+-   grub_dprintf ("ohci", "portstatus=3D0x%02x\n", status);
++   grub_ohci_writereg32 (o, GRUB_OHCI_REG_RHUBPORT + port,
++			 GRUB_OHCI_SET_PORT_RESET_STATUS_CHANGE);
++   grub_millisleep (10);
++
++   if (enable)
++     grub_ohci_writereg32 (o, GRUB_OHCI_REG_RHUBPORT + port,
++			   GRUB_OHCI_SET_PORT_ENABLE);
++   else
++     grub_ohci_writereg32 (o, GRUB_OHCI_REG_RHUBPORT + port,
++			   GRUB_OHCI_CLEAR_PORT_ENABLE);
++   grub_millisleep (10);
++
++   grub_dprintf ("ohci", "end of portstatus=3D0x%02x\n",
++		 grub_ohci_readreg32 (o, GRUB_OHCI_REG_RHUBPORT + port));
+=20
+    return GRUB_ERR_NONE;
+ }
+@@ -654,6 +854,39 @@
+   return portinfo & 0xFF;
+ }
+=20
++static grub_err_t
++grub_ohci_fini_hw (int noreturn __attribute__ ((unused)))
++{
++  struct grub_ohci *o;
++
++  for (o =3D ohci; o; o =3D o->next)
 +    {
-+      /* Do OHCI reset in case of unrecoverable error - maybe we will need
-+       * do more - re-enumerate bus etc. (?) */
++      int i, nports =3D grub_ohci_readreg32 (o, GRUB_OHCI_REG_RHUBA) & 0=
+xff;
++      for (i =3D 0; i < nports; i++)
++	grub_ohci_writereg32 (o, GRUB_OHCI_REG_RHUBPORT + i,
++			      GRUB_OHCI_CLEAR_PORT_ENABLE);
 +
-+      /* Suspend the OHCI by issuing a reset.  */
-+      grub_ohci_writereg32 (o, GRUB_OHCI_REG_CMDSTATUS, 1); /* XXX: Magic.  */
-+      grub_millisleep (1);
-+      grub_dprintf ("ohci", "Unrecoverable error - OHCI reset\n");
-+
-+      /* Misc. resets. */
-+      o->hcca->donehead = 0;
-+      grub_ohci_writereg32 (o, GRUB_OHCI_REG_INTSTATUS, 0x7f); /* Clears everything */
++      grub_ohci_writereg32 (o, GRUB_OHCI_REG_HCCA, 0);
 +      grub_ohci_writereg32 (o, GRUB_OHCI_REG_CONTROLHEAD, 0);
 +      grub_ohci_writereg32 (o, GRUB_OHCI_REG_CONTROLCURR, 0);
 +      grub_ohci_writereg32 (o, GRUB_OHCI_REG_BULKHEAD, 0);
 +      grub_ohci_writereg32 (o, GRUB_OHCI_REG_BULKCURR, 0);
-+
-+      /* Enable the OHCI.  */
-+      grub_ohci_writereg32 (o, GRUB_OHCI_REG_CONTROL, (2 << 6));
++      grub_ohci_writereg32 (o, GRUB_OHCI_REG_DONEHEAD, 0);
 +    }
-+  
-   grub_dprintf ("ohci", "OHCI finished, freeing, err=0x%02x (OHCI errcode=0x%02x)\n",
-                 err, errcode);
-   
-@@ -730,34 +813,32 @@
- 
- static grub_err_t
- grub_ohci_portstatus (grub_usb_controller_t dev,
--		      unsigned int port, unsigned int enable)
-+              unsigned int port, unsigned int enable)
- {
-    struct grub_ohci *o = (struct grub_ohci *) dev->data;
--   grub_uint32_t status;
- 
--   status = grub_ohci_readreg32 (o, GRUB_OHCI_REG_RHUBPORT + port);
-    grub_dprintf ("ohci", "begin of portstatus=0x%02x\n",
-                  grub_ohci_readreg32 (o, GRUB_OHCI_REG_RHUBPORT + port));
- 
--   /* Enable the port.  */
--   status = grub_ohci_readreg32 (o, GRUB_OHCI_REG_RHUBPORT + port);
--   status |= (enable << 1); /* XXX: Magic.  */
--   grub_ohci_writereg32 (o, GRUB_OHCI_REG_RHUBPORT + port, status);
--
--   /* Reset the port.  */
--   status = grub_ohci_readreg32 (o, GRUB_OHCI_REG_RHUBPORT + port);
--   status |= (1 << 4); /* XXX: Magic.  */
--   grub_ohci_writereg32 (o, GRUB_OHCI_REG_RHUBPORT + port, status);
-+   grub_ohci_writereg32 (o, GRUB_OHCI_REG_RHUBPORT + port,
-+             GRUB_OHCI_SET_PORT_RESET);
-    grub_millisleep (50); /* For root hub should be nominaly 50ms */
- 
-    /* End the reset signaling.  */
--   status = grub_ohci_readreg32 (o, GRUB_OHCI_REG_RHUBPORT + port);
--   status |= (1 << 20); /* XXX: Magic.  */
--   grub_ohci_writereg32 (o, GRUB_OHCI_REG_RHUBPORT + port, status);
-+   grub_ohci_writereg32 (o, GRUB_OHCI_REG_RHUBPORT + port,
-+             GRUB_OHCI_SET_PORT_RESET_STATUS_CHANGE);
-    grub_millisleep (10);
- 
--   status = grub_ohci_readreg32 (o, GRUB_OHCI_REG_RHUBPORT + port);
--   grub_dprintf ("ohci", "end of portstatus=0x%02x\n", status);
-+   if (enable)
-+     grub_ohci_writereg32 (o, GRUB_OHCI_REG_RHUBPORT + port,
-+               GRUB_OHCI_SET_PORT_ENABLE);
-+   else
-+     grub_ohci_writereg32 (o, GRUB_OHCI_REG_RHUBPORT + port,
-+               GRUB_OHCI_CLEAR_PORT_ENABLE);
-+   grub_millisleep (10);
 +
-+   grub_dprintf ("ohci", "end of portstatus=0x%02x\n",
-+         grub_ohci_readreg32 (o, GRUB_OHCI_REG_RHUBPORT + port));
- 
-    return GRUB_ERR_NONE;
- }
-diff -urB ./grub/bus/usb/uhci.c ./grub_patched/bus/usb/uhci.c
---- ./grub/bus/usb/uhci.c	2010-05-30 15:09:07.000000000 +0200
-+++ ./grub_patched/bus/usb/uhci.c	2010-05-28 21:26:39.000000000 +0200
-@@ -332,13 +332,20 @@
- }
- 
- static void
--grub_free_queue (struct grub_uhci *u, grub_uhci_td_t td)
-+grub_free_queue (struct grub_uhci *u, grub_uhci_td_t td,
-+                 grub_usb_transfer_t transfer)
++  return GRUB_ERR_NONE;
++}
++
++static grub_err_t
++grub_ohci_restore_hw (void)
++{
++  struct grub_ohci *o;
++
++  for (o =3D ohci; o; o =3D o->next)
++    grub_ohci_writereg32 (o, GRUB_OHCI_REG_HCCA, o->hcca_addr);
++
++  return GRUB_ERR_NONE;
++}
+=20
+ =0C
+ static struct grub_usb_controller_dev usb_controller =3D
+@@ -670,9 +903,12 @@
  {
--  /* Free the TDs in this queue.  */
--  while (td)
-+  int i; /* Index of TD in transfer */
-+  
-+  /* Free the TDs in this queue and set last_trans.  */
-+  for (i=0; td; i++)
+   grub_ohci_inithw ();
+   grub_usb_controller_dev_register (&usb_controller);
++  grub_loader_register_preboot_hook (grub_ohci_fini_hw, grub_ohci_restor=
+e_hw,
++				     GRUB_LOADER_PREBOOT_HOOK_PRIO_DISK);
+ }
+=20
+ GRUB_MOD_FINI(ohci)
+ {
++  grub_ohci_fini_hw (0);
+   grub_usb_controller_dev_unregister (&usb_controller);
+ }
+
+=3D=3D=3D modified file 'bus/usb/uhci.c'
+--- bus/usb/uhci.c	2010-05-05 08:40:48 +0000
++++ bus/usb/uhci.c	2010-05-23 13:08:06 +0000
+@@ -174,14 +174,15 @@
+     return 1;
+=20
+   u->iobase =3D base & GRUB_UHCI_IOMASK;
+-  grub_dprintf ("uhci", "class=3D0x%02x 0x%02x interface 0x%02x base=3D0=
+x%x\n",
+-		class, subclass, interf, u->iobase);
+=20
+   /* Reserve a page for the frame list.  */
+   u->framelist =3D grub_memalign (4096, 4096);
+   if (! u->framelist)
+     goto fail;
+=20
++  grub_dprintf ("uhci", "class=3D0x%02x 0x%02x interface 0x%02x base=3D0=
+x%x framelist=3D%p\n",
++		class, subclass, interf, u->iobase, u->framelist);
++
+   /* The framelist pointer of UHCI is only 32 bits, make sure this
+      code works on on 64 bits architectures.  */
+ #if GRUB_CPU_SIZEOF_VOID_P =3D=3D 8
+@@ -221,6 +222,9 @@
+     }
+ #endif
+=20
++  grub_dprintf ("uhci", "QH=3D%p, TD=3D%p\n",
++		u->qh, u->td);
++
+   /* Link all Transfer Descriptors in a list of available Transfer
+      Descriptors.  */
+   for (i =3D 0; i < 256; i++)
+@@ -441,6 +445,8 @@
+   if (! qh)
+     return grub_errno;
+=20
++  grub_dprintf ("uhci", "transfer, iobase:%08x\n", u->iobase);
++ =20
+   for (i =3D 0; i < transfer->transcnt; i++)
      {
-       grub_uhci_td_t tdprev;
- 
-+      /* Check state of TD and possibly set last_trans */
-+      if (transfer && (td->linkptr & 1))
-+        transfer->last_trans = i;
-+      
-       /* Unlink the queue.  */
-       tdprev = td;
-       td = (grub_uhci_td_t) td->linkptr2;
-@@ -461,7 +468,7 @@
- 	  td_prev->linkptr = 1;
- 
- 	  if (td_first)
--	    grub_free_queue (u, td_first);
-+	    grub_free_queue (u, td_first, NULL);
- 
- 	  return GRUB_USB_ERR_INTERNAL;
- 	}
-@@ -560,7 +567,7 @@
+       grub_usb_transaction_t tr =3D &transfer->transactions[i];
+@@ -548,7 +554,8 @@
+=20
+  fail:
+=20
+-  grub_dprintf ("uhci", "transaction failed\n");
++  if (err !=3D GRUB_USB_ERR_NONE)
++    grub_dprintf ("uhci", "transaction failed\n");
+=20
    /* Place the QH back in the free list and deallocate the associated
       TDs.  */
-   qh->elinkptr = 1;
--  grub_free_queue (u, td_first);
-+  grub_free_queue (u, td_first, transfer);
- 
-   return err;
+@@ -583,6 +590,8 @@
+   unsigned int status;
+   grub_uint64_t endtime;
+=20
++  grub_dprintf ("uhci", "portstatus, iobase:%08x\n", u->iobase);
++ =20
+   grub_dprintf ("uhci", "enable=3D%d port=3D%d\n", enable, port);
+=20
+   if (port =3D=3D 0)
+@@ -631,6 +640,8 @@
+   int reg;
+   unsigned int status;
+=20
++  grub_dprintf ("uhci", "detect_dev, iobase:%08x\n", u->iobase);
++ =20
+   if (port =3D=3D 0)
+     reg =3D GRUB_UHCI_REG_PORTSC1;
+   else if (port =3D=3D 1)
+
+=3D=3D=3D modified file 'bus/usb/usb.c'
+--- bus/usb/usb.c	2009-11-09 17:43:53 +0000
++++ bus/usb/usb.c	2010-05-23 13:08:06 +0000
+@@ -107,7 +107,7 @@
+ {
+   int i;
+=20
+-  for (i =3D 0; i < 16; i++)
++  for (i =3D 0; i < 256; i++)
+     dev->toggle[i] =3D 0;
+=20
+   return grub_usb_control_msg (dev, (GRUB_USB_REQTYPE_OUT
+@@ -163,6 +163,16 @@
+   grub_usb_err_t err;
+   int i;
+=20
++  /* First we have to read first 8 bytes only and determine
++   * max. size of packet */
++  dev->descdev.maxsize0 =3D 0; /* invalidating, for safety only, can be =
+removed if it is sure it is zero here */
++  err =3D grub_usb_get_descriptor (dev, GRUB_USB_DESCRIPTOR_DEVICE,
++				 0, 8, (char *) &dev->descdev);
++  if (err)
++    return err;
++
++  /* Now we have valid value in dev->descdev.maxsize0,
++   * so we can read whole device descriptor */
+   err =3D grub_usb_get_descriptor (dev, GRUB_USB_DESCRIPTOR_DEVICE,
+ 				 0, sizeof (struct grub_usb_desc_device),
+ 				 (char *) &dev->descdev);
+
+=3D=3D=3D modified file 'bus/usb/usbtrans.c'
+--- bus/usb/usbtrans.c	2010-05-22 22:13:37 +0000
++++ bus/usb/usbtrans.c	2010-05-23 13:10:07 +0000
+@@ -138,7 +138,7 @@
+   /* End with an empty OUT transaction.  */
+   transfer->transactions[datablocks + 1].size =3D 0;
+   transfer->transactions[datablocks + 1].data =3D 0;
+-  if (reqtype & 128)
++  if ((reqtype & 128) && datablocks)
+     transfer->transactions[datablocks + 1].pid =3D GRUB_USB_TRANSFER_TYP=
+E_OUT;
+   else
+     transfer->transactions[datablocks + 1].pid =3D GRUB_USB_TRANSFER_TYP=
+E_IN;
+@@ -148,6 +148,7 @@
+   err =3D dev->controller.dev->transfer (&dev->controller, transfer);
+=20
+   grub_free (transfer->transactions);
++ =20
+   grub_free (transfer);
+   grub_dma_free (data_chunk);
+   grub_dma_free (setupdata_chunk);
+@@ -207,7 +208,7 @@
+   datablocks =3D ((size + max - 1) / max);
+   transfer->transcnt =3D datablocks;
+   transfer->size =3D size - 1;
+-  transfer->endpoint =3D endpoint;
++  transfer->endpoint =3D endpoint & 15;
+   transfer->devaddr =3D dev->addr;
+   transfer->type =3D GRUB_USB_TRANSACTION_TYPE_BULK;
+   transfer->max =3D max;
+
+=3D=3D=3D modified file 'commands/usbtest.c'
+--- commands/usbtest.c	2010-05-23 12:37:28 +0000
++++ commands/usbtest.c	2010-05-23 13:41:32 +0000
+@@ -148,6 +148,8 @@
+=20
+   grub_printf ("%s speed device\n", usb_devspeed[dev->speed]);
+=20
++  return 0;
++
+   for (i =3D 0; i < descdev->configcnt; i++)
+     {
+       struct grub_usb_desc_config *config;
+
+=3D=3D=3D modified file 'disk/scsi.c'
+--- disk/scsi.c	2010-03-05 14:29:28 +0000
++++ disk/scsi.c	2010-05-23 13:08:06 +0000
+@@ -25,6 +25,7 @@
+ #include <grub/types.h>
+ #include <grub/scsi.h>
+ #include <grub/scsicmd.h>
++#include <grub/time.h>
+=20
+ =0C
+ static grub_scsi_dev_t grub_scsi_dev_list;
+@@ -50,7 +51,62 @@
  }
-@@ -609,7 +616,7 @@
-   grub_uhci_writereg16 (u, reg, enable << 9);
- 
-   /* Wait for the reset to complete.  XXX: How long exactly?  */
--  grub_millisleep (10);
-+  grub_millisleep (50); /* For root hub should be nominaly 50ms */
-   status = grub_uhci_readreg16 (u, reg);
-   grub_uhci_writereg16 (u, reg, status & ~(1 << 9));
-   grub_dprintf ("uhci", "reset completed\n");
-diff -urB ./grub/bus/usb/usbtrans.c ./grub_patched/bus/usb/usbtrans.c
---- ./grub/bus/usb/usbtrans.c	2010-05-30 15:09:07.000000000 +0200
-+++ ./grub_patched/bus/usb/usbtrans.c	2010-05-28 16:05:04.000000000 +0200
-@@ -167,6 +167,7 @@
-   transfer->type = GRUB_USB_TRANSACTION_TYPE_BULK;
-   transfer->max = max;
-   transfer->dev = dev;
-+  transfer->last_trans = -1; /* Reset index of last processed transaction (TD) */
- 
-   /* Allocate an array of transfer data structures.  */
-   transfer->transactions = grub_malloc (transfer->transcnt
-@@ -193,6 +194,13 @@
-     }
- 
-   err = dev->controller.dev->transfer (&dev->controller, transfer);
-+  /* We must remember proper toggle value even if some transactions
-+   * were not processed - correct value should be inversion of last
-+   * processed transaction (TD). */
-+  if (transfer->last_trans >= 0)
-+    toggle = transfer->transactions[transfer->last_trans].toggle ? 0 : 1;
-+  else
-+    toggle = dev->toggle[endpoint]; /* Nothing done, take original */
-   grub_dprintf ("usb", "toggle=%d\n", toggle);
-   dev->toggle[endpoint] = toggle;
- 
-diff -urB ./grub/disk/scsi.c ./grub_patched/disk/scsi.c
---- ./grub/disk/scsi.c	2010-05-30 15:09:07.000000000 +0200
-+++ ./grub_patched/disk/scsi.c	2010-05-30 15:59:32.000000000 +0200
-@@ -421,7 +421,7 @@
- 
-       /* According to USB MS tests specification, issue Test Unit Ready
-        * until OK */
--      maxtime = grub_get_time_ms () + 1000;
-+      maxtime = grub_get_time_ms () + 5000; /* It is safer value */
-       do
-         {
- 	  /* Timeout is necessary - for example in case when we have
-@@ -519,6 +519,37 @@
- 
-   /* XXX: Never reached.  */
-   return GRUB_ERR_NONE;
+=20
+ =0C
+-/* Determine the the device is removable and the type of the device
++/* Check result of previous operation.  */
++static grub_err_t
++grub_scsi_request_sense (grub_scsi_t scsi)
++{
++  struct grub_scsi_request_sense rs;
++  struct grub_scsi_request_sense_data rsd;
++  grub_err_t err;
 +
-+#if 0 /* Workaround - it works - but very slowly, from some reason
-+       * unknown to me (specially on OHCI). Do not use it. */
-+  /* Split transfer requests to device sector size because */
-+  /* some devices are not able to transfer more than 512-1024 bytes */
-+  grub_err_t err = GRUB_ERR_NONE;
++  rs.opcode =3D grub_scsi_cmd_request_sense;
++  rs.lun =3D scsi->lun << GRUB_SCSI_LUN_SHIFT;
++  rs.reserved1 =3D 0;
++  rs.reserved2 =3D 0;
++  rs.alloc_length =3D 0x12; /* XXX: Hardcoded for now */
++  rs.control =3D 0;
++  grub_memset (rs.pad, 0, sizeof(rs.pad));
 +
-+  for ( ; size; size--)
-+    {
-+      /* Depending on the type, select a read function.  */
-+      switch (scsi->devtype)
-+        {
-+          case grub_scsi_devtype_direct:
-+            err = grub_scsi_read10 (disk, sector, 1, buf);
-+            break;
++  err =3D scsi->dev->read (scsi, sizeof (rs), (char *) &rs,
++			 sizeof (rsd), (char *) &rsd);
++  if (err)
++    return err;
 +
-+          case grub_scsi_devtype_cdrom:
-+            err = grub_scsi_read12 (disk, sector, 1, buf);
-+            break;
++  return GRUB_ERR_NONE;
++}
++/* Self commenting... */
++static grub_err_t
++grub_scsi_test_unit_ready (grub_scsi_t scsi)
++{
++  struct grub_scsi_test_unit_ready tur;
++  grub_err_t err;
++  grub_err_t err_sense;
++ =20
++  tur.opcode =3D grub_scsi_cmd_test_unit_ready;
++  tur.lun =3D scsi->lun << GRUB_SCSI_LUN_SHIFT;
++  tur.reserved1 =3D 0;
++  tur.reserved2 =3D 0;
++  tur.reserved3 =3D 0;
++  tur.control =3D 0;
++  grub_memset (tur.pad, 0, sizeof(tur.pad));
 +
-+          default: /* This should not happen */
-+            return GRUB_ERR_READ_ERROR;
-+        }
-+      if (err)
-+        return err;
-+      sector++;
-+      buf += scsi->blocksize;
-+    }
++  err =3D scsi->dev->read (scsi, sizeof (tur), (char *) &tur,
++			 0, NULL);
++
++  /* Each SCSI command should be followed by Request Sense.
++     If not so, many devices STALLs or definitely freezes. */
++  err_sense =3D grub_scsi_request_sense (scsi);
++  if (err_sense !=3D GRUB_ERR_NONE)
++  	grub_errno =3D err;
++  /* err_sense is ignored for now and Request Sense Data also... */
++ =20
++  if (err)
++    return err;
++
++  return GRUB_ERR_NONE;
++}
++
++/* Determine if the device is removable and the type of the device
+    SCSI.  */
+ static grub_err_t
+ grub_scsi_inquiry (grub_scsi_t scsi)
+@@ -58,15 +114,26 @@
+   struct grub_scsi_inquiry iq;
+   struct grub_scsi_inquiry_data iqd;
+   grub_err_t err;
++  grub_err_t err_sense;
+=20
+   iq.opcode =3D grub_scsi_cmd_inquiry;
+   iq.lun =3D scsi->lun << GRUB_SCSI_LUN_SHIFT;
++  iq.page =3D 0;
+   iq.reserved =3D 0;
+   iq.alloc_length =3D 0x24; /* XXX: Hardcoded for now */
+-  iq.reserved2 =3D 0;
++  iq.control =3D 0;
++  grub_memset (iq.pad, 0, sizeof(iq.pad));
+=20
+   err =3D scsi->dev->read (scsi, sizeof (iq), (char *) &iq,
+ 			 sizeof (iqd), (char *) &iqd);
++
++  /* Each SCSI command should be followed by Request Sense.
++     If not so, many devices STALLs or definitely freezes. */
++  err_sense =3D grub_scsi_request_sense (scsi);
++  if (err_sense !=3D GRUB_ERR_NONE)
++  	grub_errno =3D err;
++  /* err_sense is ignored for now and Request Sense Data also... */
++
+   if (err)
+     return err;
+=20
+@@ -83,13 +150,27 @@
+   struct grub_scsi_read_capacity rc;
+   struct grub_scsi_read_capacity_data rcd;
+   grub_err_t err;
++  grub_err_t err_sense;
+=20
+   rc.opcode =3D grub_scsi_cmd_read_capacity;
+   rc.lun =3D scsi->lun << GRUB_SCSI_LUN_SHIFT;
+-  grub_memset (rc.reserved, 0, sizeof (rc.reserved));
+-
++  rc.logical_block_addr =3D 0;
++  rc.reserved1 =3D 0;
++  rc.reserved2 =3D 0;
++  rc.PMI =3D 0;
++  rc.control =3D 0;
++  rc.pad =3D 0;
++=09
+   err =3D scsi->dev->read (scsi, sizeof (rc), (char *) &rc,
+ 			 sizeof (rcd), (char *) &rcd);
++
++  /* Each SCSI command should be followed by Request Sense.
++     If not so, many devices STALLs or definitely freezes. */
++  err_sense =3D grub_scsi_request_sense (scsi);
++  if (err_sense !=3D GRUB_ERR_NONE)
++  	grub_errno =3D err;
++/* err_sense is ignored for now and Request Sense Data also... */
++
+   if (err)
+     return err;
+=20
+@@ -107,6 +188,8 @@
+ {
+   grub_scsi_t scsi;
+   struct grub_scsi_read10 rd;
++  grub_err_t err;
++  grub_err_t err_sense;
+=20
+   scsi =3D disk->data;
+=20
+@@ -118,7 +201,16 @@
+   rd.reserved2 =3D 0;
+   rd.pad =3D 0;
+=20
+-  return scsi->dev->read (scsi, sizeof (rd), (char *) &rd, size * scsi->=
+blocksize, buf);
++  err =3D scsi->dev->read (scsi, sizeof (rd), (char *) &rd, size * scsi-=
+>blocksize, buf);
++
++  /* Each SCSI command should be followed by Request Sense.
++     If not so, many devices STALLs or definitely freezes. */
++  err_sense =3D grub_scsi_request_sense (scsi);
++  if (err_sense !=3D GRUB_ERR_NONE)
++  	grub_errno =3D err;
++  /* err_sense is ignored for now and Request Sense Data also... */
 +
 +  return err;
-+#endif
  }
- 
- static grub_err_t
-diff -urB ./grub/disk/usbms.c ./grub_patched/disk/usbms.c
---- ./grub/disk/usbms.c	2010-05-30 15:09:07.000000000 +0200
-+++ ./grub_patched/disk/usbms.c	2010-05-24 20:38:23.000000000 +0200
-@@ -84,9 +84,10 @@
-       struct grub_usb_desc_device *descdev = &usbdev->descdev;
-       int i;
- 
--      if (descdev->class != 0 || descdev->subclass || descdev->protocol != 0)
--	return 0;
+=20
+ /* Send a SCSI request for DISK: read SIZE sectors starting with
+@@ -129,6 +221,8 @@
+ {
+   grub_scsi_t scsi;
+   struct grub_scsi_read12 rd;
++  grub_err_t err;
++  grub_err_t err_sense;
+=20
+   scsi =3D disk->data;
+=20
+@@ -139,7 +233,16 @@
+   rd.reserved =3D 0;
+   rd.control =3D 0;
+=20
+-  return scsi->dev->read (scsi, sizeof (rd), (char *) &rd, size * scsi->=
+blocksize, buf);
++  err =3D scsi->dev->read (scsi, sizeof (rd), (char *) &rd, size * scsi-=
+>blocksize, buf);
++
++  /* Each SCSI command should be followed by Request Sense.
++     If not so, many devices STALLs or definitely freezes. */
++  err_sense =3D grub_scsi_request_sense (scsi);
++  if (err_sense !=3D GRUB_ERR_NONE)
++  	grub_errno =3D err;
++  /* err_sense is ignored for now and Request Sense Data also... */
++
++  return err;
+ }
+=20
+ #if 0
+@@ -151,6 +254,8 @@
+ {
+   grub_scsi_t scsi;
+   struct grub_scsi_write10 wr;
++  grub_err_t err;
++  grub_err_t err_sense;
+=20
+   scsi =3D disk->data;
+=20
+@@ -162,7 +267,16 @@
+   wr.reserved2 =3D 0;
+   wr.pad =3D 0;
+=20
+-  return scsi->dev->write (scsi, sizeof (wr), (char *) &wr, size * scsi-=
+>blocksize, buf);
++  err =3D scsi->dev->write (scsi, sizeof (wr), (char *) &wr, size * scsi=
+->blocksize, buf);
++
++  /* Each SCSI command should be followed by Request Sense.
++     If not so, many devices STALLs or definitely freezes. */
++  err_sense =3D grub_scsi_request_sense (scsi);
++  if (err_sense !=3D GRUB_ERR_NONE)
++  	grub_errno =3D err;
++  /* err_sense is ignored for now and Request Sense Data also... */
++
++  return err;
+ }
+=20
+ /* Send a SCSI request for DISK: write the data stored in BUF to SIZE
+@@ -172,7 +286,9 @@
+ 		   grub_size_t size, char *buf)
+ {
+   grub_scsi_t scsi;
+-  struct grub_scsi_write10 wr;
++  struct grub_scsi_write12 wr;
++  grub_err_t err;
++  grub_err_t err_sense;
+=20
+   scsi =3D disk->data;
+=20
+@@ -181,9 +297,18 @@
+   wr.lba =3D grub_cpu_to_be32 (sector);
+   wr.size =3D grub_cpu_to_be32 (size);
+   wr.reserved =3D 0;
+-  wr.pad =3D 0;
 -
-+      if (descdev->class != 0 || descdev->subclass || descdev->protocol != 0
-+         || descdev->configcnt == 0)
-+         return 0;
-+         
-       /* XXX: Just check configuration 0 for now.  */
-       for (i = 0; i < usbdev->config[0].descconf->numif; i++)
+-  return scsi->dev->write (scsi, sizeof (wr), (char *) &wr, size * scsi-=
+>blocksize, buf);
++  wr.control =3D 0;
++
++  err =3D scsi->dev->write (scsi, sizeof (wr), (char *) &wr, size * scsi=
+->blocksize, buf);
++
++  /* Each SCSI command should be followed by Request Sense.
++     If not so, many devices STALLs or definitely freezes. */
++  err_sense =3D grub_scsi_request_sense (scsi);
++  if (err_sense !=3D GRUB_ERR_NONE)
++  	grub_errno =3D err;
++  /* err_sense is ignored for now and Request Sense Data also... */
++
++  return err;
+ }
+ #endif
+=20
+@@ -235,6 +360,7 @@
+   grub_err_t err;
+   int len;
+   int lun;
++  grub_uint64_t maxtime;
+=20
+   scsi =3D grub_malloc (sizeof (*scsi));
+   if (! scsi)
+@@ -292,6 +418,31 @@
+       else
+ 	disk->has_partitions =3D 1;
+=20
++
++      /* According to USB MS tests specification, issue Test Unit Ready
++       * until OK */
++      maxtime =3D grub_get_time_ms () + 1000;
++      do
++        {
++	  /* Timeout is necessary - for example in case when we have
++	   * universal card reader with more LUNs and we have only
++	   * one card inserted (or none), so only one LUN (or none)
++	   * will be ready - and we want not to hang... */
++	  if (grub_get_time_ms () > maxtime)
++            {
++              err =3D GRUB_ERR_READ_ERROR;
++              grub_free (scsi);
++              grub_dprintf ("scsi", "LUN is not ready - timeout\n");
++              return err;
++            }
++          err =3D grub_scsi_test_unit_ready (scsi);
++        }
++      while (err =3D=3D GRUB_ERR_READ_ERROR);
++      /* Reset grub_errno !
++       * It is set to some error code in loop before... */
++      grub_errno =3D GRUB_ERR_NONE;
++
++      /* Read capacity of media */
+       err =3D grub_scsi_read_capacity (scsi);
+       if (err)
  	{
-@@ -238,6 +239,7 @@
-   struct grub_usbms_csw status;
-   static grub_uint32_t tag = 0;
-   grub_usb_err_t err = GRUB_USB_ERR_NONE;
-+  grub_usb_err_t errCSW = GRUB_USB_ERR_NONE;
-   int retrycnt = 3 + 1;
-   grub_size_t i;
- 
-@@ -275,9 +277,8 @@
-     {
-       if (err == GRUB_USB_ERR_STALL)
- 	{
--	  grub_usb_clear_halt (dev->dev, dev->in->endp_addr);
- 	  grub_usb_clear_halt (dev->dev, dev->out->endp_addr);
--	  goto retry;
-+	  goto CheckCSW;
- 	}
-       return grub_error (GRUB_ERR_IO, "USB Mass Storage request failed");
+@@ -302,12 +453,14 @@
+=20
+       /* SCSI blocks can be something else than 512, although GRUB
+ 	 wants 512 byte blocks.  */
+-      disk->total_sectors =3D ((scsi->size * scsi->blocksize)
+-			     << GRUB_DISK_SECTOR_BITS);
++      disk->total_sectors =3D ((grub_uint64_t)scsi->size
++                             * (grub_uint64_t)scsi->blocksize)
++			    >> GRUB_DISK_SECTOR_BITS;
+=20
+-      grub_dprintf ("scsi", "capacity=3D%llu, blksize=3D%d\n",
+-		    (unsigned long long) disk->total_sectors,
+-		    scsi->blocksize);
++      grub_dprintf ("scsi", "blocks=3D%u, blocksize=3D%u\n",
++		    scsi->size, scsi->blocksize);
++      grub_dprintf ("scsi", "Disk total 512 sectors =3D %llu\n",
++		    disk->total_sectors);
+=20
+       return GRUB_ERR_NONE;
      }
-@@ -287,7 +288,12 @@
+
+=3D=3D=3D modified file 'disk/usbms.c'
+--- disk/usbms.c	2010-01-20 08:12:47 +0000
++++ disk/usbms.c	2010-05-23 14:08:52 +0000
+@@ -84,7 +84,8 @@
+       struct grub_usb_desc_device *descdev =3D &usbdev->descdev;
+       int i;
+=20
+-      if (descdev->class !=3D 0 || descdev->subclass || descdev->protoco=
+l !=3D 0)
++      if (descdev->class !=3D 0 || descdev->subclass || descdev->protoco=
+l !=3D 0
++	  || descdev->configcnt =3D=3D 0)
+ 	return 0;
+=20
+       /* XXX: Just check configuration 0 for now.  */
+@@ -93,19 +94,31 @@
+ 	  struct grub_usbms_dev *usbms;
+ 	  struct grub_usb_desc_if *interf;
+ 	  int j;
+-	  grub_uint8_t luns;
++	  grub_uint8_t luns =3D 0;
++
++	  grub_dprintf ("usbms", "alive\n");
+=20
+ 	  interf =3D usbdev->config[0].interf[i].descif;
+=20
+ 	  /* If this is not a USB Mass Storage device with a supported
+ 	     protocol, just skip it.  */
++	  grub_dprintf ("usbms", "iterate: interf=3D%d, class=3D%d, subclass=3D=
+%d, protocol=3D%d\n",
++	                i, interf->class, interf->subclass, interf->protocol);
++
+ 	  if (interf->class !=3D GRUB_USB_CLASS_MASS_STORAGE
+-	      || interf->subclass !=3D GRUB_USBMS_SUBCLASS_BULK
++	      || ( interf->subclass !=3D GRUB_USBMS_SUBCLASS_BULK &&
++	    /* Experimental support of RBC, MMC-2, UFI, SFF-8070i devices */
++	           interf->subclass !=3D GRUB_USBMS_SUBCLASS_RBC &&
++	           interf->subclass !=3D GRUB_USBMS_SUBCLASS_MMC2 &&
++	           interf->subclass !=3D GRUB_USBMS_SUBCLASS_UFI &&
++	           interf->subclass !=3D GRUB_USBMS_SUBCLASS_SFF8070 )
+ 	      || interf->protocol !=3D GRUB_USBMS_PROTOCOL_BULK)
+ 	    {
+ 	      continue;
+ 	    }
+=20
++	  grub_dprintf ("usbms", "alive\n");
++
+ 	  devcnt++;
+ 	  usbms =3D grub_zalloc (sizeof (struct grub_usbms_dev));
+ 	  if (! usbms)
+@@ -114,6 +127,8 @@
+ 	  usbms->dev =3D usbdev;
+ 	  usbms->interface =3D i;
+=20
++	  grub_dprintf ("usbms", "alive\n");
++
+ 	  /* Iterate over all endpoints of this interface, at least a
+ 	     IN and OUT bulk endpoint are required.  */
+ 	  for (j =3D 0; j < interf->endpointcnt; j++)
+@@ -125,14 +140,16 @@
+ 		{
+ 		  /* Bulk IN endpoint.  */
+ 		  usbms->in =3D endp;
+-		  grub_usb_clear_halt (usbdev, endp->endp_addr & 128);
++		  /* Clear Halt is not possible yet! */
++		  /* grub_usb_clear_halt (usbdev, endp->endp_addr); */
+ 		  usbms->in_maxsz =3D endp->maxpacket;
+ 		}
+ 	      else if (!(endp->endp_addr & 128) && (endp->attrib & 3) =3D=3D 2)=
+
+ 		{
+ 		  /* Bulk OUT endpoint.  */
+ 		  usbms->out =3D endp;
+-		  grub_usb_clear_halt (usbdev, endp->endp_addr & 128);
++		  /* Clear Halt is not possible yet! */
++		  /* grub_usb_clear_halt (usbdev, endp->endp_addr); */
+ 		  usbms->out_maxsz =3D endp->maxpacket;
+ 		}
+ 	    }
+@@ -143,51 +160,63 @@
+ 	      return 0;
+ 	    }
+=20
++	  grub_dprintf ("usbms", "alive\n");
++
++	  /* XXX: Activate the first configuration.  */
++	  grub_usb_set_configuration (usbdev, 1);
++
+ 	  /* Query the amount of LUNs.  */
+ 	  err =3D grub_usb_control_msg (usbdev, 0xA1, 254,
+ 				      0, i, 1, (char *) &luns);
++	=09
+ 	  if (err)
+ 	    {
+ 	      /* In case of a stall, clear the stall.  */
+ 	      if (err =3D=3D GRUB_USB_ERR_STALL)
+ 		{
+-		  grub_usb_clear_halt (usbdev, usbms->in->endp_addr & 3);
+-		  grub_usb_clear_halt (usbdev, usbms->out->endp_addr & 3);
++		  grub_usb_clear_halt (usbdev, usbms->in->endp_addr);
++		  grub_usb_clear_halt (usbdev, usbms->out->endp_addr);
+ 		}
+-
+ 	      /* Just set the amount of LUNs to one.  */
+ 	      grub_errno =3D GRUB_ERR_NONE;
+ 	      usbms->luns =3D 1;
+ 	    }
+ 	  else
+-	    usbms->luns =3D luns;
+-
+-	  /* XXX: Check the magic values, does this really make
+-	     sense?  */
+-	  grub_usb_control_msg (usbdev, (1 << 6) | 1, 255,
+-				0, i, 0, 0);
+-
+-	  /* XXX: To make Qemu work?  */
+-	  if (usbms->luns =3D=3D 0)
+-	    usbms->luns =3D 1;
++            /* luns =3D 0 means one LUN with ID 0 present ! */
++            /* We get from device not number of LUNs but highest
++             * LUN number. LUNs are numbered from 0,=20
++             * i.e. number of LUNs is luns+1 ! */
++	    usbms->luns =3D luns + 1;
++
++	  grub_dprintf ("usbms", "alive\n");
+=20
+ 	  usbms->next =3D grub_usbms_dev_list;
+ 	  grub_usbms_dev_list =3D usbms;
+=20
+-	  /* XXX: Activate the first configuration.  */
+-	  grub_usb_set_configuration (usbdev, 1);
+-
++#if 0 /* All this part should be probably deleted.
++     * This make trouble on some devices if they are not in
++     * Phase Error state - and there they should be not in such state...=
+
++     * Bulk only mass storage reset procedure should be used only
++     * on place and in time when it is really necessary. */
++	  /* Reset recovery procedure */
+ 	  /* Bulk-Only Mass Storage Reset, after the reset commands
+ 	     will be accepted.  */
+ 	  grub_usbms_reset (usbdev, i);
++	  grub_usb_clear_halt (usbdev, usbms->in->endp_addr);
++	  grub_usb_clear_halt (usbdev, usbms->out->endp_addr);
++#endif
+=20
+ 	  return 0;
+ 	}
+=20
++      grub_dprintf ("usbms", "alive\n");
+       return 0;
+     }
++  grub_dprintf ("usbms", "alive\n");
+=20
+   grub_usb_iterate (usb_iterate);
++  grub_dprintf ("usbms", "alive\n");
++
+ }
+=20
+ =0C
+@@ -225,6 +254,7 @@
+   static grub_uint32_t tag =3D 0;
+   grub_usb_err_t err =3D GRUB_USB_ERR_NONE;
+   int retrycnt =3D 3 + 1;
++  grub_size_t i;
+=20
+  retry:
+   retrycnt--;
+@@ -237,73 +267,89 @@
+   cbw.tag =3D tag++;
+   cbw.transfer_length =3D grub_cpu_to_le32 (size);
+   cbw.flags =3D (!read_write) << GRUB_USBMS_DIRECTION_BIT;
+-  cbw.lun =3D scsi->lun << GRUB_SCSI_LUN_SHIFT;
++  cbw.lun =3D scsi->lun; /* In USB MS CBW are LUN bits on another place =
+than in SCSI CDB, both should be set correctly. */
+   cbw.length =3D cmdsize;
+   grub_memcpy (cbw.cbwcb, cmd, cmdsize);
++ =20
++  /* Debug print of CBW content. */
++  grub_dprintf ("usb", "CBW: sign=3D0x%08x tag=3D0x%08x len=3D0x%08x\n",=
+
++  	cbw.signature, cbw.tag, cbw.transfer_length);
++  grub_dprintf ("usb", "CBW: flags=3D0x%02x lun=3D0x%02x CB_len=3D0x%02x=
+\n",
++  	cbw.flags, cbw.lun, cbw.length);
++  grub_dprintf ("usb", "CBW: cmd:\n %02x %02x %02x %02x %02x %02x %02x %=
+02x %02x %02x %02x %02x %02x %02x %02x %02x\n",
++  	cbw.cbwcb[ 0], cbw.cbwcb[ 1], cbw.cbwcb[ 2], cbw.cbwcb[ 3],
++  	cbw.cbwcb[ 4], cbw.cbwcb[ 5], cbw.cbwcb[ 6], cbw.cbwcb[ 7],
++  	cbw.cbwcb[ 8], cbw.cbwcb[ 9], cbw.cbwcb[10], cbw.cbwcb[11],
++  	cbw.cbwcb[12], cbw.cbwcb[13], cbw.cbwcb[14], cbw.cbwcb[15]);
+=20
+-  /* Write the request.  */
+-  err =3D grub_usb_bulk_write (dev->dev, dev->out->endp_addr & 15,
++  /* Write the request.
++   * XXX: Error recovery is maybe still not fully correct. */
++  err =3D grub_usb_bulk_write (dev->dev, dev->out->endp_addr,
+ 			     sizeof (cbw), (char *) &cbw);
+   if (err)
      {
-       err = grub_usb_bulk_read (dev->dev, dev->in->endp_addr, size, buf);
-       grub_dprintf ("usb", "read: %d %d\n", err, GRUB_USB_ERR_STALL); 
--      if (err) goto CheckCSW;
-+      if (err)
-+        {
-+          if (err == GRUB_USB_ERR_STALL)
-+	    grub_usb_clear_halt (dev->dev, dev->in->endp_addr);
-+          goto CheckCSW;
-+        }
-       /* Debug print of received data. */
-       grub_dprintf ("usb", "buf:\n");
-       if (size <= 64)
-@@ -301,6 +307,12 @@
-       err = grub_usb_bulk_write (dev->dev, dev->out->endp_addr, size, buf);
-       grub_dprintf ("usb", "write: %d %d\n", err, GRUB_USB_ERR_STALL);
-       grub_dprintf ("usb", "buf:\n");
-+      if (err)
-+        {
-+          if (err == GRUB_USB_ERR_STALL)
-+	    grub_usb_clear_halt (dev->dev, dev->out->endp_addr);
-+          goto CheckCSW;
-+        }
-       /* Debug print of sent data. */
-       if (size <= 256)
-         for (i=0; i<size; i++)
-@@ -311,15 +323,16 @@
- 
-   /* Read the status - (maybe) according to specification.  */
- CheckCSW:
--  err = grub_usb_bulk_read (dev->dev, dev->in->endp_addr,
-+  errCSW = grub_usb_bulk_read (dev->dev, dev->in->endp_addr,
- 		    sizeof (status), (char *) &status);
--  if (err)
-+  if (errCSW)
+       if (err =3D=3D GRUB_USB_ERR_STALL)
+ 	{
++	  grub_usb_clear_halt (dev->dev, dev->in->endp_addr);
+ 	  grub_usb_clear_halt (dev->dev, dev->out->endp_addr);
+ 	  goto retry;
+ 	}
+       return grub_error (GRUB_ERR_IO, "USB Mass Storage request failed")=
+;
+     }
+=20
+-  /* Read/write the data.  */
+-  if (read_write =3D=3D 0)
++  /* Read/write the data, (maybe) according to specification.  */
++  if (size && (read_write =3D=3D 0))
      {
-       grub_usb_clear_halt (dev->dev, dev->in->endp_addr);
--      err = grub_usb_bulk_read (dev->dev, dev->in->endp_addr,
-+      errCSW = grub_usb_bulk_read (dev->dev, dev->in->endp_addr,
- 			        sizeof (status), (char *) &status);
+-      err =3D grub_usb_bulk_read (dev->dev, dev->in->endp_addr & 15, siz=
+e, buf);
+-      grub_dprintf ("usb", "read: %d %d\n", err, GRUB_USB_ERR_STALL);
 -      if (err)
-+      if (errCSW)
-         { /* Bulk-only reset device. */
-+          grub_dprintf ("usb", "Bulk-only reset device - errCSW\n");
-           grub_usbms_reset (dev->dev, dev->interface);
-           grub_usb_clear_halt (dev->dev, dev->in->endp_addr);
-           grub_usb_clear_halt (dev->dev, dev->out->endp_addr);
-@@ -332,9 +345,11 @@
-   	status.signature, status.tag, status.residue);
-   grub_dprintf ("usb", "CSW: status=0x%02x\n", status.status);
-   
--  /* If phase error, do bulk-only reset device. */
--  if (status.status == 2)
--    {
-+  /* If phase error or not valid signature, do bulk-only reset device. */
-+  if ((status.status == 2) ||
-+      (status.signature != grub_cpu_to_le32(0x53425355)))
-+    { /* Bulk-only reset device. */
-+      grub_dprintf ("usb", "Bulk-only reset device - bad status\n");
+-	{
+-	  if (err =3D=3D GRUB_USB_ERR_STALL)
+-	    {
+-	      grub_usb_clear_halt (dev->dev, dev->in->endp_addr);
+-	      goto retry;
+-	    }
+-	  return grub_error (GRUB_ERR_READ_ERROR,
+-			     "can't read from USB Mass Storage device");
+-	}
++      err =3D grub_usb_bulk_read (dev->dev, dev->in->endp_addr, size, bu=
+f);
++      grub_dprintf ("usb", "read: %d %d\n", err, GRUB_USB_ERR_STALL);=20
++      if (err) goto CheckCSW;
++      /* Debug print of received data. */
++      grub_dprintf ("usb", "buf:\n");
++      if (size <=3D 64)
++        for (i=3D0; i<size; i++)
++          grub_dprintf ("usb", "0x%02x: 0x%02x\n", i, buf[i]);
++      else
++          grub_dprintf ("usb", "Too much data for debug print...\n");
+     }
+-  else
++  else if (size)
+     {
+-      err =3D grub_usb_bulk_write (dev->dev, dev->in->endp_addr & 15, si=
+ze, buf);
++      err =3D grub_usb_bulk_write (dev->dev, dev->out->endp_addr, size, =
+buf);
+       grub_dprintf ("usb", "write: %d %d\n", err, GRUB_USB_ERR_STALL);
+-      if (err)
+-	{
+-	  if (err =3D=3D GRUB_USB_ERR_STALL)
+-	    {
+-	      grub_usb_clear_halt (dev->dev, dev->out->endp_addr);
+-	      goto retry;
+-	    }
+-	  return grub_error (GRUB_ERR_WRITE_ERROR,
+-			     "can't write to USB Mass Storage device");
+-	}
++      grub_dprintf ("usb", "buf:\n");
++      /* Debug print of sent data. */
++      if (size <=3D 256)
++        for (i=3D0; i<size; i++)
++          grub_dprintf ("usb", "0x%02x: 0x%02x\n", i, buf[i]);
++      else
++          grub_dprintf ("usb", "Too much data for debug print...\n");
+     }
+=20
+-  /* Read the status.  */
+-  err =3D grub_usb_bulk_read (dev->dev, dev->in->endp_addr & 15,
+-			    sizeof (status), (char *) &status);
++  /* Read the status - (maybe) according to specification.  */
++CheckCSW:
++  err =3D grub_usb_bulk_read (dev->dev, dev->in->endp_addr,
++		    sizeof (status), (char *) &status);
+   if (err)
+     {
+-      if (err =3D=3D GRUB_USB_ERR_STALL)
+-	{
+-	  grub_usb_clear_halt (dev->dev, dev->in->endp_addr);
++      grub_usb_clear_halt (dev->dev, dev->in->endp_addr);
++      err =3D grub_usb_bulk_read (dev->dev, dev->in->endp_addr,
++			        sizeof (status), (char *) &status);
++      if (err)
++        { /* Bulk-only reset device. */
++          grub_usbms_reset (dev->dev, dev->interface);
++          grub_usb_clear_halt (dev->dev, dev->in->endp_addr);
++          grub_usb_clear_halt (dev->dev, dev->out->endp_addr);
+ 	  goto retry;
+-	}
+-      return grub_error (GRUB_ERR_READ_ERROR,
+-			 "can't read status from USB Mass Storage device");
++        }
+     }
+=20
+-  /* XXX: Magic and check this code.  */
++  /* Debug print of CSW content. */
++  grub_dprintf ("usb", "CSW: sign=3D0x%08x tag=3D0x%08x resid=3D0x%08x\n=
+",
++  	status.signature, status.tag, status.residue);
++  grub_dprintf ("usb", "CSW: status=3D0x%02x\n", status.status);
++ =20
++  /* If phase error, do bulk-only reset device. */
+   if (status.status =3D=3D 2)
+     {
+-      /* XXX: Phase error, reset device.  */
        grub_usbms_reset (dev->dev, dev->interface);
        grub_usb_clear_halt (dev->dev, dev->in->endp_addr);
        grub_usb_clear_halt (dev->dev, dev->out->endp_addr);
-@@ -342,9 +356,13 @@
-       goto retry;
-     }
- 
--  if (status.status)
-+  /* If "command failed" status or data transfer failed -> error */
-+  if ((status.status || err) && !read_write)
-     return grub_error (GRUB_ERR_READ_ERROR,
- 		       "error communication with USB Mass Storage device");
-+  else if ((status.status || err) && read_write)
-+    return grub_error (GRUB_ERR_WRITE_ERROR,
-+		       "error communication with USB Mass Storage device");
- 
-   return GRUB_ERR_NONE;
+@@ -384,8 +430,11 @@
+=20
+ GRUB_MOD_INIT(usbms)
+ {
++  grub_dprintf ("usbms", "alive\n");
+   grub_usbms_finddevs ();
++  grub_dprintf ("usbms", "alive\n");
+   grub_scsi_dev_register (&grub_usbms_dev);
++  grub_dprintf ("usbms", "alive\n");
  }
-diff -urB ./grub/include/grub/usb.h ./grub_patched/include/grub/usb.h
---- ./grub/include/grub/usb.h	2010-05-30 15:09:07.000000000 +0200
-+++ ./grub_patched/include/grub/usb.h	2010-05-24 19:49:11.000000000 +0200
-@@ -35,7 +35,8 @@
-     GRUB_USB_ERR_NAK,
-     GRUB_USB_ERR_BABBLE,
-     GRUB_USB_ERR_TIMEOUT,
--    GRUB_USB_ERR_BITSTUFF
-+    GRUB_USB_ERR_BITSTUFF,
-+    GRUB_USB_ERR_UNRECOVERABLE
-   } grub_usb_err_t;
- 
+=20
+ GRUB_MOD_FINI(usbms)
+
+=3D=3D=3D modified file 'hello/hello.c'
+--- hello/hello.c	2010-01-03 18:50:51 +0000
++++ hello/hello.c	2010-05-25 21:24:37 +0000
+@@ -31,7 +31,12 @@
+ 		int argc __attribute__ ((unused)),
+ 		char **args __attribute__ ((unused)))
+ {
+-  grub_printf ("Hello World\n");
++  grub_uint32_t r0;
++  asm volatile (".set mips64");
++  asm volatile ("mfc0 %0, $16, 0" : "=3Dr" (r0));
++  asm volatile (".set mips3");
++
++  grub_printf ("%08x\n", r0);
+   return 0;
+ }
+=20
+
+=3D=3D=3D modified file 'include/grub/scsicmd.h'
+--- include/grub/scsicmd.h	2008-08-27 15:05:00 +0000
++++ include/grub/scsicmd.h	2010-05-23 13:08:06 +0000
+@@ -25,14 +25,26 @@
+ #define GRUB_SCSI_REMOVABLE_BIT	7
+ #define GRUB_SCSI_LUN_SHIFT	5
+=20
++struct grub_scsi_test_unit_ready
++{
++  grub_uint8_t opcode;
++  grub_uint8_t lun; /* 7-5 LUN, 4-0 reserved */
++  grub_uint8_t reserved1;
++  grub_uint8_t reserved2;
++  grub_uint8_t reserved3;
++  grub_uint8_t control;
++  grub_uint8_t pad[6]; /* To be ATAPI compatible */
++} __attribute__((packed));
++
+ struct grub_scsi_inquiry
+ {
+   grub_uint8_t opcode;
+-  grub_uint8_t lun;
+-  grub_uint16_t reserved;
+-  grub_uint16_t alloc_length;
+-  grub_uint8_t reserved2;
+-  grub_uint8_t pad[5];
++  grub_uint8_t lun; /* 7-5 LUN, 4-1 reserved, 0 EVPD */
++  grub_uint8_t page; /* page code if EVPD=3D1 */
++  grub_uint8_t reserved;
++  grub_uint8_t alloc_length;
++  grub_uint8_t control;
++  grub_uint8_t pad[6]; /* To be ATAPI compatible */
+ } __attribute__((packed));
+=20
+ struct grub_scsi_inquiry_data
+@@ -47,12 +59,42 @@
+   char prodrev[4];
+ } __attribute__((packed));
+=20
++struct grub_scsi_request_sense
++{
++  grub_uint8_t opcode;
++  grub_uint8_t lun; /* 7-5 LUN, 4-0 reserved */
++  grub_uint8_t reserved1;
++  grub_uint8_t reserved2;
++  grub_uint8_t alloc_length;
++  grub_uint8_t control;
++  grub_uint8_t pad[6]; /* To be ATAPI compatible */
++} __attribute__((packed));
++
++struct grub_scsi_request_sense_data
++{
++  grub_uint8_t error_code; /* 7 Valid, 6-0 Err. code */
++  grub_uint8_t segment_number;
++  grub_uint8_t sense_key; /*7 FileMark, 6 EndOfMedia, 5 ILI, 4-0 sense k=
+ey */
++  grub_uint32_t information;
++  grub_uint8_t additional_sense_length;
++  grub_uint32_t cmd_specific_info;
++  grub_uint8_t additional_sense_code;
++  grub_uint8_t additional_sense_code_qualifier;
++  grub_uint8_t field_replaceable_unit_code;
++  grub_uint8_t sense_key_specific[3];
++  /* there can be additional sense field */
++} __attribute__((packed));
++
+ struct grub_scsi_read_capacity
+ {
+   grub_uint8_t opcode;
+-  grub_uint8_t lun;
+-  grub_uint8_t reserved[8];
+-  grub_uint8_t pad[2];
++  grub_uint8_t lun; /* 7-5 LUN, 4-1 reserved, 0 reserved */
++  grub_uint32_t logical_block_addr; /* only if PMI=3D1 */
++  grub_uint8_t reserved1;
++  grub_uint8_t reserved2;
++  grub_uint8_t PMI;
++  grub_uint8_t control;
++  grub_uint16_t pad; /* To be ATAPI compatible */
+ } __attribute__((packed));
+=20
+ struct grub_scsi_read_capacity_data
+@@ -106,11 +148,13 @@
  typedef enum
-diff -urB ./grub/include/grub/usbtrans.h ./grub_patched/include/grub/usbtrans.h
---- ./grub/include/grub/usbtrans.h	2010-05-30 15:09:07.000000000 +0200
-+++ ./grub_patched/include/grub/usbtrans.h	2010-05-24 19:52:48.000000000 +0200
-@@ -58,6 +58,9 @@
-   struct grub_usb_device *dev;
- 
-   struct grub_usb_transaction *transactions;
-+  
-+  int last_trans;
-+  /* Index of last processed transaction in OHCI/UHCI driver. */
- };
- typedef struct grub_usb_transfer *grub_usb_transfer_t;
- 
+   {
+     grub_scsi_cmd_inquiry =3D 0x12,
++    grub_scsi_cmd_test_unit_ready =3D 0x00,
+     grub_scsi_cmd_read_capacity =3D 0x25,
+     grub_scsi_cmd_read10 =3D 0x28,
+     grub_scsi_cmd_write10 =3D 0x2a,
+     grub_scsi_cmd_read12 =3D 0xa8,
+-    grub_scsi_cmd_write12 =3D 0xaa
++    grub_scsi_cmd_write12 =3D 0xaa,
++    grub_scsi_cmd_request_sense =3D 0x03
+   } grub_scsi_cmd_t;
+=20
+ typedef enum
 
---=-gGyHnhUSNfEAIpSW4BAR--
+=3D=3D=3D modified file 'include/grub/usb.h'
+--- include/grub/usb.h	2009-11-09 17:43:53 +0000
++++ include/grub/usb.h	2010-05-23 13:08:06 +0000
+@@ -156,7 +156,7 @@
+   int initialized;
+=20
+   /* Data toggle values (used for bulk transfers only).  */
+-  int toggle[16];
++  int toggle[256];
+=20
+   /* Device-specific data.  */
+   void *data;
+@@ -184,7 +184,12 @@
+=20
+ typedef enum
+   {
+-    GRUB_USBMS_SUBCLASS_BULK =3D 0x06
++    GRUB_USBMS_SUBCLASS_BULK =3D 0x06,
++  	/* Experimental support for non-pure SCSI devices */
++    GRUB_USBMS_SUBCLASS_RBC =3D 0x01,
++    GRUB_USBMS_SUBCLASS_MMC2 =3D 0x02,
++    GRUB_USBMS_SUBCLASS_UFI =3D 0x04,
++    GRUB_USBMS_SUBCLASS_SFF8070 =3D 0x05
+   } grub_usbms_subclass_t;
+=20
+ typedef enum
 
+=3D=3D=3D modified file 'include/grub/usbtrans.h'
+--- include/grub/usbtrans.h	2010-05-05 08:40:48 +0000
++++ include/grub/usbtrans.h	2010-05-23 13:08:06 +0000
+@@ -86,9 +86,9 @@
+=20
+ #define GRUB_USB_REQ_HUB_GET_PORT_STATUS 0x00
+=20
+-#define GRUB_USB_FEATURE_ENDP_HALT	0x01
+-#define GRUB_USB_FEATURE_DEV_REMOTE_WU	0x02
+-#define GRUB_USB_FEATURE_TEST_MODE	0x04
++#define GRUB_USB_FEATURE_ENDP_HALT	0x00
++#define GRUB_USB_FEATURE_DEV_REMOTE_WU	0x01
++#define GRUB_USB_FEATURE_TEST_MODE	0x02
+=20
+ #define GRUB_USB_HUB_STATUS_CONNECTED	(1 << 0)
+ #define GRUB_USB_HUB_STATUS_LOWSPEED	(1 << 9)
+
+=3D=3D=3D modified file 'loader/multiboot_elfxx.c'
+--- loader/multiboot_elfxx.c	2010-04-03 12:29:11 +0000
++++ loader/multiboot_elfxx.c	2010-05-26 20:38:23 +0000
+@@ -74,7 +74,11 @@
+   if (ehdr->e_phoff + ehdr->e_phnum * ehdr->e_phentsize > MULTIBOOT_SEAR=
+CH)
+     return grub_error (GRUB_ERR_BAD_OS, "program header at a too high of=
+fset");
+=20
+-#ifdef MULTIBOOT_LOAD_ELF64
++#if defined (MULTIBOOT_LOAD_ELF64) && defined (__mips)
++  /* We still in 32-bit mode.  */
++  if (ehdr->e_entry < 0xffffffff80000000ULL)
++    return grub_error (GRUB_ERR_BAD_OS, "invalid entry point for ELF64")=
+;
++#else
+   /* We still in 32-bit mode.  */
+   if (ehdr->e_entry > 0xffffffff)
+     return grub_error (GRUB_ERR_BAD_OS, "invalid entry point for ELF64")=
+;
+
+=3D=3D=3D modified file 'util/grub-mkimage.c'
+--- util/grub-mkimage.c	2010-05-22 14:58:45 +0000
++++ util/grub-mkimage.c	2010-05-26 20:37:05 +0000
+@@ -1015,14 +1015,17 @@
+       boot_size =3D grub_util_get_image_size (boot_path);
+       boot_img =3D grub_util_read_image (boot_path);
+=20
+-      rom_size =3D core_size + boot_size;
++      rom_size =3D ALIGN_UP (core_size + boot_size, 512 * 1024);
+=20
+       rom_img =3D xmalloc (rom_size);
+       memset (rom_img, 0, rom_size);=20
+=20
+       memcpy (rom_img, boot_img, boot_size);
+=20
+-      memcpy (rom_img + boot_size, core_img, core_size);     =20
++      memcpy (rom_img + boot_size, core_img, core_size);
++
++      memset (rom_img + boot_size + core_size, 0,
++	      rom_size - (boot_size + core_size));
+=20
+       free (core_img);
+       core_img =3D rom_img;
+
+
+--------------070805010601030902010102--
+
+--------------enigD4511BB636DE67993AC1D511
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.10 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
+
+iF4EAREKAAYFAkwC5hAACgkQNak7dOguQgntdAEAiSK9n3+UgL/zLE83ifyOB22h
+rLK+jfFHir0rNyOef6YBALiRCHxIijQzLtooa0WPtmntV6h7QvQlrrtO//EP7AHj
+=+i+T
+-----END PGP SIGNATURE-----
+
+--------------enigD4511BB636DE67993AC1D511--
 
