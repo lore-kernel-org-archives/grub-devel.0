@@ -1,53 +1,54 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OJA4M-0004Z7-E7
-	for mharc-grub-devel@gnu.org; Mon, 31 May 2010 14:50:38 -0400
-Received: from [140.186.70.92] (port=47598 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OJA4J-0004Nw-47
-	for grub-devel@gnu.org; Mon, 31 May 2010 14:50:36 -0400
+	id 1OJCLU-0000hC-BZ
+	for mharc-grub-devel@gnu.org; Mon, 31 May 2010 17:16:28 -0400
+Received: from [140.186.70.92] (port=32931 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OJCLR-0000gy-49
+	for grub-devel@gnu.org; Mon, 31 May 2010 17:16:26 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1OJ9pr-0001vj-OC
-	for grub-devel@gnu.org; Mon, 31 May 2010 14:35:41 -0400
-Received: from mail-ew0-f216.google.com ([209.85.219.216]:60678)
+	(envelope-from <phcoder@gmail.com>) id 1OJCLP-000341-O0
+	for grub-devel@gnu.org; Mon, 31 May 2010 17:16:25 -0400
+Received: from ey-out-1920.google.com ([74.125.78.149]:11175)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1OJ9pr-0001vU-Js
-	for grub-devel@gnu.org; Mon, 31 May 2010 14:35:39 -0400
-Received: by ewy8 with SMTP id 8so1032604ewy.8
-	for <grub-devel@gnu.org>; Mon, 31 May 2010 11:35:38 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1OJCLP-00033l-E0
+	for grub-devel@gnu.org; Mon, 31 May 2010 17:16:23 -0400
+Received: by ey-out-1920.google.com with SMTP id 13so462769eye.34
+	for <grub-devel@gnu.org>; Mon, 31 May 2010 14:16:22 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from
 	:user-agent:mime-version:to:subject:references:in-reply-to
 	:x-enigmail-version:content-type;
-	bh=vFXQW2cAoWF0aavyYUW7ih8FoQNjIqkKMJvwudrXrGk=;
-	b=KrzolKZLdEcvmcppy/hxsckMxSyihww4/a21Ip+kex1o4gerr2B2m6Jarv+CHW9XYT
-	NdSjR8/KPVU1fF00bVMhDaAtyca/uL8f/1+Zq+C5UGX8HFAzaZ6+HCUUlZ3FyDldnCc9
-	rZyT52oaohCJKOka4uLWcQLJEN31ocwE7yIko=
+	bh=FuUgOPwdko4WjOa/A9pP3UGnWF0CVjqcXzrovcPSoKc=;
+	b=n+nT9CDHZxlRkgkjr5h+7DIHJeSJ/6CTYO9Kj2OpA3FVyLKhAqN6eGGOur+nE0mnEZ
+	jXy3VCPDyg78jq9Du36c6ilznajK5DYhjGa0HtamSAUzrZ6aysaOyU/rlaO4NKAVo8Mn
+	daumVuNGdnhqAsqHL2PrtufZ3nRy7Pjp+gG0k=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:x-enigmail-version:content-type;
-	b=LdemTU2yiPHOsHy3Nhe4Y2lhgOZu5GL/CLMoVPvueVKUL86kJtApFZwVELKxTAB5mA
-	CA/vPPjsctj56PH0ueKS+6g38sr5kp88PloWup/25kDghbQi4ZJPW7WTHq8AIbqkCmNp
-	JeonJddiTBwAqATGSQSyaiAORKj5v3fFkWtg8=
-Received: by 10.213.108.73 with SMTP id e9mr2294357ebp.42.1275330938647;
-	Mon, 31 May 2010 11:35:38 -0700 (PDT)
-Received: from debian.bg45.phnet (gprs57.swisscom-mobile.ch [193.247.250.57])
-	by mx.google.com with ESMTPS id 15sm3214542ewy.0.2010.05.31.11.35.35
+	b=wZrmCJSonvVcScK/pyEJnCeCSBoKAkJu4yr6+KfiH3bbIxl4enYDQpdp69OHRAwHnq
+	Prbu7CjLNtoeuygEAIgz2wzAvuUVK0EeeQwU+XHJIc0l+meI/Sb8+0bGBs7/wDX3ogf+
+	ZWiHThe8C2di+6+2bmMsArNZ7a/VE91FUoKAY=
+Received: by 10.213.3.83 with SMTP id 19mr2520613ebm.79.1275340581798;
+	Mon, 31 May 2010 14:16:21 -0700 (PDT)
+Received: from debian.bg45.phnet (gprs17.swisscom-mobile.ch [193.247.250.17])
+	by mx.google.com with ESMTPS id 16sm3310576ewy.7.2010.05.31.14.16.16
 	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Mon, 31 May 2010 11:35:36 -0700 (PDT)
-Message-ID: <4C040166.3030502@gmail.com>
-Date: Mon, 31 May 2010 20:35:18 +0200
+	Mon, 31 May 2010 14:16:19 -0700 (PDT)
+Message-ID: <4C042719.4050907@gmail.com>
+Date: Mon, 31 May 2010 23:16:09 +0200
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla-Thunderbird 2.0.0.22 (X11/20091109)
 MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <4BFF1337.3020100@gmail.com>
-In-Reply-To: <4BFF1337.3020100@gmail.com>
+References: <AANLkTikUe1KfFG2RPDESO4gyQksic6bpZGRL-b5SqjmJ@mail.gmail.com>	<4BF2DE4F.7070209@gmail.com>	<AANLkTilWh112M9zv62M021h_b3vrQGwutWzRArCa83Qb@mail.gmail.com>	<4BF2F68E.8090906@gmail.com>	<AANLkTin9J7QOZKkJfRBwH8M6K_s6sAQ2QNBAX61NSuEj@mail.gmail.com>	<AANLkTilE-pmPXwkzqasVLGIkVixUF1KmF2sVmk8k4t0I@mail.gmail.com>	<4BF42759.1010503@gmail.com>	<AANLkTilM_rdrTmH_NP-TZYGX2vrtnc4XSQ-zse_sKffd@mail.gmail.com>	<AANLkTik2lzjb6fSQtQxKLT74tZT29E8ED5xf3fwK6wyA@mail.gmail.com>	<4BF43302.6080106@gmail.com>	<AANLkTikfVzzQnIUyOKr6SqAuanrDSB_uoHV-3aWLBz8e@mail.gmail.com>	<4BF43A0A.80801@gmail.com>
+	<4BF8FA66.5060702@gmail.com>
+In-Reply-To: <4BF8FA66.5060702@gmail.com>
 X-Enigmail-Version: 0.95.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="------------enig72FB95815551E0B77CA635AD"
+	boundary="------------enig912E0A7E5D9A366BAC431F9E"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [Patch] Discard incorrect nested partitions (fixes #29956)
+Subject: Re: Are BSD partitions not supported?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,83 +61,99 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 31 May 2010 18:50:36 -0000
+X-List-Received-Date: Mon, 31 May 2010 21:16:26 -0000
 
 This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig72FB95815551E0B77CA635AD
+--------------enig912E0A7E5D9A366BAC431F9E
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
 Gr=C3=A9goire Sutre wrote:
-> Hi,
+> On 05/19/2010 09:20 PM, Vladimir '=CF=86-coder/phcoder' Serbinenko wrot=
+e:
 >
-> Regarding the nested partition code, there is an implicit assumption
-> that each partition should be contained in its parent, i.e. its sectors=
+> [snip]
+> -  delta =3D grub_partition_get_start (disk->partition);
+> +      delta =3D grub_le_to_cpu32 (whole_disk_be.offset);
+>
+> As dicsussed on irc, this makes the delta completely dependent on the
+> c: entry of the disklabel, which could be bogus.
+>
+Looks like we have to have different behaviour for different BSDs. Since
+it looks like generic code would fail for ThisBSD or ThatBSD, I propose
+to go by as-needed basis. So I think we should:
+-restrict bsdlabel to being embed into msdos partitions of types a5, a6
+or a9.
+-conditionalise the behaviour and use my patch for a5 (FreeBSD) and
+current behaviour for a6 (OpenBSD) and a9 (NetBSD).
+I recognise that it's ugly.
+Another possibility is to have both (hdX,msdosY,freebsdZ) and
+(hdX,msdosY,netbsdZ) syntax but it would result in many confusing ghost
+partitions. But since bsdlabel is so disorganised and ugly I prefer to
+limit its support to minimum.
+> For instance, on NetBSD/i386, the system seems to work fine with random=
 
->  should also be sectors of its parent.
->
-> This ``physical nesting'' is checked in grub_disk_read, but it would
-> be better to check it before that.
->
-> The attached patch discards partitions that are invalid w.r.t. physical=
+> entries for c: in the disk label stored on the disk. Even a null offset=
 
-> nesting.  This solves, in particular, a problem related to NetBSD (and
-> OpenBSD) disklabels.
-There are few ramifications of this patch. First of all some partitions
-which are just barely outside of the host partition will lead to
-something like "partition not found" errors in grub-probe. This message
-should be more informative (the easiest way is to issue a warning in
-grub-probe if partitions are discarded except some cases where it's
-known not to affect the functionality like 'd' "subpartitions", probably
-such a warning in grub proper would be too annoying though).
-Then if you check partitions when iterating no need to recheck in
-adjust_range.
+> is fine.  The in-core disklabel shown by the command disklabel (without=
+
+> -r) is the correct one.  I give an example below, which was obtained on=
+
+> system booted from wd0.
 >
-> With this patch, ``external'' partitions in a disklabel simply do not
-> show up as BSD partitions.  For instance (see bug #29956 for an image):=
+> IMHO, the current code is better for the cases where the offsets in the=
+
+> disklabel are absolute addresses, since it performs exactly the inverse=
+
+> translation of the one done in grub_partition_get_start(), which AFAICS=
+
+> is supposed to return the absolute address.
+>
+> What we want here is to diverge from that code when the disklabel
+> offsets are relative.  I believe that testing whether c: has a null
+> offset gives the answer.  I changed Vladimir's second patch to do that.=
 
 >
-> MBR Partition table:
-> 0: NetBSD    start 32, size 1000
-> 1: DOS       start 1040, size 1000
->
-> NetBSD Disklabel (stored in MBR partition 0)
-> 5 partitions:
-> #        size    offset     fstype [fsize bsize cpg/sgs]
->  a:      1000        32     4.2BSD
->  c:      1000        32     unused
->  d:      2048         0     unused
->  e:      1000      1040      MSDOS
->
->
-> The e: partition is external: it is not contained in MBR NetBSD
-> partition.
->
-> Without the patch, we get:
->
-> $ grub-probe -m /dev/null -t drive -d /dev/rvnd0e
-> (/dev/rvnd0d,1,5)   # this is (/dev/rvnd0d,msdos1,bsd5)
-> $ grub-probe -m /dev/null -t fs -d /dev/rvnd0e
-> grub-probe: error: unknown filesystem.
->
-> With the patch, we get:
->
-> niagara# grub-probe -m /dev/null -t drive -d /dev/rvnd0e
-> (/dev/rvnd0d,2)   # this is (/dev/rvnd0d,msdos2)
-> niagara# grub-probe -m /dev/null -t fs -d /dev/rvnd0e
-> fat
->
->
-> The patch still accepts sub-partitions that start at the same
-> (absolute) offset as the parent.  For instance, in the above example,
-> ls -l in grub gives both (hd1,msdos1) and (hd1,msdos1,bsd1).  Should
-> we discard (hd0,msdos1,bsd1), i.e. require that sub-partitions start
-> at a strictly positive relative offset?
-No. SUN partitions comonly start at offset 0.
->
+> We still have the problem that NetSBD uses c: for the whole-disk
+> partition on many ports (but it's d: on i386 and amd64), see [1].  For
+> those ports, the normal offset for c: is 0.  But maybe it's fair to
+> assume that, on those ports, the NetBSD slice is never embedded in
+> another partition?
 >
 > Gr=C3=A9goire
 >
+> [1] http://nxr.netbsd.org/source/s?defs=3DRAW_PART&project=3D/src
+>
+> On-disk label
+> niagara# disklabel -r wd0
+> 16 partitions:
+> #        size    offset     fstype
+>  a:    263088  10233405     4.2BSD
+>  b:   2097648  10496493       swap
+>  c:  82345673         0     unused
+>  d: 117210240         0     unused
+> .
+> .
+> .
+>
+> -----------------------------------------------------------------------=
+--
+> In-core label
+>
+> niagara# disklabel wd0
+> # /dev/rwd0d:
+> .
+> .
+> .
+> 16 partitions:
+> #        size    offset     fstype
+>  a:    263088  10233405     4.2BSD
+>  b:   2097648  10496493       swap
+>  c:  58605120  10233405     unused
+>  d: 117210240         0     unused
+> .
+> .
+> .
 > -----------------------------------------------------------------------=
 -
 >
@@ -152,7 +169,7 @@ Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
 
---------------enig72FB95815551E0B77CA635AD
+--------------enig912E0A7E5D9A366BAC431F9E
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -161,10 +178,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.10 (GNU/Linux)
 Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
 
-iF4EAREKAAYFAkwEAW0ACgkQNak7dOguQglYcAD+OhNI+54vJOUkckmp/KtHZYIL
-BAu0l7V57G9kGFr0znMA/jX8m0pVNdZBwWauY0gyXbAwDw9QVP3y41VpXJHzP9wW
-=7SBl
+iF4EAREKAAYFAkwEJx8ACgkQNak7dOguQgn18wD9EPoiJ56T0/86LZuMNfwTpHmX
+nF5pmbATMYh+x4tr3YAA+weSZiScxjRyJzptvOUJ9OUFLt13QbZCpIyQ3clh7ozW
+=gFqL
 -----END PGP SIGNATURE-----
 
---------------enig72FB95815551E0B77CA635AD--
+--------------enig912E0A7E5D9A366BAC431F9E--
 
