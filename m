@@ -1,40 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OJboK-0008LV-Qw
-	for mharc-grub-devel@gnu.org; Tue, 01 Jun 2010 20:27:56 -0400
-Received: from [140.186.70.92] (port=37058 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OJboI-0008KH-2t
-	for grub-devel@gnu.org; Tue, 01 Jun 2010 20:27:55 -0400
+	id 1OJeDc-00068d-Eh
+	for mharc-grub-devel@gnu.org; Tue, 01 Jun 2010 23:02:12 -0400
+Received: from [140.186.70.92] (port=49529 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OJeDZ-00066U-9l
+	for grub-devel@gnu.org; Tue, 01 Jun 2010 23:02:10 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1OJboG-0002DF-Pi
-	for grub-devel@gnu.org; Tue, 01 Jun 2010 20:27:53 -0400
-Received: from ey-out-1920.google.com ([74.125.78.147]:23968)
+	(envelope-from <phcoder@gmail.com>) id 1OJeDX-0004to-Uc
+	for grub-devel@gnu.org; Tue, 01 Jun 2010 23:02:09 -0400
+Received: from mail-ew0-f214.google.com ([209.85.219.214]:51664)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1OJboG-0002Cy-H3
-	for grub-devel@gnu.org; Tue, 01 Jun 2010 20:27:52 -0400
-Received: by ey-out-1920.google.com with SMTP id 13so597130eye.34
-	for <grub-devel@gnu.org>; Tue, 01 Jun 2010 17:27:51 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1OJeDX-0004td-Om
+	for grub-devel@gnu.org; Tue, 01 Jun 2010 23:02:07 -0400
+Received: by ewy6 with SMTP id 6so1805805ewy.32
+	for <grub-devel@gnu.org>; Tue, 01 Jun 2010 20:02:06 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from
 	:user-agent:mime-version:to:subject:references:in-reply-to
 	:x-enigmail-version:content-type;
-	bh=lW/6lsXao/E/VCBXNpMQDle6IMzUnBIP/1P4IL0RnR0=;
-	b=R7ehPiEqEIRFCoLuYbZHvPyJ6MQ3qwkaYMMOYQC4f2ted03vAwHCNeE/xFAhUFvLgu
-	VxfXjnuitTyC+84MT8w0ymx5Ldfq+CbeUzZiQKdmggAKGAaFRMwe9bK9lIU5tlc9P0KY
-	eA3AZaVOd5+zHnPolfMFdRAn010m4TzkgpUgw=
+	bh=wxP1GjBbXawwy78NgeV2sv2sAJKC4t7f1ochfQ/1384=;
+	b=r+4zkciyyx9Xw195lleI1h8oKUuXaEjb3LYVQrhBwgDMh+Qu2uTI5Jwi6sknZooVoj
+	CeU/KGCvGdo2EhE1mEv9mfD3sbueaYkccEkHbkuMMYiCGCW/D3S9kcN7fDRn6mHNQzfR
+	PEPGnh18DirTT5cnzsb0N/Ve5SVXm4Lcz6dDM=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:x-enigmail-version:content-type;
-	b=rE4TE+PtP+zKA8qn7g8i6aEBgll4KdJutGahFmFWkjmFdpS10Et/nn718a/A1oDFTa
-	Gmc8y2/LU4R9yeF5735b5I8FmJEZFeI+jYIZG2rUvnEZI/De9PA8nfx/56pYRqHyiMbU
-	/pqqz8DBpCUhjcJX2OTAjL6uH1nFwgb6G6DQw=
-Received: by 10.213.31.203 with SMTP id z11mr4145201ebc.86.1275438470944;
-	Tue, 01 Jun 2010 17:27:50 -0700 (PDT)
-Received: from debian.bg45.phnet (gprs11.swisscom-mobile.ch [193.247.250.11])
-	by mx.google.com with ESMTPS id 13sm4083787ewy.1.2010.06.01.17.27.46
+	b=iuP9arF4km4hG/G/qFVziAm927AvzdK1g+SHtGf+apOlndDYoLl5atHFhATBTy3+Zt
+	ifp3H4BV3hd7Ttaekll8ubfHSKC6c4NoJCJB9zlV6+2vnWhNVxL17NJSXm/e2LA7Zbyx
+	L2HpGaOTqgQedK6SAjTngm1RQvl5sDq3b1e8o=
+Received: by 10.213.32.130 with SMTP id c2mr4276621ebd.71.1275447726555;
+	Tue, 01 Jun 2010 20:02:06 -0700 (PDT)
+Received: from debian.bg45.phnet (gprs51.swisscom-mobile.ch [193.247.250.51])
+	by mx.google.com with ESMTPS id 15sm4115767ewy.8.2010.06.01.20.02.04
 	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Tue, 01 Jun 2010 17:27:50 -0700 (PDT)
-Message-ID: <4C05A579.7080106@gmail.com>
-Date: Wed, 02 Jun 2010 02:27:37 +0200
+	Tue, 01 Jun 2010 20:02:05 -0700 (PDT)
+Message-ID: <4C05C9AB.4010209@gmail.com>
+Date: Wed, 02 Jun 2010 05:02:03 +0200
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
@@ -50,12 +50,12 @@ References: <1268605383.2839.26.camel@homenes1>
 	<1274813892.18826.36.camel@pracovna>	<1275238274.6704.21.camel@pracovna>
 	<4C02E60A.3060407@gmail.com>	<4C03AA29.2020807@gmail.com>
 	<1275342853.4170.133.camel@pracovna>	<4C0451C4.90409@gmail.com>
-	<1275426853.4968.64.camel@pracovna>
-In-Reply-To: <1275426853.4968.64.camel@pracovna>
+	<1275426853.4968.64.camel@pracovna> <4C05A579.7080106@gmail.com>
+In-Reply-To: <4C05A579.7080106@gmail.com>
 X-Enigmail-Version: 1.0.1
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="------------enigF7A20C333F272DC1A1CC3B7B"
+	boundary="------------enig73EEB1C400CDC44946EE1393"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: [RFT] Re: [Patch] [bug #26237] multiple problems with
 	usb	devices
@@ -71,85 +71,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 02 Jun 2010 00:27:55 -0000
+X-List-Received-Date: Wed, 02 Jun 2010 03:02:10 -0000
 
 This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigF7A20C333F272DC1A1CC3B7B
+--------------enig73EEB1C400CDC44946EE1393
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On 06/01/2010 11:14 PM, Ale=C5=A1 Nesrsta wrote:
-> On both HCs was not working device which has max. packet length for
-> control endpoint lower than 64. As I remember that this patch was
-> relative simple, I shortly looked into usb.c and usbtrans.c and there i=
-s
-> mistake:
->
-> --- usbtrans.c
-> +++ usbtrans_corrected.c=09
-> @@ -76,7 +76,7 @@
->    setupdata_addr =3D grub_dma_get_phys (setupdata_chunk);
-> =20
->    /* Determine the maximum packet size.  */
-> -  if (dev->initialized && dev->descdev.maxsize0)
-> +  if (dev->descdev.maxsize0)
->      max =3D dev->descdev.maxsize0;
->    else
->      max =3D 64;
->
->  =20
-Thanks, applied.
-> Why:
-> dev->initialized is set to TRUE too late (after address setting
-> transaction) so we have to ignore it in control transfers - we must use=
+On 06/02/2010 02:27 AM, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:=
 
-> value from dev->descdev.maxsize0 immediately after successful reading o=
-f
-> first 8 bytes of device descriptor (where is this value included) - as
-> is (probably not clearly, sorry) described by me in this part of usb.c
-> code:
->
+>> very slow on this controller. Unfortunately I currently have no time t=
+o
+>> discover why - I am expecting some mistake probably in "toggling" and
+>> related code in ohci.c.
+>>  =20
+>>    =20
+> >There is probably some new problem in OHCI because some devices are no=
+w
+> I've managed to recreate it with one of my USB sticks. Investigating.
 >  =20
-Actualy I was confused because I had a similar change in the same place
-to avoid division by zero.
-> There is probably some new problem in OHCI because some devices are now=
-
-> very slow on this controller. Unfortunately I currently have no time to=
-
-> discover why - I am expecting some mistake probably in "toggling" and
-> related code in ohci.c.
->  =20
-I've managed to recreate it with one of my USB sticks. Investigating.
-> On UHCI does not work my mobile phone. But I am not 100% sure if it
-> worked before on UHCI and I have no time to try it now. I am 100% sure
-> it worked on OHCI - so maybe it is similar problem as with my card
-> reader.
->
-> And some old (but probably not critical) problem remains in UHCI - ther=
-e
-> is still not properly working sequence:
-> rmmod usbms, rmmod uhci, <removing of old device and connecting of new
-> device>, insmod uhci, insmod usbms
->  =20
-I haven't retried UHCI on my laptop but I think it will fail because
-BIOS has a bug in EHCI handover.
-> - it works on OHCI but on UHCI it does not work - for first look it is
-> working (for example commands "ls" and "ls (usb0,1)" are working if
-> these commands are used as first commands after device change) but for
-> second look does not (for example command "ls (usb0,1)/<some directory>=
-"
-> reports USB mass storage stalled).
->
-> Best regards
-> Ales
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
->  =20
+There were few special cases. (Hopefully) fixed and ccomitted into "usb".=
 
 
 --=20
@@ -158,7 +99,7 @@ Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
 
---------------enigF7A20C333F272DC1A1CC3B7B
+--------------enig73EEB1C400CDC44946EE1393
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -167,10 +108,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.10 (GNU/Linux)
 Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-iF4EAREKAAYFAkwFpYAACgkQNak7dOguQgkrXQEAjoSBN29TWuNAhgGLstAHpgqx
-g1hlXVYTeWdddRWjRfsA/jQBQbkWviw+qxcZ1UZ59Kok046DXk7QYeDvF83nZhiN
-=PEaL
+iF4EAREKAAYFAkwFyasACgkQNak7dOguQgkyTwD+MBP94VHAypKgu6O4iObKoSlH
+y38xocjWQZLWCa3f/xIBAK5tTyMBcRUOZtfyupYfMaiwmISVsj1N/Oes2QRlZ+Wj
+=mIgj
 -----END PGP SIGNATURE-----
 
---------------enigF7A20C333F272DC1A1CC3B7B--
+--------------enig73EEB1C400CDC44946EE1393--
 
