@@ -1,35 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OKDDC-0003nF-Or
-	for mharc-grub-devel@gnu.org; Thu, 03 Jun 2010 12:24:06 -0400
-Received: from [140.186.70.92] (port=33227 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OKDD8-0003iU-MZ
-	for grub-devel@gnu.org; Thu, 03 Jun 2010 12:24:04 -0400
+	id 1OKFNc-0001aH-Lr
+	for mharc-grub-devel@gnu.org; Thu, 03 Jun 2010 14:43:00 -0400
+Received: from [140.186.70.92] (port=44308 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OKFLp-000823-F1
+	for grub-devel@gnu.org; Thu, 03 Jun 2010 14:41:11 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <cjwatson@ubuntu.com>) id 1OKDD3-0001yf-6t
-	for grub-devel@gnu.org; Thu, 03 Jun 2010 12:24:02 -0400
-Received: from smarthost02.mail.zen.net.uk ([212.23.3.141]:39090)
+	(envelope-from <sean@seanius.net>) id 1OKFLn-00078R-PX
+	for grub-devel@gnu.org; Thu, 03 Jun 2010 14:41:09 -0400
+Received: from cobija.connexer.com ([66.93.22.232]:40240)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <cjwatson@ubuntu.com>) id 1OKDD2-0001yT-RS
-	for grub-devel@gnu.org; Thu, 03 Jun 2010 12:23:57 -0400
-Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost02.mail.zen.net.uk with esmtp (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>) id 1OKDD1-0006BB-1K
-	for grub-devel@gnu.org; Thu, 03 Jun 2010 16:23:55 +0000
-Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
-	(Debian)) for grub-devel@gnu.org
-	id 1OKDD0-0001LM-00; Thu, 03 Jun 2010 17:23:54 +0100
-Date: Thu, 3 Jun 2010 17:23:54 +0100
-From: Colin Watson <cjwatson@ubuntu.com>
-To: grub-devel@gnu.org
-Message-ID: <20100603162354.GX21862@riva.ucam.org>
+	(envelope-from <sean@seanius.net>) id 1OKFLn-000787-HW
+	for grub-devel@gnu.org; Thu, 03 Jun 2010 14:41:07 -0400
+Received: from rangda.stickybit.se (h-234-204.A189.priv.bahnhof.se
+	[81.170.234.204])
+	by cobija.connexer.com (Postfix) with ESMTPA id 4D0E330001;
+	Thu,  3 Jun 2010 14:41:05 -0400 (EDT)
+Received: by rangda.stickybit.se (Postfix, from userid 1000)
+	id 8A1DC10533; Thu,  3 Jun 2010 20:41:03 +0200 (CEST)
+Date: Thu, 3 Jun 2010 20:41:03 +0200
+From: sean finney <seanius@debian.org>
+To: 574863@bugs.debian.org
+Message-ID: <20100603184103.GA3108@rangda.stickybit.se>
+References: <20100506224911.GA3030@rangda.stickybit.se>
+	<20100509214225.GA3504@rangda.stickybit.se>
+	<20100602224132.GA4799@rangda.stickybit.se>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature"; boundary="XF85m9dhOBO43t/C"
 Content-Disposition: inline
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Originating-Smarthost02-IP: [82.69.40.219]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: [PATCH] Fix verbose error output when device-mapper not supported
-	by kernel
+In-Reply-To: <20100602224132.GA4799@rangda.stickybit.se>
+User-Agent: Mutt/1.5.20 (2009-06-14)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 1)
+X-Mailman-Approved-At: Thu, 03 Jun 2010 14:42:59 -0400
+Cc: grub-devel@gnu.org
+Subject: [PATCH] Updated fix for Debian Bug#574863: boot failure with lvm2
+ and snapshot volumes
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,337 +47,271 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 03 Jun 2010 16:24:04 -0000
+X-List-Received-Date: Thu, 03 Jun 2010 18:41:12 -0000
 
-Following the merge of my dmraid-probe branch, several people have
-reported extremely verbose error output in the event that the kernel
-doesn't have device-mapper support (perhaps because the module isn't
-loaded; it's modular in the stock Debian kernel).  See e.g.
-http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=584196.  The attached
-patch fixes this.  OK for trunk?
 
-(The long patch to util/deviceiter.c is almost entirely due to the extra
-'if' causing an indentation change.)
+--XF85m9dhOBO43t/C
+Content-Type: multipart/mixed; boundary="CE+1k2dSO48ffgeK"
+Content-Disposition: inline
 
-2010-06-03  Colin Watson  <cjwatson@ubuntu.com>
 
-	* kern/emu/misc.c (device_mapper_null_log): New function.
-	(grub_device_mapper_supported): New function.
-	* include/grub/emu/misc.h (grub_device_mapper_supported): Add
-	prototype.
-	* kern/emu/hostdisk.c (find_partition_start): Check whether
-	device-mapper is supported before trying to use it.
-	* util/deviceiter.c (grub_util_iterate_devices): Likewise.
+--CE+1k2dSO48ffgeK
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-=== modified file 'include/grub/emu/misc.h'
---- include/grub/emu/misc.h	2010-05-28 13:48:45 +0000
-+++ include/grub/emu/misc.h	2010-06-03 16:00:06 +0000
-@@ -48,4 +48,8 @@ int EXPORT_FUNC(asprintf) (char **buf, c
- char * EXPORT_FUNC(xasprintf) (const char *fmt, ...);
- extern char * canonicalize_file_name (const char *path);
- 
-+#ifdef HAVE_DEVICE_MAPPER
-+int grub_device_mapper_supported (void);
-+#endif
-+
- #endif /* GRUB_EMU_MISC_H */
+and here is a slightly updated patch.  there is no functional change in the
+code, i have only reformatted the whitespace etc so that the code matches
+with the style of the surrounding code.
 
-=== modified file 'kern/emu/hostdisk.c'
---- kern/emu/hostdisk.c	2010-06-02 22:47:22 +0000
-+++ kern/emu/hostdisk.c	2010-06-03 16:00:06 +0000
-@@ -342,7 +342,7 @@ find_partition_start (const char *dev)
- # endif /* !defined(__NetBSD__) */
- 
- # ifdef HAVE_DEVICE_MAPPER
--  if (device_is_mapped (dev)) {
-+  if (grub_device_mapper_supported () && device_is_mapped (dev)) {
-     struct dm_task *task = NULL;
-     grub_uint64_t start, length;
-     char *target_type, *params, *space;
+i have also tested this now on my primary testing system and haven't
+noticed any problems.
 
-=== modified file 'kern/emu/misc.c'
---- kern/emu/misc.c	2010-05-27 14:45:41 +0000
-+++ kern/emu/misc.c	2010-06-03 16:00:06 +0000
-@@ -22,6 +22,10 @@
- #include <grub/time.h>
- #include <grub/emu/misc.h>
- 
-+#ifdef HAVE_DEVICE_MAPPER
-+# include <libdevmapper.h>
-+#endif
-+
- int verbosity;
- 
- void
-@@ -311,3 +315,38 @@ grub_make_system_path_relative_to_its_ro
- 
-   return buf3;
- }
-+
-+#ifdef HAVE_DEVICE_MAPPER
-+static void device_mapper_null_log (int level __attribute__ ((unused)),
-+				    const char *file __attribute__ ((unused)),
-+				    int line __attribute__ ((unused)),
-+				    int dm_errno __attribute__ ((unused)),
-+				    const char *f __attribute__ ((unused)),
-+				    ...)
-+{
-+}
-+
-+int
-+grub_device_mapper_supported (void)
-+{
-+  static int supported = -1;
-+
-+  if (supported == -1)
-+    {
-+      struct dm_task *dmt;
-+
-+      /* Suppress annoying log messages.  */
-+      dm_log_with_errno_init (&device_mapper_null_log);
-+
-+      dmt = dm_task_create (DM_DEVICE_VERSION);
-+      supported = (dmt != NULL);
-+      if (dmt)
-+	dm_task_destroy (dmt);
-+
-+      /* Restore the original logger.  */
-+      dm_log_with_errno_init (NULL);
-+    }
-+
-+  return supported;
-+}
-+#endif /* HAVE_DEVICE_MAPPER */
 
-=== modified file 'util/deviceiter.c'
---- util/deviceiter.c	2010-01-26 14:26:16 +0000
-+++ util/deviceiter.c	2010-06-03 16:00:06 +0000
-@@ -33,6 +33,7 @@
- #include <grub/util/deviceiter.h>
- #include <grub/list.h>
- #include <grub/misc.h>
-+#include <grub/emu/misc.h>
- 
- #ifdef __linux__
- # if !defined(__GLIBC__) || \
-@@ -676,112 +677,113 @@ grub_util_iterate_devices (int NESTED_FU
-     }
- 
-   /* DM-RAID.  */
--  {
--    struct dm_tree *tree = NULL;
--    struct dm_task *task = NULL;
--    struct dm_names *names = NULL;
--    unsigned int next = 0;
--    void *top_handle, *second_handle;
--    struct dm_tree_node *root, *top, *second;
--    struct dmraid_seen *seen = NULL;
--
--    /* Build DM tree for all devices.  */
--    tree = dm_tree_create ();
--    dmraid_check (tree, "dm_tree_create failed\n");
--    task = dm_task_create (DM_DEVICE_LIST);
--    dmraid_check (task, "dm_task_create failed\n");
--    dmraid_check (dm_task_run (task), "dm_task_run failed\n");
--    names = dm_task_get_names (task);
--    dmraid_check (names, "dm_task_get_names failed\n");
--    dmraid_check (names->dev, "No DM devices found\n");
--    do
--      {
--	names = (void *) names + next;
--	dmraid_check (dm_tree_add_dev (tree, MAJOR (names->dev),
--				       MINOR (names->dev)),
--			 "dm_tree_add_dev (%s) failed\n", names->name);
--	next = names->next;
--      }
--    while (next);
--
--    /* Walk the second-level children of the inverted tree; that is, devices
--       which are directly composed of non-DM devices such as hard disks.
--       This class includes all DM-RAID disks and excludes all DM-RAID
--       partitions.  */
--    root = dm_tree_find_node (tree, 0, 0);
--    top_handle = NULL;
--    top = dm_tree_next_child (&top_handle, root, 1);
--    while (top)
--      {
--	second_handle = NULL;
--	second = dm_tree_next_child (&second_handle, top, 1);
--	while (second)
--	  {
--	    const char *node_name, *node_uuid;
--	    char *name;
--	    struct dmraid_seen *seen_elt;
--
--	    node_name = dm_tree_node_get_name (second);
--	    dmraid_check (node_name, "dm_tree_node_get_name failed\n");
--	    node_uuid = dm_tree_node_get_uuid (second);
--	    dmraid_check (node_uuid, "dm_tree_node_get_uuid failed\n");
--	    if (strncmp (node_uuid, "DMRAID-", 7) != 0)
--	      {
--		grub_dprintf ("deviceiter", "%s is not DM-RAID\n", node_name);
--		goto dmraid_next_child;
--	      }
--
--	    /* Have we already seen this node?  There are typically very few
--	       DM-RAID disks, so a list should be fast enough.  */
--	    if (grub_named_list_find (GRUB_AS_NAMED_LIST (seen), node_name))
--	      {
--		grub_dprintf ("deviceiter", "Already seen DM device %s\n",
--			      node_name);
--		goto dmraid_next_child;
--	      }
--
--	    name = xasprintf ("/dev/mapper/%s", node_name);
--	    if (check_device (name))
--	      {
--		if (hook (name, 0))
--		  {
--		    free (name);
--		    while (seen)
--		      {
--			struct dmraid_seen *seen_elt =
--			  grub_list_pop (GRUB_AS_LIST_P (&seen));
--			free (seen_elt);
--		      }
--		    if (task)
--		      dm_task_destroy (task);
--		    if (tree)
--		      dm_tree_free (tree);
--		    return;
--		  }
--	      }
--	    free (name);
-+  if (grub_device_mapper_supported ())
-+    {
-+      struct dm_tree *tree = NULL;
-+      struct dm_task *task = NULL;
-+      struct dm_names *names = NULL;
-+      unsigned int next = 0;
-+      void *top_handle, *second_handle;
-+      struct dm_tree_node *root, *top, *second;
-+      struct dmraid_seen *seen = NULL;
+	sean
+
+On Thu, Jun 03, 2010 at 12:41:32AM +0200, sean finney wrote:
+> okay, I think the attached patch should fix the problem.
+>=20
+> I haven't tested it thoroughly, though my system does boot.  It seems
+> there may be a seperate issue with os-prober that results in some junk
+> entries being added to grub.conf if the snapshot volumes happen to be
+> root filesystems, but that probably needs to be taken up seperately and
+> the critical aspect of the bug is fixed anyway.
+>=20
+>=20
+> 	sean
+
+> Author: Sean Finney <seanius@debian.org>
+> Description: Fix for lvm2 parsing failures with snapshot logical volumes
+>=20
+> This patch prevents the lvm2 parsing code from prematurely aborting
+> when encountering LV and segment metadata related to snapshot volumes.
+> Instead, the parser will now skip over these as if it never saw them,
+> which is probably the safest thing to do without a major injection of
+> lvm2 support code.
+>=20
+> Bug-Debian: #574863
+> --- disk/lvm.c	2010-04-27 15:25:12 +0000
+> +++ disk/lvm.c	2010-06-02 22:12:58 +0000
+> @@ -420,9 +420,11 @@
+>  	  /* And add all the lvs to the volume group. */
+>  	  while (1)
+>  	    {
+> -	      int s;
+> +	      int s, skip_lv =3D 0, status_visible =3D 0;
+>  	      struct grub_lvm_lv *lv;
+>  	      struct grub_lvm_segment *seg;
+> +	      char *status =3D NULL, *status_end =3D NULL;
+> +	      grub_size_t status_len =3D 0;
+> =20
+>  	      while (grub_isspace (*p))
+>  		p++;
+> @@ -431,6 +433,8 @@
+>  		break;
+> =20
+>  	      lv =3D grub_malloc (sizeof (*lv));
+> +		skip_lv =3D 0; /*Flag to skip snapshots */
+> +		status_visible =3D 0; /*Flag to skip non-visible LV's */
+> =20
+>  	      q =3D p;
+>  	      while (*q !=3D ' ')
+> @@ -445,6 +449,25 @@
+> =20
+>  	      lv->size =3D 0;
+> =20
+> +		/* read LV status and ignore ones not listed as "VISIBLE" */
+> +		p =3D grub_strstr (p, "status =3D ");
+> +		if (p =3D=3D NULL)
+> +			goto lvs_fail;
+> +		status_end =3D grub_strchr(p, ']');
+> +		if (status_end =3D=3D NULL)
+> +			goto lvs_fail;
+> +		status_len =3D (status_end - p) + 1;
+> +		status =3D grub_malloc(status_len + 1);
+> +		if (status =3D=3D NULL)
+> +			goto lvs_fail;
+> +		grub_memcpy(status, p, status_len);
+> +		status[status_len] =3D '\0';
+> +		if (grub_strstr(status, "VISIBLE") !=3D NULL)
+> +			status_visible =3D 1;
+> +		grub_free(status);
+> +		if (!status_visible)
+> +			goto lv_parsed;  /* don't bother parsing this one */
+> +
+>  	      lv->segment_count =3D grub_lvm_getvalue (&p, "segment_count =3D "=
+);
+>  	      if (p =3D=3D NULL)
+>  		goto lvs_fail;
+> @@ -465,6 +488,18 @@
+>  		  seg->extent_count =3D grub_lvm_getvalue (&p, "extent_count =3D ");
+>  		  if (p =3D=3D NULL)
+>  		    goto lvs_segment_fail;
+> +
+> +			/* Skip LV's that have snapshot segments */
+> +			p =3D grub_strstr (p, "type =3D ");
+> +			if (p =3D=3D NULL)
+> +				goto lvs_segment_fail;
+> +			p +=3D sizeof("type =3D ") - 1;
+> +			if (!grub_strncmp(p, "\"snapshot\"", 10)) {
+> +				/* Found a snapshot, give up and move on */
+> +				skip_lv=3D1;
+> +				break;
+> +			}
+> +
+>  		  seg->stripe_count =3D grub_lvm_getvalue (&p, "stripe_count =3D ");
+>  		  if (p =3D=3D NULL)
+>  		    goto lvs_segment_fail;
+> @@ -531,12 +566,19 @@
+>  		  goto fail4;
+>  		}
+> =20
+> +	    lv_parsed: /* all done with parsing this LV, seek to the end */
+>  	      if (p !=3D NULL)
+>  		p =3D grub_strchr (p, '}');
+>  	      if (p =3D=3D NULL)
+>  		goto lvs_fail;
+>  	      p +=3D 3;
+> =20
+> +		if (skip_lv || ! status_visible) {
+> +			grub_free (lv->name);
+> +			grub_free (lv);
+> +			continue;
+> +		}
+> +
+>  	      lv->number =3D lv_count++;
+>  	      lv->vg =3D vg;
+>  	      lv->next =3D vg->lvs;
+>=20
+
+
+
+
+--=20
+
+--CE+1k2dSO48ffgeK
+Content-Type: text/x-diff; charset=us-ascii
+Content-Disposition: attachment; filename="574863.patch.4.diff"
+Content-Transfer-Encoding: quoted-printable
+
+Author: Sean Finney <seanius@debian.org>
+Description: Fix for lvm2 parsing failures with snapshot logical volumes
+Forwarded: yes
+
+This patch prevents the lvm2 parsing code from prematurely aborting
+when encountering LV and segment metadata related to snapshot volumes.
+Instead, the parser will now skip over these as if it never saw them,
+which is probably the safest thing to do without a major injection of
+lvm2 support code.
+
+Bug-Debian: #574863
+--- a/disk/lvm.c	2010-04-27 15:25:12 +0000
++++ b/disk/lvm.c	2010-06-03 16:06:33 +0000
+@@ -420,9 +420,11 @@
+ 	  /* And add all the lvs to the volume group. */
+ 	  while (1)
+ 	    {
+-	      int s;
++	      int s, skip_lv =3D 0, status_visible =3D 0;
+ 	      struct grub_lvm_lv *lv;
+ 	      struct grub_lvm_segment *seg;
++	      char *status =3D NULL, *status_end =3D NULL;
++	      grub_size_t status_len =3D 0;
+=20
+ 	      while (grub_isspace (*p))
+ 		p++;
+@@ -431,6 +433,8 @@
+ 		break;
+=20
+ 	      lv =3D grub_malloc (sizeof (*lv));
++	      skip_lv =3D 0; /*Flag to skip snapshots */
++	      status_visible =3D 0; /*Flag to skip non-visible LV's */
+=20
+ 	      q =3D p;
+ 	      while (*q !=3D ' ')
+@@ -445,6 +449,25 @@
+=20
+ 	      lv->size =3D 0;
+=20
++	      /* read LV status and ignore ones not listed as "VISIBLE" */
++	      p =3D grub_strstr (p, "status =3D ");
++	      if (p =3D=3D NULL)
++	        goto lvs_fail;
++	      status_end =3D grub_strchr (p, ']');
++	      if (status_end =3D=3D NULL)
++	        goto lvs_fail;
++	      status_len =3D (status_end - p) + 1;
++	      status =3D grub_malloc (status_len + 1);
++	      if (status =3D=3D NULL)
++	        goto lvs_fail;
++	      grub_memcpy (status, p, status_len);
++	      status[status_len] =3D '\0';
++	      if (grub_strstr (status, "VISIBLE") !=3D NULL)
++	        status_visible =3D 1;
++	      grub_free (status);
++	      if (!status_visible)
++	        goto lv_parsed;  /* don't bother parsing this one */
 +
-+      /* Build DM tree for all devices.  */
-+      tree = dm_tree_create ();
-+      dmraid_check (tree, "dm_tree_create failed\n");
-+      task = dm_task_create (DM_DEVICE_LIST);
-+      dmraid_check (task, "dm_task_create failed\n");
-+      dmraid_check (dm_task_run (task), "dm_task_run failed\n");
-+      names = dm_task_get_names (task);
-+      dmraid_check (names, "dm_task_get_names failed\n");
-+      dmraid_check (names->dev, "No DM devices found\n");
-+      do
-+	{
-+	  names = (void *) names + next;
-+	  dmraid_check (dm_tree_add_dev (tree, MAJOR (names->dev),
-+					 MINOR (names->dev)),
-+			   "dm_tree_add_dev (%s) failed\n", names->name);
-+	  next = names->next;
-+	}
-+      while (next);
- 
--	    seen_elt = xmalloc (sizeof *seen_elt);
--	    seen_elt->name = node_name;
--	    grub_list_push (GRUB_AS_LIST_P (&seen), GRUB_AS_LIST (seen_elt));
-+      /* Walk the second-level children of the inverted tree; that is, devices
-+	 which are directly composed of non-DM devices such as hard disks.
-+	 This class includes all DM-RAID disks and excludes all DM-RAID
-+	 partitions.  */
-+      root = dm_tree_find_node (tree, 0, 0);
-+      top_handle = NULL;
-+      top = dm_tree_next_child (&top_handle, root, 1);
-+      while (top)
-+	{
-+	  second_handle = NULL;
-+	  second = dm_tree_next_child (&second_handle, top, 1);
-+	  while (second)
-+	    {
-+	      const char *node_name, *node_uuid;
-+	      char *name;
-+	      struct dmraid_seen *seen_elt;
+ 	      lv->segment_count =3D grub_lvm_getvalue (&p, "segment_count =3D ");
+ 	      if (p =3D=3D NULL)
+ 		goto lvs_fail;
+@@ -465,6 +488,19 @@
+ 		  seg->extent_count =3D grub_lvm_getvalue (&p, "extent_count =3D ");
+ 		  if (p =3D=3D NULL)
+ 		    goto lvs_segment_fail;
 +
-+	      node_name = dm_tree_node_get_name (second);
-+	      dmraid_check (node_name, "dm_tree_node_get_name failed\n");
-+	      node_uuid = dm_tree_node_get_uuid (second);
-+	      dmraid_check (node_uuid, "dm_tree_node_get_uuid failed\n");
-+	      if (strncmp (node_uuid, "DMRAID-", 7) != 0)
-+		{
-+		  grub_dprintf ("deviceiter", "%s is not DM-RAID\n", node_name);
-+		  goto dmraid_next_child;
-+		}
-+
-+	      /* Have we already seen this node?  There are typically very few
-+		 DM-RAID disks, so a list should be fast enough.  */
-+	      if (grub_named_list_find (GRUB_AS_NAMED_LIST (seen), node_name))
-+		{
-+		  grub_dprintf ("deviceiter", "Already seen DM device %s\n",
-+				node_name);
-+		  goto dmraid_next_child;
-+		}
-+
-+	      name = xasprintf ("/dev/mapper/%s", node_name);
-+	      if (check_device (name))
-+		{
-+		  if (hook (name, 0))
++		  /* Skip LV's that have snapshot segments */
++		  p =3D grub_strstr (p, "type =3D ");
++		  if (p =3D=3D NULL)
++		    goto lvs_segment_fail;
++		  p +=3D sizeof ("type =3D ") - 1;
++		  if (!grub_strncmp (p, "\"snapshot\"", 10))
 +		    {
-+		      free (name);
-+		      while (seen)
-+			{
-+			  struct dmraid_seen *seen_elt =
-+			    grub_list_pop (GRUB_AS_LIST_P (&seen));
-+			  free (seen_elt);
-+			}
-+		      if (task)
-+			dm_task_destroy (task);
-+		      if (tree)
-+			dm_tree_free (tree);
-+		      return;
++		      /* Found a snapshot, give up and move on */
++		      skip_lv=3D1;
++		      break;
 +		    }
-+		}
-+	      free (name);
 +
-+	      seen_elt = xmalloc (sizeof *seen_elt);
-+	      seen_elt->name = node_name;
-+	      grub_list_push (GRUB_AS_LIST_P (&seen), GRUB_AS_LIST (seen_elt));
- 
- dmraid_next_child:
--	    second = dm_tree_next_child (&second_handle, top, 1);
--	  }
--	top = dm_tree_next_child (&top_handle, root, 1);
--      }
-+	      second = dm_tree_next_child (&second_handle, top, 1);
-+	    }
-+	  top = dm_tree_next_child (&top_handle, root, 1);
-+	}
- 
- dmraid_end:
--    while (seen)
--      {
--	struct dmraid_seen *seen_elt = grub_list_pop (GRUB_AS_LIST_P (&seen));
--	free (seen_elt);
--      }
--    if (task)
--      dm_task_destroy (task);
--    if (tree)
--      dm_tree_free (tree);
--  }
-+      while (seen)
-+	{
-+	  struct dmraid_seen *seen_elt = grub_list_pop (GRUB_AS_LIST_P (&seen));
-+	  free (seen_elt);
-+	}
-+      if (task)
-+	dm_task_destroy (task);
-+      if (tree)
-+	dm_tree_free (tree);
-+    }
- # endif /* HAVE_DEVICE_MAPPER */
- #endif /* __linux__ */
- }
+ 		  seg->stripe_count =3D grub_lvm_getvalue (&p, "stripe_count =3D ");
+ 		  if (p =3D=3D NULL)
+ 		    goto lvs_segment_fail;
+@@ -531,12 +567,20 @@
+ 		  goto fail4;
+ 		}
+=20
++	    lv_parsed: /* all done with parsing this LV, seek to the end */
+ 	      if (p !=3D NULL)
+ 		p =3D grub_strchr (p, '}');
+ 	      if (p =3D=3D NULL)
+ 		goto lvs_fail;
+ 	      p +=3D 3;
+=20
++	      if (skip_lv || ! status_visible)
++	        {
++	          grub_free (lv->name);
++	          grub_free (lv);
++	          continue;
++	        }
++
+ 	      lv->number =3D lv_count++;
+ 	      lv->vg =3D vg;
+ 	      lv->next =3D vg->lvs;
 
-Thanks,
 
--- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+--CE+1k2dSO48ffgeK--
+
+--XF85m9dhOBO43t/C
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: Digital signature
+Content-Disposition: inline
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.10 (GNU/Linux)
+
+iD8DBQFMB/c/ynjLPm522B0RAs1uAJ9F3nbJ56mrVyEmO4vR0NcXLeny3QCdFYi+
+mjM6HB9HJvk+M2Za7y1wKDw=
+=zXeJ
+-----END PGP SIGNATURE-----
+
+--XF85m9dhOBO43t/C--
 
