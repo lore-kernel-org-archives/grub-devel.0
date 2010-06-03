@@ -1,39 +1,63 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OJwnc-0001eO-8y
-	for mharc-grub-devel@gnu.org; Wed, 02 Jun 2010 18:52:36 -0400
-Received: from [140.186.70.92] (port=40988 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OJwd0-0004PS-Od
-	for grub-devel@gnu.org; Wed, 02 Jun 2010 18:41:39 -0400
+	id 1OK8tt-0005tf-UM
+	for mharc-grub-devel@gnu.org; Thu, 03 Jun 2010 07:47:53 -0400
+Received: from [140.186.70.92] (port=60238 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OK8tn-0005ht-QX
+	for grub-devel@gnu.org; Thu, 03 Jun 2010 07:47:52 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <sean@seanius.net>) id 1OJwcz-0005rT-Nb
-	for grub-devel@gnu.org; Wed, 02 Jun 2010 18:41:38 -0400
-Received: from cobija.connexer.com ([66.93.22.232]:56948)
+	(envelope-from <starous@volny.cz>) id 1OK8tm-00010L-67
+	for grub-devel@gnu.org; Thu, 03 Jun 2010 07:47:47 -0400
+Received: from smtp-out4.iol.cz ([194.228.2.92]:45556)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <sean@seanius.net>) id 1OJwcz-0005r8-F0
-	for grub-devel@gnu.org; Wed, 02 Jun 2010 18:41:37 -0400
-Received: from rangda.stickybit.se (h-234-204.A189.priv.bahnhof.se
-	[81.170.234.204])
-	by cobija.connexer.com (Postfix) with ESMTPA id 2C14D30001;
-	Wed,  2 Jun 2010 18:41:35 -0400 (EDT)
-Received: by rangda.stickybit.se (Postfix, from userid 1000)
-	id B4AD110533; Thu,  3 Jun 2010 00:41:32 +0200 (CEST)
-Date: Thu, 3 Jun 2010 00:41:32 +0200
-From: sean finney <seanius@debian.org>
-To: 574863@bugs.debian.org
-Message-ID: <20100602224132.GA4799@rangda.stickybit.se>
-References: <20100506224911.GA3030@rangda.stickybit.se>
-	<20100509214225.GA3504@rangda.stickybit.se>
-MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature"; boundary="eqp4TxRxnD4KrmFZ"
-Content-Disposition: inline
-In-Reply-To: <20100509214225.GA3504@rangda.stickybit.se>
-User-Agent: Mutt/1.5.20 (2009-06-14)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 1)
-X-Mailman-Approved-At: Wed, 02 Jun 2010 18:52:34 -0400
-Cc: grub-devel@gnu.org
-Subject: Fix for Debian Bug#574863: boot failure with lvm2 and snapshot
- volumes
+	(envelope-from <starous@volny.cz>) id 1OK8tl-0000zt-Rj
+	for grub-devel@gnu.org; Thu, 03 Jun 2010 07:47:46 -0400
+Received: from antivir6.iol.cz (unknown [192.168.30.215])
+	by smtp-out4.iol.cz (Postfix) with ESMTP id BC06ECE4FC2
+	for <grub-devel@gnu.org>; Thu,  3 Jun 2010 11:47:43 +0000 (UTC)
+Received: from localhost (antivir6.iol.cz [127.0.0.1])
+	by antivir6.iol.cz (Postfix) with ESMTP id 8F943720055
+	for <grub-devel@gnu.org>; Thu,  3 Jun 2010 13:47:43 +0200 (CEST)
+X-Virus-Scanned: amavisd-new at iol.cz
+Received: from antivir6.iol.cz ([127.0.0.1])
+	by localhost (antivir6.iol.cz [127.0.0.1]) (amavisd-new, port 10224)
+	with LMTP id ufPBTafMTiGy for <grub-devel@gnu.org>;
+	Thu,  3 Jun 2010 13:47:43 +0200 (CEST)
+Received: from port4.iol.cz (unknown [192.168.30.94])
+	by antivir6.iol.cz (Postfix) with ESMTP id 651E1720058
+	for <grub-devel@gnu.org>; Thu,  3 Jun 2010 13:47:43 +0200 (CEST)
+X-SBRS: None
+X-SBRS-none: None
+X-RECVLIST: MTA-OUT-IOL
+X-IronPort-Anti-Spam-Filtered: true
+X-IronPort-Anti-Spam-Result: ArEBAE8zB0xVRnXk/2dsb2JhbAAHhBPZaoUWBA
+Received: from 228.117.broadband3.iol.cz (HELO [192.168.6.160])
+	([85.70.117.228])
+	by port4.iol.cz with ESMTP; 03 Jun 2010 13:47:43 +0200
+From: =?UTF-8?Q?Ale=C5=A1?= Nesrsta <starous@volny.cz>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+In-Reply-To: <4C06BB8D.3040300@gmail.com>
+References: <1268605383.2839.26.camel@homenes1> <4BB657BB.60801@gmail.com>
+	<1270669741.2732.129.camel@homenes1> <4BBCED68.3080900@gmail.com>
+	<1270762038.2730.37.camel@homenes1> <4BC892C3.3090507@gmail.com>
+	<1271794445.4221.93.camel@pracovna>	<1274485618.18038.56.camel@pracovna>
+	<4BF86523.4090509@gmail.com> <1274610426.5231.67.camel@pracovna>
+	<4BF93F58.3080307@gmail.com> <1274634978.6742.13.camel@pracovna>
+	<4BF9839A.2030704@gmail.com> <1274813892.18826.36.camel@pracovna>
+	<1275238274.6704.21.camel@pracovna> <4C02E60A.3060407@gmail.com>
+	<4C03AA29.2020807@gmail.com> <1275342853.4170.133.camel@pracovna>
+	<4C0451C4.90409@gmail.com> <1275426853.4968.64.camel@pracovna>
+	<4C05A579.7080106@gmail.com> <4C05C9AB.4010209@gmail.com>
+	<1275507597.4401.71.camel@pracovna>  <4C06BB8D.3040300@gmail.com>
+Content-Type: text/plain
+Date: Thu, 03 Jun 2010 13:47:41 +0200
+Message-Id: <1275565661.14150.20.camel@pracovna>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.3.1 
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6, seldom 2.4 (older,
+	4)
+Subject: Re: [RFT] Re: [Patch] [bug #26237] multiple problems with usb
+	devices
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,149 +70,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 02 Jun 2010 22:41:40 -0000
+X-List-Received-Date: Thu, 03 Jun 2010 11:47:53 -0000
 
+Hello Vladimir,
 
---eqp4TxRxnD4KrmFZ
-Content-Type: multipart/mixed; boundary="+nBD6E3TurpgldQp"
-Content-Disposition: inline
+only shortly:
 
+> > Oh, I find probably the mistake right now - there is missing my older
+> > small patch in usbms.c - there is fast "hand made" "patch", I have no
+> > more time, sorry:
+> > usbms.c, line 240:
+> > -   cbw.lun = scsi->lun << GRUB_SCSI_LUN_SHIFT;
+> > +   cbw.lun = scsi->lun; /* In USB MS CBW are LUN bits on another place
+> > than in SCSI CDB, both should be set correctly. */
+> >
+> >   
+> Perhaps (scsi->lun << GRUB_SCSI_LUN_SHIFT) | scsi->lun ?
 
---+nBD6E3TurpgldQp
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+I think no, simply in this way:
 
-okay, I think the attached patch should fix the problem.
+cbw.lun = scsi->lun;
 
-I haven't tested it thoroughly, though my system does boot.  It seems
-there may be a seperate issue with os-prober that results in some junk
-entries being added to grub.conf if the snapshot volumes happen to be
-root filesystems, but that probably needs to be taken up seperately and
-the critical aspect of the bug is fixed anyway.
+Look in http://www.usb.org/developers/devclass_docs/usbmassbulk_10.pdf
+("Universal Serial Bus Mass Storage Class Bulk-Only Transport, Revision
+1.0, September 31, 1999"), chapter 5.1 Command Block Wrapper (CBW).
+Field bCBWLUN is in 13-th byte in low four bytes, i.e. it should be
+directly GRUB cbw.lun.
 
+This small patch was included in my some previous patch (I think
+usb_patch_100523_0) and it worked. But if somebody have multi-LUN
+device, please test it (usually some "X in one" card readers are
+multi-LUN, I tested it on "Trust CR-1200 16-in-1" with SD and CF cards
+inserted in).
 
-	sean
+Best regards
+Ales
 
---+nBD6E3TurpgldQp
-Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="574863.patch.3.diff"
-Content-Transfer-Encoding: quoted-printable
-
-Author: Sean Finney <seanius@debian.org>
-Description: Fix for lvm2 parsing failures with snapshot logical volumes
-
-This patch prevents the lvm2 parsing code from prematurely aborting
-when encountering LV and segment metadata related to snapshot volumes.
-Instead, the parser will now skip over these as if it never saw them,
-which is probably the safest thing to do without a major injection of
-lvm2 support code.
-
-Bug-Debian: #574863
---- disk/lvm.c	2010-04-27 15:25:12 +0000
-+++ disk/lvm.c	2010-06-02 22:12:58 +0000
-@@ -420,9 +420,11 @@
- 	  /* And add all the lvs to the volume group. */
- 	  while (1)
- 	    {
--	      int s;
-+	      int s, skip_lv =3D 0, status_visible =3D 0;
- 	      struct grub_lvm_lv *lv;
- 	      struct grub_lvm_segment *seg;
-+	      char *status =3D NULL, *status_end =3D NULL;
-+	      grub_size_t status_len =3D 0;
-=20
- 	      while (grub_isspace (*p))
- 		p++;
-@@ -431,6 +433,8 @@
- 		break;
-=20
- 	      lv =3D grub_malloc (sizeof (*lv));
-+		skip_lv =3D 0; /*Flag to skip snapshots */
-+		status_visible =3D 0; /*Flag to skip non-visible LV's */
-=20
- 	      q =3D p;
- 	      while (*q !=3D ' ')
-@@ -445,6 +449,25 @@
-=20
- 	      lv->size =3D 0;
-=20
-+		/* read LV status and ignore ones not listed as "VISIBLE" */
-+		p =3D grub_strstr (p, "status =3D ");
-+		if (p =3D=3D NULL)
-+			goto lvs_fail;
-+		status_end =3D grub_strchr(p, ']');
-+		if (status_end =3D=3D NULL)
-+			goto lvs_fail;
-+		status_len =3D (status_end - p) + 1;
-+		status =3D grub_malloc(status_len + 1);
-+		if (status =3D=3D NULL)
-+			goto lvs_fail;
-+		grub_memcpy(status, p, status_len);
-+		status[status_len] =3D '\0';
-+		if (grub_strstr(status, "VISIBLE") !=3D NULL)
-+			status_visible =3D 1;
-+		grub_free(status);
-+		if (!status_visible)
-+			goto lv_parsed;  /* don't bother parsing this one */
-+
- 	      lv->segment_count =3D grub_lvm_getvalue (&p, "segment_count =3D ");
- 	      if (p =3D=3D NULL)
- 		goto lvs_fail;
-@@ -465,6 +488,18 @@
- 		  seg->extent_count =3D grub_lvm_getvalue (&p, "extent_count =3D ");
- 		  if (p =3D=3D NULL)
- 		    goto lvs_segment_fail;
-+
-+			/* Skip LV's that have snapshot segments */
-+			p =3D grub_strstr (p, "type =3D ");
-+			if (p =3D=3D NULL)
-+				goto lvs_segment_fail;
-+			p +=3D sizeof("type =3D ") - 1;
-+			if (!grub_strncmp(p, "\"snapshot\"", 10)) {
-+				/* Found a snapshot, give up and move on */
-+				skip_lv=3D1;
-+				break;
-+			}
-+
- 		  seg->stripe_count =3D grub_lvm_getvalue (&p, "stripe_count =3D ");
- 		  if (p =3D=3D NULL)
- 		    goto lvs_segment_fail;
-@@ -531,12 +566,19 @@
- 		  goto fail4;
- 		}
-=20
-+	    lv_parsed: /* all done with parsing this LV, seek to the end */
- 	      if (p !=3D NULL)
- 		p =3D grub_strchr (p, '}');
- 	      if (p =3D=3D NULL)
- 		goto lvs_fail;
- 	      p +=3D 3;
-=20
-+		if (skip_lv || ! status_visible) {
-+			grub_free (lv->name);
-+			grub_free (lv);
-+			continue;
-+		}
-+
- 	      lv->number =3D lv_count++;
- 	      lv->vg =3D vg;
- 	      lv->next =3D vg->lvs;
-
-
---+nBD6E3TurpgldQp--
-
---eqp4TxRxnD4KrmFZ
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: Digital signature
-Content-Disposition: inline
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-
-iD8DBQFMBt4cynjLPm522B0RAio5AJ9ZSqydBB7Qt11JtczHGBPJtzAIGACfWq/C
-gnlC5Mq/cByBJNkaelgcAqg=
-=HxmY
------END PGP SIGNATURE-----
-
---eqp4TxRxnD4KrmFZ--
 
