@@ -1,55 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OLk8m-0005Sk-MG
-	for mharc-grub-devel@gnu.org; Mon, 07 Jun 2010 17:45:52 -0400
-Received: from [140.186.70.92] (port=59562 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OLk8g-0005P1-2Y
-	for grub-devel@gnu.org; Mon, 07 Jun 2010 17:45:50 -0400
+	id 1OLlF5-0007My-0a
+	for mharc-grub-devel@gnu.org; Mon, 07 Jun 2010 18:56:27 -0400
+Received: from [140.186.70.92] (port=60560 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OLlF2-0007Mn-06
+	for grub-devel@gnu.org; Mon, 07 Jun 2010 18:56:25 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1OLk8f-0005tU-4z
-	for grub-devel@gnu.org; Mon, 07 Jun 2010 17:45:45 -0400
-Received: from mail-ew0-f214.google.com ([209.85.219.214]:44597)
+	(envelope-from <gregoire.sutre@gmail.com>) id 1OLlEx-0005SV-2S
+	for grub-devel@gnu.org; Mon, 07 Jun 2010 18:56:23 -0400
+Received: from mail-wy0-f169.google.com ([74.125.82.169]:44986)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1OLk8e-0005tP-Sz
-	for grub-devel@gnu.org; Mon, 07 Jun 2010 17:45:45 -0400
-Received: by ewy6 with SMTP id 6so2513755ewy.32
-	for <grub-devel@gnu.org>; Mon, 07 Jun 2010 14:45:44 -0700 (PDT)
+	(envelope-from <gregoire.sutre@gmail.com>) id 1OLlEw-0005SN-Up
+	for grub-devel@gnu.org; Mon, 07 Jun 2010 18:56:19 -0400
+Received: by wyb42 with SMTP id 42so2152900wyb.0
+	for <grub-devel@gnu.org>; Mon, 07 Jun 2010 15:56:17 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from
 	:user-agent:mime-version:to:subject:references:in-reply-to
-	:x-enigmail-version:content-type;
-	bh=f2nu5mwEtMiBOS2wmnQMKUBo1HwXsaQgIC/tXfpIFKI=;
-	b=KQJShYYJ6LSpACpHu2yyh+gqrrQQd6NEEollJOlfTU83aEUDXQR1E0+dpT79g13mK2
-	SKgUSE6tRRnLTQ8z7Q0zTi/oo6xJSOB3qpUf4XICh5PQkuDe8RXTUm+bLO5xtk/Mc2PL
-	Qkn+OeP1pOcM4JDVCQ8QxK5IxJFWo57aisDRc=
+	:content-type:content-transfer-encoding;
+	bh=zk0gZDuSApXi3oj4nUp08BNQKaMzVYKZVBdnGGtRdwI=;
+	b=xRwibSu8g2T4MLlHK/UoK3SbR6uSgk+DUIQn5/YAABLmdZhN5aFPLGc6OXs/TNcDyj
+	MeXnpVxnCY3T7b3IXGJdkezFz4yOmBw5QD4HBUkxR8K9ohfWkLRn4YesYY6eSArms1OT
+	dPW30u+8wZL2ESUD46f/lyxJ8tHvH/upGDpSM=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=PIizKIR2E/v29FIuT78rwzdInFeu+reZz13pe6aIztfrXu5NYbMgtMtDhlrTSeF6T+
-	QFcxawZFk5h/nJfsfx71mGX5qaEgnMH+5YR5HBwqPhTr6G9xTxb300Wm5SxC8ORbWw8O
-	HEZvKcul29o4RHe0DD2bYgAgfWZ+UwDZ+pwSo=
-Received: by 10.213.31.134 with SMTP id y6mr9825687ebc.61.1275947143949;
-	Mon, 07 Jun 2010 14:45:43 -0700 (PDT)
-Received: from debian.bg45.phnet (gprs27.swisscom-mobile.ch [193.247.250.27])
-	by mx.google.com with ESMTPS id 16sm2906712ewy.3.2010.06.07.14.45.41
+	:in-reply-to:content-type:content-transfer-encoding;
+	b=lP4GTpymtQEJHiyJ+02d1V//qt+wJOTX7dvESAv7RococmYfNX8N0jBFwlLhQD+Aa8
+	nX3MkiNMQ1nG/1J+U6/enPj47RNwm/jxaKSFZx0/gvgeegappZk6bIGdQoHlCGIAiim1
+	u1OmSm4A+bjzi3dxNH0eZJfaE+SlhZJ1B8BQo=
+Received: by 10.227.143.198 with SMTP id w6mr81948wbu.34.1275951377443;
+	Mon, 07 Jun 2010 15:56:17 -0700 (PDT)
+Received: from [192.168.1.50] (c2433-1-88-160-112-182.fbx.proxad.net
+	[88.160.112.182])
+	by mx.google.com with ESMTPS id u36sm41426106wbv.6.2010.06.07.15.56.16
 	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Mon, 07 Jun 2010 14:45:42 -0700 (PDT)
-Message-ID: <4C0D687D.4020208@gmail.com>
-Date: Mon, 07 Jun 2010 23:45:33 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
+	Mon, 07 Jun 2010 15:56:17 -0700 (PDT)
+Message-ID: <4C0D7912.6030004@gmail.com>
+Date: Tue, 08 Jun 2010 00:56:18 +0200
+From: =?UTF-8?B?R3LDqWdvaXJlIFN1dHJl?= <gregoire.sutre@gmail.com>
 User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
 	rv:1.9.1.9) Gecko/20100515 Icedove/3.0.4
 MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <x2od019d53c1004282137i8faf521fgf66d4f6b8ef4bdd3@mail.gmail.com>	<AANLkTilOWBlomuw8Wz7XxgjG7aHn-pHJ178crnWk_I8o@mail.gmail.com>	<AANLkTimWLHQfwLM2hqa8AP9p6eclVA4BDh8_8isu3SzZ@mail.gmail.com>	<AANLkTikp0bbxANbVttOC1OQn8NfLY0Vgnb57o7bANGQi@mail.gmail.com>
-	<AANLkTik2ikhlxGYF5agcmohN1XFo_iUPSaK3f_VhXCn6@mail.gmail.com>
-In-Reply-To: <AANLkTik2ikhlxGYF5agcmohN1XFo_iUPSaK3f_VhXCn6@mail.gmail.com>
-X-Enigmail-Version: 1.0.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enigD13D19113B564E440F66A9F8"
+References: <4C083DF0.6080508@gmail.com> <4C0D61C3.6070705@gmail.com>
+In-Reply-To: <4C0D61C3.6070705@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] grub-emu-lite tool instead of --enable-grub-emu-modules
+Subject: Re: [PATCH] File name transformations (split into 7 diffs)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -62,49 +59,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 07 Jun 2010 21:45:51 -0000
+X-List-Received-Date: Mon, 07 Jun 2010 22:56:25 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigD13D19113B564E440F66A9F8
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-On 06/02/2010 11:29 AM, BVK Chaitanya wrote:
-> Updated patch with review comments (on IRC) is attached.
+On 06/07/2010 11:16 PM, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
+> Regarding file-name-transformations_1.diff:
+> phcoder@debian.bg45.phnet:~$ /usr/local/bin/grub-mkfont --help
+> Usage: /usr/local/bin/grub-mkfont [OPTIONS] FONT_FILES
 >
->  =20
-go ahead
->
->
->  =20
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->  =20
+> So I would prefer not to use basename for uniformity. Otherwise patch 1
+> is ok.
 
+For the record:
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+As discussed on irc, we will keep the basename since otherwise we would
+get, for scripts:
 
+$ grub-reboot -h
+Usage: /usr/local/sbin/grub-reboot [OPTION] entry
 
+whereas:
 
---------------enigD13D19113B564E440F66A9F8
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+$ grub-probe -h
+Usage: grub-probe [OPTION]... [PATH|DEVICE]
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iF4EAREKAAYFAkwNaH0ACgkQNak7dOguQglJ2QEAjakdMs7cypFfPRJHyiEQH/qb
-DfND1Xzi0rtxoUJogAgA/3/iJG5wyDaDjjpg0sw6wGGyG/KvZFpl/zcG7cmC6yct
-=llg6
------END PGP SIGNATURE-----
-
---------------enigD13D19113B564E440F66A9F8--
+Grégoire
 
