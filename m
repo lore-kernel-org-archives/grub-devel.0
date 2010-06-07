@@ -1,41 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OLQ0L-0006Qa-1c
-	for mharc-grub-devel@gnu.org; Sun, 06 Jun 2010 20:15:49 -0400
-Received: from [140.186.70.92] (port=35567 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OLQ0H-0006QA-5D
-	for grub-devel@gnu.org; Sun, 06 Jun 2010 20:15:46 -0400
+	id 1OLff7-00017q-Be
+	for mharc-grub-devel@gnu.org; Mon, 07 Jun 2010 12:58:57 -0400
+Received: from [140.186.70.92] (port=37688 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OLfez-000138-AR
+	for grub-devel@gnu.org; Mon, 07 Jun 2010 12:58:54 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <henrique.ferreiro@gmail.com>) id 1OLQ0E-00083C-8E
-	for grub-devel@gnu.org; Sun, 06 Jun 2010 20:15:45 -0400
-Received: from mail-gy0-f169.google.com ([209.85.160.169]:56256)
+	(envelope-from <cjwatson@ubuntu.com>) id 1OLfew-0004m7-Uv
+	for grub-devel@gnu.org; Mon, 07 Jun 2010 12:58:48 -0400
+Received: from smarthost01.mail.zen.net.uk ([212.23.3.140]:34599)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <henrique.ferreiro@gmail.com>) id 1OLQ0E-00082p-3t
-	for grub-devel@gnu.org; Sun, 06 Jun 2010 20:15:42 -0400
-Received: by gyg4 with SMTP id 4so2416222gyg.0
-	for <grub-devel@gnu.org>; Sun, 06 Jun 2010 17:15:41 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:mime-version:received:from:date
-	:message-id:subject:to:content-type;
-	bh=T6HJCsDnjXCWeqquY8gSXewUOPWt2rL9Zgd0vrB7UYE=;
-	b=BRo4WJaS7840zbGkpJx+HXW7jNyFAATIbLgC/Pv9jsbGSA69ptURiyIpAd/tDRY5+f
-	eWjIF1qyn4QiDNbEdhEXwVMLN3lNYe5ylp8bqkLH9Ra9SSe7RNVQgjDcDloX07B5WItL
-	PoVqoY9jbiFuAQV8vRScIXvage95TxZPqUO2g=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:from:date:message-id:subject:to:content-type;
-	b=NF+m3fMoLYWF0B/iVHl0mj5nALvQNpfn/0jOuu30V2Rx39WbRRjS73r4X4UkvRlmPx
-	qsEqNBXaiIn4RyGixL3zoKQIn/XWPSurGep5eypTs6MyKy7VYPpLJhNUIl234xgRbc51
-	b8nSyvSP0TfDXB6RzCrdqV/LN3p0TUWimfIlE=
-Received: by 10.101.157.35 with SMTP id j35mr14153200ano.255.1275869739732; 
-	Sun, 06 Jun 2010 17:15:39 -0700 (PDT)
-MIME-Version: 1.0
-Received: by 10.100.249.10 with HTTP; Sun, 6 Jun 2010 17:15:19 -0700 (PDT)
-From: Henrique Ferreiro <henrique.ferreiro@gmail.com>
-Date: Mon, 7 Jun 2010 01:15:19 +0100
-Message-ID: <AANLkTimOJ9HoDUATUt6c4ItqeWqrqOjHxSHLCfjWaLkK@mail.gmail.com>
+	(envelope-from <cjwatson@ubuntu.com>) id 1OLfew-0004lj-Lj
+	for grub-devel@gnu.org; Mon, 07 Jun 2010 12:58:46 -0400
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost01.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1OLfeu-0004H7-Ke
+	for grub-devel@gnu.org; Mon, 07 Jun 2010 16:58:44 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) for grub-devel@gnu.org
+	id 1OLfet-0000QW-00; Mon, 07 Jun 2010 17:58:43 +0100
+Date: Mon, 7 Jun 2010 17:58:43 +0100
+From: Colin Watson <cjwatson@ubuntu.com>
 To: grub-devel@gnu.org
-Content-Type: multipart/mixed; boundary=0016e6d272cf9dd5300488659268
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Vendor power-on button
+Message-ID: <20100607165842.GL21862@riva.ucam.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost01-IP: [82.69.40.219]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: [PATCH] (pxe:server_ip:gateway_ip) parsing wrong?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,61 +41,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 07 Jun 2010 00:15:47 -0000
+X-List-Received-Date: Mon, 07 Jun 2010 16:58:54 -0000
 
---0016e6d272cf9dd5300488659268
-Content-Type: multipart/alternative; boundary=0016e6d272cf9dd5270488659266
+While writing documentation for booting GRUB over the network, I noticed
+that the code to handle (pxe:server_ip:gateway_ip) device names looks
+wrong.  Shouldn't it be like this?
 
---0016e6d272cf9dd5270488659266
-Content-Type: text/plain; charset=ISO-8859-1
+2010-06-07  Colin Watson  <cjwatson@ubuntu.com>
 
-Hi!
+	* fs/i386/pc/pxe.c (grub_pxe_open): Fix parsing of gateway_ip.
 
-I have an Asus EeePC 1005PE. If I did it correctly the address would be
-84:1. I am attaching the two files so you can check.
+=== modified file 'fs/i386/pc/pxe.c'
+--- fs/i386/pc/pxe.c	2010-02-14 12:18:33 +0000
++++ fs/i386/pc/pxe.c	2010-06-07 16:56:22 +0000
+@@ -114,7 +114,7 @@ grub_pxe_open (const char *name, grub_di
+ 	return err;
+       if (*ptr == ':')
+ 	{
+-	  err = parse_ip (ptr + 1, &(data->server_ip), 0);
++	  err = parse_ip (ptr + 1, &(data->gateway_ip), 0);
+ 	  if (err)
+ 	    return err;
+ 	}
 
-Regards,
+Thanks,
 
-Henrique.
-
---0016e6d272cf9dd5270488659266
-Content-Type: text/html; charset=ISO-8859-1
-
-Hi!<div><br></div><div>I have an Asus EeePC 1005PE. If I did it correctly the address would be 84:1. I am attaching the two files so you can check.</div><div><br></div><div>Regards,</div><div><br></div><div>Henrique.</div>
-
-
---0016e6d272cf9dd5270488659266--
---0016e6d272cf9dd5300488659268
-Content-Type: text/plain; charset=US-ASCII; name="normal_button.txt"
-Content-Disposition: attachment; filename="normal_button.txt"
-Content-Transfer-Encoding: base64
-X-Attachment-Id: f_ga4jv12x0
-
-MDAwMDAwMDogMDAwMCAwMDAwIGYwMDAgMGU4MCAwMmZmIGZmMmYgMDBmZiAzZjEwICAuLi4uLi4u
-Li4uLi8uLj8uCjAwMDAwMTA6IDAwMDAgM2YwMCAwMDAwIDAwMDAgMDAwMCAwMDQwIDQ3NDcgNDcw
-NyAgLi4/Li4uLi4uLi5AR0dHLgowMDAwMDIwOiAwNjU2IGZmZmYgMjBiNyBiZmY2IDAzMDAgMDAw
-MCAwMDAwIDFlMWUgIC5WLi4gLi4uLi4uLi4uLi4KMDAwMDAzMDogMTRmNSAwMDAwIDAwMDAgMDAw
-MCAwMDAwIDAwMDAgMDAwMCA4MDJmICAuLi4uLi4uLi4uLi4uLi4vCjAwMDAwNDA6IDJjMDAgMDAw
-MCAwMWZlIDAyMjEgNDM2NSA4N2E5IDBiMjEgODM1NCAgLC4uLi4uLiFDZS4uLiEuVAowMDAwMDUw
-OiA3Njk4IGY1MDAgMDAwMCAwMDAwIDAwMDAgMDBiYSAwMDA1IDAwMDAgIHYuLi4uLi4uLi4uLi4u
-Li4KMDAwMDA2MDogMjQwOCAwMDAwIDAwMDAgMDAwMCAwMDAwIDAwMWEgMDgxYSAzMDU4ICAkLi4u
-Li4uLi4uLi4uLjBYCjAwMDAwNzA6IDAwODAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgLi4K
---0016e6d272cf9dd5300488659268
-Content-Type: text/plain; charset=US-ASCII; name="vendor_button.txt"
-Content-Disposition: attachment; filename="vendor_button.txt"
-Content-Transfer-Encoding: base64
-X-Attachment-Id: f_ga4jv6as1
-
-MDAwMDAwMDogMDAwMCAwMDAwIGYwMDAgMGU4MCAwMmZmIGZmMmYgMDBmZiAzZjEwICAuLi4uLi4u
-Li4uLi8uLj8uCjAwMDAwMTA6IDAwMDAgM2YwMCAwMDAwIDAwMDAgMDAwMCAwMDQwIDQ3NDcgNDcw
-NyAgLi4/Li4uLi4uLi5AR0dHLgowMDAwMDIwOiAwNjU2IGZmZmYgMjBiNyBiZmY2IDAzMDAgMDAw
-MCAwMDAwIDFlMWUgIC5WLi4gLi4uLi4uLi4uLi4KMDAwMDAzMDogMTRmNSAwMDAwIDAwMDAgMDAw
-MCAwMDAwIDAwMDAgMDAwMCA4MDJmICAuLi4uLi4uLi4uLi4uLi4vCjAwMDAwNDA6IDJjMDAgMDAw
-MCAwMWZlIDAwMjEgNDM2NSA4N2E5IDBiMjEgODM1NCAgLC4uLi4uLiFDZS4uLiEuVAowMDAwMDUw
-OiA3Njk4IGY1MDAgMDAwMCAwMDAwIDAwMDAgMDBiYSAwMDA1IDAwMDAgIHYuLi4uLi4uLi4uLi4u
-Li4KMDAwMDA2MDogMjQwOCAwMDAwIDAwMDAgMDAwMCAwMDAwIDAwMWEgMDgxYSAzMDU4ICAkLi4u
-Li4uLi4uLi4uLjBYCjAwMDAwNzA6IDAwODAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgLi4K
---0016e6d272cf9dd5300488659268--
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
