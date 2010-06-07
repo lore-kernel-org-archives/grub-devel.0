@@ -1,44 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OLjTr-0001JD-J8
-	for mharc-grub-devel@gnu.org; Mon, 07 Jun 2010 17:03:35 -0400
-Received: from [140.186.70.92] (port=51478 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OLjTp-0001IO-IC
-	for grub-devel@gnu.org; Mon, 07 Jun 2010 17:03:34 -0400
+	id 1OLjZG-0003kZ-0y
+	for mharc-grub-devel@gnu.org; Mon, 07 Jun 2010 17:09:10 -0400
+Received: from [140.186.70.92] (port=43786 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OLjZD-0003jK-JW
+	for grub-devel@gnu.org; Mon, 07 Jun 2010 17:09:08 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <seth.goldberg@oracle.com>) id 1OLjTo-00007v-AT
-	for grub-devel@gnu.org; Mon, 07 Jun 2010 17:03:33 -0400
-Received: from rcsinet10.oracle.com ([148.87.113.121]:61594)
+	(envelope-from <cjwatson@ubuntu.com>) id 1OLjZC-0000uD-BG
+	for grub-devel@gnu.org; Mon, 07 Jun 2010 17:09:07 -0400
+Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:40239)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <seth.goldberg@oracle.com>) id 1OLjTo-00007d-5W
-	for grub-devel@gnu.org; Mon, 07 Jun 2010 17:03:32 -0400
-Received: from rcsinet15.oracle.com (rcsinet15.oracle.com [148.87.113.117])
-	by rcsinet10.oracle.com (Switch-3.4.2/Switch-3.4.1) with ESMTP id
-	o57L3Qow023602
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
-	for <grub-devel@gnu.org>; Mon, 7 Jun 2010 21:03:27 GMT
-Received: from acsmt355.oracle.com (acsmt355.oracle.com [141.146.40.155])
-	by rcsinet15.oracle.com (Switch-3.4.2/Switch-3.4.1) with ESMTP id
-	o57J7xWS020011 for <grub-devel@gnu.org>; Mon, 7 Jun 2010 21:03:26 GMT
-Received: from abhmt001.oracle.com by acsmt355.oracle.com
-	with ESMTP id 327957511275944562; Mon, 07 Jun 2010 14:02:42 -0700
-Received: from kasha (/10.1.48.74) by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Mon, 07 Jun 2010 14:02:41 -0700
-Date: Mon, 7 Jun 2010 14:02:35 -0700 (PDT)
-From: Seth Goldberg <seth.goldberg@oracle.com>
-X-X-Sender: sethg@bergsoft.local
-To: The development of GNU GRUB <grub-devel@gnu.org>
-In-Reply-To: <20100607201830.GA6761@riva.ucam.org>
-Message-ID: <alpine.GSO.2.00.1006071357380.640793@oretfbsg.ybpny>
-References: <20100607165842.GL21862@riva.ucam.org>
-	<20100607201830.GA6761@riva.ucam.org>
-User-Agent: Alpine 2.00 (GSO 1167 2008-08-23)
+	(envelope-from <cjwatson@ubuntu.com>) id 1OLjZC-0000tz-5l
+	for grub-devel@gnu.org; Mon, 07 Jun 2010 17:09:06 -0400
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost03.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>)
+	id 1OLjZA-0002Bu-VM; Mon, 07 Jun 2010 21:09:05 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) id 1OLjZA-000295-00; Mon, 07 Jun 2010 22:09:04 +0100
+Date: Mon, 7 Jun 2010 22:09:04 +0100
+From: Colin Watson <cjwatson@ubuntu.com>
+To: Bruce Dubbs <bruce.dubbs@gmail.com>
+Message-ID: <20100607210904.GM21862@riva.ucam.org>
 MIME-Version: 1.0
-Content-Type: TEXT/PLAIN; format=flowed; charset=US-ASCII
-X-Auth-Type: Internal IP
-X-Source-IP: rcsinet15.oracle.com [148.87.113.117]
-X-CT-RefId: str=0001.0A090207.4C0D5EA0.002C:SCFMA4539811,ss=1,fgs=0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost03-IP: [82.69.40.219]
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] (pxe:server_ip:gateway_ip) parsing wrong?
+Cc: grub-devel@gnu.org
+Subject: Web site redesign
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,20 +41,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 07 Jun 2010 21:03:34 -0000
+X-List-Received-Date: Mon, 07 Jun 2010 21:09:09 -0000
 
+Hi Bruce,
 
+I just committed a couple of typo fixes to the website, and suddenly the
+redesign you committed back in February went live, rather to my surprise
+when the page I was editing vanished.  I guess the GNU admins fixed the
+commit trigger!
 
-Quoting Colin Watson, who wrote the following on Mon, 7 Jun 2010:
+Now people are reporting some dead links.  I fixed up
+http://www.gnu.org/software/grub/grub-legacy.en.html by restoring
+grub-legacy-support.en.html, but Jordan Uggla reported a link to
+grub-2.en.html on the front page which is now dead.  I wasn't actually
+intending to get involved in a web site redesign.  Now that changes
+appear to be going live in a timely fashion, do you think you could fix
+this up?
 
-> Oh, and speaking of PXE support, what's the point of the pxe_unload
-> command?  As near as I can tell, it seems to be the equivalent of 'rmmod
-> pxe'.  Is there some reason one might want to run this if pxe were built
-> into the core image, or is it cruft that we should remove?
+Thanks,
 
-  Yea that is a bit weird -- I could understand if pxe_unload called the 
-PXE terminate API to free all resources and end the PXE firmware session, but 
-the way it is now it seems a bit useless.
-
-  --S
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
