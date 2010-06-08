@@ -1,41 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OLysZ-00045m-Pz
-	for mharc-grub-devel@gnu.org; Tue, 08 Jun 2010 09:30:07 -0400
-Received: from [140.186.70.92] (port=39115 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OLysS-0003sl-4M
-	for grub-devel@gnu.org; Tue, 08 Jun 2010 09:30:06 -0400
+	id 1OLysx-0004Ky-19
+	for mharc-grub-devel@gnu.org; Tue, 08 Jun 2010 09:30:31 -0400
+Received: from [140.186.70.92] (port=39055 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OLysl-0003pw-OR
+	for grub-devel@gnu.org; Tue, 08 Jun 2010 09:30:27 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <skodabenz@gmail.com>) id 1OLynE-00044M-49
-	for grub-devel@gnu.org; Tue, 08 Jun 2010 09:24:43 -0400
-Received: from mail-gy0-f169.google.com ([209.85.160.169]:51800)
+	(envelope-from <cjwatson@ubuntu.com>) id 1OLykX-0003gW-EB
+	for grub-devel@gnu.org; Tue, 08 Jun 2010 09:21:54 -0400
+Received: from smarthost02.mail.zen.net.uk ([212.23.3.141]:57265)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <skodabenz@gmail.com>) id 1OLynE-00043v-1x
-	for grub-devel@gnu.org; Tue, 08 Jun 2010 09:24:36 -0400
-Received: by gyg4 with SMTP id 4so3769927gyg.0
-	for <grub-devel@gnu.org>; Tue, 08 Jun 2010 06:24:34 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:mime-version:received:from:date
-	:message-id:subject:to:content-type;
-	bh=sMelWGeP5ve3nwZ0pitOYLg93JZGovnZiH7U7wymQOs=;
-	b=G8wpSyDu9ECtFhw94yM6K5jjAMdIHSvcsm8/E1Tm6QNbXCbruC/17ESHPMjlwU2db5
-	NDNxK2rr7/BGdfHUR/+aGFzaKt7/HGtbXmEPC4mGRWmu2J+ia7cAXqb/LshJYSHRYokM
-	i6IBrQx+jJOSOBjW1HZQLUQ6mSTmEddSluBjs=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:from:date:message-id:subject:to:content-type;
-	b=SeQOTGsPkS5wdlPY+yEdzaIm7dmUGYysdWA7l7W1b3oVfmaWVNEeRS46aU68S78A4E
-	mv/pPXu+oCBpVB3ihpk0JvNSzvk06xfZpSlx+OgBiu3lMVlwqCwNdZiT9acdhEEKJxUg
-	enwbk1k6MZKB5yWRfn/UKcsgtBjDFrYBcGRoA=
-Received: by 10.229.215.203 with SMTP id hf11mr3445839qcb.271.1276003474204; 
-	Tue, 08 Jun 2010 06:24:34 -0700 (PDT)
+	(envelope-from <cjwatson@ubuntu.com>) id 1OLykX-0003ds-9J
+	for grub-devel@gnu.org; Tue, 08 Jun 2010 09:21:49 -0400
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost02.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1OLykV-0001CI-Ib
+	for grub-devel@gnu.org; Tue, 08 Jun 2010 13:21:47 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) for grub-devel@gnu.org
+	id 1OLykU-0007qV-00; Tue, 08 Jun 2010 14:21:46 +0100
+Date: Tue, 8 Jun 2010 14:21:46 +0100
+From: Colin Watson <cjwatson@ubuntu.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Message-ID: <20100608132145.GQ21862@riva.ucam.org>
+References: <20100518163328.13011.58043.reportbug@localhost>
+	<20100608094826.GA23950@riva.ucam.org>
+	<AANLkTilDzjBc3HYZ-Pv8sSUkamrg6j67GuDkMx9ambyy@mail.gmail.com>
 MIME-Version: 1.0
-Received: by 10.220.159.148 with HTTP; Tue, 8 Jun 2010 06:24:14 -0700 (PDT)
-From: "KESHAV P.R." <skodabenz@gmail.com>
-Date: Tue, 8 Jun 2010 18:54:14 +0530
-Message-ID: <AANLkTilKs-ThT8cpNJfu5bKcemDsQEopIGI_o-w5ujyK@mail.gmail.com>
-To: grub-devel <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: grub2 uefi disk cache
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <AANLkTilDzjBc3HYZ-Pv8sSUkamrg6j67GuDkMx9ambyy@mail.gmail.com>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost02-IP: [82.69.40.219]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: 915resolution doesn't work with 945GME
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,32 +45,17 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 08 Jun 2010 13:30:07 -0000
+X-List-Received-Date: Tue, 08 Jun 2010 13:30:27 -0000
 
-In the link http://blog.fpmurphy.com/2010/03/grub2-efi-support.html ,
-the author F P Murphy mentions that disk cache size assumed for grub2
-uefi leads to longer boot times when compared to grub2 bios. According
-to him, in (grub2-source-dir)/include/grub/disk.h
+On Tue, Jun 08, 2010 at 06:09:33PM +0530, BVK Chaitanya wrote:
+> Where is this 915resolution.c file located exactly?  I can't seem to
+> find it in mainline :-(
 
-lines
+It's in grub-extras.
 
-/* The size of a disk cache in sector units.  */
-#define GRUB_DISK_CACHE_SIZE    8
-#define GRUB_DISK_CACHE_BITS    3
+  http://bzr.sv.nongnu.org/r/grub-extras/915resolution/
+  sftp://bzr.sv.nongnu.org/srv/bzr/grub-extras/915resolution/
 
-should be changed to
-
-/* The size of a disk cache in sector units.  */
-#ifdef GRUB_MACHINE_EFI
-#define GRUB_DISK_CACHE_SIZE    8192
-#define GRUB_DISK_CACHE_BITS     13
-#else
-#define GRUB_DISK_CACHE_SIZE    8
-#define GRUB_DISK_CACHE_BITS    3
-#endif
-
-for faster boot.
-
-Is this change needed? I have about 4-5 sec gap between "Welcome to
-GRUB" and the GRUB2 boot menu in UEFI x86_64.
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
