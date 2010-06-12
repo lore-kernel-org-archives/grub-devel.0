@@ -1,41 +1,54 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1ONN8H-0001UQ-4k
-	for mharc-grub-devel@gnu.org; Sat, 12 Jun 2010 05:36:05 -0400
-Received: from [140.186.70.92] (port=35014 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1ONN8C-0001S5-A5
-	for grub-devel@gnu.org; Sat, 12 Jun 2010 05:36:01 -0400
+	id 1ONORh-0007Is-2K
+	for mharc-grub-devel@gnu.org; Sat, 12 Jun 2010 07:00:13 -0400
+Received: from [140.186.70.92] (port=46457 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1ONORe-0006xt-25
+	for grub-devel@gnu.org; Sat, 12 Jun 2010 07:00:11 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <bvk.groups@gmail.com>) id 1ONN8B-0001qM-7C
-	for grub-devel@gnu.org; Sat, 12 Jun 2010 05:36:00 -0400
-Received: from mail-vw0-f41.google.com ([209.85.212.41]:58677)
+	(envelope-from <phcoder@gmail.com>) id 1ONOCL-0002so-Vs
+	for grub-devel@gnu.org; Sat, 12 Jun 2010 06:44:22 -0400
+Received: from mail-fx0-f41.google.com ([209.85.161.41]:49662)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <bvk.groups@gmail.com>) id 1ONN8B-0001qD-3F
-	for grub-devel@gnu.org; Sat, 12 Jun 2010 05:35:59 -0400
-Received: by vws8 with SMTP id 8so2555693vws.0
-	for <grub-devel@gnu.org>; Sat, 12 Jun 2010 02:35:58 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1ONOCL-0002sb-PJ
+	for grub-devel@gnu.org; Sat, 12 Jun 2010 06:44:21 -0400
+Received: by fxm19 with SMTP id 19so1563625fxm.0
+	for <grub-devel@gnu.org>; Sat, 12 Jun 2010 03:44:20 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:received:date:message-id
-	:subject:from:to:content-type;
-	bh=QfQX73XJPHP3ZBBQmViRgKVvXZ/7Zb1NTSvNzakmo2U=;
-	b=bY0ARfPt1vfLPKm6JgmqoJf+5r3QMf9PYKndzNHnQH/mwpPH4V+7ocV+F47YqLsdcl
-	JyOKw9njjvOkJO4AZY8V8z1OLBkxqNwhOHUbu6cHSX43evdTcbsOL0Kbrg4KRtO/kUSe
-	EbTeCYJHQc3gcYICFp20IBxRJh9EhkEy8sRV8=
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:x-enigmail-version:content-type;
+	bh=fnfrLJIN02OzmF49KdKF3UF+o5gxBWbxseRLQ3leqkE=;
+	b=UsIBoabXO4jhISPnaAUs1Ee8nYP4tr9Du7eFPfC147NPkDSy50ivJ+gpG12S6PrH7r
+	UX69xrfJtQPIdfmszKuykSx+5Os+IFdGzMdcKISXgc3TB8PNGYctvMW1OBWgnuOVjDyR
+	IDNab3YmPb1ssmvHOOjYcE3DrEmJNAJnqLRYM=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:date:message-id:subject:from:to:content-type;
-	b=bW8n7GUveqxtjk7CRDNRKJGd3pz4Xo7dBV9Kq8aLXq/k1oO+juLhLmWhc8ADvkUpM5
-	dRJTb5EurtSefDvmAMCUlXxLzpXgFnKRMpWnNoI9WOAyghbg3WBP5hPumvwGtZjapjWY
-	U+ci3wP1pmJYx3rPwVX8/y06UqQ/D/27i3ogI=
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	b=Dm5VvUI5ZxY9KCJfkBq3cs0iinWxTLalR8Va2opLa+S0ZKsnqmGHlolChjUrzQvPiG
+	C/32/XsaKlUmBV+n/nvz05icbbP/lFPXaexIafzirD3R18nRYcuxsezR/gQ+pq+98WjM
+	Q40A7vy/pelm0yK0kgY5mSXJ/85c5GrOCR3jw=
+Received: by 10.87.61.22 with SMTP id o22mr5159787fgk.50.1276339459961;
+	Sat, 12 Jun 2010 03:44:19 -0700 (PDT)
+Received: from debian.bg45.phnet (94-73.203-62.cust.bluewin.ch [62.203.73.94])
+	by mx.google.com with ESMTPS id 12sm3566901fgg.29.2010.06.12.03.44.18
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Sat, 12 Jun 2010 03:44:18 -0700 (PDT)
+Message-ID: <4C1364FA.40001@gmail.com>
+Date: Sat, 12 Jun 2010 12:44:10 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
+	rv:1.9.1.9) Gecko/20100515 Icedove/3.0.4
 MIME-Version: 1.0
-Received: by 10.220.63.136 with SMTP id b8mr550581vci.109.1276335358343; Sat, 
-	12 Jun 2010 02:35:58 -0700 (PDT)
-Received: by 10.220.6.67 with HTTP; Sat, 12 Jun 2010 02:35:58 -0700 (PDT)
-Date: Sat, 12 Jun 2010 15:05:58 +0530
-Message-ID: <AANLkTinB16dev8xXl2YKtD3p0WEBuRdg667VB8l7uYIC@mail.gmail.com>
-From: BVK Chaitanya <bvk.groups@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary=e0cb4e887583a5fa440488d1fbd9
+To: grub-devel@gnu.org
+References: <AANLkTinB16dev8xXl2YKtD3p0WEBuRdg667VB8l7uYIC@mail.gmail.com>
+In-Reply-To: <AANLkTinB16dev8xXl2YKtD3p0WEBuRdg667VB8l7uYIC@mail.gmail.com>
+X-Enigmail-Version: 1.0.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig314EDB9467CB9612F9755282"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: [PATCH] Add /boot/grub/custom.cfg file support
+Subject: Re: [PATCH] Add /boot/grub/custom.cfg file support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,98 +61,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 12 Jun 2010 09:36:02 -0000
+X-List-Received-Date: Sat, 12 Jun 2010 11:00:11 -0000
 
---e0cb4e887583a5fa440488d1fbd9
-Content-Type: text/plain; charset=ISO-8859-1
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig314EDB9467CB9612F9755282
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi
+On 06/12/2010 11:35 AM, BVK Chaitanya wrote:
+> Hi
+>
+>
+> Attached patch adds support for /boot/grub/custom.cfg (or
+> /grub/custom.cfg) file for user customizations.
+>
+>  =20
+This patch is based on the file I provided on the ML some time ago. The
+only reason it's not comitted yet is my lack of time which is hopefully
+ended. In this particular case there is no problem because the base is
+my file but in general you have to aknowledge if you patch is based on
+someone else's submissin even if it's not copyright-significant.
+Failure to do so can lead to disastrous consequences for the project.
+>  =20
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>  =20
 
 
-Attached patch adds support for /boot/grub/custom.cfg (or
-/grub/custom.cfg) file for user customizations.
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
--- 
-bvk.chaitanya
 
---e0cb4e887583a5fa440488d1fbd9
-Content-Type: text/x-patch; charset=US-ASCII; name="41custom.patch"
-Content-Disposition: attachment; filename="41custom.patch"
-Content-Transfer-Encoding: base64
-X-Attachment-Id: f_gac8vxg80
+--------------enig314EDB9467CB9612F9755282
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
-IyBCYXphYXIgbWVyZ2UgZGlyZWN0aXZlIGZvcm1hdCAyIChCYXphYXIgMC45MCkKIyByZXZpc2lv
-bl9pZDogYnZrLmdyb3Vwc0BnbWFpbC5jb20tMjAxMDA2MTIwOTI3NDUtZDl2bmltaWZoNGw4aW55
-NAojIHRhcmdldF9icmFuY2g6IC4uL21haW5saW5lLwojIHRlc3RhbWVudF9zaGExOiA2MjJkYmNh
-NzQ5ZWEzZDRiMTAzMDJmZDM0OWI1NjlkZmZiZmFlNWUzCiMgdGltZXN0YW1wOiAyMDEwLTA2LTEy
-IDE0OjU3OjU1ICswNTMwCiMgYmFzZV9yZXZpc2lvbl9pZDogY2p3YXRzb25AdWJ1bnR1LmNvbS0y
-MDEwMDYxMTIxMTUzNS1cCiMgICAwd250MnZwdWsxOThlcnE0CiMgCiMgQmVnaW4gcGF0Y2gKPT09
-IG1vZGlmaWVkIGZpbGUgJ2NvbmYvY29tbW9uLnJtaycKLS0tIGNvbmYvY29tbW9uLnJtawkyMDEw
-LTA2LTExIDIwOjMxOjE2ICswMDAwCisrKyBjb25mL2NvbW1vbi5ybWsJMjAxMC0wNi0xMiAwOToy
-Mzo1NyArMDAwMApAQCAtMjAxLDcgKzIwMSw3IEBACiAlOiB1dGlsL2dydWIuZC8lLmluIGNvbmZp
-Zy5zdGF0dXMKIAkuL2NvbmZpZy5zdGF0dXMgLS1maWxlPSRAOiQ8CiAJY2htb2QgK3ggJEAKLWdy
-dWItbWtjb25maWdfU0NSSVBUUyA9IDAwX2hlYWRlciAzMF9vcy1wcm9iZXIgNDBfY3VzdG9tCitn
-cnViLW1rY29uZmlnX1NDUklQVFMgPSAwMF9oZWFkZXIgMzBfb3MtcHJvYmVyIDQwX2N1c3RvbSA0
-MV9jdXN0b20KIGlmbmVxICgsICQoaG9zdF9rZXJuZWwpKQogZ3J1Yi1ta2NvbmZpZ19TQ1JJUFRT
-ICs9IDEwXyQoaG9zdF9rZXJuZWwpCiBlbmRpZgoKPT09IG1vZGlmaWVkIGZpbGUgJ3V0aWwvZ3J1
-Yi1ta2NvbmZpZy5pbicKLS0tIHV0aWwvZ3J1Yi1ta2NvbmZpZy5pbgkyMDEwLTA2LTA4IDEwOjUy
-OjQyICswMDAwCisrKyB1dGlsL2dydWItbWtjb25maWcuaW4JMjAxMC0wNi0xMiAwOToyNzo0NSAr
-MDAwMApAQCAtMjg3LDggKzI4NywxMSBAQAogIwogIyBETyBOT1QgRURJVCBUSElTIEZJTEUKICMK
-LSMgSXQgaXMgYXV0b21hdGljYWxseSBnZW5lcmF0ZWQgYnkgJHNlbGYgdXNpbmcgdGVtcGxhdGVz
-Ci0jIGZyb20gJHtncnViX21rY29uZmlnX2Rpcn0gYW5kIHNldHRpbmdzIGZyb20gJHtzeXNjb25m
-ZGlyfS9kZWZhdWx0L2dydWIKKyMgSXQgaXMgYXV0b21hdGljYWxseSBnZW5lcmF0ZWQgYnkgJHNl
-bGYgdXNpbmcgdGVtcGxhdGVzIGZyb20KKyMgJHtncnViX21rY29uZmlnX2Rpcn0gYW5kIHNldHRp
-bmdzIGZyb20gJHtzeXNjb25mZGlyfS9kZWZhdWx0L2dydWIKKyMKKyMgWW91IGNhbiBhZGQgYWRk
-aXRpb25hbCBjdXN0b21pemF0aW9ucyBpbiAke2dydWJfcHJlZml4fS9jdXN0b20uY2ZnCisjIGZp
-bGUuICBZb3Ugc2hvdWxkIGNyZWF0ZSBpdCBpZiBpdCBkb2Vzbid0IGV4aXN0cyBhbHJlYWR5Lgog
-IwogRU9GCiAKCj09PSBhZGRlZCBmaWxlICd1dGlsL2dydWIuZC80MV9jdXN0b20uaW4nCi0tLSB1
-dGlsL2dydWIuZC80MV9jdXN0b20uaW4JMTk3MC0wMS0wMSAwMDowMDowMCArMDAwMAorKysgdXRp
-bC9ncnViLmQvNDFfY3VzdG9tLmluCTIwMTAtMDYtMTIgMDk6MjM6NTcgKzAwMDAKQEAgLTAsMCAr
-MSw2IEBACisjIS9iaW4vc2gKK2NhdCA8PEVPRgoraWYgWyAtZiAgXCRwcmVmaXgvY3VzdG9tLmNm
-ZyBdOyB0aGVuCisgc291cmNlIFwkcHJlZml4L2N1c3RvbS5jZmc7CitmaQorRU9GCgojIEJlZ2lu
-IGJ1bmRsZQpJeUJDWVhwaFlYSWdjbVYyYVhOcGIyNGdZblZ1Wkd4bElIWTBDaU1LUWxwb09URkJX
-U1pUV1cxSnlzSUFCQjFmZ0FBUWZPUC8vMThwCjNTNi8vLy82WUFkM0h4UUJwUVlpZ0pVSkZBY3dC
-R0NZZ0dBVEJOR1EwTUFtQ01UQ1VrcDVKNk05S21ucDZhcG5xVFEwd0NBQWFZVFEKR2hoekFFWUpp
-QVlCTUUwWkRRd0NZSXhNSkVpQWt3bUpsUFU4VTlFZWs5VDBtSWFhQjZqUXpSTkdoekFFWUppQVlC
-TUUwWkRRd0NZSQp4TUpKQWdBSmlaQXA2WkNhQUtiS2VvME5BRDFQS2N5dExhYU9BaVRVL1VQZXhr
-c1VJRWNuaE5DZURzeXFKUTBXTzFKbnFBbWRvT083CnF0eVYzcm1LZGhFOGNzdE1xWmxGT0hkNDQ4
-dVM3MTZRbjk5eXZKcHR0c0piUE1sdm9MRTg4NE1tRmtKMFIzRjdOVVUxVjF3VnFkbjQKUG4xR0lO
-ZVI0dVRFZG0veWNlQXpmbHZsZkJhR2JmcExnNm9MYTVYNjlBWEdJbFpQMW9JZ2VVdnRTNjdmczNi
-ajR1TjI5UjVqY3g3bQpQT2YyZWZpa1JrNUFaQWYzUFVFV3E4VitEcG5lWjlTZ1BORERBaVNEUFRJ
-U3FGWk1kVGVJelh0TlRwV1hONEZVYTdoWG5WTUpGV0lrClE2aVl3SzE4SWRMaTdOUkVSci8xbzR4
-bFdta3dSeE9ZZzFFeUl4SHNoSVdvaUhJY2tKOG5FbUlRSUpDZ09FTk9PT0VpaVFod0ljQkIKRFBq
-Y01QTjZnUkx6T2NTY0pmY1I5VnBiWSs0VlRJN00vRHpQMXVTRi9DbWE4UXh5RHA4Q3NSYUZlS2pt
-eE1kaW1ZU0dUVmtTekRLVgpOYmJ4d2pBY01XZ05WOXkwblVocmhwUEp2bnRvNzMzWDVIQlZIRk1V
-aFNEM2xqeHNjSjNTTjd0eEpFMXlFRWFHR0Vqa0pNdmhXN0dMCldIQmhxaExBUkV0ZkNjNHZKb3ps
-c3o0aXBET25pSVpHa3ROemhUSUt1QlBkVWNCNWdQT2lwTG0yZ09LaERvRjJKTFEzYjVnb2FxWUkK
-bUNmRUJjcEc0c25venF5TVNVSHhuSUZzNTVZSFEyN0U5NVRROU5qVEJTVlJZd0dXUk82R1psSXBX
-SlluRGJYRUk5WjJQS0VWZVZVSgpCSTR5Rk01ZEs0eWxwNnhjUy9oZmdzeGJQSjZ6TEpTNUcxNVRF
-T1p2V3RMaDFwR1FscE80UlpRN1UwS1l3S0xCS0dORnVNQnpNSVcrCm5IWUo4QjVhYm5reTIzRXdv
-bzByamlseUpVZzlTVWJ3clpFUzZJV1cwTkVTS3FWczR1d0VWanEyRm5TNHZ0Z1Z3SFltSUZNcDJI
-RzgKZDZPSWxSVnJ5RVdtMUpmSWdhM3h4MU15Y21OcEYxV0JNOHB5SEdFRGVPTHN5ODAybUtDRnkz
-NldsQXZycmVJeHlyM1FnSWRjSWZsQQpTd2prOFU1ZVN6MFJQc1lHNnRXU0xESWhrVlgxRWhrL2NQ
-WXk5ajd6QXZHVHF0NG1pYm9qQ2tRcUdFeXdNWXhKREV4QWNLQTRDaUNrCmRBcWtGVkF6YjRZdHpP
-Z1Q0eklYN3FoYkZKdUdTZ2hHWTFoeWs5ZnJFaXRTdUlhRzIxYnlIWjEzaDBVMy8yZDFQZU9zN2Uz
-di9tdncKWlVsNTgycHFJd1l4NHhqR2cyVGVUM1VBZTgyMGt3SE1GUHVPM2Z1ZUo3cERPc2lSbUtT
-Mko3Mkt6M0hwRStqWjkyUFFlc0tDYk04awpIbUFzelg2WTF2RFllVEVIbDk0bFJKaTJiNHZXNC9D
-K05YVDVjbUZzVGlUMWFjN1RQU04zS3lERlEvQUtUbnN6SEQ1d1BoT0RxTkpKClNPa0dwSVpBNDV6
-SjBBckwveCtHQTE1aUMvSWd5NVR4TzFoWk9iYlpUV0c4K291NVZnSlpxcDU0eVNGQTExWTh2b0Jq
-N1NJT1p5NmoKenAwOG5PdmUrdTdlK3MxTnhpVjBwVEFkVHdlWmlrSTVsMWlvWlU0dU92bUxLdkRm
-bllUVDd1bWdldGpvd2J6UFN3eExpUHNjZHU1cAozSlUwMU9zb081WjZ0TGFDazhEMDgyVExkVXF4
-dVl3MXdVb0xmRWw0azVpVm5pUjE4TkgvYll5MWNialhRdENLbGtXakcxditCNGNyCmQybFF2d0pn
-TGFXNFREcmFNazNjajRIaGtIM2wyc0VkK2RBaVk4NlRyYndKQ0x0UnRuSGk4anhLenB4N1lrOWNE
-b2NDUXBYaXNFeGIKS3dPWU9Ja0RDMGJuQzVSakxFU3FGRExFaWpPZUlDcnI1aEk1dHB3T0R5R1FY
-ZHdqTUphc0p3aTlvbEVnWDBML2hkMGlUM0NIbUEzWgptdFBBb0VNUUpaK1F1NHFRSW1vQ2dTZ0xC
-VXJLZ3o4NkMyL1ZUL2RKaEtUV0tvUlV0bUFzMmlQZzQyRXNSOGR4VHVCeFVIcDNxcENLCmNKSHA4
-bHFJaVJBek5rSHZML01RdVlGcUMwY0h0RXdlcXdrSWt3UW0xSWp1d2huVUxVU0Q4KzBjV0FMc2gy
-Z2xPRGptV0NOdzhrc3oKcURaUVJGVGs0c0lEVUtBeWVHTGhPRU5xSk9FY3dpcG9KSlVzUkN0S1JT
-SlRPcE1SREF4S0FWUm4wWU5PaUl4NnBEbWdUUU1hR2ppRgpZWWxFREdHRk5RSFNPZ1E4MG5VNkN0
-SHFFY3g0dGNqOHI1azRrZlc2ODRjUmdZQndwemlQZldhbjRMSlNJQ1J5V0o2aEZxMEVNSTVFCnVU
-Zy9jTmNnbkhjSmJiNnVHSzQxaVY1Mk5CVjVYSTlGUlh6SXZLaEltVXdodGpoQ1lyeFU1ejJtT25Y
-V0pGZWMwV0dQUGhqaDZkRXgKc01BZ1J3RVBDcGVESm1LV1VuQmhNa3AwRThYWmZMZVIvTGZyUWNk
-SExrUkVwaXlBZTREUWlSWjQ5KzEyQTl3RlJ3RU9lVnRJeE1RbgpxaVVwRVdRcXhPWjB6Z0lLSlk5
-TlFwMTdKa0w5Rm54VWptVmRWWVFBVjY2cEw5Q1ViaFhDTDZCSTNDWDBGOWxpdkpTVXdKcHR4djl3
-Cmh4a3hXQmhiOFRmNjhhMHJDM2VlS3I1Ti84WGNrVTRVSkJ0U2NyQ0EK
---e0cb4e887583a5fa440488d1fbd9--
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.10 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+
+iF4EAREKAAYFAkwTZQEACgkQNak7dOguQgnvWwEAtg1Dg3zcivbazVZGAFslLrz9
+rtHjDbkTFAHzBQQKwy8BAKUVKNOdnJZls6rAsjvI7K/CkgzveqmzDctILgnSC05q
+=qeic
+-----END PGP SIGNATURE-----
+
+--------------enig314EDB9467CB9612F9755282--
 
