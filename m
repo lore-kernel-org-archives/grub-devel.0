@@ -1,56 +1,64 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1ONUTe-0000TQ-JV
-	for mharc-grub-devel@gnu.org; Sat, 12 Jun 2010 13:26:38 -0400
-Received: from [140.186.70.92] (port=32862 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1ONUTc-0000SI-Ic
-	for grub-devel@gnu.org; Sat, 12 Jun 2010 13:26:37 -0400
+	id 1ONVwf-00047C-Iy
+	for mharc-grub-devel@gnu.org; Sat, 12 Jun 2010 15:00:41 -0400
+Received: from [140.186.70.92] (port=38762 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1ONVwW-0002p2-HQ
+	for grub-devel@gnu.org; Sat, 12 Jun 2010 15:00:40 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1ONUTb-00044z-Bm
-	for grub-devel@gnu.org; Sat, 12 Jun 2010 13:26:36 -0400
-Received: from mail-bw0-f41.google.com ([209.85.214.41]:49612)
+	(envelope-from <starous@volny.cz>) id 1ONVvy-0000IS-R6
+	for grub-devel@gnu.org; Sat, 12 Jun 2010 15:00:00 -0400
+Received: from smtp-out4.iol.cz ([194.228.2.92]:42169)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1ONUTb-00044p-6B
-	for grub-devel@gnu.org; Sat, 12 Jun 2010 13:26:35 -0400
-Received: by bwz18 with SMTP id 18so1052240bwz.0
-	for <grub-devel@gnu.org>; Sat, 12 Jun 2010 10:26:34 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:x-enigmail-version:content-type;
-	bh=HnZSkJbfuoRzaRGaJF0Jul7vG2QQcsZkuqaGJcF7KjY=;
-	b=QC3JOGj28sTNWde3yxR7+rrrNe/8DBsrWBVpxXCP1sn/cD0cQ3ntQ+JFqft/KlNDLV
-	yWayISfak3PfNqtCxsKIFmueIWv8litxaMUerZ/M/UP9BqT47TJN6KH2rt7sqL8uZq28
-	9S9sfYu2DMGCcu03nFs+joy3DSXe6Ug5msU3M=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=n8GHHc/bm/Vzl1QW90D0SPSbLjJF0LRsxivJTQp8MwTzPrVCEzP0tZl29/qcNBJtY3
-	9myNUTbFtgBB6ziA1b3kGoTpTG4KRHBqafvtVRpGbAh9khf5si8LlnTNzLY+GM8exDhq
-	5KzR4l5+DGlUyGnVPPaAMHctF72STYR61eVdo=
-Received: by 10.204.10.134 with SMTP id p6mr2511079bkp.165.1276363593978;
-	Sat, 12 Jun 2010 10:26:33 -0700 (PDT)
-Received: from debian.bg45.phnet (94-73.203-62.cust.bluewin.ch [62.203.73.94])
-	by mx.google.com with ESMTPS id
-	v2sm10649851bkz.13.2010.06.12.10.26.32
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Sat, 12 Jun 2010 10:26:33 -0700 (PDT)
-Message-ID: <4C13C33B.4090302@gmail.com>
-Date: Sat, 12 Jun 2010 19:26:19 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.1.9) Gecko/20100515 Icedove/3.0.4
-MIME-Version: 1.0
-To: grub-devel@gnu.org
-References: <4C0BE2C7.4020407@gmail.com> <4C0D5AAE.6070504@gmail.com>
-	<4C13B6A8.7060102@gmail.com>
-In-Reply-To: <4C13B6A8.7060102@gmail.com>
-X-Enigmail-Version: 1.0.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig5C65962D492D2D918EC9669A"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Which partitioning schemes should be supported by GRUB?
+	(envelope-from <starous@volny.cz>) id 1ONVvy-0000I2-HU
+	for grub-devel@gnu.org; Sat, 12 Jun 2010 14:59:58 -0400
+Received: from antivir6.iol.cz (unknown [192.168.30.215])
+	by smtp-out4.iol.cz (Postfix) with ESMTP id 6DE6ECE4153
+	for <grub-devel@gnu.org>; Sat, 12 Jun 2010 18:59:56 +0000 (UTC)
+Received: from localhost (antivir6.iol.cz [127.0.0.1])
+	by antivir6.iol.cz (Postfix) with ESMTP id 5A0FF720057
+	for <grub-devel@gnu.org>; Sat, 12 Jun 2010 20:59:56 +0200 (CEST)
+X-Virus-Scanned: amavisd-new at iol.cz
+Received: from antivir6.iol.cz ([127.0.0.1])
+	by localhost (antivir6.iol.cz [127.0.0.1]) (amavisd-new, port 10224)
+	with LMTP id AdeDvbtzbnuE for <grub-devel@gnu.org>;
+	Sat, 12 Jun 2010 20:59:56 +0200 (CEST)
+Received: from port2.iol.cz (unknown [192.168.30.92])
+	by antivir6.iol.cz (Postfix) with ESMTP id 377C2720055
+	for <grub-devel@gnu.org>; Sat, 12 Jun 2010 20:59:56 +0200 (CEST)
+X-SBRS: None
+X-SBRS-none: None
+X-RECVLIST: MTA-OUT-IOL
+X-IronPort-Anti-Spam-Filtered: true
+X-IronPort-Anti-Spam-Result: AsUDANJ1E0xVRnXk/2dsb2JhbAAHhBfZV4UaBA
+Received: from 228.117.broadband3.iol.cz (HELO [192.168.6.160])
+	([85.70.117.228])
+	by port2.iol.cz with ESMTP; 12 Jun 2010 20:59:56 +0200
+From: =?UTF-8?Q?Ale=C5=A1?= Nesrsta <starous@volny.cz>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+In-Reply-To: <1276362326.27490.75.camel@pracovna>
+References: <1268605383.2839.26.camel@homenes1> <4BB657BB.60801@gmail.com>
+	<1270669741.2732.129.camel@homenes1> <4BBCED68.3080900@gmail.com>
+	<1270762038.2730.37.camel@homenes1> <4BC892C3.3090507@gmail.com>
+	<1271794445.4221.93.camel@pracovna>	<1274485618.18038.56.camel@pracovna>
+	<4BF86523.4090509@gmail.com> <1274610426.5231.67.camel@pracovna>
+	<4BF93F58.3080307@gmail.com> <1274634978.6742.13.camel@pracovna>
+	<4BF9839A.2030704@gmail.com> <1274813892.18826.36.camel@pracovna>
+	<1275238274.6704.21.camel@pracovna> <4C02E60A.3060407@gmail.com>
+	<4C03AA29.2020807@gmail.com> <1275342853.4170.133.camel@pracovna>
+	<4C0451C4.90409@gmail.com> <1275426853.4968.64.camel@pracovna>
+	<4C05A579.7080106@gmail.com> <4C05C9AB.4010209@gmail.com>
+	<1275507597.4401.71.camel@pracovna>  <4C06BB8D.3040300@gmail.com>
+	<1276362326.27490.75.camel@pracovna>
+Content-Type: text/plain
+Date: Sat, 12 Jun 2010 20:59:49 +0200
+Message-Id: <1276369189.4935.5.camel@pracovna>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.3.1 
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6, seldom 2.4 (older,
+	4)
+Subject: Re: [RFT] Re: [Patch] [bug #26237] multiple problems with usb
+	devices - faster OHCI
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -63,80 +71,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 12 Jun 2010 17:26:37 -0000
+X-List-Received-Date: Sat, 12 Jun 2010 19:00:40 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig5C65962D492D2D918EC9669A
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Hi,
 
-On 06/12/2010 06:32 PM, Gr=C3=A9goire Sutre wrote:
-> On 06/07/2010 10:46 PM, Vladimir '=CF=86-coder/phcoder' Serbinenko wrot=
-e:
->
->> There are two parts of this question:
->> 1) Which partition schemes should GRUB be able to read modules and
->> payloads from ? It's platform-indepedent and 2 conditions apply:
->> - Usage. There are OS which are able to boot from such OS and such
->> configuration isn't considered obscure by them.
->> - Non-confusability. The risk of false positive of this partition conf=
-ig
->> which would prevent normal function is small.
->> If at least one condition is met it's worth considering. If both
->> conditions are met it should be supported.
->
-> According to these rules, hybrid msdos+gpt partitioning schemes should
-> be supported.  Grub should be able to read files from a GPT partition
-> even if the protective GPT entry in the MBR is not in the first slot.
-> It's also the conclusion of the thread [1], but I admit that this threa=
-d
-> is two years old.
->
-Any "hybrid" cofiguration fails the criteria of non confusability. Let's
-consider a following situation:
-- I format disk with scheme A and partitions A1, A2, A3
-- I get bored and reformat with scheme B and partitios B1, B2, B3, B4.
-When I did this filesystem on A2 may stay intact
-- I use grub which supposes that it'shybrid system A+B and save_env's to
-A2 since it's a valid partition on valid filesystem. But by a bad luck
-save_env overlaps with superblock of B3 which becomes corrupted.
-When installed grub sees both partitions A and B it makes sense to allow
-user to see both of them for recovery purposes but in any case it should
-be a recommended config. Desync is way too easy. And currently grub
-isn't changed to new partition notation completely. E.g. during startup
-prefix is calculated with old syntax and confusing A+B with either A or
-B is likely to make user drop into rescue shell
-Also save_env should ensure that no dangerous situation exist.
-> Gr=C3=A9goire
->
-> [1] http://lists.gnu.org/archive/html/grub-devel/2008-09/msg00101.html
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+I am sorry, there is small mistake inside ohci.c - I forgot delete
+testing code in lines 442-443 in ohci.c, code
 
+442 /* Test - remove it !!! */
+443 o->bad_OHCI = 1;
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+should be removed !
+(Code is functional also with this mistake but in "emergency" mode,
+o->bad_OHCI == TRUE enables workarounds for broken OHCI reported by
+Vladimir.)
 
+Best regards
+Ales
 
-
---------------enig5C65962D492D2D918EC9669A
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iF4EAREKAAYFAkwTwzsACgkQNak7dOguQgmMlgD9Hj6xykkv371XeDPd5L6YBF2A
-XoHzrs2gUl5xBcpChmIBALSXt/JSnYUUlwpX+4NHJtqmk/bFTbgSLlFPvMPYIc/d
-=1LqF
------END PGP SIGNATURE-----
-
---------------enig5C65962D492D2D918EC9669A--
 
