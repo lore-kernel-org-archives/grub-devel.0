@@ -1,51 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1ONpVb-0003cY-GE
-	for mharc-grub-devel@gnu.org; Sun, 13 Jun 2010 11:54:03 -0400
-Received: from [140.186.70.92] (port=49206 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1ONpVT-0003YC-NH
-	for grub-devel@gnu.org; Sun, 13 Jun 2010 11:54:02 -0400
+	id 1ONpr4-0008Fi-Vs
+	for mharc-grub-devel@gnu.org; Sun, 13 Jun 2010 12:16:14 -0400
+Received: from [140.186.70.92] (port=48075 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1ONpr1-0008DX-Pd
+	for grub-devel@gnu.org; Sun, 13 Jun 2010 12:16:12 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <gregoire.sutre@gmail.com>) id 1ONpV7-0008Bf-T2
-	for grub-devel@gnu.org; Sun, 13 Jun 2010 11:53:35 -0400
-Received: from mail-wy0-f169.google.com ([74.125.82.169]:60115)
+	(envelope-from <gregoire.sutre@gmail.com>) id 1ONpr0-0002h3-I9
+	for grub-devel@gnu.org; Sun, 13 Jun 2010 12:16:11 -0400
+Received: from mail-ww0-f41.google.com ([74.125.82.41]:35532)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <gregoire.sutre@gmail.com>) id 1ONpV7-0008AH-Oz
-	for grub-devel@gnu.org; Sun, 13 Jun 2010 11:53:33 -0400
-Received: by wyf28 with SMTP id 28so3200336wyf.0
-	for <grub-devel@gnu.org>; Sun, 13 Jun 2010 08:53:24 -0700 (PDT)
+	(envelope-from <gregoire.sutre@gmail.com>) id 1ONpr0-0002gu-DW
+	for grub-devel@gnu.org; Sun, 13 Jun 2010 12:16:10 -0400
+Received: by wwb34 with SMTP id 34so3186573wwb.0
+	for <grub-devel@gnu.org>; Sun, 13 Jun 2010 09:16:08 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from
 	:user-agent:mime-version:to:subject:references:in-reply-to
 	:content-type:content-transfer-encoding;
-	bh=vq7Ibvf/F1TXWuf3TKUcCh9qbrbZ9uaRJg7ou90yOvY=;
-	b=Spg0aX0nwU/K5Gnklt8gxwoF4spXloPdVvG7lSZUcUUhEqUynrhSIxR8NprjT1pJmY
-	5GP2ufPGlXwtpZWR5LAGgKcyxMiqVYfStz/GOgz+MFy0OxZ0nk1u5hp+kvqrmthHOJi4
-	WSbP7k8SO14TwLsSe0VvPSih3jomUQE/sr8Vo=
+	bh=C+BMIPjS2nFLT/SFRbSspbz/VLHdzrFqRNlFTatQUuU=;
+	b=UqPuowUSapO0qYaREemUUreM7yA4P+wMF1jeBLjEKpZDxqe8PIq0V9V9gZnfAxT93p
+	Yu+gAK0tROvG/U0VqWmH+p9QweZzH4xErWzTdo58Pd9ZI3UN7i+gSEh1zRd9+xzeZUGZ
+	SA0EYbIJ/miIwDJ52c5I9ycPrupDuRXJ42Y08=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:content-type:content-transfer-encoding;
-	b=CtTbq07ZLuqwRYYU2T3kDU6qwoJUTGspc79DsSPWuMTkCTTuJL6ONYUpbeWl68S94m
-	24jMxFHAbs3yrhKJu/peOJwLKlQzuSNnG7Pdh+cxYWj1hETgPcLbvqApF3udeceMoal7
-	LDlV4QOpZHp+C3eCg0bu2h2jOg7M56s9Znkuc=
-Received: by 10.227.127.68 with SMTP id f4mr4591747wbs.44.1276444404089;
-	Sun, 13 Jun 2010 08:53:24 -0700 (PDT)
+	b=XB1KI4zb8PXEvDDuHFmk/+pcCTwmJPc/IuI8bawVgkqOr6MsiNDGZQPnWtxen19/D+
+	6envvyFH3Xt1ZKvN8tCz/60w63F0qRv6h6uUPCAomQmqo1pNDT0XJ4lmAVnhkzO3wcfT
+	jh8h36m/3Ph9wcpk26C4rKvRoCRbUKQg6gZiQ=
+Received: by 10.227.152.76 with SMTP id f12mr4502393wbw.54.1276445768797;
+	Sun, 13 Jun 2010 09:16:08 -0700 (PDT)
 Received: from [192.168.1.50] ([88.160.112.182])
-	by mx.google.com with ESMTPS id n31sm28766325wba.3.2010.06.13.08.53.23
+	by mx.google.com with ESMTPS id b17sm28910124wbd.7.2010.06.13.09.16.08
 	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Sun, 13 Jun 2010 08:53:23 -0700 (PDT)
-Message-ID: <4C14FEFA.2070209@gmail.com>
-Date: Sun, 13 Jun 2010 17:53:30 +0200
-From: =?ISO-8859-1?Q?Gr=E9goire_Sutre?= <gregoire.sutre@gmail.com>
+	Sun, 13 Jun 2010 09:16:08 -0700 (PDT)
+Message-ID: <4C15044D.9050608@gmail.com>
+Date: Sun, 13 Jun 2010 18:16:13 +0200
+From: =?UTF-8?B?R3LDqWdvaXJlIFN1dHJl?= <gregoire.sutre@gmail.com>
 User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
 	rv:1.9.1.9) Gecko/20100515 Icedove/3.0.4
 MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <20100613104811.GM21862@riva.ucam.org>
-In-Reply-To: <20100613104811.GM21862@riva.ucam.org>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+References: <4C0BE2C7.4020407@gmail.com>
+	<4C0D5AAE.6070504@gmail.com>	<4C13B6A8.7060102@gmail.com>
+	<4C13C33B.4090302@gmail.com>
+In-Reply-To: <4C13C33B.4090302@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Fix grub-probe partition naming on FreeBSD
+Subject: Re: Which partitioning schemes should be supported by GRUB?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,46 +60,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 13 Jun 2010 15:54:02 -0000
+X-List-Received-Date: Sun, 13 Jun 2010 16:16:12 -0000
 
-Hi Colin,
+On 06/12/2010 07:26 PM, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
 
-> The following patch is aimed at fixing this Debian bug:
->
->    http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=585068
->
-> I've tested it on Debian GNU/kFreeBSD and it seems to be producing sensible
-> output now.
+> Any "hybrid" cofiguration fails the criteria of non confusability.
 
-In another thread [1], it was observed that offsets are not absolute in
-FreeBSD disklabels, whereas they are absolute in NetBSD disklabels.
-I believe that find_partition_start is supposed to return absolute
-offsets.  Does DIOCGDINFO convert the on-disk label into absolute
-offsets on FreeBSD?
+I was assuming the new partition notation.  The old notation is clearly
+ambiguous when there are multiple partmaps, and AFAIR the new notation
+was introduced precisely to solve that problem:
 
-> The one glitch is that if you ask it to probe /dev/ad0s1a, it returns
-> (hd0,msdos1) rather than (hd0,msdos1,bsd1): this is because both /dev/ad0s1
-> and /dev/ad0s1a have the same start sector, and it just uses the first one
-> it finds.  When I set prefix to (hd0,msdos1)/boot/grub, GRUB can read from
-> that perfectly well, so can I ignore this glitch on the basis that it
-> doesn't cause a practical problem?
+http://lists.gnu.org/archive/html/grub-devel/2010-01/msg00320.html
 
-We get a similar behavior on NetBSD.  As I mentioned in [2], this may
-have an impact when the kernel is (a) loaded with the multiboot
-protocol, and (b) relies on the MBI boot_device field to find its
-root -- which it shouldn't anyway, so it's not a big deal.  I am not
-aware of other impacts.
+By the way, the old notation is worse than ambiguous when there are
+multiple partmaps: the meaning of partition identifiers depends on the
+partmap modules that are loaded, and on the order in which they are
+loaded.
 
-I know that hybrid msdos+gpt are not recommended, but, for the record,
-I guess that another glitch could happen if /dev/ad0s1X (msdos) and
-/dev/ad0p1Y (gpt) are actually the same partition: grub-probe would
-return the same answer for both, thus ignoring the user's desire to use
-a specific partitioning scheme.  I believe that such a partitioning is
-supported by FreeBSD, but I may be wrong (please tell me if so), I did
-not test this myself.
+> Let's consider a following situation: - I format disk with scheme A
+> and partitions A1, A2, A3 - I get bored and reformat with scheme B
+> and partitios B1, B2, B3, B4. When I did this filesystem on A2 may
+> stay intact - I use grub which supposes that it'shybrid system A+B
+> and save_env's to A2 since it's a valid partition on valid
+> filesystem. But by a bad luck save_env overlaps with superblock of B3
+> which becomes corrupted.
 
-Gr�goire
+If you save_env with -f then, with new notation, you know that you are
+using the old scheme A.  If you didn't use -f, then it means that grub
+modules were installed into A2 and survived the reformat, but then,
+how could GRUB know that A is obsolete?  IMHO corrupting the superblock
+of B3 is acceptable in that case.  An alternative would be to check
+that partitions do not overlap (with the exception of identical
+partitions).  But even this would work only if the partmap module for
+B was loaded, which is likely not the case (as grub was installed at
+the time A was used).
 
-[1] http://lists.gnu.org/archive/html/grub-devel/2010-05/msg00065.html
-[2] http://lists.gnu.org/archive/html/grub-devel/2010-06/msg00075.html
+> And currently grub isn't changed to new partition notation
+> completely. E.g. during startup prefix is calculated with old syntax
+> and confusing A+B with either A or B is likely to make user drop into
+> rescue shell
+
+Is someone working on making the startup prefix use the new notation?
+
+Grégoire
+
 
