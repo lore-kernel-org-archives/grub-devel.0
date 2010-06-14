@@ -1,55 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OODPn-00050q-Qa
-	for mharc-grub-devel@gnu.org; Mon, 14 Jun 2010 13:25:39 -0400
-Received: from [140.186.70.92] (port=54748 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OODPl-0004tI-2y
-	for grub-devel@gnu.org; Mon, 14 Jun 2010 13:25:38 -0400
+	id 1OODXV-0003yr-B6
+	for mharc-grub-devel@gnu.org; Mon, 14 Jun 2010 13:33:37 -0400
+Received: from [140.186.70.92] (port=52502 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OODXS-0003uq-KJ
+	for grub-devel@gnu.org; Mon, 14 Jun 2010 13:33:36 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <gregoire.sutre@gmail.com>) id 1OODDF-0001pL-8B
-	for grub-devel@gnu.org; Mon, 14 Jun 2010 13:12:42 -0400
-Received: from mail-wy0-f169.google.com ([74.125.82.169]:61691)
+	(envelope-from <cjwatson@ubuntu.com>) id 1OODX2-00058a-Nb
+	for grub-devel@gnu.org; Mon, 14 Jun 2010 13:33:09 -0400
+Received: from smarthost02.mail.zen.net.uk ([212.23.3.141]:52608)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <gregoire.sutre@gmail.com>) id 1OODDF-0001pE-3i
-	for grub-devel@gnu.org; Mon, 14 Jun 2010 13:12:41 -0400
-Received: by wyf28 with SMTP id 28so4412910wyf.0
-	for <grub-devel@gnu.org>; Mon, 14 Jun 2010 10:12:39 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=jO7/q9i1GW5CN6zt2TZhIKHUAjDO7LzAF8P/7jJflU0=;
-	b=cFoA8XEiOKERv9z8BA7uTMKKsgKkQ0UK61RjN3iVMb3NXwWU/iOtTULAxVWYXut96V
-	Xn7UpEYQ+ZGOUxa5tMXS4AuIYRRx1nV8JQRwZcM4Q46GOpKiib2XZdfZZ3C7ro5XC8bX
-	Z5Zv4tKgbcYkKZwH2hk9kuBADUvWT1UIQAltc=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=EqI9tgBCO57qcKEZGM1FzV7Bk2L0dZLWG9Oh6fI1PTDfedVfrIdFhnZKe3ItMn5HrU
-	qIE9HZSQdKPkeZ21cKy7u37RDdGTlIiS/LBaCNqa+l7R9IVDX1/xa0wh2TdG+29EBI37
-	oUntwUCLsAM3wQkR74XPwCmMNfxe1u6ybm1HY=
-Received: by 10.216.87.74 with SMTP id x52mr2671467wee.4.1276535559555;
-	Mon, 14 Jun 2010 10:12:39 -0700 (PDT)
-Received: from [147.210.129.223] (laptop-147-210-129-223.labri.fr
-	[147.210.129.223])
-	by mx.google.com with ESMTPS id w21sm1385460weq.45.2010.06.14.10.12.38
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Mon, 14 Jun 2010 10:12:39 -0700 (PDT)
-Message-ID: <4C166306.2030405@gmail.com>
-Date: Mon, 14 Jun 2010 19:12:38 +0200
-From: =?UTF-8?B?R3LDqWdvaXJlIFN1dHJl?= <gregoire.sutre@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; NetBSD i386; en-US;
-	rv:1.9.1.9) Gecko/20100603 Shredder/3.0.4
-MIME-Version: 1.0
+	(envelope-from <cjwatson@ubuntu.com>) id 1OODX2-00058N-Gx
+	for grub-devel@gnu.org; Mon, 14 Jun 2010 13:33:08 -0400
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost02.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1OODWx-0004WZ-4y
+	for grub-devel@gnu.org; Mon, 14 Jun 2010 17:33:04 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) for grub-devel@gnu.org
+	id 1OODWw-0006JY-00; Mon, 14 Jun 2010 18:33:02 +0100
+Date: Mon, 14 Jun 2010 18:33:02 +0100
+From: Colin Watson <cjwatson@ubuntu.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <4C0BE2C7.4020407@gmail.com>
-	<4C0D5AAE.6070504@gmail.com>	<4C13B6A8.7060102@gmail.com>
-	<4C13C33B.4090302@gmail.com>	<4C15044D.9050608@gmail.com>
-	<20100614113702.GN21862@riva.ucam.org>	<AANLkTinXsnLZJrIZfaFPtt5JmKPwWPoi6cIw5s8do8T3@mail.gmail.com>	<20100614132536.GO21862@riva.ucam.org>	<20100614150251.GA19053@riva.ucam.org>
-	<4C1651BF.9010306@gmail.com> <20100614164310.GQ21862@riva.ucam.org>
-In-Reply-To: <20100614164310.GQ21862@riva.ucam.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+Message-ID: <20100614173301.GR21862@riva.ucam.org>
+References: <4C13B6A8.7060102@gmail.com> <4C13C33B.4090302@gmail.com>
+	<4C15044D.9050608@gmail.com> <20100614113702.GN21862@riva.ucam.org>
+	<AANLkTinXsnLZJrIZfaFPtt5JmKPwWPoi6cIw5s8do8T3@mail.gmail.com>
+	<20100614132536.GO21862@riva.ucam.org>
+	<20100614150251.GA19053@riva.ucam.org> <4C1651BF.9010306@gmail.com>
+	<20100614164310.GQ21862@riva.ucam.org>
+	<alpine.GSO.2.00.1006140954100.101795@oretfbsg.ybpny>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <alpine.GSO.2.00.1006140954100.101795@oretfbsg.ybpny>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost02-IP: [82.69.40.219]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
 Subject: Re: Which partitioning schemes should be supported by GRUB?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -63,22 +49,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 14 Jun 2010 17:25:38 -0000
+X-List-Received-Date: Mon, 14 Jun 2010 17:33:36 -0000
 
-On 06/14/2010 18:43, Colin Watson wrote:
+On Mon, Jun 14, 2010 at 09:55:09AM -0700, Seth Goldberg wrote:
+>>>> === modified file 'kern/i386/pc/init.c'
+>>>> --- kern/i386/pc/init.c	2010-05-21 18:08:48 +0000
+>>>> +++ kern/i386/pc/init.c	2010-06-14 14:44:13 +0000
+>>>> @@ -83,6 +83,14 @@ make_install_device (void)
+>>>>        grub_snprintf (ptr, sizeof (dev) - (ptr - dev), ")%s", grub_prefix);
+>>>>        grub_strcpy (grub_prefix, dev);
+>>>>      }
+>>>> +  else if (grub_prefix[1] == ',')
+>>>> +    {
+>>>> +      /* We have a prefix, but still need to fill in the boot drive.  */
+>>>> +      grub_snprintf (dev, sizeof (dev),
+>>>> +		     "(%cd%u%s", (grub_boot_drive & 0x80) ? 'h' : 'f',
+>>>> +		     grub_boot_drive & 0x7f, grub_prefix + 1);
+>>>> +      grub_strcpy (grub_prefix, dev);
+>>>> +    }
+>
+>   What about CD devices?  Seems like you're limiting to hd and fd here 
+> (though CD may just be an alias for hd198 or something like that).  Just 
+> checking :).
 
-> Do you have any suggestions on how to deal with that?  I'm not familiar
-> with multiboot and need guidance.
+That part of my patch was just copied from immediately above, so doesn't
+really change the current state.
 
-A possible solution would be to use the multiboot-command line.  AFAIK,
-the boot_device field of the multiboot information structure is supposed
-to pass this kind of partition information, but you cannot specify the
-partmaps in this field, hence its interpretation is ambiguous.
+grub-mkrescue has special code for dealing with CDs and setting an
+appropriate prefix at run-time from the output of a 'search' command.
 
-Grégoire
-
-p.s. This issue (with boot_device field) was discussed a bit in:
-
-http://lists.gnu.org/archive/html/grub-devel/2010-01/msg00351.html
-http://lists.gnu.org/archive/html/grub-devel/2010-02/msg00070.html
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
