@@ -1,57 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OO9up-00054B-13
-	for mharc-grub-devel@gnu.org; Mon, 14 Jun 2010 09:41:27 -0400
-Received: from [140.186.70.92] (port=53886 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OO9ug-00053t-Ua
-	for grub-devel@gnu.org; Mon, 14 Jun 2010 09:41:25 -0400
+	id 1OOBBl-0003mJ-1g
+	for mharc-grub-devel@gnu.org; Mon, 14 Jun 2010 11:03:01 -0400
+Received: from [140.186.70.92] (port=58488 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OOBBh-0003lD-Fc
+	for grub-devel@gnu.org; Mon, 14 Jun 2010 11:02:58 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1OO9uf-0005qe-6p
-	for grub-devel@gnu.org; Mon, 14 Jun 2010 09:41:18 -0400
-Received: from mail-bw0-f41.google.com ([209.85.214.41]:53553)
+	(envelope-from <cjwatson@ubuntu.com>) id 1OOBBf-0003B1-VB
+	for grub-devel@gnu.org; Mon, 14 Jun 2010 11:02:57 -0400
+Received: from smarthost02.mail.zen.net.uk ([212.23.3.141]:41335)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1OO9ue-0005qP-Sq
-	for grub-devel@gnu.org; Mon, 14 Jun 2010 09:41:17 -0400
-Received: by bwz18 with SMTP id 18so2170740bwz.0
-	for <grub-devel@gnu.org>; Mon, 14 Jun 2010 06:41:14 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:x-enigmail-version:content-type;
-	bh=vRHDCSzjxv5wWp+JM4sTrKiQiR7wYYtVh8jdQ/BEsWc=;
-	b=adFreH57tHVMisJse1xeoNNXM/6nf0tS4myEkNFNmcrcMwE0lpqiJCAI6O7tUGvFs9
-	c4H3Wm2L0Q2Folw6eHOK4KaXDujcnHiuEQdg6c6Zm6LELhOvO/znQhJPMIily/rcaVqS
-	aYSFs8cou4B+Ul2st0jwWFXpaWitwfjizwzd4=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=pu+wPct1Rt35yeZUhGxcsE64rIMAsGTjZSzSWc/VrV8T3/ydIxF4GiqME9u427XXsz
-	SzLT9U0pg6DkzQsEWF1TfYVhkDFyfh7IBjWD+iuR0O8T7nwzWWx4+oFuy/qUu9hueLsL
-	sDulZzS0VSBCNQecEgueGTEufe2nr3skdtmiI=
-Received: by 10.204.83.80 with SMTP id e16mr4342467bkl.43.1276522874591;
-	Mon, 14 Jun 2010 06:41:14 -0700 (PDT)
-Received: from debian.bg45.phnet ([81.62.168.234])
-	by mx.google.com with ESMTPS id v2sm19592158bkz.7.2010.06.14.06.41.12
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Mon, 14 Jun 2010 06:41:13 -0700 (PDT)
-Message-ID: <4C16316E.2070507@gmail.com>
-Date: Mon, 14 Jun 2010 15:41:02 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.1.9) Gecko/20100515 Icedove/3.0.4
-MIME-Version: 1.0
+	(envelope-from <cjwatson@ubuntu.com>) id 1OOBBf-0003Ap-Ju
+	for grub-devel@gnu.org; Mon, 14 Jun 2010 11:02:55 -0400
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost02.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>)
+	id 1OOBBc-0007tr-VK; Mon, 14 Jun 2010 15:02:53 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) id 1OOBBc-00056J-00; Mon, 14 Jun 2010 16:02:52 +0100
+Date: Mon, 14 Jun 2010 16:02:52 +0100
+From: Colin Watson <cjwatson@ubuntu.com>
 To: grub-devel@gnu.org
-References: <AANLkTim5RckpAPdymRh9PzvIeETpJv_-Xs2JoNAv9KYt@mail.gmail.com>
-	<4BEC9A20.7030501@gmail.com>	<AANLkTinP8l363y8zESL8otSu3vdEb5xFfeih0SpWgvvf@mail.gmail.com>
-	<4BED0F63.6030307@gmail.com>
-	<AANLkTilOYo-5LFFnm7zWFR0kPzxcP1ci-Otp-sJ54aHn@mail.gmail.com>
-In-Reply-To: <AANLkTilOYo-5LFFnm7zWFR0kPzxcP1ci-Otp-sJ54aHn@mail.gmail.com>
-X-Enigmail-Version: 1.0.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enigD5F707AFBEAA2CD2813B0641"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: RTL Languages support
+Message-ID: <20100614150251.GA19053@riva.ucam.org>
+References: <4C0BE2C7.4020407@gmail.com> <4C0D5AAE.6070504@gmail.com>
+	<4C13B6A8.7060102@gmail.com> <4C13C33B.4090302@gmail.com>
+	<4C15044D.9050608@gmail.com> <20100614113702.GN21862@riva.ucam.org>
+	<AANLkTinXsnLZJrIZfaFPtt5JmKPwWPoi6cIw5s8do8T3@mail.gmail.com>
+	<20100614132536.GO21862@riva.ucam.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20100614132536.GO21862@riva.ucam.org>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost02-IP: [82.69.40.219]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Cc: Axel Beckert <abe@debian.org>, 585068@bugs.debian.org
+Subject: Re: Which partitioning schemes should be supported by GRUB?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -64,161 +48,158 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 14 Jun 2010 13:41:25 -0000
+X-List-Received-Date: Mon, 14 Jun 2010 15:02:59 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigD5F707AFBEAA2CD2813B0641
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+On Mon, Jun 14, 2010 at 02:25:39PM +0100, Colin Watson wrote:
+> On Mon, Jun 14, 2010 at 08:07:35AM -0500, richardvoigt@gmail.com wrote:
+> > Colin Watson wrote:
+> > > I can think of an alternative.  We do still need grub_install_dos_part
+> > > and grub_install_bsd_part for the multiboot trampoline, which is in
+> > > assembly, so it's difficult to abandon them altogether.  However,
+> > > there's no reason we need to use them in make_install_device.  How about
+> > > we invent a way to encode most of the information in string form in
+> > > grub_prefix, while leaving a placeholder for make_install_device to fill
+> > > in the disk?  There are 64 bytes available for grub_prefix, which should
+> > > be plenty.  For example, how about the following (with \0 standing for
+> > > ASCII NUL):
+> > >
+> > >  (\0,msdos1,bsd1)/boot/grub
+> > >
+> > > It's then just a matter of spotting the "(\0," sequence and replacing
+> > > the \0 with the drive name.  I think this can probably be done using
+> > > less code than the first option above, and all told it feels a bit less
+> > > hacky to me.
+> > 
+> > Instead of doing string replacement, why not just define a
+> > disk-relative partition format?
+> 
+> Simple string replacement would be much easier to implement, and
+> probably smaller.  Plus, we don't need disk-relative device naming
+> elsewhere, and I think it would require putting platform-specific code
+> (otherwise how do you know which disk to be relative to?) in places that
+> are otherwise pretty platform-independent.
+> 
+> > Also, the '\0' seems unnecessary.  Is having "(," meaningful in some
+> > way already?
+> 
+> Good point.  This would be sufficient.
 
-On 06/14/2010 03:33 PM, Yaron Shahrabani wrote:
-> I thought It would be a bit easier
-> The problem is that I can't run a virtual machine on my junk so i'm a
-> little stuck
->
-Have you tried qemu? I haven't seen a single machine where qemu wouldn't
-run. In order to use grub with qemu the easiest way is to:
-=2E/grub-mkrescue --output=3Dgrub.iso --override-directory=3D. <extra dir=
-ectories>
-qemu -cdrom grub.iso
-> I'll check with other Hebrew community members and I'm terribly sorry
-> for the dealy I caused
->
-> =D0=91=D0=BE=D0=BB=D1=8C=D1=88=D0=BE=D0=B5 =D1=81=D0=BF=D0=B0=D1=81=D0=B8=
-=D0=B1=D0=BE,
-> Yaron Shahrabani
->
-> 2010/5/14 Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com=
+How about the following patch, implementing this proposal?  I've tested this
+with Debian GNU/kFreeBSD, and it's enough to make the boot loader work again
+out of the box after grub-install.  The 'root' variable is still wrong, but
+that isn't particularly urgent as UUIDs usually take care of that.
 
-> <mailto:phcoder@gmail.com>>
->
->     Yaron Shahrabani wrote:
->     >
->     >     Be sure to use gfxterm (insmod vbe; loadfont /unifont.pf2)
->     because VGA
->     >     doesn't support any non-ASCII characters.
->     >
->     This should have been insmod vbe; loadfont /unifont.pf2;
->     terminal_output
->     gfxterm
->     > I got into some building problems
->     > I installed flex and bison becuase I didn't have them and tried t=
-o
->     > build using "make"
->     > I got the following error:
->     > make: *** No rule to make target `grub_script.tab.h', needed by
->     > `all-local'.  Stop.
->     I've just successfully compiled it. Procedure is:
->     Cleaning:
->     bzr clean-tree --ignored
->     bzr clean-tree
->     Building:
->     ./autogen.sh
->     ./configure
->     make
->
->     Installing:
->     sudo make install
->     sudo grub-install /dev/sda
->
->     Be sure to have a LiveCD under the hand when booting experimental
->     grub.
->     If it still fails can you tell your autotools versions and post
->     complete
->     build log?
->     > There were some warning before but I guess they weren't so critic=
-al
->     > Do you have any idea what I should do next?
->     > I branched the 1603 revision from savannah
->     >
->     >
->     >   =20
->     http://lists.gnu.org/archive/html/grub-devel/2010-01/msg00092.html
->     >
->     >     >
->     >     > If nobody is familiar with that issue I will need some
->     help with
->     >     > checking this out myself, what should I do?
->     >     >
->     >
->     >     > Kind regards,
->     >     > Yaron Shahrabani
->     >     >
->     >   =20
->     -------------------------------------------------------------------=
------
->     >     >
->     >     > _______________________________________________
->     >     > Grub-devel mailing list
->     >     > Grub-devel@gnu.org <mailto:Grub-devel@gnu.org>
->     <mailto:Grub-devel@gnu.org <mailto:Grub-devel@gnu.org>>
->     >     > http://lists.gnu.org/mailman/listinfo/grub-devel
->     >     >
->     >
->     >
->     >     --
->     >     Regards
->     >     Vladimir '=CF=86-coder/phcoder' Serbinenko
->     >
->     >
->     >
->     >     _______________________________________________
->     >     Grub-devel mailing list
->     >     Grub-devel@gnu.org <mailto:Grub-devel@gnu.org>
->     <mailto:Grub-devel@gnu.org <mailto:Grub-devel@gnu.org>>
->     >     http://lists.gnu.org/mailman/listinfo/grub-devel
->     >
->     >
->     >
->     -------------------------------------------------------------------=
------
->     >
->     > _______________________________________________
->     > Grub-devel mailing list
->     > Grub-devel@gnu.org <mailto:Grub-devel@gnu.org>
->     > http://lists.gnu.org/mailman/listinfo/grub-devel
->     >
->
->
->     --
->     Regards
->     Vladimir '=CF=86-coder/phcoder' Serbinenko
->
->
->
->     _______________________________________________
->     Grub-devel mailing list
->     Grub-devel@gnu.org <mailto:Grub-devel@gnu.org>
->     http://lists.gnu.org/mailman/listinfo/grub-devel
->
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->  =20
+The kernel.img size increase is 84 bytes, yielding a core.img size
+increase of 50 bytes in this configuration (22932 -> 22982 bytes).  Do I
+need to work on making that smaller somehow?  It seems tolerable to me.
 
+2010-06-14  Colin Watson  <cjwatson@ubuntu.com>
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+	Fix i386-pc prefix handling with nested partitions (Debian bug
+	#585068).
 
+	* kern/i386/pc/init.c (make_install_device): If the prefix starts
+	with "(,", fill the boot drive in between those two characters, but
+	expect that a full partition specification including partition map
+	names will follow.
+	* util/i386/pc/grub-setup.c (setup): Unless an explicit prefix was
+	specified, write a prefix without the drive name but including a
+	full partition specification.
 
+=== modified file 'kern/i386/pc/init.c'
+--- kern/i386/pc/init.c	2010-05-21 18:08:48 +0000
++++ kern/i386/pc/init.c	2010-06-14 14:44:13 +0000
+@@ -83,6 +83,14 @@ make_install_device (void)
+       grub_snprintf (ptr, sizeof (dev) - (ptr - dev), ")%s", grub_prefix);
+       grub_strcpy (grub_prefix, dev);
+     }
++  else if (grub_prefix[1] == ',')
++    {
++      /* We have a prefix, but still need to fill in the boot drive.  */
++      grub_snprintf (dev, sizeof (dev),
++		     "(%cd%u%s", (grub_boot_drive & 0x80) ? 'h' : 'f',
++		     grub_boot_drive & 0x7f, grub_prefix + 1);
++      grub_strcpy (grub_prefix, dev);
++    }
+ 
+   return grub_prefix;
+ }
 
---------------enigD5F707AFBEAA2CD2813B0641
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+=== modified file 'util/i386/pc/grub-setup.c'
+--- util/i386/pc/grub-setup.c	2010-06-11 20:31:16 +0000
++++ util/i386/pc/grub-setup.c	2010-06-14 14:45:24 +0000
+@@ -99,6 +99,7 @@ setup (const char *dir,
+   struct grub_boot_blocklist *first_block, *block;
+   grub_int32_t *install_dos_part, *install_bsd_part;
+   grub_int32_t dos_part, bsd_part;
++  char *prefix;
+   char *tmp_img;
+   int i;
+   grub_disk_addr_t first_sector;
+@@ -230,6 +231,8 @@ setup (const char *dir,
+ 				       + GRUB_KERNEL_MACHINE_INSTALL_DOS_PART);
+   install_bsd_part = (grub_int32_t *) (core_img + GRUB_DISK_SECTOR_SIZE
+ 				       + GRUB_KERNEL_MACHINE_INSTALL_BSD_PART);
++  prefix = (char *) (core_img + GRUB_DISK_SECTOR_SIZE +
++		     GRUB_KERNEL_MACHINE_PREFIX);
+ 
+   /* Open the root device and the destination device.  */
+   root_dev = grub_device_open (root);
+@@ -289,21 +292,45 @@ setup (const char *dir,
+      override the current setting.  */
+   if (*install_dos_part != -2)
+     {
++      grub_partition_t root_part = root_dev->disk->partition;
++
+       /* Embed information about the installed location.  */
+-      if (root_dev->disk->partition)
++      if (root_part)
+ 	{
+-	  if (root_dev->disk->partition->parent)
++	  char *new_prefix;
++
++	  if (root_part->parent)
+  	    {
+-	      if (root_dev->disk->partition->parent->parent)
++	      if (root_part->parent->parent)
+ 		grub_util_error ("Installing on doubly nested partitions is "
+ 				 "not supported");
+-	      dos_part = root_dev->disk->partition->parent->number;
+-	      bsd_part = root_dev->disk->partition->number;
++	      dos_part = root_part->parent->number;
++	      bsd_part = root_part->number;
++
++	      if (prefix[0] != '(')
++		{
++		  new_prefix = xasprintf ("(,%s%d,%s%d)%s",
++					  root_part->parent->partmap->name,
++					  root_part->parent->number + 1,
++					  root_part->partmap->name,
++					  root_part->number + 1,
++					  prefix);
++		  strcpy (prefix, new_prefix);
++		}
+  	    }
+ 	  else
+  	    {
+-	      dos_part = root_dev->disk->partition->number;
++	      dos_part = root_part->number;
+  	      bsd_part = -1;
++
++	      if (prefix[0] != '(')
++		{
++		  new_prefix = xasprintf ("(,%s%d)%s",
++					  root_part->partmap->name,
++					  root_part->number + 1,
++					  prefix);
++		  strcpy (prefix, new_prefix);
++		}
+  	    }
+ 	}
+       else
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+Thanks,
 
-iF4EAREKAAYFAkwWMXYACgkQNak7dOguQgm4dQEAi5r7KUyOs6YJNTQeVxnDeMGF
-+8BUR08i7mBIBLJGq8EA/RLt0VhM1O6LpTT7BfJfUXsPl1dJEgDwrYpCnoZHgyla
-=vQKF
------END PGP SIGNATURE-----
-
---------------enigD5F707AFBEAA2CD2813B0641--
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
