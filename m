@@ -1,63 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1ONrHz-0006fg-0r
-	for mharc-grub-devel@gnu.org; Sun, 13 Jun 2010 13:48:07 -0400
-Received: from [140.186.70.92] (port=41042 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1ONrHw-0006fU-3w
-	for grub-devel@gnu.org; Sun, 13 Jun 2010 13:48:05 -0400
+	id 1OO56C-0002Vr-D6
+	for mharc-grub-devel@gnu.org; Mon, 14 Jun 2010 04:32:52 -0400
+Received: from [140.186.70.92] (port=43616 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OO566-0002TO-ON
+	for grub-devel@gnu.org; Mon, 14 Jun 2010 04:32:48 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <starous@volny.cz>) id 1ONrHu-0006VR-R0
-	for grub-devel@gnu.org; Sun, 13 Jun 2010 13:48:03 -0400
-Received: from smtp-out3.iol.cz ([194.228.2.91]:55967)
+	(envelope-from <dmitrij.ledkov@gmail.com>) id 1OO564-0004YF-SF
+	for grub-devel@gnu.org; Mon, 14 Jun 2010 04:32:46 -0400
+Received: from mail-qy0-f169.google.com ([209.85.216.169]:62992)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <starous@volny.cz>) id 1ONrHu-0006VF-H9
-	for grub-devel@gnu.org; Sun, 13 Jun 2010 13:48:02 -0400
-Received: from antivir5.iol.cz (unknown [192.168.30.212])
-	by smtp-out3.iol.cz (Postfix) with ESMTP id 994E5BC865B
-	for <grub-devel@gnu.org>; Sun, 13 Jun 2010 17:47:59 +0000 (UTC)
-Received: from localhost (antivir5.iol.cz [127.0.0.1])
-	by antivir5.iol.cz (Postfix) with ESMTP id 655A228007
-	for <grub-devel@gnu.org>; Sun, 13 Jun 2010 19:47:59 +0200 (CEST)
-X-Virus-Scanned: amavisd-new at iol.cz
-Received: from antivir5.iol.cz ([127.0.0.1])
-	by localhost (antivir5.iol.cz [127.0.0.1]) (amavisd-new, port 10224)
-	with LMTP id C2q3UDhAwiFy for <grub-devel@gnu.org>;
-	Sun, 13 Jun 2010 19:47:59 +0200 (CEST)
-Received: from port1.iol.cz (unknown [192.168.30.91])
-	by antivir5.iol.cz (Postfix) with ESMTP id 4B38928005
-	for <grub-devel@gnu.org>; Sun, 13 Jun 2010 19:47:59 +0200 (CEST)
-X-SBRS: None
-X-SBRS-none: None
-X-RECVLIST: MTA-OUT-IOL
-X-IronPort-Anti-Spam-Filtered: true
-X-IronPort-Anti-Spam-Result: AsMBADa2FExVRnXk/2dsb2JhbAAHgxWBAclTj2WBJoMFbwQ
-Received: from 228.117.broadband3.iol.cz (HELO [192.168.6.160])
-	([85.70.117.228])
-	by port1.iol.cz with ESMTP; 13 Jun 2010 19:47:58 +0200
-From: =?UTF-8?Q?Ale=C5=A1?= Nesrsta <starous@volny.cz>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-In-Reply-To: <4C06BB8D.3040300@gmail.com>
-References: <1268605383.2839.26.camel@homenes1> <4BB657BB.60801@gmail.com>
-	<1270669741.2732.129.camel@homenes1> <4BBCED68.3080900@gmail.com>
-	<1270762038.2730.37.camel@homenes1> <4BC892C3.3090507@gmail.com>
-	<1271794445.4221.93.camel@pracovna>	<1274485618.18038.56.camel@pracovna>
-	<4BF86523.4090509@gmail.com> <1274610426.5231.67.camel@pracovna>
-	<4BF93F58.3080307@gmail.com> <1274634978.6742.13.camel@pracovna>
-	<4BF9839A.2030704@gmail.com> <1274813892.18826.36.camel@pracovna>
-	<1275238274.6704.21.camel@pracovna> <4C02E60A.3060407@gmail.com>
-	<4C03AA29.2020807@gmail.com> <1275342853.4170.133.camel@pracovna>
-	<4C0451C4.90409@gmail.com> <1275426853.4968.64.camel@pracovna>
-	<4C05A579.7080106@gmail.com> <4C05C9AB.4010209@gmail.com>
-	<1275507597.4401.71.camel@pracovna>  <4C06BB8D.3040300@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Date: Sun, 13 Jun 2010 19:47:57 +0200
-Message-Id: <1276451277.4592.6.camel@pracovna>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6, seldom 2.4 (older,
-	4)
-Subject: Re: [RFT] Re: [Patch] [bug #26237] multiple problems with
-	usb	devices
+	(envelope-from <dmitrij.ledkov@gmail.com>) id 1OO564-0004Y7-Og
+	for grub-devel@gnu.org; Mon, 14 Jun 2010 04:32:44 -0400
+Received: by qyk4 with SMTP id 4so200867qyk.0
+	for <grub-devel@gnu.org>; Mon, 14 Jun 2010 01:32:44 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:mime-version:sender:received:from:date
+	:x-google-sender-auth:message-id:subject:to:content-type;
+	bh=gd7G0Fyv/C5OKVsMS3jScY8rHHZGaWEzFnLUfB/7VZw=;
+	b=Hd+FmKw1YIC6+rJenH47zC2AgPKfvQhE55xbquCJ14NTf4ILcCIjLSkaofIAYxhyVi
+	868h9+tx7l97KZ3aUPXe55zZ0+JRLRN4/ap5lCHpk5d80HyeXEfTWSZuzRmSUqMVvdkz
+	qwkKd57bpfCbabR4t1H1Exa/wTl9G5DRP/JaM=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:sender:from:date:x-google-sender-auth:message-id
+	:subject:to:content-type;
+	b=jeM/jVsdkRTkGxB7ZJYn3KKkSCt+0BpoBfKQ4FQ7IEcD/n/PDysggrNnQysEW7rAV+
+	cD4s1ACDqdoRrjagmYauQRPAWdWMnhtkbBY0XwDtVubX4QZNaA7KJ0mU2h94YjsofQB4
+	bzrzAR/qcKCVXJTN1j+7bByAOORvdOqYrxE4E=
+Received: by 10.224.58.152 with SMTP id g24mr1866143qah.382.1276504364089; 
+	Mon, 14 Jun 2010 01:32:44 -0700 (PDT)
+MIME-Version: 1.0
+Sender: dmitrij.ledkov@gmail.com
+Received: by 10.229.240.140 with HTTP; Mon, 14 Jun 2010 01:32:24 -0700 (PDT)
+From: Dmitrijs Ledkovs <dmitrij.ledkov@ubuntu.com>
+Date: Mon, 14 Jun 2010 09:32:24 +0100
+X-Google-Sender-Auth: kro89HZBhEvT7GF4qbL77ESj2a4
+Message-ID: <AANLkTimvqWCF2uMijqsYdRESlNIZW7jr20yrdtmH5KHt@mail.gmail.com>
+To: grub-devel@gnu.org
+Content-Type: text/plain; charset=UTF-8
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: compiling grub2 on mac
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -70,35 +51,75 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 13 Jun 2010 17:48:05 -0000
+X-List-Received-Date: Mon, 14 Jun 2010 08:32:48 -0000
 
-Hi Vladimir,
+I've installed automake, autoconf, gettext and freetype from macports.
+Manual compiled objconv. I've also installed vanilla fsf-gcc44
+toolchain from macports (note it uses system ld, as)
 
-one more idea:
+1) Compiling using Apple gcc toolchain
 
-Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
-> Hello, Ale=C5=A1. Today I merged usb branch into mainline. Now I've sta=
-rted
-> some work towards hotplugging and module autoloading. Currently it just
-> checks portsstatus to see newly connected devices. Touble is that if yo=
-u
-> disconnect a device and plug a new one at its place this routine won't
-> notice anything because ports are polled only when enumerating
-> usbdevices. We need a more reliable way to detect new devices. Perhaps
-> we should try to assign addresses to any device without address and see
-> if it responds to configuration request. If noone responds assume that
-> no devices were newly connected.
-> On Yeeloong 'usb' command lists hotplugged devices correctly but bulk
-> transfer fails with donehead=3D0.
+compiles, fails to strip, since cctools strip has quite different
+command line options and I can't quite figure out exact parameters
+needed.
 
-It can be result of bad toggling. If device does not accept
-configuration, it does not reset toggle bits in its bulk endpoints.
-But function grub_usb_set_configuration does reset of toggle bits in any
-case. Perhaps function grub_usb_set_configuration should reset toggling
-only if configuration is accepted by device.
+Defining TARGET_NO_STRIP=yes finishes the build.
 
-Best regards
-Ales
+Should this be defined by default for apple detected toolchain?
 
+2) Compiling using macports-gcc-44 (vanilla fsf)
 
+Configure fails probably because ld,as are not fsf-binutils.
+
+I see this multiple times in config.log and configure ultimately fails
+"cannot compile for target"
+
+---8<-----
+configure:9891: checking whether target compiler is working
+configure:9910: gcc -o conftest  -Os -DGRUB_MACHINE_EFI=1
+-DMACHINE=I386_EFI -Wall -W -Wshadow -Wpointer-arith
+-Wmissing-prototypes                -Wundef -Wstrict-prototypes -g
+-falign-jumps=1 -falign-loops=1 -falign-functions=1 -mno-mmx -mno-sse
+-mno-sse2 -mno-3dnow -fno-dwarf2-cfi-asm -m32 -fno-stack-protector
+-mno-stack-arg-probe -Werror -nostdlib -Wl,--defsym,___main=0x8100
+-m32 conftest.c  >&5
+ld: unknown option: --defsym
+---8<-----
+
+I will try macports-gcc with macports occtools but I don't think it
+will work either. I will attempt building gcc with fsf binutils, but
+so far all hints on the internet say that this is not quite possible
+(or doesn't produce working toolchain)
+
+3) Running non-stripped apple-gc42 build grub2 i386-efi
+
+$ ./grub-mkimage --verbose -d . -o grub.efi part_gpt hfsplus fat ext2
+normal chain boot configfile linux -O i386-efi
+<snip info: getting the size of *.mod>
+./grub-mkimage: info: the total module size is 0x26fbc.
+./grub-mkimage: info: getting the size of ./kernel.img.
+./grub-mkimage: info: reading ./kernel.img.
+./grub-mkimage: info: getting the size of ./kernel.img.
+./grub-mkimage: error: invalid ELF header.
+
+$ file kernel.img
+kernel.img: Mach-O object i386
+
+Well I did this (blindly simulating what is done during make):
+
+$ objconv -felf32 -wd1106 -ew2030 -ew2050 -nu -nd kernel.img kernel.new.img
+$ mv kernel.new.img kernel.img
+$ ./grub-mkimage -d . -o grub.efi part_gpt hfsplus fat ext2 normal
+chain boot configfile linux -O i386-efi
+
+Horay =) it generates grub.efi
+
+it doesn't boot via rEFIt though =(
+
+I guess converting kernel.img to elf binary didn't go that well. Is
+there anything else I can do to make it work?
+
+I'm gonna try installing linux-elf cross toolchain via macports
+compile grub2 modules/kernel.img and use those with mach-o
+grub-mkimage and see if that will boot.
 
