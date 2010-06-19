@@ -1,41 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OPbIX-0000Hs-0O
-	for mharc-grub-devel@gnu.org; Fri, 18 Jun 2010 09:07:53 -0400
-Received: from [140.186.70.92] (port=50313 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OPMkd-0004Lk-7t
-	for grub-devel@gnu.org; Thu, 17 Jun 2010 17:35:56 -0400
+	id 1OPn0y-0000Zg-1k
+	for mharc-grub-devel@gnu.org; Fri, 18 Jun 2010 21:38:32 -0400
+Received: from [140.186.70.92] (port=57125 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OPn0u-0000YS-SN
+	for grub-devel@gnu.org; Fri, 18 Jun 2010 21:38:30 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <jason_michael_butler@yahoo.com>) id 1OPMkb-0002ml-0N
-	for grub-devel@gnu.org; Thu, 17 Jun 2010 17:35:55 -0400
-Received: from web57401.mail.re1.yahoo.com ([66.196.100.52]:28036)
-	by eggs.gnu.org with smtp (Exim 4.69)
-	(envelope-from <jason_michael_butler@yahoo.com>) id 1OPMka-0002mU-N9
-	for grub-devel@gnu.org; Thu, 17 Jun 2010 17:35:52 -0400
-Received: (qmail 29941 invoked by uid 60001); 17 Jun 2010 21:35:50 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s1024;
-	t=1276810550; bh=gNyRUEvL5M9zhd6IjkK9Hvz0UXElhCkju0B5aNMyPw4=;
-	h=Message-ID:X-YMail-OSG:Received:X-Mailer:Date:From:Subject:To:MIME-Version:Content-Type;
-	b=RPngv9c17QVCxHxR85+C6PYYjvGrWlwbnGwfPJpUAfKjAISa2u56apO7KMdUyYyRl265zds3ws6Qvo5OpWmI8hZOxAy13xt9IXAMyyYK9BYASsEPIQSZ5wXS2cW1uTpfd6isrTrLnk6RTAiOWw/NLXgl0XcC2062WTJjKDk9qhI=
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.com;
-	h=Message-ID:X-YMail-OSG:Received:X-Mailer:Date:From:Subject:To:MIME-Version:Content-Type;
-	b=2VKQq4NMLhdbC7n52jlqaPVPk908Gklg6Qf6vSbz3+17xiAJ1BMaco9Bjeu3Ssj/mWYalJpNuYI5VXJlXKxrryYKNu0vGb7FBITbGmRFOWVPuNC5PAUJWOaaU88GV5C9W4T7LzdNQNkE+ylFVk+yNG+nF+17EtG950auFbDKdb0=;
-Message-ID: <688465.27574.qm@web57401.mail.re1.yahoo.com>
-X-YMail-OSG: iqmLPnwVM1kVpJa1mYiwEAXVCEjjqQRyvRQeX46Ro_1jiJ2
-	e0AmtyyBSE_vpWl7CwvmSUTp0_CBgC7mbvgkcxlY2HAZkESXuBcSihFJnYA5
-	aWcXyXYxeqC_rEMCcz5UiKUQEoDpM9fS116a_tILM6hrY9PD00Ub8rUlhGgN
-	uIBaxaWlriIdwxqis0ES2e4R6s9my2g.niVCAKJgmZCQgxxQYXSCeSwOSSIe
-	_Pb78mLE-
-Received: from [99.241.128.254] by web57401.mail.re1.yahoo.com via HTTP;
-	Thu, 17 Jun 2010 14:35:50 PDT
-X-Mailer: YahooMailClassic/11.1.4 YahooMailWebService/0.8.104.274457
-Date: Thu, 17 Jun 2010 14:35:50 -0700 (PDT)
-From: Jason Butler <jason_michael_butler@yahoo.com>
+	(envelope-from <proski@gnu.org>) id 1OPn0t-0006ud-NB
+	for grub-devel@gnu.org; Fri, 18 Jun 2010 21:38:28 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:2481)
+	by eggs.gnu.org with esmtp (Exim 4.69)
+	(envelope-from <proski@gnu.org>) id 1OPn0t-0006uZ-Fs
+	for grub-devel@gnu.org; Fri, 18 Jun 2010 21:38:27 -0400
+Received: from unknown (HELO delta2) ([192.168.1.50])
+	by c60.cesmail.net with ESMTP; 18 Jun 2010 21:38:26 -0400
+Received: from pool-96-227-20-149.phlapa.east.verizon.net
+	(pool-96-227-20-149.phlapa.east.verizon.net [96.227.20.149]) by
+	webmail.spamcop.net (Horde MIME library) with HTTP; Fri, 18 Jun 2010
+	21:38:26 -0400
+Message-ID: <20100618213826.ru2tw6cfggw8ooc0-cebfxv@webmail.spamcop.net>
+Date: Fri, 18 Jun 2010 21:38:26 -0400
+From: Pavel Roskin <proski@gnu.org>
 To: grub-devel@gnu.org
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-detected-operating-system: by eggs.gnu.org: FreeBSD 6.x (1)
-X-Mailman-Approved-At: Fri, 18 Jun 2010 09:07:51 -0400
-Subject: Interested in GRUB 2 development
+Content-Type: text/plain;
+	charset=ISO-8859-1;
+	DelSp="Yes";
+	format="flowed"
+Content-Disposition: inline
+Content-Transfer-Encoding: 7bit
+User-Agent: Internet Messaging Program (IMP) H3 (4.1.4)
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+Subject: [PATCH] Support Fedora 13 initrd filenames
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,13 +44,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 17 Jun 2010 21:35:56 -0000
+X-List-Received-Date: Sat, 19 Jun 2010 01:38:30 -0000
 
-Hello:
+Hello!
 
-I am interested in GRUB 2 development. As per the instructions I am sending an email to this address.
+The initial ramdisk on Fedora 13 is called "initramfs-${version}.img"  
+unlike older versions of Fedora, which used "initrd-${version}.img"
 
-Jason
+The patch has been tested on Fedora 13.
+
+ChangeLog:
+
+         * util/grub.d/10_linux.in: Add support for initrd images on Fedora 13.
+
+--- util/grub.d/10_linux.in	2010-06-09 18:43:25 +0000
++++ util/grub.d/10_linux.in	2010-06-18 21:09:00 +0000
+@@ -114,8 +114,9 @@
+
+    initrd=
+    for i in "initrd.img-${version}" "initrd-${version}.img" \
+-	   "initrd-${version}" "initrd.img-${alt_version}" \
+-	   "initrd-${alt_version}.img" "initrd-${alt_version}"; do
++	   "initrd-${version}" "initramfs-${version}.img" \
++	   "initrd.img-${alt_version}" "initrd-${alt_version}.img" \
++	   "initrd-${alt_version}" "initramfs-${alt_version}.img"; do
+      if test -e "${dirname}/${i}" ; then
+        initrd="$i"
+        break
 
 
+
+-- 
+Regards,
+Pavel Roskin
 
