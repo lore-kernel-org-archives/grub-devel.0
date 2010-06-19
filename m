@@ -1,55 +1,55 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OQ6ie-0001Tu-QQ
-	for mharc-grub-devel@gnu.org; Sat, 19 Jun 2010 18:40:56 -0400
-Received: from [140.186.70.92] (port=53090 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OQ6ia-0001TX-VV
-	for grub-devel@gnu.org; Sat, 19 Jun 2010 18:40:54 -0400
+	id 1OQ6lN-0002FS-FA
+	for mharc-grub-devel@gnu.org; Sat, 19 Jun 2010 18:43:45 -0400
+Received: from [140.186.70.92] (port=53290 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OQ6lL-0002Eh-DD
+	for grub-devel@gnu.org; Sat, 19 Jun 2010 18:43:44 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1OQ6iZ-0004cE-2M
-	for grub-devel@gnu.org; Sat, 19 Jun 2010 18:40:52 -0400
-Received: from fg-out-1718.google.com ([72.14.220.159]:52429)
+	(envelope-from <phcoder@gmail.com>) id 1OQ6lJ-0004oj-Qa
+	for grub-devel@gnu.org; Sat, 19 Jun 2010 18:43:42 -0400
+Received: from mail-fx0-f41.google.com ([209.85.161.41]:34923)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1OQ6iY-0004bx-Qa
-	for grub-devel@gnu.org; Sat, 19 Jun 2010 18:40:51 -0400
-Received: by fg-out-1718.google.com with SMTP id 22so543113fge.12
-	for <grub-devel@gnu.org>; Sat, 19 Jun 2010 15:40:48 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1OQ6lJ-0004oZ-Ka
+	for grub-devel@gnu.org; Sat, 19 Jun 2010 18:43:41 -0400
+Received: by fxm15 with SMTP id 15so1374141fxm.0
+	for <grub-devel@gnu.org>; Sat, 19 Jun 2010 15:43:40 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from
 	:user-agent:mime-version:to:subject:references:in-reply-to
 	:x-enigmail-version:content-type;
-	bh=PRHobjMY0S0m8XojIzPAFbB3y+28Xya/FiiJi46MJEw=;
-	b=evWwQxC3cu3Y8kFuIfAbbqZHszVVx4O30eGwB4uLUjWSQDtiqJzCpBAAVZ1lHaeF07
-	jplBtCpQKbIcRwUEEpHezulxz+cLcAQlrZjyGZfe/uzQc5SRgk63zVxJ+56bg0Gj5KjJ
-	UbFmjkk99OuPEzlS/MXGMs9wY517P3blIQ1lI=
+	bh=zDbUDFc+z0YF/0bWlPuj9O8WlvkdIkCqu9l/vdWB5Lk=;
+	b=dhQOKQIxiXZM6CE+uoFTYJ1+rsQ0EUvrXhbJ//2moq5IIk+Uc4CPld3us4/+QqKBy7
+	ahnNS84kAgAlDFaHBHYU444Lh64pWa2QHHEoF+gu05fUAvYYUFwNjqg5bwKrHUG12771
+	P50qpxblbKKak2q68Le2+J5alraFa/TJp/+so=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:x-enigmail-version:content-type;
-	b=OsjniCEI3YAPNLc4QhV3F29XWTjeSuJkahrC9VEHVedZUB38nm67uxl7Mwmv6hGN+W
-	DbYVAhhs4t/JmW0WKw/HmgSelphdpbmvG00E9ZMLHEX5cI1jcZ83hWqtmQFr+zz+zspg
-	9KCwQ95QC1Qqcrf+IKwimYHDrUXvnei2Hxi2I=
-Received: by 10.87.68.26 with SMTP id v26mr5307701fgk.40.1276987248283;
-	Sat, 19 Jun 2010 15:40:48 -0700 (PDT)
+	b=MKzuaZ+mSdCU0NDZ0jMprqNPaubhUNfVvZSHPxrmvcWio/D3fpX/MkdnlY2QwnIL6Y
+	uzCQc4LHCjRLy+SydgJpRq0dm+xF5YkrvAc8eHri8gBQ7zjLwJA66PqwC5AqIBQdvxgy
+	p/gui1DDaSU9B0SscG/h7kzG2D2LcjsLYqbH8=
+Received: by 10.87.72.2 with SMTP id z2mr5327531fgk.29.1276987420478;
+	Sat, 19 Jun 2010 15:43:40 -0700 (PDT)
 Received: from debian.bg45.phnet (215-171.203-62.cust.bluewin.ch
 	[62.203.171.215])
-	by mx.google.com with ESMTPS id 4sm5563040fgg.12.2010.06.19.15.40.46
+	by mx.google.com with ESMTPS id d6sm5565032fga.18.2010.06.19.15.43.39
 	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Sat, 19 Jun 2010 15:40:46 -0700 (PDT)
-Message-ID: <4C1D4764.4050505@gmail.com>
-Date: Sun, 20 Jun 2010 00:40:36 +0200
+	Sat, 19 Jun 2010 15:43:39 -0700 (PDT)
+Message-ID: <4C1D481B.8030205@gmail.com>
+Date: Sun, 20 Jun 2010 00:43:39 +0200
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
 	rv:1.9.1.9) Gecko/20100515 Icedove/3.0.4
 MIME-Version: 1.0
 To: grub-devel@gnu.org
-References: <AANLkTilXmxOcnE9sQB66BLg4TuFJX5KjP0gSFLI0wS4e@mail.gmail.com>
-In-Reply-To: <AANLkTilXmxOcnE9sQB66BLg4TuFJX5KjP0gSFLI0wS4e@mail.gmail.com>
+References: <20100618213826.ru2tw6cfggw8ooc0-cebfxv@webmail.spamcop.net>
+In-Reply-To: <20100618213826.ru2tw6cfggw8ooc0-cebfxv@webmail.spamcop.net>
 X-Enigmail-Version: 1.0.1
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="------------enigC3DE894B1BBFD33EE220CAA6"
+	boundary="------------enigED14135FB3F6AB9C57A125AF"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Changes needed in grub-mkimage for UEFI
+Subject: Re: [PATCH] Support Fedora 13 initrd filenames
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -62,71 +62,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 19 Jun 2010 22:40:54 -0000
+X-List-Received-Date: Sat, 19 Jun 2010 22:43:44 -0000
 
 This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigC3DE894B1BBFD33EE220CAA6
+--------------enigED14135FB3F6AB9C57A125AF
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On 06/19/2010 05:42 PM, KESHAV P.R. wrote:
-> The bzr rev 2372 which unified grub-mkimage command has lead to a
-> generated grub.efi not being portable. I have to use the following
-> command to generate a working grub2.efi
+On 06/19/2010 03:38 AM, Pavel Roskin wrote:
+> Hello!
 >
->  =20
-On the contrary. Now we use the same defaults on all platforms which
-simplifies maintaining and packaging. To get old behaviour add
--p ""
-to grub-mkimage line
-> ./grub-mkimage -d . -o <EFI SYSTEM PARTITION>/efi/grub2/grub2.efi -O
-> x86_64-efi -p /efi/grub2 <My_Long_List_of_modules>
+> The initial ramdisk on Fedora 13 is called "initramfs-${version}.img"
+> unlike older versions of Fedora, which used "initrd-${version}.img"
 >
-> No efi based boot-loader I know of, stores hard-coded paths for its
-> supporting files. Without the "-p /efi/grub2" parameter , the
-> generated grub2.efi fails to load the /efi/grub2/grub.cfg menu and if
-> the normal module is not included in the efi app, launches into the
-> rescue console. Before the grub-mkimage change, no prefix parameter
-> was needed while generating grub2.efi . The old grub2.efi file
-> automatically determined the path from which it was launched and
-> loaded the grub.cfg file successfully. Thus the old grub2.efi was
-> portable as any path can be used to store the modules, grub2.efi,
-> grub.cfg files and even if the folder was renamed, it would still
-> work. The new grub2.efi needs a hard-coded prefix path to work
-> properly. Please revert back this requirement alone (mainly for UEFI).
+Bitrot in naming of initrd is a bad thing. Unfortunately we can't ignore
+Fedora. So go ahead
+> The patch has been tested on Fedora 13.
 >
-> I have one more feature request :-
+> ChangeLog:
 >
-> Is it possible to specify which config file should be read by grub
-> instead of a hard-coded grub.cfg ? For example :- If I have a <EFI
-> SYSTEM PARTITION>/efi/grub2/ folder with grub1.efi grub2.efi grub3.efi
-> (each having different set of modules with normal and other basic
-> modules included) etc., and I have grub.cfg grub5.cfg grub4.cfg, I
-> want grub1.efi to use grub.cfg, grub2.efi to use grub5.cfg and
-> grub3.efi to use grub4.cfg (the config file name can be user choice).
-> One efi app should not load any other cfg file even if many cfg files
-> are present in the prefix folder.
+>         * util/grub.d/10_linux.in: Add support for initrd images on
+> Fedora 13.
 >
-> I noticed an option of embedding a config file in grub-mkimage .
-> Instead of embedding, I just want the generated image to load a
-> different config file with a filename of my choice which can be
-> specified as a parameter in grub-mkimage. Is this possible? This can
-> also be an option for core.img of grub2 BIOS, but this option is more
-> useful for UEFI where multiple grub efi apps can be created.
+> --- util/grub.d/10_linux.in    2010-06-09 18:43:25 +0000
+> +++ util/grub.d/10_linux.in    2010-06-18 21:09:00 +0000
+> @@ -114,8 +114,9 @@
 >
-> Finally, just a matter of interest, what non-Apple UEFI (2.x spec, not
-> 1.1 spec) systems do you guys use primarily for developing grub2 UEFI?
-> Any Intel Motherboard or some UEFI based laptop (HP Elitebook or Sony
-> Vaio) or USB based Tianocore EDK or EDK2 DUET (the firmware I use)?
+>    initrd=3D
+>    for i in "initrd.img-${version}" "initrd-${version}.img" \
+> -       "initrd-${version}" "initrd.img-${alt_version}" \
+> -       "initrd-${alt_version}.img" "initrd-${alt_version}"; do
+> +       "initrd-${version}" "initramfs-${version}.img" \
+> +       "initrd.img-${alt_version}" "initrd-${alt_version}.img" \
+> +       "initrd-${alt_version}" "initramfs-${alt_version}.img"; do
+>      if test -e "${dirname}/${i}" ; then
+>        initrd=3D"$i"
+>        break
 >
-> Regards.
 >
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
 >
->  =20
 
 
 --=20
@@ -135,7 +109,7 @@ Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
 
---------------enigC3DE894B1BBFD33EE220CAA6
+--------------enigED14135FB3F6AB9C57A125AF
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -144,10 +118,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.10 (GNU/Linux)
 Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-iF4EAREKAAYFAkwdR24ACgkQNak7dOguQgn4kwD/R4PyfM/hTREUF3zsBrsxva1/
-XV5bl3jcEGu2CbfLA6cBAK2Qpux6B81kRrI//5c/JMtY1xnWG1ZEqasa2JJwvIz9
-=DgeF
+iF4EAREKAAYFAkwdSBsACgkQNak7dOguQglrOQEAsGh+pGOvwpBig77TmWajBKnD
+XOwrwPeBTmPQwtEhKB4A/RlXifHM63XLxhWR7cODqLMYiJys61+kcVgYgJlmdEfz
+=LprG
 -----END PGP SIGNATURE-----
 
---------------enigC3DE894B1BBFD33EE220CAA6--
+--------------enigED14135FB3F6AB9C57A125AF--
 
