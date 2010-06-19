@@ -1,37 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OPn0y-0000Zg-1k
-	for mharc-grub-devel@gnu.org; Fri, 18 Jun 2010 21:38:32 -0400
-Received: from [140.186.70.92] (port=57125 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OPn0u-0000YS-SN
-	for grub-devel@gnu.org; Fri, 18 Jun 2010 21:38:30 -0400
+	id 1OQ0CU-0005yV-H4
+	for mharc-grub-devel@gnu.org; Sat, 19 Jun 2010 11:43:18 -0400
+Received: from [140.186.70.92] (port=39153 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OQ0CQ-0005yD-L2
+	for grub-devel@gnu.org; Sat, 19 Jun 2010 11:43:15 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <proski@gnu.org>) id 1OPn0t-0006ud-NB
-	for grub-devel@gnu.org; Fri, 18 Jun 2010 21:38:28 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:2481)
+	(envelope-from <skodabenz@gmail.com>) id 1OQ0CP-0005wW-4R
+	for grub-devel@gnu.org; Sat, 19 Jun 2010 11:43:14 -0400
+Received: from mail-yw0-f192.google.com ([209.85.211.192]:56232)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <proski@gnu.org>) id 1OPn0t-0006uZ-Fs
-	for grub-devel@gnu.org; Fri, 18 Jun 2010 21:38:27 -0400
-Received: from unknown (HELO delta2) ([192.168.1.50])
-	by c60.cesmail.net with ESMTP; 18 Jun 2010 21:38:26 -0400
-Received: from pool-96-227-20-149.phlapa.east.verizon.net
-	(pool-96-227-20-149.phlapa.east.verizon.net [96.227.20.149]) by
-	webmail.spamcop.net (Horde MIME library) with HTTP; Fri, 18 Jun 2010
-	21:38:26 -0400
-Message-ID: <20100618213826.ru2tw6cfggw8ooc0-cebfxv@webmail.spamcop.net>
-Date: Fri, 18 Jun 2010 21:38:26 -0400
-From: Pavel Roskin <proski@gnu.org>
-To: grub-devel@gnu.org
+	(envelope-from <skodabenz@gmail.com>) id 1OQ0CO-0005wM-VN
+	for grub-devel@gnu.org; Sat, 19 Jun 2010 11:43:13 -0400
+Received: by ywh30 with SMTP id 30so2001897ywh.24
+	for <grub-devel@gnu.org>; Sat, 19 Jun 2010 08:43:11 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:mime-version:received:from:date
+	:message-id:subject:to:content-type;
+	bh=Wu/OQzwtX83Aeo6zXTRVcMDJTP1V5pGQAAixQuvPYLY=;
+	b=f80boiU09dil4q5rbYKwcLMngIr8sq02Ly4gIz7fsH1++HJ9371IheO+5DuWA7PBxv
+	maGDCjKzl532l3It6sfGuwuQJ1w1NWr25iLQmVlh+FFCGokkJ1FRyAn8A59tXFYBpUh9
+	ZJRz2RDeUStZAqJmzHCQT7OmgbTM3KRbCxC4I=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:from:date:message-id:subject:to:content-type;
+	b=rFuo4AnmOVqT31C72phxSaDyC1fnUxW9t2lCTvJGqP15XKzN6UjmZPlVepOTaLourx
+	RrK5flJ45KMDIcKqputO7cmfPTjFjAloJedFrlGsCY/JMBf3DAWqa9zEe8U7n5IFtOc5
+	MWlTA547PSe/XxGL4OqWvnSP2Y6MqkJ+iNvc8=
+Received: by 10.220.62.68 with SMTP id w4mr883806vch.112.1276962191158; Sat, 
+	19 Jun 2010 08:43:11 -0700 (PDT)
 MIME-Version: 1.0
-Content-Type: text/plain;
-	charset=ISO-8859-1;
-	DelSp="Yes";
-	format="flowed"
-Content-Disposition: inline
-Content-Transfer-Encoding: 7bit
-User-Agent: Internet Messaging Program (IMP) H3 (4.1.4)
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-Subject: [PATCH] Support Fedora 13 initrd filenames
+Received: by 10.220.159.148 with HTTP; Sat, 19 Jun 2010 08:42:51 -0700 (PDT)
+From: "KESHAV P.R." <skodabenz@gmail.com>
+Date: Sat, 19 Jun 2010 21:12:51 +0530
+Message-ID: <AANLkTilXmxOcnE9sQB66BLg4TuFJX5KjP0gSFLI0wS4e@mail.gmail.com>
+To: grub-devel <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Changes needed in grub-mkimage for UEFI
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,37 +48,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 19 Jun 2010 01:38:30 -0000
+X-List-Received-Date: Sat, 19 Jun 2010 15:43:16 -0000
 
-Hello!
+The bzr rev 2372 which unified grub-mkimage command has lead to a
+generated grub.efi not being portable. I have to use the following
+command to generate a working grub2.efi
 
-The initial ramdisk on Fedora 13 is called "initramfs-${version}.img"  
-unlike older versions of Fedora, which used "initrd-${version}.img"
+./grub-mkimage -d . -o <EFI SYSTEM PARTITION>/efi/grub2/grub2.efi -O
+x86_64-efi -p /efi/grub2 <My_Long_List_of_modules>
 
-The patch has been tested on Fedora 13.
+No efi based boot-loader I know of, stores hard-coded paths for its
+supporting files. Without the "-p /efi/grub2" parameter , the
+generated grub2.efi fails to load the /efi/grub2/grub.cfg menu and if
+the normal module is not included in the efi app, launches into the
+rescue console. Before the grub-mkimage change, no prefix parameter
+was needed while generating grub2.efi . The old grub2.efi file
+automatically determined the path from which it was launched and
+loaded the grub.cfg file successfully. Thus the old grub2.efi was
+portable as any path can be used to store the modules, grub2.efi,
+grub.cfg files and even if the folder was renamed, it would still
+work. The new grub2.efi needs a hard-coded prefix path to work
+properly. Please revert back this requirement alone (mainly for UEFI).
 
-ChangeLog:
+I have one more feature request :-
 
-         * util/grub.d/10_linux.in: Add support for initrd images on Fedora 13.
+Is it possible to specify which config file should be read by grub
+instead of a hard-coded grub.cfg ? For example :- If I have a <EFI
+SYSTEM PARTITION>/efi/grub2/ folder with grub1.efi grub2.efi grub3.efi
+(each having different set of modules with normal and other basic
+modules included) etc., and I have grub.cfg grub5.cfg grub4.cfg, I
+want grub1.efi to use grub.cfg, grub2.efi to use grub5.cfg and
+grub3.efi to use grub4.cfg (the config file name can be user choice).
+One efi app should not load any other cfg file even if many cfg files
+are present in the prefix folder.
 
---- util/grub.d/10_linux.in	2010-06-09 18:43:25 +0000
-+++ util/grub.d/10_linux.in	2010-06-18 21:09:00 +0000
-@@ -114,8 +114,9 @@
+I noticed an option of embedding a config file in grub-mkimage .
+Instead of embedding, I just want the generated image to load a
+different config file with a filename of my choice which can be
+specified as a parameter in grub-mkimage. Is this possible? This can
+also be an option for core.img of grub2 BIOS, but this option is more
+useful for UEFI where multiple grub efi apps can be created.
 
-    initrd=
-    for i in "initrd.img-${version}" "initrd-${version}.img" \
--	   "initrd-${version}" "initrd.img-${alt_version}" \
--	   "initrd-${alt_version}.img" "initrd-${alt_version}"; do
-+	   "initrd-${version}" "initramfs-${version}.img" \
-+	   "initrd.img-${alt_version}" "initrd-${alt_version}.img" \
-+	   "initrd-${alt_version}" "initramfs-${alt_version}.img"; do
-      if test -e "${dirname}/${i}" ; then
-        initrd="$i"
-        break
+Finally, just a matter of interest, what non-Apple UEFI (2.x spec, not
+1.1 spec) systems do you guys use primarily for developing grub2 UEFI?
+Any Intel Motherboard or some UEFI based laptop (HP Elitebook or Sony
+Vaio) or USB based Tianocore EDK or EDK2 DUET (the firmware I use)?
 
-
-
--- 
-Regards,
-Pavel Roskin
+Regards.
 
