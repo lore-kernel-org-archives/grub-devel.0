@@ -1,44 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OQL4q-00052o-2A
-	for mharc-grub-devel@gnu.org; Sun, 20 Jun 2010 10:00:48 -0400
-Received: from [140.186.70.92] (port=55020 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OQL4n-0004zv-4x
-	for grub-devel@gnu.org; Sun, 20 Jun 2010 10:00:46 -0400
+	id 1OQMT8-00031A-Fk
+	for mharc-grub-devel@gnu.org; Sun, 20 Jun 2010 11:29:58 -0400
+Received: from [140.186.70.92] (port=40001 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OQMSi-0002yl-It
+	for grub-devel@gnu.org; Sun, 20 Jun 2010 11:29:56 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <skodabenz@gmail.com>) id 1OQL4l-0000xQ-Vd
-	for grub-devel@gnu.org; Sun, 20 Jun 2010 10:00:45 -0400
-Received: from mail-vw0-f41.google.com ([209.85.212.41]:42701)
+	(envelope-from <skodabenz@gmail.com>) id 1OQMSJ-0002LU-Eu
+	for grub-devel@gnu.org; Sun, 20 Jun 2010 11:29:08 -0400
+Received: from mail-vw0-f41.google.com ([209.85.212.41]:55137)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <skodabenz@gmail.com>) id 1OQL4l-0000xM-RY
-	for grub-devel@gnu.org; Sun, 20 Jun 2010 10:00:43 -0400
-Received: by vws14 with SMTP id 14so420541vws.0
-	for <grub-devel@gnu.org>; Sun, 20 Jun 2010 07:00:43 -0700 (PDT)
+	(envelope-from <skodabenz@gmail.com>) id 1OQMSJ-0002LK-B2
+	for grub-devel@gnu.org; Sun, 20 Jun 2010 11:29:07 -0400
+Received: by vws14 with SMTP id 14so486973vws.0
+	for <grub-devel@gnu.org>; Sun, 20 Jun 2010 08:29:06 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:mime-version:received:in-reply-to
-	:references:from:date:message-id:subject:to:content-type;
-	bh=o4dz6y12J2qC0SWYT+GmLqjJnDVgDEZh3/XRB38JjZY=;
-	b=X0Bwu08yLgnG9f3ksUNZfcUXzPPo7Vvl64pQHL97IjpJ5PAKdjd7vtnNuMGWfE+xcK
-	GyCHAn7bztx2xefK4l2kQXjczmk+2n36e+HZWw+r4IWANkhPpPBXnXQonM5jXpUl0xK1
-	suUwUPkfcK4DjQLkkvYXtlExFUnSAOQ0eoSzw=
+	h=domainkey-signature:received:mime-version:received:from:date
+	:message-id:subject:to:content-type;
+	bh=xpbNHxt795ZOm3+HSzuBqmgRyRuXDk+LjhWHaxdKJuI=;
+	b=tbj/LssqMMbmWdQU+4mrVkzx02fBjWBQ7YLUpKyeIX6Dtl1Mrr9/hzCMHExaWhYIrX
+	hPPiNK9bp40hvJ2fhEdWvC/oW1KOch2BXv0UQdfpNswJKXZl/00LSxz03dY10V4VtX77
+	FSlxK0Ru40S4t6zV71XuoJMp7MYteRCx0f8D8=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
-	:content-type;
-	b=XeI/hSQsKuEu//tuj9HrgH78jGZvfgOR5vdNh3gr3lYA/iGdIzrD5MEmhcDcjjmQfZ
-	B0fpPmlDalsH15cCDzuUStj8VjzM+xOV4QKeS/j4sGV9jZn4RE6NO4Z7BaD+sGSgt0H5
-	656bYtDEtVp3KVgx6A1LE6glzZiVSM3pyzOf8=
-Received: by 10.220.124.153 with SMTP id u25mr1285083vcr.66.1277042443114; 
-	Sun, 20 Jun 2010 07:00:43 -0700 (PDT)
+	h=mime-version:from:date:message-id:subject:to:content-type;
+	b=ZsS/+SwNdBoMR5g/3joZ73WdDrb2bdT3RrNFcyVgvqwYXsgC1Fikn1JFX0+KnpG9h1
+	rFL9uMgKluBbG/03C8wyBPOQh9NOJqVtCKyx6uq1LEUAYLZvlDNETtX2sSsvDDrhnIoL
+	PDLm+5bSKeWr3iKNQMp1Ke2TiRSk2hpiwOnY8=
+Received: by 10.220.48.152 with SMTP id r24mr1292022vcf.214.1277047746196; 
+	Sun, 20 Jun 2010 08:29:06 -0700 (PDT)
 MIME-Version: 1.0
-Received: by 10.220.159.148 with HTTP; Sun, 20 Jun 2010 07:00:23 -0700 (PDT)
-In-Reply-To: <4c1dde25.137adc0a.3bce.ffffd24eSMTPIN_ADDED@mx.google.com>
-References: <4c1dde25.137adc0a.3bce.ffffd24eSMTPIN_ADDED@mx.google.com>
+Received: by 10.220.159.148 with HTTP; Sun, 20 Jun 2010 08:28:46 -0700 (PDT)
 From: "KESHAV P.R." <skodabenz@gmail.com>
-Date: Sun, 20 Jun 2010 19:30:23 +0530
-Message-ID: <AANLkTilbbDVN3Ovr2DnOjOEUB599EY0t6YTEtbhvQz9K@mail.gmail.com>
-To: grub-devel@gnu.org
+Date: Sun, 20 Jun 2010 20:58:46 +0530
+Message-ID: <AANLkTinnc6_omknLzx0vGJ1oM-L8pZQI28fojfl_1G9u@mail.gmail.com>
+To: grub-devel <grub-devel@gnu.org>
 Content-Type: text/plain; charset=UTF-8
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Grub-devel Digest, Vol 76, Issue 30
+Subject: Re: Changes needed in grub-mkimage for UEFI
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,7 +48,7 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 20 Jun 2010 14:00:46 -0000
+X-List-Received-Date: Sun, 20 Jun 2010 15:29:57 -0000
 
 Thanks. A blank prefix parameter fixed the problem.
 
@@ -86,7 +83,6 @@ What about this request? Is this feasible?
 >> Any Intel Motherboard or some UEFI based laptop (HP Elitebook or Sony
 >> Vaio) or USB based Tianocore EDK or EDK2 DUET (the firmware I use)?
 >>
->> Regards.
 
 The only place where the config file name is hardcoded to be
 "grub.cfg" is (grub2-source)/normal/main.c
