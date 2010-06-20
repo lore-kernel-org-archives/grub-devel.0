@@ -1,46 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OQPDN-0002pi-50
-	for mharc-grub-devel@gnu.org; Sun, 20 Jun 2010 14:25:53 -0400
-Received: from [140.186.70.92] (port=44992 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OQPDJ-0002oL-NH
-	for grub-devel@gnu.org; Sun, 20 Jun 2010 14:25:50 -0400
+	id 1OQSrg-000775-Lf
+	for mharc-grub-devel@gnu.org; Sun, 20 Jun 2010 18:19:44 -0400
+Received: from [140.186.70.92] (port=47524 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OQSrd-000759-9U
+	for grub-devel@gnu.org; Sun, 20 Jun 2010 18:19:43 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <richardvoigt@gmail.com>) id 1OQPDH-0007LW-VN
-	for grub-devel@gnu.org; Sun, 20 Jun 2010 14:25:49 -0400
-Received: from mail-vw0-f41.google.com ([209.85.212.41]:55849)
+	(envelope-from <cjwatson@ubuntu.com>) id 1OQSrc-0007IQ-66
+	for grub-devel@gnu.org; Sun, 20 Jun 2010 18:19:41 -0400
+Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:43228)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <richardvoigt@gmail.com>) id 1OQPDH-0007LO-Qx
-	for grub-devel@gnu.org; Sun, 20 Jun 2010 14:25:47 -0400
-Received: by vws14 with SMTP id 14so609002vws.0
-	for <grub-devel@gnu.org>; Sun, 20 Jun 2010 11:25:46 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:received:in-reply-to
-	:references:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=Iagg0LiQaTNe0bXgB5xxEnFicCDQpBU4FTyBpMXyPp0=;
-	b=RX97O3KBmpjL1I1aVtrBi+OSpGbuojGF3Z/awlvWdN7N4y/Q9oxyS/EH6MsYOCLQln
-	/87CtHQJb4Otiy5DoeylvdibkFD0rHADC1A5wiUEfHy4bmlP1UPynw8be3L4kkLQvotk
-	+3Ho+fL8Ap+HAQgKUx5+PZCIVaXCHR5YmvI4k=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=kk+ha9NrYlF+uAgou6GH9Y5I9ag4VUquh63gF4HotxsyQoZz4AqXIPq2P0tX07czy1
-	FnhZeKjw/Dkp3I+8td+FH8ntQFtFUyDxxshyTKmbktuxghNq2PUqks8MUiLPD3kY7NQ6
-	U2QkEj22/8tG/XCF8DwLESKbwjeTiDJy6pRa0=
+	(envelope-from <cjwatson@ubuntu.com>) id 1OQSrc-0007IA-1q
+	for grub-devel@gnu.org; Sun, 20 Jun 2010 18:19:40 -0400
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost03.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>)
+	id 1OQSrZ-0004X5-Ut; Sun, 20 Jun 2010 22:19:38 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) id 1OQSrZ-0002MC-00; Sun, 20 Jun 2010 23:19:37 +0100
+Date: Sun, 20 Jun 2010 23:19:37 +0100
+From: Colin Watson <cjwatson@ubuntu.com>
+To: grub-devel@gnu.org
+Message-ID: <20100620221937.GS12396@riva.ucam.org>
+References: <20100618183408.12015.77315.reportbug@feather>
 MIME-Version: 1.0
-Received: by 10.220.48.89 with SMTP id q25mr1338027vcf.73.1277058346752; Sun, 
-	20 Jun 2010 11:25:46 -0700 (PDT)
-Received: by 10.220.175.30 with HTTP; Sun, 20 Jun 2010 11:25:46 -0700 (PDT)
-In-Reply-To: <1277025716.4952.4.camel@pracovna>
-References: <1277025716.4952.4.camel@pracovna>
-Date: Sun, 20 Jun 2010 13:25:46 -0500
-Message-ID: <AANLkTimlbbLIcFST5gmnrjV0zukPE3-qmom8Cr7dZWkz@mail.gmail.com>
-From: "richardvoigt@gmail.com" <richardvoigt@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [Patch] Simple USB hub support
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20100618183408.12015.77315.reportbug@feather>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost03-IP: [82.69.40.219]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Cc: 586358-forwarded@bugs.debian.org, Josh Triplett <josh@joshtriplett.org>
+Subject: Re: Bug#586358: grub-pc: Please handle DOS line endings in "cat"
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,41 +43,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 20 Jun 2010 18:25:51 -0000
+X-List-Received-Date: Sun, 20 Jun 2010 22:19:43 -0000
 
-On Sun, Jun 20, 2010 at 4:21 AM, Ale=C5=A1 Nesrsta <starous@volny.cz> wrote=
-:
-> Hi,
->
-> included patch should make USB hubs operational.
->
-> It works in the same simple way as whole GRUB2 USB support, i.e. USB hub
-> and device must be connected to computer BEFORE uhci/ohci module is
-> loaded.
->
-> Note (mainly for Vladimir):
-> Via hub are normally working also devices which I reported to be not
-> functional on UHCI. So, from my point of view it looks like there is
-> surely some problem in powering of UHCI root hubs on my computer. But I
-> still don't know why only some devices are sensitive to this problem
-> (all of them are not big consumers of power).
+On Fri, Jun 18, 2010 at 11:34:08AM -0700, Josh Triplett wrote:
+> The "cat" command, if given a file with DOS line endings, will show the
+> \r at the end of every line as a control character.  For convenience,
+> please consider adding support for this in "cat", ideally automatically.
 
-When connected via USB-HS hub, even low-speed and full-speed devices
-enumerate under the EHCI, not UHCI.  So it's not surprising that the
-behavior changes and the devices start working.
+Makes sense to me.  grub-devel, how about this patch?
 
-Can you verify the speed of the devices in question, and that the hub
-is USB 2.0 high-speed?
+2010-06-20  Colin Watson  <cjwatson@ubuntu.com>
 
->
-> Best regards
-> Ales
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
->
+	* commands/cat.c (grub_cmd_cat): Print DOS "\r\n" line endings as
+	simple newlines.
+
+=== modified file 'commands/cat.c'
+--- commands/cat.c	2010-03-01 19:24:34 +0000
++++ commands/cat.c	2010-06-20 22:11:37 +0000
+@@ -54,6 +54,11 @@ grub_cmd_cat (grub_command_t cmd __attri
+ 
+ 	  if ((grub_isprint (c) || grub_isspace (c)) && c != '\r')
+ 	    grub_putchar (c);
++	  else if (c == '\r' && buf[i + 1] == '\n')
++	    {
++	      grub_putchar ('\n');
++	      i++;
++	    }
+ 	  else
+ 	    {
+ 	      grub_setcolorstate (GRUB_TERM_COLOR_HIGHLIGHT);
+
+Thanks,
+
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
