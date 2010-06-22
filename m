@@ -1,45 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OR3SC-0000MR-V8
-	for mharc-grub-devel@gnu.org; Tue, 22 Jun 2010 09:23:52 -0400
-Received: from [140.186.70.92] (port=52089 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OQmgS-0007xE-Mw
-	for grub-devel@gnu.org; Mon, 21 Jun 2010 15:29:29 -0400
+	id 1OR90x-0007w6-Em
+	for mharc-grub-devel@gnu.org; Tue, 22 Jun 2010 15:20:07 -0400
+Received: from [140.186.70.92] (port=52914 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OR90t-0007st-AN
+	for grub-devel@gnu.org; Tue, 22 Jun 2010 15:20:05 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <josh@joshtriplett.org>) id 1OQmgR-0001Cs-6b
-	for grub-devel@gnu.org; Mon, 21 Jun 2010 15:29:28 -0400
-Received: from relay2-v.mail.gandi.net ([217.70.178.76]:38604
-	helo=mrelay2-v.mgt.gandi.net) by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <josh@joshtriplett.org>) id 1OQmgR-0001Cg-1f
-	for grub-devel@gnu.org; Mon, 21 Jun 2010 15:29:27 -0400
-X-Originating-IP: 217.70.178.38
-Received: from mfilter4-v.gandi.net (mfilter4-v.gandi.net [217.70.178.38])
-	by mrelay2-v.mgt.gandi.net (Postfix) with ESMTP id 6D5ED135DD;
-	Mon, 21 Jun 2010 21:29:25 +0200 (CEST)
-X-Virus-Scanned: Debian amavisd-new at mfilter4-v.gandi.net
-Received: from mrelay2-v.mgt.gandi.net ([217.70.178.76])
-	by mfilter4-v.gandi.net (mfilter4-v.gandi.net [217.70.178.38])
-	(amavisd-new, port 10024)
-	with ESMTP id 5q+gGTtTsOsH; Mon, 21 Jun 2010 21:29:24 +0200 (CEST)
-X-Originating-IP: 74.107.143.84
-Received: from feather (pool-74-107-143-84.ptldor.fios.verizon.net
-	[74.107.143.84]) (Authenticated sender: josh@joshtriplett.org)
-	by mrelay2-v.mgt.gandi.net (Postfix) with ESMTPSA id 041AC135D9;
-	Mon, 21 Jun 2010 21:29:22 +0200 (CEST)
-Date: Mon, 21 Jun 2010 12:29:18 -0700
-From: Josh Triplett <josh@joshtriplett.org>
-To: Colin Watson <cjwatson@ubuntu.com>
-Message-ID: <20100621192915.GA5907@feather>
-References: <20100618183408.12015.77315.reportbug@feather>
-	<20100620221937.GS12396@riva.ucam.org>
+	(envelope-from <seth.goldberg@oracle.com>) id 1OR90s-0008N0-A7
+	for grub-devel@gnu.org; Tue, 22 Jun 2010 15:20:03 -0400
+Received: from rcsinet10.oracle.com ([148.87.113.121]:34317)
+	by eggs.gnu.org with esmtp (Exim 4.69)
+	(envelope-from <seth.goldberg@oracle.com>) id 1OR90s-0008Ls-3z
+	for grub-devel@gnu.org; Tue, 22 Jun 2010 15:20:02 -0400
+Received: from rcsinet15.oracle.com (rcsinet15.oracle.com [148.87.113.117])
+	by rcsinet10.oracle.com (Switch-3.4.2/Switch-3.4.2) with ESMTP id
+	o5MJJwmn013350
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
+	for <grub-devel@gnu.org>; Tue, 22 Jun 2010 19:19:59 GMT
+Received: from acsmt355.oracle.com (acsmt355.oracle.com [141.146.40.155])
+	by rcsinet15.oracle.com (Switch-3.4.2/Switch-3.4.1) with ESMTP id
+	o5MGkUi9026806
+	for <grub-devel@gnu.org>; Tue, 22 Jun 2010 19:19:57 GMT
+Received: from abhmt002.oracle.com by acsmt354.oracle.com
+	with ESMTP id 364729161277234275; Tue, 22 Jun 2010 12:17:55 -0700
+Received: from kasha (/10.1.48.74) by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Tue, 22 Jun 2010 12:17:54 -0700
+Date: Tue, 22 Jun 2010 12:17:31 -0700 (PDT)
+From: Seth Goldberg <seth.goldberg@oracle.com>
+X-X-Sender: sethg@bergsoft.local
+To: The development of GNU GRUB <grub-devel@gnu.org>
+In-Reply-To: <AANLkTin8meATcxFCLAqq41UvQ3i2OUXUoAfLSC7Tk88e@mail.gmail.com>
+Message-ID: <alpine.GSO.2.00.1006221216540.318951@oretfbsg.ybpny>
+References: <alpine.GSO.2.00.1006211921040.318951@oretfbsg.ybpny>
+	<AANLkTin8meATcxFCLAqq41UvQ3i2OUXUoAfLSC7Tk88e@mail.gmail.com>
+User-Agent: Alpine 2.00 (GSO 1167 2008-08-23)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20100620221937.GS12396@riva.ucam.org>
-User-Agent: Mutt/1.5.20 (2009-06-14)
+Content-Type: TEXT/PLAIN; charset=US-ASCII; format=flowed
+X-Auth-Type: Internal IP
+X-Source-IP: rcsinet15.oracle.com [148.87.113.117]
+X-CT-RefId: str=0001.0A090205.4C210CE0.006A:SCFMA4539811,ss=1,fgs=0
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-X-Mailman-Approved-At: Tue, 22 Jun 2010 09:23:52 -0400
-Cc: 586358-forwarded@bugs.debian.org, grub-devel@gnu.org
-Subject: Re: Bug#586358: grub-pc: Please handle DOS line endings in "cat"
+Subject: Re: Bug in multiboot_mbi2.c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,24 +52,17 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 21 Jun 2010 19:29:29 -0000
+X-List-Received-Date: Tue, 22 Jun 2010 19:20:05 -0000
 
-On Sun, Jun 20, 2010 at 11:19:37PM +0100, Colin Watson wrote:
-> On Fri, Jun 18, 2010 at 11:34:08AM -0700, Josh Triplett wrote:
-> > The "cat" command, if given a file with DOS line endings, will show the
-> > \r at the end of every line as a control character.  For convenience,
-> > please consider adding support for this in "cat", ideally automatically.
-> 
-> Makes sense to me.  grub-devel, how about this patch?
-> 
-> 2010-06-20  Colin Watson  <cjwatson@ubuntu.com>
-> 
-> 	* commands/cat.c (grub_cmd_cat): Print DOS "\r\n" line endings as
-> 	simple newlines.
-> 
-[...]
 
-Thanks!
 
-- Josh Triplett
+Quoting richardvoigt@gmail.com, who wrote the following on Tue, 22 Jun 2010:
+
+> What, you want to control color channels independently?  Aren't
+> monochromatic amber displays good enough any more?
+
+   As much as I enjoyed that amber goodness, I would like to be able to see red 
+:).
+
+  --S
 
