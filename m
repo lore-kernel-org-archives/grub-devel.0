@@ -1,35 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1ORXei-0003Bj-JZ
-	for mharc-grub-devel@gnu.org; Wed, 23 Jun 2010 17:38:48 -0400
-Received: from [140.186.70.92] (port=49576 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1ORXee-00039k-M6
-	for grub-devel@gnu.org; Wed, 23 Jun 2010 17:38:46 -0400
+	id 1OSD69-00014J-AT
+	for mharc-grub-devel@gnu.org; Fri, 25 Jun 2010 13:53:53 -0400
+Received: from [140.186.70.92] (port=54085 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OSD5v-0004OQ-JH
+	for grub-devel@gnu.org; Fri, 25 Jun 2010 13:53:47 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <cjwatson@ubuntu.com>) id 1ORXec-00010V-B6
-	for grub-devel@gnu.org; Wed, 23 Jun 2010 17:38:44 -0400
-Received: from smarthost01.mail.zen.net.uk ([212.23.3.140]:48960)
+	(envelope-from <cjwatson@ubuntu.com>) id 1OS4kB-0008KY-Jj
+	for grub-devel@gnu.org; Fri, 25 Jun 2010 04:58:41 -0400
+Received: from smarthost02.mail.zen.net.uk ([212.23.3.141]:57563)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <cjwatson@ubuntu.com>) id 1ORXeb-00010H-RH
-	for grub-devel@gnu.org; Wed, 23 Jun 2010 17:38:42 -0400
+	(envelope-from <cjwatson@ubuntu.com>) id 1OS4kB-0008Je-74
+	for grub-devel@gnu.org; Fri, 25 Jun 2010 04:58:39 -0400
 Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost01.mail.zen.net.uk with esmtp (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>) id 1ORXeZ-0005Td-GT
-	for grub-devel@gnu.org; Wed, 23 Jun 2010 21:38:40 +0000
+	by smarthost02.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1OS4k7-00041z-IG
+	for grub-devel@gnu.org; Fri, 25 Jun 2010 08:58:35 +0000
 Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
 	(Debian)) for grub-devel@gnu.org
-	id 1ORXeY-0004AN-00; Wed, 23 Jun 2010 22:38:38 +0100
-Date: Wed, 23 Jun 2010 22:38:38 +0100
+	id 1OS4k6-0007Bj-00; Fri, 25 Jun 2010 09:58:34 +0100
+Date: Fri, 25 Jun 2010 09:58:34 +0100
 From: Colin Watson <cjwatson@ubuntu.com>
 To: grub-devel@gnu.org
-Message-ID: <20100623213838.GI21862@riva.ucam.org>
+Message-ID: <20100625085834.GM21862@riva.ucam.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
 User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Originating-Smarthost01-IP: [82.69.40.219]
+X-Originating-Smarthost02-IP: [82.69.40.219]
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: [PATCH] Optimise memset on i386
+Subject: [RFC] Hacky MTRR support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,515 +41,298 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 23 Jun 2010 21:38:47 -0000
+X-List-Received-Date: Fri, 25 Jun 2010 17:53:47 -0000
 
-I've been working on a project involving fast boot speeds, which are
-timed from post-BIOS (this is an axiom of the project and not something
-I get to change).  As such I've been working on optimising GRUB, and
-have been digging into it with this general debugging pattern (probably
-not optimal, I'm just showing it as an example of my approach in case
-anyone else is trying to do similar things):
+I recently posted ("Subject: [PATCH] Optimise memset on i386" - sorry, I
+don't seem to have a route to lists.gnu.org at the moment so I can't
+post an archive link) about optimising GRUB's video initialisation, and
+hinted that it might be possible to do better by implementing MTRRs as
+well in order to allow the system to combine writes to video memory
+rather than taking a cache stall for every single write.  I can report
+that, at least on the hardware I was using, it does make a significant
+difference: filling the screen with solid colour now takes 10
+milliseconds rather than 160!  This ended up shaving about a second off
+the boot time of the project I'm working on.
 
-#include <grub/time.h>
-#include <grub/env.h>
+On Linux, you can tell whether this is likely to be the case by
+comparing the kernel log from startup with /proc/mtrr.  For example, on
+my Dell Latitude D830 with BIOS version A02, the kernel log says:
 
-void
-grub_function (void)
-{
-  char *value, *valueend;
+  MTRR variable ranges enabled:
+    0 base 000000000 mask F80000000 write-back
+    1 base 080000000 mask FC0000000 write-back
+    2 base 0BF800000 mask FFF800000 uncachable
+    3 base 0BF700000 mask FFFF00000 uncachable
+    4 disabled
+    5 disabled
+    6 disabled
+    7 disabled
 
-  value = grub_malloc (16384);
-  *value = '\0';
-  valueend = value;
+... while /proc/mtrr says:
 
-  grub_snprintf (valueend, 100, "%lld", grub_get_time_ms ());
-  valueend = grub_strchr (valueend, '\0');
+  reg00: base=0x000000000 (    0MB), size= 2048MB, count=1: write-back
+  reg01: base=0x080000000 ( 2048MB), size= 1024MB, count=1: write-back
+  reg02: base=0x0bf800000 ( 3064MB), size=    8MB, count=1: uncachable
+  reg03: base=0x0bf700000 ( 3063MB), size=    1MB, count=1: uncachable
+  reg04: base=0x0e0000000 ( 3584MB), size=  256MB, count=1: write-combining
 
-  /* do slow stuff */
+The extra write-combining entry there matches the video memory aperture
+(you can check this by comparing with /proc/iomem and 'lspci -vvnn'),
+and I think it's set up by the X driver.
 
-  grub_snprintf (valueend, 100, "%lld", grub_get_time_ms ());
-  valueend = grub_strchr (valueend, '\0');
+The following patch is against 1.98, since that's what I was developing
+on.  I'm not posting this as a serious merge proposal right now so I
+haven't included a ChangeLog or anything; this is just an RFC, and might
+be useful for others interested in this kind of thing (Seth Goldberg
+commented on IRC that he had been looking into something similar).
 
-  /* do more slow stuff */
+Flaws in this approach include:
 
-  grub_snprintf (valueend, 100, "%lld", grub_get_time_ms ());
-  valueend = grub_strchr (valueend, '\0');
-  
-  grub_env_set ("identifying_name", value);
-  grub_free (value);
-}
+  * Doesn't work with anything other than the generic Intel MTRR system
+    (although modern AMD chips have this too)
 
-This seems lightweight enough that it doesn't interfere much with
-timings, and the approach of stuffing things into an environment
-variable is useful because you can get millisecond-precision timings
-even for video initialisation.
+  * Very simplistic MTRR handling: anything other than a card with a
+    power-of-two memory region aligned on a same-power-of-two boundary
+    will degrade to previous behaviour
 
-With this approach, one of the most noticeable time sinks is that
-setting a graphical video mode (I'm using the VBE backend) takes ages:
-1.6 seconds, which is a substantial percentage of this project's total
-boot time.  It turns out that most of this is spent initialising
-double-buffering: doublebuf_pageflipping_init calls
-grub_video_fb_create_render_target_from_pointer twice, and each call
-takes a little over 600 milliseconds.  Now,
-grub_video_fb_create_render_target_from_pointer is basically just a big
-grub_memset to clear framebuffer memory, so this equates to under two
-frames per second.  What's going on?
+  * Might break older cards where write-combining isn't permitted (I
+    found an Intel paper saying such cards existed); in particular it's
+    possible that some cards might put registers in that region
 
-It turns out that write caching is disabled on video memory when GRUB is
-running, so we take a cache stall on every single write, and it's
-apparently hard to enable caching without implementing MTRRs.  People
-who know more about this than I do tell me that this can get
-unpleasantly CPU-specific at times, although I still hold out some hope
-that it's possible in GRUB.
+  * Entirely unconfigurable
 
-However, there's a way to substantially speed things up without that.
-The naïve implementation of grub_memset writes a byte at a time, and for
-that matter on i386 it compiles to a poorly-optimised loop rather than
-using REP STOS or similar.  grub_memset is an inner loop practically by
-definition, and it's worth optimising.  We can fix both of these
-weaknesses by importing the optimised memset from GNU libc: since it
-writes four bytes at a time except (sometimes) at the start and end, it
-should take about a quarter the number of cache stalls.  And, indeed,
-measurement bears this out: instead of taking over 600 milliseconds per
-call to grub_video_fb_create_render_target_from_pointer (I think it was
-actually 630 or so, though I neglected to write that down), GRUB now
-takes about 160 milliseconds per call.  Much better!
+It's also probably in the wrong place in the tree; I imagine EFI drivers
+would want to do much the same thing, for example - and my patch has far
+too many magic constants.  I did at least take care to disable any MTRR
+added by GRUB before starting the target kernel; who knows what effects
+that might have, especially on multiprocessor systems (although Linux
+does work around out-of-sync MTRRs across CPUs).
 
-The optimised memset is LGPLv2.1 or later, and I've preserved that
-notice, but as far as I know this should be fine for use in GRUB; it can
-be upgraded to LGPLv3, and that's just GPLv3 with some additional
-permissions.  It's already assigned to the FSF due to being in glibc.
+Still, I'd like to know whether this is of general enough interest to
+merit polishing it up and maybe offering it as some kind of configurable
+option.  I do think that this is a BIOS bug, but it seems to be a not
+uncommon one and it does have a pretty noticeable effect on GRUB's video
+performance.
 
-2010-06-23  Colin Watson  <cjwatson@ubuntu.com>
-
-        * conf/any-emu.rmk (kernel_img_SOURCES): Add kern/string.c.
-        * conf/common.rmk (grub_mkdevicemap_SOURCES): Likewise.
-	(grub_probe_SOURCES): Likewise.
-	(grub_fstest_SOURCES): Likewise.
-	(grub_script_check_SOURCES): Likewise.
-	(grub_editenv_SOURCES): Likewise.
-	* conf/mips-qemu-mips.rmk (kernel_img_SOURCES): Likewise.
-	* conf/mips-yeeloong.rmk (kernel_img_SOURCES): Likewise.
-	* conf/powerpc-ieee1275.rmk (kernel_img_SOURCES): Likewise.
-	* conf/sparc64-ieee1275.rmk (kernel_img_SOURCES): Likewise.
-	(grub_setup_SOURCES): Likewise.
-	* conf/tests.rmk (example_unit_test_SOURCES): Likewise.
-
-	* conf/i386-coreboot.rmk (kernel_img_SOURCES): Add
-	kern/i386/string.c.
-	* conf/i386-ieee1275.rmk (kernel_img_SOURCES): Likewise.
-	* conf/i386-multiboot.rmk (kernel_img_SOURCES): Likewise.
-	* conf/i386-pc.rmk (kernel_img_SOURCES): Likewise.
-	(grub_setup_SOURCES): Likewise.
-	* conf/i386-qemu.rmk (kernel_img_SOURCES): Likewise.
-	* conf/x86-efi.rmk (kernel_img_SOURCES): Likewise.
-
-	* kern/i386/string.c: New file.
-	* kern/misc.c (grub_memset): Move to ...
-	* kern/string.c (grub_memset): ... here.
-	* kern/misc.c (memset): Move to ...
-	* kern/string.c (memset): ... here.
-
-=== modified file 'conf/any-emu.rmk'
---- conf/any-emu.rmk	2010-06-11 20:31:16 +0000
-+++ conf/any-emu.rmk	2010-06-23 16:55:35 +0000
-@@ -6,7 +6,7 @@ kernel_img_SOURCES = kern/device.c kern/
- 	kern/err.c kern/list.c kern/command.c		\
- 	kern/corecmd.c kern/file.c kern/fs.c kern/main.c kern/misc.c	\
- 	kern/parser.c kern/partition.c kern/term.c			\
--	kern/rescue_reader.c kern/rescue_parser.c			\
-+	kern/rescue_reader.c kern/rescue_parser.c kern/string.c		\
- 									\
- 	kern/emu/main.c kern/emu/mm.c kern/emu/misc.c			\
- 	kern/emu/getroot.c kern/emu/time.c kern/emu/hostdisk.c		\
-
-=== modified file 'conf/common.rmk'
---- conf/common.rmk	2010-06-21 15:04:30 +0000
-+++ conf/common.rmk	2010-06-23 21:04:23 +0000
-@@ -7,7 +7,8 @@ sbin_UTILITIES += grub-mkdevicemap
- grub_mkdevicemap_SOURCES = gnulib/progname.c util/grub-mkdevicemap.c \
- 	util/deviceiter.c \
- 	util/misc.c kern/emu/misc.c \
--	kern/env.c kern/err.c kern/list.c kern/misc.c kern/emu/mm.c
-+	kern/env.c kern/err.c kern/list.c kern/misc.c kern/string.c \
-+	kern/emu/mm.c
+diff -Nur -x '*.orig' -x '*~' grub2-1.98/video/i386/pc/vbe.c grub2-1.98.new/video/i386/pc/vbe.c
+--- grub2-1.98/video/i386/pc/vbe.c	2010-06-24 21:52:06.000000000 +0000
++++ grub2-1.98.new/video/i386/pc/vbe.c	2010-06-24 22:12:05.000000000 +0000
+@@ -28,6 +28,7 @@
+ #include <grub/misc.h>
+ #include <grub/mm.h>
+ #include <grub/video.h>
++#include <grub/cpu/tsc.h>
  
- ifeq ($(target_cpu)-$(platform), sparc64-ieee1275)
- grub_mkdevicemap_SOURCES += util/ieee1275/ofpath.c util/ieee1275/devicemap.c
-@@ -27,7 +28,7 @@ util/grub-probe.c_DEPENDENCIES = grub_pr
- grub_probe_SOURCES = gnulib/progname.c util/grub-probe.c	\
- 	kern/emu/hostdisk.c util/misc.c kern/emu/misc.c kern/emu/getroot.c kern/emu/mm.c	\
- 	kern/device.c kern/disk.c kern/err.c kern/misc.c	\
--	kern/partition.c kern/file.c kern/list.c	\
-+	kern/partition.c kern/file.c kern/list.c kern/string.c	\
- 	\
- 	fs/affs.c fs/cpio.c fs/fat.c fs/ext2.c fs/hfs.c		\
- 	fs/hfsplus.c fs/iso9660.c fs/udf.c fs/jfs.c fs/minix.c	\
-@@ -49,6 +50,7 @@ util/grub-fstest.c_DEPENDENCIES = grub_f
- grub_fstest_SOURCES = gnulib/progname.c util/grub-fstest.c kern/emu/hostfs.c \
- 	util/misc.c kern/emu/misc.c kern/emu/mm.c 	\
- 	kern/file.c kern/device.c kern/disk.c kern/err.c kern/misc.c	\
-+	kern/string.c							\
- 	disk/host.c disk/loopback.c kern/list.c kern/command.c		\
- 	lib/arg.c commands/extcmd.c normal/datetime.c normal/misc.c	\
- 	lib/hexdump.c lib/crc.c commands/blocklist.c commands/ls.c 	\
-@@ -92,7 +94,7 @@ grub_script_check_SOURCES = gnulib/progn
- 	util/grub-script-check.c util/misc.c kern/emu/misc.c kern/emu/mm.c \
- 	script/main.c script/script.c script/function.c script/lexer.c \
- 	kern/err.c kern/list.c \
--	kern/misc.c kern/env.c grub_script.tab.c \
-+	kern/misc.c kern/env.c kern/string.c grub_script.tab.c \
- 	grub_script.yy.c
- grub_script_check_CFLAGS = $(GNULIB_UTIL_CFLAGS)
- grub_script_check_DEPENDENCIES = grub_script.tab.h
-@@ -160,7 +162,7 @@ DISTCLEANFILES += grub_fstest_init.c
+ static int vbe_detected = -1;
  
- # for grub-editenv
- bin_UTILITIES += grub-editenv
--grub_editenv_SOURCES = gnulib/progname.c util/grub-editenv.c lib/envblk.c util/misc.c kern/emu/misc.c kern/emu/mm.c kern/misc.c kern/err.c
-+grub_editenv_SOURCES = gnulib/progname.c util/grub-editenv.c lib/envblk.c util/misc.c kern/emu/misc.c kern/emu/mm.c kern/misc.c kern/err.c kern/string.c
- CLEANFILES += grub-editenv
+@@ -48,6 +49,7 @@
+   grub_uint32_t active_vbe_mode;
+   grub_uint8_t *ptr;
+   int index_color_mode;
++  int mtrr;
  
- # Needed for genmk.rb to work
-
-=== modified file 'conf/i386-coreboot.rmk'
---- conf/i386-coreboot.rmk	2010-06-11 20:31:16 +0000
-+++ conf/i386-coreboot.rmk	2010-06-23 16:58:20 +0000
-@@ -16,7 +16,7 @@ kernel_img_SOURCES = kern/i386/coreboot/
- 	kern/rescue_parser.c kern/rescue_reader.c \
- 	kern/time.c kern/list.c  kern/command.c kern/corecmd.c \
- 	kern/$(target_cpu)/dl.c kern/parser.c kern/partition.c \
--	kern/i386/tsc.c kern/i386/pit.c \
-+	kern/i386/tsc.c kern/i386/pit.c kern/i386/string.c \
- 	kern/generic/rtc_get_time_ms.c \
- 	kern/generic/millisleep.c \
- 	kern/env.c \
-
-=== modified file 'conf/i386-ieee1275.rmk'
---- conf/i386-ieee1275.rmk	2010-06-11 20:31:16 +0000
-+++ conf/i386-ieee1275.rmk	2010-06-23 16:58:48 +0000
-@@ -19,6 +19,7 @@ kernel_img_SOURCES = kern/i386/ieee1275/
- 	kern/$(target_cpu)/dl.c kern/parser.c kern/partition.c \
- 	kern/env.c \
- 	kern/time.c kern/list.c  kern/command.c kern/corecmd.c \
-+	kern/i386/string.c \
- 	kern/generic/millisleep.c \
- 	kern/ieee1275/ieee1275.c \
- 	term/ieee1275/ofconsole.c \
-
-=== modified file 'conf/i386-multiboot.rmk'
---- conf/i386-multiboot.rmk	2010-05-01 12:06:53 +0000
-+++ conf/i386-multiboot.rmk	2010-06-23 16:58:56 +0000
-@@ -18,7 +18,7 @@ kernel_img_SOURCES = kern/i386/coreboot/
- 	kern/rescue_parser.c kern/rescue_reader.c \
- 	kern/time.c kern/list.c kern/handler.c kern/command.c kern/corecmd.c \
- 	kern/$(target_cpu)/dl.c kern/parser.c kern/partition.c \
--	kern/i386/tsc.c kern/i386/pit.c \
-+	kern/i386/tsc.c kern/i386/pit.c kern/i386/string.c \
- 	kern/generic/rtc_get_time_ms.c \
- 	kern/generic/millisleep.c \
- 	kern/env.c \
-
-=== modified file 'conf/i386-pc.rmk'
---- conf/i386-pc.rmk	2010-06-12 11:17:28 +0000
-+++ conf/i386-pc.rmk	2010-06-23 21:04:23 +0000
-@@ -46,7 +46,7 @@ kernel_img_SOURCES = kern/i386/pc/startu
- 	kern/time.c kern/list.c kern/command.c kern/corecmd.c \
- 	kern/$(target_cpu)/dl.c kern/i386/pc/init.c kern/i386/pc/mmap.c \
- 	kern/parser.c kern/partition.c \
--	kern/i386/tsc.c kern/i386/pit.c \
-+	kern/i386/tsc.c kern/i386/pit.c kern/i386/string.c \
- 	kern/generic/rtc_get_time_ms.c \
- 	kern/generic/millisleep.c \
- 	kern/env.c \
-@@ -66,7 +66,7 @@ util/i386/pc/grub-setup.c_DEPENDENCIES =
- grub_setup_SOURCES = gnulib/progname.c util/i386/pc/grub-setup.c	\
- 	util/misc.c kern/emu/misc.c kern/emu/getroot.c			\
- 	kern/emu/hostdisk.c kern/device.c kern/disk.c kern/err.c	\
--	kern/misc.c kern/partition.c kern/file.c			\
-+	kern/misc.c kern/partition.c kern/file.c kern/i386/string.c	\
- 	kern/emu/mm.c kern/fs.c kern/env.c kern/list.c fs/fshelp.c	\
- 									\
- 	fs/affs.c fs/cpio.c fs/ext2.c fs/fat.c fs/hfs.c			\
-
-=== modified file 'conf/i386-qemu.rmk'
---- conf/i386-qemu.rmk	2010-06-11 20:31:16 +0000
-+++ conf/i386-qemu.rmk	2010-06-23 16:59:14 +0000
-@@ -25,7 +25,7 @@ kernel_img_SOURCES = kern/i386/qemu/star
- 	kern/rescue_parser.c kern/rescue_reader.c \
- 	kern/time.c kern/list.c  kern/command.c kern/corecmd.c \
- 	kern/$(target_cpu)/dl.c kern/parser.c kern/partition.c \
--	kern/i386/tsc.c kern/i386/pit.c \
-+	kern/i386/tsc.c kern/i386/pit.c kern/i386/string.c \
- 	kern/generic/rtc_get_time_ms.c \
- 	kern/generic/millisleep.c \
- 	kern/env.c \
-
-=== modified file 'conf/mips-qemu-mips.rmk'
---- conf/mips-qemu-mips.rmk	2010-06-11 20:31:16 +0000
-+++ conf/mips-qemu-mips.rmk	2010-06-23 16:59:28 +0000
-@@ -11,7 +11,7 @@ kernel_img_SOURCES = kern/$(target_cpu)/
- 	kern/$(target_cpu)/$(target_machine)/init.c 		\
- 	kern/disk.c kern/dl.c kern/err.c kern/file.c kern/fs.c 		\
- 	kern/misc.c kern/mm.c kern/term.c 	\
--	kern/rescue_parser.c kern/rescue_reader.c \
-+	kern/rescue_parser.c kern/rescue_reader.c kern/string.c \
- 	kern/list.c  kern/command.c kern/corecmd.c	\
- 	kern/parser.c kern/partition.c kern/env.c kern/$(target_cpu)/dl.c 	\
- 	kern/generic/millisleep.c kern/generic/rtc_get_time_ms.c kern/time.c    \
-
-=== modified file 'conf/mips-yeeloong.rmk'
---- conf/mips-yeeloong.rmk	2010-06-11 20:31:16 +0000
-+++ conf/mips-yeeloong.rmk	2010-06-23 16:59:37 +0000
-@@ -15,7 +15,7 @@ kernel_img_SOURCES = kern/$(target_cpu)/
- 	kern/$(target_cpu)/$(target_machine)/init.c 		\
- 	kern/disk.c kern/dl.c kern/err.c kern/file.c kern/fs.c 		\
- 	kern/misc.c kern/mm.c kern/term.c 	\
--	kern/rescue_parser.c kern/rescue_reader.c \
-+	kern/rescue_parser.c kern/rescue_reader.c kern/string.c \
- 	kern/list.c  kern/command.c kern/corecmd.c	\
- 	kern/parser.c kern/partition.c kern/env.c kern/$(target_cpu)/dl.c 	\
- 	kern/generic/millisleep.c kern/generic/rtc_get_time_ms.c kern/time.c    \
-
-=== modified file 'conf/powerpc-ieee1275.rmk'
---- conf/powerpc-ieee1275.rmk	2010-06-11 20:31:16 +0000
-+++ conf/powerpc-ieee1275.rmk	2010-06-23 16:59:58 +0000
-@@ -12,7 +12,7 @@ kernel_img_SOURCES = kern/powerpc/ieee12
- 	kern/ieee1275/ieee1275.c kern/main.c kern/device.c 		\
- 	kern/disk.c kern/dl.c kern/err.c kern/file.c kern/fs.c 		\
- 	kern/misc.c kern/mm.c kern/term.c 	\
--	kern/rescue_parser.c kern/rescue_reader.c \
-+	kern/rescue_parser.c kern/rescue_reader.c kern/string.c \
- 	kern/list.c  kern/command.c kern/corecmd.c	\
- 	kern/ieee1275/init.c 						\
- 	kern/ieee1275/mmap.c						\
-
-=== modified file 'conf/sparc64-ieee1275.rmk'
---- conf/sparc64-ieee1275.rmk	2010-06-11 20:31:16 +0000
-+++ conf/sparc64-ieee1275.rmk	2010-06-23 17:00:18 +0000
-@@ -25,7 +25,7 @@ kernel_img_SOURCES = kern/sparc64/ieee12
- 	kern/ieee1275/ieee1275.c kern/main.c kern/device.c		\
- 	kern/disk.c kern/dl.c kern/err.c kern/file.c kern/fs.c		\
- 	kern/misc.c kern/mm.c kern/term.c			\
--	kern/rescue_parser.c kern/rescue_reader.c \
-+	kern/rescue_parser.c kern/rescue_reader.c kern/string.c \
- 	kern/list.c  kern/command.c kern/corecmd.c	\
- 	kern/sparc64/ieee1275/ieee1275.c 				\
- 	kern/sparc64/ieee1275/init.c 					\
-@@ -48,7 +48,7 @@ util/sparc64/ieee1275/grub-setup.c_DEPEN
- grub_setup_SOURCES = util/sparc64/ieee1275/grub-setup.c			\
- 	util/ieee1275/ofpath.c util/misc.c kern/emu/hostdisk.c		\
- 	kern/emu/misc.c kern/emu/getroot.c kern/emu/mm.c kern/device.c	\
--	kern/disk.c kern/err.c kern/misc.c 				\
-+	kern/disk.c kern/err.c kern/misc.c kern/string.c 		\
- 	kern/partition.c kern/file.c kern/fs.c kern/env.c kern/list.c	\
- 	fs/fshelp.c							\
- 									\
-
-=== modified file 'conf/tests.rmk'
---- conf/tests.rmk	2010-04-30 08:20:41 +0000
-+++ conf/tests.rmk	2010-06-23 17:00:25 +0000
-@@ -21,7 +21,7 @@ functional_test_mod_LDFLAGS = $(COMMON_L
+   char *offscreen_buffer;
  
- # Rules for unit tests
- check_UTILITIES += example_unit_test
--example_unit_test_SOURCES = tests/example_unit_test.c kern/list.c kern/misc.c tests/lib/test.c tests/lib/unit_test.c
-+example_unit_test_SOURCES = tests/example_unit_test.c kern/list.c kern/misc.c kern/string.c tests/lib/test.c tests/lib/unit_test.c
- example_unit_test_CFLAGS  = -Wno-format
- 
- # Rules for functional tests
-
-=== modified file 'conf/x86-efi.rmk'
---- conf/x86-efi.rmk	2010-06-12 11:17:28 +0000
-+++ conf/x86-efi.rmk	2010-06-23 21:04:23 +0000
-@@ -26,7 +26,7 @@ kernel_img_SOURCES = kern/$(target_cpu)/
- 	kern/env.c symlist.c kern/efi/efi.c kern/efi/init.c kern/efi/mm.c \
- 	term/efi/console.c disk/efi/efidisk.c \
- 	kern/time.c kern/list.c  kern/command.c kern/corecmd.c \
--	kern/i386/tsc.c kern/i386/pit.c \
-+	kern/i386/tsc.c kern/i386/pit.c kern/i386/string.c \
- 	kern/generic/rtc_get_time_ms.c \
- 	kern/generic/millisleep.c
- ifeq ($(target_cpu),x86_64)
-
-=== added file 'kern/i386/string.c'
---- kern/i386/string.c	1970-01-01 00:00:00 +0000
-+++ kern/i386/string.c	2010-06-23 17:03:10 +0000
-@@ -0,0 +1,96 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2002,2003,2004,2005,2006,2007,2008,2009,2010  Free Software Foundation, Inc.
-+ *
-+ *  This optimised memset implementation originates in GNU libc.  Its
-+ *  copyright and licensing information follow.
-+ *
-+ *  Set a block of memory to some byte value.
-+ *  For Intel 80x86, x>=3.
-+ *  Copyright (C) 1991,1992,1993,1997,1998,2003, 2005 Free Software Foundation, Inc.
-+ *  This file is part of the GNU C Library.
-+ *  Contributed by Torbjorn Granlund (tege@sics.se).
-+ *
-+ *  The GNU C Library is free software; you can redistribute it and/or
-+ *  modify it under the terms of the GNU Lesser General Public
-+ *  License as published by the Free Software Foundation; either
-+ *  version 2.1 of the License, or (at your option) any later version.
-+ *
-+ *  The GNU C Library is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
-+ *  Lesser General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU Lesser General Public
-+ *  License along with the GNU C Library; if not, write to the Free
-+ *  Software Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA
-+ *  02111-1307 USA.
-+ */
-+
-+#include <grub/misc.h>
-+
-+#define OPSIZ (sizeof (unsigned long int))
-+
-+void *
-+grub_memset (void *dstpp, int c, grub_size_t len)
-+{
-+  int d0;
-+  unsigned long int dstp = (unsigned long int) dstpp;
-+
-+  /* This explicit register allocation
-+     improves code very much indeed.  */
-+  register unsigned long int x asm("ax");
-+
-+  x = (unsigned char) c;
-+
-+  /* Clear the direction flag, so filling will move forward.  */
-+  asm volatile("cld");
-+
-+  /* This threshold value is optimal.  */
-+  if (len >= 12)
-+    {
-+      /* Fill X with four copies of the char we want to fill with.  */
-+      x |= (x << 8);
-+      x |= (x << 16);
-+
-+      /* Adjust LEN for the bytes handled in the first loop.  */
-+      len -= (-dstp) % OPSIZ;
-+
-+      /* There are at least some bytes to set.
-+         No need to test for LEN == 0 in this alignment loop.  */
-+
-+      /* Fill bytes until DSTP is aligned on a longword boundary.  */
-+      asm volatile("rep\n"
-+                   "stosb" /* %0, %2, %3 */ :
-+                   "=D" (dstp), "=c" (d0) :
-+                   "0" (dstp), "1" ((-dstp) % OPSIZ), "a" (x) :
-+                   "memory");
-+
-+      /* Fill longwords.  */
-+      asm volatile("rep\n"
-+                   "stosl" /* %0, %2, %3 */ :
-+                   "=D" (dstp), "=c" (d0) :
-+                   "0" (dstp), "1" (len / OPSIZ), "a" (x) :
-+                   "memory");
-+      len %= OPSIZ;
-+    }
-+
-+  /* Write the last few bytes.  */
-+  asm volatile("rep\n"
-+               "stosb" /* %0, %2, %3 */ :
-+               "=D" (dstp), "=c" (d0) :
-+               "0" (dstp), "1" (len), "a" (x) :
-+               "memory");
-+
-+  return dstpp;
-+}
-+
-+#ifndef APPLE_CC
-+void *memset (void *s, int c, grub_size_t n)
-+  __attribute__ ((alias ("grub_memset")));
-+#else
-+void *memset (void *s, int c, grub_size_t n)
-+{
-+  return grub_memset (s, c, n);
-+}
-+#endif
-
-=== modified file 'kern/misc.c'
---- kern/misc.c	2010-05-28 13:48:45 +0000
-+++ kern/misc.c	2010-06-23 17:01:49 +0000
-@@ -506,26 +506,6 @@ grub_strndup (const char *s, grub_size_t
-   return p;
+@@ -124,6 +126,157 @@
+   return GRUB_ERR_NONE;
  }
  
--void *
--grub_memset (void *s, int c, grub_size_t n)
--{
--  unsigned char *p = (unsigned char *) s;
--
--  while (n--)
--    *p++ = (unsigned char) c;
--
--  return s;
--}
--#ifndef APPLE_CC
--void *memset (void *s, int c, grub_size_t n)
--  __attribute__ ((alias ("grub_memset")));
--#else
--void *memset (void *s, int c, grub_size_t n)
--{
--  return grub_memset (s, c, n);
--}
--#endif
--
- grub_size_t
- grub_strlen (const char *s)
- {
-
-=== added file 'kern/string.c'
---- kern/string.c	1970-01-01 00:00:00 +0000
-+++ kern/string.c	2010-06-23 17:01:42 +0000
-@@ -0,0 +1,42 @@
-+/* string.c - definitions of string functions with architecture-specific
-+   optimisations */
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 1999,2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010  Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
++#define cpuid(num,a,b,c,d) \
++  asm volatile ("xchgl %%ebx, %1; cpuid; xchgl %%ebx, %1" \
++                : "=a" (a), "=r" (b), "=c" (c), "=d" (d)  \
++                : "0" (num))
 +
-+#include <grub/misc.h>
++#define rdmsr(num,a,d) \
++  asm volatile ("rdmsr" : "=a" (a), "=d" (d) : "c" (num))
 +
-+void *
-+grub_memset (void *s, int c, grub_size_t n)
++#define wrmsr(num,lo,hi) \
++  asm volatile ("wrmsr" : : "c" (num), "a" (lo), "d" (hi) : "memory")
++
++#define mtrr_base(reg) (0x200 + (reg) * 2)
++#define mtrr_mask(reg) (0x200 + (reg) * 2 + 1)
++
++/* Try to set up a variable-range write-combining MTRR for a memory region.
++   This is best-effort; if it seems too hard, we just accept the performance
++   degradation rather than risking undefined behaviour.  It is intended
++   exclusively to work around BIOS bugs, as the BIOS should already be
++   setting up a suitable MTRR.  */
++static void
++grub_vbe_enable_mtrr (grub_uint8_t *base, grub_size_t size)
 +{
-+  unsigned char *p = (unsigned char *) s;
++  grub_uint32_t eax, ebx, ecx, edx;
++  grub_uint32_t features;
++  grub_uint32_t mtrrcap;
++  int var_mtrrs;
++  grub_uint32_t max_extended_cpuid;
++  grub_uint32_t maxphyaddr;
++  grub_uint64_t fb_base, fb_size;
++  grub_uint64_t size_bits, fb_mask;
++  grub_uint32_t bits_lo, bits_hi;
++  grub_uint64_t bits;
++  int i, first_unused = -1;
++  grub_uint32_t base_lo, base_hi, mask_lo, mask_hi;
 +
-+  while (n--)
-+    *p++ = (unsigned char) c;
++  fb_base = (grub_uint64_t) (grub_size_t) base;
++  fb_size = (grub_uint64_t) size;
 +
-+  return s;
++  /* Check that fb_base and fb_size can be represented using a single
++     MTRR.  */
++
++  if (fb_base < (1 << 20))
++    return; /* under 1MB, so covered by fixed-range MTRRs */
++  if (fb_base >= (1LL << 36))
++    return; /* over 36 bits, so out of range */
++  if (fb_size < (1 << 12))
++    return; /* variable-range MTRRs must cover at least 4KB */
++
++  size_bits = fb_size;
++  while (size_bits > 1)
++    size_bits >>= 1;
++  if (size_bits != 1)
++    return; /* not a power of two */
++
++  if (fb_base & (fb_size - 1))
++    return; /* not aligned on size boundary */
++
++  fb_mask = ~(fb_size - 1);
++
++  /* Check CPU capabilities.  */
++
++  if (! grub_cpu_is_cpuid_supported ())
++    return;
++
++  cpuid (1, eax, ebx, ecx, edx);
++  features = edx;
++  if (! (features & 0x00001000)) /* MTRR */
++    return;
++
++  rdmsr (0xFE, eax, edx);
++  mtrrcap = eax;
++  if (! (mtrrcap & 0x00000400)) /* write-combining */
++    return;
++  var_mtrrs = (mtrrcap & 0xFF);
++
++  cpuid (0x80000000, eax, ebx, ecx, edx);
++  max_extended_cpuid = eax;
++  if (max_extended_cpuid >= 0x80000008)
++    {
++      cpuid (0x80000008, eax, ebx, ecx, edx);
++      maxphyaddr = (eax & 0xFF);
++    }
++  else
++    maxphyaddr = 36;
++  bits_lo = 0xFFFFF000; /* assume maxphyaddr >= 36 */
++  bits_hi = (1 << (maxphyaddr - 32)) - 1;
++  bits = bits_lo | ((grub_uint64_t) bits_hi << 32);
++
++  /* Check whether an MTRR already covers this region.  If not, take an
++     unused one if possible.  */
++  for (i = 0; i < var_mtrrs; i++)
++    {
++      rdmsr (mtrr_mask (i), eax, edx);
++      mask_lo = eax;
++      mask_hi = edx;
++      if (mask_lo & 0x800) /* valid */
++	{
++	  grub_uint64_t real_base, real_mask;
++
++	  rdmsr (mtrr_base (i), eax, edx);
++	  base_lo = eax;
++	  base_hi = edx;
++
++	  real_base = ((grub_uint64_t) (base_hi & bits_hi) << 32) |
++		      (base_lo & bits_lo);
++	  real_mask = ((grub_uint64_t) (mask_hi & bits_hi) << 32) |
++		       (mask_lo & bits_lo);
++	  if (real_base < (fb_base + fb_size) &&
++	      real_base + (~real_mask & bits) >= fb_base)
++	    return; /* existing MTRR overlaps this region */
++	}
++      else if (first_unused < 0)
++	first_unused = i;
++    }
++
++  if (first_unused < 0)
++    return; /* all MTRRs in use */
++
++  /* Set up the first unused MTRR we found.  */
++  rdmsr (mtrr_base (first_unused), eax, edx);
++  base_lo = eax;
++  base_hi = edx;
++  rdmsr (mtrr_mask (first_unused), eax, edx);
++  mask_lo = eax;
++  mask_hi = edx;
++
++  base_lo = (base_lo & ~bits_lo & ~0xFF) |
++	    (fb_base & bits_lo) | 0x01 /* WC */;
++  base_hi = (base_hi & ~bits_hi) | ((fb_base >> 32) & bits_hi);
++  wrmsr (mtrr_base (first_unused), base_lo, base_hi);
++  mask_lo = (mask_lo & ~bits_lo) | (fb_mask & bits_lo) | 0x800 /* valid */;
++  mask_hi = (mask_hi & ~bits_hi) | ((fb_mask >> 32) & bits_hi);
++  wrmsr (mtrr_mask (first_unused), mask_lo, mask_hi);
++
++  framebuffer.mtrr = first_unused;
 +}
 +
-+#ifndef APPLE_CC
-+void *memset (void *s, int c, grub_size_t n)
-+  __attribute__ ((alias ("grub_memset")));
-+#else
-+void *memset (void *s, int c, grub_size_t n)
++static void
++grub_vbe_disable_mtrr (int mtrr)
 +{
-+  return grub_memset (s, c, n);
++  grub_uint32_t eax, edx;
++  grub_uint32_t mask_lo, mask_hi;
++
++  rdmsr (mtrr_mask (mtrr), eax, edx);
++  mask_lo = eax;
++  mask_hi = edx;
++
++  mask_lo &= ~0x800 /* valid */;
++  wrmsr (mtrr_mask (mtrr), mask_lo, mask_hi);
 +}
-+#endif
++
+ grub_err_t
+ grub_vbe_set_video_mode (grub_uint32_t vbe_mode,
+ 			 struct grub_vbe_mode_info_block *vbe_mode_info)
+@@ -355,6 +508,7 @@
+ 
+   /* Reset frame buffer.  */
+   grub_memset (&framebuffer, 0, sizeof(framebuffer));
++  framebuffer.mtrr = -1;
+ 
+   return grub_video_fb_init ();
+ }
+@@ -378,6 +532,11 @@
+ 
+   err = grub_video_fb_fini ();
+   grub_free (framebuffer.offscreen_buffer);
++  if (framebuffer.mtrr >= 0)
++    {
++      grub_vbe_disable_mtrr (framebuffer.mtrr);
++      framebuffer.mtrr = -1;
++    }
+   return err;
+ }
+ 
+@@ -684,6 +843,9 @@
+ 
+       framebuffer.mode_info.blit_format = grub_video_get_blit_format (&framebuffer.mode_info);
+ 
++      grub_vbe_enable_mtrr (framebuffer.ptr,
++			    controller_info.total_memory << 16);
++
+       /* Set up double buffering and targets.  */
+       err = double_buffering_init (mode_type, mode_mask);
+       if (err)
+@@ -774,6 +936,11 @@
+ 
+   grub_video_fb_fini ();
+   grub_free (framebuffer.offscreen_buffer);
++  if (framebuffer.mtrr >= 0)
++    {
++      grub_vbe_disable_mtrr (framebuffer.mtrr);
++      framebuffer.mtrr = -1;
++    }
+ 
+   return GRUB_ERR_NONE;
+ }
 
 Thanks,
 
