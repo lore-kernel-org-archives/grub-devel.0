@@ -1,54 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OSEqP-0004zt-Fz
-	for mharc-grub-devel@gnu.org; Fri, 25 Jun 2010 15:45:45 -0400
-Received: from [140.186.70.92] (port=44957 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OSEqJ-0004wO-UC
-	for grub-devel@gnu.org; Fri, 25 Jun 2010 15:45:41 -0400
+	id 1OSGRi-0007KJ-5M
+	for mharc-grub-devel@gnu.org; Fri, 25 Jun 2010 17:28:22 -0400
+Received: from [140.186.70.92] (port=54369 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OSGRd-0007Il-P9
+	for grub-devel@gnu.org; Fri, 25 Jun 2010 17:28:19 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1OSEqI-0006OY-JV
-	for grub-devel@gnu.org; Fri, 25 Jun 2010 15:45:39 -0400
-Received: from mail-fx0-f41.google.com ([209.85.161.41]:57361)
-	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1OSEqI-0006OU-FE
-	for grub-devel@gnu.org; Fri, 25 Jun 2010 15:45:38 -0400
-Received: by fxm17 with SMTP id 17so244480fxm.0
-	for <grub-devel@gnu.org>; Fri, 25 Jun 2010 12:45:37 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:x-enigmail-version:content-type;
-	bh=VMgaMIIaLiyrMQl4wHDzsu3ypkRy+I8WjByG2zLg/MI=;
-	b=SWZFXIR5ASRFXQezm0vU6d4u8KTLLVv9PmjYw0lJoRPWwjBD8isTHOZQopZS73oUrx
-	FwF3WjxQW4IliE4AoDw05SLhuBD2kCBnIBXJZNniziGknGC/wB9oIp49qPPj+OQbTay5
-	Rwhm8rW9B8y8OWSw9a5Wc2kJ9wqhWK0hYfXmo=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=LgCfzFWARlIUoUZ1gfa8FUvCVNE1q8a/aeP24aN+55nqWj6fuhuU5iHk/+2Bq7RMnx
-	QhkrX3PVEW0XGG8LAq5Q37HRkTwGzGNARgQ5Xk3mF0rEPBqX8+Wr5aGFHccoRki+aUxz
-	epnQJaIYnZyO5I+xlGxhcLM6XgjTYbI7bw+g0=
-Received: by 10.87.74.17 with SMTP id b17mr1831136fgl.59.1277495137542;
-	Fri, 25 Jun 2010 12:45:37 -0700 (PDT)
-Received: from debian.bg45.phnet ([81.62.156.217])
-	by mx.google.com with ESMTPS id d8sm338370fga.18.2010.06.25.12.45.36
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Fri, 25 Jun 2010 12:45:37 -0700 (PDT)
-Message-ID: <4C250757.9030207@gmail.com>
-Date: Fri, 25 Jun 2010 21:45:27 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.1.9) Gecko/20100515 Icedove/3.0.4
-MIME-Version: 1.0
+	(envelope-from <josh@joshtriplett.org>) id 1OSGRY-0004rE-Jn
+	for grub-devel@gnu.org; Fri, 25 Jun 2010 17:28:17 -0400
+Received: from relay1-d.mail.gandi.net ([217.70.183.193]:54327
+	helo=mrelay1-d.mgt.gandi.net) by eggs.gnu.org with esmtp (Exim 4.69)
+	(envelope-from <josh@joshtriplett.org>) id 1OSGRY-0004qx-9H
+	for grub-devel@gnu.org; Fri, 25 Jun 2010 17:28:12 -0400
+X-Originating-IP: 217.70.178.38
+Received: from mfilter4-v.gandi.net (mfilter4-v.gandi.net [217.70.178.38])
+	by mrelay1-d.mgt.gandi.net (Postfix) with ESMTP id 28E262552FA;
+	Fri, 25 Jun 2010 23:28:10 +0200 (CEST)
+X-Virus-Scanned: Debian amavisd-new at mfilter4-v.gandi.net
+Received: from mrelay1-d.mgt.gandi.net ([217.70.183.193])
+	by mfilter4-v.gandi.net (mfilter4-v.gandi.net [217.70.178.38])
+	(amavisd-new, port 10024)
+	with ESMTP id BCtugsAGaMQU; Fri, 25 Jun 2010 23:28:09 +0200 (CEST)
+X-Originating-IP: 74.107.143.84
+Received: from feather (pool-74-107-143-84.ptldor.fios.verizon.net
+	[74.107.143.84]) (Authenticated sender: josh@joshtriplett.org)
+	by mrelay1-d.mgt.gandi.net (Postfix) with ESMTPSA id 475B82552F9;
+	Fri, 25 Jun 2010 23:28:05 +0200 (CEST)
+Date: Fri, 25 Jun 2010 14:28:01 -0700
+From: Josh Triplett <josh@joshtriplett.org>
 To: grub-devel@gnu.org
-References: <1277025782.4952.6.camel@pracovna>
-In-Reply-To: <1277025782.4952.6.camel@pracovna>
-X-Enigmail-Version: 1.0.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig924CC2BEF649759471BDDC7B"
+Message-ID: <20100625212757.GA25312@feather>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/1.5.20 (2009-06-14)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [Patch] USB UHCI portstatus correction
+Cc: 584846@bugs.debian.org
+Subject: [PATCH] grub2 int15 hook for e820/e801 does not return CF
+ correctly; makes recent Linux detect only 64MB (via BIOS-88)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,59 +49,94 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 25 Jun 2010 19:45:41 -0000
+X-List-Received-Date: Fri, 25 Jun 2010 21:28:19 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig924CC2BEF649759471BDDC7B
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+As I originally reported in http://bugs.debian.org/584846 , and later
+tracked down, grub2's int15 hook, used to augment functions e820/e801/88
+for additional reserved memory (such as for drivemap), fails to return
+its error status correctly, causing recent Linux (and possibly other
+OSes) to detect only 64MB via BIOS-88, ignoring e820 and e801.
 
-On 06/20/2010 11:23 AM, Ale=C5=A1 Nesrsta wrote:
-> Hi,
->
-> I found some mistake in uhci.c in grub_uhci_portstatus when enable=3D0.=
+This occurs because the interrupt must return a status in CF, but after
+using clc or stc to clear or set CF, it calls iret, which restores the
+flags from the stack.  Since recent Linux has CF set when it calls
+int15, CF remains set when the interrupt returns, indicating an error.
+Linux's detect_memory_e820 and detect_memory_e801 functions thus cannot
+retrieve any memory map, and Linux must fall back to function 88, which
+cannot return more than 64MB.
 
-> There is proposal of correction.
->
-> Without correction portstatus reported false timeout when enable=3D0
-> because it is waiting for reset to be done but none is performed...
->
->  =20
-This patch seems to change much more that you say. In particular
-enable=3D0 is a request to disable port and you seem to always enable it.=
+To reproduce this problem, just use the "drivemap" command and then boot
+a recent Linux kernel (git commit
+c549e71d073a6e9a4847497344db28a784061455 or newer, meaning v2.6.30-rc1
+or newer).  In my case, I booted a USB drive with grub2 on it, used
+"drivemap -s (hd1) (hd0)", then chainloaded the hard drive.
 
-This is likely to break other code.
-> Best regards
-> Ales
->  =20
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->  =20
+The following patch against latest bzr fixes this problem.  (Thanks to
+H. Peter Anvin for noticing a bug in my original patch and suggesting a
+fix.)  With this patch, Linux's memory detection can use e820 again, and
+detect all memory.
+
+=== modified file 'mmap/i386/pc/mmap_helper.S'
+--- mmap/i386/pc/mmap_helper.S	2010-03-26 23:04:14 +0000
++++ mmap/i386/pc/mmap_helper.S	2010-06-25 21:03:04 +0000
+@@ -59,7 +59,7 @@
+ 	movw %bx, %dx
+ 	pop %ds
+ 	clc
+-	iret
++	jmp LOCAL (iret_cf)
+ 
+ LOCAL (h88):
+ 	popf
+@@ -69,7 +69,7 @@
+ 	movw DS (LOCAL (kbin16mb)), %ax
+ 	pop %ds
+ 	clc
+-	iret
++	jmp LOCAL (iret_cf)
+ 
+ LOCAL (e820):
+ 	popf
+@@ -101,12 +101,19 @@
+ 	mov $0x534d4150, %eax
+ 	pop %ds
+ 	clc
+-	iret
++	jmp LOCAL (iret_cf)
+ LOCAL (errexit):
+ 	mov $0x534d4150, %eax
+ 	pop %ds
++	xor %bx, %bx
+ 	stc
+-	xor %bx, %bx
++	jmp LOCAL (iret_cf)
++
++LOCAL (iret_cf):
++	push %bp
++	mov %sp, %bp
++	setc 6(%bp)
++	pop %bp
+ 	iret
+ 
+ VARIABLE(grub_machine_mmaphook_mmap_num)
 
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+ChangeLog entry for this patch:
 
 
+2010-06-25  Josh Triplett  <josh@joshtriplett.org>
 
---------------enig924CC2BEF649759471BDDC7B
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+	* mmap/i386/pc/mmap_helper.S: Preserve CF by propagating it into the
+	flags on the stack before popping them with iret.  Add a new iret_cf
+	label implementing this logic, and make the e820, e801, and 88
+	handlers jump to it after setting or clearing CF.  This fixes memory
+	detection with recent Linux (git commit
+	c549e71d073a6e9a4847497344db28a784061455 or newer, meaning v2.6.30-rc1
+	or newer), which sets CF on entry to int15, and treats the preserved
+	CF on exit as an error in e820 and e801; without this change, it can
+	only successfully use BIOS-88 and detect only up to 64MB of RAM.
+	Originally reported as Debian bug #584846.
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-iF4EAREKAAYFAkwlB1gACgkQNak7dOguQgm/JwEAiDq/R4TaY2IzjUNZ1+GOom0U
-KqRO1a6waFRQEsAE/xgA/0MpCEpLXlEBulnNlbO1h/JmdmqVkz5pDSUxoAQLU/w4
-=gRPH
------END PGP SIGNATURE-----
-
---------------enig924CC2BEF649759471BDDC7B--
+- Josh Triplett
 
