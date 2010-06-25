@@ -1,34 +1,55 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OSD69-00014J-AT
-	for mharc-grub-devel@gnu.org; Fri, 25 Jun 2010 13:53:53 -0400
-Received: from [140.186.70.92] (port=54085 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OSD5v-0004OQ-JH
-	for grub-devel@gnu.org; Fri, 25 Jun 2010 13:53:47 -0400
+	id 1OSDGu-0007NA-Bm
+	for mharc-grub-devel@gnu.org; Fri, 25 Jun 2010 14:05:00 -0400
+Received: from [140.186.70.92] (port=53498 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OSDGr-0007KP-Hb
+	for grub-devel@gnu.org; Fri, 25 Jun 2010 14:04:58 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <cjwatson@ubuntu.com>) id 1OS4kB-0008KY-Jj
-	for grub-devel@gnu.org; Fri, 25 Jun 2010 04:58:41 -0400
-Received: from smarthost02.mail.zen.net.uk ([212.23.3.141]:57563)
+	(envelope-from <phcoder@gmail.com>) id 1OSDGo-0000Ma-PT
+	for grub-devel@gnu.org; Fri, 25 Jun 2010 14:04:57 -0400
+Received: from mail-ww0-f41.google.com ([74.125.82.41]:36371)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <cjwatson@ubuntu.com>) id 1OS4kB-0008Je-74
-	for grub-devel@gnu.org; Fri, 25 Jun 2010 04:58:39 -0400
-Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost02.mail.zen.net.uk with esmtp (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>) id 1OS4k7-00041z-IG
-	for grub-devel@gnu.org; Fri, 25 Jun 2010 08:58:35 +0000
-Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
-	(Debian)) for grub-devel@gnu.org
-	id 1OS4k6-0007Bj-00; Fri, 25 Jun 2010 09:58:34 +0100
-Date: Fri, 25 Jun 2010 09:58:34 +0100
-From: Colin Watson <cjwatson@ubuntu.com>
-To: grub-devel@gnu.org
-Message-ID: <20100625085834.GM21862@riva.ucam.org>
+	(envelope-from <phcoder@gmail.com>) id 1OSDGo-0000MK-Cg
+	for grub-devel@gnu.org; Fri, 25 Jun 2010 14:04:54 -0400
+Received: by wwf26 with SMTP id 26so1334958wwf.0
+	for <grub-devel@gnu.org>; Fri, 25 Jun 2010 11:04:53 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:x-enigmail-version:content-type;
+	bh=dZByaNhi8x6eO20R+BzUprhe+hsZYhTwjRaeegQsvj0=;
+	b=VKLeeqv2iC2DRq+D61QrdLR33UjTFlDwEpjXhluxn9Aqg1e7dFNpdYMqalUv4VrC6P
+	GIFyZKSshBAAFVQ74IgMPPUCJ7CRT7vA/QmU3qyVYbzbSmJk6c0Id96r7+iuw0j6O+Tm
+	X/Qc+3aIh+gcrnEXhiVvZKw686nakfmuAOaQI=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	b=FJ/m/Yfu5Awne22AM1soQRIgHoY0s15bsYgegK6VAgbBXbZeRw6TV0zTAtIRSB/FBZ
+	CxJf4YrdfTtxJyi5YkcGJN7H3NVKJsqoctWhtR7VW5MWMgqjuYoSczjM1vjiWmk/vnR6
+	1XCLnnxYZ/I9OvFMlS0XJlPbGfcfsgh7w8jxk=
+Received: by 10.227.127.83 with SMTP id f19mr897234wbs.83.1277489093093;
+	Fri, 25 Jun 2010 11:04:53 -0700 (PDT)
+Received: from debian.bg45.phnet (gprs51.swisscom-mobile.ch [193.247.250.51])
+	by mx.google.com with ESMTPS id
+	k33sm30166108wbn.0.2010.06.25.11.04.48
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Fri, 25 Jun 2010 11:04:51 -0700 (PDT)
+Message-ID: <4C24EFB9.7000201@gmail.com>
+Date: Fri, 25 Jun 2010 20:04:41 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
+	rv:1.9.1.9) Gecko/20100515 Icedove/3.0.4
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Originating-Smarthost02-IP: [82.69.40.219]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: [RFC] Hacky MTRR support
+To: grub-devel@gnu.org
+References: <20100623213838.GI21862@riva.ucam.org>
+In-Reply-To: <20100623213838.GI21862@riva.ucam.org>
+X-Enigmail-Version: 1.0.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig6942F05188BB7290EEE5C120"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] Optimise memset on i386
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -41,301 +62,108 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 25 Jun 2010 17:53:47 -0000
+X-List-Received-Date: Fri, 25 Jun 2010 18:04:59 -0000
 
-I recently posted ("Subject: [PATCH] Optimise memset on i386" - sorry, I
-don't seem to have a route to lists.gnu.org at the moment so I can't
-post an archive link) about optimising GRUB's video initialisation, and
-hinted that it might be possible to do better by implementing MTRRs as
-well in order to allow the system to combine writes to video memory
-rather than taking a cache stall for every single write.  I can report
-that, at least on the hardware I was using, it does make a significant
-difference: filling the screen with solid colour now takes 10
-milliseconds rather than 160!  This ended up shaving about a second off
-the boot time of the project I'm working on.
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig6942F05188BB7290EEE5C120
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-On Linux, you can tell whether this is likely to be the case by
-comparing the kernel log from startup with /proc/mtrr.  For example, on
-my Dell Latitude D830 with BIOS version A02, the kernel log says:
+On 06/23/2010 11:38 PM, Colin Watson wrote:
+> With this approach, one of the most noticeable time sinks is that
+> setting a graphical video mode (I'm using the VBE backend) takes ages:
+> 1.6 seconds, which is a substantial percentage of this project's total
+> boot time.  It turns out that most of this is spent initialising
+> double-buffering: doublebuf_pageflipping_init calls
+> grub_video_fb_create_render_target_from_pointer twice, and each call
+> takes a little over 600 milliseconds.  Now,
+> grub_video_fb_create_render_target_from_pointer is basically just a big=
 
-  MTRR variable ranges enabled:
-    0 base 000000000 mask F80000000 write-back
-    1 base 080000000 mask FC0000000 write-back
-    2 base 0BF800000 mask FFF800000 uncachable
-    3 base 0BF700000 mask FFFF00000 uncachable
-    4 disabled
-    5 disabled
-    6 disabled
-    7 disabled
+> grub_memset to clear framebuffer memory, so this equates to under two
+> frames per second.  What's going on?
+>
+> It turns out that write caching is disabled on video memory when GRUB i=
+s
+> running, so we take a cache stall on every single write, and it's
+> apparently hard to enable caching without implementing MTRRs.  People
+> who know more about this than I do tell me that this can get
+> unpleasantly CPU-specific at times, although I still hold out some hope=
 
-... while /proc/mtrr says:
+> that it's possible in GRUB.
+>
+>  =20
+On non-device memory GRUB should take advantage of cache. On MIPS
+enabling/disabling cache is done by using a different address. So we
+have all infrastructure necessary for differentiating
+cacheable/non-cacheable is present. Enabling cache on video memory is
+however more of a trouble. One of the reasons is that cache nmishandling
+produces difficult bugs.
+> However, there's a way to substantially speed things up without that.
+> The na=C3=AFve implementation of grub_memset writes a byte at a time, a=
+nd for
+> that matter on i386 it compiles to a poorly-optimised loop rather than
+> using REP STOS or similar.  grub_memset is an inner loop practically by=
 
-  reg00: base=0x000000000 (    0MB), size= 2048MB, count=1: write-back
-  reg01: base=0x080000000 ( 2048MB), size= 1024MB, count=1: write-back
-  reg02: base=0x0bf800000 ( 3064MB), size=    8MB, count=1: uncachable
-  reg03: base=0x0bf700000 ( 3063MB), size=    1MB, count=1: uncachable
-  reg04: base=0x0e0000000 ( 3584MB), size=  256MB, count=1: write-combining
+> definition, and it's worth optimising.  We can fix both of these
+> weaknesses by importing the optimised memset from GNU libc: since it
+> writes four bytes at a time except (sometimes) at the start and end, it=
 
-The extra write-combining entry there matches the video memory aperture
-(you can check this by comparing with /proc/iomem and 'lspci -vvnn'),
-and I think it's set up by the X driver.
+> should take about a quarter the number of cache stalls.  And, indeed,
+> measurement bears this out: instead of taking over 600 milliseconds per=
 
-The following patch is against 1.98, since that's what I was developing
-on.  I'm not posting this as a serious merge proposal right now so I
-haven't included a ChangeLog or anything; this is just an RFC, and might
-be useful for others interested in this kind of thing (Seth Goldberg
-commented on IRC that he had been looking into something similar).
+> call to grub_video_fb_create_render_target_from_pointer (I think it was=
 
-Flaws in this approach include:
+> actually 630 or so, though I neglected to write that down), GRUB now
+> takes about 160 milliseconds per call.  Much better!
+>
+> The optimised memset is LGPLv2.1 or later, and I've preserved that
+> notice, but as far as I know this should be fine for use in GRUB; it ca=
+n
+> be upgraded to LGPLv3, and that's just GPLv3 with some additional
+> permissions.  It's already assigned to the FSF due to being in glibc.
+>
+>  =20
+It's ok to use this code but be sure to mention its origin. It's also ok
+to keep its license unless big divergeance is to be expected.
 
-  * Doesn't work with anything other than the generic Intel MTRR system
-    (although modern AMD chips have this too)
+Did you test it on x86_64?
+> +void *
+> +grub_memset (void *s, int c, grub_size_t n)
+> +{
+> +  unsigned char *p =3D (unsigned char *) s;
+> +
+> +  while (n--)
+> +    *p++ =3D (unsigned char) c;
+> +
+> +  return s;
+> +}
+>  =20
+This can be optimised the same way as i386 part, just replace stos with
+a loop over iterator with a pointer aligned on its size.
+> Thanks,
+>
+>  =20
 
-  * Very simplistic MTRR handling: anything other than a card with a
-    power-of-two memory region aligned on a same-power-of-two boundary
-    will degrade to previous behaviour
 
-  * Might break older cards where write-combining isn't permitted (I
-    found an Intel paper saying such cards existed); in particular it's
-    possible that some cards might put registers in that region
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
 
-  * Entirely unconfigurable
 
-It's also probably in the wrong place in the tree; I imagine EFI drivers
-would want to do much the same thing, for example - and my patch has far
-too many magic constants.  I did at least take care to disable any MTRR
-added by GRUB before starting the target kernel; who knows what effects
-that might have, especially on multiprocessor systems (although Linux
-does work around out-of-sync MTRRs across CPUs).
 
-Still, I'd like to know whether this is of general enough interest to
-merit polishing it up and maybe offering it as some kind of configurable
-option.  I do think that this is a BIOS bug, but it seems to be a not
-uncommon one and it does have a pretty noticeable effect on GRUB's video
-performance.
+--------------enig6942F05188BB7290EEE5C120
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
-diff -Nur -x '*.orig' -x '*~' grub2-1.98/video/i386/pc/vbe.c grub2-1.98.new/video/i386/pc/vbe.c
---- grub2-1.98/video/i386/pc/vbe.c	2010-06-24 21:52:06.000000000 +0000
-+++ grub2-1.98.new/video/i386/pc/vbe.c	2010-06-24 22:12:05.000000000 +0000
-@@ -28,6 +28,7 @@
- #include <grub/misc.h>
- #include <grub/mm.h>
- #include <grub/video.h>
-+#include <grub/cpu/tsc.h>
- 
- static int vbe_detected = -1;
- 
-@@ -48,6 +49,7 @@
-   grub_uint32_t active_vbe_mode;
-   grub_uint8_t *ptr;
-   int index_color_mode;
-+  int mtrr;
- 
-   char *offscreen_buffer;
- 
-@@ -124,6 +126,157 @@
-   return GRUB_ERR_NONE;
- }
- 
-+#define cpuid(num,a,b,c,d) \
-+  asm volatile ("xchgl %%ebx, %1; cpuid; xchgl %%ebx, %1" \
-+                : "=a" (a), "=r" (b), "=c" (c), "=d" (d)  \
-+                : "0" (num))
-+
-+#define rdmsr(num,a,d) \
-+  asm volatile ("rdmsr" : "=a" (a), "=d" (d) : "c" (num))
-+
-+#define wrmsr(num,lo,hi) \
-+  asm volatile ("wrmsr" : : "c" (num), "a" (lo), "d" (hi) : "memory")
-+
-+#define mtrr_base(reg) (0x200 + (reg) * 2)
-+#define mtrr_mask(reg) (0x200 + (reg) * 2 + 1)
-+
-+/* Try to set up a variable-range write-combining MTRR for a memory region.
-+   This is best-effort; if it seems too hard, we just accept the performance
-+   degradation rather than risking undefined behaviour.  It is intended
-+   exclusively to work around BIOS bugs, as the BIOS should already be
-+   setting up a suitable MTRR.  */
-+static void
-+grub_vbe_enable_mtrr (grub_uint8_t *base, grub_size_t size)
-+{
-+  grub_uint32_t eax, ebx, ecx, edx;
-+  grub_uint32_t features;
-+  grub_uint32_t mtrrcap;
-+  int var_mtrrs;
-+  grub_uint32_t max_extended_cpuid;
-+  grub_uint32_t maxphyaddr;
-+  grub_uint64_t fb_base, fb_size;
-+  grub_uint64_t size_bits, fb_mask;
-+  grub_uint32_t bits_lo, bits_hi;
-+  grub_uint64_t bits;
-+  int i, first_unused = -1;
-+  grub_uint32_t base_lo, base_hi, mask_lo, mask_hi;
-+
-+  fb_base = (grub_uint64_t) (grub_size_t) base;
-+  fb_size = (grub_uint64_t) size;
-+
-+  /* Check that fb_base and fb_size can be represented using a single
-+     MTRR.  */
-+
-+  if (fb_base < (1 << 20))
-+    return; /* under 1MB, so covered by fixed-range MTRRs */
-+  if (fb_base >= (1LL << 36))
-+    return; /* over 36 bits, so out of range */
-+  if (fb_size < (1 << 12))
-+    return; /* variable-range MTRRs must cover at least 4KB */
-+
-+  size_bits = fb_size;
-+  while (size_bits > 1)
-+    size_bits >>= 1;
-+  if (size_bits != 1)
-+    return; /* not a power of two */
-+
-+  if (fb_base & (fb_size - 1))
-+    return; /* not aligned on size boundary */
-+
-+  fb_mask = ~(fb_size - 1);
-+
-+  /* Check CPU capabilities.  */
-+
-+  if (! grub_cpu_is_cpuid_supported ())
-+    return;
-+
-+  cpuid (1, eax, ebx, ecx, edx);
-+  features = edx;
-+  if (! (features & 0x00001000)) /* MTRR */
-+    return;
-+
-+  rdmsr (0xFE, eax, edx);
-+  mtrrcap = eax;
-+  if (! (mtrrcap & 0x00000400)) /* write-combining */
-+    return;
-+  var_mtrrs = (mtrrcap & 0xFF);
-+
-+  cpuid (0x80000000, eax, ebx, ecx, edx);
-+  max_extended_cpuid = eax;
-+  if (max_extended_cpuid >= 0x80000008)
-+    {
-+      cpuid (0x80000008, eax, ebx, ecx, edx);
-+      maxphyaddr = (eax & 0xFF);
-+    }
-+  else
-+    maxphyaddr = 36;
-+  bits_lo = 0xFFFFF000; /* assume maxphyaddr >= 36 */
-+  bits_hi = (1 << (maxphyaddr - 32)) - 1;
-+  bits = bits_lo | ((grub_uint64_t) bits_hi << 32);
-+
-+  /* Check whether an MTRR already covers this region.  If not, take an
-+     unused one if possible.  */
-+  for (i = 0; i < var_mtrrs; i++)
-+    {
-+      rdmsr (mtrr_mask (i), eax, edx);
-+      mask_lo = eax;
-+      mask_hi = edx;
-+      if (mask_lo & 0x800) /* valid */
-+	{
-+	  grub_uint64_t real_base, real_mask;
-+
-+	  rdmsr (mtrr_base (i), eax, edx);
-+	  base_lo = eax;
-+	  base_hi = edx;
-+
-+	  real_base = ((grub_uint64_t) (base_hi & bits_hi) << 32) |
-+		      (base_lo & bits_lo);
-+	  real_mask = ((grub_uint64_t) (mask_hi & bits_hi) << 32) |
-+		       (mask_lo & bits_lo);
-+	  if (real_base < (fb_base + fb_size) &&
-+	      real_base + (~real_mask & bits) >= fb_base)
-+	    return; /* existing MTRR overlaps this region */
-+	}
-+      else if (first_unused < 0)
-+	first_unused = i;
-+    }
-+
-+  if (first_unused < 0)
-+    return; /* all MTRRs in use */
-+
-+  /* Set up the first unused MTRR we found.  */
-+  rdmsr (mtrr_base (first_unused), eax, edx);
-+  base_lo = eax;
-+  base_hi = edx;
-+  rdmsr (mtrr_mask (first_unused), eax, edx);
-+  mask_lo = eax;
-+  mask_hi = edx;
-+
-+  base_lo = (base_lo & ~bits_lo & ~0xFF) |
-+	    (fb_base & bits_lo) | 0x01 /* WC */;
-+  base_hi = (base_hi & ~bits_hi) | ((fb_base >> 32) & bits_hi);
-+  wrmsr (mtrr_base (first_unused), base_lo, base_hi);
-+  mask_lo = (mask_lo & ~bits_lo) | (fb_mask & bits_lo) | 0x800 /* valid */;
-+  mask_hi = (mask_hi & ~bits_hi) | ((fb_mask >> 32) & bits_hi);
-+  wrmsr (mtrr_mask (first_unused), mask_lo, mask_hi);
-+
-+  framebuffer.mtrr = first_unused;
-+}
-+
-+static void
-+grub_vbe_disable_mtrr (int mtrr)
-+{
-+  grub_uint32_t eax, edx;
-+  grub_uint32_t mask_lo, mask_hi;
-+
-+  rdmsr (mtrr_mask (mtrr), eax, edx);
-+  mask_lo = eax;
-+  mask_hi = edx;
-+
-+  mask_lo &= ~0x800 /* valid */;
-+  wrmsr (mtrr_mask (mtrr), mask_lo, mask_hi);
-+}
-+
- grub_err_t
- grub_vbe_set_video_mode (grub_uint32_t vbe_mode,
- 			 struct grub_vbe_mode_info_block *vbe_mode_info)
-@@ -355,6 +508,7 @@
- 
-   /* Reset frame buffer.  */
-   grub_memset (&framebuffer, 0, sizeof(framebuffer));
-+  framebuffer.mtrr = -1;
- 
-   return grub_video_fb_init ();
- }
-@@ -378,6 +532,11 @@
- 
-   err = grub_video_fb_fini ();
-   grub_free (framebuffer.offscreen_buffer);
-+  if (framebuffer.mtrr >= 0)
-+    {
-+      grub_vbe_disable_mtrr (framebuffer.mtrr);
-+      framebuffer.mtrr = -1;
-+    }
-   return err;
- }
- 
-@@ -684,6 +843,9 @@
- 
-       framebuffer.mode_info.blit_format = grub_video_get_blit_format (&framebuffer.mode_info);
- 
-+      grub_vbe_enable_mtrr (framebuffer.ptr,
-+			    controller_info.total_memory << 16);
-+
-       /* Set up double buffering and targets.  */
-       err = double_buffering_init (mode_type, mode_mask);
-       if (err)
-@@ -774,6 +936,11 @@
- 
-   grub_video_fb_fini ();
-   grub_free (framebuffer.offscreen_buffer);
-+  if (framebuffer.mtrr >= 0)
-+    {
-+      grub_vbe_disable_mtrr (framebuffer.mtrr);
-+      framebuffer.mtrr = -1;
-+    }
- 
-   return GRUB_ERR_NONE;
- }
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.10 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-Thanks,
+iF4EAREKAAYFAkwk778ACgkQNak7dOguQgkAfAEAuPNBaTZzo1H6fQ3bJEPllQ4T
+GA7TAiEfTGL3WGPLBpkA/RjMclBrfbQsuIwtpTCMYCQvNCUHC+xrTfbatKguxYSY
+=VGZe
+-----END PGP SIGNATURE-----
 
--- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+--------------enig6942F05188BB7290EEE5C120--
 
