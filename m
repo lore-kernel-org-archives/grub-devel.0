@@ -1,55 +1,55 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OSDcu-0001aI-0L
-	for mharc-grub-devel@gnu.org; Fri, 25 Jun 2010 14:27:44 -0400
-Received: from [140.186.70.92] (port=44024 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OSDcn-0001Xs-6b
-	for grub-devel@gnu.org; Fri, 25 Jun 2010 14:27:38 -0400
+	id 1OSEmQ-0002O7-FA
+	for mharc-grub-devel@gnu.org; Fri, 25 Jun 2010 15:41:38 -0400
+Received: from [140.186.70.92] (port=45137 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OSEmL-0002LA-FD
+	for grub-devel@gnu.org; Fri, 25 Jun 2010 15:41:34 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1OSDch-0003h3-OX
-	for grub-devel@gnu.org; Fri, 25 Jun 2010 14:27:32 -0400
-Received: from mail-ww0-f41.google.com ([74.125.82.41]:47788)
+	(envelope-from <phcoder@gmail.com>) id 1OSEmK-0005sm-3p
+	for grub-devel@gnu.org; Fri, 25 Jun 2010 15:41:33 -0400
+Received: from mail-bw0-f41.google.com ([209.85.214.41]:37382)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1OSDch-0003gw-KQ
-	for grub-devel@gnu.org; Fri, 25 Jun 2010 14:27:31 -0400
-Received: by wwf26 with SMTP id 26so1350730wwf.0
-	for <grub-devel@gnu.org>; Fri, 25 Jun 2010 11:27:30 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1OSEmJ-0005sc-Ul
+	for grub-devel@gnu.org; Fri, 25 Jun 2010 15:41:32 -0400
+Received: by bwz4 with SMTP id 4so3515640bwz.0
+	for <grub-devel@gnu.org>; Fri, 25 Jun 2010 12:41:31 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from
 	:user-agent:mime-version:to:subject:references:in-reply-to
 	:x-enigmail-version:content-type;
-	bh=ovVrIlIw97PIzP3EbyiWbRQq9osVybKqV58UqC4goj8=;
-	b=MMN8Gq+BefLNmyI0gJuueiSsvB96AvevdOYEByz2onVuQzlIpZteuOWf9npgO/RUTQ
-	l9ibagqYpXrLlc6dXRKND+pTxdGKsexqSz216ScqJdyirO7jx3FAmUFy0lXIT+nAchiN
-	uliskpdOw1gSAWXpf4lfrOEv6N3Swje32bMT8=
+	bh=ICOD9qj41AHhqLr4LNLO8YVIZxBrzjy6r88LVA4wFzo=;
+	b=uyuEj+bSh6G9vrK0L3JffDzji9Np/ffvQeYPeebl0qwVUNdgzcxgQkxf9cNLAxalf2
+	KeRczV3QZfgqLVtaOyHCBgoG25wP4WRCAHNoaAf0N+2js6IUMJMZo4tG3YDjnnDR7GM2
+	PWniNsneksjtMdlFQ1uPVDVWH0CLcHmXfdqUc=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:x-enigmail-version:content-type;
-	b=r+Mu8gsYvTaBgzvAZ4o8hsfXVAEPTODfKCBAUXlQwaG5HalAqinIWLOLuMzdo1Sq/Y
-	u1gdEOpavIkccIejMlp6TodGeZZ9pKtXfaTl7TiUJ6a18YL1WMcWwwC3DrpNb0Vg2jH/
-	NJJssBasJxlspSX1FoCqOY/x3ifzXs6f7Zue8=
-Received: by 10.216.89.11 with SMTP id b11mr889506wef.32.1277490450620;
-	Fri, 25 Jun 2010 11:27:30 -0700 (PDT)
-Received: from debian.bg45.phnet (gprs51.swisscom-mobile.ch [193.247.250.51])
-	by mx.google.com with ESMTPS id
-	o72sm3088446wej.15.2010.06.25.11.27.27
+	b=dbDYPVkslnNBICm95qJYTXyBySwoLQhfHpXLBiXRsFryjvUVYF6ByCHfeciDIA8Vug
+	/rhP7XJbz5bunfbdeVqa4DOy7uteX3YsubVP61ApsKxbZbchCfUZo3NTRKv7Q+rZ2Fve
+	jVMovsznaV7366mwNHOAkb/+xfSFXgHRXp2L0=
+Received: by 10.204.160.145 with SMTP id n17mr856203bkx.67.1277494890806;
+	Fri, 25 Jun 2010 12:41:30 -0700 (PDT)
+Received: from debian.bg45.phnet ([81.62.156.217])
+	by mx.google.com with ESMTPS id u3sm5347494bkz.12.2010.06.25.12.41.29
 	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Fri, 25 Jun 2010 11:27:29 -0700 (PDT)
-Message-ID: <4C24F508.6040501@gmail.com>
-Date: Fri, 25 Jun 2010 20:27:20 +0200
+	Fri, 25 Jun 2010 12:41:29 -0700 (PDT)
+Message-ID: <4C24F998.2010706@gmail.com>
+Date: Fri, 25 Jun 2010 20:46:48 +0200
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
 	rv:1.9.1.9) Gecko/20100515 Icedove/3.0.4
 MIME-Version: 1.0
 To: grub-devel@gnu.org
-References: <20100623213838.GI21862@riva.ucam.org>
-In-Reply-To: <20100623213838.GI21862@riva.ucam.org>
+References: <20100621093430.GM21862@riva.ucam.org>
+In-Reply-To: <20100621093430.GM21862@riva.ucam.org>
 X-Enigmail-Version: 1.0.1
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="------------enigA4687828A93DBF4E46E82342"
+	boundary="------------enigC3860EB1F44FA38697BFF57B"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Optimise memset on i386
+Subject: Re: [RFC] [PATCH] Generate stable device names in device.map on
+	Linux
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -62,47 +62,101 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 25 Jun 2010 18:27:38 -0000
+X-List-Received-Date: Fri, 25 Jun 2010 19:41:34 -0000
 
 This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigA4687828A93DBF4E46E82342
-Content-Type: multipart/mixed;
- boundary="------------060406080308090502030506"
-
-This is a multi-part message in MIME format.
---------------060406080308090502030506
+--------------enigC3860EB1F44FA38697BFF57B
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
 >
-> +void *
-> +grub_memset (void *s, int c, grub_size_t n)
+> =3D=3D=3D modified file 'util/deviceiter.c'
+> --- util/deviceiter.c	2010-06-11 20:31:16 +0000
+> +++ util/deviceiter.c	2010-06-21 08:54:07 +0000
+> @@ -28,6 +28,7 @@
+>  #include <errno.h>
+>  #include <fcntl.h>
+>  #include <limits.h>
+> +#include <dirent.h>
+> =20
+>  #include <grub/util/misc.h>
+>  #include <grub/util/deviceiter.h>
+> @@ -345,18 +346,37 @@ get_xvd_disk_name (char *name, int unit)
+>  }
+>  #endif
+> =20
+> +static struct seen_device
 > +{
-> +  unsigned char *p =3D (unsigned char *) s;
+> +  struct seen_device *next;
+> +  const char *name;
+> +} *seen;
 > +
-> +  while (n--)
-> +    *p++ =3D (unsigned char) c;
-> +
-> +  return s;
-> +}
+>  /* Check if DEVICE can be read. If an error occurs, return zero,
+>     otherwise return non-zero.  */
+>  static int
+>  check_device (const char *device)
+>  {
 >  =20
-Attached is a possible generic implementation. Not even compile-tested.
-Could you test it and compare disasm of this version on i386 and glibc
-i386 version. Perhaps they are equivalent. If they are for maintainance
-reasons it's better to always use generic one.
+This patch subtly changes the semantics of this function. It's a static
+one so the ramifications are relatively small. But you need at very
+least to resync the comment and changing name when changing semantics is
+recommended.
+> @@ -441,6 +483,8 @@ grub_util_iterate_devices (int NESTED_FU
+>  {
+>    int i;
+> =20
+> +  clear_seen_devices ();
 > +
-> +#ifndef APPLE_CC
-> +void *memset (void *s, int c, grub_size_t n)
-> +  __attribute__ ((alias ("grub_memset")));
-> +#else
-> +void *memset (void *s, int c, grub_size_t n)
-> +{
-> +  return grub_memset (s, c, n);
-> +}
-> +#endif
->
-> Thanks,
->
+>    /* Floppies.  */
+>    for (i =3D 0; i < floppy_disks; i++)
+>      {
+> @@ -453,10 +497,56 @@ grub_util_iterate_devices (int NESTED_FU
+>        /* In floppies, write the map, whether check_device succeeds
+>  	 or not, because the user just may not insert floppies.  */
+>        if (hook (name, 1))
+> -	return;
+> +	goto out;
+>      }
+> =20
+>  #ifdef __linux__
+> +  {
+> +    DIR *dir =3D opendir ("/dev/disk/by-id");
+> +
+> +    if (dir)
+> +      {
+> +	struct dirent *entry;
+> +	char **names;
+> +	size_t names_len =3D 0, names_max =3D 1024, i;
+> +
+> +	names =3D xmalloc (names_max * sizeof *names);
+> +
+>  =20
+Please use parentheses for sizeof
+> +	qsort (names, names_len, sizeof *names, &compare_file_names);
+> +
+>  =20
+Which part of code uses that array is sorted?
+> +	closedir (dir);
+> +
+> +	/* Now add all the devices in sorted order.  */
+> +	for (i =3D 0; i < names_len; ++i)
+> +	  {
+> +	    char *path =3D xasprintf ("/dev/disk/by-id/%s", names[i]);
+> +	    if (check_device (path))
+> +	      {
+> +		if (hook (path, 0))
+> +		  goto out;
+> +	      }
+> +	    free (path);
+> +	    free (names[i]);
+> +	  }
+> +	free (names);
+> +      }
+> +  }
+> +
+>    if (have_devfs ())
+>      {
+>        i =3D 0;
 >  =20
 
 
@@ -111,46 +165,8 @@ Regards
 Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
---------------060406080308090502030506
-Content-Type: text/x-csrc;
- name="memset.c"
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: attachment;
- filename="memset.c"
 
-
-void
-grub_memset (void *p, int c, grub_size_t len)
-{
-  grub_uint8_t pattern8 =3D c;
-  if (len >=3D 3 * sizeof (unsigned long))
-    {
-      unsigned long patternl =3D 0;
-      int i;
-      for (i =3D 0; i < sizeof (unsigned long); i++)
-	patternl |=3D ((unsigned long) pattern8) << (8 * i);
-      while (len > 0 && (((grub_addr_t) p) & (sizeof (unsigned long) - 1)=
-))
-	{
-	  *(grub_uint8_t *) p =3D pattern8;
-	  p =3D (grub_uint8_t *) p + 1;
-	}
-      while (len >=3D sizeof (unsigned long))
-	{
-	  *(unsigned long *) p =3D patternl;
-	  p =3D (unsigned long *) p + 1;
-	}
-    }
-  while (len > 0)
-    {
-      *(grub_uint8_t *) p =3D pattern8;
-      p =3D (grub_uint8_t *) p + 1;
-    }
-}
-
---------------060406080308090502030506--
-
---------------enigA4687828A93DBF4E46E82342
+--------------enigC3860EB1F44FA38697BFF57B
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -159,10 +175,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.10 (GNU/Linux)
 Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-iF4EAREKAAYFAkwk9QgACgkQNak7dOguQgk+kQD/drtryaeEKVTkePEEYxzcbhiA
-WPjz0KY+glEgnMP7BSEBAJxH3jlE5fHrZVcgz4xfjQ8BmIjzqj4ZeFttjn1rKzpY
-=PcJO
+iF4EAREKAAYFAkwk+ZgACgkQNak7dOguQglbZAD/VwGqzjz5u2cjPeQ155QSJ/l2
+Z2FF4+ffgRsJsin+VDAA/Rpsk2v7jcbvB0Hl+66rJTNF4uEyHjUYw8T+1n4JzPnj
+=no67
 -----END PGP SIGNATURE-----
 
---------------enigA4687828A93DBF4E46E82342--
+--------------enigC3860EB1F44FA38697BFF57B--
 
