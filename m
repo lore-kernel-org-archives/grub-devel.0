@@ -1,54 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OTHgK-0000Ln-Sc
-	for mharc-grub-devel@gnu.org; Mon, 28 Jun 2010 12:59:41 -0400
-Received: from [140.186.70.92] (port=38168 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OTHgC-0000JS-7f
-	for grub-devel@gnu.org; Mon, 28 Jun 2010 12:59:39 -0400
+	id 1OTHj5-0001MW-88
+	for mharc-grub-devel@gnu.org; Mon, 28 Jun 2010 13:02:31 -0400
+Received: from [140.186.70.92] (port=60371 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OTHj1-0001KT-47
+	for grub-devel@gnu.org; Mon, 28 Jun 2010 13:02:28 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1OTHfy-00087c-7K
-	for grub-devel@gnu.org; Mon, 28 Jun 2010 12:59:19 -0400
-Received: from mail-bw0-f41.google.com ([209.85.214.41]:40501)
+	(envelope-from <cjwatson@ubuntu.com>) id 1OTHim-00008d-Fn
+	for grub-devel@gnu.org; Mon, 28 Jun 2010 13:02:13 -0400
+Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:41950)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1OTHfy-00087X-2r
-	for grub-devel@gnu.org; Mon, 28 Jun 2010 12:59:18 -0400
-Received: by bwz9 with SMTP id 9so899074bwz.0
-	for <grub-devel@gnu.org>; Mon, 28 Jun 2010 09:59:16 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:x-enigmail-version:content-type;
-	bh=ZOWUCpWGscXNix6qcCAoed0MDWM811CmFJ0jrc4iHQ8=;
-	b=F0Uzwh5IHPKjIUMKfD4rHf6orX2IgpjkiMDeActkH90Phvm8Un6gU2BWJj5SBrWgfH
-	WmfGl3vbFqyGc/h4p8a4UiojkJsjtDYOwOJpME+HqAeBPDUjjbPkMefFnkTSNU5YDoVD
-	13RtxUutlNv+Cj3J2QWuSq37J8kHxzBcWj1bw=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=w6JipRxlb0F8M2mgxYYJJRZpCFC/tBJ4broHNbmmwDIoAii2U9+qgVDRc8qeaBBZbF
-	j1Wu02x5fL3pz4snqD5hNUuwPsKRV+XA9u+86ZiIiDmhyefJEu4Og6NdFXT95DfRf9yr
-	hj6jTz4oWaNHHjtbKrJoFE1ZxkIy0Oj2v9QDw=
-Received: by 10.204.79.212 with SMTP id q20mr3639396bkk.98.1277744306794;
-	Mon, 28 Jun 2010 09:58:26 -0700 (PDT)
-Received: from debian.bg45.phnet ([81.62.191.77])
-	by mx.google.com with ESMTPS id u9sm17703230bkf.5.2010.06.28.09.58.25
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Mon, 28 Jun 2010 09:58:25 -0700 (PDT)
-Message-ID: <4C28D4AA.2080107@gmail.com>
-Date: Mon, 28 Jun 2010 18:58:18 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.1.9) Gecko/20100515 Icedove/3.0.4
+	(envelope-from <cjwatson@ubuntu.com>) id 1OTHim-00008S-8w
+	for grub-devel@gnu.org; Mon, 28 Jun 2010 13:02:12 -0400
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost03.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1OTHil-0001IC-1F
+	for grub-devel@gnu.org; Mon, 28 Jun 2010 17:02:11 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) for grub-devel@gnu.org
+	id 1OTHik-0005lu-00; Mon, 28 Jun 2010 18:02:10 +0100
+Date: Mon, 28 Jun 2010 18:02:10 +0100
+From: Colin Watson <cjwatson@ubuntu.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Message-ID: <20100628170210.GD21862@riva.ucam.org>
+References: <841040.37429.qm@web24906.mail.ird.yahoo.com>
+	<AANLkTinWUiNSbqv8RPr9cAHLxLf5nkz4Ctm-0C0YcMfI@mail.gmail.com>
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-References: <AANLkTikXgdJg17Nse3rujLtBTUkhm_THLKzinpPFsCSP@mail.gmail.com>
-In-Reply-To: <AANLkTikXgdJg17Nse3rujLtBTUkhm_THLKzinpPFsCSP@mail.gmail.com>
-X-Enigmail-Version: 1.0.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig6D4E6C9C666D366CE83EDA46"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Multiline double and single quote strings in GRUB script
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <AANLkTinWUiNSbqv8RPr9cAHLxLf5nkz4Ctm-0C0YcMfI@mail.gmail.com>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost03-IP: [82.69.40.219]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] Support Fedora 13 initrd filenames
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,55 +44,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 28 Jun 2010 16:59:40 -0000
+X-List-Received-Date: Mon, 28 Jun 2010 17:02:28 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig6D4E6C9C666D366CE83EDA46
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+On Wed, Jun 23, 2010 at 08:00:27PM +0100, Piscium wrote:
+> It would be good also to boot Fedora partitions that lack Grub. In
+> order to do that (with initrd) I have modified 90fallback, a file from
+> os-prober v. 1.38. I am attaching the original file and a patch file.
+> My changes were few: I added one line, changed another and added one
+> comment line.
 
-On 06/12/2010 09:02 AM, BVK Chaitanya wrote:
-> Hi,
->
->
-> Attached patch adds support for logical linebreaks (ie, backslash
-> followed by newline) and multi-line double quoted and single quoted
-> strings in GRUB script.  Its also available in people/bvk/nl-fix
-> branch.
->
->
->  =20
-go ahead for experimental due to possible destabilisation of script parse=
-r
->  =20
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->  =20
+I applied this to os-prober's revision control system today.  Thanks!
 
+> I am not sure where upstream for os-prober is. I downloaded 1.38 from
+> Debian Sid. So if this is not the right mailing list to propose
+> changes to os-prober, please let me know where I should go.
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+os-prober is maintained as part of the debian-installer project.  Please
+file bugs about it on the os-prober package in Debian.
 
+> Note that there have been other requests for changes to this same
+> file. For example, see this:
+> https://bugs.launchpad.net/ubuntu/+source/os-prober/+bug/420900
 
+I've arranged for that bug to be closed once this change reaches Ubuntu.
 
---------------enig6D4E6C9C666D366CE83EDA46
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+Regards,
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iF4EAREKAAYFAkwo1KoACgkQNak7dOguQgmEkgEAseD8YGBqAH0nknD0llF6xvLa
-jNC2fcu1PB5+aXl4lVABAL9yXIq/5qlllXzd+8ptK9GLEPyGPxnfnkWTJtUkElEx
-=fvug
------END PGP SIGNATURE-----
-
---------------enig6D4E6C9C666D366CE83EDA46--
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
