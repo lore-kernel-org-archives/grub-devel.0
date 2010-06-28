@@ -1,37 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OTHj5-0001MW-88
-	for mharc-grub-devel@gnu.org; Mon, 28 Jun 2010 13:02:31 -0400
-Received: from [140.186.70.92] (port=60371 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OTHj1-0001KT-47
-	for grub-devel@gnu.org; Mon, 28 Jun 2010 13:02:28 -0400
+	id 1OTIDp-0001NJ-0v
+	for mharc-grub-devel@gnu.org; Mon, 28 Jun 2010 13:34:17 -0400
+Received: from [140.186.70.92] (port=47697 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OTIDn-0001ND-0m
+	for grub-devel@gnu.org; Mon, 28 Jun 2010 13:34:16 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <cjwatson@ubuntu.com>) id 1OTHim-00008d-Fn
-	for grub-devel@gnu.org; Mon, 28 Jun 2010 13:02:13 -0400
-Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:41950)
+	(envelope-from <seth.goldberg@oracle.com>) id 1OTIDl-00055q-O7
+	for grub-devel@gnu.org; Mon, 28 Jun 2010 13:34:14 -0400
+Received: from rcsinet10.oracle.com ([148.87.113.121]:51996)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <cjwatson@ubuntu.com>) id 1OTHim-00008S-8w
-	for grub-devel@gnu.org; Mon, 28 Jun 2010 13:02:12 -0400
-Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost03.mail.zen.net.uk with esmtp (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>) id 1OTHil-0001IC-1F
-	for grub-devel@gnu.org; Mon, 28 Jun 2010 17:02:11 +0000
-Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
-	(Debian)) for grub-devel@gnu.org
-	id 1OTHik-0005lu-00; Mon, 28 Jun 2010 18:02:10 +0100
-Date: Mon, 28 Jun 2010 18:02:10 +0100
-From: Colin Watson <cjwatson@ubuntu.com>
+	(envelope-from <seth.goldberg@oracle.com>) id 1OTIDl-00053b-HK
+	for grub-devel@gnu.org; Mon, 28 Jun 2010 13:34:13 -0400
+Received: from rcsinet13.oracle.com (rcsinet13.oracle.com [148.87.113.125])
+	by rcsinet10.oracle.com (Switch-3.4.2/Switch-3.4.2) with ESMTP id
+	o5SHY8uJ026598
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
+	Mon, 28 Jun 2010 17:34:10 GMT
+Received: from acsmt353.oracle.com (acsmt353.oracle.com [141.146.40.153])
+	by rcsinet13.oracle.com (Switch-3.4.2/Switch-3.4.1) with ESMTP id
+	o5SGmw3q025986; Mon, 28 Jun 2010 17:34:07 GMT
+Received: from abhmt007.oracle.com by acsmt355.oracle.com
+	with ESMTP id 379972761277746392; Mon, 28 Jun 2010 10:33:12 -0700
+Received: from kasha (/10.1.48.74) by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Mon, 28 Jun 2010 10:33:12 -0700
+Date: Mon, 28 Jun 2010 10:32:41 -0700 (PDT)
+From: Seth Goldberg <seth.goldberg@oracle.com>
+X-X-Sender: sethg@bergsoft.local
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20100628170210.GD21862@riva.ucam.org>
-References: <841040.37429.qm@web24906.mail.ird.yahoo.com>
-	<AANLkTinWUiNSbqv8RPr9cAHLxLf5nkz4Ctm-0C0YcMfI@mail.gmail.com>
+In-Reply-To: <20100628094021.77b3667f@svelte>
+Message-ID: <alpine.GSO.2.00.1006281028550.823205@oretfbsg.ybpny>
+References: <20100625085834.GM21862@riva.ucam.org>
+	<20100628094021.77b3667f@svelte>
+User-Agent: Alpine 2.00 (GSO 1167 2008-08-23)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <AANLkTinWUiNSbqv8RPr9cAHLxLf5nkz4Ctm-0C0YcMfI@mail.gmail.com>
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Originating-Smarthost03-IP: [82.69.40.219]
+Content-Type: TEXT/PLAIN; charset=US-ASCII; format=flowed
+X-Source-IP: acsmt353.oracle.com [141.146.40.153]
+X-Auth-Type: Internal IP
+X-CT-RefId: str=0001.0A090204.4C28DD10.007A:SCFMA4539814,ss=1,fgs=0
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] Support Fedora 13 initrd filenames
+Cc: cjwatson@ubuntu.com
+Subject: Re: [RFC] Hacky MTRR support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,32 +52,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 28 Jun 2010 17:02:28 -0000
+X-List-Received-Date: Mon, 28 Jun 2010 17:34:16 -0000
 
-On Wed, Jun 23, 2010 at 08:00:27PM +0100, Piscium wrote:
-> It would be good also to boot Fedora partitions that lack Grub. In
-> order to do that (with initrd) I have modified 90fallback, a file from
-> os-prober v. 1.38. I am attaching the original file and a patch file.
-> My changes were few: I added one line, changed another and added one
-> comment line.
 
-I applied this to os-prober's revision control system today.  Thanks!
 
-> I am not sure where upstream for os-prober is. I downloaded 1.38 from
-> Debian Sid. So if this is not the right mailing list to propose
-> changes to os-prober, please let me know where I should go.
+Quoting Colin D Bennett, who wrote the following on Mon, 28 Jun 2010:
 
-os-prober is maintained as part of the debian-installer project.  Please
-file bugs about it on the os-prober package in Debian.
+> On Fri, 25 Jun 2010 09:58:34 +0100
+> Colin Watson <cjwatson@ubuntu.com> wrote:
+>
+>> I recently posted ("Subject: [PATCH] Optimise memset on i386" -
+>> sorry, I don't seem to have a route to lists.gnu.org at the moment so
+>> I can't post an archive link) about optimising GRUB's video
+>> initialisation, and hinted that it might be possible to do better by
+>> implementing MTRRs as well in order to allow the system to combine
+>> writes to video memory rather than taking a cache stall for every
+>> single write.  I can report that, at least on the hardware I was
+>> using, it does make a significant difference: filling the screen with
+>> solid colour now takes 10 milliseconds rather than 160!  This ended
+>> up shaving about a second off the boot time of the project I'm
+>> working on.
+>
+> In addition to the improved startup speed, I see the potential for a
+> huge increase in graphical menu responsiveness if caching is enabled.
+> Would framebuffer draw and image blitting performance be improved by
+> using write-combining with MTRRs?
 
-> Note that there have been other requests for changes to this same
-> file. For example, see this:
-> https://bugs.launchpad.net/ubuntu/+source/os-prober/+bug/420900
+   Yes, I think it would.  I was thinking about this over the weekend and I 
+think if we examine the PCI BARs and ensure that the memory we're adding to 
+the variable-length MTRRs is marked prefetchable, that should exclude those 
+cards that have registers mapped in that area (besides, I seriously doubt 
+there would be registers in the framebuffer section of memory -- that would 
+just be counterproductive for any graphics adapter), and should be the safety 
+check vladimir's asking for as well.
 
-I've arranged for that bug to be closed once this change reaches Ubuntu.
-
-Regards,
-
--- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+  --S
 
