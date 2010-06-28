@@ -1,56 +1,54 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OT9u0-0004OU-Q0
-	for mharc-grub-devel@gnu.org; Mon, 28 Jun 2010 04:41:17 -0400
-Received: from [140.186.70.92] (port=42024 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OT9tq-00046c-Rj
-	for grub-devel@gnu.org; Mon, 28 Jun 2010 04:41:11 -0400
+	id 1OTARb-0003Zl-ER
+	for mharc-grub-devel@gnu.org; Mon, 28 Jun 2010 05:15:59 -0400
+Received: from [140.186.70.92] (port=52562 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OTAQq-00038C-7c
+	for grub-devel@gnu.org; Mon, 28 Jun 2010 05:15:56 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1OT9hT-000623-Cu
-	for grub-devel@gnu.org; Mon, 28 Jun 2010 04:28:20 -0400
-Received: from mail-ww0-f41.google.com ([74.125.82.41]:54065)
+	(envelope-from <phcoder@gmail.com>) id 1OTAQG-0005nl-1C
+	for grub-devel@gnu.org; Mon, 28 Jun 2010 05:15:12 -0400
+Received: from mail-bw0-f41.google.com ([209.85.214.41]:54182)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1OT9hT-00061q-61
-	for grub-devel@gnu.org; Mon, 28 Jun 2010 04:28:19 -0400
-Received: by wwf26 with SMTP id 26so2699009wwf.0
-	for <grub-devel@gnu.org>; Mon, 28 Jun 2010 01:28:13 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1OTAQF-0005na-Oa
+	for grub-devel@gnu.org; Mon, 28 Jun 2010 05:14:36 -0400
+Received: by bwz9 with SMTP id 9so663321bwz.0
+	for <grub-devel@gnu.org>; Mon, 28 Jun 2010 02:14:34 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from
 	:user-agent:mime-version:to:subject:references:in-reply-to
 	:x-enigmail-version:content-type;
-	bh=kulpX13BPliHi3kPF52nG1IO/yJmlwkwtPzIfpDf8v0=;
-	b=gU+xAZ8eb1HrfMaeesV4iTYx44/MlGV5mhrOVHAbwC6VNs1pS7Eut175AIlH0GRZJa
-	adKWgSf+j0vbcdbB7XCrzGzlWsUlT/rV7B8I2Kj863HibAvN/jOZWYAVvaKAXdIBNYpq
-	mm23kLDcVF//kCq7+yMrQe5Sp/w8F/A5aHLRs=
+	bh=cIvw36iUv60b0kU6VDMFraWHrDOKaGZGXW2e8BJSTcQ=;
+	b=oTnZCtivXKz90Be741mAbgDxKVYqfDyKxcZgJyakZdl9AYyJF5Z3OyWMOX+EegNnig
+	AR0qwlKzqpEhWjXTMczkqQ0xuXKilz3KKQHQ2Otz9Qxw6e+oDJLAGh1RYDG9VaLxj98N
+	ZpRRyCHlvk1Bb8xvzYuuTnBq/ugh5GdGHWTOY=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:x-enigmail-version:content-type;
-	b=sh2IgRS78bWHs2/8LBVWgUoFXGKNrxSUxCpCvzjqzkwRQNGzn1u99Nx9lI67PoL5iV
-	FxwottjBda10KFIs/Ng6CciKQzVCehwaxh9k8dAKeWxG3tzcSVFB2Av5eBh2lzC30CXA
-	ChWgZp9aGOeOfMp/Q2yNPV2xRtDOSj1q//trQ=
-Received: by 10.216.90.3 with SMTP id d3mr3346199wef.110.1277713692308;
-	Mon, 28 Jun 2010 01:28:12 -0700 (PDT)
-Received: from debian.bg45.phnet (gprs55.swisscom-mobile.ch [193.247.250.55])
-	by mx.google.com with ESMTPS id
-	k13sm4311860wed.35.2010.06.28.01.28.07
+	b=S7OAzDLPYklgq/CgovXj5LM0V+ysztm0E8yl/7jxxmjgtzBzAsuOV0xJHC8i+YZ2Ij
+	ERIJjkSAq366WUG9OAEcBdy2rZd03BlTjE7FA6Brm7Cp7kPLAuwsYF4htCnUWFi9b7ss
+	lGe7bkvJ/rq+D1fnjn86eDgRIbx97/wDqDZ5k=
+Received: by 10.204.6.10 with SMTP id 10mr3312739bkx.191.1277716474531;
+	Mon, 28 Jun 2010 02:14:34 -0700 (PDT)
+Received: from debian.bg45.phnet ([81.62.191.77])
+	by mx.google.com with ESMTPS id u3sm17712439bkz.12.2010.06.28.02.14.33
 	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Mon, 28 Jun 2010 01:28:10 -0700 (PDT)
-Message-ID: <4C285D14.9040808@gmail.com>
-Date: Mon, 28 Jun 2010 10:28:04 +0200
+	Mon, 28 Jun 2010 02:14:33 -0700 (PDT)
+Message-ID: <4C2867F1.9040805@gmail.com>
+Date: Mon, 28 Jun 2010 11:14:25 +0200
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
 	rv:1.9.1.9) Gecko/20100515 Icedove/3.0.4
 MIME-Version: 1.0
 To: grub-devel@gnu.org
-References: <4BF92009.2030803@gmail.com>
-	<20100620045258.GA1083@math.berkeley.edu>
-In-Reply-To: <20100620045258.GA1083@math.berkeley.edu>
+References: <20100625085834.GM21862@riva.ucam.org>
+In-Reply-To: <20100625085834.GM21862@riva.ucam.org>
 X-Enigmail-Version: 1.0.1
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="------------enigD1F38BF0C27578DA4A4A78D7"
+	boundary="------------enig0A3B7345656FFDA87196A893"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Vendor power-on button
+Subject: Re: [RFC] Hacky MTRR support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -63,184 +61,130 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 28 Jun 2010 08:41:11 -0000
+X-List-Received-Date: Mon, 28 Jun 2010 09:15:57 -0000
 
 This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigD1F38BF0C27578DA4A4A78D7
-Content-Type: multipart/mixed;
- boundary="------------020400090509020805050908"
-
-This is a multi-part message in MIME format.
---------------020400090509020805050908
+--------------enig0A3B7345656FFDA87196A893
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On 06/20/2010 06:52 AM, Paul Vojta wrote:
-> On Sun, May 23, 2010 at 02:31:05PM +0200, Vladimir '??-coder/phcoder' S=
-erbinenko wrote:
->  =20
->> Hello, all. I've just merged vendor power-on button support into
->> mainline. Here is extract from manual:
->>    =20
-> [snip]
->
->  =20
->> If you have a laptop which has a similar feature could you figure your=
+On 06/25/2010 10:58 AM, Colin Watson wrote:
+> I recently posted ("Subject: [PATCH] Optimise memset on i386" - sorry, =
+I
+> don't seem to have a route to lists.gnu.org at the moment so I can't
+> post an archive link) about optimising GRUB's video initialisation, and=
 
->> address and contribute?
->>    =20
-> I have a Dell XPS M1330, and GRUB_BUTTON_CMOS_ADDRESS=3D85:3 works also=
- for me.
->
-> However, I do have one question.
->
-> I have it set up now to boot directly into Linux when I use the main po=
-wer-on
-> button, and I use the auxiliary button to get a boot menu, defaulting
-> to Windows.  But when I boot Windows using that button, it starts up
-> a MediaDirect setup screen (in addition to regular Windows).  Would it =
-be
-> possible to (optionally) clear the vendor power-on button bit in the
-> cmos before booting?
->  =20
-Please try the attached patch. And add:
-GRUB_BUTTON_CMOS_CLEAN=3Dyes
-> --Paul Vojta, vojta@math.berkeley.edu
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
->  =20
+> hinted that it might be possible to do better by implementing MTRRs as
+> well in order to allow the system to combine writes to video memory
+> rather than taking a cache stall for every single write.  I can report
+> that, at least on the hardware I was using, it does make a significant
+> difference: filling the screen with solid colour now takes 10
+> milliseconds rather than 160!  This ended up shaving about a second off=
 
+> the boot time of the project I'm working on.
+>
+> On Linux, you can tell whether this is likely to be the case by
+> comparing the kernel log from startup with /proc/mtrr.  For example, on=
+
+> my Dell Latitude D830 with BIOS version A02, the kernel log says:
+>
+>   MTRR variable ranges enabled:
+>     0 base 000000000 mask F80000000 write-back
+>     1 base 080000000 mask FC0000000 write-back
+>     2 base 0BF800000 mask FFF800000 uncachable
+>     3 base 0BF700000 mask FFFF00000 uncachable
+>     4 disabled
+>     5 disabled
+>     6 disabled
+>     7 disabled
+>
+> ... while /proc/mtrr says:
+>
+>   reg00: base=3D0x000000000 (    0MB), size=3D 2048MB, count=3D1: write=
+-back
+>   reg01: base=3D0x080000000 ( 2048MB), size=3D 1024MB, count=3D1: write=
+-back
+>   reg02: base=3D0x0bf800000 ( 3064MB), size=3D    8MB, count=3D1: uncac=
+hable
+>   reg03: base=3D0x0bf700000 ( 3063MB), size=3D    1MB, count=3D1: uncac=
+hable
+>   reg04: base=3D0x0e0000000 ( 3584MB), size=3D  256MB, count=3D1: write=
+-combining
+>
+> The extra write-combining entry there matches the video memory aperture=
+
+> (you can check this by comparing with /proc/iomem and 'lspci -vvnn'),
+> and I think it's set up by the X driver.
+>
+> The following patch is against 1.98, since that's what I was developing=
+
+> on.  I'm not posting this as a serious merge proposal right now so I
+> haven't included a ChangeLog or anything; this is just an RFC, and migh=
+t
+> be useful for others interested in this kind of thing (Seth Goldberg
+> commented on IRC that he had been looking into something similar).
+>
+> Flaws in this approach include:
+>
+>   * Doesn't work with anything other than the generic Intel MTRR system=
+
+>     (although modern AMD chips have this too)
+>
+>   * Very simplistic MTRR handling: anything other than a card with a
+>     power-of-two memory region aligned on a same-power-of-two boundary
+>     will degrade to previous behaviour
+>
+>   * Might break older cards where write-combining isn't permitted (I
+>     found an Intel paper saying such cards existed); in particular it's=
+
+>     possible that some cards might put registers in that region
+>
+>   * Entirely unconfigurable
+>
+> It's also probably in the wrong place in the tree; I imagine EFI driver=
+s
+> would want to do much the same thing, for example - and my patch has fa=
+r
+> too many magic constants.  I did at least take care to disable any MTRR=
+
+> added by GRUB before starting the target kernel; who knows what effects=
+
+> that might have, especially on multiprocessor systems (although Linux
+> does work around out-of-sync MTRRs across CPUs).
+>
+> Still, I'd like to know whether this is of general enough interest to
+> merit polishing it up and maybe offering it as some kind of configurabl=
+e
+> option.  I do think that this is a BIOS bug, but it seems to be a not
+> uncommon one and it does have a pretty noticeable effect on GRUB's vide=
+o
+> performance.
+>
+>  =20
+In GRUB the stability is more important than speed. So blindly enabling
+this on all cards would be bad. Perhaps it's better to enable MTRR only
+with native drivers or at least have PCIID whitelist.
+It's worth doing but we have to be cautious about it
+x86 is particular in that uncached and buffered addresses are the same.
+On MIPS it's not the case.
+I think it's better to add an argument to
+grub_pci_device_map_range/grub_pci_device_unmap_range.
+> +#define cpuid(num,a,b,c,d) \
+> +  asm volatile ("xchgl %%ebx, %1; cpuid; xchgl %%ebx, %1" \
+> +                : "=3Da" (a), "=3Dr" (b), "=3Dc" (c), "=3Dd" (d)  \
+> +                : "0" (num))
+> +
+>  =20
+We already have cpuid functions in tsc.h. I've seen other uncleannesses
+but as you said it's meant only as a demo
 
 --=20
 Regards
 Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
---------------020400090509020805050908
-Content-Type: text/x-diff;
- name="cmosclean.diff"
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: attachment;
- filename="cmosclean.diff"
 
-=3D=3D=3D modified file 'commands/i386/cmostest.c'
---- commands/i386/cmostest.c	2010-05-22 18:28:09 +0000
-+++ commands/i386/cmostest.c	2010-06-28 08:24:28 +0000
-@@ -22,20 +22,32 @@
- #include <grub/cmos.h>
-=20
- static grub_err_t
--grub_cmd_cmostest (struct grub_command *cmd __attribute__ ((unused)),
--		   int argc, char *argv[])
-+parse_args (int argc, char *argv[], int *byte, int *bit)
- {
--  int byte, bit;
-   char *rest;
-=20
-   if (argc !=3D 1)
-     return grub_error (GRUB_ERR_BAD_ARGUMENT, "Address required.");
-=20
--  byte =3D grub_strtoul (argv[0], &rest, 0);
-+  *byte =3D grub_strtoul (argv[0], &rest, 0);
-   if (*rest !=3D ':')
-     return grub_error (GRUB_ERR_BAD_ARGUMENT, "Address required.");
-=20
--  bit =3D grub_strtoul (rest + 1, 0, 0);
-+  *bit =3D grub_strtoul (rest + 1, 0, 0);
-+
-+  return GRUB_ERR_NONE;
-+}
-+
-+static grub_err_t
-+grub_cmd_cmostest (struct grub_command *cmd __attribute__ ((unused)),
-+		   int argc, char *argv[])
-+{
-+  int byte, bit;
-+  grub_err_t err;
-+
-+  err =3D parse_args (argc, argv, &byte, &bit);
-+  if (err)
-+    return err;
-=20
-   if (grub_cmos_read (byte) & (1 << bit))
-     return GRUB_ERR_NONE;
-@@ -43,7 +55,22 @@
-   return grub_error (GRUB_ERR_TEST_FAILURE, "false");
- }
-=20
--static grub_command_t cmd;
-+static grub_err_t
-+grub_cmd_cmosclean (struct grub_command *cmd __attribute__ ((unused)),
-+		    int argc, char *argv[])
-+{
-+  int byte, bit;
-+  grub_err_t err;
-+
-+  err =3D parse_args (argc, argv, &byte, &bit);
-+  if (err)
-+    return err;
-+
-+  grub_cmos_write (byte, grub_cmos_read (byte) & (~(1 << bit)));
-+  return GRUB_ERR_NONE;
-+}
-+
-+static grub_command_t cmd, cmd_clean;
-=20
- =0C
- GRUB_MOD_INIT(cmostest)
-@@ -51,9 +78,13 @@
-   cmd =3D grub_register_command ("cmostest", grub_cmd_cmostest,
- 			       "cmostest BYTE:BIT",
- 			       "Test bit at BYTE:BIT in CMOS.");
-+  cmd_clean =3D grub_register_command ("cmosclean", grub_cmd_cmosclean,
-+				     "cmosclean BYTE:BIT",
-+				     "Clean bit at BYTE:BIT in CMOS.");
- }
-=20
- GRUB_MOD_FINI(cmostest)
- {
-   grub_unregister_command (cmd);
-+  grub_unregister_command (cmd_clean);
- }
-
-=3D=3D=3D modified file 'util/grub-mkconfig.in'
---- util/grub-mkconfig.in	2010-06-28 00:39:49 +0000
-+++ util/grub-mkconfig.in	2010-06-28 08:26:35 +0000
-@@ -254,6 +254,7 @@
-   GRUB_HIDDEN_TIMEOUT_BUTTON \
-   GRUB_TIMEOUT_BUTTON \
-   GRUB_BUTTON_CMOS_ADDRESS \
-+  GRUB_BUTTON_CMOS_CLEAN \
-   GRUB_DISTRIBUTOR \
-   GRUB_CMDLINE_LINUX \
-   GRUB_CMDLINE_LINUX_DEFAULT \
-
-=3D=3D=3D modified file 'util/grub.d/00_header.in'
---- util/grub.d/00_header.in	2010-06-17 15:01:17 +0000
-+++ util/grub.d/00_header.in	2010-06-28 08:25:59 +0000
-@@ -253,6 +253,12 @@
- make_timeout "${GRUB_HIDDEN_TIMEOUT}" "${GRUB_TIMEOUT}"
- fi
-=20
-+if [ "x$GRUB_BUTTON_CMOS_ADDRESS" !=3D "x" ] && [ "x$GRUB_BUTTON_CMOS_CL=
-EAN" !=3D "xyes" ]; then
-+    cat <<EOF
-+cmosclean $GRUB_BUTTON_CMOS_ADDRESS
-+EOF
-+fi
-+
- # Play an initial tune
- if [ "x${GRUB_INIT_TUNE}" !=3D "x" ] ; then
-   cat << EOF
-
-
---------------020400090509020805050908--
-
---------------enigD1F38BF0C27578DA4A4A78D7
+--------------enig0A3B7345656FFDA87196A893
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -249,10 +193,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.10 (GNU/Linux)
 Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-iF4EAREKAAYFAkwoXRQACgkQNak7dOguQgn0iQEAwPnybuFy8zCdK8+7J/UV4nHn
-ADN+nUglARO97fei8pgBALKwOHS4Hnu87TWdfNIfhdtPUDS3f5mGBCxDSryEC7CO
-=SOoT
+iF4EAREKAAYFAkwoZ/EACgkQNak7dOguQgnZ4QD/ZLuLy2sKRLiLVEce5lsUloOV
+b7J+GRvgXgrsr+4KGNMA/18CkYG6iKnD+EL3BEkoXhy0jfOw7vTS6DXosafhiIOi
+=lewI
 -----END PGP SIGNATURE-----
 
---------------enigD1F38BF0C27578DA4A4A78D7--
+--------------enig0A3B7345656FFDA87196A893--
 
