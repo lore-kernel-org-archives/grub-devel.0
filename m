@@ -1,56 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OSstx-0008On-U2
-	for mharc-grub-devel@gnu.org; Sun, 27 Jun 2010 10:32:06 -0400
-Received: from [140.186.70.92] (port=51537 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OSstu-0008LW-1d
-	for grub-devel@gnu.org; Sun, 27 Jun 2010 10:32:03 -0400
+	id 1OT1nl-0003iw-LE
+	for mharc-grub-devel@gnu.org; Sun, 27 Jun 2010 20:02:17 -0400
+Received: from [140.186.70.92] (port=41679 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OT1ni-0003in-0S
+	for grub-devel@gnu.org; Sun, 27 Jun 2010 20:02:15 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1OSsts-000703-Pk
-	for grub-devel@gnu.org; Sun, 27 Jun 2010 10:32:01 -0400
-Received: from mail-bw0-f41.google.com ([209.85.214.41]:50732)
+	(envelope-from <cjwatson@ubuntu.com>) id 1OT1ng-0008KZ-J3
+	for grub-devel@gnu.org; Sun, 27 Jun 2010 20:02:13 -0400
+Received: from smarthost02.mail.zen.net.uk ([212.23.3.141]:36969)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1OSsts-0006zn-Jy
-	for grub-devel@gnu.org; Sun, 27 Jun 2010 10:32:00 -0400
-Received: by bwz9 with SMTP id 9so311782bwz.0
-	for <grub-devel@gnu.org>; Sun, 27 Jun 2010 07:31:58 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:x-enigmail-version:content-type;
-	bh=9B19MmlBt57BLVRVndI/+F7fYuFmMQLjd+fxLO0jy6g=;
-	b=SSbFx9ntY38ZV6javWDFHxWrXHTTHhqz2uoxk6pZmieBy0E5L2ShDB6a7KwQ0BMYY+
-	C9+77bFHIYE+1DkSlj5kyJLdFrrpLYyXNPI1EGrGryisjouutwi+IO9cCgXJyBKq0DtS
-	AjCeSGNUjo2WwA4Z1hY/Tj7cc/UC6iTpWKGDQ=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=u06oFB0QPiq5g1D8n0ogC5q9cn5sxzuU1DRB/IjnVqubZwFB6CvugT0lU16M0eONov
-	lb7eBIW620gK0nmI+ehJ5/D6dkji9BfgPjNl4X+gVmKQJEvi6dCEhoM8j4RoXJ9ngdXV
-	sLCM2USHGldyvhg7ccr69mLmrGlmZb0zG3kLQ=
-Received: by 10.204.133.87 with SMTP id e23mr2484549bkt.182.1277649118743;
-	Sun, 27 Jun 2010 07:31:58 -0700 (PDT)
-Received: from debian.bg45.phnet (126.89.202.62.cust.bluewin.ch
-	[62.202.89.126])
-	by mx.google.com with ESMTPS id g16sm13857254bks.11.2010.06.27.07.31.57
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Sun, 27 Jun 2010 07:31:57 -0700 (PDT)
-Message-ID: <4C2760D4.2020200@gmail.com>
-Date: Sun, 27 Jun 2010 16:31:48 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.1.9) Gecko/20100515 Icedove/3.0.4
+	(envelope-from <cjwatson@ubuntu.com>) id 1OT1ng-0008KN-As
+	for grub-devel@gnu.org; Sun, 27 Jun 2010 20:02:12 -0400
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost02.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>)
+	id 1OT1nd-0007Ru-4d; Mon, 28 Jun 2010 00:02:09 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) id 1OT1nb-0007s7-00; Mon, 28 Jun 2010 01:02:07 +0100
+Date: Mon, 28 Jun 2010 01:02:06 +0100
+From: Colin Watson <cjwatson@ubuntu.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Message-ID: <20100628000206.GW21862@riva.ucam.org>
+References: <20100618183408.12015.77315.reportbug@feather>
+	<20100620221937.GS12396@riva.ucam.org> <4C24FAA0.5060303@gmail.com>
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-References: <AANLkTikGcCfRrJKl52HvUGT4eTpa78ogOosBpD-1g5BT@mail.gmail.com>
-In-Reply-To: <AANLkTikGcCfRrJKl52HvUGT4eTpa78ogOosBpD-1g5BT@mail.gmail.com>
-X-Enigmail-Version: 1.0.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig5AE294537A411114CCF099D6"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Changes to 10_linux (based on grub2 1.98) to generate
- boot 	stanza for Xen hypervisor (fix for bug #30257)
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <4C24FAA0.5060303@gmail.com>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost02-IP: [82.69.40.219]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Cc: Josh Triplett <josh@joshtriplett.org>, 586358@bugs.debian.org
+Subject: Re: Bug#586358: grub-pc: Please handle DOS line endings in "cat"
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -63,101 +45,140 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 27 Jun 2010 14:32:03 -0000
+X-List-Received-Date: Mon, 28 Jun 2010 00:02:16 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig5AE294537A411114CCF099D6
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+On Fri, Jun 25, 2010 at 08:51:12PM +0200, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
+> Colin Watson wrote:
+> > On Fri, Jun 18, 2010 at 11:34:08AM -0700, Josh Triplett wrote:
+> >> The "cat" command, if given a file with DOS line endings, will show the
+> >> \r at the end of every line as a control character.  For convenience,
+> >> please consider adding support for this in "cat", ideally automatically.
+> >
+> > Makes sense to me.  grub-devel, how about this patch?
+> 
+> Unconditionaly stripping \r is a bad idea because sometimes cat in grub
+> is used to determine why the system fails to boot. And if by a stupid
+> action fstab becomes DOS-formated 'cat /etc/fstab' will fail to show
+> this important point. But it's ok to add an option for cat'ing DOS
+> files.
 
-On 06/26/2010 02:34 AM, Dante Cinco wrote:
->
-> I have attached a patch that will add the capability in the 10_linux
-> grub2 script to detect and generate boot stanzas in grub.cfg for Xen
-> hypervisors (if present). It relies on the presence of
-> CONFIG_XEN_DOM0=3Dy to identify dom0 kernels and pairs them with each
-> version of the hypervisor that is present. It uses the multiboot
-> command for the Xen hypervisor image and the module command for the
-> vmlinuz kernel and initrd.img. It also explicitly sources
-> /etc/default/grub to define a new Xen-only variable called
-> GRUB_CMDLINE_XEN_DEFAULT. The alternative is to export this in
-> /usr/sbin/grub-mkconfig like the other GRUB variables. It will also
-> generate a boot stanza for the dom0 kernel without the hypervisor (in
-> case the hypervisor is broken).
-There is a patch on ML already, it has some problems but they are likely
-to affect any other approach. I won't even have a look at any
-alternative patches unless a good reason for it is given.
->
-> There is a GNU GRUB bug filed on this which is bug #30257: 10_linux
-> ignores xen hypervisor entries and dom0 kernels.
->
-> Here's an example of an actual Xen boot stanza. The dummy=3Ddummy in th=
-e
-> vmlinuz line is needed due to some bug in GRUB or Xen. Without it, the
-> boot will hang or stop and hit the initramfs (BusyBox) prompt.
->
-> /boot/grub/grub.cfg:
->
-> menuentry 'xen-4.0 osa-dom0 , with Linux 2.6.32.15-xen' --class
-> osa-dom0 --class gnu-linux --class gnu --class os {
-> recordfail
-> insmod lvm
-> insmod ext2
-> set root=3D'(system-dom0_0)'
-> search --no-floppy --fs-uuid --set cc290394-fa2a-4e13-9024-3bc5a5b9215d=
+OK.  How about the following patch, then?
 
-> multiboot /boot/xen-4.0.gz  com1=3D115200,8n1 console=3Dcom1 dom0_mem=3D=
-512M
-> dom0_max_vcpus=3D1 dom0_vcpus_pin=3Dtrue  iommu=3D1,passthrough,no-intr=
-emap
->  loglvl=3Dall loglvl_guest=3Dall loglevl=3D10 debug  apic=3Don
-> apic_verbosity=3Dverbose  extra_guest_irqs=3D80 acpi=3Dforce numa=3Don
-> module /boot/vmlinuz-2.6.32.15-xen dummy=3Ddummy
-> root=3D/dev/mapper/system-dom0_0 ro quiet  earlyprintk=3Dxen loglevel=3D=
-10
-> debug acpi=3Dforce console=3Dhvc0,115200n8
-> module /boot/initrd.img-2.6.32.15-xen
-> }
->
-> /etc/default/grub:
->
-> GRUB_CMDLINE_XEN_DEFAULT=3D" com1=3D115200,8n1 console=3Dcom1 dom0_mem=3D=
-512M
-> dom0_max_vcpus=3D1 dom0_vcpus_pin=3Dtrue  iommu=3D1,passthrough,no-intr=
-emap
->  loglvl=3Dall loglvl_guest=3Dall loglevl=3D10 debug  apic=3Don
-> apic_verbosity=3Dverbose  extra_guest_irqs=3D80 acpi=3Dforce numa=3Don"=
+> In this case we probably need to mark unix newlines somehow to
+> detect a reverse problem
 
->
-> - Dante Cinco
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->  =20
+I think we can live without this.  It adds complexity (I can't
+immediately think of a neat way to represent this visually) and I think
+it would be needed quite rarely.  Besides, I was looking around for
+examples and noticed that when vim is in DOS mode it simply treats both
+\r\n and \n as newlines.  That seems a good enough precedent for me.
 
+2010-06-20  Colin Watson  <cjwatson@ubuntu.com>
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+	* commands/cat.c (options): New variable.
+	(grub_cmd_cat): Parse options.  If the --dos option is given, print
+	DOS-style "\r\n" line endings as simple newlines.
+	(GRUB_MOD_INIT): Use extcmd.
+	(GRUB_MOD_FINI): Likewise.
+	* docs/grub.texi (cat): Document --dos.
 
+=== modified file 'commands/cat.c'
+--- commands/cat.c	2010-03-01 19:24:34 +0000
++++ commands/cat.c	2010-06-27 23:56:11 +0000
+@@ -23,19 +23,28 @@
+ #include <grub/term.h>
+ #include <grub/misc.h>
+ #include <grub/gzio.h>
+-#include <grub/command.h>
++#include <grub/extcmd.h>
+ #include <grub/i18n.h>
+ 
+-static grub_err_t
+-grub_cmd_cat (grub_command_t cmd __attribute__ ((unused)),
+-	      int argc, char **args)
++static const struct grub_arg_option options[] =
++  {
++    {"dos", -1, 0, N_("Accept DOS-style CR/NL line endings."), 0, 0},
++    {0, 0, 0, 0, 0, 0}
++  };
+ 
++static grub_err_t
++grub_cmd_cat (grub_extcmd_t cmd, int argc, char **args)
+ {
++  struct grub_arg_list *state = cmd->state;
++  int dos = 0;
+   grub_file_t file;
+   char buf[GRUB_DISK_SECTOR_SIZE];
+   grub_ssize_t size;
+   int key = 0;
+ 
++  if (state[0].set)
++    dos = 1;
++
+   if (argc != 1)
+     return grub_error (GRUB_ERR_BAD_ARGUMENT, "file name required");
+ 
+@@ -54,6 +63,11 @@ grub_cmd_cat (grub_command_t cmd __attri
+ 
+ 	  if ((grub_isprint (c) || grub_isspace (c)) && c != '\r')
+ 	    grub_putchar (c);
++	  else if (dos && c == '\r' && buf[i + 1] == '\n')
++	    {
++	      grub_putchar ('\n');
++	      i++;
++	    }
+ 	  else
+ 	    {
+ 	      grub_setcolorstate (GRUB_TERM_COLOR_HIGHLIGHT);
+@@ -74,15 +88,16 @@ grub_cmd_cat (grub_command_t cmd __attri
+   return 0;
+ }
+ 
+-static grub_command_t cmd;
++static grub_extcmd_t cmd;
+ 
+ GRUB_MOD_INIT(cat)
+ {
+-  cmd = grub_register_command_p1 ("cat", grub_cmd_cat,
+-				  N_("FILE"), N_("Show the contents of a file."));
++  cmd = grub_register_extcmd ("cat", grub_cmd_cat, GRUB_COMMAND_FLAG_BOTH,
++			      N_("FILE"), N_("Show the contents of a file."),
++			      options);
+ }
+ 
+ GRUB_MOD_FINI(cat)
+ {
+-  grub_unregister_command (cmd);
++  grub_unregister_extcmd (cmd);
+ }
 
+=== modified file 'docs/grub.texi'
+--- docs/grub.texi	2010-06-26 09:50:39 +0000
++++ docs/grub.texi	2010-06-27 23:45:11 +0000
+@@ -1624,13 +1624,19 @@ a menu entry).
+ @node cat
+ @subsection cat
+ 
+-@deffn Command cat file
++@deffn Command cat [@option{--dos}] file
+ Display the contents of the file @var{file}. This command may be useful
+ to remind you of your OS's root partition:
+ 
+ @example
+ grub> @kbd{cat /etc/fstab}
+ @end example
++
++If the @option{--dos} option is used, then carriage return / new line pairs
++will be displayed as a simple new line.  Otherwise, the carriage return will
++be displayed as a control character (@samp{<d>}) to make it easier to see
++when boot problems are caused by a file formatted using DOS-style line
++endings.
+ @end deffn
+ 
+ 
 
---------------enig5AE294537A411114CCF099D6
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+Thanks,
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iF4EAREKAAYFAkwnYNwACgkQNak7dOguQgk4gQEApUyLIbuZof+GsT7LutSYA1eJ
-ZxgVKcrHuC6f73FpPPEA+gL+KlyoSHcMObjlpqzOF3XhTiHXpVsBNceiWwwlMfFR
-=ScNl
------END PGP SIGNATURE-----
-
---------------enig5AE294537A411114CCF099D6--
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
