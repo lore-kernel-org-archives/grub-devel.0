@@ -1,54 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OURG3-0008TN-Ka
-	for mharc-grub-devel@gnu.org; Thu, 01 Jul 2010 17:25:19 -0400
-Received: from [140.186.70.92] (port=34274 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OURFv-0008FN-RA
-	for grub-devel@gnu.org; Thu, 01 Jul 2010 17:25:16 -0400
+	id 1OUSM6-0003J8-PX
+	for mharc-grub-devel@gnu.org; Thu, 01 Jul 2010 18:35:38 -0400
+Received: from [140.186.70.92] (port=59328 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OUSLy-0003Gh-SH
+	for grub-devel@gnu.org; Thu, 01 Jul 2010 18:35:35 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1OURFq-0007mx-PH
-	for grub-devel@gnu.org; Thu, 01 Jul 2010 17:25:11 -0400
-Received: from mail-bw0-f41.google.com ([209.85.214.41]:62588)
-	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1OURFq-0007mt-J5
-	for grub-devel@gnu.org; Thu, 01 Jul 2010 17:25:06 -0400
-Received: by bwz9 with SMTP id 9so1497755bwz.0
-	for <grub-devel@gnu.org>; Thu, 01 Jul 2010 14:25:05 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:x-enigmail-version:content-type;
-	bh=uKM84vEADdtRuHZ3nrFXAn81i6pR4PJG7TgM/cjodME=;
-	b=nQnb5S6tP9TCa32Aiqm6nUVg0lRR5X8rx6YI/R48mIfE5MNib9Pbp9eUUCqRzI87pV
-	QUv71RIiBrAlH4fSM32TlFE5tN7QAPRzkTbTHYpwd6b9OdHWYackblaZNGzY4zKBSbZ5
-	0xWkbcvDTk34oRridqbs43T/9BMOYzXZV61aw=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=qGCpQ8/p4RfY1GBy1jW2bsmhm2ChatAC9XDLfErH7dIv47/ZbF/nJ7/8IC2wgMhQzg
-	4meqTnT9pQPn1QHKSdHaFnVD5MkSYncB0aax9ZeAjEK89tpMKyVCT3p7OwRgLHviMmP3
-	HpjCoZ8GWwugKfiZgtfU7/I98PtPjNySBLVIU=
-Received: by 10.204.59.134 with SMTP id l6mr30347bkh.156.1278019505553;
-	Thu, 01 Jul 2010 14:25:05 -0700 (PDT)
-Received: from debian.bg45.phnet ([81.62.28.146])
-	by mx.google.com with ESMTPS id bh14sm14153943bkb.2.2010.07.01.14.25.03
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Thu, 01 Jul 2010 14:25:03 -0700 (PDT)
-Message-ID: <4C2D07AC.6020006@gmail.com>
-Date: Thu, 01 Jul 2010 23:25:00 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.1.9) Gecko/20100515 Icedove/3.0.4
-MIME-Version: 1.0
+	(envelope-from <tomdavies04@yahoo.co.uk>) id 1OUSLt-00088G-VP
+	for grub-devel@gnu.org; Thu, 01 Jul 2010 18:35:30 -0400
+Received: from web24107.mail.ird.yahoo.com ([87.248.114.171]:44857)
+	by eggs.gnu.org with smtp (Exim 4.69)
+	(envelope-from <tomdavies04@yahoo.co.uk>) id 1OUSLt-000882-Lb
+	for grub-devel@gnu.org; Thu, 01 Jul 2010 18:35:25 -0400
+Received: (qmail 60071 invoked by uid 60001); 1 Jul 2010 22:35:23 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.co.uk; s=s1024;
+	t=1278023723; bh=Ud7alsMPE70j3XvygqeuwLWd46qUMMRtsAx2j9JGknU=;
+	h=Message-ID:X-YMail-OSG:Received:X-Mailer:Date:From:Subject:To:MIME-Version:Content-Type;
+	b=CCmurUZaDGjt/CIM0QTRwUc8Axt39P8pwLK/7ehX7za1tN43/gaIdV0RkCMUFHt67kJMN0In9VbtsPdjMBYkyIgNelMYvtjAaxLOU6twK0xin+vkYzECRhQGyU4KQjhkAfZQp270q8myPENJxSTqkL0QGdYvFHMRGWn0e8eQeM4=
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.co.uk;
+	h=Message-ID:X-YMail-OSG:Received:X-Mailer:Date:From:Subject:To:MIME-Version:Content-Type;
+	b=jsXAjgrkdzCCQHdGjy6f7+CX6VpffXzdtuHy4VuUp21PqwV8YSvbehbDvflrVjsyxh012RgyUiN/MeqrzEWDiQA4Foyg799blGfMGGkTmPnp3pajeegvOdKDg1BIg6RjeQxj6Ow3EJM7J7K2QWRwHzgJe/03U2k1TBoacLqfcHI=;
+Message-ID: <419361.57894.qm@web24107.mail.ird.yahoo.com>
+X-YMail-OSG: 5.LeMvQVM1ksGA7jvSciG3t9C.MtMvwRpCcpHY8MOMt.mzm
+	yTwzCMhXJ2pQXbbjTecYcen4CG44_TqOTjalFbgM15XjVu7FtZlI7q_0KRBf
+	ooDk.7LQyc.2TzHCgY4ouoJSuwi.fsbmYaWWJpxybA0DLOv0F8ry2Cfy045Q
+	B_bU1JzT6ATdf5QcKY.q31sIBZeqhOaOXjmko0TDOdEs6ZNkYdIJ3LnHN4XN
+	Xh_Ng_P94lW.9lCqfiZIcvOa0y4.vB1CuR80_ax1H6fuSWd0zmVAlkzhz5pA C
+Received: from [78.105.201.166] by web24107.mail.ird.yahoo.com via HTTP;
+	Thu, 01 Jul 2010 22:35:23 GMT
+X-Mailer: YahooMailRC/397.8 YahooMailWebService/0.8.104.274457
+Date: Thu, 1 Jul 2010 22:35:23 +0000 (GMT)
+From: Tom Davies <tomdavies04@yahoo.co.uk>
 To: grub-devel@gnu.org
-References: <20100602190744.GA4058@rangda.stickybit.se>
-In-Reply-To: <20100602190744.GA4058@rangda.stickybit.se>
-X-Enigmail-Version: 1.0.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig6C6C6385E57A0CC93096C6A3"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Fix root device detection for lvm2
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="0-1820230183-1278023723=:57894"
+X-detected-operating-system: by eggs.gnu.org: FreeBSD 6.x (1)
+Subject: Support Fedora 13 initrd filenames
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,54 +47,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 01 Jul 2010 21:25:17 -0000
+X-List-Received-Date: Thu, 01 Jul 2010 22:35:36 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig6C6C6385E57A0CC93096C6A3
-Content-Type: text/plain; charset=UTF-8
+--0-1820230183-1278023723=:57894
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-On 06/02/2010 09:07 PM, sean finney wrote:
-> Index: b/util/grub.d/10_linux.in
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-> --- a/util/grub.d/10_linux.in
-> +++ b/util/grub.d/10_linux.in
-> @@ -43,7 +43,8 @@
->  esac
-> =20
->  if [ "x${GRUB_DEVICE_UUID}" =3D "x" ] || [ "x${GRUB_DISABLE_LINUX_UUID=
-}" =3D "xtrue" ] \
-> -    || ! test -e "/dev/disk/by-uuid/${GRUB_DEVICE_UUID}" ; then
-> +    || ! test -e "/dev/disk/by-uuid/${GRUB_DEVICE_UUID}" \
-> +    || [ "`grub-probe -t abstraction --device ${GRUB_DEVICE} | sed -e =
-'s,.*\(lvm\).*,\1,'`" =3D "lvm"  ] ; then
->    LINUX_ROOT_DEVICE=3D${GRUB_DEVICE}
->  else
->    LINUX_ROOT_DEVICE=3DUUID=3D${GRUB_DEVICE_UUID}
->  =20
-Applied with some chages. Thanks
+HI :)=0A=0AI installed Fedora13 yday and then updated grub2 and added the a=
+ppropriate menu item and allowed me to boot into Fedora13 with no problems =
+on 32 bit editions of each.=0A=0AThanks and and regards from=0ATom :)=0A=0A=
+=0A=0A      
+--0-1820230183-1278023723=:57894
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
-
-
-
---------------enig6C6C6385E57A0CC93096C6A3
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iF4EAREKAAYFAkwtB6wACgkQNak7dOguQgkpqgD/YS1ezvhcZBvWhrEOogz7bAnW
-snCjiSlscDNe6sF+Td8A/RaX90su8uAVSajmoZCyFDf8egJAvRJTOivfM6IIIxIV
-=x4R6
------END PGP SIGNATURE-----
-
---------------enig6C6C6385E57A0CC93096C6A3--
+<html><head><style type=3D"text/css"><!-- DIV {margin:0px;} --></style></he=
+ad><body><div style=3D"font-family:arial,helvetica,sans-serif;font-size:10p=
+t;color:#800000;"><div>HI :)<br><br>I installed Fedora13 yday and then upda=
+ted grub2 and added the appropriate menu item and allowed me to boot into F=
+edora13 with no problems on 32 bit editions of each.<br><br>Thanks and and =
+regards from<br>Tom :)<br></div>=0A</div><br>=0A=0A=0A=0A      </body></htm=
+l>
+--0-1820230183-1278023723=:57894--
 
