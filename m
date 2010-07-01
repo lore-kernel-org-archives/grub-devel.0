@@ -1,44 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OUD6F-0005MW-Sy
-	for mharc-grub-devel@gnu.org; Thu, 01 Jul 2010 02:18:15 -0400
-Received: from [140.186.70.92] (port=55903 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OUD6B-0005Ky-W4
-	for grub-devel@gnu.org; Thu, 01 Jul 2010 02:18:13 -0400
+	id 1OUIYb-00081r-Fw
+	for mharc-grub-devel@gnu.org; Thu, 01 Jul 2010 08:07:53 -0400
+Received: from [140.186.70.92] (port=50114 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OUIYA-0007mN-NX
+	for grub-devel@gnu.org; Thu, 01 Jul 2010 08:07:50 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <reynald.lercier@m4x.org>) id 1OUD6A-0006Op-Iw
-	for grub-devel@gnu.org; Thu, 01 Jul 2010 02:18:11 -0400
-Received: from mx1.polytechnique.org ([129.104.30.34]:56717)
+	(envelope-from <groknok@gmail.com>) id 1OUIXs-0007Fn-9b
+	for grub-devel@gnu.org; Thu, 01 Jul 2010 08:07:10 -0400
+Received: from mail-gy0-f169.google.com ([209.85.160.169]:49002)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <reynald.lercier@m4x.org>) id 1OUD6A-0006DJ-Ba
-	for grub-devel@gnu.org; Thu, 01 Jul 2010 02:18:10 -0400
-Received: from birdy.lacaltais.org (244.24.206-77.rev.gaoland.net
-	[77.206.24.244])
-	(using TLSv1 with cipher ADH-AES256-SHA (256/256 bits))
-	(No client certificate requested)
-	by ssl.polytechnique.org (Postfix) with ESMTP id 027AF14119FB1
-	for <grub-devel@gnu.org>; Thu,  1 Jul 2010 08:16:38 +0200 (CEST)
-Received: by birdy.lacaltais.org (Postfix, from userid 1000)
-	id 0870A1400A1; Thu,  1 Jul 2010 08:16:34 +0200 (CEST)
-Received: from localhost (localhost [127.0.0.1])
-	by birdy.lacaltais.org (Postfix) with ESMTP id E03471400A0
-	for <grub-devel@gnu.org>; Thu,  1 Jul 2010 08:16:34 +0200 (CEST)
-Date: Thu, 1 Jul 2010 08:16:34 +0200 (CEST)
-From: Reynald Lercier <reynald.lercier@m4x.org>
-X-X-Sender: reynald@birdy
-To: The development of GNU GRUB <grub-devel@gnu.org>
-In-Reply-To: <ffe9d336f3776bde4f4cd8213afe4a74@mail.hyarros.com>
-Message-ID: <alpine.DEB.2.00.1007010805550.3242@birdy>
-References: <3939aba7614d81ab0dbb3b1cd5d35caa@mail.hyarros.com>
-	<20100630094029.GN21862@riva.ucam.org>
-	<ffe9d336f3776bde4f4cd8213afe4a74@mail.hyarros.com>
-User-Agent: Alpine 2.00 (DEB 1167 2008-08-23)
+	(envelope-from <groknok@gmail.com>) id 1OUIXs-0007FU-7N
+	for grub-devel@gnu.org; Thu, 01 Jul 2010 08:07:08 -0400
+Received: by gyf1 with SMTP id 1so1330489gyf.0
+	for <grub-devel@gnu.org>; Thu, 01 Jul 2010 05:07:07 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:received:in-reply-to
+	:references:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=H/b8zSdI1JSlsNLDTIYA4DtK44SbduFjrca3JJcoz6Q=;
+	b=YLHfu4IiAYud3AIM+p5zfm1a7TYcjJBSdBMdkMBOfRt81/15FcG1m7radcWVYGnRIG
+	+cEtjBJBDyTws5oBqTkB78xgzoRnfN0kXNC7YNHreTOd/iLEzLdxn9qJnCEGjMjJF26U
+	Jt0n2PvAeNOgZqe3GpMQd3f1NNImIZywApaew=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=BkSgVTqra0ZuB7ggDPm2684NzIoRT9eBZSduC9S2EkCzM2tr0oZonGdk6LRSM+h9QV
+	voFLR4DTnM3r10vSA/gYvuCvHU/xLVb9tFmYvXcqnrNnrvacvAUTZ1cs45/7Jikeo99e
+	oJM2+nTwFaXszESXf8NHjzpDjuvY+mjMkU52E=
 MIME-Version: 1.0
-Content-Type: TEXT/PLAIN; charset=US-ASCII; format=flowed
-X-AV-Checked: ClamAV using ClamSMTP at svoboda.polytechnique.org (Thu Jul 1
-	08:16:38 2010 +0200 (CEST))
-X-Org-Mail: reynald.lercier.1989@polytechnique.org
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: UEFI Boot with Grub-Experimental
+Received: by 10.229.235.204 with SMTP id kh12mr6118173qcb.191.1277986026920; 
+	Thu, 01 Jul 2010 05:07:06 -0700 (PDT)
+Received: by 10.229.25.203 with HTTP; Thu, 1 Jul 2010 05:07:06 -0700 (PDT)
+In-Reply-To: <20100628170210.GD21862@riva.ucam.org>
+References: <841040.37429.qm@web24906.mail.ird.yahoo.com>
+	<AANLkTinWUiNSbqv8RPr9cAHLxLf5nkz4Ctm-0C0YcMfI@mail.gmail.com>
+	<20100628170210.GD21862@riva.ucam.org>
+Date: Thu, 1 Jul 2010 13:07:06 +0100
+Message-ID: <AANLkTim-fQ6FxQEV3UfbqpNPvTWw5bCH8bvbAOobQ5QS@mail.gmail.com>
+From: Piscium <groknok@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=windows-1252
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] Support Fedora 13 initrd filenames
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,106 +55,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 01 Jul 2010 06:18:13 -0000
+X-List-Received-Date: Thu, 01 Jul 2010 12:07:50 -0000
 
-Hi,
-
-I encounter very similar problemes on a my macbook pro 15', a MBP 6,2.
-
-(I need full EFI booting on this machine in order to use under linux the 
-INTEL graphic card, instead of the NVIDIA GT330M one, and finally increase 
-a lot the battery run time)
-
-
-In my case efi_video_info returns
-
-GOP info:
-List of video modes:
-0: 1680 x 1050, BGRA8, scan line 1680
-Current mode: 0
-
-Same question, what to do now with this ?
+On 28 June 2010 18:02, Colin Watson <cjwatson@ubuntu.com> wrote:
+> On Wed, Jun 23, 2010 at 08:00:27PM +0100, Piscium wrote:
+>> It would be good also to boot Fedora partitions that lack Grub. In
+>> order to do that (with initrd) I have modified 90fallback, a file from
+>> os-prober v. 1.38. I am attaching the original file and a patch file.
+>> My changes were few: I added one line, changed another and added one
+>> comment line.
+>
+> I applied this to os-prober's revision control system today. =A0Thanks!
 
 Thanks.
 
-On Wed, 30 Jun 2010, stephen@hyarros.com wrote:
+>> I am not sure where upstream for os-prober is. I downloaded 1.38 from
+>> Debian Sid. So if this is not the right mailing list to propose
+>> changes to os-prober, please let me know where I should go.
+>
+> os-prober is maintained as part of the debian-installer project. =A0Pleas=
+e
+> file bugs about it on the os-prober package in Debian.
 
-> Hi,
->
-> Thanks for the response.
->
-> After trying terminal_output, the computer screen would simply go black
-> and the machine would hang (the numlock key would not respond) after the
-> terminal_output gfx command was executed; this would happen regardless
-> of whether or not set gfxmode was called before.
->
-> I also have just tried the efi_video_info patch; the system reports:
->
-> GOP info:
-> List of video modes:
-> 0: 1024 x 768, bitonly, scan line 1024
-> Current mode: 0
->
-> Do i need to pass this information on to the kernel somehow?
->
-> Thanks.
->
-> On Wed, 30 Jun 2010 10:40:31 +0100, Colin Watson <cjwatson@ubuntu.com>
-> wrote:
->> On Wed, Jun 30, 2010 at 01:54:36AM -0700, stephen@hyarros.com wrote:
->>> After having no luck using the grub-efi-amd64 package in ubuntu, or the
->>> grub trunk, I've started trying to compile my own grub and getting it to
->>> boot on a new Intel motherboard which supports EFI.  I've not been able
->>> to get any output yet from the acutal linux kernel; usually the system
->>> will simply hang after the boot menu option is selected, or the 'boot'
->>> command is issued from the grub command line.
->>>
->>> Currently the farthest I've gotten is using the grub command line and
->>> typing in the following commands:
->>>
->>> insmod efi_gop # no impact on result
->>> insmod ext2
->>> insmod part_gpt
->>>
->>> set root=(hd0,gpt3)
->>> fakeroot # optional, no impact on result
->>
->> I guess that should be 'fakebios'.
->>
->>> error: no suitable mode found
->>
->> After 'insmod efi_gop', could you try 'insmod gfxterm' and then
->> 'terminal_output gfxterm', and see what happens?  Before the
->> terminal_output command, you can also use 'set gfxmode=MODE' (e.g. 'set
->> gfxmode=1024x768') to change its mode selection.  gfxterm can help
->> matters here, as that way you have a working video mode that the kernel
->> can be told to inherit, rather than having to probe its own.
->>
->> Unfortunately right now it's hard to get debugging information on EFI
->> video modes.  Since you're building your own GRUB anyway, though, you
->> could try this patch against trunk:
->>
->>   http://people.canonical.com/~cjwatson/tmp/grub-efivideoinfo.patch
->>
->> That will give you an 'efi_video_info' command, which should dump out
->> the available GOP modes, and might be useful to get a slightly better
->> idea of what's going on.
->>
->>> booting however
->>> _
->>>
->>> And then nothing else happens.
->>
->> It's possible that the kernel may have booted successfully, but that you
->> simply don't have a working console.  It would be useful to try pinging
->> the machine to test that.
->>
->>> I've also tried newreloc, but I don't think this has anything to do with
->>> relocations.
->>
->> Agreed.
->
->
->
+I was wondering, what is the status of os-prober vis=96=E0=96vis grub2? Is
+it a required package or optional package? Is it considered part of
+grub2 or is it an external package?
 
+>
+>> Note that there have been other requests for changes to this same
+>> file. For example, see this:
+>> https://bugs.launchpad.net/ubuntu/+source/os-prober/+bug/420900
+>
+> I've arranged for that bug to be closed once this change reaches Ubuntu.
+>
+> Regards,
+>
+> --
+> Colin Watson =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =
+=A0 =A0 =A0 =A0 [cjwatson@ubuntu.com]
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
