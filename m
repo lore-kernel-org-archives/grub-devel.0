@@ -1,45 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OUfWk-0000wr-Ew
-	for mharc-grub-devel@gnu.org; Fri, 02 Jul 2010 08:39:30 -0400
-Received: from [140.186.70.92] (port=35096 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OUfWf-0000tR-MX
-	for grub-devel@gnu.org; Fri, 02 Jul 2010 08:39:27 -0400
+	id 1OUg47-0007Jk-Hm
+	for mharc-grub-devel@gnu.org; Fri, 02 Jul 2010 09:13:59 -0400
+Received: from [140.186.70.92] (port=32824 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OUg44-0007IY-HF
+	for grub-devel@gnu.org; Fri, 02 Jul 2010 09:13:57 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <rmh.aybabtu@gmail.com>) id 1OUfWc-0006tU-Ga
-	for grub-devel@gnu.org; Fri, 02 Jul 2010 08:39:23 -0400
-Received: from mail-iw0-f169.google.com ([209.85.214.169]:55954)
+	(envelope-from <cjwatson@ubuntu.com>) id 1OUg42-0003eG-74
+	for grub-devel@gnu.org; Fri, 02 Jul 2010 09:13:56 -0400
+Received: from smarthost02.mail.zen.net.uk ([212.23.3.141]:48190)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <rmh.aybabtu@gmail.com>) id 1OUfWc-0006tP-Dj
-	for grub-devel@gnu.org; Fri, 02 Jul 2010 08:39:22 -0400
-Received: by iwn2 with SMTP id 2so2120876iwn.0
-	for <grub-devel@gnu.org>; Fri, 02 Jul 2010 05:39:21 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:sender:received:date
-	:x-google-sender-auth:message-id:subject:from:to:cc:content-type;
-	bh=0FUIc6FkKGtmxbN1f5e5AA6UZaw551dcSkExGr5cnM8=;
-	b=FN4LJb0fVi6rqfWjbUzT92wYR5rHKf08EZcDKMPHvvYrAyevNjMVt12gNpT/30Vhmn
-	zDp5GwuusoUatIcIE2aZxJ0ZqLYC0o4oLMDvjR/1WxiBVheZwTvPH3BH+Yk9251d1kU/
-	xpy4dromxzLZC+TKCfI6uuKQLozraoXYllhY0=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:sender:date:x-google-sender-auth:message-id:subject
-	:from:to:cc:content-type;
-	b=kvF5bm8pQqAxV3cE46alib5L7MysWzyu4Rlo2IkdLRqxJildh6eAew9PDtO+qz+Pfh
-	qpPk05aBBVglCRjmqo7cO5Ei5uqV21Bk/VuEbQ9c1+aoKN+U5EiAC11fjW1nci5axxMX
-	SuLcV3WfhvmUDjcVIJlujA5OmRiKh+V1SDmuo=
-MIME-Version: 1.0
-Received: by 10.231.34.77 with SMTP id k13mr742357ibd.196.1278074359700; Fri, 
-	02 Jul 2010 05:39:19 -0700 (PDT)
-Sender: rmh.aybabtu@gmail.com
-Received: by 10.231.141.73 with HTTP; Fri, 2 Jul 2010 05:39:19 -0700 (PDT)
-Date: Fri, 2 Jul 2010 14:39:19 +0200
-X-Google-Sender-Auth: ehkPhDVK8Hqjn802HZqoVqOmxcM
-Message-ID: <AANLkTimI6GhO01kgo7icpoGRegNrvgT-JQe_ddW5BP5w@mail.gmail.com>
-From: Robert Millan <rmh@gnu.org>
+	(envelope-from <cjwatson@ubuntu.com>) id 1OUg42-0003dz-0Y
+	for grub-devel@gnu.org; Fri, 02 Jul 2010 09:13:54 -0400
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost02.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1OUg3z-0001S9-E9
+	for grub-devel@gnu.org; Fri, 02 Jul 2010 13:13:51 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) for grub-devel@gnu.org
+	id 1OUg3y-0003xH-00; Fri, 02 Jul 2010 14:13:50 +0100
+Date: Fri, 2 Jul 2010 14:13:49 +0100
+From: Colin Watson <cjwatson@ubuntu.com>
 To: grub-devel@gnu.org
-Content-Type: text/plain; charset=ISO-8859-1
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Cc: Elliott@hp.com
-Subject: hybrid DOS/GPT and BIOS Boot Partition
+Message-ID: <20100702131348.GX21862@riva.ucam.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost02-IP: [82.69.40.219]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: mdadm 1.x device naming
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,79 +41,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 02 Jul 2010 12:39:28 -0000
+X-List-Received-Date: Fri, 02 Jul 2010 13:13:57 -0000
 
-Hi,
+I've been looking at Felix's raid branch which adds support for mdadm
+metadata version 1.x, and trying to bring it up to date.  The first
+thing I noticed was an issue with device naming.  With mdadm metadata
+0.9, md devices were just numbered.  Easy.  With mdadm metadata 1.x,
+devices can also be named, which gives you things like /dev/md/home.
+(There's also a "homehost" quirk for arrays that can be attached to
+multiple hosts; I propose to ignore this for now.)
 
-Sorry for breaking the thread, but I just stepped in because I
-participated in the standarisation of the BIOS Boot Partition
-mechanism, and in early discussions about this hybrid DOS/GPT protocol
-which led to the standard being discussed, and I want to clarify
-something.
+In many ways this is better.  Named devices means that you're not
+relying on enumeration which means that devices aren't going to move
+around, which is always good for GRUB.  Thus, I don't think we should
+invent an enumeration scheme and I certainly don't think we should
+require entries in device.map to map /dev/md/home to (md0), or whatever;
+that just takes us back to the bad old days.  However, we do need some
+way to name the device in GRUB.
 
-GRUB implements the BIOS Boot Partition, and SYSLINUX implements the
-hybrid DOS/GPT protocol [1].  It is too easy to get the impression
-that both protocols are somehow overlapping, or that they are
-different ways to solve the same problem. This is NOT TRUE.  They're
-actually two solutions for two very different problems.
+Does anyone object to this simple scheme?
 
-The first problem is, if we have more than one OS, how do we select
-which one to boot?
+  /dev/md/NAME => (md/NAME)
+  all other md device name formats as before
 
-GRUB implements the obvious solution (ask the user!).  But in the old
-days, MSDOS implemented an awkward scheme [2], designed with
-proprietary boot protocols in mind: multiple bootloaders can be
-installed; each bootloader can "chainload" another bootloader, so that
-even if the boot protocols are secret, it is possible to install more
-than one OS in the same PC.  I believe current MBR used with SYSLINUX
-goes a step further and allows user to select an entry, but still with
-the constraints of 440 bytes, the user interface becomes very
-unfriendly and limited.
+As far as I'm aware, we don't use slashes in GRUB device names right
+now, so this is a bit novel; but I wanted to minimise the chance of
+clashes and confusion, and I don't believe using a slash should actually
+do any harm.
 
-Note that GRUB implements part of this "chainload" mechanism as well,
-for the sake of compatibility with Microsoft Windows.  It ignores the
-"bootable flag", and allows user to chainload to a partition using
-this protocol, on request.  With GPT, there's currently no point in
-implementing it, since Windows doesn't (yet?) follow this scheme [3].
+Thanks,
 
-The second problem is, 440 bytes is such a small space, can we do
-everything we want with it?  Or can we have a bigger MBR?  Can we
-increase the amount of unmanaged code?
-
-With MSDOS labels, GRUB solved this by using the post-MBR gap as an
-extension of the MBR. The idea is that this area is unmanaged, as in,
-whoever owns the MBR also takes ownership of those sectors, and
-there's no mechanism to have more than one such area (nor any need for
-such mechanism).  SYSLINUX solved this by relying on poor, limited MBR
-as described earlier.
-
-When it comes to GPT, GRUB solved this by using a new instance of the
-same unmanaged extension of the MBR: the BIOS Boot Partition.  It's
-effectively the same thing, except that with it being a partition,
-people tend to think it somehow plays a role in the MSDOS partition
-handover protocol, and mix things up.
-
-As described earlier in this list, SYSLINUX "solved" this problem by
-implementing a poor, limited MBR which skips parts of the GPT spec
-(CRC verification IIRC) in order to squeeze their code in 440 bytes.
-There's NO NEED to restrict for this kind of constraint.  I would
-advice SYSLINUX developers to take advantage of the BIOS Boot
-Partition in order to fit whole GPT parser.
-
-I think this makes clear that both protocols aren't exclusive to each
-other, it just happens that they solve different problems, with GRUB
-and SYSLINUX only interested in one of each, and already having a
-solution (or simply not caring) about the other.
-
-[1] I refer to it in generic terms, because the implementation in
-SYSLINUX pre-dates the standard; based on my previous discussion with
-HPA, I believe he's been involved in the development of this standard,
-and the result is modeled after his implementation.
-
-[2] Partitions have a so-called "bootable flag". MBR probes for
-bootable flags and automatically selects a partition based on them.
-
-[3] Apparently, Microsoft drank the EFI kool-aid and still hasn't
-figured out that one can actually boot from a GPT label on a PC/BIOS
-system.
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
