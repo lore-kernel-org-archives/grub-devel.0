@@ -1,44 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OUl85-0003IP-GX
-	for mharc-grub-devel@gnu.org; Fri, 02 Jul 2010 14:38:25 -0400
-Received: from [140.186.70.92] (port=51915 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OU6EL-0005Ss-Hn
-	for grub-devel@gnu.org; Wed, 30 Jun 2010 18:58:14 -0400
+	id 1OUlG3-00074S-BT
+	for mharc-grub-devel@gnu.org; Fri, 02 Jul 2010 14:46:39 -0400
+Received: from [140.186.70.92] (port=58002 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OUlFy-00072s-RQ
+	for grub-devel@gnu.org; Fri, 02 Jul 2010 14:46:37 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <sean@seanius.net>) id 1OU6EK-0004A0-9q
-	for grub-devel@gnu.org; Wed, 30 Jun 2010 18:58:09 -0400
-Received: from cobija.connexer.com ([66.93.22.232]:54458)
+	(envelope-from <reynald.lercier@m4x.org>) id 1OUlFx-0003F3-8z
+	for grub-devel@gnu.org; Fri, 02 Jul 2010 14:46:34 -0400
+Received: from mx1.polytechnique.org ([129.104.30.34]:43586)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <sean@seanius.net>) id 1OU6EK-00049j-63
-	for grub-devel@gnu.org; Wed, 30 Jun 2010 18:58:08 -0400
-Received: from rangda.stickybit.se (h-234-204.A189.priv.bahnhof.se
-	[81.170.234.204])
-	by cobija.connexer.com (Postfix) with ESMTPA id AE81930092;
-	Wed, 30 Jun 2010 18:58:05 -0400 (EDT)
-Received: by rangda.stickybit.se (Postfix, from userid 1000)
-	id 43CC0FFF5; Thu,  1 Jul 2010 00:58:04 +0200 (CEST)
-Date: Thu, 1 Jul 2010 00:58:04 +0200
-From: sean finney <seanius@seanius.net>
-To: Vladimir =?utf-8?Q?'=CF=86-coder=2Fphcoder'?= Serbinenko
-	<phcoder@gmail.com>
-Message-ID: <20100630225804.GC12636@rangda.stickybit.se>
-References: <20100506224911.GA3030@rangda.stickybit.se>
-	<20100509214225.GA3504@rangda.stickybit.se>
-	<20100602224132.GA4799@rangda.stickybit.se>
-	<20100603184103.GA3108@rangda.stickybit.se>
-	<4C298511.10304@gmail.com>
+	(envelope-from <reynald.lercier@m4x.org>) id 1OUlFw-0003Eo-KG
+	for grub-devel@gnu.org; Fri, 02 Jul 2010 14:46:33 -0400
+Received: from birdy.lacaltais.org (244.24.206-77.rev.gaoland.net
+	[77.206.24.244])
+	(using TLSv1 with cipher ADH-AES256-SHA (256/256 bits))
+	(No client certificate requested)
+	by ssl.polytechnique.org (Postfix) with ESMTP id 8B5AE141B9E6E
+	for <grub-devel@gnu.org>; Fri,  2 Jul 2010 20:46:26 +0200 (CEST)
+Received: by birdy.lacaltais.org (Postfix, from userid 1000)
+	id 799BF1400A2; Fri,  2 Jul 2010 20:46:21 +0200 (CEST)
+Received: from localhost (localhost [127.0.0.1])
+	by birdy.lacaltais.org (Postfix) with ESMTP id 599B21400A1
+	for <grub-devel@gnu.org>; Fri,  2 Jul 2010 20:46:21 +0200 (CEST)
+Date: Fri, 2 Jul 2010 20:46:21 +0200 (CEST)
+From: Reynald Lercier <reynald.lercier@m4x.org>
+X-X-Sender: reynald@birdy
+To: The development of GNU GRUB <grub-devel@gnu.org>
+In-Reply-To: <e1d97d6ff7446e8a3765e5a479f5fbd0@mail.hyarros.com>
+Message-ID: <alpine.DEB.2.00.1007022033140.3494@birdy>
+References: <3939aba7614d81ab0dbb3b1cd5d35caa@mail.hyarros.com>
+	<20100630094029.GN21862@riva.ucam.org>
+	<ffe9d336f3776bde4f4cd8213afe4a74@mail.hyarros.com>
+	<alpine.DEB.2.00.1007010805550.3242@birdy>
+	<812455549bed0694b404058d9ebde40a@mail.hyarros.com>
+	<29469ec35f179518469146be812f293b@mail.hyarros.com>
+	<06881849-C7DC-47DA-85CE-1F154C067354@oracle.com>
+	<4887b11d3258f60d58afeba6f4bdb343@mail.hyarros.com>
+	<alpine.DEB.2.00.1007021541520.8280@birdy>
+	<e1d97d6ff7446e8a3765e5a479f5fbd0@mail.hyarros.com>
+User-Agent: Alpine 2.00 (DEB 1167 2008-08-23)
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature"; boundary="oTHb8nViIGeoXxdp"
-Content-Disposition: inline
-In-Reply-To: <4C298511.10304@gmail.com>
-User-Agent: Mutt/1.5.20 (2009-06-14)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 1)
-X-Mailman-Approved-At: Fri, 02 Jul 2010 14:38:24 -0400
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
-	sean finney <seanius@debian.org>, 574863@bugs.debian.org
-Subject: Re: [PATCH] Updated fix for Debian Bug#574863: boot failure with
- lvm2 and snapshot volumes
+Content-Type: TEXT/PLAIN; charset=US-ASCII; format=flowed
+X-AV-Checked: ClamAV using ClamSMTP at svoboda.polytechnique.org (Fri Jul 2
+	20:46:27 2010 +0200 (CEST))
+X-Org-Mail: reynald.lercier.1989@polytechnique.org
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: UEFI Boot with Grub-Experimental
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,42 +58,311 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 30 Jun 2010 22:58:14 -0000
+X-List-Received-Date: Fri, 02 Jul 2010 18:46:37 -0000
 
+Hi Stephen,
 
---oTHb8nViIGeoXxdp
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+The situation is a little bit better in my side too...
 
-hi there,
+I recompile the 2.6.34 kernel following the instructions in 
+Documentation/x86/x86_64/uefi.txt, from the kernel linux package.
+Especially, I defined "CONFIG_FRAMEBUFFER_CONSOLE=y" int the .config file 
+instead of "CONFIG_FRAMEBUFFER_CONSOLE=m".
 
-On Tue, Jun 29, 2010 at 07:30:57AM +0200, Vladimir '=CF=86-coder/phcoder' S=
-erbinenko wrote:
-> I've cleaned up your patch using my more generic string parsing
-> functions. Could you test attached patch?
+(Do you have a difference in your side between 2.6.32 and 2.6.35 RC in 
+view of this variable ?)
 
-i read over the patch and it looks good.  i've just tested the patch
-and grub-install, grub-mkconfig, and all the underlying calls to
-grub-probe work without problem, and the system happily boots with active
-lvm snapshots.  so i think the patch is good from a testing perspective
-too.
+Kernel now boots, with the usual logs (YES !), with the noefi option,
+but I get a crash when the kernel try to access to the root device...
 
+Maybe,
+http://ubuntuforums.org/showthread.php?t=995704&highlight=framebuffer&page=112
+can help.
 
-	sean
+-reynald
 
---oTHb8nViIGeoXxdp
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: Digital signature
-Content-Disposition: inline
+On Fri, 2 Jul 2010, stephen@hyarros.com wrote:
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
+>
+> Hi Reynold,
+>
+> I've made some progress past you recently!  I think there are bugs in
+> the Linux Kernel now that must be overcome by the folks over at kernel
+> development.  Did you try the 'noefi' kernl boot flag?  It allowed me to
+> get past the hang and my system would actually boot.
+>
+> Also, I'm using the new 2.6.35 RC kernel (the ubuntu-flavoured one,
+> acutally) -- i get a weird framebuffer hang (my screen turns orange) if
+> I use the kernel included in lucid (2.6.32).  I've yet to try 2.6.34;
+> let us know how it goes for you.
+>
+> -stephen
+>
+> On Fri, 2 Jul 2010 16:14:53 +0200 (CEST), Reynald Lercier
+> <reynald.lercier@m4x.org> wrote:
+>> I observed a similar beahaviour as stephen in my side.
+>>
+>> Especially I had no dificulty at all to switch to a 1680x1050x32
+>> graphic mode (following Piscium's advices) in the grub2 interface with
+>> what follows in grub.cfg
+>>
+>> 	insmod efi_gop
+>> 	insmod font
+>> 	loadfont (hd1,gpt4)/usr/share/grub/unicode.pf2
+>> 	insmod gfxterm
+>> 	set gfxmode=1680x1050x32
+>> 	set gfxpayload=1680x1050x32
+>> 	terminal_output gfxterm
+>>
+>> 	insmod part_gpt
+>> 	insmod ext2
+>>
+>> 	set timeout=10
+>>
+>> 	menuentry "Linux (with fakebios + mbp62hd)" {
+>>   		search  -s -f  /boot/vmlinuz-2.6.34-custom
+>>   		fakebios
+>>   		linux /boot/vmlinuz-2.6.34-custom root=/dev/sda4 video=efifb
+>>   		initrd /boot/initrd.img-2.6.34-custom
+>> 	}
+>>
+>> When the power is on, rEFIt first runs, which then, when I select the
+>> corresponding icon, runs EFI grub2 (that I put in the EFI fat first
+>> partition), which in turn should boot a linux kernel. But, the laptop
+>> always hangs here, in the boot comand (black screen, no message).
+>>
+>> I tried several linux kernel, the lucid ubuntu's one
+>> (2.6.32-22-generic) and a recompiled 2.6.34-custom too. But, the
+>> laptop still always hangs at the boot up (black screen, no message).
+>> Unfortunataly, absolutely no output in any file of the /var/log
+>> directory too.
+>>
+>> Just to test further, I tried to patch the
+>> "linux-2.6.34/drivers/video/efifb.c" linux kernel file too, by adding
+>> information about my hardware (framebuffer address, stride, etc... of
+>> the GT330M nvidia crad, all obtained from rEFIt commands: pci,
+>> devices, dh, etc.) in the dmi_list[] variable as follows
+>>
+>> 	static struct efifb_dmi_info {
+>> 		char *optname;
+>> 		unsigned long base;
+>> 		int stride;
+>> 		int width;
+>> 		int height;
+>> 	} dmi_list[] = {
+>> 			...
+>> 	[M_MBP_6_2_HD] = { "mbp62hd", 0x90030000, 2048 * 4, 1680, 1050 },
+>> 	[M_UNKNOWN] = { NULL, 0, 0, 0, 0 }
+>> 	};
+>>
+>> I modified acordingly enum definitionw (for M_MBP_6_2_HD) and
+>> __initdata dmi_system_table.
+>>
+>> But,
+>>     linux /boot/vmlinuz-2.6.34-custom root=/dev/sda4 video=efifb:mbp62hd
+>> still behaves badly (black screen).
+>>
+>> Any idea about how I could understand further what's going on ?
+>>
+>>
+>> On Thu, 1 Jul 2010, stephen@hyarros.com wrote:
+>>
+>>>
+>>> Ah, yes -- the gfxpayload variable works.  But now after it
+>>> successfully initializes the video mode, it hangs at the boot with the _
+>>> (no output yet at all from kernel).
+>>>
+>>> I'm trying to boot ubuntu lucid (2.6.32-22-generic).  The EFI boot
+>>> works on some machines, one others it doesn't.
+>>>
+>>> Thanks
+>>>
+>>> On Thu, 1 Jul 2010 11:33:17 -0700, Seth Goldberg
+>>> <seth.goldberg@oracle.com> wrote:
+>>>> Which kernel or os are you loading?  Did you try setting the
+>>>> gfxpayload env var to 1024x768?
+>>>>
+>>>>   --S
+>>>>
+>>>> On Jul 1, 2010, at 10:54 AM, <stephen@hyarros.com> wrote:
+>>>>
+>>>>> Something I forgot to mention that's important -- (sorry for the spam)
+>>>>> -- GRUB tries to initalize with 800x600 regardless of what $gfxmode is
+>>>>> set to.
+>>>>>
+>>>>> set gfxmode=1024x768
+>>>>>
+>>>>> will still result in GRUB trying to initalize the video as 800x600
+>>>>> after the 'boot' command is issued.
+>>>>>
+>>>>> -stephen
+>>>>>
+>>>>> On Thu, 01 Jul 2010 10:49:59 -0700, <stephen@hyarros.com> wrote:
+>>>>>> Hi everyone,
+>>>>>>
+>>>>>> I've had some interesting discoveries / success with this problem in
+>>>>>> the past couple of days.  Where I am I have several machines to try out.
+>>>>>> On some of the machines, it works; while on others, it doesn't.  I'm
+>>>>>> pretty sure this all has to do with the video modes now.
+>>>>>>
+>>>>>> On my laptop (which also supports UEFI), there is only one video mode
+>>>>>> supported as reported by efi_video_modes: 1024x768.  However, when GRUB
+>>>>>> is booting, it calls grub_video_set_mode with the string "800x600".  It
+>>>>>> then fails to initialize the GOP adapter (which reports it only supports
+>>>>>> 1024x768).  Then it complains that no suitable mode is found, and tries
+>>>>>> to boot nayways without a video mode set.
+>>>>>>
+>>>>>> Does anyone know why it would be trying to boot as 800x600 only and not
+>>>>>> the 1024?
+>>>>>>
+>>>>>> I'll be looking into the code more, but thought I'd let those who are
+>>>>>> interested know.
+>>>>>>
+>>>>>> -stephen
+>>>>>>
+>>>>>> On Thu, 1 Jul 2010 08:16:34 +0200 (CEST), Reynald Lercier
+>>>>>> <reynald.lercier@m4x.org> wrote:
+>>>>>>> Hi,
+>>>>>>>
+>>>>>>> I encounter very similar problemes on a my macbook pro 15', a MBP 6,2.
+>>>>>>>
+>>>>>>> (I need full EFI booting on this machine in order to use under linux
+>>>>>>> the INTEL graphic card, instead of the NVIDIA GT330M one, and finally
+>>>>>>> increase a lot the battery run time)
+>>>>>>>
+>>>>>>>
+>>>>>>> In my case efi_video_info returns
+>>>>>>>
+>>>>>>> GOP info:
+>>>>>>> List of video modes:
+>>>>>>> 0: 1680 x 1050, BGRA8, scan line 1680
+>>>>>>> Current mode: 0
+>>>>>>>
+>>>>>>> Same question, what to do now with this ?
+>>>>>>>
+>>>>>>> Thanks.
+>>>>>>>
+>>>>>>> On Wed, 30 Jun 2010, stephen@hyarros.com wrote:
+>>>>>>>
+>>>>>>>> Hi,
+>>>>>>>>
+>>>>>>>> Thanks for the response.
+>>>>>>>>
+>>>>>>>> After trying terminal_output, the computer screen would simply go black
+>>>>>>>> and the machine would hang (the numlock key would not respond) after the
+>>>>>>>> terminal_output gfx command was executed; this would happen regardless
+>>>>>>>> of whether or not set gfxmode was called before.
+>>>>>>>>
+>>>>>>>> I also have just tried the efi_video_info patch; the system reports:
+>>>>>>>>
+>>>>>>>> GOP info:
+>>>>>>>> List of video modes:
+>>>>>>>> 0: 1024 x 768, bitonly, scan line 1024
+>>>>>>>> Current mode: 0
+>>>>>>>>
+>>>>>>>> Do i need to pass this information on to the kernel somehow?
+>>>>>>>>
+>>>>>>>> Thanks.
+>>>>>>>>
+>>>>>>>> On Wed, 30 Jun 2010 10:40:31 +0100, Colin Watson <cjwatson@ubuntu.com>
+>>>>>>>> wrote:
+>>>>>>>>> On Wed, Jun 30, 2010 at 01:54:36AM -0700, stephen@hyarros.com wrote:
+>>>>>>>>>> After having no luck using the grub-efi-amd64 package in ubuntu, or the
+>>>>>>>>>> grub trunk, I've started trying to compile my own grub and getting it to
+>>>>>>>>>> boot on a new Intel motherboard which supports EFI.  I've not been able
+>>>>>>>>>> to get any output yet from the acutal linux kernel; usually the system
+>>>>>>>>>> will simply hang after the boot menu option is selected, or the 'boot'
+>>>>>>>>>> command is issued from the grub command line.
+>>>>>>>>>>
+>>>>>>>>>> Currently the farthest I've gotten is using the grub command line and
+>>>>>>>>>> typing in the following commands:
+>>>>>>>>>>
+>>>>>>>>>> insmod efi_gop # no impact on result
+>>>>>>>>>> insmod ext2
+>>>>>>>>>> insmod part_gpt
+>>>>>>>>>>
+>>>>>>>>>> set root=(hd0,gpt3)
+>>>>>>>>>> fakeroot # optional, no impact on result
+>>>>>>>>>
+>>>>>>>>> I guess that should be 'fakebios'.
+>>>>>>>>>
+>>>>>>>>>> error: no suitable mode found
+>>>>>>>>>
+>>>>>>>>> After 'insmod efi_gop', could you try 'insmod gfxterm' and then
+>>>>>>>>> 'terminal_output gfxterm', and see what happens?  Before the
+>>>>>>>>> terminal_output command, you can also use 'set gfxmode=MODE' (e.g. 'set
+>>>>>>>>> gfxmode=1024x768') to change its mode selection.  gfxterm can help
+>>>>>>>>> matters here, as that way you have a working video mode that the kernel
+>>>>>>>>> can be told to inherit, rather than having to probe its own.
+>>>>>>>>>
+>>>>>>>>> Unfortunately right now it's hard to get debugging information on EFI
+>>>>>>>>> video modes.  Since you're building your own GRUB anyway, though, you
+>>>>>>>>> could try this patch against trunk:
+>>>>>>>>>
+>>>>>>>>>  http://people.canonical.com/~cjwatson/tmp/grub-efivideoinfo.patch
+>>>>>>>>>
+>>>>>>>>> That will give you an 'efi_video_info' command, which should dump out
+>>>>>>>>> the available GOP modes, and might be useful to get a slightly better
+>>>>>>>>> idea of what's going on.
+>>>>>>>>>
+>>>>>>>>>> booting however
+>>>>>>>>>> _
+>>>>>>>>>>
+>>>>>>>>>> And then nothing else happens.
+>>>>>>>>>
+>>>>>>>>> It's possible that the kernel may have booted successfully, but that you
+>>>>>>>>> simply don't have a working console.  It would be useful to try pinging
+>>>>>>>>> the machine to test that.
+>>>>>>>>>
+>>>>>>>>>> I've also tried newreloc, but I don't think this has anything to do with
+>>>>>>>>>> relocations.
+>>>>>>>>>
+>>>>>>>>> Agreed.
+>>>>>>>>
+>>>>>>>>
+>>>>>>>>
+>>>>>>>
+>>>>>>>
+>>>>>>> _______________________________________________
+>>>>>>> Grub-devel mailing list
+>>>>>>> Grub-devel@gnu.org
+>>>>>>> http://lists.gnu.org/mailman/listinfo/grub-devel
+>>>>>>
+>>>>>>
+>>>>>> _______________________________________________
+>>>>>> Grub-devel mailing list
+>>>>>> Grub-devel@gnu.org
+>>>>>> http://lists.gnu.org/mailman/listinfo/grub-devel
+>>>>>
+>>>>>
+>>>>> _______________________________________________
+>>>>> Grub-devel mailing list
+>>>>> Grub-devel@gnu.org
+>>>>> http://lists.gnu.org/mailman/listinfo/grub-devel
+>>>>
+>>>> _______________________________________________
+>>>> Grub-devel mailing list
+>>>> Grub-devel@gnu.org
+>>>> http://lists.gnu.org/mailman/listinfo/grub-devel
+>>>
+>>>
+>>> _______________________________________________
+>>> Grub-devel mailing list
+>>> Grub-devel@gnu.org
+>>> http://lists.gnu.org/mailman/listinfo/grub-devel
+>>>
+>>
+>>
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
-iD8DBQFMK8v8ynjLPm522B0RAgyAAJ9yunRfvdRmlPj75JFxxOLCdG43PQCeOpBv
-zAVzB7R1DVjWu9Ne1F+68a4=
-=09yD
------END PGP SIGNATURE-----
-
---oTHb8nViIGeoXxdp--
 
