@@ -1,55 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OUTRy-0002li-7t
-	for mharc-grub-devel@gnu.org; Thu, 01 Jul 2010 19:45:46 -0400
-Received: from [140.186.70.92] (port=52803 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OUTRU-0002id-7S
-	for grub-devel@gnu.org; Thu, 01 Jul 2010 19:45:44 -0400
+	id 1OUTv2-00021v-7d
+	for mharc-grub-devel@gnu.org; Thu, 01 Jul 2010 20:15:48 -0400
+Received: from [140.186.70.92] (port=52688 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OUTut-0001yD-OX
+	for grub-devel@gnu.org; Thu, 01 Jul 2010 20:15:46 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1OUTQk-0000Ax-17
-	for grub-devel@gnu.org; Thu, 01 Jul 2010 19:45:15 -0400
-Received: from mail-bw0-f41.google.com ([209.85.214.41]:49182)
+	(envelope-from <Elliott@hp.com>) id 1OUTus-0003X1-7e
+	for grub-devel@gnu.org; Thu, 01 Jul 2010 20:15:39 -0400
+Received: from g4t0017.houston.hp.com ([15.201.24.20]:5435)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1OUTQj-0000Aj-Qs
-	for grub-devel@gnu.org; Thu, 01 Jul 2010 19:44:30 -0400
-Received: by bwz9 with SMTP id 9so1571912bwz.0
-	for <grub-devel@gnu.org>; Thu, 01 Jul 2010 16:44:29 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:x-enigmail-version:content-type;
-	bh=PX8+vdvurfZFntSJ2rQWp0+RwQreoqEjYZVz4shdgZ4=;
-	b=CqnjHgdE99FYJ+ppdRnMvyHXpvDc9e4ocB54p6nGTNXvXGqUP0/88ny4nWK94U5mlB
-	hg3d3UnmjoxNtVuPWBC86EiE5UlE586NyqiZh4OBLwgz179y/KESqqGW7n8R3N/1VOYv
-	tb7VCj0SPCXMeoErRMdLuNe9Qd4ZvRPvteulw=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=u3XKt4bupOaIVVUEnsUG5RQIoE+T7VBAZV+g/bKU71ImpLJPdWd4x1FdvKBkA5h42W
-	uGNE74B4QYLaocEHXfdS7gF8Zk8c91tSMgcJwUqXR96UphXSRQ1BDg/d1qXYNiFl49x6
-	YJc2cbosJk9u4LaWHJTgZ9IOiqKtD2vfwHqHU=
-Received: by 10.204.19.83 with SMTP id z19mr214380bka.43.1278027868906;
-	Thu, 01 Jul 2010 16:44:28 -0700 (PDT)
-Received: from debian.bg45.phnet ([81.62.28.146])
-	by mx.google.com with ESMTPS id y27sm151640bkw.2.2010.07.01.16.44.26
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Thu, 01 Jul 2010 16:44:28 -0700 (PDT)
-Message-ID: <4C2D2855.2020707@gmail.com>
-Date: Fri, 02 Jul 2010 01:44:21 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.1.9) Gecko/20100515 Icedove/3.0.4
+	(envelope-from <Elliott@hp.com>) id 1OUTus-0003Wp-1A
+	for grub-devel@gnu.org; Thu, 01 Jul 2010 20:15:38 -0400
+Received: from G3W0631.americas.hpqcorp.net (g3w0631.americas.hpqcorp.net
+	[16.233.59.15]) (using TLSv1 with cipher RC4-MD5 (128/128 bits))
+	(No client certificate requested)
+	by g4t0017.houston.hp.com (Postfix) with ESMTPS id 828F438113
+	for <grub-devel@gnu.org>; Fri,  2 Jul 2010 00:15:33 +0000 (UTC)
+Received: from G3W0628.americas.hpqcorp.net (16.233.58.53) by
+	G3W0631.americas.hpqcorp.net (16.233.59.15) with Microsoft SMTP Server
+	(TLS) id 8.2.176.0; Fri, 2 Jul 2010 00:13:12 +0000
+Received: from GVW1095EXB.americas.hpqcorp.net ([16.234.97.238]) by
+	G3W0628.americas.hpqcorp.net ([16.233.58.53]) with mapi; Fri, 2 Jul 2010
+	00:13:11 +0000
+From: "Elliott, Robert (Server Storage)" <Elliott@hp.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Date: Fri, 2 Jul 2010 00:13:11 +0000
+Thread-Topic: grub2 and hybrid MBR booting
+Thread-Index: AcsZV5RcapzPjx+VTUqsi+cFdWPPnQAITWwQ
+Message-ID: <63A4C2F2B04E2948B033568534F6C9C578E408CA3E@GVW1095EXB.americas.hpqcorp.net>
+References: <63A4C2F2B04E2948B033568534F6C9C578E3D737EE@GVW1095EXB.americas.hpqcorp.net>
+	<4C2CEFAB.8090308@gmail.com>
+In-Reply-To: <4C2CEFAB.8090308@gmail.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+acceptlanguage: en-US
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-References: <20100602190744.GA4058@rangda.stickybit.se>	<4C2D07AC.6020006@gmail.com>
-	<20100701233226.GU21862@riva.ucam.org>
-In-Reply-To: <20100701233226.GU21862@riva.ucam.org>
-X-Enigmail-Version: 1.0.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig6F70ED7BBAA52D083627AC0E"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Fix root device detection for lvm2
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6, seldom 2.4 (older,
+	4)
+Subject: RE: grub2 and hybrid MBR booting
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -62,76 +54,86 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 01 Jul 2010 23:45:45 -0000
+X-List-Received-Date: Fri, 02 Jul 2010 00:15:47 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig6F70ED7BBAA52D083627AC0E
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-On 07/02/2010 01:32 AM, Colin Watson wrote:
-> On Thu, Jul 01, 2010 at 11:25:00PM +0200, Vladimir '=CF=86-coder/phcode=
-r' Serbinenko wrote:
->  =20
->> On 06/02/2010 09:07 PM, sean finney wrote:
->>    =20
->>> Index: b/util/grub.d/10_linux.in
->>> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->>> --- a/util/grub.d/10_linux.in
->>> +++ b/util/grub.d/10_linux.in
->>> @@ -43,7 +43,8 @@
->>>  esac
->>> =20
->>>  if [ "x${GRUB_DEVICE_UUID}" =3D "x" ] || [ "x${GRUB_DISABLE_LINUX_UU=
-ID}" =3D "xtrue" ] \
->>> -    || ! test -e "/dev/disk/by-uuid/${GRUB_DEVICE_UUID}" ; then
->>> +    || ! test -e "/dev/disk/by-uuid/${GRUB_DEVICE_UUID}" \
->>> +    || [ "`grub-probe -t abstraction --device ${GRUB_DEVICE} | sed -=
-e 's,.*\(lvm\).*,\1,'`" =3D "lvm"  ] ; then
->>>    LINUX_ROOT_DEVICE=3D${GRUB_DEVICE}
->>>  else
->>>    LINUX_ROOT_DEVICE=3DUUID=3D${GRUB_DEVICE_UUID}
->>>      =20
->> Applied with some chages. Thanks
->>    =20
-> The changes seem to have been to simplify the test to:
->
->   [ "x`grub-probe -t abstraction --device ${GRUB_DEVICE}`" =3D "xlvm"  =
-]
->
-> Unfortunately this is an incorrect simplification.  grub-probe can prin=
-t
-> multiple abstractions, and does in the case of e.g. LVM on RAID.  If it=
-
-> is correct to avoid UUIDs for plain LVM, it is also correct to avoid
-> them for LVM on RAID.
->
->  =20
-Ok I agree. The problem with original patch was that it would accept
-ttttlvmuuu too. Feel free to fix.
-
-
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
-
-
-
---------------enig6F70ED7BBAA52D083627AC0E
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iF4EAREKAAYFAkwtKFUACgkQNak7dOguQgmwPQD/WfA89KgngTDOVNaIf7uilHAk
-Cfr8LEYMsapQYl9LG18A/il8anqUAj2UZ6EuQYk6nqTQiRDatenbe2cvyhCFZQaD
-=MfaV
------END PGP SIGNATURE-----
-
---------------enig6F70ED7BBAA52D083627AC0E--
+DQoNCj4gLS0tLS1PcmlnaW5hbCBNZXNzYWdlLS0tLS0NCj4gRnJvbTogZ3J1Yi1kZXZlbC1ib3Vu
+Y2VzK2VsbGlvdHQ9aHAuY29tQGdudS5vcmcgW21haWx0bzpncnViLWRldmVsLQ0KPiBib3VuY2Vz
+K2VsbGlvdHQ9aHAuY29tQGdudS5vcmddIE9uIEJlaGFsZiBPZiBWbGFkaW1pciAnZi1jb2Rlci9w
+aGNvZGVyJw0KPiBTZXJiaW5lbmtvDQo+IFNlbnQ6IFRodXJzZGF5LCAwMSBKdWx5LCAyMDEwIDI6
+NDMgUE0NCj4gVG86IGdydWItZGV2ZWxAZ251Lm9yZw0KPiBTdWJqZWN0OiBSZTogZ3J1YjIgYW5k
+IGh5YnJpZCBNQlIgYm9vdGluZw0KPiANCj4gT24gMDYvMjkvMjAxMCAwODozNyBQTSwgRWxsaW90
+dCwgUm9iZXJ0IChTZXJ2ZXIgU3RvcmFnZSkgd3JvdGU6DQo+ID4gSSBzdWNjZXNzZnVsbHkgcmFu
+IHVidW50dSAxMC4wNCAod2hpY2ggdXNlcyBncnViMikgb24gYSA0IFRCIGRyaXZlDQo+ID4gKHBy
+ZXNlbnRlZCBieSBhIFJBSUQgY29udHJvbGxlcikgb24gYSBzeXN0ZW0gd2l0aCBsZWdhY3kgQklP
+Uy4gIFRoZQ0KPiA+IGRyaXZlIGdvdCBwYXJ0aXRpb25lZCBhcyBHUFQ7IGEgQklPUyBib290IHBh
+cnRpdGlvbiB3YXMgaW5zdGFsbGVkOw0KPiA+IGFuZCBncnViIHN0YWdlIDEgY29udGFpbnMgdGhl
+IDgtYnl0ZSBMQkEgb2YgdGhlIEJJT1MgYm9vdCBwYXJ0aXRpb24NCj4gPiBoYXJkY29kZWQgaW50
+byBpdHMgNDQwIGJ5dGVzIG9mIHg4NiBib290IGNvZGUsIHNvIGl0IGNhbiBsb2FkIHRoZQ0KPiA+
+IGNvZGUgaW4gdGhhdCBCSU9TIGJvb3QgcGFydGl0aW9uLg0KPiA+DQo+ID4gVGhhdCB3b3JrcyBw
+cmV0dHkgd2VsbCwgYnV0IHJlcXVpcmVzIGFueSBwcm9ncmFtIHRoYXQgbW92ZXMgdGhlIEJJT1MN
+Cj4gPiBib290IHBhcnRpdGlvbiB0byBrbm93IHRoYXQgZ3J1YiBpcyBwb2ludGluZyB0byBpdCBh
+bmQgYWxzbyBhZGp1c3QNCj4gPiB0aGF0IDgtYnl0ZSBMQkEgdmFsdWUgc3RvcmVkIGluIExCQSAw
+Lg0KPiA+DQo+ID4NCj4gQWZ0ZXIgbW92aW5nIG9mIHBhcnRpdGlvbnMgY29udGFpbmluZyBpdCdz
+IHJlY29tbWVuZGVkIHRvIHJlaW5zdGFsbA0KPiBib290bG9hZGVyDQoNCj4gPiBJbiB0aGUgVUVG
+SSBXb3JraW5nIEdyb3VwICh3aGljaCBkZWZpbmVzIEdQVCkgYW5kIHRoZSBUMTMgKEFUQSkNCj4g
+PiBzdGFuZGFyZHMgYm9kaWVzLCB3ZSBkZWZpbmVkIGEgc2xpZ2h0bHkgZGlmZmVyZW50IG1ldGhv
+ZDogIHRoZSBHUFQgDQo+ID4gcGFydGl0aW9uIHJlY29yZCBub3cgaW5jbHVkZXMgYSBMZWdhY3kg
+QklPUyBCb290YWJsZSBiaXQgdGhhdCBjYW4gYmUgDQo+ID4gc2V0IGZvciBhIHBhcnRpdGlvbiBs
+aWtlIHRoZSBCSU9TIGJvb3QgcGFydGl0aW9uLCAgIFRoZSBhbGdvcml0aG0gaXMgDQo+ID4gZG9j
+dW1lbnRlZCBpbiBUMTMgRURELTQgcmV2aXNpb24gMiBhbmQgbGF0ZXIgKHNlZQ0KPiA+IGh0dHA6
+Ly90MTMub3JnL0RvY3VtZW50cy9NaW51dGVzRGVmYXVsdC5hc3B4P0RvY3VtZW50VHlwZT00JkRv
+Y3VtZW50U3RhDQo+ID4gZ2U9MSkuDQo+ID4NCj4gPg0KPiBBdCBsYXN0LiBJdCdzIHJlZnJlc2hp
+bmcgZnJvbSB0aGUgdXN1YWwgbGllIHRoYXQgeW91IG5lZWQgRUZJIHRvIGJvb3QNCj4gZnJvbSBH
+UFQtcGFydGl0aW9uZWQgZGlzay4NCj4gQnV0IEkgZG9uJ3Qgc2VlIHRoZSBuZWVkIHRvIHN0YW5k
+YXJ0aXNlIHRoZSBpbnRlcmZhY2UgYmV0d2VlbiBNQlIgY29kZQ0KPiBhbmQgdGhlIHJlc3QuIFN0
+YW5kYXJ0aXNhdGlvbiBpcyBnb29kIG9ubHkgZm9yIGludGVyb3BlcmFiaWxpdHkgYmV0d2Vlbg0K
+PiBkaWZmZXJlbnQgc29mdHdhcmUuIEJ1dCBpbiB0aGlzIGNhc2UgYm90aCBwYXJ0cyBhcmUgZnJv
+bSB0aGUgc2FtZQ0KPiBib290bG9hZGVyIHNvIGl0IHdpbGwgb25seSByZWR1Y2UgZmxleGliaWxp
+dHkuDQoNClRoZSAiaGFuZG9mZiIgY29udGVudHMgYXJlIGRlZmluZWQgdG8gYmV0dGVyIHN1cHBv
+cnQgTUJScyBhbmQgVkJScyB0aGF0DQphcmVuJ3QgdGlnaHRseSBjb3VwbGVkLiAgVGhlIFZCUiBj
+YW4gaWdub3JlIHRoZSBkYXRhIHN0cnVjdHVyZSBpZiBpdCANCmRvZXNuJ3QgbmVlZCBpdC4gU3lz
+bGludXggZmVsdCBpdCBoZWxwZnVsIHRvIHN1cHBvcnQgbGVnYWN5IFZCUnMNCihwYXJ0aWN1bGFy
+bHkgd2hlbiB0aGV5IGFyZSBsb2NhdGVkIDwgMi4yIFRCKS4NCg0KPiANCj4gPiBhbmQgdGhlIHg4
+NiBib290IGNvZGUgaW4gTEJBIDAgY2FuIHNlYXJjaCB0aHJvdWdoIHRoZSBHUFQgcGFydGl0aW9u
+IA0KPiA+IHRhYmxlIGZvciBhIHBhcnRpdGlvbiB3aXRoIHRoYXQgYml0IHNldCB0byAxIChyYXRo
+ZXIgdGhhbiBjb250YWluIA0KPiA+IGEgaGFyZGNvZGVkIExCQSkuDQo+IEl0J3MgY2xvc2VkbHkg
+bW9kZWxlZCBhZnRlciBtc2Rvcy4gSXQgYW5uaWhpbGF0ZXMgbW9zdCBvZiBhZHZhbnRhZ2VzIG9m
+DQo+IEdQVC4gSSBzdXBwb3NlIHlvdSB3YW50IHRvIHB1dCBmaWxlc3lzdGVtIG9uIGJvb3RhYmxl
+IHBhcnRpdGlvbiB0b28uDQoNClRoZSBib290YWJsZSBwYXJ0aXRpb24gY2FuIGhvbGQgd2hhdGV2
+ZXIgaXQgd2FudHM7IHRoZSBCSU9TDQpCb290IFBhcnRpdGlvbiBjb250ZW50cyB3b3VsZCBiZSBm
+aW5lIGFzLWlzLg0KDQpVRUZJIHN5c3RlbSBib290cyByZXF1aXJlIGEgRkFUIGZpbGVzeXN0ZW0g
+b24gdGhlIFVFRkkgc3lzdGVtDQpwYXJ0aXRpb247IHRoaXMgc2NoZW1lIGhhcyBubyBzdWNoIHJl
+cXVpcmVtZW50Lg0KDQo+IFdoZW4gd2UgYWRkZWQgR1BUIHN1cHBvcnQgdmlydHVhbGx5IHVubGlt
+aXRlZCBlbWJlZGRpbmcgem9uZSB3YXMgdGhlDQo+IGdyZWF0IHBsdXMuIFN3aXRjaGluZyB0byBt
+c2Rvcy1saWtlIHNjaGVtZSB3b3VsZCBiZSBhIGh1Z2Ugc3RlcA0KPiBiYWNrd2FyZHMgKGVzcGVj
+aWFsbHkgdGhhdCB5b3UgaGF2ZSBubyBNQlIgZ2FwKS4gSXQncyBhIHJlcGV0aW9uIG9mIG9sZA0K
+PiBtaXN0YWtlcyB1bmRlciBuZXcgc2F1Y2UuIE1TRE9TIHNjaGVtZSBhbHJlYWR5IGZvcmNlZCBh
+bnRpLXBhdHRlcm5zIGFuZA0KPiBhbnkgbmV3IHNjaGVtZSBtdXN0IGJlIGJhc2VkIG9uIHNhbmVy
+IHBhdHRlcm4uDQoNCldoYXQncyBhbiAiYW50aS1wYXR0ZXJuIj8NCg0KVGhlIGNoYW5nZSBoZXJl
+IHdvdWxkIGJlIHRoYXQgdGhlIGdydWIgTUJSIGNvZGUgd291bGQgbG9jYXRlIHRoZQ0KZ3J1YiBW
+QlIgY29kZSAodGhlIEJJT1MgQm9vdCBQYXJ0aXRpb24pIGJ5IGxvb2tpbmcgZm9yIHRoZSBMZWdh
+Y3kgQklPUyANCkJvb3RhYmxlIGJpdCBpbiB0aGUgR1BUIHBhcnRpdGlvbiByZWNvcmQsIHJhdGhl
+ciB0aGFuIGhhdmUgaGFyZGNvZGUNCnRoZSBMQkEgYXQgc29tZSBvZmZzZXQgaW4gdGhlIE1CUi4N
+Cg0KQWx0aG91Z2ggYWxsIGxlZ2FjeSBCSU9TIGJvb3RzIHdpbGwgZmFpbCBpZiBMQkEgMCBnb2Vz
+IGJhZCwgdGhpcyBhbGxvd3MNCmluY2x1c2lvbiBvZiBtb3JlIHRoYW4gb25lIGxlZ2FjeSBib290
+YWJsZSBwYXJ0aXRpb24gb24gdGhlIGRpc2sgdG8gDQp0b2xlcmF0ZSBhIGZhaWx1cmUgaW4gdGhv
+c2UgTEJBcy4gIEl0IHdvdWxkIGFsc28gdG9sZXJhdGUgZmFpbHVyZXMgb2YgDQp0aGUgR1BUIHJl
+Z2lvbiAoc2luY2UgdGhlcmUncyBhIGJhY2t1cCBHUFQgYXQgdGhlIGVuZCBvZiB0aGUgZGlzaw0K
+dGhhdCBjYW4gYmUgdXNlZCkuDQoNCj4gDQo+ID4gV291bGQgZ3J1YjIgY29uc2lkZXIgc3dpdGNo
+aW5nIHRvIHRoYXQgbW9kaWZpZWQgYWxnb3JpdGhtPw0KPiA+DQo+ID4gSCBQZXRlciBBbnZpbiBo
+YXMgaW1wbGVtZW50ZWQgaXQgaW4gc3lzbGludXgtNC4wMC1wcmU0OCAoc2VlDQo+ID4gaHR0cDov
+L3N5c2xpbnV4Lnp5dG9yLmNvbS93aWtpL2luZGV4LnBocC9UaGVfU3lzbGludXhfUHJvamVjdCku
+DQo+ID4NCj4gU3lzbGludXggaXMga25vd24gZm9yIGhhbmdpbmcgb24gdGhlIG9sZCBwcm90b2Nv
+bCBubyBtYXR0ZXIgdGhlIHByaWNlLg0KDQo+ID4gVGhlIGJvb3QgY29kZSBkb2Vzbid0IGhhdmUg
+ZW5vdWdoIHJvb20gdG8gdmVyaWZ5IHRoZSBHUFQgQ1JDIGFuZCANCj4gPiBwZXJmb3JtIGFsbCB0
+aGUgcG9zc2libGUgR1BUIHZlcmlmaWNhdGlvbiBjaGVja3MsIGJ1dCBpdCBjYW4gZGVmaW5pdGVs
+eSANCj4gPiB3YWxrIHRocm91Z2ggdGhlIHN0cnVjdHVyZSBhbmQgZmluZCB0aGUgYm9vdCBwYXJ0
+aXRpb24uDQo+ID4NCj4gPg0KPiBXaGljaCBjb250cmFkaWN0cyB5b3VyIHNwZWMuIFVuaW1wbGVt
+ZW50YWJsZSBzcGVjIG9ubHkgZm9yY2VzIGRldnMgdG8NCj4gY29kZSB1bmRlZmluZWQgYmVoYXZp
+b3VyLg0KDQpUaGUgVDEzIHNwZWMgaW5jbHVkZXMgYSBOT1RFIHRoYXQgdGhlIENSQyBjaGVjayBt
+aWdodCBub3QgYmUgcG9zc2libGUuDQpBIGZldyBzaW1wbGVyIGNoZWNrcyBjb3VsZCBiZSBkb25l
+OiBjaGVjayB0aGUgR1BUIHNpZ25hdHVyZSAoIkVGSSBQQVJUIikgDQpvciB0aGUgTXkgTEJBIGZp
+ZWxkLiAgVGhvc2UgYXJlIGEgYml0IHN0cm9uZ2VyIHRoYW4gdGhlIDB4NTVBQSBtYWdpYw0KbnVt
+YmVyIHJlbGllZCBvbiBieSB0cmFkaXRpb25hbCBNQlJzLg0KDQo+IA0KPiAtLQ0KPiBSZWdhcmRz
+DQo+IFZsYWRpbWlyICfPhi1jb2Rlci9waGNvZGVyJyBTZXJiaW5lbmtvDQo+IA0KDQo=
 
