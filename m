@@ -1,47 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OUTv2-00021v-7d
-	for mharc-grub-devel@gnu.org; Thu, 01 Jul 2010 20:15:48 -0400
-Received: from [140.186.70.92] (port=52688 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OUTut-0001yD-OX
-	for grub-devel@gnu.org; Thu, 01 Jul 2010 20:15:46 -0400
+	id 1OUdW6-0005kL-R4
+	for mharc-grub-devel@gnu.org; Fri, 02 Jul 2010 06:30:42 -0400
+Received: from [140.186.70.92] (port=38522 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OUdW3-0005k7-6F
+	for grub-devel@gnu.org; Fri, 02 Jul 2010 06:30:40 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <Elliott@hp.com>) id 1OUTus-0003X1-7e
-	for grub-devel@gnu.org; Thu, 01 Jul 2010 20:15:39 -0400
-Received: from g4t0017.houston.hp.com ([15.201.24.20]:5435)
+	(envelope-from <jonatan44@gmail.com>) id 1OUdW2-000116-0Q
+	for grub-devel@gnu.org; Fri, 02 Jul 2010 06:30:39 -0400
+Received: from mail-fx0-f41.google.com ([209.85.161.41]:49228)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <Elliott@hp.com>) id 1OUTus-0003Wp-1A
-	for grub-devel@gnu.org; Thu, 01 Jul 2010 20:15:38 -0400
-Received: from G3W0631.americas.hpqcorp.net (g3w0631.americas.hpqcorp.net
-	[16.233.59.15]) (using TLSv1 with cipher RC4-MD5 (128/128 bits))
-	(No client certificate requested)
-	by g4t0017.houston.hp.com (Postfix) with ESMTPS id 828F438113
-	for <grub-devel@gnu.org>; Fri,  2 Jul 2010 00:15:33 +0000 (UTC)
-Received: from G3W0628.americas.hpqcorp.net (16.233.58.53) by
-	G3W0631.americas.hpqcorp.net (16.233.59.15) with Microsoft SMTP Server
-	(TLS) id 8.2.176.0; Fri, 2 Jul 2010 00:13:12 +0000
-Received: from GVW1095EXB.americas.hpqcorp.net ([16.234.97.238]) by
-	G3W0628.americas.hpqcorp.net ([16.233.58.53]) with mapi; Fri, 2 Jul 2010
-	00:13:11 +0000
-From: "Elliott, Robert (Server Storage)" <Elliott@hp.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Date: Fri, 2 Jul 2010 00:13:11 +0000
-Thread-Topic: grub2 and hybrid MBR booting
-Thread-Index: AcsZV5RcapzPjx+VTUqsi+cFdWPPnQAITWwQ
-Message-ID: <63A4C2F2B04E2948B033568534F6C9C578E408CA3E@GVW1095EXB.americas.hpqcorp.net>
-References: <63A4C2F2B04E2948B033568534F6C9C578E3D737EE@GVW1095EXB.americas.hpqcorp.net>
-	<4C2CEFAB.8090308@gmail.com>
-In-Reply-To: <4C2CEFAB.8090308@gmail.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-acceptlanguage: en-US
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	(envelope-from <jonatan44@gmail.com>) id 1OUdW1-00010t-R6
+	for grub-devel@gnu.org; Fri, 02 Jul 2010 06:30:37 -0400
+Received: by fxm17 with SMTP id 17so2511808fxm.0
+	for <grub-devel@gnu.org>; Fri, 02 Jul 2010 03:30:36 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:received:date:message-id
+	:subject:from:to:content-type;
+	bh=h6hgWtzd+TDYaLO4tjmc6ci/9KFMnTrqyLerY7V+jgw=;
+	b=no2zaSBZxBIdaED7ty0l2H6SZV2Vy7auCvuy7qqTEhg0vIKsw8rneltpWPOzcg9uok
+	U5kQDv8IcfewzIhMnthKr8SlHYbiIKVeoSJw4ORztBG9b2xO4JGLa5lOoqgDOutkeciC
+	LtTO7klFtxwE0iu99pCVAMwXx0VgVg++HfT5o=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	b=JDACidKPLvWW1PxPvW0ApEz2uplW1RvY8AoRrL6HpUfcjkJdiu+cZDfLSEdHJj5Qqa
+	wEYQJm2pLuFmTpUPfSdUbnJNa6KFhBprjB0hD1H7iDbqqeLVcewM5wG9wuxHc8g9DFVI
+	lnBXHR9gxHfb4j37eCRrnwrrVFMAaYre142i4=
 MIME-Version: 1.0
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6, seldom 2.4 (older,
-	4)
-Subject: RE: grub2 and hybrid MBR booting
+Received: by 10.239.133.131 with SMTP id 3mr48729hbv.41.1278066635127; Fri, 02 
+	Jul 2010 03:30:35 -0700 (PDT)
+Received: by 10.239.163.75 with HTTP; Fri, 2 Jul 2010 03:30:35 -0700 (PDT)
+Date: Fri, 2 Jul 2010 13:30:35 +0300
+Message-ID: <AANLkTinNa5Z14lEDVGlQzrQErNNrfD1saC_KBELung2q@mail.gmail.com>
+From: jonatan perry <jonatan44@gmail.com>
+To: grub-devel@gnu.org
+Content-Type: multipart/alternative; boundary=001485f7c438c93b11048a651398
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: USB Driver uhci.c legacy mode
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,86 +48,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 02 Jul 2010 00:15:47 -0000
+X-List-Received-Date: Fri, 02 Jul 2010 10:30:40 -0000
 
-DQoNCj4gLS0tLS1PcmlnaW5hbCBNZXNzYWdlLS0tLS0NCj4gRnJvbTogZ3J1Yi1kZXZlbC1ib3Vu
-Y2VzK2VsbGlvdHQ9aHAuY29tQGdudS5vcmcgW21haWx0bzpncnViLWRldmVsLQ0KPiBib3VuY2Vz
-K2VsbGlvdHQ9aHAuY29tQGdudS5vcmddIE9uIEJlaGFsZiBPZiBWbGFkaW1pciAnZi1jb2Rlci9w
-aGNvZGVyJw0KPiBTZXJiaW5lbmtvDQo+IFNlbnQ6IFRodXJzZGF5LCAwMSBKdWx5LCAyMDEwIDI6
-NDMgUE0NCj4gVG86IGdydWItZGV2ZWxAZ251Lm9yZw0KPiBTdWJqZWN0OiBSZTogZ3J1YjIgYW5k
-IGh5YnJpZCBNQlIgYm9vdGluZw0KPiANCj4gT24gMDYvMjkvMjAxMCAwODozNyBQTSwgRWxsaW90
-dCwgUm9iZXJ0IChTZXJ2ZXIgU3RvcmFnZSkgd3JvdGU6DQo+ID4gSSBzdWNjZXNzZnVsbHkgcmFu
-IHVidW50dSAxMC4wNCAod2hpY2ggdXNlcyBncnViMikgb24gYSA0IFRCIGRyaXZlDQo+ID4gKHBy
-ZXNlbnRlZCBieSBhIFJBSUQgY29udHJvbGxlcikgb24gYSBzeXN0ZW0gd2l0aCBsZWdhY3kgQklP
-Uy4gIFRoZQ0KPiA+IGRyaXZlIGdvdCBwYXJ0aXRpb25lZCBhcyBHUFQ7IGEgQklPUyBib290IHBh
-cnRpdGlvbiB3YXMgaW5zdGFsbGVkOw0KPiA+IGFuZCBncnViIHN0YWdlIDEgY29udGFpbnMgdGhl
-IDgtYnl0ZSBMQkEgb2YgdGhlIEJJT1MgYm9vdCBwYXJ0aXRpb24NCj4gPiBoYXJkY29kZWQgaW50
-byBpdHMgNDQwIGJ5dGVzIG9mIHg4NiBib290IGNvZGUsIHNvIGl0IGNhbiBsb2FkIHRoZQ0KPiA+
-IGNvZGUgaW4gdGhhdCBCSU9TIGJvb3QgcGFydGl0aW9uLg0KPiA+DQo+ID4gVGhhdCB3b3JrcyBw
-cmV0dHkgd2VsbCwgYnV0IHJlcXVpcmVzIGFueSBwcm9ncmFtIHRoYXQgbW92ZXMgdGhlIEJJT1MN
-Cj4gPiBib290IHBhcnRpdGlvbiB0byBrbm93IHRoYXQgZ3J1YiBpcyBwb2ludGluZyB0byBpdCBh
-bmQgYWxzbyBhZGp1c3QNCj4gPiB0aGF0IDgtYnl0ZSBMQkEgdmFsdWUgc3RvcmVkIGluIExCQSAw
-Lg0KPiA+DQo+ID4NCj4gQWZ0ZXIgbW92aW5nIG9mIHBhcnRpdGlvbnMgY29udGFpbmluZyBpdCdz
-IHJlY29tbWVuZGVkIHRvIHJlaW5zdGFsbA0KPiBib290bG9hZGVyDQoNCj4gPiBJbiB0aGUgVUVG
-SSBXb3JraW5nIEdyb3VwICh3aGljaCBkZWZpbmVzIEdQVCkgYW5kIHRoZSBUMTMgKEFUQSkNCj4g
-PiBzdGFuZGFyZHMgYm9kaWVzLCB3ZSBkZWZpbmVkIGEgc2xpZ2h0bHkgZGlmZmVyZW50IG1ldGhv
-ZDogIHRoZSBHUFQgDQo+ID4gcGFydGl0aW9uIHJlY29yZCBub3cgaW5jbHVkZXMgYSBMZWdhY3kg
-QklPUyBCb290YWJsZSBiaXQgdGhhdCBjYW4gYmUgDQo+ID4gc2V0IGZvciBhIHBhcnRpdGlvbiBs
-aWtlIHRoZSBCSU9TIGJvb3QgcGFydGl0aW9uLCAgIFRoZSBhbGdvcml0aG0gaXMgDQo+ID4gZG9j
-dW1lbnRlZCBpbiBUMTMgRURELTQgcmV2aXNpb24gMiBhbmQgbGF0ZXIgKHNlZQ0KPiA+IGh0dHA6
-Ly90MTMub3JnL0RvY3VtZW50cy9NaW51dGVzRGVmYXVsdC5hc3B4P0RvY3VtZW50VHlwZT00JkRv
-Y3VtZW50U3RhDQo+ID4gZ2U9MSkuDQo+ID4NCj4gPg0KPiBBdCBsYXN0LiBJdCdzIHJlZnJlc2hp
-bmcgZnJvbSB0aGUgdXN1YWwgbGllIHRoYXQgeW91IG5lZWQgRUZJIHRvIGJvb3QNCj4gZnJvbSBH
-UFQtcGFydGl0aW9uZWQgZGlzay4NCj4gQnV0IEkgZG9uJ3Qgc2VlIHRoZSBuZWVkIHRvIHN0YW5k
-YXJ0aXNlIHRoZSBpbnRlcmZhY2UgYmV0d2VlbiBNQlIgY29kZQ0KPiBhbmQgdGhlIHJlc3QuIFN0
-YW5kYXJ0aXNhdGlvbiBpcyBnb29kIG9ubHkgZm9yIGludGVyb3BlcmFiaWxpdHkgYmV0d2Vlbg0K
-PiBkaWZmZXJlbnQgc29mdHdhcmUuIEJ1dCBpbiB0aGlzIGNhc2UgYm90aCBwYXJ0cyBhcmUgZnJv
-bSB0aGUgc2FtZQ0KPiBib290bG9hZGVyIHNvIGl0IHdpbGwgb25seSByZWR1Y2UgZmxleGliaWxp
-dHkuDQoNClRoZSAiaGFuZG9mZiIgY29udGVudHMgYXJlIGRlZmluZWQgdG8gYmV0dGVyIHN1cHBv
-cnQgTUJScyBhbmQgVkJScyB0aGF0DQphcmVuJ3QgdGlnaHRseSBjb3VwbGVkLiAgVGhlIFZCUiBj
-YW4gaWdub3JlIHRoZSBkYXRhIHN0cnVjdHVyZSBpZiBpdCANCmRvZXNuJ3QgbmVlZCBpdC4gU3lz
-bGludXggZmVsdCBpdCBoZWxwZnVsIHRvIHN1cHBvcnQgbGVnYWN5IFZCUnMNCihwYXJ0aWN1bGFy
-bHkgd2hlbiB0aGV5IGFyZSBsb2NhdGVkIDwgMi4yIFRCKS4NCg0KPiANCj4gPiBhbmQgdGhlIHg4
-NiBib290IGNvZGUgaW4gTEJBIDAgY2FuIHNlYXJjaCB0aHJvdWdoIHRoZSBHUFQgcGFydGl0aW9u
-IA0KPiA+IHRhYmxlIGZvciBhIHBhcnRpdGlvbiB3aXRoIHRoYXQgYml0IHNldCB0byAxIChyYXRo
-ZXIgdGhhbiBjb250YWluIA0KPiA+IGEgaGFyZGNvZGVkIExCQSkuDQo+IEl0J3MgY2xvc2VkbHkg
-bW9kZWxlZCBhZnRlciBtc2Rvcy4gSXQgYW5uaWhpbGF0ZXMgbW9zdCBvZiBhZHZhbnRhZ2VzIG9m
-DQo+IEdQVC4gSSBzdXBwb3NlIHlvdSB3YW50IHRvIHB1dCBmaWxlc3lzdGVtIG9uIGJvb3RhYmxl
-IHBhcnRpdGlvbiB0b28uDQoNClRoZSBib290YWJsZSBwYXJ0aXRpb24gY2FuIGhvbGQgd2hhdGV2
-ZXIgaXQgd2FudHM7IHRoZSBCSU9TDQpCb290IFBhcnRpdGlvbiBjb250ZW50cyB3b3VsZCBiZSBm
-aW5lIGFzLWlzLg0KDQpVRUZJIHN5c3RlbSBib290cyByZXF1aXJlIGEgRkFUIGZpbGVzeXN0ZW0g
-b24gdGhlIFVFRkkgc3lzdGVtDQpwYXJ0aXRpb247IHRoaXMgc2NoZW1lIGhhcyBubyBzdWNoIHJl
-cXVpcmVtZW50Lg0KDQo+IFdoZW4gd2UgYWRkZWQgR1BUIHN1cHBvcnQgdmlydHVhbGx5IHVubGlt
-aXRlZCBlbWJlZGRpbmcgem9uZSB3YXMgdGhlDQo+IGdyZWF0IHBsdXMuIFN3aXRjaGluZyB0byBt
-c2Rvcy1saWtlIHNjaGVtZSB3b3VsZCBiZSBhIGh1Z2Ugc3RlcA0KPiBiYWNrd2FyZHMgKGVzcGVj
-aWFsbHkgdGhhdCB5b3UgaGF2ZSBubyBNQlIgZ2FwKS4gSXQncyBhIHJlcGV0aW9uIG9mIG9sZA0K
-PiBtaXN0YWtlcyB1bmRlciBuZXcgc2F1Y2UuIE1TRE9TIHNjaGVtZSBhbHJlYWR5IGZvcmNlZCBh
-bnRpLXBhdHRlcm5zIGFuZA0KPiBhbnkgbmV3IHNjaGVtZSBtdXN0IGJlIGJhc2VkIG9uIHNhbmVy
-IHBhdHRlcm4uDQoNCldoYXQncyBhbiAiYW50aS1wYXR0ZXJuIj8NCg0KVGhlIGNoYW5nZSBoZXJl
-IHdvdWxkIGJlIHRoYXQgdGhlIGdydWIgTUJSIGNvZGUgd291bGQgbG9jYXRlIHRoZQ0KZ3J1YiBW
-QlIgY29kZSAodGhlIEJJT1MgQm9vdCBQYXJ0aXRpb24pIGJ5IGxvb2tpbmcgZm9yIHRoZSBMZWdh
-Y3kgQklPUyANCkJvb3RhYmxlIGJpdCBpbiB0aGUgR1BUIHBhcnRpdGlvbiByZWNvcmQsIHJhdGhl
-ciB0aGFuIGhhdmUgaGFyZGNvZGUNCnRoZSBMQkEgYXQgc29tZSBvZmZzZXQgaW4gdGhlIE1CUi4N
-Cg0KQWx0aG91Z2ggYWxsIGxlZ2FjeSBCSU9TIGJvb3RzIHdpbGwgZmFpbCBpZiBMQkEgMCBnb2Vz
-IGJhZCwgdGhpcyBhbGxvd3MNCmluY2x1c2lvbiBvZiBtb3JlIHRoYW4gb25lIGxlZ2FjeSBib290
-YWJsZSBwYXJ0aXRpb24gb24gdGhlIGRpc2sgdG8gDQp0b2xlcmF0ZSBhIGZhaWx1cmUgaW4gdGhv
-c2UgTEJBcy4gIEl0IHdvdWxkIGFsc28gdG9sZXJhdGUgZmFpbHVyZXMgb2YgDQp0aGUgR1BUIHJl
-Z2lvbiAoc2luY2UgdGhlcmUncyBhIGJhY2t1cCBHUFQgYXQgdGhlIGVuZCBvZiB0aGUgZGlzaw0K
-dGhhdCBjYW4gYmUgdXNlZCkuDQoNCj4gDQo+ID4gV291bGQgZ3J1YjIgY29uc2lkZXIgc3dpdGNo
-aW5nIHRvIHRoYXQgbW9kaWZpZWQgYWxnb3JpdGhtPw0KPiA+DQo+ID4gSCBQZXRlciBBbnZpbiBo
-YXMgaW1wbGVtZW50ZWQgaXQgaW4gc3lzbGludXgtNC4wMC1wcmU0OCAoc2VlDQo+ID4gaHR0cDov
-L3N5c2xpbnV4Lnp5dG9yLmNvbS93aWtpL2luZGV4LnBocC9UaGVfU3lzbGludXhfUHJvamVjdCku
-DQo+ID4NCj4gU3lzbGludXggaXMga25vd24gZm9yIGhhbmdpbmcgb24gdGhlIG9sZCBwcm90b2Nv
-bCBubyBtYXR0ZXIgdGhlIHByaWNlLg0KDQo+ID4gVGhlIGJvb3QgY29kZSBkb2Vzbid0IGhhdmUg
-ZW5vdWdoIHJvb20gdG8gdmVyaWZ5IHRoZSBHUFQgQ1JDIGFuZCANCj4gPiBwZXJmb3JtIGFsbCB0
-aGUgcG9zc2libGUgR1BUIHZlcmlmaWNhdGlvbiBjaGVja3MsIGJ1dCBpdCBjYW4gZGVmaW5pdGVs
-eSANCj4gPiB3YWxrIHRocm91Z2ggdGhlIHN0cnVjdHVyZSBhbmQgZmluZCB0aGUgYm9vdCBwYXJ0
-aXRpb24uDQo+ID4NCj4gPg0KPiBXaGljaCBjb250cmFkaWN0cyB5b3VyIHNwZWMuIFVuaW1wbGVt
-ZW50YWJsZSBzcGVjIG9ubHkgZm9yY2VzIGRldnMgdG8NCj4gY29kZSB1bmRlZmluZWQgYmVoYXZp
-b3VyLg0KDQpUaGUgVDEzIHNwZWMgaW5jbHVkZXMgYSBOT1RFIHRoYXQgdGhlIENSQyBjaGVjayBt
-aWdodCBub3QgYmUgcG9zc2libGUuDQpBIGZldyBzaW1wbGVyIGNoZWNrcyBjb3VsZCBiZSBkb25l
-OiBjaGVjayB0aGUgR1BUIHNpZ25hdHVyZSAoIkVGSSBQQVJUIikgDQpvciB0aGUgTXkgTEJBIGZp
-ZWxkLiAgVGhvc2UgYXJlIGEgYml0IHN0cm9uZ2VyIHRoYW4gdGhlIDB4NTVBQSBtYWdpYw0KbnVt
-YmVyIHJlbGllZCBvbiBieSB0cmFkaXRpb25hbCBNQlJzLg0KDQo+IA0KPiAtLQ0KPiBSZWdhcmRz
-DQo+IFZsYWRpbWlyICfPhi1jb2Rlci9waGNvZGVyJyBTZXJiaW5lbmtvDQo+IA0KDQo=
+--001485f7c438c93b11048a651398
+Content-Type: text/plain; charset=ISO-8859-1
+
+Hi all,
+I am using grub2 uhci.c usb driver for testing new hardware, on some
+occuisions the UHCI signature test fails (can be found on the PCI iteration
+routine), the driver thest if the controller founded by PCI has a signature
+as uhci should have (0x0c0300), on some of my new hardwares the signature is
+as EHCI (usb 2.0) means 0x0c0302, if i change the signature that the driver
+searches the rest of the driver fails, probably because i need to activate a
+legacy bit in the configuration register in the EHCI Controller.
+i have searched EHCI Specs for legacy mode and could not understand how to
+configure legacy mode... and i hope some of you guy could help me.
+
+thanks!
+
+--001485f7c438c93b11048a651398
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr">Hi all,<br>I am using grub2 uhci.c usb driver for testing =
+new hardware, on some occuisions the UHCI signature test fails (can be foun=
+d on the PCI iteration routine), the driver thest if the controller founded=
+ by PCI has a signature as uhci should have (0x0c0300), on some of my new h=
+ardwares the signature is as EHCI (usb 2.0) means 0x0c0302, if i change the=
+ signature that the driver searches the rest of the driver fails, probably =
+because i need to activate a legacy bit in the configuration register in th=
+e EHCI Controller.<br>
+i have searched EHCI Specs for legacy mode and could not understand how to =
+configure legacy mode... and i hope some of you guy could help me.<br><br>t=
+hanks!<br></div>
+
+--001485f7c438c93b11048a651398--
 
