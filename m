@@ -1,52 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OVOAS-0003Xa-Ca
-	for mharc-grub-devel@gnu.org; Sun, 04 Jul 2010 08:19:28 -0400
-Received: from [140.186.70.92] (port=59404 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OVOAP-0003XV-Jz
-	for grub-devel@gnu.org; Sun, 04 Jul 2010 08:19:26 -0400
+	id 1OVjML-00029V-0o
+	for mharc-grub-devel@gnu.org; Mon, 05 Jul 2010 06:57:09 -0400
+Received: from [140.186.70.92] (port=42822 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OVjMI-00029N-DD
+	for grub-devel@gnu.org; Mon, 05 Jul 2010 06:57:07 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <gregoire.sutre@gmail.com>) id 1OVOAO-0003NI-Kp
-	for grub-devel@gnu.org; Sun, 04 Jul 2010 08:19:25 -0400
-Received: from mail-wy0-f169.google.com ([74.125.82.169]:55253)
+	(envelope-from <rmh.aybabtu@gmail.com>) id 1OVjMH-0001Lc-49
+	for grub-devel@gnu.org; Mon, 05 Jul 2010 06:57:06 -0400
+Received: from mail-ww0-f41.google.com ([74.125.82.41]:50126)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <gregoire.sutre@gmail.com>) id 1OVOAO-0003N8-Gj
-	for grub-devel@gnu.org; Sun, 04 Jul 2010 08:19:24 -0400
-Received: by wyj26 with SMTP id 26so26040wyj.0
-	for <grub-devel@gnu.org>; Sun, 04 Jul 2010 05:19:22 -0700 (PDT)
+	(envelope-from <rmh.aybabtu@gmail.com>) id 1OVjMG-0001K3-W4
+	for grub-devel@gnu.org; Mon, 05 Jul 2010 06:57:05 -0400
+Received: by wwb17 with SMTP id 17so1041711wwb.0
+	for <grub-devel@gnu.org>; Mon, 05 Jul 2010 03:57:03 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=wYiJXpHommg8Of5awP3YmTXY8EA9Ioh5frPlhUISTvc=;
-	b=KaG+zHh4gLn9Wp880vPDd8n7ZsL3QfrwINh77KtolaBKEDQjxlL7Jxc6N+olfXmy25
-	6oottD+P2ais3PfD4chxRdELQhFPQ6oV697kcSLjXa/khHk7vG8zFgXFgfkcmsMAAVhy
-	L/igm64vhncbP+/uT3ib1n1A+6C1XGWzoL+W4=
+	h=domainkey-signature:mime-version:received:sender:received
+	:in-reply-to:references:date:x-google-sender-auth:message-id:subject
+	:from:to:content-type:content-transfer-encoding;
+	bh=eE7a4URWeYFvnQITEXmmmmvScsDxIdUSmNLJxUbu8sQ=;
+	b=h8FC9YufPxN8Tso2M4T+AmGfkAkkO5IUaarj7N13DNJGOXIVT3KQb0xfKW41POQ4hl
+	qr3v+AKzB+zafw2yIRnQoeEzb6wy2svnS9arURbqT0BjN7kAJgxhHat974f/PM8HRvkx
+	jsJxoNYsCTvY5FRdh3u3GGhqX34j+RMQ60Nmw=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=SCzuodfGM2BLot4G4bJkjNnj1IiXYbGDCSfuVH+RqucutHI1YeOIBZizV0E8UavH1f
-	fWtJ2L2rAh/UbAlyb0nVJbw38MsSHfRxYjVFBm3ljxqsOOEA8lzikQzBDDQUvl3KXhKO
-	JE3H0jne1YIbcFZbofiPBV9PMyWYOEzAUAnQM=
-Received: by 10.227.142.136 with SMTP id q8mr1714897wbu.95.1278245962714;
-	Sun, 04 Jul 2010 05:19:22 -0700 (PDT)
-Received: from [192.168.1.50] (c2433-1-88-160-112-182.fbx.proxad.net
-	[88.160.112.182])
-	by mx.google.com with ESMTPS id i25sm22699301wbi.22.2010.07.04.05.19.21
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Sun, 04 Jul 2010 05:19:22 -0700 (PDT)
-Message-ID: <4C307C56.1060209@gmail.com>
-Date: Sun, 04 Jul 2010 14:19:34 +0200
-From: =?UTF-8?B?R3LDqWdvaXJlIFN1dHJl?= <gregoire.sutre@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.1.10) Gecko/20100620 Icedove/3.0.5
+	h=mime-version:sender:in-reply-to:references:date
+	:x-google-sender-auth:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	b=mc0q5FfWGORJsdYy1FtHU/3SqVHq8t9KALbHemC0f1rYOHjkjjFlfnqjH9CPVmSuVl
+	86W+sO4wL/5zXEWlkzSBNyWsVhS52gTtdomy66x7dQq/o8eQCOPapQaGFAVKVLhvj29Z
+	kCRLn1Tbv4RxbWVnp1KQVIhobL5JcokXYz61c=
 MIME-Version: 1.0
+Received: by 10.227.147.83 with SMTP id k19mr3159753wbv.223.1278327423351; 
+	Mon, 05 Jul 2010 03:57:03 -0700 (PDT)
+Sender: rmh.aybabtu@gmail.com
+Received: by 10.216.13.16 with HTTP; Mon, 5 Jul 2010 03:57:03 -0700 (PDT)
+In-Reply-To: <4C2F8DE2.2080409@gmail.com>
+References: <63A4C2F2B04E2948B033568534F6C9C578E3D737EE@GVW1095EXB.americas.hpqcorp.net>
+	<4C2CEFAB.8090308@gmail.com>
+	<63A4C2F2B04E2948B033568534F6C9C578E408CA3E@GVW1095EXB.americas.hpqcorp.net>
+	<4C2F8DE2.2080409@gmail.com>
+Date: Mon, 5 Jul 2010 12:57:03 +0200
+X-Google-Sender-Auth: aMiBZHTuaLdnSorr2c8D8vc_k-Q
+Message-ID: <AANLkTik9R9Kl7YZShsgF4Zp4F_d8YYuYZPTFHEsrIBax@mail.gmail.com>
+From: Robert Millan <rmh@gnu.org>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <4C1AAAC9.4060907@gmail.com> <4C2D0015.5070603@gmail.com>
-In-Reply-To: <4C2D0015.5070603@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=ISO-8859-7
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [Patch] Do not embed with multiple partmaps
+Subject: Re: grub2 and hybrid MBR booting
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,13 +59,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 04 Jul 2010 12:19:26 -0000
+X-List-Received-Date: Mon, 05 Jul 2010 10:57:07 -0000
 
-On 07/01/2010 10:52 PM, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
+2010/7/3, Vladimir '=F6-coder/phcoder' Serbinenko <phcoder@gmail.com>:
+> Using GUID in GPT to locate the embedded zone would be good but it has
+> nothing to do with this standard. Robert made some work in this
+> direction but never finished (he wrote MBR but not some required changes
+> to diskboot.img) and nobody picked up his work.
 
-> Go ahead. Just replace "BAD IDEA" with "not supported yet"
+If you refer to my "GPT MBR", it was mostly a proof of concept.  I
+didn't really have plans for it.  I tend to think setting things up at
+install time is more suitable than doing a search every time (and 440
+bytes don't give a lot of flexibility...).
 
-Thanks, I replaced "BAD IDEA" with "not supported yet" and committed.
-
-Grégoire.
+Also, HPA persuaded me that since he was going to work on standarising
+his handover protocol, and my "GPT MBR" experiment overlapped with it,
+I would obselete it to avoid conflict.
 
