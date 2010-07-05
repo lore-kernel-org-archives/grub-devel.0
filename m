@@ -1,52 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OVjML-00029V-0o
-	for mharc-grub-devel@gnu.org; Mon, 05 Jul 2010 06:57:09 -0400
-Received: from [140.186.70.92] (port=42822 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OVjMI-00029N-DD
-	for grub-devel@gnu.org; Mon, 05 Jul 2010 06:57:07 -0400
+	id 1OVl58-0003N6-O2
+	for mharc-grub-devel@gnu.org; Mon, 05 Jul 2010 08:47:30 -0400
+Received: from [140.186.70.92] (port=42158 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OVl55-0003Kc-8w
+	for grub-devel@gnu.org; Mon, 05 Jul 2010 08:47:28 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <rmh.aybabtu@gmail.com>) id 1OVjMH-0001Lc-49
-	for grub-devel@gnu.org; Mon, 05 Jul 2010 06:57:06 -0400
-Received: from mail-ww0-f41.google.com ([74.125.82.41]:50126)
+	(envelope-from <cjwatson@ubuntu.com>) id 1OVl54-00036V-7h
+	for grub-devel@gnu.org; Mon, 05 Jul 2010 08:47:27 -0400
+Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:51910)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <rmh.aybabtu@gmail.com>) id 1OVjMG-0001K3-W4
-	for grub-devel@gnu.org; Mon, 05 Jul 2010 06:57:05 -0400
-Received: by wwb17 with SMTP id 17so1041711wwb.0
-	for <grub-devel@gnu.org>; Mon, 05 Jul 2010 03:57:03 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:sender:received
-	:in-reply-to:references:date:x-google-sender-auth:message-id:subject
-	:from:to:content-type:content-transfer-encoding;
-	bh=eE7a4URWeYFvnQITEXmmmmvScsDxIdUSmNLJxUbu8sQ=;
-	b=h8FC9YufPxN8Tso2M4T+AmGfkAkkO5IUaarj7N13DNJGOXIVT3KQb0xfKW41POQ4hl
-	qr3v+AKzB+zafw2yIRnQoeEzb6wy2svnS9arURbqT0BjN7kAJgxhHat974f/PM8HRvkx
-	jsJxoNYsCTvY5FRdh3u3GGhqX34j+RMQ60Nmw=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:sender:in-reply-to:references:date
-	:x-google-sender-auth:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	b=mc0q5FfWGORJsdYy1FtHU/3SqVHq8t9KALbHemC0f1rYOHjkjjFlfnqjH9CPVmSuVl
-	86W+sO4wL/5zXEWlkzSBNyWsVhS52gTtdomy66x7dQq/o8eQCOPapQaGFAVKVLhvj29Z
-	kCRLn1Tbv4RxbWVnp1KQVIhobL5JcokXYz61c=
+	(envelope-from <cjwatson@ubuntu.com>) id 1OVl54-00036E-2M
+	for grub-devel@gnu.org; Mon, 05 Jul 2010 08:47:26 -0400
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost03.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1OVl52-00011R-2k
+	for grub-devel@gnu.org; Mon, 05 Jul 2010 12:47:24 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) for grub-devel@gnu.org
+	id 1OVl51-0006xI-00; Mon, 05 Jul 2010 13:47:23 +0100
+Date: Mon, 5 Jul 2010 13:47:23 +0100
+From: Colin Watson <cjwatson@ubuntu.com>
+To: grub-devel@gnu.org
+Message-ID: <20100705124723.GD21862@riva.ucam.org>
 MIME-Version: 1.0
-Received: by 10.227.147.83 with SMTP id k19mr3159753wbv.223.1278327423351; 
-	Mon, 05 Jul 2010 03:57:03 -0700 (PDT)
-Sender: rmh.aybabtu@gmail.com
-Received: by 10.216.13.16 with HTTP; Mon, 5 Jul 2010 03:57:03 -0700 (PDT)
-In-Reply-To: <4C2F8DE2.2080409@gmail.com>
-References: <63A4C2F2B04E2948B033568534F6C9C578E3D737EE@GVW1095EXB.americas.hpqcorp.net>
-	<4C2CEFAB.8090308@gmail.com>
-	<63A4C2F2B04E2948B033568534F6C9C578E408CA3E@GVW1095EXB.americas.hpqcorp.net>
-	<4C2F8DE2.2080409@gmail.com>
-Date: Mon, 5 Jul 2010 12:57:03 +0200
-X-Google-Sender-Auth: aMiBZHTuaLdnSorr2c8D8vc_k-Q
-Message-ID: <AANLkTik9R9Kl7YZShsgF4Zp4F_d8YYuYZPTFHEsrIBax@mail.gmail.com>
-From: Robert Millan <rmh@gnu.org>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-7
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: grub2 and hybrid MBR booting
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost03-IP: [82.69.40.219]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: gfxterm/pager regression
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,20 +41,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 05 Jul 2010 10:57:07 -0000
+X-List-Received-Date: Mon, 05 Jul 2010 12:47:29 -0000
 
-2010/7/3, Vladimir '=F6-coder/phcoder' Serbinenko <phcoder@gmail.com>:
-> Using GUID in GPT to locate the embedded zone would be good but it has
-> nothing to do with this standard. Robert made some work in this
-> direction but never finished (he wrote MBR but not some required changes
-> to diskboot.img) and nobody picked up his work.
+gfxterm is behaving very oddly for me with 'set pager=1' right now; the
+--MORE-- prompt appears after only a few lines of text have been output.
+It looks rather as if it is counting the number of output characters as
+if they were the number of output lines.  This doesn't happen when the
+terminal output is an ordinary VGA console.
 
-If you refer to my "GPT MBR", it was mostly a proof of concept.  I
-didn't really have plans for it.  I tend to think setting things up at
-install time is more suitable than doing a search every time (and 440
-bytes don't give a lot of flexibility...).
+Looking at normal/term.c:put_glyphs_terminal, it seems that it
+increments state->num_lines after every glyph.  This seems pretty odd.
+Doesn't it need to do something a bit smarter than that?  Vladimir, is
+this a regression from your bidi branch merge?
 
-Also, HPA persuaded me that since he was going to work on standarising
-his handover protocol, and my "GPT MBR" experiment overlapped with it,
-I would obselete it to avoid conflict.
+Thanks,
+
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
