@@ -1,51 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OWGS3-0001jp-Ar
+	id 1OWGS3-0001k3-Td
 	for mharc-grub-devel@gnu.org; Tue, 06 Jul 2010 18:17:15 -0400
-Received: from [140.186.70.92] (port=36590 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OWBIe-0006jt-Ra
-	for grub-devel@gnu.org; Tue, 06 Jul 2010 12:47:38 -0400
+Received: from [140.186.70.92] (port=60801 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OWEtB-0007OE-4Y
+	for grub-devel@gnu.org; Tue, 06 Jul 2010 16:37:10 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <madduck@piper.oerlikon.madduck.net>)
-	id 1OWBHp-0003qU-19
-	for grub-devel@gnu.org; Tue, 06 Jul 2010 12:46:22 -0400
-Received: from clegg.madduck.net ([193.242.105.96]:46691)
+	(envelope-from <tino.keitel@tikei.de>) id 1OWEsK-0007Dp-IL
+	for grub-devel@gnu.org; Tue, 06 Jul 2010 16:36:17 -0400
+Received: from eazy.amigager.de ([213.239.192.238]:36295)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <madduck@piper.oerlikon.madduck.net>)
-	id 1OWBHo-0003pC-P6
-	for grub-devel@gnu.org; Tue, 06 Jul 2010 12:46:20 -0400
-Received: from piper.oerlikon.madduck.net (piper.oerlikon.madduck.net
-	[IPv6:2a01:198:4e2:0:211:2fff:fe6b:c869])
-	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
-	(Client CN "piper.oerlikon.madduck.net",
-	Issuer "CAcert Class 3 Root" (verified OK))
-	by clegg.madduck.net (postfix) with ESMTPS id C97281D4099;
-	Tue,  6 Jul 2010 18:46:07 +0200 (CEST)
-Received: by piper.oerlikon.madduck.net (Postfix, from userid 1000)
-	id DB99816C9; Tue,  6 Jul 2010 18:46:06 +0200 (CEST)
-Date: Tue, 6 Jul 2010 18:46:06 +0200
-From: martin f krafft <madduck@debian.org>
-To: Colin Watson <cjwatson@ubuntu.com>
-Message-ID: <20100706164606.GB2773@piper.oerlikon.madduck.net>
-Mail-Followup-To: Colin Watson <cjwatson@ubuntu.com>, grub-devel@gnu.org
-References: <20100702131348.GX21862@riva.ucam.org>
+	(envelope-from <tino.keitel@tikei.de>) id 1OWEsK-0007DM-Cj
+	for grub-devel@gnu.org; Tue, 06 Jul 2010 16:36:16 -0400
+Received: from mac.home (port-92-206-33-36.dynamic.qsc.de [92.206.33.36])
+	by eazy.amigager.de (Postfix) with ESMTPA id 8C15EFA8017
+	for <grub-devel@gnu.org>; Tue,  6 Jul 2010 22:36:13 +0200 (CEST)
+Received: from scorpion (uid 1001) (envelope-from tino.keitel@tikei.de)
+	id 1f7ec by mac.home (DragonFly Mail Agent)
+	Tue, 06 Jul 2010 22:36:08 +0200
+Date: Tue, 6 Jul 2010 22:36:08 +0200
+From: Tino Keitel <tino.keitel@tikei.de>
+To: Isaac Dupree <ml@isaac.cedarswampstudios.org>
+Message-ID: <20100706203608.GA15130@mac.home>
+References: <20100706063751.2639.80213.reportbug@mac.home>
+	<20100706085437.GF12396@riva.ucam.org>
+	<4C337E39.1010408@isaac.cedarswampstudios.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-ripemd160;
-	protocol="application/pgp-signature"; boundary="uxuisgdDHaNETlh8"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20100702131348.GX21862@riva.ucam.org>
-X-Motto: Keep the good times rollin'
-X-OS: Debian GNU/Linux squeeze/sid kernel 2.6.33-2-amd64 x86_64
-X-Spamtrap: madduck.bogus@madduck.net
-X-Subliminal-Message: debian/rules!
-Organization: The Debian project
+In-Reply-To: <4C337E39.1010408@isaac.cedarswampstudios.org>
 User-Agent: Mutt/1.5.20 (2009-06-14)
-X-Virus-Scanned: clamav-milter 0.96.1 at clegg
-X-Virus-Status: Clean
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
 X-Mailman-Approved-At: Tue, 06 Jul 2010 18:17:13 -0400
-Cc: grub-devel@gnu.org
-Subject: Re: mdadm 1.x device naming
+Cc: The development of GNU GRUB <grub-devel@gnu.org>,
+	588208-forwarded@bugs.debian.org, Colin Watson <cjwatson@ubuntu.com>
+Subject: Re: Bug#588208: grub-efi-ia32: breaks video of Mac Mini Core 2 Duo
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,56 +46,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 06 Jul 2010 16:47:38 -0000
+X-List-Received-Date: Tue, 06 Jul 2010 20:37:10 -0000
 
+On Tue, Jul 06, 2010 at 15:04:25 -0400, Isaac Dupree wrote:
 
---uxuisgdDHaNETlh8
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+[...]
 
-also sprach Colin Watson <cjwatson@ubuntu.com> [2010.07.02.1513 +0200]:
-> Does anyone object to this simple scheme?
->=20
->   /dev/md/NAME =3D> (md/NAME)
->   all other md device name formats as before
+> I'm tempted to ask (but you probably shouldn't try it!*), what if
+> you clear the BIOS/EFI state (NVRAM) in case it's been corrupted
+> somehow relevant --
+> hold Command-Option-P-R while booting
+> http://support.apple.com/kb/ht1533
 
-That's what I use in the mdadm package too.
+I have a PC keyboard, and tried windows-alt-p-r. According to Apple
+documentation, I should hear 2 beeps, but I don't, so I'm not sure if I
+did it right.
 
-> As far as I'm aware, we don't use slashes in GRUB device names right
-> now, so this is a bit novel; but I wanted to minimise the chance of
-> clashes and confusion, and I don't believe using a slash should actually
-> do any harm.
+I also found a way to restore the video in OS X. After a suspend and
+resume the video is OK, until the next reboot. So I tried "nvram -c" in
+a terminal. I don't know if this does the same, but it didn't help.
 
-You could use a dash like LVM too.
-
-And do keep in mind that named arrays still have a super-minor field
-with the number, just like the 0.9 metadata ones, so you don't have
-to use names. But I agree that it's better.
-
---=20
- .''`.   martin f. krafft <madduck@d.o>      Related projects:
-: :'  :  proud Debian developer               http://debiansystem.info
-`. `'`   http://people.debian.org/~madduck    http://vcs-pkg.org
-  `-  Debian - when you have better things to do than fixing systems
-=20
-"common sense is the collection of prejudices
- acquired by age eighteen."
-                                                    -- albert einstein
-
---uxuisgdDHaNETlh8
-Content-Type: application/pgp-signature; name="digital_signature_gpg.asc"
-Content-Description: Digital signature (see http://martin-krafft.net/gpg/)
-Content-Disposition: inline
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-
-iEYEAREDAAYFAkwzXc4ACgkQIgvIgzMMSnWGMQCfQab5WwUJXFttIto+5oaGRCwZ
-Z+YAmwXmO100Z/kuKp9kJEvvJhaX77nY
-=/2Yg
------END PGP SIGNATURE-----
-
---uxuisgdDHaNETlh8--
-
+Regards,
+Tino
 
