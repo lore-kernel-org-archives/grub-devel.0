@@ -1,34 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OWBOJ-0000rI-1j
-	for mharc-grub-devel@gnu.org; Tue, 06 Jul 2010 12:53:03 -0400
-Received: from [140.186.70.92] (port=35188 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OWBOF-0000pl-00
-	for grub-devel@gnu.org; Tue, 06 Jul 2010 12:53:00 -0400
+	id 1OWBjY-0002lO-0D
+	for mharc-grub-devel@gnu.org; Tue, 06 Jul 2010 13:15:00 -0400
+Received: from [140.186.70.92] (port=42225 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OWBjT-0002gn-2G
+	for grub-devel@gnu.org; Tue, 06 Jul 2010 13:14:57 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <cjwatson@ubuntu.com>) id 1OWBOC-0004yn-R8
-	for grub-devel@gnu.org; Tue, 06 Jul 2010 12:52:58 -0400
-Received: from smarthost02.mail.zen.net.uk ([212.23.3.141]:54535)
+	(envelope-from <starous@volny.cz>) id 1OWBjQ-0008UE-TG
+	for grub-devel@gnu.org; Tue, 06 Jul 2010 13:14:54 -0400
+Received: from smtp-out4.iol.cz ([194.228.2.92]:33285)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <cjwatson@ubuntu.com>) id 1OWBOC-0004ya-Jb
-	for grub-devel@gnu.org; Tue, 06 Jul 2010 12:52:56 -0400
-Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost02.mail.zen.net.uk with esmtp (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>) id 1OWBOA-0003NX-FO
-	for grub-devel@gnu.org; Tue, 06 Jul 2010 16:52:54 +0000
-Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
-	(Debian)) for grub-devel@gnu.org
-	id 1OWBOA-0000Do-00; Tue, 06 Jul 2010 17:52:54 +0100
-Date: Tue, 6 Jul 2010 17:52:53 +0100
-From: Colin Watson <cjwatson@ubuntu.com>
-To: grub-devel@gnu.org
-Message-ID: <20100706165253.GP21862@riva.ucam.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Originating-Smarthost02-IP: [82.69.40.219]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: [PATCH] Add raid5rec and raid6rec to grub-probe and grub-setup
+	(envelope-from <starous@volny.cz>) id 1OWBjQ-0008U6-Ix
+	for grub-devel@gnu.org; Tue, 06 Jul 2010 13:14:52 -0400
+Received: from antivir6.iol.cz (unknown [192.168.30.215])
+	by smtp-out4.iol.cz (Postfix) with ESMTP id BCE9ECE43B0
+	for <grub-devel@gnu.org>; Tue,  6 Jul 2010 17:14:49 +0000 (UTC)
+Received: from localhost (antivir6.iol.cz [127.0.0.1])
+	by antivir6.iol.cz (Postfix) with ESMTP id A9881720057
+	for <grub-devel@gnu.org>; Tue,  6 Jul 2010 19:14:49 +0200 (CEST)
+X-Virus-Scanned: amavisd-new at iol.cz
+Received: from antivir6.iol.cz ([127.0.0.1])
+	by localhost (antivir6.iol.cz [127.0.0.1]) (amavisd-new, port 10224)
+	with LMTP id 4MVdofKxvWFp for <grub-devel@gnu.org>;
+	Tue,  6 Jul 2010 19:14:49 +0200 (CEST)
+Received: from port4.iol.cz (unknown [192.168.30.94])
+	by antivir6.iol.cz (Postfix) with ESMTP id 5519D720055
+	for <grub-devel@gnu.org>; Tue,  6 Jul 2010 19:14:49 +0200 (CEST)
+X-SBRS: None
+X-SBRS-none: None
+X-RECVLIST: MTA-OUT-IOL
+X-IronPort-Anti-Spam-Filtered: true
+X-IronPort-Anti-Spam-Result: AlMEAPsAM0xVRnXk/2dsb2JhbAAHgxaBAc02kSaBKYMKcgSHZA
+Received: from 228.117.broadband3.iol.cz (HELO [192.168.6.160])
+	([85.70.117.228])
+	by port4.iol.cz with ESMTP; 06 Jul 2010 19:14:49 +0200
+From: =?UTF-8?Q?Ale=C5=A1?= Nesrsta <starous@volny.cz>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+In-Reply-To: <4C3271CD.2010205@gmail.com>
+References: <1277025716.4952.4.camel@pracovna> <4C28D186.5040406@gmail.com>
+	<1278349907.4721.18.camel@pracovna>  <4C3271CD.2010205@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 06 Jul 2010 19:14:47 +0200
+Message-Id: <1278436488.4618.54.camel@pracovna>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.3.1 
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6, seldom 2.4 (older,
+	4)
+Subject: Re: [Patch] Simple USB hub support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -41,71 +59,103 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 06 Jul 2010 16:53:00 -0000
+X-List-Received-Date: Tue, 06 Jul 2010 17:14:57 -0000
 
-Martin F. Krafft showed up on IRC with a problem that turned out to be
-mainly due to running on a degraded RAID array, which grub-probe and
-grub-setup were unable to handle because they didn't have the necessary
-modules built in.  (He has some other problem after that which I haven't
-yet managed to track down.)
+Vladimir '=CF=86-coder/phcoder' Serbinenko p=C3=AD=C5=A1e v =C3=9At 06. 0=
+7. 2010 v 01:59
++0200:
+> On 07/05/2010 07:11 PM, Ale=C5=A1 Nesrsta wrote:
+> > Vladimir '=CF=86-coder/phcoder' Serbinenko p=C3=AD=C5=A1e v Po 28. 06=
+. 2010 v 18:44
+> > +0200:
+> >  =20
+> >> On 06/20/2010 11:21 AM, Ale=C5=A1 Nesrsta wrote:
+> >>    =20
+> >>> Hi,
+> >>>
+> >>> included patch should make USB hubs operational.
+> >>>
+> >>> It works in the same simple way as whole GRUB2 USB support, i.e. US=
+B hub
+> >>> and device must be connected to computer BEFORE uhci/ohci module is
+> >>> loaded.
+> >>>
+> >>>  =20
+> >>>      =20
+> >> You can go ahead nd commit to mainline
+> >>    =20
+> > OK, I committed it into trunk as rev. 2521.
+> >  =20
+> Apparently your commit has gone wrong. The only change it did was to
+> include time.h. Could you recommit?
 
-Is there any reason not to include RAID recovery support in grub-probe
-and grub-setup?  It's already in grub-fstest, including it at least
-makes GRUB installable for Martin, and I don't see any commits that
-explicitly removed this support at any point so there doesn't seem to be
-any particular reason they aren't included.
+Hmmm, I pulled current revision 2528 and it looks like changes are
+included...?
 
-2010-07-06  Colin Watson  <cjwatson@ubuntu.com>
+Maybe I made little bit mess because I did not wrote changes in
+ChangeLog (for revisions 2521 and 2522) and I was warned by Colin Watson
+that it is needed.
+So, I added text into Change log and additionally corrected usbhub.c
+(because I forgot include "#include <grub/time.h>" in changes committed
+into revision 2521) and committed this as revision 2523.
+Now, if you look into changes of revision 2523, you will see only
+Changelog and "include" changes...
 
-	* conf/common.rmk (grub_probe_SOURCES): Add disk/raid5_recover.c
-	and disk/raid6_recover.c.
-	* conf/i386-pc.rmk (grub_setup_SOURCES): Likewise.
-	* conf/sparc64-ieee1275.rmk (grub_setup_SOURCES): Likewise.
+There is overview of my commits:
+2521 - Simple USB hub support (with mistake - missing "include")
+2522 - USB UHCI portstatus correction
+2523 - ChangeLog and correction of "include" in usbhub.c
 
-=== modified file 'conf/common.rmk'
---- conf/common.rmk	2010-07-02 17:35:07 +0000
-+++ conf/common.rmk	2010-07-06 14:03:50 +0000
-@@ -38,7 +38,8 @@ grub_probe_SOURCES = gnulib/progname.c u
- 	partmap/msdos.c partmap/bsdlabel.c partmap/apple.c \
- 	partmap/sun.c partmap/sunpc.c partmap/gpt.c \
- 	kern/fs.c kern/env.c fs/fshelp.c			\
--	disk/raid.c disk/mdraid_linux.c disk/lvm.c grub_probe_init.c
-+	disk/raid.c disk/raid5_recover.c disk/raid6_recover.c	\
-+	disk/mdraid_linux.c disk/lvm.c grub_probe_init.c
- 
- ifeq ($(enable_grub_fstest), yes)
- bin_UTILITIES += grub-fstest
+Sorry for such troubles... I am still newbee and occasional programmer
+only... :-)
 
-=== modified file 'conf/i386-pc.rmk'
---- conf/i386-pc.rmk	2010-06-12 11:17:28 +0000
-+++ conf/i386-pc.rmk	2010-07-06 14:04:13 +0000
-@@ -78,7 +78,8 @@ grub_setup_SOURCES = gnulib/progname.c u
- 	partmap/msdos.c partmap/bsdlabel.c partmap/sunpc.c		\
- 	partmap/gpt.c							\
- 									\
--	disk/raid.c disk/mdraid_linux.c disk/lvm.c			\
-+	disk/raid.c disk/raid5_recover.c disk/raid6_recover.c		\
-+	disk/mdraid_linux.c disk/lvm.c					\
- 	util/raid.c util/lvm.c						\
- 	grub_setup_init.c
- 
+Regards
+Ales
 
-=== modified file 'conf/sparc64-ieee1275.rmk'
---- conf/sparc64-ieee1275.rmk	2010-07-02 17:35:07 +0000
-+++ conf/sparc64-ieee1275.rmk	2010-07-06 14:04:29 +0000
-@@ -62,7 +62,8 @@ grub_setup_SOURCES = util/sparc64/ieee12
- 	partmap/amiga.c	partmap/apple.c partmap/msdos.c			\
- 	partmap/bsdlabel.c partmap/sun.c partmap/acorn.c		\
- 									\
--	disk/raid.c disk/mdraid_linux.c disk/lvm.c util/raid.c		\
-+	disk/raid.c disk/raid5_recover.c disk/raid6_recover.c		\
-+	disk/mdraid_linux.c disk/lvm.c util/raid.c			\
- 	util/lvm.c gnulib/progname.c grub_setup_init.c
- 
- # For grub-ofpathname.
+> > Regards, Ales
+> >
+> >  =20
+> >>> Note (mainly for Vladimir):
+> >>> Via hub are normally working also devices which I reported to be no=
+t
+> >>> functional on UHCI. So, from my point of view it looks like there i=
+s
+> >>> surely some problem in powering of UHCI root hubs on my computer. B=
+ut I
+> >>> still don't know why only some devices are sensitive to this proble=
+m
+> >>> (all of them are not big consumers of power).
+> >>>
+> >>> Best regards
+> >>> Ales
+> >>>
+> >>>  =20
+> >>>
+> >>>
+> >>> _______________________________________________
+> >>> Grub-devel mailing list
+> >>> Grub-devel@gnu.org
+> >>> http://lists.gnu.org/mailman/listinfo/grub-devel
+> >>>  =20
+> >>>      =20
+> >>
+> >> _______________________________________________
+> >> Grub-devel mailing list
+> >> Grub-devel@gnu.org
+> >> http://lists.gnu.org/mailman/listinfo/grub-devel
+> >>    =20
+> >
+> > _______________________________________________
+> > Grub-devel mailing list
+> > Grub-devel@gnu.org
+> > http://lists.gnu.org/mailman/listinfo/grub-devel
+> >
+> >  =20
+>=20
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
 
-Thanks,
-
--- 
-Colin Watson                                       [cjwatson@ubuntu.com]
 
