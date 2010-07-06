@@ -1,37 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OW3vW-0003jw-H0
-	for mharc-grub-devel@gnu.org; Tue, 06 Jul 2010 04:54:50 -0400
-Received: from [140.186.70.92] (port=50324 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OW3vT-0003hg-Kh
-	for grub-devel@gnu.org; Tue, 06 Jul 2010 04:54:48 -0400
+	id 1OWBOJ-0000rI-1j
+	for mharc-grub-devel@gnu.org; Tue, 06 Jul 2010 12:53:03 -0400
+Received: from [140.186.70.92] (port=35188 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OWBOF-0000pl-00
+	for grub-devel@gnu.org; Tue, 06 Jul 2010 12:53:00 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <cjwatson@ubuntu.com>) id 1OW3vP-00048W-Tp
-	for grub-devel@gnu.org; Tue, 06 Jul 2010 04:54:44 -0400
-Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:49431)
+	(envelope-from <cjwatson@ubuntu.com>) id 1OWBOC-0004yn-R8
+	for grub-devel@gnu.org; Tue, 06 Jul 2010 12:52:58 -0400
+Received: from smarthost02.mail.zen.net.uk ([212.23.3.141]:54535)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <cjwatson@ubuntu.com>) id 1OW3vP-00048M-OL
-	for grub-devel@gnu.org; Tue, 06 Jul 2010 04:54:43 -0400
+	(envelope-from <cjwatson@ubuntu.com>) id 1OWBOC-0004ya-Jb
+	for grub-devel@gnu.org; Tue, 06 Jul 2010 12:52:56 -0400
 Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost03.mail.zen.net.uk with esmtp (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>)
-	id 1OW3vO-0004oK-2f; Tue, 06 Jul 2010 08:54:42 +0000
+	by smarthost02.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1OWBOA-0003NX-FO
+	for grub-devel@gnu.org; Tue, 06 Jul 2010 16:52:54 +0000
 Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
-	(Debian)) id 1OW3vL-0005Ej-00; Tue, 06 Jul 2010 09:54:40 +0100
-Date: Tue, 6 Jul 2010 09:54:38 +0100
+	(Debian)) for grub-devel@gnu.org
+	id 1OWBOA-0000Do-00; Tue, 06 Jul 2010 17:52:54 +0100
+Date: Tue, 6 Jul 2010 17:52:53 +0100
 From: Colin Watson <cjwatson@ubuntu.com>
 To: grub-devel@gnu.org
-Message-ID: <20100706085437.GF12396@riva.ucam.org>
-References: <20100706063751.2639.80213.reportbug@mac.home>
+Message-ID: <20100706165253.GP21862@riva.ucam.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20100706063751.2639.80213.reportbug@mac.home>
 User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Originating-Smarthost03-IP: [82.69.40.219]
+X-Originating-Smarthost02-IP: [82.69.40.219]
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-Cc: 588208-forwarded@bugs.debian.org,
-	Tino Keitel <tino.keitel+debbugs@tikei.de>
-Subject: Re: Bug#588208: grub-efi-ia32: breaks video of Mac Mini Core 2 Duo
+Subject: [PATCH] Add raid5rec and raid6rec to grub-probe and grub-setup
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,39 +41,70 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 06 Jul 2010 08:54:49 -0000
+X-List-Received-Date: Tue, 06 Jul 2010 16:53:00 -0000
 
-On Tue, Jul 06, 2010 at 08:37:51AM +0200, Tino Keitel wrote:
-> Package: grub-efi-ia32
-> Version: 1.98+20100705-1
-> Severity: critical
-> Justification: breaks unrelated software
+Martin F. Krafft showed up on IRC with a problem that turned out to be
+mainly due to running on a degraded RAID array, which grub-probe and
+grub-setup were unable to handle because they didn't have the necessary
+modules built in.  (He has some other problem after that which I haven't
+yet managed to track down.)
 
-For what it's worth, I'm likely to downgrade this for a while, until a
-current version gets into testing; the version in testing has some
-serious problems on all architectures right now that badly need to be
-fixed.
+Is there any reason not to include RAID recovery support in grub-probe
+and grub-setup?  It's already in grub-fstest, including it at least
+makes GRUB installable for Martin, and I don't see any commits that
+explicitly removed this support at any point so there doesn't seem to be
+any particular reason they aren't included.
 
-> after installing and using the current grub-efi-ia32, I got a grub menu
-> once, which filled the whole screen in the native display resolution
-> (1680x1050), instead of the 640x480 screen I used to get with older grub
-> versions. Then I booted Linux.
-> 
-> After a reboot, I don't get any video signal unless I boot a Linux kernel. I
-> get no video signal in the EFI firmware, in the menu when I hold the cmd (or
-> left alt) key during boot, in the grub menu, and in OS X.  So the computer
-> is now damaged and unusable until a Linux kernel is loaded.  I have no idea
-> what exactly caused this, but I'm using this Mac for more than a year now,
-> and used another Mac mini Core Duo a few years before this, and never got
-> such behaviour.  The only thing I did was to install and use grub-efi-ia32
-> 1.98+20100705-1.  I used grub-efi-ia32 1.98 before.
+2010-07-06  Colin Watson  <cjwatson@ubuntu.com>
 
-Can anyone on grub-devel comment on this?  It seems remarkable that we
-could be breaking video for future boots, and I wouldn't know where to
-start looking.
+	* conf/common.rmk (grub_probe_SOURCES): Add disk/raid5_recover.c
+	and disk/raid6_recover.c.
+	* conf/i386-pc.rmk (grub_setup_SOURCES): Likewise.
+	* conf/sparc64-ieee1275.rmk (grub_setup_SOURCES): Likewise.
 
-(Full configuration details at
-http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=588208.)
+=== modified file 'conf/common.rmk'
+--- conf/common.rmk	2010-07-02 17:35:07 +0000
++++ conf/common.rmk	2010-07-06 14:03:50 +0000
+@@ -38,7 +38,8 @@ grub_probe_SOURCES = gnulib/progname.c u
+ 	partmap/msdos.c partmap/bsdlabel.c partmap/apple.c \
+ 	partmap/sun.c partmap/sunpc.c partmap/gpt.c \
+ 	kern/fs.c kern/env.c fs/fshelp.c			\
+-	disk/raid.c disk/mdraid_linux.c disk/lvm.c grub_probe_init.c
++	disk/raid.c disk/raid5_recover.c disk/raid6_recover.c	\
++	disk/mdraid_linux.c disk/lvm.c grub_probe_init.c
+ 
+ ifeq ($(enable_grub_fstest), yes)
+ bin_UTILITIES += grub-fstest
+
+=== modified file 'conf/i386-pc.rmk'
+--- conf/i386-pc.rmk	2010-06-12 11:17:28 +0000
++++ conf/i386-pc.rmk	2010-07-06 14:04:13 +0000
+@@ -78,7 +78,8 @@ grub_setup_SOURCES = gnulib/progname.c u
+ 	partmap/msdos.c partmap/bsdlabel.c partmap/sunpc.c		\
+ 	partmap/gpt.c							\
+ 									\
+-	disk/raid.c disk/mdraid_linux.c disk/lvm.c			\
++	disk/raid.c disk/raid5_recover.c disk/raid6_recover.c		\
++	disk/mdraid_linux.c disk/lvm.c					\
+ 	util/raid.c util/lvm.c						\
+ 	grub_setup_init.c
+ 
+
+=== modified file 'conf/sparc64-ieee1275.rmk'
+--- conf/sparc64-ieee1275.rmk	2010-07-02 17:35:07 +0000
++++ conf/sparc64-ieee1275.rmk	2010-07-06 14:04:29 +0000
+@@ -62,7 +62,8 @@ grub_setup_SOURCES = util/sparc64/ieee12
+ 	partmap/amiga.c	partmap/apple.c partmap/msdos.c			\
+ 	partmap/bsdlabel.c partmap/sun.c partmap/acorn.c		\
+ 									\
+-	disk/raid.c disk/mdraid_linux.c disk/lvm.c util/raid.c		\
++	disk/raid.c disk/raid5_recover.c disk/raid6_recover.c		\
++	disk/mdraid_linux.c disk/lvm.c util/raid.c			\
+ 	util/lvm.c gnulib/progname.c grub_setup_init.c
+ 
+ # For grub-ofpathname.
+
+Thanks,
 
 -- 
 Colin Watson                                       [cjwatson@ubuntu.com]
