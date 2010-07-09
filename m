@@ -1,52 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OWyO4-0005Po-Af
-	for mharc-grub-devel@gnu.org; Thu, 08 Jul 2010 17:12:04 -0400
-Received: from [140.186.70.92] (port=51302 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OWyNy-0005IL-FR
-	for grub-devel@gnu.org; Thu, 08 Jul 2010 17:12:02 -0400
+	id 1OXBDB-0007K1-1h
+	for mharc-grub-devel@gnu.org; Fri, 09 Jul 2010 06:53:41 -0400
+Received: from [140.186.70.92] (port=52693 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OXBD7-0007Jl-7n
+	for grub-devel@gnu.org; Fri, 09 Jul 2010 06:53:38 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <starous@volny.cz>) id 1OWyNq-0001du-1j
-	for grub-devel@gnu.org; Thu, 08 Jul 2010 17:11:56 -0400
-Received: from smtp-out4.iol.cz ([194.228.2.92]:41506)
+	(envelope-from <gregoire.sutre@gmail.com>) id 1OXBD5-0007SF-Mc
+	for grub-devel@gnu.org; Fri, 09 Jul 2010 06:53:37 -0400
+Received: from mail-wy0-f169.google.com ([74.125.82.169]:65203)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <starous@volny.cz>) id 1OWyNp-0001d8-D1
-	for grub-devel@gnu.org; Thu, 08 Jul 2010 17:11:50 -0400
-Received: from antivir6.iol.cz (unknown [192.168.30.215])
-	by smtp-out4.iol.cz (Postfix) with ESMTP id 3C8E9CE5A34
-	for <grub-devel@gnu.org>; Thu,  8 Jul 2010 21:11:46 +0000 (UTC)
-Received: from localhost (antivir6.iol.cz [127.0.0.1])
-	by antivir6.iol.cz (Postfix) with ESMTP id 19717720057
-	for <grub-devel@gnu.org>; Thu,  8 Jul 2010 23:11:46 +0200 (CEST)
-X-Virus-Scanned: amavisd-new at iol.cz
-Received: from antivir6.iol.cz ([127.0.0.1])
-	by localhost (antivir6.iol.cz [127.0.0.1]) (amavisd-new, port 10224)
-	with LMTP id szTHtUaDXhET for <grub-devel@gnu.org>;
-	Thu,  8 Jul 2010 23:11:45 +0200 (CEST)
-Received: from port4.iol.cz (unknown [192.168.30.94])
-	by antivir6.iol.cz (Postfix) with ESMTP id 9493E72005D
-	for <grub-devel@gnu.org>; Thu,  8 Jul 2010 23:11:45 +0200 (CEST)
-X-SBRS: None
-X-SBRS-none: None
-X-RECVLIST: MTA-OUT-IOL
-X-IronPort-Anti-Spam-Filtered: true
-X-IronPort-Anti-Spam-Result: AskBAHfcNUxVRnXk/2dsb2JhbAAHgxeBAc1ykUSEM3IE
-Received: from 228.117.broadband3.iol.cz (HELO [192.168.6.160])
-	([85.70.117.228])
-	by port4.iol.cz with ESMTP; 08 Jul 2010 23:11:43 +0200
-From: =?UTF-8?Q?Ale=C5=A1?= Nesrsta <starous@volny.cz>
+	(envelope-from <gregoire.sutre@gmail.com>) id 1OXBD5-0007SA-FB
+	for grub-devel@gnu.org; Fri, 09 Jul 2010 06:53:35 -0400
+Received: by wyj26 with SMTP id 26so1587163wyj.0
+	for <grub-devel@gnu.org>; Fri, 09 Jul 2010 03:53:32 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:content-type; bh=mzFB/aLyxyROFurCtS+0+q3iu2CPxRl88+0XqFvHIGE=;
+	b=PDVNNl0yBWcJw+4tWIyg2Y/IEr3mC9G7G99JJh65Kn2XHL2a275wXur66z01JVW6Sb
+	VkPECNAGNTJHmRIqmIDjdFQH18gwovCoNRpGMlPeKvenyxYJ8Q8bPfpBPAsoEFv1bWPR
+	m9lz7biUHw1GwZMpRLSPpWTVdM2k4oOX1cYKU=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type;
+	b=GQ6JDKs5ojDd4cBjsoOFDsMPQxIhDSOfTt7T/DAJL+r+bgHgB6jR26/rKW9O9La14Z
+	PMqCsNFY6oxbhqzORI0mJ5HfvMB1xspIo4GeDlwCaoUfNJNIapBqKNE4khiaovF8c4jj
+	sG04jAxtgZ/pFIB+mJ2W8nfKPwerOQVi2XsvE=
+Received: by 10.227.148.17 with SMTP id n17mr8160786wbv.19.1278672812454;
+	Fri, 09 Jul 2010 03:53:32 -0700 (PDT)
+Received: from [147.210.129.4] (laptop-147-210-129-4.labri.fr [147.210.129.4])
+	by mx.google.com with ESMTPS id
+	i25sm5600074wbi.16.2010.07.09.03.53.31
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Fri, 09 Jul 2010 03:53:31 -0700 (PDT)
+Message-ID: <4C36FFAA.5000100@gmail.com>
+Date: Fri, 09 Jul 2010 12:53:30 +0200
+From: =?UTF-8?B?R3LDqWdvaXJlIFN1dHJl?= <gregoire.sutre@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; NetBSD i386; en-US;
+	rv:1.9.1.9) Gecko/20100603 Shredder/3.0.4
+MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-In-Reply-To: <1278457590.14675.35.camel@pracovna>
-References: <1277025716.4952.4.camel@pracovna> <4C28D186.5040406@gmail.com>
-	<1278349907.4721.18.camel@pracovna>  <4C3271CD.2010205@gmail.com>
-	<1278457590.14675.35.camel@pracovna>
-Content-Type: multipart/mixed; boundary="=-Z8tkX2uq5yKlIAzr5lNf"
-Date: Thu, 08 Jul 2010 23:11:41 +0200
-Message-Id: <1278623502.4717.49.camel@pracovna>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6, seldom 2.4 (older,
-	4)
-Subject: Re: [Patch] USB hot-plugging support - usb branch
+References: <4BFF1337.3020100@gmail.com>
+	<4C040166.3030502@gmail.com>	<4C33A65A.7090005@gmail.com>
+	<4C351BB9.9020802@gmail.com>
+In-Reply-To: <4C351BB9.9020802@gmail.com>
+Content-Type: multipart/mixed; boundary="------------060300070807000700050005"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [Patch] Discard incorrect nested partitions (fixes #29956)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,672 +59,182 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 08 Jul 2010 21:12:02 -0000
+X-List-Received-Date: Fri, 09 Jul 2010 10:53:39 -0000
+
+This is a multi-part message in MIME format.
+--------------060300070807000700050005
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+
+On 07/08/2010 02:28, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
+
+Attached is the new version of the patch.
+
+> As I already told you in real dprintf isn't seen by user. One need to
+> grub_dprintf (....);
+> #ifdef GRUB_UTIL
+> grub_util_warn (...);
+> #endif
+
+Ok.  For partition.c, this is now done in the checking function to avoid
+code duplication (and it makes the code easier to read).
+
+For bsdlabel.c, I re-ordered the code so that no warning is shown for
+partitions of type unused (such as the raw partition).
+
+>> I simplified the check in grub_disk_adjust_range: no need to check for
+>> the ``ancestor'' partitions, but we still check for the given partition.
+>>
+> You're right. This means we can't screw this test to save space. In this
+> case it's better to do the complete check for early bug catch.
+
+I removed the simplification from the patch.
+
+> We shouldn't check for partitions being outside of disk since BIOS disk
+> size limitations are common. Consider following situation:
+> (hd0,msdos1,bsd1)           /boot
+> BIOS LIMIT
+> (hd0,msdos1,bsd2)          /
+> This system is perfectly capable of booting but with your patch it won't.
+
+Right.  The patch now only checks sub-partitions (no check is done on
+top-level partitions).
+
+ > We must always exercice best effort strategy. If something can bee
+ > booted, boot it.
+
+Here, we discard improperly nested partitions, even though they could
+be accessed.  So one may argue that this breaks the best effort
+strategy.  However, such improperly nested partitions can in general be
+accessed by a properly nested identifier, so I guess it's fine.
+
+> We should warn if a used final-nestedness partition is partialy outside
+> the limit. Simple message usually scrolls way too fast and so usually
+> ignored (if someone sees boot process at all). Perhaps we need a way to
+> pass such warnings to kernel which then can take appropriate action
+> (e.g. notify sysadmin)
+
+I'm not sure where we should check that.  If one attempts to load a
+kernel or module that is beyond the disk limit, grub_disk_read will
+fail anyway.
+
+Grégoire
 
 
---=-Z8tkX2uq5yKlIAzr5lNf
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+--------------060300070807000700050005
+Content-Type: text/plain;
+ name="strict-partition-nesting_v3.diff"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment;
+ filename="strict-partition-nesting_v3.diff"
 
-Hi,
-
-attached new patch includes improved hot-plug support.
-It is also committed into usb branch (rev. 2428).
-It should work now on UHCI, OHCI and also on non-root hubs.
-
-Could somebody test it ?
-(New plugged device should be accessible after "ls" command.
-Disconnected devices remain listed but they are not working.)
-
-
-Changed files:
-bus/usb/ohci.c
-bus/usb/uhci.c
-bus/usb/usb.c
-bus/usb/usbhub.c
-include/grub/usb.h
-include/grub/usbtrans.h
-
-
-To do:
-
-- hot-plugging on OHCI is limited because of limited number of
-"statically" allocated EDs:
-  -- number of EDs could be increased in ohci.c
-  -- de-allocation of EDs should be added in ohci.c
-
-- when device disconnect is detected on some port, related USB device
-structures should be de-allocated
-  -- if disconnected device is hub, it is necessary to de-allocate also
-all devices possibly connected to this hub.
-  -- to have chance to do it, it is necessary to implement some
-structures to know which USB device is connected to which port of which
-UHCI/OHCI device and non-root hub
-  -- to avoid problem in disk cache or somewhere else, it will be maybe
-better to keep de-allocated device numbers not usable in future even if
-related device is disconnected (i.e. if device "usb0" is disconnected,
-no newly connected device can be named as "usb0". "ls" command should
-not display disconnected devices.)
-
-Regards
-Ales
-
-
---=-Z8tkX2uq5yKlIAzr5lNf
-Content-Disposition: attachment; filename=usb_patch_hotplug_100708_0
-Content-Type: text/x-patch; name=usb_patch_hotplug_100708_0; charset=utf-8
-Content-Transfer-Encoding: 7bit
-
-diff -urB ./my-repo/usb/bus/usb/ohci.c ./usb/bus/usb/ohci.c
---- ./my-repo/usb/bus/usb/ohci.c	2010-07-06 19:48:28.000000000 +0200
-+++ ./usb/bus/usb/ohci.c	2010-07-08 21:18:37.000000000 +0200
-@@ -148,6 +148,7 @@
- #define GRUB_OHCI_REG_CONTROL_BULK_ENABLE (1 << 5)
- #define GRUB_OHCI_REG_CONTROL_CONTROL_ENABLE (1 << 4)
- 
-+#define GRUB_OHCI_RESET_CONNECT_CHANGE (1 << 16)
- #define GRUB_OHCI_CTRL_EDS 16
- #define GRUB_OHCI_BULK_EDS 16
- #define GRUB_OHCI_TDS 256
-@@ -420,23 +421,8 @@
-                        (grub_ohci_readreg32 (o, GRUB_OHCI_REG_RHUBA)
-                         & ~GRUB_OHCI_RHUB_PORT_POWER_MASK)
-                        | GRUB_OHCI_RHUB_PORT_ALL_POWERED);
--  /* Wait for stable power (100ms) and stable attachment (100ms) */
--  /* I.e. minimum wait time should be probably 200ms. */
--  /* We assume that device is attached when ohci is loaded. */
--  /* Some devices take long time to power-on or indicate attach. */
--  /* Here is some experimental value which should probably mostly work. */
--  /* Cameras with manual USB mode selection and maybe some other similar
--   * devices will not work in some cases - they are repowered during
--   * ownership change and then they are starting slowly and mostly they
--   * are wanting select proper mode again...
--   * The same situation can be on computers where BIOS not set-up OHCI
--   * to be at least powered USB bus (maybe it is Yeelong case...?)
--   * Possible workaround could be for example some prompt
--   * for user with confirmation of proper USB device connection.
--   * Another workaround - "rmmod usbms", "rmmod ohci", proper start
--   * and configuration of USB device and then "insmod ohci"
--   * and "insmod usbms". */
--  grub_millisleep (500);	
-+  /* Now we have hot-plugging, we need to wait for stable power only */
-+  grub_millisleep (100);
- 
-   /* Link to ohci now that initialisation is successful.  */
-   o->next = ohci;
-@@ -998,6 +984,15 @@
-             }
-         }
- 
-+      /* Even if we have "good" OHCI, in some cases
-+       * tderr_phys can be zero, check it */
-+      else if ( !tderr_phys )
-+        { /* Retired TD with error should be previous TD to ED->td_head */
-+          tderr_phys = GRUB_OHCI_TD_PHYS2VIRT (o,
-+                         grub_le_to_cpu32 ( ed_virt->td_head) & ~0xf )
-+                       ->prev_td_phys;
-+        }
-+
-       /* Prepare pointer to last processed TD and get error code */
-       tderr_virt = GRUB_OHCI_TD_PHYS2VIRT (o, tderr_phys);
-       /* Set index of last processed TD */
-@@ -1095,8 +1090,6 @@
- 	  break;
- 	}
- 
--      /* Set empty ED - set HEAD = TAIL = last (not processed) TD */
--      ed_virt->td_head = ed_virt->td_tail & ~0xf; 
-     }
-         
-   else if (err_unrec)      
-@@ -1117,7 +1110,6 @@
-       grub_dprintf ("ohci", "Unrecoverable error - OHCI reset\n");
- 
-       /* Misc. resets. */
--      ed_virt->td_head = ed_virt->td_tail & ~0xf; /* Set empty ED - set HEAD = TAIL = last (not processed) TD */
-       o->hcca->donehead = 0;
-       grub_ohci_writereg32 (o, GRUB_OHCI_REG_INTSTATUS, 0x7f); /* Clears everything */
-       grub_ohci_writereg32 (o, GRUB_OHCI_REG_CONTROLHEAD, o->ed_ctrl_addr);
-@@ -1160,10 +1152,12 @@
-       else
-         transfer->last_trans = -1;
- 
--      /* Set empty ED - set HEAD = TAIL = last (not processed) TD */
--      ed_virt->td_head = ed_virt->td_tail & ~0xf; 
-     }
- 
-+    /* Set empty ED - set HEAD = TAIL = last (not processed) TD */
-+    ed_virt->td_head = grub_cpu_to_le32 ( grub_le_to_cpu32 (
-+                                            ed_virt->td_tail) & ~0xf); 
-+
-   /* At this point always should be:
-    * ED has skip bit set and halted or empty or after next SOF,
-    *    i.e. it is safe to free all TDs except last not processed
-@@ -1198,10 +1192,28 @@
- 		      unsigned int port, unsigned int enable)
- {
-    struct grub_ohci *o = (struct grub_ohci *) dev->data;
-+   grub_uint64_t endtime;
- 
-    grub_dprintf ("ohci", "begin of portstatus=0x%02x\n",
-                  grub_ohci_readreg32 (o, GRUB_OHCI_REG_RHUBPORT + port));
- 
-+   if (!enable) /* We don't need reset port */
-+     {
-+       /* Disable the port and wait for it. */
-+       grub_ohci_writereg32 (o, GRUB_OHCI_REG_RHUBPORT + port,
-+                             GRUB_OHCI_CLEAR_PORT_ENABLE);
-+       endtime = grub_get_time_ms () + 1000;
-+       while ((grub_ohci_readreg32 (o, GRUB_OHCI_REG_RHUBPORT + port)
-+               & (1 << 1)))
-+         if (grub_get_time_ms () > endtime)
-+           return grub_error (GRUB_ERR_IO, "OHCI Timed out - disable");
-+
-+       grub_dprintf ("ohci", "end of portstatus=0x%02x\n",
-+         grub_ohci_readreg32 (o, GRUB_OHCI_REG_RHUBPORT + port));
-+       return GRUB_ERR_NONE;
-+     }
-+     
-+   /* Reset the port */
-    grub_ohci_writereg32 (o, GRUB_OHCI_REG_RHUBPORT + port,
- 			 GRUB_OHCI_SET_PORT_RESET);
-    grub_millisleep (50); /* For root hub should be nominaly 50ms */
-@@ -1211,14 +1223,21 @@
- 			 GRUB_OHCI_SET_PORT_RESET_STATUS_CHANGE);
-    grub_millisleep (10);
- 
--   if (enable)
--     grub_ohci_writereg32 (o, GRUB_OHCI_REG_RHUBPORT + port,
--			   GRUB_OHCI_SET_PORT_ENABLE);
--   else
--     grub_ohci_writereg32 (o, GRUB_OHCI_REG_RHUBPORT + port,
--			   GRUB_OHCI_CLEAR_PORT_ENABLE);
-+   /* Enable the port and wait for it. */
-+   grub_ohci_writereg32 (o, GRUB_OHCI_REG_RHUBPORT + port,
-+                         GRUB_OHCI_SET_PORT_ENABLE);
-+   endtime = grub_get_time_ms () + 1000;
-+   while (! (grub_ohci_readreg32 (o, GRUB_OHCI_REG_RHUBPORT + port)
-+           & (1 << 1)))
-+     if (grub_get_time_ms () > endtime)
-+       return grub_error (GRUB_ERR_IO, "OHCI Timed out - enable");
-+
-    grub_millisleep (10);
- 
-+   /* Reset bit Connect Status Change */
-+   grub_ohci_writereg32 (o, GRUB_OHCI_REG_RHUBPORT + port,
-+                         GRUB_OHCI_RESET_CONNECT_CHANGE);
-+
-    grub_dprintf ("ohci", "end of portstatus=0x%02x\n",
- 		 grub_ohci_readreg32 (o, GRUB_OHCI_REG_RHUBPORT + port));
-  
-@@ -1226,7 +1245,7 @@
- }
- 
- static grub_usb_speed_t
--grub_ohci_detect_dev (grub_usb_controller_t dev, int port)
-+grub_ohci_detect_dev (grub_usb_controller_t dev, int port, int *changed)
- {
-    struct grub_ohci *o = (struct grub_ohci *) dev->data;
-    grub_uint32_t status;
-@@ -1235,6 +1254,9 @@
- 
-    grub_dprintf ("ohci", "detect_dev status=0x%02x\n", status);
- 
-+  /* Connect Status Change bit - it detects change of connection */
-+  *changed = ((status & GRUB_OHCI_RESET_CONNECT_CHANGE) != 0);
-+
-    if (! (status & 1))
-      return GRUB_USB_SPEED_NONE;
-    else if (status & (1 << 9))
-@@ -1253,7 +1275,6 @@
- 
-   grub_dprintf ("ohci", "root hub ports=%d\n", portinfo & 0xFF);
- 
--  /* The root hub has exactly two ports.  */
-   return portinfo & 0xFF;
- }
- 
-diff -urB ./my-repo/usb/bus/usb/uhci.c ./usb/bus/usb/uhci.c
---- ./my-repo/usb/bus/usb/uhci.c	2010-07-06 19:48:28.000000000 +0200
-+++ ./usb/bus/usb/uhci.c	2010-07-06 22:24:31.000000000 +0200
-@@ -644,10 +644,14 @@
-   grub_dprintf ("uhci", "waiting for the port to be enabled\n");
- 
-   endtime = grub_get_time_ms () + 1000;
--  while (! (grub_uhci_readreg16 (u, reg) & (1 << 2)))
-+  while (! ((status = grub_uhci_readreg16 (u, reg)) & (1 << 2)))
-     if (grub_get_time_ms () > endtime)
-       return grub_error (GRUB_ERR_IO, "UHCI Timed out");
- 
-+  /* Reset bit Connect Status Change */
-+  grub_uhci_writereg16 (u, reg, status | (1 << 1));
-+
-+  /* Read final port status */
-   status = grub_uhci_readreg16 (u, reg);
-   grub_dprintf ("uhci", ">3detect=0x%02x\n", status);
- 
-@@ -656,7 +660,7 @@
- }
- 
- static grub_usb_speed_t
--grub_uhci_detect_dev (grub_usb_controller_t dev, int port)
-+grub_uhci_detect_dev (grub_usb_controller_t dev, int port, int *changed)
- {
-   struct grub_uhci *u = (struct grub_uhci *) dev->data;
-   int reg;
-@@ -676,6 +680,9 @@
- 
-   grub_dprintf ("uhci", "detect=0x%02x port=%d\n", status, port);
- 
-+  /* Connect Status Change bit - it detects change of connection */
-+  *changed = ((status & (1 << 1)) != 0);
-+    
-   if (! (status & 1))
-     return GRUB_USB_SPEED_NONE;
-   else if (status & (1 << 8))
-diff -urB ./my-repo/usb/bus/usb/usb.c ./usb/bus/usb/usb.c
---- ./my-repo/usb/bus/usb/usb.c	2010-07-06 19:48:28.000000000 +0200
-+++ ./usb/bus/usb/usb.c	2010-07-07 00:23:38.000000000 +0200
-@@ -225,6 +225,20 @@
- 	}
-     }
- 
-+  return GRUB_USB_ERR_NONE;
-+
-+ fail:
-+
-+  for (i = 0; i < 8; i++)
-+    grub_free (dev->config[i].descconf);
-+
-+  return err;
-+}
-+
-+void grub_usb_device_attach (grub_usb_device_t dev)
-+{
-+  int i;
-+  
-   /* XXX: Just check configuration 0 for now.  */
-   for (i = 0; i < dev->config[0].descconf->numif; i++)
-     {
-@@ -243,15 +257,6 @@
- 	if (interf->class == desc->class && desc->hook (dev, 0, i))
- 	  dev->config[0].interf[i].attached = 1;
-     }
--
--  return GRUB_USB_ERR_NONE;
--
-- fail:
--
--  for (i = 0; i < 8; i++)
--    grub_free (dev->config[i].descconf);
--
--  return err;
- }
- 
- void
-diff -urB ./my-repo/usb/bus/usb/usbhub.c ./usb/bus/usb/usbhub.c
---- ./my-repo/usb/bus/usb/usbhub.c	2010-07-06 19:48:28.000000000 +0200
-+++ ./usb/bus/usb/usbhub.c	2010-07-08 00:28:15.000000000 +0200
-@@ -23,8 +23,10 @@
- #include <grub/misc.h>
- #include <grub/time.h>
- 
-+#define GRUB_USBHUB_MAX_DEVICES 128
-+
- /* USB Supports 127 devices, with device 0 as special case.  */
--static struct grub_usb_device *grub_usb_devs[128];
-+static struct grub_usb_device *grub_usb_devs[GRUB_USBHUB_MAX_DEVICES];
- 
- struct grub_usb_hub
- {
-@@ -44,6 +46,7 @@
- {
-   grub_usb_device_t dev;
-   int i;
-+  grub_usb_err_t err;
- 
-   dev = grub_zalloc (sizeof (struct grub_usb_device));
-   if (! dev)
-@@ -52,31 +55,51 @@
-   dev->controller = *controller;
-   dev->speed = speed;
- 
--  grub_usb_device_initialize (dev);
-+  err = grub_usb_device_initialize (dev);
-+  if (err)
-+    {
-+      grub_free (dev);
-+      return NULL;
-+    }
- 
-   /* Assign a new address to the device.  */
--  for (i = 1; i < 128; i++)
-+  for (i = 1; i < GRUB_USBHUB_MAX_DEVICES; i++)
-     {
-       if (! grub_usb_devs[i])
- 	break;
-     }
--  if (i == 128)
-+  if (i == GRUB_USBHUB_MAX_DEVICES)
-     {
-       grub_error (GRUB_ERR_IO, "can't assign address to USB device");
-+      for (i = 0; i < 8; i++)
-+        grub_free (dev->config[i].descconf);
-+      grub_free (dev);
-       return NULL;
-     }
- 
--  grub_usb_control_msg (dev,
--			(GRUB_USB_REQTYPE_OUT
--			 | GRUB_USB_REQTYPE_STANDARD
--			 | GRUB_USB_REQTYPE_TARGET_DEV),
--			GRUB_USB_REQ_SET_ADDRESS,
--			i, 0, 0, NULL);
-+  err = grub_usb_control_msg (dev,
-+			      (GRUB_USB_REQTYPE_OUT
-+			       | GRUB_USB_REQTYPE_STANDARD
-+			       | GRUB_USB_REQTYPE_TARGET_DEV),
-+			      GRUB_USB_REQ_SET_ADDRESS,
-+			      i, 0, 0, NULL);
-+  if (err)
-+    {
-+      for (i = 0; i < 8; i++)
-+        grub_free (dev->config[i].descconf);
-+      grub_free (dev);
-+      return NULL;
-+    }
- 
-   dev->addr = i;
-   dev->initialized = 1;
-   grub_usb_devs[i] = dev;
- 
-+  /* Wait "recovery interval", spec. says 2ms */
-+  grub_millisleep (2);
-+  
-+  grub_usb_device_attach (dev);
-+  
-   return dev;
- }
- 
-@@ -144,7 +167,7 @@
-       if (err)
- 	continue;
-       grub_dprintf ("usb", "Hub port %d status: 0x%02x\n", i, status);
--      	    
-+
-       /* If connected, reset and enable the port.  */
-       if (status & GRUB_USB_HUB_STATUS_CONNECTED)
- 	{
-@@ -191,7 +214,22 @@
-                  (grub_get_time_ms() < timeout) );
-           if (err || !(status & GRUB_USB_HUB_STATUS_C_PORT_RESET) )
-             continue;
-+
-+          /* Wait a recovery time after reset, spec. says 10ms */
-+          grub_millisleep (10);
-    
-+          /* Do reset of connection change bit */
-+          err = grub_usb_control_msg (dev, (GRUB_USB_REQTYPE_OUT
-+                                            | GRUB_USB_REQTYPE_CLASS
-+                                            | GRUB_USB_REQTYPE_TARGET_OTHER),
-+                                      GRUB_USB_REQ_CLEAR_FEATURE,
-+				      GRUB_USB_HUB_FEATURE_C_CONNECTED,
-+				      i, 0, 0);
-+          /* Just ignore the device if the Hub reports some error */
-+          if (err)
-+	     continue;
-+          grub_dprintf ("usb", "Hub port - cleared connection change\n");
-+
- 	  /* Add the device and assign a device address to it.  */
-           grub_dprintf ("usb", "Call hub_add_dev - port %d\n", i);
- 	  next_dev = grub_usb_hub_add_dev (&dev->controller, speed);
-@@ -239,6 +277,7 @@
- {
-   int i;
-   struct grub_usb_hub *hub;
-+  int changed=0;
- 
-   hub = grub_malloc (sizeof (*hub));
-   if (!hub)
-@@ -248,7 +287,10 @@
-   hubs = hub;
-   hub->controller = grub_malloc (sizeof (*controller));
-   if (!hub->controller)
--    return GRUB_USB_ERR_INTERNAL;
-+    {
-+      grub_free (hub);
-+      return GRUB_USB_ERR_INTERNAL;
-+    }
- 
-   grub_memcpy (hub->controller, controller, sizeof (*controller));
-   hub->dev = 0;
-@@ -258,13 +300,15 @@
-   hub->speed = grub_malloc (sizeof (hub->speed[0]) * hub->nports);
-   if (!hub->speed)
-     {
-+      grub_free (hub->controller);
-       grub_free (hub);
-       return GRUB_USB_ERR_INTERNAL;
-     }
- 
-   for (i = 0; i < hub->nports; i++)
-     {
--      hub->speed[i] = controller->dev->detect_dev (hub->controller, i);
-+      hub->speed[i] = controller->dev->detect_dev (hub->controller, i,
-+                                                   &changed);
- 
-       if (hub->speed[i] != GRUB_USB_SPEED_NONE)
- 	attach_root_port (hub->controller, i, hub->speed[i]);
-@@ -273,30 +317,157 @@
-   return GRUB_USB_ERR_NONE;
- }
- 
-+static void
-+poll_nonroot_hub (grub_usb_device_t dev)
-+{
-+  struct grub_usb_usb_hubdesc hubdesc;
-+  grub_err_t err;
-+  int i;
-+  grub_uint64_t timeout;
-+  grub_usb_device_t next_dev;
-+  
-+  err = grub_usb_control_msg (dev, (GRUB_USB_REQTYPE_IN
-+	  		            | GRUB_USB_REQTYPE_CLASS
-+			            | GRUB_USB_REQTYPE_TARGET_DEV),
-+                              GRUB_USB_REQ_GET_DESCRIPTOR,
-+			      (GRUB_USB_DESCRIPTOR_HUB << 8) | 0,
-+			      0, sizeof (hubdesc), (char *) &hubdesc);
-+  if (err)
-+    return;
-+    
-+  /* Iterate over the Hub ports.  */
-+  for (i = 1; i <= hubdesc.portcnt; i++)
-+    {
-+      grub_uint32_t status;
-+
-+      /* Get the port status.  */
-+      err = grub_usb_control_msg (dev, (GRUB_USB_REQTYPE_IN
-+					| GRUB_USB_REQTYPE_CLASS
-+					| GRUB_USB_REQTYPE_TARGET_OTHER),
-+				  GRUB_USB_REQ_GET_STATUS,
-+				  0, i, sizeof (status), (char *) &status);
-+      /* Just ignore the device if the Hub does not report the
-+	 status.  */
-+      if (err)
-+	continue;
-+      	    
-+      /* Connected and status of connection changed ? */
-+      if ((status & GRUB_USB_HUB_STATUS_CONNECTED)
-+          && (status & GRUB_USB_HUB_STATUS_C_CONNECTED))
-+	{
-+	  grub_usb_speed_t speed;
-+
-+	  /* Determine the device speed.  */
-+	  if (status & GRUB_USB_HUB_STATUS_LOWSPEED)
-+	    speed = GRUB_USB_SPEED_LOW;
-+	  else
-+	    {
-+	      if (status & GRUB_USB_HUB_STATUS_HIGHSPEED)
-+		speed = GRUB_USB_SPEED_HIGH;
-+	      else
-+		speed = GRUB_USB_SPEED_FULL;
-+	    }
-+
-+	  /* A device is actually connected to this port.
-+	   * Now do reset of port. */
-+	  err = grub_usb_control_msg (dev, (GRUB_USB_REQTYPE_OUT
-+					    | GRUB_USB_REQTYPE_CLASS
-+					    | GRUB_USB_REQTYPE_TARGET_OTHER),
-+				      GRUB_USB_REQ_SET_FEATURE,
-+				      GRUB_USB_HUB_FEATURE_PORT_RESET,
-+				      i, 0, 0);
-+	  /* If the Hub does not cooperate for this port, just skip
-+	     the port.  */
-+	  if (err)
-+	    continue;
-+
-+          /* Wait for reset procedure done */
-+          timeout = grub_get_time_ms () + 1000;
-+          do
-+            {
-+              /* Get the port status.  */
-+              err = grub_usb_control_msg (dev, (GRUB_USB_REQTYPE_IN
-+	   	 			        | GRUB_USB_REQTYPE_CLASS
-+					        | GRUB_USB_REQTYPE_TARGET_OTHER),
-+				          GRUB_USB_REQ_GET_STATUS,
-+				          0, i, sizeof (status), (char *) &status);
-+            }
-+          while (!err &&
-+                 !(status & GRUB_USB_HUB_STATUS_C_PORT_RESET) &&
-+                 (grub_get_time_ms() < timeout) );
-+          if (err || !(status & GRUB_USB_HUB_STATUS_C_PORT_RESET) )
-+            continue;
-+
-+          /* Wait a recovery time after reset, spec. says 10ms */
-+          grub_millisleep (10);
-+
-+          /* Do reset of connection change bit */
-+          err = grub_usb_control_msg (dev, (GRUB_USB_REQTYPE_OUT
-+                                            | GRUB_USB_REQTYPE_CLASS
-+                                            | GRUB_USB_REQTYPE_TARGET_OTHER),
-+                                      GRUB_USB_REQ_CLEAR_FEATURE,
-+				      GRUB_USB_HUB_FEATURE_C_CONNECTED,
-+				      i, 0, 0);
-+          /* Just ignore the device if the Hub reports some error */
-+          if (err)
-+	     continue;
-+
-+	  /* Add the device and assign a device address to it.  */
-+	  next_dev = grub_usb_hub_add_dev (&dev->controller, speed);
-+          if (! next_dev)
-+            continue;
-+
-+          /* If the device is a Hub, scan it for more devices.  */
-+          if (next_dev->descdev.class == 0x09)
-+            grub_usb_add_hub (next_dev);
-+	}
-+    }
-+
-+  return;
-+}
-+
- void
- grub_usb_poll_devices (void)
- {
-   struct grub_usb_hub *hub;
-+  int i;
- 
-   for (hub = hubs; hub; hub = hub->next)
-     {
--      int i;
-+      int changed=0;
-       /* Do we have to recheck number of ports?  */
-+      /* No, it should be never changed, it should be constant. */
-       for (i = 0; i < hub->nports; i++)
- 	{
- 	  grub_usb_speed_t speed;
- 
--	  speed = hub->controller->dev->detect_dev (hub->controller, i);
-+	  speed = hub->controller->dev->detect_dev (hub->controller, i,
-+	                                            &changed);
- 
--	  if (speed == hub->speed[i])
--	    continue;
-+	  if (speed != GRUB_USB_SPEED_NONE)
-+	    {
-+              if (changed)
-+                attach_root_port (hub->controller, i, speed);
-+	    }
- 
--	  if (hub->speed[i] == GRUB_USB_SPEED_NONE
--	      && speed != GRUB_USB_SPEED_NONE)
--	    attach_root_port (hub->controller, i, speed);
-+          /* XXX: There should be also handling
-+           * of disconnected devices. */
-+           
- 	  hub->speed[i] = speed;
- 	}
-     }
-+
-+  /* We should check changes of non-root hubs too. */
-+  for (i = 0; i < GRUB_USBHUB_MAX_DEVICES; i++)
-+    {
-+      grub_usb_device_t dev = grub_usb_devs[i];
-+
-+      if (dev && dev->descdev.class == 0x09)
-+	{
-+          poll_nonroot_hub (dev);
-+	}
-+    }
-+
- }
- 
- int
-@@ -304,7 +475,7 @@
- {
-   int i;
- 
--  for (i = 0; i < 128; i++)
-+  for (i = 0; i < GRUB_USBHUB_MAX_DEVICES; i++)
-     {
-       if (grub_usb_devs[i])
- 	{
-diff -urB ./my-repo/usb/include/grub/usb.h ./usb/include/grub/usb.h
---- ./my-repo/usb/include/grub/usb.h	2010-07-06 19:48:28.000000000 +0200
-+++ ./usb/include/grub/usb.h	2010-07-07 00:01:43.000000000 +0200
-@@ -104,7 +104,7 @@
-   grub_err_t (*portstatus) (grub_usb_controller_t dev, unsigned int port,
- 			    unsigned int enable);
- 
--  grub_usb_speed_t (*detect_dev) (grub_usb_controller_t dev, int port);
-+  grub_usb_speed_t (*detect_dev) (grub_usb_controller_t dev, int port, int *changed);
- 
-   /* The next host controller.  */
-   struct grub_usb_controller_dev *next;
-@@ -229,4 +229,6 @@
- 
- void grub_usb_poll_devices (void);
- 
-+void grub_usb_device_attach (grub_usb_device_t dev);
-+
- #endif /* GRUB_USB_H */
-diff -urB ./my-repo/usb/include/grub/usbtrans.h ./usb/include/grub/usbtrans.h
---- ./my-repo/usb/include/grub/usbtrans.h	2010-07-06 19:48:28.000000000 +0200
-+++ ./usb/include/grub/usbtrans.h	2010-07-06 22:04:26.000000000 +0200
-@@ -93,10 +93,12 @@
- 
- #define GRUB_USB_HUB_FEATURE_PORT_RESET   0x04
- #define GRUB_USB_HUB_FEATURE_PORT_POWER   0x08
-+#define GRUB_USB_HUB_FEATURE_C_CONNECTED  0x10
- 
- #define GRUB_USB_HUB_STATUS_CONNECTED	 (1 << 0)
- #define GRUB_USB_HUB_STATUS_LOWSPEED	 (1 << 9)
- #define GRUB_USB_HUB_STATUS_HIGHSPEED	 (1 << 10)
-+#define GRUB_USB_HUB_STATUS_C_CONNECTED  (1 << 16)
- #define GRUB_USB_HUB_STATUS_C_PORT_RESET (1 << 20)
- 
- struct grub_usb_packet_setup
-
---=-Z8tkX2uq5yKlIAzr5lNf--
-
+PT09IGFkZGVkIGZpbGUgJ0NoYW5nZUxvZy5zdHJpY3QtcGFydGl0aW9uLW5lc3RpbmcnCi0t
+LSBDaGFuZ2VMb2cuc3RyaWN0LXBhcnRpdGlvbi1uZXN0aW5nCTE5NzAtMDEtMDEgMDA6MDA6
+MDAgKzAwMDAKKysrIENoYW5nZUxvZy5zdHJpY3QtcGFydGl0aW9uLW5lc3RpbmcJMjAxMC0w
+Ny0wOSAwMDoyNjozOCArMDAwMApAQCAtMCwwICsxLDEyIEBACisyMDEwLTA3LTA2ICBHcsOp
+Z29pcmUgU3V0cmUgIDxncmVnb2lyZS5zdXRyZUBnbWFpbC5jb20+CisKKwkqIGtlcm4vcGFy
+dGl0aW9uLmMgKGdydWJfcGFydGl0aW9uX2NoZWNrX2NvbnRhaW5tZW50KTogTmV3IGZ1bmN0
+aW9uIHRvCisJY2hlY2sgdGhhdCBhIHBhcnRpdGlvbiBpcyBwaHlzaWNhbGx5IGNvbnRhaW5l
+ZCBpbiBhIHBhcmVudC4gIFNpbmNlCisJb2Zmc2V0cyBhcmUgcmVsYXRpdmUgKGFuZCBub24t
+bmVnYXRpdmUpLCB0aGlzIHJlZHVjZXMgdG8gY2hlY2tpbmcgdGhhdAorCXRoZSBwYXJ0aXRp
+b24gZW5kcyBiZWZvcmUgaXRzIHBhcmVudC4KKwkoZ3J1Yl9wYXJ0aXRpb25fbWFwX3Byb2Jl
+KTogRGlzY2FyZCBvdXQtb2YtcmFuZ2Ugc3ViLXBhcnRpdGlvbnMuCisJKGdydWJfcGFydGl0
+aW9uX2l0ZXJhdGUpOiBMaWtld2lzZS4KKwkqIGluY2x1ZGUvZ3J1Yi9wYXJ0aXRpb24uaCAo
+Z3J1Yl9wYXJ0aXRpb25fbWFwKTogU2xpZ2h0bHkgbW9yZSBkZXRhaWxlZAorCWNvbW1lbnRz
+LgorCSogcGFydG1hcC9ic2RsYWJlbC5jIChic2RsYWJlbF9wYXJ0aXRpb25fbWFwX2l0ZXJh
+dGUpOiBEaXNjYXJkCisJcGFydGl0aW9ucyB0aGF0IHN0YXJ0IGJlZm9yZSB0aGVpciBwYXJl
+bnQsIGFuZCBhZGQgZGVidWcgcHJpbnRmcy4KCj09PSBtb2RpZmllZCBmaWxlICdpbmNsdWRl
+L2dydWIvcGFydGl0aW9uLmgnCi0tLSBpbmNsdWRlL2dydWIvcGFydGl0aW9uLmgJMjAxMC0w
+Ni0xMiAxMzozMzowOSArMDAwMAorKysgaW5jbHVkZS9ncnViL3BhcnRpdGlvbi5oCTIwMTAt
+MDctMDkgMDA6MjY6MzggKzAwMDAKQEAgLTQ4LDcgKzQ4LDcgQEAgc3RydWN0IGdydWJfcGFy
+dGl0aW9uCiAgIC8qIFRoZSBwYXJ0aXRpb24gbnVtYmVyLiAgKi8KICAgaW50IG51bWJlcjsK
+IAotICAvKiBUaGUgc3RhcnQgc2VjdG9yLiAgKi8KKyAgLyogVGhlIHN0YXJ0IHNlY3RvciAo
+cmVsYXRpdmUgdG8gcGFyZW50KS4gICovCiAgIGdydWJfZGlza19hZGRyX3Qgc3RhcnQ7CiAK
+ICAgLyogVGhlIGxlbmd0aCBpbiBzZWN0b3IgdW5pdHMuICAqLwpAQCAtNjAsNyArNjAsNyBA
+QCBzdHJ1Y3QgZ3J1Yl9wYXJ0aXRpb24KICAgLyogVGhlIGluZGV4IG9mIHRoaXMgcGFydGl0
+aW9uIGluIHRoZSBwYXJ0aXRpb24gdGFibGUuICAqLwogICBpbnQgaW5kZXg7CiAKLSAgLyog
+UGFyZW50IHBhcnRpdGlvbiBtYXAuICAqLworICAvKiBQYXJlbnQgcGFydGl0aW9uIChwaHlz
+aWNhbGx5IGNvbnRhaW5zIHRoaXMgcGFydGl0aW9uKS4gICovCiAgIHN0cnVjdCBncnViX3Bh
+cnRpdGlvbiAqcGFyZW50OwogCiAgIC8qIFRoZSB0eXBlIHBhcnRpdGlvbiBtYXAuICAqLwoK
+PT09IG1vZGlmaWVkIGZpbGUgJ2tlcm4vcGFydGl0aW9uLmMnCi0tLSBrZXJuL3BhcnRpdGlv
+bi5jCTIwMTAtMDItMDYgMjA6MDA6NTMgKzAwMDAKKysrIGtlcm4vcGFydGl0aW9uLmMJMjAx
+MC0wNy0wOSAwMDoyNjozOCArMDAwMApAQCAtMjMsNiArMjMsMzcgQEAKIAogZ3J1Yl9wYXJ0
+aXRpb25fbWFwX3QgZ3J1Yl9wYXJ0aXRpb25fbWFwX2xpc3Q7CiAKKy8qCisgKiBDaGVja3Mg
+dGhhdCBkaXNrLT5wYXJ0aXRpb24gY29udGFpbnMgcGFydC4gIFRoaXMgZnVuY3Rpb24gYXNz
+dW1lcyB0aGF0IHRoZQorICogc3RhcnQgb2YgcGFydCBpcyByZWxhdGl2ZSB0byB0aGUgc3Rh
+cnQgb2YgZGlzay0+cGFydGl0aW9uLiAgUmV0dXJucyAxIGlmCisgKiBkaXNrLT5wYXJ0aXRp
+b24gaXMgbnVsbC4KKyAqLworc3RhdGljIGludAorZ3J1Yl9wYXJ0aXRpb25fY2hlY2tfY29u
+dGFpbm1lbnQgKGNvbnN0IGdydWJfZGlza190IGRpc2ssCisJCQkJICBjb25zdCBncnViX3Bh
+cnRpdGlvbl90IHBhcnQpCit7CisgIGlmIChkaXNrLT5wYXJ0aXRpb24gPT0gTlVMTCkKKyAg
+ICByZXR1cm4gMTsKKworICBpZiAocGFydC0+c3RhcnQgKyBwYXJ0LT5sZW4gPiBkaXNrLT5w
+YXJ0aXRpb24tPmxlbikKKyAgICB7CisgICAgICBjaGFyICpwYXJ0bmFtZTsKKworICAgICAg
+cGFydG5hbWUgPSBncnViX3BhcnRpdGlvbl9nZXRfbmFtZSAoZGlzay0+cGFydGl0aW9uKTsK
+KyAgICAgIGdydWJfZHByaW50ZiAoInBhcnRpdGlvbiIsICJzdWItcGFydGl0aW9uICVzJWQg
+b2YgKCVzLCVzKSBlbmRzIGFmdGVyIHBhcmVudC5cbiIsCisJCSAgICBwYXJ0LT5wYXJ0bWFw
+LT5uYW1lLCBwYXJ0LT5udW1iZXIgKyAxLCBkaXNrLT5uYW1lLCBwYXJ0bmFtZSk7CisjaWZk
+ZWYgR1JVQl9VVElMCisgICAgICBncnViX3V0aWxfd2FybiAoIkRpc2NhcmRpbmcgaW1wcm9w
+ZXJseSBuZXN0ZWQgcGFydGl0aW9uICglcywlcywlcyVkKSIsCisJCSAgICAgIGRpc2stPm5h
+bWUsIHBhcnRuYW1lLCBwYXJ0LT5wYXJ0bWFwLT5uYW1lLCBwYXJ0LT5udW1iZXIgKyAxKTsK
+KyNlbmRpZgorICAgICAgZ3J1Yl9mcmVlIChwYXJ0bmFtZSk7CisKKyAgICAgIHJldHVybiAw
+OworICAgIH0KKworICByZXR1cm4gMTsKK30KKwogc3RhdGljIGdydWJfcGFydGl0aW9uX3QK
+IGdydWJfcGFydGl0aW9uX21hcF9wcm9iZSAoY29uc3QgZ3J1Yl9wYXJ0aXRpb25fbWFwX3Qg
+cGFydG1hcCwKIAkJCSAgZ3J1Yl9kaXNrX3QgZGlzaywgaW50IHBhcnRudW0pCkBAIC0zMSwy
+MCArNjIsMjEgQEAgZ3J1Yl9wYXJ0aXRpb25fbWFwX3Byb2JlIChjb25zdCBncnViX3Bhcgog
+CiAgIGF1dG8gaW50IGZpbmRfZnVuYyAoZ3J1Yl9kaXNrX3QgZCwgY29uc3QgZ3J1Yl9wYXJ0
+aXRpb25fdCBwYXJ0aXRpb24pOwogCi0gIGludCBmaW5kX2Z1bmMgKGdydWJfZGlza190IGQg
+X19hdHRyaWJ1dGVfXyAoKHVudXNlZCkpLAorICBpbnQgZmluZF9mdW5jIChncnViX2Rpc2tf
+dCBkc2ssCiAJCSBjb25zdCBncnViX3BhcnRpdGlvbl90IHBhcnRpdGlvbikKICAgICB7Ci0g
+ICAgICBpZiAocGFydG51bSA9PSBwYXJ0aXRpb24tPm51bWJlcikKLQl7Ci0JICBwID0gKGdy
+dWJfcGFydGl0aW9uX3QpIGdydWJfbWFsbG9jIChzaXplb2YgKCpwKSk7Ci0JICBpZiAoISBw
+KQotCSAgICByZXR1cm4gMTsKKyAgICAgIGlmIChwYXJ0bnVtICE9IHBhcnRpdGlvbi0+bnVt
+YmVyKQorCXJldHVybiAwOwogCi0JICBncnViX21lbWNweSAocCwgcGFydGl0aW9uLCBzaXpl
+b2YgKCpwKSk7Ci0JICByZXR1cm4gMTsKLQl9CisgICAgICBpZiAoIShncnViX3BhcnRpdGlv
+bl9jaGVja19jb250YWlubWVudCAoZHNrLCBwYXJ0aXRpb24pKSkKKwlyZXR1cm4gMDsKIAot
+ICAgICAgcmV0dXJuIDA7CisgICAgICBwID0gKGdydWJfcGFydGl0aW9uX3QpIGdydWJfbWFs
+bG9jIChzaXplb2YgKCpwKSk7CisgICAgICBpZiAoISBwKQorCXJldHVybiAxOworCisgICAg
+ICBncnViX21lbWNweSAocCwgcGFydGl0aW9uLCBzaXplb2YgKCpwKSk7CisgICAgICByZXR1
+cm4gMTsKICAgICB9CiAKICAgcGFydG1hcC0+aXRlcmF0ZSAoZGlzaywgZmluZF9mdW5jKTsK
+QEAgLTEzOCw2ICsxNzAsMTAgQEAgZ3J1Yl9wYXJ0aXRpb25faXRlcmF0ZSAoc3RydWN0IGdy
+dWJfZGlzawogCQkgICAgY29uc3QgZ3J1Yl9wYXJ0aXRpb25fdCBwYXJ0aXRpb24pCiAgICAg
+ewogICAgICAgc3RydWN0IGdydWJfcGFydGl0aW9uIHAgPSAqcGFydGl0aW9uOworCisgICAg
+ICBpZiAoIShncnViX3BhcnRpdGlvbl9jaGVja19jb250YWlubWVudCAoZHNrLCBwYXJ0aXRp
+b24pKSkKKwlyZXR1cm4gMDsKKwogICAgICAgcC5wYXJlbnQgPSBkc2stPnBhcnRpdGlvbjsK
+ICAgICAgIGRzay0+cGFydGl0aW9uID0gMDsKICAgICAgIGlmIChob29rIChkc2ssICZwKSkK
+Cj09PSBtb2RpZmllZCBmaWxlICdwYXJ0bWFwL2JzZGxhYmVsLmMnCi0tLSBwYXJ0bWFwL2Jz
+ZGxhYmVsLmMJMjAxMC0wMy0yNiAxNDo0NDoxMyArMDAwMAorKysgcGFydG1hcC9ic2RsYWJl
+bC5jCTIwMTAtMDctMDkgMDA6MjY6MzggKzAwMDAKQEAgLTU0LDcgKzU0LDcgQEAgYnNkbGFi
+ZWxfcGFydGl0aW9uX21hcF9pdGVyYXRlIChncnViX2RpcwogCiAgIGZvciAocC5udW1iZXIg
+PSAwOwogICAgICAgIHAubnVtYmVyIDwgZ3J1Yl9jcHVfdG9fbGUxNiAobGFiZWwubnVtX3Bh
+cnRpdGlvbnMpOwotICAgICAgIHAubnVtYmVyKyspCisgICAgICAgcC5udW1iZXIrKywgcG9z
+ICs9IHNpemVvZiAoc3RydWN0IGdydWJfcGFydGl0aW9uX2JzZF9lbnRyeSkpCiAgICAgewog
+ICAgICAgc3RydWN0IGdydWJfcGFydGl0aW9uX2JzZF9lbnRyeSBiZTsKIApAQCAtNjQsMTUg
+KzY0LDQzIEBAIGJzZGxhYmVsX3BhcnRpdGlvbl9tYXBfaXRlcmF0ZSAoZ3J1Yl9kaXMKICAg
+ICAgIGlmIChncnViX2Rpc2tfcmVhZCAoZGlzaywgcC5vZmZzZXQsIHAuaW5kZXgsIHNpemVv
+ZiAoYmUpLCAgJmJlKSkKIAlyZXR1cm4gZ3J1Yl9lcnJubzsKIAotICAgICAgcC5zdGFydCA9
+IGdydWJfbGVfdG9fY3B1MzIgKGJlLm9mZnNldCkgLSBkZWx0YTsKKyAgICAgIHAuc3RhcnQg
+PSBncnViX2xlX3RvX2NwdTMyIChiZS5vZmZzZXQpOwogICAgICAgcC5sZW4gPSBncnViX2xl
+X3RvX2NwdTMyIChiZS5zaXplKTsKICAgICAgIHAucGFydG1hcCA9ICZncnViX2JzZGxhYmVs
+X3BhcnRpdGlvbl9tYXA7CiAKLSAgICAgIGlmIChiZS5mc190eXBlICE9IEdSVUJfUENfUEFS
+VElUSU9OX0JTRF9UWVBFX1VOVVNFRCkKLQlpZiAoaG9vayAoZGlzaywgJnApKQotCSAgcmV0
+dXJuIGdydWJfZXJybm87CisgICAgICBncnViX2RwcmludGYgKCJwYXJ0aXRpb24iLAorCQkg
+ICAgInBhcnRpdGlvbiAlZDogdHlwZSAweCV4LCBzdGFydCAweCVsbHgsIGxlbiAweCVsbHhc
+biIsCisJCSAgICBwLm51bWJlciwgYmUuZnNfdHlwZSwKKwkJICAgICh1bnNpZ25lZCBsb25n
+IGxvbmcpIHAuc3RhcnQsCisJCSAgICAodW5zaWduZWQgbG9uZyBsb25nKSBwLmxlbik7CisK
+KyAgICAgIGlmIChiZS5mc190eXBlID09IEdSVUJfUENfUEFSVElUSU9OX0JTRF9UWVBFX1VO
+VVNFRCkKKwljb250aW51ZTsKKworICAgICAgaWYgKHAuc3RhcnQgPCBkZWx0YSkKKwl7Cisj
+aWZkZWYgR1JVQl9VVElMCisJICBjaGFyICpwYXJ0bmFtZTsKKyNlbmRpZgorCSAgZ3J1Yl9k
+cHJpbnRmICgicGFydGl0aW9uIiwKKwkJCSJwYXJ0aXRpb24gJWQ6IGludmFsaWQgc3RhcnQg
+KGZvdW5kIDB4JWxseCwgd2FudGVkID49IDB4JWxseClcbiIsCisJCQlwLm51bWJlciwKKwkJ
+CSh1bnNpZ25lZCBsb25nIGxvbmcpIHAuc3RhcnQsCisJCQkodW5zaWduZWQgbG9uZyBsb25n
+KSBkZWx0YSk7CisjaWZkZWYgR1JVQl9VVElMCisJICAvKiBkaXNrLT5wYXJ0aXRpb24gIT0g
+TlVMTCBhcyAwIDwgZGVsdGEgKi8KKwkgIHBhcnRuYW1lID0gZ3J1Yl9wYXJ0aXRpb25fZ2V0
+X25hbWUgKGRpc2stPnBhcnRpdGlvbik7CisJICBncnViX3V0aWxfd2FybiAoIkRpc2NhcmRp
+bmcgaW1wcm9wZXJseSBuZXN0ZWQgcGFydGl0aW9uICglcywlcywlcyVkKSIsCisJCQkgIGRp
+c2stPm5hbWUsIHBhcnRuYW1lLCBwLnBhcnRtYXAtPm5hbWUsIHAubnVtYmVyICsgMSk7CisJ
+ICBncnViX2ZyZWUgKHBhcnRuYW1lKTsKKyNlbmRpZgorCSAgY29udGludWU7CisJfQogCi0g
+ICAgICBwb3MgKz0gc2l6ZW9mIChzdHJ1Y3QgZ3J1Yl9wYXJ0aXRpb25fYnNkX2VudHJ5KTsK
+KyAgICAgIHAuc3RhcnQgLT0gZGVsdGE7CisKKyAgICAgIGlmIChob29rIChkaXNrLCAmcCkp
+CisJcmV0dXJuIGdydWJfZXJybm87CiAgICAgfQogCiAgIHJldHVybiBHUlVCX0VSUl9OT05F
+OwoK
+--------------060300070807000700050005--
 
