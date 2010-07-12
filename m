@@ -1,48 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OYHCU-0001f5-UV
-	for mharc-grub-devel@gnu.org; Mon, 12 Jul 2010 07:29:30 -0400
-Received: from [140.186.70.92] (port=45371 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OYHCR-0001ey-Hx
-	for grub-devel@gnu.org; Mon, 12 Jul 2010 07:29:29 -0400
+	id 1OYIAJ-0008TS-5t
+	for mharc-grub-devel@gnu.org; Mon, 12 Jul 2010 08:31:19 -0400
+Received: from [140.186.70.92] (port=49650 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OYHda-0002ID-WF
+	for grub-devel@gnu.org; Mon, 12 Jul 2010 08:07:29 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <jonatan44@gmail.com>) id 1OYHCP-000555-PF
-	for grub-devel@gnu.org; Mon, 12 Jul 2010 07:29:27 -0400
-Received: from mail-wy0-f169.google.com ([74.125.82.169]:38166)
+	(envelope-from <cjwatson@ubuntu.com>) id 1OYHZu-0000OB-9f
+	for grub-devel@gnu.org; Mon, 12 Jul 2010 07:53:44 -0400
+Received: from smarthost01.mail.zen.net.uk ([212.23.3.140]:38360)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <jonatan44@gmail.com>) id 1OYHCP-00054v-C0
-	for grub-devel@gnu.org; Mon, 12 Jul 2010 07:29:25 -0400
-Received: by wyj26 with SMTP id 26so3665472wyj.0
-	for <grub-devel@gnu.org>; Mon, 12 Jul 2010 04:29:23 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:received:in-reply-to
-	:references:date:message-id:subject:from:to:content-type;
-	bh=p2lijTcwLLvWSuzlGn+8GY9sWHKKASglCs4DziqtgnI=;
-	b=qqQniwCDtz9twDhq0AXi72s6Sy1t6J/1/PdEBPUouXfwso6kzuYu3FbQAJO9BTqfoN
-	XrujDc5DQHX/MpyihAsKZ3ErOavn68noTyVmX9vTC55Qrm6LpCE/Z4XSAFtFbgzdgyDC
-	3vS8CKDAR6cQwYqgz/IZDENY6JAYpC6X4+N8g=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=dP+K1l3jHp+9BVpg2L1hw2TgYhTe3QmcR1i+EggccSBRJPIUClWUPaTeAVjzivGoUn
-	CYdyFu22woXRiYjoKXlci+u27if96z2s3w/L2DtNvP7gDFshiPO0Wu+Bz3uqqZpp5/VI
-	7vHK7QBbGPwXFtYsxfzK2K6/dNfIjY36NC5Yk=
+	(envelope-from <cjwatson@ubuntu.com>) id 1OYHZt-0000Er-Uz
+	for grub-devel@gnu.org; Mon, 12 Jul 2010 07:53:42 -0400
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost01.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1OYHYs-0001qr-5N
+	for grub-devel@gnu.org; Mon, 12 Jul 2010 11:52:38 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) for grub-devel@gnu.org
+	id 1OYHYr-0003cb-00; Mon, 12 Jul 2010 12:52:37 +0100
+Date: Mon, 12 Jul 2010 12:52:36 +0100
+From: Colin Watson <cjwatson@ubuntu.com>
+To: grub-devel@gnu.org
+Message-ID: <20100712115236.GL21862@riva.ucam.org>
 MIME-Version: 1.0
-Received: by 10.216.79.69 with SMTP id h47mr3416026wee.68.1278934163577; Mon, 
-	12 Jul 2010 04:29:23 -0700 (PDT)
-Received: by 10.216.21.213 with HTTP; Mon, 12 Jul 2010 04:29:23 -0700 (PDT)
-In-Reply-To: <AANLkTikqCyoC25wUWw3IaLxNiyMkHfqg1cs9KPh6an8a@mail.gmail.com>
-References: <AANLkTinNa5Z14lEDVGlQzrQErNNrfD1saC_KBELung2q@mail.gmail.com>
-	<4C2E1FCA.2000300@gmail.com> <1278350082.4721.23.camel@pracovna>
-	<AANLkTin2uxCW8DljqN4VzXER9jzvzelf_gECviyGPprF@mail.gmail.com>
-	<1278359918.4721.131.camel@pracovna>
-	<AANLkTikqCyoC25wUWw3IaLxNiyMkHfqg1cs9KPh6an8a@mail.gmail.com>
-Date: Mon, 12 Jul 2010 13:29:23 +0200
-Message-ID: <AANLkTikjgeEWMbcdmxFM6MU7blFf9H_Xm1T0qEpUxd6L@mail.gmail.com>
-From: jonatan perry <jonatan44@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=000e0ce0cda682da8a048b2f10fb
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: USB Driver uhci.c legacy mode
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost01-IP: [82.69.40.219]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: [PATCH] Improve EFI grub-install to handle non-Apple systems
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,363 +41,310 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 12 Jul 2010 11:29:29 -0000
+X-List-Received-Date: Mon, 12 Jul 2010 12:31:17 -0000
 
---000e0ce0cda682da8a048b2f10fb
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+At the moment, the EFI grub-install script only handles Apple Mac
+systems.  This patch adds support for systems that conform to the UEFI
+specification, while retaining support for Apple systems.
 
-i have another question regarding grub usb ehci support - is such support
-under development? is such support are planned to be? what is the current
-status?
+I couldn't find anything approaching a standard for where the EFI System
+Partition should be mounted, so I chose to look for it in /boot/efi,
+since I don't like creating new top-level directories.  If there's a
+different convention then I'd be happy to add support for it.
 
-thanks.
+Vladimir asked whether I could merge util/i386/efi/grub-install.in into
+util/grub-install.in at the same time.  This is of course desirable but
+I haven't got round to it yet, and I didn't want to stall this patch
+indefinitely until I find time for that.
 
-On Sat, Jul 10, 2010 at 7:18 AM, jonatan perry <jonatan44@gmail.com> wrote:
+2010-07-12  Colin Watson  <cjwatson@ubuntu.com>
 
-> hello ales,
-> thank you so much for you detailed answers!
-> how would i surely know that grub usb driver would not work on this
-> platform?
->
->
->
-> On Mon, Jul 5, 2010 at 10:58 PM, Ale=C5=A1 Nesrsta <starous@volny.cz> wro=
-te:
->
->> jonatan perry wrote:
->> > Hello Ales,
->> > Unfortunately, the discussed platform (Lenovo t410 laptop) includes no
->> > UHCI controller along with the EHCI, as well no BIOS USB 1.0 (UHCI)
->> > legacy support.
->> > as I understand from the EHCI specs there are several legacy
->> > registers, named USBLEGSUP and USBLEGCTLSTS, can I assists those
->> > registers in order to achieve legacy support?
->> > I didn't found any source code examples nor additional documentation
->> > regarding those registers.
->> >
->> > any help would be most welcome.
->>
->> Hi,
->>
->> in this case it looks like You unfortunately cannot use USB devices with
->> GRUB2 because GRUB2 does not support EHCI controllers yet.
->>
->> Short and simplified overview - to clarify some things/words/terms:
->>
->> - GRUB2 currently supports OHCI and UHCI USB controllers only (these
->> controllers support USB 1.1 devices only - "low speed" and "full
->> speed").
->>
->> - EHCI is another kind of USB controller than UHCI or OHCI - it supports
->> USB 2.0 devices only ("high speed"). Unfortunately, GRUB2 currently does
->> not have driver module for EHCI.
->>
->> - According to UHCI/OHCI/EHCI specification, "legacy support" means HW
->> emulation of USB mouse&keyboard as PS/2 devices. I.e., USB mouse or
->> keyboard looks like connected via PS/2 port. It is useful for BIOS,
->> bootloaders and some other software (like old DOS) which does not have
->> its own USB support.
->>
->> - Some BIOSes (for example on my computer...) mean by "legacy support"
->> also booting from USB. In this case is connected USB disk "emulated" as
->> HD (or FD) by BIOS. Such kind of booting should work also with GRUB2 and
->> You don't need to use uhci/ohci module.
->>
->> - "Legacy support" DOES NOT (or, better, should not) mean support of
->> USB1.1 devices, i.e., You cannot "switch" EHCI to UHCI (or OHCI) via
->> "legacy support". The only one possible way is to add EHCI support into
->> GRUB2 (new driver module).
->>
->> - USB 2.0 devices (USB disks etc.) are mostly backwards compatible, i.e.
->> they are working also when connected to OHCI/UHCI controllers.
->>
->> Regards
->> Ales
->>
->> >
->> > On Mon, Jul 5, 2010 at 8:14 PM, Ale=C5=A1 Nesrsta <starous@volny.cz> w=
-rote:
->> >         > On 07/02/2010 12:30 PM, jonatan perry wrote:
->> >         > > Hi all,
->> >         > > I am using grub2 uhci.c usb driver for testing new
->> >         hardware, on some
->> >         > > occuisions the UHCI signature test fails (can be found on
->> >         the PCI
->> >         > > iteration routine), the driver thest if the controller
->> >         founded by PCI
->> >         > > has a signature as uhci should have (0x0c0300), on some of
->> >         my new
->> >         > > hardwares the signature is as EHCI (usb 2.0) means
->> >         0x0c0302, if i
->> >         > > change the signature that the driver searches the rest of
->> >         the driver
->> >         > > fails, probably because i need to activate a legacy bit in
->> >         the
->> >         > > configuration register in the EHCI Controller.
->> >         > EHCI is never alone. It must always have a companion
->> >         controller (UHCI or
->> >         > OHCI). Also be sure to use either bzr trunk or usb branch.
->> >
->> >
->> >         Note:
->> >         Unfortunately, according to specification, EHCI can be
->> >         installed alone
->> >         (without companion UHCI or OHCI controller(s)) but it is
->> >         probably very
->> >         rare computer HW configuration.
->> >         Try command "lspci" in Linux and search for lines with "USB
->> >         Controller"
->> >         - if You will find EHCI only, You really have "EHCI only"
->> >         computer.
->> >         But You can have some bad BIOS setting (You should enable USB
->> >         1.1
->> >         controller(s) in BIOS.).
->> >
->> >
->> >         > > i have searched EHCI Specs for legacy mode and could not
->> >         understand
->> >         > > how to configure legacy mode... and i hope some of you guy
->> >         could help me.
->> >         > >
->> >         > > thanks!
->> >         > >
->> >         > >
->> >         > > _______________________________________________
->> >         > > Grub-devel mailing list
->> >         > > Grub-devel@gnu.org
->> >         > > http://lists.gnu.org/mailman/listinfo/grub-devel
->> >         > >
->> >         >
->> >         >
->> >         > _______________________________________________
->> >         > Grub-devel mailing list
->> >         > Grub-devel@gnu.org
->> >         > http://lists.gnu.org/mailman/listinfo/grub-devel
->> >
->> >
->> >         _______________________________________________
->> >         Grub-devel mailing list
->> >         Grub-devel@gnu.org
->> >         http://lists.gnu.org/mailman/listinfo/grub-devel
->> >
->> >
->> >
->> > _______________________________________________
->> > Grub-devel mailing list
->> > Grub-devel@gnu.org
->> > http://lists.gnu.org/mailman/listinfo/grub-devel
->>
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> http://lists.gnu.org/mailman/listinfo/grub-devel
->>
->
->
+	* util/i386/efi/grub-install.in: Add support for systems that
+	conform to the UEFI specification, as well as Apple systems.
+	Currently looks for the EFI System Partition on /boot/efi.
 
---000e0ce0cda682da8a048b2f10fb
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+=== modified file 'util/i386/efi/grub-install.in'
+--- util/i386/efi/grub-install.in	2010-07-04 12:23:55 +0000
++++ util/i386/efi/grub-install.in	2010-07-12 11:43:20 +0000
+@@ -24,6 +24,7 @@ exec_prefix=@exec_prefix@
+ sbindir=@sbindir@
+ bindir=@bindir@
+ libdir=@libdir@
++sysconfdir=@sysconfdir@
+ PACKAGE_NAME=@PACKAGE_NAME@
+ PACKAGE_TARNAME=@PACKAGE_TARNAME@
+ PACKAGE_VERSION=@PACKAGE_VERSION@
+@@ -43,10 +44,14 @@ rootdir=
+ grub_prefix=`echo /boot/grub | sed ${transform}`
+ modules=
+ 
++efibootmgr=`which efibootmgr 2>/dev/null || true`
++
+ no_floppy=
+ force_lba=
+ recheck=no
++removable=no
+ debug=no
++efi_quiet=
+ 
+ # Usage: usage
+ # Print the usage.
+@@ -65,6 +70,7 @@ Install GRUB on your EFI partition.
+   --grub-probe=FILE       use FILE as grub-probe
+   --no-floppy             do not probe any floppy drive
+   --recheck               probe a device map even if it already exists
++  --removable             the installation device is removable
+ 
+ $self copies GRUB images into the DIR/boot directory specified by
+ --root-directory.
+@@ -127,9 +133,14 @@ do
+ 	no_floppy="--no-floppy" ;;
+     --recheck)
+ 	recheck=yes ;;
++    --removable)
++	removable=yes ;;
+     # This is an undocumented feature...
+     --debug)
+ 	debug=yes ;;
++    # Intentionally undocumented; for compatibility only.
++    -f | --force)
++	;;
+     *)
+ 	echo "Unrecognized option \`$option'" 1>&2
+ 	usage
+@@ -138,9 +149,13 @@ do
+     esac
+ done
+ 
++# for make_system_path_relative_to_its_root()
++. ${libdir}/grub/grub-mkconfig_lib
++
+ # If the debugging feature is enabled, print commands.
+ if test $debug = yes; then
+     set -x
++    efi_quiet=-q
+ fi
+ 
+ # Initialize these directories here, since ROOTDIR was initialized.
+@@ -177,6 +192,106 @@ else
+     exit 1
+ fi
+ 
++# Get GRUB_DISTRIBUTOR.
++if test -f ${sysconfdir}/default/grub ; then
++    . ${sysconfdir}/default/grub
++fi
++
++# Find the EFI System Partition.
++efidir=
++if test -d ${bootdir}/efi; then
++    install_device=`$grub_mkdevicemap --device-map=/dev/stdout | $grub_probe --target=device --device-map=/dev/stdin ${bootdir}/efi`
++    # Is it a mount point?
++    if test "x$install_device" != "x`$grub_mkdevicemap --device-map=/dev/stdout | $grub_probe --target=device --device-map=/dev/stdin ${bootdir}`"; then
++	efidir=${bootdir}/efi
++    fi
++elif test -n "$rootdir" && test "x$rootdir" != "x/"; then
++    # The EFI System Partition may have been given directly using
++    # --root-directory.
++    install_device=`$grub_mkdevicemap --device-map=/dev/stdout | $grub_probe --target=device --device-map=/dev/stdin ${rootdir}`
++    # Is it a mount point?
++    if test "x$install_device" != "x`$grub_mkdevicemap --device-map=/dev/stdout | $grub_probe --target=device --device-map=/dev/stdin ${rootdir}/..`"; then
++	efidir=${rootdir}
++    fi
++fi
++
++if test -n "$efidir"; then
++    efi_fs=`$grub_probe --target=fs --device-map=${device_map} ${efidir}`
++    if test "x$efi_fs" = xfat; then :; else
++	echo "${efidir} doesn't look like an EFI partition." 1>&2
++	efidir=
++    fi
++fi
++
++if test -n "$efidir"; then
++    # The EFI specification requires that an EFI System Partition must
++    # contain an "EFI" subdirectory, and that OS loaders are stored in
++    # subdirectories below EFI.  Vendors are expected to pick names that do
++    # not collide with other vendors.  To minimise collisions, we use the
++    # name of our distributor if possible.
++    if test $removable = yes; then
++	# The specification makes stricter requirements of removable
++	# devices, in order that only one image can be automatically loaded
++	# from them.  The image must always reside under /EFI/BOOT, and it
++	# must have a specific file name depending on the architecture.
++	efi_distributor=BOOT
++	case "$target_cpu" in
++	i386)
++	    efi_file=BOOTIA32.EFI
++	    ;;
++	x86-64)
++	    efi_file=BOOTX64.EFI
++	    ;;
++	# GRUB does not yet support these architectures, but they're defined
++	# by the specification so we include them here to ease future
++	# expansion.
++	ia64)
++	    efi_file=BOOTIA64.EFI
++	    ;;
++	arm)
++	    efi_file=BOOTARM.EFI
++	    ;;
++	esac
++    else
++	efi_distributor="$(echo "$GRUB_DISTRIBUTOR" | tr '[A-Z]' '[a-z]' | cut -d' ' -f1)"
++	if test -z "$efi_distributor"; then
++	    efi_distributor=grub
++	fi
++	# It is convenient for each architecture to have a different
++	# efi_file, so that different versions can be installed in parallel.
++	case "$target_cpu" in
++	i386)
++	    efi_file=grubia32.efi
++	    ;;
++	x86-64)
++	    efi_file=grubx64.efi
++	    ;;
++	# GRUB does not yet support these architectures, but they're defined
++	# by the specification so we include them here to ease future
++	# expansion.
++	ia64)
++	    efi_file=grubia64.efi
++	    ;;
++	arm)
++	    efi_file=grubarm.efi
++	    ;;
++	*)
++	    efi_file=grub.efi
++	    ;;
++	esac
++	# TODO: We should also use efibootmgr, if available, to add a Boot
++	# entry for ourselves.
++    fi
++    efidir="$efidir/EFI/$efi_distributor"
++    mkdir -p "$efidir" || exit 1
++else
++    # We don't know what's going on.  Fall back to traditional
++    # (non-specification-compliant) behaviour.
++    efidir="$grubdir"
++    efi_distributor=
++    efi_file=grub.efi
++fi
++
+ # Create the GRUB directory if it is not present.
+ mkdir -p "$grubdir" || exit 1
+ 
+@@ -221,13 +336,16 @@ for dir in ${localedir}/*; do
+     fi
+ done
+ 
++# Write device to a variable so we don't have to traverse /dev every time.
++grub_device=`$grub_probe --target=device --device-map=${device_map} ${grubdir}` || exit 1
++
+ if ! test -f ${grubdir}/grubenv; then
+     $grub_editenv ${grubdir}/grubenv create
+ fi
+ 
+ # Create the core image. First, auto-detect the filesystem module.
+-fs_module=`$grub_probe --target=fs --device-map=${device_map} ${grubdir}`
+-if test "x$fs_module" = xfat; then :; else
++fs_module=`$grub_probe --target=fs --device-map=${device_map} --device ${grub_device}`
++if test "$efidir" != "$grubdir" || test "x$fs_module" = xfat; then :; else
+     echo "${grubdir} doesn't look like an EFI partition." 1>&2
+     exit 1
+ fi
+@@ -236,17 +354,86 @@ fi
+ # this command is allowed to fail (--target=fs already grants us that the
+ # filesystem will be accessible).
+ partmap_module=
+-for x in `$grub_probe --target=partmap --device-map=${device_map} ${grubdir} 2> /dev/null`; do
++for x in `$grub_probe --target=partmap --device-map=${device_map} --device ${grub_device} 2> /dev/null`; do
+    partmap_module="$partmap_module part_$x";
+ done
+ 
+ # Device abstraction module, if any (lvm, raid).
+-devabstraction_module=`$grub_probe --target=abstraction --device-map=${device_map} ${grubdir}`
++devabstraction_module=`$grub_probe --target=abstraction --device-map=${device_map} --device ${grub_device}`
+ 
+ # The order in this list is critical.  Be careful when modifying it.
+ modules="$modules $fs_module $partmap_module $devabstraction_module"
+ 
+-$grub_mkimage -O ${target_cpu}-efi --output=${grubdir}/grub.efi $modules || exit 1
++relative_grubdir=`make_system_path_relative_to_its_root ${grubdir}` || exit 1
++if [ "x${relative_grubdir}" = "x" ] ; then
++    relative_grubdir=/
++fi
++
++prefix_drive=
++config_opt=
++
++if [ "x${devabstraction_module}" = "x" ] ; then
++    if [ x"${install_device}" != x ]; then
++      if echo "${install_device}" | grep -qx "(.*)" ; then
++        install_drive="${install_device}"
++      else
++        install_drive="`$grub_probe --target=drive --device-map=${device_map} --device ${install_device}`" || exit 1
++      fi
++      install_drive="`echo ${install_drive} | sed -e s/,[a-z0-9,]*//g`"
++    fi
++    grub_drive="`$grub_probe --target=drive --device-map=${device_map} --device ${grub_device}`" || exit 1
++
++    # Strip partition number
++    grub_drive="`echo ${grub_drive} | sed -e s/,[a-z0-9,]*//g`"
++    if [ "x${grub_drive}" != "x${install_drive}" ] ; then
++        uuid="`$grub_probe --target=fs_uuid --device ${grub_device}`"
++        if [ "x${uuid}" = "x" ] ; then
++          echo "You attempted a cross-disk install, but the filesystem containing ${grubdir} does not support UUIDs." 1>&2
++          exit 1
++        fi
++        echo "search.fs_uuid ${uuid} root " > ${grubdir}/load.cfg
++	echo 'set prefix=($root)'"${relative_grubdir}" >> ${grubdir}/load.cfg
++	config_opt="-c ${grubdir}/load.cfg "
++        modules="$modules search_fs_uuid"
++    fi
++else
++    prefix_drive=`$grub_probe --target=drive --device ${grub_device}` || exit 1
++fi
++
++$grub_mkimage ${config_opt} -O ${target_cpu}-efi --output=${efidir}/${efi_file} --prefix=${prefix_drive}${relative_grubdir} $modules || exit 1
++
++# Try to make this image bootable using the EFI Boot Manager, if available.
++if test "$removable" = no && test -n "$efi_distributor" && \
++   test -n "$efibootmgr"; then
++    # On Linux, we need the efivars kernel modules.
++    case "$host_os" in
++    linux*)
++	modprobe -q efivars 2>/dev/null || true
++	;;
++    esac
++
++    # Delete old entries from the same distributor.
++    for bootnum in `efibootmgr | grep '^Boot[0-9]' | \
++		    fgrep " $efi_distributor" | cut -b5-8`; do
++	efibootmgr $efi_quiet -b "$bootnum" -B
++    done
++
++    # Add a new entry for the image we just created.  efibootmgr needs to be
++    # given the disk device and partition number separately, so we have to
++    # fiddle about with grub-probe to get hold of this reasonably reliably.
++    # Use fresh device map text to avoid any problems with stale data, since
++    # all we need here is a one-to-one mapping.
++    clean_devmap="$($grub_mkdevicemap --device-map=/dev/stdout)"
++    efidir_drive="$(echo "$clean_devmap" | $grub_probe --target=drive --device-map=/dev/stdin "$efidir")"
++    if test -z "$efidir_drive"; then
++	echo "Can't find GRUB drive for $efidir; unable to create EFI Boot Manager entry." >&2
++    else
++	efidir_disk="$(echo "$clean_devmap" | grep "^$(echo "$efidir_drive" | sed 's/,[^)]*//')" | cut -f2)"
++	efidir_part="$(echo "$efidir_drive" | sed 's/^([^,]*,[^0-9]*//; s/[^0-9].*//')"
++	efibootmgr $efi_quiet -c -d "$efidir_disk" -p "$efidir_part" -w \
++	    -L "$GRUB_DISTRIBUTOR" -l "\\EFI\\$efi_distributor\\$efi_file"
++    fi
++fi
+ 
+ # Prompt the user to check if the device map is correct.
+ echo "Installation finished. No error reported."
 
-<div dir=3D"ltr">i have another question regarding grub usb ehci support - =
-is such support under development? is such support are planned to be? what =
-is the current status?<br><br>thanks.<br><br><div class=3D"gmail_quote">On =
-Sat, Jul 10, 2010 at 7:18 AM, jonatan perry <span dir=3D"ltr">&lt;<a href=
-=3D"mailto:jonatan44@gmail.com">jonatan44@gmail.com</a>&gt;</span> wrote:<b=
-r>
-<blockquote class=3D"gmail_quote" style=3D"margin: 0pt 0pt 0pt 0.8ex; borde=
-r-left: 1px solid rgb(204, 204, 204); padding-left: 1ex;"><div dir=3D"ltr">=
-hello ales,<br>thank you so much for you detailed answers!<br>how would i s=
-urely know that grub usb driver would not work on this platform?<div>
-<div></div><div class=3D"h5"><br><br><br><div class=3D"gmail_quote">On Mon,=
- Jul 5, 2010 at 10:58 PM, Ale=C5=A1 Nesrsta <span dir=3D"ltr">&lt;<a href=
-=3D"mailto:starous@volny.cz" target=3D"_blank">starous@volny.cz</a>&gt;</sp=
-an> wrote:<br>
+Thanks,
 
-
-<blockquote class=3D"gmail_quote" style=3D"margin: 0pt 0pt 0pt 0.8ex; borde=
-r-left: 1px solid rgb(204, 204, 204); padding-left: 1ex;"><div>jonatan perr=
-y wrote:<br>
-&gt; Hello Ales,<br>
-&gt; Unfortunately, the discussed platform (Lenovo t410 laptop) includes no=
-<br>
-&gt; UHCI controller along with the EHCI, as well no BIOS USB 1.0 (UHCI)<br=
->
-&gt; legacy support.<br>
-&gt; as I understand from the EHCI specs there are several legacy<br>
-&gt; registers, named USBLEGSUP and USBLEGCTLSTS, can I assists those<br>
-&gt; registers in order to achieve legacy support?<br>
-&gt; I didn&#39;t found any source code examples nor additional documentati=
-on<br>
-&gt; regarding those registers.<br>
-&gt;<br>
-&gt; any help would be most welcome.<br>
-<br>
-</div>Hi,<br>
-<br>
-in this case it looks like You unfortunately cannot use USB devices with<br=
->
-GRUB2 because GRUB2 does not support EHCI controllers yet.<br>
-<br>
-Short and simplified overview - to clarify some things/words/terms:<br>
-<br>
-- GRUB2 currently supports OHCI and UHCI USB controllers only (these<br>
-controllers support USB 1.1 devices only - &quot;low speed&quot; and &quot;=
-full<br>
-speed&quot;).<br>
-<br>
-- EHCI is another kind of USB controller than UHCI or OHCI - it supports<br=
->
-USB 2.0 devices only (&quot;high speed&quot;). Unfortunately, GRUB2 current=
-ly does<br>
-not have driver module for EHCI.<br>
-<br>
-- According to UHCI/OHCI/EHCI specification, &quot;legacy support&quot; mea=
-ns HW<br>
-emulation of USB mouse&amp;keyboard as PS/2 devices. I.e., USB mouse or<br>
-keyboard looks like connected via PS/2 port. It is useful for BIOS,<br>
-bootloaders and some other software (like old DOS) which does not have<br>
-its own USB support.<br>
-<br>
-- Some BIOSes (for example on my computer...) mean by &quot;legacy support&=
-quot;<br>
-also booting from USB. In this case is connected USB disk &quot;emulated&qu=
-ot; as<br>
-HD (or FD) by BIOS. Such kind of booting should work also with GRUB2 and<br=
->
-You don&#39;t need to use uhci/ohci module.<br>
-<br>
-- &quot;Legacy support&quot; DOES NOT (or, better, should not) mean support=
- of<br>
-USB1.1 devices, i.e., You cannot &quot;switch&quot; EHCI to UHCI (or OHCI) =
-via<br>
-&quot;legacy support&quot;. The only one possible way is to add EHCI suppor=
-t into<br>
-GRUB2 (new driver module).<br>
-<br>
-- USB 2.0 devices (USB disks etc.) are mostly backwards compatible, i.e.<br=
->
-they are working also when connected to OHCI/UHCI controllers.<br>
-<br>
-Regards<br>
-Ales<br>
-<div><div></div><div><br>
-&gt;<br>
-&gt; On Mon, Jul 5, 2010 at 8:14 PM, Ale=C5=A1 Nesrsta &lt;<a href=3D"mailt=
-o:starous@volny.cz" target=3D"_blank">starous@volny.cz</a>&gt; wrote:<br>
-&gt; =C2=A0 =C2=A0 =C2=A0 =C2=A0 &gt; On 07/02/2010 12:30 PM, jonatan perry=
- wrote:<br>
-&gt; =C2=A0 =C2=A0 =C2=A0 =C2=A0 &gt; &gt; Hi all,<br>
-&gt; =C2=A0 =C2=A0 =C2=A0 =C2=A0 &gt; &gt; I am using grub2 uhci.c usb driv=
-er for testing new<br>
-&gt; =C2=A0 =C2=A0 =C2=A0 =C2=A0 hardware, on some<br>
-&gt; =C2=A0 =C2=A0 =C2=A0 =C2=A0 &gt; &gt; occuisions the UHCI signature te=
-st fails (can be found on<br>
-&gt; =C2=A0 =C2=A0 =C2=A0 =C2=A0 the PCI<br>
-&gt; =C2=A0 =C2=A0 =C2=A0 =C2=A0 &gt; &gt; iteration routine), the driver t=
-hest if the controller<br>
-&gt; =C2=A0 =C2=A0 =C2=A0 =C2=A0 founded by PCI<br>
-&gt; =C2=A0 =C2=A0 =C2=A0 =C2=A0 &gt; &gt; has a signature as uhci should h=
-ave (0x0c0300), on some of<br>
-&gt; =C2=A0 =C2=A0 =C2=A0 =C2=A0 my new<br>
-&gt; =C2=A0 =C2=A0 =C2=A0 =C2=A0 &gt; &gt; hardwares the signature is as EH=
-CI (usb 2.0) means<br>
-&gt; =C2=A0 =C2=A0 =C2=A0 =C2=A0 0x0c0302, if i<br>
-&gt; =C2=A0 =C2=A0 =C2=A0 =C2=A0 &gt; &gt; change the signature that the dr=
-iver searches the rest of<br>
-&gt; =C2=A0 =C2=A0 =C2=A0 =C2=A0 the driver<br>
-&gt; =C2=A0 =C2=A0 =C2=A0 =C2=A0 &gt; &gt; fails, probably because i need t=
-o activate a legacy bit in<br>
-&gt; =C2=A0 =C2=A0 =C2=A0 =C2=A0 the<br>
-&gt; =C2=A0 =C2=A0 =C2=A0 =C2=A0 &gt; &gt; configuration register in the EH=
-CI Controller.<br>
-&gt; =C2=A0 =C2=A0 =C2=A0 =C2=A0 &gt; EHCI is never alone. It must always h=
-ave a companion<br>
-&gt; =C2=A0 =C2=A0 =C2=A0 =C2=A0 controller (UHCI or<br>
-&gt; =C2=A0 =C2=A0 =C2=A0 =C2=A0 &gt; OHCI). Also be sure to use either bzr=
- trunk or usb branch.<br>
-&gt;<br>
-&gt;<br>
-&gt; =C2=A0 =C2=A0 =C2=A0 =C2=A0 Note:<br>
-&gt; =C2=A0 =C2=A0 =C2=A0 =C2=A0 Unfortunately, according to specification,=
- EHCI can be<br>
-&gt; =C2=A0 =C2=A0 =C2=A0 =C2=A0 installed alone<br>
-&gt; =C2=A0 =C2=A0 =C2=A0 =C2=A0 (without companion UHCI or OHCI controller=
-(s)) but it is<br>
-&gt; =C2=A0 =C2=A0 =C2=A0 =C2=A0 probably very<br>
-&gt; =C2=A0 =C2=A0 =C2=A0 =C2=A0 rare computer HW configuration.<br>
-&gt; =C2=A0 =C2=A0 =C2=A0 =C2=A0 Try command &quot;lspci&quot; in Linux and=
- search for lines with &quot;USB<br>
-&gt; =C2=A0 =C2=A0 =C2=A0 =C2=A0 Controller&quot;<br>
-&gt; =C2=A0 =C2=A0 =C2=A0 =C2=A0 - if You will find EHCI only, You really h=
-ave &quot;EHCI only&quot;<br>
-&gt; =C2=A0 =C2=A0 =C2=A0 =C2=A0 computer.<br>
-&gt; =C2=A0 =C2=A0 =C2=A0 =C2=A0 But You can have some bad BIOS setting (Yo=
-u should enable USB<br>
-&gt; =C2=A0 =C2=A0 =C2=A0 =C2=A0 1.1<br>
-&gt; =C2=A0 =C2=A0 =C2=A0 =C2=A0 controller(s) in BIOS.).<br>
-&gt;<br>
-&gt;<br>
-&gt; =C2=A0 =C2=A0 =C2=A0 =C2=A0 &gt; &gt; i have searched EHCI Specs for l=
-egacy mode and could not<br>
-&gt; =C2=A0 =C2=A0 =C2=A0 =C2=A0 understand<br>
-&gt; =C2=A0 =C2=A0 =C2=A0 =C2=A0 &gt; &gt; how to configure legacy mode... =
-and i hope some of you guy<br>
-&gt; =C2=A0 =C2=A0 =C2=A0 =C2=A0 could help me.<br>
-&gt; =C2=A0 =C2=A0 =C2=A0 =C2=A0 &gt; &gt;<br>
-&gt; =C2=A0 =C2=A0 =C2=A0 =C2=A0 &gt; &gt; thanks!<br>
-&gt; =C2=A0 =C2=A0 =C2=A0 =C2=A0 &gt; &gt;<br>
-&gt; =C2=A0 =C2=A0 =C2=A0 =C2=A0 &gt; &gt;<br>
-&gt; =C2=A0 =C2=A0 =C2=A0 =C2=A0 &gt; &gt; ________________________________=
-_______________<br>
-&gt; =C2=A0 =C2=A0 =C2=A0 =C2=A0 &gt; &gt; Grub-devel mailing list<br>
-&gt; =C2=A0 =C2=A0 =C2=A0 =C2=A0 &gt; &gt; <a href=3D"mailto:Grub-devel@gnu=
-.org" target=3D"_blank">Grub-devel@gnu.org</a><br>
-&gt; =C2=A0 =C2=A0 =C2=A0 =C2=A0 &gt; &gt; <a href=3D"http://lists.gnu.org/=
-mailman/listinfo/grub-devel" target=3D"_blank">http://lists.gnu.org/mailman=
-/listinfo/grub-devel</a><br>
-&gt; =C2=A0 =C2=A0 =C2=A0 =C2=A0 &gt; &gt;<br>
-&gt; =C2=A0 =C2=A0 =C2=A0 =C2=A0 &gt;<br>
-&gt; =C2=A0 =C2=A0 =C2=A0 =C2=A0 &gt;<br>
-&gt; =C2=A0 =C2=A0 =C2=A0 =C2=A0 &gt; _____________________________________=
-__________<br>
-&gt; =C2=A0 =C2=A0 =C2=A0 =C2=A0 &gt; Grub-devel mailing list<br>
-&gt; =C2=A0 =C2=A0 =C2=A0 =C2=A0 &gt; <a href=3D"mailto:Grub-devel@gnu.org"=
- target=3D"_blank">Grub-devel@gnu.org</a><br>
-&gt; =C2=A0 =C2=A0 =C2=A0 =C2=A0 &gt; <a href=3D"http://lists.gnu.org/mailm=
-an/listinfo/grub-devel" target=3D"_blank">http://lists.gnu.org/mailman/list=
-info/grub-devel</a><br>
-&gt;<br>
-&gt;<br>
-&gt; =C2=A0 =C2=A0 =C2=A0 =C2=A0 __________________________________________=
-_____<br>
-&gt; =C2=A0 =C2=A0 =C2=A0 =C2=A0 Grub-devel mailing list<br>
-&gt; =C2=A0 =C2=A0 =C2=A0 =C2=A0 <a href=3D"mailto:Grub-devel@gnu.org" targ=
-et=3D"_blank">Grub-devel@gnu.org</a><br>
-&gt; =C2=A0 =C2=A0 =C2=A0 =C2=A0 <a href=3D"http://lists.gnu.org/mailman/li=
-stinfo/grub-devel" target=3D"_blank">http://lists.gnu.org/mailman/listinfo/=
-grub-devel</a><br>
-&gt;<br>
-&gt;<br>
-&gt;<br>
-&gt; _______________________________________________<br>
-&gt; Grub-devel mailing list<br>
-&gt; <a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu=
-.org</a><br>
-&gt; <a href=3D"http://lists.gnu.org/mailman/listinfo/grub-devel" target=3D=
-"_blank">http://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
-<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
-/a><br>
-<a href=3D"http://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bla=
-nk">http://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
-</div></div></blockquote></div><br></div></div></div>
-</blockquote></div><br></div>
-
---000e0ce0cda682da8a048b2f10fb--
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
