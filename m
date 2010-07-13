@@ -1,54 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OYSAe-0005IV-KD
-	for mharc-grub-devel@gnu.org; Mon, 12 Jul 2010 19:12:20 -0400
-Received: from [140.186.70.92] (port=46528 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OYSAc-0005H7-7I
-	for grub-devel@gnu.org; Mon, 12 Jul 2010 19:12:19 -0400
+	id 1OYTux-00048I-OH
+	for mharc-grub-devel@gnu.org; Mon, 12 Jul 2010 21:04:15 -0400
+Received: from [140.186.70.92] (port=35862 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OYTuu-000467-HA
+	for grub-devel@gnu.org; Mon, 12 Jul 2010 21:04:14 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1OYSAa-0000qG-Om
-	for grub-devel@gnu.org; Mon, 12 Jul 2010 19:12:18 -0400
-Received: from mail-bw0-f41.google.com ([209.85.214.41]:42558)
+	(envelope-from <cjwatson@ubuntu.com>) id 1OYTus-0004t7-Id
+	for grub-devel@gnu.org; Mon, 12 Jul 2010 21:04:12 -0400
+Received: from smarthost01.mail.zen.net.uk ([212.23.3.140]:41770)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1OYSAa-0000q9-J3
-	for grub-devel@gnu.org; Mon, 12 Jul 2010 19:12:16 -0400
-Received: by bwz9 with SMTP id 9so3388066bwz.0
-	for <grub-devel@gnu.org>; Mon, 12 Jul 2010 16:12:15 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:x-enigmail-version:content-type;
-	bh=5XGFuWTyYMwqgDiG34IBKW+046HqRZsWGXCb8zGxwQk=;
-	b=MgNnmS4yKOnEhI9fah6xkAg9UrxenTmBTq1rc7pANyP719VOsEwrgmNJ8Yf6Lj/ohS
-	QUXDWyI9tNkdJ2x5L7oWUeJzkm+lho0wUsLYzmXGFqwW1kN2IN45aBbZL6ZUrr/5fjtv
-	yhVTHd9rBgCcVW0eNADr4gspgIUmJJfsHcE4o=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=UKJQKJixNZskWDMVtse6ZwfAHz3ox6TIoKTak//ke7ARampssLLtHnoLWKO/FXtGeS
-	tC10L4sqEtxwzvdMnKF8nhERVPt+dHneWKnyS7nbyTgxxhqqPS3mUf1vwhptlK7mjxCj
-	N9wQcDJ8rXnXD6Ote0P8k1sNowE+Mk0KRvhVI=
-Received: by 10.204.134.156 with SMTP id j28mr11287152bkt.10.1278976335487;
-	Mon, 12 Jul 2010 16:12:15 -0700 (PDT)
-Received: from debian.bg45.phnet (vpn-global-dhcp1-64.ethz.ch [129.132.208.64])
-	by mx.google.com with ESMTPS id 24sm20668412bkr.19.2010.07.12.16.12.13
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Mon, 12 Jul 2010 16:12:14 -0700 (PDT)
-Message-ID: <4C3BA145.8020002@gmail.com>
-Date: Tue, 13 Jul 2010 01:12:05 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.1.10) Gecko/20100620 Icedove/3.0.5
-MIME-Version: 1.0
+	(envelope-from <cjwatson@ubuntu.com>) id 1OYTus-0004sm-8j
+	for grub-devel@gnu.org; Mon, 12 Jul 2010 21:04:10 -0400
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost01.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1OYTuo-0000SV-H4
+	for grub-devel@gnu.org; Tue, 13 Jul 2010 01:04:08 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) for grub-devel@gnu.org
+	id 1OYTui-0000Ef-00; Tue, 13 Jul 2010 02:04:00 +0100
+Date: Tue, 13 Jul 2010 02:04:00 +0100
+From: Colin Watson <cjwatson@ubuntu.com>
 To: grub-devel@gnu.org
-References: <87pqyzwmf5.wl%jir@sekiba.com>
-In-Reply-To: <87pqyzwmf5.wl%jir@sekiba.com>
-X-Enigmail-Version: 1.0.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig6CD1556243E3F3ECAAA3BF5D"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] fix calculation of 2nd superblock position.
+Message-ID: <20100713010400.GO21862@riva.ucam.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost01-IP: [82.69.40.219]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: [PATCH] Add GRUB_COUNT_* options
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,82 +41,200 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 12 Jul 2010 23:12:19 -0000
+X-List-Received-Date: Tue, 13 Jul 2010 01:04:14 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig6CD1556243E3F3ECAAA3BF5D
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+I quite often see requests for an equivalent for the 'howmany' option
+implemented in the update-grub script in Debian's GRUB Legacy packaging:
+emit only so many native kernels, so that you could say howmany=2 to
+avoid cluttering the menu with entries for more than two kernels even if
+you haven't got round to removing the older ones yet.  I don't know if
+I'd use this myself but it seems like a pretty reasonable request.
+Here's a patch to implement it, in what seemed fairly close to GRUB 2
+style.
 
-On 07/07/2010 01:39 PM, Jiro SEKIBA wrote:
-> Hi,
->
-> This patch fixes calculation of 2nd superblock position.
->
-> nilfs2 has two super blocks, the 1st one is at beginning of the partiti=
-on,
-> the 2nd one is the end of partition.  2nd one resides at last 4k block.=
+2010-07-13  Colin Watson  <cjwatson@ubuntu.com>
 
-> However when the partition size is not a multiple of 4k bytes, the
-> remainder will be ignored.
->
-> 2010-07-07  Jiro SEKIBA <jir@unicus.jp>
->
-> 	    * fs/nilfs2.c: fix macro NILFS_2ND_SUPER_BLOCK to calculate
-> 	      2nd superblock position from partition size.
->
->  =20
-Go ahead for trunk
-> =3D=3D=3D modified file 'fs/nilfs2.c'
-> --- fs/nilfs2.c	2010-05-31 18:49:42 +0000
-> +++ fs/nilfs2.c	2010-07-07 10:58:13 +0000
-> @@ -52,9 +52,9 @@
->  /* nilfs 1st super block posission from beginning of the partition
->     in 512 block size */
->  #define NILFS_1ST_SUPER_BLOCK	2
-> -/* nilfs 2nd super block posission from end of the partition
-> +/* nilfs 2nd super block posission from beginning of the partition
->     in 512 block size */
-> -#define NILFS_2ND_SUPER_BLOCK	8
-> +#define NILFS_2ND_SUPER_BLOCK(devsize)	(((devsize >> 3) - 1) << 3)
-> =20
->  struct grub_nilfs2_inode
->  {
-> @@ -729,7 +729,7 @@
->    if (partition_size !=3D GRUB_DISK_SIZE_UNKNOWN)
->      {
->        /* Read second super block. */
-> -      grub_disk_read (disk, partition_size - NILFS_2ND_SUPER_BLOCK, 0,=
+	* util/grub-mkconfig.in: Export GRUB_COUNT_HURD,
+	GRUB_COUNT_KFREEBSD, GRUB_COUNT_LINUX, GRUB_COUNT_NETBSD, and
+	GRUB_COUNT_XEN.
+	* util/grub.d/10_hurd.in: If GRUB_COUNT_HURD is set, only process
+	that many kernels.
+	* util/grub.d/10_kfreebsd.in: If GRUB_COUNT_KFREEBSD is set, only
+	process that many kernels.
+	* util/grub.d/10_linux.in: If GRUB_COUNT_LINUX is set, only process
+	that many kernels.
+	* util/grub.d/10_netbsd.in: If GRUB_COUNT_NETBSD is set, only
+	process that many kernels.
+	* util/grub.d/20_linux_xen.in: If GRUB_COUNT_XEN and/or
+	GRUB_COUNT_LINUX are set, only process that many hypervisors and
+	kernels respectively.
+	* docs/grub.texi (Simple configuration): Document GRUB_COUNT_HURD,
+	GRUB_COUNT_KFREEBSD, GRUB_COUNT_LINUX, GRUB_COUNT_NETBSD, and
+	GRUB_COUNT_XEN.
 
-> +      grub_disk_read (disk, NILFS_2ND_SUPER_BLOCK (partition_size), 0,=
+=== modified file 'docs/grub.texi'
+--- docs/grub.texi	2010-07-05 10:08:04 +0000
++++ docs/grub.texi	2010-07-13 00:51:11 +0000
+@@ -1064,6 +1064,24 @@ only to the default menu entry, after th
+ As @samp{GRUB_CMDLINE_LINUX} and @samp{GRUB_CMDLINE_LINUX_DEFAULT}, but for
+ NetBSD.
+ 
++@item GRUB_COUNT_HURD
++The number of Hurd kernels for which @command{grub-mkconfig} should generate
++menu entries.  Unset by default, meaning to generate menu entries for all
++kernels.  (This excludes menu entries generated by @command{os-prober} for
++other operating systems installed on the same system.)
++
++@item GRUB_COUNT_KFREEBSD
++As @samp{GRUB_COUNT_HURD}, but for FreeBSD kernels.
++
++@item GRUB_COUNT_LINUX
++As @samp{GRUB_COUNT_LINUX}, but for Linux kernels.
++
++@item GRUB_COUNT_NETBSD
++As @samp{GRUB_COUNT_HURD}, but for NetBSD kernels.
++
++@item GRUB_COUNT_XEN
++As @samp{GRUB_COUNT_HURD}, but for Xen hypervisors.
++
+ @item GRUB_DISABLE_LINUX_UUID
+ Normally, @command{grub-mkconfig} will generate menu entries that use
+ universally-unique identifiers (UUIDs) to identify the root filesystem to
 
->  		      sizeof (struct grub_nilfs2_super_block), &sb2);
->        /* Make sure if 2nd super block is valid.  */
->        valid[1] =3D grub_nilfs2_valid_sb (&sb2);
->
->
->  =20
+=== modified file 'util/grub-mkconfig.in'
+--- util/grub-mkconfig.in	2010-06-29 15:20:49 +0000
++++ util/grub-mkconfig.in	2010-07-13 00:39:38 +0000
+@@ -262,6 +262,11 @@ export GRUB_DEFAULT \
+   GRUB_CMDLINE_XEN_DEFAULT \
+   GRUB_CMDLINE_NETBSD \
+   GRUB_CMDLINE_NETBSD_DEFAULT \
++  GRUB_COUNT_HURD \
++  GRUB_COUNT_KFREEBSD \
++  GRUB_COUNT_LINUX \
++  GRUB_COUNT_NETBSD \
++  GRUB_COUNT_XEN \
+   GRUB_TERMINAL_INPUT \
+   GRUB_TERMINAL_OUTPUT \
+   GRUB_SERIAL_COMMAND \
 
+=== modified file 'util/grub.d/10_hurd.in'
+--- util/grub.d/10_hurd.in	2010-06-29 15:20:49 +0000
++++ util/grub.d/10_hurd.in	2010-07-13 00:45:55 +0000
+@@ -36,7 +36,14 @@ all_of_them=true
+ 
+ # FIXME: add l4 here?
+ kernel=
++count=0
+ for i in /boot/gnumach* ; do
++  if test "x${GRUB_COUNT_HURD}" != "x" && \
++     test "${count}" -ge "${GRUB_COUNT_HURD}"; then
++    break
++  fi
++  count="$((${count} + 1))"
++
+   if test -e $i ; then
+     basename=`basename $i`
+     dirname=`dirname $i`
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+=== modified file 'util/grub.d/10_kfreebsd.in'
+--- util/grub.d/10_kfreebsd.in	2010-06-29 15:20:49 +0000
++++ util/grub.d/10_kfreebsd.in	2010-07-13 00:43:14 +0000
+@@ -80,8 +80,15 @@ list=`for i in /boot/kfreebsd-* /boot/ke
+         if grub_file_is_not_garbage "$i" ; then echo -n "$i " ; fi
+       done`
+ prepare_boot_cache=
++count=0
+ 
+ while [ "x$list" != "x" ] ; do
++  if test "x${GRUB_COUNT_KFREEBSD}" != "x" && \
++     test "${count}" -ge "${GRUB_COUNT_KFREEBSD}"; then
++    break
++  fi
++  count="$((${count} + 1))"
++
+   kfreebsd=`version_find_latest $list`
+   echo "Found kernel of FreeBSD: $kfreebsd" >&2
+   basename=`basename $kfreebsd`
 
+=== modified file 'util/grub.d/10_linux.in'
+--- util/grub.d/10_linux.in	2010-07-02 11:32:05 +0000
++++ util/grub.d/10_linux.in	2010-07-13 00:43:37 +0000
+@@ -106,8 +106,15 @@ list=`for i in /boot/vmlinu[zx]-* /vmlin
+         if grub_file_is_not_garbage "$i" ; then echo -n "$i " ; fi
+       done`
+ prepare_boot_cache=
++count=0
+ 
+ while [ "x$list" != "x" ] ; do
++  if test "x${GRUB_COUNT_LINUX}" != "x" && \
++     test "${count}" -ge "${GRUB_COUNT_LINUX}"; then
++    break
++  fi
++  count="$((${count} + 1))"
++
+   linux=`version_find_latest $list`
+   echo "Found linux image: $linux" >&2
+   basename=`basename $linux`
 
+=== modified file 'util/grub.d/10_netbsd.in'
+--- util/grub.d/10_netbsd.in	2010-06-29 15:20:49 +0000
++++ util/grub.d/10_netbsd.in	2010-07-13 00:44:07 +0000
+@@ -63,6 +63,7 @@ netbsd_entry ()
+ }
+ 
+ prepare_boot_cache="$(prepare_grub_to_access_device ${GRUB_DEVICE} | sed -e 's,^,	,')"
++count=0
+ 
+ # We look for NetBSD kernels in / but not in subdirectories.  We simply
+ # pick all statically linked ELF executable files (or links) in / with a
+@@ -77,6 +78,12 @@ for k in $(ls -t /netbsd*) ; do
+     continue
+   fi
+ 
++  if test "x${GRUB_COUNT_NETBSD}" != "x" && \
++     test "${count}" -ge "${GRUB_COUNT_NETBSD}"; then
++    break
++  fi
++  count="$((${count} + 1))"
++
+   echo "Found NetBSD kernel: $k" >&2
+   netbsd_entry "knetbsd"   "$k" false "${GRUB_CMDLINE_NETBSD_DEFAULT}"
+   netbsd_entry "multiboot" "$k" false "${GRUB_CMDLINE_NETBSD_DEFAULT}"
 
---------------enig6CD1556243E3F3ECAAA3BF5D
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+=== modified file 'util/grub.d/20_linux_xen.in'
+--- util/grub.d/20_linux_xen.in	2010-06-29 15:20:49 +0000
++++ util/grub.d/20_linux_xen.in	2010-07-13 00:45:55 +0000
+@@ -95,15 +95,29 @@ xen_list=`for i in /boot/xen*; do
+         if grub_file_is_not_garbage "$i" ; then echo -n "$i " ; fi
+       done`
+ prepare_boot_cache=
++xen_count=0
+ 
+ while [ "x${xen_list}" != "x" ] ; do
++    if test "x${GRUB_COUNT_XEN}" != "x" && \
++       test "${xen_count}" -ge "${GRUB_COUNT_XEN}"; then
++      break
++    fi
++    xen_count="$((${xen_count} + 1))"
++
+     list="${linux_list}"
+     current_xen=`version_find_latest $xen_list`
+     xen_basename=`basename ${current_xen}`
+     xen_dirname=`dirname ${current_xen}`
+     rel_xen_dirname=`make_system_path_relative_to_its_root $xen_dirname`
+     xen_version=`echo $xen_basename | sed -e "s,.gz$,,g;s,^xen-,,g"`
++    linux_count=0
+     while [ "x$list" != "x" ] ; do
++	if test "x${GRUB_COUNT_LINUX}" != "x" && \
++	   test "${linux_count}" -ge "${GRUB_COUNT_LINUX}"; then
++	    break
++	fi
++	linux_count="$((${linux_count} + 1))"
++
+ 	linux=`version_find_latest $list`
+ 	echo "Found linux image: $linux" >&2
+ 	basename=`basename $linux`
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iF4EAREKAAYFAkw7oUUACgkQNak7dOguQgkE0wD7BF2EIzFJ/tWGSZr3jWr3i4s8
-bbS9S2vgrJIBgPa4tfQA/jMx3YyFR9B/bKOQdKqw88vCGBC7h9Y69LyC/EoD6tKs
-=f4GV
------END PGP SIGNATURE-----
-
---------------enig6CD1556243E3F3ECAAA3BF5D--
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
