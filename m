@@ -1,34 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OYTux-00048I-OH
-	for mharc-grub-devel@gnu.org; Mon, 12 Jul 2010 21:04:15 -0400
-Received: from [140.186.70.92] (port=35862 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OYTuu-000467-HA
-	for grub-devel@gnu.org; Mon, 12 Jul 2010 21:04:14 -0400
+	id 1OYU2h-0007VI-Nc
+	for mharc-grub-devel@gnu.org; Mon, 12 Jul 2010 21:12:15 -0400
+Received: from [140.186.70.92] (port=38683 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OYU2e-0007Sw-VN
+	for grub-devel@gnu.org; Mon, 12 Jul 2010 21:12:14 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <cjwatson@ubuntu.com>) id 1OYTus-0004t7-Id
-	for grub-devel@gnu.org; Mon, 12 Jul 2010 21:04:12 -0400
-Received: from smarthost01.mail.zen.net.uk ([212.23.3.140]:41770)
+	(envelope-from <cjwatson@ubuntu.com>) id 1OYU2d-0005h4-L8
+	for grub-devel@gnu.org; Mon, 12 Jul 2010 21:12:12 -0400
+Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:59196)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <cjwatson@ubuntu.com>) id 1OYTus-0004sm-8j
-	for grub-devel@gnu.org; Mon, 12 Jul 2010 21:04:10 -0400
+	(envelope-from <cjwatson@ubuntu.com>) id 1OYU2d-0005gx-Gq
+	for grub-devel@gnu.org; Mon, 12 Jul 2010 21:12:11 -0400
 Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost01.mail.zen.net.uk with esmtp (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>) id 1OYTuo-0000SV-H4
-	for grub-devel@gnu.org; Tue, 13 Jul 2010 01:04:08 +0000
+	by smarthost03.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>)
+	id 1OYU2a-0005ai-IZ; Tue, 13 Jul 2010 01:12:09 +0000
 Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
-	(Debian)) for grub-devel@gnu.org
-	id 1OYTui-0000Ef-00; Tue, 13 Jul 2010 02:04:00 +0100
-Date: Tue, 13 Jul 2010 02:04:00 +0100
+	(Debian)) id 1OYU2V-0000HI-00; Tue, 13 Jul 2010 02:12:03 +0100
+Date: Tue, 13 Jul 2010 02:12:03 +0100
 From: Colin Watson <cjwatson@ubuntu.com>
 To: grub-devel@gnu.org
-Message-ID: <20100713010400.GO21862@riva.ucam.org>
+Message-ID: <20100713011203.GA1008@riva.ucam.org>
+References: <20100202200622.28744.65677.reportbug@tux64.internal.ucko.debian.net>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
+In-Reply-To: <20100202200622.28744.65677.reportbug@tux64.internal.ucko.debian.net>
 User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Originating-Smarthost01-IP: [82.69.40.219]
+X-Originating-Smarthost03-IP: [82.69.40.219]
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: [PATCH] Add GRUB_COUNT_* options
+Cc: "Aaron M. Ucko" <ucko@debian.org>, 568160-forwarded@bugs.debian.org
+Subject: Re: grub-common: wrongly sorts 2.6.32-trunk ahead of 2.6.32-1
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -41,199 +43,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 13 Jul 2010 01:04:14 -0000
+X-List-Received-Date: Tue, 13 Jul 2010 01:12:14 -0000
 
-I quite often see requests for an equivalent for the 'howmany' option
-implemented in the update-grub script in Debian's GRUB Legacy packaging:
-emit only so many native kernels, so that you could say howmany=2 to
-avoid cluttering the menu with entries for more than two kernels even if
-you haven't got round to removing the older ones yet.  I don't know if
-I'd use this myself but it seems like a pretty reasonable request.
-Here's a patch to implement it, in what seemed fairly close to GRUB 2
-style.
+On Tue, Feb 02, 2010 at 03:06:22PM -0500, Aaron M. Ucko wrote:
+> In the rush to make official 2.6.32 kernel packages available in
+> Debian, the maintainers initially used image names of the form
+> vmlinuz-2.6.32-trunk-FLAVOR to indicate that they hadn't yet reached a
+> final -1 ABI.  They now have, but grub's version comparison function
+> incorrectly treats the older -trunk packages as newer.  (I'm not sure
+> why the maintainers chose -trunk rather than -0 or ~trunk, but what's
+> done is done.)
+> 
+> The good news is that the relevant shell function (version_test_gt
+> from grub-mkconfig_lib) already has a provision for sorting some
+> suffixes early, so I propose simply adjusting it to do the same for
+> -trunk:
+> 
+> --- /usr/lib/grub/grub-mkconfig_lib	2010-01-28 11:05:49.000000000 -0500
+> +++ /home/amu/tmp/grub-mkconfig_lib	2010-02-02 14:38:27.000000000 -0500
+> @@ -163,8 +163,9 @@
+>  
+>  version_test_gt ()
+>  {
+> -  local a=`echo $1 | sed -e "s/[^-]*-//;s/[._-]\(pre\|rc\|test\|git\|old\)/~\1/g"`
+> -  local b=`echo $2 | sed -e "s/[^-]*-//;s/[._-]\(pre\|rc\|test\|git\|old\)/~\1/g"`
+> +  local sedexp="s/[^-]*-//;s/[._-]\(pre\|rc\|test\|git\|old\|trunk\)/~\1/g"
+> +  local a=`echo $1 | sed -e "$sedexp"`
+> +  local b=`echo $2 | sed -e "$sedexp"`
+>    local cmp=gt
+>    if [ "x$b" = "x" ] ; then
+>      return 0
+> 
+> Could you please do so?
 
-2010-07-13  Colin Watson  <cjwatson@ubuntu.com>
-
-	* util/grub-mkconfig.in: Export GRUB_COUNT_HURD,
-	GRUB_COUNT_KFREEBSD, GRUB_COUNT_LINUX, GRUB_COUNT_NETBSD, and
-	GRUB_COUNT_XEN.
-	* util/grub.d/10_hurd.in: If GRUB_COUNT_HURD is set, only process
-	that many kernels.
-	* util/grub.d/10_kfreebsd.in: If GRUB_COUNT_KFREEBSD is set, only
-	process that many kernels.
-	* util/grub.d/10_linux.in: If GRUB_COUNT_LINUX is set, only process
-	that many kernels.
-	* util/grub.d/10_netbsd.in: If GRUB_COUNT_NETBSD is set, only
-	process that many kernels.
-	* util/grub.d/20_linux_xen.in: If GRUB_COUNT_XEN and/or
-	GRUB_COUNT_LINUX are set, only process that many hypervisors and
-	kernels respectively.
-	* docs/grub.texi (Simple configuration): Document GRUB_COUNT_HURD,
-	GRUB_COUNT_KFREEBSD, GRUB_COUNT_LINUX, GRUB_COUNT_NETBSD, and
-	GRUB_COUNT_XEN.
-
-=== modified file 'docs/grub.texi'
---- docs/grub.texi	2010-07-05 10:08:04 +0000
-+++ docs/grub.texi	2010-07-13 00:51:11 +0000
-@@ -1064,6 +1064,24 @@ only to the default menu entry, after th
- As @samp{GRUB_CMDLINE_LINUX} and @samp{GRUB_CMDLINE_LINUX_DEFAULT}, but for
- NetBSD.
- 
-+@item GRUB_COUNT_HURD
-+The number of Hurd kernels for which @command{grub-mkconfig} should generate
-+menu entries.  Unset by default, meaning to generate menu entries for all
-+kernels.  (This excludes menu entries generated by @command{os-prober} for
-+other operating systems installed on the same system.)
-+
-+@item GRUB_COUNT_KFREEBSD
-+As @samp{GRUB_COUNT_HURD}, but for FreeBSD kernels.
-+
-+@item GRUB_COUNT_LINUX
-+As @samp{GRUB_COUNT_LINUX}, but for Linux kernels.
-+
-+@item GRUB_COUNT_NETBSD
-+As @samp{GRUB_COUNT_HURD}, but for NetBSD kernels.
-+
-+@item GRUB_COUNT_XEN
-+As @samp{GRUB_COUNT_HURD}, but for Xen hypervisors.
-+
- @item GRUB_DISABLE_LINUX_UUID
- Normally, @command{grub-mkconfig} will generate menu entries that use
- universally-unique identifiers (UUIDs) to identify the root filesystem to
-
-=== modified file 'util/grub-mkconfig.in'
---- util/grub-mkconfig.in	2010-06-29 15:20:49 +0000
-+++ util/grub-mkconfig.in	2010-07-13 00:39:38 +0000
-@@ -262,6 +262,11 @@ export GRUB_DEFAULT \
-   GRUB_CMDLINE_XEN_DEFAULT \
-   GRUB_CMDLINE_NETBSD \
-   GRUB_CMDLINE_NETBSD_DEFAULT \
-+  GRUB_COUNT_HURD \
-+  GRUB_COUNT_KFREEBSD \
-+  GRUB_COUNT_LINUX \
-+  GRUB_COUNT_NETBSD \
-+  GRUB_COUNT_XEN \
-   GRUB_TERMINAL_INPUT \
-   GRUB_TERMINAL_OUTPUT \
-   GRUB_SERIAL_COMMAND \
-
-=== modified file 'util/grub.d/10_hurd.in'
---- util/grub.d/10_hurd.in	2010-06-29 15:20:49 +0000
-+++ util/grub.d/10_hurd.in	2010-07-13 00:45:55 +0000
-@@ -36,7 +36,14 @@ all_of_them=true
- 
- # FIXME: add l4 here?
- kernel=
-+count=0
- for i in /boot/gnumach* ; do
-+  if test "x${GRUB_COUNT_HURD}" != "x" && \
-+     test "${count}" -ge "${GRUB_COUNT_HURD}"; then
-+    break
-+  fi
-+  count="$((${count} + 1))"
-+
-   if test -e $i ; then
-     basename=`basename $i`
-     dirname=`dirname $i`
-
-=== modified file 'util/grub.d/10_kfreebsd.in'
---- util/grub.d/10_kfreebsd.in	2010-06-29 15:20:49 +0000
-+++ util/grub.d/10_kfreebsd.in	2010-07-13 00:43:14 +0000
-@@ -80,8 +80,15 @@ list=`for i in /boot/kfreebsd-* /boot/ke
-         if grub_file_is_not_garbage "$i" ; then echo -n "$i " ; fi
-       done`
- prepare_boot_cache=
-+count=0
- 
- while [ "x$list" != "x" ] ; do
-+  if test "x${GRUB_COUNT_KFREEBSD}" != "x" && \
-+     test "${count}" -ge "${GRUB_COUNT_KFREEBSD}"; then
-+    break
-+  fi
-+  count="$((${count} + 1))"
-+
-   kfreebsd=`version_find_latest $list`
-   echo "Found kernel of FreeBSD: $kfreebsd" >&2
-   basename=`basename $kfreebsd`
-
-=== modified file 'util/grub.d/10_linux.in'
---- util/grub.d/10_linux.in	2010-07-02 11:32:05 +0000
-+++ util/grub.d/10_linux.in	2010-07-13 00:43:37 +0000
-@@ -106,8 +106,15 @@ list=`for i in /boot/vmlinu[zx]-* /vmlin
-         if grub_file_is_not_garbage "$i" ; then echo -n "$i " ; fi
-       done`
- prepare_boot_cache=
-+count=0
- 
- while [ "x$list" != "x" ] ; do
-+  if test "x${GRUB_COUNT_LINUX}" != "x" && \
-+     test "${count}" -ge "${GRUB_COUNT_LINUX}"; then
-+    break
-+  fi
-+  count="$((${count} + 1))"
-+
-   linux=`version_find_latest $list`
-   echo "Found linux image: $linux" >&2
-   basename=`basename $linux`
-
-=== modified file 'util/grub.d/10_netbsd.in'
---- util/grub.d/10_netbsd.in	2010-06-29 15:20:49 +0000
-+++ util/grub.d/10_netbsd.in	2010-07-13 00:44:07 +0000
-@@ -63,6 +63,7 @@ netbsd_entry ()
- }
- 
- prepare_boot_cache="$(prepare_grub_to_access_device ${GRUB_DEVICE} | sed -e 's,^,	,')"
-+count=0
- 
- # We look for NetBSD kernels in / but not in subdirectories.  We simply
- # pick all statically linked ELF executable files (or links) in / with a
-@@ -77,6 +78,12 @@ for k in $(ls -t /netbsd*) ; do
-     continue
-   fi
- 
-+  if test "x${GRUB_COUNT_NETBSD}" != "x" && \
-+     test "${count}" -ge "${GRUB_COUNT_NETBSD}"; then
-+    break
-+  fi
-+  count="$((${count} + 1))"
-+
-   echo "Found NetBSD kernel: $k" >&2
-   netbsd_entry "knetbsd"   "$k" false "${GRUB_CMDLINE_NETBSD_DEFAULT}"
-   netbsd_entry "multiboot" "$k" false "${GRUB_CMDLINE_NETBSD_DEFAULT}"
-
-=== modified file 'util/grub.d/20_linux_xen.in'
---- util/grub.d/20_linux_xen.in	2010-06-29 15:20:49 +0000
-+++ util/grub.d/20_linux_xen.in	2010-07-13 00:45:55 +0000
-@@ -95,15 +95,29 @@ xen_list=`for i in /boot/xen*; do
-         if grub_file_is_not_garbage "$i" ; then echo -n "$i " ; fi
-       done`
- prepare_boot_cache=
-+xen_count=0
- 
- while [ "x${xen_list}" != "x" ] ; do
-+    if test "x${GRUB_COUNT_XEN}" != "x" && \
-+       test "${xen_count}" -ge "${GRUB_COUNT_XEN}"; then
-+      break
-+    fi
-+    xen_count="$((${xen_count} + 1))"
-+
-     list="${linux_list}"
-     current_xen=`version_find_latest $xen_list`
-     xen_basename=`basename ${current_xen}`
-     xen_dirname=`dirname ${current_xen}`
-     rel_xen_dirname=`make_system_path_relative_to_its_root $xen_dirname`
-     xen_version=`echo $xen_basename | sed -e "s,.gz$,,g;s,^xen-,,g"`
-+    linux_count=0
-     while [ "x$list" != "x" ] ; do
-+	if test "x${GRUB_COUNT_LINUX}" != "x" && \
-+	   test "${linux_count}" -ge "${GRUB_COUNT_LINUX}"; then
-+	    break
-+	fi
-+	linux_count="$((${linux_count} + 1))"
-+
- 	linux=`version_find_latest $list`
- 	echo "Found linux image: $linux" >&2
- 	basename=`basename $linux`
+This patch looks reasonable to me (although sorry that I'm late in
+paying attention to it).  grub-devel, any objections?
 
 -- 
 Colin Watson                                       [cjwatson@ubuntu.com]
