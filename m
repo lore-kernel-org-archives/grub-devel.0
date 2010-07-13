@@ -1,37 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OYU4P-0008Is-UH
-	for mharc-grub-devel@gnu.org; Mon, 12 Jul 2010 21:14:01 -0400
-Received: from [140.186.70.92] (port=33562 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OYU4M-0008GC-Lk
-	for grub-devel@gnu.org; Mon, 12 Jul 2010 21:13:59 -0400
+	id 1OYUmC-0007OT-C4
+	for mharc-grub-devel@gnu.org; Mon, 12 Jul 2010 21:59:16 -0400
+Received: from [140.186.70.92] (port=55968 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OYUm9-0007Nh-Ja
+	for grub-devel@gnu.org; Mon, 12 Jul 2010 21:59:14 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <cjwatson@ubuntu.com>) id 1OYU4L-0005rt-Ki
-	for grub-devel@gnu.org; Mon, 12 Jul 2010 21:13:58 -0400
-Received: from smarthost02.mail.zen.net.uk ([212.23.3.141]:50612)
-	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <cjwatson@ubuntu.com>) id 1OYU4L-0005rm-F4
-	for grub-devel@gnu.org; Mon, 12 Jul 2010 21:13:57 -0400
-Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost02.mail.zen.net.uk with esmtp (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>)
-	id 1OYU4J-0002eJ-Tf; Tue, 13 Jul 2010 01:13:56 +0000
-Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
-	(Debian)) id 1OYU4I-0000Hn-00; Tue, 13 Jul 2010 02:13:54 +0100
-Date: Tue, 13 Jul 2010 02:13:53 +0100
-From: Colin Watson <cjwatson@ubuntu.com>
-To: grub-devel@gnu.org
-Message-ID: <20100713011353.GA1088@riva.ucam.org>
-References: <20100202200622.28744.65677.reportbug@tux64.internal.ucko.debian.net>
-	<20100713011203.GA1008@riva.ucam.org>
+	(envelope-from <jason_michael_butler@yahoo.com>) id 1OYUm7-0002aS-Pa
+	for grub-devel@gnu.org; Mon, 12 Jul 2010 21:59:13 -0400
+Received: from web57411.mail.re1.yahoo.com ([66.196.100.63]:47643)
+	by eggs.gnu.org with smtp (Exim 4.69)
+	(envelope-from <jason_michael_butler@yahoo.com>) id 1OYUm7-0002aF-MJ
+	for grub-devel@gnu.org; Mon, 12 Jul 2010 21:59:11 -0400
+Received: (qmail 36910 invoked by uid 60001); 13 Jul 2010 01:59:10 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s1024;
+	t=1278986350; bh=njCSozVUQJPp5N5oYXatpGaL/jxZctWaoYnmcUt0PYM=;
+	h=Message-ID:X-YMail-OSG:Received:X-Mailer:Date:From:Subject:To:In-Reply-To:MIME-Version:Content-Type;
+	b=Bx+ETUKIZzfhKPW2WbqFmQ4CSX/hEX1T3udGe97Tib4eWV7zT5UpLYwiKvv6MZOpO3yG0QFIxd7JZ50yMYKN2q5Y2skSKQLjKEdgV6Cl0NZFbEQcVNtjJ3AQVYDNWvqqXPL2bkSXMG8wv0pl44yFXzlsvq8QfdpveUrtSUWwXTU=
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.com;
+	h=Message-ID:X-YMail-OSG:Received:X-Mailer:Date:From:Subject:To:In-Reply-To:MIME-Version:Content-Type;
+	b=WACYkZ8XpwzDbj7OqcjmpeYuRRoLE/C1a1ivlwscPpyKz1l8wHp3sHHb18yT2TYC628EHBQ4K9VHpobhzCvARHK72zF3btegqQ+7n6NX20C6CHbXkDycpBeBeP1RIPHpt8EQOL92PtNykVe0lUsyv84YuzDCcBnjR6z8CYgxI+Y=;
+Message-ID: <868802.35222.qm@web57411.mail.re1.yahoo.com>
+X-YMail-OSG: b1cstt4VM1kzLC13hpf5OkW5VmCh2TRUNT96vepsmT5U6n3
+	7i7TseHGcuK151i6saZW3jSlFXNWEwYPArkIKQ0FHV.18KO7JAd5bQ54C3_e
+	IgOHDAphR38fcFy4i07SvOBe8DVmhN8ZFXN0oEE_zOIrEg_ZdtLw3TP7qJXX
+	fN5YaUozxv7suRE3g2G1idRmN69IAQ.jS8lOgil0xs2xlAdI6gXEwSLVB8SZ
+	SDPkqCqYSINaLKdfjp9qlDGa4HLITwCbwaFsO22DA4LdGtbnkjzGaVndo0Fr
+	wqzmVI56TEaW_v4Y_Lw--
+Received: from [206.248.156.194] by web57411.mail.re1.yahoo.com via HTTP;
+	Mon, 12 Jul 2010 18:59:10 PDT
+X-Mailer: YahooMailClassic/11.2.4 YahooMailWebService/0.8.104.276605
+Date: Mon, 12 Jul 2010 18:59:10 -0700 (PDT)
+From: Jason Butler <jason_michael_butler@yahoo.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+In-Reply-To: <20100713011353.GA1088@riva.ucam.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20100713011203.GA1008@riva.ucam.org>
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Originating-Smarthost02-IP: [82.69.40.219]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-Cc: "Aaron M. Ucko" <ucko@debian.org>, 568160-forwarded@bugs.debian.org
-Subject: Re: grub-common: wrongly sorts 2.6.32-trunk ahead of 2.6.32-1
+X-detected-operating-system: by eggs.gnu.org: FreeBSD 6.x (1)
+Subject: configure --help message for grub-emu
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,36 +49,10 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 13 Jul 2010 01:14:00 -0000
+X-List-Received-Date: Tue, 13 Jul 2010 01:59:14 -0000
 
-On Tue, Jul 13, 2010 at 02:12:03AM +0100, Colin Watson wrote:
-> On Tue, Feb 02, 2010 at 03:06:22PM -0500, Aaron M. Ucko wrote:
-> > --- /usr/lib/grub/grub-mkconfig_lib	2010-01-28 11:05:49.000000000 -0500
-> > +++ /home/amu/tmp/grub-mkconfig_lib	2010-02-02 14:38:27.000000000 -0500
-> > @@ -163,8 +163,9 @@
-> >  
-> >  version_test_gt ()
-> >  {
-> > -  local a=`echo $1 | sed -e "s/[^-]*-//;s/[._-]\(pre\|rc\|test\|git\|old\)/~\1/g"`
-> > -  local b=`echo $2 | sed -e "s/[^-]*-//;s/[._-]\(pre\|rc\|test\|git\|old\)/~\1/g"`
-> > +  local sedexp="s/[^-]*-//;s/[._-]\(pre\|rc\|test\|git\|old\|trunk\)/~\1/g"
-> > +  local a=`echo $1 | sed -e "$sedexp"`
-> > +  local b=`echo $2 | sed -e "$sedexp"`
-> >    local cmp=gt
-> >    if [ "x$b" = "x" ] ; then
-> >      return 0
-> > 
-> > Could you please do so?
-> 
-> This patch looks reasonable to me (although sorry that I'm late in
-> paying attention to it).  grub-devel, any objections?
+I want to alter the configure script so the --help prints the instructions for building grub-emu. I saw it was asked a couple times in #grub where to get it. I think this means altering the configure.ac file but some open source projects generate configure.ac from a script. Is configure.ac the correct file to alter?
+ 
 
-Err, please disregard this.  Apparently the \(pre\|rc\|test\|git\|old\)
-stuff was already a Debian-specific patch (I guess it is a bit too much
-hardcoded magic for upstream, really).
 
-Sorry for the noise,
-
--- 
-Colin Watson                                       [cjwatson@ubuntu.com]
 
