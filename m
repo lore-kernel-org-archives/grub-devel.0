@@ -1,53 +1,56 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OYydd-0001JV-G4
-	for mharc-grub-devel@gnu.org; Wed, 14 Jul 2010 05:52:25 -0400
-Received: from [140.186.70.92] (port=44993 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OYydY-0001HU-L1
-	for grub-devel@gnu.org; Wed, 14 Jul 2010 05:52:23 -0400
+	id 1OZ13X-0001BO-EN
+	for mharc-grub-devel@gnu.org; Wed, 14 Jul 2010 08:27:19 -0400
+Received: from [140.186.70.92] (port=48133 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OZ13U-00019x-Fb
+	for grub-devel@gnu.org; Wed, 14 Jul 2010 08:27:17 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <gregoire.sutre@gmail.com>) id 1OYydT-0003Pd-Qt
-	for grub-devel@gnu.org; Wed, 14 Jul 2010 05:52:20 -0400
-Received: from mail-ww0-f49.google.com ([74.125.82.49]:49955)
+	(envelope-from <phcoder@gmail.com>) id 1OZ13S-000567-RP
+	for grub-devel@gnu.org; Wed, 14 Jul 2010 08:27:16 -0400
+Received: from mail-bw0-f41.google.com ([209.85.214.41]:55162)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <gregoire.sutre@gmail.com>) id 1OYydT-0003PU-MB
-	for grub-devel@gnu.org; Wed, 14 Jul 2010 05:52:15 -0400
-Received: by wwe15 with SMTP id 15so451558wwe.30
-	for <grub-devel@gnu.org>; Wed, 14 Jul 2010 02:52:14 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1OZ13S-00055n-KK
+	for grub-devel@gnu.org; Wed, 14 Jul 2010 08:27:14 -0400
+Received: by bwz9 with SMTP id 9so4735438bwz.0
+	for <grub-devel@gnu.org>; Wed, 14 Jul 2010 05:27:13 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from
 	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=O9F9B7q3+JsUFUflY9jBK/SfwZXlYEpAa6dHAeLrOvk=;
-	b=WAmHcHyWnqpmy5tWxX3Sa4iq2LJ/yy6CIUBsoTMdbzbmqtX8AiUYZ4FpUB7CyJ4e85
-	T4ArNoN+NEBEAvLWjjNtn/5qUkqGIiv01pLx+mYAgDGMCqZZX00+Gg0aRykrUp0seepj
-	0CjhZcjDxT/sWddI0RzMPJTzq4oAnBcZ4f+So=
+	:x-enigmail-version:content-type;
+	bh=Q6tQXsS0uq5yOFL1lQ4TS4HyiHvIV0Wj/4eOTSTvUFc=;
+	b=V3LXS8LlKHydlK7geHfprCurnOhn9WUK8K6NWowgxYWo3k2oobhi4nuW7vnbEAjOj9
+	TQUZPU6DwV9KW3585iYH9l1fVVk4mtHRrzczkF/Rokj9x19vfS6J6mi9lG0xGPNESj7d
+	TrSLkxx0y124hMgs0Nhrzo7JvmLsdsMyen77g=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=MWuRUb41IYG8M+BsT1QRxPmm3zd4gKfujf/ThWpWynj5h67HwWLieOTRFgQqUblu37
-	Ie3z+mKiF3Gue77mznqP08cPzMSMX4OWhYtJ1how5td3+lSNekWhuaA+s+8qkx83UfC1
-	U62Hs4zvobqqK2vZVpccXs01Lom0ZGbIpGOG8=
-Received: by 10.227.157.198 with SMTP id c6mr6845113wbx.144.1279100642546;
-	Wed, 14 Jul 2010 02:44:02 -0700 (PDT)
-Received: from [192.168.1.50] (c2433-1-88-160-112-182.fbx.proxad.net
-	[88.160.112.182])
-	by mx.google.com with ESMTPS id a1sm46460679wbb.20.2010.07.14.02.44.00
+	:in-reply-to:x-enigmail-version:content-type;
+	b=EIhWik8nRbJUHwvkt+8OehFFKbXvrIZO+UBNdWKWgINTdZDOSHo+LQOHtI60n+XAS0
+	y7AIimqSF0ZG0UT0xKPwAKt3Ric9AStl6IxHYZi22u/F74vMY/2zlU7rvlhh/7cWOBU+
+	J48x/H2I4QrwTPtl5zglOeb1oHnq8KI9j06Hs=
+Received: by 10.204.72.209 with SMTP id n17mr4237299bkj.52.1279110432163;
+	Wed, 14 Jul 2010 05:27:12 -0700 (PDT)
+Received: from debian.bg45.phnet (vpn-global-dhcp3-168.ethz.ch
+	[129.132.210.168])
+	by mx.google.com with ESMTPS id y27sm32457886bkw.14.2010.07.14.05.27.10
 	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Wed, 14 Jul 2010 02:44:01 -0700 (PDT)
-Message-ID: <4C3D86DF.1010006@gmail.com>
-Date: Wed, 14 Jul 2010 11:43:59 +0200
-From: =?UTF-8?B?R3LDqWdvaXJlIFN1dHJl?= <gregoire.sutre@gmail.com>
+	Wed, 14 Jul 2010 05:27:11 -0700 (PDT)
+Message-ID: <4C3DAD15.5030700@gmail.com>
+Date: Wed, 14 Jul 2010 14:27:01 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
 	rv:1.9.1.10) Gecko/20100620 Icedove/3.0.5
 MIME-Version: 1.0
 To: grub-devel@gnu.org
-References: <4BFF1337.3020100@gmail.com>	<4C040166.3030502@gmail.com>	<4C33A65A.7090005@gmail.com>	<4C351BB9.9020802@gmail.com>	<4C36FFAA.5000100@gmail.com>
-	<4C3C377C.70602@gmail.com>
-In-Reply-To: <4C3C377C.70602@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+References: <20100713054523.GC10155@kryten> <4C3C3018.3080508@gmail.com>
+	<20100713101242.GA15491@kryten>
+In-Reply-To: <20100713101242.GA15491@kryten>
+X-Enigmail-Version: 1.0.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enigDEF999264AFF59A64E4770F2"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [Patch] Discard incorrect nested partitions (fixes #29956)
+Subject: Re: [PATCH] Fix for relocatable PowerPC kernels
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,20 +63,104 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 14 Jul 2010 09:52:23 -0000
+X-List-Received-Date: Wed, 14 Jul 2010 12:27:17 -0000
 
-On 07/13/2010 11:53 AM, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enigDEF999264AFF59A64E4770F2
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-> I mean that the files we need are below the limit but some parts of
-> partition are above the limit. It will work the current boot but will
-> break in the future.
+On 07/13/2010 12:12 PM, Anton Blanchard wrote:
+> Hi,
+>
+>  =20
+>> Is building as ET_DYN supported upstream? We previously had reports of=
 
-I see.
+>> building system of some distros to be plainly borked and usualy the
+>> distro fixed their building system pretty fast. If upstream supports
+>> ET_DYN, then this patch is accepted with no further questions. But if
+>> it's a borked building system it may have subtle bugs and allowing it
+>> would probably just suppress an early symptom of other problems.
+>>    =20
+> This is supported upstream on a number of architectures, for example
+> the PowerPC configuration option is:
+>
+>  =20
+Then I'm ok with your patch but I'm on wacky connection and don't want
+to risk a stale lock (unfortunately bzr-ssh isn't supported on
+savannah). Could someone with good access commit it?
+> config RELOCATABLE
+>         bool "Build a relocatable kernel"
+>         help
+>           This builds a kernel image that is capable of running anywher=
+e
+>           in the RMA (real memory area) at any 16k-aligned base address=
+=2E
+>           The kernel is linked as a position-independent executable (PI=
+E)
+>           and contains dynamic relocations which are processed early
+>           in the bootup process.
+>
+>           One use is for the kexec on panic case where the recovery ker=
+nel
+>           must live at a different physical address than the primary
+>           kernel.
+>
+> Regards,
+> Anton
+>
+>  =20
+>>> 2010-07-13  Anton Blanchard  <anton@samba.org>
+>>>
+>>> 	* loader/powerpc/ieee1275/linux.c (grub_cmd_linux): Do not reject
+>>> 	ET_DYN files.
+>>>
+>>> Index: grub/loader/powerpc/ieee1275/linux.c
+>>> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+>>> --- grub.orig/loader/powerpc/ieee1275/linux.c	2010-07-11 12:05:16.443=
+242734 +1000
+>>> +++ grub/loader/powerpc/ieee1275/linux.c	2010-07-12 14:56:20.30199106=
+5 +1000
+>>> @@ -220,7 +220,7 @@ grub_cmd_linux (grub_command_t cmd __att
+>>>    if (! elf)
+>>>      goto out;
+>>> =20
+>>> -  if (elf->ehdr.ehdr32.e_type !=3D ET_EXEC)
+>>> +  if (elf->ehdr.ehdr32.e_type !=3D ET_EXEC && elf->ehdr.ehdr32.e_typ=
+e !=3D ET_DYN)
+>>>      {
+>>>        grub_error (GRUB_ERR_UNKNOWN_OS,
+>>>  		  "this ELF file is not of the right type");
+>>>      =20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
+>  =20
 
 
-> Go ahead for trunk.
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
 
-Thanks, I committed the patch.
 
-Grégoire
+
+--------------enigDEF999264AFF59A64E4770F2
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.10 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+
+iF4EAREKAAYFAkw9rRUACgkQNak7dOguQgnsmgEApqdFVaeRyLPWNchlqrf3+z1V
+7ddtignx484kwk/LYwUBAIP4hAMDpOJBoizZi2hR6pYswiYVUkoM8+bbEYciaBLc
+=rOwI
+-----END PGP SIGNATURE-----
+
+--------------enigDEF999264AFF59A64E4770F2--
 
