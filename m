@@ -1,40 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Oa5ev-0003od-M6
-	for mharc-grub-devel@gnu.org; Sat, 17 Jul 2010 07:34:21 -0400
-Received: from [140.186.70.92] (port=42780 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Oa5es-0003nT-4L
-	for grub-devel@gnu.org; Sat, 17 Jul 2010 07:34:19 -0400
+	id 1Oa5j5-0004DJ-8o
+	for mharc-grub-devel@gnu.org; Sat, 17 Jul 2010 07:38:39 -0400
+Received: from [140.186.70.92] (port=42694 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Oa5j0-0004CB-VH
+	for grub-devel@gnu.org; Sat, 17 Jul 2010 07:38:37 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1Oa5en-0005sR-7K
-	for grub-devel@gnu.org; Sat, 17 Jul 2010 07:34:17 -0400
-Received: from mail-bw0-f41.google.com ([209.85.214.41]:57954)
+	(envelope-from <phcoder@gmail.com>) id 1Oa5iz-0006Xd-Jg
+	for grub-devel@gnu.org; Sat, 17 Jul 2010 07:38:34 -0400
+Received: from mail-bw0-f41.google.com ([209.85.214.41]:45561)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1Oa5en-0005sL-1Z
-	for grub-devel@gnu.org; Sat, 17 Jul 2010 07:34:13 -0400
-Received: by bwz9 with SMTP id 9so2064184bwz.0
-	for <grub-devel@gnu.org>; Sat, 17 Jul 2010 04:34:11 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1Oa5iz-0006XQ-7Z
+	for grub-devel@gnu.org; Sat, 17 Jul 2010 07:38:33 -0400
+Received: by bwz9 with SMTP id 9so2065483bwz.0
+	for <grub-devel@gnu.org>; Sat, 17 Jul 2010 04:38:32 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from
 	:user-agent:mime-version:to:subject:references:in-reply-to
 	:x-enigmail-version:content-type;
-	bh=MkZrNxXl2tiavdhpdhD3lRG1Oi3bkgO0ML+DegcXEeU=;
-	b=Mo6zCejvvBmUJG58D+bSCzM0s1YGRQRuS6C2EkWLaWceuTU1j1jdK2EK3GEvEd5MN5
-	ZjvrwtE1IXVMNDDA1YEBf9cZOEjty5ErebwnESCYWSWcvexLh9Xb1OjrsIJWNXA0HtZh
-	lz+NIAzEpTsTAqJnXTRhdvl1myj/CVSeP2YJ8=
+	bh=9K1m/Z0swg6PMYebdoXBnCr7s2DtcxVQ3DPbDoCMeeQ=;
+	b=mrb2/sPqEY0/C4B1QsAK4Te2YPFmw3MQAYeft2aBz7NF2EmTGQbQHmqsR1JWG3kuX6
+	THVAvHKJDelgZrLtE76yyBN2XVjCK4o1iSgenkU2hVUIP3IOunJc18OLXq8iHmI3EIsX
+	79RDqHJUFQSfpoPNoUb3ds0WcjgKXBpUVBZ1o=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:x-enigmail-version:content-type;
-	b=C2uVivyfRnMfvq+BT7AecTNOklPuegABQVx7S1LEDMHBS8v8lkDyt7EqM1/fug8V3X
-	11LE0rsg3GfYqqR+ky4QZzEM4ASzBKio9ELWhyZcgXwcu4ONzRREltO7uuAaIpkAhFU6
-	qEW+ytCGCNycgIfuuDAEaF5fL7CJcY1RlZhBQ=
-Received: by 10.204.178.146 with SMTP id bm18mr1865324bkb.99.1279366451833;
-	Sat, 17 Jul 2010 04:34:11 -0700 (PDT)
+	b=xGmKmfaPXQrO+B+p2kbJJcsadIRxADLSvyvtpvfAGicM/CuRq3T4NkeO2r1mgXwhvO
+	l+E2YBVtDpKT+G0nkKv5IYGp+TmxKrzL9BvQ9HmRytuU00RWsYlzGwWi+Shzf/4xhrMX
+	TATrMKLzdTlzUoIWl9rK9p5+rk0AhByALeC1Y=
+Received: by 10.204.131.132 with SMTP id x4mr1874243bks.50.1279366712330;
+	Sat, 17 Jul 2010 04:38:32 -0700 (PDT)
 Received: from debian.bg45.phnet ([81.62.122.32])
-	by mx.google.com with ESMTPS id a9sm15487454bky.23.2010.07.17.04.34.09
+	by mx.google.com with ESMTPS id x19sm15512051bkv.21.2010.07.17.04.38.31
 	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Sat, 17 Jul 2010 04:34:10 -0700 (PDT)
-Message-ID: <4C419529.5020600@gmail.com>
-Date: Sat, 17 Jul 2010 13:34:01 +0200
+	Sat, 17 Jul 2010 04:38:31 -0700 (PDT)
+Message-ID: <4C419636.6080306@gmail.com>
+Date: Sat, 17 Jul 2010 13:38:30 +0200
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
@@ -43,13 +43,12 @@ MIME-Version: 1.0
 To: grub-devel@gnu.org
 References: <1277025716.4952.4.camel@pracovna>
 	<4C28D186.5040406@gmail.com>	<1278349907.4721.18.camel@pracovna>
-	<4C3271CD.2010205@gmail.com>	<1278457590.14675.35.camel@pracovna>
-	<1278623502.4717.49.camel@pracovna>
-In-Reply-To: <1278623502.4717.49.camel@pracovna>
+	<4C3271CD.2010205@gmail.com> <1278457590.14675.35.camel@pracovna>
+In-Reply-To: <1278457590.14675.35.camel@pracovna>
 X-Enigmail-Version: 1.0.1
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="------------enig08645D960ED40DBBA7C846E7"
+	boundary="------------enig41160123DA48A11EE707ED0D"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: [Patch] USB hot-plugging support - usb branch
 X-BeenThere: grub-devel@gnu.org
@@ -64,68 +63,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 17 Jul 2010 11:34:19 -0000
+X-List-Received-Date: Sat, 17 Jul 2010 11:38:37 -0000
 
 This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig08645D960ED40DBBA7C846E7
+--------------enig41160123DA48A11EE707ED0D
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On 07/08/2010 11:11 PM, Ale=C5=A1 Nesrsta wrote:
+On 07/07/2010 01:06 AM, Ale=C5=A1 Nesrsta wrote:
 > Hi,
 >
-> attached new patch includes improved hot-plug support.
-> It is also committed into usb branch (rev. 2428).
-> It should work now on UHCI, OHCI and also on non-root hubs.
+> I little bit changed "hot-plugging" support added into "usb" branch by
+> Vladimir - see included patch. For the first look it maybe works on
+> UHCI, I did not test it on OHCI yet...
 >
-> Could somebody test it ?
+> Basic info to this patch:
 >  =20
-Successfully tested on Yeeloong and merged into trunk.
-> (New plugged device should be accessible after "ls" command.
-> Disconnected devices remain listed but they are not working.)
->
->
-> Changed files:
-> bus/usb/ohci.c
-> bus/usb/uhci.c
-> bus/usb/usb.c
-> bus/usb/usbhub.c
-> include/grub/usb.h
-> include/grub/usbtrans.h
->
->
-> To do:
->
-> - hot-plugging on OHCI is limited because of limited number of
-> "statically" allocated EDs:
->   -- number of EDs could be increased in ohci.c
->   -- de-allocation of EDs should be added in ohci.c
+
+> 2.
+> I am not using original comparing of "hub->speed[i]" and "speed" to
+> detect connection status change (but I left the "hub" structure in code=
+,
+> it can be maybe useful in future). I am using built-in functions of
+> OHCI/UHCI controllers (available via root hub port register) which
+> should be more reliable and are more systematic and closed to
+> specifications.
 >
 >  =20
-You can have at most 255 devices on one controller. The easiest way is
-to allocate enough EDs for 255 devices
-> - when device disconnect is detected on some port, related USB device
-> structures should be de-allocated
->   -- if disconnected device is hub, it is necessary to de-allocate also=
-
-> all devices possibly connected to this hub.
->   -- to have chance to do it, it is necessary to implement some
-> structures to know which USB device is connected to which port of which=
-
-> UHCI/OHCI device and non-root hub
->   -- to avoid problem in disk cache or somewhere else, it will be maybe=
-
-> better to keep de-allocated device numbers not usable in future even if=
-
-> related device is disconnected (i.e. if device "usb0" is disconnected,
-> no newly connected device can be named as "usb0". "ls" command should
-> not display disconnected devices.)
+I thought of this at first too but haven't found such register on UHCI
+and so decided to do it the same way on all systems. Since you've found
+the needed register on UHCI I agree with your approach.
+> 3.
+> There is missing handling of disconnected devices. For this we will nee=
+d
+> to know on which port which device is attached - it is currently not
+> known
+But it can be easily stored in usbdevice structure.
+>  - and we need to know it "recursively" because devices can be
+> connected indirectly via non-root hubs.
+> On this part I probably will not work in near future (currently I have
+> no simple and suitable idea how to do it).
 >
->  =20
-Agreed.
 > Regards
 > Ales
->
 >  =20
 >
 >
@@ -142,7 +122,7 @@ Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
 
---------------enig08645D960ED40DBBA7C846E7
+--------------enig41160123DA48A11EE707ED0D
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -151,10 +131,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.10 (GNU/Linux)
 Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-iF4EAREKAAYFAkxBlSkACgkQNak7dOguQgmA+AD/YSWI2Gik93PnBv0LAi753eT/
-DH6QLiur/bv1Kqh225kA/jhnB9zGxsm6mZV5dqaXb6Lt5rZhCIPDolGDAhKtEKW7
-=i+r/
+iF4EAREKAAYFAkxBljYACgkQNak7dOguQglTUQEAjJXYK1xKqSscCj2/sPQarNaw
+6I9I7MYb5xuNXgqM0+gBAK0gKVNRbWHXb1WcSZXUTRiAS8Rgd1SiKaAXqWOLIbIb
+=5+Ig
 -----END PGP SIGNATURE-----
 
---------------enig08645D960ED40DBBA7C846E7--
+--------------enig41160123DA48A11EE707ED0D--
 
