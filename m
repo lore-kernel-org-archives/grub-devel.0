@@ -1,55 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OZjbe-0006zt-T7
-	for mharc-grub-devel@gnu.org; Fri, 16 Jul 2010 08:01:31 -0400
-Received: from [140.186.70.92] (port=48036 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OZjbb-0006y2-8o
-	for grub-devel@gnu.org; Fri, 16 Jul 2010 08:01:28 -0400
+	id 1OZvPW-00057w-Ga
+	for mharc-grub-devel@gnu.org; Fri, 16 Jul 2010 20:37:46 -0400
+Received: from [140.186.70.92] (port=57721 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OZvPT-00056h-3Z
+	for grub-devel@gnu.org; Fri, 16 Jul 2010 20:37:44 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1OZjbZ-0006b7-GH
-	for grub-devel@gnu.org; Fri, 16 Jul 2010 08:01:26 -0400
-Received: from mail-bw0-f41.google.com ([209.85.214.41]:49891)
+	(envelope-from <vojta@math.berkeley.edu>) id 1OZvPR-0000ve-QP
+	for grub-devel@gnu.org; Fri, 16 Jul 2010 20:37:42 -0400
+Received: from panda.math.berkeley.edu ([128.32.213.171]:35838)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1OZjbZ-0006aw-AF
-	for grub-devel@gnu.org; Fri, 16 Jul 2010 08:01:25 -0400
-Received: by bwz9 with SMTP id 9so1504180bwz.0
-	for <grub-devel@gnu.org>; Fri, 16 Jul 2010 05:01:24 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:x-enigmail-version:content-type;
-	bh=MUeUK4T2iaAa+MvLDz0CH1xhXyqkzXn3xjmVa8WFY08=;
-	b=TuBPyoym6ufpJ1sP9QX237rJG3nYkkK3iMEK/GU8cESC58CXATcsdw1DQ2qqUHdXd7
-	tOQgCajczLBW6KoPSkBjMBspzhL3B+YHYa3cgv93A1MSot/0fKLSj5J0dA5sYl7RqXTH
-	obgdyxmhEqi0Jeu8mdJ8DkUhpx5dir4Aokl9M=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=ZNqZmBDoxN/6ccMIziD7EEhWEoJ02rhzFUDVHhXrgGTC9pqetNHtoTN2NSui4yXNtB
-	w8mWrY8qQpH6FfsDAA4t6Wcjo3Mnk/zH3+mUYAmSxifRX8YGhgvs4SZs3lFD7q6KSGFX
-	lMg3J7r/qWVmoCA28C5VfGl8iC5C/zatjnSXg=
-Received: by 10.204.163.70 with SMTP id z6mr892981bkx.29.1279281683311;
-	Fri, 16 Jul 2010 05:01:23 -0700 (PDT)
-Received: from debian.bg45.phnet (113-120.203-62.cust.bluewin.ch
-	[62.203.120.113])
-	by mx.google.com with ESMTPS id a11sm10697580bkc.0.2010.07.16.05.01.18
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Fri, 16 Jul 2010 05:01:21 -0700 (PDT)
-Message-ID: <4C404A04.8030109@gmail.com>
-Date: Fri, 16 Jul 2010 14:01:08 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.1.10) Gecko/20100620 Icedove/3.0.5
-MIME-Version: 1.0
-To: grub-devel@gnu.org
-References: <20100520173554.GA21862@riva.ucam.org>
-In-Reply-To: <20100520173554.GA21862@riva.ucam.org>
-X-Enigmail-Version: 1.0.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig43D85FC3A0C76F8687A1C0F1"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Converting Ubuntu CDs to GRUB
+	(envelope-from <vojta@math.berkeley.edu>) id 1OZvPR-0000uW-Dv
+	for grub-devel@gnu.org; Fri, 16 Jul 2010 20:37:41 -0400
+Received: from tashkent.math.berkeley.edu (tashkent.Math.Berkeley.EDU
+	[169.229.58.215])
+	by panda.math.berkeley.edu (8.13.8/8.13.8) with ESMTP id o6H0bcwa009467;
+	Fri, 16 Jul 2010 17:37:38 -0700
+Received: (from vojta@localhost)
+	by tashkent.math.berkeley.edu (8.13.8+Sun/8.13.8/Submit) id
+	o6H0bctr015753; Fri, 16 Jul 2010 17:37:38 -0700 (PDT)
+Date: Fri, 16 Jul 2010 17:37:38 -0700
+From: Paul Vojta <vojta@math.berkeley.edu>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Message-ID: <20100717003738.GA15694@math.berkeley.edu>
+References: <4BF92009.2030803@gmail.com>
+	<20100620045258.GA1083@math.berkeley.edu>
+	<4C285D14.9040808@gmail.com>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <4C285D14.9040808@gmail.com>
+User-Agent: Mutt/1.4.2.1i
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: Vendor power-on button
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -62,122 +44,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 16 Jul 2010 12:01:29 -0000
+X-List-Received-Date: Sat, 17 Jul 2010 00:37:44 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig43D85FC3A0C76F8687A1C0F1
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+On Mon, Jun 28, 2010 at 10:28:04AM +0200, Vladimir '?-coder/phcoder' Serbinenko wrote:
+> On 06/20/2010 06:52 AM, Paul Vojta wrote:
+> > On Sun, May 23, 2010 at 02:31:05PM +0200, Vladimir '??-coder/phcoder' Serbinenko wrote:
+> >   
+> >> Hello, all. I've just merged vendor power-on button support into
+> >> mainline. Here is extract from manual:
+> >>     
+> > [snip]
+> >
+> >   
+> >> If you have a laptop which has a similar feature could you figure your
+> >> address and contribute?
+> >>     
+> > I have a Dell XPS M1330, and GRUB_BUTTON_CMOS_ADDRESS=85:3 works also for me.
+> >
+> > However, I do have one question.
+> >
+> > I have it set up now to boot directly into Linux when I use the main power-on
+> > button, and I use the auxiliary button to get a boot menu, defaulting
+> > to Windows.  But when I boot Windows using that button, it starts up
+> > a MediaDirect setup screen (in addition to regular Windows).  Would it be
+> > possible to (optionally) clear the vendor power-on button bit in the
+> > cmos before booting?
+> >   
+> Please try the attached patch. And add:
+> GRUB_BUTTON_CMOS_CLEAN=yes
 
-On 05/20/2010 07:35 PM, Colin Watson wrote:
-> I would like to convert Ubuntu CDs to boot using GRUB for Ubuntu 10.10.=
+That didn't help (and, noticing a typo in your patch, neither did adding
+GRUB_BUTTON_CMOS_CLEAN=prettyplease).
 
->
->  =20
-I'll gladly support this in any way I can.
-> This is a bit ambitious.  We're currently using ISOLINUX with SuSE's
-> gfxboot extensions, and extensive theming to offer various custom menus=
-=2E
-> A number of the facilities we depend on there aren't yet present in
-> gfxmenu, and while I can probably get away without all of them I don't
-> think I'll be able to strip it all the way down to the point of a singl=
-e
-> boot menu.
->
-> Nevertheless, I think this is worth pursuing for various reasons: we're=
+I don't know how Windows decides to start up Media Direct, but I think the
+best way to solve my problem is to replace the file MDirect.exe with
+something innocuous.
 
-> probably going to need to use GRUB to support EFI-based machines anyway=
-;
-> maintaining gfxboot-theme-ubuntu is really no fun at all; and I'd like
-> to see GRUB get to the point where it can handle these requirements
-> easily.  Judging from the images on the front page of
-> http://grub.gibibit.com/, I gather that this was at least considered as=
+Anyway, thanks for trying.
 
-> a goal for gfxmenu!
->
-> I've written up a brief description of our needs here:
->
->   https://wiki.ubuntu.com/FoundationsTeam/Specs/MaverickCDBoot
->
-> I think that the extensions we'd need in gfxmenu amount to:
->
->   * Supplementary menu support, with menus bound to keys
->  =20
-As we discussed on IRC probably the best way to support it is to have
-active and selectable buttonson the bottom of the screen which have a
---hotkey.
-Buttons left and right can be reassign to whatever makes sense for
-graphical menu.
-Since up and down keys are shared between text and graphical menu one
-should order the entries in such a way that navigating up and down also
-make sense in gfxmenu.
-For implementing separate selectable entries (buttons) you need to add
-support for vertical menu and to have the ability to hide/show classes
-at separate menu. E.g.
-
-vertical-list
-{
-    class =3D "buttons,help"
-    ...
-}
-
-list
-{
-   class =3D "remaining"
-   ...
-}
-
-"remaining" is a magic word which means "everything not matching
-anything else".
->    * Either scrolling menus or grid menus, preferably grid
->  =20
-I'm ok with both of them.
->   * The ability to bind functions to menus to process selections
->  =20
-What do you mean? We execute the code in menuentry body on enter. Or do
-you mean anything else?
->   * Checkbox widgets
->  =20
-I think it should be sth like in grub.cfg
-
-checkbox "Safe mode" {
-   set safe=3D1
-}
-
-Then it will be rendered ncurses-like in text and with a checkbox in
-gfxmenu.
-> Needless to say I'm willing to take on the bulk of the work here, but
-> I'm very new to gfxmenu and I would greatly appreciate review from thos=
-e
-> who've spent more time thinking about it and hacking on it.  In
-> particular, I'd appreciate thoughts on how this kind of thing might bes=
-t
-> be represented in extensions to the theme format.
->
-> Thanks,
->
->  =20
-
-
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
-
-
-
---------------enig43D85FC3A0C76F8687A1C0F1
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iF4EAREKAAYFAkxASgkACgkQNak7dOguQgme/QD9Eav8kAkzshhcjTlnpbavOCIO
-Qvl/dZvtK2VFTt8t4lQA/23ORHPqOzYEYU4e8ds+miyXZ4vNLft3je8YRR7FDP2X
-=6CyZ
------END PGP SIGNATURE-----
-
---------------enig43D85FC3A0C76F8687A1C0F1--
+--Paul Vojta, vojta@math.berkeley.edu
 
