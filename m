@@ -1,56 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Oa5j5-0004DJ-8o
-	for mharc-grub-devel@gnu.org; Sat, 17 Jul 2010 07:38:39 -0400
-Received: from [140.186.70.92] (port=42694 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Oa5j0-0004CB-VH
-	for grub-devel@gnu.org; Sat, 17 Jul 2010 07:38:37 -0400
+	id 1OaPV5-0003rs-Ou
+	for mharc-grub-devel@gnu.org; Sun, 18 Jul 2010 04:45:31 -0400
+Received: from [140.186.70.92] (port=36948 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OaPV2-0003ri-Tl
+	for grub-devel@gnu.org; Sun, 18 Jul 2010 04:45:29 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1Oa5iz-0006Xd-Jg
-	for grub-devel@gnu.org; Sat, 17 Jul 2010 07:38:34 -0400
-Received: from mail-bw0-f41.google.com ([209.85.214.41]:45561)
+	(envelope-from <james.dutton@gmail.com>) id 1OaPV1-0004aI-Ph
+	for grub-devel@gnu.org; Sun, 18 Jul 2010 04:45:28 -0400
+Received: from mail-fx0-f41.google.com ([209.85.161.41]:37562)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1Oa5iz-0006XQ-7Z
-	for grub-devel@gnu.org; Sat, 17 Jul 2010 07:38:33 -0400
-Received: by bwz9 with SMTP id 9so2065483bwz.0
-	for <grub-devel@gnu.org>; Sat, 17 Jul 2010 04:38:32 -0700 (PDT)
+	(envelope-from <james.dutton@gmail.com>) id 1OaPV1-0004a7-LP
+	for grub-devel@gnu.org; Sun, 18 Jul 2010 04:45:27 -0400
+Received: by fxm20 with SMTP id 20so1899497fxm.0
+	for <grub-devel@gnu.org>; Sun, 18 Jul 2010 01:45:26 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:x-enigmail-version:content-type;
-	bh=9K1m/Z0swg6PMYebdoXBnCr7s2DtcxVQ3DPbDoCMeeQ=;
-	b=mrb2/sPqEY0/C4B1QsAK4Te2YPFmw3MQAYeft2aBz7NF2EmTGQbQHmqsR1JWG3kuX6
-	THVAvHKJDelgZrLtE76yyBN2XVjCK4o1iSgenkU2hVUIP3IOunJc18OLXq8iHmI3EIsX
-	79RDqHJUFQSfpoPNoUb3ds0WcjgKXBpUVBZ1o=
+	h=domainkey-signature:mime-version:received:received:date:message-id
+	:subject:from:to:content-type;
+	bh=KlS5+0POa5ABHFMBVEHaePVWLKYwZJoBqPaJq8PrvvE=;
+	b=qdDNcvHaDp2/AHQBrE3I1sgyTgho3i5M8lc3V8CeZU+qG4FEqC7ojwiPByRBB/YgGD
+	opOulRj5Us+U+FAAnOwptkUsiSDHEbX2XwBG+jH0px/GuDKIyhw7W5etwzlGmiD16jxJ
+	eZNdDLeSx+xFgAkoerpKmqZ3Ym36AbLGwqho4=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=xGmKmfaPXQrO+B+p2kbJJcsadIRxADLSvyvtpvfAGicM/CuRq3T4NkeO2r1mgXwhvO
-	l+E2YBVtDpKT+G0nkKv5IYGp+TmxKrzL9BvQ9HmRytuU00RWsYlzGwWi+Shzf/4xhrMX
-	TATrMKLzdTlzUoIWl9rK9p5+rk0AhByALeC1Y=
-Received: by 10.204.131.132 with SMTP id x4mr1874243bks.50.1279366712330;
-	Sat, 17 Jul 2010 04:38:32 -0700 (PDT)
-Received: from debian.bg45.phnet ([81.62.122.32])
-	by mx.google.com with ESMTPS id x19sm15512051bkv.21.2010.07.17.04.38.31
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Sat, 17 Jul 2010 04:38:31 -0700 (PDT)
-Message-ID: <4C419636.6080306@gmail.com>
-Date: Sat, 17 Jul 2010 13:38:30 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.1.10) Gecko/20100620 Icedove/3.0.5
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	b=EXkSpY+7s8cmIbjuolNEM04qNrM5jcEmf0VMrE8w5ZRj+pAjqpytQqzzz2zMdeLox7
+	Lo4yC/xDxxHB8dHbIhHE3Rl5M5GrYyIwGAgq/L/ngkoHzpRfEQyIV4E/3ibD9Pd8nNdt
+	eyVA+1+cgznwOZMbwO+Z8aKfBdBn883RbfZlY=
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-References: <1277025716.4952.4.camel@pracovna>
-	<4C28D186.5040406@gmail.com>	<1278349907.4721.18.camel@pracovna>
-	<4C3271CD.2010205@gmail.com> <1278457590.14675.35.camel@pracovna>
-In-Reply-To: <1278457590.14675.35.camel@pracovna>
-X-Enigmail-Version: 1.0.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig41160123DA48A11EE707ED0D"
+Received: by 10.239.191.132 with SMTP id b4mr216925hbi.58.1279442724691; Sun, 
+	18 Jul 2010 01:45:24 -0700 (PDT)
+Received: by 10.239.144.131 with HTTP; Sun, 18 Jul 2010 01:45:24 -0700 (PDT)
+Date: Sun, 18 Jul 2010 09:45:24 +0100
+Message-ID: <AANLkTim9k8JPgeFy9HQ9wkReHkk6aE6oAbmb_zkpc2ZI@mail.gmail.com>
+From: James Courtier-Dutton <james.dutton@gmail.com>
+To: grub-devel <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [Patch] USB hot-plugging support - usb branch
+Subject: Encrypted boot partition
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -63,78 +48,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 17 Jul 2010 11:38:37 -0000
+X-List-Received-Date: Sun, 18 Jul 2010 08:45:30 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig41160123DA48A11EE707ED0D
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Hi,
 
-On 07/07/2010 01:06 AM, Ale=C5=A1 Nesrsta wrote:
-> Hi,
->
-> I little bit changed "hot-plugging" support added into "usb" branch by
-> Vladimir - see included patch. For the first look it maybe works on
-> UHCI, I did not test it on OHCI yet...
->
-> Basic info to this patch:
->  =20
+Is there any encryption support in grub?
 
-> 2.
-> I am not using original comparing of "hub->speed[i]" and "speed" to
-> detect connection status change (but I left the "hub" structure in code=
-,
-> it can be maybe useful in future). I am using built-in functions of
-> OHCI/UHCI controllers (available via root hub port register) which
-> should be more reliable and are more systematic and closed to
-> specifications.
->
->  =20
-I thought of this at first too but haven't found such register on UHCI
-and so decided to do it the same way on all systems. Since you've found
-the needed register on UHCI I agree with your approach.
-> 3.
-> There is missing handling of disconnected devices. For this we will nee=
-d
-> to know on which port which device is attached - it is currently not
-> known
-But it can be easily stored in usbdevice structure.
->  - and we need to know it "recursively" because devices can be
-> connected indirectly via non-root hubs.
-> On this part I probably will not work in near future (currently I have
-> no simple and suitable idea how to do it).
->
-> Regards
-> Ales
->  =20
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->  =20
+I would like to encrypt the boot partition, and let someone type the
+password into the grub boot screens.
+So, one would then get:
+1) Switch PC on.
+2) Type in password
+3) Grub Boot menu.
 
+The reason to encrypt the boot partition is to make tampering more difficult.
+One then only has to do integrity assurance on the small grub loader
+up until the grub boot menu.
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+I know that one method to reach this integrity is to use a read-only
+USB boot memory stick that contains grub and the Linux kernel images,
+then only needing the "root" partition to be encrypted.
+Boot times are quicker if it can read the kernel/initrd images from
+the HD instead of the USB memory stick.
+This would also have the advantage that a single usb boot memory stick
+could then be able to boot different machines, that might have
+different kernels, using the same usb stick.
 
+The usb stick is used to provide the integrity assurance on the small
+grub loader in the following scenario.
+1) User keeps USB stick at all times. The USB stick is set to read
+only, so cannot be tampered with easily.
+2) Laptop may be left un-attended when powered off.
+3) User returns to laptop, and uses USB stick to boot it.
 
+Summary:
+Permit grub boot menu to be in LUKS encrypted partition.
 
---------------enig41160123DA48A11EE707ED0D
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+Kind Regards
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iF4EAREKAAYFAkxBljYACgkQNak7dOguQglTUQEAjJXYK1xKqSscCj2/sPQarNaw
-6I9I7MYb5xuNXgqM0+gBAK0gKVNRbWHXb1WcSZXUTRiAS8Rgd1SiKaAXqWOLIbIb
-=5+Ig
------END PGP SIGNATURE-----
-
---------------enig41160123DA48A11EE707ED0D--
+James
 
