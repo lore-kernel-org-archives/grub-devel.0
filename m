@@ -1,41 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OaPV5-0003rs-Ou
-	for mharc-grub-devel@gnu.org; Sun, 18 Jul 2010 04:45:31 -0400
-Received: from [140.186.70.92] (port=36948 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OaPV2-0003ri-Tl
-	for grub-devel@gnu.org; Sun, 18 Jul 2010 04:45:29 -0400
+	id 1OaQIq-0001H1-CB
+	for mharc-grub-devel@gnu.org; Sun, 18 Jul 2010 05:36:56 -0400
+Received: from [140.186.70.92] (port=55437 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OaQIn-0001Gp-6P
+	for grub-devel@gnu.org; Sun, 18 Jul 2010 05:36:54 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <james.dutton@gmail.com>) id 1OaPV1-0004aI-Ph
-	for grub-devel@gnu.org; Sun, 18 Jul 2010 04:45:28 -0400
-Received: from mail-fx0-f41.google.com ([209.85.161.41]:37562)
+	(envelope-from <thomas@duboucher.eu>) id 1OaQIl-0002Lj-L0
+	for grub-devel@gnu.org; Sun, 18 Jul 2010 05:36:53 -0400
+Received: from smtp21.services.sfr.fr ([93.17.128.2]:35987)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <james.dutton@gmail.com>) id 1OaPV1-0004a7-LP
-	for grub-devel@gnu.org; Sun, 18 Jul 2010 04:45:27 -0400
-Received: by fxm20 with SMTP id 20so1899497fxm.0
-	for <grub-devel@gnu.org>; Sun, 18 Jul 2010 01:45:26 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:received:date:message-id
-	:subject:from:to:content-type;
-	bh=KlS5+0POa5ABHFMBVEHaePVWLKYwZJoBqPaJq8PrvvE=;
-	b=qdDNcvHaDp2/AHQBrE3I1sgyTgho3i5M8lc3V8CeZU+qG4FEqC7ojwiPByRBB/YgGD
-	opOulRj5Us+U+FAAnOwptkUsiSDHEbX2XwBG+jH0px/GuDKIyhw7W5etwzlGmiD16jxJ
-	eZNdDLeSx+xFgAkoerpKmqZ3Ym36AbLGwqho4=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:date:message-id:subject:from:to:content-type;
-	b=EXkSpY+7s8cmIbjuolNEM04qNrM5jcEmf0VMrE8w5ZRj+pAjqpytQqzzz2zMdeLox7
-	Lo4yC/xDxxHB8dHbIhHE3Rl5M5GrYyIwGAgq/L/ngkoHzpRfEQyIV4E/3ibD9Pd8nNdt
-	eyVA+1+cgznwOZMbwO+Z8aKfBdBn883RbfZlY=
+	(envelope-from <thomas@duboucher.eu>) id 1OaQIl-0002Lf-Gh
+	for grub-devel@gnu.org; Sun, 18 Jul 2010 05:36:51 -0400
+Received: from filter.sfr.fr (localhost [127.0.0.1])
+	by msfrf2108.sfr.fr (SMTP Server) with ESMTP id 4FFB1700009A
+	for <grub-devel@gnu.org>; Sun, 18 Jul 2010 11:36:49 +0200 (CEST)
+Received: from [192.168.0.4] (227.241.93-79.rev.gaoland.net [79.93.241.227])
+	by msfrf2108.sfr.fr (SMTP Server) with ESMTP id 2497B7000099
+	for <grub-devel@gnu.org>; Sun, 18 Jul 2010 11:36:48 +0200 (CEST)
+X-SFR-UUID: 20100718093649149.2497B7000099@msfrf2108.sfr.fr
+Message-ID: <4C42CB2D.1080003@duboucher.eu>
+Date: Sun, 18 Jul 2010 11:36:45 +0200
+From: Duboucher Thomas <thomas@duboucher.eu>
+User-Agent: Mozilla/5.0 (Windows; U; Windows NT 6.1; fr;
+	rv:1.9.1.10) Gecko/20100512 Thunderbird/3.0.5
 MIME-Version: 1.0
-Received: by 10.239.191.132 with SMTP id b4mr216925hbi.58.1279442724691; Sun, 
-	18 Jul 2010 01:45:24 -0700 (PDT)
-Received: by 10.239.144.131 with HTTP; Sun, 18 Jul 2010 01:45:24 -0700 (PDT)
-Date: Sun, 18 Jul 2010 09:45:24 +0100
-Message-ID: <AANLkTim9k8JPgeFy9HQ9wkReHkk6aE6oAbmb_zkpc2ZI@mail.gmail.com>
-From: James Courtier-Dutton <james.dutton@gmail.com>
-To: grub-devel <grub-devel@gnu.org>
+To: grub-devel@gnu.org
+References: <AANLkTim9k8JPgeFy9HQ9wkReHkk6aE6oAbmb_zkpc2ZI@mail.gmail.com>
+In-Reply-To: <AANLkTim9k8JPgeFy9HQ9wkReHkk6aE6oAbmb_zkpc2ZI@mail.gmail.com>
+X-Enigmail-Version: 1.0.1
+OpenPGP: id=A79F86A8
 Content-Type: text/plain; charset=UTF-8
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Encrypted boot partition
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: Encrypted boot partition
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,43 +46,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 18 Jul 2010 08:45:30 -0000
+X-List-Received-Date: Sun, 18 Jul 2010 09:36:54 -0000
 
-Hi,
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA1
 
-Is there any encryption support in grub?
+Le 18/07/2010 10:45, James Courtier-Dutton a =C3=A9crit :
+> Hi,
+>=20
+> Is there any encryption support in grub?
+>=20
+> Summary:
+> Permit grub boot menu to be in LUKS encrypted partition.
+>=20
+> Kind Regards
+>=20
+> James
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>=20
 
-I would like to encrypt the boot partition, and let someone type the
-password into the grub boot screens.
-So, one would then get:
-1) Switch PC on.
-2) Type in password
-3) Grub Boot menu.
+	There was a patch that added LUKS support to Grub2[1] that I've been
+using for some time, but it's a little old now. ;)
 
-The reason to encrypt the boot partition is to make tampering more difficult.
-One then only has to do integrity assurance on the small grub loader
-up until the grub boot menu.
+	Thomas.
 
-I know that one method to reach this integrity is to use a read-only
-USB boot memory stick that contains grub and the Linux kernel images,
-then only needing the "root" partition to be encrypted.
-Boot times are quicker if it can read the kernel/initrd images from
-the HD instead of the USB memory stick.
-This would also have the advantage that a single usb boot memory stick
-could then be able to boot different machines, that might have
-different kernels, using the same usb stick.
+[1] http://michael.gorven.za.net/cgi-bin/hgwebdir.fcgi/grub/luks-old/
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.10 (MingW32)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-The usb stick is used to provide the integrity assurance on the small
-grub loader in the following scenario.
-1) User keeps USB stick at all times. The USB stick is set to read
-only, so cannot be tampered with easily.
-2) Laptop may be left un-attended when powered off.
-3) User returns to laptop, and uses USB stick to boot it.
+iEYEARECAAYFAkxCyy0ACgkQBV7eXqefhqgIMgCeLcNqSiXxV5ddlwb69mEgtzqV
+0QwAniqUWN7D329isnjS8c7AXOxYudnr
+=3DuD2B
+-----END PGP SIGNATURE-----
 
-Summary:
-Permit grub boot menu to be in LUKS encrypted partition.
-
-Kind Regards
-
-James
 
