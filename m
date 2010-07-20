@@ -1,48 +1,56 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1ObHhx-0007D0-AJ
-	for mharc-grub-devel@gnu.org; Tue, 20 Jul 2010 14:38:25 -0400
-Received: from [140.186.70.92] (port=35617 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1ObHhu-0007Cv-Pj
-	for grub-devel@gnu.org; Tue, 20 Jul 2010 14:38:23 -0400
+	id 1ObIGu-0001qB-JV
+	for mharc-grub-devel@gnu.org; Tue, 20 Jul 2010 15:14:32 -0400
+Received: from [140.186.70.92] (port=38920 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1ObIGr-0001pz-8X
+	for grub-devel@gnu.org; Tue, 20 Jul 2010 15:14:30 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <Jimmy.Jazz@gmx.net>) id 1ObHht-0000Ob-HL
-	for grub-devel@gnu.org; Tue, 20 Jul 2010 14:38:22 -0400
-Received: from mail.gmx.net ([213.165.64.20]:59966)
-	by eggs.gnu.org with smtp (Exim 4.69)
-	(envelope-from <Jimmy.Jazz@gmx.net>) id 1ObHht-0000OD-9e
-	for grub-devel@gnu.org; Tue, 20 Jul 2010 14:38:21 -0400
-Received: (qmail invoked by alias); 20 Jul 2010 18:38:18 -0000
-Received: from 75.217.91-91.rev.gaoland.net (EHLO united.mine.nu)
-	[91.91.217.75]
-	by mail.gmx.net (mp068) with SMTP; 20 Jul 2010 20:38:18 +0200
-X-Authenticated: #276141
-X-Provags-ID: V01U2FsdGVkX19FfA5CQeNFtP6NdVelBrNdv4+KuMGGcTKevrpPsf
-	MYaYsWxp0Y9dGM
-Received: from dspam-out (localhost.cryosphere.corp [127.0.0.1])
-	by nospam.cryosphere.corp (Postfix) with SMTP id 903C520DF1
-	for <grub-devel@gnu.org>; Tue, 20 Jul 2010 20:38:05 +0200 (CEST)
-Received: from [192.168.1.13] (snowman.cryosphere.corp [192.168.1.13])
-	(using TLSv1 with cipher DHE-RSA-CAMELLIA256-SHA (256/256 bits))
-	(No client certificate requested)
-	by united.mine.nu (Postfix) with ESMTPS id 1A4CB20D36;
-	Tue, 20 Jul 2010 20:38:04 +0200 (CEST)
-Message-ID: <4C45ED0C.4010105@gmx.net>
-Date: Tue, 20 Jul 2010 20:38:04 +0200
-From: Jimmy.Jazz@gmx.net
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; fr-FR;
-	rv:1.9.2.4) Gecko/20100627 Lightning/1.0b2pre Lanikai/3.1
+	(envelope-from <phcoder@gmail.com>) id 1ObIGq-0006MD-2T
+	for grub-devel@gnu.org; Tue, 20 Jul 2010 15:14:29 -0400
+Received: from mail-fx0-f41.google.com ([209.85.161.41]:51624)
+	by eggs.gnu.org with esmtp (Exim 4.69)
+	(envelope-from <phcoder@gmail.com>) id 1ObIGp-0006M8-US
+	for grub-devel@gnu.org; Tue, 20 Jul 2010 15:14:28 -0400
+Received: by fxm20 with SMTP id 20so3464845fxm.0
+	for <grub-devel@gnu.org>; Tue, 20 Jul 2010 12:14:27 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:x-enigmail-version:content-type;
+	bh=jm+SVytNeauS7vJnAlskrXrM6qSim+a5p53RLAV2Ams=;
+	b=vr14mcwMPMmfLnOWesxphMqbq5rv2oKLS04OXkQh/iS1ufGY7YmuR0jIWbEhLJnN1H
+	gidzisqyo/NU5XzCf31hZ7OttWxT7MMqBRYrMaszZk/bL8Ona6Bpd31n9hEG7rKd5IpR
+	WjCxUPYwzomZw/WnE9rUG1gLdL7yI0HZYlNNY=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	b=oAobqNPARJjHyMfqomRLwIAF4CRrQcvIHZ2q//leF//7Qnb8QPsGo0H9V2RhvvVu7f
+	sdKuOGXPPqLX+CQdhPZQ7fu534fBc1CU4PWGZvwMtPMin2M5ipjwyMkTMzkuQFVax5fb
+	4jUJS/1NSv/zJk5FIdR9sTP5B704XkSFu5PFk=
+Received: by 10.223.120.82 with SMTP id c18mr5831034far.69.1279653267134;
+	Tue, 20 Jul 2010 12:14:27 -0700 (PDT)
+Received: from debian.bg45.phnet (vpn-global-dhcp3-221.ethz.ch
+	[129.132.210.221])
+	by mx.google.com with ESMTPS id e16sm2564297fak.18.2010.07.20.12.14.26
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Tue, 20 Jul 2010 12:14:26 -0700 (PDT)
+Message-ID: <4C45E5B9.8050802@gmail.com>
+Date: Tue, 20 Jul 2010 20:06:49 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
+	rv:1.9.1.10) Gecko/20100620 Icedove/3.0.5
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <1279641407-17848-1-git-send-email-jimmy.jazz@gmx.net>
-	<20100720160831.GQ21862@riva.ucam.org>
-In-Reply-To: <20100720160831.GQ21862@riva.ucam.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 8bit
-X-Y-GMX-Trusted: 0
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-Cc: Colin Watson <cjwatson@ubuntu.com>
-Subject: Re: [PATCH] grub-1.98: support for partitionable array v1.2
+To: grub-devel@gnu.org
+References: <20100720162616.GS21862@riva.ucam.org>
+In-Reply-To: <20100720162616.GS21862@riva.ucam.org>
+X-Enigmail-Version: 1.0.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig8419E00FF69451BA3BD6280A"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] Disable EFI cursor when switching to another terminal
+ output
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,81 +63,86 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 20 Jul 2010 18:38:24 -0000
+X-List-Received-Date: Tue, 20 Jul 2010 19:14:30 -0000
 
- Le 20/07/2010 18:08, Colin Watson a écrit :
-> On Tue, Jul 20, 2010 at 05:56:46PM +0200, Gaëtan Schmidt wrote:
->> I modify grub2 to understand mdadm 1.2 partition array without the
->> need to map either the metadevice or the partitions in the device.map
->> file. Just the physical devices are required.  As the meta devices are
->> added, they will be recognized automatically. Only raid 1 is supported
->> for the moment but it can be extended to other layouts.
-> You've sent this *just* after I committed patches to trunk to understand
-> mdadm 1.x metadata.  Could you please look at trunk instead of 1.98?
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig8419E00FF69451BA3BD6280A
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+On 07/20/2010 06:26 PM, Colin Watson wrote:
+> On my test hardware, the EFI cursor stays up when switching to gfxterm,=
+
+> which looks pretty odd.  We should disable it when the EFI console stop=
+s
+> being active.
 >
-
-It looks like I hurt your feelings. Sorry for that. For the patches I
-propose, better late than never :)
-Anyway, I appreciate your implication in the grub project.
-
->> mdadm 1.1 is not fit to be bootable, its superblock overlaps the boot
->> sector 0.
-> Only if you RAID entire disk devices; it works fine if you RAID
-> partitions.
+> 2010-07-20  Colin Watson  <cjwatson@ubuntu.com>
 >
-
-That is the main difference and here the patches i *propose* come in handy.
-You don't have to repartition or reinstall grub on the failed disk. Just
-add the spare and let's go.
-It is more like a fake raid but harder to implement w/o scripts.
-
->> I don't use mdX and md/X syntaxes. md_dX is more relevant because of
->> the mdadm default 1.x kernel device scheme /dev/md_dX.
-> We already discussed this and agreed to use md/*.  The current mdadm(8)
-> says:
+> 	Disable EFI cursor when the EFI console becomes inactive.
 >
->   From kernel version, 2.6.28 the "non-partitioned array" can actually
->   be partitioned.  So the "md_dNN" names are no longer needed, and
->   partitions such as "/dev/mdNNpXX" are possible.
+> 	* term/efi/console.c (grub_efi_console_init): New function.
+> 	(grub_efi_console_fini): New function.
+> 	(grub_console_term_output): Register init and fini methods.
 >
-> I prefer the explicit namespacing of md/*, and it makes it easier to
-> support named arrays in a clear way.
+>  =20
+Go ahead
+> =3D=3D=3D modified file 'term/efi/console.c'
+> --- term/efi/console.c	2010-05-09 11:20:35 +0000
+> +++ term/efi/console.c	2010-07-20 15:35:42 +0000
+> @@ -311,6 +311,20 @@ grub_console_setcursor (struct grub_term
+>    efi_call_2 (o->enable_cursor, o, on);
+>  }
+> =20
+> +static grub_err_t
+> +grub_efi_console_init (struct grub_term_output *term)
+> +{
+> +  grub_console_setcursor (term, 1);
+> +  return 0;
+> +}
+> +
+> +static grub_err_t
+> +grub_efi_console_fini (struct grub_term_output *term)
+> +{
+> +  grub_console_setcursor (term, 0);
+> +  return 0;
+> +}
+> +
+>  static struct grub_term_input grub_console_term_input =3D
+>    {
+>      .name =3D "console",
+> @@ -321,6 +335,8 @@ static struct grub_term_input grub_conso
+>  static struct grub_term_output grub_console_term_output =3D
+>    {
+>      .name =3D "console",
+> +    .init =3D grub_efi_console_init,
+> +    .fini =3D grub_efi_console_fini,
+>      .putchar =3D grub_console_putchar,
+>      .getwh =3D grub_console_getwh,
+>      .getxy =3D grub_console_getxy,
 >
+>  =20
 
-That's just about cosmetic. You don't need to declare md partitions or
-whatever at all in device.map.
-It's just the way it appears in grub.cfg but the names have to be
-different from 0.9 arrays' names.
 
->> grub-setup.c and grub-probe.c have been heavily altered to understand
->> mdadm 1.2 partitionable array. That means, grub-setup.c does not
->> support embedded core image in the MBR first sectors gap (<64k)
->> anymore.
->>
->> To avoid any confusion, grub-setup should be renamed grub-mdraid-setup
->> or something like that.
-> No renames were necessary with the branch recently merged into trunk.
-> If you need further work to support partitionable arrays, then let's
-> discuss that; I don't think it's desirable to create a forked version of
-> grub-setup or grub-probe, though.
->
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
 
-Sorry you did not read the code here
 
->> For the try and fix version of the patches, please forget it. It is
->> really messy. I am using git for the development and i was not able to
->> convert the bzr repository to git, so i don't have a valid tree.
->> Anyway, if you are interested in it, please let me know.
-> Just use bzr instead. :-)
->
 
-IMHO, that's not the best way to spread a project in the community. But
-you know now the reason why I'm using grub tarball and delayed so long
-to share the patches. Also they need to be reviewed.
+--------------enig8419E00FF69451BA3BD6280A
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
-> Regards,
->
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.10 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-Jj
+iF4EAREKAAYFAkxF5bkACgkQNak7dOguQglpeQEApnhFG7nIRF0ioZqwikJ66uBR
+d4E0H+COGYbHVJNoUdkA/RvkOAZ4/xBF+nQsYlrro6hB4zrd0o0b376rg+1Yj0fR
+=lA9h
+-----END PGP SIGNATURE-----
 
+--------------enig8419E00FF69451BA3BD6280A--
 
