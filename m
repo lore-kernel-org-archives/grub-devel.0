@@ -1,55 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1ObhHA-00053F-GQ
-	for mharc-grub-devel@gnu.org; Wed, 21 Jul 2010 17:56:28 -0400
-Received: from [140.186.70.92] (port=34517 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1ObhH7-00050q-CX
-	for grub-devel@gnu.org; Wed, 21 Jul 2010 17:56:26 -0400
+	id 1ObhK5-0006OE-CY
+	for mharc-grub-devel@gnu.org; Wed, 21 Jul 2010 17:59:29 -0400
+Received: from [140.186.70.92] (port=43233 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1ObhK2-0006M9-0C
+	for grub-devel@gnu.org; Wed, 21 Jul 2010 17:59:27 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1ObhH6-0004Ma-4i
-	for grub-devel@gnu.org; Wed, 21 Jul 2010 17:56:25 -0400
-Received: from mail-fx0-f41.google.com ([209.85.161.41]:36063)
+	(envelope-from <seth.goldberg@oracle.com>) id 1ObhK0-0004j2-BY
+	for grub-devel@gnu.org; Wed, 21 Jul 2010 17:59:25 -0400
+Received: from rcsinet10.oracle.com ([148.87.113.121]:35277)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1ObhH5-0004LQ-UN
-	for grub-devel@gnu.org; Wed, 21 Jul 2010 17:56:24 -0400
-Received: by mail-fx0-f41.google.com with SMTP id 20so4392609fxm.0
-	for <grub-devel@gnu.org>; Wed, 21 Jul 2010 14:56:23 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:x-enigmail-version:content-type;
-	bh=fCJwwIIXvvoelfMgUQhVd43p+4iFFHs8VwhRRqs+SpQ=;
-	b=XgvkAsLhGNX9ZcgTA92r+7xH1u6C1UTO8Sa1Xgs7G23gnEnJfCgKNpG55QXMtRvzFT
-	f2/locKonMfKnHvYtSjxQiNgcCkGmnu2RjKQPOIxWMHkkwOlOAE86dmdsrbREucWAV7c
-	eaumLwF7CoYG3H0K275HT765kcDXKqVO9De08=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=E9FuLup5SgO1IYSxu2QOBdi/ItIgjhCXBGV99Zwydcg0Uc9V18m2IhT75xDgDA0tVY
-	eQcLYvDkBPob6Hvh8n3lc/cq7S9w/LRjsNOOFs/yd8jhY0JgyJBaEyUoAzRHuQAeWLYG
-	aTYxcHQj5F/Px9pCSv2n9EJLx3xF8LRlHOgxs=
-Received: by 10.223.113.12 with SMTP id y12mr1024485fap.36.1279749383354;
-	Wed, 21 Jul 2010 14:56:23 -0700 (PDT)
-Received: from debian.bg45.phnet (vpn-global-dhcp2-123.ethz.ch
-	[129.132.209.123])
-	by mx.google.com with ESMTPS id k15sm3048208fai.40.2010.07.21.14.56.21
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Wed, 21 Jul 2010 14:56:22 -0700 (PDT)
-Message-ID: <4C468189.9010106@gmail.com>
-Date: Wed, 21 Jul 2010 07:11:37 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.1.10) Gecko/20100620 Icedove/3.0.5
+	(envelope-from <seth.goldberg@oracle.com>) id 1ObhK0-0004iG-6I
+	for grub-devel@gnu.org; Wed, 21 Jul 2010 17:59:24 -0400
+Received: from acsinet15.oracle.com (acsinet15.oracle.com [141.146.126.227])
+	by rcsinet10.oracle.com (Switch-3.4.2/Switch-3.4.2) with ESMTP id
+	o6LLxJBf002012
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
+	for <grub-devel@gnu.org>; Wed, 21 Jul 2010 21:59:20 GMT
+Received: from acsmt354.oracle.com (acsmt354.oracle.com [141.146.40.154])
+	by acsinet15.oracle.com (Switch-3.4.2/Switch-3.4.1) with ESMTP id
+	o6KH6jgn002853
+	for <grub-devel@gnu.org>; Wed, 21 Jul 2010 21:59:17 GMT
+Received: from abhmt019.oracle.com by acsmt354.oracle.com
+	with ESMTP id 425347811279749444; Wed, 21 Jul 2010 14:57:24 -0700
+Received: from kasha (/10.1.48.74) by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Wed, 21 Jul 2010 14:57:24 -0700
+Date: Wed, 21 Jul 2010 14:56:25 -0700 (PDT)
+From: Seth Goldberg <seth.goldberg@oracle.com>
+X-X-Sender: sethg@bergsoft.local
+To: The development of GNU GRUB <grub-devel@gnu.org>
+In-Reply-To: <4C476C56.3070106@gmail.com>
+Message-ID: <alpine.GSO.2.00.1007211455180.101472@oretfbsg.ybpny>
+References: <AANLkTikXMUh6OP2g_r2Ah_KCfTVuU3S6XwvZ7YA6nGWX@mail.gmail.com>
+	<4C476C56.3070106@gmail.com>
+User-Agent: Alpine 2.00 (GSO 1167 2008-08-23)
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-References: <4C083DF0.6080508@gmail.com>
-In-Reply-To: <4C083DF0.6080508@gmail.com>
-X-Enigmail-Version: 1.0.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig46F2AC950381DEB87C125CC4"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] File name transformations (split into 7 diffs)
+Content-Type: MULTIPART/MIXED;
+	BOUNDARY="-559023410-725123414-1279749385=:101472"
+X-Source-IP: acsmt354.oracle.com [141.146.40.154]
+X-Auth-Type: Internal IP
+X-CT-RefId: str=0001.0A090207.4C476DB6.0236:SCFMA4539814,ss=1,fgs=0
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: ZFS on Debian GNU/kFreeBSD
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -62,122 +53,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 21 Jul 2010 21:56:26 -0000
+X-List-Received-Date: Wed, 21 Jul 2010 21:59:27 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig46F2AC950381DEB87C125CC4
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
 
-On 06/04/2010 01:42 AM, Gr=C3=A9goire Sutre wrote:
-> +pkglibrootdir=3D${libdir}/`echo ${PACKAGE_TARNAME} | sed "${program_tr=
-ansform_name}"`
-> +
-> +case "$host_os" in
-> +netbsd* | openbsd*)
-> +    # Because /boot is used for the boot block in NetBSD and OpenBSD, =
-use /grub
-> +    # instead of /boot/grub.
-> +    defaultbootdir=3D
-> +    ;;
-> +*)
-> +    # Use /boot/grub by default.
-> +    defaultbootdir=3D/boot
-> +    ;;
-> +esac
->  =20
-/boot isn't transformed
-
-+    # XXX hard-coded /boot (use ${grubdir} or ${defaultbootdir} ?)
-     $grub_mkimage ${config_opt} -f ${font} -d ${pkglibdir} -O ${mkimage_=
-target} --output=3D/boot/grub.elf --prefix=3D${prefix_drive}${relative_gr=
-ubdir} $modules || exit 1
-
-Should have been ${grubdir}/grub.elf
-
-+    # XXX hard-coded /boot (use ${grubdir} or ${defaultbootdir} ?)
-     $grub_mkimage -O ${mkimage_target} ${config_opt} -d ${pkglibdir} --o=
-utput=3D/boot/multiboot.img --prefix=3D${prefix_drive}${relative_grubdir}=
- $modules || exit 1
-
-Same.
-
-+# GRUB_DIR should be set before sourcing this file, but let's be safe.
-+if test "x${GRUB_DIR}" !=3D "x"; then
-+  if test -e "${GRUB_DIR}/device.map"; then
-+    grub_probe=3D"${grub_probe} --device-map=3D${GRUB_DIR}/device.map"
-+  fi
-+fi
-This would be a separate patch and the problem is that scripts assume tha=
-t currently loaded kernel is the kernel which will be loaded or similar (=
-look e.g. at uuid check). This would be a separate patch.
-+
-
-
-file-name-transformations_3.diff
-go ahead for trunk
-
-file-name-transformations_4.diff
-
-go ahead for trunk
-
-file-name-transformations_5.diff
-
-Transforming names in manual may be cumbersome and conflicts with Colin's=
- patch.
+---559023410-725123414-1279749385=:101472
+Content-Type: TEXT/PLAIN; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: QUOTED-PRINTABLE
 
 
 
+Quoting Vladimir '=CF=86-coder/phcoder' Serbinenko, who wrote the following=
+ on...:
 
-file-name-transformations_6.diff:
+> On 07/21/2010 01:22 PM, Tuco wrote:
+>> Hello
+>>
+>> I've been doing some experiments with ZFS on Debian GNU/kFreeBSD. My
+>> goal is to setup ZFS as root filesystem. I setup the ZFS tools in
+>> Debian with some tricks (my blog has detail about them:
+>> http://tucobsd.blogspot.com/2010/07/how-to-enable-zfs-on-debian-gnukfree=
+bsd.html),
+>> but when trying to install GRUB in a ZFS filesystem I run into
+>> trouble:
+>>
+>> /usr/sbin/grub-probe: error: cannot find a device for /boot/grub (is
+>> /dev mounted?).
+>>
+>> I checked the command run by grub-install; in a normal (UFS) system
+>> this command prints /dev/ad0s2.
+>>
+>> Is this a known problem? Should I investigate? Can you give some guideli=
+ne?
+>>
+>>
+> Yes it is. ZFS is in separate repo and isn't added to grub_probe source
+> so it doesn't work in grub-probe.
 
--	  $(INSTALL_DATA) $$dir$$file $(DESTDIR)/$(datadir)/locale/$$lang/LC_ME=
-SSAGES/$(PACKAGE).mo; \
-+	  dest=3D"`echo $(PACKAGE).mo | sed 's,.*/,,' | sed '$(transform)'`"; \=
+  The main problem is that the st_dev that you'll get from a call to stat()=
+ of=20
+a file on a ZFS filesystem won't match the major/minor of any device in /de=
+v=20
+(at least on Solaris).  You have to look deeper to figure out the pool name=
+,=20
+then query the pool to figure out its devices.  And if you're REALLY good,=
+=20
+you'd invoke grub-setup for each member of a root pool mirror :).
 
-+	  $(INSTALL_DATA) $$dir$$file $(DESTDIR)$(datadir)/locale/$$lang/LC_MES=
-SAGES/$$dest; \
-Why don't you transform locale and LC_MESSAGES?
-
-
-
-file-name-transformations_7.dif
-
-Go ahead for trunk
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
-
-
-
---------------enig46F2AC950381DEB87C125CC4
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iF4EAREKAAYFAkxGgYkACgkQNak7dOguQgn/jQEApQZKKsOEnxLF/8GXJxTBkfO4
-1rwuvxworE29X3hfLpEA/3wNj/agjcnt4kmm476AMtkkupxPIkb9s1NBe8iGUffJ
-=kaXf
------END PGP SIGNATURE-----
-
---------------enig46F2AC950381DEB87C125CC4--
+  --S
+---559023410-725123414-1279749385=:101472--
 
