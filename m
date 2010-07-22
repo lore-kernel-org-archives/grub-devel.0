@@ -1,47 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Oc0Te-0008Bn-9u
-	for mharc-grub-devel@gnu.org; Thu, 22 Jul 2010 14:26:38 -0400
-Received: from [140.186.70.92] (port=35646 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Oc0Tb-00089m-NT
-	for grub-devel@gnu.org; Thu, 22 Jul 2010 14:26:36 -0400
+	id 1Oc1vg-00050L-Mr
+	for mharc-grub-devel@gnu.org; Thu, 22 Jul 2010 15:59:40 -0400
+Received: from [140.186.70.92] (port=55134 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Oc1vd-0004zV-IA
+	for grub-devel@gnu.org; Thu, 22 Jul 2010 15:59:39 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <seth.goldberg@oracle.com>) id 1Oc0Ta-0007Kc-2E
-	for grub-devel@gnu.org; Thu, 22 Jul 2010 14:26:35 -0400
-Received: from rcsinet10.oracle.com ([148.87.113.121]:57380)
+	(envelope-from <raphael.bossek@googlemail.com>) id 1Oc1vc-00079E-BX
+	for grub-devel@gnu.org; Thu, 22 Jul 2010 15:59:37 -0400
+Received: from mail-fx0-f41.google.com ([209.85.161.41]:42172)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <seth.goldberg@oracle.com>) id 1Oc0TZ-0007KP-Oq
-	for grub-devel@gnu.org; Thu, 22 Jul 2010 14:26:34 -0400
-Received: from rcsinet15.oracle.com (rcsinet15.oracle.com [148.87.113.117])
-	by rcsinet10.oracle.com (Switch-3.4.2/Switch-3.4.2) with ESMTP id
-	o6MIQTHm006613
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
-	for <grub-devel@gnu.org>; Thu, 22 Jul 2010 18:26:31 GMT
-Received: from acsmt355.oracle.com (acsmt355.oracle.com [141.146.40.155])
-	by rcsinet15.oracle.com (Switch-3.4.2/Switch-3.4.1) with ESMTP id
-	o6MIQJLD002314
-	for <grub-devel@gnu.org>; Thu, 22 Jul 2010 18:26:19 GMT
-Received: from abhmt005.oracle.com by acsmt354.oracle.com
-	with ESMTP id 450310201279823166; Thu, 22 Jul 2010 11:26:06 -0700
-Received: from kasha (/10.1.48.74) by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Thu, 22 Jul 2010 11:26:06 -0700
-Date: Thu, 22 Jul 2010 11:25:08 -0700 (PDT)
-From: Seth Goldberg <seth.goldberg@oracle.com>
-X-X-Sender: sethg@bergsoft.local
-To: The development of GNU GRUB <grub-devel@gnu.org>
-In-Reply-To: <AANLkTinn8nQaqrqv-OO54JNrKk5gbdo-4iRbT-sAeRB1@mail.gmail.com>
-Message-ID: <alpine.GSO.2.00.1007221116000.101472@oretfbsg.ybpny>
-References: <AANLkTikXMUh6OP2g_r2Ah_KCfTVuU3S6XwvZ7YA6nGWX@mail.gmail.com>
-	<4C476C56.3070106@gmail.com>
-	<alpine.GSO.2.00.1007211455180.101472@oretfbsg.ybpny>
-	<AANLkTinn8nQaqrqv-OO54JNrKk5gbdo-4iRbT-sAeRB1@mail.gmail.com>
-User-Agent: Alpine 2.00 (GSO 1167 2008-08-23)
+	(envelope-from <raphael.bossek@googlemail.com>) id 1Oc1vc-00078p-7C
+	for grub-devel@gnu.org; Thu, 22 Jul 2010 15:59:36 -0400
+Received: by fxm20 with SMTP id 20so5135438fxm.0
+	for <grub-devel@gnu.org>; Thu, 22 Jul 2010 12:59:34 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=googlemail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:sender:received
+	:in-reply-to:references:date:x-google-sender-auth:message-id:subject
+	:from:to:cc:content-type:content-transfer-encoding;
+	bh=Y8v8IIJtXU7CtnkfnRzNFMepNfs/RTVENKjNhx+gUfg=;
+	b=j35lvLtXz81BIT51xNnm7r7QJXLAxOqMT7FjO0aD8n5JVje28X3wAq7pnMVgaxZDuV
+	NeQ6mNcXntOSuCWxfWqJdUo2fTBt71fMtwRXOMSvbnWqmuoW8mjxhakju8zW9bq4HyFK
+	J7SwY+6IbbbJ0bJzzp4A6+f70qJ5gxwwFGUrk=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=googlemail.com; s=gamma;
+	h=mime-version:sender:in-reply-to:references:date
+	:x-google-sender-auth:message-id:subject:from:to:cc:content-type
+	:content-transfer-encoding;
+	b=P0ez8sqGc84T97yOegCJCg+3gD4Jv0Dndh/u1V55KT6hSWeXojtNCuu2K+B7ZNbnkL
+	hAR6bSkvxA4GIbK4nZPCsNfA5N7eqhejFfmwjuOAdfdS1ql18QGmSma6+BuK4w//o1Vp
+	q2TYeEyWDyh4NCT1aVXo6nuOmgF5IPx85DGH4=
 MIME-Version: 1.0
-Content-Type: TEXT/PLAIN; charset=US-ASCII; format=flowed
-X-Source-IP: acsmt355.oracle.com [141.146.40.155]
-X-Auth-Type: Internal IP
-X-CT-RefId: str=0001.0A090207.4C488D55.01C4:SCFMA4539814,ss=1,fgs=0
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: ZFS on Debian GNU/kFreeBSD
+Received: by 10.239.153.80 with SMTP id y16mr121737hbb.149.1279828774232; Thu, 
+	22 Jul 2010 12:59:34 -0700 (PDT)
+Sender: raphael.bossek@googlemail.com
+Received: by 10.239.161.200 with HTTP; Thu, 22 Jul 2010 12:59:34 -0700 (PDT)
+In-Reply-To: <4C45A606.8010201@gmail.com>
+References: <AANLkTimuEVXO54WIN0jcJdaMgteiUA6F-TqGB4IrZqor@mail.gmail.com>
+	<4C45A606.8010201@gmail.com>
+Date: Thu, 22 Jul 2010 21:59:34 +0200
+X-Google-Sender-Auth: wa6SjNlnE6ELx8VpvAxjoGyVGk8
+Message-ID: <AANLkTilOKTx97NNN5zbFG-1nxQ_-ZqRkDKSQYbJAvBIa@mail.gmail.com>
+From: Raphael Bossek <bossekr@debian.org>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+Cc: phcoder@gmail.com
+Subject: Re: [PATCH] Software RAID (fakeraid) support for Linux device mapper
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,66 +59,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 22 Jul 2010 18:26:37 -0000
+X-List-Received-Date: Thu, 22 Jul 2010 19:59:39 -0000
 
-Hi,
+2010/7/20 Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com>:
+> Please avoid compressing patches. Perhaps it saved you 0.1 seconds of
+> transfer time but it delayed the review because it's so annoying to have
+> to exit from mailer for this.
+Ok, next time.
 
-Quoting Robert Millan, who wrote the following on Thu, 22 Jul 2010:
+> =C2=A0static int
+> -grub_util_is_dmraid (const char *os_dev)
+> +grub_util_is_lvm (const char *os_dev)
+> =C2=A0{
+> =C2=A0 if (! strncmp (os_dev, "/dev/mapper/nvidia_", 19))
+> =C2=A0 =C2=A0 return 1;
+> nvidia_ isn't lvm-related. Why do you want to name it lvm?
+confirmed
 
-> Hi,
->
-> This has been on my radar for a while now, I'll have a look at it
-> (today I start my vacation and have some spare time (but don't hold
-> your breath...)).
+> - =C2=A0if (!strncmp (os_dev, "/dev/md", 7))
+> + =C2=A0if (grub_util_is_mdraid (os_dev))
+> Since this function isn't reused it only increases number of lines of cod=
+e.
+confirmed
 
-   Nice to see you around again.  I didn't know you were doing anything with 
-the zfs module :).
+> + =C2=A0if (! realpath (os_dev, path))
+> + =C2=A0 =C2=A0return 1;
+> We use realpath (os_dev, NULL);
+Ok, I'll change this.
 
->
-> 2010/7/21, Seth Goldberg <seth.goldberg@oracle.com>:
->> The main problem is that the st_dev that you'll get from a call to stat() of
->> a file on a ZFS filesystem won't match the major/minor of any device in /dev
->> (at least on Solaris).  You have to look deeper to figure out the pool name,
->> then query the pool to figure out its devices.
->
-> I guess the API exported by libzfs can serve for this?  But first, I
-> have some concern about zfs.mod, I'll write a detailed mail about that
-> later.
+> +
+> + =C2=A0return ! strncmp (path, "/dev/dm-", 8);
+> This check fails if devices in mapper aren't symlinks. Aren't there any
+> better way using libraries?
+I'll check the API from devicemapper library. Maybe udev, I do not
+know right yet.
 
-   That's how I'm implementing it, though libzfs is technically an uncommitted 
-interface.
+> +#ifdef HAVE_DEVICE_MAPPER
+> + =C2=A0GRUB_DEV_ABSTRACTION_DM,
+> +#else
+> + =C2=A0GRUB_DEV_ABSTRACTION_DM_RESERVE_THIS_VALUE_NOTFORUSE,
+> +#endif
+> Why do you need distinguish dm from mdraid. In any case #if is useless:
+> just use:
+> + =C2=A0GRUB_DEV_ABSTRACTION_DM,
+Ok, I'll remove this.
 
->
->> And if you're REALLY good,
->> you'd invoke grub-setup for each member of a root pool mirror :).
->
-> Uhm this sounds wrong, grub-setup isn't meant to handle filesystems
-> (it does something like you describe for RAID1, but only because it
-> can rely on the storage backend being 1:1).
+I intent to recreate the patch based on an a new release of grub2 for Debia=
+n.
 
-  zfs is rather unique in this respect -- it's sorta like a filesystem but, 
-really, it's pool-based, and the right thing to do is to update the boot 
-blocks on all mirrors of the root pool to ensure they stay in synch.  When you 
-invoke grub-setup (at least on Solaris), you'll pass it the boot slice (when 
-used with a Solaris partition (the sunpc partmap).  When using it with GPT, 
-you'll pass it the GPT ZFS partition (into which the core image is embedded on 
-BIOS systems -- UEFI is not an issue, since the ESP is used).
-
-  Yes, it's true that the disks used for the mirror can be different, and that 
-would require grub-setup to write the boot and core image with different 
-embedded information, hence the extra points for that ;).  To be truly 
-fault-tolerant, if we're booting from a zfs pool, there must be an embedded 
-config file that searches for a (non-faulted) root device from the pool's 
-mirrors as well.  Separate invocations for each device in the root pool mirror 
-are fine, though.
-
-  BTW, I've run into a similar issue (comparing major/minors) in updating 
-grub-probe to deal with zfs -- grub_make_system_path_relative_to_its_root() 
-compares st_dev with the st_dev's of each path component.  This won't work on 
-ZFS either because GRUB files are stored in the top-level filesystem and 
-because the root filesystem (for the purposes of GRUB2's $root) is a different 
-filesystem than the top-level filesystem.  GRUB2 was never designed to deal 
-with this kind of disparity (even at the RAID level).
-
-  --S
+Greetings,
+Raphael
 
