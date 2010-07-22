@@ -1,52 +1,32 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Oc1vg-00050L-Mr
-	for mharc-grub-devel@gnu.org; Thu, 22 Jul 2010 15:59:40 -0400
-Received: from [140.186.70.92] (port=55134 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Oc1vd-0004zV-IA
-	for grub-devel@gnu.org; Thu, 22 Jul 2010 15:59:39 -0400
+	id 1Oc3Eo-0000YH-08
+	for mharc-grub-devel@gnu.org; Thu, 22 Jul 2010 17:23:30 -0400
+Received: from [140.186.70.92] (port=59460 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Oc3El-0000WR-LQ
+	for grub-devel@gnu.org; Thu, 22 Jul 2010 17:23:28 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <raphael.bossek@googlemail.com>) id 1Oc1vc-00079E-BX
-	for grub-devel@gnu.org; Thu, 22 Jul 2010 15:59:37 -0400
-Received: from mail-fx0-f41.google.com ([209.85.161.41]:42172)
+	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1Oc3Ek-0005oZ-GF
+	for grub-devel@gnu.org; Thu, 22 Jul 2010 17:23:27 -0400
+Received: from caffeine.csclub.uwaterloo.ca ([129.97.134.17]:56415)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <raphael.bossek@googlemail.com>) id 1Oc1vc-00078p-7C
-	for grub-devel@gnu.org; Thu, 22 Jul 2010 15:59:36 -0400
-Received: by fxm20 with SMTP id 20so5135438fxm.0
-	for <grub-devel@gnu.org>; Thu, 22 Jul 2010 12:59:34 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=googlemail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:sender:received
-	:in-reply-to:references:date:x-google-sender-auth:message-id:subject
-	:from:to:cc:content-type:content-transfer-encoding;
-	bh=Y8v8IIJtXU7CtnkfnRzNFMepNfs/RTVENKjNhx+gUfg=;
-	b=j35lvLtXz81BIT51xNnm7r7QJXLAxOqMT7FjO0aD8n5JVje28X3wAq7pnMVgaxZDuV
-	NeQ6mNcXntOSuCWxfWqJdUo2fTBt71fMtwRXOMSvbnWqmuoW8mjxhakju8zW9bq4HyFK
-	J7SwY+6IbbbJ0bJzzp4A6+f70qJ5gxwwFGUrk=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=googlemail.com; s=gamma;
-	h=mime-version:sender:in-reply-to:references:date
-	:x-google-sender-auth:message-id:subject:from:to:cc:content-type
-	:content-transfer-encoding;
-	b=P0ez8sqGc84T97yOegCJCg+3gD4Jv0Dndh/u1V55KT6hSWeXojtNCuu2K+B7ZNbnkL
-	hAR6bSkvxA4GIbK4nZPCsNfA5N7eqhejFfmwjuOAdfdS1ql18QGmSma6+BuK4w//o1Vp
-	q2TYeEyWDyh4NCT1aVXo6nuOmgF5IPx85DGH4=
+	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1Oc3Ek-0005oT-E4
+	for grub-devel@gnu.org; Thu, 22 Jul 2010 17:23:26 -0400
+Received: from caffeine.csclub.uwaterloo.ca (localhost [127.0.0.1])
+	by caffeine.csclub.uwaterloo.ca (Postfix) with ESMTP id 16CD8C2B7
+	for <grub-devel@gnu.org>; Thu, 22 Jul 2010 17:23:26 -0400 (EDT)
+Received: by caffeine.csclub.uwaterloo.ca (Postfix, from userid 20367)
+	id 089DBC4AC; Thu, 22 Jul 2010 17:23:26 -0400 (EDT)
+Date: Thu, 22 Jul 2010 17:23:26 -0400
+To: grub-devel@gnu.org
+Message-ID: <20100722212326.GJ2632@caffeine.csclub.uwaterloo.ca>
 MIME-Version: 1.0
-Received: by 10.239.153.80 with SMTP id y16mr121737hbb.149.1279828774232; Thu, 
-	22 Jul 2010 12:59:34 -0700 (PDT)
-Sender: raphael.bossek@googlemail.com
-Received: by 10.239.161.200 with HTTP; Thu, 22 Jul 2010 12:59:34 -0700 (PDT)
-In-Reply-To: <4C45A606.8010201@gmail.com>
-References: <AANLkTimuEVXO54WIN0jcJdaMgteiUA6F-TqGB4IrZqor@mail.gmail.com>
-	<4C45A606.8010201@gmail.com>
-Date: Thu, 22 Jul 2010 21:59:34 +0200
-X-Google-Sender-Auth: wa6SjNlnE6ELx8VpvAxjoGyVGk8
-Message-ID: <AANLkTilOKTx97NNN5zbFG-1nxQ_-ZqRkDKSQYbJAvBIa@mail.gmail.com>
-From: Raphael Bossek <bossekr@debian.org>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Cc: phcoder@gmail.com
-Subject: Re: [PATCH] Software RAID (fakeraid) support for Linux device mapper
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/1.5.18 (2008-05-17)
+From: lsorense@csclub.uwaterloo.ca (Lennart Sorensen)
+X-Virus-Scanned: ClamAV using ClamSMTP
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: grub2 on power6 box.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,54 +39,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 22 Jul 2010 19:59:39 -0000
+X-List-Received-Date: Thu, 22 Jul 2010 21:23:28 -0000
 
-2010/7/20 Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com>:
-> Please avoid compressing patches. Perhaps it saved you 0.1 seconds of
-> transfer time but it delayed the review because it's so annoying to have
-> to exit from mailer for this.
-Ok, next time.
+I am trying to use grub2 to boot an IBM p520 power6 box.  I know yaboot
+can do the job, but it doesn't deal with software raid, ext4, LVM or
+anything else useful.
 
-> =C2=A0static int
-> -grub_util_is_dmraid (const char *os_dev)
-> +grub_util_is_lvm (const char *os_dev)
-> =C2=A0{
-> =C2=A0 if (! strncmp (os_dev, "/dev/mapper/nvidia_", 19))
-> =C2=A0 =C2=A0 return 1;
-> nvidia_ isn't lvm-related. Why do you want to name it lvm?
-confirmed
+I have managed to get as far as booting to a grub prompt from disk.
+Unfortunately it doesn't appear to be seeing any disks at that point.
 
-> - =C2=A0if (!strncmp (os_dev, "/dev/md", 7))
-> + =C2=A0if (grub_util_is_mdraid (os_dev))
-> Since this function isn't reused it only increases number of lines of cod=
-e.
-confirmed
+The way I got it this far was to create an 8MB (smallest cfdisk would
+make) PReP boot partition, and then run grub-mkimage -n -o /tmp/grub -O
+powerpc-ieee1275 *.mod in the ieee1275 grub directory.  I then dd'd
+/tmp/grub to /dev/sda1 (the PReP boot partition).
 
-> + =C2=A0if (! realpath (os_dev, path))
-> + =C2=A0 =C2=A0return 1;
-> We use realpath (os_dev, NULL);
-Ok, I'll change this.
+At boot, the firmware loads the partition and runs it and after a few
+seconds I get a grub prompt.
 
-> +
-> + =C2=A0return ! strncmp (path, "/dev/dm-", 8);
-> This check fails if devices in mapper aren't symlinks. Aren't there any
-> better way using libraries?
-I'll check the API from devicemapper library. Maybe udev, I do not
-know right yet.
+I know I don't need all the modules, but starting with all of them
+seemed simpler.
 
-> +#ifdef HAVE_DEVICE_MAPPER
-> + =C2=A0GRUB_DEV_ABSTRACTION_DM,
-> +#else
-> + =C2=A0GRUB_DEV_ABSTRACTION_DM_RESERVE_THIS_VALUE_NOTFORUSE,
-> +#endif
-> Why do you need distinguish dm from mdraid. In any case #if is useless:
-> just use:
-> + =C2=A0GRUB_DEV_ABSTRACTION_DM,
-Ok, I'll remove this.
+So is this supposed to work, or is there still some ofpath handling
+or other things that have to be fixed before grub2 can detect disks on
+this machine?  If so, I will try to do it, but some hints would be handy.
+It certainly looks very close to working.
 
-I intent to recreate the patch based on an a new release of grub2 for Debia=
-n.
+Thanks.
 
-Greetings,
-Raphael
+-- 
+Len Sorensen
 
