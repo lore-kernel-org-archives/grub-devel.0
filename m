@@ -1,38 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OcMcj-0006uI-Bg
-	for mharc-grub-devel@gnu.org; Fri, 23 Jul 2010 14:05:29 -0400
-Received: from [140.186.70.92] (port=39210 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OcMcd-0006fw-P2
-	for grub-devel@gnu.org; Fri, 23 Jul 2010 14:05:26 -0400
+	id 1OcMfH-0008Ag-E9
+	for mharc-grub-devel@gnu.org; Fri, 23 Jul 2010 14:08:07 -0400
+Received: from [140.186.70.92] (port=59601 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OcMfE-00088M-DK
+	for grub-devel@gnu.org; Fri, 23 Jul 2010 14:08:05 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1OcMU7-0007PI-Sl
-	for grub-devel@gnu.org; Fri, 23 Jul 2010 13:56:37 -0400
-Received: from caffeine.csclub.uwaterloo.ca ([129.97.134.17]:48992)
+	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1OcMfC-0001DT-Ou
+	for grub-devel@gnu.org; Fri, 23 Jul 2010 14:08:03 -0400
+Received: from caffeine.csclub.uwaterloo.ca ([129.97.134.17]:35515)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1OcMU7-0007P7-MU
-	for grub-devel@gnu.org; Fri, 23 Jul 2010 13:56:35 -0400
+	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1OcMfC-0001DN-LU
+	for grub-devel@gnu.org; Fri, 23 Jul 2010 14:08:02 -0400
 Received: from caffeine.csclub.uwaterloo.ca (localhost [127.0.0.1])
-	by caffeine.csclub.uwaterloo.ca (Postfix) with ESMTP id C797DB3EA
-	for <grub-devel@gnu.org>; Fri, 23 Jul 2010 13:56:34 -0400 (EDT)
+	by caffeine.csclub.uwaterloo.ca (Postfix) with ESMTP id 09AFCB56D
+	for <grub-devel@gnu.org>; Fri, 23 Jul 2010 14:08:02 -0400 (EDT)
 Received: by caffeine.csclub.uwaterloo.ca (Postfix, from userid 20367)
-	id B5C6DB40B; Fri, 23 Jul 2010 13:56:34 -0400 (EDT)
-Date: Fri, 23 Jul 2010 13:56:34 -0400
+	id EA93AB71E; Fri, 23 Jul 2010 14:08:01 -0400 (EDT)
+Date: Fri, 23 Jul 2010 14:08:01 -0400
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20100723175634.GO2632@caffeine.csclub.uwaterloo.ca>
+Message-ID: <20100723180801.GP2632@caffeine.csclub.uwaterloo.ca>
 References: <20100722212326.GJ2632@caffeine.csclub.uwaterloo.ca>
 	<4C492F0B.6020701@gmail.com>
 	<20100723135737.GK2632@caffeine.csclub.uwaterloo.ca>
 	<20100723153925.GL2632@caffeine.csclub.uwaterloo.ca>
-	<4C49CB17.5040307@gmail.com>
-	<20100723173608.GM2632@caffeine.csclub.uwaterloo.ca>
+	<1279906135.16005.17.camel@abranches-laptop>
+	<20100723174657.GN2632@caffeine.csclub.uwaterloo.ca>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20100723173608.GM2632@caffeine.csclub.uwaterloo.ca>
+In-Reply-To: <20100723174657.GN2632@caffeine.csclub.uwaterloo.ca>
 User-Agent: Mutt/1.5.18 (2008-05-17)
 From: lsorense@csclub.uwaterloo.ca (Lennart Sorensen)
 X-Virus-Scanned: ClamAV using ClamSMTP
-Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
 Subject: Re: grub2 on power6 box.
 X-BeenThere: grub-devel@gnu.org
@@ -47,150 +46,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 23 Jul 2010 18:05:27 -0000
+X-List-Received-Date: Fri, 23 Jul 2010 18:08:05 -0000
 
-On Fri, Jul 23, 2010 at 01:36:08PM -0400, Lennart Sorensen wrote:
-> On Fri, Jul 23, 2010 at 07:02:15PM +0200, Vladimir '=CF=86-coder/phcode=
-r' Serbinenko wrote:
-> > Right now grub2 lists only aliased devices. You can either alias your
-> > disk or directly use:
->=20
-> Unfortunately I think IBM doesn't generate aliases at all.  I have no
-> idea how to set one (I can't find any documentation on what commands
-> are available on IBM's openfirmware).
->=20
-> > prefix=3D(/pci@800000020000200/pci1014\,02BD@1/sas/disk@20000,4)/
-> > I have some code on ls issue but the problem is to reliably determine=
- if 2 nodes are really the same device
->=20
-> So that syntax should work?
->=20
-> I tried doing something like:
-> ls (/pci@800000020000200/pci1014\,02BD@1/sas/disk@20000,4)/
->=20
-> It didn't like it.
->=20
-> ls (/pci@800000020000200/pci1014\,02BD@1/sas/disk@20000:4)/
->=20
-> didn't work either as far as I recall.
->=20
-> I will keep trying though.
+On Fri, Jul 23, 2010 at 01:46:57PM -0400, Lennart Sorensen wrote:
+> Hmm.  Neat.  I will give that a try.
+> 
+> So with /dev/sda4 a fat partition, I still didn't have any luck with:
+> 
+> boot hd:4,\grub
+> 
+> I just get:
+> 
+> 0 > boot hd:4,\grub  ok                                                                                                                                                                                                                                                        
+> 0 >
 
-OK, so after setting the devalias I tried booting grub from the PReP boot=
- partition I dd'd it to.  Now I get:
+So right now I have this state:
 
-grub> ls (                                                               =
-                                                                         =
-                                                                         =
-                                                   =20
-Possible devices are:                                                    =
-                                                                         =
-                                                                         =
-                                                   =20
-                                                                         =
-                                                                         =
-                                                                         =
-                                                   =20
- md0 md1 hd                                                              =
-                                                                         =
-                                                                         =
-                                                   =20
-grub> ls (                                                               =
-                                                                         =
-                                                                         =
-                                                   =20
-Possible devices are:                                                    =
-                                                                         =
-                                                                         =
-                                                   =20
-                                                                         =
-                                                                         =
-                                                                         =
-                                                   =20
- md0 md1 hd                                                              =
-                                                                         =
-                                                                         =
-                                                   =20
-grub> ls (hd,                                                            =
-                                                                         =
-                                                                         =
-                                                   =20
-Possible partitions are:                                                 =
-                                                                         =
-                                                                         =
-                                                   =20
-                                                                         =
-                                                                         =
-                                                                         =
-                                                   =20
-        Partition hd,msdos1: Unknown filesystem                          =
-                                                                         =
-                                                                         =
-                                                   =20
-        Partition hd,msdos2: Filesystem type ext2 - Label "ROOT" - Last m=
-odification time                                                         =
-                                                                         =
-                                                   =20
-2010-07-23 16:19:51 Friday, UUID 43073e86-01fb-4371-8598-863fbd0beddf    =
-                                                                         =
-                                                                         =
-                                                   =20
-        Partition hd,msdos3: Unknown filesystem                          =
-                                                                         =
-                                                                         =
-                                                   =20
-        Partition hd,msdos4: Filesystem type fat, UUID 4183-cb50         =
-                                                                         =
-                                                                         =
-                                                   =20
-                                                                         =
-                                                                         =
-                                                                         =
-                                                   =20
-grub> ls (hd,msdos                                                       =
-                                                                         =
-                                                                         =
-                                                   =20
-Possible partitions are:                                                 =
-                                                                         =
-                                                                         =
-                                                   =20
-                                                                         =
-                                                                         =
-                                                                         =
-                                                   =20
-        Partition hd,msdos1: Unknown filesystem                          =
-                                                                         =
-                                                                         =
-                                                   =20
-        Partition hd,msdos2: Filesystem type ext2 - Label "ROOT" - Last m=
-odification time                                                         =
-                                                                         =
-                                                   =20
-2010-07-23 16:19:51 Friday, UUID 43073e86-01fb-4371-8598-863fbd0beddf    =
-                                                                         =
-                                                                         =
-                                                   =20
-        Partition hd,msdos3: Unknown filesystem                          =
-                                                                         =
-                                                                         =
-                                                   =20
-        Partition hd,msdos4: Filesystem type fat, UUID 4183-cb50         =
-                                                                         =
-                                                                         =
-                                                   =20
-                                                                         =
-                                                                         =
-                                                                         =
-                                                   =20
-grub> ls (hd,msdos
+If I go to the open firmware prompt and do:
 
-Now we are getting somewhere.  So it seems even with a fat12 partition,
-the open firmware on the IBM box still won't boot from a file.
+devalias hd /pci@800000020000200/pci1014,02BD@1/sas/disk@20000
+boot hd
 
-Unfortunately on reboot, my devalias is gone.  How do I make it remember =
-it?
+Then I can boot the grub image I dd'd to the /dev/sda1 PReP boot
+partition.  I can then boot linux after loading the configfile manually
+(grub doesn't seem to know /dev/sda4 is where to look for it since it
+booted from /dev/sda1 I guess).
 
---=20
+The devalias won't stay across reboots (Rather annoying).
+
+So I can now boot from disk with some manual intervention.  That's getting
+really close then.
+
+-- 
 Len Sorensen
 
