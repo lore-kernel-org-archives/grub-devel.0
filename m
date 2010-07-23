@@ -1,48 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OcOYq-0002dz-GD
-	for mharc-grub-devel@gnu.org; Fri, 23 Jul 2010 16:09:36 -0400
-Received: from [140.186.70.92] (port=51149 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OcOYm-0002cR-QC
-	for grub-devel@gnu.org; Fri, 23 Jul 2010 16:09:35 -0400
+	id 1OcOqv-0002CF-Ou
+	for mharc-grub-devel@gnu.org; Fri, 23 Jul 2010 16:28:17 -0400
+Received: from [140.186.70.92] (port=38542 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OcOqs-0002BV-Pv
+	for grub-devel@gnu.org; Fri, 23 Jul 2010 16:28:16 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <richardvoigt@gmail.com>) id 1OcOYj-0004id-U2
-	for grub-devel@gnu.org; Fri, 23 Jul 2010 16:09:30 -0400
-Received: from mail-vw0-f41.google.com ([209.85.212.41]:35110)
+	(envelope-from <seth.goldberg@oracle.com>) id 1OcOqr-0007st-6a
+	for grub-devel@gnu.org; Fri, 23 Jul 2010 16:28:14 -0400
+Received: from rcsinet10.oracle.com ([148.87.113.121]:20581)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <richardvoigt@gmail.com>) id 1OcOYj-0004iY-OH
-	for grub-devel@gnu.org; Fri, 23 Jul 2010 16:09:29 -0400
-Received: by vws16 with SMTP id 16so692207vws.0
-	for <grub-devel@gnu.org>; Fri, 23 Jul 2010 13:09:29 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:received:in-reply-to
-	:references:date:message-id:subject:from:to:content-type;
-	bh=mP69S5G/iGcqwDnTJhZSISGXtB69vOpJ2x1zbyNRaCQ=;
-	b=qfVrfegwqkSryc8Mo7HsVc1uTz9NOZUsiX8MNCITuVZQ4LCVI0Ecg/V9QPKIz4XtLw
-	suo8sTfdQl5Ls29R3KHZcYGELeg3+c+T19TWz4k2vpfVHwS9VTe/6GSGIZEd0wRKpGqJ
-	8zA87ctYORCo+GpIHPxW9LKRbwIf6+81o9gyI=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=H98dboruVVylCjbPppLSLBp8dyAiWg4b+FhuaM0pKFveF9qp56UP62JJE0PxqY9R/K
-	aojBebEl9nVzr01GZpx0sy67QeLI9HA3B+wcIHsAkoo9hMBIqQYKqZZfIvMo280CgUis
-	EAVRl/cfulRPSOzfZZmhCY2cP0YGOdIXO7ix0=
-MIME-Version: 1.0
-Received: by 10.220.76.74 with SMTP id b10mr2090832vck.218.1279915768881; Fri, 
-	23 Jul 2010 13:09:28 -0700 (PDT)
-Received: by 10.220.175.87 with HTTP; Fri, 23 Jul 2010 13:09:28 -0700 (PDT)
-In-Reply-To: <AANLkTikB1F8J2WYOBQeOmN6piOXxdu-TAVcPh5FpM4su@mail.gmail.com>
-References: <20100623213838.GI21862@riva.ucam.org> <4C24F508.6040501@gmail.com>
-	<20100723111440.GU21862@riva.ucam.org>
-	<AANLkTimsSzu6rMXAHenwjrV_uRJ8+MoHFtxAToJB4Qth@mail.gmail.com>
-	<4C49D2BB.4050901@t-online.de>
-	<AANLkTikB1F8J2WYOBQeOmN6piOXxdu-TAVcPh5FpM4su@mail.gmail.com>
-Date: Fri, 23 Jul 2010 15:09:28 -0500
-Message-ID: <AANLkTi=_LyV10q=mQj04ALW6ENHexO-MCbe7P+BC2-_2@mail.gmail.com>
-From: "richardvoigt@gmail.com" <richardvoigt@gmail.com>
+	(envelope-from <seth.goldberg@oracle.com>) id 1OcOqr-0007s7-11
+	for grub-devel@gnu.org; Fri, 23 Jul 2010 16:28:13 -0400
+Received: from acsinet15.oracle.com (acsinet15.oracle.com [141.146.126.227])
+	by rcsinet10.oracle.com (Switch-3.4.2/Switch-3.4.2) with ESMTP id
+	o6NKS7XL029109
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
+	for <grub-devel@gnu.org>; Fri, 23 Jul 2010 20:28:09 GMT
+Received: from acsmt355.oracle.com (acsmt355.oracle.com [141.146.40.155])
+	by acsinet15.oracle.com (Switch-3.4.2/Switch-3.4.1) with ESMTP id
+	o6N9hhNu027424
+	for <grub-devel@gnu.org>; Fri, 23 Jul 2010 20:28:07 GMT
+Received: from abhmt009.oracle.com by acsmt355.oracle.com
+	with ESMTP id 432254571279916871; Fri, 23 Jul 2010 13:27:51 -0700
+Received: from kasha (/10.1.48.74) by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Fri, 23 Jul 2010 13:27:50 -0700
+Date: Fri, 23 Jul 2010 13:26:49 -0700 (PDT)
+From: Seth Goldberg <seth.goldberg@oracle.com>
+X-X-Sender: sethg@bergsoft.local
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=0016e64769e4bf2376048c139c87
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Optimise memset on i386
+In-Reply-To: <AANLkTin5Gf3sD8YDT9FjuarW-+1KFV6aRmH10EuaR1oV@mail.gmail.com>
+Message-ID: <alpine.GSO.2.00.1007231316410.101472@oretfbsg.ybpny>
+References: <AANLkTikXMUh6OP2g_r2Ah_KCfTVuU3S6XwvZ7YA6nGWX@mail.gmail.com>
+	<4C476C56.3070106@gmail.com>
+	<alpine.GSO.2.00.1007211455180.101472@oretfbsg.ybpny>
+	<AANLkTinn8nQaqrqv-OO54JNrKk5gbdo-4iRbT-sAeRB1@mail.gmail.com>
+	<alpine.GSO.2.00.1007221116000.101472@oretfbsg.ybpny>
+	<AANLkTin5Gf3sD8YDT9FjuarW-+1KFV6aRmH10EuaR1oV@mail.gmail.com>
+User-Agent: Alpine 2.00 (GSO 1167 2008-08-23)
+MIME-Version: 1.0
+Content-Type: MULTIPART/MIXED;
+	BOUNDARY="-559023410-1607110595-1279916810=:101472"
+X-Source-IP: acsmt355.oracle.com [141.146.40.155]
+X-Auth-Type: Internal IP
+X-CT-RefId: str=0001.0A090203.4C49FB57.01C6:SCFMA4539814,ss=1,fgs=0
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: ZFS on Debian GNU/kFreeBSD
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,103 +57,99 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 23 Jul 2010 20:09:35 -0000
+X-List-Received-Date: Fri, 23 Jul 2010 20:28:16 -0000
 
---0016e64769e4bf2376048c139c87
-Content-Type: text/plain; charset=UTF-8
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
 
-On Fri, Jul 23, 2010 at 2:48 PM, richardvoigt@gmail.com <
-richardvoigt@gmail.com> wrote:
+---559023410-1607110595-1279916810=:101472
+Content-Type: TEXT/PLAIN; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: QUOTED-PRINTABLE
 
->
->
-> On Fri, Jul 23, 2010 at 12:34 PM, Christian Franke <
-> Christian.Franke@t-online.de> wrote:
->
->> richardvoigt wrote:
+
+
+Quoting Robert Millan, who wrote the following on Fri, 23 Jul 2010:
+
+> 2010/7/22 Seth Goldberg <seth.goldberg@oracle.com>
+>>> I guess the API exported by libzfs can serve for this? =A0But first, I
+>>> have some concern about zfs.mod, I'll write a detailed mail about that
+>>> later.
 >>
->>>
->>> might I suggest:
->>>
->>> unsigned long patternl = pattern8;
->>> patternl |= patternl << 8;
->>> patternl |= patternl << 16;
->>> patternl |= patternl << 32;
->>> patternl |= patternl << 64;
->>>
->>> O(lg N) instead of O(N), no loop, no branches, and the compiler should be
->>> smart enough to optimize away the last two lines on systems with narrower
->>> long.
->>>
->>
->> The latter is unfortunately not the case. At least gcc 4.5.0 prints a
->> warning but still produces code.
->>
->>
-> Ok then, a compile-time conditional should fix that.
+>> =A0That's how I'm implementing it, though libzfs is technically an uncom=
+mitted interface.
 >
+> What are you currently implementing? I just want to make sure I don't
+> duplicate existing work.
+
+  Sure -- The code I currently have in getroot.c and util.c is ugly (it's=
+=20
+filesystem-aware), because of the disparity in the design as you mentioned.=
+=20
+The code currently stat()s the given file, gets the st_dev and uses that to=
+=20
+correlate the filesystem with the major/minor available via getextmntent().=
+=20
+It then looks at mnt_special (which is the zpool/zfs name) and looks up the=
+=20
+pool via libzfs's zpool_get_physpath() (which only returns one device,=20
+incidentally, which is fine for now for testing, but is not good enough for=
+ a=20
+fault-tolerant configuration).  I also made modifications to=20
+grub_make_system_path_relative_to_its_root() to adapt the pathname passed i=
+n=20
+to Vladimir's current zfs design (/<fsname>@/<path>).  I now have working=
+=20
+grub-probe and grub-setup (For Solaris's uses, I'm modifying grub-setup to =
+use=20
+the boot slice in a Solaris partition instead of the zfs filesystem slice=
+=20
+(because that's where our tools look for the boot loader on disk). Other OS=
+es=20
+that use zfs can simply embed core into the zfs boot block area (which is o=
+ver=20
+3M in size).
+
+I like the idea of having the zfs stuff conform to the abstraction (though =
+I=20
+think it's unique in its ability to use different-size disks, arbitrary=20
+partitions, etc, as part of its pool, so assuming that's workable in the GR=
+UB2=20
+design, I'd much rather see (<poolname>)/filesystem[@snapshot]/<path> at th=
+e=20
+top-level than have to deal with the disk partitions individually).  Since=
+=20
+it's not an abstraction today, the code to deal with it has been a bit ugly=
+ --=20
+I'm all for clean design here.
+
+
 >
-
-Thanks to Seth for pointing out my obvious bug.
-
-unsigned long patternl = pattern8;
-if (1 < sizeof patternl) patternl |= patternl << 8;
-if (2 < sizeof patternl) patternl |= patternl << 16;
-if (4 < sizeof patternl) patternl |= patternl << 32;
-if (8 < sizeof patternl) patternl |= patternl << 64;
-
-
-
-> I'm pretty confident in gcc's ability to optimize this version.  I hope.
+>>> Uhm this sounds wrong, grub-setup isn't meant to handle filesystems
+>>> (it does something like you describe for RAID1, but only because it
+>>> can rely on the storage backend being 1:1).
+>>
+>> =A0[...] To be truly fault-tolerant, if we're booting from a zfs pool, t=
+here must be an embedded config file that searches for a (non-faulted) root=
+ device from the pool's mirrors as well. =A0Separate invocations for each d=
+evice in the root pool mirror are fine, though.
 >
+> Ah, I understand you now. You want to take advantage of ZFS' fault-toller=
+ancy
+> for boot blocks. I'm not sure this would make sense, because we have to g=
+ive
+> up at some point (e.g. boot.img can't benefit from this), so we're just m=
+oving
+> the line. In any case, I just want the basic functionality to work and it=
+'s not
 
---0016e64769e4bf2376048c139c87
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+  Actually, that's not true.  Even boot.img can benefit if the system firmw=
+are=20
+cannot read from the disk (then fails over to the next bootable device in t=
+he=20
+device list -- and that's exactly what we do today on BIOS systems, and it=
+=20
+works well).
 
-<br><br><div class=3D"gmail_quote">On Fri, Jul 23, 2010 at 2:48 PM, <a href=
-=3D"mailto:richardvoigt@gmail.com">richardvoigt@gmail.com</a> <span dir=3D"=
-ltr">&lt;<a href=3D"mailto:richardvoigt@gmail.com">richardvoigt@gmail.com</=
-a>&gt;</span> wrote:<br>
-<blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1p=
-x #ccc solid;padding-left:1ex;"><br><br><div class=3D"gmail_quote"><div cla=
-ss=3D"im">On Fri, Jul 23, 2010 at 12:34 PM, Christian Franke <span dir=3D"l=
-tr">&lt;<a href=3D"mailto:Christian.Franke@t-online.de" target=3D"_blank">C=
-hristian.Franke@t-online.de</a>&gt;</span> wrote:<br>
-<blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1p=
-x #ccc solid;padding-left:1ex">
-<div>richardvoigt wrote:<br>
-<blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1p=
-x #ccc solid;padding-left:1ex">
-<br>
-might I suggest:<br>
-<br>
-unsigned long patternl =3D pattern8;<br>
-patternl |=3D patternl &lt;&lt; 8;<br>
-patternl |=3D patternl &lt;&lt; 16;<br>
-patternl |=3D patternl &lt;&lt; 32;<br>
-patternl |=3D patternl &lt;&lt; 64;<br>
-<br>
-O(lg N) instead of O(N), no loop, no branches, and the compiler should be s=
-mart enough to optimize away the last two lines on systems with narrower lo=
-ng.<br>
-</blockquote>
-<br></div>
-The latter is unfortunately not the case. At least gcc 4.5.0 prints a warni=
-ng but still produces code.<br><br></blockquote><div><br></div></div><div>O=
-k then, a compile-time conditional should fix that.</div><div>=C2=A0</div><=
-/div>
-</blockquote><div><br></div><div>Thanks to Seth for pointing out my obvious=
- bug.</div><div><br></div><div>unsigned long patternl =3D pattern8;<br>if (=
-1 &lt; sizeof patternl)=C2=A0patternl |=3D patternl &lt;&lt; 8;<br>if (2 &l=
-t; sizeof patternl) patternl |=3D patternl &lt;&lt; 16;<br>
-if (4 &lt; sizeof patternl)=C2=A0patternl |=3D patternl &lt;&lt; 32;<br>if =
-(8 &lt; sizeof patternl)=C2=A0patternl |=3D patternl &lt;&lt; 64;</div><div=
->=C2=A0</div><div>=C2=A0</div><blockquote class=3D"gmail_quote" style=3D"ma=
-rgin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex;">
-<div class=3D"gmail_quote"><div></div><div>I&#39;m pretty confident in gcc&=
-#39;s ability to optimize this version. =C2=A0I hope.</div></div>
-</blockquote></div><br>
-
---0016e64769e4bf2376048c139c87--
+  --S
+---559023410-1607110595-1279916810=:101472--
 
