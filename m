@@ -1,45 +1,56 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OcKbs-0004b4-Ul
-	for mharc-grub-devel@gnu.org; Fri, 23 Jul 2010 11:56:28 -0400
-Received: from [140.186.70.92] (port=54063 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OcKbq-0004av-So
-	for grub-devel@gnu.org; Fri, 23 Jul 2010 11:56:27 -0400
+	id 1OcLdp-00061k-6V
+	for mharc-grub-devel@gnu.org; Fri, 23 Jul 2010 13:02:33 -0400
+Received: from [140.186.70.92] (port=52663 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OcLdl-0005xV-Ny
+	for grub-devel@gnu.org; Fri, 23 Jul 2010 13:02:30 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <richardvoigt@gmail.com>) id 1OcKbp-0002nJ-Kp
-	for grub-devel@gnu.org; Fri, 23 Jul 2010 11:56:26 -0400
-Received: from mail-vw0-f41.google.com ([209.85.212.41]:45489)
+	(envelope-from <phcoder@gmail.com>) id 1OcLdk-00065v-8L
+	for grub-devel@gnu.org; Fri, 23 Jul 2010 13:02:29 -0400
+Received: from mail-fx0-f41.google.com ([209.85.161.41]:57718)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <richardvoigt@gmail.com>) id 1OcKbp-0002nA-I3
-	for grub-devel@gnu.org; Fri, 23 Jul 2010 11:56:25 -0400
-Received: by vws16 with SMTP id 16so403761vws.0
-	for <grub-devel@gnu.org>; Fri, 23 Jul 2010 08:56:24 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1OcLdj-00065l-St
+	for grub-devel@gnu.org; Fri, 23 Jul 2010 13:02:28 -0400
+Received: by fxm20 with SMTP id 20so5723401fxm.0
+	for <grub-devel@gnu.org>; Fri, 23 Jul 2010 10:02:27 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:received:in-reply-to
-	:references:date:message-id:subject:from:to:content-type;
-	bh=3UTYGsEjlWKeGXhaofuUQAFXktVqgaUznoR1bFbr7nM=;
-	b=n8dsi2cRoF1lGEiGsBqn9fw6QmooYVv/Z+LRPVTlKeo0+5IZRexWBBI2UBbumCp+RH
-	VDH+cVAq0v8H0qs6HDIkTJjnJTtIfiow+4iGP0oqyRAe7I9Yu3CyQEpcxpp+7ZENWjv3
-	dHrk5lxfkkEYwHHXI6/6lIZ2wb435xn52IhQY=
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:x-enigmail-version:content-type;
+	bh=FLG+JHrsuF1qiLbAHYGDxWa+4MjCHh21AokhhU9y4KA=;
+	b=ontR8hD5r98q7c2cagIHTdkZgUfTdJpWLEd1fzMQ8Gq7PXBwG7CRDEJwSOIjKFJheV
+	c4swZKc2XtKELG22x1NSmI40PNQBvIfMpdX8wwOPlJ0u084kdefcl1lFm76eJ8pghb7x
+	Gpdt/BbABxVQWH0713eRqckiaadYiIu9KP/YI=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=T2cwea6L0qvqJlh9GknqVLzY6uTB4Ky1suCpVrJI3934X72b+1LMbuMsYZGNWNU/O5
-	smtTV305hbGiuJGxXDDX3W5G+177JWIuiHPUc0AR0ovUgvmULBy8pesrKLAOuD0ldfyx
-	ZhxvKs8Kb4sLTT45zBhbvaaDoKRuOXGWjAmfE=
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	b=cn0njq1YrgNSwIyu8JQDq9xN3QEXBDNFt/rZPjQmKE5w3PiqeOJEvRqGRa4k3G4kOo
+	wJqXhrUQjMKsNm26VJ1DAZzVV60l057ceA34cxPF037fHwfsvCj+sQZ8p3tvoVvDoYGT
+	PMwRcQCgH8cFnJ1TeVn+CMa9w6hH6pP8SdHWo=
+Received: by 10.223.113.5 with SMTP id y5mr3493329fap.93.1279904546699;
+	Fri, 23 Jul 2010 10:02:26 -0700 (PDT)
+Received: from debian.bg45.phnet (vpn-global-dhcp3-196.ethz.ch
+	[129.132.210.196])
+	by mx.google.com with ESMTPS id w11sm154419fao.37.2010.07.23.10.02.25
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Fri, 23 Jul 2010 10:02:25 -0700 (PDT)
+Message-ID: <4C49CB17.5040307@gmail.com>
+Date: Fri, 23 Jul 2010 19:02:15 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
+	rv:1.9.1.10) Gecko/20100620 Icedove/3.0.5
 MIME-Version: 1.0
-Received: by 10.220.88.138 with SMTP id a10mr1840435vcm.96.1279900584474; Fri, 
-	23 Jul 2010 08:56:24 -0700 (PDT)
-Received: by 10.220.175.87 with HTTP; Fri, 23 Jul 2010 08:56:24 -0700 (PDT)
-In-Reply-To: <20100723111440.GU21862@riva.ucam.org>
-References: <20100623213838.GI21862@riva.ucam.org> <4C24F508.6040501@gmail.com>
-	<20100723111440.GU21862@riva.ucam.org>
-Date: Fri, 23 Jul 2010 10:56:24 -0500
-Message-ID: <AANLkTimsSzu6rMXAHenwjrV_uRJ8+MoHFtxAToJB4Qth@mail.gmail.com>
-From: "richardvoigt@gmail.com" <richardvoigt@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=0016363b7b70af779b048c10130b
+To: grub-devel@gnu.org
+References: <20100722212326.GJ2632@caffeine.csclub.uwaterloo.ca>	<4C492F0B.6020701@gmail.com>	<20100723135737.GK2632@caffeine.csclub.uwaterloo.ca>
+	<20100723153925.GL2632@caffeine.csclub.uwaterloo.ca>
+In-Reply-To: <20100723153925.GL2632@caffeine.csclub.uwaterloo.ca>
+X-Enigmail-Version: 1.0.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enigBA489666F6D8E1228B321ABA"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Optimise memset on i386
+Subject: Re: grub2 on power6 box.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,54 +63,120 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 23 Jul 2010 15:56:28 -0000
+X-List-Received-Date: Fri, 23 Jul 2010 17:02:31 -0000
 
---0016363b7b70af779b048c10130b
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enigBA489666F6D8E1228B321ABA
 Content-Type: text/plain; charset=UTF-8
-
-[snip]
-
-> +      unsigned long patternl = 0;
-> +      grub_size_t i;
-> +
-> +      for (i = 0; i < sizeof (unsigned long); i++)
-> +       patternl |= ((unsigned long) pattern8) << (8 * i);
-> +
->
-
-might I suggest:
-
-unsigned long patternl = pattern8;
-patternl |= patternl << 8;
-patternl |= patternl << 16;
-patternl |= patternl << 32;
-patternl |= patternl << 64;
-
-O(lg N) instead of O(N), no loop, no branches, and the compiler should be
-smart enough to optimize away the last two lines on systems with narrower
-long.
-
---0016363b7b70af779b048c10130b
-Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-<div class=3D"gmail_quote"><div>[snip]=C2=A0</div><blockquote class=3D"gmai=
-l_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left=
-:1ex;">
-+ =C2=A0 =C2=A0 =C2=A0unsigned long patternl =3D 0;<br>
-+ =C2=A0 =C2=A0 =C2=A0grub_size_t i;<br>
-+<br>
-+ =C2=A0 =C2=A0 =C2=A0for (i =3D 0; i &lt; sizeof (unsigned long); i++)<br>
-+ =C2=A0 =C2=A0 =C2=A0 patternl |=3D ((unsigned long) pattern8) &lt;&lt; (8=
- * i);<br>
-+<br></blockquote><div><br></div><div>might I suggest:</div><div><br></div>=
-<div>unsigned long patternl =3D pattern8;=C2=A0</div><div>patternl |=3D pat=
-ternl &lt;&lt; 8;</div><div>patternl |=3D patternl &lt;&lt; 16;</div><div>p=
-atternl |=3D patternl &lt;&lt; 32;</div>
-<div>patternl |=3D patternl &lt;&lt; 64;</div><div><br></div><div>O(lg N) i=
-nstead of O(N), no loop, no branches, and the compiler should be smart enou=
-gh to optimize away the last two lines on systems with narrower long.</div>
-</div>
+On 07/23/2010 05:39 PM, Lennart Sorensen wrote:
+> On Fri, Jul 23, 2010 at 09:57:37AM -0400, Lennart Sorensen wrote:
+>  =20
+>> On Fri, Jul 23, 2010 at 07:56:27AM +0200, Vladimir '=CF=86-coder/phcod=
+er' Serbinenko wrote:
+>>    =20
+>>> On 07/22/2010 11:23 PM, Lennart Sorensen wrote:
+>>>      =20
+>>>> I am trying to use grub2 to boot an IBM p520 power6 box.  I know yab=
+oot
+>>>> can do the job, but it doesn't deal with software raid, ext4, LVM or=
 
---0016363b7b70af779b048c10130b--
+>>>> anything else useful.
+>>>>
+>>>> I have managed to get as far as booting to a grub prompt from disk.
+>>>> Unfortunately it doesn't appear to be seeing any disks at that point=
+=2E
+>>>>
+>>>> The way I got it this far was to create an 8MB (smallest cfdisk woul=
+d
+>>>> make) PReP boot partition, and then run grub-mkimage -n -o /tmp/grub=
+ -O
+>>>> powerpc-ieee1275 *.mod in the ieee1275 grub directory.  I then dd'd
+>>>> /tmp/grub to /dev/sda1 (the PReP boot partition).
+>>>>
+>>>>  =20
+>>>>        =20
+>>> You need to add -p "<your /boot/grub in grub notation>". Also avoid t=
+he
+>>> raid and lvm-related modules you don't need. OFW exposes ghost device=
+s
+>>> so assembling raids which involves looking at all devices is slow
+>>>      =20
+>> I will try that (although I think I did).
+>>
+>> I can't even get it to do ls on any disk or anything.  It really seems=
+
+>> to be behaving as if it doesn't detect any disks.
+>>    =20
+> So I fixed ofpathname (it was not working because it did find /sys -nam=
+e
+> $device, which mathes multiple things on modern kernels).  I changed th=
+e
+> find to find /sys -type d -name $device and now that works.  So now I
+> can run grub-install, but of course that just creates a /boot/grub/grub=
+
+> file with the main grub and a filesystem module attached.  It doesn't
+> actually boot.
+>
+> It set the
+> boot_device=3D/pci@800000020000200/pci1014,02BD@1/sas/disk@20000:4,\gru=
+b
+>
+> /dev/sda4 is a fat16 partition mounted as /boot/grub.  Unfortunately I
+> am not convinced the IBM boxes know how to read filesystems or boot
+> files.  It seems it only wants to read raw from a PReP boot partition.
+> So when I dd /boot/grub/grub to /dev/sda1 (an 8MB PReP boot partition)
+> the system does start grub, but of course since grub was only the core
+> plus the fat module, it just says:
+>
+> Welcome to GRUB!                                                       =
+                                                                         =
+                                                                         =
+                                                     =20
+>                                                                        =
+                                                                         =
+                                                                         =
+                                                     =20
+> error: no device is set.
+> Entering rescue mode...                                                =
+                                                                         =
+                                                                         =
+                                                     =20
+> grub rescue>
+>
+> So what do I do then to get it to know what device to use?
+>
+>  =20
+Right now grub2 lists only aliased devices. You can either alias your
+disk or directly use:
+
+prefix=3D(/pci@800000020000200/pci1014\,02BD@1/sas/disk@20000,4)/
+I have some code on ls issue but the problem is to reliably determine if =
+2 nodes are really the same device
+
+
+
+
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
+
+
+
+--------------enigBA489666F6D8E1228B321ABA
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.10 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+
+iF4EAREKAAYFAkxJyxcACgkQNak7dOguQglqmQEAl2B1vTLkU9SPNL+r2e2Anpd9
+XUie6IgidDsXSa6jJNkBAJe6ndjZMaoVVSNiMXUyQSszWWemhuDRKMI6qibehKZ/
+=0oqB
+-----END PGP SIGNATURE-----
+
+--------------enigBA489666F6D8E1228B321ABA--
 
