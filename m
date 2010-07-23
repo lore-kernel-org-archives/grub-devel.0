@@ -1,41 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OcOST-0005oh-OS
-	for mharc-grub-devel@gnu.org; Fri, 23 Jul 2010 16:03:01 -0400
-Received: from [140.186.70.92] (port=37556 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OcOSQ-0005oW-K8
-	for grub-devel@gnu.org; Fri, 23 Jul 2010 16:02:59 -0400
+	id 1OcOYq-0002dz-GD
+	for mharc-grub-devel@gnu.org; Fri, 23 Jul 2010 16:09:36 -0400
+Received: from [140.186.70.92] (port=51149 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OcOYm-0002cR-QC
+	for grub-devel@gnu.org; Fri, 23 Jul 2010 16:09:35 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1OcOSP-0003rT-42
-	for grub-devel@gnu.org; Fri, 23 Jul 2010 16:02:58 -0400
-Received: from caffeine.csclub.uwaterloo.ca ([129.97.134.17]:40384)
+	(envelope-from <richardvoigt@gmail.com>) id 1OcOYj-0004id-U2
+	for grub-devel@gnu.org; Fri, 23 Jul 2010 16:09:30 -0400
+Received: from mail-vw0-f41.google.com ([209.85.212.41]:35110)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1OcOSO-0003rN-VE
-	for grub-devel@gnu.org; Fri, 23 Jul 2010 16:02:57 -0400
-Received: from caffeine.csclub.uwaterloo.ca (localhost [127.0.0.1])
-	by caffeine.csclub.uwaterloo.ca (Postfix) with ESMTP id 34B2DB509
-	for <grub-devel@gnu.org>; Fri, 23 Jul 2010 16:02:56 -0400 (EDT)
-Received: by caffeine.csclub.uwaterloo.ca (Postfix, from userid 20367)
-	id 2540EB83F; Fri, 23 Jul 2010 16:02:56 -0400 (EDT)
-Date: Fri, 23 Jul 2010 16:02:56 -0400
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20100723200256.GR2632@caffeine.csclub.uwaterloo.ca>
-References: <20100722212326.GJ2632@caffeine.csclub.uwaterloo.ca>
-	<4C492F0B.6020701@gmail.com>
-	<20100723135737.GK2632@caffeine.csclub.uwaterloo.ca>
-	<20100723153925.GL2632@caffeine.csclub.uwaterloo.ca>
-	<4C49CB17.5040307@gmail.com>
-	<20100723173608.GM2632@caffeine.csclub.uwaterloo.ca>
-	<20100723175634.GO2632@caffeine.csclub.uwaterloo.ca>
-	<20100723183548.GQ2632@caffeine.csclub.uwaterloo.ca>
+	(envelope-from <richardvoigt@gmail.com>) id 1OcOYj-0004iY-OH
+	for grub-devel@gnu.org; Fri, 23 Jul 2010 16:09:29 -0400
+Received: by vws16 with SMTP id 16so692207vws.0
+	for <grub-devel@gnu.org>; Fri, 23 Jul 2010 13:09:29 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:received:in-reply-to
+	:references:date:message-id:subject:from:to:content-type;
+	bh=mP69S5G/iGcqwDnTJhZSISGXtB69vOpJ2x1zbyNRaCQ=;
+	b=qfVrfegwqkSryc8Mo7HsVc1uTz9NOZUsiX8MNCITuVZQ4LCVI0Ecg/V9QPKIz4XtLw
+	suo8sTfdQl5Ls29R3KHZcYGELeg3+c+T19TWz4k2vpfVHwS9VTe/6GSGIZEd0wRKpGqJ
+	8zA87ctYORCo+GpIHPxW9LKRbwIf6+81o9gyI=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type;
+	b=H98dboruVVylCjbPppLSLBp8dyAiWg4b+FhuaM0pKFveF9qp56UP62JJE0PxqY9R/K
+	aojBebEl9nVzr01GZpx0sy67QeLI9HA3B+wcIHsAkoo9hMBIqQYKqZZfIvMo280CgUis
+	EAVRl/cfulRPSOzfZZmhCY2cP0YGOdIXO7ix0=
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20100723183548.GQ2632@caffeine.csclub.uwaterloo.ca>
-User-Agent: Mutt/1.5.18 (2008-05-17)
-From: lsorense@csclub.uwaterloo.ca (Lennart Sorensen)
-X-Virus-Scanned: ClamAV using ClamSMTP
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: grub2 on power6 box.
+Received: by 10.220.76.74 with SMTP id b10mr2090832vck.218.1279915768881; Fri, 
+	23 Jul 2010 13:09:28 -0700 (PDT)
+Received: by 10.220.175.87 with HTTP; Fri, 23 Jul 2010 13:09:28 -0700 (PDT)
+In-Reply-To: <AANLkTikB1F8J2WYOBQeOmN6piOXxdu-TAVcPh5FpM4su@mail.gmail.com>
+References: <20100623213838.GI21862@riva.ucam.org> <4C24F508.6040501@gmail.com>
+	<20100723111440.GU21862@riva.ucam.org>
+	<AANLkTimsSzu6rMXAHenwjrV_uRJ8+MoHFtxAToJB4Qth@mail.gmail.com>
+	<4C49D2BB.4050901@t-online.de>
+	<AANLkTikB1F8J2WYOBQeOmN6piOXxdu-TAVcPh5FpM4su@mail.gmail.com>
+Date: Fri, 23 Jul 2010 15:09:28 -0500
+Message-ID: <AANLkTi=_LyV10q=mQj04ALW6ENHexO-MCbe7P+BC2-_2@mail.gmail.com>
+From: "richardvoigt@gmail.com" <richardvoigt@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary=0016e64769e4bf2376048c139c87
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] Optimise memset on i386
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,77 +55,103 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 23 Jul 2010 20:02:59 -0000
+X-List-Received-Date: Fri, 23 Jul 2010 20:09:35 -0000
 
-On Fri, Jul 23, 2010 at 02:35:48PM -0400, Lennart Sorensen wrote:
-> Turns out using nvalias instead of devalias makes it permanent.
-> 
-> So I now boot to grub directly with an nvalias hd /pci.... set and
-> boot-device set to hd (which means boot the PReP boot partition).
-> 
-> I now have to set root manually to (md0) and then load /boot/grub/grub.cfg
-> as a configfile.  Then I can boot.  The fat partition is now needed
-> at all.  The grub image has mdraid, raid and ext modules included in it
-> and then dd'd to the PReP partition.
-> 
-> So how do I convince grub where to look for the config, or should I
-> create a small config file that sets the root and loads a config file
-> and embed that in the image perhaps?
+--0016e64769e4bf2376048c139c87
+Content-Type: text/plain; charset=UTF-8
 
-OK, I am now booting from the disk directly.  Here are the steps I took.
-Perhaps someone can help make grub-install actually work out of the box
-on the IBM pSeries based on this.
+On Fri, Jul 23, 2010 at 2:48 PM, richardvoigt@gmail.com <
+richardvoigt@gmail.com> wrote:
 
-I created a permanent devalias called hd using:
-nvalias hd
+>
+>
+> On Fri, Jul 23, 2010 at 12:34 PM, Christian Franke <
+> Christian.Franke@t-online.de> wrote:
+>
+>> richardvoigt wrote:
+>>
+>>>
+>>> might I suggest:
+>>>
+>>> unsigned long patternl = pattern8;
+>>> patternl |= patternl << 8;
+>>> patternl |= patternl << 16;
+>>> patternl |= patternl << 32;
+>>> patternl |= patternl << 64;
+>>>
+>>> O(lg N) instead of O(N), no loop, no branches, and the compiler should be
+>>> smart enough to optimize away the last two lines on systems with narrower
+>>> long.
+>>>
+>>
+>> The latter is unfortunately not the case. At least gcc 4.5.0 prints a
+>> warning but still produces code.
+>>
+>>
+> Ok then, a compile-time conditional should fix that.
+>
+>
 
-I set boot-device to hd
+Thanks to Seth for pointing out my obvious bug.
 
-The resulting nvram --print-config stuff is:
-devalias  valias hd /pci@800000020000200/pci1014,02BD@1/sas/disk@20000                                                                                                                                                                                                         
-use-nvramrc?=true                                                                                                                                                                                                                                                              
-boot-device=hd
+unsigned long patternl = pattern8;
+if (1 < sizeof patternl) patternl |= patternl << 8;
+if (2 < sizeof patternl) patternl |= patternl << 16;
+if (4 < sizeof patternl) patternl |= patternl << 32;
+if (8 < sizeof patternl) patternl |= patternl << 64;
 
-I have an msdos partition table on my two disks with:
-8MB partition1 type 0x41 (PReP boot partition)
-140GB partition2 type 0xfd (linux raid autodetect)
-6GB partition3 type 0xfd (linux raid autodetect)
 
-This is then turned into md0 (for the 140GB partitions) and md1 (for
-the 6GB partitions).  md1 is swap, md0 is root filesystem.
 
-Fixing ofpathname in powerpc-ibm-utils (debian package name) to use find
-/sys -type d -name $device makes it able to find the right OF pathnames,
-but grub is unable to use those at this time, hence the manual devalias
-above.  If grub ever did support the actual path, then the devalias
-won't be needed and the ofpathname fix would be required.
+> I'm pretty confident in gcc's ability to optimize this version.  I hope.
+>
 
-I ran grub-install /dev/sda1 after hacking the script to not complain
-about /boot/grub not being a seperate partition (that applies to Macs
-and such, not the IBM).  I noted what modules it generated /boot/grub/grub
-with.  It got the list right (ext2, mdraid, raid in my case) except it
-missed that the partition table format is part_msdos.  I added part_msdos
-and ram grub-mkimage again manually with the same arguments.  I also
-added -p '(md0)/boot/grub' to embed the correct path to /boot/grub into
-the image.  This was very important.  I then dd'd /boot/grub/grub to
-/dev/sda1 and /dev/sdb1 (the PReP partitions) and set the partitions
-bootable (not that I think it matters if they are bootable).
+--0016e64769e4bf2376048c139c87
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-After all that, the IBM pSeries p520 power6 now boots directly from disk.
+<br><br><div class=3D"gmail_quote">On Fri, Jul 23, 2010 at 2:48 PM, <a href=
+=3D"mailto:richardvoigt@gmail.com">richardvoigt@gmail.com</a> <span dir=3D"=
+ltr">&lt;<a href=3D"mailto:richardvoigt@gmail.com">richardvoigt@gmail.com</=
+a>&gt;</span> wrote:<br>
+<blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1p=
+x #ccc solid;padding-left:1ex;"><br><br><div class=3D"gmail_quote"><div cla=
+ss=3D"im">On Fri, Jul 23, 2010 at 12:34 PM, Christian Franke <span dir=3D"l=
+tr">&lt;<a href=3D"mailto:Christian.Franke@t-online.de" target=3D"_blank">C=
+hristian.Franke@t-online.de</a>&gt;</span> wrote:<br>
+<blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1p=
+x #ccc solid;padding-left:1ex">
+<div>richardvoigt wrote:<br>
+<blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1p=
+x #ccc solid;padding-left:1ex">
+<br>
+might I suggest:<br>
+<br>
+unsigned long patternl =3D pattern8;<br>
+patternl |=3D patternl &lt;&lt; 8;<br>
+patternl |=3D patternl &lt;&lt; 16;<br>
+patternl |=3D patternl &lt;&lt; 32;<br>
+patternl |=3D patternl &lt;&lt; 64;<br>
+<br>
+O(lg N) instead of O(N), no loop, no branches, and the compiler should be s=
+mart enough to optimize away the last two lines on systems with narrower lo=
+ng.<br>
+</blockquote>
+<br></div>
+The latter is unfortunately not the case. At least gcc 4.5.0 prints a warni=
+ng but still produces code.<br><br></blockquote><div><br></div></div><div>O=
+k then, a compile-time conditional should fix that.</div><div>=C2=A0</div><=
+/div>
+</blockquote><div><br></div><div>Thanks to Seth for pointing out my obvious=
+ bug.</div><div><br></div><div>unsigned long patternl =3D pattern8;<br>if (=
+1 &lt; sizeof patternl)=C2=A0patternl |=3D patternl &lt;&lt; 8;<br>if (2 &l=
+t; sizeof patternl) patternl |=3D patternl &lt;&lt; 16;<br>
+if (4 &lt; sizeof patternl)=C2=A0patternl |=3D patternl &lt;&lt; 32;<br>if =
+(8 &lt; sizeof patternl)=C2=A0patternl |=3D patternl &lt;&lt; 64;</div><div=
+>=C2=A0</div><div>=C2=A0</div><blockquote class=3D"gmail_quote" style=3D"ma=
+rgin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex;">
+<div class=3D"gmail_quote"><div></div><div>I&#39;m pretty confident in gcc&=
+#39;s ability to optimize this version. =C2=A0I hope.</div></div>
+</blockquote></div><br>
 
-So how would one explain to grub-install that it needs part_msdos when
-the partition tables that the md devices are running on are of type msdos?
-How would one make it automatically add the correct prefix (since it
-needs either (hd,msdos#)/boot/grub or (md0)/boot/grub or similar added
-instead of the default)?  And of course finally it would have to dd to
-the target device, rather than just create a file and try to make the
-firmware boot that file.  The boot device also has to be the full disk
-on the IBM, not a disk,partition,file combination.
-
-But hey, at least it can work with a bit of manual work.
-
-Thanks for the hints everyone.
-
--- 
-Len Sorensen
+--0016e64769e4bf2376048c139c87--
 
