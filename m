@@ -1,37 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OcKLU-000528-Ag
-	for mharc-grub-devel@gnu.org; Fri, 23 Jul 2010 11:39:32 -0400
-Received: from [140.186.70.92] (port=36124 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OcKLP-000500-Jp
-	for grub-devel@gnu.org; Fri, 23 Jul 2010 11:39:30 -0400
+	id 1OcKbs-0004b4-Ul
+	for mharc-grub-devel@gnu.org; Fri, 23 Jul 2010 11:56:28 -0400
+Received: from [140.186.70.92] (port=54063 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OcKbq-0004av-So
+	for grub-devel@gnu.org; Fri, 23 Jul 2010 11:56:27 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1OcKLO-00007D-C5
-	for grub-devel@gnu.org; Fri, 23 Jul 2010 11:39:27 -0400
-Received: from caffeine.csclub.uwaterloo.ca ([129.97.134.17]:41584)
+	(envelope-from <richardvoigt@gmail.com>) id 1OcKbp-0002nJ-Kp
+	for grub-devel@gnu.org; Fri, 23 Jul 2010 11:56:26 -0400
+Received: from mail-vw0-f41.google.com ([209.85.212.41]:45489)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1OcKLO-000075-7f
-	for grub-devel@gnu.org; Fri, 23 Jul 2010 11:39:26 -0400
-Received: from caffeine.csclub.uwaterloo.ca (localhost [127.0.0.1])
-	by caffeine.csclub.uwaterloo.ca (Postfix) with ESMTP id 7B6802223
-	for <grub-devel@gnu.org>; Fri, 23 Jul 2010 11:39:25 -0400 (EDT)
-Received: by caffeine.csclub.uwaterloo.ca (Postfix, from userid 20367)
-	id 6E29922A2; Fri, 23 Jul 2010 11:39:25 -0400 (EDT)
-Date: Fri, 23 Jul 2010 11:39:25 -0400
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20100723153925.GL2632@caffeine.csclub.uwaterloo.ca>
-References: <20100722212326.GJ2632@caffeine.csclub.uwaterloo.ca>
-	<4C492F0B.6020701@gmail.com>
-	<20100723135737.GK2632@caffeine.csclub.uwaterloo.ca>
+	(envelope-from <richardvoigt@gmail.com>) id 1OcKbp-0002nA-I3
+	for grub-devel@gnu.org; Fri, 23 Jul 2010 11:56:25 -0400
+Received: by vws16 with SMTP id 16so403761vws.0
+	for <grub-devel@gnu.org>; Fri, 23 Jul 2010 08:56:24 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:received:in-reply-to
+	:references:date:message-id:subject:from:to:content-type;
+	bh=3UTYGsEjlWKeGXhaofuUQAFXktVqgaUznoR1bFbr7nM=;
+	b=n8dsi2cRoF1lGEiGsBqn9fw6QmooYVv/Z+LRPVTlKeo0+5IZRexWBBI2UBbumCp+RH
+	VDH+cVAq0v8H0qs6HDIkTJjnJTtIfiow+4iGP0oqyRAe7I9Yu3CyQEpcxpp+7ZENWjv3
+	dHrk5lxfkkEYwHHXI6/6lIZ2wb435xn52IhQY=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type;
+	b=T2cwea6L0qvqJlh9GknqVLzY6uTB4Ky1suCpVrJI3934X72b+1LMbuMsYZGNWNU/O5
+	smtTV305hbGiuJGxXDDX3W5G+177JWIuiHPUc0AR0ovUgvmULBy8pesrKLAOuD0ldfyx
+	ZhxvKs8Kb4sLTT45zBhbvaaDoKRuOXGWjAmfE=
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20100723135737.GK2632@caffeine.csclub.uwaterloo.ca>
-User-Agent: Mutt/1.5.18 (2008-05-17)
-From: lsorense@csclub.uwaterloo.ca (Lennart Sorensen)
-X-Virus-Scanned: ClamAV using ClamSMTP
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: grub2 on power6 box.
+Received: by 10.220.88.138 with SMTP id a10mr1840435vcm.96.1279900584474; Fri, 
+	23 Jul 2010 08:56:24 -0700 (PDT)
+Received: by 10.220.175.87 with HTTP; Fri, 23 Jul 2010 08:56:24 -0700 (PDT)
+In-Reply-To: <20100723111440.GU21862@riva.ucam.org>
+References: <20100623213838.GI21862@riva.ucam.org> <4C24F508.6040501@gmail.com>
+	<20100723111440.GU21862@riva.ucam.org>
+Date: Fri, 23 Jul 2010 10:56:24 -0500
+Message-ID: <AANLkTimsSzu6rMXAHenwjrV_uRJ8+MoHFtxAToJB4Qth@mail.gmail.com>
+From: "richardvoigt@gmail.com" <richardvoigt@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary=0016363b7b70af779b048c10130b
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] Optimise memset on i386
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,75 +52,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 23 Jul 2010 15:39:30 -0000
+X-List-Received-Date: Fri, 23 Jul 2010 15:56:28 -0000
 
-On Fri, Jul 23, 2010 at 09:57:37AM -0400, Lennart Sorensen wrote:
-> On Fri, Jul 23, 2010 at 07:56:27AM +0200, Vladimir '=CF=86-coder/phcode=
-r' Serbinenko wrote:
-> > On 07/22/2010 11:23 PM, Lennart Sorensen wrote:
-> > > I am trying to use grub2 to boot an IBM p520 power6 box.  I know ya=
-boot
-> > > can do the job, but it doesn't deal with software raid, ext4, LVM o=
-r
-> > > anything else useful.
-> > >
-> > > I have managed to get as far as booting to a grub prompt from disk.
-> > > Unfortunately it doesn't appear to be seeing any disks at that poin=
-t.
-> > >
-> > > The way I got it this far was to create an 8MB (smallest cfdisk wou=
-ld
-> > > make) PReP boot partition, and then run grub-mkimage -n -o /tmp/gru=
-b -O
-> > > powerpc-ieee1275 *.mod in the ieee1275 grub directory.  I then dd'd
-> > > /tmp/grub to /dev/sda1 (the PReP boot partition).
-> > >
-> > >  =20
-> > You need to add -p "<your /boot/grub in grub notation>". Also avoid t=
-he
-> > raid and lvm-related modules you don't need. OFW exposes ghost device=
-s
-> > so assembling raids which involves looking at all devices is slow
->=20
-> I will try that (although I think I did).
->=20
-> I can't even get it to do ls on any disk or anything.  It really seems
-> to be behaving as if it doesn't detect any disks.
+--0016363b7b70af779b048c10130b
+Content-Type: text/plain; charset=UTF-8
 
-So I fixed ofpathname (it was not working because it did find /sys -name
-$device, which mathes multiple things on modern kernels).  I changed the
-find to find /sys -type d -name $device and now that works.  So now I
-can run grub-install, but of course that just creates a /boot/grub/grub
-file with the main grub and a filesystem module attached.  It doesn't
-actually boot.
+[snip]
 
-It set the
-boot_device=3D/pci@800000020000200/pci1014,02BD@1/sas/disk@20000:4,\grub
+> +      unsigned long patternl = 0;
+> +      grub_size_t i;
+> +
+> +      for (i = 0; i < sizeof (unsigned long); i++)
+> +       patternl |= ((unsigned long) pattern8) << (8 * i);
+> +
+>
 
-/dev/sda4 is a fat16 partition mounted as /boot/grub.  Unfortunately I
-am not convinced the IBM boxes know how to read filesystems or boot
-files.  It seems it only wants to read raw from a PReP boot partition.
-So when I dd /boot/grub/grub to /dev/sda1 (an 8MB PReP boot partition)
-the system does start grub, but of course since grub was only the core
-plus the fat module, it just says:
+might I suggest:
 
-Welcome to GRUB!                                                         =
-                                                                         =
-                                                                         =
-                                                   =20
-                                                                         =
-                                                                         =
-                                                                         =
-                                                   =20
-error: no device is set.
-Entering rescue mode...                                                  =
-                                                                         =
-                                                                         =
-                                                   =20
-grub rescue>
+unsigned long patternl = pattern8;
+patternl |= patternl << 8;
+patternl |= patternl << 16;
+patternl |= patternl << 32;
+patternl |= patternl << 64;
 
-So what do I do then to get it to know what device to use?
+O(lg N) instead of O(N), no loop, no branches, and the compiler should be
+smart enough to optimize away the last two lines on systems with narrower
+long.
 
---=20
-Len Sorensen
+--0016363b7b70af779b048c10130b
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<div class=3D"gmail_quote"><div>[snip]=C2=A0</div><blockquote class=3D"gmai=
+l_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left=
+:1ex;">
++ =C2=A0 =C2=A0 =C2=A0unsigned long patternl =3D 0;<br>
++ =C2=A0 =C2=A0 =C2=A0grub_size_t i;<br>
++<br>
++ =C2=A0 =C2=A0 =C2=A0for (i =3D 0; i &lt; sizeof (unsigned long); i++)<br>
++ =C2=A0 =C2=A0 =C2=A0 patternl |=3D ((unsigned long) pattern8) &lt;&lt; (8=
+ * i);<br>
++<br></blockquote><div><br></div><div>might I suggest:</div><div><br></div>=
+<div>unsigned long patternl =3D pattern8;=C2=A0</div><div>patternl |=3D pat=
+ternl &lt;&lt; 8;</div><div>patternl |=3D patternl &lt;&lt; 16;</div><div>p=
+atternl |=3D patternl &lt;&lt; 32;</div>
+<div>patternl |=3D patternl &lt;&lt; 64;</div><div><br></div><div>O(lg N) i=
+nstead of O(N), no loop, no branches, and the compiler should be smart enou=
+gh to optimize away the last two lines on systems with narrower long.</div>
+</div>
+
+--0016363b7b70af779b048c10130b--
 
