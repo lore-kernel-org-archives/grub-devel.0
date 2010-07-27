@@ -1,56 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OdcBO-0008Ne-5r
-	for mharc-grub-devel@gnu.org; Tue, 27 Jul 2010 00:54:26 -0400
-Received: from [140.186.70.92] (port=35265 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OdcBK-0008MN-Em
-	for grub-devel@gnu.org; Tue, 27 Jul 2010 00:54:23 -0400
+	id 1OdgxJ-0003mB-8R
+	for mharc-grub-devel@gnu.org; Tue, 27 Jul 2010 06:00:13 -0400
+Received: from [140.186.70.92] (port=40649 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OdgxE-0003ls-Bq
+	for grub-devel@gnu.org; Tue, 27 Jul 2010 06:00:10 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <eshwar.d@alcatel-lucent.com>) id 1OdcBI-0000qk-W9
-	for grub-devel@gnu.org; Tue, 27 Jul 2010 00:54:22 -0400
-Received: from ihemail4.lucent.com ([135.245.0.39]:56484)
+	(envelope-from <raphael.bossek@googlemail.com>) id 1OdgxC-0003eP-VD
+	for grub-devel@gnu.org; Tue, 27 Jul 2010 06:00:08 -0400
+Received: from mail-fx0-f41.google.com ([209.85.161.41]:48725)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <eshwar.d@alcatel-lucent.com>) id 1OdcBI-0000qL-R6
-	for grub-devel@gnu.org; Tue, 27 Jul 2010 00:54:20 -0400
-Received: from inbansmailrelay1.in.alcatel-lucent.com
-	(h135-250-11-31.lucent.com [135.250.11.31])
-	by ihemail4.lucent.com (8.13.8/IER-o) with ESMTP id o6R4sBgn004554
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL)
-	for <grub-devel@gnu.org>; Mon, 26 Jul 2010 23:54:14 -0500 (CDT)
-Received: from INBANSXCHHUB03.in.alcatel-lucent.com
-	(inbansxchhub03.in.alcatel-lucent.com [135.250.12.80])
-	by inbansmailrelay1.in.alcatel-lucent.com (8.14.3/8.14.3/GMO) with
-	ESMTP id o6R4sAme028603
-	(version=TLSv1/SSLv3 cipher=RC4-MD5 bits=128 verify=NOT)
-	for <grub-devel@gnu.org>; Tue, 27 Jul 2010 10:24:11 +0530
-Received: from INBANSXCHMBSA1.in.alcatel-lucent.com ([135.250.12.50]) by
-	INBANSXCHHUB03.in.alcatel-lucent.com ([135.250.12.80]) with mapi;
-	Tue, 27 Jul 2010 10:24:10 +0530
-From: "D, Eshwar (Eshwar)" <eshwar.d@alcatel-lucent.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Date: Tue, 27 Jul 2010 10:24:09 +0530
-Thread-Topic: USB Driver uhci.c legacy mode
-Thread-Index: AcsrXEDhh2Ij+DpuR9+g8vqbu/z85AB6yDmg
-Message-ID: <7E79416ABDDDFC4E8C85571D0B5CAB3F137CE453A6@INBANSXCHMBSA1.in.alcatel-lucent.com>
-References: <AANLkTinNa5Z14lEDVGlQzrQErNNrfD1saC_KBELung2q@mail.gmail.com>
-	<4C2E1FCA.2000300@gmail.com> <1278350082.4721.23.camel@pracovna>
-	<AANLkTin2uxCW8DljqN4VzXER9jzvzelf_gECviyGPprF@mail.gmail.com>
-	<1278359918.4721.131.camel@pracovna>
-	<AANLkTikqCyoC25wUWw3IaLxNiyMkHfqg1cs9KPh6an8a@mail.gmail.com>
-	<AANLkTikjgeEWMbcdmxFM6MU7blFf9H_Xm1T0qEpUxd6L@mail.gmail.com>
-	<1279995315.4817.134.camel@pracovna>
-In-Reply-To: <1279995315.4817.134.camel@pracovna>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-acceptlanguage: en-US
-Content-Type: text/plain; charset="iso-8859-2"
-Content-Transfer-Encoding: quoted-printable
+	(envelope-from <raphael.bossek@googlemail.com>) id 1OdgxC-0003e2-Jm
+	for grub-devel@gnu.org; Tue, 27 Jul 2010 06:00:06 -0400
+Received: by fxm20 with SMTP id 20so543372fxm.0
+	for <grub-devel@gnu.org>; Tue, 27 Jul 2010 03:00:05 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=googlemail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:sender:received
+	:in-reply-to:references:date:x-google-sender-auth:message-id:subject
+	:from:to:cc:content-type;
+	bh=83cs6Y5Op4hh9NF2jz0DygD73cyKH1wOQ1N45sz+SJQ=;
+	b=mrUc64XThdLKVzQqkL7NIfx78MrKeNT1/xa4Ug5RwGUkleVNvM/6Soi95kRwR4zLcL
+	KmF7IgUPgTNfzzYXJQMST1Cg/HEg0XV6yBV8ITfARSB3zTOq3r1inWawJwuWvZTL4qs/
+	FZda0NPPqtqVZk+7eCm8NaRMO7TgT92TLeT7c=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=googlemail.com; s=gamma;
+	h=mime-version:sender:in-reply-to:references:date
+	:x-google-sender-auth:message-id:subject:from:to:cc:content-type;
+	b=p7rhe+Zuc5zgq0APsheiscCwRWYraHlbH4EPCWY6MwAbOwMh2p+5w/P3ygVo3d8cmC
+	8YgPHRIq+VfEG6kzilpv2A3i6SC6qdYsNTb3/QokO2kmAQu9n/AxOomweu4c9dFoYgzv
+	HL4B/PrR+CrBsiNlmHi7fTLnit/LWoUbJIDs8=
 MIME-Version: 1.0
-X-Scanned-By: MIMEDefang 2.57 on 135.245.2.39
-X-Scanned-By: MIMEDefang 2.64 on 135.250.11.31
-X-detected-operating-system: by eggs.gnu.org: Solaris 9
-Subject: RE: USB Driver uhci.c legacy mode
+Received: by 10.239.140.210 with SMTP id y18mr609387hby.111.1280224804866; 
+	Tue, 27 Jul 2010 03:00:04 -0700 (PDT)
+Sender: raphael.bossek@googlemail.com
+Received: by 10.239.161.200 with HTTP; Tue, 27 Jul 2010 03:00:04 -0700 (PDT)
+In-Reply-To: <AANLkTilOKTx97NNN5zbFG-1nxQ_-ZqRkDKSQYbJAvBIa@mail.gmail.com>
+References: <AANLkTimuEVXO54WIN0jcJdaMgteiUA6F-TqGB4IrZqor@mail.gmail.com>
+	<4C45A606.8010201@gmail.com>
+	<AANLkTilOKTx97NNN5zbFG-1nxQ_-ZqRkDKSQYbJAvBIa@mail.gmail.com>
+Date: Tue, 27 Jul 2010 12:00:04 +0200
+X-Google-Sender-Auth: f5MVrZ2Z3GPE8mh6g9qvLENQlw0
+Message-ID: <AANLkTikGpT+cAT-=W2qRt6sWL3GzY-xErbN9WW2-JgKc@mail.gmail.com>
+From: Raphael Bossek <bossekr@debian.org>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: multipart/mixed; boundary=001485f19ef4ba0c23048c5b9082
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+Cc: phcoder@gmail.com, Colin Watson <cjwatson@debian.org>
+Subject: Re: [PATCH] Software RAID (fakeraid) support for Linux device mapper
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -63,103 +58,71 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 27 Jul 2010 04:54:23 -0000
+X-List-Received-Date: Tue, 27 Jul 2010 10:00:10 -0000
 
-HI,
-   I would like to contribute for EHCI driver.. Let me know if any space is=
- available for me... By the way I already spoke to Ales & Vladimir...=20
+--001485f19ef4ba0c23048c5b9082
+Content-Type: text/plain; charset=UTF-8
 
-Regards
-Eshwar
+Hi Vladimir,
 
-> -----Original Message-----
-> From: grub-devel-bounces+eshwar.d=3Dalcatel-lucent.com@gnu.org=20
-> [mailto:grub-devel-bounces+eshwar.d=3Dalcatel-lucent.com@gnu.org
-> ] On Behalf Of Ale=B9 Nesrsta
-> Sent: Saturday, July 24, 2010 11:45 PM
-> To: The development of GNU GRUB
-> Subject: Re: USB Driver uhci.c legacy mode
->=20
-> Hi, I am sorry to be late with answer, unfortunately, I have=20
-> few time during our school holidays...
-> To Your questions, chronologically:
->=20
-> > how would i surely know that grub usb driver would not work on this=20
-> > platform?
->=20
-> None of current USB drivers will work if Your PC is EHCI-only=20
-> PC. One way how to find it I described before (via lspci).=20
-> But You have to be sure You have properly set USB part in=20
-> BIOS (or You should try all possible USB BIOS configurations=20
-> etc. ...).
-> Another way is for example to find detailed specification of=20
-> Your laptop HW. I tried shortly to find something on Internet=20
-> but there are specifications like "USB 2.0 compatible" etc.=20
-> and the same specifications are often used also for=20
-> controllers which includes OHCI/UHCI USB 1.0 too - so, I am not sure.
->=20
-> Definitely You can find it by check of HCSPARAMS register of EHCI.
-> According EHCI specification, this 32-bit register should be=20
-> at USBBASE
-> + 08h (USBBASE pointer should be in PCI configuration registers at PCI
-> base + 10h).
-> Bits 15:12 of HCSPARAMS should be nonzero. If You find zero=20
-> there, You have EHCI-only controller (without OHCI/UHCI=20
-> companion controllers) in Your PC, i.e., Your USB controller=20
-> is currently not directly supported by GRUB :-(
->=20
->=20
-> > jonatan perry wrote:
-> > i have another question regarding grub usb ehci support - is such=20
-> > support under development? is such support are planned to=20
-> be? what is=20
-> > the current status?
->=20
-> Hm, I am not the right person to answer these questions=20
-> properly, I am not coordinator... Maybe Vladimir Serbinenko=20
-> will answer it better.
->=20
-> >From my point of view:
-> - Development of EHCI is planned.
-> - Current status of EHCI driver development - probably 0%.=20
-> AFAIK, nobody is currently working on EHCI support. But I=20
-> could be wrong and it can change at any time.
->=20
-> I was asked some months ago by Vladimir, if I am interesting=20
-> also in EHCI. I answered "no" originally - because I thought=20
-> that all EHCI controllers have also companion OHCI/EHCI=20
-> controllers and speed of USB
-> 1.0/1.1 devices is not critical for GRUB (because it is "only"
-> bootloader...).
-> I changed point of view from some reasons short time ago. I=20
-> wanted, at least, find why some devices are not working on my=20
-> EHCI/UHCI port - it looks like problem is on powering of=20
-> ports (but UHCI has no power control of its ports - or, at=20
-> least, it is not written in UHCI specification...). I think=20
-> that this problem is maybe somewhere in EHCI, so I want to=20
-> start some experiments with EHCI.
->=20
-> But:
-> - GRUB USB development is currently focused on enhancement=20
-> and debugging of current USB drivers and related code - for=20
-> example hot-plugging and hub support. I want to help with=20
-> these things first before doing something new (and generate=20
-> new bugs...).
-> - EHCI is different and more complex than OHCI/UHCI
-> - it looks like I will too busy in next weeks/months. So, if=20
-> EHCI support will depend only on me, it will take very long=20
-> time... Maybe somebody else will start development of EHCI=20
-> driver sooner (or maybe it is started?)...?
->=20
-> With regards
-> Ales
->=20
->=20
->=20
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
-> =
+here an another try. I hope it's better now ;-) Open for you feedback.
+If it's ok it would be nice if one of you could commit this patch to
+bazaar for me.
+
+Greetings,
+Raphael
+
+--001485f19ef4ba0c23048c5b9082
+Content-Type: text/x-diff; charset=US-ASCII; name="bossekr-fakeraid20100727.patch"
+Content-Disposition: attachment; filename="bossekr-fakeraid20100727.patch"
+Content-Transfer-Encoding: base64
+X-Attachment-Id: f_gc4kqclu0
+
+IyBIRyBjaGFuZ2VzZXQgcGF0Y2gKIyBQYXJlbnQgMTAxOTE3NjE4N2U5Zjc2NmFmN2IzOTQwYzMw
+Nzk2NGZmZGIwOWU4MAoKZGlmZiAtciAxMDE5MTc2MTg3ZTkgaW5jbHVkZS9ncnViL2VtdS9taXNj
+LmgKLS0tIGEvaW5jbHVkZS9ncnViL2VtdS9taXNjLmgJVHVlIEp1bCAyNyAwOTo1OTo0MyAyMDEw
+ICswMjAwCisrKyBiL2luY2x1ZGUvZ3J1Yi9lbXUvbWlzYy5oCVR1ZSBKdWwgMjcgMTE6NTE6MzYg
+MjAxMCArMDIwMApAQCAtNTEsNSArNTEsNiBAQAogI2lmZGVmIEhBVkVfREVWSUNFX01BUFBFUgog
+aW50IGdydWJfZGV2aWNlX21hcHBlcl9zdXBwb3J0ZWQgKHZvaWQpOwogI2VuZGlmCitpbnQgZGV2
+aWNlX2lzX21hcHBlZCAoY29uc3QgY2hhciAqZGV2KTsKIAogI2VuZGlmIC8qIEdSVUJfRU1VX01J
+U0NfSCAqLwpkaWZmIC1yIDEwMTkxNzYxODdlOSBrZXJuL2VtdS9nZXRyb290LmMKLS0tIGEva2Vy
+bi9lbXUvZ2V0cm9vdC5jCVR1ZSBKdWwgMjcgMDk6NTk6NDMgMjAxMCArMDIwMAorKysgYi9rZXJu
+L2VtdS9nZXRyb290LmMJVHVlIEp1bCAyNyAxMTo1MTozNiAyMDEwICswMjAwCkBAIC0xMzksOSAr
+MTM5LDYgQEAKICAgICAgIGZyZWUgKHJldCk7CiAgICAgICByZXQgPSBOVUxMOwogCi0gICAgICBp
+ZiAobWFqb3IgIT0gMCkKLQljb250aW51ZTsgLyogbm90IGEgdmlydHVhbCBkZXZpY2UgKi8KLQog
+ICAgICAgc2VwID0gc3Ryc3RyIChidWYgKyBjb3VudCwgIiAtICIpOwogICAgICAgaWYgKCFzZXAp
+CiAJY29udGludWU7CkBAIC0xNTYsNiArMTUzLDkgQEAKICAgICAgIGlmICghU19JU0JMSyAoc3Qu
+c3RfbW9kZSkpCiAJY29udGludWU7IC8qIG5vdCBhIGJsb2NrIGRldmljZSAqLwogCisgICAgICBp
+ZiAobWFqb3IgIT0gMCAmJiAhIGRldmljZV9pc19tYXBwZWQgKGRldmljZSkpCisJY29udGludWU7
+IC8qIG5vdCBhIHZpcnR1YWwgZGV2aWNlICovCisKICAgICAgIHJldCA9IHN0cmR1cCAoZGV2aWNl
+KTsKICAgICB9CiAKZGlmZiAtciAxMDE5MTc2MTg3ZTkga2Vybi9lbXUvaG9zdGRpc2suYwotLS0g
+YS9rZXJuL2VtdS9ob3N0ZGlzay5jCVR1ZSBKdWwgMjcgMDk6NTk6NDMgMjAxMCArMDIwMAorKysg
+Yi9rZXJuL2VtdS9ob3N0ZGlzay5jCVR1ZSBKdWwgMjcgMTE6NTE6MzYgMjAxMCArMDIwMApAQCAt
+MzE2LDE5ICszMTYsNiBAQAogICByZXR1cm4gR1JVQl9FUlJfTk9ORTsKIH0KIAotI2lmZGVmIEhB
+VkVfREVWSUNFX01BUFBFUgotc3RhdGljIGludAotZGV2aWNlX2lzX21hcHBlZCAoY29uc3QgY2hh
+ciAqZGV2KQotewotICBzdHJ1Y3Qgc3RhdCBzdDsKLQotICBpZiAoc3RhdCAoZGV2LCAmc3QpIDwg
+MCkKLSAgICByZXR1cm4gMDsKLQotICByZXR1cm4gZG1faXNfZG1fbWFqb3IgKG1ham9yIChzdC5z
+dF9yZGV2KSk7Ci19Ci0jZW5kaWYgLyogSEFWRV9ERVZJQ0VfTUFQUEVSICovCi0KICNpZiBkZWZp
+bmVkKF9fbGludXhfXykgfHwgZGVmaW5lZChfX0NZR1dJTl9fKSB8fCBkZWZpbmVkKF9fTmV0QlNE
+X18pCiBzdGF0aWMgZ3J1Yl9kaXNrX2FkZHJfdAogZmluZF9wYXJ0aXRpb25fc3RhcnQgKGNvbnN0
+IGNoYXIgKmRldikKQEAgLTM0Miw3ICszMjksNyBAQAogIyBlbmRpZiAvKiAhZGVmaW5lZChfX05l
+dEJTRF9fKSAqLwogCiAjIGlmZGVmIEhBVkVfREVWSUNFX01BUFBFUgotICBpZiAoZ3J1Yl9kZXZp
+Y2VfbWFwcGVyX3N1cHBvcnRlZCAoKSAmJiBkZXZpY2VfaXNfbWFwcGVkIChkZXYpKSB7CisgIGlm
+IChkZXZpY2VfaXNfbWFwcGVkIChkZXYpKSB7CiAgICAgc3RydWN0IGRtX3Rhc2sgKnRhc2sgPSBO
+VUxMOwogICAgIGdydWJfdWludDY0X3Qgc3RhcnQsIGxlbmd0aDsKICAgICBjaGFyICp0YXJnZXRf
+dHlwZSwgKnBhcmFtcywgKnNwYWNlOwpAQCAtMTE0NSw3ICsxMTMyLDcgQEAKIAogI2lmZGVmIEhB
+VkVfREVWSUNFX01BUFBFUgogICAgICAgLyogSWYgdGhpcyBpcyBhIERNLVJBSUQgZGV2aWNlLiAg
+Ki8KLSAgICAgIGlmICgoc3RybmNtcCAoIm1hcHBlci8iLCBwLCA3KSA9PSAwKSkKKyAgICAgIGlm
+IChkZXZpY2VfaXNfbWFwcGVkIChwYXRoKSkKIAl7CiAJICBzdGF0aWMgc3RydWN0IGRtX3RyZWUg
+KnRyZWUgPSBOVUxMOwogCSAgdWludDMyX3QgbWFqLCBtaW47CmRpZmYgLXIgMTAxOTE3NjE4N2U5
+IGtlcm4vZW11L21pc2MuYwotLS0gYS9rZXJuL2VtdS9taXNjLmMJVHVlIEp1bCAyNyAwOTo1OTo0
+MyAyMDEwICswMjAwCisrKyBiL2tlcm4vZW11L21pc2MuYwlUdWUgSnVsIDI3IDExOjUxOjM2IDIw
+MTAgKzAyMDAKQEAgLTM1MCwzICszNTAsMjEgQEAKICAgcmV0dXJuIHN1cHBvcnRlZDsKIH0KICNl
+bmRpZiAvKiBIQVZFX0RFVklDRV9NQVBQRVIgKi8KKworaW50CitkZXZpY2VfaXNfbWFwcGVkIChj
+b25zdCBjaGFyICpkZXYpCit7CisjaWZkZWYgSEFWRV9ERVZJQ0VfTUFQUEVSCisgIHN0cnVjdCBz
+dGF0IHN0OworCisgIGlmICghIGdydWJfZGV2aWNlX21hcHBlcl9zdXBwb3J0ZWQgKCkpCisgICAg
+cmV0dXJuIDA7CisKKyAgaWYgKHN0YXQgKGRldiwgJnN0KSA8IDApCisgICAgcmV0dXJuIDA7CisK
+KyAgcmV0dXJuIGRtX2lzX2RtX21ham9yIChtYWpvciAoc3Quc3RfcmRldikpOworI2Vsc2UKKyAg
+cmV0dXJuIDA7CisjZW5kaWYgLyogSEFWRV9ERVZJQ0VfTUFQUEVSICovCit9Cg==
+--001485f19ef4ba0c23048c5b9082--
 
