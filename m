@@ -1,38 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OdUtb-0008HJ-Mu
-	for mharc-grub-devel@gnu.org; Mon, 26 Jul 2010 17:07:35 -0400
-Received: from [140.186.70.92] (port=56416 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OdUtX-0008CC-25
-	for grub-devel@gnu.org; Mon, 26 Jul 2010 17:07:32 -0400
+	id 1OdYXW-0004h8-33
+	for mharc-grub-devel@gnu.org; Mon, 26 Jul 2010 21:01:02 -0400
+Received: from [140.186.70.92] (port=48251 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OdYXS-0004h0-MD
+	for grub-devel@gnu.org; Mon, 26 Jul 2010 21:00:59 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1OdUtV-0007pk-OU
-	for grub-devel@gnu.org; Mon, 26 Jul 2010 17:07:30 -0400
-Received: from caffeine.csclub.uwaterloo.ca ([129.97.134.17]:45410)
+	(envelope-from <nazard.michi@gmail.com>) id 1OdYXR-0003xj-7r
+	for grub-devel@gnu.org; Mon, 26 Jul 2010 21:00:58 -0400
+Received: from mail-qy0-f176.google.com ([209.85.216.176]:61413)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1OdUtV-0007pb-Ir
-	for grub-devel@gnu.org; Mon, 26 Jul 2010 17:07:29 -0400
-Received: from caffeine.csclub.uwaterloo.ca (localhost [127.0.0.1])
-	by caffeine.csclub.uwaterloo.ca (Postfix) with ESMTP id 12E46C228;
-	Mon, 26 Jul 2010 17:07:29 -0400 (EDT)
-Received: by caffeine.csclub.uwaterloo.ca (Postfix, from userid 20367)
-	id 00397CB50; Mon, 26 Jul 2010 17:07:28 -0400 (EDT)
-Date: Mon, 26 Jul 2010 17:07:28 -0400
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20100726210728.GW2632@caffeine.csclub.uwaterloo.ca>
-References: <4C4ABECA.2030008@gmail.com>
-	<20100726172034.GV2632@caffeine.csclub.uwaterloo.ca>
+	(envelope-from <nazard.michi@gmail.com>) id 1OdYXR-0003xe-5W
+	for grub-devel@gnu.org; Mon, 26 Jul 2010 21:00:57 -0400
+Received: by qyk34 with SMTP id 34so2580108qyk.0
+	for <grub-devel@gnu.org>; Mon, 26 Jul 2010 18:00:56 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:content-type;
+	bh=z9UXKrRJDuQQcIiTA4Ug/zAbkiCFXX1z0aV5upNceBQ=;
+	b=h6O856//CdcTXS9pZah/O2KXEpA1hTOEJ+3BQardVDwmLTDLc8lzHx2b0OrIX339aG
+	9G2DAW8N7AiaVCx88Jh5zz5AN3vst3G14AF0UnvVJpyNaK1NbG22Foebtc0Grw1an+yW
+	0huIKhdATm8KgmsOCfvrHRs3KQl2JBjHcekdY=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:content-type;
+	b=U3CfXI7oSWzb/0M05/qgDwJXF5hhzCluedY3Fhc9XF+wm7PZ9L73yZDiUYk4MYW4jW
+	DQWbQITLRXlKymH6l51ZkXXfVnurGMHMSGXsSJZATLOfVMq3bhnzB9nEJtWn2Y/5zRcr
+	nXRwUfqhJV36s5akQ6lTBHbIcRiFhEQ/tAeqY=
+Received: by 10.224.80.4 with SMTP id r4mr5240531qak.45.1280192455672;
+	Mon, 26 Jul 2010 18:00:55 -0700 (PDT)
+Received: from [192.168.21.179] (bas1-toronto05-1177663517.dsl.bell.ca
+	[70.49.184.29])
+	by mx.google.com with ESMTPS id j28sm4856209qck.23.2010.07.26.18.00.54
+	(version=SSLv3 cipher=RC4-MD5); Mon, 26 Jul 2010 18:00:54 -0700 (PDT)
+Message-ID: <4C4E2FC5.10607@gmail.com>
+Date: Mon, 26 Jul 2010 21:00:53 -0400
+From: Doug Nazar <nazard.michi@gmail.com>
+User-Agent: Mozilla/5.0 (Windows; U; Windows NT 6.1; en-US;
+	rv:1.9.2.7) Gecko/20100713 Thunderbird/3.1.1
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="H1spWtNR+x+ondvy"
-Content-Disposition: inline
-In-Reply-To: <20100726172034.GV2632@caffeine.csclub.uwaterloo.ca>
-User-Agent: Mutt/1.5.18 (2008-05-17)
-From: lsorense@csclub.uwaterloo.ca (Lennart Sorensen)
-X-Virus-Scanned: ClamAV using ClamSMTP
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-Cc: Peter Henn <peter.henn@web.de>, Felix Zielcke <fzielcke@z-51.de>,
-	Colin Watson <cjwatson@ubuntu.com>
-Subject: Big Endian fix patch (was: Re: Couple more fixes for Linux raid
-	metadata 1.x support)
+To: lsorense@csclub.uwaterloo.ca, grub-devel@gnu.org
+References: 20100726210728.GW2632@caffeine.csclub.uwaterloo.ca
+Content-Type: multipart/alternative;
+	boundary="------------030707030501060900070902"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+Cc: 
+Subject: Big Endian fix patch (was: Re: Couple more fixes for Linux
+ raid	metadata 1.x support)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,146 +58,83 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 26 Jul 2010 21:07:32 -0000
+X-List-Received-Date: Tue, 27 Jul 2010 01:01:00 -0000
+
+This is a multi-part message in MIME format.
+--------------030707030501060900070902
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
 
 
---H1spWtNR+x+ondvy
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
 
 On Mon, Jul 26, 2010 at 01:20:34PM -0400, Lennart Sorensen wrote:
-> I just tried this patch with a fresh checkout.  I still can't get grub
-> to read my 1.x raids (That I just created using the debian installer
-> daily build).
+>  On Mon, Jul 26, 2010 at 01:20:34PM -0400, Lennart Sorensen wrote:
+>  >/  Now this is on a powerpc64 system, so it is big endian.  That number by/
+>  >/  the way is FFFFFFFFFFFFFF00./
+>  >
+>  >/  I wonder if some part of the 1.x raid handling code has an endianess bug./
+>  >
+>  >/  Got any guesses I can try before I just go convert back to 0.9 raids?/
+>  >/  I really hate giving up on things that ought to work and loose the/
+>  >/  debugging opportunity./
 >
-> If I use 0.9 raid, it seems to work fine.
+>  Turns out it very much was endian issues.
 >
-> I keep getting errors like:
+>  Here is a patch that fixes it for me.
 >
-> Welcome to GRUB!
->
-> error: read error on block: 18446744073709551360.
-> error: no such disk.
-> Entering rescue mode...
-> grub rescue>
->
-> Now this is on a powerpc64 system, so it is big endian.  That number by
-> the way is FFFFFFFFFFFFFF00.
->
-> I wonder if some part of the 1.x raid handling code has an endianess bug.
->
-> Got any guesses I can try before I just go convert back to 0.9 raids?
-> I really hate giving up on things that ought to work and loose the
-> debugging opportunity.
+>  I am using your two recent patches as well.
 
-Turns out it very much was endian issues.
 
-Here is a patch that fixes it for me.
+I'd worried about endianess while testing. I've been spending the last 2 
+days trying to setup a QEMU powerpc64 image to run some regression 
+testing but it's taking forever (combination of old P4 computer and QEMU 
+giving me random errors from the cdrom drive).
 
-I am using your two recent patches as well.
+I'll run it through the grinder in a bit.
 
--- 
-Len Sorensen
+Doug
 
---H1spWtNR+x+ondvy
-Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="md_raid_1x_bigendian_fix.diff"
 
---- grub-updates/grub2-1.98+20100726/disk/mdraid_linux.c	2010-07-26 11:53:14.000000000 -0400
-+++ grub2-1.98+20100726.working/disk/mdraid_linux.c	2010-07-26 17:03:31.127206219 -0400
-@@ -290,7 +290,7 @@
-   grub_uint32_t disk_csum;
-   grub_uint32_t csum;
-   grub_uint64_t newcsum;
--  int size = 256 + sb->max_dev*2;
-+  int size = 256 + grub_le_to_cpu32(sb->max_dev)*2;
-   grub_uint32_t *isuper = (grub_uint32_t*)sb;
-   int i;
- 
-@@ -309,6 +309,12 @@
-   return csum;
- }
- 
-+static grub_uint32_t grub_mdraid_csum_fold(grub_uint32_t csum)
-+{
-+  csum = (csum & 0xffff) + (csum >> 16);
-+  return (csum & 0xffff) + (csum >> 16);
-+}
-+
- static grub_err_t
- grub_mdraid_detect_1x (grub_disk_t disk, grub_disk_addr_t sector,
- 		       struct grub_raid_super_1x *sb,
-@@ -318,31 +324,31 @@
-   grub_uint64_t sb_size;
-   struct grub_raid_super_1x *real_sb;
- 
--  if (sb->major_version != 1)
-+  if (grub_le_to_cpu32(sb->major_version) != 1)
-     return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
- 		       "Unsupported RAID version: %d",
--		       sb->major_version);
-+		       grub_le_to_cpu32(sb->major_version));
- 
--  if (sb->super_offset != sector)
-+  if (grub_le_to_cpu64(sb->super_offset) != sector)
-     /* We're not where we're supposed to be. Usually caused by a 1.0
-      superblock at the end of a disk with a single large partition. */
-     return grub_error (GRUB_ERR_OUT_OF_RANGE, "wrong superblock location");
- 
--  if (sb->feature_map & MD_FEATURE_RECOVERY_OFFSET)
-+  if (grub_le_to_cpu32(sb->feature_map) & MD_FEATURE_RECOVERY_OFFSET)
-     /* Disk is currently being recovered. Silently ignore it. */
-     return grub_error (GRUB_ERR_OUT_OF_RANGE, "recovery in progress");
- 
--  if (sb->feature_map & MD_FEATURE_RESHAPE_ACTIVE)
-+  if (grub_le_to_cpu32(sb->feature_map) & MD_FEATURE_RESHAPE_ACTIVE)
-     return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET, "reshape active");
- 
-   /* Multipath.  */
--  if ((int) sb->level == -4)
-+  if ((int) grub_le_to_cpu32(sb->level) == -4)
-     sb->level = 1;
- 
--  if (sb->level != 0 && sb->level != 1 && sb->level != 4 &&
--      sb->level != 5 && sb->level != 6 && sb->level != 10)
-+  if (grub_le_to_cpu32(sb->level) != 0 && grub_le_to_cpu32(sb->level) != 1 && grub_le_to_cpu32(sb->level) != 4 &&
-+      grub_le_to_cpu32(sb->level) != 5 && grub_le_to_cpu32(sb->level) != 6 && grub_le_to_cpu32(sb->level) != 10)
-     return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
--		       "Unsupported RAID level: %d", sb->level);
-+		       "Unsupported RAID level: %d", grub_le_to_cpu32(sb->level));
- 
-   /* 1.x superblocks don't have a fixed size on disk.  So we have to
-      read it again now that we now the max device count.  */
-@@ -357,7 +363,7 @@
-       return grub_errno;
-     }
- 
--  if (grub_mdraid_calc_csum(real_sb) != real_sb->sb_csum)
-+  if (grub_mdraid_csum_fold(grub_mdraid_calc_csum(real_sb)) != grub_mdraid_csum_fold(real_sb->sb_csum))
-   {
-     grub_free (real_sb);
-     return grub_error (GRUB_ERR_OUT_OF_RANGE, "csum invalid");
-@@ -403,7 +409,7 @@
- 
-   grub_memcpy (array->uuid, real_sb->set_uuid, 16);
- 
--  *start_sector = real_sb->data_offset;
-+  *start_sector = grub_le_to_cpu64(real_sb->data_offset);
- 
-   grub_free (real_sb);
-   return 0;
-@@ -457,9 +463,10 @@
- 			  &sb_1x))
- 	return grub_errno;
- 
--      if (sb_1x.magic == SB_MAGIC)
-+      if (grub_le_to_cpu32(sb_1x.magic) == SB_MAGIC) {
- 	return grub_mdraid_detect_1x (disk, sector, &sb_1x, array,
- 				      start_sector);
-+	}
-     }
- 
-   /* Neither 0.90 nor 1.x.  */
+--------------030707030501060900070902
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 
---H1spWtNR+x+ondvy--
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+  <head>
+
+    <meta http-equiv="content-type" content="text/html; charset=ISO-8859-1">
+  </head>
+  <body bgcolor="#ffffff" text="#000000">
+    <pre>On Mon, Jul 26, 2010 at 01:20:34PM -0400, Lennart Sorensen wrote:
+&gt; On Mon, Jul 26, 2010 at 01:20:34PM -0400, Lennart Sorensen wrote:
+&gt; &gt;<i> Now this is on a powerpc64 system, so it is big endian.  That number by</i>
+&gt; &gt;<i> the way is FFFFFFFFFFFFFF00.</i>
+&gt; &gt;
+&gt; &gt;<i> I wonder if some part of the 1.x raid handling code has an endianess bug.</i>
+&gt; &gt;
+&gt; &gt;<i> Got any guesses I can try before I just go convert back to 0.9 raids?</i>
+&gt; &gt;<i> I really hate giving up on things that ought to work and loose the</i>
+&gt; &gt;<i> debugging opportunity.</i>
+&gt;
+&gt; Turns out it very much was endian issues.
+&gt;
+&gt; Here is a patch that fixes it for me.
+&gt;
+&gt; I am using your two recent patches as well.
+
+</pre>
+    I'd worried about endianess while testing. I've been spending the
+    last 2 days trying to setup a QEMU powerpc64 image to run some
+    regression testing but it's taking forever (combination of old P4
+    computer and QEMU giving me random errors from the cdrom drive).<br>
+    <br>
+    I'll run it through the grinder in a bit.<br>
+    <br>
+    Doug<br>
+    <br>
+  </body>
+</html>
+
+--------------030707030501060900070902--
 
