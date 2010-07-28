@@ -1,24 +1,24 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OeAeD-0004ZQ-J6
-	for mharc-grub-devel@gnu.org; Wed, 28 Jul 2010 13:42:29 -0400
-Received: from [140.186.70.92] (port=54788 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OeAeB-0004ZL-NM
-	for grub-devel@gnu.org; Wed, 28 Jul 2010 13:42:28 -0400
+	id 1OeAls-0006XJ-87
+	for mharc-grub-devel@gnu.org; Wed, 28 Jul 2010 13:50:24 -0400
+Received: from [140.186.70.92] (port=47598 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OeAlp-0006XE-3U
+	for grub-devel@gnu.org; Wed, 28 Jul 2010 13:50:22 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1OeAe8-0000MH-0z
-	for grub-devel@gnu.org; Wed, 28 Jul 2010 13:42:27 -0400
-Received: from caffeine.csclub.uwaterloo.ca ([129.97.134.17]:32885)
+	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1OeAlo-0001tG-0z
+	for grub-devel@gnu.org; Wed, 28 Jul 2010 13:50:20 -0400
+Received: from caffeine.csclub.uwaterloo.ca ([129.97.134.17]:56123)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1OeAe7-0000M5-Sn
-	for grub-devel@gnu.org; Wed, 28 Jul 2010 13:42:23 -0400
+	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1OeAln-0001t4-V2
+	for grub-devel@gnu.org; Wed, 28 Jul 2010 13:50:19 -0400
 Received: from caffeine.csclub.uwaterloo.ca (localhost [127.0.0.1])
-	by caffeine.csclub.uwaterloo.ca (Postfix) with ESMTP id C09C874C4
-	for <grub-devel@gnu.org>; Wed, 28 Jul 2010 13:42:22 -0400 (EDT)
+	by caffeine.csclub.uwaterloo.ca (Postfix) with ESMTP id AE0CB6601
+	for <grub-devel@gnu.org>; Wed, 28 Jul 2010 13:40:33 -0400 (EDT)
 Received: by caffeine.csclub.uwaterloo.ca (Postfix, from userid 20367)
-	id D03037E59; Wed, 28 Jul 2010 13:42:19 -0400 (EDT)
-Date: Wed, 28 Jul 2010 13:42:19 -0400
+	id 7EA546829; Wed, 28 Jul 2010 13:40:33 -0400 (EDT)
+Date: Wed, 28 Jul 2010 13:40:33 -0400
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20100728174219.GI2632@caffeine.csclub.uwaterloo.ca>
+Message-ID: <20100728174033.GH2632@caffeine.csclub.uwaterloo.ca>
 References: <4C4E2FC5.10607@gmail.com>
 	<20100727152625.GX2632@caffeine.csclub.uwaterloo.ca>
 	<4C4FEF8C.5060200@gmail.com>
@@ -48,7 +48,7 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 28 Jul 2010 17:42:28 -0000
+X-List-Received-Date: Wed, 28 Jul 2010 17:50:22 -0000
 
 On Wed, Jul 28, 2010 at 01:12:16PM -0400, Doug Nazar wrote:
 >  On 2010-07-28 1:01 PM, Lennart Sorensen wrote:
@@ -75,9 +75,8 @@ On Wed, Jul 28, 2010 at 01:12:16PM -0400, Doug Nazar wrote:
 >      {
 > 
 
-I wish the completion would realize that an md device without partitions
-(so no partition table) should not complete with a ','.  Not sure how
-doable that is.
+I was wondering if it needed + 2 to account for the parens.  I wasn't
+sure the current_word always contained a device name though.
 
 -- 
 Len Sorensen
