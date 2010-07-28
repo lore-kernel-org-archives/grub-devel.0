@@ -1,50 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OeOFo-0005Kj-4N
-	for mharc-grub-devel@gnu.org; Thu, 29 Jul 2010 04:14:12 -0400
-Received: from [140.186.70.92] (port=47718 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OeOFg-0005Kc-UH
-	for grub-devel@gnu.org; Thu, 29 Jul 2010 04:14:11 -0400
+	id 1OeSIo-0005YF-SO
+	for mharc-grub-devel@gnu.org; Thu, 29 Jul 2010 08:33:34 -0400
+Received: from [140.186.70.92] (port=55156 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OeDZr-0006cV-EQ
+	for grub-devel@gnu.org; Wed, 28 Jul 2010 16:50:12 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <nazard.michi@gmail.com>) id 1OeOFf-000887-Qd
-	for grub-devel@gnu.org; Thu, 29 Jul 2010 04:14:04 -0400
-Received: from mail-iw0-f169.google.com ([209.85.214.169]:54189)
+	(envelope-from <mlang@delysid.org>) id 1OeDZp-0007Bu-Lx
+	for grub-devel@gnu.org; Wed, 28 Jul 2010 16:50:11 -0400
+Received: from fep19.mx.upcmail.net ([62.179.121.39]:54125)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <nazard.michi@gmail.com>) id 1OeOFf-00087w-LR
-	for grub-devel@gnu.org; Thu, 29 Jul 2010 04:14:03 -0400
-Received: by iwn2 with SMTP id 2so110075iwn.0
-	for <grub-devel@gnu.org>; Thu, 29 Jul 2010 01:14:02 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type; bh=zgdEyg30B7WEVMK8uxeJtz9xpxBqzkhA3VIB5ekvLvg=;
-	b=RcF+jbQgeI8VCyPEjxl1AR6K3jsRj1+0RfSDhWkGEYzEV0F2F8pLq1LGHGQdam9sdY
-	qp+T+0jeje/M7XJ2Wj1Ju9vEPzp1O9Ld5I2pi9lx3Wu5fZjmh8FaEYmvb9PY6F7WTCMj
-	gdlrNtxi34rTZwMyyq15bgiPq+PPTVQCw3A74=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	b=Nfr0lVU0TBqfg37N/Ymw7g4R66H0KUMRV+3zB77Tg3ARn+OJWQJQL+a2aAZPp/byoJ
-	DIgqNiDARg7EQOkIImh6CNsE47M0WQbh6SEJLX0rOZJO5ZH+uKuMTjy/VieQEEj2OeEr
-	jYMOtTHPhne9jCQDo7ySyYLwKyQQxdA+8c7/0=
-Received: by 10.231.35.10 with SMTP id n10mr13165552ibd.161.1280391242799;
-	Thu, 29 Jul 2010 01:14:02 -0700 (PDT)
-Received: from [192.168.21.179] (bas1-toronto05-1177663517.dsl.bell.ca
-	[70.49.184.29])
-	by mx.google.com with ESMTPS id 34sm594429ibi.0.2010.07.29.01.14.01
-	(version=SSLv3 cipher=RC4-MD5); Thu, 29 Jul 2010 01:14:02 -0700 (PDT)
-Message-ID: <4C513848.9070208@gmail.com>
-Date: Thu, 29 Jul 2010 04:14:00 -0400
-From: Doug Nazar <nazard.michi@gmail.com>
-User-Agent: Mozilla/5.0 (Windows; U; Windows NT 6.1; en-US;
-	rv:1.9.2.7) Gecko/20100713 Thunderbird/3.1.1
+	(envelope-from <mlang@delysid.org>) id 1OeDZp-0007BQ-9E
+	for grub-devel@gnu.org; Wed, 28 Jul 2010 16:50:09 -0400
+Received: from edge04.upcmail.net ([192.168.13.239]) by viefep19-int.chello.at
+	(InterMail vM.8.01.02.02 201-2260-120-106-20100312) with ESMTP
+	id <20100728205005.TEAQ17503.viefep19-int.chello.at@edge04.upcmail.net>;
+	Wed, 28 Jul 2010 22:50:05 +0200
+Received: from x4.delysid.org ([84.115.136.207])
+	by edge04.upcmail.net with edge
+	id nYq31e00w4UfZvY04Yq4BZ; Wed, 28 Jul 2010 22:50:05 +0200
+X-SourceIP: 84.115.136.207
+Received: from mlang by x4.delysid.org with local (Exim 4.72)
+	(envelope-from <mlang@x4.delysid.org>)
+	id 1OeDZi-0006Yx-R5; Wed, 28 Jul 2010 22:50:02 +0200
+From: Mario Lang <mlang@delysid.org>
+To: =?utf-8?Q?Vladimir_'=CF=86-coder=2Fphcoder'_Serbinenko?=
+	<phcoder@gmail.com>
+In-Reply-To: <4C4774BF.9060009@gmail.com> ("Vladimir =?utf-8?Q?'=CF=86-cod?=
+	=?utf-8?Q?er=2Fphcoder'?=
+	Serbinenko"'s message of "Thu, 22 Jul 2010 00:29:19 +0200")
+References: <4C4774BF.9060009@gmail.com>
+User-Agent: Gnus/5.13 (Gnus v5.13) Emacs/23.2 (gnu/linux)
+Date: Wed, 28 Jul 2010 22:50:02 +0200
+Message-ID: <87iq3zqqkl.fsf@x4.delysid.org>
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-References: <4C50FE43.6020201@gmail.com>
-In-Reply-To: <4C50FE43.6020201@gmail.com>
-Content-Type: multipart/mixed; boundary="------------020106050508060304000301"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Detect if we actually have partitions and print raid info in
- "ls -l"
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Cloudmark-Analysis: v=1.1 cv=LDjS4OUiOlTC72n1a9cQM4olW91MdL4bu39eiUxSmiw=
+	c=1 sm=0 a=pOD7_K4M1AQA:10 a=QIbvTDmbKEcA:10 a=IkcTkHD0fZMA:10
+	a=pGLkceISAAAA:8 a=JOyGh0UpKG0gIthAoR0A:9
+	a=M5PP0tHvY49NUVK0FtZxXC2ZeAgA:4 a=QEXdDO2ut3YA:10
+	a=MSl-tDqOz04A:10 a=HpAAvcLHHh0Zw7uRqdWCyQ==:117
+X-detected-operating-system: by eggs.gnu.org: Solaris 10 (beta)
+X-Mailman-Approved-At: Thu, 29 Jul 2010 08:33:33 -0400
+Cc: The development of GRUB 2 <grub-devel@gnu.org>, BRLTTY@mielke.cc
+Subject: Re: Fwd: [RFC] GRUB2 and braille support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -57,138 +56,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 29 Jul 2010 08:14:11 -0000
+X-List-Received-Date: Wed, 28 Jul 2010 20:50:13 -0000
 
-This is a multi-part message in MIME format.
---------------020106050508060304000301
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
+"Vladimir '=CF=86-coder/phcoder' Serbinenko" <phcoder@gmail.com> writes:
 
-  On 2010-07-29 12:06 AM, Doug Nazar wrote:
->
-> The second expands the 'ls -l' output to include raid information. 
-> Previously depending on the raid metadata layout, it was possible to 
-> detect the filesystem on the underlying raid partition. So now it 
-> checks for raid devices first and if detected prints out the raid 
-> info. This probably requires the previous patches for raid that have 
-> been posted in the last few days. Holler if you want a roll-up patch.
->
->     Partition ide1,apple9: RAID6, md/1 - Disk 2/4, UUID 
-> 5c991134-a98c-2396-7204-9d6b077d2840
->
+> Now I'm working on braille support. I already coded 40x1 menu selector
+> and menuentry editor. For 40x1 console I need to add scrolling first.
+> it's in branches/a11y
+> I also coded FTDI and PL3203 usbserial drivers. It's in branches/usb.
 
-Realized I'd added a dependency on the raid module. This patch cleans 
-that up.
+Some of our existing drivers implement well-known serial adaptors,
+others need more low-level USB access which we provide through our
+own internal USB stack impementation.
 
-Doug
+> Now we need the braille drivers to go in-between. I thought of importing
+> Linux braille drivers since they seem to be under GPLv2+. I hope that I
+> CC the right list for it. My plan is to have an import similar to what
+> we have with libgcrypt: we copy the patches verbatim and try to emulate
+> the environment similar to native one. If any preprocessing is needed we
+> have 2 directories: one with files as they are imported and another with
+> the files to compile. The second one is generated from the first one
+> with python script at autogen phase. This way we avoid forking and can
+> easily resync
 
+That sounds like a nice plan.
 
---------------020106050508060304000301
-Content-Type: text/plain;
- name="grub-print-raid-info-remove-dependency.diff"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment;
- filename="grub-print-raid-info-remove-dependency.diff"
+> What do you think?
 
-=== modified file 'conf/common.rmk'
---- conf/common.rmk	2010-07-06 18:27:55 +0000
-+++ conf/common.rmk	2010-07-29 08:01:45 +0000
-@@ -104,7 +104,7 @@
- kernel_img_HEADERS += boot.h cache.h device.h disk.h dl.h elf.h elfload.h \
- 	env.h err.h file.h fs.h kernel.h loader.h misc.h mm.h net.h parser.h \
- 	partition.h msdos_partition.h reader.h symbol.h term.h time.h types.h \
--	list.h command.h i18n.h env_private.h libgcc.h
-+	list.h command.h i18n.h env_private.h libgcc.h raid.h
- 
- ifneq ($(platform), emu)
- kernel_img_HEADERS += machine/memory.h machine/loader.h
+The drivers you want to import are at
 
-=== modified file 'disk/raid.c'
---- disk/raid.c	2010-07-29 04:26:32 +0000
-+++ disk/raid.c	2010-07-29 07:42:28 +0000
-@@ -724,7 +724,7 @@
-       }
- }
- 
--struct grub_raid_array *
-+static struct grub_raid_array *
- grub_raid_probe(grub_device_t dev, int *index, char **uuid)
- {
-   struct grub_raid *p;
-@@ -776,11 +776,13 @@
- 
- GRUB_MOD_INIT(raid)
- {
-+  grub_raid_probe_func = grub_raid_probe;
-   grub_disk_dev_register (&grub_raid_dev);
- }
- 
- GRUB_MOD_FINI(raid)
- {
-   grub_disk_dev_unregister (&grub_raid_dev);
-+  grub_raid_probe_func = 0;
-   free_array ();
- }
+svn://mielke.cc/main/brltty in subdirectory Drivers/Braille minus
+a few like Skeleton, Libbraille and possibly BrlAPI.
 
-=== modified file 'include/grub/raid.h'
---- include/grub/raid.h	2010-07-29 02:47:49 +0000
-+++ include/grub/raid.h	2010-07-29 08:08:27 +0000
-@@ -75,7 +75,9 @@
- 
- void grub_raid_block_xor (char *buf1, const char *buf2, int size);
- 
--struct grub_raid_array * grub_raid_probe(grub_device_t dev, int *index, char **uuid);
-+typedef struct grub_raid_array * (*grub_raid_probe_func_t) (grub_device_t dev,
-+							    int *index, 
-+							    char **uuid);
- 
- typedef grub_err_t (*grub_raid5_recover_func_t) (struct grub_raid_array *array,
-                                                  int disknr, char *buf,
-@@ -89,5 +91,6 @@
- 
- extern grub_raid5_recover_func_t grub_raid5_recover_func;
- extern grub_raid6_recover_func_t grub_raid6_recover_func;
-+extern grub_raid_probe_func_t EXPORT_VAR(grub_raid_probe_func);
- 
- #endif /* ! GRUB_RAID_H */
+As mentioned, these drivers use IO functions provides in
+Programs/io_{serial,usb,bluetooth}.h which are implemented
+for several platforms (Linux, BSDs, Windows and a few others).
 
-=== modified file 'kern/device.c'
---- kern/device.c	2010-03-31 20:03:48 +0000
-+++ kern/device.c	2010-07-29 07:47:45 +0000
-@@ -25,6 +25,11 @@
- #include <grub/misc.h>
- #include <grub/env.h>
- #include <grub/partition.h>
-+#include <grub/raid.h>
-+
-+/* Toss it here for now. Perhaps in the future expand it to a
-+   generic helper function that checks raid, lvm, etc. */
-+grub_raid_probe_func_t grub_raid_probe_func;
- 
- grub_device_t
- grub_device_open (const char *name)
+The way the drivers work is currently a bit of a mixture.  These
+days, most of the drivers enqueue driver-specific keycodes
+which are mapped to commands in so-called keytables.
+However, a few drivers still return commands, hardcoding
+the mapping from keycodes to commands in the driver itself.
 
-=== modified file 'normal/misc.c'
---- normal/misc.c	2010-07-29 02:47:49 +0000
-+++ normal/misc.c	2010-07-29 07:44:38 +0000
-@@ -54,11 +54,13 @@
-   else if (dev->disk)
-     {
-       grub_fs_t fs;
--      struct grub_raid_array *array;
-+      struct grub_raid_array *array = 0;
-       int disk_index;
-       char *array_uuid = 0;
--      
--      array = grub_raid_probe(dev, &disk_index, &array_uuid);
-+
-+      if (grub_raid_probe_func)
-+	array = (*grub_raid_probe_func)(dev, &disk_index, &array_uuid);
-+	
-       if (!array)
-       {
- 	fs = grub_fs_probe (dev);
+That said, there is probably quite some infrastructure code
+which you will need to copy as well to get the drivers to work.
 
+I guess another approach could be to treat GRUB2 as a platform
+supported by brltty, but I really dont know anything about
+GRUBs support for plugins or externally compiled code...
 
---------------020106050508060304000301--
+--=20
+CYa,
+  =E2=A1=8D=E2=A0=81=E2=A0=97=E2=A0=8A=E2=A0=95
 
