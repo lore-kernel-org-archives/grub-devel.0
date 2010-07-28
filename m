@@ -1,37 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Oe8zD-000454-Qx
-	for mharc-grub-devel@gnu.org; Wed, 28 Jul 2010 11:56:03 -0400
-Received: from [140.186.70.92] (port=48729 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Oe8zB-00044w-IV
-	for grub-devel@gnu.org; Wed, 28 Jul 2010 11:56:02 -0400
+	id 1Oe9Wv-0000rR-Ub
+	for mharc-grub-devel@gnu.org; Wed, 28 Jul 2010 12:30:53 -0400
+Received: from [140.186.70.92] (port=51305 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Oe9Wt-0000pv-Cr
+	for grub-devel@gnu.org; Wed, 28 Jul 2010 12:30:52 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1Oe8zA-0004Ji-JN
-	for grub-devel@gnu.org; Wed, 28 Jul 2010 11:56:01 -0400
-Received: from caffeine.csclub.uwaterloo.ca ([129.97.134.17]:40595)
+	(envelope-from <nazard.michi@gmail.com>) id 1Oe9Ws-0001ii-As
+	for grub-devel@gnu.org; Wed, 28 Jul 2010 12:30:51 -0400
+Received: from mail-gw0-f41.google.com ([74.125.83.41]:64263)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1Oe8zA-0004Jb-HA
-	for grub-devel@gnu.org; Wed, 28 Jul 2010 11:56:00 -0400
-Received: from caffeine.csclub.uwaterloo.ca (localhost [127.0.0.1])
-	by caffeine.csclub.uwaterloo.ca (Postfix) with ESMTP id 08B2B25A8
-	for <grub-devel@gnu.org>; Wed, 28 Jul 2010 11:55:57 -0400 (EDT)
-Received: by caffeine.csclub.uwaterloo.ca (Postfix, from userid 20367)
-	id 915386829; Wed, 28 Jul 2010 11:55:45 -0400 (EDT)
-Date: Wed, 28 Jul 2010 11:55:44 -0400
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20100728155544.GF2632@caffeine.csclub.uwaterloo.ca>
-References: <4C4E2FC5.10607@gmail.com>
-	<20100727152625.GX2632@caffeine.csclub.uwaterloo.ca>
-	<4C4FEF8C.5060200@gmail.com>
-	<20100728150037.GC2632@caffeine.csclub.uwaterloo.ca>
-	<4C505220.20101@gmail.com>
+	(envelope-from <nazard.michi@gmail.com>) id 1Oe9Ws-0001iT-6v
+	for grub-devel@gnu.org; Wed, 28 Jul 2010 12:30:50 -0400
+Received: by gwj16 with SMTP id 16so1293756gwj.0
+	for <grub-devel@gnu.org>; Wed, 28 Jul 2010 09:30:49 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:content-type:content-transfer-encoding;
+	bh=Ab2NUqHvWl0fHrGw7FoXTgg1zipDkZzPi6/czF63oWg=;
+	b=owqhmZfw8dDu5mj0MWiGQRPjluABSWsWPFzSQqVpqlTSJMg0Q83fm1GmmdxnCjGpfT
+	PkKzQ54sVfWrys8Lg3Ov3HUMzItuaSjNA/oPqVita8hcGERdz5v/urB99z2kdA9OFQUf
+	juy2FpCxXvZJJ6YK1Lh9edNIFhtsTw9Dpuvlw=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	b=mPaq+eETqd7ZSNCBC6TkEWk3FMlhsUPWxxjUbkoTvnZ6B9eqy05toc6IQTfPq6eOFN
+	GegsNNmjM3gdmf/CNxKR/GxLipQlNoU2vThhhatrNDNv85pXHZL3RbrsxwQSuoWf1JFq
+	h8bOAQQWWnc4X842NYvcvaLQgWLWtmgujawdk=
+Received: by 10.100.165.18 with SMTP id n18mr11702203ane.252.1280334649367;
+	Wed, 28 Jul 2010 09:30:49 -0700 (PDT)
+Received: from [192.168.21.179] (bas1-toronto05-1177663517.dsl.bell.ca
+	[70.49.184.29])
+	by mx.google.com with ESMTPS id d1sm11003445anc.39.2010.07.28.09.30.48
+	(version=SSLv3 cipher=RC4-MD5); Wed, 28 Jul 2010 09:30:48 -0700 (PDT)
+Message-ID: <4C505B37.2020009@gmail.com>
+Date: Wed, 28 Jul 2010 12:30:47 -0400
+From: Doug Nazar <nazard.michi@gmail.com>
+User-Agent: Mozilla/5.0 (Windows; U; Windows NT 6.1; en-US;
+	rv:1.9.2.7) Gecko/20100713 Thunderbird/3.1.1
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <4C505220.20101@gmail.com>
-User-Agent: Mutt/1.5.18 (2008-05-17)
-From: lsorense@csclub.uwaterloo.ca (Lennart Sorensen)
-X-Virus-Scanned: ClamAV using ClamSMTP
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+To: grub-devel@gnu.org
+References: <4C4E2FC5.10607@gmail.com>	<20100727152625.GX2632@caffeine.csclub.uwaterloo.ca>	<4C4FEF8C.5060200@gmail.com>	<20100728150037.GC2632@caffeine.csclub.uwaterloo.ca>
+	<20100728155158.GE2632@caffeine.csclub.uwaterloo.ca>
+In-Reply-To: <20100728155158.GE2632@caffeine.csclub.uwaterloo.ca>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: Big Endian fix patch
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -45,39 +59,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 28 Jul 2010 15:56:03 -0000
+X-List-Received-Date: Wed, 28 Jul 2010 16:30:52 -0000
 
-On Wed, Jul 28, 2010 at 11:52:00AM -0400, Doug Nazar wrote:
-> It only mattered for multipath. Which is a kind of raid1 setup. Grub  
-> doesn't handle it too well since the underlying device is the same and  
-> has the same disk number. Before we'd overwrite the old path with the  
-> last path found and incorrectly increase nr_devs. With my patch we just  
-> ignore additional drives. So we'll die if we lose the path while booting  
-> but otherwise it'll find at least one of the paths.
+  On 2010-07-28 11:51 AM, Lennart Sorensen wrote:
+> I was wondering a bit why tab completion for ls doesn't work on md 1.x 
+> devices. If I do:
+> ls (md/0<tab>, I get
+> ls (md/0,
+> Well since I don't have any partitions, that doesn't help anything).
+>
+> Also if I do:
+> ls (md/0)/<tab>  I get nothing.  ls (md/0)/ does work, but the tab
+> completion refuses to believe it could work.  I miss tab completition. :)
+>
+Think I spotted this by code review.
 
-OK, that's what I thought.
+normal/completion.c:250
+     dir = grub_strchr (current_word, '/');
 
-> No. This would only affect the disk cache subsystem (since the hash  
-> struct pointer was used as the disk id) and we'd be comparing the  
-> devpath with random memory.
+It looks for a starting '/' but I bet it's hitting the '/' in the 
+new-style md names. It should probably be
 
-OK.  I can live with having to create a devalias for now.
+     dir = grub_strchr (current_word + grub_strlen(device), '/');
 
-> I've got a basic idea how it all hangs together internally and I started  
-> to fix a few things in OpenBios but discovered the current source  
-> doesn't work with QEMU 0.12.5. "boot" stopped working and if I used  
-> "load" it started to work then complained that it was trying to  
-> overwrite OpenBios. Since I have no idea how the memory is supposed to  
-> be laid out I kinda backed away. Besides, Forth is not my first choice  
-> of languages to figure out.
+or something similar. I've just started setting up a test since all my 
+arrays were under an LVM. It'll take me a little while to test with this 
+slow setup.
 
-Yeah that's what I decided too last time I tried to fix a bug in OpenBios
-for qemu.
+Doug
 
-> Thanks for testing,
-
-No problem.
-
--- 
-Len Sorensen
 
