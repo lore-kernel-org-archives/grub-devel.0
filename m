@@ -1,56 +1,56 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Oe7WJ-0001Q0-AJ
-	for mharc-grub-devel@gnu.org; Wed, 28 Jul 2010 10:22:07 -0400
-Received: from [140.186.70.92] (port=59123 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Oe7WD-0001Pf-2B
-	for grub-devel@gnu.org; Wed, 28 Jul 2010 10:22:05 -0400
+	id 1Oe7bj-0003oD-U8
+	for mharc-grub-devel@gnu.org; Wed, 28 Jul 2010 10:27:43 -0400
+Received: from [140.186.70.92] (port=36946 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Oe7bh-0003o8-0j
+	for grub-devel@gnu.org; Wed, 28 Jul 2010 10:27:42 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1Oe7W8-00052W-Cx
-	for grub-devel@gnu.org; Wed, 28 Jul 2010 10:22:00 -0400
-Received: from mail-fx0-f41.google.com ([209.85.161.41]:64293)
+	(envelope-from <phcoder@gmail.com>) id 1Oe7bf-00064Q-Qp
+	for grub-devel@gnu.org; Wed, 28 Jul 2010 10:27:40 -0400
+Received: from mail-fx0-f41.google.com ([209.85.161.41]:57967)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1Oe7W8-00052L-8P
-	for grub-devel@gnu.org; Wed, 28 Jul 2010 10:21:56 -0400
-Received: by fxm20 with SMTP id 20so1389352fxm.0
-	for <grub-devel@gnu.org>; Wed, 28 Jul 2010 07:21:54 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1Oe7bf-00064H-L8
+	for grub-devel@gnu.org; Wed, 28 Jul 2010 10:27:39 -0400
+Received: by fxm20 with SMTP id 20so1393826fxm.0
+	for <grub-devel@gnu.org>; Wed, 28 Jul 2010 07:27:38 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from
 	:user-agent:mime-version:to:subject:references:in-reply-to
 	:x-enigmail-version:content-type;
-	bh=L3MjeGB0QPQpcPAaKyTRxlko6x8sXRijfaMCOWZc5PQ=;
-	b=E05TJXUtvRYu0rOrr2ZXyNR9ji0MN5way8oT+zAjJCBTZ8UccjJyZ9ZAP7mLFto0lk
-	ES0+l6YBVtCdpbdccXCfTOo4g9JH5QQHpbh5K39EceccF35APCq2gr0SZgo5XgI/VhNW
-	/hM17YfJJfy71lQMxRCnbtWKkiYmL+9NXPAcA=
+	bh=qs/lPSzG71omLjNha4ZdAhDttW3VIuWftsL1ENzkmoA=;
+	b=kWvKvr3osRruURcGgY0glT3Tnhvua8a4kX4cg7OuDZPSPBin+mGpsriyOn3iWmXAhK
+	FZrBHA9MBRCH+gDgMJrBKOvcd0N28Vb3yCE2tcdY1oM2Cj7qrzE1XG472qVNDhAhQX3F
+	G/laXUqXSN0x3lygvPlOtRyOUKHdyxU5UZ0+Q=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:x-enigmail-version:content-type;
-	b=cEq1kqOHIqDloV+VTTFtPh7FUKk2ouw7yJC4fbsGQVwjbV+WSyb9bJuPb3msPeR6iG
-	GDxXg6YDwX5U+2hxbuha+TbHXQYHViEOYcZPnAiW22yPfUCYEZ/A8eCxVzS0GFc8sVEL
-	z2oftUXf1VInDKVfXLdubU2A0x+Q+YABqjbvo=
-Received: by 10.223.120.82 with SMTP id c18mr10020509far.69.1280326914668;
-	Wed, 28 Jul 2010 07:21:54 -0700 (PDT)
+	b=DyQZ6q5xsK0HzJGXFRFiCW4TyBg2ErY03vveHewvVKYEvJlwVQcBVnEYEPdo2+Sz1K
+	jzc7tx8Y+xbfjBdwFDcQQNKRFp3fCociizj78+p9mVzji4JjEkz6AeMven2FB8CHR2xr
+	qtyXQdAMPGHSG5iyd9f5oyWTVRuXlm4Athls8=
+Received: by 10.223.104.70 with SMTP id n6mr9974255fao.104.1280327257727;
+	Wed, 28 Jul 2010 07:27:37 -0700 (PDT)
 Received: from debian.bg45.phnet (vpn-global-165-dhcp.ethz.ch
 	[129.132.211.165])
-	by mx.google.com with ESMTPS id y2sm2591747fau.12.2010.07.28.07.21.52
+	by mx.google.com with ESMTPS id r10sm2595450faq.5.2010.07.28.07.27.34
 	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Wed, 28 Jul 2010 07:21:52 -0700 (PDT)
-Message-ID: <4C503CF1.3090706@gmail.com>
-Date: Wed, 28 Jul 2010 17:21:37 +0300
+	Wed, 28 Jul 2010 07:27:34 -0700 (PDT)
+Message-ID: <4C503E55.7030300@gmail.com>
+Date: Wed, 28 Jul 2010 17:27:33 +0300
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
 	rv:1.9.1.10) Gecko/20100620 Icedove/3.0.5
 MIME-Version: 1.0
 To: grub-devel@gnu.org
-References: <20100623213838.GI21862@riva.ucam.org> <4C24F508.6040501@gmail.com>
-	<20100723111440.GU21862@riva.ucam.org>
-In-Reply-To: <20100723111440.GU21862@riva.ucam.org>
+References: <20100722212326.GJ2632@caffeine.csclub.uwaterloo.ca>	<4C492F0B.6020701@gmail.com>	<20100723135737.GK2632@caffeine.csclub.uwaterloo.ca>	<20100723153925.GL2632@caffeine.csclub.uwaterloo.ca>	<4C49CB17.5040307@gmail.com>	<20100723173608.GM2632@caffeine.csclub.uwaterloo.ca>	<20100723175634.GO2632@caffeine.csclub.uwaterloo.ca>	<20100723183548.GQ2632@caffeine.csclub.uwaterloo.ca>
+	<20100723200256.GR2632@caffeine.csclub.uwaterloo.ca>
+In-Reply-To: <20100723200256.GR2632@caffeine.csclub.uwaterloo.ca>
 X-Enigmail-Version: 1.0.1
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="------------enig71D442E239D66E7516A773C8"
+	boundary="------------enig8AD115CB836AA96FCD0135E9"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Optimise memset on i386
+Subject: Re: grub2 on power6 box.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -63,101 +63,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 28 Jul 2010 14:22:06 -0000
+X-List-Received-Date: Wed, 28 Jul 2010 14:27:43 -0000
 
 This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig71D442E239D66E7516A773C8
+--------------enig8AD115CB836AA96FCD0135E9
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On 07/23/2010 02:14 PM, Colin Watson wrote:
-> On Fri, Jun 25, 2010 at 08:27:20PM +0200, Vladimir '=CF=86-coder/phcode=
-r' Serbinenko wrote:
+On 07/23/2010 11:02 PM, Lennart Sorensen wrote:
+> So how would one explain to grub-install that it needs part_msdos when
+> the partition tables that the md devices are running on are of type msd=
+os?
+> How would one make it automatically add the correct prefix (since it
+> needs either (hd,msdos#)/boot/grub or (md0)/boot/grub or similar added
+> instead of the default)?  And of course finally it would have to dd to
+> the target device, rather than just create a file and try to make the
+> firmware boot that file.  The boot device also has to be the full disk
+> on the IBM, not a disk,partition,file combination.
 >  =20
->>> +void *
->>> +grub_memset (void *s, int c, grub_size_t n)
->>> +{
->>> +  unsigned char *p =3D (unsigned char *) s;
->>> +
->>> +  while (n--)
->>> +    *p++ =3D (unsigned char) c;
->>> +
->>> +  return s;
->>> +}
->>>      =20
->> Attached is a possible generic implementation. Not even compile-tested=
-=2E
->> Could you test it and compare disasm of this version on i386 and glibc=
-
->> i386 version. Perhaps they are equivalent. If they are for maintainanc=
-e
->> reasons it's better to always use generic one.
->>    =20
-> Thanks for this, and sorry for my delay.
+Normally it should be all autodetected. Could you file a bug report for
+this? Could you tell the commands to reproduce it? I have a PPC box but
+it has only one disk but a mdraid on partitions should do it.
+> But hey, at least it can work with a bit of manual work.
 >
-> I haven't compared the disassembly, but once I fixed up your code it
-> performed within about 10% of the optimised version I posted before, so=
-
-> about 640ms original, 160ms with i386-specific memset, and 176ms with
-> your generic memset.  Even though that isn't quite equivalent, I don't
-> think that 16ms is going to be a major problem, and so I would suggest
-> going with the generic version.  Please check the following.
->
-> 2010-07-23  Vladimir Serbinenko  <phcoder@gmail.com>
-> 2010-07-23  Colin Watson  <cjwatson@ubuntu.com>
->
-> 	* kern/misc.c (grub_memset): Optimise to reduce cache stalls.
->
->  =20
-Go ahead.
-> =3D=3D=3D modified file 'kern/misc.c'
-> --- kern/misc.c	2010-07-02 17:35:07 +0000
-> +++ kern/misc.c	2010-07-23 11:05:32 +0000
-> @@ -518,12 +518,39 @@ grub_strndup (const char *s, grub_size_t
->  }
-> =20
->  void *
-> -grub_memset (void *s, int c, grub_size_t n)
-> +grub_memset (void *s, int c, grub_size_t len)
->  {
-> -  unsigned char *p =3D (unsigned char *) s;
-> +  void *p =3D s;
-> +  grub_uint8_t pattern8 =3D c;
-> =20
-> -  while (n--)
-> -    *p++ =3D (unsigned char) c;
-> +  if (len >=3D 3 * sizeof (unsigned long))
-> +    {
-> +      unsigned long patternl =3D 0;
-> +      grub_size_t i;
-> +
-> +      for (i =3D 0; i < sizeof (unsigned long); i++)
-> +	patternl |=3D ((unsigned long) pattern8) << (8 * i);
-> +
-> +      while (len > 0 && (((grub_addr_t) p) & (sizeof (unsigned long) -=
- 1)))
-> +	{
-> +	  *(grub_uint8_t *) p =3D pattern8;
-> +	  p =3D (grub_uint8_t *) p + 1;
-> +	  len--;
-> +	}
-> +      while (len >=3D sizeof (unsigned long))
-> +	{
-> +	  *(unsigned long *) p =3D patternl;
-> +	  p =3D (unsigned long *) p + 1;
-> +	  len -=3D sizeof (unsigned long);
-> +	}
-> +    }
-> +
-> +  while (len > 0)
-> +    {
-> +      *(grub_uint8_t *) p =3D pattern8;
-> +      p =3D (grub_uint8_t *) p + 1;
-> +      len--;
-> +    }
-> =20
->    return s;
->  }
+> Thanks for the hints everyone.
 >
 >  =20
 
@@ -168,7 +97,7 @@ Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
 
---------------enig71D442E239D66E7516A773C8
+--------------enig8AD115CB836AA96FCD0135E9
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -177,10 +106,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.10 (GNU/Linux)
 Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-iF4EAREKAAYFAkxQPP4ACgkQNak7dOguQgmf/gEAjaLqIpOHYngtgTOtd9VZ1Z6M
-wzL23AwIVHA80iW0XY4A/jL0fHZdGqV2qsBTD6KyZXRK4xM0LCVbJd+th25+bETr
-=MI/e
+iF4EAREKAAYFAkxQPlUACgkQNak7dOguQgmPkgEAmu68APjhV7E6ATknCJmL+Ulg
+gykiHhCvUU1R9KUQEJgBAIh+q26V8ewcfOtEEI0hpYtLTqxkAUdCnwJpeejm281T
+=nN9h
 -----END PGP SIGNATURE-----
 
---------------enig71D442E239D66E7516A773C8--
+--------------enig8AD115CB836AA96FCD0135E9--
 
