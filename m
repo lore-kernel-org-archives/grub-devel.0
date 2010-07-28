@@ -1,41 +1,56 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Oe6xE-0005ku-4B
-	for mharc-grub-devel@gnu.org; Wed, 28 Jul 2010 09:45:52 -0400
-Received: from [140.186.70.92] (port=45562 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Oe6x9-0005jV-Uz
-	for grub-devel@gnu.org; Wed, 28 Jul 2010 09:45:49 -0400
+	id 1Oe7WJ-0001Q0-AJ
+	for mharc-grub-devel@gnu.org; Wed, 28 Jul 2010 10:22:07 -0400
+Received: from [140.186.70.92] (port=59123 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Oe7WD-0001Pf-2B
+	for grub-devel@gnu.org; Wed, 28 Jul 2010 10:22:05 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <tuco.xyz@gmail.com>) id 1Oe6x5-0007iN-Pb
-	for grub-devel@gnu.org; Wed, 28 Jul 2010 09:45:47 -0400
-Received: from mail-wy0-f169.google.com ([74.125.82.169]:42506)
+	(envelope-from <phcoder@gmail.com>) id 1Oe7W8-00052W-Cx
+	for grub-devel@gnu.org; Wed, 28 Jul 2010 10:22:00 -0400
+Received: from mail-fx0-f41.google.com ([209.85.161.41]:64293)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <tuco.xyz@gmail.com>) id 1Oe6x5-0007i2-Ll
-	for grub-devel@gnu.org; Wed, 28 Jul 2010 09:45:43 -0400
-Received: by wyg36 with SMTP id 36so4739606wyg.0
-	for <grub-devel@gnu.org>; Wed, 28 Jul 2010 06:45:42 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1Oe7W8-00052L-8P
+	for grub-devel@gnu.org; Wed, 28 Jul 2010 10:21:56 -0400
+Received: by fxm20 with SMTP id 20so1389352fxm.0
+	for <grub-devel@gnu.org>; Wed, 28 Jul 2010 07:21:54 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:received:date:message-id
-	:subject:from:to:content-type;
-	bh=gPBI5W2Xdus5BZj2Z2XpHuTPzR8u3+vUaXeDI/A4670=;
-	b=KJe2YpsneClW3eypY2Vy3jNiBFea9WwUZXUS/8hWEthLQQG+wEOfqA9lqTMGb7LZpY
-	mS4OXTBUFHDLgiGMoGdEpzjhUEzkHw4UjBMqb+0X01i/5B90HPIr33RW+vGPwtWtayAr
-	D8W9AMgobDzZCdOfKX3osTVhkGaKkT7+qiQnQ=
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:x-enigmail-version:content-type;
+	bh=L3MjeGB0QPQpcPAaKyTRxlko6x8sXRijfaMCOWZc5PQ=;
+	b=E05TJXUtvRYu0rOrr2ZXyNR9ji0MN5way8oT+zAjJCBTZ8UccjJyZ9ZAP7mLFto0lk
+	ES0+l6YBVtCdpbdccXCfTOo4g9JH5QQHpbh5K39EceccF35APCq2gr0SZgo5XgI/VhNW
+	/hM17YfJJfy71lQMxRCnbtWKkiYmL+9NXPAcA=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:date:message-id:subject:from:to:content-type;
-	b=Nrt2K3ACjBfvcAwR1qAMQgt7qhKldQOA7hmEsYQ9JqYGryRNugIov7NK72SOAFUSmd
-	PP61t3dyxgkIj2FztDueZBweroSRDzpwsIBcer+B+0PmsFoK1r8Zwm6q1+GkMmaktbbA
-	vSqWSYy+/B1wTo1XKSO+5FrxVIykCzyzCOkY0=
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	b=cEq1kqOHIqDloV+VTTFtPh7FUKk2ouw7yJC4fbsGQVwjbV+WSyb9bJuPb3msPeR6iG
+	GDxXg6YDwX5U+2hxbuha+TbHXQYHViEOYcZPnAiW22yPfUCYEZ/A8eCxVzS0GFc8sVEL
+	z2oftUXf1VInDKVfXLdubU2A0x+Q+YABqjbvo=
+Received: by 10.223.120.82 with SMTP id c18mr10020509far.69.1280326914668;
+	Wed, 28 Jul 2010 07:21:54 -0700 (PDT)
+Received: from debian.bg45.phnet (vpn-global-165-dhcp.ethz.ch
+	[129.132.211.165])
+	by mx.google.com with ESMTPS id y2sm2591747fau.12.2010.07.28.07.21.52
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Wed, 28 Jul 2010 07:21:52 -0700 (PDT)
+Message-ID: <4C503CF1.3090706@gmail.com>
+Date: Wed, 28 Jul 2010 17:21:37 +0300
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
+	rv:1.9.1.10) Gecko/20100620 Icedove/3.0.5
 MIME-Version: 1.0
-Received: by 10.227.148.2 with SMTP id n2mr10563867wbv.216.1280324741929; Wed, 
-	28 Jul 2010 06:45:41 -0700 (PDT)
-Received: by 10.216.202.206 with HTTP; Wed, 28 Jul 2010 06:45:41 -0700 (PDT)
-Date: Wed, 28 Jul 2010 15:45:41 +0200
-Message-ID: <AANLkTim9L7Oa9VNCq2ANP6UP2eoDSL1hEq4adTO2KPFD@mail.gmail.com>
-From: Tuco <tuco.xyz@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
+To: grub-devel@gnu.org
+References: <20100623213838.GI21862@riva.ucam.org> <4C24F508.6040501@gmail.com>
+	<20100723111440.GU21862@riva.ucam.org>
+In-Reply-To: <20100723111440.GU21862@riva.ucam.org>
+X-Enigmail-Version: 1.0.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig71D442E239D66E7516A773C8"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: libzfs
+Subject: Re: [PATCH] Optimise memset on i386
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,22 +63,124 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 28 Jul 2010 13:45:49 -0000
+X-List-Received-Date: Wed, 28 Jul 2010 14:22:06 -0000
 
-On 7/23/10, Robert Millan <rmh@gnu.org> wrote:
-> 2010/7/21 Tuco <tuco.xyz@gmail.com>:
->> Is this a known problem? Should I investigate? Can you give some
->> guideline?
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig71D442E239D66E7516A773C8
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+On 07/23/2010 02:14 PM, Colin Watson wrote:
+> On Fri, Jun 25, 2010 at 08:27:20PM +0200, Vladimir '=CF=86-coder/phcode=
+r' Serbinenko wrote:
+>  =20
+>>> +void *
+>>> +grub_memset (void *s, int c, grub_size_t n)
+>>> +{
+>>> +  unsigned char *p =3D (unsigned char *) s;
+>>> +
+>>> +  while (n--)
+>>> +    *p++ =3D (unsigned char) c;
+>>> +
+>>> +  return s;
+>>> +}
+>>>      =20
+>> Attached is a possible generic implementation. Not even compile-tested=
+=2E
+>> Could you test it and compare disasm of this version on i386 and glibc=
+
+>> i386 version. Perhaps they are equivalent. If they are for maintainanc=
+e
+>> reasons it's better to always use generic one.
+>>    =20
+> Thanks for this, and sorry for my delay.
 >
-> If you want to help, you could have a look at porting libzfs over to
-> GNU/kFreeBSD.
-> It's likely that GRUB will need it, and in either case the Debian
-> folks definitely will.
+> I haven't compared the disassembly, but once I fixed up your code it
+> performed within about 10% of the optimised version I posted before, so=
 
-Hi,
+> about 640ms original, 160ms with i386-specific memset, and 176ms with
+> your generic memset.  Even though that isn't quite equivalent, I don't
+> think that 16ms is going to be a major problem, and so I would suggest
+> going with the generic version.  Please check the following.
+>
+> 2010-07-23  Vladimir Serbinenko  <phcoder@gmail.com>
+> 2010-07-23  Colin Watson  <cjwatson@ubuntu.com>
+>
+> 	* kern/misc.c (grub_memset): Optimise to reduce cache stalls.
+>
+>  =20
+Go ahead.
+> =3D=3D=3D modified file 'kern/misc.c'
+> --- kern/misc.c	2010-07-02 17:35:07 +0000
+> +++ kern/misc.c	2010-07-23 11:05:32 +0000
+> @@ -518,12 +518,39 @@ grub_strndup (const char *s, grub_size_t
+>  }
+> =20
+>  void *
+> -grub_memset (void *s, int c, grub_size_t n)
+> +grub_memset (void *s, int c, grub_size_t len)
+>  {
+> -  unsigned char *p =3D (unsigned char *) s;
+> +  void *p =3D s;
+> +  grub_uint8_t pattern8 =3D c;
+> =20
+> -  while (n--)
+> -    *p++ =3D (unsigned char) c;
+> +  if (len >=3D 3 * sizeof (unsigned long))
+> +    {
+> +      unsigned long patternl =3D 0;
+> +      grub_size_t i;
+> +
+> +      for (i =3D 0; i < sizeof (unsigned long); i++)
+> +	patternl |=3D ((unsigned long) pattern8) << (8 * i);
+> +
+> +      while (len > 0 && (((grub_addr_t) p) & (sizeof (unsigned long) -=
+ 1)))
+> +	{
+> +	  *(grub_uint8_t *) p =3D pattern8;
+> +	  p =3D (grub_uint8_t *) p + 1;
+> +	  len--;
+> +	}
+> +      while (len >=3D sizeof (unsigned long))
+> +	{
+> +	  *(unsigned long *) p =3D patternl;
+> +	  p =3D (unsigned long *) p + 1;
+> +	  len -=3D sizeof (unsigned long);
+> +	}
+> +    }
+> +
+> +  while (len > 0)
+> +    {
+> +      *(grub_uint8_t *) p =3D pattern8;
+> +      p =3D (grub_uint8_t *) p + 1;
+> +      len--;
+> +    }
+> =20
+>    return s;
+>  }
+>
+>  =20
 
-I was already on this. I made some progress and have libzfs now,
-expect zpool/zfs to follow soon. Here is my patch if you want to build
-libzfs yourself:
-http://bugs.debian.org/cgi-bin/bugreport.cgi?msg=5;filename=libzfs.diff;att=1;bug=590639
+
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
+
+
+
+--------------enig71D442E239D66E7516A773C8
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.10 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+
+iF4EAREKAAYFAkxQPP4ACgkQNak7dOguQgmf/gEAjaLqIpOHYngtgTOtd9VZ1Z6M
+wzL23AwIVHA80iW0XY4A/jL0fHZdGqV2qsBTD6KyZXRK4xM0LCVbJd+th25+bETr
+=MI/e
+-----END PGP SIGNATURE-----
+
+--------------enig71D442E239D66E7516A773C8--
 
