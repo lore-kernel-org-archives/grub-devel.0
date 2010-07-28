@@ -1,37 +1,56 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Oe87h-00063s-9O
-	for mharc-grub-devel@gnu.org; Wed, 28 Jul 2010 11:00:45 -0400
-Received: from [140.186.70.92] (port=54839 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Oe87e-00063W-Di
-	for grub-devel@gnu.org; Wed, 28 Jul 2010 11:00:43 -0400
+	id 1Oe8X9-0001q9-SN
+	for mharc-grub-devel@gnu.org; Wed, 28 Jul 2010 11:27:03 -0400
+Received: from [140.186.70.92] (port=44726 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Oe8X6-0001os-UJ
+	for grub-devel@gnu.org; Wed, 28 Jul 2010 11:27:02 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1Oe87b-0003Mr-QF
-	for grub-devel@gnu.org; Wed, 28 Jul 2010 11:00:42 -0400
-Received: from caffeine.csclub.uwaterloo.ca ([129.97.134.17]:43818)
+	(envelope-from <phcoder@gmail.com>) id 1Oe8X5-0007rr-EV
+	for grub-devel@gnu.org; Wed, 28 Jul 2010 11:27:00 -0400
+Received: from mail-fx0-f41.google.com ([209.85.161.41]:34187)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1Oe87b-0003Mj-Hc
-	for grub-devel@gnu.org; Wed, 28 Jul 2010 11:00:39 -0400
-Received: from caffeine.csclub.uwaterloo.ca (localhost [127.0.0.1])
-	by caffeine.csclub.uwaterloo.ca (Postfix) with ESMTP id 58425D460;
-	Wed, 28 Jul 2010 11:00:38 -0400 (EDT)
-Received: by caffeine.csclub.uwaterloo.ca (Postfix, from userid 20367)
-	id DA166D461; Wed, 28 Jul 2010 11:00:37 -0400 (EDT)
-Date: Wed, 28 Jul 2010 11:00:37 -0400
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20100728150037.GC2632@caffeine.csclub.uwaterloo.ca>
-References: <4C4E2FC5.10607@gmail.com>
-	<20100727152625.GX2632@caffeine.csclub.uwaterloo.ca>
-	<4C4FEF8C.5060200@gmail.com>
+	(envelope-from <phcoder@gmail.com>) id 1Oe8X5-0007ra-76
+	for grub-devel@gnu.org; Wed, 28 Jul 2010 11:26:59 -0400
+Received: by fxm20 with SMTP id 20so1450885fxm.0
+	for <grub-devel@gnu.org>; Wed, 28 Jul 2010 08:26:58 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:x-enigmail-version:content-type;
+	bh=N3lcS0XL2jPx0S1KBheRvDuXuJPdGermiQcwzBBUgsA=;
+	b=Bvo23FLhFOVTcqINpuFyMKCeMhsPtuBvQBG1kCw99AsP1XbBf4jGNsANCKfPl7RLej
+	vCINb4+WR2Bpjb5DDsyGkFc2VNa1MKENmhJurY+x4E2n3jgYNE3GrYgfWqKXU1S6phb+
+	NTIIkiP1qNHJ7LFHCdh3x7GWXT1OtjLnyPXp8=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	b=mYRcjlPLEGuoU0h1XDVjyqIumjG1mRiyNTKPaIvjct6fcFaxS6LuOXRCvrnZe02Qi9
+	/hwEtVcOmG5jB8CnFJZe5OgM39e4YALuwHqnAdHDLXBUobco7cV8OMdATrrMu1M3XK/X
+	VDq3jv/Ka35X1B6usSPNyy57dWNIv5i9LwgCY=
+Received: by 10.223.108.204 with SMTP id g12mr10189469fap.21.1280330818213;
+	Wed, 28 Jul 2010 08:26:58 -0700 (PDT)
+Received: from debian.bg45.phnet (vpn-global-165-dhcp.ethz.ch
+	[129.132.211.165])
+	by mx.google.com with ESMTPS id q17sm2634781faa.21.2010.07.28.08.26.57
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Wed, 28 Jul 2010 08:26:57 -0700 (PDT)
+Message-ID: <4C504C3F.8070809@gmail.com>
+Date: Wed, 28 Jul 2010 18:26:55 +0300
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
+	rv:1.9.1.10) Gecko/20100620 Icedove/3.0.5
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <4C4FEF8C.5060200@gmail.com>
-User-Agent: Mutt/1.5.18 (2008-05-17)
-From: lsorense@csclub.uwaterloo.ca (Lennart Sorensen)
-X-Virus-Scanned: ClamAV using ClamSMTP
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-Cc: Lennart Sorensen <lsorense@csclub.uwaterloo.ca>
-Subject: Re: Big Endian fix patch
+To: grub-devel@gnu.org
+References: <20100722212326.GJ2632@caffeine.csclub.uwaterloo.ca>	<4C492F0B.6020701@gmail.com>	<20100723135737.GK2632@caffeine.csclub.uwaterloo.ca>	<20100723153925.GL2632@caffeine.csclub.uwaterloo.ca>	<4C49CB17.5040307@gmail.com>	<20100723173608.GM2632@caffeine.csclub.uwaterloo.ca>	<20100723175634.GO2632@caffeine.csclub.uwaterloo.ca>	<20100723183548.GQ2632@caffeine.csclub.uwaterloo.ca>	<20100723200256.GR2632@caffeine.csclub.uwaterloo.ca>	<4C503E55.7030300@gmail.com>
+	<20100728144516.GA2632@caffeine.csclub.uwaterloo.ca>
+In-Reply-To: <20100728144516.GA2632@caffeine.csclub.uwaterloo.ca>
+X-Enigmail-Version: 1.0.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig90DFBD80E5602DF6B469FB51"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: grub2 on power6 box.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,314 +63,98 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 28 Jul 2010 15:00:44 -0000
+X-List-Received-Date: Wed, 28 Jul 2010 15:27:02 -0000
 
-On Wed, Jul 28, 2010 at 04:51:24AM -0400, Doug Nazar wrote:
-> Ok, finally made some progress. Ran into several issues, some of them  
-> obviously QEMU/OpenBios that I'm not sure if GRUB should work around.  
-> With your patch the raid mostly worked, small problem with too many  
-> devices because OpenBios creates several aliases for some devices. Also  
-> I think you missed the endianess when setting the level.
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig90DFBD80E5602DF6B469FB51
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-OK, no idea how I got by without that.  It is currently working for me.
-Weird.
+On 07/28/2010 05:45 PM, Lennart Sorensen wrote:
+> On Wed, Jul 28, 2010 at 05:27:33PM +0300, Vladimir '=CF=86-coder/phcode=
+r' Serbinenko wrote:
+>  =20
+>> On 07/23/2010 11:02 PM, Lennart Sorensen wrote:
+>>    =20
+>>> So how would one explain to grub-install that it needs part_msdos whe=
+n
+>>> the partition tables that the md devices are running on are of type m=
+sdos?
+>>> How would one make it automatically add the correct prefix (since it
+>>> needs either (hd,msdos#)/boot/grub or (md0)/boot/grub or similar adde=
+d
+>>> instead of the default)?  And of course finally it would have to dd t=
+o
+>>> the target device, rather than just create a file and try to make the=
 
-I only use raid1 of course, so that is all I tested with.
-
-> This patch includes the following:
+>>> firmware boot that file.  The boot device also has to be the full dis=
+k
+>>> on the IBM, not a disk,partition,file combination.
+>>>  =20
+>>>      =20
+>> Normally it should be all autodetected. Could you file a bug report fo=
+r
+>> this? Could you tell the commands to reproduce it? I have a PPC box bu=
+t
+>> it has only one disk but a mdraid on partitions should do it.
+>>    =20
+> Well the problem appears to be that grub-install does this:
 >
-> - Fix the ofdisk_hash system. We weren't making a copy of the devpath so  
-> never found the cached item again.
-
-Could this have anything to do with why I can't see disks without
-devaliases assigned?
-
-> - Extend the ofdisk_hash to cache the disk size
-> - Scan for a disk size using seek (probably want to set a different  
-> start size). Required for metadata 1.0 arrays
-> - Optimize checking of raid level
-> - If we find a duplicate disk (claims to be same index in the array),  
-> skip it or else level 0 arrays wont be found
-> - QEMU/OpenBios doesn't seem to like if the prev & name parameters of  
-> ieee1275_next_property are the same pointer which caused no devices to  
-> be found
-
-QEMU/openbios has many bugs unfortunately.  If I could make any sense
-of the code I would try to fix some of them, but I simply can't follow
-that code.
-
-> The issues that I came across which are in QEMU/OpenBios:
+> # Then the partition map module.  In order to support partition-less me=
+dia,
+> # this command is allowed to fail (--target=3Dfs already grants us that=
+ the
+> # filesystem will be accessible).
+> partmap_module=3D
+> for x in `$grub_probe --target=3Dpartmap --device ${grub_device} 2> /de=
+v/null`; do
+>    partmap_module=3D"$partmap_module part_$x";
+> done
 >
-> - The rows are misreported. screen-#rows is set to 75 when in fact there  
-> are only 60 rows. Worked around using -prom-env parameter
-> - Aliases don't take into account the index (i.e. disk@1). I ended up with
->     disk /pci/pci-ata/ata-1/disk
->     hd /pci/pci-ata/ata-1/disk
->     ide0 /pci/pci-ata/ata-1/disk
->     ide1 /pci/mac-io/ata-3/disk
->     ide2 /pci/mac-io/ata-3/disk
+> Unfortunately there is nothing that defines ${grub_device} in the scrip=
+t.
+> If it used the target install device, it would in fact get the right
+> result.
+>  =20
+Thanks, fixed.
+> Now of course another issue is that the script aborts if /boot/grub is
+> not a seperate mount point.  Well on the IBM powerpc there is no reason=
+
+> to make it a seperate mount point since you can't boot from a partition=
+
+> with a filesystem anyhow.
 >
-> when ide1 should be disk@0 and ide2 should be disk@1
-> - boot command hangs when passed wrong disk or used from boot-command.  
-> Worked around by using load & go
+> I am not sure how one would go about getting grub-install to figure out=
+
+> the grub name for the filesystem holding /boot/grub so that it can pass=
+
+> the prefix, since it could be (md0)/boot/grub or (md/0)/boot/grub
 >
-> Things do work, and fixing QEMU/OpenBios is a bit further down the  
-> rabbit hole than I want to go. ;-)
+> So where is the bug track system?
 >
-> Thanks,
-> Doug
->
+>  =20
+https://savannah.gnu.org/bugs/?group=3Dgrub
 
-> === modified file 'disk/ieee1275/ofdisk.c'
-> --- disk/ieee1275/ofdisk.c	2010-05-31 19:01:01 +0000
-> +++ disk/ieee1275/ofdisk.c	2010-07-28 07:51:12 +0000
-> @@ -26,6 +26,7 @@
->  struct ofdisk_hash_ent
->  {
->    char *devpath;
-> +  grub_disk_addr_t size;
->    struct ofdisk_hash_ent *next;
->  };
->  
-> @@ -63,7 +64,8 @@
->  
->    if (p)
->      {
-> -      p->devpath = devpath;
-> +      p->devpath = grub_strdup(devpath);
-> +      p->size = 0;
->        p->next = *head;
->        *head = p;
->      }
-> @@ -201,11 +203,72 @@
->    grub_dprintf ("disk", "Opened `%s' as handle %p.\n", op->devpath,
->  		(void *) (unsigned long) dev_ihandle);
->  
-> -  /* XXX: There is no property to read the number of blocks.  There
-> -     should be a property `#blocks', but it is not there.  Perhaps it
-> -     is possible to use seek for this.  */
-> -  disk->total_sectors = GRUB_DISK_SIZE_UNKNOWN;
-> -
-> +  if (op->size != 0)
-> +  {
-> +    disk->total_sectors = op->size;
-> +  }
-> +  else
-> +  {
-> +    grub_disk_addr_t curr = 1LLU * 1024 * 1024 * 1024;
-> +    grub_disk_addr_t size = curr;
-> +    grub_ssize_t status;
-> +    int seek_top = 1;
-> +      
-> +    disk->total_sectors = GRUB_DISK_SIZE_UNKNOWN;
-> +      
-> +    while (1)
-> +    {
-> +      grub_int8_t success = 0;
-> +      char buf[32];
-> +
-> +      grub_ieee1275_seek (dev_ihandle, curr, &status);
-> +      if (status >= 0)
-> +      {
-> +	grub_ieee1275_read (dev_ihandle, buf, 1, &actual);
-> +	if (actual == 1)
-> +	  success = 1;
-> +      }
-> +	
-> +      if (seek_top)
-> +      {
-> +	if (success)
-> +        {
-> +	  /* grow */
-> +	  size = curr;
-> +	  curr = curr * 2;
-> +        }
-> +	else
-> +	{
-> +	  seek_top = 0;
-> +	}
-> +      }
-> +      
-> +      if (!seek_top)
-> +      {
-> +	size /= 2;
-> +	if (size < 512)
-> +	  size = 512;
-> +
-> +	if (success)
-> +	{
-> +	  curr += size;
-> +	}
-> +	else
-> +	{
-> +	  if (size == 512)
-> +	    break;
-> +
-> +	  curr -= size;
-> +	}
-> +      }
-> +      
-> +    }
-> +
-> +    if (size > 1024)
-> +      disk->total_sectors = curr / 512;
-> +    op->size = disk->total_sectors;
-> +  }
-> +	
->    disk->id = (unsigned long) op;
->  
->    /* XXX: Read this, somehow.  */
-> 
-> === modified file 'disk/mdraid_linux.c'
-> --- disk/mdraid_linux.c	2010-07-28 08:15:40 +0000
-> +++ disk/mdraid_linux.c	2010-07-28 08:16:59 +0000
-> @@ -322,6 +322,7 @@
->  		       grub_disk_addr_t *start_sector)
->  {
->    grub_uint64_t sb_size;
-> +  grub_int32_t level;
->    struct grub_raid_super_1x *real_sb;
->  
->    if (grub_le_to_cpu32(sb->major_version) != 1)
-> @@ -341,14 +342,15 @@
->    if (grub_le_to_cpu32(sb->feature_map) & MD_FEATURE_RESHAPE_ACTIVE)
->      return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET, "reshape active");
->  
-> +  level = grub_le_to_cpu32(sb->level);
->    /* Multipath.  */
-> -  if ((int) grub_le_to_cpu32(sb->level) == -4)
-> -    sb->level = 1;
-> +  if (level == -4)
-> +    level = 1;
 
-Oh I see.  I missed the endian conversion on setting the level.  Given I
-wasn't using multipath (or whatever -4 is) I would not have hit that.
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
 
-The one time conversion to a local variable and reuse of that does look
-a lot better.
 
-> -  if (grub_le_to_cpu32(sb->level) != 0 && grub_le_to_cpu32(sb->level) != 1 && grub_le_to_cpu32(sb->level) != 4 &&
-> -      grub_le_to_cpu32(sb->level) != 5 && grub_le_to_cpu32(sb->level) != 6 && grub_le_to_cpu32(sb->level) != 10)
-> +  if (level != 0 && level != 1 && level != 4 &&
-> +      level != 5 && level != 6 && level != 10)
->      return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
-> -		       "Unsupported RAID level: %d", grub_le_to_cpu32(sb->level));
-> +		       "Unsupported RAID level: %d", level);
->  
->    /* 1.x superblocks don't have a fixed size on disk.  So we have to
->       read it again now that we now the max device count.  */
-> @@ -390,7 +392,7 @@
->      }
->  
->    array->number = 0;
-> -  array->level = grub_le_to_cpu32 (real_sb->level);
-> +  array->level = level;
->    array->layout = grub_le_to_cpu32 (real_sb->layout);
->    array->total_devs = grub_le_to_cpu32 (real_sb->raid_disks);
->    array->disk_size = grub_le_to_cpu64 (real_sb->size);
-> 
-> === modified file 'disk/raid.c'
-> --- disk/raid.c	2010-07-24 09:59:10 +0000
-> +++ disk/raid.c	2010-07-28 07:38:32 +0000
-> @@ -511,10 +511,13 @@
->  			array->total_devs);
->  
->          if (array->device[new_array->index] != NULL)
-> +	{
->            /* We found multiple devices with the same number. Again,
->               this shouldn't happen.  */
->            grub_dprintf ("raid", "Found two disks with the number %d?!?\n",
->  			new_array->number);
-> +          return grub_error (GRUB_ERR_OUT_OF_RANGE, "duplicate disk number");
-> +        }
->  
->          if (new_array->disk_size < array->disk_size)
->            array->disk_size = new_array->disk_size;
-> 
-> === modified file 'kern/ieee1275/openfw.c'
-> --- kern/ieee1275/openfw.c	2010-07-02 12:47:14 +0000
-> +++ kern/ieee1275/openfw.c	2010-07-28 08:09:40 +0000
-> @@ -122,7 +122,7 @@
->  grub_devalias_iterate (int (*hook) (struct grub_ieee1275_devalias *alias))
->  {
->    grub_ieee1275_phandle_t aliases;
-> -  char *aliasname, *devtype;
-> +  char *aliasname, *devtype, *prev;
->    grub_ssize_t actual;
->    struct grub_ieee1275_devalias alias;
->    int ret = 0;
-> @@ -133,21 +133,30 @@
->    aliasname = grub_malloc (IEEE1275_MAX_PROP_LEN);
->    if (!aliasname)
->      return 0;
-> +  prev = grub_malloc (IEEE1275_MAX_PROP_LEN);
-> +  if (!prev)
-> +  {
-> +    grub_free (aliasname);
-> +    return 0;
-> +  }
->    devtype = grub_malloc (IEEE1275_MAX_PROP_LEN);
->    if (!devtype)
-> -    {
-> -      grub_free (aliasname);
-> -      return 0;
-> -    }
-> -
-> +  {
-> +    grub_free (prev);
-> +    grub_free (aliasname);
-> +    return 0;
-> +  }
-> +    
->    /* Find the first property.  */
-> +  prev[0] = '\0';
->    aliasname[0] = '\0';
->  
-> -  while (grub_ieee1275_next_property (aliases, aliasname, aliasname) > 0)
-> +  while (grub_ieee1275_next_property (aliases, prev, aliasname) > 0)
->      {
->        grub_ieee1275_phandle_t dev;
->        grub_ssize_t pathlen;
->        char *devpath;
-> +      char *temp = prev;
->  
->        grub_dprintf ("devalias", "devalias name = %s\n", aliasname);
->  
-> @@ -155,7 +164,7 @@
->  
->        /* The property `name' is a special case we should skip.  */
->        if (!grub_strcmp (aliasname, "name"))
-> -	continue;
-> +	goto skip;
->  
->        /* Sun's OpenBoot often doesn't zero terminate the device alias
->  	 strings, so we will add a NULL byte at the end explicitly.  */
-> @@ -165,6 +174,7 @@
->        if (! devpath)
->  	{
->  	  grub_free (devtype);
-> +	  grub_free (prev);
->  	  grub_free (aliasname);
->  	  return 0;
->  	}
-> @@ -199,9 +209,14 @@
->        grub_free (devpath);
->        if (ret)
->  	break;
-> +skip:
-> +      prev = aliasname;
-> +      aliasname = temp;
-> +      aliasname[0] = '\0';
->      }
->  
->    grub_free (devtype);
-> +  grub_free (prev);
->    grub_free (aliasname);
->    return ret;
->  }
 
-I will give this patch a try on top of mine then and see how it behaves.
+--------------enig90DFBD80E5602DF6B469FB51
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
--- 
-Len Sorensen
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.10 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+
+iF4EAREKAAYFAkxQTD8ACgkQNak7dOguQgniJQD/WOs0Im4ZppUP4HtLyQ+IimiX
+UHg4XQnZW1clKK+ryRcBAI/N3PepxpqG2uqiss/SoqF5maY9zxtF2gATg5nDN569
+=tOLj
+-----END PGP SIGNATURE-----
+
+--------------enig90DFBD80E5602DF6B469FB51--
 
