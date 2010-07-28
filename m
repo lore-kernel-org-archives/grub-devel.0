@@ -1,44 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Oe8fU-0004Ig-0m
-	for mharc-grub-devel@gnu.org; Wed, 28 Jul 2010 11:35:40 -0400
-Received: from [140.186.70.92] (port=39230 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Oe8fO-0004Fb-Go
-	for grub-devel@gnu.org; Wed, 28 Jul 2010 11:35:38 -0400
+	id 1Oe8vM-0002DL-TF
+	for mharc-grub-devel@gnu.org; Wed, 28 Jul 2010 11:52:04 -0400
+Received: from [140.186.70.92] (port=59877 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Oe8vJ-0002DC-Pm
+	for grub-devel@gnu.org; Wed, 28 Jul 2010 11:52:03 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1Oe8fK-000132-ER
-	for grub-devel@gnu.org; Wed, 28 Jul 2010 11:35:34 -0400
-Received: from caffeine.csclub.uwaterloo.ca ([129.97.134.17]:37778)
+	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1Oe8vI-0003g5-EQ
+	for grub-devel@gnu.org; Wed, 28 Jul 2010 11:52:01 -0400
+Received: from caffeine.csclub.uwaterloo.ca ([129.97.134.17]:38491)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1Oe8fK-00012v-Aq
-	for grub-devel@gnu.org; Wed, 28 Jul 2010 11:35:30 -0400
+	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1Oe8vI-0003fw-6M
+	for grub-devel@gnu.org; Wed, 28 Jul 2010 11:52:00 -0400
 Received: from caffeine.csclub.uwaterloo.ca (localhost [127.0.0.1])
-	by caffeine.csclub.uwaterloo.ca (Postfix) with ESMTP id 8119FD5E0
-	for <grub-devel@gnu.org>; Wed, 28 Jul 2010 11:35:29 -0400 (EDT)
+	by caffeine.csclub.uwaterloo.ca (Postfix) with ESMTP id 5EE242598;
+	Wed, 28 Jul 2010 11:51:59 -0400 (EDT)
 Received: by caffeine.csclub.uwaterloo.ca (Postfix, from userid 20367)
-	id E9D09D5EC; Wed, 28 Jul 2010 11:35:28 -0400 (EDT)
-Date: Wed, 28 Jul 2010 11:35:27 -0400
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20100728153527.GD2632@caffeine.csclub.uwaterloo.ca>
-References: <20100723135737.GK2632@caffeine.csclub.uwaterloo.ca>
-	<20100723153925.GL2632@caffeine.csclub.uwaterloo.ca>
-	<4C49CB17.5040307@gmail.com>
-	<20100723173608.GM2632@caffeine.csclub.uwaterloo.ca>
-	<20100723175634.GO2632@caffeine.csclub.uwaterloo.ca>
-	<20100723183548.GQ2632@caffeine.csclub.uwaterloo.ca>
-	<20100723200256.GR2632@caffeine.csclub.uwaterloo.ca>
-	<4C503E55.7030300@gmail.com>
-	<20100728144516.GA2632@caffeine.csclub.uwaterloo.ca>
-	<4C504C3F.8070809@gmail.com>
+	id 458936601; Wed, 28 Jul 2010 11:51:58 -0400 (EDT)
+Date: Wed, 28 Jul 2010 11:51:58 -0400
+To: Lennart Sorensen <lsorense@csclub.uwaterloo.ca>
+Message-ID: <20100728155158.GE2632@caffeine.csclub.uwaterloo.ca>
+References: <4C4E2FC5.10607@gmail.com>
+	<20100727152625.GX2632@caffeine.csclub.uwaterloo.ca>
+	<4C4FEF8C.5060200@gmail.com>
+	<20100728150037.GC2632@caffeine.csclub.uwaterloo.ca>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <4C504C3F.8070809@gmail.com>
+In-Reply-To: <20100728150037.GC2632@caffeine.csclub.uwaterloo.ca>
 User-Agent: Mutt/1.5.18 (2008-05-17)
 From: lsorense@csclub.uwaterloo.ca (Lennart Sorensen)
 X-Virus-Scanned: ClamAV using ClamSMTP
-Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: grub2 on power6 box.
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: Big Endian fix patch
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,41 +45,74 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 28 Jul 2010 15:35:38 -0000
+X-List-Received-Date: Wed, 28 Jul 2010 15:52:03 -0000
 
-On Wed, Jul 28, 2010 at 06:26:55PM +0300, Vladimir '=CF=86-coder/phcoder'=
- Serbinenko wrote:
-> > Unfortunately there is nothing that defines ${grub_device} in the scr=
-ipt.
-> > If it used the target install device, it would in fact get the right
-> > result.
-> >  =20
-> Thanks, fixed.
-
-Great.
-
-> > Now of course another issue is that the script aborts if /boot/grub i=
-s
-> > not a seperate mount point.  Well on the IBM powerpc there is no reas=
-on
-> > to make it a seperate mount point since you can't boot from a partiti=
-on
-> > with a filesystem anyhow.
+On Wed, Jul 28, 2010 at 11:00:37AM -0400, Lennart Sorensen wrote:
+> On Wed, Jul 28, 2010 at 04:51:24AM -0400, Doug Nazar wrote:
+> > Ok, finally made some progress. Ran into several issues, some of them  
+> > obviously QEMU/OpenBios that I'm not sure if GRUB should work around.  
+> > With your patch the raid mostly worked, small problem with too many  
+> > devices because OpenBios creates several aliases for some devices. Also  
+> > I think you missed the endianess when setting the level.
+> 
+> OK, no idea how I got by without that.  It is currently working for me.
+> Weird.
+> 
+> I only use raid1 of course, so that is all I tested with.
+> 
+> > This patch includes the following:
 > >
-> > I am not sure how one would go about getting grub-install to figure o=
-ut
-> > the grub name for the filesystem holding /boot/grub so that it can pa=
-ss
-> > the prefix, since it could be (md0)/boot/grub or (md/0)/boot/grub
+> > - Fix the ofdisk_hash system. We weren't making a copy of the devpath so  
+> > never found the cached item again.
+> 
+> Could this have anything to do with why I can't see disks without
+> devaliases assigned?
+> 
+> > - Extend the ofdisk_hash to cache the disk size
+> > - Scan for a disk size using seek (probably want to set a different  
+> > start size). Required for metadata 1.0 arrays
+> > - Optimize checking of raid level
+> > - If we find a duplicate disk (claims to be same index in the array),  
+> > skip it or else level 0 arrays wont be found
+> > - QEMU/OpenBios doesn't seem to like if the prev & name parameters of  
+> > ieee1275_next_property are the same pointer which caused no devices to  
+> > be found
+> 
+> QEMU/openbios has many bugs unfortunately.  If I could make any sense
+> of the code I would try to fix some of them, but I simply can't follow
+> that code.
+> 
+> > The issues that I came across which are in QEMU/OpenBios:
 > >
-> > So where is the bug track system?
+> > - The rows are misreported. screen-#rows is set to 75 when in fact there  
+> > are only 60 rows. Worked around using -prom-env parameter
+> > - Aliases don't take into account the index (i.e. disk@1). I ended up with
+> >     disk /pci/pci-ata/ata-1/disk
+> >     hd /pci/pci-ata/ata-1/disk
+> >     ide0 /pci/pci-ata/ata-1/disk
+> >     ide1 /pci/mac-io/ata-3/disk
+> >     ide2 /pci/mac-io/ata-3/disk
 > >
-> >  =20
-> https://savannah.gnu.org/bugs/?group=3Dgrub
+> > when ide1 should be disk@0 and ide2 should be disk@1
+> > - boot command hangs when passed wrong disk or used from boot-command.  
+> > Worked around by using load & go
+> >
+> > Things do work, and fixing QEMU/OpenBios is a bit further down the  
+> > rabbit hole than I want to go. ;-)
 
-I guess I can create a bug about grub-install on IBM powerpc machines
-along with details of how to make it actually boot.
+Well the patch didn't break anything for me, but didn't seem to change
+anything either.  So so far not a problem.
 
---=20
+I was wondering a bit why tab completion for ls doesn't work on md 1.x devices.  If I do:
+
+ls (md/0<tab>, I get
+ls (md/0,
+Well since I don't have any partitions, that doesn't help anything).
+
+Also if I do:
+ls (md/0)/<tab> I get nothing.  ls (md/0)/ does work, but the tab
+completion refuses to believe it could work.  I miss tab completition. :)
+
+-- 
 Len Sorensen
 
