@@ -1,52 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OeYWI-0000hC-0Q
-	for mharc-grub-devel@gnu.org; Thu, 29 Jul 2010 15:11:54 -0400
-Received: from [140.186.70.92] (port=47896 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OeYWF-0000gx-It
-	for grub-devel@gnu.org; Thu, 29 Jul 2010 15:11:52 -0400
+	id 1OeaDv-0007lN-Jh
+	for mharc-grub-devel@gnu.org; Thu, 29 Jul 2010 17:01:03 -0400
+Received: from [140.186.70.92] (port=36228 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OeaDr-0007jj-LP
+	for grub-devel@gnu.org; Thu, 29 Jul 2010 17:01:00 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <nazard.michi@gmail.com>) id 1OeYWE-0006v3-DO
-	for grub-devel@gnu.org; Thu, 29 Jul 2010 15:11:51 -0400
-Received: from mail-yw0-f41.google.com ([209.85.213.41]:55789)
-	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <nazard.michi@gmail.com>) id 1OeYWE-0006uw-AF
-	for grub-devel@gnu.org; Thu, 29 Jul 2010 15:11:50 -0400
-Received: by ywg8 with SMTP id 8so306044ywg.0
-	for <grub-devel@gnu.org>; Thu, 29 Jul 2010 12:11:49 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=4jc6KSH0zWj4LlpkqBhQ+AphooNYXxYA6vhJv7TqZeA=;
-	b=Qo9+HJ6SOfY97mueQYwm+F7/V3lwohe6sBuUQpNxzbmEPufmb7MA0+NiwhpUNaBer/
-	jgQLj5cTDpXV96XrqaQJkDqDao+zgU5YgcjXB7yMrCwVlQMQvtPfQeK4bG5dZDOzrhZc
-	vHjdbpMY4C5LoBsfje5pYGl7AevUljjJh3+DI=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=p6MpYWxZ4TDc9COgN1rXM7QofZMTM6xXN3Qp4VNvEHcd+LPOtgSHLq1ToT4k1auO38
-	xi7lWndGGItMMtxiDVRplDtLl/apdj0DwSheqgNDVNy6Nc4aweLzoMeayMlZ+TlpqnCX
-	BgJzRywtBrrKL1Z4iOkkqm+gewTtsGeYlmJ+M=
-Received: by 10.100.165.12 with SMTP id n12mr616883ane.229.1280430709072;
-	Thu, 29 Jul 2010 12:11:49 -0700 (PDT)
-Received: from [192.168.21.179] (bas1-toronto05-1177663517.dsl.bell.ca
-	[70.49.184.29])
-	by mx.google.com with ESMTPS id d1sm1986545anc.19.2010.07.29.12.11.48
-	(version=SSLv3 cipher=RC4-MD5); Thu, 29 Jul 2010 12:11:48 -0700 (PDT)
-Message-ID: <4C51D273.5030204@gmail.com>
-Date: Thu, 29 Jul 2010 15:11:47 -0400
-From: Doug Nazar <nazard.michi@gmail.com>
-User-Agent: Mozilla/5.0 (Windows; U; Windows NT 6.1; en-US;
-	rv:1.9.2.7) Gecko/20100713 Thunderbird/3.1.1
+	(envelope-from <carles@pina.cat>) id 1OeaDq-00063i-3g
+	for grub-devel@gnu.org; Thu, 29 Jul 2010 17:00:59 -0400
+Received: from relay2-v.mail.gandi.net ([217.70.178.76]:36907
+	helo=mrelay2-v.mgt.gandi.net) by eggs.gnu.org with esmtp (Exim 4.69)
+	(envelope-from <carles@pina.cat>) id 1OeaDp-00063Q-SQ
+	for grub-devel@gnu.org; Thu, 29 Jul 2010 17:00:58 -0400
+X-Originating-IP: 217.70.178.38
+Received: from mfilter4-v.gandi.net (mfilter4-v.gandi.net [217.70.178.38])
+	by mrelay2-v.mgt.gandi.net (Postfix) with ESMTP id 21D26135E0
+	for <grub-devel@gnu.org>; Thu, 29 Jul 2010 23:00:56 +0200 (CEST)
+X-Virus-Scanned: Debian amavisd-new at mfilter4-v.gandi.net
+Received: from mrelay2-v.mgt.gandi.net ([217.70.178.76])
+	by mfilter4-v.gandi.net (mfilter4-v.gandi.net [217.70.178.38])
+	(amavisd-new, port 10024)
+	with ESMTP id JVkNcpYubYg6 for <grub-devel@gnu.org>;
+	Thu, 29 Jul 2010 23:00:54 +0200 (CEST)
+X-Originating-IP: 80.32.81.197
+Received: from mail.pina.cat (197.Red-80-32-81.staticIP.rima-tde.net
+	[80.32.81.197]) (Authenticated sender: pina@pina.cat)
+	by mrelay2-v.mgt.gandi.net (Postfix) with ESMTPSA id 08217135D8
+	for <grub-devel@gnu.org>; Thu, 29 Jul 2010 23:00:54 +0200 (CEST)
+Received: from pinux (cpc2-hari6-0-0-cust86.hari.cable.virginmedia.com
+	[82.45.164.87])
+	by mail.pina.cat (Postfix) with ESMTPA id 927EB288F3004
+	for <grub-devel@gnu.org>; Thu, 29 Jul 2010 23:00:52 +0200 (CEST)
+Received: from pinux (localhost.localdomain [127.0.0.1])
+	by pinux (Postfix) with ESMTP id B2E2D894F9B
+	for <grub-devel@gnu.org>; Thu, 29 Jul 2010 22:00:51 +0100 (BST)
+Received: by pinux (Postfix, from userid 1000)
+	id 7798E894F9A; Thu, 29 Jul 2010 21:59:51 +0100 (BST)
+Date: Thu, 29 Jul 2010 21:59:51 +0100
+From: Carles Pina i Estany <carles@pina.cat>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Message-ID: <20100729205951.GC9780@pina.cat>
+References: <20100723215344.GA11614@pina.cat> <20100723215958.GA12105@pina.cat>
+	<4C504115.30104@gmail.com>
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-References: <4C511DF0.3080306@gmail.com>	<20100729153641.GO2632@caffeine.csclub.uwaterloo.ca>	<4C51B57F.4020405@gmail.com>
-	<20100729173702.GS2632@caffeine.csclub.uwaterloo.ca>
-In-Reply-To: <20100729173702.GS2632@caffeine.csclub.uwaterloo.ca>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Fallback to scanning OF tree if no devaliases
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <4C504115.30104@gmail.com>
+User-Agent: Mutt/1.5.20 (2009-06-14)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: gnulib argp
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,23 +60,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 29 Jul 2010 19:11:52 -0000
+X-List-Received-Date: Thu, 29 Jul 2010 21:01:01 -0000
 
-  On 2010-07-29 1:37 PM, Lennart Sorensen wrote:
-> I will try to test it soon, but I just put the machine into production
-> use, so rebooting a lot won't be popular.  I will try to test it in
-> the evening.  Unfortunately I am going on vacation for a week, so it
-> probably won't be until after that.
->
-> Thanks for trying to fix it though.
->
-No problem. I was having fun..... :-)
 
-I'm gonna try hacking on OpenBios for a bit. I should be able to get an 
-older version working and then I can fix a few annoying things and I'll 
-be able to inject a comma into a devpath as a test. However I don't know 
-if that's what was in fact crashing your box.
+Hi,
 
-Doug
+On Jul/28/2010, Vladimir '??-coder/phcoder' Serbinenko wrote:
+> On 07/24/2010 12:59 AM, Carles Pina i Estany wrote:
+> > Hello,
+> >
+> > Some time ago we talked about importing argp (to make it easier to add
+> > gettext support for the --help strings):
+> >
+> > http://lists.gnu.org/archive/html/grub-devel/2010-03/msg00100.html
+> >
+> > I see that Vladimir imported gnulib argp module in revno 2282, so should
+> > be ready to use in Grub.
+> >
+> > Colin showed an example:
+> > http://lists.gnu.org/archive/html/grub-devel/2010-03/msg00109.html
+> >
+> > http://bazaar.launchpad.net/~cjwatson/man-db/trunk/annotate/head%3A/src/lexgrog_test.c
+> >
+> > Any other thoughts about that? I can implement it in some Grub utility
+> > to see how it goes. Actually I thought that Vladimir did but I cannot
+> > find it.
+> >
+> > Cheers,
+> >
+> >   
+> http://lists.gnu.org/archive/html/grub-devel/2010-04/msg00025.html
 
+ah yes, I saw that mail.
+
+Does someone know about argp? I haven't used before, so I don't consider
+myself with "familiar with argp".
+
+-- 
+Carles Pina i Estany
+	http://pinux.info
 
