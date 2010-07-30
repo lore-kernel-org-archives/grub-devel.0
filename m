@@ -1,49 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Oeoaf-0007j2-DA
-	for mharc-grub-devel@gnu.org; Fri, 30 Jul 2010 08:21:29 -0400
-Received: from [140.186.70.92] (port=51069 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Oeoac-0007iq-0p
-	for grub-devel@gnu.org; Fri, 30 Jul 2010 08:21:27 -0400
+	id 1Oev1y-0007JC-NY
+	for mharc-grub-devel@gnu.org; Fri, 30 Jul 2010 15:14:06 -0400
+Received: from [140.186.70.92] (port=57262 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Oev1v-0007I1-5U
+	for grub-devel@gnu.org; Fri, 30 Jul 2010 15:14:04 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <samuel.thibault@ens-lyon.org>) id 1OeoaY-0001B1-Sz
-	for grub-devel@gnu.org; Fri, 30 Jul 2010 08:21:25 -0400
-Received: from mail3-relais-sop.national.inria.fr ([192.134.164.104]:63352)
+	(envelope-from <rmh.aybabtu@gmail.com>) id 1Oev1u-0007oW-55
+	for grub-devel@gnu.org; Fri, 30 Jul 2010 15:14:03 -0400
+Received: from mail-ww0-f41.google.com ([74.125.82.41]:49240)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <samuel.thibault@ens-lyon.org>) id 1OeoaY-00018e-OH
-	for grub-devel@gnu.org; Fri, 30 Jul 2010 08:21:22 -0400
-X-IronPort-AV: E=Sophos;i="4.55,287,1278280800"; d="scan'208";a="54940690"
-Received: from unknown (HELO const.ipv6) ([193.50.110.76])
-	by mail3-relais-sop.national.inria.fr with ESMTP/TLS/AES256-SHA;
-	30 Jul 2010 14:21:09 +0200
-Received: from samy by const.ipv6 with local (Exim 4.72)
-	(envelope-from <samuel.thibault@ens-lyon.org>)
-	id 1OeoaL-0004cL-B1; Fri, 30 Jul 2010 14:21:09 +0200
-Date: Fri, 30 Jul 2010 14:21:09 +0200
-From: Samuel Thibault <samuel.thibault@ens-lyon.org>
-To: "Informal discussion between users and developers of BRLTTY."
-	<brltty@mielke.cc>, 
-	Vladimir =?utf-8?Q?'=CF=86-coder=2Fphcoder'?= Serbinenko
-	<phcoder@gmail.com>, The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20100730122109.GC6307@const.bordeaux.inria.fr>
-Mail-Followup-To: "Informal discussion between users and developers of
-	BRLTTY." <brltty@mielke.cc>, 
-	Vladimir =?utf-8?Q?'=CF=86-coder=2Fphcoder'?= Serbinenko
-	<phcoder@gmail.com>, 
-	The development of GRUB 2 <grub-devel@gnu.org>
-References: <4C4774BF.9060009@gmail.com> <87iq3zqqkl.fsf@x4.delysid.org>
-	<20100728205820.GC5863@const.famille.thibault.fr>
-	<20100728221206.GI5863@const.famille.thibault.fr>
-	<20100728231942.GO5863@const.famille.thibault.fr>
+	(envelope-from <rmh.aybabtu@gmail.com>) id 1Oev1t-0007oK-Uf
+	for grub-devel@gnu.org; Fri, 30 Jul 2010 15:14:02 -0400
+Received: by wwd20 with SMTP id 20so7753417wwd.0
+	for <grub-devel@gnu.org>; Fri, 30 Jul 2010 12:13:59 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:sender:received
+	:in-reply-to:references:date:x-google-sender-auth:message-id:subject
+	:from:to:content-type;
+	bh=j8kIdSg+PrzShLllmXKcV0OWCihfCYkh/8REoldZ4fw=;
+	b=pARVo+wxTeu7tfNR5zD2YtNkH5hY70dFsV1K9xj3ktH2oEcGEF+3SjJ8RYUeOUm73t
+	6pyLkOkaKlsvAwHWxu4ppU4+MjmX00rCWbsGhqRqI2zIYyWkON/Di2Dd5ixB0IWr2n5t
+	8mj6oRe8FYst4hRlAqaNN6Eb21RqebXZyWNns=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:sender:in-reply-to:references:date
+	:x-google-sender-auth:message-id:subject:from:to:content-type;
+	b=lPCVo1fI3soK2+zbils5iAWCU05Uvt42nM78jT5FChwdsghqTVPXSYMNyYvEGvvxSc
+	yY9qpO5bmYW6aV6/CKfgIGqWh7N9lozMlajroAtwsEGAgqaEslqJisCYu2dN9jdHfHGR
+	fGzHK7t5r/nvfRvmcZ0BQHPugM/Zj+3C2O4rU=
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20100728231942.GO5863@const.famille.thibault.fr>
-User-Agent: Mutt/1.5.12-2006-07-14
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-Cc: 
-Subject: Re: [RFC] GRUB2 and braille support
+Received: by 10.216.177.193 with SMTP id d43mr2131482wem.34.1280517239605; 
+	Fri, 30 Jul 2010 12:13:59 -0700 (PDT)
+Sender: rmh.aybabtu@gmail.com
+Received: by 10.216.181.4 with HTTP; Fri, 30 Jul 2010 12:13:59 -0700 (PDT)
+In-Reply-To: <alpine.GSO.2.00.1007291130510.101472@oretfbsg.ybpny>
+References: <AANLkTinrawvT3qxKqvySFQNUarcv5QCEptA=1ZRo7=Ev@mail.gmail.com>
+	<alpine.GSO.2.00.1007291130510.101472@oretfbsg.ybpny>
+Date: Fri, 30 Jul 2010 21:13:59 +0200
+X-Google-Sender-Auth: Lywjjk1h4nfCYwh-APJ041-lXls
+Message-ID: <AANLkTikJe2sgSOLMju=OXSChFvpdRg2YGAzpA+UAn4DP@mail.gmail.com>
+From: Robert Millan <rmh@gnu.org>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] Enable `grub-probe -t device' resolution on ZFS
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,16 +55,15 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 30 Jul 2010 12:21:27 -0000
+X-List-Received-Date: Fri, 30 Jul 2010 19:14:04 -0000
 
-Samuel Thibault, le Thu 29 Jul 2010 01:19:42 +0200, a écrit :
-> Another option of course is to just embed the whole brltty code, and
-> just adding a grub screen driver.
+2010/7/29, Seth Goldberg <seth.goldberg@oracle.com>:
+>
+>   This code will not handle a mirrored root pool.  See the Solaris
+> implementation of vdev_get_physpaths() and zpool_get_config_physpath().
 
-> some refactoring of the brltty main loop to make it live along the grub
-> main loop.
-
-Ok, Dave made the biggest part of it already :)
-
-Samuel
+Thanks for the pointer.  I avoid reading libzfs source, but looking at the dump
+from nvlist_print(), the problem seems obvious.  I'll adjust it to
+support a second
+layer.
 
