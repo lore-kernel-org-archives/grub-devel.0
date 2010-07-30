@@ -1,53 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OeaDv-0007lN-Jh
-	for mharc-grub-devel@gnu.org; Thu, 29 Jul 2010 17:01:03 -0400
-Received: from [140.186.70.92] (port=36228 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OeaDr-0007jj-LP
-	for grub-devel@gnu.org; Thu, 29 Jul 2010 17:01:00 -0400
+	id 1Oeoaf-0007j2-DA
+	for mharc-grub-devel@gnu.org; Fri, 30 Jul 2010 08:21:29 -0400
+Received: from [140.186.70.92] (port=51069 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Oeoac-0007iq-0p
+	for grub-devel@gnu.org; Fri, 30 Jul 2010 08:21:27 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <carles@pina.cat>) id 1OeaDq-00063i-3g
-	for grub-devel@gnu.org; Thu, 29 Jul 2010 17:00:59 -0400
-Received: from relay2-v.mail.gandi.net ([217.70.178.76]:36907
-	helo=mrelay2-v.mgt.gandi.net) by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <carles@pina.cat>) id 1OeaDp-00063Q-SQ
-	for grub-devel@gnu.org; Thu, 29 Jul 2010 17:00:58 -0400
-X-Originating-IP: 217.70.178.38
-Received: from mfilter4-v.gandi.net (mfilter4-v.gandi.net [217.70.178.38])
-	by mrelay2-v.mgt.gandi.net (Postfix) with ESMTP id 21D26135E0
-	for <grub-devel@gnu.org>; Thu, 29 Jul 2010 23:00:56 +0200 (CEST)
-X-Virus-Scanned: Debian amavisd-new at mfilter4-v.gandi.net
-Received: from mrelay2-v.mgt.gandi.net ([217.70.178.76])
-	by mfilter4-v.gandi.net (mfilter4-v.gandi.net [217.70.178.38])
-	(amavisd-new, port 10024)
-	with ESMTP id JVkNcpYubYg6 for <grub-devel@gnu.org>;
-	Thu, 29 Jul 2010 23:00:54 +0200 (CEST)
-X-Originating-IP: 80.32.81.197
-Received: from mail.pina.cat (197.Red-80-32-81.staticIP.rima-tde.net
-	[80.32.81.197]) (Authenticated sender: pina@pina.cat)
-	by mrelay2-v.mgt.gandi.net (Postfix) with ESMTPSA id 08217135D8
-	for <grub-devel@gnu.org>; Thu, 29 Jul 2010 23:00:54 +0200 (CEST)
-Received: from pinux (cpc2-hari6-0-0-cust86.hari.cable.virginmedia.com
-	[82.45.164.87])
-	by mail.pina.cat (Postfix) with ESMTPA id 927EB288F3004
-	for <grub-devel@gnu.org>; Thu, 29 Jul 2010 23:00:52 +0200 (CEST)
-Received: from pinux (localhost.localdomain [127.0.0.1])
-	by pinux (Postfix) with ESMTP id B2E2D894F9B
-	for <grub-devel@gnu.org>; Thu, 29 Jul 2010 22:00:51 +0100 (BST)
-Received: by pinux (Postfix, from userid 1000)
-	id 7798E894F9A; Thu, 29 Jul 2010 21:59:51 +0100 (BST)
-Date: Thu, 29 Jul 2010 21:59:51 +0100
-From: Carles Pina i Estany <carles@pina.cat>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20100729205951.GC9780@pina.cat>
-References: <20100723215344.GA11614@pina.cat> <20100723215958.GA12105@pina.cat>
-	<4C504115.30104@gmail.com>
+	(envelope-from <samuel.thibault@ens-lyon.org>) id 1OeoaY-0001B1-Sz
+	for grub-devel@gnu.org; Fri, 30 Jul 2010 08:21:25 -0400
+Received: from mail3-relais-sop.national.inria.fr ([192.134.164.104]:63352)
+	by eggs.gnu.org with esmtp (Exim 4.69)
+	(envelope-from <samuel.thibault@ens-lyon.org>) id 1OeoaY-00018e-OH
+	for grub-devel@gnu.org; Fri, 30 Jul 2010 08:21:22 -0400
+X-IronPort-AV: E=Sophos;i="4.55,287,1278280800"; d="scan'208";a="54940690"
+Received: from unknown (HELO const.ipv6) ([193.50.110.76])
+	by mail3-relais-sop.national.inria.fr with ESMTP/TLS/AES256-SHA;
+	30 Jul 2010 14:21:09 +0200
+Received: from samy by const.ipv6 with local (Exim 4.72)
+	(envelope-from <samuel.thibault@ens-lyon.org>)
+	id 1OeoaL-0004cL-B1; Fri, 30 Jul 2010 14:21:09 +0200
+Date: Fri, 30 Jul 2010 14:21:09 +0200
+From: Samuel Thibault <samuel.thibault@ens-lyon.org>
+To: "Informal discussion between users and developers of BRLTTY."
+	<brltty@mielke.cc>, 
+	Vladimir =?utf-8?Q?'=CF=86-coder=2Fphcoder'?= Serbinenko
+	<phcoder@gmail.com>, The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20100730122109.GC6307@const.bordeaux.inria.fr>
+Mail-Followup-To: "Informal discussion between users and developers of
+	BRLTTY." <brltty@mielke.cc>, 
+	Vladimir =?utf-8?Q?'=CF=86-coder=2Fphcoder'?= Serbinenko
+	<phcoder@gmail.com>, 
+	The development of GRUB 2 <grub-devel@gnu.org>
+References: <4C4774BF.9060009@gmail.com> <87iq3zqqkl.fsf@x4.delysid.org>
+	<20100728205820.GC5863@const.famille.thibault.fr>
+	<20100728221206.GI5863@const.famille.thibault.fr>
+	<20100728231942.GO5863@const.famille.thibault.fr>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <4C504115.30104@gmail.com>
-User-Agent: Mutt/1.5.20 (2009-06-14)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: gnulib argp
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20100728231942.GO5863@const.famille.thibault.fr>
+User-Agent: Mutt/1.5.12-2006-07-14
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+Cc: 
+Subject: Re: [RFC] GRUB2 and braille support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,43 +56,16 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 29 Jul 2010 21:01:01 -0000
+X-List-Received-Date: Fri, 30 Jul 2010 12:21:27 -0000
 
+Samuel Thibault, le Thu 29 Jul 2010 01:19:42 +0200, a écrit :
+> Another option of course is to just embed the whole brltty code, and
+> just adding a grub screen driver.
 
-Hi,
+> some refactoring of the brltty main loop to make it live along the grub
+> main loop.
 
-On Jul/28/2010, Vladimir '??-coder/phcoder' Serbinenko wrote:
-> On 07/24/2010 12:59 AM, Carles Pina i Estany wrote:
-> > Hello,
-> >
-> > Some time ago we talked about importing argp (to make it easier to add
-> > gettext support for the --help strings):
-> >
-> > http://lists.gnu.org/archive/html/grub-devel/2010-03/msg00100.html
-> >
-> > I see that Vladimir imported gnulib argp module in revno 2282, so should
-> > be ready to use in Grub.
-> >
-> > Colin showed an example:
-> > http://lists.gnu.org/archive/html/grub-devel/2010-03/msg00109.html
-> >
-> > http://bazaar.launchpad.net/~cjwatson/man-db/trunk/annotate/head%3A/src/lexgrog_test.c
-> >
-> > Any other thoughts about that? I can implement it in some Grub utility
-> > to see how it goes. Actually I thought that Vladimir did but I cannot
-> > find it.
-> >
-> > Cheers,
-> >
-> >   
-> http://lists.gnu.org/archive/html/grub-devel/2010-04/msg00025.html
+Ok, Dave made the biggest part of it already :)
 
-ah yes, I saw that mail.
-
-Does someone know about argp? I haven't used before, so I don't consider
-myself with "familiar with argp".
-
--- 
-Carles Pina i Estany
-	http://pinux.info
+Samuel
 
