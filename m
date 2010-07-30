@@ -1,56 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OewlW-0004pG-KS
-	for mharc-grub-devel@gnu.org; Fri, 30 Jul 2010 17:05:14 -0400
-Received: from [140.186.70.92] (port=42460 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OewlS-0004mM-6d
-	for grub-devel@gnu.org; Fri, 30 Jul 2010 17:05:11 -0400
+	id 1Oewls-00052i-6G
+	for mharc-grub-devel@gnu.org; Fri, 30 Jul 2010 17:05:36 -0400
+Received: from [140.186.70.92] (port=42514 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Oewlo-00050L-Ur
+	for grub-devel@gnu.org; Fri, 30 Jul 2010 17:05:34 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <mrabran@linux.vnet.ibm.com>) id 1OewlQ-0005ti-Qi
-	for grub-devel@gnu.org; Fri, 30 Jul 2010 17:05:09 -0400
-Received: from e24smtp05.br.ibm.com ([32.104.18.26]:36343)
+	(envelope-from <seth.goldberg@oracle.com>) id 1Oewlk-0005wQ-Ed
+	for grub-devel@gnu.org; Fri, 30 Jul 2010 17:05:32 -0400
+Received: from rcsinet10.oracle.com ([148.87.113.121]:41888)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <mrabran@linux.vnet.ibm.com>) id 1OewlQ-0005t6-G2
-	for grub-devel@gnu.org; Fri, 30 Jul 2010 17:05:08 -0400
-Received: from mailhub1.br.ibm.com (mailhub1.br.ibm.com [9.18.232.109])
-	by e24smtp05.br.ibm.com (8.14.4/8.13.1) with ESMTP id o6UL2wPB031050
-	for <grub-devel@gnu.org>; Fri, 30 Jul 2010 18:02:58 -0300
-Received: from d24av02.br.ibm.com (d24av02.br.ibm.com [9.8.31.93])
-	by mailhub1.br.ibm.com (8.13.8/8.13.8/NCO v10.0) with ESMTP id
-	o6ULA8eQ1138896
-	for <grub-devel@gnu.org>; Fri, 30 Jul 2010 18:10:08 -0300
-Received: from d24av02.br.ibm.com (loopback [127.0.0.1])
-	by d24av02.br.ibm.com (8.14.4/8.13.1/NCO v10.0 AVout) with ESMTP id
-	o6UL4iYZ014823
-	for <grub-devel@gnu.org>; Fri, 30 Jul 2010 18:04:44 -0300
-Received: from [9.78.135.221] ([9.78.135.221])
-	by d24av02.br.ibm.com (8.14.4/8.13.1/NCO v10.0 AVin) with ESMTP id
-	o6UL4hEs014810
-	for <grub-devel@gnu.org>; Fri, 30 Jul 2010 18:04:43 -0300
-From: Manoel Rebelo Abraches <mrabran@linux.vnet.ibm.com>
+	(envelope-from <seth.goldberg@oracle.com>) id 1Oewlk-0005wJ-7R
+	for grub-devel@gnu.org; Fri, 30 Jul 2010 17:05:28 -0400
+Received: from acsinet15.oracle.com (acsinet15.oracle.com [141.146.126.227])
+	by rcsinet10.oracle.com (Switch-3.4.2/Switch-3.4.2) with ESMTP id
+	o6UL5Pei007368
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
+	for <grub-devel@gnu.org>; Fri, 30 Jul 2010 21:05:26 GMT
+Received: from acsmt354.oracle.com (acsmt354.oracle.com [141.146.40.154])
+	by acsinet15.oracle.com (Switch-3.4.2/Switch-3.4.1) with ESMTP id
+	o6UFCKxr026164
+	for <grub-devel@gnu.org>; Fri, 30 Jul 2010 21:05:22 GMT
+Received: from abhmt010.oracle.com by acsmt353.oracle.com
+	with ESMTP id 453923361280523827; Fri, 30 Jul 2010 14:03:47 -0700
+Received: from bergsoft (/129.153.3.87)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Fri, 30 Jul 2010 14:03:45 -0700
+Date: Fri, 30 Jul 2010 14:02:38 -0700 (PDT)
+From: Seth Goldberg <seth.goldberg@oracle.com>
+X-X-Sender: sethg@bergsoft.local
 To: The development of GNU GRUB <grub-devel@gnu.org>
-In-Reply-To: <20100728144516.GA2632@caffeine.csclub.uwaterloo.ca>
-References: <20100722212326.GJ2632@caffeine.csclub.uwaterloo.ca>
-	<4C492F0B.6020701@gmail.com>
-	<20100723135737.GK2632@caffeine.csclub.uwaterloo.ca>
-	<20100723153925.GL2632@caffeine.csclub.uwaterloo.ca>
-	<4C49CB17.5040307@gmail.com>
-	<20100723173608.GM2632@caffeine.csclub.uwaterloo.ca>
-	<20100723175634.GO2632@caffeine.csclub.uwaterloo.ca>
-	<20100723183548.GQ2632@caffeine.csclub.uwaterloo.ca>
-	<20100723200256.GR2632@caffeine.csclub.uwaterloo.ca>
-	<4C503E55.7030300@gmail.com>
-	<20100728144516.GA2632@caffeine.csclub.uwaterloo.ca>
-Content-Type: text/plain; charset="UTF-8"
-Date: Fri, 30 Jul 2010 18:04:57 -0300
-Message-ID: <1280523897.6717.2.camel@abranches-laptop>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.28.3 
-Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by e24smtp05.br.ibm.com id
-	o6UL2wPB031050
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6, seldom 2.4 (older,
-	4)
-Subject: Re: grub2 on power6 box.
+In-Reply-To: <AANLkTimOWWxMjBXTtu9bY3C-q0V8xh4oefHJW52mz=uy@mail.gmail.com>
+Message-ID: <alpine.GSO.2.00.1007301401360.101472@oretfbsg.ybpny>
+References: <AANLkTinrawvT3qxKqvySFQNUarcv5QCEptA=1ZRo7=Ev@mail.gmail.com>
+	<alpine.GSO.2.00.1007291130510.101472@oretfbsg.ybpny>
+	<AANLkTikJe2sgSOLMju=OXSChFvpdRg2YGAzpA+UAn4DP@mail.gmail.com>
+	<F95A8E8E-1C4B-48FF-9FE7-0D7783DFB5EA@oracle.com>
+	<AANLkTimOWWxMjBXTtu9bY3C-q0V8xh4oefHJW52mz=uy@mail.gmail.com>
+User-Agent: Alpine 2.00 (GSO 1167 2008-08-23)
+MIME-Version: 1.0
+Content-Type: TEXT/PLAIN; charset=US-ASCII; format=flowed
+X-Source-IP: acsmt354.oracle.com [141.146.40.154]
+X-Auth-Type: Internal IP
+X-CT-RefId: str=0001.0A090209.4C533E94.025D:SCFMA4539814,ss=1,fgs=0
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] Enable `grub-probe -t device' resolution on ZFS
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -63,70 +56,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 30 Jul 2010 21:05:11 -0000
-
-On Wed, 2010-07-28 at 10:45 -0400, Lennart Sorensen wrote:
-> On Wed, Jul 28, 2010 at 05:27:33PM +0300, Vladimir '=CF=86-coder/phcode=
-r' Serbinenko wrote:
-> > On 07/23/2010 11:02 PM, Lennart Sorensen wrote:
-> > > So how would one explain to grub-install that it needs part_msdos w=
-hen
-> > > the partition tables that the md devices are running on are of type=
- msdos?
-> > > How would one make it automatically add the correct prefix (since i=
-t
-> > > needs either (hd,msdos#)/boot/grub or (md0)/boot/grub or similar ad=
-ded
-> > > instead of the default)?  And of course finally it would have to dd=
- to
-> > > the target device, rather than just create a file and try to make t=
-he
-> > > firmware boot that file.  The boot device also has to be the full d=
-isk
-> > > on the IBM, not a disk,partition,file combination.
-> > >  =20
-> > Normally it should be all autodetected. Could you file a bug report f=
-or
-> > this? Could you tell the commands to reproduce it? I have a PPC box b=
-ut
-> > it has only one disk but a mdraid on partitions should do it.
->=20
-> Well the problem appears to be that grub-install does this:
->=20
-> # Then the partition map module.  In order to support partition-less me=
-dia,
-> # this command is allowed to fail (--target=3Dfs already grants us that=
- the
-> # filesystem will be accessible).
-> partmap_module=3D
-> for x in `$grub_probe --target=3Dpartmap --device ${grub_device} 2> /de=
-v/null`; do
->    partmap_module=3D"$partmap_module part_$x";
-> done
->=20
-> Unfortunately there is nothing that defines ${grub_device} in the scrip=
-t.
-> If it used the target install device, it would in fact get the right
-> result.
->=20
-> Now of course another issue is that the script aborts if /boot/grub is
-> not a seperate mount point.  Well on the IBM powerpc there is no reason
-> to make it a seperate mount point since you can't boot from a partition
-> with a filesystem anyhow.
-OF can understand FAT12 filesystem. So the procedure is to mount a FAT12 =
-partition in /boot/grub and then run
-grub-install (I have done this before and I boot trough the FAT12
-partition). You could do something like:
-
-boot hd:1,grub
+X-List-Received-Date: Fri, 30 Jul 2010 21:05:34 -0000
 
 
-> I am not sure how one would go about getting grub-install to figure out
-> the grub name for the filesystem holding /boot/grub so that it can pass
-> the prefix, since it could be (md0)/boot/grub or (md/0)/boot/grub
->=20
-> So where is the bug track system?
->=20
+  You need to ensure that the deivce given isn't degraded.  It's certainly 
+possible to boot with a mirrored root with one device degraded.  If you choose 
+that device for grub-setup, you may fail to write to it or you may succeed, 
+but something else may prevent it from being accessible on boot.
 
+  --S
 
+Quoting Robert Millan, who wrote the following on Fri, 30 Jul 2010:
+
+> 2010/7/30, Seth Goldberg <seth.goldberg@oracle.com>:
+>> Don't forget to check the state of the device also.
+>
+> Can you be more specific?  I notice a "state" integer variable associated
+> with the pool (none associated with the device), which has a zero-value in
+> my case (I assume this indicates no error).
+>
+> What kind of errors can it indicate?  Should we care even?  Keep in mind
+> this routine is, given a pool that is known to be mounted, merely determining
+> its underlying devices, not asserting anything about its well-being.
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
