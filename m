@@ -1,49 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Offv1-0003hh-MT
-	for mharc-grub-devel@gnu.org; Sun, 01 Aug 2010 17:18:03 -0400
-Received: from [140.186.70.92] (port=38736 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Offux-0003gG-Fb
-	for grub-devel@gnu.org; Sun, 01 Aug 2010 17:18:00 -0400
+	id 1OfhYm-0002OG-JA
+	for mharc-grub-devel@gnu.org; Sun, 01 Aug 2010 19:03:12 -0400
+Received: from [140.186.70.92] (port=53406 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OfhYj-0002Md-Mr
+	for grub-devel@gnu.org; Sun, 01 Aug 2010 19:03:11 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <rmh.aybabtu@gmail.com>) id 1Offuw-0004sQ-CJ
-	for grub-devel@gnu.org; Sun, 01 Aug 2010 17:17:59 -0400
-Received: from mail-iw0-f169.google.com ([209.85.214.169]:34954)
+	(envelope-from <seth.goldberg@oracle.com>) id 1OfhYi-0008HU-AU
+	for grub-devel@gnu.org; Sun, 01 Aug 2010 19:03:09 -0400
+Received: from rcsinet10.oracle.com ([148.87.113.121]:40827)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <rmh.aybabtu@gmail.com>) id 1Offuw-0004rv-6u
-	for grub-devel@gnu.org; Sun, 01 Aug 2010 17:17:58 -0400
-Received: by iwn2 with SMTP id 2so4345473iwn.0
-	for <grub-devel@gnu.org>; Sun, 01 Aug 2010 14:17:54 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:sender:received
-	:in-reply-to:references:date:x-google-sender-auth:message-id:subject
-	:from:to:content-type;
-	bh=KwoPmleyoQDAbKsvvV3kAGfFIzt+upHPYVeGJZWep5M=;
-	b=wagTa5h4e5sdhIgeowQvRfckH9RW8IhyLwX1J63y9Iz9+JQsztelBwr0bf3QhkrqLA
-	Mu3J/C82KkLKtkK8wCMK0UNA/OIvOMbWiirKDIg5++CDACHUUqSw7c3dqxX8wAbM4zpu
-	Im/Lr6o5Hbr1jh5oKtubSxa9uv4Sd3zNAovE8=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:sender:in-reply-to:references:date
-	:x-google-sender-auth:message-id:subject:from:to:content-type;
-	b=wMN5+xBjMnWQDiNfsXe7pm3HlF4QdiiLdGD/68DcyxjHwLNf7hzXEtF11ww10CoVng
-	qtOQ51UGzNQaHYZTtBbQt4vOsSv6BJoENxJOiNBn/voBGpwMuY/cGURnJ1kByiLWcBLw
-	yrG1QA9suwrl/iR7koXNB0U8Tnl0sPMaiDMJE=
-MIME-Version: 1.0
-Received: by 10.231.169.10 with SMTP id w10mr5773464iby.106.1280697473923; 
-	Sun, 01 Aug 2010 14:17:53 -0700 (PDT)
-Sender: rmh.aybabtu@gmail.com
-Received: by 10.231.152.140 with HTTP; Sun, 1 Aug 2010 14:17:53 -0700 (PDT)
-In-Reply-To: <4C558332.4070603@gmail.com>
-References: <AANLkTinLC0w1Tvd9fiN2y6QiEiRtPSw032-ZyP6LaP=X@mail.gmail.com>
-	<AANLkTinfT96Ce9N+Texb6J=KjH29L04SeU14cDGG6azU@mail.gmail.com>
-	<4C558332.4070603@gmail.com>
-Date: Sun, 1 Aug 2010 23:17:53 +0200
-X-Google-Sender-Auth: BJfJyyp2hEsCSh6ni5oTOLHk8K8
-Message-ID: <AANLkTim8BOjLocYag+FdZ3QcJESChs=4EHOYXdKauqo_@mail.gmail.com>
-From: Robert Millan <rmh@gnu.org>
+	(envelope-from <seth.goldberg@oracle.com>) id 1OfhYi-0008Ge-5B
+	for grub-devel@gnu.org; Sun, 01 Aug 2010 19:03:08 -0400
+Received: from acsinet15.oracle.com (acsinet15.oracle.com [141.146.126.227])
+	by rcsinet10.oracle.com (Switch-3.4.2/Switch-3.4.2) with ESMTP id
+	o71N33I4013108
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
+	for <grub-devel@gnu.org>; Sun, 1 Aug 2010 23:03:05 GMT
+Received: from acsmt353.oracle.com (acsmt353.oracle.com [141.146.40.153])
+	by acsinet15.oracle.com (Switch-3.4.2/Switch-3.4.1) with ESMTP id
+	o71LLT4Y008964 for <grub-devel@gnu.org>; Sun, 1 Aug 2010 23:03:03 GMT
+Received: from abhmt012.oracle.com by acsmt354.oracle.com
+	with ESMTP id 456165911280703667; Sun, 01 Aug 2010 16:01:07 -0700
+Received: from kasha (/10.1.48.74) by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Sun, 01 Aug 2010 16:01:06 -0700
+Date: Sun, 1 Aug 2010 15:59:55 -0700 (PDT)
+From: Seth Goldberg <seth.goldberg@oracle.com>
+X-X-Sender: sethg@bergsoft.local
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] ZFS "(dev)/foo@/" pathnames
+In-Reply-To: <AANLkTineFX69Zp68Fp5AK9gJxSh3W3HVbTO_fkBLMfk=@mail.gmail.com>
+Message-ID: <alpine.GSO.2.00.1008011559440.101472@oretfbsg.ybpny>
+References: <AANLkTineFX69Zp68Fp5AK9gJxSh3W3HVbTO_fkBLMfk=@mail.gmail.com>
+User-Agent: Alpine 2.00 (GSO 1167 2008-08-23)
+MIME-Version: 1.0
+Content-Type: TEXT/PLAIN; charset=US-ASCII; format=flowed
+X-Source-IP: acsmt353.oracle.com [141.146.40.153]
+X-Auth-Type: Internal IP
+X-CT-RefId: str=0001.0A090207.4C55FD27.0133:SCFMA4539814,ss=1,fgs=0
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: system-installed libzfs.h and libnvpair.h (Re: [PATCH] Enable 
+ `grub-probe -t device' resolution on ZFS)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,9 +51,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 01 Aug 2010 21:18:00 -0000
+X-List-Received-Date: Sun, 01 Aug 2010 23:03:11 -0000
 
-Committed, with some adjustments.  I put the new code in misc.c instead
-of getroot.c to prevent grub-mkrelpath (and others) from having to drag
-a gazillon other files in.
+Hi.
+
+  Ok, thanks -- I'll take a look at that bug.
+
+  --S
+
+Quoting Robert Millan, who wrote the following on Sun, 1 Aug 2010:
+
+> 2010/7/30, Robert Millan <rmh@gnu.org>:
+>> Unfortunately there are availability problems with libzfs.h and libnvpair.h.
+>>  On
+>> FreeBSD they're not installed system-wide.  On OpenSolaris I can't see them
+>> installed either (although in this one I'm probably missing something).
+>
+> I figured what's going on.  Original headers depend on a few
+> OpenSolaris-specific definitions.  It's mostly trivial stuff, but FreeBSD
+> developers opted for wrapping those headers around compatibility
+> glue instead of patching them, and as a result these headers aren't
+> usable outside their compatibility build environment.
+>
+> I sent a report for <sys/nvpair.h> to OpenSolaris BTS:
+> https://defect.opensolaris.org/bz/show_bug.cgi?id=16697#c0
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
