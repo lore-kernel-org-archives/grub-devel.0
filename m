@@ -1,58 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OgA1k-0002PW-2l
-	for mharc-grub-devel@gnu.org; Tue, 03 Aug 2010 01:27:00 -0400
-Received: from [140.186.70.92] (port=34693 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OgA1g-0002O7-AF
-	for grub-devel@gnu.org; Tue, 03 Aug 2010 01:26:57 -0400
+	id 1OgSZC-0001Yo-6S
+	for mharc-grub-devel@gnu.org; Tue, 03 Aug 2010 21:14:46 -0400
+Received: from [140.186.70.92] (port=45866 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OgSZ8-0001Y4-Fc
+	for grub-devel@gnu.org; Tue, 03 Aug 2010 21:14:43 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <eshwar.d@alcatel-lucent.com>) id 1OgA1e-0001nI-RD
-	for grub-devel@gnu.org; Tue, 03 Aug 2010 01:26:56 -0400
-Received: from ihemail4.lucent.com ([135.245.0.39]:38897)
+	(envelope-from <seth.goldberg@oracle.com>) id 1OgSZ7-00014z-2g
+	for grub-devel@gnu.org; Tue, 03 Aug 2010 21:14:42 -0400
+Received: from rcsinet10.oracle.com ([148.87.113.121]:48077)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <eshwar.d@alcatel-lucent.com>) id 1OgA1e-0001n2-NU
-	for grub-devel@gnu.org; Tue, 03 Aug 2010 01:26:54 -0400
-Received: from inbansmailrelay1.in.alcatel-lucent.com
-	(h135-250-11-31.lucent.com [135.250.11.31])
-	by ihemail4.lucent.com (8.13.8/IER-o) with ESMTP id o735QnRF017420
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL)
-	for <grub-devel@gnu.org>; Tue, 3 Aug 2010 00:26:51 -0500 (CDT)
-Received: from INBANSXCHHUB01.in.alcatel-lucent.com
-	(inbansxchhub01.in.alcatel-lucent.com [135.250.12.32])
-	by inbansmailrelay1.in.alcatel-lucent.com (8.14.3/8.14.3/GMO) with
-	ESMTP id o735QmmH018338
-	(version=TLSv1/SSLv3 cipher=RC4-MD5 bits=128 verify=NOT)
-	for <grub-devel@gnu.org>; Tue, 3 Aug 2010 10:56:48 +0530
-Received: from INBANSXCHMBSA1.in.alcatel-lucent.com ([135.250.12.50]) by
-	INBANSXCHHUB01.in.alcatel-lucent.com ([135.250.12.32]) with mapi;
-	Tue, 3 Aug 2010 10:56:48 +0530
-From: "D, Eshwar (Eshwar)" <eshwar.d@alcatel-lucent.com>
+	(envelope-from <seth.goldberg@oracle.com>) id 1OgSZ6-00014d-T5
+	for grub-devel@gnu.org; Tue, 03 Aug 2010 21:14:41 -0400
+Received: from acsinet15.oracle.com (acsinet15.oracle.com [141.146.126.227])
+	by rcsinet10.oracle.com (Switch-3.4.2/Switch-3.4.2) with ESMTP id
+	o741EagJ011364
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
+	for <grub-devel@gnu.org>; Wed, 4 Aug 2010 01:14:38 GMT
+Received: from acsmt354.oracle.com (acsmt354.oracle.com [141.146.40.154])
+	by acsinet15.oracle.com (Switch-3.4.2/Switch-3.4.1) with ESMTP id
+	o73LIH32023956 for <grub-devel@gnu.org>; Wed, 4 Aug 2010 01:14:33 GMT
+Received: from abhmt018.oracle.com by acsmt354.oracle.com
+	with ESMTP id 463548771280884420; Tue, 03 Aug 2010 18:13:40 -0700
+Received: from bergsoft (/129.153.3.87)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Tue, 03 Aug 2010 18:13:40 -0700
+Date: Tue, 3 Aug 2010 18:12:26 -0700 (PDT)
+From: Seth Goldberg <seth.goldberg@oracle.com>
+X-X-Sender: sethg@bergsoft.local
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Date: Tue, 3 Aug 2010 10:56:47 +0530
-Thread-Topic: USB Driver uhci.c legacy mode
-Thread-Index: Acsxlzqm6JkjwA7xQ1K9NeD8+/uPCgBNRxpg
-Message-ID: <7E79416ABDDDFC4E8C85571D0B5CAB3F137CEBC767@INBANSXCHMBSA1.in.alcatel-lucent.com>
-References: <AANLkTinNa5Z14lEDVGlQzrQErNNrfD1saC_KBELung2q@mail.gmail.com>
-	<4C2E1FCA.2000300@gmail.com>	<1278350082.4721.23.camel@pracovna>
-	<AANLkTin2uxCW8DljqN4VzXER9jzvzelf_gECviyGPprF@mail.gmail.com>
-	<1278359918.4721.131.camel@pracovna>
-	<AANLkTikqCyoC25wUWw3IaLxNiyMkHfqg1cs9KPh6an8a@mail.gmail.com>
-	<AANLkTikjgeEWMbcdmxFM6MU7blFf9H_Xm1T0qEpUxd6L@mail.gmail.com>
-	<1279995315.4817.134.camel@pracovna>
-	<7E79416ABDDDFC4E8C85571D0B5CAB3F137CE453A6@INBANSXCHMBSA1.in.alcatel-lucent.com>
-	<4C5595A1.3070209@gmail.com>
-In-Reply-To: <4C5595A1.3070209@gmail.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-acceptlanguage: en-US
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+In-Reply-To: <AANLkTinCwuAmsGeMfCdXMpvHWiwPhXT_wWn=NsbRZNfU@mail.gmail.com>
+Message-ID: <alpine.GSO.2.00.1008031807210.101859@oretfbsg.ybpny>
+References: <AANLkTinrawvT3qxKqvySFQNUarcv5QCEptA=1ZRo7=Ev@mail.gmail.com>
+	<alpine.GSO.2.00.1007291130510.101472@oretfbsg.ybpny>
+	<AANLkTikJe2sgSOLMju=OXSChFvpdRg2YGAzpA+UAn4DP@mail.gmail.com>
+	<F95A8E8E-1C4B-48FF-9FE7-0D7783DFB5EA@oracle.com>
+	<AANLkTimOWWxMjBXTtu9bY3C-q0V8xh4oefHJW52mz=uy@mail.gmail.com>
+	<alpine.GSO.2.00.1007301401360.101472@oretfbsg.ybpny>
+	<AANLkTinCwuAmsGeMfCdXMpvHWiwPhXT_wWn=NsbRZNfU@mail.gmail.com>
+User-Agent: Alpine 2.00 (GSO 1167 2008-08-23)
 MIME-Version: 1.0
-X-Scanned-By: MIMEDefang 2.57 on 135.245.2.39
-X-Scanned-By: MIMEDefang 2.64 on 135.250.11.31
-X-detected-operating-system: by eggs.gnu.org: Solaris 9
-Subject: RE: USB Driver uhci.c legacy mode
+Content-Type: TEXT/PLAIN; charset=US-ASCII; format=flowed
+X-Source-IP: acsmt354.oracle.com [141.146.40.154]
+X-Auth-Type: Internal IP
+X-CT-RefId: str=0001.0A090209.4C58BEFC.00FD:SCFMA4539814,ss=1,fgs=0
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] Enable `grub-probe -t device' resolution on ZFS
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -65,103 +57,55 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 03 Aug 2010 05:26:57 -0000
+X-List-Received-Date: Wed, 04 Aug 2010 01:14:44 -0000
 
-DQoNCj4gLS0tLS1PcmlnaW5hbCBNZXNzYWdlLS0tLS0NCj4gRnJvbTogZ3J1Yi1kZXZlbC1ib3Vu
-Y2VzK2VzaHdhci5kPWFsY2F0ZWwtbHVjZW50LmNvbUBnbnUub3JnIA0KPiBbbWFpbHRvOmdydWIt
-ZGV2ZWwtYm91bmNlcytlc2h3YXIuZD1hbGNhdGVsLWx1Y2VudC5jb21AZ251Lm9yZw0KXSBPbiBC
-ZWhhbGYgT2YgVmxhZGltaXIgJ2YtY29kZXIvcGhjb2RlcicgU2VyYmluZW5rbw0KPiBTZW50OiBT
-dW5kYXksIEF1Z3VzdCAwMSwgMjAxMCA5OjExIFBNDQo+IFRvOiBncnViLWRldmVsQGdudS5vcmcN
-Cj4gU3ViamVjdDogUmU6IFVTQiBEcml2ZXIgdWhjaS5jIGxlZ2FjeSBtb2RlDQo+IA0KPiBPbiAw
-Ny8yNy8yMDEwIDA2OjU0IEFNLCBELCBFc2h3YXIgKEVzaHdhcikgd3JvdGU6DQo+ID4gSEksDQo+
-ID4gICAgSSB3b3VsZCBsaWtlIHRvIGNvbnRyaWJ1dGUgZm9yIEVIQ0kgZHJpdmVyLi4gTGV0IG1l
-IGtub3cgDQo+IGlmIGFueSBzcGFjZSBpcyBhdmFpbGFibGUgZm9yIG1lLi4uIEJ5IHRoZSB3YXkg
-SSBhbHJlYWR5IA0KPiBzcG9rZSB0byBBbGVzICYgVmxhZGltaXIuLi4gDQo+ID4NCj4gPiAgIA0K
-PiBBRkFJSyBub2JvZHkgZWxzZSBpcyB3b3JraW5nIG9uIEVIQ0kgZXZlbiBpZiBpdCdzIGltcG9y
-dGFudC4NCj4gVW5mb3J0dW5hdGVseSBJIGNhbid0IGdpdmUgeW91IHdyaXRlIGFjY2VzcyB0byBv
-ZmZpY2FsIGJ6ciANCj4gYm90aCBiZWNhdXNlIG9mIGxlZ2FsIGFuZCB0ZWNobmljYWwgcmVhc29u
-cy4gSSByZWNvbW1lbmQgDQo+IGNyZWF0aW5nIGFuIGFjY291bnQgYXQgbGF1bmNocGFkLiBBbHNv
-IEkgcmVjb21tZW5kIHNlbmRpbmcgDQo+IGVhcmx5IHBhdGNoZXMgdG8gTUwgZXZlbiBpZiB0aGV5
-IGRvbid0IHdvcmsgc28gbm9ib2R5IGdldHMgYW4gDQo+IGltcHJlc3Npb24gdGhhdCB5b3UndmUg
-anVzdCBkaXNhcHBlYXJlZCBhbmQgc28gd2UgY2FuIGNvbW1lbnQgDQo+IGVhcmx5IG9uIHlvdXIg
-Y29kZS4gU29tZSBtaXN0YWtlcyBtYXkgZ28gdW5ub3RpY2VkIG9uIHNvbWUgDQo+IGhhcmR3YXJl
-IGJ1dCBiZSBmYXRhbCBvbiBzb21lIG90aGVyIGhhcmR3YXJlLg0KDQpUaGFuayB5b3UgdmVyeSBt
-dWNoLi4uLiBJIHdpbGwgc3RhcnQgd29ya2luZyBmcm9tIHRvZGF5IG9ud2FyZHMuLi4NCg0KUmVn
-YXJkcw0KRXNod2FyDQo+ID4gICANCj4gPj4gLS0tLS1PcmlnaW5hbCBNZXNzYWdlLS0tLS0NCj4g
-Pj4gRnJvbTogZ3J1Yi1kZXZlbC1ib3VuY2VzK2VzaHdhci5kPWFsY2F0ZWwtbHVjZW50LmNvbUBn
-bnUub3JnDQo+ID4+IFttYWlsdG86Z3J1Yi1kZXZlbC1ib3VuY2VzK2VzaHdhci5kPWFsY2F0ZWwt
-bHVjZW50LmNvbUBnbnUub3JnDQo+ID4+IF0gT24gQmVoYWxmIE9mIEFsZcWhIE5lc3JzdGENCj4g
-Pj4gU2VudDogU2F0dXJkYXksIEp1bHkgMjQsIDIwMTAgMTE6NDUgUE0NCj4gPj4gVG86IFRoZSBk
-ZXZlbG9wbWVudCBvZiBHTlUgR1JVQg0KPiA+PiBTdWJqZWN0OiBSZTogVVNCIERyaXZlciB1aGNp
-LmMgbGVnYWN5IG1vZGUNCj4gPj4NCj4gPj4gSGksIEkgYW0gc29ycnkgdG8gYmUgbGF0ZSB3aXRo
-IGFuc3dlciwgdW5mb3J0dW5hdGVseSwgSSANCj4gaGF2ZSBmZXcgdGltZSANCj4gPj4gZHVyaW5n
-IG91ciBzY2hvb2wgaG9saWRheXMuLi4NCj4gPj4gVG8gWW91ciBxdWVzdGlvbnMsIGNocm9ub2xv
-Z2ljYWxseToNCj4gPj4NCj4gPj4gICAgIA0KPiA+Pj4gaG93IHdvdWxkIGkgc3VyZWx5IGtub3cg
-dGhhdCBncnViIHVzYiBkcml2ZXIgd291bGQgbm90IA0KPiB3b3JrIG9uIHRoaXMgDQo+ID4+PiBw
-bGF0Zm9ybT8NCj4gPj4+ICAgICAgIA0KPiA+PiBOb25lIG9mIGN1cnJlbnQgVVNCIGRyaXZlcnMg
-d2lsbCB3b3JrIGlmIFlvdXIgUEMgaXMgDQo+IEVIQ0ktb25seSBQQy4gT25lIA0KPiA+PiB3YXkg
-aG93IHRvIGZpbmQgaXQgSSBkZXNjcmliZWQgYmVmb3JlICh2aWEgbHNwY2kpLg0KPiA+PiBCdXQg
-WW91IGhhdmUgdG8gYmUgc3VyZSBZb3UgaGF2ZSBwcm9wZXJseSBzZXQgVVNCIHBhcnQgaW4gQklP
-UyAob3IgDQo+ID4+IFlvdSBzaG91bGQgdHJ5IGFsbCBwb3NzaWJsZSBVU0IgQklPUyBjb25maWd1
-cmF0aW9ucyBldGMuIC4uLikuDQo+ID4+IEFub3RoZXIgd2F5IGlzIGZvciBleGFtcGxlIHRvIGZp
-bmQgZGV0YWlsZWQgc3BlY2lmaWNhdGlvbiBvZiBZb3VyIA0KPiA+PiBsYXB0b3AgSFcuIEkgdHJp
-ZWQgc2hvcnRseSB0byBmaW5kIHNvbWV0aGluZyBvbiBJbnRlcm5ldCBidXQgdGhlcmUgDQo+ID4+
-IGFyZSBzcGVjaWZpY2F0aW9ucyBsaWtlICJVU0IgMi4wIGNvbXBhdGlibGUiIGV0Yy4NCj4gPj4g
-YW5kIHRoZSBzYW1lIHNwZWNpZmljYXRpb25zIGFyZSBvZnRlbiB1c2VkIGFsc28gZm9yIA0KPiBj
-b250cm9sbGVycyB3aGljaCANCj4gPj4gaW5jbHVkZXMgT0hDSS9VSENJIFVTQiAxLjAgdG9vIC0g
-c28sIEkgYW0gbm90IHN1cmUuDQo+ID4+DQo+ID4+IERlZmluaXRlbHkgWW91IGNhbiBmaW5kIGl0
-IGJ5IGNoZWNrIG9mIEhDU1BBUkFNUyByZWdpc3RlciBvZiBFSENJLg0KPiA+PiBBY2NvcmRpbmcg
-RUhDSSBzcGVjaWZpY2F0aW9uLCB0aGlzIDMyLWJpdCByZWdpc3RlciBzaG91bGQgYmUgYXQgDQo+
-ID4+IFVTQkJBU0UNCj4gPj4gKyAwOGggKFVTQkJBU0UgcG9pbnRlciBzaG91bGQgYmUgaW4gUENJ
-IGNvbmZpZ3VyYXRpb24gcmVnaXN0ZXJzIGF0IA0KPiA+PiArIFBDSQ0KPiA+PiBiYXNlICsgMTBo
-KS4NCj4gPj4gQml0cyAxNToxMiBvZiBIQ1NQQVJBTVMgc2hvdWxkIGJlIG5vbnplcm8uIElmIFlv
-dSBmaW5kIHplcm8gdGhlcmUsIA0KPiA+PiBZb3UgaGF2ZSBFSENJLW9ubHkgY29udHJvbGxlciAo
-d2l0aG91dCBPSENJL1VIQ0kgY29tcGFuaW9uIA0KPiA+PiBjb250cm9sbGVycykgaW4gWW91ciBQ
-QywgaS5lLiwgWW91ciBVU0IgY29udHJvbGxlciBpcyANCj4gY3VycmVudGx5IG5vdCANCj4gPj4g
-ZGlyZWN0bHkgc3VwcG9ydGVkIGJ5IEdSVUIgOi0oDQo+ID4+DQo+ID4+DQo+ID4+ICAgICANCj4g
-Pj4+IGpvbmF0YW4gcGVycnkgd3JvdGU6DQo+ID4+PiBpIGhhdmUgYW5vdGhlciBxdWVzdGlvbiBy
-ZWdhcmRpbmcgZ3J1YiB1c2IgZWhjaSBzdXBwb3J0IC0gaXMgc3VjaCANCj4gPj4+IHN1cHBvcnQg
-dW5kZXIgZGV2ZWxvcG1lbnQ/IGlzIHN1Y2ggc3VwcG9ydCBhcmUgcGxhbm5lZCB0bw0KPiA+Pj4g
-ICAgICAgDQo+ID4+IGJlPyB3aGF0IGlzDQo+ID4+ICAgICANCj4gPj4+IHRoZSBjdXJyZW50IHN0
-YXR1cz8NCj4gPj4+ICAgICAgIA0KPiA+PiBIbSwgSSBhbSBub3QgdGhlIHJpZ2h0IHBlcnNvbiB0
-byBhbnN3ZXIgdGhlc2UgcXVlc3Rpb25zIA0KPiBwcm9wZXJseSwgSSANCj4gPj4gYW0gbm90IGNv
-b3JkaW5hdG9yLi4uIE1heWJlIFZsYWRpbWlyIFNlcmJpbmVua28gd2lsbCBhbnN3ZXIgaXQgDQo+
-ID4+IGJldHRlci4NCj4gPj4NCj4gPj4gPkZyb20gbXkgcG9pbnQgb2YgdmlldzoNCj4gPj4gLSBE
-ZXZlbG9wbWVudCBvZiBFSENJIGlzIHBsYW5uZWQuDQo+ID4+IC0gQ3VycmVudCBzdGF0dXMgb2Yg
-RUhDSSBkcml2ZXIgZGV2ZWxvcG1lbnQgLSBwcm9iYWJseSAwJS4gDQo+ID4+IEFGQUlLLCBub2Jv
-ZHkgaXMgY3VycmVudGx5IHdvcmtpbmcgb24gRUhDSSBzdXBwb3J0LiBCdXQgSSBjb3VsZCBiZSAN
-Cj4gPj4gd3JvbmcgYW5kIGl0IGNhbiBjaGFuZ2UgYXQgYW55IHRpbWUuDQo+ID4+DQo+ID4+IEkg
-d2FzIGFza2VkIHNvbWUgbW9udGhzIGFnbyBieSBWbGFkaW1pciwgaWYgSSBhbSANCj4gaW50ZXJl
-c3RpbmcgYWxzbyBpbiANCj4gPj4gRUhDSS4gSSBhbnN3ZXJlZCAibm8iIG9yaWdpbmFsbHkgLSBi
-ZWNhdXNlIEkgdGhvdWdodCB0aGF0IGFsbCBFSENJIA0KPiA+PiBjb250cm9sbGVycyBoYXZlIGFs
-c28gY29tcGFuaW9uIE9IQ0kvRUhDSSBjb250cm9sbGVycyBhbmQgc3BlZWQgb2YgDQo+ID4+IFVT
-Qg0KPiA+PiAxLjAvMS4xIGRldmljZXMgaXMgbm90IGNyaXRpY2FsIGZvciBHUlVCIChiZWNhdXNl
-IGl0IGlzICJvbmx5Ig0KPiA+PiBib290bG9hZGVyLi4uKS4NCj4gPj4gSSBjaGFuZ2VkIHBvaW50
-IG9mIHZpZXcgZnJvbSBzb21lIHJlYXNvbnMgc2hvcnQgdGltZSBhZ28uIA0KPiBJIHdhbnRlZCwg
-DQo+ID4+IGF0IGxlYXN0LCBmaW5kIHdoeSBzb21lIGRldmljZXMgYXJlIG5vdCB3b3JraW5nIG9u
-IG15IA0KPiBFSENJL1VIQ0kgcG9ydCANCj4gPj4gLSBpdCBsb29rcyBsaWtlIHByb2JsZW0gaXMg
-b24gcG93ZXJpbmcgb2YgcG9ydHMgKGJ1dCBVSENJIGhhcyBubyANCj4gPj4gcG93ZXIgY29udHJv
-bCBvZiBpdHMgcG9ydHMgLSBvciwgYXQgbGVhc3QsIGl0IGlzIG5vdCANCj4gd3JpdHRlbiBpbiBV
-SENJIA0KPiA+PiBzcGVjaWZpY2F0aW9uLi4uKS4gSSB0aGluayB0aGF0IHRoaXMgcHJvYmxlbSBp
-cyBtYXliZSBzb21ld2hlcmUgaW4gDQo+ID4+IEVIQ0ksIHNvIEkgd2FudCB0byBzdGFydCBzb21l
-IGV4cGVyaW1lbnRzIHdpdGggRUhDSS4NCj4gPj4NCj4gPj4gQnV0Og0KPiA+PiAtIEdSVUIgVVNC
-IGRldmVsb3BtZW50IGlzIGN1cnJlbnRseSBmb2N1c2VkIG9uIGVuaGFuY2VtZW50IGFuZCANCj4g
-Pj4gZGVidWdnaW5nIG9mIGN1cnJlbnQgVVNCIGRyaXZlcnMgYW5kIHJlbGF0ZWQgY29kZSAtIGZv
-ciBleGFtcGxlIA0KPiA+PiBob3QtcGx1Z2dpbmcgYW5kIGh1YiBzdXBwb3J0LiBJIHdhbnQgdG8g
-aGVscCB3aXRoIHRoZXNlIA0KPiB0aGluZ3MgZmlyc3QgDQo+ID4+IGJlZm9yZSBkb2luZyBzb21l
-dGhpbmcgbmV3IChhbmQgZ2VuZXJhdGUgbmV3IGJ1Z3MuLi4pLg0KPiA+PiAtIEVIQ0kgaXMgZGlm
-ZmVyZW50IGFuZCBtb3JlIGNvbXBsZXggdGhhbiBPSENJL1VIQ0kNCj4gPj4gLSBpdCBsb29rcyBs
-aWtlIEkgd2lsbCB0b28gYnVzeSBpbiBuZXh0IHdlZWtzL21vbnRocy4gU28sIGlmIEVIQ0kgDQo+
-ID4+IHN1cHBvcnQgd2lsbCBkZXBlbmQgb25seSBvbiBtZSwgaXQgd2lsbCB0YWtlIHZlcnkgbG9u
-ZyANCj4gdGltZS4uLiBNYXliZSANCj4gPj4gc29tZWJvZHkgZWxzZSB3aWxsIHN0YXJ0IGRldmVs
-b3BtZW50IG9mIEVIQ0kgZHJpdmVyIHNvb25lciANCj4gKG9yIG1heWJlIA0KPiA+PiBpdCBpcyBz
-dGFydGVkPykuLi4/DQo+ID4+DQo+ID4+IFdpdGggcmVnYXJkcw0KPiA+PiBBbGVzDQo+ID4+DQo+
-ID4+DQo+ID4+DQo+ID4+DQo+ID4+IF9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fDQo+ID4+IEdydWItZGV2ZWwgbWFpbGluZyBsaXN0DQo+ID4+IEdydWItZGV2
-ZWxAZ251Lm9yZw0KPiA+PiBodHRwOi8vbGlzdHMuZ251Lm9yZy9tYWlsbWFuL2xpc3RpbmZvL2dy
-dWItZGV2ZWwNCj4gPj4NCj4gPj4gICAgIA0KPiA+IF9fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fDQo+ID4gR3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3QNCj4gPiBH
-cnViLWRldmVsQGdudS5vcmcNCj4gPiBodHRwOi8vbGlzdHMuZ251Lm9yZy9tYWlsbWFuL2xpc3Rp
-bmZvL2dydWItZGV2ZWwNCj4gPg0KPiA+ICAgDQo+IA0KPiANCj4gLS0NCj4gUmVnYXJkcw0KPiBW
-bGFkaW1pciAnz4YtY29kZXIvcGhjb2RlcicgU2VyYmluZW5rbw0KPiANCj4gDQo+IA==
+Hi,
+
+Quoting Robert Millan, who wrote the following on Sat, 31 Jul 2010:
+
+> 2010/7/30, Seth Goldberg <seth.goldberg@oracle.com>:
+>>
+>>   You need to ensure that the deivce given isn't degraded.  It's certainly
+>> possible to boot with a mirrored root with one device degraded.  If you
+>> choose
+>> that device for grub-setup, you may fail to write to it or you may succeed,
+>> but something else may prevent it from being accessible on boot.
+>
+> I don't think this is the appropiate place for this kind of sanity check. 
+> Keep in mind "grub-probe -t device" has many purposes, and for some of them 
+> (e.g. determining the partmap) the ZFS status is irrelevant.
+
+   Hmm.  I do see your point here, but then I'd ask how you plan to handle 
+ensuring that all disks in a mirror are properly updated with boot/core. 
+I think the proper thing would be either to have grub-probe output a set of 
+devices, onto which grub-setup would iterate and install boot/core, or 
+implement an abstraction that allows that to happen behind the scenes.  How 
+does this work for lvm or other raids?
+
+>
+> Another codepath (e.g. "grub-probe -t fs") includes this kind of functionality;
+> it verifies that the requested file will later be readable by GRUB (and IIRC
+> compares the result).  I think this kind of verification would be
+> suitable there,
+> but then, maybe the notion that GRUB can correctly read the file (regardless
+> on array degradation) is enough.
+
+   That may be true, because the zfs code in GRUB already recognizes the state 
+of a mirrored device in a root pool (and refuses to read from it if it's 
+marked degraded).
+
+>
+> As for grub-setup, I haven't studied this use case, as I don't currently plan on
+> implementing it myself, at least not yet (I'm happy with filesystem-agnostic
+> grub-setup for now).
+
+   As it is today, for Legacy GRUB, we handle this by explicitly iterating on 
+the set of devices in a mirror.  If a device in a mirror is replaced, a script 
+is executed that causes grub to be installed (via the Solaris installgrub 
+command) on the newly-added device.
+
+   The question is: should GRUB2's installation be implicit or explicit for 
+all members of a mirrored root pool when grub-setup is invoked.
+
+  --S
 
