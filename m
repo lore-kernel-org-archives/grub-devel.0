@@ -1,34 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OjCtZ-0005zO-3G
-	for mharc-grub-devel@gnu.org; Wed, 11 Aug 2010 11:07:09 -0400
-Received: from [140.186.70.92] (port=43262 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OjCtR-0005yE-0I
-	for grub-devel@gnu.org; Wed, 11 Aug 2010 11:07:05 -0400
+	id 1OjY21-0001jx-7R
+	for mharc-grub-devel@gnu.org; Thu, 12 Aug 2010 09:41:17 -0400
+Received: from [140.186.70.92] (port=44432 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OirBR-0005Z0-7V
+	for grub-devel@gnu.org; Tue, 10 Aug 2010 11:56:10 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <scott.moser@canonical.com>) id 1OjCtL-0008Tl-W6
-	for grub-devel@gnu.org; Wed, 11 Aug 2010 11:07:00 -0400
-Received: from adelie.canonical.com ([91.189.90.139]:40438)
+	(envelope-from <scott.moser@canonical.com>) id 1OirBP-0007v0-MD
+	for grub-devel@gnu.org; Tue, 10 Aug 2010 11:56:09 -0400
+Received: from adelie.canonical.com ([91.189.90.139]:36694)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <scott.moser@canonical.com>) id 1OjCtL-0008Te-Lp
-	for grub-devel@gnu.org; Wed, 11 Aug 2010 11:06:55 -0400
+	(envelope-from <scott.moser@canonical.com>) id 1OirBP-0007up-7E
+	for grub-devel@gnu.org; Tue, 10 Aug 2010 11:56:07 -0400
 Received: from hutte.canonical.com ([91.189.90.181])
 	by adelie.canonical.com with esmtp (Exim 4.69 #1 (Debian))
-	id 1OjCtK-0002sm-Ee
-	for <grub-devel@gnu.org>; Wed, 11 Aug 2010 16:06:54 +0100
+	id 1OirBL-0004Yn-09
+	for <grub-devel@gnu.org>; Tue, 10 Aug 2010 16:56:04 +0100
 Received: from d14-69-66-169.try.wideopenwest.com ([69.14.169.66]
 	helo=brickies-eth0.mosers.us) by hutte.canonical.com with esmtpsa
 	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.69)
-	(envelope-from <scott.moser@canonical.com>) id 1OjCtK-0003jd-4n
-	for grub-devel@gnu.org; Wed, 11 Aug 2010 16:06:54 +0100
-Date: Wed, 11 Aug 2010 11:06:51 -0400 (EDT)
+	(envelope-from <scott.moser@canonical.com>) id 1OirBK-0004Gn-Kj
+	for grub-devel@gnu.org; Tue, 10 Aug 2010 16:56:02 +0100
+Date: Tue, 10 Aug 2010 11:56:00 -0400 (EDT)
 From: Scott Moser <scott.moser@canonical.com>
 X-X-Sender: smoser@brickies
-To: Grub-devel list <grub-devel@gnu.org>
-Message-ID: <alpine.DEB.2.00.1008111105080.2956@brickies>
+To: grub-devel@gnu.org
+Message-ID: <alpine.DEB.2.00.1008101054280.2956@brickies>
 User-Agent: Alpine 2.00 (DEB 1167 2008-08-23)
 MIME-Version: 1.0
-Content-Type: MULTIPART/MIXED; BOUNDARY="8323329-1232617588-1281539213=:2956"
+Content-Type: MULTIPART/MIXED; BOUNDARY="8323329-1118243379-1281455762=:2956"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-Mailman-Approved-At: Thu, 12 Aug 2010 09:41:15 -0400
 Subject: [PATCH] add grub-mbchk utility to grub
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -42,16 +43,13 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 11 Aug 2010 15:07:06 -0000
+X-List-Received-Date: Tue, 10 Aug 2010 15:56:11 -0000
 
   This message is in MIME format.  The first part should be readable text,
   while the remaining parts are likely unreadable without MIME-aware tools.
 
---8323329-1232617588-1281539213=:2956
+--8323329-1118243379-1281455762=:2956
 Content-Type: TEXT/PLAIN; charset=US-ASCII
-
-To: grub-devel@gnu.org
-Subject: [PATCH] add grub-mbchk utility to grub
 
 Hi all,
    I've been playing around with multiboot images, and found grub 0.97's
@@ -64,11 +62,11 @@ bzr with minimal changes.
 
    Thanks,
    Scott
---8323329-1232617588-1281539213=:2956
+--8323329-1118243379-1281455762=:2956
 Content-Type: TEXT/x-diff; name=grub-mbchk.patch
 Content-Transfer-Encoding: BASE64
-Content-ID: <alpine.DEB.2.00.1008111106510.2956@brickies>
-Content-Description: add grub-mbchk.patch
+Content-ID: <alpine.DEB.2.00.1008101156000.2956@brickies>
+Content-Description: add grub-mbchk util
 Content-Disposition: attachment; filename=grub-mbchk.patch
 
 PT09IG1vZGlmaWVkIGZpbGUgJ2NvbmYvY29tbW9uLnJtaycNCi0tLSBjb25m
@@ -238,5 +236,5 @@ KyAgICB7DQorICAgICAgaWYgKCEgY2hlY2tfbXVsdGlib290ICgiPHN0ZGlu
 PiIsIHN0ZGluKSkNCisJZXhpdCAoMSk7DQorICAgIH0NCisgIHJldHVybiAw
 Ow0KK30NCg0K
 
---8323329-1232617588-1281539213=:2956--
+--8323329-1118243379-1281455762=:2956--
 
