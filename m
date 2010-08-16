@@ -1,44 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OlRY5-0000GH-Rd
-	for mharc-grub-devel@gnu.org; Tue, 17 Aug 2010 15:10:13 -0400
-Received: from [140.186.70.92] (port=60935 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OlRWY-00005T-Sa
-	for grub-devel@gnu.org; Tue, 17 Aug 2010 15:10:11 -0400
+	id 1OlT6D-000473-3k
+	for mharc-grub-devel@gnu.org; Tue, 17 Aug 2010 16:49:33 -0400
+Received: from [140.186.70.92] (port=36620 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Ol5Ik-0005Xc-OW
+	for grub-devel@gnu.org; Mon, 16 Aug 2010 15:24:55 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <seth.goldberg@oracle.com>) id 1OlRVf-0006Fc-9w
-	for grub-devel@gnu.org; Tue, 17 Aug 2010 15:08:38 -0400
-Received: from rcsinet10.oracle.com ([148.87.113.121]:32005)
+	(envelope-from <topiarz@post.cz>) id 1Ol5Ij-0007oq-G7
+	for grub-devel@gnu.org; Mon, 16 Aug 2010 15:24:54 -0400
+Received: from smtp.seznam.cz ([77.75.76.43]:33575)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <seth.goldberg@oracle.com>) id 1OlRVf-0006Eh-4l
-	for grub-devel@gnu.org; Tue, 17 Aug 2010 15:07:43 -0400
-Received: from acsinet15.oracle.com (acsinet15.oracle.com [141.146.126.227])
-	by rcsinet10.oracle.com (Switch-3.4.2/Switch-3.4.2) with ESMTP id
-	o7HJ7cvk014268
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
-	for <grub-devel@gnu.org>; Tue, 17 Aug 2010 19:07:40 GMT
-Received: from acsmt354.oracle.com (acsmt354.oracle.com [141.146.40.154])
-	by acsinet15.oracle.com (Switch-3.4.2/Switch-3.4.1) with ESMTP id
-	o7H6ache008509
-	for <grub-devel@gnu.org>; Tue, 17 Aug 2010 19:07:38 GMT
-Received: from abhmt004.oracle.com by acsmt353.oracle.com
-	with ESMTP id 504735141282072051; Tue, 17 Aug 2010 12:07:31 -0700
-Received: from kasha (/10.1.48.74) by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Tue, 17 Aug 2010 12:07:31 -0700
-Date: Tue, 17 Aug 2010 12:06:01 -0700 (PDT)
-From: Seth Goldberg <seth.goldberg@oracle.com>
-X-X-Sender: sethg@bergsoft.local
-To: The development of GNU GRUB <grub-devel@gnu.org>
-In-Reply-To: <AANLkTim6ZjgDCti4Y_tuWa2_TbviBf6x6Drq1qMir-hz@mail.gmail.com>
-Message-ID: <alpine.GSO.2.00.1008171203591.930352@oretfbsg.ybpny>
-References: <AANLkTinT=JKEahHZ0tnN7NRq8OuqMCvki68CTjvsvGOn@mail.gmail.com>
-	<alpine.GSO.2.00.1008152354310.823942@oretfbsg.ybpny>
-	<AANLkTim6ZjgDCti4Y_tuWa2_TbviBf6x6Drq1qMir-hz@mail.gmail.com>
-User-Agent: Alpine 2.00 (GSO 1167 2008-08-23)
+	(envelope-from <topiarz@post.cz>) id 1Ol5Ij-0007oR-9y
+	for grub-devel@gnu.org; Mon, 16 Aug 2010 15:24:53 -0400
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=beta; d=post.cz;
+	h=Received:Message-ID:Date:From:User-Agent:MIME-Version:To:Subject:Content-Type:Content-Transfer-Encoding:X-Smtpd:X-Seznam-User:X-QM-Mark;
+	b=Hq6GJczq09GIfu9RV3g5MxLoAQlSVvjuvxDTaZdkNiq0twSwuaY0nSF2IbIYMTvX7
+	xbMNxDhAE6e5NNzj31Tu2ELocAqefrHPqrs771AZQTa48VyShojtqqrc92M11IxcCbA
+	ZlIydhbJV8SpLaoe2oRKse2ABEQdO10dC4M3XQE=
+Received: from [192.168.9.23] (29.134.broadband4.iol.cz [85.71.134.29])
+	by email-relay1.ng.seznam.cz (Seznam SMTPD 1.1.7@13984) with ESMTP;
+	Mon, 16 Aug 2010 21:21:05 +0200 (CEST)  
+Message-ID: <4C698F9F.1080609@post.cz>
+Date: Mon, 16 Aug 2010 21:21:03 +0200
+From: Petr Topiarz <topiarz@post.cz>
+User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
+	rv:1.9.1.11) Gecko/20100713 Thunderbird/3.0.6
 MIME-Version: 1.0
-Content-Type: TEXT/PLAIN; charset=US-ASCII; format=flowed
+To: grub-devel@gnu.org
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Smtpd: 1.1.7@13984
+X-Seznam-User: topiarz@post.cz
+X-QM-Mark: email-qm5<495123465>
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: grub-setup on ZFS (Re: [PATCH] Enable `grub-probe -t device'
- resolution on ZFS)
+X-Mailman-Approved-At: Tue, 17 Aug 2010 16:49:30 -0400
+Subject: my thoughts about grub 2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,33 +46,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 17 Aug 2010 19:10:12 -0000
+X-List-Received-Date: Mon, 16 Aug 2010 19:24:56 -0000
 
+Dear Developers!
 
-> Sorry, it would work.  I just didn't think of this possibility because I find it
-> confusing.
+Firstly, thanx for all your time and effort! Grub works perfectly and is 
+an ideal tool for me as I believe for millions of other admins too.
 
-  Why is it confusing?  If one has a set of disks that compose a root pool, all 
-of those disks should be bootable.
+Lately I have come accross configuring grub 2 (namely 1.98) and adding 
+more systems. I have to say, I was discouraged, displeased and 
+diseverything after I have found what a change in configuring you have 
+done. I think changing the way of configuring some application so much 
+is kind of completely non-systemic. I seriously doubt you had no other 
+option but change it so much. It is now harder to configure, 
+time-wasting and misleading to many who have learned the old configuration.
 
->
-> In a mirrored setup, grub-setup does what user expects (copiing core.img
-> to each disk).  In a non-mirrored array, user could think grub-setup will do
-> the analogous (interleaving core.img), but this wouldn't work, so what
-> you propose is to do something different which would work but is probably
-> not what user expects.
+While I am no-one in the open-source world of software, I still believe 
+you have to know the oppinion of people who use your product.
 
-   I wouldn't think that interleaving core.img is the right thing to do -- 
-even if there's a firmware implementation of zfs that can read from the 
-device, for redundancy, core.img should be written to each disk.
-
->
-> Not that this matters a lot (in the end user can boot), but I can't see any
-> advantage in providing two ways to do the same thing, specially when it
-> isn't obvious they are equivalent.
-
-   What is the alternative?  core.img would need to be installed on each disk 
-in turn in both cases.
-
-  --S
+Please change the configuration back!
+Thank you
+Petr Topiarz
+sys-admin and BSDMag contributor
 
