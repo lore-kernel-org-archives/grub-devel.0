@@ -1,42 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Okawq-0006O6-5D
-	for mharc-grub-devel@gnu.org; Sun, 15 Aug 2010 07:00:16 -0400
-Received: from [140.186.70.92] (port=60748 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Okawn-0006Nn-FP
-	for Grub-devel@gnu.org; Sun, 15 Aug 2010 07:00:14 -0400
+	id 1OktfU-0005PC-0P
+	for mharc-grub-devel@gnu.org; Mon, 16 Aug 2010 02:59:36 -0400
+Received: from [140.186.70.92] (port=59616 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OktfM-0005LI-3C
+	for grub-devel@gnu.org; Mon, 16 Aug 2010 02:59:33 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <famcool@gmail.com>) id 1Okawm-0006Q8-6M
-	for Grub-devel@gnu.org; Sun, 15 Aug 2010 07:00:13 -0400
-Received: from mail-wy0-f169.google.com ([74.125.82.169]:37239)
+	(envelope-from <seth.goldberg@oracle.com>) id 1OktfH-0000cW-Rs
+	for grub-devel@gnu.org; Mon, 16 Aug 2010 02:59:27 -0400
+Received: from rcsinet10.oracle.com ([148.87.113.121]:18012)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <famcool@gmail.com>) id 1Okawm-0006Py-2B
-	for Grub-devel@gnu.org; Sun, 15 Aug 2010 07:00:12 -0400
-Received: by wyg36 with SMTP id 36so5035667wyg.0
-	for <Grub-devel@gnu.org>; Sun, 15 Aug 2010 04:00:10 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:mime-version:received:from:date
-	:message-id:subject:to:content-type;
-	bh=DNF3q5WQ3ZEvrhDEuSNHupNWWM1n2moN9cv8bTiU2bs=;
-	b=aMULs606WralovWEnVPziFAiFuZ9mBLOXv2HrRf6M0nwCENOHdE1l+W3hNapNuQtAr
-	WYySFXVQyAV81FQKBAQak1BVz1Gnoh3/jvCDjtyosXjY1OcV1OlPqsvbawECKJQ+ARJ1
-	pjdDh0TiTAsVlCMvGCWxKIjhJ1oz+WGaCC1Pk=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:from:date:message-id:subject:to:content-type;
-	b=OKBE5thyodBc1a6TZe16EMfGGbrZ/227RNnCaRVhdgff1ENfs0C+cKhgATWeHPju5n
-	ye0QW+baILvdyULm5tAhms9srVCeHzq2c1fBvCVSaF3BOLHgWsxWcEYc8ZJoxcm3GM0l
-	AiXPhiywJ3MDZ8xKfZ8gElJKh8P9GbGmrHKTI=
-Received: by 10.227.156.210 with SMTP id y18mr3349382wbw.63.1281870010128;
-	Sun, 15 Aug 2010 04:00:10 -0700 (PDT)
+	(envelope-from <seth.goldberg@oracle.com>) id 1OktfH-0000c8-Ms
+	for grub-devel@gnu.org; Mon, 16 Aug 2010 02:59:23 -0400
+Received: from acsinet15.oracle.com (acsinet15.oracle.com [141.146.126.227])
+	by rcsinet10.oracle.com (Switch-3.4.2/Switch-3.4.2) with ESMTP id
+	o7G6xI7g029499
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
+	for <grub-devel@gnu.org>; Mon, 16 Aug 2010 06:59:20 GMT
+Received: from acsmt354.oracle.com (acsmt354.oracle.com [141.146.40.154])
+	by acsinet15.oracle.com (Switch-3.4.2/Switch-3.4.1) with ESMTP id
+	o7G6xH9I005838
+	for <grub-devel@gnu.org>; Mon, 16 Aug 2010 06:59:17 GMT
+Received: from abhmt006.oracle.com by acsmt355.oracle.com
+	with ESMTP id 498217411281941892; Sun, 15 Aug 2010 23:58:12 -0700
+Received: from kasha (/10.1.48.74) by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Sun, 15 Aug 2010 23:58:12 -0700
+Date: Sun, 15 Aug 2010 23:56:40 -0700 (PDT)
+From: Seth Goldberg <seth.goldberg@oracle.com>
+X-X-Sender: sethg@bergsoft.local
+To: The development of GNU GRUB <grub-devel@gnu.org>
+In-Reply-To: <AANLkTinT=JKEahHZ0tnN7NRq8OuqMCvki68CTjvsvGOn@mail.gmail.com>
+Message-ID: <alpine.GSO.2.00.1008152354310.823942@oretfbsg.ybpny>
+References: <AANLkTinT=JKEahHZ0tnN7NRq8OuqMCvki68CTjvsvGOn@mail.gmail.com>
+User-Agent: Alpine 2.00 (GSO 1167 2008-08-23)
 MIME-Version: 1.0
-Received: by 10.227.69.13 with HTTP; Sun, 15 Aug 2010 03:59:50 -0700 (PDT)
-From: Fam Zheng <famcool@gmail.com>
-Date: Sun, 15 Aug 2010 18:59:50 +0800
-Message-ID: <AANLkTikLycgyywVtu5Zu0jSbBqXuat6Z_D0u8xqn2OJ_@mail.gmail.com>
-To: The development of GNU GRUB <Grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=0016e65a01f69a183c048dda9ef8
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Cc: 
-Subject: [PATCH] grub-mkconfig patch for MINIX
+Content-Type: TEXT/PLAIN; charset=US-ASCII; format=flowed
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: grub-setup on ZFS (Re: [PATCH] Enable `grub-probe -t device' 
+ resolution on ZFS)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,110 +49,58 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 15 Aug 2010 11:00:15 -0000
-
---0016e65a01f69a183c048dda9ef8
-Content-Type: text/plain; charset=UTF-8
-
-Hi,
-
-`os-prober` was not able to detect recent MINIX installations, so we patched
-for the new detection and sent the patch to Debian, it's found at:
-http://lists.debian.org/debian-boot/2010/08/msg00282.html
-
-<http://lists.debian.org/debian-boot/2010/08/msg00282.html>MINIX is now able
-to be Multibooted besides chainloading, so it's necessary to handle the
-result of os-prober accordingly. The patch for GRUB 2 is made then, to
-generate a Multiboot menu entry when detected system type is "minix".
-
-Patch content:
-
-=== modified file 'util/grub.d/30_os-prober.in'
---- util/grub.d/30_os-prober.in 2010-07-04 22:45:14 +0000
-+++ util/grub.d/30_os-prober.in 2010-08-13 11:31:07 +0000
-@@ -197,6 +197,23 @@
- }
- EOF
-     ;;
-+    minix)
-+      case ${LONGNAME} in
-+ Minix*)
-+  cat << EOF
-+menuentry "${LONGNAME} (on ${DEVICE}, Multiboot)" {
-+EOF
-+          save_default_entry | sed -e "s/^/\t/"
-+          prepare_grub_to_access_device ${DEVICE} | sed -e "s/^/\t/"
-+      cat << EOF
-+ multiboot /boot/image_latest
-+}
-+EOF
-+      ;;
-+        *)
-+          echo "  ${LONGNAME}(multiboot) is not yet supported" >&2
-+      esac
-+    ;;
-     *)
-       echo "  ${LONGNAME} is not yet supported by grub-mkconfig." >&2
-     ;;
+X-List-Received-Date: Mon, 16 Aug 2010 06:59:33 -0000
 
 
--- 
-Best Regards!
-Fam Zheng
 
---0016e65a01f69a183c048dda9ef8
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Quoting Robert Millan, who wrote the following on Wed, 4 Aug 2010:
 
-Hi,<div><br></div><div>`os-prober` was not able to detect recent MINIX inst=
-allations, so we patched for the new detection and sent the patch to Debian=
-, it&#39;s found at:</div><div><a href=3D"http://lists.debian.org/debian-bo=
-ot/2010/08/msg00282.html">http://lists.debian.org/debian-boot/2010/08/msg00=
-282.html</a></div>
+> 2010/8/4, Seth Goldberg <seth.goldberg@oracle.com>:
+>>> I don't think this is the appropiate place for this kind of sanity check.
+>>> Keep in mind "grub-probe -t device" has many purposes, and for some of
+>>> them
+>>> (e.g. determining the partmap) the ZFS status is irrelevant.
+>>
+>>    Hmm.  I do see your point here, but then I'd ask how you plan to handle
+>> ensuring that all disks in a mirror are properly updated with boot/core.
+>> I think the proper thing would be either to have grub-probe output a set of
+>> devices, onto which grub-setup would iterate and install boot/core, or
+>> implement an abstraction that allows that to happen behind the scenes.  How
+>> does this work for lvm or other raids?
+>
+> There are two approaches, one of them is simply to run grub-install for each
+> of the intended devices.  This is what Debian scripts do, and is independant
+> on the content in the partitions of those devices (lvm, raid, zfs, whatever).
+>
+> The other is giving grub-setup special knowledge of the abstraction. We do
+> this for RAID1, see the code around:
+>
+> util/i386/pc/grub-setup.c:      devicelist = grub_util_raid_getmembers
+> (dest_dev);
+>
+> which allows user to e.g. "grub-install /dev/md0". Then the scripts
+> embed raid.mod
+> into core.img, and (in principle) after core.img has been loaded GRUB has RAID
+> mirroring protection to access /boot/grub/.
+>
+> I suppose it's possible to do something similar for ZFS mirror layouts.
 
-<div><br></div><div><a href=3D"http://lists.debian.org/debian-boot/2010/08/=
-msg00282.html"></a>MINIX is now able to be Multibooted besides chainloading=
-, so it&#39;s necessary to handle the result of os-prober accordingly. The =
-patch for GRUB 2 is made then, to generate a Multiboot menu entry when dete=
-cted system type is &quot;minix&quot;.</div>
+   I think that's a great idea.  Doing it outside grub-setup seems a bit more 
+error-prone to me (but that's actually what we do today in Solaris).
 
-<div><br></div><div>Patch content:</div><div><br></div><div><div>=3D=3D=3D =
-modified file &#39;util/grub.d/<a href=3D"http://30_os-prober.in">30_os-pro=
-ber.in</a>&#39;</div><div>--- util/grub.d/<a href=3D"http://30_os-prober.in=
-">30_os-prober.in</a><span class=3D"Apple-tab-span" style=3D"white-space:pr=
-e">	</span>2010-07-04 22:45:14 +0000</div>
+>
+>>    The question is: should GRUB2's installation be implicit or explicit for
+>> all members of a mirrored root pool when grub-setup is invoked.
+>
+> Implicit approach only works for mirrored setup.  If you want to install to all
+> members in a non-mirrored pool, you still need explicit approach, so I'd only
+> implement implicit one if there's a clear benefit, such as the protection
+> offered by mirroring.  I would check if zfs.mod from grub-extras provides this
+> protection before trying to answer this question.
 
-<div>+++ util/grub.d/<a href=3D"http://30_os-prober.in">30_os-prober.in</a>=
-<span class=3D"Apple-tab-span" style=3D"white-space:pre">	</span>2010-08-13=
- 11:31:07 +0000</div><div>@@ -197,6 +197,23 @@</div><div>=C2=A0}</div><div>=
-=C2=A0EOF</div>
+   That's true -- right now, we only support root on an n-way mirrored pool. 
+If support is expanded in the future, why wouldn't a similar 
+grub_util_raid_getmembers() not work in an analagous way to the mirrored case?
 
-<div>=C2=A0=C2=A0 =C2=A0 ;;</div><div>+ =C2=A0 =C2=A0minix)</div><div>+ =C2=
-=A0 =C2=A0 =C2=A0case ${LONGNAME} in</div><div>+<span class=3D"Apple-tab-sp=
-an" style=3D"white-space:pre">		</span>Minix*)</div><div>+<span class=3D"Ap=
-ple-tab-span" style=3D"white-space:pre">		</span> =C2=A0cat &lt;&lt; EOF</d=
-iv>
-
-<div>+menuentry &quot;${LONGNAME} (on ${DEVICE}, Multiboot)&quot; {</div><d=
-iv>+EOF</div><div>+ =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0save_default_entry | =
-sed -e &quot;s/^/\t/&quot;</div><div>+ =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0pr=
-epare_grub_to_access_device ${DEVICE} | sed -e &quot;s/^/\t/&quot;</div>
-
-<div>+<span class=3D"Apple-tab-span" style=3D"white-space:pre">	</span> =C2=
-=A0 =C2=A0 =C2=A0cat &lt;&lt; EOF</div><div>+<span class=3D"Apple-tab-span"=
- style=3D"white-space:pre">	</span>multiboot /boot/image_latest</div><div>+=
-}</div><div>+EOF</div>
-
-<div>+ =C2=A0 =C2=A0 =C2=A0;;</div><div>+ =C2=A0 =C2=A0 =C2=A0 =C2=A0*)</di=
-v><div>+ =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0echo &quot; =C2=A0${LONGNAME}(mu=
-ltiboot) is not yet supported&quot; &gt;&amp;2</div><div>+ =C2=A0 =C2=A0 =
-=C2=A0esac</div><div>+ =C2=A0 =C2=A0;;</div><div>=C2=A0=C2=A0 =C2=A0 *)</di=
-v><div>=C2=A0=C2=A0 =C2=A0 =C2=A0 echo &quot; =C2=A0${LONGNAME} is not yet =
-supported by grub-mkconfig.&quot; &gt;&amp;2</div>
-
-<div>=C2=A0=C2=A0 =C2=A0 ;;</div><div><br></div><br>-- <br>Best Regards!<br=
->Fam Zheng<br>
-</div>
-
---0016e65a01f69a183c048dda9ef8--
+  --S
 
