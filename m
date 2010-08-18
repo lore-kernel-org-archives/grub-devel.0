@@ -1,37 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OloDW-0002gB-BJ
-	for mharc-grub-devel@gnu.org; Wed, 18 Aug 2010 15:22:30 -0400
-Received: from [140.186.70.92] (port=52034 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OloDQ-0002ex-Eg
-	for grub-devel@gnu.org; Wed, 18 Aug 2010 15:22:29 -0400
+	id 1OloHc-0004oP-Dg
+	for mharc-grub-devel@gnu.org; Wed, 18 Aug 2010 15:26:44 -0400
+Received: from [140.186.70.92] (port=52767 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OloHV-0004mi-JB
+	for grub-devel@gnu.org; Wed, 18 Aug 2010 15:26:42 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1OloDL-0005nf-Eq
-	for grub-devel@gnu.org; Wed, 18 Aug 2010 15:22:24 -0400
-Received: from caffeine.csclub.uwaterloo.ca ([129.97.134.17]:57262)
+	(envelope-from <seth.goldberg@oracle.com>) id 1OloHP-0006Qw-R8
+	for grub-devel@gnu.org; Wed, 18 Aug 2010 15:26:37 -0400
+Received: from rcsinet10.oracle.com ([148.87.113.121]:40268)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1OloDL-0005nZ-AA
-	for grub-devel@gnu.org; Wed, 18 Aug 2010 15:22:19 -0400
-Received: from caffeine.csclub.uwaterloo.ca (localhost [127.0.0.1])
-	by caffeine.csclub.uwaterloo.ca (Postfix) with ESMTP id B497D6B95E
-	for <grub-devel@gnu.org>; Wed, 18 Aug 2010 15:22:18 -0400 (EDT)
-Received: by caffeine.csclub.uwaterloo.ca (Postfix, from userid 20367)
-	id A1A686B95F; Wed, 18 Aug 2010 15:22:18 -0400 (EDT)
-Date: Wed, 18 Aug 2010 15:22:18 -0400
+	(envelope-from <seth.goldberg@oracle.com>) id 1OloHP-0006QH-K0
+	for grub-devel@gnu.org; Wed, 18 Aug 2010 15:26:31 -0400
+Received: from acsinet15.oracle.com (acsinet15.oracle.com [141.146.126.227])
+	by rcsinet10.oracle.com (Switch-3.4.2/Switch-3.4.2) with ESMTP id
+	o7IJQQ37004066
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
+	for <grub-devel@gnu.org>; Wed, 18 Aug 2010 19:26:28 GMT
+Received: from acsmt355.oracle.com (acsmt355.oracle.com [141.146.40.155])
+	by acsinet15.oracle.com (Switch-3.4.2/Switch-3.4.1) with ESMTP id
+	o7IHFjt6013707
+	for <grub-devel@gnu.org>; Wed, 18 Aug 2010 19:26:26 GMT
+Received: from abhmt017.oracle.com by acsmt353.oracle.com
+	with ESMTP id 508983881282159585; Wed, 18 Aug 2010 12:26:25 -0700
+Received: from bergsoft (/129.153.3.87)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Wed, 18 Aug 2010 12:26:24 -0700
+Date: Wed, 18 Aug 2010 12:24:53 -0700 (PDT)
+From: Seth Goldberg <seth.goldberg@oracle.com>
+X-X-Sender: sethg@bergsoft.local
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20100818192218.GI2632@caffeine.csclub.uwaterloo.ca>
+In-Reply-To: <20100818192218.GI2632@caffeine.csclub.uwaterloo.ca>
+Message-ID: <alpine.GSO.2.00.1008181224150.930352@oretfbsg.ybpny>
 References: <4C698F9F.1080609@post.cz>
 	<AANLkTin8fYqFLm7A4J_jSYxa5tsFhGKR99wE8LjVNZ9r@mail.gmail.com>
 	<AANLkTikQNgE+ARrja6npqrRVO_DY9m2nquxF+Q92G5YE@mail.gmail.com>
 	<20100818144402.GD2632@caffeine.csclub.uwaterloo.ca>
 	<AANLkTinCd9o7iJT+f9QPB2sQ+KapX2L5SQ7EsP-Rp3xb@mail.gmail.com>
 	<alpine.GSO.2.00.1008181150440.930352@oretfbsg.ybpny>
+	<20100818192218.GI2632@caffeine.csclub.uwaterloo.ca>
+User-Agent: Alpine 2.00 (GSO 1167 2008-08-23)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <alpine.GSO.2.00.1008181150440.930352@oretfbsg.ybpny>
-User-Agent: Mutt/1.5.18 (2008-05-17)
-From: lsorense@csclub.uwaterloo.ca (Lennart Sorensen)
-X-Virus-Scanned: ClamAV using ClamSMTP
+Content-Type: TEXT/PLAIN; charset=US-ASCII; format=flowed
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
 Subject: Re: my thoughts about grub 2
 X-BeenThere: grub-devel@gnu.org
@@ -46,32 +55,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 18 Aug 2010 19:22:29 -0000
+X-List-Received-Date: Wed, 18 Aug 2010 19:26:43 -0000
 
-On Wed, Aug 18, 2010 at 11:54:07AM -0700, Seth Goldberg wrote:
->  I agree with you -- using GRUB2 in a multi-OS configuration is 
-> inherently problematic due to the split-brain phenomenon, but if you're 
-> managing 3 OSes, we expect you to be smart enough to work around the 
-> problem yourself.  Keep in mind that a multi-UNIX environment is not the 
-> target use case for GRUB2 -- it's one distro that manages the GRUB2 
-> configuration.  It would be a nightmare to try to support three UNIXes, 
-> each with potentially different versions of GRUB2, each trying to own the 
-> menu.
+
+
+Quoting lsorense@csclub.uwaterloo.ca, who wrote the following on Wed, 18...:
+
+> On Wed, Aug 18, 2010 at 11:54:07AM -0700, Seth Goldberg wrote:
+>>  I agree with you -- using GRUB2 in a multi-OS configuration is
+>> inherently problematic due to the split-brain phenomenon, but if you're
+>> managing 3 OSes, we expect you to be smart enough to work around the
+>> problem yourself.  Keep in mind that a multi-UNIX environment is not the
+>> target use case for GRUB2 -- it's one distro that manages the GRUB2
+>> configuration.  It would be a nightmare to try to support three UNIXes,
+>> each with potentially different versions of GRUB2, each trying to own the
+>> menu.
+>>
+>>  I know GRUB2 isn't the easiest thing to work with, but it's far more
+>> flexible than Legacy GRUB was.
+>>
+>>  Also, no one's forcing you to use the autogenerated configuration file.
+>> You can disable that and manually manage your menus, but in doing that
+>> you need to understand that you're cutting out one of the more useful
+>> features.
 >
->  I know GRUB2 isn't the easiest thing to work with, but it's far more 
-> flexible than Legacy GRUB was.
->
->  Also, no one's forcing you to use the autogenerated configuration file.  
-> You can disable that and manually manage your menus, but in doing that 
-> you need to understand that you're cutting out one of the more useful 
-> features.
+> There is certainly nothing wrong with each linux installation having it's
+> own grub2 install on it's bootable partition, and letting something else
+> be the boot manager that picks which to boot.  Each one can manage the
+> grub2 config for its kernel, and leave the decision of which partition
+> to boot to someone else.
 
-There is certainly nothing wrong with each linux installation having it's
-own grub2 install on it's bootable partition, and letting something else
-be the boot manager that picks which to boot.  Each one can manage the
-grub2 config for its kernel, and leave the decision of which partition
-to boot to someone else.
+   Anything is possible, yes.  However, I'm talking about the design center 
+here.  The design center was a single OS managing the configuration file.
 
--- 
-Len Sorensen
+  --S
 
