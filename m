@@ -1,41 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Ollvu-000695-T8
-	for mharc-grub-devel@gnu.org; Wed, 18 Aug 2010 12:56:11 -0400
-Received: from [140.186.70.92] (port=43324 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Ollvn-00066T-7I
-	for grub-devel@gnu.org; Wed, 18 Aug 2010 12:56:07 -0400
+	id 1Olml1-0006ot-6B
+	for mharc-grub-devel@gnu.org; Wed, 18 Aug 2010 13:48:59 -0400
+Received: from [140.186.70.92] (port=40318 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Olmky-0006nu-CH
+	for grub-devel@gnu.org; Wed, 18 Aug 2010 13:48:57 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <tomdavies04@yahoo.co.uk>) id 1Ollvl-0000lk-Ti
-	for grub-devel@gnu.org; Wed, 18 Aug 2010 12:56:03 -0400
-Received: from web24105.mail.ird.yahoo.com ([87.248.114.169]:30759)
-	by eggs.gnu.org with smtp (Exim 4.69)
-	(envelope-from <tomdavies04@yahoo.co.uk>) id 1Ollvl-0000lQ-Eg
-	for grub-devel@gnu.org; Wed, 18 Aug 2010 12:56:01 -0400
-Received: (qmail 67107 invoked by uid 60001); 18 Aug 2010 16:55:59 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.co.uk; s=s1024;
-	t=1282150559; bh=37ootYD4XMiiCvK5+yzhBPQpWAa7L98u1pvmVwjFEQE=;
-	h=Message-ID:X-YMail-OSG:Received:X-Mailer:Date:From:Subject:To:MIME-Version:Content-Type;
-	b=WP/ImwglNwNKrLhwwLC1HWJJHoUgSvEqaTOgndaNyt3GgiRVI1IupUNOrlANTu8W8VyRS2Xe5oK4t5nhRUO0YpnDUXB4Nr5ut74hVtESnj41J2niRN0QrSwpiwzDxFxHXY0ksKU884PKbJhL9l+ZEduSDfhOrnC89uIxNb4uAT4=
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.co.uk;
-	h=Message-ID:X-YMail-OSG:Received:X-Mailer:Date:From:Subject:To:MIME-Version:Content-Type;
-	b=GmhLdIZwO5O3J1q7l387Cq9UW3C22xEelZUkuZBJhw8hMdtnbdon8QxiaaFV+OKfAmzA+C3NJ4TQFBTpZnudKvdSlrVJyEZ2QZ4T3XR7dMm8D64JAntqLByPhaSqNR6nnBFsQzkAqIGC0lrET6xfl/sWfQZyNLoKS08+Y+lwOEs=;
-Message-ID: <660795.66930.qm@web24105.mail.ird.yahoo.com>
-X-YMail-OSG: FfH7oFUVM1kFmvq2taFJqJiAYALN4mZBUA7zEK6IS6OU0tR
-	BlE5K8xypsBVIChtSZUECXIpit6HjWl94Stfl3Zrq.0g85B4IxdDF4klDZUH
-	O0kuuiqY01ZdNxIUijpKMn5XaSURNeDc6Exm8odMKBQAY3gKhWf8xlHAwyus
-	FWZL7aPb4gW8KeC4bHRHpamS2TrUAMYlxybNyYYc1bUfOzQMdAdwT3v1ur7z
-	WJf6GHN1gMehRCbbisygdKjjgDuZlWIS_k8izlyOEzth8J5ie.SAv04wx9QR
-	G63Qtx6BBOBNFBwfQ2CCVsWjznJFbhQ--
-Received: from [78.105.201.166] by web24105.mail.ird.yahoo.com via HTTP;
-	Wed, 18 Aug 2010 16:55:59 GMT
-X-Mailer: YahooMailRC/470 YahooMailWebService/0.8.105.279950
-Date: Wed, 18 Aug 2010 16:55:59 +0000 (GMT)
-From: Tom Davies <tomdavies04@yahoo.co.uk>
-To: grub-devel@gnu.org
+	(envelope-from <btrotter@gmail.com>) id 1Olmkw-0008B3-Sj
+	for grub-devel@gnu.org; Wed, 18 Aug 2010 13:48:56 -0400
+Received: from mail-ey0-f169.google.com ([209.85.215.169]:50665)
+	by eggs.gnu.org with esmtp (Exim 4.69)
+	(envelope-from <btrotter@gmail.com>) id 1Olmkw-0008Au-Hg
+	for grub-devel@gnu.org; Wed, 18 Aug 2010 13:48:54 -0400
+Received: by eyg7 with SMTP id 7so593263eyg.0
+	for <grub-devel@gnu.org>; Wed, 18 Aug 2010 10:48:53 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:received:in-reply-to
+	:references:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=ONLde4RMCiefY5JTD7H2hAX4SCiXL1wzVwYznWe4R9E=;
+	b=bD3wi/n4ZNM9qgrE87I4GcU+ODocHrNrMxfYcpVYGL3O8aU0usqqn9UNg6j2dILJ5S
+	43ptWaG/8GorG92pMjEohMQDHM2QEJyrjbb0Si2rA3mIxAHWcLDzErd55k6npHRkJWCl
+	L4ovSw3gT5fzQhCaqxDvORqDJyflJ+Ek7Grvo=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=myVucLTnsYiAzRevvd74R6t9detfMsoFiuJnkq/hWP4c4qPkHqDQR4N4hQDtKXCtVs
+	/3s6CJOTa1x0GX0zcaeEYMcodDoi7D8s2Acby6QRzfq3iodwT4ULcNtEySZQM4qlGSi5
+	d00rZy+ms/b67HNOrKGzKAHuHM7t2BiTLdPBo=
 MIME-Version: 1.0
-Content-Type: multipart/alternative; boundary="0-2048817149-1282150559=:66930"
-X-detected-operating-system: by eggs.gnu.org: FreeBSD 6.x (1)
-Subject: Re: Grub-devel Digest, Vol 78, Issue 17
+Received: by 10.213.33.1 with SMTP id f1mr2230582ebd.62.1282153733500; Wed, 18
+	Aug 2010 10:48:53 -0700 (PDT)
+Received: by 10.213.34.9 with HTTP; Wed, 18 Aug 2010 10:48:53 -0700 (PDT)
+In-Reply-To: <20100818144402.GD2632@caffeine.csclub.uwaterloo.ca>
+References: <4C698F9F.1080609@post.cz>
+	<AANLkTin8fYqFLm7A4J_jSYxa5tsFhGKR99wE8LjVNZ9r@mail.gmail.com>
+	<AANLkTikQNgE+ARrja6npqrRVO_DY9m2nquxF+Q92G5YE@mail.gmail.com>
+	<20100818144402.GD2632@caffeine.csclub.uwaterloo.ca>
+Date: Thu, 19 Aug 2010 03:18:53 +0930
+Message-ID: <AANLkTinCd9o7iJT+f9QPB2sQ+KapX2L5SQ7EsP-Rp3xb@mail.gmail.com>
+From: Brendan Trotter <btrotter@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: my thoughts about grub 2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,93 +56,164 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 18 Aug 2010 16:56:08 -0000
+X-List-Received-Date: Wed, 18 Aug 2010 17:48:58 -0000
 
---0-2048817149-1282150559=:66930
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Hi,
 
-My Thoughts=0A=0ALife is not perfect and things don't arrive perfectly form=
-ed.  Grub2 has only =0Arecently got out into the wild and finds itself in s=
-ome pretty strange places.  =0AI think the devs that have worked on Grub2 n=
-eed to congratulate themselves and =0Adeserve copngrats from the entire lin=
-ux community.  It's hardly fair to say that =0A"nobody liked grub1" because=
- many of us fresh from Windows were hugely impressed =0Aby the blatant supe=
-riority of Lilo, let alone grub!  Many people use linux =0Aboot-loaders whe=
-n the WIndopws one has fallen over or left a system unbootable.  =0AGrub2 s=
-eems easier to install and it seems possible to iontall whichever grub2 =0A=
-yoiu prefer into whichever linux OS you prefer.=0A=0AI think it is inevitab=
-le that some divergence will occur in the early days as =0Apeople experimen=
-t with what works well and what doesn't.  Hopefully the upstream =0Acrowd w=
-ill then take the best from the various distros and present it in a =0Aunif=
-ied way, perhaps with renaming certain parts to make it appear less quirky =
-=0Ato weeus=0A=0AGood work people, thanks for the massive improvements :)=
-=0AMany regards from=0ATom :)=0A=0A=0A=0A=0A_______________________________=
-_=0AFrom: "grub-devel-request@gnu.org" <grub-devel-request@gnu.org>=0ATo: g=
-rub-devel@gnu.org=0ASent: Wed, 18 August, 2010 17:01:22=0ASubject: Grub-dev=
-el Digest, Vol 78, Issue 17=0A=0ANote: Forwarded message is attached.=0A=0A=
-Send Grub-devel mailing list submissions to=0A    grub-devel@gnu.org=0A=0AT=
-o subscribe or unsubscribe via the World Wide Web, visit=0A    http://lists=
-.gnu.org/mailman/listinfo/grub-devel=0Aor, via email, send a message with s=
-ubject or body 'help' to=0A    grub-devel-request@gnu.org=0A=0AYou can reac=
-h the person managing the list at=0A    grub-devel-owner@gnu.org=0A=0AWhen =
-replying, please edit your Subject line so it is more specific=0Athan "Re: =
-Contents of Grub-devel digest..."=0AToday's Topics:=0A=0A   1. Re: my thoug=
-hts about grub 2 (Colin Watson)=0A   2. Re: Bug#593467: grub-pc: add suppor=
-t for root ext2/xfs on=0A      GNU/kFreeBSD (Aurelien Jarno)=0A____________=
-___________________________________=0AGrub-devel mailing list=0AGrub-devel@=
-gnu.org=0Ahttp://lists.gnu.org/mailman/listinfo/grub-devel=0A=0A=0A=0A     =
- 
---0-2048817149-1282150559=:66930
-Content-Type: text/html; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+On Thu, Aug 19, 2010 at 12:14 AM, Lennart Sorensen
+<lsorense@csclub.uwaterloo.ca> wrote:
+> On Wed, Aug 18, 2010 at 04:42:20PM +0930, Brendan Trotter wrote:
+>> On Wed, Aug 18, 2010 at 12:35 PM, BVK Chaitanya <bvk.groups@gmail.com> w=
+rote:
+>> > If you could list out specific instances of what you felt is
+>> > difficult, then it would be a lot helpful. =A0A general comment like,
+>> > "its not good or difficult" does not give any chance for improvements.
+>>
+>> If the English language was radically changed, almost everyone that
+>> became accustomed to the current/old version of English would become
+>> confused and frustrated when they're confronted with the new English.
+>> This is relatively easy to understand - radical change means
+>> confusion, relearning/retraining and lost productivity.
+>>
+>> The syntax used for GRUB's configuration (and the structure and
+>> location of GRUB's configuration files) isn't really any different -
+>> it's like a special language people use to tell GRUB what they want.
+>> Not only was it radically changed, it became a lot more complex too.
+>>
+>> Here's some selected excerpts from the "Configuration" section of the
+>> (draft?) GRUB2 documentation (from
+>> http://grub.enbug.org/Manual#head-8bd9ce00a71835c5e4a44b1ae459a8de023e55=
+cd
+>> ):
+>>
+>> - "Before you edit some file/entry in /boot/grub that mysteriously disap=
+pears"
+>> - "Configuration for GRUB 2 is much different than the original GRUB."
+>> - "A multistep configuration creation process (i.e. a configuration
+>> for creating the configuration) might seem convoluted."
+>> - "Certain items embed configuration information in a non-obvious way"
+>> - "Users must depend on the configurations fed to the utilities that
+>> generate these images to infer what they will try to do on reboot."
+>>
+>> Of course this is an intentionally biased and misleading selection of
+>> excerpts intended to illustrate a point of view; but can you imagine
+>> what normal users are thinking when they try to understand GRUB2
+>> configuration for the first time?
+>>
+>> To make thing even worse, (if Ubuntu is a reasonable indication)
+>> different OS distributions will add their own non-standard extras to
+>> GRUB2 configuration (and probably add their own non-standard patches
+>> to GRUB2's code too). This will mean that if someone learn to
+>> configure GRUB2 on one OS distribution (with one set of extra
+>> features) then they'll be confused if/when they shift to a different
+>> OS distribution (with a different set of extra features); and if
+>> anyone is silly enough to attempt to install 2 different OS
+>> distributions on the same computer (e.g. dual boot) they'll need to be
+>> extremely careful that the distributions don't fight over the GRUB
+>> configuration (and screw each other up).
+>
+> That was certainly the case with grub1 as well. =A0Debian had a patch to
+> add 'save default' to grub1, which upstream did not have. =A0This
+> certainly puzzled some people who wondered why it didn't work on other
+> distributions.
+>
+>> In my honest opinion, the design of GRUB2 should have began with the
+>> question "What do normal users expect?". As far as I can tell, most
+>> users expect a boot manager to be self contained (e.g. doesn't depend
+>> on any OS for installation or configuration) and includes built-in
+>> configuration tools that are easy to use (e.g. menu driven).
+>
+> No, that's not a good design method. =A0Starting with 'what should it be
+> able to do' is much better (and appears to be what happened).
+>
+> grub2 is multi architecture, modular, extendible, and much more robust
+> than grub1. =A0The fact it no longer depends on any block maps to work is
+> a great thing. =A0The fact it uses modules to build the required features
+> in and loads any others needed on demand means it can support a lot more
+> filesystems than grub1 since grub1 would have gotten too big adding all
+> those features.
+>
+> Sure grub1's config was simple and the syntax had a lot less in it, but i=
+t
+> was also limiting the ability to add new features. =A0Now for debian user=
+s,
+> they already had an update-grub command that generated the grub config
+> file for them, so going to grub2 really doesn't change anything from the
+> users point of view, unless they happen to want to custize something.
+> Now those customizations happen in /etc not /boot/grub/menu.lst. =A0That'=
+s
+> actually a good thing, since all config SHOULD be in /etc, not /boot.
+> So grub1 was actually the one that was doing the wrong thing before.
 
-<html><head><style type=3D"text/css"><!-- DIV {margin:0px;} --></style></he=
-ad><body><div style=3D"font-family:arial,helvetica,sans-serif;font-size:10p=
-t"><div>My Thoughts<br><br>Life is not perfect and things don't arrive perf=
-ectly formed.&nbsp; Grub2 has only recently got out into the wild and finds=
- itself in some pretty strange places.&nbsp; I think the devs that have wor=
-ked on Grub2 need to congratulate themselves and deserve copngrats from the=
- entire linux community.&nbsp; It's hardly fair to say that "nobody liked g=
-rub1" because many of us fresh from Windows were hugely impressed by the bl=
-atant superiority of Lilo, let alone grub!&nbsp; Many people use linux boot=
--loaders when the WIndopws one has fallen over or left a system unbootable.=
-&nbsp; Grub2 seems easier to install and it seems possible to iontall which=
-ever grub2 yoiu prefer into whichever linux OS you prefer.<br><br>I think i=
-t is inevitable that some divergence will occur in the early days as
- people experiment with what works well and what doesn't.&nbsp; Hopefully t=
-he upstream crowd will then take the best from the various distros and pres=
-ent it in a unified way, perhaps with renaming certain parts to make it app=
-ear less quirky to weeus<br><br>Good work people, thanks for the massive im=
-provements :)<br>Many regards from<br>Tom :)<br></div><div style=3D"font-fa=
-mily: arial,helvetica,sans-serif; font-size: 10pt;"><br><div style=3D"font-=
-family: arial,helvetica,sans-serif; font-size: 10pt;"><font face=3D"Tahoma"=
- size=3D"2"><hr size=3D"1"><b><span style=3D"font-weight: bold;">From:</spa=
-n></b> "grub-devel-request@gnu.org" &lt;grub-devel-request@gnu.org&gt;<br><=
-b><span style=3D"font-weight: bold;">To:</span></b> grub-devel@gnu.org<br><=
-b><span style=3D"font-weight: bold;">Sent:</span></b> Wed, 18 August, 2010 =
-17:01:22<br><b><span style=3D"font-weight: bold;">Subject:</span></b> Grub-=
-devel Digest, Vol 78, Issue 17<br></font><br>Note: Forwarded message is
- attached.<br><br>Send Grub-devel mailing list submissions to<br>&nbsp;&nbs=
-p;&nbsp; <a ymailto=3D"mailto:grub-devel@gnu.org" href=3D"mailto:grub-devel=
-@gnu.org">grub-devel@gnu.org</a><br><br>To subscribe or unsubscribe via the=
- World Wide Web, visit<br>&nbsp;&nbsp;&nbsp; <a href=3D"http://lists.gnu.or=
-g/mailman/listinfo/grub-devel" target=3D"_blank">http://lists.gnu.org/mailm=
-an/listinfo/grub-devel</a><br>or, via email, send a message with subject or=
- body 'help' to<br>&nbsp;&nbsp;&nbsp; <a ymailto=3D"mailto:grub-devel-reque=
-st@gnu.org" href=3D"mailto:grub-devel-request@gnu.org">grub-devel-request@g=
-nu.org</a><br><br>You can reach the person managing the list at<br>&nbsp;&n=
-bsp;&nbsp; <a ymailto=3D"mailto:grub-devel-owner@gnu.org" href=3D"mailto:gr=
-ub-devel-owner@gnu.org">grub-devel-owner@gnu.org</a><br><br>When replying, =
-please edit your Subject line so it is more specific<br>than "Re: Contents =
-of Grub-devel digest..."<br>Today's Topics:<br><br>&nbsp;  1. Re: my though=
-ts about
- grub 2 (Colin Watson)<br>&nbsp;  2. Re: Bug#593467: grub-pc: add support f=
-or root ext2/xfs on<br>&nbsp; &nbsp; &nbsp; GNU/kFreeBSD (Aurelien Jarno)<b=
-r>_______________________________________________<br>Grub-devel mailing lis=
-t<br><a ymailto=3D"mailto:Grub-devel@gnu.org" href=3D"mailto:Grub-devel@gnu=
-.org">Grub-devel@gnu.org</a><br><a href=3D"http://lists.gnu.org/mailman/lis=
-tinfo/grub-devel" target=3D"_blank">http://lists.gnu.org/mailman/listinfo/g=
-rub-devel</a><br></div></div>=0A</div><br>=0A=0A=0A=0A      </body></html>
---0-2048817149-1282150559=:66930--
+Um, what?
+
+Imagine you've got 3 OSs: Hiaku, FreeDOS and ReactOS. Given that none
+of these OSs normally have an "/etc" directory, which "/etc" should be
+used to store GRUB's configuration?
+
+Perhaps you're saying that GRUB should be useless for anything that
+isn't a Unix clone. In that case, imagine you've got 3 Unix clones. Of
+course all of them want to automatically update their boot loader's
+configuration when their kernel is updated, and they can't all share
+the same "/etc". Does the user nominate one Unix clone as "working"
+and let the other 2 OSs fail?
+
+Using a separate partition for "/boot" that contains GRUB's
+configuration for all OSs worked (at least in theory) because all OSs
+that are installed could mount that partition without conflicts (as
+long as you use a file system that all OSs understand).
+
+> Remember it took years for lilo users to finally accept that grub1 was a
+> much better choice (lilo being entirely blockmap based, even for kernel
+> images, which made it very fragile and inflexible). =A0It will take time
+> for people to get used to grub2 (it certainly has for me), but the fact
+> it is more robust and flexible, and works on things other than x86 PCs
+> (I am very happy using it instead of yaboot on an IBM powerpc server now)
+> means grub2 will soon be the de facto linux boot loader. =A0It might even
+> hit version 2.x (unlike grub1 which never got there). =A0Now the complete
+> conversion of everything in the code has certainly meant some things
+> broke over time and got fixed again, but in general it has worked great.
+> Isn't native mdraid, lvm, dmraid, piles of filesystems and multi
+> architecture support worth it? =A0How about multiple partition table type=
+s
+> (disks or raids over 2GB don't work with msdos partition tables after all=
+,
+> and grub2 supports EFI style GPT partition tables.)
+>
+>> To confirm my suspicions I spent an hour or 2 doing a survey. I
+>> started with a Google search for "boot manager", and selected each
+>> entry in the search results for the first page and a half (before
+>> deciding I'd spent enough time) and tried to find out about the
+>> installation and configuration of each different boot manager.
+>>
+>> For the following list of boot managers they all have 2 things in
+>> common - they don't require any OS for installation, and all
+>> configuration is done inside the boot manager itself (typically with a
+>> simple menu driven interface):
+>
+> So how does installing a new kernel update the boot loader then if it
+> is only configured by itself?
+
+I was talking about boot managers, not boot loaders.
+
+Conceptually you have a boot manager (to select which OS to boot) that
+doesn't really need to care about any of the details for any
+particular OS; plus a boot loader for each OS which is designed
+specifically for that OS (and doesn't really need to care about other
+file systems, etc). The difference between them often gets blurred
+because feature creep is tempting (for example, a lot of the boot
+managers I looked at earlier had features for creating/removing
+partitions, even though this is normally done using separate utilities
+designed for the purpose, like fdisk, parted, etc; and a lot of boot
+loaders are probably able to chainload).
+
+GRUB is different in that it's intended to be a boot manager and a
+boot loader for many OSs (and isn't primarily intended for a single
+role); and I'd guess that is the reason it has to be too complex to be
+"user friendly" for any specific role.
+
+
+Cheers,
+
+Brendan
 
