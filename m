@@ -1,36 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Olf7F-00055r-Ou
-	for mharc-grub-devel@gnu.org; Wed, 18 Aug 2010 05:39:25 -0400
-Received: from [140.186.70.92] (port=34181 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Olf7B-00053a-4X
-	for grub-devel@gnu.org; Wed, 18 Aug 2010 05:39:23 -0400
+	id 1OljRu-0006bs-WB
+	for mharc-grub-devel@gnu.org; Wed, 18 Aug 2010 10:17:03 -0400
+Received: from [140.186.70.92] (port=47949 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OljRr-0006bN-46
+	for grub-devel@gnu.org; Wed, 18 Aug 2010 10:17:00 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <cjwatson@ubuntu.com>) id 1Olf79-0007Ri-Gh
-	for grub-devel@gnu.org; Wed, 18 Aug 2010 05:39:21 -0400
-Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:34539)
+	(envelope-from <cjwatson@ubuntu.com>) id 1OljR0-00019s-Cl
+	for grub-devel@gnu.org; Wed, 18 Aug 2010 10:16:07 -0400
+Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:42574)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <cjwatson@ubuntu.com>) id 1Olf79-0007RQ-CX
-	for grub-devel@gnu.org; Wed, 18 Aug 2010 05:39:19 -0400
+	(envelope-from <cjwatson@ubuntu.com>) id 1OljR0-00019T-8H
+	for grub-devel@gnu.org; Wed, 18 Aug 2010 10:16:06 -0400
 Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
 	by smarthost03.mail.zen.net.uk with esmtp (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>) id 1Olf77-00020l-Ga
-	for grub-devel@gnu.org; Wed, 18 Aug 2010 09:39:17 +0000
+	(envelope-from <cjwatson@ubuntu.com>)
+	id 1OljQx-0006Ce-Tp; Wed, 18 Aug 2010 14:16:04 +0000
 Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
-	(Debian)) for grub-devel@gnu.org
-	id 1Olf76-0004E4-00; Wed, 18 Aug 2010 10:39:16 +0100
-Date: Wed, 18 Aug 2010 10:39:16 +0100
+	(Debian)) id 1OljQx-0006Bh-00; Wed, 18 Aug 2010 15:16:03 +0100
+Date: Wed, 18 Aug 2010 15:16:03 +0100
 From: Colin Watson <cjwatson@ubuntu.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20100818093916.GC21862@riva.ucam.org>
-References: <20100811114258.25565.89670.stgit@yves.private.network>
+To: grub-devel@gnu.org
+Message-ID: <20100818141602.GC12396@riva.ucam.org>
+References: <20100818130757.88123.80791.reportbug@kfreebsd-amd64.aurel32.net>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20100811114258.25565.89670.stgit@yves.private.network>
+In-Reply-To: <20100818130757.88123.80791.reportbug@kfreebsd-amd64.aurel32.net>
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-Originating-Smarthost03-IP: [82.69.40.219]
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] Bash completion script for grub util commands
+Cc: 593467-forwarded@bugs.debian.org, Aurelien Jarno <aurel32@debian.org>
+Subject: Re: Bug#593467: grub-pc: add support for root ext2/xfs on
+	GNU/kFreeBSD
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,36 +44,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 18 Aug 2010 09:39:23 -0000
+X-List-Received-Date: Wed, 18 Aug 2010 14:17:00 -0000
 
-On Wed, Aug 11, 2010 at 01:42:58PM +0200, Yves Blusseau wrote:
->  ChangeLog.completion.bash                        |    3 
->  Makefile.in                                      |    4 
->  util/integration/completion/grub-completion.bash |  450 ++++++++++++++++++++++
->  3 files changed, 457 insertions(+), 0 deletions(-)
->  create mode 100644 ChangeLog.completion.bash
->  create mode 100644 util/integration/completion/grub-completion.bash
+On Wed, Aug 18, 2010 at 03:07:57PM +0200, Aurelien Jarno wrote:
+> Since GNU/kFreeBSD switch to grub as the default bootloader, it is 
+> almost possible to use an ext2 or xfs root filesystem. While there
+> is not a lot of interest in doing that, the patch to do it is quite
+> small. Could you please apply it in the next upload?
 
-20:59 <phcoder> cjwatson: is it convenient to install bash_completion scripts in non-bash package?
+Sending upstream first.  Does this require copyright assignment?
 
-At least from this point of view, sure, I don't see a problem.  I think
-perhaps util/integration/completion/grub-completion.bash is
-unnecessarily deep nesting in the source tree though; creating two
-levels of subdirectory at once seems a bit much.  If it were me I'd
-probably put it in util/bash-completion.d/grub.  (Also, I think the
-bikeshed should be pink.)
-
-> diff --git a/ChangeLog.completion.bash b/ChangeLog.completion.bash
-> new file mode 100644
-> index 0000000..8b1fea9
-> --- /dev/null
-> +++ b/ChangeLog.completion.bash
-> @@ -0,0 +1,3 @@
-> +2010-08-11  Yves Blusseau  <blusseau@zetam.org>
+> --- grub2-1.98+20100804.orig/util/grub.d/10_kfreebsd.in
+> +++ grub2-1.98+20100804/util/grub.d/10_kfreebsd.in
+> @@ -75,6 +75,22 @@
+>    fi
+>  
+>    case "${kfreebsd_fs}" in
+> +    ext2fs)
+> +      test -e "${module_dir}/ext2fs.ko"
 > +
-> +	* util/integration/completion/grub-completion.bash: New script
+> +      printf '%s\n' "${prepare_module_dir_cache}"
+> +      cat << EOF
+> +	kfreebsd_module_elf	${module_dir_rel}/ext2fs.ko
+> +EOF
+> +    ;;
+> +    xfs)
+> +      test -e "${module_dir}/xfs.ko"
+> +
+> +      printf '%s\n' "${prepare_module_dir_cache}"
+> +      cat << EOF
+> +	kfreebsd_module_elf	${module_dir_rel}/xfs.ko
+> +EOF
+> +    ;;
+>      zfs)
+>        test -e "${module_dir}/opensolaris.ko"
+>        test -e "${module_dir}/zfs.ko"
+> @@ -121,6 +137,7 @@
+>  
+>    case ${GRUB_FS} in
+>      ufs1 | ufs2)        kfreebsd_fs=ufs ;;
+> +    ext2)               kfreebsd_fs=ext2fs ;;
+>      *)                  kfreebsd_fs=${GRUB_FS} ;;
+>    esac
+>  
 
-I assume that this will in fact go in ChangeLog when committed to trunk.
+Thanks,
 
 -- 
 Colin Watson                                       [cjwatson@ubuntu.com]
