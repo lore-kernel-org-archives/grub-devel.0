@@ -1,41 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Onbhd-0001M1-8P
-	for mharc-grub-devel@gnu.org; Mon, 23 Aug 2010 14:25:01 -0400
-Received: from [140.186.70.92] (port=51427 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Onbha-0001Ld-31
-	for grub-devel@gnu.org; Mon, 23 Aug 2010 14:24:59 -0400
+	id 1OndyF-0005vL-NV
+	for mharc-grub-devel@gnu.org; Mon, 23 Aug 2010 16:50:19 -0400
+Received: from [140.186.70.92] (port=48390 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OndyC-0005vF-2t
+	for grub-devel@gnu.org; Mon, 23 Aug 2010 16:50:17 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <skodabenz@gmail.com>) id 1OnbhY-00061G-Ix
-	for grub-devel@gnu.org; Mon, 23 Aug 2010 14:24:58 -0400
-Received: from mail-wy0-f169.google.com ([74.125.82.169]:49259)
+	(envelope-from <bruce.dubbs@gmail.com>) id 1OndyB-0000gC-2a
+	for grub-devel@gnu.org; Mon, 23 Aug 2010 16:50:15 -0400
+Received: from mail-yx0-f169.google.com ([209.85.213.169]:51430)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <skodabenz@gmail.com>) id 1OnbhY-000611-BS
-	for grub-devel@gnu.org; Mon, 23 Aug 2010 14:24:56 -0400
-Received: by wyg36 with SMTP id 36so7838594wyg.0
-	for <grub-devel@gnu.org>; Mon, 23 Aug 2010 11:24:54 -0700 (PDT)
+	(envelope-from <bruce.dubbs@gmail.com>) id 1OndyA-0000g1-Vq
+	for grub-devel@gnu.org; Mon, 23 Aug 2010 16:50:15 -0400
+Received: by yxs7 with SMTP id 7so2874329yxs.0
+	for <grub-devel@gnu.org>; Mon, 23 Aug 2010 13:50:14 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:mime-version:received:from:date
-	:message-id:subject:to:content-type;
-	bh=vWwWu0/BGGZzldb072yjOKbPuuYx6siQAbIKus+QNU4=;
-	b=q1LBUM4IQZQ0Iey4Ln4uGayFNchr5Nm/CutPEGI3OhAO54Io5v/6jHeWB7APtGw0E6
-	bt4H72jUoLrgqrc3PaBgCWo2TpNFVlM+a1UicTmkxT0twhLjeA8b+I4HrDTXG5XydyPo
-	aZ3ir1hmC9mdDofXcF44RWsiKA9K7AfddLkhU=
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:content-type:content-transfer-encoding;
+	bh=M6QljK/1U0FO2axtQpvY3d/Rf+EACqb05wso7r/rpSo=;
+	b=bySkS/0q2oRruuktb6LGAaeRRjpQd0BIZL1baaGpd4Uwo4+suzZ98C1VuFDG+9tgzi
+	JSfUjKV7KFQ7N2CHPSs9kY5dxO5dLUFEB1mc8Ak/KQX2VSdFqIHHXtxKSnYCT0q9/CyN
+	SGTQvEB6ZlXlC/MP5zhRxIOhFUbOAQq2L0qCA=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:from:date:message-id:subject:to:content-type;
-	b=QKOaCcdak+RLFedy3YgfXPXTsqfTEvQJFJEz/4Uln6+9dd5u8qdanejCsC/bMMvhGe
-	Eg76+soDvFSVlDn5MI2ficn1i16GMtlq/XQBHG+vFpbkHo70I5FUN6qtyFGBbYpZPJaQ
-	x6idNpfGmayQgTXhR4+1pUR/QqVrU++zS/A5E=
-Received: by 10.227.138.5 with SMTP id y5mr4792989wbt.204.1282587894189; Mon,
-	23 Aug 2010 11:24:54 -0700 (PDT)
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	b=w9YJpKeIfyv4qXGeYpEt2ODUgx79qRln+G/MO3NGln+iAZA8kzAgV45wl/md7HghBj
+	Iuvg41w9O5paktO9vpK2yGPyRcG5jO+qxU0uQh4m+wsah0GZ8bVkyz6Q+UPrMHBwvoBz
+	zP/96lbpHU9j6FYpvDkfPSq39jotYumxeL72k=
+Received: by 10.100.171.19 with SMTP id t19mr6121708ane.108.1282596613780;
+	Mon, 23 Aug 2010 13:50:13 -0700 (PDT)
+Received: from [192.168.0.75] (cpe-24-174-180-111.satx.res.rr.com
+	[24.174.180.111])
+	by mx.google.com with ESMTPS id c6sm11447275anj.31.2010.08.23.13.50.12
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Mon, 23 Aug 2010 13:50:13 -0700 (PDT)
+Message-ID: <4C72DF0B.80605@gmail.com>
+Date: Mon, 23 Aug 2010 15:50:19 -0500
+From: Bruce Dubbs <bruce.dubbs@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
+	rv:1.8.1.16) Gecko/20080722 SeaMonkey/1.1.11
 MIME-Version: 1.0
-Received: by 10.227.137.9 with HTTP; Mon, 23 Aug 2010 11:24:34 -0700 (PDT)
-From: "KESHAV P.R." <skodabenz@gmail.com>
-Date: Mon, 23 Aug 2010 23:54:34 +0530
-Message-ID: <AANLkTim3WA4qgaCyDrpR-UX5yNm=W7SvhessDgN74MHe@mail.gmail.com>
-To: grub-devel <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
+To: The development of GNU GRUB <grub-devel@gnu.org>
+References: <AANLkTim3WA4qgaCyDrpR-UX5yNm=W7SvhessDgN74MHe@mail.gmail.com>
+In-Reply-To: <AANLkTim3WA4qgaCyDrpR-UX5yNm=W7SvhessDgN74MHe@mail.gmail.com>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: next release of grub2?
+Subject: Re: next release of grub2?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,17 +59,16 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 23 Aug 2010 18:24:59 -0000
+X-List-Received-Date: Mon, 23 Aug 2010 20:50:17 -0000
 
-When is the next release of grub2 going to be? Distros like Archlinux
-and Fedora do not use intermediate bzr versions like Ubuntu and Debian
-do. These distro are using grub 1.98 which is way too old for the
-number of revisions bzr repo has seen. Please release 1.98.1 or 1.99
-sooner.
+KESHAV P.R. wrote:
 
-I also noticed lots of spam in http://grub.enbug.org/
-(http://grub.enbug.org/RecentChanges), seems to have been hacked. This
-the only site that currently hosts whatever documentation grub2
-carries (atleast for non-BIOS related stuff - like UEFI etc.). Please
-correct it. Thank you.
+> This the only site that currently hosts whatever documentation grub2
+> carries.
+
+Did you see http://www.gnu.org/software/grub/manual/html_node/index.html
+
+   -- Bruce
+
+
 
