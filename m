@@ -1,46 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1On7bz-00054N-JL
-	for mharc-grub-devel@gnu.org; Sun, 22 Aug 2010 06:17:11 -0400
-Received: from [140.186.70.92] (port=44564 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1On7bw-00052a-Ey
-	for grub-devel@gnu.org; Sun, 22 Aug 2010 06:17:09 -0400
+	id 1OnbVX-0006z8-Vg
+	for mharc-grub-devel@gnu.org; Mon, 23 Aug 2010 14:12:32 -0400
+Received: from [140.186.70.92] (port=60669 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OnbVU-0006xL-D1
+	for grub-devel@gnu.org; Mon, 23 Aug 2010 14:12:29 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <bvk.groups@gmail.com>) id 1On7bv-0008U7-AM
-	for grub-devel@gnu.org; Sun, 22 Aug 2010 06:17:08 -0400
-Received: from mail-ey0-f169.google.com ([209.85.215.169]:63253)
+	(envelope-from <bvk.groups@gmail.com>) id 1OnbVT-0004Ky-EE
+	for grub-devel@gnu.org; Mon, 23 Aug 2010 14:12:28 -0400
+Received: from mail-yx0-f169.google.com ([209.85.213.169]:45447)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <bvk.groups@gmail.com>) id 1On7bv-0008Tr-61
-	for grub-devel@gnu.org; Sun, 22 Aug 2010 06:17:07 -0400
-Received: by eyg7 with SMTP id 7so3054185eyg.0
-	for <grub-devel@gnu.org>; Sun, 22 Aug 2010 03:17:05 -0700 (PDT)
+	(envelope-from <bvk.groups@gmail.com>) id 1OnbVT-0004Ks-By
+	for grub-devel@gnu.org; Mon, 23 Aug 2010 14:12:27 -0400
+Received: by yxs7 with SMTP id 7so2766217yxs.0
+	for <grub-devel@gnu.org>; Mon, 23 Aug 2010 11:12:26 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:received:in-reply-to
-	:references:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=3LGsbgA/37twURhj85ofHcs3PcmsqSY4m2Clx0YM5lA=;
-	b=b9DvRJkpaXTaUmp126N2XtEvRPw6PdlrxYcuLoYFrJBz8mvne0kq3OiHkbXX/P2fYK
-	1VNHBdT1fD3LsRwGyldtk6Y9tdc7ubpJGKiuIKuHt9Xsz/EPPgEnMpN/fSsG0aGqJ1CE
-	t4E1gyeaF54AGNQtfl60rdRWcZxPvuAA+txZY=
+	h=domainkey-signature:mime-version:received:received:date:message-id
+	:subject:from:to:content-type;
+	bh=GddUgdZ/nrl2ZMGTTWASjVvO+HBiaaMP3E8/lQ5xWPA=;
+	b=xmtXJIoSua1qWvxFkVkOtZBnAA4Y1S043CoRjfEqJGQytcQwXQ8oO6GGKeDb+PWbBS
+	FPB1v6CznrvV3FEAu/5ubzJXJ8KBrMq4lY2BXC/rIsV02Rqc4N94hU6KEMVTmtxuCIcM
+	sBN0JgSx7RDh/wu1bD2+8iQJl8uNEWjcpeNRw=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=xbUL5SNpmJJqegwxxw7RYk7fmk0TmGOmyTBpq5YZiv7h40YvLmBCB5sNpnKZlOkIrw
-	m/rPQWnO5I/ZLUUfDwWdUpDV2VrVUMnQN5LJqkYz0rDthh9fKt7jSakDcal6nHVRRE7t
-	5W4oLccfeU2bfwVn6w5qwUuqHYf1CXkH0we4k=
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	b=I+O68o9xTX9pOMXjEz1CDH76O4wxQFGCJAHxK+lucY2Yo89kC/9FbFD+6mm7NvnXJB
+	8Nz2KM2x7NcEqhrcD1ED/RDRFoGbD/GxivVGPRZqHqc2SFFBjxQ8r/VMBB68Cm3696Sw
+	d4S4gUQ2fhZMMIEiJjXymDVlvVbYraSlpW3ig=
 MIME-Version: 1.0
-Received: by 10.213.62.206 with SMTP id y14mr2284474ebh.34.1282472224723; Sun,
-	22 Aug 2010 03:17:04 -0700 (PDT)
-Received: by 10.14.119.144 with HTTP; Sun, 22 Aug 2010 03:17:04 -0700 (PDT)
-In-Reply-To: <AANLkTiky55bX==Hz3RSJVmN_kEyoERK9xMRjxTBbgDTa@mail.gmail.com>
-References: <AANLkTiky55bX==Hz3RSJVmN_kEyoERK9xMRjxTBbgDTa@mail.gmail.com>
-Date: Sun, 22 Aug 2010 15:47:04 +0530
-Message-ID: <AANLkTinR+gzLOXCLZUxFypSmh9sYKpGyJGnCekZMtqLU@mail.gmail.com>
+Received: by 10.213.29.144 with SMTP id q16mr3273916ebc.75.1282587145676; Mon,
+	23 Aug 2010 11:12:25 -0700 (PDT)
+Received: by 10.14.119.144 with HTTP; Mon, 23 Aug 2010 11:12:25 -0700 (PDT)
+Date: Mon, 23 Aug 2010 23:42:25 +0530
+Message-ID: <AANLkTimCPprbaKanqASNaU1k8oSO397zpODKdbZ0m9F_@mail.gmail.com>
 From: BVK Chaitanya <bvk.groups@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>
 Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Compile error - grub2 EXP branch i386-efi
+Subject: Automake build system merge into mainline
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,22 +48,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 22 Aug 2010 10:17:09 -0000
+X-List-Received-Date: Mon, 23 Aug 2010 18:12:29 -0000
 
-On Sun, Aug 22, 2010 at 12:43 PM, KESHAV P.R. <skodabenz@gmail.com> wrote:
-> The following error occurs while compiling grub2 exp branch with (in
-> Archlinux x86_64 with GCC 4.5.1)
->
-> make: *** No rule to make target `include/grub/machine/loader.h',
-> needed by `kernel_syms.lst'. =A0Stop.
-> =A0 =A0Aborting...
->
+Hi,
 
 
-It seems, other than x86_64-efi, i386-pc and emu, build is failing on
-all other platforms.
+At last, after more than 6 months of on-and-off development, I finally
+managed to complete automake based build system for GRUB.  Its been
+reviewed over IRC and is committed to mainline today.  Since we
+decided to merge it into mainline directly, all feature branches and
+personal development branches need to be updated by individual
+developers.  My apologies for this, and it seems this task cannot be
+avoided in any other way.
+
+In addition to Automake, we now use GNU Autogen tool to create
+automake snippets automatically from simple definition files, like
+Makefile.util.def, grub-core/Makefile.core.def, etc.  This is
+simplifies enabling or disabling modules based on platform
+combinations a lot.  I would advise you to go through these *.def
+files, to get an idea about their format.  If anything is not clear, i
+will be very happy to clarify.
 
 
 
+
+thanks,
+-- 
 bvk.chaitanya
 
