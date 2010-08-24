@@ -1,46 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Onnzx-0007yw-71
-	for mharc-grub-devel@gnu.org; Tue, 24 Aug 2010 03:32:45 -0400
-Received: from [140.186.70.92] (port=49708 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Onnzu-0007y3-Nm
-	for grub-devel@gnu.org; Tue, 24 Aug 2010 03:32:43 -0400
+	id 1OnpXz-0007fT-9v
+	for mharc-grub-devel@gnu.org; Tue, 24 Aug 2010 05:11:59 -0400
+Received: from [140.186.70.92] (port=43234 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OnpXv-0007eY-KQ
+	for grub-devel@gnu.org; Tue, 24 Aug 2010 05:11:56 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <bvk.groups@gmail.com>) id 1Onnzt-0002L7-NO
-	for grub-devel@gnu.org; Tue, 24 Aug 2010 03:32:42 -0400
-Received: from mail-ew0-f41.google.com ([209.85.215.41]:41485)
+	(envelope-from <cjwatson@ubuntu.com>) id 1OnpXt-0007ql-Ec
+	for grub-devel@gnu.org; Tue, 24 Aug 2010 05:11:54 -0400
+Received: from smarthost01.mail.zen.net.uk ([212.23.3.140]:48018)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <bvk.groups@gmail.com>) id 1Onnzt-0002L3-Iz
-	for grub-devel@gnu.org; Tue, 24 Aug 2010 03:32:41 -0400
-Received: by ewy28 with SMTP id 28so3411499ewy.0
-	for <grub-devel@gnu.org>; Tue, 24 Aug 2010 00:32:40 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:received:in-reply-to
-	:references:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=Eyba3i3K6NBYadcrkVVqjnyEFYZWqRoifNvlpBX0dmQ=;
-	b=b9PYW1fOxNpWPAEOI6UwICD0qJiVmhf3XvMp+nQHBPGXP4StKYNFPHVWHLBQgQc5w3
-	m5rwPwysU62llInCdufofsT311E6B6i6zcunzdxD0/o73Zd/561gaNrIPgrhbh4IalTz
-	HVJDn+njiMR6sztDH+C48e+1lmNQgWsXVTcJc=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=AFNqzxVohO5XkkKpwVAeFjpL9jso24Ubd4KdYSJdGGldkeyOGDCOgepcV4pPwWjH0g
-	j+6th5ExPhB8v7rt/Lpnyd0yeWybdYYlsxrIGCR2AwYfrhPlJOqm+Ma7AL+xO4bcMBHV
-	b7a8tuPu4TLkhxHyvGEYu3K9qqtS+YzAn29Yk=
+	(envelope-from <cjwatson@ubuntu.com>) id 1OnpXt-0007qY-AH
+	for grub-devel@gnu.org; Tue, 24 Aug 2010 05:11:53 -0400
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost01.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1OnpXq-0001bA-83
+	for grub-devel@gnu.org; Tue, 24 Aug 2010 09:11:51 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) for grub-devel@gnu.org
+	id 1OnpXl-00077q-00; Tue, 24 Aug 2010 10:11:45 +0100
+Date: Tue, 24 Aug 2010 10:11:45 +0100
+From: Colin Watson <cjwatson@ubuntu.com>
+To: grub-devel@gnu.org
+Message-ID: <20100824091144.GW21862@riva.ucam.org>
+References: <AANLkTiks-h0psAB2wE4+4YJEAJTH6yNRs++9k8h=C5XU@mail.gmail.com>
 MIME-Version: 1.0
-Received: by 10.213.82.11 with SMTP id z11mr3879806ebk.29.1282635160741; Tue,
-	24 Aug 2010 00:32:40 -0700 (PDT)
-Received: by 10.14.119.144 with HTTP; Tue, 24 Aug 2010 00:32:40 -0700 (PDT)
-In-Reply-To: <AANLkTik3JNoyx=PFgJZyJTWzParZOmF7+TDnAWRn1hRd@mail.gmail.com>
-References: <AANLkTik3JNoyx=PFgJZyJTWzParZOmF7+TDnAWRn1hRd@mail.gmail.com>
-Date: Tue, 24 Aug 2010 13:02:40 +0530
-Message-ID: <AANLkTinKiF0fjx8S5Wvjz0KLiKW9uwFLpChLXLmL7ui9@mail.gmail.com>
-From: BVK Chaitanya <bvk.groups@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Automake build system merge into mainline
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <AANLkTiks-h0psAB2wE4+4YJEAJTH6yNRs++9k8h=C5XU@mail.gmail.com>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost01-IP: [82.69.40.219]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: next release of grub2?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,34 +43,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 24 Aug 2010 07:32:44 -0000
+X-List-Received-Date: Tue, 24 Aug 2010 09:11:57 -0000
 
-On Tue, Aug 24, 2010 at 12:08 PM, KESHAV P.R. <skodabenz@gmail.com> wrote:
-> What about bzr experimental branch
-> http://bzr.savannah.gnu.org/r/grub/branches/experimental and
-> grub-extras http://bzr.savannah.gnu.org/r/grub-extras . =A0Will
-> "export GRUB_CONTRIB" still work for grub-extras with the new build
-> system. I particularly want lua and zfs modules (for packaging grub2
-> for efi).
+On Tue, Aug 24, 2010 at 11:55:43AM +0530, KESHAV P.R. wrote:
+> The link for new version
+> http://www.gnu.org/software/grub/manual/grub.html#Obtaining-and-Building-GRUB
+> - ftp://alpha.gnu.org/gnu/grub/grub-1.98-r2613.tar.gz does not exist.
 
+I noticed this when building that version of the manual, but since we
+don't have snapshot tarballs it seems as good a link as any ...
 
-Experimental branch will be updated very soon (by phcoder or me).  I
-don't think export GRUB_CONTRIB works with automake.  I have never
-tried it before and did not bother to test it.  I will try to fix it
-ASAP.
+> In my system I manually compile the bzr version but I cannot do the
+> same for packaging, I need a release version accoding to Archlinux
+> Guidelines.
 
+You're out of luck then, unless you want to roll a tarball manually and
+that would be acceptable.  I'm not sure what the 1.99 plans are at this
+point - Vladimir?
 
-> Is it possible to include btrfs
-> http://lists.gnu.org/archive/html/grub-devel/2010-08/msg00020.html in
-> grub-extras atleast untill the GPL version issues are sorted out.
-> Please include config support for x86_64-efi also. Thank you.
+> The GRUB manual has good info, but only for bios systems. It does not
+> talk about compiling and setting up grub2 for efi, coreboot and other
+> firmwares grub2 supports. Those info are still available only at
+> http://grub.enbug.org . Maybe you guys should move that site to
+> http://www.gnu.org/software/grub .
 
+Please propose changes to the GRUB manual as diffs against
+docs/grub.texi, if there are things you feel need to be included there.
+I've been doing quite a bit of work on it of late, but most of my
+experience is on PC BIOS systems and I need assistance from others to
+document other platforms effectively.
 
-I assume you mean, grub-extras with x86_64-efi platform and yes i will.
+I don't feel that simply moving the wiki pages to a new location would
+be much of an improvement.
 
-
-
-
---=20
-bvk.chaitanya
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
