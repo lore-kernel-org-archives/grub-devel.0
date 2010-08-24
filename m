@@ -1,38 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Onr9a-0002hP-5V
-	for mharc-grub-devel@gnu.org; Tue, 24 Aug 2010 06:54:54 -0400
-Received: from [140.186.70.92] (port=56077 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Onr9X-0002hG-HI
-	for grub-devel@gnu.org; Tue, 24 Aug 2010 06:54:52 -0400
+	id 1OnrAg-00033S-Dw
+	for mharc-grub-devel@gnu.org; Tue, 24 Aug 2010 06:56:02 -0400
+Received: from [140.186.70.92] (port=56327 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OnrAe-00033M-G9
+	for grub-devel@gnu.org; Tue, 24 Aug 2010 06:56:01 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <cjwatson@ubuntu.com>) id 1Onr9W-0004BT-Ae
-	for grub-devel@gnu.org; Tue, 24 Aug 2010 06:54:51 -0400
-Received: from smarthost01.mail.zen.net.uk ([212.23.3.140]:37689)
+	(envelope-from <cjwatson@ubuntu.com>) id 1OnrAc-0004N0-A9
+	for grub-devel@gnu.org; Tue, 24 Aug 2010 06:56:00 -0400
+Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:51619)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <cjwatson@ubuntu.com>) id 1Onr9W-0004BG-5S
-	for grub-devel@gnu.org; Tue, 24 Aug 2010 06:54:50 -0400
+	(envelope-from <cjwatson@ubuntu.com>) id 1OnrAc-0004Mk-5n
+	for grub-devel@gnu.org; Tue, 24 Aug 2010 06:55:58 -0400
 Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost01.mail.zen.net.uk with esmtp (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>) id 1Onr9U-0006Wz-IL
-	for grub-devel@gnu.org; Tue, 24 Aug 2010 10:54:48 +0000
+	by smarthost03.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1OnrAb-0000s9-4w
+	for grub-devel@gnu.org; Tue, 24 Aug 2010 10:55:57 +0000
 Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
 	(Debian)) for grub-devel@gnu.org
-	id 1Onr9T-0007vn-00; Tue, 24 Aug 2010 11:54:47 +0100
-Date: Tue, 24 Aug 2010 11:54:47 +0100
+	id 1OnrAa-0007xJ-00; Tue, 24 Aug 2010 11:55:56 +0100
+Date: Tue, 24 Aug 2010 11:55:56 +0100
 From: Colin Watson <cjwatson@ubuntu.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20100824105447.GY21862@riva.ucam.org>
-References: <AANLkTik3JNoyx=PFgJZyJTWzParZOmF7+TDnAWRn1hRd@mail.gmail.com>
-	<AANLkTinKiF0fjx8S5Wvjz0KLiKW9uwFLpChLXLmL7ui9@mail.gmail.com>
-	<AANLkTikn-inWp0DakoDxasUnHc2Y5tTML0NJFBa6GmT6@mail.gmail.com>
+Message-ID: <20100824105556.GZ21862@riva.ucam.org>
+References: <AANLkTiks-h0psAB2wE4+4YJEAJTH6yNRs++9k8h=C5XU@mail.gmail.com>
+	<20100824091144.GW21862@riva.ucam.org>
+	<AANLkTi=-A18T4Zza7f4iAdEbAUZLm1_7dSarXFcBAbUG@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <AANLkTikn-inWp0DakoDxasUnHc2Y5tTML0NJFBa6GmT6@mail.gmail.com>
+In-Reply-To: <AANLkTi=-A18T4Zza7f4iAdEbAUZLm1_7dSarXFcBAbUG@mail.gmail.com>
 User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Originating-Smarthost01-IP: [82.69.40.219]
+X-Originating-Smarthost03-IP: [82.69.40.219]
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: Automake build system merge into mainline
+Subject: Re: next release of grub2?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,29 +45,14 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 24 Aug 2010 10:54:53 -0000
+X-List-Received-Date: Tue, 24 Aug 2010 10:56:01 -0000
 
-On Tue, Aug 24, 2010 at 03:40:42PM +0530, KESHAV P.R. wrote:
-> On Tue, Aug 24, 2010 at 13:02, BVK Chaitanya <bvk.groups@gmail.com> wrote:
-> > On Tue, Aug 24, 2010 at 12:08 PM, KESHAV P.R. <skodabenz@gmail.com> wrote:
-> >> Is it possible to include btrfs
-> >> http://lists.gnu.org/archive/html/grub-devel/2010-08/msg00020.html in
-> >> grub-extras atleast untill the GPL version issues are sorted out.
-> >> Please include config support for x86_64-efi also. Thank you.
-> >
-> > I assume you mean, grub-extras with x86_64-efi platform and yes i will.
-> 
-> I want btrfs support
-> https://code.launchpad.net/~csurbhi/btrfs-grub2/btrfs-grub2 or
-> grub-devel patches to be integrated into grub-extras for the time
-> being,
+On Tue, Aug 24, 2010 at 03:36:38PM +0530, KESHAV P.R. wrote:
+> IMHO you guys should release monthly snapshot tarballs for use in distros.
 
-You can't just ignore legal issues like that.  We can't do this until
-the legal issues are resolved.
-
-(I'd love to, since Surbhi is a colleague of mine and she's worked hard
-on this, but we would be in breach of various people's licences by doing
-so without permission.)
+More frequent releases would be a smarter thing to do.  Distributions
+should not be using non-blessed snapshots unless they're substantially
+involved in GRUB development and know what they're doing.
 
 -- 
 Colin Watson                                       [cjwatson@ubuntu.com]
