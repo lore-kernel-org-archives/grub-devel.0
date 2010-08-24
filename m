@@ -1,41 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OnuEJ-0002ty-CI
-	for mharc-grub-devel@gnu.org; Tue, 24 Aug 2010 10:11:59 -0400
-Received: from [140.186.70.92] (port=60779 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OnuEG-0002r4-21
-	for grub-devel@gnu.org; Tue, 24 Aug 2010 10:11:57 -0400
+	id 1OnusN-0003hl-3m
+	for mharc-grub-devel@gnu.org; Tue, 24 Aug 2010 10:53:23 -0400
+Received: from [140.186.70.92] (port=50877 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OnusJ-0003fU-HL
+	for grub-devel@gnu.org; Tue, 24 Aug 2010 10:53:20 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <skodabenz@gmail.com>) id 1OnuEE-00072s-P3
-	for grub-devel@gnu.org; Tue, 24 Aug 2010 10:11:55 -0400
-Received: from mail-ww0-f49.google.com ([74.125.82.49]:45178)
+	(envelope-from <cjwatson@ubuntu.com>) id 1OnusI-0004Yk-F4
+	for grub-devel@gnu.org; Tue, 24 Aug 2010 10:53:19 -0400
+Received: from smarthost01.mail.zen.net.uk ([212.23.3.140]:35089)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <skodabenz@gmail.com>) id 1OnuEE-00072c-KO
-	for grub-devel@gnu.org; Tue, 24 Aug 2010 10:11:54 -0400
-Received: by wwc33 with SMTP id 33so1115835wwc.30
-	for <grub-devel@gnu.org>; Tue, 24 Aug 2010 07:11:54 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:mime-version:received:from:date
-	:message-id:subject:to:content-type;
-	bh=vKVDE+Spag4Fh2bXvAVuQc7oR+egZdi7WQfs4KoukPs=;
-	b=LlXmwVl76miYoNRicCyq/pgrj76769hgjbYOC20+UCbr5TRGPs25ZBx5S8lbGHDvJm
-	CSa70YbTyJ5ToWG43z3LrpKhcQs/vTFir6Oo1PvHOXNoaJWZFjl2Kkp176Ids4m+mpFg
-	Z8qeDrObMtw/7hOUuxSAe5nJYtBoR/9gm1u4A=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:from:date:message-id:subject:to:content-type;
-	b=PTH6Q9u4QmSTy/cTGCms5tk8uXFqVlgfKq6WSUG+cwlnOe8MZ0GmFPqUGmOzF1H001
-	bvrupnibVNxBkUygaFrCtyiDWW5DoRoiDLvGK3sjXSr6qqhBZyRgBlkGYy9FkVZB6P5l
-	ARDxFrIHHkMisK2Ym3P5LHC8TL12dHfVznZNI=
-Received: by 10.227.156.202 with SMTP id y10mr6044772wbw.48.1282659113935;
-	Tue, 24 Aug 2010 07:11:53 -0700 (PDT)
+	(envelope-from <cjwatson@ubuntu.com>) id 1OnusI-0004Yb-3Z
+	for grub-devel@gnu.org; Tue, 24 Aug 2010 10:53:18 -0400
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost01.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1OnusF-0000ff-Us
+	for grub-devel@gnu.org; Tue, 24 Aug 2010 14:53:16 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) for grub-devel@gnu.org
+	id 1OnusE-0001I9-00; Tue, 24 Aug 2010 15:53:14 +0100
+Date: Tue, 24 Aug 2010 15:53:14 +0100
+From: Colin Watson <cjwatson@ubuntu.com>
+To: grub-devel@gnu.org
+Message-ID: <20100824145314.GN12396@riva.ucam.org>
 MIME-Version: 1.0
-Received: by 10.227.137.9 with HTTP; Tue, 24 Aug 2010 07:11:33 -0700 (PDT)
-From: "KESHAV P.R." <skodabenz@gmail.com>
-Date: Tue, 24 Aug 2010 19:41:33 +0530
-Message-ID: <AANLkTin=6G8xiibdnUR9XzZH_v7Pv1p5ADKiUK33zL_m@mail.gmail.com>
-To: grub-devel <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Completely disable graphics support in grub2 x86_64-efi
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost01-IP: [82.69.40.219]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: [PATCH] Zero some registers in linux_trampoline
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,82 +41,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 24 Aug 2010 14:11:57 -0000
+X-List-Received-Date: Tue, 24 Aug 2010 14:53:20 -0000
 
-I am getting these errors when grub.efi is started but before the menu
-comes up :-
+linux/Documentation/x86/boot.txt specifies that:
 
+  At entry, the CPU must be in 32-bit protected mode with paging
+  disabled; a GDT must be loaded with the descriptors for selectors
+  __BOOT_CS(0x10) and __BOOT_DS(0x18); both descriptors must be 4G flat
+  segment; __BOOS_CS must have execute/read permission, and __BOOT_DS
+  must have read/write permission; CS must be __BOOT_CS and DS, ES, SS
+  must be __BOOT_DS; interrupt must be disabled; %esi must hold the base
+  address of the struct boot_params; %ebp, %edi and %ebx must be zero.
 
-error: no such device found
-(3 times)
-error: no suitable mode found
-error: no video mode activated
+In the linux_trampoline used in a 64-bit EFI target, we jump to the
+contents of %edi, so that at least is certainly non-compliant with the
+specification above.  I don't know about %ebp and %ebx but it would be
+good to make sure.
 
+How about the following patch?
 
-using this config :-
+2010-08-24  Colin Watson  <cjwatson@ubuntu.com>
 
+	* loader/i386/linux_trampoline.S (cont2): Zero %ebp, %edi, and %ebx
+	before jumping to the kernel, per the Linux 32-bit boot protocol
+	specification.
 
-insmod efi_gop
-insmod efi_uga
-insmod font
+=== modified file 'loader/i386/linux_trampoline.S'
+--- loader/i386/linux_trampoline.S	2009-06-10 21:04:23 +0000
++++ loader/i386/linux_trampoline.S	2010-08-24 14:50:21 +0000
+@@ -93,8 +93,12 @@ cont2:
+ 	.code32
+ 
+ 	mov %ebx, %esi
++	mov %edi, %ecx
++	xor %ebp, %ebp
++	xor %edi, %edi
++	xor %ebx, %ebx
+ 
+-	jmp *%edi
++	jmp *%ecx
+ 
+ 	/* GDT. */
+ 	.p2align 4
 
-if loadfont ${prefix}/unifont.pf2
-then
-   insmod gfxterm
-   set gfxmode="1280x800x32,1024x768x32,800x600x32,640x480x32,1280x800,1024x768,800x600,640x480"
-   set gfxpayload=keep
-   terminal_output gfxterm
-
-   set color_normal=light-blue/black
-   set color_highlight=light-cyan/blue
-
-   insmod png
-   background_image ${prefix}/archlinux.png
-fi
-
-insmod part_gpt
-insmod fat
-insmod ext2
-
-set timeout=5
-set default=0
-
-search --file --set=arch64 --no-floppy /vmlinuz26
-
-set _kernel_flags="nomodeset add_efi_memmap"
-set _rootfstype="ext4"
-
-menuentry "Arch Linux 2.6.35.3-ARCH" {
-linux (${arch64})/vmlinuz26
-root=/dev/disk/by-uuid/0cc6e472-7f98-42ff-b7f3-309b641377ad
-rootfstype=${_rootfstype} ro ${_kernel_flags}
-initrd (${arch64})/kernel26.img
-}
-
-menuentry  "Arch Linux 2.6.35.3-ARCH Fallback" {
-linux (${arch64})/vmlinuz26
-root=/dev/disk/by-uuid/0cc6e472-7f98-42ff-b7f3-309b641377ad
-rootfstype=${_rootfstype} ro ${_kernel_flags}
-initrd (${arch64})/kernel26-fallback.img
-}
-
-
-The menu colors come up properly but no background image is shown.
-While booting no kernel boot messages are displayed.
-
-Without the gfx related lines (config file starting from "insmod part_gpt" ),
-
-(before menu)
-error: no such device found
-(3 times)
-
-(while booting)
-error: no suitable mode found
-Booting however
-
-No menu color change and no kernel boot messages. I am using 64-bit
-UEFI 2.1 firmware (Tianocore EDK1 DUET UEFI64). How do I resolve this?
-I want to see the kernel boot messages and be able to boot into
-terminal (runlevel or init 3), not particular about grub2 menu colors
-or background image. Thanks in advance.
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
