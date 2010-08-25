@@ -1,55 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OoFOn-000267-La
-	for mharc-grub-devel@gnu.org; Wed, 25 Aug 2010 08:48:13 -0400
-Received: from [140.186.70.92] (port=55323 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OoFOk-00023P-8X
-	for grub-devel@gnu.org; Wed, 25 Aug 2010 08:48:11 -0400
+	id 1OoFzd-0005eP-KI
+	for mharc-grub-devel@gnu.org; Wed, 25 Aug 2010 09:26:17 -0400
+Received: from [140.186.70.92] (port=45827 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OoFza-0005dE-3B
+	for grub-devel@gnu.org; Wed, 25 Aug 2010 09:26:15 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1OoFOh-0007wT-95
-	for grub-devel@gnu.org; Wed, 25 Aug 2010 08:48:08 -0400
-Received: from mail-bw0-f41.google.com ([209.85.214.41]:51559)
+	(envelope-from <phcoder@gmail.com>) id 1OoFzY-0005sD-Li
+	for grub-devel@gnu.org; Wed, 25 Aug 2010 09:26:13 -0400
+Received: from mail-bw0-f41.google.com ([209.85.214.41]:61474)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1OoFOh-0007wI-24
-	for grub-devel@gnu.org; Wed, 25 Aug 2010 08:48:07 -0400
-Received: by bwz6 with SMTP id 6so674837bwz.0
-	for <grub-devel@gnu.org>; Wed, 25 Aug 2010 05:48:06 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1OoFzY-0005s4-Fv
+	for grub-devel@gnu.org; Wed, 25 Aug 2010 09:26:12 -0400
+Received: by bwz6 with SMTP id 6so693985bwz.0
+	for <grub-devel@gnu.org>; Wed, 25 Aug 2010 06:26:11 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:x-enigmail-version:content-type;
-	bh=QTn1kd8EUVp32rJhGq8o6WEZG0SOzEhv2xglIF3SEtk=;
-	b=UMr1Pz5aMmO0tKXF9/KZi5NqT0rS4AmcC0sPt6Q25nRQnAi+1G2eZfduroUPboeYW7
-	hONMCdyQZb6efrJZ5zGD9+ulPW7J+MxClMXUvh3CWZ9XGyDgTGJNOy9HBNHzZhZWKwvD
-	POnBXlylucg7VaDbfjweeFNYu5EVcAejGXH2s=
+	:user-agent:mime-version:to:subject:x-enigmail-version:content-type;
+	bh=vMohQXpV7q3eGhd9KGHPWZlWrmbYwddr8Xeruvg5HcY=;
+	b=H3ib7AqV6hHxlytsKHUTEJCVPvVRcmao1jtH7Rdzou5ElzXbEel3Rg2RfXslQNkzaK
+	dWdOI5PJFSkoB6KInivfr3VNZVTRgJtKHhW6T+kS3ZSufG4UsVpX7IstmssAICkO4ama
+	QM0W0gIqSFWHjfiDOv+JUGolzovVMqSwj6VCA=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=el/tVoO8KpuoAY5o+0YMyWfSzEfpuyDZ4RQtenpL0XN+dfhyZ1j/mdIAdXf8qDkGtk
-	nCDATMIG6vdq9cxwoLD8RBCHdgp5KojInoYn6dfBCd1JaPgMhAg5zM2TuAuWkb3UwM4f
-	4jFbrZHEVhs1mpOvMGcjwoI8un89LpYBVaIxo=
-Received: by 10.204.59.2 with SMTP id j2mr5566223bkh.199.1282740486175;
-	Wed, 25 Aug 2010 05:48:06 -0700 (PDT)
+	h=message-id:date:from:user-agent:mime-version:to:subject
+	:x-enigmail-version:content-type;
+	b=iAMQNeGJ3iWyUtJi6Pi9zJQtDHLSBApDzr3eH+uP7dfbxcFryw149iZCyypRlKEJ+5
+	0rIrINVkLdue5YLO6MYnr/w3pvkVKt2TjoL56ECFF8tDHZtkMIZT2hHtTpNAspaq2nn7
+	LHTNzP4IrFxveiA2NoZ3MltjLLgUlJlQhD208=
+Received: by 10.204.69.200 with SMTP id a8mr5897772bkj.36.1282742771480;
+	Wed, 25 Aug 2010 06:26:11 -0700 (PDT)
 Received: from debian.bg45.phnet (gprs31.swisscom-mobile.ch [193.247.250.31])
-	by mx.google.com with ESMTPS id y19sm996655bkw.6.2010.08.25.05.48.04
+	by mx.google.com with ESMTPS id
+	f10sm1020626bkl.17.2010.08.25.06.26.08
 	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Wed, 25 Aug 2010 05:48:05 -0700 (PDT)
-Message-ID: <4C7510F8.80407@gmail.com>
-Date: Wed, 25 Aug 2010 14:47:52 +0200
+	Wed, 25 Aug 2010 06:26:10 -0700 (PDT)
+Message-ID: <4C7519E8.90907@gmail.com>
+Date: Wed, 25 Aug 2010 15:26:00 +0200
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
 	rv:1.9.1.11) Gecko/20100805 Icedove/3.0.6
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-References: <AANLkTikW7coGtgpVr+GeWH3arJ1qkutqPDrXM3OXcMqB@mail.gmail.com>	<4C74ED04.9010803@gmail.com>
-	<AANLkTi=EZSme2g3iO75cVwcZqxpqWZwnjrugYxkvRbxo@mail.gmail.com>
-In-Reply-To: <AANLkTi=EZSme2g3iO75cVwcZqxpqWZwnjrugYxkvRbxo@mail.gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
 X-Enigmail-Version: 1.0.1
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="------------enigA93FE9CF06401759076FC9CA"
+	boundary="------------enigA33689F25B4DEF5D3197A37D"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Fix for echo command on unrecognized options
+Subject: Plans on 1.99 release
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -62,31 +59,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 25 Aug 2010 12:48:11 -0000
+X-List-Received-Date: Wed, 25 Aug 2010 13:26:15 -0000
 
 This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigA93FE9CF06401759076FC9CA
+--------------enigA33689F25B4DEF5D3197A37D
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On 08/25/2010 01:16 PM, BVK Chaitanya wrote:
-> 2010/8/25 Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com=
->:
->  =20
->> This patch parses options manually but still fails to replicate the
->> 'echo' behaviour.
->> 1) echo erere -n outputs "erere -n"
->>    =20
-> That is how echo in BASH seems to perform.  Attached testcase has this
-> case included.
->
->  =20
-Sorry. I misread your code then. What do you think of additional flags
-for extcmd?
->
->
->  =20
+Hello, all. 1.98 was released about half a year ago and it means time is
+to release 1.99 soon. There are few patches around which would be pity
+if they aren't included in 1.99. Like:
+1) RAID-related developpement
+2) Legacy menu.lst parser
+3) Keyboard layouts and related USB improvements
+4) Dynamic menu generation facilities.
+5) XZ parts
+6) Minix parts
+7) NetBSD subpartuition parts
+8) Probably few more that I forgot about right now.
 
+My last exam is on 1st of September after which I'll be able to go
+through the mail backlog and review the patches.
+So the freeze will be on 20th September after which there will be
+extensive testing period and 1.99 will be release once we're
+sufficiently confident that it contains no major bugs.
+The freeze date may be changed to an earlier point in the time if
+patches are accepted faster than expected
 
 --=20
 Regards
@@ -94,7 +92,7 @@ Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
 
---------------enigA93FE9CF06401759076FC9CA
+--------------enigA33689F25B4DEF5D3197A37D
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -103,10 +101,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.10 (GNU/Linux)
 Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-iF4EAREKAAYFAkx1EP4ACgkQNak7dOguQgnJZwD/XxXM1gJ3rXqIrKIj8TVmsxBO
-+oOtzZVI0mmhsY0k3nIA/i5uewzV6/Lrtb97XKQTgR9h4DxqnKBogBCJnjqQfT4n
-=29KO
+iF4EAREKAAYFAkx1GegACgkQNak7dOguQglscQD/WUhzXBTPV6bHv9a0pC4PgJxj
+CUlmaWoJ75GZCn/2y+8A/iahaU+z9t1Z0PYoWZ2waClu7hVCpgnAG7WFjcn9E07M
+=VrT/
 -----END PGP SIGNATURE-----
 
---------------enigA93FE9CF06401759076FC9CA--
+--------------enigA33689F25B4DEF5D3197A37D--
 
