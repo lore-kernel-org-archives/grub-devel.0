@@ -1,54 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OoD0I-0003MR-T8
-	for mharc-grub-devel@gnu.org; Wed, 25 Aug 2010 06:14:46 -0400
-Received: from [140.186.70.92] (port=47900 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OoD0F-0003LR-Op
-	for grub-devel@gnu.org; Wed, 25 Aug 2010 06:14:44 -0400
+	id 1OoD6A-0004fS-1e
+	for mharc-grub-devel@gnu.org; Wed, 25 Aug 2010 06:20:50 -0400
+Received: from [140.186.70.92] (port=57264 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Oo431-0003f3-1I
+	for grub-devel@gnu.org; Tue, 24 Aug 2010 20:40:59 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1OoD0E-0006mH-Il
-	for grub-devel@gnu.org; Wed, 25 Aug 2010 06:14:43 -0400
-Received: from mail-bw0-f41.google.com ([209.85.214.41]:43899)
+	(envelope-from <chris.mason@oracle.com>) id 1Oo42y-0004sS-MY
+	for grub-devel@gnu.org; Tue, 24 Aug 2010 20:40:58 -0400
+Received: from rcsinet10.oracle.com ([148.87.113.121]:47147)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1OoD0E-0006kQ-EJ
-	for grub-devel@gnu.org; Wed, 25 Aug 2010 06:14:42 -0400
-Received: by bwz6 with SMTP id 6so578362bwz.0
-	for <grub-devel@gnu.org>; Wed, 25 Aug 2010 03:14:41 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:x-enigmail-version:content-type;
-	bh=l1eUX8+o4ikXYjx1lizOYXB9R8A+J8SjJRppC1ifyng=;
-	b=QjGbO3ftTiNDOqqTfGymUVaYnfdmo0t9YQS8tYnFyQfpAWMUmmUtoaaEzMdT2zhTUM
-	OW9/gdRg1sH6MnI5KRxLCnr1MrA+3p/ZM/v8myJi7QzThnjSBIWYyprop9/1thlNNozs
-	MjF/8wJoGGcCikh0HetOnTHCU0rtcV/Y3RbDE=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=hkNLo3U5QT/BfKlSny7Y6hnyQvdpUYdVMLtMBa95Aw8+MKf+QV34XxC9kR/JcBbdaW
-	aoL0dDrHUPbgLmSvg/GcxhrvptUeAOFd+cfKbSs0CEDUM56soLfu43CkYmAKCev97qlI
-	uZ5wUD3NNZ5U6d+a2QSgn0PxYc8UXJyLW5NTU=
-Received: by 10.204.51.77 with SMTP id c13mr5716180bkg.98.1282731281245;
-	Wed, 25 Aug 2010 03:14:41 -0700 (PDT)
-Received: from debian.bg45.phnet (gprs41.swisscom-mobile.ch [193.247.250.41])
-	by mx.google.com with ESMTPS id x19sm887269bkv.9.2010.08.25.03.14.39
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Wed, 25 Aug 2010 03:14:40 -0700 (PDT)
-Message-ID: <4C74ED04.9010803@gmail.com>
-Date: Wed, 25 Aug 2010 12:14:28 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	(envelope-from <chris.mason@oracle.com>) id 1Oo42y-0004s4-Gx
+	for grub-devel@gnu.org; Tue, 24 Aug 2010 20:40:56 -0400
+Received: from rcsinet13.oracle.com (rcsinet13.oracle.com [148.87.113.125])
+	by rcsinet10.oracle.com (Switch-3.4.2/Switch-3.4.2) with ESMTP id
+	o7P0eoSp027742
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
+	Wed, 25 Aug 2010 00:40:52 GMT
+Received: from acsmt353.oracle.com (acsmt353.oracle.com [141.146.40.153])
+	by rcsinet13.oracle.com (Switch-3.4.2/Switch-3.4.1) with ESMTP id
+	o7P0eoML008184; Wed, 25 Aug 2010 00:40:50 GMT
+Received: from abhmt005.oracle.com by acsmt353.oracle.com
+	with ESMTP id 528160901282696790; Tue, 24 Aug 2010 17:39:50 -0700
+Received: from localhost (/66.66.148.185)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Tue, 24 Aug 2010 17:39:50 -0700
+Date: Tue, 24 Aug 2010 20:39:49 -0400
+From: Chris Mason <chris.mason@oracle.com>
+To: "Vladimir =?utf-8?Q?'=CF=86-coder=2Fphcoder'?= Serbinenko"
 	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.1.11) Gecko/20100805 Icedove/3.0.6
+Message-ID: <20100825003948.GW14190@think>
+References: <4C73F2F5.1020409@gmail.com>
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-References: <AANLkTikW7coGtgpVr+GeWH3arJ1qkutqPDrXM3OXcMqB@mail.gmail.com>
-In-Reply-To: <AANLkTikW7coGtgpVr+GeWH3arJ1qkutqPDrXM3OXcMqB@mail.gmail.com>
-X-Enigmail-Version: 1.0.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig626100323B6285C3DC387468"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Fix for echo command on unrecognized options
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <4C73F2F5.1020409@gmail.com>
+User-Agent: Mutt/1.5.20 (2009-06-14)
+Content-Transfer-Encoding: quoted-printable
+X-MIME-Autoconverted: from 8bit to quoted-printable by rcsinet10.oracle.com id
+	o7P0eoSp027742
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-Mailman-Approved-At: Wed, 25 Aug 2010 06:20:47 -0400
+Cc: The development of GRUB 2 <grub-devel@gnu.org>
+Subject: Re: BTRFS and grub-extras legal position
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,76 +54,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 25 Aug 2010 10:14:45 -0000
+X-List-Received-Date: Wed, 25 Aug 2010 00:41:00 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig626100323B6285C3DC387468
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+On Tue, Aug 24, 2010 at 06:27:33PM +0200, Vladimir '=CF=86-coder/phcoder'=
+ Serbinenko wrote:
+> Hello, all. It seems that recently there are different rumors and
+> misunderstandings about btrfs support. This mail is to make the things
+> clear.
+> 1) Technical work is done. I haven't reviewed any patches to avoid bein=
+g
+> tainted.
+> 2) Every patch submitted till now uses Oracle's copyrighted work
+> released only under GPLv2 which is incompatible with GRUB
+> 3) license incompatible works aren't ok for either grub or grub-extras.=
+ Why?
+> There are 3 kind of works:
+> a) Freely redistribuable. Guaranteed. Protected.
+>    A code for which copyright assignment was signed and which if
+> improperly used can be protected by FSF.
+> b) Freely redistribuable. Guaranteed.
+>    A code for which copyright disclaimers were signed which makes for
+> copyright holder impossible to sue users.
+> c) Freely redistribuable.
+>    No disclaimers were signed but the will of author to release to
+> public usage was sufficiently clear.
+> d) Not redistribuable
+>    Distribution of such code will be a plain copyright infrigement
+>=20
+> For GNU GRUB code under a and b is ok. Occasionaly code of type c is
+> permitted on case-by-case basis (e.g. lzma).
+> grub-extras has a less strict copyright policy. For grub-extras code
+> under a, b and c is ok. In practice it holds only code under c since
+> code under a and b is in GRUB proper.
+> Code under d isn't ok for either project. Neither GNU GRUB nor
+> grub-extras is a place for "warez".
 
-On 08/25/2010 06:35 AM, BVK Chaitanya wrote:
-> Hi,
->
->
-> Attached patch fixes echo command behavior for unrecognized options.
-> On BASH echo command passes all unrecognized options to the output,
-> this patch makes GRUB version to behave similarly.  This bug has been
-> reported by Yves Blusseau (JrCs).
->
->  =20
-This patch parses options manually but still fails to replicate the
-'echo' behaviour.
-1) echo erere -n outputs "erere -n"
-2) We can still use extcmd, it just needs minor modifications to accept
-flags GRUB_COMMAND_FLAG_ACCEPT_DASHARG (put -x and --xyz into args[])
-and GRUB_COMMAND_FLAG_BSD_STYLE  (options precede arguments). As an
-advantage the options are still listed in help and it may be useful for
-other things as well (e.g. pending nounzip patch)
-> --- ChangeLog	2010-08-23 17:56:24 +0000
-> +++ ChangeLog	2010-08-25 04:19:18 +0000
-> @@ -1,3 +1,14 @@
-> +2010-08-25  BVK Chaitanya  <bvk.groups@gmail.com>
-> +
-> +	Fix echo command output for unrecognized options (bug reported by
-> +	Yves Blusseau)
-> +
-> +	* tests/grub_cmd_echo.in: New testcase.
-> +	* Makefile.util.def: Rules for new testcase.
-> +
-> +	* grub-core/commands/echo.c: Use custom option parsing instead of
-> +	extcmd framework.
-> +
->
->
->  =20
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->  =20
+The btrfs grub2 patches were submitted with annotations for where the
+code came from.  I need to verify each of the annotations fits oracle
+copyrighted code, and where required get permission to license under
+gplv2 or later.
 
+I really want to do this and appreciate the time grub2 developers have
+spent on btrfs.  I'll get it done.
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+-chris
 
-
-
---------------enig626100323B6285C3DC387468
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iF4EAREKAAYFAkx07QQACgkQNak7dOguQgmPuAD8CbHdWCROfGiHPO6aKi5Lki3C
-bbiMsZaFjKzVoYuPOWMBAIDQV9tjVUfPbDabtKykGZYybIlNxMmRQC8wfdJPBsp1
-=t+YS
------END PGP SIGNATURE-----
-
---------------enig626100323B6285C3DC387468--
 
