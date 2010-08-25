@@ -1,41 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Oo7hn-0002ZD-45
-	for mharc-grub-devel@gnu.org; Wed, 25 Aug 2010 00:35:19 -0400
-Received: from [140.186.70.92] (port=44667 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Oo7hj-0002Yx-Bs
-	for grub-devel@gnu.org; Wed, 25 Aug 2010 00:35:16 -0400
+	id 1Oo9j4-0000h8-PN
+	for mharc-grub-devel@gnu.org; Wed, 25 Aug 2010 02:44:46 -0400
+Received: from [140.186.70.92] (port=48360 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Oo9j0-0000gT-PY
+	for grub-devel@gnu.org; Wed, 25 Aug 2010 02:44:44 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <bvk.groups@gmail.com>) id 1Oo7hh-0001Dj-Na
-	for grub-devel@gnu.org; Wed, 25 Aug 2010 00:35:15 -0400
-Received: from mail-ey0-f169.google.com ([209.85.215.169]:39461)
+	(envelope-from <skodabenz@gmail.com>) id 1Oo9iz-0006V4-3M
+	for grub-devel@gnu.org; Wed, 25 Aug 2010 02:44:42 -0400
+Received: from mail-wy0-f169.google.com ([74.125.82.169]:48882)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <bvk.groups@gmail.com>) id 1Oo7hh-0001DK-BB
-	for grub-devel@gnu.org; Wed, 25 Aug 2010 00:35:13 -0400
-Received: by eyg7 with SMTP id 7so52850eyg.0
-	for <grub-devel@gnu.org>; Tue, 24 Aug 2010 21:35:11 -0700 (PDT)
+	(envelope-from <skodabenz@gmail.com>) id 1Oo9iy-0006Uq-VO
+	for grub-devel@gnu.org; Wed, 25 Aug 2010 02:44:41 -0400
+Received: by wyb36 with SMTP id 36so336352wyb.0
+	for <grub-devel@gnu.org>; Tue, 24 Aug 2010 23:44:39 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:received:date:message-id
-	:subject:from:to:content-type;
-	bh=n/SAS21gfc+3BO9HOMBb1KiyBTM3sYYBdweNAwNeJzc=;
-	b=TjVty68Y924jCqB/LLPA/HUxVNQvZ4paplipC2UO9Wpi+ChcQh4jicAHbqWbHXkA3I
-	NV98kkDT6gaLDOcqj2V+k88fPwNMoXDA1k6ImN45+XxY6hfZHIOnRteryPeVhWWenIi2
-	UnRPSclnNHHdQhDdjL/9OUnqevMXczQ77nD8w=
+	h=domainkey-signature:received:mime-version:received:in-reply-to
+	:references:from:date:message-id:subject:to:content-type
+	:content-transfer-encoding;
+	bh=U3aqN1VUqu0mPN65FsMN5WHSwligI8Uv6tJrBliqW38=;
+	b=OKZjmjQ8CjfoFAz76JxbBLvJQZHgatetpuchW+EwbgCQXMzx1qSU7ZQ014iW7KydGl
+	JI9s4O3ak/7ZqAKYpdE5wNyDbjRz24sul+r07dEapusCkYYtZVuRQNRtdRS2eZSdEfeX
+	t/9GlpRfi8v2G4YHdp+qEoSNXJyQG7Hyhacxs=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:date:message-id:subject:from:to:content-type;
-	b=GC9BKmj78utT8YSfeX1n/9ZzjTYdrW/DZsa8hIhzeT99CoonIdoWwfFZLUDd4U1ZYy
-	3F1L3ipHmagtQ/icqN7DlKZEfJfdv/KHtNrY7KXySohPSYNTBib7qkdSoFGtiFiolAa+
-	YfZGNKy8yZbP8YnDs0ytYAGO37aD2VF+TefLI=
+	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
+	:content-type:content-transfer-encoding;
+	b=fuVZgoYK5mCMeFIWpbySo+larcNaLFb7vv/z/rD14Owt8Toir4XBwo6b2G+oXAjiIo
+	wC0tsWYvp2pxkkvAWaLzEgrZtfD04Dd58dnhZSthbwW+Op89sgNgsP2Sr5xlcWGvcyXJ
+	Vzla8JGzakG9SkLvynFB0zpM2cuVIV4o6IJs4=
+Received: by 10.227.129.149 with SMTP id o21mr6926415wbs.176.1282718679171;
+	Tue, 24 Aug 2010 23:44:39 -0700 (PDT)
 MIME-Version: 1.0
-Received: by 10.213.52.5 with SMTP id f5mr6162618ebg.35.1282710911720; Tue, 24
-	Aug 2010 21:35:11 -0700 (PDT)
-Received: by 10.14.119.144 with HTTP; Tue, 24 Aug 2010 21:35:11 -0700 (PDT)
-Date: Wed, 25 Aug 2010 10:05:11 +0530
-Message-ID: <AANLkTikW7coGtgpVr+GeWH3arJ1qkutqPDrXM3OXcMqB@mail.gmail.com>
-From: BVK Chaitanya <bvk.groups@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary=00c09f955c943e1e47048e9e68d7
+Received: by 10.227.137.9 with HTTP; Tue, 24 Aug 2010 23:44:19 -0700 (PDT)
+In-Reply-To: <4C747249.4080205@gmail.com>
+References: <AANLkTin=6G8xiibdnUR9XzZH_v7Pv1p5ADKiUK33zL_m@mail.gmail.com>
+	<4C747249.4080205@gmail.com>
+From: "KESHAV P.R." <skodabenz@gmail.com>
+Date: Wed, 25 Aug 2010 12:14:19 +0530
+Message-ID: <AANLkTi=ojV6b2ed6_CGvHaCbQrkaz9DR2Kc=J38Wgbzc@mail.gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: [PATCH] Fix for echo command on unrecognized options
+Subject: Re: Completely disable graphics support in grub2 x86_64-efi
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,173 +54,127 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 25 Aug 2010 04:35:16 -0000
+X-List-Received-Date: Wed, 25 Aug 2010 06:44:44 -0000
 
---00c09f955c943e1e47048e9e68d7
-Content-Type: text/plain; charset=ISO-8859-1
+2010/8/25 Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com>:
+> On 08/24/2010 04:11 PM, KESHAV P.R. wrote:
+>> I am getting these errors when grub.efi is started but before the menu
+>> comes up :-
+>>
+>>
+>> error: no such device found
+>> (3 times)
+>> error: no suitable mode found
+>> error: no video mode activated
+>>
+>>
+>> using this config :-
+>>
+>>
+>> insmod efi_gop
+>> insmod efi_uga
+>> insmod font
+>>
+>>
+> Did you try keeping just efi_uga? This is what was previously hardcoded
 
-Hi,
+efi_uga has no effect. efi_gop shows proper menu colors but no
+background image and no kernel boot messages while booting.
 
+>> if loadfont ${prefix}/unifont.pf2
+>> then
+>> =C2=A0 =C2=A0insmod gfxterm
+>> =C2=A0 =C2=A0set gfxmode=3D"1280x800x32,1024x768x32,800x600x32,640x480x3=
+2,1280x800,1024x768,800x600,640x480"
+>>
+> Have you tried gfxmode=3D"auto" ?
 
-Attached patch fixes echo command behavior for unrecognized options.
-On BASH echo command passes all unrecognized options to the output,
-this patch makes GRUB version to behave similarly.  This bug has been
-reported by Yves Blusseau (JrCs).
+no video mode activated error still comes. No change.
 
+I talked to Tianocore guys about this and they told me that EDK1 DUET
+(based on UEFI 2.1) does not include BiosVideo support. EDK2 DuetPkg
+supports it and I tested DuetPkg X64 (UEFI 2.3) and the background
+image came up properly and the kernel boot messages were displayed.
+For people who are using old UEIF firmware (based on EDK1) are out of
+luck. How come the bzr main trunk's grub.efi shows boot messages even
+with the old firmware?
 
---- ChangeLog	2010-08-23 17:56:24 +0000
-+++ ChangeLog	2010-08-25 04:19:18 +0000
-@@ -1,3 +1,14 @@
-+2010-08-25  BVK Chaitanya  <bvk.groups@gmail.com>
-+
-+	Fix echo command output for unrecognized options (bug reported by
-+	Yves Blusseau)
-+
-+	* tests/grub_cmd_echo.in: New testcase.
-+	* Makefile.util.def: Rules for new testcase.
-+
-+	* grub-core/commands/echo.c: Use custom option parsing instead of
-+	extcmd framework.
-+
-
-
--- 
-bvk.chaitanya
-
---00c09f955c943e1e47048e9e68d7
-Content-Type: text/x-diff; charset=US-ASCII; name="echo-fix.patch"
-Content-Disposition: attachment; filename="echo-fix.patch"
-Content-Transfer-Encoding: base64
-X-Attachment-Id: f_gd9oogfd0
-
-IyBCYXphYXIgbWVyZ2UgZGlyZWN0aXZlIGZvcm1hdCAyIChCYXphYXIgMC45MCkKIyByZXZpc2lv
-bl9pZDogYnZrQGRib29rLTIwMTAwODI1MDQxOTE4LW1idXZidG11MDAwbjRtOW4KIyB0YXJnZXRf
-YnJhbmNoOiAuLi9tYWlubGluZS8KIyB0ZXN0YW1lbnRfc2hhMTogOTZiODBjMTY2ZDFjZWM5YzZi
-OGI5ZjEzMGZhZDNjOWIzZTU2MjgyNwojIHRpbWVzdGFtcDogMjAxMC0wOC0yNSAwOTo1NDowMCAr
-MDUzMAojIGJhc2VfcmV2aXNpb25faWQ6IGJ2a0BkYm9vay0yMDEwMDgyMzE3NTYyNC16NnVqNGg0
-eWp1eWl0MjlsCiMgCiMgQmVnaW4gcGF0Y2gKPT09IG1vZGlmaWVkIGZpbGUgJ0NoYW5nZUxvZycK
-LS0tIENoYW5nZUxvZwkyMDEwLTA4LTIzIDE3OjU2OjI0ICswMDAwCisrKyBDaGFuZ2VMb2cJMjAx
-MC0wOC0yNSAwNDoxOToxOCArMDAwMApAQCAtMSwzICsxLDE0IEBACisyMDEwLTA4LTI1ICBCVksg
-Q2hhaXRhbnlhICA8YnZrLmdyb3Vwc0BnbWFpbC5jb20+CisKKwlGaXggZWNobyBjb21tYW5kIG91
-dHB1dCBmb3IgdW5yZWNvZ25pemVkIG9wdGlvbnMgKGJ1ZyByZXBvcnRlZCBieQorCVl2ZXMgQmx1
-c3NlYXUpCisKKwkqIHRlc3RzL2dydWJfY21kX2VjaG8uaW46IE5ldyB0ZXN0Y2FzZS4KKwkqIE1h
-a2VmaWxlLnV0aWwuZGVmOiBSdWxlcyBmb3IgbmV3IHRlc3RjYXNlLgorCisJKiBncnViLWNvcmUv
-Y29tbWFuZHMvZWNoby5jOiBVc2UgY3VzdG9tIG9wdGlvbiBwYXJzaW5nIGluc3RlYWQgb2YKKwll
-eHRjbWQgZnJhbWV3b3JrLgorCiAyMDEwLTA4LTIzICBCVksgQ2hhaXRhbnlhICA8YnZrLmdyb3Vw
-c0BnbWFpbC5jb20+CiAKIAlOZXcgQXV0b21ha2UgYmFzZWQgYnVpbGQgc3lzdGVtIGZvciBHUlVC
-LgoKPT09IG1vZGlmaWVkIGZpbGUgJ01ha2VmaWxlLnV0aWwuZGVmJwotLS0gTWFrZWZpbGUudXRp
-bC5kZWYJMjAxMC0wOC0yMyAxNTo1MzozOSArMDAwMAorKysgTWFrZWZpbGUudXRpbC5kZWYJMjAx
-MC0wOC0yNSAwNDoxOToxOCArMDAwMApAQCAtNDk2LDYgKzQ5NiwxMiBAQAogICBjb21tb24gPSB0
-ZXN0cy9ncnViX3NjcmlwdF9zaGlmdC5pbjsKIH07CiAKK3NjcmlwdCA9IHsKKyAgdGVzdGNhc2U7
-CisgIG5hbWUgPSBncnViX2NtZF9lY2hvOworICBjb21tb24gPSB0ZXN0cy9ncnViX2NtZF9lY2hv
-LmluOworfTsKKwogcHJvZ3JhbSA9IHsKICAgdGVzdGNhc2U7CiAgIG5hbWUgPSBleGFtcGxlX3Vu
-aXRfdGVzdDsKCj09PSBtb2RpZmllZCBmaWxlICdncnViLWNvcmUvY29tbWFuZHMvZWNoby5jJwot
-LS0gZ3J1Yi1jb3JlL2NvbW1hbmRzL2VjaG8uYwkyMDEwLTAxLTAzIDE4OjI0OjIyICswMDAwCisr
-KyBncnViLWNvcmUvY29tbWFuZHMvZWNoby5jCTIwMTAtMDgtMjUgMDQ6MTk6MTggKzAwMDAKQEAg
-LTE5LDM2ICsxOSwzOSBAQAogCiAjaW5jbHVkZSA8Z3J1Yi9kbC5oPgogI2luY2x1ZGUgPGdydWIv
-bWlzYy5oPgotI2luY2x1ZGUgPGdydWIvZXh0Y21kLmg+CisjaW5jbHVkZSA8Z3J1Yi9jb21tYW5k
-Lmg+CiAjaW5jbHVkZSA8Z3J1Yi9pMThuLmg+CiAKLXN0YXRpYyBjb25zdCBzdHJ1Y3QgZ3J1Yl9h
-cmdfb3B0aW9uIG9wdGlvbnNbXSA9Ci0gIHsKLSAgICB7MCwgJ24nLCAwLCBOXygiRG8gbm90IG91
-dHB1dCB0aGUgdHJhaWxpbmcgbmV3bGluZS4iKSwgMCwgMH0sCi0gICAgezAsICdlJywgMCwgTl8o
-IkVuYWJsZSBpbnRlcnByZXRhdGlvbiBvZiBiYWNrc2xhc2ggZXNjYXBlcy4iKSwgMCwgMH0sCi0g
-ICAgezAsIDAsIDAsIDAsIDAsIDB9Ci0gIH07Ci0KIHN0YXRpYyBncnViX2Vycl90Ci1ncnViX2Nt
-ZF9lY2hvIChncnViX2V4dGNtZF90IGNtZCwgaW50IGFyZ2MsIGNoYXIgKiphcmdzKQorZ3J1Yl9j
-bWRfZWNobyAoZ3J1Yl9jb21tYW5kX3QgY21kIF9fYXR0cmlidXRlX18gKCh1bnVzZWQpKSwKKwkg
-ICAgICAgaW50IGFyZ2MsIGNoYXIgKiphcmdzKQogewotICBzdHJ1Y3QgZ3J1Yl9hcmdfbGlzdCAq
-c3RhdGUgPSBjbWQtPnN0YXRlOworICBpbnQgaTsKKyAgaW50IGVzY2FwZSA9IDA7CiAgIGludCBu
-ZXdsaW5lID0gMTsKLSAgaW50IGk7Ci0KLSAgLyogQ2hlY2sgaWYgYC1uJyB3YXMgdXNlZC4gICov
-Ci0gIGlmIChzdGF0ZVswXS5zZXQpCi0gICAgbmV3bGluZSA9IDA7CisgIGludCBwYXJzZW9wdCA9
-IDE7CiAKICAgZm9yIChpID0gMDsgaSA8IGFyZ2M7IGkrKykKICAgICB7CiAgICAgICBjaGFyICph
-cmcgPSAqYXJnczsKICAgICAgIGFyZ3MrKzsKIAorICAgICAgaWYgKHBhcnNlb3B0ICYmIGdydWJf
-c3RyY21wIChhcmcsICItbiIpID09IDApCisJeworCSAgbmV3bGluZSA9IDA7CisJICBjb250aW51
-ZTsKKwl9CisgICAgICBlbHNlIGlmIChwYXJzZW9wdCAmJiBncnViX3N0cmNtcCAoYXJnLCAiLWUi
-KSA9PSAwKQorCXsKKwkgIGVzY2FwZSA9IDE7CisJICBjb250aW51ZTsKKwl9CisKKyAgICAgIHBh
-cnNlb3B0ID0gMDsKICAgICAgIHdoaWxlICgqYXJnKQogCXsKIAkgIC8qIEluIGNhc2UgYC1lJyBp
-cyB1c2VkLCBwYXJzZSBiYWNrc2xhc2hlcy4gICovCi0JICBpZiAoKmFyZyA9PSAnXFwnICYmIHN0
-YXRlWzFdLnNldCkKKwkgIGlmICgqYXJnID09ICdcXCcgJiYgZXNjYXBlKQogCSAgICB7CiAJICAg
-ICAgYXJnKys7CiAJICAgICAgaWYgKCphcmcgPT0gJ1wwJykKQEAgLTEwOSwxNiArMTEyLDE1IEBA
-CiAgIHJldHVybiAwOwogfQogCi1zdGF0aWMgZ3J1Yl9leHRjbWRfdCBjbWQ7CitzdGF0aWMgZ3J1
-Yl9jb21tYW5kX3QgY21kOwogDAogR1JVQl9NT0RfSU5JVChlY2hvKQogewotICBjbWQgPSBncnVi
-X3JlZ2lzdGVyX2V4dGNtZCAoImVjaG8iLCBncnViX2NtZF9lY2hvLCBHUlVCX0NPTU1BTkRfRkxB
-R19CT1RILAotCQkJICAgICAgTl8oIlstZXwtbl0gU1RSSU5HIiksIE5fKCJEaXNwbGF5IGEgbGlu
-ZSBvZiB0ZXh0LiIpLAotCQkJICAgICAgb3B0aW9ucyk7CisgIGNtZCA9IGdydWJfcmVnaXN0ZXJf
-Y29tbWFuZCAoImVjaG8iLCBncnViX2NtZF9lY2hvLCBOXygiWy1lfC1uXSBTVFJJTkciKSwKKwkJ
-CSAgICAgICBOXygiRGlzcGxheSBhIGxpbmUgb2YgdGV4dC4iKSk7CiB9CiAKIEdSVUJfTU9EX0ZJ
-TkkoZWNobykKIHsKLSAgZ3J1Yl91bnJlZ2lzdGVyX2V4dGNtZCAoY21kKTsKKyAgZ3J1Yl91bnJl
-Z2lzdGVyX2NvbW1hbmQgKGNtZCk7CiB9Cgo9PT0gYWRkZWQgZmlsZSAndGVzdHMvZ3J1Yl9jbWRf
-ZWNoby5pbicKLS0tIHRlc3RzL2dydWJfY21kX2VjaG8uaW4JMTk3MC0wMS0wMSAwMDowMDowMCAr
-MDAwMAorKysgdGVzdHMvZ3J1Yl9jbWRfZWNoby5pbgkyMDEwLTA4LTI1IDA0OjE5OjE4ICswMDAw
-CkBAIC0wLDAgKzEsMzMgQEAKKyMhIEBidWlsZGRpckAvZ3J1Yi1zaGVsbC10ZXN0ZXIKKyMKKyMg
-Q29weXJpZ2h0IChDKSAyMDEwICBGcmVlIFNvZnR3YXJlIEZvdW5kYXRpb24sIEluYy4KKyMKKyMg
-R1JVQiBpcyBmcmVlIHNvZnR3YXJlOiB5b3UgY2FuIHJlZGlzdHJpYnV0ZSBpdCBhbmQvb3IgbW9k
-aWZ5CisjIGl0IHVuZGVyIHRoZSB0ZXJtcyBvZiB0aGUgR05VIEdlbmVyYWwgUHVibGljIExpY2Vu
-c2UgYXMgcHVibGlzaGVkIGJ5CisjIHRoZSBGcmVlIFNvZnR3YXJlIEZvdW5kYXRpb24sIGVpdGhl
-ciB2ZXJzaW9uIDMgb2YgdGhlIExpY2Vuc2UsIG9yCisjIChhdCB5b3VyIG9wdGlvbikgYW55IGxh
-dGVyIHZlcnNpb24uCisjCisjIEdSVUIgaXMgZGlzdHJpYnV0ZWQgaW4gdGhlIGhvcGUgdGhhdCBp
-dCB3aWxsIGJlIHVzZWZ1bCwKKyMgYnV0IFdJVEhPVVQgQU5ZIFdBUlJBTlRZOyB3aXRob3V0IGV2
-ZW4gdGhlIGltcGxpZWQgd2FycmFudHkgb2YKKyMgTUVSQ0hBTlRBQklMSVRZIG9yIEZJVE5FU1Mg
-Rk9SIEEgUEFSVElDVUxBUiBQVVJQT1NFLiAgU2VlIHRoZQorIyBHTlUgR2VuZXJhbCBQdWJsaWMg
-TGljZW5zZSBmb3IgbW9yZSBkZXRhaWxzLgorIworIyBZb3Ugc2hvdWxkIGhhdmUgcmVjZWl2ZWQg
-YSBjb3B5IG9mIHRoZSBHTlUgR2VuZXJhbCBQdWJsaWMgTGljZW5zZQorIyBhbG9uZyB3aXRoIEdS
-VUIuICBJZiBub3QsIHNlZSA8aHR0cDovL3d3dy5nbnUub3JnL2xpY2Vuc2VzLz4uCisKK2VjaG8K
-K2VjaG8gLW4KKworZWNobyBmb28KK2VjaG8gZm9vICAgYmFyCisKK2VjaG8gLW4gZm9vCisKK2Vj
-aG8gLWUgImZvb1xuYmFyIgorCitlY2hvIC1uIC1lICJmb29cbmJhciIKKworZWNobyBmb28gLW4K
-K2VjaG8gZm9vIC1uIC1lCisKK2VjaG8gLS0tLS0tLQoKIyBCZWdpbiBidW5kbGUKSXlCQ1lYcGhZ
-WElnY21WMmFYTnBiMjRnWW5WdVpHeGxJSFkwQ2lNS1FscG9PVEZCV1NaVFdiK3cxSk1BQkZEZmdC
-Z3dlZmYvLzMvdgozNjYvLy8vK1lBazl1N3RybjNaNTYzbTJkbU9NNzFlZXV0MWxhRzdjN3JxQVNV
-Z2FSbzFQVTJScW5qVFRKVDFHbnFhZW9QS1BFMU5xCllub1FaR25xQUNVUk5HaGtFOUV5aE1ucVpB
-MFlRRFFBQUdtZ1pOUFVFb1JrRkNUeU5OTlJrd25wTnFBMDBBZW9hQUFBQm9DUklUVWEKYUdRcFA5
-RWp5Q1pUMEJOcUJrQm94RFpRMEdFME9NbVRSb0RScGlNalF4REFtalRFR0kwR0VBQmdra0ppQUUw
-UjZDcCtpUFJNcCtoSQp5TlBTTnFOQVpOQUFhSnJReWxCZ0dnN2g4TmoxVVh2OU9zcVVqbWlYeDA3
-K08ycXNUeVFwUkk1bzh3L3F0aDhwOHYwOWthTlJjdGkyCnpLeGpKVXdSZG1La2xaamlkYXBFaExG
-c3U3aUUxRURZVkZYWTRaNkdhbWFvK2pORnBMaHJRbEU3U3BKOW5iU1Q2d2tlKzNibkd0R3AKakdB
-eGtwTVY4RE44dXpDOTRGSENDNU0wcGRvWTJqbERzWGFHbTAySnNOQlJyK1VHTlBIeVR3bm5hY29O
-N2g5NlcvY2NoYmNFVFcxRgpiQmhWcFZaRWF0NVNxK0NISFU0T2p2YllZMVl5OUc3M2NaNStyZlp3
-N2pGUnZqSUdKNWQvWW5zdEtnZzB2ZTdaeGVDZDc3TmdkK3Q2CkxPY2pTMmxwVzcwUDFyUFE2akp1
-V00vTlNrYW1nTjJ3TldkZnpqeFBtdzliT3NTeWlFR3NHbXBxZXdtbFBIUnVGSEFER2NOYzlLMzgK
-UE8rYzBiVEcxaEhPbXRsN2tLZGh4MGwyV25ROENjd2FsWlpZbzVTMXRuazNHMTFVSEIzT0xrTzZE
-VjM3OE83dEkxUUNGTXQyVkhmNwpPbldaQVVONjJUTUF6RHhnOUtBOGlkWEJtd1loUVNGV1NQVjEx
-a2RiaG5IUGVyVnJLK2Vta3NYYVhJby9IMHBDWEc1VnE0TUt4bzV1CjRjYUVSUVRTODFLYzhDS1hj
-K2plcmx2SVFCSG9QMThtKzRzc3ozd3pKZSszWXk4WDJsbFpwQ0pRTDM0YnJrT3ZhZDdNS2I5bEFq
-WkUKVDY0ZzVJemV2ZngrUzVIR3lHbDZHdDdGRW9wRURrUmdDa2tqZVdJcVk3UVZDYUJRUW9tUXlS
-a1NWa3hVNTRwQ0lES1R4akllaWdqcApnVExxTjRvV0pEUlVZRXpITWhiRWFZVldsbGFLem5kUFRT
-cWNqbmdCUWNWU1U0UkVjREgwMU5oaWd3M1JYVHNLVlNweVZSenA3VjBvClRJUGVYVW1Jbnd0dG1L
-NERXNnFmOFhFZzlNanZ2QlFoU0MxUmNKdEplRVlWa2QyOGh1cHBHYWJHYjlwQVoycEZIb2NraU91
-dlVSVmUKM2JWTkZxTnhLb05GRTdKdkVzcXhlVDBIQXhwZWlpcnFPa0xaZ1kxek9wV1VZV0lqS1hr
-M1NjcDBNaWlaaUtiY3NUY0pyeDZFY1I3VApBdUlKWmdYRlF4anV6ZkdxL0dORUFyTVdGSjlSTTJz
-QzNveTBaU2tZUmxjWVhrdGRzQ3FoNW1YNE01SjBDeklZWTRIdkJnVWV3S3FyClN1YjZyaDFBazJR
-OTB5RWcyUkw2eE5IZEMxUjZDbHlodGRJakl1Rmx1eXhLc2xjTnVXRlpqSEVzMlZrVGxXUStZUnB4
-YkRyd21IRXgKdElhdzA0U1ZrRERRZ3VoVXZ5c0NraG50cFFTdUVjVlRsY3hUaWRoREFiaEd4cXE5
-UVZwUkNHSmc0VVdFbndub3prNXJpMHZJa3pBWQpxaVpHcUdpN0tSckt4emlaVk9yQWlQQXl5azJO
-Q0g1SXRCVjVhL0pGVHNHY09zc0tiWGxSWmdjcGVOb0tUWE1QV0MzYjVhN1lSbllHCnByMG40UHdN
-RzU0d2ljQ2RqbWpJbFpWMHBhZG1IMEU2UHY5NnVyODlwM2dZL3ZVSU8vWVd0dHN1SXlCQ2syMVJi
-ZUhpT2xybThGa0MKRGxJL0grL1ZML2ZqLzNXcnp0TmpHMjMxMThIMng1ODN1a2JHLzN0b2UvNFpT
-cDZtRW1nZkhBOGI1ZE9OQnJNYjJoYXQ2MXpZSEtpOQpEaUpEUFdiTG5LRGFHNDFweWxyaUNQenBl
-MEoybW0ydGJoN0pnbVRUYlJUcEZKN1JtVmYzNk82Y1dXeHJtZTgrVURRS2FRT3FXb3lvCnFvaytI
-VE1DUkF2dkxuZU5ZMFI2OUp0ZldyVVBtM1IwOUVZMzRHNllJZHhkblMxenltZ2VXMmZBaVVYYW9P
-b1ZTVW5QUENZNHlNZkIKTWFJZlR3bDJxN29Ua21HMUd1c1ZKam1iQjV1MVlHMVlpb3gxRGhJb3k5
-VVJDVVJMZkllVG02aDlvU0NDSHRCWis2UE10Z0wzeVI5WgpZaGdjK0o2MGdrSHUvSmpIRXlPUVk0
-Yk5wekRHc3A2blhkU3gzTGVSWTJiYThrZFpXWlA1YzdwSUZHaU15N3R4M1FPa3lHcVJQTkJtCmpD
-WWRtdUxqZVdwODhGN0pzbkJ2cjR0Wmx5RkpJV3NtTFlQNEZjMERBUEREeENEZHpFekhkY1poYm5a
-ZFk0a08xVE05Nm1TRTJrMDUKMkxXcGN5N2hVSEtrc0FOTlYzYTlNb1V1eXNmUEFZcUZYcUhiVG80
-RW9HYlJLZWpoekVEb0sreTM0Qy90RGFHazJQYXlOY3NBaEtOeApqbHpsM0wwTkhCaDBTN3NkRGNo
-V0hDNksrNUtWeHRZeGMyWjNITXo1eXpKMFpWMWpiSmxua2N2NW1jbmM0WGFEKytMb1ZsRnlKSml6
-Cmc5MkdXSWU1bWxXUlU2WGlwNkkxTGk1VElsbXpsR2w2TENNVUhwWjNIdEtsOVRndHpZYnlEaWFO
-Uno0SEUzeE9jZVJPSjIxSWtYSTgKd1VuRU9VT09YSTlIRVlVR05LaytOT3VmWTBublc0Z3htMG1X
-WlRxc09vdThkOThyNXRrZk8wWi80UjNOdTBNMGN3anpxRlJOZ09XZwpkQkFvUGZ4dnZRRDlEUnRE
-b1QvWURuOG16eklHaEZwNk1nb2NMNWl4aVdwNTRoVjVINDlpVm91WFlPMWlvc0dlZkJEQytEQUdN
-YnpSClVXZHlYL2JTZ29YZ0drbnVidWQ3YzROZUh3RjJ3T1BFOUZvZVByUUdyVjgvalJSUkFRWkhC
-SnpsYmEzWXRJWWkvYUR3eno1cHowTUkKd1ZUZ2RCWStwZGs5ZFVMNmJlYXB4RDRrVVB3MWVISjJn
-bTUrY0RRdGdLU0ZZamhZNW96RVk2ZkxCOHlVMFRxNkFYS1dCQ3djMG40dApRS09pa05RSFVmY0Nt
-VENqdVI2RDY3YkdocE14VElMTDRFcVRKdWx0Z2VxUFFGV2lDb01LaktKU0pEcUVrNG8xS01EREpB
-OW5HV0xGClF2QTV2UHRPVW1JT1J5UmJTd0w2SXVIaU5MR0lMY3ZFNUtFZ045cmhSWUNOS09EVGtm
-V3RHVWFzODNMMzhmcUxqenNsWkl1VXNSUDUKV0F3V2cxT2pVVkRXVnViSzM4TTBFVEdoU3dMYzhF
-ampSZWpXakRUZFdHRnNTa01nNTRXVmswbXQzSmx1TWhBdUxuaTV5dkpOMFFmagpOZmpraE5MS1lz
-Q1cyOStJVklpTTJsMElFc0lia2dHczh0VGUyeXp5VzdxcVVqb0pabkx0d3NIY2V0NVhtVm5Gcmc3
-TU5UMlJia0doCjBvajJZVUF1REJpaUYxVFhzcTJnUXJTcEpFMUs4NU5NS3RtVElPUTZPWkd5WGlt
-RTVCSUMzQ2c2alUzTXpzSE9sZTR2REh1Y2taYWsKVnZRTVR1YXVzMEY1aVVERzRGY0JCWHllbk05
-bE53cXNxZHFoWVBkbUMwazBCN0ZkbmxJd1BNRmxudGtQZWFWcjZldlRRVnhzMzIwWApXRDE4SkJ3
-THdLZWtPSnRCWjdNNHE4NHZTcVNEVTR5M0tKVU1lZWc4c2U2dzZpYnZCdS9TVXBGMXpZOCtqSFB2
-UkFnV2hvRElpdW9LCmIwcmZWOUpKN2pzLzhYY2tVNFVKQy9zTlNUQT0K
---00c09f955c943e1e47048e9e68d7--
+>
+>> =C2=A0 =C2=A0set gfxpayload=3Dkeep
+>> =C2=A0 =C2=A0terminal_output gfxterm
+>>
+>> =C2=A0 =C2=A0set color_normal=3Dlight-blue/black
+>> =C2=A0 =C2=A0set color_highlight=3Dlight-cyan/blue
+>>
+>> =C2=A0 =C2=A0insmod png
+>> =C2=A0 =C2=A0background_image ${prefix}/archlinux.png
+>> fi
+>>
+>> insmod part_gpt
+>> insmod fat
+>> insmod ext2
+>>
+>> set timeout=3D5
+>> set default=3D0
+>>
+>> search --file --set=3Darch64 --no-floppy /vmlinuz26
+>>
+>> set _kernel_flags=3D"nomodeset add_efi_memmap"
+>> set _rootfstype=3D"ext4"
+>>
+>> menuentry "Arch Linux 2.6.35.3-ARCH" {
+>> linux (${arch64})/vmlinuz26
+>> root=3D/dev/disk/by-uuid/0cc6e472-7f98-42ff-b7f3-309b641377ad
+>> rootfstype=3D${_rootfstype} ro ${_kernel_flags}
+>> initrd (${arch64})/kernel26.img
+>> }
+>>
+>> menuentry =C2=A0"Arch Linux 2.6.35.3-ARCH Fallback" {
+>> linux (${arch64})/vmlinuz26
+>> root=3D/dev/disk/by-uuid/0cc6e472-7f98-42ff-b7f3-309b641377ad
+>> rootfstype=3D${_rootfstype} ro ${_kernel_flags}
+>> initrd (${arch64})/kernel26-fallback.img
+>> }
+>>
+>>
+>> The menu colors come up properly but no background image is shown.
+>> While booting no kernel boot messages are displayed.
+>>
+>> Without the gfx related lines (config file starting from "insmod part_gp=
+t" ),
+>>
+>> (before menu)
+>> error: no such device found
+>> (3 times)
+>>
+>> (while booting)
+>> error: no suitable mode found
+>> Booting however
+>>
+>> No menu color change and no kernel boot messages. I am using 64-bit
+>> UEFI 2.1 firmware (Tianocore EDK1 DUET UEFI64). How do I resolve this?
+>> I want to see the kernel boot messages and be able to boot into
+>> terminal (runlevel or init 3), not particular about grub2 menu colors
+>> or background image. Thanks in advance.
+>>
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> http://lists.gnu.org/mailman/listinfo/grub-devel
+>>
+>>
+>
+>
+> --
+> Regards
+> Vladimir '=CF=86-coder/phcoder' Serbinenko
+>
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
+>
 
