@@ -1,42 +1,55 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OomEQ-0000Lf-Jd
-	for mharc-grub-devel@gnu.org; Thu, 26 Aug 2010 19:51:42 -0400
-Received: from [140.186.70.92] (port=40331 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OomED-0000CQ-BU
-	for grub-devel@gnu.org; Thu, 26 Aug 2010 19:51:41 -0400
+	id 1Oombw-0004cM-Fv
+	for mharc-grub-devel@gnu.org; Thu, 26 Aug 2010 20:16:00 -0400
+Received: from [140.186.70.92] (port=46864 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Oombm-0004G4-OO
+	for grub-devel@gnu.org; Thu, 26 Aug 2010 20:15:58 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <Ian.Turner@deshaw.com>) id 1OomE2-0000TC-TR
-	for grub-devel@gnu.org; Thu, 26 Aug 2010 19:51:24 -0400
-Received: from master.dr.deshaw.com ([149.77.227.1]:57437)
+	(envelope-from <phcoder@gmail.com>) id 1OomUJ-0002JK-9f
+	for grub-devel@gnu.org; Thu, 26 Aug 2010 20:08:12 -0400
+Received: from mail-bw0-f41.google.com ([209.85.214.41]:34858)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <Ian.Turner@deshaw.com>) id 1OomE2-0000T1-Q3
-	for grub-devel@gnu.org; Thu, 26 Aug 2010 19:51:18 -0400
-Received: from winmail.deshaw.com ([149.77.72.51])
-	by master.dr.deshaw.com (8.13.8+Sun/8.13.7/2.0.kim.desco.357) with
-	ESMTP id o7QNpHg3011894
-	for <grub-devel@gnu.org>; Thu, 26 Aug 2010 19:51:17 -0400 (EDT)
-Received: from NYCMBX3.winmail.deshaw.com ([149.77.72.43]) by
-	mailnychts1.winmail.deshaw.com ([149.77.72.51]) with mapi;
-	Thu, 26 Aug 2010 19:51:17 -0400
-From: "Turner, Ian" <Ian.Turner@deshaw.com>
-To: "'The development of GNU GRUB'" <grub-devel@gnu.org>
-Date: Thu, 26 Aug 2010 19:51:16 -0400
-Thread-Topic: Chain-booting PXE bootloaders
-Thread-Index: ActFdZe8LsO8NtNARTWmGjRjMuMegQAAhRrg
-Message-ID: <D1A3B6E525F5F943AB9D12DED819DD5F013EAFB9@NYCMBX3.winmail.deshaw.com>
-References: <D1A3B6E525F5F943AB9D12DED819DD5F013EAFB5@NYCMBX3.winmail.deshaw.com>
-	<4C76F714.902@gmail.com>
-In-Reply-To: <4C76F714.902@gmail.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-acceptlanguage: en-US
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	(envelope-from <phcoder@gmail.com>) id 1OomUJ-0002JF-1z
+	for grub-devel@gnu.org; Thu, 26 Aug 2010 20:08:07 -0400
+Received: by bwz6 with SMTP id 6so1957918bwz.0
+	for <grub-devel@gnu.org>; Thu, 26 Aug 2010 17:08:06 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:x-enigmail-version:content-type;
+	bh=DJ8zWsv2eB4g2W1heqJ9k4Uj3u/mRJM88G4Lh1M+Zgo=;
+	b=c7Fx2nJXDEpv8Zh6rn3IfKZwcHMx/hc4a3u0KLMX6kWG/i0/2qM6eRIwqHLJ3dZf6f
+	d6tKmVrpJvcOtlM6YURSHPxROcDsvh37ScnoJKLt+Ttqmma4HARRogfcnAegKTYWjoJE
+	5hd5PJJxpe8YJt1N/3j8nGbLRap0qMsY6sfEQ=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	b=OSd1p3vylcxLb5uaDnPSg0vaarbYul8hduDyem8m1OrTJ1DVjWfX0+CvEa+lJUUL8M
+	0S/YaS7+5GZ5HYThoMANYK5Wiyo0QNKz+TjY7ZGoVVKtvzZQVxncmrVN+Y3LbOSVNeqy
+	j5sfb9sbFHP27GoA8lTxN7D8RAnBFKF7T8Ikk=
+Received: by 10.204.161.212 with SMTP id s20mr6708583bkx.184.1282867686024;
+	Thu, 26 Aug 2010 17:08:06 -0700 (PDT)
+Received: from debian.bg45.phnet (gprs07.swisscom-mobile.ch [193.247.250.7])
+	by mx.google.com with ESMTPS id y2sm2095131bkx.8.2010.08.26.17.08.02
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Thu, 26 Aug 2010 17:08:04 -0700 (PDT)
+Message-ID: <4C7701E3.6030107@gmail.com>
+Date: Fri, 27 Aug 2010 02:08:03 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
+	rv:1.9.1.11) Gecko/20100805 Icedove/3.0.6
 MIME-Version: 1.0
-X-detected-operating-system: by eggs.gnu.org: Solaris 10 (beta)
-Subject: RE: Chain-booting PXE bootloaders
+To: grub-devel@gnu.org
+References: <D1A3B6E525F5F943AB9D12DED819DD5F013EAFB5@NYCMBX3.winmail.deshaw.com>	<4C76F714.902@gmail.com>
+	<D1A3B6E525F5F943AB9D12DED819DD5F013EAFB9@NYCMBX3.winmail.deshaw.com>
+In-Reply-To: <D1A3B6E525F5F943AB9D12DED819DD5F013EAFB9@NYCMBX3.winmail.deshaw.com>
+X-Enigmail-Version: 1.0.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enigB2D1E0EE89747C0A3AEF667D"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: Chain-booting PXE bootloaders
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,44 +62,128 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 26 Aug 2010 23:51:41 -0000
+X-List-Received-Date: Fri, 27 Aug 2010 00:15:59 -0000
 
-SGVyZSBhcmUgYSBjb3VwbGUgb2YgdXNlIGNhc2VzOg0KDQpXaW5kb3dzOg0KaHR0cDovL3RlY2hu
-ZXQubWljcm9zb2Z0LmNvbS9lbi11cy9saWJyYXJ5L2NjNzIyMzU4JTI4V1MuMTAlMjkuYXNweA0K
-DQpTb2xhcmlzOg0KaHR0cDovL3JlZGhhdGNhdC5ibG9nc3BvdC5jb20vMjAwOC8wNy9sb2FkaW5n
-LXB4ZWdydWItZnJvbS1weGVsaW51eC5odG1sDQoNCk90aGVyIHJhbmRvbSBwcm9wcmlldGFyeSBz
-b2Z0d2FyZToNCmh0dHA6Ly9zeXNsaW51eC56eXRvci5jb20vYXJjaGl2ZXMvMjAwNi1BcHJpbC8w
-MDY4MTEuaHRtbA0KDQpJdCBzZWVtcyBsaWtlIHdoYXQgdGhpcyByZXF1aXJlcyBpcyB0byBsZWF2
-ZSB0aGUgVU5ESSAmIFBYRSBkcml2ZXJzIGxvYWRlZCwgdGhlbiBsb2FkIHRoZSBjaGFpbiBpbWFn
-ZSBhbmQganVtcCB0byBpdC4NCg0KSWYgdGhpcyBpc24ndCBzdXBwb3J0ZWQgYXMtaXMsIG5vIHdv
-cnJpZXMsIGp1c3Qgd2FudGVkIHRvIGNoZWNrIGlmIGl0IHdhcyBleHBlY3RlZCB0byB3b3JrLiBM
-ZXQgbWUga25vdyBpZiB5b3UgbmVlZCBtb3JlIGluZm9ybWF0aW9uIG9uIFdpbmRvd3MuIEkgYW0g
-bm90IGEgV2luZG93cyBndXkgbXlzZWxmIHNvIGNhbiBvbmx5IGdvIHNvIGRlZXAuDQoNCkNoZWVy
-cywNCg0KLS1JYW4NCg0KLS0tLS1PcmlnaW5hbCBNZXNzYWdlLS0tLS0NCkZyb206IGdydWItZGV2
-ZWwtYm91bmNlcytpYW4udHVybmVyPWRlc2hhdy5jb21AZ251Lm9yZyBbbWFpbHRvOmdydWItZGV2
-ZWwtYm91bmNlcytpYW4udHVybmVyPWRlc2hhdy5jb21AZ251Lm9yZ10gT24gQmVoYWxmIE9mIFZs
-YWRpbWlyICdmLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28NClNlbnQ6IFRodXJzZGF5LCBBdWd1
-c3QgMjYsIDIwMTAgNzoyMiBQTQ0KVG86IGdydWItZGV2ZWxAZ251Lm9yZw0KU3ViamVjdDogUmU6
-IENoYWluLWJvb3RpbmcgUFhFIGJvb3Rsb2FkZXJzDQoNCk9uIDA4LzI3LzIwMTAgMDE6MDQgQU0s
-IFR1cm5lciwgSWFuIHdyb3RlOg0KPiBIZWxsbyBhbGwsDQo+DQo+IFdlJ3JlIHRyeWluZyB0byBj
-aGFpbmxvYWQgUFhFIGJvb3Rsb2FkZXJzLiBUaGlzIGlzIHJlcXVpcmVkIGluIG9yZGVyIHRvIG5l
-dGJvb3QgV2luZG93cyBvciBET1MsIGFuZCBpcyBhbHNvIHVzZWZ1bCBmb3IgU29sYXJpcyBqdW1w
-c3RhcnQgYnVpbGRzLg0KSXQncyBub3Qgc3VwcG9ydGVkIGJlY2F1c2Ugb2YgYSBwcmlvcmkgbm8g
-Y2xlYXIgYmVuZWZpdHMgcHJlc2VudC4NCkBTZXRoIGNhbiB5b3UgY29tbWVudCBvbiBTb2xhcmlz
-IHBhcnQ/DQpET1MgaXMgYmVzdCBsb2FkZWQgdXNpbmcgZ3J1YittZW1kaXNrIChsYXRlciBvbmUg
-aXMgYSBoZWxwZXIgYXZhaWxhYmxlDQpmcm9tIHN5c2xpbnV4IHBhZ2VzKS4NCkNvdWxkIHlvdSBk
-ZXRhaWwgdGhlIHdpbmRvd3MgcGFydD8NCj4gIElzIHRoaXMgZmVhdHVyZSBzdXBwb3J0ZWQgYnkg
-R1JVQj8gU2ltcGx5IHJ1bm5pbmcgdGhlIGZvbGxvd2luZyBjb21tYW5kIGxpbmUgY2F1c2VzIEdS
-VUIgdG8gcmVhZCB0aGUgY29uZmlndXJhdGlvbiBmaWxlIHRoZSBURlRQIHNlcnZlciwgdGhlbiBl
-aXRoZXIgaGFuZyBvciByZWJvb3Q6DQo+DQo+IGNoYWlubG9hZGVyIC0tZm9yY2UgL3BhdGgvdG8v
-cHhlbGludXguMA0KPiAgIA0KVXN1YWxseSBpZiBzb21lb25lIHRlbGxzIHlvdSAid3Jvbmcgc2ln
-bmF0dXJlIiBpdCBtYXkgbWVhbiBzb21ldGhpbmcuLi4NCi0tZm9yY2Ugd2FzIGFkZGVkIGJlY2F1
-c2Ugb2Ygbm93IGRlYWQgU0NPIChub3cgVGFyYW50ZWxsYSwgZG9uJ3QgY29uZnVzZQ0Kd2l0aCBM
-aXRpZ2lvdXMgQmFzdGFyZHMpIFVuaXguIFJlbW92aW5nIGl0IG1heSBjcmVhdGUgc29tZSBoYXNz
-bGUgaWYNCnNvbWVvbmUgdXNlcyBpdCBzbyBpdCdzIGtlcHQuDQo+IGJvb3QNCj4NCj4gVGhhbmtz
-IGluIGFkdmFuY2UgZm9yIHlvdXIgdGhvdWdodHMuDQo+DQo+IC0tSWFuIFR1cm5lcg0KPg0KPiBf
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXw0KPiBHcnViLWRl
-dmVsIG1haWxpbmcgbGlzdA0KPiBHcnViLWRldmVsQGdudS5vcmcNCj4gaHR0cDovL2xpc3RzLmdu
-dS5vcmcvbWFpbG1hbi9saXN0aW5mby9ncnViLWRldmVsDQo+DQo+ICAgDQoNCg0KLS0gDQpSZWdh
-cmRzDQpWbGFkaW1pciAnz4YtY29kZXIvcGhjb2RlcicgU2VyYmluZW5rbw0KDQoNCg==
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enigB2D1E0EE89747C0A3AEF667D
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+On 08/27/2010 01:51 AM, Turner, Ian wrote:
+> Here are a couple of use cases:
+>
+> Windows:
+> http://technet.microsoft.com/en-us/library/cc722358%28WS.10%29.aspx
+>
+>  =20
+Hm, this case is the only when it's necessary.
+> Solaris:
+> http://redhatcat.blogspot.com/2008/07/loading-pxegrub-from-pxelinux.htm=
+l
+>
+>  =20
+Solaris is loaded with multiboot
+> Other random proprietary software:
+> http://syslinux.zytor.com/archives/2006-April/006811.html
+>  =20
+This example doesn't need chainloading. Just:
+linux16 (pxe)/memdisk
+initrd16 (pxe)/floppy.img
+
+Same as with normal chainloader windows usecase is enough. And same as
+with normal chainloader it'll be misused for not-sane things. But as I
+figured out, we can't do anything more than recommend sane configs. If
+users do things improper way it's their right to.
+> It seems like what this requires is to leave the UNDI & PXE drivers loa=
+ded, then load the chain image and jump to it.
+>
+> If this isn't supported as-is, no worries, just wanted to check if it w=
+as expected to work. Let me know if you need more information on Windows.=
+ I am not a Windows guy myself so can only go so deep.
+>
+> Cheers,
+>
+> --Ian
+>
+> -----Original Message-----
+> From: grub-devel-bounces+ian.turner=3Ddeshaw.com@gnu.org [mailto:grub-d=
+evel-bounces+ian.turner=3Ddeshaw.com@gnu.org] On Behalf Of Vladimir 'f-co=
+der/phcoder' Serbinenko
+> Sent: Thursday, August 26, 2010 7:22 PM
+> To: grub-devel@gnu.org
+> Subject: Re: Chain-booting PXE bootloaders
+>
+> On 08/27/2010 01:04 AM, Turner, Ian wrote:
+>  =20
+>> Hello all,
+>>
+>> We're trying to chainload PXE bootloaders. This is required in order t=
+o netboot Windows or DOS, and is also useful for Solaris jumpstart builds=
+=2E
+>>    =20
+> It's not supported because of a priori no clear benefits present.
+> @Seth can you comment on Solaris part?
+> DOS is best loaded using grub+memdisk (later one is a helper available
+> from syslinux pages).
+> Could you detail the windows part?
+>  =20
+>>  Is this feature supported by GRUB? Simply running the following comma=
+nd line causes GRUB to read the configuration file the TFTP server, then =
+either hang or reboot:
+>>
+>> chainloader --force /path/to/pxelinux.0
+>>  =20
+>>    =20
+> Usually if someone tells you "wrong signature" it may mean something...=
+
+> --force was added because of now dead SCO (now Tarantella, don't confus=
+e
+> with Litigious Bastards) Unix. Removing it may create some hassle if
+> someone uses it so it's kept.
+>  =20
+>> boot
+>>
+>> Thanks in advance for your thoughts.
+>>
+>> --Ian Turner
+>>
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> http://lists.gnu.org/mailman/listinfo/grub-devel
+>>
+>>  =20
+>>    =20
+>
+>  =20
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>  =20
+
+
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
+
+
+
+--------------enigB2D1E0EE89747C0A3AEF667D
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.10 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+
+iF4EAREKAAYFAkx3AeMACgkQNak7dOguQgkYQQD+P2OHW0YGBT7gVjwlkqN5gFfE
+FIPKuViDdKfsbu4iml8A/1JNx6CBd5InHt1TkqvFrzi89SETvYYryFOcFG4cCsif
+=Vxw/
+-----END PGP SIGNATURE-----
+
+--------------enigB2D1E0EE89747C0A3AEF667D--
 
