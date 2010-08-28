@@ -1,42 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OpLNO-0002Gv-8g
-	for mharc-grub-devel@gnu.org; Sat, 28 Aug 2010 09:23:18 -0400
-Received: from [140.186.70.92] (port=42615 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OpLNK-0002Gp-S0
-	for grub-devel@gnu.org; Sat, 28 Aug 2010 09:23:15 -0400
+	id 1OpLYo-0003hz-H6
+	for mharc-grub-devel@gnu.org; Sat, 28 Aug 2010 09:35:06 -0400
+Received: from [140.186.70.92] (port=49289 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OpLYl-0003hs-Ge
+	for grub-devel@gnu.org; Sat, 28 Aug 2010 09:35:04 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <bvk.groups@gmail.com>) id 1OpLNJ-00036T-Hy
-	for grub-devel@gnu.org; Sat, 28 Aug 2010 09:23:14 -0400
-Received: from mail-ey0-f169.google.com ([209.85.215.169]:56453)
+	(envelope-from <bvk.groups@gmail.com>) id 1OpLYk-0004ql-Ck
+	for grub-devel@gnu.org; Sat, 28 Aug 2010 09:35:03 -0400
+Received: from mail-ew0-f41.google.com ([209.85.215.41]:48709)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <bvk.groups@gmail.com>) id 1OpLNJ-00036G-74
-	for grub-devel@gnu.org; Sat, 28 Aug 2010 09:23:13 -0400
-Received: by eyh5 with SMTP id 5so2678197eyh.0
-	for <grub-devel@gnu.org>; Sat, 28 Aug 2010 06:23:11 -0700 (PDT)
+	(envelope-from <bvk.groups@gmail.com>) id 1OpLYk-0004qe-1A
+	for grub-devel@gnu.org; Sat, 28 Aug 2010 09:35:02 -0400
+Received: by ewy28 with SMTP id 28so3022999ewy.0
+	for <grub-devel@gnu.org>; Sat, 28 Aug 2010 06:35:01 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:received:in-reply-to
 	:references:date:message-id:subject:from:to:content-type;
-	bh=xTbJgdVtjrxROaqkuVJlVvxTWdyomdGtU5hqZKl+Pgg=;
-	b=YfWmBLrsLYBb0qm+3yTspPRrAnVp3auFcShFJZD0XbCsl7y3+fG+hMGicpNIkIhGv/
-	32+QzkEM1Cz6brnD/20w/Q1TEyTG+5IGBzcz9e2R3fYA4aIKLkuBeGvrs4ICu4V33RBs
-	JaxcVyPFvZQEs64IrsWvyE0htM5YTmGbvwRUo=
+	bh=YGL7m2C/MpFEBeNeR5mhRCmmumya4TujFGKx1trp6z8=;
+	b=xoPNLNHZzKPAMXW1Mts5fxXXiGo8x6BVzu40D1zVEVF/M7kL8QNox0LUWWkcDWZi8b
+	twHeKhsydoQu/7Gk2IB22pIhD5szXSctDTuB81xEYnQcDFiS4LO9dtpXkX+8i2KehEWM
+	tSiIKeEAT0VTL/7HSvCxDTe17omAfRXMaDOC0=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
 	:content-type;
-	b=h9M32MqU4BztRoLuP12ixgNAYNjXBlyhpt/LSZWKvulWKgCldzs6vc517uLHksovBn
-	XHYqMOTKjQpWvTrb0laOaz/22T6bzumzldOM5QNGJLRW5GDFmhnLO8K0RjEsVIUcKp5m
-	jR/YTorNIbXgYShloj0dcjffgt/H15uREbgYw=
+	b=Qwld4VxIIYcXz1EpPo67To3XoyI+BK4e+2Nlogri+6ERHBYZd8PtjzA33/ftX4ZD/A
+	eLbRiC9eN1PPd/8JGOPm71TWcTU8fA7YC3ERz0fm+ODM77yimwTLjwoEKP9+3rdq2qUK
+	C0xnd6Eut/v/cc5AJx0FHCsTrfN4Wk7PwUj68=
 MIME-Version: 1.0
-Received: by 10.213.101.3 with SMTP id a3mr618903ebo.28.1283001791437; Sat, 28
-	Aug 2010 06:23:11 -0700 (PDT)
-Received: by 10.14.119.144 with HTTP; Sat, 28 Aug 2010 06:23:11 -0700 (PDT)
+Received: by 10.213.26.80 with SMTP id d16mr4305743ebc.65.1283002501079; Sat,
+	28 Aug 2010 06:35:01 -0700 (PDT)
+Received: by 10.14.119.144 with HTTP; Sat, 28 Aug 2010 06:35:01 -0700 (PDT)
 In-Reply-To: <4C78FFAB.1000906@t-online.de>
 References: <4C78FFAB.1000906@t-online.de>
-Date: Sat, 28 Aug 2010 18:53:11 +0530
-Message-ID: <AANLkTi=M9_Vm4oDG5j--N+E8fk6K_hPy39E=hJk7yWNB@mail.gmail.com>
+Date: Sat, 28 Aug 2010 19:05:01 +0530
+Message-ID: <AANLkTintNOoJRcN6ujm4WoGZpKqSUFMHH-YG9N2GcJvZ@mail.gmail.com>
 From: BVK Chaitanya <bvk.groups@gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary=0015174c3d2e065bc0048ee222ce
+Content-Type: multipart/mixed; boundary=0015174bdc6652a3f6048ee24c3d
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: Build fails due to wrong placement of -llibrary options
 X-BeenThere: grub-devel@gnu.org
@@ -51,9 +51,9 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 28 Aug 2010 13:23:16 -0000
+X-List-Received-Date: Sat, 28 Aug 2010 13:35:05 -0000
 
---0015174c3d2e065bc0048ee222ce
+--0015174bdc6652a3f6048ee24c3d
 Content-Type: text/plain; charset=ISO-8859-1
 
 On Sat, Aug 28, 2010 at 5:53 PM, Christian Franke
@@ -80,7 +80,7 @@ thanks,
 -- 
 bvk.chaitanya
 
---0015174c3d2e065bc0048ee222ce
+--0015174bdc6652a3f6048ee24c3d
 Content-Type: text/x-diff; charset=US-ASCII; name="ldadd.patch"
 Content-Disposition: attachment; filename="ldadd.patch"
 Content-Transfer-Encoding: base64
@@ -136,5 +136,5 @@ X2llZWUxMjc1OwpAQCAtNTA2LDUgKzUwNiw1IEBACiAgIGNvbW1vbiA9IGdydWItY29yZS90ZXN0
 cy9saWIvdGVzdC5jOwogICBjZmxhZ3MgPSAtV25vLWZvcm1hdDsKICAgbGRhZGQgPSBsaWJncnVi
 LmE7Ci0gIGxkZmxhZ3MgPSAnJChMSUJERVZNQVBQRVIpJzsKKyAgbGRhZGQgPSAnJChMSUJERVZN
 QVBQRVIpJzsKIH07Cgo=
---0015174c3d2e065bc0048ee222ce--
+--0015174bdc6652a3f6048ee24c3d--
 
