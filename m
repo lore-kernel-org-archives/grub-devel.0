@@ -1,52 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OpJdL-0004N3-Bz
-	for mharc-grub-devel@gnu.org; Sat, 28 Aug 2010 07:31:39 -0400
-Received: from [140.186.70.92] (port=46236 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OpJdE-0004MK-Bq
-	for grub-devel@gnu.org; Sat, 28 Aug 2010 07:31:37 -0400
+	id 1OpKUJ-0002j0-5c
+	for mharc-grub-devel@gnu.org; Sat, 28 Aug 2010 08:26:23 -0400
+Received: from [140.186.70.92] (port=55400 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OpKUG-0002iI-JP
+	for grub-devel@gnu.org; Sat, 28 Aug 2010 08:26:21 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <starous@volny.cz>) id 1OpJd9-0007FS-9c
-	for grub-devel@gnu.org; Sat, 28 Aug 2010 07:31:32 -0400
-Received: from smtp-out3.iol.cz ([194.228.2.91]:43971)
+	(envelope-from <Christian.Franke@t-online.de>) id 1OpKUF-0004Y3-A8
+	for grub-devel@gnu.org; Sat, 28 Aug 2010 08:26:20 -0400
+Received: from mailout11.t-online.de ([194.25.134.85]:46946)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <starous@volny.cz>) id 1OpJd8-0007FB-UT
-	for grub-devel@gnu.org; Sat, 28 Aug 2010 07:31:27 -0400
-Received: from antivir5.iol.cz (unknown [192.168.30.212])
-	by smtp-out3.iol.cz (Postfix) with ESMTP id 371DDBC82BB
-	for <grub-devel@gnu.org>; Sat, 28 Aug 2010 11:31:24 +0000 (UTC)
-Received: from localhost (antivir5.iol.cz [127.0.0.1])
-	by antivir5.iol.cz (Postfix) with ESMTP id 23C2E1E8032
-	for <grub-devel@gnu.org>; Sat, 28 Aug 2010 13:31:24 +0200 (CEST)
-X-Virus-Scanned: amavisd-new at iol.cz
-Received: from antivir5.iol.cz ([127.0.0.1])
-	by localhost (antivir5.iol.cz [127.0.0.1]) (amavisd-new, port 10224)
-	with LMTP id Fkg3g-syDFSn for <grub-devel@gnu.org>;
-	Sat, 28 Aug 2010 13:31:24 +0200 (CEST)
-Received: from port7.iol.cz (unknown [192.168.30.97])
-	by antivir5.iol.cz (Postfix) with ESMTP id 0459E1E802F
-	for <grub-devel@gnu.org>; Sat, 28 Aug 2010 13:31:24 +0200 (CEST)
-X-SBRS: None
-X-SBRS-none: None
-X-RECVLIST: MTA-OUT-IOL
-X-IronPort-Anti-Spam-Filtered: true
-X-IronPort-Anti-Spam-Result: AosLANuPeExVRnXk/2dsb2JhbAAHgw6BAcQskUaBIoMicwSJIg
-Received: from 228.117.broadband3.iol.cz (HELO [192.168.6.160])
-	([85.70.117.228])
-	by port7.iol.cz with ESMTP; 28 Aug 2010 13:31:23 +0200
-From: =?UTF-8?Q?Ale=C5=A1?= Nesrsta <starous@volny.cz>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-In-Reply-To: <4C76F58D.6020304@gmail.com>
-References: <4C7519E8.90907@gmail.com> <20100826230527.GA26246@pina.cat>
-	<4C76F58D.6020304@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Date: Sat, 28 Aug 2010 13:31:22 +0200
-Message-Id: <1282995082.14285.4.camel@pracovna>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6, seldom 2.4 (older,
-	4)
-Subject: Re: Plans on 1.99 release
+	(envelope-from <Christian.Franke@t-online.de>) id 1OpKUF-0004E0-5A
+	for grub-devel@gnu.org; Sat, 28 Aug 2010 08:26:19 -0400
+Received: from fwd05.aul.t-online.de (fwd05.aul.t-online.de )
+	by mailout11.t-online.de with smtp 
+	id 1OpKRE-00011M-MM; Sat, 28 Aug 2010 14:23:12 +0200
+Received: from [192.168.2.100]
+	(r1i6gEZrohg3XvMQbGMOHroxSeaWRsL8ERHCvXDvJavtGxdtLu0oisMdHZZ0VJtwIC@[79.224.113.220])
+	by fwd05.aul.t-online.de
+	with esmtp id 1OpKR8-1xc12W0; Sat, 28 Aug 2010 14:23:06 +0200
+Message-ID: <4C78FFAB.1000906@t-online.de>
+Date: Sat, 28 Aug 2010 14:23:07 +0200
+From: Christian Franke <Christian.Franke@t-online.de>
+User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
+	rv:1.9.1.10) Gecko/20100504 SeaMonkey/2.0.5
+MIME-Version: 1.0
+To: grub-devel@gnu.org
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ID: r1i6gEZrohg3XvMQbGMOHroxSeaWRsL8ERHCvXDvJavtGxdtLu0oisMdHZZ0VJtwIC
+X-TOI-MSGID: e2f777bf-a4b0-4243-b23f-b012109250af
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Build fails due to wrong placement of -llibrary options
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,44 +43,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 28 Aug 2010 11:31:37 -0000
+X-List-Received-Date: Sat, 28 Aug 2010 12:26:21 -0000
 
-Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
-> On 08/27/2010 01:05 AM, Carles Pina i Estany wrote:
-> > > 3) Keyboard layouts and related USB improvements
-> >  =20
-> > Maybe I've missed something. When I did it some months ago was workin=
-g
-> > fine, but we had some design issue (I think that Vladimir wanted to
-> > change something, I don't remember if I changed or I didn't).
-> >
-> > In any case: if nobody has done anything after that, I'll try to catc=
-hup
-> > and make the required changes.
-> >
-> >  =20
-> It's sitting in
-> sftp://bzr.savannah.gnu.org/srv/bzr/grub/branches/kbdlayouts/. I alread=
-y
-> did most of the necessary changes. There are still issues with
-> grub-kbcomp, some USB issues (hub code,
+I'm trying to fix the build on Cygwin after the recent move to the new 
+autogen/automake build system.
 
-Hi Vladimir,
-what is the issue(s) with USB (hub code) ?
-Could I help You with it - at least with testing ?
-Regards
-Ales
+There is one Cygwin independent issue found so far:
 
->  I have solution but it needs
-> more testing) and some AT issues (have solution, needs testing)
-> > Probably more news soon.
-> >
-> >  =20
->=20
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
+$ make
+[...]
+gcc [...] -lintl -o grub-bin2h.exe util/grub_bin2h-bin2h.o libgrub.a
+libgrub.a(...): undefined reference to `_libintl_gettext'
+[...]
+
+Workaround:
+
+$ make LIBS=-lintl
+[...]
+gcc [...] -lintl -o grub-bin2h.exe util/grub_bin2h-bin2h.o libgrub.a -lintl
+
+
+The placement of -llibrary options matter because the linker searches 
+libraries and objects in the order specified.
+
+$ grep ^grub_bin2h_LD Makefile
+grub_bin2h_LDADD = libgrub.a
+grub_bin2h_LDFLAGS = $(AM_LDFLAGS) $(LDFLAGS_PROGRAM) $(LIBINTL) 
+$(LIBDEVMAPPER)
+
+The above should be:
+grub_bin2h_LDADD = libgrub.a $(LIBINTL) $(LIBDEVMAPPER)
+grub_bin2h_LDFLAGS = $(AM_LDFLAGS) $(LDFLAGS_PROGRAM)
+
+Same for all other utils. This likely needs to be fixed in gentpl.py.
+
+
+-- 
+Regards,
+Christian Franke
 
 
