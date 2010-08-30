@@ -1,42 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Oq5lS-0004iy-7z
-	for mharc-grub-devel@gnu.org; Mon, 30 Aug 2010 10:55:14 -0400
-Received: from [140.186.70.92] (port=43189 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Oq5lK-0004dM-9F
-	for grub-devel@gnu.org; Mon, 30 Aug 2010 10:55:11 -0400
+	id 1Oq9kb-0002ss-MR
+	for mharc-grub-devel@gnu.org; Mon, 30 Aug 2010 15:10:37 -0400
+Received: from [140.186.70.92] (port=58092 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Oq9kY-0002pM-8O
+	for grub-devel@gnu.org; Mon, 30 Aug 2010 15:10:35 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <Ian.Turner@deshaw.com>) id 1Oq5lH-00049Q-GQ
-	for grub-devel@gnu.org; Mon, 30 Aug 2010 10:55:05 -0400
-Received: from master.dr.deshaw.com ([149.77.227.1]:34592)
+	(envelope-from <phcoder@gmail.com>) id 1Oq9kX-0001Pa-1k
+	for grub-devel@gnu.org; Mon, 30 Aug 2010 15:10:34 -0400
+Received: from mail-bw0-f41.google.com ([209.85.214.41]:41274)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <Ian.Turner@deshaw.com>) id 1Oq5lH-00048P-Dd
-	for grub-devel@gnu.org; Mon, 30 Aug 2010 10:55:03 -0400
-Received: from winmail.deshaw.com ([149.77.228.32])
-	by master.dr.deshaw.com (8.13.8+Sun/8.13.7/2.0.kim.desco.357) with
-	ESMTP id o7UEt0TR025836
-	for <grub-devel@gnu.org>; Mon, 30 Aug 2010 10:55:01 -0400 (EDT)
-Received: from NYCMBX3.winmail.deshaw.com ([149.77.72.43]) by
-	maildrcas1.winmail.deshaw.com ([149.77.228.32]) with mapi;
-	Mon, 30 Aug 2010 10:55:00 -0400
-From: "Turner, Ian" <Ian.Turner@deshaw.com>
-To: "'The development of GNU GRUB'" <grub-devel@gnu.org>
-Date: Mon, 30 Aug 2010 10:52:44 -0400
-Thread-Topic: Bug report: PXE blocksize
-Thread-Index: ActH1zjP2D4Zq9p+QTCHmkHcNWakkAAe1Q5g
-Message-ID: <D1A3B6E525F5F943AB9D12DED819DD5F013EAFC8@NYCMBX3.winmail.deshaw.com>
-References: <D1A3B6E525F5F943AB9D12DED819DD5F013EAFBF@NYCMBX3.winmail.deshaw.com>
-	<4C7AF5EA.5020305@gmail.com>
-In-Reply-To: <4C7AF5EA.5020305@gmail.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-acceptlanguage: en-US
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	(envelope-from <phcoder@gmail.com>) id 1Oq9kW-0001PE-SD
+	for grub-devel@gnu.org; Mon, 30 Aug 2010 15:10:33 -0400
+Received: by bwz6 with SMTP id 6so5293190bwz.0
+	for <grub-devel@gnu.org>; Mon, 30 Aug 2010 12:10:32 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:x-enigmail-version:content-type;
+	bh=zoDLvJL0LAPCR7xJVPS2n3V6YspTNXxfzGUgIyrenCU=;
+	b=Dk34nL4gjsIR24ZCpFmnTzR82cG3pIoGxp32HDk4mdhrdrvwZRSg2KxO6hFsAeaS7t
+	VGJsZabXb6PyityY0bqWWSXeU4XKtv9yU9mJniwt89RY9eECaxELV9fne8WtFzAJBQjz
+	x1v4vDEZO8YGBpX++lws0rxv+chrXHFhguKoE=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject
+	:x-enigmail-version:content-type;
+	b=ORIij7mHChDH8bAaDkyNDkbTz0rMen1z6mkgDT3WNdqHE+dgBQozzw9uPODGPZ+KRn
+	LmBtMhZ1cToXkbWHni5GGLTC2LpVfwjQMxdsjcbK8+6iJfXks/9heIkMovJWBMJIqlXu
+	GBVKOgNncPyZ9BCLLmEUjEUFTSFK6Ij2h6Ck0=
+Received: by 10.204.84.230 with SMTP id k38mr3685404bkl.160.1283195431931;
+	Mon, 30 Aug 2010 12:10:31 -0700 (PDT)
+Received: from debian.bg45.phnet (194-161.203-62.cust.bluewin.ch
+	[62.203.161.194])
+	by mx.google.com with ESMTPS id y19sm5522397bkw.6.2010.08.30.12.10.29
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Mon, 30 Aug 2010 12:10:30 -0700 (PDT)
+Message-ID: <4C7C0223.4000306@gmail.com>
+Date: Mon, 30 Aug 2010 21:10:27 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
+	rv:1.9.1.11) Gecko/20100805 Icedove/3.0.6
 MIME-Version: 1.0
-X-detected-operating-system: by eggs.gnu.org: Solaris 10 (beta)
-Subject: RE: Bug report: PXE blocksize
+To: The development of GRUB 2 <grub-devel@gnu.org>
+X-Enigmail-Version: 1.0.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig7E82A0D36F404661543958C1"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: [RFT] install branch
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,37 +59,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 30 Aug 2010 14:55:11 -0000
+X-List-Received-Date: Mon, 30 Aug 2010 19:10:35 -0000
 
-PiBJIGRvbid0IHNlZSB3aGVyZSB5b3UgbWVhbi4gVGhlIG9ubHkgcmVmZXJlbmNlIHRvIHB4ZV9i
-bGtzaXplIEkgc2VlIGluDQo+IHB4ZWZzX3JlYWQgaXMgZm9sbG93aW5nOg0KPiAgICAgICBvLnBh
-Y2tldF9zaXplID0gZ3J1Yl9weGVfYmxrc2l6ZTsNCj4gICAgICAgZ3J1Yl9weGVfY2FsbCAoR1JV
-Ql9QWEVOVl9URlRQX09QRU4sICZvKTsNCj4gV2hpY2ggaXMgY2FsbGVkIG9ubHkgd2hlbiByZW9w
-ZW5pbmcgZmlsZS4gQ291bGQgeW91IHJldHJ5IHB1bGxpbmc/IE5vdw0KPiBuZXdyZWxvYyBpcyBt
-ZXJnZWQgaW50byBtYWlubGluZSBzbyB5b3UgY2FuIGp1c3QgcHVsbCBtYWlubGluZS4NCg0KWW91
-J3JlIHJpZ2h0LiBUaGUgcHJvYmxlbSBpcyBtb3JlIGNvbXBsZXggdGhhdCBJIHRob3VnaHQgb3Jp
-Z2luYWxseS4gSSB0aGluayBpdCdzIHNvbWV0aGluZyBtb3JlIGxpa2UgdGhpczoNCg0KMS4gU3Rh
-cnQgbG9hZGluZyBhIGZpbGUgJ2dydWIuY2ZnJyB3aXRoIGJsa3NpemU9NTEyDQoyLiBGaWxlIGNv
-bnRhaW5zIGEgZGlyZWN0aXZlIHRvIGNoYW5nZSBibG9ja3NpemUgdG8gc29tZXRoaW5nIGVsc2Ug
-KGUuZy4sIDEwMjQpLiBUaGlzIHVwZGF0ZXMgZ3J1Yl9weGVfYmxrc2l6ZSBidXQgZG9lc24ndCBj
-aGFuZ2UgdGhlIHBhcmFtZXRlcnMgb2YgdGhlIGdydWIuY2ZnIHNlc3Npb24uDQozLiBGaWxlIGFs
-c28gY29udGFpbnMgYSBkaXJlY3RpdmUgdGhhdCBjYXVzZXMgZ3J1YiB0byBsb2FkIHNvbWUgb3Ro
-ZXIgZmlsZSAoc2F5LCBhbiBpbnNtb2Qgb3Igc291cmNlIGNvbW1hbmQpLiBUaGlzIGNhdXNlcyBw
-eGUuYyB0byBjbG9zZSBncnViLmNmZyBmb3Igbm93LCBidXQgdGhlIGdydWJfcHhlX2RhdGEgb2Jq
-ZWN0IHN0aWNrcyBhcm91bmQuDQo0LiBVcG9uIHJlc3VtaW5nIHJlYWQgb2YgZ3J1Yi5jZmcsIHB4
-ZSBvcGVucyB3aXRoIHRoZSBuZXcgYmxvY2tzaXplIGJ1dCByZWFkcyB3aXRoIHRoZSBvbGQgb25l
-Lg0KDQpJIHN0aWxsIHRoaW5rIHRoZSBzb2x1dGlvbiBpcyB3aGF0IEkgcHJvcG9zZWQgb3JpZ2lu
-YWxseSAocGF0Y2ggZm9sbG93cyksIHdoaWNoIG1haW50YWlucyB0aGUgc2FtZSBQWEUgYmxvY2tz
-aXplIGZvciBhIGdpdmVuIGZpbGUgdW50aWwgaXQgaXMgZmluYWxseSBjbG9zZWQgYnkgdGhlIHJl
-cXVlc3Rvciwgbm8gbWF0dGVyIGhvdyBtYW55IHRpbWVzIFBYRSBpdHNlbGYgbmVlZHMgdG8gb3Bl
-bi9jbG9zZSB0aGUgVEZUUCBzZXNzaW9uLg0KDQotLS0gcHhlLWJyb2tlbi5jICAgICAgICAyMDEw
-LTA4LTMwIDEwOjUyOjAzLjcxNzU4MDIxMyAtMDQwMA0KKysrIHB4ZS1maXhlZC5jIDIwMTAtMDgt
-MzAgMTA6NTI6NDkuMzcwOTU3MDYwIC0wNDAwDQpAQCAtMjgxLDcgKzI4MSw3IEBADQogICAgICAg
-by5nYXRld2F5X2lwID0gZGlza19kYXRhLT5nYXRld2F5X2lwOw0KICAgICAgIGdydWJfc3RyY3B5
-ICgoY2hhciAqKSZvLmZpbGVuYW1lWzBdLCBkYXRhLT5maWxlbmFtZSk7DQogICAgICAgby50ZnRw
-X3BvcnQgPSBncnViX2NwdV90b19iZTE2IChHUlVCX1BYRV9URlRQX1BPUlQpOw0KLSAgICAgIG8u
-cGFja2V0X3NpemUgPSBncnViX3B4ZV9ibGtzaXplOw0KKyAgICAgIG8ucGFja2V0X3NpemUgPSBk
-YXRhLT5ibG9ja19zaXplOw0KICAgICAgIGdydWJfcHhlX2NhbGwgKEdSVUJfUFhFTlZfVEZUUF9P
-UEVOLCAmbyk7DQogICAgICAgaWYgKG8uc3RhdHVzKQ0KICAgICAgICB7DQoNCkNoZWVycywNCg0K
-LS1JYW4NCg0K
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig7E82A0D36F404661543958C1
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+Hello. I've just merged all 3 different grub-install's we have in our
+tree to a single grub-install. This work is available as bzr checkout
+under http://bzr.savannah.gnu.org/r/grub/branches/install/. I also
+merged the EFI work by Colin Watson. Can anyone with ieee1275 and efi
+systems test the install branch?
+
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
+
+
+
+--------------enig7E82A0D36F404661543958C1
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.10 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+
+iF4EAREKAAYFAkx8AiQACgkQNak7dOguQgkbgwD/XGKXPWJXfHlK3KALvfMDW6jM
+Ht/Wfe1OMXRoCqA2+GsA/A04GhwRfg7jBtFUUfabsyO0vzdGL+HPE/DTzb33joYw
+=jPLh
+-----END PGP SIGNATURE-----
+
+--------------enig7E82A0D36F404661543958C1--
 
