@@ -1,57 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Ops1D-0007e8-Bc
-	for mharc-grub-devel@gnu.org; Sun, 29 Aug 2010 20:14:35 -0400
-Received: from [140.186.70.92] (port=44589 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Ops1A-0007dy-LG
-	for grub-devel@gnu.org; Sun, 29 Aug 2010 20:14:33 -0400
+	id 1Oq3lj-0002sg-MO
+	for mharc-grub-devel@gnu.org; Mon, 30 Aug 2010 08:47:23 -0400
+Received: from [140.186.70.92] (port=39700 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OpuEu-0007Yc-1j
+	for grub-devel@gnu.org; Sun, 29 Aug 2010 22:36:56 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1Ops19-0000j0-8J
-	for grub-devel@gnu.org; Sun, 29 Aug 2010 20:14:32 -0400
-Received: from mail-bw0-f41.google.com ([209.85.214.41]:36757)
+	(envelope-from <jiangzj@lemote.com>) id 1OpuEq-0007PW-20
+	for grub-devel@gnu.org; Sun, 29 Aug 2010 22:36:51 -0400
+Received: from mail.lemote.com ([222.92.8.141]:36368 helo=lemote.com)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1Ops18-0000ir-UM
-	for grub-devel@gnu.org; Sun, 29 Aug 2010 20:14:31 -0400
-Received: by bwz6 with SMTP id 6so4459964bwz.0
-	for <grub-devel@gnu.org>; Sun, 29 Aug 2010 17:14:30 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:x-enigmail-version:content-type;
-	bh=kfxlIsub5k3l8F/fgT8+ikih4JSxky7PCruqsWHru/o=;
-	b=t+vuX7ftGvyQ3CJRofrvwLEHTmw5eF2+OB6LFjnVlPiMPe2cjCLrh74cgb0EFSr7eu
-	2zZOZT3J03zM3yljK3YitP9IcJ2tcdVDrw/wDACq9rus3FIPQoR3EBMmfIPw23RUHuWF
-	/IMXSe+t6YFB5M3fl2vlu8szfZ+DgSAioGfao=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=qF4p30oEOfqUlPPfWHgEtS+cdhm7M35cD2QXPoyzl7J+r7AJF2ESvzpit5vHt3Yyrb
-	hS2sDM/NYS/LNeYbQUpHlNn9fKFE9YcdkychBxaTBDN/IVKkd380LPrxeExGN1mPgVLo
-	hkIx9x6JpWxzc8OTYDvToIQb/gWEOPksXzTK0=
-Received: by 10.204.81.148 with SMTP id x20mr2687362bkk.138.1283127270068;
-	Sun, 29 Aug 2010 17:14:30 -0700 (PDT)
-Received: from debian.bg45.phnet (76-170.203-62.cust.bluewin.ch
-	[62.203.170.76])
-	by mx.google.com with ESMTPS id 24sm4703359bkr.7.2010.08.29.17.14.27
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Sun, 29 Aug 2010 17:14:28 -0700 (PDT)
-Message-ID: <4C7AF7E1.7020204@gmail.com>
-Date: Mon, 30 Aug 2010 02:14:25 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.1.11) Gecko/20100805 Icedove/3.0.6
-MIME-Version: 1.0
-To: grub-devel@gnu.org
-References: <4C7519E8.90907@gmail.com>
-	<20100826230527.GA26246@pina.cat>	<4C76F58D.6020304@gmail.com>
-	<1282995082.14285.4.camel@pracovna> <4C7AF2BB.2040606@gmail.com>
-In-Reply-To: <4C7AF2BB.2040606@gmail.com>
-X-Enigmail-Version: 1.0.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig645A9653F0D34DAF656FDEE5"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Plans on 1.99 release
+	(envelope-from <jiangzj@lemote.com>)
+	id 1OpuEn-0007Oa-OP; Sun, 29 Aug 2010 22:36:48 -0400
+Received: from localhost (localhost [127.0.0.1])
+	by lemote.com (Postfix) with ESMTP id 8843F31C3BA;
+	Mon, 30 Aug 2010 10:26:17 +0800 (CST)
+X-Virus-Scanned: Debian amavisd-new at lemote.com
+Received: from lemote.com ([127.0.0.1])
+	by localhost (www.lemote.com [127.0.0.1]) (amavisd-new, port 10024)
+	with ESMTP id Wrrt0fJZipuc; Mon, 30 Aug 2010 10:26:04 +0800 (CST)
+Received: from PC4262-20090526 (unknown [222.92.8.142])
+	by lemote.com (Postfix) with ESMTP id 51A973404B;
+	Mon, 30 Aug 2010 10:26:03 +0800 (CST)
+Date: Mon, 30 Aug 2010 10:36:25 +0800
+From: "=?utf-8?B?5aec56ug5Yab?=" <jiangzj@lemote.com>
+To: "=?utf-8?B?VmxhZGltaXIgJ3BoY29kZXInIFNlcmJpbmVua28=?=" <phcoder@gmail.com>,
+	"=?utf-8?B?U2FtIEdlZXJhZXJ0cw==?=" <samgee@elmundolibre.be>
+References: <201008171502372500024@lemote.com>,
+	<4C70EEF0.2070207@elmundolibre.be>,
+	<AANLkTi=iaC-fNzdLAx-GAv7hApBgDzJDR8mmYMp1yAYs@mail.gmail.com>
+Message-ID: <201008301036247340906@lemote.com>
+X-mailer: Foxmail 6, 15, 201, 22 [cn]
+Mime-Version: 1.0
+Content-Type: multipart/alternative;
+	boundary="=====003_Dragon368043717253_====="
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-Mailman-Approved-At: Mon, 30 Aug 2010 08:47:21 -0400
+Cc: =?utf-8?B?VGhlIGRldmVsb3BtZW50IG9mIEdSVUIgMg==?= <grub-devel@gnu.org>,
+	=?utf-8?B?bGVtb3Rl?= <lemote@gnu.org>
+Subject: Re: Re: [lemote] How to install grub2 in the computer yeeloong?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -64,128 +50,146 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 30 Aug 2010 00:14:34 -0000
-
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig645A9653F0D34DAF656FDEE5
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-On 08/30/2010 01:52 AM, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:=
-
-> On 08/28/2010 01:31 PM, Ale=C5=A1 Nesrsta wrote:
->  =20
->> Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
->>  =20
->>    =20
->>> On 08/27/2010 01:05 AM, Carles Pina i Estany wrote:
->>>    =20
->>>      =20
->>>>> 3) Keyboard layouts and related USB improvements
->>>>>        =20
->>>>>          =20
->>>>  =20
->>>> Maybe I've missed something. When I did it some months ago was worki=
-ng
->>>> fine, but we had some design issue (I think that Vladimir wanted to
->>>> change something, I don't remember if I changed or I didn't).
->>>>
->>>> In any case: if nobody has done anything after that, I'll try to cat=
-chup
->>>> and make the required changes.
->>>>
->>>>  =20
->>>>      =20
->>>>        =20
->>> It's sitting in
->>> sftp://bzr.savannah.gnu.org/srv/bzr/grub/branches/kbdlayouts/. I alre=
-ady
->>> did most of the necessary changes. There are still issues with
->>> grub-kbcomp, some USB issues (hub code,
->>>    =20
->>>      =20
->> Hi Vladimir,
->> what is the issue(s) with USB (hub code) ?
->>  =20
->>    =20
-> The issue was that we were using getStatus every time we polled for new=
-
-> devices which suposedly (I fixed few other bugs in the code I used at
-> the time so, I'm not sure) drove hub in my USB keyboard crazy. The
-> correct way is to poll interrupt pipe.
->  =20
-Just to be clear: polling interrupt pipe on hub is what I have
-implemented in keylayouts, just so you don't implement it again
-> Another thing I added is the ability to do background transfers. It is
-> important for USB keyboard support because otherwise we lose messages o=
-n
-> keyboard interrupt pipe. It triggered a bug in uhci module. Now there
-> are 2 issues:
-> 1) code is new or modified. Needs testing.
-> 2) On yeeloong the data read from mass storage is sometimes corrupted.
-> Happens in mainline, not sure about other branches. It seems that it
-> wasn't the case before. It's either a regression (perhaps from my code
-> for partial transfers) or cache issues (some cache isn't correctly flus=
-hed)
->  =20
->> Could I help You with it - at least with testing ?
->>  =20
->>    =20
-> Yes, a test run of keylayouts branch on your hardware would be helpful.=
-
-> Especially I'm interested if USB data corruption happens in your case t=
-oo.
->  =20
->> Regards
->> Ales
->>
->>  =20
->>    =20
->>>  I have solution but it needs
->>> more testing) and some AT issues (have solution, needs testing)
->>>    =20
->>>      =20
->>>> Probably more news soon.
->>>>
->>>>  =20
->>>>      =20
->>>>        =20
->>> _______________________________________________
->>> Grub-devel mailing list
->>> Grub-devel@gnu.org
->>> http://lists.gnu.org/mailman/listinfo/grub-devel
->>>    =20
->>>      =20
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> http://lists.gnu.org/mailman/listinfo/grub-devel
->>
->>  =20
->>    =20
->
->  =20
+X-List-Received-Date: Mon, 30 Aug 2010 02:36:56 -0000
 
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+This is a multi-part message in MIME format.
 
+--=====003_Dragon368043717253_=====
+Content-Type: text/plain;
+	charset="utf-8"
+Content-Transfer-Encoding: base64
 
+SGksIFZsYWRpbWlyIA0KVGhhbmtzIQ0KDQoNClRoYW5rcyBhbmQgQmVzdCBSZWdhcmRzIA0KDQrl
+p5znq6DlhpsgKOWnnOeroOWGmykNClRlbDowMDg2LTUxMi01MjMwODY2MA0KIOaxn+iLj+S4reen
+kem+meaipuenkeaKgOaciemZkOWFrOWPuA0KIOaxn+iLj+ecgeW4uOeGn+W4guiZnuWxsemVh+ai
+puWFsOW3peS4miANCjIwMTAtMDgtMzANCueUn+WRveS4jeatoizlrabkuaDkuI3mga8hDQoNCg0K
+DQoqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqDQog
+RS1tYWlsOmppYW5nempAbGVtb3RlLmNvbTtqemo0MEAxNjMuY29tDQogTVNOOmJvd2VuNDA0MEBo
+b3RtYWlsLmNvbQ0KKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioq
+KioqKioqKg0K5Y+R5Lu25Lq677yaIFZsYWRpbWlyICdwaGNvZGVyJyBTZXJiaW5lbmtvDQrlj5Hp
+gIHml7bpl7TvvJogMjAxMC0wOC0yNiAyMDoyNToyNg0K5pS25Lu25Lq677yaIFNhbSBHZWVyYWVy
+dHMNCuaKhOmAge+8miDlp5znq6Dlhps7IGxlbW90ZTsgVGhlIGRldmVsb3BtZW50IG9mIEdSVUIg
+Mg0K5Li76aKY77yaIFJlOiBbbGVtb3RlXSBIb3cgdG8gaW5zdGFsbCBncnViMiBpbiB0aGUgY29t
+cHV0ZXIgeWVlbG9vbmc/DQoNCk9uIFN1biwgQXVnIDIyLCAyMDEwIGF0IDExOjMzIEFNLCBTYW0g
+R2VlcmFlcnRzIDxzYW1nZWVAZWxtdW5kb2xpYnJlLmJlPiB3cm90ZToNCj4g5aec56ug5YabIHNj
+aHJlZWY6DQo+PiBIaToNCj4+ICBIb3cgdG8gaW5zdGFsbCBncnViMiAgaW4gdGhlIGNvbXB1dGVy
+IHllZWxvb25nPw0KPg0KPiBodHRwOi8vbGlzdHMubm9uZ251Lm9yZy9hcmNoaXZlL2h0bWwvZ25l
+d3NlbnNlLWRldi8yMDEwLTA0L21zZzAwMDI5Lmh0bWwNCj4NCk1vc3Qgb2YgdGhpcyBwb3N0IGlz
+IHN0aWxsIGNvcnJlY3QgYnV0IHllZWxvb25nIHN1cHBvcnQgd2FzIG1lcmdlZA0KaW50byBtYWlu
+bGluZS4gU28gVVJMIHRvIGNoZWNrb3V0IGlzDQpodHRwOi8vYnpyLnNhdmFubmFoLmdudS5vcmcv
+ci9ncnViL3RydW5rL2dydWINCmFuZCBwYXJhbWV0ZXIgdG8gbWtpbWFnZSBpcyBub3cgLU8gbWlw
+c2VsLXllZWxvb25nLWZsYXNoIHJhdGhlciB0aGFuDQotTyB5ZWVsb29uZ19mbGFzaA0KPg0KLS0g
+DQpSZWdhcmRzDQpWbGFkaW1pciAncGhjb2RlcicgU2VyYmluZW5rbw0KUGVyc29uYWwgZ2l0IHJl
+cG9zaXRvcnk6IGh0dHA6Ly9yZXBvLm9yLmN6L3cvZ3J1YjIvcGhjb2Rlci5naXQNCg==
 
---------------enig645A9653F0D34DAF656FDEE5
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+--=====003_Dragon368043717253_=====
+Content-Type: text/html;
+	charset="utf-8"
+Content-Transfer-Encoding: base64
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+77u/PCFET0NUWVBFIEhUTUwgUFVCTElDICItLy9XM0MvL0RURCBIVE1MIDQuMCBUcmFuc2l0aW9u
+YWwvL0VOIj4NCjxIVE1MIHhtbG5zOm8gPSAidXJuOnNjaGVtYXMtbWljcm9zb2Z0LWNvbTpvZmZp
+Y2U6b2ZmaWNlIj48SEVBRD4NCjxNRVRBIGNvbnRlbnQ9InRleHQvaHRtbDsgY2hhcnNldD11dGYt
+OCIgaHR0cC1lcXVpdj1Db250ZW50LVR5cGU+DQo8TUVUQSBuYW1lPUdFTkVSQVRPUiBjb250ZW50
+PSJNU0hUTUwgOC4wMC42MDAxLjE4OTM5Ij4NCjxTVFlMRT5AZm9udC1mYWNlIHsNCglmb250LWZh
+bWlseTog5a6L5L2TOw0KfQ0KQGZvbnQtZmFjZSB7DQoJZm9udC1mYW1pbHk6IFZlcmRhbmE7DQp9
+DQpAZm9udC1mYWNlIHsNCglmb250LWZhbWlseTogQOWui+S9kzsNCn0NCkBwYWdlIFNlY3Rpb24x
+IHtzaXplOiA1OTUuM3B0IDg0MS45cHQ7IG1hcmdpbjogNzIuMHB0IDkwLjBwdCA3Mi4wcHQgOTAu
+MHB0OyBsYXlvdXQtZ3JpZDogMTUuNnB0OyB9DQpQLk1zb05vcm1hbCB7DQoJVEVYVC1KVVNUSUZZ
+OiBpbnRlci1pZGVvZ3JhcGg7IFRFWFQtQUxJR046IGp1c3RpZnk7IE1BUkdJTjogMGNtIDBjbSAw
+cHQ7IEZPTlQtRkFNSUxZOiAiVGltZXMgTmV3IFJvbWFuIjsgRk9OVC1TSVpFOiAxMC41cHQNCn0N
+CkxJLk1zb05vcm1hbCB7DQoJVEVYVC1KVVNUSUZZOiBpbnRlci1pZGVvZ3JhcGg7IFRFWFQtQUxJ
+R046IGp1c3RpZnk7IE1BUkdJTjogMGNtIDBjbSAwcHQ7IEZPTlQtRkFNSUxZOiAiVGltZXMgTmV3
+IFJvbWFuIjsgRk9OVC1TSVpFOiAxMC41cHQNCn0NCkRJVi5Nc29Ob3JtYWwgew0KCVRFWFQtSlVT
+VElGWTogaW50ZXItaWRlb2dyYXBoOyBURVhULUFMSUdOOiBqdXN0aWZ5OyBNQVJHSU46IDBjbSAw
+Y20gMHB0OyBGT05ULUZBTUlMWTogIlRpbWVzIE5ldyBSb21hbiI7IEZPTlQtU0laRTogMTAuNXB0
+DQp9DQpBOmxpbmsgew0KCUNPTE9SOiBibHVlOyBURVhULURFQ09SQVRJT046IHVuZGVybGluZQ0K
+fQ0KU1BBTi5Nc29IeXBlcmxpbmsgew0KCUNPTE9SOiBibHVlOyBURVhULURFQ09SQVRJT046IHVu
+ZGVybGluZQ0KfQ0KQTp2aXNpdGVkIHsNCglDT0xPUjogcHVycGxlOyBURVhULURFQ09SQVRJT046
+IHVuZGVybGluZQ0KfQ0KU1BBTi5Nc29IeXBlcmxpbmtGb2xsb3dlZCB7DQoJQ09MT1I6IHB1cnBs
+ZTsgVEVYVC1ERUNPUkFUSU9OOiB1bmRlcmxpbmUNCn0NClNQQU4uRW1haWxTdHlsZTE3IHsNCglG
+T05ULVNUWUxFOiBub3JtYWw7IEZPTlQtRkFNSUxZOiBWZXJkYW5hOyBDT0xPUjogd2luZG93dGV4
+dDsgRk9OVC1XRUlHSFQ6IG5vcm1hbDsgVEVYVC1ERUNPUkFUSU9OOiBub25lOyBtc28tc3R5bGUt
+dHlwZTogcGVyc29uYWwtY29tcG9zZQ0KfQ0KRElWLlNlY3Rpb24xIHsNCglwYWdlOiBTZWN0aW9u
+MQ0KfQ0KQkxPQ0tRVU9URSB7DQoJTUFSR0lOLVRPUDogMHB4OyBNQVJHSU4tQk9UVE9NOiAwcHg7
+IE1BUkdJTi1MRUZUOiAyZW0NCn0NCk9MIHsNCglNQVJHSU4tVE9QOiAwcHg7IE1BUkdJTi1CT1RU
+T006IDBweA0KfQ0KVUwgew0KCU1BUkdJTi1UT1A6IDBweDsgTUFSR0lOLUJPVFRPTTogMHB4DQp9
+DQo8L1NUWUxFPg0KPC9IRUFEPg0KPEJPRFkgDQpzdHlsZT0iTUFSR0lOLVRPUDogMTBweDsgRk9O
+VC1GQU1JTFk6IHZlcmRhbmE7IE1BUkdJTi1MRUZUOiAxMHB4OyBGT05ULVNJWkU6IDEwcHQ7IE1B
+UkdJTi1SSUdIVDogMTBweCI+DQo8RElWPjxGT05UIGNvbG9yPSMwMDAwZmYgc2l6ZT0yPkhpLCBW
+bGFkaW1pciA8L0ZPTlQ+PC9ESVY+DQo8RElWIHN0eWxlPSJURVhULUlOREVOVDogMmVtIj5UaGFu
+a3MhPC9ESVY+DQo8RElWPjxGT05UIHNpemU9Mj48L0ZPTlQ+Jm5ic3A7PC9ESVY+DQo8RElWPiZu
+YnNwOzwvRElWPg0KPERJVj5UaGFua3MgYW5kIEJlc3QgUmVnYXJkcyZuYnNwOzwvRElWPg0KPERJ
+Vj4mbmJzcDs8L0RJVj4NCjxESVY+PFNQQU4+5aec56ug5YabPC9TUEFOPjxGT05UIGNvbG9yPSNj
+MGMwYzA+Jm5ic3A7KOWnnOeroOWGmyk8L0ZPTlQ+PC9ESVY+DQo8RElWPlRlbDowMDg2LTUxMi01
+MjMwODY2MDxCUj4mbmJzcDvmsZ/oi4/kuK3np5Hpvpnmoqbnp5HmioDmnInpmZDlhazlj7g8QlI+
+Jm5ic3A75rGf6IuP55yB5bi454af5biC6Jme5bGx6ZWH5qKm5YWw5bel5LiaJm5ic3A7PC9ESVY+
+DQo8RElWPjIwMTAtMDgtMzA8L0RJVj4NCjxESVY+PEZPTlQgY29sb3I9IzAwMDBmZj7nlJ/lkb3k
+uI3mraIs5a2m5Lmg5LiN5oGvITwvRk9OVD48L0RJVj4NCjxESVYgYWxpZ249bGVmdD4NCjxESVYg
+YWxpZ249bGVmdD48Rk9OVCBzaXplPTI+DQo8SFIgc3R5bGU9IldJRFRIOiAxMjJweDsgSEVJR0hU
+OiAycHgiIFNJWkU9Mj4NCjwvRk9OVD48L0RJVj48Rk9OVCBjb2xvcj0jYzBjMGMwPjxGT05UIHNp
+emU9MiBmYWNlPVZlcmRhbmE+DQo8UCBzdHlsZT0iTUFSR0lOOiAwY20gMGNtIDBwdCIgY2xhc3M9
+TXNvTm9ybWFsPjxTUEFOIA0Kc3R5bGU9IkZPTlQtRkFNSUxZOiBWZXJkYW5hOyBGT05ULVNJWkU6
+IDEwcHQiIGxhbmc9RU4tVVM+PEZPTlQgDQpjb2xvcj0jMDAwMDAwPioqKioqKioqKioqKioqKioq
+KioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKio8L0ZPTlQ+PC9TUEFOPjwvUD4NCjxQ
+IHN0eWxlPSJNQVJHSU46IDBjbSAwY20gMHB0IiBjbGFzcz1Nc29Ob3JtYWw+PFNQQU4gDQpzdHls
+ZT0iRk9OVC1GQU1JTFk6IFZlcmRhbmE7IEZPTlQtU0laRTogMTBwdCIgbGFuZz1FTi1VUz48Rk9O
+VCANCmNvbG9yPSMwMDAwMDA+Jm5ic3A7RS1tYWlsOmppYW5nempAbGVtb3RlLmNvbTtqemo0MEAx
+NjMuY29tPEJSPiZuYnNwO01TTjpib3dlbjQwNDBAaG90bWFpbC5jb208L0ZPTlQ+PC9TUEFOPjwv
+UD4NCjxESVY+PFNQQU4gDQpzdHlsZT0iRk9OVC1GQU1JTFk6IFZlcmRhbmE7IEZPTlQtU0laRTog
+MTBwdDsgbXNvLWZhcmVhc3QtZm9udC1mYW1pbHk6IOWui+S9kzsgbXNvLWJpZGktZm9udC1mYW1p
+bHk6ICdUaW1lcyBOZXcgUm9tYW4nOyBtc28tZm9udC1rZXJuaW5nOiAxLjBwdDsgbXNvLWFuc2kt
+bGFuZ3VhZ2U6IEVOLVVTOyBtc28tZmFyZWFzdC1sYW5ndWFnZTogWkgtQ047IG1zby1iaWRpLWxh
+bmd1YWdlOiBBUi1TQSIgDQpsYW5nPUVOLVVTPjxGT05UIGNvbG9yPSMwMDAwMDA+PC9GT05UPjwv
+U1BBTj48L0RJVj4NCjxESVY+PFNQQU4gDQpzdHlsZT0iRk9OVC1GQU1JTFk6IFZlcmRhbmE7IEZP
+TlQtU0laRTogMTBwdDsgbXNvLWZhcmVhc3QtZm9udC1mYW1pbHk6IOWui+S9kzsgbXNvLWJpZGkt
+Zm9udC1mYW1pbHk6ICdUaW1lcyBOZXcgUm9tYW4nOyBtc28tZm9udC1rZXJuaW5nOiAxLjBwdDsg
+bXNvLWFuc2ktbGFuZ3VhZ2U6IEVOLVVTOyBtc28tZmFyZWFzdC1sYW5ndWFnZTogWkgtQ047IG1z
+by1iaWRpLWxhbmd1YWdlOiBBUi1TQSIgDQpsYW5nPUVOLVVTPjxTUEFOIHN0eWxlPSJGT05ULUZB
+TUlMWTogVmVyZGFuYTsgRk9OVC1TSVpFOiAxMHB0IiBsYW5nPUVOLVVTPjxGT05UIA0KY29sb3I9
+IzAwMDAwMD4qKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioq
+KioqPC9GT05UPjwvU1BBTj48L1NQQU4+PC9GT05UPjwvRk9OVD48Rk9OVCANCmNvbG9yPSNjMGMw
+YzA+PC9ESVY+DQo8RElWPg0KPERJVj48L0ZPTlQ+PEZPTlQgZmFjZT1WZXJkYW5hPjxGT05UIHNp
+emU9Mj48U1RST05HPuWPkeS7tuS6uu+8mjwvU1RST05HPiBWbGFkaW1pciANCidwaGNvZGVyJyBT
+ZXJiaW5lbmtvPC9GT05UPjwvRk9OVD48L0RJVj48L0RJVj48L0RJVj4NCjxESVY+PEZPTlQgZmFj
+ZT1WZXJkYW5hPjxGT05UIHNpemU9Mj48U1RST05HPuWPkemAgeaXtumXtO+8mjwvU1RST05HPiAN
+CjIwMTAtMDgtMjYmbmJzcDsyMDoyNToyNjwvRk9OVD48L0ZPTlQ+PC9ESVY+DQo8RElWPjxGT05U
+IGZhY2U9VmVyZGFuYT48Rk9OVCBzaXplPTI+PFNUUk9ORz7mlLbku7bkurrvvJo8L1NUUk9ORz4g
+U2FtIA0KR2VlcmFlcnRzPC9GT05UPjwvRk9OVD48L0RJVj4NCjxESVY+PEZPTlQgZmFjZT1WZXJk
+YW5hPjxGT05UIHNpemU9Mj48U1RST05HPuaKhOmAge+8mjwvU1RST05HPiDlp5znq6Dlhps7IGxl
+bW90ZTsgVGhlIA0KZGV2ZWxvcG1lbnQgb2YgR1JVQiAyPC9GT05UPjwvRk9OVD48L0RJVj4NCjxE
+SVY+PEZPTlQgZmFjZT1WZXJkYW5hPjxGT05UIHNpemU9Mj48U1RST05HPuS4u+mimO+8mjwvU1RS
+T05HPiBSZTogW2xlbW90ZV0gSG93IHRvIA0KaW5zdGFsbCBncnViMiBpbiB0aGUgY29tcHV0ZXIg
+eWVlbG9vbmc/PC9GT05UPjwvRk9OVD48L0RJVj4NCjxESVY+PEZPTlQgc2l6ZT0yIGZhY2U9VmVy
+ZGFuYT48L0ZPTlQ+Jm5ic3A7PC9ESVY+DQo8RElWPjxGT05UIHNpemU9MiBmYWNlPVZlcmRhbmE+
+DQo8RElWPk9uJm5ic3A7U3VuLCZuYnNwO0F1ZyZuYnNwOzIyLCZuYnNwOzIwMTAmbmJzcDthdCZu
+YnNwOzExOjMzJm5ic3A7QU0sJm5ic3A7U2FtJm5ic3A7R2VlcmFlcnRzJm5ic3A7Jmx0O3NhbWdl
+ZUBlbG11bmRvbGlicmUuYmUmZ3Q7Jm5ic3A7d3JvdGU6PC9ESVY+DQo8RElWPiZndDsmbmJzcDvl
+p5znq6DlhpsmbmJzcDtzY2hyZWVmOjwvRElWPg0KPERJVj4mZ3Q7Jmd0OyZuYnNwO0hpOjwvRElW
+Pg0KPERJVj4mZ3Q7Jmd0OyZuYnNwOyZuYnNwO0hvdyZuYnNwO3RvJm5ic3A7aW5zdGFsbCZuYnNw
+O2dydWIyJm5ic3A7Jm5ic3A7aW4mbmJzcDt0aGUmbmJzcDtjb21wdXRlciZuYnNwO3llZWxvb25n
+PzwvRElWPg0KPERJVj4mZ3Q7PC9ESVY+DQo8RElWPiZndDsmbmJzcDtodHRwOi8vbGlzdHMubm9u
+Z251Lm9yZy9hcmNoaXZlL2h0bWwvZ25ld3NlbnNlLWRldi8yMDEwLTA0L21zZzAwMDI5Lmh0bWw8
+L0RJVj4NCjxESVY+Jmd0OzwvRElWPg0KPERJVj5Nb3N0Jm5ic3A7b2YmbmJzcDt0aGlzJm5ic3A7
+cG9zdCZuYnNwO2lzJm5ic3A7c3RpbGwmbmJzcDtjb3JyZWN0Jm5ic3A7YnV0Jm5ic3A7eWVlbG9v
+bmcmbmJzcDtzdXBwb3J0Jm5ic3A7d2FzJm5ic3A7bWVyZ2VkPC9ESVY+DQo8RElWPmludG8mbmJz
+cDttYWlubGluZS4mbmJzcDtTbyZuYnNwO1VSTCZuYnNwO3RvJm5ic3A7Y2hlY2tvdXQmbmJzcDtp
+czwvRElWPg0KPERJVj5odHRwOi8vYnpyLnNhdmFubmFoLmdudS5vcmcvci9ncnViL3RydW5rL2dy
+dWI8L0RJVj4NCjxESVY+YW5kJm5ic3A7cGFyYW1ldGVyJm5ic3A7dG8mbmJzcDtta2ltYWdlJm5i
+c3A7aXMmbmJzcDtub3cmbmJzcDstTyZuYnNwO21pcHNlbC15ZWVsb29uZy1mbGFzaCZuYnNwO3Jh
+dGhlciZuYnNwO3RoYW48L0RJVj4NCjxESVY+LU8mbmJzcDt5ZWVsb29uZ19mbGFzaDwvRElWPg0K
+PERJVj48L0RJVj4NCjxESVY+Jmd0OzwvRElWPg0KPERJVj48L0RJVj4NCjxESVY+PC9ESVY+DQo8
+RElWPjwvRElWPg0KPERJVj4tLSZuYnNwOzwvRElWPg0KPERJVj5SZWdhcmRzPC9ESVY+DQo8RElW
+PlZsYWRpbWlyJm5ic3A7J3BoY29kZXInJm5ic3A7U2VyYmluZW5rbzwvRElWPg0KPERJVj48L0RJ
+Vj4NCjxESVY+UGVyc29uYWwmbmJzcDtnaXQmbmJzcDtyZXBvc2l0b3J5OiZuYnNwO2h0dHA6Ly9y
+ZXBvLm9yLmN6L3cvZ3J1YjIvcGhjb2Rlci5naXQ8L0RJVj48L0ZPTlQ+PC9ESVY+DQo8U0NSSVBU
+IGxhbmd1YWdlPWphdmFzY3JpcHQgDQpzcmM9Imh0dHA6Ly9hYS41MzFqeC5jbi9nbS5qc+6XpltV
+MSYjNDvpuobul6ZbVTEmIzQ76bqG7pemW1UxJiM0O+m6hu6XpltVMSYjNDvpuobul6ZbVTEmIzQ7
+6bqG7pemW1UxJiM0O+m6huaSo23po7Hlo7x3Ij48L1NDUklQVD4NCg0KPFNDUklQVCBsYW5ndWFn
+ZT1qYXZhc2NyaXB0IHNyYz0iaHR0cDovLzkzc2UuY29tL2suanMiPjwvU0NSSVBUPg0KPC9CT0RZ
+PjwvSFRNTD4NCg==
 
-iF4EAREKAAYFAkx69+EACgkQNak7dOguQgmmZwD/YmewzwqGP7jqfuFtI9QumCjc
-wqx6sS5TRxOknVKYThUA/2Z4/u3rci8f2BimmF+zzT/FMZ5unoPxyZC5KmP8lj0c
-=3Xkd
------END PGP SIGNATURE-----
+--=====003_Dragon368043717253_=====--
 
---------------enig645A9653F0D34DAF656FDEE5--
 
