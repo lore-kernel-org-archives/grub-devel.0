@@ -1,32 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OqW9c-0006vf-Vk
-	for mharc-grub-devel@gnu.org; Tue, 31 Aug 2010 15:05:57 -0400
-Received: from [140.186.70.92] (port=35596 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OqW9W-0006rt-Cx
-	for grub-devel@gnu.org; Tue, 31 Aug 2010 15:05:55 -0400
+	id 1OqWJh-0001FV-OB
+	for mharc-grub-devel@gnu.org; Tue, 31 Aug 2010 15:16:21 -0400
+Received: from [140.186.70.92] (port=34942 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OqWJe-0001FL-Tx
+	for grub-devel@gnu.org; Tue, 31 Aug 2010 15:16:19 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <johnlumby@hotmail.com>) id 1OqW9R-00040r-Bz
-	for grub-devel@gnu.org; Tue, 31 Aug 2010 15:05:50 -0400
-Received: from col0-omc3-s12.col0.hotmail.com ([65.55.34.150]:21515)
+	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1OqWJd-0005so-Mp
+	for grub-devel@gnu.org; Tue, 31 Aug 2010 15:16:18 -0400
+Received: from caffeine.csclub.uwaterloo.ca ([129.97.134.17]:53429)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <johnlumby@hotmail.com>) id 1OqW9R-00040k-6v
-	for grub-devel@gnu.org; Tue, 31 Aug 2010 15:05:45 -0400
-Received: from COL116-W35 ([65.55.34.135]) by col0-omc3-s12.col0.hotmail.com
-	with Microsoft SMTPSVC(6.0.3790.4675); 
-	Tue, 31 Aug 2010 12:05:43 -0700
-Message-ID: <COL116-W35B5396B6E6649360C79C4A38A0@phx.gbl>
-Content-Type: multipart/alternative;
-	boundary="_36d30d97-34a8-4dbe-9399-5638822f4530_"
-X-Originating-IP: [174.89.120.183]
-From: John Lumby <johnlumby@hotmail.com>
-To: <grub-devel@gnu.org>
-Date: Tue, 31 Aug 2010 15:05:43 -0400
-Importance: Normal
+	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1OqWJd-0005sV-KZ
+	for grub-devel@gnu.org; Tue, 31 Aug 2010 15:16:17 -0400
+Received: from caffeine.csclub.uwaterloo.ca (localhost [127.0.0.1])
+	by caffeine.csclub.uwaterloo.ca (Postfix) with ESMTP id 54183AC4A
+	for <grub-devel@gnu.org>; Tue, 31 Aug 2010 15:16:16 -0400 (EDT)
+Received: by caffeine.csclub.uwaterloo.ca (Postfix, from userid 20367)
+	id 485F4AC73; Tue, 31 Aug 2010 15:16:16 -0400 (EDT)
+Date: Tue, 31 Aug 2010 15:16:16 -0400
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Message-ID: <20100831191616.GE2632@caffeine.csclub.uwaterloo.ca>
+References: <COL116-W35B5396B6E6649360C79C4A38A0@phx.gbl>
 MIME-Version: 1.0
-X-OriginalArrivalTime: 31 Aug 2010 19:05:43.0861 (UTC)
-	FILETIME=[82EE3E50:01CB493F]
-X-detected-operating-system: by eggs.gnu.org: Windows 2000 SP4, XP SP1+
-Subject: status of grub netboot in GRUB2
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <COL116-W35B5396B6E6649360C79C4A38A0@phx.gbl>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+From: lsorense@csclub.uwaterloo.ca (Lennart Sorensen)
+X-Virus-Scanned: ClamAV using ClamSMTP
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: status of grub netboot in GRUB2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -39,66 +41,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 31 Aug 2010 19:05:55 -0000
+X-List-Received-Date: Tue, 31 Aug 2010 19:16:20 -0000
 
---_36d30d97-34a8-4dbe-9399-5638822f4530_
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+On Tue, Aug 31, 2010 at 03:05:43PM -0400, John Lumby wrote:
+> Anyone know if any work is being done on implementing a netboot function into GRUB2 similar to what is available in GRUB1?    I.e.,   
+>    .   supports current network hardware with self-contained drivers
+>    .  does not require PXE hardware
+>    .  does not require any other software
 
+What is the point of having a bootloader that needs to sit on a disk on
+a box, when then network boots?  With PXE and the like you don't need
+any disk and means you are really net booting.
 
-Anyone know if any work is being done on implementing a netboot function in=
-to GRUB2 similar to what is available in GRUB1?    I.e.=2C  =20
-   .   supports current network hardware with self-contained drivers
-   .  does not require PXE hardware
-   .  does not require any other software
+Of course I am just a user, so what do I know.  I just don't see the use.
 
-I see this article in this forum talking about some plans=20
-http://lists.gnu.org/archive/html/grub-devel/2006-05/msg00058.html
+> I see this article in this forum talking about some plans 
+> http://lists.gnu.org/archive/html/grub-devel/2006-05/msg00058.html
+> 
+> and this one more recently
+> http://lists.gnu.org/archive/html/grub-devel/2008-01/msg00640.html
+> 
+>  -  but they are all years ago ...
+> 
+> Or -  is there any kind of netboot functionality in GRUB2 or being worked on by anyone?
 
-and this one more recently
-http://lists.gnu.org/archive/html/grub-devel/2008-01/msg00640.html
+Pretty sure it supports PXE, which is useful.  Most modern PCs support
+PXE.
 
- -  but they are all years ago ...
-
-Or -  is there any kind of netboot functionality in GRUB2 or being worked o=
-n by anyone?
-
-John Lumby
- 		 	   		  =
-
---_36d30d97-34a8-4dbe-9399-5638822f4530_
-Content-Type: text/html; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
-
-<html>
-<head>
-<style><!--
-.hmmessage P
-{
-margin:0px=3B
-padding:0px
-}
-body.hmmessage
-{
-font-size: 10pt=3B
-font-family:Tahoma
-}
---></style>
-</head>
-<body class=3D'hmmessage'>
-Anyone know if any work is being done on implementing a netboot function in=
-to GRUB2 similar to what is available in GRUB1?&nbsp=3B&nbsp=3B&nbsp=3B I.e=
-.=2C&nbsp=3B&nbsp=3B <br>&nbsp=3B&nbsp=3B .&nbsp=3B&nbsp=3B supports curren=
-t network hardware with self-contained drivers<br>&nbsp=3B&nbsp=3B .&nbsp=
-=3B does not require PXE hardware<br>&nbsp=3B&nbsp=3B .&nbsp=3B does not re=
-quire any other software<br><br>I see this article in this forum talking ab=
-out some plans <br>http://lists.gnu.org/archive/html/grub-devel/2006-05/msg=
-00058.html<br><br>and this one more recently<br>http://lists.gnu.org/archiv=
-e/html/grub-devel/2008-01/msg00640.html<br><br> -&nbsp=3B but they are all =
-years ago ...<br><br>Or -&nbsp=3B is there any kind of netboot functionalit=
-y in GRUB2 or being worked on by anyone?<br><br>John Lumby<br> 		 	   		  <=
-/body>
-</html>=
-
---_36d30d97-34a8-4dbe-9399-5638822f4530_--
+-- 
+Len Sorensen
 
