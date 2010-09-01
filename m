@@ -1,43 +1,30 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OqciE-0000M4-Ll
-	for mharc-grub-devel@gnu.org; Tue, 31 Aug 2010 22:06:06 -0400
-Received: from [140.186.70.92] (port=51981 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OqciC-0000Lz-1N
-	for grub-devel@gnu.org; Tue, 31 Aug 2010 22:06:04 -0400
+	id 1OqmT8-0007yw-NZ
+	for mharc-grub-devel@gnu.org; Wed, 01 Sep 2010 08:31:10 -0400
+Received: from [140.186.70.92] (port=58114 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OqmT5-0007rt-2p
+	for grub-devel@gnu.org; Wed, 01 Sep 2010 08:31:08 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <seth.goldberg@oracle.com>) id 1OqciA-0000PE-T6
-	for grub-devel@gnu.org; Tue, 31 Aug 2010 22:06:03 -0400
-Received: from rcsinet10.oracle.com ([148.87.113.121]:24233)
+	(envelope-from <blusseau@zetam.org>) id 1OqmT3-00072H-H1
+	for grub-devel@gnu.org; Wed, 01 Sep 2010 08:31:06 -0400
+Received: from smtpout01s1.x-echo.com ([193.252.149.37]:35388)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <seth.goldberg@oracle.com>) id 1OqciA-0000P8-L8
-	for grub-devel@gnu.org; Tue, 31 Aug 2010 22:06:02 -0400
-Received: from rcsinet13.oracle.com (rcsinet13.oracle.com [148.87.113.125])
-	by rcsinet10.oracle.com (Switch-3.4.2/Switch-3.4.2) with ESMTP id
-	o8125xub032111
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
-	for <grub-devel@gnu.org>; Wed, 1 Sep 2010 02:06:01 GMT
-Received: from acsmt354.oracle.com (acsmt354.oracle.com [141.146.40.154])
-	by rcsinet13.oracle.com (Switch-3.4.2/Switch-3.4.1) with ESMTP id
-	o8125xp2012970 for <grub-devel@gnu.org>; Wed, 1 Sep 2010 02:05:59 GMT
-Received: from abhmt003.oracle.com by acsmt355.oracle.com
-	with ESMTP id 566101401283306740; Tue, 31 Aug 2010 19:05:40 -0700
-Received: from bergsoft (/129.153.3.87)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Tue, 31 Aug 2010 19:05:39 -0700
-Date: Tue, 31 Aug 2010 19:03:50 -0700 (PDT)
-From: Seth Goldberg <seth.goldberg@oracle.com>
-X-X-Sender: sethg@bergsoft.local
-To: The development of GNU GRUB <grub-devel@gnu.org>
-In-Reply-To: <20100831211952.GE21862@riva.ucam.org>
-Message-ID: <alpine.GSO.2.00.1008311902510.716280@oretfbsg.ybpny>
-References: <AANLkTinT=JKEahHZ0tnN7NRq8OuqMCvki68CTjvsvGOn@mail.gmail.com>
-	<4C7D674F.1060703@oracle.com>
-	<20100831211952.GE21862@riva.ucam.org>
-User-Agent: Alpine 2.00 (GSO 1167 2008-08-23)
+	(envelope-from <blusseau@zetam.org>) id 1OqmT3-00071Z-Bm
+	for grub-devel@gnu.org; Wed, 01 Sep 2010 08:31:05 -0400
+Received: from colinux.localdomain (localhost.localdomain [127.0.0.1])
+	by colinux.localdomain (SMTP Server) with ESMTP id 7D1C01000E
+	for <grub-devel@gnu.org>; Wed,  1 Sep 2010 14:25:40 +0200 (CEST)
+To: grub-devel@gnu.org
+From: Yves Blusseau <blusseau@zetam.org>
+Date: Wed, 01 Sep 2010 14:25:40 +0200
+Message-ID: <20100901122511.7615.48954.stgit@colinux.localdomain>
+User-Agent: StGit/0.15-97-g9680
 MIME-Version: 1.0
-Content-Type: TEXT/PLAIN; charset=US-ASCII; format=flowed
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-AV-Checked: ClamAV using ClamSMTP
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: GRUB2 and libzfs on Solaris
+Subject: [PATCH 0/2] Add some usefull variables
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,43 +37,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 01 Sep 2010 02:06:05 -0000
+X-List-Received-Date: Wed, 01 Sep 2010 12:31:08 -0000
 
-Hi,
+Hi, i have defined some usefull variables in configure.ac, so they can be
+used in the script or source files.
 
-   This fixes the emu build when libzfs is in use.  Note that changes to 
-$top_srcdir/Makefile.util.def are also required -- effectively just inserting 
-"$(LIBZFS) $(LIBNVPAIR)" to the ldadd lines of each util program.
+---
 
+ ChangeLog.new-variables     |    2 ++
+ ChangeLog.use-new-variables |    6 ++++++
+ configure.ac                |   15 +++++++++++++++
+ util/grub-install.in        |   19 +++----------------
+ util/grub-mkconfig.in       |   16 +++-------------
+ util/grub-reboot.in         |   16 ++--------------
+ util/grub-set-default.in    |   16 ++--------------
+ 7 files changed, 33 insertions(+), 57 deletions(-)
+ create mode 100644 ChangeLog.new-variables
+ create mode 100644 ChangeLog.use-new-variables
 
-=== modified file 'grub-core/Makefile.core.def'
---- grub-core/Makefile.core.def	2010-08-31 23:29:58 +0000
-+++ grub-core/Makefile.core.def	2010-09-01 02:00:30 +0000
-@@ -157,6 +157,7 @@
-
-    emu = disk/host.c;
-    emu = gnulib/progname.c;
-+  emu = gnulib/error.c;
-    emu = kern/emu/console.c;
-    emu = kern/emu/getroot.c;
-    emu = kern/emu/hostdisk.c;
-@@ -180,7 +181,7 @@
-
-    ldadd = 'kernel.img$(EXEEXT)';
-    ldadd = '$(MODULE_FILES)';
--  ldadd = '$(LIBUTIL) $(LIBCURSES) $(LIBSDL) $(LIBUSB) $(LIBPCIACCESS) $(LIBDEVMAPPER)';
-+  ldadd = '$(LIBUTIL) $(LIBCURSES) $(LIBSDL) $(LIBUSB) $(LIBPCIACCESS) $(LIBDEVMAPPER) $(LIBZFS) $(LIBNVPAIR)';
-
-    enable = emu;
-  };
-@@ -193,7 +194,7 @@
-    emu_nodist = symlist.c;
-
-    ldadd = 'kernel.img$(EXEEXT)';
--  ldadd = '$(LIBUTIL) $(LIBCURSES) $(LIBSDL) $(LIBUSB) $(LIBPCIACCESS) $(LIBDEVMAPPER)';
-+  ldadd = '$(LIBUTIL) $(LIBCURSES) $(LIBSDL) $(LIBUSB) $(LIBPCIACCESS) $(LIBDEVMAPPER) $(LIBZFS) $(LIBNVPAIR)';
-
-    enable = emu;
-  };
-
+-- 
+Yves Blusseau
 
