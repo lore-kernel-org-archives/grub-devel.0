@@ -1,36 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OqYkE-0005wd-9C
-	for mharc-grub-devel@gnu.org; Tue, 31 Aug 2010 17:51:54 -0400
-Received: from [140.186.70.92] (port=60022 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OqYjw-0004xe-6q
-	for grub-devel@gnu.org; Tue, 31 Aug 2010 17:51:51 -0400
+	id 1OqciE-0000M4-Ll
+	for mharc-grub-devel@gnu.org; Tue, 31 Aug 2010 22:06:06 -0400
+Received: from [140.186.70.92] (port=51981 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OqciC-0000Lz-1N
+	for grub-devel@gnu.org; Tue, 31 Aug 2010 22:06:04 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <seth.goldberg@oracle.com>) id 1OqYa1-0004qS-5g
-	for grub-devel@gnu.org; Tue, 31 Aug 2010 17:41:25 -0400
-Received: from rcsinet10.oracle.com ([148.87.113.121]:52015)
+	(envelope-from <seth.goldberg@oracle.com>) id 1OqciA-0000PE-T6
+	for grub-devel@gnu.org; Tue, 31 Aug 2010 22:06:03 -0400
+Received: from rcsinet10.oracle.com ([148.87.113.121]:24233)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <seth.goldberg@oracle.com>) id 1OqYa0-0004qJ-VH
-	for grub-devel@gnu.org; Tue, 31 Aug 2010 17:41:21 -0400
-Received: from acsinet15.oracle.com (acsinet15.oracle.com [141.146.126.227])
+	(envelope-from <seth.goldberg@oracle.com>) id 1OqciA-0000P8-L8
+	for grub-devel@gnu.org; Tue, 31 Aug 2010 22:06:02 -0400
+Received: from rcsinet13.oracle.com (rcsinet13.oracle.com [148.87.113.125])
 	by rcsinet10.oracle.com (Switch-3.4.2/Switch-3.4.2) with ESMTP id
-	o7VLfFrh004115
+	o8125xub032111
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
-	for <grub-devel@gnu.org>; Tue, 31 Aug 2010 21:41:18 GMT
+	for <grub-devel@gnu.org>; Wed, 1 Sep 2010 02:06:01 GMT
 Received: from acsmt354.oracle.com (acsmt354.oracle.com [141.146.40.154])
-	by acsinet15.oracle.com (Switch-3.4.2/Switch-3.4.1) with ESMTP id
-	o7VI6pUM009104
-	for <grub-devel@gnu.org>; Tue, 31 Aug 2010 21:41:14 GMT
-Received: from abhmt019.oracle.com by acsmt353.oracle.com
-	with ESMTP id 550316711283290794; Tue, 31 Aug 2010 14:39:54 -0700
+	by rcsinet13.oracle.com (Switch-3.4.2/Switch-3.4.1) with ESMTP id
+	o8125xp2012970 for <grub-devel@gnu.org>; Wed, 1 Sep 2010 02:05:59 GMT
+Received: from abhmt003.oracle.com by acsmt355.oracle.com
+	with ESMTP id 566101401283306740; Tue, 31 Aug 2010 19:05:40 -0700
 Received: from bergsoft (/129.153.3.87)
 	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Tue, 31 Aug 2010 14:39:53 -0700
-Date: Tue, 31 Aug 2010 14:38:03 -0700 (PDT)
+	with ESMTP ; Tue, 31 Aug 2010 19:05:39 -0700
+Date: Tue, 31 Aug 2010 19:03:50 -0700 (PDT)
 From: Seth Goldberg <seth.goldberg@oracle.com>
 X-X-Sender: sethg@bergsoft.local
 To: The development of GNU GRUB <grub-devel@gnu.org>
 In-Reply-To: <20100831211952.GE21862@riva.ucam.org>
-Message-ID: <alpine.GSO.2.00.1008311436110.343333@oretfbsg.ybpny>
+Message-ID: <alpine.GSO.2.00.1008311902510.716280@oretfbsg.ybpny>
 References: <AANLkTinT=JKEahHZ0tnN7NRq8OuqMCvki68CTjvsvGOn@mail.gmail.com>
 	<4C7D674F.1060703@oracle.com>
 	<20100831211952.GE21862@riva.ucam.org>
@@ -51,24 +50,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 31 Aug 2010 21:51:52 -0000
+X-List-Received-Date: Wed, 01 Sep 2010 02:06:05 -0000
+
+Hi,
+
+   This fixes the emu build when libzfs is in use.  Note that changes to 
+$top_srcdir/Makefile.util.def are also required -- effectively just inserting 
+"$(LIBZFS) $(LIBNVPAIR)" to the ldadd lines of each util program.
 
 
+=== modified file 'grub-core/Makefile.core.def'
+--- grub-core/Makefile.core.def	2010-08-31 23:29:58 +0000
++++ grub-core/Makefile.core.def	2010-09-01 02:00:30 +0000
+@@ -157,6 +157,7 @@
 
-Quoting Colin Watson, who wrote the following on Tue, 31 Aug 2010:
+    emu = disk/host.c;
+    emu = gnulib/progname.c;
++  emu = gnulib/error.c;
+    emu = kern/emu/console.c;
+    emu = kern/emu/getroot.c;
+    emu = kern/emu/hostdisk.c;
+@@ -180,7 +181,7 @@
 
-> On Tue, Aug 31, 2010 at 01:34:23PM -0700, Seth Goldberg wrote:
->>  On Solaris, libzfs also requires libdlpi (from /usr/lib) and libdladm
->> (from /lib), so adding some stuff to configure to detect Solaris and add
->> the missing libraries is needed.
->
-> I don't suppose we're lucky enough that there's a pkg-config file,
-> rather than having to manually track all of libzfs' dependencies (which
-> are presumably subject to change)?
+    ldadd = 'kernel.img$(EXEEXT)';
+    ldadd = '$(MODULE_FILES)';
+-  ldadd = '$(LIBUTIL) $(LIBCURSES) $(LIBSDL) $(LIBUSB) $(LIBPCIACCESS) $(LIBDEVMAPPER)';
++  ldadd = '$(LIBUTIL) $(LIBCURSES) $(LIBSDL) $(LIBUSB) $(LIBPCIACCESS) $(LIBDEVMAPPER) $(LIBZFS) $(LIBNVPAIR)';
 
-   Unfortunately not, though you could always use ldd to check the set of 
-libraries that it depends on (admittedly, that includes the transitive 
-closure of its dependencies as well, but it's better than nothing ;)).
+    enable = emu;
+  };
+@@ -193,7 +194,7 @@
+    emu_nodist = symlist.c;
 
-  --S
+    ldadd = 'kernel.img$(EXEEXT)';
+-  ldadd = '$(LIBUTIL) $(LIBCURSES) $(LIBSDL) $(LIBUSB) $(LIBPCIACCESS) $(LIBDEVMAPPER)';
++  ldadd = '$(LIBUTIL) $(LIBCURSES) $(LIBSDL) $(LIBUSB) $(LIBPCIACCESS) $(LIBDEVMAPPER) $(LIBZFS) $(LIBNVPAIR)';
+
+    enable = emu;
+  };
+
 
