@@ -1,55 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OrIn9-0006Am-9G
-	for mharc-grub-devel@gnu.org; Thu, 02 Sep 2010 19:01:59 -0400
-Received: from [140.186.70.92] (port=45543 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OrIn3-00069g-Sl
-	for grub-devel@gnu.org; Thu, 02 Sep 2010 19:01:58 -0400
+	id 1OrJ0c-0006bx-TC
+	for mharc-grub-devel@gnu.org; Thu, 02 Sep 2010 19:15:54 -0400
+Received: from [140.186.70.92] (port=54233 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OrJ0a-0006bo-De
+	for grub-devel@gnu.org; Thu, 02 Sep 2010 19:15:53 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1OrImy-00065Q-Ck
-	for grub-devel@gnu.org; Thu, 02 Sep 2010 19:01:50 -0400
-Received: from mail-fx0-f41.google.com ([209.85.161.41]:46686)
+	(envelope-from <cjwatson@ubuntu.com>) id 1OrJ0Y-00088B-PZ
+	for grub-devel@gnu.org; Thu, 02 Sep 2010 19:15:52 -0400
+Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:58990)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1OrImy-00064r-2c
-	for grub-devel@gnu.org; Thu, 02 Sep 2010 19:01:48 -0400
-Received: by fxm3 with SMTP id 3so816311fxm.0
-	for <grub-devel@gnu.org>; Thu, 02 Sep 2010 16:01:47 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:x-enigmail-version:content-type;
-	bh=1ttSjNCINHUT+9zyMGuISFuYbyJZuNPQjeeSBJkf31k=;
-	b=PZmWeEXetWYWEPQzmSKZFmebzHeexSjAsHmvvma0jW8na+VkUUwNDca11JZk05DJpq
-	ITDhT0PsyqE95zlsSrHmHyJrU1h02RHEmfKMW3IXaLO/NcsUWu/P4n4Ba0BHJoiJ17jm
-	cRGT0f3fBroUkC7e2Q7TbVYE2bryK92F/n2BY=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=UOFt1O1OaZnhEmoRRsWEAf7DTBf3a15fm2Q+Hd1VFU8LXBjnUHnqFKCbGLS5IjscoF
-	vKMbm8Jw77+UgWpChAoPXh7qjLuLnjnXGgOYMgFFrK6l5BbrL8FbPmXpJtB9DOH+hkKy
-	0iSsPYKe+iV8IAk8lJsq9tLcSn2I9gWnFE7Mw=
-Received: by 10.223.111.76 with SMTP id r12mr9408008fap.0.1283468507127;
-	Thu, 02 Sep 2010 16:01:47 -0700 (PDT)
-Received: from debian.bg45.phnet (62-156.62-81.cust.bluewin.ch [81.62.156.62])
-	by mx.google.com with ESMTPS id h12sm539607faa.13.2010.09.02.16.01.44
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Thu, 02 Sep 2010 16:01:45 -0700 (PDT)
-Message-ID: <4C802CD7.10800@gmail.com>
-Date: Fri, 03 Sep 2010 01:01:43 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.1.11) Gecko/20100805 Icedove/3.0.6
+	(envelope-from <cjwatson@ubuntu.com>) id 1OrJ0Y-00087p-Gv
+	for grub-devel@gnu.org; Thu, 02 Sep 2010 19:15:50 -0400
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost03.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1OrJ0T-0003eM-TQ
+	for grub-devel@gnu.org; Thu, 02 Sep 2010 23:15:48 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) for grub-devel@gnu.org
+	id 1OrJ0M-0006HA-00; Fri, 03 Sep 2010 00:15:38 +0100
+Date: Fri, 3 Sep 2010 00:15:38 +0100
+From: Colin Watson <cjwatson@ubuntu.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Message-ID: <20100902231537.GR21862@riva.ucam.org>
+References: <AANLkTi=tm_KY=YuXFhzCOtxMg503Wb+fYyWGbwppgo_v@mail.gmail.com>
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-References: <D1A3B6E525F5F943AB9D12DED819DD5F013EAF98@NYCMBX3.winmail.deshaw.com>	<4C761D28.7070906@gmail.com>
-	<D1A3B6E525F5F943AB9D12DED819DD5F013EAFB4@NYCMBX3.winmail.deshaw.com>
-In-Reply-To: <D1A3B6E525F5F943AB9D12DED819DD5F013EAFB4@NYCMBX3.winmail.deshaw.com>
-X-Enigmail-Version: 1.0.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enigD6BB58454B2BD42F4D2CA3DC"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Problems booting Linux via PXE
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <AANLkTi=tm_KY=YuXFhzCOtxMg503Wb+fYyWGbwppgo_v@mail.gmail.com>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost03-IP: [82.69.40.219]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] Documentation update for recent GRUB script changes
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -62,82 +43,113 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 02 Sep 2010 23:01:58 -0000
+X-List-Received-Date: Thu, 02 Sep 2010 23:15:54 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigD6BB58454B2BD42F4D2CA3DC
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+On Fri, Aug 20, 2010 at 04:18:14PM +0530, BVK Chaitanya wrote:
+> === modified file 'docs/grub.texi'
+> --- docs/grub.texi	2010-08-01 16:25:09 +0000
+> +++ docs/grub.texi	2010-08-20 10:38:22 +0000
+> @@ -1206,8 +1206,10 @@
+>  The backslash retains its special meaning only when followed by one of the
+>  following characters: @samp{$}, @samp{"}, @samp{\}, or newline.  A
+>  backslash-newline pair is treated as a line continuation (that is, it is
+> -removed from the input stream and effectively ignored).  A double quote may
+> -be quoted within double quotes by preceding it with a backslash.
+> +removed from the input stream and effectively ignored@footnote{Currently
+> +backslash-newline pair within a variable name is not handled properly, so
+   ^ insert "a", so "a backslash-newline pair"
 
-On 08/27/2010 12:55 AM, Turner, Ian wrote:
->> On 08/25/2010 09:02 PM, Turner, Ian wrote:
->>    =20
->>> I=E2=80=99m having some trouble using GRUB to boot Linux via PXE.
->>>      =20
->  =20
->> Could you try newreloc branch which is about to be merged?
->>    =20
-> The newreloc branch solved the problem and allowed me to successfully b=
-oot Linux, but I noticed a few other problems getting the branch to compi=
-le:
->
-> 1. 'make dist' is totally broken; I think this is because some files we=
-re moved around or just removed (e.g., kern/i386/loader.S) and the build =
-scripts were never updated.
->
->  =20
-I corrected the failure of make dist but it's still broken (some files
-not included)
-> 2. grub-core/kern/emu/misc.c seems to assume that libdevmapper will def=
-ine dm_log_with_errno_init, which it does not on my system (RHEL 5.2). Co=
-nfiguring with --disable-device-mapper made this go away for me, since I =
-don't need DM functionality.
->  =20
-Fixed.
-> 3. It looks like grub does not compile properly if CFLAGS or LDFLAGS co=
-ntains -m64 (standard in our environment); it's probably a good idea to c=
-onsider checking for these at configure time.
->
->  =20
-CFLAGS and LDFLAGS should have no such effect. Perhaps you set TARGET_*
-variables as well? Those are meant for cross-compiling (and we actualy
-cross-compile). Setting them to anything other than the options for
-target architecture (in this case i386) would have an unpredictable
-effect. And there is no way our build system can check for every
-possible annoying parameter. My recomendation is GRUB to be excluded
-from any default compile flags at packaging level.
-> Thanks for your help,
->
-> --Ian
->  =20
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->  =20
+> @@ -1219,11 +1221,15 @@
+>  Normal variable names begin with an alphabetic character, followed by zero
+>  or more alphanumeric characters.
+>  
+> -Positional variable names consist of one or more digits.  These are reserved
+> -for future expansion.
+> +Positional variable names consist of one or more digits.  They represent
+> +parameters passed to function calls, with @samp{$1} representing first
+> +parameter, and so on.
+
+"the first parameter"
+
+>  The special variable name @samp{?} expands to the exit status of the most
+> -recently executed command.
+> +recently executed command.  When positional variable names are active, other
+> +special variable names @samp{@@}, @samp{*} and @samp{#} are defined and they
+> +expand to all positional parameters with necessary quoting, positional
+> +parameters without any quoting, and positional parameter count respectively.
+
+So does this have different magic quoting properties from bash, then?
+In bash, $@ and $* have specially-defined expansions when they occur
+within double quotes.  If GRUB script is different then I think it would
+be worth spelling out the differences.
+
+> +@heading Built-in Commands
+> +
+> +Some built-in commands are also provided by GRUB script to help script
+> +writers perform actions that are otherwise not possible.  For example, these
+> +include commands to jump out of the loop statements without fully completing
+> +them, etc.
+
+"to jump out of the loop statements without fully completing them" reads
+oddly to me; perhaps "to jump out of a loop without fully completing it"
+instead.
+
+> +@table @asis
+> +@item break [n]
+> +When this command is executed from loops, it jumps out of the @code{for},
+> +@code{while}, and @code{until} loops without executing any following
+
+"from loops" -> "within a loop", and likewise below under "continue".
+
+"or @code{until}" rather than "and @code{until}" (otherwise it sounds as
+though it breaks out of all those loops at once or something).
+
+> +commands in the loop body.  Optional integer argument @code{n} specifies the
+> +number of enclosing loops to jump out off, and it defaults to one.
+
+"Optional integer argument" -> "An optional integer argument", and
+likewise below under "continue" and "while".
+
+> +@item continue [n]
+> +When this command is executed from loops, it skips the rest of commands in
+
+"the rest of commands" -> "the remaining commands".
+
+> +the loop body and proceeds with next iteration from the beginning.  For
+
+"the next iteration".
+
+> +@code{while} and @code{until} loops, execution starts with their condition.
+> +Optional integer argument @code{n} specifies the number of enclosing loops
+> +to jump out off, and it defaults to one.
+
+"out off" -> "out of".
+
+> +@item shift [n]
+> +When this command is executed with in a function, it adjusts its positional
+
+"within".
+
+> +variables by one, by replacing first variable value with second variables
+> +value, and so on.  Last positional variable looses its value and values for
+
+"The last positional variable loses its value, and ...".
+
+> +special variables @samp{$@@}, @samp{$*} and @samp{$#} are adjusted
+> +accordingly.  Optional integer argument @code{n} specifies number of times
+> +to perform shifting, and it defaults to one.
+> +@end table
+
+Would it be better to just use the bash(1) text for "break", "continue",
+and "shift", with small adjustments (e.g. omitting mention of "select")?
+It seems at least as clear, and it documents things like return values,
+what happens if @code{n} is greater than the number of enclosing loops,
+etc.
 
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+Something along these lines looks great, though.  Thanks for helping
+with the documentation!
 
-
-
---------------enigD6BB58454B2BD42F4D2CA3DC
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iF4EAREKAAYFAkyALNcACgkQNak7dOguQgnEkAD/Q8hJOU9pN2l0wTR6Od9O9ncn
-27OMDyT3NJY4f0vugegBAMHn5V7Gpo8To+/PcFaNXa2H7sqxOul942GhO52xDvVy
-=/Ctq
------END PGP SIGNATURE-----
-
---------------enigD6BB58454B2BD42F4D2CA3DC--
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
