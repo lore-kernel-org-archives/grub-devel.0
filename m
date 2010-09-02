@@ -1,54 +1,54 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OrGtG-0002Ky-Uc
-	for mharc-grub-devel@gnu.org; Thu, 02 Sep 2010 17:00:11 -0400
-Received: from [140.186.70.92] (port=58516 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OrGtD-0002JV-Po
-	for grub-devel@gnu.org; Thu, 02 Sep 2010 17:00:08 -0400
+	id 1OrHae-0004gY-SB
+	for mharc-grub-devel@gnu.org; Thu, 02 Sep 2010 17:45:00 -0400
+Received: from [140.186.70.92] (port=57962 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OrHaY-0004ZO-5q
+	for grub-devel@gnu.org; Thu, 02 Sep 2010 17:44:58 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1OrGtC-00054O-7Q
-	for grub-devel@gnu.org; Thu, 02 Sep 2010 17:00:07 -0400
-Received: from mail-fx0-f41.google.com ([209.85.161.41]:49226)
+	(envelope-from <phcoder@gmail.com>) id 1OrHaW-00038e-Kz
+	for grub-devel@gnu.org; Thu, 02 Sep 2010 17:44:54 -0400
+Received: from mail-fx0-f41.google.com ([209.85.161.41]:49672)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1OrGtB-000547-QZ
-	for grub-devel@gnu.org; Thu, 02 Sep 2010 17:00:06 -0400
-Received: by fxm3 with SMTP id 3so728725fxm.0
-	for <grub-devel@gnu.org>; Thu, 02 Sep 2010 14:00:04 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1OrHaW-00038W-FK
+	for grub-devel@gnu.org; Thu, 02 Sep 2010 17:44:52 -0400
+Received: by fxm3 with SMTP id 3so768836fxm.0
+	for <grub-devel@gnu.org>; Thu, 02 Sep 2010 14:44:51 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from
 	:user-agent:mime-version:to:subject:references:in-reply-to
 	:x-enigmail-version:content-type;
-	bh=hM1eKzT0ewylvxOheX4SMNoVpnj2P4LotDIsY2n7YJo=;
-	b=biUw7VlEQ/e+5sXNxfvoQc/ErQf11WaV9dOTiecRZf3cf9Eq6oVCC9PKqJ4U01EENk
-	9O+iYSK6m0k0sUmaAysIfOWr3HbvveIThsBiFiTZjkO8DkDXBSfP6VR4+yCpw012NGk8
-	HABmOtv7NvmtZ7BfdOx1WZm5tIGiKrXJyQnPI=
+	bh=ecIwjDBdlpeHDZ+yQhGe1+2Xhxj3J192/zRilYssm90=;
+	b=BSqNQDmhDXOU1gUU/e16NIVfzhwY85+59pfG43aOATzydkHuxReiBBjHXk1tHhJjJc
+	4OokU8mCBfb3kYO4sXajAiVaMJk/8qm1aSydQyl+EsGHSQ+m5/R3hQEDVE3J8O0u4aIc
+	/1y1sOpF/Zwq9QhZFIIa+SwEDeDuHnnRXf7EI=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:x-enigmail-version:content-type;
-	b=BswEY+kQAFWm+0z2FH3QbD3iFiA4/IKJJmRHSIx3iJeDa/SoPgL6bUG+bO5P1BjH7K
-	mHX+WgMZNjZUIADIlf2E8ut3xZGt7JPAc1kGrvJO5P4ppcYsrCIULvY1W+l3BFtMkhzB
-	5LecJzYiSBQVInluqUD1WHB0mtn6beYn4esEM=
-Received: by 10.223.112.13 with SMTP id u13mr728511fap.36.1283461204504;
-	Thu, 02 Sep 2010 14:00:04 -0700 (PDT)
+	b=nV5QYbYuKqfKoLVDx4zhibu6uXCBiJDgnHZDw31oPEEMhHoR3JCvSqfBsXwFEiiHle
+	g8TSc1B1sNjhn3LL9NFqw4X3v5S32pLWATXXUtMEu2yEyQ6l3OZcnprmXTKPch9j26oN
+	w3Pk0SKvBSDqcFy1Qbu2uiNAtS6qG8TmKDTKU=
+Received: by 10.223.123.145 with SMTP id p17mr9261614far.90.1283463891412;
+	Thu, 02 Sep 2010 14:44:51 -0700 (PDT)
 Received: from debian.bg45.phnet (62-156.62-81.cust.bluewin.ch [81.62.156.62])
-	by mx.google.com with ESMTPS id c20sm491184fak.33.2010.09.02.14.00.02
+	by mx.google.com with ESMTPS id 14sm517749fav.2.2010.09.02.14.44.48
 	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Thu, 02 Sep 2010 14:00:03 -0700 (PDT)
-Message-ID: <4C80104A.2000909@gmail.com>
-Date: Thu, 02 Sep 2010 22:59:54 +0200
+	Thu, 02 Sep 2010 14:44:50 -0700 (PDT)
+Message-ID: <4C801AC9.9050805@gmail.com>
+Date: Thu, 02 Sep 2010 23:44:41 +0200
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
 	rv:1.9.1.11) Gecko/20100805 Icedove/3.0.6
 MIME-Version: 1.0
 To: grub-devel@gnu.org
-References: <D1A3B6E525F5F943AB9D12DED819DD5F013EB009@NYCMBX3.winmail.deshaw.com>
-In-Reply-To: <D1A3B6E525F5F943AB9D12DED819DD5F013EB009@NYCMBX3.winmail.deshaw.com>
+References: <20100901124021.8378.90579.stgit@colinux.localdomain>
+In-Reply-To: <20100901124021.8378.90579.stgit@colinux.localdomain>
 X-Enigmail-Version: 1.0.1
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="------------enig72EA1D6E3CB57C15DEC30BF2"
+	boundary="------------enigEA59AD7064E8EEDB5FAC20B0"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: status of grub netboot in GRUB2
+Subject: Re: [PATCH] Bash completion script for util commands
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,121 +61,57 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 02 Sep 2010 21:00:08 -0000
+X-List-Received-Date: Thu, 02 Sep 2010 21:44:59 -0000
 
 This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig72EA1D6E3CB57C15DEC30BF2
+--------------enigEA59AD7064E8EEDB5FAC20B0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On 09/01/2010 10:40 PM, Turner, Ian wrote:
-> John,
->
-> What happens when you load GRUB from media and then load the pxe module=
-?=20
-Nothing
-> Do you get access to the PXE filesystem?
-No
->  I think you can even specify the tftp server to use by setting some va=
-riables.
->
+On 09/01/2010 02:40 PM, Yves Blusseau wrote:
+>     * Makefile.am:  Add util/bash-completion.d directory
+>     * configure.ac: Likewise.
+>     * util/bash-completion.d/Makefile.am: New file.
+>     * util/bash-completion.d/grub-completion.bash.in: Likewise.
+> ---
+>  ChangeLog.completion.bash                      |    6=20
+>  Makefile.am                                    |    2=20
+>  configure.ac                                   |    1=20
+>  util/bash-completion.d/Makefile.am             |   15 +
+>  util/bash-completion.d/grub-completion.bash.in |  450 ++++++++++++++++=
+++++++++
+>  5 files changed, 473 insertions(+), 1 deletions(-)
+>  create mode 100644 ChangeLog.completion.bash
+>  create mode 100644 util/bash-completion.d/Makefile.am
+>  create mode 100644 util/bash-completion.d/grub-completion.bash.in
 >  =20
-AFAIK PXE rom simply isn't designed to be executed without causing it to
-attempt netboot. It may be possible with some black magic to make it do
-so, but the resulting code will be very unstable.
-> --Ian
->
-> (Apologies for the HTML mail - this mail client doesn't support composi=
-ng plain text messages)
->
-> ----- Original Message -----
-> From: grub-devel-bounces+ian.turner=3Ddeshaw.com@gnu.org <grub-devel-bo=
-unces+ian.turner=3Ddeshaw.com@gnu.org>
-> To: grub-devel maillist <grub-devel@gnu.org>
-> Sent: Wed Sep 01 11:12:26 2010
-> Subject: Re: status of grub netboot in GRUB2
+> bash-completion.patch
 >
 >
-> Thanks for the numerous replies.    Some comments interspersed and one =
-question at the end.
->
-> Lennart Sorensen wrote:
->
-> |  What is the point of having a bootloader that needs to sit on a disk=
- on
-> |  a box, when then network boots?  With PXE and the like you don't nee=
-d
-> |  any disk and means you are really net booting.
->
-> There are various situations where PXE is not an answer.   Examples -
->    no PXE in the NIC
->    The system BIOS can't or won't communicate with my tftp network serv=
-er -
->          e.g. maybe this is an Apple IMac which refuses to tftp to my s=
-erver
->    and other posters mentioned other reasons.
-> Basically,   I am hoping for what GRUB1 offered -
-> fetch a linux kernel over the network using tftp under control of GRUB.=
-
->
-> Ian Turner wrote:
-> |  But I suspect you can boot GRUB from physical media
-> |  and then still activate the PXE module afterwards.
->     ...
-> |  Netboot works in grub2, but only using the PXE protocol.=20
->
-> Very interesting  -  but how?   see my question below.
->
-> Vladimir Serbinenko wrote:
-> |  Manoelo Abranches is working on this feature:
-> |  http://bzr.savannah.gnu.org/r/grub/people/mrabran/grub_net/
->
-> I looked and don't see any content anywhere under that page
-> or the neighbouring http://bzr.savannah.gnu.org/r/grub/people/phcoder/n=
-et/.bzr/
->
-> Lennart Sorensen wrote:
->
-> |  Well a neat program for booting over the internet would be gPXE:
-> |  http://boot.kernel.org/
->
-> Yes and no.   It can fetch a kernel over the network,  but it's not GRU=
-B!
->    -  when run in boot program mode, can't be embedded on hard disk (I =
-think),
->       has to reside on floppy or CDRom
->    -  I think this mode of use was never its primary intention -  it's =
-designed to be
->       burned into a eeprom and operate automatically  - hence ...
->    -  ... really ugly user interface as compared to GRUB
->           (no command recall, useless help, no completion, etc)
->    -  strange and apparently sometimes unsuccessful method for building=
- a version with support
->       for my NIC  -  I have to go to some site and "order" it,   rather=
- than configure / make etc.
->
-> Question:   is the current (1.98) netboot/PXE functionality documented =
-somewhere?
-> I did try reading the 1.98 info but the node for "Network" is empty -
-> and it seems nothing there in the .texi.   Sorry if this is all covered=
- back in the archives
-> but I don't see it or it's out of date.
->
-> John
->  		 	   		 =20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
+> +DISTCLEANFILES =3D *~
 >  =20
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
+We don't add *~ in other Makefile.am. If this should be changed it
+should be on the level of whole GRUB
+> +__@grubname@_dir() {
 >  =20
-
+Functionnames aren't transformed
+> +    root_dir=3D${root_dir-/}
+>  =20
+but dirnames are
+> +    if [[ -d "$root_dir/boot" ]]; then
+> +        boot_dir=3D"$root_dir/boot"
+>  =20
+likewise
+> +    else
+> +        boot_dir=3D"$root_dir"
+>  =20
+> +    fi
+> +    echo "${boot_dir%/}/grub"
+>  =20
+likewise
+These errors repeat themselves many times and make the patch more
+difficult to read. Once they are fixed I'll have another look for more
+comments.
 
 --=20
 Regards
@@ -183,7 +119,7 @@ Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
 
---------------enig72EA1D6E3CB57C15DEC30BF2
+--------------enigEA59AD7064E8EEDB5FAC20B0
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -192,10 +128,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.10 (GNU/Linux)
 Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-iF4EAREKAAYFAkyAEEoACgkQNak7dOguQgnR4AEAkvJa120N/GrOU79BXPuK/Kwl
-LOlMCKl7bf1JJIPrCSoBAJxYJFSOs0DYiZ+Y+L2WHFdvXV8agY/DceL4Tv0d52rt
-=RlFK
+iF4EAREKAAYFAkyAGskACgkQNak7dOguQglUVgD+Nz3xXe3WicH3uqZ/AvgmcCjx
+ePhJ+EDinmf3mlN7LM4A/iQ31a1fV0TprwR0if6P82xRPvBbPzQhvWnH5ZcQItUu
+=OHyO
 -----END PGP SIGNATURE-----
 
---------------enig72EA1D6E3CB57C15DEC30BF2--
+--------------enigEA59AD7064E8EEDB5FAC20B0--
 
