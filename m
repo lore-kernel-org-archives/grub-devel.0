@@ -1,39 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Oqu6y-0002Jx-HE
-	for mharc-grub-devel@gnu.org; Wed, 01 Sep 2010 16:40:48 -0400
-Received: from [140.186.70.92] (port=57125 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Oqu6w-0002J7-Fo
-	for grub-devel@gnu.org; Wed, 01 Sep 2010 16:40:47 -0400
+	id 1OqzTs-0001Le-Ix
+	for mharc-grub-devel@gnu.org; Wed, 01 Sep 2010 22:24:48 -0400
+Received: from [140.186.70.92] (port=40919 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OqzTo-0001LR-OK
+	for grub-devel@gnu.org; Wed, 01 Sep 2010 22:24:45 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <Ian.Turner@deshaw.com>) id 1Oqu6v-0001Pw-8I
-	for grub-devel@gnu.org; Wed, 01 Sep 2010 16:40:46 -0400
-Received: from master.nyc.deshaw.com ([149.77.10.1]:47905)
+	(envelope-from <bvk.groups@gmail.com>) id 1OqzTn-0005Rp-Ja
+	for grub-devel@gnu.org; Wed, 01 Sep 2010 22:24:44 -0400
+Received: from mail-ey0-f169.google.com ([209.85.215.169]:42218)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <Ian.Turner@deshaw.com>) id 1Oqu6v-0001Pi-3j
-	for grub-devel@gnu.org; Wed, 01 Sep 2010 16:40:45 -0400
-Received: from winmail.deshaw.com ([149.77.72.51])
-	by master.nyc.deshaw.com (8.13.8+Sun/8.13.7/2.0.kim.desco.357) with
-	ESMTP id o81Keh0s013031
-	for <grub-devel@gnu.org>; Wed, 1 Sep 2010 16:40:43 -0400 (EDT)
-Received: from NYCMBX3.winmail.deshaw.com ([149.77.72.43]) by
-	mailnychts1.winmail.deshaw.com ([149.77.72.51]) with mapi;
-	Wed, 1 Sep 2010 16:40:43 -0400
-From: "Turner, Ian" <Ian.Turner@deshaw.com>
-To: "'grub-devel@gnu.org'" <grub-devel@gnu.org>
-Date: Wed, 1 Sep 2010 16:40:42 -0400
-Thread-Topic: status of grub netboot in GRUB2
-Thread-Index: ActJ6C9I8tszuRCYRxCwhX8rBBIHZgALcIpf
-Message-ID: <D1A3B6E525F5F943AB9D12DED819DD5F013EB009@NYCMBX3.winmail.deshaw.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-acceptlanguage: en-US
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	(envelope-from <bvk.groups@gmail.com>) id 1OqzTn-0005Re-BM
+	for grub-devel@gnu.org; Wed, 01 Sep 2010 22:24:43 -0400
+Received: by eyh5 with SMTP id 5so632eyh.0
+	for <grub-devel@gnu.org>; Wed, 01 Sep 2010 19:24:41 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:received:in-reply-to
+	:references:date:message-id:subject:from:to:content-type;
+	bh=AUn6tvfDr9/slX6zx2cncg7MtT0AaCnOS+uE6z5TcHw=;
+	b=r4NKBI7IUu9g3tWrTgRYISbj90G8G9Tvot5e7OhVSTMg6TgajWBeXe/d6WvIIni5G6
+	vHZtC/Xfi0sBOdevQXMaZoUwYaCFo9AeR7OL9BZmO+/6RUMb6qe8jpXa/CpiL7fT6cNN
+	fypOeqHs/vx7j3lVDiEz3ccV30RsP/WV6N6FE=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type;
+	b=LbCt0e8d2S2+Z6G3b4Pt9xShq4x26ltuLdtZ1ZbH4F0yVwqpkZ2IQ+mV70o44450T4
+	GB2xg3zHCmgURFda4kq4lwnSXXSQfNiAud/JhAQEjT1mtskd6UErIL05wljxzkMuYLl+
+	KILS0psfogi1vjtGxn8egjwv3/GsbxY5mlYuE=
 MIME-Version: 1.0
-X-detected-operating-system: by eggs.gnu.org: Solaris 10 (beta)
-Subject: Re: status of grub netboot in GRUB2
+Received: by 10.213.10.198 with SMTP id q6mr12271963ebq.8.1283394281301; Wed,
+	01 Sep 2010 19:24:41 -0700 (PDT)
+Received: by 10.14.127.67 with HTTP; Wed, 1 Sep 2010 19:24:41 -0700 (PDT)
+In-Reply-To: <20100901122511.7615.48954.stgit@colinux.localdomain>
+References: <20100901122511.7615.48954.stgit@colinux.localdomain>
+Date: Thu, 2 Sep 2010 07:54:41 +0530
+Message-ID: <AANLkTi=30UN5VEOdwo=-2s-yFbQAJnqmt2TqoPY=DE+9@mail.gmail.com>
+From: BVK Chaitanya <bvk.groups@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [PATCH 0/2] Add some usefull variables
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,63 +51,11 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 01 Sep 2010 20:40:47 -0000
+X-List-Received-Date: Thu, 02 Sep 2010 02:24:46 -0000
 
-Sm9obiwNCg0KV2hhdCBoYXBwZW5zIHdoZW4geW91IGxvYWQgR1JVQiBmcm9tIG1lZGlhIGFuZCB0
-aGVuIGxvYWQgdGhlIHB4ZSBtb2R1bGU/IERvIHlvdSBnZXQgYWNjZXNzIHRvIHRoZSBQWEUgZmls
-ZXN5c3RlbT8gSSB0aGluayB5b3UgY2FuIGV2ZW4gc3BlY2lmeSB0aGUgdGZ0cCBzZXJ2ZXIgdG8g
-dXNlIGJ5IHNldHRpbmcgc29tZSB2YXJpYWJsZXMuDQoNCi0tSWFuDQoNCihBcG9sb2dpZXMgZm9y
-IHRoZSBIVE1MIG1haWwgLSB0aGlzIG1haWwgY2xpZW50IGRvZXNuJ3Qgc3VwcG9ydCBjb21wb3Np
-bmcgcGxhaW4gdGV4dCBtZXNzYWdlcykNCg0KLS0tLS0gT3JpZ2luYWwgTWVzc2FnZSAtLS0tLQ0K
-RnJvbTogZ3J1Yi1kZXZlbC1ib3VuY2VzK2lhbi50dXJuZXI9ZGVzaGF3LmNvbUBnbnUub3JnIDxn
-cnViLWRldmVsLWJvdW5jZXMraWFuLnR1cm5lcj1kZXNoYXcuY29tQGdudS5vcmc+DQpUbzogZ3J1
-Yi1kZXZlbCBtYWlsbGlzdCA8Z3J1Yi1kZXZlbEBnbnUub3JnPg0KU2VudDogV2VkIFNlcCAwMSAx
-MToxMjoyNiAyMDEwClN1YmplY3Q6IFJlOiBzdGF0dXMgb2YgZ3J1YiBuZXRib290IGluIEdSVUIy
-DQoNCg0KVGhhbmtzIGZvciB0aGUgbnVtZXJvdXMgcmVwbGllcy7CoMKgwqAgU29tZSBjb21tZW50
-cyBpbnRlcnNwZXJzZWQgYW5kIG9uZSBxdWVzdGlvbiBhdCB0aGUgZW5kLg0KDQpMZW5uYXJ0IFNv
-cmVuc2VuIHdyb3RlOg0KDQp8wqAgV2hhdCBpcyB0aGUgcG9pbnQgb2YgaGF2aW5nIGEgYm9vdGxv
-YWRlciB0aGF0IG5lZWRzIHRvIHNpdCBvbiBhIGRpc2sgb24NCnzCoCBhIGJveCwgd2hlbiB0aGVu
-IG5ldHdvcmsgYm9vdHM/wqAgV2l0aCBQWEUgYW5kIHRoZSBsaWtlIHlvdSBkb24ndCBuZWVkDQp8
-wqAgYW55IGRpc2sgYW5kIG1lYW5zIHlvdSBhcmUgcmVhbGx5IG5ldCBib290aW5nLg0KDQpUaGVy
-ZSBhcmUgdmFyaW91cyBzaXR1YXRpb25zIHdoZXJlIFBYRSBpcyBub3QgYW4gYW5zd2VyLsKgwqAg
-RXhhbXBsZXMgLQ0KwqDCoCBubyBQWEUgaW4gdGhlIE5JQw0KwqDCoCBUaGUgc3lzdGVtIEJJT1Mg
-Y2FuJ3Qgb3Igd29uJ3QgY29tbXVuaWNhdGUgd2l0aCBteSB0ZnRwIG5ldHdvcmsgc2VydmVyIC0N
-CsKgwqDCoMKgwqDCoMKgwqAgZS5nLiBtYXliZSB0aGlzIGlzIGFuIEFwcGxlIElNYWMgd2hpY2gg
-cmVmdXNlcyB0byB0ZnRwIHRvIG15IHNlcnZlcg0KwqDCoCBhbmQgb3RoZXIgcG9zdGVycyBtZW50
-aW9uZWQgb3RoZXIgcmVhc29ucy4NCkJhc2ljYWxseSzCoMKgIEkgYW0gaG9waW5nIGZvciB3aGF0
-IEdSVUIxIG9mZmVyZWQgLQ0KZmV0Y2ggYSBsaW51eCBrZXJuZWwgb3ZlciB0aGUgbmV0d29yayB1
-c2luZyB0ZnRwIHVuZGVyIGNvbnRyb2wgb2YgR1JVQi4NCg0KSWFuIFR1cm5lciB3cm90ZToNCnzC
-oCBCdXQgSSBzdXNwZWN0IHlvdSBjYW4gYm9vdCBHUlVCIGZyb20gcGh5c2ljYWwgbWVkaWENCnzC
-oCBhbmQgdGhlbiBzdGlsbCBhY3RpdmF0ZSB0aGUgUFhFIG1vZHVsZSBhZnRlcndhcmRzLg0KwqDC
-oMKgIC4uLg0KfMKgIE5ldGJvb3Qgd29ya3MgaW4gZ3J1YjIsIGJ1dCBvbmx5IHVzaW5nIHRoZSBQ
-WEUgcHJvdG9jb2wuIA0KDQpWZXJ5IGludGVyZXN0aW5nwqAgLcKgIGJ1dCBob3c/wqDCoCBzZWUg
-bXkgcXVlc3Rpb24gYmVsb3cuDQoNClZsYWRpbWlyIFNlcmJpbmVua28gd3JvdGU6DQp8wqAgTWFu
-b2VsbyBBYnJhbmNoZXMgaXMgd29ya2luZyBvbiB0aGlzIGZlYXR1cmU6DQp8wqAgaHR0cDovL2J6
-ci5zYXZhbm5haC5nbnUub3JnL3IvZ3J1Yi9wZW9wbGUvbXJhYnJhbi9ncnViX25ldC8NCg0KSSBs
-b29rZWQgYW5kIGRvbid0IHNlZSBhbnkgY29udGVudCBhbnl3aGVyZSB1bmRlciB0aGF0IHBhZ2UN
-Cm9yIHRoZSBuZWlnaGJvdXJpbmcgaHR0cDovL2J6ci5zYXZhbm5haC5nbnUub3JnL3IvZ3J1Yi9w
-ZW9wbGUvcGhjb2Rlci9uZXQvLmJ6ci8NCg0KTGVubmFydCBTb3JlbnNlbiB3cm90ZToNCg0KfMKg
-IFdlbGwgYSBuZWF0IHByb2dyYW0gZm9yIGJvb3Rpbmcgb3ZlciB0aGUgaW50ZXJuZXQgd291bGQg
-YmUgZ1BYRToNCnzCoCBodHRwOi8vYm9vdC5rZXJuZWwub3JnLw0KDQpZZXMgYW5kIG5vLsKgwqAg
-SXQgY2FuIGZldGNoIGEga2VybmVsIG92ZXIgdGhlIG5ldHdvcmsswqAgYnV0IGl0J3Mgbm90IEdS
-VUIhDQrCoMKgIC3CoCB3aGVuIHJ1biBpbiBib290IHByb2dyYW0gbW9kZSwgY2FuJ3QgYmUgZW1i
-ZWRkZWQgb24gaGFyZCBkaXNrIChJIHRoaW5rKSwNCsKgwqDCoMKgwqAgaGFzIHRvIHJlc2lkZSBv
-biBmbG9wcHkgb3IgQ0RSb20NCsKgwqAgLcKgIEkgdGhpbmsgdGhpcyBtb2RlIG9mIHVzZSB3YXMg
-bmV2ZXIgaXRzIHByaW1hcnkgaW50ZW50aW9uIC3CoCBpdCdzIGRlc2lnbmVkIHRvIGJlDQrCoMKg
-wqDCoMKgIGJ1cm5lZCBpbnRvIGEgZWVwcm9tIGFuZCBvcGVyYXRlIGF1dG9tYXRpY2FsbHnCoCAt
-IGhlbmNlIC4uLg0KwqDCoCAtwqAgLi4uIHJlYWxseSB1Z2x5IHVzZXIgaW50ZXJmYWNlIGFzIGNv
-bXBhcmVkIHRvIEdSVUINCsKgIMKgIMKgIMKgIMKgIChubyBjb21tYW5kIHJlY2FsbCwgdXNlbGVz
-cyBoZWxwLCBubyBjb21wbGV0aW9uLCBldGMpDQrCoMKgIC3CoCBzdHJhbmdlIGFuZCBhcHBhcmVu
-dGx5IHNvbWV0aW1lcyB1bnN1Y2Nlc3NmdWwgbWV0aG9kIGZvciBidWlsZGluZyBhIHZlcnNpb24g
-d2l0aCBzdXBwb3J0DQrCoMKgwqDCoMKgIGZvciBteSBOSUPCoCAtwqAgSSBoYXZlIHRvIGdvIHRv
-IHNvbWUgc2l0ZSBhbmQgIm9yZGVyIiBpdCzCoMKgIHJhdGhlciB0aGFuIGNvbmZpZ3VyZSAvIG1h
-a2UgZXRjLg0KDQpRdWVzdGlvbjrCoMKgIGlzIHRoZSBjdXJyZW50ICgxLjk4KSBuZXRib290L1BY
-RSBmdW5jdGlvbmFsaXR5IGRvY3VtZW50ZWQgc29tZXdoZXJlPw0KSSBkaWQgdHJ5IHJlYWRpbmcg
-dGhlIDEuOTggaW5mbyBidXQgdGhlIG5vZGUgZm9yICJOZXR3b3JrIiBpcyBlbXB0eSAtDQphbmQg
-aXQgc2VlbXMgbm90aGluZyB0aGVyZSBpbiB0aGUgLnRleGkuwqDCoCBTb3JyeSBpZiB0aGlzIGlz
-IGFsbCBjb3ZlcmVkIGJhY2sgaW4gdGhlIGFyY2hpdmVzDQpidXQgSSBkb24ndCBzZWUgaXQgb3Ig
-aXQncyBvdXQgb2YgZGF0ZS4NCg0KSm9obg0KIAkJIAkgICAJCSAgDQpfX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXw0KR3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3QN
-CkdydWItZGV2ZWxAZ251Lm9yZw0KaHR0cDovL2xpc3RzLmdudS5vcmcvbWFpbG1hbi9saXN0aW5m
-by9ncnViLWRldmVsDQo=
+You forget to attach the patch?
+
+
+
+bvk.chaitanya
 
