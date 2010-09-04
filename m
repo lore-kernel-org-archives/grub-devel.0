@@ -1,54 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OrwdI-0002qN-H1
-	for mharc-grub-devel@gnu.org; Sat, 04 Sep 2010 13:34:28 -0400
-Received: from [140.186.70.92] (port=39411 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OrwdD-0002oi-5C
-	for grub-devel@gnu.org; Sat, 04 Sep 2010 13:34:27 -0400
+	id 1Orx2a-00005F-F7
+	for mharc-grub-devel@gnu.org; Sat, 04 Sep 2010 14:00:36 -0400
+Received: from [140.186.70.92] (port=50102 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Orx2X-0008US-6v
+	for grub-devel@gnu.org; Sat, 04 Sep 2010 14:00:35 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <starous@volny.cz>) id 1Orwd8-0008V3-Ux
-	for grub-devel@gnu.org; Sat, 04 Sep 2010 13:34:22 -0400
-Received: from smtp-out4.iol.cz ([194.228.2.92]:34556)
+	(envelope-from <seth.goldberg@oracle.com>) id 1Orx2V-000349-L9
+	for grub-devel@gnu.org; Sat, 04 Sep 2010 14:00:32 -0400
+Received: from rcsinet10.oracle.com ([148.87.113.121]:22150)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <starous@volny.cz>) id 1Orwd8-0008Uw-K8
-	for grub-devel@gnu.org; Sat, 04 Sep 2010 13:34:18 -0400
-Received: from antivir6.iol.cz (unknown [192.168.30.215])
-	by smtp-out4.iol.cz (Postfix) with ESMTP id 0586DCE43DD
-	for <grub-devel@gnu.org>; Sat,  4 Sep 2010 17:34:17 +0000 (UTC)
-Received: from localhost (antivir6.iol.cz [127.0.0.1])
-	by antivir6.iol.cz (Postfix) with ESMTP id E7EC1720057
-	for <grub-devel@gnu.org>; Sat,  4 Sep 2010 19:34:16 +0200 (CEST)
-X-Virus-Scanned: amavisd-new at iol.cz
-Received: from antivir6.iol.cz ([127.0.0.1])
-	by localhost (antivir6.iol.cz [127.0.0.1]) (amavisd-new, port 10224)
-	with LMTP id axqg2g0LsScl for <grub-devel@gnu.org>;
-	Sat,  4 Sep 2010 19:34:16 +0200 (CEST)
-Received: from port5.iol.cz (unknown [192.168.30.95])
-	by antivir6.iol.cz (Postfix) with ESMTP id B3845720055
-	for <grub-devel@gnu.org>; Sat,  4 Sep 2010 19:34:16 +0200 (CEST)
-X-SBRS: None
-X-SBRS-none: None
-X-RECVLIST: MTA-OUT-IOL
-X-IronPort-Anti-Spam-Filtered: true
-X-IronPort-Anti-Spam-Result: AisLACIggkxVRnXk/2dsb2JhbAAHgxGBAcckkSuBIoMndASJLw
-Received: from 228.117.broadband3.iol.cz (HELO [192.168.6.160])
-	([85.70.117.228])
-	by port5.iol.cz with ESMTP; 04 Sep 2010 19:34:16 +0200
-From: =?UTF-8?Q?Ale=C5=A1?= Nesrsta <starous@volny.cz>
+	(envelope-from <seth.goldberg@oracle.com>) id 1Orx2V-00032o-Bd
+	for grub-devel@gnu.org; Sat, 04 Sep 2010 14:00:31 -0400
+Received: from acsinet15.oracle.com (acsinet15.oracle.com [141.146.126.227])
+	by rcsinet10.oracle.com (Switch-3.4.2/Switch-3.4.2) with ESMTP id
+	o84I0QCM028284
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
+	for <grub-devel@gnu.org>; Sat, 4 Sep 2010 18:00:28 GMT
+Received: from acsmt355.oracle.com (acsmt355.oracle.com [141.146.40.155])
+	by acsinet15.oracle.com (Switch-3.4.2/Switch-3.4.1) with ESMTP id
+	o849LOgD030595 for <grub-devel@gnu.org>; Sat, 4 Sep 2010 18:00:26 GMT
+Received: from abhmt012.oracle.com by acsmt354.oracle.com
+	with ESMTP id 563566591283623214; Sat, 04 Sep 2010 11:00:14 -0700
+Received: from [192.168.2.14] (/74.100.131.59)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Sat, 04 Sep 2010 11:00:14 -0700
+References: <AANLkTimhnFfOgx1ZhE6z4qYe-3HmB4=mx0jWe_QQ=_9j@mail.gmail.com>
+In-Reply-To: <AANLkTimhnFfOgx1ZhE6z4qYe-3HmB4=mx0jWe_QQ=_9j@mail.gmail.com>
+Mime-Version: 1.0 (iPhone Mail 8A306)
+Content-Transfer-Encoding: 7bit
+Content-Type: text/plain;
+	charset=us-ascii
+Message-Id: <ED19BDAC-A434-480D-85E9-F9015A29B628@oracle.com>
+Cc: grub-devel <grub-devel@gnu.org>
+X-Mailer: iPhone Mail (8A306)
+From: Seth Goldberg <seth.goldberg@oracle.com>
+Date: Sat, 4 Sep 2010 10:59:35 -0700
 To: The development of GNU GRUB <grub-devel@gnu.org>
-In-Reply-To: <1283551348.27688.89.camel@pracovna>
-References: <4C7519E8.90907@gmail.com> <20100826230527.GA26246@pina.cat>
-	<4C76F58D.6020304@gmail.com> <1282995082.14285.4.camel@pracovna>
-	<4C7AF2BB.2040606@gmail.com>  <4C7AF7E1.7020204@gmail.com>
-	<1283551348.27688.89.camel@pracovna>
-Content-Type: text/plain; charset=utf-8
-Date: Sat, 04 Sep 2010 19:34:14 +0200
-Message-Id: <1283621655.4824.25.camel@pracovna>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6, seldom 2.4 (older,
-	4)
-Subject: Re: Plans on 1.99 release - USB issues
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: Questions regarding bzr Install Branch
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,145 +50,89 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 04 Sep 2010 17:34:27 -0000
+X-List-Received-Date: Sat, 04 Sep 2010 18:00:35 -0000
 
-Hi Vladimir,
+Hi,
 
-in fact nothing important changed from my previous e-mail, I have only
-few information what I did.
+  Great question-- the answer is: this will be very OS-specific.
 
-I still have no progress with low-speed keyboard problem as I wrote in
-last e-mail. Control transfers are working fine but interrupt transfer
-fails even if I tried to send Clear Halt on interrupt pipe - it is not
-possible, Clear Feature Halt returns STALL, i.e. Request Error as
-described in USB specification.
+  --S
 
-USB specification says that low speed devices can communicate only via
-control and interrupt pipes.
-UHCI specification does not specify any difference between bulk and
-interrupt TD - with one exception: "The software must schedule low speed
-control transfers such that they are guaranteed to complete within the
-current frame.". And, additionally, QH with interrupt transfers should
-be placed in schedule as the first immediately after isochronous
-transfer TDs.
-But even I tried to place low speed interrupt transfer to QH with index
-0, which is surely executed as the first QH in schedule, I had no
-success.
-I don't understand why it is not working, there must be something what I
-am missing...
+On Sep 4, 2010, at 2:27 AM, "KESHAV P.R." <skodabenz@gmail.com> wrote:
 
-
-There is only one small positive information - probably thanks to your
-changes it is now working one of USB mass storage devices which was not
-working on UHCI root hub port (but worked on OHCI or non-root hub
-connected to UHCI).
-
-
-Unfortunately I have to cancel testing now because I must go out of home
-for approx. two next weeks.
-
-Regards
-Ales
-
-> Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
-> > > The issue was that we were using getStatus every time we polled for=
- new
-> > > devices which suposedly (I fixed few other bugs in the code I used =
-at
-> > > the time so, I'm not sure) drove hub in my USB keyboard crazy. The
-> > > correct way is to poll interrupt pipe.
-> > >  =20
-> > Just to be clear: polling interrupt pipe on hub is what I have
-> > implemented in keylayouts, just so you don't implement it again
-> > > Another thing I added is the ability to do background transfers. It=
- is
-> > > important for USB keyboard support because otherwise we lose messag=
-es on
-> > > keyboard interrupt pipe. It triggered a bug in uhci module. Now the=
-re
-> > > are 2 issues:
-> > > 1) code is new or modified. Needs testing.
-> > > 2) On yeeloong the data read from mass storage is sometimes corrupt=
-ed.
-> > > Happens in mainline, not sure about other branches. It seems that i=
-t
-> > > wasn't the case before. It's either a regression (perhaps from my c=
-ode
-> > > for partial transfers) or cache issues (some cache isn't correctly =
-flushed)
-> > >  =20
-> > >> Could I help You with it - at least with testing ?
-> > >>  =20
-> > >>    =20
-> > > Yes, a test run of keylayouts branch on your hardware would be help=
-ful.
-> > > Especially I'm interested if USB data corruption happens in your ca=
-se too.
->=20
-> Hi Vladimir,
->=20
-> I made some tests on machine with UHCI with kbdlayouts branch (rev.
-> 2424).
-> I did not notice any evident data corruption. But there were some
-> another odd results:
->=20
-> 1.
-> My USB keyboard is low speed device (Genius KB-06XE, model no. K639).
-> Low speed device transfer was not properly handled - I made some simple
-> patch - see attachment, I did not commit it into repository.
-> Control type transfer with keyboard is working with this patch, but bul=
-k
-> (interrupt) transfer returns always err=3D7 and in UHCI TD status&contr=
-ol
-> are set bits "CRC/Time Out Error" (bit 18) and "Stalled" (bit 22). It i=
-s
-> the same behavior as some normal full speed mass-storage devices do als=
-o
-> (I reported it in some previous e-mails). I have some idea right now -
-> probably there is bad handling of UHCI transfer status in uhci.c when
-> more than one bit is set - GRUB_USB_ERR_TIMEOUT is returned instead of
-> GRUB_USB_ERR_STALL. I will try to play with this part during weekend an=
-d
-> I will report to You if some success happens...
->=20
-> 2.
-> Next bad thing is some problem with device attachment detection or
-> handling of newly attached device on non-root hubs. Behavior of this
-> problem looks little bit randomly and probably depends also on used por=
-t
-> of hub - some ports are often working, some not (but all hub ports are
-> working normally in Linux/Windows). I did not find reason yet.
->=20
-> 3.
-> Sometimes partitions of USB mass storage devices were not properly
-> detected - maybe disk cache problem again?
-> Maybe it is data corruption which is reported by you - but I never
-> detected data corruption when I read data from files.
->=20
-> ---
-> I am not sure if interrupt transfers can be handled via bulk queue on
-> OHCI - according specification, it should be handled via interrupt
-> pointers table which is currently not implemented in ohci.c. Did you
-> test background polling of interrupt pipe on some PC with OHCI?
->=20
-> ---
-> At the end some maybe bad idea - if I am not wrong, two simultaneous
-> transfers can happen (be active in UHCI/OHCI) with current background
-> bulk/interrupt transfer. There is question if are all related functions
-> fully reentrant ? I.e., is correct handling of some shared data ?
-> For the first look I don't see such problem - with one exception:
-> donehead interrupt can be probably incorrectly handled in ohci.c - it
-> can be detected and misinterpreted by wrong call of
-> grub_ohci_check_transfer. The first aid in this case can be forcing of
-> OHCI driver into "bad OHCI" mode, i.e. donehead interrupt ignoring - in
-> this mode it should work properly.
->=20
-> Regards
-> Ales
->=20
+> How to detect whether a system has booted using (U)EFI and if so what
+> is the efi processor arch? This is not only for the grub-install
+> script but also the configure script.
+> 
+> If configure is run in a non-Apple UEFI system (mostly x86_64-efi and
+> without bios compatibility) configure still sets up the makefiles as
+> i386-pc. My suggestion would be to test for existence of either
+> /proc/efi dir or /sys/firmware/efi dir to confirm that the kernel has
+> booted in efi. Even if the dir(s) exist(s), I do not know of any way
+> how to detect the booted efi arch (which can be independent of linux
+> kernel arch).  My question is if a linux system is booted using grub2
+> efi (arch unknown to the user) and he/she runs configure in that
+> system, is it possible for the configure system to detect the platform
+> (efi) and the efi arch (whatever it is) correctly.
+> 
+> If the user runs ./configure in a non-Apple Pure UEFI system it should
+> automatically setup
+> 
+> ./configure --with-platform=efi --target=(detected efi arch)
+> 
+> instead of
+> 
+> ./configure --with-platform=pc --target-i386
+> 
+> which is what happens currently. Another question would be detecting
+> efi boot when "noefi" kernel parameter is used (in which case the
+> /rpoc/efi or /sys/firmware/efi dirs will not exist). In such a cease
+> dmesg output may be useful.
+> 
+> Regarding grub-install in install branch, does it detect the efisys
+> partition by checking the partition guids of the device (in case of
+> GPT) or checking for 0xEF type code (in case of MBR) or does it use
+> parted to check for existence of "boot" flag on any partition of a GPT
+> disk and then checking for FAT16/32 FS? I suggest adding guid
+> detection functionality in grub-probe for this purpose as that would
+> be the most accurate way of detecting efisys part (atleast in a GPT
+> disk). Also UEFI spec does not enforce any  "only 1 efisys partition
+> per disk" rule. So if there are multiple FAT32 efisys partitions in a
+> disk, it is better to use the first such partition in the disk for
+> setting grub2 efi.
+> 
+> Finally since efi allows multiple bootloaders, apart from the
+> <EFISYS_PART>/EFI/BOOT or <EFISYS_PART>/EFI/GRUB or
+> <EFISYS_PART>/EFI/<VENDOR or DISTRIBUTOR>, I would like to setupgrub2
+> in the following way :-
+> 
+> <EFISYS_PART>/EFI/GRUB2 and  <EFISYS_PART>/EFI/GRUB2_EXP and such.
+> 
+> I suggest a slight modification in grub-install script like below -
+> 
+> grub-install --modules="<My list of modules for grub2 efi app>"
+> --root-directory="<EFISYS_PART_MountPoint>"
+> --grub-prefix="/EFI/grub2_Keshav" /dev/sda
+> 
+> such that --grub-prefix overrides all grubprefix env variables in the
+> grub-install script and allow the user to specify in which folder in
+> the efisys should grub2 be installed. I may want to install grub2
+> mainline in <EFISYS_PART>/EFI/grub2 and grub2 experimental branch in
+> <EFISYS_PART>/EFI/grub2_exp and the install branch in
+> <EFISYS_PART>/EFI/grub2_ins etc.
+> 
+> The current grub-install script sets up grub2 in /boot/grub or
+> /boot/<program_transformed_name>. This --grub-prefix parameter in grub
+> install will enable the grub2 dir naming independent of the renaming
+> if the grub utils according to program_transform_name parameter passed
+> to configure.
+> 
+> Regards.
+> 
+> Keshav
+> 
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > http://lists.gnu.org/mailman/listinfo/grub-devel
-
 
