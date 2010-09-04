@@ -1,52 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OreLG-0003ma-E0
-	for mharc-grub-devel@gnu.org; Fri, 03 Sep 2010 18:02:38 -0400
-Received: from [140.186.70.92] (port=59116 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OreLD-0003mN-Lb
-	for grub-devel@gnu.org; Fri, 03 Sep 2010 18:02:36 -0400
+	id 1OrgFv-0007zB-W2
+	for mharc-grub-devel@gnu.org; Fri, 03 Sep 2010 20:05:16 -0400
+Received: from [140.186.70.92] (port=41071 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OrgFs-0007z4-MR
+	for grub-devel@gnu.org; Fri, 03 Sep 2010 20:05:13 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <starous@volny.cz>) id 1OreLC-0006cY-7a
-	for grub-devel@gnu.org; Fri, 03 Sep 2010 18:02:35 -0400
-Received: from smtp-out4.iol.cz ([194.228.2.92]:36238)
+	(envelope-from <phcoder@gmail.com>) id 1OrgFr-0002vt-4H
+	for grub-devel@gnu.org; Fri, 03 Sep 2010 20:05:12 -0400
+Received: from mail-ew0-f41.google.com ([209.85.215.41]:65176)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <starous@volny.cz>) id 1OreLB-0006cQ-RM
-	for grub-devel@gnu.org; Fri, 03 Sep 2010 18:02:34 -0400
-Received: from antivir6.iol.cz (unknown [192.168.30.215])
-	by smtp-out4.iol.cz (Postfix) with ESMTP id D115FCE42D2
-	for <grub-devel@gnu.org>; Fri,  3 Sep 2010 22:02:30 +0000 (UTC)
-Received: from localhost (antivir6.iol.cz [127.0.0.1])
-	by antivir6.iol.cz (Postfix) with ESMTP id BC1DB720055
-	for <grub-devel@gnu.org>; Sat,  4 Sep 2010 00:02:30 +0200 (CEST)
-X-Virus-Scanned: amavisd-new at iol.cz
-Received: from antivir6.iol.cz ([127.0.0.1])
-	by localhost (antivir6.iol.cz [127.0.0.1]) (amavisd-new, port 10224)
-	with LMTP id N7QzuuXPAVhL for <grub-devel@gnu.org>;
-	Sat,  4 Sep 2010 00:02:30 +0200 (CEST)
-Received: from port2.iol.cz (unknown [192.168.30.92])
-	by antivir6.iol.cz (Postfix) with ESMTP id 8390B720058
-	for <grub-devel@gnu.org>; Sat,  4 Sep 2010 00:02:30 +0200 (CEST)
-X-SBRS: None
-X-SBRS-none: None
-X-RECVLIST: MTA-OUT-IOL
-X-IronPort-Anti-Spam-Filtered: true
-X-IronPort-Anti-Spam-Result: AtEKAPoMgUxVRnXk/2dsb2JhbAAHgxGBActpkXuESHME
-Received: from 228.117.broadband3.iol.cz (HELO [192.168.6.160])
-	([85.70.117.228])
-	by port2.iol.cz with ESMTP; 04 Sep 2010 00:02:30 +0200
-From: =?UTF-8?Q?Ale=C5=A1?= Nesrsta <starous@volny.cz>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-In-Reply-To: <4C7AF7E1.7020204@gmail.com>
-References: <4C7519E8.90907@gmail.com> <20100826230527.GA26246@pina.cat>
-	<4C76F58D.6020304@gmail.com> <1282995082.14285.4.camel@pracovna>
-	<4C7AF2BB.2040606@gmail.com>  <4C7AF7E1.7020204@gmail.com>
-Content-Type: multipart/mixed; boundary="=-e5PDQNW0xIsufpZ9KPOD"
-Date: Sat, 04 Sep 2010 00:02:28 +0200
-Message-Id: <1283551348.27688.89.camel@pracovna>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6, seldom 2.4 (older,
-	4)
-Subject: Re: Plans on 1.99 release - USB issues
+	(envelope-from <phcoder@gmail.com>) id 1OrgFq-0002vp-RQ
+	for grub-devel@gnu.org; Fri, 03 Sep 2010 20:05:11 -0400
+Received: by ewy28 with SMTP id 28so1805347ewy.0
+	for <grub-devel@gnu.org>; Fri, 03 Sep 2010 17:05:10 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:x-enigmail-version:content-type;
+	bh=TM56Lxz0huze6h5Q7GMAD/f0/fWLFVHJhp77oBlKKsg=;
+	b=cABLgoR5E4jEyaOzVdV6d7iDRNoSAKulpeeq5AAIxUcQyC2FW5QSBFZQb72CjY83RK
+	WYUW/MNzGraHngk3GM0/L0x8tEt8YI8ixf7RB2FheQDGxp5sYIdotHVPjpS2ksTS//gx
+	tM5EWx3SMe9ySESHzPGIuy1dkf0YTMRFlls2Q=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject
+	:x-enigmail-version:content-type;
+	b=qvvx2lticI3cPmNkQOW8Ymqf8YshCvgrPDLVCgfg/NHWvinMmXbhLDgfj4i4sF60yi
+	NrBZIk320ZoPi2rYdh8CTV4kdBLvg7NCJ+qJ/Xyd9NKU0WCJHIL81bnsxDlaVZvMZYfK
+	h63Zb7StLO3BMFz+SXIs0h5NizCo32mhsUV0E=
+Received: by 10.213.63.142 with SMTP id b14mr321604ebi.33.1283558709890;
+	Fri, 03 Sep 2010 17:05:09 -0700 (PDT)
+Received: from debian.bg45.phnet (100.71.63.81.cust.bluewin.ch [81.63.71.100])
+	by mx.google.com with ESMTPS id v8sm3674085eeh.2.2010.09.03.17.05.07
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Fri, 03 Sep 2010 17:05:08 -0700 (PDT)
+Message-ID: <4C818D2D.5060907@gmail.com>
+Date: Sat, 04 Sep 2010 02:05:01 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
+	rv:1.9.1.11) Gecko/20100805 Icedove/3.0.6
+MIME-Version: 1.0
+To: The development of GRUB 2 <grub-devel@gnu.org>, 
+	"Turner, Ian" <Ian.Turner@deshaw.com>
+X-Enigmail-Version: 1.0.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enigB1FA1B8893B8AA706DEF5FE1"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+Cc: 
+Subject: [RFT] PXE chainloader
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,138 +60,203 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 03 Sep 2010 22:02:36 -0000
+X-List-Received-Date: Sat, 04 Sep 2010 00:05:14 -0000
 
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enigB1FA1B8893B8AA706DEF5FE1
+Content-Type: multipart/mixed;
+ boundary="------------090808090305040700090002"
 
---=-e5PDQNW0xIsufpZ9KPOD
+This is a multi-part message in MIME format.
+--------------090808090305040700090002
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
-> > The issue was that we were using getStatus every time we polled for n=
-ew
-> > devices which suposedly (I fixed few other bugs in the code I used at
-> > the time so, I'm not sure) drove hub in my USB keyboard crazy. The
-> > correct way is to poll interrupt pipe.
-> >  =20
-> Just to be clear: polling interrupt pipe on hub is what I have
-> implemented in keylayouts, just so you don't implement it again
-> > Another thing I added is the ability to do background transfers. It i=
-s
-> > important for USB keyboard support because otherwise we lose messages=
- on
-> > keyboard interrupt pipe. It triggered a bug in uhci module. Now there
-> > are 2 issues:
-> > 1) code is new or modified. Needs testing.
-> > 2) On yeeloong the data read from mass storage is sometimes corrupted=
-.
-> > Happens in mainline, not sure about other branches. It seems that it
-> > wasn't the case before. It's either a regression (perhaps from my cod=
-e
-> > for partial transfers) or cache issues (some cache isn't correctly fl=
-ushed)
-> >  =20
-> >> Could I help You with it - at least with testing ?
-> >>  =20
-> >>    =20
-> > Yes, a test run of keylayouts branch on your hardware would be helpfu=
-l.
-> > Especially I'm interested if USB data corruption happens in your case=
- too.
 
-Hi Vladimir,
-
-I made some tests on machine with UHCI with kbdlayouts branch (rev.
-2424).
-I did not notice any evident data corruption. But there were some
-another odd results:
-
-1.
-My USB keyboard is low speed device (Genius KB-06XE, model no. K639).
-Low speed device transfer was not properly handled - I made some simple
-patch - see attachment, I did not commit it into repository.
-Control type transfer with keyboard is working with this patch, but bulk
-(interrupt) transfer returns always err=3D7 and in UHCI TD status&control
-are set bits "CRC/Time Out Error" (bit 18) and "Stalled" (bit 22). It is
-the same behavior as some normal full speed mass-storage devices do also
-(I reported it in some previous e-mails). I have some idea right now -
-probably there is bad handling of UHCI transfer status in uhci.c when
-more than one bit is set - GRUB_USB_ERR_TIMEOUT is returned instead of
-GRUB_USB_ERR_STALL. I will try to play with this part during weekend and
-I will report to You if some success happens...
-
-2.
-Next bad thing is some problem with device attachment detection or
-handling of newly attached device on non-root hubs. Behavior of this
-problem looks little bit randomly and probably depends also on used port
-of hub - some ports are often working, some not (but all hub ports are
-working normally in Linux/Windows). I did not find reason yet.
-
-3.
-Sometimes partitions of USB mass storage devices were not properly
-detected - maybe disk cache problem again?
-Maybe it is data corruption which is reported by you - but I never
-detected data corruption when I read data from files.
-
----
-I am not sure if interrupt transfers can be handled via bulk queue on
-OHCI - according specification, it should be handled via interrupt
-pointers table which is currently not implemented in ohci.c. Did you
-test background polling of interrupt pipe on some PC with OHCI?
-
----
-At the end some maybe bad idea - if I am not wrong, two simultaneous
-transfers can happen (be active in UHCI/OHCI) with current background
-bulk/interrupt transfer. There is question if are all related functions
-fully reentrant ? I.e., is correct handling of some shared data ?
-For the first look I don't see such problem - with one exception:
-donehead interrupt can be probably incorrectly handled in ohci.c - it
-can be detected and misinterpreted by wrong call of
-grub_ohci_check_transfer. The first aid in this case can be forcing of
-OHCI driver into "bad OHCI" mode, i.e. donehead interrupt ignoring - in
-this mode it should work properly.
-
+--=20
 Regards
-Ales
+Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
---=-e5PDQNW0xIsufpZ9KPOD
-Content-Disposition: attachment; filename=usb_low_speed_100903_0
-Content-Type: text/x-patch; name=usb_low_speed_100903_0; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+--------------090808090305040700090002
+Content-Type: text/x-diff;
+ name="pxechain.diff"
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: attachment;
+ filename="pxechain.diff"
 
---- kbdlayouts/grub-core/bus/usb/uhci.c	2010-09-03 22:13:28.000000000 +0200
-+++ kbdlayouts_changed/grub-core/bus/usb/uhci.c	2010-09-01 21:10:24.000000000 +0200
-@@ -414,7 +414,7 @@
- grub_uhci_transaction (struct grub_uhci *u, unsigned int endp,
- 		       grub_transfer_type_t type, unsigned int addr,
- 		       unsigned int toggle, grub_size_t size,
--		       grub_uint32_t data)
-+		       grub_uint32_t data, grub_usb_speed_t speed)
- {
-   grub_uhci_td_t td;
-   static const unsigned int tf[] = { 0x69, 0xE1, 0x2D };
-@@ -439,7 +439,8 @@
-   td->linkptr = 1;
- 
-   /* Active!  Only retry a transfer 3 times.  */
--  td->ctrl_status = (1 << 23) | (3 << 27);
-+  td->ctrl_status = (1 << 23) | (3 << 27) |
-+                    ((speed == GRUB_USB_SPEED_LOW) ? (1 << 26) : 0);
- 
-   /* If zero bytes are transmitted, size is 0x7FF.  Otherwise size is
-      size-1.  */
-@@ -495,7 +496,8 @@
- 
-       td = grub_uhci_transaction (u, transfer->endpoint & 15, tr->pid,
- 				  transfer->devaddr, tr->toggle,
--				  tr->size, tr->data);
-+				  tr->size, tr->data,
-+				  transfer->dev->speed);
-       if (! td)
- 	{
- 	  grub_size_t actual = 0;
+=3D=3D=3D modified file 'grub-core/Makefile.core.def'
+--- grub-core/Makefile.core.def	2010-08-30 13:13:38 +0000
++++ grub-core/Makefile.core.def	2010-09-03 23:57:56 +0000
+@@ -1064,6 +1064,12 @@
+ };
+=20
+ module =3D {
++  name =3D pxechain;
++  i386_pc =3D loader/i386/pc/pxechainloader.c;
++  enable =3D i386_pc;
++};
++
++module =3D {
+   name =3D multiboot2;
+   cppflags =3D "-DGRUB_USE_MULTIBOOT2";
+=20
 
---=-e5PDQNW0xIsufpZ9KPOD--
+=3D=3D=3D added file 'grub-core/loader/i386/pc/pxechainloader.c'
+--- grub-core/loader/i386/pc/pxechainloader.c	1970-01-01 00:00:00 +0000
++++ grub-core/loader/i386/pc/pxechainloader.c	2010-09-03 23:57:27 +0000
+@@ -0,0 +1,130 @@
++/* chainloader.c - boot another boot loader */
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2002,2004,2007,2009,2010  Free Software Foundation, In=
+c.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by=
 
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#include <grub/loader.h>
++#include <grub/file.h>
++#include <grub/err.h>
++#include <grub/device.h>
++#include <grub/disk.h>
++#include <grub/misc.h>
++#include <grub/types.h>
++#include <grub/partition.h>
++#include <grub/dl.h>
++#include <grub/command.h>
++#include <grub/machine/biosnum.h>
++#include <grub/i18n.h>
++#include <grub/video.h>
++#include <grub/mm.h>
++#include <grub/cpu/relocator.h>
++
++static grub_dl_t my_mod;
++static struct grub_relocator *rel;
++static grub_uint32_t edx =3D 0xffffffff;
++
++static grub_err_t
++grub_pxechain_boot (void)
++{
++  struct grub_relocator16_state state =3D {=20
++    .cs =3D 0,
++    .ip =3D 0x7c00,
++    .ds =3D 0,
++    .es =3D 0,
++    .fs =3D 0,
++    .gs =3D 0,
++    .ss =3D 0,
++    .sp =3D 0x7c00,
++    .edx =3D edx
++  };
++  grub_video_set_mode ("text", 0, 0);
++
++  return grub_relocator16_boot (rel, state);
++}
++
++static grub_err_t
++grub_pxechain_unload (void)
++{
++  grub_relocator_unload (rel);
++  rel =3D NULL;
++  grub_dl_unref (my_mod);
++  return GRUB_ERR_NONE;
++}
++
++static grub_err_t
++grub_cmd_pxechain (grub_command_t cmd __attribute__ ((unused)),
++		int argc, char *argv[])
++{
++  grub_file_t file =3D 0;
++  grub_err_t err;
++  void *image;
++  grub_size_t imagesize;
++
++  if (argc =3D=3D 0)
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, "no file specified");
++
++  grub_dl_ref (my_mod);
++
++  rel =3D grub_relocator_new ();
++  if (!rel)
++    goto fail;
++
++  file =3D grub_file_open (argv[0]);
++  if (! file)
++    goto fail;
++
++
++  edx =3D grub_get_root_biosnumber ();
++
++  imagesize =3D grub_file_size (file);
++  {
++    grub_relocator_chunk_t ch;
++    err =3D grub_relocator_alloc_chunk_addr (rel, &ch, 0x7c00, imagesize=
+);
++    if (err)
++      goto fail;
++    image =3D get_virtual_current_address (ch);
++  }
++
++  if (grub_file_read (file, image, imagesize) !=3D (grub_ssize_t) images=
+ize)
++    goto fail;
++=20
++  grub_loader_set (grub_pxechain_boot, grub_pxechain_unload, 1);
++  return GRUB_ERR_NONE;
++
++ fail:
++
++  if (file)
++    grub_file_close (file);
++
++  grub_pxechain_unload ();
++
++  return grub_errno;
++}
++
++static grub_command_t cmd;
++
++GRUB_MOD_INIT(pxechainloader)
++{
++  cmd =3D grub_register_command ("pxechainloader", grub_cmd_pxechain,
++			       0, N_("Chainload a PXE image."));
++  my_mod =3D mod;
++}
++
++GRUB_MOD_FINI(pxechainloader)
++{
++  grub_unregister_command (cmd);
++}
+
+
+--------------090808090305040700090002--
+
+--------------enigB1FA1B8893B8AA706DEF5FE1
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.10 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+
+iF4EAREKAAYFAkyBjS0ACgkQNak7dOguQgnpswD8CW9YirJ3MU6mnhDlNrmuvUA4
+svvC1rC3vILtmymA9EwA/15nCYUSQzR2mXZzAlDlf3+7uwkUlNxfx0pcfgsjxkzE
+=Gevd
+-----END PGP SIGNATURE-----
+
+--------------enigB1FA1B8893B8AA706DEF5FE1--
 
