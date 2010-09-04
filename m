@@ -1,53 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OrgFv-0007zB-W2
-	for mharc-grub-devel@gnu.org; Fri, 03 Sep 2010 20:05:16 -0400
-Received: from [140.186.70.92] (port=41071 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OrgFs-0007z4-MR
-	for grub-devel@gnu.org; Fri, 03 Sep 2010 20:05:13 -0400
+	id 1OrgI9-0008Ko-Ev
+	for mharc-grub-devel@gnu.org; Fri, 03 Sep 2010 20:07:33 -0400
+Received: from [140.186.70.92] (port=50445 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OrgI5-0008In-V4
+	for grub-devel@gnu.org; Fri, 03 Sep 2010 20:07:31 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1OrgFr-0002vt-4H
-	for grub-devel@gnu.org; Fri, 03 Sep 2010 20:05:12 -0400
-Received: from mail-ew0-f41.google.com ([209.85.215.41]:65176)
+	(envelope-from <phcoder@gmail.com>) id 1OrgI4-0003BW-7w
+	for grub-devel@gnu.org; Fri, 03 Sep 2010 20:07:29 -0400
+Received: from mail-ey0-f169.google.com ([209.85.215.169]:60037)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1OrgFq-0002vp-RQ
-	for grub-devel@gnu.org; Fri, 03 Sep 2010 20:05:11 -0400
-Received: by ewy28 with SMTP id 28so1805347ewy.0
-	for <grub-devel@gnu.org>; Fri, 03 Sep 2010 17:05:10 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1OrgI3-0003BF-PV
+	for grub-devel@gnu.org; Fri, 03 Sep 2010 20:07:28 -0400
+Received: by eyh5 with SMTP id 5so1797029eyh.0
+	for <grub-devel@gnu.org>; Fri, 03 Sep 2010 17:07:27 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:x-enigmail-version:content-type;
-	bh=TM56Lxz0huze6h5Q7GMAD/f0/fWLFVHJhp77oBlKKsg=;
-	b=cABLgoR5E4jEyaOzVdV6d7iDRNoSAKulpeeq5AAIxUcQyC2FW5QSBFZQb72CjY83RK
-	WYUW/MNzGraHngk3GM0/L0x8tEt8YI8ixf7RB2FheQDGxp5sYIdotHVPjpS2ksTS//gx
-	tM5EWx3SMe9ySESHzPGIuy1dkf0YTMRFlls2Q=
+	:user-agent:mime-version:to:cc:subject:x-enigmail-version
+	:content-type; bh=+cdmPLNsLydL5IXqxz9XRMkXgXRQMsOiAGUji+L1Ue0=;
+	b=uEJM++6HTOOTS7zWgsMwHn6etJSPR3W6QuAKiipoR191NnPfuIThXzGbV8/mUvFe6u
+	Z8mzuqPaRNe1oBcy9Nrc6vel594AoqZq/Wkjxrg89CZUxnFeKWExqgq45mdRVWol9k6j
+	YkVGFvdeYgg0f6XvYW15rkBEZK9t8bbUJNkRs=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject
+	h=message-id:date:from:user-agent:mime-version:to:cc:subject
 	:x-enigmail-version:content-type;
-	b=qvvx2lticI3cPmNkQOW8Ymqf8YshCvgrPDLVCgfg/NHWvinMmXbhLDgfj4i4sF60yi
-	NrBZIk320ZoPi2rYdh8CTV4kdBLvg7NCJ+qJ/Xyd9NKU0WCJHIL81bnsxDlaVZvMZYfK
-	h63Zb7StLO3BMFz+SXIs0h5NizCo32mhsUV0E=
-Received: by 10.213.63.142 with SMTP id b14mr321604ebi.33.1283558709890;
-	Fri, 03 Sep 2010 17:05:09 -0700 (PDT)
+	b=nZ3v+PboyfPpJiv++Xblpbje7B0eHsAQ689wN+bhO3Q6YoTJR6H7ZvS9PDaI0pK0aG
+	Mmbb4S9w7R9mx0WF0kUDfseW84vLoYWXZuu3uYqE7U7JhwSPp7n/2KAGHhhHhs9EPUFV
+	Ucd8Lagvvv7uLcVYBvogiAJV9786VL/P6YU6E=
+Received: by 10.213.104.203 with SMTP id q11mr71949ebo.12.1283558846896;
+	Fri, 03 Sep 2010 17:07:26 -0700 (PDT)
 Received: from debian.bg45.phnet (100.71.63.81.cust.bluewin.ch [81.63.71.100])
-	by mx.google.com with ESMTPS id v8sm3674085eeh.2.2010.09.03.17.05.07
+	by mx.google.com with ESMTPS id a48sm3673664eei.6.2010.09.03.17.07.24
 	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Fri, 03 Sep 2010 17:05:08 -0700 (PDT)
-Message-ID: <4C818D2D.5060907@gmail.com>
-Date: Sat, 04 Sep 2010 02:05:01 +0200
+	Fri, 03 Sep 2010 17:07:26 -0700 (PDT)
+Message-ID: <4C818DBC.10002@gmail.com>
+Date: Sat, 04 Sep 2010 02:07:24 +0200
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
 	rv:1.9.1.11) Gecko/20100805 Icedove/3.0.6
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>, 
-	"Turner, Ian" <Ian.Turner@deshaw.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
 X-Enigmail-Version: 1.0.1
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="------------enigB1FA1B8893B8AA706DEF5FE1"
+	boundary="------------enigEB3B58BC92F25795F07E6EB9"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Cc: 
-Subject: [RFT] PXE chainloader
+Cc: Fam Zheng <famcool@gmail.com>,
+	=?UTF-8?B?R3LDqWdvaXJlIFN1dHJl?= <gregoire.sutre@gmail.com>
+Subject: [RFT] nested partition issues
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,191 +60,445 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 04 Sep 2010 00:05:14 -0000
+X-List-Received-Date: Sat, 04 Sep 2010 00:07:32 -0000
 
 This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigB1FA1B8893B8AA706DEF5FE1
+--------------enigEB3B58BC92F25795F07E6EB9
 Content-Type: multipart/mixed;
- boundary="------------090808090305040700090002"
+ boundary="------------020807030508000602050701"
 
 This is a multi-part message in MIME format.
---------------090808090305040700090002
+--------------020807030508000602050701
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
+Hello. It was reported to me about several issues with nested
+partitions. Please try attached patch and report  back any remaining
+problems
 
 --=20
 Regards
 Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
---------------090808090305040700090002
+--------------020807030508000602050701
 Content-Type: text/x-diff;
- name="pxechain.diff"
+ name="nested.diff"
 Content-Transfer-Encoding: quoted-printable
 Content-Disposition: attachment;
- filename="pxechain.diff"
+ filename="nested.diff"
 
-=3D=3D=3D modified file 'grub-core/Makefile.core.def'
---- grub-core/Makefile.core.def	2010-08-30 13:13:38 +0000
-+++ grub-core/Makefile.core.def	2010-09-03 23:57:56 +0000
-@@ -1064,6 +1064,12 @@
- };
+=3D=3D=3D modified file 'Makefile.util.def'
+--- Makefile.util.def	2010-08-31 23:09:00 +0000
++++ Makefile.util.def	2010-09-03 23:04:39 +0000
+@@ -89,6 +89,7 @@
+   common =3D grub-core/partmap/msdos.c;
+   common =3D grub-core/partmap/sun.c;
+   common =3D grub-core/partmap/sunpc.c;
++  common =3D grub-core/partmap/bsdlabel.c;
+   common =3D grub-core/script/function.c;
+   common =3D grub-core/script/lexer.c;
+   common =3D grub-core/script/main.c;
+
+=3D=3D=3D modified file 'grub-core/disk/efi/efidisk.c'
+--- grub-core/disk/efi/efidisk.c	2010-02-16 12:13:02 +0000
++++ grub-core/disk/efi/efidisk.c	2010-09-03 23:29:51 +0000
+@@ -731,7 +731,7 @@
+     {
+       /* This is a hard disk partition.  */
+       grub_disk_t parent =3D 0;
+-      char *partition_name =3D 0;
++      const grub_partition_t tpart =3D NULL;
+       char *device_name;
+       grub_efi_device_path_t *dup_dp, *dup_ldp;
+       grub_efi_hard_drive_device_path_t hd;
+@@ -770,7 +770,7 @@
+ 	  if (grub_partition_get_start (part) =3D=3D hd.partition_start
+ 	      && grub_partition_get_len (part) =3D=3D hd.partition_size)
+ 	    {
+-	      partition_name =3D grub_partition_get_name (part);
++	      tpart =3D part;
+ 	      return 1;
+ 	    }
 =20
- module =3D {
-+  name =3D pxechain;
-+  i386_pc =3D loader/i386/pc/pxechainloader.c;
-+  enable =3D i386_pc;
-+};
-+
-+module =3D {
-   name =3D multiboot2;
-   cppflags =3D "-DGRUB_USE_MULTIBOOT2";
+@@ -799,13 +799,15 @@
+       grub_memcpy (&hd, ldp, sizeof (hd));
+       grub_partition_iterate (parent, find_partition);
+=20
+-      if (! partition_name)
++      if (! tpart)
+ 	{
+ 	  grub_disk_close (parent);
+ 	  return 0;
+ 	}
+=20
+-      device_name =3D grub_xasprintf ("%s,%s", parent->name, partition_n=
+ame);
++      device_name =3D grub_xasprintf ("%s,%s%d", parent->name,
++				    tpart->partmap->name,
++				    tpart->number + 1);
+       grub_free (partition_name);
+       grub_disk_close (parent);
 =20
 
-=3D=3D=3D added file 'grub-core/loader/i386/pc/pxechainloader.c'
---- grub-core/loader/i386/pc/pxechainloader.c	1970-01-01 00:00:00 +0000
-+++ grub-core/loader/i386/pc/pxechainloader.c	2010-09-03 23:57:27 +0000
-@@ -0,0 +1,130 @@
-+/* chainloader.c - boot another boot loader */
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2002,2004,2007,2009,2010  Free Software Foundation, In=
-c.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by=
+=3D=3D=3D modified file 'grub-core/kern/device.c'
+--- grub-core/kern/device.c	2010-03-31 20:03:48 +0000
++++ grub-core/kern/device.c	2010-09-03 23:29:23 +0000
+@@ -135,28 +135,22 @@
+=20
+   int iterate_partition (grub_disk_t disk, const grub_partition_t partit=
+ion)
+     {
+-      char *partition_name;
+       struct part_ent *p;
+=20
+-      partition_name =3D grub_partition_get_name (partition);
+-      if (! partition_name)
+-	return 1;
+=20
+       p =3D grub_malloc (sizeof (*p));
+       if (!p)
+ 	{
+-	  grub_free (partition_name);
+ 	  return 1;
+ 	}
+=20
+-      p->name =3D grub_xasprintf ("%s,%s", disk->name, partition_name);
++      p->name =3D grub_xasprintf ("%s,%s%d", disk->name, partition->part=
+map->name,
++				partition->number + 1);
+       if (!p->name)
+ 	{
+-	  grub_free (partition_name);
+ 	  grub_free (p);
+ 	  return 1;
+ 	}
+-      grub_free (partition_name);
+=20
+       p->next =3D ents;
+       ents =3D p;
 
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
+=3D=3D=3D modified file 'grub-core/normal/completion.c'
+--- grub-core/normal/completion.c	2010-08-28 13:31:21 +0000
++++ grub-core/normal/completion.c	2010-09-03 23:29:36 +0000
+@@ -100,15 +100,10 @@
+ iterate_partition (grub_disk_t disk, const grub_partition_t p)
+ {
+   const char *disk_name =3D disk->name;
+-  char *partition_name =3D grub_partition_get_name (p);
+   char *name;
+   int ret;
+=20
+-  if (! partition_name)
+-    return 1;
+-
+-  name =3D grub_xasprintf ("%s,%s", disk_name, partition_name);
+-  grub_free (partition_name);
++  name =3D grub_xasprintf ("%s,%s%d", disk_name, p->partmap->name, p->nu=
+mber + 1);
+=20
+   if (! name)
+     return 1;
+
+=3D=3D=3D modified file 'grub-core/partmap/bsdlabel.c'
+--- grub-core/partmap/bsdlabel.c	2010-07-16 23:57:48 +0000
++++ grub-core/partmap/bsdlabel.c	2010-09-03 23:13:07 +0000
+@@ -23,18 +23,23 @@
+ #include <grub/mm.h>
+ #include <grub/misc.h>
+ #include <grub/dl.h>
++#include <grub/msdos_partition.h>
+=20
+ #ifdef GRUB_UTIL
+ #include <grub/util/misc.h>
+ #endif
+=20
+ static struct grub_partition_map grub_bsdlabel_partition_map;
++static struct grub_partition_map grub_netbsdlabel_partition_map;
++static struct grub_partition_map grub_openbsdlabel_partition_map;
 +
-+#include <grub/loader.h>
-+#include <grub/file.h>
-+#include <grub/err.h>
-+#include <grub/device.h>
-+#include <grub/disk.h>
-+#include <grub/misc.h>
-+#include <grub/types.h>
-+#include <grub/partition.h>
-+#include <grub/dl.h>
-+#include <grub/command.h>
-+#include <grub/machine/biosnum.h>
-+#include <grub/i18n.h>
-+#include <grub/video.h>
-+#include <grub/mm.h>
-+#include <grub/cpu/relocator.h>
-+
-+static grub_dl_t my_mod;
-+static struct grub_relocator *rel;
-+static grub_uint32_t edx =3D 0xffffffff;
-+
+ =0C
+=20
+ static grub_err_t
+-bsdlabel_partition_map_iterate (grub_disk_t disk,
+-				int (*hook) (grub_disk_t disk,
+-					     const grub_partition_t partition))
++iterate_real (grub_disk_t disk, grub_disk_addr_t sector, int freebsd,
++	      struct grub_partition_map *pmap,
++	      int (*hook) (grub_disk_t disk,
++			   const grub_partition_t partition))
+ {
+   struct grub_partition_bsd_disk_label label;
+   struct grub_partition p;
+@@ -42,8 +47,7 @@
+   unsigned pos;
+=20
+   /* Read the BSD label.  */
+-  if (grub_disk_read (disk, GRUB_PC_PARTITION_BSD_LABEL_SECTOR,
+-		      0, sizeof (label), &label))
++  if (grub_disk_read (disk, sector, 0, sizeof (label), &label))
+     return grub_errno;
+=20
+   /* Check if it is valid.  */
+@@ -52,12 +56,12 @@
+=20
+   /* A kludge to determine a base of be.offset.  */
+   if (GRUB_PC_PARTITION_BSD_LABEL_WHOLE_DISK_PARTITION
+-      < grub_cpu_to_le16 (label.num_partitions))
++      < grub_cpu_to_le16 (label.num_partitions) && freebsd)
+     {
+       struct grub_partition_bsd_entry whole_disk_be;
+=20
+-      pos =3D sizeof (label) + GRUB_PC_PARTITION_BSD_LABEL_SECTOR
+-	* GRUB_DISK_SECTOR_SIZE + sizeof (struct grub_partition_bsd_entry)
++      pos =3D sizeof (label) + sector * GRUB_DISK_SECTOR_SIZE
++	+ sizeof (struct grub_partition_bsd_entry)
+ 	* GRUB_PC_PARTITION_BSD_LABEL_WHOLE_DISK_PARTITION;
+=20
+       if (grub_disk_read (disk, pos / GRUB_DISK_SECTOR_SIZE,
+@@ -68,8 +72,7 @@
+       delta =3D grub_le_to_cpu32 (whole_disk_be.offset);
+     }
+=20
+-  pos =3D sizeof (label) + GRUB_PC_PARTITION_BSD_LABEL_SECTOR
+-    * GRUB_DISK_SECTOR_SIZE;
++  pos =3D sizeof (label) + sector * GRUB_DISK_SECTOR_SIZE;
+=20
+   for (p.number =3D 0;
+        p.number < grub_cpu_to_le16 (label.num_partitions);
+@@ -88,13 +91,7 @@
+=20
+       p.start =3D grub_le_to_cpu32 (be.offset);
+       p.len =3D grub_le_to_cpu32 (be.size);
+-      p.partmap =3D &grub_bsdlabel_partition_map;
+-
+-      grub_dprintf ("partition",
+-		    "partition %d: type 0x%x, start 0x%llx, len 0x%llx\n",
+-		    p.number, be.fs_type,
+-		    (unsigned long long) p.start,
+-		    (unsigned long long) p.len);
++      p.partmap =3D pmap;
+=20
+       if (p.len =3D=3D 0)
+ 	continue;
+@@ -103,13 +100,6 @@
+ 	{
+ #ifdef GRUB_UTIL
+ 	  char *partname;
+-#endif
+-	  grub_dprintf ("partition",
+-			"partition %d: invalid start (found 0x%llx, wanted >=3D 0x%llx)\n",
+-			p.number,
+-			(unsigned long long) p.start,
+-			(unsigned long long) delta);
+-#ifdef GRUB_UTIL
+ 	  /* disk->partition !=3D NULL as 0 < delta */
+ 	  partname =3D grub_partition_get_name (disk->partition);
+ 	  grub_util_warn ("Discarding improperly nested partition (%s,%s,%s%d)"=
+,
+@@ -124,24 +114,118 @@
+       if (hook (disk, &p))
+ 	return grub_errno;
+     }
+-
+   return GRUB_ERR_NONE;
+ }
+=20
+-=0C
+-/* Partition map type.  */
 +static grub_err_t
-+grub_pxechain_boot (void)
++bsdlabel_partition_map_iterate (grub_disk_t disk,
++				int (*hook) (grub_disk_t disk,
++					     const grub_partition_t partition))
 +{
-+  struct grub_relocator16_state state =3D {=20
-+    .cs =3D 0,
-+    .ip =3D 0x7c00,
-+    .ds =3D 0,
-+    .es =3D 0,
-+    .fs =3D 0,
-+    .gs =3D 0,
-+    .ss =3D 0,
-+    .sp =3D 0x7c00,
-+    .edx =3D edx
-+  };
-+  grub_video_set_mode ("text", 0, 0);
 +
-+  return grub_relocator16_boot (rel, state);
++  if (disk->partition && grub_strcmp (disk->partition->partmap->name, "m=
+sdos")
++      =3D=3D 0 && disk->partition->msdostype =3D=3D GRUB_PC_PARTITION_TY=
+PE_FREEBSD)
++    return iterate_real (disk, GRUB_PC_PARTITION_BSD_LABEL_SECTOR, 1,
++			 &grub_bsdlabel_partition_map, hook);
++
++  if (disk->partition=20
++      && (grub_strcmp (disk->partition->partmap->name, "msdos") =3D=3D 0=
+
++	  || disk->partition->partmap =3D=3D &grub_bsdlabel_partition_map
++	  || disk->partition->partmap =3D=3D &grub_netbsdlabel_partition_map
++	  || disk->partition->partmap =3D=3D &grub_openbsdlabel_partition_map))=
+
++      return grub_error (GRUB_ERR_BAD_PART_TABLE, "no embedding supporte=
+d");
++
++  return iterate_real (disk, GRUB_PC_PARTITION_BSD_LABEL_SECTOR, 0,=20
++		       &grub_bsdlabel_partition_map, hook);
 +}
 +
 +static grub_err_t
-+grub_pxechain_unload (void)
++netopenbsdlabel_partition_map_iterate (grub_disk_t disk, grub_uint8_t ty=
+pe,
++				       struct grub_partition_map *pmap,
++				       int (*hook) (grub_disk_t disk,
++						    const grub_partition_t partition))
 +{
-+  grub_relocator_unload (rel);
-+  rel =3D NULL;
-+  grub_dl_unref (my_mod);
-+  return GRUB_ERR_NONE;
-+}
-+
-+static grub_err_t
-+grub_cmd_pxechain (grub_command_t cmd __attribute__ ((unused)),
-+		int argc, char *argv[])
-+{
-+  grub_file_t file =3D 0;
 +  grub_err_t err;
-+  void *image;
-+  grub_size_t imagesize;
 +
-+  if (argc =3D=3D 0)
-+    return grub_error (GRUB_ERR_BAD_ARGUMENT, "no file specified");
-+
-+  grub_dl_ref (my_mod);
-+
-+  rel =3D grub_relocator_new ();
-+  if (!rel)
-+    goto fail;
-+
-+  file =3D grub_file_open (argv[0]);
-+  if (! file)
-+    goto fail;
-+
-+
-+  edx =3D grub_get_root_biosnumber ();
-+
-+  imagesize =3D grub_file_size (file);
-+  {
-+    grub_relocator_chunk_t ch;
-+    err =3D grub_relocator_alloc_chunk_addr (rel, &ch, 0x7c00, imagesize=
++  if (disk->partition && grub_strcmp (disk->partition->partmap->name, "m=
+sdos")
++      =3D=3D 0)
++    return grub_error (GRUB_ERR_BAD_PART_TABLE, "no embedding supported"=
 );
++
++  {
++    struct grub_msdos_partition_mbr mbr;
++    unsigned i;
++
++    err =3D grub_disk_read (disk, 0, 0, sizeof (mbr), &mbr);
 +    if (err)
-+      goto fail;
-+    image =3D get_virtual_current_address (ch);
++      return err;
++
++    for (i =3D 0; i < ARRAY_SIZE (mbr.entries); i++)
++      if (mbr.entries[i].type =3D=3D type)
++	{
++	  err =3D iterate_real (disk, mbr.entries[i].start
++			      + GRUB_PC_PARTITION_BSD_LABEL_SECTOR, 0, pmap,
++			      hook);
++	  if (err !=3D GRUB_ERR_BAD_PART_TABLE)
++	    return err;
++	}
 +  }
 +
-+  if (grub_file_read (file, image, imagesize) !=3D (grub_ssize_t) images=
-ize)
-+    goto fail;
-+=20
-+  grub_loader_set (grub_pxechain_boot, grub_pxechain_unload, 1);
-+  return GRUB_ERR_NONE;
-+
-+ fail:
-+
-+  if (file)
-+    grub_file_close (file);
-+
-+  grub_pxechain_unload ();
-+
-+  return grub_errno;
++  return grub_error (GRUB_ERR_BAD_PART_TABLE, "no bsdlabel found");
 +}
 +
-+static grub_command_t cmd;
-+
-+GRUB_MOD_INIT(pxechainloader)
++static grub_err_t
++netbsdlabel_partition_map_iterate (grub_disk_t disk,
++				   int (*hook) (grub_disk_t disk,
++						const grub_partition_t partition))
 +{
-+  cmd =3D grub_register_command ("pxechainloader", grub_cmd_pxechain,
-+			       0, N_("Chainload a PXE image."));
-+  my_mod =3D mod;
++  return netopenbsdlabel_partition_map_iterate (disk,
++						GRUB_PC_PARTITION_TYPE_NETBSD,
++						&grub_netbsdlabel_partition_map,
++						hook);
 +}
 +
-+GRUB_MOD_FINI(pxechainloader)
++static grub_err_t
++openbsdlabel_partition_map_iterate (grub_disk_t disk,
++				   int (*hook) (grub_disk_t disk,
++						const grub_partition_t partition))
 +{
-+  grub_unregister_command (cmd);
++  return netopenbsdlabel_partition_map_iterate (disk,
++						GRUB_PC_PARTITION_TYPE_OPENBSD,
++						&grub_openbsdlabel_partition_map,
++						hook);
 +}
++
++
+ static struct grub_partition_map grub_bsdlabel_partition_map =3D
+   {
+     .name =3D "bsd",
+     .iterate =3D bsdlabel_partition_map_iterate,
+   };
+=20
++static struct grub_partition_map grub_openbsdlabel_partition_map =3D
++  {
++    .name =3D "openbsd",
++    .iterate =3D openbsdlabel_partition_map_iterate,
++  };
++
++static struct grub_partition_map grub_netbsdlabel_partition_map =3D
++  {
++    .name =3D "netbsd",
++    .iterate =3D netbsdlabel_partition_map_iterate,
++  };
++
++=0C
++
+ GRUB_MOD_INIT(part_bsd)
+ {
+   grub_partition_map_register (&grub_bsdlabel_partition_map);
++  grub_partition_map_register (&grub_netbsdlabel_partition_map);
++  grub_partition_map_register (&grub_openbsdlabel_partition_map);
+ }
+=20
+ GRUB_MOD_FINI(part_bsd)
+ {
+   grub_partition_map_unregister (&grub_bsdlabel_partition_map);
++  grub_partition_map_unregister (&grub_netbsdlabel_partition_map);
++  grub_partition_map_unregister (&grub_openbsdlabel_partition_map);
+ }
+
+=3D=3D=3D modified file 'grub-core/partmap/msdos.c'
+--- grub-core/partmap/msdos.c	2010-03-26 14:44:13 +0000
++++ grub-core/partmap/msdos.c	2010-09-03 22:48:07 +0000
+@@ -37,6 +37,15 @@
+   int labeln =3D 0;
+   grub_disk_addr_t lastaddr;
+   grub_disk_addr_t ext_offset;
++  grub_disk_addr_t delta =3D 0;
++
++  if (disk->partition && disk->partition->partmap =3D=3D &grub_msdos_par=
+tition_map)
++    {
++      if (disk->partition->msdostype =3D=3D GRUB_PC_PARTITION_TYPE_LINUX=
+_MINIX)
++	delta =3D disk->partition->offset;
++      else
++	return grub_error (GRUB_ERR_BAD_PART_TABLE, "no embedding supported");
++    }
+=20
+   p.offset =3D 0;
+   ext_offset =3D 0;
+@@ -81,8 +90,9 @@
+ 	{
+ 	  e =3D mbr.entries + p.index;
+=20
+-	  p.start =3D p.offset + grub_le_to_cpu32 (e->start);
++	  p.start =3D p.offset + grub_le_to_cpu32 (e->start) - delta;
+ 	  p.len =3D grub_le_to_cpu32 (e->length);
++	  p.msdostype =3D e->type;
+=20
+ 	  grub_dprintf ("partition",
+ 			"partition %d: flag 0x%x, type 0x%x, start 0x%llx, len 0x%llx\n",
+
+=3D=3D=3D modified file 'include/grub/partition.h'
+--- include/grub/partition.h	2010-07-14 09:26:17 +0000
++++ include/grub/partition.h	2010-09-03 22:48:07 +0000
+@@ -65,6 +65,10 @@
+=20
+   /* The type partition map.  */
+   grub_partition_map_t partmap;
++
++  /* The type of partition whne it's on MSDOS.
++     Used for embedding detection.  */
++  grub_uint8_t msdostype;
+ };
+=20
+ grub_partition_t EXPORT_FUNC(grub_partition_probe) (struct grub_disk *di=
+sk,
+
+=3D=3D=3D modified file 'util/grub-install.in'
+--- util/grub-install.in	2010-08-30 18:23:04 +0000
++++ util/grub-install.in	2010-09-03 23:18:51 +0000
+@@ -332,7 +332,12 @@
+ # filesystem will be accessible).
+ partmap_module=3D
+ for x in `$grub_probe --target=3Dpartmap --device ${grub_device} 2> /dev=
+/null`; do
+-   partmap_module=3D"$partmap_module part_$x";
++   case "$x" in
++       netbsd | openbsd)=20
++	   partmap_module=3D"$partmap_module part_bsd";;
++       *)
++	   partmap_module=3D"$partmap_module part_$x";;
++   esac
+ done
+=20
+ # Device abstraction module, if any (lvm, raid).
 
 
---------------090808090305040700090002--
+--------------020807030508000602050701--
 
---------------enigB1FA1B8893B8AA706DEF5FE1
+--------------enigEB3B58BC92F25795F07E6EB9
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -253,10 +507,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.10 (GNU/Linux)
 Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-iF4EAREKAAYFAkyBjS0ACgkQNak7dOguQgnpswD8CW9YirJ3MU6mnhDlNrmuvUA4
-svvC1rC3vILtmymA9EwA/15nCYUSQzR2mXZzAlDlf3+7uwkUlNxfx0pcfgsjxkzE
-=Gevd
+iF4EAREKAAYFAkyBjbwACgkQNak7dOguQglGEAD/XyU0E6dN1yCEzqRoK25RfNqv
+SA4lZF1Oz0mCyEf9AxAA/3L+pM07uaMPvPiGfATmdxTaB85scC0h8NNXEK2KjEPQ
+=Rxdt
 -----END PGP SIGNATURE-----
 
---------------enigB1FA1B8893B8AA706DEF5FE1--
+--------------enigEB3B58BC92F25795F07E6EB9--
 
