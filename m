@@ -1,38 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OsOKP-0000PC-Hy
-	for mharc-grub-devel@gnu.org; Sun, 05 Sep 2010 19:08:49 -0400
-Received: from [140.186.70.92] (port=59720 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OsOKM-0000Ov-KW
-	for grub-devel@gnu.org; Sun, 05 Sep 2010 19:08:47 -0400
+	id 1OsOgA-0007mH-5U
+	for mharc-grub-devel@gnu.org; Sun, 05 Sep 2010 19:31:18 -0400
+Received: from [140.186.70.92] (port=57515 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OsOg6-0007lq-0Q
+	for grub-devel@gnu.org; Sun, 05 Sep 2010 19:31:15 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <omniflux+lists@omniflux.com>) id 1OsOKL-0003nQ-GL
-	for grub-devel@gnu.org; Sun, 05 Sep 2010 19:08:46 -0400
-Received: from mail.nebonet.com ([69.168.69.3]:55237)
+	(envelope-from <richardvoigt@gmail.com>) id 1OsOg4-0005tD-L4
+	for grub-devel@gnu.org; Sun, 05 Sep 2010 19:31:13 -0400
+Received: from mail-ey0-f169.google.com ([209.85.215.169]:64609)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <omniflux+lists@omniflux.com>) id 1OsOKL-0003nE-AY
-	for grub-devel@gnu.org; Sun, 05 Sep 2010 19:08:45 -0400
-Received: from localhost (scanner.noc.nebonet.com [10.255.255.4])
-	by mail.nebonet.com (Postfix) with ESMTP id AD9DB19D993
-	for <grub-devel@gnu.org>; Sun,  5 Sep 2010 17:08:40 -0600 (MDT)
-Received: from [69.168.72.100] (virtualuplink.omniflux.com [69.168.72.100])
-	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
-	(No client certificate requested)
-	(Authenticated sender: josh@mail.nebonet.com)
-	by mail.nebonet.com (Postfix) with ESMTPSA id 8864D19D988
-	for <grub-devel@gnu.org>; Sun,  5 Sep 2010 17:08:40 -0600 (MDT)
-Message-ID: <4C8422E4.2050002@omniflux.com>
-Date: Sun, 05 Sep 2010 17:08:20 -0600
-From: Omni Flux <omniflux+lists@omniflux.com>
-User-Agent: Mozilla/5.0 (Windows; U; Windows NT 6.1; en-US;
-	rv:1.9.2.8) Gecko/20100802 Lightning/1.0b2 Thunderbird/3.1.2
+	(envelope-from <richardvoigt@gmail.com>) id 1OsOg4-0005t3-FM
+	for grub-devel@gnu.org; Sun, 05 Sep 2010 19:31:12 -0400
+Received: by eyh5 with SMTP id 5so2180627eyh.0
+	for <grub-devel@gnu.org>; Sun, 05 Sep 2010 16:31:11 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:received:in-reply-to
+	:references:date:message-id:subject:from:to:content-type;
+	bh=zY0Z1XemaGQ5tXbxKmciMULKHjfiL4aph7dHoShR6jE=;
+	b=JvTg7y+70J0hFKy8vdFDSPXz0fMAJxv2zKsl2C0XSiBgPvk56Sy3gzvBhdOWIfAjeF
+	xUhp6c1yhjaKJU5F6pv5i0dIGU8HyhnaGpw9XuIkdHVkNReqNg5GKNtsUq4jQ2PCqP8Y
+	BXparWF7ljR67m2VTcaUpKRG5/OY7Zj4man/0=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type;
+	b=XkLn+6VMQ2Qo64AAtn7tTy/2OUlylVlPRmToTx0oL6HmnQbgYg5QNNuQMrR7n/Jcw6
+	ya5gtbJEPzZvnoKxKpOE6q62g456sE84GvRqtEqFXSuBDvtekoUngXLuxIXxvYBtDy/h
+	kKw6b08W0cE1V+v/zkDZDgGRLa4Ae9/ZSpzcE=
 MIME-Version: 1.0
+Received: by 10.213.9.138 with SMTP id l10mr1741071ebl.46.1283729470932; Sun,
+	05 Sep 2010 16:31:10 -0700 (PDT)
+Received: by 10.213.27.69 with HTTP; Sun, 5 Sep 2010 16:31:10 -0700 (PDT)
+In-Reply-To: <AANLkTin=7vtLJYpD8-SgCdZU29QV1hzfND0CV5ZU2T3g@mail.gmail.com>
+References: <20100831105840.GW21862@riva.ucam.org>
+	<95379881410026@192.168.2.69>
+	<AANLkTin=7vtLJYpD8-SgCdZU29QV1hzfND0CV5ZU2T3g@mail.gmail.com>
+Date: Sun, 5 Sep 2010 18:31:10 -0500
+Message-ID: <AANLkTikz-9+BzZ6p=eQcaeMTmSx7vVbA04P9RLcQi+k_@mail.gmail.com>
+From: "richardvoigt@gmail.com" <richardvoigt@gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <4C818D2D.5060907@gmail.com>
-In-Reply-To: <4C818D2D.5060907@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 1)
-Subject: Re: [RFT] PXE chainloader
+Content-Type: multipart/alternative; boundary=001517478c0e1a486f048f8b8fcf
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [RFC] Detect other software using embedding area
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,102 +53,84 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 05 Sep 2010 23:08:47 -0000
+X-List-Received-Date: Sun, 05 Sep 2010 23:31:15 -0000
 
-The output of two tests follow. It works, to an extent. Is PXE being 
-left in a state where the next bootloader can call it's initialization 
-routines again?
+--001517478c0e1a486f048f8b8fcf
+Content-Type: text/plain; charset=UTF-8
 
+On Sun, Sep 5, 2010 at 10:14 AM, C. P. Ghost <cpghost@cordula.ws> wrote:
 
-Test 1: Boot grub PXE, chainload grub PXE, chainload grub PXE again.
-Result: Chainloaded grub PXEs load in rescue mode.
+> On Tue, Aug 31, 2010 at 2:54 PM, Thomas Schmitt <scdbackup@gmx.net> wrote:
+> > Maybe one should use external boot media of
+> > which GRUB can claim complete ownership.
+> > I.e. an USB stick or a CD which hosts GRUB and
+> > a custom configuration.
+> > This way, GRUB would have no shares in the
+> > embattled area at all.
+>
+> This way, GRUB would be unusable on rack-mounted
+> servers in data centers. You can't add a USB stick or CD
+> there, if all you have is remote serial console access...
+>
 
-Pre-boot eXecution Environment (PXE) 2.43
-(C) Copyright 1999 Intel Corporation
-(C) Copyright 2000 Lanworks Technologies Co. a subsidiary of 3Com 
-Corporation
-All rights reserved
+On servers hopefully you are setting up a special partition for grub to use.
 
-
-CLIENT MAC ADDR: XX XX XX XX XX XX  GUID: 
-00020003-0004-0005-0006-000700080009
-CLIENT IP: 192.168.2.101  MASK: 255.255.255.0  DHCP IP: 192.168.1.1
-GATEWAY IP: 192.168.2.1
-Welcome to GRUB!
-
-                              GNU GRUB  version 1.98
-
-    Minimal BASH-like line editing is supported. For the first word, TAB
-    lists possible command completions. Anywhere else TAB lists possible
-    device or file completions.
+The embedding area sounds like it is trying to solve a problem with
+dual-boot systems where the first OS is already installed and cannot be
+moved.
 
 
-grub> pxechainloader (pxe)/boot/grub/grub2pxe
-grub> boot
-Welcome to GRUB!
+>
+> -cpghost.
+>
+> --
+> Cordula's Web. http://www.cordula.ws/
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
-error: file not found.
-Entering rescue mode...
-grub rescue> insmod pxechain
-grub rescue> pxechainloader (pxe)/boot/grub/grub2pxe
-grub rescue> boot
-Welcome to GRUB!
+--001517478c0e1a486f048f8b8fcf
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-error: file not found.
-Entering rescue mode...
-grub rescue>
+<br><br><div class=3D"gmail_quote">On Sun, Sep 5, 2010 at 10:14 AM, C. P. G=
+host <span dir=3D"ltr">&lt;<a href=3D"mailto:cpghost@cordula.ws">cpghost@co=
+rdula.ws</a>&gt;</span> wrote:<br><blockquote class=3D"gmail_quote" style=
+=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex;">
+<div class=3D"im">On Tue, Aug 31, 2010 at 2:54 PM, Thomas Schmitt &lt;<a hr=
+ef=3D"mailto:scdbackup@gmx.net">scdbackup@gmx.net</a>&gt; wrote:<br>
+&gt; Maybe one should use external boot media of<br>
+&gt; which GRUB can claim complete ownership.<br>
+&gt; I.e. an USB stick or a CD which hosts GRUB and<br>
+&gt; a custom configuration.<br>
+&gt; This way, GRUB would have no shares in the<br>
+&gt; embattled area at all.<br>
+<br>
+</div>This way, GRUB would be unusable on rack-mounted<br>
+servers in data centers. You can&#39;t add a USB stick or CD<br>
+there, if all you have is remote serial console access...<br></blockquote><=
+div><br></div><div>On servers hopefully you are setting up a special partit=
+ion for grub to use.</div><div><br></div><div>The embedding area sounds lik=
+e it is trying to solve a problem with dual-boot systems where the first OS=
+ is already installed and cannot be moved.</div>
+<div>=C2=A0</div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8=
+ex;border-left:1px #ccc solid;padding-left:1ex;">
+<br>
+-cpghost.<br>
+<font color=3D"#888888"><br>
+--<br>
+Cordula&#39;s Web. <a href=3D"http://www.cordula.ws/" target=3D"_blank">htt=
+p://www.cordula.ws/</a><br>
+</font><div><div></div><div class=3D"h5"><br>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
+<a href=3D"http://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bla=
+nk">http://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
+</div></div></blockquote></div><br>
 
-
-
-
-
-
-
-
-
-Test 2: Boot grub PXE, chainload pxelinux (Debian Lenny net installer)
-Result: Chainloaded pxelinux fails to initialize UDP stack.
-
-Pre-boot eXecution Environment (PXE) 2.43
-(C) Copyright 1999 Intel Corporation
-(C) Copyright 2000 Lanworks Technologies Co. a subsidiary of 3Com 
-Corporation
-All rights reserved
-
-
-CLIENT MAC ADDR: XX XX XX XX XX XX  GUID: 
-00020003-0004-0005-0006-000700080009
-CLIENT IP: 192.168.2.101  MASK: 255.255.255.0  DHCP IP: 192.168.1.1
-GATEWAY IP: 192.168.2.1
-Welcome to GRUB!
-
-                              GNU GRUB  version 1.98
-
-    Minimal BASH-like line editing is supported. For the first word, TAB
-    lists possible command completions. Anywhere else TAB lists possible
-    device or file completions.
-
-
-grub> pxechainloader (pxe)/boot/debian/lenny/i386/pxelinux.0
-grub> boot
-
-PXELINUX 3.71 Debian-2008-09-06  Copyright (C) 1994-2008 H. Peter Anvin
-Found PXENV+ structure
-PXE API version is 0201
-UNDI data segment at:   00096690
-UNDI data segment size: 4801
-UNDI code segment at:   0009AEA0
-UNDI code segment size: 3160
-PXE entry point found (we hope) at 9AEA:00FA
-Getting cached packet 01
-Getting cached packet 02
-Getting cached packet 03
-My IP address seemes to be 45A84865 192.168.2.101
-ip=192.168.2.101:192.168.1.1:192.168.2.1:255.255.255.0
-Failed to initialize UDP stack
-
-Boot failed: press a key to retry, or wait for reset...
-
--- 
-Omni Flux
+--001517478c0e1a486f048f8b8fcf--
 
