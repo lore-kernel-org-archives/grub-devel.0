@@ -1,56 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OsLbz-00066A-6Y
-	for mharc-grub-devel@gnu.org; Sun, 05 Sep 2010 16:14:47 -0400
-Received: from [140.186.70.92] (port=52741 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OsLbv-00065u-SK
-	for grub-devel@gnu.org; Sun, 05 Sep 2010 16:14:45 -0400
+	id 1OsOKP-0000PC-Hy
+	for mharc-grub-devel@gnu.org; Sun, 05 Sep 2010 19:08:49 -0400
+Received: from [140.186.70.92] (port=59720 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OsOKM-0000Ov-KW
+	for grub-devel@gnu.org; Sun, 05 Sep 2010 19:08:47 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1OsLbu-0005KV-CR
-	for grub-devel@gnu.org; Sun, 05 Sep 2010 16:14:43 -0400
-Received: from mail-ew0-f41.google.com ([209.85.215.41]:33564)
+	(envelope-from <omniflux+lists@omniflux.com>) id 1OsOKL-0003nQ-GL
+	for grub-devel@gnu.org; Sun, 05 Sep 2010 19:08:46 -0400
+Received: from mail.nebonet.com ([69.168.69.3]:55237)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1OsLbu-0005KP-3I
-	for grub-devel@gnu.org; Sun, 05 Sep 2010 16:14:42 -0400
-Received: by ewy28 with SMTP id 28so2167969ewy.0
-	for <grub-devel@gnu.org>; Sun, 05 Sep 2010 13:14:41 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:x-enigmail-version:content-type;
-	bh=ImpsLIbP1q3gpxlfX93x03sfJ2yw2qfGyo3t4MYR/ns=;
-	b=PhvkzUxAbBwpi3B8DkzYtbFEV20hfhVZtN4RtaX5zKHA75UQuVQJcyU0Cef9p/PjEu
-	qP8z6Rb87JDq3edAHywhI946rnjNat4UffVR11aGrj0m/c0KKBocgZ4Rcy1fZVJ3vzxm
-	ioki/B/zj63IkSYH/c4jmbYAVJHm/6o8cjE5o=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=YKUhbB4O5PxVKA8mHLUTyiLsyjAapGTOg9gdaIhRyuBuNhTkjCxoJNb/1ERfTNkAV9
-	h9GzEsdl0hCCL2Ppvh5ZJ9r1ntr10qajnmABbg72amFhyUu7EYA9gVBlOAnOL03NJ/uy
-	AGHIfSmzZ5MPEDumhRkPO2B6YLrWhfDW9X6g8=
-Received: by 10.213.33.82 with SMTP id g18mr980209ebd.77.1283717681117;
-	Sun, 05 Sep 2010 13:14:41 -0700 (PDT)
-Received: from debian.bg45.phnet (124.117.63.81.cust.bluewin.ch
-	[81.63.117.124])
-	by mx.google.com with ESMTPS id a48sm6822380eei.6.2010.09.05.13.14.38
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Sun, 05 Sep 2010 13:14:39 -0700 (PDT)
-Message-ID: <4C83FA26.7060908@gmail.com>
-Date: Sun, 05 Sep 2010 22:14:30 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.1.11) Gecko/20100805 Icedove/3.0.6
+	(envelope-from <omniflux+lists@omniflux.com>) id 1OsOKL-0003nE-AY
+	for grub-devel@gnu.org; Sun, 05 Sep 2010 19:08:45 -0400
+Received: from localhost (scanner.noc.nebonet.com [10.255.255.4])
+	by mail.nebonet.com (Postfix) with ESMTP id AD9DB19D993
+	for <grub-devel@gnu.org>; Sun,  5 Sep 2010 17:08:40 -0600 (MDT)
+Received: from [69.168.72.100] (virtualuplink.omniflux.com [69.168.72.100])
+	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
+	(No client certificate requested)
+	(Authenticated sender: josh@mail.nebonet.com)
+	by mail.nebonet.com (Postfix) with ESMTPSA id 8864D19D988
+	for <grub-devel@gnu.org>; Sun,  5 Sep 2010 17:08:40 -0600 (MDT)
+Message-ID: <4C8422E4.2050002@omniflux.com>
+Date: Sun, 05 Sep 2010 17:08:20 -0600
+From: Omni Flux <omniflux+lists@omniflux.com>
+User-Agent: Mozilla/5.0 (Windows; U; Windows NT 6.1; en-US;
+	rv:1.9.2.8) Gecko/20100802 Lightning/1.0b2 Thunderbird/3.1.2
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-References: <3939aba7614d81ab0dbb3b1cd5d35caa@mail.hyarros.com>	<20100630094029.GN21862@riva.ucam.org>
-	<ffe9d336f3776bde4f4cd8213afe4a74@mail.hyarros.com>
-In-Reply-To: <ffe9d336f3776bde4f4cd8213afe4a74@mail.hyarros.com>
-X-Enigmail-Version: 1.0.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig05ECC095DD676BFD2FF83E6F"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: UEFI Boot with Grub-Experimental
+To: The development of GNU GRUB <grub-devel@gnu.org>
+References: <4C818D2D.5060907@gmail.com>
+In-Reply-To: <4C818D2D.5060907@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 1)
+Subject: Re: [RFT] PXE chainloader
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -63,139 +45,102 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 05 Sep 2010 20:14:45 -0000
+X-List-Received-Date: Sun, 05 Sep 2010 23:08:47 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig05ECC095DD676BFD2FF83E6F
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-On 06/30/2010 07:10 PM, stephen@hyarros.com wrote:
-> Hi,
->
-> Thanks for the response.
->
-> After trying terminal_output, the computer screen would simply go black=
-
-> and the machine would hang (the numlock key would not respond) after th=
-e
-> terminal_output gfx command was executed; this would happen regardless
-> of whether or not set gfxmode was called before. =20
->  =20
-It's "terminal_output gfxterm", not just "gfx". There may have been bug
-in the past thast specifying incorrect terminal lead to bad consequences.=
-
-Also be sure not to load efi_uga.
-> I also have just tried the efi_video_info patch; the system reports:
->
-> GOP info:
-> List of video modes:
-> 0: 1024 x 768, bitonly, scan line 1024
-> Current mode: 0
->
-> Do i need to pass this information on to the kernel somehow?
->
-> Thanks.
->
-> On Wed, 30 Jun 2010 10:40:31 +0100, Colin Watson <cjwatson@ubuntu.com>
-> wrote:
->  =20
->> On Wed, Jun 30, 2010 at 01:54:36AM -0700, stephen@hyarros.com wrote:
->>    =20
->>> After having no luck using the grub-efi-amd64 package in ubuntu, or t=
-he
->>> grub trunk, I've started trying to compile my own grub and getting it=
- to
->>> boot on a new Intel motherboard which supports EFI.  I've not been ab=
-le
->>> to get any output yet from the acutal linux kernel; usually the syste=
-m
->>> will simply hang after the boot menu option is selected, or the 'boot=
-'
->>> command is issued from the grub command line.
->>>
->>> Currently the farthest I've gotten is using the grub command line and=
-
->>> typing in the following commands:
->>>
->>> insmod efi_gop # no impact on result
->>> insmod ext2
->>> insmod part_gpt
->>>
->>> set root=3D(hd0,gpt3)
->>> fakeroot # optional, no impact on result
->>>      =20
->> I guess that should be 'fakebios'.
->>
->>    =20
->>> error: no suitable mode found
->>>      =20
->> After 'insmod efi_gop', could you try 'insmod gfxterm' and then
->> 'terminal_output gfxterm', and see what happens?  Before the
->> terminal_output command, you can also use 'set gfxmode=3DMODE' (e.g. '=
-set
->> gfxmode=3D1024x768') to change its mode selection.  gfxterm can help
->> matters here, as that way you have a working video mode that the kerne=
-l
->> can be told to inherit, rather than having to probe its own.
->>
->> Unfortunately right now it's hard to get debugging information on EFI
->> video modes.  Since you're building your own GRUB anyway, though, you
->> could try this patch against trunk:
->>
->>   http://people.canonical.com/~cjwatson/tmp/grub-efivideoinfo.patch
->>
->> That will give you an 'efi_video_info' command, which should dump out
->> the available GOP modes, and might be useful to get a slightly better
->> idea of what's going on.
->>
->>    =20
->>> booting however
->>> _
->>>
->>> And then nothing else happens.
->>>      =20
->> It's possible that the kernel may have booted successfully, but that y=
-ou
->> simply don't have a working console.  It would be useful to try pingin=
-g
->> the machine to test that.
->>
->>    =20
->>> I've also tried newreloc, but I don't think this has anything to do w=
-ith
->>> relocations.
->>>      =20
->> Agreed.
->>    =20
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
->  =20
+The output of two tests follow. It works, to an extent. Is PXE being 
+left in a state where the next bootloader can call it's initialization 
+routines again?
 
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+Test 1: Boot grub PXE, chainload grub PXE, chainload grub PXE again.
+Result: Chainloaded grub PXEs load in rescue mode.
+
+Pre-boot eXecution Environment (PXE) 2.43
+(C) Copyright 1999 Intel Corporation
+(C) Copyright 2000 Lanworks Technologies Co. a subsidiary of 3Com 
+Corporation
+All rights reserved
+
+
+CLIENT MAC ADDR: XX XX XX XX XX XX  GUID: 
+00020003-0004-0005-0006-000700080009
+CLIENT IP: 192.168.2.101  MASK: 255.255.255.0  DHCP IP: 192.168.1.1
+GATEWAY IP: 192.168.2.1
+Welcome to GRUB!
+
+                              GNU GRUB  version 1.98
+
+    Minimal BASH-like line editing is supported. For the first word, TAB
+    lists possible command completions. Anywhere else TAB lists possible
+    device or file completions.
+
+
+grub> pxechainloader (pxe)/boot/grub/grub2pxe
+grub> boot
+Welcome to GRUB!
+
+error: file not found.
+Entering rescue mode...
+grub rescue> insmod pxechain
+grub rescue> pxechainloader (pxe)/boot/grub/grub2pxe
+grub rescue> boot
+Welcome to GRUB!
+
+error: file not found.
+Entering rescue mode...
+grub rescue>
 
 
 
---------------enig05ECC095DD676BFD2FF83E6F
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-iF4EAREKAAYFAkyD+iYACgkQNak7dOguQgnYtwD/ZUtQ/G2WL3VL5tIAvn3VS45x
-Mx76e21iyww2s8A+sNcBAJ8HpTwPy4onPCccmtp51B2j6gKeuwfU95syLeucPlI4
-=Puj2
------END PGP SIGNATURE-----
 
---------------enig05ECC095DD676BFD2FF83E6F--
+
+
+
+Test 2: Boot grub PXE, chainload pxelinux (Debian Lenny net installer)
+Result: Chainloaded pxelinux fails to initialize UDP stack.
+
+Pre-boot eXecution Environment (PXE) 2.43
+(C) Copyright 1999 Intel Corporation
+(C) Copyright 2000 Lanworks Technologies Co. a subsidiary of 3Com 
+Corporation
+All rights reserved
+
+
+CLIENT MAC ADDR: XX XX XX XX XX XX  GUID: 
+00020003-0004-0005-0006-000700080009
+CLIENT IP: 192.168.2.101  MASK: 255.255.255.0  DHCP IP: 192.168.1.1
+GATEWAY IP: 192.168.2.1
+Welcome to GRUB!
+
+                              GNU GRUB  version 1.98
+
+    Minimal BASH-like line editing is supported. For the first word, TAB
+    lists possible command completions. Anywhere else TAB lists possible
+    device or file completions.
+
+
+grub> pxechainloader (pxe)/boot/debian/lenny/i386/pxelinux.0
+grub> boot
+
+PXELINUX 3.71 Debian-2008-09-06  Copyright (C) 1994-2008 H. Peter Anvin
+Found PXENV+ structure
+PXE API version is 0201
+UNDI data segment at:   00096690
+UNDI data segment size: 4801
+UNDI code segment at:   0009AEA0
+UNDI code segment size: 3160
+PXE entry point found (we hope) at 9AEA:00FA
+Getting cached packet 01
+Getting cached packet 02
+Getting cached packet 03
+My IP address seemes to be 45A84865 192.168.2.101
+ip=192.168.2.101:192.168.1.1:192.168.2.1:255.255.255.0
+Failed to initialize UDP stack
+
+Boot failed: press a key to retry, or wait for reset...
+
+-- 
+Omni Flux
 
