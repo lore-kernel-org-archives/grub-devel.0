@@ -1,34 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Os4Xl-00049g-0x
-	for mharc-grub-devel@gnu.org; Sat, 04 Sep 2010 22:01:17 -0400
-Received: from [140.186.70.92] (port=59950 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Os4XY-0003oN-Tv
-	for grub-devel@gnu.org; Sat, 04 Sep 2010 22:01:14 -0400
+	id 1OsD5Z-0008Al-Gh
+	for mharc-grub-devel@gnu.org; Sun, 05 Sep 2010 07:08:45 -0400
+Received: from [140.186.70.92] (port=48625 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OsD5S-00085v-Fu
+	for grub-devel@gnu.org; Sun, 05 Sep 2010 07:08:42 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <johnlumby@hotmail.com>) id 1Os4Jk-000365-M7
-	for grub-devel@gnu.org; Sat, 04 Sep 2010 21:46:49 -0400
-Received: from col0-omc3-s3.col0.hotmail.com ([65.55.34.141]:23918)
+	(envelope-from <bvk.groups@gmail.com>) id 1OsBnv-0002LI-GF
+	for grub-devel@gnu.org; Sun, 05 Sep 2010 05:46:28 -0400
+Received: from mail-ey0-f169.google.com ([209.85.215.169]:56628)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <johnlumby@hotmail.com>) id 1Os4Jk-00035R-HN
-	for grub-devel@gnu.org; Sat, 04 Sep 2010 21:46:48 -0400
-Received: from COL116-W63 ([65.55.34.135]) by col0-omc3-s3.col0.hotmail.com
-	with Microsoft SMTPSVC(6.0.3790.4675); 
-	Sat, 4 Sep 2010 18:46:44 -0700
-Message-ID: <COL116-W63FC04AC32315B7868B7F7A38F0@phx.gbl>
-X-Originating-IP: [70.31.50.200]
-From: John Lumby <johnlumby@hotmail.com>
-To: grub-devel maillist <grub-devel@gnu.org>
-Date: Sat, 4 Sep 2010 21:46:44 -0400
-Importance: Normal
-In-Reply-To: <COL116-W30DAD064355ED8C98F70D1A38B0@phx.gbl>
-References: <COL116-W30DAD064355ED8C98F70D1A38B0@phx.gbl>
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+	(envelope-from <bvk.groups@gmail.com>) id 1OsBnv-0002LC-8y
+	for grub-devel@gnu.org; Sun, 05 Sep 2010 05:46:27 -0400
+Received: by eyh5 with SMTP id 5so2067659eyh.0
+	for <grub-devel@gnu.org>; Sun, 05 Sep 2010 02:46:26 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:mime-version:received:in-reply-to
+	:references:from:date:message-id:subject:to:content-type;
+	bh=E5/ScYYxNUc3G3DP7ExQZhWQqUrnQTRP3cxIBqdb9Uk=;
+	b=UmBYonOu/kURoWJERBQq9FkNTXrtrXDV3xo3tGAd/bw/Nxp8tKm9JJ0UG5M2JCsFhO
+	95OebHCNBOSKwG77LDgjmhV+tUOLX1d2lgsE9VkozxzJ2P0jxrMByfqJJZSjcYeFZqV1
+	wk2QFDPeOoW28HZRTOwPvmr5EmF2wIA4RL2CE=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
+	:content-type;
+	b=OzXqcUzAkVetLz3MW/Anu1zAsHz2kXBoE5b61Ca7Fka+tSsGrBhzlaK++S2Jxkcsj8
+	J9UfxUjzzA5Xu50iZ2A49kpvJEuS9ujUyfTGiT8BnH4OkPTKAo45mDwTil+ayprFJlrR
+	uDmgl/GyzmW1jZJqvTMnbCKepgPmOBNk0nJMc=
+Received: by 10.213.10.141 with SMTP id p13mr1129485ebp.23.1283679986323; Sun,
+	05 Sep 2010 02:46:26 -0700 (PDT)
 MIME-Version: 1.0
-X-OriginalArrivalTime: 05 Sep 2010 01:46:44.0461 (UTC)
-	FILETIME=[31D171D0:01CB4C9C]
-X-detected-operating-system: by eggs.gnu.org: Windows 2000 SP4, XP SP1+
-Subject: RE: status of grub netboot in GRUB2
+Received: by 10.14.127.67 with HTTP; Sun, 5 Sep 2010 02:46:06 -0700 (PDT)
+In-Reply-To: <AANLkTimyMSBBv4RqX_CufCeZiSKsmqPpwzdjCTMi8Xuf@mail.gmail.com>
+References: <AANLkTi=tm_KY=YuXFhzCOtxMg503Wb+fYyWGbwppgo_v@mail.gmail.com>
+	<20100902231537.GR21862@riva.ucam.org>
+	<AANLkTimyMSBBv4RqX_CufCeZiSKsmqPpwzdjCTMi8Xuf@mail.gmail.com>
+From: BVK Chaitanya <bvk.groups@gmail.com>
+Date: Sun, 5 Sep 2010 15:16:06 +0530
+Message-ID: <AANLkTinv401YaccOfD2AfTvwDCY+QTK-gGCPtnptJPJB@mail.gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: multipart/mixed; boundary=0015174bea249713c2048f800976
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] Documentation update for recent GRUB script changes
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -41,51 +53,88 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 05 Sep 2010 02:01:14 -0000
+X-List-Received-Date: Sun, 05 Sep 2010 11:08:42 -0000
+
+--0015174bea249713c2048f800976
+Content-Type: text/plain; charset=ISO-8859-1
+
+Updated patch with documentation for "return" command.
 
 
-Ian Turner wrote:
 
-> What happens when you load GRUB from media and then load the pxe module?
 
-Well=2C=A0 I don't yet know=2C=A0 as I've not been able to build a bootable=
- floppy image.
-This is 1.98=2C=A0 installed with --prefix=3D/usr/grub2 to avoid=20
-clashing with my production grub1 and I try this
+bvk.chaitanya
 
-=A0/usr/grub2/sbin/grub-install --root-directory=3D/mnt/dkt fd0
+--0015174bea249713c2048f800976
+Content-Type: text/x-diff; charset=US-ASCII; name="doc.patch"
+Content-Disposition: attachment; filename="doc.patch"
+Content-Transfer-Encoding: base64
+X-Attachment-Id: f_gdppm8bo1
 
-where I created a device map:
-
-cat /mnt/dkt/boot/device.map
-(fd0)=A0=A0=A0=A0 /dev/sdc
-
-but the grub_install fails and a bash -x of it reveals=2C=A0 near the end=
-=2C
-
-/usr/grub2/sbin/grub-setup --directory=3D/mnt/dkt/boot/grub --device-map=3D=
-/mnt/dkt/boot/grub/device.map fd0
-Invalid device `fd0'.
-
-I copied my grub_install command exactly (other than the explicit path of t=
-he script) from the one shown in
-
-http://www.gnu.org/software/grub/manual/html_node/Installing-GRUB-using-gru=
-b_002dinstall.html#Installing-GRUB-using-grub_002dinstall
-
-In particular the device name of fd0.
-
-Also the bash -x trace shows that elsewhere in the grub_install script=2C i=
-t did use my devicemap and did map fd0 to /dev/sdc (and in fact built a lot=
- of files on the diskette).=A0 But not bootable!
-
-Can anyone help me build the bootable floppy?=A0=A0=A0 Or does it have to b=
-e a CD?=A0=A0 Or is there some other way I can try out your suggestion?
-
-> Do you get access to the PXE filesystem?
-> I think you can even specify the tftp server to use by ...
-
- John
-
- 		 	   		  =
+PT09IG1vZGlmaWVkIGZpbGUgJ2RvY3MvZ3J1Yi50ZXhpJwotLS0gZG9jcy9ncnViLnRleGkJMjAx
+MC0wOS0wMSAwOToyOTozMCArMDAwMAorKysgZG9jcy9ncnViLnRleGkJMjAxMC0wOS0wNSAwMzox
+Nzo0NSArMDAwMApAQCAtMTIyNyw4ICsxMjI3LDEwIEBACiBUaGUgYmFja3NsYXNoIHJldGFpbnMg
+aXRzIHNwZWNpYWwgbWVhbmluZyBvbmx5IHdoZW4gZm9sbG93ZWQgYnkgb25lIG9mIHRoZQogZm9s
+bG93aW5nIGNoYXJhY3RlcnM6IEBzYW1weyR9LCBAc2FtcHsifSwgQHNhbXB7XH0sIG9yIG5ld2xp
+bmUuICBBCiBiYWNrc2xhc2gtbmV3bGluZSBwYWlyIGlzIHRyZWF0ZWQgYXMgYSBsaW5lIGNvbnRp
+bnVhdGlvbiAodGhhdCBpcywgaXQgaXMKLXJlbW92ZWQgZnJvbSB0aGUgaW5wdXQgc3RyZWFtIGFu
+ZCBlZmZlY3RpdmVseSBpZ25vcmVkKS4gIEEgZG91YmxlIHF1b3RlIG1heQotYmUgcXVvdGVkIHdp
+dGhpbiBkb3VibGUgcXVvdGVzIGJ5IHByZWNlZGluZyBpdCB3aXRoIGEgYmFja3NsYXNoLgorcmVt
+b3ZlZCBmcm9tIHRoZSBpbnB1dCBzdHJlYW0gYW5kIGVmZmVjdGl2ZWx5IGlnbm9yZWRAZm9vdG5v
+dGV7Q3VycmVudGx5IGEKK2JhY2tzbGFzaC1uZXdsaW5lIHBhaXIgd2l0aGluIGEgdmFyaWFibGUg
+bmFtZSBpcyBub3QgaGFuZGxlZCBwcm9wZXJseSwgc28KK3VzZSB0aGlzIGZlYXR1cmUgd2l0aCBz
+b21lIGNhcmUufS4pLiAgQSBkb3VibGUgcXVvdGUgbWF5IGJlIHF1b3RlZCB3aXRoaW4KK2RvdWJs
+ZSBxdW90ZXMgYnkgcHJlY2VkaW5nIGl0IHdpdGggYSBiYWNrc2xhc2guCiAKIEBoZWFkaW5nIFZh
+cmlhYmxlIGV4cGFuc2lvbgogCkBAIC0xMjQwLDExICsxMjQyLDE1IEBACiBOb3JtYWwgdmFyaWFi
+bGUgbmFtZXMgYmVnaW4gd2l0aCBhbiBhbHBoYWJldGljIGNoYXJhY3RlciwgZm9sbG93ZWQgYnkg
+emVybwogb3IgbW9yZSBhbHBoYW51bWVyaWMgY2hhcmFjdGVycy4KIAotUG9zaXRpb25hbCB2YXJp
+YWJsZSBuYW1lcyBjb25zaXN0IG9mIG9uZSBvciBtb3JlIGRpZ2l0cy4gIFRoZXNlIGFyZSByZXNl
+cnZlZAotZm9yIGZ1dHVyZSBleHBhbnNpb24uCitQb3NpdGlvbmFsIHZhcmlhYmxlIG5hbWVzIGNv
+bnNpc3Qgb2Ygb25lIG9yIG1vcmUgZGlnaXRzLiAgVGhleSByZXByZXNlbnQKK3BhcmFtZXRlcnMg
+cGFzc2VkIHRvIGZ1bmN0aW9uIGNhbGxzLCB3aXRoIEBzYW1weyQxfSByZXByZXNlbnRpbmcgdGhl
+IGZpcnN0CitwYXJhbWV0ZXIsIGFuZCBzbyBvbi4KIAogVGhlIHNwZWNpYWwgdmFyaWFibGUgbmFt
+ZSBAc2FtcHs/fSBleHBhbmRzIHRvIHRoZSBleGl0IHN0YXR1cyBvZiB0aGUgbW9zdAotcmVjZW50
+bHkgZXhlY3V0ZWQgY29tbWFuZC4KK3JlY2VudGx5IGV4ZWN1dGVkIGNvbW1hbmQuICBXaGVuIHBv
+c2l0aW9uYWwgdmFyaWFibGUgbmFtZXMgYXJlIGFjdGl2ZSwgb3RoZXIKK3NwZWNpYWwgdmFyaWFi
+bGUgbmFtZXMgQHNhbXB7QEB9LCBAc2FtcHsqfSBhbmQgQHNhbXB7I30gYXJlIGRlZmluZWQgYW5k
+IHRoZXkKK2V4cGFuZCB0byBhbGwgcG9zaXRpb25hbCBwYXJhbWV0ZXJzIHdpdGggbmVjZXNzYXJ5
+IHF1b3RpbmcsIHBvc2l0aW9uYWwKK3BhcmFtZXRlcnMgd2l0aG91dCBhbnkgcXVvdGluZywgYW5k
+IHBvc2l0aW9uYWwgcGFyYW1ldGVyIGNvdW50IHJlc3BlY3RpdmVseS4KIAogQGhlYWRpbmcgQ29t
+bWVudHMKIApAQCAtMTMwNSw2ICsxMzExLDQ0IEBACiBAeHJlZnttZW51ZW50cnl9LgogQGVuZCB0
+YWJsZQogCitAaGVhZGluZyBCdWlsdC1pbiBDb21tYW5kcworCitTb21lIGJ1aWx0LWluIGNvbW1h
+bmRzIGFyZSBhbHNvIHByb3ZpZGVkIGJ5IEdSVUIgc2NyaXB0IHRvIGhlbHAgc2NyaXB0Cit3cml0
+ZXJzIHBlcmZvcm0gYWN0aW9ucyB0aGF0IGFyZSBvdGhlcndpc2Ugbm90IHBvc3NpYmxlLiAgRm9y
+IGV4YW1wbGUsIHRoZXNlCitpbmNsdWRlIGNvbW1hbmRzIHRvIGp1bXAgb3V0IG9mIGEgbG9vcCB3
+aXRob3V0IGZ1bGx5IGNvbXBsZXRpbmcgaXQsIGV0Yy4KKworQHRhYmxlIEBhc2lzCitAaXRlbSBi
+cmVhayBbQGNvZGV7bn1dCitFeGl0IGZyb20gd2l0aGluIGEgQGNvZGV7Zm9yfSwgQGNvZGV7d2hp
+bGV9LCBvciBAY29kZXt1bnRpbH0gbG9vcC4gIElmCitAY29kZXtufSBpcyBzcGVjaWZpZWQsIGJy
+ZWFrIEBjb2Rle259IGxldmVscy4gIEBjb2Rle259IG11c3QgYmUgZ3JlYXRlciB0aGFuCitvciBl
+cXVhbCB0byAxLiAgSWYgQGNvZGV7bn0gaXMgZ3JlYXRlciB0aGFuIHRoZSBudW1iZXIgb2YgZW5j
+bG9zaW5nIGxvb3BzLAorYWxsIGVuY2xvc2luZyBsb29wcyBhcmUgZXhpdGVkLiAgVGhlIHJldHVy
+biB2YWx1ZSBpcyAwIHVubGVzcyBAY29kZXtufSBpcworbm90IGdyZWF0ZXIgdGhhbiBvciBlcXVh
+bCB0byAxLgorCitAaXRlbSBjb250aW51ZSBbQGNvZGV7bn1dCitSZXN1bWUgdGhlIG5leHQgaXRl
+cmF0aW9uIG9mIHRoZSBlbmNsb3NpbmcgQGNvZGV7Zm9yfSwgQGNvZGV7d2hpbGV9IG9yCitAY29k
+ZXt1bnRpbH0gbG9vcC4gIElmIEBjb2Rle259IGlzIHNwZWNpZmllZCwgcmVzdW1lIGF0IHRoZSBA
+Y29kZXtufXRoCitlbmNsb3NpbmcgbG9vcC4gIEBjb2Rle259IG11c3QgYmUgZ3JlYXRlciB0aGFu
+IG9yIGVxdWFsIHRvIDEuICBJZiBAY29kZXtufQoraXMgZ3JlYXRlciB0aGFuIHRoZSBudW1iZXIg
+b2YgZW5jbG9zaW5nIGxvb3BzLCB0aGUgbGFzdCBlbmNsb3NpbmcgbG9vcCAodGhlCitgYHRvcC1s
+ZXZlbCcnIGxvb3ApIGlzIHJlc3VtZWQuICBUaGUgcmV0dXJuIHZhbHVlIGlzIDAgdW5sZXNzIEBj
+b2Rle259IGlzCitub3QgZ3JlYXRlciB0aGFuIG9yIGVxdWFsIHRvIDEuCisKK0BpdGVtIHJldHVy
+biBbQGNvZGV7bn1dCitDYXVzZXMgYSBmdW5jdGlvbiB0byBleGl0IHdpdGggdGhlIHJldHVybiB2
+YWx1ZSBzcGVjaWZpZWQgYnkgQGNvZGV7bn0uICBJZgorQGNvZGV7bn0gaXMgb21pdHRlZCwgdGhl
+IHJldHVybiBzdGF0dXMgaXMgdGhhdCBvZiB0aGUgbGFzdCBjb21tYW5kIGV4ZWN1dGVkCitpbiB0
+aGUgZnVuY3Rpb24gYm9keS4gIElmIHVzZWQgb3V0c2lkZSBhIGZ1bmN0aW9uIHRoZSByZXR1cm4g
+c3RhdHVzIGlzCitmYWxzZS4KKworQGl0ZW0gc2hpZnQgW0Bjb2Rle259XQorVGhlIHBvc2l0aW9u
+YWwgcGFyYW1ldGVycyBmcm9tIEBjb2Rle259KzEgLi4uIGFyZSByZW5hbWVkIHRvIEBjb2RleyQx
+fS4uLiAuCitQYXJhbWV0ZXJzIHJlcHJlc2VudGVkIGJ5IHRoZSBudW1iZXJzIEBjb2RleyQjfSBk
+b3duIHRvIEBjb2RleyQjfS1AY29kZXtufSsxCithcmUgdW5zZXQuICBAY29kZXtufSBtdXN0IGJl
+IGEgbm9uLW5lZ2F0aXZlIG51bWJlciBsZXNzIHRoYW4gb3IgZXF1YWwgdG8KK0Bjb2RleyQjfS4g
+IElmIEBjb2Rle259IGlzIDAsIG5vIHBhcmFtZXRlcnMgYXJlIGNoYW5nZWQuICBJZiBAY29kZXtu
+fSBpcyBub3QKK2dpdmVuLCBpdCBpcyBhc3N1bWVkIHRvIGJlIDEuICBJZiBAY29kZXtufSBpcyBn
+cmVhdGVyIHRoYW4gQGNvZGV7JCN9LCB0aGUKK3Bvc2l0aW9uYWwgcGFyYW1ldGVycyBhcmUgbm90
+IGNoYW5nZWQuICBUaGUgcmV0dXJuIHN0YXR1cyBpcyBncmVhdGVyIHRoYW4KK3plcm8gaWYgQGNv
+ZGV7bn0gaXMgZ3JlYXRlciB0aGFuIEBjb2RleyQjfSBvciBsZXNzIHRoYW4gemVybzsgb3RoZXJ3
+aXNlIDAuCisKK0BlbmQgdGFibGUKIAogQG5vZGUgRW1iZWRkZWQgY29uZmlndXJhdGlvbgogQHNl
+Y3Rpb24gRW1iZWRkaW5nIGEgY29uZmlndXJhdGlvbiBmaWxlIGludG8gR1JVQgoK
+--0015174bea249713c2048f800976--
 
