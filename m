@@ -1,55 +1,32 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OsIQN-0004ls-16
-	for mharc-grub-devel@gnu.org; Sun, 05 Sep 2010 12:50:35 -0400
-Received: from [140.186.70.92] (port=56138 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OsIQL-0004lg-3u
-	for grub-devel@gnu.org; Sun, 05 Sep 2010 12:50:34 -0400
+	id 1OsKkC-000186-MV
+	for mharc-grub-devel@gnu.org; Sun, 05 Sep 2010 15:19:12 -0400
+Received: from [140.186.70.92] (port=48519 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OsKkA-00016w-9w
+	for grub-devel@gnu.org; Sun, 05 Sep 2010 15:19:11 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1OsIQJ-0007Cz-OJ
-	for grub-devel@gnu.org; Sun, 05 Sep 2010 12:50:32 -0400
-Received: from mail-ew0-f41.google.com ([209.85.215.41]:62796)
+	(envelope-from <johnlumby@hotmail.com>) id 1OsKk4-0008IQ-EI
+	for grub-devel@gnu.org; Sun, 05 Sep 2010 15:19:10 -0400
+Received: from col0-omc3-s11.col0.hotmail.com ([65.55.34.149]:45883)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1OsIQJ-0007Cr-Gj
-	for grub-devel@gnu.org; Sun, 05 Sep 2010 12:50:31 -0400
-Received: by ewy28 with SMTP id 28so2137759ewy.0
-	for <grub-devel@gnu.org>; Sun, 05 Sep 2010 09:50:30 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:x-enigmail-version:content-type;
-	bh=W3/7+7e44ENMWCh0yszuoOtZy7A2VHDhhC7rIZGIMB4=;
-	b=KYKnWsyzmzcgBqjy3IDjqU9egyxOsgStP40xInWwFXS5L98ssjde9lx5k9c/DKm1ds
-	iWwSLaf7CGzgu2KlJEt+l4AFnsWxY6ESmdKrK4MzIVNVeWKTNeFk5s+DWZX/qJowVhmP
-	eYdYcI5r7IkMrZBdg5fL4HXAfIONkaucF8M+4=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=EGaCgoCJYKFJ7G500Q6BiK7OVUprRGQ5kPUa3reJh2RmY6AJ/yjGV9vowj1p1ahQ2L
-	Vw6ODig6WqOFtLSJ6ck7duJBhu1i1RyP4fTvmcXxJglz1ZCER0Kh8d5MS424wCDrLY/8
-	ZmA5AHP13yPMDt9jzkKRqwmythxNIF86YzVp4=
-Received: by 10.213.3.14 with SMTP id 14mr1178571ebl.51.1283705430574;
-	Sun, 05 Sep 2010 09:50:30 -0700 (PDT)
-Received: from debian.bg45.phnet (124.117.63.81.cust.bluewin.ch
-	[81.63.117.124])
-	by mx.google.com with ESMTPS id a48sm6562964eei.12.2010.09.05.09.50.28
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Sun, 05 Sep 2010 09:50:28 -0700 (PDT)
-Message-ID: <4C83CA4D.8030103@gmail.com>
-Date: Sun, 05 Sep 2010 18:50:21 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.1.11) Gecko/20100805 Icedove/3.0.6
+	(envelope-from <johnlumby@hotmail.com>) id 1OsKk4-0008IL-Ac
+	for grub-devel@gnu.org; Sun, 05 Sep 2010 15:19:04 -0400
+Received: from COL116-W27 ([65.55.34.136]) by col0-omc3-s11.col0.hotmail.com
+	with Microsoft SMTPSVC(6.0.3790.4675); 
+	Sun, 5 Sep 2010 12:19:03 -0700
+Message-ID: <COL116-W27F05F0A1C808D0C627C9BA38F0@phx.gbl>
+X-Originating-IP: [174.89.120.92]
+From: John Lumby <johnlumby@hotmail.com>
+To: grub-devel maillist <grub-devel@gnu.org>
+Date: Sun, 5 Sep 2010 15:19:03 -0400
+Importance: Normal
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-References: <201004082355.28650.szymon@janc.net.pl>
-In-Reply-To: <201004082355.28650.szymon@janc.net.pl>
-X-Enigmail-Version: 1.0.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig8CBEE8BAEBC0E56083A5C2B3"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] support for xz compression
+X-OriginalArrivalTime: 05 Sep 2010 19:19:03.0543 (UTC)
+	FILETIME=[33A4C870:01CB4D2F]
+X-detected-operating-system: by eggs.gnu.org: Windows 2000 SP4, XP SP1+
+Subject: Re: status of grub netboot in GRUB2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -62,54 +39,69 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 05 Sep 2010 16:50:34 -0000
-
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig8CBEE8BAEBC0E56083A5C2B3
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-On 04/08/2010 11:55 PM, Szymon Janc wrote:
-> Hello,
->
-> New version with various fixes, most noticable : seek support, respect =
-not=20
-> easly seekable flag, BCJ support.
->
-> This patch depends on 04_transparentio.diff from previous post.
->
-> Commenst and testing are welcome.
->
->  =20
-Merged together with few followup patches and my bugfixing. Thanks
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->  =20
+X-List-Received-Date: Sun, 05 Sep 2010 19:19:11 -0000
 
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+Vladimir Serbinenko wrote:
+>>
+>> but the grub_install fails and a bash -x of it reveals=2C=A0 near the en=
+d=2C
+>>
+>> /usr/grub2/sbin/grub-setup --directory=3D/mnt/dkt/boot/grub=20
+>> --device-map=3D/mnt/dkt/boot/grub/device.map fd0
+>> Invalid device `fd0'.
+>>=A0=A0=20
+> Well your problem is obvious:
+>=20
+> /mnt/dkt/boot/device.map !=3D /mnt/dkt/boot/grub/device.map
 
+Sorry=2C=A0 it really was located in /mnt/dkt/boot/grub/device.map for that=
+ run -
+I had moved it there but cut'n'pasted the wrong cat command
 
+>=20
+> And also it's not recommended to specify GRUB device on command line. Jus=
+t=20
+> remove all device.map and do:
+>=20
+>=A0 /usr/grub2/sbin/grub-install --root-directory=3D/mnt/dkt /dev/sdc
+>=20
 
---------------enig8CBEE8BAEBC0E56083A5C2B3
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+Thanks Vladimir=3B=A0 I tried that and it told me (in the bash -x trace)
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+350+ /usr/grub2/sbin/grub-setup --directory=3D/mnt/dkt/boot/grub --device-m=
+ap=3D/mnt/dkt/boot/grub/device.map /dev/sdc
+/usr/grub2/sbin/grub-setup: warn: Attempting to install GRUB to a partition=
+less disk.=A0 This is a BAD idea..
+/usr/grub2/sbin/grub-setup: warn: Embedding is not possible.=A0 GRUB can on=
+ly be installed in this setup by using blocklists. ...
+/usr/grub2/sbin/grub-setup: error: if you really want blocklists=2C use --f=
+orce.
 
-iF4EAREKAAYFAkyDyk0ACgkQNak7dOguQgmuZQD/WA94jgFuEGcSzs9Qy2XCuAfc
-mYFbKxG0fZEm6mQvYToA/R4UM7vbiloN+amvFjImkR40Y9FT4TafR6fTrSzJ22Tz
-=hQMF
------END PGP SIGNATURE-----
+so I ran it with --force
+=A0=A0=A0=A0 /usr/grub2/sbin/grub-install --root-directory=3D/mnt/dkt --for=
+ce /dev/sdc
+and finally I have a bootable grub-1.98 floppy.
+(I think the info on making a boot floppy needs to be updated)
 
---------------enig8CBEE8BAEBC0E56083A5C2B3--
+So now I am trying Ian's suggestion :
+insmod pxe
+=A0=A0=A0=A0 [ grub prompt - no error - successful ]
+root (pxe:192.168.3.4)
+=A0=A0=A0=A0 error:=A0 no such disk
+root (pxe)
+=A0=A0=A0=A0 error:=A0 no such disk
+
+Maybe I am not using the pxe function correctly?
+Ian had written
+>> I think you can even specify the tftp server to use by setting some vari=
+ables.
+I don't see any mentioned=A0 -=A0 I used the (pxe:192.168.3.4) syntax as de=
+scribed in the info.
+
+Anyone suggest anything I might try?
+
+John
+
+ 		 	   		  =
 
