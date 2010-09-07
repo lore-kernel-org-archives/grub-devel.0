@@ -1,48 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OsqW5-0007K8-MC
-	for mharc-grub-devel@gnu.org; Tue, 07 Sep 2010 01:14:45 -0400
-Received: from [140.186.70.92] (port=58206 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OsqW2-0007Id-E6
-	for grub-devel@gnu.org; Tue, 07 Sep 2010 01:14:43 -0400
+	id 1OsrAc-0001eY-DS
+	for mharc-grub-devel@gnu.org; Tue, 07 Sep 2010 01:56:38 -0400
+Received: from [140.186.70.92] (port=33730 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OsrAY-0001eL-OQ
+	for grub-devel@gnu.org; Tue, 07 Sep 2010 01:56:35 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <bvk.groups@gmail.com>) id 1OsqVx-0007hi-FQ
-	for grub-devel@gnu.org; Tue, 07 Sep 2010 01:14:38 -0400
-Received: from mail-ey0-f169.google.com ([209.85.215.169]:56818)
+	(envelope-from <bvk.groups@gmail.com>) id 1OsrAX-0003vf-JC
+	for grub-devel@gnu.org; Tue, 07 Sep 2010 01:56:34 -0400
+Received: from mail-ey0-f169.google.com ([209.85.215.169]:37529)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <bvk.groups@gmail.com>) id 1OsqVx-0007hT-7O
-	for grub-devel@gnu.org; Tue, 07 Sep 2010 01:14:37 -0400
-Received: by eyh5 with SMTP id 5so2590867eyh.0
-	for <grub-devel@gnu.org>; Mon, 06 Sep 2010 22:14:35 -0700 (PDT)
+	(envelope-from <bvk.groups@gmail.com>) id 1OsrAX-0003vW-An
+	for grub-devel@gnu.org; Tue, 07 Sep 2010 01:56:33 -0400
+Received: by eyh5 with SMTP id 5so2597522eyh.0
+	for <grub-devel@gnu.org>; Mon, 06 Sep 2010 22:56:32 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:mime-version:received:in-reply-to
-	:references:from:date:message-id:subject:to:content-type;
-	bh=DLA2pivtlO4e39uA9a+a7dQxI9R56N1yDateJBc8YHQ=;
-	b=mkM8z6dgdZsCUfMqcvUgEUdWHc0gtZDbAzloaK86g+YKuBcNxNhlQGwBeLM/v+uXFA
-	GGvOA6BMh1pJLkN9JEagJeFgRebFjnPN2xgluczy379EMrTbvr06e7tbkn2HhR/NrYQh
-	LEmVvo6v+gG3qRORUlqAv05j7jTGBO8gPYecg=
+	h=domainkey-signature:received:mime-version:received:from:date
+	:message-id:subject:to:content-type;
+	bh=cG2+XK7EedNVnsCCdc43gYIenqzPuFnastyrm1ieg2Y=;
+	b=lq81Kt4ihvGLT2q7rxvbx85Et4hRZVhf1MnRKPyefdYn64VFPbD10tHoxqLri5ZyuG
+	onYXUSHNiM4EAiGLPgTaDnI3fyAgbFPEJOgx3L0j3Y5FChL3AL1wMCheSt+jXRAzGQIl
+	36lL/COLTZPbe96GSvzHaxbSKpQcUMyxtaJxQ=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
-	:content-type;
-	b=MfZ+BiDacrbply5hjZ63FpPcJZP7/tYHGNVB0baJxK9Kc1G7i23jfOuOlStK5ZSBQe
-	C8rxN9wrHY4I9KcDkcxoNsd9R6LKNW5fidbZWcsGDtlHr2gGQNOHP5BzSjq0s4TV56ru
-	i+rwYMn4332RmIyj6adC7uej2fsHlNOg2W6pI=
-Received: by 10.213.34.195 with SMTP id m3mr913395ebd.39.1283836475852; Mon,
-	06 Sep 2010 22:14:35 -0700 (PDT)
+	h=mime-version:from:date:message-id:subject:to:content-type;
+	b=NAJZRkfy9RIkFAPHTEyoq+miBweISve3CXIjOXl218hRy+uy40mJx1n96yDQPEQqVY
+	pDfaT9igr037oj1T9RETGXBs6axXdU4x9IKM6tHRI++G+6lf4C35aw/dmZEQJThyKJeo
+	o2XgHhUPi+KECTxkLngJPvaYKz/Y6uVBMPhaw=
+Received: by 10.213.19.18 with SMTP id y18mr851041eba.55.1283838992293; Mon,
+	06 Sep 2010 22:56:32 -0700 (PDT)
 MIME-Version: 1.0
-Received: by 10.14.127.67 with HTTP; Mon, 6 Sep 2010 22:14:14 -0700 (PDT)
-In-Reply-To: <20100906220111.GE21862@riva.ucam.org>
-References: <AANLkTi=tm_KY=YuXFhzCOtxMg503Wb+fYyWGbwppgo_v@mail.gmail.com>
-	<20100902231537.GR21862@riva.ucam.org>
-	<AANLkTimyMSBBv4RqX_CufCeZiSKsmqPpwzdjCTMi8Xuf@mail.gmail.com>
-	<AANLkTinv401YaccOfD2AfTvwDCY+QTK-gGCPtnptJPJB@mail.gmail.com>
-	<20100906220111.GE21862@riva.ucam.org>
+Received: by 10.14.127.67 with HTTP; Mon, 6 Sep 2010 22:56:12 -0700 (PDT)
 From: BVK Chaitanya <bvk.groups@gmail.com>
-Date: Tue, 7 Sep 2010 10:44:14 +0530
-Message-ID: <AANLkTi=D7+sfqteWw_6VTofN4FSxvGwFZ-0xcrUrz2Wh@mail.gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
+Date: Tue, 7 Sep 2010 11:26:12 +0530
+Message-ID: <AANLkTikfbw_EZZGP6G_WoFOhLRv+VFwqGMLr43XHey=D@mail.gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: multipart/mixed; boundary=0015174bdfe215a23c048fa50f5c
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Documentation update for recent GRUB script changes
+Subject: [PATCH] Catch syntax errors in grub-mkconfig before installing
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,22 +48,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 07 Sep 2010 05:14:43 -0000
+X-List-Received-Date: Tue, 07 Sep 2010 05:56:36 -0000
 
-Committed to mainline.
+--0015174bdfe215a23c048fa50f5c
+Content-Type: text/plain; charset=ISO-8859-1
 
-On Tue, Sep 7, 2010 at 3:31 AM, Colin Watson <cjwatson@ubuntu.com> wrote:
-> On Sun, Sep 05, 2010 at 03:16:06PM +0530, BVK Chaitanya wrote:
->> Updated patch with documentation for "return" command.
->
-> I assume you've checked that all the detailed semantics from bash(1)
-> regarding return values and the like hold in GRUB script as well.
->
+Hi,
 
-Yes, we have a testcase that checks GRUB behavior against BASH's.
+
+Attached patch adds long pending feature:  Use grub-script-check tool
+to detect any syntax errors in generated config files (by
+grub-mkconfig) before copying it to the destination.
 
 
 
 
 bvk.chaitanya
+
+--0015174bdfe215a23c048fa50f5c
+Content-Type: text/x-diff; charset=US-ASCII; name="check-mkconfig.patch"
+Content-Disposition: attachment; filename="check-mkconfig.patch"
+Content-Transfer-Encoding: base64
+X-Attachment-Id: f_gdsc9k4a0
+
+PT09IG1vZGlmaWVkIGZpbGUgJ3V0aWwvZ3J1Yi1ta2NvbmZpZy5pbicKLS0tIHV0aWwvZ3J1Yi1t
+a2NvbmZpZy5pbgkyMDEwLTA2LTI5IDE1OjIwOjQ5ICswMDAwCisrKyB1dGlsL2dydWItbWtjb25m
+aWcuaW4JMjAxMC0wOS0wNyAwNTo0NDo0NyArMDAwMApAQCAtMzE0LDggKzMxNCwxNSBAQAogZG9u
+ZQogCiBpZiB0ZXN0ICJ4JHtncnViX2NmZ30iICE9ICJ4IiA7IHRoZW4KLSAgIyBub25lIG9mIHRo
+ZSBjaGlsZHJlbiBhYm9ydGVkIHdpdGggZXJyb3IsIGluc3RhbGwgdGhlIG5ldyBncnViLmNmZwot
+ICBtdiAtZiAke2dydWJfY2ZnfS5uZXcgJHtncnViX2NmZ30KKyAgaWYgISBncnViLXNjcmlwdC1j
+aGVjayAke2dydWJfY2ZnfS5uZXcgMj4vZGV2L251bGw7IHRoZW4KKyAgICBlY2hvICJTeW50YXgg
+ZXJyb3JzIGFyZSBkZXRlY3RlZCBpbiBnZW5lcmF0ZWQgR1JVQiBjb25maWcgZmlsZS4iID4mMgor
+ICAgIGVjaG8gIkVuc3VyZSB0aGF0IHRoZXJlIGFyZSBubyBlcnJvcnMgaW4gL2V0Yy9kZWZhdWx0
+L2dydWIiID4mMgorICAgIGVjaG8gImFuZCAvZXRjL2dydWIuZC8qIGZpbGVzIG9yIHBsZWFzZSBm
+aWxlIGEgYnVnIHJlcG9ydCB3aXRoIiA+JjIKKyAgICBlY2hvICIke2dydWJfY2ZnfS5uZXcgZmls
+ZSBhdHRhY2hlZC4iID4mMgorICBlbHNlCisgICAgIyBub25lIG9mIHRoZSBjaGlsZHJlbiBhYm9y
+dGVkIHdpdGggZXJyb3IsIGluc3RhbGwgdGhlIG5ldyBncnViLmNmZworICAgIG12IC1mICR7Z3J1
+Yl9jZmd9Lm5ldyAke2dydWJfY2ZnfQorICBmaQogZmkKIAogZWNobyAiZG9uZSIgPiYyCgo=
+--0015174bdfe215a23c048fa50f5c--
 
