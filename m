@@ -1,42 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Ot0Fe-0004NI-3t
-	for mharc-grub-devel@gnu.org; Tue, 07 Sep 2010 11:38:26 -0400
-Received: from [140.186.70.92] (port=53317 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Ot0Fb-0004ND-NB
-	for grub-devel@gnu.org; Tue, 07 Sep 2010 11:38:24 -0400
+	id 1OtAby-00086P-81
+	for mharc-grub-devel@gnu.org; Tue, 07 Sep 2010 22:42:10 -0400
+Received: from [140.186.70.92] (port=50697 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OtAbv-000857-8g
+	for grub-devel@gnu.org; Tue, 07 Sep 2010 22:42:08 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <Ian.Turner@deshaw.com>) id 1Ot0Fa-00064D-EI
-	for grub-devel@gnu.org; Tue, 07 Sep 2010 11:38:23 -0400
-Received: from master.dr.deshaw.com ([149.77.227.1]:57357)
+	(envelope-from <teresaejunior@gmail.com>) id 1OtAbu-0005O2-6q
+	for grub-devel@gnu.org; Tue, 07 Sep 2010 22:42:07 -0400
+Received: from mail-yx0-f169.google.com ([209.85.213.169]:49761)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <Ian.Turner@deshaw.com>) id 1Ot0Fa-00063x-Bi
-	for grub-devel@gnu.org; Tue, 07 Sep 2010 11:38:22 -0400
-Received: from winmail.deshaw.com ([149.77.228.32])
-	by master.dr.deshaw.com (8.13.8+Sun/8.13.7/2.0.kim.desco.357) with
-	ESMTP id o87FcKkQ028916
-	for <grub-devel@gnu.org>; Tue, 7 Sep 2010 11:38:20 -0400 (EDT)
-Received: from NYCMBX3.winmail.deshaw.com ([149.77.72.43]) by
-	maildrcas1.winmail.deshaw.com ([149.77.228.32]) with mapi;
-	Tue, 7 Sep 2010 11:38:20 -0400
-From: "Turner, Ian" <Ian.Turner@deshaw.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Date: Tue, 7 Sep 2010 11:36:55 -0400
-Thread-Topic: [RFT] PXE chainloader
-Thread-Index: ActNYocrkmDGQpN5T4e+M5XC0pPZMABP39Og
-Message-ID: <D1A3B6E525F5F943AB9D12DED819DD5F013EB036@NYCMBX3.winmail.deshaw.com>
-References: <4C818D2D.5060907@gmail.com> <4C8422E4.2050002@omniflux.com>
-	<4C84284E.309@gmail.com> <4C84430F.3040100@omniflux.com>
-In-Reply-To: <4C84430F.3040100@omniflux.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-acceptlanguage: en-US
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
-MIME-Version: 1.0
-X-detected-operating-system: by eggs.gnu.org: Solaris 10 (beta)
-Subject: RE: [RFT] PXE chainloader
+	(envelope-from <teresaejunior@gmail.com>) id 1OtAbu-0005Nx-1x
+	for grub-devel@gnu.org; Tue, 07 Sep 2010 22:42:06 -0400
+Received: by yxk8 with SMTP id 8so2846814yxk.0
+	for <grub-devel@gnu.org>; Tue, 07 Sep 2010 19:42:05 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:date:from:to:subject
+	:message-id:x-mailer:mime-version:content-type
+	:content-transfer-encoding;
+	bh=PW9XqJOxh6wDINcfGn3gZ0nTSswIdp9WyWGo3kpRhHc=;
+	b=NMy/AvRn88cnz13ZD0fQW93C20kDoqZa/XWhDGKfTG+dzJFK0Z5uou5ojm8MNVPC8K
+	3dN7GLr4RghsDus24aXECwfPA8+NnzGSdDSN2a8WQREqxYY0Z5BB9vQO+gedT6tACfho
+	kZeJ6Bdt8H6YZ+Z8WhAP4poi6Ysb0WCgSutXE=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=date:from:to:subject:message-id:x-mailer:mime-version:content-type
+	:content-transfer-encoding;
+	b=ooWiFi7d3J//AtijNVTkWOLkhaZcOKyAPUJglqO5UH3OYIWjr49sKR5+YJuPu4nUaT
+	JRYzaJEdj4IqwzhNBcEMwItEGdujzI8kQoQmECk1NAHqtT7MhvmtDf+6wZNM+QjfGJPk
+	9kTMt/ORO5gybBAoxh7fhdaRIkIWCPFq4YorQ=
+Received: by 10.101.69.6 with SMTP id w6mr1089186ank.207.1283913725444;
+	Tue, 07 Sep 2010 19:42:05 -0700 (PDT)
+Received: from localhost ([189.65.170.60])
+	by mx.google.com with ESMTPS id i30sm12484766anh.9.2010.09.07.19.42.03
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Tue, 07 Sep 2010 19:42:05 -0700 (PDT)
+Date: Tue, 7 Sep 2010 23:42:20 -0300
+From: Teresa e Junior <teresaejunior@gmail.com>
+To: grub-devel@gnu.org
+Message-ID: <20100907234220.54cf8040@gmail.com>
+X-Mailer: Claws Mail 3.7.6 (GTK+ 2.20.1; i486-pc-linux-gnu)
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: LiveCD bootloader
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,20 +55,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 07 Sep 2010 15:38:24 -0000
+X-List-Received-Date: Wed, 08 Sep 2010 02:42:08 -0000
 
-PiBVbmZvcnR1bmF0ZWx5IHB4ZWxpbnV4IHRoZW4gdHJpZXMgdG8gZmluZCBpdHMgY29uZmlndXJh
-dGlvbiBmaWxlIGluIHRoZQ0KPiB3cm9uZyBsb2NhdGlvbiBiZWNhdXNlIGl0IHRha2VzIHRoZSBw
-YXRoIGZyb20gdGhlIGJvb3QgZmlsZSBpbiB0aGUgREhDUA0KPiBwYWNrZXQgc2F2ZWQgYnkgUFhF
-LCB3aGljaCBpdCBleHBlY3RzIHRvIGJlIHBvaW50aW5nIHRvIGl0c2VsZiBidXQgaXMNCj4gYWN0
-dWFsbHkgcG9pbnRpbmcgdG8gZ3J1YiBpdHNlbGYuDQoNCk1hbmdsaW5nIHRoZSBESENQIHBhY2tl
-dCBpcyBwcm9iYWJseSB0aGUgbW9zdCBmbGV4aWJsZSB3YXkgdG8gZml4IHRoaXMsIHRob3VnaCBp
-dCdzIGEgbG90IG1vcmUgY29tcGxleCB0aGFuIHRoZSBjdXJyZW50IHBhdGNoLiBQWEVMSU5VWCBk
-b2VzIGV4YWN0bHkgdGhpcyBraW5kIG9mIG1hbmdsaW5nLCBzbyB3ZSBtaWdodCBqdXN0IGJlIGFi
-bGUgdG8gc3RlYWwgdGhhdCBjb2RlLg0KDQpSZWdhcmRpbmcgY2hhaW5sb2FkaW5nIFBYRUxJTlVY
-LCBpdCBpcyBwb3NzaWJsZSB0byBzcGVjaWZ5IGl0cyBjb25maWd1cmF0aW9uIGZpbGUgc2VhcmNo
-IHBhdGggaW4gc29tZSBQWEVMSU5VWC1zcGVjaWZpYyBESENQIG9wdGlvbnMsIHNvIHRoYXQgaXMg
-YW5vdGhlciB3b3JrYXJvdW5kLg0KaHR0cDovL3N5c2xpbnV4Lnp5dG9yLmNvbS93aWtpL2luZGV4
-LnBocC9QWEVMSU5VWCNDYW5fSV9zZW5kX2luZm9ybWF0aW9uX3RvX1BYRUxJTlVYX3ZpYV9zcGVj
-aWFsX29wdGlvbnNfaW5fdGhlX0RIQ1BfcmVzcG9uc2UuM0YNCg0KQ2hlZXJzLA0KDQotLUlhbg0K
+Hello, GRUB developers!
+
+I'm fighting to replace isolinux with GRUB2 in the Live System I'm
+about to release. I already got the CD to boot with GRUB2, generating
+the ISO with grub-mkrescue. I think there must be some smarter way to
+do this, but I can't find out.
+
+But due to some features I need (not the eyecandy), I noticed the CD
+only boots without gfx support (which is the most important for me).
+
+I already tried using --modules="linux ext2 fshelp ls boot pc coreui vbe
+png jpeg gettext gfxmode" without any success. Tried some burg-mkisofs
+and xorriso commands, but I believe I miss something. Typing
+`configfile /grub.cfg' won't help either.
+
+Your help will be very appreciated, for we've been struggling for not
+a few hours!
+
+Teresa e Junior
 
