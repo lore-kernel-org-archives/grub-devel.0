@@ -1,53 +1,54 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OtUJV-0000oc-SN
-	for mharc-grub-devel@gnu.org; Wed, 08 Sep 2010 19:44:25 -0400
-Received: from [140.186.70.92] (port=34611 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OtUJS-0000mD-Il
-	for grub-devel@gnu.org; Wed, 08 Sep 2010 19:44:23 -0400
+	id 1OtULV-0001Xo-5p
+	for mharc-grub-devel@gnu.org; Wed, 08 Sep 2010 19:46:29 -0400
+Received: from [140.186.70.92] (port=45378 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OtULO-0001U2-Mv
+	for grub-devel@gnu.org; Wed, 08 Sep 2010 19:46:26 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1OtUJR-0001ZB-AL
-	for grub-devel@gnu.org; Wed, 08 Sep 2010 19:44:22 -0400
-Received: from mail-bw0-f41.google.com ([209.85.214.41]:35180)
+	(envelope-from <teresaejunior@gmail.com>) id 1OtULN-0001zJ-Jd
+	for grub-devel@gnu.org; Wed, 08 Sep 2010 19:46:22 -0400
+Received: from mail-yw0-f41.google.com ([209.85.213.41]:43359)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1OtUJR-0001Yx-5w
-	for grub-devel@gnu.org; Wed, 08 Sep 2010 19:44:21 -0400
-Received: by bwz6 with SMTP id 6so774759bwz.0
-	for <grub-devel@gnu.org>; Wed, 08 Sep 2010 16:44:20 -0700 (PDT)
+	(envelope-from <teresaejunior@gmail.com>) id 1OtULN-0001yq-HN
+	for grub-devel@gnu.org; Wed, 08 Sep 2010 19:46:21 -0400
+Received: by ywl5 with SMTP id 5so480629ywl.0
+	for <grub-devel@gnu.org>; Wed, 08 Sep 2010 16:46:19 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
+	h=domainkey-signature:received:received:date:from:to:subject
+	:message-id:in-reply-to:references:x-mailer:mime-version
 	:content-type:content-transfer-encoding;
-	bh=j7RftOJThqbUMwrxGTIim3NME+ptQmKoMay/rqh++TU=;
-	b=QwNIYLlVfAcNcyxUAHzvcnM4ZTqKCFlQ752qpLKezPJ7UYFHhGcnRzrqhBhktNxqED
-	gkLLRaBtVxJbxGHXILPIlNETaadOkndZNHKYZ6Me4MADxUhk7QCuwvpo1m3NvTNph1Mk
-	jbDj+Dj55qyBn6skDsGoz/3Uqo3VVdqzXV9ug=
+	bh=13jY0stCX4rW0sGxGciBBU6mv+tyd43LtP7W56ppdEY=;
+	b=Zy6pyjBhb+KxnQxRHlUWPuisz8R7qaF+ikLpQbry0Zz5dtW4r8jlY476IA8ElF5P3l
+	Tk5PLfj+3PRQAndBNhgNrU/z7xt5CwK8N3g/Jwdy7nPFQ4y9hsyGJJrCjGHaYO7NB+Jx
+	l5hF67DI0UJY8nS3P9nknPZ/0XGvbYhjVkkcw=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=owgVo+pM7ao02eBzmlEnfypfLKl2cZuHmLX5K0VCarTkxNlwEF/kBsAJI7ziutnIyl
-	VESh2IYUWjETA4vJyJ1VrGOFf1dJsHwZVDznoEmgwi442CA077kWhLSbrXiFRtV7Z2IP
-	yhcV/mdUkOX2YugTVIeJDNp+5/UgPkBQpNlCw=
-Received: by 10.204.35.69 with SMTP id o5mr192907bkd.87.1283989459869;
-	Wed, 08 Sep 2010 16:44:19 -0700 (PDT)
-Received: from debian.yeeloong.phnet (196-36.76-83.cust.bluewin.ch
-	[83.76.36.196])
-	by mx.google.com with ESMTPS id s34sm520297bkk.13.2010.09.08.16.44.14
+	h=date:from:to:subject:message-id:in-reply-to:references:x-mailer
+	:mime-version:content-type:content-transfer-encoding;
+	b=GTnxnMUAy0JrOW6a79iNzNbDKL67u/SiSKdgfZC9KLeN4DRkbk4ZN7s9XwQT51jXSc
+	2j8bmxzVl9l6kmo7HhHRqewqnNmwrx6zEVJul+IhWed5HJ+8fLrfAz1EBb3pPY0p1yim
+	avl02MBGwJrWuS3CEZHkz45YhggJaZY/UrqQY=
+Received: by 10.100.141.5 with SMTP id o5mr914707and.44.1283989579108;
+	Wed, 08 Sep 2010 16:46:19 -0700 (PDT)
+Received: from localhost ([189.117.95.139])
+	by mx.google.com with ESMTPS id x19sm740855anc.25.2010.09.08.16.46.16
 	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Wed, 08 Sep 2010 16:44:18 -0700 (PDT)
-Message-ID: <4C881FC8.7020208@gmail.com>
-Date: Thu, 09 Sep 2010 01:44:08 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux mips64; en-US;
-	rv:1.9.1.11) Gecko/20100805 Icedove/3.0.6
-MIME-Version: 1.0
+	Wed, 08 Sep 2010 16:46:18 -0700 (PDT)
+Date: Wed, 8 Sep 2010 20:46:36 -0300
+From: Teresa e Junior <teresaejunior@gmail.com>
 To: grub-devel@gnu.org
-References: <AANLkTim+rNts0NA=wETVz1V5WhpYoNrnwD-DeDttUWY+@mail.gmail.com>
-In-Reply-To: <AANLkTim+rNts0NA=wETVz1V5WhpYoNrnwD-DeDttUWY+@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Message-ID: <20100908204636.7ddd494b@gmail.com>
+In-Reply-To: <4C881C45.6080107@gmail.com>
+References: <20100907234220.54cf8040@gmail.com>
+	<AANLkTimQiGZarAOki_GNeipJLzkxd_dF3Gqu-=3c_Ypw@mail.gmail.com>
+	<AANLkTikkOJAJftfOxj2U=UBJWuYjVri+gfLeU0v4NrxM@mail.gmail.com>
+	<20100908194745.3960661e@gmail.com> <4C8813AB.4070206@gmail.com>
+	<20100908200020.676f739a@gmail.com> <4C881C45.6080107@gmail.com>
+X-Mailer: Claws Mail 3.7.6 (GTK+ 2.20.1; i486-pc-linux-gnu)
+Mime-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: gazillon of double-free
+Subject: Re: LiveCD bootloader
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,41 +61,12 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 08 Sep 2010 23:44:23 -0000
+X-List-Received-Date: Wed, 08 Sep 2010 23:46:27 -0000
 
-On 09/09/10 01:20, Robert Millan wrote:
-> It seems we have a ton of double-free bugs in label() and
-> uuid() routines.
->
-> Take for example grub_ext2_label():
->
->    data = grub_ext2_mount (disk);
->    if (data)
->      *label = grub_strndup (data->sblock.volume_name, 14);
->    else
->      *label = NULL;
->    grub_free (data);
->
-> If grub_ext2_mount fails, data is not allocated but we free it anyway.
->
-> Or perhaps I'm missing something? (it's late here, I need some sleep)
->
->    
-grub_free (NULL) is a no-op on purpose:
-/* Deallocate the pointer PTR.  */
-void
-grub_free (void *ptr)
-{
-   grub_mm_header_t p;
-   grub_mm_region_t r;
+On Thu, 09 Sep 2010 01:29:09 +0200
+Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> wrote:
 
-   if (! ptr)
-     return;
+> yes
 
-
-
--- 
-Regards
-Vladimir 'φ-coder/phcoder' Serbinenko
-
+Thanks again!
 
