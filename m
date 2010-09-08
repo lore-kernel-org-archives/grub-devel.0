@@ -1,44 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OtG6g-0006GD-93
-	for mharc-grub-devel@gnu.org; Wed, 08 Sep 2010 04:34:14 -0400
-Received: from [140.186.70.92] (port=58147 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OtG6c-0006FK-N0
-	for grub-devel@gnu.org; Wed, 08 Sep 2010 04:34:11 -0400
+	id 1OtG9A-0006p9-Nw
+	for mharc-grub-devel@gnu.org; Wed, 08 Sep 2010 04:36:48 -0400
+Received: from [140.186.70.92] (port=34962 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OtG94-0006ow-7m
+	for grub-devel@gnu.org; Wed, 08 Sep 2010 04:36:46 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <rmh.aybabtu@gmail.com>) id 1OtG6a-0002fP-9C
-	for grub-devel@gnu.org; Wed, 08 Sep 2010 04:34:10 -0400
-Received: from mail-yx0-f169.google.com ([209.85.213.169]:54234)
+	(envelope-from <rmh.aybabtu@gmail.com>) id 1OtG8y-00032q-IB
+	for grub-devel@gnu.org; Wed, 08 Sep 2010 04:36:42 -0400
+Received: from mail-iw0-f169.google.com ([209.85.214.169]:34999)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <rmh.aybabtu@gmail.com>) id 1OtG6a-0002fC-6z
-	for grub-devel@gnu.org; Wed, 08 Sep 2010 04:34:08 -0400
-Received: by yxk8 with SMTP id 8so2959495yxk.0
-	for <grub-devel@gnu.org>; Wed, 08 Sep 2010 01:34:06 -0700 (PDT)
+	(envelope-from <rmh.aybabtu@gmail.com>) id 1OtG8y-00032j-Ag
+	for grub-devel@gnu.org; Wed, 08 Sep 2010 04:36:36 -0400
+Received: by iwn33 with SMTP id 33so9003210iwn.0
+	for <grub-devel@gnu.org>; Wed, 08 Sep 2010 01:36:35 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:sender:received
 	:in-reply-to:references:date:x-google-sender-auth:message-id:subject
 	:from:to:content-type;
-	bh=kpiQpoJqGannkzF+BNrya8QtUjUeYVdgz9O1qLXbQeY=;
-	b=b0Yal088Z+cYcxHbuHIyVVbvKYsITs0tcHF+ql2OT1icqo9jEgqQG7eKdGFA2FXx0g
-	2qIxnD2+vgkAzSI/KPsgrvgZvQWKRCw7WLIszQoqyXmxjdt9KbIPiUvwVuFEeFwpwP2Q
-	S603w6NYXIMmsUzs/j7kvOJcA3eFV6m0y7F8s=
+	bh=06gy3zdF1a3u3Yq/ltAtF7xBRIzc9e5A9ARjyia7ZkU=;
+	b=GhpMBtaZSxi7+BjD6EXaxbZGBWwLmkU+Mfg4ixv6p8Ye/BFq6E7KdZ0NpwysqHOjlk
+	SEawJOeB2s5a7uLUMjlJ6GgQxaQPMthChbWAe5Ka1HcmWtKwN8ccl7lPETBdzuR4HNCZ
+	Qm7JAdwz7rljMMzgT/5cnclScqn16ivjOpnnc=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:sender:in-reply-to:references:date
 	:x-google-sender-auth:message-id:subject:from:to:content-type;
-	b=X+tKvJXdVDvfFlGVEl2kwtnZOWVfErQVeuCH191rKzM95rz5EwY0o0+PKkI/U/XHz0
-	yEFXiYc2hJMak08LZr+1xkGxAN4kSdgL2ccVK0fG02Cy9d8DRu5O3/bPAusIdMh+lRR2
-	7op5Y6xA3GdxOHncLJuJDkJK9eikVxC4euQM8=
+	b=YE2qeC8KR3ucpiERY3vl4oOJYAGUgICMG/PtFTXpMUD2Gmryp9r5wsrlVSbbMwkzI5
+	R0eQxyIZ4l+dfiUxqh8cNvUy0zqRKpuBgxYZmne0S2W3F9eRoKva1G8ZWzE6V/RC32Ms
+	hp65xHHgSjX3GS8dvLbany3RZyZQxATo8VdCs=
 MIME-Version: 1.0
-Received: by 10.151.150.18 with SMTP id c18mr471205ybo.358.1283934846655; Wed,
-	08 Sep 2010 01:34:06 -0700 (PDT)
+Received: by 10.231.11.72 with SMTP id s8mr9363462ibs.110.1283934995429; Wed,
+	08 Sep 2010 01:36:35 -0700 (PDT)
 Sender: rmh.aybabtu@gmail.com
-Received: by 10.231.181.86 with HTTP; Wed, 8 Sep 2010 01:34:06 -0700 (PDT)
-In-Reply-To: <AANLkTikkOJAJftfOxj2U=UBJWuYjVri+gfLeU0v4NrxM@mail.gmail.com>
+Received: by 10.231.181.86 with HTTP; Wed, 8 Sep 2010 01:36:35 -0700 (PDT)
+In-Reply-To: <20100907234220.54cf8040@gmail.com>
 References: <20100907234220.54cf8040@gmail.com>
-	<AANLkTimQiGZarAOki_GNeipJLzkxd_dF3Gqu-=3c_Ypw@mail.gmail.com>
-	<AANLkTikkOJAJftfOxj2U=UBJWuYjVri+gfLeU0v4NrxM@mail.gmail.com>
-Date: Wed, 8 Sep 2010 10:34:06 +0200
-X-Google-Sender-Auth: dKJ8uKPMdRMGpap2BwAf3eH4wBo
-Message-ID: <AANLkTin4C1RR1Y3XB9o6fXm_gp_P2Hn+aYuO3fi=OgJs@mail.gmail.com>
+Date: Wed, 8 Sep 2010 10:36:35 +0200
+X-Google-Sender-Auth: D9PBz3GudS_7Fl2FA1jZv0wmTkI
+Message-ID: <AANLkTikm-UK0hY6EwFbqqc254P4vZgQTLKzch1inJegB@mail.gmail.com>
 From: Robert Millan <rmh@gnu.org>
 To: The development of GNU GRUB <grub-devel@gnu.org>
 Content-Type: text/plain; charset=UTF-8
@@ -56,18 +54,16 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 08 Sep 2010 08:34:11 -0000
+X-List-Received-Date: Wed, 08 Sep 2010 08:36:47 -0000
 
-2010/9/8, Brendan Trotter <btrotter@gmail.com>:
-> My apologies.
->
-> It seems GRUB2 has improved a lot, and doesn't rely on the obsolete
-> "standard video mode numbers" anymore. Except for problems caused by
-> video modes that are supported by the video card but not supported by
-> the monitor; it's mostly only a problem with Linux itself now.
+2010/9/8, Teresa e Junior <teresaejunior@gmail.com>:
+> But due to some features I need (not the eyecandy), I noticed the CD
+> only boots without gfx support (which is the most important for me).
 
-Not with Linux either, just "set gfxpayload=keep" and GRUB will preserve
-video mode when giving control to Linux.
+You need to write a grub.cfg for that.  Check this one as an example
+and adjust to your liking:
+
+http://svn.debian.org/viewsvn/d-i/trunk/installer/build/boot/kfreebsd/grub-kfreebsd-cdrom.cfg?revision=64460&view=markup
 
 -- 
 Robert Millan
