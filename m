@@ -1,47 +1,57 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OtK5v-0007F8-Hk
-	for mharc-grub-devel@gnu.org; Wed, 08 Sep 2010 08:49:43 -0400
-Received: from [140.186.70.92] (port=46071 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OtK5o-0007Ct-R5
-	for grub-devel@gnu.org; Wed, 08 Sep 2010 08:49:42 -0400
+	id 1OtKA2-0000JV-AV
+	for mharc-grub-devel@gnu.org; Wed, 08 Sep 2010 08:53:58 -0400
+Received: from [140.186.70.92] (port=60232 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OtK9y-0000JB-Di
+	for grub-devel@gnu.org; Wed, 08 Sep 2010 08:53:55 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <skodabenz@gmail.com>) id 1OtK5k-0006Y5-Jv
-	for grub-devel@gnu.org; Wed, 08 Sep 2010 08:49:36 -0400
-Received: from mail-ww0-f49.google.com ([74.125.82.49]:41940)
+	(envelope-from <skodabenz@gmail.com>) id 1OtK9x-0007PO-8u
+	for grub-devel@gnu.org; Wed, 08 Sep 2010 08:53:54 -0400
+Received: from mail-ww0-f49.google.com ([74.125.82.49]:35236)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <skodabenz@gmail.com>) id 1OtK5k-0006Xj-CE
-	for grub-devel@gnu.org; Wed, 08 Sep 2010 08:49:32 -0400
-Received: by wwb24 with SMTP id 24so8419005wwb.30
-	for <grub-devel@gnu.org>; Wed, 08 Sep 2010 05:49:31 -0700 (PDT)
+	(envelope-from <skodabenz@gmail.com>) id 1OtK9w-0007PD-Us
+	for grub-devel@gnu.org; Wed, 08 Sep 2010 08:53:53 -0400
+Received: by wwb24 with SMTP id 24so8423667wwb.30
+	for <grub-devel@gnu.org>; Wed, 08 Sep 2010 05:53:52 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:mime-version:received:in-reply-to
-	:references:from:date:message-id:subject:to:content-type
-	:content-transfer-encoding;
-	bh=WmlZn9jQWJJrPDm3i+bdd57pJ/e74gtA//NYWL+dxOY=;
-	b=poM+7dnZhFqYUseOJaCZKWA84dWEsU0Xa0Z057tiGrfPfyIiSn05npJkTesejf88iB
-	1i3Q2jmgNbOMT210DihbtE296llmnyGbi4wL40zCHNdm+k+jMxpL2Y7dQWi+bWMM57TK
-	lhTvgUhFyGHUwYdgFiwi7G/fWB/joSHhh9MeM=
+	:references:from:date:message-id:subject:to:content-type;
+	bh=oEEaBdGYgm0rPqZp18r98jYmy/koIfz0IYyZlLUGDVk=;
+	b=pY5HJM8/iSacH6bgVUvbYmdxbg0vaBQ9P6uBCxmk3PI3qgrWGDJRX/J9GK5eTa97aI
+	3WK4pZ6YgoEd+gOcZi4HzCPi2LJ55iCcYPxdVpAtO8M55xUjh1zhze/jlsjBBErwDOUQ
+	udekoYqk9NP3ewpdrepssYYtUYacThgG+D+sI=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
-	:content-type:content-transfer-encoding;
-	b=TWm+bI35reKjfnBHEmOiYVUe/al4UehnBkf2x8BanbXd0XZwQG52PwThSueYtoltMa
-	sa/anpIj0B4X8/QkIyKt2yDHYNQUMPgQMZM9wPP9gZfNvpYjMcTNPGZywt5KlOUoT4e6
-	yxnb9MCf73NkVhwaM9+dBLLxQs1h0erdvc+R8=
-Received: by 10.227.157.17 with SMTP id z17mr328290wbw.122.1283950170851; Wed,
-	08 Sep 2010 05:49:30 -0700 (PDT)
+	:content-type;
+	b=HAcQoE2g6c0ZIn9OGqlN7RiK8PnG0vSqkRzq949E3a8rlFJmwVwYn6n1jpWLSQGRm7
+	6uN8VF7rB2jcqdkJidzEZ3SBazlXG5wY00OGshcFXAbGaa08SnnD2STAeruDX3CVzUZL
+	c4b6vdm+NzCerFb9SLTzTmHRErRIZ7qH3NNWk=
+Received: by 10.227.69.195 with SMTP id a3mr133677wbj.58.1283950429574; Wed,
+	08 Sep 2010 05:53:49 -0700 (PDT)
 MIME-Version: 1.0
-Received: by 10.227.157.145 with HTTP; Wed, 8 Sep 2010 05:49:00 -0700 (PDT)
-In-Reply-To: <ED19BDAC-A434-480D-85E9-F9015A29B628@oracle.com>
-References: <AANLkTimhnFfOgx1ZhE6z4qYe-3HmB4=mx0jWe_QQ=_9j@mail.gmail.com>
-	<ED19BDAC-A434-480D-85E9-F9015A29B628@oracle.com>
+Received: by 10.227.157.145 with HTTP; Wed, 8 Sep 2010 05:53:29 -0700 (PDT)
+In-Reply-To: <AANLkTi=MYggKu3svrGPxCSdRqvmXEPaGS8qW8baSEOVu@mail.gmail.com>
+References: <AANLkTin=6G8xiibdnUR9XzZH_v7Pv1p5ADKiUK33zL_m@mail.gmail.com>
+	<4C747249.4080205@gmail.com>
+	<AANLkTi=ojV6b2ed6_CGvHaCbQrkaz9DR2Kc=J38Wgbzc@mail.gmail.com>
+	<4C74E602.1060308@gmail.com>
+	<AANLkTingjPUTUSCgkURXR8HDDWQrBVVYn41GQG+EaUt6@mail.gmail.com>
+	<AANLkTin7Ri_3-QqDv7xtp0f_1s_S2geA7xdjr9HcMbAq@mail.gmail.com>
+	<4C762609.303@gmail.com>
+	<AANLkTikKaE0sd2kLRdqhy_uUYVERVXCfz0g_UHQ4uXjv@mail.gmail.com>
+	<4C76415C.2060609@gmail.com>
+	<AANLkTimtkFZc_fzTM_DuU_Usny2FWaNiWeQgnPCOF6dd@mail.gmail.com>
+	<AANLkTimHhFLaJOnkwP1p0wraC75k_T=e_7AL5oLEMocz@mail.gmail.com>
+	<AANLkTimQ20Q6_Ag8+kXNa34r+pFW-8jTHZSJYAx5kXsj@mail.gmail.com>
+	<AANLkTikdL8J=nrni6Lbh9k86HWO7SNXro7M-6x5Fkbcu@mail.gmail.com>
+	<AANLkTi=MYggKu3svrGPxCSdRqvmXEPaGS8qW8baSEOVu@mail.gmail.com>
 From: "KESHAV P.R." <skodabenz@gmail.com>
-Date: Wed, 8 Sep 2010 18:19:00 +0530
-Message-ID: <AANLkTi=4RXARRB18prRfkyCYEeMHXB32gCxmQv8_fv0s@mail.gmail.com>
+Date: Wed, 8 Sep 2010 18:23:29 +0530
+Message-ID: <AANLkTinSGxOeKKWpdNxDB8nRQO4vph827tv-CbO1A5HW@mail.gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Questions regarding bzr Install Branch
+Subject: Re: Completely disable graphics support in grub2 x86_64-efi
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,119 +64,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 08 Sep 2010 12:49:42 -0000
+X-List-Received-Date: Wed, 08 Sep 2010 12:53:56 -0000
 
-Sorry for the late reply. How about implementing grub-probe support
-for efisys atleast in linux systems. Linux has fairly mature UEFI
-support, while FreeBSD and OpenSolaris are set to implement efi
-support (in which case grub2 will be their default boot manager). A
-new "parttype-guid" search option in grub-probe will allow accurate
-search of efisys partition (atleast in a linux system) if possible.
+I compiled EDK1 DUET UEFI64 with BiosVideo support (removing
+VgaMiniPort driver) (compiled in Win 7 x64 with VS2008) and now I
+proper graphics behavior with grub2 in the same way as with edk2 duet
+(no more videomode not set error). Thanks for you help anyways.
 
-Regarding /proc/efi or /sys/firmware/efi dirs for detecting efi boot
-in configure, these dirs exist in case of linux only. I do not know
-how FreeBSD or Solaris (or any other *unix OSes) respond to efi boot.
-Also a custom grubprefix in grub-install will be great for efi systems
-as multiple grub2 folders can coexist in the ESP using grub-install
-(although it is not much difficult to manually copy *.mod and *.lst
-files to a custom dir in ESP and generating a grub.efi from the BUILD
-dir itself).
-
-Regards.
-
-Keshav
-
-On Sat, Sep 4, 2010 at 23:29, Seth Goldberg <seth.goldberg@oracle.com> wrot=
-e:
-> Hi,
+On Thu, Aug 26, 2010 at 18:21, KESHAV P.R. <skodabenz@gmail.com> wrote:
+> On Thu, Aug 26, 2010 at 17:56, Vladimir 'phcoder' Serbinenko
+> <phcoder@gmail.com> wrote:
 >
-> =C2=A0Great question-- the answer is: this will be very OS-specific.
+>> I'm a bit lost. Are there any issues with edk2 duet on real hardware?
 >
-> =C2=A0--S
+> No issues concerning grub2. But there is a efi variable service bug in
+> edk2 duet -
 >
-> On Sep 4, 2010, at 2:27 AM, "KESHAV P.R." <skodabenz@gmail.com> wrote:
+> http://sourceforge.net/mailarchive/forum.php?thread_name=AANLkTi%3DBMmD%2B9cFdTCeUhoVStYy95ro8-EWvk%2BjgHEeJ%40mail.gmail.com&forum_name=edk2-devel
 >
->> How to detect whether a system has booted using (U)EFI and if so what
->> is the efi processor arch? This is not only for the grub-install
->> script but also the configure script.
->>
->> If configure is run in a non-Apple UEFI system (mostly x86_64-efi and
->> without bios compatibility) configure still sets up the makefiles as
->> i386-pc. My suggestion would be to test for existence of either
->> /proc/efi dir or /sys/firmware/efi dir to confirm that the kernel has
->> booted in efi. Even if the dir(s) exist(s), I do not know of any way
->> how to detect the booted efi arch (which can be independent of linux
->> kernel arch). =C2=A0My question is if a linux system is booted using gru=
-b2
->> efi (arch unknown to the user) and he/she runs configure in that
->> system, is it possible for the configure system to detect the platform
->> (efi) and the efi arch (whatever it is) correctly.
->>
->> If the user runs ./configure in a non-Apple Pure UEFI system it should
->> automatically setup
->>
->> ./configure --with-platform=3Defi --target=3D(detected efi arch)
->>
->> instead of
->>
->> ./configure --with-platform=3Dpc --target-i386
->>
->> which is what happens currently. Another question would be detecting
->> efi boot when "noefi" kernel parameter is used (in which case the
->> /rpoc/efi or /sys/firmware/efi dirs will not exist). In such a cease
->> dmesg output may be useful.
->>
->> Regarding grub-install in install branch, does it detect the efisys
->> partition by checking the partition guids of the device (in case of
->> GPT) or checking for 0xEF type code (in case of MBR) or does it use
->> parted to check for existence of "boot" flag on any partition of a GPT
->> disk and then checking for FAT16/32 FS? I suggest adding guid
->> detection functionality in grub-probe for this purpose as that would
->> be the most accurate way of detecting efisys part (atleast in a GPT
->> disk). Also UEFI spec does not enforce any =C2=A0"only 1 efisys partitio=
-n
->> per disk" rule. So if there are multiple FAT32 efisys partitions in a
->> disk, it is better to use the first such partition in the disk for
->> setting grub2 efi.
->>
->> Finally since efi allows multiple bootloaders, apart from the
->> <EFISYS_PART>/EFI/BOOT or <EFISYS_PART>/EFI/GRUB or
->> <EFISYS_PART>/EFI/<VENDOR or DISTRIBUTOR>, I would like to setupgrub2
->> in the following way :-
->>
->> <EFISYS_PART>/EFI/GRUB2 and =C2=A0<EFISYS_PART>/EFI/GRUB2_EXP and such.
->>
->> I suggest a slight modification in grub-install script like below -
->>
->> grub-install --modules=3D"<My list of modules for grub2 efi app>"
->> --root-directory=3D"<EFISYS_PART_MountPoint>"
->> --grub-prefix=3D"/EFI/grub2_Keshav" /dev/sda
->>
->> such that --grub-prefix overrides all grubprefix env variables in the
->> grub-install script and allow the user to specify in which folder in
->> the efisys should grub2 be installed. I may want to install grub2
->> mainline in <EFISYS_PART>/EFI/grub2 and grub2 experimental branch in
->> <EFISYS_PART>/EFI/grub2_exp and the install branch in
->> <EFISYS_PART>/EFI/grub2_ins etc.
->>
->> The current grub-install script sets up grub2 in /boot/grub or
->> /boot/<program_transformed_name>. This --grub-prefix parameter in grub
->> install will enable the grub2 dir naming independent of the renaming
->> if the grub utils according to program_transform_name parameter passed
->> to configure.
->>
->> Regards.
->>
->> Keshav
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> http://lists.gnu.org/mailman/listinfo/grub-devel
+>>> Sorry, but i do not have a qemu image because I am using actual
+>>> hardware. I guess you are asking for qemu image of my DUET USB
+>>> pendrive. Can you provide link to instructions on how to create one?
+>> dd if=/dev/sdX of=- bs=1M | bzip2 > usb.img.bz2
 >
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
+> I did "dd if=/dev/sdb of=sdb.bin" and then "xz -9 sdb.bin" (used xz
+> for best compression) . Its a dd copy of 2GB Transcend JetFlash with
+> EDK1 DUET UEFI64 (UEFI 2.1 x86_64) - FAT32 filesystem.
+>
+> If you want to try EDK2 DUET x64 (UEFI 2.3 x86_64) replace Efildr20
+> file with the one attached in this post and copy DUETEFIMAINFV.Fv to
+> the pendrive.
+>
+> Regards.
+>
+> Keshav
 >
 
