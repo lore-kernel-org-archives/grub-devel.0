@@ -1,34 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Ou7ad-0004Ko-E9
-	for mharc-grub-devel@gnu.org; Fri, 10 Sep 2010 13:40:43 -0400
-Received: from [140.186.70.92] (port=44157 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Ou7aa-0004Da-1g
-	for grub-devel@gnu.org; Fri, 10 Sep 2010 13:40:41 -0400
+	id 1Oui6t-00054B-3L
+	for mharc-grub-devel@gnu.org; Sun, 12 Sep 2010 04:40:27 -0400
+Received: from [140.186.70.92] (port=40597 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Oui6q-00053u-6t
+	for grub-devel@gnu.org; Sun, 12 Sep 2010 04:40:25 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <cjwatson@ubuntu.com>) id 1Ou7Th-0006Om-4u
-	for grub-devel@gnu.org; Fri, 10 Sep 2010 13:33:34 -0400
-Received: from smarthost01.mail.zen.net.uk ([212.23.3.140]:58648)
+	(envelope-from <skodabenz@gmail.com>) id 1Oui6p-0007NI-57
+	for grub-devel@gnu.org; Sun, 12 Sep 2010 04:40:24 -0400
+Received: from mail-wy0-f169.google.com ([74.125.82.169]:47768)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <cjwatson@ubuntu.com>) id 1Ou7Tg-0006OP-RO
-	for grub-devel@gnu.org; Fri, 10 Sep 2010 13:33:33 -0400
-Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost01.mail.zen.net.uk with esmtp (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>) id 1Ou7Te-0000v1-PB
-	for grub-devel@gnu.org; Fri, 10 Sep 2010 17:33:30 +0000
-Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
-	(Debian)) for grub-devel@gnu.org
-	id 1Ou7Td-0006Es-00; Fri, 10 Sep 2010 18:33:29 +0100
-Date: Fri, 10 Sep 2010 18:33:29 +0100
-From: Colin Watson <cjwatson@ubuntu.com>
-To: grub-devel@gnu.org
-Message-ID: <20100910173329.GX21862@riva.ucam.org>
+	(envelope-from <skodabenz@gmail.com>) id 1Oui6o-0007NC-WF
+	for grub-devel@gnu.org; Sun, 12 Sep 2010 04:40:23 -0400
+Received: by wyb36 with SMTP id 36so5703386wyb.0
+	for <grub-devel@gnu.org>; Sun, 12 Sep 2010 01:40:21 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:mime-version:received:in-reply-to
+	:references:from:date:message-id:subject:to:content-type;
+	bh=Hytv+g7HOHTkMfoSGTQcL0cF3z0de0Zppto5Dh3M5/Q=;
+	b=EilkwnkBUTwLCnE2eNpZ9CX4CjwnsD51L99E999FjJti19NfPa2DOuflADSefMLYXN
+	RB5Nd/4EeT2aoaUXD7v/jyLSeqQRAuXhUk3ZIWH970ivNCapzh/MWnTSpSVQAZfBFT5y
+	tgGEJ0Yz2N5L+JayD4jYDuU9yC2kd1rcBZIzg=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
+	:content-type;
+	b=CSoriKLgD8nkiqLVWyVzUQQQtueJfEUPaAe0zL8+z1p3AA2v1llb9eG+gBuHdDKz39
+	acDtAbG20Bzro6+G9HFs0Z3IIOs/6wJQ5fwEHnEbCruf2fesAncuDLmj3Ex0A1ll8ZYx
+	6sjKxcXnrLtwWKTJlInzSU1Ypc7wP8LcLKmmI=
+Received: by 10.227.154.211 with SMTP id p19mr1805122wbw.19.1284280820908;
+	Sun, 12 Sep 2010 01:40:20 -0700 (PDT)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Originating-Smarthost01-IP: [82.69.40.219]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: [PATCH] Handle partition devices without corresponding disk devices
+Received: by 10.227.157.145 with HTTP; Sun, 12 Sep 2010 01:40:00 -0700 (PDT)
+In-Reply-To: <4C888D4D.3010301@gmail.com>
+References: <AANLkTimhnFfOgx1ZhE6z4qYe-3HmB4=mx0jWe_QQ=_9j@mail.gmail.com>
+	<4C888D4D.3010301@gmail.com>
+From: "KESHAV P.R." <skodabenz@gmail.com>
+Date: Sun, 12 Sep 2010 14:10:00 +0530
+Message-ID: <AANLkTimuy+xOkbg7A7A0yKEgUx8S1qtp1te71f45rNFB@mail.gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: Questions regarding bzr Install Branch
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -41,93 +52,63 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 10 Sep 2010 17:40:41 -0000
+X-List-Received-Date: Sun, 12 Sep 2010 08:40:25 -0000
 
-On Xen (I'm told), it's possible to assign disk images in the host to
-things that are named rather like partitions in the guest (e.g.
-/dev/sda1), but that don't have an associated disk (e.g. /dev/sda);
-indeed, the latter device is nonexistent.  This confuses
-grub_util_biosdisk_get_grub_dev.
+>
+> I implemented --bootloader-id in install branch.
+>
 
-There's really no other situation in which I think it's terribly
-plausible that you might have /dev/sda1 but not /dev/sda, so it seems to
-me that in this case we can reasonably treat the apparent "partition" as
-a disk in its own right.
+I tried the updated install branch (branch rev 2045). There is a
+problem with the --bootloader-id option
 
-2010-09-10  Colin Watson  <cjwatson@ubuntu.com>
+lines 193 and 194 of util/grub-install.in
 
-	* grub-core/kern/emu/hostdisk.c (find_system_device): Only try
-	to convert partition names to disk names if the new `convert'
-	parameter is set.
-	(grub_util_biosdisk_get_grub_dev): If opening the disk device
-	returns GRUB_ERR_UNKNOWN_DEVICE, treat the partition device as a
-	disk in its own right.  This can happen with Xen disk images.
+ --bootloader_id=*)
+	bootloader_id=`echo "$option" | sed 's/--bootloader_id=//'` ;;
 
-=== modified file 'grub-core/kern/emu/hostdisk.c'
---- grub-core/kern/emu/hostdisk.c	2010-07-12 19:13:28 +0000
-+++ grub-core/kern/emu/hostdisk.c	2010-09-10 17:24:11 +0000
-@@ -1334,12 +1334,15 @@ device_is_wholedisk (const char *os_dev)
- #endif /* defined(__NetBSD__) */
- 
- static int
--find_system_device (const char *os_dev, struct stat *st)
-+find_system_device (const char *os_dev, struct stat *st, int convert)
- {
-   unsigned int i;
-   char *os_disk;
- 
--  os_disk = convert_system_partition_to_system_disk (os_dev, st);
-+  if (convert)
-+    os_disk = convert_system_partition_to_system_disk (os_dev, st);
-+  else
-+    os_disk = xstrdup (os_dev);
-   if (! os_disk)
-     return -1;
- 
-@@ -1373,7 +1376,7 @@ grub_util_biosdisk_get_grub_dev (const c
-       return 0;
-     }
- 
--  drive = find_system_device (os_dev, &st);
-+  drive = find_system_device (os_dev, &st, 1);
-   if (drive < 0)
-     {
-       grub_error (GRUB_ERR_UNKNOWN_DEVICE,
-@@ -1456,7 +1459,32 @@ grub_util_biosdisk_get_grub_dev (const c
-     free (name);
- 
-     if (! disk)
--      return 0;
-+      {
-+	/* We already know that the partition exists.  Given that we already
-+	   checked the device map above, we can only get
-+	   GRUB_ERR_UNKNOWN_DEVICE at this point if the disk does not exist.
-+	   This can happen on Xen, where disk images in the host can be
-+	   assigned to devices that have partition-like names in the guest
-+	   but are really more like disks.  */
-+	if (grub_errno == GRUB_ERR_UNKNOWN_DEVICE)
-+	  {
-+	    grub_util_info
-+	      ("disk does not exist, so falling back to partition device %s",
-+	       os_dev);
-+
-+	    drive = find_system_device (os_dev, &st, 0);
-+	    if (drive < 0)
-+	      {
-+		grub_error (GRUB_ERR_UNKNOWN_DEVICE,
-+			    "no mapping exists for `%s'", os_dev);
-+		return 0;
-+	      }
-+
-+	    return make_device_name (drive, -1, -1);
-+	  }
-+	else
-+	  return 0;
-+      }
- 
-     partname = NULL;
-     grub_partition_iterate (disk, find_partition);
+It should be
 
--- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+ --bootloader-id=*)
+	bootloader_id=`echo "$option" | sed 's/--bootloader-id=//'` ;;
+
+The --bootloader-id option provides the --grub-prefix functionality
+that I wanted. However the default --prefix="" option for grub-mkimage
+for efi has been removed with a common core.$imgext in grub-install
+(line 552) in which the prefix is hard coded.
+
+The grub.efi generated using --prefix="" (in line 560 of grub-install)
+is replaced by core.efi being copied as grub.efi (in line 611).
+
+Also since --boot-directory is set to replace --root-directory, how to
+pass the efisys part mount point directly using --boot-directory
+instead of --root-directory ( Eg:- efisys mounted at /media/efisys
+instead of /boot/efi or /efi). Which is the standard efisys mount
+point that grub2 assumes - /boot/efi or /efi or some other dir?
+
+My efisys partition is currently mounted at /boot/efi (this is the
+standard efisys mount point fedora/redhat uses - some systems may use
+/efi ) , this is the grub-install command I used (x86_64-efi)
+
+sudo grub-install --boot-directory=/boot/efi
+--bootloader-id=grub2_install --no-floppy --recheck --debug /dev/sda
+
+This command setup the grub efi along with the modules at
+/boot/efi/grub2_install/ instead of the expected
+/boot/efi/efi/grub2_install/
+
+using --boot-directory=/boot/efi/efi setup grub2 at
+/boot/efi/efi/grub2_install/ correctly.
+
+Using --root-directory=/boot/efi also setup grub2 at
+/boot/efi/efi/grub2_install/. So to directly pass the efisys part
+mount point what should I use --root-directory or --boot-directory.
+
+Also why is it compulsory to provide a install_device at the end of
+grub-install command, in case of efi systems it is meaningless. There
+was no need for passing /dev/sda or /dev/sdb etc to the old
+grub-install command for efi that is present in the mainline.
+
+Regards.
+
+Keshav
 
