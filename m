@@ -1,57 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OvF7N-00080d-9i
-	for mharc-grub-devel@gnu.org; Mon, 13 Sep 2010 15:55:09 -0400
-Received: from [140.186.70.92] (port=34694 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OvF7K-0007zm-Qt
-	for grub-devel@gnu.org; Mon, 13 Sep 2010 15:55:08 -0400
+	id 1OvRp4-0006JD-Bt
+	for mharc-grub-devel@gnu.org; Tue, 14 Sep 2010 05:29:06 -0400
+Received: from [140.186.70.92] (port=51004 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OvRp0-0006IU-Jd
+	for grub-devel@gnu.org; Tue, 14 Sep 2010 05:29:03 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1OvF7J-0003fO-H2
-	for grub-devel@gnu.org; Mon, 13 Sep 2010 15:55:06 -0400
-Received: from mail-fx0-f41.google.com ([209.85.161.41]:58371)
+	(envelope-from <cjwatson@ubuntu.com>) id 1OvRoy-0003Jc-P9
+	for grub-devel@gnu.org; Tue, 14 Sep 2010 05:29:02 -0400
+Received: from smarthost02.mail.zen.net.uk ([212.23.3.141]:53268)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1OvF7J-0003fC-7s
-	for grub-devel@gnu.org; Mon, 13 Sep 2010 15:55:05 -0400
-Received: by fxm3 with SMTP id 3so3966124fxm.0
-	for <grub-devel@gnu.org>; Mon, 13 Sep 2010 12:55:03 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:x-enigmail-version:content-type;
-	bh=glp1f5rMBaJDiMNAGnfY/Zh1BTUyMWZwmfF4Qi/OuHA=;
-	b=DLq4W0eX+j88C8yMYe78DFnzmrALCZbs+hGlD070tdsZ0xBPkZJWVMzj1oi9u+f+lf
-	ZjkJQaLlwVFYGgSwHH0p0LNBoHrVtIaxRZU/ot0AS3UiYdIsOmlNPWcAiXeGe56x9L+X
-	HAP/SDUCVG6bExJOypcyBnbDw6bBfX3Jqzrgg=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=inkWEOckdGllPXbLQqrttXazWFK/x9/Oeffdp266dm0wRrU1n3LGHFXFoMr22G9qEV
-	X9/tVT0u33Klr+NmtjK96+Zm8HBWSRIWhXV+cEu89ybtbz2yL762fMBhAEl83zxxC5dW
-	vtsKMf/ndsPiITFMBGyMJW+jdrUAIQf34S9O4=
-Received: by 10.223.116.200 with SMTP id n8mr1224179faq.18.1284407703889;
-	Mon, 13 Sep 2010 12:55:03 -0700 (PDT)
-Received: from debian.bg45.phnet (235-174.62-81.cust.bluewin.ch
-	[81.62.174.235])
-	by mx.google.com with ESMTPS id s20sm3059287faa.28.2010.09.13.12.55.01
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Mon, 13 Sep 2010 12:55:02 -0700 (PDT)
-Message-ID: <4C8E818D.4040103@gmail.com>
-Date: Mon, 13 Sep 2010 21:54:53 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.1.11) Gecko/20100805 Icedove/3.0.6
+	(envelope-from <cjwatson@ubuntu.com>) id 1OvRoy-0003JU-GX
+	for grub-devel@gnu.org; Tue, 14 Sep 2010 05:29:00 -0400
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost02.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1OvRox-0002Xj-6L
+	for grub-devel@gnu.org; Tue, 14 Sep 2010 09:28:59 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) for grub-devel@gnu.org
+	id 1OvRow-0004Ac-00; Tue, 14 Sep 2010 10:28:58 +0100
+Date: Tue, 14 Sep 2010 10:28:58 +0100
+From: Colin Watson <cjwatson@ubuntu.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Message-ID: <20100914092858.GH21862@riva.ucam.org>
+References: <20100913140602.12949.42630.stgit@colinux.localdomain>
 MIME-Version: 1.0
-To: grub-devel@gnu.org, Doug Nazar <nazard.michi@gmail.com>
-References: <4C4E2FC5.10607@gmail.com>	<20100727152625.GX2632@caffeine.csclub.uwaterloo.ca>
-	<4C4FEF8C.5060200@gmail.com>
-In-Reply-To: <4C4FEF8C.5060200@gmail.com>
-X-Enigmail-Version: 1.0.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enigB5560639B7C8EB2BE12A2BF7"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Cc: 
-Subject: Re: Big Endian fix patch
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20100913140602.12949.42630.stgit@colinux.localdomain>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost02-IP: [82.69.40.219]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] grub-setup.c: Use argp instead of getopt.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -64,101 +43,128 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 13 Sep 2010 19:55:08 -0000
+X-List-Received-Date: Tue, 14 Sep 2010 09:29:04 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigB5560639B7C8EB2BE12A2BF7
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+On Mon, Sep 13, 2010 at 04:06:02PM +0200, Yves Blusseau wrote:
+>  util/i386/pc/grub-setup.c |  315 ++++++++++++++++++++++++---------------------
 
-On 07/28/2010 10:51 AM, Doug Nazar wrote:
->  On 2010-07-27 11:26 AM, Lennart Sorensen wrote:
->> On Mon, Jul 26, 2010 at 09:00:53PM -0400, Doug Nazar wrote:
->>
->>> I'll run it through the grinder in a bit.
->> So with my patch I am booting of the md raid1 very successfully (other=
+Unless and until they're unified, please keep
+util/sparc64/ieee1275/grub-setup.c in sync with this as best you can.
 
->> than manually having to fix grub-mkimage run since grub-install doesn'=
-t
->> understand the machine yet.  I am working on fixing that now.)
->
-> Ok, finally made some progress. Ran into several issues, some of them
-> obviously QEMU/OpenBios that I'm not sure if GRUB should work around.
-> With your patch the raid mostly worked, small problem with too many
-> devices because OpenBios creates several aliases for some devices.
-> Also I think you missed the endianess when setting the level.
->
-> This patch includes the following:
->
-> - Fix the ofdisk_hash system. We weren't making a copy of the devpath
-> so never found the cached item again.
-> - Extend the ofdisk_hash to cache the disk size
-> - Scan for a disk size using seek (probably want to set a different
-> start size). Required for metadata 1.0 arrays
-> - Optimize checking of raid level
-> - If we find a duplicate disk (claims to be same index in the array),
-> skip it or else level 0 arrays wont be found
-> - QEMU/OpenBios doesn't seem to like if the prev & name parameters of
-> ieee1275_next_property are the same pointer which caused no devices to
-> be found
->
-I merged ofdisk branch so I believe most of these fixes aren't necessary
-anymore except determining the disk size. Some firmwares seem to react
-badly to size scanning (like my Netra X-1 does). How long does it take
-on your system? Perhaps we should introduce a separate function
--get_disk_size_really_need_it on disk device which is used for the case
-like this when total_sectors is set to UNKNOWN but it's needed for
-something more substantial then reporting to user or sanity checks.
-Could you adjust your patch accordingly?
-> The issues that I came across which are in QEMU/OpenBios:
->
-> - The rows are misreported. screen-#rows is set to 75 when in fact
-> there are only 60 rows. Worked around using -prom-env parameter
-> - Aliases don't take into account the index (i.e. disk@1). I ended up
-> with
->     disk /pci/pci-ata/ata-1/disk
->     hd /pci/pci-ata/ata-1/disk
->     ide0 /pci/pci-ata/ata-1/disk
->     ide1 /pci/mac-io/ata-3/disk
->     ide2 /pci/mac-io/ata-3/disk
->
-> when ide1 should be disk@0 and ide2 should be disk@1
-> - boot command hangs when passed wrong disk or used from boot-command.
-> Worked around by using load & go
->
-> Things do work, and fixing QEMU/OpenBios is a bit further down the
-> rabbit hole than I want to go. ;-)
->
-> Thanks,
-> Doug
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->  =20
+> -static struct option options[] =
+> -  {
+> -    {"boot-image", required_argument, 0, 'b'},
+> -    {"core-image", required_argument, 0, 'c'},
+> -    {"directory", required_argument, 0, 'd'},
+> -    {"device-map", required_argument, 0, 'm'},
+> -    {"root-device", required_argument, 0, 'r'},
+> -    {"force", no_argument, 0, 'f'},
+> -    {"skip-fs-probe", no_argument, 0, 's'},
+> -    {"help", no_argument, 0, 'h'},
+> -    {"version", no_argument, 0, 'V'},
+> -    {"verbose", no_argument, 0, 'v'},
+> -    {0, 0, 0, 0}
+> -  };
+> -
+> +/* Print the version information.  */
+>  static void
+> -usage (int status)
+> +print_version (FILE *stream, struct argp_state *state)
+>  {
+> -  if (status)
+> -    fprintf (stderr, _("Try `%s --help' for more information.\n"), program_name);
+> -  else
+> -    printf (_("\
+> -Usage: %s [OPTION]... DEVICE\n\
+> -\n\
+> +  fprintf (stream, "%s (%s) %s\n", program_name, PACKAGE_NAME, PACKAGE_VERSION);
+> +}
+> +void (*argp_program_version_hook) (FILE *, struct argp_state *) = print_version;
+> +
+> +const char *argp_program_bug_address = "<"PACKAGE_BUGREPORT">";
+> +
+> +static struct argp_option options[] = {
+> +  {"boot-image",  'b', N_("FILE"), 0,
+> +   N_("Use FILE as the boot image [default=")DEFAULT_BOOT_FILE"]", 0},
 
+I don't think this translates well.  What if some language wants the
+translation to be of the form:
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+  Use FILE [default=blah] as the boot image
 
+The rule of thumb is that you should not split up translatable strings
+into any units smaller than sentences.  Instead, you should write this
+as N_("Use FILE as the boot image [default=%s]"), write a function that
+looks a bit like this:
 
+  static char *
+  help_filter (int key, const char *text, void *input __attribute__ ((unused)))
+  {
+    switch (key)
+      {
+        case 'b':
+          return xasprintf (text, DEFAULT_BOOT_FILE);
+        ...
+        default:
+          return (char *) text;
+      }
+  }
 
---------------enigB5560639B7C8EB2BE12A2BF7
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+... and add that function as the sixth element in your 'struct argp'.
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+> +struct arguments
+> +{
+> +  char *boot_file;  /* --boot-file     */
+> +  char *core_file;  /* --core-file     */
+> +  char *dir;        /* --directory     */
+> +  char *dev_map;    /* --device-map    */
+> +  char *root_dev;   /* --root-device   */
+> +  int  force;       /* --force         */
+> +  int  fs_probe;    /* --skip-fs-probe */
+> +  char *device;     /* DEVICE          */
+> +};
 
-iF4EAREKAAYFAkyOgY0ACgkQNak7dOguQgngWAD6A3eTcaF2QoY7OiaDxLR/p6XU
-Y0+UQ+/H0zUYkUOSkVMBAIC3h0uOCIuc8dyaEs9bDGs/r65imdQxcwAPsZAgwYbq
-=MFWz
------END PGP SIGNATURE-----
+I think this is perhaps overcommented. :-)
 
---------------enigB5560639B7C8EB2BE12A2BF7--
+> +static struct argp argp = {
+> +  options, argp_parser, "DEVICE",
+> +"\n\
+>  Set up images to boot from DEVICE.\n\
+> -DEVICE must be a GRUB device (e.g. `(hd0,1)').\n\
+> -\n\
+> -You should not normally run %s directly.  Use grub-install instead.\n\
+> -\n\
+> -  -b, --boot-image=FILE   use FILE as the boot image [default=%s]\n\
+> -  -c, --core-image=FILE   use FILE as the core image [default=%s]\n\
+> -  -d, --directory=DIR     use GRUB files in the directory DIR [default=%s]\n\
+> -  -m, --device-map=FILE   use FILE as the device map [default=%s]\n\
+> -  -r, --root-device=DEV   use DEV as the root device [default=guessed]\n\
+> -  -f, --force             install even if problems are detected\n\
+> -  -s, --skip-fs-probe     do not probe for filesystems in DEVICE\n\
+> -  -h, --help              display this message and exit\n\
+> -  -V, --version           print version information and exit\n\
+> -  -v, --verbose           print verbose messages\n\
+>  \n\
+> -Report bugs to <%s>.\n\
+> -"),
+> -	    program_name, program_name,
+> -	    DEFAULT_BOOT_FILE, DEFAULT_CORE_FILE, DEFAULT_DIRECTORY,
+> -	    DEFAULT_DEVICE_MAP, PACKAGE_BUGREPORT);
+> +You should not normally run this program directly.  Use grub-install instead.\n\
+> +\v\
+> +DEVICE must be an OS device (e.g. /dev/sda1).",
+> +  NULL, NULL, NULL
+> +};
+
+The strings here should be enclosed in N_() so that they can be
+translated.
+
+> +  /* Parse our arguments */
+> +  argp_parse (&argp, argc, argv, 0, 0, &arguments);
+
+You need to check the return value.  exit (1) would probably be
+appropriate handling.
+
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
