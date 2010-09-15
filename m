@@ -1,58 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Ovl0o-0002LZ-NW
-	for mharc-grub-devel@gnu.org; Wed, 15 Sep 2010 01:58:30 -0400
-Received: from [140.186.70.92] (port=45046 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Ovl0k-0002JW-U1
-	for grub-devel@gnu.org; Wed, 15 Sep 2010 01:58:27 -0400
+	id 1OvlJ0-0002fd-CX
+	for mharc-grub-devel@gnu.org; Wed, 15 Sep 2010 02:17:18 -0400
+Received: from [140.186.70.92] (port=45000 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OvlIw-0002eR-T6
+	for grub-devel@gnu.org; Wed, 15 Sep 2010 02:17:15 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <starous@volny.cz>) id 1Ovl0j-0008Va-Lz
-	for grub-devel@gnu.org; Wed, 15 Sep 2010 01:58:26 -0400
-Received: from smtp-out4.iol.cz ([194.228.2.92]:48105)
+	(envelope-from <idv1985@mail.ru>) id 1OvlIv-0002z3-R5
+	for grub-devel@gnu.org; Wed, 15 Sep 2010 02:17:14 -0400
+Received: from f189.mail.ru ([217.69.128.136]:38429)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <starous@volny.cz>) id 1Ovl0j-0008V8-Fv
-	for grub-devel@gnu.org; Wed, 15 Sep 2010 01:58:25 -0400
-Received: from antivir6.iol.cz (unknown [192.168.30.215])
-	by smtp-out4.iol.cz (Postfix) with ESMTP id 5A72DCE4020
-	for <grub-devel@gnu.org>; Wed, 15 Sep 2010 05:58:24 +0000 (UTC)
-Received: from localhost (antivir6.iol.cz [127.0.0.1])
-	by antivir6.iol.cz (Postfix) with ESMTP id 47827720057
-	for <grub-devel@gnu.org>; Wed, 15 Sep 2010 07:58:24 +0200 (CEST)
-X-Virus-Scanned: amavisd-new at iol.cz
-Received: from antivir6.iol.cz ([127.0.0.1])
-	by localhost (antivir6.iol.cz [127.0.0.1]) (amavisd-new, port 10224)
-	with LMTP id 95o5xmE8Xp+w for <grub-devel@gnu.org>;
-	Wed, 15 Sep 2010 07:58:24 +0200 (CEST)
-Received: from port7.iol.cz (unknown [192.168.30.97])
-	by antivir6.iol.cz (Postfix) with ESMTP id 25A64720055
-	for <grub-devel@gnu.org>; Wed, 15 Sep 2010 07:58:24 +0200 (CEST)
-X-SBRS: None
-X-SBRS-none: None
-X-RECVLIST: MTA-OUT-IOL
-X-IronPort-Anti-Spam-Filtered: true
-X-IronPort-Anti-Spam-Result: As4HAAr9j0xVRnXk/2dsb2JhbAAHhBXib4VBBA
-Received: from 228.117.broadband3.iol.cz (HELO [192.168.6.160])
-	([85.70.117.228])
-	by port7.iol.cz with ESMTP; 15 Sep 2010 07:58:24 +0200
-From: =?UTF-8?Q?Ale=C5=A1?= Nesrsta <starous@volny.cz>
+	(envelope-from <idv1985@mail.ru>) id 1OvlIv-0002yn-FN
+	for grub-devel@gnu.org; Wed, 15 Sep 2010 02:17:13 -0400
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mail.ru;
+	s=mail; 
+	h=Message-Id:Content-Transfer-Encoding:Content-Type:Reply-To:In-Reply-To:References:Date:Mime-Version:Subject:To:From;
+	bh=l4vP6n6RAhyYw0JAds/saIb+5KAB59eXT+6/Idx5MpY=; 
+	b=lAF3+BOPnQbdas6ANecqrcEWJ5bX2w/gPF1iUTnxc338edp+VCE65dOtIyaVf7quUCHqK4w+sY72ssXwQfOUGcdwLe0ExG3b7IyUXA929O0OBJmDB/LMHMdniA58PBeh;
+Received: from mail by f189.mail.ru with local id 1OvlIs-0003Qz-00
+	for grub-devel@gnu.org; Wed, 15 Sep 2010 10:17:10 +0400
+Received: from [109.188.35.199] by win.mail.ru with HTTP;
+	Wed, 15 Sep 2010 10:17:10 +0400
+From: =?koi8-r?Q?=E4=CD=C9=D4=D2=C9=CA_=E9=CC=D8=C9=CE?= <idv1985@mail.ru>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-In-Reply-To: <1284401606.5929.3.camel@pracovna>
-References: <4C7519E8.90907@gmail.com> <20100826230527.GA26246@pina.cat>
-	<4C76F58D.6020304@gmail.com> <1282995082.14285.4.camel@pracovna>
-	<4C7AF2BB.2040606@gmail.com>  <4C7AF7E1.7020204@gmail.com>
-	<1283551348.27688.89.camel@pracovna>
-	<1283621655.4824.25.camel@pracovna>
-	<1284312512.5714.83.camel@pracovna>
-	<1284378479.13334.53.camel@pracovna>
-	<1284401606.5929.3.camel@pracovna>
-Content-Type: text/plain
-Date: Wed, 15 Sep 2010 07:58:22 +0200
-Message-Id: <1284530302.6578.25.camel@pracovna>
 Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6, seldom 2.4 (older,
-	4)
-Subject: Question: USB serial - device driver debugging
+X-Mailer: mPOP Web-Mail 2.19
+X-Originating-IP: [109.188.35.199]
+Date: Wed, 15 Sep 2010 10:17:10 +0400
+References: <20100914221507.5af5666a@gmail.com>
+In-Reply-To: <20100914221507.5af5666a@gmail.com>
+Content-Type: text/plain; charset=koi8-r
+Content-Transfer-Encoding: 8bit
+Message-Id: <E1OvlIs-0003Qz-00.idv1985-mail-ru@f189.mail.ru>
+X-Spam: Not detected
+X-Mras: Ok
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: grub-install on unmounted partitions
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -65,29 +48,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 15 Sep 2010 05:58:28 -0000
+X-List-Received-Date: Wed, 15 Sep 2010 06:17:16 -0000
 
-Hi,
+If you are talking about grub2 (not legacy)
 
-it seems there are some problems in USB serial driver PL2303 and I want
-to debug it.
+Yes, usually disk must be mounted because grub-install copies grub files to --root-directory
+for example grub-install --root-directory=/mnt /dev/sdb will copy grub files to /mnt/boot/grub and install grub to /dev/sdb (if /dev/sdb1 is mounted on /mnt)
 
-I need to send and receive some data to see what happened, i.e. I need
-to enable remote debug via classic serial interface by e.g.
-"serial;terminal_output console serial;debug=xxx" and then do something
-like "cat some_file > serial_usb0" and "cat serial_usb0 > some file" to
-send and receive some data. But redirection is not supported in GRUB...
+You can also not use grub-install and use grub-mkimage to create core.img and then use grub-setup to write boot sector and then manually copy files to prefix dir.
 
-I cannot use additional terminal redirection like "terminal_output
-console serial serial_usb0" to send something into serial_usb0 - it
-makes recursive hang/crash when debug output is enabled.
+If you are talking abount grub-legacy, then i never used grub-install and manualy copied files and:
+grub> root (hd0,1)
+grub> setup (hd0)
+grub> quit
 
-Is there some way how to send/receive data to/from such device from GRUB
-command line?
-Or do I need to prepare my own testing program as command module?
-
-Regards
-Ales
-
-
+I assume you can do this (and grub-install) on mounted partition too.
 
