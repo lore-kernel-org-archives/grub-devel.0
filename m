@@ -1,50 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Ovggq-0003KD-OY
-	for mharc-grub-devel@gnu.org; Tue, 14 Sep 2010 21:21:36 -0400
-Received: from [140.186.70.92] (port=40147 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Ovggn-0003J8-M4
-	for grub-devel@gnu.org; Tue, 14 Sep 2010 21:21:34 -0400
+	id 1Ovk7Z-0005pa-VO
+	for mharc-grub-devel@gnu.org; Wed, 15 Sep 2010 01:01:25 -0400
+Received: from [140.186.70.92] (port=60283 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Ovk7V-0005nn-3N
+	for grub-devel@gnu.org; Wed, 15 Sep 2010 01:01:22 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <teresaejunior@gmail.com>) id 1Ovggm-0002Gb-6H
-	for grub-devel@gnu.org; Tue, 14 Sep 2010 21:21:33 -0400
-Received: from mail-gx0-f169.google.com ([209.85.161.169]:45952)
+	(envelope-from <cjwatson@ubuntu.com>) id 1Ovk7T-0001u3-BE
+	for grub-devel@gnu.org; Wed, 15 Sep 2010 01:01:20 -0400
+Received: from smarthost01.mail.zen.net.uk ([212.23.3.140]:35944)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <teresaejunior@gmail.com>) id 1Ovggm-0002GX-3S
-	for grub-devel@gnu.org; Tue, 14 Sep 2010 21:21:32 -0400
-Received: by gxk9 with SMTP id 9so3486680gxk.0
-	for <grub-devel@gnu.org>; Tue, 14 Sep 2010 18:21:31 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:date:from:to:subject
-	:message-id:in-reply-to:references:x-mailer:mime-version
-	:content-type:content-transfer-encoding;
-	bh=nlGw3pvVAFzRqjXR/BNckvMbSucs8vSGxgviG30Yfsk=;
-	b=BixKEzEO0F9QtB9WixNQAWgT5BxoZeFI7SjMzTO4bhACTgrL7QuQdbcD96Gu3nEwWV
-	Aox+cQqdTtNuIRMQNM/g/8n/vpwOFLxQGAa52QY8qsDfyQmhVpInuvRHgl/diVIgvury
-	mu1Ipsbm1a3rm4hG+RHaUnB0oG6DFsH8CXRMA=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=date:from:to:subject:message-id:in-reply-to:references:x-mailer
-	:mime-version:content-type:content-transfer-encoding;
-	b=s5sucBlrfd9XIA7x3DBS0xYHNVDEIQtSgiXQO/fe0/c7wEP6wc/YA4qQDlcy7SLzo7
-	b6gSjVzEL6UDMmcQM0/ccXPedyFg8AY/f8q78uwwUPCJ9Xoqq/4KFWag9w9qwTUsWgL1
-	h9p8QlBdAATiInO5H+Yi0k6u94T0CIkvpWxYg=
-Received: by 10.100.121.11 with SMTP id t11mr960077anc.48.1284513690007;
-	Tue, 14 Sep 2010 18:21:30 -0700 (PDT)
-Received: from localhost ([189.64.76.52])
-	by mx.google.com with ESMTPS id i30sm1148342anh.29.2010.09.14.18.21.23
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Tue, 14 Sep 2010 18:21:29 -0700 (PDT)
-Date: Tue, 14 Sep 2010 22:21:46 -0300
-From: Teresa e Junior <teresaejunior@gmail.com>
-To: grub-devel@gnu.org
-Message-ID: <20100914222146.550df6d5@gmail.com>
-In-Reply-To: <372200.7833.qm@web24108.mail.ird.yahoo.com>
-References: <372200.7833.qm@web24108.mail.ird.yahoo.com>
-X-Mailer: Claws Mail 3.7.6 (GTK+ 2.20.1; i486-pc-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: LiveCD bootloader
+	(envelope-from <cjwatson@ubuntu.com>) id 1Ovk7T-0001tv-4r
+	for grub-devel@gnu.org; Wed, 15 Sep 2010 01:01:19 -0400
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost01.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1Ovk7P-0004Oo-Gu
+	for grub-devel@gnu.org; Wed, 15 Sep 2010 05:01:17 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) for grub-devel@gnu.org
+	id 1Ovk7H-00064p-00; Wed, 15 Sep 2010 06:01:07 +0100
+Date: Wed, 15 Sep 2010 06:01:06 +0100
+From: Colin Watson <cjwatson@ubuntu.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Message-ID: <20100915050106.GJ21862@riva.ucam.org>
+References: <20100914221507.5af5666a@gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20100914221507.5af5666a@gmail.com>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost01-IP: [82.69.40.219]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: grub-install on unmounted partitions
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -57,38 +43,15 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 15 Sep 2010 01:21:35 -0000
+X-List-Received-Date: Wed, 15 Sep 2010 05:01:22 -0000
 
-On Thu, 9 Sep 2010 10:34:22 +0000 (GMT)
-Tom Davies <tomdavies04@yahoo.co.uk> wrote:
+On Tue, Sep 14, 2010 at 10:15:07PM -0300, Teresa e Junior wrote:
+> grub-install man page doesn't mention whether the device needs to be
+> mounted or not. Any ideas?
 
-> Hi :)
+With EFI firmware, it does, but otherwise (including in the common case
+of PC BIOS systems) it doesn't matter.
 
-Hi, Sorry for taking so long to answer!
-
-> Are we talking about a bootloader that can be used inside a
-> customised Cd?
-
-We were talking about the bootloader that calls the live system, like
-the one for choosing a Language in Ubuntu LiveCDs.
-
-> Could grub2 be installed to hard-drive and dynamically
-> include a menu item for LiveCd if it found an Ubuntu or other distros
-> CD in the cd/dvd-drive?  I am not sure the complexity would be worth
-> it?
-
-I think loading a CD if found is a BIOS duty.
-
-> If it could be done in some simple way then could it also boot
-> iso files found in a specific location?  Again i am more curious
-> about people's thoughts rather than thinking we really need this
-> level of functionality.
-> 
-> Regards from
-> Tom :)
-
-This is already possible, see http://mgerards.net/blog/?p=16
-
-See you!
-Teresa e Junior
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
