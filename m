@@ -1,40 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OwBpf-0000rW-CX
-	for mharc-grub-devel@gnu.org; Thu, 16 Sep 2010 06:36:47 -0400
-Received: from [140.186.70.92] (port=44280 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OwBpc-0000qG-CY
-	for grub-devel@gnu.org; Thu, 16 Sep 2010 06:36:45 -0400
+	id 1OwCUP-0004uJ-IM
+	for mharc-grub-devel@gnu.org; Thu, 16 Sep 2010 07:18:53 -0400
+Received: from [140.186.70.92] (port=58876 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OwCUN-0004t1-2d
+	for grub-devel@gnu.org; Thu, 16 Sep 2010 07:18:52 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <cjwatson@ubuntu.com>) id 1OwBpa-0005Ga-GP
-	for grub-devel@gnu.org; Thu, 16 Sep 2010 06:36:44 -0400
-Received: from smarthost02.mail.zen.net.uk ([212.23.3.141]:56428)
-	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <cjwatson@ubuntu.com>) id 1OwBpa-0005GA-7x
-	for grub-devel@gnu.org; Thu, 16 Sep 2010 06:36:42 -0400
-Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost02.mail.zen.net.uk with esmtp (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>)
-	id 1OwBpY-00009A-7w; Thu, 16 Sep 2010 10:36:40 +0000
-Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
-	(Debian)) id 1OwBpX-0000WN-00; Thu, 16 Sep 2010 11:36:39 +0100
-Date: Thu, 16 Sep 2010 11:36:39 +0100
-From: Colin Watson <cjwatson@ubuntu.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20100916103639.GS21862@riva.ucam.org>
-References: <AANLkTimuEVXO54WIN0jcJdaMgteiUA6F-TqGB4IrZqor@mail.gmail.com>
-	<4C45A606.8010201@gmail.com>
-	<AANLkTilOKTx97NNN5zbFG-1nxQ_-ZqRkDKSQYbJAvBIa@mail.gmail.com>
-	<AANLkTikGpT+cAT-=W2qRt6sWL3GzY-xErbN9WW2-JgKc@mail.gmail.com>
-	<AANLkTikewoy4VxRzftjc_j8ytDd2GpRs5LjuBt6cJBmi@mail.gmail.com>
+	(envelope-from <tomdavies04@yahoo.co.uk>) id 1OwCUM-0003Yo-3q
+	for grub-devel@gnu.org; Thu, 16 Sep 2010 07:18:51 -0400
+Received: from web24101.mail.ird.yahoo.com ([87.248.114.165]:40389)
+	by eggs.gnu.org with smtp (Exim 4.69)
+	(envelope-from <tomdavies04@yahoo.co.uk>) id 1OwCUL-0003YM-Ra
+	for grub-devel@gnu.org; Thu, 16 Sep 2010 07:18:50 -0400
+Received: (qmail 81245 invoked by uid 60001); 16 Sep 2010 11:18:46 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.co.uk; s=s1024;
+	t=1284635926; bh=e+H021WhgcB35D7WRpSTCPVkqFpKm/NC10Xh+9Y+CIE=;
+	h=Message-ID:X-YMail-OSG:Received:X-Mailer:Date:From:Subject:To:MIME-Version:Content-Type;
+	b=vBhQRMcke6OQjZ5rs9gNZ3VApdc+Kbdiyxd32uoT3jL6ouawDUTecDi4PaGotZoPe7hh3Gql9M02o9751NfeCCx8HiULEqx/0nlEbxTlaFC3zVGfJk+oNnid5CgNOZ3hjtfbUsBC9VjhcjuHXimWaRdKnqAX+FkZSOrCDJ+EHuw=
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.co.uk;
+	h=Message-ID:X-YMail-OSG:Received:X-Mailer:Date:From:Subject:To:MIME-Version:Content-Type;
+	b=xtezsWqUfgCxFJhdNgV6M8m9xlQLcFWL3f6gN42qxd/s+xg4XE3iqh4WgPRH6HcAgiO74CmOvLiUTWJwmnUwDJjmza4TvOTqHVN7W86aSYjBpbS7PFb/+OteWz2v6lZIjGLOEhbr6jnVx5vfLHLQ4Q4g7e5bbSSNDdaZedt3W6o=;
+Message-ID: <32893.81210.qm@web24101.mail.ird.yahoo.com>
+X-YMail-OSG: fr0BfI8VM1mpF1.e5FJHq_Udh7CpJF9BHLoDGUvu279pEeF
+	JNKzQ9lrCohZ3p4gyLL3O5QUF3xDAX5eXSUeS5XugO40P1y.5WmHEBL..RUB
+	xb8fHmTiPWNX_d37F7DWG8aGqpc2khaZ5wioEwa.TVPS_w89K6QQTwuGX_dq
+	eEtDGyJcpCSKKCxPqJZImOZvZ9OUUapj_G6Xgru5qMlb4Z5JjPGhE_lKfaB1
+	cDd5j.0R6QzOT1uc2iND.BQW8zkWqya2wl3YwSs3DJPla0446jjpfTPrnljp 9
+Received: from [81.102.141.90] by web24101.mail.ird.yahoo.com via HTTP;
+	Thu, 16 Sep 2010 11:18:45 GMT
+X-Mailer: YahooMailRC/470 YahooMailWebService/0.8.105.279950
+Date: Thu, 16 Sep 2010 11:18:45 +0000 (GMT)
+From: Tom Davies <tomdavies04@yahoo.co.uk>
+To: grub-devel@gnu.org
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <AANLkTikewoy4VxRzftjc_j8ytDd2GpRs5LjuBt6cJBmi@mail.gmail.com>
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Originating-Smarthost02-IP: [82.69.40.219]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-Cc: phcoder@gmail.com
-Subject: Re: [PATCH] Software RAID (fakeraid) support for Linux device mapper
+Content-Type: multipart/alternative; boundary="0-1796919306-1284635925=:81210"
+X-detected-operating-system: by eggs.gnu.org: FreeBSD 6.x (1)
+Subject: Re: 3. Re: LiveCD bootloader
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,68 +47,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 16 Sep 2010 10:36:45 -0000
+X-List-Received-Date: Thu, 16 Sep 2010 11:18:52 -0000
 
-On Thu, Aug 05, 2010 at 10:34:48AM +0200, Raphael Bossek wrote:
-> here an update of my patch which apply clean with Colin's Debian
-> 1.98+20100804 release.
-> Coments are welcome in hope my modification will be applied upstream
-> because I've to do this for my confing each time Colin release a new
-> version of grub2 for Debian ;-)
+--0-1796919306-1284635925=:81210
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-I can't work out how this actually fixes anything for you, to be honest.
+Hi :)=0A=0AI think if this is going to be a lot of work or would significan=
+tly increase =0Acomplexity or even worse increase boot-time then the idea s=
+hould be =0Adropped/shelved/ignored.  If it was a simple copy&paste & quick=
+ edit then it =0Amight be worth pursuing but it looks like the link i was g=
+iven does the job i =0Awanted without having to touch Grub so i think we ha=
+ve to decide to avoid =0Aworking on this now?  Thanks for considering it th=
+o! :)=0AMany regards from=0ATom :)=0A=0A=0A=0A      
+--0-1796919306-1284635925=:81210
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-> diff -r 1de1becf5f1b kern/emu/getroot.c
-> --- a/kern/emu/getroot.c	Thu Aug 05 10:27:19 2010 +0200
-> +++ b/kern/emu/getroot.c	Thu Aug 05 10:29:04 2010 +0200
-> @@ -147,9 +147,6 @@
->        free (ret);
->        ret = NULL;
-> 
-> -      if (major != 0)
-> -	continue; /* not a virtual device */
-> -
->        sep = strstr (buf + count, " - ");
->        if (!sep)
->  	continue;
-> @@ -164,6 +161,9 @@
->        if (!S_ISBLK (st.st_mode))
->  	continue; /* not a block device */
-> 
-> +      if (major != 0 && ! device_is_mapped (device))
-> +	continue; /* not a virtual device */
-> +
->        ret = strdup (device);
->      }
-> 
-
-This is in the function find_root_device_from_mountinfo, which is only
-supposed to be used for btrfs.  The restriction to virtual devices is
-deliberate, because it's hard to find anything else for btrfs.  Allowing
-mapped devices as well is a significant change in behaviour, and I would
-rather not do this.  Mapped devices should be handled using
-find_root_device, not find_root_device_from_mountinfo.  If
-find_root_device isn't working, please fix that instead.
-
->  #ifdef HAVE_DEVICE_MAPPER
->        /* If this is a DM-RAID device.  */
-> -      if ((strncmp ("mapper/", p, 7) == 0))
-> +      if (device_is_mapped (path))
->  	{
->  	  static struct dm_tree *tree = NULL;
->  	  uint32_t maj, min;
-
-I don't know if I'd call this wrong as such, but the rest of this
-sequence of conditionals operates on filenames so it seems rather out of
-style.  I'd prefer to stick to the previous version.
-
-Please include ChangeLog entries with your patches in future so that we
-have an explanation of what they're trying to fix.  I think this one
-should be done differently, though.
-
-(There are a couple of other DM-RAID-related patches floating around
-too.)
-
--- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+<html><head><style type=3D"text/css"><!-- DIV {margin:0px;} --></style></he=
+ad><body><div style=3D"font-family:times new roman,new york,times,serif;fon=
+t-size:12pt">Hi :)<br><br>I think if this is going to be a lot of work or w=
+ould significantly increase complexity or even worse increase boot-time the=
+n the idea should be dropped/shelved/ignored.&nbsp; If it was a simple copy=
+&amp;paste &amp; quick edit then it might be worth pursuing but it looks li=
+ke the link i was given does the job i wanted without having to touch Grub =
+so i think we have to decide to avoid working on this now?&nbsp; Thanks for=
+ considering it tho! :)<br>Many regards from<br>Tom :)<br></div><br>=0A=0A=
+=0A=0A      </body></html>
+--0-1796919306-1284635925=:81210--
 
