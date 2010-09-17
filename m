@@ -1,36 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OwYV0-000314-6M
-	for mharc-grub-devel@gnu.org; Fri, 17 Sep 2010 06:48:58 -0400
-Received: from [140.186.70.92] (port=53075 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OwYUw-0002zm-RZ
-	for grub-devel@gnu.org; Fri, 17 Sep 2010 06:48:56 -0400
+	id 1OwggA-0001By-75
+	for mharc-grub-devel@gnu.org; Fri, 17 Sep 2010 15:33:02 -0400
+Received: from [140.186.70.92] (port=37692 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Owgg6-00015f-3t
+	for grub-devel@gnu.org; Fri, 17 Sep 2010 15:32:59 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <cjwatson@ubuntu.com>) id 1OwYUv-0004Ct-Do
-	for grub-devel@gnu.org; Fri, 17 Sep 2010 06:48:54 -0400
-Received: from smarthost02.mail.zen.net.uk ([212.23.3.141]:58796)
+	(envelope-from <mrabran@linux.vnet.ibm.com>) id 1OwgRE-0007Vd-6g
+	for grub-devel@gnu.org; Fri, 17 Sep 2010 15:17:37 -0400
+Received: from e24smtp02.br.ibm.com ([32.104.18.86]:45745)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <cjwatson@ubuntu.com>) id 1OwYUv-0004CZ-57
-	for grub-devel@gnu.org; Fri, 17 Sep 2010 06:48:53 -0400
-Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost02.mail.zen.net.uk with esmtp (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>)
-	id 1OwYUs-0004Ct-3r; Fri, 17 Sep 2010 10:48:50 +0000
-Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
-	(Debian)) id 1OwYUr-0007r2-00; Fri, 17 Sep 2010 11:48:49 +0100
-Date: Fri, 17 Sep 2010 11:48:49 +0100
-From: Colin Watson <cjwatson@ubuntu.com>
-To: Modestas Vainius <modestas@vainius.eu>, 594221@bugs.debian.org
-Message-ID: <20100917104849.GL12396@riva.ucam.org>
-References: <201008241930.08941.modestas@vainius.eu>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <201008241930.08941.modestas@vainius.eu>
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Originating-Smarthost02-IP: [82.69.40.219]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-Cc: grub-devel@gnu.org
-Subject: Re: Bug#594221: Broken DMRAID support in grub-probe
+	(envelope-from <mrabran@linux.vnet.ibm.com>) id 1OwgRD-0007Uo-NH
+	for grub-devel@gnu.org; Fri, 17 Sep 2010 15:17:36 -0400
+Received: from mailhub3.br.ibm.com (mailhub3.br.ibm.com [9.18.232.110])
+	by e24smtp02.br.ibm.com (8.14.4/8.13.1) with ESMTP id o8HJKZUb000470
+	for <grub-devel@gnu.org>; Fri, 17 Sep 2010 16:20:35 -0300
+Received: from d24av01.br.ibm.com (d24av01.br.ibm.com [9.8.31.91])
+	by mailhub3.br.ibm.com (8.13.8/8.13.8/NCO v10.0) with ESMTP id
+	o8HJNNX42167022
+	for <grub-devel@gnu.org>; Fri, 17 Sep 2010 16:23:25 -0300
+Received: from d24av01.br.ibm.com (loopback [127.0.0.1])
+	by d24av01.br.ibm.com (8.14.4/8.13.1/NCO v10.0 AVout) with ESMTP id
+	o8HJHGc6018633
+	for <grub-devel@gnu.org>; Fri, 17 Sep 2010 16:17:16 -0300
+Received: from [9.78.138.45] ([9.78.138.45])
+	by d24av01.br.ibm.com (8.14.4/8.13.1/NCO v10.0 AVin) with ESMTP id
+	o8HJHFUM018628
+	for <grub-devel@gnu.org>; Fri, 17 Sep 2010 16:17:16 -0300
+From: Manoel Rebelo Abraches <mrabran@linux.vnet.ibm.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset="UTF-8"
+Date: Fri, 17 Sep 2010 16:17:25 -0300
+Message-ID: <1284751045.4099.9.camel@abranches-laptop>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.28.3 
+Content-Transfer-Encoding: quoted-printable
+X-MIME-Autoconverted: from 8bit to quoted-printable by e24smtp02.br.ibm.com id
+	o8HJKZUb000470
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6, seldom 2.4 (older,
+	4)
+Subject: Build fails in PowerPC
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,95 +51,52 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 17 Sep 2010 10:48:56 -0000
+X-List-Received-Date: Fri, 17 Sep 2010 19:33:00 -0000
 
-On Tue, Aug 24, 2010 at 07:30:01PM +0300, Modestas Vainius wrote:
-> current versions of grub-probe in squeeze and sid have problems with DMRAID
-> partitions.  The problems are demonstrated below. As a result, grub
-> lenny->squeeze upgrade failed leaving my system without a bootloader. While
-> grub-common/lenny had no support for DMRAID at all, it would be a pity to
-> release current grub-common with half working DMRAID support. Therefore, it
-> would be great if the bug was fixed in squeeze. A proposed patch is attached
-> to this mail. Please forward the bug and/or the patch upstream.
+Mainline grub failed to build in PowerPC with the following error:
 
-Thanks for this.  Since I'm an upstream developer ... :-)
+gcc -DHAVE_CONFIG_H -I. -I..  -Wall -W -I./include -DGRUB_UTIL=3D1
+-DGRUB_LIBDIR=3D\"/usr/local/lib/grub\" -DLOCALEDIR=3D
+\"/usr/local/share/locale\"  -DGRUB_MACHINE_IEEE1275=3D1
+-DMACHINE=3DPOWERPC_IEEE1275 -DGRUB_FILE=3D\"grub-core/partmap/gpt.c\" -I.
+-I.. -I. -I.. -I../include -I./include -I../grub-core/gnulib
+-I../grub-core/lib/libgcrypt_wrap    -Wno-undef -Wno-sign-compare
+-Wno-unused -D_GL_UNUSED=3D"__attribute__ ((unused))" -Wno-error
+-Wno-missing-field-initializers   -MT grub-core/partmap/libgrub_a-gpt.o
+-MD -MP -MF grub-core/partmap/.deps-util/libgrub_a-gpt.Tpo -c -o
+grub-core/partmap/libgrub_a-gpt.o `test -f 'grub-core/partmap/gpt.c' ||
+echo '../'`grub-core/partmap/gpt.c
 
-> From: Modestas Vainius <modax@debian.org>
-> Subject: fix DMRAID support in grub-probe
-> Forwarded: no
-> Last-Update: 2010-08-24
-> 
-> /dev/mapper/* are symlinks to /dev/dm-* and
-> convert_system_partition_to_system_disk() checks against fully a canonicalized
-> real path. Therefore, it should look for dm-* when identifying DMRAID devices.
-> Likewise, return the same form (/dev/mapper/* or /dev/dm-$minor) which was
-> asked for in the input. This is needed since strcmp() is typically used by the
-> callers to check if returned device is the same as given.
+../grub-core/partmap/gpt.c:36: error: initializer element is not
+constant
+../grub-core/partmap/gpt.c:36: error: (near initialization for
+=E2=80=98grub_gpt_partition_type_bios_boot.data1=E2=80=99)
+../grub-core/partmap/gpt.c:36: error: braced-group within expression
+allowed only inside a function
+../grub-core/partmap/gpt.c:36: error: braced-group within expression
+allowed only inside a function
+-------------------------------------------------------------------
+That is the code that fails in gpt.c=20
+static const grub_gpt_part_type_t grub_gpt_partition_type_empty =3D
+GRUB_GPT_PARTITION_TYPE_EMPTY;
 
-I disagree with this approach.  In general, we should be treating
-/dev/mapper/* as the canonical name, despite the symlink layout.  For
-one, those device names convey much more information than the terse
-/dev/dm-*; for another, it's consistent with other GNU packages, such as
-GNU Parted:
+GRUB_GPT_PARTITION_TYPE_EMPTY is define in include/grub/gpt_partition.h
+as
 
-  commit c1eb485b9fd8919e18f192d678bc52b0488e6ee0
-  Author: Hans de Goede <hdegoede@redhat.com>
-  Date:   Tue Apr 6 15:57:18 2010 +0200
-  
-      libparted: don't canonicalize /dev/mapper paths
-  
-      Besides fixing the issue displayed by libparted/tests/symlink.c,
-      this has the added advantage that the output of parted p on one of these
-      devices now says:
-      "Disk /dev/mapper/BigVol2-lv_iscsi_disk2: 34.4GB"
-  
-      Which is a lot more user friendly then the output before this patch:
-      "Disk /dev/dm-6: 34.4GB"
-  
-      * libparted/device.c (ped_device_get): Don't canonicalize names
-      that start with "/dev/mapper/".
-      * NEWS (Bug fixes): Mention it.
-      Thanks to Ales Kozumplik for the analysis.
-      Details in <http://bugzilla.redhat.com/577824>.
+#define GRUB_GPT_PARTITION_TYPE_EMPTY \
+  { 0x0, 0x0, 0x0, \
+    { 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0 } \
+  }
+-------------------------------------------------------------------------=
+---
+This code compiles fine in x86, is that a gcc bug? I'm using gcc 4.4.3
 
-I've committed a patch upstream which implements this:
 
-2010-09-17  Colin Watson  <cjwatson@ubuntu.com>
+--=20
+Best Regards,
 
-	Fix DM-RAID probing with recent versions of device-mapper udev
-	rules.
+Manoel Rebelo Abranches
+Software engineer
+IBM - Linux Technology Center - Brazil
 
-	* grub-core/kern/emu/hostdisk.c (read_device_map): Don't
-	canonicalise device paths under /dev/mapper/.
-	(convert_system_partition_to_system_disk): Compare the
-	uncanonicalised path to /dev/mapper/ rather than the canonicalised
-	path, since device nodes under /dev/mapper/ are often symlinks.
-
-> While at it, the patch also fixes a memory pool leak in dm_* related code.
-> devmapper library complains loudly about memory pool leaks.
-[...]
-> -	  static struct dm_tree *tree = NULL;
-> +	  struct dm_tree *tree = NULL;
-
-It's a shame to have to repeatedly reconstruct the dm_tree, but I
-suppose we have little choice if libdevmapper is going to complain
-loudly at us.
-
-I've committed a patch upstream, based on the general idea of your patch
-but I rearranged things so that all the freeing happens on a single exit
-path from the function:
-
-2010-09-17  Colin Watson  <cjwatson@ubuntu.com>
-
-	* grub-core/kern/emu/hostdisk.c
-	(convert_system_partition_to_system_disk): Fix devmapper memory pool
-	leak.
-	Reported and based on patch by: Modestas Vainius.
-
-I'll backport these two patches in my next upload.
-
-Thanks,
-
--- 
-Colin Watson                                       [cjwatson@ubuntu.com]
 
