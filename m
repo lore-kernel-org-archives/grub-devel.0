@@ -1,59 +1,32 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OxIMO-0003qp-Cm
-	for mharc-grub-devel@gnu.org; Sun, 19 Sep 2010 07:47:08 -0400
-Received: from [140.186.70.92] (port=56679 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OxIMH-0003oh-MG
-	for grub-devel@gnu.org; Sun, 19 Sep 2010 07:47:05 -0400
+	id 1OxKMi-0001u9-37
+	for mharc-grub-devel@gnu.org; Sun, 19 Sep 2010 09:55:36 -0400
+Received: from [140.186.70.92] (port=52292 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OxKMe-0001sB-NH
+	for grub-devel@gnu.org; Sun, 19 Sep 2010 09:55:33 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1OxIMC-000095-Ve
-	for grub-devel@gnu.org; Sun, 19 Sep 2010 07:46:58 -0400
-Received: from mail-bw0-f41.google.com ([209.85.214.41]:59514)
+	(envelope-from <blusseau@zetam.org>) id 1OxKMd-0006cV-Ch
+	for grub-devel@gnu.org; Sun, 19 Sep 2010 09:55:32 -0400
+Received: from smtp4-g21.free.fr ([212.27.42.4]:42165)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1OxIMC-00008u-Qz
-	for grub-devel@gnu.org; Sun, 19 Sep 2010 07:46:56 -0400
-Received: by bwz10 with SMTP id 10so5173573bwz.0
-	for <grub-devel@gnu.org>; Sun, 19 Sep 2010 04:46:55 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:x-enigmail-version:content-type;
-	bh=P2iMS76TWeVSBJ7F8iw3HZgjFHzFiwBN2JGQwJeXxMQ=;
-	b=LKrLGwrG8i/2XhNEibqfV22wX57WKe16KsONifBzQzQp6vVaSxFcOd57m/wU5U0U4w
-	ZtDPbaevqHG1JA9VDiVBZGpvkAunT75CRRgspSp1tGDcR3lR/WuiAsoLIIiBS1KpcVpD
-	xBHvoQtzzH2gRg+CrpiAtk1piL0pSXICR58ZA=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=O7w8AkfhCXQWvQkwX56sdl+QlLgYorh8whE+qDj/LuiUyfv3pucw/CQ8aJNfZAlUHh
-	GLswBJUaajdl6Ma0f36xgL8doqVtg4pcr48P4P047cTtS6vyjqtab/3it3BcYWIO0QZf
-	/wxVK//tEAGP3K4C0gwpi5C4K0Rfeg4z8bdrg=
-Received: by 10.204.47.38 with SMTP id l38mr5597311bkf.154.1284896815448;
-	Sun, 19 Sep 2010 04:46:55 -0700 (PDT)
-Received: from debian.bg45.phnet (cx-public-docking-1-074.ethz.ch
-	[129.132.149.74])
-	by mx.google.com with ESMTPS id 24sm5491091bkr.7.2010.09.19.04.46.53
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Sun, 19 Sep 2010 04:46:53 -0700 (PDT)
-Message-ID: <4C95F825.9050603@gmail.com>
-Date: Sun, 19 Sep 2010 13:46:45 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.1.11) Gecko/20100805 Icedove/3.0.6
-MIME-Version: 1.0
+	(envelope-from <blusseau@zetam.org>) id 1OxKMc-0006bZ-LZ
+	for grub-devel@gnu.org; Sun, 19 Sep 2010 09:55:31 -0400
+Received: from yves.private.network (unknown [88.175.100.234])
+	by smtp4-g21.free.fr (Postfix) with ESMTP id D69934C8141
+	for <grub-devel@gnu.org>; Sun, 19 Sep 2010 15:55:23 +0200 (CEST)
+Received: from yves.private.network (localhost [127.0.0.1])
+	by yves.private.network (Postfix) with ESMTP id 91CA090B1AE
+	for <grub-devel@gnu.org>; Sun, 19 Sep 2010 15:55:22 +0200 (CEST)
+Mime-Version: 1.0
+Content-Type: multipart/mixed; boundary=MIMEBOUNDARY
 To: grub-devel@gnu.org
-References: <4C7519E8.90907@gmail.com>
-	<20100826230527.GA26246@pina.cat>	<4C76F58D.6020304@gmail.com>
-	<1282995082.14285.4.camel@pracovna>	<4C7AF2BB.2040606@gmail.com>
-	<4C7AF7E1.7020204@gmail.com>	<1283551348.27688.89.camel@pracovna>	<1283621655.4824.25.camel@pracovna>	<1284312512.5714.83.camel@pracovna>	<1284378479.13334.53.camel@pracovna>	<1284401606.5929.3.camel@pracovna>
-	<1284530296.6578.24.camel@pracovna>
-In-Reply-To: <1284530296.6578.24.camel@pracovna>
-X-Enigmail-Version: 1.0.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enigF8921AA47E35F4B6E1CB2ECB"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] USB serial - missing configuration
+From: Yves Blusseau <blusseau@zetam.org>
+Date: Sun, 19 Sep 2010 15:55:22 +0200
+Message-ID: <20100919135522.94946.55755.stgit@yves.private.network>
+User-Agent: StGit/0.15-97-g9680
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: [PATCH] Keep boot and grub directory names in sync with utils
+ scripts
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -66,53 +39,72 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 19 Sep 2010 11:47:05 -0000
+X-List-Received-Date: Sun, 19 Sep 2010 13:55:33 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigF8921AA47E35F4B6E1CB2ECB
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+This is a MIME message.
 
-On 09/15/2010 07:58 AM, Ale=C5=A1 Nesrsta wrote:
-> Hi,
->
-> I did not find configuration of USB serial device, so I made this small=
+--MIMEBOUNDARY
+Content-Disposition: inline
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 
-> patch.
->
->  =20
-Go ahead for trunk
-> Regards
-> Ales
->  =20
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->  =20
+    * configure.ac: Define GRUB_BOOT_DIR_NAME and GRUB_DIR_NAME macros.
+    * include/grub/emu/misc.h (DEFAULT_DIRECTORY): Use previous macros.
+---
+ configure.ac            |    4 ++++
+ include/grub/emu/misc.h |    5 +++--
+ 2 files changed, 7 insertions(+), 2 deletions(-)
 
+--MIMEBOUNDARY
+Content-Disposition: attachment; filename=define-boot-grub-dir-macros.patch
+MIME-Version: 1.0
+Content-Type: text/plain; name=define-boot-grub-dir-macros.patch;
+	charset="utf-8"
+Content-Transfer-Encoding: 7bit
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+diff --git a/configure.ac b/configure.ac
+index 57df640..00652e5 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -185,9 +185,13 @@ case "$host_os" in
+ esac
+ bootdirname=`echo "$bootdirname" | sed "$program_transform_name"`
+ AC_SUBST(bootdirname)
++AC_DEFINE_UNQUOTED(GRUB_BOOT_DIR_NAME, "$bootdirname",
++    [Default boot directory name]")
+ 
+ grubdirname=`echo "$PACKAGE" | sed "$program_transform_name"`
+ AC_SUBST(grubdirname)
++AC_DEFINE_UNQUOTED(GRUB_DIR_NAME, "$grubdirname",
++    [Default grub directory name])
+ 
+ #
+ # Checks for build programs.
+diff --git a/include/grub/emu/misc.h b/include/grub/emu/misc.h
+index 972bc4e..5dddc1e 100644
+--- a/include/grub/emu/misc.h
++++ b/include/grub/emu/misc.h
+@@ -19,6 +19,7 @@
+ #ifndef GRUB_EMU_MISC_H
+ #define GRUB_EMU_MISC_H 1
+ 
++#include <config.h>
+ #include <grub/symbol.h>
+ #include <grub/types.h>
+ #include <grub/util/libzfs.h>
+@@ -32,9 +33,9 @@
+ 
+ #ifdef __NetBSD__
+ /* NetBSD uses /boot for its boot block.  */
+-# define DEFAULT_DIRECTORY	"/grub"
++# define DEFAULT_DIRECTORY	"/"GRUB_DIR_NAME
+ #else
+-# define DEFAULT_DIRECTORY	"/boot/grub"
++# define DEFAULT_DIRECTORY	"/"GRUB_BOOT_DIR_NAME"/"GRUB_DIR_NAME
+ #endif
+ 
+ #define DEFAULT_DEVICE_MAP	DEFAULT_DIRECTORY "/device.map"
 
-
-
---------------enigF8921AA47E35F4B6E1CB2ECB
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iF4EAREKAAYFAkyV+CsACgkQNak7dOguQgl6RwD/ThYTgaRzY8TVvQEaM2GFBTt2
-0UTWHQe2lgVAsiwyrsoA/1odocN8nzDk5X2aUX3KzqY1/lznPMPiP1OMp/SY6yDj
-=u9fi
------END PGP SIGNATURE-----
-
---------------enigF8921AA47E35F4B6E1CB2ECB--
+--MIMEBOUNDARY--
 
