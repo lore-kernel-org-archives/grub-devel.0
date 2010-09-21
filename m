@@ -1,38 +1,57 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Oy9IP-0005Iw-8j
-	for mharc-grub-devel@gnu.org; Tue, 21 Sep 2010 16:18:33 -0400
-Received: from [140.186.70.92] (port=38457 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Oy9IM-0005Ir-29
-	for grub-devel@gnu.org; Tue, 21 Sep 2010 16:18:31 -0400
+	id 1Oy9Id-0005Oe-FI
+	for mharc-grub-devel@gnu.org; Tue, 21 Sep 2010 16:18:47 -0400
+Received: from [140.186.70.92] (port=38510 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Oy9IZ-0005NH-VH
+	for grub-devel@gnu.org; Tue, 21 Sep 2010 16:18:45 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1Oy9IK-0006nA-K7
-	for grub-devel@gnu.org; Tue, 21 Sep 2010 16:18:29 -0400
-Received: from caffeine.csclub.uwaterloo.ca ([129.97.134.17]:53631)
+	(envelope-from <starous@volny.cz>) id 1Oy9IY-0006p1-Sd
+	for grub-devel@gnu.org; Tue, 21 Sep 2010 16:18:43 -0400
+Received: from smtp-out4.iol.cz ([194.228.2.92]:32906)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1Oy9IK-0006n1-F7
-	for grub-devel@gnu.org; Tue, 21 Sep 2010 16:18:28 -0400
-Received: from caffeine.csclub.uwaterloo.ca (localhost [127.0.0.1])
-	by caffeine.csclub.uwaterloo.ca (Postfix) with ESMTP id B5E031D9DD;
-	Tue, 21 Sep 2010 16:18:27 -0400 (EDT)
-Received: by caffeine.csclub.uwaterloo.ca (Postfix, from userid 20367)
-	id AAA211DAA0; Tue, 21 Sep 2010 16:18:27 -0400 (EDT)
-Date: Tue, 21 Sep 2010 16:18:27 -0400
+	(envelope-from <starous@volny.cz>) id 1Oy9IY-0006oN-EL
+	for grub-devel@gnu.org; Tue, 21 Sep 2010 16:18:42 -0400
+Received: from antivir6.iol.cz (unknown [192.168.30.215])
+	by smtp-out4.iol.cz (Postfix) with ESMTP id AA561CE466F
+	for <grub-devel@gnu.org>; Tue, 21 Sep 2010 20:18:39 +0000 (UTC)
+Received: from localhost (antivir6.iol.cz [127.0.0.1])
+	by antivir6.iol.cz (Postfix) with ESMTP id 9671C720058
+	for <grub-devel@gnu.org>; Tue, 21 Sep 2010 22:18:39 +0200 (CEST)
+X-Virus-Scanned: amavisd-new at iol.cz
+Received: from antivir6.iol.cz ([127.0.0.1])
+	by localhost (antivir6.iol.cz [127.0.0.1]) (amavisd-new, port 10224)
+	with LMTP id Z6ORQT92TqPb for <grub-devel@gnu.org>;
+	Tue, 21 Sep 2010 22:18:39 +0200 (CEST)
+Received: from port6.iol.cz (unknown [192.168.30.96])
+	by antivir6.iol.cz (Postfix) with ESMTP id 6FFAD720057
+	for <grub-devel@gnu.org>; Tue, 21 Sep 2010 22:18:39 +0200 (CEST)
+X-SBRS: None
+X-SBRS-none: None
+X-RECVLIST: MTA-OUT-IOL
+X-IronPort-Anti-Spam-Filtered: true
+X-IronPort-Anti-Spam-Result: AukLANevmExVRnXk/2dsb2JhbAAHgxWBAdEskjmBIoMscwSJTA
+Received: from 228.117.broadband3.iol.cz (HELO [192.168.6.160])
+	([85.70.117.228])
+	by port6.iol.cz with ESMTP; 21 Sep 2010 22:18:38 +0200
+From: =?UTF-8?Q?Ale=C5=A1?= Nesrsta <starous@volny.cz>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20100921201827.GR8579@caffeine.csclub.uwaterloo.ca>
-References: <1285054276.10425.39.camel@hp.my.own.domain>
-	<20100921145445.GQ8579@caffeine.csclub.uwaterloo.ca>
-	<1285098134.10425.88.camel@hp.my.own.domain>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <1285098134.10425.88.camel@hp.my.own.domain>
-User-Agent: Mutt/1.5.18 (2008-05-17)
-From: lsorense@csclub.uwaterloo.ca (Lennart Sorensen)
-X-Virus-Scanned: ClamAV using ClamSMTP
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-Cc: =?utf-8?B?R3LDqWdvaXJl?= Sutre <gregoire.sutre@gmail.com>,
-	Lennart Sorensen <lsorense@csclub.uwaterloo.ca>
-Subject: Re: Improperly nested partitions, help needed!
+In-Reply-To: <4C95F825.9050603@gmail.com>
+References: <4C7519E8.90907@gmail.com> <20100826230527.GA26246@pina.cat>
+	<4C76F58D.6020304@gmail.com> <1282995082.14285.4.camel@pracovna>
+	<4C7AF2BB.2040606@gmail.com> <4C7AF7E1.7020204@gmail.com>
+	<1283551348.27688.89.camel@pracovna>	<1283621655.4824.25.camel@pracovna>
+	<1284312512.5714.83.camel@pracovna>	<1284378479.13334.53.camel@pracovna>
+	<1284401606.5929.3.camel@pracovna> <1284530296.6578.24.camel@pracovna>
+	<4C95F825.9050603@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Date: Tue, 21 Sep 2010 22:18:37 +0200
+Message-Id: <1285100318.2112.13.camel@pracovna>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.3.1 
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6, seldom 2.4 (older,
+	4)
+Subject: Re: [PATCH] USB serial - missing configuration
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,79 +64,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 21 Sep 2010 20:18:31 -0000
+X-List-Received-Date: Tue, 21 Sep 2010 20:18:45 -0000
 
-On Tue, Sep 21, 2010 at 09:42:14PM +0200, Svante Signell wrote:
-> Yes, if I remember correctly, that's what I did some time ago, when
-> installing a new disk for /home.
-> 
-> > If so, then there is a chance that the first sector of sda3 contains
-> > the old extended partition table, and grub probe might be detecting that.
-> > 
-> > One way to check would be to do:
-> > 
-> > dd if=/dev/sda3 of=/tmp/sda3.mbr bs=512 count=1
-> > 
-> > Then run 'file /tmp/sda3.mbr'.  If it says partition table, then I think
-> > you have found your problem.
-> 
-> Yes, you are right:
-> # file /tmp/sda3.mbr 
-> /tmp/sda3.mbr: x86 boot sector; GRand Unified Bootloader, stage1 version
-> 0x3, 1st sector stage2 0xdd29b38; partition 1: ID=0x83, starthead 239,
-> startsector 63, 35153937 sectors, extended partition table (last)\011,
-> code offset 0x48
-> 
-> # fdisk -lu /dev/sda
-> 
-> Disk /dev/sda: 160.0 GB, 160041885696 bytes
-> 240 heads, 63 sectors/track, 20673 cylinders, total 312581808 sectors
-> Units = sectors of 1 * 512 = 512 bytes
-> Sector size (logical/physical): 512 bytes / 512 bytes
-> I/O size (minimum/optimal): 512 bytes / 512 bytes
-> Disk identifier: 0xd568d568
-> 
->    Device Boot      Start         End      Blocks   Id  System
-> /dev/sda1              63     7575119     3787528+  1b  Hidden W95 FAT32
-> /dev/sda2   *     7575120   230640479   111532680    7  HPFS/NTFS
-> /dev/sda3       230640480   234541439     1950480   83  Linux
-> /dev/sda4       234541440   312575759    39017160    f  W95 Ext'd (LBA)
-> /dev/sda5       234541503   240861599     3160048+  83  Linux
-> /dev/sda6       240861663   261878399    10508368+  83  Linux
-> /dev/sda7       261878463   310413599    24267568+  83  Linux
-> /dev/sda8       310413663   312575759     1081048+ 82 Linux swap/Solaris
-> 
-> > If that is what is happening, then it is a question of whether grub-probe
-> > made a mistake when it scanned for partitions in something not marked
-> > as a valid place to look for partitions.  Of course the quick workaround
-> > in that case is to clear that sector (assuming the filesystem doesn't
-> > use the first sector of the partition, which many filesystems avoid
-> > since it is a handy place for boot loaders and such).
-> 
-> You are the Grub developers, you can tell if Grub does the right thing.
+Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
+> On 09/15/2010 07:58 AM, Ale=C5=A1 Nesrsta wrote:
+> > Hi,
+> >
+> > I did not find configuration of USB serial device, so I made this sma=
+ll
+> > patch.
+> >
+> >  =20
+> Go ahead for trunk
 
-I am just a user.
+Done (trunk revision 2843).
 
-> > If the filesystem does avoid that part of the partition, that would be a
-> > good reason an old extended partition table would have survived creating
-> > a filesystem.
-> 
-> So the solution is to blank out the first sector of /dev/sda3,
-> 
-> dd if=/dev/null of=/tmp/sda3 bs=512 count=1
-> 
-> to get rid of the warnings? Please confirm the command above is correct.
+(I had to do it two times - unfortunately there was some error during
+committing into trunk and it makes revision 2842 which is "empty", i.e.
+without changes. I don't know how to rollback such change on remote
+repository and I do not want to do some more damage in repository..., so
+I kept it here - I am sorry...)
 
-Not quite.
+Regards
+Ales
 
-dd if=/dev/zero of=/tmp/sda3 bs=512 count=1
+> > Regards
+> > Ales
+> >  =20
+> >
+> >
+> > _______________________________________________
+> > Grub-devel mailing list
+> > Grub-devel@gnu.org
+> > http://lists.gnu.org/mailman/listinfo/grub-devel
+> >  =20
+>=20
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
 
-That should work.  /dev/null is for output.  You need input and a source
-of all zeros.
-
-Probably want to save the original you dumped before on some other media
-just in case you need to restore it (although I highly doubt it).
-
--- 
-Len Sorensen
 
