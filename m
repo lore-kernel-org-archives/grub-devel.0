@@ -1,42 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Oy9N8-00063Y-2G
-	for mharc-grub-devel@gnu.org; Tue, 21 Sep 2010 16:23:26 -0400
-Received: from [140.186.70.92] (port=52371 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Oy9N4-00063H-Fo
-	for grub-devel@gnu.org; Tue, 21 Sep 2010 16:23:23 -0400
+	id 1Oy9T7-0004EF-EW
+	for mharc-grub-devel@gnu.org; Tue, 21 Sep 2010 16:29:37 -0400
+Received: from [140.186.70.92] (port=46418 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Oy9T5-0004Cd-2a
+	for grub-devel@gnu.org; Tue, 21 Sep 2010 16:29:36 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <ml@isaac.cedarswampstudios.org>) id 1Oy9N2-0007Sv-Pb
-	for grub-devel@gnu.org; Tue, 21 Sep 2010 16:23:22 -0400
-Received: from [65.19.169.54] (port=44922 helo=babylon.hostgo.com)
+	(envelope-from <svante.signell@telia.com>) id 1Oy9T3-0008Gk-MX
+	for grub-devel@gnu.org; Tue, 21 Sep 2010 16:29:34 -0400
+Received: from smtp-out21.han.skanova.net ([195.67.226.208]:40589)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <ml@isaac.cedarswampstudios.org>) id 1Oy9N2-0007Sg-Jx
-	for grub-devel@gnu.org; Tue, 21 Sep 2010 16:23:20 -0400
-Received: from an4-173.marlboro.edu ([216.158.163.173] helo=[10.1.4.173])
-	by babylon.hostgo.com with esmtpsa (TLSv1:AES256-SHA:256) (Exim 4.69)
-	(envelope-from <ml@isaac.cedarswampstudios.org>)
-	id 1Oy9My-0003Rk-H7; Tue, 21 Sep 2010 16:23:16 -0400
-Message-ID: <4C99142E.3030909@isaac.cedarswampstudios.org>
-Date: Tue, 21 Sep 2010 16:23:10 -0400
-From: Isaac Dupree <ml@isaac.cedarswampstudios.org>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.2.9) Gecko/20100916 Lanikai/3.1.4
-MIME-Version: 1.0
+	(envelope-from <svante.signell@telia.com>) id 1Oy9T3-0008GZ-EB
+	for grub-devel@gnu.org; Tue, 21 Sep 2010 16:29:33 -0400
+Received: from [192.168.0.6] (78.69.11.59) by smtp-out21.han.skanova.net
+	(8.5.124.10) (authenticated as u84406617)
+	id 4C7E10650081CD93; Tue, 21 Sep 2010 22:29:32 +0200
+From: Svante Signell <svante.signell@telia.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
+In-Reply-To: <20100921201827.GR8579@caffeine.csclub.uwaterloo.ca>
 References: <1285054276.10425.39.camel@hp.my.own.domain>
-	<4C98AF6A.4080505@isaac.cedarswampstudios.org>
-In-Reply-To: <4C98AF6A.4080505@isaac.cedarswampstudios.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+	<20100921145445.GQ8579@caffeine.csclub.uwaterloo.ca>
+	<1285098134.10425.88.camel@hp.my.own.domain>
+	<20100921201827.GR8579@caffeine.csclub.uwaterloo.ca>
+Content-Type: text/plain; charset="UTF-8"
+Date: Tue, 21 Sep 2010 22:29:35 +0200
+Message-ID: <1285100975.32182.4.camel@hp.my.own.domain>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.30.3 
 Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse,
-	please include it with any abuse report
-X-AntiAbuse: Primary Hostname - babylon.hostgo.com
-X-AntiAbuse: Original Domain - gnu.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - isaac.cedarswampstudios.org
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4-2.6
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+Cc: Sorensen <lsorense@csclub.uwaterloo.ca>,
+	=?ISO-8859-1?Q?Gr=E9goire?= Sutre <gregoire.sutre@gmail.com>, Lennart@gnu.org
 Subject: Re: Improperly nested partitions, help needed!
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -50,20 +44,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 21 Sep 2010 20:23:24 -0000
+X-List-Received-Date: Tue, 21 Sep 2010 20:29:36 -0000
 
-On 09/21/10 09:13, Isaac Dupree wrote:
-> On 09/21/10 03:31, Svante Signell wrote:
->> I should have posted to help-grub, but I am not subscribed to that list,
->> only grub-devel.
->
-> Then subscribe to help-grub! It's not hard to do, and that list gets
-> less email than grub-devel these days so you shouldn't be overwhelmed
-> with email...
+On Tue, 2010-09-21 at 16:18 -0400, Lennart Sorensen wrote:
+[...]
+> > So the solution is to blank out the first sector of /dev/sda3,
+> > 
+> > dd if=/dev/null of=/tmp/sda3 bs=512 count=1
+> > 
+> > to get rid of the warnings? Please confirm the command above is correct.
+> 
+> Not quite.
+> 
+> dd if=/dev/zero of=/tmp/sda3 bs=512 count=1
 
-hang on, I meant to send this message privately (so as not to spam all 
-of you more).  Why does grub-devel set Reply-to:, unlike every other 
-technical e-mail-list I'm on?
+I see my mistake of output file in my previous mail, it should read /dev/sda3 instead
+ of /tmp/sda3, right?
 
--Isaac
+dd if=/dev/zero of=/dev/sda3 bs=512 count=1
+
+> That should work.  /dev/null is for output.  You need input and a source
+> of all zeros.
+> 
+> Probably want to save the original you dumped before on some other media
+> just in case you need to restore it (although I highly doubt it).
+
+Thanks!
+
+
 
