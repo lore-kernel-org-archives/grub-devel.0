@@ -1,38 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Oy33X-0001bV-NQ
-	for mharc-grub-devel@gnu.org; Tue, 21 Sep 2010 09:38:47 -0400
-Received: from [140.186.70.92] (port=54787 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Oy33U-0001Zh-Q5
-	for grub-devel@gnu.org; Tue, 21 Sep 2010 09:38:45 -0400
+	id 1Oy3O3-0000UX-VC
+	for mharc-grub-devel@gnu.org; Tue, 21 Sep 2010 09:59:59 -0400
+Received: from [140.186.70.92] (port=36109 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Oy3Nr-0000Sd-Nc
+	for grub-devel@gnu.org; Tue, 21 Sep 2010 09:59:57 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <cjwatson@ubuntu.com>) id 1Oy33O-0002R9-JG
-	for grub-devel@gnu.org; Tue, 21 Sep 2010 09:38:44 -0400
-Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:33909)
+	(envelope-from <gregoire.sutre@gmail.com>) id 1Oy3Nf-0006VV-Jh
+	for grub-devel@gnu.org; Tue, 21 Sep 2010 09:59:47 -0400
+Received: from mail-ww0-f49.google.com ([74.125.82.49]:63290)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <cjwatson@ubuntu.com>) id 1Oy33O-0002Qi-Eg
-	for grub-devel@gnu.org; Tue, 21 Sep 2010 09:38:38 -0400
-Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost03.mail.zen.net.uk with esmtp (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>) id 1Oy33N-0000aG-4p
-	for grub-devel@gnu.org; Tue, 21 Sep 2010 13:38:37 +0000
-Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
-	(Debian)) for grub-devel@gnu.org
-	id 1Oy33M-00055r-00; Tue, 21 Sep 2010 14:38:36 +0100
-Date: Tue, 21 Sep 2010 14:38:36 +0100
-From: Colin Watson <cjwatson@ubuntu.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20100921133835.GN21862@riva.ucam.org>
-References: <AANLkTinSRiV-4Jz34-S-jwLr6yPheo=Q==mOTLFz5eZF@mail.gmail.com>
-	<4C98854C.6030002@zetam.org>
-	<AANLkTinTYFrij1QiE95EXE+DT7AB7DUWeXdzvKeHGc3-@mail.gmail.com>
+	(envelope-from <gregoire.sutre@gmail.com>) id 1Oy3Nf-0006UV-Fa
+	for grub-devel@gnu.org; Tue, 21 Sep 2010 09:59:35 -0400
+Received: by wwb24 with SMTP id 24so6465834wwb.30
+	for <grub-devel@gnu.org>; Tue, 21 Sep 2010 06:59:30 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:content-type:content-transfer-encoding;
+	bh=hEo/66OSkLWCTYf/cKDZoabvOeL6VIrGG0XND+aThsY=;
+	b=TrZaT5MVGEPSjhvrr8ygwPS7DlS26wMXDFjBAxGC6qz5+gdkEHibf6PcqBLoAt/9HC
+	KoWij7UeiL79fMfCQHzL8IL9FoiRfc6tw3yE6OHs+YnQEPZcLFH2WHEDvMr9wc/fzrs+
+	rMk8GFbMr8c2nSbNo//D4HaPRzCawrUAFn97o=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	b=LQgwxfIN9KcHfF0z/QHL5BmlttBxH4WmxVx4sq5KoJ2j2bTN+AmKX8ilgGfxO7kCdP
+	YI4XYSidXFizteEIxtBnk+lEnf0uFu17GtvgsLRWoWoVJnv3brAgCuVAcUp2Eb1q2RDG
+	Ez6DyLF28fGlHrqgMs1kkP95AQGgyT89qPCDU=
+Received: by 10.216.132.166 with SMTP id o38mr9264184wei.16.1285077570456;
+	Tue, 21 Sep 2010 06:59:30 -0700 (PDT)
+Received: from [147.210.129.4] (laptop-147-210-129-4.labri.fr [147.210.129.4])
+	by mx.google.com with ESMTPS id v44sm6023305weq.4.2010.09.21.06.59.09
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Tue, 21 Sep 2010 06:59:13 -0700 (PDT)
+Message-ID: <4C98BA2B.3020300@gmail.com>
+Date: Tue, 21 Sep 2010 15:59:07 +0200
+From: =?UTF-8?B?R3LDqWdvaXJlIFN1dHJl?= <gregoire.sutre@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; NetBSD i386; en-US;
+	rv:1.9.1.11) Gecko/20100723 Lightning/1.0b2pre Shredder/3.0.6
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <AANLkTinTYFrij1QiE95EXE+DT7AB7DUWeXdzvKeHGc3-@mail.gmail.com>
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Originating-Smarthost03-IP: [82.69.40.219]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: grub2 bzr mainline make error
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <1285054276.10425.39.camel@hp.my.own.domain>
+In-Reply-To: <1285054276.10425.39.camel@hp.my.own.domain>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: Improperly nested partitions, help needed!
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,34 +58,52 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 21 Sep 2010 13:38:46 -0000
+X-List-Received-Date: Tue, 21 Sep 2010 13:59:57 -0000
 
-On Tue, Sep 21, 2010 at 04:32:35PM +0530, KESHAV P.R. wrote:
-> gcc -E -DHAVE_CONFIG_H -I. -I..  -Wall -W -I./include -DGRUB_UTIL=1
-> -DGRUB_LIBDIR=\"/usr/lib/grub\" -DLOCALEDIR=\"/usr/share/locale\"
-> -DGRUB_MACHINE_EFI=1 -DGRUB_MACHINE=X86_64_EFI
-> -DGRUB_FILE=\"grub_script.tab.h\" -I. -I.. -I. -I.. -I../include
-> -I./include -I./grub-core/gnulib -I../grub-core/lib/libgcrypt_wrap   \
->   -D'GRUB_MOD_INIT(x)=@MARKER@x@' grub_script.tab.h grub_script.yy.h
-> ../util/misc.c ../grub-core/kern/misc.c ../grub-core/kern/emu/mm.c
-[...]
-> ../grub-core/script/argv.c > libgrub.pp || (rm -f libgrub.pp; exit 1)
-> ../util/misc.c:47:22: fatal error: progname.h: No such file or directory
-> compilation terminated.
-> make: *** [libgrub.pp] Error 1
-> 
-> and a minor issue in util/grub-install.in
-> 
-> --bootloader_id=*)
->       bootloader_id=`echo "$option" | sed 's/--bootloader_id=//'` ;;
-> 
-> should be --bootloader-id not --bootloader_id .
+On 09/21/2010 09:31, Svante Signell wrote:
 
-All fixed, and I've tested an out-of-tree build of x86-64_efi now.
-Please try revision 2839.
+> When installing a new kernel or a new version of grub I get a
+> warning that /dev/sda1 (windows rescue) and /dev/sda3 (linux root /)
+> are improperly nested: /usr/sbin/grub-probe: warn: Discarding
+> improperly nested partition (hd1,msdos3,msdos1).
 
-Thanks,
+Assuming that hd1 is sda, this means that (1) grub-probe detects an
+MSDOS partition table T in the first sector of sda3, and (2) the first
+partition descriptor in T describes a partition that ends after sda3.
 
--- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+It does not say anything about sda1, which is (hd1,msdos1).
+
+Correct detection of MSDOS partition tables is not obvious.  If I read
+the code correctly, grub-probe detects an MSDOS partition table (at the
+beggining of a disk/partition) if (a) the sector ends with the correct
+signature and (b) the first byte of each partition descriptor contains
+a valid boot flag.
+
+Actually, for (b), the check that it's a valid boot flag is:
+
+       for (i = 0; i < 4; i++)
+	if (mbr.entries[i].flag & 0x7f)
+	  return grub_error (GRUB_ERR_BAD_PART_TABLE, "bad boot flag");
+
+Couldn't this be made stronger, with:
+
+       for (i = 0; i < 4; i++)
+	if (mbr.entries[i].flag != 0x00 && mbr.entries[i].flag != 0x80)
+	  return grub_error (GRUB_ERR_BAD_PART_TABLE, "bad boot flag");
+
+?
+
+> How to resolve this problem?
+
+It's likely that the first sector of sda3 contains useless, leftover
+data.  If that's the case (I mean if you are absolutely sure that it's
+the case) then you could simply fill this sector with zeroes.
+
+> Additionally, does the same warning have to be repeated so many times
+> for every kernel entry???
+
+Well, I guess so, since grub-probe is run independently for each kernel
+entry (several times actually).
+
+Grégoire
 
