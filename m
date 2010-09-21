@@ -1,52 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Oxr35-0000JB-Mk
-	for mharc-grub-devel@gnu.org; Mon, 20 Sep 2010 20:49:31 -0400
-Received: from [140.186.70.92] (port=34959 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Oxr33-0000GY-4J
-	for grub-devel@gnu.org; Mon, 20 Sep 2010 20:49:30 -0400
+	id 1OxrAg-000308-TR
+	for mharc-grub-devel@gnu.org; Mon, 20 Sep 2010 20:57:22 -0400
+Received: from [140.186.70.92] (port=46781 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OxrAe-0002y8-6e
+	for grub-devel@gnu.org; Mon, 20 Sep 2010 20:57:21 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1Oxqtk-0001jN-Ur
-	for grub-devel@gnu.org; Mon, 20 Sep 2010 20:39:54 -0400
-Received: from mail-fx0-f41.google.com ([209.85.161.41]:50959)
+	(envelope-from <nparhar@gmail.com>) id 1OxrAc-0003pF-2g
+	for grub-devel@gnu.org; Mon, 20 Sep 2010 20:57:20 -0400
+Received: from mail-qy0-f176.google.com ([209.85.216.176]:56700)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1Oxqtk-0001jE-JW
-	for grub-devel@gnu.org; Mon, 20 Sep 2010 20:39:52 -0400
-Received: by fxm12 with SMTP id 12so1341826fxm.0
-	for <grub-devel@gnu.org>; Mon, 20 Sep 2010 17:39:51 -0700 (PDT)
+	(envelope-from <nparhar@gmail.com>) id 1OxrAc-0003ot-0V
+	for grub-devel@gnu.org; Mon, 20 Sep 2010 20:57:18 -0400
+Received: by qyk2 with SMTP id 2so5498351qyk.0
+	for <grub-devel@gnu.org>; Mon, 20 Sep 2010 17:57:17 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:x-enigmail-version:content-type;
-	bh=I3E1ok2Z8enCL+/5X3wECdUiaICCO0MWAKRWDlOTdz8=;
-	b=TFDfNsMluH7o8msTLZQNmbDPDz7JbIZriW7d8amrc4a2mEdWzXFwOhNt0HHfugZ1lE
-	MwKIqlk6VstLNbVDbqy07Kfy2IK16nsUi/z3euPv8V/QaBEYsgqcJ11EGdQ0iXRG17Fo
-	rp3vFlUxMpIT3Q3GBAtq6wDXmo1CO3hCIpcAo=
+	h=domainkey-signature:mime-version:received:received:in-reply-to
+	:references:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=Xxnlby+M3jw4diqis1WxLC5XgswsDVO0bktA44P0H6s=;
+	b=x4ys8O+gytWPHVToJNou7hHY9WnpSvk6M5jPaAdY3ILoOb3s4yrOhKNBXlyukLz+rx
+	RABJr127um11gqSMijREtOspq+szPeW2Tn66xnSAvY/QevriPSVJSlf2G/94hosvi+VV
+	Uihv8HKps4/Ne/JKvsMVZqr3kRHAf3rPqInag=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject
-	:x-enigmail-version:content-type;
-	b=F4qyC4Pt3jMMXr61oOGeZn8nj/i92XqNVvkIPSe7W/ze9q95933z2Y9t6pOSWGUSt5
-	e0N9u4nRlnStbNFxeBOvX5DMu4Y60UsX4M0vUp9/JO0oKtXTY3H3k9QikbhhnfWMgCyQ
-	7KURQd79JlAbO2Wwp5fxK+n68QsLIp+g0iPNw=
-Received: by 10.223.115.19 with SMTP id g19mr5321927faq.70.1285029591242;
-	Mon, 20 Sep 2010 17:39:51 -0700 (PDT)
-Received: from debian.bg45.phnet (127-189.203-62.cust.bluewin.ch
-	[62.203.189.127])
-	by mx.google.com with ESMTPS id c20sm3303117fak.33.2010.09.20.17.39.48
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Mon, 20 Sep 2010 17:39:50 -0700 (PDT)
-Message-ID: <4C97FED4.2000208@gmail.com>
-Date: Tue, 21 Sep 2010 02:39:48 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.1.11) Gecko/20100805 Icedove/3.0.6
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=ekjPa+O2S5FO4MVVdIlh6KUqxFjZf/IY60TbbYfZrrYqpMvFd5y45NbMURSelZzFvk
+	nPkhrRNHvhK65zyNuqQwASb7HtYtuQRJEfeN1QGc9nPwQBiOyvpXCdz2zqfr/XSYt/cM
+	v3E1CKedrJ/TI09M7AmFNOo4xog13CVWizIlY=
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-X-Enigmail-Version: 1.0.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig7A796936C8F0BBA684952DDB"
+Received: by 10.229.240.79 with SMTP id kz15mr6678573qcb.200.1285030637117;
+	Mon, 20 Sep 2010 17:57:17 -0700 (PDT)
+Received: by 10.229.95.79 with HTTP; Mon, 20 Sep 2010 17:57:17 -0700 (PDT)
+In-Reply-To: <4C97FED4.2000208@gmail.com>
+References: <4C97FED4.2000208@gmail.com>
+Date: Mon, 20 Sep 2010 17:57:17 -0700
+Message-ID: <AANLkTimBuq2iroRN8MVwUu1pxj9WXoxTj7dw=SvMi+uw@mail.gmail.com>
+From: Navdeep Parhar <nparhar@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: 1.99 Release freeze
+Subject: Re: 1.99 Release freeze
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,62 +53,57 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 21 Sep 2010 00:49:30 -0000
+X-List-Received-Date: Tue, 21 Sep 2010 00:57:21 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig7A796936C8F0BBA684952DDB
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+2010/9/20 Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com>:
+> Hello. A I announced before the release freeze happens at the end of
+> 20th September. Now it's 21st September 0:26 UTC and so I officially
+> announce main trunk as frozen.
 
-Hello. A I announced before the release freeze happens at the end of
-20th September. Now it's 21st September 0:26 UTC and so I officially
-announce main trunk as frozen.  Only bugfixes and documentation updates
-are to be done from now on to the trunk. Also patches that were approved
-before freeze are still allowed in. According to my notes they are:
-- "[PATCH] Handle partition devices without corresponding disk devices"
-09/10/2010 06:33 PM +0100
-- "[PATCH] USB serial - missing configuration" 09/15/2010 07:58 AM +0200
+GRUB_CONTRIB does not appear to work any more.  What is the
+recommended way of building stuff in grub-extras for 1.99?
 
-Also some of the improvements have a big importance/effort ratio so as
-of exception they are allowed to go in:
-- Detecting LVM/RAID without device.map.
-- Compressing core on yeeloong
-- Implementing new part of multiboot2 specification.
-- Networking by Manoelo Rebelo Abranches.
-- Writing embedding zone using Reed-Solomon.
-- Using cache on yeeloong for videocard.
-- Changing video IDs in linux loader.
-- Reenabling extras
+Regards,
+Navdeep
 
-I know this list is longer than it should be but unfortunately I
-couldn't finish/review them in time.
-
-Further exceptions can be granted on case-by-case basis. And of course
-the developpement in experimental can continue but I recommend everyone
-to do testing and bug-hunting.
-
-I changed version to 1.99~beta0 but I don't do any upload because of
-these missing parts and known bugs.
-
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
-
-
-
---------------enig7A796936C8F0BBA684952DDB
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iF4EAREKAAYFAkyX/tUACgkQNak7dOguQgmZ+QEAkzceWlv9ispMJ0jXfb7a3utg
-FASthIzn4iEMhO3RGNkA/A4HQv4d2onTrMHF9eHkXORUB+W69GAiPG/IdK/PxAmE
-=w536
------END PGP SIGNATURE-----
-
---------------enig7A796936C8F0BBA684952DDB--
+> Only bugfixes and documentation updates
+> are to be done from now on to the trunk. Also patches that were approved
+> before freeze are still allowed in. According to my notes they are:
+> - "[PATCH] Handle partition devices without corresponding disk devices"
+> 09/10/2010 06:33 PM +0100
+> - "[PATCH] USB serial - missing configuration" 09/15/2010 07:58 AM +0200
+>
+> Also some of the improvements have a big importance/effort ratio so as
+> of exception they are allowed to go in:
+> - Detecting LVM/RAID without device.map.
+> - Compressing core on yeeloong
+> - Implementing new part of multiboot2 specification.
+> - Networking by Manoelo Rebelo Abranches.
+> - Writing embedding zone using Reed-Solomon.
+> - Using cache on yeeloong for videocard.
+> - Changing video IDs in linux loader.
+> - Reenabling extras
+>
+> I know this list is longer than it should be but unfortunately I
+> couldn't finish/review them in time.
+>
+> Further exceptions can be granted on case-by-case basis. And of course
+> the developpement in experimental can continue but I recommend everyone
+> to do testing and bug-hunting.
+>
+> I changed version to 1.99~beta0 but I don't do any upload because of
+> these missing parts and known bugs.
+>
+> --
+> Regards
+> Vladimir '=CF=86-coder/phcoder' Serbinenko
+>
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
+>
 
