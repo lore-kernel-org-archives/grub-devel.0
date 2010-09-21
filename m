@@ -1,47 +1,30 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OxrIF-0005Nd-Bt
-	for mharc-grub-devel@gnu.org; Mon, 20 Sep 2010 21:05:11 -0400
-Received: from [140.186.70.92] (port=48033 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OxrIC-0005Cb-Gd
-	for grub-devel@gnu.org; Mon, 20 Sep 2010 21:05:10 -0400
+	id 1OxxJb-0004IX-Hh
+	for mharc-grub-devel@gnu.org; Tue, 21 Sep 2010 03:30:59 -0400
+Received: from [140.186.70.92] (port=56210 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OxxJQ-0004FV-45
+	for grub-devel@gnu.org; Tue, 21 Sep 2010 03:30:52 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <nparhar@gmail.com>) id 1OxrHu-0004oG-9j
-	for grub-devel@gnu.org; Mon, 20 Sep 2010 21:04:51 -0400
-Received: from mail-qy0-f176.google.com ([209.85.216.176]:60530)
+	(envelope-from <svante.signell@telia.com>) id 1OxxJJ-00028t-I5
+	for grub-devel@gnu.org; Tue, 21 Sep 2010 03:30:47 -0400
+Received: from smtp-out11.han.skanova.net ([195.67.226.200]:40972)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <nparhar@gmail.com>) id 1OxrHu-0004oC-6H
-	for grub-devel@gnu.org; Mon, 20 Sep 2010 21:04:50 -0400
-Received: by qyk2 with SMTP id 2so5503020qyk.0
-	for <grub-devel@gnu.org>; Mon, 20 Sep 2010 18:04:49 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:received:in-reply-to
-	:references:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=A3edlEYsE+8iDJ8TG/DQa8T0NzE6VX3eLNNpc/tVPoo=;
-	b=sdouyKJxufobMFaUcfWKQG/Zo05sD0HL1PWU2HKQgLlmQiE0HXn/AWr15uohTgOpiw
-	LoNLVu0PsW8Brstgjs7NfqVoXloqVFwCNL360itX6zrVNq7JvpiDS8/XAQ4J9rVGK0up
-	f6U75nf7igWi1dQBzZN8XMh1mie08Gn4hgF4s=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=B9STXSoY5+Zjgcd2sminHfRo4WTAMPk1Oxl/5cfGum10i8H3bOBHE54VcUqD6bDRhq
-	GaSXc03yehi2LW1lM5EeeXJvqY+RYHjw9oUjgJJUOQMRu9vMP8ZttjvuepTLFTtrSI4F
-	7Z6hNeaT3JAaxigGNM+J2gt7LIfzLHa1nPvKc=
-MIME-Version: 1.0
-Received: by 10.229.218.69 with SMTP id hp5mr6905084qcb.18.1285031089710; Mon,
-	20 Sep 2010 18:04:49 -0700 (PDT)
-Received: by 10.229.95.79 with HTTP; Mon, 20 Sep 2010 18:04:49 -0700 (PDT)
-In-Reply-To: <AANLkTimBuq2iroRN8MVwUu1pxj9WXoxTj7dw=SvMi+uw@mail.gmail.com>
-References: <4C97FED4.2000208@gmail.com>
-	<AANLkTimBuq2iroRN8MVwUu1pxj9WXoxTj7dw=SvMi+uw@mail.gmail.com>
-Date: Mon, 20 Sep 2010 18:04:49 -0700
-Message-ID: <AANLkTi=vc4AzG4dtnoBfYnRvkDZ4sT+re+UfxtRujLNL@mail.gmail.com>
-From: Navdeep Parhar <nparhar@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: 1.99 Release freeze
+	(envelope-from <svante.signell@telia.com>) id 1OxxJJ-00028L-6S
+	for grub-devel@gnu.org; Tue, 21 Sep 2010 03:30:41 -0400
+Received: from [192.168.0.6] (78.69.11.59) by smtp-out11.han.skanova.net
+	(8.5.124.10) (authenticated as u84406617)
+	id 4C7E1270007AB83B; Tue, 21 Sep 2010 09:30:38 +0200
+From: Svante Signell <svante.signell@telia.com>
+To: "grub-devel@gnu.org" <grub-devel@gnu.org>
+Content-Type: text/plain; charset="UTF-8"
+Date: Tue, 21 Sep 2010 09:31:16 +0200
+Message-ID: <1285054276.10425.39.camel@hp.my.own.domain>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.30.3 
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+Subject: Improperly nested partitions, help needed!
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,62 +37,95 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 21 Sep 2010 01:05:10 -0000
+X-List-Received-Date: Tue, 21 Sep 2010 07:30:53 -0000
 
-On Mon, Sep 20, 2010 at 5:57 PM, Navdeep Parhar <nparhar@gmail.com> wrote:
-> 2010/9/20 Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com>:
->> Hello. A I announced before the release freeze happens at the end of
->> 20th September. Now it's 21st September 0:26 UTC and so I officially
->> announce main trunk as frozen.
->
-> GRUB_CONTRIB does not appear to work any more. =C2=A0What is the
-> recommended way of building stuff in grub-extras for 1.99?
+Yes,
 
-Never mind.  I missed the part about "Reenabling extras" later in your
-email.  So for now there is no decent way to build grub-extras?
+I should have posted to help-grub, but I am not subscribed to that list,
+only grub-devel.
 
-Navdeep
+Can somebody please help me with the following problem:
+(I have asked on Debian lists, and also filed a bug #594158 but no
+response so far).
+
+When installing a new kernel or a new version of grub I get a warning
+that /dev/sda1 (windows rescue) and /dev/sda3 (linux root /) are 
+improperly nested: /usr/sbin/grub-probe: warn: Discarding improperly nested partition
+(hd1,msdos3,msdos1).
+
+What does improperly nested mean: overlapping, or something else?
+
+How to resolve this problem? According to fdisk the sda1 and sda3 partitions are _not_ overlapping:
+Additionally, does the same warning have to be repeated so many times for every kernel entry???
+
+#> fdisk -l /dev/sda
+
+Disk /dev/sda: 160.0 GB, 160041885696 bytes
+240 heads, 63 sectors/track, 20673 cylinders
+Units = cylinders of 15120 * 512 = 7741440 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disk identifier: 0xd568d568
+
+   Device Boot      Start         End      Blocks   Id  System
+/dev/sda1               1         501     3787528+  1b  Hidden W95 FAT32
+/dev/sda2   *         502       15254   111532680    7  HPFS/NTFS
+/dev/sda3           15255       15512     1950480   83  Linux
+/dev/sda4           15513       20673    39017160    f  W95 Ext'd (LBA)
+/dev/sda5           15513       15930     3160048+  83  Linux
+/dev/sda6           15931       17320    10508368+  83  Linux
+/dev/sda7           17321       20530    24267568+  83  Linux
+/dev/sda8           20531       20673     1081048+  82  Linux swap/Solaris
 
 
->> Only bugfixes and documentation updates
->> are to be done from now on to the trunk. Also patches that were approved
->> before freeze are still allowed in. According to my notes they are:
->> - "[PATCH] Handle partition devices without corresponding disk devices"
->> 09/10/2010 06:33 PM +0100
->> - "[PATCH] USB serial - missing configuration" 09/15/2010 07:58 AM +0200
->>
->> Also some of the improvements have a big importance/effort ratio so as
->> of exception they are allowed to go in:
->> - Detecting LVM/RAID without device.map.
->> - Compressing core on yeeloong
->> - Implementing new part of multiboot2 specification.
->> - Networking by Manoelo Rebelo Abranches.
->> - Writing embedding zone using Reed-Solomon.
->> - Using cache on yeeloong for videocard.
->> - Changing video IDs in linux loader.
->> - Reenabling extras
->>
->> I know this list is longer than it should be but unfortunately I
->> couldn't finish/review them in time.
->>
->> Further exceptions can be granted on case-by-case basis. And of course
->> the developpement in experimental can continue but I recommend everyone
->> to do testing and bug-hunting.
->>
->> I changed version to 1.99~beta0 but I don't do any upload because of
->> these missing parts and known bugs.
->>
->> --
->> Regards
->> Vladimir '=CF=86-coder/phcoder' Serbinenko
->>
->>
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> http://lists.gnu.org/mailman/listinfo/grub-devel
->>
->>
->
+Output when upgrading the kernel:
+Setting up linux-image-2.6.32-5-686 (2.6.32-22) ...
+Running depmod.
+Running update-initramfs.
+update-initramfs: Generating /boot/initrd.img-2.6.32-5-686
+Examining /etc/kernel/postinst.d.
+run-parts: executing /etc/kernel/postinst.d/initramfs-tools
+2.6.32-5-686 /boot/vmlinuz-2.6.32-5-686
+run-parts: executing /etc/kernel/postinst.d/pm-utils
+2.6.32-5-686 /boot/vmlinuz-2.6.32-5-686
+run-parts: executing /etc/kernel/postinst.d/zz-update-grub
+2.6.32-5-686 /boot/vmlinuz-2.6.32-5-686
+/usr/sbin/grub-probe: warn: Discarding improperly nested partition
+(hd1,msdos3,msdos1).
+(repeated 17 times)
+
+Found background image: moreblue-orbit-grub.png
+/usr/sbin/grub-probe: warn: Discarding improperly nested partition
+(hd1,msdos3,msdos1).
+(repeated 12 times)
+
+Found linux image: /boot/vmlinuz-2.6.32-5-686
+Found initrd image: /boot/initrd.img-2.6.32-5-686
+/usr/sbin/grub-probe: warn: Discarding improperly nested partition
+(hd1,msdos3,msdos1).
+(repeated 8 times)
+
+Found linux image: /boot/vmlinuz-2.6.32-3-686
+Found initrd image: /boot/initrd.img-2.6.32-3-686
+Found linux image: /boot/vmlinuz-2.6.31-1-686
+Found initrd image: /boot/initrd.img-2.6.31-1-686
+/usr/sbin/grub-probe: warn: Discarding improperly nested partition
+(hd1,msdos3,msdos1).
+(repeated twice)
+
+Found Windows NT/2000/XP on /dev/sda1
+/usr/sbin/grub-probe: warn: Discarding improperly nested partition
+(hd1,msdos3,msdos1).
+(repeated 8 times)
+
+Found Microsoft Windows XP Home Edition on /dev/sda2
+/usr/sbin/grub-probe: warn: Discarding improperly nested partition
+(hd1,msdos3,msdos1).
+(repeated 8 times)
+
+done
+
+
+
+
 
