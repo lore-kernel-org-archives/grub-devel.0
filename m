@@ -1,49 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Oy46O-0004jg-T9
-	for mharc-grub-devel@gnu.org; Tue, 21 Sep 2010 10:45:48 -0400
-Received: from [140.186.70.92] (port=41154 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Oy46G-0004RB-1A
-	for grub-devel@gnu.org; Tue, 21 Sep 2010 10:45:45 -0400
+	id 1Oy4Fg-0002JM-Uw
+	for mharc-grub-devel@gnu.org; Tue, 21 Sep 2010 10:55:24 -0400
+Received: from [140.186.70.92] (port=49971 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Oy4FJ-00020J-Ta
+	for grub-devel@gnu.org; Tue, 21 Sep 2010 10:55:21 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <skodabenz@gmail.com>) id 1Oy45Z-0007Lj-Nt
-	for grub-devel@gnu.org; Tue, 21 Sep 2010 10:44:59 -0400
-Received: from mail-ww0-f49.google.com ([74.125.82.49]:49250)
+	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1Oy4F4-0000rD-PU
+	for grub-devel@gnu.org; Tue, 21 Sep 2010 10:55:01 -0400
+Received: from caffeine.csclub.uwaterloo.ca ([129.97.134.17]:36518)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <skodabenz@gmail.com>) id 1Oy45Z-0007LX-Gz
-	for grub-devel@gnu.org; Tue, 21 Sep 2010 10:44:57 -0400
-Received: by wwb24 with SMTP id 24so6525245wwb.30
-	for <grub-devel@gnu.org>; Tue, 21 Sep 2010 07:44:56 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:mime-version:received:in-reply-to
-	:references:from:date:message-id:subject:to:content-type
-	:content-transfer-encoding;
-	bh=xgS8O469KXONiRVyhz5C+eqHPlly/rc0PtOitBqEW4k=;
-	b=Gq3WYo/qOC1PEPI97e9NngLCI+VuXLzOU4eecXJNduqdapjrWfZSpsGh7F1mhZs/pp
-	1ERQB9FUk8NU3AB6SnA+nXsvHngYr238Twk5YMe5wMYxgWG2J38WAJpym4ITPcsoOIxr
-	GV4a99YL6HxounjH7ExdpIPVz8RepUnUxuK54=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
-	:content-type:content-transfer-encoding;
-	b=uwzzhTjTBLR5mYa8LLBP5G3dob0dk3SKbRczeJuiGrns+XJAJEnWcHjW7K8L9oagT4
-	ueXhueP7SHiqhITxW/nxxZLzumR58nvWoGuw9bn78f8f3vanuHe056oZC4WbaxIksP79
-	GU93qz4av3nD/pPFmhCXMECL87ibA6wHueZ5Y=
-Received: by 10.227.157.13 with SMTP id z13mr3392101wbw.184.1285080296604;
-	Tue, 21 Sep 2010 07:44:56 -0700 (PDT)
-MIME-Version: 1.0
-Received: by 10.227.69.209 with HTTP; Tue, 21 Sep 2010 07:41:08 -0700 (PDT)
-In-Reply-To: <20100921133835.GN21862@riva.ucam.org>
-References: <AANLkTinSRiV-4Jz34-S-jwLr6yPheo=Q==mOTLFz5eZF@mail.gmail.com>
-	<4C98854C.6030002@zetam.org>
-	<AANLkTinTYFrij1QiE95EXE+DT7AB7DUWeXdzvKeHGc3-@mail.gmail.com>
-	<20100921133835.GN21862@riva.ucam.org>
-From: "KESHAV P.R." <skodabenz@gmail.com>
-Date: Tue, 21 Sep 2010 20:11:08 +0530
-Message-ID: <AANLkTi=kRt6QYZPEL1wh3NxAmYv6O5xzXyiUR5O2atNY@mail.gmail.com>
+	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1Oy4F4-0000qz-Mx
+	for grub-devel@gnu.org; Tue, 21 Sep 2010 10:54:46 -0400
+Received: from caffeine.csclub.uwaterloo.ca (localhost [127.0.0.1])
+	by caffeine.csclub.uwaterloo.ca (Postfix) with ESMTP id 4A56C12398;
+	Tue, 21 Sep 2010 10:54:45 -0400 (EDT)
+Received: by caffeine.csclub.uwaterloo.ca (Postfix, from userid 20367)
+	id 3DC20123C0; Tue, 21 Sep 2010 10:54:45 -0400 (EDT)
+Date: Tue, 21 Sep 2010 10:54:45 -0400
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: grub2 bzr mainline make error
+Message-ID: <20100921145445.GQ8579@caffeine.csclub.uwaterloo.ca>
+References: <1285054276.10425.39.camel@hp.my.own.domain>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1285054276.10425.39.camel@hp.my.own.domain>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+From: lsorense@csclub.uwaterloo.ca (Lennart Sorensen)
+X-Virus-Scanned: ClamAV using ClamSMTP
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Cc: 
+Subject: Re: Improperly nested partitions, help needed!
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,54 +42,74 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 21 Sep 2010 14:45:46 -0000
+X-List-Received-Date: Tue, 21 Sep 2010 14:55:22 -0000
 
-On Tue, Sep 21, 2010 at 19:08, Colin Watson <cjwatson@ubuntu.com> wrote:
->
-> All fixed, and I've tested an out-of-tree build of x86-64_efi now.
-> Please try revision 2839.
->
+On Tue, Sep 21, 2010 at 09:31:16AM +0200, Svante Signell wrote:
+> I should have posted to help-grub, but I am not subscribed to that list,
+> only grub-devel.
+> 
+> Can somebody please help me with the following problem:
+> (I have asked on Debian lists, and also filed a bug #594158 but no
+> response so far).
+> 
+> When installing a new kernel or a new version of grub I get a warning
+> that /dev/sda1 (windows rescue) and /dev/sda3 (linux root /) are 
+> improperly nested: /usr/sbin/grub-probe: warn: Discarding improperly nested partition
+> (hd1,msdos3,msdos1).
+> 
+> What does improperly nested mean: overlapping, or something else?
+> 
+> How to resolve this problem? According to fdisk the sda1 and sda3 partitions are _not_ overlapping:
+> Additionally, does the same warning have to be repeated so many times for every kernel entry???
 
-Again the build (rev 2839) fails, but this time not due to gnulib
+It did not say they overlapped.  It said it found a partition table
+inside sda3 which is improper given it is not an extended partition
+(sda4 is).
 
-gcc -DHAVE_CONFIG_H -I. -I../../grub-core -I..  -Wall -W
--I../../include -I../include  -DGRUB_MACHINE_EFI=3D1
--DGRUB_MACHINE=3DX86_64_EFI -nostdinc -isystem
-/usr/lib/gcc/x86_64-unknown-linux-gnu/4.5.1/include
--DGRUB_FILE=3D\"bus/usb/usbhub.c\" -I. -I../../grub-core -I.. -I../..
--I../../include -I../include     -Os -Wall -W -Wshadow -Wpointer-arith
--Wmissing-prototypes -Wundef -Wstrict-prototypes -g
--fno-dwarf2-cfi-asm -m64 -mcmodel=3Dlarge -mno-red-zone
--fno-stack-protector -mno-stack-arg-probe -Werror
--ffreestanding   -MT bus/usb/usb_module-usbhub.o -MD -MP -MF
-bus/usb/.deps-core/usb_module-usbhub.Tpo -c -o
-bus/usb/usb_module-usbhub.o `test -f 'bus/usb/usbhub.c' || echo
-'../../grub-core/'`bus/usb/usbhub.c
-cc1: warnings being treated as errors
-../../grub-core/bus/usb/usbhub.c: In function =E2=80=98poll_nonroot_hub=E2=
-=80=99:
-../../grub-core/bus/usb/usbhub.c:323:11: error: comparison between
-=E2=80=98grub_err_t=E2=80=99 and =E2=80=98enum <anonymous>=E2=80=99
-make[3]: *** [bus/usb/usb_module-usbhub.o] Error 1
-make[3]: Leaving directory
-`/home/keshav_pr/Desktop/grub2-efi/grub2-efi/src/grub2_1/BUILD_x86_64/grub-=
-core'
-make[2]: *** [all] Error 2
-make[2]: Leaving directory
-`/home/keshav_pr/Desktop/grub2-efi/grub2-efi/src/grub2_1/BUILD_x86_64/grub-=
-core'
-make[1]: *** [all-recursive] Error 1
-make[1]: Leaving directory
-`/home/keshav_pr/Desktop/grub2-efi/grub2-efi/src/grub2_1/BUILD_x86_64'
-make: *** [all] Error 2
->
-> --
-> Colin Watson =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 [=
-cjwatson@ubuntu.com]
->
+> #> fdisk -l /dev/sda
+> 
+> Disk /dev/sda: 160.0 GB, 160041885696 bytes
+> 240 heads, 63 sectors/track, 20673 cylinders
+> Units = cylinders of 15120 * 512 = 7741440 bytes
+> Sector size (logical/physical): 512 bytes / 512 bytes
+> I/O size (minimum/optimal): 512 bytes / 512 bytes
+> Disk identifier: 0xd568d568
+> 
+>    Device Boot      Start         End      Blocks   Id  System
+> /dev/sda1               1         501     3787528+  1b  Hidden W95 FAT32
+> /dev/sda2   *         502       15254   111532680    7  HPFS/NTFS
+> /dev/sda3           15255       15512     1950480   83  Linux
+> /dev/sda4           15513       20673    39017160    f  W95 Ext'd (LBA)
+> /dev/sda5           15513       15930     3160048+  83  Linux
+> /dev/sda6           15931       17320    10508368+  83  Linux
+> /dev/sda7           17321       20530    24267568+  83  Linux
+> /dev/sda8           20531       20673     1081048+  82  Linux swap/Solaris
 
-Regards.
+Is there any chance you used to have an extended partition as sda3 and
+then made a linux partition which is now sda3 and your new extended
+partition is sda4?
 
-Keshav
+If so, then there is a chance that the first sector of sda3 contains
+the old extended partition table, and grub probe might be detecting that.
+
+One way to check would be to do:
+
+dd if=/dev/sda3 of=/tmp/sda3.mbr bs=512 count=1
+
+Then run 'file /tmp/sda3.mbr'.  If it says partition table, then I think
+you have found your problem.
+
+If that is what is happening, then it is a question of whether grub-probe
+made a mistake when it scanned for partitions in something not marked
+as a valid place to look for partitions.  Of course the quick workaround
+in that case is to clear that sector (assuming the filesystem doesn't
+use the first sector of the partition, which many filesystems avoid
+since it is a handy place for boot loaders and such).
+
+If the filesystem does avoid that part of the partition, that would be a
+good reason an old extended partition table would have survived creating
+a filesystem.
+
+-- 
+Len Sorensen
 
