@@ -1,41 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OyUoE-0000z9-IR
-	for mharc-grub-devel@gnu.org; Wed, 22 Sep 2010 15:16:50 -0400
-Received: from [140.186.70.92] (port=60597 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OyUoB-0000yq-VQ
-	for grub-devel@gnu.org; Wed, 22 Sep 2010 15:16:49 -0400
+	id 1OyVP3-0006O5-DR
+	for mharc-grub-devel@gnu.org; Wed, 22 Sep 2010 15:54:53 -0400
+Received: from [140.186.70.92] (port=47670 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OyVP0-0006Mi-Ku
+	for grub-devel@gnu.org; Wed, 22 Sep 2010 15:54:51 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <wpdster@gmail.com>) id 1OyUoA-0007vf-W9
-	for grub-devel@gnu.org; Wed, 22 Sep 2010 15:16:47 -0400
-Received: from mail-fx0-f41.google.com ([209.85.161.41]:61760)
+	(envelope-from <thomas.frauendorfer@googlemail.com>)
+	id 1OyVOz-0006ah-7Y
+	for grub-devel@gnu.org; Wed, 22 Sep 2010 15:54:50 -0400
+Received: from mail-ey0-f169.google.com ([209.85.215.169]:35353)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <wpdster@gmail.com>) id 1OyUoA-0007vY-Rp
-	for grub-devel@gnu.org; Wed, 22 Sep 2010 15:16:46 -0400
-Received: by fxm10 with SMTP id 10so731839fxm.0
-	for <grub-devel@gnu.org>; Wed, 22 Sep 2010 12:16:45 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:mime-version:received:from:date
-	:message-id:subject:to:content-type;
-	bh=V6zBgTyGFKnUCiAmKO+vyZwjhkz7COCZIdz+d6/vNCw=;
-	b=MCPrWDfoF08isfGXi33J6f3H6RcNvAhYHBeW8aWnaLa4g5SVRxXMENCoT7VmCogIWX
-	iYpYROD48U9PDw0UiTxJSnbzhsdDT1U1RMY97L2QBPE/MkMBJQQzUQMVa/dMU3vcVY26
-	vOipW4x1PmYAWB30VgIGeQfrDo8oqMXH+lJjQ=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:from:date:message-id:subject:to:content-type;
-	b=oxuklP/64R6EUAr7LLrEt3KNr5xpaEV2614e3fcu29B2CYgCxZB7CpKo0MF+6+xeEt
-	k746ijS+2vQT6uQp0oE1sig3YYI4Zoqc6pnx8k7C6mx7zAfPCrvGxlGXfNY8CB+qzktT
-	k5nkZv9b8u38d6NSn6c7AmcQKcsMqZLPRFZfU=
-Received: by 10.223.105.71 with SMTP id s7mr893096fao.8.1285183004861; Wed, 22
-	Sep 2010 12:16:44 -0700 (PDT)
+	(envelope-from <thomas.frauendorfer@googlemail.com>)
+	id 1OyVOz-0006aY-2A
+	for grub-devel@gnu.org; Wed, 22 Sep 2010 15:54:49 -0400
+Received: by eyh5 with SMTP id 5so341699eyh.0
+	for <grub-devel@gnu.org>; Wed, 22 Sep 2010 12:54:48 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=googlemail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:received:in-reply-to
+	:references:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=XbKi8XQiWtOl+fhxEZoF7iUdi1nePjSZl0iEH0ETZ6c=;
+	b=Hh3K18D2++WHNPIyog3wfDEOqZWqKTIqO2JmtAk6uiItcwdlKr1d+dCixeCVT1WWgt
+	hANBqgvPeGGBDEuSPDbCyQlfv82cSFBLZ9GNLJPLNCRxsHEO/2ZIduStRJRxwrXCkPf0
+	aMLhZ2AL9CjtYdmORoXPbplYnAgMsqE+Lf8wE=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=googlemail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=PE3WGZmPj8n8POJwuHdedYPdWG1Hbg1uhaMLGDZ8D43pr5FHiCgjS0wpFw6GaEyLBX
+	n/0Ggv58zspfcgv1U9+mLEt17eJ7/+ZLxqj1y45cxIPB5sxy7ZraNc3dAHRyy3nNTETC
+	Auy/DY8If0Q44w4CVG9+3HuN2GQgEzQ/JdjDM=
 MIME-Version: 1.0
-Received: by 10.223.30.3 with HTTP; Wed, 22 Sep 2010 12:16:24 -0700 (PDT)
-From: Patrick Doyle <wpdster@gmail.com>
-Date: Wed, 22 Sep 2010 15:16:24 -0400
-Message-ID: <AANLkTimuK6NoJ_a48PumUM5KJCCufnNeK7cMiaC3D4p-@mail.gmail.com>
-To: grub-devel@gnu.org
+Received: by 10.213.34.148 with SMTP id l20mr1254964ebd.1.1285185287891; Wed,
+	22 Sep 2010 12:54:47 -0700 (PDT)
+Received: by 10.14.122.212 with HTTP; Wed, 22 Sep 2010 12:54:47 -0700 (PDT)
+In-Reply-To: <20100922174532.GY8579@caffeine.csclub.uwaterloo.ca>
+References: <4C9A249E.2060100@miray.de>
+	<20100922161446.GU8579@caffeine.csclub.uwaterloo.ca>
+	<AANLkTinrEhKnOnFNvcF84YJxWfPOYmRETQ5n9LsjxO5a@mail.gmail.com>
+	<20100922174532.GY8579@caffeine.csclub.uwaterloo.ca>
+Date: Wed, 22 Sep 2010 21:54:47 +0200
+Message-ID: <AANLkTinP03yx32LnTZGqD1-bohcDvGgpWgKmhQZP8P-H@mail.gmail.com>
+From: Thomas Frauendorfer <thomas.frauendorfer@googlemail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
 Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Booting 64-bit Linux on a Macbook5,2
+Subject: Re: [PATCH] Workaround for usb boot failure on some mainboards
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,22 +59,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 22 Sep 2010 19:16:49 -0000
+X-List-Received-Date: Wed, 22 Sep 2010 19:54:51 -0000
 
-Help,
-I don't know where to turn here.  It seems that every thread I've
-found that describes this ends with "and now it works", but I can't
-seem to get there.
+On Wed, Sep 22, 2010 at 7:45 PM, Lennart Sorensen
+<lsorense@csclub.uwaterloo.ca> wrote:
+> On Wed, Sep 22, 2010 at 06:52:46PM +0200, Thomas Frauendorfer wrote:
+>> Well, I think I didn't state the problem clearly enough:
+>> The bios doesn't write to the disk, it just changes the value on the
+>> fly when the bootloader is reading the bpb through a bios method.
+>> The workaroud also doesn't change the disk, it only reads the
+>> necessary information from a region the bios doesn't mess up on the
+>> fly...
+>
+> Still a bug. =A0It can NOT assume things about what is being booted.
+> Don't assume FAT16 unless you checked explicitly that it is FAT16.
 
-I have installed 64-bit Ubuntu 10.04 on a Macbook5,2.  I would like to
-boot this without the acpi=off parameter that is currently required.
-Once, in the past, I installed grub-efi in the /efi folder and was
-able to boot a 32-bit Ubuntu installation on this hardware.  But I
-have since installed the 64-bit version and can no longer get it to
-boot.  It gets as far as displaying the message about loading initrd
-and stops there.
-
-Can anybody help me figure out where to go from here?
-
---wpd
+I know, that a bios must not assume anything about a file system it
+hasn't checked. But it does and I can't change that and because of
+that bug booting from an usb-stick fails on that mainboard (and most
+likely a few others at well).
 
