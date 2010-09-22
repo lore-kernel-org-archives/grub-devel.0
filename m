@@ -1,52 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OyVP3-0006O5-DR
-	for mharc-grub-devel@gnu.org; Wed, 22 Sep 2010 15:54:53 -0400
-Received: from [140.186.70.92] (port=47670 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OyVP0-0006Mi-Ku
-	for grub-devel@gnu.org; Wed, 22 Sep 2010 15:54:51 -0400
+	id 1OyWNh-0002eS-A4
+	for mharc-grub-devel@gnu.org; Wed, 22 Sep 2010 16:57:33 -0400
+Received: from [140.186.70.92] (port=60120 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OyWNe-0002eM-B4
+	for grub-devel@gnu.org; Wed, 22 Sep 2010 16:57:31 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <thomas.frauendorfer@googlemail.com>)
-	id 1OyVOz-0006ah-7Y
-	for grub-devel@gnu.org; Wed, 22 Sep 2010 15:54:50 -0400
-Received: from mail-ey0-f169.google.com ([209.85.215.169]:35353)
+	(envelope-from <btrotter@gmail.com>) id 1OyWNd-00047w-9W
+	for grub-devel@gnu.org; Wed, 22 Sep 2010 16:57:30 -0400
+Received: from mail-gx0-f169.google.com ([209.85.161.169]:38966)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <thomas.frauendorfer@googlemail.com>)
-	id 1OyVOz-0006aY-2A
-	for grub-devel@gnu.org; Wed, 22 Sep 2010 15:54:49 -0400
-Received: by eyh5 with SMTP id 5so341699eyh.0
-	for <grub-devel@gnu.org>; Wed, 22 Sep 2010 12:54:48 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=googlemail.com; s=gamma;
+	(envelope-from <btrotter@gmail.com>) id 1OyWNd-00047p-7D
+	for grub-devel@gnu.org; Wed, 22 Sep 2010 16:57:29 -0400
+Received: by gxk24 with SMTP id 24so509762gxk.0
+	for <grub-devel@gnu.org>; Wed, 22 Sep 2010 13:57:28 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:received:in-reply-to
 	:references:date:message-id:subject:from:to:content-type
 	:content-transfer-encoding;
-	bh=XbKi8XQiWtOl+fhxEZoF7iUdi1nePjSZl0iEH0ETZ6c=;
-	b=Hh3K18D2++WHNPIyog3wfDEOqZWqKTIqO2JmtAk6uiItcwdlKr1d+dCixeCVT1WWgt
-	hANBqgvPeGGBDEuSPDbCyQlfv82cSFBLZ9GNLJPLNCRxsHEO/2ZIduStRJRxwrXCkPf0
-	aMLhZ2AL9CjtYdmORoXPbplYnAgMsqE+Lf8wE=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=googlemail.com; s=gamma;
+	bh=JRkacaxUX7nOvaNeEi1cIOBS80VWTUFSu07OqLPGPng=;
+	b=k0L+rXlxjW20egv4ew4lI2b4zWSPDCn46N6ujuxDrwvif4Zeg/D0cGcnviKRdQk9zL
+	mCDOGqLWiF7nZIz/v+sAqDnddKf7oN4MCveL338ktf/Mj4QIjfZ50R6QXaPMswc9KFHD
+	toCFqmtrNwbN+R+1LFNlukecH0si+wAkpllHg=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
 	:content-type:content-transfer-encoding;
-	b=PE3WGZmPj8n8POJwuHdedYPdWG1Hbg1uhaMLGDZ8D43pr5FHiCgjS0wpFw6GaEyLBX
-	n/0Ggv58zspfcgv1U9+mLEt17eJ7/+ZLxqj1y45cxIPB5sxy7ZraNc3dAHRyy3nNTETC
-	Auy/DY8If0Q44w4CVG9+3HuN2GQgEzQ/JdjDM=
+	b=ni61xWou6P1JuPmSaCE3PfTV0Pjwv8a99O3Kc/mSsr9WBrWHtx/xbK1I7CFQTfVkRu
+	lOftNf/Ucrcq0Pf7DEELOGj/Eeuj53zZmysCHwGoH3IEl95VQb3rrigme//ySV5o5gls
+	g5ae5/U31bGE/eyv7M60jwkOX2Bc/vyquYQy4=
 MIME-Version: 1.0
-Received: by 10.213.34.148 with SMTP id l20mr1254964ebd.1.1285185287891; Wed,
-	22 Sep 2010 12:54:47 -0700 (PDT)
-Received: by 10.14.122.212 with HTTP; Wed, 22 Sep 2010 12:54:47 -0700 (PDT)
-In-Reply-To: <20100922174532.GY8579@caffeine.csclub.uwaterloo.ca>
-References: <4C9A249E.2060100@miray.de>
-	<20100922161446.GU8579@caffeine.csclub.uwaterloo.ca>
-	<AANLkTinrEhKnOnFNvcF84YJxWfPOYmRETQ5n9LsjxO5a@mail.gmail.com>
-	<20100922174532.GY8579@caffeine.csclub.uwaterloo.ca>
-Date: Wed, 22 Sep 2010 21:54:47 +0200
-Message-ID: <AANLkTinP03yx32LnTZGqD1-bohcDvGgpWgKmhQZP8P-H@mail.gmail.com>
-From: Thomas Frauendorfer <thomas.frauendorfer@googlemail.com>
+Received: by 10.220.30.139 with SMTP id u11mr396919vcc.217.1285189047461; Wed,
+	22 Sep 2010 13:57:27 -0700 (PDT)
+Received: by 10.220.74.204 with HTTP; Wed, 22 Sep 2010 13:57:27 -0700 (PDT)
+In-Reply-To: <4C9A4457.4040800@gmail.com>
+References: <1285054276.10425.39.camel@hp.my.own.domain>
+	<20100921145445.GQ8579@caffeine.csclub.uwaterloo.ca>
+	<4C9A2C8A.5070904@cfl.rr.com>
+	<20100922164428.GW8579@caffeine.csclub.uwaterloo.ca>
+	<4C9A3821.1060306@gmail.com>
+	<20100922174422.GX8579@caffeine.csclub.uwaterloo.ca>
+	<4C9A4457.4040800@gmail.com>
+Date: Thu, 23 Sep 2010 06:27:27 +0930
+Message-ID: <AANLkTikskgCVafeDM970xbE8nWL=va7chOUo76L23vxp@mail.gmail.com>
+From: Brendan Trotter <btrotter@gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Workaround for usb boot failure on some mainboards
+Subject: Re: Improperly nested partitions, help needed!
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,23 +59,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 22 Sep 2010 19:54:51 -0000
+X-List-Received-Date: Wed, 22 Sep 2010 20:57:32 -0000
 
-On Wed, Sep 22, 2010 at 7:45 PM, Lennart Sorensen
-<lsorense@csclub.uwaterloo.ca> wrote:
-> On Wed, Sep 22, 2010 at 06:52:46PM +0200, Thomas Frauendorfer wrote:
->> Well, I think I didn't state the problem clearly enough:
->> The bios doesn't write to the disk, it just changes the value on the
->> fly when the bootloader is reading the bpb through a bios method.
->> The workaroud also doesn't change the disk, it only reads the
->> necessary information from a region the bios doesn't mess up on the
->> fly...
->
-> Still a bug. =A0It can NOT assume things about what is being booted.
-> Don't assume FAT16 unless you checked explicitly that it is FAT16.
+Hi,
 
-I know, that a bios must not assume anything about a file system it
-hasn't checked. But it does and I can't change that and because of
-that bug booting from an usb-stick fails on that mainboard (and most
-likely a few others at well).
+2010/9/23 Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com>:
+> On 09/22/2010 07:44 PM, Lennart Sorensen wrote:
+>> On Wed, Sep 22, 2010 at 07:08:49PM +0200, Gr=C3=A9goire Sutre wrote:
+>>> On 09/22/2010 18:44, Lennart Sorensen wrote:
+>>>
+>>>> After all msdos partitions tables may only exist in MBR and extended
+>>>> partitions
+>>>>
+>>> According to which standard?
+>>>
+>> Well, I think DOS and common practice.
+>>
+>> Can you think of any OS that supports any other cases?
+>>
+>>
+> Minix.
+
+Lennart Sorensen is entirely correct. If both Minix and GRUB are
+broken, then both Minix and GRUB should be fixed...
+
+
+Cheers,
+
+Brendan
 
