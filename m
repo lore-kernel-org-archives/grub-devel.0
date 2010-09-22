@@ -1,34 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OyRy9-0001lx-QW
-	for mharc-grub-devel@gnu.org; Wed, 22 Sep 2010 12:14:53 -0400
-Received: from [140.186.70.92] (port=41155 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OyRy4-0001kM-Sb
-	for grub-devel@gnu.org; Wed, 22 Sep 2010 12:14:51 -0400
+	id 1OySMB-0003Km-Bx
+	for mharc-grub-devel@gnu.org; Wed, 22 Sep 2010 12:39:43 -0400
+Received: from [140.186.70.92] (port=50771 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OySM8-0003Jj-U0
+	for grub-devel@gnu.org; Wed, 22 Sep 2010 12:39:41 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1OyRy3-0005fE-IZ
-	for grub-devel@gnu.org; Wed, 22 Sep 2010 12:14:48 -0400
-Received: from caffeine.csclub.uwaterloo.ca ([129.97.134.17]:45806)
+	(envelope-from <psusi@cfl.rr.com>) id 1OySM7-00027q-Rd
+	for grub-devel@gnu.org; Wed, 22 Sep 2010 12:39:40 -0400
+Received: from exhub016-2.exch016.msoutlookonline.net ([207.5.72.164]:53420)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1OyRy3-0005em-GH
-	for grub-devel@gnu.org; Wed, 22 Sep 2010 12:14:47 -0400
-Received: from caffeine.csclub.uwaterloo.ca (localhost [127.0.0.1])
-	by caffeine.csclub.uwaterloo.ca (Postfix) with ESMTP id 27356B253
-	for <grub-devel@gnu.org>; Wed, 22 Sep 2010 12:14:46 -0400 (EDT)
-Received: by caffeine.csclub.uwaterloo.ca (Postfix, from userid 20367)
-	id 1A340B259; Wed, 22 Sep 2010 12:14:46 -0400 (EDT)
-Date: Wed, 22 Sep 2010 12:14:46 -0400
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20100922161446.GU8579@caffeine.csclub.uwaterloo.ca>
-References: <4C9A249E.2060100@miray.de>
+	(envelope-from <psusi@cfl.rr.com>) id 1OySM7-00026z-NU
+	for grub-devel@gnu.org; Wed, 22 Sep 2010 12:39:39 -0400
+Received: from [10.1.1.235] (72.242.190.170) by smtpx16.msoutlookonline.net
+	(207.5.72.190) with Microsoft SMTP Server (TLS) id 8.2.234.1;
+	Wed, 22 Sep 2010 09:19:27 -0700
+Message-ID: <4C9A2C8A.5070904@cfl.rr.com>
+Date: Wed, 22 Sep 2010 12:19:22 -0400
+From: Phillip Susi <psusi@cfl.rr.com>
+User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
+	rv:1.9.2.9) Gecko/20100915 Thunderbird/3.1.4
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <4C9A249E.2060100@miray.de>
-User-Agent: Mutt/1.5.18 (2008-05-17)
-From: lsorense@csclub.uwaterloo.ca (Lennart Sorensen)
-X-Virus-Scanned: ClamAV using ClamSMTP
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] Workaround for usb boot failure on some mainboards
+To: The development of GNU GRUB <grub-devel@gnu.org>
+References: <1285054276.10425.39.camel@hp.my.own.domain>
+	<20100921145445.GQ8579@caffeine.csclub.uwaterloo.ca>
+In-Reply-To: <20100921145445.GQ8579@caffeine.csclub.uwaterloo.ca>
+X-Enigmail-Version: 1.1.1
+Content-Type: text/plain; charset="ISO-8859-1"
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: Windows 2000 SP4, XP SP1+
+Cc: Lennart Sorensen <lsorense@csclub.uwaterloo.ca>
+Subject: Re: Improperly nested partitions, help needed!
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -41,35 +42,17 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 22 Sep 2010 16:14:51 -0000
+X-List-Received-Date: Wed, 22 Sep 2010 16:39:42 -0000
 
-On Wed, Sep 22, 2010 at 05:45:34PM +0200, Thomas Frauendorfer | Miray Software wrote:
-> On some boards, like the AsRock K7S41GX, Grub fails to boot from  
-> superfloppy fat32 formated usb sticks.
->
-> The reason for the boot failure is that  the bios of the  mentioned  
-> board  replaces byte 0x24 of the bpb with the value 0x00 when it's read  
-> through the bios function.
-> In fat16 this byte contains the Disc unit number, so this causes no real  
-> harm there.
-> In fat32 this byte is part of the sectors per FAT information, so by  
-> modifying this value the bios makes Grub unable to read the fat system.
->
-> The attached workaround reads the backup bpb information on fat32  
-> filesystems and uses the sectors per fat information stored there.
->
-> PS: I'm sorry if this mail is a duplicate, but I sent it before but I  
-> wasn't subscribed so it might have been blocked/dropped before
+On 9/21/2010 10:54 AM, Lennart Sorensen wrote:
+>> How to resolve this problem? According to fdisk the sda1 and sda3 partitions are _not_ overlapping:
+>> Additionally, does the same warning have to be repeated so many times for every kernel entry???
+> 
+> It did not say they overlapped.  It said it found a partition table
+> inside sda3 which is improper given it is not an extended partition
+> (sda4 is).
 
-Wouldn't that be a bug in the BIOS?  Don't go writing to a drive you
-don't know what contains.  It could be something other tahn fat16 after
-all (what if it was a linux kernel with a bootheader on it and not a
-filesystem at all?)
-
-Sounds like the BIOS needs fixing badly.  Nothing wrong with making
-grub more robust against corrupt filesystems, but it doesn't actually
-fix the bug in the BIOS.
-
--- 
-Len Sorensen
+This sounds like a bug in grub.  It should not be looking for an EBR
+inside a non extended partition, so if there happens to be some old data
+there that looks like one, it should not matter.
 
