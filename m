@@ -1,35 +1,54 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Oyu8b-0002aK-4i
-	for mharc-grub-devel@gnu.org; Thu, 23 Sep 2010 18:19:33 -0400
-Received: from [140.186.70.92] (port=56639 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Oyu8Y-0002a0-Rw
-	for grub-devel@gnu.org; Thu, 23 Sep 2010 18:19:32 -0400
+	id 1OyuSV-00070o-JP
+	for mharc-grub-devel@gnu.org; Thu, 23 Sep 2010 18:40:07 -0400
+Received: from [140.186.70.92] (port=47666 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OyuSS-0006zi-L5
+	for grub-devel@gnu.org; Thu, 23 Sep 2010 18:40:05 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <cjwatson@ubuntu.com>) id 1Oyu8X-0002C8-It
-	for grub-devel@gnu.org; Thu, 23 Sep 2010 18:19:30 -0400
-Received: from smarthost02.mail.zen.net.uk ([212.23.3.141]:56298)
+	(envelope-from <phcoder@gmail.com>) id 1OyuSR-0006Ci-HK
+	for grub-devel@gnu.org; Thu, 23 Sep 2010 18:40:04 -0400
+Received: from mail-fx0-f41.google.com ([209.85.161.41]:52799)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <cjwatson@ubuntu.com>)
-	id 1Oyu8V-0002Bj-Aq; Thu, 23 Sep 2010 18:19:27 -0400
-Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost02.mail.zen.net.uk with esmtp (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>)
-	id 1Oyu8T-000763-Oa; Thu, 23 Sep 2010 22:19:26 +0000
-Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
-	(Debian)) id 1Oyu8S-0006MY-00; Thu, 23 Sep 2010 23:19:24 +0100
-Date: Thu, 23 Sep 2010 23:19:24 +0100
-From: Colin Watson <cjwatson@ubuntu.com>
-To: Richard Stallman <rms@gnu.org>
-Message-ID: <20100923221923.GA21862@riva.ucam.org>
+	(envelope-from <phcoder@gmail.com>) id 1OyuSR-0006CU-BC
+	for grub-devel@gnu.org; Thu, 23 Sep 2010 18:40:03 -0400
+Received: by fxm10 with SMTP id 10so1745921fxm.0
+	for <grub-devel@gnu.org>; Thu, 23 Sep 2010 15:40:01 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:x-enigmail-version:content-type;
+	bh=O4WuVx+XB+Jri9F3duF/RSNhMEIFj1h9oq8hUtw+5lg=;
+	b=srl9D1NaWKEHK6Ktrdo0m/bIw2hHWTqLF80pgmH4uNTfM/5B0y7fSoiFswm/yMCII7
+	Uv6HzAUECaTKxVT8x1weYiEwg3dDYbmu2hD1Risw5J1Yzbi42RVWKSczAhbPa6I7f0e0
+	KjLPUyi8GaFh5YG3wGJGyFWQuuKbDvdH5hKMo=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	b=wT/J18xLnMwVwvmLKsMUfbp1Y/tXssY1otwtbcpQs4FrlPd3F0oFJvRSnnw/epJOhm
+	3TfnFkMFA4J3DiNkDIwiXe+DZaZLlUhddSKEOMF8LRRRwZ8xj/ilkNFWpbpPBcqBGacb
+	FZwClRTommhtOQjNpdqMXI2haKjC3woqE3zUM=
+Received: by 10.223.119.74 with SMTP id y10mr2681284faq.81.1285281600152;
+	Thu, 23 Sep 2010 15:40:00 -0700 (PDT)
+Received: from debian.bg45.phnet (gprs13.swisscom-mobile.ch [193.247.250.13])
+	by mx.google.com with ESMTPS id k15sm651854fai.16.2010.09.23.15.39.57
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Thu, 23 Sep 2010 15:39:58 -0700 (PDT)
+Message-ID: <4C9BD735.3000104@gmail.com>
+Date: Fri, 24 Sep 2010 00:39:49 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
+	rv:1.9.1.11) Gecko/20100805 Icedove/3.0.6
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Originating-Smarthost02-IP: [82.69.40.219]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-Cc: grub-devel@gnu.org
-Subject: Guidance on conflicts between GNU GRUB and proprietary software
+To: grub-devel@gnu.org
+References: <4C9B861D.9000106@gmail.com>
+In-Reply-To: <4C9B861D.9000106@gmail.com>
+X-Enigmail-Version: 1.0.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig8309FB631975DE1D296C9C16"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] Uninitialized variable
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,149 +61,72 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 23 Sep 2010 22:19:32 -0000
+X-List-Received-Date: Thu, 23 Sep 2010 22:40:05 -0000
 
-Hi Richard,
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig8309FB631975DE1D296C9C16
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-We've had some (amicable!) disagreements in the GRUB development team
-regarding a question of how far we should go out of our way to avoid
-conflicts with certain types of mainly proprietary software, and
-Vladimir Serbinenko, our current maintainer, suggested that I ask you
-for guidance.
-
-http://lists.gnu.org/archive/html/grub-devel/2010-08/msg00137.html
-offers a rough outline of the root of the issue, although not of all the
-ensuing discussion.  I seem to remember that you often don't have
-convenient web access, so I'll try to summarise here.
-
-
-On systems using MBR partition tables, GRUB generally makes use of the
-boot track (sectors 1-62) to store some of its code, as well as the boot
-sector itself.  In GRUB Legacy, this was Stage 1.5; in GRUB 2, this is
-core.img.  In either case, it contains enough code to read the remainder
-of GRUB from an ordinary filesystem.  There are alternatives to this
-strategy: we could embed core.img in reserved space at the start of a
-filesystem instead, except that the most common filesystems in current
-use don't provide enough space for us; or we could store core.img (or
-Stage 2 in GRUB Legacy) as an ordinary file and hardcode its disk
-offsets, and indeed we do this in some situations where there's no other
-choice.  This tends to be fragile, though, in that filesystem repair
-operations and the like could mean you have to reinstall your boot
-loader, so we encourage people to embed core.img in the boot track
-wherever possible.
-
-Unfortunately, the use of the boot track was never really very clearly
-defined by any of what pass for the standards in the MBR world.  The
-GRUB developers of course tend to take the position that it should be
-obvious that the boot track is owned by the boot loader, but others have
-taken different positions.  From time to time, we get bug reports of the
-general form "I boot Windows and then GRUB doesn't start any more", and
-there often ensues an argument about just whose fault it is.  We've been
-getting these reports rather more now that GRUB 2 is being widely
-deployed, because GRUB 2's core image is somewhat more featureful than
-GRUB Legacy's Stage 1.5 and is thus a few sectors larger, increasing the
-probability of problems.
-
-It appears that, rather than the operating system itself being at fault,
-a number of Windows applications take over a sector in the boot track
-and store bits and pieces of data there.  These applications include
-"licence managers" (for which I have precious little sympathy, as
-they're trying to enforce proprietary licences in sneaky ways by making
-it hard for uninstallation tools to operate properly) and certain backup
-and recovery tools.
+On 09/23/2010 06:53 PM, Gr=C3=A9goire Sutre wrote:
+> Hi,
+>
+> This is catched (as a warning) by gcc 4.1.3 -- gcc 4.4 does not
+> complain (maybe some command-line option is missing?).
+>
+> Gr=C3=A9goire
+>
+>
+> 2010-09-23  Gr=C3=A9goire Sutre  <gregoire.sutre@gmail.com>
+>
+>     * grub-core/commands/acpihalt.c (get_sleep_type): Initialize prev.
+>
+> =3D=3D=3D modified file 'grub-core/commands/acpihalt.c'
+> --- grub-core/commands/acpihalt.c    2010-09-13 18:29:15 +0000
+> +++ grub-core/commands/acpihalt.c    2010-09-23 13:23:46 +0000
+> @@ -134,11 +134,11 @@ skip_ext_op (const grub_uint8_t *ptr, co
+>  }
+>
+>  static int
+>  get_sleep_type (grub_uint8_t *table, grub_uint8_t *end)
+>  {
+> -  grub_uint8_t *ptr, *prev;
+> +  grub_uint8_t *ptr, *prev =3D 0;
+>    int sleep_type =3D -1;
+>
+It should be prev =3D table; Other than that go ahead.
+>    ptr =3D table + sizeof (struct grub_acpi_table_header);
+>    while (ptr < end && prev < ptr)
+>      {
+>
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
 
-Along with some others who e-mailed me when I blogged about this issue,
-Vladimir suggested that GRUB should use an error-correcting code to
-protect itself: codes such as Reed-Solomon can be implemented in not
-much space, and storing two extra sectors of data would allow us to
-correct an entire corrupted sector.  We have no disagreement here; I
-think it's a good idea to make this critical area of code as robust as
-reasonably possible.
-
-I proposed that we spend a little time assembling (on a best-effort
-basis) a list of signatures of foreign software using the boot track.
-It's straightforward for grub-setup to notice that one of the sectors it
-needs matches a particular signature, and to write the core image in
-such a way as to avoid it; in fact I was pleased to find that this
-didn't require changing the boot sector and hard disk bootstrap assembly
-code at all!  I have posted a complete working patch for this containing
-a handful of known signatures, which needs only to be fleshed out with
-some more signatures gathered from users having this kind of trouble;
-and I have been working on gathering this information from bug reports.
-This is where our disagreement arises.
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
-Vladimir's position, as stated on IRC today, is that:
 
-  * Trying to avoid sectors in this way goes beyond simply protecting
-    ourselves, yielding territory that ought to be ours.  In some sense,
-    it recognises the legitimacy of the other software in question.
+--------------enig8309FB631975DE1D296C9C16
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
-  * It is only worth doing this if the companies producing this software
-    give a valid justification.  If they get in contact with us to do
-    so, then we should be able to find a better way to collaborate
-    anyway.
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.10 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-  * Users may even welcome our inadvertent interference with the time
-    counter on some piece of proprietary software ...
+iF4EAREKAAYFAkyb1zsACgkQNak7dOguQgli8gEAxE3rrkUdmeXp2EMkulzVD8Xn
+wLKn/RBBntxeWgs7/qQA/0M7nB1dL4Bb2/r7c6el4HFwZPm8zRTXfXv0Fi6HgOvM
+=gYAS
+-----END PGP SIGNATURE-----
 
-My position (and I'm sorry that this is unbalanced because I've gone to
-more length - perhaps Vladimir can expand on his) is that:
-
-  * Regrettably, given that I see no practical alternative, I think our
-    own justification for using the boot track isn't quite as absolutely
-    solid as we'd like to think, given the lack of standardisation; it's
-    a manifest fact that we're not the only children trying to play in
-    this sandpit.
-
-  * It's not clear that all the companies doing this are using the boot
-    track as a tool to restrict users' freedom, even though some
-    certainly are.  Some of the programs known to cause issues are
-    backup and recovery tools, and I can imagine reasonable if arguably
-    misguided reasons for them to want to store data outside any
-    partition; maybe I'm naïve but it seems more likely that their
-    purpose is purely technical rather than to restrict freedom.
-
-  * The fact that this problem occurs with increased probability when
-    using GRUB 2 vs. GRUB Legacy means that some users have gone back to
-    GRUB Legacy to avoid this problem, commonly saying something like
-    "you must have changed something in GRUB 2 to cause this; why don't
-    you put it back the way it was?".  As a GRUB 2 developer who finds
-    the new source base an order of magnitude more hackable and
-    maintainable than the old, I want to fix any reason why somebody
-    would feel they needed to use GRUB Legacy.
-
-  * Most importantly, I feel that this is a situation where insisting on
-    our total ownership of the boot track may be self-limiting.  Some of
-    the programs appear to be popular ones with many users who genuinely
-    want to use them despite their non-freedom, and they've been known
-    to get upset when their sector in the boot track vanishes, to the
-    point where users have to reinstall the program in question; for
-    people with dual-boot systems this is a severe problem.
-
-    On one hand, this casts proprietary software in a bad light: it's
-    the awkward thing you have to reinstall all the time.  Searching the
-    web for anecdotes I do find some more thoughtful users taking this
-    position.  On the other hand, their proprietary software only breaks
-    when they install free software, and many users don't think through
-    the reasons behind that.  I'm concerned that this casts us as the
-    villain: we look like the vandals who break things, and when we
-    aren't involved there's no problem.  I find it difficult to defend
-    our rightness when we're not the ones sitting there with a broken
-    system.
-
-
-There are various technical arguments to be made, but I think the core
-issue under dispute is an ethical/strategic one: to what extent should
-free software go out of its way here to avoid inadvertently limiting its
-usefulness due to conflicts with proprietary software?  Are we setting
-an undesirable precedent if we come down on one or other side of this,
-or should this kind of thing be considered case-by-case?  We'd value
-your comments on this.
-
-Thanks,
-
--- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+--------------enig8309FB631975DE1D296C9C16--
 
