@@ -1,47 +1,29 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Oyk6i-0000zq-8c
-	for mharc-grub-devel@gnu.org; Thu, 23 Sep 2010 07:36:56 -0400
-Received: from [140.186.70.92] (port=54189 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Oyk6f-0000zi-Sc
-	for grub-devel@gnu.org; Thu, 23 Sep 2010 07:36:55 -0400
+	id 1OylLS-0001vJ-P3
+	for mharc-grub-devel@gnu.org; Thu, 23 Sep 2010 08:56:14 -0400
+Received: from [140.186.70.92] (port=37136 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1OylLP-0001sH-HG
+	for grub-devel@gnu.org; Thu, 23 Sep 2010 08:56:12 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <gregoire.sutre@gmail.com>) id 1Oyk6e-0005sP-Ge
-	for grub-devel@gnu.org; Thu, 23 Sep 2010 07:36:53 -0400
-Received: from mail-ww0-f49.google.com ([74.125.82.49]:60409)
+	(envelope-from <blusseau@zetam.org>) id 1OylLN-0006sr-N2
+	for grub-devel@gnu.org; Thu, 23 Sep 2010 08:56:11 -0400
+Received: from smtpout01s1.x-echo.com ([193.252.149.37]:42338)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <gregoire.sutre@gmail.com>) id 1Oyk6e-0005sF-6v
-	for grub-devel@gnu.org; Thu, 23 Sep 2010 07:36:52 -0400
-Received: by wwb24 with SMTP id 24so1618471wwb.30
-	for <grub-devel@gnu.org>; Thu, 23 Sep 2010 04:36:51 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:content-type;
-	bh=G4fX+68Lzne0ixzZsPOTPPst43FpHVzYzQ9ww/rNZXk=;
-	b=snQeaPcXO8PVGRclnc3+ywrJY113iGH/8i5wDujAHNV7cPyj4lR3nGt7xDhI5N1mDF
-	h6N7ToQSXJ1S4hdnlvNBoytu0KUfREhLg/5PTpUIlIArFo6OkCDu4aZR/ZJ5YAhlGbFk
-	x1c6DRPV2bVVDvD2N+TO/r0o319OeC/We3A8s=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject
-	:content-type;
-	b=LGPwDrbCIlAHDpYzH07DwZe4Z/XnZxTWyQXup2ts4ojBGa75HG+BqeBX7rXZe7kdSH
-	/lLxKGGVzThuc5iT+nuFfT8zPmju3u5gBeER7aa1y+9WZ+UsQhd+0UEXjcVk3L54mXN6
-	TkrraiUvMglFo7IAejdLHTHAZWbWmJrAhHdWY=
-Received: by 10.216.157.72 with SMTP id n50mr8169884wek.4.1285241811297;
-	Thu, 23 Sep 2010 04:36:51 -0700 (PDT)
-Received: from [147.210.129.4] (laptop-147-210-129-4.labri.fr [147.210.129.4])
-	by mx.google.com with ESMTPS id k83sm423018weq.14.2010.09.23.04.36.50
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Thu, 23 Sep 2010 04:36:50 -0700 (PDT)
-Message-ID: <4C9B3BD0.3060108@gmail.com>
-Date: Thu, 23 Sep 2010 13:36:48 +0200
-From: =?ISO-8859-1?Q?Gr=E9goire_Sutre?= <gregoire.sutre@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; NetBSD i386; en-US;
-	rv:1.9.1.11) Gecko/20100723 Lightning/1.0b2pre Shredder/3.0.6
-MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="------------060908090009060908030407"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: [PATCH] Fix getline name clash
+	(envelope-from <blusseau@zetam.org>) id 1OylLN-0006sE-Ev
+	for grub-devel@gnu.org; Thu, 23 Sep 2010 08:56:09 -0400
+Received: from colinux.localdomain (localhost.localdomain [127.0.0.1])
+	by colinux.localdomain (SMTP Server) with ESMTP id D4DCCFE4F
+	for <grub-devel@gnu.org>; Thu, 23 Sep 2010 14:56:04 +0200 (CEST)
+Mime-Version: 1.0
+Content-Type: multipart/mixed; boundary=MIMEBOUNDARY
+To: grub-devel@gnu.org
+From: Yves Blusseau <blusseau@zetam.org>
+Date: Thu, 23 Sep 2010 14:56:04 +0200
+Message-ID: <20100923125547.770.10656.stgit@colinux.localdomain>
+User-Agent: StGit/0.15-97-g9680
+X-AV-Checked: ClamAV using ClamSMTP
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: [PATCH] Add missing includes.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,127 +36,175 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 23 Sep 2010 11:36:55 -0000
+X-List-Received-Date: Thu, 23 Sep 2010 12:56:12 -0000
 
-This is a multi-part message in MIME format.
---------------060908090009060908030407
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 8bit
+This is a MIME message.
 
-Hi,
+--MIMEBOUNDARY
+Content-Disposition: inline
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 
-On NetBSD 5, the latest trunk does not build:
+    * grub-core/lib/LzmaEnc.c: Likewise.
+    * grub-core/script/lexer.c: Likewise.
+    * grub-core/script/yylex.l: Likewise.
+    * util/grub-macho2img.c: Likewise.
+    * util/grub-menulst2cfg.c: Likewise.
+    * util/grub-mklayout.c: Likewise.
+    * util/grub-mkpasswd-pbkdf2.c
+    * util/grub-mkrelpath.c: Likewise.
+    * util/resolve.c: Likewise.
+---
+ grub-core/lib/LzFind.c      |    3 +++
+ grub-core/lib/LzmaEnc.c     |    2 ++
+ grub-core/script/lexer.c    |    2 ++
+ grub-core/script/yylex.l    |    2 ++
+ util/grub-macho2img.c       |    2 ++
+ util/grub-menulst2cfg.c     |    2 ++
+ util/grub-mklayout.c        |    2 ++
+ util/grub-mkpasswd-pbkdf2.c |    2 ++
+ util/grub-mkrelpath.c       |    2 ++
+ util/resolve.c              |    2 ++
+ 10 files changed, 21 insertions(+), 0 deletions(-)
 
-$ ./autogen.sh ; ./configure CFLAGS='-std=gnu99' ; gmake
-[...]
-gcc -DHAVE_CONFIG_H -I.  -Wall -W -I./include -DGRUB_UTIL=1 
--DGRUB_LIBDIR=\"/usr/local/lib/grub\" 
--DLOCALEDIR=\"/usr/local/share/locale\"  -DGRUB_MACHINE_PCBIOS=1 
--DGRUB_MACHINE=I386_PC -DGRUB_FILE=\"grub-core/script/lexer.c\" -I. -I. 
--I. -I. -I./include -I./include -I./grub-core/gnulib 
--I./grub-core/gnulib -I./grub-core/lib/libgcrypt_wrap    -Wno-undef 
--Wno-sign-compare -Wno-unused -Wno-error -Wno-missing-field-initializers 
-  -std=gnu99 -MT grub-core/script/libgrub_a-lexer.o -MD -MP -MF 
-grub-core/script/.deps-util/libgrub_a-lexer.Tpo -c -o 
-grub-core/script/libgrub_a-lexer.o `test -f 'grub-core/script/lexer.c' 
-|| echo './'`grub-core/script/lexer.c
-grub-core/script/lexer.c: In function 'grub_script_lexer_yywrap':
-grub-core/script/lexer.c:136: error: 'struct grub_lexer_param' has no 
-member named 'rpl_getline'
-grub-core/script/lexer.c:144: error: 'struct grub_lexer_param' has no 
-member named 'rpl_getline'
-grub-core/script/lexer.c: In function 'grub_script_lexer_init':
-grub-core/script/lexer.c:222: error: 'struct grub_lexer_param' has no 
-member named 'rpl_getline'
+--MIMEBOUNDARY
+Content-Disposition: attachment; filename=add-missing-includes.patch
+MIME-Version: 1.0
+Content-Type: text/plain; name=add-missing-includes.patch; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 
-
-I believe that this comes from grub-core/gnulib/stdio.in.h, which
-contains:
-
-#if @GNULIB_GETLINE@
-/* [...] */
-# if @REPLACE_GETLINE@
-#  if !(defined __cplusplus && defined GNULIB_NAMESPACE)
-#   undef getline
-#   define getline rpl_getline
-#  endif
-
-On my system, both @GNULIB_GETLINE@ and @REPLACE_GETLINE@ get replaced
-by 1 in the generated file grub-core/gnulib/stdio.h.  This file gets
-included in the above compilation command, which leads to a
-substitution of `getline' by `rpl_getline' in lexer.c, even for the
-accesses to the field `getline' of the struct grub_lexer_param.
-
-The attached patch simply renames this field by `getnewline'.
-
-Grégoire
-
---------------060908090009060908030407
-Content-Type: text/plain;
- name="patch-getline.diff"
-Content-Transfer-Encoding: 8bit
-Content-Disposition: attachment;
- filename="patch-getline.diff"
-
-=== modified file 'ChangeLog'
---- ChangeLog	2010-09-23 00:10:44 +0000
-+++ ChangeLog	2010-09-23 11:18:51 +0000
-@@ -1,3 +1,10 @@
-+2010-09-23  GrÃ©goire Sutre  <gregoire.sutre@gmail.com>
+diff --git a/grub-core/lib/LzFind.c b/grub-core/lib/LzFind.c
+index cd7a1cb..d2bb15c 100644
+--- a/grub-core/lib/LzFind.c
++++ b/grub-core/lib/LzFind.c
+@@ -24,6 +24,9 @@
+  * See <http://www.7-zip.org>, for more information about LZMA.
+  */
+ 
 +
-+	* include/grub/script_sh.h (grub_lexer_param): Renamed field `getline'
-+	into `getnewline'.
-+	* grub-core/script/lexer.c (grub_script_lexer_yywrap): Likewise.
-+	(grub_script_lexer_init): Likewise.
++#include <config.h>
 +
- 2010-09-23  Vladimir Serbinenko  <phcoder@gmail.com>
+ #include <string.h>
  
- 	Support xz compression on yeeloong.
+ #include <grub/lib/LzFind.h>
+diff --git a/grub-core/lib/LzmaEnc.c b/grub-core/lib/LzmaEnc.c
+index 842d43a..01ffa91 100644
+--- a/grub-core/lib/LzmaEnc.c
++++ b/grub-core/lib/LzmaEnc.c
+@@ -24,6 +24,8 @@
+  * See <http://www.7-zip.org>, for more information about LZMA.
+  */
+ 
++#include <config.h>
++
+ #include <stdio.h>
+ #include <string.h>
+ 
+diff --git a/grub-core/script/lexer.c b/grub-core/script/lexer.c
+index 8d1623f..909b515 100644
+--- a/grub-core/script/lexer.c
++++ b/grub-core/script/lexer.c
+@@ -17,6 +17,8 @@
+  *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+  */
+ 
++#include <config.h>
++
+ #include <grub/parser.h>
+ #include <grub/misc.h>
+ #include <grub/mm.h>
+diff --git a/grub-core/script/yylex.l b/grub-core/script/yylex.l
+index 55620b6..53ae4c5 100644
+--- a/grub-core/script/yylex.l
++++ b/grub-core/script/yylex.l
+@@ -71,6 +71,8 @@ static void  copy_string (struct grub_parser_param *, const char *,
+ 
+ %top{
+ 
++#include <config.h>
++
+ #include <sys/types.h>
+ 
+ typedef size_t yy_size_t;
+diff --git a/util/grub-macho2img.c b/util/grub-macho2img.c
+index 23ffafb..bce0a06 100644
+--- a/util/grub-macho2img.c
++++ b/util/grub-macho2img.c
+@@ -17,6 +17,8 @@
+  *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+  */
+ 
++#include <config.h>
++
+ #include <grub/types.h>
+ #include <grub/macho.h>
+ #include <stdio.h>
+diff --git a/util/grub-menulst2cfg.c b/util/grub-menulst2cfg.c
+index 512239e..e29c6b1 100644
+--- a/util/grub-menulst2cfg.c
++++ b/util/grub-menulst2cfg.c
+@@ -16,6 +16,8 @@
+  *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+  */
+ 
++#include <config.h>
++
+ #include <grub/legacy_parse.h>
+ #include <stdio.h>
+ #include <string.h>
+diff --git a/util/grub-mklayout.c b/util/grub-mklayout.c
+index ac59981..e90d955 100644
+--- a/util/grub-mklayout.c
++++ b/util/grub-mklayout.c
+@@ -16,6 +16,8 @@
+  *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+  */
+ 
++#include <config.h>
++
+ #include <grub/util/misc.h>
+ #include <grub/i18n.h>
+ #include <grub/term.h>
+diff --git a/util/grub-mkpasswd-pbkdf2.c b/util/grub-mkpasswd-pbkdf2.c
+index d552d1a..fe1887f 100644
+--- a/util/grub-mkpasswd-pbkdf2.c
++++ b/util/grub-mkpasswd-pbkdf2.c
+@@ -16,6 +16,8 @@
+  *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+  */
+ 
++#include <config.h>
++
+ #include <grub/types.h>
+ #include <grub/crypto.h>
+ #include <grub/emu/misc.h>
+diff --git a/util/grub-mkrelpath.c b/util/grub-mkrelpath.c
+index eccb49c..3fe3fe6 100644
+--- a/util/grub-mkrelpath.c
++++ b/util/grub-mkrelpath.c
+@@ -17,6 +17,8 @@
+  *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+  */
+ 
++#include <config.h>
++
+ #include <stdio.h>
+ #include <grub/util/misc.h>
+ #include <grub/emu/misc.h>
+diff --git a/util/resolve.c b/util/resolve.c
+index 7eadffd..63bd7cc 100644
+--- a/util/resolve.c
++++ b/util/resolve.c
+@@ -16,6 +16,8 @@
+  *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+  */
+ 
++#include <config.h>
++
+ #include <stdio.h>
+ #include <string.h>
+ #include <stdlib.h>
 
-=== modified file 'grub-core/script/lexer.c'
---- grub-core/script/lexer.c	2010-09-04 05:26:23 +0000
-+++ grub-core/script/lexer.c	2010-09-23 07:32:35 +0000
-@@ -133,7 +133,7 @@ grub_script_lexer_yywrap (struct grub_pa
-   if (! lexerstate->refs && ! lexerstate->prefix && ! input)
-     return 1;
- 
--  if (! lexerstate->getline && ! input)
-+  if (! lexerstate->getnewline && ! input)
-     {
-       grub_script_yyerror (parserstate, "unexpected end of file");
-       return 1;
-@@ -141,7 +141,7 @@ grub_script_lexer_yywrap (struct grub_pa
- 
-   line = 0;
-   if (! input)
--    lexerstate->getline (&line, 1);
-+    lexerstate->getnewline (&line, 1);
-   else
-     line = grub_strdup (input);
- 
-@@ -219,7 +219,7 @@ grub_script_lexer_init (struct grub_pars
-       return 0;
-     }
- 
--  lexerstate->getline = getline;	/* rest are all zeros already */
-+  lexerstate->getnewline = getline;	/* rest are all zeros already */
-   if (yylex_init (&lexerstate->yyscanner))
-     {
-       grub_free (lexerstate->text);
-
-=== modified file 'include/grub/script_sh.h'
---- include/grub/script_sh.h	2010-09-04 17:04:32 +0000
-+++ include/grub/script_sh.h	2010-09-23 07:33:42 +0000
-@@ -160,7 +160,7 @@ struct grub_lexer_param
- {
-   /* Function used by the lexer to get a new line when more input is
-      expected, but not available.  */
--  grub_reader_getline_t getline;
-+  grub_reader_getline_t getnewline;
- 
-   /* A reference counter.  If this is >0 it means that the parser
-      expects more tokens and `getline' should be called to fetch more.
-
-
---------------060908090009060908030407--
+--MIMEBOUNDARY--
 
