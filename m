@@ -1,40 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1OyoeM-0001tK-Oh
-	for mharc-grub-devel@gnu.org; Thu, 23 Sep 2010 12:27:58 -0400
-Received: from [140.186.70.92] (port=42455 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1OyoeI-0001oj-Vv
-	for grub-devel@gnu.org; Thu, 23 Sep 2010 12:27:55 -0400
+	id 1Oyp3V-0002NT-I0
+	for mharc-grub-devel@gnu.org; Thu, 23 Sep 2010 12:53:57 -0400
+Received: from [140.186.70.92] (port=58163 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Oyp3S-0002M3-8j
+	for grub-devel@gnu.org; Thu, 23 Sep 2010 12:53:56 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <gregoire.sutre@gmail.com>) id 1OyoeG-0003aj-U0
-	for grub-devel@gnu.org; Thu, 23 Sep 2010 12:27:54 -0400
-Received: from mail-ww0-f49.google.com ([74.125.82.49]:50552)
+	(envelope-from <gregoire.sutre@gmail.com>) id 1Oyp3Q-0000x5-Fw
+	for grub-devel@gnu.org; Thu, 23 Sep 2010 12:53:53 -0400
+Received: from mail-ww0-f49.google.com ([74.125.82.49]:51875)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <gregoire.sutre@gmail.com>) id 1OyoeG-0003aJ-Ns
-	for grub-devel@gnu.org; Thu, 23 Sep 2010 12:27:52 -0400
-Received: by wwb24 with SMTP id 24so1972105wwb.30
-	for <grub-devel@gnu.org>; Thu, 23 Sep 2010 09:27:51 -0700 (PDT)
+	(envelope-from <gregoire.sutre@gmail.com>) id 1Oyp3Q-0000ws-BV
+	for grub-devel@gnu.org; Thu, 23 Sep 2010 12:53:52 -0400
+Received: by wwb24 with SMTP id 24so2006909wwb.30
+	for <grub-devel@gnu.org>; Thu, 23 Sep 2010 09:53:51 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from
 	:user-agent:mime-version:to:subject:content-type
 	:content-transfer-encoding;
-	bh=JgW+wPhYlMI7S5csIv4KXvsDKQGOkgA3Ap65LjV3mw4=;
-	b=V3g9mBz1uvrq80vZ87Oa2FB8vELLOLGK3BMYRTENGwJH3LLSgpufgQLGaUBcOleQ3t
-	mJWNJN1rkL/yjljpK7KYtq2KfrevhfqRo5wGdbDrR6K7CwVjW/DFEHZWQy2ygmZq5eOO
-	95BwitfN2LyxOF6z5cMQLmam+f9xSMDJg6P/s=
+	bh=5pVCZ3PtpoJLl8veX5UAzf5Ckol8gwC4x3eOjav23zI=;
+	b=whMFGlgQC5uhtpIMzpTm4Oa7ToSZoRuOXeKEJ0Vtqc+mjuKUmHdtYZmw83dsWlzFag
+	wzQtOKg+Tw9I3NVGsbwhEzZZfskXCgGlboqxCtAjyDBPavhEkbsjIeNyiJVbcbHprrqT
+	5x1haeL3UcpxYuPQ8lV4wIFJq6N+PGZJDmXx8=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:user-agent:mime-version:to:subject
 	:content-type:content-transfer-encoding;
-	b=AIE4cIvAM8OZM8YjIcu7lmRED/PJWpyYDH7nSqIvBBiv516+i7Y3yqf/wVMVPcfNqx
-	4i6KZl3yZzRKOTZCY4eDo2zwbYj+s5x60s85v6KLpM5D7rCgOvqsHxG8Ty/6r/6B//8s
-	/1awbsNcV3Sy+pWzqedq6cOagpDeIoUr7jnTc=
-Received: by 10.216.53.74 with SMTP id f52mr1667132wec.112.1285259271283;
-	Thu, 23 Sep 2010 09:27:51 -0700 (PDT)
+	b=wTvg2M1MVsFPQVMCW+VS10CnAM8asKACmUENiJPXqRZTOfJ2xq+M5jDv+4zdmnzv4T
+	ogZahJKweJryIFHtql9i8/tHUXWoHixiB4GUJO64mECDI12BPqZ7Fo43MqPmhLR3a/x6
+	PHhWR6okDrFADvtkANNSpu/CsL2EqedOtsGro=
+Received: by 10.227.43.9 with SMTP id u9mr1884876wbe.41.1285260831561;
+	Thu, 23 Sep 2010 09:53:51 -0700 (PDT)
 Received: from [147.210.129.4] (laptop-147-210-129-4.labri.fr [147.210.129.4])
-	by mx.google.com with ESMTPS id n17sm629953weq.6.2010.09.23.09.27.50
+	by mx.google.com with ESMTPS id fz1sm883208wbb.0.2010.09.23.09.53.50
 	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Thu, 23 Sep 2010 09:27:50 -0700 (PDT)
-Message-ID: <4C9B8003.4090003@gmail.com>
-Date: Thu, 23 Sep 2010 18:27:47 +0200
+	Thu, 23 Sep 2010 09:53:50 -0700 (PDT)
+Message-ID: <4C9B861D.9000106@gmail.com>
+Date: Thu, 23 Sep 2010 18:53:49 +0200
 From: =?ISO-8859-1?Q?Gr=E9goire_Sutre?= <gregoire.sutre@gmail.com>
 User-Agent: Mozilla/5.0 (X11; U; NetBSD i386; en-US;
 	rv:1.9.1.11) Gecko/20100723 Lightning/1.0b2pre Shredder/3.0.6
@@ -43,7 +43,7 @@ To: The development of GRUB 2 <grub-devel@gnu.org>
 Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Portable mktemp invocation?
+Subject: [PATCH] Uninitialized variable
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,27 +56,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 23 Sep 2010 16:27:56 -0000
+X-List-Received-Date: Thu, 23 Sep 2010 16:53:56 -0000
 
 Hi,
 
-We use `mktemp' or `mktemp -d' (with no argument) in the shell scripts:
-
-- grub-core/genmod.sh.in
-- tests/util/grub-shell.in
-- tests/util/grub-shell-tester.in
-- tests/grub_script_blockarg.in
-- tests/partmap_test.in
-- util/powerpc/ieee1275/grub-mkrescue.in
-
-But such invocations of mktemp fail on some systems (NetBSD, and,
-according to their man pages, FreeBSD and MacOS X).
-
-A simple solution would be to replace those invocations with:
-
-mktemp [-d] ${TMPDIR:-/tmp}/tmp.XXXXXXXXXX
-
-What do you think?  Is there a better alternative?
+This is catched (as a warning) by gcc 4.1.3 -- gcc 4.4 does not
+complain (maybe some command-line option is missing?).
 
 Grégoire
+
+
+2010-09-23  Grégoire Sutre  <gregoire.sutre@gmail.com>
+
+	* grub-core/commands/acpihalt.c (get_sleep_type): Initialize prev.
+
+=== modified file 'grub-core/commands/acpihalt.c'
+--- grub-core/commands/acpihalt.c	2010-09-13 18:29:15 +0000
++++ grub-core/commands/acpihalt.c	2010-09-23 13:23:46 +0000
+@@ -134,11 +134,11 @@ skip_ext_op (const grub_uint8_t *ptr, co
+  }
+
+  static int
+  get_sleep_type (grub_uint8_t *table, grub_uint8_t *end)
+  {
+-  grub_uint8_t *ptr, *prev;
++  grub_uint8_t *ptr, *prev = 0;
+    int sleep_type = -1;
+
+    ptr = table + sizeof (struct grub_acpi_table_header);
+    while (ptr < end && prev < ptr)
+      {
+
+
 
