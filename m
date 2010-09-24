@@ -1,36 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Oz5Mx-0001HH-0g
-	for mharc-grub-devel@gnu.org; Fri, 24 Sep 2010 06:19:07 -0400
-Received: from [140.186.70.92] (port=39752 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Oz5Mt-0001Gy-AN
-	for grub-devel@gnu.org; Fri, 24 Sep 2010 06:19:04 -0400
+	id 1Oz5ep-0004bb-Op
+	for mharc-grub-devel@gnu.org; Fri, 24 Sep 2010 06:37:35 -0400
+Received: from [140.186.70.92] (port=45291 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Oz5el-0004O5-Uy
+	for grub-devel@gnu.org; Fri, 24 Sep 2010 06:37:33 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <cjwatson@ubuntu.com>) id 1Oz5Ms-0002O7-0l
-	for grub-devel@gnu.org; Fri, 24 Sep 2010 06:19:03 -0400
-Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:42120)
+	(envelope-from <gregoire.sutre@gmail.com>) id 1Oz5eS-0005Ib-89
+	for grub-devel@gnu.org; Fri, 24 Sep 2010 06:37:13 -0400
+Received: from mail-ww0-f49.google.com ([74.125.82.49]:62961)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <cjwatson@ubuntu.com>) id 1Oz5Mr-0002Nl-OQ
-	for grub-devel@gnu.org; Fri, 24 Sep 2010 06:19:01 -0400
-Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost03.mail.zen.net.uk with esmtp (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>) id 1Oz5Mq-00008c-5D
-	for grub-devel@gnu.org; Fri, 24 Sep 2010 10:19:00 +0000
-Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
-	(Debian)) for grub-devel@gnu.org
-	id 1Oz5Mp-0003IX-00; Fri, 24 Sep 2010 11:18:59 +0100
-Date: Fri, 24 Sep 2010 11:18:58 +0100
-From: Colin Watson <cjwatson@ubuntu.com>
-To: grub-devel@gnu.org
-Message-ID: <20100924101858.GG21862@riva.ucam.org>
-References: <4C9B3BD0.3060108@gmail.com>
+	(envelope-from <gregoire.sutre@gmail.com>) id 1Oz5eS-0005IT-3F
+	for grub-devel@gnu.org; Fri, 24 Sep 2010 06:37:12 -0400
+Received: by wwb24 with SMTP id 24so2851264wwb.30
+	for <grub-devel@gnu.org>; Fri, 24 Sep 2010 03:37:10 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:content-type:content-transfer-encoding;
+	bh=MvM5/C+9jOT6gJaUVjEOdNmyJn0PnIHb4haNvyI0744=;
+	b=dfqh2W2RDOWaBCAoX/KtDHT7V13bIEFBxMwa7emak0RHDtSxMDHib6FDPZxdtgPp64
+	CzcwpHsaGygxCWPoBDmDIdVCSXP1m9Zdokz0P8KfVIUyrJt1UTVexfC4uP09ag/VDn3+
+	HUzIrXgl8zjV3JwtYagvItZxe/nvtd/426d1g=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	b=ATwvvlgKqe2TfzGOuYqKcufq/5z22/XQuyv9OMoTyaWUELXOKHK7V3QIygrtQp7oSg
+	iDcEiJv1MCbmwRO766WJ6b/dViDmxv0ZmYd4UPY56IdlbR9sZTozUHRpkpl5djSGHT5O
+	LESMb8ODe8sJgSL+29wf68HfsVOl+0AXZCBNk=
+Received: by 10.227.157.70 with SMTP id a6mr2646876wbx.163.1285324630543;
+	Fri, 24 Sep 2010 03:37:10 -0700 (PDT)
+Received: from [147.210.129.4] (laptop-147-210-129-4.labri.fr [147.210.129.4])
+	by mx.google.com with ESMTPS id g9sm1653140wbh.19.2010.09.24.03.37.08
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Fri, 24 Sep 2010 03:37:09 -0700 (PDT)
+Message-ID: <4C9C7F53.8070409@gmail.com>
+Date: Fri, 24 Sep 2010 12:37:07 +0200
+From: =?ISO-8859-1?Q?Gr=E9goire_Sutre?= <gregoire.sutre@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; NetBSD i386; en-US;
+	rv:1.9.1.11) Gecko/20100723 Lightning/1.0b2pre Shredder/3.0.6
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
+To: grub-devel@gnu.org
+References: <4C9B3BD0.3060108@gmail.com> <20100924101858.GG21862@riva.ucam.org>
+In-Reply-To: <20100924101858.GG21862@riva.ucam.org>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <4C9B3BD0.3060108@gmail.com>
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Originating-Smarthost03-IP: [82.69.40.219]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: [PATCH] Fix getline name clash
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -44,48 +58,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 24 Sep 2010 10:19:04 -0000
+X-List-Received-Date: Fri, 24 Sep 2010 10:37:34 -0000
 
-On Thu, Sep 23, 2010 at 01:36:48PM +0200, Grégoire Sutre wrote:
-> The attached patch simply renames this field by `getnewline'.
+On 09/24/2010 12:18, Colin Watson wrote:
 
-This looks good to me as far as it goes, but doesn't it need a bit more?
+> This looks good to me as far as it goes, but doesn't it need a bit more?
 
-grub-core/commands/legacycfg.c:44:  auto grub_err_t getline (char **line, int cont);
-grub-core/commands/legacycfg.c:45:  grub_err_t getline (char **line,
-grub-core/commands/legacycfg.c:130:       grub_normal_parse_line (parsed, getline);
-grub-core/commands/legacycfg.c:175:  grub_normal_parse_line (suffix, getline);
-grub-core/kern/rescue_parser.c:28:grub_rescue_parse_line (char *line, grub_reader_getline_t getline)
-grub-core/kern/rescue_parser.c:35:  if (grub_parser_split_cmdline (line, getline, &n, &args) || n < 0)
-grub-core/kern/parser.c:98:grub_parser_split_cmdline (const char *cmdline, grub_reader_getline_t getline,
-grub-core/kern/parser.c:149:      if (getline)
-grub-core/kern/parser.c:150:        getline (&rd, 1);
-grub-core/kern/parser.c:236:  auto grub_err_t getline (char **line, int cont);
-grub-core/kern/parser.c:237:  grub_err_t getline (char **line, int cont __attribute__ ((unused)))
-grub-core/kern/parser.c:261:      getline (&line, 0);
-grub-core/kern/parser.c:262:      grub_rescue_parse_line (line, getline);
-grub-core/kern/emu/getroot.c:118:  while (getline (&buf, &len, fp) > 0)
-grub-core/kern/emu/getroot.c:655:      while (getline (&buf, &len, mdadm) > 0)
-grub-core/normal/main.c:149:  auto grub_err_t getline (char **line, int cont);
-grub-core/normal/main.c:150:  grub_err_t getline (char **line, int cont __attribute__ ((unused)))
-grub-core/normal/main.c:194:      if ((getline (&line, 0)) || (! line))
-grub-core/normal/main.c:197:      grub_normal_parse_line (line, getline);
-grub-core/script/lexer.c:138:  if (! lexerstate->getline && ! input)
-grub-core/script/lexer.c:146:    lexerstate->getline (&line, 1);
-grub-core/script/lexer.c:208:                   grub_reader_getline_t getline)
-grub-core/script/lexer.c:224:  lexerstate->getline = getline;   /* rest are all zeros already */
-grub-core/script/execute.c:493:  auto grub_err_t getline (char **line, int cont);
-grub-core/script/execute.c:494:  grub_err_t getline (char **line, int cont __attribute__ ((unused)))
-grub-core/script/execute.c:524:      getline (&line, 0);
-grub-core/script/execute.c:525:      parsed_script = grub_script_parse (line, getline);
-grub-core/script/script.c:343:grub_script_parse (char *script, grub_reader_getline_t getline)
-grub-core/script/script.c:362:  lexstate = grub_script_lexer_init (parsestate, script, getline);
-grub-core/script/main.c:25:grub_normal_parse_line (char *line, grub_reader_getline_t getline)
-grub-core/script/main.c:30:  parsed_script = grub_script_parse (line, getline);
+I guess we should not rename the actual calls to the getline() library
+function (otherwise gnulib's replacement won't help).  And I personally
+don't mind if function arguments and local variables are substituted.
 
-I think we should take care to avoid any clash with symbols that are
-potentially renamed by gnulib.
+But I agree that, in general, it would be safer to avoid names that
+might be inadvertently replaced by gnulib's #defines.
 
--- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+Grégoire
+
 
