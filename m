@@ -1,35 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1P0FSt-00050E-5I
-	for mharc-grub-devel@gnu.org; Mon, 27 Sep 2010 11:18:03 -0400
-Received: from [140.186.70.92] (port=49734 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1P0FSq-000507-BN
-	for grub-devel@gnu.org; Mon, 27 Sep 2010 11:18:01 -0400
+	id 1P0GJa-0007Xe-F2
+	for mharc-grub-devel@gnu.org; Mon, 27 Sep 2010 12:12:30 -0400
+Received: from [140.186.70.92] (port=51685 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1P0GJX-0007WQ-6Z
+	for grub-devel@gnu.org; Mon, 27 Sep 2010 12:12:28 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <psusi@cfl.rr.com>) id 1P0FSi-0005je-ML
-	for grub-devel@gnu.org; Mon, 27 Sep 2010 11:18:00 -0400
-Received: from exhub016-3.exch016.msoutlookonline.net ([207.5.72.226]:42051)
+	(envelope-from <cjwatson@ubuntu.com>) id 1P0GJV-00079F-Qg
+	for grub-devel@gnu.org; Mon, 27 Sep 2010 12:12:27 -0400
+Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:33857)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <psusi@cfl.rr.com>) id 1P0FSi-0005ig-FX
-	for grub-devel@gnu.org; Mon, 27 Sep 2010 11:17:52 -0400
-Received: from [10.1.1.235] (72.242.190.170) by SMTPX16.msoutlookonline.net
-	(207.5.72.190) with Microsoft SMTP Server (TLS) id 8.2.234.1;
-	Mon, 27 Sep 2010 08:17:49 -0700
-Message-ID: <4CA0B59A.8030404@cfl.rr.com>
-Date: Mon, 27 Sep 2010 11:17:46 -0400
-From: Phillip Susi <psusi@cfl.rr.com>
-User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
-	rv:1.9.2.9) Gecko/20100915 Thunderbird/3.1.4
+	(envelope-from <cjwatson@ubuntu.com>) id 1P0GJV-00078v-MS
+	for grub-devel@gnu.org; Mon, 27 Sep 2010 12:12:25 -0400
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost03.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1P0GJT-0000Xv-Fw
+	for grub-devel@gnu.org; Mon, 27 Sep 2010 16:12:23 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) for grub-devel@gnu.org
+	id 1P0GJS-0006DP-00; Mon, 27 Sep 2010 17:12:22 +0100
+Date: Mon, 27 Sep 2010 17:12:22 +0100
+From: Colin Watson <cjwatson@ubuntu.com>
+To: grub-devel@gnu.org
+Message-ID: <20100927161222.GM21862@riva.ucam.org>
+References: <4C9E5AA3.4030109@gmail.com> <4CA0B3F4.9090607@cfl.rr.com>
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <20100907234220.54cf8040@gmail.com>	<4C87AB87.2070508@googlemail.com>	<20100908154603.GN21862@riva.ucam.org>	<4C87BA4D.4070807@googlemail.com>
-	<4C9FAB74.8020804@googlemail.com>
-In-Reply-To: <4C9FAB74.8020804@googlemail.com>
-X-Enigmail-Version: 1.1.1
-Content-Type: text/plain; charset="ISO-8859-1"
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: Windows 2000 SP4, XP SP1+
-Cc: Andreas Born <futur.andy@googlemail.com>
-Subject: Re: GRUB2 fails when booting from CD
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <4CA0B3F4.9090607@cfl.rr.com>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost03-IP: [82.69.40.219]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: [RFT] Reed-Solomon
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,32 +44,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 27 Sep 2010 15:18:02 -0000
+X-List-Received-Date: Mon, 27 Sep 2010 16:12:28 -0000
 
-It sounds like you built the iso to use hd emulation instead of native
-el-torito boot, and you don't have the correct modules built into the
-core image.  Either that or if hd0 actually is the hard disk and not an
-emulated one, you don't have the partition table module built into the core.
+On Mon, Sep 27, 2010 at 11:10:44AM -0400, Phillip Susi wrote:
+> On 9/25/2010 4:25 PM, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
+> > Hello, all. I've just finished Reed-Solomon and pushedit to
+> > branches/solomon. About 8 sectors (including MBR) aren't protected by
+> > Reed-Solomon. Obviously it can be improved but that would be for post-1.99
+> 
+> So you are adding bit error detection and correction to the boot loader?
+>  You realize that the hard disk already does reed-solomon right?  So a
+> second layer of it doesn't seem to have much point.
 
-On 9/26/2010 4:22 PM, Andreas Born wrote:
->>> Fails how?
->> After selecting to boot from cdrom in the bios it outputs the following:
->> Welcome to GRUB!
->>
->> error: hd111 cannot get C/H/S values.
->> Enetering rescue mode...
->> grub rescue>
->>
->> Then I'm at the rescue prompt.
->>
->> The problem is reproducible with SalixLive or a minimal image I've
->> created for testing purpose, but so far only on that one machine of
->> mine. You can acquire the latter here:
->> http://gaia.homelinux.org/misc/grub-test.iso (4.3M)
->>
->> I've experimented a bit with ls on the rescue prompt here's the output:
->> > ls
->> (hd0)
->> > ls (hd0)
->> error: unknown filesystem
+You're missing context.
+
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
