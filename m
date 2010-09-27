@@ -1,40 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1P0VB1-0008Ut-EM
-	for mharc-grub-devel@gnu.org; Tue, 28 Sep 2010 04:04:39 -0400
-Received: from [140.186.70.92] (port=33221 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1P0VAy-0008Uj-MS
-	for grub-devel@gnu.org; Tue, 28 Sep 2010 04:04:37 -0400
+	id 1P0VDR-0000Y4-2K
+	for mharc-grub-devel@gnu.org; Tue, 28 Sep 2010 04:07:09 -0400
+Received: from [140.186.70.92] (port=33622 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1P0VDO-0000Xz-OJ
+	for grub-devel@gnu.org; Tue, 28 Sep 2010 04:07:07 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <cjwatson@ubuntu.com>) id 1P0VAx-0001Sh-6f
-	for grub-devel@gnu.org; Tue, 28 Sep 2010 04:04:36 -0400
-Received: from smarthost02.mail.zen.net.uk ([212.23.3.141]:51592)
-	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <cjwatson@ubuntu.com>) id 1P0VAx-0001SS-14
-	for grub-devel@gnu.org; Tue, 28 Sep 2010 04:04:35 -0400
-Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost02.mail.zen.net.uk with esmtp (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>) id 1P0VAv-0000ku-2H
-	for grub-devel@gnu.org; Tue, 28 Sep 2010 08:04:33 +0000
-Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
-	(Debian)) for grub-devel@gnu.org
-	id 1P0VAm-0005zV-00; Tue, 28 Sep 2010 09:04:24 +0100
-Date: Tue, 28 Sep 2010 09:04:23 +0100
-From: Colin Watson <cjwatson@ubuntu.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20100928080423.GN21862@riva.ucam.org>
-References: <20100923221923.GA21862@riva.ucam.org>
-	<20100924002753.GE8579@caffeine.csclub.uwaterloo.ca>
-	<E1Oz8yL-0005zn-29@fencepost.gnu.org>
-	<AANLkTi=FgqQcX9oyQu97T-TubGVNmfCyyq6pquyNP2sR@mail.gmail.com>
-	<197110.28172.qm@web113213.mail.gq1.yahoo.com>
+	(envelope-from <ms@mur.at>) id 1P0VDN-0001ly-CX
+	for grub-devel@gnu.org; Tue, 28 Sep 2010 04:07:06 -0400
+Received: from efeu.mur.at ([89.106.208.66]:46262)
+	by eggs.gnu.org with esmtp (Exim 4.69) (envelope-from <ms@mur.at>)
+	id 1P0VDN-0001lm-77
+	for grub-devel@gnu.org; Tue, 28 Sep 2010 04:07:05 -0400
+Received: from localhost (localhost [127.0.0.1])
+	by efeu.mur.at (Postfix) with ESMTP id 5015822097
+	for <grub-devel@gnu.org>; Tue, 28 Sep 2010 10:07:02 +0200 (CEST)
+X-Virus-Scanned: Debian amavisd-new at efeu.mur.at
+Received: from efeu.mur.at ([127.0.0.1])
+	by localhost (efeu.mur.at [127.0.0.1]) (amavisd-new, port 10024)
+	with ESMTP id O2w14MkEl0rU for <grub-devel@gnu.org>;
+	Tue, 28 Sep 2010 10:07:02 +0200 (CEST)
+Received: from [IPv6:2a02:3e0:1:0:213:d4ff:febb:27b] (unknown
+	[IPv6:2a02:3e0:1:0:213:d4ff:febb:27b])
+	by efeu.mur.at (Postfix) with ESMTPSA
+	for <grub-devel@gnu.org>; Tue, 28 Sep 2010 10:07:02 +0200 (CEST)
+Resent-From: Martin Schitter <ms@mur.at>
+Resent-To: grub-devel@gnu.org
+Resent-Date: Tue, 28 Sep 2010 10:07:03 +0200
+Resent-Message-Id: <4CA1A227.3090808@mur.at>
+Resent-User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
+	rv:1.9.1.12) Gecko/20100913 Icedove/3.0.7
+Message-ID: <4CA0FF76.90207@mur.at>
+Date: Mon, 27 Sep 2010 22:32:54 +0200
+From: Martin Schitter <ms@mur.at>
+User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
+	rv:1.9.1.12) Gecko/20100913 Icedove/3.0.7
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <197110.28172.qm@web113213.mail.gq1.yahoo.com>
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Originating-Smarthost02-IP: [82.69.40.219]
+To: grub-devel@gnu.org
+Content-Type: multipart/mixed; boundary="------------010405040805050400010800"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: Guidance on conflicts between GNU GRUB and proprietary software
+Resent-Date: Tue, 28 Sep 2010 04:07:06 -0400
+Subject: [PATCH] segfault in grub-probe when spare or faulty disks are found
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,32 +52,64 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 28 Sep 2010 08:04:37 -0000
+X-List-Received-Date: Tue, 28 Sep 2010 08:07:08 -0000
 
-On Mon, Sep 27, 2010 at 09:55:17PM -0700, Bogdan wrote:
-> Another potential solution that I have not seen proposed - GRUB could create its 
-> own partition in order to reserve space.
+This is a multi-part message in MIME format.
+--------------010405040805050400010800
+Content-Type: text/plain; charset=ISO-8859-15; format=flowed
+Content-Transfer-Encoding: 7bit
 
-We do this - well, we expect that the user or the OS installer does this
-- on GPT, as it's obviously the right and proper thing to do there.  On
-MBR, it's unfortunately mostly impractical for a couple of reasons (the
-first is the most important, though the second does come back to bite
-you):
+the actual raid implementation doesn't handle spare or faulty drives in 
+a linux software raid array in a sane way. grub-probe will reproducible 
+crash in such a setup.
 
-  * The BIOS can often only read from relatively near the start of the
-    disk, and core.img must be readable by the BIOS.  If some other
-    operating system is already installed - the common dual-boot case,
-    and the case where this problem is overwhelmingly most likely to
-    matter - it's likely to occupy a large stretch of partitioned space
-    right after the boot track.
+please include the attached trivial patch to fix this problem.
 
-  * The MBR format has so many irritating restrictions on primary
-    partitions that the more partitions an operating system needs to
-    create by default, the more stress we put on partitioning
-    algorithms.  (Most people don't notice any of this until they try to
-    install on a machine whose OEM helpfully created three or four
-    primary partitions already.)
+for more information see:
 
--- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+https://savannah.gnu.org/bugs/?31119
+http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=593652
+
+
+--------------010405040805050400010800
+Content-Type: text/x-patch;
+ name="grub2-raid-better.diff"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment;
+ filename="grub2-raid-better.diff"
+
+=== modified file 'grub-core/disk/raid.c'
+--- grub-core/disk/raid.c	2010-09-13 21:59:22 +0000
++++ grub-core/disk/raid.c	2010-09-25 22:20:29 +0000
+@@ -501,7 +501,8 @@
+           grub_dprintf ("raid", "array->nr_devs > array->total_devs (%d)?!?",
+ 			array->total_devs);
+ 
+-        if (array->device[new_array->index] != NULL)
++        if ((new_array->index < GRUB_RAID_MAX_DEVICES) &&
++	    (array->device[new_array->index] != NULL))
+           /* We found multiple devices with the same number. Again,
+              this shouldn't happen.  */
+           grub_dprintf ("raid", "Found two disks with the number %d?!?",
+@@ -609,9 +610,14 @@
+     }
+ 
+   /* Add the device to the array. */
+-  array->device[new_array->index] = disk;
+-  array->start_sector[new_array->index] = start_sector;
+-  array->nr_devs++;
++
++  /* ignore spare/faulty disks and more then GRUB_RAID_MAX_DEVICES */
++  if (new_array->index < GRUB_RAID_MAX_DEVICES)
++    {
++      array->device[new_array->index] = disk;
++      array->start_sector[new_array->index] = start_sector;
++      array->nr_devs++;
++    }
+ 
+   return 0;
+ }
+
+
+--------------010405040805050400010800--
 
