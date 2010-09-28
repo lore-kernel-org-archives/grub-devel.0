@@ -1,42 +1,56 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1P0gS9-0000CV-4B
-	for mharc-grub-devel@gnu.org; Tue, 28 Sep 2010 16:07:05 -0400
-Received: from [140.186.70.92] (port=33567 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1P0gS6-0000AX-Ue
-	for grub-devel@gnu.org; Tue, 28 Sep 2010 16:07:03 -0400
+	id 1P0ge0-00058N-21
+	for mharc-grub-devel@gnu.org; Tue, 28 Sep 2010 16:19:20 -0400
+Received: from [140.186.70.92] (port=36573 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1P0gdr-00053H-9d
+	for grub-devel@gnu.org; Tue, 28 Sep 2010 16:19:17 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1P0gS5-0002Lm-Hx
-	for grub-devel@gnu.org; Tue, 28 Sep 2010 16:07:02 -0400
-Received: from caffeine.csclub.uwaterloo.ca ([129.97.134.17]:33586)
+	(envelope-from <futur.andy@googlemail.com>) id 1P0gdn-0003qe-Hb
+	for grub-devel@gnu.org; Tue, 28 Sep 2010 16:19:11 -0400
+Received: from mail-bw0-f41.google.com ([209.85.214.41]:42471)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1P0gS5-0002Lf-Bu
-	for grub-devel@gnu.org; Tue, 28 Sep 2010 16:07:01 -0400
-Received: from caffeine.csclub.uwaterloo.ca (localhost [127.0.0.1])
-	by caffeine.csclub.uwaterloo.ca (Postfix) with ESMTP id C4C906DA18
-	for <grub-devel@gnu.org>; Tue, 28 Sep 2010 16:07:00 -0400 (EDT)
-Received: by caffeine.csclub.uwaterloo.ca (Postfix, from userid 20367)
-	id B687F6DA1A; Tue, 28 Sep 2010 16:07:00 -0400 (EDT)
-Date: Tue, 28 Sep 2010 16:07:00 -0400
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20100928200700.GV8579@caffeine.csclub.uwaterloo.ca>
-References: <20100923221923.GA21862@riva.ucam.org>
-	<20100924002753.GE8579@caffeine.csclub.uwaterloo.ca>
-	<E1Oz8yL-0005zn-29@fencepost.gnu.org>
-	<AANLkTi=FgqQcX9oyQu97T-TubGVNmfCyyq6pquyNP2sR@mail.gmail.com>
-	<197110.28172.qm@web113213.mail.gq1.yahoo.com>
-	<20100928080423.GN21862@riva.ucam.org> <4CA23C71.9040601@gmail.com>
-	<20100928191538.GU8579@caffeine.csclub.uwaterloo.ca>
-	<4CA2455D.2070105@gmail.com>
+	(envelope-from <futur.andy@googlemail.com>) id 1P0gdn-0003qM-6U
+	for grub-devel@gnu.org; Tue, 28 Sep 2010 16:19:07 -0400
+Received: by bwz10 with SMTP id 10so92326bwz.0
+	for <grub-devel@gnu.org>; Tue, 28 Sep 2010 13:19:05 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=googlemail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:cc:subject:references:in-reply-to
+	:content-type:content-transfer-encoding;
+	bh=oTJtWWveaveMC5h3eRr6sveRDDtF+jngbp4ZJYFLu6o=;
+	b=iR+ofuQ/0hxctYO9hJUsRJZH6fd/HVmeKFCz/FulLKKlpDhiCdhwTRbH4/3VNhy8ii
+	eLrg+RrfMmUIPT16LDZO4gKsI4B/XFfI5FuAb/0Rv1SO5Zu2UlABVEClwKD2gaRz7jEN
+	AHw7hDOxxKLk57riJb1mv3XyvTpaez7pymCko=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=googlemail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:cc:subject
+	:references:in-reply-to:content-type:content-transfer-encoding;
+	b=lf2VE85/C4VVWuK1vfVcGdGofL7UocPqm2+VhrbEPu7YysVAK9p9Xp4YESQsMjrOZR
+	FF5N02EBhC0tCicyN1EPdvx1N3IZKfcv5+6j4vciv+ZrNnRZ3Yo7xCr2UG0x6eb3EttK
+	rj8u5SRluP1CTb40rhwHZUsIKUfhnYHHUlEAM=
+Received: by 10.204.146.153 with SMTP id h25mr460998bkv.86.1285705145134;
+	Tue, 28 Sep 2010 13:19:05 -0700 (PDT)
+Received: from [192.168.178.55] (p5B0CF35C.dip.t-dialin.net [91.12.243.92])
+	by mx.google.com with ESMTPS id y19sm5983785bkw.18.2010.09.28.13.19.02
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Tue, 28 Sep 2010 13:19:03 -0700 (PDT)
+Message-ID: <4CA24DB4.9050202@googlemail.com>
+Date: Tue, 28 Sep 2010 22:19:00 +0200
+From: Andreas Born <futur.andy@googlemail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
+	rv:1.9.1.12) Gecko/20100917 Lightning/1.0b1 Thunderbird/3.0.8
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <4CA2455D.2070105@gmail.com>
-User-Agent: Mutt/1.5.18 (2008-05-17)
-From: lsorense@csclub.uwaterloo.ca (Lennart Sorensen)
-X-Virus-Scanned: ClamAV using ClamSMTP
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: Guidance on conflicts between GNU GRUB and proprietary software
+To: GRUB2 Devel <grub-devel@gnu.org>
+References: <20100907234220.54cf8040@gmail.com>	<4C87AB87.2070508@googlemail.com>	<20100908154603.GN21862@riva.ucam.org>	<4C87BA4D.4070807@googlemail.com>
+	<4C9FAB74.8020804@googlemail.com> <4CA0B59A.8030404@cfl.rr.com>
+	<4CA1FEF0.4000209@googlemail.com> <4CA215C9.9060000@cfl.rr.com>
+	<4CA219B9.3020209@googlemail.com> <4CA22FC6.9000701@cfl.rr.com>
+In-Reply-To: <4CA22FC6.9000701@cfl.rr.com>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+Cc: Phillip Susi <psusi@cfl.rr.com>
+Subject: Re: GRUB2 fails when booting from CD
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,36 +63,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 28 Sep 2010 20:07:04 -0000
+X-List-Received-Date: Tue, 28 Sep 2010 20:19:17 -0000
 
-On Tue, Sep 28, 2010 at 09:43:25PM +0200, Vladimir '=CF=86-coder/phcoder'=
- Serbinenko wrote:
-> GPT has new types.
+Am 28.09.2010 20:11, schrieb Phillip Susi:
+> On 9/28/2010 12:37 PM, Andreas Born wrote:
+>    
+>> If I understood that part about hd emulation right, that would mean the
+>> image wouldn't work on any machine? Or is it possible to switch
+>> dynamically with one single image between hd emulation and native
+>> el-torito?
+>>      
+> That's true, if that were the problem the image would not work on any
+> machine.  If it works on other machines, then it seems to be a problem
+> with the bios.
+>
+>    
+>> Output:
+>> grub rescue>  set
+>> prefix=(hd111)/boot/grub/i386-pc/
+>> root=hd111
+>>      
+> The odd ( 111 ) hd number is a hint that the bios is broken.  Does ls
+> report any available drives?  Maybe it is there, but the bios did not
+> pass the correct number.
+>    
+Yes, as I wrote in my first mail:
 
-GPT has an msdos partition type for itself for use in hybrid setups.
-I know GPT partition tables have new types, but GPT itself has a type
-reserved in the old dos partition table.
+grub rescue>  ls
+(hd0)
+grub rescue>  ls (hd0)
+error: unknown filesystem
 
-> in msdos there are only 255 possible types. Some are known to be used b=
-y
-> well known software but during 10 years of no central body for this and
-> everybody willing a type just taking one in self-service I think every
-> single type is used by either widely known or mostly unknown software.
-> And destroying someone's hobby OS would be a bad thing.
+Is there any way to clearly identify the BIOS as the culprit? Or maybe 
+even a chance to implement a workardound at some point if it really is a 
+problem with the BIOS?
+I guess the fact that I don't have such problems with isolinux can be 
+explained with different use of BIOS functionality?
+I'm not asking because it were a serious problem for me. I'd just like 
+to lower the probability that other users face unlike me a real problem. 
+At least if it's possible with considerable effort.
 
-And not having a reliable grub on actual used OSs isn't a bad thing?
-Someone's hobby OS could change if it was an issue.
-
-> GRUB has a design principle of being cross-platform installable.
-> Moreover the same disk can contain multiple grub installation. I
-> personally regularly move the disk between yeeloong and amd64 laptop,
-> well it has only one GRUB since on yeeloong my GRUB is in flash but it
-> could easily have one on disk too.
-
-If two architectures expect sector 0 to contain boot code, then that
-can't work.  I certainly would not consider that a worthy design goal
-compared to lots of other things.
-
---=20
-Len Sorensen
 
