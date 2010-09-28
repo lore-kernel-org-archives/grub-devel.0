@@ -1,41 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1P0c5J-00036L-VV
-	for mharc-grub-devel@gnu.org; Tue, 28 Sep 2010 11:27:14 -0400
-Received: from [140.186.70.92] (port=35598 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1P0c4w-0002mN-JR
-	for grub-devel@gnu.org; Tue, 28 Sep 2010 11:27:11 -0400
+	id 1P0cI8-0000GX-0b
+	for mharc-grub-devel@gnu.org; Tue, 28 Sep 2010 11:40:28 -0400
+Received: from [140.186.70.92] (port=56886 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1P0cI5-0000FQ-0a
+	for grub-devel@gnu.org; Tue, 28 Sep 2010 11:40:26 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <cjwatson@ubuntu.com>) id 1P0c4k-0001H8-FH
-	for grub-devel@gnu.org; Tue, 28 Sep 2010 11:26:39 -0400
-Received: from smarthost02.mail.zen.net.uk ([212.23.3.141]:43242)
+	(envelope-from <psusi@cfl.rr.com>) id 1P0cHy-0003ce-Kg
+	for grub-devel@gnu.org; Tue, 28 Sep 2010 11:40:24 -0400
+Received: from exhub016-4.exch016.msoutlookonline.net ([207.5.72.225]:41606)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <cjwatson@ubuntu.com>) id 1P0c4k-0001Gw-8b
-	for grub-devel@gnu.org; Tue, 28 Sep 2010 11:26:38 -0400
-Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost02.mail.zen.net.uk with esmtp (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>)
-	id 1P0c4i-0007iS-4d; Tue, 28 Sep 2010 15:26:36 +0000
-Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
-	(Debian)) id 1P0c4h-00017M-00; Tue, 28 Sep 2010 16:26:35 +0100
-Date: Tue, 28 Sep 2010 16:26:35 +0100
-From: Colin Watson <cjwatson@ubuntu.com>
-To: Phillip Susi <psusi@cfl.rr.com>
-Message-ID: <20100928152634.GT21862@riva.ucam.org>
-References: <4C9E5AA3.4030109@gmail.com> <4CA0B3F4.9090607@cfl.rr.com>
-	<20100927161222.GM21862@riva.ucam.org>
-	<4CA1083F.4020301@cfl.rr.com>
-	<20100927233431.GO8579@caffeine.csclub.uwaterloo.ca>
-	<4CA20624.70904@cfl.rr.com>
+	(envelope-from <psusi@cfl.rr.com>) id 1P0cHy-0003cI-Ei
+	for grub-devel@gnu.org; Tue, 28 Sep 2010 11:40:18 -0400
+Received: from [10.1.1.235] (72.242.190.170) by smtpx16.msoutlookonline.net
+	(207.5.72.190) with Microsoft SMTP Server (TLS) id 8.2.234.1;
+	Tue, 28 Sep 2010 08:40:16 -0700
+Message-ID: <4CA20C5D.1080302@cfl.rr.com>
+Date: Tue, 28 Sep 2010 11:40:13 -0400
+From: Phillip Susi <psusi@cfl.rr.com>
+User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
+	rv:1.9.2.9) Gecko/20100915 Thunderbird/3.1.4
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <4CA20624.70904@cfl.rr.com>
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Originating-Smarthost02-IP: [82.69.40.219]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
-	Lennart Sorensen <lsorense@csclub.uwaterloo.ca>
-Subject: Re: [RFT] Reed-Solomon
+To: The development of GNU GRUB <grub-devel@gnu.org>
+References: <20100923221923.GA21862@riva.ucam.org>	<20100924002753.GE8579@caffeine.csclub.uwaterloo.ca>	<E1Oz8yL-0005zn-29@fencepost.gnu.org>	<AANLkTi=FgqQcX9oyQu97T-TubGVNmfCyyq6pquyNP2sR@mail.gmail.com>	<197110.28172.qm@web113213.mail.gq1.yahoo.com>
+	<20100928080423.GN21862@riva.ucam.org>
+In-Reply-To: <20100928080423.GN21862@riva.ucam.org>
+X-Enigmail-Version: 1.1.1
+Content-Type: text/plain; charset="ISO-8859-1"
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: Windows 2000 SP4, XP SP1+
+Cc: Colin Watson <cjwatson@ubuntu.com>
+Subject: Re: Guidance on conflicts between GNU GRUB and proprietary software
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,31 +42,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 28 Sep 2010 15:27:12 -0000
+X-List-Received-Date: Tue, 28 Sep 2010 15:40:26 -0000
 
-On Tue, Sep 28, 2010 at 11:13:40AM -0400, Phillip Susi wrote:
-> On 9/27/2010 7:34 PM, Lennart Sorensen wrote:
-> > FlexNet and similar like to write to track 0 sectors (outside partitioned
-> > space) to store license info.  This clobbers part of grub potentially.
-> > So to make grub more tolerant of such misbehaviour, the idea suggested
-> > was to add error correction to grub so it can survive attacks on its code
-> > (and even potential disk errors).
-> 
-> Ahh, neat.  Two sectors of ECC can fix one that is completely destroyed?
->  I was under the impression that you could only fix a few corrupted
-> bits, not an entire sector, but I suppose if you add enough ECC...
+On 9/28/2010 4:04 AM, Colin Watson wrote:
+>   * The BIOS can often only read from relatively near the start of the
+>     disk, and core.img must be readable by the BIOS.  If some other
+>     operating system is already installed - the common dual-boot case,
+>     and the case where this problem is overwhelmingly most likely to
+>     matter - it's likely to occupy a large stretch of partitioned space
+>     right after the boot track.
 
-http://en.wikipedia.org/wiki/Reed-Solomon_error_correction says that t
-check symbols can correct up to floor(t/2) symbols.  (ISTR Vladimir said
-he had a variant which did better than this, but I haven't looked yet.)
+If int13 can't access the whole disk then it does not really matter
+where the grub core image is since it still has to use int13 to load the
+kernel.  If the bios is broken, then grub might load, but can't load
+your kernel.  Worse yet, it might all work fine when you install, then
+you later upgrade something that rebuilds your initrd, and it happens to
+get allocated further down the disk and suddenly you can't boot.  The
+only sane way to deal with such a broken bios is to put all of /boot
+near the start of the disk.
 
-> I take it that someone has already made sure that the misbehaved
-> software only uses a single sector?
+>   * The MBR format has so many irritating restrictions on primary
+>     partitions that the more partitions an operating system needs to
+>     create by default, the more stress we put on partitioning
+>     algorithms.  (Most people don't notice any of this until they try to
+>     install on a machine whose OEM helpfully created three or four
+>     primary partitions already.)
 
-All the examples I've seen so far are thus.  Of course if you have
-multiple infections then you're doomed, but hopefully the probability of
-multiple infections goes down fairly sharply ...
-
--- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+With 3 partitions you should be fine since you only need one for the
+extended partition.  What does the installer do now when all 4 are used?
+ Doesn't it just bail out?  As long as you are creating an extended
+partition to hold the root and swap logical partitions anyhow, you may
+as well make one more for grub.
 
