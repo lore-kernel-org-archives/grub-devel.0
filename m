@@ -1,57 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1P0W3x-0001N5-Ih
-	for mharc-grub-devel@gnu.org; Tue, 28 Sep 2010 05:01:25 -0400
-Received: from [140.186.70.92] (port=42534 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1P0W3p-0001Hh-8i
-	for grub-devel@gnu.org; Tue, 28 Sep 2010 05:01:21 -0400
+	id 1P0WCi-0003tX-D5
+	for mharc-grub-devel@gnu.org; Tue, 28 Sep 2010 05:10:28 -0400
+Received: from [140.186.70.92] (port=39074 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1P0WCd-0003rt-Sn
+	for grub-devel@gnu.org; Tue, 28 Sep 2010 05:10:24 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1P0W3l-0001Ap-1a
-	for grub-devel@gnu.org; Tue, 28 Sep 2010 05:01:17 -0400
-Received: from mail-bw0-f41.google.com ([209.85.214.41]:64341)
-	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>)
-	id 1P0W3k-0001Ag-QQ; Tue, 28 Sep 2010 05:01:12 -0400
-Received: by bwz10 with SMTP id 10so5375618bwz.0
-	for <multiple recipients>; Tue, 28 Sep 2010 02:01:10 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:cc:subject:references:in-reply-to
-	:x-enigmail-version:content-type:content-transfer-encoding;
-	bh=jOYg62rOb74REcxVTfzkT+ABI/PIsW/zsLNmJZCRgO8=;
-	b=wqa5R7Php0iqhcKvJLwnGd+sxjKCrvccTIjM1tUgJUZThoVZmHJOgJ8+HY6w1yDj3W
-	/TpHpPZPrL4l3dAGtzBs4RZDC3ItyHxkwV7oneDDylckwtoCPifzGqMxqWcY2LRgO1Pk
-	BV8EfUDtWLbInX7MNPCr8/EyjT9PeuwP33lyc=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:cc:subject
-	:references:in-reply-to:x-enigmail-version:content-type
-	:content-transfer-encoding;
-	b=PAfP+jdYQyJH36Kfg5/mPebhOk0lQIISuB38Vd9xOlhoCZCgwBovn58NC1hc95jtcp
-	RcrBTwcvRtkvMToNGLrLSONsZlt3wRy2w6vgyxXANob3IcxHpg8huposrRJwL/t+Xe0n
-	wNyF846hkb+id99HQ2Ifb0jvvv84Puez3JdXQ=
-Received: by 10.204.120.194 with SMTP id e2mr6244648bkr.200.1285664470772;
-	Tue, 28 Sep 2010 02:01:10 -0700 (PDT)
-Received: from debian.yeeloong.phnet (cx-public-docking-1-031.ethz.ch
-	[129.132.149.31])
-	by mx.google.com with ESMTPS id g12sm5333528bkb.2.2010.09.28.02.01.07
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Tue, 28 Sep 2010 02:01:08 -0700 (PDT)
-Message-ID: <4CA1AED1.2010008@gmail.com>
-Date: Tue, 28 Sep 2010 11:01:05 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux mips64; en-US;
-	rv:1.9.1.12) Gecko/20100913 Icedove/3.0.7
-MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <20100923221923.GA21862@riva.ucam.org>	<20100924002753.GE8579@caffeine.csclub.uwaterloo.ca>
+	(envelope-from <love4boobies@yahoo.com>) id 1P0WCc-0002Kj-B2
+	for grub-devel@gnu.org; Tue, 28 Sep 2010 05:10:23 -0400
+Received: from web113214.mail.gq1.yahoo.com ([98.136.164.167]:30669)
+	by eggs.gnu.org with smtp (Exim 4.69)
+	(envelope-from <love4boobies@yahoo.com>) id 1P0WCc-0002Kb-05
+	for grub-devel@gnu.org; Tue, 28 Sep 2010 05:10:22 -0400
+Received: (qmail 53672 invoked by uid 60001); 28 Sep 2010 09:10:20 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s1024;
+	t=1285665020; bh=koHoA4IvhP39sJWjTBQDojHMR6utVcdWRyOIE2vTCGE=;
+	h=Message-ID:X-YMail-OSG:Received:X-Mailer:References:Date:From:Subject:To:In-Reply-To:MIME-Version:Content-Type;
+	b=EkCHCZrl1RZCiG3I5+sl/aIax/0MH2gx7Dv3OURkl9zaTCFNDxRoVTjr8V5JxRL8+QNyBan0Y9KExCKTnCnQ/on605KChWabfl8d/O7My68pHK4+Kf8ePKWwfMmTd5ZOh1kw36kHqmR3CYR2ybEaR6otWeKNBB9EaOzw+pWOHMU=
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.com;
+	h=Message-ID:X-YMail-OSG:Received:X-Mailer:References:Date:From:Subject:To:In-Reply-To:MIME-Version:Content-Type;
+	b=m39xbZZKAuuTEX0mI6tkQ9SSrqaJCILAa2alTR5uXTyUWR3jQTwTRu2gnkcfga9MKlmX2tPfJqhgY0nGUHctXz6TKvpLYq5s3yam1/gpfpNT1Q7xo3bpQSBPWb00uboHuAFUKAIha/sWQXBUlcP5yfSLnQnFYqofE2ykhCl3RQY=;
+Message-ID: <897967.51633.qm@web113214.mail.gq1.yahoo.com>
+X-YMail-OSG: RyByPAcVM1lqYJd8fy5X3eFUW9PUUsJlxV6a0QqAEGvraEN
+	CauKCwFkkXbwF02a0Nq2LzHiGS8qj_ZbzXMscdUZ6M.3El.LRVBpdrJyZPMt
+	LgjmSTi693KpIejsET3JvwWc_R.kwGs9PR81I.93MADhb.mxDdvs9pLe3wta
+	W0fLhSxEkxlKDt.6zyOanNXRykAj4vFdbyEq_zL483HSCCXxCQlBL74IBzeM
+	W.MIkoBQLDQ2vwvf51Hl85FxgZJqOwIGTHNOgKzkhdCneVjsIrn5fj0iVgvB
+	k1vJVf.g-
+Received: from [86.123.128.64] by web113214.mail.gq1.yahoo.com via HTTP;
+	Tue, 28 Sep 2010 02:10:20 PDT
+X-Mailer: YahooMailRC/497 YahooMailWebService/0.8.105.279950
+References: <20100923221923.GA21862@riva.ucam.org>
+	<20100924002753.GE8579@caffeine.csclub.uwaterloo.ca>
 	<E1Oz8yL-0005zn-29@fencepost.gnu.org>
-In-Reply-To: <E1Oz8yL-0005zn-29@fencepost.gnu.org>
-X-Enigmail-Version: 1.0.1
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Cc: Richard Stallman <rms@gnu.org>,
-	Lennart Sorensen <lsorense@csclub.uwaterloo.ca>
+	<AANLkTi=FgqQcX9oyQu97T-TubGVNmfCyyq6pquyNP2sR@mail.gmail.com>
+	<197110.28172.qm@web113213.mail.gq1.yahoo.com>
+	<20100928080423.GN21862@riva.ucam.org>
+Date: Tue, 28 Sep 2010 02:10:20 -0700 (PDT)
+From: Bogdan <love4boobies@yahoo.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+In-Reply-To: <20100928080423.GN21862@riva.ucam.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+X-detected-operating-system: by eggs.gnu.org: FreeBSD 6.x (1)
 Subject: Re: Guidance on conflicts between GNU GRUB and proprietary software
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -65,53 +55,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 28 Sep 2010 09:01:21 -0000
+X-List-Received-Date: Tue, 28 Sep 2010 09:10:25 -0000
 
-On 09/24/2010 04:09 PM, Richard Stallman wrote:
->     > It appears that, rather than the operating system itself being at fault,
->     > a number of Windows applications take over a sector in the boot track
->     > and store bits and pieces of data there.
->
-> I am surprised applications can do that.  Isn't that a security hole
-> in Windows?
->
->   
-The windows users only relatively recently started discovering the
-privilege separation as on windows till XP default user had complete
-root privilegies. From Vista on, microsoft introduced gksudo-like
-mechanism but most users have a reflex to press "accept" without even
-reading the message since too many programs have the old habit of doing
-unnecessary operations requiring root privilegies (like saving
-configuration system-wide, rather than user-wide). Various backup
-programs can validly be runned as root. Whereas it's possible that they
-may have a relatively sane reason to write to MBR gap, I still have to
-see a such. The ones I've seen use it to avoid restoring Windows to an
-"unlicensed" ("untatooed") disk. Fortunately this use faded out since
-many years (when "tatooing" moved to ACPI tables). Other programs
-install a backdoor in the installer (which itself is run as root). Here
-the problem is that users accept the backdoors running for DRM purposes.
-An unrelated but similar example is FreeOTFE which installs a driver
-which among things allows any unprivelegied user to read and write
-sectors on the disk. I informed the author (who pretends to be a
-security expert), but she doesn't see it as a security hole or anything
-that should be fixed. Although FreeOTFE doesn't write in MBR gap, this
-example shows that most of windows users and even some "security
-experts" couldn't care less about security models (but they do care when
-marketers say "security"-related buzzwords).
-> As for the decision at hand, I don't have an opinion.
->
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
->   
+>  * The BIOS can often only read from relatively near the start of the
+
+>    disk, and core.img must be readable by the BIOS.  If some other
+>    operating system is already installed - the common dual-boot case,
+>    and the case where this problem is overwhelmingly most likely to
+>    matter - it's likely to occupy a large stretch of partitioned space
+>    right after the boot track.
+
+Are you talking about the conventional INT 13h interface?
+
+>  * The MBR format has so many irritating restrictions on primary
+>    partitions that the more partitions an operating system needs to
+>    create by default, the more stress we put on partitioning
+>    algorithms.  (Most people don't notice any of this until they try to
+>    install on a machine whose OEM helpfully created three or four
+>    primary partitions already.)
+
+Only one of the 4 primary partitions can be active. So, turn whatever is not 
+needed into an extended partition. What tools with this screw over? Or, are we 
+talking about OSes that don't support extended partitions here?
+
+Cheers,
+Bogdan
 
 
--- 
-Regards
-Vladimir 'φ-coder/phcoder' Serbinenko
 
+      
 
