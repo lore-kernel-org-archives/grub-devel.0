@@ -1,41 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1P0fVc-0006WD-GA
-	for mharc-grub-devel@gnu.org; Tue, 28 Sep 2010 15:06:36 -0400
-Received: from [140.186.70.92] (port=51553 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1P0fVZ-0006W8-Rc
-	for grub-devel@gnu.org; Tue, 28 Sep 2010 15:06:34 -0400
+	id 1P0fam-0000fH-27
+	for mharc-grub-devel@gnu.org; Tue, 28 Sep 2010 15:11:56 -0400
+Received: from [140.186.70.92] (port=58574 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1P0faf-0000Xe-07
+	for grub-devel@gnu.org; Tue, 28 Sep 2010 15:11:55 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1P0fVY-0001du-IC
-	for grub-devel@gnu.org; Tue, 28 Sep 2010 15:06:33 -0400
-Received: from mail-bw0-f41.google.com ([209.85.214.41]:47318)
+	(envelope-from <phcoder@gmail.com>) id 1P0fa5-0002dQ-P0
+	for grub-devel@gnu.org; Tue, 28 Sep 2010 15:11:14 -0400
+Received: from mail-fx0-f41.google.com ([209.85.161.41]:52156)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1P0fVY-0001do-Ay
-	for grub-devel@gnu.org; Tue, 28 Sep 2010 15:06:32 -0400
-Received: by bwz10 with SMTP id 10so20257bwz.0
-	for <grub-devel@gnu.org>; Tue, 28 Sep 2010 12:06:31 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1P0fa5-0002dK-JK
+	for grub-devel@gnu.org; Tue, 28 Sep 2010 15:11:13 -0400
+Received: by fxm10 with SMTP id 10so4857484fxm.0
+	for <grub-devel@gnu.org>; Tue, 28 Sep 2010 12:11:12 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from
 	:user-agent:mime-version:to:subject:references:in-reply-to
 	:x-enigmail-version:content-type;
-	bh=+r2WOxEbj6HBC1NdlHVJlTUq7VnDYw1mbSbx5fx0osE=;
-	b=JxvOPiH30M4IeMi97jDKrllWt1gPgdZcLB/czRT7mWsDVS+ogC+6GSxh/oE/rliy0u
-	qNm3929Mg+UslIPCEMS1jIRLhOaZtwvH7WJop00DGr+1JANPbPkG3FylELoQGkiTqdE5
-	UHLWH8+JhB8JqbpSWvM0Okq0KUA1+A9k/YTts=
+	bh=cWlu/FOsHQgv8k14691wD8/3CXx+F8rLSzXsvEvst1g=;
+	b=tUiY0kGzLzqpN7PCX5X768mzR95wBF3Q3IqbtIYX3dynYf2aOL1U7MiwfIKeWM29/5
+	K4zKau95YA+b2BCUYIblmLgjV7pQI1rG1wOfbI5F9Va5YSxbGfGGUAOPpdiuC7JAJ9V4
+	qiTmNQWDVu2aGFp2ULMdKWhJaX2LtsRKTzM3o=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:x-enigmail-version:content-type;
-	b=hvu+vl/EGO7x/qtmSWer7u+4ewsOTQCjGSQ/JGz3ROYD+hqo1kdvza6A5tMbyuxPU6
-	/Mm5k2Uez7r+lYan4c436jQYN1vaCfmPTdyzLe9pW9koV7lWWNtNrnUQPtgHFqX1aA3j
-	pyPHhq5uWFA+bWiIJFv4DgWunO7sLTb0fAJpI=
-Received: by 10.204.82.167 with SMTP id b39mr341169bkl.164.1285700791368;
-	Tue, 28 Sep 2010 12:06:31 -0700 (PDT)
-Received: from debian.bg45.phnet (gprs59.swisscom-mobile.ch [193.247.250.59])
+	b=FRA1ZVRnp7Cni/ikMhrrm1Db2gI9wzuKbNKTMdihz0zHO7BQXQNmA3+Q0LKRpVKKvT
+	tqWp7aB47z+p5d2XnG7BvPbh2qUAWml06qwN0qaOD7ule7/mWrz0lCtyYcd6V6SzGDJC
+	jyWeBETmY9uE+2KYSheb4RYMRf0MMRgr86eOU=
+Received: by 10.223.116.140 with SMTP id m12mr559310faq.64.1285701072670;
+	Tue, 28 Sep 2010 12:11:12 -0700 (PDT)
+Received: from debian.bg45.phnet (gprs39.swisscom-mobile.ch [193.247.250.39])
 	by mx.google.com with ESMTPS id
-	x19sm5907918bkv.21.2010.09.28.12.05.44
+	r10sm3319562faq.29.2010.09.28.12.11.08
 	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Tue, 28 Sep 2010 12:05:53 -0700 (PDT)
-Message-ID: <4CA23C71.9040601@gmail.com>
-Date: Tue, 28 Sep 2010 21:05:21 +0200
+	Tue, 28 Sep 2010 12:11:11 -0700 (PDT)
+Message-ID: <4CA23DCA.1010008@gmail.com>
+Date: Tue, 28 Sep 2010 21:11:06 +0200
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
@@ -48,7 +48,7 @@ In-Reply-To: <20100928080423.GN21862@riva.ucam.org>
 X-Enigmail-Version: 1.0.1
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="------------enigF275D6A270FCDE735827DE2D"
+	boundary="------------enig638996FB1305FC79FC832CB5"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: Guidance on conflicts between GNU GRUB and proprietary software
 X-BeenThere: grub-devel@gnu.org
@@ -63,10 +63,10 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 28 Sep 2010 19:06:35 -0000
+X-List-Received-Date: Tue, 28 Sep 2010 19:11:55 -0000
 
 This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigF275D6A270FCDE735827DE2D
+--------------enig638996FB1305FC79FC832CB5
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
@@ -117,7 +117,7 @@ Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
 
---------------enigF275D6A270FCDE735827DE2D
+--------------enig638996FB1305FC79FC832CB5
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -126,10 +126,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.10 (GNU/Linux)
 Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-iF4EAREKAAYFAkyiPHEACgkQNak7dOguQgmxiwD+O6ieUXHQ+NlQKsAO+qhTyRYA
-9ZgwyDRoaFtt/OhVstsBAJZA7wLhBvwEum2m6ChaRsvqz3QTbu4C3Z6L+rrjU9Aq
-=MGE5
+iF4EAREKAAYFAkyiPcoACgkQNak7dOguQglrYwEAi6t5ecW8Dxol9kPocI/HYBCY
+C088bQr1EP4p7XYuy7sA/3rsnUj68vtubSEvimCEeuuJVz2161tgwhOSWwaqV/L1
+=JLwW
 -----END PGP SIGNATURE-----
 
---------------enigF275D6A270FCDE735827DE2D--
+--------------enig638996FB1305FC79FC832CB5--
 
