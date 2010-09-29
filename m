@@ -1,54 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1P0kck-00048G-J1
-	for mharc-grub-devel@gnu.org; Tue, 28 Sep 2010 20:34:18 -0400
-Received: from [140.186.70.92] (port=38659 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1P0kch-00045X-H5
-	for grub-devel@gnu.org; Tue, 28 Sep 2010 20:34:16 -0400
+	id 1P0qBB-0000fj-3Y
+	for mharc-grub-devel@gnu.org; Wed, 29 Sep 2010 02:30:13 -0400
+Received: from [140.186.70.92] (port=51584 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1P0qB7-0000e6-Ik
+	for grub-devel@gnu.org; Wed, 29 Sep 2010 02:30:10 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1P0kcg-0005Xn-Cb
-	for grub-devel@gnu.org; Tue, 28 Sep 2010 20:34:15 -0400
-Received: from mail-bw0-f41.google.com ([209.85.214.41]:53358)
+	(envelope-from <vinaur@gmail.com>) id 1P0qB6-0001IY-Df
+	for grub-devel@gnu.org; Wed, 29 Sep 2010 02:30:09 -0400
+Received: from mail-qw0-f41.google.com ([209.85.216.41]:46559)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <phcoder@gmail.com>) id 1P0kcg-0005Xb-7y
-	for grub-devel@gnu.org; Tue, 28 Sep 2010 20:34:14 -0400
-Received: by bwz10 with SMTP id 10so263064bwz.0
-	for <grub-devel@gnu.org>; Tue, 28 Sep 2010 17:34:13 -0700 (PDT)
+	(envelope-from <vinaur@gmail.com>) id 1P0qB6-0001IF-BJ
+	for grub-devel@gnu.org; Wed, 29 Sep 2010 02:30:08 -0400
+Received: by qwb8 with SMTP id 8so148724qwb.0
+	for <grub-devel@gnu.org>; Tue, 28 Sep 2010 23:30:06 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:x-enigmail-version:content-type;
-	bh=6qCt2qsi0wgUhJTVp+J7cYsdK3kf3UCeXOUHvLeDmLc=;
-	b=EBh4tnzH/RT/IPjHxgYA0rcpdsNNH+q38w+jFiom23SIiA6/sY9arDXZgcZlRiQuBe
-	fYNfOTEcBGs6IBgBcAXjip5j9kzbllJ7SiaknSGJsUF55bwZRU+ObDHZ4UgHRiV940Pp
-	m6lJV9hsFsuXnYkcXrLZnVfY5ziQ89D37/0Bc=
+	h=domainkey-signature:received:mime-version:received:from:date
+	:message-id:subject:to:content-type;
+	bh=2KPCfR1wp0rRG57bw56QKnfHzeMx1/4Y32Lrcl6BRUk=;
+	b=wl9W2hFeuiDPJ/QqWriayObP4eg/Kbz2lKIr+F2yvmt+nASLMFinvI+wE3ARHwmfuE
+	m7tzcxqVAC5/MdqSyVngifmKWLCKtMMGmFdVDvcJhCH5Ln5uT/ZpbPgvdUCzfGtTn90+
+	hiqsz/ILNtyW8D5Wsmikazi5gWfhujlWbAxZw=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=G8r//h9bhQwtveUtrov1EXLCsbOVFYFPyTINjfEkuHMFj+A7pNaT5dbE7Cd67D4Uyl
-	NgxqVmdkGbxpZOr8MmMpXrmPZi/ezuT3VFeNdbmwE2Szs3sN0k8w6cS4NfXKdHg5U0OS
-	O4fLBbFantMMgcuveJvtb5mB8WKRceNdp5dJQ=
-Received: by 10.204.126.29 with SMTP id a29mr674039bks.59.1285720452863;
-	Tue, 28 Sep 2010 17:34:12 -0700 (PDT)
-Received: from debian.bg45.phnet (gprs49.swisscom-mobile.ch [193.247.250.49])
-	by mx.google.com with ESMTPS id 24sm6142433bkr.7.2010.09.28.17.34.09
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Tue, 28 Sep 2010 17:34:11 -0700 (PDT)
-Message-ID: <4CA28978.4040207@gmail.com>
-Date: Wed, 29 Sep 2010 02:34:00 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.1.11) Gecko/20100805 Icedove/3.0.6
+	h=mime-version:from:date:message-id:subject:to:content-type;
+	b=RpjzdNKIYS5oZX82WxMGkGqacGA9OzrqMYMYN+snaqIS14KVZgJYZr3mYd8ywNInHz
+	zseGWxSfe4CwjHivc2WusjvDtT3RGr/5y/eJKPb3yuKFgITHxqPGDRYAKw6n2NAtItfg
+	nnJBhtVTzlDhCa/eMDQT1ldz/R8K9kRR9oqlE=
+Received: by 10.220.121.139 with SMTP id h11mr252450vcr.163.1285741804032;
+	Tue, 28 Sep 2010 23:30:04 -0700 (PDT)
 MIME-Version: 1.0
+Received: by 10.220.100.205 with HTTP; Tue, 28 Sep 2010 23:29:43 -0700 (PDT)
+From: Aurimas Vinckevicius <vinaur@gmail.com>
+Date: Wed, 29 Sep 2010 01:29:43 -0500
+Message-ID: <AANLkTik-3zjJ+V7hg5JYqdwZ9X+gFLnkAwQfbu-viH11@mail.gmail.com>
 To: grub-devel@gnu.org
-References: <4CA28823.8050103@cfl.rr.com>
-In-Reply-To: <4CA28823.8050103@cfl.rr.com>
-X-Enigmail-Version: 1.0.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enigE2F8733A1736A2E876D6E1AD"
+Content-Type: multipart/mixed; boundary=0016369f9cfd80923204916017d5
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Testing for broken bios
+Subject: Documentation update
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,52 +48,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 29 Sep 2010 00:34:16 -0000
+X-List-Received-Date: Wed, 29 Sep 2010 06:30:10 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigE2F8733A1736A2E876D6E1AD
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+--0016369f9cfd80923204916017d5
+Content-Type: multipart/alternative; boundary=0016369f9cfd80922a04916017d3
 
-On 09/29/2010 02:28 AM, Phillip Susi wrote:
-> Is there a command I'm missing to print the int 13 information
-> provided by the bios to diagnose possible errors?  I have a user on
-> the Ubuntu forums that is getting an "error: out of disk" and rescue
-> shell. Looking at the code it seems this would be caused by a
-> partition being outside the disk, but that does not appear to be the
-> case.  The only other explanation I can come up with is that the bios
-> is reporting the wrong size for the disk, but I'm not sure how to test
-> for this.
-Please upgrade. It looks like a known error (BIOS reports ghost drives
-and GRUB doesn't ignore errors arising from an attempt to scan them)
-which was fixed a while ago
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+--0016369f9cfd80922a04916017d3
+Content-Type: text/plain; charset=ISO-8859-1
 
+GRUB_SAVEDEFAULT and grub-reboot with GRUB_DEFAULT=saved do not work if
+grubenv file resides on an LVM partition or a RAID device, since those
+cannot be written to. This patch adds a note regarding this issue into the
+manual.
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+This is my first patch submission, so please let me know if I messed
+something up. Thanks!
 
+Aurimas
 
+--0016369f9cfd80922a04916017d3
+Content-Type: text/html; charset=ISO-8859-1
 
---------------enigE2F8733A1736A2E876D6E1AD
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+GRUB_SAVEDEFAULT and grub-reboot with GRUB_DEFAULT=saved do not work if grubenv file resides on an LVM partition or a RAID device, since those cannot be written to. This patch adds a note regarding this issue into the manual.<br>
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+<br>This is my first patch submission, so please let me know if I messed something up. Thanks!<br><br>Aurimas<br>
 
-iF4EAREKAAYFAkyiiXgACgkQNak7dOguQgnF0gD/UeLH2AlbrkqtL798Ti6QSPue
-fH4vArF00LVJtyVZDlQA/2GjcCC5bRHTGzncH8BoTK+iKd4zb9PmMf8GWrY9DKoL
-=sf6j
------END PGP SIGNATURE-----
+--0016369f9cfd80922a04916017d3--
+--0016369f9cfd80923204916017d5
+Content-Type: text/x-patch; charset=US-ASCII; name="grub.texi.patch"
+Content-Disposition: attachment; filename="grub.texi.patch"
+Content-Transfer-Encoding: base64
+X-Attachment-Id: f_gentejxk0
 
---------------enigE2F8733A1736A2E876D6E1AD--
+LS0tIGdydWIub2xkLnRleGkJMjAxMC0wOS0yOSAwMDo0NjoxNy4wMzI1MDM0MzggLTA1MDAKKysr
+IGdydWIudGV4aQkyMDEwLTA5LTI5IDAxOjI1OjE2LjcyMjg3ODg4MiAtMDUwMApAQCAtMTAwMiw2
+ICsxMDAyLDEwIEBAIElmIHlvdSBzZXQgdGhpcyB0byBAc2FtcHtzYXZlZH0sIHRoZW4gdGgKIHNh
+dmVkIGJ5IEBzYW1we0dSVUJfU0FWRURFRkFVTFR9LCBAY29tbWFuZHtncnViLXNldC1kZWZhdWx0
+fSwgb3IKIEBjb21tYW5ke2dydWItcmVib290fS4KIAorQ3VycmVudGx5IHVzaW5nIEBjb21tYW5k
+e2dydWItcmVib290fSB3aXRoIEdSVUJfREVGQVVMVCBzZXQgdG8gQHNhbXB7c2F2ZWR9Cit3aWxs
+IG5vdCByZXZlcnQgdG8gdGhlIG9yaWdpbmFsIGVudHJ5IHVwb24gc3Vic2VxdWVudCByZWJvb3Qg
+aWYgdGhlIGdydWJlbnYKK2ZpbGUgcmVzaWRlcyBvbiBhbiBMVk0gcGFydGl0aW9uIG9yIGEgUkFJ
+RCBkZXZpY2UuCisKIFRoZSBkZWZhdWx0IGlzIEBzYW1wezB9LgogCiBAaXRlbSBHUlVCX1NBVkVE
+RUZBVUxUCkBAIC0xMDExLDYgKzEwMTUsOSBAQCB1c2VmdWwgaWYgQHNhbXB7R1JVQl9ERUZBVUxU
+PXNhdmVkfTsgaXQgCiBAc2FtcHtHUlVCX0RFRkFVTFQ9c2F2ZWR9IGlzIHVzZWZ1bCB3aXRob3V0
+IHRoaXMgb3B0aW9uLCBpbiBjb25qdW5jdGlvbiB3aXRoCiBAY29tbWFuZHtncnViLXNldC1kZWZh
+dWx0fSBvciBAY29tbWFuZHtncnViLXJlYm9vdH0uICBVbnNldCBieSBkZWZhdWx0LgogCitDdXJy
+ZW50bHkgdGhpcyBvcHRpb24gZG9lcyBub3Qgd29yayBpZiB0aGUgZ3J1YmVudiBmaWxlIChnZW5l
+cmFsbHkgZm91bmQgaW4KK3RoZSAvYm9vdC9ncnViIGRpcmVjdG9yeSkgcmVzaWRlcyBvbiBhbiBM
+Vk0gcGFydGl0aW9uIG9yIGEgUkFJRCBkZXZpY2UuCisKIEBpdGVtIEdSVUJfVElNRU9VVAogQm9v
+dCB0aGUgZGVmYXVsdCBlbnRyeSB0aGlzIG1hbnkgc2Vjb25kcyBhZnRlciB0aGUgbWVudSBpcyBk
+aXNwbGF5ZWQsIHVubGVzcwogYSBrZXkgaXMgcHJlc3NlZC4gIFRoZSBkZWZhdWx0IGlzIEBzYW1w
+ezV9LiAgU2V0IHRvIEBzYW1wezB9IHRvIGJvb3QK
+--0016369f9cfd80923204916017d5--
 
