@@ -1,42 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1P0vaG-0008L4-Oe
-	for mharc-grub-devel@gnu.org; Wed, 29 Sep 2010 08:16:28 -0400
-Received: from [140.186.70.92] (port=59834 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1P0va7-0008G7-2r
-	for grub-devel@gnu.org; Wed, 29 Sep 2010 08:16:27 -0400
+	id 1P0x5w-0006m1-4P
+	for mharc-grub-devel@gnu.org; Wed, 29 Sep 2010 09:53:16 -0400
+Received: from [140.186.70.92] (port=46465 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1P0x5q-0006jL-Af
+	for grub-devel@gnu.org; Wed, 29 Sep 2010 09:53:15 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <ms@mur.at>) id 1P0va1-0003wj-TA
-	for grub-devel@gnu.org; Wed, 29 Sep 2010 08:16:19 -0400
-Received: from efeu.mur.at ([89.106.208.66]:35015)
-	by eggs.gnu.org with esmtp (Exim 4.69) (envelope-from <ms@mur.at>)
-	id 1P0va1-0003wQ-O1
-	for grub-devel@gnu.org; Wed, 29 Sep 2010 08:16:13 -0400
-Received: from localhost (localhost [127.0.0.1])
-	by efeu.mur.at (Postfix) with ESMTP id 9609F222A6
-	for <grub-devel@gnu.org>; Wed, 29 Sep 2010 14:16:09 +0200 (CEST)
-X-Virus-Scanned: Debian amavisd-new at efeu.mur.at
-Received: from efeu.mur.at ([127.0.0.1])
-	by localhost (efeu.mur.at [127.0.0.1]) (amavisd-new, port 10024)
-	with ESMTP id TV15YlTQcjD5 for <grub-devel@gnu.org>;
-	Wed, 29 Sep 2010 14:16:06 +0200 (CEST)
-Received: from [IPv6:2a02:3e0:1:0:213:d4ff:febb:27b] (unknown
-	[IPv6:2a02:3e0:1:0:213:d4ff:febb:27b])
-	by efeu.mur.at (Postfix) with ESMTPSA
-	for <grub-devel@gnu.org>; Wed, 29 Sep 2010 14:16:06 +0200 (CEST)
-Message-ID: <4CA32E07.1070709@mur.at>
-Date: Wed, 29 Sep 2010 14:16:07 +0200
-From: Martin Schitter <ms@mur.at>
-User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
-	rv:1.9.1.12) Gecko/20100913 Icedove/3.0.7
+	(envelope-from <psusi@cfl.rr.com>) id 1P0x5l-0004hf-De
+	for grub-devel@gnu.org; Wed, 29 Sep 2010 09:53:10 -0400
+Received: from exhub016-3.exch016.msoutlookonline.net ([207.5.72.226]:45506)
+	by eggs.gnu.org with esmtp (Exim 4.69)
+	(envelope-from <psusi@cfl.rr.com>) id 1P0x5l-0004hT-8q
+	for grub-devel@gnu.org; Wed, 29 Sep 2010 09:53:05 -0400
+Received: from [10.1.1.235] (72.242.190.170) by SMTPX16.msoutlookonline.net
+	(207.5.72.190) with Microsoft SMTP Server (TLS) id 8.2.234.1;
+	Wed, 29 Sep 2010 06:53:03 -0700
+Message-ID: <4CA344BA.2090508@cfl.rr.com>
+Date: Wed, 29 Sep 2010 09:52:58 -0400
+From: Phillip Susi <psusi@cfl.rr.com>
+User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
+	rv:1.9.2.9) Gecko/20100915 Thunderbird/3.1.4
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-References: <4CA0FF76.90207@mur.at> <4CA24F0B.904@gmail.com>
-In-Reply-To: <4CA24F0B.904@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+To: The development of GNU GRUB <grub-devel@gnu.org>
+References: <4CA28823.8050103@cfl.rr.com> <4CA28978.4040207@gmail.com>
+In-Reply-To: <4CA28978.4040207@gmail.com>
+X-Enigmail-Version: 1.1.1
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] segfault in grub-probe when spare or faulty disks are
- found
+X-detected-operating-system: by eggs.gnu.org: Windows 2000 SP4, XP SP1+
+Cc: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+Subject: Re: Testing for broken bios
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,22 +42,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 29 Sep 2010 12:16:27 -0000
+X-List-Received-Date: Wed, 29 Sep 2010 13:53:15 -0000
 
-Am 2010-09-28 22:24, schrieb Vladimir '=CF=86-coder/phcoder' Serbinenko:
-> I didn't respond to the patch because it's not correct: it only
-> propagates the restriction instead of removing it. Thanks for reporting
-> the issue. I'll fix it tomorrow (hopefully)
+On 9/28/2010 8:34 PM, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
+> On 09/29/2010 02:28 AM, Phillip Susi wrote:
+>> Is there a command I'm missing to print the int 13 information
+>> provided by the bios to diagnose possible errors?  I have a user on
+>> the Ubuntu forums that is getting an "error: out of disk" and rescue
+>> shell. Looking at the code it seems this would be caused by a
+>> partition being outside the disk, but that does not appear to be the
+>> case.  The only other explanation I can come up with is that the bios
+>> is reporting the wrong size for the disk, but I'm not sure how to test
+>> for this.
+> Please upgrade. It looks like a known error (BIOS reports ghost drives
+> and GRUB doesn't ignore errors arising from an attempt to scan them)
+> which was fixed a while ago
 
-yes, there are more consequent ways to solve the problem.
-my simple patch doesn't distinguish between all the special cases:
-
-  index =3D=3D 0xffff: spare disk,
-  index =3D=3D 0xfffe: faulty disk
-  index out of range (>=3D GRUB_RAID_MAX_DEVICES).
-
-it makes a very simple test and ignores all affected devices in any=20
-case. isn't that enough to prevent the segmentation fault?
-
-it would be nice, if you could find a better workaround.
+The user is running Lucid, so should have a build based on 1.98, which
+appears to be the latest release.  Is this fix more recent?  And the
+question remains; is there a way to see the information the bios is
+reporting so I can confirm whether or not it is wrong?
 
