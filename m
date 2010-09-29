@@ -1,43 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1P0kBh-0003NN-0E
-	for mharc-grub-devel@gnu.org; Tue, 28 Sep 2010 20:06:21 -0400
-Received: from [140.186.70.92] (port=41253 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1P0kBe-0003MZ-H1
-	for grub-devel@gnu.org; Tue, 28 Sep 2010 20:06:19 -0400
+	id 1P0kX7-0002Hf-GX
+	for mharc-grub-devel@gnu.org; Tue, 28 Sep 2010 20:28:29 -0400
+Received: from [140.186.70.92] (port=56612 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1P0kX5-0002GG-1Q
+	for grub-devel@gnu.org; Tue, 28 Sep 2010 20:28:27 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.69)
-	(envelope-from <seth.goldberg@oracle.com>) id 1P0kBd-0002oN-1K
-	for grub-devel@gnu.org; Tue, 28 Sep 2010 20:06:18 -0400
-Received: from rcsinet10.oracle.com ([148.87.113.121]:45344)
+	(envelope-from <psusi@cfl.rr.com>) id 1P0kX3-0004y5-TV
+	for grub-devel@gnu.org; Tue, 28 Sep 2010 20:28:26 -0400
+Received: from cdptpa-omtalb.mail.rr.com ([75.180.132.122]:47040)
 	by eggs.gnu.org with esmtp (Exim 4.69)
-	(envelope-from <seth.goldberg@oracle.com>) id 1P0kBc-0002oE-Sg
-	for grub-devel@gnu.org; Tue, 28 Sep 2010 20:06:17 -0400
-Received: from acsinet15.oracle.com (acsinet15.oracle.com [141.146.126.227])
-	by rcsinet10.oracle.com (Switch-3.4.2/Switch-3.4.2) with ESMTP id
-	o8T06CLx023813
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
-	for <grub-devel@gnu.org>; Wed, 29 Sep 2010 00:06:13 GMT
-Received: from acsmt355.oracle.com (acsmt355.oracle.com [141.146.40.155])
-	by acsinet15.oracle.com (Switch-3.4.2/Switch-3.4.1) with ESMTP id
-	o8SB1gaP009483
-	for <grub-devel@gnu.org>; Wed, 29 Sep 2010 00:06:11 GMT
-Received: from abhmt005.oracle.com by acsmt355.oracle.com
-	with ESMTP id 638831841285718735; Tue, 28 Sep 2010 17:05:35 -0700
-Received: from [192.168.2.2] (/71.254.183.228)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Tue, 28 Sep 2010 17:05:35 -0700
-Message-Id: <80C7B248-73DB-4536-9662-C90754993CDB@oracle.com>
-From: Seth Goldberg <seth.goldberg@oracle.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-In-Reply-To: <E1P0isv-0007VN-00.idv1985-mail-ru@f134.mail.ru>
-Content-Type: text/plain;
-	charset=us-ascii
-Content-Transfer-Encoding: quoted-printable
-X-Mailer: iPad Mail (7B405)
-Mime-Version: 1.0 (iPad Mail 7B405)
-Date: Tue, 28 Sep 2010 17:06:07 -0700
-References: <E1P0isv-0007VN-00.idv1985-mail-ru@f134.mail.ru>
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: Several ideas about grub2.
+	(envelope-from <psusi@cfl.rr.com>) id 1P0kX3-0004xZ-R8
+	for grub-devel@gnu.org; Tue, 28 Sep 2010 20:28:25 -0400
+X-Authority-Analysis: v=1.1 cv=bIBSZXpmrgTXcjBzqJLqEaAgfcuu3otB1kIRKzOpDo0=
+	c=1 sm=0 a=8nJEP1OIZ-IA:10 a=znT3HYeYn0u1vGJIbmIclg==:17
+	a=JuHcFHExyUgFLvwDC5EA:9 a=C3fmbEA1rRYz1kczNgpuZAjc-IMA:4
+	a=wPNLvfGTeEIA:10 a=znT3HYeYn0u1vGJIbmIclg==:117
+X-Cloudmark-Score: 0
+X-Originating-IP: 184.91.185.153
+Received: from [184.91.185.153] ([184.91.185.153:40490] helo=[192.168.1.3])
+	by cdptpa-oedge02.mail.rr.com (envelope-from <psusi@cfl.rr.com>)
+	(ecelerity 2.2.2.39 r()) with ESMTP
+	id F9/75-11601-42882AC4; Wed, 29 Sep 2010 00:28:20 +0000
+Message-ID: <4CA28823.8050103@cfl.rr.com>
+Date: Tue, 28 Sep 2010 20:28:19 -0400
+From: Phillip Susi <psusi@cfl.rr.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
+	rv:1.9.2.9) Gecko/20100922 Thunderbird/3.1.4
+MIME-Version: 1.0
+To: grub-devel@gnu.org
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+Subject: Testing for broken bios
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,65 +45,13 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 29 Sep 2010 00:06:19 -0000
+X-List-Received-Date: Wed, 29 Sep 2010 00:28:28 -0000
 
-
-On Sep 28, 2010, at 3:42 PM, Dmitry Ilyin <idv1985@mail.ru> wrote:
-
-> 1. Implementation of some progress bar for file reading
->=20
-> Loading files from slow flash or network can sometimes take up to =
-several minutes (Linux initramfs could=20
-> be about 100Mb). And i'm thinking about some progress meter for file =
-loading. It could be print dot per=20
-> megabyte, percent or 34/76Mb style or like this |#######------------|.
-> Looks like it should be build into grub_disk_read procedue in =
-kern/disk.c or grub_file_read in kern/file.c
-> Maybe you could give me some hints about best way to do this.
-
-
-  Yes!  This is some thing we added to Legacy GRUB in Solaris and it's =
-something sorely missing-- along with hooks for display of a bar graph =
-in the theme subsystem.
-
-  --S
-
-
-
->=20
-> 2. Basic text editor
->=20
-> Is it possible to make basic text editor as grub2 module. I'm looking =
-at "ed"=20
-> http://www.gnu.org/fun/jokes/ed.msg.html It will be very usefull to =
-edit text files (grub.cfg for example)=20
-> without booting os. Or there is no write support in filesystem =
-drivers? Maybe hex editor?
->=20
-> 3. Installing on loop devices
->=20
-> grub-install fails to work on loop devices. Partition detection =
-doesn't work on loop devices, but you can=20
-> use kpartx. For example we have /dev/loop0, using fdisk we create 2 =
-partitions on this image, kpartx -a=20
-> /dev/loop0 will map partitions to /dev/mapper/loop0p1 and =
-/dev/mapper/loop0p2 which you can format and=20
-> mount, but grub-install will fail (there is no bios drives for them?).
-> No kernel partition detecion for loop devices is serious problem. Why =
-kernel cannot create /dev/loop0p1=20
-> and /dev/loop0p2 like with real hdds? FreeBSD's md's doesn't have this =
-problem and work like normal disks=20
-> with partitions. But this is not related to grub.
-> What is the best way to fix installing on loop devices? Fixing =
-grub-probe or grub-install to not using=20
-> grub-probe when it cannot work and hardcode (hd0) prefix for loop =
-devices?
->=20
-> Using grub-mkimage and grub-setup manually works.
->=20
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
+Is there a command I'm missing to print the int 13 information provided 
+by the bios to diagnose possible errors?  I have a user on the Ubuntu 
+forums that is getting an "error: out of disk" and rescue shell. 
+Looking at the code it seems this would be caused by a partition being 
+outside the disk, but that does not appear to be the case.  The only 
+other explanation I can come up with is that the bios is reporting the 
+wrong size for the disk, but I'm not sure how to test for this.
 
