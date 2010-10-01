@@ -1,43 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1P1hj0-0000yX-Qq
-	for mharc-grub-devel@gnu.org; Fri, 01 Oct 2010 11:40:42 -0400
-Received: from [140.186.70.92] (port=42794 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1P1hiy-0000yM-5v
-	for grub-devel@gnu.org; Fri, 01 Oct 2010 11:40:41 -0400
+	id 1P1iCm-00049U-90
+	for mharc-grub-devel@gnu.org; Fri, 01 Oct 2010 12:11:28 -0400
+Received: from [140.186.70.92] (port=58938 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1P1iCj-00048b-1R
+	for grub-devel@gnu.org; Fri, 01 Oct 2010 12:11:25 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <groknok@gmail.com>) id 1P1hix-0007nA-5s
-	for grub-devel@gnu.org; Fri, 01 Oct 2010 11:40:40 -0400
-Received: from mail-iw0-f169.google.com ([209.85.214.169]:34456)
+	(envelope-from <groknok@gmail.com>) id 1P1iCi-0006AA-1H
+	for grub-devel@gnu.org; Fri, 01 Oct 2010 12:11:24 -0400
+Received: from mail-iw0-f169.google.com ([209.85.214.169]:58655)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <groknok@gmail.com>) id 1P1hix-0007n6-06
-	for grub-devel@gnu.org; Fri, 01 Oct 2010 11:40:39 -0400
-Received: by iwn33 with SMTP id 33so6174482iwn.0
-	for <grub-devel@gnu.org>; Fri, 01 Oct 2010 08:40:38 -0700 (PDT)
+	(envelope-from <groknok@gmail.com>) id 1P1iCh-00069x-U8
+	for grub-devel@gnu.org; Fri, 01 Oct 2010 12:11:23 -0400
+Received: by iwn33 with SMTP id 33so6219365iwn.0
+	for <grub-devel@gnu.org>; Fri, 01 Oct 2010 09:11:23 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:received:in-reply-to
 	:references:date:message-id:subject:from:to:content-type
 	:content-transfer-encoding;
-	bh=TUkUzAy5/Pm0CClYfPXF4wWqpDFD43B3HKZUIjzjlqg=;
-	b=sFmCOCaAkdSfO/NVp+PYZca1uGYA1AHJZCwH5FMtZL6zo9zjUaSGadP6rrkWXylZRE
-	8eTZNYr4udYgGvE9AY/lIsluo3ks323dqLefLbhKOnCUgkH1UgMdKBjVIwZVT78mKgJ8
-	4gN6d/dPHV0xPfZt35f2ZYBmzonsZPuAWaOoA=
+	bh=N7sFdQWOkJSHdIs03AkYxuxvC/fAw7a4Rzs2RijAq/A=;
+	b=YjsZ2e4oJuZ680zE9gg0FPdN+L0ssTc7PoBU7jkCwTUjI73y+U7zHBA42X3ImAbju5
+	5kMNSeLGiWghXzuX/tFSBJ/P0GCHbyMn/pBiB3+RbnaJRtEAzLBcGifUN7y4TIzkdjyx
+	KVl9L3UAKAuJG6qW4LgCGx+sYz1sj12u1hAwI=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
 	:content-type:content-transfer-encoding;
-	b=GcQ7RoOI7LePAqIdQskd8p3yybhbcz37boWpEPEyUg3i0pA+tnsmVJwTzZRUiNZh0V
-	TUp4fY6/Aiy2JJ85jvkg6C0D86oNsz6jedahi13Ia+tPD9JrOrQp8/xC5fYGaaCKnNV/
-	l9NVV1SS5K84bgaSWMPjDe/smglJusRjqKYn4=
+	b=vLbZ9DhCCskY7ZeDen87fUUuojbEwXtE+k1eOpdODS8pkC/PvKTya/DjiQT/CTUZXU
+	/Pguz7qKhb2BWuy7fwKc0lvW/7Xz3tC1CXxQIBSDy59RdwNhnOuU0x0F9jqDucIZ6/xh
+	2+gSF/f2vv+t+eGewCvfvWveWrRiHecOt4qgA=
 MIME-Version: 1.0
-Received: by 10.231.33.137 with SMTP id h9mr5782754ibd.91.1285947638244; Fri,
-	01 Oct 2010 08:40:38 -0700 (PDT)
-Received: by 10.231.183.75 with HTTP; Fri, 1 Oct 2010 08:40:38 -0700 (PDT)
-In-Reply-To: <920613.91908.qm@web24102.mail.ird.yahoo.com>
-References: <920613.91908.qm@web24102.mail.ird.yahoo.com>
-Date: Fri, 1 Oct 2010 16:40:38 +0100
-Message-ID: <AANLkTikL-vzHE6vB1quTSpim+a0K_NRtd2S0ZWTgb7h_@mail.gmail.com>
+Received: by 10.231.171.3 with SMTP id f3mr5737359ibz.145.1285949483120; Fri,
+	01 Oct 2010 09:11:23 -0700 (PDT)
+Received: by 10.231.183.75 with HTTP; Fri, 1 Oct 2010 09:11:22 -0700 (PDT)
+In-Reply-To: <4CA5D0A0.70107@gmail.com>
+References: <AANLkTinujimneCJbqm_zC_hY0wctJQZzF9BNigPybNfR@mail.gmail.com>
+	<4CA5D0A0.70107@gmail.com>
+Date: Fri, 1 Oct 2010 17:11:22 +0100
+Message-ID: <AANLkTimhKexVM3fMoOOgPEXz1ZZsxJFhG_BE5svUEiJ5@mail.gmail.com>
 From: Piscium <groknok@gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
+Content-Type: text/plain; charset=ISO-8859-7
 Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: jpeg image does not show in background
@@ -53,20 +54,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 01 Oct 2010 15:40:41 -0000
+X-List-Received-Date: Fri, 01 Oct 2010 16:11:26 -0000
 
-On 1 October 2010 15:15, Tom Davies <tomdavies04@yahoo.co.uk> wrote:
-> jpg compression does some horrible things to pictures especially if you t=
-ry
-> to resize after cropping or doing anythign to them really.=A0 Why not sta=
-y
-> with png?
+2010/10/1 Vladimir '=F6-coder/phcoder' Serbinenko <phcoder@gmail.com>:
 
-That is a good point. And I might add that it takes only one minute to
-convert a file from jpeg to png (manually).
+> Upgrade
 
-OTOH if someone is looking for a background on the net, there are far
-more jpegs than pngs available. And jpeg is supposed to work with
-grub2. And today I have some free time or I would not be playing with
-grub2!
+OK, I built and installed the trunk version, and still the jpeg is not show=
+n.
+
+If jpeg works for some people, this could be hardware related. My
+monitor is 1920X1080. The jpeg file is big, but smaller than the png:
+-rw-r--r--. 1 root root 2182354 Oct  1 10:48
+/boot/grub/extra/green_mountains.jpg
+-rw-r--r--. 1 root root 3402218 Oct  1 12:07
+/boot/grub/extra/green_mountains.png
+
+This is a low priority issue (and png works), so I will stop here
+unless somewhat has some idea.
 
