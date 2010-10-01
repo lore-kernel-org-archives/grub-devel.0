@@ -1,56 +1,56 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1P1kul-00068s-LN
-	for mharc-grub-devel@gnu.org; Fri, 01 Oct 2010 15:05:04 -0400
-Received: from [140.186.70.92] (port=33246 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1P1kkn-0002sS-91
-	for grub-devel@gnu.org; Fri, 01 Oct 2010 14:54:47 -0400
+	id 1P1lIX-0008Ux-2C
+	for mharc-grub-devel@gnu.org; Fri, 01 Oct 2010 15:29:37 -0400
+Received: from [140.186.70.92] (port=44394 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1P1kl2-0002BF-M9
+	for grub-devel@gnu.org; Fri, 01 Oct 2010 14:55:03 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1P1kX8-0008NK-FX
-	for grub-devel@gnu.org; Fri, 01 Oct 2010 14:40:40 -0400
-Received: from mail-fx0-f41.google.com ([209.85.161.41]:63382)
+	(envelope-from <phcoder@gmail.com>) id 1P1kTo-0007tH-Cy
+	for grub-devel@gnu.org; Fri, 01 Oct 2010 14:37:17 -0400
+Received: from mail-fx0-f41.google.com ([209.85.161.41]:45721)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1P1kX8-0008N5-BC
-	for grub-devel@gnu.org; Fri, 01 Oct 2010 14:40:38 -0400
-Received: by fxm10 with SMTP id 10so2955043fxm.0
-	for <grub-devel@gnu.org>; Fri, 01 Oct 2010 11:40:37 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1P1kTo-0007t2-7r
+	for grub-devel@gnu.org; Fri, 01 Oct 2010 14:37:12 -0400
+Received: by fxm10 with SMTP id 10so2951812fxm.0
+	for <grub-devel@gnu.org>; Fri, 01 Oct 2010 11:37:11 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from
 	:user-agent:mime-version:to:subject:references:in-reply-to
 	:x-enigmail-version:content-type;
-	bh=mXnUqz4uBaWoakefn5j109Z6ENR+6w8Iwgo9P5YgLZc=;
-	b=b+u7FHrQ34jXwfFp6fWSHhccNXSTa3N+b8lESOowUQdAXZx4T5IokvaB+MBPhrGnVv
-	68G0PY8Q+48wRMj9C/mS2gzWlhi2roeuchtt0sC8EFZQ7Cpoz3fihnRjuxipk5LaQm0r
-	m8S6h1QH84591vzp9WnzA9Wa7W9Rzvpo5Ziv4=
+	bh=PcqSChdoODFm17MHT0X9bwO+J5cTvHbuSRaV8qc4nOo=;
+	b=Vtxr9NroJmY7hg0aSd1NNg9w9RpQiTW821JWDqG08RuLk7lepzYp8GgrxOtor72fRu
+	wSxAy4wCrof4fIHwJLky6UkToXhVdkKygdzf6zeyowxs0BKeiRZLuIUqQGNu1z7uvqop
+	MjJ1SCimUk6qK3R37yndkg5lCN50yjeo36f8k=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:x-enigmail-version:content-type;
-	b=XALZznlsKRH28IbWW6h6tBmfdN6oAIv4sJ+mk/fo8Nv2xVrP044JbXSt3tBheTLeT/
-	SKDU6AgIfotxPEVGHSDSo+ZVnp54nuT76LFBERpZZKV8yR7AfnUVtooNZ0yEku7jP/fi
-	R0c4ApfVUEe3dSvMPSdDtm0Am5g2kbStMvoek=
-Received: by 10.223.110.142 with SMTP id n14mr2182559fap.38.1285958437284;
-	Fri, 01 Oct 2010 11:40:37 -0700 (PDT)
+	b=cWo0ajdb3ufOFe9AfRTEEAN3uhp5ASpq5EnkRJnSxPvUHodklYRSxgeEJAKJZPq6iZ
+	IbkoSXt0AQcEMKlX9yTRJOrfyl26EcO3K6FdWZRUv3NgG7zt5r0HtI5Rcppuvuu0DNLn
+	F+75ivLNq6Q/9Yr4HMDi7suTC1nkiWJS05f30=
+Received: by 10.223.114.19 with SMTP id c19mr5989244faq.29.1285958231306;
+	Fri, 01 Oct 2010 11:37:11 -0700 (PDT)
 Received: from debian.bg45.phnet (156-70.203-62.cust.bluewin.ch
 	[62.203.70.156])
-	by mx.google.com with ESMTPS id 2sm799636faz.14.2010.10.01.11.40.34
+	by mx.google.com with ESMTPS id b11sm795371faq.30.2010.10.01.11.37.03
 	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Fri, 01 Oct 2010 11:40:34 -0700 (PDT)
-Message-ID: <4CA62B21.4060803@gmail.com>
-Date: Fri, 01 Oct 2010 20:40:33 +0200
+	Fri, 01 Oct 2010 11:37:04 -0700 (PDT)
+Message-ID: <4CA62A4E.5090008@gmail.com>
+Date: Fri, 01 Oct 2010 20:37:02 +0200
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
 	rv:1.9.1.11) Gecko/20100805 Icedove/3.0.6
 MIME-Version: 1.0
 To: grub-devel@gnu.org
-References: <AANLkTinujimneCJbqm_zC_hY0wctJQZzF9BNigPybNfR@mail.gmail.com>	<4CA5D0A0.70107@gmail.com>	<AANLkTimhKexVM3fMoOOgPEXz1ZZsxJFhG_BE5svUEiJ5@mail.gmail.com>
-	<20101001111207.0493affd@svelte>
-In-Reply-To: <20101001111207.0493affd@svelte>
+References: <1285531907.4545.9.camel@pracovna> <4CA4FC38.8000308@gmail.com>
+	<1285945596.6460.14.camel@pracovna>
+In-Reply-To: <1285945596.6460.14.camel@pracovna>
 X-Enigmail-Version: 1.0.1
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="------------enigACC6AAC1A5926CF6363FBB8A"
+	boundary="------------enig57E0C97A9CA523EF32CF55D6"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: jpeg image does not show in background
+Subject: Re: [PATCH] USB Mass Storage CBI support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -63,48 +63,79 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 01 Oct 2010 19:04:59 -0000
+X-List-Received-Date: Fri, 01 Oct 2010 19:29:35 -0000
 
 This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigACC6AAC1A5926CF6363FBB8A
+--------------enig57E0C97A9CA523EF32CF55D6
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On 10/01/2010 08:12 PM, Colin D Bennett wrote:
-> On Fri, 1 Oct 2010 17:11:22 +0100
-> Piscium <groknok@gmail.com> wrote:
->
+On 10/01/2010 05:06 PM, Ale=C5=A1 Nesrsta wrote:
+> Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:=20
 >  =20
->> 2010/10/1 Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.co=
-m>:
->>
+>> On 09/26/2010 10:11 PM, Ale=C5=A1 Nesrsta wrote:
 >>    =20
->>> Upgrade
+>>> +  grub_uint8_t cbicb[GRUB_USBMS_CBI_CMD_SIZE] =3D
+>>> +    { 0x1d, 0x04, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+>>> +      0xff, 0xff
+>>> +    };
+>>>  =20
 >>>      =20
->> OK, I built and installed the trunk version, and still the jpeg is
->> not shown.
->>
->> If jpeg works for some people, this could be hardware related. My
->> monitor is 1920X1080. The jpeg file is big, but smaller than the png:
->> -rw-r--r--. 1 root root 2182354 Oct  1 10:48
->> /boot/grub/extra/green_mountains.jpg
->> -rw-r--r--. 1 root root 3402218 Oct  1 12:07
->> /boot/grub/extra/green_mountains.png
->>
->> This is a low priority issue (and png works), so I will stop here
->> unless somewhat has some idea.
+>> Could you deblob this?
+>> Other that this it can be merged into experimental. Be sure to push
+>> branches/cbi and then merge branches/cbi into experimental
 >>    =20
-> There must be some JPEG feature used by this particular image that the
-> GRUB JPEG module doesn't support (progressive encoding? EXIF? ???).
+> Hi,
 >
+> I am sorry, but I don't know what is "deblob", my English language
+> knowledge is unfortunately little bit limited (as you probably noticed
+> before...)...
 >  =20
-EXIF is skipped correctly but some kind of special encoding might be a
-problem
+In the context of GNU it means not to use an incomprehensible sequence
+of integers and replace it with something more readable, e.g. structure
+definition or defines.
+> (My dictionary says: "blob" is "small amount of a thick liquid"...)
+>
+> I guess you probably want to explain what the code means and add relate=
+d
+> comment (?)
+>
+> It is CBI specific command "Command Block Reset" which should be used t=
+o
+> reset CBI protocol in "phase error" or similar fatal cases, i.e. it is
+> something like "Bulk Only Reset" control command.
+> There is difference between BO and CBI style of device communication
+> reset:
+> "Bulk Only Reset" is class-specific request for Bulk Only Mass Storage
+> devices.
+> CBI "Command Block Reset" is sent to device as a command block, i.e. as=
 
-@Piscium: can you file a bug report on savannah and attach the .jpg (or
-at least post the URL) if license permits
-> Regards,
-> Colin
+> DATA of CBI class-specific "universal" request ADSC.
+> (In both cases should be additionally cleared HALT feature on all EPs -=
+
+> except control EP 0.)
+>
+> In "USB Mass Storage Class Control/Bulk/Interrupt (CBI) Transport"
+> specification
+> (http://www.usb.org/developers/devclass_docs/usb_msc_cbi_1.1.pdf) you
+> can find "Command Block Reset" in chapter 2.2 Command Block Reset
+> Protocol, there is part of specification (citation):
+>
+> "... To issue a Command Block Reset, the host shall use the Non-Data
+> Command Protocol to transport the command block:
+> 1Dh 04h FFh FFh FFh FFh ...
+> The device may use the trailing FFh bytes to distinguish the Command
+> Block Reset from the legacy op 1Dh SEND DIAGNOSTIC command block.
+> ..."
+>
+> Regards
+> Ales=20
+>  =20
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> http://lists.gnu.org/mailman/listinfo/grub-devel
+>>    =20
 >
 > _______________________________________________
 > Grub-devel mailing list
@@ -120,7 +151,7 @@ Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
 
---------------enigACC6AAC1A5926CF6363FBB8A
+--------------enig57E0C97A9CA523EF32CF55D6
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -129,10 +160,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.10 (GNU/Linux)
 Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-iF4EAREKAAYFAkymKyEACgkQNak7dOguQgnK0wD/Q0L0tyMuaxVwZITLx0yRcu6f
-mJtO4bVX+SZT88PKQOQA/238clZGvh4KcZi2GiurKX5FQRSgUchvZTNrIuaXNMMS
-=igVm
+iF4EAREKAAYFAkymKk4ACgkQNak7dOguQgmRwAD+LkM/YwOoBPocZvCWN7FpDYd1
+B6MgCa7BYJOloB2sK3QA/iG6Ccr1CdFR9hPP17FZFLf5xbnpm9RtC8FoFMZ0RLqO
+=E9ZA
 -----END PGP SIGNATURE-----
 
---------------enigACC6AAC1A5926CF6363FBB8A--
+--------------enig57E0C97A9CA523EF32CF55D6--
 
