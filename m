@@ -1,40 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1P1gOx-0000Gv-Gt
-	for mharc-grub-devel@gnu.org; Fri, 01 Oct 2010 10:15:55 -0400
-Received: from [140.186.70.92] (port=54032 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1P1gOj-0000EA-Ew
-	for grub-devel@gnu.org; Fri, 01 Oct 2010 10:15:54 -0400
+	id 1P1ghd-0005nO-T8
+	for mharc-grub-devel@gnu.org; Fri, 01 Oct 2010 10:35:13 -0400
+Received: from [140.186.70.92] (port=53574 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1P1gh5-0005fz-39
+	for grub-devel@gnu.org; Fri, 01 Oct 2010 10:35:11 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <tomdavies04@yahoo.co.uk>) id 1P1gOb-0002jD-4A
-	for grub-devel@gnu.org; Fri, 01 Oct 2010 10:15:41 -0400
-Received: from web24102.mail.ird.yahoo.com ([87.248.114.166]:21741)
-	by eggs.gnu.org with smtp (Exim 4.71)
-	(envelope-from <tomdavies04@yahoo.co.uk>) id 1P1gOa-0002ij-Nb
-	for grub-devel@gnu.org; Fri, 01 Oct 2010 10:15:32 -0400
-Received: (qmail 92624 invoked by uid 60001); 1 Oct 2010 14:15:31 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.co.uk; s=s1024;
-	t=1285942530; bh=5tsM3hdZ0N7LBmS8wiWe8b1l/tBmwnhyvoOnaSixstE=;
-	h=Message-ID:X-YMail-OSG:Received:X-Mailer:Date:From:Subject:To:MIME-Version:Content-Type;
-	b=h7WOF66vQt1DswHiixKq/5hjuBXPNtLY42hkiMkjSljEZn2/oqjio2Q2xKltBTPz9ktaiIsFsTZipHu2+8x72X7toBu1p7D199NnAZxxHmiBPRkVvujbEw0eL184tlLYLHVTRmQAuHoVpeCTTe4mvud7e16db/RhLzsfGGO837Q=
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.co.uk;
-	h=Message-ID:X-YMail-OSG:Received:X-Mailer:Date:From:Subject:To:MIME-Version:Content-Type;
-	b=VrvQINlrLfUTwqrc5qWt+7dLRlDQqcmJ/QCRsekM/dWZpFJhp2tRzU0Vdb3JdWOByQ06HEYuIwlZRmHqCExr5UM9OtWPS948dE5rY2gdvTButd75n2fTPqrmE7L+r9JPC+8rb9kgLzfgfMfdapFg3hglcVz90NA4Tl50tUnH9Ec=;
-Message-ID: <920613.91908.qm@web24102.mail.ird.yahoo.com>
-X-YMail-OSG: PaMRoGYVM1nzCnznOkzVUgd7mwj0pGLG68ySHCDMACyMe_g
-	RcodMHm5OZaHKJNVvVJCzImeQrI74gPXWOa17EbTrTz7gklVtTQxCwmvEthn
-	TfDHZk7f.Lj.8mdU9HWIq5kIIDdvzgo1oT5dzHuetsd6JZy185FbIl6R9QqX
-	fNtbSVhhihRzyCW1e9KRXYswsSepNfgADWM0SxNygp8ezJWDXIFVDxyJDP3D
-	L8emChOsH05o5ceqVFBC_Ig0jZhEajL8Jz_HTJBkOH_njxuDHBnVxJFWjrVU f
-Received: from [78.105.201.166] by web24102.mail.ird.yahoo.com via HTTP;
-	Fri, 01 Oct 2010 14:15:30 GMT
-X-Mailer: YahooMailRC/497 YahooMailWebService/0.8.105.279950
-Date: Fri, 1 Oct 2010 14:15:30 +0000 (GMT)
-From: Tom Davies <tomdavies04@yahoo.co.uk>
-To: grub-devel@gnu.org
+	(envelope-from <groknok@gmail.com>) id 1P1ggW-0007Ia-KH
+	for grub-devel@gnu.org; Fri, 01 Oct 2010 10:34:37 -0400
+Received: from mail-iw0-f169.google.com ([209.85.214.169]:52292)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <groknok@gmail.com>) id 1P1ggW-0007IP-F8
+	for grub-devel@gnu.org; Fri, 01 Oct 2010 10:34:04 -0400
+Received: by iwn33 with SMTP id 33so6065604iwn.0
+	for <grub-devel@gnu.org>; Fri, 01 Oct 2010 07:34:03 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:received:in-reply-to
+	:references:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=fWrTBMVYX5BIhKBBXbP5PwYJ6Dc6U8BJz+QOVFtqOfY=;
+	b=x5tJph2MWqovUfwC+zaloS/yuc4qoxZc3wSRlaBb56oUHgrQZAe894kKC+WD4uenog
+	QpK6OK+Qnd/xcGJuEyGDFc0b1RsGRYHRLncK9nX847AtDDP4/6XDpOai7FislhGaERhE
+	sSW21bbH2bHRQdRT5/lL/e8aIcGOSHooDEIJs=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=LF9JmDztdC8PSDdcBE/AErw5G9R7lN0tFmIyHfD7yEMslXexdTbqc2Tu+EbS/SCTFG
+	zTSNyM1CDa3TL22EF9GLgL37sWqs/HoxYNh7KSDdfnE1dD+lLaHBD1fIaD02nEg3G9be
+	FDfT+tAPcGKAsZyihQuQZ7xq2RWJKNNIWeEgU=
 MIME-Version: 1.0
-Content-Type: multipart/alternative; boundary="0-278407106-1285942530=:91908"
-X-detected-operating-system: by eggs.gnu.org: FreeBSD 6.x (1)
-Subject: jpeg image does not show in background
+Received: by 10.231.10.135 with SMTP id p7mr5574823ibp.88.1285943642092; Fri,
+	01 Oct 2010 07:34:02 -0700 (PDT)
+Received: by 10.231.183.75 with HTTP; Fri, 1 Oct 2010 07:34:01 -0700 (PDT)
+In-Reply-To: <AANLkTi=medbj2=Egu8d=2G4TTRaCwhCcMqpoX7B0Pj+z@mail.gmail.com>
+References: <AANLkTinujimneCJbqm_zC_hY0wctJQZzF9BNigPybNfR@mail.gmail.com>
+	<4CA5D0A0.70107@gmail.com>
+	<AANLkTi=1VAu8n8ibJwb6aPiA0T+ogzVu8HFLcbcewJFu@mail.gmail.com>
+	<AANLkTi=medbj2=Egu8d=2G4TTRaCwhCcMqpoX7B0Pj+z@mail.gmail.com>
+Date: Fri, 1 Oct 2010 15:34:01 +0100
+Message-ID: <AANLkTikgsyGkQXUqp3UZp5aYfgVL0WX0b0sUphLws4Nf@mail.gmail.com>
+From: Piscium <groknok@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: jpeg image does not show in background
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,24 +56,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 01 Oct 2010 14:15:54 -0000
+X-List-Received-Date: Fri, 01 Oct 2010 14:35:11 -0000
 
---0-278407106-1285942530=:91908
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+2010/10/1 Piscium <groknok@gmail.com>:
 
-jpg compression does some horrible things to pictures especially if you try=
- to =0Aresize after cropping or doing anythign to them really.  Why not sta=
-y with png?=0ARegards from=0ATom :)=0A=0A=0A=0A      
---0-278407106-1285942530=:91908
-Content-Type: text/html; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+> How to get the main development version (hopefully relatively solid)?
+> I suppose with
+> =A0 =A0bzr branch xxxx
+> but what is xxxx?
+>
+> The wiki is not that clear. I found this, but am not sure if it is the
+> best version:
+> http://grub.enbug.org/ExperimentalBranch
+>
 
-<html><head><style type=3D"text/css"><!-- DIV {margin:0px;} --></style></he=
-ad><body><div style=3D"font-family:arial,helvetica,sans-serif;font-size:10p=
-t">jpg compression does some horrible things to pictures especially if you =
-try to resize after cropping or doing anythign to them really.&nbsp; Why no=
-t stay with png?<br>Regards from<br>Tom :)<br></div><br>=0A=0A=0A=0A      <=
-/body></html>
---0-278407106-1285942530=:91908--
+OK, I found this in the wiki:
+"GRUB 2 is actively developed. If you have problems with it, then
+please try the current BZR version (the SVN repository will no longer
+be updated) before reporting bugs. NOTE: The BZR repo doesn't support
+source-browsing, so you'll need to get a copy of the repo with bzr
+branch http://bzr.savannah.gnu.org/r/grub/trunk/grub. "
+
+I guess this is what I need, but I only saw it now because it is
+_above_ the "Development" heading.
+
+Under that heading there is an item that says;
+  Bazaar Repository
+which points to
+  https://savannah.gnu.org/bzr/?group=3Dgrub
+And that is what I saw first.
+
+So one suggestion to improve the wiki page is:
+- Put the paragraph I quoted _under_ the  "Development" heading to
+make it more prominent.
+- Remove the link to https://savannah.gnu.org/bzr/?group=3Dgrub as I am
+not sure it is helpful, or alternatively explain it better.
 
