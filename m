@@ -1,44 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1P1laP-0002B9-Cl
-	for mharc-grub-devel@gnu.org; Fri, 01 Oct 2010 15:48:05 -0400
-Received: from [140.186.70.92] (port=33488 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1P1kkr-0002uV-6Y
-	for grub-devel@gnu.org; Fri, 01 Oct 2010 14:54:52 -0400
+	id 1P1lcc-0003kM-Mr
+	for mharc-grub-devel@gnu.org; Fri, 01 Oct 2010 15:50:22 -0400
+Received: from [140.186.70.92] (port=37185 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1P1kli-0001Ti-On
+	for grub-devel@gnu.org; Fri, 01 Oct 2010 14:55:44 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <groknok@gmail.com>) id 1P1kVh-0008DK-Qn
-	for grub-devel@gnu.org; Fri, 01 Oct 2010 14:39:10 -0400
-Received: from mail-iw0-f169.google.com ([209.85.214.169]:48398)
+	(envelope-from <groknok@gmail.com>) id 1P1kld-0003U6-FD
+	for grub-devel@gnu.org; Fri, 01 Oct 2010 14:55:40 -0400
+Received: from mail-iw0-f169.google.com ([209.85.214.169]:42817)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <groknok@gmail.com>) id 1P1kVh-0008DD-Hn
-	for grub-devel@gnu.org; Fri, 01 Oct 2010 14:39:09 -0400
-Received: by iwn33 with SMTP id 33so6444277iwn.0
-	for <grub-devel@gnu.org>; Fri, 01 Oct 2010 11:39:08 -0700 (PDT)
+	(envelope-from <groknok@gmail.com>) id 1P1kld-0003Tk-Ar
+	for grub-devel@gnu.org; Fri, 01 Oct 2010 14:55:37 -0400
+Received: by iwn33 with SMTP id 33so6468196iwn.0
+	for <grub-devel@gnu.org>; Fri, 01 Oct 2010 11:55:36 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:received:received:in-reply-to
-	:references:date:message-id:subject:from:to:content-type;
-	bh=ACZK5/posSMLmv201KN0GmBJZiQv7P6MTZkoXACoGHs=;
-	b=HUihtQW1cNtvJqd7CPVl6F90At4ukjGq8ELVyCMLLU7oiW5F1z2XvJ+sGFxMsg0zRY
-	PKfd36xFE+eQzgTCw4+7jdKizZkUporKMoDXixp1NPySacEtaurD1SoFsPMiZbxAeRht
-	YKQHWA2AC4tSgtI5mr6KG1BbQN14Y2xowiyLE=
+	:references:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=oM9QY0wp+GwnfgcEKNlnEW1/rNG6o1yP9aIbcIaQDbs=;
+	b=WyjkMif4uQhlmP+tVuB9jutCp34Z6dr3nzy1gI6gPI6ODGEz58j6edNiXCGfJNJaPw
+	3U1BnKBQaMEJXVEkCY1F2CwQJX5bZSjuIB71JWjmwYCKj9kq/FecRYH0k/x1PfJnsVX8
+	Bf2a3Io4QvUZOQqJkHpIgD6c5GMwcXk8SdyNg=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=vHJr7LGuM7sdihUIN+7YZcR0mwDF6WbMgVl4QqcptGZ40HTWcdJEvt/wQ6SR8NVQrb
-	ts7l2by3/XOtA/gCm5++W4JnpQSSN7p+1UnnWPh//pcmjYrETtpMfpScEvqBnN1ZAmG4
-	AK08Zg3LfTqid3YNK78xtAA242/VwZ6nL8MuM=
+	:content-type:content-transfer-encoding;
+	b=Ktw8zFAymcScjE4wbK59YOCh65/gYSzr/84zHZpQMnXmu9+MtOJszDIN9XZbzxcumK
+	3O6mtnHjLWG8MaGH3yTRVKsGa71F1qfWexGDTHd6QJe/cFBkdlzT8l2MG7BwGRuOln5N
+	mNRxUxLvbkmJpXyGoGmlI2n/B8v8m+o+owrDE=
 MIME-Version: 1.0
-Received: by 10.231.35.138 with SMTP id p10mr6127271ibd.33.1285958348743; Fri,
-	01 Oct 2010 11:39:08 -0700 (PDT)
-Received: by 10.231.183.75 with HTTP; Fri, 1 Oct 2010 11:39:08 -0700 (PDT)
-In-Reply-To: <20101001111004.4890fb5a@svelte>
-References: <920613.91908.qm@web24102.mail.ird.yahoo.com>
-	<AANLkTikL-vzHE6vB1quTSpim+a0K_NRtd2S0ZWTgb7h_@mail.gmail.com>
-	<20101001111004.4890fb5a@svelte>
-Date: Fri, 1 Oct 2010 19:39:08 +0100
-Message-ID: <AANLkTinemirN9D1F4DA9R2_SnkEAjEdxpSFOr0A5hXmW@mail.gmail.com>
+Received: by 10.231.36.77 with SMTP id s13mr6018181ibd.190.1285959336050; Fri,
+	01 Oct 2010 11:55:36 -0700 (PDT)
+Received: by 10.231.183.75 with HTTP; Fri, 1 Oct 2010 11:55:34 -0700 (PDT)
+In-Reply-To: <4CA61001.20803@earthlink.net>
+References: <AANLkTinujimneCJbqm_zC_hY0wctJQZzF9BNigPybNfR@mail.gmail.com>
+	<4CA5D0A0.70107@gmail.com>
+	<AANLkTimhKexVM3fMoOOgPEXz1ZZsxJFhG_BE5svUEiJ5@mail.gmail.com>
+	<4CA61001.20803@earthlink.net>
+Date: Fri, 1 Oct 2010 19:55:34 +0100
+Message-ID: <AANLkTiku+5o2WQA696CrV_p=Ocp4x2YdHofGgg14WV84@mail.gmail.com>
 From: Piscium <groknok@gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
 Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: jpeg image does not show in background
 X-BeenThere: grub-devel@gnu.org
@@ -53,25 +56,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 01 Oct 2010 19:48:03 -0000
+X-List-Received-Date: Fri, 01 Oct 2010 19:50:21 -0000
 
-On 1 October 2010 19:10, Colin D Bennett <colin@gibibit.com> wrote:
-> On Fri, 1 Oct 2010 16:40:38 +0100
-> Piscium <groknok@gmail.com> wrote:
->
->> On 1 October 2010 15:15, Tom Davies <tomdavies04@yahoo.co.uk> wrote:
->> > jpg compression does some horrible things to pictures especially if
->> > you try to resize after cropping or doing anythign to them really.
->> > Why not stay with png?
->>
->> That is a good point. And I might add that it takes only one minute to
->> convert a file from jpeg to png (manually).
->
-> Well, converting from JPEG to PNG is really pointless since it won't
-> improve quality at all--the details already lost in JPEG compression
-> can't be recovered.
+On 1 October 2010 17:44, BandiPat <magicpage91@earthlink.net> wrote:
 
-Well, yes. The point of converting is when grub2 for some reason
-displays png well but cannot display jpeg - conversion then is a
-workaround.
+> I don't think it's the monitor's resolution that you should be concerned
+> with, but your graphics cards framebuffer. =A0Since the graphics card's e=
+ngine
+> hasn't been fully activated yet, you are relegated to the framebuffer onl=
+y
+> to display images. =A0Normally this will be 1280x1024 or smaller.
+
+Well, 1920X1080 displays well with png with a file of 3.2 Mbytes.
+
+> Have you tried a 1280x1024 size jpeg for your background image?
+
+Following your suggestion I hacked grub.cfg to display 1280x1024. Then
+I got two other images of this resolution, one png, one jpeg. The png
+displayed well, the jpeg didn't.
+
+At this point I thought that no jpeg could be displayed. To test this
+hypothesis I started Gimp and created a basic jpeg, with some
+scribbles with a red brush on a white background. The file was
+obviously much smaller than the others I had tested, only 78 Kbytes.
+This file displayed well.
+
+The conclusion appears to be that the jpeg module in grub2 is very
+fussy about the files that it displays. Note there was nothing special
+about the files I wanted to display. The "green_mountains" was taken
+from a blog, and the two 1280x1024 images were taken from the Gnome
+Art website.
+
+There is a file grub-core/video/readers/jpeg.c. It has plenty of debug
+statements like:
+    "grub_error (GRUB_ERR_BAD_FILE_TYPE, "jpeg: huffman decode fails");
+
+Is there some easy way to read the text of these messages? (I have no
+JTAG and my hardware does not support virtualization).
 
