@@ -1,54 +1,59 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1P77NH-0000Tv-8V
-	for mharc-grub-devel@gnu.org; Sat, 16 Oct 2010 10:04:39 -0400
-Received: from [140.186.70.92] (port=52294 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1P77NE-0000SW-Hc
-	for grub-devel@gnu.org; Sat, 16 Oct 2010 10:04:37 -0400
+	id 1P7Roi-000898-LA
+	for mharc-grub-devel@gnu.org; Sun, 17 Oct 2010 07:54:20 -0400
+Received: from [140.186.70.92] (port=41447 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1P7Roe-00086v-W5
+	for grub-devel@gnu.org; Sun, 17 Oct 2010 07:54:18 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1P77ND-0003E9-Di
-	for grub-devel@gnu.org; Sat, 16 Oct 2010 10:04:36 -0400
-Received: from mail-bw0-f41.google.com ([209.85.214.41]:50744)
+	(envelope-from <phcoder@gmail.com>) id 1P7Rod-0003oG-NH
+	for grub-devel@gnu.org; Sun, 17 Oct 2010 07:54:16 -0400
+Received: from mail-fx0-f41.google.com ([209.85.161.41]:57919)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1P77ND-0003Dz-8C
-	for grub-devel@gnu.org; Sat, 16 Oct 2010 10:04:35 -0400
-Received: by bwz19 with SMTP id 19so2536264bwz.0
-	for <grub-devel@gnu.org>; Sat, 16 Oct 2010 07:04:34 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1P7Rod-0003o4-DI
+	for grub-devel@gnu.org; Sun, 17 Oct 2010 07:54:15 -0400
+Received: by fxm2 with SMTP id 2so1623194fxm.0
+	for <grub-devel@gnu.org>; Sun, 17 Oct 2010 04:54:14 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from
 	:user-agent:mime-version:to:subject:references:in-reply-to
 	:x-enigmail-version:content-type;
-	bh=O6CrU+RH8dkq/GfkOaSJO4X18BakNX7RU6oFonlKU2g=;
-	b=B54ZOo47oIxqhRFl6h9e/4gA80dxMdqzn9Hivc7FJ3jusRxpf9/gJnE/6oytTLGdaV
-	vgxyH5fuPimzzCbaWeBVJO9EO88LRWg9DGSIW6CCt8M+ibIm8PdJ1u7yFKZXtQajjWR2
-	we4JgVUdSSM9RBBh/yq6As6+Au+eB6Il7lzlE=
+	bh=Ep8BIXDjNxfOeVtdCt8CP101z2Gwq4q/Iu+uGtKKSJk=;
+	b=oAv3cYDQEfTwzn5XrBN8ABezNWfc/AZmlOaekV3AbEsGw+T7T1T4eLYUN5KAFArRBr
+	sl3bQguNqGO0H5EzUx11o3+dmv+egeTXnHqWS7mVk1c8GFg+/zVkbbjS4kZJBeiIBnf9
+	LGgqmXvCEJYPLDWuQL3hFx4lV33dUVMSOeOMc=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:x-enigmail-version:content-type;
-	b=q5mrcj4WYVfilG5dgdJohmgXCVWExGiS8awSKLu4KpdGXzHeATZL4JZf9Y9gnZySV8
-	HxTovIX60V5b2tt0IPPvA3oJCEicPRb9PQLCDyxgsxrEjuw+NfvcmvbdmDb+ZKVMeiri
-	wb30fc1GZW13YLM6RsYxmddxwNEQ5YQQIwtC8=
-Received: by 10.204.60.82 with SMTP id o18mr2012105bkh.174.1287237872901;
-	Sat, 16 Oct 2010 07:04:32 -0700 (PDT)
-Received: from debian.bg45.phnet (52.83.63.81.cust.bluewin.ch [81.63.83.52])
-	by mx.google.com with ESMTPS id x13sm14347803bki.12.2010.10.16.07.04.30
+	b=iOLEcnJMg+D5wEKihAHiCdl3OODLfucLmYiroisCNA8Q4dqRTkowmBDp2KqsC0Hc9O
+	d2DsrcxiZ8S487m/wdeZJiwjUTyc/h4+9ChS9PiMaqPnyWod0YnkInvxry63G3cI7N89
+	WOXBT5IJ3+eP4K9G+5UbTTqK8lv8kBIBT9eHw=
+Received: by 10.223.108.2 with SMTP id d2mr118251fap.7.1287316453731;
+	Sun, 17 Oct 2010 04:54:13 -0700 (PDT)
+Received: from debian.bg45.phnet (gprs09.swisscom-mobile.ch [193.247.250.9])
+	by mx.google.com with ESMTPS id 2sm3646859faz.38.2010.10.17.04.54.11
 	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Sat, 16 Oct 2010 07:04:31 -0700 (PDT)
-Message-ID: <4CB9B0E7.3090009@gmail.com>
-Date: Sat, 16 Oct 2010 16:04:23 +0200
+	Sun, 17 Oct 2010 04:54:12 -0700 (PDT)
+Message-ID: <4CBAE3DB.7080601@gmail.com>
+Date: Sun, 17 Oct 2010 13:54:03 +0200
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
 	rv:1.9.1.12) Gecko/20100917 Icedove/3.0.8
 MIME-Version: 1.0
 To: grub-devel@gnu.org
-References: <4C9B8003.4090003@gmail.com> <4CB3460B.4010409@gmail.com>
-In-Reply-To: <4CB3460B.4010409@gmail.com>
+References: <4C7519E8.90907@gmail.com>
+	<20100826230527.GA26246@pina.cat>	<4C76F58D.6020304@gmail.com>
+	<1282995082.14285.4.camel@pracovna>	<4C7AF2BB.2040606@gmail.com>
+	<4C7AF7E1.7020204@gmail.com>	<1283551348.27688.89.camel@pracovna>	<1283621655.4824.25.camel@pracovna>	<1284312512.5714.83.camel@pracovna>	<1284378479.13334.53.camel@pracovna>	<1284401606.5929.3.camel@pracovna>
+	<1284530302.6578.25.camel@pracovna>
+	<1285869208.6433.48.camel@pracovna>
+In-Reply-To: <1285869208.6433.48.camel@pracovna>
 X-Enigmail-Version: 1.0.1
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="------------enig8D79C1AD341956365E555A08"
+	boundary="------------enigB5FF30CC9045EF214F7DA313"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Portable mktemp invocation?
+Subject: Re: [RFC - Vladimir ?] USB/RS232 converter PL2303 small problem
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,30 +66,93 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 16 Oct 2010 14:04:37 -0000
+X-List-Received-Date: Sun, 17 Oct 2010 11:54:18 -0000
 
 This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig8D79C1AD341956365E555A08
+--------------enigB5FF30CC9045EF214F7DA313
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-Go ahead for mainline
-On 10/11/2010 07:14 PM, Gr=C3=A9goire Sutre wrote:
-> This is a new version of the patch.  Changes with respect to the previo=
-us
-> version:
+On 09/30/2010 07:53 PM, Ale=C5=A1 Nesrsta wrote:
+> Hi,
 >
-> - use double quotes (i.e. "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX")
-> - apply the same scheme to util/grub-mkrescue.in (intead of
-> MKTEMP_TEMPLATE)
+> I don't know who is developer/maintainer of USB serial drivers - I
+> expect it is Vladimir, so this e-mail is addressed mainly to him.
 >
-> Gr=C3=A9goire
+> As I wrote in my older e-mail (Question: USB serial - device driver
+> debugging), there is some problem with PL2303. Not with driver but with=
+
+> device itself (probably).
+>
+> What is the problem:
+>
+> If I put some stream of characters into PL2303, device stops accepting
+> data and answers NAK indefinitely after some time / some amounts of
+> character sent (256 exactly).
+>
+> It happens only if PL2303 is connected to another computer. If only
+> null-modem cable is connected, it does not happen. (If no cable is
+> connected, it happens also but in this case it is caused by missing
+> handshaking signals which prevent sending -> output buffer overloading
+> happens, i.e. it is in fact correct situation.)
+>
+> I discovered the reason - I forgot switch off "echo" on ttyS0 of PC
+> where was cable connected. I.e. every character sent by GRUB was
+> returned from connected PC back to input of PL2303 and input buffer was=
+
+> overloaded.
+>
+> But what is surprising for me - why stops PL2303 SENDING when INPUT
+> buffer is full ???
+> ("Normal" serial port does not such thing in GRUB, it looks like it is
+> PL2303 device speciality. I did not test FTDI, I don't have it.)
+>
+> Maybe such behavior can be prevented by some another pre-setting of
+> PL2303 device - but there is no detailed documentation about PL2303
+> device USB interface.
+>
+>  =20
+I doubt it's the case or that it's at least known. I expect it's
+something Linux would want to enable and the driver is based on USB
+capture from Linux operation.
+> I thought also about some workaround - continuously check amount of
+> characters in input buffer in device but there is problem how to do it =
+-
+> at least there is no related documentation of PL2303 as I mentioned
+> above.
+>
+>  =20
+Yes, we need a workaround. The sanest and simplest would be to receive
+input before sending anything. The input will be saved in a buffer of
+fixed size and in case of overflow just discarded (it's to prevent
+memory overusage by input noone cares about, not very clean but...)
+This logic can be put in common usbserial part. This workaround is
+harmless and enabling it on all devices will save the time of figuring
+out which ones exhibit such behaviour
+> Another possibility is periodical fetching characters from PL2303 but i=
+t
+> should be disabled when PL2303 is used as input for terminal etc. - it
+> looks too difficult to implement (and non-standard...).
+>
+> I.e. there is probably no simple way how to prevent this problem but
+> such unexpected behavior of device should be known and probably
+> documented somewhere - where ?
+> Is there some place in source where to store HowTos, FAQs and some othe=
+r
+> more or less important notes ? Or should I write this information into
+> driver source code ?
+>
+> Regards
+> Ales
+>
+>
 >
 >
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 >  =20
 
 
@@ -94,7 +162,7 @@ Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
 
---------------enig8D79C1AD341956365E555A08
+--------------enigB5FF30CC9045EF214F7DA313
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -103,10 +171,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.10 (GNU/Linux)
 Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-iF4EAREKAAYFAky5sO0ACgkQNak7dOguQglOZwD/Rr+jY15BkoQ89mTco059G81t
-sC5dSc6EUYGbRhu1U+gBAJ9IbgIv1Yt4rPczQk8bHF9IF9PkH51E6/Caw9kb1oML
-=6Diy
+iF4EAREKAAYFAky64+IACgkQNak7dOguQgm4SQEAtPJ0ftPGONzQe1LyVF7+nDdH
+wAS0zMB9eLAoV+ud6E4A/1NMTQKpkusACzP02XroBnqu2sk6NANDBlJQ462Tlhr6
+=+hds
 -----END PGP SIGNATURE-----
 
---------------enig8D79C1AD341956365E555A08--
+--------------enigB5FF30CC9045EF214F7DA313--
 
