@@ -1,49 +1,30 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1PAlT0-0007pL-2X
-	for mharc-grub-devel@gnu.org; Tue, 26 Oct 2010 11:29:38 -0400
-Received: from [140.186.70.92] (port=58631 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1PAlSg-0007PP-59
-	for grub-devel@gnu.org; Tue, 26 Oct 2010 11:29:33 -0400
+	id 1PBBhu-0006Np-C7
+	for mharc-grub-devel@gnu.org; Wed, 27 Oct 2010 15:30:46 -0400
+Received: from [140.186.70.92] (port=54999 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1PBBhr-0006Kh-9H
+	for grub-devel@gnu.org; Wed, 27 Oct 2010 15:30:44 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <ms@mur.at>) id 1PAlSW-0004Pa-H5
-	for grub-devel@gnu.org; Tue, 26 Oct 2010 11:29:16 -0400
-Received: from efeu.mur.at ([89.106.208.66]:55650)
-	by eggs.gnu.org with esmtp (Exim 4.71) (envelope-from <ms@mur.at>)
-	id 1PAlSW-0004Nj-7E
-	for grub-devel@gnu.org; Tue, 26 Oct 2010 11:29:08 -0400
-Received: from localhost (localhost [127.0.0.1])
-	by efeu.mur.at (Postfix) with ESMTP id 8A041220F1
-	for <grub-devel@gnu.org>; Tue, 26 Oct 2010 17:29:03 +0200 (CEST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=mur.at; h=
-	content-transfer-encoding:content-type:content-type:in-reply-to
-	:references:subject:subject:mime-version:user-agent:from:from
-	:date:date:message-id:received:received; s=zwei; t=1288106943;
-	bh=7KfyeUh45e7fPl3otOYWYJaNB1bpJmFHA2WsZVzxgKg=; b=esjRPv7otJYh
-	OGgidfBr4f+Tptx8eq3uhl6zim+t16chHKpGHrLacUIo67H09h7Q/pSSX0l6eNcO
-	HQnnjzcOADLp7U6g9rfv0JQtW8xzazCWnNlGDD8bNRJDrsSN7fDbUeI/lmnyBvnK
-	WOkc7x3QaPX7dg6teZYp/NSKVbm3SKc=
-X-Virus-Scanned: Debian amavisd-new at efeu.mur.at
-Received: from efeu.mur.at ([127.0.0.1])
-	by localhost (efeu.mur.at [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id kP11R+Y8uYzo for <grub-devel@gnu.org>;
-	Tue, 26 Oct 2010 17:29:03 +0200 (CEST)
-Received: from [192.168.111.2] (pc2.office.mur.at [89.106.208.202])
-	by efeu.mur.at (Postfix) with ESMTPSA
-	for <grub-devel@gnu.org>; Tue, 26 Oct 2010 17:29:03 +0200 (CEST)
-Message-ID: <4CC6F3BF.2000409@mur.at>
-Date: Tue, 26 Oct 2010 17:29:03 +0200
-From: Martin Schitter <ms@mur.at>
-User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
-	rv:1.9.1.12) Gecko/20100918 Icedove/3.0.8
+	(envelope-from <evan@ebroder.net>) id 1PBBh7-0008A2-9R
+	for grub-devel@gnu.org; Wed, 27 Oct 2010 15:29:58 -0400
+Received: from mail-qw0-f41.google.com ([209.85.216.41]:55621)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <evan@ebroder.net>) id 1PBBh7-00089v-5x
+	for grub-devel@gnu.org; Wed, 27 Oct 2010 15:29:57 -0400
+Received: by qwi2 with SMTP id 2so1062112qwi.0
+	for <grub-devel@gnu.org>; Wed, 27 Oct 2010 12:29:56 -0700 (PDT)
 MIME-Version: 1.0
+Received: by 10.229.73.193 with SMTP id r1mr9629970qcj.257.1288207796129; Wed,
+	27 Oct 2010 12:29:56 -0700 (PDT)
+Received: by 10.229.91.213 with HTTP; Wed, 27 Oct 2010 12:29:56 -0700 (PDT)
+X-Originating-IP: [138.210.92.194]
+Date: Wed, 27 Oct 2010 15:29:56 -0400
+Message-ID: <AANLkTikXRauqptdwuhZa9z+=BH_pwVLqppU5WwK9q+G8@mail.gmail.com>
+From: Evan Broder <evan@ebroder.net>
 To: grub-devel@gnu.org
-References: <4CA0FF76.90207@mur.at> <4CC69821.20605@gmail.com>
-In-Reply-To: <4CC69821.20605@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] segfault in grub-probe when spare or faulty disks are
- found
+Content-Type: multipart/mixed; boundary=0016364ee02215d05e04939e40dc
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: [PATCH] PCI device enumeration for lua
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,14 +37,64 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 26 Oct 2010 15:29:33 -0000
+X-List-Received-Date: Wed, 27 Oct 2010 19:30:44 -0000
 
-Am 2010-10-26 10:58, schrieb Vladimir '=CF=86-coder/phcoder' Serbinenko:
-> Please try the attached patch
+--0016364ee02215d05e04939e40dc
+Content-Type: text/plain; charset=ISO-8859-1
 
-yes, this patch seems to fix the problem!
+Hi -
+    This patch adds anew enum_pci(callback) function to the Lua grub
+library for enumerating devices on the PCI bus. This is not currently
+possible because there's no way to get the output of a command from
+grub.run.
 
-thanks!
+While I think that would be useful to have in the more general case,
+in this particular case using the internal grub_pci_iterate function
+is better, because it keeps Lua code from having to parse the lengthy
+output from the lspci command.
 
-martin
+The callback function passed to enum_pci is called once for each
+device found: the bus index, the device index, the function index, the
+PCI ID as a single numeric value, and the device class.
+
+Thanks,
+ - Evan
+
+--0016364ee02215d05e04939e40dc
+Content-Type: application/octet-stream; name="grub_lua_enum_pci.diff"
+Content-Disposition: attachment; filename="grub_lua_enum_pci.diff"
+Content-Transfer-Encoding: base64
+X-Attachment-Id: f_gfslmct30
+
+PT09IG1vZGlmaWVkIGZpbGUgJ2dydWJfbGliLmMnCi0tLSBncnViX2xpYi5jCTIwMTAtMDktMjEg
+MTg6MDA6MTUgKzAwMDAKKysrIGdydWJfbGliLmMJMjAxMC0xMC0yNyAxOToyNTozNyArMDAwMApA
+QCAtMjcsNiArMjcsNyBAQAogI2luY2x1ZGUgPGdydWIvbm9ybWFsLmg+CiAjaW5jbHVkZSA8Z3J1
+Yi9maWxlLmg+CiAjaW5jbHVkZSA8Z3J1Yi9kZXZpY2UuaD4KKyNpbmNsdWRlIDxncnViL3BjaS5o
+PgogCiAvKiBVcGRhdGVzIHRoZSBnbG9iYWxzIGdydWJfZXJybm8gYW5kIGdydWJfbXNnLCBsZWF2
+aW5nIHRoZWlyIHZhbHVlcyBvbiB0aGUgCiAgICB0b3Agb2YgdGhlIHN0YWNrLCBhbmQgY2xlYXJz
+IGdydWJfZXJybm8uIFdoZW4gZ3J1Yl9lcnJubyBpcyB6ZXJvLCBncnViX21zZwpAQCAtMjUxLDYg
+KzI1MiwzOCBAQAogfQogCiBzdGF0aWMgaW50CitncnViX2x1YV9lbnVtX3BjaSAobHVhX1N0YXRl
+ICpzdGF0ZSkKK3sKKyAgYXV0byBpbnQgTkVTVEVEX0ZVTkNfQVRUUiBlbnVtX3BjaSAoZ3J1Yl9w
+Y2lfZGV2aWNlX3QgZGV2LCBncnViX3BjaV9pZF90IHBjaWlkKTsKKyAgaW50IE5FU1RFRF9GVU5D
+X0FUVFIgZW51bV9wY2kgKGdydWJfcGNpX2RldmljZV90IGRldiwgZ3J1Yl9wY2lfaWRfdCBwY2lp
+ZCkKKyAgeworICAgIGludCByZXN1bHQ7CisgICAgZ3J1Yl9wY2lfYWRkcmVzc190IGFkZHI7Cisg
+ICAgZ3J1Yl91aW50MzJfdCBjbGFzczsKKworICAgIGx1YV9wdXNodmFsdWUgKHN0YXRlLCAxKTsK
+KyAgICBsdWFfcHVzaGludGVnZXIgKHN0YXRlLCBncnViX3BjaV9nZXRfYnVzIChkZXYpKTsKKyAg
+ICBsdWFfcHVzaGludGVnZXIgKHN0YXRlLCBncnViX3BjaV9nZXRfZGV2aWNlIChkZXYpKTsKKyAg
+ICBsdWFfcHVzaGludGVnZXIgKHN0YXRlLCBncnViX3BjaV9nZXRfZnVuY3Rpb24gKGRldikpOwor
+ICAgIGx1YV9wdXNoaW50ZWdlciAoc3RhdGUsIHBjaWlkKTsKKworICAgIGFkZHIgPSBncnViX3Bj
+aV9tYWtlX2FkZHJlc3MgKGRldiwgR1JVQl9QQ0lfUkVHX0NMQVNTKTsKKyAgICBjbGFzcyA9IGdy
+dWJfcGNpX3JlYWQgKGFkZHIpOworICAgIGx1YV9wdXNoaW50ZWdlciAoc3RhdGUsIGNsYXNzKTsK
+KworICAgIGx1YV9jYWxsIChzdGF0ZSwgNSwgMSk7CisgICAgcmVzdWx0ID0gbHVhX3RvaW50ZWdl
+ciAoc3RhdGUsIC0xKTsKKyAgICBsdWFfcG9wIChzdGF0ZSwgMSk7CisKKyAgICByZXR1cm4gcmVz
+dWx0OworICB9CisKKyAgbHVhTF9jaGVja3R5cGUgKHN0YXRlLCAxLCBMVUFfVEZVTkNUSU9OKTsK
+KyAgZ3J1Yl9wY2lfaXRlcmF0ZSAoZW51bV9wY2kpOworICByZXR1cm4gcHVzaF9yZXN1bHQgKHN0
+YXRlKTsKK30KKworc3RhdGljIGludAogZ3J1Yl9sdWFfZmlsZV9vcGVuIChsdWFfU3RhdGUgKnN0
+YXRlKQogewogICBncnViX2ZpbGVfdCBmaWxlOwpAQCAtNDQ2LDYgKzQ3OSw3IEBACiAgICAgeyJz
+ZXRlbnYiLCBncnViX2x1YV9zZXRlbnZ9LAogICAgIHsiZW51bV9kZXZpY2UiLCBncnViX2x1YV9l
+bnVtX2RldmljZX0sCiAgICAgeyJlbnVtX2ZpbGUiLCBncnViX2x1YV9lbnVtX2ZpbGV9LAorICAg
+IHsiZW51bV9wY2kiLCBncnViX2x1YV9lbnVtX3BjaX0sCiAgICAgeyJmaWxlX29wZW4iLCBncnVi
+X2x1YV9maWxlX29wZW59LAogICAgIHsiZmlsZV9jbG9zZSIsIGdydWJfbHVhX2ZpbGVfY2xvc2V9
+LAogICAgIHsiZmlsZV9zZWVrIiwgZ3J1Yl9sdWFfZmlsZV9zZWVrfSwKCg==
+--0016364ee02215d05e04939e40dc--
 
