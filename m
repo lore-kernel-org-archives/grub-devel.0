@@ -1,55 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1PCV57-0001rK-Ou
-	for mharc-grub-devel@gnu.org; Sun, 31 Oct 2010 06:24:09 -0400
-Received: from [140.186.70.92] (port=35274 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1PCV51-0001r2-7i
-	for grub-devel@gnu.org; Sun, 31 Oct 2010 06:24:08 -0400
+	id 1PCqvl-0004ea-4F
+	for mharc-grub-devel@gnu.org; Mon, 01 Nov 2010 05:43:57 -0400
+Received: from [140.186.70.92] (port=34376 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1PCqvh-0004eH-2P
+	for grub-devel@gnu.org; Mon, 01 Nov 2010 05:43:54 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1PCV4w-0005n7-0H
-	for grub-devel@gnu.org; Sun, 31 Oct 2010 06:24:03 -0400
-Received: from mail-ey0-f169.google.com ([209.85.215.169]:53177)
+	(envelope-from <cjwatson@ubuntu.com>) id 1PCqvf-0005J8-Gb
+	for grub-devel@gnu.org; Mon, 01 Nov 2010 05:43:52 -0400
+Received: from smarthost01.mail.zen.net.uk ([212.23.3.140]:51057)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1PCV4v-0005mx-Ry
-	for grub-devel@gnu.org; Sun, 31 Oct 2010 06:23:57 -0400
-Received: by eydd26 with SMTP id d26so2424459eyd.0
-	for <grub-devel@gnu.org>; Sun, 31 Oct 2010 03:23:56 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:x-enigmail-version:content-type;
-	bh=MuJGkeXtBir7aUAmDlaSBvcRb1k+GiZNIh7+USZlxF8=;
-	b=NDOudRV3bmIJMPmmkgBHk34a5Q9mOn5A6cQatY7sqJa9nbvt2gMRd1k2sBnbGa0jnM
-	TghF+jtYu2OTAaFNE2i/zFiMCYvYpLHx+rXOxj7x0xMobxB/DuoAgOuSpYkl+j0TiR5v
-	NfK5nyxBXzJEH52yeKBzd4tePw2L161/rMU+M=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=BCj4U0eKUzN2S+AQHhS8Q6RATcc5kpiapGn75j7ma32ulqPb3CiPk6qnDHHbJooSkp
-	jGKqAIdIie3s0kgIQyGxkDAGXTN2r4YFMLg629KdPqglwIn0HfinqwcXEjw5OvtSKPOS
-	kQ0Eef7Fel6OD+50cemAnGVGTBfJwk1DaaGqw=
-Received: by 10.213.20.66 with SMTP id e2mr3855435ebb.97.1288520634947;
-	Sun, 31 Oct 2010 03:23:54 -0700 (PDT)
-Received: from debian.bg45.phnet (83-163.203-62.cust.bluewin.ch
-	[62.203.163.83])
-	by mx.google.com with ESMTPS id x54sm3250687eeh.23.2010.10.31.03.23.52
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Sun, 31 Oct 2010 03:23:53 -0700 (PDT)
-Message-ID: <4CCD43AD.9010606@gmail.com>
-Date: Sun, 31 Oct 2010 11:23:41 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.1.14) Gecko/20101026 Icedove/3.0.9
+	(envelope-from <cjwatson@ubuntu.com>) id 1PCqvf-0005If-CM
+	for grub-devel@gnu.org; Mon, 01 Nov 2010 05:43:51 -0400
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost01.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1PCqvc-0001kL-T3
+	for grub-devel@gnu.org; Mon, 01 Nov 2010 09:43:49 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) for grub-devel@gnu.org
+	id 1PCqvc-0004jQ-00; Mon, 01 Nov 2010 09:43:48 +0000
+Date: Mon, 1 Nov 2010 09:43:48 +0000
+From: Colin Watson <cjwatson@ubuntu.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Message-ID: <20101101094348.GP21862@riva.ucam.org>
+References: <20101031020443.01829306@gmail.com>
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-References: <4CCCFD24.80401@sloservers.com>
-In-Reply-To: <4CCCFD24.80401@sloservers.com>
-X-Enigmail-Version: 1.0.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig49B6676E79CC88BE6351E236"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Support for solaris and freebsd GPT partition types
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20101031020443.01829306@gmail.com>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost01-IP: [82.69.40.219]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: Option "profile"
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -62,62 +43,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 31 Oct 2010 10:24:08 -0000
+X-List-Received-Date: Mon, 01 Nov 2010 09:43:54 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig49B6676E79CC88BE6351E236
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+On Sun, Oct 31, 2010 at 02:04:43AM -0200, Teresa e Junior wrote:
+> So here it goes: is the command-line option "profile" some patch
+> available only for Ubuntu (nothing I could find looking at the Ubuntu
+> Changelog)? Or do I need a newer version of Grub?
 
-On 10/31/2010 06:22 AM, Rick wrote:
-> Hello,
->
-> A while back, I tried installing GRUB on a FreeBSD GPT system.  GRUB
-> only installs to bios-boot partitions and while I could have changed th=
-e
-> freebsd-boot partition type on my system, I wanted GRUB to recognize
-> freebsd-boot partition types instead.  I made some simple patches to
-> allow GRUB to install to freebsd-boot and solaris-boot partition types.=
+Command-line options may be set in the GRUB configuration file, but
+(with a few very narrow exceptions) GRUB does not interpret them and has
+no idea what they mean.  They are interpreted either by the kernel, by
+the distribution's initramfs scripts, or by the distribution's init
+scripts.  It is not usually correct to ask about them on this mailing
+list.
 
->
-> I've attached the patches if somebody wants to merge them in (or tell m=
-e
-> why this is a bad idea)  :)
->
->  =20
-These types weren't reserved by us and blindly using them without
-consulting the ones who reserved it is just squatting and can create any
-kind of conflict.
-> -Rick
->  =20
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->  =20
+In Ubuntu, the 'profile' option is interpreted by
+/etc/init/bootchart.conf.
 
-
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
-
-
-
---------------enig49B6676E79CC88BE6351E236
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iF4EAREKAAYFAkzNQ7QACgkQNak7dOguQgm5mgD+NYb5Nn/g94h3sr3JGO28X8+A
-GGPjS3SfV9QQFkbZr5gA/3l4orllAhc9B2CPyVEjaCnJAV1LKe+mKEYaX9oRxgxL
-=Icuh
------END PGP SIGNATURE-----
-
---------------enig49B6676E79CC88BE6351E236--
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
