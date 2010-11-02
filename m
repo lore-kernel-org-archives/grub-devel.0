@@ -1,53 +1,32 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1PDJFj-0006Sp-Vm
-	for mharc-grub-devel@gnu.org; Tue, 02 Nov 2010 11:58:28 -0400
-Received: from [140.186.70.92] (port=36924 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1PDJFf-0006QM-0l
-	for grub-devel@gnu.org; Tue, 02 Nov 2010 11:58:24 -0400
+	id 1PDQj6-0003W3-M4
+	for mharc-grub-devel@gnu.org; Tue, 02 Nov 2010 19:57:16 -0400
+Received: from [140.186.70.92] (port=51537 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1PDQj3-0003Vs-Am
+	for grub-devel@gnu.org; Tue, 02 Nov 2010 19:57:14 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <gregoire.sutre@gmail.com>) id 1PDJFb-0002lg-SO
-	for grub-devel@gnu.org; Tue, 02 Nov 2010 11:58:21 -0400
-Received: from mail-wy0-f169.google.com ([74.125.82.169]:47476)
+	(envelope-from <zen25000@zen.co.uk>) id 1PDQj1-0006oM-NN
+	for grub-devel@gnu.org; Tue, 02 Nov 2010 19:57:13 -0400
+Received: from smarthost01.mail.zen.net.uk ([212.23.3.140]:46770)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <gregoire.sutre@gmail.com>) id 1PDJFb-0002lK-NR
-	for grub-devel@gnu.org; Tue, 02 Nov 2010 11:58:19 -0400
-Received: by wyf23 with SMTP id 23so7163132wyf.0
-	for <grub-devel@gnu.org>; Tue, 02 Nov 2010 08:58:18 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=yDy4OwF4wg6KOcoinRe0p+4Xd8XGYcN4ct+CSN/fuc0=;
-	b=P+3wD2FaYN2c/v+M0VGzjhigw59JpLAyyVVwzup8gr6nzHlMpZzdF/Zi/3MKncRRhm
-	x2yyHBlI3ymLVwmHzm/TMHYysU2EeXLFvwcRSA5BNFQVG7iINMaEVIsAYL/Yl+Abz9NS
-	MAFPYr2TgPENVBjrRoNUBIHV2mx/kaxOFTwKs=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=qMa2Gr6xiWsHqMBDSgomI2WExpHltdAGooZDkJcgsDEkp/WMCjTr+7gXD+w0iZlpg4
-	JEhnZ/LCgVjyrRFCT86cnr9TWdKGR6qzZyaTxQLAtGsOStPvc4HefNmrw4TOg9f1nz3i
-	obPd6cydh6gLdhWN47QoPzbpooKvob6xnXbnY=
-Received: by 10.227.153.199 with SMTP id l7mr8616857wbw.133.1288713498116;
-	Tue, 02 Nov 2010 08:58:18 -0700 (PDT)
-Received: from [147.210.128.210] (laptop-147-210-128-210.labri.fr
-	[147.210.128.210])
-	by mx.google.com with ESMTPS id x6sm4813830weq.37.2010.11.02.08.58.17
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Tue, 02 Nov 2010 08:58:17 -0700 (PDT)
-Message-ID: <4CD03517.9000500@gmail.com>
-Date: Tue, 02 Nov 2010 16:58:15 +0100
-From: =?UTF-8?B?R3LDqWdvaXJlIFN1dHJl?= <gregoire.sutre@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; NetBSD i386; en-US;
-	rv:1.9.2.9) Gecko/20100927 Lightning/1.0b3pre Lanikai/3.1.3
+	(envelope-from <zen25000@zen.co.uk>) id 1PDQj1-0006o2-EV
+	for grub-devel@gnu.org; Tue, 02 Nov 2010 19:57:11 -0400
+Received: from [82.69.3.149] (helo=[192.168.1.65])
+	by smarthost01.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <zen25000@zen.co.uk>)
+	id 1PDQiy-0006dt-MN; Tue, 02 Nov 2010 23:57:08 +0000
+Message-ID: <4CD0A554.5060404@zen.co.uk>
+Date: Tue, 02 Nov 2010 23:57:08 +0000
+From: Barry Jackson <zen25000@zen.co.uk>
+User-Agent: Mozilla/5.0 (X11; U; Linux i686 (x86_64); en-UK;
+	rv:1.9.2.13pre) Gecko/20101102 Lightning/1.0b2 Lanikai/3.1.7pre
 MIME-Version: 1.0
 To: grub-devel@gnu.org
-References: <4C818DBC.10002@gmail.com> <4CCF5BFC.1020907@gmail.com>
-	<4CCFD919.7080205@gmail.com>
-In-Reply-To: <4CCFD919.7080205@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [RFT] nested partition issues
+Content-Type: multipart/mixed; boundary="------------040302080701070405030007"
+X-Originating-Smarthost01-IP: [82.69.3.149]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Cc: Andrey Borzenkov <arvidjaar@mail.ru>
+Subject: Labels in grub2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,50 +39,240 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 02 Nov 2010 15:58:24 -0000
+X-List-Received-Date: Tue, 02 Nov 2010 23:57:15 -0000
 
-Hi,
+This is a multi-part message in MIME format.
+--------------040302080701070405030007
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
 
-The main issue at hand is that, to support NetBSD, we need a working
-grub-setup for the (very common) case where the NetBSD disklabel is placed
-in an MSDOS partition.
+Hello,
 
-If we need to add yet other ``strcmp (..._partmap->name, ...)'' tests to
-grub-setup, then we likely have bad abstractions.
+I spoke to Colin Watson on IRC recently and asked if the use of labels 
+could be made an option in grub2 in the future.
 
+He suggested I mention it on this list.
 
-> Actually now we follow the actual nesting of partitions. Even though
-> net-/openbsd label metadate is placed inside a partition it still
-> describes the whole disk as is manifested by it having entries for
-> partitions not contained inside the partition containing label metadata.
-> E.g.
-> (hd0,netbsd6) may be physically contained within (hd0,msdos3) but still
-> be described inside the label present in second sector (hd0,msdos2).
-> Place of metadata is secondary to deciding what the nesting of
-> partitions is. Primary criteria is what this metadata describes.
+In the meantime I have made some patches to demonstrate this idea in 
+grub 1.98 which I have attached.
 
-So, basically, as soon as a disklabel uses absolute offsets, this disklabel
-must be viewed as a top-level disklabel?
+They work fine for me, with GRUB_USE_LABEL="true" set in 
+/etc/default/grub in my Mandriva-Linux systems.
 
-I'm afraid that this will make things more complicated than they should
-be.  But that's just me.
+A grub.cfg produced with a patched grub2 is attached also.
 
+I am not a professional programmer, so I would appreciate any 
+constructive criticism, and your comments in general on this idea.
 
-> This is, of course, very unfortunate design but since we support NetBSD
-> we need such hacks. It's better than being faced with the problems of
-> kind "My XYZOS handles my partition scheme perfectly but GRUB doesn't
-> see half of partitions."
+Thanks,
 
-I did not see reports of such problems (for NetBSD partitions) since I
-merged the code to ``external'' partitions [1].  Could you please point me
-to such reports?
+Barry Jackson
 
-In the previous implementation, if partition e: in a NetBSD disklabel is
-discarded, it's because e: describes an ``external'' partition.  This
-external partition is (in all useful cases) described in another partition
-map, where it is properly nested, hence it will be found by GRUB.
+--------------040302080701070405030007
+Content-Type: text/plain;
+ name="10_linux.patch"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment;
+ filename="10_linux.patch"
 
-Grégoire
+--- /etc/grub.d/10_linux	2010-11-02 22:25:19.849508548 +0000
++++ 10_linux	2010-11-02 22:05:31.000000000 +0000
+@@ -42,11 +42,17 @@
+   ;;
+ esac
+ 
++# If device has no uuid OR GRUB_DISABLE_LINUX_UUID is true OR search for dev with uuid fails (bcj)
+ if [ "x${GRUB_DEVICE_UUID}" = "x" ] || [ "x${GRUB_DISABLE_LINUX_UUID}" = "xtrue" ] \
+     || ! test -e "/dev/disk/by-uuid/${GRUB_DEVICE_UUID}" ; then
+   LINUX_ROOT_DEVICE=${GRUB_DEVICE}
+ else
+-  LINUX_ROOT_DEVICE=UUID=${GRUB_DEVICE_UUID}
++# If A label exists and GRUB_USE_LABEL=true is in /etc/default/grub  (bcj)
++   if [ "x${GRUB_DEVICE_LABEL}" != "x" ] && [ "x${GRUB_USE_LABEL}" = "xtrue" ]; then
++      LINUX_ROOT_DEVICE=LABEL=${GRUB_DEVICE_LABEL}
++   else
++      LINUX_ROOT_DEVICE=UUID=${GRUB_DEVICE_UUID}
++   fi
+ fi
+ 
+ linux_entry ()
+@@ -111,7 +117,6 @@
+   version=`echo $basename | sed -e "s,^[^0-9]*-,,g"`
+   alt_version=`echo $version | sed -e "s,\.old$,,g"`
+   linux_root_device_thisversion="${LINUX_ROOT_DEVICE}"
+-
+   initrd=
+   for i in "initrd.img-${version}" "initrd-${version}.img" \
+ 	   "initrd-${version}" "initrd.img-${alt_version}" \
 
-[1] http://lists.gnu.org/archive/html/grub-devel/2010-07/msg00109.html
+--------------040302080701070405030007
+Content-Type: text/plain;
+ name="grub2-mkconfig.patch"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment;
+ filename="grub2-mkconfig.patch"
+
+--- /usr/sbin/grub2-mkconfig	2010-11-02 22:38:20.610505816 +0000
++++ grub2-mkconfig	2010-11-02 22:35:32.000000000 +0000
+@@ -122,6 +122,11 @@
+ GRUB_DEVICE="`${grub_probe} --target=device /`"
+ GRUB_DEVICE_UUID="`${grub_probe} --device ${GRUB_DEVICE} --target=fs_uuid 2> /dev/null`" || true
+ 
++# In grub 1.98 "grub-probe --target=fs_label" is not supported so using blkid  (bcj)
++if blkid ${GRUB_DEVICE}| grep -q "LABEL=";then
++GRUB_DEVICE_LABEL=$(blkid ${GRUB_DEVICE}| grep "LABEL=" |tr -s 'LABEL=' '*' | cut -d* -f2 | cut -d'"' -f2) 
++fi
++
+ # Device containing our /boot partition.  Usually the same as GRUB_DEVICE.
+ GRUB_DEVICE_BOOT="`${grub_probe} --target=device /boot`"
+ GRUB_DEVICE_BOOT_UUID="`${grub_probe} --device ${GRUB_DEVICE_BOOT} --target=fs_uuid 2> /dev/null`" || true
+@@ -199,6 +204,8 @@
+ # override them.
+ export GRUB_DEVICE \
+   GRUB_DEVICE_UUID \
++  GRUB_DEVICE_LABEL \
++  GRUB_USE_LABEL \
+   GRUB_DEVICE_BOOT \
+   GRUB_DEVICE_BOOT_UUID \
+   GRUB_FS \
+@@ -226,6 +233,8 @@
+   GRUB_INIT_TUNE \
+   GRUB_SAVEDEFAULT
+ 
++
++
+ if test "x${grub_cfg}" != "x"; then
+   rm -f ${grub_cfg}.new
+   exec > ${grub_cfg}.new
+
+--------------040302080701070405030007
+Content-Type: text/plain;
+ name="grub-mkconfig_lib.patch"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment;
+ filename="grub-mkconfig_lib.patch"
+
+--- /usr/lib/grub/grub-mkconfig_lib	2010-10-23 15:16:16.000000000 +0100
++++ grub-mkconfig_lib	2010-11-02 22:31:03.000000000 +0000
+@@ -120,10 +120,15 @@
+ 
+   # If there's a filesystem UUID that GRUB is capable of identifying, use it;
+   # otherwise set root as per value in device.map.
++# If a label is available and GRUB_USE_LABEL=true then use label (bcj)
++if [ "x${GRUB_DEVICE_LABEL}" != "x" ] && [ "x${GRUB_USE_LABEL}" = "xtrue" ]; then
++  echo "search --no-floppy --label --set ${GRUB_DEVICE_LABEL}"
++else
+   echo "set root='`${grub_probe} --device ${device} --target=drive`'"
+   if fs_uuid="`${grub_probe} --device ${device} --target=fs_uuid 2> /dev/null`" ; then
+     echo "search --no-floppy --fs-uuid --set ${fs_uuid}"
+   fi
++fi
+ }
+ 
+ grub_file_is_not_garbage ()
+
+--------------040302080701070405030007
+Content-Type: text/plain;
+ name="grub.cfg"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment;
+ filename="grub.cfg"
+
+#
+# DO NOT EDIT THIS FILE
+#
+# It is automatically generated by /usr/sbin/grub2-mkconfig using templates
+# from /etc/grub.d and settings from /etc/default/grub
+#
+
+### BEGIN /etc/grub.d/00_header ###
+if [ -s $prefix/grubenv ]; then
+  load_env
+fi
+set default="0"
+if [ ${prev_saved_entry} ]; then
+  set saved_entry=${prev_saved_entry}
+  save_env saved_entry
+  set prev_saved_entry=
+  save_env prev_saved_entry
+  set boot_once=true
+fi
+
+function savedefault {
+  if [ -z ${boot_once} ]; then
+    saved_entry=${chosen}
+    save_env saved_entry
+  fi
+}
+insmod ext2
+search --no-floppy --label --set 2010_1_64_root
+if loadfont /usr/share/grub/unicode.pf2 ; then
+  set gfxmode=auto
+  insmod gfxterm
+  insmod vbe
+  if terminal_output gfxterm ; then true ; else
+    # For backward compatibility with versions of terminal.mod that don't
+    # understand terminal_output
+    terminal gfxterm
+  fi
+fi
+insmod ext2
+search --no-floppy --label --set 2010_1_64_root
+set locale_dir=($root)/boot/grub2/locale
+set lang=en
+insmod gettext
+set timeout=5
+### END /etc/grub.d/00_header ###
+
+### BEGIN /etc/grub.d/10_linux ###
+menuentry "Mandriva GNU/Linux, with Linux 2.6.33.7-desktop-69mib" --class mandriva --class gnu-linux --class gnu --class os {
+	set gfxpayload=keep
+	insmod ext2
+	search --no-floppy --label --set 2010_1_64_root
+	echo	Loading Linux 2.6.33.7-desktop-69mib ...
+	linux	/boot/vmlinuz-2.6.33.7-desktop-69mib root=LABEL=2010_1_64_root ro  splash=verbose
+	echo	Loading initial ramdisk ...
+	initrd	/boot/initrd-2.6.33.7-desktop-69mib.img
+}
+menuentry "Mandriva GNU/Linux, with Linux 2.6.33.7-desktop-2mnb" --class mandriva --class gnu-linux --class gnu --class os {
+	set gfxpayload=keep
+	insmod ext2
+	search --no-floppy --label --set 2010_1_64_root
+	echo	Loading Linux 2.6.33.7-desktop-2mnb ...
+	linux	/boot/vmlinuz-2.6.33.7-desktop-2mnb root=LABEL=2010_1_64_root ro  splash=verbose
+	echo	Loading initial ramdisk ...
+	initrd	/boot/initrd-2.6.33.7-desktop-2mnb.img
+}
+menuentry "Mandriva GNU/Linux, with Linux 2.6.33.7-desktop-1mnb" --class mandriva --class gnu-linux --class gnu --class os {
+	set gfxpayload=keep
+	insmod ext2
+	search --no-floppy --label --set 2010_1_64_root
+	echo	Loading Linux 2.6.33.7-desktop-1mnb ...
+	linux	/boot/vmlinuz-2.6.33.7-desktop-1mnb root=LABEL=2010_1_64_root ro  splash=verbose
+	echo	Loading initial ramdisk ...
+	initrd	/boot/initrd-2.6.33.7-desktop-1mnb.img
+}
+menuentry "Mandriva GNU/Linux, with Linux desktop" --class mandriva --class gnu-linux --class gnu --class os {
+	insmod ext2
+	search --no-floppy --label --set 2010_1_64_root
+	echo	Loading Linux desktop ...
+	linux	/boot/vmlinuz-desktop root=LABEL=2010_1_64_root ro  splash=verbose
+	echo	Loading initial ramdisk ...
+	initrd	/boot/initrd-desktop.img
+}
+### END /etc/grub.d/10_linux ###
+
+### BEGIN /etc/grub.d/30_os-prober ###
+### END /etc/grub.d/30_os-prober ###
+
+### BEGIN /etc/grub.d/40_custom ###
+# This file provides an easy way to add custom menu entries.  Simply type the
+# menu entries you want to add after this comment.  Be careful not to change
+# the 'exec tail' line above.
+### END /etc/grub.d/40_custom ###
+
+### BEGIN /etc/grub.d/90_persistent ###
+### END /etc/grub.d/90_persistent ###
+
+--------------040302080701070405030007--
 
