@@ -1,53 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1PDH6z-00049k-6v
-	for mharc-grub-devel@gnu.org; Tue, 02 Nov 2010 09:41:17 -0400
-Received: from [140.186.70.92] (port=37744 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1PDH6s-0007Jt-Av
-	for grub-devel@gnu.org; Tue, 02 Nov 2010 09:41:15 -0400
+	id 1PDJFj-0006Sp-Vm
+	for mharc-grub-devel@gnu.org; Tue, 02 Nov 2010 11:58:28 -0400
+Received: from [140.186.70.92] (port=36924 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1PDJFf-0006QM-0l
+	for grub-devel@gnu.org; Tue, 02 Nov 2010 11:58:24 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1PDD8N-0007nm-Uj
-	for grub-devel@gnu.org; Tue, 02 Nov 2010 05:26:29 -0400
-Received: from mail-ey0-f169.google.com ([209.85.215.169]:45247)
+	(envelope-from <gregoire.sutre@gmail.com>) id 1PDJFb-0002lg-SO
+	for grub-devel@gnu.org; Tue, 02 Nov 2010 11:58:21 -0400
+Received: from mail-wy0-f169.google.com ([74.125.82.169]:47476)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1PDD8N-0007ng-O6
-	for grub-devel@gnu.org; Tue, 02 Nov 2010 05:26:27 -0400
-Received: by eydd26 with SMTP id d26so3303631eyd.0
-	for <grub-devel@gnu.org>; Tue, 02 Nov 2010 02:26:26 -0700 (PDT)
+	(envelope-from <gregoire.sutre@gmail.com>) id 1PDJFb-0002lK-NR
+	for grub-devel@gnu.org; Tue, 02 Nov 2010 11:58:19 -0400
+Received: by wyf23 with SMTP id 23so7163132wyf.0
+	for <grub-devel@gnu.org>; Tue, 02 Nov 2010 08:58:18 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from
 	:user-agent:mime-version:to:subject:references:in-reply-to
-	:x-enigmail-version:content-type;
-	bh=D+wYUYyryajpExKCvWi6RzB5V6jTS4iqrKTN1oZ51ro=;
-	b=bCruO2waWcaXzK4ehP4pYYJX1q4Kqd7ealknYrC92BWXCphI1ALfdSYrX3GiOAnOIN
-	k4x9aPVX7e31N0sKWJTGHWR+PI68naoec0XZfensO4zIRgRnQZojexiFYYdqVhn9k7b1
-	/Qz/GlADwC9t7mNR0lGB2Cd1ZFbJ3RYnpGzDI=
+	:content-type:content-transfer-encoding;
+	bh=yDy4OwF4wg6KOcoinRe0p+4Xd8XGYcN4ct+CSN/fuc0=;
+	b=P+3wD2FaYN2c/v+M0VGzjhigw59JpLAyyVVwzup8gr6nzHlMpZzdF/Zi/3MKncRRhm
+	x2yyHBlI3ymLVwmHzm/TMHYysU2EeXLFvwcRSA5BNFQVG7iINMaEVIsAYL/Yl+Abz9NS
+	MAFPYr2TgPENVBjrRoNUBIHV2mx/kaxOFTwKs=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=O9MB+XgppaRnBcfyzPQ67wG3FNcaZMwA6P1Dz1/RFuwXvnkaZVc+y4WwelCwxcFveI
-	Yh9IQRd6iriJwhyp5gr+iKr0yBxlNgW32LDoYZeKnSsJiUpEJ+syzw5u7C0SfYS5/KZZ
-	onVkO5HinsFAy40ilD3vxEwAallcmAYD+qhXs=
-Received: by 10.14.37.10 with SMTP id x10mr833542eea.30.1288689986577;
-	Tue, 02 Nov 2010 02:26:26 -0700 (PDT)
-Received: from debian.bg45.phnet (gprs59.swisscom-mobile.ch [193.247.250.59])
-	by mx.google.com with ESMTPS id
-	q58sm5178963eeh.15.2010.11.02.02.26.23
+	:in-reply-to:content-type:content-transfer-encoding;
+	b=qMa2Gr6xiWsHqMBDSgomI2WExpHltdAGooZDkJcgsDEkp/WMCjTr+7gXD+w0iZlpg4
+	JEhnZ/LCgVjyrRFCT86cnr9TWdKGR6qzZyaTxQLAtGsOStPvc4HefNmrw4TOg9f1nz3i
+	obPd6cydh6gLdhWN47QoPzbpooKvob6xnXbnY=
+Received: by 10.227.153.199 with SMTP id l7mr8616857wbw.133.1288713498116;
+	Tue, 02 Nov 2010 08:58:18 -0700 (PDT)
+Received: from [147.210.128.210] (laptop-147-210-128-210.labri.fr
+	[147.210.128.210])
+	by mx.google.com with ESMTPS id x6sm4813830weq.37.2010.11.02.08.58.17
 	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Tue, 02 Nov 2010 02:26:24 -0700 (PDT)
-Message-ID: <4CCFD919.7080205@gmail.com>
-Date: Tue, 02 Nov 2010 10:25:45 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.1.14) Gecko/20101026 Icedove/3.0.9
+	Tue, 02 Nov 2010 08:58:17 -0700 (PDT)
+Message-ID: <4CD03517.9000500@gmail.com>
+Date: Tue, 02 Nov 2010 16:58:15 +0100
+From: =?UTF-8?B?R3LDqWdvaXJlIFN1dHJl?= <gregoire.sutre@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; NetBSD i386; en-US;
+	rv:1.9.2.9) Gecko/20100927 Lightning/1.0b3pre Lanikai/3.1.3
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
+To: grub-devel@gnu.org
 References: <4C818DBC.10002@gmail.com> <4CCF5BFC.1020907@gmail.com>
-In-Reply-To: <4CCF5BFC.1020907@gmail.com>
-X-Enigmail-Version: 1.0.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig3F64F15CCF6F85329A8FD9C1"
+	<4CCFD919.7080205@gmail.com>
+In-Reply-To: <4CCFD919.7080205@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: [RFT] nested partition issues
 X-BeenThere: grub-devel@gnu.org
@@ -62,80 +60,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 02 Nov 2010 13:41:15 -0000
+X-List-Received-Date: Tue, 02 Nov 2010 15:58:24 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig3F64F15CCF6F85329A8FD9C1
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Hi,
 
-On 11/02/2010 01:31 AM, Gr=C3=A9goire Sutre wrote:
-> On 09/04/2010 02:07 AM, Vladimir '=CF=86-coder/phcoder' Serbinenko wrot=
-e:
->> Hello. It was reported to me about several issues with nested
->> partitions. Please try attached patch and report  back any remaining
->> problems
->
-> NetBSD and OpenBSD disklabels that are nested in an MSDOS partition are=
+The main issue at hand is that, to support NetBSD, we need a working
+grub-setup for the (very common) case where the NetBSD disklabel is placed
+in an MSDOS partition.
 
-> now viewed as top-level partitions, i.e. we now have for instance:
->
-> (hd0,netbsd5) instead of (hd0,msdos2,bsd5)
->
-> for a partition e: in the BSD disklabel contained in (hd0,msdos2).
->
-> This makes grub-setup fail since it detects two top-level partition
-> maps: msdos and netbsd.
->
-> Previously, grub's view of the partitions closely matched the actual
-> nesting on the disk.  I personally prefer this previous view.  In
-> particular, if the disk had only an MBR partition table and no other
-> top-level partition map, then the same applied to grub's view of the
-> partitions.
->
-Actually now we follow the actual nesting of partitions. Even though
-net-/openbsd label metadate is placed inside a partition it still
-describes the whole disk as is manifested by it having entries for
-partitions not contained inside the partition containing label metadata.
-E.g.
-(hd0,netbsd6) may be physically contained within (hd0,msdos3) but still
-be described inside the label present in second sector (hd0,msdos2).
-Place of metadata is secondary to deciding what the nesting of
-partitions is. Primary criteria is what this metadata describes.
-This is, of course, very unfortunate design but since we support NetBSD
-we need such hacks. It's better than being faced with the problems of
-kind "My XYZOS handles my partition scheme perfectly but GRUB doesn't
-see half of partitions."
+If we need to add yet other ``strcmp (..._partmap->name, ...)'' tests to
+grub-setup, then we likely have bad abstractions.
 
 
-> Gr=C3=A9goire
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+> Actually now we follow the actual nesting of partitions. Even though
+> net-/openbsd label metadate is placed inside a partition it still
+> describes the whole disk as is manifested by it having entries for
+> partitions not contained inside the partition containing label metadata.
+> E.g.
+> (hd0,netbsd6) may be physically contained within (hd0,msdos3) but still
+> be described inside the label present in second sector (hd0,msdos2).
+> Place of metadata is secondary to deciding what the nesting of
+> partitions is. Primary criteria is what this metadata describes.
+
+So, basically, as soon as a disklabel uses absolute offsets, this disklabel
+must be viewed as a top-level disklabel?
+
+I'm afraid that this will make things more complicated than they should
+be.  But that's just me.
 
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+> This is, of course, very unfortunate design but since we support NetBSD
+> we need such hacks. It's better than being faced with the problems of
+> kind "My XYZOS handles my partition scheme perfectly but GRUB doesn't
+> see half of partitions."
 
+I did not see reports of such problems (for NetBSD partitions) since I
+merged the code to ``external'' partitions [1].  Could you please point me
+to such reports?
 
+In the previous implementation, if partition e: in a NetBSD disklabel is
+discarded, it's because e: describes an ``external'' partition.  This
+external partition is (in all useful cases) described in another partition
+map, where it is properly nested, hence it will be found by GRUB.
 
---------------enig3F64F15CCF6F85329A8FD9C1
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+Grégoire
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iF4EAREKAAYFAkzP2RkACgkQNak7dOguQgmKmAEAi2BPDvu2TTJsJmzFLUseK5pC
-E3YFzEb15hNGfURB1kYA/RkrdksTsw2k1AFgL7b8K3TAPaUhmQU2VFtF8qphmmD5
-=+KoW
------END PGP SIGNATURE-----
-
---------------enig3F64F15CCF6F85329A8FD9C1--
+[1] http://lists.gnu.org/archive/html/grub-devel/2010-07/msg00109.html
 
