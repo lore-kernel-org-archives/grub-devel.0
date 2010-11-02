@@ -1,51 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1PDxFf-0004j1-4v
-	for mharc-grub-devel@gnu.org; Thu, 04 Nov 2010 06:41:03 -0400
-Received: from [140.186.70.92] (port=37835 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1PDxFb-0004ep-8n
-	for grub-devel@gnu.org; Thu, 04 Nov 2010 06:41:01 -0400
+	id 1PE1Co-0003VQ-Bo
+	for mharc-grub-devel@gnu.org; Thu, 04 Nov 2010 10:54:22 -0400
+Received: from [140.186.70.92] (port=51549 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1PDQM9-0006O6-RC
+	for grub-devel@gnu.org; Tue, 02 Nov 2010 19:33:34 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <frombenny@gmail.com>) id 1PDxFZ-00060N-4Z
-	for grub-devel@gnu.org; Thu, 04 Nov 2010 06:40:59 -0400
-Received: from mail-ww0-f49.google.com ([74.125.82.49]:63913)
+	(envelope-from <idv1985@gmail.com>) id 1PDQM8-0004L9-Kr
+	for grub-devel@gnu.org; Tue, 02 Nov 2010 19:33:33 -0400
+Received: from mail-ew0-f41.google.com ([209.85.215.41]:42262)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <frombenny@gmail.com>) id 1PDxFZ-000604-0G
-	for grub-devel@gnu.org; Thu, 04 Nov 2010 06:40:57 -0400
-Received: by wwe15 with SMTP id 15so1904097wwe.30
-	for <grub-devel@gnu.org>; Thu, 04 Nov 2010 03:40:55 -0700 (PDT)
+	(envelope-from <idv1985@gmail.com>) id 1PDQM8-0004Kv-G2
+	for grub-devel@gnu.org; Tue, 02 Nov 2010 19:33:32 -0400
+Received: by ewy25 with SMTP id 25so5621ewy.0
+	for <grub-devel@gnu.org>; Tue, 02 Nov 2010 16:33:31 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from
 	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type; bh=m1DILMTv4x8CnlEbEF6OJW8Sz7bcU4Sokr4KEDXKZw4=;
-	b=tY9RbfZGb1V+PMyFAQjhvtRp5Fle6GdCQg8MA1MokzRC/5RUnDcUxGEx/vhz7CV4jl
-	iTlv77VwNz2Hz4Hg7oS53bcP+ZdxlHouoaP5oHew6qZ2KeAyIM3x75nBU+driSvCEDqc
-	IB5WVnjUXPZdQLGICWOEGjXSgy8rwzlkH+/Qw=
+	:content-type:content-transfer-encoding;
+	bh=UMPnoXFOMN7/JfgRlzBTZ6+kpLeGzxtlzhY6aj2n/q0=;
+	b=t+qL4DC+JESQFQl2Nh2KA71hhd7Bne6YbkJQhxUnbzmu3YaN8sAgewp5BGD35P9N71
+	Do83J5tP0PrSnmA+/uxhLZ+gytLDO+VEDXJpU8fNhh4x16l7FDwHigaCGqI7Yythw87a
+	9nypRI41djU4XRcMJs4URAxTz72h6mDLoLuOg=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	b=KwkZ0BJRdLeL0LhYOhuLXiIGbtNn1rX6Ik5Z11gTD/6gCbpW0OVft3DGvOV43mtwhn
-	aTYvzsRxkdpwiPHYDN/FZZPuZ81rj+Xf5ca28LtFRYt4q3VIdOAo03/4W8c8CRXboQ3R
-	Txc5W9iznFRX8GBEfu+Ul0GFmtN9Boz/vznDU=
-Received: by 10.216.154.193 with SMTP id h43mr1716697wek.69.1288867255330;
-	Thu, 04 Nov 2010 03:40:55 -0700 (PDT)
-Received: from [192.168.1.20] (cho49-1-89-90-10-184.dsl.club-internet.fr
-	[89.90.10.184])
-	by mx.google.com with ESMTPS id x15sm6317163weq.31.2010.11.04.03.40.53
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Thu, 04 Nov 2010 03:40:54 -0700 (PDT)
-Message-ID: <4CD28DB4.9050801@gmail.com>
-Date: Thu, 04 Nov 2010 11:40:52 +0100
-From: Frombenny <frombenny@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; fr-FR;
-	rv:1.9.2.12) Gecko/20101027 Thunderbird/3.1.6
+	:in-reply-to:content-type:content-transfer-encoding;
+	b=Y7diVmAYLAbfFKRAuKwagyrgE2IXJJ7Ud3bD7+2tN6X0BpjXNOaClSQIml0UnrO0In
+	1TJnfNFigfz3zmvYK5jyLhCvf98iWeUn4P4GC+HTdKRdhyf5K03PIIc0uD+SKtoB/oIc
+	aeNLfRydkR1Xcf3Ih1LjIZ5quwvjqqJ4D0ZBo=
+Received: by 10.14.45.14 with SMTP id o14mr166269eeb.11.1288740810685;
+	Tue, 02 Nov 2010 16:33:30 -0700 (PDT)
+Received: from [192.168.0.128] ([194.186.188.97])
+	by mx.google.com with ESMTPS id x54sm5946109eeh.5.2010.11.02.16.33.29
+	(version=SSLv3 cipher=RC4-MD5); Tue, 02 Nov 2010 16:33:30 -0700 (PDT)
+Message-ID: <4CD09FC7.604@gmail.com>
+Date: Wed, 03 Nov 2010 02:33:27 +0300
+From: Dmitry Ilyin <idv1985@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
+	rv:1.9.1.15) Gecko/20101027 Thunderbird/3.0.10
 MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <4CD0A554.5060404@zen.co.uk>
-In-Reply-To: <4CD0A554.5060404@zen.co.uk>
-Content-Type: multipart/alternative;
-	boundary="------------060404090700070401060400"
+References: <239CEBDEE83EB949A48B6DB812AA19F601B54EA8@ex2.zuv.uni-muenchen.de>
+In-Reply-To: <239CEBDEE83EB949A48B6DB812AA19F601B54EA8@ex2.zuv.uni-muenchen.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Labels in grub2
+X-Mailman-Approved-At: Thu, 04 Nov 2010 10:54:19 -0400
+Subject: Re: Again: Future of grub commands setup and install ?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,103 +58,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 04 Nov 2010 10:41:01 -0000
+X-List-Received-Date: Tue, 02 Nov 2010 23:33:35 -0000
 
-This is a multi-part message in MIME format.
---------------060404090700070401060400
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 8bit
-
-Good idea because UUID aren't easy to read and the order of the disks 
-hd(0,1)/(1,1) or sda/sdb can be sorted differently by the system when an 
-USB Key is plugged.
-
-Le 03/11/2010 00:57, Barry Jackson a �crit :
-> Hello,
+25.10.2010 12:20, Treutwein Bernhard пишет:
+> about 1.5 months ago, I asked about the "Future of grub commands setup and
+> install" (sorrily I have put that thread below some other thread), see:
+> http://lists.gnu.org/archive/html/grub-devel/2010-09/msg00096.html
 >
-> I spoke to Colin Watson on IRC recently and asked if the use of labels 
-> could be made an option in grub2 in the future.
+> The reason for asking is that I rarely have an installed linux on systems
+> with grub and therefore have difficulties to do the simple
 >
-> He suggested I mention it on this list.
+> 	grub-install /dev/sda
 >
-> In the meantime I have made some patches to demonstrate this idea in 
-> grub 1.98 which I have attached.
+> but I also see that there is no reason at all to reinvent/program things
+> again and again.
 >
-> They work fine for me, with GRUB_USE_LABEL="true" set in 
-> /etc/default/grub in my Mandriva-Linux systems.
+> I summarize the replies with and ask for comments for a request for
+> enhancement:
 >
-> A grub.cfg produced with a patched grub2 is attached also.
+> I think it would be very desirable to have (at least optionally) a micro
+> linux distribution (e.g. linux-libre with busybox or something similar) or at
+> least have some instructions how to setup such an micro distribution for
+> almost sole use by grub. It would allow for "escaping" grub as boot loader
+> into a boot-loader configuration environment.
 >
-> I am not a professional programmer, so I would appreciate any 
-> constructive criticism, and your comments in general on this idea.
+> any opinions?
 >
-> Thanks,
->
-> Barry Jackson
->
+> regards
+> --
+>    Bernhard
 >
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > http://lists.gnu.org/mailman/listinfo/grub-devel
+>    
+Use this http://rip.7bf.de/current/
 
---------------060404090700070401060400
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
-<html>
-  <head>
-    <meta content="text/html; charset=ISO-8859-1"
-      http-equiv="Content-Type">
-    <title></title>
-  </head>
-  <body bgcolor="#ffffff" text="#000000">
-    Good idea because UUID aren't easy to read and the order of the
-    disks hd(0,1)/(1,1) or sda/sdb can be sorted differently by the
-    system when an USB Key is plugged.<br>
-    <br>
-    Le 03/11/2010 00:57, Barry Jackson a &eacute;crit&nbsp;:
-    <blockquote cite="mid:4CD0A554.5060404@zen.co.uk" type="cite">Hello,
-      <br>
-      <br>
-      I spoke to Colin Watson on IRC recently and asked if the use of
-      labels could be made an option in grub2 in the future.
-      <br>
-      <br>
-      He suggested I mention it on this list.
-      <br>
-      <br>
-      In the meantime I have made some patches to demonstrate this idea
-      in grub 1.98 which I have attached.
-      <br>
-      <br>
-      They work fine for me, with GRUB_USE_LABEL="true" set in
-      /etc/default/grub in my Mandriva-Linux systems.
-      <br>
-      <br>
-      A grub.cfg produced with a patched grub2 is attached also.
-      <br>
-      <br>
-      I am not a professional programmer, so I would appreciate any
-      constructive criticism, and your comments in general on this idea.
-      <br>
-      <br>
-      Thanks,
-      <br>
-      <br>
-      Barry Jackson
-      <br>
-      <pre wrap="">
-<fieldset class="mimeAttachmentHeader"></fieldset>
-_______________________________________________
-Grub-devel mailing list
-<a class="moz-txt-link-abbreviated" href="mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a>
-<a class="moz-txt-link-freetext" href="http://lists.gnu.org/mailman/listinfo/grub-devel">http://lists.gnu.org/mailman/listinfo/grub-devel</a>
-</pre>
-    </blockquote>
-  </body>
-</html>
-
---------------060404090700070401060400--
+download http://rip.7bf.de/current/RIPLinuX-11.1.grub2.iso
+use this as livecd to install grub2 or copy kernel and initramfs to 
+target system or flash to boot it when needed
+there is also
+www.supergrubdisk.org
 
