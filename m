@@ -1,51 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1PE1Co-0003VQ-Bo
+	id 1PE1Co-0003Vj-GP
 	for mharc-grub-devel@gnu.org; Thu, 04 Nov 2010 10:54:22 -0400
-Received: from [140.186.70.92] (port=51549 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1PDQM9-0006O6-RC
-	for grub-devel@gnu.org; Tue, 02 Nov 2010 19:33:34 -0400
+Received: from [140.186.70.92] (port=56190 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1PDyft-0004At-3s
+	for grub-devel@gnu.org; Thu, 04 Nov 2010 08:12:13 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <idv1985@gmail.com>) id 1PDQM8-0004L9-Kr
-	for grub-devel@gnu.org; Tue, 02 Nov 2010 19:33:33 -0400
-Received: from mail-ew0-f41.google.com ([209.85.215.41]:42262)
+	(envelope-from <arvidjaar@mail.ru>) id 1PDyfr-00028A-S9
+	for grub-devel@gnu.org; Thu, 04 Nov 2010 08:12:12 -0400
+Received: from smtp7.mail.ru ([94.100.176.52]:60164)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <idv1985@gmail.com>) id 1PDQM8-0004Kv-G2
-	for grub-devel@gnu.org; Tue, 02 Nov 2010 19:33:32 -0400
-Received: by ewy25 with SMTP id 25so5621ewy.0
-	for <grub-devel@gnu.org>; Tue, 02 Nov 2010 16:33:31 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=UMPnoXFOMN7/JfgRlzBTZ6+kpLeGzxtlzhY6aj2n/q0=;
-	b=t+qL4DC+JESQFQl2Nh2KA71hhd7Bne6YbkJQhxUnbzmu3YaN8sAgewp5BGD35P9N71
-	Do83J5tP0PrSnmA+/uxhLZ+gytLDO+VEDXJpU8fNhh4x16l7FDwHigaCGqI7Yythw87a
-	9nypRI41djU4XRcMJs4URAxTz72h6mDLoLuOg=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=Y7diVmAYLAbfFKRAuKwagyrgE2IXJJ7Ud3bD7+2tN6X0BpjXNOaClSQIml0UnrO0In
-	1TJnfNFigfz3zmvYK5jyLhCvf98iWeUn4P4GC+HTdKRdhyf5K03PIIc0uD+SKtoB/oIc
-	aeNLfRydkR1Xcf3Ih1LjIZ5quwvjqqJ4D0ZBo=
-Received: by 10.14.45.14 with SMTP id o14mr166269eeb.11.1288740810685;
-	Tue, 02 Nov 2010 16:33:30 -0700 (PDT)
-Received: from [192.168.0.128] ([194.186.188.97])
-	by mx.google.com with ESMTPS id x54sm5946109eeh.5.2010.11.02.16.33.29
-	(version=SSLv3 cipher=RC4-MD5); Tue, 02 Nov 2010 16:33:30 -0700 (PDT)
-Message-ID: <4CD09FC7.604@gmail.com>
-Date: Wed, 03 Nov 2010 02:33:27 +0300
-From: Dmitry Ilyin <idv1985@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.1.15) Gecko/20101027 Thunderbird/3.0.10
+	(envelope-from <arvidjaar@mail.ru>) id 1PDyfr-00027b-9c
+	for grub-devel@gnu.org; Thu, 04 Nov 2010 08:12:11 -0400
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mail.ru;
+	s=mail; 
+	h=Content-Type:To:From:Subject:Message-ID:Date:References:In-Reply-To:MIME-Version;
+	bh=nrmCfrok+H+9tgF53sK+P9Jn+EFMw72YsC75qcxC81I=; 
+	b=VehsXOXkQg0pA66A5rUM4HLVPjijDxdUerlwyysYio7z77lORRtvdI2gXm3I5ysBmkwAP4l+xJLtsuwPojoBVmwG5ZViXPRDs/HOhVvL3//9uKtP+rCyi/CiSiYtbmgH;
+Received: from [209.85.161.41] (port=37194 helo=mail-fx0-f41.google.com)
+	by smtp7.mail.ru with asmtp (TLSv1:RC4-MD5:128) id 1PDyfp-0003f1-00
+	for grub-devel@gnu.org; Thu, 04 Nov 2010 15:12:09 +0300
+Received: by fxm2 with SMTP id 2so1332145fxm.0
+	for <grub-devel@gnu.org>; Thu, 04 Nov 2010 05:12:08 -0700 (PDT)
 MIME-Version: 1.0
+Received: by 10.223.107.70 with SMTP id a6mr590289fap.113.1288872728465; Thu,
+	04 Nov 2010 05:12:08 -0700 (PDT)
+Received: by 10.223.146.11 with HTTP; Thu, 4 Nov 2010 05:12:08 -0700 (PDT)
+In-Reply-To: <4CD0A554.5060404@zen.co.uk>
+References: <4CD0A554.5060404@zen.co.uk>
+Date: Thu, 4 Nov 2010 15:12:08 +0300
+Message-ID: <AANLkTikuzD6=+y0rcidW+E93Gk-rMRhEvkWGiFc1fH9f@mail.gmail.com>
+From: Andrey Borzenkov <arvidjaar@mail.ru>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <239CEBDEE83EB949A48B6DB812AA19F601B54EA8@ex2.zuv.uni-muenchen.de>
-In-Reply-To: <239CEBDEE83EB949A48B6DB812AA19F601B54EA8@ex2.zuv.uni-muenchen.de>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Mailman-Approved-At: Thu, 04 Nov 2010 10:54:19 -0400
-Subject: Re: Again: Future of grub commands setup and install ?
+Content-Type: text/plain; charset=ISO-8859-1
+X-Mras: Ok
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Mailman-Approved-At: Thu, 04 Nov 2010 10:54:20 -0400
+Subject: Re: Labels in grub2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,46 +49,57 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 02 Nov 2010 23:33:35 -0000
+X-List-Received-Date: Thu, 04 Nov 2010 12:12:14 -0000
 
-25.10.2010 12:20, Treutwein Bernhard пишет:
-> about 1.5 months ago, I asked about the "Future of grub commands setup and
-> install" (sorrily I have put that thread below some other thread), see:
-> http://lists.gnu.org/archive/html/grub-devel/2010-09/msg00096.html
+On Wed, Nov 3, 2010 at 2:57 AM, Barry Jackson <zen25000@zen.co.uk> wrote:
 >
-> The reason for asking is that I rarely have an installed linux on systems
-> with grub and therefore have difficulties to do the simple
+> In the meantime I have made some patches to demonstrate this idea in grub
+> 1.98 which I have attached.
 >
-> 	grub-install /dev/sda
->
-> but I also see that there is no reason at all to reinvent/program things
-> again and again.
->
-> I summarize the replies with and ask for comments for a request for
-> enhancement:
->
-> I think it would be very desirable to have (at least optionally) a micro
-> linux distribution (e.g. linux-libre with busybox or something similar) or at
-> least have some instructions how to setup such an micro distribution for
-> almost sole use by grub. It would allow for "escaping" grub as boot loader
-> into a boot-loader configuration environment.
->
-> any opinions?
->
-> regards
-> --
->    Bernhard
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->    
-Use this http://rip.7bf.de/current/
 
-download http://rip.7bf.de/current/RIPLinuX-11.1.grub2.iso
-use this as livecd to install grub2 or copy kernel and initramfs to 
-target system or flash to boot it when needed
-there is also
-www.supergrubdisk.org
+gmail does not make it easy to quote patches :(
+
+> --- /usr/sbin/grub2-mkconfig	2010-11-02 22:38:20.610505816 +0000
+> +++ grub2-mkconfig	2010-11-02 22:35:32.000000000 +0000
+> +GRUB_DEVICE_LABEL=$(blkid ${GRUB_DEVICE}| grep "LABEL=" |tr -s 'LABEL=' '*' | cut -d* -f2 | cut -d'"' -f2)
+
+This is very elaborate way to implement
+
+GRUB_DEVICE_LABEL="$(blkid -s LABEL -o value ${GRUB_DEVICE})"
+
+:)
+
+And you have to check whether blkid exists ...
+
+> @@ -226,6 +233,8 @@
+>   GRUB_INIT_TUNE \
+>   GRUB_SAVEDEFAULT
+>
+> +
+> +
+>  if test "x${grub_cfg}" != "x"; then
+
+You probably should not introduce unrelated formatting changes.
+
+> --- /etc/grub.d/10_linux	2010-11-02 22:25:19.849508548 +0000
+> +++ 10_linux	2010-11-02 22:05:31.000000000 +0000
+> @@ -42,11 +42,17 @@
+> +# If A label exists and GRUB_USE_LABEL=true is in /etc/default/grub  (bcj)
+> +   if [ "x${GRUB_DEVICE_LABEL}" != "x" ] && [ "x${GRUB_USE_LABEL}" = "xtrue" ]; then
+> +      LINUX_ROOT_DEVICE=LABEL=${GRUB_DEVICE_LABEL}
+
+Label may contain spaces as opposed to UUID, I think. Although I guess
+in real life label with spaces will cause much more problem elsewhere.
+ Same in grub-mkconfig_lib patch BTW
+
+> They work fine for me, with GRUB_USE_LABEL="true" set in /etc/default/grub
+> in my Mandriva-Linux systems.
+>
+> A grub.cfg produced with a patched grub2 is attached also.
+>
+> I am not a professional programmer, so I would appreciate any constructive
+> criticism, and your comments in general on this idea.
+
+I think it is fine as option as long as it is not default. Labels have
+much more chances to duplicate than UUIDs.
 
