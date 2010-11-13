@@ -1,50 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1PHHlS-0003KR-1X
-	for mharc-grub-devel@gnu.org; Sat, 13 Nov 2010 10:11:38 -0500
-Received: from [140.186.70.92] (port=51497 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1PH3GM-0006H6-Pp
-	for grub-devel@gnu.org; Fri, 12 Nov 2010 18:42:35 -0500
+	id 1PHL1r-0000Yl-Kc
+	for mharc-grub-devel@gnu.org; Sat, 13 Nov 2010 13:40:47 -0500
+Received: from [140.186.70.92] (port=57424 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1PHL1q-0000YA-4P
+	for grub-devel@gnu.org; Sat, 13 Nov 2010 13:40:47 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <aptget40@gmail.com>) id 1PH3GL-0000wo-Qq
-	for grub-devel@gnu.org; Fri, 12 Nov 2010 18:42:34 -0500
-Received: from mail-px0-f169.google.com ([209.85.212.169]:50410)
+	(envelope-from <adhyas@gmail.com>) id 1PHL1o-0003FK-Ii
+	for grub-devel@gnu.org; Sat, 13 Nov 2010 13:40:45 -0500
+Received: from mail-ww0-f41.google.com ([74.125.82.41]:59368)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <aptget40@gmail.com>) id 1PH3GL-0000wj-Ld
-	for grub-devel@gnu.org; Fri, 12 Nov 2010 18:42:33 -0500
-Received: by pxi12 with SMTP id 12so924735pxi.0
-	for <grub-devel@gnu.org>; Fri, 12 Nov 2010 15:42:32 -0800 (PST)
+	(envelope-from <adhyas@gmail.com>) id 1PHL1o-0003F5-Bd
+	for grub-devel@gnu.org; Sat, 13 Nov 2010 13:40:44 -0500
+Received: by wwb29 with SMTP id 29so1324750wwb.0
+	for <grub-devel@gnu.org>; Sat, 13 Nov 2010 10:40:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:content-type
-	:content-transfer-encoding;
-	bh=WZ2K0cNqzdgWPH0CAdHoNpiTWIl7rPtFcgCJvJ9oiBc=;
-	b=vy6txSmVYAesCayu9U5kmIepxEK1OYjtwrz3Hgh6/giGB/ZxOVsWkiaLzERBnWV4e+
-	gzhYJPO8eUC1HL4l2efzmCNqDjyiLIAX0+QQknKV2wFMNjrTzMfLzAXRiTQNOizs/mqI
-	Uoph2FWfkysAzSH3o7bJ7Ivf7VOFJAvz2YgFM=
+	h=domainkey-signature:mime-version:received:received:in-reply-to
+	:references:date:message-id:subject:from:to:content-type;
+	bh=RFWEQeP0oKL3YLl37HH7T8RIE5hxYfNL0hK/WZVhaPw=;
+	b=ohJojLqpbkcVPloKFbMLbrf3x3JL1SNHY1y+Myj7GcxyTglJSdfYgWvDtZrAZoWbfk
+	jUDsbKZlNSEN3goXNqywCWNnioZ9Hy3Ba8HxFdZVfm3XH1+IPKX9A4r0Oh2os7j4koki
+	G7iHgbGnU6wf1IXy1SaheKKEwWWR581Omjir8=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject
-	:content-type:content-transfer-encoding;
-	b=TNr9P/MI3UrW4UQxOWgJL52y9frMpD3z05JptBUf97IfvWlDCuzN483CHrvP6qECIZ
-	lonHKaT4Mx5WaVDZ6w7Iwc8hMvbPxtmOOaH/WNQBbLe2QB4oXCVwHyv+qI4nlJCZ7qIG
-	E5g8oUG6Fl6A9xS5L/L9Jh/w+uazVcdDonu8c=
-Received: by 10.143.39.15 with SMTP id r15mr2302205wfj.62.1289605352140;
-	Fri, 12 Nov 2010 15:42:32 -0800 (PST)
-Received: from [192.168.1.2] (CPE-121-220-118-126.lnse3.win.bigpond.net.au
-	[121.220.118.126])
-	by mx.google.com with ESMTPS id w42sm4523152wfh.15.2010.11.12.15.42.29
-	(version=SSLv3 cipher=RC4-MD5); Fri, 12 Nov 2010 15:42:30 -0800 (PST)
-Message-ID: <4CDDD0EC.4050103@gmail.com>
-Date: Sat, 13 Nov 2010 10:42:36 +1100
-From: Grego <aptget40@gmail.com>
-User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64;
-	rv:2.0b8pre) Gecko/20101112 Thunderbird/3.3a1pre
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type;
+	b=BAMsK1yL0Y8V9XiOJROHntS+EWp2YkFo8HXORU4bBZg1pEaQUUXUSFLd04p2CnxD9T
+	nuPeHu2bXRRInICLFZ3oDtDIm/rCysx5SELdGXov6wEiC3Z3gAG75uB4HyFc/LUhaiZH
+	BfeWBcUe+PG8EOqzh6ZszOzzJDh0THLMgpC2g=
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
+Received: by 10.216.231.82 with SMTP id k60mr3305462weq.64.1289673642483; Sat,
+	13 Nov 2010 10:40:42 -0800 (PST)
+Received: by 10.216.63.201 with HTTP; Sat, 13 Nov 2010 10:40:42 -0800 (PST)
+In-Reply-To: <20101113003023.GR21862@riva.ucam.org>
+References: <AANLkTinDNNi3-emidg50GX7Dn5GdciP+2bKVNPdQ04wQ@mail.gmail.com>
+	<20101113003023.GR21862@riva.ucam.org>
+Date: Sat, 13 Nov 2010 10:40:42 -0800
+Message-ID: <AANLkTinJ28G1J+yFFEq-Nt9w6HcWG42ZYX2gCh=1msaC@mail.gmail.com>
+From: Adhyas Avasthi <adhyas@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Mailman-Approved-At: Sat, 13 Nov 2010 10:11:36 -0500
-Subject: Grub2 1.99 release?
+Subject: Re: Error in creating the EFI image for Grub2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -57,9 +52,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 12 Nov 2010 23:42:35 -0000
+X-List-Received-Date: Sat, 13 Nov 2010 18:40:47 -0000
 
-any clues as to when this will be released? ,
+Thanks for that Colin. It worked for me.
 
-also has the licensing issue between Grub2 an BTRFS been resolved?
+I think I am close to root-causing the issue, I am facing in the VM.
+Basically, after making this call from grub_efi_allocate_pages in file
+kern/efi/mm.c, I never really return and get an x64 exception. My
+guess is that this may have something to do with either the calling
+convention we are using, or a mess up of the efi_system_table and
+efi_image_header parameters passed to the loader itself.
+
+status = efi_call_4 (b->allocate_pages, type, GRUB_EFI_LOADER_DATA,
+pages, &address);
+
+Debugging further to see where the issue may lie. Any pointers to help
+are most welcome.
+
+PS: The funny part is that I don't see this issue if I start the VM
+with -no-kvm option. I have no idea why, but at this point I don't
+really care for the no-kvm option.
+
+Thanks,
+Adhyas
 
