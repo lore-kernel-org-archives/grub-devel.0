@@ -1,37 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1PJ96R-0005iD-4q
-	for mharc-grub-devel@gnu.org; Thu, 18 Nov 2010 13:20:59 -0500
-Received: from [140.186.70.92] (port=44999 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1PJ96O-0005gf-H8
-	for grub-devel@gnu.org; Thu, 18 Nov 2010 13:20:57 -0500
+	id 1PJI1t-00046j-4e
+	for mharc-grub-devel@gnu.org; Thu, 18 Nov 2010 22:52:53 -0500
+Received: from [140.186.70.92] (port=40779 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1PJI1p-00045G-Ux
+	for grub-devel@gnu.org; Thu, 18 Nov 2010 22:52:50 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1PJ96J-000795-9A
-	for grub-devel@gnu.org; Thu, 18 Nov 2010 13:20:56 -0500
-Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:46259)
+	(envelope-from <btrotter@gmail.com>) id 1PJI1o-0004lV-KM
+	for grub-devel@gnu.org; Thu, 18 Nov 2010 22:52:49 -0500
+Received: from mail-qw0-f41.google.com ([209.85.216.41]:59725)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1PJ96J-00078Z-18
-	for grub-devel@gnu.org; Thu, 18 Nov 2010 13:20:51 -0500
-Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost03.mail.zen.net.uk with esmtp (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>) id 1PJ96H-0008OX-4b
-	for grub-devel@gnu.org; Thu, 18 Nov 2010 18:20:49 +0000
-Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
-	(Debian)) for grub-devel@gnu.org
-	id 1PJ96G-0002Gh-00; Thu, 18 Nov 2010 18:20:48 +0000
-Date: Thu, 18 Nov 2010 18:20:48 +0000
-From: Colin Watson <cjwatson@ubuntu.com>
-To: grub-devel@gnu.org
-Message-ID: <20101118182048.GP21862@riva.ucam.org>
-References: <AANLkTimsooARHd16qnKM_J-WX6f-ZSBf5OjZoWiUZiAx@mail.gmail.com>
-	<4CE50EC4.3020705@gmail.com>
+	(envelope-from <btrotter@gmail.com>) id 1PJI1o-0004lG-FU
+	for grub-devel@gnu.org; Thu, 18 Nov 2010 22:52:48 -0500
+Received: by qwf7 with SMTP id 7so306512qwf.0
+	for <grub-devel@gnu.org>; Thu, 18 Nov 2010 19:52:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:received:received:in-reply-to
+	:references:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=qggf+4S8hBQm3+72GwLv9iYUpTg3VsAYITgPT5TWpRk=;
+	b=M+bPO1A2N83pKI3g+TpC46hQOh55gnOj5WrNbFBnes7FCB23EtCRlEtdJhip8xKcdy
+	/o5Y/gZg73ruJt0uzM9lic4Vhe5D/l5VQ5v9csB4GXeYbUqieLuT6Iqpf1v2YvpI76sD
+	CQMA9e950Lcdomm+D1dnnS9f23YIm9gjoY1tg=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	b=EOvN5+qn56R4F4oRv9STlH+uO3hD2uwQ7owjHJILKCkq8hpWkMNgylMG13nLxogw+A
+	Unby7S8Wt3f0uhgVI31RAf+/x6N0XW0bQerMeLUY8nOu2cEyPbicxmkH2yzT2MFxqulc
+	3f5nXwUaCqcsuCfy6N++bRmOOGnjmhn5cMUHk=
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <4CE50EC4.3020705@gmail.com>
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Originating-Smarthost03-IP: [82.69.40.219]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Received: by 10.229.189.131 with SMTP id de3mr1300160qcb.183.1290138766842;
+	Thu, 18 Nov 2010 19:52:46 -0800 (PST)
+Received: by 10.220.92.4 with HTTP; Thu, 18 Nov 2010 19:52:46 -0800 (PST)
+In-Reply-To: <AANLkTimsooARHd16qnKM_J-WX6f-ZSBf5OjZoWiUZiAx@mail.gmail.com>
+References: <AANLkTimsooARHd16qnKM_J-WX6f-ZSBf5OjZoWiUZiAx@mail.gmail.com>
+Date: Fri, 19 Nov 2010 14:22:46 +1030
+Message-ID: <AANLkTi=7GR3ufV0Bu3Bwrx-JEDbRD0nbUX7wVx7YM3_t@mail.gmail.com>
+From: Brendan Trotter <btrotter@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: RFC: Plan for new "hwmatch" command
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -45,79 +53,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 18 Nov 2010 18:20:57 -0000
+X-List-Received-Date: Fri, 19 Nov 2010 03:52:51 -0000
 
-On Thu, Nov 18, 2010 at 12:32:20PM +0100, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
-> On 11/18/2010 05:58 AM, Evan Broder wrote:
-> > As a strawman, I propose adding the "hwmatch" command:
-> >
-> >   Usage: hwmatch MATCHLIST [BASECLASS]
-> >
-> > MATCHLIST is a file containing a list of hardware identifiers.
-> > BASECLASS is a PCI base class code. If specified, only PCI devices
-> > with that base class will be checked. hwmatch returns 0 if any PCI
-> > device in the system is listed in MATCHLIST, and 1 otherwise.
-> >
-> > MATCHLIST has one device per line with the following space-separated
-> > fields: base class, subclass, vendor ID, device ID, subsystem vendor
-> > ID, subsystem device ID. The first two fields are 2 hex digits; the
-> > other fields are 4 hex digits. Any field can be replaced by a single
-> > '*' to indicate a wildcard.
-> 
-> This has a problem of multiple matches in both white and black list. To
-> disambigute such thing you would need some logic.
+Hi,
 
-I hadn't been expecting to have both a whitelist and blacklist in
-existence at once.  That said, thinking about it, I can imagine that we
-might want to say something like "all Intel cards, except for these
-particular devices".
+On Thu, Nov 18, 2010 at 3:28 PM, Evan Broder <evan@ebroder.net> wrote:
+> =A0 Based on some off-list discussion, I'd like to try a different
+> angle for the Lua patches I submitted a week or two ago. For context,
+> Ubuntu is interested in setting gfxpayload=3Dkeep as often as we can in
+> the next release [1]. Since gfxpayload=3Dkeep doesn't work with all
+> hardware/driver combinations, we need a way to selectively turn it on,
+> based on a whitelist or blacklist.
 
-> Also having a command dedicated to this seems ad-hoc. I think
-> something more along the lines of extending scripting is better. So
-> you'd have something like:
-> iterate_pci {
->    classid=$1
->    vendorid=$2
->    deviceid=$3
->    if [ x$classid != x<CLASS> ]; then
->        continue
->    fi
->    case x$vendorid
->       <VEN1>) .... ;;
->       <VEN2>) .... ;;
->    esac
-> }
-> I'd recommend to have this code in a separate hwconfig.cfg for convenience.
-> We already have the necessary infrastructure to implement iterate_pci
-> without touching the scripting code. "continue" though will need a bit
-> of extension to work in iterate_pci. "case" isn't implemented yet but we
-> already have pattern matching, the main issue is the arrival of new
-> terminal ";;" and proper handling of it. Some logic with && and || would
-> come in handy too.
+I'm curious why setting gfxpayload=3Dkeep doesn't work with all
+hardware/driver combinations; and by extension, also wondering if
+Ubuntu is relying on extending an already over-complicated generic
+boot loader (GRUB) to hide symptoms of problems that exist elsewhere
+(rather than fixing the problem/s that exist elsewhere, and maybe not
+setting gfxpayload=3Dkeep until those problems are fixed).
 
-I agree with you to some extent that a new command seems rather ad-hoc.
-On the other hand, I suspect that the configuration might grow rather
-large, and I'm concerned about performance; it doesn't seem to me that
-implementing this entirely in code would be likely to be very fast.  If
-I were doing this in a POSIX shell script, I wouldn't use a giant case
-statement.
+Mostly, I'm wondering where GRUB's responsibilities end and OS
+responsibilities start, and how this can effect the GRUB developer's
+ability to maintain GRUB in the upcoming months/years/decades; given
+that it's easy to add features but almost impossible to remove them.
 
-Maybe it would be worth having a 'grep' command?  You could probably
-implement this as a fairly large regex assuming that you didn't mind the
-wildcards being a little inflexible (you'd only be able to use a
-wildcard for an entire field, not for substrings).  Then you'd have a
-logic file plus a data file that it searches, and you wouldn't have to
-put lengthy strings of data in the logic file.
 
-It might be worth prototyping this in POSIX shell with fairly minimal
-utilities, to see which utilities we would need to add to GRUB to make
-this possible.
+Cheers,
 
-(Of course, there's still the option of carrying this as an Ubuntu
-patch, and advertising it as having an unstable interface.  I'd rather
-avoid that if we can figure out a good upstream design for this,
-though.)
-
--- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+Brendan
 
