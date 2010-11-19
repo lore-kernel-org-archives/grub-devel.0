@@ -1,53 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1PJYT1-0005VL-It
-	for mharc-grub-devel@gnu.org; Fri, 19 Nov 2010 16:25:59 -0500
-Received: from [140.186.70.92] (port=55437 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1PJYSx-0005UI-Le
-	for grub-devel@gnu.org; Fri, 19 Nov 2010 16:25:56 -0500
+	id 1PJYpW-0000n3-Et
+	for mharc-grub-devel@gnu.org; Fri, 19 Nov 2010 16:49:14 -0500
+Received: from [140.186.70.92] (port=44935 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1PJYpU-0000ms-7j
+	for grub-devel@gnu.org; Fri, 19 Nov 2010 16:49:13 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1PJYSw-0005re-HH
-	for grub-devel@gnu.org; Fri, 19 Nov 2010 16:25:55 -0500
-Received: from mail-fx0-f41.google.com ([209.85.161.41]:64443)
+	(envelope-from <metatechbe@gmail.com>) id 1PJYpS-0002Cj-9r
+	for grub-devel@gnu.org; Fri, 19 Nov 2010 16:49:12 -0500
+Received: from mail-iw0-f169.google.com ([209.85.214.169]:54558)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1PJYSw-0005rO-CJ
-	for grub-devel@gnu.org; Fri, 19 Nov 2010 16:25:54 -0500
-Received: by fxm20 with SMTP id 20so3093208fxm.0
-	for <grub-devel@gnu.org>; Fri, 19 Nov 2010 13:25:53 -0800 (PST)
+	(envelope-from <metatechbe@gmail.com>) id 1PJYpS-00029n-6n
+	for grub-devel@gnu.org; Fri, 19 Nov 2010 16:49:10 -0500
+Received: by mail-iw0-f169.google.com with SMTP id 33so383753iwn.0
+	for <grub-devel@gnu.org>; Fri, 19 Nov 2010 13:49:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:x-enigmail-version:content-type;
-	bh=Lx/o8Rukq+wDHzD0mbPO3xHJB470GrLlmhyvsrmr8zc=;
-	b=STd95+EGBWF40XDZ/zoq4J2PBUyPz/U3SvyhWwUq8F1qglQwe68CJRNA/91XGVMGNE
-	9W0sScYRktEMWHBw0XZhy/4Tqo8lDMKhv+iHfLiaauCIzrt4BztJCHxBxHYxLe7r5xTl
-	7lK/3LNnFkCsV4bjF1eko4clShHHt9bH5sFBk=
+	h=domainkey-signature:received:mime-version:received:in-reply-to
+	:references:from:date:message-id:subject:to:content-type;
+	bh=9Pq00X+Y4riEYUn7tLanfRgWct9AkCVb/sFz0HPgnP0=;
+	b=TibP4hcPK6fSJfnHLlANaGmU4O9w9egL/kppJWq44UC5f3oguN/mXWi78yVcAAKBTS
+	W3Bn6Qqy/7uE8LmxXS+BMFqbKHgYLDWthFiugW3AMH01p0w3ydRbykIVGZf+yx8ZgJnO
+	3+aN0Ric7JT1dVqH/ZgIvboMWrRxylCnHi/zk=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=jAHFK9Z4gIP9HS8u2oyHbBlUDzhZoismKYTjuoDLIxMfGN1wLKw/UF+DeFUVVGG4u1
-	/MDQenTRfSZtkuQYga28xd74Gtd9ot7SK7G7FMyxv7StC2laSbmhx/pOZdC2Tr/IFnPP
-	llYv6ywFXWUKaMc8kZpkHpAKr2+cofbBBEYBk=
-Received: by 10.223.83.141 with SMTP id f13mr2431070fal.17.1290201951992;
-	Fri, 19 Nov 2010 13:25:51 -0800 (PST)
-Received: from debian.bg45.phnet (vpn-global-dhcp1-247.ethz.ch
-	[129.132.208.247])
-	by mx.google.com with ESMTPS id g22sm675519faa.41.2010.11.19.13.25.49
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Fri, 19 Nov 2010 13:25:50 -0800 (PST)
-Message-ID: <4CE6EB4E.5060603@gmail.com>
-Date: Fri, 19 Nov 2010 22:25:34 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.1.15) Gecko/20101030 Icedove/3.0.10
+	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
+	:content-type;
+	b=ZMkvROqdR3WP/PvbgBlv1PPEsR5R7Bkk/BiQ7eS8g26fsCicaQlfa0wNCgmKtZP5sn
+	xIrNS+1bwppIXI1jvVh2jOme8HyGeo1AjyOFYPwbD3uDnjxhxD60De8JkJ39mZmc1ZM+
+	AtB4vlA2jCt2+RrBjKDLG9EPNcP1ZGP8DxsNo=
+Received: by 10.231.34.6 with SMTP id j6mr2632731ibd.93.1290203349848; Fri, 19
+	Nov 2010 13:49:09 -0800 (PST)
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-References: <AANLkTingGQGZcjzXf3qZVUwzB=iCUE8q5P87d+2mdcDW@mail.gmail.com>
+Received: by 10.231.15.70 with HTTP; Fri, 19 Nov 2010 13:48:39 -0800 (PST)
 In-Reply-To: <AANLkTingGQGZcjzXf3qZVUwzB=iCUE8q5P87d+2mdcDW@mail.gmail.com>
-X-Enigmail-Version: 1.0.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enigEFA998A20E6FAFFED1D97748"
+References: <AANLkTingGQGZcjzXf3qZVUwzB=iCUE8q5P87d+2mdcDW@mail.gmail.com>
+From: Metatech <metatechbe@gmail.com>
+Date: Fri, 19 Nov 2010 22:48:39 +0100
+Message-ID: <AANLkTikZPbx00V0bsqyYBT+q8wc6FVkYF2yWU8i3XFto@mail.gmail.com>
+To: grub-devel@gnu.org
+Content-Type: text/plain; charset=ISO-8859-1
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: Key remapping changed between 1.98 and trunk ?
 X-BeenThere: grub-devel@gnu.org
@@ -62,59 +51,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 19 Nov 2010 21:25:56 -0000
+X-List-Received-Date: Fri, 19 Nov 2010 21:49:13 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigEFA998A20E6FAFFED1D97748
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-On 11/19/2010 10:13 PM, Metatech wrote:
+On 19 November 2010 22:13, Metatech <metatechbe@gmail.com> wrote:
 > On Fri, 12 Nov 2010 18:26:15, metatech wrote :
 >
->  =20
->> set F1=3Dctrl-x
->> With grub 1.98, this works fine, but with grub trunk, this does not wo=
-rk.
->>    =20
-> I narrowed down the revision where the problem was introduced :
-> revision 2784 works fine, but revision 2794 does not work (revisions
-> in between have compilation errors).
-> I computed the diff between both revisions but it's so big that I
-> could not figure out why it changed.
->  =20
-Just read the bottom of the screen in question
-> Hope this helps.
+>> set F1=ctrl-x
+>> With grub 1.98, this works fine, but with grub trunk, this does not work.
 >
-> metatech
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
->  =20
 
+Hello,
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+I noticed afterwards that grub 1.99(beta) conveniently already defines
+some alternate keys :
+F2 for Ctrl-C
+F10 for Ctrl-X
+It is even documented on the screen !  It was so visible that I did
+not see it :-(
+I'm glad that what I needed is actually already available...
 
+Regards,
 
-
---------------enigEFA998A20E6FAFFED1D97748
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iF4EAREKAAYFAkzm604ACgkQNak7dOguQgnNPAD7Bn+KtskTuFEpQ+onwD10LKlq
-0+BthI9sbgI9xxXSSj0BAKLy0kBe1/FIrfDn6sa8juaHbCSys07ADm/RyWt+cS9c
-=2OBI
------END PGP SIGNATURE-----
-
---------------enigEFA998A20E6FAFFED1D97748--
+metatech
 
