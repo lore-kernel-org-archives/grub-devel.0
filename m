@@ -1,34 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1PJIKg-0005q7-Ct
-	for mharc-grub-devel@gnu.org; Thu, 18 Nov 2010 23:12:18 -0500
-Received: from [140.186.70.92] (port=38152 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1PJIKc-0005os-M2
-	for grub-devel@gnu.org; Thu, 18 Nov 2010 23:12:15 -0500
+	id 1PJYHZ-00038R-4U
+	for mharc-grub-devel@gnu.org; Fri, 19 Nov 2010 16:14:09 -0500
+Received: from [140.186.70.92] (port=39937 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1PJYHV-000380-Sy
+	for grub-devel@gnu.org; Fri, 19 Nov 2010 16:14:06 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <evan@ebroder.net>) id 1PJIKb-00076e-Dt
-	for grub-devel@gnu.org; Thu, 18 Nov 2010 23:12:14 -0500
-Received: from mail-qw0-f41.google.com ([209.85.216.41]:63450)
+	(envelope-from <metatechbe@gmail.com>) id 1PJYHR-0003eg-7s
+	for grub-devel@gnu.org; Fri, 19 Nov 2010 16:14:05 -0500
+Received: from mail-iw0-f169.google.com ([209.85.214.169]:57993)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <evan@ebroder.net>) id 1PJIKb-00076W-Bl
-	for grub-devel@gnu.org; Thu, 18 Nov 2010 23:12:13 -0500
-Received: by qwf7 with SMTP id 7so320492qwf.0
-	for <grub-devel@gnu.org>; Thu, 18 Nov 2010 20:12:12 -0800 (PST)
+	(envelope-from <metatechbe@gmail.com>) id 1PJYHR-0003eU-4m
+	for grub-devel@gnu.org; Fri, 19 Nov 2010 16:14:01 -0500
+Received: by iwn33 with SMTP id 33so353113iwn.0
+	for <grub-devel@gnu.org>; Fri, 19 Nov 2010 13:13:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:mime-version:received:from:date
+	:message-id:subject:to:content-type;
+	bh=fxr8r9Svxk4AajPT3YZwrSKlNjZAIc7XBrPaC8LvEsY=;
+	b=enZD7kaNvfJIjqGH1fR/R9oZxeHnpZA8Hq6fgyR+txhiMHZDPY0mFOaRvy0WDZOyaI
+	KyhTFDkFExztfh7MupdqaFrO8QCSjc69BDecwlZZA5LKSjD6HhiLK1XqHIpR0EtPjQYq
+	oH74KO/nemehKBICLmxVrIFvMZIuAYtWh4bY4=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:from:date:message-id:subject:to:content-type;
+	b=JAZth6olXqWK442hPvWzCepF3Kc8RELV0z97OT5qgwFE7aEhbPgrfFXRvg0L9OPKUT
+	CkGlFXbMrIuu6fSm/lV8HInkxnCVQ4AJt49ow1kI8I8u6nWdXflicW//PuWKLWfKoSb9
+	rW1vm2h8/xtXpY2OO7gE6mMkZ+kzDJ2/weYaA=
+Received: by 10.231.173.138 with SMTP id p10mr2535094ibz.143.1290201239390;
+	Fri, 19 Nov 2010 13:13:59 -0800 (PST)
 MIME-Version: 1.0
-Received: by 10.229.220.11 with SMTP id hw11mr1360147qcb.64.1290139932429;
-	Thu, 18 Nov 2010 20:12:12 -0800 (PST)
-Received: by 10.229.245.196 with HTTP; Thu, 18 Nov 2010 20:12:12 -0800 (PST)
-X-Originating-IP: [38.104.195.22]
-In-Reply-To: <AANLkTi=7GR3ufV0Bu3Bwrx-JEDbRD0nbUX7wVx7YM3_t@mail.gmail.com>
-References: <AANLkTimsooARHd16qnKM_J-WX6f-ZSBf5OjZoWiUZiAx@mail.gmail.com>
-	<AANLkTi=7GR3ufV0Bu3Bwrx-JEDbRD0nbUX7wVx7YM3_t@mail.gmail.com>
-Date: Thu, 18 Nov 2010 20:12:12 -0800
-Message-ID: <AANLkTik2uuRFTHgxFTd67cU8+BmUdUyb+_9GiET6oFrw@mail.gmail.com>
-From: Evan Broder <evan@ebroder.net>
-To: The development of GNU GRUB <grub-devel@gnu.org>
+Received: by 10.231.15.70 with HTTP; Fri, 19 Nov 2010 13:13:29 -0800 (PST)
+From: Metatech <metatechbe@gmail.com>
+Date: Fri, 19 Nov 2010 22:13:29 +0100
+Message-ID: <AANLkTingGQGZcjzXf3qZVUwzB=iCUE8q5P87d+2mdcDW@mail.gmail.com>
+To: grub-devel@gnu.org
 Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: RFC: Plan for new "hwmatch" command
+Subject: Re: Key remapping changed between 1.98 and trunk ?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -41,63 +48,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 19 Nov 2010 04:12:15 -0000
+X-List-Received-Date: Fri, 19 Nov 2010 21:14:06 -0000
 
-On Thu, Nov 18, 2010 at 7:52 PM, Brendan Trotter <btrotter@gmail.com> wrote=
-:
-> Hi,
->
-> On Thu, Nov 18, 2010 at 3:28 PM, Evan Broder <evan@ebroder.net> wrote:
->> =A0 Based on some off-list discussion, I'd like to try a different
->> angle for the Lua patches I submitted a week or two ago. For context,
->> Ubuntu is interested in setting gfxpayload=3Dkeep as often as we can in
->> the next release [1]. Since gfxpayload=3Dkeep doesn't work with all
->> hardware/driver combinations, we need a way to selectively turn it on,
->> based on a whitelist or blacklist.
->
-> I'm curious why setting gfxpayload=3Dkeep doesn't work with all
-> hardware/driver combinations; and by extension, also wondering if
-> Ubuntu is relying on extending an already over-complicated generic
-> boot loader (GRUB) to hide symptoms of problems that exist elsewhere
-> (rather than fixing the problem/s that exist elsewhere, and maybe not
-> setting gfxpayload=3Dkeep until those problems are fixed).
->
-> Mostly, I'm wondering where GRUB's responsibilities end and OS
-> responsibilities start, and how this can effect the GRUB developer's
-> ability to maintain GRUB in the upcoming months/years/decades; given
-> that it's easy to add features but almost impossible to remove them.
+On Fri, 12 Nov 2010 18:26:15, metatech wrote :
 
-I can certainly try to give a bit more context on Ubuntu's perspective:
+> set F1=ctrl-x
+> With grub 1.98, this works fine, but with grub trunk, this does not work.
 
-In the last release development cycle, we experimented with setting
-gfxpayoad=3Dkeep. As I recall, we found that some drivers, which are
-able to initialize the hardware when it's in text mode, are unable to
-initialize the hardware when it's in graphics mode. This results in
-the X environment failing to initialize (not sure whether that's
-"crash" or just "invisible" - or some of each). I know there were bugs
-involving the radeon driver (i.e. open-source ATI) [1], the nvidia
-driver (i.e. closed source NVIDIA) [2], and the VMware guest video
-driver [3], and those were just the bugs I was able to track down
-easily [4].
+I narrowed down the revision where the problem was introduced :
+revision 2784 works fine, but revision 2794 does not work (revisions
+in between have compilation errors).
+I computed the diff between both revisions but it's so big that I
+could not figure out why it changed.
 
-We're certainly planning to work to get these drivers improved, but it
-seems unlikely that we can guarantee that gfxpayload=3Dkeep will work
-with every piece of hardware running GRUB and Ubuntu - certainly not
-by April, if ever. However, it's considered a comparatively
-high-priority goal for this release to set gfxpayload=3Dkeep when we're
-confident that the hardware we're running on supports it. Based on the
-impression I've gotten, it's high enough priority that we're willing
-to carry Ubuntu-specific patches to make this happen, but of course
-it's always preferable to build these sorts of things by coordinating
-with upstream.
+Hope this helps.
 
-[1] https://bugs.launchpad.net/bugs/605614
-[2] https://bugs.launchpad.net/bugs/612626
-[3] https://bugs.launchpad.net/bugs/608429
-[4] Yes, the thought has occurred to me that I've just eliminated 2 of
-the 3 primary graphics hardware manufacturers with that sentence,
-although I'm hoping that the damage is more limited than having to
-eliminate entire manufacturers at a time.
-
-- Evan
+metatech
 
