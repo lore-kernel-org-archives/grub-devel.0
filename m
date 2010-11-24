@@ -1,41 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1PL7h2-0008Qt-T4
-	for mharc-grub-devel@gnu.org; Wed, 24 Nov 2010 00:14:56 -0500
-Received: from [140.186.70.92] (port=39455 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1PL7h0-0008Pc-LH
-	for grub-devel@gnu.org; Wed, 24 Nov 2010 00:14:55 -0500
+	id 1PLCQx-0003Pz-3c
+	for mharc-grub-devel@gnu.org; Wed, 24 Nov 2010 05:18:39 -0500
+Received: from [140.186.70.92] (port=52425 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1PLCQm-000144-S5
+	for grub-devel@gnu.org; Wed, 24 Nov 2010 05:18:37 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <l.gnanasekar@gmail.com>) id 1PL7gz-0004sr-Lm
-	for grub-devel@gnu.org; Wed, 24 Nov 2010 00:14:54 -0500
-Received: from mail-ww0-f49.google.com ([74.125.82.49]:63037)
+	(envelope-from <cjwatson@ubuntu.com>) id 1PLCMv-0000Wd-Il
+	for grub-devel@gnu.org; Wed, 24 Nov 2010 05:15:29 -0500
+Received: from smarthost01.mail.zen.net.uk ([212.23.3.140]:56897)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <l.gnanasekar@gmail.com>) id 1PL7gz-0004sQ-Hc
-	for grub-devel@gnu.org; Wed, 24 Nov 2010 00:14:53 -0500
-Received: by wwi17 with SMTP id 17so2094246wwi.30
-	for <grub-devel@gnu.org>; Tue, 23 Nov 2010 21:14:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:mime-version:received:from:date
-	:message-id:subject:to:content-type;
-	bh=WG4xDQ4HsAybLn3NXEAjkvNhWCkdxjbQ3jmO2SqaH3o=;
-	b=HYnUIGv491OJoj+GwgDgkFRs8twHe0ic5DaY0ROmzFb6FKMCyjiOYgDCqF3Cx+iwYL
-	jsCgSwi4rSmhR3Xcjcs3iKpt21PXWp+3pTRo0aZKDq8MZF7V0vztcLHW0C4JB2Ya6T+Y
-	IxBD6KkNLwCZLz7hgBZN8F3QQak8LpmUhT4us=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:from:date:message-id:subject:to:content-type;
-	b=xkAPV+HY7c+UewnhRxEXlNShRw/0a2I6/N5VkTrFObV3LxTPA+OiZZwSymVZ8mcXi5
-	ItPTHuNpR/ZZ6AT6pgtr6bXjfmTIsPpRAEd24vHbHkoJFENjLWlvsi/IcUbJUuWwnAPI
-	bnUFyFm3K6dSRs0Ld54rnTfB6P0lX0YBFeryI=
-Received: by 10.216.191.210 with SMTP id g60mr7637572wen.5.1290575691735; Tue,
-	23 Nov 2010 21:14:51 -0800 (PST)
+	(envelope-from <cjwatson@ubuntu.com>) id 1PLCMv-0000VU-CI
+	for grub-devel@gnu.org; Wed, 24 Nov 2010 05:14:29 -0500
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost01.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1PLCMp-0007Wb-UE
+	for grub-devel@gnu.org; Wed, 24 Nov 2010 10:14:24 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) for grub-devel@gnu.org
+	id 1PLCMg-0002GM-00; Wed, 24 Nov 2010 10:14:14 +0000
+Date: Wed, 24 Nov 2010 10:14:14 +0000
+From: Colin Watson <cjwatson@ubuntu.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Message-ID: <20101124101413.GH21862@riva.ucam.org>
+References: <AANLkTi=dO6dkWZKPKiMw5vkWm1CHB5rEa8LdLncX43Kt@mail.gmail.com>
 MIME-Version: 1.0
-Received: by 10.216.178.78 with HTTP; Tue, 23 Nov 2010 21:14:31 -0800 (PST)
-From: Gnanasekar Loganathan <l.gnanasekar@gmail.com>
-Date: Wed, 24 Nov 2010 10:44:31 +0530
-Message-ID: <AANLkTi=dO6dkWZKPKiMw5vkWm1CHB5rEa8LdLncX43Kt@mail.gmail.com>
-To: grub-devel@gnu.org
-Content-Type: multipart/alternative; boundary=0016e65ae420a978ac0495c591f3
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: grubenv file format
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <AANLkTi=dO6dkWZKPKiMw5vkWm1CHB5rEa8LdLncX43Kt@mail.gmail.com>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost01-IP: [82.69.40.219]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: grubenv file format
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,35 +43,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 24 Nov 2010 05:14:55 -0000
+X-List-Received-Date: Wed, 24 Nov 2010 10:18:37 -0000
 
---0016e65ae420a978ac0495c591f3
-Content-Type: text/plain; charset=UTF-8
+On Wed, Nov 24, 2010 at 10:44:31AM +0530, Gnanasekar Loganathan wrote:
+>    What is the grubenv format?
 
-Hi All,
+Currently, it is a 1024-byte file beginning with "# GRUB Environment
+Block\n".  Entries are written as "NAME=VALUE\n".  The file is
+fixed-size, and free space up to the end of the file is filled with '#'
+characters.
 
-What is the grubenv format?
+However, the format is not documented, and so if you write any code
+outside GRUB to edit these files it is subject to breaking with future
+versions of GRUB.  Use the grub-editenv utility instead.
 
-I'm try to saving an environment variable in file, i'm getting "invalid
-environment variable" or "environment block too small".
+>    I'm try to saving an environment variable in file, i'm getting "invalid
+>    environment variable" or "environment block too small".
+> 
+>    grubenv file contains:
+> 
+>    # GRUB Environment block
+>    ############################# --> continues.....
 
-*grubenv file contains:*
+If that's exactly as written, then the signature is incorrect ("block"
+instead of "Block").
 
-# GRUB Environment block
-############################# --> continues.....
-
-Please advice me...
-
-Thanks,
-Gnana
-
---0016e65ae420a978ac0495c591f3
-Content-Type: text/html; charset=UTF-8
-
-<div dir="ltr">Hi All,<br><br>What is the grubenv format?<br><br>I&#39;m try to saving an environment variable in file, i&#39;m getting &quot;invalid environment variable&quot; or &quot;environment block too small&quot;.<br>
-
-<br><u>grubenv file contains:</u><br><br># GRUB Environment block<br>############################# --&gt; continues.....<br><br>Please advice me...<br><br clear="all">Thanks,<br>Gnana<br><br>
-</div>
-
---0016e65ae420a978ac0495c591f3--
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
