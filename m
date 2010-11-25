@@ -1,45 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1PLQ4j-0002wn-5Z
-	for mharc-grub-devel@gnu.org; Wed, 24 Nov 2010 19:52:37 -0500
-Received: from [140.186.70.92] (port=36419 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1PLQ4g-0002wi-GO
-	for grub-devel@gnu.org; Wed, 24 Nov 2010 19:52:35 -0500
+	id 1PLRyE-0007nZ-OR
+	for mharc-grub-devel@gnu.org; Wed, 24 Nov 2010 21:54:02 -0500
+Received: from [140.186.70.92] (port=47120 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1PLRyB-0007me-8b
+	for grub-devel@gnu.org; Wed, 24 Nov 2010 21:54:01 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <szymon@janc.net.pl>) id 1PLQ4e-0004tR-Oj
-	for grub-devel@gnu.org; Wed, 24 Nov 2010 19:52:34 -0500
-Received: from cox.rootnode.net ([89.248.165.14]:54871)
+	(envelope-from <jordan.uggla@gmail.com>) id 1PLRyA-0004t2-2Y
+	for grub-devel@gnu.org; Wed, 24 Nov 2010 21:53:59 -0500
+Received: from mail-pw0-f41.google.com ([209.85.160.41]:33928)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <szymon@janc.net.pl>) id 1PLQ4e-0004st-HN
-	for grub-devel@gnu.org; Wed, 24 Nov 2010 19:52:32 -0500
-Received: from DSPAM-Daemon (localhost [127.0.0.1])
-	by cox.rootnode.net (Postfix) with SMTP id 6459F801522F
-	for <grub-devel@gnu.org>; Wed, 24 Nov 2010 22:19:07 +0100 (CET)
-Received: from athlon.localnet (unknown [89.78.63.27])
-	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
-	(No client certificate requested)
-	by cox.rootnode.net (Postfix) with ESMTPSA id 0E42E801522D
-	for <grub-devel@gnu.org>; Wed, 24 Nov 2010 22:19:07 +0100 (CET)
-X-SenderID: Sendmail Sender-ID Filter v1.0.0 cox.rootnode.net 0E42E801522D
-Authentication-Results: cox.rootnode.net;
-	sender-id=none header.from=szymon@janc.net.pl; auth=pass (PLAIN);
-	spf=none smtp.mfrom=szymon@janc.net.pl
-From: Szymon Janc <szymon@janc.net.pl>
-To: grub-devel@gnu.org
-Date: Wed, 24 Nov 2010 22:19:07 +0100
-User-Agent: KMail/1.13.5 (Linux/2.6.32-5-686; KDE/4.5.3; i686; ; )
+	(envelope-from <jordan.uggla@gmail.com>) id 1PLRy9-0004sw-TT
+	for grub-devel@gnu.org; Wed, 24 Nov 2010 21:53:58 -0500
+Received: by pwi6 with SMTP id 6so825089pwi.0
+	for <grub-devel@gnu.org>; Wed, 24 Nov 2010 18:53:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:content-type; bh=zHOEDffpO9sOlNd0P64yW2QQCR6RMGHMnPEQZVe95VA=;
+	b=DjEbBePsPNrVzWMq6PRs3PI2l+XC3ExzrfMz7c079DnsImRA+T2ek23TUNC//SqEJu
+	PVV+YiyfySC44NjYo98O69rILNylS1dauT54BjiguIWSQ5UdhuY8tJJWTFacdmKG0ITL
+	cJcV0AD1nUP759dKCIewCa1zvw86ag1HjK+jE=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type;
+	b=KwUKBVFr8fJANLSyWti91n+Y2/80b60Z4aNXQ6IhwKDCK1gTAdrL3H1tmEDKncJeje
+	2ulnbPJaNbsO0och6c2cTy5qEATLYcC4gtRe5T+6p/X6kKe7tOhVz8ih0qnZHzBAjLdx
+	SsROqXNytR+dTf2FD8A1wkodIN2WPsr8uErS4=
+Received: by 10.142.132.6 with SMTP id f6mr150412wfd.63.1290653636087;
+	Wed, 24 Nov 2010 18:53:56 -0800 (PST)
+Received: from [192.168.1.2] ([216.57.70.194])
+	by mx.google.com with ESMTPS id q13sm273736wfc.17.2010.11.24.18.53.54
+	(version=SSLv3 cipher=RC4-MD5); Wed, 24 Nov 2010 18:53:55 -0800 (PST)
+Message-ID: <4CEDCFCB.3090003@gmail.com>
+Date: Wed, 24 Nov 2010 18:54:03 -0800
+From: Jordan Uggla <jordan.uggla@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
+	rv:1.9.2.12) Gecko/20101027 Thunderbird/3.1.6
 MIME-Version: 1.0
-Content-Type: Multipart/Mixed;
-  boundary="Boundary-00=_LFY7MnP0PGGk0yn"
-Message-Id: <201011242219.07731.szymon@janc.net.pl>
-X-Greylist: Sender succeeded SMTP AUTH, not delayed by milter-greylist-4.3.7
-	(cox.rootnode.net [0.0.0.0]); Wed, 24 Nov 2010 22:19:07 +0100 (CET)
-X-DSPAM-Result: Innocent
-X-DSPAM-Processed: Wed Nov 24 22:19:07 2010
-X-DSPAM-Confidence: 0.9899
-X-DSPAM-Probability: 0.0000
-X-DSPAM-Signature: 4ced814b183431804284693
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: suppressed compilation warnings when using gnulib
+To: The development of GNU GRUB <grub-devel@gnu.org>
+References: <20101124172029.GN21862@riva.ucam.org>
+In-Reply-To: <20101124172029.GN21862@riva.ucam.org>
+Content-Type: multipart/mixed; boundary="------------090303080406060306020508"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] Use submenus for 10_linux
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,126 +55,122 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 25 Nov 2010 00:52:35 -0000
+X-List-Received-Date: Thu, 25 Nov 2010 02:54:01 -0000
 
---Boundary-00=_LFY7MnP0PGGk0yn
-Content-Type: text/plain;
-  charset="us-ascii"
+This is a multi-part message in MIME format.
+--------------090303080406060306020508
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
 
-Hi all,
+On 11/24/2010 09:21 AM, Colin Watson wrote:
+> What do people think of this?  It's a remarkably small change now that
+> Vladimir's implemented submenus, and I've had a number of requests for
+> it.
 
-I've noticed that compilation warnings for regexp.c and wildcard.c are 
-suppressed by CFLAGS_GNULIB. Removing it expose ftbs caused by both missing 
-defines for gnulib and compilation warnings (see attached patch). I'm not sure 
-how we should handle missing defines but I think that we should not suppresed 
-warnings like it is done now.
+<snip>
 
-Currently only regexp uses gnulib so this problem is not so important, but in 
-future more modules might start using it and this should be handled somewhat 
-better.  Yet, I'm not sure how.. maybe a wrapper header or CFLAGS_GNULIB_USER 
-in conf/Makefile.common?
+> 	* util/grub.d/10_linux.in: Put second and subsequent menu entries in
+> 	a submenu.
+
+<snip>
+
+> +    echo "submenu \"Previous Linux versions\" {"
+
+Since most users don't need to know what kernel version is being used by 
+default, I think we should simplify the title of the default menu entry 
+(by removing the "with Linux ...") and have a submenu labeled "Advanced 
+options for $OS". This submenu would include all kernel entries, 
+including the first entry (which would also be booted if you just 
+selected the main entry instead of going to the submenu). So the submenu 
+would look exactly like the main menu currently does, except only 
+listing kernel entries for one OS.
+
+I've attached a proof of concept patch which does this.
 
 -- 
-Szymon K. Janc
-szymon@janc.net.pl // GG: 1383435
+Jordan Uggla (Jordan_U on irc.freenode.net)
 
---Boundary-00=_LFY7MnP0PGGk0yn
+--------------090303080406060306020508
 Content-Type: text/x-patch;
-  charset="UTF-8";
-  name="warning.patch"
+ name="submenu.patch"
 Content-Transfer-Encoding: 7bit
 Content-Disposition: attachment;
-	filename="warning.patch"
+ filename="submenu.patch"
 
-=== modified file 'grub-core/Makefile.core.def'
---- grub-core/Makefile.core.def	2010-11-14 22:36:20 +0000
-+++ grub-core/Makefile.core.def	2010-11-23 22:05:06 +0000
-@@ -429,7 +429,7 @@
-   common = commands/regexp.c;
-   common = commands/wildcard.c;
-   ldadd = libgnulib.a;
--  cflags = '$(CFLAGS_POSIX) $(CFLAGS_GNULIB)';
-+  cflags = '$(CFLAGS_POSIX)';
-   cppflags = '$(CPPFLAGS_POSIX) $(CPPFLAGS_GNULIB)';
- };
- 
-
-=== modified file 'grub-core/commands/regexp.c'
---- grub-core/commands/regexp.c	2010-09-14 21:06:01 +0000
-+++ grub-core/commands/regexp.c	2010-11-24 16:26:24 +0000
-@@ -25,6 +25,15 @@
- #include <grub/extcmd.h>
- #include <grub/i18n.h>
- #include <grub/script_sh.h>
-+
-+#ifndef __STRICT_ANSI__
-+#define __STRICT_ANSI__ 0
-+#endif
-+
-+#ifndef __STDC_VERSION__
-+#define __STDC_VERSION__ 0
-+#endif
-+
- #include <regex.h>
- 
- static const struct grub_arg_option options[] =
-@@ -87,7 +96,6 @@
- static grub_err_t
- grub_cmd_regexp (grub_extcmd_context_t ctxt, int argc, char **args)
+=== modified file 'util/grub.d/10_linux.in'
+--- util/grub.d/10_linux.in	2010-11-01 11:49:40 +0000
++++ util/grub.d/10_linux.in	2010-11-25 01:03:00 +0000
+@@ -55,15 +55,25 @@
  {
--  int argn = 0;
-   regex_t regex;
-   int ret;
-   grub_size_t s;
-
-=== modified file 'grub-core/commands/wildcard.c'
---- grub-core/commands/wildcard.c	2010-09-12 18:15:30 +0000
-+++ grub-core/commands/wildcard.c	2010-11-24 16:27:46 +0000
-@@ -24,6 +24,14 @@
- #include <grub/device.h>
- #include <grub/script_sh.h>
- 
-+#ifndef __STRICT_ANSI__
-+#define __STRICT_ANSI__ 0
-+#endif
+   os="$1"
+   version="$2"
+-  recovery="$3"
++  type="$3"
+   args="$4"
+-  if ${recovery} ; then
+-    title="$(gettext_quoted "%s, with Linux %s (recovery mode)")"
 +
-+#ifndef __STDC_VERSION__
-+#define __STDC_VERSION__ 0
-+#endif
++  case $type in
++  simple)
++    title="$(gettext_quoted "%s")" ;;
++  recovery)
++    title="$(gettext_quoted "%s, with Linux %s (recovery mode)")" ;;
++  *)
++    title="$(gettext_quoted "%s, with Linux %s")" ;;
++  esac
 +
- #include <regex.h>
++  if [ x$type = xsimple ]; then
++    printf "menuentry '${title}' ${CLASS} {\n" "${os}"
+   else
+-    title="$(gettext_quoted "%s, with Linux %s")"
++    printf "menuentry '${title}' ${CLASS} {\n" "${os}" "${version}"
+   fi
+-  printf "menuentry '${title}' ${CLASS} {\n" "${os}" "${version}"
+-  if ! ${recovery} ; then
++
++  if [ x$type != xrecovery ] ; then
+       save_default_entry | sed -e "s/^/\t/"
+   fi
  
- static inline int isregexop (char ch);
-@@ -266,7 +274,6 @@
- 	     const regex_t *regexp)
- {
-   int i;
--  int error;
-   char **files;
-   unsigned nfile;
-   char *dir;
-@@ -276,7 +283,7 @@
-   grub_device_t dev;
+@@ -114,6 +124,8 @@
+       done`
+ prepare_boot_cache=
  
-   auto int match (const char *name, const struct grub_dirhook_info *info);
--  int match (const char *name, const struct grub_dirhook_info *info)
-+  int match (const char *name, const struct grub_dirhook_info *info __attribute__ ((unused)))
-   {
-     char **t;
-     char *buffer;
-@@ -440,8 +447,6 @@
++is_first_entry=true
++
+ while [ "x$list" != "x" ] ; do
+   linux=`version_find_latest $list`
+   echo "Found linux image: $linux" >&2
+@@ -151,12 +163,26 @@
+     linux_root_device_thisversion=${GRUB_DEVICE}
+   fi
  
- 	  else if (*start == '/') /* no device part */
- 	    {
--	      char **r;
--	      unsigned n;
- 	      char *root;
- 	      char *prefix;
+-  linux_entry "${OS}" "${version}" false \
++  if [ x$is_first_entry = xtrue ]; then
++    linux_entry "${OS}" "${version}" simple \
++    "${GRUB_CMDLINE_LINUX} ${GRUB_CMDLINE_LINUX_DEFAULT}"
++
++    cat << EOF
++submenu '$(gettext_quoted "Advanced options for ${OS}")' {
++EOF
++  fi
++
++  linux_entry "${OS}" "${version}" advanced \
+       "${GRUB_CMDLINE_LINUX} ${GRUB_CMDLINE_LINUX_DEFAULT}"
+   if [ "x${GRUB_DISABLE_RECOVERY}" != "xtrue" ]; then
+-    linux_entry "${OS}" "${version}" true \
++    linux_entry "${OS}" "${version}" recovery \
+ 	"single ${GRUB_CMDLINE_LINUX}"
+   fi
  
+   list=`echo $list | tr ' ' '\n' | grep -vx $linux | tr '\n' ' '`
++  is_first_entry=false
+ done
++
++if [ x$is_first_entry != xtrue ]; then #At least 1 kernel found, submenu started
++  echo '}'
++fi
 
 
---Boundary-00=_LFY7MnP0PGGk0yn--
-
-
+--------------090303080406060306020508--
 
