@@ -1,45 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1PLTrz-0003yc-8V
-	for mharc-grub-devel@gnu.org; Wed, 24 Nov 2010 23:55:43 -0500
-Received: from [140.186.70.92] (port=44267 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1PLTrw-0003yP-So
-	for grub-devel@gnu.org; Wed, 24 Nov 2010 23:55:41 -0500
+	id 1PLZ2K-0001wN-4r
+	for mharc-grub-devel@gnu.org; Thu, 25 Nov 2010 05:26:44 -0500
+Received: from [140.186.70.92] (port=57200 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1PLZ2H-0001vI-8A
+	for grub-devel@gnu.org; Thu, 25 Nov 2010 05:26:42 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <l.gnanasekar@gmail.com>) id 1PLTrv-0004kW-Gv
-	for grub-devel@gnu.org; Wed, 24 Nov 2010 23:55:40 -0500
-Received: from mail-wy0-f169.google.com ([74.125.82.169]:56091)
+	(envelope-from <john.sheu@gmail.com>) id 1PLZ2G-0006Ik-Ap
+	for grub-devel@gnu.org; Thu, 25 Nov 2010 05:26:41 -0500
+Received: from mail-fx0-f41.google.com ([209.85.161.41]:61841)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <l.gnanasekar@gmail.com>) id 1PLTrv-0004kI-CZ
-	for grub-devel@gnu.org; Wed, 24 Nov 2010 23:55:39 -0500
-Received: by wyb42 with SMTP id 42so2987833wyb.0
-	for <grub-devel@gnu.org>; Wed, 24 Nov 2010 20:55:38 -0800 (PST)
+	(envelope-from <john.sheu@gmail.com>) id 1PLZ2G-0006FU-0E
+	for grub-devel@gnu.org; Thu, 25 Nov 2010 05:26:40 -0500
+Received: by fxm20 with SMTP id 20so3668145fxm.0
+	for <grub-devel@gnu.org>; Thu, 25 Nov 2010 02:26:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:mime-version:received:in-reply-to
-	:references:from:date:message-id:subject:to:content-type;
-	bh=pu5UXOSFEIs57OVM8zIzonKTzIf38QLCxqcBgkppUc8=;
-	b=RlVGbEC70eSHswesG1DrTqM8drRUQS/EdLwgKxQCs5dAMRwaznh5PGPps3KzqUm6IZ
-	hUTDSwZBJFZk5ebFuj42D/mVQGrcYbivkQvsFZRZxzRTUcY6NAcEB63NHgST17mvuko8
-	OkcpzDv3I9wDlO9lBqmUV4t2O6WHX+vLiFIkc=
+	h=domainkey-signature:mime-version:received:received:date:message-id
+	:subject:from:to:content-type;
+	bh=wDxBQLXqYk/IEr5nfcigIwpyfbF4512hep/o7/EkaPA=;
+	b=ovBTx3tHczHZvhaZ+SpArT+IQEm+aCzWjktNMLg22mlpWpN0FieKpoanpSKiHYskJj
+	Zoz6ESn1oS4zH8l5D7Cvjv8JjhnF5CXaXz9HvNW04j2l+Taa5KsGcCiE+CkyqMntCWjt
+	WmWQFwFCpw54tAfYkGARIoa4IISmzGPWj5tdQ=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
-	:content-type;
-	b=etM3ptEwl2o9zowHhzBUOSPezswWH3eQGfhYw+ThOTEoRtVQ0eiGip9AvCurCV6z07
-	xUmfwXPQHilzqqw9WooLOfqkQOVdKzaA6qB+f6IcGPTOG2AmY77PMr+zdjwv1ZzVYE2b
-	VG5+aAgjG6JVoviiqEyS/G7FAxwQvUXu/GC74=
-Received: by 10.216.179.81 with SMTP id g59mr3456087wem.35.1290660938226; Wed,
-	24 Nov 2010 20:55:38 -0800 (PST)
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	b=szfafdhyGwNP5u1zAyzaRvCG9PTim/Q+Y3iXd0NARnMeDSG+b0cwua9LYHnSiI3b7U
+	7NiYxK7QjYJ6NAcRly71dcn3LQJBkhMiQlp5ylVU7rBpxLKQB7Ero7maX6DFCHS7Nia1
+	/mmVH0xEHGCSmrDGa1LN6WR0Ue7xXD0KgsynU=
 MIME-Version: 1.0
-Received: by 10.216.178.78 with HTTP; Wed, 24 Nov 2010 20:55:17 -0800 (PST)
-In-Reply-To: <20101124101413.GH21862@riva.ucam.org>
-References: <AANLkTi=dO6dkWZKPKiMw5vkWm1CHB5rEa8LdLncX43Kt@mail.gmail.com>
-	<20101124101413.GH21862@riva.ucam.org>
-From: Gnanasekar Loganathan <l.gnanasekar@gmail.com>
-Date: Thu, 25 Nov 2010 10:25:17 +0530
-Message-ID: <AANLkTi=7vK=fY1DCs6up_Eg8KxTK4O-HVxZ1ffvDKXU6@mail.gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=0016364162a9bf9b2a0495d96ab5
+Received: by 10.223.73.207 with SMTP id r15mr494863faj.141.1290680798296; Thu,
+	25 Nov 2010 02:26:38 -0800 (PST)
+Received: by 10.223.1.80 with HTTP; Thu, 25 Nov 2010 02:26:38 -0800 (PST)
+Date: Thu, 25 Nov 2010 02:26:38 -0800
+Message-ID: <AANLkTinhWh4FQ7q=Vkym_fd9aucXLMhgzgFuw23Z9o59@mail.gmail.com>
+From: John Sheu <john.sheu@gmail.com>
+To: grub-devel@gnu.org
+Content-Type: multipart/alternative; boundary=20cf3054a4cd8041480495de0ab1
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: grubenv file format
+Subject: Software RAID and Fakeraid
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,103 +48,81 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 25 Nov 2010 04:55:41 -0000
+X-List-Received-Date: Thu, 25 Nov 2010 10:26:42 -0000
 
---0016364162a9bf9b2a0495d96ab5
-Content-Type: text/plain; charset=UTF-8
+--20cf3054a4cd8041480495de0ab1
+Content-Type: text/plain; charset=ISO-8859-1
 
-Thanks again Colin!
+What's the preferred way to differentiate BIOS fakeraid from regular
+software mdraid?
 
--Gnana
+I ask this as I'm booting with GRUB2 off a system that has one of those
+Intel fakeraid chipsets.  As of a few months ago, the mdadm package has
+supported these fakeraid setups, so the RAID array comes up as a /dev/md###
+device.  This is unfortunate, as GRUB2 assumes that any device of the type
+/dev/md### must be a pure software RAID device, and in
+util/grub-setup.c:939, tries to install itself to the RAID members
+individually:
 
+if (0 && dest_dev[0] == 'm' && dest_dev[1] == 'd'
+    && ((dest_dev[2] >= '0' && dest_dev[2] <= '9') || dest_dev[2] == '/'))
+  {
+    char **devicelist;
+    int i;
 
-On Wed, Nov 24, 2010 at 3:44 PM, Colin Watson <cjwatson@ubuntu.com> wrote:
+    devicelist = grub_util_raid_getmembers (dest_dev);
 
-> On Wed, Nov 24, 2010 at 10:44:31AM +0530, Gnanasekar Loganathan wrote:
-> >    What is the grubenv format?
->
-> Currently, it is a 1024-byte file beginning with "# GRUB Environment
-> Block\n".  Entries are written as "NAME=VALUE\n".  The file is
-> fixed-size, and free space up to the end of the file is filled with '#'
-> characters.
->
-> However, the format is not documented, and so if you write any code
-> outside GRUB to edit these files it is subject to breaking with future
-> versions of GRUB.  Use the grub-editenv utility instead.
->
-> >    I'm try to saving an environment variable in file, i'm getting
-> "invalid
-> >    environment variable" or "environment block too small".
-> >
-> >    grubenv file contains:
-> >
-> >    # GRUB Environment block
-> >    ############################# --> continues.....
->
-> If that's exactly as written, then the signature is incorrect ("block"
-> instead of "Block").
->
-> --
-> Colin Watson                                       [cjwatson@ubuntu.com]
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+    for (i = 0; devicelist[i]; i++)
+      {
+        setup (arguments.dir ? : DEFAULT_DIRECTORY,
+               arguments.boot_file ? : DEFAULT_BOOT_FILE,
+               arguments.core_file ? : DEFAULT_CORE_FILE,
+               root_dev, grub_util_get_grub_dev (devicelist[i]), 1,
+               arguments.force, arguments.fs_probe);
+      }
+  }
 
---0016364162a9bf9b2a0495d96ab5
-Content-Type: text/html; charset=UTF-8
+For a fakeraid setup, however, the BIOS presents the entire device as
+"regular" int13 device, so GRUB2 really should be installing it to the
+entire /dev/md### device, not the individual members.
+
+So what's the preferred way to differentiate BIOS fakeraid?  Is there some
+ioctl that would make this easier than having to parse /proc/mdstat?
+
+Thanks,
+-John Sheu
+
+--20cf3054a4cd8041480495de0ab1
+Content-Type: text/html; charset=ISO-8859-1
 Content-Transfer-Encoding: quoted-printable
 
-<div dir=3D"ltr">Thanks again Colin!<br><br clear=3D"all">
--Gnana<br><br><br><div class=3D"gmail_quote">On Wed, Nov 24, 2010 at 3:44 P=
-M, Colin Watson <span dir=3D"ltr">&lt;<a href=3D"mailto:cjwatson@ubuntu.com=
-">cjwatson@ubuntu.com</a>&gt;</span> wrote:<br><blockquote class=3D"gmail_q=
-uote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1e=
-x;">
+What&#39;s the preferred way to differentiate BIOS fakeraid from regular so=
+ftware mdraid?<br><br>I ask this as I&#39;m booting with GRUB2 off a system=
+ that has one of those Intel fakeraid chipsets.=A0 As of a few months ago, =
+the mdadm package has supported these fakeraid setups, so the RAID array co=
+mes up as a /dev/md### device.=A0 This is unfortunate, as GRUB2 assumes tha=
+t any device of the type /dev/md### must be a pure software RAID device, an=
+d in util/grub-setup.c:939, tries to install itself to the RAID members ind=
+ividually:<br>
+<br>if (0 &amp;&amp; dest_dev[0] =3D=3D &#39;m&#39; &amp;&amp; dest_dev[1] =
+=3D=3D &#39;d&#39;<br>=A0=A0=A0 &amp;&amp; ((dest_dev[2] &gt;=3D &#39;0&#39=
+; &amp;&amp; dest_dev[2] &lt;=3D &#39;9&#39;) || dest_dev[2] =3D=3D &#39;/&=
+#39;))<br>=A0 {<br>=A0=A0=A0 char **devicelist;<br>
+=A0=A0=A0 int i;<br><br>=A0=A0=A0 devicelist =3D grub_util_raid_getmembers =
+(dest_dev);<br><br>=A0=A0=A0 for (i =3D 0; devicelist[i]; i++)<br>=A0=A0=A0=
+=A0=A0 {<br>=A0=A0=A0=A0=A0=A0=A0 setup (arguments.dir ? : DEFAULT_DIRECTOR=
+Y,<br>=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 arguments.boot_file ? : DE=
+FAULT_BOOT_FILE,<br>
+=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 arguments.core_file ? : DEFAULT_=
+CORE_FILE,<br>=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 root_dev, grub_uti=
+l_get_grub_dev (devicelist[i]), 1,<br>=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=
+=A0=A0 arguments.force, arguments.fs_probe);<br>=A0=A0=A0=A0=A0 }<br>=A0 }<=
+br><br>For a fakeraid setup, however, the BIOS presents the entire device a=
+s &quot;regular&quot; int13 device, so GRUB2 really should be installing it=
+ to the entire /dev/md### device, not the individual members.<br>
+<br>So what&#39;s the preferred way to differentiate BIOS fakeraid?=A0 Is t=
+here some ioctl that would make this easier than having to parse /proc/mdst=
+at?<br><br>Thanks,<br>-John Sheu<br>
 
-<div class=3D"im">On Wed, Nov 24, 2010 at 10:44:31AM +0530, Gnanasekar Loga=
-nathan wrote:<br>
-&gt; =C2=A0 =C2=A0What is the grubenv format?<br>
-<br>
-</div>Currently, it is a 1024-byte file beginning with &quot;# GRUB Environ=
-ment<br>
-Block\n&quot;. =C2=A0Entries are written as &quot;NAME=3DVALUE\n&quot;. =C2=
-=A0The file is<br>
-fixed-size, and free space up to the end of the file is filled with &#39;#&=
-#39;<br>
-characters.<br>
-<br>
-However, the format is not documented, and so if you write any code<br>
-outside GRUB to edit these files it is subject to breaking with future<br>
-versions of GRUB. =C2=A0Use the grub-editenv utility instead.<br>
-<div class=3D"im"><br>
-&gt; =C2=A0 =C2=A0I&#39;m try to saving an environment variable in file, i&=
-#39;m getting &quot;invalid<br>
-&gt; =C2=A0 =C2=A0environment variable&quot; or &quot;environment block too=
- small&quot;.<br>
-&gt;<br>
-&gt; =C2=A0 =C2=A0grubenv file contains:<br>
-&gt;<br>
-&gt; =C2=A0 =C2=A0# GRUB Environment block<br>
-&gt; =C2=A0 =C2=A0############################# --&gt; continues.....<br>
-<br>
-</div>If that&#39;s exactly as written, then the signature is incorrect (&q=
-uot;block&quot;<br>
-instead of &quot;Block&quot;).<br>
-<font color=3D"#888888"><br>
---<br>
-Colin Watson =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
- =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 [<a =
-href=3D"mailto:cjwatson@ubuntu.com">cjwatson@ubuntu.com</a>]<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
-<a href=3D"http://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bla=
-nk">http://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
-</font></blockquote></div><br></div>
-
---0016364162a9bf9b2a0495d96ab5--
+--20cf3054a4cd8041480495de0ab1--
 
