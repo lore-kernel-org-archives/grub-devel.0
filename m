@@ -1,48 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1PLRyE-0007nZ-OR
-	for mharc-grub-devel@gnu.org; Wed, 24 Nov 2010 21:54:02 -0500
-Received: from [140.186.70.92] (port=47120 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1PLRyB-0007me-8b
-	for grub-devel@gnu.org; Wed, 24 Nov 2010 21:54:01 -0500
+	id 1PLTrz-0003yc-8V
+	for mharc-grub-devel@gnu.org; Wed, 24 Nov 2010 23:55:43 -0500
+Received: from [140.186.70.92] (port=44267 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1PLTrw-0003yP-So
+	for grub-devel@gnu.org; Wed, 24 Nov 2010 23:55:41 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jordan.uggla@gmail.com>) id 1PLRyA-0004t2-2Y
-	for grub-devel@gnu.org; Wed, 24 Nov 2010 21:53:59 -0500
-Received: from mail-pw0-f41.google.com ([209.85.160.41]:33928)
+	(envelope-from <l.gnanasekar@gmail.com>) id 1PLTrv-0004kW-Gv
+	for grub-devel@gnu.org; Wed, 24 Nov 2010 23:55:40 -0500
+Received: from mail-wy0-f169.google.com ([74.125.82.169]:56091)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jordan.uggla@gmail.com>) id 1PLRy9-0004sw-TT
-	for grub-devel@gnu.org; Wed, 24 Nov 2010 21:53:58 -0500
-Received: by pwi6 with SMTP id 6so825089pwi.0
-	for <grub-devel@gnu.org>; Wed, 24 Nov 2010 18:53:57 -0800 (PST)
+	(envelope-from <l.gnanasekar@gmail.com>) id 1PLTrv-0004kI-CZ
+	for grub-devel@gnu.org; Wed, 24 Nov 2010 23:55:39 -0500
+Received: by wyb42 with SMTP id 42so2987833wyb.0
+	for <grub-devel@gnu.org>; Wed, 24 Nov 2010 20:55:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type; bh=zHOEDffpO9sOlNd0P64yW2QQCR6RMGHMnPEQZVe95VA=;
-	b=DjEbBePsPNrVzWMq6PRs3PI2l+XC3ExzrfMz7c079DnsImRA+T2ek23TUNC//SqEJu
-	PVV+YiyfySC44NjYo98O69rILNylS1dauT54BjiguIWSQ5UdhuY8tJJWTFacdmKG0ITL
-	cJcV0AD1nUP759dKCIewCa1zvw86ag1HjK+jE=
+	h=domainkey-signature:received:mime-version:received:in-reply-to
+	:references:from:date:message-id:subject:to:content-type;
+	bh=pu5UXOSFEIs57OVM8zIzonKTzIf38QLCxqcBgkppUc8=;
+	b=RlVGbEC70eSHswesG1DrTqM8drRUQS/EdLwgKxQCs5dAMRwaznh5PGPps3KzqUm6IZ
+	hUTDSwZBJFZk5ebFuj42D/mVQGrcYbivkQvsFZRZxzRTUcY6NAcEB63NHgST17mvuko8
+	OkcpzDv3I9wDlO9lBqmUV4t2O6WHX+vLiFIkc=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	b=KwUKBVFr8fJANLSyWti91n+Y2/80b60Z4aNXQ6IhwKDCK1gTAdrL3H1tmEDKncJeje
-	2ulnbPJaNbsO0och6c2cTy5qEATLYcC4gtRe5T+6p/X6kKe7tOhVz8ih0qnZHzBAjLdx
-	SsROqXNytR+dTf2FD8A1wkodIN2WPsr8uErS4=
-Received: by 10.142.132.6 with SMTP id f6mr150412wfd.63.1290653636087;
-	Wed, 24 Nov 2010 18:53:56 -0800 (PST)
-Received: from [192.168.1.2] ([216.57.70.194])
-	by mx.google.com with ESMTPS id q13sm273736wfc.17.2010.11.24.18.53.54
-	(version=SSLv3 cipher=RC4-MD5); Wed, 24 Nov 2010 18:53:55 -0800 (PST)
-Message-ID: <4CEDCFCB.3090003@gmail.com>
-Date: Wed, 24 Nov 2010 18:54:03 -0800
-From: Jordan Uggla <jordan.uggla@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.2.12) Gecko/20101027 Thunderbird/3.1.6
+	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
+	:content-type;
+	b=etM3ptEwl2o9zowHhzBUOSPezswWH3eQGfhYw+ThOTEoRtVQ0eiGip9AvCurCV6z07
+	xUmfwXPQHilzqqw9WooLOfqkQOVdKzaA6qB+f6IcGPTOG2AmY77PMr+zdjwv1ZzVYE2b
+	VG5+aAgjG6JVoviiqEyS/G7FAxwQvUXu/GC74=
+Received: by 10.216.179.81 with SMTP id g59mr3456087wem.35.1290660938226; Wed,
+	24 Nov 2010 20:55:38 -0800 (PST)
 MIME-Version: 1.0
+Received: by 10.216.178.78 with HTTP; Wed, 24 Nov 2010 20:55:17 -0800 (PST)
+In-Reply-To: <20101124101413.GH21862@riva.ucam.org>
+References: <AANLkTi=dO6dkWZKPKiMw5vkWm1CHB5rEa8LdLncX43Kt@mail.gmail.com>
+	<20101124101413.GH21862@riva.ucam.org>
+From: Gnanasekar Loganathan <l.gnanasekar@gmail.com>
+Date: Thu, 25 Nov 2010 10:25:17 +0530
+Message-ID: <AANLkTi=7vK=fY1DCs6up_Eg8KxTK4O-HVxZ1ffvDKXU6@mail.gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <20101124172029.GN21862@riva.ucam.org>
-In-Reply-To: <20101124172029.GN21862@riva.ucam.org>
-Content-Type: multipart/mixed; boundary="------------090303080406060306020508"
+Content-Type: multipart/alternative; boundary=0016364162a9bf9b2a0495d96ab5
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Use submenus for 10_linux
+Subject: Re: grubenv file format
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,122 +52,103 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 25 Nov 2010 02:54:01 -0000
+X-List-Received-Date: Thu, 25 Nov 2010 04:55:41 -0000
 
-This is a multi-part message in MIME format.
---------------090303080406060306020508
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
+--0016364162a9bf9b2a0495d96ab5
+Content-Type: text/plain; charset=UTF-8
 
-On 11/24/2010 09:21 AM, Colin Watson wrote:
-> What do people think of this?  It's a remarkably small change now that
-> Vladimir's implemented submenus, and I've had a number of requests for
-> it.
+Thanks again Colin!
 
-<snip>
-
-> 	* util/grub.d/10_linux.in: Put second and subsequent menu entries in
-> 	a submenu.
-
-<snip>
-
-> +    echo "submenu \"Previous Linux versions\" {"
-
-Since most users don't need to know what kernel version is being used by 
-default, I think we should simplify the title of the default menu entry 
-(by removing the "with Linux ...") and have a submenu labeled "Advanced 
-options for $OS". This submenu would include all kernel entries, 
-including the first entry (which would also be booted if you just 
-selected the main entry instead of going to the submenu). So the submenu 
-would look exactly like the main menu currently does, except only 
-listing kernel entries for one OS.
-
-I've attached a proof of concept patch which does this.
-
--- 
-Jordan Uggla (Jordan_U on irc.freenode.net)
-
---------------090303080406060306020508
-Content-Type: text/x-patch;
- name="submenu.patch"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment;
- filename="submenu.patch"
-
-=== modified file 'util/grub.d/10_linux.in'
---- util/grub.d/10_linux.in	2010-11-01 11:49:40 +0000
-+++ util/grub.d/10_linux.in	2010-11-25 01:03:00 +0000
-@@ -55,15 +55,25 @@
- {
-   os="$1"
-   version="$2"
--  recovery="$3"
-+  type="$3"
-   args="$4"
--  if ${recovery} ; then
--    title="$(gettext_quoted "%s, with Linux %s (recovery mode)")"
-+
-+  case $type in
-+  simple)
-+    title="$(gettext_quoted "%s")" ;;
-+  recovery)
-+    title="$(gettext_quoted "%s, with Linux %s (recovery mode)")" ;;
-+  *)
-+    title="$(gettext_quoted "%s, with Linux %s")" ;;
-+  esac
-+
-+  if [ x$type = xsimple ]; then
-+    printf "menuentry '${title}' ${CLASS} {\n" "${os}"
-   else
--    title="$(gettext_quoted "%s, with Linux %s")"
-+    printf "menuentry '${title}' ${CLASS} {\n" "${os}" "${version}"
-   fi
--  printf "menuentry '${title}' ${CLASS} {\n" "${os}" "${version}"
--  if ! ${recovery} ; then
-+
-+  if [ x$type != xrecovery ] ; then
-       save_default_entry | sed -e "s/^/\t/"
-   fi
- 
-@@ -114,6 +124,8 @@
-       done`
- prepare_boot_cache=
- 
-+is_first_entry=true
-+
- while [ "x$list" != "x" ] ; do
-   linux=`version_find_latest $list`
-   echo "Found linux image: $linux" >&2
-@@ -151,12 +163,26 @@
-     linux_root_device_thisversion=${GRUB_DEVICE}
-   fi
- 
--  linux_entry "${OS}" "${version}" false \
-+  if [ x$is_first_entry = xtrue ]; then
-+    linux_entry "${OS}" "${version}" simple \
-+    "${GRUB_CMDLINE_LINUX} ${GRUB_CMDLINE_LINUX_DEFAULT}"
-+
-+    cat << EOF
-+submenu '$(gettext_quoted "Advanced options for ${OS}")' {
-+EOF
-+  fi
-+
-+  linux_entry "${OS}" "${version}" advanced \
-       "${GRUB_CMDLINE_LINUX} ${GRUB_CMDLINE_LINUX_DEFAULT}"
-   if [ "x${GRUB_DISABLE_RECOVERY}" != "xtrue" ]; then
--    linux_entry "${OS}" "${version}" true \
-+    linux_entry "${OS}" "${version}" recovery \
- 	"single ${GRUB_CMDLINE_LINUX}"
-   fi
- 
-   list=`echo $list | tr ' ' '\n' | grep -vx $linux | tr '\n' ' '`
-+  is_first_entry=false
- done
-+
-+if [ x$is_first_entry != xtrue ]; then #At least 1 kernel found, submenu started
-+  echo '}'
-+fi
+-Gnana
 
 
---------------090303080406060306020508--
+On Wed, Nov 24, 2010 at 3:44 PM, Colin Watson <cjwatson@ubuntu.com> wrote:
+
+> On Wed, Nov 24, 2010 at 10:44:31AM +0530, Gnanasekar Loganathan wrote:
+> >    What is the grubenv format?
+>
+> Currently, it is a 1024-byte file beginning with "# GRUB Environment
+> Block\n".  Entries are written as "NAME=VALUE\n".  The file is
+> fixed-size, and free space up to the end of the file is filled with '#'
+> characters.
+>
+> However, the format is not documented, and so if you write any code
+> outside GRUB to edit these files it is subject to breaking with future
+> versions of GRUB.  Use the grub-editenv utility instead.
+>
+> >    I'm try to saving an environment variable in file, i'm getting
+> "invalid
+> >    environment variable" or "environment block too small".
+> >
+> >    grubenv file contains:
+> >
+> >    # GRUB Environment block
+> >    ############################# --> continues.....
+>
+> If that's exactly as written, then the signature is incorrect ("block"
+> instead of "Block").
+>
+> --
+> Colin Watson                                       [cjwatson@ubuntu.com]
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
+
+--0016364162a9bf9b2a0495d96ab5
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr">Thanks again Colin!<br><br clear=3D"all">
+-Gnana<br><br><br><div class=3D"gmail_quote">On Wed, Nov 24, 2010 at 3:44 P=
+M, Colin Watson <span dir=3D"ltr">&lt;<a href=3D"mailto:cjwatson@ubuntu.com=
+">cjwatson@ubuntu.com</a>&gt;</span> wrote:<br><blockquote class=3D"gmail_q=
+uote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1e=
+x;">
+
+<div class=3D"im">On Wed, Nov 24, 2010 at 10:44:31AM +0530, Gnanasekar Loga=
+nathan wrote:<br>
+&gt; =C2=A0 =C2=A0What is the grubenv format?<br>
+<br>
+</div>Currently, it is a 1024-byte file beginning with &quot;# GRUB Environ=
+ment<br>
+Block\n&quot;. =C2=A0Entries are written as &quot;NAME=3DVALUE\n&quot;. =C2=
+=A0The file is<br>
+fixed-size, and free space up to the end of the file is filled with &#39;#&=
+#39;<br>
+characters.<br>
+<br>
+However, the format is not documented, and so if you write any code<br>
+outside GRUB to edit these files it is subject to breaking with future<br>
+versions of GRUB. =C2=A0Use the grub-editenv utility instead.<br>
+<div class=3D"im"><br>
+&gt; =C2=A0 =C2=A0I&#39;m try to saving an environment variable in file, i&=
+#39;m getting &quot;invalid<br>
+&gt; =C2=A0 =C2=A0environment variable&quot; or &quot;environment block too=
+ small&quot;.<br>
+&gt;<br>
+&gt; =C2=A0 =C2=A0grubenv file contains:<br>
+&gt;<br>
+&gt; =C2=A0 =C2=A0# GRUB Environment block<br>
+&gt; =C2=A0 =C2=A0############################# --&gt; continues.....<br>
+<br>
+</div>If that&#39;s exactly as written, then the signature is incorrect (&q=
+uot;block&quot;<br>
+instead of &quot;Block&quot;).<br>
+<font color=3D"#888888"><br>
+--<br>
+Colin Watson =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 [<a =
+href=3D"mailto:cjwatson@ubuntu.com">cjwatson@ubuntu.com</a>]<br>
+<br>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
+<a href=3D"http://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bla=
+nk">http://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
+</font></blockquote></div><br></div>
+
+--0016364162a9bf9b2a0495d96ab5--
 
