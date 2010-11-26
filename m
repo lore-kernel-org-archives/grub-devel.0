@@ -1,41 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1PLZ2K-0001wN-4r
-	for mharc-grub-devel@gnu.org; Thu, 25 Nov 2010 05:26:44 -0500
-Received: from [140.186.70.92] (port=57200 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1PLZ2H-0001vI-8A
-	for grub-devel@gnu.org; Thu, 25 Nov 2010 05:26:42 -0500
+	id 1PMiWP-0000rQ-Bw
+	for mharc-grub-devel@gnu.org; Sun, 28 Nov 2010 09:46:33 -0500
+Received: from [140.186.70.92] (port=34293 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1PM4mT-00006E-FN
+	for grub-devel@gnu.org; Fri, 26 Nov 2010 15:20:30 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <john.sheu@gmail.com>) id 1PLZ2G-0006Ik-Ap
-	for grub-devel@gnu.org; Thu, 25 Nov 2010 05:26:41 -0500
-Received: from mail-fx0-f41.google.com ([209.85.161.41]:61841)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <john.sheu@gmail.com>) id 1PLZ2G-0006FU-0E
-	for grub-devel@gnu.org; Thu, 25 Nov 2010 05:26:40 -0500
-Received: by fxm20 with SMTP id 20so3668145fxm.0
-	for <grub-devel@gnu.org>; Thu, 25 Nov 2010 02:26:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:received:date:message-id
-	:subject:from:to:content-type;
-	bh=wDxBQLXqYk/IEr5nfcigIwpyfbF4512hep/o7/EkaPA=;
-	b=ovBTx3tHczHZvhaZ+SpArT+IQEm+aCzWjktNMLg22mlpWpN0FieKpoanpSKiHYskJj
-	Zoz6ESn1oS4zH8l5D7Cvjv8JjhnF5CXaXz9HvNW04j2l+Taa5KsGcCiE+CkyqMntCWjt
-	WmWQFwFCpw54tAfYkGARIoa4IISmzGPWj5tdQ=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:date:message-id:subject:from:to:content-type;
-	b=szfafdhyGwNP5u1zAyzaRvCG9PTim/Q+Y3iXd0NARnMeDSG+b0cwua9LYHnSiI3b7U
-	7NiYxK7QjYJ6NAcRly71dcn3LQJBkhMiQlp5ylVU7rBpxLKQB7Ero7maX6DFCHS7Nia1
-	/mmVH0xEHGCSmrDGa1LN6WR0Ue7xXD0KgsynU=
-MIME-Version: 1.0
-Received: by 10.223.73.207 with SMTP id r15mr494863faj.141.1290680798296; Thu,
-	25 Nov 2010 02:26:38 -0800 (PST)
-Received: by 10.223.1.80 with HTTP; Thu, 25 Nov 2010 02:26:38 -0800 (PST)
-Date: Thu, 25 Nov 2010 02:26:38 -0800
-Message-ID: <AANLkTinhWh4FQ7q=Vkym_fd9aucXLMhgzgFuw23Z9o59@mail.gmail.com>
-From: John Sheu <john.sheu@gmail.com>
+	(envelope-from <imwithid@yahoo.com>) id 1PM4mS-0004tn-9r
+	for grub-devel@gnu.org; Fri, 26 Nov 2010 15:20:29 -0500
+Received: from web114708.mail.gq1.yahoo.com ([98.136.183.135]:35290)
+	by eggs.gnu.org with smtp (Exim 4.71)
+	(envelope-from <imwithid@yahoo.com>) id 1PM4mS-0004tX-0O
+	for grub-devel@gnu.org; Fri, 26 Nov 2010 15:20:28 -0500
+Received: (qmail 28856 invoked by uid 60001); 26 Nov 2010 20:20:26 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s1024;
+	t=1290802825; bh=7oQ8RDxjfNmBUVheCZgKeUt2kg9IrZmPej382yTYzWo=;
+	h=Message-ID:X-YMail-OSG:Received:X-Mailer:Date:From:Subject:To:MIME-Version:Content-Type;
+	b=U+D/w79NSC9aOkvPUvsgrBm1gJZ8KGPr2H/hCITGfWZRKURHxNhAW2iXvcg2V+NRPkVbUM3ohu+nIeFlD3qF5iEJl6zVL2UJfYDX6MI1Bq3zk9gP+s+VByi8DXyi5FYUufI34USS2e8JtScgFggpd9nE9P4dBcUf+R9TcjvzsOs=
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.com;
+	h=Message-ID:X-YMail-OSG:Received:X-Mailer:Date:From:Subject:To:MIME-Version:Content-Type;
+	b=dqrBC492nujQZlzy2zh5YyxaNv2iPiOsYGTmPEI9cpkCLbxfpqDDrGrvrJnk/eISwaXBrvLxsRl/k02q21MfgGvv26O9LffP0jPdrydJdn+iyZeovCFIKdnwXVPCrpm597uktuQyZfTEVyUvXXpZ1huC+axXdlibQC61MbtOdNw=;
+Message-ID: <926068.28819.qm@web114708.mail.gq1.yahoo.com>
+X-YMail-OSG: E.dewyYVM1k4pXgyHE4d47BiUQowGa0TC0Beu5sdwVVYQ.O
+	p6ZR5BUvjHlOPfzVqcmvAow4tcN34jmW.rgGTTz.J.GAWttabO1kCZ_Bh0Oj
+	dQrOJrhlNSN5_b_lPVzcruM4My8XJNOkN8KTVGXlw6zsQMWvHxGdSaNWAvSp
+	2UhZHjdoezkGo1Cbn40r8GodwH0K9dO3C1dYWIG2svUvsxZjf8xxYoEyX3jw
+	4QB0FZ1pJiMPxXb3dR2F5Sirjj74r_CU7mRmhl7BY4IPBp0f11Thu3zjxLqv
+	G2lFU8lEiQOQ2_Q4rqWEyH3XcL2XgKt0BEuhrhH2Or.mWzKpJPR1FPjDFR4V WNmQ7
+Received: from [65.95.141.189] by web114708.mail.gq1.yahoo.com via HTTP;
+	Fri, 26 Nov 2010 12:20:25 PST
+X-Mailer: YahooMailClassic/11.4.9 YahooMailWebService/0.8.107.285259
+Date: Fri, 26 Nov 2010 12:20:25 -0800 (PST)
+From: Dan M <imwithid@yahoo.com>
 To: grub-devel@gnu.org
-Content-Type: multipart/alternative; boundary=20cf3054a4cd8041480495de0ab1
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Software RAID and Fakeraid
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="0-662010570-1290802825=:28819"
+X-detected-operating-system: by eggs.gnu.org: FreeBSD 6.x (1)
+X-Mailman-Approved-At: Sun, 28 Nov 2010 09:46:31 -0500
+Subject: Grub2 Feature Request
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,81 +49,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 25 Nov 2010 10:26:42 -0000
+X-List-Received-Date: Fri, 26 Nov 2010 20:20:30 -0000
 
---20cf3054a4cd8041480495de0ab1
-Content-Type: text/plain; charset=ISO-8859-1
+--0-662010570-1290802825=:28819
+Content-Type: text/plain; charset=us-ascii
 
-What's the preferred way to differentiate BIOS fakeraid from regular
-software mdraid?
+Support for USB devices even though BIOS does not support boot from USB.
+I find that I can boot from most computers but some older (between 2001 and 2006) will not boot via USB external hard drive. I'm wondering if this is a possible hdx vs sdx issue since the error I get is:
+error: no such device xxxxxxx-4xxx-xxxx-xxxx-xxxxxxxxxxxx.
+error: hd1,1 cannot get C/H/S values.
+error: you need to load the kernel first.
 
-I ask this as I'm booting with GRUB2 off a system that has one of those
-Intel fakeraid chipsets.  As of a few months ago, the mdadm package has
-supported these fakeraid setups, so the RAID array comes up as a /dev/md###
-device.  This is unfortunate, as GRUB2 assumes that any device of the type
-/dev/md### must be a pure software RAID device, and in
-util/grub-setup.c:939, tries to install itself to the RAID members
-individually:
+Press any key to continue...
 
-if (0 && dest_dev[0] == 'm' && dest_dev[1] == 'd'
-    && ((dest_dev[2] >= '0' && dest_dev[2] <= '9') || dest_dev[2] == '/'))
-  {
-    char **devicelist;
-    int i;
+Using Ubuntu 10.04.1 x86 Kernel 2.6.32-26 and GNU GRUB 1.98-1ubuntu8
+Regards,Dan.
 
-    devicelist = grub_util_raid_getmembers (dest_dev);
 
-    for (i = 0; devicelist[i]; i++)
-      {
-        setup (arguments.dir ? : DEFAULT_DIRECTORY,
-               arguments.boot_file ? : DEFAULT_BOOT_FILE,
-               arguments.core_file ? : DEFAULT_CORE_FILE,
-               root_dev, grub_util_get_grub_dev (devicelist[i]), 1,
-               arguments.force, arguments.fs_probe);
-      }
-  }
+--0-662010570-1290802825=:28819
+Content-Type: text/html; charset=us-ascii
 
-For a fakeraid setup, however, the BIOS presents the entire device as
-"regular" int13 device, so GRUB2 really should be installing it to the
-entire /dev/md### device, not the individual members.
-
-So what's the preferred way to differentiate BIOS fakeraid?  Is there some
-ioctl that would make this easier than having to parse /proc/mdstat?
-
-Thanks,
--John Sheu
-
---20cf3054a4cd8041480495de0ab1
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-
-What&#39;s the preferred way to differentiate BIOS fakeraid from regular so=
-ftware mdraid?<br><br>I ask this as I&#39;m booting with GRUB2 off a system=
- that has one of those Intel fakeraid chipsets.=A0 As of a few months ago, =
-the mdadm package has supported these fakeraid setups, so the RAID array co=
-mes up as a /dev/md### device.=A0 This is unfortunate, as GRUB2 assumes tha=
-t any device of the type /dev/md### must be a pure software RAID device, an=
-d in util/grub-setup.c:939, tries to install itself to the RAID members ind=
-ividually:<br>
-<br>if (0 &amp;&amp; dest_dev[0] =3D=3D &#39;m&#39; &amp;&amp; dest_dev[1] =
-=3D=3D &#39;d&#39;<br>=A0=A0=A0 &amp;&amp; ((dest_dev[2] &gt;=3D &#39;0&#39=
-; &amp;&amp; dest_dev[2] &lt;=3D &#39;9&#39;) || dest_dev[2] =3D=3D &#39;/&=
-#39;))<br>=A0 {<br>=A0=A0=A0 char **devicelist;<br>
-=A0=A0=A0 int i;<br><br>=A0=A0=A0 devicelist =3D grub_util_raid_getmembers =
-(dest_dev);<br><br>=A0=A0=A0 for (i =3D 0; devicelist[i]; i++)<br>=A0=A0=A0=
-=A0=A0 {<br>=A0=A0=A0=A0=A0=A0=A0 setup (arguments.dir ? : DEFAULT_DIRECTOR=
-Y,<br>=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 arguments.boot_file ? : DE=
-FAULT_BOOT_FILE,<br>
-=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 arguments.core_file ? : DEFAULT_=
-CORE_FILE,<br>=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 root_dev, grub_uti=
-l_get_grub_dev (devicelist[i]), 1,<br>=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=
-=A0=A0 arguments.force, arguments.fs_probe);<br>=A0=A0=A0=A0=A0 }<br>=A0 }<=
-br><br>For a fakeraid setup, however, the BIOS presents the entire device a=
-s &quot;regular&quot; int13 device, so GRUB2 really should be installing it=
- to the entire /dev/md### device, not the individual members.<br>
-<br>So what&#39;s the preferred way to differentiate BIOS fakeraid?=A0 Is t=
-here some ioctl that would make this easier than having to parse /proc/mdst=
-at?<br><br>Thanks,<br>-John Sheu<br>
-
---20cf3054a4cd8041480495de0ab1--
+<table cellspacing="0" cellpadding="0" border="0" ><tr><td valign="top" style="font: inherit;"><p>Support for USB devices even though BIOS does not support boot from USB.</p><p><br></p><p>I find that I can boot from most computers but some older (between 2001 and 2006) will not boot via USB external hard drive. I'm wondering if this is a possible hdx vs sdx issue since the error I get is:</p><p><br></p><p>error: no such device xxxxxxx-4xxx-xxxx-xxxx-xxxxxxxxxxxx.<br>error: hd1,1 cannot get C/H/S values.<br>error: you need to load the kernel first.<br><br>Press any key to continue...<br></p><p><br></p><p>Using Ubuntu 10.04.1 x86 Kernel 2.6.32-26 and GNU GRUB 1.98-1ubuntu8</p><p><br></p><p>Regards,</p><p>Dan.</p></td></tr></table><br>
+--0-662010570-1290802825=:28819--
 
