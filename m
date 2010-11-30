@@ -1,44 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1PNdlK-0008Fh-Te
-	for mharc-grub-devel@gnu.org; Tue, 30 Nov 2010 22:53:47 -0500
-Received: from [140.186.70.92] (port=45354 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1PNdky-0007Hu-SM
-	for grub-devel@gnu.org; Tue, 30 Nov 2010 22:53:44 -0500
+	id 1PNef7-0005nP-E1
+	for mharc-grub-devel@gnu.org; Tue, 30 Nov 2010 23:51:25 -0500
+Received: from [140.186.70.92] (port=43913 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1PNeei-0006c4-Gl
+	for grub-devel@gnu.org; Tue, 30 Nov 2010 23:51:23 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <psusi@cfl.rr.com>) id 1PNWHL-0003Zi-SG
-	for grub-devel@gnu.org; Tue, 30 Nov 2010 14:54:21 -0500
-Received: from cdptpa-omtalb.mail.rr.com ([75.180.132.121]:54964)
+	(envelope-from <gcbgd-grub-devel@m.gmane.org>) id 1PNQRF-00042D-Lh
+	for grub-devel@gnu.org; Tue, 30 Nov 2010 08:40:10 -0500
+Received: from lo.gmane.org ([80.91.229.12]:58989)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <psusi@cfl.rr.com>) id 1PNWHL-0002GK-KU
-	for grub-devel@gnu.org; Tue, 30 Nov 2010 14:54:19 -0500
-Authentication-Results: cdptpa-omtalb.mail.rr.com smtp.user=psusi@cfl.rr.com;
-	auth=pass (PLAIN)
-X-Authority-Analysis: v=1.1 cv=pepdxKapwHuwCZNFD5uob2wvham6E+RljB0uXw08FdQ=
-	c=1 sm=0 a=8nJEP1OIZ-IA:10 a=pg4Dpxby4z7sZisWVyJ9NA==:17
-	a=Wl_1wsA2bwH7mZfQ6WYA:9 a=Zya2cQON-3P5TMC4XniRajRi-G0A:4
-	a=wPNLvfGTeEIA:10 a=pg4Dpxby4z7sZisWVyJ9NA==:117
-X-Cloudmark-Score: 0
-X-Originating-IP: 72.242.190.170
-Received: from [72.242.190.170] ([72.242.190.170:3698] helo=[10.1.1.235])
-	by cdptpa-oedge03.mail.rr.com (envelope-from <psusi@cfl.rr.com>)
-	(ecelerity 2.2.3.46 r()) with ESMTPA
-	id 07/B4-19545-05655FC4; Tue, 30 Nov 2010 19:53:53 +0000
-Message-ID: <4CF55680.5010703@cfl.rr.com>
-Date: Tue, 30 Nov 2010 14:54:40 -0500
-From: Phillip Susi <psusi@cfl.rr.com>
-User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
-	rv:1.9.2.11) Gecko/20101013 Thunderbird/3.1.5
-MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <AANLkTinhWh4FQ7q=Vkym_fd9aucXLMhgzgFuw23Z9o59@mail.gmail.com>
-In-Reply-To: <AANLkTinhWh4FQ7q=Vkym_fd9aucXLMhgzgFuw23Z9o59@mail.gmail.com>
-X-Enigmail-Version: 1.1.1
-Content-Type: text/plain; charset=ISO-8859-1
+	(envelope-from <gcbgd-grub-devel@m.gmane.org>) id 1PNQRF-00041H-G1
+	for grub-devel@gnu.org; Tue, 30 Nov 2010 08:40:09 -0500
+Received: from list by lo.gmane.org with local (Exim 4.69)
+	(envelope-from <gcbgd-grub-devel@m.gmane.org>) id 1PNQRA-0003I0-Hr
+	for grub-devel@gnu.org; Tue, 30 Nov 2010 14:40:04 +0100
+Received: from 79-175-113-118.adsl-a-2.sezampro.yu
+	([79-175-113-118.adsl-a-2.sezampro.yu])
+	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
+	id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Tue, 30 Nov 2010 14:40:04 +0100
+Received: from trti.ivko by 79-175-113-118.adsl-a-2.sezampro.yu with local
+	(Gmexim 0.1 (Debian)) id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Tue, 30 Nov 2010 14:40:04 +0100
+X-Injected-Via-Gmane: http://gmane.org/
+To: grub-devel@gnu.org
+From: =?utf-8?b?xb1pa2E=?= <trti.ivko@gmail.com>
+Date: Tue, 30 Nov 2010 13:36:15 +0000 (UTC)
+Message-ID: <loom.20101130T143425-83@post.gmane.org>
+References: <20101124172029.GN21862@riva.ucam.org> <4CEDCFCB.3090003@gmail.com>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-Cc: linux-raid@vger.kernel.org, John Sheu <john.sheu@gmail.com>
-Subject: Re: Software RAID and Fakeraid
+X-Complaints-To: usenet@dough.gmane.org
+X-Gmane-NNTP-Posting-Host: sea.gmane.org
+User-Agent: Loom/3.14 (http://gmane.org/)
+X-Loom-IP: 79.175.113.118 (Mozilla/5.0 (X11; U; Linux x86_64;
+	en-US) AppleWebKit/534.13 (KHTML, like Gecko) Ubuntu/11.04
+	Chromium/9.0.597.0 Chrome/9.0.597.0 Safari/534.13)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] Use submenus for 10_linux
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,26 +51,11 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 01 Dec 2010 03:53:44 -0000
+X-List-Received-Date: Wed, 01 Dec 2010 04:51:23 -0000
 
-On 11/25/2010 5:26 AM, John Sheu wrote:
-> What's the preferred way to differentiate BIOS fakeraid from regular
-> software mdraid?
+I like the idea. But how are we to set default kernel, other than first, to boot 
+automatically, now...? Old-school method doesn't work...
+Regards...
 
-The only way I know of is detecting that it is a dmraid device as
-opposed to md, which is why grub does it that way.  This worked well in
-the past when each tool exclusively handled one type of raid.
 
-> I ask this as I'm booting with GRUB2 off a system that has one of those
-> Intel fakeraid chipsets.  As of a few months ago, the mdadm package has
-> supported these fakeraid setups, so the RAID array comes up as a /dev/md###
-> device.  This is unfortunate, as GRUB2 assumes that any device of the type
-> /dev/md### must be a pure software RAID device, and in
-> util/grub-setup.c:939, tries to install itself to the RAID members
-> individually:
-
-For grub to support fakeraids activated by the md driver, it needs some
-way to find out that it is actually a fake raid, and not a software
-raid.  Adding linux-raid to Cc list to see if they can suggest a way of
-doing that.
 
