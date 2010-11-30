@@ -1,43 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1PPVMS-0007rr-Oe
-	for mharc-grub-devel@gnu.org; Mon, 06 Dec 2010 02:19:48 -0500
-Received: from [140.186.70.92] (port=59635 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1PPVMQ-0007rf-6I
-	for grub-devel@gnu.org; Mon, 06 Dec 2010 02:19:47 -0500
+	id 1PPyEe-0005b3-AS
+	for mharc-grub-devel@gnu.org; Tue, 07 Dec 2010 09:09:40 -0500
+Received: from [140.186.70.92] (port=53675 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1PNdTn-0002OT-7Z
+	for grub-devel@gnu.org; Tue, 30 Nov 2010 22:36:03 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <seth.goldberg@oracle.com>) id 1PPVMO-00039E-DK
-	for grub-devel@gnu.org; Mon, 06 Dec 2010 02:19:46 -0500
-Received: from rcsinet10.oracle.com ([148.87.113.121]:56134)
+	(envelope-from <neilb@suse.de>) id 1PNYdV-00061T-P5
+	for grub-devel@gnu.org; Tue, 30 Nov 2010 17:25:22 -0500
+Received: from cantor.suse.de ([195.135.220.2]:46478 helo=mx1.suse.de)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <seth.goldberg@oracle.com>) id 1PPVMO-00038s-8V
-	for grub-devel@gnu.org; Mon, 06 Dec 2010 02:19:44 -0500
-Received: from acsinet15.oracle.com (acsinet15.oracle.com [141.146.126.227])
-	by rcsinet10.oracle.com (Switch-3.4.2/Switch-3.4.2) with ESMTP id
-	oB67JdTl024193
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
-	for <grub-devel@gnu.org>; Mon, 6 Dec 2010 07:19:41 GMT
-Received: from acsmt354.oracle.com (acsmt354.oracle.com [141.146.40.154])
-	by acsinet15.oracle.com (Switch-3.4.2/Switch-3.4.1) with ESMTP id
-	oB67Cf00008827 for <grub-devel@gnu.org>; Mon, 6 Dec 2010 07:19:38 GMT
-Received: from abhmt005.oracle.com by acsmt354.oracle.com
-	with ESMTP id 828426411291619967; Sun, 05 Dec 2010 23:19:27 -0800
-Received: from kasha (/10.1.48.74) by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Sun, 05 Dec 2010 23:19:27 -0800
-Date: Sun, 5 Dec 2010 23:18:27 -0800 (PST)
-From: Seth Goldberg <seth.goldberg@oracle.com>
-X-X-Sender: sethg@bergsoft.local
-To: The development of GNU GRUB <grub-devel@gnu.org>
-In-Reply-To: <20101204152533.GZ21862@riva.ucam.org>
-Message-ID: <alpine.GSO.2.00.1012052313050.101625@oretfbsg.ybpny>
-References: <4CF66EFE.4030400@gmail.com> <4CF7B02F.1020105@gmail.com>
-	<alpine.GSO.2.00.1012021312070.101625@oretfbsg.ybpny>
-	<alpine.GSO.2.00.1012031312250.101625@oretfbsg.ybpny>
-	<20101204152533.GZ21862@riva.ucam.org>
-User-Agent: Alpine 2.00 (GSO 1167 2008-08-23)
-MIME-Version: 1.0
-Content-Type: TEXT/PLAIN; charset=US-ASCII; format=flowed
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: Re: Need LARGEFILE_SOURCE && _FILE_OFFSET_BITS=64
+	(envelope-from <neilb@suse.de>) id 1PNYdV-0005lp-Fw
+	for grub-devel@gnu.org; Tue, 30 Nov 2010 17:25:21 -0500
+Received: from relay2.suse.de (charybdis-ext.suse.de [195.135.221.2])
+	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
+	(No client certificate requested)
+	by mx1.suse.de (Postfix) with ESMTP id F066393717;
+	Tue, 30 Nov 2010 23:25:17 +0100 (CET)
+Date: Wed, 1 Dec 2010 09:25:08 +1100
+From: Neil Brown <neilb@suse.de>
+To: Phillip Susi <psusi@cfl.rr.com>
+Message-ID: <20101201092508.7023f974@notabene.brown>
+In-Reply-To: <4CF55680.5010703@cfl.rr.com>
+References: <AANLkTinhWh4FQ7q=Vkym_fd9aucXLMhgzgFuw23Z9o59@mail.gmail.com>
+	<4CF55680.5010703@cfl.rr.com>
+X-Mailer: Claws Mail 3.7.7 (GTK+ 2.20.1; x86_64-unknown-linux-gnu)
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4-2.6
+X-Mailman-Approved-At: Tue, 07 Dec 2010 09:09:38 -0500
+Cc: linux-raid@vger.kernel.org,
+	The development of GNU GRUB <grub-devel@gnu.org>,
+	John Sheu <john.sheu@gmail.com>
+Subject: Re: Software RAID and Fakeraid
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,43 +45,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 06 Dec 2010 07:19:47 -0000
+X-List-Received-Date: Wed, 01 Dec 2010 03:36:03 -0000
 
-Hi,
+On Tue, 30 Nov 2010 14:54:40 -0500 Phillip Susi <psusi@cfl.rr.com> wrote:
 
-Quoting Colin Watson, who wrote the following on Sat, 4 Dec 2010:
+> On 11/25/2010 5:26 AM, John Sheu wrote:
+> > What's the preferred way to differentiate BIOS fakeraid from regular
+> > software mdraid?
+> 
+> The only way I know of is detecting that it is a dmraid device as
+> opposed to md, which is why grub does it that way.  This worked well in
+> the past when each tool exclusively handled one type of raid.
+> 
+> > I ask this as I'm booting with GRUB2 off a system that has one of those
+> > Intel fakeraid chipsets.  As of a few months ago, the mdadm package has
+> > supported these fakeraid setups, so the RAID array comes up as a /dev/md###
+> > device.  This is unfortunate, as GRUB2 assumes that any device of the type
+> > /dev/md### must be a pure software RAID device, and in
+> > util/grub-setup.c:939, tries to install itself to the RAID members
+> > individually:
+> 
+> For grub to support fakeraids activated by the md driver, it needs some
+> way to find out that it is actually a fake raid, and not a software
+> raid.  Adding linux-raid to Cc list to see if they can suggest a way of
+> doing that.
 
-> On Fri, Dec 03, 2010 at 01:20:13PM -0800, Seth Goldberg wrote:
->>   In testing grub-emu after a merge, I was getting weird behavior whereby
->> a zfs volume could not be properly read.  It was failing because, after a
->> lot of painful debugging, I discovered that the offsets issued to the
->> underlying host disk device were wrong, because the grub-emu was not
->> build largefile-aware on platform on which I was testing.  grub-emu
->> should be built with -DLARGEFILE_SOURCE and _FILE_OFFSET_BITS=64 so that
->> off_t will be defined as a 64-bit type and calls like lseek will work
->> with large files (and devices).  So, I think a configure test for this
->> for the emu target is essential.
->
-> We actually have AC_SYS_LARGEFILE in configure.ac already, which is
-> supposed to append appropriate options to (slightly oddly) CC.  Now,
-> hostdisk.c is built with TARGET_CC instead; but TARGET_CC should be set
-> to CC when building the emu target, if I'm reading this right, because
-> it doesn't count as cross-compilation.
->
-> Are you setting CC by hand?  Could I see the output of configure?
+My feeling is that grub just needs to be a bit more careful.
 
-   Sorry about that -- I did a bit more digging and now I think I've found the 
-true culprit.  When building hostdisk.c for use in grub-emu, GRUB_UTIL is not 
-defined AND GRUB_MACHINE *is* defined (to I386_EMU).  This causes the config.h 
-test (below) to fail, and, consequently config-util.h is not #included when 
-building the actual emulator (this explains why grub-fstest continued to work 
-properly, even when built while configured for an emulator build).
+If the members of the md array are partitions, then installing itself in the
+boot blocks of the devices holding those partitions always makes sense.
 
-#if defined (GRUB_UTIL) || !defined (GRUB_MACHINE) <-- But unsatisfied
-#include <config-util.h>
-#define NESTED_FUNC_ATTR
-#else
-...
+If the members of the md array are whole devices, then installing grub in
+those devices might make sense depending on specific details of the
+metadata.  The default should be that it doesn't make sense, but specific
+cases do.
+e.g. if the metadata (/sys/block/mdX/md/metadata_version) is 0.90 or 1.0, and
+the array is RAID1, then grub should install itself in the *array*, not in
+the devices.
+If the metadata is 1.1, then grub cannot install itself
+If the metadata is 1.2, then grub can install itself at the start
+If the metadata is external:imsm then (I think) grub should install itself in
+the array ... though there are some complexities there.
 
-  --S
+I often wonder why people who add knowledge of md to grub etc don't at least
+let me know what they are doing in case I can see something obviously wrong
+with their approach..
+
+NeilBrown
 
