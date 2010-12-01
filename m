@@ -1,41 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1PNf3E-0001WT-KN
-	for mharc-grub-devel@gnu.org; Wed, 01 Dec 2010 00:16:20 -0500
-Received: from [140.186.70.92] (port=46181 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1PNf2p-0007nz-K8
-	for grub-devel@gnu.org; Wed, 01 Dec 2010 00:16:19 -0500
+	id 1PNjrf-0000Le-A5
+	for mharc-grub-devel@gnu.org; Wed, 01 Dec 2010 05:24:43 -0500
+Received: from [140.186.70.92] (port=58492 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1PNjra-0000K1-OK
+	for grub-devel@gnu.org; Wed, 01 Dec 2010 05:24:39 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <l.gnanasekar@gmail.com>) id 1PNf2X-0003za-C4
-	for grub-devel@gnu.org; Wed, 01 Dec 2010 00:15:54 -0500
-Received: from mail-ww0-f49.google.com ([74.125.82.49]:63920)
+	(envelope-from <cjwatson@ubuntu.com>) id 1PNjrZ-0005tA-J9
+	for grub-devel@gnu.org; Wed, 01 Dec 2010 05:24:38 -0500
+Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:34051)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <l.gnanasekar@gmail.com>) id 1PNf2X-0003wK-62
-	for grub-devel@gnu.org; Wed, 01 Dec 2010 00:15:37 -0500
-Received: by wwc33 with SMTP id 33so290131wwc.30
-	for <grub-devel@gnu.org>; Tue, 30 Nov 2010 21:15:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:mime-version:received:from:date
-	:message-id:subject:to:content-type;
-	bh=kkjOKHr+Zv0ZcbJOs2ui7vT1U661gwfTLLVppZDHLDA=;
-	b=W6vn3DVE8PU5TuyCbbAjKNQ0KWsPdAEp2H7m1WdEguJ58kHq+JI4CVadChxI/0HZe0
-	L9cIf+UnMa9FgEjJcJGvLZelD5iHm1mAAeS9FNKSEnxt5dJCzcc10exx4WUBsnhlxdZq
-	sD3pyR9qIDpHBU8r2mihVOBUyr0mK+WC9rfkE=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:from:date:message-id:subject:to:content-type;
-	b=YatfgUFMG7I8nIgqcZEHDMhYuL0dhcuCUv/372gIePM73Y+2v82svAPcvL2G8AB3TQ
-	SPN+s/rU+X6QyRZXfftWAK74/LVyDdB97WfW+n7uRQMOVvPpt/81P7NEbthBt06PI1Vf
-	9dfAQNu/W0/6iA9fzhSO7xzg1GuC6LQExTerY=
-Received: by 10.216.143.9 with SMTP id k9mr1464076wej.64.1291180535611; Tue,
-	30 Nov 2010 21:15:35 -0800 (PST)
-MIME-Version: 1.0
-Received: by 10.216.241.140 with HTTP; Tue, 30 Nov 2010 21:15:15 -0800 (PST)
-From: Gnanasekar Loganathan <l.gnanasekar@gmail.com>
-Date: Wed, 1 Dec 2010 10:45:15 +0530
-Message-ID: <AANLkTinu8RKBNaifcfQGYRmACg7rtEi+d=6O6itcgvB1@mail.gmail.com>
+	(envelope-from <cjwatson@ubuntu.com>) id 1PNjrZ-0005sY-EB
+	for grub-devel@gnu.org; Wed, 01 Dec 2010 05:24:37 -0500
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost03.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1PNjrT-0008U2-Lk
+	for grub-devel@gnu.org; Wed, 01 Dec 2010 10:24:31 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) for grub-devel@gnu.org
+	id 1PNjrS-0001p9-00; Wed, 01 Dec 2010 10:24:30 +0000
+Date: Wed, 1 Dec 2010 10:24:30 +0000
+From: Colin Watson <cjwatson@ubuntu.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: increasing grubenv file size
+Message-ID: <20101201102429.GT21862@riva.ucam.org>
+References: <AANLkTinu8RKBNaifcfQGYRmACg7rtEi+d=6O6itcgvB1@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <AANLkTinu8RKBNaifcfQGYRmACg7rtEi+d=6O6itcgvB1@mail.gmail.com>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost03-IP: [82.69.40.219]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: increasing grubenv file size
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,14 +43,17 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 01 Dec 2010 05:16:19 -0000
+X-List-Received-Date: Wed, 01 Dec 2010 10:24:40 -0000
 
-Hi All,
+On Wed, Dec 01, 2010 at 10:45:15AM +0530, Gnanasekar Loganathan wrote:
+> Is that possible to increase the size of grubenv file?
+> if so, please share the steps/procedure to increase the size of the
+> grubenv file.
 
-Is that possible to increase the size of grubenv file?
-if so, please share the steps/procedure to increase the size of the
-grubenv file.
+It's currently fixed in code, although I think only the grub-editenv
+utility actually cares.  Could you share what you're trying to do with
+the environment block for which the default size of 1024 is inadequate?
 
-Thanks,
-Gnana
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
