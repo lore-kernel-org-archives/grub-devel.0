@@ -1,55 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1POAPB-00035e-8Z
-	for mharc-grub-devel@gnu.org; Thu, 02 Dec 2010 09:45:05 -0500
-Received: from [140.186.70.92] (port=40600 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1POANS-0005CD-P7
-	for grub-devel@gnu.org; Thu, 02 Dec 2010 09:45:01 -0500
+	id 1PODpq-00015F-Rn
+	for mharc-grub-devel@gnu.org; Thu, 02 Dec 2010 13:24:50 -0500
+Received: from [140.186.70.92] (port=53359 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1PODpl-00010l-DM
+	for grub-devel@gnu.org; Thu, 02 Dec 2010 13:24:47 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1POAMC-0000am-95
-	for grub-devel@gnu.org; Thu, 02 Dec 2010 09:43:15 -0500
-Received: from mail-wy0-f169.google.com ([74.125.82.169]:60941)
+	(envelope-from <skodabenz@gmail.com>) id 1PODpk-0008Id-Cm
+	for grub-devel@gnu.org; Thu, 02 Dec 2010 13:24:45 -0500
+Received: from mail-yw0-f41.google.com ([209.85.213.41]:52546)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1POAMC-0000aP-4n
-	for grub-devel@gnu.org; Thu, 02 Dec 2010 09:42:00 -0500
-Received: by wyj26 with SMTP id 26so922324wyj.0
-	for <grub-devel@gnu.org>; Thu, 02 Dec 2010 06:41:58 -0800 (PST)
+	(envelope-from <skodabenz@gmail.com>) id 1PODpk-0008IK-AR
+	for grub-devel@gnu.org; Thu, 02 Dec 2010 13:24:44 -0500
+Received: by ywk9 with SMTP id 9so87935ywk.0
+	for <grub-devel@gnu.org>; Thu, 02 Dec 2010 10:24:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:x-enigmail-version:content-type;
-	bh=nb6ItZShwn5i/sJH/fdrjb6264HdCoGHOoBTzgXDcIQ=;
-	b=up1hLZEh4gqIzyJpGIu8mJf0vXQmGIq0N+DVlXm+F9Nagmc+SXLJZDZz9OiKbMhX4D
-	BIUOiI7IEep2i67dIIEEa60WfeIEP1P/KlyeKI1XvZvigC7e7w9F7iI04AAWUs93mHFZ
-	AwmUzITM7H5NjK7HH3bxVUncwcjtxHZD0cVJI=
+	h=domainkey-signature:received:mime-version:received:in-reply-to
+	:references:from:date:message-id:subject:to:content-type
+	:content-transfer-encoding;
+	bh=Q2/z4mS7garhDLS8bWR8qkOEj9Il3ynvgz+NDOqyrYw=;
+	b=tlIsI3tr1rZ4bvXVjIMwaKywcz1B8EnCsyuhzdAUt615gJ2UdjJwy0A/g1Y18QD5Nn
+	Tn2U0asVbw98lOEzYaY42/TR87so29TrLdSYvQiWv8i7XIg+gPTGUsN6nAW22uLpW761
+	HYcgBlzoOqwA/IdGeql8+qYZOfy8OQhTkyctA=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=qYoHhXYozYINVD1UjCbWLoP27J5QAj3q6P0Qpi0dIki8h6aA1y9lTsji57VIUqT9ds
-	j7qopg/J1+LFfOBBlKPmTHecfJnuC9POGOOKuCP27piEuAm96wg0Tj/YOT49hCcH/m9m
-	fUvYfdfUwowJbxWD7SmHRS6m+SaqU4owBELSg=
-Received: by 10.216.24.139 with SMTP id x11mr239439wex.54.1291300918871;
-	Thu, 02 Dec 2010 06:41:58 -0800 (PST)
-Received: from debian.bg45.phnet (170-202.203-62.cust.bluewin.ch
-	[62.203.202.170])
-	by mx.google.com with ESMTPS id j58sm298409wes.45.2010.12.02.06.41.53
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Thu, 02 Dec 2010 06:41:57 -0800 (PST)
-Message-ID: <4CF7B02F.1020105@gmail.com>
-Date: Thu, 02 Dec 2010 15:41:51 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.1.15) Gecko/20101030 Icedove/3.0.10
+	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
+	:content-type:content-transfer-encoding;
+	b=j5/VvesvAvkPouaEI3S37oG8MBZ7youZKDtqxKCWk9VAsrSMGI3Gim+SI3oulKWVyP
+	cCLBrFiH9iIeULMbK/cGobHRR3IaTrznhIiS1DZHWgsMfIdiFWNQ3XXiRwvWKo0upI9N
+	dqoLIcQl4KT/fYeuIbXlgLonPcNKwIXLxUWK4=
+Received: by 10.42.177.135 with SMTP id bi7mr140653icb.469.1291314281624; Thu,
+	02 Dec 2010 10:24:41 -0800 (PST)
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <4CF66EFE.4030400@gmail.com>
-In-Reply-To: <4CF66EFE.4030400@gmail.com>
-X-Enigmail-Version: 1.0.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig19712469515CBC20E6B286E1"
+Received: by 10.42.240.137 with HTTP; Thu, 2 Dec 2010 10:24:21 -0800 (PST)
+In-Reply-To: <AANLkTimy=6UqfWMnXHKK1DVNaxpEZU7CvMpneUHKor3e@mail.gmail.com>
+References: <AANLkTimy=6UqfWMnXHKK1DVNaxpEZU7CvMpneUHKor3e@mail.gmail.com>
+From: "KESHAV P.R." <skodabenz@gmail.com>
+Date: Thu, 2 Dec 2010 23:54:21 +0530
+Message-ID: <AANLkTikZ0WWJJHjx45wg3pbPKLqkxcpmBueUpEbw5QOG@mail.gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: BtrFS available in experimental
+Subject: Re: ZFS imported into GRUB
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -62,66 +53,100 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 02 Dec 2010 14:45:02 -0000
+X-List-Received-Date: Thu, 02 Dec 2010 18:24:48 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig19712469515CBC20E6B286E1
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+What about other grub-extras?
 
+Lua is under MIT license. Although I am not well versed in all these
+licensing/legal issues, isn't MIT license compatible with GPL.
 
-On 12/01/2010 04:51 PM, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:=
+gPXE/Etherboot is under GPL2.
 
-> Hello, all. It seems incresingly unpractical to assume that btrfs legal=
+915resolution and ntldr-img (which is grub4dos functionality - right?)
+are under GPL3 (COPYING files in the respective repos).
 
-> issues will be resolved. So I using this specification :
-> https://btrfs.wiki.kernel.org/index.php/User:Wtachi/On-disk_Format
-> implemented a reader. I haven't used any Oracle code for this. Code is
-> fresh from typing fingers. It may or may not work for. I'm aware of som=
-e
-> possibilities the code may hang parsing an incorrect BtrFS. Currently
-> lacking points:
-> - no multidevice
-> - no symlinks
-> - no encryption, encoding or compressing
-> - no prealloc extents (doesn't look like we need them at all)
-> - grub-mkrelpath isn't adjust for /<subvolume>/ prefix
+Many users and packagers don't know about the existence of
+grub-extras, especially about lua and zfs. If there are no legal
+issues there is no point in keeping them in separate repos. Regards.
+
+Keshav
+
+On Thu, Dec 2, 2010 at 16:54, Robert Millan <rmh@gnu.org> wrote:
+> Hi,
 >
->  =20
-Several bugs fixed.
-grub-mkrelpath adjust for both bindmount and btrfs subvolume mount
-> The syntax on btrfs is
-> /subvolume/standard_path
-> the root subvolume is named "default"
->  =20
-This part was removed. Unlike in ZFS where subvolumes and directories
-are in different namespaces, in btrfs they share the same. so /default/
-was removed.
-> Due to checksumming save_env doesn't work (same problem as on ZFS)
-> Enjoy
+> Following our new strategy with regard to Oracle code, we (GRUB
+> maintainers) have decided to grant an exception to our usual policy and
+> import ZFS code from grub-extras into official GRUB.
 >
->  =20
-
-
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
-
-
-
---------------enig19712469515CBC20E6B286E1
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iF4EAREKAAYFAkz3sC8ACgkQNak7dOguQglLdwD/YoEh2IdVMh3+anmJBuRfUIx+
-2JIYy1AMkg6r9AFlsvoA/3//cd1oWiBXoF9rICD+JMdwIOuV2mqrOKGVoFR9BY7G
-=zqko
------END PGP SIGNATURE-----
-
---------------enig19712469515CBC20E6B286E1--
+> Our usual policy is to require copyright assignment for all new code, so
+> that FSF can use it to defend users' freedom in court. =C2=A0If that's no=
+t
+> possible, at least a disclaimer asserting authorship (i.e. that no
+> copyright infringement has been committed). =C2=A0The purpose of this, as
+> always, is ensuring that GRUB is a legally safe codebase.
+>
+> The ZFS code that has been imported into GRUB derives from the
+> OpenSolaris version of GRUB Legacy. =C2=A0On one hand, this code was rele=
+ased
+> to the public under the terms of the GNU GPL. =C2=A0On the other, binary
+> releases of Solaris included this modified GRUB, and as a result
+> Oracle/Sun is bound by the GPL.
+>
+> We believe that these two factors give us very strong reassurance that:
+>
+> a) Oracle owns the copyright to this code
+> and
+> b) Oracle is licensing it under GPL
+>
+> and therefore it is completely safe to use this in GRUB.
+>
+> We're looking forward to this code import will foster collaboration on
+> ZFS support for GRUB. =C2=A0Our understanding is that next version of
+> Solaris will ship with GRUB 2, and so we expect the whole OpenSolaris
+> ecosystem to do this move as well. =C2=A0We encourage downstream distribu=
+tors
+> to anticipate this by preparing their transition from the old, legacy
+> version of GRUB (0.97) which is no longer supported by GRUB developers.
+>
+>
+> Finally, a word about patents. =C2=A0Software patents are terribly harmfu=
+l to
+> free software, and to IT in general. =C2=A0We believe they should be
+> abolished. =C2=A0However, until that happens, we need to take measures to
+> protect our users. =C2=A0We recognize it is practically impossible for en=
+d
+> users to archieve a situation where they're completely safe from patent
+> infringement (even if they pay so-called "patent taxes" to specific
+> companies).
+>
+> However, we encourage our users to make careful choices when importing
+> technology that is designed in an in-door development model (rather
+> than in the community), because it's prone to be heavily patented.
+>
+> This is the reason why, when we (the GNU project) developed the GPL, we
+> included certain provisions in it to ensure a patent holder can't
+> benefit from the freedoms we gave them and at the same time use patents
+> to undermine these freedoms for others.
+>
+> Thanks to this, and due to the fact that Oracle is bound to the terms
+> of the GNU GPL when it comes to GRUB, we believe this renders patents
+> covering ZFS basically harmless to GRUB users. =C2=A0If the patents
+> covering GRUB are held by Oracle, they can't use them against GRUB
+> users, and if they're held by other parties, the GPL provisions will
+> prevent Oracle from paying a tax only for themselves, so if they will
+> fight alongside the community instead of betraying it.
+>
+> Let this serve as yet another example on why so-called "permissive"
+> licenses aren't always a guarantee that the code covered by them can be
+> used freely. =C2=A0If you intend for your code to be free for all users,
+> always use the latest version of the GPL.
+>
+> --
+> Robert Millan
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
