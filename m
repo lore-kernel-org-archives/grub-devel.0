@@ -1,45 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1PO1Eu-0003hU-Kv
-	for mharc-grub-devel@gnu.org; Wed, 01 Dec 2010 23:57:52 -0500
-Received: from [140.186.70.92] (port=33411 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1PO1Er-0003eM-2f
-	for grub-devel@gnu.org; Wed, 01 Dec 2010 23:57:50 -0500
+	id 1PO2ds-0005eB-DE
+	for mharc-grub-devel@gnu.org; Thu, 02 Dec 2010 01:27:44 -0500
+Received: from [140.186.70.92] (port=58715 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1PO2dl-0005Xn-Ew
+	for grub-devel@gnu.org; Thu, 02 Dec 2010 01:27:41 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <l.gnanasekar@gmail.com>) id 1PO1Ep-0003d0-D7
-	for grub-devel@gnu.org; Wed, 01 Dec 2010 23:57:48 -0500
-Received: from mail-ww0-f41.google.com ([74.125.82.41]:57700)
+	(envelope-from <jordan.uggla@gmail.com>) id 1PO2dD-00027S-2y
+	for grub-devel@gnu.org; Thu, 02 Dec 2010 01:27:37 -0500
+Received: from mail-qy0-f176.google.com ([209.85.216.176]:58095)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <l.gnanasekar@gmail.com>) id 1PO1Ep-0003cj-8W
-	for grub-devel@gnu.org; Wed, 01 Dec 2010 23:57:47 -0500
-Received: by wwi18 with SMTP id 18so1930108wwi.0
-	for <grub-devel@gnu.org>; Wed, 01 Dec 2010 20:57:46 -0800 (PST)
+	(envelope-from <jordan.uggla@gmail.com>) id 1PO2dC-00027L-WC
+	for grub-devel@gnu.org; Thu, 02 Dec 2010 01:27:03 -0500
+Received: by qyk10 with SMTP id 10so9526652qyk.0
+	for <grub-devel@gnu.org>; Wed, 01 Dec 2010 22:27:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:mime-version:received:in-reply-to
-	:references:from:date:message-id:subject:to:content-type
-	:content-transfer-encoding;
-	bh=p+CzMjYhNCL2BbAasfBKh/YAQsmfYsVI+w4QOtAeBFE=;
-	b=h6bA35NiCkxpS5/jrzYnI8TjxhSztBCT4X1ISkjZL4eOqkFVYVJad5dg5wu9ZpOHnX
-	AlGEZnUAge3PD/HJxVP7hsMRULkkDKl2VtxW3YvWxEwvzD1H6QoPVvLNGyex/CCjzlCK
-	BIhZOBciuH26ciyz+aCUZXNl7mxuS7LS+wxKg=
+	:references:from:date:message-id:subject:to:content-type;
+	bh=q5xAhuXygZt4zriXwPwM98HLpCHMCQNbN8tizWClptE=;
+	b=jrsINvQZwx3RpxMAY4p6ynSt952hoFEvPAFBmXSUJRkPQcvqQ9phB1S6TvCwQLNBiR
+	vHj402ih6s1gtSnrPDeLtfieNC82VN9w4KnYI9grz3HwUKeEAbh5zt+Wk4sNmwTNE3mx
+	IGAJRh1NZIkwz6K5SktQ90yQpie/AOcckbSj0=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
-	:content-type:content-transfer-encoding;
-	b=hv7v3Hf/tP86hyy3hc8ULQHkKMCgj3LlttIYIPsQeE35+jzZvbJyAkPH+kkEAVFc/W
-	9XyTMYBbO9zjGVdtnNiACI0+0w79X4YvqusURModJGJ1T4ByoKrMjEgh+EMVIkdhLiwN
-	IKYCEHzuqs6ZgXjx98fUgXexzFjkovr/JBlPc=
-Received: by 10.216.143.9 with SMTP id k9mr2863828wej.64.1291265864681; Wed,
-	01 Dec 2010 20:57:44 -0800 (PST)
+	:content-type;
+	b=bKYZEUjZeQKKCPYmAse3fOj1TIZ36HCGgymrg+BpuzzehCcedYELifWMsEBDcjHtjg
+	PZ3Fjk0EY8Zl3NT6RpAIfKk76EV/El0J+FEcq5QVKj51r3DMQTf0JuLQLdPVEg8Dak+l
+	Xi6ajTDxOlhIhFCfDf5BP8ZZL0JHPPBDMwcwY=
+Received: by 10.229.191.75 with SMTP id dl11mr7943409qcb.248.1291271220172;
+	Wed, 01 Dec 2010 22:27:00 -0800 (PST)
 MIME-Version: 1.0
-Received: by 10.216.241.140 with HTTP; Wed, 1 Dec 2010 20:57:24 -0800 (PST)
-In-Reply-To: <20101201102429.GT21862@riva.ucam.org>
+Received: by 10.220.159.144 with HTTP; Wed, 1 Dec 2010 22:26:39 -0800 (PST)
+In-Reply-To: <AANLkTi=+h7Sw0rWPQUa8JLadqsYHwwtFohjAEToXWb62@mail.gmail.com>
 References: <AANLkTinu8RKBNaifcfQGYRmACg7rtEi+d=6O6itcgvB1@mail.gmail.com>
 	<20101201102429.GT21862@riva.ucam.org>
-From: Gnanasekar Loganathan <l.gnanasekar@gmail.com>
-Date: Thu, 2 Dec 2010 10:27:24 +0530
-Message-ID: <AANLkTi=+h7Sw0rWPQUa8JLadqsYHwwtFohjAEToXWb62@mail.gmail.com>
+	<AANLkTi=+h7Sw0rWPQUa8JLadqsYHwwtFohjAEToXWb62@mail.gmail.com>
+From: Jordan Uggla <jordan.uggla@gmail.com>
+Date: Wed, 1 Dec 2010 22:26:39 -0800
+Message-ID: <AANLkTikBFhqfEF=VvzxYAVy01CYe3mwKYkD4eEOzr5O5@mail.gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=ISO-8859-1
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: increasing grubenv file size
 X-BeenThere: grub-devel@gnu.org
@@ -54,53 +53,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 02 Dec 2010 04:57:50 -0000
+X-List-Received-Date: Thu, 02 Dec 2010 06:27:41 -0000
 
-Hi Colin,
-
-We are storing environment variables like below:
-
-macaddr=3Dab:cd:ef:12:34:56
-bootfile=3Dimage.gnana
-ipaddr=3D172.30.16.203
-netmask=3D255.255.0.0
-serverip=3D172.30.16.90
-gatewayip=3D172.16.1.1
-ftpuser=3Dusername
-ftppasswd=3Dpassword
-bootcmd=3Dflash(0,0):XXXX-OS-8-3-9-23.bin;default_boot;boot
-
-like wise we adding more environment variables in future.
-
-If the space is not enough for storing more variables we have to
-increase the size. If unable to increase the size we have to find
-alternate way to store these evnironment variables.
-
-Thanks,
-Gnana
-
-
-
-
-On Wed, Dec 1, 2010 at 3:54 PM, Colin Watson <cjwatson@ubuntu.com> wrote:
-> On Wed, Dec 01, 2010 at 10:45:15AM +0530, Gnanasekar Loganathan wrote:
->> Is that possible to increase the size of grubenv file?
->> if so, please share the steps/procedure to increase the size of the
->> grubenv file.
+On Wed, Dec 1, 2010 at 8:57 PM, Gnanasekar Loganathan
+<l.gnanasekar@gmail.com> wrote:
+> Hi Colin,
 >
-> It's currently fixed in code, although I think only the grub-editenv
-> utility actually cares. =C2=A0Could you share what you're trying to do wi=
-th
-> the environment block for which the default size of 1024 is inadequate?
+> We are storing environment variables like below:
 >
-> --
-> Colin Watson =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 [=
-cjwatson@ubuntu.com]
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+> macaddr=ab:cd:ef:12:34:56
+> bootfile=image.gnana
+> ipaddr=172.30.16.203
+> netmask=255.255.0.0
+> serverip=172.30.16.90
+> gatewayip=172.16.1.1
+> ftpuser=username
+> ftppasswd=password
+> bootcmd=flash(0,0):XXXX-OS-8-3-9-23.bin;default_boot;boot
+
+Are these environment variables being *set* from within grub itself,
+or by an administrator booted into an OS? For persistent storage of
+environment variables you can simply set the variables with the
+grub.cfg, or in a separate cfg file which is sourced by the primary
+grub.cfg (like /boot/grub/custom.cfg). Using a normal text file you
+can include as many variables as you want, expanding as needed.
+
+That's not to say that it will never be useful to have a larger
+grubenv, but it doesn't sound like it's needed in your case.
+
+-- 
+Jordan Uggla (Jordan_U on irc.freenode.net)
 
