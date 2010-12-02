@@ -1,51 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1PNp0Q-000106-6x
-	for mharc-grub-devel@gnu.org; Wed, 01 Dec 2010 10:54:06 -0500
-Received: from [140.186.70.92] (port=45356 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1PNozr-000866-67
-	for grub-devel@gnu.org; Wed, 01 Dec 2010 10:54:04 -0500
+	id 1PO1Eu-0003hU-Kv
+	for mharc-grub-devel@gnu.org; Wed, 01 Dec 2010 23:57:52 -0500
+Received: from [140.186.70.92] (port=33411 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1PO1Er-0003eM-2f
+	for grub-devel@gnu.org; Wed, 01 Dec 2010 23:57:50 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1PNoz9-00065V-RP
-	for grub-devel@gnu.org; Wed, 01 Dec 2010 10:53:24 -0500
-Received: from mail-ey0-f169.google.com ([209.85.215.169]:43282)
+	(envelope-from <l.gnanasekar@gmail.com>) id 1PO1Ep-0003d0-D7
+	for grub-devel@gnu.org; Wed, 01 Dec 2010 23:57:48 -0500
+Received: from mail-ww0-f41.google.com ([74.125.82.41]:57700)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1PNoz9-00064a-G3
-	for grub-devel@gnu.org; Wed, 01 Dec 2010 10:52:47 -0500
-Received: by eydd26 with SMTP id d26so17237704eyd.0
-	for <grub-devel@gnu.org>; Wed, 01 Dec 2010 07:52:46 -0800 (PST)
+	(envelope-from <l.gnanasekar@gmail.com>) id 1PO1Ep-0003cj-8W
+	for grub-devel@gnu.org; Wed, 01 Dec 2010 23:57:47 -0500
+Received: by wwi18 with SMTP id 18so1930108wwi.0
+	for <grub-devel@gnu.org>; Wed, 01 Dec 2010 20:57:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:x-enigmail-version:content-type;
-	bh=4a0/mV/J8tMPDGF8qUks8K6iMGC0xEHjPANxb/4xa2E=;
-	b=OfYmDzlmZtWGHlVYVMLdJrtUnS/GsW5XSOmRHisZus07/XecyiQsETv89Zt3Rd4LL0
-	FGQgD7d9ts0KlCn+jYEw9mq1IaO0IhBy4N38F4y3S54QUfF0/nmdOk37AKGk0Uvso3wk
-	zy1ss4JCnBEIWtMATAM2togo+YeXkJkfqWRDg=
+	h=domainkey-signature:received:mime-version:received:in-reply-to
+	:references:from:date:message-id:subject:to:content-type
+	:content-transfer-encoding;
+	bh=p+CzMjYhNCL2BbAasfBKh/YAQsmfYsVI+w4QOtAeBFE=;
+	b=h6bA35NiCkxpS5/jrzYnI8TjxhSztBCT4X1ISkjZL4eOqkFVYVJad5dg5wu9ZpOHnX
+	AlGEZnUAge3PD/HJxVP7hsMRULkkDKl2VtxW3YvWxEwvzD1H6QoPVvLNGyex/CCjzlCK
+	BIhZOBciuH26ciyz+aCUZXNl7mxuS7LS+wxKg=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject
-	:x-enigmail-version:content-type;
-	b=o8epEDzwGRnl8P41H8hhDo2SnuqCXXNCexNye/Cfx6b9HYH5TZA78L2F63luAvM0Vf
-	lRpGMUtdxjxl+IFQEwXu2r31JombrhT6Ap1TVqCeptcAnpMy74uQvzmPTc7/W8Bv1rpN
-	qAZqKfNrOlPW0s4TEndb28iYcRIAZ9h7fmC2k=
-Received: by 10.216.47.19 with SMTP id s19mr2142555web.56.1291218766491;
-	Wed, 01 Dec 2010 07:52:46 -0800 (PST)
-Received: from debian.bg45.phnet (gprs37.swisscom-mobile.ch [193.247.250.37])
-	by mx.google.com with ESMTPS id x28sm61351weq.40.2010.12.01.07.52.44
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Wed, 01 Dec 2010 07:52:45 -0800 (PST)
-Message-ID: <4CF66EFE.4030400@gmail.com>
-Date: Wed, 01 Dec 2010 16:51:26 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.1.15) Gecko/20101030 Icedove/3.0.10
+	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
+	:content-type:content-transfer-encoding;
+	b=hv7v3Hf/tP86hyy3hc8ULQHkKMCgj3LlttIYIPsQeE35+jzZvbJyAkPH+kkEAVFc/W
+	9XyTMYBbO9zjGVdtnNiACI0+0w79X4YvqusURModJGJ1T4ByoKrMjEgh+EMVIkdhLiwN
+	IKYCEHzuqs6ZgXjx98fUgXexzFjkovr/JBlPc=
+Received: by 10.216.143.9 with SMTP id k9mr2863828wej.64.1291265864681; Wed,
+	01 Dec 2010 20:57:44 -0800 (PST)
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-X-Enigmail-Version: 1.0.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig5C46564F1B27F1DBE03A2444"
+Received: by 10.216.241.140 with HTTP; Wed, 1 Dec 2010 20:57:24 -0800 (PST)
+In-Reply-To: <20101201102429.GT21862@riva.ucam.org>
+References: <AANLkTinu8RKBNaifcfQGYRmACg7rtEi+d=6O6itcgvB1@mail.gmail.com>
+	<20101201102429.GT21862@riva.ucam.org>
+From: Gnanasekar Loganathan <l.gnanasekar@gmail.com>
+Date: Thu, 2 Dec 2010 10:27:24 +0530
+Message-ID: <AANLkTi=+h7Sw0rWPQUa8JLadqsYHwwtFohjAEToXWb62@mail.gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: BtrFS available in experimental
+Subject: Re: increasing grubenv file size
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,51 +54,53 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 01 Dec 2010 15:54:04 -0000
+X-List-Received-Date: Thu, 02 Dec 2010 04:57:50 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig5C46564F1B27F1DBE03A2444
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Hi Colin,
 
-Hello, all. It seems incresingly unpractical to assume that btrfs legal
-issues will be resolved. So I using this specification :
-https://btrfs.wiki.kernel.org/index.php/User:Wtachi/On-disk_Format
-implemented a reader. I haven't used any Oracle code for this. Code is
-fresh from typing fingers. It may or may not work for. I'm aware of some
-possibilities the code may hang parsing an incorrect BtrFS. Currently
-lacking points:
-- no multidevice
-- no symlinks
-- no encryption, encoding or compressing
-- no prealloc extents (doesn't look like we need them at all)
-- grub-mkrelpath isn't adjust for /<subvolume>/ prefix
+We are storing environment variables like below:
 
-The syntax on btrfs is
-/subvolume/standard_path
-the root subvolume is named "default"
-Due to checksumming save_env doesn't work (same problem as on ZFS)
-Enjoy
+macaddr=3Dab:cd:ef:12:34:56
+bootfile=3Dimage.gnana
+ipaddr=3D172.30.16.203
+netmask=3D255.255.0.0
+serverip=3D172.30.16.90
+gatewayip=3D172.16.1.1
+ftpuser=3Dusername
+ftppasswd=3Dpassword
+bootcmd=3Dflash(0,0):XXXX-OS-8-3-9-23.bin;default_boot;boot
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+like wise we adding more environment variables in future.
+
+If the space is not enough for storing more variables we have to
+increase the size. If unable to increase the size we have to find
+alternate way to store these evnironment variables.
+
+Thanks,
+Gnana
 
 
 
---------------enig5C46564F1B27F1DBE03A2444
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iF4EAREKAAYFAkz2bv4ACgkQNak7dOguQgltHgD/cf8Emb6nOO/oFfXla7Q4lneP
-h8sJMGAagEAhnpagxe8BAJgJNlDoNySVUMS/Zm3W90whSaRzArZzGK2CD0ppV6yZ
-=Y7x4
------END PGP SIGNATURE-----
-
---------------enig5C46564F1B27F1DBE03A2444--
+On Wed, Dec 1, 2010 at 3:54 PM, Colin Watson <cjwatson@ubuntu.com> wrote:
+> On Wed, Dec 01, 2010 at 10:45:15AM +0530, Gnanasekar Loganathan wrote:
+>> Is that possible to increase the size of grubenv file?
+>> if so, please share the steps/procedure to increase the size of the
+>> grubenv file.
+>
+> It's currently fixed in code, although I think only the grub-editenv
+> utility actually cares. =C2=A0Could you share what you're trying to do wi=
+th
+> the environment block for which the default size of 1024 is inadequate?
+>
+> --
+> Colin Watson =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 [=
+cjwatson@ubuntu.com]
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
