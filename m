@@ -1,41 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1PPyOw-0006Rf-VV
-	for mharc-grub-devel@gnu.org; Tue, 07 Dec 2010 09:20:19 -0500
-Received: from [140.186.70.92] (port=42191 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1PPyOu-0006Pv-4q
-	for grub-devel@gnu.org; Tue, 07 Dec 2010 09:20:17 -0500
+	id 1PPykv-0001l8-IC
+	for mharc-grub-devel@gnu.org; Tue, 07 Dec 2010 09:43:01 -0500
+Received: from [140.186.70.92] (port=43677 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1PPykt-0001kg-1M
+	for grub-devel@gnu.org; Tue, 07 Dec 2010 09:42:59 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <yannubuntu@gmail.com>) id 1PPyOs-0005vs-VV
-	for grub-devel@gnu.org; Tue, 07 Dec 2010 09:20:15 -0500
-Received: from mail-fx0-f41.google.com ([209.85.161.41]:52227)
+	(envelope-from <cjwatson@ubuntu.com>) id 1PPykr-0005dM-D8
+	for grub-devel@gnu.org; Tue, 07 Dec 2010 09:42:58 -0500
+Received: from smarthost02.mail.zen.net.uk ([212.23.3.141]:32906)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <yannubuntu@gmail.com>) id 1PPyOs-0005vb-Qo
-	for grub-devel@gnu.org; Tue, 07 Dec 2010 09:20:14 -0500
-Received: by fxm8 with SMTP id 8so1113736fxm.0
-	for <grub-devel@gnu.org>; Tue, 07 Dec 2010 06:20:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:received:date:message-id
-	:subject:from:to:content-type;
-	bh=pbkEE9EK/tOiqgC4XXofiQd0X3rv8MR9CzBJ4G4oBTU=;
-	b=mYp5g4XSopawg9CXEVk5ybThk5w9TOEohrf4/AHgVPO7/oHrI4u2V/QqXnNkSuBOY0
-	WRgOjpPWuMZCMLiMFIVDdQrax/q40ReRO4fxAngntoF7ypbqGixChhW0OikMm9Or04Xy
-	E30HUzRup9ZjchdArmbuXyLBt3y6qh9kAJtkE=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:date:message-id:subject:from:to:content-type;
-	b=Ax0z5JkAzfpbteAqGtWIbh7Z2iph0ereHuY4D4hxLMP+WWskCIgUYsxRG95jSQdD5D
-	HklNK0Iqqgr3KA+Q+JWhFcn2OX1wQgvlJRYQ789EyaD6v8MccLdaBCOc/4ILzdfQkRUV
-	gA9y9KhTbm3MAST6Sxqn5v/y1SIlRbO9FVdNY=
+	(envelope-from <cjwatson@ubuntu.com>) id 1PPykr-0005ch-8n
+	for grub-devel@gnu.org; Tue, 07 Dec 2010 09:42:57 -0500
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost02.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1PPyko-0003jq-Pu
+	for grub-devel@gnu.org; Tue, 07 Dec 2010 14:42:54 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) for grub-devel@gnu.org
+	id 1PPykn-0007UV-00; Tue, 07 Dec 2010 14:42:53 +0000
+Date: Tue, 7 Dec 2010 14:42:53 +0000
+From: Colin Watson <cjwatson@ubuntu.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Message-ID: <20101207144253.GK21862@riva.ucam.org>
+References: <AANLkTincDFOfi1uhknchFrD_oOBncqLyGwk3BQqBN4r5@mail.gmail.com>
 MIME-Version: 1.0
-Received: by 10.223.72.195 with SMTP id n3mr420135faj.132.1291731613327; Tue,
-	07 Dec 2010 06:20:13 -0800 (PST)
-Received: by 10.223.87.66 with HTTP; Tue, 7 Dec 2010 06:20:13 -0800 (PST)
-Date: Tue, 7 Dec 2010 23:20:13 +0900
-Message-ID: <AANLkTincDFOfi1uhknchFrD_oOBncqLyGwk3BQqBN4r5@mail.gmail.com>
-From: "yannubuntu@gmail.com" <yannubuntu@gmail.com>
-To: grub-devel@gnu.org
-Content-Type: multipart/alternative; boundary=20cf3054a2e1f521670496d2b34f
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Linux Uninstaller + GRUB on 1st track
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <AANLkTincDFOfi1uhknchFrD_oOBncqLyGwk3BQqBN4r5@mail.gmail.com>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost02-IP: [82.69.40.219]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: Linux Uninstaller + GRUB on 1st track
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,33 +43,16 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 07 Dec 2010 14:20:17 -0000
+X-List-Received-Date: Tue, 07 Dec 2010 14:43:00 -0000
 
---20cf3054a2e1f521670496d2b34f
-Content-Type: text/plain; charset=ISO-8859-1
+On Tue, Dec 07, 2010 at 11:20:13PM +0900, yannubuntu@gmail.com wrote:
+>    - I observed that GRUB2 writes on the 50 first sectors of my disk, can it
+>    write between the 50th and 63th sectors ?
 
-Dear all, first of all thank you for your work !
+That depends entirely on the size of the core image, which in turn
+depends on how many modules you (need to) build into it.  It's certainly
+possible for the core image size to exceed the 50-sector mark.
 
-- I am coding a GNU-GPL app that "Uninstals Linux", you may be interested in
-it : http://ubuntuforums.org/showthread.php?p=10210633
-
-- I observed that GRUB2 writes on the 50 first sectors of my disk, can it
-write between the 50th and 63th sectors ?
-
-Best regards
-Yann
-
---20cf3054a2e1f521670496d2b34f
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-
-Dear all, first of all thank you for your work !<br><br>- I am coding a GNU=
--GPL app that &quot;Uninstals Linux&quot;, you may be interested in it : <a=
- href=3D"http://ubuntuforums.org/showthread.php?p=3D10210633">http://ubuntu=
-forums.org/showthread.php?p=3D10210633</a><br>
-<br>- I observed that GRUB2 writes on the 50 first sectors of my disk, can =
-it write between the 50th and 63th sectors ? <br><br>Best regards<br>Yann<b=
-r><br><br>
-
---20cf3054a2e1f521670496d2b34f--
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
