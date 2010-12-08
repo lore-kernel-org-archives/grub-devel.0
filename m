@@ -1,54 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1PQ1EU-00072G-Vt
-	for mharc-grub-devel@gnu.org; Tue, 07 Dec 2010 12:21:43 -0500
-Received: from [140.186.70.92] (port=43203 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1PQ1ES-00070g-3u
-	for grub-devel@gnu.org; Tue, 07 Dec 2010 12:21:41 -0500
+	id 1PQILS-0006yW-ES
+	for mharc-grub-devel@gnu.org; Wed, 08 Dec 2010 06:38:02 -0500
+Received: from [140.186.70.92] (port=51153 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1PQILO-0006wr-JO
+	for grub-devel@gnu.org; Wed, 08 Dec 2010 06:37:59 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1PQ1EN-0005W6-Ju
-	for grub-devel@gnu.org; Tue, 07 Dec 2010 12:21:40 -0500
-Received: from mail-bw0-f43.google.com ([209.85.214.43]:51795)
+	(envelope-from <bvk.groups@gmail.com>) id 1PQILL-0007oF-Dn
+	for grub-devel@gnu.org; Wed, 08 Dec 2010 06:37:58 -0500
+Received: from mail-ww0-f49.google.com ([74.125.82.49]:42598)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1PQ1EN-0005UX-9F
-	for grub-devel@gnu.org; Tue, 07 Dec 2010 12:21:35 -0500
-Received: by bwz14 with SMTP id 14so262902bwz.30
-	for <grub-devel@gnu.org>; Tue, 07 Dec 2010 09:21:34 -0800 (PST)
+	(envelope-from <bvk.groups@gmail.com>) id 1PQILL-0007nu-4a
+	for grub-devel@gnu.org; Wed, 08 Dec 2010 06:37:55 -0500
+Received: by wwb17 with SMTP id 17so1024515wwb.30
+	for <grub-devel@gnu.org>; Wed, 08 Dec 2010 03:37:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:x-enigmail-version:content-type;
-	bh=4cy7zLVUxvKhj8XQ+w23uWpPstLYcInuy7PF/QDcgG4=;
-	b=pwycRsMtQLbTykIqiUOCMwQ1WM0xz/42xbXNBWY5XQbzS8+4o/ZkgTyWw1wGf9AOoG
-	YlHZkyrLKsQCPtBFTfr1CDwG+zl8ubQMlsixfUoJF352vbDIN6J9S8Vs7Rj9KM6wR1uD
-	JpGUums2G/nSClgvBIkbnM/RO8u6QYaSfnqYE=
+	h=domainkey-signature:received:mime-version:received:from:date
+	:message-id:subject:to:content-type;
+	bh=FQTgxNgoW3585XsqrnOI7yX0MJ2gnapu2NdSxOIS6mw=;
+	b=SvsaG1Rk0hR0LVmxtaI1RHTMBfrl0ykl3XCi1C9gPSnSZ7QuLr658fPlRR/L4ii60j
+	Epw8Cta6//fs3OTitZXqrkaiRjBPmW81BTki8tYV701ZVWe/A5kXsu0w9FBuaeNpYxzW
+	380sqam90ZmNeS0h5qLRq/SycWK8gK4V945t8=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=qZfzX4ZcWkOvo+5MoOnes3/LyJPH3xMxkVzsUiP82SW6k5zQ9mqzJCz+5osDXmI16s
-	JHcnF3UIlrK1BxSOC38htNnfqcldwCIaqKRVFHDAEXg1CXakMtqtkyi1+aRU/PeL+Vza
-	YNcaurwy95iEadPJhYchhhIjqO6podqvADApw=
-Received: by 10.204.118.4 with SMTP id t4mr718555bkq.38.1291742493103;
-	Tue, 07 Dec 2010 09:21:33 -0800 (PST)
-Received: from debian.bg45.phnet (gprs59.swisscom-mobile.ch [193.247.250.59])
-	by mx.google.com with ESMTPS id a4sm2453652bka.19.2010.12.07.09.21.30
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Tue, 07 Dec 2010 09:21:31 -0800 (PST)
-Message-ID: <4CFE6D16.4060105@gmail.com>
-Date: Tue, 07 Dec 2010 18:21:26 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.1.15) Gecko/20101030 Icedove/3.0.10
+	h=mime-version:from:date:message-id:subject:to:content-type;
+	b=Egaq2rejg1f/CJ9Ct5vkXwGr8DTBke8Sab8Du+fsdPH6X20Co75zd0H2MD4XTjfnRX
+	h66J2Y/0NJulJcr8qzYIUf8LrVrBYi/P8D1m5bBdqI5t4w5Pv6/OJXZFcgZkFwrj4rr4
+	zc+IpzG8YXtuQpw1hSutovxfVaCd8seiaUPMU=
+Received: by 10.227.169.130 with SMTP id z2mr8849588wby.140.1291808272980;
+	Wed, 08 Dec 2010 03:37:52 -0800 (PST)
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-References: <DA.F2.19545.AC4C9FC4@cdptpa-omtalb.mail.rr.com>
-In-Reply-To: <DA.F2.19545.AC4C9FC4@cdptpa-omtalb.mail.rr.com>
-X-Enigmail-Version: 1.0.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enigF2648673E5F19F63F5A79387"
+Received: by 10.227.128.143 with HTTP; Wed, 8 Dec 2010 03:32:44 -0800 (PST)
+From: BVK Chaitanya <bvk.groups@gmail.com>
+Date: Wed, 8 Dec 2010 17:02:44 +0530
+Message-ID: <AANLkTinW14RHKdZ++uN-pjnUnFmUGBjKMFOHkLZ360j+@mail.gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: multipart/mixed; boundary=20cf3001b4473a9a0e0496e48d31
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Software RAID and Fakeraid
+Subject: [PATCH] Execute menu editor commands with argument scope
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,140 +48,104 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 07 Dec 2010 17:21:41 -0000
+X-List-Received-Date: Wed, 08 Dec 2010 11:38:00 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigF2648673E5F19F63F5A79387
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+--20cf3001b4473a9a0e0496e48d31
+Content-Type: text/plain; charset=ISO-8859-1
 
-On 12/04/2010 05:34 AM, Leslie Rhorer wrote:
->
->  =20
->> -----Original Message-----
->> From: linux-raid-owner@vger.kernel.org [mailto:linux-raid-
->> owner@vger.kernel.org] On Behalf Of Neil Brown
->> Sent: Tuesday, November 30, 2010 4:25 PM
->> To: Phillip Susi
->> Cc: The development of GNU GRUB; John Sheu; linux-raid@vger.kernel.org=
-
->> Subject: Re: Software RAID and Fakeraid
->>
->> On Tue, 30 Nov 2010 14:54:40 -0500 Phillip Susi <psusi@cfl.rr.com> wro=
-te:
->>
->>    =20
->>> On 11/25/2010 5:26 AM, John Sheu wrote:
->>>      =20
->>>> What's the preferred way to differentiate BIOS fakeraid from regular=
-
->>>> software mdraid?
->>>>        =20
->>> The only way I know of is detecting that it is a dmraid device as
->>> opposed to md, which is why grub does it that way.  This worked well =
-in
->>> the past when each tool exclusively handled one type of raid.
->>>
->>>      =20
->>>> I ask this as I'm booting with GRUB2 off a system that has one of
->>>>        =20
->> those
->>    =20
->>>> Intel fakeraid chipsets.  As of a few months ago, the mdadm package
->>>>        =20
->> has
->>    =20
->>>> supported these fakeraid setups, so the RAID array comes up as a
->>>>        =20
->> /dev/md###
->>    =20
->>>> device.  This is unfortunate, as GRUB2 assumes that any device of th=
-e
->>>>        =20
->> type
->>    =20
->>>> /dev/md### must be a pure software RAID device, and in
->>>> util/grub-setup.c:939, tries to install itself to the RAID members
->>>> individually:
->>>>        =20
->>> For grub to support fakeraids activated by the md driver, it needs so=
-me
->>> way to find out that it is actually a fake raid, and not a software
->>> raid.  Adding linux-raid to Cc list to see if they can suggest a way =
-of
->>> doing that.
->>>      =20
->> My feeling is that grub just needs to be a bit more careful.
->>
->> If the members of the md array are partitions, then installing itself =
-in
->> the
->> boot blocks of the devices holding those partitions always makes sense=
-=2E
->>
->> If the members of the md array are whole devices, then installing grub=
- in
->> those devices might make sense depending on specific details of the
->> metadata.  The default should be that it doesn't make sense, but speci=
-fic
->> cases do.
->> e.g. if the metadata (/sys/block/mdX/md/metadata_version) is 0.90 or 1=
-=2E0,
->> and
->> the array is RAID1, then grub should install itself in the *array*, no=
-t in
->> the devices.
->> If the metadata is 1.1, then grub cannot install itself
->> If the metadata is 1.2, then grub can install itself at the start
->> If the metadata is external:imsm then (I think) grub should install it=
-self
->> in
->> the array ... though there are some complexities there.
->>
->> I often wonder why people who add knowledge of md to grub etc don't at=
-
->> least
->> let me know what they are doing in case I can see something obviously
->> wrong
->> with their approach..
->>    =20
-> 	I wonder why GRUB2 only supports 0.90 version superblocks on arrays
-> from which it can boot.  I wonder even more why they seem to keep it a =
-deep,
-> dark secret.  I tore my hair out for days trying to figure out why my
-> upgraded Linux box would not boot.  Under legacy GRUB, it took some
-> fiddling, but 1.x RAID1 arrays were bootable.
->
->
->  =20
-1.x metadata was added this summer. Please upgrade
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
->  =20
+Hi,
 
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+Jordan_U pointed out that setparams command doesn't work when a
+menuentry is executed through menu editor; that is, using Ctrl-x.
+This is because menu editor commands execute as individual commands,
+outside function/menuentry scopes.  So setparams command does not work
+as expected.
+
+Attached patch fixes this issue by executing menu editor commands with a scope.
 
 
 
---------------enigF2648673E5F19F63F5A79387
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+bvk.chaitanya
 
-iF4EAREKAAYFAkz+bRYACgkQNak7dOguQgkG5QD+LXKIVIWHR2JpNNIi2USkmdb4
-5YijT2ece5S4E4uuNLQA/RjV8m0FpJj7mDAxSsfyBEN5yIkvRigRVlVrzOODxNVh
-=OjoD
------END PGP SIGNATURE-----
+--20cf3001b4473a9a0e0496e48d31
+Content-Type: text/x-diff; charset=US-ASCII; name="menu-editor-cmds.patch"
+Content-Disposition: attachment; filename="menu-editor-cmds.patch"
+Content-Transfer-Encoding: base64
+X-Attachment-Id: f_ghg4obyj0
 
---------------enigF2648673E5F19F63F5A79387--
+IyBCYXphYXIgbWVyZ2UgZGlyZWN0aXZlIGZvcm1hdCAyIChCYXphYXIgMC45MCkKIyByZXZpc2lv
+bl9pZDogYnZrLmdyb3Vwc0BnbWFpbC5jb20tMjAxMDEyMDgxMTEzMTEtb3Q5dWk4a3VoMjgybmdp
+ZwojIHRhcmdldF9icmFuY2g6IGZpbGU6Ly8vaG9tZS9idmsvV29yay9ncnViMi9tYWlubGluZS8K
+IyB0ZXN0YW1lbnRfc2hhMTogZDM3YTFkMjcwNjhiZWRjYzBjMjRkZDc1ZGIyZThiZjcyOWFmMjIx
+MAojIHRpbWVzdGFtcDogMjAxMC0xMi0wOCAxNjo0NTowNSArMDUzMAojIGJhc2VfcmV2aXNpb25f
+aWQ6IGNqd2F0c29uQHVidW50dS5jb20tMjAxMDEyMDQxNjE5MjYtXAojICAgZWthYnFqbm9nYWVx
+MGVlbgojIAojIEJlZ2luIHBhdGNoCj09PSBtb2RpZmllZCBmaWxlICdncnViLWNvcmUvbm9ybWFs
+L21lbnVfZW50cnkuYycKLS0tIGdydWItY29yZS9ub3JtYWwvbWVudV9lbnRyeS5jCTIwMTAtMTEt
+MTggMDE6MDg6MDEgKzAwMDAKKysrIGdydWItY29yZS9ub3JtYWwvbWVudV9lbnRyeS5jCTIwMTAt
+MTItMDggMTE6MTM6MTEgKzAwMDAKQEAgLTExNjMsMzcgKzExNjMsMzUgQEAKIHN0YXRpYyBpbnQK
+IHJ1biAoc3RydWN0IHNjcmVlbiAqc2NyZWVuKQogewotICBpbnQgY3VycmxpbmUgPSAwOwotICBj
+aGFyICpuZXh0bGluZTsKKyAgY2hhciAqc2NyaXB0OwogICBpbnQgZXJyc19iZWZvcmU7CiAgIGdy
+dWJfbWVudV90IG1lbnU7Ci0KLSAgYXV0byBncnViX2Vycl90IGVkaXRvcl9nZXRsaW5lIChjaGFy
+ICoqbGluZSwgaW50IGNvbnQpOwotICBncnViX2Vycl90IGVkaXRvcl9nZXRsaW5lIChjaGFyICoq
+bGluZSwgaW50IGNvbnQgX19hdHRyaWJ1dGVfXyAoKHVudXNlZCkpKQotICAgIHsKLSAgICAgIHN0
+cnVjdCBsaW5lICpsaW5lcCA9IHNjcmVlbi0+bGluZXMgKyBjdXJybGluZTsKLSAgICAgIGNoYXIg
+KnA7Ci0KLSAgICAgIGlmIChjdXJybGluZSA+IHNjcmVlbi0+bnVtX2xpbmVzKQotCXsKLQkgICps
+aW5lID0gMDsKLQkgIHJldHVybiAwOwotCX0KLQotICAgICAgLyogVHJpbSBkb3duIHNwYWNlIGNo
+YXJhY3RlcnMuICAqLwotICAgICAgZm9yIChwID0gbGluZXAtPmJ1ZiArIGxpbmVwLT5sZW4gLSAx
+OwotCSAgIHAgPj0gbGluZXAtPmJ1ZiAmJiBncnViX2lzc3BhY2UgKCpwKTsKLQkgICBwLS0pCi0J
+OwotICAgICAgKisrcCA9ICdcMCc7Ci0KLSAgICAgIGxpbmVwLT5sZW4gPSBwIC0gbGluZXAtPmJ1
+ZjsKLSAgICAgIGZvciAocCA9IGxpbmVwLT5idWY7IGdydWJfaXNzcGFjZSAoKnApOyBwKyspCi0J
+OwotICAgICAgKmxpbmUgPSBncnViX3N0cmR1cCAocCk7Ci0gICAgICBjdXJybGluZSsrOwotICAg
+ICAgcmV0dXJuIDA7Ci0gICAgfQorICBjaGFyICpkdW1teVsxXSA9IHsgTlVMTCB9OworCisgIGF1
+dG8gY2hhciAqIGVkaXRvcl9nZXRzb3VyY2UgKHZvaWQpOworICBjaGFyICogZWRpdG9yX2dldHNv
+dXJjZSAodm9pZCkKKyAgeworICAgIGludCBpOworICAgIGludCBzaXplID0gMDsKKyAgICBjaGFy
+ICpzb3VyY2U7CisKKyAgICBmb3IgKGkgPSAwOyBpIDwgc2NyZWVuLT5udW1fbGluZXM7IGkrKykK
+KyAgICAgIHNpemUgKz0gc2NyZWVuLT5saW5lc1tpXS5sZW4gKyAxOworCisgICAgc291cmNlID0g
+Z3J1Yl9tYWxsb2MgKHNpemUgKyAxKTsKKyAgICBpZiAoISBzb3VyY2UpCisgICAgICByZXR1cm4g
+TlVMTDsKKworICAgIHNpemUgPSAwOworICAgIGZvciAoaSA9IDA7IGkgPCBzY3JlZW4tPm51bV9s
+aW5lczsgaSsrKQorICAgICAgeworCWdydWJfc3RyY3B5IChzb3VyY2UgKyBzaXplLCBzY3JlZW4t
+PmxpbmVzW2ldLmJ1Zik7CisJc2l6ZSArPSBzY3JlZW4tPmxpbmVzW2ldLmxlbjsKKwlzb3VyY2Vb
+c2l6ZSsrXSA9ICdcbic7CisgICAgICB9CisgICAgc291cmNlW3NpemVdID0gJ1wwJzsKKyAgICBy
+ZXR1cm4gc291cmNlOworICB9CiAKICAgZ3J1Yl9jbHMgKCk7CiAgIGdydWJfcHJpbnRmICgiICAi
+KTsKQEAgLTEyMTIsMTIgKzEyMTAsMTEgQEAKICAgICB9CiAKICAgLyogRXhlY3V0ZSB0aGUgc2Ny
+aXB0LCBsaW5lIGZvciBsaW5lLiAgKi8KLSAgd2hpbGUgKGN1cnJsaW5lIDwgc2NyZWVuLT5udW1f
+bGluZXMpCi0gICAgewotICAgICAgZWRpdG9yX2dldGxpbmUgKCZuZXh0bGluZSwgMCk7Ci0gICAg
+ICBpZiAoZ3J1Yl9ub3JtYWxfcGFyc2VfbGluZSAobmV4dGxpbmUsIGVkaXRvcl9nZXRsaW5lKSkK
+LQlicmVhazsKLSAgICB9CisgIHNjcmlwdCA9IGVkaXRvcl9nZXRzb3VyY2UgKCk7CisgIGlmICgh
+IHNjcmlwdCkKKyAgICByZXR1cm4gMDsKKyAgZ3J1Yl9zY3JpcHRfZXhlY3V0ZV9zb3VyY2Vjb2Rl
+IChzY3JpcHQsIDAsIGR1bW15KTsKKyAgZ3J1Yl9mcmVlIChzY3JpcHQpOwogCiAgIGlmIChlcnJz
+X2JlZm9yZSAhPSBncnViX2Vycl9wcmludGVkX2Vycm9ycykKICAgICBncnViX3dhaXRfYWZ0ZXJf
+bWVzc2FnZSAoKTsKCiMgQmVnaW4gYnVuZGxlCkl5QkNZWHBoWVhJZ2NtVjJhWE5wYjI0Z1luVnVa
+R3hsSUhZMENpTUtRbHBvT1RGQldTWlRXVGFHR2hVQUFoRmZnRkF3Y1AvLy8xb04KQXc2Ly8vLzZV
+QVNkNjJIb0tBQUFRMVU5STlIcWg2bWpJQnBwazAwWkFCa1lqUnBvMEE1cGlaTW1qQ1lKaWFZQk1B
+aGdqQWpBTkVwdApQVW1UMU5ORFFBQUFBQUdnQUFhSnFhSTlJQTBBeEFBQUFBMEFBSkpDWVFUVEpv
+bnFhWWhsTmtTVDhqUlQxTnFHWk5URzFUS3NpSlpmCllBVlN3cjhhb245b2hoYllZWWJ4b0dJU0li
+cjZpWXRTQ3VtK1FpeVRPNFJwM1FoZ2hJY2dYSStoOVB1YUhIMC9MaUNHK3pMaFZnWm0KQmJXd0dZ
+NUY1YmR1cWVPZVpWV2thY0R6aHVJT1BBVEFnZFVtcUNYendESVlYcmxGM1VFVE1FY3pnRnBMdW95
+ZzFJNkNFQUxXZGxKYwpoUW1ScE40ZU9QaHc4dU5FNWtQdHJFcjlXa3k2YzZ2ZERyd29CTTRsYng4
+N1lTL2pFL0FoNWVodWlkUDZMbHBTalk3bTlXY2t5WEZLCkJwc2pmMVVxRjFzTys3aDZ6R0VOQklj
+YXZGeXd6SS9EOUpyWU5JVy9XcWxCV292bVJqVi9Jb3BQZUwvRmZLQWo2MUoyWmZ3d0ZSWUMKai9x
+WXJVekU2U2hGQUxEcXBqOENFZ0tJTEwwN0FJMDBteWNaQzdVZjRvMWtlSkdoQ2Q4amNaNHUxRzJj
+cFd1cjJJVHg0am96eXJZbwpqb3FnL2tLYXlwdHh3ZUZOb25KbUYyU3JVb0dxazlzRmNyWDNhdXZD
+UTh5c2VPdXgyWFBvdXZSZXFVQzJWS001Ynl5aE1MMmtZdXFWClZkbDF5aGRnVFp0SmViVTBhU2ZH
+OXNIUldFZDBzV1U5R2hUT3FxbTlOSXlpNFlUeE5sT0ZQMTFGMmJkZ3ExcXdWcTM0S294MUdoR0QK
+T0doZmczVTd3RkIxaTF5Z3lwdWd6UjBCUVJSTFUyYXdnQ0xQYmNwNDQrNWpid09HSUtFWTNGRE1M
+QmJ3WUF5alVqWmQydlkzLzk5TwppT2x5VTFPNWhtYnYrMmlINDJINElINE9QeHRVek1iWnI2MThs
+bnh5V1U0TUd3cXM4M1ZGVHJ1OHFYSm04RDI5RjhhVVBrcmJ3MEFXCk5nMm5UVTkxU1BqWWpPcGZs
+T3p1dzk1NVorV3c2am8yMElGRHBXYVZ5ODVMb2VJMFByKzNrS1N0dE8wTHo0Wk9xTWR5UmY2Y08z
+YUgKeXhXdUdqdHdTSlI3N1dTSXFSMkdVT3VGeWdtY3RPelEzY1ZvakdGMzdWeDNPUEJtQnZYM09l
+UHVzMC9QbSt2ZVVLYzRTc1oxUlZaUQpJNTJtb2w3RGV1SVorT09qcTdzdTkybWFIS0ZhaEtiSDhN
+WXNobVd1aDdMaitVOVFScVczUE4zYnF3UndtWUt0THV0clZVUzczd1d6CmViZHgrcnp0S0hqeTdj
+ZkFjWVlOOVpvOEZ0Uk44VTRYOWdkRXFMKzZMUFhsMUM1dTNCK1hJMzQ1SXRQdU1WOFdzRS85MWNZ
+N0RwclQKVGxueE9JdG9HOVJJL01PYU1ZVU1lR1ZXWVlpNWhkNzlLT2NVRjI5ZGdUU2JKYlZzRDBG
+YnhBZ0ZZVnVCNjd5UjVLV0RjSjgwMjlJZQpid05kTlRsT3JkNityZFpwSjJFaWRSQXdqV3ZzOUV4
+bVJaT0lOQlFlbDZpMmV5dWhGbVF6SlhKa1pEMUduSHZ5Mm1ua3R3OUNvdXhOCjZSZzFDZ0UzTHpY
+U0N1RmxKS3hJdDZ0bWJNbkVSMU1uTWxwRmZrc1Y4Vjc5Qythc05pR2FRT1NmV2tZNVdJa2p4OW12
+NDZpcTN1bUsKNExWYkRWM3BWS1RPQnFtWk56Z1ZKTW9aMkFlUi9tdU41Mk0vckNPcjBwbDV1azY1
+WHNLY1kzTk44N2kwSE5scDdVeWJFVG5zL2FhcwpkYjIwNkRkc1VhN095NGhSZ3NDMU15S21VbGVx
+bnB5YTFNcWcrQzF2M2VndmtMaEEweElxN1NJTEZ2TDVyUUVrdG8vMDZMbDFYMjBJCi9vNWJkZnU4
+MDRUcmI4eEVyVENNLzR1NUlwd29TQnRERFFxQQo=
+--20cf3001b4473a9a0e0496e48d31--
 
