@@ -1,48 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1PQngl-0004Kr-7p
-	for mharc-grub-devel@gnu.org; Thu, 09 Dec 2010 16:06:07 -0500
-Received: from [140.186.70.92] (port=48524 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1PQn2L-0002ER-Rx
-	for grub-devel@gnu.org; Thu, 09 Dec 2010 15:24:36 -0500
+	id 1PQoT5-0004Y2-Uw
+	for mharc-grub-devel@gnu.org; Thu, 09 Dec 2010 16:56:04 -0500
+Received: from [140.186.70.92] (port=41917 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1PQoT1-0004WQ-3W
+	for grub-devel@gnu.org; Thu, 09 Dec 2010 16:56:00 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <psusi@cfl.rr.com>) id 1PQmTV-000606-08
-	for grub-devel@gnu.org; Thu, 09 Dec 2010 14:48:22 -0500
-Received: from cdptpa-omtalb.mail.rr.com ([75.180.132.120]:50280)
+	(envelope-from <cjwatson@ubuntu.com>) id 1PQoSz-0002QO-Jx
+	for grub-devel@gnu.org; Thu, 09 Dec 2010 16:55:58 -0500
+Received: from smarthost01.mail.zen.net.uk ([212.23.3.140]:56174)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <psusi@cfl.rr.com>) id 1PQmTU-0005ym-T3
-	for grub-devel@gnu.org; Thu, 09 Dec 2010 14:48:20 -0500
-Authentication-Results: cdptpa-omtalb.mail.rr.com smtp.user=psusi@cfl.rr.com;
-	auth=pass (PLAIN)
-X-Authority-Analysis: v=1.1 cv=Inhw+Jdt7z1D3BivGPfn2aw54OvUEJw5lAn/booRZkE=
-	c=1 sm=0 a=8nJEP1OIZ-IA:10 a=pg4Dpxby4z7sZisWVyJ9NA==:17
-	a=6UHOgz2Oq9M6MrSiv2UA:9 a=UZBFLPYUC8OT27il2W4A:7
-	a=Q24tvMlaTp_lo55QLd2awlMPSvwA:4 a=wPNLvfGTeEIA:10
-	a=pg4Dpxby4z7sZisWVyJ9NA==:117
-X-Cloudmark-Score: 0
-X-Originating-IP: 72.242.190.170
-Received: from [72.242.190.170] ([72.242.190.170:1542] helo=[10.1.1.235])
-	by cdptpa-oedge04.mail.rr.com (envelope-from <psusi@cfl.rr.com>)
-	(ecelerity 2.2.3.46 r()) with ESMTPA
-	id 0E/50-13137-E72310D4; Thu, 09 Dec 2010 19:48:15 +0000
-Message-ID: <4D01328D.9050503@cfl.rr.com>
-Date: Thu, 09 Dec 2010 14:48:29 -0500
-From: Phillip Susi <psusi@cfl.rr.com>
-User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
-	rv:1.9.2.12) Gecko/20101027 Thunderbird/3.1.6
+	(envelope-from <cjwatson@ubuntu.com>) id 1PQoSz-0002Py-CV
+	for grub-devel@gnu.org; Thu, 09 Dec 2010 16:55:57 -0500
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost01.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1PQoSv-00013m-4S
+	for grub-devel@gnu.org; Thu, 09 Dec 2010 21:55:55 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
+	(Debian)) for grub-devel@gnu.org
+	id 1PQoSt-0002ZE-00; Thu, 09 Dec 2010 21:55:51 +0000
+Date: Thu, 9 Dec 2010 21:55:51 +0000
+From: Colin Watson <cjwatson@ubuntu.com>
+To: grub-devel@gnu.org
+Message-ID: <20101209215549.GW21862@riva.ucam.org>
 MIME-Version: 1.0
-To: Neil Brown <neilb@suse.de>
-References: <AANLkTinhWh4FQ7q=Vkym_fd9aucXLMhgzgFuw23Z9o59@mail.gmail.com>	<4CF55680.5010703@cfl.rr.com>	<20101201092508.7023f974@notabene.brown>	<4CF81A16.2010606@cfl.rr.com>	<20101203123615.6edce071@notabene.brown>	<4CF860EB.7010005@cfl.rr.com>
-	<20101209094354.4c6aaa93@notabene.brown>
-In-Reply-To: <20101209094354.4c6aaa93@notabene.brown>
-X-Enigmail-Version: 1.1.1
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-Cc: linux-raid@vger.kernel.org,
-	The development of GNU GRUB <grub-devel@gnu.org>,
-	John Sheu <john.sheu@gmail.com>
-Subject: Re: Software RAID and Fakeraid
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost01-IP: [82.69.40.219]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: [PATCH] gettext ll_CC -> ll fallback
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,61 +41,126 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 09 Dec 2010 21:06:06 -0000
+X-List-Received-Date: Thu, 09 Dec 2010 21:56:00 -0000
 
-On 12/8/2010 5:43 PM, Neil Brown wrote:
-> Could you install to both??  Maybe not...
+This patch brings GRUB's gettext module a bit closer to the normal
+semantics of GNU gettext.  For background, see:
 
-For a fakeraid raid1 you could do both, or either.  For a conventional
-md raid1, or a fakeraid raid0 ( or raid5/6 ) you can not.
+  https://bugs.launchpad.net/ubuntu/+source/grub2/+bug/686788
+  https://code.launchpad.net/~superm1/ubuntu/natty/grub2/chinese-support/+merge/43023
 
-> What exactly needs to be installed?  My understanding is that you need to
-> install a boot block which cal load a larger chunk from some fixed location,
-> and the larger chunk understands raid and filesystems and everything and can
-> figure out what to do.
-> Where do you install that larger chunk??
+In short, languages which have ll_CC.mo rather than ll.mo don't work
+right now.  Those languages are typically ones where the dialect or
+writing system varies a lot between the regions where it's spoken:
+zh_CN/zh_TW and pt/pt_BR are the most common cases I run into.  In some
+cases it's reasonable to have a base ll.mo (Portuguese) whereas in other
+cases it isn't (Chinese).  util/grub.d/00_header.in truncates $LANG at
+the first '_', so it always loses the country part of the locale.
 
-The larger chunk is called the core image in grub terminology.  It is
-generated during installation and written to /boot/grub/core.img and
-contains the main kernel plus all disk, filesystem, and abstraction
-modules required to access /boot/grub and load more modules and the
-config file from there.  The MBR can be written with blocklists directly
-pointing to that file, but this is inherently unreliable ( and not even
-possible on some filesystems that do things like tail packing ) so it is
-preferred to copy the core image to the embed area immediately following
-the MBR, or to the BIOS boot partition if you are using GPT.
+GNU gettext first tries ll_CC, then ll, which is the right way to deal
+with this.  (Actually, it's a bit more complicated than that, but most
+of the additional complexity is irrelevant to GRUB.)  I looked at
+whether util/grub.d/00_header.in should do this, but I don't think this
+should be decided at grub-mkconfig time; it would be better for GRUB's
+gettext module to handle the fallback logic, just as it already looks
+for compressed locale files.
 
-> I'd be happy to get mdadm to provide useful information for grub if I knew
-> what information was needed, and knew that grub would use it.
-> It would probably be an extension to "mdadm --detail --export".
+2010-12-09  Colin Watson  <cjwatson@ubuntu.com>
 
-What grub really needs to know is whether or not the array is accessible
-via the bios int 13.  If it is not, then we need to figure out which
-abstraction modules are needed to access the array ( md and possibly lvm
-), build them into the core image, and install the mbr and core image to
-the underlying physical disks.  If it is an int13 device, then the md
-module is not required.
+	* grub-core/gettext/gettext.c (grub_gettext_init_ext): Factor out
+	.mo/.mo.gz opening sequence to ...
+	(grub_mofile_open_lang): ... here.
+	(grub_gettext_init_ext): If opening ll_CC fails, try ll.
+	* util/grub.d/00_header.in (grub_lang): Include country part of
+	locale.
 
-If mdadm --detail --export lists the metadata type being used, we can
-probably use that to infer whether it is conventional md metadata, or
-fakeraid metadata, and thus assume int13 access, but it might be better
-to get a more explicit statement from mdadm about whether it is fakeraid
-or some kind of pure software raid, whether it be conventional md or
-otherwise.
+=== modified file 'grub-core/gettext/gettext.c'
+--- grub-core/gettext/gettext.c	2010-09-30 19:07:51 +0000
++++ grub-core/gettext/gettext.c	2010-12-09 21:35:56 +0000
+@@ -261,24 +261,16 @@ grub_mofile_open (const char *filename)
+   return fd_mo;
+ }
+ 
++/* Returning grub_file_t would be more natural, but grub_mofile_open assigns
++   to fd_mo anyway ...  */
+ static void
+-grub_gettext_init_ext (const char *lang)
++grub_mofile_open_lang (const char *locale_dir, const char *locale)
+ {
+   char *mo_file;
+-  char *locale_dir;
+-
+-  locale_dir = grub_env_get ("locale_dir");
+-  if (locale_dir == NULL)
+-    {
+-      grub_dprintf ("gettext", "locale_dir variable is not set up.\n");
+-      return;
+-    }
+-
+-  fd_mo = NULL;
+ 
+   /* mo_file e.g.: /boot/grub/locale/ca.mo   */
+ 
+-  mo_file = grub_xasprintf ("%s/%s.mo", locale_dir, lang);
++  mo_file = grub_xasprintf ("%s/%s.mo", locale_dir, locale);
+   if (!mo_file)
+     return;
+ 
+@@ -295,6 +287,38 @@ grub_gettext_init_ext (const char *lang)
+ 	return;
+       fd_mo = grub_mofile_open (mo_file);
+     }
++}
++
++static void
++grub_gettext_init_ext (const char *locale)
++{
++  char *locale_dir;
++
++  locale_dir = grub_env_get ("locale_dir");
++  if (locale_dir == NULL)
++    {
++      grub_dprintf ("gettext", "locale_dir variable is not set up.\n");
++      return;
++    }
++
++  fd_mo = NULL;
++
++  grub_mofile_open_lang (locale_dir, locale);
++
++  /* ll_CC didn't work, so try ll.  */
++  if (fd_mo == NULL)
++    {
++      char *lang = grub_strdup (locale);
++      char *underscore = grub_strchr (lang, '_');
++
++      if (underscore)
++	{
++	  *underscore = '\0';
++	  grub_mofile_open_lang (locale_dir, lang);
++	}
++
++      grub_free (lang);
++    }
+ 
+   if (fd_mo)
+     {
 
-Things get a little tricky with md using the whole disks instead of
-partitions in them.  In that case, it is simply not possible to install
-grub if using 1.1.  For 0.9 and 1.0, it is possible iff it is a
-partitioned array and therefore, the primary component disk appears to
-have a valid partition table and embed area and the stripe size is >=
-32k ( except for raid1 ).  Even then it is only possible to install grub
-to the primary disk, which obviously means you can not boot if that disk
-fails, so this isn't a desirable setup.
+=== modified file 'util/grub.d/00_header.in'
+--- util/grub.d/00_header.in	2010-09-18 23:15:44 +0000
++++ util/grub.d/00_header.in	2010-12-08 20:59:35 +0000
+@@ -23,7 +23,7 @@ prefix=@prefix@
+ exec_prefix=@exec_prefix@
+ libdir=@libdir@
+ locale_dir=`echo ${GRUB_PREFIX}/locale | sed ${transform}`
+-grub_lang=`echo $LANG | cut -d _ -f 1`
++grub_lang=`echo $LANG | cut -d . -f 1`
+ 
+ . ${libdir}/grub/grub-mkconfig_lib
+ 
 
-I suppose it could be possible to install with 1.2, if mdadm can point
-grub to a location it can install the core to, instead of the embed area
-( since the md metadata is there ).  This would probably be the leftover
-space at the end of the disk, that is not part of a stripe ( but still
-needs to be >= 32k ).  This would even allow you to install to all
-components and have redundant boot from each of them.
+Thanks,
+
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
