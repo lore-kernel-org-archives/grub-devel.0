@@ -1,30 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1PQmpy-0006rW-9b
-	for mharc-grub-devel@gnu.org; Thu, 09 Dec 2010 15:11:34 -0500
-Received: from [140.186.70.92] (port=36003 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1PQmpr-00068E-Mx
-	for grub-devel@gnu.org; Thu, 09 Dec 2010 15:11:31 -0500
+	id 1PQngl-0004Kr-7p
+	for mharc-grub-devel@gnu.org; Thu, 09 Dec 2010 16:06:07 -0500
+Received: from [140.186.70.92] (port=48524 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1PQn2L-0002ER-Rx
+	for grub-devel@gnu.org; Thu, 09 Dec 2010 15:24:36 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jordan@tystent.net>) id 1PQmil-0000qG-8x
-	for grub-devel@gnu.org; Thu, 09 Dec 2010 15:04:08 -0500
-Received: from mail03.websecurestores.com ([209.147.121.136]:2756)
+	(envelope-from <psusi@cfl.rr.com>) id 1PQmTV-000606-08
+	for grub-devel@gnu.org; Thu, 09 Dec 2010 14:48:22 -0500
+Received: from cdptpa-omtalb.mail.rr.com ([75.180.132.120]:50280)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jordan@tystent.net>) id 1PQmil-0000pr-0U
-	for grub-devel@gnu.org; Thu, 09 Dec 2010 15:04:07 -0500
-Received: from c-75-70-110-173.hsd1.co.comcast.net [75.70.110.173] by
-	mail03.websecurestores.com with SMTP; Thu, 9 Dec 2010 12:03:11 -0800
-From: "Jordan" <jordan@tystent.net>
-To: <grub-devel@gnu.org>
-Date: Thu, 9 Dec 2010 13:02:40 -0700
-Message-ID: <000a01cb97dc$0900d580$9902a8c0@tystent3>
+	(envelope-from <psusi@cfl.rr.com>) id 1PQmTU-0005ym-T3
+	for grub-devel@gnu.org; Thu, 09 Dec 2010 14:48:20 -0500
+Authentication-Results: cdptpa-omtalb.mail.rr.com smtp.user=psusi@cfl.rr.com;
+	auth=pass (PLAIN)
+X-Authority-Analysis: v=1.1 cv=Inhw+Jdt7z1D3BivGPfn2aw54OvUEJw5lAn/booRZkE=
+	c=1 sm=0 a=8nJEP1OIZ-IA:10 a=pg4Dpxby4z7sZisWVyJ9NA==:17
+	a=6UHOgz2Oq9M6MrSiv2UA:9 a=UZBFLPYUC8OT27il2W4A:7
+	a=Q24tvMlaTp_lo55QLd2awlMPSvwA:4 a=wPNLvfGTeEIA:10
+	a=pg4Dpxby4z7sZisWVyJ9NA==:117
+X-Cloudmark-Score: 0
+X-Originating-IP: 72.242.190.170
+Received: from [72.242.190.170] ([72.242.190.170:1542] helo=[10.1.1.235])
+	by cdptpa-oedge04.mail.rr.com (envelope-from <psusi@cfl.rr.com>)
+	(ecelerity 2.2.3.46 r()) with ESMTPA
+	id 0E/50-13137-E72310D4; Thu, 09 Dec 2010 19:48:15 +0000
+Message-ID: <4D01328D.9050503@cfl.rr.com>
+Date: Thu, 09 Dec 2010 14:48:29 -0500
+From: Phillip Susi <psusi@cfl.rr.com>
+User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
+	rv:1.9.2.12) Gecko/20101027 Thunderbird/3.1.6
 MIME-Version: 1.0
-Content-Type: multipart/alternative;
-	boundary="----=_NextPart_000_000B_01CB97A1.5CA1FD80"
-X-Mailer: Microsoft Office Outlook 11
-Thread-Index: AcuX3Ahs+KmELRGIQP+YDBNMqNKf7g==
-X-MimeOLE: Produced By Microsoft MimeOLE V6.00.2900.3664
-X-detected-operating-system: by eggs.gnu.org: Windows 2000 SP4, XP SP1+
-Subject: why is crypt package missing dsa, rsa, elgamal, etc?
+To: Neil Brown <neilb@suse.de>
+References: <AANLkTinhWh4FQ7q=Vkym_fd9aucXLMhgzgFuw23Z9o59@mail.gmail.com>	<4CF55680.5010703@cfl.rr.com>	<20101201092508.7023f974@notabene.brown>	<4CF81A16.2010606@cfl.rr.com>	<20101203123615.6edce071@notabene.brown>	<4CF860EB.7010005@cfl.rr.com>
+	<20101209094354.4c6aaa93@notabene.brown>
+In-Reply-To: <20101209094354.4c6aaa93@notabene.brown>
+X-Enigmail-Version: 1.1.1
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+Cc: linux-raid@vger.kernel.org,
+	The development of GNU GRUB <grub-devel@gnu.org>,
+	John Sheu <john.sheu@gmail.com>
+Subject: Re: Software RAID and Fakeraid
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -37,181 +55,61 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 09 Dec 2010 20:11:31 -0000
+X-List-Received-Date: Thu, 09 Dec 2010 21:06:06 -0000
 
-This is a multi-part message in MIME format.
+On 12/8/2010 5:43 PM, Neil Brown wrote:
+> Could you install to both??  Maybe not...
 
-------=_NextPart_000_000B_01CB97A1.5CA1FD80
-Content-Type: text/plain;
-	charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+For a fakeraid raid1 you could do both, or either.  For a conventional
+md raid1, or a fakeraid raid0 ( or raid5/6 ) you can not.
 
-This is my first-ever query in this forum - please be kind !
+> What exactly needs to be installed?  My understanding is that you need to
+> install a boot block which cal load a larger chunk from some fixed location,
+> and the larger chunk understands raid and filesystems and everything and can
+> figure out what to do.
+> Where do you install that larger chunk??
 
- 
+The larger chunk is called the core image in grub terminology.  It is
+generated during installation and written to /boot/grub/core.img and
+contains the main kernel plus all disk, filesystem, and abstraction
+modules required to access /boot/grub and load more modules and the
+config file from there.  The MBR can be written with blocklists directly
+pointing to that file, but this is inherently unreliable ( and not even
+possible on some filesystems that do things like tail packing ) so it is
+preferred to copy the core image to the embed area immediately following
+the MBR, or to the BIOS boot partition if you are using GPT.
 
-I've been poking around in the GRUB2 code lately, and noticed that part of
-the libgcrypt package doesn't get included in the built modules.  I see how
-the Python script translates the standard libgcrypt source files into new
-ones that can compile in the GRUB build environment, but I also notice that
-DSA, RSA, ElGamal, ECC, PrimeGen(?) do not actually get compiled.  Perhaps
-this is because they rely on some other functionality that isn't present,
-such as MPI (multiple-precision integers) ?  (a side effect is that several
-source files are translated and then not used.)
+> I'd be happy to get mdadm to provide useful information for grub if I knew
+> what information was needed, and knew that grub would use it.
+> It would probably be an extension to "mdadm --detail --export".
 
- 
+What grub really needs to know is whether or not the array is accessible
+via the bios int 13.  If it is not, then we need to figure out which
+abstraction modules are needed to access the array ( md and possibly lvm
+), build them into the core image, and install the mbr and core image to
+the underlying physical disks.  If it is an int13 device, then the md
+module is not required.
 
-What would it take to get them working?  Has anyone looked at this before to
-size it up?
+If mdadm --detail --export lists the metadata type being used, we can
+probably use that to infer whether it is conventional md metadata, or
+fakeraid metadata, and thus assume int13 access, but it might be better
+to get a more explicit statement from mdadm about whether it is fakeraid
+or some kind of pure software raid, whether it be conventional md or
+otherwise.
 
- 
+Things get a little tricky with md using the whole disks instead of
+partitions in them.  In that case, it is simply not possible to install
+grub if using 1.1.  For 0.9 and 1.0, it is possible iff it is a
+partitioned array and therefore, the primary component disk appears to
+have a valid partition table and embed area and the stripe size is >=
+32k ( except for raid1 ).  Even then it is only possible to install grub
+to the primary disk, which obviously means you can not boot if that disk
+fails, so this isn't a desirable setup.
 
-I have an application to verify a DSA signature during the bootloader, and
-without it I'll have to propose a different approach to my customer.
-
- 
-
-Thanks,
-
-Jordan
-
- 
-
-
-------=_NextPart_000_000B_01CB97A1.5CA1FD80
-Content-Type: text/html;
-	charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
-
-<html xmlns:o=3D"urn:schemas-microsoft-com:office:office" =
-xmlns:w=3D"urn:schemas-microsoft-com:office:word" =
-xmlns:st1=3D"urn:schemas-microsoft-com:office:smarttags" =
-xmlns=3D"http://www.w3.org/TR/REC-html40">
-
-<head>
-<meta http-equiv=3DContent-Type content=3D"text/html; =
-charset=3Dus-ascii">
-<meta name=3DGenerator content=3D"Microsoft Word 11 (filtered medium)">
-<o:SmartTagType =
-namespaceuri=3D"urn:schemas-microsoft-com:office:smarttags"
- name=3D"place"/>
-<o:SmartTagType =
-namespaceuri=3D"urn:schemas-microsoft-com:office:smarttags"
- name=3D"country-region"/>
-<!--[if !mso]>
-<style>
-st1\:*{behavior:url(#default#ieooui) }
-</style>
-<![endif]-->
-<style>
-<!--
- /* Style Definitions */
- p.MsoNormal, li.MsoNormal, div.MsoNormal
-	{margin:0in;
-	margin-bottom:.0001pt;
-	font-size:12.0pt;
-	font-family:"Times New Roman";}
-a:link, span.MsoHyperlink
-	{color:blue;
-	text-decoration:underline;}
-a:visited, span.MsoHyperlinkFollowed
-	{color:purple;
-	text-decoration:underline;}
-span.EmailStyle17
-	{mso-style-type:personal-compose;
-	font-family:Arial;
-	color:windowtext;}
-@page Section1
-	{size:8.5in 11.0in;
-	margin:1.0in 1.25in 1.0in 1.25in;}
-div.Section1
-	{page:Section1;}
--->
-</style>
-
-</head>
-
-<body lang=3DEN-US link=3Dblue vlink=3Dpurple>
-
-<div class=3DSection1>
-
-<p class=3DMsoNormal><font size=3D2 face=3DArial><span =
-style=3D'font-size:10.0pt;
-font-family:Arial'>This is my first-ever query in this forum &#8211; =
-please be
-kind !<o:p></o:p></span></font></p>
-
-<p class=3DMsoNormal><font size=3D2 face=3DArial><span =
-style=3D'font-size:10.0pt;
-font-family:Arial'><o:p>&nbsp;</o:p></span></font></p>
-
-<p class=3DMsoNormal><font size=3D2 face=3DArial><span =
-style=3D'font-size:10.0pt;
-font-family:Arial'>I&#8217;ve been poking around in the GRUB2 code =
-lately, and
-noticed that part of the libgcrypt package doesn&#8217;t get included in =
-the
-built modules.&nbsp; I see how the Python script translates the standard
-libgcrypt source files into new ones that can compile in the GRUB build
-environment, but I also notice that DSA, RSA, ElGamal, ECC, PrimeGen(?) =
-do not
-actually get compiled.&nbsp; Perhaps this is because they rely on some =
-other
-functionality that isn&#8217;t present, such as MPI (multiple-precision
-integers) ?&nbsp; (a side effect is that several source files are =
-translated
-and then not used.)<o:p></o:p></span></font></p>
-
-<p class=3DMsoNormal><font size=3D2 face=3DArial><span =
-style=3D'font-size:10.0pt;
-font-family:Arial'><o:p>&nbsp;</o:p></span></font></p>
-
-<p class=3DMsoNormal><font size=3D2 face=3DArial><span =
-style=3D'font-size:10.0pt;
-font-family:Arial'>What would it take to get them working?&nbsp; Has =
-anyone
-looked at this before to size it up?<o:p></o:p></span></font></p>
-
-<p class=3DMsoNormal><font size=3D2 face=3DArial><span =
-style=3D'font-size:10.0pt;
-font-family:Arial'><o:p>&nbsp;</o:p></span></font></p>
-
-<p class=3DMsoNormal><font size=3D2 face=3DArial><span =
-style=3D'font-size:10.0pt;
-font-family:Arial'>I have an application to verify a DSA signature =
-during the
-bootloader, and without it I&#8217;ll have to propose a different =
-approach to
-my customer.<o:p></o:p></span></font></p>
-
-<p class=3DMsoNormal><font size=3D2 face=3DArial><span =
-style=3D'font-size:10.0pt;
-font-family:Arial'><o:p>&nbsp;</o:p></span></font></p>
-
-<p class=3DMsoNormal><font size=3D2 face=3DArial><span =
-style=3D'font-size:10.0pt;
-font-family:Arial'>Thanks,<o:p></o:p></span></font></p>
-
-<p class=3DMsoNormal><st1:place w:st=3D"on"><st1:country-region =
-w:st=3D"on"><font
-  size=3D2 face=3DArial><span =
-style=3D'font-size:10.0pt;font-family:Arial'>Jordan</span></font></st1:co=
-untry-region></st1:place><font
-size=3D2 face=3DArial><span =
-style=3D'font-size:10.0pt;font-family:Arial'><o:p></o:p></span></font></p=
->
-
-<p class=3DMsoNormal><font size=3D3 face=3D"Times New Roman"><span =
-style=3D'font-size:
-12.0pt'><o:p>&nbsp;</o:p></span></font></p>
-
-</div>
-
-</body>
-
-</html>
-
-------=_NextPart_000_000B_01CB97A1.5CA1FD80--
-
-
+I suppose it could be possible to install with 1.2, if mdadm can point
+grub to a location it can install the core to, instead of the embed area
+( since the md metadata is there ).  This would probably be the leftover
+space at the end of the disk, that is not part of a stripe ( but still
+needs to be >= 32k ).  This would even allow you to install to all
+components and have redundant boot from each of them.
 
