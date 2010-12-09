@@ -1,41 +1,30 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1PQILS-0006yW-ES
-	for mharc-grub-devel@gnu.org; Wed, 08 Dec 2010 06:38:02 -0500
-Received: from [140.186.70.92] (port=51153 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1PQILO-0006wr-JO
-	for grub-devel@gnu.org; Wed, 08 Dec 2010 06:37:59 -0500
+	id 1PQmpy-0006rW-9b
+	for mharc-grub-devel@gnu.org; Thu, 09 Dec 2010 15:11:34 -0500
+Received: from [140.186.70.92] (port=36003 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1PQmpr-00068E-Mx
+	for grub-devel@gnu.org; Thu, 09 Dec 2010 15:11:31 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <bvk.groups@gmail.com>) id 1PQILL-0007oF-Dn
-	for grub-devel@gnu.org; Wed, 08 Dec 2010 06:37:58 -0500
-Received: from mail-ww0-f49.google.com ([74.125.82.49]:42598)
+	(envelope-from <jordan@tystent.net>) id 1PQmil-0000qG-8x
+	for grub-devel@gnu.org; Thu, 09 Dec 2010 15:04:08 -0500
+Received: from mail03.websecurestores.com ([209.147.121.136]:2756)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <bvk.groups@gmail.com>) id 1PQILL-0007nu-4a
-	for grub-devel@gnu.org; Wed, 08 Dec 2010 06:37:55 -0500
-Received: by wwb17 with SMTP id 17so1024515wwb.30
-	for <grub-devel@gnu.org>; Wed, 08 Dec 2010 03:37:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:mime-version:received:from:date
-	:message-id:subject:to:content-type;
-	bh=FQTgxNgoW3585XsqrnOI7yX0MJ2gnapu2NdSxOIS6mw=;
-	b=SvsaG1Rk0hR0LVmxtaI1RHTMBfrl0ykl3XCi1C9gPSnSZ7QuLr658fPlRR/L4ii60j
-	Epw8Cta6//fs3OTitZXqrkaiRjBPmW81BTki8tYV701ZVWe/A5kXsu0w9FBuaeNpYxzW
-	380sqam90ZmNeS0h5qLRq/SycWK8gK4V945t8=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:from:date:message-id:subject:to:content-type;
-	b=Egaq2rejg1f/CJ9Ct5vkXwGr8DTBke8Sab8Du+fsdPH6X20Co75zd0H2MD4XTjfnRX
-	h66J2Y/0NJulJcr8qzYIUf8LrVrBYi/P8D1m5bBdqI5t4w5Pv6/OJXZFcgZkFwrj4rr4
-	zc+IpzG8YXtuQpw1hSutovxfVaCd8seiaUPMU=
-Received: by 10.227.169.130 with SMTP id z2mr8849588wby.140.1291808272980;
-	Wed, 08 Dec 2010 03:37:52 -0800 (PST)
+	(envelope-from <jordan@tystent.net>) id 1PQmil-0000pr-0U
+	for grub-devel@gnu.org; Thu, 09 Dec 2010 15:04:07 -0500
+Received: from c-75-70-110-173.hsd1.co.comcast.net [75.70.110.173] by
+	mail03.websecurestores.com with SMTP; Thu, 9 Dec 2010 12:03:11 -0800
+From: "Jordan" <jordan@tystent.net>
+To: <grub-devel@gnu.org>
+Date: Thu, 9 Dec 2010 13:02:40 -0700
+Message-ID: <000a01cb97dc$0900d580$9902a8c0@tystent3>
 MIME-Version: 1.0
-Received: by 10.227.128.143 with HTTP; Wed, 8 Dec 2010 03:32:44 -0800 (PST)
-From: BVK Chaitanya <bvk.groups@gmail.com>
-Date: Wed, 8 Dec 2010 17:02:44 +0530
-Message-ID: <AANLkTinW14RHKdZ++uN-pjnUnFmUGBjKMFOHkLZ360j+@mail.gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary=20cf3001b4473a9a0e0496e48d31
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: [PATCH] Execute menu editor commands with argument scope
+Content-Type: multipart/alternative;
+	boundary="----=_NextPart_000_000B_01CB97A1.5CA1FD80"
+X-Mailer: Microsoft Office Outlook 11
+Thread-Index: AcuX3Ahs+KmELRGIQP+YDBNMqNKf7g==
+X-MimeOLE: Produced By Microsoft MimeOLE V6.00.2900.3664
+X-detected-operating-system: by eggs.gnu.org: Windows 2000 SP4, XP SP1+
+Subject: why is crypt package missing dsa, rsa, elgamal, etc?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,104 +37,181 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 08 Dec 2010 11:38:00 -0000
+X-List-Received-Date: Thu, 09 Dec 2010 20:11:31 -0000
 
---20cf3001b4473a9a0e0496e48d31
-Content-Type: text/plain; charset=ISO-8859-1
+This is a multi-part message in MIME format.
 
-Hi,
+------=_NextPart_000_000B_01CB97A1.5CA1FD80
+Content-Type: text/plain;
+	charset="us-ascii"
+Content-Transfer-Encoding: 7bit
+
+This is my first-ever query in this forum - please be kind !
+
+ 
+
+I've been poking around in the GRUB2 code lately, and noticed that part of
+the libgcrypt package doesn't get included in the built modules.  I see how
+the Python script translates the standard libgcrypt source files into new
+ones that can compile in the GRUB build environment, but I also notice that
+DSA, RSA, ElGamal, ECC, PrimeGen(?) do not actually get compiled.  Perhaps
+this is because they rely on some other functionality that isn't present,
+such as MPI (multiple-precision integers) ?  (a side effect is that several
+source files are translated and then not used.)
+
+ 
+
+What would it take to get them working?  Has anyone looked at this before to
+size it up?
+
+ 
+
+I have an application to verify a DSA signature during the bootloader, and
+without it I'll have to propose a different approach to my customer.
+
+ 
+
+Thanks,
+
+Jordan
+
+ 
 
 
-Jordan_U pointed out that setparams command doesn't work when a
-menuentry is executed through menu editor; that is, using Ctrl-x.
-This is because menu editor commands execute as individual commands,
-outside function/menuentry scopes.  So setparams command does not work
-as expected.
+------=_NextPart_000_000B_01CB97A1.5CA1FD80
+Content-Type: text/html;
+	charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 
-Attached patch fixes this issue by executing menu editor commands with a scope.
+<html xmlns:o=3D"urn:schemas-microsoft-com:office:office" =
+xmlns:w=3D"urn:schemas-microsoft-com:office:word" =
+xmlns:st1=3D"urn:schemas-microsoft-com:office:smarttags" =
+xmlns=3D"http://www.w3.org/TR/REC-html40">
+
+<head>
+<meta http-equiv=3DContent-Type content=3D"text/html; =
+charset=3Dus-ascii">
+<meta name=3DGenerator content=3D"Microsoft Word 11 (filtered medium)">
+<o:SmartTagType =
+namespaceuri=3D"urn:schemas-microsoft-com:office:smarttags"
+ name=3D"place"/>
+<o:SmartTagType =
+namespaceuri=3D"urn:schemas-microsoft-com:office:smarttags"
+ name=3D"country-region"/>
+<!--[if !mso]>
+<style>
+st1\:*{behavior:url(#default#ieooui) }
+</style>
+<![endif]-->
+<style>
+<!--
+ /* Style Definitions */
+ p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{margin:0in;
+	margin-bottom:.0001pt;
+	font-size:12.0pt;
+	font-family:"Times New Roman";}
+a:link, span.MsoHyperlink
+	{color:blue;
+	text-decoration:underline;}
+a:visited, span.MsoHyperlinkFollowed
+	{color:purple;
+	text-decoration:underline;}
+span.EmailStyle17
+	{mso-style-type:personal-compose;
+	font-family:Arial;
+	color:windowtext;}
+@page Section1
+	{size:8.5in 11.0in;
+	margin:1.0in 1.25in 1.0in 1.25in;}
+div.Section1
+	{page:Section1;}
+-->
+</style>
+
+</head>
+
+<body lang=3DEN-US link=3Dblue vlink=3Dpurple>
+
+<div class=3DSection1>
+
+<p class=3DMsoNormal><font size=3D2 face=3DArial><span =
+style=3D'font-size:10.0pt;
+font-family:Arial'>This is my first-ever query in this forum &#8211; =
+please be
+kind !<o:p></o:p></span></font></p>
+
+<p class=3DMsoNormal><font size=3D2 face=3DArial><span =
+style=3D'font-size:10.0pt;
+font-family:Arial'><o:p>&nbsp;</o:p></span></font></p>
+
+<p class=3DMsoNormal><font size=3D2 face=3DArial><span =
+style=3D'font-size:10.0pt;
+font-family:Arial'>I&#8217;ve been poking around in the GRUB2 code =
+lately, and
+noticed that part of the libgcrypt package doesn&#8217;t get included in =
+the
+built modules.&nbsp; I see how the Python script translates the standard
+libgcrypt source files into new ones that can compile in the GRUB build
+environment, but I also notice that DSA, RSA, ElGamal, ECC, PrimeGen(?) =
+do not
+actually get compiled.&nbsp; Perhaps this is because they rely on some =
+other
+functionality that isn&#8217;t present, such as MPI (multiple-precision
+integers) ?&nbsp; (a side effect is that several source files are =
+translated
+and then not used.)<o:p></o:p></span></font></p>
+
+<p class=3DMsoNormal><font size=3D2 face=3DArial><span =
+style=3D'font-size:10.0pt;
+font-family:Arial'><o:p>&nbsp;</o:p></span></font></p>
+
+<p class=3DMsoNormal><font size=3D2 face=3DArial><span =
+style=3D'font-size:10.0pt;
+font-family:Arial'>What would it take to get them working?&nbsp; Has =
+anyone
+looked at this before to size it up?<o:p></o:p></span></font></p>
+
+<p class=3DMsoNormal><font size=3D2 face=3DArial><span =
+style=3D'font-size:10.0pt;
+font-family:Arial'><o:p>&nbsp;</o:p></span></font></p>
+
+<p class=3DMsoNormal><font size=3D2 face=3DArial><span =
+style=3D'font-size:10.0pt;
+font-family:Arial'>I have an application to verify a DSA signature =
+during the
+bootloader, and without it I&#8217;ll have to propose a different =
+approach to
+my customer.<o:p></o:p></span></font></p>
+
+<p class=3DMsoNormal><font size=3D2 face=3DArial><span =
+style=3D'font-size:10.0pt;
+font-family:Arial'><o:p>&nbsp;</o:p></span></font></p>
+
+<p class=3DMsoNormal><font size=3D2 face=3DArial><span =
+style=3D'font-size:10.0pt;
+font-family:Arial'>Thanks,<o:p></o:p></span></font></p>
+
+<p class=3DMsoNormal><st1:place w:st=3D"on"><st1:country-region =
+w:st=3D"on"><font
+  size=3D2 face=3DArial><span =
+style=3D'font-size:10.0pt;font-family:Arial'>Jordan</span></font></st1:co=
+untry-region></st1:place><font
+size=3D2 face=3DArial><span =
+style=3D'font-size:10.0pt;font-family:Arial'><o:p></o:p></span></font></p=
+>
+
+<p class=3DMsoNormal><font size=3D3 face=3D"Times New Roman"><span =
+style=3D'font-size:
+12.0pt'><o:p>&nbsp;</o:p></span></font></p>
+
+</div>
+
+</body>
+
+</html>
+
+------=_NextPart_000_000B_01CB97A1.5CA1FD80--
 
 
-
-
-bvk.chaitanya
-
---20cf3001b4473a9a0e0496e48d31
-Content-Type: text/x-diff; charset=US-ASCII; name="menu-editor-cmds.patch"
-Content-Disposition: attachment; filename="menu-editor-cmds.patch"
-Content-Transfer-Encoding: base64
-X-Attachment-Id: f_ghg4obyj0
-
-IyBCYXphYXIgbWVyZ2UgZGlyZWN0aXZlIGZvcm1hdCAyIChCYXphYXIgMC45MCkKIyByZXZpc2lv
-bl9pZDogYnZrLmdyb3Vwc0BnbWFpbC5jb20tMjAxMDEyMDgxMTEzMTEtb3Q5dWk4a3VoMjgybmdp
-ZwojIHRhcmdldF9icmFuY2g6IGZpbGU6Ly8vaG9tZS9idmsvV29yay9ncnViMi9tYWlubGluZS8K
-IyB0ZXN0YW1lbnRfc2hhMTogZDM3YTFkMjcwNjhiZWRjYzBjMjRkZDc1ZGIyZThiZjcyOWFmMjIx
-MAojIHRpbWVzdGFtcDogMjAxMC0xMi0wOCAxNjo0NTowNSArMDUzMAojIGJhc2VfcmV2aXNpb25f
-aWQ6IGNqd2F0c29uQHVidW50dS5jb20tMjAxMDEyMDQxNjE5MjYtXAojICAgZWthYnFqbm9nYWVx
-MGVlbgojIAojIEJlZ2luIHBhdGNoCj09PSBtb2RpZmllZCBmaWxlICdncnViLWNvcmUvbm9ybWFs
-L21lbnVfZW50cnkuYycKLS0tIGdydWItY29yZS9ub3JtYWwvbWVudV9lbnRyeS5jCTIwMTAtMTEt
-MTggMDE6MDg6MDEgKzAwMDAKKysrIGdydWItY29yZS9ub3JtYWwvbWVudV9lbnRyeS5jCTIwMTAt
-MTItMDggMTE6MTM6MTEgKzAwMDAKQEAgLTExNjMsMzcgKzExNjMsMzUgQEAKIHN0YXRpYyBpbnQK
-IHJ1biAoc3RydWN0IHNjcmVlbiAqc2NyZWVuKQogewotICBpbnQgY3VycmxpbmUgPSAwOwotICBj
-aGFyICpuZXh0bGluZTsKKyAgY2hhciAqc2NyaXB0OwogICBpbnQgZXJyc19iZWZvcmU7CiAgIGdy
-dWJfbWVudV90IG1lbnU7Ci0KLSAgYXV0byBncnViX2Vycl90IGVkaXRvcl9nZXRsaW5lIChjaGFy
-ICoqbGluZSwgaW50IGNvbnQpOwotICBncnViX2Vycl90IGVkaXRvcl9nZXRsaW5lIChjaGFyICoq
-bGluZSwgaW50IGNvbnQgX19hdHRyaWJ1dGVfXyAoKHVudXNlZCkpKQotICAgIHsKLSAgICAgIHN0
-cnVjdCBsaW5lICpsaW5lcCA9IHNjcmVlbi0+bGluZXMgKyBjdXJybGluZTsKLSAgICAgIGNoYXIg
-KnA7Ci0KLSAgICAgIGlmIChjdXJybGluZSA+IHNjcmVlbi0+bnVtX2xpbmVzKQotCXsKLQkgICps
-aW5lID0gMDsKLQkgIHJldHVybiAwOwotCX0KLQotICAgICAgLyogVHJpbSBkb3duIHNwYWNlIGNo
-YXJhY3RlcnMuICAqLwotICAgICAgZm9yIChwID0gbGluZXAtPmJ1ZiArIGxpbmVwLT5sZW4gLSAx
-OwotCSAgIHAgPj0gbGluZXAtPmJ1ZiAmJiBncnViX2lzc3BhY2UgKCpwKTsKLQkgICBwLS0pCi0J
-OwotICAgICAgKisrcCA9ICdcMCc7Ci0KLSAgICAgIGxpbmVwLT5sZW4gPSBwIC0gbGluZXAtPmJ1
-ZjsKLSAgICAgIGZvciAocCA9IGxpbmVwLT5idWY7IGdydWJfaXNzcGFjZSAoKnApOyBwKyspCi0J
-OwotICAgICAgKmxpbmUgPSBncnViX3N0cmR1cCAocCk7Ci0gICAgICBjdXJybGluZSsrOwotICAg
-ICAgcmV0dXJuIDA7Ci0gICAgfQorICBjaGFyICpkdW1teVsxXSA9IHsgTlVMTCB9OworCisgIGF1
-dG8gY2hhciAqIGVkaXRvcl9nZXRzb3VyY2UgKHZvaWQpOworICBjaGFyICogZWRpdG9yX2dldHNv
-dXJjZSAodm9pZCkKKyAgeworICAgIGludCBpOworICAgIGludCBzaXplID0gMDsKKyAgICBjaGFy
-ICpzb3VyY2U7CisKKyAgICBmb3IgKGkgPSAwOyBpIDwgc2NyZWVuLT5udW1fbGluZXM7IGkrKykK
-KyAgICAgIHNpemUgKz0gc2NyZWVuLT5saW5lc1tpXS5sZW4gKyAxOworCisgICAgc291cmNlID0g
-Z3J1Yl9tYWxsb2MgKHNpemUgKyAxKTsKKyAgICBpZiAoISBzb3VyY2UpCisgICAgICByZXR1cm4g
-TlVMTDsKKworICAgIHNpemUgPSAwOworICAgIGZvciAoaSA9IDA7IGkgPCBzY3JlZW4tPm51bV9s
-aW5lczsgaSsrKQorICAgICAgeworCWdydWJfc3RyY3B5IChzb3VyY2UgKyBzaXplLCBzY3JlZW4t
-PmxpbmVzW2ldLmJ1Zik7CisJc2l6ZSArPSBzY3JlZW4tPmxpbmVzW2ldLmxlbjsKKwlzb3VyY2Vb
-c2l6ZSsrXSA9ICdcbic7CisgICAgICB9CisgICAgc291cmNlW3NpemVdID0gJ1wwJzsKKyAgICBy
-ZXR1cm4gc291cmNlOworICB9CiAKICAgZ3J1Yl9jbHMgKCk7CiAgIGdydWJfcHJpbnRmICgiICAi
-KTsKQEAgLTEyMTIsMTIgKzEyMTAsMTEgQEAKICAgICB9CiAKICAgLyogRXhlY3V0ZSB0aGUgc2Ny
-aXB0LCBsaW5lIGZvciBsaW5lLiAgKi8KLSAgd2hpbGUgKGN1cnJsaW5lIDwgc2NyZWVuLT5udW1f
-bGluZXMpCi0gICAgewotICAgICAgZWRpdG9yX2dldGxpbmUgKCZuZXh0bGluZSwgMCk7Ci0gICAg
-ICBpZiAoZ3J1Yl9ub3JtYWxfcGFyc2VfbGluZSAobmV4dGxpbmUsIGVkaXRvcl9nZXRsaW5lKSkK
-LQlicmVhazsKLSAgICB9CisgIHNjcmlwdCA9IGVkaXRvcl9nZXRzb3VyY2UgKCk7CisgIGlmICgh
-IHNjcmlwdCkKKyAgICByZXR1cm4gMDsKKyAgZ3J1Yl9zY3JpcHRfZXhlY3V0ZV9zb3VyY2Vjb2Rl
-IChzY3JpcHQsIDAsIGR1bW15KTsKKyAgZ3J1Yl9mcmVlIChzY3JpcHQpOwogCiAgIGlmIChlcnJz
-X2JlZm9yZSAhPSBncnViX2Vycl9wcmludGVkX2Vycm9ycykKICAgICBncnViX3dhaXRfYWZ0ZXJf
-bWVzc2FnZSAoKTsKCiMgQmVnaW4gYnVuZGxlCkl5QkNZWHBoWVhJZ2NtVjJhWE5wYjI0Z1luVnVa
-R3hsSUhZMENpTUtRbHBvT1RGQldTWlRXVGFHR2hVQUFoRmZnRkF3Y1AvLy8xb04KQXc2Ly8vLzZV
-QVNkNjJIb0tBQUFRMVU5STlIcWg2bWpJQnBwazAwWkFCa1lqUnBvMEE1cGlaTW1qQ1lKaWFZQk1B
-aGdqQWpBTkVwdApQVW1UMU5ORFFBQUFBQUdnQUFhSnFhSTlJQTBBeEFBQUFBMEFBSkpDWVFUVEpv
-bnFhWWhsTmtTVDhqUlQxTnFHWk5URzFUS3NpSlpmCllBVlN3cjhhb245b2hoYllZWWJ4b0dJU0li
-cjZpWXRTQ3VtK1FpeVRPNFJwM1FoZ2hJY2dYSStoOVB1YUhIMC9MaUNHK3pMaFZnWm0KQmJXd0dZ
-NUY1YmR1cWVPZVpWV2thY0R6aHVJT1BBVEFnZFVtcUNYendESVlYcmxGM1VFVE1FY3pnRnBMdW95
-ZzFJNkNFQUxXZGxKYwpoUW1ScE40ZU9QaHc4dU5FNWtQdHJFcjlXa3k2YzZ2ZERyd29CTTRsYng4
-N1lTL2pFL0FoNWVodWlkUDZMbHBTalk3bTlXY2t5WEZLCkJwc2pmMVVxRjFzTys3aDZ6R0VOQklj
-YXZGeXd6SS9EOUpyWU5JVy9XcWxCV292bVJqVi9Jb3BQZUwvRmZLQWo2MUoyWmZ3d0ZSWUMKai9x
-WXJVekU2U2hGQUxEcXBqOENFZ0tJTEwwN0FJMDBteWNaQzdVZjRvMWtlSkdoQ2Q4amNaNHUxRzJj
-cFd1cjJJVHg0am96eXJZbwpqb3FnL2tLYXlwdHh3ZUZOb25KbUYyU3JVb0dxazlzRmNyWDNhdXZD
-UTh5c2VPdXgyWFBvdXZSZXFVQzJWS001Ynl5aE1MMmtZdXFWClZkbDF5aGRnVFp0SmViVTBhU2ZH
-OXNIUldFZDBzV1U5R2hUT3FxbTlOSXlpNFlUeE5sT0ZQMTFGMmJkZ3ExcXdWcTM0S294MUdoR0QK
-T0doZmczVTd3RkIxaTF5Z3lwdWd6UjBCUVJSTFUyYXdnQ0xQYmNwNDQrNWpid09HSUtFWTNGRE1M
-QmJ3WUF5alVqWmQydlkzLzk5TwppT2x5VTFPNWhtYnYrMmlINDJINElINE9QeHRVek1iWnI2MThs
-bnh5V1U0TUd3cXM4M1ZGVHJ1OHFYSm04RDI5RjhhVVBrcmJ3MEFXCk5nMm5UVTkxU1BqWWpPcGZs
-T3p1dzk1NVorV3c2am8yMElGRHBXYVZ5ODVMb2VJMFByKzNrS1N0dE8wTHo0Wk9xTWR5UmY2Y08z
-YUgKeXhXdUdqdHdTSlI3N1dTSXFSMkdVT3VGeWdtY3RPelEzY1ZvakdGMzdWeDNPUEJtQnZYM09l
-UHVzMC9QbSt2ZVVLYzRTc1oxUlZaUQpJNTJtb2w3RGV1SVorT09qcTdzdTkybWFIS0ZhaEtiSDhN
-WXNobVd1aDdMaitVOVFScVczUE4zYnF3UndtWUt0THV0clZVUzczd1d6CmViZHgrcnp0S0hqeTdj
-ZkFjWVlOOVpvOEZ0Uk44VTRYOWdkRXFMKzZMUFhsMUM1dTNCK1hJMzQ1SXRQdU1WOFdzRS85MWNZ
-N0RwclQKVGxueE9JdG9HOVJJL01PYU1ZVU1lR1ZXWVlpNWhkNzlLT2NVRjI5ZGdUU2JKYlZzRDBG
-YnhBZ0ZZVnVCNjd5UjVLV0RjSjgwMjlJZQpid05kTlRsT3JkNityZFpwSjJFaWRSQXdqV3ZzOUV4
-bVJaT0lOQlFlbDZpMmV5dWhGbVF6SlhKa1pEMUduSHZ5Mm1ua3R3OUNvdXhOCjZSZzFDZ0UzTHpY
-U0N1RmxKS3hJdDZ0bWJNbkVSMU1uTWxwRmZrc1Y4Vjc5Qythc05pR2FRT1NmV2tZNVdJa2p4OW12
-NDZpcTN1bUsKNExWYkRWM3BWS1RPQnFtWk56Z1ZKTW9aMkFlUi9tdU41Mk0vckNPcjBwbDV1azY1
-WHNLY1kzTk44N2kwSE5scDdVeWJFVG5zL2FhcwpkYjIwNkRkc1VhN095NGhSZ3NDMU15S21VbGVx
-bnB5YTFNcWcrQzF2M2VndmtMaEEweElxN1NJTEZ2TDVyUUVrdG8vMDZMbDFYMjBJCi9vNWJkZnU4
-MDRUcmI4eEVyVENNLzR1NUlwd29TQnRERFFxQQo=
---20cf3001b4473a9a0e0496e48d31--
 
