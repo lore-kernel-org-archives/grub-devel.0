@@ -1,34 +1,54 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1PQoT5-0004Y2-Uw
-	for mharc-grub-devel@gnu.org; Thu, 09 Dec 2010 16:56:04 -0500
-Received: from [140.186.70.92] (port=41917 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1PQoT1-0004WQ-3W
-	for grub-devel@gnu.org; Thu, 09 Dec 2010 16:56:00 -0500
+	id 1PQqix-00072B-0B
+	for mharc-grub-devel@gnu.org; Thu, 09 Dec 2010 19:20:35 -0500
+Received: from [140.186.70.92] (port=56484 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1PQqit-00070F-2j
+	for grub-devel@gnu.org; Thu, 09 Dec 2010 19:20:32 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1PQoSz-0002QO-Jx
-	for grub-devel@gnu.org; Thu, 09 Dec 2010 16:55:58 -0500
-Received: from smarthost01.mail.zen.net.uk ([212.23.3.140]:56174)
+	(envelope-from <phcoder@gmail.com>) id 1PQqir-0005OJ-2t
+	for grub-devel@gnu.org; Thu, 09 Dec 2010 19:20:30 -0500
+Received: from mail-fx0-f48.google.com ([209.85.161.48]:35951)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1PQoSz-0002Py-CV
-	for grub-devel@gnu.org; Thu, 09 Dec 2010 16:55:57 -0500
-Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost01.mail.zen.net.uk with esmtp (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>) id 1PQoSv-00013m-4S
-	for grub-devel@gnu.org; Thu, 09 Dec 2010 21:55:55 +0000
-Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 3.36 #1
-	(Debian)) for grub-devel@gnu.org
-	id 1PQoSt-0002ZE-00; Thu, 09 Dec 2010 21:55:51 +0000
-Date: Thu, 9 Dec 2010 21:55:51 +0000
-From: Colin Watson <cjwatson@ubuntu.com>
-To: grub-devel@gnu.org
-Message-ID: <20101209215549.GW21862@riva.ucam.org>
+	(envelope-from <phcoder@gmail.com>) id 1PQqiq-0005Nv-QA
+	for grub-devel@gnu.org; Thu, 09 Dec 2010 19:20:29 -0500
+Received: by fxm2 with SMTP id 2so2926320fxm.35
+	for <grub-devel@gnu.org>; Thu, 09 Dec 2010 16:20:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:x-enigmail-version:content-type;
+	bh=Mtad5V8MlIgFcU+yxpa7qHMWeVgu61+NzHZVcYvIm98=;
+	b=IeIr8g0aGSC73+6fzic7TfgZdVsU3G1zUl1tc9MCdwLfBvO82pT4fOQNpxxjNzHImS
+	EDYeLCFTPp2H64Cyn7rXi3siQnuo+A/OXb9Co6tsYHaHKcngQrtWGq102FcWzqf5gZuj
+	URARnZzHoSjKeFtynaJW+atDWcudC4i/wWI4k=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	b=AMBN4zPt9bS1avGwzxZoyvuv3wxwncJkLqxVmVIx5aCYaU7Kk0pRQK5ylGJkjtW2QA
+	xVNtCkeeqf8ps2dSArESAzKRzloMChYY/tasmEMtuSSDIz0XiSUwqz+VIdeGZfteKkOE
+	sEaQhroxARE8XA+tKJyFXs8qM8Zuk/J2QmMVc=
+Received: by 10.223.114.65 with SMTP id d1mr127842faq.36.1291940427629;
+	Thu, 09 Dec 2010 16:20:27 -0800 (PST)
+Received: from debian.bg45.phnet (gprs37.swisscom-mobile.ch [193.247.250.37])
+	by mx.google.com with ESMTPS id y1sm739557fak.39.2010.12.09.16.20.25
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Thu, 09 Dec 2010 16:20:26 -0800 (PST)
+Message-ID: <4D01723B.2090809@gmail.com>
+Date: Fri, 10 Dec 2010 01:20:11 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
+	rv:1.9.1.15) Gecko/20101030 Icedove/3.0.10
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Originating-Smarthost01-IP: [82.69.40.219]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: [PATCH] gettext ll_CC -> ll fallback
+To: grub-devel@gnu.org
+References: <000a01cb97dc$0900d580$9902a8c0@tystent3>
+In-Reply-To: <000a01cb97dc$0900d580$9902a8c0@tystent3>
+X-Enigmail-Version: 1.0.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enigFEE5D09007B842BFA9C2AB2A"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: why is crypt package missing dsa, rsa, elgamal, etc?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -41,126 +61,82 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 09 Dec 2010 21:56:00 -0000
+X-List-Received-Date: Fri, 10 Dec 2010 00:20:32 -0000
 
-This patch brings GRUB's gettext module a bit closer to the normal
-semantics of GNU gettext.  For background, see:
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enigFEE5D09007B842BFA9C2AB2A
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-  https://bugs.launchpad.net/ubuntu/+source/grub2/+bug/686788
-  https://code.launchpad.net/~superm1/ubuntu/natty/grub2/chinese-support/+merge/43023
+On 12/09/2010 09:02 PM, Jordan wrote:
+>
+> This is my first-ever query in this forum =E2=80=93 please be kind !
+>
+> =20
+>
+> I=E2=80=99ve been poking around in the GRUB2 code lately, and noticed t=
+hat
+> part of the libgcrypt package doesn=E2=80=99t get included in the built=
 
-In short, languages which have ll_CC.mo rather than ll.mo don't work
-right now.  Those languages are typically ones where the dialect or
-writing system varies a lot between the regions where it's spoken:
-zh_CN/zh_TW and pt/pt_BR are the most common cases I run into.  In some
-cases it's reasonable to have a base ll.mo (Portuguese) whereas in other
-cases it isn't (Chinese).  util/grub.d/00_header.in truncates $LANG at
-the first '_', so it always loses the country part of the locale.
+> modules.  I see how the Python script translates the standard
+> libgcrypt source files into new ones that can compile in the GRUB
+> build environment, but I also notice that DSA, RSA, ElGamal, ECC,
+> PrimeGen(?) do not actually get compiled.  Perhaps this is because
+> they rely on some other functionality that isn=E2=80=99t present, such =
+as MPI
+> (multiple-precision integers) ?  (a side effect is that several source
+> files are translated and then not used.)
+>
+> =20
+>
+Just nobody worked on them yet. We needed ciphers and hashes for some
+purposes so they were imported. If you need asymetric patches are
+welcome to include them.
+>
+> What would it take to get them working?  Has anyone looked at this
+> before to size it up?
+>
+> =20
+>
+> I have an application to verify a DSA signature during the bootloader,
+> and without it I=E2=80=99ll have to propose a different approach to my =
+customer.
+>
+> =20
+>
+> Thanks,
+>
+> Jordan
+>
+> =20
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>  =20
 
-GNU gettext first tries ll_CC, then ll, which is the right way to deal
-with this.  (Actually, it's a bit more complicated than that, but most
-of the additional complexity is irrelevant to GRUB.)  I looked at
-whether util/grub.d/00_header.in should do this, but I don't think this
-should be decided at grub-mkconfig time; it would be better for GRUB's
-gettext module to handle the fallback logic, just as it already looks
-for compressed locale files.
 
-2010-12-09  Colin Watson  <cjwatson@ubuntu.com>
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
 
-	* grub-core/gettext/gettext.c (grub_gettext_init_ext): Factor out
-	.mo/.mo.gz opening sequence to ...
-	(grub_mofile_open_lang): ... here.
-	(grub_gettext_init_ext): If opening ll_CC fails, try ll.
-	* util/grub.d/00_header.in (grub_lang): Include country part of
-	locale.
 
-=== modified file 'grub-core/gettext/gettext.c'
---- grub-core/gettext/gettext.c	2010-09-30 19:07:51 +0000
-+++ grub-core/gettext/gettext.c	2010-12-09 21:35:56 +0000
-@@ -261,24 +261,16 @@ grub_mofile_open (const char *filename)
-   return fd_mo;
- }
- 
-+/* Returning grub_file_t would be more natural, but grub_mofile_open assigns
-+   to fd_mo anyway ...  */
- static void
--grub_gettext_init_ext (const char *lang)
-+grub_mofile_open_lang (const char *locale_dir, const char *locale)
- {
-   char *mo_file;
--  char *locale_dir;
--
--  locale_dir = grub_env_get ("locale_dir");
--  if (locale_dir == NULL)
--    {
--      grub_dprintf ("gettext", "locale_dir variable is not set up.\n");
--      return;
--    }
--
--  fd_mo = NULL;
- 
-   /* mo_file e.g.: /boot/grub/locale/ca.mo   */
- 
--  mo_file = grub_xasprintf ("%s/%s.mo", locale_dir, lang);
-+  mo_file = grub_xasprintf ("%s/%s.mo", locale_dir, locale);
-   if (!mo_file)
-     return;
- 
-@@ -295,6 +287,38 @@ grub_gettext_init_ext (const char *lang)
- 	return;
-       fd_mo = grub_mofile_open (mo_file);
-     }
-+}
-+
-+static void
-+grub_gettext_init_ext (const char *locale)
-+{
-+  char *locale_dir;
-+
-+  locale_dir = grub_env_get ("locale_dir");
-+  if (locale_dir == NULL)
-+    {
-+      grub_dprintf ("gettext", "locale_dir variable is not set up.\n");
-+      return;
-+    }
-+
-+  fd_mo = NULL;
-+
-+  grub_mofile_open_lang (locale_dir, locale);
-+
-+  /* ll_CC didn't work, so try ll.  */
-+  if (fd_mo == NULL)
-+    {
-+      char *lang = grub_strdup (locale);
-+      char *underscore = grub_strchr (lang, '_');
-+
-+      if (underscore)
-+	{
-+	  *underscore = '\0';
-+	  grub_mofile_open_lang (locale_dir, lang);
-+	}
-+
-+      grub_free (lang);
-+    }
- 
-   if (fd_mo)
-     {
 
-=== modified file 'util/grub.d/00_header.in'
---- util/grub.d/00_header.in	2010-09-18 23:15:44 +0000
-+++ util/grub.d/00_header.in	2010-12-08 20:59:35 +0000
-@@ -23,7 +23,7 @@ prefix=@prefix@
- exec_prefix=@exec_prefix@
- libdir=@libdir@
- locale_dir=`echo ${GRUB_PREFIX}/locale | sed ${transform}`
--grub_lang=`echo $LANG | cut -d _ -f 1`
-+grub_lang=`echo $LANG | cut -d . -f 1`
- 
- . ${libdir}/grub/grub-mkconfig_lib
- 
+--------------enigFEE5D09007B842BFA9C2AB2A
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
-Thanks,
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.10 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
--- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+iF4EAREKAAYFAk0BckAACgkQNak7dOguQgkhqwEAoJ6PHcKLjR2kr40QyhbDxDJ4
+5lkXEGAs2hL0+TbZQYEA/291ROT1h44EmGkmEqbMbVE6uTrtYZdSSPPhyb1n9qOS
+=lkRC
+-----END PGP SIGNATURE-----
+
+--------------enigFEE5D09007B842BFA9C2AB2A--
 
