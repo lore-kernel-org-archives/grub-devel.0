@@ -1,41 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1PQv1h-00036c-PO
-	for mharc-grub-devel@gnu.org; Thu, 09 Dec 2010 23:56:13 -0500
-Received: from [140.186.70.92] (port=42860 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1PQSkC-0005iq-9M
-	for grub-devel@gnu.org; Wed, 08 Dec 2010 17:44:19 -0500
+	id 1PR03X-00087w-1j
+	for mharc-grub-devel@gnu.org; Fri, 10 Dec 2010 05:18:27 -0500
+Received: from [140.186.70.92] (port=36599 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1PR03S-00083g-UL
+	for grub-devel@gnu.org; Fri, 10 Dec 2010 05:18:23 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <neilb@suse.de>) id 1PQSk9-0008N2-D7
-	for grub-devel@gnu.org; Wed, 08 Dec 2010 17:44:16 -0500
-Received: from cantor.suse.de ([195.135.220.2]:54209 helo=mx1.suse.de)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <neilb@suse.de>) id 1PQSk8-0008MX-Kr
-	for grub-devel@gnu.org; Wed, 08 Dec 2010 17:44:13 -0500
-Received: from relay2.suse.de (charybdis-ext.suse.de [195.135.221.2])
-	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
-	(No client certificate requested)
-	by mx1.suse.de (Postfix) with ESMTP id 29CA5945D6;
-	Wed,  8 Dec 2010 23:44:09 +0100 (CET)
-Date: Thu, 9 Dec 2010 09:43:54 +1100
-From: Neil Brown <neilb@suse.de>
-To: Phillip Susi <psusi@cfl.rr.com>
-Message-ID: <20101209094354.4c6aaa93@notabene.brown>
-In-Reply-To: <4CF860EB.7010005@cfl.rr.com>
-References: <AANLkTinhWh4FQ7q=Vkym_fd9aucXLMhgzgFuw23Z9o59@mail.gmail.com>
-	<4CF55680.5010703@cfl.rr.com>
-	<20101201092508.7023f974@notabene.brown>
-	<4CF81A16.2010606@cfl.rr.com>
-	<20101203123615.6edce071@notabene.brown>
-	<4CF860EB.7010005@cfl.rr.com>
-X-Mailer: Claws Mail 3.7.8 (GTK+ 2.20.1; x86_64-unknown-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4-2.6
-Cc: linux-raid@vger.kernel.org,
-	The development of GNU GRUB <grub-devel@gnu.org>,
-	John Sheu <john.sheu@gmail.com>
-Subject: Re: Software RAID and Fakeraid
+	(envelope-from <thanos1@gmx.at>) id 1PR03Q-0005Dx-Ft
+	for grub-devel@gnu.org; Fri, 10 Dec 2010 05:18:22 -0500
+Received: from mailout-de.gmx.net ([213.165.64.22]:37267 helo=mail.gmx.net)
+	by eggs.gnu.org with smtp (Exim 4.71)
+	(envelope-from <thanos1@gmx.at>) id 1PR03Q-0005DR-3u
+	for grub-devel@gnu.org; Fri, 10 Dec 2010 05:18:20 -0500
+Received: (qmail 14528 invoked by uid 0); 10 Dec 2010 10:18:17 -0000
+Received: from 213.229.34.3 by www010.gmx.net with HTTP;
+	Fri, 10 Dec 2010 11:18:15 +0100 (CET)
+Content-Type: text/plain; charset="utf-8"
+Date: Fri, 10 Dec 2010 11:18:15 +0100
+From: "thanos migosch" <thanos1@gmx.at>
+Message-ID: <20101210101815.227310@gmx.net>
+MIME-Version: 1.0
+To: grub-devel@gnu.org
+X-Authenticated: #3786408
+X-Flags: 0001
+X-Mailer: WWW-Mail 6100 (Global Message Exchange)
+X-Priority: 3
+X-Provags-ID: V01U2FsdGVkX1+LlG8AsqqLSCuTV8zeUBEOE54CoFHa7/hiKpIzEm
+	j/obmJ7fatH0vsPReerpni1U/SpQIGiB3tDg== 
+Content-Transfer-Encoding: 8bit
+X-GMX-UID: XsY3BIMfQEV/BJ/wUHVpYTRCNzg2NYLT
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+Cc: help-grub@gnu.org
+Subject: grub-cd
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,70 +44,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 10 Dec 2010 04:56:12 -0000
+X-List-Received-Date: Fri, 10 Dec 2010 10:18:23 -0000
 
-On Thu, 02 Dec 2010 22:15:55 -0500 Phillip Susi <psusi@cfl.rr.com> wrote:
+-------- Original-Nachricht --------
+Datum: Tue, 07 Dec 2010 14:53:19 +0100
+Von: "thanos migosch" <thanos1@gmx.at>
+An: help-grub@gnu.org
+Betreff: cd
 
-> On 12/02/2010 08:36 PM, Neil Brown wrote:
-> > If the array uses 0.90 or 1.0 metadata and comprises whole-disks (not
-> > partitions), and if the array is RAID1, then each device (except for the very
-> > end) contains exactly the same data as the whole array.
-> > If you install grub to the array, then it will be installed onto all of the
-> > (active) devices in the array.  And that is certainly the easiest way to
-> > write to all device.
-> >
-> > It won't write to 'spares', so if you want to be able to boot from spares as
-> > well .... but I'm not sure that makes sense anyway.
-> 
-> Yes, for a raid1 with no spares, installing to the array is equivalent 
-> to installing to each individual disk, but it helps avoid confusion to 
-> ignore this fact and remain thinking in terms of the physical disks, at 
-> least as they appear to the bios.
-> 
-> > Completely agree.  As I said, there are only some cases where you can boot
-> > from an array which uses whole-disks.
-> > One case if in the bios understands the array, such as Intel bios's with IMSM
-> > metadata, or possibly some bioses with DDF metadata.
-> > Another case is RAID1 which starts at the beginning of the device, where the
-> > bios doesn't need to know about the RAID.
-> 
-> So how do we tell the difference?  Right now grub uses the rule of 
-> dmraid = bios aware, so install to the raid device, and mdadm = software 
-> raid, so install to the component devices individually.  You have noted 
-> that in same cases both methods will produce the same results, but grub 
-> needs to be certain that whichever method it chooses will work, whether 
-> or not either one will.  To do this, it needs to install to the raid 
-> device if and only if it is a bios recognized fakeraid.
+I am missing a tutorial for making a "Grub-CD" 
+which is useful because 
+1. its big enough to save your (unpacked)kernel on it. 
+2. Todays laptop don't have floppy drives.
 
-Could you install to both??  Maybe not...
+tanx for help
 
-What exactly needs to be installed?  My understanding is that you need to
-install a boot block which cal load a larger chunk from some fixed location,
-and the larger chunk understands raid and filesystems and everything and can
-figure out what to do.
-Where do you install that larger chunk??
+generic
 
-I'd be happy to get mdadm to provide useful information for grub if I knew
-what information was needed, and knew that grub would use it.
-It would probably be an extension to "mdadm --detail --export".
-It could:
- - list devices on which it was safe to install a boot block, which might be
-   the array, or might be components, or might be nothing
- - list and offset/size on each device where there is some spare space for
-   the second stage (or is that 'stage1.5'??) could be stored safely.
- - report an offset for mapping from 'the array' to 'individual device' when
-   that makes sense (i.e. raid1 and maybe linear).
- - anything else required.
 
-I'd really rather if grub didn't assume that 'md' meant something specific,
-but rather asked mdadm what it should do with a given 'md' device.
+-- 
+GMX DSL Doppel-Flat ab 19,99 &euro;/mtl.! Jetzt auch mit 
+gratis Notebook-Flat! http://portal.gmx.net/de/go/dsl
 
-So if you (or someone) can tell me what grub needs and how it would use it,
-and undertakes to teach grub to ask mdadm and make use of the answers, and to
-continue the dialogue if it turns out that our first design approach doesn't
-quite work right,  then I will very happily get the required functionality
-into mdadm very promptly.
 
-Thanks,
-NeilBrown
+-- 
+Neu: GMX De-Mail - Einfach wie E-Mail, sicher wie ein Brief!  
+Jetzt De-Mail-Adresse reservieren: http://portal.gmx.net/de/go/demail
 
