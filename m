@@ -1,35 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1PSXto-0002cq-04
-	for mharc-grub-devel@gnu.org; Tue, 14 Dec 2010 11:38:48 -0500
-Received: from [140.186.70.92] (port=55102 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1PSXtk-0002Zy-MP
-	for grub-devel@gnu.org; Tue, 14 Dec 2010 11:38:46 -0500
+	id 1PSZNR-0002S5-NK
+	for mharc-grub-devel@gnu.org; Tue, 14 Dec 2010 13:13:29 -0500
+Received: from [140.186.70.92] (port=40463 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1PSZNO-0002PA-TO
+	for grub-devel@gnu.org; Tue, 14 Dec 2010 13:13:28 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1PSXti-0001WX-CH
-	for grub-devel@gnu.org; Tue, 14 Dec 2010 11:38:44 -0500
-Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:53349)
+	(envelope-from <cjwatson@ubuntu.com>) id 1PSZNM-0004z2-T2
+	for grub-devel@gnu.org; Tue, 14 Dec 2010 13:13:26 -0500
+Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:56103)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1PSXti-0001W2-1S
-	for grub-devel@gnu.org; Tue, 14 Dec 2010 11:38:42 -0500
+	(envelope-from <cjwatson@ubuntu.com>) id 1PSZNM-0004yp-Fb
+	for grub-devel@gnu.org; Tue, 14 Dec 2010 13:13:24 -0500
 Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
 	by smarthost03.mail.zen.net.uk with esmtps
 	(TLS-1.0:RSA_AES_256_CBC_SHA1:32) (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>) id 1PSXtf-0001Hh-8U
-	for grub-devel@gnu.org; Tue, 14 Dec 2010 16:38:39 +0000
+	(envelope-from <cjwatson@ubuntu.com>) id 1PSZNK-0005Vp-KQ
+	for grub-devel@gnu.org; Tue, 14 Dec 2010 18:13:23 +0000
 Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 4.69)
-	(envelope-from <cjwatson@ubuntu.com>) id 1PSXtd-0006J4-AE
-	for grub-devel@gnu.org; Tue, 14 Dec 2010 16:38:37 +0000
-Date: Tue, 14 Dec 2010 16:38:36 +0000
+	(envelope-from <cjwatson@ubuntu.com>) id 1PSZNJ-00072k-7m
+	for grub-devel@gnu.org; Tue, 14 Dec 2010 18:13:21 +0000
+Date: Tue, 14 Dec 2010 18:13:20 +0000
 From: Colin Watson <cjwatson@ubuntu.com>
 To: grub-devel@gnu.org
-Message-ID: <20101214163836.GR21862@riva.ucam.org>
+Message-ID: <20101214181320.GA27013@riva.ucam.org>
+References: <20101214163836.GR21862@riva.ucam.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
+In-Reply-To: <20101214163836.GR21862@riva.ucam.org>
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-Originating-Smarthost03-IP: [82.69.40.219]
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-Subject: [PATCH] Preferred resolution detection for VBE
+Subject: Re: [PATCH] Preferred resolution detection for VBE
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,70 +44,111 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 14 Dec 2010 16:38:46 -0000
+X-List-Received-Date: Tue, 14 Dec 2010 18:13:28 -0000
 
-I'd like to use GRUB_GFXMODE=auto as a default.  It's more appropriate
-on more platforms than the current default of 640x480, and generally
-speaking I think we should be trying to use something as close to the
-native panel resolution as we can.
+On Tue, Dec 14, 2010 at 04:38:36PM +0000, Colin Watson wrote:
+> 2010-12-14  Colin Watson  <cjwatson@ubuntu.com>
+> 
+> 	Preferred resolution detection for VBE.
 
-I'm a bit nervous of doing this right now, though.  It seems safe on
-most drivers, but on vbe it just picks the largest mode it can find.
-The mode list comes from the VESA BIOS on the graphics card, and may not
-bear much resemblance to what the monitor can do.  I realise most
-current monitors are pretty robust, but I've heard too many horror
-stories of people managing to blow up CRTs with excessive modes to be
-entirely comfortable with this, and even aside from that it probably
-just won't look very good if we try to do 1600x1200 on a 14" screen, if
-it shows anything at all.
-
-VBE offers a couple of better ways to do this.  They aren't supported
-quite everywhere, but they aren't that unusual these days.  Firstly,
-there's EDID
-(http://en.wikipedia.org/wiki/Extended_display_identification_data),
-which gets information from the connected monitor.  Version 1.3 and
-above provides a preferred mode.  Secondly, there are the Flat Panel
-extensions (VBE/FP - you can find at least a draft spec on Google,
-though it seems tricky to find a final version), which has a nice simple
-function to get the panel properties.  The X.org VESA driver tries the
-former followed by the latter, so this should be a safe approach.  We
-can then fall back to 640x480 to make sure that "auto" is a safe
-default.
-
-I've pushed this to
-bzr+ssh://bzr.sv.gnu.org/grub/branches/vbe-autodetect/, currently based
-on my previous parse-color branch since it was convenient to test both
-at once.
+Updated version following comments from Vladimir on IRC.
 
 2010-12-14  Colin Watson  <cjwatson@ubuntu.com>
 
 	Preferred resolution detection for VBE.
 
+	* grub-core/video/video.c (grub_video_edid_checksum): New function.
+	(grub_video_get_edid): Likewise.
+	(grub_video_edid_preferred_mode): Likewise.  Try EDID followed by
+	the Flat Panel extension, in line with the X.org VESA driver.
 	* grub-core/video/i386/pc/vbe.c (grub_vbe_bios_get_flat_panel_info):
 	New function.
 	(grub_vbe_bios_get_ddc_capabilities): Likewise.
 	(grub_vbe_bios_read_edid): Likewise.
-	(grub_vbe_edid_checksum): Likewise.
-	(grub_vbe_get_preferred_mode): Likewise.  Try EDID followed by the
-	Flat Panel extension, in line with the X.org VESA driver.
+	(grub_vbe_get_preferred_mode): Likewise.
 	(grub_video_vbe_setup): When the mode is "auto", try to get the
 	preferred mode from VBE, and use the largest mode that is no larger
 	than the preferred mode (some BIOSes expose a preferred mode that is
 	not in their mode list!).  If this fails, fall back to 640x480 as a
 	safe conservative choice.
+	(grub_video_vbe_get_edid): New function.
+	(grub_video_vbe_adapter): Add get_edid.
+	* include/grub/video.h (struct grub_vbe_edid_info): New structure.
+	(struct grub_video_adapter): Add get_edid.
+	(grub_video_edid_checksum): Add prototype.
+	(grub_video_get_edid): Likewise.
+	(grub_video_edid_preferred_mode): Likewise.
 	* include/grub/i386/pc/vbe.h (struct grub_vbe_flat_panel_info): New
 	structure.
-	(struct grub_vbe_edid_info): Likewise.
 	(grub_vbe_bios_get_flat_panel_info): Add prototype.
 	(grub_vbe_bios_get_ddc_capabilities): Likewise.
 	(grub_vbe_bios_read_edid): Likewise.
 
+	* grub-core/commands/videoinfo.c (print_edid): New function.
+	(grub_cmd_videoinfo): Print EDID if available.
+
 	* util/grub.d/00_header.in (GRUB_GFXMODE): Default to "auto".  This
 	is more appropriate on a wider range of platforms than 640x480.
 
+=== modified file 'grub-core/commands/videoinfo.c'
+--- grub-core/commands/videoinfo.c	2010-09-15 12:37:28 +0000
++++ grub-core/commands/videoinfo.c	2010-12-14 17:59:42 +0000
+@@ -77,6 +77,30 @@ hook (const struct grub_video_mode_info
+   return 0;
+ }
+ 
++static void
++print_edid (struct grub_video_edid_info *edid_info)
++{
++  unsigned int edid_width, edid_height;
++
++  if (grub_video_edid_checksum (edid_info))
++    {
++      grub_printf ("  EDID checksum invalid\n");
++      grub_errno = GRUB_ERR_NONE;
++      return;
++    }
++
++  grub_printf ("  EDID version: %u.%u\n",
++	       edid_info->version, edid_info->revision);
++  if (grub_video_edid_preferred_mode (edid_info, &edid_width, &edid_height)
++	== GRUB_ERR_NONE)
++    grub_printf ("    Preferred mode: %ux%u\n", edid_width, edid_height);
++  else
++    {
++      grub_printf ("    No preferred mode available\n");
++      grub_errno = GRUB_ERR_NONE;
++    }
++}
++
+ static grub_err_t
+ grub_cmd_videoinfo (grub_command_t cmd __attribute__ ((unused)),
+ 		    int argc, char **args)
+@@ -120,6 +144,8 @@ grub_cmd_videoinfo (grub_command_t cmd _
+ 
+   FOR_VIDEO_ADAPTERS (adapter)
+   {
++    struct grub_video_edid_info edid_info;
++
+     grub_printf ("Adapter '%s':\n", adapter->name);
+ 
+     if (!adapter->iterate)
+@@ -143,6 +169,11 @@ grub_cmd_videoinfo (grub_command_t cmd _
+ 
+     adapter->iterate (hook);
+ 
++    if (adapter->get_edid (&edid_info) == GRUB_ERR_NONE)
++      print_edid (&edid_info);
++    else
++      grub_errno = GRUB_ERR_NONE;
++
+     if (adapter->id != id)
+       {
+ 	if (adapter->fini ())
+
 === modified file 'grub-core/video/i386/pc/vbe.c'
 --- grub-core/video/i386/pc/vbe.c	2010-09-15 22:37:30 +0000
-+++ grub-core/video/i386/pc/vbe.c	2010-12-14 16:22:19 +0000
++++ grub-core/video/i386/pc/vbe.c	2010-12-14 17:31:20 +0000
 @@ -273,6 +273,56 @@ grub_vbe_bios_get_pm_interface (grub_uin
    return regs.eax & 0xffff;
  }
@@ -145,7 +188,7 @@ at once.
 +
 +/* Call VESA BIOS 0x4f15 to read EDID information, return status.  */
 +grub_vbe_status_t
-+grub_vbe_bios_read_edid (struct grub_vbe_edid_info *edid_info)
++grub_vbe_bios_read_edid (struct grub_video_edid_info *edid_info)
 +{
 +  struct grub_bios_int_registers regs;
 +
@@ -163,61 +206,28 @@ at once.
  
  grub_err_t
  grub_vbe_probe (struct grub_vbe_info_block *info_block)
-@@ -327,6 +377,70 @@ grub_vbe_probe (struct grub_vbe_info_blo
+@@ -327,6 +377,37 @@ grub_vbe_probe (struct grub_vbe_info_blo
    return GRUB_ERR_NONE;
  }
  
-+static grub_err_t
-+grub_vbe_edid_checksum (struct grub_vbe_edid_info *edid_info)
-+{
-+  const char *edid_bytes = (const char *) edid_info;
-+  int i;
-+  char checksum = 0;
-+
-+  /* Check EDID checksum.  */
-+  for (i = 0; i < 128; ++i)
-+    checksum += edid_bytes[i];
-+
-+  if (checksum != 0)
-+    return grub_error (GRUB_ERR_BAD_DEVICE,
-+		       "invalid EDID checksum %d", checksum);
-+
-+  grub_errno = GRUB_ERR_NONE;
-+  return grub_errno;
-+}
-+
 +static grub_err_t
 +grub_vbe_get_preferred_mode (unsigned int *width, unsigned int *height)
 +{
 +  grub_vbe_status_t status;
 +  grub_uint8_t ddc_level;
-+  struct grub_vbe_edid_info edid_info;
++  struct grub_video_edid_info edid_info;
 +  struct grub_vbe_flat_panel_info flat_panel_info;
 +
 +  if (controller_info.version >= 0x200
 +      && (grub_vbe_bios_get_ddc_capabilities (&ddc_level) & 0xff)
 +	 == GRUB_VBE_STATUS_OK)
 +    {
-+      status = grub_vbe_bios_read_edid (&edid_info);
-+      /* Bit 1 in the Feature Support field indicates that the first
-+         Detailed Timing Description is the preferred timing mode.  */
-+      if (status == GRUB_VBE_STATUS_OK
-+	  && grub_vbe_edid_checksum (&edid_info) == GRUB_ERR_NONE
-+	  && edid_info.version == 1 /* we don't understand later versions */
-+	  && (edid_info.feature_support
-+	      & GRUB_VBE_EDID_FEATURE_PREFERRED_TIMING_MODE)
-+	  && edid_info.detailed_timings[0].pixel_clock)
-+	{
-+	  *width = edid_info.detailed_timings[0].horizontal_active_lo
-+		   | (((unsigned int)
-+		       (edid_info.detailed_timings[0].horizontal_hi & 0xf0))
-+		      << 4);
-+	  *height = edid_info.detailed_timings[0].vertical_active_lo
-+		    | (((unsigned int)
-+			(edid_info.detailed_timings[0].vertical_hi & 0xf0))
-+		       << 4);
-+	  return GRUB_ERR_NONE;
-+	}
++      if (grub_video_get_edid (&edid_info) == GRUB_ERR_NONE
++	  && grub_video_edid_preferred_mode (&edid_info, width, height)
++	      == GRUB_ERR_NONE)
++	return GRUB_ERR_NONE;
++
++      grub_errno = GRUB_ERR_NONE;
 +    }
 +
 +  status = grub_vbe_bios_get_flat_panel_info (&flat_panel_info);
@@ -234,7 +244,7 @@ at once.
  grub_err_t
  grub_vbe_set_video_mode (grub_uint32_t vbe_mode,
  			 struct grub_vbe_mode_info_block *vbe_mode_info)
-@@ -695,11 +809,28 @@ grub_video_vbe_setup (unsigned int width
+@@ -695,11 +776,28 @@ grub_video_vbe_setup (unsigned int width
    struct grub_vbe_mode_info_block best_vbe_mode_info;
    grub_uint32_t best_vbe_mode = 0;
    int depth;
@@ -263,7 +273,7 @@ at once.
    /* Walk thru mode list and try to find matching mode.  */
    for (p = vbe_mode_list; *p != 0xFFFF; p++)
      {
-@@ -742,10 +873,21 @@ grub_video_vbe_setup (unsigned int width
+@@ -742,10 +840,21 @@ grub_video_vbe_setup (unsigned int width
  	/* Unsupported bitdepth . */
          continue;
  
@@ -289,11 +299,117 @@ at once.
  
        /* Check if user requested RGB or index color mode.  */
        if ((mode_mask & GRUB_VIDEO_MODE_TYPE_COLOR_MASK) != 0)
+@@ -855,6 +964,15 @@ grub_video_vbe_get_info_and_fini (struct
+   return grub_video_fb_get_info_and_fini (mode_info, framebuf);
+ }
+ 
++static grub_err_t
++grub_video_vbe_get_edid (struct grub_video_edid_info *edid_info)
++{
++  if (grub_vbe_bios_read_edid (edid_info) != GRUB_VBE_STATUS_OK)
++    return grub_error (GRUB_ERR_BAD_DEVICE, "EDID information not available");
++
++  return GRUB_ERR_NONE;
++}
++
+ static void
+ grub_video_vbe_print_adapter_specific_info (void)
+ {
+@@ -899,6 +1017,7 @@ static struct grub_video_adapter grub_vi
+     .set_active_render_target = grub_video_fb_set_active_render_target,
+     .get_active_render_target = grub_video_fb_get_active_render_target,
+     .iterate = grub_video_vbe_iterate,
++    .get_edid = grub_video_vbe_get_edid,
+     .print_adapter_specific_info = grub_video_vbe_print_adapter_specific_info,
+ 
+     .next = 0
+
+=== modified file 'grub-core/video/video.c'
+--- grub-core/video/video.c	2010-06-24 19:22:40 +0000
++++ grub-core/video/video.c	2010-12-14 17:51:19 +0000
+@@ -374,6 +374,68 @@ grub_video_get_active_render_target (str
+   return grub_video_adapter_active->get_active_render_target (target);
+ }
+ 
++grub_err_t
++grub_video_edid_checksum (struct grub_video_edid_info *edid_info)
++{
++  const char *edid_bytes = (const char *) edid_info;
++  int i;
++  char checksum = 0;
++
++  /* Check EDID checksum.  */
++  for (i = 0; i < 128; ++i)
++    checksum += edid_bytes[i];
++
++  if (checksum != 0)
++    return grub_error (GRUB_ERR_BAD_DEVICE,
++		       "invalid EDID checksum %d", checksum);
++
++  grub_errno = GRUB_ERR_NONE;
++  return grub_errno;
++}
++
++grub_err_t
++grub_video_get_edid (struct grub_video_edid_info *edid_info)
++{
++  if (! grub_video_adapter_active)
++    return grub_error (GRUB_ERR_BAD_DEVICE, "no video mode activated");
++
++  if (! grub_video_adapter_active->get_edid)
++    return grub_error (GRUB_ERR_BAD_DEVICE,
++		       "EDID information unavailable for this video mode");
++
++  if (grub_video_adapter_active->get_edid (edid_info) != GRUB_ERR_NONE)
++    return grub_errno;
++  if (grub_video_edid_checksum (edid_info) != GRUB_ERR_NONE)
++    return grub_errno;
++
++  return GRUB_ERR_NONE;
++}
++
++grub_err_t
++grub_video_edid_preferred_mode (struct grub_video_edid_info *edid_info,
++				unsigned int *width, unsigned int *height)
++{
++  /* Bit 1 in the Feature Support field indicates that the first
++     Detailed Timing Description is the preferred timing mode.  */
++  if (edid_info->version == 1 /* we don't understand later versions */
++      && (edid_info->feature_support
++	  & GRUB_VIDEO_EDID_FEATURE_PREFERRED_TIMING_MODE)
++      && edid_info->detailed_timings[0].pixel_clock)
++    {
++      *width = edid_info->detailed_timings[0].horizontal_active_lo
++	       | (((unsigned int)
++		   (edid_info->detailed_timings[0].horizontal_hi & 0xf0))
++		  << 4);
++      *height = edid_info->detailed_timings[0].vertical_active_lo
++		| (((unsigned int)
++		    (edid_info->detailed_timings[0].vertical_hi & 0xf0))
++		   << 4);
++      return GRUB_ERR_NONE;
++    }
++
++  return grub_error (GRUB_ERR_BAD_DEVICE, "no preferred mode available");
++}
++
+ /* Parse <width>x<height>[x<depth>]*/
+ static grub_err_t
+ parse_modespec (const char *current_mode, int *width, int *height, int *depth)
 
 === modified file 'include/grub/i386/pc/vbe.h'
 --- include/grub/i386/pc/vbe.h	2010-09-15 22:37:30 +0000
-+++ include/grub/i386/pc/vbe.h	2010-12-14 16:22:19 +0000
-@@ -169,6 +169,81 @@ struct grub_vbe_palette_data
++++ include/grub/i386/pc/vbe.h	2010-12-14 17:03:13 +0000
+@@ -19,6 +19,8 @@
+ #ifndef GRUB_VBE_MACHINE_HEADER
+ #define GRUB_VBE_MACHINE_HEADER	1
+ 
++#include <grub/video.h>
++
+ /* Default video mode to be used.  */
+ #define GRUB_VBE_DEFAULT_VIDEO_MODE     0x101
+ 
+@@ -169,6 +171,21 @@ struct grub_vbe_palette_data
    grub_uint8_t alignment;
  } __attribute__ ((packed));
  
@@ -312,7 +428,34 @@ at once.
 +  grub_uint8_t reserved[14];
 +} __attribute__ ((packed));
 +
-+struct grub_vbe_edid_info
+ /* Prototypes for helper functions.  */
+ /* Call VESA BIOS 0x4f00 to get VBE Controller Information, return status.  */
+ grub_vbe_status_t 
+@@ -197,6 +214,15 @@ grub_vbe_bios_get_scanline_length (grub_
+ grub_vbe_status_t 
+ grub_vbe_bios_get_display_start (grub_uint32_t *x,
+ 				 grub_uint32_t *y);
++/* Call VESA BIOS 0x4f11 to get flat panel information, return status.  */
++grub_vbe_status_t
++grub_vbe_bios_get_flat_panel_info (struct grub_vbe_flat_panel_info *flat_panel_info);
++/* Call VESA BIOS 0x4f15 to get DDC availability, return status.  */
++grub_vbe_status_t
++grub_vbe_bios_get_ddc_capabilities (grub_uint8_t *level);
++/* Call VESA BIOS 0x4f15 to read EDID information, return status.  */
++grub_vbe_status_t
++grub_vbe_bios_read_edid (struct grub_video_edid_info *edid_data);
+ 
+ grub_vbe_status_t grub_vbe_bios_getset_dac_palette_width (int set, int *width);
+ 
+
+=== modified file 'include/grub/video.h'
+--- include/grub/video.h	2010-12-10 16:45:58 +0000
++++ include/grub/video.h	2010-12-14 17:49:35 +0000
+@@ -210,6 +210,66 @@ struct grub_video_palette_data
+   grub_uint8_t a; /* Reserved bits value (0-255).  */
+ };
+ 
++struct grub_video_edid_info
 +{
 +  grub_uint8_t header[8];
 +  grub_uint16_t manufacturer_id;
@@ -328,7 +471,7 @@ at once.
 +  grub_uint8_t max_vertical_image_size;
 +  grub_uint8_t display_gamma;
 +  grub_uint8_t feature_support;
-+#define GRUB_VBE_EDID_FEATURE_PREFERRED_TIMING_MODE	(1 << 1)
++#define GRUB_VIDEO_EDID_FEATURE_PREFERRED_TIMING_MODE	(1 << 1)
 +
 +  grub_uint8_t red_green_lo;
 +  grub_uint8_t blue_white_lo;
@@ -372,29 +515,35 @@ at once.
 +  grub_uint8_t checksum;
 +} __attribute__ ((packed));
 +
- /* Prototypes for helper functions.  */
- /* Call VESA BIOS 0x4f00 to get VBE Controller Information, return status.  */
- grub_vbe_status_t 
-@@ -197,6 +272,15 @@ grub_vbe_bios_get_scanline_length (grub_
- grub_vbe_status_t 
- grub_vbe_bios_get_display_start (grub_uint32_t *x,
- 				 grub_uint32_t *y);
-+/* Call VESA BIOS 0x4f11 to get flat panel information, return status.  */
-+grub_vbe_status_t
-+grub_vbe_bios_get_flat_panel_info (struct grub_vbe_flat_panel_info *flat_panel_info);
-+/* Call VESA BIOS 0x4f15 to get DDC availability, return status.  */
-+grub_vbe_status_t
-+grub_vbe_bios_get_ddc_capabilities (grub_uint8_t *level);
-+/* Call VESA BIOS 0x4f15 to read EDID information, return status.  */
-+grub_vbe_status_t
-+grub_vbe_bios_read_edid (struct grub_vbe_edid_info *edid_data);
+ typedef enum grub_video_driver_id
+   {
+     GRUB_VIDEO_DRIVER_NONE,
+@@ -311,6 +371,8 @@ struct grub_video_adapter
  
- grub_vbe_status_t grub_vbe_bios_getset_dac_palette_width (int set, int *width);
+   int (*iterate) (int (*hook) (const struct grub_video_mode_info *info));
  
++  grub_err_t (*get_edid) (struct grub_video_edid_info *edid_info);
++
+   void (*print_adapter_specific_info) (void);
+ };
+ typedef struct grub_video_adapter *grub_video_adapter_t;
+@@ -423,6 +485,12 @@ grub_err_t EXPORT_FUNC (grub_video_set_a
+ 
+ grub_err_t grub_video_get_active_render_target (struct grub_video_render_target **target);
+ 
++grub_err_t grub_video_edid_checksum (struct grub_video_edid_info *edid_info);
++grub_err_t grub_video_get_edid (struct grub_video_edid_info *edid_info);
++grub_err_t grub_video_edid_preferred_mode (struct grub_video_edid_info *edid_info,
++					   unsigned int *width,
++					   unsigned int *height);
++
+ grub_err_t EXPORT_FUNC (grub_video_set_mode) (const char *modestring,
+ 					      unsigned int modemask,
+ 					      unsigned int modevalue);
 
 === modified file 'util/grub.d/00_header.in'
 --- util/grub.d/00_header.in	2010-12-10 11:45:08 +0000
-+++ util/grub.d/00_header.in	2010-12-14 16:22:19 +0000
++++ util/grub.d/00_header.in	2010-12-14 16:20:51 +0000
 @@ -36,7 +36,7 @@ done
  if [ "x${GRUB_DEFAULT}" = "x" ] ; then GRUB_DEFAULT=0 ; fi
  if [ "x${GRUB_DEFAULT}" = "xsaved" ] ; then GRUB_DEFAULT='${saved_entry}' ; fi
