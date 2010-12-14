@@ -1,33 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1PSZNR-0002S5-NK
-	for mharc-grub-devel@gnu.org; Tue, 14 Dec 2010 13:13:29 -0500
-Received: from [140.186.70.92] (port=40463 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1PSZNO-0002PA-TO
-	for grub-devel@gnu.org; Tue, 14 Dec 2010 13:13:28 -0500
+	id 1PSaAk-0003lx-FJ
+	for mharc-grub-devel@gnu.org; Tue, 14 Dec 2010 14:04:26 -0500
+Received: from [140.186.70.92] (port=41177 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1PSaAh-0003jq-9y
+	for grub-devel@gnu.org; Tue, 14 Dec 2010 14:04:25 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1PSZNM-0004z2-T2
-	for grub-devel@gnu.org; Tue, 14 Dec 2010 13:13:26 -0500
-Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:56103)
+	(envelope-from <cjwatson@ubuntu.com>) id 1PSaAe-00083s-2O
+	for grub-devel@gnu.org; Tue, 14 Dec 2010 14:04:22 -0500
+Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:54157)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1PSZNM-0004yp-Fb
-	for grub-devel@gnu.org; Tue, 14 Dec 2010 13:13:24 -0500
+	(envelope-from <cjwatson@ubuntu.com>) id 1PSaAd-00083l-Ia
+	for grub-devel@gnu.org; Tue, 14 Dec 2010 14:04:20 -0500
 Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
 	by smarthost03.mail.zen.net.uk with esmtps
 	(TLS-1.0:RSA_AES_256_CBC_SHA1:32) (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>) id 1PSZNK-0005Vp-KQ
-	for grub-devel@gnu.org; Tue, 14 Dec 2010 18:13:23 +0000
+	(envelope-from <cjwatson@ubuntu.com>) id 1PSaAb-0005uc-E6
+	for grub-devel@gnu.org; Tue, 14 Dec 2010 19:04:17 +0000
 Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 4.69)
-	(envelope-from <cjwatson@ubuntu.com>) id 1PSZNJ-00072k-7m
-	for grub-devel@gnu.org; Tue, 14 Dec 2010 18:13:21 +0000
-Date: Tue, 14 Dec 2010 18:13:20 +0000
+	(envelope-from <cjwatson@ubuntu.com>) id 1PSaAa-0007Of-6U
+	for grub-devel@gnu.org; Tue, 14 Dec 2010 19:04:16 +0000
+Date: Tue, 14 Dec 2010 19:04:15 +0000
 From: Colin Watson <cjwatson@ubuntu.com>
 To: grub-devel@gnu.org
-Message-ID: <20101214181320.GA27013@riva.ucam.org>
+Message-ID: <20101214190415.GU21862@riva.ucam.org>
 References: <20101214163836.GR21862@riva.ucam.org>
+	<20101214181320.GA27013@riva.ucam.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20101214163836.GR21862@riva.ucam.org>
+In-Reply-To: <20101214181320.GA27013@riva.ucam.org>
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-Originating-Smarthost03-IP: [82.69.40.219]
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
@@ -44,14 +45,9 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 14 Dec 2010 18:13:28 -0000
+X-List-Received-Date: Tue, 14 Dec 2010 19:04:25 -0000
 
-On Tue, Dec 14, 2010 at 04:38:36PM +0000, Colin Watson wrote:
-> 2010-12-14  Colin Watson  <cjwatson@ubuntu.com>
-> 
-> 	Preferred resolution detection for VBE.
-
-Updated version following comments from Vladimir on IRC.
+Oops, slight typo (missing NULL check on adapter->get_edid).
 
 2010-12-14  Colin Watson  <cjwatson@ubuntu.com>
 
@@ -92,7 +88,7 @@ Updated version following comments from Vladimir on IRC.
 
 === modified file 'grub-core/commands/videoinfo.c'
 --- grub-core/commands/videoinfo.c	2010-09-15 12:37:28 +0000
-+++ grub-core/commands/videoinfo.c	2010-12-14 17:59:42 +0000
++++ grub-core/commands/videoinfo.c	2010-12-14 19:03:01 +0000
 @@ -77,6 +77,30 @@ hook (const struct grub_video_mode_info
    return 0;
  }
@@ -137,7 +133,7 @@ Updated version following comments from Vladimir on IRC.
  
      adapter->iterate (hook);
  
-+    if (adapter->get_edid (&edid_info) == GRUB_ERR_NONE)
++    if (adapter->get_edid && adapter->get_edid (&edid_info) == GRUB_ERR_NONE)
 +      print_edid (&edid_info);
 +    else
 +      grub_errno = GRUB_ERR_NONE;
