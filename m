@@ -1,42 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1PSmmj-0003ma-It
-	for mharc-grub-devel@gnu.org; Wed, 15 Dec 2010 03:32:29 -0500
-Received: from [140.186.70.92] (port=59680 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1PSmmf-0003kp-La
-	for grub-devel@gnu.org; Wed, 15 Dec 2010 03:32:27 -0500
+	id 1PSn9x-00031F-RJ
+	for mharc-grub-devel@gnu.org; Wed, 15 Dec 2010 03:56:29 -0500
+Received: from [140.186.70.92] (port=58838 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1PSn9v-00030e-Hz
+	for grub-devel@gnu.org; Wed, 15 Dec 2010 03:56:28 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <conathan@gmail.com>) id 1PSmme-0002sw-8U
-	for grub-devel@gnu.org; Wed, 15 Dec 2010 03:32:25 -0500
-Received: from mail-qy0-f176.google.com ([209.85.216.176]:39671)
+	(envelope-from <yannubuntu@gmail.com>) id 1PSn9u-0007BN-Cz
+	for grub-devel@gnu.org; Wed, 15 Dec 2010 03:56:27 -0500
+Received: from mail-fx0-f48.google.com ([209.85.161.48]:53674)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <conathan@gmail.com>) id 1PSmme-0002sn-5R
-	for grub-devel@gnu.org; Wed, 15 Dec 2010 03:32:24 -0500
-Received: by qyk10 with SMTP id 10so1657445qyk.0
-	for <grub-devel@gnu.org>; Wed, 15 Dec 2010 00:32:23 -0800 (PST)
+	(envelope-from <yannubuntu@gmail.com>) id 1PSn9u-0007BA-4f
+	for grub-devel@gnu.org; Wed, 15 Dec 2010 03:56:26 -0500
+Received: by fxm2 with SMTP id 2so1683230fxm.35
+	for <grub-devel@gnu.org>; Wed, 15 Dec 2010 00:56:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:received:date:message-id
-	:subject:from:to:content-type;
-	bh=IQWu86wKg8ClgMAwQze7WYZR19Op20OVmFulrGNX0Cc=;
-	b=M3eWy2RJ85zlwZxSvxCvWkG8OXnsLMK+88886VpYq8DJXN73FX0CSPnrovfTpKIpoB
-	hgNI1TWNCXp517Lk/0YGjPYGzEoiTcs75WYRpNAJpxEYnsAs6uHa0HjvhsDSejeuQus4
-	TO/kn8tXNIYAeNO71rtps5QLVlbaHaQXM4mqU=
+	h=domainkey-signature:mime-version:received:received:in-reply-to
+	:references:date:message-id:subject:from:to:content-type;
+	bh=hox2ceL9YnOQGBWRHAOO+LFn8r0/YDLRktGpIle4JX4=;
+	b=FZJ8Zb5jenN42VsYWjm59EdJBfgpHUaGTzYXjCGFaOt/ewJ95BO1+ZtyRrHjxJHyrq
+	ly4l8hx2/+9z3mJMmN67NrFMxRD6HEjQRXi/fgLEnCvGjBACGh+ejD3E7LzAsIASHL9w
+	Yo5fMdziJljSlUXQJzeCXu4njVOmOHdPNFKNw=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:date:message-id:subject:from:to:content-type;
-	b=AjvWonTz3+9CaTPjYWkkqQS7/hajcTdH0b/wx9gDzNn9gts0zCXNB3fadaI/sgL7Bv
-	akt+6gKVIRL2Etl122tlWP0Rhu/E3AY6Sjne0OQWzVSMgg3rSjk+24YEoPb88IFDcHWg
-	VNto3RK1IgPX9HqXfTtg287noxuhc53XV2M6o=
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type;
+	b=OMRI+teQdD6b5YJIl27unHSyx08MNcCVmUPMzY6m6zIy5heMp8v35M0KiXfP92kPWC
+	6r3E0tHjmGrSzA5u51BS22UTF08YVlzAwqE8knG09Qmxp5Dm043xm5MCMi2CB6NbZyAg
+	HQ0KXrJ8+UGrO7SRwf4wTJpKiFeA48lZ7PfqY=
 MIME-Version: 1.0
-Received: by 10.229.246.131 with SMTP id ly3mr491720qcb.51.1292401942482; Wed,
-	15 Dec 2010 00:32:22 -0800 (PST)
-Received: by 10.229.225.6 with HTTP; Wed, 15 Dec 2010 00:32:22 -0800 (PST)
-Date: Wed, 15 Dec 2010 00:32:22 -0800
-Message-ID: <AANLkTi=4c4PXnnC=2_CxvmiB2OFptDk0z8qBH_sKgWmG@mail.gmail.com>
-From: Nathan Coulson <conathan@gmail.com>
-To: grub-devel@gnu.org
-Content-Type: text/plain; charset=ISO-8859-1
+Received: by 10.223.83.11 with SMTP id d11mr432527fal.37.1292403384523; Wed,
+	15 Dec 2010 00:56:24 -0800 (PST)
+Received: by 10.223.87.66 with HTTP; Wed, 15 Dec 2010 00:56:24 -0800 (PST)
+In-Reply-To: <AANLkTi=STv50x7h6TG-QMMe5_7ArOcYOxM1Y-6ey2oYo@mail.gmail.com>
+References: <AANLkTi=STv50x7h6TG-QMMe5_7ArOcYOxM1Y-6ey2oYo@mail.gmail.com>
+Date: Wed, 15 Dec 2010 17:56:24 +0900
+Message-ID: <AANLkTin6N2oWQ0VncwM=62eYqCoZJ5wZZuXLXit1uvi9@mail.gmail.com>
+From: "yannubuntu@gmail.com" <yannubuntu@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary=20cf3054a549a41d5904976f1c02
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: RE: grub-extras legal and technical status (was Re: ZFS imported
-	into GRUB)
+Subject: Re: How to hide an OS from os-prober ?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,33 +51,60 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 15 Dec 2010 08:32:27 -0000
+X-List-Received-Date: Wed, 15 Dec 2010 08:56:28 -0000
 
->> 915resolution and ntldr-img (which is grub4dos functionality - right?)
->>are under GPL3 (COPYING files in the respective repos).
-> Is mostly an unclean hack adapted from a standalone program by someone else than the original author.
+--20cf3054a549a41d5904976f1c02
+Content-Type: text/plain; charset=ISO-8859-1
 
-That would be me (http://nathancoulson.com/proj_grub2_915.shtml).
-Made a few years back, based upon the original 915resolution
-(According to LICENSE.txt from 915resolution, 915resolution is in the
-public domain).  Since KMS was added to the linux kernel, though, I
-have not done any maintenance on it (although it looks like some
-distributions have added onto this work).
+2010/12/15 yannubuntu@gmail.com <yannubuntu@gmail.com>
 
-Oh, and just to clarify, I never licensed it under the GPL3.  I have a
-passing familiarity with the GPL and other licenses, but at the time I
-wrote this I was not sure how it should have been licensed (My only
-concern when it came to licensing is that I did not change much from
-915resolution, and 915resolution was not my work).
+> Dear all,
+>
+> I did the following test :
+> - install Ubuntu 10.04 on my dev/sda3 , it is correctly recognized by
+> os-prober
+> - move all its files into a folder (to simulate its deletion while being
+> able to easily restore it) :
+> sudo mount /dev/sda3 /mnt ; sudo mkdir /mnt/test_delete;  sudo mv /mnt/*
+> /mnt/test_delete
+> - Result : os-prober still detects it !
+>
+> 1) Is it an expected result ?
+> 2) How can I hide an OS from os-prober (without deleting it) ?
+>
+> Thank you in advance
+> Yann
+>
 
-According to LICENSE.txt from 915resolution 0.5.3 package,
-http://915resolution.mango-lang.org/, 915resolution is in the Public
-Domain.
+I double-checked and it appears that os-prober does NOT detect the OS any
+more. I think I mistook in my previous message, sorry for the noise if it is
+the case.
 
---
-Nathan Coulson (conathan)
-------
-Location: Brittish Columbia, Canada
-Timezone: PST (-8)
-Webpage: http://www.nathancoulson.com
+Yann
+
+--20cf3054a549a41d5904976f1c02
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+
+<br><br><div class=3D"gmail_quote">2010/12/15 <a href=3D"mailto:yannubuntu@=
+gmail.com">yannubuntu@gmail.com</a> <span dir=3D"ltr">&lt;<a href=3D"mailto=
+:yannubuntu@gmail.com">yannubuntu@gmail.com</a>&gt;</span><br><blockquote c=
+lass=3D"gmail_quote" style=3D"margin: 0pt 0pt 0pt 0.8ex; border-left: 1px s=
+olid rgb(204, 204, 204); padding-left: 1ex;">
+Dear all,<br><br>I did the following test :<br>- install Ubuntu 10.04 on my=
+ dev/sda3 , it is correctly recognized by os-prober<br>- move all its files=
+ into a folder (to simulate its deletion while being able to easily restore=
+ it) :<br>
+
+sudo mount /dev/sda3 /mnt ; sudo mkdir /mnt/test_delete;=A0 sudo mv /mnt/* =
+/mnt/test_delete<br>- Result : os-prober still detects it !<br><br>1) Is it=
+ an expected result ?<br>2) How can I hide an OS from os-prober (without de=
+leting it) ?<br>
+
+<br>Thank you in advance<br>Yann<br></blockquote><div><br>I double-checked =
+and it appears that os-prober does NOT detect the OS any more. I think I mi=
+stook in my previous message, sorry for the noise if it is the case.<br>
+<br>Yann<br><br><br></div></div><br>
+
+--20cf3054a549a41d5904976f1c02--
 
