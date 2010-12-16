@@ -1,37 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1PSrpD-0006w0-IK
-	for mharc-grub-devel@gnu.org; Wed, 15 Dec 2010 08:55:23 -0500
-Received: from [140.186.70.92] (port=39152 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1PSrpA-0006vC-Tb
-	for grub-devel@gnu.org; Wed, 15 Dec 2010 08:55:21 -0500
+	id 1PT4P4-0006f0-HT
+	for mharc-grub-devel@gnu.org; Wed, 15 Dec 2010 22:21:14 -0500
+Received: from [140.186.70.92] (port=38572 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1PT4Or-00067b-NJ
+	for grub-devel@gnu.org; Wed, 15 Dec 2010 22:21:13 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <thanos1@gmx.at>) id 1PSrp9-0007Kt-Kc
-	for grub-devel@gnu.org; Wed, 15 Dec 2010 08:55:20 -0500
-Received: from mailout-de.gmx.net ([213.165.64.23]:33864 helo=mail.gmx.net)
-	by eggs.gnu.org with smtp (Exim 4.71)
-	(envelope-from <thanos1@gmx.at>) id 1PSrp9-0007Kd-8Z
-	for grub-devel@gnu.org; Wed, 15 Dec 2010 08:55:19 -0500
-Received: (qmail 23856 invoked by uid 0); 15 Dec 2010 13:55:17 -0000
-Received: from 213.229.34.3 by www166.gmx.net with HTTP;
-	Wed, 15 Dec 2010 14:55:17 +0100 (CET)
-Content-Type: text/plain; charset="utf-8"
-Date: Wed, 15 Dec 2010 14:55:17 +0100
-From: "thanos migosch" <thanos1@gmx.at>
-In-Reply-To: <4D033644.3080700@gmail.com>
-Message-ID: <20101215135517.167060@gmx.net>
-MIME-Version: 1.0
-References: <20101210101815.227310@gmx.net> <4D033644.3080700@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-X-Authenticated: #3786408
-X-Flags: 0001
-X-Mailer: WWW-Mail 6100 (Global Message Exchange)
-X-Priority: 3
-X-Provags-ID: V01U2FsdGVkX1/bmX90KMfbGf3IHyCvuz5JKMUjOCzVcFbpqFHudx
-	65F9lRt6Dc9fXBli33cy3xAv2h5m4Y4mJSbw== 
-Content-Transfer-Encoding: 8bit
-X-GMX-UID: 8foxdXR0YW0tXMy1WGZpDgt8amthcxvK
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
+	(envelope-from <cjns1989@gmail.com>) id 1PT4OU-0007pc-B8
+	for grub-devel@gnu.org; Wed, 15 Dec 2010 22:21:01 -0500
+Received: from mta4.srv.hcvlny.cv.net ([167.206.4.199]:53686)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <cjns1989@gmail.com>) id 1PT4OU-0007pE-8C
+	for grub-devel@gnu.org; Wed, 15 Dec 2010 22:20:38 -0500
+Received: from turki.gavron.org (ool-45702956.dyn.optonline.net [69.112.41.86])
+	by mta4.srv.hcvlny.cv.net
+	(Sun Java System Messaging Server 6.2-8.04 (built Feb 28 2007))
+	with ESMTP id <0LDI00CWN3YDAZM0@mta4.srv.hcvlny.cv.net> for
+	grub-devel@gnu.org; Wed, 15 Dec 2010 22:20:37 -0500 (EST)
+Received: from gavron by turki.gavron.org with local (Exim 4.69)
+	(envelope-from <cjns1989@gmail.com>)
+	id 1PT4OT-0002g4-0r	for grub-devel@gnu.org;
+	Wed, 15 Dec 2010 22:20:37 -0500
+Date: Wed, 15 Dec 2010 22:20:36 -0500
+From: Chris Jones <cjns1989@gmail.com>
+In-reply-to: <20101215135347.167070@gmx.net>
+To: grub-devel@gnu.org
+Mail-followup-to: grub-devel@gnu.org
+Message-id: <20101216032036.GE3176@turki.gavron.org>
+MIME-version: 1.0
+Content-type: text/plain; charset=us-ascii
+Content-transfer-encoding: 7BIT
+Content-disposition: inline
+References: <20101210101815.227310@gmx.net>
+	<20101210150105.GC13462@turki.gavron.org>
+	<20101215135347.167070@gmx.net>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by eggs.gnu.org: Solaris 10 (beta)
 Subject: Re: grub-cd
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -45,49 +48,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 15 Dec 2010 13:55:21 -0000
+X-List-Received-Date: Thu, 16 Dec 2010 03:21:13 -0000
 
-just because the mainboard doesn't support booting from usb.
-it's not that modern .. :)=
+On Wed, Dec 15, 2010 at 08:53:47AM EST, thanos migosch wrote:
+> not really.
+> ive seen some things when i made my last grub disk there was sth like
+> stage1.eltorito .. 
+> please help .. 
 
-what's this stage1.eltorito stuff about .. 
+Sorry, was way behind with my mail and thought I was on a debian mailing
+list when I wrote that for some reason.
 
--------- Original-Nachricht --------
-> Datum: Sat, 11 Dec 2010 11:28:52 +0300
-> Von: Dmitry Ilyin <idv1985@gmail.com>
-> An: The development of GNU GRUB <grub-devel@gnu.org>
-> Betreff: Re: grub-cd
+Please ignore.
 
-> 10.12.2010 13:18, thanos migosch пишет:
-> > -------- Original-Nachricht --------
-> > Datum: Tue, 07 Dec 2010 14:53:19 +0100
-> > Von: "thanos migosch"<thanos1@gmx.at>
-> > An: help-grub@gnu.org
-> > Betreff: cd
-> >
-> > I am missing a tutorial for making a "Grub-CD"
-> > which is useful because
-> > 1. its big enough to save your (unpacked)kernel on it.
-> > 2. Todays laptop don't have floppy drives.
-> >
-> > tanx for help
-> >
-> > generic
-> >
-> >
-> >    
-> 
-> Todays laptop don't have cd/dvd too
-> 
-> Why don't you use USB flash drive for booting/installing os
-> 
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
+As to stage1.eltorito and making a GRUB bootable CD-ROM, it looks like
+the recent/new grub manual has it all covered in section 3.2...?
 
--- 
-GMX DSL Doppel-Flat ab 19,99 Euro/mtl.! Jetzt auch mit 
-gratis Notebook-Flat! http://portal.gmx.net/de/go/dsl
+  http://www.gnu.org/software/grub/manual/grub.html
+
+HTH
+
+cj
 
