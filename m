@@ -1,55 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1PU4kM-0006Ww-9o
-	for mharc-grub-devel@gnu.org; Sat, 18 Dec 2010 16:55:22 -0500
-Received: from [140.186.70.92] (port=47178 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1PU4js-0006QF-6X
-	for grub-devel@gnu.org; Sat, 18 Dec 2010 16:55:21 -0500
+	id 1PUHjb-0006KG-LB
+	for mharc-grub-devel@gnu.org; Sun, 19 Dec 2010 06:47:27 -0500
+Received: from [140.186.70.92] (port=58557 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1PUHjZ-0006GQ-07
+	for grub-devel@gnu.org; Sun, 19 Dec 2010 06:47:25 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1PU4i1-0003Ir-0J
-	for grub-devel@gnu.org; Sat, 18 Dec 2010 16:54:40 -0500
-Received: from mail-ww0-f49.google.com ([74.125.82.49]:62829)
+	(envelope-from <cjwatson@ubuntu.com>) id 1PUHjX-0003cY-7a
+	for grub-devel@gnu.org; Sun, 19 Dec 2010 06:47:24 -0500
+Received: from smarthost02.mail.zen.net.uk ([212.23.3.141]:39329)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1PU4i0-0003HV-KP
-	for grub-devel@gnu.org; Sat, 18 Dec 2010 16:52:56 -0500
-Received: by wwb17 with SMTP id 17so1821830wwb.30
-	for <grub-devel@gnu.org>; Sat, 18 Dec 2010 13:52:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:x-enigmail-version:content-type;
-	bh=5d6Vzqsi2qqOci+5tswfOg+MGfu/KnoNC4pnerZ/z3o=;
-	b=Eq03YEMHbAVpllbNJHIW13Wz7sXP6um7aRZ7dA93ufLCbxJ1Yn+2NH/ldFuefLPVcO
-	B4AlLRKhIOR52CuO0WLFSrqCXBMI3eNjr8spV4UDpmfjNI5q+FOSZYj1f/1Hx8krJJVe
-	JH2dkvg62QN5egDAg7TdXuqij9Sl1GUrs7v+Q=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=Z5HRoyDKih5LDSPP/fm3xyKv5yBZ+MU/GMbSdNBstrUyc/MYKhkGdbcQsKTW+63G4V
-	/hZwBkAVCMAEWpHDPJJueQWnJfvS7qw8jrquWyfZhvAGmsgve5SnX/Ua+aFp+XIJzVEF
-	YZDyz6raFE0aFKc9eljyAsabPjArGGprU0Z8o=
-Received: by 10.216.20.141 with SMTP id p13mr5902849wep.102.1292709175440;
-	Sat, 18 Dec 2010 13:52:55 -0800 (PST)
-Received: from debian.bg45.phnet (229-110.62-81.cust.bluewin.ch
-	[81.62.110.229])
-	by mx.google.com with ESMTPS id f52sm986407wes.35.2010.12.18.13.52.53
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Sat, 18 Dec 2010 13:52:54 -0800 (PST)
-Message-ID: <4D0D2D33.1050903@gmail.com>
-Date: Sat, 18 Dec 2010 22:52:51 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.1.16) Gecko/20101211 Icedove/3.0.11
+	(envelope-from <cjwatson@ubuntu.com>) id 1PUHjW-0003cD-WA
+	for grub-devel@gnu.org; Sun, 19 Dec 2010 06:47:23 -0500
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost02.mail.zen.net.uk with esmtps
+	(TLS-1.0:RSA_AES_256_CBC_SHA1:32) (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>)
+	id 1PUHjQ-0000ns-L2; Sun, 19 Dec 2010 11:47:16 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 4.69)
+	(envelope-from <cjwatson@ubuntu.com>)
+	id 1PUHjP-00065h-KP; Sun, 19 Dec 2010 11:47:15 +0000
+Date: Sun, 19 Dec 2010 11:47:15 +0000
+From: Colin Watson <cjwatson@ubuntu.com>
+To: Thomas Schmidt <tschmidt@debian.org>, 606719-forwarded@bugs.debian.org
+Message-ID: <20101219114715.GZ12396@riva.ucam.org>
+Mail-Followup-To: Thomas Schmidt <tschmidt@debian.org>,
+	606719-forwarded@bugs.debian.org, grub-devel@gnu.org,
+	debian-release@lists.debian.org
+References: <4D025316.4090300@debian.org>
+	<20101210164002.GK2287@patate.is-a-geek.org>
+	<20101211165102.GB7399@lupin.powdarrmonkey.net>
+	<20101211170316.GN5063@radis.liafa.jussieu.fr>
+	<4D04694F.5050706@debian.org> <1292150936.3881.15.camel@s710.lan>
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-References: <4D0D2604.5060607@cfl.rr.com>
-In-Reply-To: <4D0D2604.5060607@cfl.rr.com>
-X-Enigmail-Version: 1.0.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig3FD81193E615BEA2932AADE7"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Altering the font size
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1292150936.3881.15.camel@s710.lan>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost02-IP: [82.69.40.219]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Cc: grub-devel@gnu.org, debian-release@lists.debian.org
+Subject: Re: Bug#606719: "Normal" kernel being before the Xen hypervisor in
+	Squeeze
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -62,53 +53,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 18 Dec 2010 21:55:21 -0000
+X-List-Received-Date: Sun, 19 Dec 2010 11:47:26 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig3FD81193E615BEA2932AADE7
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+On Sun, Dec 12, 2010 at 11:48:56AM +0100, Thomas Schmidt wrote:
+> Am Sonntag, den 12.12.2010, 14:18 +0800 schrieb Thomas Goirand:
+> > For me, it's a grave regression that can put a production environment
+> > into big troubles, and it would deserved a RC for me, but because:
+> > - of Julien's opinion
+> > - that the RT should have the final word
+> > - that I respect this view
+> > - that delaying Squeeze just for this might not be a good idea
+> > - not everyone really cares much about Xen in Debian
+> > 
+> > ... then I sent my report as a wishlist as requested.
+> 
+> I also agree that this needs to be resolved before the release and in my
+> opinion this bugs severity should be at least important, if not critical
+> because it will "break" Xen dom0 functionality of existing systems when
+> they are upgraded from Lenny to Squeeze.
+> 
+> Of course this could be "fixed" by the user of the package by selecting
+> an appropriate GRUB_DEFAULT value, but this is likely to break if new
+> kernel versions are installed.
+> 
+> The appropriate fix is very simple, just rename /etc/grub.d/20_linux_xen
+> to /etc/grub.d/09_linux_xen or some other number in the range of 06-09.
 
-On 12/18/2010 10:22 PM, Phillip Susi wrote:
-> When using higher resolutions in gfxterm, the default font is a bit
-> small.  It looks like the default size grub-mkfont uses is 16, so I
-> tried rebuilding my own larger version of unicode.pf2 with --size=3D32.=
+I'd prefer this to be decided upstream.  What do people on grub-devel
+think?  It does make some sense that the default should be to use Xen if
+it's present, IMO.
 
-> It makes no difference.  The output file is not any larger and when
-> grub loads it at boot time it looks exactly the same.  I also tried
-> --size=3D64.  I used /usr/share/fonts/X11/misc/unifont.pcf.gz as the
-> grub wiki suggests for the source.
-The only problem on GRUB side was ignoring errors from
-FT_Set_Pixel_Sizes. The underlying problem is that freetype is unable to
-scale bitmap fonts like unifont. You can either take the issue to
-freetype devs or use TTF fonts (TTF font of unifont is available)
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+(See http://bugs.debian.org/606719 for the full history of this bug.)
 
-
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
-
-
-
---------------enig3FD81193E615BEA2932AADE7
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iF4EAREKAAYFAk0NLTMACgkQNak7dOguQgkaagEAmQr9uIgG0FgyUt0vZl0xJo13
-jsPG523g1Iy9diccTJAA/1DnEA8mll91q9u13+3VkA0AnMWcFO5qkTFYz7crJvZy
-=7s5z
------END PGP SIGNATURE-----
-
---------------enig3FD81193E615BEA2932AADE7--
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
