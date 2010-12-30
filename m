@@ -1,40 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1PYC1G-0005nJ-9U
-	for mharc-grub-devel@gnu.org; Thu, 30 Dec 2010 01:29:50 -0500
-Received: from [140.186.70.92] (port=53525 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1PYC1C-0005n6-U9
-	for grub-devel@gnu.org; Thu, 30 Dec 2010 01:29:47 -0500
+	id 1PYCwl-0006ck-42
+	for mharc-grub-devel@gnu.org; Thu, 30 Dec 2010 02:29:15 -0500
+Received: from [140.186.70.92] (port=36159 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1PYCwi-0006cV-0A
+	for grub-devel@gnu.org; Thu, 30 Dec 2010 02:29:12 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <ehem@m5p.com>) id 1PYC1B-0006OR-DC
-	for grub-devel@gnu.org; Thu, 30 Dec 2010 01:29:46 -0500
-Received: from 207-172-210-101.c3-0.hdp-ubr1.sbo-hdp.ma.static.cable.rcn.com
-	([207.172.210.101]:50204 helo=mailhost.m5p.com)
-	by eggs.gnu.org with esmtp (Exim 4.71) (envelope-from <ehem@m5p.com>)
-	id 1PYC1B-0006OF-3k
-	for grub-devel@gnu.org; Thu, 30 Dec 2010 01:29:45 -0500
-Received: from m5p.com (ssh.m5p.com [IPv6:2001:418:3fd::fb])
-	by mailhost.m5p.com (8.14.3/8.14.3) with ESMTP id oBU6TcYD021031
-	for <grub-devel@gnu.org>; Thu, 30 Dec 2010 01:29:44 -0500 (EST)
-	(envelope-from ehem@m5p.com)
-Received: (from ehem@localhost)
-	by m5p.com (8.14.4/8.13.7/Submit) id oBU6TcSp022378
-	for grub-devel@gnu.org; Wed, 29 Dec 2010 22:29:38 -0800 (PST)
-Message-Id: <201012300629.oBU6TcSp022378@m5p.com>
+	(envelope-from <djvasi@gmail.com>) id 1PYCwf-0001Fj-FK
+	for grub-devel@gnu.org; Thu, 30 Dec 2010 02:29:11 -0500
+Received: from mail-gw0-f41.google.com ([74.125.83.41]:36297)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <djvasi@gmail.com>) id 1PYCwf-0001Ey-BT
+	for grub-devel@gnu.org; Thu, 30 Dec 2010 02:29:09 -0500
+Received: by gwj22 with SMTP id 22so5412915gwj.0
+	for <grub-devel@gnu.org>; Wed, 29 Dec 2010 23:29:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:sender:subject:from:to
+	:content-type:date:message-id:mime-version:x-mailer
+	:content-transfer-encoding;
+	bh=mK74RuoT8Si8uDDuAbOx57IJosVNUIjAXkQjyoKGpb0=;
+	b=QJZD1iwon1xMlIdwAh7DhFWg9hSSzphIWI54ylH/hezSGsSpBjDOgMkVDKHrhVIXtc
+	rPnGqR8tkeXkKq9/vkroKUVL9/eN6Kwv5bmtji1ODv3fFxJbn3vOK/TolvlcK12HC2D4
+	Mlhlun533O9ZTr9dUkxSwZpOJfUElqXYeMSrY=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=sender:subject:from:to:content-type:date:message-id:mime-version
+	:x-mailer:content-transfer-encoding;
+	b=TjoOJMs1ZfzgWCLLQN+O/Yw6xXjiJO9MsNuuFPejMzBzAP5YYRXp8JsAc1+WnKYZR3
+	RkDgSW9NqiIT33DGCR1RooF/HuTyUkEi/mZQ9SS70q79Bi4YoPBdWxa6PrCQC9xdnPw1
+	0Wa6mXb03EPK3Nuhvs6kg7mpkOHMVhd19CnNM=
+Received: by 10.100.173.1 with SMTP id v1mr2182081ane.27.1293694147585;
+	Wed, 29 Dec 2010 23:29:07 -0800 (PST)
+Received: from [192.168.0.106] ([24.145.78.98])
+	by mx.google.com with ESMTPS id 37sm21628261anr.24.2010.12.29.23.29.00
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Wed, 29 Dec 2010 23:29:03 -0800 (PST)
+Sender: Dave Vasilevsky <djvasi@gmail.com>
+From: Dave Vasilevsky <dave@vasilevsky.ca>
 To: grub-devel@gnu.org
-Date: Wed, 29 Dec 2010 22:29:38 -0800 (PST)
-Sender: ehem@m5p.com
-From: ehem+grub@m5p.com
-X-Mailer: ELM [version 2.4ME+ PL124d (25)]
-MIME-Version: 1.0
+Content-Type: text/plain; charset="UTF-8"
+Date: Thu, 30 Dec 2010 02:28:54 -0500
+Message-ID: <1293694134.2873.17.camel@Inchon>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.30.3
 Content-Transfer-Encoding: 7bit
-Content-Type: text/plain; charset="US-ASCII"
-X-Scanned-By: MIMEDefang 2.67 on IPv6:2001:418:3fd::f7
-X-Greylist: Sender IP whitelisted, not delayed by milter-greylist-4.0
-	(mailhost.m5p.com [IPv6:2001:418:3fd::f7]);
-	Thu, 30 Dec 2010 01:29:44 -0500 (EST)
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-Subject: Small Bug in grub-core/partmap/amiga.c
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: [PATCH] hfsplus: Prevent overflows in comparisons
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,34 +56,75 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 30 Dec 2010 06:29:47 -0000
+X-List-Received-Date: Thu, 30 Dec 2010 07:29:13 -0000
 
-Alas, AmigaOS has mostly passed beyond the veil, but one can still find
-small bugs sometimes:
+When very high Catalog Node IDs are in use, comparing CNIDs via
+subtraction may overflow. This causes files and folders to appear to be
+missing in the btree. It's safer to just use comparison operations
+rather than subtraction.
 
-=== modified file 'grub-core/partmap/amiga.c'
---- grub-core/partmap/amiga.c	2010-03-26 14:44:13 +0000
-+++ grub-core/partmap/amiga.c	2010-12-30 06:25:26 +0000
-@@ -87,7 +87,7 @@
-       if (grub_disk_read (disk, pos, 0, sizeof (rdsk), &rdsk))
- 	return grub_errno;
+Also fixes the parent field in grub_hfsplus_catkey_internal, which is
+currently using an unqualified int to hold an unsigned value.
+
+=== modified file 'grub-core/fs/hfsplus.c'
+--- grub-core/fs/hfsplus.c	2010-01-20 08:12:47 +0000
++++ grub-core/fs/hfsplus.c	2010-12-30 07:10:03 +0000
+@@ -178,7 +178,7 @@
+ /* Internal representation of a catalog key.  */
+ struct grub_hfsplus_catkey_internal
+ {
+-  int parent;
++  grub_uint32_t parent;
+   char *name;
+ };
  
--      if (grub_strcmp ((char *) rdsk.magic, "RDSK") == 0)
-+      if (grub_strncmp ((char *) rdsk.magic, "RDSK", sizeof(rdsk.magic)) == 0)
- 	{
- 	  /* Found the first PART block.  */
- 	  next = grub_be_to_cpu32 (rdsk.partitionlst);
-
-
-I both like and dislike using strcmp() for this purpose. I kind of like
-keeping it as a string, but strcmp()...   Anyway, minimal solution.
-
-
--- 
-(\___(\___(\______          --=> 8-) EHM <=--          ______/)___/)___/)
- \BS (    |         EHeM@gremlin.m5p.com PGP F6B23DE0         |    )   /
-  \_CS\   |  _____  -O #include <stddisclaimer.h> O-   _____  |   /  _/
-2477\___\_|_/DC21 03A0 5D61 985B <-PGP-> F2BE 6526 ABD2 F6B2\_|_/___/3DE0
+@@ -520,9 +520,12 @@
+   int i;
+   int diff;
+ 
+-  diff = grub_be_to_cpu32 (catkey_a->parent) - catkey_b->parent;
+-  if (diff)
+-    return diff;
++  /* Safe unsigned comparison */
++  grub_uint32_t aparent = grub_be_to_cpu32 (catkey_a->parent);
++  if (aparent > catkey_b->parent)
++    return 1;
++  if (aparent < catkey_b->parent)
++    return -1;
+ 
+   /* Change the filename in keya so the endianness is correct.  */
+   for (i = 0; i < grub_be_to_cpu16 (catkey_a->namelen); i++)
+@@ -555,15 +558,21 @@
+ {
+   struct grub_hfsplus_extkey *extkey_a = &keya->extkey;
+   struct grub_hfsplus_extkey_internal *extkey_b = &keyb->extkey;
+-  int diff;
+-
+-  diff = grub_be_to_cpu32 (extkey_a->fileid) - extkey_b->fileid;
+-
+-  if (diff)
+-    return diff;
+-
+-  diff = grub_be_to_cpu32 (extkey_a->start) - extkey_b->start;
+-  return diff;
++  grub_uint32_t akey;
++
++  /* Safe unsigned comparison */
++  akey = grub_be_to_cpu32 (extkey_a->fileid);
++  if (akey > extkey_b->fileid)
++    return 1;
++  if (akey < extkey_b->fileid)
++    return -1;
++  
++  akey = grub_be_to_cpu32 (extkey_a->start);
++  if (akey > extkey_b->start)
++    return 1;
++  if (akey < extkey_b->start)
++    return -1;
++  return 0;
+ }
+ 
+ static char *
 
 
 
