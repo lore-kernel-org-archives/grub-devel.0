@@ -1,49 +1,56 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1PZBza-0003Us-Tl
-	for mharc-grub-devel@gnu.org; Sat, 01 Jan 2011 19:40:14 -0500
-Received: from [140.186.70.92] (port=47467 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1PZBzX-0003UC-Tg
-	for grub-devel@gnu.org; Sat, 01 Jan 2011 19:40:12 -0500
+	id 1PZLjx-0002Ei-EG
+	for mharc-grub-devel@gnu.org; Sun, 02 Jan 2011 06:04:45 -0500
+Received: from [140.186.70.92] (port=60442 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1PZLju-0002BV-Jp
+	for grub-devel@gnu.org; Sun, 02 Jan 2011 06:04:43 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <crockabiscuit@yahoo.com>) id 1PZBzV-0004Wp-QJ
-	for grub-devel@gnu.org; Sat, 01 Jan 2011 19:40:11 -0500
-Received: from nm30-vm0.bullet.mail.ne1.yahoo.com ([98.138.91.69]:28631)
-	by eggs.gnu.org with smtp (Exim 4.71)
-	(envelope-from <crockabiscuit@yahoo.com>) id 1PZBzV-0004WV-Ik
-	for grub-devel@gnu.org; Sat, 01 Jan 2011 19:40:09 -0500
-Received: from [98.138.90.50] by nm30.bullet.mail.ne1.yahoo.com with NNFMP;
-	02 Jan 2011 00:40:08 -0000
-Received: from [98.138.87.9] by tm3.bullet.mail.ne1.yahoo.com with NNFMP;
-	02 Jan 2011 00:40:07 -0000
-Received: from [127.0.0.1] by omp1009.mail.ne1.yahoo.com with NNFMP;
-	02 Jan 2011 00:40:07 -0000
-X-Yahoo-Newman-Property: ymail-3
-X-Yahoo-Newman-Id: 899266.24180.bm@omp1009.mail.ne1.yahoo.com
-Received: (qmail 35387 invoked by uid 60001); 2 Jan 2011 00:40:07 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s1024;
-	t=1293928807; bh=Fhqoe4M+YGUzZWCFT/Ve4+QP1wBCYTAYnn8C29mxINA=;
-	h=Message-ID:X-YMail-OSG:Received:X-Mailer:Date:From:Subject:To:MIME-Version:Content-Type;
-	b=M4X4FbGdz2gROtIeXxUjWIDu7AVPVOy09h3Whq6QLB4rgUnj395Ify5aVgPEVk4g+Sdw6kWrhWuBwjQGitXse4OlbEqPQdQ8BrynIkq712tULh2AHQj11LxKe6h6LmTa7kai7j5ouv2y8JyCDGWt0uqy7pnkuX2bdFToBrhxwno=
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.com;
-	h=Message-ID:X-YMail-OSG:Received:X-Mailer:Date:From:Subject:To:MIME-Version:Content-Type;
-	b=jaRM8TbvXSRzR7qgmpmyTxtHk38eLBSeMGo/TpNKnRJWO520GqaPjfw6yBrFHzlk98UmVOwgbk1qt5p5K8KqsVy7lYSDDt1566cVbFp497sUyXU/fNTxNYY9Y4UoOsAma8a5rlINKEG1Uu7dxw8tQHzN5mnzgWAkLGXs6V0ZEPI=;
-Message-ID: <742852.34741.qm@web120313.mail.ne1.yahoo.com>
-X-YMail-OSG: mg9EL8AVM1noXAJGyG6oL7GWk3RjFRk_J7ALKTiDKpAvtNS
-	ZjPq7VGLH3wwyb3QGpjxm0uClhdJOGRdCVQpsJg2kqv7btGLwRFvhzHSvdJX
-	4e_IJE93Hyn9lPS9tObprWGZhKOUBKLBAbng5IGQTu9wwVb.iicBUjIQRZWw
-	00vQpBs3EEPRyCPtYEaSl._7BAPSpYlHvs37V
-Received: from [180.68.85.212] by web120313.mail.ne1.yahoo.com via HTTP;
-	Sat, 01 Jan 2011 16:40:07 PST
-X-Mailer: YahooMailRC/553 YahooMailWebService/0.8.107.285259
-Date: Sat, 1 Jan 2011 16:40:07 -0800 (PST)
-From: crocket <crockabiscuit@yahoo.com>
-To: grub-devel@gnu.org
-MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="0-2101655478-1293928807=:34741"
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-Subject: This is a patch that fixes kernel and initrd search and menu entry
-	naming.
+	(envelope-from <ijc@hellion.org.uk>) id 1PZLjt-00012K-06
+	for grub-devel@gnu.org; Sun, 02 Jan 2011 06:04:42 -0500
+Received: from mtaout01-winn.ispmail.ntl.com ([81.103.221.47]:60517)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <ijc@hellion.org.uk>) id 1PZLjs-00011K-NN
+	for grub-devel@gnu.org; Sun, 02 Jan 2011 06:04:40 -0500
+Received: from aamtaout01-winn.ispmail.ntl.com ([81.103.221.35])
+	by mtaout01-winn.ispmail.ntl.com
+	(InterMail vM.7.08.04.00 201-2186-134-20080326) with ESMTP id
+	<20110102110432.JFYU26766.mtaout01-winn.ispmail.ntl.com@aamtaout01-winn.ispmail.ntl.com>;
+	Sun, 2 Jan 2011 11:04:32 +0000
+Received: from hopkins.hellion.org.uk ([86.26.0.126])
+	by aamtaout01-winn.ispmail.ntl.com
+	(InterMail vG.3.00.04.00 201-2196-133-20080908) with ESMTP id
+	<20110102110432.IQFZ20122.aamtaout01-winn.ispmail.ntl.com@hopkins.hellion.org.uk>;
+	Sun, 2 Jan 2011 11:04:32 +0000
+Received: from dagon.hellion.org.uk ([192.168.1.7])
+	by hopkins.hellion.org.uk with esmtp (Exim 4.69)
+	(envelope-from <ijc@hellion.org.uk>)
+	id 1PZLjf-00075b-Ty; Sun, 02 Jan 2011 11:04:30 +0000
+From: Ian Campbell <ijc@hellion.org.uk>
+To: Colin Watson <cjwatson@ubuntu.com>
+In-Reply-To: <20101231225056.GE21862@riva.ucam.org>
+References: <20101223092315.15724.12376.reportbug@localhost.localdomain>
+	<20101223115616.GF12396@riva.ucam.org> <4D15E94B.8040700@gmail.com>
+	<20101231225056.GE21862@riva.ucam.org>
+Content-Type: multipart/signed; micalg="pgp-sha1";
+	protocol="application/pgp-signature";
+	boundary="=-QMtt3ZLGPHEVVQ3X3KDY"
+Date: Sun, 02 Jan 2011 11:04:26 +0000
+Message-ID: <1293966267.3582.7.camel@localhost.localdomain>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.30.3 
+X-SA-Exim-Connect-IP: 192.168.1.7
+X-SA-Exim-Mail-From: ijc@hellion.org.uk
+X-SA-Exim-Version: 4.2.1 (built Wed, 25 Jun 2008 17:14:11 +0000)
+X-SA-Exim-Scanned: Yes (on hopkins.hellion.org.uk)
+X-Cloudmark-Analysis: v=1.1 cv=JvdXmxIgLJv2/GthKqHpGJEEHukvLcvELVXUanXFreg=
+	c=1 sm=0 a=4e_cuw7GejIA:10 a=AZfGcq7nAAAA:8
+	a=_VsOmJ9YCvb9pvjodTMA:9 a=lwpRz3GeeQhOxl7rehkA:7
+	a=jaZiIxh0A0hrRgn5QiVOUQBd8NYA:4 a=wPNLvfGTeEIA:10
+	a=cDnux5_7f2BfisA_4Z4A:9 a=PiIKbHkcaLSiJ26EkAWIXuvRC4wA:4
+	a=HpAAvcLHHh0Zw7uRqdWCyQ==:117
+X-detected-operating-system: by eggs.gnu.org: Solaris 10 (beta)
+Cc: The development of GNU GRUB <grub-devel@gnu.org>, 607867@bugs.debian.org
+Subject: Re: Bug#607867: grub-common: shouty "XEN" in menu items
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,126 +63,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 02 Jan 2011 00:40:12 -0000
-
---0-2101655478-1293928807=:34741
-Content-Type: text/plain; charset=us-ascii
-
-The patch is self-explanatory.
-Please enjoy reading it.
-
-The patch is attached as an attachment.
+X-List-Received-Date: Sun, 02 Jan 2011 11:04:43 -0000
 
 
+--=-QMtt3ZLGPHEVVQ3X3KDY
+Content-Type: text/plain; charset="ISO-8859-1"
+Content-Transfer-Encoding: quoted-printable
 
-      
---0-2101655478-1293928807=:34741
-Content-Type: application/octet-stream; name="grub2.diff"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="grub2.diff"
+On Fri, 2010-12-31 at 22:50 +0000, Colin Watson wrote:=20
+> Ian, I've applied both your patches to trunk (extending your
+> ChangeLog entry to cover the second as well); they'll be in the next
+> snapshot.
+>=20
+> 2010-12-31  Ian Campbell <ijc@hellion.org.uk>
+>=20
+> 	* util/grub.d/20_linux_xen.in (linux_entry): Correctly capitalize
+> 	Xen and reorder menu item wording to make it clearer that this entry
+> 	will launch Xen.  Print separate messages when loading Xen and
+> 	Linux.
 
-ZGlmZiAtTmF1ciBncnViLWEvdXRpbC9ncnViLW1rY29uZmlnX2xpYi5pbiBn
-cnViLWIvdXRpbC9ncnViLW1rY29uZmlnX2xpYi5pbgotLS0gZ3J1Yi1hL3V0
-aWwvZ3J1Yi1ta2NvbmZpZ19saWIuaW4JMjAxMS0wMS0wMiAxNzowOToxNy44
-MzI0NjMwMDAgKzA5MDAKKysrIGdydWItYi91dGlsL2dydWItbWtjb25maWdf
-bGliLmluCTIwMTEtMDEtMDIgMTc6NTk6MjYuMDY3MDAwMTA1ICswOTAwCkBA
-IC0xNTksMTIgKzE1OSwzMCBAQAogICBmaQogfQogCi12ZXJzaW9uX3Rlc3Rf
-Z3QgKCkKK3ZlcnNpb25fYWxwaGFudW1lcmljX3Rlc3RfZ3QgKCkKIHsKICAg
-bG9jYWwgYT1gZWNobyAkMSB8IHNlZCAtZSAicy9bXi1dKi0vLyJgCiAgIGxv
-Y2FsIGI9YGVjaG8gJDIgfCBzZWQgLWUgInMvW14tXSotLy8iYAorCisgIHZl
-cnNpb25fdGVzdF9ndCAiJGEiICIkYiIKKyAgcmV0dXJuICQ/Cit9CisKK3Zl
-cnNpb25fbnVtZXJpY190ZXN0X2d0ICgpCit7CisgIGxvY2FsIGE9YGVjaG8g
-JDEgfCBzZWQgLWUgInMvW14wLTldKi0vLyJgCisgIGxvY2FsIGI9YGVjaG8g
-JDIgfCBzZWQgLWUgInMvW14wLTldKi0vLyJgCisKKyAgdmVyc2lvbl90ZXN0
-X2d0ICIkYSIgIiRiIgorICByZXR1cm4gJD8KK30KKwordmVyc2lvbl90ZXN0
-X2d0KCkKK3sKKyAgbG9jYWwgYT0kMQorICBsb2NhbCBiPSQyCiAgIGxvY2Fs
-IGNtcD1ndAotICBpZiBbICJ4JGIiID0gIngiIF0gOyB0aGVuCisgIGlmIFsg
-IiRiIiA9ICIiIF07IHRoZW4KICAgICByZXR1cm4gMAogICBmaQogICBjYXNl
-ICRhOiRiIGluCkBAIC0xNzksMTEgKzE5NywyNyBAQAogdmVyc2lvbl9maW5k
-X2xhdGVzdCAoKQogewogICBsb2NhbCBhPSIiCisgIGxvY2FsIG51bWVyaWNf
-dmVyPSIiCisgIGxvY2FsIGxhdGVzdF9rZXJuZWxzPSIiCisKKyAgIyBUaGVy
-ZSBjYW4gYmUga2VybmVscyB3aXRoIHRoZSBzYW1lIHZlcnNpb24gYnV0IGRp
-ZmZlcmVudCBjb25maWd1cmF0aW9ucy4KKyAgIyBTdWNoIGluc3RhbmNlcyBh
-cmUgdm1saW51ei1nZW5lcmljLTIuNi4zNi4xIGFuZCB2bWxpbnV6LWh1Z2Ut
-Mi42LjM2LjEKKyAgIyBTbyB3ZSBmaW5kIG91dCB0aGUgbGF0ZXN0IGtlcm5l
-bCB2ZXJzaW9uIGZpcnN0LgogICBmb3IgaSBpbiAkQCA7IGRvCi0gICAgaWYg
-dmVyc2lvbl90ZXN0X2d0ICIkaSIgIiRhIiA7IHRoZW4KKyAgICBpZiB2ZXJz
-aW9uX251bWVyaWNfdGVzdF9ndCAiJGkiICIkYSIgOyB0aGVuCiAgICAgICBh
-PSIkaSIKICAgICBmaQogICBkb25lCisgIAorICBudW1lcmljX3Zlcj0iJChl
-Y2hvICRhIHwgc2VkICJzLFteMC05XSotXChbLjAtOV0qXCkuKixcMSwiKSIK
-KyAgbGF0ZXN0X2tlcm5lbHM9JChlY2hvICRAIHwgdHIgIiAiICJcbiIgfCBz
-ZWQgLW4gIi8kbnVtZXJpY192ZXIvIHAiIHwgdHIgIlxuIiAiICIpCisgICMg
-RmlsdGVyIHRoZSBrZXJuZWwgb2YgdGhlIGhpZ2hlc3QgYWxwaGFudW1lcmlj
-YWwgcmFuayBhbW9uZyB0aGUgbGF0ZXN0IGtlcm5lbHMuCisgIGZvciBpIGlu
-ICRsYXRlc3Rfa2VybmVsczsgZG8KKyAgICBpZiB2ZXJzaW9uX2FscGhhbnVt
-ZXJpY190ZXN0X2d0ICIkaSIgIiRhIiA7IHRoZW4KKyAgICAgIGE9IiRpIgor
-ICAgIGZpCisgIGRvbmUKKwogICBlY2hvICIkYSIKIH0KIApkaWZmIC1OYXVy
-IGdydWItYS91dGlsL2dydWIuZC8xMF9saW51eC5pbiBncnViLWIvdXRpbC9n
-cnViLmQvMTBfbGludXguaW4KLS0tIGdydWItYS91dGlsL2dydWIuZC8xMF9s
-aW51eC5pbgkyMDExLTAxLTAyIDE3OjA5OjE3LjgzMjQ2MzAwMCArMDkwMAor
-KysgZ3J1Yi1iL3V0aWwvZ3J1Yi5kLzEwX2xpbnV4LmluCTIwMTEtMDEtMDIg
-MTg6MjM6MjguOTM1MDAwMzA2ICswOTAwCkBAIC0zMSw3ICszMSwxMSBAQAog
-aWYgWyAieCR7R1JVQl9ESVNUUklCVVRPUn0iID0gIngiIF0gOyB0aGVuCiAg
-IE9TPUdOVS9MaW51eAogZWxzZQotICBPUz0iJHtHUlVCX0RJU1RSSUJVVE9S
-fSBHTlUvTGludXgiCisgICMgT1M9IiR7R1JVQl9ESVNUUklCVVRPUn0gR05V
-L0xpbnV4IgorICAjIGFwcGVuZGVkIEdOVS9MaW51eCBzZWVtcyByZWR1bmRh
-bnQuCisgICMgRm9yIGV4YW1wbGUsIFNsYWNrd2FyZS0xMy4xLjAgbG9va3Mg
-YmV0dGVyIHRoYW4gU2xhY2t3YXJlLTEzLjEuMCBHTlUvTGludXgKKyAgIyBU
-aGUgc2FtZSBnb2VzIGZvciByZWRoYXQgb3Igb3RoZXJzLgorICBPUz0iJHtH
-UlVCX0RJU1RSSUJVVE9SfSIKICAgQ0xBU1M9Ii0tY2xhc3MgJChlY2hvICR7
-R1JVQl9ESVNUUklCVVRPUn0gfCB0ciAnW0EtWl0nICdbYS16XScgfCBjdXQg
-LWQnICcgLWYxKSAke0NMQVNTfSIKIGZpCiAKQEAgLTEyMiwyNSArMTI2LDMx
-IEBACiAgIGJhc2VuYW1lPWBiYXNlbmFtZSAkbGludXhgCiAgIGRpcm5hbWU9
-YGRpcm5hbWUgJGxpbnV4YAogICByZWxfZGlybmFtZT1gbWFrZV9zeXN0ZW1f
-cGF0aF9yZWxhdGl2ZV90b19pdHNfcm9vdCAkZGlybmFtZWAKLSAgdmVyc2lv
-bj1gZWNobyAkYmFzZW5hbWUgfCBzZWQgLWUgInMsXlteMC05XSotLCxnImAK
-LSAgYWx0X3ZlcnNpb249YGVjaG8gJHZlcnNpb24gfCBzZWQgLWUgInMsXC5v
-bGQkLCxnImAKKyAgbnVtZXJpY192ZXJzaW9uPSQoZWNobyBiYXNlbmFtZSB8
-IHNlZCAicyxeW14wLTldKi1cKFsuMC05XSpcKS4qLFwxLGciKQorICBhbHBo
-YW51bWVyaWNfdmVyc2lvbj0kKGVjaG8gYmFzZW5hbWUgfCBzZWQgInMsXlte
-LV0qLSwsIikKKyAgI3ZlcnNpb249YGVjaG8gJGJhc2VuYW1lIHwgc2VkIC1l
-ICJzLF5bXjAtOV0qLSwsZyJgCisgICNhbHRfdmVyc2lvbj1gZWNobyAkdmVy
-c2lvbiB8IHNlZCAtZSAicyxcLm9sZCQsLGciYAogICBsaW51eF9yb290X2Rl
-dmljZV90aGlzdmVyc2lvbj0iJHtMSU5VWF9ST09UX0RFVklDRX0iCiAKICAg
-aW5pdHJkPQotICBmb3IgaSBpbiAiaW5pdHJkLmltZy0ke3ZlcnNpb259IiAi
-aW5pdHJkLSR7dmVyc2lvbn0uaW1nIiBcCi0JICAgImluaXRyZC0ke3ZlcnNp
-b259IiAiaW5pdHJhbWZzLSR7dmVyc2lvbn0uaW1nIiBcCi0JICAgImluaXRy
-ZC5pbWctJHthbHRfdmVyc2lvbn0iICJpbml0cmQtJHthbHRfdmVyc2lvbn0u
-aW1nIiBcCi0JICAgImluaXRyZC0ke2FsdF92ZXJzaW9ufSIgImluaXRyYW1m
-cy0ke2FsdF92ZXJzaW9ufS5pbWciOyBkbwotICAgIGlmIHRlc3QgLWUgIiR7
-ZGlybmFtZX0vJHtpfSIgOyB0aGVuCi0gICAgICBpbml0cmQ9IiRpIgotICAg
-ICAgYnJlYWsKLSAgICBmaQotICBkb25lCisgIHRlbXA9CisgICMgaHVnZSBr
-ZXJuZWxzIGRvbid0IG5lZWQgaW5pdHJkLgorICBpZiBbICEgZWNobyAkbGlu
-dXggfCBncmVwIC1pIGh1Z2UgPi9kZXYvbnVsbCBdOyB0aGVuCisgICAgZm9y
-IGkgaW4gImluaXRyZC5pbWctJHtudW1lcmljX3ZlcnNpb259KiIgImluaXRy
-ZC5pbWctJHthbHBoYW51bWVyaWNfdmVyc2lvbn0qIiBcCisgICAgICAgICAg
-ICAgImluaXRyZC0ke251bWVyaWNfdmVyc2lvbn0qIiAiaW5pdHJkLSR7YWxw
-aGFudW1lcmljX3ZlcnNpb259KiIgXAorICAgICAgICAgICAgICJpbml0cmFt
-ZnMtJHtudW1lcmljX3ZlcnNpb259KiIgImluaXRyYW1mcy0ke2FscGhhbnVt
-ZXJpY192ZXJzaW9ufSoiOyBkbworICAgICAgdGVtcD0kKGZpbmQgJHtkaXJu
-YW1lfSAtbmFtZSAke2l9IDI+L2Rldi9udWxsKQorICAgICAgaWYgWyAiJHRl
-bXAiICE9ICIiIF07IHRoZW4KKyAgICAgICAgaW5pdHJkPSIkKGJhc2VuYW1l
-ICR7dGVtcH0pIgorICAgICAgICBicmVhaworICAgICAgZmkKKyAgICBkb25l
-CisgIGZpCiAKICAgaW5pdHJhbWZzPQotICBmb3IgaSBpbiAiY29uZmlnLSR7
-dmVyc2lvbn0iICJjb25maWctJHthbHRfdmVyc2lvbn0iOyBkbworICBmb3Ig
-aSBpbiAiY29uZmlnLSR7bnVtZXJpY192ZXJzaW9ufSIgImNvbmZpZy0ke2Fs
-cGhhbnVtZXJpY192ZXJzaW9ufSI7IGRvCiAgICAgaWYgdGVzdCAtZSAiJHtk
-aXJuYW1lfS8ke2l9IiA7IHRoZW4KLSAgICAgIGluaXRyYW1mcz1gZ3JlcCBD
-T05GSUdfSU5JVFJBTUZTX1NPVVJDRT0gIiR7ZGlybmFtZX0vJHtpfSIgfCBj
-dXQgLWYyIC1kPSB8IHRyIC1kIFwiYAorICAgICAgaW5pdHJhbWZzPSQoZ3Jl
-cCBDT05GSUdfSU5JVFJBTUZTX1NPVVJDRT0gIiR7ZGlybmFtZX0vJHtpfSIg
-fCBjdXQgLWYyIC1kPSB8IHRyIC1kIFwiKQogICAgICAgYnJlYWsKICAgICBm
-aQogICBkb25lCkBAIC0xNTMsMTAgKzE2MywxMCBAQAogICAgIGxpbnV4X3Jv
-b3RfZGV2aWNlX3RoaXN2ZXJzaW9uPSR7R1JVQl9ERVZJQ0V9CiAgIGZpCiAK
-LSAgbGludXhfZW50cnkgIiR7T1N9IiAiJHt2ZXJzaW9ufSIgZmFsc2UgXAor
-ICBsaW51eF9lbnRyeSAiJHtPU30iICIke2FscGhhbnVtZXJpY192ZXJzaW9u
-fSIgZmFsc2UgXAogICAgICAgIiR7R1JVQl9DTURMSU5FX0xJTlVYfSAke0dS
-VUJfQ01ETElORV9MSU5VWF9ERUZBVUxUfSIKICAgaWYgWyAieCR7R1JVQl9E
-SVNBQkxFX1JFQ09WRVJZfSIgIT0gInh0cnVlIiBdOyB0aGVuCi0gICAgbGlu
-dXhfZW50cnkgIiR7T1N9IiAiJHt2ZXJzaW9ufSIgdHJ1ZSBcCisgICAgbGlu
-dXhfZW50cnkgIiR7T1N9IiAiJHthbHBoYW51bWVyaWNfdmVyc2lvbn0iIHRy
-dWUgXAogCSJzaW5nbGUgJHtHUlVCX0NNRExJTkVfTElOVVh9IgogICBmaQog
-Cg==
+Awesome. Thanks!
 
---0-2101655478-1293928807=:34741--
+Ian.
+
+--=20
+Ian Campbell
+
+Democracy becomes a government of bullies, tempered by editors.
+		-- Ralph Waldo Emerson
+
+--=-QMtt3ZLGPHEVVQ3X3KDY
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.10 (GNU/Linux)
+
+iEYEABECAAYFAk0gW7oACgkQM0+0qS9rzVmz0wCeIixzw+YAeJj2UNOGAOo9srcv
+W5sAnRO/RSEpdpinsKUJObgnF/GkF03j
+=o3vF
+-----END PGP SIGNATURE-----
+
+--=-QMtt3ZLGPHEVVQ3X3KDY--
+
 
