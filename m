@@ -1,38 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1PZY3T-0004ZU-IT
-	for mharc-grub-devel@gnu.org; Sun, 02 Jan 2011 19:13:43 -0500
-Received: from [140.186.70.92] (port=50762 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1PZY3R-0004ZP-Ii
-	for grub-devel@gnu.org; Sun, 02 Jan 2011 19:13:42 -0500
+	id 1PZiu7-0005yl-6K
+	for mharc-grub-devel@gnu.org; Mon, 03 Jan 2011 06:48:47 -0500
+Received: from [140.186.70.92] (port=47421 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1PZiu1-0005uq-Ip
+	for grub-devel@gnu.org; Mon, 03 Jan 2011 06:48:44 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <cjwatson@debian.org>) id 1PZY3M-0003pA-Ex
-	for grub-devel@gnu.org; Sun, 02 Jan 2011 19:13:41 -0500
-Received: from smarthost01.mail.zen.net.uk ([212.23.3.140]:39422)
+	(envelope-from <cjwatson@debian.org>) id 1PZiu0-0001Ko-7h
+	for grub-devel@gnu.org; Mon, 03 Jan 2011 06:48:41 -0500
+Received: from smarthost02.mail.zen.net.uk ([212.23.3.141]:38813)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cjwatson@debian.org>) id 1PZY3M-0003oy-7L
-	for grub-devel@gnu.org; Sun, 02 Jan 2011 19:13:36 -0500
+	(envelope-from <cjwatson@debian.org>) id 1PZitz-0001KX-Vz
+	for grub-devel@gnu.org; Mon, 03 Jan 2011 06:48:40 -0500
 Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost01.mail.zen.net.uk with esmtps
+	by smarthost02.mail.zen.net.uk with esmtps
 	(TLS-1.0:RSA_AES_256_CBC_SHA1:32) (Exim 4.63)
 	(envelope-from <cjwatson@debian.org>)
-	id 1PZY33-0008Qz-K5; Mon, 03 Jan 2011 00:13:17 +0000
+	id 1PZitq-0006qA-9k; Mon, 03 Jan 2011 11:48:30 +0000
 Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 4.69)
 	(envelope-from <cjwatson@debian.org>)
-	id 1PZY2o-0004zX-1J; Mon, 03 Jan 2011 00:13:02 +0000
-Date: Mon, 3 Jan 2011 00:13:01 +0000
+	id 1PZitn-0007Zf-NF; Mon, 03 Jan 2011 11:48:27 +0000
+Date: Mon, 3 Jan 2011 11:48:27 +0000
 From: Colin Watson <cjwatson@debian.org>
 To: Steve McIntyre <steve@einval.com>
-Message-ID: <20110103001300.GF15590@riva.ucam.org>
+Message-ID: <20110103114827.GI15590@riva.ucam.org>
 References: <4D1FBA58.7040408@nac.net> <20110101235739.GA15590@riva.ucam.org>
 	<20110102001459.GD9915@einval.com>
 	<20110102181808.GD15590@riva.ucam.org>
 	<20110102224150.GH9915@einval.com>
+	<20110103001300.GF15590@riva.ucam.org>
+	<20110103110417.GJ9915@einval.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20110102224150.GH9915@einval.com>
+In-Reply-To: <20110103110417.GJ9915@einval.com>
 User-Agent: Mutt/1.5.18 (2008-05-17)
-X-Originating-Smarthost01-IP: [82.69.40.219]
+X-Originating-Smarthost02-IP: [82.69.40.219]
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
 Cc: grub-devel@gnu.org, "P. J. McDermott" <pjm@nac.net>,
 	Nuutti Kotivuori <naked@iki.fi>, 594967@bugs.debian.org,
@@ -52,63 +54,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 03 Jan 2011 00:13:42 -0000
+X-List-Received-Date: Mon, 03 Jan 2011 11:48:44 -0000
 
-On Sun, Jan 02, 2011 at 10:41:50PM +0000, Steve McIntyre wrote:
-> 1.iso:
+On Mon, Jan 03, 2011 at 11:04:17AM +0000, Steve McIntyre wrote:
+> On Mon, Jan 03, 2011 at 12:13:01AM +0000, Colin Watson wrote:
+> >Whoops, I forgot to right-shift the header word.  Can you try 4.iso
+> >instead, at the same location?  I also made it handle PCI-to-CardBus
+> >bridges the same way as PCI-to-PCI bridges since that's what pciutils
+> >does.
+> >
+> >(In addition to 'set debug=pci', I'd recommend also doing 'set pager=1'
+> >so that lspci's output will be paged.)
 > 
->   last bus number printed is b0
-> 
-> 2.iso:
-> 
->   goes all the way through to bus ff and returns to a grub prompt
-
-This is interesting and suggests a measure of coincidence.  What that
-patch did was skip remaining functions on a device that doesn't
-implement function 0, taking that as an indication that it doesn't
-exist.  This was based on:
-
-  http://en.wikipedia.org/wiki/PCI_configuration_space#Bus_enumeration
-
-Vladimir, are you OK with this change to trunk?
-
-2011-01-02  Colin Watson  <cjwatson@ubuntu.com>
-
-	* grub-core/bus/pci.c (grub_pci_iterate): Skip remaining functions
-	on devices that do not implement function 0.
-
-=== modified file 'grub-core/bus/pci.c'
---- grub-core/bus/pci.c	2010-06-30 00:30:05 +0000
-+++ grub-core/bus/pci.c	2011-01-02 17:31:32 +0000
-@@ -90,7 +90,14 @@ grub_pci_iterate (grub_pci_iteratefunc_t
- 
- 	      /* Check if there is a device present.  */
- 	      if (id >> 16 == 0xFFFF)
--		continue;
-+		{
-+		  if (dev.function == 0)
-+		    /* Devices are required to implement function 0, so if
-+		       it's missing then there is no device here.  */
-+		    break;
-+		  else
-+		    continue;
-+		}
- 
- #ifdef GRUB_MACHINE_MIPS_YEELOONG
- 	      /* Skip ghosts.  */
-
-Nevertheless, I'm not confident that this will fix the problem on all
-machines, so I would like to sort out the bridge handling as well.
-
-> 3.iso: 
+> 4.iso:
 > 
 >   grub> set debug=pci
+>   grub> set pager=1
 >   grub> lspci
->   bus/pci.c:92: bus 0
+>   bus/pci.c:92: bus 0x0
 >   00:00.0 8086:8100 [0600] Host Bridge
 >   00:02.0 8086:8108 [0300] VGA Controller
 >   00:1b.0 8086:811b [0403] Multimedia device
+>   bus/pci.c:143: bridge range 0x2-0x2
 >   00:1c.0 8086:8110 [0604] PCI-PCI Bridge
+>   bus/pci.c:143: bridge range 0x3-0x3
 >   00:1c.1 8086:8112 [0604] PCI-PCI Bridge
 >   00:1d.0 8086:8114 [0c03] USB Controller
 >   00:1d.1 8086:8115 [0c03] USB Controller
@@ -116,15 +85,133 @@ machines, so I would like to sort out the bridge handling as well.
 >   00:1d.7 8086:8117 [0c03] USB Controller [PI 20]
 >   00:1f.0 8086:8119 [0601] ISA Bridge
 >   00:1f.1 8086:811a [0101] IDE Controller [PI 80]
+>   bus/pci.c:92: bus 0x2
+>   02:00.0 10ec:8136 [0200] Ethernet Controller
+>   bus/pci.c:92: bus 0x3
+>   03:00.0 168c:001c [0200] Ethernet Controller
 >   grub>
 
-Whoops, I forgot to right-shift the header word.  Can you try 4.iso
-instead, at the same location?  I also made it handle PCI-to-CardBus
-bridges the same way as PCI-to-PCI bridges since that's what pciutils
-does.
+This looks right to me.  Excellent.  Vladimir, how does this patch look,
+on top of my previous one?  (This is edited slightly relative to what
+Steve tested, to make sure that the bus number never overflows
+bus_present; this will never happen on x86 but might happen on other
+architectures.  I've smoke-tested this change.)
 
-(In addition to 'set debug=pci', I'd recommend also doing 'set pager=1'
-so that lspci's output will be paged.)
+2011-01-03  Colin Watson  <cjwatson@ubuntu.com>
+
+	* grub-core/bus/pci.c (grub_pci_iterate): Only scan bus 0 plus any
+	buses linked by PCI-to-PCI or PCI-to-CardBus bridges.
+	* include/grub/pci.h: Add definitions for bridges.
+
+=== modified file 'grub-core/bus/pci.c'
+--- grub-core/bus/pci.c	2010-06-30 00:30:05 +0000
++++ grub-core/bus/pci.c	2011-01-03 00:05:27 +0000
+@@ -20,6 +20,7 @@
+ #include <grub/dl.h>
+ #include <grub/pci.h>
+ #include <grub/mm.h>
++#include <grub/misc.h>
+ 
+ /* FIXME: correctly support 64-bit architectures.  */
+ /* #if GRUB_TARGET_SIZEOF_VOID_P == 4 */
+@@ -78,9 +79,18 @@ grub_pci_iterate (grub_pci_iteratefunc_t
+   grub_pci_address_t addr;
+   grub_pci_id_t id;
+   grub_uint32_t hdr;
++  grub_uint8_t bus_present[(GRUB_PCI_NUM_BUS + 7) / 8];
++
++  grub_memset (bus_present, 0, sizeof (bus_present));
++  bus_present[0] = 1; /* bus 0 is always enabled */
+ 
+   for (dev.bus = 0; dev.bus < GRUB_PCI_NUM_BUS; dev.bus++)
+     {
++      if (!(bus_present[dev.bus / 8] & (1 << (dev.bus % 8))))
++	continue;
++
++      grub_dprintf ("pci", "bus 0x%x\n", dev.bus);
++
+       for (dev.device = 0; dev.device < GRUB_PCI_NUM_DEVICES; dev.device++)
+ 	{
+ 	  for (dev.function = 0; dev.function < 8; dev.function++)
+@@ -112,6 +119,38 @@ grub_pci_iterate (grub_pci_iteratefunc_t
+ 		continue;
+ #endif
+ 
++	      /* On bus 0, look for PCI-to-PCI bridges and mark all buses
++	         within their ranges as present.  */
++	      if (dev.bus == 0)
++		{
++		  addr = grub_pci_make_address (dev, GRUB_PCI_REG_CACHELINE);
++		  hdr = grub_pci_read (addr);
++
++		  switch ((hdr >> 16) & 0x7F) {
++		    case GRUB_PCI_HEADER_PCI_BRIDGE:
++		    case GRUB_PCI_HEADER_CARDBUS_BRIDGE:
++		      {
++			grub_uint32_t bus_numbers;
++			grub_uint32_t secondary, subordinate, i;
++
++			addr = grub_pci_make_address
++			  (dev, GRUB_PCI_REG_SEC_LAT_TIMER);
++			bus_numbers = grub_pci_read (addr);
++			secondary = (bus_numbers >> 8) & 0xFF;
++			subordinate = (bus_numbers >> 16) & 0xFF;
++
++			grub_dprintf ("pci", "bridge range 0x%x-0x%x\n",
++				      secondary, subordinate);
++
++			for (i = secondary;
++			     i <= subordinate && i < GRUB_PCI_NUM_BUS; i++)
++			  bus_present[i / 8] |= (1 << (i % 8));
++
++			break;
++		      }
++		  }
++		}
++
+ 	      if (hook (dev, id))
+ 		return;
+ 
+
+=== modified file 'include/grub/pci.h'
+--- include/grub/pci.h	2010-08-11 02:18:07 +0000
++++ include/grub/pci.h	2011-01-02 17:32:28 +0000
+@@ -68,6 +68,24 @@
+ #define  GRUB_PCI_REG_MIN_GNT      0x3e
+ #define  GRUB_PCI_REG_MAX_LAT      0x3f
+ 
++/* Alternative register meanings if header type is 1 (PCI-to-PCI bridge).  */
++#define  GRUB_PCI_REG_SEC_LAT_TIMER     0x18
++#define  GRUB_PCI_REG_SUB_BUS_NUMBER    0x19
++#define  GRUB_PCI_REG_SEC_BUS_NUMBER    0x1a
++#define  GRUB_PCI_REG_PRI_BUS_NUMBER    0x1b
++#define  GRUB_PCI_REG_SEC_STATUS        0x1c
++#define  GRUB_PCI_REG_IO_LIMIT          0x1e
++#define  GRUB_PCI_REG_IO_BASE           0x1f
++#define  GRUB_PCI_REG_MEM_LIMIT         0x20
++#define  GRUB_PCI_REG_MEM_BASE          0x22
++#define  GRUB_PCI_REG_PF_MEM_LIMIT      0x24
++#define  GRUB_PCI_REG_PF_MEM_BASE       0x26
++#define  GRUB_PCI_REG_PF_MEM_BASE_HI    0x28
++#define  GRUB_PCI_REG_PF_MEM_LIMIT_HI   0x2c
++#define  GRUB_PCI_REG_IO_LIMIT_HI       0x30
++#define  GRUB_PCI_REG_IO_BASE_HI        0x32
++#define  GRUB_PCI_REG_BRIDGE_CONTROL    0x3c
++
+ #define  GRUB_PCI_COMMAND_IO_ENABLED    0x0001
+ #define  GRUB_PCI_COMMAND_MEM_ENABLED   0x0002
+ #define  GRUB_PCI_COMMAND_BUS_MASTER    0x0004
+@@ -82,6 +100,10 @@
+ #define  GRUB_PCI_STATUS_DEVSEL_TIMING_MASK 0x0600
+ #define  GRUB_PCI_CLASS_SUBCLASS_VGA  0x0300
+ 
++#define  GRUB_PCI_HEADER_GENERAL        0x0
++#define  GRUB_PCI_HEADER_PCI_BRIDGE     0x1
++#define  GRUB_PCI_HEADER_CARDBUS_BRIDGE 0x2
++
+ #ifndef ASM_FILE
+ typedef grub_uint32_t grub_pci_id_t;
+ 
 
 Thanks,
 
