@@ -1,51 +1,57 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1PaPYm-0000fj-Aa
-	for mharc-grub-devel@gnu.org; Wed, 05 Jan 2011 04:21:36 -0500
-Received: from [140.186.70.92] (port=51172 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1PaPYi-0000eJ-O0
-	for grub-devel@gnu.org; Wed, 05 Jan 2011 04:21:33 -0500
+	id 1PaQxh-0006Xj-RS
+	for mharc-grub-devel@gnu.org; Wed, 05 Jan 2011 05:51:25 -0500
+Received: from [140.186.70.92] (port=36690 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1PaQxf-0006Xe-NA
+	for grub-devel@gnu.org; Wed, 05 Jan 2011 05:51:24 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <l.gnanasekar@gmail.com>) id 1PaPYh-0002S9-QJ
-	for grub-devel@gnu.org; Wed, 05 Jan 2011 04:21:32 -0500
-Received: from mail-iy0-f169.google.com ([209.85.210.169]:58597)
+	(envelope-from <phcoder@gmail.com>) id 1PaQxe-0005hH-JK
+	for grub-devel@gnu.org; Wed, 05 Jan 2011 05:51:23 -0500
+Received: from mail-fx0-f41.google.com ([209.85.161.41]:38820)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <l.gnanasekar@gmail.com>) id 1PaPYh-0002Ry-Lt
-	for grub-devel@gnu.org; Wed, 05 Jan 2011 04:21:31 -0500
-Received: by iyj17 with SMTP id 17so15506333iyj.0
-	for <grub-devel@gnu.org>; Wed, 05 Jan 2011 01:21:30 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1PaQxe-0005hD-Ck
+	for grub-devel@gnu.org; Wed, 05 Jan 2011 05:51:22 -0500
+Received: by fxm12 with SMTP id 12so8353290fxm.0
+	for <grub-devel@gnu.org>; Wed, 05 Jan 2011 02:51:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:mime-version:received:in-reply-to
-	:references:from:date:message-id:subject:to:content-type
-	:content-transfer-encoding;
-	bh=916HUfBUZZ0bM3LU2EwwZVpFCl+aqHoi02OKmeIDWY0=;
-	b=XeiZ4d0eRoQgHeV8bpZhWBSlFcsDAF1rQQ4rro2nFzARQMT7oT45cI/WL/o259ttXo
-	S/av5cxXw/+DBZbwTP694+pjKOZPcgRkqDGwo7jHZ2ZuUG6mhoZQ4W6MkKO19TVQsFpo
-	h+JLamJxKvSDYExYLZo1h325ia/Z2QksEcAS4=
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:cc:subject:references:in-reply-to
+	:x-enigmail-version:content-type;
+	bh=34sUB1rsAdg+TYNoX6oAyNXzBf8kB2n2IvUvuDhi/uo=;
+	b=ow9VA3lI5nx/gjdKaiVuGs2a5XbQlQCsfogsWrGZBT3fK0rtSPPnddiyfJEEHfShzG
+	3yl/7cMPFxkijYoPBkXxy4cUq0PNC2Qi8GRT/faM11Ak01J/UA63TcC8gwwLt3CaFA9z
+	bqsQUbsmPQWUAgR9IFBeO/IOdr7FgjVU+q93A=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
-	:content-type:content-transfer-encoding;
-	b=sY/whha/LTGheAg2ultlY820bk3vzaCj6a+B4UhO+7WQNhpuAqU35Mx4/K+Xo25NwF
-	0uSY7cNTwoHr5ex0p56td30dDPSrmpo+mB8ivhRpufrzPtNwb756jRuXSLXZ3aUK7rvq
-	7Srn7JDWie3DB82X/7IP+y0l2Q6bXM21boe8k=
-Received: by 10.42.166.138 with SMTP id o10mr23553429icy.37.1294219290054;
-	Wed, 05 Jan 2011 01:21:30 -0800 (PST)
+	h=message-id:date:from:user-agent:mime-version:to:cc:subject
+	:references:in-reply-to:x-enigmail-version:content-type;
+	b=tnO/5vlcrmGjB2HPjYsNZ/0vh+4YzbXLouZNdoTkP3JAb51BYwDyN7wTmWqO0Iqjtd
+	grKzmBePEN7encGZhyFLtbDbhmhltx1372vehhxXlBLPJm586JmN0xhAWdUrtWTP447o
+	ARuLU3OcZXNoN//rWEYdzRuJnXAx1f0C6FL2c=
+Received: by 10.223.118.136 with SMTP id v8mr5918009faq.90.1294224681476;
+	Wed, 05 Jan 2011 02:51:21 -0800 (PST)
+Received: from debian.bg45.phnet (gprs07.swisscom-mobile.ch [193.247.250.7])
+	by mx.google.com with ESMTPS id y3sm5418282fai.38.2011.01.05.02.51.16
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Wed, 05 Jan 2011 02:51:20 -0800 (PST)
+Message-ID: <4D244D13.4060106@gmail.com>
+Date: Wed, 05 Jan 2011 11:50:59 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
+	rv:1.9.1.16) Gecko/20101226 Icedove/3.0.11
 MIME-Version: 1.0
-Received: by 10.42.68.69 with HTTP; Wed, 5 Jan 2011 01:21:09 -0800 (PST)
-In-Reply-To: <AANLkTim5LPEyN1x1SKnGLrvqXQ2bLt9zwVErZKBWeZz9@mail.gmail.com>
-References: <AANLkTikkfMzdQ+dwo1cAWDV8ApGXv+=1O0y5ZVeNVsDC@mail.gmail.com>
-	<20110104104626.GA15515@riva.ucam.org>
-	<1294144562.7685.6.camel@Nokia-N900-51-1>
-	<20110104125449.GC15515@riva.ucam.org>
-	<AANLkTikHxP6LLOF5u8mMcd=mS9VdivpVVy3p72=_Hoxg@mail.gmail.com>
-	<AANLkTim5LPEyN1x1SKnGLrvqXQ2bLt9zwVErZKBWeZz9@mail.gmail.com>
-From: Gnanasekar Loganathan <l.gnanasekar@gmail.com>
-Date: Wed, 5 Jan 2011 14:51:09 +0530
-Message-ID: <AANLkTi=hOoypdMMudHRs1NJ3j03TTkiRGmA+euG7QAaS@mail.gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+References: <4C818DBC.10002@gmail.com>
+	<4CCF5BFC.1020907@gmail.com>	<4CCFD919.7080205@gmail.com>
+	<4CD03517.9000500@gmail.com>
+In-Reply-To: <4CD03517.9000500@gmail.com>
+X-Enigmail-Version: 1.0.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enigD2DA9ED623F3E4FE12AB3A7D"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Regarding ENV variable
+Cc: =?UTF-8?B?R3LDqWdvaXJlIFN1dHJl?= <gregoire.sutre@gmail.com>
+Subject: [RFT] NetBSD embedding regression fix
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,33 +64,93 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 05 Jan 2011 09:21:33 -0000
+X-List-Received-Date: Wed, 05 Jan 2011 10:51:24 -0000
 
-Thanks BVK!
- :)
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enigD2DA9ED623F3E4FE12AB3A7D
+Content-Type: multipart/mixed;
+ boundary="------------040805030806070800030108"
 
--Gnana
+This is a multi-part message in MIME format.
+--------------040805030806070800030108
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+Please test the attached patch
+
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
+--------------040805030806070800030108
+Content-Type: text/x-diff;
+ name="bsd.diff"
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: attachment;
+ filename="bsd.diff"
+
+=3D=3D=3D modified file 'util/grub-setup.c'
+--- util/grub-setup.c	2010-11-26 21:03:16 +0000
++++ util/grub-setup.c	2011-01-05 10:48:40 +0000
+@@ -49,6 +49,7 @@
+ #include <grub/emu/getroot.h>
+ #include "progname.h"
+ #include <grub/reed_solomon.h>
++#include <grub/msdos_partition.h>
+=20
+ #define _GNU_SOURCE	1
+ #include <argp.h>
+@@ -339,6 +340,12 @@
+     {
+       if (p->parent !=3D container)
+ 	return 0;
++      /* NetBSD and OpenBSD subpartitions have metadata inside a partiti=
+on,
++	 so they are safe to ignore.
++       */
++      if (grub_strcmp (p->partmap->name, "netbsd") =3D=3D 0
++	  || grub_strcmp (p->partmap->name, "openbsd") =3D=3D 0)
++	return 0;
+       if (dest_partmap =3D=3D NULL)
+ 	{
+ 	  dest_partmap =3D p->partmap;
+@@ -352,6 +359,15 @@
+=20
+     grub_partition_iterate (dest_dev->disk, identify_partmap);
+=20
++    if (container && grub_strcmp (container->partmap->name, "msdos") =3D=
+=3D 0
++	&& dest_partmap
++	&& (container->msdostype =3D=3D GRUB_PC_PARTITION_TYPE_NETBSD
++	    || container->msdostype =3D=3D GRUB_PC_PARTITION_TYPE_OPENBSD))
++      {
++	grub_util_warn (_("Attempting to install GRUB to a disk with multiple p=
+artition labels or both partition label and filesystem.  This is not supp=
+orted yet."));
++	goto unable_to_embed;
++      }
++
+     fs =3D grub_fs_probe (dest_dev);
+     if (!fs)
+       grub_errno =3D GRUB_ERR_NONE;
 
 
-On Wed, Jan 5, 2011 at 2:46 PM, BVK Chaitanya <bvk.groups@gmail.com> wrote:
-> On Wed, Jan 5, 2011 at 2:30 PM, Gnanasekar Loganathan
-> <l.gnanasekar@gmail.com> wrote:
->> Please find the attachment.
->>
->> grub version 1.98
->>
->
-> Please use bzr version, which is, 1.99~beta =C2=A0Its been already fixed.
->
->
->
-> bvk.chaitanya
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+--------------040805030806070800030108--
+
+--------------enigD2DA9ED623F3E4FE12AB3A7D
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.10 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+
+iF4EAREKAAYFAk0kTRMACgkQNak7dOguQgn20wD9EJivmN3IWeyd7TC408ZAT39L
+c3ieKF90dkCy+cmA1wwA/0gxhVrfV+swzyRGBeFNM/99+rEEQbnnchs0KTAp/MZ7
+=kMVZ
+-----END PGP SIGNATURE-----
+
+--------------enigD2DA9ED623F3E4FE12AB3A7D--
 
