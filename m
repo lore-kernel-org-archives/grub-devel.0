@@ -1,59 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Paq4V-0006wr-R8
-	for mharc-grub-devel@gnu.org; Thu, 06 Jan 2011 08:40:07 -0500
-Received: from [140.186.70.92] (port=47491 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1PaWoT-0006om-2R
-	for grub-devel@gnu.org; Wed, 05 Jan 2011 12:06:18 -0500
+	id 1Paqpo-00009y-PJ
+	for mharc-grub-devel@gnu.org; Thu, 06 Jan 2011 09:29:00 -0500
+Received: from [140.186.70.92] (port=52265 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Paqpj-0008Sf-Ix
+	for grub-devel@gnu.org; Thu, 06 Jan 2011 09:28:59 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <mzagrabe@d.umn.edu>) id 1PaWoO-0001No-SV
-	for grub-devel@gnu.org; Wed, 05 Jan 2011 12:06:14 -0500
-Received: from mx0.d.umn.edu ([131.212.109.42]:45221)
+	(envelope-from <skodabenz@gmail.com>) id 1Paqp3-00030E-Et
+	for grub-devel@gnu.org; Thu, 06 Jan 2011 09:28:15 -0500
+Received: from mail-iy0-f169.google.com ([209.85.210.169]:59571)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mzagrabe@d.umn.edu>) id 1PaWoO-0001My-1Y
-	for grub-devel@gnu.org; Wed, 05 Jan 2011 12:06:12 -0500
-Received: from mxr1.d.umn.edu (mxr1.d.umn.edu [131.212.109.92])
-	by mx0.d.umn.edu (8.13.8/8.13.8) with ESMTP id p05Gw8WK029724
-	for <grub-devel@gnu.org>; Wed, 5 Jan 2011 10:58:08 -0600 (CST)
-Received: from mxv2.d.umn.edu (mxv2.d.umn.edu [131.212.109.136])
-	by mxr1.d.umn.edu (8.13.8/8.13.8) with ESMTP id p05Gw8OH001223
-	for <grub-devel@gnu.org>; Wed, 5 Jan 2011 10:58:08 -0600 (CST)
-Received: from mx9-g.d.umn.edu (mx9-g.d.umn.edu [131.212.109.175])
-	by mxv2.d.umn.edu (8.13.8/8.13.8) with ESMTP id p05Gw8Cf003263
-	for <grub-devel@gnu.org>; Wed, 5 Jan 2011 10:58:08 -0600 (CST)
-Received: from mail-qy0-f176.google.com (mail-qy0-f176.google.com
-	[209.85.216.176])
-	by mx9-g.d.umn.edu (8.13.8/8.13.8) with ESMTP id p05GvV8V029574
-	for <grub-devel@gnu.org>; Wed, 5 Jan 2011 10:57:31 -0600 (CST)
-Received: by qyk10 with SMTP id 10so15928390qyk.0
-	for <grub-devel@gnu.org>; Wed, 05 Jan 2011 08:57:30 -0800 (PST)
+	(envelope-from <skodabenz@gmail.com>) id 1Paqp3-0002za-BZ
+	for grub-devel@gnu.org; Thu, 06 Jan 2011 09:28:13 -0500
+Received: by iyj17 with SMTP id 17so16764317iyj.0
+	for <grub-devel@gnu.org>; Thu, 06 Jan 2011 06:28:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:mime-version:received:in-reply-to
+	:references:from:date:message-id:subject:to:content-type
+	:content-transfer-encoding;
+	bh=/lZMUxyyoqdME5BBYcmDRfoVl2vSyrT2kwDPtsy7DmU=;
+	b=C+YW0K2KZ1CSCq0TvhEkFq3WR7i6QBO+4nGHTD/mb93hlW8+jXirZOa1fcwataZRa+
+	OyHMhV82UIZU7+3ANjWkEO1kavZ5btRng43q921btM8Zh4vwhk89vgi+1OEOnPOHIRKW
+	6S5C/SM8xoO9iIdqVsEajutHGJbL/OkDaF+yY=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
+	:content-type:content-transfer-encoding;
+	b=SygdySxOeMXBrmJOhZr/2ZLhLQYr3vvpIZ/YaldxMtQtNH+zQjTJWfYpd7vrYHOmun
+	4+RVdgDhgxyDY0BZ/ILKpgV8J6pnFGHBH5eeePM6RWI585RyyVjmTyOk23Zp3NEwo1xs
+	YoFA5QH/W81Z+RU1zdlD2JTDXsutEjkQd5bSg=
+Received: by 10.42.217.68 with SMTP id hl4mr2622205icb.181.1294324091664; Thu,
+	06 Jan 2011 06:28:11 -0800 (PST)
 MIME-Version: 1.0
-Received: by 10.229.233.74 with SMTP id jx10mr20615442qcb.97.1294246650779;
-	Wed, 05 Jan 2011 08:57:30 -0800 (PST)
-Received: by 10.229.246.6 with HTTP; Wed, 5 Jan 2011 08:57:30 -0800 (PST)
-In-Reply-To: <20110104124654.GA23334@riva.ucam.org>
-References: <4D1FBA58.7040408@nac.net> <20110101235739.GA15590@riva.ucam.org>
-	<20110102001459.GD9915@einval.com>
-	<20110102181808.GD15590@riva.ucam.org>
-	<20110102224150.GH9915@einval.com>
-	<20110103001300.GF15590@riva.ucam.org>
-	<20110104000653.GA11198@riva.ucam.org>
-	<20110104124654.GA23334@riva.ucam.org>
-Date: Wed, 5 Jan 2011 10:57:30 -0600
-Message-ID: <AANLkTim+sNOtofY6japrC-qzCYf41B01v8B=BZ+uxG4L@mail.gmail.com>
-From: Matt Zagrabelny <mzagrabe@d.umn.edu>
-To: Colin Watson <cjwatson@debian.org>
-Content-Type: text/plain; charset=ISO-8859-1
+Received: by 10.42.173.68 with HTTP; Thu, 6 Jan 2011 06:27:51 -0800 (PST)
+In-Reply-To: <4D24A00C.1010100@Dell.com>
+References: <4D24A00C.1010100@Dell.com>
+From: "KESHAV P.R." <skodabenz@gmail.com>
+Date: Thu, 6 Jan 2011 19:57:51 +0530
+Message-ID: <AANLkTik=OJAAFJ9-90ZyRZknDJN2aytn6kn=KL2geQ5F@mail.gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
-X-Virus-Scanned: clamav-milter 0.96.3 at mxv2.d.umn.edu
-X-Virus-Status: Clean
-X-detected-operating-system: by eggs.gnu.org: Solaris 10 (beta)
-X-Mailman-Approved-At: Thu, 06 Jan 2011 08:40:05 -0500
-Cc: grub-devel@gnu.org, Nuutti Kotivuori <naked@iki.fi>,
-	"P. J. McDermott" <pjm@nac.net>, 594967@bugs.debian.org,
-	Steve McIntyre <steve@einval.com>,
-	"David A. Greene" <greened@obbligato.org>
-Subject: Re: Bug#594967: Bug #594967: [poulsbo] grub-pc Hangs After "Welcome
- to GRUB!"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] Explicitly build msdos partition support into EFI
+	executables
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -66,25 +54,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 05 Jan 2011 17:06:18 -0000
+X-List-Received-Date: Thu, 06 Jan 2011 14:28:59 -0000
 
-On Tue, Jan 4, 2011 at 6:46 AM, Colin Watson <cjwatson@debian.org> wrote:
-> On Tue, Jan 04, 2011 at 12:06:54AM +0000, Colin Watson wrote:
->> On Mon, Jan 03, 2011 at 12:13:01AM +0000, Colin Watson wrote:
->> > 2011-01-02 =A0Colin Watson =A0<cjwatson@ubuntu.com>
->> >
->> > =A0 =A0 * grub-core/bus/pci.c (grub_pci_iterate): Skip remaining funct=
-ions
->> > =A0 =A0 on devices that do not implement function 0.
->>
->> I've applied this patch to trunk following an ack from Vladimir on IRC.
->> I'll prepare an updated package for unstable shortly.
+On Wed, Jan 5, 2011 at 22:15, Mario Limonciello
+<Mario_Limonciello@dell.com> wrote:
+> Hi:
 >
-> Uploading now. =A0I'd appreciate confirmation from affected folks that
-> this is enough to make things boot. =A0If it is, we can perhaps avoid
-> worrying about the rest; otherwise, we'll have to get more creative.
+> Currently EFI executables don't include part_msdos or vfat support by
+> default.=C2=A0 This means that EFI executables can only be launched direc=
+tly from
+> ISO9660 filesystems.=C2=A0 The attached patch explicitly adds part_msdos =
+and vfat
+> so that the rest of the GRUB files can be found on other devices, such as
+> USB keys.
+>
+part_gpt should also be included (after all GPT is part of UEFI spec).
+> Thanks,
+>
+> --
+> Mario Limonciello
+> Linux Engineer
+> Dell | OS Engineering
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
+>
 
-"Graphical" booting is back. Thanks Colin.
-
--matt
+- Keshav
 
