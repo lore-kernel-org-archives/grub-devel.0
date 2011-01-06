@@ -1,34 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1PatTx-0007za-TO
-	for mharc-grub-devel@gnu.org; Thu, 06 Jan 2011 12:18:38 -0500
-Received: from [140.186.70.92] (port=42297 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1PatTv-0007x7-Az
-	for grub-devel@gnu.org; Thu, 06 Jan 2011 12:18:36 -0500
+	id 1Patqv-0004l4-Ev
+	for mharc-grub-devel@gnu.org; Thu, 06 Jan 2011 12:42:21 -0500
+Received: from [140.186.70.92] (port=40977 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Patqt-0004ky-Kt
+	for grub-devel@gnu.org; Thu, 06 Jan 2011 12:42:20 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <Mario_Limonciello@Dell.com>) id 1PatTs-0005Bw-Ne
-	for grub-devel@gnu.org; Thu, 06 Jan 2011 12:18:35 -0500
-Received: from ausc60pc101.us.dell.com ([143.166.85.206]:4899)
+	(envelope-from <gregoire.sutre@gmail.com>) id 1Patqs-0002C9-Jl
+	for grub-devel@gnu.org; Thu, 06 Jan 2011 12:42:19 -0500
+Received: from mail-ww0-f49.google.com ([74.125.82.49]:40541)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <Mario_Limonciello@Dell.com>) id 1PatTs-0005Bf-KM
-	for grub-devel@gnu.org; Thu, 06 Jan 2011 12:18:32 -0500
-X-Loopcount0: from 10.9.160.253
-Message-ID: <4D25F965.6040909@Dell.com>
-Date: Thu, 06 Jan 2011 11:18:29 -0600
-From: Mario Limonciello <Mario_Limonciello@Dell.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
-	rv:1.9.2.13) Gecko/20101208 Lightning/1.0b2 Thunderbird/3.1.7
+	(envelope-from <gregoire.sutre@gmail.com>) id 1Patqs-0002C2-EN
+	for grub-devel@gnu.org; Thu, 06 Jan 2011 12:42:18 -0500
+Received: by wwb17 with SMTP id 17so17141283wwb.30
+	for <grub-devel@gnu.org>; Thu, 06 Jan 2011 09:42:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:content-type
+	:content-transfer-encoding;
+	bh=DApPBcEucxltPeNfEoJvkd4bWR7A+l5/0KD4tz9HZ4k=;
+	b=QYMPqa3d6ORDFFfUQj+cuCQI46fZubqa2sc5db4TBxiNsHEVx4LCDkJc12DP5Y9HJQ
+	n15inN9dGy1tHPCYpEpSc+46Z7Q7OhxK+jHWE0hRTtNIcu2867YNiPzf3Rlice0Ml9z3
+	gCBdpqjreyIUnTIFEfFW7AwBBsGJc6mimOUg0=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject
+	:content-type:content-transfer-encoding;
+	b=FiPM2UUcpLFZhc4kH2NLzifTAzgCFMIIag0WJwlZ/m/yxZCckJotnno3zKGPQbEfa/
+	takB/HdZTLOGeG6COH81cdDNre6vU1vlk0AGQqNc3NpN10ql5ypzumbc2ZKouH0esXLG
+	aG90rJ8yVkh6HsZHU9bjwlz5aH/zGY6ZjPnH8=
+Received: by 10.216.162.13 with SMTP id x13mr12795685wek.14.1294335690945;
+	Thu, 06 Jan 2011 09:41:30 -0800 (PST)
+Received: from [147.210.128.210] (laptop-147-210-128-210.labri.fr
+	[147.210.128.210])
+	by mx.google.com with ESMTPS id n1sm11921173weq.31.2011.01.06.09.41.29
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Thu, 06 Jan 2011 09:41:30 -0800 (PST)
+Message-ID: <4D25FEC8.7020500@gmail.com>
+Date: Thu, 06 Jan 2011 18:41:28 +0100
+From: =?ISO-8859-1?Q?Gr=E9goire_Sutre?= <gregoire.sutre@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; NetBSD i386; en-US;
+	rv:1.9.2.11) Gecko/20101130 Lightning/1.0b3pre Lanikai/3.1.5
 MIME-Version: 1.0
-To: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-References: <4D24A00C.1010100@Dell.com> <4D25D571.2050407@gmail.com>
-In-Reply-To: <4D25D571.2050407@gmail.com>
-Content-Type: multipart/alternative;
-	boundary="------------050708090306020905080709"
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-Cc: "grub-devel@gnu.org" <grub-devel@gnu.org>
-Subject: Re: [PATCH] Explicitly build msdos partition support into EFI
-	executables
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+Subject: Build failure on NetBSD
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -41,97 +57,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 06 Jan 2011 17:18:36 -0000
+X-List-Received-Date: Thu, 06 Jan 2011 17:42:20 -0000
 
-This is a multi-part message in MIME format.
---------------050708090306020905080709
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Hi,
 
-Hi Vladimir:
+Trunk does not build on NetBSD (it's 5.99.41 in case that matters).
 
-On 01/06/2011 08:45 AM, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
-> On 01/05/2011 05:45 PM, Mario Limonciello wrote:
->> Hi:
->>
->> Currently EFI executables don't include part_msdos or vfat support by
->> default.  This means that EFI executables can only be launched
->> directly from ISO9660 filesystems.  The attached patch explicitly adds
->> part_msdos and vfat so that the rest of the GRUB files can be found on
->> other devices, such as USB keys.
->>
-> grub-mkrescue is only for creating ISOs. If you need to install to HDD
-> please use grub-install. For custom EFI executables use grub-mkimage
-The reason for adding this to the EFI executable on ISOs is so that 
-those same ISOs can be installed to a VFAT USB stick and that USB stick 
-bootable via EFI.  The particular use case i'm thinking about is 
-Ubuntu's usb-creator. It extracts the ISO directly to the stick.  If the 
-EFI executable contains these two modules, no additional work is necessary.
+$ (./autogen.sh ; ./configure ; gmake) > /tmp/grub-build.log 2>&1
 
--- 
-*Mario Limonciello*
-Linux Engineer
-*Dell*| OS Engineering
+gives, at the end of the log:
 
---------------050708090306020905080709
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+grub-core/kern/emu/hostdisk.c:102:27: error: libdevmapper.h: No such file or 
+directory
+grub-core/kern/emu/misc.c:46:27: error: libdevmapper.h: No such file or 
+directory
+gmake: *** [libgrub.pp] Error 1
 
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
-<html>
-  <head>
-
-    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
-    <style type="text/css"> body {font-family: Trebuchet MS, sans-serif; font-size: small;} </style>
-  </head>
-  <body>
-    Hi Vladimir:<br>
-    <br>
-    On 01/06/2011 08:45 AM, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
-    <blockquote id="mid_4D25D571_2050407_gmail_com"
-      cite="mid:4D25D571.2050407@gmail.com" type="cite">
-      <pre wrap="">On 01/05/2011 05:45 PM, Mario Limonciello wrote:
-</pre>
-      <blockquote id="StationeryCiteGenerated_3" type="cite">
-        <pre wrap="">Hi:
-
-Currently EFI executables don't include part_msdos or vfat support by
-default.  This means that EFI executables can only be launched
-directly from ISO9660 filesystems.  The attached patch explicitly adds
-part_msdos and vfat so that the rest of the GRUB files can be found on
-other devices, such as USB keys.
-
-</pre>
-      </blockquote>
-      <pre wrap="">grub-mkrescue is only for creating ISOs. If you need to install to HDD
-please use grub-install. For custom EFI executables use grub-mkimage
-</pre>
-    </blockquote>
-    The reason for adding this to the EFI executable on ISOs is so that
-    those same ISOs can be installed to a VFAT USB stick and that USB
-    stick bootable via EFI.  The particular use case i'm thinking about
-    is Ubuntu's usb-creator. It extracts the ISO directly to the stick. 
-    If the EFI executable contains these two modules, no additional work
-    is necessary.<br>
-    <br>
-    <div class="moz-signature">-- <br>
-      <font face="sans-serif"><b><span style="font-size: 10pt;
-            font-family: &quot;Trebuchet
-            MS&quot;,&quot;sans-serif&quot;; color: rgb(68, 68, 68);"
-            lang="EN-US">Mario Limonciello</span></b><br>
-      </font>
-      <span style="font-size: 8pt; font-family: &quot;Trebuchet
-        MS&quot;,&quot;sans-serif&quot;; color: rgb(68, 68, 68);"
-        lang="EN-US">Linux Engineer<br>
-      </span><b><span style="font-size: 8pt; font-family:
-          &quot;Trebuchet MS&quot;,&quot;sans-serif&quot;; color: rgb(0,
-          133, 195);" lang="EN-US">Dell</span></b><span
-        style="font-size: 8pt; font-family: &quot;Trebuchet
-        MS&quot;,&quot;sans-serif&quot;; color: rgb(68, 68, 68);"
-        lang="EN-US"> | OS Engineering</span><br>
-    </div>
-  </body>
-</html>
-
---------------050708090306020905080709--
+Gr�goire
 
