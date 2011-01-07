@@ -1,52 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1PaxbB-0006eM-5i
-	for mharc-grub-devel@gnu.org; Thu, 06 Jan 2011 16:42:21 -0500
-Received: from [140.186.70.92] (port=42921 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Paxb8-0006Zl-Q7
-	for grub-devel@gnu.org; Thu, 06 Jan 2011 16:42:19 -0500
+	id 1Pb8jZ-00021c-U3
+	for mharc-grub-devel@gnu.org; Fri, 07 Jan 2011 04:35:46 -0500
+Received: from [140.186.70.92] (port=45302 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Pb8jW-0001zp-NB
+	for grub-devel@gnu.org; Fri, 07 Jan 2011 04:35:43 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <gregoire.sutre@gmail.com>) id 1Paxb7-00066Z-6l
-	for grub-devel@gnu.org; Thu, 06 Jan 2011 16:42:18 -0500
-Received: from mail-wy0-f169.google.com ([74.125.82.169]:51169)
+	(envelope-from <gregoire.sutre@gmail.com>) id 1Pb8jV-0007fl-J1
+	for grub-devel@gnu.org; Fri, 07 Jan 2011 04:35:42 -0500
+Received: from mail-wy0-f169.google.com ([74.125.82.169]:55343)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <gregoire.sutre@gmail.com>) id 1Paxb7-00066Q-1F
-	for grub-devel@gnu.org; Thu, 06 Jan 2011 16:42:17 -0500
-Received: by wyj26 with SMTP id 26so17593523wyj.0
-	for <grub-devel@gnu.org>; Thu, 06 Jan 2011 13:42:16 -0800 (PST)
+	(envelope-from <gregoire.sutre@gmail.com>) id 1Pb8jV-0007fb-Bp
+	for grub-devel@gnu.org; Fri, 07 Jan 2011 04:35:41 -0500
+Received: by wyj26 with SMTP id 26so17991031wyj.0
+	for <grub-devel@gnu.org>; Fri, 07 Jan 2011 01:35:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from
-	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type; bh=Q8Y34xVspOsz8VrUdcuR/9brIlBCVd7Tv97dKdSUlWM=;
-	b=pnWDiFoH76kCc89FsxSl5yh/cbFjFtDaRmyHgGdFdSDIR4gX681+Pza4S43wyQL69g
-	jv4UW0ih3UCASD5UvWWqVysVjWhhhhWHXLjoXdBNVAtXiBVlMwWsdCTDQiFjOD0MSDtn
-	JQU8V45mw0GiAQCjkwjP9qdCZ4/+pYNHmcR5Y=
+	:user-agent:mime-version:to:subject:content-type;
+	bh=Sy024pPzMbR+/7j+VZnZzzNVOKgIq+xPBKwMvfHfOsw=;
+	b=MGApYm/O8+E099DqUhCm9kOgv7/+jbrMx5A7JRgRoZ8tdv2QVbNor/RR3misQK90OD
+	c+rMSzNickyrhMDAyXqkFZdpFkqGXHQaxyyE7hZVuB9SSJGJWR8WwWNiVstkCYenN51L
+	eoXsMzDM+1ZU6YG5q9mJUgRnp2wWe4zBakaPw=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	b=HcyKW2Sy+OF+ZY11tRqEViTuhOIvh5tywecI2lUrJey4tDpxUdB5tLj4s5Mk5UylWp
-	LhIKhFnwgkYjtqyzU7NOqKreLX1iGYmasBxUskJTsKp2JnounHFrBPhSDwS/FmONJtfv
-	bbbaqF2ztZP5wMCTtEYfmEsW0EhfIn4JXdfrk=
-Received: by 10.227.129.76 with SMTP id n12mr15217694wbs.83.1294350136235;
-	Thu, 06 Jan 2011 13:42:16 -0800 (PST)
-Received: from [192.168.1.50] (c2433-1-88-160-112-182.fbx.proxad.net
-	[88.160.112.182])
-	by mx.google.com with ESMTPS id 11sm17138044wbi.12.2011.01.06.13.42.14
+	h=message-id:date:from:user-agent:mime-version:to:subject
+	:content-type;
+	b=jYpJx+BFUUtHyLvGjM0tUDSRIX9q1kxfnodUyg66AYzzACNeYmvW8VZDD8mwJaLAnn
+	6bvuNC9pL5V4Zw9/OZ5U8SafJysI593QD0kN4JSv4u2rWux09/Rpm6pFP83GT7g2x6g8
+	Cl7rDlP5SAIVmcioEZG35y9Wys2Ge2CIGS5UY=
+Received: by 10.216.205.94 with SMTP id i72mr1271876weo.71.1294392940260;
+	Fri, 07 Jan 2011 01:35:40 -0800 (PST)
+Received: from [147.210.128.210] (laptop-147-210-128-210.labri.fr
+	[147.210.128.210])
+	by mx.google.com with ESMTPS id t11sm11698680wes.17.2011.01.07.01.35.39
 	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Thu, 06 Jan 2011 13:42:15 -0800 (PST)
-Message-ID: <4D263735.2020109@gmail.com>
-Date: Thu, 06 Jan 2011 22:42:13 +0100
-From: =?UTF-8?B?R3LDqWdvaXJlIFN1dHJl?= <gregoire.sutre@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.1.16) Gecko/20101226 Iceowl/1.0b1 Icedove/3.0.11
+	Fri, 07 Jan 2011 01:35:39 -0800 (PST)
+Message-ID: <4D26DE69.5080106@gmail.com>
+Date: Fri, 07 Jan 2011 10:35:37 +0100
+From: =?ISO-8859-1?Q?Gr=E9goire_Sutre?= <gregoire.sutre@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; NetBSD i386; en-US;
+	rv:1.9.2.11) Gecko/20101130 Lightning/1.0b3pre Lanikai/3.1.5
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <4D25FEC8.7020500@gmail.com>
-	<4D260132.4050607@gmail.com>	<4D26077C.1060106@gmail.com>
-	<4D261342.1000204@gmail.com>
-In-Reply-To: <4D261342.1000204@gmail.com>
-Content-Type: multipart/mixed; boundary="------------080005040803050002090109"
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: multipart/mixed; boundary="------------020504030403060700070601"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Build failure on NetBSD
+Subject: Reserved first sector for UFS
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,61 +55,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 06 Jan 2011 21:42:20 -0000
+X-List-Received-Date: Fri, 07 Jan 2011 09:35:43 -0000
 
 This is a multi-part message in MIME format.
---------------080005040803050002090109
-Content-Type: text/plain; charset=UTF-8; format=flowed
+--------------020504030403060700070601
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 8bit
 
-> Looks like you actualy do have libdevmapper (I'm surprised it exists for
-> NetBSD) but not the headers.
+Isn't the first sector reserved for the boot block in UFS?
 
-I'm not sure what it's for (I don't use LVM).  The utility dmsetup(8)
-(ported from Linux?) requires it.
+Gr�goire
 
- > We should check for headers too.
-
-Attached patch adds this.
-
-Grégoire
-
---------------080005040803050002090109
-Content-Type: text/x-patch;
- name="devmapper-header-check.diff"
-Content-Transfer-Encoding: 8bit
+--------------020504030403060700070601
+Content-Type: text/plain;
+ name="grub-ufs.diff"
+Content-Transfer-Encoding: 7bit
 Content-Disposition: attachment;
- filename="devmapper-header-check.diff"
+ filename="grub-ufs.diff"
 
-=== modified file 'ChangeLog'
---- ChangeLog	2011-01-06 13:24:38 +0000
-+++ ChangeLog	2011-01-06 21:27:31 +0000
-@@ -1,3 +1,7 @@
-+2011-01-06  Grégoire Sutre  <gregoire.sutre@gmail.com>
-+
-+	* configure.ac: Check for libdevmapper header.
-+
- 2011-01-06  Colin Watson  <cjwatson@ubuntu.com>
+=== modified file 'grub-core/fs/ufs.c'
+--- grub-core/fs/ufs.c	2010-10-16 20:16:52 +0000
++++ grub-core/fs/ufs.c	2011-01-07 09:31:49 +0000
+@@ -786,6 +786,9 @@ static struct grub_fs grub_ufs_fs =
+ #endif
+     .uuid = grub_ufs_uuid,
+     .mtime = grub_ufs_mtime,
++#ifdef GRUB_UTIL
++    .reserved_first_sector = 1,
++#endif
+     .next = 0
+   };
  
- 	* tests/util/grub-shell.in: Set serial terminfo type to `dumb', to
-
-=== modified file 'configure.ac'
---- configure.ac	2010-11-16 15:50:20 +0000
-+++ configure.ac	2011-01-06 21:31:21 +0000
-@@ -867,6 +867,12 @@ if test x"$enable_device_mapper" = xno ;
- fi
- 
- if test x"$device_mapper_excuse" = x ; then
-+  # Check for device-mapper header.
-+  AC_CHECK_HEADER([libdevmapper.h], [],
-+               [device_mapper_excuse="need libdevmapper header"])
-+fi
-+
-+if test x"$device_mapper_excuse" = x ; then
-   # Check for device-mapper library.
-   AC_CHECK_LIB([devmapper], [dm_task_create], [],
-                [device_mapper_excuse="need devmapper library"])
 
 
---------------080005040803050002090109--
+--------------020504030403060700070601--
 
