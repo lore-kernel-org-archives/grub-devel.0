@@ -1,54 +1,56 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1PbD9g-00050n-At
-	for mharc-grub-devel@gnu.org; Fri, 07 Jan 2011 09:19:00 -0500
-Received: from [140.186.70.92] (port=38320 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1PbD9d-0004zB-Cm
-	for grub-devel@gnu.org; Fri, 07 Jan 2011 09:18:58 -0500
+	id 1PbDOe-000181-3S
+	for mharc-grub-devel@gnu.org; Fri, 07 Jan 2011 09:34:28 -0500
+Received: from [140.186.70.92] (port=41827 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1PbDOc-00017u-L2
+	for grub-devel@gnu.org; Fri, 07 Jan 2011 09:34:27 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <gregoire.sutre@gmail.com>) id 1PbD9c-0001eq-DJ
-	for grub-devel@gnu.org; Fri, 07 Jan 2011 09:18:57 -0500
-Received: from mail-ww0-f41.google.com ([74.125.82.41]:40856)
+	(envelope-from <phcoder@gmail.com>) id 1PbDOb-0004u5-Bz
+	for grub-devel@gnu.org; Fri, 07 Jan 2011 09:34:26 -0500
+Received: from mail-wy0-f169.google.com ([74.125.82.169]:54985)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <gregoire.sutre@gmail.com>) id 1PbD9c-0001ei-9C
-	for grub-devel@gnu.org; Fri, 07 Jan 2011 09:18:56 -0500
-Received: by wwi18 with SMTP id 18so502675wwi.0
-	for <grub-devel@gnu.org>; Fri, 07 Jan 2011 06:18:55 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1PbDOb-0004tw-7k
+	for grub-devel@gnu.org; Fri, 07 Jan 2011 09:34:25 -0500
+Received: by wyj26 with SMTP id 26so18220475wyj.0
+	for <grub-devel@gnu.org>; Fri, 07 Jan 2011 06:34:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from
 	:user-agent:mime-version:to:subject:references:in-reply-to
-	:content-type:content-transfer-encoding;
-	bh=rFU5hp2NZBq6Rxu4VL0QiEfVMfpshWU/0ppHUzIFfHI=;
-	b=unB535f5ZLZ6W+nJGxSBTfdL7Ij3gsiQLcl41nY4LtrrdfZjCxnG/46+DBSMSQwrJT
-	bhDWolipJjVgTCCdHzBBNsjdwb2nio1EiXBP+BbV3CPDXpnCEFN9C3rK9phVEF0t40s8
-	vAgLtBGdQBI6kSsqSvQ2loP+231lYJdzbtnCU=
+	:x-enigmail-version:content-type;
+	bh=vKEp+iK3UjHwzVdJpfdNqadylWsujKsDudg01R+ntOM=;
+	b=xbtyblUQUqd1Rgim00h1s1qmWcc1keiQDHNi9vDHZR+JD7+IDDbu6kvqNJsK7RsxpN
+	SQq+OF89tECWW4oQYdX9CejR4hpaD0dk67ilbLV/MhTfaEqsxpH7Lcln6SeCtE2tM3p7
+	tyOdP5dRbYNlDWfmOLCDCmvjUDwamSLvMsc34=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=SJvIBfOzX9e1btBSBNMNs8KljnnYcXcJVqsV2IBiEAkBmN0jKJfGLKZqCnPfjWBYt4
-	NkbwtqNY0f8gbzn5+6zSVAqB5A01+mMHmH1kiDHK/LhGZ7mkYZkFNY8FjykOkdru5UyX
-	JhkIIMGFjfU9xggnZbYEJ+AKVacvEY+0Sw+5g=
-Received: by 10.227.132.213 with SMTP id c21mr15546281wbt.28.1294409935445;
-	Fri, 07 Jan 2011 06:18:55 -0800 (PST)
-Received: from [147.210.129.183] (laptop-147-210-129-183.labri.fr
-	[147.210.129.183])
-	by mx.google.com with ESMTPS id 11sm17697377wbj.7.2011.01.07.06.18.54
+	:in-reply-to:x-enigmail-version:content-type;
+	b=ICi0STxhqoZAfMtdKhONbvJ7WiAkSVPwLkMYtwIlnBGvpZbpLLGquNXNmC9uesI+P/
+	LBnp/3fqUWJ9fH76oEhBqPEXrT2NrWtQ1tR7B5bUWK5bH3Y81De4O+IXIT4uSMyrtz8d
+	bTatzpONQyi/AGP13K/VdvdOILEwkvMXta3x0=
+Received: by 10.216.24.134 with SMTP id x6mr1592100wex.34.1294410864161;
+	Fri, 07 Jan 2011 06:34:24 -0800 (PST)
+Received: from debian.bg45.phnet (114-230.203-62.cust.bluewin.ch
+	[62.203.230.114])
+	by mx.google.com with ESMTPS id i80sm12447065wej.28.2011.01.07.06.34.22
 	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Fri, 07 Jan 2011 06:18:54 -0800 (PST)
-Message-ID: <4D2720CC.8030207@gmail.com>
-Date: Fri, 07 Jan 2011 15:18:52 +0100
-From: =?UTF-8?B?R3LDqWdvaXJlIFN1dHJl?= <gregoire.sutre@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; NetBSD i386; en-US;
-	rv:1.9.2.11) Gecko/20101130 Lightning/1.0b3pre Lanikai/3.1.5
+	Fri, 07 Jan 2011 06:34:23 -0800 (PST)
+Message-ID: <4D27245F.4050807@gmail.com>
+Date: Fri, 07 Jan 2011 15:34:07 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
+	rv:1.9.1.16) Gecko/20101226 Icedove/3.0.11
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <4D26DE69.5080106@gmail.com>
-	<4D26EB2E.5030106@gmail.com>	<4D26F7C6.9080904@gmail.com>
-	<4D270506.9060003@gmail.com>
-In-Reply-To: <4D270506.9060003@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+To: grub-devel@gnu.org
+References: <ie8i2h$rar$1@dough.gmane.org> <4D07D225.1040504@gmail.com>
+	<ig77c0$ae1$1@dough.gmane.org>
+In-Reply-To: <ig77c0$ae1$1@dough.gmane.org>
+X-Enigmail-Version: 1.0.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enigBEC2802E00C9A5C443543220"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Reserved first sector for UFS
+Subject: Re: LPT
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,35 +63,88 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 07 Jan 2011 14:18:58 -0000
+X-List-Received-Date: Fri, 07 Jan 2011 14:34:27 -0000
 
-On 01/07/2011 13:20, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enigBEC2802E00C9A5C443543220
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
->> Do you know of any OS that would put the superblock in sector 0?
->> I  googled a bit, but I couldn't find examples where UFS would
->> not start with a boot sector (afaics, it usually starts with a
->> bootblock area of at least 8KiB -- with OS-specific data in it,
->> e.g. a disklabel).
->>
-> According to *BSD http://fxr.watson.org/fxr/source/ufs/ffs/fs.h:
+On 01/07/2011 03:18 PM, Kirill Kuprijanov wrote:
+> On 14.12.2010 23:23, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
+>> On 12/14/2010 08:54 PM, Kirill Kuprijanov wrote:
+>>> Hello,
+>>>
+>>> I have a motherboard with LCD indicator attached to it's LPT port. I
+>>> would like to make grub show some early splash screen on it. All the
+>>> things regarding protocol and pin assignments are ok, as I already
+>>> have a programm to show stuff on LCD from OS (Debian). So the questio=
+n
+>>> is "how to make a grub module that is capable of setting levels on LP=
+T
+>>> pins?" and a second one is "how to make use of it during bootup
+>>> procedure?
+>>>
+>> Currently GRUB has no LPT driver whatsoever. You would need to write
+>> one. I suggest having look in our tree at ns8250.c (serial driver),
+>> hello.c (module usage). As for how to write LPT driver, old DOS
+>> documentation is usually of assistance (nothing changed there).
 >
-> */"* Depending on the architecture and the media, the superblock may/*
-> */* reside in any one of four places. For tiny media where every block /*
-> */* counts, it is placed at the very front of the partition. Historically,/*
-> */* UFS1 placed it 8K from the front to leave room for the disk label and/*
-> */* a small bootstrap. For UFS2 it got moved to 64K from the front to leave/*
-> */* room for the disk label and a bigger bootstrap, and for really piggy/*
-> */* systems we check at 256K from the front if the first three fail/*"
+> Does that mean LPT driver is actually a grub module (just to prove me
+> right)?=20
+I would write it as a separate module.
+> Then what about some code to show the splash itself? Should it be a
+> second separate module or should I place it in some other place?
+>
+It must be at least be in a separate file and use a sane interface to
+LPT port. When it's done this way, whether it's compiled into separate
+module or not is just 2 lines of change
+>>> Thanks in advance,
+>>> Kirill
+>>>
+>>>
+>>> _______________________________________________
+>>> Grub-devel mailing list
+>>> Grub-devel@gnu.org
+>>> http://lists.gnu.org/mailman/listinfo/grub-devel
+>>>
+>>
+>>
+>>
+>>
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
-Interesting.  So, when searching for a UFS superblock, sector 0 is a
-candidate (after sectors 128 and 16).  It seems to me that this use of
-sector 0 for tiny media does not apply to (recent) NetBSD newfs(8),
-though.
 
-If we want to improve the situation, we could let the filesystem driver
-dynamically decide whether the first sector is reserved or not.  But
-I'm not sure that it's worth it (the first sector of a partition
-containing a filesystem is only used for blocklist embedding, right?).
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
 
-Grégoire
+
+
+--------------enigBEC2802E00C9A5C443543220
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.10 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+
+iF4EAREKAAYFAk0nJF8ACgkQNak7dOguQgl6+AD/b6UwGuVxe3dGJeiw4f6K54Dm
+8hN1hiPGRujV3G+69bIA/iC5Ltg8hbqYtv06Pu0Lt+l2+MNCijsCYmNMAg7TIyLq
+=2IQc
+-----END PGP SIGNATURE-----
+
+--------------enigBEC2802E00C9A5C443543220--
 
