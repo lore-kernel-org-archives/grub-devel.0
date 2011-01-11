@@ -1,45 +1,54 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1PcZho-0008Rz-QT
-	for mharc-grub-devel@gnu.org; Tue, 11 Jan 2011 03:35:52 -0500
-Received: from [140.186.70.92] (port=35272 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1PcZhm-0008Rs-8O
-	for grub-devel@gnu.org; Tue, 11 Jan 2011 03:35:51 -0500
+	id 1Pcb9D-00039A-38
+	for mharc-grub-devel@gnu.org; Tue, 11 Jan 2011 05:08:15 -0500
+Received: from [140.186.70.92] (port=52779 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Pcb99-00037u-9B
+	for grub-devel@gnu.org; Tue, 11 Jan 2011 05:08:12 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <colin@gibibit.com>) id 1PcZhh-0000Dp-4O
-	for grub-devel@gnu.org; Tue, 11 Jan 2011 03:35:50 -0500
-Received: from gateway09.websitewelcome.com ([64.5.52.12]:49595)
-	by eggs.gnu.org with smtp (Exim 4.71)
-	(envelope-from <colin@gibibit.com>) id 1PcZhg-0000Dd-Tv
-	for grub-devel@gnu.org; Tue, 11 Jan 2011 03:35:45 -0500
-Received: (qmail 32325 invoked from network); 11 Jan 2011 08:34:53 -0000
-Received: from gator297.hostgator.com (74.53.228.114)
-	by gateway09.websitewelcome.com with SMTP; 11 Jan 2011 08:34:53 -0000
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=default; d=gibibit.com;
-	h=Received:Date:From:To:Subject:Message-ID:In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:Content-Transfer-Encoding;
-	b=aYuLFGGtsQDWO5Yjqwz9oM06foZ+Hum+kuzjGMxXv0Bhcw7aKcJMju2aw4FvC3ddwzTyGsKAXBh/9bHxDW9FH2MjdRUZQ0ON5ruJXeW+v/FoDl7N0KuoGfpsYY9iPbMk;
-Received: from [67.185.118.84] (port=36260 helo=svelte)
-	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
-	(Exim 4.69) (envelope-from <colin@gibibit.com>) id 1PcZhe-0004OQ-Fw
-	for grub-devel@gnu.org; Tue, 11 Jan 2011 02:35:42 -0600
-Date: Tue, 11 Jan 2011 00:35:40 -0800
-From: Colin D Bennett <colin@gibibit.com>
+	(envelope-from <phcoder@gmail.com>) id 1Pcb97-0001PS-EM
+	for grub-devel@gnu.org; Tue, 11 Jan 2011 05:08:10 -0500
+Received: from mail-fx0-f41.google.com ([209.85.161.41]:34537)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <phcoder@gmail.com>) id 1Pcb97-0001PL-8F
+	for grub-devel@gnu.org; Tue, 11 Jan 2011 05:08:09 -0500
+Received: by fxm12 with SMTP id 12so13205929fxm.0
+	for <grub-devel@gnu.org>; Tue, 11 Jan 2011 02:08:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from
+	:user-agent:mime-version:to:subject:references:in-reply-to
+	:x-enigmail-version:content-type;
+	bh=3IGmJIlvBGWAF0E8BanjspHKryU654Y4DUS9FEFQFoU=;
+	b=NCZcetGUlA7Ua0IZ5rrbBuYag2wnim5n4ly6EAfZMvaVIL7D728cgq1tDIEj9atQAT
+	90Xhb87cpb/3cuDBaYO8ZSMo5NU2OCuhYbC9DtMlarnZBXaK3L1EqJATBj+Gny+Fz5Y2
+	ly3G3m8o7Ny2YvxD5bk+BfFf4M0EZpfTauadk=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	b=N3B0RapE45w5ApsrjH6X0PwJgMmLhnu922oqQF9bXthe1USH+7jRdoPsYN6rMBFV3S
+	EzEvT7fA2axEjAf/iTvJe7lL/z8rekK0RhH4MoH2FtMtz1D+xFvsdQ6AIzxpgU3STd2M
+	u+uJxyhMG96Yxo5bUSyjWMRv9LEpM/AKJYN1U=
+Received: by 10.223.96.78 with SMTP id g14mr1997338fan.15.1294740488098;
+	Tue, 11 Jan 2011 02:08:08 -0800 (PST)
+Received: from debian.x201.phnet (gprs07.swisscom-mobile.ch [193.247.250.7])
+	by mx.google.com with ESMTPS id y1sm7300048fak.15.2011.01.11.02.08.04
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Tue, 11 Jan 2011 02:08:06 -0800 (PST)
+Message-ID: <4D2C2BF1.4060208@gmail.com>
+Date: Tue, 11 Jan 2011 11:07:45 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
+	rv:1.9.1.16) Gecko/20101226 Icedove/3.0.11
+MIME-Version: 1.0
 To: grub-devel@gnu.org
-Message-ID: <20110111003540.4646690f@svelte>
-In-Reply-To: <AANLkTimoS74=OR9m_2xxQPHo1ogQ4Tv5i6+v85ufKXX=@mail.gmail.com>
-References: <AANLkTinPjNVd4nvJL1zw1X2cUKJm0ZR+oF4z84Y9M24a@mail.gmail.com>
-	<AANLkTikBRvtQbijUAJdatrVsU_WnHpO28ddmATxoB+KF@mail.gmail.com>
+References: <AANLkTinPjNVd4nvJL1zw1X2cUKJm0ZR+oF4z84Y9M24a@mail.gmail.com>	<AANLkTikBRvtQbijUAJdatrVsU_WnHpO28ddmATxoB+KF@mail.gmail.com>
 	<AANLkTimoS74=OR9m_2xxQPHo1ogQ4Tv5i6+v85ufKXX=@mail.gmail.com>
-X-Mailer: Claws Mail 3.7.4 (GTK+ 2.20.1; x86_64-pc-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse,
-	please include it with any abuse report
-X-AntiAbuse: Primary Hostname - gator297.hostgator.com
-X-AntiAbuse: Original Domain - gnu.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - gibibit.com
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+In-Reply-To: <AANLkTimoS74=OR9m_2xxQPHo1ogQ4Tv5i6+v85ufKXX=@mail.gmail.com>
+X-Enigmail-Version: 1.0.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig4E4D3B6245047E595836F8FF"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: Example theme mentioned in manual
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -53,34 +62,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 11 Jan 2011 08:35:51 -0000
+X-List-Received-Date: Tue, 11 Jan 2011 10:08:12 -0000
 
-On Tue, 11 Jan 2011 03:39:38 +0000
-Matt Sturgeon <mttza1@gmail.com> wrote:
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig4E4D3B6245047E595836F8FF
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-> Quick question though: How do I choose a theme?
-> 
-> I tried (In Ubuntu Natty 11.04 - GRUB 1.99) setting GRUB_THEME to the
-> theme.txt file (/boot/grub/themes/winter/theme.txt) of Colin Bennett's
-> originonal "Winter" theme, which didnt work - am I doing something
-> wrong there, is it Ubuntu or is the theme just outdated?
-> 
+
 > Thanks - oh and as far as licencing, just GPL it, or are other
 > licences more applicable for artwork?
+>  =20
+If you create the theme yourself from scratch, including fonts,
+pixel-by-pixel, line-by-line, you can release it under any license.
+However doing so would take a lot of time. There is a lot of artwork
+available under different free licenses. But you need to keep track of
+licenses of files you use and consider following:
+1) Redistribuable. This is foremost requirement. Everybody must be able
+to redistribute the resulting theme under the applicable license. So you
+can't combine elements under contradicting license terms.
+2) Free. GRUB isn't linked with themes, so themes aren't covered in any
+sense by GPL. In fact GPL for artwork may be impracticable depending on
+circumstances. There are other licenses better suited for artwork, like
+e.g. CC-by-sa. It has however to be free as per GNU policy.
 
-The example theme(s) and documentation are a lacking spot that I have
-been hoping to address for a while.  A while back, I told Vladimir I
-would update the example theme to use appropriately free fonts and
-images since some of my example items may not be license-compatible with
-GRUB.  I just haven't had a chance to take care of it yet. :-(  All my
-own work on the themes is GPL but I used some other fonts from my Linux
-distro and some graphics such the "winter" background, and some Ubuntu
-elements in the ubuntu themes for instance are not GPL.
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
 
-If you have time and are willing to develop an official theme, that
-would be fantastic, since I just don't have time right now.  It would
-be great to see this area improved!
 
-Regards,
-Colin
+
+--------------enig4E4D3B6245047E595836F8FF
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.10 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+
+iF4EAREKAAYFAk0sK/gACgkQNak7dOguQgk/OQEAjnDHDZdnNIKNDcjm7J/EePWG
+zJrO68NA9ertHy5lnEcBAKxc0+zdxAyuMbtJJl4cudPmFngr3SbCo5kXjgurOW2z
+=g1zn
+-----END PGP SIGNATURE-----
+
+--------------enig4E4D3B6245047E595836F8FF--
 
