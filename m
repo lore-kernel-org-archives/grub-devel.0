@@ -1,39 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Pd26I-0003gW-83
-	for mharc-grub-devel@gnu.org; Wed, 12 Jan 2011 09:55:02 -0500
-Received: from [140.186.70.92] (port=49980 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Pd26F-0003dC-Cp
-	for grub-devel@gnu.org; Wed, 12 Jan 2011 09:55:00 -0500
+	id 1Pd29j-0005jS-2r
+	for mharc-grub-devel@gnu.org; Wed, 12 Jan 2011 09:58:35 -0500
+Received: from [140.186.70.92] (port=51717 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Pd29g-0005iQ-Q1
+	for grub-devel@gnu.org; Wed, 12 Jan 2011 09:58:33 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <mttza1@gmail.com>) id 1Pd26E-0007sq-EO
-	for grub-devel@gnu.org; Wed, 12 Jan 2011 09:54:59 -0500
-Received: from mail-qw0-f41.google.com ([209.85.216.41]:37142)
+	(envelope-from <phcoder@gmail.com>) id 1Pd29f-0000G9-Qj
+	for grub-devel@gnu.org; Wed, 12 Jan 2011 09:58:32 -0500
+Received: from mail-bw0-f41.google.com ([209.85.214.41]:59460)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mttza1@gmail.com>) id 1Pd26E-0007sd-C4
-	for grub-devel@gnu.org; Wed, 12 Jan 2011 09:54:58 -0500
-Received: by qwa26 with SMTP id 26so659203qwa.0
-	for <grub-devel@gnu.org>; Wed, 12 Jan 2011 06:54:57 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1Pd29f-0000Ff-IW
+	for grub-devel@gnu.org; Wed, 12 Jan 2011 09:58:31 -0500
+Received: by bwz16 with SMTP id 16so631975bwz.0
+	for <grub-devel@gnu.org>; Wed, 12 Jan 2011 06:58:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:date:message-id:subject:from:to
-	:content-type; bh=+AfCT8EXuqXSysPedFwdRp0S0g+cBpqfO1PI26OooRw=;
-	b=e8iyC/aTTfuPH4JX9Jf4FvD1KuaUa8qIwMx67eNpekuanXqCCb4YiwrbTrhB4tc2RU
-	bdVPvkTXn4YVorQz1iQPOVoBOM7u0lQyjOHVDka9dm4RbuDlxgGKi2LWlse1vel1PZvE
-	ucQCbTVpUnrqZ3ore7ZM7NkELNplt5GklyUg8=
+	h=domainkey-signature:message-id:date:from:user-agent:mime-version:to
+	:subject:references:in-reply-to:x-enigmail-version:content-type;
+	bh=XwqbYmYcDauG2cimJJUy+q6bY17z/dOwQ54J9+F6PNU=;
+	b=jdPX0AjtfSfg0V1+nIA7sp3FZuPr4HxrZjd/IAjPWVCsfR8QqFxoLnnhunVkUuj0c8
+	WN5DzyH8e1hrj0zniBsegnErEsbai5ZDQ0mQC+euH9mdODm0jydIVlJJRlBQKgKLYANU
+	TRG/m8KsTRn2gO89HZmatUqowCPQT6g8HOcWo=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:date:message-id:subject:from:to:content-type;
-	b=In3SS7WOcgwazynh1LMZvogzce05jWPBwxvELtCVPUuf3sMWtInofrzQKqBCoDklkl
-	MHAmSbF+/tdAbglAyNtu/N/CX1r/R+0Zne7EJpFYSWiwdcUmrl1IuR9vLG3uZUdr/hu7
-	CNYKzJYD2IzOuQUo19zzlgI+XDw8AQqx0PpXo=
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	b=c/w0Ise5T+nPFo0V7Sk1d9lwutx5/hUmU3h8E9PWy8yZkssXDuhJBtk4mb2mqUeQcs
+	MwB5Gv47sPm1HGx2hiKAu+H5ZhmdvX/YnKrENiN8p4j1/V0fFXkwG+hQpZH+ci3Gcftl
+	m9qgZQTyZxswYu5Ax1So5Ev3ydfpow/sv9VCg=
+Received: by 10.204.114.72 with SMTP id d8mr828242bkq.68.1294844309677;
+	Wed, 12 Jan 2011 06:58:29 -0800 (PST)
+Received: from debian.x201.phnet (gprs31.swisscom-mobile.ch [193.247.250.31])
+	by mx.google.com with ESMTPS id a17sm62473bku.23.2011.01.12.06.58.26
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Wed, 12 Jan 2011 06:58:28 -0800 (PST)
+Message-ID: <4D2DC168.3040707@gmail.com>
+Date: Wed, 12 Jan 2011 15:57:44 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
+	rv:1.9.1.16) Gecko/20101226 Icedove/3.0.11
 MIME-Version: 1.0
-Received: by 10.224.3.4 with SMTP id 4mr1032947qal.127.1294844097036; Wed, 12
-	Jan 2011 06:54:57 -0800 (PST)
-Received: by 10.220.168.200 with HTTP; Wed, 12 Jan 2011 06:54:56 -0800 (PST)
-Received: by 10.220.168.200 with HTTP; Wed, 12 Jan 2011 06:54:56 -0800 (PST)
-Date: Wed, 12 Jan 2011 14:54:56 +0000
-Message-ID: <AANLkTinH9DnHv566Cp5_n=xiUJNoY3BuDksu9g66X_9F@mail.gmail.com>
-From: Matt Sturgeon <mttza1@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=0015175ca9627181860499a7627f
+To: grub-devel@gnu.org
+References: <691276.5747.qm@web120307.mail.ne1.yahoo.com>
+In-Reply-To: <691276.5747.qm@web120307.mail.ne1.yahoo.com>
+X-Enigmail-Version: 1.0.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enigD0484D226C849CBBFE72DCC5"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
 Subject: Re: Is grub2 capable of displaying truetype fonts?
 X-BeenThere: grub-devel@gnu.org
@@ -48,41 +60,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 12 Jan 2011 14:55:00 -0000
+X-List-Received-Date: Wed, 12 Jan 2011 14:58:33 -0000
 
---0015175ca9627181860499a7627f
-Content-Type: text/plain; charset=ISO-8859-1
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enigD0484D226C849CBBFE72DCC5
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-I don't think so, but it can convert ttf into supported font formats but I
-can't remember where the binary is or the syntax to use.
+On 01/12/2011 03:49 PM, crocket wrote:
+> I wonder if it is possible now.
+>  =20
+You need to convert them to pf2 using grub-mkfont first.
+>
+>
+>      =20
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
+>  =20
 
-On 12 Jan 2011 14:50, "crocket" <crockabiscuit@yahoo.com> wrote:
-I wonder if it is possible now.
+
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
 
+--------------enigD0484D226C849CBBFE72DCC5
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.10 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-_______________________________________________
-Grub-devel mailing list
-Grub-devel@gnu.org
-http://lists.gnu.org/mailman/listinfo/grub-devel
+iF4EAREKAAYFAk0twWgACgkQNak7dOguQglNNAEAr788PtF+eY9hbsMb9S4xJ+4/
+DPd0v9E9RBhq3ny+3z4A/RZ5lgpe4qI/KKQaBFUBhR049J+oJRNhKNApZvFjyPxD
+=CgxH
+-----END PGP SIGNATURE-----
 
---0015175ca9627181860499a7627f
-Content-Type: text/html; charset=ISO-8859-1
-
-<p>I don&#39;t think so, but it can convert ttf into supported font formats but I can&#39;t remember where the binary is or the syntax to use.</p>
-<p><blockquote type="cite">On 12 Jan 2011 14:50, &quot;crocket&quot; &lt;<a href="mailto:crockabiscuit@yahoo.com">crockabiscuit@yahoo.com</a>&gt; wrote:<br type="attribution">I wonder if it is possible now.<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href="mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
-<a href="http://lists.gnu.org/mailman/listinfo/grub-devel" target="_blank">http://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
-</blockquote></p>
-
---0015175ca9627181860499a7627f--
+--------------enigD0484D226C849CBBFE72DCC5--
 
