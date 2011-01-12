@@ -1,45 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Pcqbv-0002gD-KX
-	for mharc-grub-devel@gnu.org; Tue, 11 Jan 2011 21:38:55 -0500
-Received: from [140.186.70.92] (port=41095 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Pcqbs-0002fh-Ae
-	for grub-devel@gnu.org; Tue, 11 Jan 2011 21:38:53 -0500
+	id 1Pd21V-0001ch-Bp
+	for mharc-grub-devel@gnu.org; Wed, 12 Jan 2011 09:50:05 -0500
+Received: from [140.186.70.92] (port=60960 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Pd21T-0001cb-4o
+	for grub-devel@gnu.org; Wed, 12 Jan 2011 09:50:03 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <mttza1@gmail.com>) id 1Pcqbr-0002yK-5c
-	for grub-devel@gnu.org; Tue, 11 Jan 2011 21:38:52 -0500
-Received: from mail-qy0-f195.google.com ([209.85.216.195]:35943)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mttza1@gmail.com>) id 1Pcqbr-0002y4-2a
-	for grub-devel@gnu.org; Tue, 11 Jan 2011 21:38:51 -0500
-Received: by qyk2 with SMTP id 2so32561qyk.6
-	for <grub-devel@gnu.org>; Tue, 11 Jan 2011 18:38:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:in-reply-to:references:date
-	:message-id:subject:from:to:content-type;
-	bh=aLkdYQI5zVINzcyWrIdDcCyz2hwi3V0v4M5tP785roU=;
-	b=s90dJis2idzhuyMZ6CC8UyE1WeLR60YAtj5+G6P1wMzXX4hgc5YXaTOd0dALx0up77
-	ZSSJnH+uFGSpbau7oahTfjq9iR0J2Prc8W/uU8gkW0oHMlvNKPd0P47zUwbkK82jImXn
-	vUWJDLHSf68rk4Qk2PZJP8NG6nPat1/neYUHI=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=SHZJoIYMtNxkCiH3RSzbA/dkbdeA0Ke74ehsBUJBmKFxMF10upAStznk3O08BZTO5b
-	MfrvuLNa6IF4SSYDup6EmYxF0hFdm+Ml24CDoI7ygRnmNcCyn0JO7rA6khVonBjfk4pe
-	BcB93r+C2ewh5uWZCqOtx6eart87Cd7RqYjVk=
+	(envelope-from <crockabiscuit@yahoo.com>) id 1Pd21S-0006Td-6o
+	for grub-devel@gnu.org; Wed, 12 Jan 2011 09:50:02 -0500
+Received: from nm3-vm0.bullet.mail.ne1.yahoo.com ([98.138.91.55]:24728)
+	by eggs.gnu.org with smtp (Exim 4.71)
+	(envelope-from <crockabiscuit@yahoo.com>) id 1Pd21S-0006Re-1N
+	for grub-devel@gnu.org; Wed, 12 Jan 2011 09:50:02 -0500
+Received: from [98.138.90.54] by nm3.bullet.mail.ne1.yahoo.com with NNFMP;
+	12 Jan 2011 14:49:59 -0000
+Received: from [98.138.87.4] by tm7.bullet.mail.ne1.yahoo.com with NNFMP;
+	12 Jan 2011 14:49:59 -0000
+Received: from [127.0.0.1] by omp1004.mail.ne1.yahoo.com with NNFMP;
+	12 Jan 2011 14:49:59 -0000
+X-Yahoo-Newman-Property: ymail-3
+X-Yahoo-Newman-Id: 878369.50521.bm@omp1004.mail.ne1.yahoo.com
+Received: (qmail 6014 invoked by uid 60001); 12 Jan 2011 14:49:59 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s1024;
+	t=1294843799; bh=/P9awAPCUSz9vxpZkT5x6MHQuFN3dqxgBLcSMgrX/7w=;
+	h=Message-ID:X-YMail-OSG:Received:X-Mailer:Date:From:Subject:To:MIME-Version:Content-Type;
+	b=Mso4FbZn87E94ei2iVT2LTAEiTSur/eNtf/8LubrsrjcjL8idM1Ls5xr05S3VvtlnnWg9Ex3pJxoiBcHVxk02oIiY58ULKp+05jKJeQITuPZRculcv0nz1Qcmik4m8NpO1P8QNNhn9Yflv6J3ZATjhk9PvKtyfD8Y2W6BqaSnMs=
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.com;
+	h=Message-ID:X-YMail-OSG:Received:X-Mailer:Date:From:Subject:To:MIME-Version:Content-Type;
+	b=WX+9LzTZBdPv2133L1crgpyyXCXQ0LBcx0RZaiTSw4O0juYkzR649rhUhB08XtUm8wtCmuSCTtSjD1sCtaIjjQqF+hNAlPEj7M612mB/iT8zsaNnohR10UkYXVRgE9VSrpAxFk71ygxZpr85q/ity1j+DFb0w2EUhVf8f1Fb5Vg=;
+Message-ID: <691276.5747.qm@web120307.mail.ne1.yahoo.com>
+X-YMail-OSG: Btily6IVM1mg5.NjZhMbnKZbCFJ5kmw6eze0aCEslJDXgXw
+	ch9LSAQIj58OEjkoK5PSnZc09uBVpDfN2ZO_A4EdYAg.wyTyQqo8zzJZ8qji
+	MMJqVsK..njHKnYDE.pevwH581vrrKX00z.SEmSBnw1od1ndYvlAo40BAN5z
+	Uju3EYzdZCWaOrPn3XcvZc9hFEwJ9sxdkRGgA
+Received: from [180.68.85.212] by web120307.mail.ne1.yahoo.com via HTTP;
+	Wed, 12 Jan 2011 06:49:59 PST
+X-Mailer: YahooMailRC/553 YahooMailWebService/0.8.107.285259
+Date: Wed, 12 Jan 2011 06:49:59 -0800 (PST)
+From: crocket <crockabiscuit@yahoo.com>
+To: grub-devel@gnu.org
 MIME-Version: 1.0
-Received: by 10.224.2.79 with SMTP id 15mr363225qai.177.1294799929865; Tue, 11
-	Jan 2011 18:38:49 -0800 (PST)
-Received: by 10.220.168.200 with HTTP; Tue, 11 Jan 2011 18:38:49 -0800 (PST)
-Received: by 10.220.168.200 with HTTP; Tue, 11 Jan 2011 18:38:49 -0800 (PST)
-In-Reply-To: <AANLkTi=gLh-+GXcQ1nH2A43P+oSuH96uoSjR0gHe8qn9@mail.gmail.com>
-References: <AANLkTi=gLh-+GXcQ1nH2A43P+oSuH96uoSjR0gHe8qn9@mail.gmail.com>
-Date: Wed, 12 Jan 2011 02:38:49 +0000
-Message-ID: <AANLkTikoXfL4xz2r3L_Y6ryjy-U99f_xk8uH0BqGNBXv@mail.gmail.com>
-From: Matt Sturgeon <mttza1@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=0015175ca98adff6db04999d191c
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Theme fonts
+Content-Type: text/plain; charset=us-ascii
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+Subject: Is grub2 capable of displaying truetype fonts?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,27 +55,11 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 12 Jan 2011 02:38:53 -0000
+X-List-Received-Date: Wed, 12 Jan 2011 14:50:04 -0000
 
---0015175ca98adff6db04999d191c
-Content-Type: text/plain; charset=ISO-8859-1
+I wonder if it is possible now.
 
-Hi,
-In looking at making a default theme and example theme for grub 1.99 or 2.0
-u discovered that grub doesn't load fonts called be the theme file
-automatically, and a script in grub.d must do this.
 
-Is this still the case and can it be fixed if so?
 
-TIA
-
---0015175ca98adff6db04999d191c
-Content-Type: text/html; charset=ISO-8859-1
-
-<p>Hi,<br>
-In looking at making a default theme and example theme for grub 1.99 or 2.0 u discovered that grub doesn&#39;t load fonts called be the theme file automatically, and a script in grub.d must do this.</p>
-<p>Is this still the case and can it be fixed if so?</p>
-<p>TIA</p>
-
---0015175ca98adff6db04999d191c--
+      
 
