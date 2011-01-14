@@ -1,41 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1PdbZO-0005IE-QF
-	for mharc-grub-devel@gnu.org; Thu, 13 Jan 2011 23:47:26 -0500
-Received: from [140.186.70.92] (port=34011 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1PdbZM-0005Hs-4d
-	for Grub-devel@gnu.org; Thu, 13 Jan 2011 23:47:25 -0500
+	id 1PdqMt-00045S-Rt
+	for mharc-grub-devel@gnu.org; Fri, 14 Jan 2011 15:35:31 -0500
+Received: from [140.186.70.92] (port=49627 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1PdqMq-00043R-Hy
+	for grub-devel@gnu.org; Fri, 14 Jan 2011 15:35:29 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <parnian.mokri@gmail.com>) id 1PdbZL-0001St-9K
-	for Grub-devel@gnu.org; Thu, 13 Jan 2011 23:47:24 -0500
-Received: from mail-iw0-f169.google.com ([209.85.214.169]:57544)
+	(envelope-from <cjwatson@ubuntu.com>) id 1PdqMp-0002Hs-Af
+	for grub-devel@gnu.org; Fri, 14 Jan 2011 15:35:28 -0500
+Received: from smarthost01.mail.zen.net.uk ([212.23.3.140]:43701)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <parnian.mokri@gmail.com>) id 1PdbZL-0001Sp-5j
-	for Grub-devel@gnu.org; Thu, 13 Jan 2011 23:47:23 -0500
-Received: by iwn40 with SMTP id 40so2426921iwn.0
-	for <Grub-devel@gnu.org>; Thu, 13 Jan 2011 20:47:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:date:message-id:subject:from:to
-	:content-type; bh=UJvYfOk7qTH7x4qN/Fw2MwbQIrcShJ/5BLs4F5W8Afk=;
-	b=SkgCng9qAAi717kcE9vTK0j3pvnqfx8tDWmHe8htYkaSHvycz4ZtgdX7M5kLrPHIaF
-	F4Md9UgObhzs05jaqWLCNnGHHw5N0dt0MqU39RFErDZ2BQ0vKzSmUBpcUPR+RPFYS2VY
-	IWecFP/j8irtBNJ7ocs8FRIyUAbwJ/j3f/e0Y=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:date:message-id:subject:from:to:content-type;
-	b=xqugnLyhGdAc74Nu2TlA1ix9VjdoWE2l+5oIkIS4z30QUUi5/TU9EmRXR2k1SupARz
-	53O6yP3n3zuU053k8+iAjgk6Mt3wxvrTQ48bOg4z42HAKiex3B/0pMQZ+d3lJNH1pghs
-	uhBVeyUuy6l6tXLyRKyEDj5Ipv5vCxgc+xXTo=
+	(envelope-from <cjwatson@ubuntu.com>) id 1PdqMp-0002HL-1v
+	for grub-devel@gnu.org; Fri, 14 Jan 2011 15:35:27 -0500
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost01.mail.zen.net.uk with esmtps
+	(TLS-1.0:RSA_AES_256_CBC_SHA1:32) (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1PdqMm-0001Hk-NE
+	for grub-devel@gnu.org; Fri, 14 Jan 2011 20:35:24 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 4.69)
+	(envelope-from <cjwatson@ubuntu.com>) id 1PdqMk-0001qM-QK
+	for grub-devel@gnu.org; Fri, 14 Jan 2011 20:35:23 +0000
+Date: Fri, 14 Jan 2011 20:35:22 +0000
+From: Colin Watson <cjwatson@ubuntu.com>
+To: grub-devel@gnu.org
+Message-ID: <20110114203520.GA15515@riva.ucam.org>
 MIME-Version: 1.0
-Received: by 10.231.167.201 with SMTP id r9mr277150iby.46.1294980442231; Thu,
-	13 Jan 2011 20:47:22 -0800 (PST)
-Received: by 10.231.40.10 with HTTP; Thu, 13 Jan 2011 20:47:22 -0800 (PST)
-Date: Fri, 14 Jan 2011 08:17:22 +0330
-Message-ID: <AANLkTi=Ec0hFPCszEMQsBN8Gz0NiqSPy6jfzGuCgmSSr@mail.gmail.com>
-From: Parnian Mokri <parnian.mokri@gmail.com>
-To: Grub-devel@gnu.org
-Content-Type: multipart/alternative; boundary=005045013d9f4015080499c72160
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Cc: 
-Subject: portable TCP/IP stack
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost01-IP: [82.69.40.219]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: [PATCH] Indicate current video mode in videoinfo
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,83 +42,82 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 14 Jan 2011 04:47:25 -0000
+X-List-Received-Date: Fri, 14 Jan 2011 20:35:29 -0000
 
---005045013d9f4015080499c72160
-Content-Type: text/plain; charset=ISO-8859-1
+This would make debugging video problems a bit easier.
 
-Hi
+2011-01-14  Colin Watson  <cjwatson@ubuntu.com>
 
+	* grub-core/commands/videoinfo.c (hook): Indicate current video
+	mode with `*'.
+	(grub_cmd_videoinfo): Fetch current video mode.
 
- I am a computer hardware engineering student. I am working on Ada as a
-hardware descriptor language. We (Ada team in Tehran University) have used
-it to implement RTL and TLM channels, and now I am working on developing a
-portable TCP/IP stack. I've been told to start with projects like UIP "Adam
-Dunkels Swedish Institute of Computer Science".
+=== modified file 'grub-core/commands/videoinfo.c'
+--- grub-core/commands/videoinfo.c	2010-09-15 12:37:28 +0000
++++ grub-core/commands/videoinfo.c	2011-01-14 20:34:26 +0000
+@@ -26,6 +26,7 @@
+ #include <grub/i18n.h>
+ 
+ static unsigned height, width, depth; 
++static struct grub_video_mode_info *current_mode;
+ 
+ static int
+ hook (const struct grub_video_mode_info *info)
+@@ -39,7 +40,13 @@ hook (const struct grub_video_mode_info
+   if (info->mode_number == GRUB_VIDEO_MODE_NUMBER_INVALID)
+     grub_printf ("        ");
+   else
+-    grub_printf ("  0x%03x ", info->mode_number);
++    {
++      if (current_mode && info->mode_number == current_mode->mode_number)
++	grub_printf ("*");
++      else
++	grub_printf (" ");
++      grub_printf (" 0x%03x ", info->mode_number);
++    }
+   grub_printf ("%4d x %4d x %2d  ", info->width, info->height, info->bpp);
+ 
+   if (info->mode_type & GRUB_VIDEO_MODE_TYPE_PURE_TEXT)
+@@ -120,6 +127,8 @@ grub_cmd_videoinfo (grub_command_t cmd _
+ 
+   FOR_VIDEO_ADAPTERS (adapter)
+   {
++    struct grub_video_mode_info info;
++
+     grub_printf ("Adapter '%s':\n", adapter->name);
+ 
+     if (!adapter->iterate)
+@@ -128,7 +137,17 @@ grub_cmd_videoinfo (grub_command_t cmd _
+ 	continue;
+       }
+ 
+-    if (adapter->id != id)
++    current_mode = NULL;
++
++    if (adapter->id == id)
++      {
++	if (grub_video_get_info (&info) == GRUB_ERR_NONE)
++	  current_mode = &info;
++	else
++	  /* Don't worry about errors.  */
++	  grub_errno = GRUB_ERR_NONE;
++      }
++    else
+       {
+ 	if (adapter->init ())
+ 	  {
+@@ -143,6 +162,8 @@ grub_cmd_videoinfo (grub_command_t cmd _
+ 
+     adapter->iterate (hook);
+ 
++    current_mode = NULL;
++
+     if (adapter->id != id)
+       {
+ 	if (adapter->fini ())
 
-Given that I have never worked on developing an actual OS before, and all I
-hear is how important it is to have a deep knowledge of both software and
-hardware concepts when working on such a project, I know you are all very
-busy but I was wondering if you could advise me how to start? I would really
-appreciate it.
+Thanks,
 
-
-
-Thank you,
-
-Best,
-
-Parni
-
---005045013d9f4015080499c72160
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-
-<div id=3D":4" class=3D"ii gt"><div id=3D":5">
-
-<p class=3D"MsoNormal" dir=3D"LTR" style=3D"text-align: left; direction: lt=
-r;"><span style=3D"font-size: 11pt; font-family: Calibri;">Hi</span></p><p =
-class=3D"MsoNormal" dir=3D"LTR" style=3D"text-align: left; direction: ltr;"=
->
-<span style=3D"font-size: 11pt; font-family: Calibri;"><br> </span></p>
-
-<p class=3D"MsoNormal" dir=3D"LTR" style=3D"text-align: left; direction: lt=
-r;"><span style=3D"font-size: 11pt; font-family: Calibri;">I am a computer =
-hardware engineering student. I am working
-on Ada as a
-hardware descriptor language. We (Ada team in Tehran University)
-have used it to implement RTL and TLM channels, and now I am working on
-developing a portable TCP/IP stack. I&#39;ve been told to start with projec=
-ts like
-UIP &quot;</span><span style=3D"font-size: 11pt; font-family: Calibri;">Ada=
-m Dunkels Swedish Institute of Computer Science&quot;</span><span style=3D"=
-font-size: 11pt; font-family: Calibri;">. <br></span></p><p class=3D"MsoNor=
-mal" dir=3D"LTR" style=3D"text-align: left; direction: ltr;">
-
-<span style=3D"font-size: 11pt; font-family: Calibri;">Given that I have ne=
-ver worked
-on developing an actual OS before, and all I hear is how important it is to
-have a deep knowledge of both software and hardware concepts when working o=
-n
-such a project, I know you are all very busy but I was wondering if you cou=
-ld advise me how to
-start? I would really appreciate it.</span></p>
-
-<p class=3D"MsoNormal" dir=3D"LTR" style=3D"text-align: left; direction: lt=
-r;"><span style=3D"font-size: 11pt; font-family: Calibri;">=A0</span></p>
-
-<p class=3D"MsoNormal" dir=3D"LTR" style=3D"text-align: left; direction: lt=
-r;"><span style=3D"font-size: 11pt; font-family: Calibri;">Thank you,</span=
-></p>
-
-<p class=3D"MsoNormal" dir=3D"LTR" style=3D"text-align: left; direction: lt=
-r;"><span style=3D"font-size: 11pt; font-family: Calibri;">Best,</span></p>
-
-<p class=3D"MsoNormal" dir=3D"LTR" style=3D"text-align: left; direction: lt=
-r;"><span style=3D"font-size: 11pt; font-family: Calibri;">Parni </span></p=
->
-
-</div></div>
-
---005045013d9f4015080499c72160--
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
