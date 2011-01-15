@@ -1,40 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1PduAv-0008OW-1Z
-	for mharc-grub-devel@gnu.org; Fri, 14 Jan 2011 19:39:25 -0500
-Received: from [140.186.70.92] (port=52399 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1PduAt-0008NT-2O
-	for grub-devel@gnu.org; Fri, 14 Jan 2011 19:39:23 -0500
+	id 1Pe52t-0006wB-Fj
+	for mharc-grub-devel@gnu.org; Sat, 15 Jan 2011 07:15:51 -0500
+Received: from [140.186.70.92] (port=51875 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Pe52r-0006tj-Kh
+	for grub-devel@gnu.org; Sat, 15 Jan 2011 07:15:50 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <seth.goldberg@oracle.com>) id 1PduAr-0007f6-QQ
-	for grub-devel@gnu.org; Fri, 14 Jan 2011 19:39:22 -0500
-Received: from rcsinet10.oracle.com ([148.87.113.121]:29499)
+	(envelope-from <szymon@janc.net.pl>) id 1Pe52p-0000o6-Bl
+	for grub-devel@gnu.org; Sat, 15 Jan 2011 07:15:49 -0500
+Received: from cox.rootnode.net ([89.248.165.14]:59526)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <seth.goldberg@oracle.com>) id 1PduAr-0007ev-LN
-	for grub-devel@gnu.org; Fri, 14 Jan 2011 19:39:21 -0500
-Received: from rcsinet13.oracle.com (rcsinet13.oracle.com [148.87.113.125])
-	by rcsinet10.oracle.com (Switch-3.4.2/Switch-3.4.2) with ESMTP id
-	p0F0dHc0028806
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
-	for <grub-devel@gnu.org>; Sat, 15 Jan 2011 00:39:18 GMT
-Received: from acsmt353.oracle.com (acsmt353.oracle.com [141.146.40.153])
-	by rcsinet13.oracle.com (Switch-3.4.2/Switch-3.4.1) with ESMTP id
-	p0F0dF4O017155
-	for <grub-devel@gnu.org>; Sat, 15 Jan 2011 00:39:15 GMT
-Received: from abhmt002.oracle.com by acsmt354.oracle.com
-	with ESMTP id 927808681295051938; Fri, 14 Jan 2011 16:38:58 -0800
-Received: from rebs (/10.142.243.74) by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Fri, 14 Jan 2011 16:38:57 -0800
-Date: Fri, 14 Jan 2011 16:37:13 -0800 (PST)
-From: Seth Goldberg <seth.goldberg@oracle.com>
-X-X-Sender: sethg@bergsoft
-To: The development of GNU GRUB <grub-devel@gnu.org>
-In-Reply-To: <201101150121.59016.szymon@janc.net.pl>
-Message-ID: <alpine.GSO.2.00.1101141635070.101788@oretfbsg>
+	(envelope-from <szymon@janc.net.pl>) id 1Pe52p-0000nl-75
+	for grub-devel@gnu.org; Sat, 15 Jan 2011 07:15:47 -0500
+Received: from DSPAM-Daemon (localhost [127.0.0.1])
+	by cox.rootnode.net (Postfix) with SMTP id 6374880A1D60
+	for <grub-devel@gnu.org>; Sat, 15 Jan 2011 13:15:45 +0100 (CET)
+Received: from athlon.localnet (89-78-157-238.dynamic.chello.pl
+	[89.78.157.238])
+	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
+	(No client certificate requested)
+	by cox.rootnode.net (Postfix) with ESMTPSA id 2A96A801522C;
+	Sat, 15 Jan 2011 13:15:45 +0100 (CET)
+From: Szymon Janc <szymon@janc.net.pl>
+To: grub-devel@gnu.org
+Date: Sat, 15 Jan 2011 13:15:43 +0100
+User-Agent: KMail/1.13.5 (Linux/2.6.32-5-686; KDE/4.5.3; i686; ; )
 References: <201101150121.59016.szymon@janc.net.pl>
-User-Agent: Alpine 2.00 (GSO 1167 2008-08-23)
+	<alpine.GSO.2.00.1101141635070.101788@oretfbsg>
+In-Reply-To: <alpine.GSO.2.00.1101141635070.101788@oretfbsg>
 MIME-Version: 1.0
-Content-Type: TEXT/PLAIN; charset=US-ASCII; format=flowed
+Content-Type: Text/Plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
+Message-Id: <201101151315.43836.szymon@janc.net.pl>
+X-Greylist: Sender succeeded SMTP AUTH, not delayed by milter-greylist-4.3.7
+	(cox.rootnode.net [0.0.0.0]); Sat, 15 Jan 2011 13:15:45 +0100 (CET)
+X-DSPAM-Result: Whitelisted
+X-DSPAM-Processed: Sat Jan 15 13:15:45 2011
+X-DSPAM-Confidence: 0.9904
+X-DSPAM-Probability: 0.0000
+X-DSPAM-Signature: 4d318ff1155751804284693
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Cc: Seth Goldberg <seth.goldberg@oracle.com>
 Subject: Re: [PATCH] Support for unknown size and not seekable files
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -48,38 +54,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 15 Jan 2011 00:39:24 -0000
+X-List-Received-Date: Sat, 15 Jan 2011 12:15:50 -0000
 
-Hi,
+On Saturday 15 January 2011 01:37:13 Seth Goldberg wrote:
+> Hi,
+> 
+>    Thanks for this.  What's the goal of this patch?  It seems that it marks
+> the size and unknown until it gets to the metadata that indicates the
+> file's size, then updates the size to the correct size, right?  Where do
+> you see this being useful? 
 
-   Thanks for this.  What's the goal of this patch?  It seems that it marks the 
-size and unknown until it gets to the metadata that indicates the file's size, 
-then updates the size to the correct size, right?  Where do you see this being 
-useful?  It would seems that even with this patch, one would still need to 
-read a gzipped file twice to be able to get its size, then allocate a 
-contiguous buffer large enough to hold the entire thing (if that is desired 
-(which, in some cases, it is :))).
+The biggest problem now is that opening compressed files require seeking to the 
+end to get uncompressed size so on not seekable fs this causes 
+grub_file_open("foo") to read whole file. With this patchset this is no longer a 
+case. So in that use case
 
-  Thanks,
-  --S
+file = grub_file_open ("foo");
+while (grub_file_read (file, buf, sizeof (buf)) > 0) { ... }
 
-Quoting Szymon Janc, who wrote the following on Sat, 15 Jan 2011:
+foo is read only once.
 
-> Hello,
->
-> First patch adds support for GRUB_FILE_SIZE_UNKNOW file size in grub_file_read
-> and grub_file_seek functions.
->
-> Second and third add GRUB_FILE_SIZE_UNKNOW support for gzio and xzio when
-> dealing with not easily seekable files.
->
->
-> Should be usefull for reading compressed files over pxe.
->
-> Testing and comments are welcome :)
->
-> -- 
-> Szymon K. Janc
-> szymon@janc.net.pl // GG: 1383435
->
+
+> It would seems that even with this patch, one
+> would still need to read a gzipped file twice to be able to get its size,
+> then allocate a contiguous buffer large enough to hold the entire thing
+> (if that is desired (which, in some cases, it is :))).
+
+Wouldn't sth like that work?
+
+char * ptr = 0;
+char buf[0x10000];
+unsigned size, size_total = 0;
+
+grub_file_t file = grub_file_open ("foo");
+while ( (size = grub_file_read (file, buf, sizeof (buf))) > 0)
+{
+    ptr = grub_realloc (ptr, size_total + size);
+    grub_memcpy (ptr+size_total, buf, size);
+    size_total += size;
+}
+
+-- 
+Szymon K. Janc
+szymon@janc.net.pl // GG: 1383435
+
 
