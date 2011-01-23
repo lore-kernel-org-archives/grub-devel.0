@@ -1,40 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Pgd6X-0006wR-HO
-	for mharc-grub-devel@gnu.org; Sat, 22 Jan 2011 08:02:09 -0500
-Received: from [140.186.70.92] (port=52047 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Pgd6W-0006vs-5R
-	for grub-devel@gnu.org; Sat, 22 Jan 2011 08:02:09 -0500
+	id 1Ph6ix-0006f5-Kq
+	for mharc-grub-devel@gnu.org; Sun, 23 Jan 2011 15:39:47 -0500
+Received: from [140.186.70.92] (port=51698 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Ph6iu-0006cV-MM
+	for grub-devel@gnu.org; Sun, 23 Jan 2011 15:39:45 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <alberich2k5@gmail.com>) id 1Pgd6V-00037L-DW
-	for grub-devel@gnu.org; Sat, 22 Jan 2011 08:02:08 -0500
-Received: from mail-iy0-f169.google.com ([209.85.210.169]:58810)
+	(envelope-from <gcbgd-grub-devel@m.gmane.org>) id 1Ph6it-0002zF-M9
+	for grub-devel@gnu.org; Sun, 23 Jan 2011 15:39:44 -0500
+Received: from lo.gmane.org ([80.91.229.12]:57932)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <alberich2k5@gmail.com>) id 1Pgd6V-000379-AT
-	for grub-devel@gnu.org; Sat, 22 Jan 2011 08:02:07 -0500
-Received: by iyj17 with SMTP id 17so3057122iyj.0
-	for <grub-devel@gnu.org>; Sat, 22 Jan 2011 05:02:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:date:message-id:subject:from:to
-	:content-type; bh=y53qqO/M8FwLzxJW/ZqGxoKSeYAnZuEJduiE7oZB6xA=;
-	b=T0yzGnF00eHMBkPIsyy5Chr2PSiIpXr7JkhwW6Iq9nwfyhM4zpS7y8UX+aFbIw0W+1
-	nf01g4ePvupulfLtKJT2mFNacLy9pULmQSDiCsutlDxkoOjVn2MDGTY8ApN35t0tNqG1
-	efAhKG0hby3p6v35ygrASDbes5dsQ06R73ri8=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:date:message-id:subject:from:to:content-type;
-	b=PoDaqQiXlHD5r0FtKzPks4IPWxo2BqqP2zzM3uciQTRZf+zgDayGqJ1OXjeoG5T6ky
-	YrAjopP+bDgI9KFPm7hAWiaEGJ9J2ezfaXTmlPu/a3BBcjJdyuUuCbCJ6nzLlnXIqRx5
-	o9+wbNqRvkBoqxrb5pRCSe1KD4a/ysfQaXoEo=
-MIME-Version: 1.0
-Received: by 10.231.173.67 with SMTP id o3mr2203498ibz.29.1295701326074; Sat,
-	22 Jan 2011 05:02:06 -0800 (PST)
-Received: by 10.231.35.129 with HTTP; Sat, 22 Jan 2011 05:02:06 -0800 (PST)
-Date: Sat, 22 Jan 2011 14:02:06 +0100
-Message-ID: <AANLkTi=tHKUM6UMU6-u9CsjSrpOgJ-f_MU_OZJHwGmsz@mail.gmail.com>
-From: Alberich de megres <alberich2k5@gmail.com>
+	(envelope-from <gcbgd-grub-devel@m.gmane.org>) id 1Ph6it-0002y2-GS
+	for grub-devel@gnu.org; Sun, 23 Jan 2011 15:39:43 -0500
+Received: from list by lo.gmane.org with local (Exim 4.69)
+	(envelope-from <gcbgd-grub-devel@m.gmane.org>) id 1Ph6io-0006cg-UK
+	for grub-devel@gnu.org; Sun, 23 Jan 2011 21:39:38 +0100
+Received: from adsl-69-234-182-203.dsl.irvnca.pacbell.net ([69.234.182.203])
+	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
+	id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Sun, 23 Jan 2011 21:39:38 +0100
+Received: from w41ter by adsl-69-234-182-203.dsl.irvnca.pacbell.net with local
+	(Gmexim 0.1 (Debian)) id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Sun, 23 Jan 2011 21:39:38 +0100
+X-Injected-Via-Gmane: http://gmane.org/
 To: grub-devel@gnu.org
-Content-Type: text/plain; charset=ISO-8859-1
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: graphic
+From: walt <w41ter@gmail.com>
+Date: Sun, 23 Jan 2011 12:39:26 -0800
+Message-ID: <ihi3lv$2ik$1@dough.gmane.org>
+References: <AANLkTimI6GhO01kgo7icpoGRegNrvgT-JQe_ddW5BP5w@mail.gmail.com>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Complaints-To: usenet@dough.gmane.org
+X-Gmane-NNTP-Posting-Host: adsl-69-234-182-203.dsl.irvnca.pacbell.net
+User-Agent: Mozilla/5.0 (X11; Linux i686;
+	rv:2.0b10pre) Gecko/20110121 Thunderbird/3.3a2
+In-Reply-To: <AANLkTimI6GhO01kgo7icpoGRegNrvgT-JQe_ddW5BP5w@mail.gmail.com>
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+Subject: Re: hybrid DOS/GPT and BIOS Boot Partition
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,18 +49,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 22 Jan 2011 13:02:09 -0000
+X-List-Received-Date: Sun, 23 Jan 2011 20:39:45 -0000
 
-Hi list!
+On 07/02/2010 05:39 AM, Robert Millan wrote:
 
-We are working on some boot cd.
-We searched throught the wiki, and also on google.
+> ...
+> When it comes to GPT, GRUB solved this by using a new instance of the
+> same unmanaged extension of the MBR: the BIOS Boot Partition...
 
-The doutb we have is how to change grub menu layout. The idea is to
-have something like ubuntu boot cd menu.
-Checking on the grub menu source code I saw a module called gfxmenu
-which I cannot found on the grub compiled sources (v1.98).
+Hi, I'm following grub2 again after a long absence, so I'm way behind,
+sorry.
 
-Can any one point some light? is it posible to have something like that?
-thanks!!!
+I have grub2 working perfectly (thank you :) on my standard x86 and
+x86_64 machines, but only if install grub2 to a DOS-partitioned disk.
+
+When I try to install grub2 to a GPT-partitioned disk, the installer
+refuses because there is no BIOS Boot Partition.
+
+Is there a way to make this configuration work?  (I've used gdisk to
+convert DOS partition tables to GPT, so far.)
+
+Thanks!
+
 
