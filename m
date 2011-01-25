@@ -1,46 +1,55 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1PhgS1-0002kE-3R
-	for mharc-grub-devel@gnu.org; Tue, 25 Jan 2011 05:48:41 -0500
-Received: from [140.186.70.92] (port=54507 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1PhgRH-00027r-DK
-	for grub-devel@gnu.org; Tue, 25 Jan 2011 05:48:37 -0500
+	id 1PhhI2-0001Dm-Ke
+	for mharc-grub-devel@gnu.org; Tue, 25 Jan 2011 06:42:26 -0500
+Received: from [140.186.70.92] (port=59196 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1PhhHy-00018I-Vo
+	for grub-devel@gnu.org; Tue, 25 Jan 2011 06:42:23 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <sasiprabha008@gmail.com>) id 1PhgQy-0006g3-NQ
-	for grub-devel@gnu.org; Tue, 25 Jan 2011 05:47:55 -0500
-Received: from mail-iy0-f169.google.com ([209.85.210.169]:58137)
+	(envelope-from <phcoder@gmail.com>) id 1PhhHv-00073B-Dn
+	for grub-devel@gnu.org; Tue, 25 Jan 2011 06:42:22 -0500
+Received: from mail-wy0-f169.google.com ([74.125.82.169]:56304)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <sasiprabha008@gmail.com>) id 1PhgQy-0006fL-KT
-	for grub-devel@gnu.org; Tue, 25 Jan 2011 05:47:36 -0500
-Received: by iyj17 with SMTP id 17so6022215iyj.0
-	for <grub-devel@gnu.org>; Tue, 25 Jan 2011 02:47:36 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1PhhHv-00072x-8k
+	for grub-devel@gnu.org; Tue, 25 Jan 2011 06:42:19 -0500
+Received: by wyj26 with SMTP id 26so5802177wyj.0
+	for <grub-devel@gnu.org>; Tue, 25 Jan 2011 03:42:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:in-reply-to:references
-	:x-goomoji-body:date:message-id:subject:from:to:content-type;
-	bh=OmcTPLGeSl24UGc5zptkOn+KCwSEALd3PLO/IQqKt98=;
-	b=bnoRTM1oW6uNzYDFEzmEvfJ8gZKTLnzkDsH59AB4NwEklq/ZlFFoxEzXnJu8odXO/k
-	LmaGcibekgFtKdblY9HR/3h6n582XFbEjTOrfm2z5RgY1tn/MuATGb0SHi7C0vzxGkGN
-	a9J09tG3GwFoP68oJx3i76QMY38Y5qsA3ZdhE=
+	h=domainkey-signature:message-id:date:from:user-agent:mime-version:to
+	:subject:references:in-reply-to:x-enigmail-version:content-type;
+	bh=+suFJAc4y+o/G1iXcKqQbtAz0sTK/xRLeiA1VdL16a0=;
+	b=WEDvlzaMI2NRkhkqfQ60DsGgcdCas0h/UKMNBy52iMqxftbgle0AaOjPGnt+lKTyMK
+	2gMLUoS84YrcyN8n7FUP+XS9M9Efo/emh2HDkaNH2aWcgyGqoV1KGjtUZOpeS1meE3zZ
+	mLD/2G3svUAZbvVLiW5B8YJlWTNW2oo3XN7wY=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:x-goomoji-body:date:message-id
-	:subject:from:to:content-type;
-	b=qBl//sBGpCgphxi4+3FZKdkxPQ1no2TQDbW1qIfITQuZB1yUplPD8BpdKwGTJG3p83
-	yEua8XtsOx4XF164aCWZnzst0a6RxLgSNv0pMXgkssYMVX0lPhKQvVaf/QIIrcwZOVCM
-	cB9anvH0pC9+VVuWt5gfNOLCkfTI3jcyWHLlk=
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	b=NQPXvAl/LLW39Y4YfCwDZBRjQB0EmoQp9tLDYv6hbqwA/IyaqAX4j/rasBoP7fBBNh
+	ZtfYJ7GDZypubT+XtZypgPBaPQIdDjNd7uJS+r+9sWM32d9n+yarYXvvoBlg/XFFa7ml
+	BMofAQdRjft/Wy6OH7KiSg+bq4N/TNzL0ttqA=
+Received: by 10.227.129.79 with SMTP id n15mr5688432wbs.134.1295955738195;
+	Tue, 25 Jan 2011 03:42:18 -0800 (PST)
+Received: from debian.x201.phnet (hpx-public-dock-196-dhcp.ethz.ch
+	[82.130.83.196])
+	by mx.google.com with ESMTPS id f52sm7112609wes.35.2011.01.25.03.42.16
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Tue, 25 Jan 2011 03:42:17 -0800 (PST)
+Message-ID: <4D3EB711.2070906@gmail.com>
+Date: Tue, 25 Jan 2011 12:42:09 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
+	rv:1.9.1.16) Gecko/20101226 Icedove/3.0.11
 MIME-Version: 1.0
-Received: by 10.231.199.197 with SMTP id et5mr6287779ibb.67.1295952455948;
-	Tue, 25 Jan 2011 02:47:35 -0800 (PST)
-Received: by 10.231.206.138 with HTTP; Tue, 25 Jan 2011 02:47:35 -0800 (PST)
-In-Reply-To: <4D3E766A.1030005@gmail.com>
-References: <AANLkTimeoyX1oe6QLouguK37CjNVq51BEjjVrojOrZWN@mail.gmail.com>
-	<4D3E766A.1030005@gmail.com>
-X-Goomoji-Body: true
-Date: Tue, 25 Jan 2011 16:17:35 +0530
-Message-ID: <AANLkTinAMBSKKOCkSPYsui7ia48nD=FXL83Lr3zUC3o8@mail.gmail.com>
-From: Sasi Mudannayaka <sasiprabha008@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/related; boundary=90e6ba4fc3ccc85b56049aa971c5
+To: grub-devel@gnu.org
+References: <AANLkTinL5ytCsD-a112pXuXSq6DS3O5zFn9Lof2j+jaW@mail.gmail.com>	<4D3D9345.7000204@gmail.com>	<AANLkTi=QLe3LTZD+aWb7ZscscknmwTsCYF93Z1xOKO2D@mail.gmail.com>	<4D3E766D.9050307@gmail.com>
+	<AANLkTin+OJcpaPMz68HTB6r=RNRC0DhSvmUnF8UPj=VD@mail.gmail.com>
+In-Reply-To: <AANLkTin+OJcpaPMz68HTB6r=RNRC0DhSvmUnF8UPj=VD@mail.gmail.com>
+X-Enigmail-Version: 1.0.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig0F5AB874903F6A8BEC0C2DDA"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: USB
+Subject: Re: Regarding writing into raw file
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,50 +62,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 25 Jan 2011 10:48:38 -0000
+X-List-Received-Date: Tue, 25 Jan 2011 11:42:24 -0000
 
---90e6ba4fc3ccc85b56049aa971c5
-Content-Type: multipart/alternative; boundary=90e6ba4fc3ccc85b4d049aa971c4
-
---90e6ba4fc3ccc85b4d049aa971c4
-Content-Type: text/plain; charset=ISO-8859-1
-
-Thanks a lot,
-I'm sort of trying to start developing...
-But had no clue! I thought developing something would help me understand the
-code.
-Still I'm trying to understand the source code.
-
-Thanks again...[?]
-
---90e6ba4fc3ccc85b4d049aa971c4
-Content-Type: text/html; charset=ISO-8859-1
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig0F5AB874903F6A8BEC0C2DDA
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-Thanks a lot,<br>I&#39;m sort of trying to start developing...<br>But had n=
-o clue! I thought developing something would help me understand the code.<b=
-r>Still I&#39;m trying to understand the source code.<br><br>Thanks again..=
-.<img goomoji=3D"981" style=3D"margin: 0pt 0.2ex; vertical-align: middle;" =
-src=3D"cid:981@goomoji.gmail"><br>
-<br>
+On 01/25/2011 11:34 AM, Gnanasekar Loganathan wrote:
+>     if(grub_disk_write(disk, part_start, 0, SECTOR_SIZE, nvbuf) ) {
+>  =20
+Writes as well as reads are to partition, not to entire disk erand so
+are the sector numbers
 
---90e6ba4fc3ccc85b4d049aa971c4--
---90e6ba4fc3ccc85b56049aa971c5
-Content-Type: image/gif; name="981.gif"
-Content-Transfer-Encoding: base64
-X-Attachment-Id: 981@goomoji.gmail
-Content-ID: <981@goomoji.gmail>
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
 
-R0lGODlhDwAPAKIGAJh3ANyuAP/VMv/ql////15LAP///wAAACH/C05FVFNDQVBFMi4wAwEAAAAh
-+QQJHgAGACwAAAAADwAPAAADQ2g2yqsQCjVNjTAobTi2VPg55FecaHpCBTG88CAIqFEIQa4HAFC8
-J1fsNTsNgkMi7YZMFnPNYXFlU6VMshmu8FFYPwkAIfkECR4ABgAsAAAAAA8ADwAAA0JoJsqrEAY1
-TY3QaQyH8gbIjVhhnqgJFcTgvoMgnEYhBHgeAEDhmi2YS2YaAIXDme2IJOKYQqKqlkJxfDJZoECq
-chIAIfkECR4ABgAsAAAAAA8ADwAAA0JoFsqrEAo1TY1wKG04/uAmdl9hnqgJFcTgvoMgnEYhBHge
-AEDhmi2YS2YaAIXDme2IJOKYQqKqlkKVYrJbIVT9JAAAIfkECR4ABgAsAAAAAA8ADwAAAz9oJsqr
-EA41TY0468q1+1khjqQIFcSgroMgjEYhBHQdAEChiimruqIBz/d7yYZEIA3pA5piJVKo5ZoVNFAp
-JgEAIfkECR4ABgAsAAAAAA8ADwAAA0JoNsqrMMoZnaVGKJ1pUJ8RRkVpniVUEEPrDoJgGoUQ3HgA
-AEVbsq9WrDT4BYWymvE4vC2DwxQNdZr0YrFAAUOdJAAAIfkEBR4ABgAsAAAAAA8ADwAAA0Joutw6
-LzolqJ1BZbNbNd/HFGRpkktBDGw7CEJpFEJg3wEAFCy5uiwYaeADBmO0olFoUwKFqNnJ5ODBYIHC
-REptJAAAOw==
---90e6ba4fc3ccc85b56049aa971c5--
+
+
+--------------enig0F5AB874903F6A8BEC0C2DDA
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.10 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+
+iF4EAREKAAYFAk0+txEACgkQNak7dOguQglqhgD9E+v925Nzb+YRnstx2w8B1ddy
+7mf9Hs+dB6/lupaCPYsBAIYZSdb+g/6qGMghn0xCoDK1lEOTP6NjRaQvvB33yjkF
+=HKSw
+-----END PGP SIGNATURE-----
+
+--------------enig0F5AB874903F6A8BEC0C2DDA--
 
