@@ -1,53 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1PhZl9-00081M-9g
-	for mharc-grub-devel@gnu.org; Mon, 24 Jan 2011 22:39:59 -0500
-Received: from [140.186.70.92] (port=51088 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1PhZl5-00081H-Gv
-	for grub-devel@gnu.org; Mon, 24 Jan 2011 22:39:58 -0500
+	id 1PhbzE-0001Fe-BV
+	for mharc-grub-devel@gnu.org; Tue, 25 Jan 2011 01:02:40 -0500
+Received: from [140.186.70.92] (port=57963 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Phbz8-0001CW-Su
+	for grub-devel@gnu.org; Tue, 25 Jan 2011 01:02:37 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <bruce.dubbs@gmail.com>) id 1PhZl1-00051R-I4
-	for grub-devel@gnu.org; Mon, 24 Jan 2011 22:39:55 -0500
-Received: from mail-yi0-f41.google.com ([209.85.218.41]:50427)
+	(envelope-from <l.gnanasekar@gmail.com>) id 1Phbz4-00024W-US
+	for grub-devel@gnu.org; Tue, 25 Jan 2011 01:02:34 -0500
+Received: from mail-iw0-f169.google.com ([209.85.214.169]:52717)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <bruce.dubbs@gmail.com>) id 1PhZl1-00051F-DD
-	for grub-devel@gnu.org; Mon, 24 Jan 2011 22:39:51 -0500
-Received: by yia25 with SMTP id 25so1783159yia.0
-	for <grub-devel@gnu.org>; Mon, 24 Jan 2011 19:39:50 -0800 (PST)
+	(envelope-from <l.gnanasekar@gmail.com>) id 1Phbz4-00024P-P3
+	for grub-devel@gnu.org; Tue, 25 Jan 2011 01:02:30 -0500
+Received: by iwn40 with SMTP id 40so5836106iwn.0
+	for <grub-devel@gnu.org>; Mon, 24 Jan 2011 22:02:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:message-id:date:from:user-agent:mime-version:to
-	:subject:references:in-reply-to:content-type
-	:content-transfer-encoding;
-	bh=ae2hPMUr8Iuu0yWaXaoM5hdHiIbkqRjx5JpghvMEyV0=;
-	b=Ww5jLg3DGy7J6K8laPn1SW0EdgAOvYSM5Z/5qFymwI6aOk6A61J0n/m9wVv5U6E3/X
-	4G0636i1W44I081s1ewag6olfH+BkJp2M1mfghfTnihzef2AR2spXflm6rNXwl2neXCW
-	QCnhE6MxSvb1Ecz+Y+xCM7cj7ssYAHW27MgK0=
+	h=domainkey-signature:mime-version:in-reply-to:references:from:date
+	:message-id:subject:to:content-type:content-transfer-encoding;
+	bh=YZJiaGjYwuCX3JnM7XWZ7FdF99vVkxAFtU3iTHMlJsM=;
+	b=icPd8RHTdLV6zx55uXWI20FtILDk/4FeTziNbKhOrGZqwaVll8+pK2DAls8Qkhvyyi
+	9CxwX+9M0EjF8SLi7EvCX7rh7sXs97FdVbct0UgJ8r4stbIYJ5KwMOLlK3Qa6TqoAzK3
+	y09spnHDq7nNyVHXSYjvvCDpv15ulVKTmsXtA=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=HZBxRd8QSrjz7XBuezOdAGI87iDcRNzgmatPOVPSkcZUuHMoWNHpp6IUxqMvTDRd9G
-	6S+iQFpKX9ETVWtZUJxYJEJflVWQ48XWP+laswhdl6igC5gRDnXVtHud4reJkjoM2mhN
-	a8gVdeRbvXakVKZqXKLzMk/vhST0WFO3QRQSM=
-Received: by 10.150.211.17 with SMTP id j17mr5529120ybg.225.1295926790747;
-	Mon, 24 Jan 2011 19:39:50 -0800 (PST)
-Received: from [192.168.0.75] (cpe-72-181-111-242.satx.res.rr.com
-	[72.181.111.242])
-	by mx.google.com with ESMTPS id 72sm104890yhl.38.2011.01.24.19.39.49
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Mon, 24 Jan 2011 19:39:50 -0800 (PST)
-Message-ID: <4D3E4604.9050204@gmail.com>
-Date: Mon, 24 Jan 2011 21:39:48 -0600
-From: Bruce Dubbs <bruce.dubbs@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
-	rv:1.8.1.16) Gecko/20080722 SeaMonkey/1.1.11
+	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
+	:content-type:content-transfer-encoding;
+	b=wkklNpOJABdtuanqs9TUJq5WfDK3eEDud91Dj/V0VP//TxsKUOFlc3yXByqxYulrip
+	+eHd4X4LxkbncQnfbK/0l8P8V4o9WPd7+VmPgb6XdtHNMB4ECJW/wnlPBcPCk1FV1tgU
+	hPlqmnlOaauW3p1MbgiyRul1T2DHkANh5Fq8M=
+Received: by 10.42.174.129 with SMTP id v1mr6042506icz.54.1295935350052; Mon,
+	24 Jan 2011 22:02:30 -0800 (PST)
 MIME-Version: 1.0
+Received: by 10.42.180.135 with HTTP; Mon, 24 Jan 2011 22:02:09 -0800 (PST)
+In-Reply-To: <4D3D9345.7000204@gmail.com>
+References: <AANLkTinL5ytCsD-a112pXuXSq6DS3O5zFn9Lof2j+jaW@mail.gmail.com>
+	<4D3D9345.7000204@gmail.com>
+From: Gnanasekar Loganathan <l.gnanasekar@gmail.com>
+Date: Tue, 25 Jan 2011 11:32:09 +0530
+Message-ID: <AANLkTi=QLe3LTZD+aWb7ZscscknmwTsCYF93Z1xOKO2D@mail.gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <20110125021041.GA4161@pavo.local> <4D3E33EC.5080100@gmail.com>
-	<20110125030906.GC4161@pavo.local>
-In-Reply-To: <20110125030906.GC4161@pavo.local>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: Documentation bug?
+Subject: Re: Regarding writing into raw file
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,42 +53,61 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 25 Jan 2011 03:39:58 -0000
+X-List-Received-Date: Tue, 25 Jan 2011 06:02:37 -0000
 
-Chris Jones wrote:
-> On Mon, Jan 24, 2011 at 09:22:36PM EST, Bruce Dubbs wrote:
->> Chris Jones wrote:
-> 
->>> I plan to make extensive changes to a multi-boot environment and
->>> I looked in Ã¢â‚¬ËœGNU GRUB Manual 1.99~beta0Ã¢â‚¬â„¢ for a way to create a CD/DVD
->>> that would reflect the state of my grub environment, (including my
->>> /boot/grub/menu.cfg) that would let me boot the system as if I was
->>> booting from the HD. 
->> I don't know where you looked, but the information you refer to is for  
->> GRUB Legacy.  The configuration file for GRUB 2 is /boot/grub/grub.cfg 
-> 
-> Same place as usual :-)
-> 
-> http://www.gnu.org/software/grub/manual/grub.html#Making-a-GRUB-bootable-CD_002dROM
-> 
-> OK wise guy.. I meant â€˜grub.cfgâ€™ ..
-> 
-> The file referred to in the _grub 1.99_ manual (grub 1.99.. that should
-> be grub2 right?) and that is missing from _both_ the ubuntu 10.10 system
-> _and_ the tarball, is *stage2_eltorito*. 
+Hi Vladimir,
 
-You referred to grub.cfg and stage2*.  AFAIK those are GRUB Legacy and 
-not GRUB 2.
+I'm using the grub_disk_write function to write the data.
+My goal is to erase all the data in that particular partition.
 
-There does indeed seem to be a problem with the GRUB 2 documentation. 
-Most of the files in /usr/lib/grub/i386-pc/ are of type .mod and .img. 
-I think the file you want is cdboot.img, but I'm not sure how to use it.
+Booted os will do read and write operation on that partition.
 
->> Try http://grub.enbug.org/Manual
-> 
-> Never heard of this site.. 
+-Gnana
 
-That's the GRUB Wiki.
-
-   -- Bruce
+2011/1/24 Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com>:
+> On 01/24/2011 03:49 PM, Gnanasekar Loganathan wrote:
+>> Hi All,
+>>
+>> I try to opening a file called "(hd0,2,a)+10" from GRUB.
+>>
+> This is old syntax. New one is (hd0,netbsd1)
+>> For me open got success and able read some of the data.
+>> But i'm not able to write some data into the file, getting "out of
+>> partition" error.
+>>
+> GRUB has no file writing functions whatsoever, only disk writing
+> (grub_disk_write)
+> You can look into save_env in grub-core/commands/loadenv.c for reference
+> on the limited file overwrite possibilities.
+> I would be able to help better if I knew what your end goal is.
+>> Kindly help me, how to open, read and write into a raw file from the GRU=
+B.
+>>
+>> FYI: Partition type is NetBSD one.
+>>
+>> If you need any info, kindly revert back.
+>>
+>> Thanks,
+>> Gnana
+>>
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> http://lists.gnu.org/mailman/listinfo/grub-devel
+>>
+>>
+>
+>
+> --
+> Regards
+> Vladimir '=CF=86-coder/phcoder' Serbinenko
+>
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
+>
 
