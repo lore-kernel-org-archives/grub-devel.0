@@ -1,43 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1PhZFg-0007QU-TX
-	for mharc-grub-devel@gnu.org; Mon, 24 Jan 2011 22:07:28 -0500
-Received: from [140.186.70.92] (port=55687 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1PhZFe-0007Q7-PC
-	for grub-devel@gnu.org; Mon, 24 Jan 2011 22:07:27 -0500
+	id 1PhZHL-0007nJ-6Z
+	for mharc-grub-devel@gnu.org; Mon, 24 Jan 2011 22:09:11 -0500
+Received: from [140.186.70.92] (port=58805 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1PhZHI-0007mq-Oc
+	for grub-devel@gnu.org; Mon, 24 Jan 2011 22:09:09 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <richardvoigt@gmail.com>) id 1PhZFd-0007bv-FK
-	for grub-devel@gnu.org; Mon, 24 Jan 2011 22:07:26 -0500
-Received: from mail-qw0-f41.google.com ([209.85.216.41]:55905)
+	(envelope-from <cjns1989@gmail.com>) id 1PhZHH-0007sy-Pl
+	for grub-devel@gnu.org; Mon, 24 Jan 2011 22:09:08 -0500
+Received: from mta6.srv.hcvlny.cv.net ([167.206.4.212]:52163)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <richardvoigt@gmail.com>) id 1PhZFd-0007bp-Cx
-	for grub-devel@gnu.org; Mon, 24 Jan 2011 22:07:25 -0500
-Received: by qwa26 with SMTP id 26so4677050qwa.0
-	for <grub-devel@gnu.org>; Mon, 24 Jan 2011 19:07:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:in-reply-to:references:date
-	:message-id:subject:from:to:content-type;
-	bh=gGojSsnJnh9i4sR68CmKqM0s1oGlsnAlUX3G5uX58ME=;
-	b=p0yBmUHB94xdl1Duy1tJ7NlaQKxUuHWO1Cxhrm4JCaD8gIZDVx1MVYaWq9y0ye9K1G
-	A1huQXbG0OkDYYYsUhMjsoz+qV2EIrDaQOYADM6T2RAGekYwQtp+mq/4Lx9Esugzhpbo
-	bsZMtSNJi2SlOZr+r+xPywGpfm/K12o235n1k=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=gAKiP7xQqKxynUhFDY4Hlc2DdSe3sIZFuD7nfHB0ko4Bxb3VZAgPh1kCSpOg9RscJx
-	EeDksQNeKq+sx9j7andQsTZKNqJP8NOggIlMgOuYztzi2cIomVjR/d46nIfD8tWZHRfZ
-	wfaxWpQn+zXu0JIXqNqihdW+tBqaryQP5RshU=
-MIME-Version: 1.0
-Received: by 10.229.239.141 with SMTP id kw13mr4331054qcb.172.1295924844516;
-	Mon, 24 Jan 2011 19:07:24 -0800 (PST)
-Received: by 10.229.101.198 with HTTP; Mon, 24 Jan 2011 19:07:24 -0800 (PST)
-In-Reply-To: <20110125021041.GA4161@pavo.local>
-References: <20110125021041.GA4161@pavo.local>
-Date: Mon, 24 Jan 2011 21:07:24 -0600
-Message-ID: <AANLkTinkUCUm6gM1Ypc+OwsQGS=2phGNKHYZL4YmTNg1@mail.gmail.com>
-From: "richardvoigt@gmail.com" <richardvoigt@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=0016e68b68b20355d6049aa30431
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+	(envelope-from <cjns1989@gmail.com>) id 1PhZHH-0007st-Ky
+	for grub-devel@gnu.org; Mon, 24 Jan 2011 22:09:07 -0500
+Received: from pavo.local (ool-45702956.dyn.optonline.net [69.112.41.86])
+	by mta6.srv.hcvlny.cv.net
+	(Sun Java System Messaging Server 6.2-8.04 (built Feb 28 2007))
+	with ESMTP id <0LFK00HK6636BWB0@mta6.srv.hcvlny.cv.net> for
+	grub-devel@gnu.org; Mon, 24 Jan 2011 22:09:07 -0500 (EST)
+Received: from gavron by pavo.local with local (Exim 4.69)
+	(envelope-from <cjns1989@gmail.com>)
+	id 1PhZHG-0005Nd-Lh	for grub-devel@gnu.org;
+	Mon, 24 Jan 2011 22:09:06 -0500
+Date: Mon, 24 Jan 2011 22:09:06 -0500
+From: Chris Jones <cjns1989@gmail.com>
+In-reply-to: <4D3E33EC.5080100@gmail.com>
+To: grub-devel@gnu.org
+Mail-followup-to: grub-devel@gnu.org
+Message-id: <20110125030906.GC4161@pavo.local>
+MIME-version: 1.0
+Content-type: text/plain; charset=utf-8
+Content-transfer-encoding: QUOTED-PRINTABLE
+Content-disposition: inline
+References: <20110125021041.GA4161@pavo.local> <4D3E33EC.5080100@gmail.com>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by eggs.gnu.org: Solaris 10 (beta)
 Subject: Re: Documentation bug?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -51,35 +46,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 25 Jan 2011 03:07:27 -0000
+X-List-Received-Date: Tue, 25 Jan 2011 03:09:09 -0000
 
---0016e68b68b20355d6049aa30431
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+On Mon, Jan 24, 2011 at 09:22:36PM EST, Bruce Dubbs wrote:
+> Chris Jones wrote:
 
+>> I plan to make extensive changes to a multi-boot environment and
+>> I looked in =C3=A2=E2=82=AC=CB=9CGNU GRUB Manual 1.99~beta0=C3=
+=A2=E2=82=AC=E2=84=A2 for a way to create a CD/DVD
+>> that would reflect the state of my grub environment, (including my
+>> /boot/grub/menu.cfg) that would let me boot the system as if I was
+>> booting from the HD.=20
 >
->
-> I have just downloaded a tarball of grub-1.99~rc1, and a =E2=80=98find=E2=
-=80=99 command
-> on the untarred tree did not return any positives either.
->
+> I don't know where you looked, but the information you refer to is =
+for =20
+> GRUB Legacy.  The configuration file for GRUB 2 is /boot/grub/grub.=
+cfg=20
 
-What tarball have you downloaded?  Source code, probably.  stage2_eltorito
-is machine code that has to be compiled for the particular architecture.
+Same place as usual :-)
 
---0016e68b68b20355d6049aa30431
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+http://www.gnu.org/software/grub/manual/grub.html#Making-a-GRUB-boota=
+ble-CD_002dROM
 
-<div class=3D"gmail_quote"><blockquote class=3D"gmail_quote" style=3D"margi=
-n:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex;"><br>
-I have just downloaded a tarball of grub-1.99~rc1, and a =E2=80=98find=E2=
-=80=99 command<br>
-on the untarred tree did not return any positives either.<br></blockquote><=
-div><br></div><div>What tarball have you downloaded? =C2=A0Source code, pro=
-bably. =C2=A0stage2_eltorito is machine code that has to be compiled for th=
-e particular architecture.</div>
-</div>
+OK wise guy.. I meant =E2=80=98grub.cfg=E2=80=99 ..
 
---0016e68b68b20355d6049aa30431--
+The file referred to in the _grub 1.99_ manual (grub 1.99.. that shou=
+ld
+be grub2 right?) and that is missing from _both_ the ubuntu 10.10 sys=
+tem
+_and_ the tarball, is *stage2_eltorito*.=20
+
+> Try http://grub.enbug.org/Manual
+
+Never heard of this site..=20
+
+Anybody?
+
+Thanks,
+
+cj
+
+
 
