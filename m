@@ -1,55 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Pi4lP-0003lW-AK
-	for mharc-grub-devel@gnu.org; Wed, 26 Jan 2011 07:46:19 -0500
-Received: from [140.186.70.92] (port=57660 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Pi4lM-0003l5-0Q
-	for grub-devel@gnu.org; Wed, 26 Jan 2011 07:46:18 -0500
+	id 1PiBLS-0006b6-IM
+	for mharc-grub-devel@gnu.org; Wed, 26 Jan 2011 14:47:58 -0500
+Received: from [140.186.70.92] (port=35130 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Pi2UN-0002KQ-F3
+	for grub-devel@gnu.org; Wed, 26 Jan 2011 05:20:36 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Pi4lG-0001Sd-VJ
-	for grub-devel@gnu.org; Wed, 26 Jan 2011 07:46:15 -0500
-Received: from mail-bw0-f41.google.com ([209.85.214.41]:40016)
+	(envelope-from <kurtz.alex@googlemail.com>) id 1Pi2UM-00073q-2u
+	for grub-devel@gnu.org; Wed, 26 Jan 2011 05:20:35 -0500
+Received: from mail-ww0-f49.google.com ([74.125.82.49]:36009)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Pi4lG-0001Rs-J3
-	for grub-devel@gnu.org; Wed, 26 Jan 2011 07:46:10 -0500
-Received: by bwz16 with SMTP id 16so1375545bwz.0
-	for <grub-devel@gnu.org>; Wed, 26 Jan 2011 04:46:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:message-id:date:from:user-agent:mime-version:to
-	:subject:references:in-reply-to:x-enigmail-version:content-type;
-	bh=o6UqL6fAwpeftDc7zgyV2i2Yn+UtPxUZyw3vDub2DtU=;
-	b=GSWaV60D1nfc+sTWPB75AcuV47xTQV1jP80C0C7i6HQfyCZQQ6MOMiMWmEhrk32fZO
-	rybomWOo+oZvQeCHObtG9lI0pgAFdSTiyAjXT8wEB5/DecuPiBqHFrSWkhdFNNP0dUTz
-	nf1yRA7pvXKCQogZkmfpB59h/g1jMYL/xwGkQ=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=BoP5kBGRBJfxtDlxDpgt6XDDSDvaiRotD8XJ1Kw6weO3TQkdIE4BiQOs2TtikPle6F
-	V1+rta/RauTwo08TG8jIh6NhSgtgP0vtbGPLrFssvS55XDDzU/1msEAlAQak9sRU8dJN
-	YGzqqX+Y+SQPiJBVQgutMLGIvWae/oRbPIzSQ=
-Received: by 10.204.117.10 with SMTP id o10mr342898bkq.10.1296045969289;
-	Wed, 26 Jan 2011 04:46:09 -0800 (PST)
-Received: from debian.x201.phnet (gprs27.swisscom-mobile.ch [193.247.250.27])
-	by mx.google.com with ESMTPS id
-	f20sm7452539bkf.16.2011.01.26.04.46.07
+	(envelope-from <kurtz.alex@googlemail.com>) id 1Pi2UL-00073i-Uo
+	for grub-devel@gnu.org; Wed, 26 Jan 2011 05:20:34 -0500
+Received: by wwb17 with SMTP id 17so792769wwb.30
+	for <grub-devel@gnu.org>; Wed, 26 Jan 2011 02:20:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=googlemail.com; s=gamma;
+	h=domainkey-signature:subject:from:to:cc:content-type:date:message-id
+	:mime-version:x-mailer;
+	bh=AbBJ3d9iF+biINJ2PxCg5E6GREPhKEmy7AWD9y7EtMw=;
+	b=ZKZNIXcuHxvaly1Nn1Qbq42fIWjROS4/ys0lnURphgwl1LwkIpPz6B6yNhE/dtqhyC
+	xuTdP+LsW1KJ4pceexhHfUlny5zV19k6HIOVo8A4JQq8COxt3fcY7vYcN93waUOlZCEI
+	w5jyYYzWjH544mi7i70RVKAwn4F7zfpbagP+4=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=googlemail.com; s=gamma;
+	h=subject:from:to:cc:content-type:date:message-id:mime-version
+	:x-mailer;
+	b=FEoojn7JA972XnWNO2qcFK3E3Tlxuwn/N3yXn88Grk9IznW89+5MXsZINXO8NWx12M
+	gIMJmUI2Kbj63pVTHIiS71E1+d8uAbN3MZWdy+XGFlHZcMAacNkZP/ou5z8QiLT2JDSt
+	8OG7eHvaMJyrmXuCucY3xpA8S0CakfMtHPHzA=
+Received: by 10.227.11.143 with SMTP id t15mr2380831wbt.27.1296037230694;
+	Wed, 26 Jan 2011 02:20:30 -0800 (PST)
+Received: from [138.246.45.26] (0013021f490d.dfn.mwn.de [138.246.45.26])
+	by mx.google.com with ESMTPS id b19sm4069865wbd.13.2011.01.26.02.20.27
 	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Wed, 26 Jan 2011 04:46:08 -0800 (PST)
-Message-ID: <4D40174C.1070100@gmail.com>
-Date: Wed, 26 Jan 2011 13:45:00 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.1.16) Gecko/20101226 Icedove/3.0.11
-MIME-Version: 1.0
+	Wed, 26 Jan 2011 02:20:28 -0800 (PST)
+From: Alexander Kurtz <kurtz.alex@googlemail.com>
 To: grub-devel@gnu.org
-References: <AANLkTimVNo5GNY8m6b6cAFtSAt0HVithfy2tPOWQB+2P@mail.gmail.com>	<4D3DB112.2000008@gmail.com>	<AANLkTim=PT0CxvxjLXqa6BJa+SQcUp3_kFGnweBvrtiW@mail.gmail.com>	<4D3DC48F.20906@gmail.com>	<AANLkTim9Gv9pE27oqp0XExU9wG09Z=waJ3UqvEmLrwE+@mail.gmail.com>	<AANLkTinbYuH4UapeAH0LsoxS12oaEL125DGb+zB4E1Fr@mail.gmail.com>	<AANLkTi=Zpiqom5sB+1ZeoKT5Vt3xpAPdbtBv9aCCE0Ca@mail.gmail.com>	<4D3EC007.3060500@gmail.com>	<AANLkTi=SSPFtk+GuOkhzfRvbiNA0LpxFwFwqEBrH8NJe@mail.gmail.com>
-	<AANLkTinftCvdmueJeWauBt6NQwdMjpPRcR8rygrfRSa8@mail.gmail.com>
-In-Reply-To: <AANLkTinftCvdmueJeWauBt6NQwdMjpPRcR8rygrfRSa8@mail.gmail.com>
-X-Enigmail-Version: 1.0.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
+Content-Type: multipart/signed; micalg="pgp-sha1";
 	protocol="application/pgp-signature";
-	boundary="------------enigC1BF6581DBB4E59F6F02B548"
+	boundary="=-1RhcIPK2pbM2x739pr+P"
+Date: Wed, 26 Jan 2011 11:20:26 +0100
+Message-ID: <1296037226.2310.2.camel@alexander>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.30.3 
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: GRUB_THEME
+X-Mailman-Approved-At: Wed, 26 Jan 2011 14:47:56 -0500
+Cc: 611123@bugs.debian.org, Colin Watson <cjwatson@debian.org>
+Subject: GRUB doesn't allow background images with upper case file extensions
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -62,138 +58,91 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 26 Jan 2011 12:46:18 -0000
+X-List-Received-Date: Wed, 26 Jan 2011 10:20:36 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigC1BF6581DBB4E59F6F02B548
-Content-Type: text/plain; charset=UTF-8
+
+--=-1RhcIPK2pbM2x739pr+P
+Content-Type: multipart/mixed; boundary="=-9Ps2gz4RefvNT2rKd4na"
+
+
+--=-9Ps2gz4RefvNT2rKd4na
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On 01/26/2011 01:34 PM, Alberich de megres wrote:
-> Anyone can help me?
->
-> I still couldn't get nothing more than a black screen usin the full pro=
-to theme.
-> Also i tried i file with only 3 lines (those for the title and ots
-> color) but nothing.
->  =20
-> What am i doing wrong?
->
->  =20
-There may be trouble with autodetected video mode. Try explicitly
-setting GRUB_GFXPAYLOAD. Also if you attach grub.cfg (rather than
-vaguely describe it) it could be helpful
-> Thanks!
->
-> On Tuesday, January 25, 2011, Alberich de megres <alberich2k5@gmail.com=
-> wrote:
->  =20
->> I'm not sure it worked.
->> I only can see a black screen.
->>
->> To test gfxmenu, can i use a dummy theme.txt like:
->>
->> title-text: "Boot Menu"
->> title-font: "Helvetica Regular 18"
->> title-color: "40, 40, 40"
->>
->> With only this lines, should I be able to see at least the title on th=
-e screen?
->>
->> How could i debug grub to see if there are any error while loading the=
- theme?
->> (i'm using qemu to test it)
->>
->> Thanks!
->>
->>
->> 2011/1/25 Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.co=
-m>:
->>    =20
->>> On 01/25/2011 01:10 PM, Alberich de megres wrote:
->>>      =20
->>>> Using gfxterm, is now booting with a 800x600 resolution.
->>>>
->>>> But i still could not change menu layout using a theme file:
->>>> http://www.gnu.org/software/grub/manual/html_node/Theme-file-format.=
-html
->>>>
->>>> I put GRUB_THEME=3D/path/to/theme.txt on etc/default/grub file, did
->>>> grub-mkconfig but nothing happens, not even  a single line is added =
-to
->>>> grub.cfg file referencing the theme.txt file.
->>>>
->>>>
->>>>        =20
->>> Usually means that you have 2 GRUBs in your system: in /usr and
->>> /usr/local and the one you launch is in /usr/local which uses
->>> /usr/local/etc/default/grub
->>>      =20
->>>> Also i tried manually add set theme=3D/path/to/theme.txt and set
->>>> menuviewer=3Dgfxmenu + insmod gfxmenu, but it didn't worked.
->>>>
->>>>
->>>>        =20
->>> menuviewer variable isn't used anymore. Be sure to use path the way h=
-ow
->>> GRUB sees it. Also check that all theme components are present. If ev=
-en
->>> a single file is missing, the theme won't be loaded.
->>>      =20
->>>> I'm using grub 1.99 rc1 (and also the bzr version).
->>>>
->>>> any suggestion?
->>>> thanks!!!
->>>>
->>>> _______________________________________________
->>>> Grub-devel mailing list
->>>> Grub-devel@gnu.org
->>>> http://lists.gnu.org/mailman/listinfo/grub-devel
->>>>
->>>>
->>>>        =20
->>>
->>> --
->>> Regards
->>> Vladimir '=CF=86-coder/phcoder' Serbinenko
->>>
->>>
->>>
->>> _______________________________________________
->>> Grub-devel mailing list
->>> Grub-devel@gnu.org
->>> http://lists.gnu.org/mailman/listinfo/grub-devel
->>>
->>>
->>>      =20
->>    =20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
->  =20
+Dear GRUB developers,
+
+when I try to use background images with upper case file extensions
+(e.g. `foo.JPEG') it doesn't work. If I try to debug this manually from
+the grub shell, I get this:
+
+	grub> background_image /grub/comet.JPEG
+	error: unsupported bitmap format
+	grub>
+
+This is unfortunate since most digital cameras produce images with upper
+case file extensions. FAT filesystems and Windows in general might be
+other sources of files with upper case file extensions.
+
+I can confirm that the attached patch fixes the problem for me. If you
+have no objections, please include it in the next version.
+
+Best regards
+
+Alexander Kurtz
+
+PS: I first reported this to the Debian BTS, see
+http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=3D611123=20
+
+--=-9Ps2gz4RefvNT2rKd4na
+Content-Disposition: attachment; filename="ignore-case-of-file-extensions.patch"
+Content-Type: text/x-patch; name="ignore-case-of-file-extensions.patch"; charset="UTF-8"
+Content-Transfer-Encoding: base64
+
+ZGlmZiAtTmF1ciBncnViMi0xLjk5fnJjMS5vcmlnL2RlYmlhbi9jaGFuZ2Vsb2cgZ3J1YjItMS45
+OX5yYzEvZGViaWFuL2NoYW5nZWxvZw0KLS0tIGdydWIyLTEuOTl+cmMxLm9yaWcvZGViaWFuL2No
+YW5nZWxvZwkyMDExLTAxLTI2IDEwOjQxOjMxLjAwMDAwMDAwMCArMDEwMA0KKysrIGdydWIyLTEu
+OTl+cmMxL2RlYmlhbi9jaGFuZ2Vsb2cJMjAxMS0wMS0yNiAxMDo0NzowNi44OTU1MzgyODUgKzAx
+MDANCkBAIC0xLDMgKzEsMTAgQEANCitncnViMiAoMS45OX5yYzEtMS4xKSBleHBlcmltZW50YWw7
+IHVyZ2VuY3k9bG93DQorDQorICAqIE5vbi1tYWludGFpbmVyIHVwbG9hZA0KKyAgKiBJZ25vcmUg
+Y2FzZSBvZiBmaWxlIGV4dGVuc2lvbnMgb2YgYmFja2dyb3VuZCBpbWFnZXMgKGNsb3NlczogIzYx
+MTEyMykuDQorICANCisgLS0gQWxleGFuZGVyIEt1cnR6IDxrdXJ0ei5hbGV4QGdvb2dsZW1haWwu
+Y29tPiAgVHVlLCAyNSBKYW4gMjAxMSAyMDowMDo1NCArMDEwMA0KKw0KIGdydWIyICgxLjk5fnJj
+MS0xKSBleHBlcmltZW50YWw7IHVyZ2VuY3k9bG93DQogDQogICBbIENvbGluIFdhdHNvbiBdDQpk
+aWZmIC1OYXVyIGdydWIyLTEuOTl+cmMxLm9yaWcvZ3J1Yi1jb3JlL3ZpZGVvL2JpdG1hcC5jIGdy
+dWIyLTEuOTl+cmMxL2dydWItY29yZS92aWRlby9iaXRtYXAuYw0KLS0tIGdydWIyLTEuOTl+cmMx
+Lm9yaWcvZ3J1Yi1jb3JlL3ZpZGVvL2JpdG1hcC5jCTIwMTAtMTItMDEgMTU6NDU6NDMuMDAwMDAw
+MDAwICswMTAwDQorKysgZ3J1YjItMS45OX5yYzEvZ3J1Yi1jb3JlL3ZpZGVvL2JpdG1hcC5jCTIw
+MTEtMDEtMjYgMTA6NDU6MTEuMzk2NTQwMjIxICswMTAwDQpAQCAtMTc3LDcgKzE3Nyw3IEBADQog
+DQogICBwb3MgLT0gZXh0X2xlbjsNCiANCi0gIHJldHVybiBncnViX3N0cmNtcCAoZmlsZW5hbWUg
+KyBwb3MsIGV4dCkgPT0gMDsNCisgIHJldHVybiBncnViX3N0cmNhc2VjbXAgKGZpbGVuYW1lICsg
+cG9zLCBleHQpID09IDA7DQogfQ0KIA0KIC8qIExvYWRzIGJpdG1hcCB1c2luZyByZWdpc3RlcmVk
+IGJpdG1hcCByZWFkZXJzLiAgKi8NCg==
 
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+--=-9Ps2gz4RefvNT2rKd4na--
 
-
-
---------------enigC1BF6581DBB4E59F6F02B548
+--=-1RhcIPK2pbM2x739pr+P
 Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+Content-Description: This is a digitally signed message part
 
 -----BEGIN PGP SIGNATURE-----
 Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-iF4EAREKAAYFAk1AF1IACgkQNak7dOguQglsDgD/Q9qsxuvSNjYkVADz6h9TmcCO
-Ey9Q3RirFpV8vHEYYUwA/3+LEF1Wm7MTK95UDHDoEklrxtOSM3kPwZXL3cuOrj+G
-=NOnD
+iQIcBAABAgAGBQJNP/VqAAoJECmUnEL6df6RPO4P/AkogsmOqUthPE3Rg/spy6Nd
+LS4nU0pbcS5z2oDj1cOqMxiJKrXv31EsMky6wsGsN9GiCcByjazFmDr7ZxaV1pZp
+wrR2RLYUlPcLT32EqnxkKnbdmDhxGpTWTgpsfynV9NYGESbjnp8Ri+hsXxamkI5D
+1AxQZ1WwAXRTRS7KkgJ7BaG/rLOyCrOOiWphf2p/pXSIpmSLqSaBUEWuAU6wggpf
+qo6WVcwBtilfzSws1uVIhvjQqKyhYbSfuJty9O7HWqr8JNTqbUTvtnb/f7hbeW3c
+A79DyFnPzCeZYYxjju1HvzV718DveAJ63fu9J06r0QEbaRAtqHQ/kahdEJi+I3qe
+nw4Ycbn/SEaF3d63DzLQgLlYzOwrHP9+rfOnDYTXLal5SPqbQEZHLapvYqbox6dS
+uFfHANzEI1++FyVDV9yv+AQb3II2vENIlJnZMrlDZLRAUD8IHP8hOfSovSZehUr2
+A4qSTqB0OR8pHFNLa8eueE3c+ebMEzWo1m3cHxdj9W6TG1hxN+5UmY21HbIAKwPX
+GMFGgNDhs6MT3uhgafdlOhFvb5PJnp2ROf2r6/24avqnTaf/l1wZvn5XRe4oHbMo
+FRRLIDamaQsVdFjN5hWpjCiOeM3mgvlAWJ03EUNlw5JKvoyUlUb4ZqmixCBWDUQL
+Y0uqSkHHRtLH2ByGTh47
+=iLWU
 -----END PGP SIGNATURE-----
 
---------------enigC1BF6581DBB4E59F6F02B548--
+--=-1RhcIPK2pbM2x739pr+P--
+
 
