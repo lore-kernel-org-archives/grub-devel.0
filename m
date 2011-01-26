@@ -1,52 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1PhrIk-0004Lu-Dj
-	for mharc-grub-devel@gnu.org; Tue, 25 Jan 2011 17:23:50 -0500
-Received: from [140.186.70.92] (port=47987 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1PhrIf-0004GU-Sy
-	for grub-devel@gnu.org; Tue, 25 Jan 2011 17:23:49 -0500
+	id 1PhxTB-0006tJ-1j
+	for mharc-grub-devel@gnu.org; Tue, 25 Jan 2011 23:59:01 -0500
+Received: from [140.186.70.92] (port=50897 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1PhxT8-0006t2-KQ
+	for grub-devel@gnu.org; Tue, 25 Jan 2011 23:58:59 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <alberich2k5@gmail.com>) id 1PhrId-0000M5-Mg
-	for grub-devel@gnu.org; Tue, 25 Jan 2011 17:23:45 -0500
-Received: from mail-iy0-f169.google.com ([209.85.210.169]:44113)
+	(envelope-from <cjns1989@gmail.com>) id 1PhxT7-0006x4-FU
+	for grub-devel@gnu.org; Tue, 25 Jan 2011 23:58:58 -0500
+Received: from mta2.srv.hcvlny.cv.net ([167.206.4.197]:64187)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <alberich2k5@gmail.com>) id 1PhrId-0000Lj-JQ
-	for grub-devel@gnu.org; Tue, 25 Jan 2011 17:23:43 -0500
-Received: by iyj17 with SMTP id 17so6732368iyj.0
-	for <grub-devel@gnu.org>; Tue, 25 Jan 2011 14:23:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:in-reply-to:references:date
-	:message-id:subject:from:to:content-type:content-transfer-encoding;
-	bh=5hVu3cToQOJsdiHgQO+aXDop5bg6jzg4AuPPupWTolI=;
-	b=pAIPcLOPs4JFL9MEaZmMYR3Dc+Fi16XBhIgy7dOMY5SGFOGCrGkDzRfHt9R1nfx6Pn
-	L+E7ivFZzo6LKKVQxQyhUmWgw6CM0Yl7TrXG26s2WWxa5Zp8amc+hVZ9zvfeEzu3YFBp
-	6r0d5UiFZJaIeOzKa1pllegsR6tzqoZkssu20=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	b=bjK2H5h7PB7eaMxYWYAlHwM52AhwPgAq2rB4VNyWY4utu1xtctwCCloGVDEs221HEd
-	+1qhoxAgDvOYo/NV7g0n4HNdCnC6RsjPX/yY0jHJ+0P4oI1kcy9n7VbqIDObqC4iHU0j
-	AAscIxG+EcK3XelcnXxRzMVWxXm+lpkbd7Wh4=
-MIME-Version: 1.0
-Received: by 10.231.173.67 with SMTP id o3mr7365634ibz.29.1295994222344; Tue,
-	25 Jan 2011 14:23:42 -0800 (PST)
-Received: by 10.231.35.129 with HTTP; Tue, 25 Jan 2011 14:23:42 -0800 (PST)
-In-Reply-To: <4D3EC007.3060500@gmail.com>
-References: <AANLkTimVNo5GNY8m6b6cAFtSAt0HVithfy2tPOWQB+2P@mail.gmail.com>
-	<4D3DB112.2000008@gmail.com>
-	<AANLkTim=PT0CxvxjLXqa6BJa+SQcUp3_kFGnweBvrtiW@mail.gmail.com>
-	<4D3DC48F.20906@gmail.com>
-	<AANLkTim9Gv9pE27oqp0XExU9wG09Z=waJ3UqvEmLrwE+@mail.gmail.com>
-	<AANLkTinbYuH4UapeAH0LsoxS12oaEL125DGb+zB4E1Fr@mail.gmail.com>
-	<AANLkTi=Zpiqom5sB+1ZeoKT5Vt3xpAPdbtBv9aCCE0Ca@mail.gmail.com>
-	<4D3EC007.3060500@gmail.com>
-Date: Tue, 25 Jan 2011 23:23:42 +0100
-Message-ID: <AANLkTi=SSPFtk+GuOkhzfRvbiNA0LpxFwFwqEBrH8NJe@mail.gmail.com>
-From: Alberich de megres <alberich2k5@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-Subject: Re: GRUB_THEME
+	(envelope-from <cjns1989@gmail.com>) id 1PhxT7-0006wz-DS
+	for grub-devel@gnu.org; Tue, 25 Jan 2011 23:58:57 -0500
+Received: from pavo.local (ool-45702956.dyn.optonline.net [69.112.41.86])
+	by mta2.srv.hcvlny.cv.net
+	(Sun Java System Messaging Server 6.2-8.04 (built Feb 28 2007))
+	with ESMTP id <0LFM00K7M5U745C0@mta2.srv.hcvlny.cv.net> for
+	grub-devel@gnu.org; Tue, 25 Jan 2011 23:58:55 -0500 (EST)
+Received: from gavron by pavo.local with local (Exim 4.69)
+	(envelope-from <cjns1989@gmail.com>)
+	id 1PhxT5-0007Go-CO	for grub-devel@gnu.org;
+	Tue, 25 Jan 2011 23:58:55 -0500
+Date: Tue, 25 Jan 2011 23:58:55 -0500
+From: Chris Jones <cjns1989@gmail.com>
+In-reply-to: <4D3E4604.9050204@gmail.com>
+To: grub-devel@gnu.org
+Mail-followup-to: grub-devel@gnu.org
+Message-id: <20110126045855.GA4370@pavo.local>
+MIME-version: 1.0
+Content-type: text/plain; charset=utf-8
+Content-transfer-encoding: QUOTED-PRINTABLE
+Content-disposition: inline
+References: <20110125021041.GA4161@pavo.local> <4D3E33EC.5080100@gmail.com>
+	<20110125030906.GC4161@pavo.local> <4D3E4604.9050204@gmail.com>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by eggs.gnu.org: Solaris 10 (beta)
+Subject: Re: Documentation bug?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,73 +47,79 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 25 Jan 2011 22:23:49 -0000
+X-List-Received-Date: Wed, 26 Jan 2011 04:58:59 -0000
 
-I'm not sure it worked.
-I only can see a black screen.
+On Mon, Jan 24, 2011 at 10:39:48PM EST, Bruce Dubbs wrote:
+> Chris Jones wrote:
 
-To test gfxmenu, can i use a dummy theme.txt like:
+[..]
 
-title-text: "Boot Menu"
-title-font: "Helvetica Regular 18"
-title-color: "40, 40, 40"
-
-With only this lines, should I be able to see at least the title on the scr=
-een?
-
-How could i debug grub to see if there are any error while loading the them=
-e?
-(i'm using qemu to test it)
-
-Thanks!
-
-
-2011/1/25 Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com>:
-> On 01/25/2011 01:10 PM, Alberich de megres wrote:
->> Using gfxterm, is now booting with a 800x600 resolution.
->>
->> But i still could not change menu layout using a theme file:
->> http://www.gnu.org/software/grub/manual/html_node/Theme-file-format.html
->>
->> I put GRUB_THEME=3D/path/to/theme.txt on etc/default/grub file, did
->> grub-mkconfig but nothing happens, not even =C2=A0a single line is added=
- to
->> grub.cfg file referencing the theme.txt file.
->>
->>
-> Usually means that you have 2 GRUBs in your system: in /usr and
-> /usr/local and the one you launch is in /usr/local which uses
-> /usr/local/etc/default/grub
->> Also i tried manually add set theme=3D/path/to/theme.txt and set
->> menuviewer=3Dgfxmenu + insmod gfxmenu, but it didn't worked.
->>
->>
-> menuviewer variable isn't used anymore. Be sure to use path the way how
-> GRUB sees it. Also check that all theme components are present. If even
-> a single file is missing, the theme won't be loaded.
->> I'm using grub 1.99 rc1 (and also the bzr version).
->>
->> any suggestion?
->> thanks!!!
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> http://lists.gnu.org/mailman/listinfo/grub-devel
->>
->>
+> You referred to grub.cfg and stage2*.  AFAIK those are GRUB Legacy =
+and
+> not GRUB 2.
 >
+> There does indeed seem to be a problem with the GRUB 2 documentatio=
+n.
+> Most of the files in /usr/lib/grub/i386-pc/ are of type .mod and .i=
+mg.
+> I think the file you want is cdboot.img, but I'm not sure how to us=
+e
+> it.
 >
-> --
-> Regards
-> Vladimir '=CF=86-coder/phcoder' Serbinenko
+>>> Try http://grub.enbug.org/Manual
+>>
+>> Never heard of this site..=20
 >
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
->
+> That's the GRUB Wiki.
+
+Thanks Bruce, and apologies for being a bit tetchy about this.
+
+I was sort of thinking to myself that the doc on gnu.org was a mix of
+old grub 0.9x and the new 1.9x.. and I should have said so in the fir=
+st
+place.
+
+What made the whole thing even more frustrating is that my grub setup=
+ is
+on a different partition than my email.. and I found out that since i=
+t
+is ext4, I'm not even able to mount that partition from my debian len=
+ny
+system where my mail lives.. hence the wrong file name.. =E2=80=98men=
+u.cfg=E2=80=99 is
+neither grub1 not grub2.. it never existed in the first place.
+
+This said, I really believe having the wrong doc on the gnu.org web s=
+ite
+is an accident waiting to happen..=20
+
+I have very briefly checked the manual at http://grub.enbug.org/Manua=
+l=C2=B9
+and there does not seem to be a description of a similar procedure to
+what I saw section 3.2 of the =E2=80=98other=E2=80=99 manual.=20
+
+I am pretty sure I would be able to fix just about any problem I migh=
+t
+run into when rearranging my system.. but I was hoping that having
+a ready-to-go solution in the form of a CD/DVD with a copy of my hard
+disk's grub environment might save me the headaches..=20
+
+I'm not even sure now that what I had in mind is at all feasible with
+grub2, save using a floppy, which would mean purchasing an external
+drive.. I guess they still make them.
+
+Anyway, unless you can point me to an equivalent of that section 3.2 =
+of
+the other manual that would work with the grub I'm currently running =
+--
+I believe it is version 1.99 -- I'll take another look at ubuntu's li=
+ve
+CD creation procedure.. It uses isolinux naturally, but I have vague
+memories that it also lets you do some things using grub instead..=
+=20
+
+But first I need to read the =E2=80=98new=E2=80=99 manual.
+
+cj
+
 
