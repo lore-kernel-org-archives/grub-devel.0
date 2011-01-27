@@ -1,40 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1PiIv3-0001mu-Hh
-	for mharc-grub-devel@gnu.org; Wed, 26 Jan 2011 22:53:13 -0500
-Received: from [140.186.70.92] (port=44752 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1PiIuv-0001mW-QW
-	for grub-devel@gnu.org; Wed, 26 Jan 2011 22:53:11 -0500
+	id 1Pikbt-0004c1-0G
+	for mharc-grub-devel@gnu.org; Fri, 28 Jan 2011 04:27:17 -0500
+Received: from [140.186.70.92] (port=60341 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Pikbo-0004Zr-7I
+	for grub-devel@gnu.org; Fri, 28 Jan 2011 04:27:13 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <cjns1989@gmail.com>) id 1PiIut-0006Ar-Ol
-	for grub-devel@gnu.org; Wed, 26 Jan 2011 22:53:04 -0500
-Received: from mta3.srv.hcvlny.cv.net ([167.206.4.198]:41486)
+	(envelope-from <gcbgd-grub-devel@m.gmane.org>) id 1Pikbm-0006JN-VP
+	for grub-devel@gnu.org; Fri, 28 Jan 2011 04:27:12 -0500
+Received: from lo.gmane.org ([80.91.229.12]:38671)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cjns1989@gmail.com>) id 1PiIut-0006Ae-LO
-	for grub-devel@gnu.org; Wed, 26 Jan 2011 22:53:03 -0500
-Received: from pavo.local (ool-45702956.dyn.optonline.net [69.112.41.86])
-	by mta3.srv.hcvlny.cv.net
-	(Sun Java System Messaging Server 6.2-8.04 (built Feb 28 2007))
-	with ESMTP id <0LFN00DUSXGED0A0@mta3.srv.hcvlny.cv.net> for
-	grub-devel@gnu.org; Wed, 26 Jan 2011 22:53:02 -0500 (EST)
-Received: from gavron by pavo.local with local (Exim 4.69)
-	(envelope-from <cjns1989@gmail.com>)
-	id 1PiIus-0001ql-CW	for grub-devel@gnu.org;
-	Wed, 26 Jan 2011 22:53:02 -0500
-Date: Wed, 26 Jan 2011 22:53:02 -0500
-From: Chris Jones <cjns1989@gmail.com>
-In-reply-to: <AANLkTinYU4cmpgSYkuX337d4BuT4z76n5bMK4DEi4Ywn@mail.gmail.com>
+	(envelope-from <gcbgd-grub-devel@m.gmane.org>) id 1Pikbm-0006Ij-Py
+	for grub-devel@gnu.org; Fri, 28 Jan 2011 04:27:10 -0500
+Received: from list by lo.gmane.org with local (Exim 4.69)
+	(envelope-from <gcbgd-grub-devel@m.gmane.org>) id 1Pib7W-0004FV-Si
+	for grub-devel@gnu.org; Fri, 28 Jan 2011 00:19:18 +0100
+Received: from adsl-69-234-176-245.dsl.irvnca.pacbell.net ([69.234.176.245])
+	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
+	id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Fri, 28 Jan 2011 00:19:18 +0100
+Received: from w41ter by adsl-69-234-176-245.dsl.irvnca.pacbell.net with local
+	(Gmexim 0.1 (Debian)) id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Fri, 28 Jan 2011 00:19:18 +0100
+X-Injected-Via-Gmane: http://gmane.org/
 To: grub-devel@gnu.org
-Mail-followup-to: grub-devel@gnu.org
-Message-id: <20110127035302.GA5474@pavo.local>
-MIME-version: 1.0
-Content-type: text/plain; charset=utf-8
-Content-transfer-encoding: QUOTED-PRINTABLE
-Content-disposition: inline
-References: <20110125021041.GA4161@pavo.local>
-	<AANLkTinYU4cmpgSYkuX337d4BuT4z76n5bMK4DEi4Ywn@mail.gmail.com>
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by eggs.gnu.org: Solaris 10 (beta)
-Subject: Re: Documentation bug?
+From: walt <w41ter@gmail.com>
+Date: Thu, 27 Jan 2011 15:19:06 -0800
+Message-ID: <ihsuhb$r0c$1@dough.gmane.org>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Complaints-To: usenet@dough.gmane.org
+X-Gmane-NNTP-Posting-Host: adsl-69-234-176-245.dsl.irvnca.pacbell.net
+User-Agent: Mozilla/5.0 (X11; Linux i686;
+	rv:2.0b10pre) Gecko/20110121 Thunderbird/3.3a2
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-Received-From: 80.91.229.12
+Subject: 'search' is ignoring the -n flag
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,41 +48,17 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 27 Jan 2011 03:53:12 -0000
+X-List-Received-Date: Fri, 28 Jan 2011 09:27:13 -0000
 
-On Wed, Jan 26, 2011 at 12:46:57AM EST, KESHAV P.R. wrote:
+Hi grub2 team.
 
-> You can take a look at grub-mkrescue shell script in utils dir to f=
-ind
-> out how to create a bootable grub2 cd.
+I'm having good results with the latest from the grub2 bzr repo, except
+that "search -n -l foo" always probes the floppy just before it returns
+with the correct device name.
 
-Yes, it was as simple as:
+I've also tried using --no-floppy instead of -n but grub still probes the
+floppy drive anyway.
 
-| $ mkdir /tmp/iso
-| $ grub-mkrescue -o grub.iso /boot/grub
-| $ growisofs.... etc.
-
-I booted from the DVD but only got a =E2=80=98grub > =E2=80=99 and it=
- took me a good bit
-of googling to figure out that I needed issue the following command t=
-o
-make the grub menu appear:
-
-| grub > configfile /boot.cfg
-
-Of course, my setup is very basic, with a flat multi-boot menu, but a=
-ll
-the same, I feel that both the procedure to create the boot disk and =
-how
-to use it when recovering really need to be documented in the new
-manual: In the event of a mishap, I can just slip in my custom grub
-rescue disk instead of having to hunt for an install or live CD/DVD a=
-nd
-waste time fumbling for the correct grub command syntax to get the
-machine to boot.. Priceless!
-
-Thanks,
-
-cj
+Is anyone else seeing the same?
 
 
