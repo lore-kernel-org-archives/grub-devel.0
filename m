@@ -1,47 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1PipPu-0003GD-Q0
-	for mharc-grub-devel@gnu.org; Fri, 28 Jan 2011 09:35:14 -0500
-Received: from [140.186.70.92] (port=52170 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1PipPr-0003Fw-UE
-	for grub-devel@gnu.org; Fri, 28 Jan 2011 09:35:13 -0500
+	id 1PiqKJ-00017s-5F
+	for mharc-grub-devel@gnu.org; Fri, 28 Jan 2011 10:33:31 -0500
+Received: from [140.186.70.92] (port=45787 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1PiqKF-00015X-9F
+	for grub-devel@gnu.org; Fri, 28 Jan 2011 10:33:28 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jeff.chua.linux@gmail.com>) id 1PipPq-0000QW-Ue
-	for grub-devel@gnu.org; Fri, 28 Jan 2011 09:35:11 -0500
-Received: from mail-fx0-f41.google.com ([209.85.161.41]:44537)
+	(envelope-from <hansbkk@gmail.com>) id 1PiqKE-0004oc-6f
+	for grub-devel@gnu.org; Fri, 28 Jan 2011 10:33:27 -0500
+Received: from mail-ew0-f41.google.com ([209.85.215.41]:55083)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jeff.chua.linux@gmail.com>) id 1PipPq-0000QF-Oy
-	for grub-devel@gnu.org; Fri, 28 Jan 2011 09:35:10 -0500
-Received: by fxm12 with SMTP id 12so4063110fxm.0
-	for <grub-devel@gnu.org>; Fri, 28 Jan 2011 06:35:09 -0800 (PST)
+	(envelope-from <hansbkk@gmail.com>) id 1PiqKE-0004oC-2I
+	for grub-devel@gnu.org; Fri, 28 Jan 2011 10:33:26 -0500
+Received: by ewy27 with SMTP id 27so1484438ewy.0
+	for <grub-devel@gnu.org>; Fri, 28 Jan 2011 07:33:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:date:from:x-x-sender:to:subject:message-id
-	:mime-version:content-type;
-	bh=GHkJxHzkjhPHwLO0EeCpwt59SX6fo6mdupnQu34FyJ8=;
-	b=b3UOA+71Xwd33sc74XmNsTUgeqHMbmfyxDqpLcawJr+ALAFCHzccwy+eYVN5SNak9u
-	oDC6iGbR/TjVLZoTUWGPpMZANkfR15y7NwyN13bovZX7PU1jgOxDnAjwApIDwhwlk4QM
-	jQf8lZRPbcwL1ME6wY2NWSWCwCOdJE758feg4=
+	h=domainkey-signature:mime-version:date:message-id:subject:from:to
+	:content-type; bh=HoNA6brESBzWuMXQvHq76NNJXCncmu+rHkmemjXiR4A=;
+	b=RzIFoQ+/0k56QLBTD8GEy9UrtmCRK5o4v2BOW21+8dqx4v2mqK5DU+N07EuQNHtGvP
+	UFa2Jg1dSWbJAFBbH0NaR22cMwhRy10vVAkle8Tc8jktXQM4pV+ZzbO3LlKWyrVXsbJd
+	RyRZcfVEIkqL/Pa9RUZuBVOX9rlDu9hcVXSvo=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=date:from:x-x-sender:to:subject:message-id:mime-version
-	:content-type;
-	b=wdaNlgF6p2mcu4MaLhpv03b+eAJRF5BYS08MyuTLau/78SnayVUloIvGTgJbjHtyAc
-	ySMyCoPTBxSYm/PkJnQrnUrxfhZ8iQXKap4xYKum8CIBx7vsGNWZTlXKOU1xLzLq7Udx
-	ZKTIGzfIqz+GsscmU7mVkH36JCnMWUkFOkOCo=
-Received: by 10.223.79.1 with SMTP id n1mr1048442fak.36.1296225309125;
-	Fri, 28 Jan 2011 06:35:09 -0800 (PST)
-Received: from boston.corp.fedex.com (bb119-74-187-229.singnet.com.sg
-	[119.74.187.229])
-	by mx.google.com with ESMTPS id r24sm6444623fax.3.2011.01.28.06.35.06
-	(version=SSLv3 cipher=RC4-MD5); Fri, 28 Jan 2011 06:35:08 -0800 (PST)
-Date: Fri, 28 Jan 2011 22:35:04 +0800 (SGT)
-From: Jeff Chua <jeff.chua.linux@gmail.com>
-X-X-Sender: root@boston.corp.fedex.com
-To: Grub Devel <grub-devel@gnu.org>
-Message-ID: <Pine.LNX.4.64.1101282233550.2966@boston.corp.fedex.com>
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	b=ER6jHN7AeZtB/SO4ibglASC6w+uzUg1HtUFXlr2IHHHIuip7ssT4WJ6H4r5OVBB5B/
+	seeVuzAMJnVNXyDKiROtNbvQ9goOqxVkrHekuVyPfN4WfDvJrel2hiHvRfSDelc1uwJC
+	qAOjueRzYTrsqOrAltzZxrFW+zPNXpyt9zvRE=
 MIME-Version: 1.0
-Content-Type: TEXT/PLAIN; charset=US-ASCII; format=flowed
+Received: by 10.216.47.19 with SMTP id s19mr7908914web.56.1296228799681; Fri,
+	28 Jan 2011 07:33:19 -0800 (PST)
+Received: by 10.216.16.40 with HTTP; Fri, 28 Jan 2011 07:33:19 -0800 (PST)
+Date: Fri, 28 Jan 2011 22:33:19 +0700
+Message-ID: <AANLkTi=RiLJ7QPGd84zrx8RK_CzqpMJ44VOG=OwYOqR=@mail.gmail.com>
+From: hansbkk@gmail.com
+To: grub-devel@gnu.org
+Content-Type: text/plain; charset=ISO-8859-1
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 209.85.161.41
-Subject: grub2 vga problem with [revno: 3054]
+X-Received-From: 209.85.215.41
+Subject: Suggestion from a noob
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,118 +48,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 28 Jan 2011 14:35:13 -0000
+X-List-Received-Date: Fri, 28 Jan 2011 15:33:28 -0000
 
+Sorry if this has already been discussed here; I did search first.
 
-It seems after revno: 3504 is applied, booting linux with terminal_output 
-gfxterm and background_image caused the screen to hang. Reverting the 
-patch solves the problem.
+I've got some filers with a very large number of disks and partitions,
+and as you know the device numbers are pretty much random these days
+with modern kernels. GRUB adds to this issue, in that I've discovered
+it's hd# order is completely different from every other OS I'm using -
+beside the server production ones, I use various distros for
+maintenance tasks, mostly booting LiveCD from ISO copied to my
+dedicated GRUB2 partitions.
 
+Of course UUIDs are one answer to this - but not "the answer", as they
+aren't very human-friendly - I personally prefer labeling my
+partitions and using those. But what scheme to use for the labels? My
+answer - GRUB2's order, because it's relatively stable (BIOS order,
+right?) and operating-system independent. FYI I use g0102 for
+(hd0,msdos2) - the g's to remind me it's grub's ordering, I used to
+use sysresccd to set the standard, but have found that the v2 release
+has started randomizing the sd#'s as badly as say Ubuntu does.
 
-Thanks,
-Jeff
+So here's my suggestion - please allow users to actually SET the
+labels right from the grub CLI! Right now, I'm putting files into my
+partitions and using grub's search -f facility to identify its
+ordering, and then I have to boot up into an OS to set the labels,
+then back to grub to check I got it right.
 
-------------------------------------------------------------
-revno: 3054
-committer: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
-branch nick: grub
-timestamp: Tue 2011-01-11 00:02:01 +0100
-message:
-         Pass more appropriate video id to Linux.
+I realize the different filesystems have different label structures,
+but if you were able to handle say dos/ntfs plus the top four Linux
+filesystems that should cover 99% of the needs out there.
 
-         * grub-core/loader/i386/linux.c (grub_linux_setup_video): Use
-         grub_video_get_driver_id and variable gfxpayloadforcelfb to
-         fill have_vga.
-         (grub_linux_boot): Rely on grub_linux_setup_video to fill have_vga and
-         shift params->lfb_size.
-         * include/grub/i386/linux.h: Make an enume out of have_vga values.
-------------------------------------------------------------
+Just an idea, if it's a stupid one, please let me know why - and if
+you've got a better suggestion than the above kludge for figuring out
+which disk is which please fill me in! (for most of my servers all the
+disks have identical partitioning)
 
+Thanks in advance. . .
 
---- grub2/grub-core/loader/i386/linux.c	2011-01-11 08:59:20.000000000 +0800
-+++ grub2/grub-core/loader/i386/linux.c	2011-01-28 16:23:45.000000000 +0800
-@@ -310,6 +310,13 @@
-    struct grub_video_mode_info mode_info;
-    void *framebuffer;
-    grub_err_t err;
-+  grub_video_driver_id_t driver_id;
-+  char *gfxlfbvar = grub_env_get ("gfxpayloadforcelfb");
-+
-+  driver_id = grub_video_get_driver_id ();
-+
-+  if (driver_id == GRUB_VIDEO_DRIVER_NONE)
-+    return 1;
-
-    err = grub_video_get_info_and_fini (&mode_info, &framebuffer);
-
-@@ -336,12 +343,40 @@
-    params->reserved_mask_size = mode_info.reserved_mask_size;
-    params->reserved_field_pos = mode_info.reserved_field_pos;
-
-+  if (gfxlfbvar && (gfxlfbvar[0] == '1' || gfxlfbvar[0] == 'y'))
-+    params->have_vga = GRUB_VIDEO_LINUX_TYPE_SIMPLE;
-+  else
-+    {
-+      switch (driver_id)
-+	{
-+	case GRUB_VIDEO_DRIVER_VBE:
-+	  params->lfb_size >>= 16;
-+	  params->have_vga = GRUB_VIDEO_LINUX_TYPE_VESA;
-+	  break;
-+ 
-+	case GRUB_VIDEO_DRIVER_EFI_UGA:
-+	case GRUB_VIDEO_DRIVER_EFI_GOP:
-+	  params->have_vga = GRUB_VIDEO_LINUX_TYPE_EFIFB;
-+	  break;
-+
-+	  /* FIXME: check if better id is available.  */
-+	case GRUB_VIDEO_DRIVER_SM712:
-+	case GRUB_VIDEO_DRIVER_VGA:
-+	case GRUB_VIDEO_DRIVER_CIRRUS:
-+	case GRUB_VIDEO_DRIVER_BOCHS:
-+	  /* Make gcc happy. */
-+	case GRUB_VIDEO_DRIVER_SDL:
-+	case GRUB_VIDEO_DRIVER_NONE:
-+	  params->have_vga = GRUB_VIDEO_LINUX_TYPE_SIMPLE;
-+	  break;
-+	}
-+    }
-
-  #ifdef GRUB_MACHINE_PCBIOS
-    /* VESA packed modes may come with zeroed mask sizes, which need
-       to be set here according to DAC Palette width.  If we don't,
-       this results in Linux displaying a black screen.  */
--  if (mode_info.bpp <= 8)
-+  if (driver_id == GRUB_VIDEO_DRIVER_VBE && mode_info.bpp <= 8)
-      {
-        struct grub_vbe_info_block controller_info;
-        int status;
-@@ -454,15 +489,7 @@
-        grub_errno = GRUB_ERR_NONE;
-      }
-
--  if (! grub_linux_setup_video (params))
--    {
--      /* Use generic framebuffer unless VESA is known to be supported.  */
--      if (params->have_vga != GRUB_VIDEO_LINUX_TYPE_VESA)
--	params->have_vga = GRUB_VIDEO_LINUX_TYPE_SIMPLE;
--      else
--	params->lfb_size >>= 16;
--    }
--  else
-+  if (grub_linux_setup_video (params))
-      {
-  #if defined (GRUB_MACHINE_PCBIOS) || defined (GRUB_MACHINE_COREBOOT) || defined (GRUB_MACHINE_QEMU)
-        params->have_vga = GRUB_VIDEO_LINUX_TYPE_TEXT;
-@@ -768,10 +795,6 @@
-  		break;
-  	      }
-
--	    /* We can't detect VESA, but user is implicitly telling us that it
--	       is built-in because `vga=' parameter was used.  */
--	    params->have_vga = GRUB_VIDEO_LINUX_TYPE_VESA;
--
-  	    linux_mode = &grub_vesa_mode_table[vid_mode
-  					       - GRUB_VESA_MODE_TABLE_START];
-
+PS BTW booting from RAID arrays of course makes all this go away, but
+I ran into problems with booting-from-ISO with certain distros, so I'm
+sticking to regular partitions for now.
 
