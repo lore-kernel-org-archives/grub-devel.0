@@ -1,54 +1,30 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Pk57O-0005WX-KL
-	for mharc-grub-devel@gnu.org; Mon, 31 Jan 2011 20:33:18 -0500
-Received: from [140.186.70.92] (port=56107 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Pk56s-0006qL-Kx
-	for grub-devel@gnu.org; Mon, 31 Jan 2011 20:33:17 -0500
+	id 1Pk6OW-0003M3-Gw
+	for mharc-grub-devel@gnu.org; Mon, 31 Jan 2011 21:55:04 -0500
+Received: from [140.186.70.92] (port=37370 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Pk6OU-0003Ki-GZ
+	for grub-devel@gnu.org; Mon, 31 Jan 2011 21:55:03 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <psusi@cfl.rr.com>) id 1Pk55o-0004vt-QN
-	for grub-devel@gnu.org; Mon, 31 Jan 2011 20:32:45 -0500
-Received: from cdptpa-omtalb.mail.rr.com ([75.180.132.122]:58861)
+	(envelope-from <jeff@jefftickle.com>) id 1Pk6OT-0001yr-4O
+	for grub-devel@gnu.org; Mon, 31 Jan 2011 21:55:02 -0500
+Received: from mail-iy0-f169.google.com ([209.85.210.169]:53457)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <psusi@cfl.rr.com>) id 1Pk55o-0004vh-Kq
-	for grub-devel@gnu.org; Mon, 31 Jan 2011 20:31:40 -0500
-X-Authority-Analysis: v=1.1 cv=uESSSoDEku2quKX/oFXS2Smn5+55LTFcWFr5T5T8nFs=
-	c=1 sm=0 a=8nJEP1OIZ-IA:10 a=JmtI77n5PKyEllQSDapvNg==:17
-	a=x068RRA5hLr4gs-qZ2gA:9 a=dlKLZIppUK3IR95X4WIA:7
-	a=yXmJZO1CcSNtRb8h02tqB_gnbaQA:4 a=wPNLvfGTeEIA:10
-	a=JmtI77n5PKyEllQSDapvNg==:117
-X-Cloudmark-Score: 0
-X-Originating-IP: 184.91.189.177
-Received: from [184.91.189.177] ([184.91.189.177:37321] helo=[192.168.1.2])
-	by cdptpa-oedge01.mail.rr.com (envelope-from <psusi@cfl.rr.com>)
-	(ecelerity 2.2.3.46 r()) with ESMTP
-	id E8/8C-07087-A72674D4; Tue, 01 Feb 2011 01:31:39 +0000
-Message-ID: <4D47627A.1080509@cfl.rr.com>
-Date: Mon, 31 Jan 2011 20:31:38 -0500
-From: Phillip Susi <psusi@cfl.rr.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.2.13) Gecko/20101208 Thunderbird/3.1.7
+	(envelope-from <jeff@jefftickle.com>) id 1Pk6OS-0001yj-Qh
+	for grub-devel@gnu.org; Mon, 31 Jan 2011 21:55:01 -0500
+Received: by iyj17 with SMTP id 17so6599976iyj.0
+	for <grub-devel@gnu.org>; Mon, 31 Jan 2011 18:54:59 -0800 (PST)
+Received: by 10.42.176.202 with SMTP id bf10mr8811621icb.184.1296528899793;
+	Mon, 31 Jan 2011 18:54:59 -0800 (PST)
 MIME-Version: 1.0
-To: Lennart Sorensen <lsorense@csclub.uwaterloo.ca>
-References: <4CF55680.5010703@cfl.rr.com>
-	<20101201092508.7023f974@notabene.brown>
-	<4CF81A16.2010606@cfl.rr.com>
-	<20101203123615.6edce071@notabene.brown>
-	<4CF860EB.7010005@cfl.rr.com>
-	<20101209094354.4c6aaa93@notabene.brown>
-	<4D01328D.9050503@cfl.rr.com> <4D46E6D7.2000205@cfl.rr.com>
-	<20110131170349.GR343@caffeine.csclub.uwaterloo.ca>
-	<4D470BCF.20508@cfl.rr.com>
-	<20110131221252.GT343@caffeine.csclub.uwaterloo.ca>
-In-Reply-To: <20110131221252.GT343@caffeine.csclub.uwaterloo.ca>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 75.180.132.122
-Cc: Neil Brown <neilb@suse.de>,
-	The development of GNU GRUB <grub-devel@gnu.org>,
-	John Sheu <john.sheu@gmail.com>, linux-raid@vger.kernel.org
-Subject: Re: Software RAID and Fakeraid
+Received: by 10.42.225.4 with HTTP; Mon, 31 Jan 2011 18:54:39 -0800 (PST)
+From: Jeff Tickle <jeff@jefftickle.com>
+Date: Mon, 31 Jan 2011 21:54:39 -0500
+Message-ID: <AANLkTimNaKXsvOWW4t38Sk3np9uy-yh=KpXO7F16+VB=@mail.gmail.com>
+To: grub-devel@gnu.org
+Content-Type: multipart/alternative; boundary=90e6ba6e83e6836196049b2fa8f4
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+X-Received-From: 209.85.210.169
+Subject: Detecting GRUB stage1 and locating stage2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,27 +37,52 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 01 Feb 2011 01:33:17 -0000
+X-List-Received-Date: Tue, 01 Feb 2011 02:55:03 -0000
 
-On 01/31/2011 05:12 PM, Lennart Sorensen wrote:
-> Well one of them stores the raid info at the end of the device, so that
-> one offers no help for the bootloader at all.  I think the other stores
+--90e6ba6e83e6836196049b2fa8f4
+Content-Type: text/plain; charset=ISO-8859-1
 
-What do you mean help?
+Hello GRUB folks,
 
-> it at 4KB in to the device if my memory serves me right.  Not sure if
-> the first 4KB are left empty for other uses or not.
+While trying to figure out a recent failure in the Ubuntu installer on a
+buddy's computer, I found that it would be useful to have a utility that
+could look at the MBR of a specified block device, determine if it is
+looking at GRUBv1 or GRUBv2 or something else, and tell me where stage1
+thinks its stage2 is located, device and path.
 
-It is left empty afaik, which is the whole point of shifting it over to 4kb.
+Is there already a utility that does this?  I googled a good bit and found
+nothing.  If not, I'm not afraid of playing with a little C and looking at
+block devices.  Does anyone have a clue where I might start?
 
-> It seems to me the simplest thing to do is to simply state in
-> documentation that grub can not be installed on md raid if there is no
-> partition table in use.  This doesn't mean people can't do it for purely
-> data oriented drives, but for the drives with the boot laoder there
-> are limitations.
+I found the string '/boot/grub' looking at my own /dev/hda at address 0x41c,
+but I couldn't find anything that looked like a device such as (hd0,msdos0)
+or /dev/sda1 or anything like that.  If anyone here could point me in the
+right direction, I'd be glad to make this utility.
 
-Obviously doing nothing is the simplest thing one can do.  Instead I 
-would like to do something and end up with a better, more functional 
-system.  Hence my suggestion on WHAT to do and the existence of this 
-entire thread.
+-Jeff
+
+--90e6ba6e83e6836196049b2fa8f4
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+
+Hello GRUB folks,<br><br>While trying to figure out a recent failure in the=
+ Ubuntu installer on a buddy&#39;s computer, I found that it would be usefu=
+l to have a utility that could look at the MBR of a specified block device,=
+ determine if it is looking at GRUBv1 or GRUBv2 or something else, and tell=
+ me where stage1 thinks its stage2 is located, device and path.<br>
+
+<br>Is there already a utility that does this?=A0 I googled a good bit and =
+found nothing.=A0 If not, I&#39;m not afraid of playing with a little C and=
+ looking at block devices.=A0 Does anyone have a clue where I might start?<=
+br>
+
+<br>I found the string &#39;/boot/grub&#39; looking at my own /dev/hda at a=
+ddress 0x41c, but I couldn&#39;t find anything that looked like a device su=
+ch as (hd0,msdos0) or /dev/sda1 or anything like that.=A0 If anyone here co=
+uld point me in the right direction, I&#39;d be glad to make this utility.<=
+br>
+
+<br>-Jeff<br>
+
+--90e6ba6e83e6836196049b2fa8f4--
 
