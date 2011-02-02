@@ -1,44 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1PkQGf-0001r8-LV
-	for mharc-grub-devel@gnu.org; Tue, 01 Feb 2011 19:08:17 -0500
-Received: from [140.186.70.92] (port=44764 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1PkQGc-0001pD-U6
-	for grub-devel@gnu.org; Tue, 01 Feb 2011 19:08:15 -0500
+	id 1PkTJ1-0001K8-91
+	for mharc-grub-devel@gnu.org; Tue, 01 Feb 2011 22:22:55 -0500
+Received: from [140.186.70.92] (port=51366 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1PkTIy-0001IS-4U
+	for grub-devel@gnu.org; Tue, 01 Feb 2011 22:22:53 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <psusi@cfl.rr.com>) id 1PkQGc-0003FZ-1g
-	for grub-devel@gnu.org; Tue, 01 Feb 2011 19:08:14 -0500
-Received: from cdptpa-omtalb.mail.rr.com ([75.180.132.120]:50383)
+	(envelope-from <neilb@suse.de>) id 1PkTIw-0000DP-P6
+	for grub-devel@gnu.org; Tue, 01 Feb 2011 22:22:52 -0500
+Received: from cantor.suse.de ([195.135.220.2]:40800 helo=mx1.suse.de)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <psusi@cfl.rr.com>) id 1PkQGb-0003Ev-Ui
-	for grub-devel@gnu.org; Tue, 01 Feb 2011 19:08:13 -0500
-X-Authority-Analysis: v=1.1 cv=Inhw+Jdt7z1D3BivGPfn2aw54OvUEJw5lAn/booRZkE=
-	c=1 sm=0 a=8nJEP1OIZ-IA:10 a=JmtI77n5PKyEllQSDapvNg==:17
-	a=IT83E34QncTnjVipmPEA:9 a=O3qCDCEBjKGNiDF9Z0w1i6uWLHIA:4
-	a=wPNLvfGTeEIA:10 a=_EiSqAhmdLAJ88Km:21 a=3ZB4kiSL5Wcuzknk:21
-	a=JmtI77n5PKyEllQSDapvNg==:117
-X-Cloudmark-Score: 0
-X-Originating-IP: 184.91.189.177
-Received: from [184.91.189.177] ([184.91.189.177:42213] helo=[192.168.1.2])
-	by cdptpa-oedge04.mail.rr.com (envelope-from <psusi@cfl.rr.com>)
-	(ecelerity 2.2.3.46 r()) with ESMTP
-	id 77/D9-13137-960A84D4; Wed, 02 Feb 2011 00:08:10 +0000
-Message-ID: <4D48A069.8010202@cfl.rr.com>
-Date: Tue, 01 Feb 2011 19:08:09 -0500
-From: Phillip Susi <psusi@cfl.rr.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.2.13) Gecko/20101208 Thunderbird/3.1.7
-MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <4CF81A16.2010606@cfl.rr.com>	<20101203123615.6edce071@notabene.brown>	<4CF860EB.7010005@cfl.rr.com>	<20101209094354.4c6aaa93@notabene.brown>	<4D01328D.9050503@cfl.rr.com>
-	<4D46E6D7.2000205@cfl.rr.com>	<20110131170349.GR343@caffeine.csclub.uwaterloo.ca>	<4D470BCF.20508@cfl.rr.com>	<20110131221252.GT343@caffeine.csclub.uwaterloo.ca>	<4D47627A.1080509@cfl.rr.com>
+	(envelope-from <neilb@suse.de>) id 1PkTIw-0000D0-8O
+	for grub-devel@gnu.org; Tue, 01 Feb 2011 22:22:50 -0500
+Received: from relay2.suse.de (charybdis-ext.suse.de [195.135.221.2])
+	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
+	(No client certificate requested)
+	by mx1.suse.de (Postfix) with ESMTP id 9F3D493987;
+	Wed,  2 Feb 2011 04:22:46 +0100 (CET)
+Date: Wed, 2 Feb 2011 14:22:33 +1100
+From: NeilBrown <neilb@suse.de>
+To: Phillip Susi <psusi@cfl.rr.com>
+Message-ID: <20110202142233.79940092@notabene.brown>
+In-Reply-To: <4D48A069.8010202@cfl.rr.com>
+References: <4CF81A16.2010606@cfl.rr.com>
+	<20101203123615.6edce071@notabene.brown>
+	<4CF860EB.7010005@cfl.rr.com>
+	<20101209094354.4c6aaa93@notabene.brown>
+	<4D01328D.9050503@cfl.rr.com> <4D46E6D7.2000205@cfl.rr.com>
+	<20110131170349.GR343@caffeine.csclub.uwaterloo.ca>
+	<4D470BCF.20508@cfl.rr.com>
+	<20110131221252.GT343@caffeine.csclub.uwaterloo.ca>
+	<4D47627A.1080509@cfl.rr.com>
 	<20110201162642.GU343@caffeine.csclub.uwaterloo.ca>
-In-Reply-To: <20110201162642.GU343@caffeine.csclub.uwaterloo.ca>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+	<4D48A069.8010202@cfl.rr.com>
+X-Mailer: Claws Mail 3.7.8 (GTK+ 2.20.1; x86_64-unknown-linux-gnu)
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 75.180.132.120
-Cc: Neil Brown <neilb@suse.de>, linux-raid@vger.kernel.org,
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4-2.6
+X-Received-From: 195.135.220.2
+Cc: linux-raid@vger.kernel.org,
+	The development of GNU GRUB <grub-devel@gnu.org>,
 	John Sheu <john.sheu@gmail.com>,
 	Lennart Sorensen <lsorense@csclub.uwaterloo.ca>
 Subject: Re: Software RAID and Fakeraid
@@ -54,29 +55,108 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 02 Feb 2011 00:08:15 -0000
+X-List-Received-Date: Wed, 02 Feb 2011 03:22:53 -0000
 
-On 02/01/2011 11:26 AM, Lennart Sorensen wrote:
-> If the raid stores the raid info at the end, then the data starts at
-> sector 0.  So no space for a bootloader at all.
+On Tue, 01 Feb 2011 19:08:09 -0500 Phillip Susi <psusi@cfl.rr.com> wrote:
 
-I know that is how it works with 0.9, but are you sure it is for 1.0? 
-If so, then for anything but raid-1 we will just have to try to install 
-only to the first device if it has an MBR.
+> On 02/01/2011 11:26 AM, Lennart Sorensen wrote:
+> > If the raid stores the raid info at the end, then the data starts at
+> > sector 0.  So no space for a bootloader at all.
+> 
+> I know that is how it works with 0.9, but are you sure it is for 1.0? 
+> If so, then for anything but raid-1 we will just have to try to install 
+> only to the first device if it has an MBR.
+> 
+> > Certainly makes sense.  Now is 4K enough for a boot loader?  Not sure.
+> 
+> It is enough for the MBR.  The core image will need to go elsewhere, 
+> hence the proposal to ask mdadm for a suitable location.
+> 
+> > I personally consider soft raid on raw devices so convluted that I
+> > have never done it.  I would rather have something I know works with my
+> > bootloader and other tools, than gain that extra 1MB (at most) that not
+> > having partitions gives.  Also given many PCs won't boot from a drive
+> > without a partition table, it isn't even an option then.
+> 
+> That is why I like the idea of 1.2 since you could still have a bootable 
+> MBR when using the whole disk.  Though now that you mention it, I can't 
+> think of a good reason to use the whole disk instead of a partition either.
 
-> Certainly makes sense.  Now is 4K enough for a boot loader?  Not sure.
 
-It is enough for the MBR.  The core image will need to go elsewhere, 
-hence the proposal to ask mdadm for a suitable location.
+It seems to me that a case analysis would be useful here.
+Assuming that the area of interest is loading the grub core image when
+/boot (or '/') is on an md device,
 
-> I personally consider soft raid on raw devices so convluted that I
-> have never done it.  I would rather have something I know works with my
-> bootloader and other tools, than gain that extra 1MB (at most) that not
-> having partitions gives.  Also given many PCs won't boot from a drive
-> without a partition table, it isn't even an option then.
+ 0 If the md device is comprised entirely of partitions, then it is
+   not involved in loading the core image at all
+ 
+ otherwise:
 
-That is why I like the idea of 1.2 since you could still have a bootable 
-MBR when using the whole disk.  Though now that you mention it, I can't 
-think of a good reason to use the whole disk instead of a partition either.
+ 1 The md device could be addressable directly by the bios.  This applies
+   to a RAID1 which starts at the start of the devices, or any RAID level
+   which is explicitly understood by BIOS or an option ROM (such as Intel
+   IMSM)
+
+ 2 The md device could leave the first block, and some other section of
+   each device unused.  These can be used to store the boot block and
+   the core image.
+   This applies to 1.2 metadata stored on whole devices.  It could apply to
+   1.0 (as the start address is configurable) but doesn't in practise.  The
+   main reason to choose 1.0 is to have the array aligned with the start of
+   the device.
+
+ 3 The md device does not permit booting.  This applies to 1.1 metadata
+   and various other combinations other than those identified above.
+
+
+There is a difficulty in case 2 as it is not clear who's responsibility it is
+to write a partition table at the start of each device.
+Presumably GRUB doesn't like to write partition tables unless one already
+exists.
+Currently mdadm doesn't write a partition table either.  Possibly it could,
+but I would rather avoid that if possible.
+Maybe once case 2 has been clearly identified, GRUB could consider that
+sufficient permission to write a boot block and partition table even if no
+partition table existed??
+
+I imagine that the best way to distinguish between the cases would be to have
+   mdadm --detail --export /dev/mdXXX
+
+report something appropriate.  Maybe a setting for "MD_BOOTABLE"
+e.g.
+
+ MD_BOOTABLE=partitions    # case 0 - the array is comprised entirely of
+                           # partitions
+ MD_BOOTABLE=BIOS          # mdadm believes that the bios can an will read the
+                           # the array directly - i.e. case 1
+ MD_BOOTABLE=reserved      # Space at the start of each device is reserved
+                           # for storing boot information.  In particular the
+                           # first block (4K) is reserved plus some more.
+ MD_BOOTABLE=no            # mdadm does not believe it is possible to boot
+                           # from this array
+
+In the 'reserved' case, mdadm would also report where the space is. e.g.
+
+ MD_BOOT_SPACE="/dev/sda 8192 32768"
+
+means that from byte offset 8192 there is 32768 bytes of available space.
+I would need to make sure that mdadm kept that space available, so I would
+need to know how much to reserve.  Maybe 32K.  Maybe 1M is safe?
+
+However there is another complication.
+I understand that the boot block sometimes lives at the start of the
+partition instead of (or as well as) the start of the device.
+I'm fairly syslinux does this - I don't know about GRUB.
+So I really want to still report BIOS or 'reserved' or 'no' even when
+partitions are in use.
+
+So maybe I should scrap case 0 (MD_BOOTABLE=partitions), assume that the
+boot-loader configurer can detect and understand partitions itself, and just
+report the other 3 cases ignoring the details about partitions.
+
+Would that be helpful?  Would it get used?  How could it be better?
+
+Thanks,
+NeilBrown
 
 
