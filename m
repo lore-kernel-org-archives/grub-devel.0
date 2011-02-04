@@ -1,54 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1PlOza-0002rA-5R
-	for mharc-grub-devel@gnu.org; Fri, 04 Feb 2011 11:58:42 -0500
-Received: from [140.186.70.92] (port=53517 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1PlOO9-0004Ls-Ev
-	for grub-devel@gnu.org; Fri, 04 Feb 2011 11:20:03 -0500
+	id 1PlPqO-00033T-6e
+	for mharc-grub-devel@gnu.org; Fri, 04 Feb 2011 12:53:16 -0500
+Received: from [140.186.70.92] (port=36342 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1PlPqK-000316-RY
+	for grub-devel@gnu.org; Fri, 04 Feb 2011 12:53:13 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1PlOO7-0006QM-Tc
-	for grub-devel@gnu.org; Fri, 04 Feb 2011 11:20:01 -0500
-Received: from mail-ew0-f41.google.com ([209.85.215.41]:34483)
+	(envelope-from <cjwatson@ubuntu.com>) id 1PlPqJ-0002eR-EP
+	for grub-devel@gnu.org; Fri, 04 Feb 2011 12:53:12 -0500
+Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:43664)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1PlOO7-0006Pk-M1
-	for grub-devel@gnu.org; Fri, 04 Feb 2011 11:19:59 -0500
-Received: by ewy27 with SMTP id 27so1283522ewy.0
-	for <grub-devel@gnu.org>; Fri, 04 Feb 2011 08:19:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:message-id:date:from:user-agent:mime-version:to
-	:subject:references:in-reply-to:x-enigmail-version:content-type;
-	bh=gzVIN4yDFJpOXDUN00kZFdmTp0/RvCB9l0sxf8I7BpI=;
-	b=ZkI8hhEHmuPuE7flAvFBDuvu1nOp+iMO9spOlRbe7syyqkHEhdvCab3KUbWlMsQX5K
-	jOlSSXwUi+z0dJ+SvuDBId0+scrfgAKxRnr/vEhUGgdzoSKlJs3hkyp6OYcDknkg5rXQ
-	3GjhelyhjlVJdL9WRnwulBZ2WMklUS9VkES3s=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=jzDWOrtYqccBtkfLMwc5evSElybL+ZV5J7iWHcaT3CjYhhZGkbKtqOo2Xh85LVR/g8
-	QSNKw3P0Kj3lmzRwGMXusihikO34m+/rcmJI90BwdJy4Z9VOpH189KwBLNBzQ9q1Rfyl
-	7X4HNa96iIc0GsAvqrVUC1BU15H0s30VT2HJU=
-Received: by 10.14.11.232 with SMTP id 80mr1795816eex.12.1296836396438;
-	Fri, 04 Feb 2011 08:19:56 -0800 (PST)
-Received: from debian.x201.phnet (host-42-146-66-217.spbmts.ru [217.66.146.42])
-	by mx.google.com with ESMTPS id t50sm644430eeh.6.2011.02.04.08.19.54
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Fri, 04 Feb 2011 08:19:55 -0800 (PST)
-Message-ID: <4D4C2716.7080201@gmail.com>
-Date: Fri, 04 Feb 2011 19:19:34 +0300
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.1.16) Gecko/20101226 Icedove/3.0.11
-MIME-Version: 1.0
+	(envelope-from <cjwatson@ubuntu.com>) id 1PlPqJ-0002eN-2c
+	for grub-devel@gnu.org; Fri, 04 Feb 2011 12:53:11 -0500
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost03.mail.zen.net.uk with esmtps
+	(TLS-1.0:RSA_AES_256_CBC_SHA1:32) (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1PlPqA-0008RF-JC
+	for grub-devel@gnu.org; Fri, 04 Feb 2011 17:53:06 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 4.69)
+	(envelope-from <cjwatson@ubuntu.com>) id 1PlPq8-0000dr-Sh
+	for grub-devel@gnu.org; Fri, 04 Feb 2011 17:53:00 +0000
+Date: Fri, 4 Feb 2011 17:53:00 +0000
+From: Colin Watson <cjwatson@ubuntu.com>
 To: grub-devel@gnu.org
-References: <AANLkTikB2YmRyWPKWvXVr1_FrCSr65NLCEijJaZNa_Cb@mail.gmail.com>
-In-Reply-To: <AANLkTikB2YmRyWPKWvXVr1_FrCSr65NLCEijJaZNa_Cb@mail.gmail.com>
-X-Enigmail-Version: 1.0.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig412DF3BE5A17C5857397A65A"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 209.85.215.41
-Subject: Re: AMI Aptio EFI booting problems on ASUS G73SW-A1
+Message-ID: <20110204175300.GS15515@riva.ucam.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Originating-Smarthost03-IP: [82.69.40.219]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-Received-From: 212.23.3.142
+Subject: btrfs/ZFS and file read hooks
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,86 +43,79 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 04 Feb 2011 16:58:39 -0000
+X-List-Received-Date: Fri, 04 Feb 2011 17:53:14 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig412DF3BE5A17C5857397A65A
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+This report relates to the 'butter' branch of GRUB, not yet merged into
+trunk.
 
-On 02/04/2011 04:54 PM, Nate Weibley wrote:
-> Hey GRUB devs,
->
-> I've been having some trouble getting GRUB2 to load Arch x86_64 on my
-> ASUS G73SW-A1. Specifically, if I do not specify noefi on the kernel
-> command line in my grub.cfg everything stalls at initrd.
-I don't think that it gets so far as initrd and actually panics early.
-> I'm building GRUB2 from the bzr repo, so to my knowledge it should be
-> up-to-date.=20
->
-"noefi" isn't handled at all by GRUB itself. It's just a parameter that
-it transfers to linux. So if it makes a difference. It's either:
-a) (most likely) Linux doesn't handle your EFI either because of EFI or
-Linux bugs
-b) GRUB passes incorrect EFI pointers. Considering that this operation
-is trivial, I think this is unlikely.
-GRUB can't do anything for (a). Well it could but not anything in a sane
-way. I suggest trying different Linuxes (kernels) E.g. Ubuntu, Debian,
-Red Hat, git.
+When your environment block (normally /boot/grub/grubenv) is on btrfs,
+save_env will fail with "sparse files not allowed".  This is a mistaken
+error message: the reason that it can't save the environment block is
+because btrfs doesn't implement read hooks, so save_env doesn't know
+where to write.  I expect that similar issues affect people trying to
+install GRUB to a partition containing a btrfs filesystem, and I also
+expect that GRUB's ZFS implementation has similar problems.
 
-> I substituted noefi for add_efi_memmap and added set debug=3Dall before=
+I looked into fixing this, but it was sufficiently non-trivial that I
+thought it best to ask here.  Read hooks are currently designed for the
+simple case where a file spans a number of blocks on a single disk, with
+each byte of the file being in exactly one block.  With btrfs, a file
+may span blocks on multiple disks, and may be redundantly spread across
+multiple physical blocks.  Since we're using a filesystem abstraction
+rather than a disk abstraction (which is correct, I think), this means
+that any calling code that uses a file's disk directly may have to
+become aware of multi-device filesystems.
 
-> initrd is used.=20
->
-add_efi_memmap should do any difference at all. It just makes Linux redo
-some of GRUB's job.
-> The system stalled again, but I did get /some /debugging output. A
-> link to the output is below; apologies for having to take a picture
-> with my cell phone as the laptop does not have a usable serial port
-> for capture.=20
-> http://imgur.com/40lLO
-> I should point out that adding set debug=3Dall appears to stall the
-> system at the same point even if noefi is still set for the kernel...
-> so perhaps this stall is not indicative of the initrd failure. I read
-> through the thread suggesting that there was a bug present with system
-> over 8GB, but it was my impression that the bug was patched.
-Are you sure? It may be indicative of a failure when printing debug
-output. Previously there was such bug when GRUB tried to use already
-finalised EFI services to print debug output but AFAICT it's already fixe=
-d.
-> If I can provide any additional info or take any additional debugging
-> steps, please let me know.=20
->
-> --=20
-> --Nate Weibley
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->  =20
+There are the following users of file read hooks right now, with their
+requirements:
 
+ * grub-core/commands/blocklist.c: general idea is that this prints a
+   blocklist you can use to refer to a file in "raw" ways such as
+   chainloading, so maybe this ought to print any of the blocklists you
+   might use?
+ * grub-core/commands/loadenv.c: save_env needs to be able to write back
+   to all of the redundant blocks occupied by the environment block file
+ * grub-core/commands/testload.c: trivial, just prints progress dots
+ * util/grub-setup.c: needs a single linear blocklist from a single disk
+   that it can encode into a boot sector installed on that same disk
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+As a strawman, we might simply extend the read hook interface with an
+extra argument passing the disk being read from (note that in this case
+the "disk" may actually be a partition).  This would allow callers that
+need it to keep track of which disk each sector/offset/length triplet
+refers to.  The callers would then do the following:
 
+ * blocklist: keep a list for each disk and print them separately,
+   perhaps one per line
+ * loadenv: keep a list for each disk, and write back to each list that
+   doesn't fail the malformedness/sparseness tests
+ * testload: probably no changes required
+ * grub-setup: ignore anything not referring to the disk it's installing
+   the boot sector to, and check that the result is consistent
 
+The btrfs and ZFS implementations could then just set the disk read hook
+as normal when reading part of a file from a disk.  The remaining
+complication is that we probably don't want to always read multiple
+copies of a file's data, as it would be significantly slower when
+reading large files such as the kernel; but blocklist, loadenv, and
+grub-setup would need to either force a complete multi-device read, or
+do a "fake" read that merely calls the disk read hook (but I think that
+would actually be more intrusive to the existing code).  The simplest
+answer would probably be to add an extra 'read_all' member alongside
+read_hook in 'struct grub_file' that causes multi-device filesystem
+implementations to call grub_disk_read on all copies of a block; they
+would only emit a failure if none of the copies of a block could be
+successfully read.
 
---------------enig412DF3BE5A17C5857397A65A
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+There's a further obstacle, in that btrfs and ZFS have on-disk
+checksums, and of course there are things like compression and even
+encryption.  We probably ought to call the read hook only in cases where
+we know how to write back to the file.  I'm not sure exactly what this
+will involve yet.
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+Before I start implementing this, does that sound like a reasonable plan
+of attack?
 
-iF4EAREKAAYFAk1MJx0ACgkQNak7dOguQgmsigEAmu4k0YheaDD4s3TCstcRSM98
-J/s/B1S/00+htvRTljEA/R5DFS7B7TTAgHjDWSGVmAe6vjwPb8RIpYCFrhDsX8JN
-=8YAB
------END PGP SIGNATURE-----
-
---------------enig412DF3BE5A17C5857397A65A--
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
