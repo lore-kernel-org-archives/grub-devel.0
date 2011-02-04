@@ -1,41 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1PlMCe-0007FA-TM
-	for mharc-grub-devel@gnu.org; Fri, 04 Feb 2011 09:00:01 -0500
-Received: from [140.186.70.92] (port=48699 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1PlMCY-00079O-Iy
-	for grub-devel@gnu.org; Fri, 04 Feb 2011 08:59:58 -0500
+	id 1PlMVA-0005Yt-MU
+	for mharc-grub-devel@gnu.org; Fri, 04 Feb 2011 09:19:08 -0500
+Received: from [140.186.70.92] (port=52301 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1PlMV3-0005Uh-V7
+	for grub-devel@gnu.org; Fri, 04 Feb 2011 09:19:07 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <nweibley@gmail.com>) id 1PlM7b-0001Ap-D5
-	for grub-devel@gnu.org; Fri, 04 Feb 2011 08:54:48 -0500
-Received: from mail-iy0-f169.google.com ([209.85.210.169]:57559)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <nweibley@gmail.com>) id 1PlM7b-0001AQ-8L
-	for grub-devel@gnu.org; Fri, 04 Feb 2011 08:54:47 -0500
-Received: by iyi20 with SMTP id 20so2436984iyi.0
-	for <grub-devel@gnu.org>; Fri, 04 Feb 2011 05:54:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:from:date:message-id:subject:to
-	:content-type; bh=4fC+9MfIAlHNzi11ZA2+PTTN+NSP2hDnQx630B9BvOs=;
-	b=rXl3JIOrx87aP/Wl/NtLUTsIZlcQbC6TLnWT5oZTh6gh9RACBylqyneFTEUsywGY/j
-	DYpE94grWrI9iP02rGpxDVxZymLVUrqvvAQ5MS6PUzBgd4g0fKs9iChaJF7kXmwOAycJ
-	tt2OI8NyY8mbBGvdcr2CJrmtM4H5vjpOBShsI=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:from:date:message-id:subject:to:content-type;
-	b=OZL4blU30eD2vTh5VAqB0O0Ai8PRTCLJaZp+Vt9/DxSa/K9446TC+Ay72E18yhOiz0
-	62tfnnhP1nHDmSSHNZWPNSTpxymBqPxztWLR195ok6YqaW9UgTrm/UphV9PLUq83dRw3
-	BLWF0CvgyvzBVnpuVGbntAEJBTsGxRXVXaT2U=
-Received: by 10.231.200.139 with SMTP id ew11mr13081123ibb.128.1296827685154; 
-	Fri, 04 Feb 2011 05:54:45 -0800 (PST)
-MIME-Version: 1.0
-Received: by 10.231.75.160 with HTTP; Fri, 4 Feb 2011 05:54:15 -0800 (PST)
-From: Nate Weibley <nweibley@gmail.com>
-Date: Fri, 4 Feb 2011 08:54:15 -0500
-Message-ID: <AANLkTikB2YmRyWPKWvXVr1_FrCSr65NLCEijJaZNa_Cb@mail.gmail.com>
+	(envelope-from <fboiteux@calistel.com>) id 1PlMUy-0007Jx-8N
+	for grub-devel@gnu.org; Fri, 04 Feb 2011 09:18:57 -0500
+Received: from chatel.calistel.com ([195.5.240.82]:45618
+	helo=obiou.calistel.com) by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <fboiteux@calistel.com>) id 1PlMUy-0007JR-3F
+	for grub-devel@gnu.org; Fri, 04 Feb 2011 09:18:56 -0500
+Received: by obiou.calistel.com (Postfix, from userid 1001)
+	id D299731; Fri,  4 Feb 2011 15:18:53 +0100 (CET)
+Received: from localhost (localhost [127.0.0.1])
+	by obiou.calistel.com (Postfix) with ESMTP id 0DA7C2E
+	for <grub-devel@gnu.org>; Fri,  4 Feb 2011 15:18:52 +0100 (CET)
+X-Virus-Scanned: Debian amavisd-new at obiou.calistel.com
+Received: from obiou.calistel.com ([127.0.0.1])
+	by localhost (obiou.calistel.com [127.0.0.1]) (amavisd-new, port 10024)
+	with LMTP id NprZbiwKBT06 for <grub-devel@gnu.org>;
+	Fri,  4 Feb 2011 15:18:51 +0100 (CET)
+Received: from prem6s (prem6s.lanvoc [10.99.0.196])
+	(using TLSv1 with cipher DHE-RSA-AES128-SHA (128/128 bits))
+	(Client did not present a certificate)
+	by obiou.calistel.com (Postfix) with ESMTPS id B9BFF2B
+	for <grub-devel@gnu.org>; Fri,  4 Feb 2011 15:18:51 +0100 (CET)
+Date: Fri, 4 Feb 2011 15:18:50 +0100
+From: =?UTF-8?B?RnLDqWTDqXJpYw==?= Boiteux <fboiteux@calistel.com>
 To: grub-devel@gnu.org
-Content-Type: multipart/alternative; boundary=90e6ba61537a823952049b75394b
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 209.85.210.169
-Subject: AMI Aptio EFI booting problems on ASUS G73SW-A1
+Message-ID: <20110204151850.5b7834c3@prem6s>
+Organization: Calistel
+X-Mailer: Claws Mail 3.7.6 (GTK+ 2.20.1; i486-pc-linux-gnu)
+Mime-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 1)
+X-Received-From: 195.5.240.82
+Subject: terminal_input=at_keyboard not working
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,65 +50,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 04 Feb 2011 13:59:58 -0000
+X-List-Received-Date: Fri, 04 Feb 2011 14:19:07 -0000
 
---90e6ba61537a823952049b75394b
-Content-Type: text/plain; charset=ISO-8859-1
+	Hello,
 
-Hey GRUB devs,
+  I've installed the 1.99rc1 version of Grub2 on my Debian system to
+use the new keyboard layout system. I've read that to work, I have to
+set up following configuration :
 
-I've been having some trouble getting GRUB2 to load Arch x86_64 on my ASUS
-G73SW-A1. Specifically, if I do not specify noefi on the kernel command line
-in my grub.cfg everything stalls at initrd. I'm building GRUB2 from the bzr
-repo, so to my knowledge it should be up-to-date.
+* in /etc/default/grub :
 
-I substituted noefi for add_efi_memmap and added set debug=all before initrd
-is used.
+GRUB_TERMINAL_INPUT=3Dat_keyboard
 
-The system stalled again, but I did get *some *debugging output. A link to
-the output is below; apologies for having to take a picture with my cell
-phone as the laptop does not have a usable serial port for capture.
-http://imgur.com/40lLO
-I should point out that adding set debug=all appears to stall the system at
-the same point even if noefi is still set for the kernel... so perhaps this
-stall is not indicative of the initrd failure. I read through the thread
-suggesting that there was a bug present with system over 8GB, but it was my
-impression that the bug was patched.
+* in /etc/grub.d/40_custom :
 
-If I can provide any additional info or take any additional debugging steps,
-please let me know.
+insmod keylayouts
+keymap /boot/grub/bepo.gkb
 
--- 
---Nate Weibley
 
---90e6ba61537a823952049b75394b
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
+with the Grub's keymap 'bepo.gkb' done with :
+ckbcomp fr bepo |grub-mklayout -v -o /boot/grub/bepo.gkb
 
-<span class=3D"Apple-style-span" style=3D"border-collapse: collapse; font-f=
-amily: arial, sans-serif; font-size: 13px; ">Hey GRUB devs,<div><br></div><=
-div>I&#39;ve been having some trouble getting GRUB2 to load Arch x86_64 on =
-my ASUS G73SW-A1. Specifically, if I do not specify noefi on the kernel com=
-mand line in my grub.cfg everything stalls at initrd. I&#39;m building GRUB=
-2 from the bzr repo, so to my knowledge it should be up-to-date.=A0</div>
 
-<div><br></div><div>I substituted noefi for add_efi_memmap and added set de=
-bug=3Dall before initrd is used.=A0</div><div><br></div><div>The system sta=
-lled again, but I did get <i>some </i>debugging output. A link to the outpu=
-t is below; apologies for having to take a picture with my cell phone as th=
-e laptop does not have a usable serial port for capture.=A0</div>
+=C2=A0 I've tested this config on one laptop with success, but on another, a
+HP 6730b, I=C2=A0found that 'GRUB_TERMINAL_INPUT=3Dat_keyboard' does freeze
+the system, and I've to restart the system from a USB key to recover
+the grub system (I didn't find a way to tell Grub2 to ignore its
+grub.cfg file).
 
-<div><a href=3D"http://imgur.com/40lLO" target=3D"_blank" style=3D"color: r=
-gb(0, 0, 204); ">http://imgur.com/40lLO</a></div><div>I should point out th=
-at adding set debug=3Dall appears to stall the system at the same point eve=
-n if noefi is still set for the kernel... so perhaps this stall is not indi=
-cative of the initrd failure. I read through the thread suggesting that the=
-re was a bug present with system over 8GB, but it was my impression that th=
-e bug was patched.</div>
+  Do you know a possible cause for my problem, and some possible
+solution ?
 
-<div><br></div><div>If I can provide any additional info or take any additi=
-onal debugging steps, please let me know.=A0</div></span><br>-- <br>--Nate =
-Weibley<br>
-
---90e6ba61537a823952049b75394b--
+	Thanks,
+		Fred.
 
