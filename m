@@ -1,57 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1PkfGs-0002Wf-MS
-	for mharc-grub-devel@gnu.org; Wed, 02 Feb 2011 11:09:30 -0500
-Received: from [140.186.70.92] (port=34575 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1PkfGi-0002Rs-M4
-	for grub-devel@gnu.org; Wed, 02 Feb 2011 11:09:28 -0500
+	id 1PlMCe-0007FA-TM
+	for mharc-grub-devel@gnu.org; Fri, 04 Feb 2011 09:00:01 -0500
+Received: from [140.186.70.92] (port=48699 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1PlMCY-00079O-Iy
+	for grub-devel@gnu.org; Fri, 04 Feb 2011 08:59:58 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <hansbkk@gmail.com>) id 1PkfGd-0002Zx-DN
-	for grub-devel@gnu.org; Wed, 02 Feb 2011 11:09:20 -0500
-Received: from mail-ey0-f169.google.com ([209.85.215.169]:62569)
+	(envelope-from <nweibley@gmail.com>) id 1PlM7b-0001Ap-D5
+	for grub-devel@gnu.org; Fri, 04 Feb 2011 08:54:48 -0500
+Received: from mail-iy0-f169.google.com ([209.85.210.169]:57559)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <hansbkk@gmail.com>) id 1PkfGd-0002Y4-8k
-	for grub-devel@gnu.org; Wed, 02 Feb 2011 11:09:15 -0500
-Received: by eyh6 with SMTP id 6so93844eyh.0
-	for <grub-devel@gnu.org>; Wed, 02 Feb 2011 08:09:14 -0800 (PST)
+	(envelope-from <nweibley@gmail.com>) id 1PlM7b-0001AQ-8L
+	for grub-devel@gnu.org; Fri, 04 Feb 2011 08:54:47 -0500
+Received: by iyi20 with SMTP id 20so2436984iyi.0
+	for <grub-devel@gnu.org>; Fri, 04 Feb 2011 05:54:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:in-reply-to:references:date
-	:message-id:subject:from:to:cc:content-type
-	:content-transfer-encoding;
-	bh=KaPsCzEb0lP86w7DPLfSIScApYQRQMESNsxwfCycYao=;
-	b=LuqClI4114S+j9Tyj/CDg9fz7/b1g5lfVD01LnqksXwuNVRhuK+iWz4klU+WKb9L6C
-	djt5zH/BXPOVQJmft+DNW/x9sH1IIvwjOMp+Dagjg2NnlJ/VbILgy8v7gCFNs/5Kf9yG
-	a70deKsGUgfDMpIG57hvnFeDHhzUw6qmFVdT8=
+	h=domainkey-signature:mime-version:from:date:message-id:subject:to
+	:content-type; bh=4fC+9MfIAlHNzi11ZA2+PTTN+NSP2hDnQx630B9BvOs=;
+	b=rXl3JIOrx87aP/Wl/NtLUTsIZlcQbC6TLnWT5oZTh6gh9RACBylqyneFTEUsywGY/j
+	DYpE94grWrI9iP02rGpxDVxZymLVUrqvvAQ5MS6PUzBgd4g0fKs9iChaJF7kXmwOAycJ
+	tt2OI8NyY8mbBGvdcr2CJrmtM4H5vjpOBShsI=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:cc:content-type:content-transfer-encoding;
-	b=PimvMBrN9pnb9tauPrCfL2agWEK647KOQ6P2F9WHvRT1TcUEAuyHtCbHGCE3SD6uRC
-	gj5NbzyNH3ejZM+sQ4e/8Cyz2xAb6EJkE4dEzI99BLrrQ/lxxXew8vxBltfOJr/xWvGu
-	hi1xbVZnNbx8qX8c2Gg4OBfqUZnJMc2mwdzEs=
+	h=mime-version:from:date:message-id:subject:to:content-type;
+	b=OZL4blU30eD2vTh5VAqB0O0Ai8PRTCLJaZp+Vt9/DxSa/K9446TC+Ay72E18yhOiz0
+	62tfnnhP1nHDmSSHNZWPNSTpxymBqPxztWLR195ok6YqaW9UgTrm/UphV9PLUq83dRw3
+	BLWF0CvgyvzBVnpuVGbntAEJBTsGxRXVXaT2U=
+Received: by 10.231.200.139 with SMTP id ew11mr13081123ibb.128.1296827685154; 
+	Fri, 04 Feb 2011 05:54:45 -0800 (PST)
 MIME-Version: 1.0
-Received: by 10.216.81.69 with SMTP id l47mr8769188wee.56.1296662954039; Wed,
-	02 Feb 2011 08:09:14 -0800 (PST)
-Received: by 10.216.16.40 with HTTP; Wed, 2 Feb 2011 08:09:13 -0800 (PST)
-In-Reply-To: <20110201162642.GU343@caffeine.csclub.uwaterloo.ca>
-References: <4CF81A16.2010606@cfl.rr.com>
-	<20101203123615.6edce071@notabene.brown>
-	<4CF860EB.7010005@cfl.rr.com>
-	<20101209094354.4c6aaa93@notabene.brown>
-	<4D01328D.9050503@cfl.rr.com> <4D46E6D7.2000205@cfl.rr.com>
-	<20110131170349.GR343@caffeine.csclub.uwaterloo.ca>
-	<4D470BCF.20508@cfl.rr.com>
-	<20110131221252.GT343@caffeine.csclub.uwaterloo.ca>
-	<4D47627A.1080509@cfl.rr.com>
-	<20110201162642.GU343@caffeine.csclub.uwaterloo.ca>
-Date: Wed, 2 Feb 2011 23:09:13 +0700
-Message-ID: <AANLkTinDrmxhSFbj5assuCPEPY-eAxeuVs-4D4xqhKi=@mail.gmail.com>
-From: hansbkk@gmail.com
-To: linux-raid@vger.kernel.org
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
+Received: by 10.231.75.160 with HTTP; Fri, 4 Feb 2011 05:54:15 -0800 (PST)
+From: Nate Weibley <nweibley@gmail.com>
+Date: Fri, 4 Feb 2011 08:54:15 -0500
+Message-ID: <AANLkTikB2YmRyWPKWvXVr1_FrCSr65NLCEijJaZNa_Cb@mail.gmail.com>
+To: grub-devel@gnu.org
+Content-Type: multipart/alternative; boundary=90e6ba61537a823952049b75394b
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 209.85.215.169
-Cc: grub-devel@gnu.org
-Subject: Re: Software RAID and Fakeraid
+X-Received-From: 209.85.210.169
+Subject: AMI Aptio EFI booting problems on ASUS G73SW-A1
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -64,23 +48,65 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 02 Feb 2011 16:09:28 -0000
+X-List-Received-Date: Fri, 04 Feb 2011 13:59:58 -0000
 
-On Tue, Feb 1, 2011 at 11:26 PM, Lennart Sorensen
-<lsorense@csclub.uwaterloo.ca> wrote:
-> I personally consider soft raid on raw devices so convluted that I
-> have never done it. =A0I would rather have something I know works with my
-> bootloader and other tools, than gain that extra 1MB (at most) that not
-> having partitions gives. =A0Also given many PCs won't boot from a drive
-> without a partition table, it isn't even an option then.
+--90e6ba61537a823952049b75394b
+Content-Type: text/plain; charset=ISO-8859-1
 
-For others googling this later, another very good reason for *never*
-RAID'ing raw block devices (ie always creating at least one partition
-first) is that if you ever mistakenly boot into some flavors of
-Windows (even from some optical discs, perhaps unknowingly left ina
-drive), your disks will automatically get "helpfully" initialized, as
-windoze thinks it's a brand new empty drive being offered up like a
-virgin for sacrifice - **poof** there goes all your data.
+Hey GRUB devs,
 
-Speaking from experience 8-(
+I've been having some trouble getting GRUB2 to load Arch x86_64 on my ASUS
+G73SW-A1. Specifically, if I do not specify noefi on the kernel command line
+in my grub.cfg everything stalls at initrd. I'm building GRUB2 from the bzr
+repo, so to my knowledge it should be up-to-date.
+
+I substituted noefi for add_efi_memmap and added set debug=all before initrd
+is used.
+
+The system stalled again, but I did get *some *debugging output. A link to
+the output is below; apologies for having to take a picture with my cell
+phone as the laptop does not have a usable serial port for capture.
+http://imgur.com/40lLO
+I should point out that adding set debug=all appears to stall the system at
+the same point even if noefi is still set for the kernel... so perhaps this
+stall is not indicative of the initrd failure. I read through the thread
+suggesting that there was a bug present with system over 8GB, but it was my
+impression that the bug was patched.
+
+If I can provide any additional info or take any additional debugging steps,
+please let me know.
+
+-- 
+--Nate Weibley
+
+--90e6ba61537a823952049b75394b
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+
+<span class=3D"Apple-style-span" style=3D"border-collapse: collapse; font-f=
+amily: arial, sans-serif; font-size: 13px; ">Hey GRUB devs,<div><br></div><=
+div>I&#39;ve been having some trouble getting GRUB2 to load Arch x86_64 on =
+my ASUS G73SW-A1. Specifically, if I do not specify noefi on the kernel com=
+mand line in my grub.cfg everything stalls at initrd. I&#39;m building GRUB=
+2 from the bzr repo, so to my knowledge it should be up-to-date.=A0</div>
+
+<div><br></div><div>I substituted noefi for add_efi_memmap and added set de=
+bug=3Dall before initrd is used.=A0</div><div><br></div><div>The system sta=
+lled again, but I did get <i>some </i>debugging output. A link to the outpu=
+t is below; apologies for having to take a picture with my cell phone as th=
+e laptop does not have a usable serial port for capture.=A0</div>
+
+<div><a href=3D"http://imgur.com/40lLO" target=3D"_blank" style=3D"color: r=
+gb(0, 0, 204); ">http://imgur.com/40lLO</a></div><div>I should point out th=
+at adding set debug=3Dall appears to stall the system at the same point eve=
+n if noefi is still set for the kernel... so perhaps this stall is not indi=
+cative of the initrd failure. I read through the thread suggesting that the=
+re was a bug present with system over 8GB, but it was my impression that th=
+e bug was patched.</div>
+
+<div><br></div><div>If I can provide any additional info or take any additi=
+onal debugging steps, please let me know.=A0</div></span><br>-- <br>--Nate =
+Weibley<br>
+
+--90e6ba61537a823952049b75394b--
 
