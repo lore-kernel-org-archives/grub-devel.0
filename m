@@ -1,57 +1,56 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Pne9V-0000XZ-1R
-	for mharc-grub-devel@gnu.org; Thu, 10 Feb 2011 16:34:13 -0500
-Received: from [140.186.70.92] (port=37677 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Pne9S-0000Sk-Ej
-	for grub-devel@gnu.org; Thu, 10 Feb 2011 16:34:11 -0500
+	id 1PneLS-00069d-9e
+	for mharc-grub-devel@gnu.org; Thu, 10 Feb 2011 16:46:34 -0500
+Received: from [140.186.70.92] (port=42265 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1PneLP-00066k-Nw
+	for grub-devel@gnu.org; Thu, 10 Feb 2011 16:46:32 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Pne9R-0008Uk-7U
-	for grub-devel@gnu.org; Thu, 10 Feb 2011 16:34:10 -0500
-Received: from mail-ey0-f169.google.com ([209.85.215.169]:64387)
+	(envelope-from <phcoder@gmail.com>) id 1PneLO-0002Bk-9O
+	for grub-devel@gnu.org; Thu, 10 Feb 2011 16:46:31 -0500
+Received: from mail-ey0-f169.google.com ([209.85.215.169]:59425)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Pne9R-0008Uf-2p
-	for grub-devel@gnu.org; Thu, 10 Feb 2011 16:34:09 -0500
-Received: by eyh6 with SMTP id 6so1027769eyh.0
-	for <grub-devel@gnu.org>; Thu, 10 Feb 2011 13:34:08 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1PneLO-0002BZ-1v
+	for grub-devel@gnu.org; Thu, 10 Feb 2011 16:46:30 -0500
+Received: by eyh6 with SMTP id 6so1034635eyh.0
+	for <grub-devel@gnu.org>; Thu, 10 Feb 2011 13:46:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:message-id:date:from:user-agent:mime-version:to
 	:subject:references:in-reply-to:x-enigmail-version:content-type;
-	bh=M6l3zip1lqWo9wLqMrgrxdOLhXk5yjgInO7yyFFPeYM=;
-	b=FBTCc/8d3ChJ+bwCpDsCeyeMj+dzV6sg+4tcvY042A6S6M/njAFjVUC6bp1oJ4J+q4
-	bS2r38GiywUe3RnwSFKuvLzJEGsl6oZUFBk7RAJ02DDqc7JhAYJdqPaZ3i4Y+jwuVlrW
-	cPUVoZauVdxdovr+z+Y3otMZOSdaXSYvCqKlY=
+	bh=oo5ZVe9lfeRBm+/8joswvgq4sU/mRstMpOdbulEyMwY=;
+	b=YQbZ4lJAnFB6kzcn3oK9S8dz0x29YAFy9gTwVor8AYTheYdZvydJlLVJ1w9aYhg+2G
+	F8/0YmCWXlE2r1Jpt2cmZOswTKEZV/k5kCIbYkkOv9+GNaKC3xI8GyblVfTZA4kPRu74
+	cyCbJynh9SphiOmwq/cSasWNJnZJvXoeeyQ/0=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:x-enigmail-version:content-type;
-	b=WzaTpYFeDoFIDxlEUfoW8f3JhPZAyn7F6lalXUeImRelhPvsJ4d/XfTQbJw1OefqxP
-	tdNvUaR8AGy53NrOn/Hnr6RlqCkELs1fHaOzllJ1BAQLciKyaI2LYBCiXC7D4Shn2Ecy
-	a/eLc7SZVoE3TD+1czkr0Syq3po9NcgW1Sl2Y=
-Received: by 10.213.27.209 with SMTP id j17mr4340560ebc.56.1297373648044;
-	Thu, 10 Feb 2011 13:34:08 -0800 (PST)
+	b=u5jwhmbC803U0Cp8/7UFEO6FA/vs8OXmQMhTUaOaONn1RGYj+AKmWKC1n/NKx4vm8/
+	HgvNbKAV0iy8jT2gFkzWykDa9xBAdjlPI/ceURacG8j5VnvApLP5NihDOcUTqLWkv08n
+	QfZR+x9/37PUHT05GqnDz/h3VqQspCRjt9Z5Q=
+Received: by 10.213.33.143 with SMTP id h15mr4239967ebd.95.1297374387672;
+	Thu, 10 Feb 2011 13:46:27 -0800 (PST)
 Received: from debian.x201.phnet (vpn-global-dhcp3-047.ethz.ch
 	[129.132.210.47])
-	by mx.google.com with ESMTPS id t50sm60939eeh.18.2011.02.10.13.34.06
+	by mx.google.com with ESMTPS id x54sm69571eeh.23.2011.02.10.13.46.25
 	(version=TLSv1/SSLv3 cipher=OTHER);
-	Thu, 10 Feb 2011 13:34:07 -0800 (PST)
-Message-ID: <4D5459CC.8000703@gmail.com>
-Date: Fri, 11 Feb 2011 00:34:04 +0300
+	Thu, 10 Feb 2011 13:46:26 -0800 (PST)
+Message-ID: <4D545CA9.8040308@gmail.com>
+Date: Fri, 11 Feb 2011 00:46:17 +0300
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
 	rv:1.9.1.16) Gecko/20101226 Icedove/3.0.11
 MIME-Version: 1.0
 To: grub-devel@gnu.org
-References: <AANLkTineCsf_u4V-Tz0iUWCf4QjE6DDfyRpCGhn0PgGP@mail.gmail.com>
-	<AANLkTike=1HP=yT+No82MxaQmTtq9OpUWc9BDE1ABOGq@mail.gmail.com>
-In-Reply-To: <AANLkTike=1HP=yT+No82MxaQmTtq9OpUWc9BDE1ABOGq@mail.gmail.com>
+References: <4D53CD6D.7050808@gmail.com>
+In-Reply-To: <4D53CD6D.7050808@gmail.com>
 X-Enigmail-Version: 1.0.1
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="------------enigD809653A583DB246E9CC2270"
+	boundary="------------enig01B97F18419F85CA12A8FD3F"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
 X-Received-From: 209.85.215.169
-Subject: Re: Why prot_size subtract GRUB_DISK_SECTOR_SIZE in the file
- grub-1.98/loader/i386/linux.c ?
+Subject: Re: Seeking permission to use GRUB derived code in GPLv2 software
+ (U-Boot)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -64,55 +63,59 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 10 Feb 2011 21:34:11 -0000
+X-List-Received-Date: Thu, 10 Feb 2011 21:46:32 -0000
 
 This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigD809653A583DB246E9CC2270
+--------------enig01B97F18419F85CA12A8FD3F
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On 02/10/2011 03:52 PM, Baisheng Wang wrote:
+On 02/10/2011 02:35 PM, Graeme Russ wrote:
+> Hello,
 >
-> Let me clarify again.
->
-> In grub-1.98/loader/i386/linux.c, for the code lines=EF=BC=9A
->
-> "grub_file_seek (file, real_size + GRUB_DISK_SECTOR_SIZE);"
->
-> and
->
-> "prot_size =3D grub_file_size (file) - real_size - GRUB_DISK_SECTOR_SIZ=
-E;"
->
-> I want to know why there is another sector, I mean GRUB_DISK_SECTOR_SIZ=
-E ?
->
-Trivial, Watson. first sector contains the part which is launched only
-when dd'ing to floppy, not with a propoer bootloader. Actually recent
-kernels just contain a stub instruction to use a bootloader
-> Thanks,
-> Baisheng
->
->
-> 2011/2/10 Baisheng Wang <baisheng.wang.cn
-> <http://baisheng.wang.cn>@gmail.com <http://gmail.com>>
->
->     Dear all:
->
->     In the file grub-1.98/loader/i386/linux.c, for the variable
->     prot_size, why subtract GRUB_DISK_SECTOR_SIZE ?
->
->     Thanks & Regards,
->     Baisheng
->
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->  =20
+> I am the current maintainer of the x86 port of U-Boot
+> (http://www.denx.de/wiki/U-Boot/WebHome). I have done a lot of work get=
+ting
+> the x86 port up and running after a very long period of neglect and am =
+now
+> getting stuck into some rather 'interesting' areas. One of which is the=
 
+> Real/Protected mode switching.
+>
+> I came across grub-core/kern/i386/realmode.S which has a really nice
+> Real/Protected mode switching code that fits my needs perfectly. Only
+> problem is, GRUB is GPLv3 and U-Boot is GPLv2 (most is GPLv2+). There a=
+re
+> plans to move U-Boot to GPLv3 so I have two options:
+>
+> 1) Wait on (and work towards) U-Boot becoming GPLv3
+> 2) Humbly ask permission to use the core of the GRUB realmode.S
+>
+>  =20
+<responding quickly>
+Such a permission can be only given by either FSF or by combined
+agreement of all involved authors.
+In this particular case you can grab r466 from GRUB bzr. It was before
+the migration to 3+. The relevant code is in startup.S. And once you
+migrate U-boot to 3(+) you ill be able to upgrade to current realmode.S
+if necessary.
+Also I would be interested in better U-Boot and GRUB2 integration on
+platforms supported by both (x86, ppc. Perhaps sparc64 too). As I
+understand U-Boot is a firmware, mostly for embedded devices. In
+particular I think 5 following goals should be reasonable:
+a) Load GRUB2 by U-Boot when GRUB is on HDD
+b) Flash U-Boot+GRUB2 together. Basically a variation on (a) with GRUB
+residing on flash.
+c) Load U-Boot from GRUB2 (I suppose you can make a test version of
+U-boot loadable from disk)
+d) support U-Boot protocols in GRUB2, meaning loading the kernels
+loadable by U-Boot
+e) Look into possibilities of multiboot2, especially adding tags for
+info currently absent from it and allow in this way to reduce number of
+booting formats present around.
+So how would you recommend to proceed and which system would you
+consider as typical for U-Boot? Beagleboard?
+Thanks in advance.
 
 --=20
 Regards
@@ -120,7 +123,7 @@ Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
 
---------------enigD809653A583DB246E9CC2270
+--------------enig01B97F18419F85CA12A8FD3F
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -129,10 +132,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.10 (GNU/Linux)
 Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-iF4EAREKAAYFAk1UWcwACgkQNak7dOguQgn1fgD9HTSbpkWryJGDpysdgSDxTszu
-2KTVZcQC0f6wAef1B/wA/i2OVmgjFuifVtQ89txDXa74ZXFc9IuJ7hkDbYTRIRJL
-=xd/i
+iF4EAREKAAYFAk1UXKkACgkQNak7dOguQgn+CQEAmX/CQuxsYYg1E9IVsKoebWfe
+wIIaA6XRryNWGPaw474BAI05hG3xQbdvATGzgy3Id2psvcAEVvfzSNbhgv5gwlZY
+=/oag
 -----END PGP SIGNATURE-----
 
---------------enigD809653A583DB246E9CC2270--
+--------------enig01B97F18419F85CA12A8FD3F--
 
