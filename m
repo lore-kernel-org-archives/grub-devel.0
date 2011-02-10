@@ -1,46 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1PnW0m-0006d2-KO
-	for mharc-grub-devel@gnu.org; Thu, 10 Feb 2011 07:52:40 -0500
-Received: from [140.186.70.92] (port=59797 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1PnW0j-0006c5-MU
-	for grub-devel@gnu.org; Thu, 10 Feb 2011 07:52:38 -0500
+	id 1Pnbju-0000mG-KP
+	for mharc-grub-devel@gnu.org; Thu, 10 Feb 2011 13:59:38 -0500
+Received: from [140.186.70.92] (port=45309 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Pnbjl-0000j4-ML
+	for grub-devel@gnu.org; Thu, 10 Feb 2011 13:59:34 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <baisheng.wang.cn@gmail.com>) id 1PnW0d-0002V4-0O
-	for grub-devel@gnu.org; Thu, 10 Feb 2011 07:52:31 -0500
-Received: from mail-iy0-f169.google.com ([209.85.210.169]:36380)
+	(envelope-from <gcbgd-grub-devel@m.gmane.org>) id 1PnbiA-0000EO-Ia
+	for grub-devel@gnu.org; Thu, 10 Feb 2011 13:57:51 -0500
+Received: from lo.gmane.org ([80.91.229.12]:53489)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <baisheng.wang.cn@gmail.com>) id 1PnW0c-0002Us-TM
-	for grub-devel@gnu.org; Thu, 10 Feb 2011 07:52:30 -0500
-Received: by iyi20 with SMTP id 20so1390055iyi.0
-	for <grub-devel@gnu.org>; Thu, 10 Feb 2011 04:52:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:in-reply-to:references:date
-	:message-id:subject:from:to:content-type;
-	bh=CVc5o5Zop807dYJYhrRgN1dM9QQ9tU0kEuA7186d3Ho=;
-	b=YPySzbv1kB/AvypUQHvK2/eX8uoaJZUjIv0fYfg90hMS7DNfT6Z1uNzlCgTDLBg8P+
-	Y75twa5mtt98REs9XfAEypzr82xHjHFQFtRiuSRHfq2YFr9EYe1Qvee5SEJEaav9cmB3
-	gsoCJSmRLrRONGrIPvf8l07oUYVTK4HS0Q8wc=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=Iv9T+EA8tAAs0veIbNmz36Yl7qAQE36pBnZ3LUyE5jZtkESkKc9+U1fBg3nn+7LcYA
-	gJPlUWQSFW44YjvlyAHcFAuqX2pJDvEorpsPf3SKMTuYtsodYCk6MqxA3mzAdofqKIzx
-	7uVQFmhaNoRSk0m/VYLNqHUK2r9lUvzouKK4k=
-MIME-Version: 1.0
-Received: by 10.42.3.133 with SMTP id 5mr4541968ico.351.1297342350260; Thu, 10
-	Feb 2011 04:52:30 -0800 (PST)
-Received: by 10.42.148.134 with HTTP; Thu, 10 Feb 2011 04:52:30 -0800 (PST)
-In-Reply-To: <AANLkTineCsf_u4V-Tz0iUWCf4QjE6DDfyRpCGhn0PgGP@mail.gmail.com>
-References: <AANLkTineCsf_u4V-Tz0iUWCf4QjE6DDfyRpCGhn0PgGP@mail.gmail.com>
-Date: Thu, 10 Feb 2011 20:52:30 +0800
-Message-ID: <AANLkTike=1HP=yT+No82MxaQmTtq9OpUWc9BDE1ABOGq@mail.gmail.com>
-From: Baisheng Wang <baisheng.wang.cn@gmail.com>
+	(envelope-from <gcbgd-grub-devel@m.gmane.org>) id 1PnbiA-0000D7-8G
+	for grub-devel@gnu.org; Thu, 10 Feb 2011 13:57:50 -0500
+Received: from list by lo.gmane.org with local (Exim 4.69)
+	(envelope-from <gcbgd-grub-devel@m.gmane.org>) id 1Pnbi7-0007kh-Ob
+	for grub-devel@gnu.org; Thu, 10 Feb 2011 19:57:47 +0100
+Received: from 188.134.70.131 ([188.134.70.131])
+	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
+	id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Thu, 10 Feb 2011 19:57:47 +0100
+Received: from elephantenlein by 188.134.70.131 with local (Gmexim 0.1
+	(Debian)) id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Thu, 10 Feb 2011 19:57:47 +0100
+X-Injected-Via-Gmane: http://gmane.org/
 To: grub-devel@gnu.org
-Content-Type: multipart/alternative; boundary=0016368e2c94f07ae4049bed0d1c
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 209.85.210.169
-Subject: Re: Why prot_size subtract GRUB_DISK_SECTOR_SIZE in the file
- grub-1.98/loader/i386/linux.c ?
+From: Kirill Kuprijanov <elephantenlein@gmail.com>
+Date: Thu, 10 Feb 2011 21:57:36 +0300
+Message-ID: <ij1cf0$68a$1@dough.gmane.org>
+References: <ie8i2h$rar$1@dough.gmane.org>	<000901cb9be3$89b36cf0$9902a8c0@tystent3>
+	<4D07FC37.1080601@gmail.com>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Complaints-To: usenet@dough.gmane.org
+X-Gmane-NNTP-Posting-Host: 188.134.70.131
+User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
+	rv:1.9.1.16) Gecko/20101227 Icedove/3.0.11
+In-Reply-To: <4D07FC37.1080601@gmail.com>
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-Received-From: 80.91.229.12
+Subject: Re: LPT
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,60 +51,88 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 10 Feb 2011 12:52:38 -0000
+X-List-Received-Date: Thu, 10 Feb 2011 18:59:35 -0000
 
---0016368e2c94f07ae4049bed0d1c
-Content-Type: text/plain; charset=GB2312
-Content-Transfer-Encoding: quoted-printable
+Hello,
 
-Let me clarify again.
+so I'm nearly finished with couple of modules:
 
-In grub-1.98/loader/i386/linux.c, for the code lines=A3=BA
+1. isa_lpt - to do the direct business with usual LPT ports
+2. lpt - to interface any number of usual and unusual (say, PCI add-on cards) ports
+3. t6963 - very special module to show pictures on my LCD (with internal toshiba 6963-compatible 
+controller). This is where I gave up doing things 'the universal' way and had lots of distinct 
+things (like pixel size and controller interface of the LCD).
 
-"grub_file_seek (file, real_size + GRUB_DISK_SECTOR_SIZE);"
+Now I have two more question:
+1. how to make delays of 200ns in code?
+Oh, yes, I've noticed there is a function to make microsecond waits, but still, is there a way to 
+make nanosecond wait?
 
-and
+2. what to do next? I have a local branch of bazaar repo and commit to it. What to do next with it?
 
-"prot_size =3D grub_file_size (file) - real_size - GRUB_DISK_SECTOR_SIZE;"
-
-I want to know why there is another sector, I mean GRUB_DISK_SECTOR_SIZE ?
-
-Thanks,
-Baisheng
-
-
-2011/2/10 Baisheng Wang <baisheng.wang.cn@gmail.com>
-
-> Dear all:
+On 15.12.2010 02:22, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
+> On 12/15/2010 12:06 AM, Jordan wrote:
+>> Kirill,
+>>
+>> Creating a new module is the easy part.  As a newbie myself, recently I
+>> found this blog helpful: http://blog.fpmurphy.com/2010/06/grub2-modules.html
+>> .
+>>
+>> As far as writing C or assembly code to talk to the LPT port, there are
+>> plenty of articles out there (like this one:
+>> http://logix4u.net/Legacy_Ports/Parallel_Port/A_tutorial_on_Parallel_port_In
+>> terfacing.html ) that show what I/O addresses are generally used for what.
+>>
+>>
+> If you use any external code (there shouldn't be any need), please first
+> tell which code it is, so we can check for license compatibility
+>> Jordan Strub
+>>
+>> -----Original Message-----
+>> From: grub-devel-bounces+jordan=tystent.net@gnu.org
+>> [mailto:grub-devel-bounces+jordan=tystent.net@gnu.org] On Behalf Of Kirill
+>> Kuprijanov
+>> Sent: Tuesday, December 14, 2010 12:55 PM
+>> To: grub-devel@gnu.org
+>> Subject: LPT
+>>
+>> Hello,
+>>
+>> I have a motherboard with LCD indicator attached to it's LPT port. I would
+>> like to make grub show
+>> some early splash screen on it. All the things regarding protocol and pin
+>> assignments are ok, as I
+>> already have a programm to show stuff on LCD from OS (Debian). So the
+>> question is "how to make a
+>> grub module that is capable of setting levels on LPT pins?" and a second one
+>> is "how to make use of
+>> it during bootup procedure?
+>>
+>> Thanks in advance,
+>> Kirill
+>>
+>>
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> http://lists.gnu.org/mailman/listinfo/grub-devel
+>>
+>>
+>>
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> http://lists.gnu.org/mailman/listinfo/grub-devel
+>>
+>>
 >
-> In the file grub-1.98/loader/i386/linux.c, for the variable prot_size, wh=
-y
-> subtract GRUB_DISK_SECTOR_SIZE ?
->
-> Thanks & Regards,
-> Baisheng
 >
 >
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
 
---0016368e2c94f07ae4049bed0d1c
-Content-Type: text/html; charset=GB2312
-Content-Transfer-Encoding: quoted-printable
 
-<br>Let me clarify again.<br><br>In grub-1.98/loader/i386/linux.c, for the =
-code lines=A3=BA<br><br>&quot;grub_file_seek (file, real_size + GRUB_DISK_S=
-ECTOR_SIZE);&quot;<br><br>and<br><br>&quot;prot_size =3D grub_file_size (fi=
-le) - real_size - GRUB_DISK_SECTOR_SIZE;&quot;<br>
-<br>I want to know why there is another sector, I mean GRUB_DISK_SECTOR_SIZ=
-E ?<br><br>Thanks,<br>Baisheng<br><br><br><div class=3D"gmail_quote">2011/2=
-/10 Baisheng Wang <span dir=3D"ltr">&lt;<a href=3D"http://baisheng.wang.cn"=
->baisheng.wang.cn</a>@<a href=3D"http://gmail.com">gmail.com</a>&gt;</span>=
-<br>
-<blockquote class=3D"gmail_quote" style=3D"margin: 0pt 0pt 0pt 0.8ex; borde=
-r-left: 1px solid rgb(204, 204, 204); padding-left: 1ex;">Dear all:<br><br>=
-In the file grub-1.98/loader/i386/linux.c, for the variable prot_size, why =
-subtract GRUB_DISK_SECTOR_SIZE ?<br>
-<br>Thanks &amp; Regards,<br><font color=3D"#888888">Baisheng<br><br>
-</font></blockquote></div><br>
-
---0016368e2c94f07ae4049bed0d1c--
 
