@@ -1,42 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1PrYc6-0002AH-Gv
-	for mharc-grub-devel@gnu.org; Mon, 21 Feb 2011 11:27:54 -0500
-Received: from [140.186.70.92] (port=35576 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1PrYc2-00028v-KM
-	for grub-devel@gnu.org; Mon, 21 Feb 2011 11:27:52 -0500
+	id 1PrYsh-0001pQ-Hi
+	for mharc-grub-devel@gnu.org; Mon, 21 Feb 2011 11:45:03 -0500
+Received: from [140.186.70.92] (port=50367 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1PrYse-0001ls-50
+	for grub-devel@gnu.org; Mon, 21 Feb 2011 11:45:01 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <psusi@cfl.rr.com>) id 1PrYc1-00036B-MS
-	for grub-devel@gnu.org; Mon, 21 Feb 2011 11:27:50 -0500
-Received: from cdptpa-omtalb.mail.rr.com ([75.180.132.123]:56341)
+	(envelope-from <cjwatson@ubuntu.com>) id 1PrYsW-0006dB-BE
+	for grub-devel@gnu.org; Mon, 21 Feb 2011 11:44:53 -0500
+Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:60969)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <psusi@cfl.rr.com>) id 1PrYc1-00035W-JL
-	for grub-devel@gnu.org; Mon, 21 Feb 2011 11:27:49 -0500
-Authentication-Results: cdptpa-omtalb.mail.rr.com smtp.user=psusi@cfl.rr.com;
-	auth=pass (PLAIN)
-X-Authority-Analysis: v=1.1 cv=tLsyj04/L/SH/N6p42ldY6jXDYWe4pX5hAm6uRA1LKo=
-	c=1 sm=0 a=8nJEP1OIZ-IA:10 a=pg4Dpxby4z7sZisWVyJ9NA==:17
-	a=SkdmS-CqyKS5lgaViRsA:9 a=jzMCb0n9i6tNokAAl_RCdc__s4EA:4
-	a=wPNLvfGTeEIA:10 a=pg4Dpxby4z7sZisWVyJ9NA==:117
-X-Cloudmark-Score: 0
-X-Originating-IP: 72.242.190.170
-Received: from [72.242.190.170] ([72.242.190.170:4902] helo=[10.1.1.235])
-	by cdptpa-oedge02.mail.rr.com (envelope-from <psusi@cfl.rr.com>)
-	(ecelerity 2.2.3.46 r()) with ESMTPA
-	id 7A/C6-05134-182926D4; Mon, 21 Feb 2011 16:27:46 +0000
-Message-ID: <4D62927F.3020709@cfl.rr.com>
-Date: Mon, 21 Feb 2011 11:27:43 -0500
-From: Phillip Susi <psusi@cfl.rr.com>
-User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
-	rv:1.9.2.13) Gecko/20101207 Thunderbird/3.1.7
-MIME-Version: 1.0
+	(envelope-from <cjwatson@ubuntu.com>) id 1PrYsW-0006cr-6k
+	for grub-devel@gnu.org; Mon, 21 Feb 2011 11:44:52 -0500
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost03.mail.zen.net.uk with esmtps
+	(TLS-1.0:RSA_AES_256_CBC_SHA1:32) (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1PrYsT-0001Mg-Qh
+	for grub-devel@gnu.org; Mon, 21 Feb 2011 16:44:50 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 4.72)
+	(envelope-from <cjwatson@ubuntu.com>) id 1PrYsS-0007KV-Gl
+	for grub-devel@gnu.org; Mon, 21 Feb 2011 16:44:48 +0000
+Date: Mon, 21 Feb 2011 16:44:48 +0000
+From: Colin Watson <cjwatson@ubuntu.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-X-Enigmail-Version: 1.1.1
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 75.180.132.123
-Subject: boot.S vs diskboot.S
+Message-ID: <20110221164448.GQ29629@riva.ucam.org>
+References: <4D62927F.3020709@cfl.rr.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <4D62927F.3020709@cfl.rr.com>
+User-Agent: Mutt/1.5.20 (2009-06-14)
+X-Originating-Smarthost03-IP: [82.69.40.219]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-Received-From: 212.23.3.142
+Subject: Re: boot.S vs diskboot.S
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,11 +45,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 21 Feb 2011 16:27:52 -0000
+X-List-Received-Date: Mon, 21 Feb 2011 16:45:01 -0000
 
-What is the difference between these two files?  It looks like boot.S
-contains a BPB and is meant to be used when installing grub to the
-partition boot sector of a FAT or NTFS partition, and diskboot.S does
-not, and is meant to be used as the MBR.  It looks like boot.S is used
-in the MBR anyway though.
+On Mon, Feb 21, 2011 at 11:27:43AM -0500, Phillip Susi wrote:
+> What is the difference between these two files?  It looks like boot.S
+> contains a BPB and is meant to be used when installing grub to the
+> partition boot sector of a FAT or NTFS partition, and diskboot.S does
+> not, and is meant to be used as the MBR.  It looks like boot.S is used
+> in the MBR anyway though.
+
+boot.S is the thing you put in your boot sector, whether that's the
+master boot sector or a partition boot sector.  diskboot.S is prepended
+to core.img when it's being booted from a hard disk, so when GRUB is
+installed to the MBR it would reside in the second sector.  boot.S jumps
+to diskboot.S which in turn jumps to the GRUB kernel proper.
+
+Whether FAT or NTFS is in use is not relevant here.
+
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
