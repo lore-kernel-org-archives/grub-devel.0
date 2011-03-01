@@ -1,38 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1PrYsh-0001pQ-Hi
-	for mharc-grub-devel@gnu.org; Mon, 21 Feb 2011 11:45:03 -0500
-Received: from [140.186.70.92] (port=50367 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1PrYse-0001ls-50
-	for grub-devel@gnu.org; Mon, 21 Feb 2011 11:45:01 -0500
+	id 1PunWJ-00026W-I7
+	for mharc-grub-devel@gnu.org; Wed, 02 Mar 2011 09:59:19 -0500
+Received: from [140.186.70.92] (port=53309 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1PuKFP-0003Ym-Va
+	for grub-devel@gnu.org; Tue, 01 Mar 2011 02:43:57 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1PrYsW-0006dB-BE
-	for grub-devel@gnu.org; Mon, 21 Feb 2011 11:44:53 -0500
-Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:60969)
+	(envelope-from <dh.come@gmail.com>) id 1PuKFO-0004qd-Gi
+	for grub-devel@gnu.org; Tue, 01 Mar 2011 02:43:55 -0500
+Received: from mail-vx0-f169.google.com ([209.85.220.169]:56867)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1PrYsW-0006cr-6k
-	for grub-devel@gnu.org; Mon, 21 Feb 2011 11:44:52 -0500
-Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost03.mail.zen.net.uk with esmtps
-	(TLS-1.0:RSA_AES_256_CBC_SHA1:32) (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>) id 1PrYsT-0001Mg-Qh
-	for grub-devel@gnu.org; Mon, 21 Feb 2011 16:44:50 +0000
-Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 4.72)
-	(envelope-from <cjwatson@ubuntu.com>) id 1PrYsS-0007KV-Gl
-	for grub-devel@gnu.org; Mon, 21 Feb 2011 16:44:48 +0000
-Date: Mon, 21 Feb 2011 16:44:48 +0000
-From: Colin Watson <cjwatson@ubuntu.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20110221164448.GQ29629@riva.ucam.org>
-References: <4D62927F.3020709@cfl.rr.com>
+	(envelope-from <dh.come@gmail.com>) id 1PuKFO-0004qC-By
+	for grub-devel@gnu.org; Tue, 01 Mar 2011 02:43:54 -0500
+Received: by vxc38 with SMTP id 38so4922135vxc.0
+	for <grub-devel@gnu.org>; Mon, 28 Feb 2011 23:43:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:date:message-id:subject:from:to
+	:content-type; bh=PUpByhaLgFf52VoZJ9Pc9j65/IEfHOcU9qc7dTu7acA=;
+	b=QGePe5zK8cHy8qegeHxqAnQwbqKd4Iig0bmejneQvaOoAPoRW62kKsJc2ki/BpFXjv
+	uzQ+XYulUqDQKSxNLR3bNOD38WnN+zsEaBBJoB/H2mEeTcOIcr1GYCpj9zDsnWE7HvW6
+	qpSbunrTUS1vXJnMupDNFjgN/HUTxu96i7kcE=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	b=wYqfz3kxSv0u9qnSRvnrdMhkWJX8ai8t1mMN03avj3eeDlWPD0LN2/uAEsfWCVOtyx
+	q76hePZS+ATuLZ6rTDhtSBTmtxTeFpLiIWDD+KPHbvVAw8M2JoBZYObjd4u0/ghyE2Gg
+	kGQJ/C+1OnBuiE93bZ7UNOZVPIvrJlL1Yt6X0=
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <4D62927F.3020709@cfl.rr.com>
-User-Agent: Mutt/1.5.20 (2009-06-14)
-X-Originating-Smarthost03-IP: [82.69.40.219]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-X-Received-From: 212.23.3.142
-Subject: Re: boot.S vs diskboot.S
+Received: by 10.52.166.136 with SMTP id zg8mr11021699vdb.18.1298965432988;
+	Mon, 28 Feb 2011 23:43:52 -0800 (PST)
+Received: by 10.52.161.72 with HTTP; Mon, 28 Feb 2011 23:43:52 -0800 (PST)
+Date: Tue, 1 Mar 2011 15:43:52 +0800
+Message-ID: <AANLkTimCxrR=dia_iSosvEyBFw+Nou19ONcXax0gmNty@mail.gmail.com>
+From: "Hui.Du" <dh.come@gmail.com>
+To: grub-devel@gnu.org
+Content-Type: multipart/alternative; boundary=bcaec53f953b357340049d66f565
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+X-Received-From: 209.85.220.169
+X-Mailman-Approved-At: Wed, 02 Mar 2011 09:59:17 -0500
+Subject: Do you think it is possible to develop a tool, which can boot all
+ OS(windows, Linux, Mac OS X)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,23 +50,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 21 Feb 2011 16:45:01 -0000
+X-List-Received-Date: Tue, 01 Mar 2011 07:43:57 -0000
 
-On Mon, Feb 21, 2011 at 11:27:43AM -0500, Phillip Susi wrote:
-> What is the difference between these two files?  It looks like boot.S
-> contains a BPB and is meant to be used when installing grub to the
-> partition boot sector of a FAT or NTFS partition, and diskboot.S does
-> not, and is meant to be used as the MBR.  It looks like boot.S is used
-> in the MBR anyway though.
+--bcaec53f953b357340049d66f565
+Content-Type: text/plain; charset=UTF-8
 
-boot.S is the thing you put in your boot sector, whether that's the
-master boot sector or a partition boot sector.  diskboot.S is prepended
-to core.img when it's being booted from a hard disk, so when GRUB is
-installed to the MBR it would reside in the second sector.  boot.S jumps
-to diskboot.S which in turn jumps to the GRUB kernel proper.
-
-Whether FAT or NTFS is in use is not relevant here.
+Hi,
+I think the tool is very helpful that can boot all widely-used OS.
+1. The tool is not a part of a specified OS, it is installed before any OS
+setup, after it is installed you can install OS(Windows, Linux, Mac OS X).
+2. Whenever a OS is re-installed, the co-exist OS do not have any side
+effect, the tool can boot all OS still.
+3. Whenever an OS can not be booted, the tool can recovery error.
+4. The tool can find and config the OS boot list through checking the disk
+of a computer .
 
 -- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+
+*Best Regard
+Du Hui*
+
+--bcaec53f953b357340049d66f565
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+Hi,<div>I think the tool is very helpful that can boot all widely-used OS.<=
+/div><div>1. The tool is not a part of a=C2=A0specified=C2=A0OS, it is inst=
+alled before any OS setup, after it is installed you can install OS(Windows=
+, Linux, Mac OS X).</div>
+<div>2. Whenever a OS is re-installed, the co-exist OS do not have any side=
+ effect, the tool can boot all OS still.</div><div>3. Whenever an OS can no=
+t be booted, the tool can recovery error.</div><div>4. The tool can find an=
+d config the OS boot list through checking the disk of a computer .</div>
+<div><br>-- <br><br><b><font face=3D"&#39;comic sans ms&#39;, sans-serif" s=
+ize=3D"4" color=3D"#FF6600">Best Regard=C2=A0</font> <br><font face=3D"verd=
+ana, sans-serif" size=3D"4" color=3D"#FF6600">Du Hui</font></b><br>
+</div>
+
+--bcaec53f953b357340049d66f565--
 
