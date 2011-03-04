@@ -1,35 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Pusay-0003by-WD
-	for mharc-grub-devel@gnu.org; Wed, 02 Mar 2011 15:24:29 -0500
-Received: from [140.186.70.92] (port=42680 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Pusav-0003bl-HT
-	for grub-devel@gnu.org; Wed, 02 Mar 2011 15:24:26 -0500
+	id 1PvsGs-0005v0-Qo
+	for mharc-grub-devel@gnu.org; Sat, 05 Mar 2011 09:15:50 -0500
+Received: from [140.186.70.92] (port=41207 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1PvMCQ-0003hU-8N
+	for grub-devel@gnu.org; Thu, 03 Mar 2011 23:01:07 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <pjones@redhat.com>) id 1Pusau-0006nU-9I
-	for grub-devel@gnu.org; Wed, 02 Mar 2011 15:24:25 -0500
-Received: from mx1.redhat.com ([209.132.183.28]:52472)
+	(envelope-from <zhaowei1334@163.com>) id 1PvMCP-0005XU-EG
+	for grub-devel@gnu.org; Thu, 03 Mar 2011 23:01:06 -0500
+Received: from m13-31.163.com ([220.181.13.31]:46364)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <pjones@redhat.com>) id 1Pusat-0006nJ-Pm
-	for grub-devel@gnu.org; Wed, 02 Mar 2011 15:24:24 -0500
-Received: from int-mx12.intmail.prod.int.phx2.redhat.com
-	(int-mx12.intmail.prod.int.phx2.redhat.com [10.5.11.25])
-	by mx1.redhat.com (8.14.4/8.14.4) with ESMTP id p22KOLRd006770
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
-	for <grub-devel@gnu.org>; Wed, 2 Mar 2011 15:24:21 -0500
-Received: from pjones4.install.bos.redhat.com (pjones4.install.bos.redhat.com
-	[10.16.52.154])
-	by int-mx12.intmail.prod.int.phx2.redhat.com (8.14.4/8.14.4) with ESMTP
-	id p22KOLJX030488; Wed, 2 Mar 2011 15:24:21 -0500
-From: Peter Jones <pjones@redhat.com>
+	(envelope-from <zhaowei1334@163.com>) id 1PvMCO-0005TE-9Z
+	for grub-devel@gnu.org; Thu, 03 Mar 2011 23:01:05 -0500
+Received: from zhaowei1334 ( [123.138.215.98] ) by ajax-webmail-wmsvr31
+	(Coremail) ; Fri, 4 Mar 2011 12:00:37 +0800 (CST)
+Date: Fri, 4 Mar 2011 12:00:37 +0800 (CST)
+From: =?GBK?B?1dTOsA==?= <zhaowei1334@163.com>
 To: grub-devel@gnu.org
-Date: Wed,  2 Mar 2011 15:24:16 -0500
-Message-Id: <1299097456-9033-1-git-send-email-pjones@redhat.com>
-X-Scanned-By: MIMEDefang 2.68 on 10.5.11.25
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 209.132.183.28
-Cc: 
-Subject: [PATCH] Make grub_test_assert() correctly format its output.
+Message-ID: <506451df.148b8.12e7f0637c7.Coremail.zhaowei1334@163.com>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_224666_1606662341.1299211237319"
+X-Originating-IP: [123.138.215.98]
+X-Priority: 3
+X-Mailer: Coremail Webmail Server Version SP_ntes V3.5 build
+	110215(12912.3637.3636) Copyright (c) 2002-2011 www.mailtech.cn 163com
+X-CM-CTRLDATA: VAd4d2Zvb3Rlcl9odG09MzYwOjgx
+X-CM-TRANSID: H8GowKD7T63lY3BN9DgkAA--.27210W
+X-CM-SenderInfo: 52kd041hlrjjqu6rljoofrz/1tbitxn3mU0vIMgsGAABs-
+X-Coremail-Antispam: 1U5529EdanIXcx71UUUUU7vcSsGvfC2KfnxnUU==
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6, seldom 2.4 (older,
+	4)
+X-Received-From: 220.181.13.31
+X-Mailman-Approved-At: Sat, 05 Mar 2011 09:15:49 -0500
+Subject: How To Install Grub
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,168 +45,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 02 Mar 2011 20:24:26 -0000
+X-List-Received-Date: Fri, 04 Mar 2011 04:01:07 -0000
 
-The old code gives arguments to a printf function which can't work
-correctly, and the compiler complains.
----
- grub-core/tests/example_functional_test.c |    2 +-
- grub-core/tests/lib/test.c                |   88 +++++++++++++++++++++++++++--
- include/grub/test.h                       |   10 ++-
- 3 files changed, 90 insertions(+), 10 deletions(-)
+------=_Part_224666_1606662341.1299211237319
+Content-Type: text/plain; charset=GBK
+Content-Transfer-Encoding: 7bit
 
-diff --git a/grub-core/tests/example_functional_test.c b/grub-core/tests/example_functional_test.c
-index 5259881..0c69749 100644
---- a/grub-core/tests/example_functional_test.c
-+++ b/grub-core/tests/example_functional_test.c
-@@ -24,7 +24,7 @@ static void
- example_test (void)
- {
-   /* Check if 1st argument is true and report with default error message.  */
--  grub_test_assert (1 == 1);
-+  grub_test_assert (1 == 1, "1 equal 1 expected");
- 
-   /* Check if 1st argument is true and report with custom error message.  */
-   grub_test_assert (2 == 2, "2 equal 2 expected");
-diff --git a/grub-core/tests/lib/test.c b/grub-core/tests/lib/test.c
-index 06d78b7..e3e777c 100644
---- a/grub-core/tests/lib/test.c
-+++ b/grub-core/tests/lib/test.c
-@@ -42,22 +42,75 @@ typedef struct grub_test_failure *grub_test_failure_t;
- grub_test_t grub_test_list;
- static grub_test_failure_t failure_list;
- 
--static void
--add_failure (const char *file,
--	     const char *funp,
--	     grub_uint32_t line, const char *fmt, va_list args)
-+static grub_test_failure_t
-+failure_start(const char *file, const char *funp, grub_uint32_t line);
-+static grub_test_failure_t
-+failure_start(const char *file, const char *funp, grub_uint32_t line)
- {
-   grub_test_failure_t failure;
- 
-   failure = (grub_test_failure_t) grub_malloc (sizeof (*failure));
-   if (!failure)
--    return;
-+    return NULL;
- 
-   failure->file = grub_strdup (file ? : "<unknown_file>");
-+  if (!failure->file)
-+    {
-+      grub_free(failure);
-+      return NULL;
-+    }
-+
-   failure->funp = grub_strdup (funp ? : "<unknown_function>");
-+  if (!failure->funp)
-+    {
-+      grub_free(failure->file);
-+      grub_free(failure);
-+      return NULL;
-+    }
-+
-   failure->line = line;
--  failure->message = grub_xvasprintf (fmt, args);
- 
-+  failure->message = NULL;
-+
-+  return failure;
-+}
-+
-+static void
-+failure_append_vtext(grub_test_failure_t failure, const char *fmt, va_list args);
-+static void
-+failure_append_vtext(grub_test_failure_t failure, const char *fmt, va_list args)
-+{
-+  char *msg = grub_xvasprintf(fmt, args);
-+  if (failure->message)
-+    {
-+      char *oldmsg = failure->message;
-+
-+      failure->message = grub_xasprintf("%s%s", oldmsg, msg);
-+      grub_free(oldmsg);
-+    }
-+  else
-+    {
-+      failure->message = msg;
-+    }
-+}
-+
-+static void
-+failure_append_text(grub_test_failure_t failure, const char *fmt, ...)
-+{
-+  va_list args;
-+
-+  va_start(args, fmt);
-+  failure_append_vtext(failure, fmt, args);
-+  va_end(args);
-+}
-+
-+static void
-+add_failure (const char *file,
-+	     const char *funp,
-+	     grub_uint32_t line, const char *fmt, va_list args)
-+{
-+  grub_test_failure_t failure = failure_start(file, funp, line);
-+  failure_append_text(failure, fmt, args);
-   grub_list_push (GRUB_AS_LIST_P (&failure_list), GRUB_AS_LIST (failure));
- }
- 
-@@ -100,6 +153,29 @@ grub_test_nonzero (int cond,
- }
- 
- void
-+grub_test_assert_helper (int cond, const char *file, const char *funp,
-+			 grub_uint32_t line, const char *condstr,
-+			 const char *fmt, ...)
-+{
-+  va_list ap;
-+  grub_test_failure_t failure;
-+
-+  if (cond)
-+    return;
-+
-+  failure = failure_start(file, funp, line);
-+  failure_append_text(failure, "assert failed: %s ", condstr);
-+
-+  va_start(ap, fmt);
-+
-+  failure_append_vtext(failure, fmt, ap);
-+
-+  va_end(ap);
-+
-+  grub_list_push (GRUB_AS_LIST_P (&failure_list), GRUB_AS_LIST (failure));
-+}
-+
-+void
- grub_test_register (const char *name, void (*test_main) (void))
- {
-   grub_test_t test;
-diff --git a/include/grub/test.h b/include/grub/test.h
-index 336d3b6..3f0bd9f 100644
---- a/include/grub/test.h
-+++ b/include/grub/test.h
-@@ -53,10 +53,14 @@ void grub_test_nonzero (int cond, const char *file,
-   __attribute__ ((format (printf, 5, 6)));
- 
- /* Macro to fill in location details and an optional error message.  */
-+void grub_test_assert_helper (int cond, const char *file,
-+			     const char *func, grub_uint32_t line,
-+			     const char *condstr, const char *fmt, ...)
-+  __attribute__ ((format (printf, 6, 7)));
-+
- #define grub_test_assert(cond, ...)				\
--  grub_test_nonzero(cond, GRUB_FILE, __FUNCTION__, __LINE__,	\
--		    ## __VA_ARGS__,				\
--		    "assert failed: %s", #cond)
-+  grub_test_assert_helper(cond, GRUB_FILE, __FUNCTION__, __LINE__,	\
-+			  #cond, ## __VA_ARGS__);
- 
- /* Macro to define a unit test.  */
- #define GRUB_UNIT_TEST(name, funp)		\
--- 
-1.7.3.1
+                  hello, We meet a truble that install grub:
+                   configure: error: bison is not found ,if you are free ,please solve the problem thank you
+
+------=_Part_224666_1606662341.1299211237319
+Content-Type: text/html; charset=GBK
+Content-Transfer-Encoding: 7bit
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; hello, We meet a truble that install grub:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; configure: error: bison is not found ,if you are free ,please solve the problem thank you<br>        
+<br><br><span title="neteasefooter"><span id="netease_mail_footer"></span></span>
+------=_Part_224666_1606662341.1299211237319--
 
 
