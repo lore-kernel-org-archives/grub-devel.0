@@ -1,46 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1PvsNv-0008IU-1t
-	for mharc-grub-devel@gnu.org; Sat, 05 Mar 2011 09:23:07 -0500
-Received: from [140.186.70.92] (port=53730 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1PvsNn-0008H9-S1
-	for grub-devel@gnu.org; Sat, 05 Mar 2011 09:23:05 -0500
+	id 1PxNMr-0008Bn-3x
+	for mharc-grub-devel@gnu.org; Wed, 09 Mar 2011 12:40:13 -0500
+Received: from [140.186.70.92] (port=36439 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1PxNMn-000899-5O
+	for grub-devel@gnu.org; Wed, 09 Mar 2011 12:40:10 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <famcool@gmail.com>) id 1PvsNj-0008N1-1s
-	for grub-devel@gnu.org; Sat, 05 Mar 2011 09:22:59 -0500
-Received: from mail-iw0-f169.google.com ([209.85.214.169]:45920)
+	(envelope-from <alfaomega08@gmail.com>) id 1PxNMm-0003jk-3Y
+	for grub-devel@gnu.org; Wed, 09 Mar 2011 12:40:08 -0500
+Received: from mail-vx0-f169.google.com ([209.85.220.169]:44142)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <famcool@gmail.com>) id 1PvsNi-0008Mu-V2
-	for grub-devel@gnu.org; Sat, 05 Mar 2011 09:22:55 -0500
-Received: by iwl42 with SMTP id 42so3671845iwl.0
-	for <grub-devel@gnu.org>; Sat, 05 Mar 2011 06:22:54 -0800 (PST)
+	(envelope-from <alfaomega08@gmail.com>) id 1PxNMl-0003jY-UV
+	for grub-devel@gnu.org; Wed, 09 Mar 2011 12:40:08 -0500
+Received: by vxc38 with SMTP id 38so890132vxc.0
+	for <grub-devel@gnu.org>; Wed, 09 Mar 2011 09:40:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:in-reply-to:references:from:date
-	:message-id:subject:to:content-type:content-transfer-encoding;
-	bh=wuAkTud1sNRtg5k4FUfH2S/KRQNWO7ODjFNfh3fB9+k=;
-	b=OhwbMh0pf6DJfc9vOPvaLxNvgNpzZqFqRXfecZgtPl/lKB7WFU4fbEf2Yi9P3pZQXi
-	tf/fGAML4ZxudFcp1D10zQ2p7/u6bV3FFTwjSB4ZPa+Y18aqNqezmrDJ8A06fafUiGzb
-	KHOf1mDhd3LXyXMn83Gz97vLbCCnWC4qiViZY=
+	h=domainkey-signature:mime-version:date:message-id:subject:from:to
+	:content-type; bh=LPlMIcuA+IUvS+bVhR/mwm3hnW9QSns32doArNw554A=;
+	b=bv+fI+/lOOp90i8eJDk2vRGm8MWdrYdNRnpj2EVlOmCFJg38M86cmnsaxZKPhHFPpd
+	YTbhgVmmgHoZoIylSUb9GWTZmC7LIYB7urVcFKV4YUm5qz6leIFYht0owJiF/CpuFa3f
+	vXfceQUR91tdy3uLCGfqZKDn6v6m2yBg7LUK8=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
-	:content-type:content-transfer-encoding;
-	b=oqfLmh497807T0jpFWPavlV/CDdBSg48L123Cq1ZbBO5ErNHSbj3lzBC07/uBK5aWN
-	eviJf8pWNfKZsfgYBKQLISoTm0L+UiMjN8m5sSGAf84lptNjY+XONw/6AiLgHHZFQjcp
-	wwGCFbacPs/0YOKCgG4qpWOQnTla0gqS+8Jao=
-Received: by 10.42.169.138 with SMTP id b10mr2291786icz.223.1299334974044;
-	Sat, 05 Mar 2011 06:22:54 -0800 (PST)
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	b=bJbRhsN1UjjHmST0fbByihhdsxwaMHG4cTqR/tB/r4uzekghjFJYUOnNDXx2puO2BK
+	/BlnFPfNePUE/HDXLAR2MAA4V7I7ue7fiqTVdAZjmQyvVfjvBiG64xUEh1F0TEGaKd1O
+	QuRp+GD8M7vXtbed7DinfBwb+f41+HHbnHVBg=
 MIME-Version: 1.0
-Received: by 10.42.164.199 with HTTP; Sat, 5 Mar 2011 06:22:34 -0800 (PST)
-In-Reply-To: <506451df.148b8.12e7f0637c7.Coremail.zhaowei1334@163.com>
-References: <506451df.148b8.12e7f0637c7.Coremail.zhaowei1334@163.com>
-From: Feiran Zheng <famcool@gmail.com>
-Date: Sat, 5 Mar 2011 22:22:34 +0800
-Message-ID: <AANLkTi=0CzuXz9O_KZdk5t7NB+j0PLNYd-MvY5cxj9hw@mail.gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Received: by 10.52.90.109 with SMTP id bv13mr4391827vdb.237.1299692405949;
+	Wed, 09 Mar 2011 09:40:05 -0800 (PST)
+Received: by 10.220.180.140 with HTTP; Wed, 9 Mar 2011 09:40:05 -0800 (PST)
+Date: Wed, 9 Mar 2011 18:40:05 +0100
+Message-ID: <AANLkTimoqtJ0O6bN2K68jViqx5cXVZopjnm5x0krp4UR@mail.gmail.com>
+From: AlfaOmega08 <alfaomega08@gmail.com>
+To: grub-devel@gnu.org
+Content-Type: multipart/alternative; boundary=20cf307f38e02c8313049e103864
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 209.85.214.169
-Subject: Re: How To Install Grub
+X-Received-From: 209.85.220.169
+Subject: Unable to boot from ISO using 1.99rc1
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,39 +48,57 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 05 Mar 2011 14:23:05 -0000
+X-List-Received-Date: Wed, 09 Mar 2011 17:40:10 -0000
 
-Bison is a compiler that is needed to compile grub, you need to
-install it first, either via your system's package management system
-or compile from source.
+--20cf307f38e02c8313049e103864
+Content-Type: text/plain; charset=ISO-8859-1
 
-See [1] for more info on how to install Bison. You'll probably also
-need other packages required by GRUB, please check README file in GRUB
-source.
+Hi. I'm having problem to boot my own multiboot-compliant kernel from a
+CD/DVD. Using GRUB2 1.98 I did this:
+grub-mkimage -p /boot -o core.img -O i386-pc biosdisk iso9660 multiboot
+configfile
+cat /usr/lib/grub/i386-pc/cdboot.img core.img > eltorito.img
 
-[1] http://www.gnu.org/software/bison/
+then I prepared a directory like this:
+/
+ boot/
+   grub/
+     eltorito.img
+     grub.cfg
+   kernel.sys
 
-=E5=9C=A8 2011=E5=B9=B43=E6=9C=884=E6=97=A5 =E4=B8=8B=E5=8D=8812:00=EF=BC=
-=8C=E8=B5=B5=E4=BC=9F <zhaowei1334@163.com> =E5=86=99=E9=81=93=EF=BC=9A
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 hello, We meet a truble that install grub:
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 configure: error: bison is not found ,=
-if you are free
-> ,please solve the problem thank you
->
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
->
+And using mkisofs specifing eltorito.img as boot image and other parameters
+I was able to boot my kernel. However with 1.99rc1 this doesn't seem to work
+anymore.
+I always end up to the grub shell (not the rescue one). Playing a bit with
+commands, what I came to the conclusion that, even though I put the iso9660
+module in grub-mkimage grub isn't able to read the filesystem. The multiboot
+command always says "error: couldn't open file" and "ls (cd)" says "error:
+bad filename".
 
+Any suggestion?
 
+--20cf307f38e02c8313049e103864
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
 
---=20
-Best regards!
-Fam Zheng
+Hi. I&#39;m having problem to boot my own multiboot-compliant kernel from a=
+ CD/DVD. Using GRUB2 1.98 I did this:<br>grub-mkimage -p /boot -o core.img =
+-O i386-pc biosdisk iso9660 multiboot configfile<br>cat /usr/lib/grub/i386-=
+pc/cdboot.img core.img &gt; eltorito.img<br>
+
+<br>then I prepared a directory like this:<br>/<br>=A0boot/<br>=A0=A0 grub/=
+<br>=A0=A0=A0=A0 eltorito.img<br>=A0=A0=A0=A0 grub.cfg<br>=A0=A0 kernel.sys=
+<br><br>And using mkisofs specifing eltorito.img as boot image and other pa=
+rameters I was able to boot my kernel. However with 1.99rc1 this doesn&#39;=
+t seem to work anymore.<br>
+
+I always end up to the grub shell (not the rescue one). Playing a bit with =
+commands, what I came to the conclusion that, even though I put the iso9660=
+ module in grub-mkimage grub isn&#39;t able to read the filesystem. The mul=
+tiboot command always says &quot;error: couldn&#39;t open file&quot; and &q=
+uot;ls (cd)&quot; says &quot;error: bad filename&quot;.<br>
+<br>Any suggestion?<br>
+
+--20cf307f38e02c8313049e103864--
 
