@@ -1,41 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1PxNMr-0008Bn-3x
-	for mharc-grub-devel@gnu.org; Wed, 09 Mar 2011 12:40:13 -0500
-Received: from [140.186.70.92] (port=36439 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1PxNMn-000899-5O
-	for grub-devel@gnu.org; Wed, 09 Mar 2011 12:40:10 -0500
+	id 1PxNVL-0004dW-7a
+	for mharc-grub-devel@gnu.org; Wed, 09 Mar 2011 12:48:59 -0500
+Received: from [140.186.70.92] (port=55282 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1PxNVE-0004Z6-Eu
+	for grub-devel@gnu.org; Wed, 09 Mar 2011 12:48:57 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <alfaomega08@gmail.com>) id 1PxNMm-0003jk-3Y
-	for grub-devel@gnu.org; Wed, 09 Mar 2011 12:40:08 -0500
-Received: from mail-vx0-f169.google.com ([209.85.220.169]:44142)
+	(envelope-from <cjwatson@ubuntu.com>) id 1PxNVA-00069f-Jp
+	for grub-devel@gnu.org; Wed, 09 Mar 2011 12:48:49 -0500
+Received: from smarthost01.mail.zen.net.uk ([212.23.3.140]:37798)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <alfaomega08@gmail.com>) id 1PxNMl-0003jY-UV
-	for grub-devel@gnu.org; Wed, 09 Mar 2011 12:40:08 -0500
-Received: by vxc38 with SMTP id 38so890132vxc.0
-	for <grub-devel@gnu.org>; Wed, 09 Mar 2011 09:40:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:date:message-id:subject:from:to
-	:content-type; bh=LPlMIcuA+IUvS+bVhR/mwm3hnW9QSns32doArNw554A=;
-	b=bv+fI+/lOOp90i8eJDk2vRGm8MWdrYdNRnpj2EVlOmCFJg38M86cmnsaxZKPhHFPpd
-	YTbhgVmmgHoZoIylSUb9GWTZmC7LIYB7urVcFKV4YUm5qz6leIFYht0owJiF/CpuFa3f
-	vXfceQUR91tdy3uLCGfqZKDn6v6m2yBg7LUK8=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:date:message-id:subject:from:to:content-type;
-	b=bJbRhsN1UjjHmST0fbByihhdsxwaMHG4cTqR/tB/r4uzekghjFJYUOnNDXx2puO2BK
-	/BlnFPfNePUE/HDXLAR2MAA4V7I7ue7fiqTVdAZjmQyvVfjvBiG64xUEh1F0TEGaKd1O
-	QuRp+GD8M7vXtbed7DinfBwb+f41+HHbnHVBg=
+	(envelope-from <cjwatson@ubuntu.com>) id 1PxNVA-00068j-C7
+	for grub-devel@gnu.org; Wed, 09 Mar 2011 12:48:48 -0500
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost01.mail.zen.net.uk with esmtps
+	(TLS-1.0:RSA_AES_256_CBC_SHA1:32) (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>)
+	id 1PxNV6-0001ki-6y; Wed, 09 Mar 2011 17:48:44 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 4.72)
+	(envelope-from <cjwatson@ubuntu.com>)
+	id 1PxNV3-0002Ku-0M; Wed, 09 Mar 2011 17:48:41 +0000
+Date: Wed, 9 Mar 2011 17:48:40 +0000
+From: Colin Watson <cjwatson@ubuntu.com>
+To: Ian Jackson <Ian.Jackson@eu.citrix.com>, 617538@bugs.debian.org
+Message-ID: <20110309174840.GN31494@riva.ucam.org>
+References: <19831.45049.172606.321868@mariner.uk.xensource.com>
 MIME-Version: 1.0
-Received: by 10.52.90.109 with SMTP id bv13mr4391827vdb.237.1299692405949;
-	Wed, 09 Mar 2011 09:40:05 -0800 (PST)
-Received: by 10.220.180.140 with HTTP; Wed, 9 Mar 2011 09:40:05 -0800 (PST)
-Date: Wed, 9 Mar 2011 18:40:05 +0100
-Message-ID: <AANLkTimoqtJ0O6bN2K68jViqx5cXVZopjnm5x0krp4UR@mail.gmail.com>
-From: AlfaOmega08 <alfaomega08@gmail.com>
-To: grub-devel@gnu.org
-Content-Type: multipart/alternative; boundary=20cf307f38e02c8313049e103864
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 209.85.220.169
-Subject: Unable to boot from ISO using 1.99rc1
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <19831.45049.172606.321868@mariner.uk.xensource.com>
+User-Agent: Mutt/1.5.20 (2009-06-14)
+X-Originating-Smarthost01-IP: [82.69.40.219]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-Received-From: 212.23.3.140
+Cc: grub-devel@gnu.org
+Subject: Re: Bug#617538: update-grub (mk-grubconfig) does not support old
+ "xenkopt"
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,57 +47,84 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 09 Mar 2011 17:40:10 -0000
+X-List-Received-Date: Wed, 09 Mar 2011 17:48:57 -0000
 
---20cf307f38e02c8313049e103864
-Content-Type: text/plain; charset=ISO-8859-1
+On Wed, Mar 09, 2011 at 04:51:05PM +0000, Ian Jackson wrote:
+> The grub 2 config generator does not appear to support an equivalent
+> to the "xenkopt" option from old (grub 1) update-grub.
+> 
+> This is used to provide kernel command line arguments that apply only
+> when booting the kernel under Xen.  For example, a pvops kernel which
+> can boot dom0 vs. baremetal, and where a serial console is in use,
+> would normally want
+>    kopt="console=ttyS0,115200,8n1"
+>    xenkopt="console=hvc0"
+> since when booting under Xen the kernel needs to use the Xen console
+> rather than direct access to the serial port.
+> 
+> I suggest adding two variables
+>   GRUB_CMDLINE_LINUX_XEN
+>   GRUB_CMDLINE_LINUX_XEN_DEFAULT
+> which when specified /override/ the values of
+>   GRUB_CMDLINE_LINUX
+>   GRUB_CMDLINE_LINUX_DEFAULT
 
-Hi. I'm having problem to boot my own multiboot-compliant kernel from a
-CD/DVD. Using GRUB2 1.98 I did this:
-grub-mkimage -p /boot -o core.img -O i386-pc biosdisk iso9660 multiboot
-configfile
-cat /usr/lib/grub/i386-pc/cdboot.img core.img > eltorito.img
+Seems reasonable, although I think the naming is confusing; it's not
+necessarily obvious that GRUB_CMDLINE_LINUX_XEN overrides
+GRUB_CMDLINE_LINUX while GRUB_CMDLINE_XEN appends to it.  How about
+GRUB_CMDLINE_LINUX_XEN_REPLACE and
+GRUB_CMDLINE_LINUX_XEN_REPLACE_DEFAULT?  They're a bit long, but ...
 
-then I prepared a directory like this:
-/
- boot/
-   grub/
-     eltorito.img
-     grub.cfg
-   kernel.sys
+(CCing patch to grub-devel.)
 
-And using mkisofs specifing eltorito.img as boot image and other parameters
-I was able to boot my kernel. However with 1.99rc1 this doesn't seem to work
-anymore.
-I always end up to the grub shell (not the rescue one). Playing a bit with
-commands, what I came to the conclusion that, even though I put the iso9660
-module in grub-mkimage grub isn't able to read the filesystem. The multiboot
-command always says "error: couldn't open file" and "ls (cd)" says "error:
-bad filename".
+2011-03-09  Colin Watson  <cjwatson@ubuntu.com>
 
-Any suggestion?
+	* util/grub.d/20_linux_xen.in: Honour GRUB_CMDLINE_LINUX_XEN_REPLACE
+	and GRUB_CMDLINE_LINUX_XEN_REPLACE_DEFAULT, which replace
+	GRUB_CMDLINE_LINUX and GRUB_CMDLINE_LINUX_DEFAULT (complementing the
+	existing options which append).
+	* docs/grub.texi (Simple configuration): Document new options.
 
---20cf307f38e02c8313049e103864
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
+=== modified file 'docs/grub.texi'
+--- docs/grub.texi	2011-03-09 17:35:16 +0000
++++ docs/grub.texi	2011-03-09 17:46:20 +0000
+@@ -1114,8 +1114,14 @@ NetBSD.
+ 
+ @item GRUB_CMDLINE_XEN
+ @itemx GRUB_CMDLINE_XEN_DEFAULT
+-As @samp{GRUB_CMDLINE_LINUX} and @samp{GRUB_CMDLINE_LINUX_DEFAULT}, but for
+-Linux and Xen.
++The values of these options are appended to the values of
++@samp{GRUB_CMDLINE_LINUX} and @samp{GRUB_CMDLINE_LINUX_DEFAULT} for Linux
++and Xen menu entries.
++
++@item GRUB_CMDLINE_LINUX_XEN_REPLACE
++@item GRUB_CMDLINE_LINUX_XEN_REPLACE_DEFAULT
++The values of these options replace the values of @samp{GRUB_CMDLINE_LINUX}
++and @samp{GRUB_CMDLINE_LINUX_DEFAULT} for Linux and Xen menu entries.
+ 
+ @item GRUB_DISABLE_LINUX_UUID
+ Normally, @command{grub-mkconfig} will generate menu entries that use
 
-Hi. I&#39;m having problem to boot my own multiboot-compliant kernel from a=
- CD/DVD. Using GRUB2 1.98 I did this:<br>grub-mkimage -p /boot -o core.img =
--O i386-pc biosdisk iso9660 multiboot configfile<br>cat /usr/lib/grub/i386-=
-pc/cdboot.img core.img &gt; eltorito.img<br>
+=== modified file 'util/grub.d/20_linux_xen.in'
+--- util/grub.d/20_linux_xen.in	2011-02-11 13:00:54 +0000
++++ util/grub.d/20_linux_xen.in	2011-03-09 17:44:27 +0000
+@@ -51,6 +51,14 @@ else
+   LINUX_ROOT_DEVICE=UUID=${GRUB_DEVICE_UUID}
+ fi
+ 
++# Allow overriding GRUB_CMDLINE_LINUX and GRUB_CMDLINE_LINUX_DEFAULT.
++if [ "${GRUB_CMDLINE_LINUX_XEN_REPLACE}" ]; then
++  GRUB_CMDLINE_LINUX="${GRUB_CMDLINE_LINUX_XEN_REPLACE}"
++fi
++if [ "${GRUB_CMDLINE_LINUX_XEN_REPLACE_DEFAULT}" ]; then
++  GRUB_CMDLINE_LINUX_DEFAULT="${GRUB_CMDLINE_LINUX_XEN_REPLACE_DEFAULT}"
++fi
++
+ linux_entry ()
+ {
+   os="$1"
 
-<br>then I prepared a directory like this:<br>/<br>=A0boot/<br>=A0=A0 grub/=
-<br>=A0=A0=A0=A0 eltorito.img<br>=A0=A0=A0=A0 grub.cfg<br>=A0=A0 kernel.sys=
-<br><br>And using mkisofs specifing eltorito.img as boot image and other pa=
-rameters I was able to boot my kernel. However with 1.99rc1 this doesn&#39;=
-t seem to work anymore.<br>
-
-I always end up to the grub shell (not the rescue one). Playing a bit with =
-commands, what I came to the conclusion that, even though I put the iso9660=
- module in grub-mkimage grub isn&#39;t able to read the filesystem. The mul=
-tiboot command always says &quot;error: couldn&#39;t open file&quot; and &q=
-uot;ls (cd)&quot; says &quot;error: bad filename&quot;.<br>
-<br>Any suggestion?<br>
-
---20cf307f38e02c8313049e103864--
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
