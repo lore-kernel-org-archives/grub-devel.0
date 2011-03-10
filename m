@@ -1,42 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1PxYFJ-00017d-3N
-	for mharc-grub-devel@gnu.org; Thu, 10 Mar 2011 00:17:09 -0500
-Received: from [140.186.70.92] (port=53974 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1PxYFG-00017Q-Hs
-	for Grub-devel@gnu.org; Thu, 10 Mar 2011 00:17:07 -0500
+	id 1Pxpg2-00067v-BJ
+	for mharc-grub-devel@gnu.org; Thu, 10 Mar 2011 18:53:54 -0500
+Received: from [140.186.70.92] (port=36089 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Pxpfu-00065O-V6
+	for Grub-devel@gnu.org; Thu, 10 Mar 2011 18:53:51 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jackie.craig.sparks@gmail.com>) id 1PxYFB-00074w-1G
-	for Grub-devel@gnu.org; Thu, 10 Mar 2011 00:17:06 -0500
-Received: from mail-iy0-f169.google.com ([209.85.210.169]:34482)
+	(envelope-from <jackie.craig.sparks@gmail.com>) id 1Pxpfm-0004z5-OE
+	for Grub-devel@gnu.org; Thu, 10 Mar 2011 18:53:41 -0500
+Received: from mail-iw0-f169.google.com ([209.85.214.169]:44692)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jackie.craig.sparks@gmail.com>) id 1PxYFA-00074c-Sf
-	for Grub-devel@gnu.org; Thu, 10 Mar 2011 00:17:00 -0500
-Received: by iyf13 with SMTP id 13so1608352iyf.0
-	for <Grub-devel@gnu.org>; Wed, 09 Mar 2011 21:16:59 -0800 (PST)
+	(envelope-from <jackie.craig.sparks@gmail.com>) id 1Pxpfm-0004z0-Cw
+	for Grub-devel@gnu.org; Thu, 10 Mar 2011 18:53:38 -0500
+Received: by iwl42 with SMTP id 42so2787369iwl.0
+	for <Grub-devel@gnu.org>; Thu, 10 Mar 2011 15:53:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:date:message-id:subject:from:to
-	:content-type; bh=mkCg6nAboINVqW3bixUVjsEW3zEIMSqUHUJkPwAYKcg=;
-	b=GoYsRS/xkrsPn+iWEcBqXW2ZLFGSAiALU3+qk44khpP0FRsK+CiZWArgwuxRBVkclt
-	rIiXwwYZO50YAlpg28bPsmL4gRh2i93ik1I3QnpRhbz/Anhc4gUASa26ATt+tBr33jXO
-	i7gH8CHtD7IAfpxnzW6xxsC9fvPMRD4b35i7o=
+	h=domainkey-signature:mime-version:in-reply-to:references:date
+	:message-id:subject:from:to:content-type;
+	bh=GVnFZZBp9N0TpUa6buERBUgPftEiSI/UDlAAvHB2zDs=;
+	b=T+MnAY8+vbNx8/EBsbT8qVm51sQDuHZcpI2UQr20zT11ZsS/tRrgivVY91FQlgKeLw
+	Bw0EGeoaKk+fJ3avAV038MT2FTLzhHVZOUpcTIrvlZ6PJQIqgsSwIj2EOXtNzmgJuQTP
+	FNJIiwVxqDiXRF+OW6hX9Am7CHpcW3BNdyhzE=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:date:message-id:subject:from:to:content-type;
-	b=fWvQMd92bo2RFdl963dcPlIInKgMCu2w1v4vQAU6ncI5PFfGW30oqN8tPA6KAGeOOK
-	oIvXp3MZ/iWeCM/ScZh1pP7FJu0XA0sziCk0uyvI1j4T75Net7n/VRUIf4fOYtscyxLt
-	1vEzfJ2d/6ZzyIGcMel1kHRdpMfDgyTO55/3A=
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type;
+	b=qSKmx4SNX6VZTZh1phAo3+dxnLf9W4cPd+RLW5bmVJXluZhJkzX536TMJi4VeSY0nJ
+	fkTkIoCuvXoraKzfOIjhZ2OtfLlwxu0nSUdouoB4FtQJZiOzEEPornW2APsf8x/EuQsN
+	A8W32L7I9CuAvj6jkn6U7/EBNoznk1EdUXTmk=
 MIME-Version: 1.0
-Received: by 10.231.113.98 with SMTP id z34mr5490087ibp.188.1299734219483;
-	Wed, 09 Mar 2011 21:16:59 -0800 (PST)
-Received: by 10.231.213.130 with HTTP; Wed, 9 Mar 2011 21:16:59 -0800 (PST)
-Date: Wed, 9 Mar 2011 22:16:59 -0700
-Message-ID: <AANLkTimHHeT60QS=KpUv-6Un=jCKeQjhzOxE6qbE8VnQ@mail.gmail.com>
+Received: by 10.43.54.133 with SMTP id vu5mr6306207icb.36.1299801217406; Thu,
+	10 Mar 2011 15:53:37 -0800 (PST)
+Received: by 10.231.213.130 with HTTP; Thu, 10 Mar 2011 15:53:37 -0800 (PST)
+In-Reply-To: <AANLkTi=xPZcBL+-0C92wjkv1-O_DGOBB6vR3jwhfHdfF@mail.gmail.com>
+References: <AANLkTimHHeT60QS=KpUv-6Un=jCKeQjhzOxE6qbE8VnQ@mail.gmail.com>
+	<AANLkTi=xPZcBL+-0C92wjkv1-O_DGOBB6vR3jwhfHdfF@mail.gmail.com>
+Date: Thu, 10 Mar 2011 16:53:37 -0700
+Message-ID: <AANLkTinwOJt42Oe6k5SvNpqjMFe1_Nn8nYZM1Wu1zko7@mail.gmail.com>
 From: Craig Sparks <jackie.craig.sparks@gmail.com>
-To: Grub-devel@gnu.org
+To: Miguel Landaeta <nomadium@gmail.com>, Grub-devel@gnu.org
 Content-Type: text/plain; charset=ISO-8859-1
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 209.85.210.169
+X-Received-From: 209.85.214.169
 Cc: 
-Subject: luks and grub
+Subject: Re: luks and grub
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,12 +54,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 10 Mar 2011 05:17:07 -0000
+X-List-Received-Date: Thu, 10 Mar 2011 23:53:52 -0000
 
-Iv been trying to work with micael gorvens luks patches. Has anyone
-had any experience with this? I got his bazaar version of luks3 to
-build but now Im stuck on how to actually install it. There is zero
-documentation provided inside the bazaar directory. Help please?
+bzr checkout http://michael.gorven.za.net/bzr/grub/luks3
+
+On Thu, Mar 10, 2011 at 11:48 AM, Miguel Landaeta <nomadium@gmail.com> wrote:
+> On Thu, Mar 10, 2011 at 12:46 AM, Craig Sparkshttp://michael.gorven.za.net/bzr/grub/luks
+> <jackie.craig.sparks@gmail.com> wrote:
+>> Iv been trying to work with micael gorvens luks patches. Has anyone
+>> had any experience with this? I got his bazaar version of luks3 to
+>> build but now Im stuck on how to actually install it. There is zero
+>> documentation provided inside the bazaar directory. Help please?
+>
+> Just curiosity, where is located their code nowadays?
+>
+> --
+> Miguel Landaeta, nomadium at gmail.com
+> secure email with PGP 0x7D8967E9 available at http://keyserver.pgp.com/
+> "Faith means not wanting to know what is true." -- Nietzsche
+>
+
+
 
 -- 
 -
