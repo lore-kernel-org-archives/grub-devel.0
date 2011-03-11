@@ -1,47 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Pxpg2-00067v-BJ
-	for mharc-grub-devel@gnu.org; Thu, 10 Mar 2011 18:53:54 -0500
-Received: from [140.186.70.92] (port=36089 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Pxpfu-00065O-V6
-	for Grub-devel@gnu.org; Thu, 10 Mar 2011 18:53:51 -0500
+	id 1PxzW5-0000fJ-SX
+	for mharc-grub-devel@gnu.org; Fri, 11 Mar 2011 05:24:17 -0500
+Received: from [140.186.70.92] (port=53874 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1PxzW0-0000cB-Jq
+	for grub-devel@gnu.org; Fri, 11 Mar 2011 05:24:14 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jackie.craig.sparks@gmail.com>) id 1Pxpfm-0004z5-OE
-	for Grub-devel@gnu.org; Thu, 10 Mar 2011 18:53:41 -0500
-Received: from mail-iw0-f169.google.com ([209.85.214.169]:44692)
+	(envelope-from <erlend.hoel@gmail.com>) id 1PxzVy-0006ja-Mq
+	for grub-devel@gnu.org; Fri, 11 Mar 2011 05:24:11 -0500
+Received: from mail-gx0-f169.google.com ([209.85.161.169]:37205)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jackie.craig.sparks@gmail.com>) id 1Pxpfm-0004z0-Cw
-	for Grub-devel@gnu.org; Thu, 10 Mar 2011 18:53:38 -0500
-Received: by iwl42 with SMTP id 42so2787369iwl.0
-	for <Grub-devel@gnu.org>; Thu, 10 Mar 2011 15:53:37 -0800 (PST)
+	(envelope-from <erlend.hoel@gmail.com>) id 1PxzVy-0006jQ-KT
+	for grub-devel@gnu.org; Fri, 11 Mar 2011 05:24:10 -0500
+Received: by gxk23 with SMTP id 23so75633gxk.0
+	for <grub-devel@gnu.org>; Fri, 11 Mar 2011 02:24:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:in-reply-to:references:date
-	:message-id:subject:from:to:content-type;
-	bh=GVnFZZBp9N0TpUa6buERBUgPftEiSI/UDlAAvHB2zDs=;
-	b=T+MnAY8+vbNx8/EBsbT8qVm51sQDuHZcpI2UQr20zT11ZsS/tRrgivVY91FQlgKeLw
-	Bw0EGeoaKk+fJ3avAV038MT2FTLzhHVZOUpcTIrvlZ6PJQIqgsSwIj2EOXtNzmgJuQTP
-	FNJIiwVxqDiXRF+OW6hX9Am7CHpcW3BNdyhzE=
+	h=domainkey-signature:mime-version:date:message-id:subject:from:to
+	:content-type; bh=TihJcowTGssT+l9YnQVjHtSm+m1TNrdZSaNhBxCa+n8=;
+	b=K3jOy6vQebPQD0PCS1NFwEnpSDVZemVMLliI5Gb9BT/FSmqJprdv1MNhRxGHv2YjTG
+	XYiWCowvcv5lg5pcE3eQhWIBvf21qAWds8kQGyeuYE4gJEuT50PVFiG/Yyp1qtTP39zb
+	4GGI95fz6z1gOzgTR3218IBoBqxP31CAMYX6s=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=qSKmx4SNX6VZTZh1phAo3+dxnLf9W4cPd+RLW5bmVJXluZhJkzX536TMJi4VeSY0nJ
-	fkTkIoCuvXoraKzfOIjhZ2OtfLlwxu0nSUdouoB4FtQJZiOzEEPornW2APsf8x/EuQsN
-	A8W32L7I9CuAvj6jkn6U7/EBNoznk1EdUXTmk=
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	b=GSK4WnLJZ3+a7NIkh5T4MtoWHR/4tbGAb1XUcFniU4qVw5+iLOC7NNF4ZxS5TqYt0S
+	SNt2xS2aIkUZo5itI8kU21fWeLVZwvQtsyH1irUMP0q6K1ysjfQSGS1YZr5Berv37ffR
+	z6Vnvlcc172kSxFBSGMiKlHdwSG7MxF7YgSCE=
 MIME-Version: 1.0
-Received: by 10.43.54.133 with SMTP id vu5mr6306207icb.36.1299801217406; Thu,
-	10 Mar 2011 15:53:37 -0800 (PST)
-Received: by 10.231.213.130 with HTTP; Thu, 10 Mar 2011 15:53:37 -0800 (PST)
-In-Reply-To: <AANLkTi=xPZcBL+-0C92wjkv1-O_DGOBB6vR3jwhfHdfF@mail.gmail.com>
-References: <AANLkTimHHeT60QS=KpUv-6Un=jCKeQjhzOxE6qbE8VnQ@mail.gmail.com>
-	<AANLkTi=xPZcBL+-0C92wjkv1-O_DGOBB6vR3jwhfHdfF@mail.gmail.com>
-Date: Thu, 10 Mar 2011 16:53:37 -0700
-Message-ID: <AANLkTinwOJt42Oe6k5SvNpqjMFe1_Nn8nYZM1Wu1zko7@mail.gmail.com>
-From: Craig Sparks <jackie.craig.sparks@gmail.com>
-To: Miguel Landaeta <nomadium@gmail.com>, Grub-devel@gnu.org
+Received: by 10.100.18.14 with SMTP id 14mr964108anr.144.1299839049501; Fri,
+	11 Mar 2011 02:24:09 -0800 (PST)
+Received: by 10.100.207.7 with HTTP; Fri, 11 Mar 2011 02:24:09 -0800 (PST)
+Date: Fri, 11 Mar 2011 11:24:09 +0100
+Message-ID: <AANLkTi=OW219tTY=Lg++4=4MXfjjtx3=Q_XR9=4=2A6r@mail.gmail.com>
+From: Erlend Hoel <erlend.hoel@gmail.com>
+To: grub-devel@gnu.org
 Content-Type: text/plain; charset=ISO-8859-1
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 209.85.214.169
-Cc: 
-Subject: Re: luks and grub
+X-Received-From: 209.85.161.169
+Subject: Hybrid MBR support in GRUB2!
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,91 +48,77 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 10 Mar 2011 23:53:52 -0000
+X-List-Received-Date: Fri, 11 Mar 2011 10:24:15 -0000
 
-bzr checkout http://michael.gorven.za.net/bzr/grub/luks3
+### IF BORED OR IMPATIENT, SKIP THIS PART! :-) ###
 
-On Thu, Mar 10, 2011 at 11:48 AM, Miguel Landaeta <nomadium@gmail.com> wrote:
-> On Thu, Mar 10, 2011 at 12:46 AM, Craig Sparkshttp://michael.gorven.za.net/bzr/grub/luks
-> <jackie.craig.sparks@gmail.com> wrote:
->> Iv been trying to work with micael gorvens luks patches. Has anyone
->> had any experience with this? I got his bazaar version of luks3 to
->> build but now Im stuck on how to actually install it. There is zero
->> documentation provided inside the bazaar directory. Help please?
->
-> Just curiosity, where is located their code nowadays?
->
-> --
-> Miguel Landaeta, nomadium at gmail.com
-> secure email with PGP 0x7D8967E9 available at http://keyserver.pgp.com/
-> "Faith means not wanting to know what is true." -- Nietzsche
->
+First of all, hello everybody!  This is my first post to grub-devel.
+I've done a bit of reading in the archives and tried some searches,
+but I couldn't find that the question I am about to asked has been
+asked already, or indeed, whether it's been answered.
 
+Is it possible to "force" GRUB to do old-style parttool operations on
+the MBR header even if a GPT is detected?  In other words, to
+manipulate a Hybrid MBR.
 
+Lest you ask yourself "Who would want to do that and why?" let me
+describe my situation:  I'm trying to multiboot Windows XP, Windows 7
+(32-bit), Windows 7 (64-bit), Mac OS X Snow Leopard 10.6.6, Ubuntu
+Desktop 10.10 (64-bits), CentOS 5.5 ... for starters. :-)
 
--- 
--
-Jackie *"Craig"* Sparks - *"Focus on Solutions not Problems"*
-Email0: Jackie.Craig.Sparks@gmail.com
+I'm going to pause for a moment just to address any potential "Well
+that's just crazy" and/or "That's not what we intended GRUB for" type
+of comments.  Although if that's your first impulse, then, fair
+enough.  But really, isn't GRUB about providing choice?  And if that's
+(at least partially) true, then isn't *more* choice an even *better*
+choice? :-P  I bring this up because I've seen signs that GRUB is
+trying to move away from chainloading, and while I understand that
+from a "purity of design" point of view, the reality is that booting
+several "impure" operating systems in parallel on the same computer
+seems to give at least this user a greater satisfaction than a pure
+design.
 
-http://chunkhost.com/r/getachunk - Support my VPS host sign up now
-http://www.sparkscomm.com
-http://sparkscomm.com/wordpress/resume
-http://www.facebook.com/profile.php?ref=profile&id=100000140654932
-https://www.scriptlance.com/cgi-bin/freelancers/feedback.cgi?p=rwtskraps
-http://twitter.com/#!/skraps_foo
-http://skraps.pastebin.com
+So, with all that groundwork in place (and forgive me for wasting your
+time thus far):
 
------BEGIN PGP PUBLIC KEY BLOCK-----
-Version: GnuPG v1.4.10 (GNU/Linux)
+### SKIP TO HERE! ###
 
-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
-VPd1isDqohZq35dMK3SYoOzH
-=NjkE
------END PGP PUBLIC KEY BLOCK-----
+It seems to me that GRUB detects a GUID partition table and
+automatically prefers it over the MBR even if the latter is a
+so-called "Hybrid MBR", and that is even if I specifically do not
+"insmod part_gpt".
+
+The problem with that is that I can't use parttool to perform
+operations on the (fake) MBR entries so that I can hide/unhide the
+only-MBR-aware OS'es from each other.
+
+### SKIP THE REST IF YOU LIKE, IT'S MORE CHATTY STUFF ###
+
+I'm aware of the possible workaround of basically dropping GPT and
+going back to MBR.  But ... The reason I'm using GPT in the first
+place is ... well, I like it! :-)
+
+And Mac OS X required GPT when I was installing.  I've seen (mentioned
+here:  http://refit.sourceforge.net/myths/ at the part that says
+"Myth: Mac OS X requires GPT") that I could do my install on a GPT
+partition and then clone the whole thing back to a MBR partition,
+though I haven't tested it, and I don't know if it means that Mac OS X
+would boot from a logical partition within an extended MBR partition.
+In any case, that seems like a bigger step backward than getting GRUB
+to do what I'd like.
+
+### EMAIL ENDS BELOW! ###
+
+Is something like this already possible today, in ways I haven't
+discovered?  If not, is something like this planned?  If not, how much
+work would it be to enable it?  (if I'm lucky, it's just a question of
+disabling a "are we on a GPT or an MBR" inside parttool -- if I'm
+unlucky, it means duplication of data structures if GRUB currently
+either only loads and relates to the MBR _or_ the GPT table)
+
+Thanks for your time.  Sorry for my long-windedness;  I tried to
+mitigate it with helpful clauses. :-)
+
+Best regards,
+Erlend
 
