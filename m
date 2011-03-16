@@ -1,55 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Pzv02-0001Ui-3Y
-	for mharc-grub-devel@gnu.org; Wed, 16 Mar 2011 13:59:10 -0400
-Received: from [140.186.70.92] (port=41777 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Pzuzy-0001PA-GW
-	for grub-devel@gnu.org; Wed, 16 Mar 2011 13:59:07 -0400
+	id 1PzvFK-00042H-Hr
+	for mharc-grub-devel@gnu.org; Wed, 16 Mar 2011 14:14:58 -0400
+Received: from [140.186.70.92] (port=50493 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1PzvFA-0003w6-Vj
+	for grub-devel@gnu.org; Wed, 16 Mar 2011 14:14:57 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Pzuzx-0006kr-EH
-	for grub-devel@gnu.org; Wed, 16 Mar 2011 13:59:06 -0400
-Received: from mail-ww0-f49.google.com ([74.125.82.49]:63051)
+	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1PzvF2-0002Gi-Ik
+	for grub-devel@gnu.org; Wed, 16 Mar 2011 14:14:42 -0400
+Received: from caffeine.csclub.uwaterloo.ca ([129.97.134.17]:57080)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Pzuzx-0006ki-8c
-	for grub-devel@gnu.org; Wed, 16 Mar 2011 13:59:05 -0400
-Received: by wwc33 with SMTP id 33so2167349wwc.30
-	for <grub-devel@gnu.org>; Wed, 16 Mar 2011 10:59:04 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:message-id:date:from:user-agent:mime-version:to
-	:subject:references:in-reply-to:x-enigmail-version:content-type;
-	bh=r5escQz62Qaoa+Ry0YOb4809FUIbl51f5rYfVwAeAcg=;
-	b=D8iHZJZqP9aEKB+MAGQODwp1MxTe7pElo8Du/a2n580iPfn+eLIAJ0X73aCwAIo3ds
-	F+T3faDEpqdabu30DTRtqHV8SK2/avetNSeazZHBiTucwbQDDnlVMe3NA+Nm/JZKAgtF
-	Joj1r4ZtK9AU4nMtMY16tXlEIGFmDlo58euUc=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=lHxpFFNEzQCNS/q4gEk0lcEgoq+jk18IRsgGZ4Cf9Amoutkv3pn50cBJd3jyfmw/Hj
-	Bma3rULhMhG0w2ueTmViY/wApQ6h0Y9M/lh4Gm8mRf/QjAm1QaNFra4f1PwW2NXgLPAJ
-	rM8tGuzL/xuD7fJnbyBMsDJiVnc//lA02Octk=
-Received: by 10.227.173.66 with SMTP id o2mr260768wbz.182.1300298344395;
-	Wed, 16 Mar 2011 10:59:04 -0700 (PDT)
-Received: from debian.x201.phnet (hg-public-dock-150-dhcp.ethz.ch
-	[82.130.80.150])
-	by mx.google.com with ESMTPS id h26sm106377wbc.8.2011.03.16.10.59.02
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Wed, 16 Mar 2011 10:59:02 -0700 (PDT)
-Message-ID: <4D80FA5B.7010903@gmail.com>
-Date: Wed, 16 Mar 2011 18:58:51 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.1.16) Gecko/20110303 Icedove/3.0.11
-MIME-Version: 1.0
-To: grub-devel@gnu.org
-References: <20110316151332.GC343@caffeine.csclub.uwaterloo.ca>	<4D80D75C.9080007@gmail.com>
+	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1PzvF2-0002GW-B1
+	for grub-devel@gnu.org; Wed, 16 Mar 2011 14:14:40 -0400
+Received: by caffeine.csclub.uwaterloo.ca (Postfix, from userid 20367)
+	id AC59642E; Wed, 16 Mar 2011 14:14:39 -0400 (EDT)
+Date: Wed, 16 Mar 2011 14:14:39 -0400
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Message-ID: <20110316181439.GF343@caffeine.csclub.uwaterloo.ca>
+References: <20110316151332.GC343@caffeine.csclub.uwaterloo.ca>
+	<4D80D75C.9080007@gmail.com>
 	<20110316173216.GE343@caffeine.csclub.uwaterloo.ca>
-In-Reply-To: <20110316173216.GE343@caffeine.csclub.uwaterloo.ca>
-X-Enigmail-Version: 1.0.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig53189381C63BEA246EDD7CCC"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 74.125.82.49
+	<4D80FA5B.7010903@gmail.com>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="DocE+STaALJfprDB"
+Content-Disposition: inline
+In-Reply-To: <4D80FA5B.7010903@gmail.com>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+From: lsorense@csclub.uwaterloo.ca (Lennart Sorensen)
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-Received-From: 129.97.134.17
 Subject: Re: How to debug 'out of disk' error.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -63,98 +42,476 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 16 Mar 2011 17:59:07 -0000
+X-List-Received-Date: Wed, 16 Mar 2011 18:14:57 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig53189381C63BEA246EDD7CCC
-Content-Type: text/plain; charset=UTF-8
+
+--DocE+STaALJfprDB
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-On 16.03.2011 18:32, Lennart Sorensen wrote:
-> On Wed, Mar 16, 2011 at 04:29:32PM +0100, Vladimir '=CF=86-coder/phcode=
-r' Serbinenko wrote:
->  =20
->> On 16.03.2011 16:13, Lennart Sorensen wrote:
->>    =20
->>> I am trying to figure out why grub2 (from Debian Squeeze) gives an 'o=
-ut
->>> of disk' error when trying to boot from the HD after doing an install=
-=2E
->>> It ends up at a grub rescue prompt, given it can't even read the disk=
+On Wed, Mar 16, 2011 at 06:58:51PM +0100, Vladimir '=CF=86-coder/phcoder'=
+ Serbinenko wrote:
+> On 16.03.2011 18:32, Lennart Sorensen wrote:
+> > So I now have some debug info:
+> >
+> > version=3D48
+> > total_sectors=3D156312576 C=3D16383 H=3D16 S=3D63
+> > error: hd0,msdos1 out of disk.
+> > Entering rescue mode...
+> > grub rescue>
+> >
+> > So version is returning something, and it is actually getting the dis=
+k
+> > size properly.  I wonder what else could cause the out of disk messag=
+e
+> > then.
+> >
+> >  =20
+> Could you post the debug code you added?
 
->>> well enough to load the full grub.  Doing ls shows the disks, and I c=
-an
->>> show the root directory of a partition, but anything further seems to=
+I will try.  I am currently having an argument with the quilt patch
+system debian's grub package is using.
 
->>> hit the same 'out of disk' error.
->>>
->>>  =20
->>>      =20
->> ls -l should show how big it thinks the disk is. Compare it with its
->> real size
->>    =20
->>> The system is a Compulab CM-iTC which uses an intel tunnelcreek atom
->>> (the new one) with a phoenix bios.  So far Compulab's response when t=
-old
->>> it won't boot grub2 was "We know, but syslinux works fine.", which to=
-
->>> me is not a solution at all.  The same system also hangs the Linux 2.=
-6.32
->>> kernel unless 'edd=3Doff' is added to the kernel command line.
->>>
->>>  =20
->>>      =20
->> Looks like int13 is borked. Perhaps it's borked in a way which prevent=
-s
->> GRUB from detecting 13/42 function. You can try to force int13/42 by:
->> =3D=3D=3D modified file 'grub-core/disk/i386/pc/biosdisk.c'
->> --- grub-core/disk/i386/pc/biosdisk.c    2011-01-04 14:42:47 +0000
->> +++ grub-core/disk/i386/pc/biosdisk.c    2011-03-16 15:28:26 +0000
->> @@ -145,6 +145,8 @@
->>  {
->>    struct grub_bios_int_registers regs;
->> =20
->> +  return 1;
->> +
->>    regs.edx =3D drive & 0xff;
->>    regs.eax =3D 0x4100;
->>    regs.ebx =3D 0x55aa;
->>    =20
-> So I now have some debug info:
->
-> version=3D48
-> total_sectors=3D156312576 C=3D16383 H=3D16 S=3D63
-> error: hd0,msdos1 out of disk.
-> Entering rescue mode...
-> grub rescue>
->
-> So version is returning something, and it is actually getting the disk
-> size properly.  I wonder what else could cause the out of disk message
-> then.
->
->  =20
-Could you post the debug code you added?
-
+Here is the modified biosdisk.c I am using (slightly changed since
+the above was done).
 
 --=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+Len Sorensen
 
+--DocE+STaALJfprDB
+Content-Type: text/x-csrc; charset=us-ascii
+Content-Disposition: attachment; filename="biosdisk.c"
 
+/*
+ *  GRUB  --  GRand Unified Bootloader
+ *  Copyright (C) 1999,2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010  Free Software Foundation, Inc.
+ *
+ *  GRUB is free software: you can redistribute it and/or modify
+ *  it under the terms of the GNU General Public License as published by
+ *  the Free Software Foundation, either version 3 of the License, or
+ *  (at your option) any later version.
+ *
+ *  GRUB is distributed in the hope that it will be useful,
+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *  GNU General Public License for more details.
+ *
+ *  You should have received a copy of the GNU General Public License
+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+ */
 
---------------enig53189381C63BEA246EDD7CCC
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+#include <grub/machine/biosdisk.h>
+#include <grub/machine/memory.h>
+#include <grub/machine/kernel.h>
+#include <grub/disk.h>
+#include <grub/dl.h>
+#include <grub/mm.h>
+#include <grub/types.h>
+#include <grub/misc.h>
+#include <grub/err.h>
+#include <grub/term.h>
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.11 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+static int cd_drive = 0;
 
-iF4EAREKAAYFAk2A+lsACgkQNak7dOguQgl9ewD/YiSAkdPVDI+PFF6QNmW0npVa
-ftuJVxEhXZ0U87NY6QsA/1HUdYrQYfL9B0FcirLbeyWzfi50d/YxdI08WnKxmXv1
-=ZmvR
------END PGP SIGNATURE-----
+static int
+grub_biosdisk_get_drive (const char *name)
+{
+  unsigned long drive;
 
---------------enig53189381C63BEA246EDD7CCC--
+  if ((name[0] != 'f' && name[0] != 'h') || name[1] != 'd')
+    goto fail;
+
+  drive = grub_strtoul (name + 2, 0, 10);
+  if (grub_errno != GRUB_ERR_NONE)
+    goto fail;
+
+  if (name[0] == 'h')
+    drive += 0x80;
+
+  return (int) drive ;
+
+ fail:
+  grub_error (GRUB_ERR_UNKNOWN_DEVICE, "not a biosdisk");
+  return -1;
+}
+
+static int
+grub_biosdisk_call_hook (int (*hook) (const char *name), int drive)
+{
+  char name[10];
+
+  grub_snprintf (name, sizeof (name),
+		 (drive & 0x80) ? "hd%d" : "fd%d", drive & (~0x80));
+  return hook (name);
+}
+
+static int
+grub_biosdisk_iterate (int (*hook) (const char *name))
+{
+  int drive;
+  int num_floppies;
+
+  /* For hard disks, attempt to read the MBR.  */
+  for (drive = 0x80; drive < 0x90; drive++)
+    {
+      if (grub_biosdisk_rw_standard (0x02, drive, 0, 0, 1, 1,
+				     GRUB_MEMORY_MACHINE_SCRATCH_SEG) != 0)
+	{
+	  grub_dprintf ("disk", "Read error when probing drive 0x%2x\n", drive);
+	  break;
+	}
+
+      if (grub_biosdisk_call_hook (hook, drive))
+	return 1;
+    }
+
+  if (cd_drive)
+    {
+      if (grub_biosdisk_call_hook (hook, cd_drive))
+      return 1;
+    }
+
+  /* For floppy disks, we can get the number safely.  */
+  num_floppies = grub_biosdisk_get_num_floppies ();
+  for (drive = 0; drive < num_floppies; drive++)
+    if (grub_biosdisk_call_hook (hook, drive))
+      return 1;
+
+  return 0;
+}
+
+static grub_err_t
+grub_biosdisk_open (const char *name, grub_disk_t disk)
+{
+  grub_uint64_t total_sectors = 0;
+  int drive;
+  struct grub_biosdisk_data *data;
+
+  drive = grub_biosdisk_get_drive (name);
+  if (drive < 0)
+    return grub_errno;
+
+  disk->has_partitions = cd_drive ? (drive != cd_drive) : 1;
+  disk->id = drive;
+
+  data = (struct grub_biosdisk_data *) grub_zalloc (sizeof (*data));
+  if (! data)
+    return grub_errno;
+
+  data->drive = drive;
+
+  if ((cd_drive) && (drive == cd_drive))
+    {
+      data->flags = GRUB_BIOSDISK_FLAG_LBA | GRUB_BIOSDISK_FLAG_CDROM;
+      data->sectors = 32;
+      /* TODO: get the correct size.  */
+      total_sectors = GRUB_DISK_SIZE_UNKNOWN;
+    }
+  else if (drive & 0x80)
+    {
+      /* HDD */
+      int version;
+
+      grub_printf ("Checking int13_extensions.\n");
+      version = grub_biosdisk_check_int13_extensions (drive);
+      grub_printf ("...version=%d.\n",version);
+      if (!version)
+	{
+	  version = 1; 
+	}
+      if (version)
+	{
+	  struct grub_biosdisk_drp *drp
+	    = (struct grub_biosdisk_drp *) GRUB_MEMORY_MACHINE_SCRATCH_ADDR;
+
+	  /* Clear out the DRP.  */
+	  grub_memset (drp, 0, sizeof (*drp));
+	  drp->size = sizeof (*drp);
+	  if (! grub_biosdisk_get_diskinfo_int13_extensions (drive, drp))
+	    {
+	      data->flags = GRUB_BIOSDISK_FLAG_LBA;
+
+	      if (drp->total_sectors)
+		{
+		  total_sectors = drp->total_sectors;
+		  grub_printf ("total_sectors (C=%u H=%u S=%u)=%llu.\n",drp->cylinders,drp->heads,drp->sectors,total_sectors);
+		}
+	      else
+		{
+                /* Some buggy BIOSes doesn't return the total sectors
+                   correctly but returns zero. So if it is zero, compute
+                   it by C/H/S returned by the LBA BIOS call.  */
+                  total_sectors = drp->cylinders * drp->heads * drp->sectors;
+		  grub_printf ("total_sectors (buggy bios) (C=%u H=%u S=%u)=%llu.\n",drp->cylinders,drp->heads,drp->sectors,total_sectors);
+		}
+	    }
+	}
+    }
+
+  if (! (data->flags & GRUB_BIOSDISK_FLAG_CDROM))
+    {
+      if (grub_biosdisk_get_diskinfo_standard (drive,
+					       &data->cylinders,
+					       &data->heads,
+					       &data->sectors) != 0)
+        {
+	  if (total_sectors && (data->flags & GRUB_BIOSDISK_FLAG_LBA))
+	    {
+	      data->sectors = 63;
+	      data->heads = 255;
+	      data->cylinders
+		= grub_divmod64 (total_sectors
+				 + data->heads * data->sectors - 1,
+				 data->heads * data->sectors, 0);
+	    }
+	  else
+	    {
+	      grub_free (data);
+	      return grub_error (GRUB_ERR_BAD_DEVICE, "%s cannot get C/H/S values", disk->name);
+	    }
+        }
+
+      if (! total_sectors)
+        total_sectors = data->cylinders * data->heads * data->sectors;
+    }
+
+  disk->total_sectors = total_sectors;
+  disk->data = data;
+
+  return GRUB_ERR_NONE;
+}
+
+static void
+grub_biosdisk_close (grub_disk_t disk)
+{
+  grub_free (disk->data);
+}
+
+/* For readability.  */
+#define GRUB_BIOSDISK_READ	0
+#define GRUB_BIOSDISK_WRITE	1
+
+#define GRUB_BIOSDISK_CDROM_RETRY_COUNT 3
+
+static grub_err_t
+grub_biosdisk_rw (int cmd, grub_disk_t disk,
+		  grub_disk_addr_t sector, grub_size_t size,
+		  unsigned segment)
+{
+  struct grub_biosdisk_data *data = disk->data;
+
+  if (data->flags & GRUB_BIOSDISK_FLAG_LBA)
+    {
+      struct grub_biosdisk_dap *dap;
+
+      dap = (struct grub_biosdisk_dap *) (GRUB_MEMORY_MACHINE_SCRATCH_ADDR
+					  + (data->sectors
+					     << GRUB_DISK_SECTOR_BITS));
+      dap->length = sizeof (*dap);
+      dap->reserved = 0;
+      dap->blocks = size;
+      dap->buffer = segment << 16;	/* The format SEGMENT:ADDRESS.  */
+      dap->block = sector;
+
+      if (data->flags & GRUB_BIOSDISK_FLAG_CDROM)
+        {
+	  int i;
+
+	  if (cmd)
+	    return grub_error (GRUB_ERR_WRITE_ERROR, "can\'t write to cdrom");
+
+	  dap->blocks = ALIGN_UP (dap->blocks, 4) >> 2;
+	  dap->block >>= 2;
+
+	  for (i = 0; i < GRUB_BIOSDISK_CDROM_RETRY_COUNT; i++)
+            if (! grub_biosdisk_rw_int13_extensions (0x42, data->drive, dap))
+	      break;
+
+	  if (i == GRUB_BIOSDISK_CDROM_RETRY_COUNT)
+	    return grub_error (GRUB_ERR_READ_ERROR, "cdrom read error");
+	}
+      else
+        if (grub_biosdisk_rw_int13_extensions (cmd + 0x42, data->drive, dap))
+	  {
+	    /* Fall back to the CHS mode.  */
+	    data->flags &= ~GRUB_BIOSDISK_FLAG_LBA;
+	    grub_printf ("Falling back to CHS\n");
+	    disk->total_sectors = data->cylinders * data->heads * data->sectors;
+	    return grub_biosdisk_rw (cmd, disk, sector, size, segment);
+	  }
+    }
+  else
+    {
+      unsigned coff, hoff, soff;
+      unsigned head;
+
+      grub_printf ("CHS=%d,%d,%d\n",data->cylinders,data->heads,data->sectors);
+      /* It is impossible to reach over 8064 MiB (a bit less than LBA24) with
+	 the traditional CHS access.  */
+      if (sector >
+	  1024 /* cylinders */ *
+	  256 /* heads */ *
+	  63 /* spt */)
+	return grub_error (GRUB_ERR_OUT_OF_RANGE, "%s out of disk(1)", disk->name);
+
+      soff = ((grub_uint32_t) sector) % data->sectors + 1;
+      head = ((grub_uint32_t) sector) / data->sectors;
+      hoff = head % data->heads;
+      coff = head / data->heads;
+
+      if (coff >= data->cylinders)
+	return grub_error (GRUB_ERR_OUT_OF_RANGE, "%s out of disk(2)", disk->name);
+
+      if (grub_biosdisk_rw_standard (cmd + 0x02, data->drive,
+				     coff, hoff, soff, size, segment))
+	{
+	  switch (cmd)
+	    {
+	    case GRUB_BIOSDISK_READ:
+	      return grub_error (GRUB_ERR_READ_ERROR, "%s read error", disk->name);
+	    case GRUB_BIOSDISK_WRITE:
+	      return grub_error (GRUB_ERR_WRITE_ERROR, "%s write error", disk->name);
+	    }
+	}
+    }
+
+  return GRUB_ERR_NONE;
+}
+
+/* Return the number of sectors which can be read safely at a time.  */
+static grub_size_t
+get_safe_sectors (grub_disk_addr_t sector, grub_uint32_t sectors)
+{
+  grub_size_t size;
+  grub_uint32_t offset;
+
+  /* OFFSET = SECTOR % SECTORS */
+  grub_divmod64 (sector, sectors, &offset);
+
+  size = sectors - offset;
+
+  /* Limit the max to 0x7f because of Phoenix EDD.  */
+  if (size > 0x7f)
+    size = 0x7f;
+
+  return size;
+}
+
+static grub_err_t
+grub_biosdisk_read (grub_disk_t disk, grub_disk_addr_t sector,
+		    grub_size_t size, char *buf)
+{
+  struct grub_biosdisk_data *data = disk->data;
+
+  while (size)
+    {
+      grub_size_t len;
+      grub_size_t cdoff = 0;
+
+      len = get_safe_sectors (sector, data->sectors);
+
+      if (data->flags & GRUB_BIOSDISK_FLAG_CDROM)
+	{
+	  cdoff = (sector & 3) << GRUB_DISK_SECTOR_BITS;
+	  len = ALIGN_UP (sector + len, 4) - (sector & ~3);
+	  sector &= ~3;
+	}
+
+      if (len > size)
+	len = size;
+
+      if (grub_biosdisk_rw (GRUB_BIOSDISK_READ, disk, sector, len,
+			    GRUB_MEMORY_MACHINE_SCRATCH_SEG))
+	return grub_errno;
+
+      grub_memcpy (buf, (void *) (GRUB_MEMORY_MACHINE_SCRATCH_ADDR + cdoff),
+		   len << GRUB_DISK_SECTOR_BITS);
+      buf += len << GRUB_DISK_SECTOR_BITS;
+      sector += len;
+      size -= len;
+    }
+
+  return grub_errno;
+}
+
+static grub_err_t
+grub_biosdisk_write (grub_disk_t disk, grub_disk_addr_t sector,
+		     grub_size_t size, const char *buf)
+{
+  struct grub_biosdisk_data *data = disk->data;
+
+  if (data->flags & GRUB_BIOSDISK_FLAG_CDROM)
+    return grub_error (GRUB_ERR_IO, "can't write to CDROM");
+
+  while (size)
+    {
+      grub_size_t len;
+
+      len = get_safe_sectors (sector, data->sectors);
+      if (len > size)
+	len = size;
+
+      grub_memcpy ((void *) GRUB_MEMORY_MACHINE_SCRATCH_ADDR, buf,
+		   len << GRUB_DISK_SECTOR_BITS);
+
+      if (grub_biosdisk_rw (GRUB_BIOSDISK_WRITE, disk, sector, len,
+			    GRUB_MEMORY_MACHINE_SCRATCH_SEG))
+	return grub_errno;
+
+      buf += len << GRUB_DISK_SECTOR_BITS;
+      sector += len;
+      size -= len;
+    }
+
+  return grub_errno;
+}
+
+static struct grub_disk_dev grub_biosdisk_dev =
+  {
+    .name = "biosdisk",
+    .id = GRUB_DISK_DEVICE_BIOSDISK_ID,
+    .iterate = grub_biosdisk_iterate,
+    .open = grub_biosdisk_open,
+    .close = grub_biosdisk_close,
+    .read = grub_biosdisk_read,
+    .write = grub_biosdisk_write,
+    .next = 0
+  };
+
+static void
+grub_disk_biosdisk_fini (void)
+{
+  grub_disk_dev_unregister (&grub_biosdisk_dev);
+}
+
+GRUB_MOD_INIT(biosdisk)
+{
+  struct grub_biosdisk_cdrp *cdrp
+        = (struct grub_biosdisk_cdrp *) GRUB_MEMORY_MACHINE_SCRATCH_ADDR;
+
+  if (grub_disk_firmware_is_tainted)
+    {
+      grub_printf ("Firmware is marked as tainted, refusing to initialize.\n");
+      return;
+    }
+  grub_disk_firmware_fini = grub_disk_biosdisk_fini;
+
+  grub_memset (cdrp, 0, sizeof (*cdrp));
+  cdrp->size = sizeof (*cdrp);
+  cdrp->media_type = 0xFF;
+  if ((! grub_biosdisk_get_cdinfo_int13_extensions (grub_boot_drive, cdrp)) &&
+      ((cdrp->media_type & GRUB_BIOSDISK_CDTYPE_MASK)
+       == GRUB_BIOSDISK_CDTYPE_NO_EMUL))
+    cd_drive = cdrp->drive_no;
+
+  grub_disk_dev_register (&grub_biosdisk_dev);
+}
+
+GRUB_MOD_FINI(biosdisk)
+{
+  grub_disk_biosdisk_fini ();
+}
+
+--DocE+STaALJfprDB--
 
