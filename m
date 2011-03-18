@@ -1,37 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Q0bZ8-0007i7-2D
-	for mharc-grub-devel@gnu.org; Fri, 18 Mar 2011 11:26:14 -0400
-Received: from [140.186.70.92] (port=37021 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Q0bZ5-0007gh-79
-	for grub-devel@gnu.org; Fri, 18 Mar 2011 11:26:12 -0400
+	id 1Q0iZ1-0005E1-MD
+	for mharc-grub-devel@gnu.org; Fri, 18 Mar 2011 18:54:35 -0400
+Received: from [140.186.70.92] (port=45951 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Q0iYy-0005DX-QB
+	for grub-devel@gnu.org; Fri, 18 Mar 2011 18:54:33 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1Q0bZ3-0002Gi-Kv
-	for grub-devel@gnu.org; Fri, 18 Mar 2011 11:26:10 -0400
-Received: from caffeine.csclub.uwaterloo.ca ([129.97.134.17]:43870)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1Q0bZ3-0002Fo-GB
-	for grub-devel@gnu.org; Fri, 18 Mar 2011 11:26:09 -0400
-Received: by caffeine.csclub.uwaterloo.ca (Postfix, from userid 20367)
-	id CFD281290; Fri, 18 Mar 2011 11:26:08 -0400 (EDT)
-Date: Fri, 18 Mar 2011 11:26:08 -0400
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20110318152608.GQ343@caffeine.csclub.uwaterloo.ca>
-References: <20110316151332.GC343@caffeine.csclub.uwaterloo.ca>
-	<4D80D75C.9080007@gmail.com>
-	<20110316173216.GE343@caffeine.csclub.uwaterloo.ca>
-	<4D810D54.1020008@cfl.rr.com> <4D83202A.9060900@gmail.com>
-	<20110318142253.GO343@caffeine.csclub.uwaterloo.ca>
-	<4D83729B.9060504@gmail.com>
+	(envelope-from <gus_zernial@yahoo.com>) id 1Q0iYx-0007gk-QY
+	for grub-devel@gnu.org; Fri, 18 Mar 2011 18:54:32 -0400
+Received: from web63505.mail.re1.yahoo.com ([69.147.97.60]:48187)
+	by eggs.gnu.org with smtp (Exim 4.71)
+	(envelope-from <gus_zernial@yahoo.com>) id 1Q0iYx-0007gT-N5
+	for grub-devel@gnu.org; Fri, 18 Mar 2011 18:54:31 -0400
+Received: (qmail 63958 invoked by uid 60001); 18 Mar 2011 22:54:30 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s1024;
+	t=1300488870; bh=tgFi7cO9RdZuC2gOXSLvR6t56/Ble3BDLp1QK+/GSNc=;
+	h=Message-ID:X-YMail-OSG:Received:X-Mailer:Date:From:Subject:To:MIME-Version:Content-Type;
+	b=gjTx9CTtjn9bFlCLBiTq466X6lsa+YTNeImgKZO/UHxLekIdwfRst20CdZ7PPiPeZMAIDkBb327/p0OyAfSMvoIB7/GkSyiN1ZV8pmdpPR28OZXvC6DVY2YyoJOs3DNSDef7omP4+KcJH4TrF6MxSiG8dYb3CSk0adhqu7jeNY4=
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.com;
+	h=Message-ID:X-YMail-OSG:Received:X-Mailer:Date:From:Subject:To:MIME-Version:Content-Type;
+	b=YcTLk9HkRm73GzwSxivioVYUFZVlylRzVbcRoRgWepNqNzsvMEocncg9LXicj8jlsv/EARGLeZDvakcLh4CtnU9haBnTHqbOO2/B96WRwk1KMq67EXgJoEhFBV8Ld2h2qNk5d9RF9srDa4BVk/uejG8Y80HKXYpXVR6+Kcz/czA=;
+Message-ID: <561212.58477.qm@web63505.mail.re1.yahoo.com>
+X-YMail-OSG: 6__Fo6AVM1nm3dTmoK723EQyJLwPRY2PIwj7AaU0F7oaoSr
+	Vxk6PQSx.5E6p8ISWSxim1GhYJTFEv_7W0qCoejR7bsxiMYleUWYa2LP2YGA
+	Tles24mnGMuQ8kJNVkBNoOnOrbtTI1HCus_TeglPpswjc92vlrtSajgRc9Lk
+	k_McCpeL_lUkhKMssW5S2fmAvLBZu_E58Lk3ng5Z9u9jd4XoUnvs4B8iLM7A
+	WkYVBrRlCipz.oCVnHOHe84vlr1LC44Afs5OxnfsrIbl7FInhvBA6B5BwphM
+	C3p9qRbx9USKq0J6hV9ZGUV4HPd48zAkr7x6ZcWhKOF76veJXottxqwQDJO5
+	b_P1u84WERV7JW4Y-
+Received: from [189.163.80.134] by web63505.mail.re1.yahoo.com via HTTP;
+	Fri, 18 Mar 2011 15:54:30 PDT
+X-Mailer: YahooMailClassic/11.4.20 YahooMailWebService/0.8.109.295617
+Date: Fri, 18 Mar 2011 15:54:30 -0700 (PDT)
+From: Gus Zernial <gus_zernial@yahoo.com>
+To: grub-devel@gnu.org
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <4D83729B.9060504@gmail.com>
-User-Agent: Mutt/1.5.18 (2008-05-17)
-From: lsorense@csclub.uwaterloo.ca (Lennart Sorensen)
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-X-Received-From: 129.97.134.17
-Subject: Re: How to debug 'out of disk' error.
+Content-Type: text/plain; charset=us-ascii
+X-detected-operating-system: by eggs.gnu.org: FreeBSD 6.x (1)
+X-Received-From: 69.147.97.60
+Subject: RE: GRUB2 Out of Memory Error
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,29 +50,18 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 18 Mar 2011 15:26:12 -0000
+X-List-Received-Date: Fri, 18 Mar 2011 22:54:34 -0000
 
-On Fri, Mar 18, 2011 at 03:56:27PM +0100, Gr=C3=A9goire Sutre wrote:
-> If the standard (non-extended) INT-13h interface is used, then addressi=
-ng
-> is performed via CHS, and w.r.t. to the BIOS geometry (which need not b=
-e
-> the same as the ATA geometry reported by the disk itself, due to potent=
-ial
-> address translation by the BIOS).  I guess that H=3D255 is the from the=
- BIOS
-> geometry of the disk (as returned by the INT-13h function 08h).
+I'd like to add a couple things to my post a couple days ago. 
 
-Very likely.
+First, I tried downloading latest GRUB2 using "bzr branch http://bzr.savannah.gnu.org/r/grub/trunk/grub", and compiling/installing per instructions therein, and the error has changed to "Out of Disk" error.
 
-> The geometry just says how to interpret CHS addresses, it does not impl=
-y
-> any partition alignment.  You can have 1MiB-aligned partitions even wit=
-h
-> a n/255/63 BIOS geometry.
+Second, the error occurs only if I issue "halt" or otherwise completely shut down, and subsequently re-start. If I do a reboot the error does not occur.
 
-Certainly true.
+As I said in my previous post, I can correct the error by using the Kubuntu install disk, going into rescue mode and doing update-grub, but if I do a halt and subsequently re-start, the problem always re-occurs.
 
---=20
-Len Sorensen
+Gus
+
+
+      
 
