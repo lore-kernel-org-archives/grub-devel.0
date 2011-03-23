@@ -1,55 +1,56 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Q2Mw9-0002BT-9f
-	for mharc-grub-devel@gnu.org; Wed, 23 Mar 2011 08:13:17 -0400
-Received: from [140.186.70.92] (port=56713 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Q2Mw6-00029H-LY
-	for grub-devel@gnu.org; Wed, 23 Mar 2011 08:13:15 -0400
+	id 1Q2NO3-0000wk-6t
+	for mharc-grub-devel@gnu.org; Wed, 23 Mar 2011 08:42:07 -0400
+Received: from [140.186.70.92] (port=50331 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Q2NNv-0000sO-0E
+	for grub-devel@gnu.org; Wed, 23 Mar 2011 08:42:06 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Q2Mw4-0004aV-Kg
-	for grub-devel@gnu.org; Wed, 23 Mar 2011 08:13:13 -0400
-Received: from mail-ew0-f41.google.com ([209.85.215.41]:50509)
+	(envelope-from <phcoder@gmail.com>) id 1Q2NNs-0002OB-Nb
+	for grub-devel@gnu.org; Wed, 23 Mar 2011 08:41:57 -0400
+Received: from mail-ey0-f169.google.com ([209.85.215.169]:64493)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Q2Mw4-0004aO-FT
-	for grub-devel@gnu.org; Wed, 23 Mar 2011 08:13:12 -0400
-Received: by ewy9 with SMTP id 9so2226956ewy.0
-	for <grub-devel@gnu.org>; Wed, 23 Mar 2011 05:13:08 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1Q2NNs-0002O1-DV
+	for grub-devel@gnu.org; Wed, 23 Mar 2011 08:41:56 -0400
+Received: by eyh6 with SMTP id 6so2230891eyh.0
+	for <grub-devel@gnu.org>; Wed, 23 Mar 2011 05:41:55 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:message-id:date:from:user-agent:mime-version:to
 	:subject:references:in-reply-to:x-enigmail-version:content-type;
-	bh=xvp9JrxNIQGq26XjLDCqNW4THpPST2fCLzaotfHvgAk=;
-	b=kV8TYS9j7QrGi6XY9siUdq0EdALgs/BSqFsl7ScBB81CnsdSR0AUpRweK6JAsWXUMh
-	ZBNlP+u64sm6xnPDdjfqOgX/tcFXi0W7RruNrvCY5Z+ehIJImlaPy1oFQZDGizV/+Yvz
-	qQP/gR+9Htsa39t4wOy8884oxJzwD2plBIwY8=
+	bh=IqmQI8DgIFnycqdXp1vNWU0/EOIvG1wXBTNFnZtakLY=;
+	b=Ysj533mAp53S+QMnq/12d8hsXp7eOh2R/4MoZavJKpeAwyB2mso3fFREIRu8spTAKb
+	zpJz9taneTFA7+on8QDqJNBd/YtaXRP44XsmZFox+yXrXKO7caH7eJ3rtD6fITbizwlc
+	jPV+p+Z1lDmkpdDDlJVY7qnUWrscqwJ0ZnegE=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:x-enigmail-version:content-type;
-	b=r/pOuU98aa2/V7SpV5xv1pzcjjbbFTmUTwr0p+S3AsUycBLGWvoq6W42+Rq0Z+BXOI
-	l2/XTzRJxM0frGibxzh7yxAwqrHy+sZ8IaAcLWo1AwMJEfe/QE7+oZvufU6PrWhAcKj0
-	/sncYmUJQA3Ly7GI6u632RrFwwN8kFfmyLbaE=
-Received: by 10.14.47.132 with SMTP id t4mr2363627eeb.66.1300882387204;
-	Wed, 23 Mar 2011 05:13:07 -0700 (PDT)
+	b=etMGZMBkqCq69LuwVLt7XYw+aNFt74yPmAwoUB7PA8k1XGyEZ6a/Bw0nBV5IsORfig
+	oqivOGCcKqxdkWA6pHc6XRf0xAwW4M4nTjm5DKXcqtQjawvE5UiHb/hCE4iDDMIa7uXm
+	zb14w1c+X8Yz0n8zejCJ57EwQzpbA2GjTAjuA=
+Received: by 10.14.48.7 with SMTP id u7mr2436491eeb.221.1300884113364;
+	Wed, 23 Mar 2011 05:41:53 -0700 (PDT)
 Received: from debian.x201.phnet (etx-public-dock-248-dhcp.ethz.ch
 	[82.130.81.248])
-	by mx.google.com with ESMTPS id q53sm3598248eeh.4.2011.03.23.05.13.04
+	by mx.google.com with ESMTPS id x54sm3619964eeh.5.2011.03.23.05.41.51
 	(version=TLSv1/SSLv3 cipher=OTHER);
-	Wed, 23 Mar 2011 05:13:05 -0700 (PDT)
-Message-ID: <4D89E3CF.3000001@gmail.com>
-Date: Wed, 23 Mar 2011 13:13:03 +0100
+	Wed, 23 Mar 2011 05:41:51 -0700 (PDT)
+Message-ID: <4D89EA88.30008@gmail.com>
+Date: Wed, 23 Mar 2011 13:41:44 +0100
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
 	rv:1.9.1.16) Gecko/20110303 Iceowl/1.0b1 Icedove/3.0.11
 MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <AANLkTimoqtJ0O6bN2K68jViqx5cXVZopjnm5x0krp4UR@mail.gmail.com>
-In-Reply-To: <AANLkTimoqtJ0O6bN2K68jViqx5cXVZopjnm5x0krp4UR@mail.gmail.com>
+References: <AANLkTimtwYk8fSAnMkroJj0gu=v6w3Nrdy=12zcu_Mzz@mail.gmail.com>
+In-Reply-To: <AANLkTimtwYk8fSAnMkroJj0gu=v6w3Nrdy=12zcu_Mzz@mail.gmail.com>
 X-Enigmail-Version: 1.0.1
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="------------enig09D9016E4AD39ACAD685E8A2"
+	boundary="------------enig21483A84B0A0D779E47BCC8B"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 209.85.215.41
-Subject: Re: Unable to boot from ISO using 1.99rc1
+X-Received-From: 209.85.215.169
+Subject: Re: HP laptop crashes (not booting any more) after fixing uefi
+	variables
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -62,41 +63,55 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 23 Mar 2011 12:13:16 -0000
+X-List-Received-Date: Wed, 23 Mar 2011 12:42:06 -0000
 
 This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig09D9016E4AD39ACAD685E8A2
+--------------enig21483A84B0A0D779E47BCC8B
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On 09.03.2011 18:40, AlfaOmega08 wrote:
-> Hi. I'm having problem to boot my own multiboot-compliant kernel from
-> a CD/DVD. Using GRUB2 1.98 I did this:
-> grub-mkimage -p /boot -o core.img -O i386-pc biosdisk iso9660
-> multiboot configfile
-> cat /usr/lib/grub/i386-pc/cdboot.img core.img > eltorito.img
+On 16.03.2011 08:48, George Buranov wrote:
 >
-> then I prepared a directory like this:
-> /
->  boot/
->    grub/
->      eltorito.img
->      grub.cfg
->    kernel.sys
-You said to GRUB to search grub.cfg in /boot (-p /boot) but you put
-grub.cfg into /boot/grub
+> Hello everybody.
 >
-> And using mkisofs specifing eltorito.img as boot image and other
-> parameters I was able to boot my kernel. However with 1.99rc1 this
-> doesn't seem to work anymore.
-> I always end up to the grub shell (not the rescue one). Playing a bit
-> with commands, what I came to the conclusion that, even though I put
-> the iso9660 module in grub-mkimage grub isn't able to read the
-> filesystem. The multiboot command always says "error: couldn't open
-> file" and "ls (cd)" says "error: bad filename".
-You didn't include full version of "ls". So only "ls (cd)/" would work.
+> =20
 >
-> Any suggestion?
+> I have a question, that does not deal directly with grub2, however I
+> found this issue when investigating grub2 for UEFI. I noticed that
+> when I change/add new UEFI boot variables (both Boot#### and
+> BootOrder), after the change the system becomes unbootable.
+>
+> =20
+>
+> Unbootable means really "brick" - even BIOS screen is not loaded. This
+> occurred twice on HP laptop only. I was able to fix the issue only by
+> hardware NVRAM rewriting in service.
+>
+> =20
+>
+> I can't reproduce the issue on other UEFI computers....
+>
+> =20
+>
+> Don't you notice the same stuff when investigation UEFI booting?
+>
+Did you mean "Did we notice that EFI is crap?" The answer is "yes, all
+the time". This problem however isn't about EFI but about initialisation
+routines misinterpreting NVRAM or NVRAM writing routines being broken.
+Since we don't have the relevant source code we can't help you. Your
+only option is to contact HP and ask them to fix this bug in new
+firmware upgrade (but first check that no upgrade is available for your
+laptop).
+If firmware upgrade isn't an option I recommend blacklisting efivars and
+installing bootloaders in "removable" mode. If you give exact reference
+to this laptop (e.g. dmidecode output) we can blacklist it from
+grub-install normal installation.
+>
+> =20
+>
+> Regards,
+>
+> Georgy
 >
 >
 > _______________________________________________
@@ -112,7 +127,7 @@ Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
 
---------------enig09D9016E4AD39ACAD685E8A2
+--------------enig21483A84B0A0D779E47BCC8B
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -121,10 +136,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.11 (GNU/Linux)
 Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-iF4EAREKAAYFAk2J488ACgkQNak7dOguQgl5HAD5AfuF/ceNb3Zbf4JgKvi8ERTf
-u2Sl3aJ99E517q1vzVcA/jav+HsL5SurjTmt7SvERCgD4F9JM7/4OCFzfXI9RHfs
-=kXd6
+iF4EAREKAAYFAk2J6ogACgkQNak7dOguQgkqBQEAj3B28c8qjlIteUOosA48xjnD
+rUAarHd0fu9jkKI8yDwA/1cHVUuyXAWKCI62I/kB97stYRPDV75Fjvh5x7lCqth8
+=t0/L
 -----END PGP SIGNATURE-----
 
---------------enig09D9016E4AD39ACAD685E8A2--
+--------------enig21483A84B0A0D779E47BCC8B--
 
