@@ -1,57 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Q2NP0-0001df-SL
-	for mharc-grub-devel@gnu.org; Wed, 23 Mar 2011 08:43:07 -0400
-Received: from [140.186.70.92] (port=34619 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Q2NOw-0001a1-Ch
-	for grub-devel@gnu.org; Wed, 23 Mar 2011 08:43:04 -0400
+	id 1Q2PyN-0005gz-Ac
+	for mharc-grub-devel@gnu.org; Wed, 23 Mar 2011 11:27:47 -0400
+Received: from [140.186.70.92] (port=56492 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Q2PyK-0005YA-DR
+	for grub-devel@gnu.org; Wed, 23 Mar 2011 11:27:45 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Q2NOt-0002kl-TM
-	for grub-devel@gnu.org; Wed, 23 Mar 2011 08:43:00 -0400
-Received: from mail-ew0-f41.google.com ([209.85.215.41]:46488)
+	(envelope-from <cjwatson@ubuntu.com>) id 1Q2PyI-0004OY-Q0
+	for grub-devel@gnu.org; Wed, 23 Mar 2011 11:27:44 -0400
+Received: from smarthost02.mail.zen.net.uk ([212.23.3.141]:59822)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Q2NOt-0002kZ-Hf
-	for grub-devel@gnu.org; Wed, 23 Mar 2011 08:42:59 -0400
-Received: by ewy9 with SMTP id 9so2235097ewy.0
-	for <grub-devel@gnu.org>; Wed, 23 Mar 2011 05:42:58 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:message-id:date:from:user-agent:mime-version:to
-	:subject:references:in-reply-to:x-enigmail-version:content-type;
-	bh=qM0oxhrlznM06zNX/aGPvHls52CFko5FUDD2MejV4ow=;
-	b=vkt/Ll08ofGahwK/v5+3kzfXFTLrcEhjI4sYe35ujeMfoOySKk2jcsGg6suBHXnui+
-	m1Oz7mGYCpbrpK0uIlWCx+e4WSbYZFfRjKAg/AuLDHVuXcb8kQasJk+DHSI3D07tjXZG
-	I7uqHL7Pg7ryrDFIzFUAlfZ41N1YvSZxZGu3Y=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=TUz4TF5yPGpmdYA9E0slG63jvQHrecroVZ5SA/uWUjToBwD90W0fHCvwGoEDAPqgta
-	Vqg37T/qpRmOw1t9OyRghG87JrRbhhU1Dg4brlkbTuI3z4IhUljiXPv/xtCwCjaSjoej
-	XMbPEhu8ywwI7PTlADHKzep2lgoPJckZXvdh4=
-Received: by 10.14.121.9 with SMTP id q9mr2372334eeh.102.1300884178662;
-	Wed, 23 Mar 2011 05:42:58 -0700 (PDT)
-Received: from debian.x201.phnet (etx-public-dock-248-dhcp.ethz.ch
-	[82.130.81.248])
-	by mx.google.com with ESMTPS id x54sm3621266eeh.19.2011.03.23.05.42.57
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Wed, 23 Mar 2011 05:42:57 -0700 (PDT)
-Message-ID: <4D89EAD0.20006@gmail.com>
-Date: Wed, 23 Mar 2011 13:42:56 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.1.16) Gecko/20110303 Iceowl/1.0b1 Icedove/3.0.11
+	(envelope-from <cjwatson@ubuntu.com>) id 1Q2PyI-0004Ny-IK
+	for grub-devel@gnu.org; Wed, 23 Mar 2011 11:27:42 -0400
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost02.mail.zen.net.uk with esmtps
+	(TLS-1.0:RSA_AES_256_CBC_SHA1:32) (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1Q2PyG-0004AP-5B
+	for grub-devel@gnu.org; Wed, 23 Mar 2011 15:27:40 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 4.72)
+	(envelope-from <cjwatson@ubuntu.com>) id 1Q2PyB-0000F1-I0
+	for grub-devel@gnu.org; Wed, 23 Mar 2011 15:27:35 +0000
+Date: Wed, 23 Mar 2011 15:27:35 +0000
+From: Colin Watson <cjwatson@ubuntu.com>
+To: grub-devel@gnu.org
+Message-ID: <20110323152734.GL9163@riva.ucam.org>
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <19831.45049.172606.321868@mariner.uk.xensource.com>
-	<20110309174840.GN31494@riva.ucam.org>
-In-Reply-To: <20110309174840.GN31494@riva.ucam.org>
-X-Enigmail-Version: 1.0.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig33B8457C6349171856D43CE4"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 209.85.215.41
-Subject: Re: Bug#617538: update-grub (mk-grubconfig) does not support old
- "xenkopt"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/1.5.20 (2009-06-14)
+X-Originating-Smarthost02-IP: [82.69.40.219]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-Received-From: 212.23.3.141
+Subject: [PATCH] Rewrite find_root_device_from_mountinfo to cope with
+ move-mounts
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -64,118 +44,213 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 23 Mar 2011 12:43:04 -0000
+X-List-Received-Date: Wed, 23 Mar 2011 15:27:46 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig33B8457C6349171856D43CE4
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+https://bugs.launchpad.net/ubuntu/+source/grub2/+bug/738345 turns out to
+be a fiddly bug in our /proc/self/mountinfo parsing.  In this
+environment, /proc/self/mountinfo looks like this:
 
-The patch is ok after 1.99.
-On 09.03.2011 18:48, Colin Watson wrote:
-> On Wed, Mar 09, 2011 at 04:51:05PM +0000, Ian Jackson wrote:
->  =20
->> The grub 2 config generator does not appear to support an equivalent
->> to the "xenkopt" option from old (grub 1) update-grub.
->>
->> This is used to provide kernel command line arguments that apply only
->> when booting the kernel under Xen.  For example, a pvops kernel which
->> can boot dom0 vs. baremetal, and where a serial console is in use,
->> would normally want
->>    kopt=3D"console=3DttyS0,115200,8n1"
->>    xenkopt=3D"console=3Dhvc0"
->> since when booting under Xen the kernel needs to use the Xen console
->> rather than direct access to the serial port.
->>
->> I suggest adding two variables
->>   GRUB_CMDLINE_LINUX_XEN
->>   GRUB_CMDLINE_LINUX_XEN_DEFAULT
->> which when specified /override/ the values of
->>   GRUB_CMDLINE_LINUX
->>   GRUB_CMDLINE_LINUX_DEFAULT
->>    =20
-> Seems reasonable, although I think the naming is confusing; it's not
-> necessarily obvious that GRUB_CMDLINE_LINUX_XEN overrides
-> GRUB_CMDLINE_LINUX while GRUB_CMDLINE_XEN appends to it.  How about
-> GRUB_CMDLINE_LINUX_XEN_REPLACE and
-> GRUB_CMDLINE_LINUX_XEN_REPLACE_DEFAULT?  They're a bit long, but ...
->
-> (CCing patch to grub-devel.)
->
-> 2011-03-09  Colin Watson  <cjwatson@ubuntu.com>
->
-> 	* util/grub.d/20_linux_xen.in: Honour GRUB_CMDLINE_LINUX_XEN_REPLACE
-> 	and GRUB_CMDLINE_LINUX_XEN_REPLACE_DEFAULT, which replace
-> 	GRUB_CMDLINE_LINUX and GRUB_CMDLINE_LINUX_DEFAULT (complementing the
-> 	existing options which append).
-> 	* docs/grub.texi (Simple configuration): Document new options.
->
-> =3D=3D=3D modified file 'docs/grub.texi'
-> --- docs/grub.texi	2011-03-09 17:35:16 +0000
-> +++ docs/grub.texi	2011-03-09 17:46:20 +0000
-> @@ -1114,8 +1114,14 @@ NetBSD.
-> =20
->  @item GRUB_CMDLINE_XEN
->  @itemx GRUB_CMDLINE_XEN_DEFAULT
-> -As @samp{GRUB_CMDLINE_LINUX} and @samp{GRUB_CMDLINE_LINUX_DEFAULT}, bu=
-t for
-> -Linux and Xen.
-> +The values of these options are appended to the values of
-> +@samp{GRUB_CMDLINE_LINUX} and @samp{GRUB_CMDLINE_LINUX_DEFAULT} for Li=
-nux
-> +and Xen menu entries.
-> +
-> +@item GRUB_CMDLINE_LINUX_XEN_REPLACE
-> +@item GRUB_CMDLINE_LINUX_XEN_REPLACE_DEFAULT
-> +The values of these options replace the values of @samp{GRUB_CMDLINE_L=
-INUX}
-> +and @samp{GRUB_CMDLINE_LINUX_DEFAULT} for Linux and Xen menu entries.
-> =20
->  @item GRUB_DISABLE_LINUX_UUID
->  Normally, @command{grub-mkconfig} will generate menu entries that use
->
-> =3D=3D=3D modified file 'util/grub.d/20_linux_xen.in'
-> --- util/grub.d/20_linux_xen.in	2011-02-11 13:00:54 +0000
-> +++ util/grub.d/20_linux_xen.in	2011-03-09 17:44:27 +0000
-> @@ -51,6 +51,14 @@ else
->    LINUX_ROOT_DEVICE=3DUUID=3D${GRUB_DEVICE_UUID}
->  fi
-> =20
-> +# Allow overriding GRUB_CMDLINE_LINUX and GRUB_CMDLINE_LINUX_DEFAULT.
-> +if [ "${GRUB_CMDLINE_LINUX_XEN_REPLACE}" ]; then
-> +  GRUB_CMDLINE_LINUX=3D"${GRUB_CMDLINE_LINUX_XEN_REPLACE}"
-> +fi
-> +if [ "${GRUB_CMDLINE_LINUX_XEN_REPLACE_DEFAULT}" ]; then
-> +  GRUB_CMDLINE_LINUX_DEFAULT=3D"${GRUB_CMDLINE_LINUX_XEN_REPLACE_DEFAU=
-LT}"
-> +fi
-> +
->  linux_entry ()
->  {
->    os=3D"$1"
->
->  =20
+  19 20 8:2 / /host rw,nosuid,nodev,relatime - fuseblk /dev/sda2 rw,user_id=0,group_id=0,allow_other,blksize=4096
+  20 1 7:0 / / rw,relatime - ext4 /dev/loop0 rw,errors=remount-ro,barrier=1,data=ordered
 
+find_root_device_from_mountinfo's assumption (which was my fault) that
+mountinfo is always in mount order is more or less correct, but
+unhelpful: moving a mount does not change its position in mountinfo,
+even though it might change the manner in which mounts occlude other
+mounts.
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+To fix this, we need to use the first two fields in mountinfo, which
+allow us to construct a DAG of visible mounts: the first field is a
+unique mount ID, and the second field is the parent mount ID.  The
+semantics of this are that the parent directory of a given mountpoint is
+in the mount identified by that mountpoint's parent mount ID.  Using
+this, we can construct a list of visible mounts leading up to the
+requested path.
 
+I know this is a non-trivial patch, but I'd rather like to get it into
+1.99 to correct the false assumption I introduced after 1.98.  It's more
+of an issue in the context of the butter branch which causes this
+function to be used much more broadly than just for btrfs, but a twisty
+combination of btrfs mounts would be entirely capable of triggering this
+bug with trunk as well.
 
+I've tested this both with the Wubi example excerpted above and with
+some constructed examples of bind-mounts occluding parts of the
+filesystem.  It seems to be working fine in the examples I've been able
+to construct.
 
---------------enig33B8457C6349171856D43CE4
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+2011-03-23  Colin Watson  <cjwatson@ubuntu.com>
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.11 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+	Rewrite /proc/self/mountinfo handling to cope with bind-mounts and
+	move-mounts appearing out of order.  Fixes Ubuntu bug #738345.
 
-iF4EAREKAAYFAk2J6tAACgkQNak7dOguQgljTAD+Ol7LcvIDzOYL0HCfJOq6iapS
-e+3qXpeA3AN7g6uV0YgA/1j+2Mdi3z1S7/ytsiEmih4Xx61/j42zoBsEOmFu0Pke
-=hu06
------END PGP SIGNATURE-----
+	* grub-core/kern/emu/getroot.c (find_root_device_from_mountinfo):
+	Build a list of relevant visible mounts using the mnt_id and
+	parent_mnt_id fields, and then scan that list at the end.
 
---------------enig33B8457C6349171856D43CE4--
+=== modified file 'grub-core/kern/emu/getroot.c'
+--- grub-core/kern/emu/getroot.c	2011-01-22 14:37:05 +0000
++++ grub-core/kern/emu/getroot.c	2011-03-23 14:55:54 +0000
+@@ -98,6 +98,14 @@ xgetcwd (void)
+ 
+ #ifdef __linux__
+ 
++struct mountinfo_entry
++{
++  int id;
++  int major, minor;
++  char enc_root[PATH_MAX], enc_path[PATH_MAX];
++  char fstype[PATH_MAX], device[PATH_MAX];
++};
++
+ /* Statting something on a btrfs filesystem always returns a virtual device
+    major/minor pair rather than the real underlying device, because btrfs
+    can span multiple underlying devices (and even if it's currently only
+@@ -112,68 +120,117 @@ find_root_device_from_mountinfo (const c
+   char *buf = NULL;
+   size_t len = 0;
+   char *ret = NULL;
++  int entry_len = 0, entry_max = 4;
++  struct mountinfo_entry *entries;
++  struct mountinfo_entry parent_entry = { 0, 0, 0, "", "", "", "" };
++  int i;
+ 
+   fp = fopen ("/proc/self/mountinfo", "r");
+   if (! fp)
+     return NULL; /* fall through to other methods */
+ 
++  entries = xmalloc (entry_max * sizeof (*entries));
++
++  /* First, build a list of relevant visible mounts.  */
+   while (getline (&buf, &len, fp) > 0)
+     {
+-      int mnt_id, parent_mnt_id;
+-      unsigned int major, minor;
+-      char enc_root[PATH_MAX], enc_path[PATH_MAX];
++      struct mountinfo_entry entry;
+       int count;
+       size_t enc_path_len;
+       const char *sep;
+-      char fstype[PATH_MAX], device[PATH_MAX];
+-      struct stat st;
+ 
+       if (sscanf (buf, "%d %d %u:%u %s %s%n",
+-		  &mnt_id, &parent_mnt_id, &major, &minor, enc_root, enc_path,
+-		  &count) < 6)
++		  &entry.id, &parent_entry.id, &entry.major, &entry.minor,
++		  entry.enc_root, entry.enc_path, &count) < 6)
+ 	continue;
+ 
+-      if (strcmp (enc_root, "/") != 0)
++      if (strcmp (entry.enc_root, "/") != 0)
+ 	continue; /* only a subtree is mounted */
+ 
+-      enc_path_len = strlen (enc_path);
++      enc_path_len = strlen (entry.enc_path);
+       /* Check that enc_path is a prefix of dir.  The prefix must either be
+          the entire string, or end with a slash, or be immediately followed
+          by a slash.  */
+-      if (strncmp (dir, enc_path, enc_path_len) != 0 ||
++      if (strncmp (dir, entry.enc_path, enc_path_len) != 0 ||
+ 	  (enc_path_len && dir[enc_path_len - 1] != '/' &&
+ 	   dir[enc_path_len] && dir[enc_path_len] != '/'))
+ 	continue;
+ 
+-      /* This is a parent of the requested directory.  /proc/self/mountinfo
+-	 is in mount order, so it must be the closest parent we've
+-	 encountered so far.  If it's virtual, return its device node;
+-	 otherwise, carry on to try to find something closer.  */
+-
+-      free (ret);
+-      ret = NULL;
+-
+-      if (major != 0)
+-	continue; /* not a virtual device */
+-
+       sep = strstr (buf + count, " - ");
+       if (!sep)
+ 	continue;
+ 
+       sep += sizeof (" - ") - 1;
+-      if (sscanf (sep, "%s %s", fstype, device) != 2)
++      if (sscanf (sep, "%s %s", entry.fstype, entry.device) != 2)
+ 	continue;
+ 
+-      if (stat (device, &st) < 0)
++      /* Using the mount IDs, find out where this fits in the list of
++	 visible mount entries we've seen so far.  There are three
++	 interesting cases.  Firstly, it may be inserted at the end: this is
++	 the usual case of /foo/bar being mounted after /foo.  Secondly, it
++	 may be inserted at the start: for example, this can happen for
++	 filesystems that are mounted before / and later moved under it.
++	 Thirdly, it may occlude part or all of the existing filesystem
++	 tree, in which case the end of the list needs to be pruned and this
++	 new entry will be inserted at the end.  */
++      if (entry_len >= entry_max)
++	{
++	  entry_max <<= 1;
++	  entries = xrealloc (entries, entry_max * sizeof (*entries));
++	}
++
++      if (!entry_len)
++	{
++	  /* Initialise list.  */
++	  entry_len = 2;
++	  entries[0] = parent_entry;
++	  entries[1] = entry;
++	}
++      else
++	{
++	  for (i = entry_len - 1; i >= 0; i--)
++	    {
++	      if (entries[i].id == parent_entry.id)
++		{
++		  /* Insert at end, pruning anything previously above this.  */
++		  entry_len = i + 2;
++		  entries[i + 1] = entry;
++		  break;
++		}
++	      else if (i == 0 && entries[i].id == entry.id)
++		{
++		  /* Insert at start.  */
++		  entry_len++;
++		  memmove (entries + 1, entries,
++			   (entry_len - 1) * sizeof (*entries));
++		  entries[0] = parent_entry;
++		  entries[1] = entry;
++		  break;
++		}
++	    }
++	}
++    }
++
++  /* Now scan visible mounts for the ones we're interested in.  */
++  for (i = entry_len - 1; i >= 0; i--)
++    {
++      struct stat st;
++
++      if (entries[i].major != 0)
++	continue; /* not a virtual device */
++
++      if (!*entries[i].device || stat (entries[i].device, &st) < 0)
+ 	continue;
+ 
+       if (!S_ISBLK (st.st_mode))
+ 	continue; /* not a block device */
+ 
+-      ret = strdup (device);
++      ret = strdup (entries[i].device);
++      break;
+     }
+ 
+   free (buf);
++  free (entries);
+   fclose (fp);
+   return ret;
+ }
+
+Thanks,
+
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
