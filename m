@@ -1,54 +1,54 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Q2g1d-0004sx-BR
-	for mharc-grub-devel@gnu.org; Thu, 24 Mar 2011 04:36:13 -0400
-Received: from [140.186.70.92] (port=44579 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Q2g1X-0004qA-G8
-	for grub-devel@gnu.org; Thu, 24 Mar 2011 04:36:12 -0400
+	id 1Q2ijl-000077-OS
+	for mharc-grub-devel@gnu.org; Thu, 24 Mar 2011 07:29:57 -0400
+Received: from [140.186.70.92] (port=59491 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Q2ijj-00006c-8i
+	for grub-devel@gnu.org; Thu, 24 Mar 2011 07:29:56 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Q2g1W-0006G4-A2
-	for grub-devel@gnu.org; Thu, 24 Mar 2011 04:36:07 -0400
-Received: from mail-ww0-f49.google.com ([74.125.82.49]:54658)
+	(envelope-from <phcoder@gmail.com>) id 1Q2ijh-0004xl-Nz
+	for grub-devel@gnu.org; Thu, 24 Mar 2011 07:29:55 -0400
+Received: from mail-ey0-f169.google.com ([209.85.215.169]:36298)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Q2g1W-0006Ei-1L
-	for grub-devel@gnu.org; Thu, 24 Mar 2011 04:36:06 -0400
-Received: by wwc33 with SMTP id 33so9832620wwc.30
-	for <grub-devel@gnu.org>; Thu, 24 Mar 2011 01:36:05 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1Q2ijh-0004xM-Hu
+	for grub-devel@gnu.org; Thu, 24 Mar 2011 07:29:53 -0400
+Received: by eyh6 with SMTP id 6so2560394eyh.0
+	for <grub-devel@gnu.org>; Thu, 24 Mar 2011 04:29:52 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:message-id:date:from:user-agent:mime-version:to
 	:subject:references:in-reply-to:x-enigmail-version:content-type;
-	bh=r8S9tQawhHqUigdkDGbG9JoT0GObRjjZv3ORcezKQcA=;
-	b=R0DTi8x2WEAKdrmrtZl7NBSqTL5t+bvm5gA0neOqzyK7quxDg/i9PmNR0EJgjS1ulp
-	ugBDPHq9G9zU/pXp6NaqH9Z9v1DqV74CjwneAhgd9P3PdWvYXbjHn7VQK+ewT4P1g9yD
-	lKML3F+c2MaMoWN8WyDNo3bpRiu0XnnUmoyrA=
+	bh=J4hT38P4PpJj0lTTEfHOO+lc9Et5cLIceHa0f1o+qZU=;
+	b=mb5USvHhbjQZNLlotRFZDduDjMOf/agAC5KDQ7DEBsNWHxaZ3j5HkY3csoaqb0TItK
+	SijWIhFJ86SCjI2SuJgV50n1F5dgcHZXum7PPGtWXGGz9hVOx8AmjBwvTGJc6kSwbJ+j
+	XMebO+V490jzIhDmnvaWymLKGAUxgr8pr5r14=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:x-enigmail-version:content-type;
-	b=tzO04kst70x3S92dmQIxR3FS0Hx/QE7A+QFeCxhssxAM5Dd0biJ46EzcszsLLbc0Yu
-	xiEzHZWPIdpMGgGLkW22fCEgVhaZ3bfbkJT0wEYn0m/bMKnH39WH5NKExInVhHAaf7sr
-	jd2JXgwSHt/VlAvZ84pa1F2ir39+J6wTwkFpg=
-Received: by 10.216.239.65 with SMTP id b43mr7212777wer.29.1300955764954;
-	Thu, 24 Mar 2011 01:36:04 -0700 (PDT)
-Received: from debian.x201.phnet (gprs31.swisscom-mobile.ch [193.247.250.31])
-	by mx.google.com with ESMTPS id t5sm3641093wes.33.2011.03.24.01.36.02
+	b=K4A2uy9hW+wTXonyWkdSL22FAYFrHAt7+CEWiyky4iKCEqkqfeO/P1a0ZE86PGBxNC
+	hWt4wXDJPhjZm28rr/PHbNv5tUSJzF7dkByIDvjOT9UtOBtIaGgkL+oyqZfeE4KGWJ4g
+	PzBcSxTMvg4ujWndPsFYJVzDrquwueVKwCaTw=
+Received: by 10.14.53.15 with SMTP id f15mr2946581eec.101.1300966192588;
+	Thu, 24 Mar 2011 04:29:52 -0700 (PDT)
+Received: from debian.x201.phnet (vpn-global-dhcp2-34.ethz.ch [129.132.209.34])
+	by mx.google.com with ESMTPS id y7sm2925306eeh.7.2011.03.24.04.29.48
 	(version=TLSv1/SSLv3 cipher=OTHER);
-	Thu, 24 Mar 2011 01:36:03 -0700 (PDT)
-Message-ID: <4D8B0268.3040102@gmail.com>
-Date: Thu, 24 Mar 2011 09:35:52 +0100
+	Thu, 24 Mar 2011 04:29:49 -0700 (PDT)
+Message-ID: <4D8B2B2B.5080500@gmail.com>
+Date: Thu, 24 Mar 2011 12:29:47 +0100
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
 	rv:1.9.1.16) Gecko/20110303 Iceowl/1.0b1 Icedove/3.0.11
 MIME-Version: 1.0
 To: grub-devel@gnu.org
-References: <BAY135-W15FA362E1DBC2C412B46F483B60@phx.gbl>
-In-Reply-To: <BAY135-W15FA362E1DBC2C412B46F483B60@phx.gbl>
+References: <20110209134530.GB8349@riva.ucam.org>
+In-Reply-To: <20110209134530.GB8349@riva.ucam.org>
 X-Enigmail-Version: 1.0.1
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="------------enig37864F9ABB55CA0D1B0C87BF"
+	boundary="------------enig8362CEB95C96FCEB0774AD03"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 74.125.82.49
-Subject: Re: question about adding a field into linux boot header
+X-Received-From: 209.85.215.169
+Subject: Re: FreeBSD relocator crash
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,78 +61,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 24 Mar 2011 08:36:12 -0000
+X-List-Received-Date: Thu, 24 Mar 2011 11:29:56 -0000
 
 This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig37864F9ABB55CA0D1B0C87BF
+--------------enig8362CEB95C96FCEB0774AD03
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On 24.03.2011 09:12, GuoMinskey wrote:
->
->
-> I want to use setup_data fields of linux boot header,  but grub doesn't=
+Fixed
+On 09.02.2011 14:45, Colin Watson wrote:
+> While working on Debian bug #612128 in a KVM instance, I found that any=
 
-> support it. So,  I cone latest grub repo (1.99) and modify grub code as=
-
-> follows:
+> call to kfreebsd_module_elf seems to crash GRUB (1.99~rc1).  I
+> reproduced this with both FreeBSD 7.2 + acpi.ko and FreeBSD 8.1 +
+> ufs.ko.  This sequence of commands:
 >
+>   kfreebsd /boot/kfreebsd-8.1-1-686.gz
+>   set debug=3Dall
+>   kfreebsd_module_elf /lib/modules/8.1-1-686/ufs.ko
 >
-> 1.  in include/grub/i386/linux.h, =20
+> ... results in this sequence of debug messages just before hanging:
 >
->  struct linux_kernel_header
->  {
-> @@ -130,6 +144,8 @@
->    grub_uint16_t pad1;         /* Unused */
->    grub_uint32_t cmd_line_ptr; /* Points to the kernel command line */
->    grub_uint32_t initrd_addr_max;        /* Highest address for initrd =
-*/
-> +  grub_uint32_t pad2[8];
-> +  grub_uint64_t new_field;    <--------------  aligned to the offset
-> : 0x250 as linux
->  } __attribute__ ((packed));
+>   kern/disk.c:245: Opening `hd0,msdos1'...
+>   partmap/msdos.c:140: partition 0: flag 0x80, type 0xa5, start 0x3f, l=
+en 0x13fff71
+>   kern/fs.c:54: Detecting ufs2...
+>   lib/relocator.c:1211: min_addr =3D 0xec6fec, max_addr =3D 0xffffffff,=
+ target =3D 0xec7000
+>   lib/relocator.c:424: trying to allocate in 0xec7000-0xffffffff aligne=
+d 0x1 size 0x43ab8
 >
+> Does anyone know what's wrong here, or my best strategy for gathering
+> more information if it isn't obvious?
 >
-> 2.  grub-core/loader/i386/linux.c
+> Thanks,
 >
->      I add a command by following "initrd", but simply as follows:
->
->        static grub_err_t
->            grub_cmd_test(cmd, argc, argv[])
->       {
->                  grub_printf("entering my test command\n");
->
->                  ...   //ensure kernel is loaded
-> =20
->                  struct linux_kernel_header *lh =3D (struct
-> linux_kernel_header *) real_mode_mem; =20
->                  lh->new_field  =3D 0x34FFFFFF;
->       }
-> =20
-Could you paste the whole code in question rather than let us gues what
-happens in "..." or how you set your lh variable
->    =20
->  when I boot GRUB with my command,  GRUB panic in relocator.
-Could you please avoid paraphrasing and give exact error?
-Also please try with debug=3Drelocator and supply the output
-> I print the kernel
-> header, seems the header is there ( I mean real_mode_mem).   If I
-> removed the line
-> "lh->new_field =3D 0x34FFFFFF",  GRUB can work. =20
->
-> Did I miss something if I want pass this field into linux kernel ?
->
->
-> thanks,
-> -minskey=20
->
->    =20
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
 >  =20
 
 
@@ -142,7 +105,7 @@ Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
 
---------------enig37864F9ABB55CA0D1B0C87BF
+--------------enig8362CEB95C96FCEB0774AD03
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -151,10 +114,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.11 (GNU/Linux)
 Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-iF4EAREKAAYFAk2LAmgACgkQNak7dOguQgmhlgD/VibKcL8hTfJ83IrPV0yRatfe
-YmtUcZMYmkDEVAj5dDUBALD+LR19hLxmF3y87GqscBmk98nVtvWMgIY76VjS6PAe
-=oXSx
+iF4EAREKAAYFAk2LKysACgkQNak7dOguQgkiFwD8CgXPn+R02xU1bB4pPjgeqMtI
+tzkZLh0uHoDqg7+IydoA/057iK84nliI3hYpGLxMSC/XnaABmj2TW8nIRfmNy9Xe
+=y7aB
 -----END PGP SIGNATURE-----
 
---------------enig37864F9ABB55CA0D1B0C87BF--
+--------------enig8362CEB95C96FCEB0774AD03--
 
