@@ -1,56 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Q3FvE-0006jb-BE
-	for mharc-grub-devel@gnu.org; Fri, 25 Mar 2011 18:56:00 -0400
-Received: from [140.186.70.92] (port=56561 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Q3FvB-0006j5-Qu
-	for grub-devel@gnu.org; Fri, 25 Mar 2011 18:55:58 -0400
+	id 1Q3GTc-0003qp-5y
+	for mharc-grub-devel@gnu.org; Fri, 25 Mar 2011 19:31:32 -0400
+Received: from [140.186.70.92] (port=57858 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Q3GTa-0003qj-1a
+	for grub-devel@gnu.org; Fri, 25 Mar 2011 19:31:30 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Q3FvA-0000Bu-C0
-	for grub-devel@gnu.org; Fri, 25 Mar 2011 18:55:57 -0400
-Received: from mail-ww0-f49.google.com ([74.125.82.49]:63470)
+	(envelope-from <cjwatson@ubuntu.com>) id 1Q3GTY-0006ea-PH
+	for grub-devel@gnu.org; Fri, 25 Mar 2011 19:31:29 -0400
+Received: from smarthost02.mail.zen.net.uk ([212.23.3.141]:44783)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Q3FvA-0000Bb-7j
-	for grub-devel@gnu.org; Fri, 25 Mar 2011 18:55:56 -0400
-Received: by wwb39 with SMTP id 39so1121884wwb.30
-	for <grub-devel@gnu.org>; Fri, 25 Mar 2011 15:55:55 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:message-id:date:from:user-agent:mime-version:to
-	:cc:subject:references:in-reply-to:x-enigmail-version:content-type;
-	bh=8acFVeerpYD9zW7QLvNV316ib8I16EIl2bqHhFtm5ew=;
-	b=gR/nF6iMCZlMRGJs5QYqYGWUaM+8NvCKnJtByk47jRJHe7zpUXmXrhIM4fQz2XBvT2
-	fdqoyyacAWGlSvULCaEvzMnfWk7BzoEJQNXWOt9v1AUM9PMVjplBGrMwrfc0IAK8n3Gc
-	ipgp69nY/LwnrJzfJ91T1Ijczc3ZqvXmIPrgA=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:cc:subject
-	:references:in-reply-to:x-enigmail-version:content-type;
-	b=SFsgjJVd9PgLOzMFzqtf90+aAXrjN9lXzQ2aAEBk2ctmIleMw8WvqGF4MJ8yXtQtqu
-	IKAQX96IZs5ets3eLiDJO9XmPwMPexMqN8oFJPW9OmPVQYhVxnUXqcJuZXZ9iJpPFgP9
-	gJ9hlpt+UDP/e/3GXSaEqeKc0jGhSbSNdQ6Q4=
-Received: by 10.227.195.143 with SMTP id ec15mr1296340wbb.213.1301093754889;
-	Fri, 25 Mar 2011 15:55:54 -0700 (PDT)
-Received: from debian.x201.phnet (gprs37.swisscom-mobile.ch [193.247.250.37])
-	by mx.google.com with ESMTPS id e13sm671917wbi.23.2011.03.25.15.55.50
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Fri, 25 Mar 2011 15:55:53 -0700 (PDT)
-Message-ID: <4D8D1D64.2040801@gmail.com>
-Date: Fri, 25 Mar 2011 23:55:32 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	(envelope-from <cjwatson@ubuntu.com>) id 1Q3GTY-0006eU-Eg
+	for grub-devel@gnu.org; Fri, 25 Mar 2011 19:31:28 -0400
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost02.mail.zen.net.uk with esmtps
+	(TLS-1.0:RSA_AES_256_CBC_SHA1:32) (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>)
+	id 1Q3GTU-0004j1-UO; Fri, 25 Mar 2011 23:31:25 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 4.72)
+	(envelope-from <cjwatson@ubuntu.com>)
+	id 1Q3GTT-0000v6-BE; Fri, 25 Mar 2011 23:31:23 +0000
+Date: Fri, 25 Mar 2011 23:31:23 +0000
+From: Colin Watson <cjwatson@ubuntu.com>
+To: Vladimir =?utf-8?Q?'=CF=86-coder=2Fphcoder'?= Serbinenko
 	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.1.16) Gecko/20110303 Iceowl/1.0b1 Icedove/3.0.11
-MIME-Version: 1.0
-To: Mario Limonciello <mario_limonciello@dell.com>
+Message-ID: <20110325233122.GC9163@riva.ucam.org>
 References: <4D8D1397.5030802@dell.com>
-In-Reply-To: <4D8D1397.5030802@dell.com>
-X-Enigmail-Version: 1.0.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig8AF046B72BA682BC131C992F"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 74.125.82.49
-Cc: grub-devel@gnu.org, Colin Watson <cjwatson@ubuntu.com>
-Subject: Re: [PATCH] grub-setup Modify the conditionality of the copy of the
- partition table
+ <4D8D1D64.2040801@gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <4D8D1D64.2040801@gmail.com>
+User-Agent: Mutt/1.5.20 (2009-06-14)
+X-Originating-Smarthost02-IP: [82.69.40.219]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-Received-From: 212.23.3.141
+Cc: grub-devel@gnu.org, Mario Limonciello <mario_limonciello@dell.com>
+Subject: Re: [PATCH] grub-setup Modify the conditionality of the copy of
+ the partition table
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -63,59 +50,66 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 25 Mar 2011 22:55:58 -0000
+X-List-Received-Date: Fri, 25 Mar 2011 23:31:31 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig8AF046B72BA682BC131C992F
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+On Fri, Mar 25, 2011 at 11:55:32PM +0100, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
+> On 25.03.2011 23:13, Mario Limonciello wrote:
+> > +        * util/grub-setup.c: Conditionalize the partition map copy on floppy
+> > +          support, not on whether the target contains partitions.
+> > +
+> > +          Otherwise, the BIOS on Dell Latitude E series laptops will freeze 
+> > +          during POST if an invalid partition table is contained in the PBR
+> > +          of the active partition when GRUB is installed to a partition.
+> 
+> It's wrong to assume that no floppies contain partition tables. Also
+> --allow-floppy is usually used for USB sticks which sometimes appear as
+> floppies on some BIOSes and they pretty much contain the partition
+> table. Bottom line is: if you see a partition table: preserve it.
 
-On 25.03.2011 23:13, Mario Limonciello wrote:
-> +        * util/grub-setup.c: Conditionalize the partition map copy on =
-floppy
-> +          support, not on whether the target contains partitions.
-> +
-> +          Otherwise, the BIOS on Dell Latitude E series laptops will f=
-reeze=20
-> +          during POST if an invalid partition table is contained in th=
-e PBR
-> +          of the active partition when GRUB is installed to a partitio=
-n.
-It's wrong to assume that no floppies contain partition tables. Also
---allow-floppy is usually used for USB sticks which sometimes appear as
-floppies on some BIOSes and they pretty much contain the partition
-table. Bottom line is: if you see a partition table: preserve it. But
-it's ok to preserve this contents if floppy support is disabled even if
-no partition table is discovered. A small logic lecture:
+Reading from floppies requires the floppy_probe function in boot.S,
+doesn't it, which collides with the partition table?  But it makes sense
+to keep dest_partmap in the condition for safety anyway (and it saves a
+call to grub_util_biosdisk_is_floppy), so we'd end up with:
 
-Floppy support is: allow_floppy || grub_util_biosdisk_is_floppy (dest_dev=
-->disk)
-Negation of it is either !(allow_floppy || grub_util_biosdisk_is_floppy (=
-dest_dev->disk)) or !allow_floppy && !grub_util_biosdisk_is_floppy (dest_=
-dev->disk), not what you wrote.
+    if (dest_partmap ||
+        (!allow_floppy && !grub_util_biosdisk_is_floppy (dest_dev->disk)))
+      memcpy (boot_img + GRUB_BOOT_MACHINE_WINDOWS_NT_MAGIC,
+              tmp_img + GRUB_BOOT_MACHINE_WINDOWS_NT_MAGIC,
+              GRUB_BOOT_MACHINE_PART_END - GRUB_BOOT_MACHINE_WINDOWS_NT_MAGIC);
 
-Please don't move around unrelated parts.
+?
 
+> But it's ok to preserve this contents if floppy support is disabled
+> even if no partition table is discovered.
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+In the case Mario discovered, there was indeed no partition table (all
+zeroes).  Writing the floppy-probing code into that area caused it to
+fail.
 
+> A small logic lecture:
+> 
+> Floppy support is: allow_floppy || grub_util_biosdisk_is_floppy (dest_dev->disk)
+> Negation of it is either !(allow_floppy || grub_util_biosdisk_is_floppy (dest_dev->disk)) or !allow_floppy && !grub_util_biosdisk_is_floppy (dest_dev->disk), not what you wrote.
 
+Agreed.  The latter form is found elsewhere in grub-setup.
 
---------------enig8AF046B72BA682BC131C992F
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+> Please don't move around unrelated parts.
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.11 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+The parts Mario moved around weren't unrelated.  Since the case at hand
+is that of installing to a partition boot record, this if block will
+run:
 
-iF4EAREKAAYFAk2NHWQACgkQNak7dOguQgl0OAD/dulvJevFAFRDsU0fn5SDecTF
-XXDnuTEZUjVuF8dx+2EBALjSQIk+Oj9PKJESfCfEtJfcAVyojO7UMldweDY1RZzJ
-=+zc4
------END PGP SIGNATURE-----
+    if (! dest_partmap)
+      {
+        grub_util_warn (_("Attempting to install GRUB to a partitionless disk or to a partition.  This is a BAD idea."));
+        goto unable_to_embed;
+      }
 
---------------enig8AF046B72BA682BC131C992F--
+In order to preserve the partition table (or lack thereof) in this case,
+it was necessary to move the memcpy up above that test.
+
+Cheers,
+
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
