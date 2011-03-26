@@ -1,46 +1,55 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Q3NXc-00061x-Pg
-	for mharc-grub-devel@gnu.org; Sat, 26 Mar 2011 03:04:08 -0400
-Received: from [140.186.70.92] (port=41743 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Q3NXX-0005xF-TW
-	for grub-devel@gnu.org; Sat, 26 Mar 2011 03:04:05 -0400
+	id 1Q3bug-0006ZN-0z
+	for mharc-grub-devel@gnu.org; Sat, 26 Mar 2011 18:24:54 -0400
+Received: from [140.186.70.92] (port=44809 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Q3buZ-0006SE-Ay
+	for grub-devel@gnu.org; Sat, 26 Mar 2011 18:24:51 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jordan.uggla@gmail.com>) id 1Q3NXQ-0003OL-0f
-	for grub-devel@gnu.org; Sat, 26 Mar 2011 03:03:57 -0400
-Received: from mail-vx0-f169.google.com ([209.85.220.169]:58102)
+	(envelope-from <phcoder@gmail.com>) id 1Q3buT-0000Xg-0c
+	for grub-devel@gnu.org; Sat, 26 Mar 2011 18:24:42 -0400
+Received: from mail-wy0-f169.google.com ([74.125.82.169]:49760)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jordan.uggla@gmail.com>) id 1Q3NXP-0003OH-UA
-	for grub-devel@gnu.org; Sat, 26 Mar 2011 03:03:55 -0400
-Received: by vxk20 with SMTP id 20so1065675vxk.0
-	for <grub-devel@gnu.org>; Sat, 26 Mar 2011 00:03:55 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1Q3buS-0000Xa-On
+	for grub-devel@gnu.org; Sat, 26 Mar 2011 18:24:40 -0400
+Received: by wyf19 with SMTP id 19so2287076wyf.0
+	for <grub-devel@gnu.org>; Sat, 26 Mar 2011 15:24:40 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:in-reply-to:references:from:date
-	:message-id:subject:to:cc:content-type;
-	bh=K41Tvh8Joo5sVms+e9atPNIF9OVmWxBVYpShwiPOkOA=;
-	b=Mrp5Ml4opnQqFSq70tuuDwirPUoEPytbPE6NZZGyA6DotgnRHSMp6wQmZA2gGsbWW9
-	D5kZ5rkAvB+BAAh4d8cnwaA7lfN1+KzJasHYreMC9QblJ/JJRUg+ysKc7bQFL5VQhZhs
-	Ex7Wc8tNvISbj59INNtDI3kLj0F7L/RXPfZuk=
+	h=domainkey-signature:message-id:date:from:user-agent:mime-version:to
+	:subject:references:in-reply-to:x-enigmail-version:content-type;
+	bh=FNj95xo2ZPvaLryXDXtEWS6AaHbDmCVdO60A2uhCMiA=;
+	b=ZRJynnHBqNTw6r+bRlnlcV6KPhtaJqOVP8Ro/DscWIjhRFH2Vk0m8X/TtfT/EXjX44
+	Zs+ZFgYN5IKMQ0ts6HakjwKwjuWJQOZZcyQ2KQOghkkvthTgV5bNl5DCO9TeoJIxn27C
+	OuG1AHyfoul9oXVegG8pJSFYFkrKtFxe0RtAg=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
-	:cc:content-type;
-	b=CAudvHDe80sc26npr97IUCunVF+S5UPq6BBdRf4gOvjGeqMvvZWUhcgqYZJ8bTpBVx
-	6yhCcdZjzJc+m7XEpcFzn7IWeoLty07DTVHk3mJ4jMwpX1sttFlcwfwHTbaFcZM1PZ0i
-	7CzbGjkO96qV5KOdhBD+kon6EhJCRISM0rcsg=
-Received: by 10.52.89.142 with SMTP id bo14mr2188894vdb.299.1301123035151;
-	Sat, 26 Mar 2011 00:03:55 -0700 (PDT)
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	b=B6ZItEJAxmdbyZtbWUuwkM8tpwzHGkANPqWGjYZxx6MrrRbx5+5m1qFvi6umTNJZMP
+	2dd2BuCgAiyBFgyJMlB1i3p59CP5nCNqLTfTQbyD/PkwqgXYsQsVAwwpB/cXqNpWt+kc
+	LP2VXgV1YLElbjAuaCyp510Y3NBW5ORNAnK4E=
+Received: by 10.227.195.143 with SMTP id ec15mr2275478wbb.213.1301178279538;
+	Sat, 26 Mar 2011 15:24:39 -0700 (PDT)
+Received: from debian.x201.phnet (106-74.203-62.cust.bluewin.ch
+	[62.203.74.106])
+	by mx.google.com with ESMTPS id g7sm1173597wby.31.2011.03.26.15.24.36
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Sat, 26 Mar 2011 15:24:37 -0700 (PDT)
+Message-ID: <4D8E67A3.9040508@gmail.com>
+Date: Sat, 26 Mar 2011 23:24:35 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
+	rv:1.9.1.16) Gecko/20110303 Iceowl/1.0b1 Icedove/3.0.11
 MIME-Version: 1.0
-Received: by 10.52.166.164 with HTTP; Sat, 26 Mar 2011 00:03:34 -0700 (PDT)
-In-Reply-To: <239CEBDEE83EB949A48B6DB812AA19F602C47A30@ex2.zuv.uni-muenchen.de>
-References: <239CEBDEE83EB949A48B6DB812AA19F602C47A30@ex2.zuv.uni-muenchen.de>
-From: Jordan Uggla <jordan.uggla@gmail.com>
-Date: Sat, 26 Mar 2011 00:03:34 -0700
-Message-ID: <AANLkTik7AjtVWjFL=XnabJGR73cr39ZZfPet9bCaXRfo@mail.gmail.com>
-To: Treutwein Bernhard <Bernhard.Treutwein@verwaltung.uni-muenchen.de>
-Content-Type: text/plain; charset=ISO-8859-1
+To: grub-devel@gnu.org
+References: <alpine.GSO.2.00.1102111154010.418879@oretfbsg>
+In-Reply-To: <alpine.GSO.2.00.1102111154010.418879@oretfbsg>
+X-Enigmail-Version: 1.0.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig4B76E76577C2057F06227888"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 209.85.220.169
-Cc: grub-devel@gnu.org
-Subject: Re: Full documentation for GRUB2
+X-Received-From: 74.125.82.169
+Subject: Re: Patch for getroot.c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,60 +62,102 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 26 Mar 2011 07:04:05 -0000
+X-List-Received-Date: Sat, 26 Mar 2011 22:24:51 -0000
 
-On Thu, Mar 24, 2011 at 8:06 AM, Treutwein Bernhard
-<Bernhard.Treutwein@verwaltung.uni-muenchen.de> wrote:
-> Hi Bill & Robert,
->
-> [...]
->> > Is there some complete official documentation of GRUB2, or is GRUB2 full
->> > documentation only in source code?;-)
->>
->> I think the Grub2 developers would welcome volunteers to help write
->> documentation.
->
-> this is kind of a hen & egg problem.
->
-> I would love to help improving the documentation (as I did already for
-> Grub Legacy), but I have no idea where to start. Currently I see that
-> the "official" Grub Manual is in a difficult state. It appears to me
-> that it is a copy of the Grub Legacy manual, where some parts are
-> updated others are plainly wrong (due to being only copied), e.g.
-> the remark in the second paragraph of chapter 3 Installation
-> http://www.gnu.org/software/grub/manual/grub.html#Installation
-> where it is stated that you could install grub by running grub
-> itself from a floppy, which isn't possible with Grub 2 anymore.
->
-> I have no idea how I can find out how to use modules where I
-> have to guess how to use them. There was a nice remark on
-> by phcoder on the request list that there are usb mass storage
-> and uhci & ehci modules, which I tried and I was able to confirm
-> that insmod'ing uhci.mod and usbms.mod on a system, which is not
-> able to boot via bios from usb, enabled this system to boot
-> from usb by chainloading (usb0)+1. But it is very time consuming
-> and frustrating to experiment with different modules just for
-> documentation.
->
-> How can I find out more information about the modules?
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig4B76E76577C2057F06227888
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-The best way to find out information is probably to ask in #grub on
-irc.freenode.net. If nobody is around (or you prefer email) then ask
-specific questions on grub-devel (since this is an effort to develop
-better documentation rather than simple end user support which would
-be more appropriate for help-grub). Any contribution to the
-documentation is extremely welcome and I'd personally love to help so
-you may ping me (Jordan_U) in #grub at any time if you have a
-question.
-
+On 11.02.2011 20:58, Seth Goldberg wrote:
+> Hi,
 >
-> Is digging into the source an option, is documentation available
-> there in comments? I was not able to browse source in Savannah's
-> Bazaar since this option is apparently broken?
+>   When testing with UMEM_DEBUG set to default on Solaris, I discovered
+> that find_root_device_from_libzfs() was maintaining a pointer to state
+> that was freed when zpool_close() was called (specifically, the device
+> path string, retrieved from an nvlist).  The path here fixes that and
+> make this function a bit more bulletproof by testing for NULLs.  (Note
+> that this returns memory that is not freed by the util programs that
+> use it, but that's not unique to this patch -- all strings from
+> grub_guess_root_device() aren't freed after they're used.)
+>
+Applied with some changes. Patch for the parts we don't have is
+obviously skipped
+> =3D=3D=3D modified file 'grub-core/kern/emu/getroot.c'
+> --- grub-core/kern/emu/getroot.c    2011-01-12 02:57:53 +0000
+> +++ grub-core/kern/emu/getroot.c    2011-02-11 19:48:23 +0000
+> @@ -185,7 +185,7 @@
+>  static char *
+>  find_root_device_from_libzfs (const char *dir, struct stat *sbp)
+>  {
+> -  char *device;
+> +  char *device =3D NULL;
+>    char *poolname;
+>    char *poolfs;
+>
+> @@ -224,9 +224,13 @@
+>      if (nvlist_lookup_string (children[i], "path", &device) !=3D 0)
+>        error (1, errno, "nvlist_lookup_string (\"path\")");
+>
+> +        grub_dprintf("zfs", "device -> %s\n", device);
+> +
+>      struct stat st;
+> -    if (stat (device, &st) =3D=3D 0)
+> +    if (stat (device, &st) =3D=3D 0) {
+> +          device =3D grub_strdup(device);
+>        break;
+> +        }
+>
+>      device =3D NULL;
+>        }
+> @@ -240,12 +244,15 @@
+>
+>  #if defined(__sun__)
+>    /* If the device is a /dev/dsk path, convert it into a /dev/rdsk
+> one */
+> -  if (strncmp(device, "/dev/dsk/", 9) =3D=3D 0) {
+> -    device =3D xasprintf("/dev/rdsk/%s", device + 9);
+> +  if (device !=3D NULL && strncmp(device, "/dev/dsk/", 9) =3D=3D 0) {
+> +    char *newdevice =3D xasprintf("/dev/rdsk/%s", device + 9);
+> +    grub_free(device);
+> +    device =3D newdevice;
+>    }
+>  #endif
+>
+> -  grub_util_info("zfs path =3D %s", device);
+> +  if (device !=3D NULL)
+> +    grub_util_info("zfs path =3D %s", device);
+>
+>    return device;
+>  }
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
-You can browse the source online via the launchpad mirror:
-http://bazaar.launchpad.net/~vcs-imports/grub/grub2-bzr/files .
 
--- 
-Jordan Uggla (Jordan_U on irc.freenode.net)
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
+
+
+
+--------------enig4B76E76577C2057F06227888
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.11 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+
+iF4EAREKAAYFAk2OZ6MACgkQNak7dOguQgmy5AD9GEMBsvmaIbD/cPoWQEODrEFY
+pqKnb08JXhT8l2++sdIBALOJ39A4sOo191WRD2xFa1mlXJ+xKGJwi899sFrwV8w6
+=llrG
+-----END PGP SIGNATURE-----
+
+--------------enig4B76E76577C2057F06227888--
 
