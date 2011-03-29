@@ -1,55 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Q4NNa-00083P-Hh
-	for mharc-grub-devel@gnu.org; Mon, 28 Mar 2011 21:05:54 -0400
-Received: from [140.186.70.92] (port=51986 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Q4NNZ-00080W-0s
-	for grub-devel@gnu.org; Mon, 28 Mar 2011 21:05:53 -0400
+	id 1Q4Pcz-00075g-Qk
+	for mharc-grub-devel@gnu.org; Mon, 28 Mar 2011 23:29:57 -0400
+Received: from [140.186.70.92] (port=48460 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Q4Pcx-00073Q-DX
+	for grub-devel@gnu.org; Mon, 28 Mar 2011 23:29:57 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Q4NNX-0000dF-TN
-	for grub-devel@gnu.org; Mon, 28 Mar 2011 21:05:52 -0400
-Received: from mail-wy0-f169.google.com ([74.125.82.169]:41157)
+	(envelope-from <minskey_guo@hotmail.com>) id 1Q4Pcr-00058c-Mv
+	for grub-devel@gnu.org; Mon, 28 Mar 2011 23:29:55 -0400
+Received: from bay0-omc4-s20.bay0.hotmail.com ([65.54.190.222]:61758)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Q4NNX-0000d4-La
-	for grub-devel@gnu.org; Mon, 28 Mar 2011 21:05:51 -0400
-Received: by wyf19 with SMTP id 19so3948266wyf.0
-	for <grub-devel@gnu.org>; Mon, 28 Mar 2011 18:05:50 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:message-id:date:from:user-agent:mime-version:to
-	:cc:subject:references:in-reply-to:x-enigmail-version:content-type;
-	bh=fxoSlBUv/sZTghaMz0j5RbM/lGbGKexRTsc7LwWChDo=;
-	b=JnHZxOki/QJlKxl6v/adWikmTcVFVXXm5aoaW2dQ0JeVszUGFyG7J2ty3S5M7sVJPh
-	2Jhm0ny7tLbEJl6bR7X32o33ywm9TzTSIYn/Jvghu60gFfzA9s8EUFS+7EhogZXhp9W3
-	XEb0GKgXeEB+3rkOPy9vXpBq36zmgO8Y7nzV4=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:cc:subject
-	:references:in-reply-to:x-enigmail-version:content-type;
-	b=XjwhE+bOeo3WhkMXQL48w/QQQ9tcnLqP83j3FXqY7l00+MeOjjxlayhXTQlSiaJBa7
-	n+kg5HV+w5pae5OR8rCUW8xAIkwinkgA1QGtnXQj7XCo3HR2y6TrKPklVc5ptqverDE3
-	PUaiWwjJKjix9RQJWW1QbBT9fXQ6kEXNe2RII=
-Received: by 10.216.244.133 with SMTP id m5mr4172530wer.61.1301360750578;
-	Mon, 28 Mar 2011 18:05:50 -0700 (PDT)
-Received: from debian.x201.phnet (gprs41.swisscom-mobile.ch [193.247.250.41])
-	by mx.google.com with ESMTPS id n2sm1699576wej.22.2011.03.28.18.05.48
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Mon, 28 Mar 2011 18:05:49 -0700 (PDT)
-Message-ID: <4D913069.4040300@gmail.com>
-Date: Tue, 29 Mar 2011 03:05:45 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.1.16) Gecko/20110303 Iceowl/1.0b1 Icedove/3.0.11
+	(envelope-from <minskey_guo@hotmail.com>) id 1Q4Pcr-00058V-Be
+	for grub-devel@gnu.org; Mon, 28 Mar 2011 23:29:49 -0400
+Received: from BAY135-W28 ([65.54.190.199]) by bay0-omc4-s20.bay0.hotmail.com
+	with Microsoft SMTPSVC(6.0.3790.4675); 
+	Mon, 28 Mar 2011 20:29:48 -0700
+Message-ID: <BAY135-W28C8005E79825A914063FE83BD0@phx.gbl>
+Content-Type: multipart/mixed;
+	boundary="_d9de4288-1508-45c0-a10b-b8add58560dd_"
+X-Originating-IP: [192.55.54.36]
+From: GuoMinskey <minskey_guo@hotmail.com>
+To: <phcoder@gmail.com>, <grub-devel@gnu.org>
+Date: Tue, 29 Mar 2011 03:29:47 +0000
+Importance: Normal
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <581902.96324.qm@web63504.mail.re1.yahoo.com>
-In-Reply-To: <581902.96324.qm@web63504.mail.re1.yahoo.com>
-X-Enigmail-Version: 1.0.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enigEA0FF84795B09A29CE871EB7"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 74.125.82.169
-Cc: Gus Zernial <gus_zernial@yahoo.com>
-Subject: Re: Out of Memory Error
+X-OriginalArrivalTime: 29 Mar 2011 03:29:48.0266 (UTC)
+	FILETIME=[8E55F4A0:01CBEDC1]
+X-detected-operating-system: by eggs.gnu.org: Windows 2000 SP4, XP SP1+
+X-Received-From: 65.54.190.222
+Cc: 
+Subject: Re: question about adding a field into linux boot header
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -62,60 +41,134 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 29 Mar 2011 01:05:53 -0000
+X-List-Received-Date: Tue, 29 Mar 2011 03:29:57 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigEA0FF84795B09A29CE871EB7
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+--_d9de4288-1508-45c0-a10b-b8add58560dd_
+Content-Type: multipart/alternative;
+	boundary="_b26521ab-6786-4095-b4ec-80957f3c912e_"
 
-On 28.03.2011 21:56, Gus Zernial wrote:
-> I've posted my problem to this list before without getting a=20
-> solution - also to grub-help and Ubuntu forum(s), no answer - I'm
-> stumped and would really appreciate help.
->
-> I have Kubuntu 10.10, a custom 2.6.37.1 kernel, and GRUB2. I was on=20
-> v1.98 when the problem started, I'm now on 1.99~rc1 which I downloaded =
-
-> and compiled, the upgrade didn't help.
->
-> My system has three disks - / is on an SSD, and /home is on the other=20
-> two disks which are in software RAID. Each of the three disks has a=20
-> Windows 7 partition - the SSD has the Windows C: disk and the other=20
-> two have partitions for Windows data disks.
->
-> All this worked fine for some time, and then something (was?) changed,
-> I don't know what. Now, If I boot from a power off state, I get GRUB
-> "Out of Memory" error, and it goes to grub-rescue>,=20
-Are you able to see the devices needed for boot if you type "ls" ?
-Also adding --debug-image=3Dall to grub-install would enable extra debug
-messages
-> no boot. I can
-> thereafter boot from the Kubuntu install disk, do repair system, do
-> update-grub, and reboot successfully thereafter. But if I power off,
-> I'm back to the GRUB "Out of Memory" error.
->
->  =20
-
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+--_b26521ab-6786-4095-b4ec-80957f3c912e_
+Content-Type: text/plain; charset="gb2312"
+Content-Transfer-Encoding: 8bit
 
 
+thank you for response.
+Sorry for the confusion.  It was my fault. I just use qemu to debug my change.It is a kernel panic.  It panic so early, so that I made a mistake and consideredit as a panic in grub. 
 
---------------enigEA0FF84795B09A29CE871EB7
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+I am using grub repo (revno: 3116). Now, I can see the kernel panic message: "PANIC: early exception 08 rip 246:10 error ffffff8102b785 cr2 ffffffffff47900b"The panic message comes from linux kernel: early_idt_handlers in the filearch/x86/kernel/head_64.S.
+So, it doesn't matter with grub.
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.11 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+ /* For the Linux/i386 boot protocol version 2.03.  */ struct linux_kernel_header {@@ -130,6 +146,8 @@   grub_uint16_t pad1;                  /* Unused */   grub_uint32_t cmd_line_ptr;          /* Points to the kernel command line */   grub_uint32_t initrd_addr_max;        /* Highest address for initrd */+  grub_uint32_t pad2[8];+  grub_uint64_t setup_data; } __attribute__ ((packed));And then,  I tried to use setup_data field to pass an pointer (which points to a binaryblob) to Linux kernel, === modified file 'grub-core/loader/i386/linux.c'--- grub-core/loader/i386/linux.c       2011-03-09 17:38:31 +0000+++ grub-core/loader/i386/linux.c       2011-03-28 15:44:34 +0000@@ -994,7 +994,89 @@   return grub_errno; }
+-static grub_command_t cmd_linux, cmd_initrd;+static grub_err_t+grub_cmd_ucode (grub_command_t cmd __attribute__ ((unused)),+                int argc, char *argv[])+{+  grub_file_t file = 0;+  grub_ssize_t size;+  grub_addr_t addr_min, addr_max;+  grub_err_t err;+  struct linux_kernel_header *lh;+  grub_relocator_chunk_t ch;+  void *ucode_mem;+  grub_addr_t ucode_mem_target;+  struct setup_data *hdr;++  if (argc == 0)+    {+      grub_error (GRUB_ERR_BAD_ARGUMENT, "no module specified");+      goto fail;+    }++  if (! loaded)+    {+      grub_error (GRUB_ERR_BAD_ARGUMENT, "you need to load the kernel first");+      goto fail;+    }++  grub_file_filter_disable_compression ();+  file = grub_file_open (argv[0]);+  size = grub_file_size(file);++  lh = (struct linux_kernel_header *) real_mode_mem;+  if (grub_le_to_cpu16(lh->version) < 0x0209)+    {+      grub_printf("%s:%d: header version=0x%x(<0x0209)\n",+           __FUNCTION__, __LINE__, lh->version);+      goto fail;+    }++  addr_max = grub_cpu_to_le32(lh->initrd_addr_max);+  if (addr_max > GRUB_LINUX_INITRD_MAX_ADDRESS)+      addr_max = GRUB_LINUX_INITRD_MAX_ADDRESS;+  addr_max -= 0x10000;++  if ((linux_mem_size != 0) && (linux_mem_size < addr_max))+       addr_max = linux_mem_size;+  addr_max = (addr_max - size - sizeof(*hdr)) & ~0xFFF;+  addr_min = prot_mode_target;++  grub_printf("microcode addr_min=%p, add_max=%p\n", +       (void*)addr_min, (void *)addr_max);++  err = grub_relocator_alloc_chunk_align(relocator, &ch, addr_min,+                                       addr_max, size + sizeof(*hdr),+                                       0x1000, GRUB_RELOCATOR_PREFERENCE_HIGH);+  if (err) return err;+  ucode_mem = get_virtual_current_address(ch);+  ucode_mem_target = get_physical_target_address(ch);++  if (grub_file_read(file, (unsigned char*)ucode_mem + sizeof(*hdr), size) != size)+     {+       grub_error (GRUB_ERR_FILE_READ_ERROR, "couldn't read file");+       goto fail;+     }++  hdr = (struct setup_data *)ucode_mem;+  hdr->type = SETUP_MICROCODE;+  hdr->len = size;+  hdr->next = 0;++  lh->setup_data = ucode_mem_target;++  grub_printf("%s: header_version=0x%x, ucode_size=%d\n", __FUNCTION__,+      grub_le_to_cpu16 (lh->version), size);+      ++ fail:+  if (file)+    grub_file_close (file);++  return grub_errno;+}++static grub_command_t cmd_linux, cmd_initrd, cmd_ucode;
 
-iF4EAREKAAYFAk2RMGkACgkQNak7dOguQgle9wEAm6YXliN0drDJ7GuAZHuR5aUU
-zi0GSEVcZWb48BhKvU4BAKu20dLYTecPNWhpdAso6r0j3+mpFLKza8prJahHx6LV
-=RzYl
------END PGP SIGNATURE-----
 
---------------enigEA0FF84795B09A29CE871EB7--
+thanks,-minskey
+
+ 		 	   		  
+--_b26521ab-6786-4095-b4ec-80957f3c912e_
+Content-Type: text/html; charset="gb2312"
+Content-Transfer-Encoding: 8bit
+
+<html>
+<head>
+<style><!--
+.hmmessage P
+{
+margin:0px;
+padding:0px
+}
+body.hmmessage
+{
+font-size: 10pt;
+font-family:Î¢ÈíÑÅºÚ
+}
+--></style>
+</head>
+<body class='hmmessage'>
+<meta http-equiv="content-type" content="text/html; charset=utf-8"><div style="line-height: 17px; font-family: Î¢ÈíÑÅºÚ; color: rgb(42, 42, 42); "><br class="Apple-interchange-newline">thank you for response.</div><div style="line-height: 17px; font-family: Î¢ÈíÑÅºÚ; color: rgb(42, 42, 42); "><br></div><div style="line-height: 17px; font-family: Î¢ÈíÑÅºÚ; color: rgb(42, 42, 42); ">Sorry for the confusion. &nbsp;It was my fault. I just use qemu to debug my change.</div><div style="line-height: 17px; font-family: Î¢ÈíÑÅºÚ; color: rgb(42, 42, 42); ">It is a kernel panic. &nbsp;It panic so early, so that I made a mistake and considered</div><div style="line-height: 17px; font-family: Î¢ÈíÑÅºÚ; color: rgb(42, 42, 42); ">it&nbsp;<span class="Apple-style-span" style="font-size: 13.3333px; ">as a panic in grub.&nbsp;</span></div><div style="line-height: 17px; font-family: Î¢ÈíÑÅºÚ; color: rgb(42, 42, 42); "><br></div><div style="line-height: 17px; font-family: Î¢ÈíÑÅºÚ; color: rgb(42, 42, 42); "><br></div><div style="line-height: 17px; font-family: Î¢ÈíÑÅºÚ; color: rgb(42, 42, 42); ">I am using grub repo (revno: 3116). Now, I can see the kernel panic message:</div><div style="line-height: 17px; font-family: Î¢ÈíÑÅºÚ; color: rgb(42, 42, 42); "><span class="Apple-style-span" style="font-family: Verdana, Simsun, Tahoma, Arial, sans-serif; line-height: 15px; "><font class="ecxApple-style-span" face="Î¢ÈíÑÅºÚ" style="text-indent: 0px !important; line-height: normal; ">&nbsp;"</font><font class="ecxApple-style-span" face="Î¢ÈíÑÅºÚ" style="text-indent: 0px !important; line-height: normal; "><span class="ecxApple-style-span" style="text-indent: 0px !important; line-height: 19px; ">PANIC: early exception 08 rip 246:10 error ffffff8102b785 cr2 ffffffffff47900b"</span></font></span></div><div style="line-height: 17px; font-family: Î¢ÈíÑÅºÚ; color: rgb(42, 42, 42); "><span class="Apple-style-span" style="line-height: 19px; ">The panic message comes from linux kernel:&nbsp;</span><span class="Apple-style-span" style="line-height: 19px; ">early_idt_handlers in</span><span class="Apple-style-span" style="line-height: 19px; ">&nbsp;the file</span></div><div style="line-height: 17px; font-family: Î¢ÈíÑÅºÚ; color: rgb(42, 42, 42); "><span class="Apple-style-span" style="line-height: 19px; ">arch/x86/kernel/head_64.S.</span></div><div style="line-height: 17px; font-family: Î¢ÈíÑÅºÚ; color: rgb(42, 42, 42); "><span class="Apple-style-span" style="line-height: 19px; "><br></span></div><div style="line-height: 17px; font-family: Î¢ÈíÑÅºÚ; color: rgb(42, 42, 42); "><span class="Apple-style-span" style="line-height: 19px; ">So, it doesn't matter with grub.</span></div><div style="line-height: 17px; font-family: Î¢ÈíÑÅºÚ; color: rgb(42, 42, 42); "><span class="Apple-style-span" style="line-height: 19px; "><br></span></div><div style="font-family: Î¢ÈíÑÅºÚ; color: rgb(42, 42, 42); "><span class="Apple-style-span" style="line-height: 19px;"><br></span></div><div style="line-height: 15px; color: rgb(42, 42, 42); font-family: Verdana, Simsun, Tahoma, Arial, sans-serif; "><div style="line-height: 15px; "><font class="ecxApple-style-span" face="Î¢ÈíÑÅºÚ" style="line-height: normal; "><span class="ecxApple-style-span" style="line-height: 19px; ">&nbsp;/* For the Linux/i386 boot protocol version 2.03. &nbsp;*/</span></font></div><div style="line-height: 15px; "><font class="ecxApple-style-span" face="Î¢ÈíÑÅºÚ" style="line-height: normal; "><span class="ecxApple-style-span" style="line-height: 19px; ">&nbsp;struct linux_kernel_header</span></font></div><div style="line-height: 15px; "><font class="ecxApple-style-span" face="Î¢ÈíÑÅºÚ" style="line-height: normal; "><span class="ecxApple-style-span" style="line-height: 19px; ">&nbsp;{</span></font></div><div style="line-height: 15px; "><font class="ecxApple-style-span" face="Î¢ÈíÑÅºÚ" style="line-height: normal; "><span class="ecxApple-style-span" style="line-height: 19px; ">@@ -130,6 +146,8 @@</span></font></div><div style="line-height: 15px; "><font class="ecxApple-style-span" face="Î¢ÈíÑÅºÚ" style="line-height: normal; "><span class="ecxApple-style-span" style="line-height: 19px; ">&nbsp;&nbsp; grub_uint16_t pad1; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;/* Unused */</span></font></div><div style="line-height: 15px; "><font class="ecxApple-style-span" face="Î¢ÈíÑÅºÚ" style="line-height: normal; "><span class="ecxApple-style-span" style="line-height: 19px; ">&nbsp;&nbsp; grub_uint32_t cmd_line_ptr; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;/* Points to the kernel command line */</span></font></div><div style="line-height: 15px; "><font class="ecxApple-style-span" face="Î¢ÈíÑÅºÚ" style="line-height: normal; "><span class="ecxApple-style-span" style="line-height: 19px; ">&nbsp;&nbsp; grub_uint32_t initrd_addr_max; &nbsp; &nbsp; &nbsp; &nbsp;/* Highest address for initrd */</span></font></div><div style="line-height: 15px; "><font class="ecxApple-style-span" face="Î¢ÈíÑÅºÚ" style="line-height: normal; "><span class="ecxApple-style-span" style="line-height: 19px; ">+ &nbsp;grub_uint32_t pad2[8];</span></font></div><div style="line-height: 15px; "><font class="ecxApple-style-span" face="Î¢ÈíÑÅºÚ" style="line-height: normal; "><span class="ecxApple-style-span" style="line-height: 19px; ">+ &nbsp;grub_uint64_t setup_data;</span></font></div><div style="line-height: 15px; "><font class="ecxApple-style-span" face="Î¢ÈíÑÅºÚ" style="line-height: normal; "><span class="ecxApple-style-span" style="line-height: 19px; ">&nbsp;} __attribute__ ((packed));</span></font></div><div style="line-height: 17px; font-family: Î¢ÈíÑÅºÚ; "><br style="line-height: 17px; "></div></div><div style="line-height: 17px; font-family: Î¢ÈíÑÅºÚ; color: rgb(42, 42, 42); "><br style="line-height: 17px; "></div><div style="line-height: 17px; font-family: Î¢ÈíÑÅºÚ; color: rgb(42, 42, 42); ">And then, &nbsp;I tried to use setup_data field to pass an pointer (which points to a binary</div><div style="line-height: 17px; font-family: Î¢ÈíÑÅºÚ; color: rgb(42, 42, 42); ">blob) to Linux kernel,&nbsp;</div><div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">=== modified file 'grub-core/loader/i386/linux.c'</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">--- grub-core/loader/i386/linux.c &nbsp; &nbsp; &nbsp; 2011-03-09 17:38:31 +0000</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+++ grub-core/loader/i386/linux.c &nbsp; &nbsp; &nbsp; 2011-03-28 15:44:34 +0000</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">@@ -994,7 +994,89 @@</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">&nbsp;&nbsp; return grub_errno;</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">&nbsp;}</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; "><br></span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">-static grub_command_t cmd_linux, cmd_initrd;</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+static grub_err_t</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+grub_cmd_ucode (grub_command_t cmd __attribute__ ((unused)),</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;int argc, char *argv[])</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+{</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ &nbsp;grub_file_t file = 0;</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ &nbsp;grub_ssize_t size;</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ &nbsp;grub_addr_t addr_min, addr_max;</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ &nbsp;grub_err_t err;</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ &nbsp;struct linux_kernel_header *lh;</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ &nbsp;grub_relocator_chunk_t ch;</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ &nbsp;void *ucode_mem;</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ &nbsp;grub_addr_t ucode_mem_target;</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ &nbsp;struct setup_data *hdr;</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ &nbsp;if (argc == 0)</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ &nbsp; &nbsp;{</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ &nbsp; &nbsp; &nbsp;grub_error (GRUB_ERR_BAD_ARGUMENT, "no module specified");</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ &nbsp; &nbsp; &nbsp;goto fail;</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ &nbsp; &nbsp;}</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ &nbsp;if (! loaded)</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ &nbsp; &nbsp;{</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ &nbsp; &nbsp; &nbsp;grub_error (GRUB_ERR_BAD_ARGUMENT, "you need to load the kernel first");</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ &nbsp; &nbsp; &nbsp;goto fail;</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ &nbsp; &nbsp;}</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ &nbsp;grub_file_filter_disable_compression ();</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ &nbsp;file = grub_file_open (argv[0]);</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ &nbsp;size = grub_file_size(file);</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ &nbsp;lh = (struct linux_kernel_header *) real_mode_mem;</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ &nbsp;if (grub_le_to_cpu16(lh-&gt;version) &lt; 0x0209)</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ &nbsp; &nbsp;{</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ &nbsp; &nbsp; &nbsp;grub_printf("%s:%d: header version=0x%x(&lt;0x0209)\n",</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; "></span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; __FUNCTION__, __LINE__, lh-&gt;version);</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ &nbsp; &nbsp; &nbsp;goto fail;</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ &nbsp; &nbsp;}</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+</span></font></div><div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ &nbsp;addr_max = grub_cpu_to_le32(lh-&gt;initrd_addr_max);</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ &nbsp;if (addr_max &gt; GRUB_LINUX_INITRD_MAX_ADDRESS)</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ &nbsp; &nbsp; &nbsp;addr_max = GRUB_LINUX_INITRD_MAX_ADDRESS;</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ &nbsp;addr_max -= 0x10000;</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ &nbsp;if ((linux_mem_size != 0) &amp;&amp; (linux_mem_size &lt; addr_max))</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ &nbsp; &nbsp; &nbsp; addr_max = linux_mem_size;</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ &nbsp;addr_max = (addr_max - size - sizeof(*hdr)) &amp; ~0xFFF;</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ &nbsp;addr_min = prot_mode_target;</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ &nbsp;grub_printf("microcode addr_min=%p, add_max=%p\n",&nbsp;</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ &nbsp; &nbsp; &nbsp; (void*)addr_min, (void *)addr_max);</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ &nbsp;err = grub_relocator_alloc_chunk_align(relocator, &amp;ch, addr_min,</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; addr_max, size + sizeof(*hdr),</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; 0x1000, GRUB_RELOCATOR_PREFERENCE_HIGH);</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ &nbsp;if (err) return err;</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ &nbsp;ucode_mem = get_virtual_current_address(ch);</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ &nbsp;ucode_mem_target = get_physical_target_address(ch);</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ &nbsp;if (grub_file_read(file, (unsigned char*)ucode_mem + sizeof(*hdr), size) != size)</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ &nbsp; &nbsp; {</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ &nbsp; &nbsp; &nbsp; grub_error (GRUB_ERR_FILE_READ_ERROR, "couldn't read file");</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ &nbsp; &nbsp; &nbsp; goto fail;</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ &nbsp; &nbsp; }</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ &nbsp;hdr = (struct setup_data *)ucode_mem;</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ &nbsp;hdr-&gt;type = SETUP_MICROCODE;</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ &nbsp;hdr-&gt;len = size;</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ &nbsp;hdr-&gt;next = 0;</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ &nbsp;lh-&gt;setup_data = ucode_mem_target;</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ &nbsp;grub_printf("%s: header_version=0x%x, ucode_size=%d\n", __FUNCTION__,</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ &nbsp; &nbsp; &nbsp;grub_le_to_cpu16 (lh-&gt;version), size);</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ &nbsp; &nbsp; &nbsp;</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ fail:</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ &nbsp;if (file)</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ &nbsp; &nbsp;grub_file_close (file);</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+ &nbsp;return grub_errno;</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+}</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">+static grub_command_t cmd_linux, cmd_initrd, cmd_ucode;</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; "><br></span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; "><br></span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; "><br></span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">thanks,</span></font></div><div><font class="Apple-style-span" color="#2A2A2A" face="Î¢ÈíÑÅºÚ"><span class="Apple-style-span" style="line-height: 17px; ">-minskey</span></font></div><div style="color: rgb(42, 42, 42); font-family: Î¢ÈíÑÅºÚ; line-height: 17px; "><br></div></div></div><div style="color: rgb(42, 42, 42); "><font class="Apple-style-span" face="Î¢ÈíÑÅºÚ" size="2"><br></font></div> 		 	   		  </body>
+</html>
+--_b26521ab-6786-4095-b4ec-80957f3c912e_--
+
+--_d9de4288-1508-45c0-a10b-b8add58560dd_
+Content-Type: text/x-patch
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="grub.diff"
+
+PT09IG1vZGlmaWVkIGZpbGUgJ2dydWItY29yZS9sb2FkZXIvaTM4Ni9saW51eC5jJwotLS0gZ3J1
+Yi1jb3JlL2xvYWRlci9pMzg2L2xpbnV4LmMJMjAxMS0wMy0wOSAxNzozODozMSArMDAwMAorKysg
+Z3J1Yi1jb3JlL2xvYWRlci9pMzg2L2xpbnV4LmMJMjAxMS0wMy0yOCAxNTo0NDozNCArMDAwMApA
+QCAtOTk0LDcgKzk5NCw4OSBAQAogICByZXR1cm4gZ3J1Yl9lcnJubzsKIH0KIAotc3RhdGljIGdy
+dWJfY29tbWFuZF90IGNtZF9saW51eCwgY21kX2luaXRyZDsKK3N0YXRpYyBncnViX2Vycl90Citn
+cnViX2NtZF91Y29kZSAoZ3J1Yl9jb21tYW5kX3QgY21kIF9fYXR0cmlidXRlX18gKCh1bnVzZWQp
+KSwKKwkJIGludCBhcmdjLCBjaGFyICphcmd2W10pCit7CisgIGdydWJfZmlsZV90IGZpbGUgPSAw
+OworICBncnViX3NzaXplX3Qgc2l6ZTsKKyAgZ3J1Yl9hZGRyX3QgYWRkcl9taW4sIGFkZHJfbWF4
+OworICBncnViX2Vycl90IGVycjsKKyAgc3RydWN0IGxpbnV4X2tlcm5lbF9oZWFkZXIgKmxoOwor
+ICBncnViX3JlbG9jYXRvcl9jaHVua190IGNoOworICB2b2lkICp1Y29kZV9tZW07CisgIGdydWJf
+YWRkcl90IHVjb2RlX21lbV90YXJnZXQ7CisgIHN0cnVjdCBzZXR1cF9kYXRhICpoZHI7CisKKyAg
+aWYgKGFyZ2MgPT0gMCkKKyAgICB7CisgICAgICBncnViX2Vycm9yIChHUlVCX0VSUl9CQURfQVJH
+VU1FTlQsICJubyBtb2R1bGUgc3BlY2lmaWVkIik7CisgICAgICBnb3RvIGZhaWw7CisgICAgfQor
+CisgIGlmICghIGxvYWRlZCkKKyAgICB7CisgICAgICBncnViX2Vycm9yIChHUlVCX0VSUl9CQURf
+QVJHVU1FTlQsICJ5b3UgbmVlZCB0byBsb2FkIHRoZSBrZXJuZWwgZmlyc3QiKTsKKyAgICAgIGdv
+dG8gZmFpbDsKKyAgICB9CisKKyAgZ3J1Yl9maWxlX2ZpbHRlcl9kaXNhYmxlX2NvbXByZXNzaW9u
+ICgpOworICBmaWxlID0gZ3J1Yl9maWxlX29wZW4gKGFyZ3ZbMF0pOworICBzaXplID0gZ3J1Yl9m
+aWxlX3NpemUoZmlsZSk7CisKKyAgbGggPSAoc3RydWN0IGxpbnV4X2tlcm5lbF9oZWFkZXIgKikg
+cmVhbF9tb2RlX21lbTsKKyAgaWYgKGdydWJfbGVfdG9fY3B1MTYobGgtPnZlcnNpb24pIDwgMHgw
+MjA5KQorICAgIHsKKyAgICAgIGdydWJfcHJpbnRmKCIlczolZDogaGVhZGVyIHZlcnNpb249MHgl
+eCg8MHgwMjA5KVxuIiwKKyAgICAgICAgICAgX19GVU5DVElPTl9fLCBfX0xJTkVfXywgbGgtPnZl
+cnNpb24pOworICAgICAgZ290byBmYWlsOworICAgIH0KKworICBhZGRyX21heCA9IGdydWJfY3B1
+X3RvX2xlMzIobGgtPmluaXRyZF9hZGRyX21heCk7CisgIGlmIChhZGRyX21heCA+IEdSVUJfTElO
+VVhfSU5JVFJEX01BWF9BRERSRVNTKQorICAgICAgYWRkcl9tYXggPSBHUlVCX0xJTlVYX0lOSVRS
+RF9NQVhfQUREUkVTUzsKKyAgYWRkcl9tYXggLT0gMHgxMDAwMDsKKworICBpZiAoKGxpbnV4X21l
+bV9zaXplICE9IDApICYmIChsaW51eF9tZW1fc2l6ZSA8IGFkZHJfbWF4KSkKKyAgICAgICBhZGRy
+X21heCA9IGxpbnV4X21lbV9zaXplOworICBhZGRyX21heCA9IChhZGRyX21heCAtIHNpemUgLSBz
+aXplb2YoKmhkcikpICYgfjB4RkZGOworICBhZGRyX21pbiA9IHByb3RfbW9kZV90YXJnZXQ7CisK
+KyAgZ3J1Yl9wcmludGYoIm1pY3JvY29kZSBhZGRyX21pbj0lcCwgYWRkX21heD0lcFxuIiwgCisJ
+KHZvaWQqKWFkZHJfbWluLCAodm9pZCAqKWFkZHJfbWF4KTsKKworICBlcnIgPSBncnViX3JlbG9j
+YXRvcl9hbGxvY19jaHVua19hbGlnbihyZWxvY2F0b3IsICZjaCwgYWRkcl9taW4sCisgICAgICAg
+ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBhZGRyX21heCwgc2l6ZSArIHNpemVvZigq
+aGRyKSwKKyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDB4MTAwMCwgR1JV
+Ql9SRUxPQ0FUT1JfUFJFRkVSRU5DRV9ISUdIKTsKKyAgaWYgKGVycikgcmV0dXJuIGVycjsKKyAg
+dWNvZGVfbWVtID0gZ2V0X3ZpcnR1YWxfY3VycmVudF9hZGRyZXNzKGNoKTsKKyAgdWNvZGVfbWVt
+X3RhcmdldCA9IGdldF9waHlzaWNhbF90YXJnZXRfYWRkcmVzcyhjaCk7CisKKyAgaWYgKGdydWJf
+ZmlsZV9yZWFkKGZpbGUsICh1bnNpZ25lZCBjaGFyKil1Y29kZV9tZW0gKyBzaXplb2YoKmhkciks
+IHNpemUpICE9IHNpemUpCisgICAgIHsKKyAgICAgICBncnViX2Vycm9yIChHUlVCX0VSUl9GSUxF
+X1JFQURfRVJST1IsICJjb3VsZG4ndCByZWFkIGZpbGUiKTsKKyAgICAgICBnb3RvIGZhaWw7Cisg
+ICAgIH0KKworICBoZHIgPSAoc3RydWN0IHNldHVwX2RhdGEgKil1Y29kZV9tZW07CisgIGhkci0+
+dHlwZSA9IFNFVFVQX01JQ1JPQ09ERTsKKyAgaGRyLT5sZW4gPSBzaXplOworICBoZHItPm5leHQg
+PSAwOworCisgIGxoLT5zZXR1cF9kYXRhID0gdWNvZGVfbWVtX3RhcmdldDsKKworICBncnViX3By
+aW50ZigiJXM6IGhlYWRlcl92ZXJzaW9uPTB4JXgsIHVjb2RlX3NpemU9JWRcbiIsIF9fRlVOQ1RJ
+T05fXywKKyAgICAgIGdydWJfbGVfdG9fY3B1MTYgKGxoLT52ZXJzaW9uKSwgc2l6ZSk7CisgICAg
+ICAKKworIGZhaWw6CisgIGlmIChmaWxlKQorICAgIGdydWJfZmlsZV9jbG9zZSAoZmlsZSk7CisK
+KyAgcmV0dXJuIGdydWJfZXJybm87Cit9CisKK3N0YXRpYyBncnViX2NvbW1hbmRfdCBjbWRfbGlu
+dXgsIGNtZF9pbml0cmQsIGNtZF91Y29kZTsKIAogR1JVQl9NT0RfSU5JVChsaW51eCkKIHsKQEAg
+LTEwMDIsNiArMTA4NCw4IEBACiAJCQkJICAgICAwLCBOXygiTG9hZCBMaW51eC4iKSk7CiAgIGNt
+ZF9pbml0cmQgPSBncnViX3JlZ2lzdGVyX2NvbW1hbmQgKCJpbml0cmQiLCBncnViX2NtZF9pbml0
+cmQsCiAJCQkJICAgICAgMCwgTl8oIkxvYWQgaW5pdHJkLiIpKTsKKyAgY21kX3Vjb2RlID0gZ3J1
+Yl9yZWdpc3Rlcl9jb21tYW5kICgibWljcm9jb2RlIiwgZ3J1Yl9jbWRfdWNvZGUsCisJCQkJICAg
+ICAgMCwgTl8oIkxvYWQgbWljcm9jb2RlLiIpKTsKICAgbXlfbW9kID0gbW9kOwogfQogCkBAIC0x
+MDA5LDQgKzEwOTMsNSBAQAogewogICBncnViX3VucmVnaXN0ZXJfY29tbWFuZCAoY21kX2xpbnV4
+KTsKICAgZ3J1Yl91bnJlZ2lzdGVyX2NvbW1hbmQgKGNtZF9pbml0cmQpOworICBncnViX3VucmVn
+aXN0ZXJfY29tbWFuZCAoY21kX3Vjb2RlKTsKIH0KCj09PSBtb2RpZmllZCBmaWxlICdpbmNsdWRl
+L2dydWIvaTM4Ni9saW51eC5oJwotLS0gaW5jbHVkZS9ncnViL2kzODYvbGludXguaAkyMDExLTAx
+LTEwIDIzOjAyOjAxICswMDAwCisrKyBpbmNsdWRlL2dydWIvaTM4Ni9saW51eC5oCTIwMTEtMDMt
+MjggMDk6NDE6MTIgKzAwMDAKQEAgLTg3LDYgKzg3LDIyIEBACiAgICAgR1JVQl9WSURFT19MSU5V
+WF9UWVBFX1NJTVBMRSA9IDB4NzAgICAgLyogTGluZWFyIGZyYW1lYnVmZmVyIHdpdGhvdXQgYW55
+IGFkZGl0aW9uYWwgZnVuY3Rpb25zLiAgKi8KICAgfTsKIAorLyogc2V0dXAgZGF0YSB0eXBlcyAq
+LworI2RlZmluZSBTRVRVUF9OT05FICAgICAgICAgICAgICAgICAgICAgIDAKKyNkZWZpbmUgU0VU
+VVBfRTgyMF9FWFQgICAgICAgICAgICAgICAgICAxCisjZGVmaW5lIFNFVFVQX0RUQiAgICAgICAg
+ICAgICAgICAgICAgICAgMgorI2RlZmluZSBTRVRVUF9NSUNST0NPREUgICAgICAgICAgICAgICAg
+IDMKKworLyogZXh0ZW5zaWJsZSBzZXR1cCBkYXRhIGxpc3Qgbm9kZSAqLworc3RydWN0IHNldHVw
+X2RhdGEgeworICBncnViX3VpbnQ2NF90IG5leHQ7CisgIGdydWJfdWludDMyX3QgdHlwZTsKKyAg
+Z3J1Yl91aW50MzJfdCBsZW47CisgIGdydWJfdWludDhfdCAgZGF0YVswXTsKK30gX19hdHRyaWJ1
+dGVfXyAoKHBhY2tlZCkpOworCisKKwogLyogRm9yIHRoZSBMaW51eC9pMzg2IGJvb3QgcHJvdG9j
+b2wgdmVyc2lvbiAyLjAzLiAgKi8KIHN0cnVjdCBsaW51eF9rZXJuZWxfaGVhZGVyCiB7CkBAIC0x
+MzAsNiArMTQ2LDggQEAKICAgZ3J1Yl91aW50MTZfdCBwYWQxOwkJCS8qIFVudXNlZCAqLwogICBn
+cnViX3VpbnQzMl90IGNtZF9saW5lX3B0cjsJCS8qIFBvaW50cyB0byB0aGUga2VybmVsIGNvbW1h
+bmQgbGluZSAqLwogICBncnViX3VpbnQzMl90IGluaXRyZF9hZGRyX21heDsgICAgICAgIC8qIEhp
+Z2hlc3QgYWRkcmVzcyBmb3IgaW5pdHJkICovCisgIGdydWJfdWludDMyX3QgcGFkMls4XTsKKyAg
+Z3J1Yl91aW50NjRfdCBzZXR1cF9kYXRhOwogfSBfX2F0dHJpYnV0ZV9fICgocGFja2VkKSk7CiAK
+IC8qIEJvb3QgcGFyYW1ldGVycyBmb3IgTGludXggYmFzZWQgb24gMi42LjEyLiBUaGlzIGlzIHVz
+ZWQgYnkgdGhlIHNldHVwCgo=
+
+--_d9de4288-1508-45c0-a10b-b8add58560dd_--
 
