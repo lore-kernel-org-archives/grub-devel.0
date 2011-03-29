@@ -1,37 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Q580T-0005kv-PU
-	for mharc-grub-devel@gnu.org; Wed, 30 Mar 2011 22:53:09 -0400
-Received: from [140.186.70.92] (port=57391 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Q580S-0005kq-F1
-	for grub-devel@gnu.org; Wed, 30 Mar 2011 22:53:09 -0400
+	id 1Q5AUf-0003Um-A4
+	for mharc-grub-devel@gnu.org; Thu, 31 Mar 2011 01:32:29 -0400
+Received: from [140.186.70.92] (port=40950 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Q4bJa-0000TI-TZ
+	for grub-devel@gnu.org; Tue, 29 Mar 2011 11:58:44 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <okuji@gnu.org>) id 1Q580R-00076h-94
-	for grub-devel@gnu.org; Wed, 30 Mar 2011 22:53:08 -0400
-Received: from mail2.tiolive.com ([94.23.229.207]:32783)
+	(envelope-from <bugzilla@colorremedies.com>) id 1Q4bJX-0001Xn-6k
+	for grub-devel@gnu.org; Tue, 29 Mar 2011 11:58:40 -0400
+Received: from qmta06.emeryville.ca.mail.comcast.net ([76.96.30.56]:49882)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <okuji@gnu.org>) id 1Q580R-00076b-3E
-	for grub-devel@gnu.org; Wed, 30 Mar 2011 22:53:07 -0400
-Received: by mail2.tiolive.com (Postfix, from userid 1001)
-	id 20569BF02D0; Thu, 31 Mar 2011 04:53:06 +0200 (CEST)
-Received: from localhost.localdomain (unknown [10.8.0.46])
-	by mail2.tiolive.com (Postfix) with ESMTPS id B502CBF0003
-	for <grub-devel@gnu.org>; Thu, 31 Mar 2011 04:53:03 +0200 (CEST)
-From: "Yoshinori K. Okuji" <okuji@gnu.org>
-Organization: GNU
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Date: Thu, 31 Mar 2011 11:56:14 +0900
-User-Agent: KMail/1.13.3 (Linux/2.6.33.7-desktop-2mnb; KDE/4.4.3; x86_64; ; )
-References: <AANLkTikczVsWPQ9BA5Pbwe+8j0Oahkpq-z+Pt35WnZkv@mail.gmail.com>
-In-Reply-To: <AANLkTikczVsWPQ9BA5Pbwe+8j0Oahkpq-z+Pt35WnZkv@mail.gmail.com>
-MIME-Version: 1.0
-Content-Type: Text/Plain;
-  charset="us-ascii"
-Content-Transfer-Encoding: 7bit
-Message-Id: <201103311156.14225.okuji@gnu.org>
-X-Bogosity: Ham, tests=bogofilter, spamicity=0.119897, version=1.1.7
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-X-Received-From: 94.23.229.207
-Subject: Re: grub.enbug.org wiki database dump
+	(envelope-from <bugzilla@colorremedies.com>) id 1Q4bJW-0001X0-R1
+	for grub-devel@gnu.org; Tue, 29 Mar 2011 11:58:39 -0400
+Received: from omta12.emeryville.ca.mail.comcast.net ([76.96.30.44])
+	by qmta06.emeryville.ca.mail.comcast.net with comcast
+	id R3qG1g0080x6nqcA63ybDs; Tue, 29 Mar 2011 15:58:35 +0000
+Received: from mingisapsycho.hsd1.co.comcast.net ([24.9.119.66])
+	by omta12.emeryville.ca.mail.comcast.net with comcast
+	id R3yY1g00R1S2VG88Y3yZSL; Tue, 29 Mar 2011 15:58:34 +0000
+Mime-Version: 1.0 (Apple Message framework v1082.1)
+Content-Type: text/plain; charset=us-ascii
+From: Chris Murphy <bugzilla@colorremedies.com>
+In-Reply-To: <imst9c$qmh$1@dough.gmane.org>
+Date: Tue, 29 Mar 2011 09:58:32 -0600
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <2913A42B-33C4-4FE1-8826-52626032F566@colorremedies.com>
+References: <239CEBDEE83EB949A48B6DB812AA19F602C47A30@ex2.zuv.uni-muenchen.de>
+	<imst9c$qmh$1@dough.gmane.org>
+To: Patrick Strasser <patrick.strasser@tugraz.at>
+X-Mailer: Apple Mail (2.1082.1)
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 76.96.30.56
+X-Mailman-Approved-At: Thu, 31 Mar 2011 01:32:26 -0400
+Cc: help-grub@gnu.org, grub-devel@gnu.org
+Subject: Re: Full documentation for GRUB2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,32 +46,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 31 Mar 2011 02:53:09 -0000
+X-List-Received-Date: Tue, 29 Mar 2011 15:58:44 -0000
 
-Hi,
 
-There was a DNS problem, and I have fixed it up right now. If you exprience any 
-more problem with the wiki, feel free to let me know. I am sorry for the 
-inconvenience.
+On Mar 29, 2011, at 9:19 AM, Patrick Strasser wrote:
+>=20
+> Moreover googling is no alternative to proper documentation.
+> I'd like to contribute examples that I found to the grub docs, but the
+> manual gives no hint how to do so... ;-)
 
-Regards,
-Okuji
+GRUB Legacy documentation is a severe mind bender. It is made up for by =
+users posting solutions in various locations. Learning GRUB took me more =
+effort than it should have given its limited scope and I attribute it =
+entirely to incoherent documentation.
 
-On Tuesday, March 29, 2011 05:11:00 pm KESHAV P.R. wrote:
-> Hi,
->      I am user of grub2 and have edited a few wiki articles. YOu seems
-> to have taken back control of this domain name. Can you make available
-> the latest wiki database dump so that it can be hosted elsewhere. I am
-> particularly interested in http://grub.enbug.org/TestingOnMacbook page
-> (BIOS specific info is in official grub manual anyway). Thanks in
-> advance.
-> 
-> Regards.
-> 
-> Keshav
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
+And GRUB2 documentation is vastly worse, made all the more problematic =
+by massive architectural changes in GRUB2. Personally I find this to =
+demonstrate a total lack of discipline and leadership that a hammer was =
+not laid down by someone to say, effectively, "thou shalt not add in new =
+features or change things, unless you are willing to document them in =
+some coherent manner." Only GRUB developers understand this now. It's an =
+insider's job. It's simply not possible for willing 3rd party technical =
+writers (I am one) to come in and sort through the train wreck.
+
+> It's the developers task and skill to document features.
+
+I agree, but from this outsider's perspective, it's abundantly clear the =
+developers have totally abdicated on this. And the consequences are =
+unsurprising. Users are complaining, even though they should not have to =
+really interact with GRUB if it is working correctly. But more =
+importantly it has totally fractured support among distributions. Those =
+developers looked at GRUB and found the documentation to be so hideous, =
+and the changes so non-obvious and non-trivial that many (maybe most) =
+have decided not to implement. It is not due to laziness that Red Hat =
+continues to hack GRUB Legacy, even for EFI support.
+
+Chris Murphy=
 
