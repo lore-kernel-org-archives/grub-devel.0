@@ -1,47 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Q4aLp-0008LQ-Lm
-	for mharc-grub-devel@gnu.org; Tue, 29 Mar 2011 10:56:57 -0400
-Received: from [140.186.70.92] (port=36660 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Q4aLl-0008Jy-Uk
-	for grub-devel@gnu.org; Tue, 29 Mar 2011 10:56:55 -0400
+	id 1Q4abH-0005PC-8q
+	for mharc-grub-devel@gnu.org; Tue, 29 Mar 2011 11:12:55 -0400
+Received: from [140.186.70.92] (port=52209 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Q4abE-0005OS-TD
+	for grub-devel@gnu.org; Tue, 29 Mar 2011 11:12:54 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <skodabenz@gmail.com>) id 1Q4aLj-00074u-81
-	for grub-devel@gnu.org; Tue, 29 Mar 2011 10:56:53 -0400
-Received: from mail-gx0-f169.google.com ([209.85.161.169]:37658)
+	(envelope-from <cjwatson@ubuntu.com>) id 1Q4abD-0001rY-1H
+	for grub-devel@gnu.org; Tue, 29 Mar 2011 11:12:52 -0400
+Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:36190)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <skodabenz@gmail.com>) id 1Q4aLj-00074Z-5Q
-	for grub-devel@gnu.org; Tue, 29 Mar 2011 10:56:51 -0400
-Received: by gxk23 with SMTP id 23so127666gxk.0
-	for <grub-devel@gnu.org>; Tue, 29 Mar 2011 07:56:50 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:in-reply-to:references:from:date
-	:message-id:subject:to:content-type:content-transfer-encoding;
-	bh=q4vjFQKrfy6Mi8gdZN+cU1Yk4hJLlwNVfckNCIzli6I=;
-	b=UzpWl5dsJen+zHZvyYVvzQc4CKzZ71zETqSq+iZH4dDRFR6YyLcttaLy2eUuqpBEDt
-	K7mvbC6qRpCAOo8mrXil5i7nGV2M4EticrNzD37iu40ZGafYFxNuqSJIDEOJrA1e+d3W
-	xnolqdDRhLdQHICjrocO7bB3+qB2rp/24l4Qg=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
-	:content-type:content-transfer-encoding;
-	b=xfMmgnP//xl7MhZZr1D4B+kAZmwLtYK6ysfOQmcT59T94zADjTABNvjgpOSPNPgxhF
-	SPa0fP9AFcC0750ENnG3agGbqkLGhdigUYJ2lr8jKPTemnIU8KpK0M8AyC9eYXmFmw4j
-	2borynrkr0ty8E/d0PeTSjpLBdzsmJzlUBHZY=
-Received: by 10.42.146.70 with SMTP id i6mr1666815icv.361.1301410610148; Tue,
-	29 Mar 2011 07:56:50 -0700 (PDT)
+	(envelope-from <cjwatson@ubuntu.com>) id 1Q4abC-0001rS-Of
+	for grub-devel@gnu.org; Tue, 29 Mar 2011 11:12:50 -0400
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost03.mail.zen.net.uk with esmtps
+	(TLS-1.0:RSA_AES_256_CBC_SHA1:32) (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>)
+	id 1Q4ab8-0002oI-86; Tue, 29 Mar 2011 15:12:49 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 4.72)
+	(envelope-from <cjwatson@ubuntu.com>)
+	id 1Q4aaq-0006So-Nf; Tue, 29 Mar 2011 16:12:28 +0100
+Date: Tue, 29 Mar 2011 16:12:27 +0100
+From: Colin Watson <cjwatson@ubuntu.com>
+To: =?iso-8859-1?Q?P=E1draig?= Brady <P@draigBrady.com>
+Message-ID: <20110329151227.GL9163@riva.ucam.org>
+References: <20110329124031.GK9163@riva.ucam.org>
+	<4D91DA91.4090108@draigBrady.com>
 MIME-Version: 1.0
-Received: by 10.43.57.6 with HTTP; Tue, 29 Mar 2011 07:56:30 -0700 (PDT)
-In-Reply-To: <AANLkTimob3+f1M33mRCC0t7h6BqSZRZMZBhYr-hgcksO@mail.gmail.com>
-References: <AANLkTikczVsWPQ9BA5Pbwe+8j0Oahkpq-z+Pt35WnZkv@mail.gmail.com>
-	<AANLkTimob3+f1M33mRCC0t7h6BqSZRZMZBhYr-hgcksO@mail.gmail.com>
-From: "KESHAV P.R." <skodabenz@gmail.com>
-Date: Tue, 29 Mar 2011 20:26:30 +0530
-Message-ID: <AANLkTimeDczP2oG0cecM640kaYGFT_ENqAcmKWYwNr+s@mail.gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 209.85.161.169
-Subject: Re: grub.enbug.org wiki database dump
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <4D91DA91.4090108@draigBrady.com>
+User-Agent: Mutt/1.5.20 (2009-06-14)
+X-Originating-Smarthost03-IP: [82.69.40.219]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-Received-From: 212.23.3.142
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH] Improve documentation of BIOS installation
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,51 +48,64 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 29 Mar 2011 14:56:55 -0000
+X-List-Received-Date: Tue, 29 Mar 2011 15:12:54 -0000
 
-On Tue, Mar 29, 2011 at 19:58, Gregg Levine <gregg.drwho8@gmail.com> wrote:
-> On Tue, Mar 29, 2011 at 4:11 AM, KESHAV P.R. <skodabenz@gmail.com> wrote:
->> Hi,
->> =C2=A0 =C2=A0 I am user of grub2 and have edited a few wiki articles. Yo=
-u seem
->> to have taken back control of this domain name. Can you make available
->> the latest wiki database dump so that it can be hosted elsewhere. I am
->> particularly interested in http://grub.enbug.org/TestingOnMacbook page
->> (BIOS specific info is in official grub manual anyway). Thanks in
->> advance.
->>
->> Regards.
->>
->> Keshav
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> http://lists.gnu.org/mailman/listinfo/grub-devel
->>
->
-> Hello!
-> Which individual are you thinking of? Please explain what you perceive
-> here as the problem.
->
+On Tue, Mar 29, 2011 at 02:11:45PM +0100, Pádraig Brady wrote:
+> On 29/03/11 13:40, Colin Watson wrote:
+> > +@node BIOS installation
+> > +@section BIOS installation
+> 
+> This is a good summary.
 
-The exact problem is the only grub2 wiki site grub.enbug.org has been
-taken back by its owner (I don't know whether its you or any other
-guy). I (and the grub2 devs) just want a dump of the wiki articles
-that existed in the site so that it can be hosted elsewhere. Thats
-all.
+Thanks.  I've incorporated some feedback from Vladimir and committed
+this.
 
-Regards.
+Vladimir and I disagreed a bit over what the traditional partition table
+scheme should be called.  Other parts of the GRUB manual describe it as
+"msdos", which is also the identifier used in GNU Parted's UI; and he
+pointed out that MBR is also used to refer to sector 0.  I'm
+uncomfortable with the lower case there, and I also don't like
+attributing the scheme to a single company and (proprietary) operating
+system in a GNU manual.
 
-Keshav
+The GNU Parted manual uses "MS-DOS" in a number of places where prose is
+more suitable than the identifier, although some of the documentation it
+should have has "moved" to the non-existent "GNU Storage Guide".
 
-> -----
-> Gregg C Levine gregg.drwho8@gmail.com
-> "This signature fought the Time Wars, time and again."
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+http://en.wikipedia.org/wiki/Master_Boot_Record talks about the "MBR
+partition table scheme", although I haven't checked to see whether
+that's long-lived terminology on Wikipedia.
+
+The GPT specification uses MBR in both senses: it refers to the "MBR
+disk layout", and also to the MBR which may be located at LBA 0.  I like
+this terminology because it's company- and OS-neutral, although it does
+require careful phrasing in order to be clear.
+
+Does anyone have preferences here?  I left it as "MBR" in my commit for
+the time being, although there may well be scope for a rephrasing
+through the whole manual.
+
+> > +(called by
+> > +various names, such as the "boot track", "MBR gap", or "embedding area", and
+> > +which is usually at least 31 KiB),
+> 
+> Maybe mention the original name/reason; "DOS compatibility region"
+
+Vladimir's reaction was that a casual reader might think "Huh?  What
+does this have to do with compatibility".  Do you have a reference for
+this being the original name?
+
+> I'll link to this node from http://www.pixelbeat.org/docs/disk/
+> when it appears on line.
+
+  http://www.gnu.org/software/grub/manual/grub.html#BIOS-installation
+
+You might like to link to (or contribute to!)
+http://www.gnu.org/software/grub/manual/grub.html#Images as well, in the
+context of your document.
+
+Cheers,
+
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
