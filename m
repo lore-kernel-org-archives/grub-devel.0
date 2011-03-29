@@ -1,48 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Q4bkS-0002ff-Ld
-	for mharc-grub-devel@gnu.org; Tue, 29 Mar 2011 12:26:28 -0400
-Received: from [140.186.70.92] (port=43571 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Q4bkQ-0002Zm-0E
-	for grub-devel@gnu.org; Tue, 29 Mar 2011 12:26:27 -0400
+	id 1Q4cQL-0002U2-2u
+	for mharc-grub-devel@gnu.org; Tue, 29 Mar 2011 13:09:45 -0400
+Received: from [140.186.70.92] (port=36768 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Q4cQI-0002MG-Ej
+	for grub-devel@gnu.org; Tue, 29 Mar 2011 13:09:43 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <richardvoigt@gmail.com>) id 1Q4bkO-000769-Qw
-	for grub-devel@gnu.org; Tue, 29 Mar 2011 12:26:25 -0400
-Received: from mail-qy0-f169.google.com ([209.85.216.169]:43242)
+	(envelope-from <cjwatson@ubuntu.com>) id 1Q4cQG-0006j1-Qe
+	for grub-devel@gnu.org; Tue, 29 Mar 2011 13:09:42 -0400
+Received: from smarthost02.mail.zen.net.uk ([212.23.3.141]:39910)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <richardvoigt@gmail.com>) id 1Q4bkO-000760-NR
-	for grub-devel@gnu.org; Tue, 29 Mar 2011 12:26:24 -0400
-Received: by qyk2 with SMTP id 2so2424315qyk.0
-	for <grub-devel@gnu.org>; Tue, 29 Mar 2011 09:26:23 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:in-reply-to:references:date
-	:message-id:subject:from:to:cc:content-type
-	:content-transfer-encoding;
-	bh=EVtH62DzV8vn+ec3egil5T1BNnd/2HK0sbTvRz7cATQ=;
-	b=BW9XxOUzwvkOoGjLqXLw1/iCBkqyjDWaIMW9obp5GTD1LVO4CWmUenWDEWyJwYF5sk
-	PUZBHmh6LYw2SlxdeJfMuJaV68NZJE3ON/RA40tINcrQfGK4qMa82xa6FVzd6GdxEI3d
-	vvGaCCvIDf3+fzjpqkFsxj4ntRhbFFhkWoGC0=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:cc:content-type:content-transfer-encoding;
-	b=IamRNAGoVoUNNL0j0P00bc9ld2a+ZrRneC1qr5QmHEUopEvcDfLklzLgPBYmFexPnt
-	1FCDRtLVHEmcdJg3LKAhBHliqIPgO8SOstjw/TReNzwfevBBRR3ANbcXXh5H8J1e0f0Y
-	dzokbTafr57nz3CPIKu6sCIg11xH6BEIVZ0R0=
+	(envelope-from <cjwatson@ubuntu.com>)
+	id 1Q4cQG-0006il-JH; Tue, 29 Mar 2011 13:09:40 -0400
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost02.mail.zen.net.uk with esmtps
+	(TLS-1.0:RSA_AES_256_CBC_SHA1:32) (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>)
+	id 1Q4cQE-0006LC-5h; Tue, 29 Mar 2011 17:09:38 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 4.72)
+	(envelope-from <cjwatson@ubuntu.com>)
+	id 1Q4cQC-0007Mx-Qk; Tue, 29 Mar 2011 18:09:36 +0100
+Date: Tue, 29 Mar 2011 18:09:35 +0100
+From: Colin Watson <cjwatson@ubuntu.com>
+To: grub-devel@gnu.org
+Message-ID: <20110329170935.GP9163@riva.ucam.org>
+References: <239CEBDEE83EB949A48B6DB812AA19F602C47A30@ex2.zuv.uni-muenchen.de>
+	<imst9c$qmh$1@dough.gmane.org>
 MIME-Version: 1.0
-Received: by 10.229.51.134 with SMTP id d6mr4693279qcg.89.1301415983309; Tue,
-	29 Mar 2011 09:26:23 -0700 (PDT)
-Received: by 10.229.77.221 with HTTP; Tue, 29 Mar 2011 09:26:23 -0700 (PDT)
-In-Reply-To: <20110329124031.GK9163@riva.ucam.org>
-References: <20110329124031.GK9163@riva.ucam.org>
-Date: Tue, 29 Mar 2011 11:26:23 -0500
-Message-ID: <AANLkTi=OBZvjjH_sW3k4xU+yUC5hL=We6ryB7s9fKFg8@mail.gmail.com>
-From: "richardvoigt@gmail.com" <richardvoigt@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 209.85.216.169
-Cc: Colin Watson <cjwatson@ubuntu.com>
-Subject: Re: [PATCH] Improve documentation of BIOS installation
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <imst9c$qmh$1@dough.gmane.org>
+User-Agent: Mutt/1.5.20 (2009-06-14)
+X-Originating-Smarthost02-IP: [82.69.40.219]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-Received-From: 212.23.3.141
+Cc: help-grub@gnu.org
+Subject: Re: Full documentation for GRUB2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,29 +47,72 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 29 Mar 2011 16:26:27 -0000
+X-List-Received-Date: Tue, 29 Mar 2011 17:09:43 -0000
 
-> -@strong{Caution:} Be very careful which partition you select! =C2=A0When=
- GRUB
-> -finds a BIOS Boot Partition during installation, it will automatically
-> -overwrite part of it. =C2=A0Make sure that the partition does not contai=
-n any
-> -other data.
-+@xref{BIOS installation}, for details on where the core image can be
-+installed on PC systems.
+On Tue, Mar 29, 2011 at 05:19:09PM +0200, Patrick Strasser wrote:
+> I had a simmilar experience regarding the loopback system - which is by
+> itself really great. The manual gives a hint of the command, but no
+> description and no example. I got some working examples from Ubuntu
+> [ubuntu] and from pendrivelinux.com [pendrive:0][pendrive:1], but no
+> documentation.
 
-I would suggest NOT moving warnings into links introduced as "for
-details".  Something should be kept here, like:
+I've committed documentation of this command to trunk.
 
-( ! ) Caution: If your system has a BIOS Boot Partition, GRUB
-automatic installation will overwrite it and data could be lost.  Be
-sure to read @xref{BIOS installation/GPT}.
+2011-03-29  Colin Watson  <cjwatson@ubuntu.com>
 
-And then that section needs to also contain a simple test which users
-can do to discover that they have no BIOS Boot Partition to worry
-about.
+	* docs/grub.texi (loopback): New section.
 
-Please also check whether it's more correct to say that GRUB will
-automatically overwrite during installation, or GRUB will overwrite
-during automatic installation.
+13.3.25 loopback
+----------------
+
+ -- Command: loopback [`-d'] device file
+     Make the device named DEVICE correspond to the contents of the
+     filesystem image in FILE.  For example:
+
+          loopback loop0 /path/to/image
+          ls (loop0)/
+
+     With the `-d' option, delete a device previously created using this
+     command.
+
+> >From my experience it's not working to get some newbies or helpers to
+> write docs. It's the developers task and skill to document features.
+
+Task, perhaps; skill, not necessarily.
+
+Developers often do not make the best documenters.  We understand the
+software sufficiently well that it's often difficult to remember what
+others don't understand, and thus it's hard to remember to make it a
+priority over other things.
+
+I agree that developers have the *responsibility* to document features
+they add, and I've been trying to encourage this in GRUB where I can.
+However, most of the problem is not new features, but the backlog.
+Occasionally I attack it a bit, but there's a lot to do.
+
+What I would find really valuable, in addition to documentation patches,
+is *constructive* criticism.  "GRUB's manual sucks" just makes me feel
+demotivated; I might as well do something else rather than bother.
+Pointing out specific things that are unclear or need to be written is
+much better.
+
+> I'd like to contribute examples that I found to the grub docs, but the
+> manual gives no hint how to do so... ;-)
+
+Send patches against docs/grub.texi in GRUB trunk.  If that's too hard,
+send plain-text suggestions and somebody can deal with marking them up.
+
+Note, though, that GRUB is a GNU project and thus contributions to it
+need to be copyright-assigned to the FSF:
+
+  http://www.gnu.org/prep/maintain/html_node/Copyright-Papers.html
+  http://www.gnu.org/licenses/why-assign.html
+
+If you aren't willing or able to do this, it would be better to describe
+your suggestion in general terms so that somebody who's done the
+assignment thing can write something up.  But if you are, we can
+incorporate specific text from you.
+
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
