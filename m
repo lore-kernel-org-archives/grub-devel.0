@@ -1,46 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Q4jc6-00070K-BP
-	for mharc-grub-devel@gnu.org; Tue, 29 Mar 2011 20:50:22 -0400
-Received: from [140.186.70.92] (port=49343 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Q4jbx-00061J-Gs
-	for grub-devel@gnu.org; Tue, 29 Mar 2011 20:50:21 -0400
+	id 1Q4jnG-0003ky-Lx
+	for mharc-grub-devel@gnu.org; Tue, 29 Mar 2011 21:01:54 -0400
+Received: from [140.186.70.92] (port=40609 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Q4jnA-0003hJ-C3
+	for grub-devel@gnu.org; Tue, 29 Mar 2011 21:01:53 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <psusi@cfl.rr.com>) id 1Q4jbs-0007mq-0q
-	for grub-devel@gnu.org; Tue, 29 Mar 2011 20:50:09 -0400
-Received: from cdptpa-omtalb.mail.rr.com ([75.180.132.123]:41890)
+	(envelope-from <jordan.uggla@gmail.com>) id 1Q4jme-0000un-5V
+	for grub-devel@gnu.org; Tue, 29 Mar 2011 21:01:17 -0400
+Received: from mail-vx0-f169.google.com ([209.85.220.169]:57491)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <psusi@cfl.rr.com>) id 1Q4jbr-0007mG-TS
-	for grub-devel@gnu.org; Tue, 29 Mar 2011 20:50:07 -0400
-X-Authority-Analysis: v=1.1 cv=ToWar1fa9ljTHbeJIRNQycBnYxCRNi5M/11QAwRcJ6A=
-	c=1 sm=0 a=dlutpJqdQxcA:10 a=IkcTkHD0fZMA:10
-	a=JmtI77n5PKyEllQSDapvNg==:17 a=pGLkceISAAAA:8 a=xe8BsctaAAAA:8
-	a=nLEudQcL_gy53lKML6oA:9 a=4L3_oUshXKKOBH1H1sOGparo98AA:4
-	a=QEXdDO2ut3YA:10 a=MSl-tDqOz04A:10
-	a=JmtI77n5PKyEllQSDapvNg==:117
-X-Cloudmark-Score: 0
-X-Originating-IP: 184.91.189.177
-Received: from [184.91.189.177] ([184.91.189.177:33098] helo=[192.168.1.2])
-	by cdptpa-oedge04.mail.rr.com (envelope-from <psusi@cfl.rr.com>)
-	(ecelerity 2.2.3.46 r()) with ESMTP
-	id 41/E9-29678-C3E729D4; Wed, 30 Mar 2011 00:50:04 +0000
-Message-ID: <4D927E3C.6030507@cfl.rr.com>
-Date: Tue, 29 Mar 2011 20:50:04 -0400
-From: Phillip Susi <psusi@cfl.rr.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.2.14) Gecko/20110223 Thunderbird/3.1.8
+	(envelope-from <jordan.uggla@gmail.com>) id 1Q4jme-0000uj-1h
+	for grub-devel@gnu.org; Tue, 29 Mar 2011 21:01:16 -0400
+Received: by vxk20 with SMTP id 20so830706vxk.0
+	for <grub-devel@gnu.org>; Tue, 29 Mar 2011 18:01:15 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:in-reply-to:references:from:date
+	:message-id:subject:to:cc:content-type;
+	bh=S83cU04tUrJqRCogtg7+EQ+Yg+VIqTf3Z297/MCtvPc=;
+	b=WboAsRvWkzjvUKwTfSpMrU+D++kEONDQVGtbO+mzNzxLTLLsdX6VDABZ0JkF3hoB3F
+	LTRMHnNVZBlGCr04G8/XGRrHFbes/UVO8LtIaoCAW6xsV81AURrBMsh9SfZGuXzS2lGb
+	gRYk0K9c6HJxZ29E1uhjVre3eX2ufw+KnSTSc=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
+	:cc:content-type;
+	b=xESESCpJLZT0WBt9QQuH8aUZrXbuW9qb8pjOlG+XVOtdp7P4UsHSieBckT2ij7f5wB
+	JgO48YJm4WAqoTEvp0sOLIpL9p0IuZLMphS1Jnr6yAj+b7e27wvTCHuqCtX3xkeSoR4I
+	6OhFL38JJ4YDAD9/yQhzU8+BWJO0c1TCmYSI4=
+Received: by 10.52.92.38 with SMTP id cj6mr637287vdb.254.1301446875130; Tue,
+	29 Mar 2011 18:01:15 -0700 (PDT)
 MIME-Version: 1.0
+Received: by 10.52.164.161 with HTTP; Tue, 29 Mar 2011 18:00:55 -0700 (PDT)
+In-Reply-To: <152220.20849.qm@web63503.mail.re1.yahoo.com>
+References: <4D913069.4040300@gmail.com>
+	<152220.20849.qm@web63503.mail.re1.yahoo.com>
+From: Jordan Uggla <jordan.uggla@gmail.com>
+Date: Tue, 29 Mar 2011 18:00:55 -0700
+Message-ID: <AANLkTinjY+y-xtZYT5y_6JMg_bQWmYo+rom0nHKfB_a6@mail.gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <581902.96324.qm@web63504.mail.re1.yahoo.com>
-	<AANLkTikT3M9CeqQo_BPG5s0b2dHmo4ZMzgh5USjRZKBy@mail.gmail.com>
-In-Reply-To: <AANLkTikT3M9CeqQo_BPG5s0b2dHmo4ZMzgh5USjRZKBy@mail.gmail.com>
-X-Enigmail-Version: 1.1.2
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 75.180.132.123
-Cc: "richardvoigt@gmail.com" <richardvoigt@gmail.com>,
-	Gus Zernial <gus_zernial@yahoo.com>
+Content-Type: text/plain; charset=ISO-8859-1
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+X-Received-From: 209.85.220.169
+Cc: Gus Zernial <gus_zernial@yahoo.com>
 Subject: Re: Out of Memory Error
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -54,23 +54,17 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 30 Mar 2011 00:50:21 -0000
+X-List-Received-Date: Wed, 30 Mar 2011 01:01:53 -0000
 
------BEGIN PGP SIGNED MESSAGE-----
-Hash: SHA1
+2011/3/29 Gus Zernial <gus_zernial@yahoo.com>:
+> Thanks for your reply. First of all, the error is "Out of disk", not
+> "Out of memory", my bad
 
-On 03/29/2011 05:48 PM, richardvoigt@gmail.com wrote:
-> Which SSD?  This sounds rather like the infamous OCZ time warp.  Are
-> other changes made to the SSD lost, or only the boot sector?
+"Out of disk" is a very different error from "Out of memory". "Out of
+disk" means that you have a buggy BIOS which can't handle large drives
+properly. To work around this create a small /boot/ partition near the
+beginning of the drive.
 
-What OCZ time warp?  I have an OCZ SSD and don't have any trouble with
-it.  Hadn't noticed anything about this on their forums either.
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iEYEARECAAYFAk2SfjsACgkQJ4UciIs+XuJiSgCfQGMZYEPxOd/+j/eXhT0WMWQo
-LLgAnidmNarKjR2k+kqzu+/SYknul/np
-=PIV/
------END PGP SIGNATURE-----
+-- 
+Jordan Uggla (Jordan_U on irc.freenode.net)
 
