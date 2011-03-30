@@ -1,36 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Q5AUg-0003VW-9c
+	id 1Q5AUf-0003V1-OV
 	for mharc-grub-devel@gnu.org; Thu, 31 Mar 2011 01:32:30 -0400
-Received: from [140.186.70.92] (port=56465 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Q55la-0000fO-Lu
-	for grub-devel@gnu.org; Wed, 30 Mar 2011 20:29:39 -0400
+Received: from [140.186.70.92] (port=37324 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Q4jty-0004FN-Q5
+	for grub-devel@gnu.org; Tue, 29 Mar 2011 21:10:02 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <bugzilla@colorremedies.com>) id 1Q55lY-0003w3-DA
-	for grub-devel@gnu.org; Wed, 30 Mar 2011 20:29:38 -0400
-Received: from qmta04.westchester.pa.mail.comcast.net ([76.96.62.40]:39010)
+	(envelope-from <gniibe@fsij.org>) id 1Q4jtK-0001xp-9w
+	for grub-devel@gnu.org; Tue, 29 Mar 2011 21:08:11 -0400
+Received: from members.fsij.org ([211.14.6.125]:56856 helo=atom.fsij.org)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <bugzilla@colorremedies.com>) id 1Q55lY-0003vm-8t
-	for grub-devel@gnu.org; Wed, 30 Mar 2011 20:29:36 -0400
-Received: from omta23.westchester.pa.mail.comcast.net ([76.96.62.74])
-	by qmta04.westchester.pa.mail.comcast.net with comcast
-	id RcUg1g0041c6gX854cVaZz; Thu, 31 Mar 2011 00:29:34 +0000
-Received: from mingisapsycho.hsd1.co.comcast.net ([24.9.119.66])
-	by omta23.westchester.pa.mail.comcast.net with comcast
-	id RcVY1g00B1S2VG83jcVZ1K; Thu, 31 Mar 2011 00:29:34 +0000
-From: Chris Murphy <bugzilla@colorremedies.com>
-Content-Type: multipart/alternative; boundary=Apple-Mail-20--1045859680
-Date: Wed, 30 Mar 2011 18:29:31 -0600
-Message-Id: <797D65C0-7105-4988-B773-6EFB49E57B26@colorremedies.com>
-To: grub-devel@gnu.org,
- help-grub@gnu.org
-Mime-Version: 1.0 (Apple Message framework v1082.1)
-X-Mailer: Apple Mail (2.1082.1)
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 76.96.62.40
+	(envelope-from <gniibe@fsij.org>) id 1Q4jtJ-0001w4-TY
+	for grub-devel@gnu.org; Tue, 29 Mar 2011 21:08:10 -0400
+Received: from i114-184-128-155.s05.a010.ap.plala.or.jp ([114.184.128.155]
+	helo=[192.168.1.3])
+	by atom.fsij.org with esmtpsa (TLS1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.69) (envelope-from <gniibe@fsij.org>)
+	id 1Q4jvw-0001GZ-Bf; Wed, 30 Mar 2011 10:10:53 +0900
+Message-ID: <4D92826A.60107@fsij.org>
+Date: Wed, 30 Mar 2011 10:07:54 +0900
+From: NIIBE Yutaka <gniibe@fsij.org>
+Organization: Free Software Initiative of Japan
+User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
+	rv:1.9.1.16) Gecko/20110303 Icedove/3.0.11
+MIME-Version: 1.0
+To: "KESHAV P.R." <skodabenz@gmail.com>
+References: <AANLkTikczVsWPQ9BA5Pbwe+8j0Oahkpq-z+Pt35WnZkv@mail.gmail.com>
+In-Reply-To: <AANLkTikczVsWPQ9BA5Pbwe+8j0Oahkpq-z+Pt35WnZkv@mail.gmail.com>
+X-Enigmail-Version: 1.0.1
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-SA-Exim-Connect-IP: 114.184.128.155
+X-SA-Exim-Mail-From: gniibe@fsij.org
+X-SA-Exim-Version: 4.2.1 (built Wed, 25 Jun 2008 17:20:07 +0000)
+X-SA-Exim-Scanned: Yes (on atom.fsij.org)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-Received-From: 211.14.6.125
 X-Mailman-Approved-At: Thu, 31 Mar 2011 01:32:26 -0400
-Cc: 
-Subject: Testing On Macbook on enbug.org
+Cc: grub-devel <grub-devel@gnu.org>
+Subject: Re: grub.enbug.org wiki database dump
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,84 +50,57 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 31 Mar 2011 00:29:39 -0000
+X-List-Received-Date: Wed, 30 Mar 2011 01:10:02 -0000
 
+2011-03-29 17:11, KESHAV P.R. wrote:
+>      I am user of grub2 and have edited a few wiki articles. YOu seems
+> to have taken back control of this domain name.
 
---Apple-Mail-20--1045859680
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain;
-	charset=windows-1252
+I didn't understand your message, but I guess that your problem is
+accessing web site of grub.enbug.org, right?
 
-re: http://grub.enbug.org/TestingOnMacbook
-I am wondering who the author of this page is, and if it's possible to =
-get a more clear step by step of how a Macbook Pro 4,1 =96 one of the =
-testing configurations on that page =96 was configured to successfully =
-boot Linux in EFI native mode. So far I have been unable to reproduce it =
-based on the information provided on that page, and have found no other =
-guides or resources indicating it's possible.
+No, I don't have control of grub.enbug.org or enbug.org.  That's under
+control of Okuji-san, I think.
 
-See Ben Skaggs take on this "I think you'll find the binary driver will =
-also fail in this case with "NVRM: failed to copy vbios to system =
-memory". Unless there's some other magic way of retrieving the VBIOS =
-image on these machines, there's not a lot we can do."
-https://bugzilla.redhat.com/show_bug.cgi?id=3D493754#c12
+Recently, I moved my web site (www.gniibe.org) to my home machine.  I
+think that this is the cause of this trouble.  What I did was changing
+IP address of www.gniibe.org.
 
-An advantage of GRUB2 here is the ability to use loadbios. But I have =
-not been successful at getting this to work as described.
+Since it is OK for me to stop new web server of www.gniibe.org at home
+and keep old IP address of www.gniibe.org which points to
+hikaru.fsij.org (say, for a week or so), I recover old IP address or
+www.gniibe.org.
 
+I think that you now see grub.enbug.org web service again.  I'd expect
+Okuji-san (or those who control enbug.org name server) will correct
+the entry of grub.enbug.org soon.
 
-Also see:
-http://bugzilla.redhat.com/show_bug.cgi?id=3D691609
-Basically this problem blocks Live CD's from natively EFI booting a =
-large class of EFI supporting hardware. But even if it's not possible to =
-get this to work with Live CD, it would be nice if a clear step by step =
-were documented with best practice to get this working after a e.g. text =
-only installation (under EFI native booting) were performed.
+Here is the detail:
+We have a machine under FSIJ, that's hikaru.fsij.org.  I have had
+www.gniibe.org on this machine.  Okuji put grub.enbug.org on that
+machine too.  While canonical name of the machine is hikaru.fsij.org,
+it seems that Okuji setup his name server so that grub.enbug.org points
+to www.gniibe.org (by CNAME).  This is wrong.
 
+I confirmed that service of grub.enbug.org is still running on
+hikaru.fsij.org:
 
-Chris Murphy=
+-----------------------------------
+$ telnet hikaru.fsij.org 80
+Trying 211.14.6.124...
+Connected to hikaru.fsij.org.
+Escape character is '^]'.
+GET /TestingOnMacbook HTTP 1.1
+HOST: grub.enbug.org
 
---Apple-Mail-20--1045859680
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/html;
-	charset=windows-1252
+HTTP/1.1 200 OK
+[...]
+-----------------------------------
 
-<html><body style=3D"word-wrap: break-word; -webkit-nbsp-mode: space; =
--webkit-line-break: after-white-space; "><pre class=3D"bz_comment_text" =
-id=3D"comment_text_13">re: <a =
-href=3D"http://grub.enbug.org/TestingOnMacbook">http://grub.enbug.org/Test=
-ingOnMacbook</a></pre><div>I am wondering who the author of this page =
-is, and if it's possible to get a more clear step by step of how a =
-Macbook Pro 4,1 <span class=3D"Apple-style-span" style=3D"font-size: =
-11px; ">=96</span> one of the testing configurations on that page =96 =
-was configured to successfully boot Linux in EFI native mode. So far I =
-have been unable to reproduce it based on the information provided on =
-that page, and have found no other guides or resources indicating it's =
-possible.</div><div><br></div><div>See Ben Skaggs take on this "<span =
-class=3D"Apple-style-span" style=3D"font-family: monospace; white-space: =
-pre; ">I think you'll find the binary driver will also fail in this case =
-with "NVRM: </span><span class=3D"Apple-style-span" style=3D"font-family: =
-monospace; white-space: pre; ">failed to copy vbios to system memory". =
-</span><span class=3D"Apple-style-span" style=3D"font-family: monospace; =
-white-space: pre; ">Unless there's some other magic way of retrieving =
-the VBIOS image on these </span><span class=3D"Apple-style-span" =
-style=3D"font-family: monospace; white-space: pre; ">machines, there's =
-not a lot we can do."</span></div><div><a =
-href=3D"https://bugzilla.redhat.com/show_bug.cgi?id=3D493754#c12">https://=
-bugzilla.redhat.com/show_bug.cgi?id=3D493754#c12</a></div><div><br></div><=
-div>An advantage of GRUB2 here is the ability to use loadbios. But I =
-have not been successful at getting this to work as =
-described.</div><div><br></div><div><br></div><div>Also =
-see:</div><div><div><a =
-href=3D"http://bugzilla.redhat.com/show_bug.cgi?id=3D691609">http://bugzil=
-la.redhat.com/show_bug.cgi?id=3D691609</a></div></div><div>Basically =
-this problem blocks Live CD's from natively EFI booting a large class of =
-EFI supporting hardware. But even if it's not possible to get this to =
-work with Live CD, it would be nice if a clear step by step were =
-documented with best practice to get this working after a e.g. text only =
-installation (under EFI native booting) were =
-performed.</div><div><br></div><div><br></div><div>Chris =
-Murphy</div></body></html>=
+So, once you got my fix of name server gniibe.org, you see
+grub.enbug.org again.
 
---Apple-Mail-20--1045859680--
+Note that I don't want to keep old www.gniibe.org forever.  I'd like
+to move www.gniibe.org to my home soon or later.
+-- 
 
