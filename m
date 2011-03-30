@@ -1,36 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Q4x3O-0004Wf-5d
-	for mharc-grub-devel@gnu.org; Wed, 30 Mar 2011 11:11:26 -0400
-Received: from [140.186.70.92] (port=42233 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Q4x3L-0004W6-OK
-	for grub-devel@gnu.org; Wed, 30 Mar 2011 11:11:24 -0400
+	id 1Q50dS-0005nS-Ha
+	for mharc-grub-devel@gnu.org; Wed, 30 Mar 2011 15:00:54 -0400
+Received: from [140.186.70.92] (port=52103 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Q50dQ-0005nA-Ds
+	for grub-devel@gnu.org; Wed, 30 Mar 2011 15:00:53 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <P@draigBrady.com>) id 1Q4x3K-0000rZ-6v
-	for grub-devel@gnu.org; Wed, 30 Mar 2011 11:11:23 -0400
-Received: from mail1.slb.deg.dub.stisp.net ([84.203.253.98]:4104)
-	by eggs.gnu.org with smtp (Exim 4.71)
-	(envelope-from <P@draigBrady.com>) id 1Q4x3J-0000rJ-T7
-	for grub-devel@gnu.org; Wed, 30 Mar 2011 11:11:22 -0400
-Received: (qmail 92096 invoked from network); 30 Mar 2011 15:11:19 -0000
-Received: from unknown (HELO ?192.168.2.25?) (84.203.137.218)
-	by mail1.slb.deg.dub.stisp.net with SMTP; 30 Mar 2011 15:11:19 -0000
-Message-ID: <4D9347FE.2010506@draigBrady.com>
-Date: Wed, 30 Mar 2011 16:10:54 +0100
-From: =?ISO-8859-1?Q?P=E1draig_Brady?= <P@draigBrady.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
-	rv:1.9.1.8) Gecko/20100227 Thunderbird/3.0.3
+	(envelope-from <zen25000@zen.co.uk>) id 1Q50dP-0005xA-CG
+	for grub-devel@gnu.org; Wed, 30 Mar 2011 15:00:52 -0400
+Received: from smarthost01.mail.zen.net.uk ([212.23.3.140]:53724)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <zen25000@zen.co.uk>) id 1Q50dP-0005x0-6V
+	for grub-devel@gnu.org; Wed, 30 Mar 2011 15:00:51 -0400
+Received: from [82.69.3.149] (helo=[192.168.1.65])
+	by smarthost01.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <zen25000@zen.co.uk>) id 1Q50dL-0000t1-Ey
+	for grub-devel@gnu.org; Wed, 30 Mar 2011 19:00:47 +0000
+Message-ID: <4D937DDE.1060600@zen.co.uk>
+Date: Wed, 30 Mar 2011 20:00:46 +0100
+From: Barry Jackson <zen25000@zen.co.uk>
+User-Agent: Mozilla/5.0 (X11; U; Linux i686 (x86_64); en-UK;
+	rv:1.9.2.17pre) Gecko/20110330 Lightning/1.0b2 Lanikai/3.1.10pre
 MIME-Version: 1.0
-To: Colin Watson <cjwatson@ubuntu.com>
+To: grub-devel@gnu.org
 References: <20110329124031.GK9163@riva.ucam.org>
-	<4D91DA91.4090108@draigBrady.com>
-	<20110329151227.GL9163@riva.ucam.org>
-In-Reply-To: <20110329151227.GL9163@riva.ucam.org>
-X-Enigmail-Version: 1.0.1
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: FreeBSD 4.6-4.9
-X-Received-From: 84.203.253.98
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
+In-Reply-To: <20110329124031.GK9163@riva.ucam.org>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Originating-Smarthost01-IP: [82.69.3.149]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-Received-From: 212.23.3.140
 Subject: Re: [PATCH] Improve documentation of BIOS installation
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -44,37 +42,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 30 Mar 2011 15:11:24 -0000
+X-List-Received-Date: Wed, 30 Mar 2011 19:00:53 -0000
 
-On 29/03/11 16:12, Colin Watson wrote:
-> On Tue, Mar 29, 2011 at 02:11:45PM +0100, Pádraig Brady wrote:
->> On 29/03/11 13:40, Colin Watson wrote:
->>> +(called by
->>> +various names, such as the "boot track", "MBR gap", or "embedding area", and
->>> +which is usually at least 31 KiB),
->>
->> Maybe mention the original name/reason; "DOS compatibility region"
-> 
-> Vladimir's reaction was that a casual reader might think "Huh?  What
-> does this have to do with compatibility".  Do you have a reference for
-> this being the original name?
+On 29/03/11 13:40, Colin Watson wrote:
+> With http://grub.enbug.org/BIOS_Boot_Partition being down at the moment,
+> I went to look at what corresponding documentation there was in the
+> manual.........
 
-No. I was basing this on terminology used in fdisk docs,
-and on the original reason for the presence of this gap.
-The "compatibility" refers to DOS being compatible with the disk layout,
-as detailed at the link below.
+One question that I cannot find an answer for in the manual here :-
+18.1 GRUB only offers a rescue shell
+It explains that the only available commands are ls, set, unset and insmod.
+So what use is it?
+Assuming that a module is missing or a variable is incorrect, and these 
+are corrected with insmod and set - what next?
+I can see no way to boot after correcting things without a 'boot' 
+command available. If you can't boot, why bother with set or insmod.
+I just don't get it!
 
->> I'll link to this node from http://www.pixelbeat.org/docs/disk/
->> when it appears on line.
-> 
->   http://www.gnu.org/software/grub/manual/grub.html#BIOS-installation
-> 
-> You might like to link to (or contribute to!)
-> http://www.gnu.org/software/grub/manual/grub.html#Images as well, in the
-> context of your document.
 
-I'll add both links.
 
-cheers!
-Pádraig.
 
