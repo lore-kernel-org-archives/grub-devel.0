@@ -1,54 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Q4kDQ-0004Qy-9a
-	for mharc-grub-devel@gnu.org; Tue, 29 Mar 2011 21:28:56 -0400
-Received: from [140.186.70.92] (port=33680 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Q4kDN-0004Qr-M8
-	for grub-devel@gnu.org; Tue, 29 Mar 2011 21:28:54 -0400
+	id 1Q4kfd-0008EM-BU
+	for mharc-grub-devel@gnu.org; Tue, 29 Mar 2011 21:58:05 -0400
+Received: from [140.186.70.92] (port=43293 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Q4kfb-0008AC-8r
+	for grub-devel@gnu.org; Tue, 29 Mar 2011 21:58:04 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Q4kDM-0005L9-Hb
-	for grub-devel@gnu.org; Tue, 29 Mar 2011 21:28:53 -0400
-Received: from mail-wy0-f169.google.com ([74.125.82.169]:64419)
+	(envelope-from <bruce.dubbs@gmail.com>) id 1Q4kfa-0000xF-4N
+	for grub-devel@gnu.org; Tue, 29 Mar 2011 21:58:03 -0400
+Received: from mail-yw0-f41.google.com ([209.85.213.41]:37812)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Q4kDM-0005L4-DC
-	for grub-devel@gnu.org; Tue, 29 Mar 2011 21:28:52 -0400
-Received: by wyf19 with SMTP id 19so801411wyf.0
-	for <grub-devel@gnu.org>; Tue, 29 Mar 2011 18:28:51 -0700 (PDT)
+	(envelope-from <bruce.dubbs@gmail.com>) id 1Q4kfa-0000x7-1x
+	for grub-devel@gnu.org; Tue, 29 Mar 2011 21:58:02 -0400
+Received: by yws5 with SMTP id 5so397649yws.0
+	for <grub-devel@gnu.org>; Tue, 29 Mar 2011 18:58:01 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:message-id:date:from:user-agent:mime-version:to
-	:subject:references:in-reply-to:x-enigmail-version:content-type
+	:subject:references:in-reply-to:content-type
 	:content-transfer-encoding;
-	bh=TVP4yIWKYf1TTAPODcWXbQW9PvCYKL/0eSu7fxEHYiw=;
-	b=Gx3FWhEWNIcH5aiDDBx7U7D2YpWTlJ1GkBjmYQHEC5IgZ9kmy6GqPM426tOGwHACJe
-	+yUV4/Jr3/iIvdgM0mCliK28o7aSNk3m9lLlPsc+rUrErSOkaoqSikD1ROq8SIw3U/5R
-	nNOnG82/+NJHvH2XyfO5GZrL8HOegk1u+LOV8=
+	bh=RmbQOrNN4M0kUD0gVqG3Mc3F+4JSbf0TrtTxY0qoP+0=;
+	b=Kh8dj8vGD8xWya4cDdZKej5BenO7Xh5JEbT3bLwi3EsmEOHgjsCeqwCC7mCJ46ex5y
+	Ec+EySXjCHt0hqdshFbVIhbg6NBercVVe09p9mIDvvySgZYaPeVBmrQo+F9WEMm3gek5
+	7EaFCcpf9un5p3q9UauYHrFKjRl8NinKF4/wg=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type
-	:content-transfer-encoding;
-	b=hCVWiXmrRsVgYPNT8aoj2y53y0ho3jlyQC7R7IdyA7nPvgPsh73CBVMDwuv4do/DtW
-	9MQBQ1/lIYG1XJviSumM+LXlL5tjTfUU0+9AEic7fezpWNXPomD4aGRjLdISOJJLIOL7
-	llO8QrV7bAqC+ndrg/bAgiK45fSpvFLkuAMyU=
-Received: by 10.227.170.72 with SMTP id c8mr536524wbz.173.1301448531022;
-	Tue, 29 Mar 2011 18:28:51 -0700 (PDT)
-Received: from debian.x201.phnet (gprs37.swisscom-mobile.ch [193.247.250.37])
-	by mx.google.com with ESMTPS id x1sm2736311wbh.2.2011.03.29.18.28.49
+	:in-reply-to:content-type:content-transfer-encoding;
+	b=SP/ycSmqc1D9azbWoiKfBaXVioXR2cZc+2p5ABHi+HuFk9qS+9w61qSSBSvnVogupO
+	DIP++IXQxKEhteY/24RoxKA5K0630vxzEgGww2hyCG0cgmscfGvHiQ4j89uSDBcT1J4/
+	hBQUCKQiTJkSSPM5ONAajBfO/K6981uYn+Bbk=
+Received: by 10.236.180.232 with SMTP id j68mr836229yhm.353.1301450281158;
+	Tue, 29 Mar 2011 18:58:01 -0700 (PDT)
+Received: from [192.168.0.75] (cpe-72-181-111-242.satx.res.rr.com
+	[72.181.111.242])
+	by mx.google.com with ESMTPS id h59sm2792794yhm.99.2011.03.29.18.58.00
 	(version=TLSv1/SSLv3 cipher=OTHER);
-	Tue, 29 Mar 2011 18:28:49 -0700 (PDT)
-Message-ID: <4D92874E.5040504@gmail.com>
-Date: Wed, 30 Mar 2011 03:28:46 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.1.16) Gecko/20110303 Iceowl/1.0b1 Icedove/3.0.11
+	Tue, 29 Mar 2011 18:58:00 -0700 (PDT)
+Message-ID: <4D928E27.9040804@gmail.com>
+Date: Tue, 29 Mar 2011 20:57:59 -0500
+From: Bruce Dubbs <bruce.dubbs@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
+	rv:1.8.1.16) Gecko/20080722 SeaMonkey/1.1.11
 MIME-Version: 1.0
-To: grub-devel@gnu.org
+To: The development of GNU GRUB <grub-devel@gnu.org>
 References: <B6.07.09483.EC4829D4@cdptpa-omtalb.mail.rr.com>
 In-Reply-To: <B6.07.09483.EC4829D4@cdptpa-omtalb.mail.rr.com>
-X-Enigmail-Version: 1.0.1
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 74.125.82.169
+X-Received-From: 209.85.213.41
 Subject: Re: Full documentation for GRUB2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -62,40 +60,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 30 Mar 2011 01:28:54 -0000
+X-List-Received-Date: Wed, 30 Mar 2011 01:58:04 -0000
 
-On 30.03.2011 03:18, Leslie Rhorer wrote:
-> 	On a related note, there does not seem to be any way to associate
-> the default boot selection with a particular target.  To the best of my=
+Leslie Rhorer wrote:
 
-> ability to tell, one may only specify a specific entry number within th=
-e
-> boot target list, not a specific target.  Thus, if one, for example, ha=
-s the
-> third kernel target set as the default and then removes the second kern=
-el
-> from the drive, GRUB will now point to what was originally was the four=
-th
-> kernel.
->
->  =20
-Well documentation also needs to be read, not only written:
-http://www.gnu.org/software/grub/manual/html_node/Simple-configuration.ht=
-ml#Simple-configuration:
-"The default menu entry.  This may be a number, in which case it identifi=
-es
-the Nth entry in the generated menu counted from zero, or the full name o=
-f a
-menu entry, or the special string @samp{saved}.  Using the full name may =
-be
-useful if you want to set a menu entry as the default even though there m=
-ay
-be a variable number of entries before it.
-"
+> 	I sympathize, but only to a point.  No matter how dreary or how
+> daunting the volume of work, it is essential it be done.
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+I agree.  I looked into helping do some of the documentation, but found 
+that I just did not know enough of the internals to properly do it.
 
+> 	I think a good example of this is the sort order of the items in the
+> boot list.  Under GRUB legacy, editing the menu list order was quite simple.
+> I did some significant searching to try to find a way to do this with GRUB
+> 2, but as far as I was able to determine, there is no way to do it.
+
+There is a way.  Use emacs or vim.  There is nothing that demands you 
+use grub-mkconfig.  It is fine for someone who uses a distribution and 
+knows very little about the internals, but in my opinion, it just gets 
+in the way of knowledgeable users.
+
+>>> I'd like to contribute examples that I found to the grub docs, but the
+>>> manual gives no hint how to do so... ;-)
+>> Send patches against docs/grub.texi in GRUB trunk.  If that's too hard,
+>> send plain-text suggestions and somebody can deal with marking them up.
+
+> 	Well, I might also like to contribute in some way, but speaking for
+> myself, I don't even know where to start.  Knowing where and how to submit
+> documentation is not really the starting point.  First one must know what
+> GRUB can do and how one can make it do it.  For those of us who did not
+> develop GRUB 2, it's rather a chicken and egg problem.
+
+I agree.  About the only was is to study the source and look at other 
+(e.g. Multiboot) documentation.  Unfortunately the source is really hard 
+for a newbie to follow.  You really have to understand the intricacies 
+of a lot of different systems.  I understand what's needed for the PC 
+for DOS and Linux, but get lost in all the other file systems and BIOS 
+issues.
+
+   -- Bruce
 
 
