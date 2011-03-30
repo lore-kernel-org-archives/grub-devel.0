@@ -1,44 +1,55 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Q4pBV-0006Vy-Ok
-	for mharc-grub-devel@gnu.org; Wed, 30 Mar 2011 02:47:17 -0400
-Received: from [140.186.70.92] (port=43047 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Q4pBS-0006V4-9P
-	for grub-devel@gnu.org; Wed, 30 Mar 2011 02:47:15 -0400
+	id 1Q4pom-0000Fn-G6
+	for mharc-grub-devel@gnu.org; Wed, 30 Mar 2011 03:27:52 -0400
+Received: from [140.186.70.92] (port=42210 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Q4poj-0000F9-Bc
+	for grub-devel@gnu.org; Wed, 30 Mar 2011 03:27:50 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <fboiteux@calistel.com>) id 1Q4pBR-0003CT-56
-	for grub-devel@gnu.org; Wed, 30 Mar 2011 02:47:14 -0400
-Received: from chatel.calistel.com ([195.5.240.82]:43241
-	helo=obiou.calistel.com) by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <fboiteux@calistel.com>) id 1Q4pBQ-0003CD-W6
-	for grub-devel@gnu.org; Wed, 30 Mar 2011 02:47:13 -0400
-Received: by obiou.calistel.com (Postfix, from userid 1001)
-	id D46E537; Wed, 30 Mar 2011 08:47:09 +0200 (CEST)
-Received: from localhost (localhost [127.0.0.1])
-	by obiou.calistel.com (Postfix) with ESMTP id DBA2A34;
-	Wed, 30 Mar 2011 08:47:02 +0200 (CEST)
-X-Virus-Scanned: Debian amavisd-new at obiou.calistel.com
-Received: from obiou.calistel.com ([127.0.0.1])
-	by localhost (obiou.calistel.com [127.0.0.1]) (amavisd-new, port 10024)
-	with LMTP id cLZblC1U7IHy; Wed, 30 Mar 2011 08:47:01 +0200 (CEST)
-Received: from prem6s (prem6s.calistel.com [10.99.0.196])
-	(using TLSv1 with cipher DHE-RSA-AES128-SHA (128/128 bits))
-	(Client did not present a certificate)
-	by obiou.calistel.com (Postfix) with ESMTPS id 7CFBD1A;
-	Wed, 30 Mar 2011 08:47:01 +0200 (CEST)
-Date: Wed, 30 Mar 2011 08:46:59 +0200
-From: =?UTF-8?B?RnLDqWTDqXJpYw==?= Boiteux <fboiteux@calistel.com>
-To: phcoder@gmail.com
-Message-ID: <20110330084659.2f9f77c3@prem6s>
-In-Reply-To: <4D8A4B4C.3090307@gmail.com>
-References: <20110204151850.5b7834c3@prem6s>
-	<4D8A4B4C.3090307@gmail.com>
-Organization: Calistel
-X-Mailer: Claws Mail 3.7.6 (GTK+ 2.20.1; i486-pc-linux-gnu)
-Mime-Version: 1.0
+	(envelope-from <phcoder@gmail.com>) id 1Q4poh-0001Rl-QA
+	for grub-devel@gnu.org; Wed, 30 Mar 2011 03:27:48 -0400
+Received: from mail-ww0-f49.google.com ([74.125.82.49]:63595)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <phcoder@gmail.com>) id 1Q4poh-0001Rb-J8
+	for grub-devel@gnu.org; Wed, 30 Mar 2011 03:27:47 -0400
+Received: by wwb39 with SMTP id 39so992352wwb.30
+	for <grub-devel@gnu.org>; Wed, 30 Mar 2011 00:27:46 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:message-id:date:from:user-agent:mime-version:to
+	:cc:subject:references:in-reply-to:x-enigmail-version:content-type
+	:content-transfer-encoding;
+	bh=FNJ68vUR53IHOVYmjdFs547nOuMGqLAz6hHJaNXEE0Y=;
+	b=YKy0T/c/9OUAfC87lhLmA7AwNskwhYgeudVKiPe5o+9OGStQm0F9HHQZ5f9M0IMKQo
+	ThltVOIQCcs6N6sl+lRcBe2/TrzKGkLukHp9DsOeO3c+atf9Pu0k1z6PLFVxMM0Vdrmd
+	nSq4oRxRjxWoipjobKsDdJPaEw51FR1IQDe2o=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:cc:subject
+	:references:in-reply-to:x-enigmail-version:content-type
+	:content-transfer-encoding;
+	b=veB7W9sfmMA8PF08XnR4yAvmKm0LBg6K1C88pqgwPQkMf8ysVLg1NBsh8//lnYFS5/
+	N55VTfgERfsiDUFEXVcWwmFF3bXP51NbvpJmtDUyxap9/hwM6cWMEBSnsGzT9hUnrhJR
+	r4Db1d8DuOfjOitFNPMZ/w91Y5uXY0s17UR1Q=
+Received: by 10.227.7.150 with SMTP id d22mr845714wbd.187.1301470066623;
+	Wed, 30 Mar 2011 00:27:46 -0700 (PDT)
+Received: from debian.x201.phnet (gprs47.swisscom-mobile.ch [193.247.250.47])
+	by mx.google.com with ESMTPS id x1sm2847283wbh.53.2011.03.30.00.27.44
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Wed, 30 Mar 2011 00:27:45 -0700 (PDT)
+Message-ID: <4D92DB69.8030106@gmail.com>
+Date: Wed, 30 Mar 2011 09:27:37 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
+	rv:1.9.1.16) Gecko/20110303 Iceowl/1.0b1 Icedove/3.0.11
+MIME-Version: 1.0
+To: =?UTF-8?B?RnLDqWTDqXJpYyBCb2l0ZXV4?= <fboiteux@calistel.com>
+References: <20110204151850.5b7834c3@prem6s>	<4D8A4B4C.3090307@gmail.com>
+	<20110330084659.2f9f77c3@prem6s>
+In-Reply-To: <20110330084659.2f9f77c3@prem6s>
+X-Enigmail-Version: 1.0.1
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 1)
-X-Received-From: 195.5.240.82
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+X-Received-From: 74.125.82.49
 Cc: The development of GNU GRUB <grub-devel@gnu.org>
 Subject: Re: terminal_input=at_keyboard not working
 X-BeenThere: grub-devel@gnu.org
@@ -53,36 +64,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 30 Mar 2011 06:47:15 -0000
-
-Le Wed, 23 Mar 2011 20:34:36 +0100,
-Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> a =C3=A9crit=
- :
-=20
-> Could you try this patch:
-> =3D=3D=3D modified file 'grub-core/term/at_keyboard.c'
-> --- grub-core/term/at_keyboard.c    2011-01-08 00:45:57 +0000
-> +++ grub-core/term/at_keyboard.c    2011-03-23 19:33:57 +0000
-> @@ -330,6 +330,11 @@
->        return;
->      }
-> =20
-> +#if !(defined (GRUB_MACHINE_MIPS_YEELOONG) || defined
-> (GRUB_MACHINE_QEMU))
-> +  current_set =3D 1;
-> +  return;
-> +#endif
-> +
->    grub_keyboard_controller_write (grub_keyboard_controller_orig
->                    & ~KEYBOARD_AT_TRANSLATE);
+X-List-Received-Date: Wed, 30 Mar 2011 07:27:50 -0000
 
 
-	Hello Vladimir,
+> 	Hello Vladimir,
+>
+>   I've tested your patch (adapted a little bit) on latest Debian's
+> grub-pc package (1.99-rc1-6), and it worked well, my HP laptop doesn't
+> freeze at Grub boot, and I can now use my custom keyboard layout !
+>
+>  =20
+Committed upstream. Thanks for testing
 
-  I've tested your patch (adapted a little bit) on latest Debian's
-grub-pc package (1.99-rc1-6), and it worked well, my HP=C2=A0laptop doesn't
-freeze at Grub boot, and I can now use my custom keyboard layout !
 
-    Thanks,
-	Fred.
+
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
+
+
 
