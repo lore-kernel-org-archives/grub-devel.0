@@ -1,54 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Q50lL-0000Vt-6b
-	for mharc-grub-devel@gnu.org; Wed, 30 Mar 2011 15:09:03 -0400
-Received: from [140.186.70.92] (port=58291 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Q50kf-0000TL-Pz
-	for grub-devel@gnu.org; Wed, 30 Mar 2011 15:09:01 -0400
+	id 1Q51RO-0001jO-EU
+	for mharc-grub-devel@gnu.org; Wed, 30 Mar 2011 15:52:30 -0400
+Received: from [140.186.70.92] (port=51917 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Q51RB-0001Ze-Is
+	for grub-devel@gnu.org; Wed, 30 Mar 2011 15:52:27 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Q50kZ-00075R-4C
-	for grub-devel@gnu.org; Wed, 30 Mar 2011 15:08:16 -0400
-Received: from mail-ww0-f49.google.com ([74.125.82.49]:41549)
+	(envelope-from <cjwatson@ubuntu.com>) id 1Q51R8-0007Jn-16
+	for grub-devel@gnu.org; Wed, 30 Mar 2011 15:52:14 -0400
+Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:47847)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Q50kY-00075L-Qm
-	for grub-devel@gnu.org; Wed, 30 Mar 2011 15:08:15 -0400
-Received: by wwb39 with SMTP id 39so1634570wwb.30
-	for <grub-devel@gnu.org>; Wed, 30 Mar 2011 12:08:14 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:message-id:date:from:user-agent:mime-version:to
-	:subject:references:in-reply-to:x-enigmail-version:content-type
-	:content-transfer-encoding;
-	bh=G7q1AK/BDmLWYIcbTwO4brJtfwNMJZpVo4IkuejppnI=;
-	b=yHyJInfW0u+rEwQfGBs+lK/m68wV7Y2UtopJ8ory0XswKjJCHRvto+N+oFQzF6rvjT
-	OPNTfn+RWtGJiaWX9ekRdFvrjkC/ppYltKoP0nXP14oR5YKSk2n0Ii3JEpaRfB6WUhJD
-	8lMAwj9HF+5XyQ270S3XaVmvWw6R0srbC6kgk=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type
-	:content-transfer-encoding;
-	b=Y6y8xn/oBRps+Y1zQhAoS04v2FTqaHfiBIr6jpWnyaGUsHzKQLIOSNm0gA3WCCWl/m
-	YkCf5/V0S3SNXcr/WjdbI3WEDZO9p/CVi+HUo4RMP493Y45mPPwn5HPinXCqwDkgV6JH
-	U7Uy9/AvBmTf3uBXUDXQCMhi2k7DMEbB/JIvg=
-Received: by 10.227.131.195 with SMTP id y3mr1794469wbs.38.1301512093881;
-	Wed, 30 Mar 2011 12:08:13 -0700 (PDT)
-Received: from debian.x201.phnet (gprs25.swisscom-mobile.ch [193.247.250.25])
-	by mx.google.com with ESMTPS id p5sm219688wbg.45.2011.03.30.12.08.11
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Wed, 30 Mar 2011 12:08:12 -0700 (PDT)
-Message-ID: <4D937F9A.6070207@gmail.com>
-Date: Wed, 30 Mar 2011 21:08:10 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.1.16) Gecko/20110303 Iceowl/1.0b1 Icedove/3.0.11
-MIME-Version: 1.0
+	(envelope-from <cjwatson@ubuntu.com>) id 1Q51R7-0007JT-Sq
+	for grub-devel@gnu.org; Wed, 30 Mar 2011 15:52:13 -0400
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost03.mail.zen.net.uk with esmtps
+	(TLS-1.0:RSA_AES_256_CBC_SHA1:32) (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1Q51R5-0003BG-HS
+	for grub-devel@gnu.org; Wed, 30 Mar 2011 19:52:11 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 4.72)
+	(envelope-from <cjwatson@ubuntu.com>) id 1Q51Qu-0000sM-Q5
+	for grub-devel@gnu.org; Wed, 30 Mar 2011 20:52:00 +0100
+Date: Wed, 30 Mar 2011 20:52:00 +0100
+From: Colin Watson <cjwatson@ubuntu.com>
 To: grub-devel@gnu.org
+Message-ID: <20110330195159.GS9163@riva.ucam.org>
 References: <20110329124031.GK9163@riva.ucam.org> <4D937DDE.1060600@zen.co.uk>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 In-Reply-To: <4D937DDE.1060600@zen.co.uk>
-X-Enigmail-Version: 1.0.1
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 74.125.82.49
+User-Agent: Mutt/1.5.20 (2009-06-14)
+X-Originating-Smarthost03-IP: [82.69.40.219]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-Received-From: 212.23.3.142
 Subject: Re: [PATCH] Improve documentation of BIOS installation
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -62,42 +45,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 30 Mar 2011 19:09:01 -0000
+X-List-Received-Date: Wed, 30 Mar 2011 19:52:28 -0000
 
-On 30.03.2011 21:00, Barry Jackson wrote:
+On Wed, Mar 30, 2011 at 08:00:46PM +0100, Barry Jackson wrote:
 > On 29/03/11 13:40, Colin Watson wrote:
->> With http://grub.enbug.org/BIOS_Boot_Partition being down at the momen=
-t,
->> I went to look at what corresponding documentation there was in the
->> manual.........
->
+> >With http://grub.enbug.org/BIOS_Boot_Partition being down at the moment,
+> >I went to look at what corresponding documentation there was in the
+> >manual.........
+> 
 > One question that I cannot find an answer for in the manual here :-
 > 18.1 GRUB only offers a rescue shell
-> It explains that the only available commands are ls, set, unset and
-> insmod.
+> It explains that the only available commands are ls, set, unset and insmod.
 > So what use is it?
 > Assuming that a module is missing or a variable is incorrect, and
 > these are corrected with insmod and set - what next?
 > I can see no way to boot after correcting things without a 'boot'
 > command available. If you can't boot, why bother with set or insmod.
 > I just don't get it!
-[...]
-insmod normal
-normal
->
->
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
 
+The manual even answers this question directly with an example:
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+  http://www.gnu.org/software/grub/manual/grub.html#GRUB-only-offers-a-rescue-shell
 
+See the example after "then you can correct this and enter normal mode
+manually".
 
+(Once you are in normal mode with a correct prefix, then commands will
+be autoloaded, although you could insmod them manually if you really
+wanted.  But this should be self-explanatory once you do it, as entering
+normal mode will give you a GRUB menu.)
+
+I've extended the text you refer to
+(http://www.gnu.org/software/grub/manual/grub.html#Commands) to link to
+this troubleshooting section.  It'll be there the next time we push to
+the website.
+
+Regards,
+
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
