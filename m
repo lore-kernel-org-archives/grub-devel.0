@@ -1,57 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Q4pom-0000Fn-G6
-	for mharc-grub-devel@gnu.org; Wed, 30 Mar 2011 03:27:52 -0400
-Received: from [140.186.70.92] (port=42210 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Q4poj-0000F9-Bc
-	for grub-devel@gnu.org; Wed, 30 Mar 2011 03:27:50 -0400
+	id 1Q4vR9-0006JL-VX
+	for mharc-grub-devel@gnu.org; Wed, 30 Mar 2011 09:27:52 -0400
+Received: from [140.186.70.92] (port=43847 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Q4vR7-0006Ic-76
+	for grub-devel@gnu.org; Wed, 30 Mar 2011 09:27:50 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Q4poh-0001Rl-QA
-	for grub-devel@gnu.org; Wed, 30 Mar 2011 03:27:48 -0400
-Received: from mail-ww0-f49.google.com ([74.125.82.49]:63595)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Q4poh-0001Rb-J8
-	for grub-devel@gnu.org; Wed, 30 Mar 2011 03:27:47 -0400
-Received: by wwb39 with SMTP id 39so992352wwb.30
-	for <grub-devel@gnu.org>; Wed, 30 Mar 2011 00:27:46 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:message-id:date:from:user-agent:mime-version:to
-	:cc:subject:references:in-reply-to:x-enigmail-version:content-type
-	:content-transfer-encoding;
-	bh=FNJ68vUR53IHOVYmjdFs547nOuMGqLAz6hHJaNXEE0Y=;
-	b=YKy0T/c/9OUAfC87lhLmA7AwNskwhYgeudVKiPe5o+9OGStQm0F9HHQZ5f9M0IMKQo
-	ThltVOIQCcs6N6sl+lRcBe2/TrzKGkLukHp9DsOeO3c+atf9Pu0k1z6PLFVxMM0Vdrmd
-	nSq4oRxRjxWoipjobKsDdJPaEw51FR1IQDe2o=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:cc:subject
-	:references:in-reply-to:x-enigmail-version:content-type
-	:content-transfer-encoding;
-	b=veB7W9sfmMA8PF08XnR4yAvmKm0LBg6K1C88pqgwPQkMf8ysVLg1NBsh8//lnYFS5/
-	N55VTfgERfsiDUFEXVcWwmFF3bXP51NbvpJmtDUyxap9/hwM6cWMEBSnsGzT9hUnrhJR
-	r4Db1d8DuOfjOitFNPMZ/w91Y5uXY0s17UR1Q=
-Received: by 10.227.7.150 with SMTP id d22mr845714wbd.187.1301470066623;
-	Wed, 30 Mar 2011 00:27:46 -0700 (PDT)
-Received: from debian.x201.phnet (gprs47.swisscom-mobile.ch [193.247.250.47])
-	by mx.google.com with ESMTPS id x1sm2847283wbh.53.2011.03.30.00.27.44
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Wed, 30 Mar 2011 00:27:45 -0700 (PDT)
-Message-ID: <4D92DB69.8030106@gmail.com>
-Date: Wed, 30 Mar 2011 09:27:37 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.1.16) Gecko/20110303 Iceowl/1.0b1 Icedove/3.0.11
+	(envelope-from <gus_zernial@yahoo.com>) id 1Q4vR2-0007kM-1u
+	for grub-devel@gnu.org; Wed, 30 Mar 2011 09:27:49 -0400
+Received: from web63505.mail.re1.yahoo.com ([69.147.97.60]:36918)
+	by eggs.gnu.org with smtp (Exim 4.71)
+	(envelope-from <gus_zernial@yahoo.com>) id 1Q4vR1-0007kB-TZ
+	for grub-devel@gnu.org; Wed, 30 Mar 2011 09:27:44 -0400
+Received: (qmail 19702 invoked by uid 60001); 30 Mar 2011 13:27:43 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s1024;
+	t=1301491663; bh=g1SRjiOdjcRtKioofWX2fd0cdqyGzP/g2hvsDCjW5Wo=;
+	h=Message-ID:X-YMail-OSG:Received:X-Mailer:Date:From:Subject:To:In-Reply-To:MIME-Version:Content-Type;
+	b=Wmw9pWpAI270Eytr3UkomnzsafCMjqO+Z6YzKdY72Q/O12XgaGyaMlYt4QyOMusRCJGO42y4BF425E6xAxCHVQnPUhur9ghXRXpOgdtAeD5z1RpaK4KTow3xrXzkitXrvNfSbNH8Jrl4AysVqyTHA7kgYqyXijYqjhMvKNoZ23Q=
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.com;
+	h=Message-ID:X-YMail-OSG:Received:X-Mailer:Date:From:Subject:To:In-Reply-To:MIME-Version:Content-Type;
+	b=TZLJdjMXCUPz8BwLZltHkaPQ2ai6XcMsZVOsmObvHYJs24GnvLEnhb4iYhwkk9vv5gAJDLpsJHVni2/kY4w0OlFO3gbB5L2NNhGLM++G1zimF30+XwK9B7YDOIYju2d056bqWvvAbUQ1yJDC11MtKgas1zs4JDo+rzQiMAmzSIY=;
+Message-ID: <242020.13556.qm@web63505.mail.re1.yahoo.com>
+X-YMail-OSG: q.vhyXYVM1nGDUC4n67c6eFti5MSHJcN9O3z7TW7G25Xs4S
+	nCmNJFd6rIqBauoa7acry1ipgO17sHiy.2sDKE3zaBX40HT26NC9ZOONT5Nj
+	vApKYBh_yIaY.CJep6EDL_NY.AAqrSGtKQF8ng2aW9SEdVc5ZOqbqgQ1LDLA
+	A7rUbpH3zP4iuDdKmqYyq8.1c1IYCJRx1If0BID3SKCbvoUu855_JMjMjWf6
+	rKkfUN1560eJLF8dvhc.kbQVcOfoJ71hCo0b.myX9M6Ee4JDEj_yHgPztRhk
+	IorVg6JDjaoijfCChGxUcx_df2MZzYJ.uM7ypfSH07vnvugL.lliSX5PHotC
+	bOn2nzHdwNw--
+Received: from [189.163.80.134] by web63505.mail.re1.yahoo.com via HTTP;
+	Wed, 30 Mar 2011 06:27:43 PDT
+X-Mailer: YahooMailClassic/12.0.2 YahooMailWebService/0.8.109.295617
+Date: Wed, 30 Mar 2011 06:27:43 -0700 (PDT)
+From: Gus Zernial <gus_zernial@yahoo.com>
+To: grub-devel@gnu.org
+In-Reply-To: <AANLkTinjY+y-xtZYT5y_6JMg_bQWmYo+rom0nHKfB_a6@mail.gmail.com>
 MIME-Version: 1.0
-To: =?UTF-8?B?RnLDqWTDqXJpYyBCb2l0ZXV4?= <fboiteux@calistel.com>
-References: <20110204151850.5b7834c3@prem6s>	<4D8A4B4C.3090307@gmail.com>
-	<20110330084659.2f9f77c3@prem6s>
-In-Reply-To: <20110330084659.2f9f77c3@prem6s>
-X-Enigmail-Version: 1.0.1
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 74.125.82.49
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: terminal_input=at_keyboard not working
+Content-Type: text/plain; charset=us-ascii
+X-detected-operating-system: by eggs.gnu.org: FreeBSD 6.x (1)
+X-Received-From: 69.147.97.60
+Subject: Re: Out of Memory Error
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -64,23 +51,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 30 Mar 2011 07:27:50 -0000
+X-List-Received-Date: Wed, 30 Mar 2011 13:27:50 -0000
+
+I can believe it's a BIOS problem, but ... 120 GB is a "large drive"?
 
 
-> 	Hello Vladimir,
->
->   I've tested your patch (adapted a little bit) on latest Debian's
-> grub-pc package (1.99-rc1-6), and it worked well, my HP laptop doesn't
-> freeze at Grub boot, and I can now use my custom keyboard layout !
->
->  =20
-Committed upstream. Thanks for testing
+--- On Tue, 3/29/11, Jordan Uggla <jordan.uggla@gmail.com> wrote:
 
-
-
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
-
-
+> From: Jordan Uggla <jordan.uggla@gmail.com>
+> Subject: Re: Out of Memory Error
+> To: "The development of GNU GRUB" <grub-devel@gnu.org>
+> Cc: "Gus Zernial" <gus_zernial@yahoo.com>
+> Date: Tuesday, March 29, 2011, 6:00 PM
+> 2011/3/29 Gus Zernial <gus_zernial@yahoo.com>:
+> > Thanks for your reply. First of all, the error is "Out
+> of disk", not
+> > "Out of memory", my bad
+> 
+> "Out of disk" is a very different error from "Out of
+> memory". "Out of
+> disk" means that you have a buggy BIOS which can't handle
+> large drives
+> properly. To work around this create a small /boot/
+> partition near the
+> beginning of the drive.
+> 
+> -- 
+> Jordan Uggla (Jordan_U on irc.freenode.net)
+> 
 
