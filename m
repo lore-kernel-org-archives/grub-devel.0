@@ -1,36 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Q5DOz-0005V0-NE
-	for mharc-grub-devel@gnu.org; Thu, 31 Mar 2011 04:38:49 -0400
-Received: from [140.186.70.92] (port=55483 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Q5DOw-0005RA-Ha
-	for grub-devel@gnu.org; Thu, 31 Mar 2011 04:38:47 -0400
+	id 1Q5DQ0-0006cF-V2
+	for mharc-grub-devel@gnu.org; Thu, 31 Mar 2011 04:39:53 -0400
+Received: from [140.186.70.92] (port=56274 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Q5DPy-0006Wx-I0
+	for grub-devel@gnu.org; Thu, 31 Mar 2011 04:39:52 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <zen25000@zen.co.uk>) id 1Q5DOq-0001UW-Tn
-	for grub-devel@gnu.org; Thu, 31 Mar 2011 04:38:45 -0400
-Received: from smarthost01.mail.zen.net.uk ([212.23.3.140]:44646)
+	(envelope-from <ml@isaac.cedarswampstudios.org>) id 1Q5DPw-0001rH-0G
+	for grub-devel@gnu.org; Thu, 31 Mar 2011 04:39:48 -0400
+Received: from babylon.hostgo.com ([65.19.169.34]:43077)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <zen25000@zen.co.uk>) id 1Q5DOq-0001U1-MT
-	for grub-devel@gnu.org; Thu, 31 Mar 2011 04:38:40 -0400
-Received: from [82.69.3.149] (helo=[192.168.1.65])
-	by smarthost01.mail.zen.net.uk with esmtp (Exim 4.63)
-	(envelope-from <zen25000@zen.co.uk>) id 1Q5DOo-0004sB-0f
-	for grub-devel@gnu.org; Thu, 31 Mar 2011 08:38:38 +0000
-Message-ID: <4D943D8D.8060501@zen.co.uk>
-Date: Thu, 31 Mar 2011 09:38:37 +0100
-From: Barry Jackson <zen25000@zen.co.uk>
-User-Agent: Mozilla/5.0 (X11; U; Linux i686 (x86_64); en-UK;
-	rv:1.9.2.17pre) Gecko/20110330 Lightning/1.0b2 Lanikai/3.1.10pre
+	(envelope-from <ml@isaac.cedarswampstudios.org>)
+	id 1Q5DPv-0001qB-PG; Thu, 31 Mar 2011 04:39:47 -0400
+Received: from c-66-30-116-195.hsd1.ma.comcast.net ([66.30.116.195]
+	helo=[10.0.1.11])
+	by babylon.hostgo.com with esmtpsa (TLSv1:AES256-SHA:256) (Exim 4.69)
+	(envelope-from <ml@isaac.cedarswampstudios.org>)
+	id 1Q5DPm-0004ma-Ix; Thu, 31 Mar 2011 04:39:38 -0400
+Message-ID: <4D943DC9.4010506@isaac.cedarswampstudios.org>
+Date: Thu, 31 Mar 2011 04:39:37 -0400
+From: Isaac Dupree <ml@isaac.cedarswampstudios.org>
+User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
+	rv:1.9.2.15) Gecko/20110304 Lanikai/3.1.9
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-References: <20110329124031.GK9163@riva.ucam.org> <4D937DDE.1060600@zen.co.uk>
-	<20110330195159.GS9163@riva.ucam.org>
-In-Reply-To: <20110330195159.GS9163@riva.ucam.org>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+References: <F1.A0.29678.EB5D39D4@cdptpa-omtalb.mail.rr.com>
+In-Reply-To: <F1.A0.29678.EB5D39D4@cdptpa-omtalb.mail.rr.com>
 Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Originating-Smarthost01-IP: [82.69.3.149]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-X-Received-From: 212.23.3.140
-Subject: Re: [PATCH] Improve documentation of BIOS installation
+X-AntiAbuse: This header was added to track abuse,
+	please include it with any abuse report
+X-AntiAbuse: Primary Hostname - babylon.hostgo.com
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - isaac.cedarswampstudios.org
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4-2.6
+X-Received-From: 65.19.169.34
+Cc: Leslie Rhorer <lrhorer@satx.rr.com>, help-grub@gnu.org,
+	'Colin Watson' <cjwatson@ubuntu.com>
+Subject: Re: Full documentation for GRUB2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,54 +53,63 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 31 Mar 2011 08:38:48 -0000
+X-List-Received-Date: Thu, 31 Mar 2011 08:39:52 -0000
 
-On 30/03/11 20:52, Colin Watson wrote:
-> On Wed, Mar 30, 2011 at 08:00:46PM +0100, Barry Jackson wrote:
->> On 29/03/11 13:40, Colin Watson wrote:
->>> With http://grub.enbug.org/BIOS_Boot_Partition being down at the moment,
->>> I went to look at what corresponding documentation there was in the
->>> manual.........
->>
->> One question that I cannot find an answer for in the manual here :-
->> 18.1 GRUB only offers a rescue shell
->> It explains that the only available commands are ls, set, unset and insmod.
->> So what use is it?
->> Assuming that a module is missing or a variable is incorrect, and
->> these are corrected with insmod and set - what next?
->> I can see no way to boot after correcting things without a 'boot'
->> command available. If you can't boot, why bother with set or insmod.
->> I just don't get it!
->
-> The manual even answers this question directly with an example:
->
->    http://www.gnu.org/software/grub/manual/grub.html#GRUB-only-offers-a-rescue-shell
->
-> See the example after "then you can correct this and enter normal mode
-> manually".
->
-> (Once you are in normal mode with a correct prefix, then commands will
-> be autoloaded, although you could insmod them manually if you really
-> wanted.  But this should be self-explanatory once you do it, as entering
-> normal mode will give you a GRUB menu.)
->
-> I've extended the text you refer to
-> (http://www.gnu.org/software/grub/manual/grub.html#Commands) to link to
-> this troubleshooting section.  It'll be there the next time we push to
-> the website.
->
-> Regards,
->
+On 03/30/11 21:15, Leslie Rhorer wrote:
+>...
+> 	If you ask me, that seems pretty dismissive of the idea the admin
+> should manually edit grub.cfg.  The fact the file is blindly and willfully
+> overwritten by configuration and upgrade utilities would seem to re-enforce
+> the notion it is not a terribly good idea.
 
-Thanks Colin,
-I was being a bit dim - or maybe it was late.
-I had not grasped the concept of the 'normal' command which was not 
-included in the list of available commands.
+FWIW, I keep my GRUB installation including grub.cfg on a separate 
+partition that is not listed in /etc/fstab for this very reason; I know 
+no distro I run will try to overwrite that!  It's annoyingly harder to 
+protect the MBR similarly; luckily distro installers tend to provide an 
+opt-out from installing their own bootloader, that I haven't *yet* 
+forgotten to select during the ten or so Linux installations I've done 
+on my laptop...
 
-It's much clearer now.
+> 	[...]Maybe
+> this is utterly obtuse, but what, exactly constitutes the "full name"?  For
+> example, in the line:
+>
+> menuentry 'Debian GNU/Linux, with Linux 2.6.32-5-amd64 (recovery mode)'
+> --class debian --class gnu-linux --class gnu --class os {
+>
+> 	is the "full name" everything between the quote marks?  Inclusive or
+> exclusive of the quote marks?  Heck, although I would not expect it to be
+> the case, I suppose it might even be the entire line up to the brace.
 
-Maybe next time I'm hit with a rescue shell I may just be able to boot 
-from it ;-)
+I'd guess* it's like shell, where the "full name" is everything between 
+the quote marks (exclusive of the quote marks), but you'll most likely 
+use the quote marks anywhere else you write it too, as they make it a 
+single shell-word (and disable some meta-characters) much more 
+conveniently than a ton of backslashes would.  But:
 
-Barry
+*the manual seems to back me up, at least by skimming it and seeing that 
+the special-character/quoting syntax is trying to resemble shell; 
+http://www.gnu.org/software/grub/manual/grub.html#Shell_002dlike-scripting
+
+> Given
+> the consequences of screwing up the boot loader (all the systems I have
+> running GRUB2 are headless), I'm not very inclined to experiment much.
+
+That's fair!!
+
+Maybe there's some way to test your experiments?
+If QEMU/KVM had a way to make a disk read-only within the simulation*, 
+then I'd try KVM with the whole disk but readonly.  Run, play with 
+bootloader, abort KVM once it's booting a kernel (which will probably 
+get confused soon anyway once it realizes it's unable to write to its 
+root filesystem).  Can test config-syntax that way; cannot test hardware 
+compatibility (BIOS, ATA etc.) because QEMU has its own emulation for 
+BIOS and hardware interfaces.
+
+(*which I have a feeling it doesn't - after Googling, this bug came up - 
+the bug itself isn't directly relevant and might related to RedHat 
+enhancements to something, but it refers to upstream QEMU's lack of 
+readonly-ify-ing a disk https://bugzilla.redhat.com/show_bug.cgi?id=510612 )
+
+-Isaac
 
