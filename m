@@ -1,54 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Q5DOV-000534-E1
-	for mharc-grub-devel@gnu.org; Thu, 31 Mar 2011 04:38:19 -0400
-Received: from [140.186.70.92] (port=54947 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Q5DOR-00050E-Qy
-	for grub-devel@gnu.org; Thu, 31 Mar 2011 04:38:17 -0400
+	id 1Q5DOz-0005V0-NE
+	for mharc-grub-devel@gnu.org; Thu, 31 Mar 2011 04:38:49 -0400
+Received: from [140.186.70.92] (port=55483 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Q5DOw-0005RA-Ha
+	for grub-devel@gnu.org; Thu, 31 Mar 2011 04:38:47 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Q5DOP-0001IG-HM
-	for grub-devel@gnu.org; Thu, 31 Mar 2011 04:38:15 -0400
-Received: from mail-wy0-f169.google.com ([74.125.82.169]:43089)
+	(envelope-from <zen25000@zen.co.uk>) id 1Q5DOq-0001UW-Tn
+	for grub-devel@gnu.org; Thu, 31 Mar 2011 04:38:45 -0400
+Received: from smarthost01.mail.zen.net.uk ([212.23.3.140]:44646)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Q5DOP-0001Hv-Cx
-	for grub-devel@gnu.org; Thu, 31 Mar 2011 04:38:13 -0400
-Received: by wyf19 with SMTP id 19so2137590wyf.0
-	for <grub-devel@gnu.org>; Thu, 31 Mar 2011 01:38:12 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:message-id:date:from:user-agent:mime-version:to
-	:subject:references:in-reply-to:x-enigmail-version:content-type;
-	bh=LRQeFmAdX1587PdZ2VN0EJQcopaYPtE5y6nl90Fap3k=;
-	b=qB8jE9/DDEFv+8ClUJIruA0CUuHUoDpe4mTVl60wNi/lLH/YsF8XCMtPx48UVs5TSh
-	LFryTVaS7xkUEON4HHXVoJ55OhDsoXSEDaXXkdyB6Etp1O8BaPe85wvNezwZXlLgZ0BQ
-	TLL2tTXvbuyZQhxAEqN/W2/YyWdakK2a2KYEQ=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=meBoqLTEtFUar5We8a6yQno0N/pibdUp6InY/FfRtdk3CJE7JSogw8e5fkHfADHLTA
-	hJ8CITKk+yoPbJZ+w6ROhfa1H1ULhGGQcJue8C0n67SLm84kDsf251cILVDTq3zPTBaC
-	KJKApHX3CB350knLMOJIp4HNlpq+xmTSicTDE=
-Received: by 10.227.0.88 with SMTP id 24mr2500334wba.123.1301560692419;
-	Thu, 31 Mar 2011 01:38:12 -0700 (PDT)
-Received: from debian.x201.phnet (gprs09.swisscom-mobile.ch [193.247.250.9])
-	by mx.google.com with ESMTPS id l24sm508822wbc.47.2011.03.31.01.38.10
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Thu, 31 Mar 2011 01:38:11 -0700 (PDT)
-Message-ID: <4D943D69.8070003@gmail.com>
-Date: Thu, 31 Mar 2011 10:38:01 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.1.16) Gecko/20110303 Iceowl/1.0b1 Icedove/3.0.11
+	(envelope-from <zen25000@zen.co.uk>) id 1Q5DOq-0001U1-MT
+	for grub-devel@gnu.org; Thu, 31 Mar 2011 04:38:40 -0400
+Received: from [82.69.3.149] (helo=[192.168.1.65])
+	by smarthost01.mail.zen.net.uk with esmtp (Exim 4.63)
+	(envelope-from <zen25000@zen.co.uk>) id 1Q5DOo-0004sB-0f
+	for grub-devel@gnu.org; Thu, 31 Mar 2011 08:38:38 +0000
+Message-ID: <4D943D8D.8060501@zen.co.uk>
+Date: Thu, 31 Mar 2011 09:38:37 +0100
+From: Barry Jackson <zen25000@zen.co.uk>
+User-Agent: Mozilla/5.0 (X11; U; Linux i686 (x86_64); en-UK;
+	rv:1.9.2.17pre) Gecko/20110330 Lightning/1.0b2 Lanikai/3.1.10pre
 MIME-Version: 1.0
 To: grub-devel@gnu.org
-References: <797D65C0-7105-4988-B773-6EFB49E57B26@colorremedies.com>
-In-Reply-To: <797D65C0-7105-4988-B773-6EFB49E57B26@colorremedies.com>
-X-Enigmail-Version: 1.0.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig7730B2CAADE496FFAD581107"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 74.125.82.169
-Subject: Re: Testing On Macbook on enbug.org
+References: <20110329124031.GK9163@riva.ucam.org> <4D937DDE.1060600@zen.co.uk>
+	<20110330195159.GS9163@riva.ucam.org>
+In-Reply-To: <20110330195159.GS9163@riva.ucam.org>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Originating-Smarthost01-IP: [82.69.3.149]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-Received-From: 212.23.3.140
+Subject: Re: [PATCH] Improve documentation of BIOS installation
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,57 +43,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 31 Mar 2011 08:38:17 -0000
+X-List-Received-Date: Thu, 31 Mar 2011 08:38:48 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig7730B2CAADE496FFAD581107
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-On 31.03.2011 02:29, Chris Murphy wrote:
-> re: http://grub.enbug.org/TestingOnMacbook
-> I am wondering who the author of this page is, and if it's possible to
-> get a more clear step by step of how a Macbook Pro 4,1 =E2=80=93 one of=
- the
-> testing configurations on that page =E2=80=93 was configured to success=
-fully
-> boot Linux in EFI native mode. So far I have been unable to reproduce
-> it based on the information provided on that page, and have found no
-> other guides or resources indicating it's possible.
+On 30/03/11 20:52, Colin Watson wrote:
+> On Wed, Mar 30, 2011 at 08:00:46PM +0100, Barry Jackson wrote:
+>> On 29/03/11 13:40, Colin Watson wrote:
+>>> With http://grub.enbug.org/BIOS_Boot_Partition being down at the moment,
+>>> I went to look at what corresponding documentation there was in the
+>>> manual.........
+>>
+>> One question that I cannot find an answer for in the manual here :-
+>> 18.1 GRUB only offers a rescue shell
+>> It explains that the only available commands are ls, set, unset and insmod.
+>> So what use is it?
+>> Assuming that a module is missing or a variable is incorrect, and
+>> these are corrected with insmod and set - what next?
+>> I can see no way to boot after correcting things without a 'boot'
+>> command available. If you can't boot, why bother with set or insmod.
+>> I just don't get it!
 >
-=46rom quick look on the page it seems that you're able to load Linux but=
-
-have trouble with graphical drivers. While some workarounds are possible
-on GRUB level, it's not GRUB territory to fix those.
+> The manual even answers this question directly with an example:
 >
-> An advantage of GRUB2 here is the ability to use loadbios. But I have
-> not been successful at getting this to work as described.
+>    http://www.gnu.org/software/grub/manual/grub.html#GRUB-only-offers-a-rescue-shell
 >
-loadbios is just a kludge. In perspective the settings currently
-retrieved from 0xc000 (VGA BIOS) zone should be retrieved from PCI ROM,
-using x86emu if necessary, or be in tables included in drivers.
-Also note that for loadbios to work, you need a VGA BIOS dump obtained
-while booted in *BIOS* mode.
+> See the example after "then you can correct this and enter normal mode
+> manually".
+>
+> (Once you are in normal mode with a correct prefix, then commands will
+> be autoloaded, although you could insmod them manually if you really
+> wanted.  But this should be self-explanatory once you do it, as entering
+> normal mode will give you a GRUB menu.)
+>
+> I've extended the text you refer to
+> (http://www.gnu.org/software/grub/manual/grub.html#Commands) to link to
+> this troubleshooting section.  It'll be there the next time we push to
+> the website.
+>
+> Regards,
+>
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+Thanks Colin,
+I was being a bit dim - or maybe it was late.
+I had not grasped the concept of the 'normal' command which was not 
+included in the list of available commands.
 
+It's much clearer now.
 
+Maybe next time I'm hit with a rescue shell I may just be able to boot 
+from it ;-)
 
---------------enig7730B2CAADE496FFAD581107
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.11 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iF4EAREKAAYFAk2UPWkACgkQNak7dOguQgkiCgD+PSOBmHtf+/Sf6Gp4NwGg/j9f
-SwX3um1nerOa9sPYI3AA/0hQL/9aAmphTqCdVsQ/naKgXUAMpA8a5pOqSfsUceGD
-=B48P
------END PGP SIGNATURE-----
-
---------------enig7730B2CAADE496FFAD581107--
+Barry
 
