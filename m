@@ -1,50 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Q5IP2-0007mZ-KG
-	for mharc-grub-devel@gnu.org; Thu, 31 Mar 2011 09:59:12 -0400
-Received: from [140.186.70.92] (port=60380 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Q5IP0-0007mA-Bz
-	for grub-devel@gnu.org; Thu, 31 Mar 2011 09:59:11 -0400
+	id 1Q5Inu-0006nF-0q
+	for mharc-grub-devel@gnu.org; Thu, 31 Mar 2011 10:24:54 -0400
+Received: from [140.186.70.92] (port=42368 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Q5Ins-0006ln-O9
+	for grub-devel@gnu.org; Thu, 31 Mar 2011 10:24:53 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <richardvoigt@gmail.com>) id 1Q5IOz-0003tD-9h
-	for grub-devel@gnu.org; Thu, 31 Mar 2011 09:59:10 -0400
-Received: from mail-qw0-f41.google.com ([209.85.216.41]:38706)
+	(envelope-from <cjwatson@ubuntu.com>) id 1Q5Inr-00022l-Du
+	for grub-devel@gnu.org; Thu, 31 Mar 2011 10:24:52 -0400
+Received: from smarthost02.mail.zen.net.uk ([212.23.3.141]:32819)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <richardvoigt@gmail.com>)
-	id 1Q5IOw-0003s8-PY; Thu, 31 Mar 2011 09:59:06 -0400
-Received: by qwa26 with SMTP id 26so1946860qwa.0
-	for <multiple recipients>; Thu, 31 Mar 2011 06:59:05 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:in-reply-to:references:date
-	:message-id:subject:from:to:cc:content-type
-	:content-transfer-encoding;
-	bh=NGxkpqI5PS4CMVGyMiDh4BksOUChqfM1v31zQNI5XV8=;
-	b=nSUiZeKyvrzi6A47rh9ZCwIiRrjCB/CdXpSiwCnnpd3uMHCWzc3bUD6xX9afpDgvVS
-	xVWfmi1tCHj9G7h/LFwko8Cfqeqbf8aTJX8wWBoohC6zY9v/IRbywv4aZUa50obwJWiw
-	/wGm8WzDri5BRGFRQ8WbxC3pO2CJ5i3UaZ/ZU=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:cc:content-type:content-transfer-encoding;
-	b=gtZ41kTx3GlZt/eFVm2IXB51MdrLXwheTtzPKadyfp8aJMLEg2u+yzd0fvdBYwSu0p
-	UBh6UvFuSnMLb+RR3PDbvLGGLgYfTE4nt9YmDVZ4ThrNe+6TtUX9Qx9jCRC9oyVz7lLM
-	HIv2PuTFoBRL90aL5hRBXyHDgLYf8CVmj67n4=
-MIME-Version: 1.0
-Received: by 10.229.32.194 with SMTP id e2mr2271639qcd.13.1301579945180; Thu,
-	31 Mar 2011 06:59:05 -0700 (PDT)
-Received: by 10.229.249.2 with HTTP; Thu, 31 Mar 2011 06:59:05 -0700 (PDT)
-In-Reply-To: <20110331075151.GU9163@riva.ucam.org>
+	(envelope-from <cjwatson@ubuntu.com>)
+	id 1Q5Inr-00022W-9X; Thu, 31 Mar 2011 10:24:51 -0400
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost02.mail.zen.net.uk with esmtps
+	(TLS-1.0:RSA_AES_256_CBC_SHA1:32) (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>)
+	id 1Q5Ino-0000Ws-OA; Thu, 31 Mar 2011 14:24:48 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 4.72)
+	(envelope-from <cjwatson@ubuntu.com>)
+	id 1Q5Inn-0007e1-BA; Thu, 31 Mar 2011 15:24:47 +0100
+Date: Thu, 31 Mar 2011 15:24:46 +0100
+From: Colin Watson <cjwatson@ubuntu.com>
+To: "richardvoigt@gmail.com" <richardvoigt@gmail.com>
+Message-ID: <20110331142446.GW9163@riva.ucam.org>
 References: <20110330022536.GQ9163@riva.ucam.org>
 	<F1.A0.29678.EB5D39D4@cdptpa-omtalb.mail.rr.com>
 	<20110331075151.GU9163@riva.ucam.org>
-Date: Thu, 31 Mar 2011 08:59:05 -0500
-Message-ID: <AANLkTikgQLtHVwteOtybcXgBW4LruXRPdeG7PtfA1Nbc@mail.gmail.com>
-From: "richardvoigt@gmail.com" <richardvoigt@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 209.85.216.41
-Cc: Leslie Rhorer <lrhorer@satx.rr.com>, help-grub@gnu.org,
-	Colin Watson <cjwatson@ubuntu.com>
+	<AANLkTikgQLtHVwteOtybcXgBW4LruXRPdeG7PtfA1Nbc@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <AANLkTikgQLtHVwteOtybcXgBW4LruXRPdeG7PtfA1Nbc@mail.gmail.com>
+User-Agent: Mutt/1.5.20 (2009-06-14)
+X-Originating-Smarthost02-IP: [82.69.40.219]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-Received-From: 212.23.3.141
+Cc: Leslie Rhorer <lrhorer@satx.rr.com>,
+	The development of GNU GRUB <grub-devel@gnu.org>, help-grub@gnu.org
 Subject: Re: Full documentation for GRUB2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -58,47 +51,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 31 Mar 2011 13:59:11 -0000
+X-List-Received-Date: Thu, 31 Mar 2011 14:24:53 -0000
 
-> I've wondered occasionally whether it would be worth it to include
-> something like GRUB_STATIC in upstream grub-mkconfig; if set, this would
-> cause grub-mkconfig to do nothing, perhaps printing a message. =C2=A0This
-> would mean you wouldn't have to figure out how to disable distribution
-> facilities that run grub-mkconfig for you; you could just set
-> GRUB_STATIC=3D1 and write your own grub.cfg if you wanted. =C2=A0Vladimir=
-, do
-> you think you'd take such a change for 1.99?
+On Thu, Mar 31, 2011 at 08:59:05AM -0500, richardvoigt@gmail.com wrote:
+> > I've wondered occasionally whether it would be worth it to include
+> > something like GRUB_STATIC in upstream grub-mkconfig; if set, this would
+> > cause grub-mkconfig to do nothing, perhaps printing a message.  This
+> > would mean you wouldn't have to figure out how to disable distribution
+> > facilities that run grub-mkconfig for you; you could just set
+> > GRUB_STATIC=1 and write your own grub.cfg if you wanted.  Vladimir, do
+> > you think you'd take such a change for 1.99?
+> 
+> Based on other messages in this thread, this likely wouldn't be very
+> effective.  Boot from a LiveCD?  It won't have GRUB_STATIC set.
 
-Based on other messages in this thread, this likely wouldn't be very
-effective.  Boot from a LiveCD?  It won't have GRUB_STATIC set.
+Sure it will.  If you're generating $pathtoroot/boot/grub/grub.cfg, then
+that will be based on $pathtoroot/etc/default/grub.
 
-IMO, a better option would be to control this from the config file
-itself (and obviously it's already too late from one perspective,
-there already exist distro releases with tools that won't respect it).
-
-I would lean toward a solution wherein the tools refuse to modify a
-config that contains any of
-
-config_protected 1
-config_protected yes
-config_protected true
-
-(and prints an appropriate message so a user who is trying to run a
-boot fix-it tool is informed how to disable the protection, better
-have a specific exit code as well so that wrapper tools which don't
-show tool stdout/stderr to the user can detect this condition and
-display their own message, possibly localized)
-
-Then the tools can generate a config that starts with
-
-# this file is auto-generated, allow re-generation (manual edits will be lo=
-st)
-config_protected false
-
-Any user who opens the config in an editor should understand that a
-change needs to be made to switch off auto-generation, they can most
-likely infer the syntax they want or go read the documentation.
-
-
-Ben
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
