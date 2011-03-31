@@ -1,56 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Q5Pe8-000537-1c
-	for mharc-grub-devel@gnu.org; Thu, 31 Mar 2011 17:43:16 -0400
-Received: from [140.186.70.92] (port=44852 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Q5Pe5-00051m-3E
-	for grub-devel@gnu.org; Thu, 31 Mar 2011 17:43:14 -0400
+	id 1Q5YdV-0000Ok-JF
+	for mharc-grub-devel@gnu.org; Fri, 01 Apr 2011 03:19:13 -0400
+Received: from [140.186.70.92] (port=59654 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Q5QB9-0005J3-VS
+	for grub-devel@gnu.org; Thu, 31 Mar 2011 18:17:25 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <carles@pina.cat>) id 1Q5Pdz-0004lv-NL
-	for grub-devel@gnu.org; Thu, 31 Mar 2011 17:43:12 -0400
-Received: from relay4-d.mail.gandi.net ([217.70.183.196]:60812)
+	(envelope-from <bugzilla@colorremedies.com>) id 1Q5QB1-00016s-JQ
+	for grub-devel@gnu.org; Thu, 31 Mar 2011 18:17:22 -0400
+Received: from qmta07.emeryville.ca.mail.comcast.net ([76.96.30.64]:50513)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <carles@pina.cat>) id 1Q5Pdz-0004lN-IF
-	for grub-devel@gnu.org; Thu, 31 Mar 2011 17:43:07 -0400
-X-Originating-IP: 217.70.178.131
-Received: from mfilter11-d.gandi.net (mfilter11-d.gandi.net [217.70.178.131])
-	by relay4-d.mail.gandi.net (Postfix) with ESMTP id CB9D117207B
-	for <grub-devel@gnu.org>; Thu, 31 Mar 2011 23:43:03 +0200 (CEST)
-X-Virus-Scanned: Debian amavisd-new at undef13-d.mgt.gandi.net
-Received: from relay4-d.mail.gandi.net ([217.70.183.196])
-	by mfilter11-d.gandi.net (mfilter11-d.gandi.net [217.70.178.131])
-	(amavisd-new, port 10024)
-	with ESMTP id LFMQrkopkc5B for <grub-devel@gnu.org>;
-	Thu, 31 Mar 2011 23:43:02 +0200 (CEST)
-X-Originating-IP: 80.32.81.197
-Received: from mail.pina.cat (197.Red-80-32-81.staticIP.rima-tde.net
-	[80.32.81.197]) (Authenticated sender: pina@pina.cat)
-	by relay4-d.mail.gandi.net (Postfix) with ESMTPSA id 365C8172070
-	for <grub-devel@gnu.org>; Thu, 31 Mar 2011 23:43:01 +0200 (CEST)
-Received: from pinux (cpc1-hari11-2-0-cust984.hari.cable.virginmedia.com
-	[94.170.103.217])
-	(using TLSv1 with cipher ADH-AES256-SHA (256/256 bits))
-	(No client certificate requested)
-	by mail.pina.cat (Postfix) with ESMTPSA id D473D28919044
-	for <grub-devel@gnu.org>; Thu, 31 Mar 2011 23:43:00 +0200 (CEST)
-Received: from pinux (localhost.localdomain [127.0.0.1])
-	by pinux (Postfix) with ESMTP id D9E151EE97E
-	for <grub-devel@gnu.org>; Thu, 31 Mar 2011 22:42:59 +0100 (BST)
-Received: by pinux (Postfix, from userid 1000)
-	id D13AA1EE97B; Thu, 31 Mar 2011 22:41:58 +0100 (BST)
-Date: Thu, 31 Mar 2011 22:41:58 +0100
-From: Carles Pina i Estany <carles@pina.cat>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <20110331214158.GB24740@pina.cat>
-References: <4D94E624.2040005@gmail.com>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-In-Reply-To: <4D94E624.2040005@gmail.com>
-User-Agent: Mutt/1.5.20 (2009-06-14)
+	(envelope-from <bugzilla@colorremedies.com>) id 1Q5QB1-00015u-Ad
+	for grub-devel@gnu.org; Thu, 31 Mar 2011 18:17:15 -0400
+Received: from omta24.emeryville.ca.mail.comcast.net ([76.96.30.92])
+	by qmta07.emeryville.ca.mail.comcast.net with comcast
+	id Rufg1g0081zF43QA7yHECC; Thu, 31 Mar 2011 22:17:14 +0000
+Received: from mingisapsycho.hsd1.co.comcast.net ([24.9.119.66])
+	by omta24.emeryville.ca.mail.comcast.net with comcast
+	id RyHB1g00U1S2VG88kyHD6Q; Thu, 31 Mar 2011 22:17:13 +0000
+Mime-Version: 1.0 (Apple Message framework v1082.1)
+Content-Type: text/plain; charset=us-ascii
+From: Chris Murphy <bugzilla@colorremedies.com>
+In-Reply-To: <AANLkTimfkcjhihKHyzqOFUUCckgUB91m3vgHUdyLjohq@mail.gmail.com>
+Date: Thu, 31 Mar 2011 16:17:11 -0600
 Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-X-Received-From: 217.70.183.196
-Subject: Re: Fwd: Your contributions to grub.enbug.org
+Message-Id: <A1D1BBB1-C70E-4CC9-A09D-45FF4A6C3FE7@colorremedies.com>
+References: <797D65C0-7105-4988-B773-6EFB49E57B26@colorremedies.com>
+	<AANLkTimfkcjhihKHyzqOFUUCckgUB91m3vgHUdyLjohq@mail.gmail.com>
+To: KESHAV P.R. <skodabenz@gmail.com>
+X-Mailer: Apple Mail (2.1082.1)
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 76.96.30.64
+X-Mailman-Approved-At: Fri, 01 Apr 2011 03:19:11 -0400
+Cc: grub-devel <grub-devel@gnu.org>, help-grub@gnu.org
+Subject: Re: Testing On Macbook on enbug.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -63,52 +46,80 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 31 Mar 2011 21:43:14 -0000
+X-List-Received-Date: Thu, 31 Mar 2011 22:17:25 -0000
 
 
-Yes, I do agree.
+On Mar 31, 2011, at 3:46 AM, KESHAV P.R. wrote:
+>=20
+> I do not know who started the page and wrote most of it, but i merged
+> http://grub.fsij.org/TestingOnEFI with
+> http://grub.fsij.org/TestingOnMacbook (since the latter had more info,
+> but the page itself is appplicable to both Apple and non-Apple
+> systems). Most of the troubleshooting part was written by
+> http://ubuntuforums.org/member.php?u=3D1121774 (nickname metatech). He
+> is active in http://ubuntuforums.org/forumdisplay.php?f=3D328 =
+sub-forum.
 
-On Mar/31/2011, Vladimir '??-coder/phcoder' Serbinenko wrote:
-> Sorry, Carles. Forgot to add you.
->=20
-> -------- Original Message --------
-> Subject: 	Your contributions to grub.enbug.org
-> Date: 	Thu, 31 Mar 2011 21:17:10 +0200
-> From: 	Vladimir '??-coder/phcoder' Serbinenko <phcoder@gmail.com>
-> To: 	Yoshinori K. Okuji <okuji@gnu.org>, Felix Zielcke
-> <fzielcke@z-51.de>, Robert Millan <rmh@gnu.org>, plr.vincent@gmail.com,
-> chaac@nic.fi, Colin Watson <cjwatson@debian.org>, Lubomir Rintel
-> <lkundrak@v3.sk>, Yves Blusseau <blusseau@zetam.org>, Colin D Bennett
-> <colin@gibibit.com>, Marco Gerards <mgerards@xs4all.nl>, Gr=E9goire Sut=
-re
-> <gregoire.sutre@gmail.com>
-> CC: 	The development of GRUB 2 <grub-devel@gnu.org>
->=20
->=20
->=20
-> Hello, when discussing after the temporary wiki problems it was decided
-> that it would be better to migrate the information from wiki into the
-> manual and developper manual where legal reasons permit. You have
-> contributed to the wiki, would you agree to consider that your
-> contributor agreement covers wiki as well?
->=20
-> --=20
-> Regards
-> Vladimir '??-coder/phcoder' Serbinenko
->=20
->=20
->=20
->=20
->=20
+Something is lost because the Macbook Pro 4,1 is an explicitly mentioned =
+test configuration and yet I can't get it to EFI boot with any of the =
+information on the page.
+
+Whether I use loadbios, fakebios, or delete that line entirely leaving =
+only a linux and initrd line, I first get:
+
+error: no suitable mode found
+Booting however
+
+This is not logged in dmesg or messages. I do not get this message if I =
+use GRUB Legacy EFI. So it seems like a GRUB message.=20
+
+In all GRUB2 instances, with or without loadbios or fakebios, I get this =
+in dmesg:
+
+[    0.158510] [Firmware Bug]: ACPI: BIOS _OSI(Linux) query ignored
+
+and in all cases: GRUB Legacy EFI, GRUB2 EFI with and without loadbios =
+and/or fakebios I get:
+
+[    5.690193] fb: conflicting fb hw usage nouveaufb vs EFI VGA - =
+removing generic driver
+[    5.757942] usb 3-1.1: new full speed USB device using uhci_hcd and =
+address 3
+[    6.028093] Console: switching to colour dummy device 80x25
+[    6.047930] [drm] nouveau 0000:01:00.0: Attempting to load BIOS image =
+from PRAMIN
+[    6.047944] [drm] nouveau 0000:01:00.0: ... BIOS signature not found
+[    6.047948] [drm] nouveau 0000:01:00.0: Attempting to load BIOS image =
+from PROM
+[    6.047958] [drm] nouveau 0000:01:00.0: ... BIOS signature not found
+[    6.047962] [drm] nouveau 0000:01:00.0: Attempting to load BIOS image =
+from PCIROM
+[    6.048060] nouveau 0000:01:00.0: Invalid ROM contents
+[    6.048104] [drm] nouveau 0000:01:00.0: ... BIOS signature not found
+[    6.048107] [drm] nouveau 0000:01:00.0: Attempting to load BIOS image =
+from ACPI
+[    6.048111] [drm] nouveau 0000:01:00.0: ... BIOS signature not found
+[    6.048115] [drm] nouveau 0000:01:00.0: No valid BIOS image found
+
+At which point the display console text has frozen and I can't see what =
+I'm doing (text or graphics) even though the booting continues. So =
+either the dd instructions to extract vbios.bin aren't valid for this =
+machine. Or loadbios in GRUB2 isn't working. I don't see either fakebios =
+or loadbios documented anywhere so I'm not sure I'm using them =
+correctly.
 
 
+>=20
+> You can try these instructions
+> http://www.rodsbooks.com/ubuntu-efi/index.html written by the author
+> of GPT fdisk (aka gdisk).
 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
+Yeah I'm able to boot fine, it's just 1/2 way through the screen update =
+ends, and I'm flying blind. Nouveau is just not getting the right BIOS =
+info to activate nvidea graphics on this hardware.
 
---=20
-Carles Pina i Estany
-	http://pinux.info
+
+Chris Murphy
+
+
 
