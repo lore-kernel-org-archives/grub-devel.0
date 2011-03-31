@@ -1,44 +1,60 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Q5Inu-0006nF-0q
-	for mharc-grub-devel@gnu.org; Thu, 31 Mar 2011 10:24:54 -0400
-Received: from [140.186.70.92] (port=42368 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Q5Ins-0006ln-O9
-	for grub-devel@gnu.org; Thu, 31 Mar 2011 10:24:53 -0400
+	id 1Q5NiJ-0003kb-L4
+	for mharc-grub-devel@gnu.org; Thu, 31 Mar 2011 15:39:27 -0400
+Received: from [140.186.70.92] (port=45266 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Q5NN1-0007NJ-D6
+	for grub-devel@gnu.org; Thu, 31 Mar 2011 15:17:29 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1Q5Inr-00022l-Du
-	for grub-devel@gnu.org; Thu, 31 Mar 2011 10:24:52 -0400
-Received: from smarthost02.mail.zen.net.uk ([212.23.3.141]:32819)
+	(envelope-from <phcoder@gmail.com>) id 1Q5NN0-0004Eu-Hg
+	for grub-devel@gnu.org; Thu, 31 Mar 2011 15:17:27 -0400
+Received: from mail-wy0-f169.google.com ([74.125.82.169]:41129)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>)
-	id 1Q5Inr-00022W-9X; Thu, 31 Mar 2011 10:24:51 -0400
-Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost02.mail.zen.net.uk with esmtps
-	(TLS-1.0:RSA_AES_256_CBC_SHA1:32) (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>)
-	id 1Q5Ino-0000Ws-OA; Thu, 31 Mar 2011 14:24:48 +0000
-Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 4.72)
-	(envelope-from <cjwatson@ubuntu.com>)
-	id 1Q5Inn-0007e1-BA; Thu, 31 Mar 2011 15:24:47 +0100
-Date: Thu, 31 Mar 2011 15:24:46 +0100
-From: Colin Watson <cjwatson@ubuntu.com>
-To: "richardvoigt@gmail.com" <richardvoigt@gmail.com>
-Message-ID: <20110331142446.GW9163@riva.ucam.org>
-References: <20110330022536.GQ9163@riva.ucam.org>
-	<F1.A0.29678.EB5D39D4@cdptpa-omtalb.mail.rr.com>
-	<20110331075151.GU9163@riva.ucam.org>
-	<AANLkTikgQLtHVwteOtybcXgBW4LruXRPdeG7PtfA1Nbc@mail.gmail.com>
+	(envelope-from <phcoder@gmail.com>)
+	id 1Q5NMy-0004ER-13; Thu, 31 Mar 2011 15:17:24 -0400
+Received: by wyf19 with SMTP id 19so2758450wyf.0
+	for <multiple recipients>; Thu, 31 Mar 2011 12:17:22 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:message-id:date:from:user-agent:mime-version:to
+	:cc:subject:x-enigmail-version:content-type;
+	bh=tjICuV1+G+ASYeLdvy1pyasx4d/7kOGcEKK2EeBSvgo=;
+	b=k46niZ0lugczuNLuUMq912KBfV58t7+4MEXNJ5YCyvSzkzjFAtDBQPyE4FuoFTpOWn
+	QfJy89q/IVUgxs/64fMqNSEFSOFfIGadmAD3sMYZmX0xob+7LWr4YLRm6tso0HvrSG4V
+	89jIC1oLHY1BvccBtmDehCUBz/RjSWsaQ3H/E=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:cc:subject
+	:x-enigmail-version:content-type;
+	b=A6hw4wasyHPRElrfjAe3eFOwySUepnJ/Iu0OicDzLk/sVgZQN1VkTAGBEqUoPpWSvb
+	PKKpQ0Y82wgBrpUhiFfwUmh1LbkErldRUvMt6Ts06qXQGiLmNdAWPMAYOPOypHWWw1pl
+	sbRXFp9Ztjr/GRVisiOZVw9R8avkfmVIOi+0w=
+Received: by 10.227.141.29 with SMTP id k29mr3053358wbu.150.1301599042760;
+	Thu, 31 Mar 2011 12:17:22 -0700 (PDT)
+Received: from debian.x201.phnet (gprs61.swisscom-mobile.ch [193.247.250.61])
+	by mx.google.com with ESMTPS id p5sm839902wbg.28.2011.03.31.12.17.19
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Thu, 31 Mar 2011 12:17:21 -0700 (PDT)
+Message-ID: <4D94D336.3020806@gmail.com>
+Date: Thu, 31 Mar 2011 21:17:10 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
+	rv:1.9.1.16) Gecko/20110303 Iceowl/1.0b1 Icedove/3.0.11
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <AANLkTikgQLtHVwteOtybcXgBW4LruXRPdeG7PtfA1Nbc@mail.gmail.com>
-User-Agent: Mutt/1.5.20 (2009-06-14)
-X-Originating-Smarthost02-IP: [82.69.40.219]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-X-Received-From: 212.23.3.141
-Cc: Leslie Rhorer <lrhorer@satx.rr.com>,
-	The development of GNU GRUB <grub-devel@gnu.org>, help-grub@gnu.org
-Subject: Re: Full documentation for GRUB2
+To: "Yoshinori K. Okuji" <okuji@gnu.org>, Felix Zielcke <fzielcke@z-51.de>,
+	Robert Millan <rmh@gnu.org>, plr.vincent@gmail.com, chaac@nic.fi, 
+	Colin Watson <cjwatson@debian.org>,
+	Lubomir Rintel <lkundrak@v3.sk>, Yves Blusseau <blusseau@zetam.org>, 
+	Colin D Bennett <colin@gibibit.com>,
+	Marco Gerards <mgerards@xs4all.nl>, =?UTF-8?B?R3LDqWdvaXJlIFN1dHJl?=
+	<gregoire.sutre@gmail.com>
+X-Enigmail-Version: 1.0.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enigFBF3B63CDCEA841515D85CD4"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+X-Received-From: 74.125.82.169
+X-Mailman-Approved-At: Thu, 31 Mar 2011 15:39:25 -0400
+Cc: The development of GRUB 2 <grub-devel@gnu.org>
+Subject: Your contributions to grub.enbug.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,23 +67,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 31 Mar 2011 14:24:53 -0000
+X-List-Received-Date: Thu, 31 Mar 2011 19:17:29 -0000
 
-On Thu, Mar 31, 2011 at 08:59:05AM -0500, richardvoigt@gmail.com wrote:
-> > I've wondered occasionally whether it would be worth it to include
-> > something like GRUB_STATIC in upstream grub-mkconfig; if set, this would
-> > cause grub-mkconfig to do nothing, perhaps printing a message.  This
-> > would mean you wouldn't have to figure out how to disable distribution
-> > facilities that run grub-mkconfig for you; you could just set
-> > GRUB_STATIC=1 and write your own grub.cfg if you wanted.  Vladimir, do
-> > you think you'd take such a change for 1.99?
-> 
-> Based on other messages in this thread, this likely wouldn't be very
-> effective.  Boot from a LiveCD?  It won't have GRUB_STATIC set.
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enigFBF3B63CDCEA841515D85CD4
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Sure it will.  If you're generating $pathtoroot/boot/grub/grub.cfg, then
-that will be based on $pathtoroot/etc/default/grub.
+Hello, when discussing after the temporary wiki problems it was decided
+that it would be better to migrate the information from wiki into the
+manual and developper manual where legal reasons permit. You have
+contributed to the wiki, would you agree to consider that your
+contributor agreement covers wiki as well?
 
--- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
+
+
+
+--------------enigFBF3B63CDCEA841515D85CD4
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.11 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+
+iF4EAREKAAYFAk2U0zYACgkQNak7dOguQgmvEwD/Wy58JWpZNSPNF//r9hyphuuO
+g5SjCN3nPCr0y8AQ5iIA/A91P9ZiYKepgvr3dbGHoAZXQFd74f8gihajpd8mBKgv
+=2hkl
+-----END PGP SIGNATURE-----
+
+--------------enigFBF3B63CDCEA841515D85CD4--
 
