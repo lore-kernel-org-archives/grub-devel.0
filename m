@@ -1,41 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Q6MxW-0002QS-16
-	for mharc-grub-devel@gnu.org; Sun, 03 Apr 2011 09:03:14 -0400
-Received: from [140.186.70.92] (port=47508 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Q6Me3-0006BF-L3
-	for grub-devel@gnu.org; Sun, 03 Apr 2011 08:43:12 -0400
+	id 1Q6RMi-0004Cw-8q
+	for mharc-grub-devel@gnu.org; Sun, 03 Apr 2011 13:45:32 -0400
+Received: from [140.186.70.92] (port=41068 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Q6RMg-0004Co-0w
+	for grub-devel@gnu.org; Sun, 03 Apr 2011 13:45:30 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <goswin-v-b@web.de>) id 1Q6Mdw-0003GP-Ph
-	for grub-devel@gnu.org; Sun, 03 Apr 2011 08:43:05 -0400
-Received: from fmmailgate02.web.de ([217.72.192.227]:56820)
+	(envelope-from <jeff.chua.linux@gmail.com>) id 1Q6RMe-0004ti-VS
+	for grub-devel@gnu.org; Sun, 03 Apr 2011 13:45:29 -0400
+Received: from mail-wy0-f169.google.com ([74.125.82.169]:58190)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <goswin-v-b@web.de>) id 1Q6Mdw-0003G0-H9
-	for grub-devel@gnu.org; Sun, 03 Apr 2011 08:43:00 -0400
-Received: from smtp04.web.de  ( [172.20.0.225])
-	by fmmailgate02.web.de (Postfix) with ESMTP id 0E88C19BC58A5
-	for <grub-devel@gnu.org>; Sun,  3 Apr 2011 14:42:58 +0200 (CEST)
-Received: from [78.43.204.177] (helo=frosties.localnet)
-	by smtp04.web.de with asmtp (TLSv1:AES256-SHA:256) (WEB.DE 4.110 #2)
-	id 1Q6Mdt-0005P0-00
-	for grub-devel@gnu.org; Sun, 03 Apr 2011 14:42:58 +0200
-Received: from mrvn by frosties.localnet with local (Exim 4.72)
-	(envelope-from <goswin-v-b@web.de>) id 1Q6Mdt-0007B9-Eb
-	for grub-devel@gnu.org; Sun, 03 Apr 2011 14:42:57 +0200
-From: Goswin von Brederlow <goswin-v-b@web.de>
-To: grub-devel@gnu.org
-Date: Sun, 03 Apr 2011 14:42:57 +0200
-Message-ID: <87r59jijzi.fsf@frosties.localnet>
-User-Agent: Gnus/5.110009 (No Gnus v0.9) XEmacs/21.4.22 (linux, no MULE)
+	(envelope-from <jeff.chua.linux@gmail.com>) id 1Q6RMe-0004td-Qt
+	for grub-devel@gnu.org; Sun, 03 Apr 2011 13:45:28 -0400
+Received: by wyf19 with SMTP id 19so4862448wyf.0
+	for <grub-devel@gnu.org>; Sun, 03 Apr 2011 10:45:27 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:in-reply-to:references:date
+	:message-id:subject:from:to:cc:content-type
+	:content-transfer-encoding;
+	bh=b1tSfjq6CsbUJ8cYmrWy8IDWcPuBzQmEbWRVTF5tuTk=;
+	b=lO7/j7/r8XpkHyEQXDhE7+vn2zJpZZE8+cbZ3TWbFOagOXtT3oJqNJOFuir/VFl/+Q
+	EJAFUCvzfCKqivgsoxUQ/DXgpy+RptCbEsCxqWu3F+hAukEco7ixSIb8eO54cgpbiYGX
+	2aFcnqiiEXgxf4urOos8FNwewoZxPNC8fF/Mg=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:cc:content-type:content-transfer-encoding;
+	b=KCkgRCFyrMuigdATtXesb1QgUbcRguI3HX6ReqW1TFbbY+MoqnoljSpw4Z9abLZkWu
+	AVFZpU1uBJce13xA0/a+b0WtWcyEIjPKVijqo1EMOx5KSlTLKRB2qnx2FK1tfBE1B7Qn
+	bh/SFwOe/veTftkm+SzMV7AhNJCPLU48iUTvY=
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Sender: goswin-v-b@web.de
-X-Sender: goswin-v-b@web.de
-X-Provags-ID: V01U2FsdGVkX1+Xl7Cy2QMU0T5iuV0CqL0gaYZHjkBA8BGA+fGO
-	2oG5LhsCAUXzfxm7dG0ymO507bUbpZDWaUULeI/9GUtjaXSVIN Dd2pUEMEs=
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4-2.6
-X-Received-From: 217.72.192.227
-X-Mailman-Approved-At: Sun, 03 Apr 2011 09:03:13 -0400
-Subject: Feature request: Extend multiarch specs for 64bit OSes
+Received: by 10.227.179.196 with SMTP id br4mr777613wbb.81.1301852727205; Sun,
+	03 Apr 2011 10:45:27 -0700 (PDT)
+Received: by 10.227.53.79 with HTTP; Sun, 3 Apr 2011 10:45:27 -0700 (PDT)
+In-Reply-To: <4D973549.3000900@gmail.com>
+References: <Pine.LNX.4.64.1101282233550.2966@boston.corp.fedex.com>
+	<4D973549.3000900@gmail.com>
+Date: Mon, 4 Apr 2011 01:45:27 +0800
+Message-ID: <BANLkTimF0ciahq4UhZ+ZcyNheVRapyCnQQ@mail.gmail.com>
+From: Jeff Chua <jeff.chua.linux@gmail.com>
+To: =?ISO-8859-7?Q?Vladimir_=27=F6=2Dcoder=2Fphcoder=27_Serbinenko?=
+	<phcoder@gmail.com>
+Content-Type: text/plain; charset=ISO-8859-7
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+X-Received-From: 74.125.82.169
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: grub2 vga problem with [revno: 3054]
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,45 +57,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 03 Apr 2011 12:43:12 -0000
+X-List-Received-Date: Sun, 03 Apr 2011 17:45:30 -0000
 
-Hi,
+2011/4/2 Vladimir '=F6-coder/phcoder' Serbinenko <phcoder@gmail.com>:
+> On 28.01.2011 15:35, Jeff Chua wrote:
+>>
+>> It seems after revno: 3504 is applied, booting linux with
+>> terminal_output gfxterm and background_image caused the screen to
+>> hang. Reverting the patch solves the problem.
+>>
+> Colin Watson found a possible explanation and comitted the fix. Could
+> you retest? (with gfxpayloadforcelfb=3Dy)
 
-the multiboot specs and their implementation in grub and kvm are nice
-for anyone playing at writing their own little kernel. The bootloader
-take care of all the ugly details of getting from the bootsector and
-16bit mode to a running 32bit mode which is great. The kernel can start
-right up doing real work.
+Vladimir,
 
-But here is the problem: Most systems nowadays support 64bit, most
-kernel support 64bit, people have >4GB ram and (most importantly :) I
-want to play in 64bit.
+Yes, that worked only with gfxpayloadforcelfb=3Dy.
 
-That means before I can play with my kernel I first need to write a mini
-bootloader that switches from 32bit mode to 64bit mode and then starts
-my kernel. For comfort the mini bootloader should be able to parse a.out
-or elf, do relocations and all that stuff grub/kvm does for 32bit
-already.
-
-
-So here is my feature request:
-
-   Please extend the multiarch specs to include a 64bit mode.
-   Please add support in grub for elf64-x86_64 binaries.
-
-This could be as simple as adding a new bit in the multiboot header
-flags while keepping all data structures as is. The kernel would then
-have to be located in the lower 4GB of ram to be able to fit in the
-32bit *_addr (if that is used) and grub would call entry_addr in 64bit
-mode.
-
-Or a new multiboot magic could be defined with new data structures
-allowing for kernel and modules to be loaded beyond 4GB. But that is
-probably not neccessary.
-
-
-Comments?
-
-MfG
-        Goswin
+Thanks,
+Jeff.
 
