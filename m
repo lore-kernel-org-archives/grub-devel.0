@@ -1,56 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Q6201-0006uU-TM
-	for mharc-grub-devel@gnu.org; Sat, 02 Apr 2011 10:40:25 -0400
-Received: from [140.186.70.92] (port=38087 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Q61zy-0006uB-KX
-	for grub-devel@gnu.org; Sat, 02 Apr 2011 10:40:23 -0400
+	id 1Q6Lgy-00038p-Q9
+	for mharc-grub-devel@gnu.org; Sun, 03 Apr 2011 07:42:04 -0400
+Received: from [140.186.70.92] (port=43156 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Q6LdK-0001yQ-SV
+	for Grub-devel@gnu.org; Sun, 03 Apr 2011 07:42:02 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Q61zx-000850-Jk
-	for grub-devel@gnu.org; Sat, 02 Apr 2011 10:40:22 -0400
-Received: from mail-wy0-f169.google.com ([74.125.82.169]:60116)
+	(envelope-from <alexxy@gentoo.org>) id 1Q6LcV-0004ia-F5
+	for Grub-devel@gnu.org; Sun, 03 Apr 2011 07:37:32 -0400
+Received: from omrb.pnpi.spb.ru ([195.19.214.195]:35424)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Q61zx-00084v-DN
-	for grub-devel@gnu.org; Sat, 02 Apr 2011 10:40:21 -0400
-Received: by wyf19 with SMTP id 19so4315155wyf.0
-	for <grub-devel@gnu.org>; Sat, 02 Apr 2011 07:40:20 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:message-id:date:from:user-agent:mime-version:to
-	:cc:subject:references:in-reply-to:x-enigmail-version:content-type;
-	bh=Lyrl0ZeWNXLuoDx7V1lXjG318gdmrkty/KQVUc5jdv0=;
-	b=ImiUSNfZcrDZo1kQAtf50/ii/liFqCVqLSLFLOeP2Xum2WKUvWnUGYLcdjJdP6xPvg
-	EnBpw3caeX499YescvIYyzoqwLhBAwbS55ZtYwlSgAyRljJqNcF32Lfx0WWITcbvdi5M
-	jld1VzWnb2dt6uQ+2Fr/L7hqS846bS94CxFi0=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:cc:subject
-	:references:in-reply-to:x-enigmail-version:content-type;
-	b=Os78fztehaAB1a3tJ6nmYpVqR/skxIYscyQw2Xss2Sgu1Q3tbI17stACOElTuS40Jt
-	Hsi3AfBNXnMN1rr8u1iJG32/M8TXP4OL0WphD+rPQOxrS9kusN4w+9MmsNqMe5hqs5NH
-	hNjB+lU8ZUoXNmMAL5OaeinNozNJm23V86/ys=
-Received: by 10.217.2.73 with SMTP id o51mr2152482wes.66.1301755220341;
-	Sat, 02 Apr 2011 07:40:20 -0700 (PDT)
-Received: from debian.x201.phnet (243.86.202.62.cust.bluewin.ch
-	[62.202.86.243])
-	by mx.google.com with ESMTPS id o23sm1857229wbc.44.2011.04.02.07.40.17
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Sat, 02 Apr 2011 07:40:18 -0700 (PDT)
-Message-ID: <4D973549.3000900@gmail.com>
-Date: Sat, 02 Apr 2011 16:40:09 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.1.16) Gecko/20110303 Iceowl/1.0b1 Icedove/3.0.11
+	(envelope-from <alexxy@gentoo.org>) id 1Q6LcV-0004aa-9Q
+	for Grub-devel@gnu.org; Sun, 03 Apr 2011 07:37:27 -0400
+Received: from omrb.pnpi.spb.ru (omrb.pnpi.spb.ru [195.19.214.195])
+	by omrb.pnpi.spb.ru (Postfix) with ESMTP id D8E244EF26
+	for <Grub-devel@gnu.org>; Sun,  3 Apr 2011 15:36:53 +0400 (MSD)
+X-Virus-Status: Clean
+X-Virus-Scanned: clamav-milter 0.97 at omrb
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <Pine.LNX.4.64.1101282233550.2966@boston.corp.fedex.com>
-In-Reply-To: <Pine.LNX.4.64.1101282233550.2966@boston.corp.fedex.com>
-X-Enigmail-Version: 1.0.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enigEA160B8925F4D6056625B21B"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 74.125.82.169
-Cc: Jeff Chua <jeff.chua.linux@gmail.com>
-Subject: Re: grub2 vga problem with [revno: 3054]
+Content-Type: multipart/mixed;
+ boundary="=_2782f95ef4a3976a73951923f4309478"
+Date: Sun, 03 Apr 2011 15:36:53 +0400
+From: Alexey Shvetsov <alexxy@gentoo.org>
+To: <Grub-devel@gnu.org>
+Message-ID: <0f881710a13e73815f30ff853792e23a@omrb.pnpi.spb.ru>
+X-Sender: alexxy@gentoo.org
+User-Agent: Roundcube Webmail/0.5.1
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 195.19.214.195
+Cc: 
+Subject: Grub2 and Xen menu entries
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -63,41 +42,82 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 02 Apr 2011 14:40:23 -0000
+X-List-Received-Date: Sun, 03 Apr 2011 11:42:02 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigEA160B8925F4D6056625B21B
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+--=_2782f95ef4a3976a73951923f4309478
+Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8;
+ format=flowed
 
-On 28.01.2011 15:35, Jeff Chua wrote:
->
-> It seems after revno: 3504 is applied, booting linux with
-> terminal_output gfxterm and background_image caused the screen to
-> hang. Reverting the patch solves the problem.
->
-Colin Watson found a possible explanation and comitted the fix. Could
-you retest? (with gfxpayloadforcelfb=3Dy)
+ Hi all!
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+ I'm using xen on gentoo with grub2 and seems there is and issue with 
+ default xen detection mechanism because it also adds menu entries for 
+ all xen symlinks in boot and for xen-syms [see grub.cfg.unpatched] that 
+ shouldn't happen. Contents of my boot directory is
+
+ x201 ~ # ls -l /boot
+ total 30020
+ -rw-r--r-- 1 root root  2549447 Apr  2 18:03 
+ System.map-genkernel-x86_64-2.6.38-gentoo-r1
+ -rw-r--r-- 1 root root  2574345 Apr  3 01:53 
+ System.map-genkernel-x86_64-2.6.39-rc1-gentoo
+ lrwxrwxrwx 1 root root        1 Jul 20  2010 boot -> .
+ drwxr-xr-x 3 root root     6144 Apr  3 15:00 grub
+ -rw-r--r-- 1 root root 11801312 Apr  2 18:03 
+ kernel-genkernel-x86_64-2.6.38-gentoo-r1
+ -rw-r--r-- 1 root root 11401248 Apr  3 01:53 
+ kernel-genkernel-x86_64-2.6.39-rc1-gentoo
+ drwx------ 2 root root     1024 Mar 26 19:58 lost+found
+ -rw-r--r-- 1 root root   736650 Mar 26 03:34 xen-4.1.0.gz
+ lrwxrwxrwx 1 root root       12 Mar 26 03:34 xen-4.1.gz -> xen-4.1.0.gz
+ lrwxrwxrwx 1 root root       12 Mar 26 03:34 xen-4.gz -> xen-4.1.0.gz
+ -rw-r--r-- 1 root root  1539952 Mar 26 03:34 xen-syms-4.1.0
+ lrwxrwxrwx 1 root root       12 Mar 26 03:34 xen.gz -> xen-4.1.0.gz
+
+ With patch for 20_linux_xen [see grub2-xen.patch] i get sane menu 
+ entries [see grub.cfg.patched]
+
+-- 
+ Best Regards,
+ Alexey 'Alexxy' Shvetsov
+ Petersburg Nuclear Physics Institute, Russia
+ Department of Molecular and Radiation Biophysics
+ Gentoo Team Ru
+ Gentoo Linux Dev
+ mailto:alexxyum@gmail.com
+ mailto:alexxy@gentoo.org
+ mailto:alexxy@omrb.pnpi.spb.ru
+--=_2782f95ef4a3976a73951923f4309478
+Content-Transfer-Encoding: base64
+Content-Type: application/x-empty;
+ name=grub.cfg.unpatched
+Content-Disposition: attachment;
+ filename=grub.cfg.unpatched
 
 
+--=_2782f95ef4a3976a73951923f4309478
+Content-Transfer-Encoding: base64
+Content-Type: application/x-empty;
+ name=grub.cfg.patched
+Content-Disposition: attachment;
+ filename=grub.cfg.patched
 
---------------enigEA160B8925F4D6056625B21B
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.11 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+--=_2782f95ef4a3976a73951923f4309478
+Content-Transfer-Encoding: base64
+Content-Type: text/plain;
+ name=grub2-xen.patch
+Content-Disposition: attachment;
+ filename=grub2-xen.patch
 
-iF4EAREKAAYFAk2XNVAACgkQNak7dOguQgkn9QD/aPGASdyrPWQY2DSLahrOA37O
-ygXsRJbfkTRdVkg94fUBAI+bGRxU1hjGevdxdj0qm0XlM7lyveih5iRKBeyoL+/+
-=VCzQ
------END PGP SIGNATURE-----
+LS0tIDIwX2xpbnV4X3hlbi5vcmlnCTIwMTEtMDQtMDMgMTQ6NDA6NTQuMDAwMDAwMDAwICswNDAw
+CisrKyAyMF9saW51eF94ZW4JMjAxMS0wNC0wMyAxNTozMToyNy4wMDAwMDAwMDAgKzA0MDAKQEAg
+LTExMiw3ICsxMTIsNyBAQAogICAgIGV4aXQgMAogZmkKIHhlbl9saXN0PWBmb3IgaSBpbiAvYm9v
+dC94ZW4qOyBkbwotICAgICAgICBpZiBncnViX2ZpbGVfaXNfbm90X2dhcmJhZ2UgIiRpIiA7IHRo
+ZW4gZWNobyAtbiAiJGkgIiA7IGZpCitpZiAoIGdydWJfZmlsZV9pc19ub3RfZ2FyYmFnZSAiJGki
+ICYmIFsgISAtTCAkaSBdICYmIFtbICIkaSIgIT0gKnN5bXMqIF1dICkgOyB0aGVuIGVjaG8gLW4g
+IiRpICIgOyBmaQogICAgICAgZG9uZWAKIHByZXBhcmVfYm9vdF9jYWNoZT0KIAo=
+--=_2782f95ef4a3976a73951923f4309478--
 
---------------enigEA160B8925F4D6056625B21B--
 
