@@ -1,55 +1,55 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Q79w3-0005gH-I8
-	for mharc-grub-devel@gnu.org; Tue, 05 Apr 2011 13:20:59 -0400
-Received: from [140.186.70.92] (port=44203 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Q79w1-0005eX-Dr
-	for grub-devel@gnu.org; Tue, 05 Apr 2011 13:20:58 -0400
+	id 1Q7Bji-0004en-Tk
+	for mharc-grub-devel@gnu.org; Tue, 05 Apr 2011 15:16:22 -0400
+Received: from [140.186.70.92] (port=34996 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Q7Bjf-0004eL-VU
+	for grub-devel@gnu.org; Tue, 05 Apr 2011 15:16:21 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Q79vz-0005Eo-P5
-	for grub-devel@gnu.org; Tue, 05 Apr 2011 13:20:57 -0400
-Received: from mail-bw0-f41.google.com ([209.85.214.41]:54800)
+	(envelope-from <nicolas.2p.debian@gmail.com>) id 1Q7Bje-0000x0-Md
+	for grub-devel@gnu.org; Tue, 05 Apr 2011 15:16:19 -0400
+Received: from mail-ww0-f49.google.com ([74.125.82.49]:35839)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Q79vz-0005E9-JN
-	for grub-devel@gnu.org; Tue, 05 Apr 2011 13:20:55 -0400
-Received: by bwz17 with SMTP id 17so571439bwz.0
-	for <grub-devel@gnu.org>; Tue, 05 Apr 2011 10:20:54 -0700 (PDT)
+	(envelope-from <nicolas.2p.debian@gmail.com>) id 1Q7Bje-0000wW-IA
+	for grub-devel@gnu.org; Tue, 05 Apr 2011 15:16:18 -0400
+Received: by wwb39 with SMTP id 39so734976wwb.30
+	for <grub-devel@gnu.org>; Tue, 05 Apr 2011 12:16:17 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:message-id:date:from:user-agent:mime-version:to
-	:cc:subject:references:in-reply-to:x-enigmail-version:content-type;
-	bh=TuvtKy7MT5mIKianzLMtRz7pD6bTmizVS4AANOsZptI=;
-	b=I+YF7suq1W8oA49YVJW3/PMCyEizt2qMaRXOpuN6BQTqMkCezOiAc1eo/pw/0qCs9I
-	bgyEO+T0pIf27OAFHO7k5kFmq+7nNZ5eigT4dRJHMDjh6IGHLzFLJ7RFmOXEHTB8l4UZ
-	os5ljZAjNDP66FxOSWV+A5tTvg95LNjxlUDPQ=
+	:cc:subject:references:in-reply-to:content-type
+	:content-transfer-encoding;
+	bh=MHXYeOcmuOhezxEBE0K9X61Fc6VPAvTsFq8YcRWQGlI=;
+	b=iUbP3ifII8uVnN2I5zTyoU5xE4q/CIYQDC9rOVyi9Yxzq3N1ikVATIf+ThOV4rHf4G
+	TBQdw0KEyKp5ybkTn6//hrkG/V4yBYvuZVuX+gHIbt1jNr7+lVTnPzcHtD3S3t77SQqH
+	vb4nmVckh1pfWOKKghWBrCxj3ERcNPQtoOEvg=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:user-agent:mime-version:to:cc:subject
-	:references:in-reply-to:x-enigmail-version:content-type;
-	b=UTAjLM5Rnid4ltdcKWNhr44WVmjmHU71DQKnC7fj1Lbvpkg3v0AligazoCSGHY69d6
-	ZvQ/hn2/lfsfd4urbQX7i7XygHMw6IeXvQc9kC/Yy6ZwW1rtNKpu2P+xRHtkzr8VY9Wi
-	Kg+5f+luijnIoWj8VEnyIe2L5B8408VPZ3NB0=
-Received: by 10.204.81.203 with SMTP id y11mr1330337bkk.124.1302024054581;
-	Tue, 05 Apr 2011 10:20:54 -0700 (PDT)
-Received: from debian.x201.phnet (gprs31.swisscom-mobile.ch [193.247.250.31])
-	by mx.google.com with ESMTPS id x6sm3885028bkv.0.2011.04.05.10.20.52
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Tue, 05 Apr 2011 10:20:53 -0700 (PDT)
-Message-ID: <4D9B4F63.6000906@gmail.com>
-Date: Tue, 05 Apr 2011 19:20:35 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
+	:references:in-reply-to:content-type:content-transfer-encoding;
+	b=Q39mmPoNL9ihkNS2jwoTsUzEvXGIU/Xnp1eSJ/R496zxkd8MH/qVq7c0VXoAk6eQfD
+	nhZbXc3F8ueMUbo7MbD/TLcHKs83xkShyfsRExTuuMVJQJ3IntHHp287UzLja5qLM/Tf
+	FyyuMmjYUb1WtlzMtYiqB6mUiDkC4dAuWxtQw=
+Received: by 10.227.55.4 with SMTP id s4mr11564wbg.228.1302030977048;
+	Tue, 05 Apr 2011 12:16:17 -0700 (PDT)
+Received: from [192.168.0.101] (eab95-4-88-175-177-37.fbx.proxad.net
+	[88.175.177.37])
+	by mx.google.com with ESMTPS id z13sm3759094wbd.29.2011.04.05.12.16.15
+	(version=SSLv3 cipher=OTHER); Tue, 05 Apr 2011 12:16:16 -0700 (PDT)
+Message-ID: <4D9B6A7D.4090306@gmail.com>
+Date: Tue, 05 Apr 2011 21:16:13 +0200
+From: =?UTF-8?B?Tmljb2xhcyBkZSBQZXNsb8O8YW4=?=
+ <nicolas.2p.debian@gmail.com>
 User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.2.15) Gecko/20110402 Iceowl/1.0b2 Icedove/3.1.9
+	rv:1.9.1.16) Gecko/20110303 Icedove/3.0.11
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <4D9B45B9.1080301@redepontocerto.com.br>
-In-Reply-To: <4D9B45B9.1080301@redepontocerto.com.br>
-X-Enigmail-Version: 1.1.2
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enigBF5BECE48EBA49D31397D33E"
+To: Alexander Kurtz <kurtz.alex@googlemail.com>
+References: <1302008107.14852.20.camel@alexander>
+In-Reply-To: <1302008107.14852.20.camel@alexander>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 209.85.214.41
-Cc: "gilson.santos@redepontocerto.com.br" <gilson.santos@redepontocerto.com.br>
-Subject: Re: Grub-devel Digest, Vol 86, Issue 9
+X-Received-From: 74.125.82.49
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH] add proper variable quoting to grub-mkconfig_lib (Debian
+ bug #612417)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -62,44 +62,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 05 Apr 2011 17:20:58 -0000
+X-List-Received-Date: Tue, 05 Apr 2011 19:16:21 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigBF5BECE48EBA49D31397D33E
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-On 05.04.2011 18:39, gilson.santos@redepontocerto.com.br wrote:
+Le 05/04/2011 14:55, Alexander Kurtz a écrit :
+> Hi,
 >
-> Ok, Collin
+> currently you can't use an image which has whitespace in its filename as
+> GRUB background image because grub-mkconfig_lib lacks proper variable
+> quoting (see [1] for more information). I've attached three patches
+> which should fix this problem:
 >
-> So a think in use "lspci" because my two motherboard is not equal, the
-> chipset and video card is different, but i think to use "lswh" i not
-> shure about it works, in GRUB legancy i not see any commands for help
-> with to create a performs conditions
+>   quote-big.patch:
+>    This patch fixes the problem with the minimal set of changes.
+>
+>   quote-medium.patch:
+>    This patch adds proper quoting wherever it is safe to do so.
+>
+>   quote-small.patch
+>    This patch additionally adds quoting in cases like this:
+>     ${grub-probe} --foo --bar =>  "${grub-probe}" --foo --bar
+>    This breaks things if ${grub-probe} contains additional parameters.
+>
+> Please note that I already submitted similar patches a while ago[2], but
+> these are a little outdated now. The attached patches have been
+> refreshed and should apply cleanly to the current trunk.
+>
+> What do you think?
 
-Please don't double post. It only decreases the chances of receiving answ=
-er.
+Why do you use construct like "${x}" instead of "$x"?
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+${x} is useless, unless the character that follow $x might be part of the variable name:
 
+"${x}y" is obviously different from "$xy", but "${x}" is identical to "$x".
 
+	Nicolas.
 
---------------enigBF5BECE48EBA49D31397D33E
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+>
+> Best regards
+>
+> Alexander Kurtz
+>
+> [1] http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=612417#5
+> [2] http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=612417#10
+>
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.11 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iF4EAREKAAYFAk2bT2MACgkQNak7dOguQgnE/QD/YZOyjL/3tCiMkbp7pxFid1Js
-Teyi8LVX8DhEpfrURIQA/A5h35jz5pjAzwbBsYAmA/lpsxEuBkrsBNPhms2cK/Qe
-=h02Y
------END PGP SIGNATURE-----
-
---------------enigBF5BECE48EBA49D31397D33E--
 
