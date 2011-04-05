@@ -1,41 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Q6ptK-0001l1-Pj
-	for mharc-grub-devel@gnu.org; Mon, 04 Apr 2011 15:56:50 -0400
-Received: from [140.186.70.92] (port=56835 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Q6ptI-0001gT-3s
-	for grub-devel@gnu.org; Mon, 04 Apr 2011 15:56:49 -0400
+	id 1Q6ytk-0000bV-8u
+	for mharc-grub-devel@gnu.org; Tue, 05 Apr 2011 01:33:52 -0400
+Received: from [140.186.70.92] (port=54029 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Q6ytg-0000Xn-Ss
+	for grub-devel@gnu.org; Tue, 05 Apr 2011 01:33:49 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <alfaomega08@gmail.com>) id 1Q6ptH-0002sa-1Q
-	for grub-devel@gnu.org; Mon, 04 Apr 2011 15:56:47 -0400
-Received: from mail-vx0-f169.google.com ([209.85.220.169]:42040)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <alfaomega08@gmail.com>) id 1Q6ptG-0002sJ-VJ
-	for grub-devel@gnu.org; Mon, 04 Apr 2011 15:56:46 -0400
-Received: by vxk20 with SMTP id 20so5737962vxk.0
-	for <grub-devel@gnu.org>; Mon, 04 Apr 2011 12:56:46 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:date:message-id:subject:from:to
-	:content-type; bh=soaY/RAAgRARpqR724EaCJL5DhsQTCECWZvxLaDWgoE=;
-	b=iYSBZeATfXtaC5tH7jYgawJuVxZmy+0tKwwA7+OYqlaOeyi5IpVSeHvLdkdefFlYdU
-	KrEqyV1tNAOVjjQ3tQfTKjzhlZBv50cpIpu7Vtb3tsq2vdytaTwodLvC4V8S7DRYGlqO
-	ZBb726ePE5fD99ELpaP8u8gBduWwMETgTo9hs=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:date:message-id:subject:from:to:content-type;
-	b=tdGl67KmcVMiy01MJ1+JTd1PyhErZET1zf4iyJEQf+BEAvyVoizS30g/44Srd7FoKg
-	QkYtVuqVj4uWtJ6lMVb7kkz2LHaPg7y0PAakMJqOBWNpqxfNrm5r3uMWVhjXQiSA6OVu
-	gCF7MfyiDTgYQR1Zn83+IWd1vMj5PDGvZxPh0=
-MIME-Version: 1.0
-Received: by 10.220.128.29 with SMTP id i29mr1489712vcs.74.1301947005863; Mon,
-	04 Apr 2011 12:56:45 -0700 (PDT)
-Received: by 10.220.199.2 with HTTP; Mon, 4 Apr 2011 12:56:45 -0700 (PDT)
-Date: Mon, 4 Apr 2011 21:56:45 +0200
-Message-ID: <BANLkTimHr3O19ouMFqOu52WYkKoNuC+Nzw@mail.gmail.com>
-From: AlfaOmega08 <alfaomega08@gmail.com>
+	(envelope-from <aravind_s_873@yahoo.com>) id 1Q6ytg-0001aK-0l
+	for grub-devel@gnu.org; Tue, 05 Apr 2011 01:33:48 -0400
+Received: from nm30-vm0.bullet.mail.ne1.yahoo.com ([98.138.91.69]:40001)
+	by eggs.gnu.org with smtp (Exim 4.71)
+	(envelope-from <aravind_s_873@yahoo.com>) id 1Q6ytf-0001aG-RT
+	for grub-devel@gnu.org; Tue, 05 Apr 2011 01:33:47 -0400
+Received: from [98.138.90.56] by nm30.bullet.mail.ne1.yahoo.com with NNFMP;
+	05 Apr 2011 05:33:47 -0000
+Received: from [98.138.89.254] by tm9.bullet.mail.ne1.yahoo.com with NNFMP;
+	05 Apr 2011 05:33:47 -0000
+Received: from [127.0.0.1] by omp1046.mail.ne1.yahoo.com with NNFMP;
+	05 Apr 2011 05:33:47 -0000
+X-Yahoo-Newman-Property: ymail-3
+X-Yahoo-Newman-Id: 282605.63226.bm@omp1046.mail.ne1.yahoo.com
+Received: (qmail 21569 invoked by uid 60001); 5 Apr 2011 05:33:47 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s1024;
+	t=1301981627; bh=K4xJ0Oibk5Iv1We7kSBVC0YGfB6Dq6KzgjPczfSC0Q8=;
+	h=Message-ID:X-YMail-OSG:Received:X-Mailer:Date:From:Subject:To:MIME-Version:Content-Type;
+	b=ugW9KqahaT5fBe1bx+x+tQIiF61wOiV6dPvyziLFn2xZhwQUwTNJnOd30Wu8obXZxGGyqNGQU8byvPaMjXVLrgTKYh6wVuHyADQV9S2T23PyuRhHvdjvReTMhVvv0N2RnJPCfg+ZPcaE7hmxbPCFx9ZpFw5gEtpQiV7QXBmv0I4=
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.com;
+	h=Message-ID:X-YMail-OSG:Received:X-Mailer:Date:From:Subject:To:MIME-Version:Content-Type;
+	b=MkdkN71WJ8B0FkB8LrPPyq3vbvGZ+mJZtHBAtNihLoeXLrsX+K1tgYj1A0smq8S6DlhfXbCJCMijMxrk7RXuW5uL0rm5tWW0qng7UyxhurwpHK6CGu05FN3U+L1VUtEXiVHn5ivz3QoL0hABdeRCFnjvcvo8tSjKE+sxomrAyW8=;
+Message-ID: <202218.1487.qm@web120001.mail.ne1.yahoo.com>
+X-YMail-OSG: WauK85gVM1kq9411yz90tapo_8VYU98wNtjkjruGPqcJwX.
+	teM9LQHFUTo_0jJS68PeRayxwaQ_IT8fxN7k0x_7KxGWCZrLUTWzKW7Kb6Rd
+	AdTnfEXDQsjcHcvOoxjaZoNg5MFdpdepiGBVLkDe2ycA6iU_CelawYj07pa4
+	jlOp_7ZpHkpXi4WQijk97Mhtex3f8gBvZ1otBfFBgDB.huhd9LZ2GFsS.MT4
+	m_N5nC4jvydFQjO8iHHVgZszS4qTayRCjNx36JHIB4SzSyP.3lZFoI.kRQB6
+	VXEOeZK__8P8lNmP5RhplVOh9ETcJoMy1YCtscKm74YBVKA--
+Received: from [128.107.239.233] by web120001.mail.ne1.yahoo.com via HTTP;
+	Mon, 04 Apr 2011 22:33:47 PDT
+X-Mailer: YahooMailRC/559 YahooMailWebService/0.8.109.295617
+Date: Mon, 4 Apr 2011 22:33:47 -0700 (PDT)
+From: Aravind Srinivasan <aravind_s_873@yahoo.com>
 To: grub-devel@gnu.org
-Content-Type: multipart/alternative; boundary=001636c5b9f5cd058b04a01d284b
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 209.85.220.169
-Subject: Proposals for multiboot2
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 98.138.91.69
+Subject: Grub2 EFI: Image loading from USB takes too long
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,48 +58,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 04 Apr 2011 19:56:49 -0000
+X-List-Received-Date: Tue, 05 Apr 2011 05:33:50 -0000
 
---001636c5b9f5cd058b04a01d284b
-Content-Type: text/plain; charset=ISO-8859-1
+      
+Hi,
 
-I have suggestions on same features that should be added to multiboot2. It
-would be great if a multiboot2 compliant loaded passed tags like:
-* Address of ACPI tables (RSDT, or even better: RSDT, DSDT, and MADT) if
-available
-* Address of SMBIOS tables
-* Address of MP Tables (to be used if the OS isn't able to parse the MADR)
-* Address of the UEFI structure passed to the loader image.
-* A list of the PCI devices with all them characteristics (well, I know pci
-enumeration is time consuming but this has to be done first or later either
-by the loader or the os... so why postpone? At least make this optional so
-that the OS can say "don't do that. I wont use them")
-* A nice list of HD, CD/DVD, Floppy devices (quite hard too)
+I am trying Grub2 EFI - this is on a custom platform. On 1.99-rc1, compared to 
+Legacy grub, loading image, in particular initrd image from a USB takes a very 
+long.  Our initrd image is about 160M and it is taking about 2 mins to load this 
+image. Turning on "set debug=all" in the grub.cfg file, I see that all the time 
+is being spent in reading the USB. Looking at the source, I think the issue is 
+the value set for GRUB_DISK_CACHE_SIZE in include/grub/disk.h
+Currently this is what it is set to:
 
-If all of these were implemented it would make the development of operating
-system a LOT easier (both for hobby OSes, and for big OSes)
+include/grub/disk.h
+<snip>
+/* The size of a disk cache in sector units.  */
+#define GRUB_DISK_CACHE_SIZE   8 
+#define GRUB_DISK_CACHE_BITS   3       
+<snip>
 
-Any other suggestion?
+I tried changing this value to 8192 - and the time it took to load the same 
+image came down to 10 secs ! 
+/* The size of a disk cache in sector units.  */
+#define GRUB_DISK_CACHE_SIZE   8192 
+#define GRUB_DISK_CACHE_BITS   13       
 
---001636c5b9f5cd058b04a01d284b
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
+I am not sure of the reason for setting the cache size to a low value and any 
+possible issues in increasing this size. Appreciate any input on this.
 
-I have suggestions on same features that should be added to multiboot2. It =
-would be great if a multiboot2 compliant loaded passed tags like:<br>* Addr=
-ess of ACPI tables (RSDT, or even better: RSDT, DSDT, and MADT) if availabl=
-e<br>
-* Address of SMBIOS tables<br>* Address of MP Tables (to be used if the OS =
-isn&#39;t able to parse the MADR)<br>* Address of the UEFI structure passed=
- to the loader image.<br>* A list of the PCI devices with all them characte=
-ristics (well, I know pci enumeration is time consuming but this has to be =
-done first or later either by the loader or the os... so why postpone? At l=
-east make this optional so that the OS can say &quot;don&#39;t do that. I w=
-ont use them&quot;)<br>
-* A nice list of HD, CD/DVD, Floppy devices (quite hard too)<br><br>If all =
-of these were implemented it would make the development of operating system=
- a LOT easier (both for hobby OSes, and for big OSes)<br><br>Any other sugg=
-estion?<br>
-
---001636c5b9f5cd058b04a01d284b--
+Thanks,
+-Aravind
+Insert mode
 
