@@ -1,38 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Q76ZQ-0006Ku-Vc
-	for mharc-grub-devel@gnu.org; Tue, 05 Apr 2011 09:45:25 -0400
-Received: from [140.186.70.92] (port=43337 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Q76ZK-0006He-Px
-	for grub-devel@gnu.org; Tue, 05 Apr 2011 09:45:23 -0400
+	id 1Q76dp-0003gu-H5
+	for mharc-grub-devel@gnu.org; Tue, 05 Apr 2011 09:49:57 -0400
+Received: from [140.186.70.92] (port=55175 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Q76dl-0003Zn-T5
+	for grub-devel@gnu.org; Tue, 05 Apr 2011 09:49:54 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1Q76ZJ-00041h-LS
-	for grub-devel@gnu.org; Tue, 05 Apr 2011 09:45:18 -0400
-Received: from smarthost02.mail.zen.net.uk ([212.23.3.141]:34502)
+	(envelope-from <nareshgbhat@gmail.com>) id 1Q76dl-0005ks-52
+	for grub-devel@gnu.org; Tue, 05 Apr 2011 09:49:53 -0400
+Received: from mail-yw0-f41.google.com ([209.85.213.41]:56038)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1Q76ZJ-00040e-Eo
-	for grub-devel@gnu.org; Tue, 05 Apr 2011 09:45:17 -0400
-Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost02.mail.zen.net.uk with esmtps
-	(TLS-1.0:RSA_AES_256_CBC_SHA1:32) (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>) id 1Q76ZG-0003zI-HM
-	for grub-devel@gnu.org; Tue, 05 Apr 2011 13:45:14 +0000
-Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 4.72)
-	(envelope-from <cjwatson@ubuntu.com>) id 1Q76ZE-0006eT-Er
-	for grub-devel@gnu.org; Tue, 05 Apr 2011 14:45:12 +0100
-Date: Tue, 5 Apr 2011 14:45:11 +0100
-From: Colin Watson <cjwatson@ubuntu.com>
-To: grub-devel@gnu.org
-Message-ID: <20110405134511.GE9163@riva.ucam.org>
-References: <4D9B117C.6020000@redepontocerto.com.br>
+	(envelope-from <nareshgbhat@gmail.com>) id 1Q76dl-0005ki-1l
+	for grub-devel@gnu.org; Tue, 05 Apr 2011 09:49:53 -0400
+Received: by yws5 with SMTP id 5so161665yws.0
+	for <grub-devel@gnu.org>; Tue, 05 Apr 2011 06:49:51 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:date:message-id:subject:from:to
+	:content-type; bh=zXuX9g++qmU7qUAq85Nmz3FFiuCVvHNeTR+drtHQrqM=;
+	b=FHlGskM4uZ3ovneCfl36A0BjxiGiA8J9BZV8AHunm1SLXAo3AluAfayC+HoQOGJ8io
+	7LyrX/EPs06CrKr8JKHExD/WCaXhiqUI4aXfLS8WBPa8KpREWvojFK+KONJxHgB2HoYq
+	IXMau0Hog39fKYEe45UJuUHcjPa4tas4J5wyk=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	b=XwCWGL55ZswYuVZ/jMwbwtzQlTqSVtm3F9SteabDoENNEuSd9H98rBLCGtO9le+j85
+	QnjsN3G6DgDfIZ8ctaE/Cd7MpdohpqbgEjQfD1JibSdywCI8ew1lj2wOYnJq4/k6V7Ar
+	wucILI0yFpVC+oWMwK7fAxkCFLfqxURJV7648=
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <4D9B117C.6020000@redepontocerto.com.br>
-User-Agent: Mutt/1.5.20 (2009-06-14)
-X-Originating-Smarthost02-IP: [82.69.40.219]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-X-Received-From: 212.23.3.141
-Subject: Re: Detect the motherboard model or especifc device in GRUB
+Received: by 10.151.87.6 with SMTP id p6mr530998ybl.352.1302011391512; Tue, 05
+	Apr 2011 06:49:51 -0700 (PDT)
+Received: by 10.151.38.14 with HTTP; Tue, 5 Apr 2011 06:49:51 -0700 (PDT)
+Date: Tue, 5 Apr 2011 19:19:51 +0530
+Message-ID: <BANLkTimF4ZjyLdyAdGxgr5W44=9+04j4pQ@mail.gmail.com>
+From: Naresh Bhat <nareshgbhat@gmail.com>
+To: grub-devel@gnu.org
+Content-Type: multipart/alternative; boundary=000e0cd2da0e7c102204a02c26eb
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+X-Received-From: 209.85.213.41
+Subject: GRUB2 git repo
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,24 +48,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 05 Apr 2011 13:45:23 -0000
+X-List-Received-Date: Tue, 05 Apr 2011 13:49:54 -0000
 
-On Tue, Apr 05, 2011 at 09:56:28AM -0300, gilson.santos@redepontocerto.com.br wrote:
-> its possible execute a bash script on grub commando line? (option
-> "c" on grub), to be more especificle a have two motherboards and i
-> need to detect her before the kernel is loaded,
-> 
-> the bash script for example verify with "lspci" and make a "choice"
-> in to menu.lst, and booting the kernel for especificle hardware
+--000e0cd2da0e7c102204a02c26eb
+Content-Type: text/plain; charset=ISO-8859-1
 
-No, bash is not available in GRUB.  However, the GRUB command line has a
-syntax quite similar to bash, and you can use it to perform conditional
-operations.
+Hi,
 
-At present, though, I don't think there's a way to use PCI configuration
-information in a GRUB script condition.  Perhaps there's something else
-you can base the decision on?
+I wanted to checkout the GRUB2 git repository. Can somebody please provide
+me the correct link ?
 
--- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+--Thanks
+Naresh Bhat
+
+--000e0cd2da0e7c102204a02c26eb
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+
+Hi,<div><br></div><div>I wanted to checkout the GRUB2 git repository. Can s=
+omebody please provide me the correct link ?</div><div><br>--Thanks=A0<br>N=
+aresh Bhat<br><br>
+</div>
+
+--000e0cd2da0e7c102204a02c26eb--
 
