@@ -1,52 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Q7SLY-0005l3-LQ
-	for mharc-grub-devel@gnu.org; Wed, 06 Apr 2011 09:00:33 -0400
-Received: from [140.186.70.92] (port=40249 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Q7SLS-0005kH-0C
-	for grub-devel@gnu.org; Wed, 06 Apr 2011 09:00:27 -0400
+	id 1Q7TBT-0001cP-Ui
+	for mharc-grub-devel@gnu.org; Wed, 06 Apr 2011 09:54:12 -0400
+Received: from [140.186.70.92] (port=54504 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Q7TBR-0001aE-9D
+	for grub-devel@gnu.org; Wed, 06 Apr 2011 09:54:10 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <kurtz.alex@googlemail.com>) id 1Q7SLQ-0005zM-Rm
-	for grub-devel@gnu.org; Wed, 06 Apr 2011 09:00:25 -0400
-Received: from mail-ew0-f41.google.com ([209.85.215.41]:50518)
+	(envelope-from <nareshgbhat@gmail.com>) id 1Q7TBQ-00006g-1j
+	for grub-devel@gnu.org; Wed, 06 Apr 2011 09:54:09 -0400
+Received: from mail-gx0-f169.google.com ([209.85.161.169]:36322)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <kurtz.alex@googlemail.com>) id 1Q7SLQ-0005yn-KY
-	for grub-devel@gnu.org; Wed, 06 Apr 2011 09:00:24 -0400
-Received: by ewy9 with SMTP id 9so443469ewy.0
-	for <grub-devel@gnu.org>; Wed, 06 Apr 2011 06:00:23 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=googlemail.com; s=gamma;
-	h=domainkey-signature:subject:from:to:in-reply-to:references
-	:content-type:date:message-id:mime-version:x-mailer;
-	bh=0txfjQc2FLc/6u++B6x879ejLfzMWjfKDyu3Or0BU8Q=;
-	b=dotsIRV0P62rGidzDOoVktUGXgFpyc3SHHKqVt/1OOok9lTEdFbRlxACfVIK3ZGvrI
-	ZPzNe7xdVNERzm3J+GcSXB/Sx06LJB8C5j9tJ66KVOqJLxyjBO80+hr5Gvr3hefDaRxO
-	Zeh7SdItVXmF1F3aQoBcHilI0V7/l+mfUXIHU=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=googlemail.com; s=gamma;
-	h=subject:from:to:in-reply-to:references:content-type:date:message-id
-	:mime-version:x-mailer;
-	b=Agupub8i6G0/JKeOyX5IziImoq3R7A6X8U4Tl9iomMlBP/7EFLgLFREV852d3l6Rs7
-	VoWqJIzonRzQdnkSkcRguEaDEpC+vzR7xf+XJQwN2I5J8cdTUkiN4ogo+Lq5eWLYa4zv
-	4iTnxaHDuyAcD5Vz98eOjML0lAnuA2/MDpA60=
-Received: by 10.14.134.13 with SMTP id r13mr327185eei.224.1302094822878;
-	Wed, 06 Apr 2011 06:00:22 -0700 (PDT)
-Received: from [138.246.45.93] (0013021f490d.dfn.mwn.de [138.246.45.93])
-	by mx.google.com with ESMTPS id q53sm356528eeh.11.2011.04.06.06.00.21
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Wed, 06 Apr 2011 06:00:21 -0700 (PDT)
-From: Alexander Kurtz <kurtz.alex@googlemail.com>
+	(envelope-from <nareshgbhat@gmail.com>) id 1Q7TBP-00006O-Vh
+	for grub-devel@gnu.org; Wed, 06 Apr 2011 09:54:08 -0400
+Received: by gxk23 with SMTP id 23so707864gxk.0
+	for <grub-devel@gnu.org>; Wed, 06 Apr 2011 06:54:06 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:mime-version:in-reply-to:references:date
+	:message-id:subject:from:to:cc:content-type
+	:content-transfer-encoding;
+	bh=r7gynJVe9Ppu8/GoH7jwKcWOTpXK185Jcfa3Pk504yU=;
+	b=nmz0vsZoZjnrBdF/Yh811poJb9Wd29fBC30zijbesXTe8u9xXMo+lO5J5wQ46dkZHn
+	HZr0izg5fc+KrGSxHFzfZGEOS2M2xphMoNd9vDADClrl8Gq7LeeaKtvku0cD+vByoAke
+	IdftO0Ov+z0wGXZY17t2kaZaEQQJmTZjeiuAQ=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:cc:content-type:content-transfer-encoding;
+	b=NcqkXpn0wW+ElR8suyuiHrYET8zZL+gQfMh3rnYDfuXTPXpte5TfJ/oOJcRNxr5967
+	yWetV/U5Pe4+luxz9F4yZe7WBioxQz9KB5FCCs8RkdZ50kATWQuC/634NQDmqhvm++j4
+	K2ZCAWbAab/DGCsGGIUiA0zG/EajOgOa8Xg0s=
+MIME-Version: 1.0
+Received: by 10.150.61.9 with SMTP id j9mr1858475yba.238.1302098046397; Wed,
+	06 Apr 2011 06:54:06 -0700 (PDT)
+Received: by 10.151.38.14 with HTTP; Wed, 6 Apr 2011 06:54:06 -0700 (PDT)
+In-Reply-To: <4D9C5921.2080408@gmail.com>
+References: <BANLkTiko0UDYzzxk0Og7Nja1CNgJ9iRQkg@mail.gmail.com>
+	<4D9C211E.3090002@gmail.com>
+	<BANLkTim_fjGLFEutgPX1cgnefaWDi5mQog@mail.gmail.com>
+	<4D9C5921.2080408@gmail.com>
+Date: Wed, 6 Apr 2011 19:24:06 +0530
+Message-ID: <BANLkTimCtxO-8kU-ODxDo4hqX6=o+eYcxA@mail.gmail.com>
+From: Naresh Bhat <nareshgbhat@gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-In-Reply-To: <4D9C619B.1030001@gmail.com>
-References: <4D9C619B.1030001@gmail.com>
-Content-Type: multipart/signed; micalg="pgp-sha1";
-	protocol="application/pgp-signature";
-	boundary="=-cfztdM3++9CgQzFNcypM"
-Date: Wed, 06 Apr 2011 15:00:20 +0200
-Message-ID: <1302094820.6903.9.camel@alexander>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.30.3 
+Content-Type: text/plain; charset=ISO-8859-7
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 209.85.215.41
-Subject: Re: Beginner's talk on GRUB devellopment
+X-Received-From: 209.85.161.169
+Cc: =?ISO-8859-7?Q?Vladimir_=27=F6=2Dcoder=2Fphcoder=27_Serbinenko?=
+	<phcoder@gmail.com>, nareshgbhat@gmail.com
+Subject: Re: With grub.cfg Linux Kernel boot hangs
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,58 +59,85 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 06 Apr 2011 13:00:27 -0000
+X-List-Received-Date: Wed, 06 Apr 2011 13:54:10 -0000
 
+Hi Vladimir
 
---=-cfztdM3++9CgQzFNcypM
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+The second menu entry is booted without providing noefi
 
-Am Mittwoch, den 06.04.2011, 18:20 +0530 schrieb shibasish:
-> I am a newbee in LINUX and currently using UBUNTU10.10.I am very much=20
-> interested in contributing to GRUB.Presently i had an idea of making the=
-=20
-> boot-option screen to be graphical like it is in SUSE and side-by-side=
-=20
-> developing a Welcome-Screen in that, like the way we have in cell=20
-> phones.As i am beginner i don't have enough understanding of how to do=
-=20
-> it and also the linux internals.I have a good knowledge of C and=20
-> JAVA.Helping hands are needed for the same.
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3DMy Second Menuentry=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D
+menuentry "Linux-2.6.32.28 Kernel with custom ramdisk image" {
+      linux (hd2,gpt2)/bzImage
+      initrd (hd2,gpt2)/ramdisk.img
+}
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
 
-Check the available documentation and the chapter about themes in the
-offical manual:
+The above menuentry is booting without any issues.
 
-http://www.gnu.org/software/grub/grub-documentation.en.html
-http://www.gnu.org/software/grub/manual/html_node/Theme-file-format.html#Th=
-eme-file-format
+But, the first menu entry is booting without any issues  If and only
+if, I load the kernel manually and execute boot command as below
 
-Best regards
+Shell> fs1:
+fs1:\> cd efi
+fs1:\efi> cd grub
+fs1:\efi\grub> grub.efi
 
-Alexander Kurtz
+grub> set debug=3Dvideo
+grub> insmod efi_gop
+grub> linux (hd2,gpt2)/bzImage-2.6.32.28
+<----------------- ( bzImage + ramdisk.img - Combined image)
+grub> boot
 
---=-cfztdM3++9CgQzFNcypM
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part
+Now, My problem is that When I create a menu entry for the above
+manual commands I can see the following message on the screen and
+system will hangs...The menu entry I have created as below
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+My First Menuentry=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+set debug=3Dvideo
+insmod efi_gop
 
-iQIbBAABAgAGBQJNnGPkAAoJECmUnEL6df6RfN0P+JyMxzMu1XwNPZVzcgLp4jQS
-TAnT/hiJyG+yr9IDfzRKNoLBKMq/oC6zBwkkX13mSf8NlPTuv40UAjIJaMl93RRE
-Kkphdj9ehKX4BRkvvsOVZM5cFYj9pVhJ0Z6NqIk6v0M7NBhMVwmlUVBRh5BOetIJ
-+3MY7yg1dXT8epb8Eog1ggrQu79wg0VZBKwr+QuN44Zofjlf35EQfhY24XQvaN7X
-3sbKsvNAyMnOJvXT5zSvbTAC23/Pzzd5/cFKNMGIPesNiOBB2GdV9FvodleH3oHF
-b7DDvr9Sg5m7+85TAvd4S+2Ys0UbvQCsdX6glbKdlEYKJDKh/+vXsKJ31JRSp8Aj
-YvfidV3UwL3J61ZEOE/279tOngxwyk3juGBtu4+5pX8QYIuZjvfC8U9EIGbZ0vBq
-4adpX3l9fLVEBGlcJE/Ek+xo624uRxv0jpgSdojxs+sk9mIMXGEASYZam+VK5bZn
-Z2OdiRwXNSKiXsrsd9h3I1kWYsx3I7TB5pYbTL+JpEv1tOmCmKsVBH3K0OUa1R3D
-mDRs2I1Bc31JH+AZUAt3jkWw8uuQryLOrTF3S4flrx8tey878o37/uGHJKSoy2UV
-z66jGsk/IHob/ThD6Yr6cWqaBy+CuA2CouMOcDXrTgXaN7YdQpqatsjDe1dkqY+Q
-xEOrxNd+eaMmSYBw0lA=
-=YfbC
------END PGP SIGNATURE-----
+menuentry "Linux Kernel-2.6.32.28 (Single Image)" {
+       linux (hd2,gpt2)/bzImage-2.6.32
+}
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
 
---=-cfztdM3++9CgQzFNcypM--
+Now my questions are
+1. Is there any size limitations for Kernel Image which is loaded from
+EFI shell ?
+2. Is there any size limitations for ramdisk Image which is loaded
+from EFI shell ?
 
+-- Naresh Bhat
+"For things to change, we must change"
+
+2011/4/6 Vladimir '=F6-coder/phcoder' Serbinenko <phcoder@gmail.com>:
+> On 06.04.2011 11:39, Naresh Bhat wrote:
+>> I have even tried with noefi option as below. The "Linux
+>> Kernel-2.6.32.28 (Single Image)" is hangs the system. But second
+>> menuentry =A0"Linux-2.6.32.28 Kernel with custom ramdisk image" is
+>> booted.
+> with or without noefi?
+> Your issue may be the one discussed in parallel thread "Grub2 EFI: Image
+> loading from USB takes too long"
+>
+> --
+> Regards
+> Vladimir '=F6-coder/phcoder' Serbinenko
+>
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
+>
 
