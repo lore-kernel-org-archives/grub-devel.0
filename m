@@ -1,58 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Q7UiB-0006Tl-8g
-	for mharc-grub-devel@gnu.org; Wed, 06 Apr 2011 11:32:03 -0400
-Received: from [140.186.70.92] (port=53725 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Q7Ui7-0006Pl-G5
-	for grub-devel@gnu.org; Wed, 06 Apr 2011 11:32:00 -0400
+	id 1Q7VLN-0002Ex-L9
+	for mharc-grub-devel@gnu.org; Wed, 06 Apr 2011 12:12:33 -0400
+Received: from [140.186.70.92] (port=57162 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Q7VLM-0002EH-5Y
+	for grub-devel@gnu.org; Wed, 06 Apr 2011 12:12:33 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <kurtz.alex@googlemail.com>) id 1Q7Ui6-00081J-6j
-	for grub-devel@gnu.org; Wed, 06 Apr 2011 11:31:59 -0400
-Received: from mail-fx0-f41.google.com ([209.85.161.41]:45860)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <kurtz.alex@googlemail.com>) id 1Q7Ui6-00080i-1c
-	for grub-devel@gnu.org; Wed, 06 Apr 2011 11:31:58 -0400
-Received: by fxm18 with SMTP id 18so1347785fxm.0
-	for <grub-devel@gnu.org>; Wed, 06 Apr 2011 08:31:57 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=googlemail.com; s=gamma;
-	h=domainkey-signature:subject:from:to:cc:in-reply-to:references
-	:content-type:date:message-id:mime-version:x-mailer;
-	bh=fYfxdBHjq7Jy5uNwJdllrHutbFmlmLzs0PlUGyd0mKg=;
-	b=qmTSFos9DwBn+fLmUde4p1oFM9j1wdx3NHP6eXVYeOjokfylihpASZ0jEFFBDzpjHC
-	B7fau+FEHUWrfIufZSkJU+nuGcWml0CuV/g8x1QOEFcJEXLVbtdPdB072DC3023NZa1u
-	+65w0Wv3w1GfRrqwH/GN9N8rMt7HvOuq1Zt1M=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=googlemail.com; s=gamma;
-	h=subject:from:to:cc:in-reply-to:references:content-type:date
-	:message-id:mime-version:x-mailer;
-	b=efUkJXA2JZ5ldPfNugQ7weo9OEhqBbClZsB9kG7arTtiNXjR8U3e7vVOdcrlrNeq3v
-	w9nUsRrmKYvfS+AoEsFcXRGtKBpIPyi5RDv8RXpuCJ3f3ybTmddDNJIbQqH829tfCvqG
-	Dibwe92ntnrK9BS1yy/IQqlLsOPNMHNJnZv9c=
-Received: by 10.204.20.79 with SMTP id e15mr1015891bkb.147.1302103916976;
-	Wed, 06 Apr 2011 08:31:56 -0700 (PDT)
-Received: from [192.168.2.2] (p5499C736.dip.t-dialin.net [84.153.199.54])
-	by mx.google.com with ESMTPS id z18sm435092bkf.8.2011.04.06.08.31.54
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Wed, 06 Apr 2011 08:31:56 -0700 (PDT)
-From: Alexander Kurtz <kurtz.alex@googlemail.com>
-To: Nicolas de =?ISO-8859-1?Q?Peslo=FCan?= <nicolas.2p.debian@gmail.com>, 
-	Colin Watson <cjwatson@ubuntu.com>
-In-Reply-To: <4D9B8959.4090504@gmail.com>
-References: <1302008107.14852.20.camel@alexander>
-	<4D9B6A7D.4090306@gmail.com>	<1302031960.30533.7.camel@localhost>
-	<4D9B7692.2020309@gmail.com> <20110405205306.GJ9163@riva.ucam.org>
-	<4D9B8959.4090504@gmail.com>
-Content-Type: multipart/signed; micalg="pgp-sha1";
-	protocol="application/pgp-signature";
-	boundary="=-iSjsiBnd6G1hQw5MQu/4"
-Date: Wed, 06 Apr 2011 17:31:53 +0200
-Message-ID: <1302103913.4698.4.camel@localhost>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.30.3 
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 209.85.161.41
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH] add proper variable quoting to grub-mkconfig_lib
- (Debian bug #612417)
+	(envelope-from <aravind_s_873@yahoo.com>) id 1Q7VLK-0001cP-Jq
+	for grub-devel@gnu.org; Wed, 06 Apr 2011 12:12:32 -0400
+Received: from nm3.bullet.mail.ne1.yahoo.com ([98.138.90.66]:46879)
+	by eggs.gnu.org with smtp (Exim 4.71)
+	(envelope-from <aravind_s_873@yahoo.com>) id 1Q7VLK-0001cD-D7
+	for grub-devel@gnu.org; Wed, 06 Apr 2011 12:12:30 -0400
+Received: from [98.138.90.51] by nm3.bullet.mail.ne1.yahoo.com with NNFMP;
+	06 Apr 2011 16:12:28 -0000
+Received: from [98.138.89.166] by tm4.bullet.mail.ne1.yahoo.com with NNFMP;
+	06 Apr 2011 16:12:28 -0000
+Received: from [127.0.0.1] by omp1022.mail.ne1.yahoo.com with NNFMP;
+	06 Apr 2011 16:12:28 -0000
+X-Yahoo-Newman-Property: ymail-3
+X-Yahoo-Newman-Id: 881815.97009.bm@omp1022.mail.ne1.yahoo.com
+Received: (qmail 14294 invoked by uid 60001); 6 Apr 2011 16:12:28 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s1024;
+	t=1302106348; bh=KOrBAk2zNFnf4v77UAFcg5UjCQrWWhy90uLGLZe1jSo=;
+	h=Message-ID:X-YMail-OSG:Received:X-Mailer:Date:From:Subject:To:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	b=j7gB+q9+Lo35J61O3uSEhDXN0cmKBLdOrqK4h5qQkOdRG3HUu7k29sFh5HBEfWGfB+SBQ6rhp0AGsGitOfIjkO7gsa2NDOjpMOVmI+wvSWkiOhoCjqGHhIL7/9Dy7OaukirX3udcjLyoiB69Xjf0OdTznzInVGC40Cl4lxKmIcU=
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.com;
+	h=Message-ID:X-YMail-OSG:Received:X-Mailer:Date:From:Subject:To:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	b=6qXVkxPfS0zK7POkMRYCxBfo+b9Nbsb2oI+1aT0YHGwRO6JCgqHTx8/SsVfDc15doZQ6ycPZ/Mtw3AqPnh0H91R66HbHkyuHv8fcKyYN6hOlOQxQdWqEef71XX4CNFnBSj6hrK07kQz2SAstQSUnBKMhAP7LUUP+fJ3tvXp5SXA=;
+Message-ID: <775884.3554.qm@web120005.mail.ne1.yahoo.com>
+X-YMail-OSG: qTpRbA4VM1lt4pQ8jLzZB7ROCVRoV1fCgf_mu09t5l_o14v
+	7PYLW6GDT2.3Klh2lx8H4mZEeLZI6NFBWy7D2MS8vZs46X8yxPO6huG65D9Y
+	wEGn3Ovic7v3SIz3wagLE2wFwuH8uS_C1vrzhluyyn62x6WS1IugY9nVlM0q
+	1f360LQ_cKi1v4zASm2HDXY9XNxf4puRQJAkRemB8fLFt_.28Koz9OCMwdND
+	ZOqM3rJ__q9mKtw43rwtjdnpgCZVi78CseEmW5fs20pTdQ88dLq7gJcNWTQv
+	wINW8VJw_AHNcFc9zkRyEoJNS6wACUDNbv20Kx3xdO5CaVNP1QgywsT.EBsH
+	bt0wWH8AGVSrySwToxHxPuDC5mKLeZKNzFfdRiDQb53tP5QXrKT6IYA--
+Received: from [128.107.239.233] by web120005.mail.ne1.yahoo.com via HTTP;
+	Wed, 06 Apr 2011 09:12:28 PDT
+X-Mailer: YahooMailRC/559 YahooMailWebService/0.8.109.295617
+Date: Wed, 6 Apr 2011 09:12:28 -0700 (PDT)
+From: Aravind Srinivasan <aravind_s_873@yahoo.com>
+To: grub-devel@gnu.org
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 98.138.90.66
+Subject: Re: Grub2 EFI: Image loading from USB takes too long
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -65,55 +60,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 06 Apr 2011 15:32:00 -0000
+X-List-Received-Date: Wed, 06 Apr 2011 16:12:33 -0000
 
-
---=-iSjsiBnd6G1hQw5MQu/4
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-Am Dienstag, den 05.04.2011, 23:27 +0200 schrieb Nicolas de Peslo=C3=BCan:
-> Le 05/04/2011 22:53, Colin Watson a =C3=A9crit :
->=20
-> > On Unix-like systems, though, and particularly when it comes to shell,
-> > this often involves knowing about historical behaviour as well as
-> > current behaviour.
->=20
-> Thanks Colin, for clarifying this!!
->=20
-> Very appreciated.
-
-Now that we've all learned something new again (at least I have ;-) ),
-let's go back to the main topic:
-
-What do you think of the patch itself?
-
-Best regards
-
-Alexander Kurtz
-
---=-iSjsiBnd6G1hQw5MQu/4
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-
-iQIcBAABAgAGBQJNnIdpAAoJECmUnEL6df6R8I8P/3WL3ZDyW1C5BpRv+a0kU79r
-Euqv4y41i0AhPlOKqZiqWhrv6KHST5GXKZNLi+Klik+XXL5ckjmXL9cpjDAvdz2R
-A1Oisj7+ta3GoyLuXV8tA8nvXEXStdclWKfc41Ie6P8m9WHssfN8CGr2ya/M++Yy
-2GlOMayyNbOyws0T6X3l66OlppytW+Xuhc3Tf1JW/CnmfT4p2m8aHnRzMNPQmyHt
-KDF4rWVLZRPpsg2copUevbk47vQZEQVfrcxKXnVuAU+cvkLe5oCKUj/Ta20EvqMS
-SNIoAgbprfgjeyqVB9MAqx0zEAWiRX3+CySsjin7g+djq2XV+coJXbrp+JXTXyVb
-pXrIZCkclpFxk6hIAmuMNmSTnYVMrHp8rJuOKSph6GiKkLU3lGmRAV3lM5LhzBjJ
-55HWD+d+UIRiD5hrOcDhA1NzwtTV7B5q4VkILZdCBE+Tgd89YQ0rdBJIHvEfvbse
-NR3XGlz76OrX6/I7uDFdiha20XRWMQLjeawFYh81JQFzxyCPrMcn4EcAcZRiZGd8
-1XYU1zvc6GXyJrPHgsd4CAnIxQasvH7Hs1YFaqB58FUFVQZFCyeJFd8LBv8sX9KV
-5hthq7acvGRzmNZ2UE87rN76hVukZ3g9OrLJuv4arfxn+r1K1F0+NR3DX/wL8UNH
-qveQPmh1HTWeB+niKgr4
-=fNdU
------END PGP SIGNATURE-----
-
---=-iSjsiBnd6G1hQw5MQu/4--
-
+=0A=0ADint see any further response on this. So can I assume the block-io p=
+atch =0Aprovided will become part of some official release ? If so, which o=
+ne ? Do I =0Aneed to log a bug for this ?=0A=0AThanks,=0AAravind=0A=0A-----=
+ Original Message ----=0AFrom: Aravind Srinivasan <aravind_s_873@yahoo.com>=
+=0ATo: The development of GNU GRUB <grub-devel@gnu.org>=0ASent: Tue, April =
+5, 2011 9:36:52 AM=0ASubject: Re: Grub2 EFI: Image loading from USB takes t=
+oo long=0A=0A=0A=0ATried the block IO patch. It is much better than the cur=
+rent default performance =0A=0Aof 1.99. For the same initrd image (160M), l=
+oading from USB took approx 20 secs. =0A=0AI also tried changing the value =
+of GRUB_DISK_CACHE_BITS from 6 to 8, and load =0Atime improved to approx 12=
+ secs.=0AJust to note, on Legacy Grub, this gets loaded almost in 3 secs.=
+=0A=0AThanks,=0AAravind=0A=0A=0A----- Original Message ----=0AFrom: Vladimi=
+r '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com>=0ATo: The developme=
+nt of GNU GRUB <grub-devel@gnu.org>=0ASent: Tue, April 5, 2011 12:36:35 AM=
+=0ASubject: Re: Grub2 EFI: Image loading from USB takes too long=0A=0AOn 05=
+.04.2011 08:32, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:=0A> On 05=
+.04.2011 07:33, Aravind Srinivasan wrote:=0A>> include/grub/disk.h=0A>> <sn=
+ip>=0A>> /* The size of a disk cache in sector units.  */=0A>> #define GRUB=
+_DISK_CACHE_SIZE   8=0A>> #define GRUB_DISK_CACHE_BITS   3=0A>> <snip>=0A>>=
+ =0A>> I tried changing this value to 8192 - and the time it took to load t=
+he same=0A>> image came down to 10 secs !=0A>> /* The size of a disk cache =
+in sector units.  */=0A>> #define GRUB_DISK_CACHE_SIZE   8192=0A>> #define =
+GRUB_DISK_CACHE_BITS   13=0A>> =0A>> I am not sure of the reason for settin=
+g the cache size to a low value and any=0A>> possible issues in increasing =
+this size. Appreciate any input on this.=0A> This value is a misnomer. It's=
+ not a cache size but a cache unit size. As =0A>immediate effect it has tha=
+t if one reads a single 512B, sector one reads an =0A>entire block of 4K. U=
+nder normal conditions values of around 32K-128K =0A>(6-8/64-256) would be =
+optimal. It seems that some EFI implementations do a =0A>"buffering" only t=
+o discard the buffered data. Some of the reports suggest that =0A=0A>this b=
+raindamage is limited to disk io and doesn't happen with Block IO. Values =
+=0A=0A>you propose would result in 4M reads even when one needs just few se=
+ctors and so =0A>=0A>is suboptimal under normal conditions.=0A> I'll prepar=
+e few patches to investigate.=0A> After 1.99 the GRUB_DISK_CACHE_BITS will =
+be increased to 6-8 range since, it's =0A=0A>optimal and my AF support requ=
+ires sector size to be smaller than cache unit =0A>size.=0A> =0AAttached a =
+patch based on my AF patch which change to block IO.=0A=0A-- Regards=0AVlad=
+imir '=CF=86-coder/phcoder' Serbinenko=0A=0AInsert mode
 
