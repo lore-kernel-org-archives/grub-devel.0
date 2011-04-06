@@ -1,43 +1,59 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Q7YRw-00056a-BT
-	for mharc-grub-devel@gnu.org; Wed, 06 Apr 2011 15:31:32 -0400
-Received: from [140.186.70.92] (port=54787 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Q7YRu-00056R-1d
-	for grub-devel@gnu.org; Wed, 06 Apr 2011 15:31:31 -0400
+	id 1Q7Yd0-0004eB-JU
+	for mharc-grub-devel@gnu.org; Wed, 06 Apr 2011 15:42:58 -0400
+Received: from [140.186.70.92] (port=59330 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Q7Ycy-0004cI-VN
+	for grub-devel@gnu.org; Wed, 06 Apr 2011 15:42:57 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1Q7YRs-0001Mb-JG
-	for grub-devel@gnu.org; Wed, 06 Apr 2011 15:31:29 -0400
-Received: from smarthost01.mail.zen.net.uk ([212.23.3.140]:53225)
+	(envelope-from <nicolas.2p.debian@gmail.com>) id 1Q7Ycx-0004ly-As
+	for grub-devel@gnu.org; Wed, 06 Apr 2011 15:42:56 -0400
+Received: from mail-ww0-f49.google.com ([74.125.82.49]:46904)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1Q7YRs-0001Lx-Ev
-	for grub-devel@gnu.org; Wed, 06 Apr 2011 15:31:28 -0400
-Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost01.mail.zen.net.uk with esmtps
-	(TLS-1.0:RSA_AES_256_CBC_SHA1:32) (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>) id 1Q7YRq-0002I3-If
-	for grub-devel@gnu.org; Wed, 06 Apr 2011 19:31:26 +0000
-Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 4.72)
-	(envelope-from <cjwatson@ubuntu.com>) id 1Q7YRo-0003If-Al
-	for grub-devel@gnu.org; Wed, 06 Apr 2011 20:31:24 +0100
-Date: Wed, 6 Apr 2011 20:31:22 +0100
-From: Colin Watson <cjwatson@ubuntu.com>
-To: grub-devel@gnu.org
-Message-ID: <20110406193122.GL9163@riva.ucam.org>
-References: <1302008107.14852.20.camel@alexander> <4D9B6A7D.4090306@gmail.com>
-	<1302031960.30533.7.camel@localhost> <4D9B7692.2020309@gmail.com>
-	<20110405205306.GJ9163@riva.ucam.org> <4D9B8959.4090504@gmail.com>
-	<1302103913.4698.4.camel@localhost> <4D9CAD80.3070107@gmail.com>
+	(envelope-from <nicolas.2p.debian@gmail.com>) id 1Q7Ycx-0004lZ-6i
+	for grub-devel@gnu.org; Wed, 06 Apr 2011 15:42:55 -0400
+Received: by wwb39 with SMTP id 39so1895592wwb.30
+	for <grub-devel@gnu.org>; Wed, 06 Apr 2011 12:42:54 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:message-id:date:from:user-agent:mime-version:to
+	:cc:subject:references:in-reply-to:content-type
+	:content-transfer-encoding;
+	bh=GJYPa5tLNTugRhOfLOqAXY1RO5lnKXmSn9hmrgSjJ5o=;
+	b=bHimK7cY8SiheY8+nIvewmam0SjqtRooesBeqCHEKJO+CiWz5IXF/h/fMGC7oh69RD
+	Vn9HayoJe7aNy31mUs1gxtpxh4uldagLmZKKpJHteAlORE9j2bx4G46A+pZC7CWJw15I
+	IVPoeuGkdxF+fm1UVtAyQx9ea1mkZkSFS2IMo=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:cc:subject
+	:references:in-reply-to:content-type:content-transfer-encoding;
+	b=Il2/Cww+Q3QQbHCg444dMqpGU459wPYWWYit+565lxW9cZBc4L+Yi0ucuIZc00rkzB
+	dRI3An+7+zPxJDDvEynKPvm97fgHM53vkzWX8056iZMJ8RXndxp5160mfVKw/vjRRZdr
+	TnuRTfxpLlCm4qMgKfrARGKuu2zAzI6MhxEq8=
+Received: by 10.227.0.140 with SMTP id 12mr9810wbb.122.1302118973213;
+	Wed, 06 Apr 2011 12:42:53 -0700 (PDT)
+Received: from [192.168.0.101] (eab95-4-88-175-177-37.fbx.proxad.net
+	[88.175.177.37])
+	by mx.google.com with ESMTPS id p5sm585024wbg.11.2011.04.06.12.42.51
+	(version=SSLv3 cipher=OTHER); Wed, 06 Apr 2011 12:42:52 -0700 (PDT)
+Message-ID: <4D9CC23B.2020405@gmail.com>
+Date: Wed, 06 Apr 2011 21:42:51 +0200
+From: =?ISO-8859-1?Q?Nicolas_de_Peslo=FCan?=
+ <nicolas.2p.debian@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
+	rv:1.9.1.16) Gecko/20110303 Icedove/3.0.11
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
+To: The development of GNU GRUB <grub-devel@gnu.org>
+References: <1302008107.14852.20.camel@alexander>
+	<4D9B6A7D.4090306@gmail.com>	<1302031960.30533.7.camel@localhost>
+	<4D9B7692.2020309@gmail.com>	<20110405205306.GJ9163@riva.ucam.org>
+	<4D9B8959.4090504@gmail.com>	<1302103913.4698.4.camel@localhost>
+	<4D9CAD80.3070107@gmail.com> <20110406193122.GL9163@riva.ucam.org>
+In-Reply-To: <20110406193122.GL9163@riva.ucam.org>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <4D9CAD80.3070107@gmail.com>
-User-Agent: Mutt/1.5.20 (2009-06-14)
-X-Originating-Smarthost01-IP: [82.69.40.219]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-X-Received-From: 212.23.3.140
-Subject: Re: [PATCH] add proper variable quoting to grub-mkconfig_lib
- (Debian bug #612417)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+X-Received-From: 74.125.82.49
+Cc: Colin Watson <cjwatson@ubuntu.com>
+Subject: Re: [PATCH] add proper variable quoting to grub-mkconfig_lib (Debian
+ bug #612417)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,14 +66,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 06 Apr 2011 19:31:31 -0000
+X-List-Received-Date: Wed, 06 Apr 2011 19:42:58 -0000
 
-On Wed, Apr 06, 2011 at 08:14:24PM +0200, Nicolas de Pesloüan wrote:
-> a="`echo "$b"`"
->          ^ Is this quote closing the first one or opening a nested quote.
+Le 06/04/2011 21:31, Colin Watson a écrit :
+> On Wed, Apr 06, 2011 at 08:14:24PM +0200, Nicolas de Pesloüan wrote:
+>> a="`echo "$b"`"
+>>           ^ Is this quote closing the first one or opening a nested quote.
+>
+> It nests.
+>
 
-It nests.
+Ok, thanks. I failed to find a clear answer in the man.
 
--- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+So the whole patch is good for me.
+
+	Nicolas.
 
