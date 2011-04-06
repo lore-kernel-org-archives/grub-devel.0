@@ -1,57 +1,58 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Q7UPN-0000MH-L3
-	for mharc-grub-devel@gnu.org; Wed, 06 Apr 2011 11:12:37 -0400
-Received: from [140.186.70.92] (port=54927 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Q7UPL-0000L9-5S
-	for grub-devel@gnu.org; Wed, 06 Apr 2011 11:12:36 -0400
+	id 1Q7UiB-0006Tl-8g
+	for mharc-grub-devel@gnu.org; Wed, 06 Apr 2011 11:32:03 -0400
+Received: from [140.186.70.92] (port=53725 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Q7Ui7-0006Pl-G5
+	for grub-devel@gnu.org; Wed, 06 Apr 2011 11:32:00 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Q7UPJ-0000a0-RQ
-	for grub-devel@gnu.org; Wed, 06 Apr 2011 11:12:34 -0400
-Received: from mail-ww0-f49.google.com ([74.125.82.49]:34458)
+	(envelope-from <kurtz.alex@googlemail.com>) id 1Q7Ui6-00081J-6j
+	for grub-devel@gnu.org; Wed, 06 Apr 2011 11:31:59 -0400
+Received: from mail-fx0-f41.google.com ([209.85.161.41]:45860)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Q7UPJ-0000Zo-MP
-	for grub-devel@gnu.org; Wed, 06 Apr 2011 11:12:33 -0400
-Received: by wwb39 with SMTP id 39so1610741wwb.30
-	for <grub-devel@gnu.org>; Wed, 06 Apr 2011 08:12:32 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:message-id:date:from:user-agent:mime-version:to
-	:cc:subject:references:in-reply-to:x-enigmail-version:content-type;
-	bh=9+7VwY3qsomDTocYHnpE+BoGZBT7WjLMQjFss1dDKVo=;
-	b=TtV+60WeDS2Kf7/gTLeyys0eLLFv5WQYrKoAyUn07CD9w6jXlP5/N2T1wmybJLtg+m
-	E1FG5XvWxQu5F+6OeGRqlYAafTvfIburLws1qtMoZh15AaW4C3u1wuKN56gcS7Eg6SmA
-	FBIJIc0WQaSm/jMJSRT+AjUCW7ef3nPbFjMt0=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:cc:subject
-	:references:in-reply-to:x-enigmail-version:content-type;
-	b=Y+ICxo5aXaWs49Ew61jJe9nSgLh2lbLU9g0jB4ufwIh8QD6NAUMnzTl0uy/Z6ZcsDX
-	gzc6icx4wxuxcw+RfmdP7RKWA5P3nX9DfWAm39PA5eANFNMm6jWH6xGcO6Vtw8RNjQNP
-	mlZ4J13wZaDAiMdBIro+yzBPGGIGJLaZHK3Es=
-Received: by 10.227.57.83 with SMTP id b19mr1194641wbh.15.1302102752805;
-	Wed, 06 Apr 2011 08:12:32 -0700 (PDT)
-Received: from debian.x201.phnet (public-docking-hg-3-170.ethz.ch
-	[129.132.246.170])
-	by mx.google.com with ESMTPS id w25sm434502wbd.22.2011.04.06.08.12.31
+	(envelope-from <kurtz.alex@googlemail.com>) id 1Q7Ui6-00080i-1c
+	for grub-devel@gnu.org; Wed, 06 Apr 2011 11:31:58 -0400
+Received: by fxm18 with SMTP id 18so1347785fxm.0
+	for <grub-devel@gnu.org>; Wed, 06 Apr 2011 08:31:57 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=googlemail.com; s=gamma;
+	h=domainkey-signature:subject:from:to:cc:in-reply-to:references
+	:content-type:date:message-id:mime-version:x-mailer;
+	bh=fYfxdBHjq7Jy5uNwJdllrHutbFmlmLzs0PlUGyd0mKg=;
+	b=qmTSFos9DwBn+fLmUde4p1oFM9j1wdx3NHP6eXVYeOjokfylihpASZ0jEFFBDzpjHC
+	B7fau+FEHUWrfIufZSkJU+nuGcWml0CuV/g8x1QOEFcJEXLVbtdPdB072DC3023NZa1u
+	+65w0Wv3w1GfRrqwH/GN9N8rMt7HvOuq1Zt1M=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=googlemail.com; s=gamma;
+	h=subject:from:to:cc:in-reply-to:references:content-type:date
+	:message-id:mime-version:x-mailer;
+	b=efUkJXA2JZ5ldPfNugQ7weo9OEhqBbClZsB9kG7arTtiNXjR8U3e7vVOdcrlrNeq3v
+	w9nUsRrmKYvfS+AoEsFcXRGtKBpIPyi5RDv8RXpuCJ3f3ybTmddDNJIbQqH829tfCvqG
+	Dibwe92ntnrK9BS1yy/IQqlLsOPNMHNJnZv9c=
+Received: by 10.204.20.79 with SMTP id e15mr1015891bkb.147.1302103916976;
+	Wed, 06 Apr 2011 08:31:56 -0700 (PDT)
+Received: from [192.168.2.2] (p5499C736.dip.t-dialin.net [84.153.199.54])
+	by mx.google.com with ESMTPS id z18sm435092bkf.8.2011.04.06.08.31.54
 	(version=TLSv1/SSLv3 cipher=OTHER);
-	Wed, 06 Apr 2011 08:12:31 -0700 (PDT)
-Message-ID: <4D9C82D9.8040305@gmail.com>
-Date: Wed, 06 Apr 2011 17:12:25 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.2.15) Gecko/20110402 Iceowl/1.0b2 Icedove/3.1.9
-MIME-Version: 1.0
-To: Naresh Bhat <nareshgbhat@gmail.com>
-References: <BANLkTiko0UDYzzxk0Og7Nja1CNgJ9iRQkg@mail.gmail.com>	<4D9C211E.3090002@gmail.com>	<BANLkTim_fjGLFEutgPX1cgnefaWDi5mQog@mail.gmail.com>	<4D9C5921.2080408@gmail.com>
-	<BANLkTimCtxO-8kU-ODxDo4hqX6=o+eYcxA@mail.gmail.com>
-In-Reply-To: <BANLkTimCtxO-8kU-ODxDo4hqX6=o+eYcxA@mail.gmail.com>
-X-Enigmail-Version: 1.1.2
-Content-Type: multipart/signed; micalg=pgp-sha512;
+	Wed, 06 Apr 2011 08:31:56 -0700 (PDT)
+From: Alexander Kurtz <kurtz.alex@googlemail.com>
+To: Nicolas de =?ISO-8859-1?Q?Peslo=FCan?= <nicolas.2p.debian@gmail.com>, 
+	Colin Watson <cjwatson@ubuntu.com>
+In-Reply-To: <4D9B8959.4090504@gmail.com>
+References: <1302008107.14852.20.camel@alexander>
+	<4D9B6A7D.4090306@gmail.com>	<1302031960.30533.7.camel@localhost>
+	<4D9B7692.2020309@gmail.com> <20110405205306.GJ9163@riva.ucam.org>
+	<4D9B8959.4090504@gmail.com>
+Content-Type: multipart/signed; micalg="pgp-sha1";
 	protocol="application/pgp-signature";
-	boundary="------------enig94C6CC411C82A4D7199D5148"
+	boundary="=-iSjsiBnd6G1hQw5MQu/4"
+Date: Wed, 06 Apr 2011 17:31:53 +0200
+Message-ID: <1302103913.4698.4.camel@localhost>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.30.3 
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 74.125.82.49
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: With grub.cfg Linux Kernel boot hangs
+X-Received-From: 209.85.161.41
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH] add proper variable quoting to grub-mkconfig_lib
+ (Debian bug #612417)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -64,48 +65,55 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 06 Apr 2011 15:12:36 -0000
+X-List-Received-Date: Wed, 06 Apr 2011 15:32:00 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig94C6CC411C82A4D7199D5148
-Content-Type: text/plain; charset=UTF-8
+
+--=-iSjsiBnd6G1hQw5MQu/4
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
+Am Dienstag, den 05.04.2011, 23:27 +0200 schrieb Nicolas de Peslo=C3=BCan:
+> Le 05/04/2011 22:53, Colin Watson a =C3=A9crit :
+>=20
+> > On Unix-like systems, though, and particularly when it comes to shell,
+> > this often involves knowing about historical behaviour as well as
+> > current behaviour.
+>=20
+> Thanks Colin, for clarifying this!!
+>=20
+> Very appreciated.
 
-> Now, My problem is that When I create a menu entry for the above
-> manual commands I can see the following message on the screen and
-> system will hangs...The menu entry I have created as below
->
-Is it latest bzr?
-Can you try with debug=3Drelocator and compare the outputs?
-> Now my questions are
-> 1. Is there any size limitations for Kernel Image which is loaded from
-> EFI shell ?
-> 2. Is there any size limitations for ramdisk Image which is loaded
-> from EFI shell ?
->
-GRUB is limited only by memory map and allocations already done by other
-subsystems. Linux itself might have further limits.
+Now that we've all learned something new again (at least I have ;-) ),
+let's go back to the main topic:
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+What do you think of the patch itself?
 
+Best regards
 
+Alexander Kurtz
 
---------------enig94C6CC411C82A4D7199D5148
+--=-iSjsiBnd6G1hQw5MQu/4
 Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+Content-Description: This is a digitally signed message part
 
 -----BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.11 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+Version: GnuPG v1.4.10 (GNU/Linux)
 
-iF4EAREKAAYFAk2cgtkACgkQNak7dOguQgmkagEAjxTndemdYzq/12PtbMfbNXDj
-UiVtd171B06sOSm2vMEA/3Fs7RygKOkv2Q3hIlRI1wGrU9oN7/xifhBnONhadtQI
-=E8BH
+iQIcBAABAgAGBQJNnIdpAAoJECmUnEL6df6R8I8P/3WL3ZDyW1C5BpRv+a0kU79r
+Euqv4y41i0AhPlOKqZiqWhrv6KHST5GXKZNLi+Klik+XXL5ckjmXL9cpjDAvdz2R
+A1Oisj7+ta3GoyLuXV8tA8nvXEXStdclWKfc41Ie6P8m9WHssfN8CGr2ya/M++Yy
+2GlOMayyNbOyws0T6X3l66OlppytW+Xuhc3Tf1JW/CnmfT4p2m8aHnRzMNPQmyHt
+KDF4rWVLZRPpsg2copUevbk47vQZEQVfrcxKXnVuAU+cvkLe5oCKUj/Ta20EvqMS
+SNIoAgbprfgjeyqVB9MAqx0zEAWiRX3+CySsjin7g+djq2XV+coJXbrp+JXTXyVb
+pXrIZCkclpFxk6hIAmuMNmSTnYVMrHp8rJuOKSph6GiKkLU3lGmRAV3lM5LhzBjJ
+55HWD+d+UIRiD5hrOcDhA1NzwtTV7B5q4VkILZdCBE+Tgd89YQ0rdBJIHvEfvbse
+NR3XGlz76OrX6/I7uDFdiha20XRWMQLjeawFYh81JQFzxyCPrMcn4EcAcZRiZGd8
+1XYU1zvc6GXyJrPHgsd4CAnIxQasvH7Hs1YFaqB58FUFVQZFCyeJFd8LBv8sX9KV
+5hthq7acvGRzmNZ2UE87rN76hVukZ3g9OrLJuv4arfxn+r1K1F0+NR3DX/wL8UNH
+qveQPmh1HTWeB+niKgr4
+=fNdU
 -----END PGP SIGNATURE-----
 
---------------enig94C6CC411C82A4D7199D5148--
+--=-iSjsiBnd6G1hQw5MQu/4--
+
 
