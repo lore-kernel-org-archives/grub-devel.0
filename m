@@ -1,53 +1,55 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Q7n9K-0001ef-72
-	for mharc-grub-devel@gnu.org; Thu, 07 Apr 2011 07:13:18 -0400
-Received: from [140.186.70.92] (port=41082 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Q7n9H-0001cM-GB
-	for grub-devel@gnu.org; Thu, 07 Apr 2011 07:13:16 -0400
+	id 1Q7nu9-0005Vh-Oj
+	for mharc-grub-devel@gnu.org; Thu, 07 Apr 2011 08:01:41 -0400
+Received: from [140.186.70.92] (port=53012 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Q7nu4-0005Sx-U1
+	for grub-devel@gnu.org; Thu, 07 Apr 2011 08:01:38 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <nareshgbhat@gmail.com>) id 1Q7n9G-0003NA-3v
-	for grub-devel@gnu.org; Thu, 07 Apr 2011 07:13:15 -0400
-Received: from mail-gy0-f169.google.com ([209.85.160.169]:61734)
+	(envelope-from <phcoder@gmail.com>) id 1Q7nu3-0005Oj-Ea
+	for grub-devel@gnu.org; Thu, 07 Apr 2011 08:01:36 -0400
+Received: from mail-fx0-f41.google.com ([209.85.161.41]:64079)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <nareshgbhat@gmail.com>) id 1Q7n9F-0003N6-Sv
-	for grub-devel@gnu.org; Thu, 07 Apr 2011 07:13:14 -0400
-Received: by gyd8 with SMTP id 8so1144371gyd.0
-	for <grub-devel@gnu.org>; Thu, 07 Apr 2011 04:13:13 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1Q7nu3-0005NU-3T
+	for grub-devel@gnu.org; Thu, 07 Apr 2011 08:01:35 -0400
+Received: by fxm18 with SMTP id 18so1997523fxm.0
+	for <grub-devel@gnu.org>; Thu, 07 Apr 2011 05:01:34 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:in-reply-to:references:date
-	:message-id:subject:from:to:cc:content-type
-	:content-transfer-encoding;
-	bh=0TsvdV7Puu0S6X5lYlgPgD/OnOFIBn0FL5JIFnbm38w=;
-	b=PrEvS4fgLCRa8SIDnO/T1GQENhH1m8EDVt0c6SU/pHgiachwJiacEOFKpbXs4moNuD
-	IgQhvoSHFRwjUHz+Jpnt4fpxUen9lDFsME4Uvfn55O7egn1wlWAEzLBIvfGdhzWnIsHr
-	HpI8z7ZgEKZ2yHyMM0tQ/MmMGXb2B2Ogzn7BI=
+	h=domainkey-signature:message-id:date:from:user-agent:mime-version:to
+	:cc:subject:references:in-reply-to:x-enigmail-version:content-type;
+	bh=4OHZBi50tuTiKAAQDTVRkPaXtjaSjXk9d8iLuPYsWT4=;
+	b=rSe3Y6CmMjJzTlQI/57J0rG12SmBYN4EaIq8SJSM86+/gQDVj1HL52IPkDtHIlxtPF
+	NLTux/wCvIDm8pG9AMx76EQum9sFsvsqiRJ16peG/RL4+bIYS4ERvXbbcGpnFfewF2sd
+	W6RJG6q78k8gkUEqcl34CqLzKpcfgHx9XuDLA=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:cc:content-type:content-transfer-encoding;
-	b=UM66yoHsOvehpl/+MFanyg68BktdxtYq9yYPR2Ig0wzf1efYlR1vSEqnjsA11YwrX7
-	6SvdZPKteJn0J4844676aSCKr+YP3d1vi//gCh91ME7aBpNsU+oZcbCc9FVHFDxeJ2Cn
-	iu2zL+nz/fFs8SS3RMsu03ATnVhzGbA6/4qtQ=
-MIME-Version: 1.0
-Received: by 10.150.255.2 with SMTP id c2mr645260ybi.409.1302174793339; Thu,
-	07 Apr 2011 04:13:13 -0700 (PDT)
-Received: by 10.151.38.14 with HTTP; Thu, 7 Apr 2011 04:13:13 -0700 (PDT)
-In-Reply-To: <4D9C82D9.8040305@gmail.com>
-References: <BANLkTiko0UDYzzxk0Og7Nja1CNgJ9iRQkg@mail.gmail.com>
-	<4D9C211E.3090002@gmail.com>
-	<BANLkTim_fjGLFEutgPX1cgnefaWDi5mQog@mail.gmail.com>
-	<4D9C5921.2080408@gmail.com>
-	<BANLkTimCtxO-8kU-ODxDo4hqX6=o+eYcxA@mail.gmail.com>
-	<4D9C82D9.8040305@gmail.com>
-Date: Thu, 7 Apr 2011 16:43:13 +0530
-Message-ID: <BANLkTik0Q2A0FWLhe6JDzA__NnzmQbYTrA@mail.gmail.com>
-From: Naresh Bhat <nareshgbhat@gmail.com>
-To: =?ISO-8859-7?Q?Vladimir_=27=F6=2Dcoder=2Fphcoder=27_Serbinenko?=
+	h=message-id:date:from:user-agent:mime-version:to:cc:subject
+	:references:in-reply-to:x-enigmail-version:content-type;
+	b=e/lC7V3G5WIiccZiDpC9XN1oK9JRbhd9yy7yBRETjVIA4zZiARemJEhL3HZfI5zhcT
+	H1vH6wHM3OWVgZLT/W0BIrLsC3zjCZkncA1lLFPGvaw6UalXJKgEc+G1dj9to43uUHmS
+	k1QOpqoKdfiD7mZXaVTQRqCewczDvuS1mm6FA=
+Received: by 10.223.13.75 with SMTP id b11mr318025faa.49.1302177693875;
+	Thu, 07 Apr 2011 05:01:33 -0700 (PDT)
+Received: from debian.x201.phnet (gprs33.swisscom-mobile.ch [193.247.250.33])
+	by mx.google.com with ESMTPS id c21sm463259fac.46.2011.04.07.05.01.32
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Thu, 07 Apr 2011 05:01:32 -0700 (PDT)
+Message-ID: <4D9DA78B.5020502@gmail.com>
+Date: Thu, 07 Apr 2011 14:01:15 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
-Content-Type: text/plain; charset=ISO-8859-7
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
+	rv:1.9.2.15) Gecko/20110402 Iceowl/1.0b2 Icedove/3.1.9
+MIME-Version: 1.0
+To: Naresh Bhat <nareshgbhat@gmail.com>
+References: <BANLkTiko0UDYzzxk0Og7Nja1CNgJ9iRQkg@mail.gmail.com>	<4D9C211E.3090002@gmail.com>	<BANLkTim_fjGLFEutgPX1cgnefaWDi5mQog@mail.gmail.com>	<4D9C5921.2080408@gmail.com>	<BANLkTimCtxO-8kU-ODxDo4hqX6=o+eYcxA@mail.gmail.com>	<4D9C82D9.8040305@gmail.com>
+	<BANLkTik0Q2A0FWLhe6JDzA__NnzmQbYTrA@mail.gmail.com>
+In-Reply-To: <BANLkTik0Q2A0FWLhe6JDzA__NnzmQbYTrA@mail.gmail.com>
+X-Enigmail-Version: 1.1.2
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enigF47558E32CF23AE31104574D"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 209.85.160.169
-Cc: The development of GNU GRUB <grub-devel@gnu.org>, nareshgbhat@gmail.com
+X-Received-From: 209.85.161.41
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
 Subject: Re: With grub.cfg Linux Kernel boot hangs
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -61,68 +63,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 07 Apr 2011 11:13:16 -0000
+X-List-Received-Date: Thu, 07 Apr 2011 12:01:40 -0000
 
-Hi Vladimir,
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enigF47558E32CF23AE31104574D
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-1. I have downloaded GRUB from ftp://alpha.gnu.org/gnu/grub/
-2. No luck with debug=3Drelocator option. Same thing is repeated.
-
-When a kernel can boot with the following manual commands
-
-grub> set debug=3Dvideo
-grub> insmod efi_gop
-grub> linux (hd2,gpt2)/bzImage-2.6.32.28
-grub> boot
-
-Same set of commands if I put inside the grub.cfg file and try to
-boot..the output is blank screen and hangs the machine!!!!
-
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-set debug=3Dvideo
-insmod efi_gop
-
-menuentry "Linux Kernel-2.6.32.28 (Single Image)" {
-      linux (hd2,gpt2)/bzImage-2.6.32
-}
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-
-There must be something wrong with my grub.cfg file ???
-
-
-Thanks
--Naresh Bhat
-
-
-2011/4/6 Vladimir '=F6-coder/phcoder' Serbinenko <phcoder@gmail.com>:
+On 07.04.2011 13:13, Naresh Bhat wrote:
+> Hi Vladimir,
 >
->> Now, My problem is that When I create a menu entry for the above
->> manual commands I can see the following message on the screen and
->> system will hangs...The menu entry I have created as below
->>
-> Is it latest bzr?
-> Can you try with debug=3Drelocator and compare the outputs?
->> Now my questions are
->> 1. Is there any size limitations for Kernel Image which is loaded from
->> EFI shell ?
->> 2. Is there any size limitations for ramdisk Image which is loaded
->> from EFI shell ?
->>
-> GRUB is limited only by memory map and allocations already done by other
-> subsystems. Linux itself might have further limits.
+> 1. I have downloaded GRUB from ftp://alpha.gnu.org/gnu/grub/
+> 2. No luck with debug=3Drelocator option. Same thing is repeated.
 >
-> --
-> Regards
-> Vladimir '=F6-coder/phcoder' Serbinenko
+Could you try latest bzr? I've fixed a bug since the 1.99~rc1 which
+could result in symptoms like yours.
+
 >
 >
->
-
 
 
 --=20
-"For things to change, we must change"
--Naresh Bhat
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
+
+
+
+--------------enigF47558E32CF23AE31104574D
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.11 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+
+iF4EAREKAAYFAk2dp5UACgkQNak7dOguQgnA/gEAjjWN1Qr+gkW7aivR19g8wqBb
+2zqHGG/Na5DHQ4gqFIMBAKxrHxDrFZJs1hTzetHfPFOI34Zn7QsWlLnS1vRks+rh
+=fA8q
+-----END PGP SIGNATURE-----
+
+--------------enigF47558E32CF23AE31104574D--
 
