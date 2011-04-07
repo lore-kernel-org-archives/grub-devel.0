@@ -1,56 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Q7nu9-0005Vh-Oj
-	for mharc-grub-devel@gnu.org; Thu, 07 Apr 2011 08:01:41 -0400
-Received: from [140.186.70.92] (port=53012 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Q7nu4-0005Sx-U1
-	for grub-devel@gnu.org; Thu, 07 Apr 2011 08:01:38 -0400
+	id 1Q7o28-0003mt-TC
+	for mharc-grub-devel@gnu.org; Thu, 07 Apr 2011 08:09:56 -0400
+Received: from [140.186.70.92] (port=32983 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Q7o26-0003mk-EE
+	for grub-devel@gnu.org; Thu, 07 Apr 2011 08:09:55 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Q7nu3-0005Oj-Ea
-	for grub-devel@gnu.org; Thu, 07 Apr 2011 08:01:36 -0400
-Received: from mail-fx0-f41.google.com ([209.85.161.41]:64079)
+	(envelope-from <goswin-v-b@web.de>) id 1Q7o25-000826-CP
+	for grub-devel@gnu.org; Thu, 07 Apr 2011 08:09:54 -0400
+Received: from fmmailgate02.web.de ([217.72.192.227]:59068)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Q7nu3-0005NU-3T
-	for grub-devel@gnu.org; Thu, 07 Apr 2011 08:01:35 -0400
-Received: by fxm18 with SMTP id 18so1997523fxm.0
-	for <grub-devel@gnu.org>; Thu, 07 Apr 2011 05:01:34 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:message-id:date:from:user-agent:mime-version:to
-	:cc:subject:references:in-reply-to:x-enigmail-version:content-type;
-	bh=4OHZBi50tuTiKAAQDTVRkPaXtjaSjXk9d8iLuPYsWT4=;
-	b=rSe3Y6CmMjJzTlQI/57J0rG12SmBYN4EaIq8SJSM86+/gQDVj1HL52IPkDtHIlxtPF
-	NLTux/wCvIDm8pG9AMx76EQum9sFsvsqiRJ16peG/RL4+bIYS4ERvXbbcGpnFfewF2sd
-	W6RJG6q78k8gkUEqcl34CqLzKpcfgHx9XuDLA=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:cc:subject
-	:references:in-reply-to:x-enigmail-version:content-type;
-	b=e/lC7V3G5WIiccZiDpC9XN1oK9JRbhd9yy7yBRETjVIA4zZiARemJEhL3HZfI5zhcT
-	H1vH6wHM3OWVgZLT/W0BIrLsC3zjCZkncA1lLFPGvaw6UalXJKgEc+G1dj9to43uUHmS
-	k1QOpqoKdfiD7mZXaVTQRqCewczDvuS1mm6FA=
-Received: by 10.223.13.75 with SMTP id b11mr318025faa.49.1302177693875;
-	Thu, 07 Apr 2011 05:01:33 -0700 (PDT)
-Received: from debian.x201.phnet (gprs33.swisscom-mobile.ch [193.247.250.33])
-	by mx.google.com with ESMTPS id c21sm463259fac.46.2011.04.07.05.01.32
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Thu, 07 Apr 2011 05:01:32 -0700 (PDT)
-Message-ID: <4D9DA78B.5020502@gmail.com>
-Date: Thu, 07 Apr 2011 14:01:15 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.2.15) Gecko/20110402 Iceowl/1.0b2 Icedove/3.1.9
+	(envelope-from <goswin-v-b@web.de>) id 1Q7o25-00080R-04
+	for grub-devel@gnu.org; Thu, 07 Apr 2011 08:09:53 -0400
+Received: from smtp01.web.de  ( [172.20.0.243])
+	by fmmailgate02.web.de (Postfix) with ESMTP id DD05319BEC21B
+	for <grub-devel@gnu.org>; Thu,  7 Apr 2011 14:09:50 +0200 (CEST)
+Received: from [78.43.204.177] (helo=frosties.localnet)
+	by smtp01.web.de with asmtp (TLSv1:AES256-SHA:256) (WEB.DE 4.110 #2)
+	id 1Q7o22-0000Qr-00
+	for grub-devel@gnu.org; Thu, 07 Apr 2011 14:09:50 +0200
+Received: from mrvn by frosties.localnet with local (Exim 4.72)
+	(envelope-from <goswin-v-b@web.de>) id 1Q7o22-00063r-CD
+	for grub-devel@gnu.org; Thu, 07 Apr 2011 14:09:50 +0200
+From: Goswin von Brederlow <goswin-v-b@web.de>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Date: Thu, 07 Apr 2011 14:09:50 +0200
+Message-ID: <87r59efek1.fsf@frosties.localnet>
+User-Agent: Gnus/5.110009 (No Gnus v0.9) XEmacs/21.4.22 (linux, no MULE)
 MIME-Version: 1.0
-To: Naresh Bhat <nareshgbhat@gmail.com>
-References: <BANLkTiko0UDYzzxk0Og7Nja1CNgJ9iRQkg@mail.gmail.com>	<4D9C211E.3090002@gmail.com>	<BANLkTim_fjGLFEutgPX1cgnefaWDi5mQog@mail.gmail.com>	<4D9C5921.2080408@gmail.com>	<BANLkTimCtxO-8kU-ODxDo4hqX6=o+eYcxA@mail.gmail.com>	<4D9C82D9.8040305@gmail.com>
-	<BANLkTik0Q2A0FWLhe6JDzA__NnzmQbYTrA@mail.gmail.com>
-In-Reply-To: <BANLkTik0Q2A0FWLhe6JDzA__NnzmQbYTrA@mail.gmail.com>
-X-Enigmail-Version: 1.1.2
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enigF47558E32CF23AE31104574D"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 209.85.161.41
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: With grub.cfg Linux Kernel boot hangs
+Content-Type: text/plain; charset=us-ascii
+Sender: goswin-v-b@web.de
+X-Sender: goswin-v-b@web.de
+X-Provags-ID: V01U2FsdGVkX1+eQmZqp2517qISwo+6ZonP58xPMw7XU3kTRdyW
+	ekCJ+oB2U6MMriD0v4UQeOS45CgIAJSxEG1871AXFb413lFxqY MpdC7zQCk=
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4-2.6
+X-Received-From: 217.72.192.227
+Subject: Would a cleanup+extending of docs/multiboot.h be acceptable?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -63,45 +47,69 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 07 Apr 2011 12:01:40 -0000
+X-List-Received-Date: Thu, 07 Apr 2011 12:09:55 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigF47558E32CF23AE31104574D
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Hi,
 
-On 07.04.2011 13:13, Naresh Bhat wrote:
-> Hi Vladimir,
->
-> 1. I have downloaded GRUB from ftp://alpha.gnu.org/gnu/grub/
-> 2. No luck with debug=3Drelocator option. Same thing is repeated.
->
-Could you try latest bzr? I've fixed a bug since the 1.99~rc1 which
-could result in symptoms like yours.
+I've been working on a 32bit->64bit trampoline based on the example
+kernel that just switches to 64bit mode and executes a real kernel
+passed as module. As real kernel I want to use grubs example kernel as
+well to just verify the multiboot infos passed through the trampoline
+are intact.
 
->
->
+And there I hit a problem. The docs/multiboot.h does not use the types
+set out in the multiboot specs:
+
+typedef struct multiboot_header
+{
+  unsigned long magic;
+  unsigned long flags;
+  unsigned long checksum;
+...
+
+All of those should be u32. But long is 32bit on 32bit cpus and 64bit on
+64bit cpus.
+
+Since I want to reuse the multiboot specs for 64bit as much as possible
+I would like to change the code like this:
+
+typedef unsigned int   u32;
+
+typedef struct multiboot_header
+{
+  u32 magic;
+  u32 flags;
+  u32 checksum;
+...
+
+I would also like to expand the multiboot.h file to cover the full specs
+and #define all the bits and masks and not just those used in the
+example. Basically join the stage2/mb_header.h and stage2/mb_info.h (and
+replace 'unsigned *' types with 'u*'). That way the multiboot.h would be
+better reusable for people implementing their own multiboot compliant
+bootloader or kernel.
+
+Would a change like that be acceptable? If so I could provide patches
+for further review. Otherwise I won't bother and just make my own
+multiboot.h file.
 
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+Also would you be interested in the 32->64bit trampoline and 64bit
+example kernel for inclusion in grub?
 
+The trampoline is based on the example kernel with a few lines added to
+boot.S and kernel.c to jump to 64bit mode and call the 64bit entry
+point. The 64bit kernel needs some changes to kernel.c (varargs for
+printf), which I think can be made to work for 32bit and 64bit, and a
+boot64.S similar to boot.S but rewritten for 64bit.
 
+What I propose would be to have boot.S, boot64.S and kernel.c with some
+#ifdef lines to switch between 32bit kernel, 32bit->64bit trampoline and
+64bit kernel mode.
 
---------------enigF47558E32CF23AE31104574D
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+MfG
+        Goswin
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.11 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iF4EAREKAAYFAk2dp5UACgkQNak7dOguQgnA/gEAjjWN1Qr+gkW7aivR19g8wqBb
-2zqHGG/Na5DHQ4gqFIMBAKxrHxDrFZJs1hTzetHfPFOI34Zn7QsWlLnS1vRks+rh
-=fA8q
------END PGP SIGNATURE-----
-
---------------enigF47558E32CF23AE31104574D--
+PS: It is still work-in-progress but I can already execute the 64bit
+kernel and everything works but printf (varargs issue I believe).
 
