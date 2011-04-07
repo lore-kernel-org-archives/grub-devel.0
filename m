@@ -1,59 +1,55 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Q7Yd0-0004eB-JU
-	for mharc-grub-devel@gnu.org; Wed, 06 Apr 2011 15:42:58 -0400
-Received: from [140.186.70.92] (port=59330 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Q7Ycy-0004cI-VN
-	for grub-devel@gnu.org; Wed, 06 Apr 2011 15:42:57 -0400
+	id 1Q7d66-0000fg-9B
+	for mharc-grub-devel@gnu.org; Wed, 06 Apr 2011 20:29:18 -0400
+Received: from [140.186.70.92] (port=55037 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Q7d63-0000fF-2e
+	for grub-devel@gnu.org; Wed, 06 Apr 2011 20:29:16 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <nicolas.2p.debian@gmail.com>) id 1Q7Ycx-0004ly-As
-	for grub-devel@gnu.org; Wed, 06 Apr 2011 15:42:56 -0400
-Received: from mail-ww0-f49.google.com ([74.125.82.49]:46904)
+	(envelope-from <phcoder@gmail.com>) id 1Q7d61-0000zq-VH
+	for grub-devel@gnu.org; Wed, 06 Apr 2011 20:29:14 -0400
+Received: from mail-fx0-f41.google.com ([209.85.161.41]:54921)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <nicolas.2p.debian@gmail.com>) id 1Q7Ycx-0004lZ-6i
-	for grub-devel@gnu.org; Wed, 06 Apr 2011 15:42:55 -0400
-Received: by wwb39 with SMTP id 39so1895592wwb.30
-	for <grub-devel@gnu.org>; Wed, 06 Apr 2011 12:42:54 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1Q7d61-0000zJ-NX
+	for grub-devel@gnu.org; Wed, 06 Apr 2011 20:29:13 -0400
+Received: by fxm18 with SMTP id 18so1667246fxm.0
+	for <grub-devel@gnu.org>; Wed, 06 Apr 2011 17:29:12 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:message-id:date:from:user-agent:mime-version:to
-	:cc:subject:references:in-reply-to:content-type
-	:content-transfer-encoding;
-	bh=GJYPa5tLNTugRhOfLOqAXY1RO5lnKXmSn9hmrgSjJ5o=;
-	b=bHimK7cY8SiheY8+nIvewmam0SjqtRooesBeqCHEKJO+CiWz5IXF/h/fMGC7oh69RD
-	Vn9HayoJe7aNy31mUs1gxtpxh4uldagLmZKKpJHteAlORE9j2bx4G46A+pZC7CWJw15I
-	IVPoeuGkdxF+fm1UVtAyQx9ea1mkZkSFS2IMo=
+	:cc:subject:references:in-reply-to:x-enigmail-version:content-type;
+	bh=h+R3Qf/S6Rr7O8LRAv1ecD93GBz6WG8b9tzRCYcOldA=;
+	b=s6dGZkIKQ8EDwO+tABRqaMjqvggyEahJuLWKEb+GFGJghlMH6WXiGxGlJr05bQxtgO
+	wnWnL5MiEQFutzrlHghf4b3NHZFT4LBwHznFSGWSaUlflHOYWmAkGyYw7Tz2zqKnEimO
+	gdeK6xvMF94VtlOZBBjNRq2kwH80j64QOBHlI=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:user-agent:mime-version:to:cc:subject
-	:references:in-reply-to:content-type:content-transfer-encoding;
-	b=Il2/Cww+Q3QQbHCg444dMqpGU459wPYWWYit+565lxW9cZBc4L+Yi0ucuIZc00rkzB
-	dRI3An+7+zPxJDDvEynKPvm97fgHM53vkzWX8056iZMJ8RXndxp5160mfVKw/vjRRZdr
-	TnuRTfxpLlCm4qMgKfrARGKuu2zAzI6MhxEq8=
-Received: by 10.227.0.140 with SMTP id 12mr9810wbb.122.1302118973213;
-	Wed, 06 Apr 2011 12:42:53 -0700 (PDT)
-Received: from [192.168.0.101] (eab95-4-88-175-177-37.fbx.proxad.net
-	[88.175.177.37])
-	by mx.google.com with ESMTPS id p5sm585024wbg.11.2011.04.06.12.42.51
-	(version=SSLv3 cipher=OTHER); Wed, 06 Apr 2011 12:42:52 -0700 (PDT)
-Message-ID: <4D9CC23B.2020405@gmail.com>
-Date: Wed, 06 Apr 2011 21:42:51 +0200
-From: =?ISO-8859-1?Q?Nicolas_de_Peslo=FCan?=
- <nicolas.2p.debian@gmail.com>
+	:references:in-reply-to:x-enigmail-version:content-type;
+	b=eWV9tr9eTxcFNUK76A6UqegEzSV5aKfxMV88gsYGr+wcmFjZkvs4g1/Tn1lAxAJFXZ
+	6MWrhxAmtfsiLCE0geNAOf/5biC6AuAivYcGuBoU8HjkL/W1TQxe/1U3+84iZ8ksLFns
+	sLI6o1svmrZxPplC6uu7v1PxL35C3wm2XZVOQ=
+Received: by 10.223.24.134 with SMTP id v6mr228542fab.146.1302136152538;
+	Wed, 06 Apr 2011 17:29:12 -0700 (PDT)
+Received: from debian.x201.phnet (gprs47.swisscom-mobile.ch [193.247.250.47])
+	by mx.google.com with ESMTPS id k5sm307522faa.39.2011.04.06.17.29.09
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Wed, 06 Apr 2011 17:29:10 -0700 (PDT)
+Message-ID: <4D9D054C.8060501@gmail.com>
+Date: Thu, 07 Apr 2011 02:29:00 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.1.16) Gecko/20110303 Icedove/3.0.11
+	rv:1.9.2.15) Gecko/20110402 Iceowl/1.0b2 Icedove/3.1.9
 MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <1302008107.14852.20.camel@alexander>
-	<4D9B6A7D.4090306@gmail.com>	<1302031960.30533.7.camel@localhost>
-	<4D9B7692.2020309@gmail.com>	<20110405205306.GJ9163@riva.ucam.org>
-	<4D9B8959.4090504@gmail.com>	<1302103913.4698.4.camel@localhost>
-	<4D9CAD80.3070107@gmail.com> <20110406193122.GL9163@riva.ucam.org>
-In-Reply-To: <20110406193122.GL9163@riva.ucam.org>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 8bit
+References: <242020.13556.qm@web63505.mail.re1.yahoo.com>
+In-Reply-To: <242020.13556.qm@web63505.mail.re1.yahoo.com>
+X-Enigmail-Version: 1.1.2
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enigC690853A4AFD068C1092E929"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 74.125.82.49
-Cc: Colin Watson <cjwatson@ubuntu.com>
-Subject: Re: [PATCH] add proper variable quoting to grub-mkconfig_lib (Debian
- bug #612417)
+X-Received-From: 209.85.161.41
+Cc: Gus Zernial <gus_zernial@yahoo.com>
+Subject: Re: Out of Memory Error
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -66,19 +62,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 06 Apr 2011 19:42:58 -0000
+X-List-Received-Date: Thu, 07 Apr 2011 00:29:16 -0000
 
-Le 06/04/2011 21:31, Colin Watson a écrit :
-> On Wed, Apr 06, 2011 at 08:14:24PM +0200, Nicolas de Pesloüan wrote:
->> a="`echo "$b"`"
->>           ^ Is this quote closing the first one or opening a nested quote.
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enigC690853A4AFD068C1092E929
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+On 30.03.2011 15:27, Gus Zernial wrote:
+> I can believe it's a BIOS problem, but ... 120 GB is a "large drive"?
 >
-> It nests.
 >
+Are you able to list your files with
+ls (hdX,1)/
+(iterate X over digits)
 
-Ok, thanks. I failed to find a clear answer in the man.
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
 
-So the whole patch is good for me.
 
-	Nicolas.
+
+--------------enigC690853A4AFD068C1092E929
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.11 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+
+iF4EAREKAAYFAk2dBUwACgkQNak7dOguQgllowD+L993I/ECJbFTLesRGz/buVbv
+onBRMNExaI25QFCpclkA/3uW37DubjC6BM1PpTIbgm+s44c9UxjnF2C0fpCIMw8R
+=BKbq
+-----END PGP SIGNATURE-----
+
+--------------enigC690853A4AFD068C1092E929--
 
