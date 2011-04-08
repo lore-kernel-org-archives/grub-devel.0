@@ -1,42 +1,57 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Q87sr-0000s0-Ui
-	for mharc-grub-devel@gnu.org; Fri, 08 Apr 2011 05:21:41 -0400
-Received: from [140.186.70.92] (port=60082 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Q87sp-0000pZ-NR
-	for grub-devel@gnu.org; Fri, 08 Apr 2011 05:21:41 -0400
+	id 1Q8Bzv-0005ri-1O
+	for mharc-grub-devel@gnu.org; Fri, 08 Apr 2011 09:45:15 -0400
+Received: from [140.186.70.92] (port=60754 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Q8Bzs-0005r0-Ct
+	for grub-devel@gnu.org; Fri, 08 Apr 2011 09:45:13 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <Bernhard.Treutwein@Verwaltung.Uni-Muenchen.DE>)
-	id 1Q87sk-0003So-Os
-	for grub-devel@gnu.org; Fri, 08 Apr 2011 05:21:37 -0400
-Received: from mailto1.verwaltung.uni-muenchen.de ([141.84.149.5]:42326)
+	(envelope-from <phcoder@gmail.com>) id 1Q8Bzr-0006In-G9
+	for grub-devel@gnu.org; Fri, 08 Apr 2011 09:45:12 -0400
+Received: from mail-bw0-f41.google.com ([209.85.214.41]:42747)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <Bernhard.Treutwein@Verwaltung.Uni-Muenchen.DE>)
-	id 1Q87sg-0003QW-EI; Fri, 08 Apr 2011 05:21:30 -0400
-X-IronPort-AV: E=McAfee;i="5400,1158,6309"; a="11044145"
-X-IronPort-AV: E=Sophos;i="4.63,322,1299452400"; d="scan'208";a="11044145"
-Received: from ex2.zuv.uni-muenchen.de ([172.23.2.108])
-	by smtpout1.verwaltung.uni-muenchen.de with ESMTP;
-	08 Apr 2011 11:21:27 +0200
-Content-class: urn:content-classes:message
+	(envelope-from <phcoder@gmail.com>) id 1Q8Bzr-0006IL-67
+	for grub-devel@gnu.org; Fri, 08 Apr 2011 09:45:11 -0400
+Received: by bwz17 with SMTP id 17so3316040bwz.0
+	for <grub-devel@gnu.org>; Fri, 08 Apr 2011 06:45:10 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:message-id:date:from:user-agent:mime-version:to
+	:subject:references:in-reply-to:x-enigmail-version:content-type;
+	bh=aAG8dqwE5L/0VkF+MRVSnDT0w7w9bsqru4mLwZIvi2o=;
+	b=ijZxuKXzgk4SDZKybC0S4nYNUXlJTc5PtHlWHTkAOk3lynGEqAycOVP6JZFy7XBwrH
+	l4IFKFRRkTHZAvBR4zOPRUHDf+nzeXWtB5l7Q9gfiIkit8KVdrnvLF8nx+hRQjVoYp4K
+	pQa1f03mJtHjxhLuQ4LgczU3wd2AocoNOkmRY=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	b=Z5HuLwbS+aBUOouDXyXx7/B4lVDzX8q6bKE1Lahl+oipbaUW1PTxT0RpQe7cGhu86o
+	Ob2benmDGBYI70GCwkp1ajRhVZY0Xl55dpSnDg4EPR/sQz+2izurfSY9FlZ+IodprbYm
+	OqORc0VwSXtoIT3K3aBMw4/hygF78CJtixnrg=
+Received: by 10.204.136.210 with SMTP id s18mr1947313bkt.56.1302270309955;
+	Fri, 08 Apr 2011 06:45:09 -0700 (PDT)
+Received: from debian.x201.phnet (gprs21.swisscom-mobile.ch [193.247.250.21])
+	by mx.google.com with ESMTPS id 16sm1657456bkm.18.2011.04.08.06.45.00
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Fri, 08 Apr 2011 06:45:06 -0700 (PDT)
+Message-ID: <4D9F1141.7090504@gmail.com>
+Date: Fri, 08 Apr 2011 15:44:33 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
+	rv:1.9.2.15) Gecko/20110402 Iceowl/1.0b2 Icedove/3.1.9
 MIME-Version: 1.0
-Content-Type: text/plain;
-	charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
-X-MimeOLE: Produced By Microsoft Exchange V6.5
-Date: Fri, 8 Apr 2011 11:21:27 +0200
-Message-ID: <239CEBDEE83EB949A48B6DB812AA19F602DF8A3B@ex2.zuv.uni-muenchen.de>
-In-Reply-To: <239CEBDEE83EB949A48B6DB812AA19F60124B386@ex2.zuv.uni-muenchen.de>
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-Thread-Topic: Full documentation for GRUB2
-Thread-Index: Acv0ZKwxgazm9riQTSWfPUcEw4Y96QBYs43A
-From: "Treutwein Bernhard" <Bernhard.Treutwein@Verwaltung.Uni-Muenchen.DE>
-To: <help-grub@gnu.org>
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 141.84.149.5
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: RE: Full documentation for GRUB2
+To: grub-devel@gnu.org
+References: <1302008107.14852.20.camel@alexander>	<4D9B6A7D.4090306@gmail.com>	<1302031960.30533.7.camel@localhost>	<4D9B7692.2020309@gmail.com>
+	<20110405205306.GJ9163@riva.ucam.org>	<4D9B8959.4090504@gmail.com>
+	<1302103913.4698.4.camel@localhost>
+In-Reply-To: <1302103913.4698.4.camel@localhost>
+X-Enigmail-Version: 1.1.2
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enigE4134D1EC7F37637281520AE"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+X-Received-From: 209.85.214.41
+Subject: Re: [PATCH] add proper variable quoting to grub-mkconfig_lib (Debian
+ bug #612417)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,84 +64,63 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 08 Apr 2011 09:21:41 -0000
+X-List-Received-Date: Fri, 08 Apr 2011 13:45:13 -0000
 
-in the meantime I stumbled over FranklinPiat=B4s orphaned=20
-wiki pages, which help a bit in understanding Grub's modules.
-see: http://grub.enbug.org/FranklinPiat/GrubManual
-especially the pages on grub.cfg & modules, i.e.:
-http://grub.enbug.org/FranklinPiat/grub.cfg.manpage
-http://grub.enbug.org/FranklinPiat/grub_modules.manpage
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enigE4134D1EC7F37637281520AE
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Moreover I experimented a little bit and found out that
-Grub2 apparently loads the required filesystem drivers
-on demand after detecting the type of the filesystem.
+On 06.04.2011 17:31, Alexander Kurtz wrote:
+> Am Dienstag, den 05.04.2011, 23:27 +0200 schrieb Nicolas de Peslo=C3=BC=
+an:
+>> Le 05/04/2011 22:53, Colin Watson a =C3=A9crit :
+>>
+>>> On Unix-like systems, though, and particularly when it comes to shell=
+,
+>>> this often involves knowing about historical behaviour as well as
+>>> current behaviour.
+>> Thanks Colin, for clarifying this!!
+>>
+>> Very appreciated.
+> Now that we've all learned something new again (at least I have ;-) ),
+> let's go back to the main topic:
+>
+> What do you think of the patch itself?
+The (big) patch is mostly fine except:
+-Please don't add brances where not needed
+-Please don't add quoting to constants like x since x or "x" are
+strictly identical.
+> Best regards
+>
+> Alexander Kurtz
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
 
-At least using lsmod right away after loading core.img
-the ntfs module isn't loaded, but after tabbing into
-the filesystem with (e.g.)=20
-    insmod (<TAB>
-    insmod (hd0,<TAB>
-    insmod (hd0,1)/<TAB>
-    insmod (hd0,1)/boot
-Grub2 has loaded the ntfs module and some other (helper)
-modules.
 
-regards
---
-  Bernhard
-=20
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
 
-> -----Original Message-----
-> From: Treutwein Bernhard=20
-> Sent: Wednesday, April 06, 2011 4:13 PM
-> To: 'The development of GNU GRUB'
-> Subject: RE: Full documentation for GRUB2
->=20
->=20
-> Hi Robert,
->=20
-> although I have different requirements, these are similar enough=20
-> to yours that I might give you tips ...
->=20
-> In your case I would try to use tincore (http://tinycorelinux.com/).
-> You should install the ntfs and grub2 extensions (see:
-> http://distro.ibiblio.org/tinycorelinux/3.x/tcz/index.html
-> and browse to grub2.tgz and ntfs3g.tgz=20
->=20
-> I tried it quickly booting my recovery USB stick with an
-> installed Grub Legacy, which chainloads into tinycore's=20
-> Grub2 (which is installed in the same directory as my
-> Grub Legacy) and it recognizes the ntfs filesystems
-> on the hard disk (the USB stick is recognized as (hd0)
-> and the SATA hard disk is (hd1) with three ntfs partitions
-> in which I can tab into the filesystem ...
->=20
-> You should be able to loopback into the CD images ...
->=20
-> BTW: The tinycore setup of Grub 2 does not support the
-> atomagic configuration of grub.cfg in favour of directly
-> editing grub.cfg (I really prefer this way).
->=20
-> regards
-> --
->   Bernhard=20
->=20
-> > -----Original Message-----
-> > From: Robert Wolf [mailto:r.wolf.conf@gmail.com]=20
-> > Sent: Friday, April 01, 2011 12:43 PM
-> > To: grub-devel@gnu.org; help-grub@gnu.org
-> > Subject: Re: Full documentation for GRUB2
-> >=20
-> >=20
-> >=20
-> > Hallo,
-> >=20
-> > the reason for my request of the complete grub2 documentation=20
-> > did come when I=20
-> > wanted to boot ubuntu livecd and knoppix livedvd from NTFS=20
-> > partition of windows=20
-> > vista.
-> >=20
->=20
+
+
+--------------enigE4134D1EC7F37637281520AE
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.11 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+
+iF4EAREKAAYFAk2fEUcACgkQNak7dOguQglcMAEAlmHYnCHjbn+Vo5Q3rB3MskR3
+jGmippp1Yf0tCkS816kA/1CJk45HxlxQEzjYekvIn50UtFaBIfHUdfQMwoDoq1X0
+=1KEy
+-----END PGP SIGNATURE-----
+
+--------------enigE4134D1EC7F37637281520AE--
 
