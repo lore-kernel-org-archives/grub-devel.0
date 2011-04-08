@@ -1,57 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Q8Bzv-0005ri-1O
-	for mharc-grub-devel@gnu.org; Fri, 08 Apr 2011 09:45:15 -0400
-Received: from [140.186.70.92] (port=60754 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Q8Bzs-0005r0-Ct
-	for grub-devel@gnu.org; Fri, 08 Apr 2011 09:45:13 -0400
+	id 1Q8CuT-0003LA-GP
+	for mharc-grub-devel@gnu.org; Fri, 08 Apr 2011 10:43:41 -0400
+Received: from [140.186.70.92] (port=44354 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Q8CuQ-0003JE-M9
+	for grub-devel@gnu.org; Fri, 08 Apr 2011 10:43:39 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Q8Bzr-0006In-G9
-	for grub-devel@gnu.org; Fri, 08 Apr 2011 09:45:12 -0400
-Received: from mail-bw0-f41.google.com ([209.85.214.41]:42747)
+	(envelope-from <goswin-v-b@web.de>) id 1Q8CuM-0001q0-3c
+	for grub-devel@gnu.org; Fri, 08 Apr 2011 10:43:38 -0400
+Received: from fmmailgate01.web.de ([217.72.192.221]:53633)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Q8Bzr-0006IL-67
-	for grub-devel@gnu.org; Fri, 08 Apr 2011 09:45:11 -0400
-Received: by bwz17 with SMTP id 17so3316040bwz.0
-	for <grub-devel@gnu.org>; Fri, 08 Apr 2011 06:45:10 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:message-id:date:from:user-agent:mime-version:to
-	:subject:references:in-reply-to:x-enigmail-version:content-type;
-	bh=aAG8dqwE5L/0VkF+MRVSnDT0w7w9bsqru4mLwZIvi2o=;
-	b=ijZxuKXzgk4SDZKybC0S4nYNUXlJTc5PtHlWHTkAOk3lynGEqAycOVP6JZFy7XBwrH
-	l4IFKFRRkTHZAvBR4zOPRUHDf+nzeXWtB5l7Q9gfiIkit8KVdrnvLF8nx+hRQjVoYp4K
-	pQa1f03mJtHjxhLuQ4LgczU3wd2AocoNOkmRY=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=Z5HuLwbS+aBUOouDXyXx7/B4lVDzX8q6bKE1Lahl+oipbaUW1PTxT0RpQe7cGhu86o
-	Ob2benmDGBYI70GCwkp1ajRhVZY0Xl55dpSnDg4EPR/sQz+2izurfSY9FlZ+IodprbYm
-	OqORc0VwSXtoIT3K3aBMw4/hygF78CJtixnrg=
-Received: by 10.204.136.210 with SMTP id s18mr1947313bkt.56.1302270309955;
-	Fri, 08 Apr 2011 06:45:09 -0700 (PDT)
-Received: from debian.x201.phnet (gprs21.swisscom-mobile.ch [193.247.250.21])
-	by mx.google.com with ESMTPS id 16sm1657456bkm.18.2011.04.08.06.45.00
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Fri, 08 Apr 2011 06:45:06 -0700 (PDT)
-Message-ID: <4D9F1141.7090504@gmail.com>
-Date: Fri, 08 Apr 2011 15:44:33 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.2.15) Gecko/20110402 Iceowl/1.0b2 Icedove/3.1.9
+	(envelope-from <goswin-v-b@web.de>) id 1Q8CuL-0001p0-PP
+	for grub-devel@gnu.org; Fri, 08 Apr 2011 10:43:34 -0400
+Received: from smtp04.web.de  ( [172.20.0.225])
+	by fmmailgate01.web.de (Postfix) with ESMTP id 830CF18C07BEA;
+	Fri,  8 Apr 2011 16:43:26 +0200 (CEST)
+Received: from [78.43.204.177] (helo=frosties.localnet)
+	by smtp04.web.de with asmtp (TLSv1:AES256-SHA:256) (WEB.DE 4.110 #2)
+	id 1Q8CuE-0004xz-00; Fri, 08 Apr 2011 16:43:26 +0200
+Received: from mrvn by frosties.localnet with local (Exim 4.72)
+	(envelope-from <goswin-v-b@web.de>)
+	id 1Q8CuB-0006On-0N; Fri, 08 Apr 2011 16:43:23 +0200
+From: Goswin von Brederlow <goswin-v-b@web.de>
+To: "Vladimir coder\/phcoder' Serbinenko" <phcoder@gmail.com>
+In-Reply-To: <4D9DF982.3010505@gmail.com> (Vladimir Serbinenko's message of
+	"Thu, 07 Apr 2011 19:50:58 +0200")
+References: <87r59efek1.fsf@frosties.localnet> <4D9DB463.20903@gmail.com>
+	<87y63mnmja.fsf@frosties.localnet> <4D9DD0CD.5040904@gmail.com>
+	<87y63motm0.fsf@frosties.localnet> <4D9DF982.3010505@gmail.com>
+User-Agent: Gnus/5.110009 (No Gnus v0.9) XEmacs/21.4.22 (linux, no MULE)
+Date: Fri, 08 Apr 2011 16:43:22 +0200
+Message-ID: <87mxk0ls6t.fsf@frosties.localnet>
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-References: <1302008107.14852.20.camel@alexander>	<4D9B6A7D.4090306@gmail.com>	<1302031960.30533.7.camel@localhost>	<4D9B7692.2020309@gmail.com>
-	<20110405205306.GJ9163@riva.ucam.org>	<4D9B8959.4090504@gmail.com>
-	<1302103913.4698.4.camel@localhost>
-In-Reply-To: <1302103913.4698.4.camel@localhost>
-X-Enigmail-Version: 1.1.2
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enigE4134D1EC7F37637281520AE"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 209.85.214.41
-Subject: Re: [PATCH] add proper variable quoting to grub-mkconfig_lib (Debian
- bug #612417)
+Content-Type: text/plain; charset=iso-8859-1
+Sender: goswin-v-b@web.de
+X-Sender: goswin-v-b@web.de
+X-Provags-ID: V01U2FsdGVkX1/s4vNyHmc4R+sHE0p6o/cuJQF4MzHMgzVMbFO2
+	KTyQ3EAECDUOH21xwUHViLeQ6Zer2U+8dfxtI2gFdEtVWPv0gB lGuG2UY68=
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4-2.6
+X-Received-From: 217.72.192.221
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: Would a cleanup+extending of docs/multiboot.h be acceptable?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -64,63 +53,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 08 Apr 2011 13:45:13 -0000
+X-List-Received-Date: Fri, 08 Apr 2011 14:43:39 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigE4134D1EC7F37637281520AE
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+"Vladimir '=CF=86-coder/phcoder' Serbinenko" <phcoder@gmail.com> writes:
 
-On 06.04.2011 17:31, Alexander Kurtz wrote:
-> Am Dienstag, den 05.04.2011, 23:27 +0200 schrieb Nicolas de Peslo=C3=BC=
-an:
->> Le 05/04/2011 22:53, Colin Watson a =C3=A9crit :
->>
->>> On Unix-like systems, though, and particularly when it comes to shell=
-,
->>> this often involves knowing about historical behaviour as well as
->>> current behaviour.
->> Thanks Colin, for clarifying this!!
->>
->> Very appreciated.
-> Now that we've all learned something new again (at least I have ;-) ),
-> let's go back to the main topic:
->
-> What do you think of the patch itself?
-The (big) patch is mostly fine except:
--Please don't add brances where not needed
--Please don't add quoting to constants like x since x or "x" are
-strictly identical.
-> Best regards
->
-> Alexander Kurtz
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
+> On 07.04.2011 19:32, Goswin von Brederlow wrote:
+>> I see that you have added 32bit MIPS support. No 64bit x86_64 support
+>> though. So my trampoline + 64bit kernel stuff would still be interesti=
+ng
+>> to people.
+> We already have the needed infrastructure to load in 64-bit mode. Have =
+a
+> look at loader/i386/bsd.c. Mostly you just need to use
+> grub_relocator64_boot and not grub_relocator32_boot. The main issue is
+> clear specification of intended behaviour.
 
+I'm adding an implementation of this to kvm, proof of concept kind of
+way. For that I'm assuming the following changes to the specs:
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+// Why is this in steps of 4?
+#define MULTIBOOT_ARCHITECTURE_X86_64  8
+#define MULTIBOOT_ARCHITECTURE_MIPS64  12
 
+All structures remain as they are. That means that addresses must be
+below 4GB (maybe even 2GB or sign extention screws things up) unless
+they are defined as 64bit (memory mappings use 64bit, entry point only
+32bit). The kernel + modules must be loaded below 4GB (2GB?).
 
+The system state when leaving the bootloader is like in 32bit but
+modified as follows:
 
---------------enigE4134D1EC7F37637281520AE
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+- PAE is enabled
+- Paging is enabled
+- Long mode is enabled
+- Long mode is active
+- CS contains a 64bit code segment
+- the lower 4GB of memory are mapped 1:1 accessible R/W to Ring 0 and in
+  2MB granularity
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.11 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+I'm tempted to add 2 new info tags: multiboot_tag_gpt and
+multiboot_tag_page_tables. The later would contain the number of tables
+and an array of pointers to the pages. But that might be too i386/x86
+specific.
 
-iF4EAREKAAYFAk2fEUcACgkQNak7dOguQglcMAEAlmHYnCHjbn+Vo5Q3rB3MskR3
-jGmippp1Yf0tCkS816kA/1CJk45HxlxQEzjYekvIn50UtFaBIfHUdfQMwoDoq1X0
-=1KEy
------END PGP SIGNATURE-----
+MfG
+        Goswin
 
---------------enigE4134D1EC7F37637281520AE--
 
