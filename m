@@ -1,56 +1,33 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Q8zXg-0000eJ-O9
-	for mharc-grub-devel@gnu.org; Sun, 10 Apr 2011 14:39:24 -0400
-Received: from [140.186.70.92] (port=56609 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Q8zXd-0000Yd-1y
-	for grub-devel@gnu.org; Sun, 10 Apr 2011 14:39:22 -0400
+	id 1Q901H-0002pQ-2r
+	for mharc-grub-devel@gnu.org; Sun, 10 Apr 2011 15:09:59 -0400
+Received: from [140.186.70.92] (port=47029 helo=eggs.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Q901C-0002lu-8J
+	for grub-devel@gnu.org; Sun, 10 Apr 2011 15:09:56 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Q8zXb-0006rB-2o
-	for grub-devel@gnu.org; Sun, 10 Apr 2011 14:39:20 -0400
-Received: from mail-ww0-f49.google.com ([74.125.82.49]:62943)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Q8zXa-0006qp-P9
-	for grub-devel@gnu.org; Sun, 10 Apr 2011 14:39:18 -0400
-Received: by wwb39 with SMTP id 39so5104351wwb.30
-	for <grub-devel@gnu.org>; Sun, 10 Apr 2011 11:39:17 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:message-id:date:from:user-agent:mime-version:to
-	:cc:subject:references:in-reply-to:x-enigmail-version:content-type;
-	bh=ftqr4wFhYc9+08DSXu/NNt9xy4tX44K5Deb93muEO1I=;
-	b=IC4wdjENZNL7/H8eDkzOqpf0FGvmtaBhWacdcnNDXwuKPGN1iu0FogdrhcQWi/0Cgw
-	pYd6zHb4vtszdC07Zq5HZkqB+2xsFia4nOHDoRA26XrDDtWopXMLpI4btdm77jygVtez
-	mS2CdjLVP/McbvoDY45ZhpVO0eSiUVmtqnWZc=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:cc:subject
-	:references:in-reply-to:x-enigmail-version:content-type;
-	b=qkUHcj7tikhxYLOm2JcZqRGAXrB8jIsYSvbgCQnMXe3XTQNjii+dvTd0u0h5KjjmgZ
-	WSPvhqxH/vdxSGjkYbbhPwgbSQv43cgf0+nYSFy0n/UW2Zv8ssR5tOLRNqohbz7b8Ma/
-	vWH1495k9F+UAsB/QNLRX2SlUUCIxnVF3yIDM=
-Received: by 10.216.58.200 with SMTP id q50mr518010wec.83.1302460756863;
-	Sun, 10 Apr 2011 11:39:16 -0700 (PDT)
-Received: from debian.x201.phnet (200-57.62-81.cust.bluewin.ch [81.62.57.200])
-	by mx.google.com with ESMTPS id
-	r80sm2292783wei.15.2011.04.10.11.39.12
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Sun, 10 Apr 2011 11:39:14 -0700 (PDT)
-Message-ID: <4DA1F948.4020506@gmail.com>
-Date: Sun, 10 Apr 2011 20:39:04 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.2.15) Gecko/20110402 Iceowl/1.0b2 Icedove/3.1.9
+	(envelope-from <code@e7p.de>) id 1Q9019-0007cT-TT
+	for grub-devel@gnu.org; Sun, 10 Apr 2011 15:09:54 -0400
+Received: from rodiac-telecom-14.de ([213.131.249.231]:32837
+	helo=rodiac10.rodiac-telecom-14.de)
+	by eggs.gnu.org with esmtp (Exim 4.71) (envelope-from <code@e7p.de>)
+	id 1Q9019-0007Wy-9G
+	for grub-devel@gnu.org; Sun, 10 Apr 2011 15:09:51 -0400
+Received: from [192.168.2.138] (p5082BFAC.dip.t-dialin.net [80.130.191.172])
+	(authenticated bits=0)
+	by rodiac10.rodiac-telecom-14.de (8.14.0/8.13.8) with ESMTP id
+	p3AJ9mhx016676
+	for <grub-devel@gnu.org>; Sun, 10 Apr 2011 21:09:49 +0200
+Message-ID: <4DA2006E.1060209@e7p.de>
+Date: Sun, 10 Apr 2011 21:09:34 +0200
+From: Endres Puschner <code@e7p.de>
+User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
+	rv:1.9.2.14) Gecko/20110223 Thunderbird/3.1.8
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <AANLkTik2U7FRO=+Wy9R9PFakOdeNG7Xftoor=gxXPGPe@mail.gmail.com>
-In-Reply-To: <AANLkTik2U7FRO=+Wy9R9PFakOdeNG7Xftoor=gxXPGPe@mail.gmail.com>
-X-Enigmail-Version: 1.1.2
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig182F470F883926A4AC014AE9"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 74.125.82.49
-Cc: Fam Zheng <famcool@gmail.com>
-Subject: Re: [PATCH] MINIX file system version 3 support
+To: grub-devel@gnu.org
+Content-Type: multipart/mixed; boundary="------------070408070702050706020109"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-Received-From: 213.131.249.231
+Subject: Horizontal boot menu
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -63,455 +40,640 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 10 Apr 2011 18:39:22 -0000
-
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig182F470F883926A4AC014AE9
-Content-Type: multipart/mixed;
- boundary="------------040703060209030500080100"
+X-List-Received-Date: Sun, 10 Apr 2011 19:09:56 -0000
 
 This is a multi-part message in MIME format.
---------------040703060209030500080100
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+--------------070408070702050706020109
+Content-Type: text/plain; charset=ISO-8859-15; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On 28.07.2010 05:25, Fam Zheng wrote:
-> Hi,
->
-> To support MINIX file system version 3, this patch adds a new module
-> named 'minix3'. It reuses most of the code in minix.mod, and handles
-> the latest MINIX file system version 3.
->
-I've cleaned it up. Could you test it and point me as to where I can get
-an minix3 image for my own tests?
-> The requested assignment information has also been sent to
-> assign@gnu.org <mailto:assign@gnu.org>.
->
-> --=20
-> Best Regards!
-> Fam Zheng
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
+Hi, grub-developers,
+
+I implemented a complete horizontal extension to the boot menu and some 
+other little features and fixes for extending the gfxmenu boot menu.
+
+I would just describe my added theme parameters for the boot_menu control:
+
+   - item_width: Optionally specifying a width for each item in 
+horizontal lists, but could also be implemented to work with vertical lists.
+   - item_icon_padding: Padding between icon and box or between icon and 
+other item if there is no item_box.
+   - horizontal: boolean, defining this boot_list as horizontal.
+   - item_pixmap_style: like selected_item_pixmap_style but for non 
+selected entries.
+   - item_pixmap_icon_only: boolean, selected and unselected pixmaps are 
+only shown around the icons and not around the whole item.
+
+The scrollbars must be manually turned around to be in horizontal mode, 
+I have uploaded a demo theme as an example:
+
+http://data.e7p.de/grub-horizontal-theme.png
+http://data.e7p.de/grub-horizontal-theme.zip
+
+I fixed a bug in the icon-section. The first group in any menuentry was 
+skipped while looking for icons before, so only icons for the second 
+class would be searched.
+
+The normal menu is also modified as I wanted to allow to use right/left 
+keys while navigating through the menu while it is horizontal. At 
+menu_init, a new environment variable (orientation) can be set by the 
+used menu module to horizontal for obvious reasons.
+
+Best regards,
+    Endres
 
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
-
-
---------------040703060209030500080100
-Content-Type: text/x-diff;
- name="minix3.diff"
-Content-Transfer-Encoding: quoted-printable
+--------------070408070702050706020109
+Content-Type: text/x-patch;
+ name="grub_horizontal1.diff"
+Content-Transfer-Encoding: 7bit
 Content-Disposition: attachment;
- filename="minix3.diff"
+ filename="grub_horizontal1.diff"
 
-=3D=3D=3D modified file 'grub-core/Makefile.core.def'
---- grub-core/Makefile.core.def	2011-03-26 11:59:02 +0000
-+++ grub-core/Makefile.core.def	2011-04-10 15:36:48 +0000
-@@ -959,6 +959,11 @@
- };
-=20
- module =3D {
-+  name =3D minix3;
-+  common =3D fs/minix3.c;
-+};
-+
-+module =3D {
-   name =3D nilfs2;
-   common =3D fs/nilfs2.c;
- };
-
-=3D=3D=3D modified file 'grub-core/fs/minix.c'
---- grub-core/fs/minix.c	2010-10-16 20:16:52 +0000
-+++ grub-core/fs/minix.c	2011-04-10 16:35:06 +0000
-@@ -25,14 +25,17 @@
- #include <grub/dl.h>
- #include <grub/types.h>
-=20
--#ifdef MODE_MINIX2
-+#ifdef MODE_MINIX3
-+#define GRUB_MINIX_MAGIC	0x4D5A
-+#elif defined(MODE_MINIX2)
- #define GRUB_MINIX_MAGIC	0x2468
- #define GRUB_MINIX_MAGIC_30	0x2478
- #else
- #define GRUB_MINIX_MAGIC	0x137F
- #define GRUB_MINIX_MAGIC_30	0x138F
- #endif
--#define GRUB_MINIX_BSIZE	1024U
-+
-+#define GRUB_MINIX_INODE_DIR_BLOCKS	7
- #define GRUB_MINIX_LOG2_BSIZE	1
- #define GRUB_MINIX_ROOT_INODE	1
- #define GRUB_MINIX_MAX_SYMLNK_CNT	8
-@@ -41,7 +44,7 @@
- #define GRUB_MINIX_IFDIR	0040000U
- #define GRUB_MINIX_IFLNK	0120000U
-=20
--#ifdef MODE_MINIX2
-+#if defined(MODE_MINIX2) || defined(MODE_MINIX3)
- typedef grub_uint32_t grub_minix_uintn_t;
- #define grub_minix_le_to_cpu_n grub_le_to_cpu32
- #else
-@@ -50,6 +53,13 @@
- #endif
-=20
- #define GRUB_MINIX_INODE_BLKSZ(data) sizeof (grub_minix_uintn_t)
-+#ifdef MODE_MINIX3
-+typedef grub_uint32_t grub_minix_ino_t;
-+#define grub_minix_le_to_cpu_ino grub_le_to_cpu32
-+#else
-+typedef grub_uint16_t grub_minix_ino_t;
-+#define grub_minix_le_to_cpu_ino grub_le_to_cpu16
-+#endif
-=20
- #define GRUB_MINIX_INODE_SIZE(data) (grub_minix_le_to_cpu_n (data->inode=
-=2Esize))
- #define GRUB_MINIX_INODE_MODE(data) (grub_le_to_cpu16 (data->inode.mode)=
-)
-@@ -62,9 +72,28 @@
-=20
- #define GRUB_MINIX_LOG2_ZONESZ	(GRUB_MINIX_LOG2_BSIZE				\
- 				 + grub_le_to_cpu16 (sblock->log2_zone_size))
--#define GRUB_MINIX_ZONESZ	(GRUB_MINIX_BSIZE 				\
-+#define GRUB_MINIX_ZONESZ	(data->block_size 				\
- 				 << grub_le_to_cpu16 (sblock->log2_zone_size))
-=20
-+#ifdef MODE_MINIX3
-+struct grub_minix_sblock
-+{
-+  grub_uint32_t inode_cnt;
-+  grub_uint16_t zone_cnt;
-+  grub_uint16_t inode_bmap_size;
-+  grub_uint16_t zone_bmap_size;
-+  grub_uint16_t first_data_zone;
-+  grub_uint16_t log2_zone_size;
-+  grub_uint16_t pad;
-+  grub_uint32_t max_file_size;
-+  grub_uint32_t zones;
-+  grub_uint16_t magic;
-+ =20
-+  grub_uint16_t pad2;
-+  grub_uint16_t block_size;
-+  grub_uint8_t disk_version;=20
-+};
-+#else
- struct grub_minix_sblock
+=== modified file 'grub-core/gfxmenu/gui_list.c'
+--- grub-core/gfxmenu/gui_list.c	2010-10-16 20:16:52 +0000
++++ grub-core/gfxmenu/gui_list.c	2011-04-10 18:20:42 +0000
+@@ -23,6 +23,7 @@
+ #include <grub/gui_string_util.h>
+ #include <grub/gfxmenu_view.h>
+ #include <grub/gfxwidgets.h>
++#include <grub/env.h>
+ 
+ struct grub_gui_list_impl
  {
-   grub_uint16_t inode_cnt;
-@@ -76,8 +105,28 @@
-   grub_uint32_t max_file_size;
-   grub_uint16_t magic;
- };
--
--#ifndef MODE_MINIX2
-+#endif
+@@ -35,9 +36,11 @@
+ 
+   int icon_width;
+   int icon_height;
++  int item_width;
+   int item_height;
+   int item_padding;
+   int item_icon_space;
++  int item_icon_padding;
+   int item_spacing;
+   grub_font_t item_font;
+   grub_font_t selected_item_font;
+@@ -53,14 +56,19 @@
+   grub_gfxmenu_box_t scrollbar_thumb;
+   int scrollbar_width;
+ 
++  int horizontal;
 +
-+#if defined(MODE_MINIX3)
-+
-+struct grub_minix_inode
-+{
-+  grub_uint16_t mode;
-+  grub_uint16_t nlinks;
-+  grub_uint16_t uid;
-+  grub_uint8_t gid;
-+  grub_uint8_t pad;
-+  grub_uint32_t size;
-+  grub_uint32_t atime;
-+  grub_uint32_t mtime;
-+  grub_uint32_t ctime;
-+  grub_uint32_t dir_zones[7];
-+  grub_uint32_t indir_zone;
-+  grub_uint32_t double_indir_zone;
-+  grub_uint32_t unused;
-+};
-+
-+#elif defined(MODE_MINIX2)
- struct grub_minix_inode
+   int first_shown_index;
+ 
+   int need_to_recreate_boxes;
+   char *theme_dir;
+   char *menu_box_pattern;
+   char *selected_item_box_pattern;
++  char *item_box_pattern;
+   grub_gfxmenu_box_t menu_box;
+   grub_gfxmenu_box_t selected_item_box;
++  grub_gfxmenu_box_t item_box;
++  int box_icon_only;
+ 
+   grub_gfxmenu_icon_manager_t icon_manager;
+ 
+@@ -91,15 +99,27 @@
+ get_num_shown_items (list_impl_t self)
  {
-   grub_uint16_t mode;
-@@ -121,6 +170,7 @@
-   int linknest;
-   grub_disk_t disk;
-   int filename_size;
-+  grub_size_t block_size;
- };
-=20
- static grub_dl_t my_mod;
-@@ -141,18 +191,22 @@
-     {
-       grub_minix_uintn_t indirn;
-       grub_disk_read (data->disk,
-+#ifdef MODE_MINIX3
-+                      zone * (data->block_size / GRUB_DISK_SECTOR_SIZE),=
-
-+#else
- 		      zone << GRUB_MINIX_LOG2_ZONESZ,
-+#endif
- 		      sizeof (grub_minix_uintn_t) * num,
- 		      sizeof (grub_minix_uintn_t), (char *) &indirn);
-       return grub_minix_le_to_cpu_n (indirn);
-     }
-=20
-   /* Direct block.  */
--  if (blk < 7)
-+  if (blk < GRUB_MINIX_INODE_DIR_BLOCKS)
-     return GRUB_MINIX_INODE_DIR_ZONES (data, blk);
-=20
-   /* Indirect block.  */
--  blk -=3D 7;
-+  blk -=3D GRUB_MINIX_INODE_DIR_BLOCKS;
-   if (blk < GRUB_MINIX_ZONESZ / GRUB_MINIX_INODE_BLKSZ (data))
-     {
-       indir =3D grub_get_indir (GRUB_MINIX_INODE_INDIR_ZONE (data), blk)=
-;
-@@ -185,25 +239,27 @@
- grub_minix_read_file (struct grub_minix_data *data,
- 		      void NESTED_FUNC_ATTR (*read_hook) (grub_disk_addr_t sector,
- 					 unsigned offset, unsigned length),
--		      int pos, grub_disk_addr_t len, char *buf)
-+		      grub_off_t pos, grub_disk_addr_t len, char *buf)
- {
-   struct grub_minix_sblock *sblock =3D &data->sblock;
--  int i;
--  int blockcnt;
-+  grub_disk_addr_t i;
-+  grub_disk_addr_t blockcnt;
-+  grub_uint64_t posblock;
-+  grub_uint32_t blockoff;
-=20
-   /* Adjust len so it we can't read past the end of the file.  */
-   if (len + pos > GRUB_MINIX_INODE_SIZE (data))
-     len =3D GRUB_MINIX_INODE_SIZE (data) - pos;
-=20
--  blockcnt =3D (len + pos + GRUB_MINIX_BSIZE - 1) / GRUB_MINIX_BSIZE;
-+  blockcnt =3D grub_divmod64 ((len + pos + data->block_size - 1),
-+			    data->block_size, 0);
-+  posblock =3D grub_divmod64 (pos, data->block_size, &blockoff);
-=20
--  for (i =3D pos / GRUB_MINIX_BSIZE; i < blockcnt; i++)
-+  for (i =3D posblock; i < blockcnt; i++)
-     {
--      int blknr;
--      int blockoff =3D pos % GRUB_MINIX_BSIZE;
--      int blockend =3D GRUB_MINIX_BSIZE;
--
--      int skipfirst =3D 0;
-+      grub_disk_addr_t blknr;
-+      grub_uint32_t blockend =3D data->block_size;
-+      grub_off_t skipfirst =3D 0;
-=20
-       blknr =3D grub_minix_get_file_block (data, i);
-       if (grub_errno)
-@@ -212,28 +268,32 @@
-       /* Last block.  */
-       if (i =3D=3D blockcnt - 1)
- 	{
--	  blockend =3D (len + pos) % GRUB_MINIX_BSIZE;
-+	  grub_divmod64 (len + pos, data->block_size, &blockend);
-=20
- 	  if (!blockend)
--	    blockend =3D GRUB_MINIX_BSIZE;
-+	    blockend =3D data->block_size;
- 	}
-=20
-       /* First block.  */
--      if (i =3D=3D (pos / (int) GRUB_MINIX_BSIZE))
-+      if (i =3D=3D posblock)
- 	{
- 	  skipfirst =3D blockoff;
- 	  blockend -=3D skipfirst;
- 	}
-=20
-       data->disk->read_hook =3D read_hook;
--      grub_disk_read (data->disk, blknr << GRUB_MINIX_LOG2_ZONESZ,
-+      grub_disk_read (data->disk,
-+#ifdef MODE_MINIX3
-+		      blknr * (sblock->block_size / GRUB_DISK_SECTOR_SIZE),
-+#else
-+		      blknr << GRUB_MINIX_LOG2_ZONESZ,
-+#endif
- 		      skipfirst, blockend, buf);
--
-       data->disk->read_hook =3D 0;
-       if (grub_errno)
- 	return -1;
-=20
--      buf +=3D GRUB_MINIX_BSIZE - skipfirst;
-+      buf +=3D data->block_size - skipfirst;
-     }
-=20
-   return len;
-@@ -248,16 +308,18 @@
-   struct grub_minix_sblock *sblock =3D &data->sblock;
-=20
-   /* Block in which the inode is stored.  */
--  int block;
-+  grub_disk_addr_t block;
-   data->ino =3D ino;
-=20
-   /* The first inode in minix is inode 1.  */
-   ino--;
--
--  block =3D ((2 + grub_le_to_cpu16 (sblock->inode_bmap_size)
--	    + grub_le_to_cpu16 (sblock->zone_bmap_size))
--	   << GRUB_MINIX_LOG2_BSIZE);
--
-+  block =3D (2 + grub_le_to_cpu16 (sblock->inode_bmap_size)
-+	   + grub_le_to_cpu16 (sblock->zone_bmap_size));
-+#ifndef MODE_MINIX3
-+  block <<=3D GRUB_MINIX_LOG2_BSIZE;
-+#else
-+  block *=3D sblock->block_size / GRUB_DISK_SECTOR_SIZE;
-+#endif
-   block +=3D ino / (GRUB_DISK_SECTOR_SIZE / sizeof (struct grub_minix_in=
-ode));
-   int offs =3D (ino % (GRUB_DISK_SECTOR_SIZE
- 		     / sizeof (struct grub_minix_inode))
-@@ -333,7 +395,7 @@
-=20
-   do
-     {
--      grub_uint16_t ino;
-+      grub_minix_ino_t ino;
-       char filename[data->filename_size + 1];
-=20
-       if (grub_strlen (name) =3D=3D 0)
-@@ -353,7 +415,7 @@
-       if (!grub_strcmp (name, filename))
- 	{
- 	  dirino =3D data->ino;
--	  grub_minix_read_inode (data, grub_le_to_cpu16 (ino));
-+	  grub_minix_read_inode (data, grub_minix_le_to_cpu_ino (ino));
-=20
- 	  /* Follow the symlink.  */
- 	  if ((GRUB_MINIX_INODE_MODE (data)
-@@ -409,20 +471,35 @@
-     goto fail;
-=20
-   if (grub_le_to_cpu16 (data->sblock.magic) =3D=3D GRUB_MINIX_MAGIC)
-+    {
-+#if !defined(MODE_MINIX3)
-     data->filename_size =3D 14;
-+#else
-+    data->filename_size =3D 60;
-+#endif
-+    }
-+#if !defined(MODE_MINIX3)
-   else if (grub_le_to_cpu16 (data->sblock.magic) =3D=3D GRUB_MINIX_MAGIC=
-_30)
-     data->filename_size =3D 30;
-+#endif
-   else
-     goto fail;
-=20
-   data->disk =3D disk;
-   data->linknest =3D 0;
-+#ifdef MODE_MINIX3
-+  data->block_size =3D grub_le_to_cpu16 (data->sblock.block_size);
-+#else
-+  data->block_size =3D 1024U;
-+#endif
-=20
-   return data;
-=20
-  fail:
-   grub_free (data);
--#ifdef MODE_MINIX2
-+#if defined(MODE_MINIX3)
-+  grub_error (GRUB_ERR_BAD_FS, "not a minix3 filesystem");
-+#elif defined(MODE_MINIX2)
-   grub_error (GRUB_ERR_BAD_FS, "not a minix2 filesystem");
- #else
-   grub_error (GRUB_ERR_BAD_FS, "not a minix filesystem");
-@@ -458,7 +535,7 @@
-=20
-   while (pos < GRUB_MINIX_INODE_SIZE (data))
-     {
--      grub_uint16_t ino;
-+      grub_minix_ino_t ino;
-       char filename[data->filename_size + 1];
-       int dirino =3D data->ino;
-       struct grub_dirhook_info info;
-@@ -474,10 +551,13 @@
- 				(char *) filename) < 0)
- 	return grub_errno;
-       filename[data->filename_size] =3D '\0';
-+      if (!ino)
-+	{
-+	  pos +=3D sizeof (ino) + data->filename_size;
-+	  continue;
-+	}
-=20
--      /* The filetype is not stored in the dirent.  Read the inode to
--	 find out the filetype.  This *REALLY* sucks.  */
--      grub_minix_read_inode (data, grub_le_to_cpu16 (ino));
-+      grub_minix_read_inode (data, grub_minix_le_to_cpu_ino (ino));
-       info.dir =3D ((GRUB_MINIX_INODE_MODE (data)
- 		   & GRUB_MINIX_IFDIR) =3D=3D GRUB_MINIX_IFDIR);
-       if (hook (filename, &info) ? 1 : 0)
-@@ -556,7 +636,9 @@
- =0C
- static struct grub_fs grub_minix_fs =3D
-   {
--#ifdef MODE_MINIX2
-+#if defined(MODE_MINIX3)
-+    .name =3D "minix3",
-+#elif defined(MODE_MINIX2)
-     .name =3D "minix2",
- #else
-     .name =3D "minix",
-@@ -568,7 +650,9 @@
-     .next =3D 0
-   };
-=20
--#ifdef MODE_MINIX2
-+#if defined(MODE_MINIX3)
-+GRUB_MOD_INIT(minix3)
-+#elif defined(MODE_MINIX2)
- GRUB_MOD_INIT(minix2)
- #else
- GRUB_MOD_INIT(minix)
-@@ -578,7 +662,9 @@
-   my_mod =3D mod;
+   int boxpad = self->item_padding;
+-  int item_vspace = self->item_spacing;
++  int item_space = self->item_spacing;
+   int item_height = self->item_height;
++  int item_width = self->item_width;
+   
+   grub_gfxmenu_box_t box = self->menu_box;
+   int box_top_pad = box->get_top_pad (box);
+   int box_bottom_pad = box->get_bottom_pad (box);
+-      
+-  return (self->bounds.height + item_vspace - 2 * boxpad
+-	  - box_top_pad - box_bottom_pad) / (item_height + item_vspace);
++  int box_left_pad = box->get_left_pad (box);
++  int box_right_pad = box->get_right_pad (box);
++  
++  grub_gfxmenu_box_t itembox = self->item_box;
++  
++  if(self->horizontal)
++    return (self->bounds.width + item_space - 2 * boxpad
++      - box_left_pad - box_right_pad) / (grub_max(item_width,
++      self->icon_width + 2 * self->item_icon_padding) + item_space
++      + itembox->get_left_pad(itembox) + itembox->get_right_pad(itembox));
++  else
++    return (self->bounds.height + item_space - 2 * boxpad
++      - box_top_pad - box_bottom_pad) / (item_height + item_space
++      + itembox->get_top_pad(itembox) + itembox->get_bottom_pad(itembox));
  }
-=20
--#ifdef MODE_MINIX2
-+#if defined(MODE_MINIX3)
-+GRUB_MOD_FINI(minix3)
-+#elif defined(MODE_MINIX2)
- GRUB_MOD_FINI(minix2)
- #else
- GRUB_MOD_FINI(minix)
+ 
+ static int
+@@ -115,6 +135,10 @@
+                              self->selected_item_box_pattern,
+                              self->theme_dir);
+ 
++      grub_gui_recreate_box (&self->item_box,
++                             self->item_box_pattern,
++                             self->theme_dir);
++
+       self->need_to_recreate_boxes = 0;
+     }
+ 
+@@ -183,29 +207,48 @@
+ static void
+ draw_scrollbar (list_impl_t self,
+                 int value, int extent, int min, int max,
+-                int rightx, int topy, int height)
++                int x1, int y1, int length)
+ {
++  /* x1 and y1 have now their special meanings:
++   * if vertical:	x1 = right, y1 = top
++   * if horizontal:	x1 = left, y1 = bottom */
+   grub_gfxmenu_box_t frame = self->scrollbar_frame;
+   grub_gfxmenu_box_t thumb = self->scrollbar_thumb;
+   int frame_vertical_pad = (frame->get_top_pad (frame)
+                             + frame->get_bottom_pad (frame));
+   int frame_horizontal_pad = (frame->get_left_pad (frame)
+                               + frame->get_right_pad (frame));
+-  int tracktop = topy + frame->get_top_pad (frame);
+-  int tracklen = height - frame_vertical_pad;
+-  frame->set_content_size (frame, self->scrollbar_width, tracklen);
+-  int thumby = tracktop + tracklen * (value - min) / (max - min);
+-  int thumbheight = tracklen * extent / (max - min) + 1;
+-  thumb->set_content_size (thumb,
+-                           self->scrollbar_width - frame_horizontal_pad,
+-                           thumbheight - (thumb->get_top_pad (thumb)
+-                                          + thumb->get_bottom_pad (thumb)));
+-  frame->draw (frame,
+-               rightx - (self->scrollbar_width + frame_horizontal_pad),
+-               topy);
+-  thumb->draw (thumb,
+-               rightx - (self->scrollbar_width - frame->get_right_pad (frame)),
+-               thumby);
++  if(self->horizontal == 0) {
++    int tracktop = y1 + frame->get_top_pad (frame);
++    int tracklen = length - frame_vertical_pad;
++    frame->set_content_size (frame, self->scrollbar_width, tracklen);
++    int thumby = tracktop + tracklen * (value - min) / (max - min);
++    int thumbheight = tracklen * extent / (max - min) + 1;
++    thumb->set_content_size (thumb,
++			     self->scrollbar_width - frame_horizontal_pad,
++			     thumbheight - (thumb->get_top_pad (thumb)
++					 + thumb->get_bottom_pad (thumb)));
++    frame->draw (frame,
++		 x1 - (self->scrollbar_width + frame_horizontal_pad),
++		 y1);
++    thumb->draw (thumb,
++		 x1 - (self->scrollbar_width - frame->get_right_pad (frame)),
++		 thumby);
++  } else {
++    int trackleft = x1 + frame->get_left_pad (frame);
++    int tracklen = length - frame_horizontal_pad;
++    frame->set_content_size (frame, tracklen, self->scrollbar_width);
++    int thumbx = trackleft + tracklen * (value - min) / (max - min);
++    int thumbwidth = tracklen * extent / (max - min) + 1;
++    thumb->set_content_size (thumb,
++			     thumbwidth - (thumb->get_left_pad (thumb)
++					+ thumb->get_right_pad (thumb)),
++			     self->scrollbar_width - frame_vertical_pad);
++    frame->draw (frame, x1,
++		 y1 - (self->scrollbar_width + frame_vertical_pad));
++    thumb->draw (thumb, thumbx,
++		 y1 - (self->scrollbar_width - frame->get_bottom_pad (frame)));
++  }
+ }
+ 
+ /* Draw the list of items.  */
+@@ -217,24 +260,44 @@
+ 
+   int boxpad = self->item_padding;
+   int icon_text_space = self->item_icon_space;
+-  int item_vspace = self->item_spacing;
++  int item_space = self->item_spacing;
++  
++  int horizontal = self->horizontal;
+ 
+   int ascent = grub_font_get_ascent (self->item_font);
+   int descent = grub_font_get_descent (self->item_font);
++  int icon_width = self->icon_width + 2 * self->item_icon_padding;
++  int icon_height = self->icon_height + 2 * self->item_icon_padding;
++  int item_width = icon_width; // TODO: for both horizontal and vertical
+   int item_height = self->item_height;
+-
++  
+   make_selected_item_visible (self);
+ 
+   grub_gfxmenu_box_t selbox = self->selected_item_box;
++  grub_gfxmenu_box_t itembox = self->item_box;
+   int sel_leftpad = selbox->get_left_pad (selbox);
+   int sel_toppad = selbox->get_top_pad (selbox);
+-  int item_top = sel_toppad;
++  int item_leftpad = selbox->get_left_pad (itembox);
++  int item_toppad = selbox->get_top_pad (itembox);
++  int max_leftpad = grub_max(sel_leftpad, item_leftpad);
++  int max_toppad = grub_max(sel_toppad, item_toppad);
++
++  int item_left = max_leftpad;
++  int item_top = max_toppad;
++
+   int menu_index;
+   int visible_index;
+   struct grub_video_rect oviewport;
+ 
+   grub_video_get_viewport (&oviewport.x, &oviewport.y,
+ 			   &oviewport.width, &oviewport.height);
++  if (horizontal) {
++    int new_width = grub_min(num_shown_items, self->view->menu->size)
++		    * (grub_max(icon_width,item_width) + 2 * item_leftpad + item_space)
++		    - item_space - 1 + 2 * grub_abs(sel_leftpad-item_leftpad) + 2 * boxpad;
++    oviewport.x += grub_max(0, self->bounds.width - new_width) / 2 - grub_abs(sel_leftpad-item_leftpad) / 2;
++    oviewport.width = new_width;
++  }
+   grub_video_set_viewport (oviewport.x + boxpad, 
+ 			   oviewport.y + boxpad,
+ 			   oviewport.width - 2 * boxpad,
+@@ -246,20 +309,45 @@
+     {
+       int is_selected = (menu_index == self->view->selected);
+ 
+-      if (is_selected)
+-        {
+-          selbox->set_content_size (selbox, oviewport.width - 2 * boxpad - 2,
+-				    item_height - 1);
+-          selbox->draw (selbox, 0,
+-                        item_top - sel_toppad);
+-        }
++      if (is_selected) {
++	  if (horizontal == 0)
++	    selbox->set_content_size (selbox,
++				      (self->box_icon_only?icon_width:
++				      (int)(oviewport.width - 2 * boxpad - 2)),
++				      item_height - 1);
++	  else
++	    selbox->set_content_size (selbox, item_width - 1,
++				      (self->box_icon_only?icon_height:
++				      (int)(oviewport.height - 2 * boxpad - 2)));
++	  selbox->draw (selbox, item_left - sel_leftpad, item_top - sel_toppad);
++      } else if (itembox) {
++	if (horizontal == 0)
++	  itembox->set_content_size (itembox,
++				     (self->box_icon_only?icon_width:
++				     (int)(oviewport.width - 2 * boxpad - 2)),
++				     item_height - 1);
++	else
++	  itembox->set_content_size (itembox, item_width - 1,
++				     (self->box_icon_only?icon_height:
++				     (int)(oviewport.height - 2 * boxpad - 2)));
++	itembox->draw (itembox, item_left - item_leftpad, item_top - item_toppad);
++      }
+ 
+       struct grub_video_bitmap *icon;
+-      if ((icon = get_item_icon (self, menu_index)) != 0)
+-        grub_video_blit_bitmap (icon, GRUB_VIDEO_BLIT_BLEND,
+-                                sel_leftpad,
+-                                item_top + (item_height - self->icon_height) / 2,
+-                                0, 0, self->icon_width, self->icon_height);
++      if ((icon = get_item_icon (self, menu_index)) != 0) {
++	if (horizontal == 0)
++	  grub_video_blit_bitmap (icon, GRUB_VIDEO_BLIT_BLEND,
++				  item_left + self->item_icon_padding,
++				  item_top + self->item_icon_padding +
++				  (item_height - self->icon_height) / 2,
++				  0, 0, self->icon_width, self->icon_height);
++	else
++	  grub_video_blit_bitmap (icon, GRUB_VIDEO_BLIT_BLEND,
++				  item_left + self->item_icon_padding +
++				  (item_width - icon_width) / 2,
++				  item_top + self->item_icon_padding,
++				  0, 0, self->icon_width, self->icon_height);
++      }
+ 
+       const char *item_title =
+         grub_menu_get_entry (self->view->menu, menu_index)->title;
+@@ -271,15 +359,24 @@
+         ((is_selected && self->selected_item_color_set)
+          ? self->selected_item_color
+          : self->item_color);
+-      grub_font_draw_string (item_title,
+-                             font,
+-                             grub_gui_map_color (text_color),
+-                             sel_leftpad + self->icon_width + icon_text_space,
+-                             (item_top + (item_height - (ascent + descent))
+-                              / 2 + ascent));
+-
+-      item_top += item_height + item_vspace;
++      if (horizontal == 0) {
++	grub_font_draw_string (item_title, font,
++			       grub_gui_map_color (text_color),
++			       icon_width + icon_text_space,
++			       item_top + (item_height - (ascent + descent)) / 2 + ascent);
++
++	item_top += item_height + item_space;
++      } else {
++	grub_font_draw_string (item_title, font,
++			       grub_gui_map_color (text_color),
++			       (item_left + (item_width -
++			       grub_font_get_string_width(font, item_title)) / 2),
++			       item_top + item_toppad + icon_height + icon_text_space + ascent);
++
++	item_left += item_width + item_space + 2 * item_leftpad;
++      }
+     }
++
+   grub_video_set_viewport (oviewport.x,
+ 			   oviewport.y,
+ 			   oviewport.width,
+@@ -332,10 +429,13 @@
+       draw_scrollbar (self,
+ 		      self->first_shown_index, num_shown_items,
+ 		      0, self->view->menu->size,
+-		      self->bounds.width - box_right_pad
+-		      + self->scrollbar_width,
+-		      box_top_pad,
+-		      self->bounds.height - box_top_pad - box_bottom_pad);
++		      (self->horizontal?box_left_pad:
++		      (int)(self->bounds.width - box_right_pad + self->scrollbar_width)),
++		      (!self->horizontal?box_top_pad:
++		      (int)(self->bounds.height - box_bottom_pad - self->scrollbar_width)),
++		      (self->horizontal?
++		      (self->bounds.width - box_left_pad - box_right_pad):
++		      (self->bounds.height - box_top_pad - box_bottom_pad)));
+   }
+ 
+   grub_gui_restore_viewport (&vpsave);
+@@ -377,7 +477,7 @@
+   if (check_boxes (self))
+     {
+       int boxpad = self->item_padding;
+-      int item_vspace = self->item_spacing;
++      int item_space = self->item_spacing;
+       int item_height = self->item_height;
+       int num_items = 3;
+ 
+@@ -386,24 +486,48 @@
+       int box_top_pad = box->get_top_pad (box);
+       int box_right_pad = box->get_right_pad (box);
+       int box_bottom_pad = box->get_bottom_pad (box);
+-      unsigned width_s;
++
++      unsigned sel_size;
+ 
+       grub_gfxmenu_box_t selbox = self->selected_item_box;
+       int sel_toppad = selbox->get_top_pad (selbox);
+-      
+-      *width = grub_font_get_string_width (self->item_font, "Typical OS");
+-      width_s = grub_font_get_string_width (self->selected_item_font,
+-					    "Typical OS");
+-      if (*width < width_s)
+-	*width = width_s;
+-
+-      *width += 2 * boxpad + box_left_pad + box_right_pad;
+-
+-      /* Set the menu box height to fit the items.  */
+-      *height = (item_height * num_items
+-                 + item_vspace * (num_items - 1)
+-                 + 2 * boxpad
+-                 + box_top_pad + box_bottom_pad + sel_toppad);
++      int sel_bottompad = selbox->get_bottom_pad (selbox);
++
++      grub_gfxmenu_box_t itembox = self->item_box;
++      int item_toppad = itembox->get_top_pad (itembox);
++      int item_bottompad = itembox->get_bottom_pad (itembox);
++
++      unsigned max_toppad = grub_max(sel_toppad, item_toppad);
++      unsigned max_bottompad = grub_max(sel_bottompad, item_bottompad);
++
++      if (self->horizontal == 0) {
++	*width = grub_font_get_string_width (self->item_font, "Typical OS");
++	sel_size = grub_font_get_string_width (self->selected_item_font,
++					       "Typical OS");
++	if (*width < sel_size) *width = sel_size;
++
++	*width += 2 * boxpad + box_left_pad + box_right_pad;
++
++	/* Set the menu box height to fit the items.  */
++	*height = (item_height * num_items
++		   + item_space * (num_items - 1)
++		   + 2 * boxpad
++		   + box_top_pad + box_bottom_pad + sel_toppad);
++      } else {
++	*height = grub_font_get_ascent (self->item_font)
++		  - grub_font_get_descent (self->item_font);
++	sel_size = grub_font_get_ascent (self->selected_item_font)
++		  - grub_font_get_descent (self->selected_item_font);
++	if (*height < sel_size && self->selected_item_font) *height = sel_size;
++	if (*height + self->item_icon_space < max_bottompad) *height = max_bottompad;
++	  else *height += max_bottompad;
++
++	*height += self->icon_height + box_top_pad + box_bottom_pad
++		   + (2 * (boxpad + self->item_icon_padding))
++		   + max_toppad + self->item_icon_space;
++	/* Set the menu box width to fit the items. ie: set to full width */
++	*width = self->bounds.width;
++      }
+     }
+   else
+     {
+@@ -458,6 +582,10 @@
+                                                self->icon_width,
+                                                self->icon_height);
+     }
++  else if (grub_strcmp (name, "item_width") == 0)
++    {
++      self->item_width = grub_strtol (value, 0, 10);
++    }
+   else if (grub_strcmp (name, "item_height") == 0)
+     {
+       self->item_height = grub_strtol (value, 0, 10);
+@@ -470,6 +598,10 @@
+     {
+       self->item_icon_space = grub_strtol (value, 0, 10);
+     }
++  else if (grub_strcmp (name, "item_icon_padding") == 0)
++    {
++      self->item_icon_padding = grub_strtol (value, 0, 10);
++    }
+   else if (grub_strcmp (name, "item_spacing") == 0)
+     {
+       self->item_spacing = grub_strtol (value, 0, 10);
+@@ -490,6 +622,16 @@
+       grub_free (self->selected_item_box_pattern);
+       self->selected_item_box_pattern = value ? grub_strdup (value) : 0;
+     }
++  else if (grub_strcmp (name, "item_pixmap_style") == 0)
++    {
++      self->need_to_recreate_boxes = 1;
++      grub_free (self->item_box_pattern);
++      self->item_box_pattern = value ? grub_strdup (value) : 0;
++    }
++  else if (grub_strcmp (name, "item_pixmap_icon_only") == 0)
++    {
++      self->box_icon_only = grub_strcmp (value, "false") != 0;
++    }
+   else if (grub_strcmp (name, "scrollbar_frame") == 0)
+     {
+       self->need_to_recreate_scrollbar = 1;
+@@ -524,6 +666,11 @@
+       else
+         self->id = 0;
+     }
++  else if (grub_strcmp (name, "horizontal") == 0)
++    {
++      self->horizontal = grub_strcmp (value, "false") != 0;
++      if(self->horizontal) grub_env_set("orientation", "horizontal");
++    }
+   return grub_errno;
+ }
+ 
+@@ -578,9 +725,11 @@
+ 
+   self->icon_width = 32;
+   self->icon_height = 32;
++  self->item_width = 42; // Only applies to horizontal lists TODO: do for both and appropriate default value
+   self->item_height = 42;
+   self->item_padding = 14;
+   self->item_icon_space = 4;
++  self->item_icon_padding = 0;
+   self->item_spacing = 16;
+   self->item_font = default_font;
+   self->selected_item_font = 0;    /* Default to using the item_font.  */
+@@ -604,6 +753,10 @@
+   self->selected_item_box_pattern = 0;
+   self->menu_box = grub_gfxmenu_create_box (0, 0);
+   self->selected_item_box = grub_gfxmenu_create_box (0, 0);
++  self->item_box = grub_gfxmenu_create_box (0, 0);
++  self->box_icon_only = 0;
++  
++  self->horizontal = 0;
+ 
+   self->icon_manager = grub_gfxmenu_icon_manager_new ();
+   if (! self->icon_manager)
 
-=3D=3D=3D added file 'grub-core/fs/minix3.c'
---- grub-core/fs/minix3.c	1970-01-01 00:00:00 +0000
-+++ grub-core/fs/minix3.c	2011-04-10 15:36:48 +0000
-@@ -0,0 +1,2 @@
-+#define MODE_MINIX3 1
-+#include "minix.c"
+=== modified file 'grub-core/gfxmenu/icon_manager.c'
+--- grub-core/gfxmenu/icon_manager.c	2009-11-21 16:48:05 +0000
++++ grub-core/gfxmenu/icon_manager.c	2011-04-09 13:10:49 +0000
+@@ -257,7 +257,7 @@
+ 
+   /* Try each class in succession.  */
+   icon = 0;
+-  for (c = entry->classes->next; c && ! icon; c = c->next)
++  for (c = entry->classes; c && ! icon; c = c->next)
+     icon = get_icon_by_class (mgr, c->name);
+   return icon;
+ }
+
+=== modified file 'grub-core/normal/menu.c'
+--- grub-core/normal/menu.c	2011-04-08 10:12:02 +0000
++++ grub-core/normal/menu.c	2011-04-10 18:13:14 +0000
+@@ -349,6 +349,8 @@
+   struct grub_term_output *term;
+   int gfxmenu = 0;
+ 
++  grub_env_set("orientation", "vertical");
++
+   FOR_ACTIVE_TERM_OUTPUTS(term)
+     if (grub_strcmp (term->name, "gfxterm") == 0)
+       {
+@@ -580,22 +582,6 @@
+ 	      menu_set_chosen_entry (current_entry);
+ 	      break;
+ 
+-	    case GRUB_TERM_KEY_UP:
+-	    case GRUB_TERM_CTRL | 'p':
+-	    case '^':
+-	      if (current_entry > 0)
+-		current_entry--;
+-	      menu_set_chosen_entry (current_entry);
+-	      break;
+-
+-	    case GRUB_TERM_CTRL | 'n':
+-	    case GRUB_TERM_KEY_DOWN:
+-	    case 'v':
+-	      if (current_entry < menu->size - 1)
+-		current_entry++;
+-	      menu_set_chosen_entry (current_entry);
+-	      break;
+-
+ 	    case GRUB_TERM_CTRL | 'g':
+ 	    case GRUB_TERM_KEY_PPAGE:
+ 	      if (current_entry < GRUB_MENU_PAGE_SIZE)
+@@ -614,14 +600,6 @@
+ 	      menu_set_chosen_entry (current_entry);
+ 	      break;
+ 
+-	    case '\n':
+-	    case '\r':
+-	    case GRUB_TERM_KEY_RIGHT:
+-	    case GRUB_TERM_CTRL | 'f':
+-	      menu_fini ();
+-              *auto_boot = 0;
+-	      return current_entry;
+-
+ 	    case '\e':
+ 	      if (nested)
+ 		{
+@@ -656,6 +634,62 @@
+ 		      *auto_boot = 0;
+ 		      return i;
+ 		    }
++		
++		if (grub_strcmp(grub_env_get("orientation"), "horizontal") == 0) {
++		  switch(c) {
++		    case GRUB_TERM_KEY_LEFT:
++		    case GRUB_TERM_CTRL | 'p':
++		    case '<':
++		      if (current_entry > 0)
++			current_entry--;
++		      menu_set_chosen_entry (current_entry);
++		      break;
++
++		    case GRUB_TERM_CTRL | 'n':
++		    case GRUB_TERM_KEY_RIGHT:
++		    case '>':
++		      if (current_entry < menu->size - 1)
++			current_entry++;
++		      menu_set_chosen_entry (current_entry);
++		      break;
++
++		    case '\n':
++		    case '\r':
++		    case GRUB_TERM_CTRL | 'f':
++		      menu_fini ();
++		      *auto_boot = 0;
++		      return current_entry;
++
++		  }
++		} else {
++		  switch(c) {
++		    case GRUB_TERM_KEY_UP:
++		    case GRUB_TERM_CTRL | 'p':
++		    case '^':
++		      if (current_entry > 0)
++			current_entry--;
++		      menu_set_chosen_entry (current_entry);
++		      break;
++
++		    case GRUB_TERM_CTRL | 'n':
++		    case GRUB_TERM_KEY_DOWN:
++		    case 'v':
++		      if (current_entry < menu->size - 1)
++			current_entry++;
++		      menu_set_chosen_entry (current_entry);
++		      break;
++
++		    case '\n':
++		    case '\r':
++		    case GRUB_TERM_KEY_RIGHT:
++		    case GRUB_TERM_CTRL | 'f':
++		      menu_fini ();
++		      *auto_boot = 0;
++		      return current_entry;
++
++		  }
++		}
++		
+ 	      }
+ 	      break;
+ 	    }
 
 
---------------040703060209030500080100--
 
---------------enig182F470F883926A4AC014AE9
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.11 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iF4EAREKAAYFAk2h+UgACgkQNak7dOguQgnP4wD/fqXtokTYaZWX9UURi3zXxg92
-ylOOwgImIhaDiyTClDAA/361ogrzwIchWM8Lm8WEP/41TBhzReSdW6bhvDY+YSnY
-=4ZN2
------END PGP SIGNATURE-----
-
---------------enig182F470F883926A4AC014AE9--
+--------------070408070702050706020109--
 
