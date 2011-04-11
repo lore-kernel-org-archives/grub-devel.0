@@ -1,94 +1,106 @@
-Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Q9JSM-0002hL-BK
-	for mharc-grub-devel@gnu.org; Mon, 11 Apr 2011 11:55:14 -0400
-Received: from [140.186.70.92] (port=55156 helo=eggs.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Q9J50-0007bP-61
-	for grub-devel@gnu.org; Mon, 11 Apr 2011 11:31:27 -0400
+Received: from list by lists.gnu.org with archive (Exim 4.71)
+	id 1Q9SUF-0003UX-0n
+	for mharc-grub-devel@gnu.org; Mon, 11 Apr 2011 21:33:47 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:33071)
+	by lists.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <phcoder@gmail.com>) id 1Q9SU8-0004Us-6h
+	for grub-devel@gnu.org; Mon, 11 Apr 2011 21:33:45 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <love4boobies@yahoo.com>) id 1Q9J3p-0008LU-BX
-	for grub-devel@gnu.org; Mon, 11 Apr 2011 11:29:54 -0400
-Received: from nm21-vm0.bullet.mail.sp2.yahoo.com ([98.139.91.220]:49085)
-	by eggs.gnu.org with smtp (Exim 4.71)
-	(envelope-from <love4boobies@yahoo.com>) id 1Q9J3o-0008LL-VE
-	for grub-devel@gnu.org; Mon, 11 Apr 2011 11:29:53 -0400
-Received: from [98.139.91.63] by nm21.bullet.mail.sp2.yahoo.com with NNFMP;
-	11 Apr 2011 15:29:51 -0000
-Received: from [98.139.91.4] by tm3.bullet.mail.sp2.yahoo.com with NNFMP;
-	11 Apr 2011 15:29:51 -0000
-Received: from [127.0.0.1] by omp1004.mail.sp2.yahoo.com with NNFMP;
-	11 Apr 2011 15:29:51 -0000
-X-Yahoo-Newman-Property: ymail-3
-X-Yahoo-Newman-Id: 769090.74322.bm@omp1004.mail.sp2.yahoo.com
-Received: (qmail 71806 invoked by uid 60001); 11 Apr 2011 15:29:51 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s1024;
-	t=1302535790; bh=Qz6zRl8jzSb6iOSIeOGqXiURswG3eZM68N5y96lyi6g=;
-	h=Message-ID:X-YMail-OSG:Received:X-Mailer:Date:From:Reply-To:Subject:To:MIME-Version:Content-Type;
-	b=ILJFhMJnPLWED5vsockEoM4M/9CTYddna3GeuJqY/O/d4BGLOOzNwaqwQaYr9W5RVawgOreawddhjLFNIKUAuTYESIcZAn1LYkcfax+JADsWBVCrn01gtnS2jqoW0JGIzrH+UGPRwB1O/HcKoMoZyu0aRvOyl8Cdicm49EBxomI=
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.com;
-	h=Message-ID:X-YMail-OSG:Received:X-Mailer:Date:From:Reply-To:Subject:To:MIME-Version:Content-Type;
-	b=SIMi5/arjQoK51TMYMOK0kIhqaG7k6ihaamag7rUifWGJf8oX4tV31lJ7OV+1fB3YiTfelOr9/bXB+ovY/8KDdi6p96S+Ucpcz+HMst3OKZAcxG7k/NSsTBM3vLEPLXdqrvBLNkBbCIcYr8NXG84jP8Du8ldvgW8p7Ml2FzIhHU=;
-Message-ID: <865864.34309.qm@web113202.mail.gq1.yahoo.com>
-X-YMail-OSG: 5IFlE5wVM1nmDIEznb2wfV6zZibJ__2_2hPeSzKWbP62fBv
-	27x2xd2ri50gCDvaEOGSdjAejJBy9UpaY4Y_YvvlIRrFpgpvh9MD3zHPZYgU
-	ipsdPYgmKmwtl0EKf6Wgw_cjz8nKw_DZSpdIGzTUpSCnKkF1CwhsgiZQgrc7
-	xSuubNwz3vfWP0yGZdxtkJnikBRO6RAnlm0TYYzh7godKZqacjogSsUNmCqt
-	vUozusbvE26GdR_JEyMIWfCTqgtPSKxXZ7pZq_pKVqhCWNGaBRCLfkeugS2Q
-	3CwgI0jYFR.neDVznLTO9TyejMw64G3CZRnfrkyNA37.Vfik7Op6Jic6B8Pj
-	ZH9Q20XDsy_SOGWE5eaAgZMV0JCXoEoCCMY0j3h8w9D2gUUAE1l3BysA-
-Received: from [86.35.170.233] by web113202.mail.gq1.yahoo.com via HTTP;
-	Mon, 11 Apr 2011 08:29:50 PDT
-X-Mailer: YahooMailWebService/0.8.109.295617
-Date: Mon, 11 Apr 2011 08:29:50 -0700 (PDT)
-From: Bogdan <love4boobies@yahoo.com>
-To: "grub-devel@gnu.org" <grub-devel@gnu.org>
+	(envelope-from <phcoder@gmail.com>) id 1Q9OOO-0004lr-Da
+	for grub-devel@gnu.org; Mon, 11 Apr 2011 17:11:29 -0400
+Received: from mail-ww0-f49.google.com ([74.125.82.49]:40100)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <phcoder@gmail.com>) id 1Q9OOO-0004lf-7d
+	for grub-devel@gnu.org; Mon, 11 Apr 2011 17:11:28 -0400
+Received: by wwb39 with SMTP id 39so6198077wwb.30
+	for <grub-devel@gnu.org>; Mon, 11 Apr 2011 14:11:27 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:message-id:date:from:user-agent:mime-version:to
+	:subject:x-enigmail-version:content-type;
+	bh=aWLR0VE1uVptPb/gA9GnSkg4pl+U1oosgRtmONz1c8g=;
+	b=Drfq1RjNRPeBNc4XWNqLFOb2nobsHvB2bfcd/q5uKdQ3H0Tc1NqfBjN5/L4uCSqgmJ
+	obxF7RziTW+V5O/t1d+wT2fWSYcqY6So3TfJE95cZVFWvpvraoF7bzdRkXO4VJQwozA4
+	5nCXKZxcwTTI1ecTdfC4Wp/b4VFtscaz0quLs=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject
+	:x-enigmail-version:content-type;
+	b=peF9N3WUg8BmRVKIsD4na6uQqf6xjdIaNR31mePNwD50u5TL7A8peiMS4U25OcFj25
+	uyooFctmZhGEHYc3+ggTih69PnAKLxgMLp3x1qlKJmgn6QIW0Hse40fSBesVcA4uu+2s
+	g4wIUoUobsYPQms+PeVRlMQaN6o3ZWpmVumLQ=
+Received: by 10.227.7.18 with SMTP id b18mr5730195wbb.103.1302556287069;
+	Mon, 11 Apr 2011 14:11:27 -0700 (PDT)
+Received: from debian.x201.phnet (gprs35.swisscom-mobile.ch [193.247.250.35])
+	by mx.google.com with ESMTPS id
+	z13sm3640877wbd.12.2011.04.11.14.11.24
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Mon, 11 Apr 2011 14:11:25 -0700 (PDT)
+Message-ID: <4DA36E7A.4020308@gmail.com>
+Date: Mon, 11 Apr 2011 23:11:22 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
+	rv:1.9.2.15) Gecko/20110402 Iceowl/1.0b2 Icedove/3.1.9
 MIME-Version: 1.0
-Content-Type: multipart/alternative; boundary="0-898744479-1302535790=:34309"
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 98.139.91.220
-Subject: On Internationalization (Again)
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Subject: Automatic module license checking
+X-Enigmail-Version: 1.1.2
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig7E53BA36A8F2AE2D64BBF439"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+X-Received-From: 74.125.82.49
 X-BeenThere: grub-devel@gnu.org
-X-Mailman-Version: 2.1.5
+X-Mailman-Version: 2.1.14
 Precedence: list
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
 List-Id: The development of GNU GRUB <grub-devel.gnu.org>
-List-Unsubscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
+List-Unsubscribe: <http://lists.gnu.org/mailman/options/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=unsubscribe>
 List-Archive: <http://lists.gnu.org/archive/html/grub-devel>
 List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 11 Apr 2011 15:55:12 -0000
+X-List-Received-Date: Tue, 12 Apr 2011 01:33:45 -0000
 
---0-898744479-1302535790=:34309
-Content-Type: text/plain; charset=us-ascii
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig7E53BA36A8F2AE2D64BBF439
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi,
+Hello, all. Due to recent case of non-compliance with GPL in a project
+using GRUB2 codebase and according to new GNU guidelines I've
+implemented an automatic module license checking. This checks doesn't
+change in nothing the distributor obligation: any GRUB2 module is
+covered by GPLv3(+) (and optionally dual-licensed under another
+license). However, this change makes this compliance requirement
+explicit by requiring author to put a GRUB_MOD_LICENSE macro. Also note
+that everybody is allowed to remove the said check but doing so doesn't
+free from legal GPL obligation. When implementing this check I've added
+a bunch of GRUB_MOD_LICENSE and GRUB_MOD_DUAL_LICENSE, I'll be grateful
+if everyone who sees a problem (e.g. non-correspondance between license
+header and macro) would report it to me and I'll fix it as soon as time
+permits.
 
-I know this was already proposed in the past but I'm not really sure what was decided, esp. since Multiboot 2 is seeing little to no activity at all these days.
-
-The idea is to add internationalization support to the Multiboot 2 specification (and to GRUB 2). If this existed in the boot loader, then:
-
-(a) There would be a uniform way to ask all installed OSes to use a certain language.
-(b) The boot loader and OS could easily be configured to be consistent.
-(c) There would be just a little less duplicated code in the world.
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
-All of the field work has already been done; ISO 639 covers everything from the world's major languages to dialects and even dead languages (e.g., ISO 639-3 covers all known languages); all that is needed is an _optional_ language tag. I did hear an argument that perhaps the introduction of internationalization but no actual translations in GRUB might exclude some people but:
 
-(a) The current situation is actually much worse---there are a lot more people excluded this way.
-(b) If this is not adopted, things can't really be improved, can they? Who's going to write translations if there's not support for that?
+--------------enig7E53BA36A8F2AE2D64BBF439
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
-Cheers,
-Bogdan
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.11 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
---0-898744479-1302535790=:34309
-Content-Type: text/html; charset=us-ascii
+iF4EAREKAAYFAk2jbnoACgkQNak7dOguQgnPnAD/SYXfIw0xdDWNeE11ebxhvSc9
+b+JEgEnNBw2j65sxj6EA+wQnu01uGj/a2pgm/1MkzphbmiRs6enKoTxV5OCAY+jQ
+=Lg4X
+-----END PGP SIGNATURE-----
 
-<html><body><div style="color:#000; background-color:#fff; font-family:times new roman, new york, times, serif;font-size:12pt"><div>Hi,</div><div><br></div><div style="color: rgb(0, 0, 0); font-size: 16px; font-family: times new roman,new york,times,serif; background-color: transparent; font-style: normal;">I know this was already proposed in the past but I'm not really sure what was decided, esp. since Multiboot 2 is seeing little to no activity at all these days.</div><div style="color: rgb(0, 0, 0); font-size: 16px; font-family: times new roman,new york,times,serif; background-color: transparent; font-style: normal;"><br></div><div style="color: rgb(0, 0, 0); font-size: 16px; font-family: times new roman,new york,times,serif; background-color: transparent; font-style: normal;">The idea is to add internationalization support to the Multiboot 2 specification (and to GRUB 2). If this existed in the boot loader, then:</div><div style="color: rgb(0, 0, 0);
- font-size: 16px; font-family: times new roman,new york,times,serif; background-color: transparent; font-style: normal;"><br></div><div style="color: rgb(0, 0, 0); font-size: 16px; font-family: times new roman,new york,times,serif; background-color: transparent; font-style: normal;">(a) There would be a uniform way to ask all installed OSes to use a certain language.</div><div style="color: rgb(0, 0, 0); font-size: 16px; font-family: times new roman,new york,times,serif; background-color: transparent; font-style: normal;">(b) The boot loader and OS could easily be configured to be consistent.</div><div style="color: rgb(0, 0, 0); font-size: 16px; font-family: times new roman,new york,times,serif; background-color: transparent; font-style: normal;">(c) There would be just a little less duplicated code in the world.<br></div><div style="color: rgb(0, 0, 0); font-size: 16px; font-family: times new roman,new york,times,serif; background-color: transparent;
- font-style: normal;"><br></div><div style="color: rgb(0, 0, 0); font-size: 16px; font-family: times new roman,new york,times,serif; background-color: transparent; font-style: normal;"> All of the field work has already been done; ISO 639 covers everything from the world's major languages to dialects and even dead languages (e.g., ISO 639-3 covers all known languages); all that is needed is an _optional_ language tag. I did hear an argument that perhaps the introduction of internationalization but no actual translations in GRUB might exclude some people but:</div><div style="color: rgb(0, 0, 0); font-size: 16px; font-family: times new roman,new york,times,serif; background-color: transparent; font-style: normal;"><br></div><div style="color: rgb(0, 0, 0); font-size: 16px; font-family: times new roman,new york,times,serif; background-color: transparent; font-style: normal;">(a) The current situation is actually much worse---there are a lot more people
- excluded this way.</div><div style="color: rgb(0, 0, 0); font-size: 16px; font-family: times new roman,new york,times,serif; background-color: transparent; font-style: normal;">(b) If this is not adopted, things can't really be improved, can they? Who's going to write translations if there's not support for that?</div><div style="color: rgb(0, 0, 0); font-size: 16px; font-family: times new roman,new york,times,serif; background-color: transparent; font-style: normal;"><br></div><div style="color: rgb(0, 0, 0); font-size: 16px; font-family: times new roman,new york,times,serif; background-color: transparent; font-style: normal;">Cheers,</div><div style="color: rgb(0, 0, 0); font-size: 16px; font-family: times new roman,new york,times,serif; background-color: transparent; font-style: normal;">Bogdan<br></div></div></body></html>
---0-898744479-1302535790=:34309--
+--------------enig7E53BA36A8F2AE2D64BBF439--
 
