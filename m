@@ -1,51 +1,57 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Q9alJ-0001iK-M3
-	for mharc-grub-devel@gnu.org; Tue, 12 Apr 2011 06:23:57 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:46043)
+	id 1Q9ayP-00078Y-RR
+	for mharc-grub-devel@gnu.org; Tue, 12 Apr 2011 06:37:29 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:44277)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <nareshgbhat@gmail.com>) id 1Q9alC-0001hV-TF
-	for grub-devel@gnu.org; Tue, 12 Apr 2011 06:23:57 -0400
+	(envelope-from <nareshgbhat@gmail.com>) id 1Q9ayL-00075r-Qc
+	for grub-devel@gnu.org; Tue, 12 Apr 2011 06:37:28 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <nareshgbhat@gmail.com>) id 1Q9alB-000245-Ln
-	for grub-devel@gnu.org; Tue, 12 Apr 2011 06:23:50 -0400
-Received: from mail-gx0-f169.google.com ([209.85.161.169]:58057)
+	(envelope-from <nareshgbhat@gmail.com>) id 1Q9ayJ-0005gM-N2
+	for grub-devel@gnu.org; Tue, 12 Apr 2011 06:37:25 -0400
+Received: from mail-yi0-f41.google.com ([209.85.218.41]:56050)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <nareshgbhat@gmail.com>) id 1Q9alB-00023x-Ev
-	for grub-devel@gnu.org; Tue, 12 Apr 2011 06:23:49 -0400
-Received: by gxk23 with SMTP id 23so3143816gxk.0
-	for <grub-devel@gnu.org>; Tue, 12 Apr 2011 03:23:49 -0700 (PDT)
+	(envelope-from <nareshgbhat@gmail.com>) id 1Q9ayJ-0005gI-Kj
+	for grub-devel@gnu.org; Tue, 12 Apr 2011 06:37:23 -0400
+Received: by yib18 with SMTP id 18so3154643yib.0
+	for <grub-devel@gnu.org>; Tue, 12 Apr 2011 03:37:23 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:in-reply-to:references:date
 	:message-id:subject:from:to:cc:content-type
 	:content-transfer-encoding;
-	bh=U2EJCtg3wSl7wvedJD1HXycdZw9v2keplEJuKpquffI=;
-	b=p64ulPgPGkXWXoyhpG9yLS/8cuZ9zP7S49/aMVBfRnpkfGjMdu8av5i7M5hEs83HHh
-	5IyYhS8MVpUQpoGF1yJ9irj8jVrATNWgcZgZ5Q84Vy3ONc27sc3y69dRz8H6Fuq91ABN
-	jQF8w3TfpRaalfmEUVV/ANK4u/Q61kn1HTQM0=
+	bh=DmeoUlUCtXmkGUC7CzwE0rqqbXwXFkJqBTdJvFUyNHw=;
+	b=RnhaUF8xNVMm1Pv72Y4K1GYYTzbFWa6vJr0QMf3tRpeqkgA/drDwiZ9gLVNQNGxGw4
+	5hY8Hgs8fG2i0SYz+ksy3ev+CO8aGnxWElg3emCXqSC+KRi99Wi3llqrrJGTd0LgGaqQ
+	uX1H5VWs/gTL0x0YBTjAldugtfESTcuyHEzW8=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
 	:cc:content-type:content-transfer-encoding;
-	b=OcZtSBeUpyWZI6sokq1lVWJlR8jTWHU0y9u5QPvwpNVdnW89vH4i1bS4OvF/O+De2E
-	lCaym2V42WbpQstAJKNpbWKwjmuXK7IrsHlPorem10l8lkzE8g+GAg3arVPursa/0N/F
-	yLSmrtxpVa8kTj5B8Qz2sMOipi6JQIYbyQvEg=
+	b=nAq6fo73ERh/Cfs44gZkT4rFgDL3LNKdyhP2d7Z98B4jlpQPHxtKm+tMy1mPPp/F81
+	rFxw3vwOLn9zlil1hwH+OsSFWCG8xwLvWV8TXTMVExyn4+N4kQUspHLN5pXLdsKpvtxt
+	cd2fioQzC6hpq7ONJmLhzWCsV1KklJwnI93KE=
 MIME-Version: 1.0
-Received: by 10.150.170.19 with SMTP id s19mr623195ybe.67.1302603828335; Tue,
-	12 Apr 2011 03:23:48 -0700 (PDT)
-Received: by 10.151.38.14 with HTTP; Tue, 12 Apr 2011 03:23:48 -0700 (PDT)
-In-Reply-To: <4DA418B5.3060406@gmail.com>
-References: <BANLkTikbHARwjvxQr1PFntt1F6cFf6-ukg@mail.gmail.com>
-	<4DA418B5.3060406@gmail.com>
-Date: Tue, 12 Apr 2011 15:53:48 +0530
-Message-ID: <BANLkTik6nen3rJqA-gGVzOa=JgSK+F_3Tw@mail.gmail.com>
-Subject: Re: GRUB error "Cannot allocate protected mode pages"
+Received: by 10.151.87.6 with SMTP id p6mr5375271ybl.352.1302604642977; Tue,
+	12 Apr 2011 03:37:22 -0700 (PDT)
+Received: by 10.151.38.14 with HTTP; Tue, 12 Apr 2011 03:37:22 -0700 (PDT)
+In-Reply-To: <4D9DD2C2.8070207@gmail.com>
+References: <BANLkTiko0UDYzzxk0Og7Nja1CNgJ9iRQkg@mail.gmail.com>
+	<4D9C211E.3090002@gmail.com>
+	<BANLkTim_fjGLFEutgPX1cgnefaWDi5mQog@mail.gmail.com>
+	<4D9C5921.2080408@gmail.com>
+	<BANLkTimCtxO-8kU-ODxDo4hqX6=o+eYcxA@mail.gmail.com>
+	<4D9C82D9.8040305@gmail.com>
+	<BANLkTik0Q2A0FWLhe6JDzA__NnzmQbYTrA@mail.gmail.com>
+	<4D9DD2C2.8070207@gmail.com>
+Date: Tue, 12 Apr 2011 16:07:22 +0530
+Message-ID: <BANLkTikwfmNkTH6_KhtGsPWHPbD9YYj-cQ@mail.gmail.com>
+Subject: Re: With grub.cfg Linux Kernel boot hangs
 From: Naresh Bhat <nareshgbhat@gmail.com>
-To: =?ISO-8859-7?Q?Vladimir_=27=F6=2Dcoder=2Fphcoder=27_Serbinenko?=
-	<phcoder@gmail.com>
-Content-Type: text/plain; charset=UTF-8
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-7
 Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 209.85.161.169
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
+X-Received-From: 209.85.218.41
+Cc: =?ISO-8859-7?Q?Vladimir_=27=F6=2Dcoder=2Fphcoder=27_Serbinenko?=
+	<phcoder@gmail.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -58,47 +64,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 12 Apr 2011 10:23:57 -0000
+X-List-Received-Date: Tue, 12 Apr 2011 10:37:28 -0000
 
 Hi Vladimir,
 
-Yes, I have tried and I will answer your question on another thread.
-Please let me know which is that patch fixes the "error: Cannot
-allocate protected mode pages." issue.
+Yes, I have tried with the option debug=3Drelocator but nothing is the
+progress. Yes, I wanted to attach the video. But the video size is
+about 38MB size. I am not able to attach to the e-mail...let me see..I
+can cut down the video and try to send.
 
-
--- Thanks and Regards
+--Thanks and Regards
 "For things to change, we must change"
 -Naresh Bhat
 
-
-2011/4/12 Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com>:
-> On 12.04.2011 10:56, Naresh Bhat wrote:
->> Hi Vladimir,
->>
->> I was going through the discussion for the below error and I found
->> your comment http://www.mail-archive.com/grub-devel@gnu.org/msg15357.htm=
-l
->>
->> "error: Cannot allocate protected mode pages."
-> It's the relocator patch and it's already included upstream. Did you
-> already sent me the output of debug=3Drelocator I requested?
->> Can you please give me the link to the patch which resolves the issue
->> ? Is it available in the following git tree
->> http://git.felk.cvut.cz/pub/git?p=3Dgrub2.git;a=3Dshortlog ? If so pleas=
-e
->> let me know which is that patch
->>
->> -- Thanks and Regards
->> "For things to change, we must change"
->> -Naresh Bhat
->>
->
+2011/4/7 Vladimir '=F6-coder/phcoder' Serbinenko <phcoder@gmail.com>:
+> On 07.04.2011 13:13, Naresh Bhat wrote:
+>> 1. I have downloaded GRUB from ftp://alpha.gnu.org/gnu/grub/
+>> 2. No luck with debug=3Drelocator option. Same thing is repeated.
+> I need the output with debug=3Drelocator in latest bzr. Also the pohotos
+> you sent me contain only EFI shell
 >
 > --
 > Regards
-> Vladimir '=CF=86-coder/phcoder' Serbinenko
+> Vladimir '=F6-coder/phcoder' Serbinenko
 >
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
 >
 >
 
