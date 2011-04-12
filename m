@@ -1,57 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Q9Y71-0006ft-IH
-	for mharc-grub-devel@gnu.org; Tue, 12 Apr 2011 03:34:11 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:46079)
+	id 1Q9Z7J-0001oc-VD
+	for mharc-grub-devel@gnu.org; Tue, 12 Apr 2011 04:38:33 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:33454)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Q9Y6z-0006eS-8b
-	for grub-devel@gnu.org; Tue, 12 Apr 2011 03:34:09 -0400
+	(envelope-from <sonu.itbhu@googlemail.com>) id 1Q9Z7E-0001mv-Cj
+	for grub-devel@gnu.org; Tue, 12 Apr 2011 04:38:33 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Q9Y6y-00055r-Ev
-	for grub-devel@gnu.org; Tue, 12 Apr 2011 03:34:09 -0400
-Received: from mail-wy0-f169.google.com ([74.125.82.169]:34350)
+	(envelope-from <sonu.itbhu@googlemail.com>) id 1Q9Z77-0004Nm-4j
+	for grub-devel@gnu.org; Tue, 12 Apr 2011 04:38:28 -0400
+Received: from mail-qw0-f41.google.com ([209.85.216.41]:35740)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Q9Y6y-00055g-81
-	for grub-devel@gnu.org; Tue, 12 Apr 2011 03:34:08 -0400
-Received: by wyf19 with SMTP id 19so6450765wyf.0
-	for <grub-devel@gnu.org>; Tue, 12 Apr 2011 00:34:07 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:message-id:date:from:user-agent:mime-version:to
-	:subject:references:in-reply-to:x-enigmail-version:content-type;
-	bh=Qh1aMEqWsxoWXrA3yCgQwPeR+4O5rFKDahFd8cFdNZc=;
-	b=GyLX1GW2FPMtE6bSNRyaHr0vmNQKz9xXQtc2JbdyfgcAGaRp3HQf8olcQeW2Q8VpxC
-	mi2katdfZcLIQxAOTk+aWiQoBNABVkGepemp16n+ulI8zuoGBbwt9LDKof1pyLxINa50
-	eMi1Ln0+TdBJQgla65CnRXi5EpJCU883iRIdk=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=ViT7LzjX0soc+2TtU3bmWEHh0Vue+8Yy1sFhOJ8cvK+69KwPZgdwEPO0x/BY10POGn
-	vdfOkBCBfmjZ/nbHDZeqn5aHjcpN6HIuzOuTe6s0aBGyw7ZScIh5QOmUE+aDpuXXoVZ7
-	f9YhmqCMadeAQX8g9Vpx1qb/3iHjv9fm3pGaE=
-Received: by 10.216.230.153 with SMTP id j25mr3731967weq.22.1302593606262;
-	Tue, 12 Apr 2011 00:33:26 -0700 (PDT)
-Received: from debian.x201.phnet (public-docking-hg-4-192.ethz.ch
-	[129.132.244.192])
-	by mx.google.com with ESMTPS id d6sm3018750wer.26.2011.04.12.00.33.24
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Tue, 12 Apr 2011 00:33:25 -0700 (PDT)
-Message-ID: <4DA4003A.2050600@gmail.com>
-Date: Tue, 12 Apr 2011 09:33:14 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.2.15) Gecko/20110402 Iceowl/1.0b2 Icedove/3.1.9
+	(envelope-from <sonu.itbhu@googlemail.com>) id 1Q9Z76-0004NO-Vr
+	for grub-devel@gnu.org; Tue, 12 Apr 2011 04:38:21 -0400
+Received: by qwa26 with SMTP id 26so4862140qwa.0
+	for <grub-devel@gnu.org>; Tue, 12 Apr 2011 01:38:20 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=googlemail.com; s=gamma;
+	h=domainkey-signature:mime-version:sender:in-reply-to:references:from
+	:date:x-google-sender-auth:message-id:subject:to:content-type;
+	bh=Y1Cbx1KiPAdv36eKRXiEnX1YF125DE03JGXp/gDKJrI=;
+	b=mWnHdjgimO8IsLK6NDj0JlIeAwfGYxh+8yoc3/3OPBiAjN06SOdtDVF4UC1NAiZhXP
+	XZQ2eHzkC3p9vQ8UJoFD0Lv8UTUzIQAwsbms/3XyyhycTc/1hA+vyqY4Na6BHGus6YEa
+	tvvKAvlmMFYjFxlo81K5LL6wE5QTQBcoroCmI=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=googlemail.com; s=gamma;
+	h=mime-version:sender:in-reply-to:references:from:date
+	:x-google-sender-auth:message-id:subject:to:content-type;
+	b=mkI4sRkZocZbUasCtXTPT/yu8Smwtp16aKTe2xtzwNAP/LW90AJ0ADw6taVr8DPSBC
+	6M38+4FOvUDocOwLHNoSfTySFmFZlHIYLOR6KhxQYYvi/vnULEViRAWSM0UrbN2YOdZ6
+	mCRM16fYwhth7q79AiWixok+ZaBkcIlIwj/vg=
+Received: by 10.229.62.209 with SMTP id y17mr4563464qch.196.1302597500246;
+	Tue, 12 Apr 2011 01:38:20 -0700 (PDT)
 MIME-Version: 1.0
-To: grub-devel@gnu.org
+Sender: sonu.itbhu@googlemail.com
+Received: by 10.229.101.199 with HTTP; Tue, 12 Apr 2011 01:38:00 -0700 (PDT)
+In-Reply-To: <4DA3F9B4.8020001@gmail.com>
+References: <BANLkTikRZbvY6BNWGj=gT=qPQUP9ywu+dw@mail.gmail.com>
+	<4DA3F9B4.8020001@gmail.com>
+From: Harshit Jain <hjain.itbhu@gmail.com>
+Date: Tue, 12 Apr 2011 14:08:00 +0530
+X-Google-Sender-Auth: Iq6zbQK_PhSCqORfD9q79gvkAn4
+Message-ID: <BANLkTimmqQR6aTDEPsTd15zV3mHLj6z9CQ@mail.gmail.com>
 Subject: Re: Issues with grub.cfg
-References: <BANLkTikRZbvY6BNWGj=gT=qPQUP9ywu+dw@mail.gmail.com>	<4DA3FB00.7040706@gmail.com>
-	<BANLkTikotuu6zU_ebxSg-4TWeZn0gzD4kA@mail.gmail.com>
-In-Reply-To: <BANLkTikotuu6zU_ebxSg-4TWeZn0gzD4kA@mail.gmail.com>
-X-Enigmail-Version: 1.1.2
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig2A13361FBE3A397846D6069A"
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary=0016e6546e0649993904a0b49d44
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 74.125.82.169
+X-Received-From: 209.85.216.41
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -64,44 +57,126 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 12 Apr 2011 07:34:10 -0000
+X-List-Received-Date: Tue, 12 Apr 2011 08:38:33 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig2A13361FBE3A397846D6069A
+--0016e6546e0649993904a0b49d44
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On 12.04.2011 09:29, Harshit Jain wrote:
-> /dev/sdb1:/dev/sdb1:GNU/Linux, with Linux
-> 2.6.35-22-generic:/boot/vmlinuz-2.6.35-22-generic:/boot/initrd.img-2.6.=
-35-22-generic:root=3DUUID=3D9170712c-b76f-4363-b993-76c90d50b997
-> ro
-> /dev/sdb1:/dev/sdb1:GNU/Linux, with Linux 2.6.35-22-generic (recovery
-> mode):/boot/vmlinuz-2.6.35-22-generic:/boot/initrd.img-2.6.35-22-generi=
-c:root=3DUUID=3D9170712c-b76f-4363-b993-76c90d50b997
-> ro single
-This output is obviously wrong. linux-boot-prober isn't maintained by us
-but by debian-boot team.
+2011/4/12 Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com>
+
+> On 12.04.2011 08:48, Harshit Jain wrote:
+> >
+> > 1) GRUB shell is able to detect the label 'rpool' for booting
+> > Openindiana. However, on selecting menuentry named 'Solaris' computer
+> > reboots without giving any output.
+> This one is because of the bug in 32-bit Opensolaris kernel. I thought
+> they already fixed it. Following patch will ignore bogus values in
+> multiboot header:
+>
+> =3D=3D=3D modified file 'grub-core/loader/i386/multiboot_mbi.c'
+> --- grub-core/loader/i386/multiboot_mbi.c       2010-09-29 21:51:12 +0000
+> +++ grub-core/loader/i386/multiboot_mbi.c       2010-12-18 13:31:58 +0000
+> @@ -101,7 +101,7 @@
+>                         "unsupported flag: 0x%x", header->flags);
+>     }
+>
+> -  if (header->flags & MULTIBOOT_AOUT_KLUDGE)
+> +  if (0)//(header->flags & MULTIBOOT_AOUT_KLUDGE)
+>     {
+>       int offset =3D ((char *) header - buffer -
+>                    (header->header_addr - header->load_addr));
+>
+> Now, I am getting following error :
+error: out of memory
+error: you need to load the multiboot kernel first
+
+>
+>
+> --
+> Regards
+> Vladimir '=CF=86-coder/phcoder' Serbinenko
+>
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
+>
+
 
 --=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+Harshit Jain,
+B.Tech Part IV,
+Computer Science and Engineering,
+IT-BHU, Varanasi.
+Work Email: harshit.jain.cse07@itbhu.ac.in
+
+--0016e6546e0649993904a0b49d44
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<br><br><div class=3D"gmail_quote">2011/4/12 Vladimir &#39;=CF=86-coder/phc=
+oder&#39; Serbinenko <span dir=3D"ltr">&lt;<a href=3D"mailto:phcoder@gmail.=
+com">phcoder@gmail.com</a>&gt;</span><br><blockquote class=3D"gmail_quote" =
+style=3D"margin: 0pt 0pt 0pt 0.8ex; border-left: 1px solid rgb(204, 204, 20=
+4); padding-left: 1ex;">
+
+<div class=3D"im">On 12.04.2011 08:48, Harshit Jain wrote:<br>
+&gt;<br>
+&gt; 1) GRUB shell is able to detect the label &#39;rpool&#39; for booting<=
+br>
+&gt; Openindiana. However, on selecting menuentry named &#39;Solaris&#39; c=
+omputer<br>
+&gt; reboots without giving any output.<br>
+</div>This one is because of the bug in 32-bit Opensolaris kernel. I though=
+t<br>
+they already fixed it. Following patch will ignore bogus values in<br>
+multiboot header:<br>
+<br>
+=3D=3D=3D modified file &#39;grub-core/loader/i386/multiboot_mbi.c&#39;<br>
+--- grub-core/loader/i386/multiboot_mbi.c =C2=A0 =C2=A0 =C2=A0 2010-09-29 2=
+1:51:12 +0000<br>
++++ grub-core/loader/i386/multiboot_mbi.c =C2=A0 =C2=A0 =C2=A0 2010-12-18 1=
+3:31:58 +0000<br>
+@@ -101,7 +101,7 @@<br>
+ =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 &quot;unsupported flag: 0x%x&quot;, header-&gt;flags);<br>
+ =C2=A0 =C2=A0 }<br>
+<br>
+- =C2=A0if (header-&gt;flags &amp; MULTIBOOT_AOUT_KLUDGE)<br>
++ =C2=A0if (0)//(header-&gt;flags &amp; MULTIBOOT_AOUT_KLUDGE)<br>
+ =C2=A0 =C2=A0 {<br>
+ =C2=A0 =C2=A0 =C2=A0 int offset =3D ((char *) header - buffer -<br>
+ =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0(head=
+er-&gt;header_addr - header-&gt;load_addr));<br>
+<br></blockquote><div>Now, I am getting following error :<br>error: out of =
+memory<br>error: you need to load the multiboot kernel first <br></div><blo=
+ckquote class=3D"gmail_quote" style=3D"margin: 0pt 0pt 0pt 0.8ex; border-le=
+ft: 1px solid rgb(204, 204, 204); padding-left: 1ex;">
 
 
+<br>
+<br>
+--<br>
+Regards<br>
+<font color=3D"#888888">Vladimir &#39;=CF=86-coder/phcoder&#39; Serbinenko<=
+br>
+<br>
+<br>
+</font><br>_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
+<a href=3D"http://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bla=
+nk">http://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
+<br></blockquote></div><br><br clear=3D"all"><br>-- <br>Harshit Jain,<br>B.=
+Tech Part IV,<br>Computer Science and Engineering,<br>IT-BHU, Varanasi.<br>=
+Work Email: <a href=3D"mailto:harshit.jain.cse07@itbhu.ac.in" target=3D"_bl=
+ank">harshit.jain.cse07@itbhu.ac.in</a>=C2=A0 <br>
 
---------------enig2A13361FBE3A397846D6069A
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+<br>
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.11 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iF4EAREKAAYFAk2kADoACgkQNak7dOguQgmZmgEAso4jWfruQQ2Vlrw+XmtGSUqY
-GAsnhKL5qUX+LaTXVoQA/RjEhcGGiz1/n6/zLayAl43StbnVH8/PWKOCXS9zjBDX
-=c0Ea
------END PGP SIGNATURE-----
-
---------------enig2A13361FBE3A397846D6069A--
+--0016e6546e0649993904a0b49d44--
 
