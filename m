@@ -1,54 +1,33 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1QAeHF-0005dW-9I
-	for mharc-grub-devel@gnu.org; Fri, 15 Apr 2011 04:21:17 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:58077)
+	id 1QAopl-0006qC-B9
+	for mharc-grub-devel@gnu.org; Fri, 15 Apr 2011 15:37:37 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:38814)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <seth.goldberg@oracle.com>) id 1QAeHB-0005cT-2u
-	for grub-devel@gnu.org; Fri, 15 Apr 2011 04:21:16 -0400
+	(envelope-from <schauba@g.clemson.edu>) id 1QAopj-0006oz-97
+	for grub-devel@gnu.org; Fri, 15 Apr 2011 15:37:35 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <seth.goldberg@oracle.com>) id 1QAeH9-00028m-RB
-	for grub-devel@gnu.org; Fri, 15 Apr 2011 04:21:12 -0400
-Received: from rcsinet10.oracle.com ([148.87.113.121]:19648)
+	(envelope-from <schauba@g.clemson.edu>) id 1QAopi-0005ii-Ch
+	for grub-devel@gnu.org; Fri, 15 Apr 2011 15:37:35 -0400
+Received: from mail-yx0-f169.google.com ([209.85.213.169]:48231)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <seth.goldberg@oracle.com>) id 1QAeH9-00027d-L9
-	for grub-devel@gnu.org; Fri, 15 Apr 2011 04:21:11 -0400
-Received: from rcsinet15.oracle.com (rcsinet15.oracle.com [148.87.113.117])
-	by rcsinet10.oracle.com (Switch-3.4.2/Switch-3.4.2) with ESMTP id
-	p3F8L7hl004696
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
-	for <grub-devel@gnu.org>; Fri, 15 Apr 2011 08:21:08 GMT
-Received: from acsmt358.oracle.com (acsmt358.oracle.com [141.146.40.158])
-	by rcsinet15.oracle.com (Switch-3.4.2/Switch-3.4.1) with ESMTP id
-	p3F8L6o2019546
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NO)
-	for <grub-devel@gnu.org>; Fri, 15 Apr 2011 08:21:07 GMT
-Received: from abhmt008.oracle.com (abhmt008.oracle.com [141.146.116.17])
-	by acsmt358.oracle.com (8.12.11.20060308/8.12.11) with ESMTP id
-	p3F8J642015886
-	for <grub-devel@gnu.org>; Fri, 15 Apr 2011 03:19:06 -0500
-Received: from [10.45.108.211] (/166.205.138.79)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Fri, 15 Apr 2011 01:19:05 -0700
-Subject: Re: Grub2 EFI: Image loading from USB takes too long
-References: <775884.3554.qm@web120005.mail.ne1.yahoo.com>
-	<4D9F38C9.3090203@gmail.com>
-	<BANLkTimtBiZAf6D8P5RC=Mbwa_KFDbW2zA@mail.gmail.com>
-	<4DA7EBF3.8090007@gmail.com>
-From: Seth Goldberg <seth.goldberg@oracle.com>
-Content-Type: text/plain;
-	charset=utf-8
-X-Mailer: iPhone Mail (8G4)
-In-Reply-To: <4DA7EBF3.8090007@gmail.com>
-Message-Id: <403ECF28-B18C-48DC-855A-DB28FD81AE41@oracle.com>
-Date: Thu, 14 Apr 2011 22:18:57 -1000
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Transfer-Encoding: quoted-printable
-Mime-Version: 1.0 (iPhone Mail 8G4)
-X-Source-IP: acsmt358.oracle.com [141.146.40.158]
-X-Auth-Type: Internal IP
-X-CT-RefId: str=0001.0A090203.4DA7FFF3.0098:SCFSTAT5015188,ss=1,fgs=0
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-X-Received-From: 148.87.113.121
+	(envelope-from <schauba@g.clemson.edu>) id 1QAopi-0005ie-AO
+	for grub-devel@gnu.org; Fri, 15 Apr 2011 15:37:34 -0400
+Received: by yxt33 with SMTP id 33so1615771yxt.0
+	for <grub-devel@gnu.org>; Fri, 15 Apr 2011 12:37:33 -0700 (PDT)
+MIME-Version: 1.0
+Received: by 10.42.97.194 with SMTP id p2mr2794267icn.121.1302896252996; Fri,
+	15 Apr 2011 12:37:32 -0700 (PDT)
+Sender: schauba@g.clemson.edu
+Received: by 10.231.37.6 with HTTP; Fri, 15 Apr 2011 12:37:32 -0700 (PDT)
+Date: Fri, 15 Apr 2011 15:37:32 -0400
+X-Google-Sender-Auth: d3O1PzcnGB7wH_xeY-TurOonVGc
+Message-ID: <BANLkTin7C4gkc5wEbGY9NQDCxP2B_KHjYQ@mail.gmail.com>
+Subject: Make grub treat a virtual hard disk as a physical hard disk
+From: Swapnesh Chaubal <schauba@clemson.edu>
+To: grub-devel@gnu.org
+Content-Type: multipart/alternative; boundary=20cf303bf94e56ccb304a0fa2cb7
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+X-Received-From: 209.85.213.169
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,40 +40,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 15 Apr 2011 08:21:16 -0000
+X-List-Received-Date: Fri, 15 Apr 2011 19:37:36 -0000
 
-This problem is present, at least, on ZFS.
+--20cf303bf94e56ccb304a0fa2cb7
+Content-Type: text/plain; charset=ISO-8859-1
 
-  --S
+Hey,
 
-On Apr 14, 2011, at 8:55 PM, Vladimir '=CF=86-coder/phcoder' Serbinenko<phco=
-der@gmail.com> wrote:
+I am working on booting a physical machine using VHD files (regarding which
+I have not accomplished much) and I believe one way to go about it would be
+to make grub treat a virtual hard disk as physical hard disk. This way, the
+physical machine does not need to know what it is booting from and the rest
+of the booting and running should proceed as it normally does.
 
-> On 15.04.2011 04:45, Bean wrote:
->> Hi,
->>=20
->> I believe this is caused by the read algorithm of grub2. If the file
->> is continuous, grub legacy will read it in one pass, while grub2 will
->> break it up into small blocks, this will slow it down dramatically. I
->> haven't tested efi, but in bios mode, sometimes it takes twice as long
->> for grub2 to read the same file.
->>=20
-> That's why I asked which fs it is. On an FS like ext2 or fat Both GRUBs
-> are limited by the need of rereading indirect blocks or FAT chain (sure
-> this can be aleviated by buffering and merging the nodes but neither
-> GRUB Legacy nor GRUB2 does it). Currently it makes difference only on
-> extent-based filesystems like ext, xfs or btrfs. I don't want to embark
-> on adding another code path in grub_disk_read before having enough info
-> to confirm this theory yet neither the original reporter nor the others
-> answered which FS they conducted experiments on.
->=20
-> --=20
-> Regards
-> Vladimir '=CF=86-coder/phcoder' Serbinenko
->=20
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
+Is there any way to achieve this?
+
+Thanks and Regards,
+Swapnesh
+
+--20cf303bf94e56ccb304a0fa2cb7
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+
+Hey,<br><br>I am working on booting a physical machine using VHD files (reg=
+arding which I have not accomplished much) and I believe one way to go abou=
+t it would be to make grub treat a virtual hard disk as physical hard disk.=
+ This way, the physical machine does not need to know what it is booting fr=
+om and the rest of the booting and running should proceed as it normally do=
+es.<br>
+<br>Is there any way to achieve this?<br><br>Thanks and Regards,<br>Swapnes=
+h<br>
+
+--20cf303bf94e56ccb304a0fa2cb7--
 
