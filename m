@@ -1,42 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1QBMS9-0004ft-Og
-	for mharc-grub-devel@gnu.org; Sun, 17 Apr 2011 03:31:29 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:50233)
+	id 1QBMTO-00050J-Jk
+	for mharc-grub-devel@gnu.org; Sun, 17 Apr 2011 03:32:46 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:50370)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <elhamrastgoo@gmail.com>) id 1QBMS7-0004ev-IC
-	for grub-devel@gnu.org; Sun, 17 Apr 2011 03:31:28 -0400
+	(envelope-from <elhamrastgoo@gmail.com>) id 1QBMTL-0004zD-Ub
+	for grub-devel@gnu.org; Sun, 17 Apr 2011 03:32:44 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <elhamrastgoo@gmail.com>) id 1QBMS6-00079d-Q7
-	for grub-devel@gnu.org; Sun, 17 Apr 2011 03:31:27 -0400
-Received: from mail-vx0-f169.google.com ([209.85.220.169]:62242)
+	(envelope-from <elhamrastgoo@gmail.com>) id 1QBMTL-0007KY-1w
+	for grub-devel@gnu.org; Sun, 17 Apr 2011 03:32:43 -0400
+Received: from mail-vw0-f41.google.com ([209.85.212.41]:38834)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <elhamrastgoo@gmail.com>) id 1QBMS6-00079Z-Nw
-	for grub-devel@gnu.org; Sun, 17 Apr 2011 03:31:26 -0400
-Received: by vxk20 with SMTP id 20so3921214vxk.0
-	for <grub-devel@gnu.org>; Sun, 17 Apr 2011 00:31:26 -0700 (PDT)
+	(envelope-from <elhamrastgoo@gmail.com>) id 1QBMTK-0007KU-Ne
+	for grub-devel@gnu.org; Sun, 17 Apr 2011 03:32:42 -0400
+Received: by vws4 with SMTP id 4so3919107vws.0
+	for <grub-devel@gnu.org>; Sun, 17 Apr 2011 00:32:42 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:mime-version:from:date:message-id:subject:to
-	:content-type; bh=qflnefU7G+cqTbq996BpagLDLl75WkR9Lh48w05YAaE=;
-	b=GOoadYBn5yql/RqioWkA+AQulsAloDxm1xb9vc39PUOKbbyK21Ey0ai8lXd3E3q2/f
-	HNxfOudhy+LypMGQW5Ql4JZDMWdT1JnikW2kf4QeUmYD7Wu3P7qHcdrr9h7BmTXluUM9
-	+GShnegzPVYHBStrPTq+xpVtE0dFTywkRqrXQ=
+	:content-type; bh=+ui4vKplkYiD4ZlzpFidWsyJ7pWhT8boS/g99Caarsk=;
+	b=MLO06lPQz0dFxOX1lbM5/0zYRkSPmvbglIjo1o4Ojx0p8+sClJaE9EMz2LCnUGmr4H
+	hNAmvFARGF86eJpKE5NZHGqR90L1yxIhbesTKULbPrfFPnMc8KpnIdpOr5yx+VCZVu7Q
+	jBjJ47lM7HlU3C9EWsrPOIH63ORQPhlAXPf8U=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=mime-version:from:date:message-id:subject:to:content-type;
-	b=DKmIuOx5vSjllejs7fHjP30lu92KKUAoGHWOjuKSJI952vlgp3BsO0Hw/UiPd5aDKO
-	Xy0dvlYPJELA1QeYyaFsNzUknrVIwcc0m8PJ3urRrNoDpqO41vtVhET/J7+dZDRCAJ49
-	vUjzcxQ64u8+1AvZQF/jJDcDQWJ97wRUtcMWM=
-Received: by 10.52.72.14 with SMTP id z14mr5543397vdu.68.1303025486170; Sun,
-	17 Apr 2011 00:31:26 -0700 (PDT)
+	b=EvOmQcxTJ4nddF7p2ZbceT2guZ2/xPMu5Q9NE6nA/DrcZbzXHDNLQngrGVTvHwkRtU
+	TnddkWbuxHoPoXkOzZCdoojT6/tNJ+RMONHFSpQUxVVpNAmfNgtx3YRefuCe1RTiQajV
+	MLhTQ5s+mQa2BhHB9Vj3AAsN840x1tjC9KTP0=
+Received: by 10.52.72.14 with SMTP id z14mr5544484vdu.68.1303025562228; Sun,
+	17 Apr 2011 00:32:42 -0700 (PDT)
 MIME-Version: 1.0
-Received: by 10.52.155.34 with HTTP; Sun, 17 Apr 2011 00:31:06 -0700 (PDT)
+Received: by 10.52.155.34 with HTTP; Sun, 17 Apr 2011 00:32:22 -0700 (PDT)
 From: Elham Rastgoo <elhamrastgoo@gmail.com>
-Date: Sun, 17 Apr 2011 08:31:06 +0100
-Message-ID: <BANLkTikE=4=X59ZtTwwP_mHKrA+ocZWP2Q@mail.gmail.com>
-Subject: why grub theme doesn't work?!
+Date: Sun, 17 Apr 2011 08:32:22 +0100
+Message-ID: <BANLkTikc+Jh-cC_5Hu61bPgtmJDyzoaNjw@mail.gmail.com>
+Subject: How can write the menu grub on the right in arabic language?
 To: grub-devel@gnu.org
-Content-Type: multipart/alternative; boundary=20cf307cfe783c8a6804a1184345
+Content-Type: multipart/alternative; boundary=20cf307cfe78c5184804a1184765
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 209.85.220.169
+X-Received-From: 209.85.212.41
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -49,33 +49,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 17 Apr 2011 07:31:28 -0000
+X-List-Received-Date: Sun, 17 Apr 2011 07:32:44 -0000
 
---20cf307cfe783c8a6804a1184345
+--20cf307cfe78c5184804a1184765
 Content-Type: text/plain; charset=ISO-8859-1
 
-Hi
-why grub theme doesn't work?!
-I set GRUB_THEME in /etc/default/grub and run grub-mkconfig -o
-/boot/grub/grub.cfg
-after that run it makes some line in the grub.cfg
-but after reboot system  background is black!!!
+ When I write the menu grub in arabic language and move title to  the right
+   in grub.cfg , it just stays on  the left :(
+   Whereas I can move english title to the left or right !!!
+   why??
+   I use grub-1.99~rc
+   --
+   Best Regards
+   E.R
 
--- 
-Best Regards
-E.R
-
---20cf307cfe783c8a6804a1184345
+--20cf307cfe78c5184804a1184765
 Content-Type: text/html; charset=ISO-8859-1
 Content-Transfer-Encoding: quoted-printable
 
-<div dir=3D"ltr">Hi<br>why grub theme doesn&#39;t work?!<br>I set GRUB_THEM=
-E in /etc/default/grub and run grub-mkconfig -o /boot/grub/grub.cfg<br>afte=
-r that run it makes some line in the grub.cfg<br>but after reboot system=A0=
- background is black!!!<br clear=3D"all">
-
-<br>-- <br><div dir=3D"ltr">Best Regards<br>E.R</div><br>
+<div dir=3D"ltr">=A0When I write the menu grub in arabic language and move =
+title to =A0the right<br>
+ =A0 =A0in grub.cfg , it just stays on =A0the left :(<br>
+ =A0 =A0Whereas I can move english title to the left or right !!!<br>
+ =A0 =A0why??<br>
+ =A0 =A0I use grub-1.99~rc<br>
+ =A0 =A0--<br>
+ =A0 =A0Best Regards<br>
+ =A0 =A0E.R<br clear=3D"all"><br><br>
 </div>
 
---20cf307cfe783c8a6804a1184345--
+--20cf307cfe78c5184804a1184765--
 
