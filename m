@@ -1,56 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1QBMhK-0006Ge-F5
-	for mharc-grub-devel@gnu.org; Sun, 17 Apr 2011 03:47:10 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:53199)
+	id 1QBlX5-0003w2-Kt
+	for mharc-grub-devel@gnu.org; Mon, 18 Apr 2011 06:18:15 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:48430)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1QBMhI-0006GY-M7
-	for grub-devel@gnu.org; Sun, 17 Apr 2011 03:47:09 -0400
+	(envelope-from <elhamrastgoo@gmail.com>) id 1QBlWz-0003vv-Bs
+	for grub-devel@gnu.org; Mon, 18 Apr 2011 06:18:14 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1QBMhH-0000rk-Mb
-	for grub-devel@gnu.org; Sun, 17 Apr 2011 03:47:08 -0400
-Received: from mail-wy0-f169.google.com ([74.125.82.169]:37126)
+	(envelope-from <elhamrastgoo@gmail.com>) id 1QBlWr-0006xJ-AU
+	for grub-devel@gnu.org; Mon, 18 Apr 2011 06:18:09 -0400
+Received: from mail-vx0-f169.google.com ([209.85.220.169]:47142)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1QBMhH-0000rg-IU
-	for grub-devel@gnu.org; Sun, 17 Apr 2011 03:47:07 -0400
-Received: by wyf19 with SMTP id 19so3889349wyf.0
-	for <grub-devel@gnu.org>; Sun, 17 Apr 2011 00:47:06 -0700 (PDT)
+	(envelope-from <elhamrastgoo@gmail.com>) id 1QBlWr-0006x6-5W
+	for grub-devel@gnu.org; Mon, 18 Apr 2011 06:18:01 -0400
+Received: by vxk20 with SMTP id 20so4555196vxk.0
+	for <grub-devel@gnu.org>; Mon, 18 Apr 2011 03:18:00 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:message-id:date:from:user-agent:mime-version:to
-	:subject:references:in-reply-to:x-enigmail-version:content-type;
-	bh=wSAnpVXGanbyhL3O5uckvhFhsD7QCza1EsB6wPaS/GU=;
-	b=ZDDVGmKYBWadjlqnQJnTO7Y22ba+HJSYaz//CHWIO66/hNHj0W2Zlsy3IqaIfxHdbl
-	1sCXZ//Nru9MNGVTcyMdzNqtQ52uOPQ8Q9DjNwV9PX/l4HP21y0P4oZ17t01iMsr45eF
-	nBtv1hTk/8jNr2uHGpLZQrZAN881ZO8V3oGo8=
+	h=domainkey-signature:mime-version:from:date:message-id:subject:to
+	:content-type; bh=4E5j/k8LSXd1HgoSe2iAtKDk2794cJ1yWXKxN+wymhw=;
+	b=UAwBIzSwOO2AKtPSOTlHPyAJIZd6a+gcS3rU8CbK7D6RrVd+mCq0+HbLVJ09OEuSp5
+	Mo9ZXavTp/TRf5ucZnlWhAQIqrNmmWACPJ5bMpAPUWJA8znhxXBRgbwH/lCKa5gaZVNa
+	zypc4WCSa7z1PaWa5sUQ38ieX/aSSelivMIH8=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=h82u2UOk2WYsCeVPEntCOqri9j3xSRUYNaZP8UUQkk9VD5UBtTq60M69J/im0uRxKV
-	SJd4iFS5H3Z+9BXxWZm1ms1ElQOeIyjPVTb8s43xlnmwrSIoHR0JuvxpLL3BLWYMq0h9
-	UcR5tLV19u4I1pxVJUDCHRBDkOF1pZR3S+xc8=
-Received: by 10.216.143.134 with SMTP id l6mr1161264wej.2.1303026426829;
-	Sun, 17 Apr 2011 00:47:06 -0700 (PDT)
-Received: from debian.x201.phnet (gprs45.swisscom-mobile.ch [193.247.250.45])
-	by mx.google.com with ESMTPS id
-	r80sm2014934wei.39.2011.04.17.00.47.03
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Sun, 17 Apr 2011 00:47:05 -0700 (PDT)
-Message-ID: <4DAA9AF3.8040509@gmail.com>
-Date: Sun, 17 Apr 2011 09:46:59 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.2.15) Gecko/20110402 Iceowl/1.0b2 Icedove/3.1.9
+	h=mime-version:from:date:message-id:subject:to:content-type;
+	b=Tc1PqGX/fO4GWIfhG8fuPV1E5XlvVFC8xnDgacrD1n13gtWoXlA7IttXUjlGMcfUPN
+	qdVrDcIx485mRSInwQbpW5NYAFxlpLVKirrTTgGDH/TazGCrN+5kZF60K0MZ9WgII5s5
+	OgGkTehJg6kTcUnHjSFY/VEShzp2tPyHj1eXM=
+Received: by 10.52.100.5 with SMTP id eu5mr1614751vdb.268.1303121782103; Mon,
+	18 Apr 2011 03:16:22 -0700 (PDT)
 MIME-Version: 1.0
+Received: by 10.52.155.34 with HTTP; Mon, 18 Apr 2011 03:16:02 -0700 (PDT)
+From: Elham Rastgoo <elhamrastgoo@gmail.com>
+Date: Mon, 18 Apr 2011 11:16:02 +0100
+Message-ID: <BANLkTimrTgPAK0dkH-i77Kytf0ph+M=X_A@mail.gmail.com>
+Subject: How can write the menu grub on the right in arabic language?
 To: grub-devel@gnu.org
-Subject: Re: How can write the menu grub on the right in arabic language?
-References: <BANLkTikc+Jh-cC_5Hu61bPgtmJDyzoaNjw@mail.gmail.com>
-In-Reply-To: <BANLkTikc+Jh-cC_5Hu61bPgtmJDyzoaNjw@mail.gmail.com>
-X-Enigmail-Version: 1.1.2
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig99B83A6304EBE3EAB01A3FE1"
+Content-Type: multipart/alternative; boundary=20cf3071cf9aebdea104a12eae5e
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 74.125.82.169
+X-Received-From: 209.85.220.169
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,53 +49,176 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 17 Apr 2011 07:47:09 -0000
+X-List-Received-Date: Mon, 18 Apr 2011 10:18:14 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig99B83A6304EBE3EAB01A3FE1
+--20cf3071cf9aebdea104a12eae5e
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On 17.04.2011 09:32, Elham Rastgoo wrote:
 >  When I write the menu grub in arabic language and move title to  the
 > right
 >    in grub.cfg , it just stays on  the left :(
 >    Whereas I can move english title to the left or right !!!
 >    why??
-What exactly do you do? Can you attach your configfile/themes in question=
-?
+What exactly do you do? Can you attach your configfile/themes in question?
 >    I use grub-1.99~rc
->    --
->    Best Regards
->    E.R
->
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
+
+my config(grub.cfg) file is :
+function load_video {
+  insmod vbe
+  insmod vga
+  insmod video_bochs
+  insmod video_cirrus
+}
+
+insmod part_msdos
+insmod ext2
+set root=3D'(hd1,msdos5)'
+search --no-floppy --fs-uuid --set=3Droot 48702a16-46c1-4096-9b37-e391d675b=
+03e
+if loadfont /grub/unifont.pf2 ; then
+  set gfxmode=3D640x480
+  load_video
+  insmod gfxterm
+fi
+terminal_output gfxterm
+insmod part_msdos
+insmod ext2
+set root=3D'(hd1,msdos5)'
+search --no-floppy --fs-uuid --set=3Droot 48702a16-46c1-4096-9b37-e391d675b=
+03e
+insmod tga
+insmod gfxmenu
+insmod png
+set theme=3D($root)/grub/themes/winter/theme.txt
+insmod part_msdos
+insmod ext2
+set root=3D'(hd1,msdos5)'
+search --no-floppy --fs-uuid --set=3Droot 48702a16-46c1-4096-9b37-e391d675b=
+03e
+set locale_dir=3D($root)/grub/locale
+set lang=3Dar
+insmod gettext
+set timeout=3D5
+
+menuentry"
+=D9=81=D8=AF=D9=88=D8=B1=D8=A7" --class gnu-linux --class gnu --class os { =
+load_video
+    set gfxpayload=3Dkeep
+    insmod part_msdos
+    insmod ext2
+    set root=3D'(hd0,msdos5)'
+    search --no-floppy --fs-uuid --set=3Droot
+014b53c2-f654-4346-ace0-be9a8c5344aa
+    echo    'Loading Linux-2.6.31.5-127-fedora.i686.PAE ...'
+    linux /vmlinuz-2.6.31.5-127.fc12.i686.PAE root=3D/dev/sda6
+    echo    'Loading initial ramdisk ...'
+    initrd /initramfs-2.6.31.5-127.fc12.i686.PAE.img
+}
+
+At first I wanted to write arabic fedora on the right, but it just stayed o=
+n
+the left in menu grub,
+so I tryed to attach theme to grub, I wanted to write arabic fedora on the
+write by align label in theme
+but themes attached didn't work (show black page without anything)
+I've download themes from
+ http://download.savannah.gnu.org/releases/grub-extras/
+when I remove all of theme's line except terminal-box and desktop-image
+it work and grub shows just desktop image
+I'm confused :(
+
 
 
 --=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+Best Regards
+E.R
+
+--20cf3071cf9aebdea104a12eae5e
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr">&gt; =C2=A0When I write the menu grub in arabic language a=
+nd move title to =C2=A0the<br>
+&gt; right<br>
+&gt; =C2=A0 =C2=A0in grub.cfg , it just stays on =C2=A0the left :(<br>
+&gt; =C2=A0 =C2=A0Whereas I can move english title to the left or right !!!=
+<br>
+&gt; =C2=A0 =C2=A0why??<br>
+What exactly do you do? Can you attach your configfile/themes in question?<=
+br>
+&gt; =C2=A0 =C2=A0I use grub-1.99~rc<br>=C2=A0 <br>my config(grub.cfg) file=
+ is :<br>function load_video {<br>=C2=A0 insmod vbe<br>=C2=A0 insmod vga<br=
+>=C2=A0 insmod video_bochs<br>=C2=A0 insmod video_cirrus<br>}<br><br>insmod=
+ part_msdos<br>insmod ext2<br>
+
+set root=3D&#39;(hd1,msdos5)&#39;<br>search --no-floppy --fs-uuid --set=3Dr=
+oot 48702a16-46c1-4096-9b37-e391d675b03e<br>if loadfont /grub/unifont.pf2 ;=
+ then<br>=C2=A0 set gfxmode=3D640x480<br>=C2=A0 load_video<br>=C2=A0 insmod=
+ gfxterm<br>fi<br>
+
+terminal_output gfxterm<br>insmod part_msdos<br>insmod ext2<br>set root=3D&=
+#39;(hd1,msdos5)&#39;<br>search --no-floppy --fs-uuid --set=3Droot 48702a16=
+-46c1-4096-9b37-e391d675b03e<br>insmod tga<br>insmod gfxmenu<br>insmod png<=
+br>
+
+set theme=3D($root)/grub/themes/winter/theme.txt<br>insmod part_msdos<br>in=
+smod ext2<br>set root=3D&#39;(hd1,msdos5)&#39;<br>search --no-floppy --fs-u=
+uid --set=3Droot 48702a16-46c1-4096-9b37-e391d675b03e<br>set locale_dir=3D(=
+$root)/grub/locale<br>
+
+set lang=3Dar<br>insmod gettext<br>set timeout=3D5<br>=C2=A0=C2=A0=C2=A0 <b=
+r>menuentry&quot; =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =D9=81=D8=AF=D9=88=D8=B1=D8=A7&quot; --class gnu-linux --class gnu --cl=
+ass os { load_video<br>=C2=A0=C2=A0=C2=A0 set gfxpayload=3Dkeep<br>
 
 
+=C2=A0=C2=A0=C2=A0 insmod part_msdos<br>=C2=A0=C2=A0=C2=A0 insmod ext2<br>=
+=C2=A0=C2=A0=C2=A0 set root=3D&#39;(hd0,msdos5)&#39;<br>=C2=A0=C2=A0=C2=A0 =
+search --no-floppy --fs-uuid --set=3Droot 014b53c2-f654-4346-ace0-be9a8c534=
+4aa<br>=C2=A0=C2=A0=C2=A0 echo=C2=A0=C2=A0=C2=A0 &#39;Loading Linux-2.6.31.=
+5-127-fedora.i686.PAE ...&#39;<br>
 
---------------enig99B83A6304EBE3EAB01A3FE1
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+=C2=A0=C2=A0=C2=A0 linux /vmlinuz-2.6.31.5-127.fc12.i686.PAE root=3D/dev/sd=
+a6<br>=C2=A0=C2=A0=C2=A0 echo=C2=A0=C2=A0=C2=A0 &#39;Loading initial ramdis=
+k ...&#39;<br>=C2=A0=C2=A0=C2=A0 initrd /initramfs-2.6.31.5-127.fc12.i686.P=
+AE.img<br>}<br><br>At first I wanted to write arabic fedora on the right, b=
+ut it just stayed on the left in menu grub, <br>
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.11 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+so I tryed to attach theme to grub, I wanted to write arabic fedora on the =
+write by align label in theme<br>but themes attached didn&#39;t work (show =
+black page without anything)<br><span id=3D"result_box" class=3D"long_text =
+short_text" lang=3D"en"><span title=3D"=DA=A9=D9=84=DB=8C=DA=A9 =D8=A8=D8=
+=B1=D8=A7=DB=8C =D8=AA=D8=B1=D8=AC=D9=85=D9=87 =D9=87=D8=A7=DB=8C =D8=AF=DB=
+=8C=DA=AF=D8=B1" class=3D"hps">I</span><span class=3D"" title=3D"=DA=A9=D9=
+=84=DB=8C=DA=A9 =D8=A8=D8=B1=D8=A7=DB=8C =D8=AA=D8=B1=D8=AC=D9=85=D9=87 =D9=
+=87=D8=A7=DB=8C =D8=AF=DB=8C=DA=AF=D8=B1">&#39;ve download</span></span> th=
+emes from<br>
 
-iF4EAREKAAYFAk2qmvMACgkQNak7dOguQgnChQD/ZvYgTu1gqOpB8llkQhW89ppz
-7orgQVGuBvtzKeDrULgBAJYymhVJjJtH44ZIKVD2n/ci0frzFBpT2GlWm+zcOo/q
-=iFff
------END PGP SIGNATURE-----
+=C2=A0<a href=3D"http://download.savannah.gnu.org/releases/grub-extras/">ht=
+tp://download.savannah.gnu.org/releases/grub-extras/</a><br>when I remove a=
+ll of theme&#39;s line <span id=3D"result_box" class=3D"long_text short_tex=
+t" lang=3D"en"><span title=3D"=DA=A9=D9=84=DB=8C=DA=A9 =D8=A8=D8=B1=D8=A7=
+=DB=8C =D8=AA=D8=B1=D8=AC=D9=85=D9=87 =D9=87=D8=A7=DB=8C =D8=AF=DB=8C=DA=AF=
+=D8=B1" class=3D"hps">except terminal-box and </span></span>desktop-image<b=
+r>
 
---------------enig99B83A6304EBE3EAB01A3FE1--
+it work and grub shows just desktop image<br><span id=3D"result_box" class=
+=3D"long_text short_text" lang=3D"en"><span title=3D"=DA=A9=D9=84=DB=8C=DA=
+=A9 =D8=A8=D8=B1=D8=A7=DB=8C =D8=AA=D8=B1=D8=AC=D9=85=D9=87 =D9=87=D8=A7=DB=
+=8C =D8=AF=DB=8C=DA=AF=D8=B1" class=3D"hps">I</span><span class=3D"" title=
+=3D"=DA=A9=D9=84=DB=8C=DA=A9 =D8=A8=D8=B1=D8=A7=DB=8C =D8=AA=D8=B1=D8=AC=D9=
+=85=D9=87 =D9=87=D8=A7=DB=8C =D8=AF=DB=8C=DA=AF=D8=B1">&#39;m</span> <span =
+title=3D"=DA=A9=D9=84=DB=8C=DA=A9 =D8=A8=D8=B1=D8=A7=DB=8C =D8=AA=D8=B1=D8=
+=AC=D9=85=D9=87 =D9=87=D8=A7=DB=8C =D8=AF=DB=8C=DA=AF=D8=B1" class=3D"hps">=
+confused :(<br>
+
+<br></span></span><br><br>-- <br><div dir=3D"ltr">Best Regards<br>E.R</div>=
+<br>
+</div>
+
+--20cf3071cf9aebdea104a12eae5e--
 
