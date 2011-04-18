@@ -1,56 +1,57 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1QBwBK-0001Iy-M7
-	for mharc-grub-devel@gnu.org; Mon, 18 Apr 2011 17:40:30 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:40105)
+	id 1QBxGl-0007KK-Ga
+	for mharc-grub-devel@gnu.org; Mon, 18 Apr 2011 18:50:11 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:51597)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1QBwBI-0001Iq-8C
-	for grub-devel@gnu.org; Mon, 18 Apr 2011 17:40:29 -0400
+	(envelope-from <phcoder@gmail.com>) id 1QBxGe-0007Js-LR
+	for grub-devel@gnu.org; Mon, 18 Apr 2011 18:50:10 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1QBwBG-0002rb-RI
-	for grub-devel@gnu.org; Mon, 18 Apr 2011 17:40:28 -0400
-Received: from mail-wy0-f169.google.com ([74.125.82.169]:44546)
+	(envelope-from <phcoder@gmail.com>) id 1QBxGd-0007Bs-HY
+	for grub-devel@gnu.org; Mon, 18 Apr 2011 18:50:04 -0400
+Received: from mail-ww0-f49.google.com ([74.125.82.49]:58840)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1QBwBG-0002rD-MH
-	for grub-devel@gnu.org; Mon, 18 Apr 2011 17:40:26 -0400
-Received: by wyf19 with SMTP id 19so5287138wyf.0
-	for <grub-devel@gnu.org>; Mon, 18 Apr 2011 14:40:25 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1QBxGd-0007Bi-CH
+	for grub-devel@gnu.org; Mon, 18 Apr 2011 18:50:03 -0400
+Received: by wwb39 with SMTP id 39so5305215wwb.30
+	for <grub-devel@gnu.org>; Mon, 18 Apr 2011 15:50:02 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:message-id:date:from:user-agent:mime-version:to
 	:subject:references:in-reply-to:x-enigmail-version:content-type;
-	bh=I8luDJyplFSe46FIOofVcS/Thnxj0nWwS3145RfP74U=;
-	b=fa1RY5KP1SuFV7CbpOwCLtAcXa48M0+qLtzdt34zyfOr8gsWkd4XfCc91vnCotjjAe
-	dvITqDHeCKXFtbX6LrSj9daP78+Il+lEwFQhLddbSpJQ8JpcI/UZ1xuZugiL8ZCRfm9C
-	fvttymjxCWtob/bi73Vhl0ffKwJFosmatN/D0=
+	bh=5B5YviHNCnP6K84ShylTw621f2LCV54dS2MY4waMVyM=;
+	b=DP842HblS6cfj7DV394lSIJ3+oD2Ol7NviuteSbV8g491w/tJtPQZFDFrTkqYUaSXL
+	TqD3QQo6EFsu56aMyZGvh8opKB0y6WzY0zvz784ZPTH6BAbe6AV6WTHFRL5s6274jhtR
+	KExaMO+79TprsTa+jNQWP0mRoT8wVHaMJXeMM=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:x-enigmail-version:content-type;
-	b=bHMzLS0hm4uFTOc7gpl8DmMtKX50zaSBx2NARAvSt6iLs2M2Q1lq8YC/bxuDHnnbUG
-	e4ObNLDtoB0r7pTowZZ9ZNgw7MQ7qJFxWGfJMLATQtutq9ixBs+ncTtsBO3Z7MNSjv/h
-	Yy1ofNF/D7TjYVEDITy3eyB/QklYOxEMe3QTI=
-Received: by 10.216.171.133 with SMTP id r5mr11002284wel.91.1303162825805;
-	Mon, 18 Apr 2011 14:40:25 -0700 (PDT)
+	b=e2CeZoU61zIY+Z+kKr77ma/zo3CTFbgGhkgA1hvQA8VkhXfErZGHWXzbIOmx1hNgxg
+	NWAywfCvvBPP7uMlDGmIsP7SSaAQ0wzpagVjYc3Qnd2OL8RhimwKCX8jeZGnO7ENZ1Ra
+	NWqxF74AWAeyCsAAd9uPgdxQW/3ga3NUSrRRk=
+Received: by 10.216.232.4 with SMTP id m4mr3212246weq.87.1303167002179;
+	Mon, 18 Apr 2011 15:50:02 -0700 (PDT)
 Received: from debian.x201.phnet (gprs13.swisscom-mobile.ch [193.247.250.13])
 	by mx.google.com with ESMTPS id
-	b20sm3511672wbb.50.2011.04.18.14.40.23
+	f30sm2815619wef.31.2011.04.18.15.49.59
 	(version=TLSv1/SSLv3 cipher=OTHER);
-	Mon, 18 Apr 2011 14:40:24 -0700 (PDT)
-Message-ID: <4DACAFC3.4090600@gmail.com>
-Date: Mon, 18 Apr 2011 23:40:19 +0200
+	Mon, 18 Apr 2011 15:50:00 -0700 (PDT)
+Message-ID: <4DACC014.2060602@gmail.com>
+Date: Tue, 19 Apr 2011 00:49:56 +0200
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
 	rv:1.9.2.15) Gecko/20110402 Iceowl/1.0b2 Icedove/3.1.9
 MIME-Version: 1.0
 To: grub-devel@gnu.org
-Subject: Re: How can write the menu grub on the right in arabic language?
-References: <BANLkTimrTgPAK0dkH-i77Kytf0ph+M=X_A@mail.gmail.com>
-In-Reply-To: <BANLkTimrTgPAK0dkH-i77Kytf0ph+M=X_A@mail.gmail.com>
+Subject: Re: Bugs in GfxMenu
+References: <AANLkTik2ggAQF0RFkD=K1BdAODuGe2qwt3b+WZ-s23qq@mail.gmail.com>	<4D32DCD4.40300@gmail.com>
+	<AANLkTinJvCKbDV_3XmncYLMm-NGEEbvEqrNGDBik2pVh@mail.gmail.com>
+In-Reply-To: <AANLkTinJvCKbDV_3XmncYLMm-NGEEbvEqrNGDBik2pVh@mail.gmail.com>
 X-Enigmail-Version: 1.1.2
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="------------enig6CF720F19A69D40CCF0E3063"
+	boundary="------------enig399D67CC6320F3BA6AED0FA0"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 74.125.82.169
+X-Received-From: 74.125.82.49
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,104 +64,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 18 Apr 2011 21:40:29 -0000
+X-List-Received-Date: Mon, 18 Apr 2011 22:50:10 -0000
 
 This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig6CF720F19A69D40CCF0E3063
+--------------enig399D67CC6320F3BA6AED0FA0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On 18.04.2011 12:16, Elham Rastgoo wrote:
-> >  When I write the menu grub in arabic language and move title to  the=
+On 07.02.2011 22:23, Matt Sturgeon wrote:
+>
+> What about "../icons"? Isn't there a "global" icons directory at
+> "grub/themes/icons"?
+>>
+$icondir is. You can set it to whatever value you want.
+>>> * The selected pixmap is beeing drawn at a larger scale than the Boot=
+ Menu.
+> see underlap--illistration.png
+>
+Fixed.
+>>> * The boxes with pixmaps (Selected, Boot Menu and Terminal) should
+>>> draw all content within the '_c.png' pixmap, as this is the center or=
 
-> > right
-> >    in grub.cfg , it just stays on  the left :(
-> >    Whereas I can move english title to the left or right !!!
-> >    why??
-> What exactly do you do? Can you attach your configfile/themes in questi=
-on?
-> >    I use grub-1.99~rc
-> =20
-> my config(grub.cfg) file is :
-> function load_video {
->   insmod vbe
->   insmod vga
->   insmod video_bochs
->   insmod video_cirrus
-> }
->
-> insmod part_msdos
-> insmod ext2
-> set root=3D'(hd1,msdos5)'
-> search --no-floppy --fs-uuid --set=3Droot
-> 48702a16-46c1-4096-9b37-e391d675b03e
-> if loadfont /grub/unifont.pf2 ; then
->   set gfxmode=3D640x480
->   load_video
->   insmod gfxterm
-> fi
-> terminal_output gfxterm
-> insmod part_msdos
-> insmod ext2
-> set root=3D'(hd1,msdos5)'
-> search --no-floppy --fs-uuid --set=3Droot
-> 48702a16-46c1-4096-9b37-e391d675b03e
-> insmod tga
-> insmod gfxmenu
-> insmod png
-> set theme=3D($root)/grub/themes/winter/theme.txt
-> insmod part_msdos
-> insmod ext2
-> set root=3D'(hd1,msdos5)'
-> search --no-floppy --fs-uuid --set=3Droot
-> 48702a16-46c1-4096-9b37-e391d675b03e
-> set locale_dir=3D($root)/grub/locale
-> set lang=3Dar
-> insmod gettext
-> set timeout=3D5
->   =20
-> menuentry"                                                          =20
->     =D9=81=D8=AF=D9=88=D8=B1=D8=A7" --class gnu-linux --class gnu --cla=
-ss os { load_video
->     set gfxpayload=3Dkeep
->     insmod part_msdos
->     insmod ext2
->     set root=3D'(hd0,msdos5)'
->     search --no-floppy --fs-uuid --set=3Droot
-> 014b53c2-f654-4346-ace0-be9a8c5344aa
->     echo    'Loading Linux-2.6.31.5-127-fedora.i686.PAE ...'
->     linux /vmlinuz-2.6.31.5-127.fc12.i686.PAE root=3D/dev/sda6
->     echo    'Loading initial ramdisk ...'
->     initrd /initramfs-2.6.31.5-127.fc12.i686.PAE.img
-> }
->
-> At first I wanted to write arabic fedora on the right, but it just
-> stayed on the left in menu grub,
-> so I tryed to attach theme to grub, I wanted to write arabic fedora on
-> the write by align label in theme
-> but themes attached didn't work (show black page without anything)
-> I've download themes from
->  http://download.savannah.gnu.org/releases/grub-extras/
-> when I remove all of theme's line except terminal-box and desktop-image=
-
-> it work and grub shows just desktop image
-> I'm confused :(
-Have you extracted archive in full including icons folder? I couldn't
-recreate you problem here. Could you try adding elements one-by-one to
-see which one makes difference?
->
->
->
-> --=20
-> Best Regards
-> E.R
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
-
+>>> "content" area or the pixmap - this is mainly noticed in the terminal=
+,
+>>> as the contend is printed OVER the north ('_n.png') pixmap.
+> see _c--illistration.png
+We already do (viewports). Trouble was with adjusting contents to the
+viewport.
+Terminal is handled separately for performance reasons. I couldn't
+recreate any problenm with it overflowing the target area.
 
 --=20
 Regards
@@ -168,7 +100,7 @@ Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
 
---------------enig6CF720F19A69D40CCF0E3063
+--------------enig399D67CC6320F3BA6AED0FA0
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -177,10 +109,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.11 (GNU/Linux)
 Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-iF4EAREKAAYFAk2sr8MACgkQNak7dOguQglaPwD9FlX+DBIL6l46JDiE5pvtgKhb
-ku0YXzljK/j8eDGmYjQBAK+ITpUdD8IvifT3SlZ7Q7OKHycirAgUJLrxoT3ML55i
-=bONF
+iF4EAREKAAYFAk2swBQACgkQNak7dOguQgnn1wD/cCVp1n5hzOqR9yCtDqWQXhPn
+ViPvTpqCNzjGZ6aXzM0A/jHNXEWdnNCc2Bon/NF0GlcL9cOHv5qXJ+wAp+NrNQBM
+=PywL
 -----END PGP SIGNATURE-----
 
---------------enig6CF720F19A69D40CCF0E3063--
+--------------enig399D67CC6320F3BA6AED0FA0--
 
