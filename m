@@ -1,56 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1QC4Ld-0000LC-IT
-	for mharc-grub-devel@gnu.org; Tue, 19 Apr 2011 02:23:41 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:42570)
+	id 1QCYXQ-0006Iy-T4
+	for mharc-grub-devel@gnu.org; Wed, 20 Apr 2011 10:37:52 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:34204)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1QC4Lb-0000Kj-TX
-	for grub-devel@gnu.org; Tue, 19 Apr 2011 02:23:40 -0400
+	(envelope-from <phcoder@gmail.com>) id 1QCYXO-0006Hb-3T
+	for grub-devel@gnu.org; Wed, 20 Apr 2011 10:37:51 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1QC4La-0002Xb-OK
-	for grub-devel@gnu.org; Tue, 19 Apr 2011 02:23:39 -0400
-Received: from mail-ww0-f41.google.com ([74.125.82.41]:34394)
+	(envelope-from <phcoder@gmail.com>) id 1QCYXL-0001Ho-Fa
+	for grub-devel@gnu.org; Wed, 20 Apr 2011 10:37:50 -0400
+Received: from mail-wy0-f169.google.com ([74.125.82.169]:57083)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1QC4La-0002XX-Iw
-	for grub-devel@gnu.org; Tue, 19 Apr 2011 02:23:38 -0400
-Received: by wwi18 with SMTP id 18so2576006wwi.0
-	for <grub-devel@gnu.org>; Mon, 18 Apr 2011 23:23:37 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1QCYXL-0001Hg-8d
+	for grub-devel@gnu.org; Wed, 20 Apr 2011 10:37:47 -0400
+Received: by wyf19 with SMTP id 19so794560wyf.0
+	for <grub-devel@gnu.org>; Wed, 20 Apr 2011 07:37:46 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:message-id:date:from:user-agent:mime-version:to
-	:subject:references:in-reply-to:x-enigmail-version:content-type;
-	bh=L3OKh8863vpewou0kOmVIMQ+O9ZbQdUSjWAk0X5Fvbo=;
-	b=gCXS7i+3AB0D+c31LC5o3TmSqudg8u9dVIfN84KejbarNsu5II/99GGCW/FVaU0iKO
-	HOGWjoB7/rFqH3y8M4yKp1J+myTwHjtA+4VIlCSm6vVzgdzRmuIinuqt45epV+06VNeP
-	4UqSn7rP627A5xUZ+hF7SoRrHqqgpsWG3uKd4=
+	:subject:x-enigmail-version:content-type;
+	bh=kHLPBmROZWBEVwTBUj0d4QWCNdIpFRPKonzHA5rP9oQ=;
+	b=u4NxqpAUbkFMp6oD76gcWNg1m+LS/1bLoxD2OVlHmCRVfy9DocnjqJbfz2qhsGm2Vn
+	D3aX0rRaOguQZBSNcObZvTnsN/edDbBgAp/0liMToOzejcYLUZSr9RHeQ4GXLOgXe9f+
+	RAiTkg8jX13F95h+i2wQ9WG1PaTSPvaNEVDhY=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=WVYqu1Pj0ywNC7bET7S5ScjMF0V2bghUgErak1oNEmJBbqRU1JCxtNyusk93FLknYE
-	nf/zuI2Dlv3ejbaRQdtCNfdC7N2ic0SGi0lO5ezNv5TpCgnZOWguEhysjpyloYAasdLJ
-	YczSZ3ALW3mwmhrPBkyn77ne+qRHuvGyCbq80=
-Received: by 10.227.172.7 with SMTP id j7mr1198673wbz.60.1303194216084;
-	Mon, 18 Apr 2011 23:23:36 -0700 (PDT)
-Received: from debian.x201.phnet (gprs51.swisscom-mobile.ch [193.247.250.51])
-	by mx.google.com with ESMTPS id
-	o23sm3671474wbc.44.2011.04.18.23.23.33
+	h=message-id:date:from:user-agent:mime-version:to:subject
+	:x-enigmail-version:content-type;
+	b=CEMtMylbwiMyAi0WpNtfDvz0K63AeyGFHarm35pbQWNyRcabAKSTDKwu2mREvpu21y
+	DhYDvXx2xDL9gbXsTNGPsrzsNd3rWu+bAgallvz6XTcNaQ8kbdinmAwMKidwO6v4yIYM
+	iNlBdr5/siVu/ZP+7qT96x63j2g1FvlC64p+Y=
+Received: by 10.216.155.17 with SMTP id i17mr386271wek.71.1303310266363;
+	Wed, 20 Apr 2011 07:37:46 -0700 (PDT)
+Received: from debian.x201.phnet (gprs21.swisscom-mobile.ch [193.247.250.21])
+	by mx.google.com with ESMTPS id d6sm498325wer.2.2011.04.20.07.37.35
 	(version=TLSv1/SSLv3 cipher=OTHER);
-	Mon, 18 Apr 2011 23:23:34 -0700 (PDT)
-Message-ID: <4DAD2A5D.1030102@gmail.com>
-Date: Tue, 19 Apr 2011 08:23:25 +0200
+	Wed, 20 Apr 2011 07:37:45 -0700 (PDT)
+Message-ID: <4DAEEFA8.2080805@gmail.com>
+Date: Wed, 20 Apr 2011 16:37:28 +0200
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
 	rv:1.9.2.15) Gecko/20110402 Iceowl/1.0b2 Icedove/3.1.9
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: How can write the menu grub on the right in arabic language?
-References: <BANLkTimU75SyjFU_FaWE4iVO0Wn3HnbbJQ@mail.gmail.com>
-In-Reply-To: <BANLkTimU75SyjFU_FaWE4iVO0Wn3HnbbJQ@mail.gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Subject: GRUB 1.99~rc2 released
 X-Enigmail-Version: 1.1.2
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="------------enig117BEEFC1794CBDB98AF3CE1"
+	boundary="------------enig510018950DA14245BE1F98DC"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 74.125.82.41
+X-Received-From: 74.125.82.169
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,46 +60,193 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 19 Apr 2011 06:23:40 -0000
+X-List-Received-Date: Wed, 20 Apr 2011 14:37:51 -0000
 
 This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig117BEEFC1794CBDB98AF3CE1
+--------------enig510018950DA14245BE1F98DC
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On 19.04.2011 07:59, Elham Rastgoo wrote:
->
-> > >  When I write the menu grub in arabic language and move title to  t=
-he
-> > > right
-> > >    in grub.cfg , it just stays on  the left :(
-> > >    Whereas I can move english title to the left or right !!!
-> > >    why??
-> Easy: you put the spaces before, so they are rendered to the *right* of=
+Hello, all
 
-> the text, not to the left.
-> as for the theme, I'll retest it. Have you tried with apebox theme?
-> yes, I have tried apebox theme, it doesn't work too,
-> I undrestand grub cann't load boot_menu tag, when I remove that from
-> theme, other tag load correctly!!
-> why?=20
->
-Please don't use HTML mail and use the quotation marks ">". Also don't
-excessively use exclamation marks. It makes your messages unreadable.
-Does the problem happen with unmodified theme.txt:
-4f4a7f29cab5da71305eb40a1e72e946  /boot/grub/themes/winter/theme.txt
-Did you paste your grub.cfg completely? Doesn't look so. Could you
-attach rather than paste?
-> --=20
-> Best Regards
-> E.R
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
+I'm proud to announce the release of GNU GRUB version 1.99~rc2.
 
+This time we include the ability of GRUB to be firmware on Yeeloong.
+
+This is also the first time we officially include ZFS and BtrFS support.
+
+This is a prerelease. I was able to personaly verify that following
+ports are functional: i386-pc, mipsel-yeeloong (including as firwmare),
+sparc64-ieee1275, powerpc-ieee1275. Additionaly automated tests were
+done with qemu.
+However I can't verify everything myself. So please give it a good test,
+especially if you have a particular hardware, configuraton or requirement=
+s.
+
+The release file is bigger than it should be because of autogeneration
+issues. Other than the size these issues have no impact but their fixing
+is scheduled for next release.
+
+GRUB, also known as the GRand Unified Bootloader, is a modular, portable
+bootloader that supports a number of platforms, including standard
+BIOS-based
+PCs, IEEE-1275 platforms (such as the OLPC and some PowerPC/Sparc64
+hardware), coreboot, the free (as in freedom) pre-boot initialization
+framework, and Yeeloong, free (as in freedom)
+Loongson-2F-based (MIPS compliant CPU) laptop.
+
+Other major improvements include (extract from NEWS file):
+
+* Keyboard layouts support.
+
+* Parser for GRUB Legacy configuration files.
+
+* Extend `vbeinfo' and `vbetest' commands to non-VBE graphics, as
+  `videoinfo' and `videotest'.
+
+* New `lsefisystab', `lssal', and `lsefimmap' commands on EFI platforms.
+
+* Support explicit user claim that a device is BIOS-visible.  Devices
+  listed in device.map will be assumed to be readable using only BIOS
+  facilities, rather than anything more complex such as LVM or RAID.
+
+* New bash-completion script for GRUB utilities.
+
+* Use ACPI to shut down if possible.
+
+* New `lsacpi' command.
+
+* New `--boot-directory' option to `grub-install', `grub-reboot', and
+  `grub-set-default', with clearer semantics than the previous
+  `--root-directory' option.
+
+* Rename CD-ROM device to "cd" on BIOS platforms.
+
+* Transparent decompression filters.
+
+* Simpler PXE image generation.  New `grub-mknetdir' utility to generate
+  netboot directory trees.
+
+* New relocator.  Allows for more kernel support and more
+  straightforward loader writing.
+
+* Handle USB pendrives exposed as floppies.
+
+* New Automake-based build system.
+
+* Add `sendkey' command (i386-pc only).
+
+* Support 1.x versions of mdadm metadata.
+
+* Fix corruption when reading Reiserfs directory entries.
+
+* Bidirectional text and diacritics support.
+
+* Change grub-mkdevicemap to emit /dev/disk/by-id/ names where possible
+  on GNU/Linux.
+
+* Add `grub-mkconfig' support for Xen with Linux.
+
+* Add `grub-mkconfig' support for initrd images on Fedora 13.
+
+* Support >3GiB and <16MiB RAM in i386-qemu.
+
+* Add support for Cirrus 5446 and Bochs video cards.
+
+* Load more appropriate video drivers automatically in `grub-mkconfig'.
+
+* USB improvements, including hotplugging/hotunplugging, hub support,
+  and USB serial support.
+
+* AMD Geode CS5536 support.
+
+* Extensive updates to the Texinfo documentation.
+
+* Add `grub-probe' support for the btrfs filesystem, permitting / to
+  reside on btrfs as long as /boot is on a filesystem natively supported
+  by GRUB.
+
+* Handle symbolic links under /dev/mapper on GNU/Linux.
+
+* Handle installation across multiple partition table types.
+
+* Add `cmostest' command (i386/x86_64 only).
+
+* Add support for DM-RAID disk devices on GNU/Linux.
+
+* Remove `grub-mkisofs'.  `grub-mkrescue' now uses GNU xorriso to build
+  CD images.
+
+* `grub-mkrescue' support for EFI, coreboot, and QEMU platforms.
+
+* Unify `grub-mkimage', `grub-setup', and `grub-install' source code
+  across platforms.
+
+* Fix VGA (as opposed to VBE) video driver, formerly a terminal driver.
+
+* Add menu hotkey support.
+
+* Add support for the nilfs2 filesystem.
+
+* `grub-probe' and `grub-mkconfig' support for NetBSD.
+
+* Support setting a background image in `grub-mkconfig'.
+
+* Support multiple terminals in `grub-mkconfig'.
+
+* Regexp support.
+
+* MIPS multiboot2 support.
+
+* Multiboot2 tag support.
+
+* sunpc partition table support.
+
+* Add a number of new language features to GRUB script: `for', `while',
+  `until', `elif', function parameters, `break', `continue', `shift',
+  multi-line quoted strings, positional parameters with `setparams',
+  `return', filename wildcard expansion, and `!'.
+
+* Support nested partition tables.  GRUB now prefers to name partitions
+  in the form `(hd0,msdos1,bsd1)' rather than `(hd0,1,a)'.
+
+* Speed up consecutive hostdisk operations on the same device.
+
+
+  <http://www.gnu.org/software/grub/>
+
+A source tarball for the new release can be found at:
+
+  http://alpha.gnu.org/gnu/grub/grub-1.99~rc2.tar.gz
+
+and its GPG detached signature [*]:
+
+  http://alpha.gnu.org/gnu/grub/grub-1.99~rc2.tar.gz.sig
+
+[*] You can use either of the above signature files to verify that
+the corresponding file (without the .sig suffix) is intact.  First,
+be sure to download both the .sig file and the corresponding tarball.
+Then, run a command like this:
+
+  gpg --verify grub-1.99~rc2.tar.gz.sig
+
+If that command fails because you don't have the required public key,
+then run this command to import it:
+
+  gpg --keyserver keys.gnupg.net --recv-keys E82E4209
+
+and rerun the `gpg --verify' command.
+
+This release was bootstrapped with the following tools:
+  Autoconf 2.68
+  Automake 1.11.1
+
+GCC 4.4 is the recommended version for building it, although any version
+starting with 4.1.3 is supported in this release.
+
+I hope you enjoy using GRUB as much as we enjoyed developing it.
+
+-- Regards Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 --=20
 Regards
@@ -110,7 +254,10 @@ Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
 
---------------enig117BEEFC1794CBDB98AF3CE1
+
+
+
+--------------enig510018950DA14245BE1F98DC
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -119,10 +266,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.11 (GNU/Linux)
 Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-iF4EAREKAAYFAk2tKl0ACgkQNak7dOguQgkmbAD/a2hxEFv958DGUsbWPuEL1Bei
-eQ3QK+1Hr1eE/XVN0A8A/REzNgftE5Uvym+kQ1Pvn7AB7gXABEF2YQMglm1vLw3P
-=LTy1
+iF4EAREKAAYFAk2u76gACgkQNak7dOguQgn04QD9EDhjhNbePvM1iM/j7TFse/oj
+r1dOo0jHwX3FchibcpwBAIPgyRhzrH2kCfCVbyvL1a7mj0VM79RFqWKO0AZvs5xU
+=xYbC
 -----END PGP SIGNATURE-----
 
---------------enig117BEEFC1794CBDB98AF3CE1--
+--------------enig510018950DA14245BE1F98DC--
 
