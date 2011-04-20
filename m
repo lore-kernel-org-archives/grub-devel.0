@@ -1,53 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1QCYXQ-0006Iy-T4
-	for mharc-grub-devel@gnu.org; Wed, 20 Apr 2011 10:37:52 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:34204)
+	id 1QCYYl-0006d3-U7
+	for mharc-grub-devel@gnu.org; Wed, 20 Apr 2011 10:39:15 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:34549)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1QCYXO-0006Hb-3T
-	for grub-devel@gnu.org; Wed, 20 Apr 2011 10:37:51 -0400
+	(envelope-from <phcoder@gmail.com>) id 1QCYYg-0006Y0-AX
+	for grub-devel@gnu.org; Wed, 20 Apr 2011 10:39:15 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1QCYXL-0001Ho-Fa
-	for grub-devel@gnu.org; Wed, 20 Apr 2011 10:37:50 -0400
-Received: from mail-wy0-f169.google.com ([74.125.82.169]:57083)
+	(envelope-from <phcoder@gmail.com>) id 1QCYYf-0001Rl-Fm
+	for grub-devel@gnu.org; Wed, 20 Apr 2011 10:39:10 -0400
+Received: from mail-ww0-f49.google.com ([74.125.82.49]:54081)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1QCYXL-0001Hg-8d
-	for grub-devel@gnu.org; Wed, 20 Apr 2011 10:37:47 -0400
-Received: by wyf19 with SMTP id 19so794560wyf.0
-	for <grub-devel@gnu.org>; Wed, 20 Apr 2011 07:37:46 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>)
+	id 1QCYYd-0001RJ-DG; Wed, 20 Apr 2011 10:39:07 -0400
+Received: by wwb39 with SMTP id 39so791059wwb.30
+	for <multiple recipients>; Wed, 20 Apr 2011 07:39:06 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:message-id:date:from:user-agent:mime-version:to
-	:subject:x-enigmail-version:content-type;
-	bh=kHLPBmROZWBEVwTBUj0d4QWCNdIpFRPKonzHA5rP9oQ=;
-	b=u4NxqpAUbkFMp6oD76gcWNg1m+LS/1bLoxD2OVlHmCRVfy9DocnjqJbfz2qhsGm2Vn
-	D3aX0rRaOguQZBSNcObZvTnsN/edDbBgAp/0liMToOzejcYLUZSr9RHeQ4GXLOgXe9f+
-	RAiTkg8jX13F95h+i2wQ9WG1PaTSPvaNEVDhY=
+	:cc:subject:references:in-reply-to:x-enigmail-version:content-type;
+	bh=2rnAa5k56FF6i2pcHvt0yeKO1xzw7oyq2+wvJNE5n5U=;
+	b=hLVUvFGlpx+SGHCNYWVS+GkC4DQiWKaQfDi3lFtDldrJ55rDjY67u2VwxJo/qVRsov
+	Dlqnxu/Wgn3cAhdeKgx2V5KNNaqeeyAOWUBod22g518F3L/W/tXpYI57M8FRNIcS+a8V
+	neAsKT7ukFCMUHBRYorGLvqIaAtvG1Es++XxE=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject
-	:x-enigmail-version:content-type;
-	b=CEMtMylbwiMyAi0WpNtfDvz0K63AeyGFHarm35pbQWNyRcabAKSTDKwu2mREvpu21y
-	DhYDvXx2xDL9gbXsTNGPsrzsNd3rWu+bAgallvz6XTcNaQ8kbdinmAwMKidwO6v4yIYM
-	iNlBdr5/siVu/ZP+7qT96x63j2g1FvlC64p+Y=
-Received: by 10.216.155.17 with SMTP id i17mr386271wek.71.1303310266363;
-	Wed, 20 Apr 2011 07:37:46 -0700 (PDT)
+	h=message-id:date:from:user-agent:mime-version:to:cc:subject
+	:references:in-reply-to:x-enigmail-version:content-type;
+	b=XMLoHKxlOV0HELeREBvY+zrMxuxNQcErLh85UNhScgZVka7aDI2ASAmLJk0puRByfS
+	HURIzQrYlBWEK+QA7Q8uMdjz8zYUkwrHOmeF8pVSdLithY4uCRAoLIHH6ILkIj7HbeiP
+	IViQ955jN0O+yfptnQnqeUa5sVWC/4WVq1pqI=
+Received: by 10.216.120.201 with SMTP id p51mr7678257weh.44.1303310346249;
+	Wed, 20 Apr 2011 07:39:06 -0700 (PDT)
 Received: from debian.x201.phnet (gprs21.swisscom-mobile.ch [193.247.250.21])
-	by mx.google.com with ESMTPS id d6sm498325wer.2.2011.04.20.07.37.35
+	by mx.google.com with ESMTPS id f52sm497644wes.11.2011.04.20.07.39.03
 	(version=TLSv1/SSLv3 cipher=OTHER);
-	Wed, 20 Apr 2011 07:37:45 -0700 (PDT)
-Message-ID: <4DAEEFA8.2080805@gmail.com>
-Date: Wed, 20 Apr 2011 16:37:28 +0200
+	Wed, 20 Apr 2011 07:39:05 -0700 (PDT)
+Message-ID: <4DAEF003.2040408@gmail.com>
+Date: Wed, 20 Apr 2011 16:38:59 +0200
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
 	rv:1.9.2.15) Gecko/20110402 Iceowl/1.0b2 Icedove/3.1.9
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Subject: GRUB 1.99~rc2 released
+To: Jim Meyering <jim@meyering.net>
+Subject: Re: [gnu-prog-discuss] GRUB 1.99~rc2 released
+References: <4DAE8F8B.40801@gmail.com> <87aaflxlb6.fsf@rho.meyering.net>
+In-Reply-To: <87aaflxlb6.fsf@rho.meyering.net>
 X-Enigmail-Version: 1.1.2
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="------------enig510018950DA14245BE1F98DC"
+	boundary="------------enig055BD876A62683D361C04AB7"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 74.125.82.169
+X-Received-From: 74.125.82.49
+Cc: bug-grub@gnu.org, The development of GRUB 2 <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -60,193 +63,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 20 Apr 2011 14:37:51 -0000
+X-List-Received-Date: Wed, 20 Apr 2011 14:39:15 -0000
 
 This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig510018950DA14245BE1F98DC
+--------------enig055BD876A62683D361C04AB7
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-Hello, all
-
-I'm proud to announce the release of GNU GRUB version 1.99~rc2.
-
-This time we include the ability of GRUB to be firmware on Yeeloong.
-
-This is also the first time we officially include ZFS and BtrFS support.
-
-This is a prerelease. I was able to personaly verify that following
-ports are functional: i386-pc, mipsel-yeeloong (including as firwmare),
-sparc64-ieee1275, powerpc-ieee1275. Additionaly automated tests were
-done with qemu.
-However I can't verify everything myself. So please give it a good test,
-especially if you have a particular hardware, configuraton or requirement=
-s.
-
-The release file is bigger than it should be because of autogeneration
-issues. Other than the size these issues have no impact but their fixing
-is scheduled for next release.
-
-GRUB, also known as the GRand Unified Bootloader, is a modular, portable
-bootloader that supports a number of platforms, including standard
-BIOS-based
-PCs, IEEE-1275 platforms (such as the OLPC and some PowerPC/Sparc64
-hardware), coreboot, the free (as in freedom) pre-boot initialization
-framework, and Yeeloong, free (as in freedom)
-Loongson-2F-based (MIPS compliant CPU) laptop.
-
-Other major improvements include (extract from NEWS file):
-
-* Keyboard layouts support.
-
-* Parser for GRUB Legacy configuration files.
-
-* Extend `vbeinfo' and `vbetest' commands to non-VBE graphics, as
-  `videoinfo' and `videotest'.
-
-* New `lsefisystab', `lssal', and `lsefimmap' commands on EFI platforms.
-
-* Support explicit user claim that a device is BIOS-visible.  Devices
-  listed in device.map will be assumed to be readable using only BIOS
-  facilities, rather than anything more complex such as LVM or RAID.
-
-* New bash-completion script for GRUB utilities.
-
-* Use ACPI to shut down if possible.
-
-* New `lsacpi' command.
-
-* New `--boot-directory' option to `grub-install', `grub-reboot', and
-  `grub-set-default', with clearer semantics than the previous
-  `--root-directory' option.
-
-* Rename CD-ROM device to "cd" on BIOS platforms.
-
-* Transparent decompression filters.
-
-* Simpler PXE image generation.  New `grub-mknetdir' utility to generate
-  netboot directory trees.
-
-* New relocator.  Allows for more kernel support and more
-  straightforward loader writing.
-
-* Handle USB pendrives exposed as floppies.
-
-* New Automake-based build system.
-
-* Add `sendkey' command (i386-pc only).
-
-* Support 1.x versions of mdadm metadata.
-
-* Fix corruption when reading Reiserfs directory entries.
-
-* Bidirectional text and diacritics support.
-
-* Change grub-mkdevicemap to emit /dev/disk/by-id/ names where possible
-  on GNU/Linux.
-
-* Add `grub-mkconfig' support for Xen with Linux.
-
-* Add `grub-mkconfig' support for initrd images on Fedora 13.
-
-* Support >3GiB and <16MiB RAM in i386-qemu.
-
-* Add support for Cirrus 5446 and Bochs video cards.
-
-* Load more appropriate video drivers automatically in `grub-mkconfig'.
-
-* USB improvements, including hotplugging/hotunplugging, hub support,
-  and USB serial support.
-
-* AMD Geode CS5536 support.
-
-* Extensive updates to the Texinfo documentation.
-
-* Add `grub-probe' support for the btrfs filesystem, permitting / to
-  reside on btrfs as long as /boot is on a filesystem natively supported
-  by GRUB.
-
-* Handle symbolic links under /dev/mapper on GNU/Linux.
-
-* Handle installation across multiple partition table types.
-
-* Add `cmostest' command (i386/x86_64 only).
-
-* Add support for DM-RAID disk devices on GNU/Linux.
-
-* Remove `grub-mkisofs'.  `grub-mkrescue' now uses GNU xorriso to build
-  CD images.
-
-* `grub-mkrescue' support for EFI, coreboot, and QEMU platforms.
-
-* Unify `grub-mkimage', `grub-setup', and `grub-install' source code
-  across platforms.
-
-* Fix VGA (as opposed to VBE) video driver, formerly a terminal driver.
-
-* Add menu hotkey support.
-
-* Add support for the nilfs2 filesystem.
-
-* `grub-probe' and `grub-mkconfig' support for NetBSD.
-
-* Support setting a background image in `grub-mkconfig'.
-
-* Support multiple terminals in `grub-mkconfig'.
-
-* Regexp support.
-
-* MIPS multiboot2 support.
-
-* Multiboot2 tag support.
-
-* sunpc partition table support.
-
-* Add a number of new language features to GRUB script: `for', `while',
-  `until', `elif', function parameters, `break', `continue', `shift',
-  multi-line quoted strings, positional parameters with `setparams',
-  `return', filename wildcard expansion, and `!'.
-
-* Support nested partition tables.  GRUB now prefers to name partitions
-  in the form `(hd0,msdos1,bsd1)' rather than `(hd0,1,a)'.
-
-* Speed up consecutive hostdisk operations on the same device.
-
-
-  <http://www.gnu.org/software/grub/>
-
-A source tarball for the new release can be found at:
-
-  http://alpha.gnu.org/gnu/grub/grub-1.99~rc2.tar.gz
-
-and its GPG detached signature [*]:
-
-  http://alpha.gnu.org/gnu/grub/grub-1.99~rc2.tar.gz.sig
-
-[*] You can use either of the above signature files to verify that
-the corresponding file (without the .sig suffix) is intact.  First,
-be sure to download both the .sig file and the corresponding tarball.
-Then, run a command like this:
-
-  gpg --verify grub-1.99~rc2.tar.gz.sig
-
-If that command fails because you don't have the required public key,
-then run this command to import it:
-
-  gpg --keyserver keys.gnupg.net --recv-keys E82E4209
-
-and rerun the `gpg --verify' command.
-
-This release was bootstrapped with the following tools:
-  Autoconf 2.68
-  Automake 1.11.1
-
-GCC 4.4 is the recommended version for building it, although any version
-starting with 4.1.3 is supported in this release.
-
-I hope you enjoy using GRUB as much as we enjoyed developing it.
-
--- Regards Vladimir '=CF=86-coder/phcoder' Serbinenko
+On 20.04.2011 12:35, Jim Meyering wrote:
+> Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
+>> > A source tarball for the new release can be found at:
+>> >
+>> >   http://alpha.gnu.org/gnu/grub/grub-1.99~rc2.tar.gz
+> Hi Vladimir,
+>
+> Congratulations.
+Thanks.
+> In case you feel like also distributing xz-compressed files,
+> I've included a simple patch below.  Using xz -8e on your
+> release tarball compresses it to nearly half the size of the
+> gzip-compressed tarball:
+>
+>     $ du -sh gru*?z                                                    =
+          :
+>     4.2M    grub-1.99~rc2.tar.gz
+>     2.3M    grub-1.99~rc2.tar.xz
+>
+xz uploaded. I didn't use the dist target for creating tarball, I just
+do it manually.
+I'll come back to the patch on a latter time. Thanks for contributing.
 
 --=20
 Regards
@@ -254,10 +99,7 @@ Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
 
-
-
-
---------------enig510018950DA14245BE1F98DC
+--------------enig055BD876A62683D361C04AB7
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -266,10 +108,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.11 (GNU/Linux)
 Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-iF4EAREKAAYFAk2u76gACgkQNak7dOguQgn04QD9EDhjhNbePvM1iM/j7TFse/oj
-r1dOo0jHwX3FchibcpwBAIPgyRhzrH2kCfCVbyvL1a7mj0VM79RFqWKO0AZvs5xU
-=xYbC
+iF4EAREKAAYFAk2u8AMACgkQNak7dOguQgleSwD/TvVViV2TZHUgH8GRPOBqTD6j
+HTwtEm+XYlgcQ4Tedr4A/i+ludRV7jHHEIRx9Yc9zhbkE5P9j17yfdgBUsQbtQmt
+=dEU0
 -----END PGP SIGNATURE-----
 
---------------enig510018950DA14245BE1F98DC--
+--------------enig055BD876A62683D361C04AB7--
 
