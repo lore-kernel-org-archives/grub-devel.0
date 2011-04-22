@@ -1,56 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1QDP1R-0006TJ-KZ
-	for mharc-grub-devel@gnu.org; Fri, 22 Apr 2011 18:40:21 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:52806)
+	id 1QDQFc-00037z-29
+	for mharc-grub-devel@gnu.org; Fri, 22 Apr 2011 19:59:04 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:50019)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1QDP1P-0006TD-Sz
-	for grub-devel@gnu.org; Fri, 22 Apr 2011 18:40:20 -0400
+	(envelope-from <cjwatson@ubuntu.com>) id 1QDQFZ-00037t-4d
+	for grub-devel@gnu.org; Fri, 22 Apr 2011 19:59:03 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1QDP1O-0002Yk-UR
-	for grub-devel@gnu.org; Fri, 22 Apr 2011 18:40:19 -0400
-Received: from mail-wy0-f169.google.com ([74.125.82.169]:47684)
+	(envelope-from <cjwatson@ubuntu.com>) id 1QDQFY-000526-39
+	for grub-devel@gnu.org; Fri, 22 Apr 2011 19:59:01 -0400
+Received: from smarthost02.mail.zen.net.uk ([212.23.3.141]:57043)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1QDP1O-0002Yg-OA
-	for grub-devel@gnu.org; Fri, 22 Apr 2011 18:40:18 -0400
-Received: by wyf19 with SMTP id 19so816659wyf.0
-	for <grub-devel@gnu.org>; Fri, 22 Apr 2011 15:40:17 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:message-id:date:from:user-agent:mime-version:to
-	:subject:references:in-reply-to:x-enigmail-version:content-type;
-	bh=j487JKKmeeEjwGtPGgi82mcIIEKnofDW2NtjxBIMrhc=;
-	b=VlkdMUtw7wplK5FXvbbKDl41eQZJ92b0C/Id0AbUWf0OeYM9yr8cQwC44ccCxttOeX
-	F74FOwo7ug8nZcdwpuhyL92bszYBQHp3vxkQCdgV5qRpfjyS32QGV6B9Nqgq1v8NLMkE
-	GXgDlqEddaCwqMuxp7tKMy6VDsdw+vdSBZ10o=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=ZtrtZkAaSdN3kUYg+vTCLZBFcpIXGsZCtCUzdtHHR+sbw+buk9XbTA47uw8AKgoa2M
-	U9Dnw0IQkW0ipnymGVvg34FlvfIFfqsTZB/hkHZOhicoCGRurNeZrrD3wjZdP+E4wcO7
-	nNDXRzCvjtHOlJWk8wO57rlqh2/rxCb669Hb8=
-Received: by 10.216.121.208 with SMTP id r58mr1072912weh.61.1303512017760;
-	Fri, 22 Apr 2011 15:40:17 -0700 (PDT)
-Received: from debian.x201.phnet (84-89.203-62.cust.bluewin.ch [62.203.89.84])
-	by mx.google.com with ESMTPS id t5sm1585085wes.9.2011.04.22.15.40.16
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Fri, 22 Apr 2011 15:40:16 -0700 (PDT)
-Message-ID: <4DB203CF.5010403@gmail.com>
-Date: Sat, 23 Apr 2011 00:40:15 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.2.15) Gecko/20110402 Iceowl/1.0b2 Icedove/3.1.9
-MIME-Version: 1.0
-To: grub-devel@gnu.org
+	(envelope-from <cjwatson@ubuntu.com>) id 1QDQFX-00051u-Rz
+	for grub-devel@gnu.org; Fri, 22 Apr 2011 19:59:00 -0400
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost02.mail.zen.net.uk with esmtps
+	(TLS-1.0:RSA_AES_256_CBC_SHA1:32) (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1QDQFW-0006Bb-4f
+	for grub-devel@gnu.org; Fri, 22 Apr 2011 23:58:58 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 4.72)
+	(envelope-from <cjwatson@ubuntu.com>) id 1QDQFP-0007SI-8r
+	for grub-devel@gnu.org; Sat, 23 Apr 2011 00:58:53 +0100
+Date: Sat, 23 Apr 2011 00:58:46 +0100
+From: Colin Watson <cjwatson@ubuntu.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
 Subject: Re: Question: how to add new menu functionality
-References: <1303466621.24395.8.camel@localhost.localdomain>	<20110422114056.GD9163@riva.ucam.org>
+Message-ID: <20110422235845.GG9163@riva.ucam.org>
+References: <1303466621.24395.8.camel@localhost.localdomain>
+	<20110422114056.GD9163@riva.ucam.org>
 	<1303511126.24395.25.camel@localhost.localdomain>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 In-Reply-To: <1303511126.24395.25.camel@localhost.localdomain>
-X-Enigmail-Version: 1.1.2
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig21AE9E250806AC8B96389B31"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 74.125.82.169
+User-Agent: Mutt/1.5.20 (2009-06-14)
+X-Originating-Smarthost02-IP: [82.69.40.219]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-Received-From: 212.23.3.141
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,50 +48,64 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 22 Apr 2011 22:40:20 -0000
+X-List-Received-Date: Fri, 22 Apr 2011 23:59:03 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig21AE9E250806AC8B96389B31
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+On Fri, Apr 22, 2011 at 06:25:26PM -0400, Stephen Torri wrote:
+> Thanks for the help. The build code for 1.99 is much easier to navigate
+> than for 1.98. I downloaded the 1.99-rc2 source from the ftp site.
+> 
+> As I worked on the code today I came up with four more questions on
+> developing grub2:
 
+Vladimir has answered the first three.  While the answer to the fourth
+does follow from his answer to the third, I'll be explicit about it:
 
-> 1. This relates to the use of the kvm for testing a grub2 iso. How do
-> you scroll up and down in the view in the kvm window?
->
-pager=3D1
-> 2. How do you do unblocking I/O from stdin? There are ways to do it wit=
-h
-> the select system call but it seems that there are only grub functions
-> that are substituted for system calls.
->
-grub_checkkey
-> 3. How do you call a  standard C library routine or system call to work=
+> 4. Lets say you manually compiled certain files by copying the Makefile
+> command and removed the -inostdinc and -isystem. When I was working on
+> 1.98 and used a system header to get a function I had to manually
+> include /usr/include and alter the appropriate def-<name>.lst file to
+> get the code to compile. When I installed that code to a bootable device
 
-> in grub? For example called read().
->
-You don't. You're in an inter-OS space and the only functions you have
-are the ones you have in your oxygen bottles.
+Don't do this - really!  The build system made this an error because
+what you're trying to do is not possible; your hacks may have made it
+limp on anyway and compile, but the only thing that disregarding the
+errors from the build system achieves is that it will fail at run-time
+instead.  The errors you got were correct.
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+> When I installed that code to a bootable device and restarted the
+> system I saw a message that said:
+> 
+>      <function name> in <module> is not defined
+> 
+> Often the culprit was the system calls being used (e.g. select). I would
+> get a message when grub started on the bootable device that said:
+>  
+>      select in normal is not defined
 
+You can't do this.  select and other functions you may be familiar with
+from the standard C library are implemented on top of your operating
+system's kernel.  They simply do not exist in GRUB.
 
+In the terms of the C standard and many books on C, GRUB (the boot
+loader environment, as opposed to the userspace utilities) is more like
+a freestanding implementation than a hosted one.  Programs written for
+freestanding implementations may only use an extremely limited subset of
+the standard library, essentially limited to macro definitions.
 
---------------enig21AE9E250806AC8B96389B31
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+A small number of familiar function names (memcmp, memmove, memcpy,
+memset) are present in GRUB because GCC may generate code that expects
+them to be available, but they should not be used in manually-written
+code.  Aside from those, no C library functions are available in GRUB,
+and you must not attempt to use them.  You need to find grub_*
+equivalents instead.
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.11 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+(This does not apply to the GRUB userspace utilities - grub-probe,
+grub-mkimage, etc. - which run on top of an operating system.  Those can
+and should generally use OS functions where appropriate.  Code that is
+used in both boot and userspace contexts uses grub_* functions, and we
+provide a compatibility layer for userspace.  This doesn't apply to
+normal.mod, though.)
 
-iF4EAREKAAYFAk2yA88ACgkQNak7dOguQgkivQD/TkE4S/BMM7NXejLFWHqLZ48J
-ur/iCmVWHY1mpfTNgSEA/2VJSoAMNLd1i9a73X/Cm3/Jih/i5Y09r67RYkSRzfGv
-=CK56
------END PGP SIGNATURE-----
-
---------------enig21AE9E250806AC8B96389B31--
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
