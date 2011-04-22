@@ -1,43 +1,45 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1QDOB4-0007yL-R0
-	for mharc-grub-devel@gnu.org; Fri, 22 Apr 2011 17:46:14 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:55169)
+	id 1QDOn8-0003aD-K6
+	for mharc-grub-devel@gnu.org; Fri, 22 Apr 2011 18:25:34 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:59374)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <josh@joshtriplett.org>) id 1QDOB2-0007xf-Ka
-	for grub-devel@gnu.org; Fri, 22 Apr 2011 17:46:13 -0400
+	(envelope-from <storri@torri.org>) id 1QDOn6-0003a7-Q6
+	for grub-devel@gnu.org; Fri, 22 Apr 2011 18:25:33 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <josh@joshtriplett.org>) id 1QDOB1-0002VO-Ko
-	for grub-devel@gnu.org; Fri, 22 Apr 2011 17:46:12 -0400
-Received: from relay3-d.mail.gandi.net ([217.70.183.195]:42989)
+	(envelope-from <storri@torri.org>) id 1QDOn5-0007vQ-Gc
+	for grub-devel@gnu.org; Fri, 22 Apr 2011 18:25:32 -0400
+Received: from europa.lunarpages.com ([67.210.116.225]:57986)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <josh@joshtriplett.org>) id 1QDOB1-0002VI-6G
-	for grub-devel@gnu.org; Fri, 22 Apr 2011 17:46:11 -0400
-X-Originating-IP: 217.70.178.134
-Received: from mfilter4-d.gandi.net (mfilter4-d.gandi.net [217.70.178.134])
-	by relay3-d.mail.gandi.net (Postfix) with ESMTP id DEEA3A807A;
-	Fri, 22 Apr 2011 23:46:08 +0200 (CEST)
-X-Virus-Scanned: Debian amavisd-new at undef12-d.mgt.gandi.net
-Received: from relay3-d.mail.gandi.net ([217.70.183.195])
-	by mfilter4-d.gandi.net (mfilter4-d.gandi.net [10.0.15.180])
-	(amavisd-new, port 10024)
-	with ESMTP id pIYfQWU9l9rr; Fri, 22 Apr 2011 23:46:07 +0200 (CEST)
-X-Originating-IP: 50.43.15.19
-Received: from feather (static-50-43-15-19.bvtn.or.frontiernet.net
-	[50.43.15.19]) (Authenticated sender: josh@joshtriplett.org)
-	by relay3-d.mail.gandi.net (Postfix) with ESMTPSA id 9CAFAA8077;
-	Fri, 22 Apr 2011 23:46:04 +0200 (CEST)
-Date: Fri, 22 Apr 2011 14:46:02 -0700
-From: Josh Triplett <josh@joshtriplett.org>
+	(envelope-from <storri@torri.org>) id 1QDOn5-0007vK-8K
+	for grub-devel@gnu.org; Fri, 22 Apr 2011 18:25:31 -0400
+Received: from pool-98-118-248-20.clppva.fios.verizon.net ([98.118.248.20]
+	helo=[192.168.1.10])
+	by europa.lunarpages.com with esmtpsa (SSLv3:AES256-SHA:256)
+	(Exim 4.69) (envelope-from <storri@torri.org>) id 1QDOn0-0006cZ-41
+	for grub-devel@gnu.org; Fri, 22 Apr 2011 15:25:26 -0700
+Subject: Re: Question: how to add new menu functionality
+From: Stephen Torri <storri@torri.org>
 To: grub-devel@gnu.org
-Subject: [PATCH] Support * as field width or precision in printf
-Message-ID: <20110422214602.GA22144@feather>
-MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="mP3DRpeJDSE+ciuQ"
-Content-Disposition: inline
-User-Agent: Mutt/1.5.21 (2010-09-15)
+In-Reply-To: <20110422114056.GD9163@riva.ucam.org>
+References: <1303466621.24395.8.camel@localhost.localdomain>
+	<20110422114056.GD9163@riva.ucam.org>
+Content-Type: text/plain; charset="UTF-8"
+Date: Fri, 22 Apr 2011 18:25:26 -0400
+Message-ID: <1303511126.24395.25.camel@localhost.localdomain>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.32.2 (2.32.2-1.fc14) 
+Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse,
+	please include it with any abuse report
+X-AntiAbuse: Primary Hostname - europa.lunarpages.com
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - torri.org
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-X-Received-From: 217.70.183.195
-Cc: burt@pbjtriplett.org
+X-Received-From: 67.210.116.225
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -50,244 +52,53 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 22 Apr 2011 21:46:13 -0000
+X-List-Received-Date: Fri, 22 Apr 2011 22:25:33 -0000
 
+Thanks for the help. The build code for 1.99 is much easier to navigate
+than for 1.98. I downloaded the 1.99-rc2 source from the ftp site.
 
---mP3DRpeJDSE+ciuQ
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+As I worked on the code today I came up with four more questions on
+developing grub2:
 
-The attached patch implements support for * as the field width or
-precision in printf, which obtains that field width or precision from
-the next va_arg. This proves particularly useful as a modifier on %s:
-%.*s allows printing a non-NUL-terminated string with a known length.
+1. This relates to the use of the kvm for testing a grub2 iso. How do
+you scroll up and down in the view in the kvm window?
 
-Tested with the following test cases, all of which worked:
+	When using the grub.iso with the livecd image in it I noticed that I
+got a lot of messages that scrolled up and I could not see them with
+debug=all.
 
-grub_printf("|%*s|\n", -50, "left-aligned in 50");
-grub_printf("|%*s|\n", 50, "right-aligned in 50");
-grub_printf("|%.*s|\n", 5, "truncated");
-grub_printf("|%.*s|\n", -5, "truncated");
-grub_printf("|%*.*s|\n", 20, 5, "truncated");
-grub_printf("|%*.*s|\n", -20, 5, "truncated");
-grub_printf("|%50s|\n", "hardcoded 50");
-grub_printf("|%-50s|\n", "hardcoded -50");
-grub_printf("|%.5s|\n", "truncated");
+2. How do you do unblocking I/O from stdin? There are ways to do it with
+the select system call but it seems that there are only grub functions
+that are substituted for system calls.
 
-ChangeLog entry:
+3. How do you call a  standard C library routine or system call to work
+in grub? For example called read().
 
-2011-04-21  Josh Triplett  <josh@joshtriplett.org>
-2011-04-21  Burt Triplett  <burt@pbjtriplett.org>
+	In working with the code today I noticed that the standard C library
+headers were not being found because of two compiler flags (-inostdinc
+and -isystem). The path to the system headers, /usr/include, was not in
+the compiler strings for each file.
 
-        * grub-core/kern/misc.c (grub_vsnprintf_real): Add support for '*'
-        as field width or precision.
+4. Lets say you manually compiled certain files by copying the Makefile
+command and removed the -inostdinc and -isystem. When I was working on
+1.98 and used a system header to get a function I had to manually
+include /usr/include and alter the appropriate def-<name>.lst file to
+get the code to compile. When I installed that code to a bootable device
+and restarted the system I saw a message that said:
 
+     <function name> in <module> is not defined
 
-In bug 33144, phcoder requested justification for the inclusion of this
-feature in grub's printf.  We added this feature to support our port of
-ACPICA that runs as a GRUB module.  ACPICA depends on having that
-particular feature in printf; it uses %*s extensively.  Now that we've
-added this feature, we can also use it to simplify many other pieces of
-code we've written.
-
-Also, I just checked, and this patch adds a grand total of 8 bytes to
-kernel.img.  If it helps, I've also attached a second patch to current
-GRUB, which tweaks the printf implementation to save 72 bytes by
-factoring out common code paths.  Given that, could we please have 8 of
-those bytes? :)
-
-- Josh Triplett
-
---mP3DRpeJDSE+ciuQ
-Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="grub-printf-star.patch"
-
-=== modified file 'grub-core/kern/misc.c'
---- grub-core/kern/misc.c	2011-04-18 21:03:52 +0000
-+++ grub-core/kern/misc.c	2011-04-22 07:13:52 +0000
-@@ -726,45 +726,70 @@
- 	  int longlongfmt = 0;
- 	  int unsig = 0;
+Often the culprit was the system calls being used (e.g. select). I would
+get a message when grub started on the bootable device that said:
  
--	  if (*fmt && *fmt =='-')
--	    {
--	      rightfill = 1;
--	      fmt++;
--	    }
--
--	  p = (char *) fmt;
--	  /* Read formatting parameters.  */
--	  while (*p && grub_isdigit (*p))
--	    p++;
--
--	  if (p > fmt)
--	    {
--	      char s[p - fmt + 1];
--	      grub_strncpy (s, fmt, p - fmt);
--	      s[p - fmt] = 0;
--	      if (s[0] == '0')
--		zerofill = '0';
--	      format1 = grub_strtoul (s, 0, 10);
--	      fmt = p;
--	    }
--
--	  if (*p && *p == '.')
--	    {
--	      p++;
--	      fmt++;
-+	  if (*fmt && *fmt == '*')
-+	    {
-+	      fmt++;
-+	      n = va_arg (args, int);
-+	      if (n < 0)
-+		{
-+		  rightfill = 1;
-+		  n = -n;
-+		}
-+	      format1 = n;
-+	    }
-+	  else
-+	    {
-+	      if (*fmt && *fmt =='-')
-+		{
-+		  rightfill = 1;
-+		  fmt++;
-+		}
-+
-+	      p = (char *) fmt;
-+	      /* Read formatting parameters.  */
- 	      while (*p && grub_isdigit (*p))
- 		p++;
- 
- 	      if (p > fmt)
- 		{
--		  char fstr[p - fmt + 1];
--		  grub_strncpy (fstr, fmt, p - fmt);
--		  fstr[p - fmt] = 0;
--		  format2 = grub_strtoul (fstr, 0, 10);
-+		  char s[p - fmt + 1];
-+		  grub_strncpy (s, fmt, p - fmt);
-+		  s[p - fmt] = 0;
-+		  if (s[0] == '0')
-+		    zerofill = '0';
-+		  format1 = grub_strtoul (s, 0, 10);
- 		  fmt = p;
- 		}
- 	    }
- 
-+	  if (*fmt && *fmt == '.')
-+	    {
-+	      fmt++;
-+	      if (*fmt && *fmt == '*')
-+		{
-+                  fmt++;
-+		  n = va_arg (args, int);
-+		  if (n < 0)
-+		    n = 0;
-+		  format2 = n;
-+		}
-+	      else
-+		{
-+		  p = (char *) fmt;
-+		  while (*p && grub_isdigit (*p))
-+		    p++;
-+
-+		  if (p > fmt)
-+		    {
-+		      char fstr[p - fmt + 1];
-+		      grub_strncpy (fstr, fmt, p - fmt);
-+		      fstr[p - fmt] = 0;
-+		      format2 = grub_strtoul (fstr, 0, 10);
-+		      fmt = p;
-+		    }
-+		}
-+	    }
-+
- 	  c = *fmt++;
- 	  if (c == 'l')
- 	    {
+     select in normal is not defined
 
+This probably relates to the third question. This message tells me what
+is wrong but does not offer any information on how to resolve it. What
+step(s) did I miss that resulted in this message?
 
---mP3DRpeJDSE+ciuQ
-Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="grub-microoptimize-printf-to-save-72-bytes.patch"
+I appreciate the help.
 
-=== modified file 'grub-core/kern/misc.c'
---- grub-core/kern/misc.c	2011-04-18 21:03:52 +0000
-+++ grub-core/kern/misc.c	2011-04-22 21:38:31 +0000
-@@ -750,10 +750,10 @@
- 
- 	  if (*p && *p == '.')
- 	    {
--	      p++;
- 	      fmt++;
--	      while (*p && grub_isdigit (*p))
-+	      do
- 		p++;
-+	      while (*p && grub_isdigit (*p));
- 
- 	      if (p > fmt)
- 		{
-@@ -789,39 +789,26 @@
- 	      unsig = 1;
- 	      /* Fall through. */
- 	    case 'd':
--	      if (longlongfmt)
--		{
--		  long long ll;
--
-+	      {
-+		unsigned long long ll;
-+		if (longlongfmt)
- 		  ll = va_arg (args, long long);
--		  grub_lltoa (tmp, c, ll);
--		}
--	      else if (longfmt && unsig)
--		{
--		  unsigned long l = va_arg (args, unsigned long);
--		  grub_lltoa (tmp, c, l);
--		}
--	      else if (longfmt)
--		{
--		  long l = va_arg (args, long);
--		  grub_lltoa (tmp, c, l);
--		}
--	      else if (unsig)
--		{
--		  unsigned u = va_arg (args, unsigned);
--		  grub_lltoa (tmp, c, u);
--		}
--	      else
--		{
--		  n = va_arg (args, int);
--		  grub_lltoa (tmp, c, n);
--		}
--	      if (! rightfill && grub_strlen (tmp) < format1)
--		write_fill (zerofill, format1 - grub_strlen (tmp));
--	      write_str (tmp);
--	      if (rightfill && grub_strlen (tmp) < format1)
--		write_fill (zerofill, format1 - grub_strlen (tmp));
--	      break;
-+		else if (longfmt && unsig)
-+		  ll = va_arg (args, unsigned long);
-+		else if (longfmt)
-+		  ll = va_arg (args, long);
-+		else if (unsig)
-+		  ll = va_arg (args, unsigned);
-+		else
-+		  ll = va_arg (args, int);
-+		grub_lltoa (tmp, c, ll);
-+		if (! rightfill && grub_strlen (tmp) < format1)
-+		  write_fill (zerofill, format1 - grub_strlen (tmp));
-+		write_str (tmp);
-+		if (rightfill && grub_strlen (tmp) < format1)
-+		  write_fill (zerofill, format1 - grub_strlen (tmp));
-+		break;
-+	      }
- 
- 	    case 'c':
- 	      n = va_arg (args, int);
+Stephen
 
-
---mP3DRpeJDSE+ciuQ--
 
