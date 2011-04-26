@@ -1,57 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1QELjN-00078g-FE
-	for mharc-grub-devel@gnu.org; Mon, 25 Apr 2011 09:21:37 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:49107)
+	id 1QEYZG-0004qo-QA
+	for mharc-grub-devel@gnu.org; Mon, 25 Apr 2011 23:04:02 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:52418)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1QELjL-00078Y-CT
-	for grub-devel@gnu.org; Mon, 25 Apr 2011 09:21:36 -0400
+	(envelope-from <bean123ch@gmail.com>) id 1QEYZE-0004qi-R7
+	for grub-devel@gnu.org; Mon, 25 Apr 2011 23:04:01 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1QELjK-0001wz-6X
-	for grub-devel@gnu.org; Mon, 25 Apr 2011 09:21:35 -0400
-Received: from mail-wy0-f169.google.com ([74.125.82.169]:60436)
+	(envelope-from <bean123ch@gmail.com>) id 1QEYZE-0000dU-1b
+	for grub-devel@gnu.org; Mon, 25 Apr 2011 23:04:00 -0400
+Received: from mail-pz0-f41.google.com ([209.85.210.41]:65526)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1QELjJ-0001wp-SO
-	for grub-devel@gnu.org; Mon, 25 Apr 2011 09:21:34 -0400
-Received: by wyf19 with SMTP id 19so1948521wyf.0
-	for <grub-devel@gnu.org>; Mon, 25 Apr 2011 06:21:33 -0700 (PDT)
+	(envelope-from <bean123ch@gmail.com>) id 1QEYZD-0000dQ-RB
+	for grub-devel@gnu.org; Mon, 25 Apr 2011 23:04:00 -0400
+Received: by pzk4 with SMTP id 4so25122pzk.0
+	for <grub-devel@gnu.org>; Mon, 25 Apr 2011 20:03:58 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:message-id:date:from:user-agent:mime-version:to
-	:subject:references:in-reply-to:x-enigmail-version:content-type;
-	bh=sxdiAcqaX0jc7A3l7Yf/I6E2yzIEBWtCAufBCwKuAV8=;
-	b=QeaT2DLSKDEZxeKtyrC9jI8G7oR9O85+ppXCnmfG855+BHAmXxm7GMmDGz+8DW9jIv
-	x80coY6Adzp8XIsDVqnf/dqQizkBnIax9hal5NQBf0xdIJkTZLt+yL8Z+CLG8DEijApj
-	eHFasEr3+7caUcDfeZIZopc0aCrbPP/+pUog8=
+	h=domainkey-signature:mime-version:in-reply-to:references:date
+	:message-id:subject:from:to:content-type;
+	bh=+2c7eQt6nCDfPMX9d6vvJUT0MEqP1HRTawOTCpFvEp0=;
+	b=R2FJcmeJQUSNrXGmR45ysrZSO2gImJqk4n3djHyUj+Sf2IowfOrii5iIECd2lJc9+y
+	MAaWieRB9GIGHSPTOQChpf10Yp8HIc/MfOTvxZpv+L4fhPMjExabU9Ho+mmR+Ocf+1Gv
+	iT4K6q4XFILw8lYC7ORR2M5zcNDloUgmVVR2s=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=pbUYQluHuNzMOmVb82fRldcUJEKYrbTrwzysKHZuGREp0w8Vn592QMtcy6b0AU1/FR
-	WLtWOiY/Kc2DK3BhlFMmmkR5sjbmf/Pf75DuxEkcZjiiMR1tx2+UIv2V2+rXiuj4xCN6
-	1YFZ8X/TBwPUAsNgP/rsefUCPPeGJo/PSHB7s=
-Received: by 10.227.10.149 with SMTP id p21mr3828720wbp.195.1303737693088;
-	Mon, 25 Apr 2011 06:21:33 -0700 (PDT)
-Received: from debian.x201.phnet (78-68.62-81.cust.bluewin.ch [81.62.68.78])
-	by mx.google.com with ESMTPS id y29sm3267852wbd.21.2011.04.25.06.21.31
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Mon, 25 Apr 2011 06:21:32 -0700 (PDT)
-Message-ID: <4DB57557.1060202@gmail.com>
-Date: Mon, 25 Apr 2011 15:21:27 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.2.15) Gecko/20110402 Iceowl/1.0b2 Icedove/3.1.9
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type;
+	b=mMfyIGKIrQSCQBPjWHOVPx6g58a58wkF9Ud7SV/obmv3ST46EOaFBsiqUvzmqa7qxX
+	psciTKOW80zzM+fWvq/a4Q63WVRtF4x+IB8K+syUjYA1ySTJqKijuFY/p35VOuA0IAbk
+	l7UiwPYRBeAt1p9fu79IKyHERJvI0RlfmiIVE=
 MIME-Version: 1.0
+Received: by 10.68.23.74 with SMTP id k10mr321764pbf.400.1303787038845; Mon,
+	25 Apr 2011 20:03:58 -0700 (PDT)
+Received: by 10.68.58.103 with HTTP; Mon, 25 Apr 2011 20:03:58 -0700 (PDT)
+In-Reply-To: <4DB553F3.3020503@gmail.com>
+References: <775884.3554.qm@web120005.mail.ne1.yahoo.com>
+	<4D9F38C9.3090203@gmail.com>
+	<BANLkTimtBiZAf6D8P5RC=Mbwa_KFDbW2zA@mail.gmail.com>
+	<4DA7EBF3.8090007@gmail.com>
+	<BANLkTi=CB9Xc68Lp10ML8noTp7fVS0XJvw@mail.gmail.com>
+	<4DB553F3.3020503@gmail.com>
+Date: Tue, 26 Apr 2011 11:03:58 +0800
+Message-ID: <BANLkTi=k0vZ=ndK5WU-+iUzOJR9N_O9aZw@mail.gmail.com>
+Subject: Re: Grub2 EFI: Image loading from USB takes too long
+From: Bean <bean123ch@gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: [RFT] LUKS and GELI (was Re: Luks inclusion)
-References: <4DAEEFA8.2080805@gmail.com>	<239CEBDEE83EB949A48B6DB812AA19F602F8246E@ex2.zuv.uni-muenchen.de>	<BANLkTimQzFVfZ+ah=0EBm_mQWiXFcr2nwA@mail.gmail.com>
-	<BANLkTinF=QJconqZu8SaxZzOzCRCFuSacQ@mail.gmail.com>
-	<4DB2017D.7080209@gmail.com>
-In-Reply-To: <4DB2017D.7080209@gmail.com>
-X-Enigmail-Version: 1.1.2
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enigD830E86295E6302074DC879E"
+Content-Type: text/plain; charset=ISO-8859-1
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 74.125.82.169
+X-Received-From: 209.85.210.41
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -64,60 +58,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 25 Apr 2011 13:21:36 -0000
+X-List-Received-Date: Tue, 26 Apr 2011 03:04:01 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigD830E86295E6302074DC879E
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Hi,
 
-Hello all. I've added both LUKS and GELI (except version-0, big-endian
-volumes, keyfiles and HMAC) to my luks branch
+It's not decided by fs driver, it's configured by a flag in
+grub_file_open, which is passed to the disk driver. There is only a
+few places where we can expect large file, such as linux/initrd
+command. And in this case, caching is useless since we only use the
+data once and caching would only flush out useful data unnecessarily.
+By setting a flag to indicate direct read is required, we can optimize
+access for such situation while keeping the cache for others. This is
+similar to the pass through flag for linux/windows.
 
-> I've cleaned the patch (took a lot of time), not because I believe it's=
-
-> a useful feature but since it has become an often requested one.
-> The branch is available at
-> http://bzr.savannah.gnu.org/r/grub/branches/luks/ .
-> You need to set GRUB_LUKS_ENABLE=3Dy. Beware that:
-It was renamed to GRUB_CRYPTODISK_ENABLE=3Dy
-> a) Crypto in GRUB is much less performant than in kernel due to
-> inavailability of many accelerated instructions. So prepare for key
-> recovery taking considerable time or decrease key strengthening.
-> b) You'll need to enter passphrase twice. Once for GRUB, once for OS.
-> c) Encrypting doesn't guarantee integrity. Your /boot can be tempered
-> with even if it's encrypted and GRUB has no way of finding it out.
-> Encryption is about secrecy and /boot doesn't contain anything secret.
-> d) core is unencrypted (since BIOS has no encryption support)
-> e) core needs a much bigger embedding zone
-> f) no writing to luks as of now.
-> But even regardless of all that criticism which puts this as
-> low-priority, I'm fed up with feature requests and since unless it's
-> activated manually LUKS in GRUB doesn't kick in, I've done the cleanup.=
-
-> Now you do the tests and report the results back
->
-
-
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
-
-
-
---------------enigD830E86295E6302074DC879E
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.11 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iF4EAREKAAYFAk21dVcACgkQNak7dOguQgk0gwD/f7Y6qY8bdSHWmmGs5cUAQqN2
-Egu0FfFKs4+8h3iRXGsA/1e7UCMG7f5FJxr60PCRhKGb8/B0nGbRcgnORHZTQs8z
-=FEJz
------END PGP SIGNATURE-----
-
---------------enigD830E86295E6302074DC879E--
+> Which is an example of bad design. Rather than improving the existing
+> function to do both caching and unbroken read (like in my 4096 branch)
+> you have 2 functions and force upper layers to do the tradeoffs and care
+> about matters which should be abstracted and invisible to them.
 
