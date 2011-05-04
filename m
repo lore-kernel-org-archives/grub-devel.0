@@ -1,44 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1QHaBO-0007NX-A2
-	for mharc-grub-devel@gnu.org; Wed, 04 May 2011 07:23:54 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:42012)
+	id 1QHcSf-0002IZ-78
+	for mharc-grub-devel@gnu.org; Wed, 04 May 2011 09:49:53 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:50329)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <goswin-v-b@web.de>) id 1QHaBE-00078f-V0
-	for grub-devel@gnu.org; Wed, 04 May 2011 07:23:52 -0400
+	(envelope-from <psusi@cfl.rr.com>) id 1QHcSd-0002HT-0v
+	for grub-devel@gnu.org; Wed, 04 May 2011 09:49:51 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <goswin-v-b@web.de>) id 1QHaBD-0008Gy-N0
-	for grub-devel@gnu.org; Wed, 04 May 2011 07:23:44 -0400
-Received: from fmmailgate03.web.de ([217.72.192.234]:53629)
+	(envelope-from <psusi@cfl.rr.com>) id 1QHcSc-0001yu-5T
+	for grub-devel@gnu.org; Wed, 04 May 2011 09:49:50 -0400
+Received: from cdptpa-omtalb.mail.rr.com ([75.180.132.122]:44331)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <goswin-v-b@web.de>) id 1QHaBD-0008Gi-Ec
-	for grub-devel@gnu.org; Wed, 04 May 2011 07:23:43 -0400
-Received: from smtp01.web.de  ( [172.20.0.243])
-	by fmmailgate03.web.de (Postfix) with ESMTP id 43C6018DFDFBB
-	for <grub-devel@gnu.org>; Wed,  4 May 2011 13:23:41 +0200 (CEST)
-Received: from [78.43.204.177] (helo=frosties.localnet)
-	by smtp01.web.de with asmtp (TLSv1:AES256-SHA:256) (WEB.DE 4.110 #2)
-	id 1QHaBB-0002Jq-00
-	for grub-devel@gnu.org; Wed, 04 May 2011 13:23:41 +0200
-Received: from mrvn by frosties.localnet with local (Exim 4.72)
-	(envelope-from <goswin-v-b@web.de>) id 1QHaBA-00058r-Qg
-	for grub-devel@gnu.org; Wed, 04 May 2011 13:23:40 +0200
-From: Goswin von Brederlow <goswin-v-b@web.de>
+	(envelope-from <psusi@cfl.rr.com>) id 1QHcSc-0001yk-3B
+	for grub-devel@gnu.org; Wed, 04 May 2011 09:49:50 -0400
+Authentication-Results: cdptpa-omtalb.mail.rr.com smtp.user=psusi@cfl.rr.com;
+	auth=pass (PLAIN)
+X-Authority-Analysis: v=1.1 cv=r4ol2mxtxc5xI8TLAKnXSH8gFvtbhYjZO2i67n9GxQQ=
+	c=1 sm=0 a=CPlwVjms4CEA:10 a=8nJEP1OIZ-IA:10
+	a=pg4Dpxby4z7sZisWVyJ9NA==:17 a=N0tv-jp1SHWwPN2bEAUA:9
+	a=wPNLvfGTeEIA:10 a=pg4Dpxby4z7sZisWVyJ9NA==:117
+X-Cloudmark-Score: 0
+X-Originating-IP: 72.242.190.170
+Received: from [72.242.190.170] ([72.242.190.170:49471] helo=[10.1.1.230])
+	by cdptpa-oedge04.mail.rr.com (envelope-from <psusi@cfl.rr.com>)
+	(ecelerity 2.2.3.46 r()) with ESMTPA
+	id 6A/B2-16951-C7951CD4; Wed, 04 May 2011 13:49:49 +0000
+Message-ID: <4DC1597C.1040507@cfl.rr.com>
+Date: Wed, 04 May 2011 09:49:48 -0400
+From: Phillip Susi <psusi@cfl.rr.com>
+User-Agent: Mozilla/5.0 (Windows; U; Windows NT 6.1; en-US;
+	rv:1.9.2.17) Gecko/20110414 Thunderbird/3.1.10
+MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
 Subject: Re: Raid5 regression
 References: <4DC0124A.7010508@cfl.rr.com> <4DC067F1.4060901@cfl.rr.com>
-Date: Wed, 04 May 2011 13:23:40 +0200
-In-Reply-To: <4DC067F1.4060901@cfl.rr.com> (Phillip Susi's message of "Tue, 03
-	May 2011 16:39:13 -0400")
-Message-ID: <871v0ebtfn.fsf@frosties.localnet>
-User-Agent: Gnus/5.110009 (No Gnus v0.9) XEmacs/21.4.22 (linux, no MULE)
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Sender: goswin-v-b@web.de
-X-Sender: goswin-v-b@web.de
-X-Provags-ID: V01U2FsdGVkX19pR1Ij7n9+J/zXU5idb7Hh11uM0kuaYGQLOZYg
-	VeQBU3rKQ+Rfh0S1hzfon1VUR+kfq/WbR5IricjtfZ1tG+Bw2h 8Q+AXWXVM=
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4-2.6
-X-Received-From: 217.72.192.234
+	<871v0ebtfn.fsf@frosties.localnet>
+In-Reply-To: <871v0ebtfn.fsf@frosties.localnet>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 75.180.132.122
+Cc: Goswin von Brederlow <goswin-v-b@web.de>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -51,41 +53,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 04 May 2011 11:23:53 -0000
+X-List-Received-Date: Wed, 04 May 2011 13:49:52 -0000
 
-Phillip Susi <psusi@cfl.rr.com> writes:
-
-> After enabling raid debug output and then loading mdraid09.mod, I can
-> see that it is scanning and detecting the superblock on both (hdx) and
-> (hdx,msdos1).
+On 5/4/2011 7:23 AM, Goswin von Brederlow wrote:
+> That is a problem mdadm has (had?) too. The problem arises when the
+> alignment of the partition and its size causes the metadata of the
+> partition to be also valid for the disk (as in the partition ends
+> exactly at the end of the disk).
 >
-> On 5/3/2011 10:33 AM, Phillip Susi wrote:
->> After upgrading an Ubuntu server from Maverick to Natty ( grub2 version
->> 1.99-rc1-13ubuntu3 ) the system no longer will boot. Grub complains
->> about the raid5 array:
->>
->> error: Found two disks with the index 0 for RAID md0
->> error: Found two disks with the index 1 for RAID md0
->> error: Found two disks with the index 2 for RAID md0
->> error: Superfluous RAID member (4 found)
->> error: Unknown filesystem
->>
->> This is a 4 disk raid5 array that mdadm still recognizes and looks fine,
->> with each disk having IDs 0 through 3 respectively. Despite the fact
->> that it complains about the raid, it still shows the LVM logical volumes
->> in the output of ls. The array is the sole LVM PV.
->>
->> Bug filed at https://launchpad.net/bugs/776422. Any hints on how to
->> proceed with debugging this? Is there a way to check what modules are
->> built into the core image from the rescue shell?
+> One of the reasons not to use metadata at the end of the disk.
 
-That is a problem mdadm has (had?) too. The problem arises when the
-alignment of the partition and its size causes the metadata of the
-partition to be also valid for the disk (as in the partition ends
-exactly at the end of the disk).
+I thought that could be the problem so after speaking with Collin on IRC 
+yesterday, I checked and the partition ends over 300 sectors before the 
+end of the disk, which is enough to prevent the superblock in the 
+partition from being mistaken for one on the end of the disk.
 
-One of the reasons not to use metadata at the end of the disk.
+At least it should be, and it was under Maverick, but does not seem to 
+be anymore in Natty.  Just to make sure there wasn't another actual 
+superblock at the end of the disk, I zeroed out the sectors from the end 
+of the partition to the end of the disk and it did not change anything.
 
-MfG
-        Goswin
+It seems that somehow this new version of grub is now scanning more than 
+just the last whole 64k of the disk, though looking at the code, I don't 
+see how.
 
