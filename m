@@ -1,57 +1,48 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1QHdts-0002tA-Lf
-	for mharc-grub-devel@gnu.org; Wed, 04 May 2011 11:22:04 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:48486)
+	id 1QHgwp-000454-FW
+	for mharc-grub-devel@gnu.org; Wed, 04 May 2011 14:37:19 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:36323)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1QHdtq-0002sp-QE
-	for grub-devel@gnu.org; Wed, 04 May 2011 11:22:03 -0400
+	(envelope-from <psusi@cfl.rr.com>) id 1QHgwn-000443-2F
+	for grub-devel@gnu.org; Wed, 04 May 2011 14:37:18 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1QHdtp-0003Qd-P6
-	for grub-devel@gnu.org; Wed, 04 May 2011 11:22:02 -0400
-Received: from mail-wy0-f169.google.com ([74.125.82.169]:48030)
+	(envelope-from <psusi@cfl.rr.com>) id 1QHgwm-0006Lq-5a
+	for grub-devel@gnu.org; Wed, 04 May 2011 14:37:17 -0400
+Received: from cdptpa-omtalb.mail.rr.com ([75.180.132.120]:58994)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1QHdtp-0003QO-Kk
-	for grub-devel@gnu.org; Wed, 04 May 2011 11:22:01 -0400
-Received: by wyf19 with SMTP id 19so1157362wyf.0
-	for <grub-devel@gnu.org>; Wed, 04 May 2011 08:22:00 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:message-id:date:from:user-agent:mime-version:to
-	:subject:references:in-reply-to:x-enigmail-version:content-type;
-	bh=eqy9TKE8D5cND201hlTcyG/VDqcQ1J+vx+ZKYQ+sJ4Q=;
-	b=f7edzCXTrDuzPmQTIBMZNfu86AvArbTnpUqglZiigRRimsibX9gkxqtDV9fO9evBOH
-	qEMCn/lhRUS5mvEC06lsuEFw/90ZHFB4Dp1+oVvmqB8oVEGVxYIS8fBpe6g5edJaKUoK
-	nYRA0KWjSQr16s0hPSh4yGtkow1NxFyWQE1YQ=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=dwDVPfCngIoExSTnvoYp3eXNMtb18aeR8rLp6fPdLArgjuoIKQl3r3GAVGR5tj5maY
-	wHoD+OnyilC21BXhLNZ31WJDNbogOOKp8gp4n1MWl+ctQcCPyIk0pOjoTAV6rk7Miy0n
-	vD8wTah3j36fmdfvlPexdR2Qgvndjm+7HyM5E=
-Received: by 10.227.182.79 with SMTP id cb15mr1324717wbb.49.1304522520320;
-	Wed, 04 May 2011 08:22:00 -0700 (PDT)
-Received: from debian.x201.phnet (public-docking-hg-4-194.ethz.ch
-	[129.132.244.194])
-	by mx.google.com with ESMTPS id bs4sm763509wbb.52.2011.05.04.08.21.57
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Wed, 04 May 2011 08:21:58 -0700 (PDT)
-Message-ID: <4DC16F14.1040505@gmail.com>
-Date: Wed, 04 May 2011 17:21:56 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.2.15) Gecko/20110402 Iceowl/1.0b2 Icedove/3.1.9
+	(envelope-from <psusi@cfl.rr.com>) id 1QHgwm-0006Ll-1v
+	for grub-devel@gnu.org; Wed, 04 May 2011 14:37:16 -0400
+Authentication-Results: cdptpa-omtalb.mail.rr.com smtp.user=psusi@cfl.rr.com;
+	auth=pass (PLAIN)
+X-Authority-Analysis: v=1.1 cv=zBQrDHOGJVa+32FYvZQb0EuBWG+8UjOxCya+IIWDaxY=
+	c=1 sm=0 a=CPlwVjms4CEA:10 a=IkcTkHD0fZMA:10
+	a=pg4Dpxby4z7sZisWVyJ9NA==:17 a=FgjBM0Zg6INzzKYIGLEA:9
+	a=XeCHZZDGFq4QtWDsT3sA:7 a=QEXdDO2ut3YA:10
+	a=pg4Dpxby4z7sZisWVyJ9NA==:117
+X-Cloudmark-Score: 0
+X-Originating-IP: 72.242.190.170
+Received: from [72.242.190.170] ([72.242.190.170:49316] helo=[10.1.1.230])
+	by cdptpa-oedge02.mail.rr.com (envelope-from <psusi@cfl.rr.com>)
+	(ecelerity 2.2.3.46 r()) with ESMTPA
+	id 82/19-29443-ADC91CD4; Wed, 04 May 2011 18:37:15 +0000
+Message-ID: <4DC19CD9.20702@cfl.rr.com>
+Date: Wed, 04 May 2011 14:37:13 -0400
+From: Phillip Susi <psusi@cfl.rr.com>
+User-Agent: Mozilla/5.0 (Windows; U; Windows NT 6.1; en-US;
+	rv:1.9.2.17) Gecko/20110414 Thunderbird/3.1.10
 MIME-Version: 1.0
-To: grub-devel@gnu.org
+To: The development of GNU GRUB <grub-devel@gnu.org>
 Subject: Re: Raid5 regression
-References: <4DC0124A.7010508@cfl.rr.com>	<4DC067F1.4060901@cfl.rr.com>	<871v0ebtfn.fsf@frosties.localnet>	<4DC1597C.1040507@cfl.rr.com>
-	<4DC16C3B.5000800@cfl.rr.com>
-In-Reply-To: <4DC16C3B.5000800@cfl.rr.com>
-X-Enigmail-Version: 1.1.2
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enigF344047295937CE4139BE8B8"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 74.125.82.169
+References: <4DC0124A.7010508@cfl.rr.com>	<4DC067F1.4060901@cfl.rr.com>	<871v0ebtfn.fsf@frosties.localnet>	<4DC1597C.1040507@cfl.rr.com>	<4DC16C3B.5000800@cfl.rr.com>
+	<4DC16F14.1040505@gmail.com>
+In-Reply-To: <4DC16F14.1040505@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 75.180.132.120
+Cc: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -64,43 +55,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 04 May 2011 15:22:03 -0000
+X-List-Received-Date: Wed, 04 May 2011 18:37:18 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigF344047295937CE4139BE8B8
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+On 5/4/2011 11:21 AM, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
+> Does it happen with grub-fstest ? Some BIOSes are known to chop away
+> some sectors in the end of disk.
 
-On 04.05.2011 17:09, Phillip Susi wrote:
-> Something has gone wrong with the disk size detection.  Grub thinks
-> the size of the disk is 488396800 sectors instead of the 488397168
-> that fdisk reports.  This shorter size causes the partition to appear
-> to run right up to the end of the disk and thus, the raid superblock
-> is found both at the end of the disk and the end of the partition.
->
-Does it happen with grub-fstest ? Some BIOSes are known to chop away
-some sectors in the end of disk.
+That seems to be what is going on.  I went back to the Maverick version 
+of grub and it gets no complaints, until I set debug=raid.  Then I can 
+see the same type of messages about the duplicate detection.
 
+Comparing the two versions of raid.c, it looks like the old version just 
+made the debug print when it found the duplicate superblock, and then 
+carried on, replacing the previously found device.  The new version of 
+insert_array() returns a grub_error().
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+So the net result is that even though it always was detecting the 
+superblock on both the whole disk and on the partition, it used to let 
+the one found on the partition supersede so everything worked, but now 
+it keeps the one on the whole disk and so things break.
 
-
-
---------------enigF344047295937CE4139BE8B8
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.11 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iF4EAREKAAYFAk3BbxQACgkQNak7dOguQgmfIgD/ewLuRWoGyZ/99g3dA3RT3H1o
-FxK4x3b2b+NB1Vz6M4EA/RRtSyUsELgxwcGGilZ5sqWZmUFpKd+nIQUXoqYUcxhV
-=RpiP
------END PGP SIGNATURE-----
-
---------------enigF344047295937CE4139BE8B8--
+How should this conflict be resolved?  I would think that the partition 
+should take precedence like it used to.
 
