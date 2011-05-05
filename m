@@ -1,57 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1QHmVG-0001eg-UH
-	for mharc-grub-devel@gnu.org; Wed, 04 May 2011 20:33:14 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:33122)
+	id 1QHmbi-000243-9k
+	for mharc-grub-devel@gnu.org; Wed, 04 May 2011 20:39:54 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:40605)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <aravind_s_873@yahoo.com>) id 1QHmVD-0001ea-M9
-	for grub-devel@gnu.org; Wed, 04 May 2011 20:33:12 -0400
+	(envelope-from <phcoder@gmail.com>) id 1QHmbf-00023w-S0
+	for grub-devel@gnu.org; Wed, 04 May 2011 20:39:52 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <aravind_s_873@yahoo.com>) id 1QHmVC-0007fj-H9
-	for grub-devel@gnu.org; Wed, 04 May 2011 20:33:11 -0400
-Received: from nm7-vm2.bullet.mail.ne1.yahoo.com ([98.138.90.155]:38130)
-	by eggs.gnu.org with smtp (Exim 4.71)
-	(envelope-from <aravind_s_873@yahoo.com>) id 1QHmVC-0007ff-A8
-	for grub-devel@gnu.org; Wed, 04 May 2011 20:33:10 -0400
-Received: from [98.138.90.51] by nm7.bullet.mail.ne1.yahoo.com with NNFMP;
-	05 May 2011 00:33:09 -0000
-Received: from [98.138.89.245] by tm4.bullet.mail.ne1.yahoo.com with NNFMP;
-	05 May 2011 00:33:09 -0000
-Received: from [127.0.0.1] by omp1059.mail.ne1.yahoo.com with NNFMP;
-	05 May 2011 00:33:09 -0000
-X-Yahoo-Newman-Property: ymail-3
-X-Yahoo-Newman-Id: 604146.87441.bm@omp1059.mail.ne1.yahoo.com
-Received: (qmail 71744 invoked by uid 60001); 5 May 2011 00:33:09 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s1024;
-	t=1304555589; bh=6qIwCGpsO5SNXZjQQGxm8HxnejagZ8ozuw21Y5KtpS8=;
-	h=Message-ID:X-YMail-OSG:Received:X-Mailer:References:Date:From:Reply-To:Subject:To:In-Reply-To:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	b=jwVXu7F+kKopkduXiFxb+sFi30JQptzc5oERfmztBhXomJFDYz6WCIrPmyzYLE1yJ4xxkQr7gYqEc1rSdFf7Jj3XzXspqqsfZgBnQOJo0lPMfcAcjmCpRmzIk8rPLLvIjhkUbR65EdPoeOnWtkyZO1FU9qqbJdNThN8r/humw4U=
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.com;
-	h=Message-ID:X-YMail-OSG:Received:X-Mailer:References:Date:From:Reply-To:Subject:To:In-Reply-To:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	b=05cTfMVPWawTynoyHvGIfiR+A7b+3DDeV7BLXO/0trH17UP0m/PVzT8xXdagzIvBCC8D3P2645DxWPo+7Ie8awaJifNoi1Tx+GT/ZFCcEVzdVvD3TN27zkUMNU6lnue3LG0FPNv47aZLo+vYukNbksWVTYCCDiUN74eiGFOArUQ=;
-Message-ID: <437556.26437.qm@web120003.mail.ne1.yahoo.com>
-X-YMail-OSG: TsG7.MUVM1m9JijvIf.rpYshq0QC6UZIb5sFHHaiDKF7Lba
-	8vj_Uk0Ez4owO992kNWxreb3n91.FPflgNitMlaEfLGR7LEg87VQo9kB6GNI
-	WCZxmUWhyA2EhcG_LTdhnnGq1iqP3Gu.5wPtlYGCM84z9d9rGeOV1EZM5CD7
-	bIGxQxcVLMc_Gb159dgky_vUFE08vQEL7QGj1Lwa6FfY.HCRUsrgwd0IBx18
-	qAgs40TeHJ5E_ilvHXjf19dDu14vdOKrPXR6XsWc0xjZ_PhU5Qszn4JK0zTN
-	wL4yVo3Vm7TA70MGjALspY3HqHAoaBvwq.NMmI_u1DT0U4_45UdRfQUJpY_I
-	OxxCX7OxfCDiQQXn1OJsJJJ6NZ8rteQ8BWMW.6buJ7yjU8dZiwUO4IQ--
-Received: from [128.107.239.233] by web120003.mail.ne1.yahoo.com via HTTP;
-	Wed, 04 May 2011 17:33:09 PDT
-X-Mailer: YahooMailWebService/0.8.110.299900
-References: <330565.20832.qm@web120015.mail.ne1.yahoo.com>
-	<4DC1D2AF.8080109@gmail.com>
-Date: Wed, 4 May 2011 17:33:09 -0700 (PDT)
-From: Aravind Srinivasan <aravind_s_873@yahoo.com>
-Subject: Re: How to UEFI PXE boot with Grub2 ?
-To: The development of GNU GRUB <grub-devel@gnu.org>
-In-Reply-To: <4DC1D2AF.8080109@gmail.com>
+	(envelope-from <phcoder@gmail.com>) id 1QHmbe-00007P-U3
+	for grub-devel@gnu.org; Wed, 04 May 2011 20:39:51 -0400
+Received: from mail-wy0-f169.google.com ([74.125.82.169]:60062)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <phcoder@gmail.com>) id 1QHmbe-00007I-Ma
+	for grub-devel@gnu.org; Wed, 04 May 2011 20:39:50 -0400
+Received: by wyf19 with SMTP id 19so1557090wyf.0
+	for <grub-devel@gnu.org>; Wed, 04 May 2011 17:39:49 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:message-id:date:from:user-agent:mime-version:to
+	:subject:references:in-reply-to:x-enigmail-version:content-type;
+	bh=YgIXRcVvHo9eFzBQtAVEeJszasVOf34A+QsM2bRU0fU=;
+	b=xX+8gP3zQxA92XbbXNlBKUbsQhHuFR3Rv+U319yQOxmvOwAtzyf/OhWv7hi708MwJw
+	QnZiBilyEdcggoMDIJNgda6hctIF5x46poeOnz943po2Uw1mcqMpPIMEX8vZDLyrO34w
+	mVhpTUIjXyTs+SM2hhu3UoXemsfNO8yrXDyTI=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	b=LjiXRf7gyysphVwjhu8XHn75YHfBd1VUNl5cfFcrqpWNr0yoiKWs1uqLwmiVmU3nS5
+	JEPG3KRRJxyoq+9wWCOnlqcA0Eu5O/AZGdUifBtyV4PRJrmcgiH+BSx25ISy89/jeU2E
+	0hfIrSf+7maNzi5bquMo0ZSmJXLxHV3upPLpw=
+Received: by 10.227.180.79 with SMTP id bt15mr532394wbb.38.1304555989746;
+	Wed, 04 May 2011 17:39:49 -0700 (PDT)
+Received: from debian.x201.phnet (gprs31.swisscom-mobile.ch [193.247.250.31])
+	by mx.google.com with ESMTPS id w12sm1030194wby.7.2011.05.04.17.39.48
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Wed, 04 May 2011 17:39:49 -0700 (PDT)
+Message-ID: <4DC1F1D2.7060706@gmail.com>
+Date: Thu, 05 May 2011 02:39:46 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
+	rv:1.9.2.15) Gecko/20110402 Iceowl/1.0b2 Icedove/3.1.9
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 98.138.90.155
+To: grub-devel@gnu.org
+Subject: Re: How to UEFI PXE boot with Grub2 ?
+References: <330565.20832.qm@web120015.mail.ne1.yahoo.com>	<4DC1D2AF.8080109@gmail.com>
+	<437556.26437.qm@web120003.mail.ne1.yahoo.com>
+In-Reply-To: <437556.26437.qm@web120003.mail.ne1.yahoo.com>
+X-Enigmail-Version: 1.1.2
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig50A50ABCEE0271AC40C2F239"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+X-Received-From: 74.125.82.169
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -64,24 +63,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 05 May 2011 00:33:12 -0000
+X-List-Received-Date: Thu, 05 May 2011 00:39:52 -0000
 
-=0A=0A> a) Don't use HTML mail=0AOk..Dint realize yahoo! used HTML.=0A=0A> =
-b) Not implemented yet.=0AThanks for the info. Something that might happen =
-in near future ?=0A=0A-Aravind=0A=0A=0A=0A________________________________=
-=0AFrom: Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com>=0AT=
-o: grub-devel@gnu.org=0ASent: Wednesday, May 4, 2011 3:26 PM=0ASubject: Re:=
- How to UEFI PXE boot with Grub2 ?=0A=0AOn 05.05.2011 00:09, Aravind Sriniv=
-asan wrote:=0A> Hi,=0A>=0A> I am trying to boot using UEFI PXE. Grub2 is bu=
-ilt as an EFI image.=0A> UEFI PXE stack is able to download Grub2 image fro=
-m the tftp server,=0A> but the Grub2 itself doesnt seem to be able to find =
-the config file=0A> (which is on the tftp server in the same directory). I =
-couldnt find=0A> any documentation related to this. Appreciate any pointers=
- on this.=0A>=0Aa) Don't use HTML mail=0Ab) Not implemented yet.=0A> Thanks=
-,=0A> Aravind=0A>=0A>=0A> _______________________________________________=
-=0A> Grub-devel mailing list=0A> Grub-devel@gnu.org=0A> https://lists.gnu.o=
-rg/mailman/listinfo/grub-devel=0A=0A=0A-- =0ARegards=0AVladimir '=CF=86-cod=
-er/phcoder' Serbinenko=0A=0A=0A=0A_________________________________________=
-______=0AGrub-devel mailing list=0AGrub-devel@gnu.org=0Ahttps://lists.gnu.o=
-rg/mailman/listinfo/grub-devel
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig50A50ABCEE0271AC40C2F239
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+On 05.05.2011 02:33, Aravind Srinivasan wrote:
+>
+>> a) Don't use HTML mail
+> Ok..Dint realize yahoo! used HTML.
+>
+>> b) Not implemented yet.
+> Thanks for the info. Something that might happen in near future ?
+>
+Yes, some code in this direction was submitted but not reviewed yet
+> -Aravind
+
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
+
+
+
+--------------enig50A50ABCEE0271AC40C2F239
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.11 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+
+iF4EAREKAAYFAk3B8dIACgkQNak7dOguQgkmZQD9Ex1Up/t9dILJXE1jnKm3yKin
+QPDQ6bdP0BKEKUnlg2MBAMGC74AbbF4jekJjt9/L1+rZu9p8thBPd/svF9PtylrK
+=80fO
+-----END PGP SIGNATURE-----
+
+--------------enig50A50ABCEE0271AC40C2F239--
 
