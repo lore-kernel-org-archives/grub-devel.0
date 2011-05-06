@@ -1,43 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1QIAUt-000834-6b
-	for mharc-grub-devel@gnu.org; Thu, 05 May 2011 22:10:27 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:55251)
+	id 1QIJti-0004dp-0Z
+	for mharc-grub-devel@gnu.org; Fri, 06 May 2011 08:12:42 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:35069)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <josh@joshtriplett.org>) id 1QIAUr-00082s-9T
-	for grub-devel@gnu.org; Thu, 05 May 2011 22:10:26 -0400
+	(envelope-from <phcoder@gmail.com>) id 1QIJtg-0004dj-2V
+	for grub-devel@gnu.org; Fri, 06 May 2011 08:12:40 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <josh@joshtriplett.org>) id 1QIAUq-0001fe-1P
-	for grub-devel@gnu.org; Thu, 05 May 2011 22:10:25 -0400
-Received: from relay3-d.mail.gandi.net ([217.70.183.195]:39136)
+	(envelope-from <phcoder@gmail.com>) id 1QIJtf-000640-4G
+	for grub-devel@gnu.org; Fri, 06 May 2011 08:12:40 -0400
+Received: from mail-ww0-f49.google.com ([74.125.82.49]:47506)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <josh@joshtriplett.org>) id 1QIAUp-0001fY-Qy
-	for grub-devel@gnu.org; Thu, 05 May 2011 22:10:23 -0400
-X-Originating-IP: 217.70.178.137
-Received: from mfilter8-d.gandi.net (mfilter8-d.gandi.net [217.70.178.137])
-	by relay3-d.mail.gandi.net (Postfix) with ESMTP id D788AA806E
-	for <grub-devel@gnu.org>; Fri,  6 May 2011 04:10:22 +0200 (CEST)
-X-Virus-Scanned: Debian amavisd-new at mfilter8-d.gandi.net
-Received: from relay3-d.mail.gandi.net ([217.70.183.195])
-	by mfilter8-d.gandi.net (mfilter8-d.gandi.net [10.0.15.180])
-	(amavisd-new, port 10024)
-	with ESMTP id EkGWSyClnJUW for <grub-devel@gnu.org>;
-	Fri,  6 May 2011 04:10:21 +0200 (CEST)
-X-Originating-IP: 50.43.15.19
-Received: from feather (static-50-43-15-19.bvtn.or.frontiernet.net
-	[50.43.15.19]) (Authenticated sender: josh@joshtriplett.org)
-	by relay3-d.mail.gandi.net (Postfix) with ESMTPSA id 1D888A8074
-	for <grub-devel@gnu.org>; Fri,  6 May 2011 04:10:20 +0200 (CEST)
-Date: Thu, 5 May 2011 19:10:18 -0700
-From: Josh Triplett <josh@joshtriplett.org>
-To: grub-devel@gnu.org
-Subject: Re: [PATCH] Support * as field width or precision in printf
-Message-ID: <20110506021005.GA22223@feather>
+	(envelope-from <phcoder@gmail.com>)
+	id 1QIJtd-00063F-B1; Fri, 06 May 2011 08:12:37 -0400
+Received: by wwb39 with SMTP id 39so2939755wwb.30
+	for <multiple recipients>; Fri, 06 May 2011 05:12:36 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:message-id:date:from:user-agent:mime-version:to
+	:subject:x-enigmail-version:content-type;
+	bh=BI2ES+bWFshUWAjLQ531ZUBuFBkcTQqtBBeLCKmbkCA=;
+	b=i0onaGASN447yONIOaGkaLOEmq9bhY+0dwvMhoLHeUGSu3W5OdKCqP6ulhRfy86aL9
+	sUofTzsuvcj7fXTH9LES+cKUhRCrKEru7vIiclscysR/hbZb+C9e4KUzCwYAus5pCArU
+	8++qHQvXa5xprKZF24Gp+c0bMSqy9PQurL3p4=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject
+	:x-enigmail-version:content-type;
+	b=GvkRZSmRA63oxUghO2qCmRn/vBU9CQD8u8lcaZMut+G/xcKCsQuv6ykaIs7TRhospR
+	21SfwVijZIM3LypAPs4xbC0J4dxuckf/+3o82FrJ/0AoUc4mjZiSM3GazB+fnKTUghVr
+	v6fvopkcnwl7T29h0nkgVirXj2Z3GVkMVjfKs=
+Received: by 10.227.57.143 with SMTP id c15mr1924439wbh.28.1304683955234;
+	Fri, 06 May 2011 05:12:35 -0700 (PDT)
+Received: from debian.x201.phnet (public-docking-hg-3-222.ethz.ch
+	[129.132.246.222])
+	by mx.google.com with ESMTPS id t16sm953248wbg.40.2011.05.06.05.12.33
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Fri, 06 May 2011 05:12:33 -0700 (PDT)
+Message-ID: <4DC3E5B0.4030602@gmail.com>
+Date: Fri, 06 May 2011 14:12:32 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
+	rv:1.9.2.15) Gecko/20110402 Iceowl/1.0b2 Icedove/3.1.9
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-X-Received-From: 217.70.183.195
+To: "Yoshinori K. Okuji" <okuji@gnu.org>, 
+	The development of GRUB 2 <grub-devel@gnu.org>
+Subject: Wiki dump
+X-Enigmail-Version: 1.1.2
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig7986269EF9BA275E7C58E655"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+X-Received-From: 74.125.82.49
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -50,11 +62,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 06 May 2011 02:10:26 -0000
+X-List-Received-Date: Fri, 06 May 2011 12:12:41 -0000
 
-Just following up on these patches.  Any obstacles to merging them?
-Anything I need to fix in them?
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig7986269EF9BA275E7C58E655
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Thanks,
-Josh Triplett
+Hello. As I see grub.enbug.org is offline. Could I have a database dump
+from it?
+
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
+
+
+
+--------------enig7986269EF9BA275E7C58E655
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.11 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+
+iF4EAREKAAYFAk3D5bAACgkQNak7dOguQgn6zQD/dNzijizoHb/oag/jVDhporBd
+OH/PjgyKaipSGAFkcdUA/2fC1asgRn4ZpBT82KvTtOUvX289vrhL9iJK9YjZX0Po
+=axrh
+-----END PGP SIGNATURE-----
+
+--------------enig7986269EF9BA275E7C58E655--
 
