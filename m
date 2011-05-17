@@ -1,49 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1QMIgn-00087n-Dv
-	for mharc-grub-devel@gnu.org; Tue, 17 May 2011 07:43:49 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:59047)
+	id 1QMNfY-0005vA-9p
+	for mharc-grub-devel@gnu.org; Tue, 17 May 2011 13:02:52 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:57852)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mrabran@linux.vnet.ibm.com>) id 1QMIgk-00086y-FF
-	for grub-devel@gnu.org; Tue, 17 May 2011 07:43:47 -0400
+	(envelope-from <cjwatson@ubuntu.com>) id 1QMNfW-0005qT-3r
+	for grub-devel@gnu.org; Tue, 17 May 2011 13:02:51 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <mrabran@linux.vnet.ibm.com>) id 1QMIgj-00047v-64
-	for grub-devel@gnu.org; Tue, 17 May 2011 07:43:46 -0400
-Received: from e24smtp03.br.ibm.com ([32.104.18.24]:50667)
+	(envelope-from <cjwatson@ubuntu.com>) id 1QMNfV-0002Sq-5x
+	for grub-devel@gnu.org; Tue, 17 May 2011 13:02:50 -0400
+Received: from smarthost02.mail.zen.net.uk ([212.23.3.141]:44958)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mrabran@linux.vnet.ibm.com>) id 1QMIgi-00047Z-Se
-	for grub-devel@gnu.org; Tue, 17 May 2011 07:43:45 -0400
-Received: from /spool/local by e24smtp03.br.ibm.com with XMail ESMTP
-	for <grub-devel@gnu.org> from <mrabran@linux.vnet.ibm.com>;
-	Tue, 17 May 2011 08:43:38 -0300
-Received: from d24relay01.br.ibm.com ([9.8.31.16])
-	by e24smtp03.br.ibm.com ([10.172.0.139]) with XMail ESMTP;
-	Tue, 17 May 2011 08:43:35 -0300
-Received: from d24av01.br.ibm.com (d24av01.br.ibm.com [9.8.31.91])
-	by d24relay01.br.ibm.com (8.13.8/8.13.8/NCO v10.0) with ESMTP id
-	p4HBeYAp4644970
-	for <grub-devel@gnu.org>; Tue, 17 May 2011 08:40:34 -0300
-Received: from d24av01.br.ibm.com (loopback [127.0.0.1])
-	by d24av01.br.ibm.com (8.14.4/8.13.1/NCO v10.0 AVout) with ESMTP id
-	p4H9hWBv026424
-	for <grub-devel@gnu.org>; Tue, 17 May 2011 06:43:32 -0300
-Received: from [9.18.196.159] ([9.18.196.159])
-	by d24av01.br.ibm.com (8.14.4/8.13.1/NCO v10.0 AVin) with ESMTP id
-	p4H9hVPI026407
-	for <grub-devel@gnu.org>; Tue, 17 May 2011 06:43:31 -0300
-Message-ID: <4DD25F63.3070007@linux.vnet.ibm.com>
-Date: Tue, 17 May 2011 08:43:31 -0300
-From: Manoel Rebelo Abranches <mrabran@linux.vnet.ibm.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
-	rv:1.9.2.17) Gecko/20110424 Thunderbird/3.1.10
-MIME-Version: 1.0
+	(envelope-from <cjwatson@ubuntu.com>) id 1QMNfV-0002Sg-21
+	for grub-devel@gnu.org; Tue, 17 May 2011 13:02:49 -0400
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost02.mail.zen.net.uk with esmtps
+	(TLS-1.0:RSA_AES_256_CBC_SHA1:32) (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1QMNfT-00043F-2j
+	for grub-devel@gnu.org; Tue, 17 May 2011 17:02:47 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 4.72)
+	(envelope-from <cjwatson@ubuntu.com>) id 1QMNf8-0001IY-Rb
+	for grub-devel@gnu.org; Tue, 17 May 2011 18:02:30 +0100
+Date: Tue, 17 May 2011 18:02:01 +0100
+From: Colin Watson <cjwatson@ubuntu.com>
 To: grub-devel@gnu.org
-Subject: Network branch
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-x-cbid: 11051711-9254-0000-0000-000005196894
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 32.104.18.24
+Subject: Re: Why is grub-bin2h installed?
+Message-ID: <20110517170156.GA4871@riva.ucam.org>
+References: <20110421140025.GX9163@riva.ucam.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20110421140025.GX9163@riva.ucam.org>
+User-Agent: Mutt/1.5.20 (2009-06-14)
+X-Originating-Smarthost02-IP: [82.69.40.219]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-Received-From: 212.23.3.141
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -56,44 +46,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 17 May 2011 11:43:47 -0000
+X-List-Received-Date: Tue, 17 May 2011 17:02:51 -0000
 
-I'm working in a NET branch 
-(http://bzr.savannah.gnu.org/r/grub/branches/net/) and have submitted 
-some patches for network booting using tftp protocol and Open Firmware 
-as the card driver (the implementation is sufficiently generic to 
-utilize usual card drivers). This has been tested in P5, P6 and P7.
+On Thu, Apr 21, 2011 at 03:00:25PM +0100, Colin Watson wrote:
+> Do we need to install grub-bin2h as part of 'make install'?  Right now
+> it goes in @prefix@/bin - but as far as I can see it's only used during
+> the build process to build ascii.h and widthspec.h.
+> 
+> (Noticed while wondering how on earth to document the thing properly.)
+> 
+> 2011-04-21  Colin Watson  <cjwatson@ubuntu.com>
+> 
+> 	* Makefile.util.def (grub-bin2h): Don't install.
+> 	* docs/man/grub-bin2h.h2m: Remove.
 
-Although these patches were still not reviewed they have some great 
-advantages when compared with yaboot:
-
-
-1 - We can set larger block sizes (and then get larger files), a 
-limitation in some firmware versions.
-2 - Less memory usage. In yaboot the file is all downloaded in a buffer 
-before is efectivelly used. Due to some file abstractions the file is 
-nearly doubled in memory. In GRUB we free the memory used by the packets 
-already read,then much less memory is necessary (useful in some big 
-INITRD files).
-3 - Better user interface.
-
-
-This version is already very stable and I did many tests and fixed some 
-bugs (in our lab there are some people already using it instead of yaboot)
-We still have to add support for PXE using UNDI. If someone would like 
-to help in this regard, I will try to look at it in the near future.
-
-Some things that still have to be done:
-
-
-1 - Support for PXE.
-2 - Support for ipv6.
-3 - Other protocols beside TFTP, like DHCP and TCP based protocols.
+Committed now.
 
 -- 
-Best regards,
-
-Manoel R. Abranches
-Software Engineer - LTC - IBM - Brazil
-
+Colin Watson                                       [cjwatson@ubuntu.com]
 
