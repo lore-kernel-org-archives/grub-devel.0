@@ -1,39 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1QNmwJ-0001qw-FF
-	for mharc-grub-devel@gnu.org; Sat, 21 May 2011 10:13:59 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:49110)
+	id 1QNqUO-0005zq-5o
+	for mharc-grub-devel@gnu.org; Sat, 21 May 2011 14:01:24 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:40164)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <martin@rosenau-ka.de>) id 1QNgem-0002Lg-NL
-	for grub-devel@gnu.org; Sat, 21 May 2011 03:31:29 -0400
+	(envelope-from <cjwatson@ubuntu.com>) id 1QNqUM-0005zh-0K
+	for grub-devel@gnu.org; Sat, 21 May 2011 14:01:22 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <martin@rosenau-ka.de>) id 1QNgel-0002kK-Hs
-	for grub-devel@gnu.org; Sat, 21 May 2011 03:31:28 -0400
-Received: from moutng.kundenserver.de ([212.227.126.187]:61252)
+	(envelope-from <cjwatson@ubuntu.com>) id 1QNqUL-0003jk-1R
+	for grub-devel@gnu.org; Sat, 21 May 2011 14:01:21 -0400
+Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:44867)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <martin@rosenau-ka.de>) id 1QNgel-0002k1-3e
-	for grub-devel@gnu.org; Sat, 21 May 2011 03:31:27 -0400
-Received: from [192.168.178.24] (dslb-088-066-157-136.pools.arcor-ip.net
-	[88.66.157.136])
-	by mrelayeu.kundenserver.de (node=mreu3) with ESMTP (Nemesis)
-	id 0LltrB-1PoLyF3Osb-00Zcmy; Sat, 21 May 2011 09:31:23 +0200
-Message-ID: <4DD76A42.70600@rosenau-ka.de>
-Date: Sat, 21 May 2011 09:31:14 +0200
-From: Martin Rosenau <martin@rosenau-ka.de>
-User-Agent: Thunderbird 2.0.0.23 (X11/20090817)
-MIME-Version: 1.0
+	(envelope-from <cjwatson@ubuntu.com>) id 1QNqUK-0003je-TM
+	for grub-devel@gnu.org; Sat, 21 May 2011 14:01:20 -0400
+Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
+	by smarthost03.mail.zen.net.uk with esmtps
+	(TLS-1.0:RSA_AES_256_CBC_SHA1:32) (Exim 4.63)
+	(envelope-from <cjwatson@ubuntu.com>) id 1QNqUI-0005E3-VP
+	for grub-devel@gnu.org; Sat, 21 May 2011 18:01:19 +0000
+Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 4.72)
+	(envelope-from <cjwatson@ubuntu.com>) id 1QNqTk-0001ip-Tm
+	for grub-devel@gnu.org; Sat, 21 May 2011 19:00:46 +0100
+Date: Sat, 21 May 2011 19:00:40 +0100
+From: Colin Watson <cjwatson@ubuntu.com>
 To: grub-devel@gnu.org
-Subject: Boot sector for ext2
-Content-Type: text/plain; charset=ISO-8859-15; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Provags-ID: V02:K0:xF/U5VkiuI8+SxYjy3eOg3RYsH3BXhFYqevZ314tUkT
-	nyfAV94qn6vKHrxs+HmUCtF7zcP5R0q3kxfFojcC7QALL48RyI
-	fUh7/Q7fZpLIe8cNZbtGJ3JbUVi+rHdMxXLYUNqAjOfcPdRQkk
-	k/CoSDyT49OkK5HK0ImAPKbGrJqyi8y5y035gHfRkl7wr3u2ye
-	61iNibMSD6g8ILG0z36dg==
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 212.227.126.187
-X-Mailman-Approved-At: Sat, 21 May 2011 10:13:58 -0400
+Subject: Re: Boot sector for ext2
+Message-ID: <20110521180039.GT23533@riva.ucam.org>
+References: <4DD76A42.70600@rosenau-ka.de>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <4DD76A42.70600@rosenau-ka.de>
+User-Agent: Mutt/1.5.20 (2009-06-14)
+X-Originating-Smarthost03-IP: [82.69.40.219]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-Received-From: 212.23.3.142
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -46,35 +46,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 21 May 2011 07:31:29 -0000
+X-List-Received-Date: Sat, 21 May 2011 18:01:22 -0000
 
-Hello everyone.
+On Sat, May 21, 2011 at 09:31:14AM +0200, Martin Rosenau wrote:
+> I wrote a tool I wish to publish under GPL that may be integrated
+> into GRUB instead of publishing as separate tool:
+> 
+> Background: In a multi-OS-environment it is sometimes not possible
+> installing GRUB on the MBR (Windows Vista has problems then!)
+> Installing GRUB on an ext2 partition (instead of on the MBR) often
+> requires "block lists" which often do not work.
+> 
+> I wrote a boot sector that is capable to search a file on the ext2
+> partition by file name (not by inode or block number etc...) and
+> load it. Because the entire code is quite small it fits into the
+> boot sector and "block lists" are not required.
+> 
+> This would also allow to use different "core.img" files (e.g. one
+> booting Linux and one booting Memtest) when booting GRUB from a
+> chain loader (e.g Windows' boot menu).
 
-I am new to GRUB development.
+Hi,
 
-I wrote a tool I wish to publish under GPL that may be integrated into 
-GRUB instead of publishing as separate tool:
+Thanks for your work.  However, doesn't this overlap with what the
+"ntldr-img" GRUB extras module (originally based on part of GRUB4DOS)
+already does?  Its purpose is to be small enough that it can be booted
+from the Windows boot loader, which may only be able to load 16 sectors;
+it supports reading a named file from a handful of file systems,
+including ext2 and NTFS.  It's commonly shipped along with GRUB; for
+example, Debian and Ubuntu ship it.
 
-Background: In a multi-OS-environment it is sometimes not possible 
-installing GRUB on the MBR (Windows Vista has problems then!)
-Installing GRUB on an ext2 partition (instead of on the MBR) often 
-requires "block lists" which often do not work.
+Admittedly, ntldr-img will not fit into 512 bytes, so if that's what
+your code does then it does occupy a slightly different space.
 
-I wrote a boot sector that is capable to search a file on the ext2 
-partition by file name (not by inode or block number etc...) and load 
-it. Because the entire code is quite small it fits into the boot sector 
-and "block lists" are not required.
+Regards,
 
-This would also allow to use different "core.img" files (e.g. one 
-booting Linux and one booting Memtest) when booting GRUB from a chain 
-loader (e.g Windows' boot menu).
-
-I did not have the possibility to fully test the tool, yet.
-
-Are you interested in integrating this tool into GRUB?
-
-Have a nice weekend.
-
-Martin
-
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
