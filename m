@@ -1,56 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1QN3TY-0005JM-SP
-	for mharc-grub-devel@gnu.org; Thu, 19 May 2011 09:41:16 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:37268)
+	id 1QNmwJ-0001qw-FF
+	for mharc-grub-devel@gnu.org; Sat, 21 May 2011 10:13:59 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:49110)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1QN3TW-0005IX-A1
-	for grub-devel@gnu.org; Thu, 19 May 2011 09:41:15 -0400
+	(envelope-from <martin@rosenau-ka.de>) id 1QNgem-0002Lg-NL
+	for grub-devel@gnu.org; Sat, 21 May 2011 03:31:29 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1QN3TV-00007A-6y
-	for grub-devel@gnu.org; Thu, 19 May 2011 09:41:14 -0400
-Received: from mail-ww0-f49.google.com ([74.125.82.49]:51044)
+	(envelope-from <martin@rosenau-ka.de>) id 1QNgel-0002kK-Hs
+	for grub-devel@gnu.org; Sat, 21 May 2011 03:31:28 -0400
+Received: from moutng.kundenserver.de ([212.227.126.187]:61252)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1QN3TV-000075-2c
-	for grub-devel@gnu.org; Thu, 19 May 2011 09:41:13 -0400
-Received: by wwb39 with SMTP id 39so2398515wwb.30
-	for <grub-devel@gnu.org>; Thu, 19 May 2011 06:41:11 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:message-id:date:from:user-agent:mime-version:to
-	:cc:subject:references:in-reply-to:x-enigmail-version:content-type;
-	bh=DYR1jJTXjRZepyPlW2oFuinp4gZjlIFX23VQnxPVvYk=;
-	b=FXimp85ICxJiVInj3IgfmBvE/BeWW8sHkzvTRCQuAWL6ZEhqyV51Ksha5t/BItUcRd
-	0RmblwSrW9HW6fSI8U/s2Loa2dennBDGe/BBb0jas8biA8RoQVH8zw1bI2RYKKveM4UF
-	7r1H/jaGvhw9V5tu2jOe4dFo+n9lgoMNXkShc=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:cc:subject
-	:references:in-reply-to:x-enigmail-version:content-type;
-	b=BXrJi0qcC+IGz1XbDmRrhEfUy2EsBwCmab75BYBMWUVe34bmxoDIaJuEWAsPL05VJ+
-	fcgWc7j3+tuhuDkW30oCc60dIYG9hKa38UuoyS4IXBZH05+GNuJkY8rfX7zc5vRWlUgT
-	3DNXB1IJNwPCDZ+775hnqjrNDtWKIf0+F1lvY=
-Received: by 10.227.198.199 with SMTP id ep7mr3136063wbb.40.1305812453771;
-	Thu, 19 May 2011 06:40:53 -0700 (PDT)
-Received: from debian.x201.phnet (gprs47.swisscom-mobile.ch [193.247.250.47])
-	by mx.google.com with ESMTPS id
-	h11sm1627883wbc.26.2011.05.19.06.40.51
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Thu, 19 May 2011 06:40:52 -0700 (PDT)
-Message-ID: <4DD51DE1.4010601@gmail.com>
-Date: Thu, 19 May 2011 15:40:49 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.2.15) Gecko/20110402 Iceowl/1.0b2 Icedove/3.1.9
+	(envelope-from <martin@rosenau-ka.de>) id 1QNgel-0002k1-3e
+	for grub-devel@gnu.org; Sat, 21 May 2011 03:31:27 -0400
+Received: from [192.168.178.24] (dslb-088-066-157-136.pools.arcor-ip.net
+	[88.66.157.136])
+	by mrelayeu.kundenserver.de (node=mreu3) with ESMTP (Nemesis)
+	id 0LltrB-1PoLyF3Osb-00Zcmy; Sat, 21 May 2011 09:31:23 +0200
+Message-ID: <4DD76A42.70600@rosenau-ka.de>
+Date: Sat, 21 May 2011 09:31:14 +0200
+From: Martin Rosenau <martin@rosenau-ka.de>
+User-Agent: Thunderbird 2.0.0.23 (X11/20090817)
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: Network branch
-References: <4DD25F63.3070007@linux.vnet.ibm.com>
-In-Reply-To: <4DD25F63.3070007@linux.vnet.ibm.com>
-X-Enigmail-Version: 1.1.2
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enigC1E471628268E08881DA8D41"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 74.125.82.49
+To: grub-devel@gnu.org
+Subject: Boot sector for ext2
+Content-Type: text/plain; charset=ISO-8859-15; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Provags-ID: V02:K0:xF/U5VkiuI8+SxYjy3eOg3RYsH3BXhFYqevZ314tUkT
+	nyfAV94qn6vKHrxs+HmUCtF7zcP5R0q3kxfFojcC7QALL48RyI
+	fUh7/Q7fZpLIe8cNZbtGJ3JbUVi+rHdMxXLYUNqAjOfcPdRQkk
+	k/CoSDyT49OkK5HK0ImAPKbGrJqyi8y5y035gHfRkl7wr3u2ye
+	61iNibMSD6g8ILG0z36dg==
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 212.227.126.187
+X-Mailman-Approved-At: Sat, 21 May 2011 10:13:58 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,69 +46,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 19 May 2011 13:41:15 -0000
+X-List-Received-Date: Sat, 21 May 2011 07:31:29 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigC1E471628268E08881DA8D41
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Hello everyone.
 
-On 17.05.2011 13:43, Manoel Rebelo Abranches wrote:
-> I'm working in a NET branch
-> (http://bzr.savannah.gnu.org/r/grub/branches/net/) and have submitted
-> some patches for network booting using tftp protocol and Open Firmware
-> as the card driver (the implementation is sufficiently generic to
-> utilize usual card drivers). This has been tested in P5, P6 and P7.
->
-I've fixed several bugs in it and repushed to the same location.
-> Although these patches were still not reviewed they have some great
-> advantages when compared with yaboot:
->
->
-> 1 - We can set larger block sizes (and then get larger files), a
-> limitation in some firmware versions.
-> 2 - Less memory usage. In yaboot the file is all downloaded in a
-> buffer before is efectivelly used. Due to some file abstractions the
-> file is nearly doubled in memory. In GRUB we free the memory used by
-> the packets already read,then much less memory is necessary (useful in
-> some big INITRD files).
-> 3 - Better user interface.
->
->
-> This version is already very stable and I did many tests and fixed
-> some bugs (in our lab there are some people already using it instead
-> of yaboot)
-> We still have to add support for PXE using UNDI. If someone would like
-> to help in this regard, I will try to look at it in the near future.
->
-> Some things that still have to be done:
->
->
-> 1 - Support for PXE.
-> 2 - Support for ipv6.
-> 3 - Other protocols beside TFTP, like DHCP and TCP based protocols.
->
+I am new to GRUB development.
 
+I wrote a tool I wish to publish under GPL that may be integrated into 
+GRUB instead of publishing as separate tool:
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+Background: In a multi-OS-environment it is sometimes not possible 
+installing GRUB on the MBR (Windows Vista has problems then!)
+Installing GRUB on an ext2 partition (instead of on the MBR) often 
+requires "block lists" which often do not work.
 
+I wrote a boot sector that is capable to search a file on the ext2 
+partition by file name (not by inode or block number etc...) and load 
+it. Because the entire code is quite small it fits into the boot sector 
+and "block lists" are not required.
 
+This would also allow to use different "core.img" files (e.g. one 
+booting Linux and one booting Memtest) when booting GRUB from a chain 
+loader (e.g Windows' boot menu).
 
---------------enigC1E471628268E08881DA8D41
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+I did not have the possibility to fully test the tool, yet.
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.11 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+Are you interested in integrating this tool into GRUB?
 
-iF4EAREKAAYFAk3VHeEACgkQNak7dOguQgk+JQD/UBi8p1Qh2OxIhdVo1HZlJUl7
-iWSX5QCzL9PhSWUas7cA/3nKZp0dC+z19ows3bcFnFH52Crjx09kunmSC+C8sQNk
-=gGpi
------END PGP SIGNATURE-----
+Have a nice weekend.
 
---------------enigC1E471628268E08881DA8D41--
+Martin
+
 
