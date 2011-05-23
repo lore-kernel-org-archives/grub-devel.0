@@ -1,44 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1QOV5h-00012c-7E
-	for mharc-grub-devel@gnu.org; Mon, 23 May 2011 09:22:37 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:46605)
+	id 1QOZmY-0005MU-KE
+	for mharc-grub-devel@gnu.org; Mon, 23 May 2011 14:23:10 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:60863)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <Bernhard.Treutwein@Verwaltung.Uni-Muenchen.DE>)
-	id 1QOV5e-0000yW-Jk
-	for grub-devel@gnu.org; Mon, 23 May 2011 09:22:35 -0400
+	(envelope-from <martin@rosenau-ka.de>) id 1QOZmV-0005L7-Mi
+	for grub-devel@gnu.org; Mon, 23 May 2011 14:23:09 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <Bernhard.Treutwein@Verwaltung.Uni-Muenchen.DE>)
-	id 1QOV5d-0002bU-2E
-	for grub-devel@gnu.org; Mon, 23 May 2011 09:22:34 -0400
-Received: from mailto1.verwaltung.uni-muenchen.de ([141.84.149.5]:22197)
+	(envelope-from <martin@rosenau-ka.de>) id 1QOZmT-0002Q3-CB
+	for grub-devel@gnu.org; Mon, 23 May 2011 14:23:07 -0400
+Received: from moutng.kundenserver.de ([212.227.126.171]:62646)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <Bernhard.Treutwein@Verwaltung.Uni-Muenchen.DE>)
-	id 1QOV5c-0002aY-Ta
-	for grub-devel@gnu.org; Mon, 23 May 2011 09:22:33 -0400
-X-IronPort-AV: E=McAfee;i="5400,1158,6354"; a="11548203"
-X-IronPort-AV: E=Sophos;i="4.65,256,1304287200"; d="scan'208";a="11548203"
-Received: from ex2.zuv.uni-muenchen.de ([172.23.2.108])
-	by smtpout1.verwaltung.uni-muenchen.de with ESMTP;
-	23 May 2011 15:22:30 +0200
-Content-class: urn:content-classes:message
+	(envelope-from <martin@rosenau-ka.de>) id 1QOZmT-0002P4-1C
+	for grub-devel@gnu.org; Mon, 23 May 2011 14:23:05 -0400
+Received: from [127.0.0.1]
+	(HSI-KBW-046-005-020-137.hsi8.kabel-badenwuerttemberg.de
+	[46.5.20.137])
+	by mrelayeu.kundenserver.de (node=mreu1) with ESMTP (Nemesis)
+	id 0M5cCK-1PR8bl15mi-00xXAx; Mon, 23 May 2011 20:23:01 +0200
+Message-ID: <4DDAA607.8000509@rosenau-ka.de>
+Date: Mon, 23 May 2011 20:23:03 +0200
+From: Martin Rosenau <martin@rosenau-ka.de>
+User-Agent: Thunderbird 2.0.0.12 (Windows/20080213)
 MIME-Version: 1.0
-Content-Type: text/plain;
-	charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
-X-MimeOLE: Produced By Microsoft Exchange V6.5
-Subject: RE: Keyboard layouts
-Date: Mon, 23 May 2011 15:22:29 +0200
-Message-ID: <239CEBDEE83EB949A48B6DB812AA19F6032D88F3@ex2.zuv.uni-muenchen.de>
-In-Reply-To: <4DB2026F.20309@gmail.com>
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-Thread-Topic: Keyboard layouts
-Thread-Index: AcwZTHdB6fiImQ56SMyFglwG2JP62w==
-From: "Treutwein Bernhard" <Bernhard.Treutwein@Verwaltung.Uni-Muenchen.DE>
-To: "The development of GNU GRUB" <grub-devel@gnu.org>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: Boot sector for ext2
+References: <4DD76A42.70600@rosenau-ka.de> <4DDA3F7C.60505@gmail.com>
+In-Reply-To: <4DDA3F7C.60505@gmail.com>
+X-Enigmail-Version: 0.96.0
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 8bit
+X-Provags-ID: V02:K0:eu7TduIAHKCzfupVkzh2+J4LQi+7pzuRsAxIzY254bY
+	OXvhzx8wwGNLpIfmoVMhEpdGrMgTuTD+JtGmyZdmKI1A4rVcj/
+	LQFQFMdxPrYSQEHS6iNT3qvkwkHe+1YIPvuPgYJ3kNW7wKEnz3
+	ytJHfu2Wi5OWsZfgTVYTq9fLMaFi6rxN0i1Ey1ZkUpFCbI14Yc
+	XwjQfRfZw6bssI81GaKiw==
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 141.84.149.5
+X-Received-From: 212.227.126.171
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -51,32 +49,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 23 May 2011 13:22:35 -0000
+X-List-Received-Date: Mon, 23 May 2011 18:23:09 -0000
 
-Hi Vladimir,
+Grégoire Sutre wrote:
+> I find this very interesting.  The two alternatives that exist currently
+> (or, at least, that I know of), namely (a) installing in the MBR (+ the
+> following sectors), or (b) using block-lists, have well-known shortcomings.
+> 
+> With your solution, one could simply write the boot sector in an ext2
+> partition's boot record, and put GRUB files in the ext2 filesystem.
+> Whatever is in the MBR would then simply chainload the ext2 partition.
+> Is this correct?
 
-now I had success in using
+Yes. This is how it should work.
 
->  ckbcomp /usr/share/X11/xkb/symbols/de | grub-mklayout -o /boot/de.gkb
-
-and=20
-
-> in grub.cfg:
-> keymap /boot/ch.gkb
-> terminal_input at_keyboard
-
-but I had to boot grml (a Debian sid based recovery distro) to create
-the de.gkb file. Normally I'm using TinyCore for testing Grub-2, but=20
-TinyCore only has the BusyBox kmap file format. There are hints (see:
-http://forum.tinycorelinux.net/index.php?topic=3D9730.msg52949#msg52949)
-that the kmap format is essentially the loadkeys format in a more=20
-compact form.=20
-
-Do you know a way to convert the kmap format used by BusyBox to the=20
-format expected by Grub-2?=20
-
-regards
---
-  Bernhard=20
+Martin
 
 
