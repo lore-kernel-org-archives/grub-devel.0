@@ -1,50 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1QPJCN-0002Kw-Ah
-	for mharc-grub-devel@gnu.org; Wed, 25 May 2011 14:52:51 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:42739)
+	id 1QPZm2-00082g-AS
+	for mharc-grub-devel@gnu.org; Thu, 26 May 2011 08:34:46 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:60518)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <kurtz.alex@googlemail.com>) id 1QPJCL-0002Ko-Du
-	for grub-devel@gnu.org; Wed, 25 May 2011 14:52:50 -0400
+	(envelope-from <kurtz.alex@googlemail.com>) id 1QPZm0-00082a-2r
+	for grub-devel@gnu.org; Thu, 26 May 2011 08:34:45 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <kurtz.alex@googlemail.com>) id 1QPJCK-0006nJ-7Q
-	for grub-devel@gnu.org; Wed, 25 May 2011 14:52:49 -0400
-Received: from mail-fx0-f41.google.com ([209.85.161.41]:34181)
+	(envelope-from <kurtz.alex@googlemail.com>) id 1QPZly-0002yz-PW
+	for grub-devel@gnu.org; Thu, 26 May 2011 08:34:44 -0400
+Received: from mail-wy0-f169.google.com ([74.125.82.169]:64229)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <kurtz.alex@googlemail.com>) id 1QPJCJ-0006n8-Rn
-	for grub-devel@gnu.org; Wed, 25 May 2011 14:52:48 -0400
-Received: by fxm18 with SMTP id 18so36175fxm.0
-	for <grub-devel@gnu.org>; Wed, 25 May 2011 11:52:47 -0700 (PDT)
+	(envelope-from <kurtz.alex@googlemail.com>) id 1QPZly-0002yt-FN
+	for grub-devel@gnu.org; Thu, 26 May 2011 08:34:42 -0400
+Received: by wyf19 with SMTP id 19so588208wyf.0
+	for <grub-devel@gnu.org>; Thu, 26 May 2011 05:34:41 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=googlemail.com; s=gamma;
 	h=domainkey-signature:subject:from:to:content-type:date:message-id
 	:mime-version:x-mailer;
-	bh=cwyH1BnimmOufLkdo14UKEBA6t7IJEb0YTLzVV7QOO4=;
-	b=OjIsa1uV4xuw4dSzixa+19qT1URjea0loFiBja5TgpeIcbNKI5UIsuYs77pr5H4ufn
-	c5avf9lSd05VCYCLeejk/uA0Q3nTmXUousS1cjvfcoc1yXA/EAvVO9kvRHsHePUDilqd
-	VqUlCkYCCZ4sKYwkml/xkEY35dqCBTeFsw0S0=
+	bh=+NALJhG17hbfg1fjc8Duq22MddRY4zhfayz3NSJHWRc=;
+	b=IcfnPVJ9uEp3++ADnulj4rfB5W3lrrvwdm5FB4Cb8fm2DErEM5I78mD/yJy7viXWHD
+	60rygcEQCHcycYXtf2tVYBSx/5EVe/khN/rs4gNW5T9XeiDeabkqwjULmexk4Sp4e/HS
+	g3VP6U+KST/U855AwJep4ToQlubylVqUbRLIQ=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=googlemail.com; s=gamma;
 	h=subject:from:to:content-type:date:message-id:mime-version:x-mailer;
-	b=ls/iITbUs9QhflV3eEcp+3A+66yiqahgr0tZ2zwNyxvAvM/vmBIqXUDoaYy+AAHBWa
-	nIu5CUeKsQ4Or12dkqlEuDGDUsWhD6ZNZyaqz1c5Tit0z8AMXDFSfNYRwnCYTX1OxSxZ
-	PfjKNrzPMpj9+KwW6oKV/ycXAO7Ae5IyvZ51g=
-Received: by 10.223.73.199 with SMTP id r7mr3671055faj.118.1306349566876;
-	Wed, 25 May 2011 11:52:46 -0700 (PDT)
-Received: from [192.168.2.2] (p5499DF57.dip.t-dialin.net [84.153.223.87])
-	by mx.google.com with ESMTPS id p15sm329933faa.17.2011.05.25.11.52.45
+	b=fSDlkOU7kl9gY3mlnDKdOYWsr67ibWsIWSCeMiJ7tlj78OcjPy2ATiL9j58BSY67Xv
+	F40TnThXptAB6fzkDnFsmMzfFfu6lDf3OkADFOBUrg49u8Qa6EjmgQE1XmoK5s4EkUFm
+	0m/8NyxtBkdZItvzm6OX9K3YcLj1BAMnzsrCY=
+Received: by 10.227.166.129 with SMTP id m1mr778632wby.65.1306413281638;
+	Thu, 26 May 2011 05:34:41 -0700 (PDT)
+Received: from [129.187.210.83] (m083.tum.vpn.lrz.de [129.187.210.83])
+	by mx.google.com with ESMTPS id b10sm439591wbh.60.2011.05.26.05.34.40
 	(version=TLSv1/SSLv3 cipher=OTHER);
-	Wed, 25 May 2011 11:52:46 -0700 (PDT)
-Subject: [MERGE] * util/grub-mkconfig_lib.in: Add some more missing quotes.
+	Thu, 26 May 2011 05:34:41 -0700 (PDT)
+Subject: New configuration variables for setting GRUB's colors in
+	/etc/default/grub (Debian bug #608283)
 From: Alexander Kurtz <kurtz.alex@googlemail.com>
 To: grub-devel@gnu.org
 Content-Type: multipart/signed; micalg="pgp-sha1";
 	protocol="application/pgp-signature";
-	boundary="=-7VtDhhI+TDBf8b1fZCZp"
-Date: Wed, 25 May 2011 20:52:44 +0200
-Message-ID: <1306349564.16077.3.camel@localhost>
+	boundary="=-1hNX+QtB2A2D4MBARr2G"
+Date: Thu, 26 May 2011 14:34:39 +0200
+Message-ID: <1306413279.3096.32.camel@alexander>
 Mime-Version: 1.0
 X-Mailer: Evolution 2.30.3 
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 209.85.161.41
+X-Received-From: 74.125.82.169
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -57,95 +58,123 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 25 May 2011 18:52:50 -0000
+X-List-Received-Date: Thu, 26 May 2011 12:34:45 -0000
 
 
---=-7VtDhhI+TDBf8b1fZCZp
-Content-Type: multipart/mixed; boundary="=-9mNRjlPPR9sb4cljhZyF"
+--=-1hNX+QtB2A2D4MBARr2G
+Content-Type: multipart/mixed; boundary="=-nSdyPsZAbJnnSIEcpvfg"
 
 
---=-9mNRjlPPR9sb4cljhZyF
+--=-nSdyPsZAbJnnSIEcpvfg
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Dear GRUB developers,
+Hi,
 
-please merge the attached patch adding some more quoting to
-grub-mkconfig_lib. This should really fix Debian bug #612417.
+it seems there is a quite big demand for setting GRUB's colors directly
+via /etc/default/grub, see [1-8]. There seem to be no official GRUB_*
+variables for this purpose yet[9].
+
+However, Arch Linux recommends[10] using GRUB_COLOR_NORMAL and
+GRUB_COLOR_HIGHLIGHT. I suggest to extend that approach and also provide
+GRUB_MENU_COLOR_NORMAL and GRUB_MENU_COLOR_HIGHLIGHT roughly like that:
+
+ GRUB_COLOR_NORMAL         - set the GRUB environment variable 'color_norma=
+l'
+ GRUB_COLOR_HIGHLIGHT      - set the GRUB environment variable 'color_highl=
+ight'
+ GRUB_MENU_COLOR_NORMAL    - set the GRUB environment variable 'menu_color_=
+normal'
+ GRUB_MENU_COLOR_HIGHLIGHT - set the GRUB environment variable 'menu_color_=
+highlight'
+
+I have attached a patch which makes grub-mkconfig export these new
+variables. What do you think?
 
 Best regards
 
 Alexander Kurtz
 
---=-9mNRjlPPR9sb4cljhZyF
-Content-Disposition: attachment; filename="grub-bzr-3320.patch"
-Content-Type: text/x-patch; name="grub-bzr-3320.patch"; charset="UTF-8"
+[1] http://www.debianuserforums.org/viewtopic.php?f=3D10&t=3D151
+[2] http://ubuntuforums.org/showthread.php?t=3D1739412
+[3] http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=3D461851
+[4] http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=3D495282
+[5] http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=3D495616
+[6] http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=3D500134
+[7] http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=3D608283
+[8] http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=3D610273
+[9] http://www.gnu.org/software/grub/manual/grub.html#Simple-configuration
+[10] https://wiki.archlinux.org/index.php/GRUB2#Menu_colors
+
+--=-nSdyPsZAbJnnSIEcpvfg
+Content-Disposition: attachment; filename="export_new_variables.patch"
+Content-Type: text/x-patch; name="export_new_variables.patch"; charset="UTF-8"
 Content-Transfer-Encoding: base64
 
 IyBCYXphYXIgbWVyZ2UgZGlyZWN0aXZlIGZvcm1hdCAyIChCYXphYXIgMC45MCkNCiMgcmV2aXNp
-b25faWQ6IGt1cnR6LmFsZXhAZ29vZ2xlbWFpbC5jb20tMjAxMTA1MjUxNzQyNTEtXA0KIyAgIGxz
-ajNyYzEyZm5xdmRsOXcNCiMgdGFyZ2V0X2JyYW5jaDogaHR0cDovL2J6ci5zYXZhbm5haC5nbnUu
-b3JnL3IvZ3J1Yi90cnVuay9ncnViLw0KIyB0ZXN0YW1lbnRfc2hhMTogM2Y0YzYxMzljMDcwMWEx
-ZjdiN2QyMTJiYWIyNzViMGEzMDU4ZTMzMw0KIyB0aW1lc3RhbXA6IDIwMTEtMDUtMjUgMjA6NDg6
-NTMgKzAyMDANCiMgYmFzZV9yZXZpc2lvbl9pZDogcGhjb2RlckBnbWFpbC5jb20tMjAxMTA1MjEw
+b25faWQ6IGt1cnR6LmFsZXhAZ29vZ2xlbWFpbC5jb20tMjAxMTA1MjYxMjI3MDQtXA0KIyAgIG9m
+c2F0MHpoa3Zrbnp3MDINCiMgdGFyZ2V0X2JyYW5jaDogaHR0cDovL2J6ci5zYXZhbm5haC5nbnUu
+b3JnL3IvZ3J1Yi90cnVuay9ncnViLw0KIyB0ZXN0YW1lbnRfc2hhMTogZjQ2YjExMTNmNWY4YTc0
+YzQzYWQ5Y2E3OWEwNDVhYmEyNjNkMjY1NQ0KIyB0aW1lc3RhbXA6IDIwMTEtMDUtMjYgMTQ6MzE6
+MDkgKzAyMDANCiMgYmFzZV9yZXZpc2lvbl9pZDogcGhjb2RlckBnbWFpbC5jb20tMjAxMTA1MjEw
 NTA1NDYteWg4YjRvazdpbWYyZzdwMg0KIyANCiMgQmVnaW4gcGF0Y2gNCj09PSBtb2RpZmllZCBm
-aWxlICd1dGlsL2dydWItbWtjb25maWdfbGliLmluJw0KLS0tIHV0aWwvZ3J1Yi1ta2NvbmZpZ19s
-aWIuaW4JMjAxMS0wNC0xMCAxMzozMDo0NSArMDAwMA0KKysrIHV0aWwvZ3J1Yi1ta2NvbmZpZ19s
-aWIuaW4JMjAxMS0wNS0yNSAxNzo0Mjo1MSArMDAwMA0KQEAgLTYzLDcgKzYzLDcgQEANCiANCiAg
-ICMgLi4uIG9yIGlmIHdlIGNhbid0IGZpZ3VyZSBvdXQgdGhlIGFic3RyYWN0aW9uIG1vZHVsZSwg
-Zm9yIGV4YW1wbGUgaWYNCiAgICMgbWVtYmVybGlzdCBmYWlscyBvbiBhbiBMVk0gdm9sdW1lIGdy
-b3VwLg0KLSAgaWYgJHtncnViX3Byb2JlfSAtdCBhYnN0cmFjdGlvbiAkcGF0aCA+IC9kZXYvbnVs
-bCAyPiYxIDsgdGhlbiA6IDsgZWxzZQ0KKyAgaWYgIiR7Z3J1Yl9wcm9iZX0iIC10IGFic3RyYWN0
-aW9uICIkcGF0aCIgPiAvZGV2L251bGwgMj4mMSA7IHRoZW4gOiA7IGVsc2UNCiAgICAgcmV0dXJu
-IDENCiAgIGZpDQogDQoNCiMgQmVnaW4gYnVuZGxlDQpJeUJDWVhwaFlYSWdjbVYyYVhOcGIyNGdZ
-blZ1Wkd4bElIWTBDaU1LUWxwb09URkJXU1pUV1J2cytmVUFBWG5mZ0FBUVZYUC8vM0lJDQpBQUMv
-Ly8vNlVBTjIxYlZXMEJac2hKUW1VMHhNakV4R21VeFBSVFpUYUUwSHBNQ1NRalFhUjZaUnFORFNC
-Nk1vMm85UU1RWVlrRXlKDQprbmt5RFUwRFFHUnBvQWFCZ05BQUFOQUFBQUFBTUJvQUFCb0FBQUFB
-Rk54dysxZlF6ZFFOVzNBQ21MN1lhUWRjM1RsaE0xOFlzTTF2DQprdjNDSTJJNEprbzlFT05Udmll
-elI2OGNlRHhPUzlFSG9TNmY3azlzYms3bnZzRzR1UkVwc2k4dGQwcC9CR3RmdDEzVlhpaUtZUzhO
-DQpTNzFSNEpUcEVnUmphNTVkZkhMdmtEbHlOdkJMQ0NTSUx6Z0hHdDZDTE9HVTZpOHZRcURRZkUz
-bG0rRktxMkw4ekNoZnRubGZRbW9QDQpkaXNPRWNmTFVJclQ0T29wcjhSUlZGaEhJMkhvdjVLTkJl
-VWpsVXUwTUN2M1QyRVhxcjFZNDZnNklBeThTcXFnTE1CYVlQQmlVWnJsDQpSZGdteVZaQUhDbHpT
-Y0cvQldRMGM2Q2ZNV2s3S1B6dDF5VHRXZ1ltMDFuV3BadGhlcG9USU1Yc2NZRzZuQVl2aUduUzVK
-UW1hMmxtDQpFYnN5Rk1MYkRIeUtzQVF4WlNFM2JwZGN0dWVDM3Jtc0ZhVk10NXIzRmw4WmVDbWVQ
-VGN1cUNxcTlqQ2RvQ3N2bmU4SFQyYW9aSnJPDQpyb1U1d28yQmhGakFCb3FBa0JSQmtoNkRLbzdT
-MmRoaDc1cGV2QVBsS0xLUTBNR0hkc1RKcDJoNEJsNTczakJwQ2kzbk56OGFIS2xtDQpWcEtBVlNP
-Q1hobk96YnhraTRadUgrVjRjcURaSHB3V1p6ckNJNXZJUTh0d2FSUm5IZVFQeHhmSlpxZ3pFTGtp
-ZnlCOU5XbmJua1RrDQo4YTVReU40ZkZKQjlnWmJqekZKRm82Yk1XOUR4cU1XODczNGM4N2JXWk5s
-akREcER4c0x0MDlES2VadDlLTUdaZXJUcFVsVElZSmkyDQpsMXJRdnhkamVQekJJQTlSVXdjbkxt
-VjBES1diU3lNc0R2ZHJlS0pweUd1VUF2UndTK0VpSGJMNlkzMVZmSDNUTndiZ3p2dnBUUzExDQo0
-TXE3ZlNaQ3pFMkE2eElZMU1QRlA3QjJDZlY4NFV4WjNoa0hFYlV3Vm1wWUpyd3FDOHZHVGFKTVVM
-WUV3T2FGb29sMVM2MHZySUhkDQpOamMxZlVXTlVqQUlKYjArK2VTT3paaHhHakNNU2tKVW9zRWhH
-TGdFNGhoUnpBN2FDSG81Mkw1MTZRRk1uZ1hFaDZpUnVZQzBtZ2F3DQpMcVQwblk4Nks0d09hOUkv
-cnhCd0VxTVhkdW83VjdVS1NibUs2OWlXcWdOM3NKdHNFVWVFaDJrcGpWY3ptdVdoN2F3TGhPVDQ5
-cnR1DQpSN214czdnZFlLSytPT1d2RzVzQTJOVEtlajNma20yck9ST2l1ZTBMNWtqdnhDU1pyR1Uz
-Q1ZIOS9kYi8vbWxYalBTSXIwNE53bUpFDQoyS1lScXdDdlNRdTN0K3hkeVJUaFFrQnZzK2ZVDQo=
+aWxlICd1dGlsL2dydWItbWtjb25maWcuaW4nDQotLS0gdXRpbC9ncnViLW1rY29uZmlnLmluCTIw
+MTEtMDUtMjAgMTA6MjE6MzYgKzAwMDANCisrKyB1dGlsL2dydWItbWtjb25maWcuaW4JMjAxMS0w
+NS0yNiAxMjoyNzowNCArMDAwMA0KQEAgLTI1Miw2ICsyNTIsMTAgQEANCiAgIEdSVUJfR0ZYTU9E
+RSBcDQogICBHUlVCX0JBQ0tHUk9VTkQgXA0KICAgR1JVQl9USEVNRSBcDQorICBHUlVCX0NPTE9S
+X05PUk1BTCBcDQorICBHUlVCX0NPTE9SX0hJR0hMSUdIVCBcDQorICBHUlVCX01FTlVfQ09MT1Jf
+Tk9STUFMIFwNCisgIEdSVUJfTUVOVV9DT0xPUl9ISUdITElHSFQgXA0KICAgR1JVQl9HRlhQQVlM
+T0FEX0xJTlVYIFwNCiAgIEdSVUJfRElTQUJMRV9PU19QUk9CRVIgXA0KICAgR1JVQl9JTklUX1RV
+TkUgXA0KDQojIEJlZ2luIGJ1bmRsZQ0KSXlCQ1lYcGhZWElnY21WMmFYTnBiMjRnWW5WdVpHeGxJ
+SFkwQ2lNS1FscG9PVEZCV1NaVFdSMnQzeW9BQVhSZmdBQVFVSFAvOTNydg0KbGdTLy8vL3dVQU9W
+VURiUUh1emx3a2tJSVQwMVBUVEppQVRUVTB4RE1wdEFaUjZucUNTUWcwMEdtcGltbXBoQnBrYUFB
+MEdKNmdOQw0KVTlxQ05BQTBaR2dBQUFCb0Fjd0NhWUJNaGdBQ1lKZ0FBQWtxUUFEUTBBUFVBR2pR
+YVpOQWFBWmJIWjNaRTIzUW94UXR3YTRDZXR6Nw0KYW92M01FY3ZiQmhtN3ZvZDhLeHJHTUVUN2Vt
+WGxZYjJPWGw0amFPZkQ1NlhxOGQ5eUphckxuVlY2ZmJ1VG1SVGsrL0kzZmNlQWpjdg0KSy9ka3NE
+dm1LeXhVemh6SmNjQkhnRkhhWlM0ZFZZdXhvMGs3T2hzenFYWENjUVF0YWNyWGhpV0pPV05QZElj
+aXZtclJaSTZKUm1yaA0KSE95Mk0rcXNSb253bUxPcm11MnRXS3crZFRIaXVOK0cwanRrZFZ4VGcw
+dVdOVnhwdzNFR1h4VmR6aERKejczTzF2RnNRWEpzWnRFVQ0KaFFMTWxtNE8wMWt4aFdyWE5XS2cy
+OTZjYU5VMDlhK21jeXF3VWJWaHZuckdLaHZXMXZZMkpPYXhSWXdqRVpTZG0yOVFJbXI4YVVlNQ0K
+U044UlVLN3FOVExGU3hKbU5GaFZIQURXWExPK3RhVWpmbFdHQzUxNWxWbnp6Y1dEVzRiZEtvVkVD
+M29pc2RxTEJSS2F0dGxvampSdw0KVElvWDRGU0E2UWhWOVVPQUlGUW1raW0wT2dPTlBRSXBLTHgy
+Y0xGVzd1MUxvbEh4THIwekpqbUw0L0FvUnJyNGd3b0gwSEUza1BvZQ0KZndYRXNSSmVJdUpFVlpj
+SmhXbG9xbGNEanJ5R0djT1RFK0s1d2UvZThZS3RHc3o3ZE9zNGVVRFp1N3AzdUord05namVsZXBw
+aXlkcw0KMHlPbC9BSmlUMHR3K28yNHF4THpIYm5xUEN4bGFmaDRoS1o1WlNSdk9Ca3N3Uk8wcTVJ
+aHdDNlROdndUM1AxSFdUU3FxUlQ2NFJLaQ0KUWZGeFZaRzcwTmhGcWRSNmNOdXlpSnRycjhZWmRS
+b3FxbWJWamZmMXRMeWNkU1cwcFRLNHBvY3Mxc2x0WktFOEFKVkNnelBUMTZ3TA0KaTB5TVVuVVlF
+ZjJ6VTlqczBDYU1MbGdSQkxtSWIzOTVHZDhLV2FuNVRyUXRWN0tLaFNHZktxZkQyVFJhQ3hEcWhE
+T1RHMVdlQWVBVA0KYzgxRDVhUTJCcmRzcXlLdW1LWUZnSndtREJxblUxQ1lDdmcyRGNnSktkU2R2
+SmRtck9yT1QxUWlEcFBrVWhPMEp4Q3JXbmczbFVLdw0KeU1aRVFvMmhnQnNZWkQ0NzZITXNMbG1G
+cHVXR1FVcVhsM3FJRktGYlozb3BTdkdnTUMxcnRIcnFyZ3NWVE12MUFpZXZPWEcrMVdLWg0KWWNs
+akN2aGJlZ2k5bG5IMmVlMVVkaThJTkVDU0hKOWZKb0o5L0JpN2VEV0hwWXJLa1laOWJrbTFMMnN6
+TlpyL1c1M1VMeUVndkNwaw0KK2JuZ1hzanRudTJqajAxSmZhazhabFdFUW0xQ3E4WGdmVEtqY21N
+eTY4WUZkWnBGQ1hDTCtMdVNLY0tFZ08xdStWQT0NCg==
 
 
---=-9mNRjlPPR9sb4cljhZyF--
+--=-nSdyPsZAbJnnSIEcpvfg--
 
---=-7VtDhhI+TDBf8b1fZCZp
+--=-1hNX+QtB2A2D4MBARr2G
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: This is a digitally signed message part
 
 -----BEGIN PGP SIGNATURE-----
 Version: GnuPG v1.4.10 (GNU/Linux)
 
-iQIcBAABAgAGBQJN3U/8AAoJECmUnEL6df6RGmYP/RYcidQiL2lLP3YtQxHh7ttI
-y4VrWjsiM9/dCirTbIMk2JO6QSeVO3BllPpxUFzce7q7g6f76dnaLVc05nFOAOYT
-uYcG95ZSpCtUor7czlA6Luy1bWgg9nVx86tSNr1bg/JMQEcc9JhxfDL0x5WD+uhz
-JZCHg6pDTClH6ILBs1/89rDB2AsybP1GZGz3EetprlusHgfJs8+Xa2ZbKToIGuz8
-0z1X3Zf4YCwzypPf+cYbQWpHWitjdp6XSiGFHacxm9XKXbrZa1zvOrxxei0gwC08
-fLmZq2lfv5fsZ+gJGfSG9IYCk8iYcJOCTArt61kzoT2CT6rNE2NGUYxTlZTSAxY8
-xxbeuuJXJzguZyZMcyaylt1tpZ9axlrEUe1eh63TwGUOf34KvgOmEjLtyrxUzZmP
-bejcTdLLwrZHFmdGncaSQqxZAehjFtNPI78MWq9xGrxMgEQe4MezhFvXKO5macQt
-auJYWCxX44GstP8AkHihg793Nz/b68j62rVbdCeZn0E9Jj5KjKjuhYkSNr0Ux8Lb
-DHudndjc7pdpaQkvYLfxvfW4SG70NNPkIswdPLQEoxNJWTU1bdykbR4OGybGrCWj
-DizgY7s8n/KfnoWxHfvnkcCi+zHKlNisS7GpMxTCnwzlm62o6DI/1AKwyqYyvpAA
-k85d6p9RqGXtbfVIwgOz
-=pzy1
+iQIcBAABAgAGBQJN3kjfAAoJECmUnEL6df6RvcEP+gIhJvSfg4cfoyFebOCDf69t
+PnAs858SrBXzjre5iOHCKvFbJ92uSBch+krjtPr8P4Y/eaxpXYOeW+SIXtBDFRWR
+zXpeerj59amUgWAx88qiWUHTy8cn7fC/b/sevYXHZ7rYuirf3Zi0jQLN1kfpFsbY
+fMMRMtsVsrtTfCy6UyyphGSqhLbaHgE8QpPwyBcQnf5qIiC3fyuMVcBAKsaf1C1w
+oZ9xPTJQHmNOr+xKKW+Kd3c5ykE/vVMssir4phCjQKv6Xgs30mBFdXFHVUeEzUlm
+r3b4ov9XNDff5pvZUkRww3WHV/5teCZXmHaXV/T+Zc27zw+F4vgfhuZnl4TWN8O1
+VEo+BezFkmveBH5u5bgft3RTE2vMmWq9sAKa6iX/hdMFgDvrM+eDNjoqtNd1XFBl
+vPDUzrX6p/iWFtny074u51ofN/Pn0FLG4HBvwsliC2E5FRCXM7WGOVmcav+rtIuu
+XlfRNOKwLyr3PJ3ye4KZYDcv+81wbOUvcnPRSG6z/FSIypt5thM9Phvbk4e2wzUB
+04blEsFOdz3MlI30WSGdftgNOrgY6vJRIzeOg0r19Al5wduoUuEqBxFxWJ8eRisD
+EcniJ/pqzJhGu7lMyEdWU/OUy6az2Iv8mMc8NpMt+NrtTfrZg2LE4Egd8GqnXT5R
+Fzz9SReEkY5JpBdhdduA
+=i8qo
 -----END PGP SIGNATURE-----
 
---=-7VtDhhI+TDBf8b1fZCZp--
+--=-1hNX+QtB2A2D4MBARr2G--
 
 
