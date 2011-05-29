@@ -1,53 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1QQjy1-0006Mo-UQ
-	for mharc-grub-devel@gnu.org; Sun, 29 May 2011 13:39:57 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:33260)
+	id 1QQk0O-0006ij-Ez
+	for mharc-grub-devel@gnu.org; Sun, 29 May 2011 13:42:24 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:33525)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <bruce.dubbs@gmail.com>) id 1QQjxz-0006Lo-GB
-	for grub-devel@gnu.org; Sun, 29 May 2011 13:39:56 -0400
+	(envelope-from <bruce.dubbs@gmail.com>) id 1QQk0M-0006id-JB
+	for grub-devel@gnu.org; Sun, 29 May 2011 13:42:23 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <bruce.dubbs@gmail.com>) id 1QQjxy-0008Ec-K0
-	for grub-devel@gnu.org; Sun, 29 May 2011 13:39:55 -0400
-Received: from mail-yx0-f169.google.com ([209.85.213.169]:52245)
+	(envelope-from <bruce.dubbs@gmail.com>) id 1QQk0L-0008TG-FY
+	for grub-devel@gnu.org; Sun, 29 May 2011 13:42:22 -0400
+Received: from mail-yx0-f169.google.com ([209.85.213.169]:44729)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <bruce.dubbs@gmail.com>) id 1QQjxy-0008EY-FS
-	for grub-devel@gnu.org; Sun, 29 May 2011 13:39:54 -0400
-Received: by yxt33 with SMTP id 33so1672957yxt.0
-	for <grub-devel@gnu.org>; Sun, 29 May 2011 10:39:53 -0700 (PDT)
+	(envelope-from <bruce.dubbs@gmail.com>) id 1QQk0L-0008TC-Bj
+	for grub-devel@gnu.org; Sun, 29 May 2011 13:42:21 -0400
+Received: by yxt33 with SMTP id 33so1673419yxt.0
+	for <grub-devel@gnu.org>; Sun, 29 May 2011 10:42:20 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:message-id:date:from:user-agent:mime-version:to
-	:subject:references:in-reply-to:content-type
-	:content-transfer-encoding;
-	bh=+EZrt1jmYoXzNRwrsDQcfx/u67x/ASefbMhFTC9QTkg=;
-	b=cv1Rx/F+S0C2pcMKTc0eoifNPF7X1/m5hRd3oWjFi8qOAg9r4P/xqx13VVqpZkbZSO
-	Vcv7yaExKdZVibv6zREGuL/gft2jOnBTiC+en67XyyYK51Ha4DYJrTKD3S5Ytidr32H7
-	djXrc8ImC9nS3OyzdFE2P3Tb/3DbOqac2eu5E=
+	:subject:content-type:content-transfer-encoding;
+	bh=7c605/5PLwZh+42zT5E29dMSvuofB45lewfiFEhcLJU=;
+	b=asmYyu6dnF1BapgN5vrgJVls+uBNUen4vKbUMO7gCl4/fCKBEU+CSVQ88c/Gfs0pF3
+	Tyll9VHigZ+7CzIW4n8xzQiskeac9Urxwtxce8mm8+Qzj+2pbHhigrZ129CkxypobbVP
+	EGt7i2xqJTqq82Hh9RFXnaSoX3QsmA6RLnZvM=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	b=TJuQeqmAJvuicyME4mE84LHlX/UuFfQSmiVlwMg4090vopuorG5h56cooguN5Qfuqy
-	+mSITRKr77/kS2HlS/62SZ4Buh06E9Ce4xnuFv6xy3dA85jOotL74LB2RGs8ujDs9VC2
-	Y9dHurigqsftbwzbjEu5qCaKCgFDYx0E92Tfw=
-Received: by 10.150.191.5 with SMTP id o5mr3467994ybf.124.1306690792017;
-	Sun, 29 May 2011 10:39:52 -0700 (PDT)
+	h=message-id:date:from:user-agent:mime-version:to:subject
+	:content-type:content-transfer-encoding;
+	b=kp6WouOT6rxUw4T9qJQh8ibyC7rKKr3j0hs6lD75hhEqsOZ6Et8ARhaDtHD1MK/bUz
+	8FZFKJhZlj9D3H8Ff51C+Qy9c11rE/Kx49XVXEMrbdbUCNuLomkxUhG4Rg0QtIRjPC01
+	Y4euwHnwbUf6/iojrp9GgiIzCXDGez7wlSkUM=
+Received: by 10.236.78.162 with SMTP id g22mr5390423yhe.314.1306690939713;
+	Sun, 29 May 2011 10:42:19 -0700 (PDT)
 Received: from [192.168.0.75] (cpe-72-181-111-242.satx.res.rr.com
 	[72.181.111.242])
-	by mx.google.com with ESMTPS id y17sm1596698yby.11.2011.05.29.10.39.50
+	by mx.google.com with ESMTPS id d50sm1806189yhh.52.2011.05.29.10.42.19
 	(version=TLSv1/SSLv3 cipher=OTHER);
-	Sun, 29 May 2011 10:39:51 -0700 (PDT)
-Message-ID: <4DE284E6.8060308@gmail.com>
-Date: Sun, 29 May 2011 12:39:50 -0500
+	Sun, 29 May 2011 10:42:19 -0700 (PDT)
+Message-ID: <4DE2857A.5020700@gmail.com>
+Date: Sun, 29 May 2011 12:42:18 -0500
 From: Bruce Dubbs <bruce.dubbs@gmail.com>
 User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
 	rv:1.8.1.16) Gecko/20080722 SeaMonkey/1.1.11
 MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: Change download URL on grub web site
-References: <BANLkTinGQ2oTAGjyNFH5_m8zAf5DxOY+QQ@mail.gmail.com>	<4DE25F32.80205@gmail.com>
-	<BANLkTima-AgzPAcO6UwFCt9PVZfVh6DCXg@mail.gmail.com>
-In-Reply-To: <BANLkTima-AgzPAcO6UwFCt9PVZfVh6DCXg@mail.gmail.com>
+Subject: Minor GRUB manul issue
 Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
 X-Received-From: 209.85.213.169
 X-BeenThere: grub-devel@gnu.org
@@ -62,30 +58,13 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 29 May 2011 17:39:56 -0000
+X-List-Received-Date: Sun, 29 May 2011 17:42:23 -0000
 
-KESHAV P.R. wrote:
-> On Sun, May 29, 2011 at 20:28, Bruce Dubbs <bruce.dubbs@gmail.com> wrote:
->> Metatech wrote:
->>> Hello,
->>>
->>> Please change the download URL for grub.
->>> On page
->>> http://www.gnu.org/software/grub/grub-download.en.html
->>> it still links to
->>> ftp://alpha.gnu.org/gnu/grub/
->>> and it should now point to the new URL :
->>> ftp://ftp.gnu.org/gnu/grub/
->> OK, done. Â Thanks for the reminder.
->> Â -- Bruce
->>
-> 
-> Seems like even the GRUB Manual need to be changed -
-> http://www.gnu.org/software/grub/manual/grub.html#Obtaining-and-Building-GRUB
-> . It shows ftp://alpha.gnu.org/gnu/grub/grub-1.99.tar.gz instead of
-> ftp://ftp.gnu.org/gnu/grub/grub-1.99.tar.gz .
+http://www.gnu.org/software/grub/manual/grub.html#Obtaining-and-Building-GRUB
 
-I don't do the manual, but I'll send a reminder.
+Needs to be updated for new GRUB location.
+
+s/alpha/ftp/ in two places.
 
    -- Bruce
 
