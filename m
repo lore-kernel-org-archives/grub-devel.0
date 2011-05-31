@@ -1,46 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1QRIX1-0002l0-Cu
-	for mharc-grub-devel@gnu.org; Tue, 31 May 2011 02:34:23 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:45655)
+	id 1QRJyh-0001ax-52
+	for mharc-grub-devel@gnu.org; Tue, 31 May 2011 04:07:03 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:46673)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cnalagala@gmail.com>) id 1QRIWy-0002kt-O8
-	for grub-devel@gnu.org; Tue, 31 May 2011 02:34:21 -0400
+	(envelope-from <neverforget_2002@163.com>) id 1QRJyd-0001WD-Tk
+	for grub-devel@gnu.org; Tue, 31 May 2011 04:07:00 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <cnalagala@gmail.com>) id 1QRIWx-0003UR-MQ
-	for grub-devel@gnu.org; Tue, 31 May 2011 02:34:20 -0400
-Received: from mail-bw0-f41.google.com ([209.85.214.41]:64517)
+	(envelope-from <neverforget_2002@163.com>) id 1QRJyc-0002wg-GN
+	for grub-devel@gnu.org; Tue, 31 May 2011 04:06:59 -0400
+Received: from m50-135.163.com ([123.125.50.135]:38548)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cnalagala@gmail.com>) id 1QRIWx-0003UN-97
-	for grub-devel@gnu.org; Tue, 31 May 2011 02:34:19 -0400
-Received: by bwz17 with SMTP id 17so4194307bwz.0
-	for <grub-devel@gnu.org>; Mon, 30 May 2011 23:34:17 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:in-reply-to:references:date
-	:message-id:subject:from:to:content-type;
-	bh=MF9aIseDXOKIzgbbDNcFJZhMo7jRiDpoGFNGTKrqbSI=;
-	b=IUJESnLa14sxjEL4y6WsD5Z11DVRvKnbqwT4Bg3JEiuRkwcySq/SYcP9g08DnlnIJK
-	j6kpU4RXXjv8CHicMbtkNasHN+vDXJxznBrUweoVIqs/9hyNowqqFcissWRouid3peBt
-	fKsqLzbOAfIArfnubrhYk0qVMfqzCkCtVyVZg=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type;
-	b=lrJSp3oate3O6Cv+8GYhwQYSXCi2W58+CWaPf9Y/ReYYqSZePHuljNGKqEYiTWQO6h
-	RQZlymxmdgTBcj/0B6oMxRPOJ7i3ACGYs+cbSe+FaS0laeajmc2NSKZLSAUInNbrBOcj
-	/rrVbgodVR7w90+NRowyU8BZVixkMo6969tV8=
+	(envelope-from <neverforget_2002@163.com>)
+	id 1QRJyZ-0002w1-5r; Tue, 31 May 2011 04:06:55 -0400
+Received: from [10.2.8.38] (unknown [152.104.150.33])
+	by smtp5 (Coremail) with SMTP id D9GowKCrV4f1luRN59ZFAg--.1260S2;
+	Tue, 31 May 2011 15:21:26 +0800 (CST)
+Message-ID: <4DE496F7.5000108@163.com>
+Date: Tue, 31 May 2011 15:21:27 +0800
+From: Cui Lei <neverforget_2002@163.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
+	rv:1.9.2.14) Gecko/20110223 Thunderbird/3.1.8
 MIME-Version: 1.0
-Received: by 10.204.128.85 with SMTP id j21mr5109279bks.89.1306823657720; Mon,
-	30 May 2011 23:34:17 -0700 (PDT)
-Received: by 10.204.126.194 with HTTP; Mon, 30 May 2011 23:34:17 -0700 (PDT)
-In-Reply-To: <mailman.135.1306512018.29012.grub-devel@gnu.org>
-References: <mailman.135.1306512018.29012.grub-devel@gnu.org>
-Date: Tue, 31 May 2011 12:04:17 +0530
-Message-ID: <BANLkTik63LY9JseOf850eO=rHBkfMSyp3w@mail.gmail.com>
-Subject: Re: Grub-devel Digest, Vol 87, Issue 19
-From: chandra sekhar <cnalagala@gmail.com>
-To: grub-devel@gnu.org
-Content-Type: multipart/alternative; boundary=0015174a0e76e70c0404a48c975b
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 209.85.214.41
+To: help-grub@gnu.org, grub-devel@gnu.org
+Subject: About =?GB2312?B?Z3J1Yi5jZmehqqGqQnVpbGRpbmcgY29yZWJvb3Qgd2l0aCBn?=
+	=?GB2312?B?cnViMiBwYXlsb2Fk?=
+Content-Type: multipart/alternative;
+	boundary="------------090509020305060909040600"
+X-CM-TRANSID: D9GowKCrV4f1luRN59ZFAg--.1260S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7uF4UuFWktFy5Kw4kWry3urg_yoW8GFW7pF
+	yfJ3WSgFWv9F4Sy3y8Xr1Sk34UZr1xXa48tr9rW342qFnxJ34DZa40yr15Ca17urZIq3yU
+	ZFy8CrW5AF9Yqw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jwrc-UUUUU=
+X-CM-SenderInfo: pqhyv25iruwvdwbsiiqs6rljoofrz/1tbiORtQNkjh7EnFDQABsB
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-Received-From: 123.125.50.135
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -53,165 +46,119 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 31 May 2011 06:34:22 -0000
+X-List-Received-Date: Tue, 31 May 2011 08:07:01 -0000
 
---0015174a0e76e70c0404a48c975b
-Content-Type: text/plain; charset=ISO-8859-1
+This is a multi-part message in MIME format.
+--------------090509020305060909040600
+Content-Type: text/plain; charset=GB2312
+Content-Transfer-Encoding: 7bit
 
-Hi,
+I am working hard at building coreboot with grub2 payload. Now I can
+build a grub2 payload as follow:
+1: Download the lastest grub2 source code.
+2: ./autogen.sh
+./configure --with-platform=coreboot
+make
+3: Use grub-mkimage to generate a "payload.elf", detail:
+./grub-mkimage -d . -O i386-coreboot -o ../coreboot-v4/payload.elf
+--prefix='/boot/grub2'
+memdisk cpio -m ../memdisk.tar
 
-Thanks for your response.
+Accoding the coreboot website(http://www.coreboot.org/Talk:GRUB2),
+memdisk is a virtual disk
+in grub image and it is suggested that grub.cfg is contained in a
+memdisk image. So I made
+folders boot/grub2 in my work folder and add a new grub.cfg and some
+modules(such as
+memdisk.mod cpio.mod ...) into the boot/grub2, then tar boot/grub2 to
+memdisk.tar(according
+to the website tar can be used to build a memdisk image).
 
-Which version of GRUB supports TFTP protocol and provide me the steps for
-how to setup TFTP protocol.
+*Problems:*
+1: I don't know wether grub2 can found my grub.cfg ,if I set "
+--prefix='/boot/grub2' " ?
+On the coreboot website,a sample is --prefix='(ata0)/boot/grub2'. I
+think the ata0 is hard disk.
+but I use the memdisk image, what should I do ?
 
-Thanks,
-Chandrasekhar N
+2: I want my grub.cfg in memdisk to load the grub.cfg from my hard disk.
+Because I have install the
+ubuntu11.04 on my hard disk, a grub.cfg file should be in the
+/boot/grub. So my grub.cfg just like
+this:
+search -f -s /boot/grub/grub.cfg
+configfile /boot/grub/grub.cfg
 
-On Fri, May 27, 2011 at 9:30 PM, <grub-devel-request@gnu.org> wrote:
+Is this practicable?
 
-> Send Grub-devel mailing list submissions to
->        grub-devel@gnu.org
->
-> To subscribe or unsubscribe via the World Wide Web, visit
->        https://lists.gnu.org/mailman/listinfo/grub-devel
-> or, via email, send a message with subject or body 'help' to
->        grub-devel-request@gnu.org
->
-> You can reach the person managing the list at
->        grub-devel-owner@gnu.org
->
-> When replying, please edit your Subject line so it is more specific
-> than "Re: Contents of Grub-devel digest..."
->
->
-> Today's Topics:
->
->   1. Re: Facing problem when trying to enable TFTP in GRUB 0.97
->      legacy (Vladimir '?-coder/phcoder' Serbinenko)
->
->
-> ----------------------------------------------------------------------
->
-> Message: 1
-> Date: Thu, 26 May 2011 16:48:40 -0400
-> From: Vladimir '?-coder/phcoder' Serbinenko     <phcoder@gmail.com>
-> To: grub-devel@gnu.org
-> Subject: Re: Facing problem when trying to enable TFTP in GRUB 0.97
->        legacy
-> Message-ID: <4DDEBCA8.6060904@gmail.com>
-> Content-Type: text/plain; charset="utf-8"
->
-> On 26.05.2011 10:38, chandra sekhar wrote:
-> > I am using GRUB0.97
-> Not supported anymore
->
-> --
-> Regards
-> Vladimir '?-coder/phcoder' Serbinenko
->
->
-> -------------- next part --------------
-> A non-text attachment was scrubbed...
-> Name: signature.asc
-> Type: application/pgp-signature
-> Size: 294 bytes
-> Desc: OpenPGP digital signature
-> URL:
-> </archive/html/grub-devel/attachments/20110526/81582e2a/attachment.pgp>
->
-> ------------------------------
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
->
-> End of Grub-devel Digest, Vol 87, Issue 19
-> ******************************************
->
+3: I want the gurb can boot into the grub-shell, how to ?
 
---0015174a0e76e70c0404a48c975b
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
+BRs,
 
-Hi,<br><br>Thanks for your response.<br><br>Which version of GRUB supports =
-TFTP protocol and provide me the steps for how to setup TFTP protocol.<br><=
-br>Thanks,<br>Chandrasekhar N <br><br><div class=3D"gmail_quote">On Fri, Ma=
-y 27, 2011 at 9:30 PM,  <span dir=3D"ltr">&lt;<a href=3D"mailto:grub-devel-=
-request@gnu.org">grub-devel-request@gnu.org</a>&gt;</span> wrote:<br>
-<blockquote class=3D"gmail_quote" style=3D"margin: 0pt 0pt 0pt 0.8ex; borde=
-r-left: 1px solid rgb(204, 204, 204); padding-left: 1ex;">Send Grub-devel m=
-ailing list submissions to<br>
- =A0 =A0 =A0 =A0<a href=3D"mailto:grub-devel@gnu.org">grub-devel@gnu.org</a=
-><br>
-<br>
-To subscribe or unsubscribe via the World Wide Web, visit<br>
- =A0 =A0 =A0 =A0<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-deve=
-l" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</a><=
-br>
-or, via email, send a message with subject or body &#39;help&#39; to<br>
- =A0 =A0 =A0 =A0<a href=3D"mailto:grub-devel-request@gnu.org">grub-devel-re=
-quest@gnu.org</a><br>
-<br>
-You can reach the person managing the list at<br>
- =A0 =A0 =A0 =A0<a href=3D"mailto:grub-devel-owner@gnu.org">grub-devel-owne=
-r@gnu.org</a><br>
-<br>
-When replying, please edit your Subject line so it is more specific<br>
-than &quot;Re: Contents of Grub-devel digest...&quot;<br>
-<br>
-<br>
-Today&#39;s Topics:<br>
-<br>
- =A0 1. Re: Facing problem when trying to enable TFTP in GRUB 0.97<br>
- =A0 =A0 =A0legacy (Vladimir &#39;?-coder/phcoder&#39; Serbinenko)<br>
-<br>
-<br>
-----------------------------------------------------------------------<br>
-<br>
-Message: 1<br>
-Date: Thu, 26 May 2011 16:48:40 -0400<br>
-From: Vladimir &#39;?-coder/phcoder&#39; Serbinenko =A0 =A0 &lt;<a href=3D"=
-mailto:phcoder@gmail.com">phcoder@gmail.com</a>&gt;<br>
-To: <a href=3D"mailto:grub-devel@gnu.org">grub-devel@gnu.org</a><br>
-Subject: Re: Facing problem when trying to enable TFTP in GRUB 0.97<br>
- =A0 =A0 =A0 =A0legacy<br>
-Message-ID: &lt;<a href=3D"mailto:4DDEBCA8.6060904@gmail.com">4DDEBCA8.6060=
-904@gmail.com</a>&gt;<br>
-Content-Type: text/plain; charset=3D&quot;utf-8&quot;<br>
-<br>
-On 26.05.2011 10:38, chandra sekhar wrote:<br>
-&gt; I am using GRUB0.97<br>
-Not supported anymore<br>
-<br>
---<br>
-Regards<br>
-Vladimir &#39;?-coder/phcoder&#39; Serbinenko<br>
-<br>
-<br>
--------------- next part --------------<br>
-A non-text attachment was scrubbed...<br>
-Name: signature.asc<br>
-Type: application/pgp-signature<br>
-Size: 294 bytes<br>
-Desc: OpenPGP digital signature<br>
-URL: &lt;/archive/html/grub-devel/attachments/20110526/81582e2a/attachment.=
-pgp&gt;<br>
-<br>
-------------------------------<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bl=
-ank">https://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
-<br>
-<br>
-End of Grub-devel Digest, Vol 87, Issue 19<br>
-******************************************<br>
-</blockquote></div><br>
+Rock.C
 
---0015174a0e76e70c0404a48c975b--
+
+--------------090509020305060909040600
+Content-Type: text/html; charset=GB2312
+Content-Transfer-Encoding: 7bit
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=GB2312">
+  </head>
+  <body text="#000000" bgcolor="#ffffff">
+    I am working hard at building coreboot with grub2 payload. Now&nbsp; I
+    can build a grub2 payload as follow:<br>
+    1: Download the lastest grub2 source code.<br>
+    2: ./autogen.sh<br>
+    &nbsp;&nbsp;&nbsp; ./configure --with-platform=coreboot<br>
+    &nbsp;&nbsp;&nbsp;&nbsp; make<br>
+    3: Use grub-mkimage to generate a "payload.elf", detail:<br>
+    &nbsp;&nbsp;&nbsp; ./grub-mkimage -d . -O i386-coreboot -o
+    ../coreboot-v4/payload.elf <font color="#ff0000">--prefix='/boot/grub2'
+
+    </font><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; memdisk cpio -m ../<font color="#ff0000">memdisk.tar</font><br>
+    &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; <br>
+    &nbsp;&nbsp;&nbsp; Accoding the coreboot website(<a moz-do-not-send="true"
+      class="moz-txt-link-freetext"
+      href="http://www.coreboot.org/Talk:GRUB2">http://www.coreboot.org/Talk:GRUB2</a>),
+    memdisk is a virtual disk<br>
+    &nbsp;&nbsp;&nbsp; in grub image and it is suggested that grub.cfg is contained in
+    a memdisk image. So I made <br>
+    &nbsp;&nbsp;&nbsp; folders boot/grub2 in my work folder and add a new grub.cfg and
+    some modules(such as <br>
+    &nbsp;&nbsp;&nbsp; memdisk.mod cpio.mod ...) into the boot/grub2, then tar
+    boot/grub2 to memdisk.tar(according<br>
+    &nbsp;&nbsp;&nbsp; to the website tar can be used to build a memdisk image). <br>
+    <br>
+    <b>Problems:</b><br>
+    &nbsp;&nbsp;&nbsp; 1: I don't know wether grub2 can found my grub.cfg ,if I set&nbsp; "
+    <font color="#ff0000">--prefix='/boot/grub2'</font> " ?<br>
+    &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; On the coreboot website,a sample is&nbsp; <font color="#ff0000">--prefix='(ata0)/boot/grub2'.</font>
+    I think the ata0 is hard disk.<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; but I use the memdisk image, what should I do ?<br>
+    <br>
+    &nbsp;&nbsp;&nbsp; 2: I want my grub.cfg in memdisk to load the grub.cfg from my
+    hard disk. Because I have install the <br>
+    &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; ubuntu11.04 on my hard disk, a grub.cfg file should be in
+    the /boot/grub. So my grub.cfg just like<br>
+    &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; this:<br>
+    &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; search -f -s /boot/grub/grub.cfg<br>
+    &nbsp;&nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp; configfile /boot/grub/grub.cfg <br>
+    &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; <br>
+    &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; Is this practicable?<br>
+    <br>
+    &nbsp;&nbsp;&nbsp; 3: I want the gurb can boot into the grub-shell, how to ?<br>
+    <br>
+    BRs,<br>
+    <br>
+    Rock.C<br>
+    <br>
+  </body>
+</html>
+
+--------------090509020305060909040600--
+
 
