@@ -1,57 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1QRYnr-0003Da-OB
-	for mharc-grub-devel@gnu.org; Tue, 31 May 2011 19:56:51 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:39516)
+	id 1QRgDO-0000sn-Si
+	for mharc-grub-devel@gnu.org; Wed, 01 Jun 2011 03:51:43 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:58460)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1QRYnm-0003Co-91
-	for grub-devel@gnu.org; Tue, 31 May 2011 19:56:47 -0400
+	(envelope-from <RockCui@viatech.com.cn>) id 1QRgDL-0000sH-9M
+	for grub-devel@gnu.org; Wed, 01 Jun 2011 03:51:40 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1QRYnj-0006Ir-QT
-	for grub-devel@gnu.org; Tue, 31 May 2011 19:56:45 -0400
-Received: from mail-vw0-f41.google.com ([209.85.212.41]:60858)
+	(envelope-from <RockCui@viatech.com.cn>) id 1QRgDI-0001Kk-SZ
+	for grub-devel@gnu.org; Wed, 01 Jun 2011 03:51:38 -0400
+Received: from exchtp08.via.com.tw ([61.66.243.7]:34906)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1QRYnj-0006If-E3
-	for grub-devel@gnu.org; Tue, 31 May 2011 19:56:43 -0400
-Received: by vws4 with SMTP id 4so4913199vws.0
-	for <grub-devel@gnu.org>; Tue, 31 May 2011 16:56:42 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:message-id:date:from:user-agent:mime-version:to
-	:cc:subject:references:in-reply-to:x-enigmail-version:content-type;
-	bh=5lD06cgCLO9L+fLS/aMyVhEeoWo92d+7lOeAXTq/Xd4=;
-	b=AeSQd72DzZE2y5wrvC60ZRA8qiwuYblcnvflsgQsEOFXbZnSppqEaVx0zr+h5WbRJH
-	j8e/QTfAUQ+rpoT1nYnVk95+o3yvoawN7UOP9106m/gArt7auLZtIk6Vt62iOj6z9w6y
-	rEHnCnKPgz/DMKUDIoP6OIDfWKJT8eCCAYpqs=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:cc:subject
-	:references:in-reply-to:x-enigmail-version:content-type;
-	b=Gv1gwVXibXrOr29bHkHnmiscmoAseanwzUi1PE9+hdtDfzZdObPgnbLsrZLbkw2W0p
-	5EmNfIbHUS+IU4el5H379i/bT4gXHT5x53tCXGfj0VSB4xThuEz8vZJmMlCBGydbbea3
-	ytUjDEGfuPA829vSkkokW8z5HKcy03iOjps6M=
-Received: by 10.52.100.136 with SMTP id ey8mr1182380vdb.136.1306886201906;
-	Tue, 31 May 2011 16:56:41 -0700 (PDT)
-Received: from debian.x201.phnet (static-71-252-115-23.washdc.east.verizon.net
-	[71.252.115.23])
-	by mx.google.com with ESMTPS id da4sm266776vdb.21.2011.05.31.16.56.39
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Tue, 31 May 2011 16:56:40 -0700 (PDT)
-Message-ID: <4DE58028.6030406@gmail.com>
-Date: Tue, 31 May 2011 19:56:24 -0400
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
+	(envelope-from <RockCui@viatech.com.cn>) id 1QRgDI-0001K8-10
+	for grub-devel@gnu.org; Wed, 01 Jun 2011 03:51:36 -0400
+Received: from mailtp.via.com.tw ([10.5.254.18]) by exchtp08.via.com.tw with
+	Microsoft SMTPSVC(6.0.3790.4675); Wed, 1 Jun 2011 15:51:27 +0800
+Received: from mailbj.viatech.com.cn ([10.2.254.21]) by mailtp.via.com.tw with
+	Microsoft SMTPSVC(6.0.3790.4675); Wed, 1 Jun 2011 15:51:27 +0800
+Received: from exchbj02.viatech.com.bj ([10.2.254.12]) by
+	mailbj.viatech.com.cn with Microsoft SMTPSVC(6.0.3790.4675); 
+	Wed, 1 Jun 2011 15:51:26 +0800
+Received: from [10.2.8.38] ([10.2.8.38]) by exchbj02.viatech.com.bj with
+	Microsoft SMTPSVC(6.0.3790.4675); Wed, 1 Jun 2011 15:51:25 +0800
+Message-ID: <4DE5EF7D.5080503@viatech.com.cn>
+Date: Wed, 01 Jun 2011 15:51:25 +0800
+From: Rock Cui <rockcui@viatech.com.cn>
 User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.2.15) Gecko/20110402 Iceowl/1.0b2 Icedove/3.1.9
+	rv:1.9.2.14) Gecko/20110223 Thunderbird/3.1.8
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Subject: Re: Horizontal boot menu
-References: <4DA2006E.1060209@e7p.de>
-In-Reply-To: <4DA2006E.1060209@e7p.de>
-X-Enigmail-Version: 1.1.2
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig37ACFB6B6C8A204DE05E7AE7"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 209.85.212.41
-Cc: Colin Watson <cjwatson@ubuntu.com>
+To: help-grub@gnu.org, grub-devel@gnu.org
+Subject: Fwd: Re: [coreboot] About =?windows-1252?Q?grub=2Ecfg=97=97Build?=
+	=?windows-1252?Q?ing_coreboot_with_grub2_payload?=
+Content-Type: text/plain; charset=windows-1252; format=flowed
+Content-Transfer-Encoding: 7bit
+X-OriginalArrivalTime: 01 Jun 2011 07:51:25.0720 (UTC)
+	FILETIME=[B52F5980:01CC2030]
+X-detected-operating-system: by eggs.gnu.org: Windows 2000 SP4, XP SP1+
+X-Received-From: 61.66.243.7
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -64,90 +48,136 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 31 May 2011 23:56:47 -0000
+X-List-Received-Date: Wed, 01 Jun 2011 07:51:41 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig37ACFB6B6C8A204DE05E7AE7
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Thank you for your help, I have changed my operation, but my coreboot
 
-On 10.04.2011 15:09, Endres Puschner wrote:
-> Hi, grub-developers,
+still step to grub.
+
+/************************************* LOG
+*********************************************************/
+Check fallback/payload
+Got a payload
+Loading segment from rom address 0xfff29ff8
+   data (compression=1)
+   New segment dstaddr 0x8200 memsize 0xd8b8 srcaddr 0xfff2a04c filesize
+0x3a69
+   (cleaned up) New segment addr 0x8200 size 0xd8b8 offset 0xfff2a04c
+filesize 0x3a69
+Loading segment from rom address 0xfff2a014
+   data (compression=1)
+   New segment dstaddr 0x15ab8 memsize 0x69914 srcaddr 0xfff2dab5
+filesize 0x1d0c0
+   (cleaned up) New segment addr 0x15ab8 size 0x69914 offset 0xfff2dab5
+filesize 0x1d0c0
+Loading segment from rom address 0xfff2a030
+   Entry Point 0x00008200
+Loading Segment: addr: 0x0000000000008200 memsz: 0x000000000000d8b8
+filesz: 0x0000000000003a69
+lb: [0x0000000000100000, 0x0000000000164000)
+Post relocation: addr: 0x0000000000008200 memsz: 0x000000000000d8b8
+filesz: 0x0000000000003a69
+using LZMA
+[ 0x00008200, 0000e51b, 0x00015ab8)<- fff2a04c
+Clearing Segment: addr: 0x000000000000e51b memsz: 0x000000000000759d
+dest 00008200, end 00015ab8, bouncebuffer 7fe28000
+Loading Segment: addr: 0x0000000000015ab8 memsz: 0x0000000000069914
+filesz: 0x000000000001d0c0
+lb: [0x0000000000100000, 0x0000000000164000)
+Post relocation: addr: 0x0000000000015ab8 memsz: 0x0000000000069914
+filesz: 0x000000000001d0c0
+using LZMA
+[ 0x00015ab8, 0007f3cc, 0x0007f3cc)<- fff2dab5
+dest 00015ab8, end 0007f3cc, bouncebuffer 7fe28000
+Loaded segments
+Jumping to boot code at 8200
+entry    = 0x00008200
+lb_start = 0x00100000
+lb_size  = 0x00064000
+adjust   = 0x7fd8c000
+buffer   = 0x7fe28000
+      elf_boot_notes = 0x0011622c
+adjusted_boot_notes = 0x7fea222c
+
+/****************************************************************************************************/
+I have added "grub_printf("Enter grub_main()!\n")" in the top of
+grub_main()(defined in grub-core/kern/main.c). Unfortunately, nothing
+can be printed out when booting. I don't know it is stopped before grub
+C code or I don't open some grub2 option which close the standard output
+mode.
+
+>  2011/5/31 Cui Lei<neverforget_2002@163.com>:
+>>  I am working hard at building coreboot with grub2 payload. Now  I can build
+>>  a grub2 payload as follow:
+>>  1: Download the lastest grub2 source code.
+>>  2: ./autogen.sh
+>>       ./configure --with-platform=coreboot
+>>        make
+>>  3: Use grub-mkimage to generate a "payload.elf", detail:
+>>       ./grub-mkimage -d . -O i386-coreboot -o ../coreboot-v4/payload.elf
+>>  --prefix='/boot/grub2'
+>>         memdisk cpio -m ../memdisk.tar
+>>
+>>       Accoding the coreboot website(http://www.coreboot.org/Talk:GRUB2),
+>>  memdisk is a virtual disk
+>>       in grub image and it is suggested that grub.cfg is contained in a
+>>  memdisk image. So I made
+>>       folders boot/grub2 in my work folder and add a new grub.cfg and some
+>>  modules(such as
+>>       memdisk.mod cpio.mod ...) into the boot/grub2, then tar boot/grub2 to
+>>  memdisk.tar(according
+>>       to the website tar can be used to build a memdisk image).
+>>
+>>  Problems:
+>>       1: I don't know wether grub2 can found my grub.cfg ,if I set  "
+>>  --prefix='/boot/grub2' " ?
+>>           On the coreboot website,a sample is  --prefix='(ata0)/boot/grub2'. I
+>>  think the ata0 is hard disk.
+>>           but I use the memdisk image, what should I do ?
+>>
+>  I use this to create a custom grub2 efi app with memdisk embedded -
 >
-> I implemented a complete horizontal extension to the boot menu and
-> some other little features and fixes for extending the gfxmenu boot men=
-u.
+>  /bin/grub-mkimage --directory=/usr/lib/grub/x86_64-efi
+>  --memdisk="${memdisk_64_img}" --prefix='(memdisk)/efi/grub2'
+>  --format=x86_64-efi --compression=xz
+>  --output="${grub2_efi_mp}/efi/boot/bootx64.efi" ${GRUB2_MODULES}
 >
-Haven't looked through whole of it but it has 2 serious problems:
-1) Environment variable is used where it's not to be used by scripts. In
-such cases a C variable is more appropriate.
-2) It doesn't handle the multiterminal case correctly. Even if the menu
-on local console is vertical, the menu on e.g. serial will remain
-vertical and with your code the remote operator will have very confusing
-key settings. It would be nicer if one could have the same key bindings
-for both vertical and horizontal menu. The operation of left/right keys
-can be an alias to up/down. In case it's justifiably impractical you
-would need a new terminal flag which marks a local console. It should be
-set on *_keyboard and console (all platform variants). This could then
-also be used for some things Colin proposed some time ago.
-> I would just describe my added theme parameters for the boot_menu
-> control:
+>  Hope this helps.
 >
->   - item_width: Optionally specifying a width for each item in
-> horizontal lists, but could also be implemented to work with vertical
-> lists.
->   - item_icon_padding: Padding between icon and box or between icon
-> and other item if there is no item_box.
->   - horizontal: boolean, defining this boot_list as horizontal.
->   - item_pixmap_style: like selected_item_pixmap_style but for non
-> selected entries.
->   - item_pixmap_icon_only: boolean, selected and unselected pixmaps
-> are only shown around the icons and not around the whole item.
+>>       2: I want my grub.cfg in memdisk to load the grub.cfg from my hard disk.
+>>  Because I have install the
+>>           ubuntu11.04 on my hard disk, a grub.cfg file should be in the
+>>  /boot/grub. So my grub.cfg just like
+>>           this:
+>>                   search -f -s /boot/grub/grub.cfg
+>>                   configfile /boot/grub/grub.cfg
+>>
+>>           Is this practicable?
+>>
+>  Make it
 >
-> The scrollbars must be manually turned around to be in horizontal
-> mode, I have uploaded a demo theme as an example:
+>    search --file --no-floppy --set=root /boot/grub/grub.cfg
+>    configfile (${root})/boot/grub/grub.cfg
 >
-> http://data.e7p.de/grub-horizontal-theme.png
-> http://data.e7p.de/grub-horizontal-theme.zip
+>>       3: I want the gurb can boot into the grub-shell, how to ?
+>>
+>  I can't understand the question. You want grub to boot into
+>  grub-shell? Don't create a ${prefix}/grub.cfg file.
 >
-> I fixed a bug in the icon-section. The first group in any menuentry
-> was skipped while looking for icons before, so only icons for the
-> second class would be searched.
+>>  BRs,
+>>
+>>  Rock.C
+>>
+>  Regards.
 >
-> The normal menu is also modified as I wanted to allow to use
-> right/left keys while navigating through the menu while it is
-> horizontal. At menu_init, a new environment variable (orientation) can
-> be set by the used menu module to horizontal for obvious reasons.
+>  Keshav
 >
-> Best regards,
->    Endres
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
 
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+
+-- 
+coreboot mailing list: coreboot@coreboot.org
+http://www.coreboot.org/mailman/listinfo/coreboot
 
 
-
---------------enig37ACFB6B6C8A204DE05E7AE7
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.11 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iF4EAREKAAYFAk3lgDYACgkQNak7dOguQgkfzgD+KQ4DT+CNdYefLuoYG3dkPH4E
-HxIHJ+qskbFqXC7bgMMA/AswAgFgqKbd12FS6iQZedYBFpQJkC2tI3FSwG4gOInP
-=b5D2
------END PGP SIGNATURE-----
-
---------------enig37ACFB6B6C8A204DE05E7AE7--
 
