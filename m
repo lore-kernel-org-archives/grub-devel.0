@@ -1,51 +1,45 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1QTxyp-0004vM-Jj
-	for mharc-grub-devel@gnu.org; Tue, 07 Jun 2011 11:14:07 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:52045)
+	id 1QV02k-0002JE-TS
+	for mharc-grub-devel@gnu.org; Fri, 10 Jun 2011 07:38:26 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:45439)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <bruce.dubbs@gmail.com>) id 1QTxyl-0004uE-Dc
-	for grub-devel@gnu.org; Tue, 07 Jun 2011 11:14:04 -0400
+	(envelope-from <Bernhard.Treutwein@Verwaltung.Uni-Muenchen.DE>)
+	id 1QV02g-0002IV-Vk
+	for grub-devel@gnu.org; Fri, 10 Jun 2011 07:38:24 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <bruce.dubbs@gmail.com>) id 1QTxyj-0003Qp-K8
-	for grub-devel@gnu.org; Tue, 07 Jun 2011 11:14:02 -0400
-Received: from mail-gx0-f169.google.com ([209.85.161.169]:54097)
+	(envelope-from <Bernhard.Treutwein@Verwaltung.Uni-Muenchen.DE>)
+	id 1QV02f-0000m9-Tb
+	for grub-devel@gnu.org; Fri, 10 Jun 2011 07:38:22 -0400
+Received: from mailto2.verwaltung.uni-muenchen.de ([141.84.149.7]:21116)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <bruce.dubbs@gmail.com>) id 1QTxyj-0003QU-7y
-	for grub-devel@gnu.org; Tue, 07 Jun 2011 11:14:01 -0400
-Received: by gxk23 with SMTP id 23so2562937gxk.0
-	for <grub-devel@gnu.org>; Tue, 07 Jun 2011 08:13:59 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:message-id:date:from:user-agent:mime-version:to
-	:subject:content-type:content-transfer-encoding;
-	bh=KJqZkN6Iwfk5Avv+Sr+r0knf2S2K96LKW7MgVXPHPg4=;
-	b=wkfShKL0Ab3pKuHac74LUpYqR7OkgUVKiCxZQ8gMxg+uYDdTQXx+03R4jG7+4oZFWs
-	rslp3aQKoOcqUtkJrcfK8MHobSaEh26myN78653Z9c7DtPrQLNLSFOk49y2KbdZwc6qy
-	+wa4MKm249b+26+hzCXswPwVUEmR6nQxSuFbA=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject
-	:content-type:content-transfer-encoding;
-	b=mvAT46Ta8AJNyB37jm9BK9iM2E0iFE9o2dXfeVJiXB1GcURrEuP6qdhvJHUCw6wgbK
-	KeM4lJA1xuiTXrc7Lo/DwB4ZYGRciWv0VngWAHlKPrwO8xvcJS5Kd9lfjXtv7C+r+3Sw
-	glcGCFlHLN8EzJjuWusIfkqfhEXNpAAqyFr9s=
-Received: by 10.151.5.15 with SMTP id h15mr5545819ybi.2.1307459639269;
-	Tue, 07 Jun 2011 08:13:59 -0700 (PDT)
-Received: from [192.168.0.75] (cpe-72-181-111-242.satx.res.rr.com
-	[72.181.111.242])
-	by mx.google.com with ESMTPS id e36sm994768ybl.3.2011.06.07.08.13.58
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Tue, 07 Jun 2011 08:13:58 -0700 (PDT)
-Message-ID: <4DEE4035.1050902@gmail.com>
-Date: Tue, 07 Jun 2011 10:13:57 -0500
-From: Bruce Dubbs <bruce.dubbs@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
-	rv:1.8.1.16) Gecko/20080722 SeaMonkey/1.1.11
+	(envelope-from <Bernhard.Treutwein@Verwaltung.Uni-Muenchen.DE>)
+	id 1QV02d-0000lQ-8D; Fri, 10 Jun 2011 07:38:19 -0400
+X-IronPort-AV: E=McAfee;i="5400,1158,6372"; a="2045077"
+X-IronPort-AV: E=Sophos;i="4.65,346,1304287200"; 
+   d="scan'208";a="2045077"
+Received: from ex2.zuv.uni-muenchen.de ([172.23.2.108])
+	by smtpout2.verwaltung.uni-muenchen.de with ESMTP;
+	10 Jun 2011 13:38:16 +0200
+Content-class: urn:content-classes:message
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Grub Wiki
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 209.85.161.169
+Content-Type: text/plain;
+	charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
+X-MimeOLE: Produced By Microsoft Exchange V6.5
+Subject: grub-mklayout - different input format?
+Date: Fri, 10 Jun 2011 13:38:15 +0200
+Message-ID: <239CEBDEE83EB949A48B6DB812AA19F6034EAE02@ex2.zuv.uni-muenchen.de>
+In-Reply-To: <mailman.112.1307548832.1450.help-grub@gnu.org>
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+Thread-Topic: grub-mklayout - different input format?
+Thread-Index: AcwmACUnZcXNHy2ITiC8BcIdB7irogAsxgZw
+From: "Treutwein Bernhard" <Bernhard.Treutwein@Verwaltung.Uni-Muenchen.DE>
+To: <help-grub@gnu.org>
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 141.84.149.7
+Cc: grub-devel@gnu.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -58,12 +52,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 07 Jun 2011 15:14:05 -0000
+X-List-Received-Date: Fri, 10 Jun 2011 11:38:24 -0000
 
-The link http://grub.enbug.org/ is dead.  I have a link to that page in 
-the GRUB Web page at http://www.gnu.org/software/grub/.
+I am using Grub-2 together with tinycorelinux
+(http://distro.ibiblio.org/tinycorelinux)=20
+on a system with a german keyboard.
 
-Is there an updated link or should I just remove the link?
+Since 1.99 there is support for international keyboard layouts in=20
+Grub with the following commands in grub.cfg:
 
-   -- Bruce
+	keymap grub-keymap
+	terminal_input at_keyboard
+
+here grub-keymap is a keymap generated by translating an X11=20
+keyboard definition file with ckbcomp into a format=20
+understood by grub-mklayout:
+
+	ckbcomp /usr/share/X11/xkb/symbols/ch | grub-mklayout -o /boot/ch.gkb
+
+Now, tinycore does neither have the X keyboard definition files nor the
+command ckbcomp. So I asked some time ago in the tinycore forum for help =
+
+and got the following reply (including my query):=20
+http://forum.tinycorelinux.net/index.php?topic=3D9730.msg52948#msg52948
+
+Now I am a confused and I don't have any idea how to manage it.
+
+Is the format understood by grub-mklayout the keymaps(5) format?
+
+The only documentation about grub-mklayout I was able to find=20
+(http://manpages.ubuntu.com/manpages/natty/man1/grub-mklayout.1.html)
+does not say anything about the required input format.
+
+
+--
+  Bernhard=20
 
