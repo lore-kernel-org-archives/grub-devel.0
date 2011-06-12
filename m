@@ -1,45 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1QV02k-0002JE-TS
-	for mharc-grub-devel@gnu.org; Fri, 10 Jun 2011 07:38:26 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:45439)
+	id 1QVaPT-0008G1-MN
+	for mharc-grub-devel@gnu.org; Sat, 11 Jun 2011 22:28:19 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:54196)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <Bernhard.Treutwein@Verwaltung.Uni-Muenchen.DE>)
-	id 1QV02g-0002IV-Vk
-	for grub-devel@gnu.org; Fri, 10 Jun 2011 07:38:24 -0400
+	(envelope-from <bruce.dubbs@gmail.com>) id 1QVaPQ-0008Fb-Sn
+	for grub-devel@gnu.org; Sat, 11 Jun 2011 22:28:17 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <Bernhard.Treutwein@Verwaltung.Uni-Muenchen.DE>)
-	id 1QV02f-0000m9-Tb
-	for grub-devel@gnu.org; Fri, 10 Jun 2011 07:38:22 -0400
-Received: from mailto2.verwaltung.uni-muenchen.de ([141.84.149.7]:21116)
+	(envelope-from <bruce.dubbs@gmail.com>) id 1QVaPP-0005vp-BC
+	for grub-devel@gnu.org; Sat, 11 Jun 2011 22:28:16 -0400
+Received: from mail-gx0-f169.google.com ([209.85.161.169]:51750)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <Bernhard.Treutwein@Verwaltung.Uni-Muenchen.DE>)
-	id 1QV02d-0000lQ-8D; Fri, 10 Jun 2011 07:38:19 -0400
-X-IronPort-AV: E=McAfee;i="5400,1158,6372"; a="2045077"
-X-IronPort-AV: E=Sophos;i="4.65,346,1304287200"; 
-   d="scan'208";a="2045077"
-Received: from ex2.zuv.uni-muenchen.de ([172.23.2.108])
-	by smtpout2.verwaltung.uni-muenchen.de with ESMTP;
-	10 Jun 2011 13:38:16 +0200
-Content-class: urn:content-classes:message
+	(envelope-from <bruce.dubbs@gmail.com>) id 1QVaPP-0005vj-3W
+	for grub-devel@gnu.org; Sat, 11 Jun 2011 22:28:15 -0400
+Received: by gxk23 with SMTP id 23so3429800gxk.0
+	for <grub-devel@gnu.org>; Sat, 11 Jun 2011 19:28:14 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:message-id:date:from:user-agent:mime-version:to
+	:subject:content-type:content-transfer-encoding;
+	bh=bd3VhWY1zDtszMChSHS/5Au/XfryrouAQGgTEjK7Rwk=;
+	b=v1f0DLoArBzVFc/1qu5pXzSguwX+Qcz9ugb/lH247gfJawVry3grJ31Q6P4AOmw0Se
+	ILBhrB3kABWG2EtoLvNl1dP3t3SASecdU4ykB1hwchHgo2cyDaXv2uSP/u8mUE+Um0a2
+	m6DuDzi7WzTj+3LSKI1HT83z2Ifx4C2WUhaU0=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject
+	:content-type:content-transfer-encoding;
+	b=hovWpomVxhDkCa1H9H+RXbhAu1YUpQwsRcO3QLajHPlyqgzM6JyxVGNMO8IaX83mbv
+	x0J2fgIjF1bE/OffR5m6IfL3PQWuxEONDmFLQ9Qv1dWgy2EVb4NA/JgJsdLY08eVoSM2
+	o77pREU+XWiEZmC23+Vc9atDYaRJbaY8Bt52M=
+Received: by 10.91.164.25 with SMTP id r25mr4757583ago.167.1307845694379;
+	Sat, 11 Jun 2011 19:28:14 -0700 (PDT)
+Received: from [192.168.0.75] (cpe-72-181-111-242.satx.res.rr.com
+	[72.181.111.242])
+	by mx.google.com with ESMTPS id j5sm4184045ani.5.2011.06.11.19.28.13
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Sat, 11 Jun 2011 19:28:13 -0700 (PDT)
+Message-ID: <4DF4243D.4050108@gmail.com>
+Date: Sat, 11 Jun 2011 21:28:13 -0500
+From: Bruce Dubbs <bruce.dubbs@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
+	rv:1.8.1.16) Gecko/20080722 SeaMonkey/1.1.11
 MIME-Version: 1.0
-Content-Type: text/plain;
-	charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
-X-MimeOLE: Produced By Microsoft Exchange V6.5
-Subject: grub-mklayout - different input format?
-Date: Fri, 10 Jun 2011 13:38:15 +0200
-Message-ID: <239CEBDEE83EB949A48B6DB812AA19F6034EAE02@ex2.zuv.uni-muenchen.de>
-In-Reply-To: <mailman.112.1307548832.1450.help-grub@gnu.org>
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-Thread-Topic: grub-mklayout - different input format?
-Thread-Index: AcwmACUnZcXNHy2ITiC8BcIdB7irogAsxgZw
-From: "Treutwein Bernhard" <Bernhard.Treutwein@Verwaltung.Uni-Muenchen.DE>
-To: <help-grub@gnu.org>
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 141.84.149.7
-Cc: grub-devel@gnu.org
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: grub 1.99 configuration
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+X-Received-From: 209.85.161.169
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -52,39 +58,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 10 Jun 2011 11:38:24 -0000
+X-List-Received-Date: Sun, 12 Jun 2011 02:28:18 -0000
 
-I am using Grub-2 together with tinycorelinux
-(http://distro.ibiblio.org/tinycorelinux)=20
-on a system with a german keyboard.
+I'm trying to manually run grub-mkconfig to establish grub-1.99 
+installation instructions for Linux From Scratch.
 
-Since 1.99 there is support for international keyboard layouts in=20
-Grub with the following commands in grub.cfg:
+I am getting:
 
-	keymap grub-keymap
-	terminal_input at_keyboard
+grub-mkconfig -o /boot/grub/grub.cfg
+   /usr/sbin/grub-probe: error: cannot stat `/dev/root'
 
-here grub-keymap is a keymap generated by translating an X11=20
-keyboard definition file with ckbcomp into a format=20
-understood by grub-mklayout:
+Doing some investigating grub-mkconfig is running:
+   /usr/sbin/grub-probe --target=device /
 
-	ckbcomp /usr/share/X11/xkb/symbols/ch | grub-mklayout -o /boot/ch.gkb
+Drilling down, grub-probe is doing:
+   device_name = grub_guess_root_device (path);
 
-Now, tinycore does neither have the X keyboard definition files nor the
-command ckbcomp. So I asked some time ago in the tinycore forum for help =
+Which in turn is doing:
+   grub_find_root_device_from_mountinfo( "/", NULL );
 
-and got the following reply (including my query):=20
-http://forum.tinycorelinux.net/index.php?topic=3D9730.msg52948#msg52948
+This is reading /proc/self/mountinfo.  The problem here is that this 
+file does not give the device, but specifies /dev/root:
 
-Now I am a confused and I don't have any idea how to manage it.
+13 1 8:15 / / rw,relatime - ext3 /dev/root 
+rw,errors=continue,barrier=0,data=writeback
 
-Is the format understood by grub-mklayout the keymaps(5) format?
+The kernel is 2.6.39.1, but 2.6.37 seems to give the same thing.
+grub-probe should be able to detect /dev/sda15, but fails on newer kernels.
 
-The only documentation about grub-mklayout I was able to find=20
-(http://manpages.ubuntu.com/manpages/natty/man1/grub-mklayout.1.html)
-does not say anything about the required input format.
+grub-probe for grub-1.98 works fine.  A grep there shows no use of
+/proc/self/mountinfo.
+
+Suggestions?
+
+   -- Bruce
 
 
---
-  Bernhard=20
+
 
