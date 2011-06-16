@@ -1,47 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1QXHAi-0004Rj-Kz
-	for mharc-grub-devel@gnu.org; Thu, 16 Jun 2011 14:20:04 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:33071)
+	id 1QXJjg-0008R2-79
+	for mharc-grub-devel@gnu.org; Thu, 16 Jun 2011 17:04:20 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:43786)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <sonu.itbhu@googlemail.com>) id 1QXHAe-0004PI-8L
-	for grub-devel@gnu.org; Thu, 16 Jun 2011 14:20:01 -0400
+	(envelope-from <prvs=01487e06a3=mjg59@cavan.codon.org.uk>)
+	id 1QXJjd-0008QR-Ho
+	for grub-devel@gnu.org; Thu, 16 Jun 2011 17:04:18 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <sonu.itbhu@googlemail.com>) id 1QXHAc-0007mb-KQ
-	for grub-devel@gnu.org; Thu, 16 Jun 2011 14:19:59 -0400
-Received: from mail-wy0-f169.google.com ([74.125.82.169]:47980)
+	(envelope-from <prvs=01487e06a3=mjg59@cavan.codon.org.uk>)
+	id 1QXJjb-0005UU-N1
+	for grub-devel@gnu.org; Thu, 16 Jun 2011 17:04:17 -0400
+Received: from cavan.codon.org.uk ([93.93.128.6]:42250)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <sonu.itbhu@googlemail.com>) id 1QXHAc-0007mO-9V
-	for grub-devel@gnu.org; Thu, 16 Jun 2011 14:19:58 -0400
-Received: by wyf19 with SMTP id 19so1527265wyf.0
-	for <grub-devel@gnu.org>; Thu, 16 Jun 2011 11:19:56 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=googlemail.com; s=gamma;
-	h=domainkey-signature:mime-version:sender:from:date
-	:x-google-sender-auth:message-id:subject:to:content-type;
-	bh=Q+hJOaslGXjnGm2kJIBiRuVMObmru4MBGqwShjL2Z9A=;
-	b=Tjb87z7PqDY0EEXVSnQs9XyJFsg+35txHQFuUCfgXO0C3elSCOIhRGPqu9HgyJ88Yl
-	g4kz5DvAycVbGanEVJSRVmLOz9yAnZndOl5M9VsMFo+5Wyfhr/KJyhigX5/UMJ1TmBqz
-	5vOPSvdBpKMLxABO46rAQcTgvqJOsb7MpFC6A=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=googlemail.com; s=gamma;
-	h=mime-version:sender:from:date:x-google-sender-auth:message-id
-	:subject:to:content-type;
-	b=rb9tFoo6I5ua2cb4x8XkVL7Cd6GPK7EGAzzevwEdJ1wKCaGeJxEwxB7+XZa12J99YY
-	LSKe/vvuzLfbgsT/AvV8+I/FUAW+KCPmKKJ+JGdP7IlGAdmQ8djdqRYfAlTCXj78uVxp
-	Z/nn7u50A55rF4kaoM0s0R4QEUzGX9wBuNI3Q=
-Received: by 10.216.233.211 with SMTP id p61mr1139118weq.107.1308248396314;
-	Thu, 16 Jun 2011 11:19:56 -0700 (PDT)
+	(envelope-from <prvs=01487e06a3=mjg59@cavan.codon.org.uk>)
+	id 1QXJjb-0005T5-AK
+	for grub-devel@gnu.org; Thu, 16 Jun 2011 17:04:15 -0400
+Received: from mjg59 by cavan.codon.org.uk with local (Exim 4.72)
+	(envelope-from <mjg59@cavan.codon.org.uk>) id 1QXJjR-0006oi-1S
+	for grub-devel@gnu.org; Thu, 16 Jun 2011 22:04:05 +0100
+Date: Thu, 16 Jun 2011 22:04:04 +0100
+From: Matthew Garrett <mjg59@srcf.ucam.org>
+To: grub-devel@gnu.org
+Subject: Issues with Linux loading code
+Message-ID: <20110616210404.GA26013@srcf.ucam.org>
 MIME-Version: 1.0
-Sender: sonu.itbhu@googlemail.com
-Received: by 10.216.158.138 with HTTP; Thu, 16 Jun 2011 11:19:33 -0700 (PDT)
-From: Harshit Jain <hjain.itbhu@gmail.com>
-Date: Thu, 16 Jun 2011 23:49:33 +0530
-X-Google-Sender-Auth: XQ781rMy8J8QPh1oj9qHnXzQ4SI
-Message-ID: <BANLkTi=g7Y4zj5sQPRUcNvotdYMszyExng@mail.gmail.com>
-Subject: Need help with hostdisk.c
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=000e0cd60530f0ba2704a5d8500b
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/1.5.20 (2009-06-14)
+X-SA-Exim-Connect-IP: <locally generated>
+X-SA-Exim-Mail-From: mjg59@cavan.codon.org.uk
+X-SA-Exim-Scanned: No (on cavan.codon.org.uk); SAEximRunCond expanded to false
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 74.125.82.169
+X-Received-From: 93.93.128.6
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -54,37 +44,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 16 Jun 2011 18:20:02 -0000
+X-List-Received-Date: Thu, 16 Jun 2011 21:04:18 -0000
 
---000e0cd60530f0ba2704a5d8500b
-Content-Type: text/plain; charset=ISO-8859-1
+I'm currently handling some issues related to the kernel ending up on 
+top of used EFI regions on some machines. These seem to be exacerbated 
+by some of grub's behaviour. It seems that the kernel will always be 
+loaded at GRUB_LINUX_BZIMAGE_ADDR, which is problematic in two cases - 
+one being that the kernel can be configured with a different start 
+address, and also that the firmware may have put code there that we wish 
+to preserve.
 
-Hi,
+At present it doesn't seem possible to indicate to the relocator that if 
+there isn't enough space for the decompressed kernel (ie, the init_size 
+parameter from the header) at the desired address, it should put the 
+kernel somewhere else making sure to adhere to the alignment constraints 
+the kernel provides. The load address and the alignment then need to be 
+written back into the kernel header.
 
-I am working on giving GRUB2 support on illumos. This will need changes in
-grub/grub-core/kern/emu/hostdisk.c. However, I am not able to determine what
-changes should be done in this file (eg, Different libraries have been
-included in this file depending on the kernel. What libraries I should
-include for solaris? ). I am not able to understand the purpose of functions
-properly. Kindly help me with hostdisk.c
-
+Or am I misinterpreting the behaviour of the relocation code?
 
 -- 
-Harshit Jain,
-India
-
---000e0cd60530f0ba2704a5d8500b
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-
-Hi,<br><br>I am working on giving GRUB2 support on illumos. This will need =
-changes in grub/grub-core/kern/emu/hostdisk.c. However, I am not able to de=
-termine what changes should be done in this file (eg, Different libraries h=
-ave been included in this file depending on the kernel. What libraries I sh=
-ould include for solaris? ). I am not able to understand the purpose of fun=
-ctions properly. Kindly help me with hostdisk.c <br>
-
-<br clear=3D"all"><br>-- <br>Harshit Jain,<br>India<br><br>
-
---000e0cd60530f0ba2704a5d8500b--
+Matthew Garrett | mjg59@srcf.ucam.org
 
