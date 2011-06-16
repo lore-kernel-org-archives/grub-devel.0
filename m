@@ -1,43 +1,47 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1QWqdJ-0003Rv-CF
-	for mharc-grub-devel@gnu.org; Wed, 15 Jun 2011 09:59:49 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:35044)
+	id 1QXHAi-0004Rj-Kz
+	for mharc-grub-devel@gnu.org; Thu, 16 Jun 2011 14:20:04 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:33071)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <yash2learn@gmail.com>) id 1QW49Q-0008Ku-0X
-	for grub-devel@gnu.org; Mon, 13 Jun 2011 06:13:48 -0400
+	(envelope-from <sonu.itbhu@googlemail.com>) id 1QXHAe-0004PI-8L
+	for grub-devel@gnu.org; Thu, 16 Jun 2011 14:20:01 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <yash2learn@gmail.com>) id 1QW49P-0007ZG-45
-	for grub-devel@gnu.org; Mon, 13 Jun 2011 06:13:43 -0400
-Received: from mail-yx0-f169.google.com ([209.85.213.169]:53388)
+	(envelope-from <sonu.itbhu@googlemail.com>) id 1QXHAc-0007mb-KQ
+	for grub-devel@gnu.org; Thu, 16 Jun 2011 14:19:59 -0400
+Received: from mail-wy0-f169.google.com ([74.125.82.169]:47980)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <yash2learn@gmail.com>) id 1QW49P-0007Z2-0P
-	for grub-devel@gnu.org; Mon, 13 Jun 2011 06:13:43 -0400
-Received: by yxp4 with SMTP id 4so205621yxp.0
-	for <grub-devel@gnu.org>; Mon, 13 Jun 2011 03:13:42 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:date:message-id:subject:from:to
-	:content-type; bh=nYkmYnkrtQX/QJpNxOw6y4h0iAyQxJMm010Xius3dPM=;
-	b=YphATaIbT+u9A6K6THhapjpmzVuTQcBIBf+DXN4aRMMGOMzsMpfzWQS8/ZMgSW7Ajh
-	RQwPw1Ya2w2E2Qh+oAN52SL/UoMl5IgwbOsowl+KyVnDKmyvkyNFYhtBMXpZ6XEB1ImU
-	Gj2jPklXjxmmSUeZYUAIgLI7biLZG3dQlAjLY=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:date:message-id:subject:from:to:content-type;
-	b=KeqKN6+s5b/llEVR/PrWKLJN/7oUBPCnMve5OvlStIA8ZQ6wJ1NMQf01tdP3skoOnp
-	9SNosR1L+vAwxOsX6WAX1LrXX+poKAgVIueDHmckis4eU9euYETIS578xM17FbJQZvcm
-	fWtKZN+p2NwQv/HR4IeGXPkWOksPMnW/6K0FY=
+	(envelope-from <sonu.itbhu@googlemail.com>) id 1QXHAc-0007mO-9V
+	for grub-devel@gnu.org; Thu, 16 Jun 2011 14:19:58 -0400
+Received: by wyf19 with SMTP id 19so1527265wyf.0
+	for <grub-devel@gnu.org>; Thu, 16 Jun 2011 11:19:56 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=googlemail.com; s=gamma;
+	h=domainkey-signature:mime-version:sender:from:date
+	:x-google-sender-auth:message-id:subject:to:content-type;
+	bh=Q+hJOaslGXjnGm2kJIBiRuVMObmru4MBGqwShjL2Z9A=;
+	b=Tjb87z7PqDY0EEXVSnQs9XyJFsg+35txHQFuUCfgXO0C3elSCOIhRGPqu9HgyJ88Yl
+	g4kz5DvAycVbGanEVJSRVmLOz9yAnZndOl5M9VsMFo+5Wyfhr/KJyhigX5/UMJ1TmBqz
+	5vOPSvdBpKMLxABO46rAQcTgvqJOsb7MpFC6A=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=googlemail.com; s=gamma;
+	h=mime-version:sender:from:date:x-google-sender-auth:message-id
+	:subject:to:content-type;
+	b=rb9tFoo6I5ua2cb4x8XkVL7Cd6GPK7EGAzzevwEdJ1wKCaGeJxEwxB7+XZa12J99YY
+	LSKe/vvuzLfbgsT/AvV8+I/FUAW+KCPmKKJ+JGdP7IlGAdmQ8djdqRYfAlTCXj78uVxp
+	Z/nn7u50A55rF4kaoM0s0R4QEUzGX9wBuNI3Q=
+Received: by 10.216.233.211 with SMTP id p61mr1139118weq.107.1308248396314;
+	Thu, 16 Jun 2011 11:19:56 -0700 (PDT)
 MIME-Version: 1.0
-Received: by 10.100.50.19 with SMTP id x19mr4918342anx.44.1307960021939; Mon,
-	13 Jun 2011 03:13:41 -0700 (PDT)
-Received: by 10.100.128.18 with HTTP; Mon, 13 Jun 2011 03:13:41 -0700 (PDT)
-Date: Mon, 13 Jun 2011 15:43:41 +0530
-Message-ID: <BANLkTinvh=Q5jW2n2TtXHBry_yiXbVOnrA@mail.gmail.com>
-Subject: GRUB Source code Info
-From: Yash Jain <yash2learn@gmail.com>
-To: grub-devel@gnu.org
-Content-Type: text/plain; charset=ISO-8859-1
+Sender: sonu.itbhu@googlemail.com
+Received: by 10.216.158.138 with HTTP; Thu, 16 Jun 2011 11:19:33 -0700 (PDT)
+From: Harshit Jain <hjain.itbhu@gmail.com>
+Date: Thu, 16 Jun 2011 23:49:33 +0530
+X-Google-Sender-Auth: XQ781rMy8J8QPh1oj9qHnXzQ4SI
+Message-ID: <BANLkTi=g7Y4zj5sQPRUcNvotdYMszyExng@mail.gmail.com>
+Subject: Need help with hostdisk.c
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary=000e0cd60530f0ba2704a5d8500b
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 209.85.213.169
-X-Mailman-Approved-At: Wed, 15 Jun 2011 09:59:44 -0400
+X-Received-From: 74.125.82.169
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -50,18 +54,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 13 Jun 2011 10:13:48 -0000
+X-List-Received-Date: Thu, 16 Jun 2011 18:20:02 -0000
 
-Hello all,
-I am new to grub bootloaders.
-Very first time i am working on a x86 based embedded system.
-I want to activate seven segment display during the GRUB to display
-some boot info.
-Please let me know how can i add and configure a new driver in GRUB.
+--000e0cd60530f0ba2704a5d8500b
+Content-Type: text/plain; charset=ISO-8859-1
 
-Also any hints on source code walk through for GRUB will be helpful, i
-am interested to learn GRUB in details.
+Hi,
 
-Thanks and Regards,
-Yeshpal Jain.
+I am working on giving GRUB2 support on illumos. This will need changes in
+grub/grub-core/kern/emu/hostdisk.c. However, I am not able to determine what
+changes should be done in this file (eg, Different libraries have been
+included in this file depending on the kernel. What libraries I should
+include for solaris? ). I am not able to understand the purpose of functions
+properly. Kindly help me with hostdisk.c
+
+
+-- 
+Harshit Jain,
+India
+
+--000e0cd60530f0ba2704a5d8500b
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+
+Hi,<br><br>I am working on giving GRUB2 support on illumos. This will need =
+changes in grub/grub-core/kern/emu/hostdisk.c. However, I am not able to de=
+termine what changes should be done in this file (eg, Different libraries h=
+ave been included in this file depending on the kernel. What libraries I sh=
+ould include for solaris? ). I am not able to understand the purpose of fun=
+ctions properly. Kindly help me with hostdisk.c <br>
+
+<br clear=3D"all"><br>-- <br>Harshit Jain,<br>India<br><br>
+
+--000e0cd60530f0ba2704a5d8500b--
 
