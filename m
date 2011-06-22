@@ -1,35 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1QZNuS-0002JN-Ih
-	for mharc-grub-devel@gnu.org; Wed, 22 Jun 2011 09:56:00 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:42572)
+	id 1QZRjR-0007W6-JG
+	for mharc-grub-devel@gnu.org; Wed, 22 Jun 2011 14:00:53 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:45930)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <schauba@g.clemson.edu>) id 1QZNuP-0002IW-HJ
-	for grub-devel@gnu.org; Wed, 22 Jun 2011 09:55:58 -0400
+	(envelope-from <martin@rosenau-ka.de>) id 1QZRjK-0007UW-PK
+	for grub-devel@gnu.org; Wed, 22 Jun 2011 14:00:51 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <schauba@g.clemson.edu>) id 1QZNuN-0001lQ-PD
-	for grub-devel@gnu.org; Wed, 22 Jun 2011 09:55:57 -0400
-Received: from mail-iy0-f169.google.com ([209.85.210.169]:43200)
+	(envelope-from <martin@rosenau-ka.de>) id 1QZRjI-0006Bz-QP
+	for grub-devel@gnu.org; Wed, 22 Jun 2011 14:00:46 -0400
+Received: from moutng.kundenserver.de ([212.227.126.171]:53852)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <schauba@g.clemson.edu>) id 1QZNuN-0001lD-F4
-	for grub-devel@gnu.org; Wed, 22 Jun 2011 09:55:55 -0400
-Received: by iyl8 with SMTP id 8so927750iyl.0
-	for <grub-devel@gnu.org>; Wed, 22 Jun 2011 06:55:54 -0700 (PDT)
+	(envelope-from <martin@rosenau-ka.de>) id 1QZRjI-0006Bi-2G
+	for grub-devel@gnu.org; Wed, 22 Jun 2011 14:00:44 -0400
+Received: from [127.0.0.1]
+	(HSI-KBW-109-193-223-169.hsi7.kabel-badenwuerttemberg.de
+	[109.193.223.169])
+	by mrelayeu.kundenserver.de (node=mrbap2) with ESMTP (Nemesis)
+	id 0M3uUc-1RPttD0XDO-00qoAg; Wed, 22 Jun 2011 20:00:33 +0200
+Message-ID: <4E022DBD.8090004@rosenau-ka.de>
+Date: Wed, 22 Jun 2011 20:00:29 +0200
+From: Martin Rosenau <martin@rosenau-ka.de>
+User-Agent: Mozilla/5.0 (Windows; U; Windows NT 6.1; de;
+	rv:1.9.2.17) Gecko/20110414 Thunderbird/3.1.10
 MIME-Version: 1.0
-Received: by 10.42.152.72 with SMTP id h8mr761372icw.507.1308750953262; Wed,
-	22 Jun 2011 06:55:53 -0700 (PDT)
-Sender: schauba@g.clemson.edu
-Received: by 10.231.36.75 with HTTP; Wed, 22 Jun 2011 06:55:53 -0700 (PDT)
-In-Reply-To: <BANLkTi=Pz2DNDYPze_Zgjwz3bqNNzGi=_g@mail.gmail.com>
-References: <BANLkTi=Pz2DNDYPze_Zgjwz3bqNNzGi=_g@mail.gmail.com>
-Date: Wed, 22 Jun 2011 09:55:53 -0400
-X-Google-Sender-Auth: 4LNTX_OCPyWKmSlaXYUDwUtAYOQ
-Message-ID: <BANLkTinObT2f57TSWxZbgocsHA017zEq4w@mail.gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>, 
+ schauba@clemson.edu
 Subject: Re: Mounting a virtual hard-disk and booting from it
-From: Swapnesh Chaubal <schauba@clemson.edu>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=90e6ba6e87e6ab2ff304a64d53d2
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 209.85.210.169
+References: <BANLkTi=Pz2DNDYPze_Zgjwz3bqNNzGi=_g@mail.gmail.com>
+	<BANLkTinObT2f57TSWxZbgocsHA017zEq4w@mail.gmail.com>
+In-Reply-To: <BANLkTinObT2f57TSWxZbgocsHA017zEq4w@mail.gmail.com>
+Content-Type: multipart/alternative;
+	boundary="------------090006000501090809010707"
+X-Provags-ID: V02:K0:v0RASDJSNbUlkQNPl2Vf5FQtjTwRmsWNi2Uu1KdFFh2
+	qqxl5wkofIPnQyx6Gm8iET+/bvK5EgU62ZOS0YD7Dmygq5kJuU
+	bW357KF/Ph8VDrMVwOOmq6EGL4sKRgHbnFFmjKHuBNX67h3M8S
+	yhvWDbdlN+JBHfvWhEzMHe6Dtx/InJRfWtTRdGA0QFBvwqMibw
+	OAz0C4deXbD8j+fXyxu5A==
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 212.227.126.171
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -42,53 +51,100 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 22 Jun 2011 13:55:59 -0000
+X-List-Received-Date: Wed, 22 Jun 2011 18:00:51 -0000
 
---90e6ba6e87e6ab2ff304a64d53d2
+This is a multi-part message in MIME format.
+--------------090006000501090809010707
 Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 
-Hey All,
+Hello
 
-For some reason I'm not getting mails in grub-devel@gnu.org. Could someone
-kindly forward the replies to this id too?
+I do not think you can run Python scripts from GRUB. A Python
+interpreter is a very large program requiring a complete operating
+system. It would be very complex to run such scripts from GRUB...
 
-Thanks,
-Swapnesh
+Martin
 
-On Tue, Jun 21, 2011 at 3:02 PM, Swapnesh Chaubal <schauba@clemson.edu>wrote:
-
-> Hey folks,
+> On Tue, Jun 21, 2011 at 3:02 PM, Swapnesh Chaubal <schauba@clemson.edu
+> <mailto:schauba@clemson.edu>> wrote:
 >
-> I use a script from VMWare to read a virtual hard-disk and then mount it to
-> a drive in Linux. How can I boot from this mounted drive using grub (I need
-> to mount the drive before booting to any OS). I could have all the mounting
-> stuff written in a python/bash script. However, is there a way to run that
-> script from GRUB or a GRUB module?
+>     Hey folks,
 >
-> Thanks,
-> Swapnesh
+>     I use a script from VMWare to read a virtual hard-disk and then
+>     mount it to a drive in Linux. How can I boot from this mounted
+>     drive using grub (I need to mount the drive before booting to any
+>     OS). I could have all the mounting stuff written in a python/bash
+>     script. However, is there a way to run that script from GRUB or a
+>     GRUB module?
 >
+>     Thanks,
+>     Swapnesh
+>
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
---90e6ba6e87e6ab2ff304a64d53d2
+
+--------------090006000501090809010707
 Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 7bit
 
-Hey All,<br><br>For some reason I&#39;m not getting mails in <a href=3D"mai=
-lto:grub-devel@gnu.org">grub-devel@gnu.org</a>. Could someone kindly forwar=
-d the replies to this id too?<br><br>Thanks,<br>Swapnesh<br><br><div class=
-=3D"gmail_quote">
-On Tue, Jun 21, 2011 at 3:02 PM, Swapnesh Chaubal <span dir=3D"ltr">&lt;<a =
-href=3D"mailto:schauba@clemson.edu">schauba@clemson.edu</a>&gt;</span> wrot=
-e:<br><blockquote class=3D"gmail_quote" style=3D"margin: 0pt 0pt 0pt 0.8ex;=
- border-left: 1px solid rgb(204, 204, 204); padding-left: 1ex;">
-Hey folks,<br><br>I use a script from VMWare to read a virtual hard-disk an=
-d then mount it to a drive in Linux. How can I boot from this mounted drive=
- using grub (I need to mount the drive before booting to any OS). I could h=
-ave all the mounting stuff written in a python/bash script. However, is the=
-re a way to run that script from GRUB or a GRUB module?<br>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+  <head>
+    <meta content="text/html; charset=ISO-8859-1"
+      http-equiv="Content-Type">
+    <title></title>
+  </head>
+  <body text="#000000" bgcolor="#ffffff">
+    Hello<br>
+    <br>
+    I do not think you can run Python scripts from GRUB. A Python
+    interpreter is a very large program requiring a complete operating
+    system. It would be very complex to run such scripts from GRUB...<br>
+    <br>
+    Martin<br>
+    <br>
+    <blockquote
+      cite="mid:BANLkTinObT2f57TSWxZbgocsHA017zEq4w@mail.gmail.com"
+      type="cite">
+      <div class="gmail_quote">
+        On Tue, Jun 21, 2011 at 3:02 PM, Swapnesh Chaubal <span
+          dir="ltr">&lt;<a moz-do-not-send="true"
+            href="mailto:schauba@clemson.edu">schauba@clemson.edu</a>&gt;</span>
+        wrote:<br>
+        <blockquote class="gmail_quote" style="margin: 0pt 0pt 0pt
+          0.8ex; border-left: 1px solid rgb(204, 204, 204);
+          padding-left: 1ex;">
+          Hey folks,<br>
+          <br>
+          I use a script from VMWare to read a virtual hard-disk and
+          then mount it to a drive in Linux. How can I boot from this
+          mounted drive using grub (I need to mount the drive before
+          booting to any OS). I could have all the mounting stuff
+          written in a python/bash script. However, is there a way to
+          run that script from GRUB or a GRUB module?<br>
+          <br>
+          Thanks,<br>
+          <font color="#888888">Swapnesh <br>
+          </font></blockquote>
+      </div>
+      <br>
+      <pre wrap="">
+<fieldset class="mimeAttachmentHeader"></fieldset>
+_______________________________________________
+Grub-devel mailing list
+<a class="moz-txt-link-abbreviated" href="mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a>
+<a class="moz-txt-link-freetext" href="https://lists.gnu.org/mailman/listinfo/grub-devel">https://lists.gnu.org/mailman/listinfo/grub-devel</a>
+</pre>
+    </blockquote>
+    <br>
+  </body>
+</html>
 
-<br>Thanks,<br><font color=3D"#888888">Swapnesh <br>
-</font></blockquote></div><br>
-
---90e6ba6e87e6ab2ff304a64d53d2--
+--------------090006000501090809010707--
 
