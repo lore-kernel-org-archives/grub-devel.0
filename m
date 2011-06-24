@@ -1,53 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1QZuJI-0006E1-1I
-	for mharc-grub-devel@gnu.org; Thu, 23 Jun 2011 20:31:48 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:45804)
+	id 1QZvLF-0002k2-Kk
+	for mharc-grub-devel@gnu.org; Thu, 23 Jun 2011 21:37:53 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:51306)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1QZuJE-0006Dt-PZ
-	for grub-devel@gnu.org; Thu, 23 Jun 2011 20:31:45 -0400
+	(envelope-from <phcoder@gmail.com>) id 1QZvLB-0002jp-KZ
+	for grub-devel@gnu.org; Thu, 23 Jun 2011 21:37:50 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1QZuJD-0006Wv-Mm
-	for grub-devel@gnu.org; Thu, 23 Jun 2011 20:31:44 -0400
-Received: from mail-ww0-f49.google.com ([74.125.82.49]:49139)
+	(envelope-from <phcoder@gmail.com>) id 1QZvLA-0006rZ-Hl
+	for grub-devel@gnu.org; Thu, 23 Jun 2011 21:37:49 -0400
+Received: from mail-ww0-f49.google.com ([74.125.82.49]:56164)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1QZuJD-0006Wp-HI
-	for grub-devel@gnu.org; Thu, 23 Jun 2011 20:31:43 -0400
-Received: by wwf22 with SMTP id 22so1962482wwf.30
-	for <grub-devel@gnu.org>; Thu, 23 Jun 2011 17:31:42 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1QZvLA-0006rR-Ak
+	for grub-devel@gnu.org; Thu, 23 Jun 2011 21:37:48 -0400
+Received: by wwf22 with SMTP id 22so1985202wwf.30
+	for <grub-devel@gnu.org>; Thu, 23 Jun 2011 18:37:47 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:message-id:date:from:user-agent:mime-version:to
 	:subject:references:in-reply-to:x-enigmail-version:content-type;
-	bh=LwvF0TqSRj1kaR7FS05C/wyiIqimIYrJr0hZ501l2NA=;
-	b=bQlxDyJQ2MV9UIius/ljStNdULidSv0uiyCs1NHOqX3wa1UjWtaOM4zSpacKkc88Go
-	/1a+ZYRIO/zlnxPR7LHBKqwdM96vxvnnPf9uTCDPSN1Gq2DnX2ilfdgs7uSvXUrSDSZ8
-	9LnTZJdEYiExtsyanaX59lNzn33MA8Ru54atM=
+	bh=x45m8DcBKQIUh8Dlcc/zPexQ5EJwpTcQXvwkC6JIJno=;
+	b=ETH++rxjZLUB1t8m6NTzVpXdqh30yS3L8G8ORiDTPvLJIJE9rgP+u6ReTM9B3Yrf0b
+	ORMDzAiJSARqT5SsJELTfr/5YLFZujpDC6TkMJn8QwQZigVKIlunv1OdDuhXypja8i+Y
+	Tr2mjvvgfSfwFxCLbaQy+FXrMJ7JDz6FrMJIY=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:x-enigmail-version:content-type;
-	b=TizQfZSWqV8QszsMfNbKpgadWt0TAx1j7bvpSVwX4aW+URv87/I/NQbmJL/tNep3gD
-	3+/e8ODelUUHOCVvuAYq6n/relZtEub+xrqOazIOzUqYJw+lrfRcqBYSybM8gtq1qGgN
-	0XTYzywRHxo0BLVu5CgjoYNyCWV715CvyV6fk=
-Received: by 10.216.239.67 with SMTP id b45mr57892wer.44.1308875501220;
-	Thu, 23 Jun 2011 17:31:41 -0700 (PDT)
+	b=rJohJ5EOKj2jsq0wCIrCiMB9GB4oV+W/7n0QM7CewjfVRdF4WKACMtTXW7B/evIu9b
+	0Ryz3/RMWiHFRyPoT72iqHh3O1HokGGBi2AoWYUOWmjIgcqCuzsQaNQWHv9VQRVSimvG
+	LaTFccS1XSqgJ03mAxnJgMR843us8N3UMLPzs=
+Received: by 10.216.122.10 with SMTP id s10mr98133weh.34.1308879467310;
+	Thu, 23 Jun 2011 18:37:47 -0700 (PDT)
 Received: from debian.x201.phnet (32-1.203-62.cust.bluewin.ch [62.203.1.32])
-	by mx.google.com with ESMTPS id z66sm1126234weq.24.2011.06.23.17.31.38
+	by mx.google.com with ESMTPS id w10sm1138965weq.27.2011.06.23.18.37.43
 	(version=TLSv1/SSLv3 cipher=OTHER);
-	Thu, 23 Jun 2011 17:31:39 -0700 (PDT)
-Message-ID: <4E03DAE9.70303@gmail.com>
-Date: Fri, 24 Jun 2011 02:31:37 +0200
+	Thu, 23 Jun 2011 18:37:44 -0700 (PDT)
+Message-ID: <4E03EA66.8000500@gmail.com>
+Date: Fri, 24 Jun 2011 03:37:42 +0200
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
 	rv:1.9.2.17) Gecko/20110606 Iceowl/1.0b2 Icedove/3.1.10
 MIME-Version: 1.0
 To: grub-devel@gnu.org
-Subject: Re: grub 1.99 configuration
-References: <4DF4243D.4050108@gmail.com>
-In-Reply-To: <4DF4243D.4050108@gmail.com>
+Subject: Re: [PATCH] Indicate current video mode in videoinfo
+References: <20110114203520.GA15515@riva.ucam.org>
+In-Reply-To: <20110114203520.GA15515@riva.ucam.org>
 X-Enigmail-Version: 1.1.2
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="------------enigDBE2F52A1266A7BB35E09842"
+	boundary="------------enig7F778C4D2F7B4532568DB58A"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
 X-Received-From: 74.125.82.49
 X-BeenThere: grub-devel@gnu.org
@@ -62,57 +62,90 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 24 Jun 2011 00:31:46 -0000
+X-List-Received-Date: Fri, 24 Jun 2011 01:37:51 -0000
 
 This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigDBE2F52A1266A7BB35E09842
+--------------enig7F778C4D2F7B4532568DB58A
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On 12.06.2011 04:28, Bruce Dubbs wrote:
-> I'm trying to manually run grub-mkconfig to establish grub-1.99
-> installation instructions for Linux From Scratch.
+Go ahead
+On 14.01.2011 21:35, Colin Watson wrote:
+> This would make debugging video problems a bit easier.
 >
-> I am getting:
+> 2011-01-14  Colin Watson  <cjwatson@ubuntu.com>
 >
-> grub-mkconfig -o /boot/grub/grub.cfg
->   /usr/sbin/grub-probe: error: cannot stat `/dev/root'
+> 	* grub-core/commands/videoinfo.c (hook): Indicate current video
+> 	mode with `*'.
+> 	(grub_cmd_videoinfo): Fetch current video mode.
 >
-> Doing some investigating grub-mkconfig is running:
->   /usr/sbin/grub-probe --target=3Ddevice /
+> =3D=3D=3D modified file 'grub-core/commands/videoinfo.c'
+> --- grub-core/commands/videoinfo.c	2010-09-15 12:37:28 +0000
+> +++ grub-core/commands/videoinfo.c	2011-01-14 20:34:26 +0000
+> @@ -26,6 +26,7 @@
+>  #include <grub/i18n.h>
+> =20
+>  static unsigned height, width, depth;=20
+> +static struct grub_video_mode_info *current_mode;
+> =20
+>  static int
+>  hook (const struct grub_video_mode_info *info)
+> @@ -39,7 +40,13 @@ hook (const struct grub_video_mode_info
+>    if (info->mode_number =3D=3D GRUB_VIDEO_MODE_NUMBER_INVALID)
+>      grub_printf ("        ");
+>    else
+> -    grub_printf ("  0x%03x ", info->mode_number);
+> +    {
+> +      if (current_mode && info->mode_number =3D=3D current_mode->mode_=
+number)
+> +	grub_printf ("*");
+> +      else
+> +	grub_printf (" ");
+> +      grub_printf (" 0x%03x ", info->mode_number);
+> +    }
+>    grub_printf ("%4d x %4d x %2d  ", info->width, info->height, info->b=
+pp);
+> =20
+>    if (info->mode_type & GRUB_VIDEO_MODE_TYPE_PURE_TEXT)
+> @@ -120,6 +127,8 @@ grub_cmd_videoinfo (grub_command_t cmd _
+> =20
+>    FOR_VIDEO_ADAPTERS (adapter)
+>    {
+> +    struct grub_video_mode_info info;
+> +
+>      grub_printf ("Adapter '%s':\n", adapter->name);
+> =20
+>      if (!adapter->iterate)
+> @@ -128,7 +137,17 @@ grub_cmd_videoinfo (grub_command_t cmd _
+>  	continue;
+>        }
+> =20
+> -    if (adapter->id !=3D id)
+> +    current_mode =3D NULL;
+> +
+> +    if (adapter->id =3D=3D id)
+> +      {
+> +	if (grub_video_get_info (&info) =3D=3D GRUB_ERR_NONE)
+> +	  current_mode =3D &info;
+> +	else
+> +	  /* Don't worry about errors.  */
+> +	  grub_errno =3D GRUB_ERR_NONE;
+> +      }
+> +    else
+>        {
+>  	if (adapter->init ())
+>  	  {
+> @@ -143,6 +162,8 @@ grub_cmd_videoinfo (grub_command_t cmd _
+> =20
+>      adapter->iterate (hook);
+> =20
+> +    current_mode =3D NULL;
+> +
+>      if (adapter->id !=3D id)
+>        {
+>  	if (adapter->fini ())
 >
-> Drilling down, grub-probe is doing:
->   device_name =3D grub_guess_root_device (path);
->
-> Which in turn is doing:
->   grub_find_root_device_from_mountinfo( "/", NULL );
->
-> This is reading /proc/self/mountinfo.  The problem here is that this
-> file does not give the device, but specifies /dev/root:
->
-> 13 1 8:15 / / rw,relatime - ext3 /dev/root
-> rw,errors=3Dcontinue,barrier=3D0,data=3Dwriteback
->
-> The kernel is 2.6.39.1, but 2.6.37 seems to give the same thing.
-> grub-probe should be able to detect /dev/sda15, but fails on newer
-> kernels.
->
-> grub-probe for grub-1.98 works fine.  A grep there shows no use of
-> /proc/self/mountinfo.
->
-> Suggestions?
->
-update either udev or grub. normally /dev/root should be a symlink.
-Newer grub-probe can cope with some other arrangements as well
->   -- Bruce
->
->
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+> Thanks,
 >
 
 
@@ -122,7 +155,7 @@ Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
 
---------------enigDBE2F52A1266A7BB35E09842
+--------------enig7F778C4D2F7B4532568DB58A
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -131,10 +164,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.11 (GNU/Linux)
 Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-iF4EAREKAAYFAk4D2ukACgkQNak7dOguQgk/CQD/bUa/AVTXNaQbYQf7YObVkl6x
-9RtMHiqKEGSk/GBuBwoBAJG7o/Hnto8uSCWqsBrylxoRhzMa4/CjQkK7Enbx4Fir
-=wZh2
+iF4EAREKAAYFAk4D6mYACgkQNak7dOguQgkNVgD7B8+LrdXSIBiZZfdGhiPuq/Ls
+VmyNgtD/cMc+8LOwvaYA/0UH8T0MsDDS30DV0cP+OIXIVpzeUXhFkQHWjacMu6eD
+=Rf8q
 -----END PGP SIGNATURE-----
 
---------------enigDBE2F52A1266A7BB35E09842--
+--------------enig7F778C4D2F7B4532568DB58A--
 
