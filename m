@@ -1,56 +1,47 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1QZwDR-0007I8-Ih
-	for mharc-grub-devel@gnu.org; Thu, 23 Jun 2011 22:33:53 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:48568)
+	id 1QZwaR-0002lP-Ef
+	for mharc-grub-devel@gnu.org; Thu, 23 Jun 2011 22:57:39 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:56176)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1QZwDN-0007Hb-Sg
-	for grub-devel@gnu.org; Thu, 23 Jun 2011 22:33:51 -0400
+	(envelope-from <neverforget_2002@163.com>) id 1QZwaN-0002kZ-QG
+	for grub-devel@gnu.org; Thu, 23 Jun 2011 22:57:37 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1QZwDL-0005WP-SA
-	for grub-devel@gnu.org; Thu, 23 Jun 2011 22:33:49 -0400
-Received: from mail-ww0-f49.google.com ([74.125.82.49]:60373)
+	(envelope-from <neverforget_2002@163.com>) id 1QZwaL-0000Le-PA
+	for grub-devel@gnu.org; Thu, 23 Jun 2011 22:57:35 -0400
+Received: from m50-135.163.com ([123.125.50.135]:42654)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1QZwDL-0005WJ-Eu
-	for grub-devel@gnu.org; Thu, 23 Jun 2011 22:33:47 -0400
-Received: by wwf22 with SMTP id 22so2004119wwf.30
-	for <grub-devel@gnu.org>; Thu, 23 Jun 2011 19:33:46 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:message-id:date:from:user-agent:mime-version:to
-	:subject:references:in-reply-to:x-enigmail-version:content-type;
-	bh=jnEUdaRpr3kbbcGxAL0yMTi06wsW+lljySE/G5XcB5E=;
-	b=oKfmfqZjqz5EXPqQsuNPRkXPgedrV2x9loCWU9X0y/+LVGgvYAIF9hgFYk+9gVqpNk
-	xE1usrqI1h2arLeX2ysp3aw4JqyI7tPtUw9yl99oY0oHHbhcg3vnkLTh2p1LwAO+y5pt
-	vbOmzghbpfGommy+6YI+OvwfYn1IdkMxfadFU=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=ibmvxvWeNYMKg0JBldYPqblWjz2jW/pp4bJiBVEm1+lQ94ai3tCalZpbjkotxL7uF/
-	jrREtZ5KLdnrySHKnRY5AakujmrYjhi9YLIXm8o2r2PuOegmDjlicYGIuaUA0MYQCgsY
-	NMMsuiSPwBX6uBJiiO1AD0ZZ4yqX8jwLZE/6o=
-Received: by 10.227.207.196 with SMTP id fz4mr2595055wbb.42.1308882826322;
-	Thu, 23 Jun 2011 19:33:46 -0700 (PDT)
-Received: from debian.x201.phnet (32-1.203-62.cust.bluewin.ch [62.203.1.32])
-	by mx.google.com with ESMTPS id fe4sm855208wbb.28.2011.06.23.19.33.44
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Thu, 23 Jun 2011 19:33:45 -0700 (PDT)
-Message-ID: <4E03F787.6000208@gmail.com>
-Date: Fri, 24 Jun 2011 04:33:43 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.2.17) Gecko/20110606 Iceowl/1.0b2 Icedove/3.1.10
+	(envelope-from <neverforget_2002@163.com>) id 1QZwaJ-0000K1-PY
+	for grub-devel@gnu.org; Thu, 23 Jun 2011 22:57:33 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Received:Message-ID:Date:From:User-Agent:
+	MIME-Version:To:Subject:References:In-Reply-To:Content-Type;
+	bh=85aGtQ7FdWrHSSE2EdIh+7QXTh3CwUGdyrGk5K57lTc=; b=hwPsE+kEu7Ryi
+	iZdZJIfiAvce1yIwY6jbrOrf8UQ+6wjCFYvTfg+2r0l57FO85dQDfr0IXOja/5/2
+	4/mYmjQ5hDkhv6Cr2bYvGEAtUg0uxp4Nd/gE7BcsznM3Oml8iZpltUmeBbkIIGcR
+	sKNoq2+n9OdftKr1LZhcY9m+idYp7c=
+Received: from [10.2.8.35] (unknown [152.104.150.33])
+	by smtp5 (Coremail) with SMTP id D9GowKCLDAcG_QNOMCQKAA--.239S2;
+	Fri, 24 Jun 2011 10:57:11 +0800 (CST)
+Message-ID: <4E03FD0C.2060400@163.com>
+Date: Fri, 24 Jun 2011 10:57:16 +0800
+From: Cui Lei <neverforget_2002@163.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
+	rv:1.9.2.17) Gecko/20110516 Thunderbird/3.1.10
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Subject: Re: grub 1.99 configuration
-References: <4DF4243D.4050108@gmail.com> <4E03DAE9.70303@gmail.com>
-	<4E03F3EC.7010102@gmail.com>
-In-Reply-To: <4E03F3EC.7010102@gmail.com>
-X-Enigmail-Version: 1.1.2
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enigD8181ECE3C1D2272062BCD5E"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 74.125.82.49
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: Grub2 can not detect usb disk
+References: <4E030EF9.4060907@163.com> <4E034071.9040205@gmail.com>
+In-Reply-To: <4E034071.9040205@gmail.com>
+Content-Type: multipart/alternative;
+	boundary="------------040802070400070307090109"
+X-CM-TRANSID: D9GowKCLDAcG_QNOMCQKAA--.239S2
+X-Coremail-Antispam: 1Uf129KBjvdXoW7GFWftF4fKw13WF1UKw45Jrb_yoWDZFX_XF
+	ykAF95Gw45Jw4qyw47tF48GrZxX3W5Kr17JFy3JwnrX34xWF17trsrGryrtw15GFWDKry5
+	Xr1xJr18uw45CjkaLaAFLSUrUUUUUb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IUnloGJUUUUU==
+X-CM-SenderInfo: pqhyv25iruwvdwbsiiqs6rljoofrz/xtbBDgtoNkX0ZM4yvgAAsM
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-Received-From: 123.125.50.135
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,70 +54,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 24 Jun 2011 02:33:51 -0000
+X-List-Received-Date: Fri, 24 Jun 2011 02:57:37 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigD8181ECE3C1D2272062BCD5E
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+This is a multi-part message in MIME format.
+--------------040802070400070307090109
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On 24.06.2011 04:18, Bruce Dubbs wrote:
-> Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
->> On 12.06.2011 04:28, Bruce Dubbs wrote:
->>> I'm trying to manually run grub-mkconfig to establish grub-1.99
->>> installation instructions for Linux From Scratch.
->>>
->>> I am getting:
->>>
->>> grub-mkconfig -o /boot/grub/grub.cfg
->>>   /usr/sbin/grub-probe: error: cannot stat `/dev/root'
->>>
->>> Doing some investigating grub-mkconfig is running:
->>>   /usr/sbin/grub-probe --target=3Ddevice /
->>>
->>> Drilling down, grub-probe is doing:
->>>   device_name =3D grub_guess_root_device (path);
->>>
->>> Which in turn is doing:
->>>   grub_find_root_device_from_mountinfo( "/", NULL );
->>>
->>> This is reading /proc/self/mountinfo.  The problem here is that this
->>> file does not give the device, but specifies /dev/root:
->>>
->>> 13 1 8:15 / / rw,relatime - ext3 /dev/root
->>> rw,errors=3Dcontinue,barrier=3D0,data=3Dwriteback
->>>
->>> The kernel is 2.6.39.1, but 2.6.37 seems to give the same thing.
->>> grub-probe should be able to detect /dev/sda15, but fails on newer
->>> kernels.
->>>
->>> grub-probe for grub-1.98 works fine.  A grep there shows no use of
->>> /proc/self/mountinfo.
->>>
->>> Suggestions?
->>>
->> update either udev or grub. normally /dev/root should be a symlink.
->> Newer grub-probe can cope with some other arrangements as well
+Thank you for you help, I searched them in my grub1.98 folder, but did 
+not find any one. I found them in the grub1.99rc folder. I think may be 
+I lost some configure option, but I built them with the same configure 
+option:
+
+./configure --with-platform=coreboot
+
+
+
+> On 23.06.2011 12:01, Cui Lei wrote:
+>> Hi all,
+>> I had build a coreboot with grub-1.98 as payload and I can use it to
+>> boot ubuntu11.04. Now I want to use it to boot
+>> the ubuntu11.04 liveUSB, but it seems the usb device can not be detected
+>> or grub don't do that, because when I
+>> type "ls", just get "memdisk" and "ata0". I don't know which module I
+>> need to add in.
+> usbms and uhci or ohci depending on USB controller
+>>   In addition, where can I get
+>> the detail about those grub2' modules ?
+>>
+>> BRs,
+>>
+>> Rock.
+>>
+>>
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> https://lists.gnu.org/mailman/listinfo/grub-devel
+>>
 >
-> Well I'm using udev-171.  That is the most recent version.  We don't
-> like to non-release package versions in LFS, but we do occasionally
-> patch files.
->
-> I don't know when /dev/root became a 'device'.  Udev doesn't create
-> it.  We also don't use an initrd.  That's not needed when you know in
-> advance what your hardware configuration is.
->
-> I did work around the problem by manually creating the symlink.  I do
-> not know of anything other than GRUB that needs it, but I don't use lvm=
-=2E
->
-> In any case, I don't think GRUB should choke because /dev/root is
-> missing.
->
-it's fixed now but handling these cases requires to scan /dev to find
-the matching device based on major/minor pair which is slower, sometimes
-much slower.
->   -- Bruce
 >
 > _______________________________________________
 > Grub-devel mailing list
@@ -134,25 +100,72 @@ much slower.
 > https://lists.gnu.org/mailman/listinfo/grub-devel
 
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+--------------040802070400070307090109
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+  <head>
+    <meta content="text/html; charset=UTF-8" http-equiv="Content-Type">
+    <title></title>
+  </head>
+  <body text="#000000" bgcolor="#ffffff">
+    Thank you for you help, I searched them in my grub1.98 folder, but
+    did not find any one. I found them in the grub1.99rc folder. I think
+    may be I lost some configure option, but I built them with the same
+    configure option:<br>
+    <br>
+    ./configure --with-platform=coreboot<br>
+    <br>
+    <br>
+    <br>
+    <blockquote cite="mid:4E034071.9040205@gmail.com" type="cite">
+      <pre wrap="">On 23.06.2011 12:01, Cui Lei wrote:
+</pre>
+      <blockquote type="cite">
+        <pre wrap="">Hi all,
+I had build a coreboot with grub-1.98 as payload and I can use it to
+boot ubuntu11.04. Now I want to use it to boot
+the ubuntu11.04 liveUSB, but it seems the usb device can not be detected
+or grub don't do that, because when I
+type "ls", just get "memdisk" and "ata0". I don't know which module I
+need to add in.
+</pre>
+      </blockquote>
+      <pre wrap="">usbms and uhci or ohci depending on USB controller
+</pre>
+      <blockquote type="cite">
+        <pre wrap=""> In addition, where can I get
+the detail about those grub2' modules ?
+
+BRs,
+
+Rock.
 
 
+_______________________________________________
+Grub-devel mailing list
+<a class="moz-txt-link-abbreviated" href="mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a>
+<a class="moz-txt-link-freetext" href="https://lists.gnu.org/mailman/listinfo/grub-devel">https://lists.gnu.org/mailman/listinfo/grub-devel</a>
 
---------------enigD8181ECE3C1D2272062BCD5E
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+</pre>
+      </blockquote>
+      <pre wrap="">
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.11 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+</pre>
+      <pre wrap="">
+<fieldset class="mimeAttachmentHeader"></fieldset>
+_______________________________________________
+Grub-devel mailing list
+<a class="moz-txt-link-abbreviated" href="mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a>
+<a class="moz-txt-link-freetext" href="https://lists.gnu.org/mailman/listinfo/grub-devel">https://lists.gnu.org/mailman/listinfo/grub-devel</a>
+</pre>
+    </blockquote>
+    <br>
+  </body>
+</html>
 
-iF4EAREKAAYFAk4D94cACgkQNak7dOguQgkpwgD+JJEM1xnf/KZeKSSfvz58RB6I
-kjKkFSK1gMmsqbhYQJUA/i/NhMDxSsDf3UEAop/kjhVrLFO/3WwQXnOveoCl7Xqx
-=3Kin
------END PGP SIGNATURE-----
+--------------040802070400070307090109--
 
---------------enigD8181ECE3C1D2272062BCD5E--
 
