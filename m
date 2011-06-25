@@ -1,55 +1,57 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1QaI40-0007kH-GF
-	for mharc-grub-devel@gnu.org; Fri, 24 Jun 2011 21:53:36 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:52053)
+	id 1QaIXm-0001Hh-Iv
+	for mharc-grub-devel@gnu.org; Fri, 24 Jun 2011 22:24:22 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:49646)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1QaI3x-0007iS-Dq
-	for grub-devel@gnu.org; Fri, 24 Jun 2011 21:53:34 -0400
+	(envelope-from <graeme.russ@gmail.com>) id 1QaIXj-0001Hb-SW
+	for grub-devel@gnu.org; Fri, 24 Jun 2011 22:24:20 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1QaI3w-0000nv-8W
-	for grub-devel@gnu.org; Fri, 24 Jun 2011 21:53:33 -0400
-Received: from mail-ww0-f49.google.com ([74.125.82.49]:50840)
+	(envelope-from <graeme.russ@gmail.com>) id 1QaIXi-0004UE-QV
+	for grub-devel@gnu.org; Fri, 24 Jun 2011 22:24:19 -0400
+Received: from mail-pz0-f41.google.com ([209.85.210.41]:39663)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1QaI3w-0000nk-1T
-	for grub-devel@gnu.org; Fri, 24 Jun 2011 21:53:32 -0400
-Received: by wwf22 with SMTP id 22so2701536wwf.30
-	for <grub-devel@gnu.org>; Fri, 24 Jun 2011 18:53:31 -0700 (PDT)
+	(envelope-from <graeme.russ@gmail.com>) id 1QaIXi-0004U8-Kc
+	for grub-devel@gnu.org; Fri, 24 Jun 2011 22:24:18 -0400
+Received: by pzk4 with SMTP id 4so2573302pzk.0
+	for <grub-devel@gnu.org>; Fri, 24 Jun 2011 19:24:17 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:message-id:date:from:user-agent:mime-version:to
-	:subject:references:in-reply-to:x-enigmail-version:content-type;
-	bh=z4MPmeuLSEUJN0NVS3IWMGcMSI3dmm1uaxa7DHf7xiM=;
-	b=N14qvT0y1HRItdrJaUcq2PEMi7kbFRsMphz9V0wTizEdimJzQAvH4XHQcr7Z24mPJ4
-	UhRlC3OaqwkwU/kvxahNxCl9M6G23Aflula7SLsHdzh7J+ngbSsV6uiu5Mh3H38/mSSM
-	ZbvZsL5xDLzEhoKiFdhObm1D4gmZYZrvQKPWY=
+	:cc:subject:references:in-reply-to:content-type
+	:content-transfer-encoding;
+	bh=arz1C+/O5w2vLEhP/AeKpc7VvltKwkFnnqSAvdddzX0=;
+	b=a27P+jLgzuVl1BxmCY2w2C4dgpoQ6bEuzVpEvfYRR+tWgvGr29pphzQnMSJ0P6Phkt
+	ok0BoGlGunmQzBwZQx2/Xu20iV1E7MdID2TlzcBmZi4X/K5nodmhJFw1BXWgeSUkSzaF
+	5f+D2EBNKHi0oG0JCfm7jFP+M1QLkoCr7xvlc=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=bNGgrTPpeNoNoeyoJ1TEj6X4jGq/QfOvwafmsV3zfSKiGHJU/0iLr2HAtnh0ILOmxx
-	g+kTc+hgjov94MzIFteytF0SqJ5vslJC2/91qxGcQzTuamgvIC1hUrkiPTcpmzkaXuH3
-	LcQg9CPzLowwqwVbapa+mJXUGiea4k7hdntKk=
-Received: by 10.216.62.3 with SMTP id x3mr215454wec.77.1308966810968;
-	Fri, 24 Jun 2011 18:53:30 -0700 (PDT)
-Received: from debian.x201.phnet (6.71.63.81.cust.bluewin.ch [81.63.71.6])
-	by mx.google.com with ESMTPS id gb6sm2402837wbb.0.2011.06.24.18.53.26
+	h=message-id:date:from:user-agent:mime-version:to:cc:subject
+	:references:in-reply-to:content-type:content-transfer-encoding;
+	b=haqCkFxiD5iad+ebuIMteYoLeDFVgodBLrjEazZdEUBsblxJnhGzC8bKagJ132k26y
+	xlP/irBHX425fh4BJ2gT3yFNufqKzVZRzQt4kY9gl4dxUKZQc7AlQ3h2xUXvCrDwCGDW
+	kNShMwqnD+F9s6yXK9CwjPYo2p6IFdc7fzOKk=
+Received: by 10.142.135.4 with SMTP id i4mr706491wfd.34.1308968657030;
+	Fri, 24 Jun 2011 19:24:17 -0700 (PDT)
+Received: from [10.1.1.12] (d122-104-32-184.sbr6.nsw.optusnet.com.au
+	[122.104.32.184])
+	by mx.google.com with ESMTPS id b8sm2489770pbj.46.2011.06.24.19.24.13
 	(version=TLSv1/SSLv3 cipher=OTHER);
-	Fri, 24 Jun 2011 18:53:27 -0700 (PDT)
-Message-ID: <4E053F95.5040307@gmail.com>
-Date: Sat, 25 Jun 2011 03:53:25 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.2.17) Gecko/20110606 Iceowl/1.0b2 Icedove/3.1.10
+	Fri, 24 Jun 2011 19:24:15 -0700 (PDT)
+Message-ID: <4E0546CA.9070704@gmail.com>
+Date: Sat, 25 Jun 2011 12:24:10 +1000
+From: Graeme Russ <graeme.russ@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
+	rv:1.9.2.17) Gecko/20110424 Thunderbird/3.1.10
 MIME-Version: 1.0
-To: grub-devel@gnu.org, Evgeny Kolesnikov <evgenyz@gmail.com>
-Subject: Re: [PATCH] Font antialiasing v2
-References: <1267019540.8797.9.camel@EK>
-In-Reply-To: <1267019540.8797.9.camel@EK>
-X-Enigmail-Version: 1.1.2
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig6A67C3E554CA9D3180724B75"
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: Contribution: a file loading module
+References: <BANLkTikOnfjuu-7z-pYDFQuA-J2gpkUDPg@mail.gmail.com>
+	<4E035EF8.8050803@gmail.com>
+In-Reply-To: <4E035EF8.8050803@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 74.125.82.49
+X-Received-From: 209.85.210.41
+Cc: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>, Pierre-Nicolas Clauss <pini@tuxfamily.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,64 +64,57 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 25 Jun 2011 01:53:34 -0000
+X-List-Received-Date: Sat, 25 Jun 2011 02:24:21 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig6A67C3E554CA9D3180724B75
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+On 24/06/11 01:42, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
+> On 17.06.2011 18:11, Pierre-Nicolas Clauss wrote:
+>> Hi folks,
+>>
+>> I subscribed to this list in order to share with you a humble
+>> contribution of mine to grub.
+>>
+>> As an OS developer enthusiastic, I needed to load a file to memory at
+>> a given specific address.
 
-Was this the latest version? I wanted to apply this feature but this
-seems to be latest version but doesn't contain requested corrections.
-On 24.02.2010 14:52, Evgeny Kolesnikov wrote:
-> Hello!
->
-> Here is improved patch for fonts anti-aliasing. Includes:
->
-> 1) Optimized blending blitters for 8-bit masks;
-> 2) Absolute compatibility with pf2 format. No PFF3 magic additions.
->
-> Affected files:
-> font/font.c
-> include/grub/fbblit.h
-> include/grub/font.h                                                    =
-                                                                         =
-  =20
-> include/grub/fontformat.h
-> include/grub/video.h
-> util/grub-mkfont.c
-> video/video.c
-> video/fb/fbblit.c
-> video/fb/fbutil.c
-> video/fb/video_fb.c
->
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
+I also have such a requirement - I am developing U-Boot for x86 systems and
+I have real trouble getting documentation for the SDRAM initialisation
+code. I figured I could leave that to BIOS for the time being and use GRUB
+to load my U-Boot image into memory. This way, I do not have to flash the
+BIOS chip until very late in the development cycle.
 
+> While such a functionality would be a toy for loader developpers, it's
+> completely useless for the end users. If the user has to know any single
+> address or any single address figures in grub.cfg it's automatically a
+> bad design. Also while it would be possible to write a loader in scripts
+> using such kind of commands it's simply a wrong place for it. Loaders
+> have to be written in C. Also people who really need such kind of
+> functionality (devs) can quickly add such a kludge to the loader they
+> are currently developping. As for the user the syntax has to be sth like
+> loader_name <file> <args>
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+Well, I now have GRUB2 installed on a USB pen drive and have it run
+memtestx86+. So from here I would like it to be a simple matter of copying
+the U-Boot binary onto the USB pen drive and adding an entry in the
+grub.cfg file - But I need the 'raw image loader' module to do this
 
+> This allows for a much higher flexibility, portability and future-proof.
+>> No command in grub 1.99 was fitting my needs (as my file as no
+>> semantic known to grub: it's not a module, it's not an initrd, it's
+>> not a multiboot kernel either), so I developed my own module.
+>>
+> What is it then? I'm willing to consider adding new loading as long as
+> they are sane and make sense.
 
+I think a command like:
 
---------------enig6A67C3E554CA9D3180724B75
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+exec_file file load_address [execute_address]
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.11 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+would fit my needs perfectly. The U-Boot images are raw (not ELF) with a
+32-bit entry point at the first byte of the file but this may change (I may
+put the version string at the start of the file) so the optional
+execute_address could come in handy.
 
-iF4EAREKAAYFAk4FP5UACgkQNak7dOguQgmcRQD+JiRLAiBgq/9ENGQRSwR1nARI
-Z/MH71FXDaMeU8JNsYkBALI9xSzMGgl+0MZUmDUFlQVfthbHXx9m8rrqlhFz/IxI
-=EMPb
------END PGP SIGNATURE-----
+Regards,
 
---------------enig6A67C3E554CA9D3180724B75--
+Graeme
 
