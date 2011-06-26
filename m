@@ -1,56 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1QaZRs-0005Z6-2u
-	for mharc-grub-devel@gnu.org; Sat, 25 Jun 2011 16:27:24 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:40344)
+	id 1QaqPw-00024f-Nn
+	for mharc-grub-devel@gnu.org; Sun, 26 Jun 2011 10:34:32 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:46954)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1QaZRn-0005Yd-BX
-	for grub-devel@gnu.org; Sat, 25 Jun 2011 16:27:20 -0400
+	(envelope-from <blusseau@zetam.org>) id 1QaqPs-000245-PA
+	for grub-devel@gnu.org; Sun, 26 Jun 2011 10:34:30 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1QaZRl-0005M2-Fm
-	for grub-devel@gnu.org; Sat, 25 Jun 2011 16:27:19 -0400
-Received: from mail-wy0-f169.google.com ([74.125.82.169]:43046)
+	(envelope-from <blusseau@zetam.org>) id 1QaqPq-0005pH-L9
+	for grub-devel@gnu.org; Sun, 26 Jun 2011 10:34:28 -0400
+Received: from smtp4-g21.free.fr ([212.27.42.4]:59447)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1QaZRl-0005Lx-3P
-	for grub-devel@gnu.org; Sat, 25 Jun 2011 16:27:17 -0400
-Received: by wyg36 with SMTP id 36so3084111wyg.0
-	for <grub-devel@gnu.org>; Sat, 25 Jun 2011 13:27:16 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:message-id:date:from:user-agent:mime-version:to
-	:subject:references:in-reply-to:x-enigmail-version:content-type;
-	bh=G3gtIQOrXgH1fK0+65tHxqrs1ZHjg56HWWRmu+Dn9pA=;
-	b=O1ayA331XqtzOyl0jwji2BKwIgFTTZfXird/UdjraO+8YTWqlTHC3IM1EVrU6f80BX
-	79t/S5U2aQGpW2rx7Car8Atd58LRI91A60t7T0gIozk0xeHNqeA9Sgm+GUw24LSJG9iS
-	5HqQ32OEaQGmbDL0T+8yCKM9PFoP3DnLC/Qn8=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	b=WFbZfcQzMMbEuVLAk/KNKJC2meNwi/OuJGBICH/JWAzH/iSFgl/FnHeoqos8tyIuav
-	w9KlP2lJGVV9TDT7/Y37Bu8ROBCdzAxn1pnoKG+SLpFrhj+9FTtDOR1TWoHr9eA1RdYT
-	be44FUCYnLEKcDChZXXfNRD1sYhR/mCQP6s8E=
-Received: by 10.217.6.81 with SMTP id x59mr1451976wes.50.1309033636003;
-	Sat, 25 Jun 2011 13:27:16 -0700 (PDT)
-Received: from debian.x201.phnet (gprs33.swisscom-mobile.ch [193.247.250.33])
-	by mx.google.com with ESMTPS id
-	w58sm2011043weq.25.2011.06.25.13.27.13
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Sat, 25 Jun 2011 13:27:14 -0700 (PDT)
-Message-ID: <4E064497.50101@gmail.com>
-Date: Sat, 25 Jun 2011 22:27:03 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.2.17) Gecko/20110606 Iceowl/1.0b2 Icedove/3.1.10
-MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] EHCI driver - USB 2.0 support
-References: <1309029199.2532.35.camel@pracovna>
-In-Reply-To: <1309029199.2532.35.camel@pracovna>
-X-Enigmail-Version: 1.1.2
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig3AD38D5F345B2115800F5075"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 74.125.82.169
+	(envelope-from <blusseau@zetam.org>) id 1QaqPp-0005oz-Ra
+	for grub-devel@gnu.org; Sun, 26 Jun 2011 10:34:26 -0400
+Received: from ubuntu (unknown [88.175.100.234])
+	by smtp4-g21.free.fr (Postfix) with ESMTP id 183994C8099
+	for <grub-devel@gnu.org>; Sun, 26 Jun 2011 16:34:16 +0200 (CEST)
+Received: from [127.0.1.1] (localhost [127.0.0.1])
+	by ubuntu (Postfix) with ESMTP id 469735D203
+	for <grub-devel@gnu.org>; Sun, 26 Jun 2011 16:34:15 +0200 (CEST)
+Subject: [PATCH 2] Display the path of the file when file is not found
+Mime-Version: 1.0
+Content-Type: multipart/mixed; boundary=MIMEBOUNDARY
+To: grub-devel@gnu.org
+From: Yves Blusseau <blusseau@zetam.org>
+Date: Sun, 26 Jun 2011 16:34:15 +0200
+Message-ID: <20110626143415.7496.12720.stgit@ubuntu>
+In-Reply-To: <20100925120330.10878.25689.stgit@yves.private.network>
+References: <20100925120330.10878.25689.stgit@yves.private.network>
+User-Agent: StGit/0.15
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-Received-From: 212.27.42.4
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,276 +42,354 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 25 Jun 2011 20:27:21 -0000
+X-List-Received-Date: Sun, 26 Jun 2011 14:34:31 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig3AD38D5F345B2115800F5075
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+This is a MIME message.
 
-On 25.06.2011 21:13, Ale=C5=A1 Nesrsta wrote:
-> Hi,
->
-> because I still see no EHCI driver in GRUB for long time, I slowly
-> prepared myself something what looks to be working...
-> EHCI driver code is based on UHCI (OHCI) GRUB driver, no other source
-> code was used (copied).
-Very good.
+--MIMEBOUNDARY
+Content-Disposition: inline
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 
-> I shortly tested main functions:
-> - high speed device connected directly to EHCI port - working, OK
-> - low/full speed device connected directly to EHCI port - not working
-> but it is OK (it cannot work according to specification)
-Ir must be rerouted to companion. Some controllers (like in my thinkpad)
-have no companion. I haven't played with internals to see how it's done.
-> /* ehci.c - EHCI Support. */
-> /*
->  *  GRUB  --  GRand Unified Bootloader
->  *  Copyright (C) 2008  Free Software Foundation, Inc.
-Add 2011 here.
-> GRUB_MOD_LICENSE ("GPLv3+");
->
-> /* This simple GRUB implementation of EHCI driver:
->  *      - assumes 32 bits architecture, no IRQ
-How exactly do you use this?
-> #define GRUB_EHCI_SPARAMS_PPC     (1<<4) /* Power port control */
-Please run indent on the file.
-> #define GRUB_EHCI_PORT_READ(e, port) \
->   grub_ehci_oper_read32 ((e), GRUB_EHCI_PORT_STAT_CMD + (port)*4)
->  =20
-Why not make it an inline static function?
-> #define GRUB_EHCI_PORT_RESBITS(e, port, bits) \
->   { grub_ehci_oper_write32 ((e), GRUB_EHCI_PORT_STAT_CMD + (port)*4, \
->     GRUB_EHCI_PORT_READ((e), (port)) & GRUB_EHCI_PORT_WMASK & ~(bits));=
- \
->     GRUB_EHCI_PORT_READ((e), (port)); }
->
-ditto
-> #define GRUB_EHCI_PORT_SETBITS(e, port, bits) \
->   { grub_ehci_oper_write32 ((e), GRUB_EHCI_PORT_STAT_CMD + (port)*4, \
->     (GRUB_EHCI_PORT_READ((e), (port)) & GRUB_EHCI_PORT_WMASK) | (bits))=
-; \
->     GRUB_EHCI_PORT_READ((e), (port)); }
->
-ditto
-> /* EHCI Queue Element Transfer Descriptor (qTD) */
-> /* Align to 32-byte boundaries */
-> struct grub_ehci_td
-> {
->   /* EHCI HW part */
->   grub_uint32_t next_td; /* Pointer to next qTD */
->   grub_uint32_t alt_next_td; /* Pointer to alternate next qTD */
->   grub_uint32_t token; /* Toggle, Len, Interrupt, Page, Error, PID, Sta=
-tus */
->   grub_uint32_t buffer_page[GRUB_EHCI_TD_BUF_PAGES]; /* Buffer pointer =
-(+ cur. offset in page 0 */
->   /* 64-bits part */
->   grub_uint32_t buffer_page_high[GRUB_EHCI_TD_BUF_PAGES];
->   /* EHCI driver part */
->   grub_ehci_td_t link_td; /* pointer to next free/chained TD */
->   grub_uint32_t size;
->   grub_uint32_t pad[1]; /* padding to some multiple of 32 bytes */
-> } __attribute__((packed));
->
-packed isn't necessary here
-> /* EHCI Queue Head */
-> /* Align to 32-byte boundaries */
-> /* QH allocation is made in the similar/same way as in OHCI driver,
->  * because unlninking QH from the Asynchronous list is not so
->  * trivial as on UHCI (at least it is time consuming) */
-> struct grub_ehci_qh
-> {
->   /* EHCI HW part */
->   grub_uint32_t qh_hptr; /* Horiz. pointer & Terminate */
->   grub_uint32_t ep_char; /* EP characteristics */
->   grub_uint32_t ep_cap; /* EP capabilities */
->   grub_uint32_t td_current; /* current TD link pointer  */
->   struct grub_ehci_td td_overlay; /* TD overlay area =3D 64 bytes */
->   /* EHCI driver part */
->   grub_uint32_t pad[4]; /* padding to some multiple of 32 bytes */
-> } __attribute__((packed));
-Same here
-> /* EHCC registers access functions */
-> static inline grub_uint32_t
-> grub_ehci_ehcc_read32 (struct grub_ehci *e, grub_uint32_t addr)
-> {
->   return grub_le_to_cpu32 (
->     *((grub_uint32_t *)((grub_uint32_t)e->iobase_ehcc + addr)));
-> }
-Convert to char * in order to do arithmetics, not grub_uint32_t. Also
-you need to use volatile attribute in last conversion. Same for
-following functions
-> /* Halt if EHCI HC not halted */
-> static grub_err_t
-> grub_ehci_halt (struct grub_ehci *e)
-> {
->   grub_uint64_t maxtime;
->
->   if ((grub_ehci_oper_read32 (e, GRUB_EHCI_STATUS)
->        & GRUB_EHCI_ST_HC_HALTED) =3D=3D 0 ) /* EHCI is not halted */
->     {
->       /* Halt EHCI */
->       grub_ehci_oper_write32 (e, GRUB_EHCI_COMMAND,
->         ~GRUB_EHCI_CMD_RUNSTOP
->           & grub_ehci_oper_read32 (e, GRUB_EHCI_COMMAND));
->       /* Ensure command is written */
->       grub_ehci_oper_read32 (e, GRUB_EHCI_COMMAND);
->       maxtime =3D grub_get_time_ms () + 1000; /* Fix: Should be 2ms ! *=
-/
->       while (((grub_ehci_oper_read32 (e, GRUB_EHCI_STATUS)
->                & GRUB_EHCI_ST_HC_HALTED) =3D=3D 0)
->              && (grub_get_time_ms () < maxtime));
->       if ((grub_ehci_oper_read32 (e, GRUB_EHCI_STATUS)
->            & GRUB_EHCI_ST_HC_HALTED) =3D=3D 0 )
->         return GRUB_ERR_TIMEOUT;
->     }
->    =20
->   return GRUB_ERR_NONE;
-> }
->
-> /* EHCI HC reset */
-> static grub_err_t
-> grub_ehci_reset (struct grub_ehci *e)
-> {
->   grub_uint64_t maxtime;
->
->   grub_ehci_oper_write32 (e, GRUB_EHCI_COMMAND,
->     GRUB_EHCI_CMD_HC_RESET
->     | grub_ehci_oper_read32 (e, GRUB_EHCI_COMMAND));
->   /* Ensure command is written */
->   grub_ehci_oper_read32 (e, GRUB_EHCI_COMMAND);
->   /* XXX: How long time could take reset of HC ? */
->   maxtime =3D grub_get_time_ms () + 1000;
->   while (((grub_ehci_oper_read32 (e, GRUB_EHCI_COMMAND)
->            & GRUB_EHCI_CMD_HC_RESET) !=3D 0)
->          && (grub_get_time_ms () < maxtime));
->   if ((grub_ehci_oper_read32 (e, GRUB_EHCI_COMMAND)
->        & GRUB_EHCI_CMD_HC_RESET) !=3D 0 )
->     return GRUB_ERR_TIMEOUT;
->    =20
->   return GRUB_ERR_NONE;
-> }
->
-> /* PCI iteration function... */
-> static int NESTED_FUNC_ATTR
-> grub_ehci_pci_iter (grub_pci_device_t dev,
-> 		    grub_pci_id_t pciid __attribute__((unused)))
-> {
->   grub_pci_address_t addr;
->   grub_uint8_t release;
->   grub_uint32_t class_code;
->   grub_uint32_t interf;
->   grub_uint32_t subclass;
->   grub_uint32_t class;
->   grub_uint32_t base, base_h;
->   struct grub_ehci *e;
->   grub_uint32_t eecp_offset;
->   grub_uint32_t fp;
->   int i;
->   grub_uint32_t usblegsup =3D 0;
->   grub_uint64_t maxtime;
->   grub_uint32_t n_ports;
->  =20
-> grub_dprintf ("ehci", "EHCI grub_ehci_pci_iter: begin\n");
->
->   addr =3D grub_pci_make_address (dev, GRUB_PCI_REG_CLASS);
->   class_code =3D grub_pci_read (addr) >> 8;
->   interf =3D class_code & 0xFF;
->   subclass =3D (class_code >> 8) & 0xFF;
->   class =3D class_code >> 16;
->
->   /* If this is not an EHCI controller, just return.  */
->   if (class !=3D 0x0c || subclass !=3D 0x03 || interf !=3D 0x20)
->     return 0;
->
-> grub_dprintf ("ehci", "EHCI grub_ehci_pci_iter: class OK\n");
->
->   /* Check Serial Bus Release Number */
->   addr =3D grub_pci_make_address (dev, GRUB_EHCI_PCI_SBRN_REG);
->   release =3D grub_pci_read_byte (addr);
->   if (release !=3D 0x20)
->     {
->       grub_dprintf ("ehci", "EHCI grub_ehci_pci_iter: Wrong SBRN: %0x\n=
-", release);
->       return 0;
->     }
->
-> grub_dprintf ("ehci", "EHCI grub_ehci_pci_iter: bus rev. num. OK\n");
->  =20
->   /* Determine EHCI EHCC registers base address.  */
->   addr =3D grub_pci_make_address (dev, GRUB_PCI_REG_ADDRESS_REG0);
->   base =3D grub_pci_read (addr);
->   addr =3D grub_pci_make_address (dev, GRUB_PCI_REG_ADDRESS_REG1);
->   base_h =3D grub_pci_read (addr);
->   /* Stop if not 32bit address type - this driver does not currently
->    * work with 64bit - maybe later... */
-No need to specifically exclude those. Just zero-pad address.
->   /* Determine base address of EHCI operational registers */
->   e->iobase =3D (grub_uint32_t *)((grub_uint32_t)e->iobase_ehcc +
->                (grub_uint32_t) grub_ehci_ehcc_read8 (e,
->                                                GRUB_EHCI_EHCC_CAPLEN));=
+	* grub-core/fs/fat.c: Display the filename when file is not found.
+	* grub-core/fs/fshelp.c: Likewise.
+	* grub-core/fs/hfs.c: Likewise.
+	* grub-core/fs/jfs.c: Likewise.
+	* grub-core/fs/minix.c: Likewise.
+	* grub-core/fs/ufs.c: Likewise.
+	* grub-core/fs/btrfs.c: Likewise.
+	* grub-core/commands/i386/pc/play.c: Likewise.
+---
+ ChangeLog.filename-file-not-found |   10 ++++++++++
+ grub-core/commands/i386/pc/play.c |    4 ++--
+ grub-core/fs/btrfs.c              |   32 ++++++++++++++++++++++++++++----
+ grub-core/fs/fat.c                |   11 +++++++++--
+ grub-core/fs/fshelp.c             |    2 +-
+ grub-core/fs/hfs.c                |    2 +-
+ grub-core/fs/jfs.c                |    2 +-
+ grub-core/fs/minix.c              |    2 +-
+ grub-core/fs/ufs.c                |    2 +-
+ 9 files changed, 54 insertions(+), 13 deletions(-)
+ create mode 100644 ChangeLog.filename-file-not-found
 
->
-e->iobase should have volatile attribute
->   /* Reserve a page for the frame list - it is accurate for max.
->    * possible size of framelist. But currently it is not used. */
->   e->framelist =3D grub_memalign (4096, 4096);
->   if (! e->framelist)
->     goto fail;
->   /* XXX: The currently allowed EHCI pointers are only 32 bits,
->    * make sure this code works on on 64 bits architectures.  */
-That's why you have to use dmaalign32
->   /* Determine and change ownership. */
->   /* XXX: Really should we handle it ?
->    * Is BIOS code active when GRUB is loaded and can BIOS properly
->    * "assist" in change of EHCI ownership ? */
->   if (e->pcibase_eecp) /* Ownership can be changed via EECP only */
->     {
->       usblegsup =3D grub_pci_read (e->pcibase_eecp);
->       if (usblegsup & GRUB_EHCI_BIOS_OWNED)
->         {
->           grub_dprintf ("ehci", "EHCI grub_ehci_pci_iter: EHCI owned by=
-: BIOS\n");
->           /* Ownership change - set OS_OWNED bit */
->           /* XXX: Is PCI address for grub_pci_write_byte() correct ? */=
+--MIMEBOUNDARY
+Content-Disposition: attachment;
+ filename=Display-the-path-of-the-file-when-file-is-not-found.patch
+MIME-Version: 1.0
+Content-Type: text/plain;
+ name=Display-the-path-of-the-file-when-file-is-not-found.patch;
+ charset="utf-8"
+Content-Transfer-Encoding: 7bit
 
->           grub_pci_write_byte (e->pcibase_eecp + GRUB_EHCI_OS_OWNED_OFF=
-, 1);
-Arithmetics with PCI address aren't guaranteed to be available or to
-behave in a sane way.
->           /* Wait for finish of ownership change, EHCI specification
->            * doesn't say how long it can take... */
->           maxtime =3D grub_get_time_ms () + 1000;
->           while ((grub_pci_read (e->pcibase_eecp) & GRUB_EHCI_BIOS_OWNE=
-D)
->                  && (grub_get_time_ms () < maxtime));
->           if (grub_pci_read (e->pcibase_eecp) & GRUB_EHCI_BIOS_OWNED)
->             {
->               grub_error (GRUB_ERR_TIMEOUT, "EHCI grub_ehci_pci_iter:EH=
-CI change ownership timeout");
-In this case you have to take the ownership the hard way. You clean
-GRUB_EHCI_BIOS_OWNED yourself and disable all SMM interrupts (next EECP
-field)
+diff --git a/ChangeLog.filename-file-not-found b/ChangeLog.filename-file-not-found
+new file mode 100644
+index 0000000..c886345
+--- /dev/null
++++ b/ChangeLog.filename-file-not-found
+@@ -0,0 +1,10 @@
++	Display the path of the file when file is not found
++
++	* grub-core/fs/fat.c: Display the filename when file is not found.
++	* grub-core/fs/fshelp.c: Likewise.
++	* grub-core/fs/hfs.c: Likewise.
++	* grub-core/fs/jfs.c: Likewise.
++	* grub-core/fs/minix.c: Likewise.
++	* grub-core/fs/ufs.c: Likewise.
++	* grub-core/fs/btrfs.c: Likewise.
++	* grub-core/commands/i386/pc/play.c: Likewise.
+diff --git a/grub-core/commands/i386/pc/play.c b/grub-core/commands/i386/pc/play.c
+index 57980eb..1adf296 100644
+--- a/grub-core/commands/i386/pc/play.c
++++ b/grub-core/commands/i386/pc/play.c
+@@ -192,7 +192,7 @@ grub_cmd_play (grub_command_t cmd __attribute__ ((unused)),
+       file = grub_file_open (args[0]);
+ 
+       if (! file)
+-        return grub_error (GRUB_ERR_FILE_NOT_FOUND, "file not found");
++        return grub_error (GRUB_ERR_FILE_NOT_FOUND, "file `%s' not found", args[0]);
+ 
+       if (grub_file_read (file, &tempo, sizeof (tempo)) != sizeof (tempo))
+         {
+@@ -227,7 +227,7 @@ grub_cmd_play (grub_command_t cmd __attribute__ ((unused)),
+ 
+       if (*end)
+         /* Was not a number either, assume it was supposed to be a file name.  */
+-        return grub_error (GRUB_ERR_FILE_NOT_FOUND, "file not found");
++        return grub_error (GRUB_ERR_FILE_NOT_FOUND, "file `%s' not found", args[0]);
+ 
+       grub_dprintf ("play","tempo = %d\n", tempo);
+ 
+diff --git a/grub-core/fs/btrfs.c b/grub-core/fs/btrfs.c
+index 533529e..6470c98 100644
+--- a/grub-core/fs/btrfs.c
++++ b/grub-core/fs/btrfs.c
+@@ -1054,6 +1054,7 @@ find_path (struct grub_btrfs_data *data,
+   const char *ctoken;
+   grub_size_t ctokenlen;
+   char *path_alloc = NULL;
++  char *origpath = NULL;
+   unsigned symlinks_max = 32;
+ 
+   *type = GRUB_BTRFS_DIR_ITEM_TYPE_DIRECTORY;
+@@ -1062,6 +1063,9 @@ find_path (struct grub_btrfs_data *data,
+   key->type = GRUB_BTRFS_ITEM_TYPE_DIR_ITEM;
+   key->offset = 0;
+   skip_default = 1;
++  origpath = grub_strdup (path);
++  if (!origpath)
++    return grub_errno;
+ 
+   while (1)
+     {
+@@ -1086,6 +1090,7 @@ find_path (struct grub_btrfs_data *data,
+       if (*type != GRUB_BTRFS_DIR_ITEM_TYPE_DIRECTORY)
+ 	{
+ 	  grub_free (path_alloc);
++	  grub_free (origpath);
+ 	  return grub_error (GRUB_ERR_BAD_FILE_TYPE, "not a directory");
+ 	}
+ 
+@@ -1098,13 +1103,16 @@ find_path (struct grub_btrfs_data *data,
+ 	{
+ 	  grub_free (direl);
+ 	  grub_free (path_alloc);
++	  grub_free (origpath);
+ 	  return err;
+ 	}
+       if (key_cmp (key, &key_out) != 0)
+ 	{
+ 	  grub_free (direl);
+ 	  grub_free (path_alloc);
+-	  return grub_error (GRUB_ERR_FILE_NOT_FOUND, "file not found");
++	  err = grub_error (GRUB_ERR_FILE_NOT_FOUND, "file `%s' not found", origpath);
++	  grub_free (origpath);
++	  return err;
+ 	}
+ 
+       struct grub_btrfs_dir_item *cdirel;
+@@ -1116,6 +1124,7 @@ find_path (struct grub_btrfs_data *data,
+ 	  if (!direl)
+ 	    {
+ 	      grub_free (path_alloc);
++	      grub_free (origpath);
+ 	      return grub_errno;
+ 	    }
+ 	}
+@@ -1125,6 +1134,7 @@ find_path (struct grub_btrfs_data *data,
+ 	{
+ 	  grub_free (direl);
+ 	  grub_free (path_alloc);
++	  grub_free (origpath);
+ 	  return err;
+ 	}
+ 
+@@ -1144,7 +1154,9 @@ find_path (struct grub_btrfs_data *data,
+ 	{
+ 	  grub_free (direl);
+ 	  grub_free (path_alloc);
+-	  return grub_error (GRUB_ERR_FILE_NOT_FOUND, "file not found");
++	  err = grub_error (GRUB_ERR_FILE_NOT_FOUND, "file `%s' not found", origpath);
++	  grub_free (origpath);
++	  return err;
+ 	}
+ 
+       if (!skip_default)
+@@ -1158,6 +1170,7 @@ find_path (struct grub_btrfs_data *data,
+ 	    {
+ 	      grub_free (direl);
+ 	      grub_free (path_alloc);
++	      grub_free (origpath);
+ 	      return grub_error (GRUB_ERR_SYMLINK_LOOP,
+ 				 "too deep nesting of symlinks");
+ 	    }
+@@ -1168,6 +1181,7 @@ find_path (struct grub_btrfs_data *data,
+ 	    {
+ 	      grub_free (direl);
+ 	      grub_free (path_alloc);
++	      grub_free (origpath);
+ 	      return err;
+ 	    }
+ 	  tmp = grub_malloc (grub_le_to_cpu64 (inode.size)
+@@ -1176,6 +1190,7 @@ find_path (struct grub_btrfs_data *data,
+ 	    {
+ 	      grub_free (direl);
+ 	      grub_free (path_alloc);
++	      grub_free (origpath);
+ 	      return grub_errno;
+ 	    }
+ 
+@@ -1186,12 +1201,14 @@ find_path (struct grub_btrfs_data *data,
+ 	    {
+ 	      grub_free (direl);
+ 	      grub_free (path_alloc);
++	      grub_free (origpath);
+ 	      grub_free (tmp);
+ 	      return grub_errno;
+ 	    }
+ 	  grub_memcpy (tmp + grub_le_to_cpu64 (inode.size), path, 
+ 		       grub_strlen (path) + 1);
+ 	  grub_free (path_alloc);
++	  grub_free (origpath);
+ 	  path = path_alloc = tmp;
+ 	  if (path[0] == '/')
+ 	    {
+@@ -1218,6 +1235,7 @@ find_path (struct grub_btrfs_data *data,
+ 	      {
+ 		grub_free (direl);
+ 		grub_free (path_alloc);
++		grub_free (origpath);
+ 		return err;
+ 	      }
+ 	    if (cdirel->key.object_id != key_out.object_id
+@@ -1225,7 +1243,9 @@ find_path (struct grub_btrfs_data *data,
+ 	      {
+ 		grub_free (direl);
+ 		grub_free (path_alloc);
+-		return grub_error (GRUB_ERR_FILE_NOT_FOUND, "file not found");
++		err = grub_error (GRUB_ERR_FILE_NOT_FOUND, "file `%s' not found", origpath);
++		grub_free (origpath);
++		return err;
+ 	      }
+ 	    err = grub_btrfs_read_logical (data, elemaddr,
+ 					   &ri, sizeof (ri));
+@@ -1233,6 +1253,7 @@ find_path (struct grub_btrfs_data *data,
+ 	      {
+ 		grub_free (direl);
+ 		grub_free (path_alloc);
++		grub_free (origpath);
+ 		return err;
+ 	      }
+ 	    key->type = GRUB_BTRFS_ITEM_TYPE_DIR_ITEM;
+@@ -1246,7 +1267,9 @@ find_path (struct grub_btrfs_data *data,
+ 	    {
+ 	      grub_free (direl);
+ 	      grub_free (path_alloc);
+-	      return grub_error (GRUB_ERR_FILE_NOT_FOUND, "file not found");
++	      err = grub_error (GRUB_ERR_FILE_NOT_FOUND, "file `%s' not found", origpath);
++	      grub_free (origpath);
++	      return err;
+ 	    }
+ 	  *key = cdirel->key;
+ 	  if (*type == GRUB_BTRFS_DIR_ITEM_TYPE_DIRECTORY)
+@@ -1254,6 +1277,7 @@ find_path (struct grub_btrfs_data *data,
+ 	  break;
+ 	default:
+ 	  grub_free (path_alloc);
++	  grub_free (origpath);
+ 	  grub_free (direl);
+ 	  return grub_error (GRUB_ERR_BAD_FS, "unrecognised object type 0x%x", 
+ 			     cdirel->key.type);
+diff --git a/grub-core/fs/fat.c b/grub-core/fs/fat.c
+index f617bb0..c78d3fb 100644
+--- a/grub-core/fs/fat.c
++++ b/grub-core/fs/fat.c
+@@ -565,6 +565,7 @@ grub_fat_find_dir (grub_disk_t disk, struct grub_fat_data *data,
+ 				const struct grub_dirhook_info *info))
+ {
+   char *dirname, *dirp;
++  char *origpath = NULL;
+   int call_hook;
+   int found = 0;
+ 
+@@ -605,6 +606,10 @@ grub_fat_find_dir (grub_disk_t disk, struct grub_fat_data *data,
+       return 0;
+     }
+ 
++  origpath = grub_strdup (path);
++  if (!origpath)
++    return 0;
++
+   /* Extract a directory name.  */
+   while (*path == '/')
+     path++;
+@@ -616,7 +621,7 @@ grub_fat_find_dir (grub_disk_t disk, struct grub_fat_data *data,
+ 
+       dirname = grub_malloc (len + 1);
+       if (! dirname)
+-	return 0;
++	goto fail;
+ 
+       grub_memcpy (dirname, path, len);
+       dirname[len] = '\0';
+@@ -629,9 +634,11 @@ grub_fat_find_dir (grub_disk_t disk, struct grub_fat_data *data,
+ 
+   grub_fat_iterate_dir (disk, data, iter_hook);
+   if (grub_errno == GRUB_ERR_NONE && ! found && !call_hook)
+-    grub_error (GRUB_ERR_FILE_NOT_FOUND, "file not found");
++    grub_error (GRUB_ERR_FILE_NOT_FOUND, "file `%s' not found", origpath);
+ 
++ fail:
+   grub_free (dirname);
++  grub_free (origpath);
+ 
+   return found ? dirp : 0;
+ }
+diff --git a/grub-core/fs/fshelp.c b/grub-core/fs/fshelp.c
+index f879885..2ff78c4 100644
+--- a/grub-core/fs/fshelp.c
++++ b/grub-core/fs/fshelp.c
+@@ -197,7 +197,7 @@ grub_fshelp_find_file (const char *path, grub_fshelp_node_t rootnode,
+ 	  name = next;
+ 	}
+ 
+-      return grub_error (GRUB_ERR_FILE_NOT_FOUND, "file not found");
++      return grub_error (GRUB_ERR_FILE_NOT_FOUND, "file `%s' not found", path);
+     }
+ 
+   if (!path || path[0] != '/')
+diff --git a/grub-core/fs/hfs.c b/grub-core/fs/hfs.c
+index cb7679e..6f27c69 100644
+--- a/grub-core/fs/hfs.c
++++ b/grub-core/fs/hfs.c
+@@ -921,7 +921,7 @@ grub_hfs_find_dir (struct grub_hfs_data *data, const char *path,
+       if (! grub_hfs_find_node (data, (char *) &key, data->cat_root,
+ 				0, (char *) &fdrec.frec, sizeof (fdrec.frec)))
+ 	{
+-	  grub_error (GRUB_ERR_FILE_NOT_FOUND, "file not found");
++	  grub_error (GRUB_ERR_FILE_NOT_FOUND, "file `%s' not found", origpath);
+ 	  goto fail;
+ 	}
+ 
+diff --git a/grub-core/fs/jfs.c b/grub-core/fs/jfs.c
+index c131169..36ec5fd 100644
+--- a/grub-core/fs/jfs.c
++++ b/grub-core/fs/jfs.c
+@@ -699,7 +699,7 @@ grub_jfs_find_file (struct grub_jfs_data *data, const char *path)
+     }
+ 
+   grub_jfs_closedir (diro);
+-  grub_error (GRUB_ERR_FILE_NOT_FOUND, "file not found");
++  grub_error (GRUB_ERR_FILE_NOT_FOUND, "file `%s' not found", path);
+   return grub_errno;
+ }
+ 
+diff --git a/grub-core/fs/minix.c b/grub-core/fs/minix.c
+index 64a64cc..055f890 100644
+--- a/grub-core/fs/minix.c
++++ b/grub-core/fs/minix.c
+@@ -424,7 +424,7 @@ grub_minix_find_file (struct grub_minix_data *data, const char *path)
+       pos += sizeof (ino) + data->filename_size;
+     } while (pos < GRUB_MINIX_INODE_SIZE (data));
+ 
+-  grub_error (GRUB_ERR_FILE_NOT_FOUND, "file not found");
++  grub_error (GRUB_ERR_FILE_NOT_FOUND, "file `%s' not found", path);
+   return grub_errno;
+ }
+ 
+diff --git a/grub-core/fs/ufs.c b/grub-core/fs/ufs.c
+index 86fe8af..0f4ea00 100644
+--- a/grub-core/fs/ufs.c
++++ b/grub-core/fs/ufs.c
+@@ -514,7 +514,7 @@ grub_ufs_find_file (struct grub_ufs_data *data, const char *path)
+       pos += grub_le_to_cpu16 (dirent.direntlen);
+     } while (pos < INODE_SIZE (data));
+ 
+-  grub_error (GRUB_ERR_FILE_NOT_FOUND, "file not found");
++  grub_error (GRUB_ERR_FILE_NOT_FOUND, "file `%s' not found", path);
+   return grub_errno;
+ }
+ 
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
-
-
-
---------------enig3AD38D5F345B2115800F5075
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.11 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iF4EAREKAAYFAk4GRJ8ACgkQNak7dOguQgkcBgEAs9A8w+OSbXzSnGTHYFFMq1Ah
-lzgG0ydH1Pm1guffxrgBAI0bKzeK7pqwGlrq5XCcOfB4OdI8md9YpNzC4Xpk57p0
-=Z55p
------END PGP SIGNATURE-----
-
---------------enig3AD38D5F345B2115800F5075--
+--MIMEBOUNDARY--
 
