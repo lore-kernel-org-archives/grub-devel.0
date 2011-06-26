@@ -1,35 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1QaqPw-00024f-Nn
-	for mharc-grub-devel@gnu.org; Sun, 26 Jun 2011 10:34:32 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:46954)
+	id 1Qaw5f-0005rS-Nb
+	for mharc-grub-devel@gnu.org; Sun, 26 Jun 2011 16:37:59 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:56411)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <blusseau@zetam.org>) id 1QaqPs-000245-PA
-	for grub-devel@gnu.org; Sun, 26 Jun 2011 10:34:30 -0400
+	(envelope-from <starous@volny.cz>) id 1Qaw5d-0005r8-JT
+	for grub-devel@gnu.org; Sun, 26 Jun 2011 16:37:58 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <blusseau@zetam.org>) id 1QaqPq-0005pH-L9
-	for grub-devel@gnu.org; Sun, 26 Jun 2011 10:34:28 -0400
-Received: from smtp4-g21.free.fr ([212.27.42.4]:59447)
+	(envelope-from <starous@volny.cz>) id 1Qaw5b-0003ZK-Lf
+	for grub-devel@gnu.org; Sun, 26 Jun 2011 16:37:57 -0400
+Received: from smtp-out4.iol.cz ([194.228.2.92]:46098)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <blusseau@zetam.org>) id 1QaqPp-0005oz-Ra
-	for grub-devel@gnu.org; Sun, 26 Jun 2011 10:34:26 -0400
-Received: from ubuntu (unknown [88.175.100.234])
-	by smtp4-g21.free.fr (Postfix) with ESMTP id 183994C8099
-	for <grub-devel@gnu.org>; Sun, 26 Jun 2011 16:34:16 +0200 (CEST)
-Received: from [127.0.1.1] (localhost [127.0.0.1])
-	by ubuntu (Postfix) with ESMTP id 469735D203
-	for <grub-devel@gnu.org>; Sun, 26 Jun 2011 16:34:15 +0200 (CEST)
-Subject: [PATCH 2] Display the path of the file when file is not found
+	(envelope-from <starous@volny.cz>) id 1Qaw5b-0003Yy-3A
+	for grub-devel@gnu.org; Sun, 26 Jun 2011 16:37:55 -0400
+Received: from antivir6.iol.cz (unknown [192.168.30.215])
+	by smtp-out4.iol.cz (Postfix) with ESMTP id 75AA9CE43EB
+	for <grub-devel@gnu.org>; Sun, 26 Jun 2011 20:37:50 +0000 (UTC)
+Received: from localhost (antivir6.iol.cz [127.0.0.1])
+	by antivir6.iol.cz (Postfix) with ESMTP id 5FF4172003F
+	for <grub-devel@gnu.org>; Sun, 26 Jun 2011 22:37:50 +0200 (CEST)
+X-Virus-Scanned: amavisd-new at iol.cz
+Received: from antivir6.iol.cz ([127.0.0.1])
+	by localhost (antivir6.iol.cz [127.0.0.1]) (amavisd-new, port 10224)
+	with LMTP id Ucyj2jxoRMA7 for <grub-devel@gnu.org>;
+	Sun, 26 Jun 2011 22:37:50 +0200 (CEST)
+Received: from port4.iol.cz (unknown [192.168.30.94])
+	by antivir6.iol.cz (Postfix) with ESMTP id 35629720036
+	for <grub-devel@gnu.org>; Sun, 26 Jun 2011 22:37:50 +0200 (CEST)
+X-SBRS: None
+X-SBRS-none: None
+X-RECVLIST: MTA-OUT-IOL
+X-IronPort-Anti-Spam-Filtered: true
+X-IronPort-Anti-Spam-Result: AsESAFmXB05VRnXk/2dsb2JhbAAMRoRJeds6kAOBK4N5gQwEoiA
+Received: from 228.117.broadband3.iol.cz (HELO [192.168.6.160])
+	([85.70.117.228])
+	by port4.iol.cz with ESMTP; 26 Jun 2011 22:37:49 +0200
+Subject: Re: [PATCH] EHCI driver - USB 2.0 support
+From: =?UTF-8?Q?Ale=C5=A1?= Nesrsta <starous@volny.cz>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+In-Reply-To: <201106252151.12483.szymon@janc.net.pl>
+References: <1309029199.2532.35.camel@pracovna>
+	<201106252151.12483.szymon@janc.net.pl>
+Content-Type: text/plain; charset="UTF-8"
+Date: Sun, 26 Jun 2011 22:37:48 +0200
+Message-ID: <1309120668.3268.153.camel@pracovna>
 Mime-Version: 1.0
-Content-Type: multipart/mixed; boundary=MIMEBOUNDARY
-To: grub-devel@gnu.org
-From: Yves Blusseau <blusseau@zetam.org>
-Date: Sun, 26 Jun 2011 16:34:15 +0200
-Message-ID: <20110626143415.7496.12720.stgit@ubuntu>
-In-Reply-To: <20100925120330.10878.25689.stgit@yves.private.network>
-References: <20100925120330.10878.25689.stgit@yves.private.network>
-User-Agent: StGit/0.15
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-X-Received-From: 212.27.42.4
+X-Mailer: Evolution 2.30.3 
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6, seldom 2.4 (older,
+	4)
+X-Received-From: 194.228.2.92
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -42,354 +61,121 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 26 Jun 2011 14:34:31 -0000
+X-List-Received-Date: Sun, 26 Jun 2011 20:37:59 -0000
 
-This is a MIME message.
+Hi,
 
---MIMEBOUNDARY
-Content-Disposition: inline
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+To Szymon (& Vladimir too...):
+...
+> In such case EHCI should handover port to a companion 1.1 controller.
+> (see section 4.2 of EHCI specification)
 
-	* grub-core/fs/fat.c: Display the filename when file is not found.
-	* grub-core/fs/fshelp.c: Likewise.
-	* grub-core/fs/hfs.c: Likewise.
-	* grub-core/fs/jfs.c: Likewise.
-	* grub-core/fs/minix.c: Likewise.
-	* grub-core/fs/ufs.c: Likewise.
-	* grub-core/fs/btrfs.c: Likewise.
-	* grub-core/commands/i386/pc/play.c: Likewise.
----
- ChangeLog.filename-file-not-found |   10 ++++++++++
- grub-core/commands/i386/pc/play.c |    4 ++--
- grub-core/fs/btrfs.c              |   32 ++++++++++++++++++++++++++++----
- grub-core/fs/fat.c                |   11 +++++++++--
- grub-core/fs/fshelp.c             |    2 +-
- grub-core/fs/hfs.c                |    2 +-
- grub-core/fs/jfs.c                |    2 +-
- grub-core/fs/minix.c              |    2 +-
- grub-core/fs/ufs.c                |    2 +-
- 9 files changed, 54 insertions(+), 13 deletions(-)
- create mode 100644 ChangeLog.filename-file-not-found
+Yes, driver does it in such way - but I tested it first alone, without
+any other USB driver, and in such case companion controllers of course
+did not work. I wrote it maybe little bit not clearly in my e-mail...
 
---MIMEBOUNDARY
-Content-Disposition: attachment;
- filename=Display-the-path-of-the-file-when-file-is-not-found.patch
-MIME-Version: 1.0
-Content-Type: text/plain;
- name=Display-the-path-of-the-file-when-file-is-not-found.patch;
- charset="utf-8"
-Content-Transfer-Encoding: 7bit
+I did two kind of tests:
+1. Loaded only EHCI driver (paragraph beginning with "I shortly tested
+main functions..."
+2. Loaded EHCI driver and UHCI driver (for companion controllers;
+paragraph beginning with "I tried also test EHCI and UHCI drivers
+together..."
 
-diff --git a/ChangeLog.filename-file-not-found b/ChangeLog.filename-file-not-found
-new file mode 100644
-index 0000000..c886345
---- /dev/null
-+++ b/ChangeLog.filename-file-not-found
-@@ -0,0 +1,10 @@
-+	Display the path of the file when file is not found
-+
-+	* grub-core/fs/fat.c: Display the filename when file is not found.
-+	* grub-core/fs/fshelp.c: Likewise.
-+	* grub-core/fs/hfs.c: Likewise.
-+	* grub-core/fs/jfs.c: Likewise.
-+	* grub-core/fs/minix.c: Likewise.
-+	* grub-core/fs/ufs.c: Likewise.
-+	* grub-core/fs/btrfs.c: Likewise.
-+	* grub-core/commands/i386/pc/play.c: Likewise.
-diff --git a/grub-core/commands/i386/pc/play.c b/grub-core/commands/i386/pc/play.c
-index 57980eb..1adf296 100644
---- a/grub-core/commands/i386/pc/play.c
-+++ b/grub-core/commands/i386/pc/play.c
-@@ -192,7 +192,7 @@ grub_cmd_play (grub_command_t cmd __attribute__ ((unused)),
-       file = grub_file_open (args[0]);
- 
-       if (! file)
--        return grub_error (GRUB_ERR_FILE_NOT_FOUND, "file not found");
-+        return grub_error (GRUB_ERR_FILE_NOT_FOUND, "file `%s' not found", args[0]);
- 
-       if (grub_file_read (file, &tempo, sizeof (tempo)) != sizeof (tempo))
-         {
-@@ -227,7 +227,7 @@ grub_cmd_play (grub_command_t cmd __attribute__ ((unused)),
- 
-       if (*end)
-         /* Was not a number either, assume it was supposed to be a file name.  */
--        return grub_error (GRUB_ERR_FILE_NOT_FOUND, "file not found");
-+        return grub_error (GRUB_ERR_FILE_NOT_FOUND, "file `%s' not found", args[0]);
- 
-       grub_dprintf ("play","tempo = %d\n", tempo);
- 
-diff --git a/grub-core/fs/btrfs.c b/grub-core/fs/btrfs.c
-index 533529e..6470c98 100644
---- a/grub-core/fs/btrfs.c
-+++ b/grub-core/fs/btrfs.c
-@@ -1054,6 +1054,7 @@ find_path (struct grub_btrfs_data *data,
-   const char *ctoken;
-   grub_size_t ctokenlen;
-   char *path_alloc = NULL;
-+  char *origpath = NULL;
-   unsigned symlinks_max = 32;
- 
-   *type = GRUB_BTRFS_DIR_ITEM_TYPE_DIRECTORY;
-@@ -1062,6 +1063,9 @@ find_path (struct grub_btrfs_data *data,
-   key->type = GRUB_BTRFS_ITEM_TYPE_DIR_ITEM;
-   key->offset = 0;
-   skip_default = 1;
-+  origpath = grub_strdup (path);
-+  if (!origpath)
-+    return grub_errno;
- 
-   while (1)
-     {
-@@ -1086,6 +1090,7 @@ find_path (struct grub_btrfs_data *data,
-       if (*type != GRUB_BTRFS_DIR_ITEM_TYPE_DIRECTORY)
- 	{
- 	  grub_free (path_alloc);
-+	  grub_free (origpath);
- 	  return grub_error (GRUB_ERR_BAD_FILE_TYPE, "not a directory");
- 	}
- 
-@@ -1098,13 +1103,16 @@ find_path (struct grub_btrfs_data *data,
- 	{
- 	  grub_free (direl);
- 	  grub_free (path_alloc);
-+	  grub_free (origpath);
- 	  return err;
- 	}
-       if (key_cmp (key, &key_out) != 0)
- 	{
- 	  grub_free (direl);
- 	  grub_free (path_alloc);
--	  return grub_error (GRUB_ERR_FILE_NOT_FOUND, "file not found");
-+	  err = grub_error (GRUB_ERR_FILE_NOT_FOUND, "file `%s' not found", origpath);
-+	  grub_free (origpath);
-+	  return err;
- 	}
- 
-       struct grub_btrfs_dir_item *cdirel;
-@@ -1116,6 +1124,7 @@ find_path (struct grub_btrfs_data *data,
- 	  if (!direl)
- 	    {
- 	      grub_free (path_alloc);
-+	      grub_free (origpath);
- 	      return grub_errno;
- 	    }
- 	}
-@@ -1125,6 +1134,7 @@ find_path (struct grub_btrfs_data *data,
- 	{
- 	  grub_free (direl);
- 	  grub_free (path_alloc);
-+	  grub_free (origpath);
- 	  return err;
- 	}
- 
-@@ -1144,7 +1154,9 @@ find_path (struct grub_btrfs_data *data,
- 	{
- 	  grub_free (direl);
- 	  grub_free (path_alloc);
--	  return grub_error (GRUB_ERR_FILE_NOT_FOUND, "file not found");
-+	  err = grub_error (GRUB_ERR_FILE_NOT_FOUND, "file `%s' not found", origpath);
-+	  grub_free (origpath);
-+	  return err;
- 	}
- 
-       if (!skip_default)
-@@ -1158,6 +1170,7 @@ find_path (struct grub_btrfs_data *data,
- 	    {
- 	      grub_free (direl);
- 	      grub_free (path_alloc);
-+	      grub_free (origpath);
- 	      return grub_error (GRUB_ERR_SYMLINK_LOOP,
- 				 "too deep nesting of symlinks");
- 	    }
-@@ -1168,6 +1181,7 @@ find_path (struct grub_btrfs_data *data,
- 	    {
- 	      grub_free (direl);
- 	      grub_free (path_alloc);
-+	      grub_free (origpath);
- 	      return err;
- 	    }
- 	  tmp = grub_malloc (grub_le_to_cpu64 (inode.size)
-@@ -1176,6 +1190,7 @@ find_path (struct grub_btrfs_data *data,
- 	    {
- 	      grub_free (direl);
- 	      grub_free (path_alloc);
-+	      grub_free (origpath);
- 	      return grub_errno;
- 	    }
- 
-@@ -1186,12 +1201,14 @@ find_path (struct grub_btrfs_data *data,
- 	    {
- 	      grub_free (direl);
- 	      grub_free (path_alloc);
-+	      grub_free (origpath);
- 	      grub_free (tmp);
- 	      return grub_errno;
- 	    }
- 	  grub_memcpy (tmp + grub_le_to_cpu64 (inode.size), path, 
- 		       grub_strlen (path) + 1);
- 	  grub_free (path_alloc);
-+	  grub_free (origpath);
- 	  path = path_alloc = tmp;
- 	  if (path[0] == '/')
- 	    {
-@@ -1218,6 +1235,7 @@ find_path (struct grub_btrfs_data *data,
- 	      {
- 		grub_free (direl);
- 		grub_free (path_alloc);
-+		grub_free (origpath);
- 		return err;
- 	      }
- 	    if (cdirel->key.object_id != key_out.object_id
-@@ -1225,7 +1243,9 @@ find_path (struct grub_btrfs_data *data,
- 	      {
- 		grub_free (direl);
- 		grub_free (path_alloc);
--		return grub_error (GRUB_ERR_FILE_NOT_FOUND, "file not found");
-+		err = grub_error (GRUB_ERR_FILE_NOT_FOUND, "file `%s' not found", origpath);
-+		grub_free (origpath);
-+		return err;
- 	      }
- 	    err = grub_btrfs_read_logical (data, elemaddr,
- 					   &ri, sizeof (ri));
-@@ -1233,6 +1253,7 @@ find_path (struct grub_btrfs_data *data,
- 	      {
- 		grub_free (direl);
- 		grub_free (path_alloc);
-+		grub_free (origpath);
- 		return err;
- 	      }
- 	    key->type = GRUB_BTRFS_ITEM_TYPE_DIR_ITEM;
-@@ -1246,7 +1267,9 @@ find_path (struct grub_btrfs_data *data,
- 	    {
- 	      grub_free (direl);
- 	      grub_free (path_alloc);
--	      return grub_error (GRUB_ERR_FILE_NOT_FOUND, "file not found");
-+	      err = grub_error (GRUB_ERR_FILE_NOT_FOUND, "file `%s' not found", origpath);
-+	      grub_free (origpath);
-+	      return err;
- 	    }
- 	  *key = cdirel->key;
- 	  if (*type == GRUB_BTRFS_DIR_ITEM_TYPE_DIRECTORY)
-@@ -1254,6 +1277,7 @@ find_path (struct grub_btrfs_data *data,
- 	  break;
- 	default:
- 	  grub_free (path_alloc);
-+	  grub_free (origpath);
- 	  grub_free (direl);
- 	  return grub_error (GRUB_ERR_BAD_FS, "unrecognised object type 0x%x", 
- 			     cdirel->key.type);
-diff --git a/grub-core/fs/fat.c b/grub-core/fs/fat.c
-index f617bb0..c78d3fb 100644
---- a/grub-core/fs/fat.c
-+++ b/grub-core/fs/fat.c
-@@ -565,6 +565,7 @@ grub_fat_find_dir (grub_disk_t disk, struct grub_fat_data *data,
- 				const struct grub_dirhook_info *info))
- {
-   char *dirname, *dirp;
-+  char *origpath = NULL;
-   int call_hook;
-   int found = 0;
- 
-@@ -605,6 +606,10 @@ grub_fat_find_dir (grub_disk_t disk, struct grub_fat_data *data,
-       return 0;
-     }
- 
-+  origpath = grub_strdup (path);
-+  if (!origpath)
-+    return 0;
-+
-   /* Extract a directory name.  */
-   while (*path == '/')
-     path++;
-@@ -616,7 +621,7 @@ grub_fat_find_dir (grub_disk_t disk, struct grub_fat_data *data,
- 
-       dirname = grub_malloc (len + 1);
-       if (! dirname)
--	return 0;
-+	goto fail;
- 
-       grub_memcpy (dirname, path, len);
-       dirname[len] = '\0';
-@@ -629,9 +634,11 @@ grub_fat_find_dir (grub_disk_t disk, struct grub_fat_data *data,
- 
-   grub_fat_iterate_dir (disk, data, iter_hook);
-   if (grub_errno == GRUB_ERR_NONE && ! found && !call_hook)
--    grub_error (GRUB_ERR_FILE_NOT_FOUND, "file not found");
-+    grub_error (GRUB_ERR_FILE_NOT_FOUND, "file `%s' not found", origpath);
- 
-+ fail:
-   grub_free (dirname);
-+  grub_free (origpath);
- 
-   return found ? dirp : 0;
- }
-diff --git a/grub-core/fs/fshelp.c b/grub-core/fs/fshelp.c
-index f879885..2ff78c4 100644
---- a/grub-core/fs/fshelp.c
-+++ b/grub-core/fs/fshelp.c
-@@ -197,7 +197,7 @@ grub_fshelp_find_file (const char *path, grub_fshelp_node_t rootnode,
- 	  name = next;
- 	}
- 
--      return grub_error (GRUB_ERR_FILE_NOT_FOUND, "file not found");
-+      return grub_error (GRUB_ERR_FILE_NOT_FOUND, "file `%s' not found", path);
-     }
- 
-   if (!path || path[0] != '/')
-diff --git a/grub-core/fs/hfs.c b/grub-core/fs/hfs.c
-index cb7679e..6f27c69 100644
---- a/grub-core/fs/hfs.c
-+++ b/grub-core/fs/hfs.c
-@@ -921,7 +921,7 @@ grub_hfs_find_dir (struct grub_hfs_data *data, const char *path,
-       if (! grub_hfs_find_node (data, (char *) &key, data->cat_root,
- 				0, (char *) &fdrec.frec, sizeof (fdrec.frec)))
- 	{
--	  grub_error (GRUB_ERR_FILE_NOT_FOUND, "file not found");
-+	  grub_error (GRUB_ERR_FILE_NOT_FOUND, "file `%s' not found", origpath);
- 	  goto fail;
- 	}
- 
-diff --git a/grub-core/fs/jfs.c b/grub-core/fs/jfs.c
-index c131169..36ec5fd 100644
---- a/grub-core/fs/jfs.c
-+++ b/grub-core/fs/jfs.c
-@@ -699,7 +699,7 @@ grub_jfs_find_file (struct grub_jfs_data *data, const char *path)
-     }
- 
-   grub_jfs_closedir (diro);
--  grub_error (GRUB_ERR_FILE_NOT_FOUND, "file not found");
-+  grub_error (GRUB_ERR_FILE_NOT_FOUND, "file `%s' not found", path);
-   return grub_errno;
- }
- 
-diff --git a/grub-core/fs/minix.c b/grub-core/fs/minix.c
-index 64a64cc..055f890 100644
---- a/grub-core/fs/minix.c
-+++ b/grub-core/fs/minix.c
-@@ -424,7 +424,7 @@ grub_minix_find_file (struct grub_minix_data *data, const char *path)
-       pos += sizeof (ino) + data->filename_size;
-     } while (pos < GRUB_MINIX_INODE_SIZE (data));
- 
--  grub_error (GRUB_ERR_FILE_NOT_FOUND, "file not found");
-+  grub_error (GRUB_ERR_FILE_NOT_FOUND, "file `%s' not found", path);
-   return grub_errno;
- }
- 
-diff --git a/grub-core/fs/ufs.c b/grub-core/fs/ufs.c
-index 86fe8af..0f4ea00 100644
---- a/grub-core/fs/ufs.c
-+++ b/grub-core/fs/ufs.c
-@@ -514,7 +514,7 @@ grub_ufs_find_file (struct grub_ufs_data *data, const char *path)
-       pos += grub_le_to_cpu16 (dirent.direntlen);
-     } while (pos < INODE_SIZE (data));
- 
--  grub_error (GRUB_ERR_FILE_NOT_FOUND, "file not found");
-+  grub_error (GRUB_ERR_FILE_NOT_FOUND, "file `%s' not found", path);
-   return grub_errno;
- }
- 
+As You can see, in second kind of test is full/low speed working even if
+it is connected to root port (EHCI/UHCI shared).
 
---MIMEBOUNDARY--
+The only one thing, which is not working, is low speed HID device
+connected via USB 2.0 hub (because in both cases the USB 2.0 hub is
+handled  by EHCI). As I wrote, I suspect some bulk->interrupt
+transaction conflict inside USB 2.0 hub when it is done via Split
+Transaction from EHCI. I did not study USB 2.0 and EHCI specifications
+too deeply to be sure...
+
+There could be little bit another but related possible issue:
+Driver is currently very simple and it does not test how many ports of
+companion controllers are used and if some of them is free or not -> I
+don't know what can happen in case when there is no free port of
+companion controller - I cannot test it on my HW... Vladimir wrote it
+has HW which has no companion controllers, so he can test it...
+
+
+To Vladimir:
+
+Ufff, You sent a lot of comments... :-)
+Note, it is first working/tested version... My main problem is the time,
+so I wrote it piece by piece through approx. half of year, often I
+forgot what I did before... - so the code looks like it looks...
+
+I will rewrite some part according to Your comments but don't expect it
+too early...
+
+
+Answers/questions to most of Your comments:
+
+... macro->inline func. - I like macros... :-) But You are right.
+
+... run indent - Why not. But what options of indent are preferred for
+GRUB source ? I can set in the same way also my favorite editor (Geany)
+to prevent necessity of such source code additional processing.
+
+... __attribute__((packed)) - I remember, we probably discussed the same
+thing on OHCI/UHCI in past. In these drivers are such attributes still
+used for HW structures. I think it is more safe - we probably cannot
+assume that compiler will align structure members to 32 bits.
+
+... only 32 bits - The driver is very simple, similarly as UHCI driver.
+EHCI can support memory higher than 4G but I currently don't care about
+it, I fill all related registers with zero... I cannot test it (my
+computer is little bit older and cannot use more than 4GB RAM...) and,
+generally, I don't have experiences with 64 bits...
+Similarly, to be simple, driver currently does not use DMA allocations
+(as UHCI driver) - there is too much work with it... :-) - some thing
+should be done little bit different because in GRUB is missing some
+function which can convert DMA address to virtual address and vice
+versa. I made some helping functions in OHCI driver but I am not sure if
+these functions are safe because of possible not continuous DMA memory -
+or does the function grub_memalign_dma32 ensure that whole allocated
+memory is continuous in both DMA and virtual spaces in every case ? (It
+is maybe stupid question but I don't want to study whole GRUB code
+related to memory management, additionally, I don't know details about
+memory management of non-x86 architectures...).
+
+Under term "full 64-bit compatible" I understand that any register,
+QH/TD structure and any buffer data can be above 4G - maybe it is wrong
+from my side.
+So, to be fully 64-bit compatible, if memory for framelist, QH and TD is
+allocated above 4G, CTRLDSSEGMENT register should be properly set - and,
+additionally, framelist, QH and TD should be in the same 4G memory area
+and should not cross any 4G boundary.
+Of course, CTRLDSSEGMENT register is set to zero in current driver
+version and similarly also higher dwords of buffer address are set to
+zero inside QH/TD structures - but it is also 32-bit simplification
+because it assumes that memory of transfer buffer is below 4G in every
+case.
+
+... "No need to specifically exclude those. Just zero-pad address." -
+Hm, I think it could be not so easy because (base_h !=0) means that EHCI
+I/O memory registers are mapped above 4G... Maybe stupid question - does
+it work access to mapped I/O in this case properly in GRUB ?
+
+... "e->iobase should have volatile attribute" - I have related but
+probably stupid question - why does work evaluation of QH/TD values in
+runtime properly even if related variables are not declared as
+"volatile" ? (It is the same in UHCI/OHCI drivers.)
+AFAIK "volatile" should be used for variables which can be modified
+"outside" of compiler code, i.e. by HW/DMA. So, I cannot understand why
+for example e->iobase should be "volatile" (even if this variable cannot
+be changed by HW/DMA - but, of course, values of memory area related to
+this pointer can be changed by HW - maybe this is the reason (?)) and
+structures QH/TD need not to be "volatile" even if their values can be
+changed by HW/DMA... ???
+
+... "Arithmetics with PCI address aren't guaranteed to be available or
+to behave in a sane way." - Hm, yes, I change it to usual construction -
+read whole DWORD, change only one bit and write it back.
+I will also add the "hard way" of ownership as You propose.
+
+Best regards
+Ales
+
 
