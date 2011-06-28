@@ -1,50 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1QbQMI-0003f6-Ry
-	for mharc-grub-devel@gnu.org; Tue, 28 Jun 2011 00:57:10 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:54178)
+	id 1QbSta-0006yp-S8
+	for mharc-grub-devel@gnu.org; Tue, 28 Jun 2011 03:39:42 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:40550)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1QbQMF-0003eV-Uc
-	for grub-devel@gnu.org; Tue, 28 Jun 2011 00:57:09 -0400
+	(envelope-from <Bernhard.Treutwein@Verwaltung.Uni-Muenchen.DE>)
+	id 1QbStT-0006yj-CC
+	for grub-devel@gnu.org; Tue, 28 Jun 2011 03:39:41 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1QbQMD-0002I1-1P
-	for grub-devel@gnu.org; Tue, 28 Jun 2011 00:57:07 -0400
-Received: from mail-ww0-f41.google.com ([74.125.82.41]:56166)
+	(envelope-from <Bernhard.Treutwein@Verwaltung.Uni-Muenchen.DE>)
+	id 1QbStR-00057x-7w
+	for grub-devel@gnu.org; Tue, 28 Jun 2011 03:39:35 -0400
+Received: from mailto2.verwaltung.uni-muenchen.de ([141.84.149.7]:48566)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1QbQMC-0002Hl-Kb
-	for grub-devel@gnu.org; Tue, 28 Jun 2011 00:57:04 -0400
-Received: by wwi14 with SMTP id 14so2604008wwi.0
-	for <grub-devel@gnu.org>; Mon, 27 Jun 2011 21:57:03 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	bh=MO2RL57GLjLdrtvs8PfR8TddEezRxP1ajBpthnuxXDA=;
-	b=WEmpsfLp9JLbxPsJ7/eIf51167/zrUawok7GjmOWt0CD7DkZmmYbp1mefVNWs67JCv
-	/64IlwTRM9CFBCJTLBsf6koT9c/nh5Z4zPbN22b8p//hWLfj1a3SsSUnIGG3TAExq/Dk
-	B7l5Fcp45NCVjd2cioDV0DbaB2EHa448lWCWU=
-Received: by 10.216.16.79 with SMTP id g57mr3900442weg.74.1309237023180;
-	Mon, 27 Jun 2011 21:57:03 -0700 (PDT)
-Received: from debian.x201.phnet (68-33.203-62.cust.bluewin.ch [62.203.33.68])
-	by mx.google.com with ESMTPS id
-	w58sm3079073weq.25.2011.06.27.21.57.01
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Mon, 27 Jun 2011 21:57:02 -0700 (PDT)
-Message-ID: <4E095F1C.3020404@gmail.com>
-Date: Tue, 28 Jun 2011 06:57:00 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.2.17) Gecko/20110606 Iceowl/1.0b2 Icedove/3.1.10
+	(envelope-from <Bernhard.Treutwein@Verwaltung.Uni-Muenchen.DE>)
+	id 1QbStR-00057Z-2g
+	for grub-devel@gnu.org; Tue, 28 Jun 2011 03:39:33 -0400
+X-IronPort-AV: E=McAfee;i="5400,1158,6390"; a="2074371"
+X-IronPort-AV: E=Sophos;i="4.65,436,1304287200"; d="asc'?scan'208";a="2074371"
+Received: from ex2.zuv.uni-muenchen.de ([172.23.2.108])
+	by smtpout2.verwaltung.uni-muenchen.de with ESMTP;
+	28 Jun 2011 09:39:29 +0200
+Content-class: urn:content-classes:message
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Subject: Re: bug with install with cygwin
-References: <4E0932DF.6040502@gmail.com>
-In-Reply-To: <4E0932DF.6040502@gmail.com>
-X-Enigmail-Version: 1.1.2
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enigB23833FF2D052CF2FF8BC5F3"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 74.125.82.41
+Content-Type: multipart/mixed; boundary="----_=_NextPart_001_01CC3566.83AE180C"
+X-MimeOLE: Produced By Microsoft Exchange V6.5
+Subject: RE: grub-mklayout - different input format?
+Date: Tue, 28 Jun 2011 09:39:29 +0200
+Message-ID: <239CEBDEE83EB949A48B6DB812AA19F60368300C@ex2.zuv.uni-muenchen.de>
+In-Reply-To: <20110613163606.GJ23533@riva.ucam.org>
+X-MS-Has-Attach: yes
+X-MS-TNEF-Correlator: 
+Thread-Topic: grub-mklayout - different input format?
+Thread-Index: Acw1ZoNC7uN7YyNJTQ2oGHWZtFWvqA==
+From: "Treutwein Bernhard" <Bernhard.Treutwein@Verwaltung.Uni-Muenchen.DE>
+To: "Colin Watson" <cjwatson@ubuntu.com>
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 141.84.149.7
+Cc: The development of GNU GRUB <grub-devel@gnu.org>,
+	Vladimir 'f-coder/phcoder' Serbinenko <phcoder@gmail.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -57,45 +51,118 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 28 Jun 2011 04:57:09 -0000
+X-List-Received-Date: Tue, 28 Jun 2011 07:39:41 -0000
+
+This is a multi-part message in MIME format.
+
+------_=_NextPart_001_01CC3566.83AE180C
+Content-Type: text/plain;
+	charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
+
+Dear Colin,
+
+according to Vladimir "phcoder" mail (see atachment)=20
+grub-mklayout understands only the format delivered=20
+by ckbcomp and not the general keymaps(5) format.
+
+Please revert the comitted help text bevor somebody else
+gets unusable keyboards ...
+
+regards
+--
+  Bernhard Treutwein
+=20
+
+> -----Original Message-----
+> From: Colin Watson [mailto:cjwatson@ubuntu.com]=20
+> Sent: Monday, June 13, 2011 6:36 PM
+> To: The development of GNU GRUB
+> Cc: help-grub@gnu.org
+> Subject: Re: grub-mklayout - different input format?
+>=20
+[...]
+> >=20
+> > Is the format understood by grub-mklayout the keymaps(5) format?
+>=20
+> Yes, it is.
+>=20
+[...]
+>=20
+> I have committed improved text for future versions of the manual page,
+> adding the line:
+>=20
+>   grub-mklayout processes a keyboard layout description in keymaps(5)
+>   format into a format that can be used by GRUB's keymap command.
+>=20
+> --=20
+> Colin Watson                                      =20
+> [cjwatson@ubuntu.com]
+>=20
+>=20
+>=20
+
+------_=_NextPart_001_01CC3566.83AE180C
+Content-Type: message/rfc822
+Content-Transfer-Encoding: 7bit
+
+Content-class: urn:content-classes:message
+MIME-Version: 1.0
+X-MimeOLE: Produced By Microsoft Exchange V6.5
+Subject: Re: grub-mklayout - errors & unusable keyboard
+Content-Type: multipart/signed;
+	protocol="application/pgp-signature";
+	micalg=pgp-sha512;
+	boundary="------------enigACCF96D75477B700818FAAD9"
+Date: Mon, 27 Jun 2011 16:43:19 +0200
+Message-ID: <4E089707.4090909@gmail.com>
+In-Reply-To: <239CEBDEE83EB949A48B6DB812AA19F603682C1F@ex2.zuv.uni-muenchen.de>
+X-MS-Has-Attach: yes
+X-MS-TNEF-Correlator: 
+References: <239CEBDEE83EB949A48B6DB812AA19F603682C1F@ex2.zuv.uni-muenchen.de>
+From: "Vladimir 'f-coder/phcoder' Serbinenko" <phcoder@gmail.com>
+To: "Treutwein Bernhard" <Bernhard.Treutwein@Verwaltung.Uni-Muenchen.DE>,
+	"The development of GRUB 2" <grub-devel@gnu.org>
+Reply-To: "The development of GNU GRUB" <grub-devel@gnu.org>
 
 This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigB23833FF2D052CF2FF8BC5F3
+--------------enigACCF96D75477B700818FAAD9
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On 28.06.2011 03:48, J.V. wrote:
-> I have two disks in my system (neither of which are Linux).
+On 27.06.2011 16:16, Treutwein Bernhard wrote:
+> Hi Vladimir,
 >
-> Disk 1:    Windows 7 on (Sata connection 1)
-> Disk 2:    VMWare ESXi (Sata connection 2)
+>> Filing a bug won't help me get more time to it. It would be much more
+>> use if you supply the pairs of symbolic names and codepoints.
+> The problem is (currently) that there a *lots* of unknown keys and
+> I don't really know to which codepoints and or funtion keys these=20
+> belong. See also attached list of error messages and the keymap=20
+> which produced these errors. This keymap is fully compliant with=20
+> the definition given in keymaps(5).
+I'm fine with what grub-mklayout is able to do right now. I'm not
+interested in reading through the tons of docs to know what the complete
+definition is. If you're bothered by these problems, supply me with
+either a patch or a definition which can be relatively easily
+transformed into the code. Ideally a table which maps the symbols that
+you have to what ckbcomp would have generated, possibly with wildcards.
+> The guy who helped me to track down the problem has offered to=20
+> write a complete parser, which will produce a table of the=20
+> following form
 >
-> The only way I could get grub (1.98) installed on the Windows 7 disk
-> was to install cygwin and use the grub utilities there.
+> state  keynumber  actioncode
 >
-Please don't submit same message to 2 MLs
-> I did a grub-install and then grub-mkconfig -o /boot/grub/grub.cfg
 >
-> After rebooting, I was taken to the grub> prompt
+> where state      reflects the shift/modifier state
+>       keynumber  a hex code fo the key in question
+>       actioncode a codepoint for printable characters or
+>                  symbol name for function keys
 >
-> I should have been given a graphical selection of the two OS's on the
-> two disks that I have.
+> this table should be easily parseable for grub-mklayout.
 >
-> =3D> It was not possible to install grub using CentOS 5.6 live CD or
-> CentOS 5.6 Installation CD so had to use cygwin.
->
-> If this bug is fixed, please let me know or provide a tracking number
-> as I would like to use grub.  Until then am using a hacked version of
-> System Commander (commercial).
->
-> J.V.
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
-
+This would require almost complete rewrite of grub-mklayout. Again, not
+interested in those.
+We're in doocracy, best way to get anything done is to do it yourself
 
 --=20
 Regards
@@ -103,7 +170,7 @@ Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
 
---------------enigB23833FF2D052CF2FF8BC5F3
+--------------enigACCF96D75477B700818FAAD9
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -112,10 +179,14 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.11 (GNU/Linux)
 Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-iF4EAREKAAYFAk4JXxwACgkQNak7dOguQgm3pwD+JXMJUvR5FNQuemJ1SUKTUJqj
-odGjRBmbmwtEM0nxSBAA/0p/aTutHL8KPJVy/EtztuQNHgV1P4TM89egpr+oBaAn
-=gIJe
+iF4EAREKAAYFAk4IlwcACgkQNak7dOguQgkVHwD7BjBHow50PQm/hRWc4pwjUo7R
+p7Ji5W2pFxdWk0AuBQcA/0id0B1kyaXxRylpyBF+ZNLH+kyGPXEya0a1qGY4eK/t
+=0CVN
 -----END PGP SIGNATURE-----
 
---------------enigB23833FF2D052CF2FF8BC5F3--
+--------------enigACCF96D75477B700818FAAD9--
+
+
+
+------_=_NextPart_001_01CC3566.83AE180C--
 
