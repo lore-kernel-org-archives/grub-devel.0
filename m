@@ -1,40 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1QbUyX-0006KH-KR
-	for mharc-grub-devel@gnu.org; Tue, 28 Jun 2011 05:52:57 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:60433)
+	id 1QbVqM-0000gD-Am
+	for mharc-grub-devel@gnu.org; Tue, 28 Jun 2011 06:48:34 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:59910)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1QbUyU-0006K7-MP
-	for grub-devel@gnu.org; Tue, 28 Jun 2011 05:52:55 -0400
+	(envelope-from <neverforget_2002@163.com>) id 1QbVqI-0000fx-RC
+	for grub-devel@gnu.org; Tue, 28 Jun 2011 06:48:32 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1QbUyT-0004g7-H8
-	for grub-devel@gnu.org; Tue, 28 Jun 2011 05:52:54 -0400
-Received: from smarthost03.mail.zen.net.uk ([212.23.3.142]:57900)
+	(envelope-from <neverforget_2002@163.com>) id 1QbVqH-0006ub-I9
+	for grub-devel@gnu.org; Tue, 28 Jun 2011 06:48:30 -0400
+Received: from m50-134.163.com ([123.125.50.134]:50764)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1QbUyT-0004fy-9t
-	for grub-devel@gnu.org; Tue, 28 Jun 2011 05:52:53 -0400
-Received: from [82.69.40.219] (helo=riva.pelham.vpn.ucam.org)
-	by smarthost03.mail.zen.net.uk with esmtps
-	(TLS-1.0:RSA_AES_256_CBC_SHA1:32) (Exim 4.63)
-	(envelope-from <cjwatson@ubuntu.com>) id 1QbUyP-0008Ad-De
-	for grub-devel@gnu.org; Tue, 28 Jun 2011 09:52:51 +0000
-Received: from cjwatson by riva.pelham.vpn.ucam.org with local (Exim 4.72)
-	(envelope-from <cjwatson@ubuntu.com>) id 1QbUyO-0003OS-VU
-	for grub-devel@gnu.org; Tue, 28 Jun 2011 10:52:49 +0100
-Date: Tue, 28 Jun 2011 10:52:46 +0100
-From: Colin Watson <cjwatson@ubuntu.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: r3172 regresses background_color handling
-Message-ID: <20110628095246.GZ23533@riva.ucam.org>
-References: <20110627154614.GX23533@riva.ucam.org> <4E08AD8B.7020407@gmail.com>
+	(envelope-from <neverforget_2002@163.com>) id 1QbVqG-0006sj-Dy
+	for grub-devel@gnu.org; Tue, 28 Jun 2011 06:48:29 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Received:Message-ID:Date:From:User-Agent:
+	MIME-Version:To:Subject:References:In-Reply-To:Content-Type;
+	bh=7Ot79+dvD7h5GSKziTsak0fs4fQHemg6WXlf6CowoG8=; b=Tpw2bLbg3p52y
+	ztUMTNZcm72UquX5Xb8W3lSxz12G+DkS06o/QAa8e8iI9guOk46sJyaDxXE4qpNc
+	zs8EpJknQPEUZLg55/n5bpXVTKMjsp/qmJXPPW2QtG9t3YyynaOiouiBLBED9l7m
+	68WC1vaHhT+a27f7YFi8Ip8035K0eQ=
+Received: from [10.2.8.35] (unknown [152.104.150.33])
+	by smtp4 (Coremail) with SMTP id DtGowLArwpbFpglOINxvAA--.151S2;
+	Tue, 28 Jun 2011 18:02:46 +0800 (CST)
+Message-ID: <4E09A6C7.5090205@163.com>
+Date: Tue, 28 Jun 2011 18:02:47 +0800
+From: Cui Lei <neverforget_2002@163.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
+	rv:1.9.2.17) Gecko/20110516 Thunderbird/3.1.10
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <4E08AD8B.7020407@gmail.com>
-User-Agent: Mutt/1.5.20 (2009-06-14)
-X-Originating-Smarthost03-IP: [82.69.40.219]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-X-Received-From: 212.23.3.142
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: Grub2 can not detect usb disk
+References: <4E030EF9.4060907@163.com>	<4E034071.9040205@gmail.com>	<4E03FD0C.2060400@163.com>	<4E084A56.1030908@163.com>	<4E084D04.4040001@gmail.com>	<4E0855C6.8060704@viatech.com.cn>	<4E085945.3010408@gmail.com>	<4E092C1B.70906@viatech.com.cn>	<4E095F02.9050504@gmail.com>	<4E0994B7.4080408@viatech.com.cn>
+	<4E099895.4060808@gmail.com>
+In-Reply-To: <4E099895.4060808@gmail.com>
+Content-Type: multipart/alternative;
+	boundary="------------020406060500040504070202"
+X-CM-TRANSID: DtGowLArwpbFpglOINxvAA--.151S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Cw17Xr4kJry8CryDJw1kZrb_yoW8Jw1DpF
+	Z8WF4xCrZ5G34kAanFv3W7JrWvvryxXFn8Zr1rXryUtFyUXa1DA348tFn8Cw15Aw4fta45
+	AFW5Cw1UAFZ2va7anT9S1TB71UUUUUUqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j-fHUUUUUU=
+X-CM-SenderInfo: pqhyv25iruwvdwbsiiqs6rljoofrz/xtbBDgpsNkX0ZRZ6aAAAsO
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6, seldom 2.4 (older,
+	4)
+X-Received-From: 123.125.50.134
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -47,94 +56,121 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 28 Jun 2011 09:52:56 -0000
+X-List-Received-Date: Tue, 28 Jun 2011 10:48:32 -0000
 
-On Mon, Jun 27, 2011 at 06:19:23PM +0200, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
-> On 27.06.2011 17:46, Colin Watson wrote:
-> > What's the best fix for this?  grub_gfxterm_fullscreen can run before
-> > the virtual screen is set up, so I don't think I can just use
-> > virtual_screen.bg_color_display.  Can we go back to having
-> > grub_gfxterm_fullscreen called once on startup and then only on error
-> > paths, which I think was the previous behaviour?
-> 
-> The reason to run it there is to avoid that gfxterm stays in some stuck
-> mode if theme loading fails midway.
+This is a multi-part message in MIME format.
+--------------020406060500040504070202
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-OK.  How about this patch then?
+Sorry , I don't know what the meaning of the "bisect" and how to do?
+Could you tell me some message in detail ?
+Thanks a lot.
 
-2011-06-28  Colin Watson  <cjwatson@ubuntu.com>
+BRs,
 
-	* grub-core/term/gfxterm.c (grub_virtual_screen_setup): Use
-	default_bg_color rather than black.
-	(grub_gfxterm_fullscreen): Likewise.
-	(grub_gfxterm_background_color_cmd): Save new background color in
-	default_bg_color.
+Rock.
 
-=== modified file 'grub-core/term/gfxterm.c'
---- grub-core/term/gfxterm.c	2011-04-21 10:07:10 +0000
-+++ grub-core/term/gfxterm.c	2011-06-28 09:33:26 +0000
-@@ -131,6 +131,7 @@ static unsigned int bitmap_width;
- static unsigned int bitmap_height;
- static struct grub_video_bitmap *bitmap;
- static int blend_text_bg;
-+static grub_video_rgba_color_t default_bg_color = { 0, 0, 0, 0 };
- 
- static struct grub_dirty_region dirty_region;
- 
-@@ -266,7 +267,8 @@ grub_virtual_screen_setup (unsigned int
- 
-   grub_video_set_active_render_target (render_target);
- 
--  virtual_screen.bg_color_display = grub_video_map_rgba(0, 0, 0, 0);
-+  virtual_screen.bg_color_display =
-+    grub_video_map_rgba_color (default_bg_color);
- 
-   /* Clear out text buffer. */
-   for (i = 0; i < virtual_screen.columns * virtual_screen.rows; i++)
-@@ -338,8 +340,8 @@ grub_gfxterm_fullscreen (void)
-   double_redraw = mode_info.mode_type & GRUB_VIDEO_MODE_TYPE_DOUBLE_BUFFERED
-     && !(mode_info.mode_type & GRUB_VIDEO_MODE_TYPE_UPDATING_SWAP);
- 
--  /* Make sure screen is black.  */
--  color = grub_video_map_rgb (0, 0, 0);
-+  /* Make sure screen is set to the default background color.  */
-+  color = grub_video_map_rgba_color (default_bg_color);
-   grub_video_fill_rect (color, 0, 0, mode_info.width, mode_info.height);
-   if (double_redraw)
-     {
-@@ -1189,7 +1191,6 @@ static grub_err_t
- grub_gfxterm_background_color_cmd (grub_command_t cmd __attribute__ ((unused)),
-                                    int argc, char **args)
- {
--  grub_video_rgba_color_t color;
-   struct grub_video_render_target *old_target;
- 
-   if (argc != 1)
-@@ -1199,7 +1200,7 @@ grub_gfxterm_background_color_cmd (grub_
-   if (grub_video_get_info (NULL) != GRUB_ERR_NONE)
-     return grub_errno;
- 
--  if (grub_video_parse_color (args[0], &color) != GRUB_ERR_NONE)
-+  if (grub_video_parse_color (args[0], &default_bg_color) != GRUB_ERR_NONE)
-     return grub_errno;
- 
-   /* Destroy existing background bitmap if loaded.  */
-@@ -1216,9 +1217,10 @@ grub_gfxterm_background_color_cmd (grub_
-      compatible with the text layer.  */
-   grub_video_get_active_render_target (&old_target);
-   grub_video_set_active_render_target (text_layer);
--  virtual_screen.bg_color = grub_video_map_rgba_color (color);
-+  virtual_screen.bg_color = grub_video_map_rgba_color (default_bg_color);
-   grub_video_set_active_render_target (old_target);
--  virtual_screen.bg_color_display = grub_video_map_rgba_color (color);
-+  virtual_screen.bg_color_display =
-+    grub_video_map_rgba_color (default_bg_color);
-   blend_text_bg = 1;
- 
-   /* Mark whole screen as dirty.  */
+> On 28.06.2011 10:45, Rock Cui wrote:
+>> I had tried to use the grub1.99rc2 as a payload of coreboot at the
+>> beginning, but it can not boot my machine,
+> Could you try to bisect? Recent bzr worked fine in qemu+coreboot. Your
+> machine may present some special aspect and bisect is probably the
+> fastest way in your case.
+>> so I changed to 1.98
+> As I said USB support in 1.98 wasn't good enough. Basically it worked
+> only in qemu.
+>> , then booting succeed. I want to insmod the uhci.mod and usbms.mod to
+>> support USB,
+>> but they are not exit in my build folder. If I run "configure" with
+>> "--with-platform=pc", they will be there, but
+>> with "--with-platform=coreboot", I can not found them. I don't know
+>> what should I do to get them for i386-coreboot, so I use the two
+>> modules which were built with "--with-platform=pc" in my payload.elf.
+> USB modules weren't enabled in 1.98 on coreboot.
+>> Surprising, they can be insmoded and run in the grub-shell , but
+>> unfortunately, I got those logs, they can not
+>> work.
+> it's already surprising they didn't crash GRUB altogether.
+>
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
-Thanks,
 
--- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+--------------020406060500040504070202
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+  <head>
+    <meta content="text/html; charset=UTF-8" http-equiv="Content-Type">
+  </head>
+  <body text="#000000" bgcolor="#ffffff">
+    Sorry , I don't know what the meaning of the "bisect" and how to do?<br>
+    Could you tell me some message in detail ? <br>
+    Thanks a lot. <br>
+    <br>
+    BRs,<br>
+    <br>
+    Rock.<br>
+    <br>
+    <blockquote cite="mid:4E099895.4060808@gmail.com" type="cite">
+      <pre wrap="">On 28.06.2011 10:45, Rock Cui wrote:
+</pre>
+      <blockquote type="cite">
+        <pre wrap="">I had tried to use the grub1.99rc2 as a payload of coreboot at the
+beginning, but it can not boot my machine,
+</pre>
+      </blockquote>
+      <pre wrap="">Could you try to bisect? Recent bzr worked fine in qemu+coreboot. Your
+machine may present some special aspect and bisect is probably the
+fastest way in your case.
+</pre>
+      <blockquote type="cite">
+        <pre wrap="">so I changed to 1.98
+</pre>
+      </blockquote>
+      <pre wrap="">As I said USB support in 1.98 wasn't good enough. Basically it worked
+only in qemu.
+</pre>
+      <blockquote type="cite">
+        <pre wrap="">, then booting succeed. I want to insmod the uhci.mod and usbms.mod to
+support USB,
+but they are not exit in my build folder. If I run "configure" with
+"--with-platform=pc", they will be there, but
+with "--with-platform=coreboot", I can not found them. I don't know
+what should I do to get them for i386-coreboot, so I use the two
+modules which were built with "--with-platform=pc" in my payload.elf.
+</pre>
+      </blockquote>
+      <pre wrap="">USB modules weren't enabled in 1.98 on coreboot.
+</pre>
+      <blockquote type="cite">
+        <pre wrap="">Surprising, they can be insmoded and run in the grub-shell , but
+unfortunately, I got those logs, they can not
+work.
+</pre>
+      </blockquote>
+      <pre wrap="">it's already surprising they didn't crash GRUB altogether.
+
+</pre>
+      <pre wrap="">
+<fieldset class="mimeAttachmentHeader"></fieldset>
+_______________________________________________
+Grub-devel mailing list
+<a class="moz-txt-link-abbreviated" href="mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a>
+<a class="moz-txt-link-freetext" href="https://lists.gnu.org/mailman/listinfo/grub-devel">https://lists.gnu.org/mailman/listinfo/grub-devel</a>
+</pre>
+    </blockquote>
+    <br>
+  </body>
+</html>
+
+--------------020406060500040504070202--
+
 
