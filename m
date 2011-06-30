@@ -1,34 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1QcHVk-0006jQ-Qu
-	for mharc-grub-devel@gnu.org; Thu, 30 Jun 2011 09:42:29 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:39411)
+	id 1QcHXe-0007CR-RP
+	for mharc-grub-devel@gnu.org; Thu, 30 Jun 2011 09:44:27 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:39784)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1QcHVg-0006iD-CN
-	for grub-devel@gnu.org; Thu, 30 Jun 2011 09:42:26 -0400
+	(envelope-from <phcoder@gmail.com>) id 1QcHXb-0007Bf-U0
+	for grub-devel@gnu.org; Thu, 30 Jun 2011 09:44:25 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1QcHVe-0001nS-1d
-	for grub-devel@gnu.org; Thu, 30 Jun 2011 09:42:23 -0400
-Received: from mail-wy0-f169.google.com ([74.125.82.169]:64708)
+	(envelope-from <phcoder@gmail.com>) id 1QcHXZ-00020Q-UD
+	for grub-devel@gnu.org; Thu, 30 Jun 2011 09:44:23 -0400
+Received: from mail-wy0-f169.google.com ([74.125.82.169]:47570)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1QcHVd-0001nH-Ir
-	for grub-devel@gnu.org; Thu, 30 Jun 2011 09:42:21 -0400
-Received: by wyg36 with SMTP id 36so1917657wyg.0
-	for <grub-devel@gnu.org>; Thu, 30 Jun 2011 06:42:19 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1QcHXZ-00020K-Fq
+	for grub-devel@gnu.org; Thu, 30 Jun 2011 09:44:21 -0400
+Received: by wyg36 with SMTP id 36so1919341wyg.0
+	for <grub-devel@gnu.org>; Thu, 30 Jun 2011 06:44:20 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:x-enigmail-version:content-type;
-	bh=fcPWsPz7kx0+sE6elRFSrJqVj96ZIW5W5yOVc0XK0vg=;
-	b=SFDCGuUaxuKZeVEX7QuRh/0IT+saVO78byUS6BFRidryDm3mHm6ZneuOQLeas5oOtM
-	uONlrjiXvzg2Afv8Lc0VwrM5TmdBCs8qQTJVEQkITtjOQ481aqUE47gQKEtiRiNQmJIW
-	kg5ESm87Yicok+c1nuI0C2iwYcvoHcS3fztUU=
-Received: by 10.227.12.20 with SMTP id v20mr1874788wbv.42.1309441339651;
-	Thu, 30 Jun 2011 06:42:19 -0700 (PDT)
+	bh=VejfYJzqJrvnj0dCAsX0jhAfH+0YQHsZUsWKcQ6hBgk=;
+	b=pKH1S6N7w133vwfcZIiWRWG1rLk4naT+KCL2J6OXC9a+PE8PaK5u4a3/xhWxGlC5OO
+	R1uLHfVNXNAiDmvZYLK+QKaSyzlCBg/N0sULH24ZZVAbj5XWSz1q87VQRU67YLMjYRoL
+	S1rudNqmAvVvQm+WBZ3NG6LEiPe03hNCFohHs=
+Received: by 10.217.7.72 with SMTP id z50mr1732662wes.60.1309441460025;
+	Thu, 30 Jun 2011 06:44:20 -0700 (PDT)
 Received: from debian.x201.phnet (145-1.62-81.cust.bluewin.ch [81.62.1.145])
-	by mx.google.com with ESMTPS id et5sm1645100wbb.16.2011.06.30.06.42.14
+	by mx.google.com with ESMTPS id w58sm1147380weq.25.2011.06.30.06.44.17
 	(version=TLSv1/SSLv3 cipher=OTHER);
-	Thu, 30 Jun 2011 06:42:16 -0700 (PDT)
-Message-ID: <4E0C7D35.8070208@gmail.com>
-Date: Thu, 30 Jun 2011 15:42:13 +0200
+	Thu, 30 Jun 2011 06:44:18 -0700 (PDT)
+Message-ID: <4E0C7DB0.1060503@gmail.com>
+Date: Thu, 30 Jun 2011 15:44:16 +0200
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
@@ -42,7 +42,7 @@ In-Reply-To: <4E0BE1A5.6060009@163.com>
 X-Enigmail-Version: 1.1.2
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="------------enig975F6D8337F8574F563D622D"
+	boundary="------------enig3E5ED6F4EC2DF19AE0C9CA57"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
 X-Received-From: 74.125.82.169
 X-BeenThere: grub-devel@gnu.org
@@ -57,10 +57,10 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 30 Jun 2011 13:42:26 -0000
+X-List-Received-Date: Thu, 30 Jun 2011 13:44:26 -0000
 
 This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig975F6D8337F8574F563D622D
+--------------enig3E5ED6F4EC2DF19AE0C9CA57
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
@@ -69,9 +69,7 @@ On 30.06.2011 04:38, Cui Lei wrote:
 > the r2348. The r2349 can not boot it.
 > So I checked out the changelog from 2348 to 2349 :
 >
-Ironically I did it because i386-coreboot didn't work in my tests. Could
-you send me the first 128K of /dev/mem ? Meanwhile you can try
-i386-multiboot port.
+=2Econfig from coreboot would be useful as well
 > /**********************************************************************=
 ***************************************/
 > =3D=3D=3D modified file 'ChangeLog'
@@ -282,7 +280,7 @@ Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
 
---------------enig975F6D8337F8574F563D622D
+--------------enig3E5ED6F4EC2DF19AE0C9CA57
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -291,10 +289,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.11 (GNU/Linux)
 Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-iF4EAREKAAYFAk4MfTUACgkQNak7dOguQgmapQD/f1CKpsbCLpvlU+c65JN9avCv
-ZsWWm9vdOtXji0pL+eUBAIPu5ILobB4tqv5PoD09K6Zp2mOCSO9qOdpxEOeN7HCo
-=nkBw
+iF4EAREKAAYFAk4MfbAACgkQNak7dOguQgmTPgD/XDI7lKPAdwy+lZ4/s/87M7oX
+CWUzMu+pF+liZUCrZikBAI614hoG5NcwXsV1l23cdToLKn2s3h/3SvPGRW0baLTU
+=0BHS
 -----END PGP SIGNATURE-----
 
---------------enig975F6D8337F8574F563D622D--
+--------------enig3E5ED6F4EC2DF19AE0C9CA57--
 
