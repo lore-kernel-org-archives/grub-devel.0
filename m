@@ -1,42 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1QdPGd-0004eP-SM
-	for mharc-grub-devel@gnu.org; Sun, 03 Jul 2011 12:11:32 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:56350)
+	id 1QdW8C-0005nN-2H
+	for mharc-grub-devel@gnu.org; Sun, 03 Jul 2011 19:31:16 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:43960)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <conathan@gmail.com>) id 1QdPGX-0004ce-C3
-	for grub-devel@gnu.org; Sun, 03 Jul 2011 12:11:29 -0400
+	(envelope-from <gregoire.sutre@gmail.com>) id 1QdW88-0005mZ-JB
+	for grub-devel@gnu.org; Sun, 03 Jul 2011 19:31:13 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <conathan@gmail.com>) id 1QdPGO-0003h3-Rs
-	for grub-devel@gnu.org; Sun, 03 Jul 2011 12:11:25 -0400
-Received: from mail-vw0-f41.google.com ([209.85.212.41]:61826)
+	(envelope-from <gregoire.sutre@gmail.com>) id 1QdW87-0000c3-Aj
+	for grub-devel@gnu.org; Sun, 03 Jul 2011 19:31:12 -0400
+Received: from mail-fx0-f52.google.com ([209.85.161.52]:35693)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <conathan@gmail.com>) id 1QdPGO-0003gr-I8
-	for grub-devel@gnu.org; Sun, 03 Jul 2011 12:11:16 -0400
-Received: by vws4 with SMTP id 4so4149139vws.0
-	for <grub-devel@gnu.org>; Sun, 03 Jul 2011 09:11:14 -0700 (PDT)
+	(envelope-from <gregoire.sutre@gmail.com>) id 1QdW85-0000bP-Qx
+	for grub-devel@gnu.org; Sun, 03 Jul 2011 19:31:10 -0400
+Received: by fxd18 with SMTP id 18so4216208fxd.39
+	for <grub-devel@gnu.org>; Sun, 03 Jul 2011 16:31:07 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	bh=zewlLKHe5av7sOiUnOKLD3Lqmaj3IVeC5A6rrb3y3dQ=;
-	b=KjkqgdjN0BOgPl72Ajo7pRrnhwtfN+vIxTQNs7JAinO4qYIZH9jU67+cvS0AHcvNO1
-	YnhjsPFd72YjNiVCh8U2wkQKjG6LiZBcWKWmYPkXeOZ31ZhzE0BSUcWfbDIJV9fM++oa
-	1Eq5bUtQyrqE1Ca6MdkXsMCwtEXNZPQ2j9huA=
+	h=message-id:date:from:user-agent:mime-version:to:subject
+	:content-type; bh=OGHUl4/4PKMzv+es0AW7PH+OJuRLeOghlR0/uywXPcY=;
+	b=q7wB8VYWeSupFqieflKKjpPx82CqZ8CfgFt3cfROY6GAFXffHFazvVuCcOHak3XG46
+	2mpQ3VT8N37xkUd5psam85BqsFwLPjbXieqPr9sKDv5Tz7TAgsvh+Re5mNevzqO6ejLA
+	g+fCqui6a7uxOxyQg56sErvV5jJZPOkrT9kBc=
+Received: by 10.223.9.217 with SMTP id m25mr8386230fam.122.1309735867622;
+	Sun, 03 Jul 2011 16:31:07 -0700 (PDT)
+Received: from [192.168.1.50] (c2433-1-88-160-112-182.fbx.proxad.net
+	[88.160.112.182])
+	by mx.google.com with ESMTPS id 21sm3990645fay.45.2011.07.03.16.31.06
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Sun, 03 Jul 2011 16:31:06 -0700 (PDT)
+Message-ID: <4E10FBB9.5000008@gmail.com>
+Date: Mon, 04 Jul 2011 01:31:05 +0200
+From: =?ISO-8859-1?Q?Gr=E9goire_Sutre?= <gregoire.sutre@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
+	rv:1.9.2.17) Gecko/20110606 Iceowl/1.0b2 Icedove/3.1.10
 MIME-Version: 1.0
-Received: by 10.52.73.101 with SMTP id k5mr4773962vdv.264.1309709474835; Sun,
-	03 Jul 2011 09:11:14 -0700 (PDT)
-Received: by 10.52.163.69 with HTTP; Sun, 3 Jul 2011 09:11:14 -0700 (PDT)
-In-Reply-To: <4E10326B.5070406@gmail.com>
-References: <4E10326B.5070406@gmail.com>
-Date: Sun, 3 Jul 2011 09:11:14 -0700
-Message-ID: <CAFvYhDAYgZLhmQ28MZqpPm=L4rN=F51wUnnrrzspcN05H6_1Bw@mail.gmail.com>
-Subject: Re: How about boot Virtual Disk Drive like VHD, DSK, VDI, VMDK
-	without bootmgr?
-From: Nathan Coulson <conathan@gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Subject: [PATCH] Sector size on NetBSD
+Content-Type: multipart/mixed; boundary="------------050203030509030709070806"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 209.85.212.41
+X-Received-From: 209.85.161.52
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -49,35 +50,59 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 03 Jul 2011 16:11:30 -0000
+X-List-Received-Date: Sun, 03 Jul 2011 23:31:14 -0000
 
-On Sun, Jul 3, 2011 at 2:12 AM, =EA=B9=80=EB=AF=BC=EC=A4=80 <goodwin7hongya=
-ng@gmail.com> wrote:
-> I think that's impossible because Micro$oft have VHD licence. So this is =
-big
-> dream.
-> However, I think that's possible about booting other virtual disk file wi=
-th
-> only grub2.
->
-> p.s: I'm a korean student. So my translation can't be perfect. Sorry...
+This is a multi-part message in MIME format.
+--------------050203030509030709070806
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 8bit
 
-I had some success using memdisk (from syslinux), for booting floppy images=
-.
+Hi,
 
-linux16 /boot/memdisk
-initrd16 /boot/disk.img
+NetBSD does not know about BLKSSZGET.  The attached patch retrieves
+the sector size from the disk label (for NetBSD).
 
-the floppy image was just dd'd off a real floppy. 1.44mb (Handy for a tech =
-cd)
+Gr�goire
 
-I believe memdisk has options for loading virtual hard drives as well,
- but it loads the images into ram.
+--------------050203030509030709070806
+Content-Type: text/plain;
+ name="patch-sector-size-from-disklabel"
+Content-Transfer-Encoding: 8bit
+Content-Disposition: attachment;
+ filename="patch-sector-size-from-disklabel"
 
---=20
-Nathan Coulson (conathan)
-------
-Location: British Columbia, Canada
-Timezone: PST (-8)
-Webpage: http://www.nathancoulson.com
+=== modified file 'ChangeLog'
+--- ChangeLog	2011-07-02 19:22:19 +0000
++++ ChangeLog	2011-07-03 22:52:47 +0000
+@@ -1,3 +1,8 @@
++2011-07-03  Grégoire Sutre  <gregoire.sutre@gmail.com>
++
++	* grub-core/kern/emu/hostdisk.c (grub_util_biosdisk_open) [__NetBSD__]:
++	Get sector size from disk label.
++
+ 2011-07-02  Grégoire Sutre  <gregoire.sutre@gmail.com>
+ 
+ 	* util/grub-mkconfig.in: Use @PACKAGE@ instead of hardcoded name when
+
+=== modified file 'grub-core/kern/emu/hostdisk.c'
+--- grub-core/kern/emu/hostdisk.c	2011-06-23 20:02:05 +0000
++++ grub-core/kern/emu/hostdisk.c	2011-07-03 22:49:26 +0000
+@@ -301,11 +301,15 @@
+ 	goto fail;
+       }
+ 
++# if defined(__NetBSD__)
++    sector_size = label.d_secsize;
++# else
+     if (ioctl (fd, BLKSSZGET, &sector_size))
+        {
+          close (fd);
+ 	 goto fail;
+        }
++# endif
+ 
+     close (fd);
+ 
+
+--------------050203030509030709070806--
 
