@@ -1,29 +1,29 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1QdzCm-0006r7-3S
-	for mharc-grub-devel@gnu.org; Tue, 05 Jul 2011 02:33:56 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:43145)
+	id 1QdzER-0007Jt-KU
+	for mharc-grub-devel@gnu.org; Tue, 05 Jul 2011 02:35:39 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:43363)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <neverforget_2002@163.com>) id 1QdzCg-0006pv-HV
-	for grub-devel@gnu.org; Tue, 05 Jul 2011 02:33:52 -0400
+	(envelope-from <neverforget_2002@163.com>) id 1QdzEN-0007Iy-IK
+	for grub-devel@gnu.org; Tue, 05 Jul 2011 02:35:37 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <neverforget_2002@163.com>) id 1QdzCe-0005oZ-AA
-	for grub-devel@gnu.org; Tue, 05 Jul 2011 02:33:50 -0400
-Received: from m50-134.163.com ([123.125.50.134]:48254)
+	(envelope-from <neverforget_2002@163.com>) id 1QdzEL-00062K-E3
+	for grub-devel@gnu.org; Tue, 05 Jul 2011 02:35:35 -0400
+Received: from m50-134.163.com ([123.125.50.134]:50018)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <neverforget_2002@163.com>) id 1QdzCc-0005oD-Mc
-	for grub-devel@gnu.org; Tue, 05 Jul 2011 02:33:48 -0400
+	(envelope-from <neverforget_2002@163.com>) id 1QdzEK-00062A-1Z
+	for grub-devel@gnu.org; Tue, 05 Jul 2011 02:35:33 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
 	s=s110527; h=Received:Message-ID:Date:From:User-Agent:
 	MIME-Version:To:Subject:References:In-Reply-To:Content-Type;
-	bh=tT+9OPb+L4w1+Ng/Q+HfkqoJVpbQ56OAR7C2AC05KpM=; b=KyQq73AmUb6te
-	RupcKyXdLj3okWXtF0MTU5NcenfuuyM49jV+Pj2jIDafo5YDxUFaPEJo/uB8BYJ8
-	aK5w/w7KfLkSyHfoNYvAUPM+QYSOjIlIzNLelqYlFTUZOy9oUCvdGgZK3h6TLcWE
-	h1iiZDbTuoIl6phEQa6SvTosKqQSAI=
+	bh=r4jh2XQ1B5JwvFr0YU+zqaOW3kCcnMZVeb8hc4A+/9I=; b=GkPXia/EbIkJ/
+	r1zBoVpY9Oq/V7Z/namKnsnoYRIsVVlAaSlBS/MwXBoKhx6m/xh7udmPkQRcaMUU
+	7CYlwBCSktDJK0EskDFnSc3Gl34s/gW59/846Cmop724z3tNE0NI/yAdRZBBW6tH
+	0NRDwrSK9caOe4uB0HmCnxQShEur+M=
 Received: from [10.2.8.35] (unknown [152.104.150.33])
-	by smtp4 (Coremail) with SMTP id DtGowLD7v5w9sBJOV7YRAQ--.27828S2;
-	Tue, 05 Jul 2011 14:33:34 +0800 (CST)
-Message-ID: <4E12B03E.3070007@163.com>
-Date: Tue, 05 Jul 2011 14:33:34 +0800
+	by smtp4 (Coremail) with SMTP id DtGowLCLdQKvsBJOyb4RAQ--.905S2;
+	Tue, 05 Jul 2011 14:35:27 +0800 (CST)
+Message-ID: <4E12B0B0.3020907@163.com>
+Date: Tue, 05 Jul 2011 14:35:28 +0800
 From: Cui Lei <neverforget_2002@163.com>
 User-Agent: Mozilla/5.0 (X11; Linux i686;
 	rv:5.0) Gecko/20110627 Thunderbird/5.0
@@ -34,15 +34,16 @@ References: <4E030EF9.4060907@163.com>	<4E034071.9040205@gmail.com>	<4E03FD0C.20
 	<4E0BE1A5.6060009@163.com>	<4E0C7D35.8070208@gmail.com>
 	<4E0D3864.4030408@viatech.com.cn>
 	<4E0D6FE3.3070601@viatech.com.cn> <4E0F88B7.70405@gmail.com>
-In-Reply-To: <4E0F88B7.70405@gmail.com>
+	<4E12B03E.3070007@163.com>
+In-Reply-To: <4E12B03E.3070007@163.com>
 Content-Type: multipart/alternative;
-	boundary="------------080104020100050108030102"
-X-CM-TRANSID: DtGowLD7v5w9sBJOV7YRAQ--.27828S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7tr4xXr1rCryDAF43tFyxXwb_yoW8Cw4fpF
-	W8tF1YgrWkJr1DJw1kA34kur4jyrn7Xa4UJr1avr1DCF98Ww4DJa18KrW5W34UJr4rtw45
-	JryUGr15uw48XaUanT9S1TB71UUUUUUqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jD6pPUUUUU=
-X-CM-SenderInfo: pqhyv25iruwvdwbsiiqs6rljoofrz/1tbiLgFzNk0vJJisOwAAsj
+	boundary="------------010706050009050701080507"
+X-CM-TRANSID: DtGowLCLdQKvsBJOyb4RAQ--.905S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7tr4xXr1rCryDAF43tFyxXwb_yoW8ZrW5pF
+	W8tF1YgrWkJF1DJw1kA34kur4jyrn7Xa4DJr1avr1DCF98Ww4DJa18KrW5W34UJr4rtw45
+	Xr1UGr15uw48XaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jDl19UUUUU=
+X-CM-SenderInfo: pqhyv25iruwvdwbsiiqs6rljoofrz/1tbiMQ1zNki4y6qsxQAAsB
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6, seldom 2.4 (older,
 	4)
 X-Received-From: 123.125.50.134
@@ -58,73 +59,72 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 05 Jul 2011 06:33:52 -0000
+X-List-Received-Date: Tue, 05 Jul 2011 06:35:37 -0000
 
 This is a multi-part message in MIME format.
---------------080104020100050108030102
+--------------010706050009050701080507
 Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
 
-I received you reply this monday, then my office PC had a problem ,can 
-not power on, so I write you late.
-I have tried to run "dd", but got "Reading a error address".
-> On 01.07.2011 08:57, Rock Cui wrote:
->> Sorry,I am careless, my log file is not empty, please refer to the
->> attachment.
->>
-> I would also need another memory location for full diagnostics:
-> sudo dd if=/dev/mem of=tables bs=1 count=65536 skip=2146422784
-> Looking at the code, the only way it can hang AFAICT should be fixed by
-> attached patch (mostly guessing)
->>> 1. I have tried the "--with-platform=multiboot" option, but when
->>> booting it show me:
->>> /*********************/
->>> Welcome to GRUB!
->>> out of memory
->>> Aborted.
->>> /*********************/
->>> 2. The /dev/mem you need , how can I get it? I want it should be from
->>> the "/" , then I must enter the ubuntu.
->>> So I use the grub1.98 as coreboot payload and boot my ubuntu11.04.
->>> But when I copy the /dev/mem to a log file with "sudo",
->>> I was told "You can not do it!" : (
+I think the "skip=2146422784" is too big.
+>   I received you reply this monday, then my office PC had a problem 
+> ,can not power on, so I write you late.
+> I have tried to run "dd", but got "Reading a error address".
+>> On 01.07.2011 08:57, Rock Cui wrote:
+>>> Sorry,I am careless, my log file is not empty, please refer to the
+>>> attachment.
 >>>
->>>
->>>> On 30.06.2011 04:38, Cui Lei wrote:
->>>>> I have found the the last version which can boot my machine, it is
->>>>> the r2348. The r2349 can not boot it.
->>>>> So I checked out the changelog from 2348 to 2349 :
->>>>>
->>>> Ironically I did it because i386-coreboot didn't work in my tests.
->>>> Could
->>>> you send me the first 128K of /dev/mem ? Meanwhile you can try
->>>> i386-multiboot port.
+>> I would also need another memory location for full diagnostics:
+>> sudo dd if=/dev/mem of=tables bs=1 count=65536 skip=2146422784
+>> Looking at the code, the only way it can hang AFAICT should be fixed by
+>> attached patch (mostly guessing)
+>>>> 1. I have tried the "--with-platform=multiboot" option, but when
+>>>> booting it show me:
+>>>> /*********************/
+>>>> Welcome to GRUB!
+>>>> out of memory
+>>>> Aborted.
+>>>> /*********************/
+>>>> 2. The /dev/mem you need , how can I get it? I want it should be from
+>>>> the "/" , then I must enter the ubuntu.
+>>>> So I use the grub1.98 as coreboot payload and boot my ubuntu11.04.
+>>>> But when I copy the /dev/mem to a log file with "sudo",
+>>>> I was told "You can not do it!" : (
 >>>>
+>>>>
+>>>>> On 30.06.2011 04:38, Cui Lei wrote:
+>>>>>> I have found the the last version which can boot my machine, it is
+>>>>>> the r2348. The r2349 can not boot it.
+>>>>>> So I checked out the changelog from 2348 to 2349 :
+>>>>>>
+>>>>> Ironically I did it because i386-coreboot didn't work in my tests.
+>>>>> Could
+>>>>> you send me the first 128K of /dev/mem ? Meanwhile you can try
+>>>>> i386-multiboot port.
+>>>>>
+>>>>> _______________________________________________
+>>>>> Grub-devel mailing list
+>>>>> Grub-devel@gnu.org
+>>>>> https://lists.gnu.org/mailman/listinfo/grub-devel
 >>>> _______________________________________________
 >>>> Grub-devel mailing list
 >>>> Grub-devel@gnu.org
 >>>> https://lists.gnu.org/mailman/listinfo/grub-devel
->>>
+>>>>
 >>> _______________________________________________
 >>> Grub-devel mailing list
 >>> Grub-devel@gnu.org
 >>> https://lists.gnu.org/mailman/listinfo/grub-devel
->>>
+>>
 >>
 >> _______________________________________________
 >> Grub-devel mailing list
 >> Grub-devel@gnu.org
 >> https://lists.gnu.org/mailman/listinfo/grub-devel
 >
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
 
 
---------------080104020100050108030102
+--------------010706050009050701080507
 Content-Type: text/html; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
 
@@ -134,28 +134,30 @@ Content-Transfer-Encoding: 7bit
       http-equiv="Content-Type">
   </head>
   <body bgcolor="#FFFFFF" text="#000000">
-    I received you reply this monday, then my office PC had a problem
-    ,can not power on, so I write you late.<br>
-    I have tried to run "dd", but got "Reading a error address". <br>
-    <blockquote cite="mid:4E0F88B7.70405@gmail.com" type="cite">
-      <pre wrap="">On 01.07.2011 08:57, Rock Cui wrote:
+    I think the "skip=2146422784" is too big.<br>
+    <blockquote cite="mid:4E12B03E.3070007@163.com" type="cite">
+      <meta content="text/html; charset=ISO-8859-1"
+        http-equiv="Content-Type">
+      &nbsp; I received you reply this monday, then my office PC had a
+      problem ,can not power on, so I write you late.<br>
+      I have tried to run "dd", but got "Reading a error address". <br>
+      <blockquote cite="mid:4E0F88B7.70405@gmail.com" type="cite">
+        <pre wrap="">On 01.07.2011 08:57, Rock Cui wrote:
 </pre>
-      <blockquote type="cite">
-        <pre wrap="">Sorry&#65292;I am careless, my log file is not empty, please refer to the
+        <blockquote type="cite">
+          <pre wrap="">Sorry&#65292;I am careless, my log file is not empty, please refer to the
 attachment.
 
 </pre>
-      </blockquote>
-      <pre wrap="">I would also need another memory location for full diagnostics:
+        </blockquote>
+        <pre wrap="">I would also need another memory location for full diagnostics:
 sudo dd if=/dev/mem of=tables bs=1 count=65536 skip=2146422784
 Looking at the code, the only way it can hang AFAICT should be fixed by
 attached patch (mostly guessing)
 </pre>
-      <blockquote type="cite">
-        <pre wrap="">
-</pre>
         <blockquote type="cite">
-          <pre wrap="">1. I have tried the "--with-platform=multiboot" option, but when
+          <blockquote type="cite">
+            <pre wrap="">1. I have tried the "--with-platform=multiboot" option, but when
 booting it show me:
 /*********************/
 Welcome to GRUB!
@@ -170,60 +172,59 @@ I was told &#8220;You can not do it!&#8221; : (
 
 
 </pre>
-          <blockquote type="cite">
-            <pre wrap="">On 30.06.2011 04:38, Cui Lei wrote:
-</pre>
             <blockquote type="cite">
-              <pre wrap="">I have found the the last version which can boot my machine, it is
+              <pre wrap="">On 30.06.2011 04:38, Cui Lei wrote:
+</pre>
+              <blockquote type="cite">
+                <pre wrap="">I have found the the last version which can boot my machine, it is
 the r2348. The r2349 can not boot it.
 So I checked out the changelog from 2348 to 2349 :
 
 </pre>
-            </blockquote>
-            <pre wrap="">Ironically I did it because i386-coreboot didn't work in my tests.
+              </blockquote>
+              <pre wrap="">Ironically I did it because i386-coreboot didn't work in my tests.
 Could
 you send me the first 128K of /dev/mem ? Meanwhile you can try
 i386-multiboot port.
 
 _______________________________________________
 Grub-devel mailing list
-<a class="moz-txt-link-abbreviated" href="mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a>
-<a class="moz-txt-link-freetext" href="https://lists.gnu.org/mailman/listinfo/grub-devel">https://lists.gnu.org/mailman/listinfo/grub-devel</a>
+<a moz-do-not-send="true" class="moz-txt-link-abbreviated" href="mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a>
+<a moz-do-not-send="true" class="moz-txt-link-freetext" href="https://lists.gnu.org/mailman/listinfo/grub-devel">https://lists.gnu.org/mailman/listinfo/grub-devel</a>
+</pre>
+            </blockquote>
+            <pre wrap="">
+_______________________________________________
+Grub-devel mailing list
+<a moz-do-not-send="true" class="moz-txt-link-abbreviated" href="mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a>
+<a moz-do-not-send="true" class="moz-txt-link-freetext" href="https://lists.gnu.org/mailman/listinfo/grub-devel">https://lists.gnu.org/mailman/listinfo/grub-devel</a>
+
 </pre>
           </blockquote>
           <pre wrap="">
-
 _______________________________________________
 Grub-devel mailing list
-<a class="moz-txt-link-abbreviated" href="mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a>
-<a class="moz-txt-link-freetext" href="https://lists.gnu.org/mailman/listinfo/grub-devel">https://lists.gnu.org/mailman/listinfo/grub-devel</a>
-
+<a moz-do-not-send="true" class="moz-txt-link-abbreviated" href="mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a>
+<a moz-do-not-send="true" class="moz-txt-link-freetext" href="https://lists.gnu.org/mailman/listinfo/grub-devel">https://lists.gnu.org/mailman/listinfo/grub-devel</a>
 </pre>
         </blockquote>
         <pre wrap="">
-
-_______________________________________________
+</pre>
+        <br>
+        <fieldset class="mimeAttachmentHeader"></fieldset>
+        <br>
+        <pre wrap="">_______________________________________________
 Grub-devel mailing list
-<a class="moz-txt-link-abbreviated" href="mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a>
-<a class="moz-txt-link-freetext" href="https://lists.gnu.org/mailman/listinfo/grub-devel">https://lists.gnu.org/mailman/listinfo/grub-devel</a>
+<a moz-do-not-send="true" class="moz-txt-link-abbreviated" href="mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a>
+<a moz-do-not-send="true" class="moz-txt-link-freetext" href="https://lists.gnu.org/mailman/listinfo/grub-devel">https://lists.gnu.org/mailman/listinfo/grub-devel</a>
 </pre>
       </blockquote>
-      <pre wrap="">
-
-</pre>
       <br>
-      <fieldset class="mimeAttachmentHeader"></fieldset>
-      <br>
-      <pre wrap="">_______________________________________________
-Grub-devel mailing list
-<a class="moz-txt-link-abbreviated" href="mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a>
-<a class="moz-txt-link-freetext" href="https://lists.gnu.org/mailman/listinfo/grub-devel">https://lists.gnu.org/mailman/listinfo/grub-devel</a>
-</pre>
     </blockquote>
     <br>
   </body>
 </html>
 
---------------080104020100050108030102--
+--------------010706050009050701080507--
 
 
