@@ -1,43 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Qj8An-000575-5G
-	for mharc-grub-devel@gnu.org; Tue, 19 Jul 2011 07:09:09 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:46606)
+	id 1QjE9s-0002LR-8n
+	for mharc-grub-devel@gnu.org; Tue, 19 Jul 2011 13:32:36 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:60282)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <goodwin7hongyang@gmail.com>) id 1Qj8Ak-00056H-Db
-	for grub-devel@gnu.org; Tue, 19 Jul 2011 07:09:07 -0400
+	(envelope-from <jeromepoulin@gmail.com>) id 1QjE9o-0002KS-6D
+	for grub-devel@gnu.org; Tue, 19 Jul 2011 13:32:33 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <goodwin7hongyang@gmail.com>) id 1Qj8Ai-00038g-Fd
-	for grub-devel@gnu.org; Tue, 19 Jul 2011 07:09:05 -0400
-Received: from mail-iy0-f169.google.com ([209.85.210.169]:41891)
+	(envelope-from <jeromepoulin@gmail.com>) id 1QjE9m-00027M-W6
+	for grub-devel@gnu.org; Tue, 19 Jul 2011 13:32:31 -0400
+Received: from mail-iy0-f169.google.com ([209.85.210.169]:60309)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <goodwin7hongyang@gmail.com>) id 1Qj8Ah-00038R-V8
-	for grub-devel@gnu.org; Tue, 19 Jul 2011 07:09:04 -0400
-Received: by iyb14 with SMTP id 14so3088982iyb.0
-	for <grub-devel@gnu.org>; Tue, 19 Jul 2011 04:09:01 -0700 (PDT)
+	(envelope-from <jeromepoulin@gmail.com>) id 1QjE9m-00027G-OF
+	for grub-devel@gnu.org; Tue, 19 Jul 2011 13:32:30 -0400
+Received: by iyb14 with SMTP id 14so3468059iyb.0
+	for <grub-devel@gnu.org>; Tue, 19 Jul 2011 10:32:29 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=O5NZbCg+EsWPMFEajpc0Hl99aNQwT0iG50ScVqDVZDo=;
-	b=mtGAipBckuXJiqcOFQGBIv8zuqvAP+FyesUqm3gpv4AHNcvzyFPb2Bnrm+YBJl4wTO
-	am8U9o4Nwdy7Z2qaDDQa33e625bNtgmyX/JXTuyKUKq3SAArc+rHmsYJ47JgRjQoHNKP
-	zszYLIfw5fdM/4Zm358Z4Rg96OxSUvDCUCYsM=
-Received: by 10.42.149.137 with SMTP id w9mr8477072icv.172.1311073741673;
-	Tue, 19 Jul 2011 04:09:01 -0700 (PDT)
-Received: from [192.168.123.185] ([124.52.26.38])
-	by mx.google.com with ESMTPS id g10sm3532390ibe.12.2011.07.19.04.08.59
-	(version=SSLv3 cipher=OTHER); Tue, 19 Jul 2011 04:09:00 -0700 (PDT)
-Message-ID: <4E2565C3.6010901@gmail.com>
-Date: Tue, 19 Jul 2011 20:08:51 +0900
-From: =?UTF-8?B?6rmA66+87KSA?= <goodwin7hongyang@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
-	rv:1.9.2.18) Gecko/20110617 Thunderbird/3.1.11
-MIME-Version: 1.0
-To: grub-devel@gnu.org
-Subject: Alternative booting method for grub2
+	h=references:from:in-reply-to:mime-version:date:message-id:subject:to
+	:content-type; bh=2elq6wf3UDtzuDHcUbk1J9RcTs7A+1eZC/jEOiNDPqE=;
+	b=JErE7mbr5u5hEKc9M/TeazO3l7bD69F9FcHP2lhhpYfTzQvZer66y4l9uQx8f9fTHD
+	w2g/yUi96Enmw4lTYIPcSLQ7OAWy0cO9yoavPXcXy/NE3o4ebH0WlMIKa5NlcwbLN0Hn
+	m9FmNnYlmJs5VZoyv7xmVfiA5SoCFPTJcMS/o=
+Received: by 10.231.171.201 with SMTP id i9mr6408680ibz.89.1311096749637; Tue,
+	19 Jul 2011 10:32:29 -0700 (PDT)
 References: <20070608040212.GA2257@ws3.vdp.com>
-In-Reply-To: <20070608040212.GA2257@ws3.vdp.com>
-Content-Type: multipart/alternative;
-	boundary="------------070203050408020309030507"
+	<22991850.525.1311095881463.JavaMail.mobile-sync@vbbfs23>
+From: =?UTF-8?B?SsOpcsO0bWUgUG91bGlu?= <jeromepoulin@gmail.com>
+In-Reply-To: <22991850.525.1311095881463.JavaMail.mobile-sync@vbbfs23>
+Mime-Version: 1.0 (iPhone Mail 8J2)
+Date: Tue, 19 Jul 2011 13:32:27 -0400
+Message-ID: <-1320435355318330207@unknownmsgid>
+Subject: Re: Alternative booting method for grub2
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary=0050450141e50740c404a86f80b7
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
 X-Received-From: 209.85.210.169
 X-BeenThere: grub-devel@gnu.org
@@ -52,12 +46,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 19 Jul 2011 11:09:08 -0000
+X-List-Received-Date: Tue, 19 Jul 2011 17:32:34 -0000
 
-This is a multi-part message in MIME format.
---------------070203050408020309030507
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+--0050450141e50740c404a86f80b7
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+-O i386-pc as a target would work.
+
+Envoy=C3=A9 de mon appareil mobile.
+
+J=C3=A9r=C3=B4me Poulin
+Solutions G.A.
+
+On 2011-07-19, at 07:48, "=EA=B9=80=EB=AF=BC=EC=A4=80" <goodwin7hongyang@gm=
+ail.com> wrote:
 
 If I command
 
@@ -73,45 +76,59 @@ How can I create a kernel?
 
 Thanks.
 
---------------070203050408020309030507
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+_______________________________________________
+Grub-devel mailing list
+Grub-devel@gnu.org
+https://lists.gnu.org/mailman/listinfo/grub-devel
 
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
-<html>
-  <head>
-    <meta content="text/html; charset=UTF-8" http-equiv="Content-Type">
-  </head>
-  <body text="#000000" bgcolor="#ffffff">
+--0050450141e50740c404a86f80b7
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<html><body bgcolor=3D"#FFFFFF"><div>-O i386-pc as a target would work.=C2=
+=A0<br><br><div>Envoy=C3=A9 de mon appareil mobile.</div><div><br></div><di=
+v>J=C3=A9r=C3=B4me Poulin</div><div>Solutions G.A.</div></div><div><br>On 2=
+011-07-19, at 07:48, &quot;=EA=B9=80=EB=AF=BC=EC=A4=80&quot; &lt;<a href=3D=
+"mailto:goodwin7hongyang@gmail.com">goodwin7hongyang@gmail.com</a>&gt; wrot=
+e:<br>
+<br></div><div></div><blockquote type=3D"cite"><div>
+
     If I command <br>
-    <span class="Apple-style-span" style="border-collapse: separate;
+    <span class=3D"Apple-style-span" style=3D"border-collapse: separate;
       color: rgb(0, 0, 0); font-family: UnDotum; font-style: normal;
       font-variant: normal; font-weight: normal; letter-spacing: normal;
       line-height: normal; orphans: 2; text-indent: 0px; text-transform:
       none; white-space: normal; widows: 2; word-spacing: 0px;
-      font-size: medium;"><span class="Apple-style-span"
-        style="font-family: monospace;">
+      font-size: medium;"><span class=3D"Apple-style-span" style=3D"font-fa=
+mily: monospace;">
         <pre>grub-mkimage -d . -o core.img pc fat ntfs
 
 </pre>
-      </span></span>The result is <span class="Apple-style-span"
-      style="border-collapse: separate; color: rgb(0, 0, 0);
+      </span></span>The result is <span class=3D"Apple-style-span" style=3D=
+"border-collapse: separate; color: rgb(0, 0, 0);
       font-family: UnDotum; font-style: normal; font-variant: normal;
       font-weight: normal; letter-spacing: normal; line-height: normal;
       orphans: 2; text-indent: 0px; text-transform: none; white-space:
-      normal; widows: 2; word-spacing: 0px; font-size: medium;"><span
-        class="Apple-style-span" style="font-family:
+      normal; widows: 2; word-spacing: 0px; font-size: medium;"><span class=
+=3D"Apple-style-span" style=3D"font-family:
         Verdana,Arial,Tahoma; font-size: 12px;"><br>
         <br>
-        Target format not specified (use the -O option).<span
-          class="Apple-converted-space"> </span><br>
-        Try `grub-mkimage --help' for more information<br>
+        Target format not specified (use the -O option).<span class=3D"Appl=
+e-converted-space">=C2=A0</span><br>
+        Try `grub-mkimage --help&#39; for more information<br>
         <br>
         How can I create a kernel?<br>
         <br>
         Thanks.</span></span>
-  </body>
-</html>
+ =20
 
---------------070203050408020309030507--
+</div></blockquote><blockquote type=3D"cite"><div><span>___________________=
+____________________________</span><br><span>Grub-devel mailing list</span>=
+<br><span><a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a></spa=
+n><br>
+<span><a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel">https:/=
+/lists.gnu.org/mailman/listinfo/grub-devel</a></span><br></div></blockquote=
+></body></html>
+
+--0050450141e50740c404a86f80b7--
 
