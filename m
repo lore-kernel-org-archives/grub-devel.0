@@ -1,50 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1QjY65-0003TY-TW
-	for mharc-grub-devel@gnu.org; Wed, 20 Jul 2011 10:50:02 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:44176)
+	id 1QjbUv-0006E6-Pi
+	for mharc-grub-devel@gnu.org; Wed, 20 Jul 2011 14:27:54 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:34914)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1QjY62-0003SV-3q
-	for grub-devel@gnu.org; Wed, 20 Jul 2011 10:49:59 -0400
+	(envelope-from <roger_r_cruz@yahoo.com>) id 1QjbUr-0006Cx-9C
+	for grub-devel@gnu.org; Wed, 20 Jul 2011 14:27:51 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1QjY5z-0006lP-Uv
-	for grub-devel@gnu.org; Wed, 20 Jul 2011 10:49:57 -0400
-Received: from mail-wy0-f169.google.com ([74.125.82.169]:49106)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1QjY5z-0006ki-Cy
-	for grub-devel@gnu.org; Wed, 20 Jul 2011 10:49:55 -0400
-Received: by wyg36 with SMTP id 36so272456wyg.0
-	for <grub-devel@gnu.org>; Wed, 20 Jul 2011 07:49:54 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:cc:subject
-	:references:in-reply-to:x-enigmail-version:content-type;
-	bh=Q8UTo12WIKBGc0ICdc8nslKEfmTgrZlnyGd6rxz+7MA=;
-	b=jUbeigE18rlJ8Jd5iZAOusET3Ca/XhmBnvilu2Nm1wE0cA0wXGJjb+W6Py2Dipyx0x
-	T/j6Pw5RJHNYTnw0TVZWjpqUmkRUUzqc/dTibThNd1IjpzYbSrJWS7Db+TR6943pgdxs
-	4q5ERTJ91N1iUqD+qKyFlXx7nA170SHgX4yXs=
-Received: by 10.217.6.82 with SMTP id x60mr727826wes.18.1311173393822;
-	Wed, 20 Jul 2011 07:49:53 -0700 (PDT)
-Received: from debian.x201.phnet (gprs19.swisscom-mobile.ch [193.247.250.19])
-	by mx.google.com with ESMTPS id n33sm217623weq.36.2011.07.20.07.49.51
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Wed, 20 Jul 2011 07:49:52 -0700 (PDT)
-Message-ID: <4E26EB0E.4040903@gmail.com>
-Date: Wed, 20 Jul 2011 16:49:50 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.2.18) Gecko/20110626 Iceowl/1.0b2 Icedove/3.1.11
+	(envelope-from <roger_r_cruz@yahoo.com>) id 1QjbUo-0002Ps-WA
+	for grub-devel@gnu.org; Wed, 20 Jul 2011 14:27:48 -0400
+Received: from nm18-vm0.bullet.mail.sp2.yahoo.com ([98.139.91.214]:32466)
+	by eggs.gnu.org with smtp (Exim 4.71)
+	(envelope-from <roger_r_cruz@yahoo.com>) id 1QjbUn-0002On-U7
+	for grub-devel@gnu.org; Wed, 20 Jul 2011 14:27:46 -0400
+Received: from [98.139.91.66] by nm18.bullet.mail.sp2.yahoo.com with NNFMP;
+	20 Jul 2011 18:27:44 -0000
+Received: from [98.139.91.49] by tm6.bullet.mail.sp2.yahoo.com with NNFMP;
+	20 Jul 2011 18:27:44 -0000
+Received: from [127.0.0.1] by omp1049.mail.sp2.yahoo.com with NNFMP;
+	20 Jul 2011 18:27:44 -0000
+X-Yahoo-Newman-Property: ymail-3
+X-Yahoo-Newman-Id: 20609.54780.bm@omp1049.mail.sp2.yahoo.com
+Received: (qmail 79929 invoked by uid 60001); 20 Jul 2011 18:27:43 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s1024;
+	t=1311186463; bh=P4YYdou6zVZ+2p2XeFeCGOQpZSdvOjA9o4jvgbhgZcM=;
+	h=X-YMail-OSG:Received:X-Mailer:Message-ID:Date:From:Reply-To:Subject:To:MIME-Version:Content-Type;
+	b=RFEO/fpa8EY/kHtTn1k15+O6fZh8QfLYkyv/+eUkW4p24fvCm8xcSv3A2O1wXhUAwxum92gJqszc16Ep2/s6LKK3c30QGeHZg6ar/exgofJHSUtcajcW9xp0k2kIkQX4cVeEMksIkLU89V0VuiCspWY4exLHy0Uwv4d7f1xtuco=
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.com;
+	h=X-YMail-OSG:Received:X-Mailer:Message-ID:Date:From:Reply-To:Subject:To:MIME-Version:Content-Type;
+	b=QqVQ4u2PPDTACHYm/RcvkrwEn4dpKzogHs4hIGFoLYOQxVJNSoyHkq2fYkJ7ENWahx8nJJUVVPnyg30aNybWTUbUDnTh2RRqHa574wa21qIm2BZCLn4CLX7hSxPJitqlK9gdTlB1XpwtblyJhGQ29/p0nk0hrYXAUtUYLVkCpHc=;
+X-YMail-OSG: Kz4LRQQVM1nHt9xfpS2Z_zkalzXPS6NKdpR5fBkD188LR8B
+	yOgW9YF.gFUeatHZdXZ1uDDVWZG2UwOnA98WD1DFuTTkSOFQi1T5tu96.Jj2
+	MHC0hACslNIuwrlhm8sNcBKwQuu767MAJMqLrrS_e.pZovHAQriEHepM3Uad
+	7h8hBWEM11DAt9hwSyS_oXFtBDAPUMlSj4q4QxZAfxDrqCrHFazzpdD1PWqU
+	RmNCZxf3jwEzrEbNAe7iuIUq.oLkkGXw3oIHfPUXn1.dKSkk2uvpHdw25EZB
+	crFJ.DAh_HBxtxUHFyRV8IukcMQK_FMw9EzfpKGAEjWs4bdRI8._xkZxtZXl
+	hyYszA0GeSiKea05geYEI2mRS2EeH4OgOyb4SCXziYGN.phzRK0HbgyQc1ef
+	7YOYd5QcAlw0p
+Received: from [75.150.106.249] by web110309.mail.gq1.yahoo.com via HTTP;
+	Wed, 20 Jul 2011 11:27:43 PDT
+X-Mailer: YahooMailWebService/0.8.112.310352
+Message-ID: <1311186463.79814.YahooMailNeo@web110309.mail.gq1.yahoo.com>
+Date: Wed, 20 Jul 2011 11:27:43 -0700 (PDT)
+From: Roger Cruz <roger_r_cruz@yahoo.com>
+Subject: Variable "chosen" not being set to the last entry booted
+To: "grub-devel@gnu.org" <grub-devel@gnu.org>
 MIME-Version: 1.0
-To: devkral <devkral@web.de>
-Subject: Re: encrypted partitions aren't recognized in a good way
-References: <1311164827.2359.13.camel@archal>
-In-Reply-To: <1311164827.2359.13.camel@archal>
-X-Enigmail-Version: 1.1.2
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enigFE249DF1D91356A72C1AD1EA"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 74.125.82.169
-Cc: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary="0-1202130108-1311186463=:79814"
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 98.139.91.214
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -57,67 +61,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 20 Jul 2011 14:50:00 -0000
+X-List-Received-Date: Wed, 20 Jul 2011 18:27:51 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigFE249DF1D91356A72C1AD1EA
-Content-Type: text/plain; charset=UTF-8
+--0-1202130108-1311186463=:79814
+Content-Type: text/plain; charset=iso-8859-1
 Content-Transfer-Encoding: quoted-printable
 
-Moving to grub-devel.
-On 20.07.2011 14:27, devkral wrote:
-> Hello,
-> the scripts to generate a grub.cfg file doesn't find lvm under encrypte=
-d
-> partitions (arch).
-> Debian has fixed this problem elsewise but it would be nice to have a c=
-lean
-> way detecting such partitions.
-> I attach a patch to do so with an alternative /etc/grub.d/10_linux file=
- (cryptgrub2.patch).
->
-> Cryptswapgrub2.patch includes also a fix
-> for hibernation support with encrypted swap-partitions (it includes
-> every swap device in fstab invoked by the "resume=3D" command in the ke=
-rnel argument list,
-> so I'm not sure if this hasn't annoying consequences).
->
-These options are distro-specific but it's ok to provide the debian ones
-and let distros handle the differences. On the other hand this uses
-third-party tools which shouldn't be necessary since grub in bzr trunk
-already has LUKS support. Could you use our own grub-probe as base? Also
-we should supply the LUKS UUID and not underlying device since it's
-subject to change.
-> Regards,
-> Alex=20
->
->
->
-> _______________________________________________
-> Bug-grub mailing list
-> Bug-grub@gnu.org
-> https://lists.gnu.org/mailman/listinfo/bug-grub
+I was using grub2-1.97~beta4 and had a grub.cfg file which contains=0A=0Ame=
+nuentry "=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 Windows " {=0A=A0=A0=A0 sa=
+ved_entry=3D${chosen}=0A=A0=A0=A0 save_env saved_entry=0A=A0=A0=A0 set root=
+=3DNvDisk1=0A=A0=A0=A0 chainloader +1=0A}=0A=0A=0AAfter upgrading to grub2-=
+1.99~rc1-13ubuntu3 and that stanza no longer works correctly.=A0 "saved_ent=
+ry" is being saved as an empty string and not the Windows entry selected.=
+=A0 I can confirm that save_env is indeed working because when I replace=A0=
+ "saved_entry=3D${chosen}" with " saved_entry=3D1", the entry number 1 is i=
+ndeed the one to be booted on the next reboot and it is also the one writte=
+n in the environment file.=0A=0ACan anyone confirm any problems in this are=
+a?=0A=0ARoger R. Cruz
+--0-1202130108-1311186463=:79814
+Content-Type: text/html; charset=iso-8859-1
+Content-Transfer-Encoding: quoted-printable
 
-
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
-
-
-
---------------enigFE249DF1D91356A72C1AD1EA
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.11 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iF4EAREKAAYFAk4m6w4ACgkQNak7dOguQgkCMAD+PaSeIID6qKlUzX+I1u8MzUp+
-UERd/8/BdRK+4swW8joA/iVH268NRAPICwEMf6HhBZ8hgH4itRs2hD0gGm0M2DEC
-=3RCe
------END PGP SIGNATURE-----
-
---------------enigFE249DF1D91356A72C1AD1EA--
+<html><body><div style=3D"color:#000; background-color:#fff; font-family:ar=
+ial, helvetica, sans-serif;font-size:12pt"><div>I was using grub2-1.97~beta=
+4 and had a grub.cfg file which contains</div><div><br></div><div>menuentry=
+ "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&=
+nbsp; Windows " {<br>&nbsp;&nbsp;&nbsp; saved_entry=3D${chosen}<br>&nbsp;&n=
+bsp;&nbsp; save_env saved_entry<br>&nbsp;&nbsp;&nbsp; set root=3DNvDisk1<br=
+>&nbsp;&nbsp;&nbsp; chainloader +1<br>}<br></div><div><br></div><div>After =
+upgrading to grub2-1.99~rc1-13ubuntu3 and that stanza no longer works corre=
+ctly.&nbsp; "saved_entry" is being saved as an empty string and not the Win=
+dows entry selected.&nbsp; I can confirm that save_env is indeed working be=
+cause when I replace&nbsp; "saved_entry=3D${chosen}" with " saved_entry=3D1=
+", the entry number 1 is indeed the one to be booted on the next reboot and=
+ it is also the one written in the environment
+ file.</div><div><br></div><div>Can anyone confirm any problems in this are=
+a?</div><div><br></div><div>Roger R. Cruz<br>=0A=0A</div><div><br></div><di=
+v></div></div></body></html>
+--0-1202130108-1311186463=:79814--
 
