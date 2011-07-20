@@ -1,45 +1,47 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1QjLlQ-0002OM-2Z
-	for mharc-grub-devel@gnu.org; Tue, 19 Jul 2011 21:39:52 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:42874)
+	id 1QjMhQ-0005qd-A4
+	for mharc-grub-devel@gnu.org; Tue, 19 Jul 2011 22:39:48 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:53445)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <goodwin7hongyang@gmail.com>) id 1QjLlN-0002O9-Ga
-	for grub-devel@gnu.org; Tue, 19 Jul 2011 21:39:50 -0400
+	(envelope-from <neverforget_2002@163.com>) id 1QjMhN-0005q6-6F
+	for grub-devel@gnu.org; Tue, 19 Jul 2011 22:39:46 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <goodwin7hongyang@gmail.com>) id 1QjLlM-00049i-3r
-	for grub-devel@gnu.org; Tue, 19 Jul 2011 21:39:49 -0400
-Received: from mail-iw0-f169.google.com ([209.85.214.169]:35434)
+	(envelope-from <neverforget_2002@163.com>) id 1QjMhJ-00058i-RS
+	for grub-devel@gnu.org; Tue, 19 Jul 2011 22:39:44 -0400
+Received: from m50-133.163.com ([123.125.50.133]:56958)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <goodwin7hongyang@gmail.com>) id 1QjLlM-00049R-0p
-	for grub-devel@gnu.org; Tue, 19 Jul 2011 21:39:48 -0400
-Received: by iwn8 with SMTP id 8so5067866iwn.0
-	for <grub-devel@gnu.org>; Tue, 19 Jul 2011 18:39:47 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	bh=dsglLN9JQEkRE0gr0NgrSA07bxtQtSWEEYdZP7WCNBU=;
-	b=ic7H8OtzCjQSMJz2Q6ToBOdaMyPdhd9D8z9mr40AV2JGOuU/EdBem+2ObVKfqfqENv
-	KW6L1XS1dfGegoQP+cHQtp2g592xbdcfjIss8FGYYplk6cAwuKuwiuxXZbaHPmo8d2Uy
-	8eSf9JIRgri2/Ue5MmbA4TEcpDkmrNqa+QiLE=
-Received: by 10.231.17.3 with SMTP id q3mr431918iba.21.1311125986872;
-	Tue, 19 Jul 2011 18:39:46 -0700 (PDT)
-Received: from [192.168.123.185] ([124.52.26.38])
-	by mx.google.com with ESMTPS id v16sm3946207ibf.25.2011.07.19.18.39.44
-	(version=SSLv3 cipher=OTHER); Tue, 19 Jul 2011 18:39:45 -0700 (PDT)
-Message-ID: <4E2631D5.40102@gmail.com>
-Date: Wed, 20 Jul 2011 10:39:33 +0900
-From: =?UTF-8?B?6rmA66+87KSA?= <goodwin7hongyang@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
-	rv:1.9.2.18) Gecko/20110617 Thunderbird/3.1.11
+	(envelope-from <neverforget_2002@163.com>) id 1QjMhI-00057K-IP
+	for grub-devel@gnu.org; Tue, 19 Jul 2011 22:39:41 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Received:Message-ID:Date:From:User-Agent:
+	MIME-Version:To:CC:Subject:References:In-Reply-To:Content-Type:
+	Content-Transfer-Encoding; bh=7nYDcjxQrA0SRpMoIX6nNKRBmWxA5QsVkw
+	A+iBPB/Sc=; b=YRDpbqNtSbpbJggNUltOA0hZkhmcvo7/QpqwfFTpA86SK+J+ak
+	oMU5LUNYu8tiepvMPtaskgvqm+Ln+a9AQDY/4y7NRf84TYy9D6AtJVRFKEU/dG/r
+	Dc6sly6Tzib3HbPKvv5GzvDVXyRcXxulRTUno4pXaprNgh5pNYKvigUxY=
+Received: from [10.2.8.35] (unknown [152.104.150.33])
+	by smtp3 (Coremail) with SMTP id DdGowKALpAPhPyZOE2AQAA--.296S2;
+	Wed, 20 Jul 2011 10:39:30 +0800 (CST)
+Message-ID: <4E263FDD.8010303@163.com>
+Date: Wed, 20 Jul 2011 10:39:25 +0800
+From: Cui Lei <neverforget_2002@163.com>
+User-Agent: Mozilla/5.0 (X11; Linux i686;
+	rv:5.0) Gecko/20110627 Thunderbird/5.0
 MIME-Version: 1.0
-To: neverforget_2002@163.com, grub-devel@gnu.org
+To: =?UTF-8?B?6rmA66+87KSA?= <goodwin7hongyang@gmail.com>
 Subject: Re: Alternative booting method for grub2
-References: <4E262532.5090209@163.com>
-In-Reply-To: <4E262532.5090209@163.com>
+References: <4E262532.5090209@163.com> <4E2631D5.40102@gmail.com>
+In-Reply-To: <4E2631D5.40102@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 209.85.214.169
+X-CM-TRANSID: DdGowKALpAPhPyZOE2AQAA--.296S2
+X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxU738nDUUUU
+X-CM-SenderInfo: pqhyv25iruwvdwbsiiqs6rljoofrz/xtbByxqCNkX0LjR10AAAsr
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6, seldom 2.4 (older,
+	4)
+X-Received-From: 123.125.50.133
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -52,19 +54,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 20 Jul 2011 01:39:50 -0000
+X-List-Received-Date: Wed, 20 Jul 2011 02:39:46 -0000
 
-When I command
-sudo grub-mkimage -d ./grub-core -o core.img pc fat ntfs -O i386-pc
+1. the "-d" means where the "moddep.lst" is , so ,you should find it first.
+2. It looks like you want to install grub in you PC, doesn't it? If 
+does, you can use grub-install.
+3. http://www.gnu.org/software/grub/manual/grub.html  can help you.
+> When I command
+> sudo grub-mkimage -d ./grub-core -o core.img pc fat ntfs -O i386-pc
+>
+> the result is
+> grub-mkimage: error: cannot open ./grub-core/moddep.lst.
+>
+> When I command at /boot/grub, the result is same.
+>
+> I can't understand why creating kernel is very hard.
+>
+> Please, help me.
+>
+> thanks.
+>
 
-the result is
-grub-mkimage: error: cannot open ./grub-core/moddep.lst.
 
-When I command at /boot/grub, the result is same.
-
-I can't understand why creating kernel is very hard.
-
-Please, help me.
-
-thanks.
 
