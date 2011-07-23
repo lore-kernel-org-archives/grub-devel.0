@@ -1,45 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Qk4fi-000697-6H
-	for mharc-grub-devel@gnu.org; Thu, 21 Jul 2011 21:36:58 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:38842)
+	id 1Qka73-0006B5-G9
+	for mharc-grub-devel@gnu.org; Sat, 23 Jul 2011 07:11:17 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:47815)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <goodwin7hongyang@gmail.com>) id 1Qk4fg-000691-5c
-	for grub-devel@gnu.org; Thu, 21 Jul 2011 21:36:57 -0400
+	(envelope-from <dvdkhlng@gmx.de>) id 1Qka71-0006Ai-H3
+	for grub-devel@gnu.org; Sat, 23 Jul 2011 07:11:16 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <goodwin7hongyang@gmail.com>) id 1Qk4ff-0006hR-5p
-	for grub-devel@gnu.org; Thu, 21 Jul 2011 21:36:56 -0400
-Received: from mail-iy0-f169.google.com ([209.85.210.169]:46148)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <goodwin7hongyang@gmail.com>) id 1Qk4ff-0006hM-1T
-	for grub-devel@gnu.org; Thu, 21 Jul 2011 21:36:55 -0400
-Received: by iyb14 with SMTP id 14so1732814iyb.0
-	for <grub-devel@gnu.org>; Thu, 21 Jul 2011 18:36:54 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	bh=+JQWcTmKJDJD//vZr3MEMLJSjCHjBnN/YfN2EoTPYBM=;
-	b=sI0+v/Uyw88bFjAgMm6JpyR8NvdmW9OrTkKyCvnRJeptsRaRotQF82gq8GWH3f3AmN
-	Y19JvG0xm1ijnzyAy+O6vLIJwQ05pV+FIckqHliUBecNV5QFub52jkIyfhPqj5gveux5
-	8qseWyG5Ijh+6u25neJ5/u3ty3v0WtXMnPxdw=
-Received: by 10.231.47.193 with SMTP id o1mr770732ibf.79.1311298614185;
-	Thu, 21 Jul 2011 18:36:54 -0700 (PDT)
-Received: from [192.168.123.185] ([124.52.26.38])
-	by mx.google.com with ESMTPS id d5sm1274282ibi.28.2011.07.21.18.36.50
-	(version=SSLv3 cipher=OTHER); Thu, 21 Jul 2011 18:36:52 -0700 (PDT)
-Message-ID: <4E28D42B.90300@gmail.com>
-Date: Fri, 22 Jul 2011 10:36:43 +0900
-From: =?UTF-8?B?6rmA66+87KSA?= <goodwin7hongyang@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
-	rv:1.9.2.18) Gecko/20110617 Thunderbird/3.1.11
+	(envelope-from <dvdkhlng@gmx.de>) id 1Qka70-00015l-9U
+	for grub-devel@gnu.org; Sat, 23 Jul 2011 07:11:15 -0400
+Received: from mailout-de.gmx.net ([213.165.64.23]:43202)
+	by eggs.gnu.org with smtp (Exim 4.71)
+	(envelope-from <dvdkhlng@gmx.de>) id 1Qka6z-00015R-To
+	for grub-devel@gnu.org; Sat, 23 Jul 2011 07:11:14 -0400
+Received: (qmail invoked by alias); 23 Jul 2011 11:11:11 -0000
+Received: from g225036236.adsl.alicedsl.de (EHLO snail.gmx.de) [92.225.36.236]
+	by mail.gmx.net (mp001) with SMTP; 23 Jul 2011 13:11:11 +0200
+X-Authenticated: #4121607
+X-Provags-ID: V01U2FsdGVkX19MCFxMuv9M5MfAfGtskO+dlOtq4qUhje+yL5gDW6
+	7lQrJQdV2IU2MH
+From: David Kuehling <dvdkhlng@gmx.de>
+To: grub-devel@gnu.org 
+Subject: Using grub on fuloong 6004
+Date: Sat, 23 Jul 2011 13:11:04 +0200
+Message-ID: <87sjpxuu9j.fsf@snail.Pool>
+User-Agent: Gnus/5.13 (Gnus v5.13) Emacs/23.2 (gnu/linux)
 MIME-Version: 1.0
-To: neverforget_2002@163.com, grub-devel@gnu.org
-Subject: Re: Alternative booting method for grub2
-References: <4E277A81.1050807@163.com>
-In-Reply-To: <4E277A81.1050807@163.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 209.85.210.169
+Content-Type: multipart/signed; boundary="=-=-=";
+	micalg=pgp-sha1; protocol="application/pgp-signature"
+X-Y-GMX-Trusted: 0
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 213.165.64.23
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -52,11 +43,62 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 22 Jul 2011 01:36:57 -0000
+X-List-Received-Date: Sat, 23 Jul 2011 11:11:16 -0000
 
-Yes. *.mod and *.lst file is in /boot/grub folder.
-But when I find the pc.mod in /, there are no pc.mod file.
+--=-=-=
+Content-Transfer-Encoding: quoted-printable
 
-Please help me.
-I don't want to install grub, I want to make g2ldr.
+Hi,
+
+I've been unsuccessful so far with making grub work on my Fuloong 6004
+box.  What I tried first wast the 'grub-yeeloong' package of debian
+squeeze, building a grub.elf as described in the debian-yeeloong wiki
+[1] (i.e. grub-mkimage --format=3Dmipsel-yeeloong-elf ...)
+
+The resulting grub.elf only shows a black screen when loaded from pmon,
+and doesn't show any reactions.
+
+Then I found some mailinglist threads that refer to
+=2D-format=3Dmipsel-fuloong-elf (i.e. not "yeeloong").  Only the bzr trunk
+seems to have support for that.  Tried this thursday's trunk version,
+and built my image using
+
+  sudo grub-mkimage  --config=3D/boot/grub.elf.conf \
+     --output=3D/boot/grub3.elf --format=3Dmipsel-fuloong-elf --verbose \
+      ata part_msdos ext2 reboot halt lspci ohci usbtest usbms linux \
+      fat xfs part_gpt multiboot2 minicmd configfile gcry_md5 hashsum
+
+My /boot/grub.elf.conf reads
+
+  set root=3Data0,msdos1
+  set prefix=3D($root)/grub
+
+My /boot partition is /dev/sda (ext3).
+
+however, this image now blanks the screen and shortly after reboots the
+fuloong when loaded from the pmon menu.
+
+Am I doing anything wrong?  Is Fuloong support known to be not (fully)
+functional?
+
+cheers,
+
+David
+
+[1] http://wiki.debian.org/DebianYeeloong/HowTo/Install
+=2D-=20
+GnuPG public key: http://dvdkhlng.users.sourceforge.net/dk.gpg
+Fingerprint: B17A DC95 D293 657B 4205  D016 7DEF 5323 C174 7D40
+
+--=-=-=
+Content-Type: application/pgp-signature
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.11 (GNU/Linux)
+
+iD8DBQFOKqxJfe9TI8F0fUARAvblAKCEH35FtRh/Bghz1PaamzZBlSpdLACdFBck
+R45KecQKYBvPVYTXOlbzRn0=
+=LySo
+-----END PGP SIGNATURE-----
+--=-=-=--
 
