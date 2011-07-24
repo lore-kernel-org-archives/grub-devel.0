@@ -1,52 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1QkxWO-0003JK-NS
-	for mharc-grub-devel@gnu.org; Sun, 24 Jul 2011 08:11:00 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:42136)
+	id 1QkyCw-0002ct-34
+	for mharc-grub-devel@gnu.org; Sun, 24 Jul 2011 08:54:58 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:48909)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1QkxWL-0003JD-Of
-	for grub-devel@gnu.org; Sun, 24 Jul 2011 08:10:58 -0400
+	(envelope-from <dvdkhlng@gmx.de>) id 1QkyCt-0002bb-Jq
+	for grub-devel@gnu.org; Sun, 24 Jul 2011 08:54:56 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1QkxWK-00061k-9G
-	for grub-devel@gnu.org; Sun, 24 Jul 2011 08:10:57 -0400
-Received: from mail-wy0-f169.google.com ([74.125.82.169]:63253)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1QkxWK-00061e-2c
-	for grub-devel@gnu.org; Sun, 24 Jul 2011 08:10:56 -0400
-Received: by wyg36 with SMTP id 36so2791962wyg.0
-	for <grub-devel@gnu.org>; Sun, 24 Jul 2011 05:10:54 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	bh=a4cCx6qbnA88oM3y9MCq2N9v/GRLTf0yUQsnM2tLaSs=;
-	b=E3K5BOqr6v9YKKZfCpWmv87bZh1mlIyoemAfbzwzAWOun4VKrqrkB11CDeedbTxoJS
-	QbqMIsYsY8MIzUd5gwXcCya3Yr3pQl+jvG25DY0Tlcy2FtrE7gkBmxgTyLPfGayoc6KU
-	yvkFWovY3HbSRKEJ8laH9M3gg58cfUhDu05Yg=
-Received: by 10.227.134.136 with SMTP id j8mr2963402wbt.42.1311509454810;
-	Sun, 24 Jul 2011 05:10:54 -0700 (PDT)
-Received: from debian.x201.phnet (141-65.203-62.cust.bluewin.ch
-	[62.203.65.141])
-	by mx.google.com with ESMTPS id gg16sm3457400wbb.0.2011.07.24.05.10.51
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Sun, 24 Jul 2011 05:10:53 -0700 (PDT)
-Message-ID: <4E2C0BC8.4050604@gmail.com>
-Date: Sun, 24 Jul 2011 14:10:48 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.2.18) Gecko/20110626 Iceowl/1.0b2 Icedove/3.1.11
+	(envelope-from <dvdkhlng@gmx.de>) id 1QkyCs-0005FA-3e
+	for grub-devel@gnu.org; Sun, 24 Jul 2011 08:54:55 -0400
+Received: from mailout-de.gmx.net ([213.165.64.23]:54232)
+	by eggs.gnu.org with smtp (Exim 4.71)
+	(envelope-from <dvdkhlng@gmx.de>) id 1QkyCr-0005F2-OR
+	for grub-devel@gnu.org; Sun, 24 Jul 2011 08:54:54 -0400
+Received: (qmail invoked by alias); 24 Jul 2011 12:54:50 -0000
+Received: from g225042253.adsl.alicedsl.de (EHLO snail.gmx.de) [92.225.42.253]
+	by mail.gmx.net (mp007) with SMTP; 24 Jul 2011 14:54:50 +0200
+X-Authenticated: #4121607
+X-Provags-ID: V01U2FsdGVkX18cw9YZQeAcF3BgLKLyfsd/FdFFMB/azBHaciZucZ
+	WKrQFbqOeCDA9s
+From: David Kuehling <dvdkhlng@gmx.de>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: Using grub on fuloong 6004
+References: <87sjpxuu9j.fsf@snail.Pool> <4E2AB7C1.5070305@gmail.com>
+	<87oc0luope.fsf@snail.Pool> <4E2AF535.6090500@gmail.com>
+	<87fwlwx827.fsf@snail.Pool> <4E2C03CB.1000900@gmail.com>
+Date: Sun, 24 Jul 2011 14:54:48 +0200
+In-Reply-To: <4E2C03CB.1000900@gmail.com> ("Vladimir =?utf-8?Q?'=CF=86-cod?=
+	=?utf-8?Q?er=2Fphcoder'?=
+	Serbinenko"'s message of "Sun, 24 Jul 2011 13:36:43 +0200")
+Message-ID: <8762mryh2f.fsf@snail.Pool>
+User-Agent: Gnus/5.13 (Gnus v5.13) Emacs/23.2 (gnu/linux)
 MIME-Version: 1.0
-To: devkral <devkral@web.de>, The development of GRUB 2 <grub-devel@gnu.org>
-Subject: Re: encrypted partitions aren't recognized in a good way
-References: <1311164827.2359.13.camel@archal> <4E26EB0E.4040903@gmail.com>	
-	<1311277164.1790.12.camel@archal> <4E28834B.9020200@gmail.com>
-	<1311508112.14473.4.camel@archal>
-In-Reply-To: <1311508112.14473.4.camel@archal>
-X-Enigmail-Version: 1.1.2
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig82DE2699D097D80EAF823D6E"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 74.125.82.169
+Content-Type: multipart/signed; boundary="=-=-=";
+	micalg=pgp-sha1; protocol="application/pgp-signature"
+X-Y-GMX-Trusted: 0
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-Received-From: 213.165.64.23
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -59,60 +48,63 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 24 Jul 2011 12:10:58 -0000
+X-List-Received-Date: Sun, 24 Jul 2011 12:54:56 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig82DE2699D097D80EAF823D6E
-Content-Type: text/plain; charset=UTF-8
+--=-=-=
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-On 24.07.2011 13:48, devkral wrote:
-> Am Donnerstag, den 21.07.2011, 21:51 +0200 schrieb Vladimir
-> '=CF=86-coder/phcoder' Serbinenko:
->> Please keep the list CC'ed.
-Keep the list CC'ed. Idon't accept patches sent privately
->> On 21.07.2011 21:39, devkral wrote:
->>> sorry, I don't understand the uuid-LUKS logic of grub-probe and dmset=
-up
->>> doesn't support this check.
->> dmsetup info /dev/mapper/mycrypt gives:
->> ...
->> UUID: CRYPT-LUKS1-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-mycrypt_unformatted=
+>>>>> "Vladimir" =3D=3D Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder=
+@gmail.com> writes:
 
->> And with grub-probe -t cryptodisk_uuid /mnt/crypt
->> you have:
->> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
->> Where xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx is the unique UUID which is als=
-o
->> used in /dev/disk/by-uuid/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx, just
->> formatted differently.
->> The patch as is unnecessarily uses a heavily different codepath than
->> non-crypt ones. From maintainance point of view this is unacceptable.
->>
-> I have had a logical mistake in my patch (the ':' doesn't vanish like
-> dmsetup =E2=80=A6 -c -o vg_name). Here the corrected version of my patc=
-h.
+>> I also ran 'grub-install' once, which put a full set of grub modules
+>> to /boot/grub.  However, it failed to generate a grub image and
+>> complained:
+>>=20
+>> $ sudo /usr/local/sbin/grub-install /usr/local/bin/grub-mkimage:
+>> error: cannot stat /usr/local/lib/grub/mipsel-loongson/uhci.mod.
+>>=20
+> Fix attached
 
+Ok, with your latest uhci.diff, I can now just run 'grub-install' which
+leaves a (somewhat) working grub.elf in /boot.  Feels like we're getting
+closer.
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+This shows the same behaviour like the grub-diy.elf that I generated via
+grub-mkimage:
 
+  - keyoard still not working.  Tried plugging in after grub startup,
+  but doesn't help (for grub-diy.elf i had to shortly plug in the
+  keyboard to select it in pmon, so mayb that doesn't count).  Also
+  mouse was disconnected.
 
+  - menu looks a little grabled (lots of '@' instead of border), but
+  won't complain about that
 
---------------enig82DE2699D097D80EAF823D6E
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+Grub is already better working than Pmon.  Pmon refuses to load some of
+my kernels without any indication why (seems to have problems depending
+on image size, sometimes only vmlinux works, vmlinuz doesn't, kernels
+compiled with -O2 don't work at all, need -Os etc.).
+
+As far as I could test (without keyboard), grub now loads 3
+kernels+initrd images that pmon would not load.
+
+cheers,
+
+David
+=2D-=20
+GnuPG public key: http://dvdkhlng.users.sourceforge.net/dk.gpg
+Fingerprint: B17A DC95 D293 657B 4205  D016 7DEF 5323 C174 7D40
+
+--=-=-=
+Content-Type: application/pgp-signature
 
 -----BEGIN PGP SIGNATURE-----
 Version: GnuPG v1.4.11 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-iF4EAREKAAYFAk4sC8gACgkQNak7dOguQglyaQD+KxN9MW8kTk2o6zIBwaoyVbzg
-xgsmuJViH2cMcSvgYoIBAJHj9f3zp6Y4u2iRm4IVpJHUp1bRBnJBqlJMYWrKhd0o
-=/Dpw
+iD8DBQFOLBYZfe9TI8F0fUARAlrRAJ4zX64BMSA6mFo7S5airDwKCwPSLgCZAdcO
+b3LgHqY3lUibA1Wfs3gFie4=
+=6s+y
 -----END PGP SIGNATURE-----
-
---------------enig82DE2699D097D80EAF823D6E--
+--=-=-=--
 
