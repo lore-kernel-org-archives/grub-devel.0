@@ -1,42 +1,40 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1QljW2-0006cf-Sf
-	for mharc-grub-devel@gnu.org; Tue, 26 Jul 2011 11:25:50 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:38331)
+	id 1Qljwi-0005bh-Mc
+	for mharc-grub-devel@gnu.org; Tue, 26 Jul 2011 11:53:24 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:42800)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1QljVw-0006bE-Do
-	for grub-devel@gnu.org; Tue, 26 Jul 2011 11:25:48 -0400
+	(envelope-from <dvdkhlng@gmx.de>) id 1Qljwb-0005Y3-JE
+	for grub-devel@gnu.org; Tue, 26 Jul 2011 11:53:21 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1QljVv-0006kD-4O
-	for grub-devel@gnu.org; Tue, 26 Jul 2011 11:25:44 -0400
-Received: from chiark.greenend.org.uk ([212.13.197.229]:35116)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1QljVu-0006k1-W4
-	for grub-devel@gnu.org; Tue, 26 Jul 2011 11:25:43 -0400
-Received: from [172.20.153.9] (helo=riva.pelham.vpn.ucam.org)
-	by chiark.greenend.org.uk (Debian Exim 4.69 #1) with esmtp
-	(return-path cjwatson@ubuntu.com)
-	id 1QljVt-0006wG-Oo; Tue, 26 Jul 2011 16:25:41 +0100
-Received: from [2001:41b8:203:dc11:21c:26ff:fe49:dd4d]
-	(helo=sarantium.pelham.vpn.ucam.org)
-	by riva.pelham.vpn.ucam.org with esmtp (Exim 4.72)
-	(envelope-from <cjwatson@ubuntu.com>)
-	id 1QljVq-0008AE-Cu; Tue, 26 Jul 2011 16:25:38 +0100
-Received: from riva.dynamic.greenend.org.uk (localhost [127.0.0.1])
-	by sarantium.pelham.vpn.ucam.org (Postfix) with ESMTPS id CB2593E4132; 
-	Tue, 26 Jul 2011 16:25:17 +0100 (BST)
-Date: Tue, 26 Jul 2011 16:25:16 +0100
-From: Colin Watson <cjwatson@ubuntu.com>
-To: grub-devel@gnu.org
+	(envelope-from <dvdkhlng@gmx.de>) id 1QljwW-0004X9-J5
+	for grub-devel@gnu.org; Tue, 26 Jul 2011 11:53:17 -0400
+Received: from mailout-de.gmx.net ([213.165.64.23]:37831)
+	by eggs.gnu.org with smtp (Exim 4.71)
+	(envelope-from <dvdkhlng@gmx.de>) id 1QljwW-0004X5-3R
+	for grub-devel@gnu.org; Tue, 26 Jul 2011 11:53:12 -0400
+Received: (qmail invoked by alias); 26 Jul 2011 15:53:10 -0000
+Received: from g225040052.adsl.alicedsl.de (EHLO snail.gmx.de) [92.225.40.52]
+	by mail.gmx.net (mp047) with SMTP; 26 Jul 2011 17:53:10 +0200
+X-Authenticated: #4121607
+X-Provags-ID: V01U2FsdGVkX18Zh8xvfXwZJ7kfRYGcqq/h/jJRgISwuCxBpn2hBh
+	Z62MzE7yLgxrXG
+From: David Kuehling <dvdkhlng@gmx.de>
+To: The development of GNU GRUB <grub-devel@gnu.org>
 Subject: Re: Loongson 2E boot failure
-Message-ID: <20110726152502.GA3028@riva.dynamic.greenend.org.uk>
 References: <20110726131229.GA30427@riva.dynamic.greenend.org.uk>
+	<20110726152502.GA3028@riva.dynamic.greenend.org.uk>
+Date: Tue, 26 Jul 2011 17:53:04 +0200
+In-Reply-To: <20110726152502.GA3028@riva.dynamic.greenend.org.uk> (Colin
+	Watson's message of "Tue, 26 Jul 2011 16:25:16 +0100")
+Message-ID: <87ei1davj3.fsf@snail.Pool>
+User-Agent: Gnus/5.13 (Gnus v5.13) Emacs/23.2 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20110726131229.GA30427@riva.dynamic.greenend.org.uk>
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 212.13.197.229
+Content-Type: multipart/signed; boundary="=-=-=";
+	micalg=pgp-sha1; protocol="application/pgp-signature"
+X-Y-GMX-Trusted: 0
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 213.165.64.23
 Cc: Andreas Barth <aba@debian.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
@@ -50,37 +48,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 26 Jul 2011 15:25:48 -0000
+X-List-Received-Date: Tue, 26 Jul 2011 15:53:21 -0000
 
-On Tue, Jul 26, 2011 at 02:12:30PM +0100, Colin Watson wrote:
-> A build of current trunk on mips-loongson with the addition of
-> http://pastebin.com/download.php?i=uzXkNBTP fails to boot on a Loongson
-> 2E system as follows:
-> 
->   PMON> ifaddr rtl0 192.168.114.37
->   bootp=8000b968
->   PMON> load tftp://192.168.114.32/nephele/vmlinux
->   Loading file: tftp://192.168.114.32/nephele/vmlinux (elf)
->   0x801ffb60/538744 +
->   Entry address is 801ffb60
->   PMON> g
->      zero      at       v0       v1       a0       a1       a2       a3
->    00000000 00000000 00000000 00000000 00000001 aff7fd10 aff7fd18 80095ad0
->       t0       t1       t2       t3       t4       t5       t6       t7
->    00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
->       s0       s1       s2       s3       s4       s5       s6       s7
->    00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
->       t8       t9       k0       k1       gp       sp       s8       ra
->    00000000 00000000 00000000 00000000 00000000 aff7fcf0 00000000 80063f90
+--=-=-=
+Content-Transfer-Encoding: quoted-printable
 
-It looks like this register dump may be irrelevant; it seems to appear
-even on successful boots.
+>>>>> "Colin" =3D=3D Colin Watson <cjwatson@ubuntu.com> writes:
 
-Given the lack of output, we've been narrowing down the problem by
-inserting infinite loops at strategic points and testing whether we get
-back to a PMON prompt or not.  So far it looks as though the failure is
-somewhere in grub_font_init.
+> On Tue, Jul 26, 2011 at 02:12:30PM +0100, Colin Watson wrote:
+[..]
+> Given the lack of output, we've been narrowing down the problem by
+> inserting infinite loops at strategic points and testing whether we
+> get back to a PMON prompt or not.  So far it looks as though the
+> failure is somewhere in grub_font_init.
 
--- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+I'm not too knowledgeable about grub, but have been messing around with
+font configuration myself yesterday.  Just an idea: AFAICS
+'grub-mkconfig' (i.e. 'update-grub') will set grub.cfg to load fonts
+From=20/usr/{local/,}/share, not /boot, which failed in my case, and may
+be causing trouble for you.  What happens if you put your fonts to /boot
+and update grub.cfg accordingly?
+
+I.e. add to (/usr/local)/etc/default/grub the line
+
+GRUB_FONT=3D/boot/grub/fonts/euro.pf2
+
+and run update-grub,=20
+
+David
+=2D-=20
+GnuPG public key: http://dvdkhlng.users.sourceforge.net/dk.gpg
+Fingerprint: B17A DC95 D293 657B 4205 D016 7DEF 5323 C174 7D40
+
+--=-=-=
+Content-Type: application/pgp-signature
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.11 (GNU/Linux)
+
+iD8DBQFOLuLhfe9TI8F0fUARAsgYAJ414x0cv0IzBKMrFjg4GMVfQPqQLACgmPzq
+d2xJz3lGycwnfD67NZI4+ps=
+=V/L9
+-----END PGP SIGNATURE-----
+--=-=-=--
 
