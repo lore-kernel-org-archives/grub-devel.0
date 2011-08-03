@@ -1,36 +1,47 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1QoPjW-0004dp-0X
-	for mharc-grub-devel@gnu.org; Tue, 02 Aug 2011 20:54:50 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:36951)
+	id 1QoZVl-0003g1-Vr
+	for mharc-grub-devel@gnu.org; Wed, 03 Aug 2011 07:21:17 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:52425)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mario_limonciello@dell.com>) id 1QoPjT-0004cL-5T
-	for grub-devel@gnu.org; Tue, 02 Aug 2011 20:54:48 -0400
+	(envelope-from <rmh.aybabtu@gmail.com>) id 1QoZVj-0003fZ-Rv
+	for grub-devel@gnu.org; Wed, 03 Aug 2011 07:21:16 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <mario_limonciello@dell.com>) id 1QoPjQ-0000Fo-Lt
-	for grub-devel@gnu.org; Tue, 02 Aug 2011 20:54:47 -0400
-Received: from ausc60ps301.us.dell.com ([143.166.148.206]:4595)
+	(envelope-from <rmh.aybabtu@gmail.com>) id 1QoZVj-0004rp-0L
+	for grub-devel@gnu.org; Wed, 03 Aug 2011 07:21:15 -0400
+Received: from mail-iy0-f169.google.com ([209.85.210.169]:35990)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mario_limonciello@dell.com>) id 1QoPjQ-0000FP-IQ
-	for grub-devel@gnu.org; Tue, 02 Aug 2011 20:54:44 -0400
-X-Loopcount0: from 10.9.160.253
-Message-ID: <4E389C50.3080001@dell.com>
-Date: Tue, 02 Aug 2011 19:54:40 -0500
-From: Mario Limonciello <mario_limonciello@dell.com>
-Organization: Dell Inc.
-User-Agent: Mozilla/5.0 (X11; Linux i686;
-	rv:5.0) Gecko/20110627 Thunderbird/5.0
+	(envelope-from <rmh.aybabtu@gmail.com>) id 1QoZVi-0004rf-Te
+	for grub-devel@gnu.org; Wed, 03 Aug 2011 07:21:14 -0400
+Received: by iyb14 with SMTP id 14so1054804iyb.0
+	for <grub-devel@gnu.org>; Wed, 03 Aug 2011 04:21:13 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=mime-version:sender:in-reply-to:references:date
+	:x-google-sender-auth:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=KPWFhaq+AOvh0lYYh9RLecHjUf8bvyZ9iiwcmvPhDqs=;
+	b=m9HrwZWK/w9HO1rgWevFfjoEaU5Z6ZSk4nBzfvMRJTXVfDzYm8L4t5LmF/azn4KDpE
+	kJ6YpBH/CEnnzQsCIXGWf6GM/LvosQGEKA50h+OitM8fWNx0RuPhUrE4yg1eV8aUFdmQ
+	PfvmOOZqBs7mZEzGDOzxbqmUeodAgnHIawpcQ=
 MIME-Version: 1.0
-To: "grub-devel@gnu.org" <grub-devel@gnu.org>
-Subject: [PATCH] Use realpath to clean up arguments to grub-probe
-X-Enigmail-Version: 1.2
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature";
-	boundary="------------enig373271C0FFA05763EDC59698"
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 143.166.148.206
-Cc: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
+Received: by 10.42.161.1 with SMTP id r1mr3615810icx.448.1312370473823; Wed,
+	03 Aug 2011 04:21:13 -0700 (PDT)
+Sender: rmh.aybabtu@gmail.com
+Received: by 10.42.178.73 with HTTP; Wed, 3 Aug 2011 04:21:13 -0700 (PDT)
+In-Reply-To: <20110726161932.GB3028@riva.dynamic.greenend.org.uk>
+References: <20110726131229.GA30427@riva.dynamic.greenend.org.uk>
+	<20110726152502.GA3028@riva.dynamic.greenend.org.uk>
+	<4E2EE59C.8080305@gmail.com>
+	<20110726161932.GB3028@riva.dynamic.greenend.org.uk>
+Date: Wed, 3 Aug 2011 13:21:13 +0200
+X-Google-Sender-Auth: 4MUMmLXKkDPGqa8Wr50K01m0WJ0
+Message-ID: <CAOfDtXMa8qAzvbSnLd+jSuLFBMpCNPESkpwj0=z4kC1XQ6kfSA@mail.gmail.com>
+Subject: Re: Loongson 2E boot failure
+From: Robert Millan <rmh@gnu.org>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+X-Received-From: 209.85.210.169
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -43,151 +54,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 03 Aug 2011 00:54:48 -0000
+X-List-Received-Date: Wed, 03 Aug 2011 11:21:16 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig373271C0FFA05763EDC59698
-Content-Type: multipart/mixed;
- boundary="------------040407040502070405030602"
+2011/7/26 Colin Watson <cjwatson@ubuntu.com>:
+>> Looks like memory allocations are wrong. Try hardcoding heap at e.g.
+>> 81000000-82000000
+>
+> Sorry, I've not had to mess with this before. =C2=A0Can you point me to w=
+hat
+> I'd need to change to hardcode a specific heap region?
 
-This is a multi-part message in MIME format.
---------------040407040502070405030602
-Content-Type: multipart/alternative;
- boundary="------------090905000405050602020702"
+Try replacing grub_machine_mmap_iterate() with something like:
 
-
---------------090905000405050602020702
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-Hi,
-
-I've found that the EFI grub-install command can fail to properly figure =
-out devices when using the --root-directory command.  This seems to be ro=
-oted from a call to grub-probe with a ".." in the path.
-
-This is fixed by using realpath to clean up the path passed in grub-probe=
-=2E  Please see the attached patch.
-
-Thanks,
+grub_err_t
+grub_machine_mmap_iterate (grub_memory_hook_t hook)
+{
+  hook (0x81000000, 82000000, GRUB_MEMORY_AVAILABLE);
+  return GRUB_ERR_NONE;
+}
 
 --=20
-*Mario Limonciello*
-Linux Engineer
-*Dell*| OS Engineering
-
---------------090905000405050602020702
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-<html>
-  <head>
-    <meta content=3D"text/html; charset=3DUTF-8" http-equiv=3D"Content-Ty=
-pe">
-  </head>
-  <body text=3D"#000000" bgcolor=3D"#FFFFFF">
-    Hi,<br>
-    <br>
-    I've found that the EFI grub-install command can fail to properly
-    figure out devices when using the --root-directory command.=C2=A0 Thi=
-s
-    seems to be rooted from a call to grub-probe with a ".." in the
-    path.<br>
-    <br>
-    This is fixed by using realpath to clean up the path passed in
-    grub-probe.=C2=A0 Please see the attached patch.<br>
-    <br>
-    Thanks,<br>
-    <br>
-    <div class=3D"moz-signature">-- <br>
-      <font face=3D"sans-serif"><b><span style=3D"font-size: 10pt;
-            font-family: &quot;Trebuchet
-            MS&quot;,&quot;sans-serif&quot;; color: rgb(68, 68, 68);"
-            lang=3D"EN-US">Mario Limonciello</span></b><br>
-      </font>
-      <span style=3D"font-size: 8pt; font-family: &quot;Trebuchet
-        MS&quot;,&quot;sans-serif&quot;; color: rgb(68, 68, 68);"
-        lang=3D"EN-US">Linux Engineer<br>
-      </span><b><span style=3D"font-size: 8pt; font-family:
-          &quot;Trebuchet MS&quot;,&quot;sans-serif&quot;; color: rgb(0,
-          133, 195);" lang=3D"EN-US">Dell</span></b><span
-        style=3D"font-size: 8pt; font-family: &quot;Trebuchet
-        MS&quot;,&quot;sans-serif&quot;; color: rgb(68, 68, 68);"
-        lang=3D"EN-US"> | OS Engineering</span><br>
-    </div>
-  </body>
-</html>
-
---------------090905000405050602020702--
-
---------------040407040502070405030602
-Content-Type: text/x-diff;
- name="realpath.patch"
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: attachment;
- filename="realpath.patch"
-
-=3D=3D=3D modified file 'ChangeLog'
---- ChangeLog	2011-07-26 15:19:47 +0000
-+++ ChangeLog	2011-08-03 00:48:10 +0000
-@@ -1,3 +1,8 @@
-+2011-08-02  Mario Limonciello <mario_limonciello@dell.com>
-+
-+	* util/grub-probe.c: Use realpath to clean up directory arguments
-+	including '..' such as that used in grub-install for EFI.
-+
- 2011-07-26  Colin Watson  <cjwatson@ubuntu.com>
-=20
- 	* configure.ac: The Loongson port requires grub-mkfont due to its
-
-=3D=3D=3D modified file 'util/grub-probe.c'
---- util/grub-probe.c	2011-04-25 12:52:07 +0000
-+++ util/grub-probe.c	2011-08-03 00:53:57 +0000
-@@ -42,6 +42,9 @@
- #include <string.h>
- #include <stdlib.h>
- #include <sys/stat.h>
-+#ifdef HAVE_LIMITS_H
-+#include <limits.h>
-+#endif
-=20
- #define _GNU_SOURCE	1
- #include <getopt.h>
-@@ -181,7 +184,15 @@
- #endif
-     }
-   else
--    device_name =3D grub_guess_root_device (path);
-+    {
-+#ifdef PATH_MAX
-+      grub_path =3D xmalloc (PATH_MAX);
-+      realpath (path, grub_path);
-+#else
-+      grub_path =3D realpath(path, NULL);
-+#endif
-+    device_name =3D grub_guess_root_device (grub_path);
-+    }
-=20
-   if (! device_name)
-     grub_util_error ("cannot find a device for %s (is /dev mounted?)", p=
-ath);
-
-
---------------040407040502070405030602--
-
---------------enig373271C0FFA05763EDC59698
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.11 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iEYEARECAAYFAk44nFQACgkQ2CrZjkA73Yv/0QCfWpGo/jIgJjTNwHSaBOvTxyJB
-XyAAn20sbOiiT70sG7tpoNynfFKC3cN8
-=AvUx
------END PGP SIGNATURE-----
-
---------------enig373271C0FFA05763EDC59698--
+Robert Millan
 
