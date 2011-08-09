@@ -1,42 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1QqEdy-0003oH-0i
-	for mharc-grub-devel@gnu.org; Sun, 07 Aug 2011 21:28:38 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:60565)
+	id 1QqmSA-0008CC-Mx
+	for mharc-grub-devel@gnu.org; Tue, 09 Aug 2011 09:34:42 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:54073)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <pendorbound@gmail.com>) id 1QqEdv-0003nX-5I
-	for grub-devel@gnu.org; Sun, 07 Aug 2011 21:28:36 -0400
+	(envelope-from <rmh.aybabtu@gmail.com>) id 1QqmS7-00089c-C3
+	for grub-devel@gnu.org; Tue, 09 Aug 2011 09:34:40 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <pendorbound@gmail.com>) id 1QqEdt-0000fL-Ps
-	for grub-devel@gnu.org; Sun, 07 Aug 2011 21:28:35 -0400
-Received: from mail-iy0-f175.google.com ([209.85.210.175]:37482)
+	(envelope-from <rmh.aybabtu@gmail.com>) id 1QqmS2-0007YE-Gu
+	for grub-devel@gnu.org; Tue, 09 Aug 2011 09:34:39 -0400
+Received: from mail-iy0-f175.google.com ([209.85.210.175]:52145)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <pendorbound@gmail.com>) id 1QqEdt-0000fH-J9
-	for grub-devel@gnu.org; Sun, 07 Aug 2011 21:28:33 -0400
-Received: by iyn15 with SMTP id 15so6029179iyn.6
-	for <grub-devel@gnu.org>; Sun, 07 Aug 2011 18:28:32 -0700 (PDT)
+	(envelope-from <rmh.aybabtu@gmail.com>) id 1QqmS2-0007Xr-D2
+	for grub-devel@gnu.org; Tue, 09 Aug 2011 09:34:34 -0400
+Received: by iyn15 with SMTP id 15so243394iyn.6
+	for <grub-devel@gnu.org>; Tue, 09 Aug 2011 06:34:32 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=from:content-type:content-transfer-encoding:subject:date:message-id
-	:to:mime-version:x-mailer;
-	bh=qTSbTl3WQL61+Y607hyRBFDpR4rTmq7BzZzXwIkQmtw=;
-	b=dAz/vlxyQJhv9uJUV3fdHXMPc8ty8H3/cGxvGd3bYIw0wpnEZkh34FiL1RNv1UGc6Y
-	NQW1Gki/U0Xw1Rq8aZZ8JCL5He2Ne90Xne3fQJ3FoJhIDgiJnAFcxDEXg4+sbNa0+Frg
-	lu+bE6rMqnKBlBTfODq6ToGuFF8WUnXnHlWwE=
-Received: by 10.42.158.195 with SMTP id i3mr768866icx.205.1312766912756;
-	Sun, 07 Aug 2011 18:28:32 -0700 (PDT)
-Received: from fawn.thebedells.dyndns.org (cpe-74-76-197-33.nycap.res.rr.com
-	[74.76.197.33])
-	by mx.google.com with ESMTPS id n18sm2153098ibg.1.2011.08.07.18.28.31
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Sun, 07 Aug 2011 18:28:32 -0700 (PDT)
-From: Zachary Bedell <pendorbound@gmail.com>
-Content-Type: text/plain; charset=us-ascii
+	h=mime-version:sender:in-reply-to:references:date
+	:x-google-sender-auth:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=y9xl10QHAEyfPui+5+xXn8AL9NkKvGH2f6gMJes6QAY=;
+	b=HEDB4GXMYt74M+VSw3Wv3obRYPzKljxz9my7zpJzAYJTzzUZkQdbJW8y/imBjA4CRq
+	X3AHdqaHBUF0r+HywuOT1iVBPYnpB3/4zmjlyk2kBGpp7mMPasAX5adc3kZF+s7Cr7PY
+	aYPCzATmvQzzeBTKdqhHIp4u3jLjoff6PO6zY=
+MIME-Version: 1.0
+Received: by 10.42.162.1 with SMTP id v1mr6664363icx.381.1312890878202; Tue,
+	09 Aug 2011 04:54:38 -0700 (PDT)
+Sender: rmh.aybabtu@gmail.com
+Received: by 10.43.45.134 with HTTP; Tue, 9 Aug 2011 04:54:38 -0700 (PDT)
+In-Reply-To: <624ACA48-86E4-4ECB-A975-A47B1FB7F7E6@gmail.com>
+References: <624ACA48-86E4-4ECB-A975-A47B1FB7F7E6@gmail.com>
+Date: Tue, 9 Aug 2011 13:54:38 +0200
+X-Google-Sender-Auth: bEcFyRRogZFm9IqU9nY3HLU6Mfc
+Message-ID: <CAOfDtXNKngwxUDVVX3QDY8W7gqJNYWOphhGXi2ABqVSWLPjseg@mail.gmail.com>
+Subject: Re: getroot for ZFS without libzfs?
+From: Robert Millan <rmh@gnu.org>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
-Subject: getroot for ZFS without libzfs?
-Date: Sun, 7 Aug 2011 21:28:30 -0400
-Message-Id: <624ACA48-86E4-4ECB-A975-A47B1FB7F7E6@gmail.com>
-To: grub-devel@gnu.org
-Mime-Version: 1.0 (Apple Message framework v1244.3)
-X-Mailer: Apple Mail (2.1244.3)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
 X-Received-From: 209.85.210.175
 X-BeenThere: grub-devel@gnu.org
@@ -51,49 +51,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 08 Aug 2011 01:28:36 -0000
+X-List-Received-Date: Tue, 09 Aug 2011 13:34:40 -0000
 
-Greetings all,
+Hi Zachary,
 
-I've been working for the last few weeks with Grub on a Linux system =
-using ZFS drivers from zfsonlinux.org.  One change required to Grub has =
-been in adapting the way the the build process detects and links to =
-libzfs for the code in util/getroot.c.  I'd like to see the changes =
-required included in Grub of course, but I have some concerns about the =
-licensing issues and also accessing the private libzfs.
+2011/8/8 Zachary Bedell <pendorbound@gmail.com>:
+> It appears that existing Grub code already links against libzfs for the b=
+enefit of find_root_device_from_libzfs and other functions in getroot.c. =
+=C2=A0It also appears that libzfs is not used outside this file. =C2=A0That=
+ linkage surprises me a bit as I would have expected GPL Grub linked agains=
+t CDDL libzfs to create a problem.
 
-It appears that existing Grub code already links against libzfs for the =
-benefit of find_root_device_from_libzfs and other functions in =
-getroot.c.  It also appears that libzfs is not used outside this file.  =
-That linkage surprises me a bit as I would have expected GPL Grub linked =
-against CDDL libzfs to create a problem.  Also libzfs is considered a =
-private API and not intended to be linked against, though admittedly =
-what I propose (reading on-disk structures directly) is arguably worse =
-than accessing a private library.
+Not really.  This kind of use falls under the system library
+exception, see section 1 of the GPL.
 
-As best I can tell, all of the ZFS-related functionality that getroot.c =
-requires was included in the GPL release that Sun made in Grub 0.97.  I =
-think it should be relatively straight forward to modify getroot.c to =
-use the GPL'd ZFS code to directly access the disk and read the =
-necessary bits out of ZFS that it needs to configure itself.  Assuming =
-that change is made, it should be possible to expunge Grub of all =
-references to libzfs and have its ZFS support operate purely on the =
-GPL'd dump from Sun.
+>=C2=A0Also libzfs is considered a private API and not intended to be linke=
+d against, though admittedly what I propose (reading on-disk structures dir=
+ectly) is arguably worse than accessing a private library.
 
-I'd like to dive in and make these changes, but I wanted to solicit =
-thoughts from other Grub devs before starting.  Am I incorrect in my =
-belief that linking libzfs is a GPL problem for Grub?  Is the CDDL/GPL =
-problem not reciprocal and this only a problem for CDDL ZFS using GPL =
-kernel and not the other way around?
+I don't think you can figure out the disks corresponding to a zpool
+just by reading disk structures.  You can guess, but only the kernel
+knows for sure.
 
-Does anyone see an issue with getroot.c reading the on-disk ZFS =
-structures directly?  grub-probe already does this in its search for =
-uberblocks and labels, so I don't think changing getroot.c is making the =
-situation worse.
+The other API that is available to us is /dev/zfs.  But is that device
+meant to be used directly?  How stable is this interface?
 
-Any other thoughts would be appreciated.
-
-Best regards,
-Zac Bedell
-
+--=20
+Robert Millan
 
