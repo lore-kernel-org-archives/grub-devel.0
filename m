@@ -1,49 +1,32 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1QrJhl-000745-Pz
-	for mharc-grub-devel@gnu.org; Wed, 10 Aug 2011 21:05:01 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:59044)
+	id 1QrUNm-00055d-7k
+	for mharc-grub-devel@gnu.org; Thu, 11 Aug 2011 08:29:06 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:34681)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <pendorbound@gmail.com>) id 1QrJhj-00073u-Es
-	for grub-devel@gnu.org; Wed, 10 Aug 2011 21:05:00 -0400
+	(envelope-from <cahewson@eskimo.com>) id 1QrHmD-000179-PN
+	for grub-devel@gnu.org; Wed, 10 Aug 2011 19:01:33 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <pendorbound@gmail.com>) id 1QrJhi-0001au-5J
-	for grub-devel@gnu.org; Wed, 10 Aug 2011 21:04:59 -0400
-Received: from mail-yx0-f169.google.com ([209.85.213.169]:48028)
+	(envelope-from <cahewson@eskimo.com>) id 1QrHm9-0004mc-R8
+	for grub-devel@gnu.org; Wed, 10 Aug 2011 19:01:29 -0400
+Received: from ultra7.eskimo.com ([204.122.16.70]:1303)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <pendorbound@gmail.com>) id 1QrJhh-0001ao-VV
-	for grub-devel@gnu.org; Wed, 10 Aug 2011 21:04:58 -0400
-Received: by yxn22 with SMTP id 22so1164472yxn.0
-	for <grub-devel@gnu.org>; Wed, 10 Aug 2011 18:04:56 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=content-type:mime-version:subject:from:in-reply-to:date
-	:content-transfer-encoding:message-id:references:to:x-mailer;
-	bh=nCS6WQXhgM+cSmEDiQqb/TwUIE9kN0a6YzT58n4A/1I=;
-	b=rHAboqrzXcep3Q6tHBzv+PBuucTfkjrl4RPIXrQscEgf6Mhy+/i/CfeImBc/D7SUKD
-	zWEZc3kiK4+j/x0xlusAz13Ayx3naNI+igBRKHMH7lpD14yyFpcpcYD67dD5XQLUTnev
-	KSbLbUdL1xvHUIOmqH9uiGFhvRTM0m2v3qT4Y=
-Received: by 10.42.135.194 with SMTP id q2mr3737374ict.63.1313024696447;
-	Wed, 10 Aug 2011 18:04:56 -0700 (PDT)
-Received: from fawn.thebedells.dyndns.org (cpe-74-76-197-33.nycap.res.rr.com
-	[74.76.197.33])
-	by mx.google.com with ESMTPS id a9sm2252234icy.6.2011.08.10.18.04.53
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Wed, 10 Aug 2011 18:04:54 -0700 (PDT)
-Content-Type: text/plain; charset=windows-1252
-Mime-Version: 1.0 (Apple Message framework v1244.3)
-Subject: Re: getroot for ZFS without libzfs?
-From: Zachary Bedell <pendorbound@gmail.com>
-In-Reply-To: <CAOfDtXOhVxKFUFXYBQ7ZZrzLG1sj1Z0y+u9kPf0VtnP4_X+3tA@mail.gmail.com>
-Date: Wed, 10 Aug 2011 21:04:52 -0400
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <0C06B528-4EA9-48D4-820F-C6B408EC4CF0@gmail.com>
-References: <624ACA48-86E4-4ECB-A975-A47B1FB7F7E6@gmail.com>
-	<CAOfDtXNKngwxUDVVX3QDY8W7gqJNYWOphhGXi2ABqVSWLPjseg@mail.gmail.com>
-	<BF30CF1B-0621-4355-8006-CBAD85C0CD88@gmail.com>
-	<CAOfDtXOhVxKFUFXYBQ7ZZrzLG1sj1Z0y+u9kPf0VtnP4_X+3tA@mail.gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-X-Mailer: Apple Mail (2.1244.3)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 209.85.213.169
+	(envelope-from <cahewson@eskimo.com>) id 1QrHm9-0004mI-KF
+	for grub-devel@gnu.org; Wed, 10 Aug 2011 19:01:25 -0400
+Received: from shell.eskimo.com (cahewson@shell.eskimo.com [204.122.16.72])
+	by ultra7.eskimo.com (8.14.0/8.14.3) with ESMTP id p7AN2npA024504
+	for <grub-devel@gnu.org>; Wed, 10 Aug 2011 16:02:49 -0700
+Date: Wed, 10 Aug 2011 16:01:21 -0700 (PDT)
+From: "Charles A. Hewson" <cahewson@eskimo.com>
+To: grub-devel@gnu.org
+Subject: error from make on luks branch
+Message-ID: <Pine.LNX.4.64.1108101541140.11998@shell.eskimo.com>
+MIME-Version: 1.0
+Content-Type: MULTIPART/MIXED; BOUNDARY="273206394-865542872-1313016531=:11998"
+Content-ID: <Pine.LNX.4.64.1108101553020.12136@shell.eskimo.com>
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 204.122.16.70
+X-Mailman-Approved-At: Thu, 11 Aug 2011 08:29:05 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -56,66 +39,144 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 11 Aug 2011 01:05:01 -0000
+X-List-Received-Date: Wed, 10 Aug 2011 23:01:33 -0000
 
-On Aug 10, 2011, at 8:22 AM, Robert Millan wrote:
-> 2011/8/9 Zachary Bedell <pendorbound@gmail.com>:
->> You'd need to look at all the raw devices to begin with and see which =
-if any has a ZFS label
->=20
-> Yes, but how do you know this is the label you wanted?  Consider the
-> case where there's more than one pool with this name.
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
 
-The pool can be identified positively via the guid which is in the =
-labels and available via `zpool list -H -o guid <pool name>`.  It's not =
-possible to have two pools imported at once with the same name, so =
-getting the root dataset via parsing /proc/mounts, /etc/mtab, or =
-/etc/mnttab then going to `zpool list` will give you the guid of the =
-root pool definitively.  Then just parse all the device labels until you =
-find a label with a matching guid.  (And probably keep scanning for all =
-of the devices with that guid to install Grub to all of them similar to =
-the MD support, but I'm getting ahead of myself=85)
+--273206394-865542872-1313016531=:11998
+Content-Type: TEXT/PLAIN; CHARSET=US-ASCII; format=flowed
+Content-ID: <Pine.LNX.4.64.1108101553021.12136@shell.eskimo.com>
 
-It would also be possible to check the imported status of the pool since =
-a conflicted name couldn't be imported normally (though multiple pools =
-available via SAN fabric would probably invalidate that).  It may also =
-be possible to compare the hostid of the host that has it imported, =
-though I'm not sure it's possible to get the hostid reliably without =
-going to libzfs.  There's logic in the Linux ZFS driver that diverges =
-from both Solaris and FreeBSD a bit as far as how the hostid is =
-calculated from the live system, so that's probably a tough option.
+Hi all,
+Today I did bzr checkout, configure & make. GRUB_CRYPTODISK_ENABLE=y was 
+set and exported. Did I miss some dependency? Will this work on 32-bit 
+machine? I am new to bzr. Is something required besides checkout? What 
+additional information can I provide? 
+Charles
+-- 
+Charles Hewson <cahewson@eskimo.com>
+Seattle, WA. U.S.A.
+--273206394-865542872-1313016531=:11998
+Content-Type: TEXT/PLAIN; CHARSET=US-ASCII; NAME=error-msg
+Content-Transfer-Encoding: BASE64
+Content-ID: <Pine.LNX.4.64.1108101548510.11998@shell.eskimo.com>
+Content-Description: end of make output on squeeze
+Content-Disposition: ATTACHMENT; FILENAME=error-msg
 
-Is calling out to zpool as a helper kosher?  The -H flag to zpool pool =
-is basically Sun's idea of a public API in that it's intended to output =
-only the requested fields with no header information for automated =
-parsing.
+bWFrZVsyXTogRW50ZXJpbmcgZGlyZWN0b3J5IGAvaG9tZS9hbGFuL2x1a3Mn
+DQpnY2MgLURIQVZFX0NPTkZJR19IIC1JLiAgIC1XYWxsIC1XIC1JLi9pbmNs
+dWRlIC1ER1JVQl9VVElMPTEgLURHUlVCX0xJQkRJUj1cIi91c3IvbG9jYWwv
+bGliL2dydWJcIiAtRExPQ0FMRURJUj1cIi91c3IvbG9jYWwvc2hhcmUvbG9j
+YWxlXCIgIC1ER1JVQl9NQUNISU5FX1BDQklPUz0xIC1ER1JVQl9NQUNISU5F
+PUkzODZfUEMgLURHUlVCX0ZJTEU9XCJ1dGlsL21pc2MuY1wiIC1JLiAtSS4g
+LUkuIC1JLiAtSS4vaW5jbHVkZSAtSS4vaW5jbHVkZSAgLUkuL2dydWItY29y
+ZS9nbnVsaWIgLUkuL2dydWItY29yZS9nbnVsaWIgICAgICAgICAgICAgICAt
+V25vLXVuZGVmIC1Xbm8tc2lnbi1jb21wYXJlIC1Xbm8tdW51c2VkIC1Xbm8t
+dW51c2VkLXBhcmFtZXRlciAgICAgICAgICAgIC1NVCB1dGlsL2xpYmdydWJr
+ZXJuX2EtbWlzYy5vIC1NRCAtTVAgLU1GIHV0aWwvLmRlcHMtdXRpbC9saWJn
+cnVia2Vybl9hLW1pc2MuVHBvIC1jIC1vIHV0aWwvbGliZ3J1Ymtlcm5fYS1t
+aXNjLm8gYHRlc3QgLWYgJ3V0aWwvbWlzYy5jJyB8fCBlY2hvICcuLydgdXRp
+bC9taXNjLmMNCm12IC1mIHV0aWwvLmRlcHMtdXRpbC9saWJncnVia2Vybl9h
+LW1pc2MuVHBvIHV0aWwvLmRlcHMtdXRpbC9saWJncnVia2Vybl9hLW1pc2Mu
+UG8NCmdjYyAtREhBVkVfQ09ORklHX0ggLUkuICAgLVdhbGwgLVcgLUkuL2lu
+Y2x1ZGUgLURHUlVCX1VUSUw9MSAtREdSVUJfTElCRElSPVwiL3Vzci9sb2Nh
+bC9saWIvZ3J1YlwiIC1ETE9DQUxFRElSPVwiL3Vzci9sb2NhbC9zaGFyZS9s
+b2NhbGVcIiAgLURHUlVCX01BQ0hJTkVfUENCSU9TPTEgLURHUlVCX01BQ0hJ
+TkU9STM4Nl9QQyAtREdSVUJfRklMRT1cImdydWItY29yZS9rZXJuL2NvbW1h
+bmQuY1wiIC1JLiAtSS4gLUkuIC1JLiAtSS4vaW5jbHVkZSAtSS4vaW5jbHVk
+ZSAgLUkuL2dydWItY29yZS9nbnVsaWIgLUkuL2dydWItY29yZS9nbnVsaWIg
+ICAgICAgICAgICAgICAtV25vLXVuZGVmIC1Xbm8tc2lnbi1jb21wYXJlIC1X
+bm8tdW51c2VkIC1Xbm8tdW51c2VkLXBhcmFtZXRlciAgICAgICAgICAgIC1N
+VCBncnViLWNvcmUva2Vybi9saWJncnVia2Vybl9hLWNvbW1hbmQubyAtTUQg
+LU1QIC1NRiBncnViLWNvcmUva2Vybi8uZGVwcy11dGlsL2xpYmdydWJrZXJu
+X2EtY29tbWFuZC5UcG8gLWMgLW8gZ3J1Yi1jb3JlL2tlcm4vbGliZ3J1Ymtl
+cm5fYS1jb21tYW5kLm8gYHRlc3QgLWYgJ2dydWItY29yZS9rZXJuL2NvbW1h
+bmQuYycgfHwgZWNobyAnLi8nYGdydWItY29yZS9rZXJuL2NvbW1hbmQuYw0K
+bXYgLWYgZ3J1Yi1jb3JlL2tlcm4vLmRlcHMtdXRpbC9saWJncnVia2Vybl9h
+LWNvbW1hbmQuVHBvIGdydWItY29yZS9rZXJuLy5kZXBzLXV0aWwvbGliZ3J1
+Ymtlcm5fYS1jb21tYW5kLlBvDQpnY2MgLURIQVZFX0NPTkZJR19IIC1JLiAg
+IC1XYWxsIC1XIC1JLi9pbmNsdWRlIC1ER1JVQl9VVElMPTEgLURHUlVCX0xJ
+QkRJUj1cIi91c3IvbG9jYWwvbGliL2dydWJcIiAtRExPQ0FMRURJUj1cIi91
+c3IvbG9jYWwvc2hhcmUvbG9jYWxlXCIgIC1ER1JVQl9NQUNISU5FX1BDQklP
+Uz0xIC1ER1JVQl9NQUNISU5FPUkzODZfUEMgLURHUlVCX0ZJTEU9XCJncnVi
+LWNvcmUva2Vybi9kZXZpY2UuY1wiIC1JLiAtSS4gLUkuIC1JLiAtSS4vaW5j
+bHVkZSAtSS4vaW5jbHVkZSAgLUkuL2dydWItY29yZS9nbnVsaWIgLUkuL2dy
+dWItY29yZS9nbnVsaWIgICAgICAgICAgICAgICAtV25vLXVuZGVmIC1Xbm8t
+c2lnbi1jb21wYXJlIC1Xbm8tdW51c2VkIC1Xbm8tdW51c2VkLXBhcmFtZXRl
+ciAgICAgICAgICAgIC1NVCBncnViLWNvcmUva2Vybi9saWJncnVia2Vybl9h
+LWRldmljZS5vIC1NRCAtTVAgLU1GIGdydWItY29yZS9rZXJuLy5kZXBzLXV0
+aWwvbGliZ3J1Ymtlcm5fYS1kZXZpY2UuVHBvIC1jIC1vIGdydWItY29yZS9r
+ZXJuL2xpYmdydWJrZXJuX2EtZGV2aWNlLm8gYHRlc3QgLWYgJ2dydWItY29y
+ZS9rZXJuL2RldmljZS5jJyB8fCBlY2hvICcuLydgZ3J1Yi1jb3JlL2tlcm4v
+ZGV2aWNlLmMNCm12IC1mIGdydWItY29yZS9rZXJuLy5kZXBzLXV0aWwvbGli
+Z3J1Ymtlcm5fYS1kZXZpY2UuVHBvIGdydWItY29yZS9rZXJuLy5kZXBzLXV0
+aWwvbGliZ3J1Ymtlcm5fYS1kZXZpY2UuUG8NCmdjYyAtREhBVkVfQ09ORklH
+X0ggLUkuICAgLVdhbGwgLVcgLUkuL2luY2x1ZGUgLURHUlVCX1VUSUw9MSAt
+REdSVUJfTElCRElSPVwiL3Vzci9sb2NhbC9saWIvZ3J1YlwiIC1ETE9DQUxF
+RElSPVwiL3Vzci9sb2NhbC9zaGFyZS9sb2NhbGVcIiAgLURHUlVCX01BQ0hJ
+TkVfUENCSU9TPTEgLURHUlVCX01BQ0hJTkU9STM4Nl9QQyAtREdSVUJfRklM
+RT1cImdydWItY29yZS9rZXJuL2Rpc2suY1wiIC1JLiAtSS4gLUkuIC1JLiAt
+SS4vaW5jbHVkZSAtSS4vaW5jbHVkZSAgLUkuL2dydWItY29yZS9nbnVsaWIg
+LUkuL2dydWItY29yZS9nbnVsaWIgICAgICAgICAgICAgICAtV25vLXVuZGVm
+IC1Xbm8tc2lnbi1jb21wYXJlIC1Xbm8tdW51c2VkIC1Xbm8tdW51c2VkLXBh
+cmFtZXRlciAgICAgICAgICAgIC1NVCBncnViLWNvcmUva2Vybi9saWJncnVi
+a2Vybl9hLWRpc2subyAtTUQgLU1QIC1NRiBncnViLWNvcmUva2Vybi8uZGVw
+cy11dGlsL2xpYmdydWJrZXJuX2EtZGlzay5UcG8gLWMgLW8gZ3J1Yi1jb3Jl
+L2tlcm4vbGliZ3J1Ymtlcm5fYS1kaXNrLm8gYHRlc3QgLWYgJ2dydWItY29y
+ZS9rZXJuL2Rpc2suYycgfHwgZWNobyAnLi8nYGdydWItY29yZS9rZXJuL2Rp
+c2suYw0KbXYgLWYgZ3J1Yi1jb3JlL2tlcm4vLmRlcHMtdXRpbC9saWJncnVi
+a2Vybl9hLWRpc2suVHBvIGdydWItY29yZS9rZXJuLy5kZXBzLXV0aWwvbGli
+Z3J1Ymtlcm5fYS1kaXNrLlBvDQpnY2MgLURIQVZFX0NPTkZJR19IIC1JLiAg
+IC1XYWxsIC1XIC1JLi9pbmNsdWRlIC1ER1JVQl9VVElMPTEgLURHUlVCX0xJ
+QkRJUj1cIi91c3IvbG9jYWwvbGliL2dydWJcIiAtRExPQ0FMRURJUj1cIi91
+c3IvbG9jYWwvc2hhcmUvbG9jYWxlXCIgIC1ER1JVQl9NQUNISU5FX1BDQklP
+Uz0xIC1ER1JVQl9NQUNISU5FPUkzODZfUEMgLURHUlVCX0ZJTEU9XCJncnVi
+LWNvcmUva2Vybi9lbXUvZ2V0cm9vdC5jXCIgLUkuIC1JLiAtSS4gLUkuIC1J
+Li9pbmNsdWRlIC1JLi9pbmNsdWRlICAtSS4vZ3J1Yi1jb3JlL2dudWxpYiAt
+SS4vZ3J1Yi1jb3JlL2dudWxpYiAgICAgICAgICAgICAgIC1Xbm8tdW5kZWYg
+LVduby1zaWduLWNvbXBhcmUgLVduby11bnVzZWQgLVduby11bnVzZWQtcGFy
+YW1ldGVyICAgICAgICAgICAgLU1UIGdydWItY29yZS9rZXJuL2VtdS9saWJn
+cnVia2Vybl9hLWdldHJvb3QubyAtTUQgLU1QIC1NRiBncnViLWNvcmUva2Vy
+bi9lbXUvLmRlcHMtdXRpbC9saWJncnVia2Vybl9hLWdldHJvb3QuVHBvIC1j
+IC1vIGdydWItY29yZS9rZXJuL2VtdS9saWJncnVia2Vybl9hLWdldHJvb3Qu
+byBgdGVzdCAtZiAnZ3J1Yi1jb3JlL2tlcm4vZW11L2dldHJvb3QuYycgfHwg
+ZWNobyAnLi8nYGdydWItY29yZS9rZXJuL2VtdS9nZXRyb290LmMNCmdydWIt
+Y29yZS9rZXJuL2VtdS9nZXRyb290LmM6IEluIGZ1bmN0aW9uICdncnViX3V0
+aWxfcHVsbF9kZXZpY2UnOg0KZ3J1Yi1jb3JlL2tlcm4vZW11L2dldHJvb3Qu
+Yzo5Njk6IGVycm9yOiBzdG9yYWdlIHNpemUgb2YgJ21lc2gnIGlzbid0IGtu
+b3duDQpncnViLWNvcmUva2Vybi9lbXUvZ2V0cm9vdC5jOjk3ODogd2Fybmlu
+ZzogaW1wbGljaXQgZGVjbGFyYXRpb24gb2YgZnVuY3Rpb24gJ2dydWJfdXRp
+bF9mb2xsb3dfZ3BhcnRfdXAnDQpncnViLWNvcmUva2Vybi9lbXUvZ2V0cm9v
+dC5jOjk4Mjogd2FybmluZzogaW1wbGljaXQgZGVjbGFyYXRpb24gb2YgZnVu
+Y3Rpb24gJ2dlb21fZ2V0dHJlZScNCmdydWItY29yZS9rZXJuL2VtdS9nZXRy
+b290LmM6OTg2OiB3YXJuaW5nOiBpbXBsaWNpdCBkZWNsYXJhdGlvbiBvZiBm
+dW5jdGlvbiAnTElTVF9GT1JFQUNIJw0KZ3J1Yi1jb3JlL2tlcm4vZW11L2dl
+dHJvb3QuYzo5ODY6IGVycm9yOiAnbGdfY2xhc3MnIHVuZGVjbGFyZWQgKGZp
+cnN0IHVzZSBpbiB0aGlzIGZ1bmN0aW9uKQ0KZ3J1Yi1jb3JlL2tlcm4vZW11
+L2dldHJvb3QuYzo5ODY6IGVycm9yOiAoRWFjaCB1bmRlY2xhcmVkIGlkZW50
+aWZpZXIgaXMgcmVwb3J0ZWQgb25seSBvbmNlDQpncnViLWNvcmUva2Vybi9l
+bXUvZ2V0cm9vdC5jOjk4NjogZXJyb3I6IGZvciBlYWNoIGZ1bmN0aW9uIGl0
+IGFwcGVhcnMgaW4uKQ0KZ3J1Yi1jb3JlL2tlcm4vZW11L2dldHJvb3QuYzo5
+ODc6IGVycm9yOiBleHBlY3RlZCAnOycgYmVmb3JlICd7JyB0b2tlbg0KZ3J1
+Yi1jb3JlL2tlcm4vZW11L2dldHJvb3QuYzoxMDU3OiBlcnJvcjogJ0dSVUJf
+REVWX0FCU1RSQUNUSU9OX0NSWVBUTycgdW5kZWNsYXJlZCAoZmlyc3QgdXNl
+IGluIHRoaXMgZnVuY3Rpb24pDQpncnViLWNvcmUva2Vybi9lbXUvZ2V0cm9v
+dC5jOjEwNjQ6IHdhcm5pbmc6IGltcGxpY2l0IGRlY2xhcmF0aW9uIG9mIGZ1
+bmN0aW9uICdncnViX2x1a3NfY2hlYXRfbW91bnQnDQpncnViLWNvcmUva2Vy
+bi9lbXUvZ2V0cm9vdC5jOiBJbiBmdW5jdGlvbiAnZ3J1Yl91dGlsX2dldF9n
+cnViX2Rldic6DQpncnViLWNvcmUva2Vybi9lbXUvZ2V0cm9vdC5jOjExMzU6
+IGVycm9yOiBzdG9yYWdlIHNpemUgb2YgJ21lc2gnIGlzbid0IGtub3duDQpn
+cnViLWNvcmUva2Vybi9lbXUvZ2V0cm9vdC5jOjExNTE6IGVycm9yOiAnbGdf
+Y2xhc3MnIHVuZGVjbGFyZWQgKGZpcnN0IHVzZSBpbiB0aGlzIGZ1bmN0aW9u
+KQ0KZ3J1Yi1jb3JlL2tlcm4vZW11L2dldHJvb3QuYzoxMTUyOiBlcnJvcjog
+ZXhwZWN0ZWQgJzsnIGJlZm9yZSAneycgdG9rZW4NCm1ha2VbMl06ICoqKiBb
+Z3J1Yi1jb3JlL2tlcm4vZW11L2xpYmdydWJrZXJuX2EtZ2V0cm9vdC5vXSBF
+cnJvciAxDQptYWtlWzJdOiBMZWF2aW5nIGRpcmVjdG9yeSBgL2hvbWUvYWxh
+bi9sdWtzJw0KbWFrZVsxXTogKioqIFthbGwtcmVjdXJzaXZlXSBFcnJvciAx
+DQptYWtlWzFdOiBMZWF2aW5nIGRpcmVjdG9yeSBgL2hvbWUvYWxhbi9sdWtz
+Jw0KbWFrZTogKioqIFthbGxdIEVycm9yIDINCmFsYW5AZGViaWFuLWdub21l
+On4vbHVrcyQgDQoNCg==
 
->>> The other API that is available to us is /dev/zfs.  But is that =
-device
->>> meant to be used directly?  How stable is this interface?
->>=20
->> /dev/zfs is probably less stable than libzfs
->=20
-> Then I wouldn't use /dev/zfs.  The less stable and standard is the ZFS
-> API GRUB uses, the more likely is that one can argue it doesn't fall
-> under the "system library" exception.
-
-Definitely agree.  The fact that libzfs is specifically listed as =
-private API not intended for linking against also makes me wonder if the =
-syslib exception is a concern for that.
-
-> Directly accessing on-disk structures is entirely different, since a
-> data structure itself can't be copyrighted.
-
-Right.  And a bonus that the on-disk is well documented by Sun with the =
-explicitly stated purpose of interoperability.
-
-
-Assuming calling out to zpool would be acceptable, I think I'm going to =
-dive in this week and see if I can get it running.  The libzfs related =
-autoconf stuff is the biggest area that Linux is "special" in, and it =
-would be nice to yank that all out.
-
--Zac
-
+--273206394-865542872-1313016531=:11998--
 
