@@ -1,47 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1QrUT7-0006TW-33
-	for mharc-grub-devel@gnu.org; Thu, 11 Aug 2011 08:34:37 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:56078)
+	id 1QrUYb-00084d-Iu
+	for mharc-grub-devel@gnu.org; Thu, 11 Aug 2011 08:40:17 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:49713)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <piervit@pvittet.com>) id 1QrUT4-0006TA-Gk
-	for grub-devel@gnu.org; Thu, 11 Aug 2011 08:34:35 -0400
+	(envelope-from <phcoder@gmail.com>) id 1QrUYV-00083L-8K
+	for grub-devel@gnu.org; Thu, 11 Aug 2011 08:40:15 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <piervit@pvittet.com>) id 1QrUT3-00084I-AI
-	for grub-devel@gnu.org; Thu, 11 Aug 2011 08:34:34 -0400
-Received: from 19.mo5.mail-out.ovh.net ([46.105.35.78]:47519
-	helo=mo5.mail-out.ovh.net) by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <piervit@pvittet.com>) id 1QrUT3-00084E-1G
-	for grub-devel@gnu.org; Thu, 11 Aug 2011 08:34:33 -0400
-Received: from mail414.ha.ovh.net (b6.ovh.net [213.186.33.56])
-	by mo5.mail-out.ovh.net (Postfix) with SMTP id 6A8231024042
-	for <grub-devel@gnu.org>; Thu, 11 Aug 2011 14:34:41 +0200 (CEST)
-Received: from b0.ovh.net (HELO queueout) (213.186.33.50)
-	by b0.ovh.net with SMTP; 11 Aug 2011 14:34:31 +0200
-Received: from aannecy-651-1-65-169.w86-209.abo.wanadoo.fr (HELO
-	?192.168.1.6?) (piervit@pvittet.com@86.209.208.169)
-	by ns0.ovh.net with SMTP; 11 Aug 2011 14:34:29 +0200
-Message-ID: <4E43CC54.30107@pvittet.com>
-Date: Thu, 11 Aug 2011 14:34:28 +0200
-From: Pierre Vittet <piervit@pvittet.com>
+	(envelope-from <phcoder@gmail.com>) id 1QrUYR-0000tU-6Q
+	for grub-devel@gnu.org; Thu, 11 Aug 2011 08:40:11 -0400
+Received: from mail-ww0-f49.google.com ([74.125.82.49]:56493)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <phcoder@gmail.com>) id 1QrUYQ-0000s5-Tc
+	for grub-devel@gnu.org; Thu, 11 Aug 2011 08:40:07 -0400
+Received: by wwf10 with SMTP id 10so1685507wwf.30
+	for <grub-devel@gnu.org>; Thu, 11 Aug 2011 05:40:05 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	bh=CYzKEYKv5jdlT24C+ws9pMXkkLKthEv/6OjQhwncUW0=;
+	b=jIAm/O0rGZw7BDfYCoQlyPex6c6UJ08bGzIQVwZRQsgXj436JYQKgKJk8JdVthk5n3
+	GEw7Ih8YyF/I/G2fK5CzS6XCEArzljWimh6lm9etfEX5KOevNmSYtnBzVIO4MdnGzo29
+	bt2YjF4st6yMyKRNCZE7t3XSD7p84fVt6r7OM=
+Received: by 10.216.61.145 with SMTP id w17mr1798790wec.59.1313066405471;
+	Thu, 11 Aug 2011 05:40:05 -0700 (PDT)
+Received: from debian.x201.phnet (gprs17.swisscom-mobile.ch [193.247.250.17])
+	by mx.google.com with ESMTPS id ew4sm1529061wbb.8.2011.08.11.05.40.02
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Thu, 11 Aug 2011 05:40:03 -0700 (PDT)
+Message-ID: <4E43CD99.60607@gmail.com>
+Date: Thu, 11 Aug 2011 14:39:53 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.2.18) Gecko/20110705 Thunderbird/3.1.11
+	rv:1.9.2.18) Gecko/20110626 Iceowl/1.0b2 Icedove/3.1.11
 MIME-Version: 1.0
 To: grub-devel@gnu.org
-X-Ovh-Mailout: 178.32.228.5 (mo5.mail-out.ovh.net)
-Subject: GCC plugin to add warnings: testing on grub
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Ovh-Tracer-Id: 14723674558188093582
-X-Ovh-Remote: 86.209.208.169 (aannecy-651-1-65-169.w86-209.abo.wanadoo.fr)
-X-Ovh-Local: 213.186.33.20 (ns0.ovh.net)
-X-VR-SPAMSTATE: OK
-X-VR-SPAMSCORE: -105
-X-VR-SPAMCAUSE: gggruggvucftvghtrhhoucdtuddrfedvtddrtdejucetggdotefuucfrrhhofhhilhgvmecuqfggjfenuceurghilhhouhhtmecufedttdenucesvcftvggtihhpihgvnhhtshculddquddttddmnegfrhhlucfvnfffucdludehmdenshhouhhnugdjucdlqddvtddm
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 46.105.35.78
-Cc: Alexandre Lissy <alexandre.lissy@etu.univ-tours.fr>,
-	Basile Starynkevitch <basile@starynkevitch.net>
+Subject: Re: error from make on luks branch
+References: <Pine.LNX.4.64.1108101541140.11998@shell.eskimo.com>
+In-Reply-To: <Pine.LNX.4.64.1108101541140.11998@shell.eskimo.com>
+X-Enigmail-Version: 1.1.2
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enigF58CC85B0C4D9C110A71CD3A"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+X-Received-From: 74.125.82.49
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -54,74 +56,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 11 Aug 2011 12:34:35 -0000
+X-List-Received-Date: Thu, 11 Aug 2011 12:40:15 -0000
 
-Hello,
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enigF58CC85B0C4D9C110A71CD3A
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-My name is Pierre Vittet, I am working on a GCC plugin (for a GSOC),
-named Talpo, which allows the user to add specific compiler warnings,
-adapted to a project.
+On 11.08.2011 01:01, Charles A. Hewson wrote:
+> Hi all,
+> Today I did bzr checkout, configure & make. GRUB_CRYPTODISK_ENABLE=3Dy
+> was set and exported. Did I miss some dependency? Will this work on
+> 32-bit machine? I am new to bzr. Is something required besides
+> checkout? What additional information can I provide? Charles
+Luks branch isn't used anymore. What was in it is already merged into
+mainline
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
-I had an interesting talk with Vladimir Serbinenko during the LSM
-(http://2011.rmll.info/?lang=en) which encouraged me to run some tests
-on grub.
 
-For the moment there is 3 kind of possible tests in Talpo:
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
 
--test_null : Test that a call to a given function is followed by a test
-on his returned pointer, else return a warning.
 
--test_followed_by : Test that in a same function body, when we have a
-call to a given function, we also have a call to another given function,
-else return a warning.
 
--test_immediately_followed_by : Test that a call to a given function, is
-immediately followed by a call to another given function, else, return a
-warning.
+--------------enigF58CC85B0C4D9C110A71CD3A
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
-I have launched the following tests when compiling grub:
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.11 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-(testNull "grub_malloc")
-(testNull "grub_strdup")
-(testNull "grub_bufio_open")
-(testFollowedBy "grub_bufio_open" 0 "grub_bufio_close" 1)
+iF4EAREKAAYFAk5DzaAACgkQNak7dOguQgk8AAD/W6KnkDyUq2YAmwPqkeTvGVp1
+Z/G2Nq9sjciBDUpOVRcA+gP+3P2MrVxy5MICjtWPY4V+lNcdRSvJVgXwNXngpODE
+=0rmo
+-----END PGP SIGNATURE-----
 
-You can found compilation log at :
-http://pvittet.com/GSOC/log_grub_talpo.txt (too big to be in attachment).
-
-The 3 first tests, means that we want to check that the pointer returned
-by grub_malloc, grub_strdup, grub_bufio_open are tested to be (not)
-null. They return quite a lot of warnings which looks pertinent to me
-(even if a few are not).
-
-Test 4 means that when we have a call to grub_bufio_open, we want in the
-same function to have a grub_bufio_close on the variable returned by
-grub_bufio_open. The 0 means that we focus on the returned variable of
-grub_bufio_open and the 1 means that we want this variable to be first
-argument of a grub_bufio_close. I got two warnings, one is a false one
-(in term of logical, in function grub_buffile_open we do not want to
-close buffer after opening it). The second one is more interesting (in
-grub_net_fs_open in grub-core/net/net.c). We don't call
-grub_buffile_close but directly free file, so we might not correctly
-free field file->data.
-
-Talpo is not made to be "false warnings free" but should be right in
-most case, I am still improving it to restrict as much as possible false
-positives. What I need is to find useful tests, so if you have an idea
-of what would be pertinent to test in grub, I would like to launch the
-tests. Talpo is available under GPL here: https://gitorious.org/talpo.
-However it needs MELT (http://gcc-melt.org/) to works. MELT is actually
-in an unstable state and should wait until the end of the month before
-the 0.9 release go out. So I cannot advise you to have a try now except
-if you have time to spend for MELT.
-
-I hope this project sounds interesting to you!
-Thanks!
-
-Pierre Vittet
-
-PS: I runned my test on revision 3398 of grub. I had to disable -g flags
-when compiling (because it adds informations in GCC intermediate
-representation) which interfered with my plugin.
-
+--------------enigF58CC85B0C4D9C110A71CD3A--
 
