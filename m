@@ -1,32 +1,47 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1QrUNm-00055d-7k
-	for mharc-grub-devel@gnu.org; Thu, 11 Aug 2011 08:29:06 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:34681)
+	id 1QrUT7-0006TW-33
+	for mharc-grub-devel@gnu.org; Thu, 11 Aug 2011 08:34:37 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:56078)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cahewson@eskimo.com>) id 1QrHmD-000179-PN
-	for grub-devel@gnu.org; Wed, 10 Aug 2011 19:01:33 -0400
+	(envelope-from <piervit@pvittet.com>) id 1QrUT4-0006TA-Gk
+	for grub-devel@gnu.org; Thu, 11 Aug 2011 08:34:35 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <cahewson@eskimo.com>) id 1QrHm9-0004mc-R8
-	for grub-devel@gnu.org; Wed, 10 Aug 2011 19:01:29 -0400
-Received: from ultra7.eskimo.com ([204.122.16.70]:1303)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cahewson@eskimo.com>) id 1QrHm9-0004mI-KF
-	for grub-devel@gnu.org; Wed, 10 Aug 2011 19:01:25 -0400
-Received: from shell.eskimo.com (cahewson@shell.eskimo.com [204.122.16.72])
-	by ultra7.eskimo.com (8.14.0/8.14.3) with ESMTP id p7AN2npA024504
-	for <grub-devel@gnu.org>; Wed, 10 Aug 2011 16:02:49 -0700
-Date: Wed, 10 Aug 2011 16:01:21 -0700 (PDT)
-From: "Charles A. Hewson" <cahewson@eskimo.com>
-To: grub-devel@gnu.org
-Subject: error from make on luks branch
-Message-ID: <Pine.LNX.4.64.1108101541140.11998@shell.eskimo.com>
+	(envelope-from <piervit@pvittet.com>) id 1QrUT3-00084I-AI
+	for grub-devel@gnu.org; Thu, 11 Aug 2011 08:34:34 -0400
+Received: from 19.mo5.mail-out.ovh.net ([46.105.35.78]:47519
+	helo=mo5.mail-out.ovh.net) by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <piervit@pvittet.com>) id 1QrUT3-00084E-1G
+	for grub-devel@gnu.org; Thu, 11 Aug 2011 08:34:33 -0400
+Received: from mail414.ha.ovh.net (b6.ovh.net [213.186.33.56])
+	by mo5.mail-out.ovh.net (Postfix) with SMTP id 6A8231024042
+	for <grub-devel@gnu.org>; Thu, 11 Aug 2011 14:34:41 +0200 (CEST)
+Received: from b0.ovh.net (HELO queueout) (213.186.33.50)
+	by b0.ovh.net with SMTP; 11 Aug 2011 14:34:31 +0200
+Received: from aannecy-651-1-65-169.w86-209.abo.wanadoo.fr (HELO
+	?192.168.1.6?) (piervit@pvittet.com@86.209.208.169)
+	by ns0.ovh.net with SMTP; 11 Aug 2011 14:34:29 +0200
+Message-ID: <4E43CC54.30107@pvittet.com>
+Date: Thu, 11 Aug 2011 14:34:28 +0200
+From: Pierre Vittet <piervit@pvittet.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
+	rv:1.9.2.18) Gecko/20110705 Thunderbird/3.1.11
 MIME-Version: 1.0
-Content-Type: MULTIPART/MIXED; BOUNDARY="273206394-865542872-1313016531=:11998"
-Content-ID: <Pine.LNX.4.64.1108101553020.12136@shell.eskimo.com>
+To: grub-devel@gnu.org
+X-Ovh-Mailout: 178.32.228.5 (mo5.mail-out.ovh.net)
+Subject: GCC plugin to add warnings: testing on grub
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Ovh-Tracer-Id: 14723674558188093582
+X-Ovh-Remote: 86.209.208.169 (aannecy-651-1-65-169.w86-209.abo.wanadoo.fr)
+X-Ovh-Local: 213.186.33.20 (ns0.ovh.net)
+X-VR-SPAMSTATE: OK
+X-VR-SPAMSCORE: -105
+X-VR-SPAMCAUSE: gggruggvucftvghtrhhoucdtuddrfedvtddrtdejucetggdotefuucfrrhhofhhilhgvmecuqfggjfenuceurghilhhouhhtmecufedttdenucesvcftvggtihhpihgvnhhtshculddquddttddmnegfrhhlucfvnfffucdludehmdenshhouhhnugdjucdlqddvtddm
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 204.122.16.70
-X-Mailman-Approved-At: Thu, 11 Aug 2011 08:29:05 -0400
+X-Received-From: 46.105.35.78
+Cc: Alexandre Lissy <alexandre.lissy@etu.univ-tours.fr>,
+	Basile Starynkevitch <basile@starynkevitch.net>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -39,144 +54,74 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 10 Aug 2011 23:01:33 -0000
+X-List-Received-Date: Thu, 11 Aug 2011 12:34:35 -0000
 
-  This message is in MIME format.  The first part should be readable text,
-  while the remaining parts are likely unreadable without MIME-aware tools.
+Hello,
 
---273206394-865542872-1313016531=:11998
-Content-Type: TEXT/PLAIN; CHARSET=US-ASCII; format=flowed
-Content-ID: <Pine.LNX.4.64.1108101553021.12136@shell.eskimo.com>
+My name is Pierre Vittet, I am working on a GCC plugin (for a GSOC),
+named Talpo, which allows the user to add specific compiler warnings,
+adapted to a project.
 
-Hi all,
-Today I did bzr checkout, configure & make. GRUB_CRYPTODISK_ENABLE=y was 
-set and exported. Did I miss some dependency? Will this work on 32-bit 
-machine? I am new to bzr. Is something required besides checkout? What 
-additional information can I provide? 
-Charles
--- 
-Charles Hewson <cahewson@eskimo.com>
-Seattle, WA. U.S.A.
---273206394-865542872-1313016531=:11998
-Content-Type: TEXT/PLAIN; CHARSET=US-ASCII; NAME=error-msg
-Content-Transfer-Encoding: BASE64
-Content-ID: <Pine.LNX.4.64.1108101548510.11998@shell.eskimo.com>
-Content-Description: end of make output on squeeze
-Content-Disposition: ATTACHMENT; FILENAME=error-msg
+I had an interesting talk with Vladimir Serbinenko during the LSM
+(http://2011.rmll.info/?lang=en) which encouraged me to run some tests
+on grub.
 
-bWFrZVsyXTogRW50ZXJpbmcgZGlyZWN0b3J5IGAvaG9tZS9hbGFuL2x1a3Mn
-DQpnY2MgLURIQVZFX0NPTkZJR19IIC1JLiAgIC1XYWxsIC1XIC1JLi9pbmNs
-dWRlIC1ER1JVQl9VVElMPTEgLURHUlVCX0xJQkRJUj1cIi91c3IvbG9jYWwv
-bGliL2dydWJcIiAtRExPQ0FMRURJUj1cIi91c3IvbG9jYWwvc2hhcmUvbG9j
-YWxlXCIgIC1ER1JVQl9NQUNISU5FX1BDQklPUz0xIC1ER1JVQl9NQUNISU5F
-PUkzODZfUEMgLURHUlVCX0ZJTEU9XCJ1dGlsL21pc2MuY1wiIC1JLiAtSS4g
-LUkuIC1JLiAtSS4vaW5jbHVkZSAtSS4vaW5jbHVkZSAgLUkuL2dydWItY29y
-ZS9nbnVsaWIgLUkuL2dydWItY29yZS9nbnVsaWIgICAgICAgICAgICAgICAt
-V25vLXVuZGVmIC1Xbm8tc2lnbi1jb21wYXJlIC1Xbm8tdW51c2VkIC1Xbm8t
-dW51c2VkLXBhcmFtZXRlciAgICAgICAgICAgIC1NVCB1dGlsL2xpYmdydWJr
-ZXJuX2EtbWlzYy5vIC1NRCAtTVAgLU1GIHV0aWwvLmRlcHMtdXRpbC9saWJn
-cnVia2Vybl9hLW1pc2MuVHBvIC1jIC1vIHV0aWwvbGliZ3J1Ymtlcm5fYS1t
-aXNjLm8gYHRlc3QgLWYgJ3V0aWwvbWlzYy5jJyB8fCBlY2hvICcuLydgdXRp
-bC9taXNjLmMNCm12IC1mIHV0aWwvLmRlcHMtdXRpbC9saWJncnVia2Vybl9h
-LW1pc2MuVHBvIHV0aWwvLmRlcHMtdXRpbC9saWJncnVia2Vybl9hLW1pc2Mu
-UG8NCmdjYyAtREhBVkVfQ09ORklHX0ggLUkuICAgLVdhbGwgLVcgLUkuL2lu
-Y2x1ZGUgLURHUlVCX1VUSUw9MSAtREdSVUJfTElCRElSPVwiL3Vzci9sb2Nh
-bC9saWIvZ3J1YlwiIC1ETE9DQUxFRElSPVwiL3Vzci9sb2NhbC9zaGFyZS9s
-b2NhbGVcIiAgLURHUlVCX01BQ0hJTkVfUENCSU9TPTEgLURHUlVCX01BQ0hJ
-TkU9STM4Nl9QQyAtREdSVUJfRklMRT1cImdydWItY29yZS9rZXJuL2NvbW1h
-bmQuY1wiIC1JLiAtSS4gLUkuIC1JLiAtSS4vaW5jbHVkZSAtSS4vaW5jbHVk
-ZSAgLUkuL2dydWItY29yZS9nbnVsaWIgLUkuL2dydWItY29yZS9nbnVsaWIg
-ICAgICAgICAgICAgICAtV25vLXVuZGVmIC1Xbm8tc2lnbi1jb21wYXJlIC1X
-bm8tdW51c2VkIC1Xbm8tdW51c2VkLXBhcmFtZXRlciAgICAgICAgICAgIC1N
-VCBncnViLWNvcmUva2Vybi9saWJncnVia2Vybl9hLWNvbW1hbmQubyAtTUQg
-LU1QIC1NRiBncnViLWNvcmUva2Vybi8uZGVwcy11dGlsL2xpYmdydWJrZXJu
-X2EtY29tbWFuZC5UcG8gLWMgLW8gZ3J1Yi1jb3JlL2tlcm4vbGliZ3J1Ymtl
-cm5fYS1jb21tYW5kLm8gYHRlc3QgLWYgJ2dydWItY29yZS9rZXJuL2NvbW1h
-bmQuYycgfHwgZWNobyAnLi8nYGdydWItY29yZS9rZXJuL2NvbW1hbmQuYw0K
-bXYgLWYgZ3J1Yi1jb3JlL2tlcm4vLmRlcHMtdXRpbC9saWJncnVia2Vybl9h
-LWNvbW1hbmQuVHBvIGdydWItY29yZS9rZXJuLy5kZXBzLXV0aWwvbGliZ3J1
-Ymtlcm5fYS1jb21tYW5kLlBvDQpnY2MgLURIQVZFX0NPTkZJR19IIC1JLiAg
-IC1XYWxsIC1XIC1JLi9pbmNsdWRlIC1ER1JVQl9VVElMPTEgLURHUlVCX0xJ
-QkRJUj1cIi91c3IvbG9jYWwvbGliL2dydWJcIiAtRExPQ0FMRURJUj1cIi91
-c3IvbG9jYWwvc2hhcmUvbG9jYWxlXCIgIC1ER1JVQl9NQUNISU5FX1BDQklP
-Uz0xIC1ER1JVQl9NQUNISU5FPUkzODZfUEMgLURHUlVCX0ZJTEU9XCJncnVi
-LWNvcmUva2Vybi9kZXZpY2UuY1wiIC1JLiAtSS4gLUkuIC1JLiAtSS4vaW5j
-bHVkZSAtSS4vaW5jbHVkZSAgLUkuL2dydWItY29yZS9nbnVsaWIgLUkuL2dy
-dWItY29yZS9nbnVsaWIgICAgICAgICAgICAgICAtV25vLXVuZGVmIC1Xbm8t
-c2lnbi1jb21wYXJlIC1Xbm8tdW51c2VkIC1Xbm8tdW51c2VkLXBhcmFtZXRl
-ciAgICAgICAgICAgIC1NVCBncnViLWNvcmUva2Vybi9saWJncnVia2Vybl9h
-LWRldmljZS5vIC1NRCAtTVAgLU1GIGdydWItY29yZS9rZXJuLy5kZXBzLXV0
-aWwvbGliZ3J1Ymtlcm5fYS1kZXZpY2UuVHBvIC1jIC1vIGdydWItY29yZS9r
-ZXJuL2xpYmdydWJrZXJuX2EtZGV2aWNlLm8gYHRlc3QgLWYgJ2dydWItY29y
-ZS9rZXJuL2RldmljZS5jJyB8fCBlY2hvICcuLydgZ3J1Yi1jb3JlL2tlcm4v
-ZGV2aWNlLmMNCm12IC1mIGdydWItY29yZS9rZXJuLy5kZXBzLXV0aWwvbGli
-Z3J1Ymtlcm5fYS1kZXZpY2UuVHBvIGdydWItY29yZS9rZXJuLy5kZXBzLXV0
-aWwvbGliZ3J1Ymtlcm5fYS1kZXZpY2UuUG8NCmdjYyAtREhBVkVfQ09ORklH
-X0ggLUkuICAgLVdhbGwgLVcgLUkuL2luY2x1ZGUgLURHUlVCX1VUSUw9MSAt
-REdSVUJfTElCRElSPVwiL3Vzci9sb2NhbC9saWIvZ3J1YlwiIC1ETE9DQUxF
-RElSPVwiL3Vzci9sb2NhbC9zaGFyZS9sb2NhbGVcIiAgLURHUlVCX01BQ0hJ
-TkVfUENCSU9TPTEgLURHUlVCX01BQ0hJTkU9STM4Nl9QQyAtREdSVUJfRklM
-RT1cImdydWItY29yZS9rZXJuL2Rpc2suY1wiIC1JLiAtSS4gLUkuIC1JLiAt
-SS4vaW5jbHVkZSAtSS4vaW5jbHVkZSAgLUkuL2dydWItY29yZS9nbnVsaWIg
-LUkuL2dydWItY29yZS9nbnVsaWIgICAgICAgICAgICAgICAtV25vLXVuZGVm
-IC1Xbm8tc2lnbi1jb21wYXJlIC1Xbm8tdW51c2VkIC1Xbm8tdW51c2VkLXBh
-cmFtZXRlciAgICAgICAgICAgIC1NVCBncnViLWNvcmUva2Vybi9saWJncnVi
-a2Vybl9hLWRpc2subyAtTUQgLU1QIC1NRiBncnViLWNvcmUva2Vybi8uZGVw
-cy11dGlsL2xpYmdydWJrZXJuX2EtZGlzay5UcG8gLWMgLW8gZ3J1Yi1jb3Jl
-L2tlcm4vbGliZ3J1Ymtlcm5fYS1kaXNrLm8gYHRlc3QgLWYgJ2dydWItY29y
-ZS9rZXJuL2Rpc2suYycgfHwgZWNobyAnLi8nYGdydWItY29yZS9rZXJuL2Rp
-c2suYw0KbXYgLWYgZ3J1Yi1jb3JlL2tlcm4vLmRlcHMtdXRpbC9saWJncnVi
-a2Vybl9hLWRpc2suVHBvIGdydWItY29yZS9rZXJuLy5kZXBzLXV0aWwvbGli
-Z3J1Ymtlcm5fYS1kaXNrLlBvDQpnY2MgLURIQVZFX0NPTkZJR19IIC1JLiAg
-IC1XYWxsIC1XIC1JLi9pbmNsdWRlIC1ER1JVQl9VVElMPTEgLURHUlVCX0xJ
-QkRJUj1cIi91c3IvbG9jYWwvbGliL2dydWJcIiAtRExPQ0FMRURJUj1cIi91
-c3IvbG9jYWwvc2hhcmUvbG9jYWxlXCIgIC1ER1JVQl9NQUNISU5FX1BDQklP
-Uz0xIC1ER1JVQl9NQUNISU5FPUkzODZfUEMgLURHUlVCX0ZJTEU9XCJncnVi
-LWNvcmUva2Vybi9lbXUvZ2V0cm9vdC5jXCIgLUkuIC1JLiAtSS4gLUkuIC1J
-Li9pbmNsdWRlIC1JLi9pbmNsdWRlICAtSS4vZ3J1Yi1jb3JlL2dudWxpYiAt
-SS4vZ3J1Yi1jb3JlL2dudWxpYiAgICAgICAgICAgICAgIC1Xbm8tdW5kZWYg
-LVduby1zaWduLWNvbXBhcmUgLVduby11bnVzZWQgLVduby11bnVzZWQtcGFy
-YW1ldGVyICAgICAgICAgICAgLU1UIGdydWItY29yZS9rZXJuL2VtdS9saWJn
-cnVia2Vybl9hLWdldHJvb3QubyAtTUQgLU1QIC1NRiBncnViLWNvcmUva2Vy
-bi9lbXUvLmRlcHMtdXRpbC9saWJncnVia2Vybl9hLWdldHJvb3QuVHBvIC1j
-IC1vIGdydWItY29yZS9rZXJuL2VtdS9saWJncnVia2Vybl9hLWdldHJvb3Qu
-byBgdGVzdCAtZiAnZ3J1Yi1jb3JlL2tlcm4vZW11L2dldHJvb3QuYycgfHwg
-ZWNobyAnLi8nYGdydWItY29yZS9rZXJuL2VtdS9nZXRyb290LmMNCmdydWIt
-Y29yZS9rZXJuL2VtdS9nZXRyb290LmM6IEluIGZ1bmN0aW9uICdncnViX3V0
-aWxfcHVsbF9kZXZpY2UnOg0KZ3J1Yi1jb3JlL2tlcm4vZW11L2dldHJvb3Qu
-Yzo5Njk6IGVycm9yOiBzdG9yYWdlIHNpemUgb2YgJ21lc2gnIGlzbid0IGtu
-b3duDQpncnViLWNvcmUva2Vybi9lbXUvZ2V0cm9vdC5jOjk3ODogd2Fybmlu
-ZzogaW1wbGljaXQgZGVjbGFyYXRpb24gb2YgZnVuY3Rpb24gJ2dydWJfdXRp
-bF9mb2xsb3dfZ3BhcnRfdXAnDQpncnViLWNvcmUva2Vybi9lbXUvZ2V0cm9v
-dC5jOjk4Mjogd2FybmluZzogaW1wbGljaXQgZGVjbGFyYXRpb24gb2YgZnVu
-Y3Rpb24gJ2dlb21fZ2V0dHJlZScNCmdydWItY29yZS9rZXJuL2VtdS9nZXRy
-b290LmM6OTg2OiB3YXJuaW5nOiBpbXBsaWNpdCBkZWNsYXJhdGlvbiBvZiBm
-dW5jdGlvbiAnTElTVF9GT1JFQUNIJw0KZ3J1Yi1jb3JlL2tlcm4vZW11L2dl
-dHJvb3QuYzo5ODY6IGVycm9yOiAnbGdfY2xhc3MnIHVuZGVjbGFyZWQgKGZp
-cnN0IHVzZSBpbiB0aGlzIGZ1bmN0aW9uKQ0KZ3J1Yi1jb3JlL2tlcm4vZW11
-L2dldHJvb3QuYzo5ODY6IGVycm9yOiAoRWFjaCB1bmRlY2xhcmVkIGlkZW50
-aWZpZXIgaXMgcmVwb3J0ZWQgb25seSBvbmNlDQpncnViLWNvcmUva2Vybi9l
-bXUvZ2V0cm9vdC5jOjk4NjogZXJyb3I6IGZvciBlYWNoIGZ1bmN0aW9uIGl0
-IGFwcGVhcnMgaW4uKQ0KZ3J1Yi1jb3JlL2tlcm4vZW11L2dldHJvb3QuYzo5
-ODc6IGVycm9yOiBleHBlY3RlZCAnOycgYmVmb3JlICd7JyB0b2tlbg0KZ3J1
-Yi1jb3JlL2tlcm4vZW11L2dldHJvb3QuYzoxMDU3OiBlcnJvcjogJ0dSVUJf
-REVWX0FCU1RSQUNUSU9OX0NSWVBUTycgdW5kZWNsYXJlZCAoZmlyc3QgdXNl
-IGluIHRoaXMgZnVuY3Rpb24pDQpncnViLWNvcmUva2Vybi9lbXUvZ2V0cm9v
-dC5jOjEwNjQ6IHdhcm5pbmc6IGltcGxpY2l0IGRlY2xhcmF0aW9uIG9mIGZ1
-bmN0aW9uICdncnViX2x1a3NfY2hlYXRfbW91bnQnDQpncnViLWNvcmUva2Vy
-bi9lbXUvZ2V0cm9vdC5jOiBJbiBmdW5jdGlvbiAnZ3J1Yl91dGlsX2dldF9n
-cnViX2Rldic6DQpncnViLWNvcmUva2Vybi9lbXUvZ2V0cm9vdC5jOjExMzU6
-IGVycm9yOiBzdG9yYWdlIHNpemUgb2YgJ21lc2gnIGlzbid0IGtub3duDQpn
-cnViLWNvcmUva2Vybi9lbXUvZ2V0cm9vdC5jOjExNTE6IGVycm9yOiAnbGdf
-Y2xhc3MnIHVuZGVjbGFyZWQgKGZpcnN0IHVzZSBpbiB0aGlzIGZ1bmN0aW9u
-KQ0KZ3J1Yi1jb3JlL2tlcm4vZW11L2dldHJvb3QuYzoxMTUyOiBlcnJvcjog
-ZXhwZWN0ZWQgJzsnIGJlZm9yZSAneycgdG9rZW4NCm1ha2VbMl06ICoqKiBb
-Z3J1Yi1jb3JlL2tlcm4vZW11L2xpYmdydWJrZXJuX2EtZ2V0cm9vdC5vXSBF
-cnJvciAxDQptYWtlWzJdOiBMZWF2aW5nIGRpcmVjdG9yeSBgL2hvbWUvYWxh
-bi9sdWtzJw0KbWFrZVsxXTogKioqIFthbGwtcmVjdXJzaXZlXSBFcnJvciAx
-DQptYWtlWzFdOiBMZWF2aW5nIGRpcmVjdG9yeSBgL2hvbWUvYWxhbi9sdWtz
-Jw0KbWFrZTogKioqIFthbGxdIEVycm9yIDINCmFsYW5AZGViaWFuLWdub21l
-On4vbHVrcyQgDQoNCg==
+For the moment there is 3 kind of possible tests in Talpo:
 
---273206394-865542872-1313016531=:11998--
+-test_null : Test that a call to a given function is followed by a test
+on his returned pointer, else return a warning.
+
+-test_followed_by : Test that in a same function body, when we have a
+call to a given function, we also have a call to another given function,
+else return a warning.
+
+-test_immediately_followed_by : Test that a call to a given function, is
+immediately followed by a call to another given function, else, return a
+warning.
+
+I have launched the following tests when compiling grub:
+
+(testNull "grub_malloc")
+(testNull "grub_strdup")
+(testNull "grub_bufio_open")
+(testFollowedBy "grub_bufio_open" 0 "grub_bufio_close" 1)
+
+You can found compilation log at :
+http://pvittet.com/GSOC/log_grub_talpo.txt (too big to be in attachment).
+
+The 3 first tests, means that we want to check that the pointer returned
+by grub_malloc, grub_strdup, grub_bufio_open are tested to be (not)
+null. They return quite a lot of warnings which looks pertinent to me
+(even if a few are not).
+
+Test 4 means that when we have a call to grub_bufio_open, we want in the
+same function to have a grub_bufio_close on the variable returned by
+grub_bufio_open. The 0 means that we focus on the returned variable of
+grub_bufio_open and the 1 means that we want this variable to be first
+argument of a grub_bufio_close. I got two warnings, one is a false one
+(in term of logical, in function grub_buffile_open we do not want to
+close buffer after opening it). The second one is more interesting (in
+grub_net_fs_open in grub-core/net/net.c). We don't call
+grub_buffile_close but directly free file, so we might not correctly
+free field file->data.
+
+Talpo is not made to be "false warnings free" but should be right in
+most case, I am still improving it to restrict as much as possible false
+positives. What I need is to find useful tests, so if you have an idea
+of what would be pertinent to test in grub, I would like to launch the
+tests. Talpo is available under GPL here: https://gitorious.org/talpo.
+However it needs MELT (http://gcc-melt.org/) to works. MELT is actually
+in an unstable state and should wait until the end of the month before
+the 0.9 release go out. So I cannot advise you to have a try now except
+if you have time to spend for MELT.
+
+I hope this project sounds interesting to you!
+Thanks!
+
+Pierre Vittet
+
+PS: I runned my test on revision 3398 of grub. I had to disable -g flags
+when compiling (because it adds informations in GCC intermediate
+representation) which interfered with my plugin.
+
 
