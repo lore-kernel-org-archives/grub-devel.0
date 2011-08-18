@@ -1,47 +1,48 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Qu5n9-0000ud-Kj
-	for mharc-grub-devel@gnu.org; Thu, 18 Aug 2011 12:50:03 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:37234)
+	id 1Qu61z-00047j-14
+	for mharc-grub-devel@gnu.org; Thu, 18 Aug 2011 13:05:23 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:43922)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Qu5n6-0000tu-C2
-	for grub-devel@gnu.org; Thu, 18 Aug 2011 12:50:01 -0400
+	(envelope-from <phcoder@gmail.com>) id 1Qu61v-00043W-8u
+	for grub-devel@gnu.org; Thu, 18 Aug 2011 13:05:20 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Qu5n4-0007bz-Vs
-	for grub-devel@gnu.org; Thu, 18 Aug 2011 12:50:00 -0400
-Received: from mail-fx0-f41.google.com ([209.85.161.41]:62084)
+	(envelope-from <phcoder@gmail.com>) id 1Qu61u-000268-0i
+	for grub-devel@gnu.org; Thu, 18 Aug 2011 13:05:19 -0400
+Received: from mail-fx0-f41.google.com ([209.85.161.41]:59287)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Qu5n4-0007bl-HI
-	for grub-devel@gnu.org; Thu, 18 Aug 2011 12:49:58 -0400
-Received: by fxg9 with SMTP id 9so1770716fxg.0
-	for <grub-devel@gnu.org>; Thu, 18 Aug 2011 09:49:56 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1Qu61t-00025y-PQ
+	for grub-devel@gnu.org; Thu, 18 Aug 2011 13:05:17 -0400
+Received: by fxg9 with SMTP id 9so1781738fxg.0
+	for <grub-devel@gnu.org>; Thu, 18 Aug 2011 10:05:16 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:x-enigmail-version:content-type;
-	bh=u6ocyZ5Xq5xk8wF7RwR9gOiw41tl0Qu6bccKXFbDaUM=;
-	b=vqRBr/sGD7NKhcMIqivb4SlG8RbU25q+JdoPR5pVTIIgoeJA64LK08H4if4hclC6EV
-	/9PdvooVtEQXHZBZGvKJ92abECOAC6XkaLw/LlVf+XtLeh4czaWh56pI4rpJ/Af/db/f
-	jGxKCtN2a1gSMcEwS2FnexY2XwuNBDOlInaJs=
-Received: by 10.223.62.76 with SMTP id w12mr1332712fah.123.1313686196689;
-	Thu, 18 Aug 2011 09:49:56 -0700 (PDT)
+	bh=tzJT2OKVWFiCqy3yoV7Y7GyqJomXpuzkXN22jJ/oOro=;
+	b=qivc8sUhmHBL5W0BUTvmnig3Ub4oZX0ZIaXIudUQGQI78dr/NRDCOppTaOdgw0fERn
+	LwKAOwewfHttexu56ybRBBOlptl5N4wKPJRfCFHKPolZ8FW+DderwYukDCRxH6AmEhZs
+	tQji3/4tyCeTT5BeSib1KQsY/WRUFE6tF94ho=
+Received: by 10.223.156.80 with SMTP id v16mr1428944faw.11.1313687116880;
+	Thu, 18 Aug 2011 10:05:16 -0700 (PDT)
 Received: from debian.x201.phnet (39-92.62-81.cust.bluewin.ch [81.62.92.39])
-	by mx.google.com with ESMTPS id g16sm1865660faa.27.2011.08.18.09.49.52
+	by mx.google.com with ESMTPS id p3sm1879114faa.9.2011.08.18.10.05.14
 	(version=TLSv1/SSLv3 cipher=OTHER);
-	Thu, 18 Aug 2011 09:49:53 -0700 (PDT)
-Message-ID: <4E4D42A8.4000503@gmail.com>
-Date: Thu, 18 Aug 2011 18:49:44 +0200
+	Thu, 18 Aug 2011 10:05:15 -0700 (PDT)
+Message-ID: <4E4D4648.1090102@gmail.com>
+Date: Thu, 18 Aug 2011 19:05:12 +0200
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
 	rv:1.9.2.18) Gecko/20110626 Iceowl/1.0b2 Icedove/3.1.11
 MIME-Version: 1.0
 To: grub-devel@gnu.org
-Subject: Re: [Patch] Enable libzfs detection on Linux
-References: <37B025F9-45D9-4424-8458-6B40D2D5A249@gmail.com>
-In-Reply-To: <37B025F9-45D9-4424-8458-6B40D2D5A249@gmail.com>
+Subject: Re: getroot for ZFS without libzfs?
+References: <624ACA48-86E4-4ECB-A975-A47B1FB7F7E6@gmail.com>	<CAOfDtXNKngwxUDVVX3QDY8W7gqJNYWOphhGXi2ABqVSWLPjseg@mail.gmail.com>	<BF30CF1B-0621-4355-8006-CBAD85C0CD88@gmail.com>	<CAOfDtXOhVxKFUFXYBQ7ZZrzLG1sj1Z0y+u9kPf0VtnP4_X+3tA@mail.gmail.com>
+	<0C06B528-4EA9-48D4-820F-C6B408EC4CF0@gmail.com>
+In-Reply-To: <0C06B528-4EA9-48D4-820F-C6B408EC4CF0@gmail.com>
 X-Enigmail-Version: 1.1.2
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="------------enig443FB358EB302CBA0D71FE1E"
+	boundary="------------enigDB1F47B3360D76A8C53D3FB5"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
 X-Received-From: 209.85.161.41
 X-BeenThere: grub-devel@gnu.org
@@ -56,100 +57,85 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 18 Aug 2011 16:50:01 -0000
+X-List-Received-Date: Thu, 18 Aug 2011 17:05:20 -0000
 
 This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig443FB358EB302CBA0D71FE1E
+--------------enigDB1F47B3360D76A8C53D3FB5
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On 09.08.2011 19:48, Zachary Bedell wrote:
-> Attached is a patch which allows Grub to detect and use libzfs on Linux=
- as provided by the ZfsOnLinux project. =20
->
-> Most of this work was originally done by Darik Horn (dajhorn on GitHub)=
- against the Grub 1.99 releases as patched by Ubuntu.  I've forward porte=
-d the patches to trunk and separated some of the Ubuntu-specific stuff.  =
-These apply against trunk independent of the other ZFS work I've been doi=
-ng.
->
-> Changes include:
->
-> configure.ac: =20
->  * Add check for libspl to bring in Solaris Porting Library for Linux s=
-upport.
->  * Include reference to Linux ZFS's config header to get necessary defi=
-nes for other ZFS headers on Linux.
->  * Add checks for libavl, libefi, libunicode, libzpool -- Linux decompo=
-ses these libraries which are lumped into libzfs on other platforms.
->
-> getroot.c:
->  * Add ref to mnttab.h from libspl to allow getextmntent to work on Lin=
-ux.
->  * Change the order of the grub_find_root_device_from_mountinfo vs find=
-_root_device_from_libzfs calls so that libzfs runs first, falling down to=
- mountinfo if zfs isn't detected.
->  * Scan /proc/mounts and /etc/mtab in addition to /etc/mnttab to discov=
-er mounted filesystems in grub_find_zpool_from_dir.
->
+On 11.08.2011 03:04, Zachary Bedell wrote:
+> On Aug 10, 2011, at 8:22 AM, Robert Millan wrote:
+>> 2011/8/9 Zachary Bedell <pendorbound@gmail.com>:
+>>> You'd need to look at all the raw devices to begin with and see which=
+ if any has a ZFS label
+>> Yes, but how do you know this is the label you wanted?  Consider the
+>> case where there's more than one pool with this name.
+> The pool can be identified positively via the guid which is in the labe=
+ls and available via `zpool list -H -o guid <pool name>`.  It's not possi=
+ble to have two pools imported at once with the same name,
+If you can't import 2 pools with same name in the same time then it's a
+bug. It's like not being able to mount 2 disks with same label. And so
+as such I expect it to be fixed in future and so I don't rely on this.
 
-/etc/mtab is just a regular file and in many cases is out-of-sync with re=
-al state of affairs. Should be ignored altogether. Use of /etc/mnttab is =
-unfortunate but I know of no other way on other platforms (since I haven'=
-t looked into it).
-
-> These patches have been in use by a number of folks using ZfsOnLinux fo=
-r some time, and they've been robust on those systems.  I've tried to ens=
-ure the changes won't impact non-Linux platforms, though I'm not sure I t=
-rust my knowledge of autoconf enough to be positive there are no side eff=
-ects.
+> (And probably keep scanning for all of the devices with that guid to in=
+stall Grub to all of them similar to the MD support, but I'm getting ahea=
+d of myself=E2=80=A6)
 >
-You forget the effect of other code changes (below)
-> - FILE *mnttab =3D fopen ("/etc/mnttab", "r");
-> +    FILE *mnttab;
-> +    mnttab =3D fopen ("/proc/mounts", "r");
-/proc on FreeBSD is very different from Linux one. Don't try
-/proc/mounts except if you have Linux.
-> +
-> +    if (! mnttab)
-> +      mnttab =3D fopen ("/etc/mtab", "r");
-> +
-> +    if (! mnttab)
-> +      mnttab =3D fopen ("/etc/mnttab", "r");
-> +
->      if (! mnttab)
->        return;
-> =20
-> -if [ "x`${grub_probe} --device ${GRUB_DEVICE} --target=3Dfs 2>/dev/nul=
-l || true`" =3D xbtrfs ]; then
-> +LINUX_ROOT_FS=3D`${grub_probe} --device ${GRUB_DEVICE} --target=3Dfs 2=
->/dev/null || true`
-> +LINUX_ROOT_STAT=3D`stat -f --printf=3D%T / || true`
-> +
-> +if [ "x${LINUX_ROOT_FS}" =3D xbtrfs ] || [ "x${LINUX_ROOT_STAT}" =3D x=
-btrfs ]; then
-This changes logic for btrfs. I don't think it's necessary or good to
-just change it.
-> +if [ "x${LINUX_ROOT_FS}" =3D xzfs ]; then
-> +  GRUB_CMDLINE_LINUX=3D"boot=3Dzfs \$bootfs ${GRUB_CMDLINE_LINUX}"
-> +fi
-> +
->    fi
-> +  if [ "x${LINUX_ROOT_FS}" =3D xzfs ]; then
-> +    cat << EOF
-> +	insmod zfsinfo
-> +	zfs-bootfs (\$root) bootfs
-> +EOF
-In this place $root refers to whereever kernel is. So if /boot is
-separate it will be wrong. Moreover you completely forget the possible
-subvolumes. One could have e.g.
-FreeBSD in /freebsd/@/...
-GNU/Linux in /gnu/linux/@
-/boot in /boot/@
-In this case $bootfs has to take subvolume into account.
-Also nothing guarantees that / is accessible from GRUB proper at all.
-The ZFS in question may be on e.g. SAN. You need to figure parameters in
-10_linux, not on boot time.
+This would be inappropriate. Install is done to the disk, not to FS. So
+if user tells to install to one disk, you have to obey, not guess what
+user might have wanted.
+> It would also be possible to check the imported status of the pool sinc=
+e a conflicted name couldn't be imported normally (though multiple pools =
+available via SAN fabric would probably invalidate that).
+The status of the pool in on-disk structures may be "IMPORTED" even if
+the pool currently isn't. For instance FreeBSD keeps the state to
+"IMPORTED" on shutdown and so it would appear as imported if booted into
+another OS.
+>   It may also be possible to compare the hostid of the host that has it=
+ imported, though I'm not sure it's possible to get the hostid reliably w=
+ithout going to libzfs.  There's logic in the Linux ZFS driver that diver=
+ges from both Solaris and FreeBSD a bit as far as how the hostid is calcu=
+lated from the live system, so that's probably a tough option.
+>
+and unreliable as well.
+> Is calling out to zpool as a helper kosher?
+English translation of "kosher" ("=D7=9B=D7=A9=D7=A8") is "appropriate". =
+Why not stick
+to English?
+>   The -H flag to zpool pool is basically Sun's idea of a public API in =
+that it's intended to output only the requested fields with no header inf=
+ormation for automated parsing.
+But probably using unusual symbols in zpool names will make the parsing
+go haywire anyway.
+@Seth: any comment on what Sun considers a public API?
+>>
+>> Then I wouldn't use /dev/zfs.  The less stable and standard is the ZFS=
+
+>> API GRUB uses, the more likely is that one can argue it doesn't fall
+>> under the "system library" exception.
+We don't need system library exception to read /dev/zfs. It's not a
+library but a way to speak with kernel which is definitely interprocess
+communication.
+>> Directly accessing on-disk structures is entirely different, since a
+>> data structure itself can't be copyrighted.
+> Right.  And a bonus that the on-disk is well documented by Sun with the=
+ explicitly stated purpose of interoperability.
+>
+>
+> Assuming calling out to zpool would be acceptable, I think I'm going to=
+ dive in this week and see if I can get it running.  The libzfs related a=
+utoconf stuff is the biggest area that Linux is "special" in, and it woul=
+d be nice to yank that all out.
+>
+> -Zac
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
 
 --=20
@@ -158,7 +144,7 @@ Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
 
---------------enig443FB358EB302CBA0D71FE1E
+--------------enigDB1F47B3360D76A8C53D3FB5
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -167,10 +153,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.11 (GNU/Linux)
 Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-iF4EAREKAAYFAk5NQq8ACgkQNak7dOguQgl68AEAvi/xJ+Npr4Rq93NS59YHEFvG
-kiJRfUPF+jD421bjdDoA/AyDzutEjdSMvslmUD1BOQn4Vq3hJB45lQ4omoAClI07
-=cRIt
+iF4EAREKAAYFAk5NRkgACgkQNak7dOguQgn7YQEAlaiTkF1xdRTNqJQ79OVurbOI
+7o++mcRkIqX2MhAyrUQA/0ib1VFDBWvi+8x3rcB4i+ysJwAMn5eCNF20Jzq9DySE
+=iKzS
 -----END PGP SIGNATURE-----
 
---------------enig443FB358EB302CBA0D71FE1E--
+--------------enigDB1F47B3360D76A8C53D3FB5--
 
