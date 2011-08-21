@@ -1,43 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1QvFbE-0005kY-96
-	for mharc-grub-devel@gnu.org; Sun, 21 Aug 2011 17:30:32 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:41228)
+	id 1QvFsO-0000NT-07
+	for mharc-grub-devel@gnu.org; Sun, 21 Aug 2011 17:48:16 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:33549)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <josh@joshtriplett.org>) id 1QvFbC-0005jo-LS
-	for grub-devel@gnu.org; Sun, 21 Aug 2011 17:30:31 -0400
+	(envelope-from <phcoder@gmail.com>) id 1QvFsL-0000NF-2j
+	for grub-devel@gnu.org; Sun, 21 Aug 2011 17:48:13 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <josh@joshtriplett.org>) id 1QvFbB-0003eL-1V
-	for grub-devel@gnu.org; Sun, 21 Aug 2011 17:30:30 -0400
-Received: from relay3-d.mail.gandi.net ([217.70.183.195]:33438)
+	(envelope-from <phcoder@gmail.com>) id 1QvFsJ-0006wQ-OF
+	for grub-devel@gnu.org; Sun, 21 Aug 2011 17:48:13 -0400
+Received: from mail-fx0-f41.google.com ([209.85.161.41]:42177)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <josh@joshtriplett.org>) id 1QvFbA-0003eF-QT
-	for grub-devel@gnu.org; Sun, 21 Aug 2011 17:30:28 -0400
-X-Originating-IP: 217.70.178.134
-Received: from mfilter4-d.gandi.net (mfilter4-d.gandi.net [217.70.178.134])
-	by relay3-d.mail.gandi.net (Postfix) with ESMTP id 81373A804B;
-	Sun, 21 Aug 2011 23:30:26 +0200 (CEST)
-X-Virus-Scanned: Debian amavisd-new at mfilter4-d.gandi.net
-Received: from relay3-d.mail.gandi.net ([217.70.183.195])
-	by mfilter4-d.gandi.net (mfilter4-d.gandi.net [10.0.15.180])
-	(amavisd-new, port 10024)
-	with ESMTP id osEN+Wgi5gz2; Sun, 21 Aug 2011 23:30:25 +0200 (CEST)
-X-Originating-IP: 50.43.15.19
-Received: from leaf (static-50-43-15-19.bvtn.or.frontiernet.net [50.43.15.19])
-	(Authenticated sender: josh@joshtriplett.org)
-	by relay3-d.mail.gandi.net (Postfix) with ESMTPSA id DE195A806E;
-	Sun, 21 Aug 2011 23:30:23 +0200 (CEST)
-Date: Sun, 21 Aug 2011 14:30:21 -0700
-From: Josh Triplett <josh@joshtriplett.org>
-To: grub-devel@gnu.org
-Subject: Request for review of attached patches for hybrid GPT/MBR
-Message-ID: <20110821213019.GA17168@leaf>
+	(envelope-from <phcoder@gmail.com>) id 1QvFsJ-0006wK-GS
+	for grub-devel@gnu.org; Sun, 21 Aug 2011 17:48:11 -0400
+Received: by fxg9 with SMTP id 9so3638757fxg.0
+	for <grub-devel@gnu.org>; Sun, 21 Aug 2011 14:48:10 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	bh=SG50dhtJiImJEGEzU9Vw1ZIGoTi/MrHZMAsztS/O1m4=;
+	b=TZ+H3rJsoPoB+pEwyYVwiZ6prGoQBHgo+9w6ZwjesgNvMHTJ0fpmB8Mzfost2kOU5W
+	WHSa4szZY9fpibRE8k01u6uZHFnkWVxZvXzL1p+EA0ae501BBU23LDmb+wD3Y0NXtv6s
+	qdyfYUWJ7bkcrsMQj6LgKU+HtEG0ULuMo4v1M=
+Received: by 10.223.102.10 with SMTP id e10mr2555926fao.55.1313963290660;
+	Sun, 21 Aug 2011 14:48:10 -0700 (PDT)
+Received: from debian.x201.phnet (122-99.203-62.cust.bluewin.ch
+	[62.203.99.122])
+	by mx.google.com with ESMTPS id p4sm3314452fah.25.2011.08.21.14.48.08
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Sun, 21 Aug 2011 14:48:09 -0700 (PDT)
+Message-ID: <4E517D10.4010702@gmail.com>
+Date: Sun, 21 Aug 2011 23:48:00 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
+	rv:1.9.2.20) Gecko/20110820 Iceowl/1.0b2 Icedove/3.1.12
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-X-Received-From: 217.70.183.195
-Cc: bianca.uranus@gmail.com
+To: grub-devel@gnu.org
+Subject: Re: Request for review of attached patches for hybrid GPT/MBR
+References: <20110821213019.GA17168@leaf>
+In-Reply-To: <20110821213019.GA17168@leaf>
+X-Enigmail-Version: 1.1.2
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig468B8BED62EA47383454EFB7"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+X-Received-From: 209.85.161.41
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -50,17 +57,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 21 Aug 2011 21:30:31 -0000
+X-List-Received-Date: Sun, 21 Aug 2011 21:48:14 -0000
 
-Very impressive work!
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig468B8BED62EA47383454EFB7
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Do you know if the approach you use for hybrid images could also work
-(with adaptation) for the existing hybrid images bootable via USB or CD
-.iso?  I'd love to create combination images which can work via all the
-methods you mention and also work as a CD .iso.
+On 21.08.2011 23:30, Josh Triplett wrote:
+> Very impressive work!
+>
+> Do you know if the approach you use for hybrid images could also work
+> (with adaptation) for the existing hybrid images bootable via USB or CD=
 
-You might also find http://mjg59.dreamwidth.org/4957.html useful.
+> .iso?  I'd love to create combination images which can work via all the=
 
-Thanks,
-Josh Triplett
+> methods you mention and also work as a CD .iso.
+>
+His work has nothing to do with creating hybrid images. And it's only
+about GRUB accepting broken partition tables.
+> You might also find http://mjg59.dreamwidth.org/4957.html useful.
+>
+> Thanks,
+> Josh Triplett
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
+
+
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
+
+
+
+--------------enig468B8BED62EA47383454EFB7
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.11 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+
+iF4EAREKAAYFAk5RfRcACgkQNak7dOguQgld9QEAqJiOogWrYNXI1WFe1zg69SCk
+oaDZRx0VqSngxyRapfYA+weMDpZlHb03f1oKSiGx7IK4VkCxazKAmGRubqFsELSx
+=AK31
+-----END PGP SIGNATURE-----
+
+--------------enig468B8BED62EA47383454EFB7--
 
