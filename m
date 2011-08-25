@@ -1,49 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Qw9wp-0008J7-OT
-	for mharc-grub-devel@gnu.org; Wed, 24 Aug 2011 05:40:35 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:49200)
+	id 1QwSb6-0001LY-Ne
+	for mharc-grub-devel@gnu.org; Thu, 25 Aug 2011 01:35:24 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:36864)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Qw9wn-0008Hy-7I
-	for grub-devel@gnu.org; Wed, 24 Aug 2011 05:40:34 -0400
+	(envelope-from <seth.goldberg@oracle.com>) id 1QwSb3-0001KJ-Nz
+	for grub-devel@gnu.org; Thu, 25 Aug 2011 01:35:22 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Qw9wm-0006yr-0O
-	for grub-devel@gnu.org; Wed, 24 Aug 2011 05:40:33 -0400
-Received: from mail-wy0-f169.google.com ([74.125.82.169]:62958)
+	(envelope-from <seth.goldberg@oracle.com>) id 1QwSb2-0007vH-Tj
+	for grub-devel@gnu.org; Thu, 25 Aug 2011 01:35:21 -0400
+Received: from acsinet15.oracle.com ([141.146.126.227]:58428)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Qw9wl-0006ye-R3
-	for grub-devel@gnu.org; Wed, 24 Aug 2011 05:40:31 -0400
-Received: by wyi11 with SMTP id 11so831942wyi.0
-	for <grub-devel@gnu.org>; Wed, 24 Aug 2011 02:40:30 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	bh=DZPiNAPFItkFO7l45ND4S78geQi7cumqCHkrOcOBbhw=;
-	b=DLeOeHfey/NWvqCV1uy0/ig2bQf9DseNolPmBRmpYgyvQInZdzO4Hhe9xlFozAcOiI
-	kLBhjhabtaOPwrIMmkDTiDr4I4F6AImfOKbkmiIVDL2U5A90JeonBe7e39hEV2Kqnfqg
-	7zg1Z5RZkBVrkrKSVD6BCJBQU7jxg06nlCaRg=
-Received: by 10.227.201.8 with SMTP id ey8mr1169735wbb.108.1314178830718;
-	Wed, 24 Aug 2011 02:40:30 -0700 (PDT)
-Received: from debian.x201.phnet (gprs35.swisscom-mobile.ch [193.247.250.35])
-	by mx.google.com with ESMTPS id fd4sm681293wbb.47.2011.08.24.02.40.28
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Wed, 24 Aug 2011 02:40:29 -0700 (PDT)
-Message-ID: <4E54C70A.8050503@gmail.com>
-Date: Wed, 24 Aug 2011 11:40:26 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.2.20) Gecko/20110820 Iceowl/1.0b2 Icedove/3.1.12
-MIME-Version: 1.0
-To: grub-devel@gnu.org
-Subject: Re: Timeout broken with serial port
-References: <CAOMqctR7bkfgax6nz+K9RLT5pahOUg-ZpWwtFVOQgwZ=uZzWcA@mail.gmail.com>
-In-Reply-To: <CAOMqctR7bkfgax6nz+K9RLT5pahOUg-ZpWwtFVOQgwZ=uZzWcA@mail.gmail.com>
-X-Enigmail-Version: 1.1.2
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enigC166B3A7D10697CA24D6755B"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 74.125.82.169
+	(envelope-from <seth.goldberg@oracle.com>) id 1QwSb2-0007v5-Oi
+	for grub-devel@gnu.org; Thu, 25 Aug 2011 01:35:20 -0400
+Received: from rtcsinet22.oracle.com (rtcsinet22.oracle.com [66.248.204.30])
+	by acsinet15.oracle.com (Switch-3.4.4/Switch-3.4.4) with ESMTP id
+	p7P5ZFUj015581
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
+	for <grub-devel@gnu.org>; Thu, 25 Aug 2011 05:35:17 GMT
+Received: from acsmt357.oracle.com (acsmt357.oracle.com [141.146.40.157])
+	by rtcsinet22.oracle.com (8.14.4+Sun/8.14.4) with ESMTP id
+	p7P5ZE6d017420
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NO)
+	for <grub-devel@gnu.org>; Thu, 25 Aug 2011 05:35:15 GMT
+Received: from abhmt108.oracle.com (abhmt108.oracle.com [141.146.116.60])
+	by acsmt357.oracle.com (8.12.11.20060308/8.12.11) with ESMTP id
+	p7P5Z9Ke001638
+	for <grub-devel@gnu.org>; Thu, 25 Aug 2011 00:35:09 -0500
+Received: from [192.168.2.6] (/98.210.248.164)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Wed, 24 Aug 2011 22:35:09 -0700
+Content-Type: text/plain; charset=us-ascii
+Mime-Version: 1.0 (Apple Message framework v1084)
+Subject: Re: getroot for ZFS without libzfs?
+From: Seth Goldberg <seth.goldberg@oracle.com>
+In-Reply-To: <4E4D4648.1090102@gmail.com>
+Date: Wed, 24 Aug 2011 22:35:08 -0700
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <8B5E58A1-B9DD-465D-BEFD-CD19E9C67DDE@oracle.com>
+References: <624ACA48-86E4-4ECB-A975-A47B1FB7F7E6@gmail.com>	<CAOfDtXNKngwxUDVVX3QDY8W7gqJNYWOphhGXi2ABqVSWLPjseg@mail.gmail.com>	<BF30CF1B-0621-4355-8006-CBAD85C0CD88@gmail.com>	<CAOfDtXOhVxKFUFXYBQ7ZZrzLG1sj1Z0y+u9kPf0VtnP4_X+3tA@mail.gmail.com>
+	<0C06B528-4EA9-48D4-820F-C6B408EC4CF0@gmail.com>
+	<4E4D4648.1090102@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+X-Mailer: Apple Mail (2.1084)
+X-Source-IP: rtcsinet22.oracle.com [66.248.204.30]
+X-CT-RefId: str=0001.0A090208.4E55DF15.00F7,ss=1,re=0.000,fgs=0
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 1)
+X-Received-From: 141.146.126.227
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -56,58 +58,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 24 Aug 2011 09:40:34 -0000
+X-List-Received-Date: Thu, 25 Aug 2011 05:35:22 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigC166B3A7D10697CA24D6755B
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Hi,
 
-On 24.08.2011 11:16, Michal Suchanek wrote:
-> Hello,
->
-> I was experiencing a mysterious error with grub. It would not boot
-> with timeout set.
->
-> It turns out that setting serial IO disables timeout.
-Check your contacts. Bad contacts are known to send noise on I/O which
-GRUB interprets as keypresses.
-> grub-pc        1.99-11ubuntu1
->
-> I think it used to work with earlier grub, I have this file for ages:
->
-> # cat /etc/grub.d/03_serial
-> #!/bin/sh
->
-> echo serial --unit=3D0 --speed=3D115200
-> echo terminal_input --append serial\; terminal_output --append serial
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
+> @Seth: any comment on what Sun considers a public API?
+>>>=20
 
+  As far as I know, libzfs is not a publicly documented API.  I don't =
+think I can give any assurances about its stability.
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+>>> Then I wouldn't use /dev/zfs.  The less stable and standard is the =
+ZFS
+>>> API GRUB uses, the more likely is that one can argue it doesn't fall
+>>> under the "system library" exception.
+> We don't need system library exception to read /dev/zfs. It's not a
+> library but a way to speak with kernel which is definitely =
+interprocess
+> communication.
 
+  My gut reaction to that would be that it would probably be easier for =
+the ioctl interface to change than the libzfs interface, but that's my =
+personal opinion :).
 
+  If you do decide to make changes for other systems, it would be nice =
+to leave in the libzfs code that exists for platforms that have it, if =
+that's allowable/possible.
 
---------------enigC166B3A7D10697CA24D6755B
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+ --S
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.11 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iF4EAREKAAYFAk5UxwoACgkQNak7dOguQgn6pgD+OLiPyMDHB/coHJbEQTh4qKAI
-XWruup+Pi8U5g5WIzN4A/RsZP/2wLIjYz1OejlEZhT1iS96GJAhkBtU7wAl1MfhE
-=yByU
------END PGP SIGNATURE-----
-
---------------enigC166B3A7D10697CA24D6755B--
 
