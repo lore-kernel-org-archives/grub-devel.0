@@ -1,42 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1QxzhL-00016l-7C
-	for mharc-grub-devel@gnu.org; Mon, 29 Aug 2011 07:08:11 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:41126)
+	id 1QxzhK-00015q-Sx
+	for mharc-grub-devel@gnu.org; Mon, 29 Aug 2011 07:08:10 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:41118)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jackie.craig.sparks@gmail.com>) id 1QxzhE-0000qS-Qj
-	for grub-devel@gnu.org; Mon, 29 Aug 2011 07:08:06 -0400
+	(envelope-from <jackie.craig.sparks@gmail.com>) id 1QxzhD-0000qC-Up
+	for grub-devel@gnu.org; Mon, 29 Aug 2011 07:08:05 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jackie.craig.sparks@gmail.com>) id 1QxzhA-0005RH-0K
-	for grub-devel@gnu.org; Mon, 29 Aug 2011 07:08:04 -0400
-Received: from smtp.stumbleupon.com ([74.201.117.226]:58235)
+	(envelope-from <jackie.craig.sparks@gmail.com>) id 1QxzhA-0005RN-54
+	for grub-devel@gnu.org; Mon, 29 Aug 2011 07:08:03 -0400
+Received: from smtp.stumbleupon.com ([74.201.117.226]:64069)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jackie.craig.sparks@gmail.com>) id 1Qxzh9-0005Qf-M3
-	for grub-devel@gnu.org; Mon, 29 Aug 2011 07:07:59 -0400
-Received: from www.stumbleupon.com (sv4r23s65 [10.4.23.65])
-	by smtp.stumbleupon.com (Postfix) with ESMTP id CCE107A59
-	for <grub-devel@gnu.org>; Mon, 29 Aug 2011 04:07:58 -0700 (PDT)
+	(envelope-from <jackie.craig.sparks@gmail.com>) id 1Qxzh9-0005Ql-TV
+	for grub-devel@gnu.org; Mon, 29 Aug 2011 07:08:00 -0400
+Received: from www.stumbleupon.com (sv4r18s62 [10.4.18.62])
+	by smtp.stumbleupon.com (Postfix) with ESMTP id 6CAE375C8
+	for <grub-devel@gnu.org>; Mon, 29 Aug 2011 04:07:59 -0700 (PDT)
 DomainKey-Signature: a=rsa-sha1; s=mail; d=stumbleupon.com; c=simple; q=dns;
-	b=ZKo+nMAwdvw+4fD/TYoHOvBfPK8ChyJiPWZ5a4x8FsB60fnKWBh34XnTcK31y7q9D
-	5DHg4k1qvVUkvr34NyGWO++epYFaVleg9T84AxclLPR/D5vONLo+7KB0AwHzrHAnXLi
-	bYqJ/WfsVQsyzzQ6Ybgpeji1Me4kQAIKivo3Bo8=
+	b=QiWrphMiwZjq5KyANyXWH7lj+2zLXMrKSVOrDr6Ma3MksVsVmzMU73s2ZqwGmkjx4
+	qq3q7HgCQUleaXqNDnHBU6NGox9kPIP41dBZyxmVOIpztfWHhAp2vZTewYG2NPb9ZT7
+	FhOsNDSwUrhtXtX1BDdMqHGHu2zxUB7y0pODyMQ=
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=stumbleupon.com;
-	s=mail; t=1314616078;
-	bh=sp/feRIia37wmZdTaqWjlZutbcQNanY+mzm5Mfdp+sQ=;
+	s=mail; t=1314616079;
+	bh=KkMfe183DBd8N4xcYTeMgJJr7I+N33ZwZIM0gJ+wQjo=;
 	h=Date:To:From:Reply-to:Subject:Message-ID:Sender:List-Unsubscribe:
 	MIME-Version:Content-Type;
-	b=L1+F+pdjFoCM+hAECidHYS6YnAW5jfL4hxwbsnPIAsTFKKLX9MwLEZFmGnmhBwAsQ
-	ktYZ9GD0SCOdP2UlugXl7vXUXP9NV7N+kW8h7qASp6yNv4e0QP8cBbN4fONsufJmP5
-	62lMfDD8IvX2qQTT5k0Woy1qZff3Zse1ka/gnT04=
-Date: Mon, 29 Aug 2011 04:07:58 -0700
+	b=EtnCqsyhXcs0IbTM02VDG5SIiyIzpiIQnUidMpHqm2AHJU7R4IKUnJA5FWnY2G61l
+	hppQPeeaGrrWM3s8v0baF4JjJB77XkZe3mydzxKj2+QOc8gRiLsGCCPaIY9xdu/XOy
+	3nKAvWlizvTO+FDWqSay0ZNC5IOd/SkUtM55MCVM=
+Date: Mon, 29 Aug 2011 04:07:59 -0700
 To: "Grub-devel@gnu.org" <grub-devel@gnu.org>
 From: skrapsrwt <jackie.craig.sparks@gmail.com>
 Subject: Join me on StumbleUpon!
-Message-ID: <aa176b6bb8821d6570c21fc50eb996a0@www.stumbleupon.com>
+Message-ID: <9cf02b20688cd712e9482ff702a49162@www.stumbleupon.com>
 Sender: service@stumbleupon.com
-X-SU-Reference: 1; 832867569:TPFUSAEASWYYXR2M
+X-SU-Reference: 1; 832867568:TPFUSAEASWYYXR2M
 MIME-Version: 1.0
 Content-Type: multipart/alternative;
-	boundary="b1_aa176b6bb8821d6570c21fc50eb996a0"
+	boundary="b1_9cf02b20688cd712e9482ff702a49162"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
 X-Received-From: 74.201.117.226
 X-BeenThere: grub-devel@gnu.org
@@ -51,50 +51,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 29 Aug 2011 11:08:06 -0000
+X-List-Received-Date: Mon, 29 Aug 2011 11:08:05 -0000
 
 
---b1_aa176b6bb8821d6570c21fc50eb996a0
+--b1_9cf02b20688cd712e9482ff702a49162
 Content-Type: text/plain; charset = "utf-8"
 Content-Transfer-Encoding: quoted-printable
 
 [StumbleUpon]
-(http://www.stumbleupon.com/to/e/832867569:TPFUSAEASWYYXR2M/invite-4/pf/_=
+(http://www.stumbleupon.com/to/e/832867568:TPFUSAEASWYYXR2M/invite-4/pf/_=
 _eNrLKCkpsNLXLy8v1ysuKc1NykktLcjP00vOz9WH8ov0i7OLEguKi8pLXDCQtRHU)=20
 skrapsrwt
 1 Favorites
 
 0 Followers
 skrapsrwt
-(http://www.stumbleupon.com/to/e/832867569:TPFUSAEASWYYXR2M/invite-4/pf2/=
+(http://www.stumbleupon.com/to/e/832867568:TPFUSAEASWYYXR2M/invite-4/pf2/=
 __eNrLKCkpsNLXLy8v1ysuKc1NykktLcjP00vOz9WH8ov0i7OLEguKi8pLXDCQtRHU)=20
 wants to be friends with you on StumbleUpon.
 StumbleUpon is a discovery engine that finds you the best web pages, reco=
 mmended based on your interests.
 Join today and browse web pages you never would have found before!
 To learn more, watch this video (http://www.stumbleupon.com/to/e/83286756=
-9:TPFUSAEASWYYXR2M/invite-4/vt/__eNrLKCkpsNLXLy8v1ysuKc1NykktLcjP00vOz9Uv=
+8:TPFUSAEASWYYXR2M/invite-4/vt/__eNrLKCkpsNLXLy8v1ysuKc1NykktLcjP00vOz9Uv=
 KMpPKU0uSUnNzdcHXDAsug8b)  and take a tour!
-Join for free > (http://www.stumbleupon.com/to/e/832867569:TPFUSAEASWYYXR=
+Join for free > (http://www.stumbleupon.com/to/e/832867568:TPFUSAEASWYYXR=
 2M/invite-4/home/__eNrLKCkpKLbS1y8vL9crLinNTcpJLS3Iz9NLzs_Vty8oSrXNzCvLLE=
 lVK7U1dLIwSQNcMK1_ESg,)=20
 
 Find us on:&
-(http://www.stumbleupon.com/to/e/832867569:TPFUSAEASWYYXR2M/invite-4/suf/=
+(http://www.stumbleupon.com/to/e/832867568:TPFUSAEASWYYXR2M/invite-4/suf/=
 __eNrLKCkpsNLXLy8v10tLTE5Nys_P1kvOz9UPLinNTcpJDS3IzwNcMOnQDUA,) &
-(http://www.stumbleupon.com/to/e/832867569:TPFUSAEASWYYXR2M/invite-4/sut/=
+(http://www.stumbleupon.com/to/e/832867568:TPFUSAEASWYYXR2M/invite-4/sut/=
 __eNrLKCkpsNLXLynPLClJLdJLzs_VV1bULy4pzU3KSS0tyM8DXDDMbAw5) &
-(http://www.stumbleupon.com/to/e/832867569:TPFUSAEASWYYXR2M/invite-4/sub/=
+(http://www.stumbleupon.com/to/e/832867568:TPFUSAEASWYYXR2M/invite-4/sub/=
 __eNrLKCkpsNLXLy8v1ysuKc1NykktLcjP00vOz9UvLk3KyU_XB1ww5CMNAQ,,) &
 
 
 StumbleUpon is a discovery engine that finds the best of the web, recomme=
 nded just for you.=20
-Learn more (http://www.stumbleupon.com/to/e/832867569:TPFUSAEASWYYXR2M/in=
+Learn more (http://www.stumbleupon.com/to/e/832867568:TPFUSAEASWYYXR2M/in=
 vite-4/hf/__eNrLKCkpsNLXLy8v1ysuKc1NykktLcjP00vOz9UHXDCQcgpG)=20
 
 If you do not wish to receive emails sent by StumbleUpon, please
-click here (http://www.stumbleupon.com/to/e/832867569:TPFUSAEASWYYXR2M/in=
+click here (http://www.stumbleupon.com/to/e/832867568:TPFUSAEASWYYXR2M/in=
 vite-4/oo/__eNoFwcsSgiAUXDDQH6oZqQ0tS5tR4foYoWHHgqzx0UNA7PL1naN1X1nO0unrK=
 q440kDQrcyQCqfJczM2SRLqeFINoi4FeBBDLCNQS4ZQMH5pojxCvL5rkbxI1s5bupHDPZeQff=
 Ywnp9IZ2mX7lf4hwJGnevam4F0WXNndn_0kSvK)=20
@@ -106,7 +106,7 @@ Ywnp9IZ2mX7lf4hwJGnevam4F0WXNndn_0kSvK)=20
 
 
 
---b1_aa176b6bb8821d6570c21fc50eb996a0
+--b1_9cf02b20688cd712e9482ff702a49162
 Content-Type: text/html; charset = "utf-8"
 Content-Transfer-Encoding: quoted-printable
 
@@ -142,7 +142,7 @@ ffff' style=3D"color: #000000;">
 	<tr>
 		<td style=3D"background-color:#FFFFFF;border-top:0px solid #333333;bord=
 er-bottom:30px solid #FFFFFF;"><IMG SRC=3D"http://www.stumbleupon.com/to/=
-e/832867569:TPFUSAEASWYYXR2M/invite-4/view/__eNrLKCkpsNLXT07J0ysuKc1NyknV=
+e/832867568:TPFUSAEASWYYXR2M/invite-4/view/__eNrLKCkpsNLXT07J0ysuKc1NyknV=
 LS3Iz9NLzs_Vz9RPzU3MzNEvLvXJT88PSa0oMdRLz0wDXDDniBLF" WIDTH=3D"179" HEIGH=
 T=3D"36" BORDER=3D"0" title=3D"StumbleUpon"  alt=3D"StumbleUpon">
 		</td>
@@ -158,7 +158,7 @@ enter">
 							<tr>
 								<td style=3D"border-top: 20px solid #EEF5FA;border-left: 20px sol=
 id #EEF5FA;border-right: 20px solid #EEF5FA;" valign=3Dtop;>
-									<a href=3D"http://www.stumbleupon.com/to/e/832867569:TPFUSAEASWY=
+									<a href=3D"http://www.stumbleupon.com/to/e/832867568:TPFUSAEASWY=
 YXR2M/invite-4/pf/__eNrLKCkpsNLXLy8v1ysuKc1NykktLcjP00vOz9WH8ov0i7OLEguKi=
 8pLXDCQtRHU">
 										<img src=3D"http://cdn.stumble-upon.com/mediumpics/19693865.jpg=
@@ -191,7 +191,7 @@ t: 20px solid #EEF5FA;">
 							<tr>
 								<td style=3D"color:#4d4d4d;font-family:arial;font-size:16px;font-=
 weight:bold;border-bottom: 10px solid #FFFFFF;">
-									<a href=3D"http://www.stumbleupon.com/to/e/832867569:TPFUSAEASWY=
+									<a href=3D"http://www.stumbleupon.com/to/e/832867568:TPFUSAEASWY=
 YXR2M/invite-4/pf2/__eNrLKCkpsNLXLy8v1ysuKc1NykktLcjP00vOz9WH8ov0i7OLEguK=
 i8pLXDCQtRHU" style=3D"text-decoration:none;color:#206ba4">
 										skrapsrwt
@@ -218,14 +218,14 @@ e!
 								<td style=3D"color: #4d4d4d; font-family: arial; font-size: 13px;=
  border-bottom: 5px solid #FFFFFF;border-top: 30px solid #FFFFFF;">
 									To learn more, watch this <a href=3D"http://www.stumbleupon.com/=
-to/e/832867569:TPFUSAEASWYYXR2M/invite-4/vt/__eNrLKCkpsNLXLy8v1ysuKc1Nykk=
+to/e/832867568:TPFUSAEASWYYXR2M/invite-4/vt/__eNrLKCkpsNLXLy8v1ysuKc1Nykk=
 tLcjP00vOz9UvKMpPKU0uSUnNzdcHXDAsug8b" style=3D"color:#206ba4; text-decor=
 ation: none;">video</a> and take a tour!
 								</td>
 							</tr>
 							<tr>
 								<td style=3D"border-top: 5px solid #FFFFFF;">
-									<a href=3D"http://www.stumbleupon.com/to/e/832867569:TPFUSAEASWY=
+									<a href=3D"http://www.stumbleupon.com/to/e/832867568:TPFUSAEASWY=
 YXR2M/invite-4/home/__eNrLKCkpKLbS1y8vL9crLinNTcpJLS3Iz9NLzs_Vty8oSrXNzCv=
 LLElVK7U1dLIwSQNcMK1_ESg," style=3D" text-decoration:none; border:0;width=
 : 150px; padding: 5px 0; display:block; text-align: center; background-co=
@@ -244,21 +244,21 @@ t;" >
 	<tr>
 		<td>
 			Find us on:&nbsp;
-			<a href=3D"http://www.stumbleupon.com/to/e/832867569:TPFUSAEASWYYXR2M/=
+			<a href=3D"http://www.stumbleupon.com/to/e/832867568:TPFUSAEASWYYXR2M/=
 invite-4/suf/__eNrLKCkpsNLXLy8v10tLTE5Nys_P1kvOz9UPLinNTcpJDS3IzwNcMOnQDU=
 A," style=3D"text-decoration:none; border:0; position:relative; top:4px;"=
  title=3D"Facebook">
 				<img src=3D"http://cdn.stumble-upon.com/i/email/facebook_16_16.png" s=
 tyle=3D"text-decoration:none; border:0;">
 			</a>&nbsp;
-			<a href=3D"http://www.stumbleupon.com/to/e/832867569:TPFUSAEASWYYXR2M/=
+			<a href=3D"http://www.stumbleupon.com/to/e/832867568:TPFUSAEASWYYXR2M/=
 invite-4/sut/__eNrLKCkpsNLXLynPLClJLdJLzs_VV1bULy4pzU3KSS0tyM8DXDDMbAw5" =
 style=3D"text-decoration:none; border:0; position:relative; top:4px;" tit=
 le=3D"Twitter">
 				<img src=3D"http://cdn.stumble-upon.com/i/email/twitter_16_16.png" st=
 yle=3D"text-decoration:none; border:0;">
 			</a>&nbsp;
-			<a href=3D"http://www.stumbleupon.com/to/e/832867569:TPFUSAEASWYYXR2M/=
+			<a href=3D"http://www.stumbleupon.com/to/e/832867568:TPFUSAEASWYYXR2M/=
 invite-4/sub/__eNrLKCkpsNLXLy8v1ysuKc1NykktLcjP00vOz9UvLk3KyU_XB1ww5CMNAQ=
 ,," style=3D"text-decoration:none; border:0; position:relative; top:4px;"=
  title=3D"StumbleUpon Blog">
@@ -268,11 +268,11 @@ invite-4/sub/__eNrLKCkpsNLXLy8v1ysuKc1NykktLcjP00vOz9UvLk3KyU_XB1ww5CMNAQ=
 			<br />
 			StumbleUpon is a discovery engine that finds the best of the web, reco=
 mmended just for you.=20
-			<a href=3D"http://www.stumbleupon.com/to/e/832867569:TPFUSAEASWYYXR2M/=
+			<a href=3D"http://www.stumbleupon.com/to/e/832867568:TPFUSAEASWYYXR2M/=
 invite-4/hf/__eNrLKCkpsNLXLy8v1ysuKc1NykktLcjP00vOz9UHXDCQcgpG" style=3D"=
 color:#206ba4; text-decoration:none; border:0;">Learn more</a><br />
 			If you do not wish to receive emails sent by StumbleUpon, please
-			<a href=3D"http://www.stumbleupon.com/to/e/832867569:TPFUSAEASWYYXR2M/=
+			<a href=3D"http://www.stumbleupon.com/to/e/832867568:TPFUSAEASWYYXR2M/=
 invite-4/oo/__eNoFwcsSgiAUXDDQH6oZqQ0tS5tR4foYoWHHgqzx0UNA7PL1naN1X1nO0un=
 rKq440kDQrcyQCqfJczM2SRLqeFINoi4FeBBDLCNQS4ZQMH5pojxCvL5rkbxI1s5bupHDPZeQ=
 ffYwnp9IZ2mX7lf4hwJGnevam4F0WXNndn_0kSvK" style=3D"color:#206ba4; text-de=
@@ -293,7 +293,7 @@ f;  color: #4d4d4d; font-size: 11px; font-family: arial; ">
 
 
 
---b1_aa176b6bb8821d6570c21fc50eb996a0--
+--b1_9cf02b20688cd712e9482ff702a49162--
 
 
 
