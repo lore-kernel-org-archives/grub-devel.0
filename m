@@ -1,42 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1QxzhK-000140-DA
+	id 1QxzhK-00014e-JU
 	for mharc-grub-devel@gnu.org; Mon, 29 Aug 2011 07:08:10 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:41105)
+Received: from eggs.gnu.org ([140.186.70.92]:41069)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jackie.craig.sparks@gmail.com>) id 1QxzhC-0000qB-Ta
+	(envelope-from <jackie.craig.sparks@gmail.com>) id 1QxzhB-0000q4-Da
 	for grub-devel@gnu.org; Mon, 29 Aug 2011 07:08:04 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jackie.craig.sparks@gmail.com>) id 1Qxzh9-0005R7-WA
-	for grub-devel@gnu.org; Mon, 29 Aug 2011 07:08:02 -0400
-Received: from smtp.stumbleupon.com ([74.201.117.226]:61453)
+	(envelope-from <jackie.craig.sparks@gmail.com>) id 1QxzhA-0005Qw-04
+	for grub-devel@gnu.org; Mon, 29 Aug 2011 07:08:01 -0400
+Received: from smtp.stumbleupon.com ([74.201.117.226]:64368)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jackie.craig.sparks@gmail.com>) id 1Qxzh9-0005QV-Lz
+	(envelope-from <jackie.craig.sparks@gmail.com>) id 1Qxzh9-0005QU-M5
 	for grub-devel@gnu.org; Mon, 29 Aug 2011 07:07:59 -0400
-Received: from www.stumbleupon.com (sv4r22s60 [10.4.22.60])
-	by smtp.stumbleupon.com (Postfix) with ESMTP id A649B7A6F
+Received: from www.stumbleupon.com (sv4r18s65 [10.4.18.65])
+	by smtp.stumbleupon.com (Postfix) with ESMTP id 7BC417A6C
 	for <grub-devel@gnu.org>; Mon, 29 Aug 2011 04:07:58 -0700 (PDT)
 DomainKey-Signature: a=rsa-sha1; s=mail; d=stumbleupon.com; c=simple; q=dns;
-	b=ierQP1h9Yr5T3Ee8LhjG+RefCUB/7e6iFeWXA9ObwpXa85p/UjuSAvekfmkLflRlj
-	bTSgCLeHd+CVJcLR1OAAlPe+XECz8QhQKTuaaw0sF/i6XtdNoeY28PBubEFRjyprQ8K
-	5G8Sxxe5PYQPfpCkSwKwA6SBfVIN9e3Wj/VM9Pk=
+	b=JzeY97APjtMDevdCICxgcVGM3rjiQ9mq9klXM5ywlvP8bRQRewAkNlwhQX5SZL7XJ
+	JALpYOJJwFNWdHqp4l5DL+IOjLLr4Qb4vM1rEdGXC9YGxXErOke0oSr/c2S1dAKyg5A
+	ksizBLD6ZUVly7XK2wlzejBbFuzwdVnsDvJHffo=
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=stumbleupon.com;
 	s=mail; t=1314616078;
-	bh=DcJL9lZbIyUSpaItcdJCq44MM8UQsAF8oi2OoEgSwig=;
+	bh=dBb9BR8liVlJU3/SatUzVIsbPWRlYTgATxvmX/8yOro=;
 	h=Date:To:From:Reply-to:Subject:Message-ID:Sender:List-Unsubscribe:
 	MIME-Version:Content-Type;
-	b=hTtUcu0plNM7+YP0desBSZEdRJr947A6kEYe+fMqLk5g8EHYl1uva0opyQL6tGoNZ
-	Mi7aEuPQV524E+Bm+YYYuesgoPgpHVWkPBT45al++CZSCKYot42u2J82hM6kG1tfUF
-	6x47eQnJxFSrMFBD8OEaKAMNVtLHdc0SqeNdoyIo=
+	b=f5zKe1YLtJIxLxgZGFehFD4dpvvvu1bRvG2QUGLjElOtL5Xgb0h5G7E5fBfRgyVUj
+	G5v/jW25tB/L3TWpHHlRJ57rBXFBmd3OVtgPPH06fLDoCvU+006AE0oN+pfnFYi9mE
+	M3o8aZvZU1Vh6+NfJ4v3/ebTf7ZgO4xYhEEVIBK8=
 Date: Mon, 29 Aug 2011 04:07:58 -0700
 To: "Grub-devel@gnu.org" <grub-devel@gnu.org>
 From: skrapsrwt <jackie.craig.sparks@gmail.com>
 Subject: Join me on StumbleUpon!
-Message-ID: <fdb262949f972a88793313c6a6699e8d@www.stumbleupon.com>
+Message-ID: <36191c7e842d59afb1726939252efbf2@www.stumbleupon.com>
 Sender: service@stumbleupon.com
 X-SU-Reference: 1; 832867569:TPFUSAEASWYYXR2M
 MIME-Version: 1.0
 Content-Type: multipart/alternative;
-	boundary="b1_fdb262949f972a88793313c6a6699e8d"
+	boundary="b1_36191c7e842d59afb1726939252efbf2"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
 X-Received-From: 74.201.117.226
 X-BeenThere: grub-devel@gnu.org
@@ -51,10 +51,10 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 29 Aug 2011 11:08:04 -0000
+X-List-Received-Date: Mon, 29 Aug 2011 11:08:05 -0000
 
 
---b1_fdb262949f972a88793313c6a6699e8d
+--b1_36191c7e842d59afb1726939252efbf2
 Content-Type: text/plain; charset = "utf-8"
 Content-Transfer-Encoding: quoted-printable
 
@@ -106,7 +106,7 @@ Ywnp9IZ2mX7lf4hwJGnevam4F0WXNndn_0kSvK)=20
 
 
 
---b1_fdb262949f972a88793313c6a6699e8d
+--b1_36191c7e842d59afb1726939252efbf2
 Content-Type: text/html; charset = "utf-8"
 Content-Transfer-Encoding: quoted-printable
 
@@ -293,7 +293,7 @@ f;  color: #4d4d4d; font-size: 11px; font-family: arial; ">
 
 
 
---b1_fdb262949f972a88793313c6a6699e8d--
+--b1_36191c7e842d59afb1726939252efbf2--
 
 
 
