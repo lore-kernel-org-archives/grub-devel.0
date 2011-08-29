@@ -1,42 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1QxzhK-000138-6T
-	for mharc-grub-devel@gnu.org; Mon, 29 Aug 2011 07:08:10 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:41092)
+	id 1QxzhL-00016l-7C
+	for mharc-grub-devel@gnu.org; Mon, 29 Aug 2011 07:08:11 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:41126)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jackie.craig.sparks@gmail.com>) id 1QxzhC-0000q5-AF
-	for grub-devel@gnu.org; Mon, 29 Aug 2011 07:08:04 -0400
+	(envelope-from <jackie.craig.sparks@gmail.com>) id 1QxzhE-0000qS-Qj
+	for grub-devel@gnu.org; Mon, 29 Aug 2011 07:08:06 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jackie.craig.sparks@gmail.com>) id 1Qxzh9-0005R1-W7
-	for grub-devel@gnu.org; Mon, 29 Aug 2011 07:08:02 -0400
-Received: from smtp.stumbleupon.com ([74.201.117.226]:60835)
+	(envelope-from <jackie.craig.sparks@gmail.com>) id 1QxzhA-0005RH-0K
+	for grub-devel@gnu.org; Mon, 29 Aug 2011 07:08:04 -0400
+Received: from smtp.stumbleupon.com ([74.201.117.226]:58235)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jackie.craig.sparks@gmail.com>) id 1Qxzh9-0005QT-M1
+	(envelope-from <jackie.craig.sparks@gmail.com>) id 1Qxzh9-0005Qf-M3
 	for grub-devel@gnu.org; Mon, 29 Aug 2011 07:07:59 -0400
-Received: from www.stumbleupon.com (sv4r17s63 [10.4.17.63])
-	by smtp.stumbleupon.com (Postfix) with ESMTP id 5F5507A54
+Received: from www.stumbleupon.com (sv4r23s65 [10.4.23.65])
+	by smtp.stumbleupon.com (Postfix) with ESMTP id CCE107A59
 	for <grub-devel@gnu.org>; Mon, 29 Aug 2011 04:07:58 -0700 (PDT)
 DomainKey-Signature: a=rsa-sha1; s=mail; d=stumbleupon.com; c=simple; q=dns;
-	b=fAcEXf3m045Jat7GxLR5jaibkRtJowYXw4FWF85vQLKNnzUUyBaQtpPYmi6UarxTa
-	U0alBj5ACQd57zxJiwpKXM0yFMkpdJVUYmqVPDIAUODdgydvGtSp2CrA3w/afyEPf76
-	bakZj3NeeZzmrp25srcJWvZsTjXNQO1PyqfF9vg=
+	b=ZKo+nMAwdvw+4fD/TYoHOvBfPK8ChyJiPWZ5a4x8FsB60fnKWBh34XnTcK31y7q9D
+	5DHg4k1qvVUkvr34NyGWO++epYFaVleg9T84AxclLPR/D5vONLo+7KB0AwHzrHAnXLi
+	bYqJ/WfsVQsyzzQ6Ybgpeji1Me4kQAIKivo3Bo8=
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=stumbleupon.com;
 	s=mail; t=1314616078;
-	bh=Gp9Bsw66jKc8KzN2AJpVi6I6sChnSWQBF2Ss/rxSGuo=;
+	bh=sp/feRIia37wmZdTaqWjlZutbcQNanY+mzm5Mfdp+sQ=;
 	h=Date:To:From:Reply-to:Subject:Message-ID:Sender:List-Unsubscribe:
 	MIME-Version:Content-Type;
-	b=bRUVNq9ap1ILGg9J6/WKqgQS4x7G1Ds6jidFIGmN3k9RrOXpTcQ5bf7irO2PTuRtY
-	ss0kxufV0PbTZUmh3JQLpVVcYWozQP2nbqVarH7olf/XHopk5MTjjoLcH5xXQowFMk
-	vjp2Vmz9g/wenj89ZQUq939aqVfnCFzmOptxQELk=
+	b=L1+F+pdjFoCM+hAECidHYS6YnAW5jfL4hxwbsnPIAsTFKKLX9MwLEZFmGnmhBwAsQ
+	ktYZ9GD0SCOdP2UlugXl7vXUXP9NV7N+kW8h7qASp6yNv4e0QP8cBbN4fONsufJmP5
+	62lMfDD8IvX2qQTT5k0Woy1qZff3Zse1ka/gnT04=
 Date: Mon, 29 Aug 2011 04:07:58 -0700
 To: "Grub-devel@gnu.org" <grub-devel@gnu.org>
 From: skrapsrwt <jackie.craig.sparks@gmail.com>
 Subject: Join me on StumbleUpon!
-Message-ID: <5f2060a1e00f9de85a9adb7d4838e871@www.stumbleupon.com>
+Message-ID: <aa176b6bb8821d6570c21fc50eb996a0@www.stumbleupon.com>
 Sender: service@stumbleupon.com
 X-SU-Reference: 1; 832867569:TPFUSAEASWYYXR2M
 MIME-Version: 1.0
 Content-Type: multipart/alternative;
-	boundary="b1_5f2060a1e00f9de85a9adb7d4838e871"
+	boundary="b1_aa176b6bb8821d6570c21fc50eb996a0"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
 X-Received-From: 74.201.117.226
 X-BeenThere: grub-devel@gnu.org
@@ -51,10 +51,10 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 29 Aug 2011 11:08:04 -0000
+X-List-Received-Date: Mon, 29 Aug 2011 11:08:06 -0000
 
 
---b1_5f2060a1e00f9de85a9adb7d4838e871
+--b1_aa176b6bb8821d6570c21fc50eb996a0
 Content-Type: text/plain; charset = "utf-8"
 Content-Transfer-Encoding: quoted-printable
 
@@ -106,7 +106,7 @@ Ywnp9IZ2mX7lf4hwJGnevam4F0WXNndn_0kSvK)=20
 
 
 
---b1_5f2060a1e00f9de85a9adb7d4838e871
+--b1_aa176b6bb8821d6570c21fc50eb996a0
 Content-Type: text/html; charset = "utf-8"
 Content-Transfer-Encoding: quoted-printable
 
@@ -293,7 +293,7 @@ f;  color: #4d4d4d; font-size: 11px; font-family: arial; ">
 
 
 
---b1_5f2060a1e00f9de85a9adb7d4838e871--
+--b1_aa176b6bb8821d6570c21fc50eb996a0--
 
 
 
