@@ -1,48 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1R10gE-0004sV-7H
-	for mharc-grub-devel@gnu.org; Tue, 06 Sep 2011 14:47:30 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:42488)
+	id 1R10ga-0005EH-2P
+	for mharc-grub-devel@gnu.org; Tue, 06 Sep 2011 14:47:52 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:58490)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <stephane.chazelas@seebyte.com>) id 1R0tAT-0003A2-1u
-	for grub-devel@gnu.org; Tue, 06 Sep 2011 06:46:13 -0400
+	(envelope-from <stephane.chazelas@googlemail.com>)
+	id 1R0wym-0001IR-Tt
+	for grub-devel@gnu.org; Tue, 06 Sep 2011 10:50:34 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <stephane.chazelas@seebyte.com>) id 1R0tAO-000178-Um
-	for grub-devel@gnu.org; Tue, 06 Sep 2011 06:46:13 -0400
-Received: from mail.seebyte.com ([80.193.213.29]:33910)
+	(envelope-from <stephane.chazelas@googlemail.com>)
+	id 1R0wyd-00034T-E0
+	for grub-devel@gnu.org; Tue, 06 Sep 2011 10:50:24 -0400
+Received: from mail-ww0-f49.google.com ([74.125.82.49]:58707)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <stephane.chazelas@seebyte.com>) id 1R0tAO-00016x-Kr
-	for grub-devel@gnu.org; Tue, 06 Sep 2011 06:46:08 -0400
-Received: from localhost (localhost [127.0.0.1])
-	by mail.seebyte.com (Postfix) with ESMTP id 100831986;
-	Tue,  6 Sep 2011 11:46:06 +0100 (BST)
-X-Virus-Scanned: Debian amavisd-new at mail.seebyte.com
-Received: from mail.seebyte.com ([127.0.0.1])
-	by localhost (seebyte2.seebyte.com [127.0.0.1]) (amavisd-new,
-	port 10024)
-	with ESMTP id 6IVE6S2rH6Wx; Tue,  6 Sep 2011 11:45:59 +0100 (BST)
-Received: from sbl-sc-laptop1.seebyte.com
-	(stephane-chazelas-laptop1.seebyte.com [10.10.10.4])
-	by mail.seebyte.com (Postfix) with ESMTPSA id DC23317B1;
-	Tue,  6 Sep 2011 11:45:59 +0100 (BST)
-Received: from stephane by sbl-sc-laptop1.seebyte.com with local (Exim 4.76)
-	(envelope-from <stephane.chazelas@seebyte.com>)
-	id 1R0tAF-00077X-KZ; Tue, 06 Sep 2011 11:45:59 +0100
-Date: Tue, 6 Sep 2011 11:45:59 +0100
-From: Stephane Chazelas <stephane.chazelas@gmail.com>
+	(envelope-from <stephane.chazelas@googlemail.com>)
+	id 1R0wyd-00034J-9d
+	for grub-devel@gnu.org; Tue, 06 Sep 2011 10:50:15 -0400
+Received: by wwf10 with SMTP id 10so5013440wwf.30
+	for <grub-devel@gnu.org>; Tue, 06 Sep 2011 07:50:13 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=googlemail.com; s=gamma;
+	h=date:from:to:cc:subject:message-id:references:mime-version
+	:content-type:content-disposition:in-reply-to:user-agent;
+	bh=9e3NvE4KKsdWoWNd81kzf9LotKMjF1VdO5MN5Jfwl6o=;
+	b=FzoxoBuhLtg3/JQYIJBbhah7wZG4qcYJhyik8qeg766T1S/j77ifdXvDC/BsBIU+ln
+	HhFyZanL6NNjL4H9FgmqwgW9vMvGft80jtBb+0Izt7HdluVkwL4oq6y+4woDWfEcWzoh
+	p+MRw8bv5JLyCXXWNvnrh/ly5zzd0N3rzAHiI=
+Received: by 10.227.38.154 with SMTP id b26mr5160094wbe.14.1315320613544;
+	Tue, 06 Sep 2011 07:50:13 -0700 (PDT)
+Received: from yahoo.fr (188-223-3-27.zone14.bethere.co.uk [188.223.3.27])
+	by mx.google.com with ESMTPS id fp5sm362174wbb.2.2011.09.06.07.50.11
+	(version=SSLv3 cipher=OTHER); Tue, 06 Sep 2011 07:50:12 -0700 (PDT)
+Date: Tue, 6 Sep 2011 15:50:10 +0100
+From: Stephane Chazelas <stephane.chazelas@googlemail.com>
 To: Colin Watson <cjwatson@ubuntu.com>
 Subject: Re: Bug#632048: segfault  in grub-setup
-Message-ID: <chaz20110906104559.GA23158@seebyte.com>
+Message-ID: <20110906145010.GA15096@yahoo.fr>
 References: <chaz20110906073924.GE23847@seebyte.com>
 	<20110906081857.GE3355@riva.dynamic.greenend.org.uk>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 In-Reply-To: <20110906081857.GE3355@riva.dynamic.greenend.org.uk>
-User-Agent: Mutt/1.5.16 (2007-09-19)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-X-Received-From: 80.193.213.29
-X-Mailman-Approved-At: Tue, 06 Sep 2011 14:47:27 -0400
-Cc: grub-devel@gnu.org, 632048-forwarded@bugs.debian.org
+User-Agent: Mutt/1.5.21 (2010-09-15)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+X-Received-From: 74.125.82.49
+X-Mailman-Approved-At: Tue, 06 Sep 2011 14:47:51 -0400
+Cc: grub-devel@gnu.org, 632048@bugs.debian.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -55,7 +58,7 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 06 Sep 2011 10:46:14 -0000
+X-List-Received-Date: Tue, 06 Sep 2011 14:50:34 -0000
 
 2011-09-06 09:18:57 +0100, Colin Watson:
 > On Tue, Sep 06, 2011 at 08:39:24AM +0100, Stephane Chazelas wrote:
@@ -86,9 +89,21 @@ X-List-Received-Date: Tue, 06 Sep 2011 10:46:14 -0000
 > >    }
 [...]
 
-The fact that the problem doesn't occur with mdraid-0.9 makes me
-think the problem might be somewhere else though (like that
-dest_dev->disk should be a biosdisk above)..
+Well, anyway, even after that patch, it still doesn't work
+
+grub-install /dev/md0
+reports success for nothing is written to any disk.
+
+grub-install /dev/sda
+          or /dev/sdb
+
+doesn't work because it complains about a partition-less disk.
+
+Looks like it's not supported. Strange, as when started, grub
+can happily see files on 1.2 raids (using mdraid1x). Or did I
+miss something.
+
+I'll have to revert to 0.9 metadata for now.
 
 -- 
 Stephane
