@@ -1,43 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1R0uf0-000485-9W
-	for mharc-grub-devel@gnu.org; Tue, 06 Sep 2011 08:21:50 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:37180)
+	id 1R0zt3-0007Cn-HC
+	for mharc-grub-devel@gnu.org; Tue, 06 Sep 2011 13:56:41 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:36534)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <bakshi12@gmail.com>) id 1R0ueu-00046w-Rf
-	for grub-devel@gnu.org; Tue, 06 Sep 2011 08:21:48 -0400
+	(envelope-from <donahue95@comcast.net>) id 1R0zsw-000706-CI
+	for grub-devel@gnu.org; Tue, 06 Sep 2011 13:56:39 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <bakshi12@gmail.com>) id 1R0uet-0000U2-UQ
-	for grub-devel@gnu.org; Tue, 06 Sep 2011 08:21:44 -0400
-Received: from mail-gy0-f169.google.com ([209.85.160.169]:59090)
+	(envelope-from <donahue95@comcast.net>) id 1R0zsq-0000KT-QL
+	for grub-devel@gnu.org; Tue, 06 Sep 2011 13:56:34 -0400
+Received: from qmta01.emeryville.ca.mail.comcast.net ([76.96.30.16]:46648)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <bakshi12@gmail.com>) id 1R0uet-0000TW-Qs
-	for grub-devel@gnu.org; Tue, 06 Sep 2011 08:21:43 -0400
-Received: by gyf1 with SMTP id 1so2544541gyf.0
-	for <grub-devel@gnu.org>; Tue, 06 Sep 2011 05:21:42 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=date:from:to:subject:message-id:x-mailer:mime-version:content-type
-	:content-transfer-encoding;
-	bh=aOUczvDoazoRlHI9ogFO898kI27306IiY980pTx0I1M=;
-	b=Vr5BY7PXzGKIbOiSpcegU7LbIE2lnB4Or3lj4QwErzWDYE9KPiR+sLNXYKIPfmCr4c
-	h/u5QSq4Y+jOsK0kLezEsYbgmtz/tggzjjPqdPA4UbmoCVTqjZWxV8Z+hFW8zRAVDN/z
-	CWIsPyC5T+rxOsR3sFO+Hgb40Db9OGfdIFrdk=
-Received: by 10.68.26.7 with SMTP id h7mr1804496pbg.84.1315311702370;
-	Tue, 06 Sep 2011 05:21:42 -0700 (PDT)
-Received: from shiva.selfip.org ([122.176.30.116])
-	by mx.google.com with ESMTPS id u2sm29398450pbq.9.2011.09.06.05.21.38
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Tue, 06 Sep 2011 05:21:41 -0700 (PDT)
-Date: Tue, 6 Sep 2011 17:51:36 +0530
-From: "J. Bakshi" <bakshi12@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Subject: How to call isolinux.bin from grub2 ?
-Message-ID: <20110906175136.0c89c188@shiva.selfip.org>
-X-Mailer: Claws Mail 3.7.9 (GTK+ 2.24.4; x86_64-pc-linux-gnu)
+	(envelope-from <donahue95@comcast.net>) id 1R0zsq-0000IA-M9
+	for grub-devel@gnu.org; Tue, 06 Sep 2011 13:56:28 -0400
+Received: from omta13.emeryville.ca.mail.comcast.net ([76.96.30.52])
+	by qmta01.emeryville.ca.mail.comcast.net with comcast
+	id VVv11h00717UAYkA1VwHrr; Tue, 06 Sep 2011 17:56:17 +0000
+Received: from [192.168.1.4] ([69.242.200.149])
+	by omta13.emeryville.ca.mail.comcast.net with comcast
+	id VVw51h01S3Du8Sl8ZVw6V1; Tue, 06 Sep 2011 17:56:06 +0000
+Subject: no -o option for grub-mkrescue although grub manual 1.99 says there is
+From: Drake Donahue <donahue95@comcast.net>
+To: grub-devel@gnu.org
+Content-Type: text/plain
+Date: Tue, 06 Sep 2011 13:44:20 -0400
+Message-ID: <1315331060.2928.1.camel@localhost>
 Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+X-Mailer: Evolution 2.32.2 
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 209.85.160.169
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 76.96.30.16
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -50,12 +42,8 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 06 Sep 2011 12:21:48 -0000
+X-List-Received-Date: Tue, 06 Sep 2011 17:56:39 -0000
 
 
-Hello list,
 
-How can I call isolinux.bin from grub2 ?
-
-TIA
 
