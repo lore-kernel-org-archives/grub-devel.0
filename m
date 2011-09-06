@@ -1,47 +1,45 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1R0pZM-0004tx-3c
-	for mharc-grub-devel@gnu.org; Tue, 06 Sep 2011 02:55:40 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:35272)
+	id 1R0qsm-0003Gc-St
+	for mharc-grub-devel@gnu.org; Tue, 06 Sep 2011 04:19:48 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:54591)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <hramrach@gmail.com>) id 1R0pZJ-0004ti-JO
-	for grub-devel@gnu.org; Tue, 06 Sep 2011 02:55:38 -0400
+	(envelope-from <cjwatson@ubuntu.com>) id 1R0qsd-0003Fy-Gk
+	for grub-devel@gnu.org; Tue, 06 Sep 2011 04:19:47 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <hramrach@gmail.com>) id 1R0pZI-0005cl-9e
-	for grub-devel@gnu.org; Tue, 06 Sep 2011 02:55:37 -0400
-Received: from mail-pz0-f44.google.com ([209.85.210.44]:53120)
+	(envelope-from <cjwatson@ubuntu.com>) id 1R0qs3-0005Ab-GI
+	for grub-devel@gnu.org; Tue, 06 Sep 2011 04:19:39 -0400
+Received: from chiark.greenend.org.uk ([212.13.197.229]:53200)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <hramrach@gmail.com>) id 1R0pZI-0005ch-2A
-	for grub-devel@gnu.org; Tue, 06 Sep 2011 02:55:36 -0400
-Received: by pzk36 with SMTP id 36so10516517pzk.17
-	for <grub-devel@gnu.org>; Mon, 05 Sep 2011 23:55:35 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=mime-version:sender:in-reply-to:references:from:date
-	:x-google-sender-auth:message-id:subject:to:content-type
-	:content-transfer-encoding;
-	bh=snvmHCERUFHXd2+I3eehoIlZogd2/hdUTYt94NhN2FY=;
-	b=MfMQhZHWcQ+qruMdFyCpzKria6/L9/3O41478kQkr68vZ6BCEksW7RTtoZsHSF9gys
-	bXKld9fbefg6fDo6dcS57Wx0LjPPBfLlBwHdiapk6DWE48LTTejluDb/Ty9T/3ZKdjDU
-	QsQKQB3DpszlwwQSxw32fA4jsKRFb0beWr4Ts=
-Received: by 10.68.5.168 with SMTP id t8mr8524301pbt.93.1315292135069; Mon, 05
-	Sep 2011 23:55:35 -0700 (PDT)
+	(envelope-from <cjwatson@ubuntu.com>) id 1R0qs3-0005AR-Ba
+	for grub-devel@gnu.org; Tue, 06 Sep 2011 04:19:03 -0400
+Received: from [172.20.153.9] (helo=riva.pelham.vpn.ucam.org)
+	by chiark.greenend.org.uk (Debian Exim 4.69 #1) with esmtp
+	(return-path cjwatson@ubuntu.com)
+	id 1R0qs1-0004KT-D0; Tue, 06 Sep 2011 09:19:01 +0100
+Received: from sarantium.wl.pelham.vpn.ucam.org
+	([2001:470:95d9:0:21c:26ff:fe49:dd4d]
+	helo=sarantium.pelham.vpn.ucam.org)
+	by riva.pelham.vpn.ucam.org with esmtp (Exim 4.72)
+	(envelope-from <cjwatson@ubuntu.com>)
+	id 1R0qrz-0003KC-Uu; Tue, 06 Sep 2011 09:18:59 +0100
+Received: from riva.dynamic.greenend.org.uk (localhost [127.0.0.1])
+	by sarantium.pelham.vpn.ucam.org (Postfix) with ESMTPS id AB8DE3E430F; 
+	Tue,  6 Sep 2011 09:18:58 +0100 (BST)
+Date: Tue, 6 Sep 2011 09:18:57 +0100
+From: Colin Watson <cjwatson@ubuntu.com>
+To: grub-devel@gnu.org
+Subject: Re: Bug#632048: segfault  in grub-setup
+Message-ID: <20110906081857.GE3355@riva.dynamic.greenend.org.uk>
+References: <chaz20110906073924.GE23847@seebyte.com>
 MIME-Version: 1.0
-Sender: hramrach@gmail.com
-Received: by 10.142.226.16 with HTTP; Mon, 5 Sep 2011 23:55:15 -0700 (PDT)
-In-Reply-To: <1315255867.4616.61.camel@pracovna>
-References: <CAOMqctR7bkfgax6nz+K9RLT5pahOUg-ZpWwtFVOQgwZ=uZzWcA@mail.gmail.com>
-	<4E54C70A.8050503@gmail.com>
-	<CAOMqctRQKf0e9CpTG4H8GVABWZUwrQb4+8Mos0Wnu5--FVkT-g@mail.gmail.com>
-	<1315255867.4616.61.camel@pracovna>
-From: Michal Suchanek <hramrach@centrum.cz>
-Date: Tue, 6 Sep 2011 08:55:15 +0200
-X-Google-Sender-Auth: nldxC5PnlghAB9o7ptuNkgOMf5Y
-Message-ID: <CAOMqctRO0XoW-RsNVABzYQV38KJpyJusC-ZYqAoBNze2n3iqoA@mail.gmail.com>
-Subject: Re: Timeout broken with serial port
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <chaz20110906073924.GE23847@seebyte.com>
+User-Agent: Mutt/1.5.21 (2010-09-15)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 209.85.210.44
+X-Received-From: 212.13.197.229
+Cc: 632048-forwarded@bugs.debian.org,
+	Stephane Chazelas <stephane.chazelas@gmail.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -54,68 +52,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 06 Sep 2011 06:55:38 -0000
+X-List-Received-Date: Tue, 06 Sep 2011 08:19:47 -0000
 
-On 5 September 2011 22:51, Ale=C5=A1 Nesrsta <starous@volny.cz> wrote:
-> Hi,
->
-> I think it is not GRUB related problem, more probably there is some HW
-> problem on Your serial port. Try to check idle voltage on RxD pin of
-> serial port (best with oscilloscope... :-) ). Or You can have some
-> unwanted "leakage" between pins of connector or wires in cable (check
-> resistance between wires of cable) etc.
->
-> Normal serial port should NEVER do anything if there is nothing
-> connected to it. According to RS232 (V24) specification there should be
-> voltage in range from -12V to -3V on RxD pin in idle state (in simplest
-> case there is some internal pull-up resistor connected from RxD to -Vcc
-> directly inside UART or something else...).
-> In this normal case nothing is received by serial port and nothing will
-> be interpreted as keypress in GRUB, i.e. GRUB will boot normally.
->
-> In Your case, probably something causes some noise on RxD pin or there
-> is bad voltage level on RxD pin (e.g. >=3D +3V or near to 0V etc.) when
-> nothing is connected - so serial port interprets it as receiving some
-> character(s).
-> When You connect Your serial port to another device (notebook in Your
-> case), RxD is set to correct idle voltage from connected idle TxD, so
-> the problem is corrected.
->
-> From my long praxis with serial ports on different PCs and another
-> (non-PC) devices, manufacturers very very often don't respect RS232
-> (V24) specification (mainly for RxD/TxD signals voltage levels). It
-> often caused bad situations, some of them were in fact the same as Your
-> case.
->
-> Using of DTR line is fine but if You have some HW problem on RxD line,
-> there could be the same problem also on DTR (RTS, CTS ...) line and
-> final effect will be the same...
-> Additionally, lot of devices are working without using any additional
-> link/modem state signals (i.e., only signals RxD, TxD and GND are used),
-> it is simplest and almost working solution (and working well - of course
-> it depends of kind of communication and it also expects that RS232
-> specification is not violated and all HW is in order...).
->
+On Tue, Sep 06, 2011 at 08:39:24AM +0100, Stephane Chazelas wrote:
+> I do get a segfault as well when doing a grub-setup/grub-install
+> on a mdraid with 1.2 metadata.
+> 
+> The segv is in:
+> 
+> grub_util_biosdisk_is_floppy() because the disk->id for the root
+> device is not a bios disk id, but a big number that is the
+> "array id". The patch below seems to fix it for me, though I
+> can't tell it's the right fix or not (probably not).
 
-FWIW I am using
+This fix makes sense to me; calling grub_util_biosdisk_is_floppy on
+disks that aren't GRUB_DISK_DEVICE_BIOSDISK_ID doesn't make sense.
+grub-devel, second opinion?
 
-       description: Motherboard
-       product: DQ45CB
-       vendor: Intel Corporation
-       physical id: 0
-       version: AAE30148-302
+> --- a/util/grub-setup.c 	2011-09-05 12:11:31.864955442 +0100
+> +++ b/util/grub-setup.c	2011-09-05 13:00:24.891368760 +0100
+> @@ -315,7 +315,7 @@
+>      /* If DEST_DRIVE is a hard disk, enable the workaround, which is
+>         for buggy BIOSes which don't pass boot drive correctly. Instead,
+>         they pass 0x00 or 0x01 even when booted from 0x80.  */
+> -    if (!allow_floppy && !grub_util_biosdisk_is_floppy (dest_dev->disk))
+> +    if (!allow_floppy && dest_dev->disk->dev->id == GRUB_DISK_DEVICE_BIOSDISK_ID && !grub_util_biosdisk_is_floppy (dest_dev->disk))
+>        /* Replace the jmp (2 bytes) with double nop's.  */
+>        *boot_drive_check = 0x9090;
+>    }
 
-Since the BIOS does not support serial boot it is not tested for this
-I guess. I don't have an oscilloscope so I can't tell what is going on
-on the wires.
+Thanks,
 
-Is there some alternative to using the onboard port? Does Grub support
-some serial addon cards?
-
-Also since this seems to be a common problem with PC hardware perhaps
-a warning in the manual and the configuration file should be added.
-
-Thanks
-
-Michal
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
