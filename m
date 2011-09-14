@@ -1,46 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1R2rES-0006Ua-Cs
-	for mharc-grub-devel@gnu.org; Sun, 11 Sep 2011 17:06:28 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:37197)
+	id 1R3t14-0001T0-Is
+	for mharc-grub-devel@gnu.org; Wed, 14 Sep 2011 13:12:54 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:56456)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <b3no.gamedev@googlemail.com>) id 1R2rEQ-0006US-BQ
-	for grub-devel@gnu.org; Sun, 11 Sep 2011 17:06:27 -0400
+	(envelope-from <mario_limonciello@dell.com>) id 1R3t0z-0001Pq-TP
+	for grub-devel@gnu.org; Wed, 14 Sep 2011 13:12:51 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <b3no.gamedev@googlemail.com>) id 1R2rEO-0005NH-1B
-	for grub-devel@gnu.org; Sun, 11 Sep 2011 17:06:26 -0400
-Received: from mail-yi0-f41.google.com ([209.85.218.41]:33223)
+	(envelope-from <mario_limonciello@dell.com>) id 1R3t0v-000569-Bq
+	for grub-devel@gnu.org; Wed, 14 Sep 2011 13:12:49 -0400
+Received: from ausc60ps301.us.dell.com ([143.166.148.206]:58165)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <b3no.gamedev@googlemail.com>) id 1R2rEN-0005Mz-TF
-	for grub-devel@gnu.org; Sun, 11 Sep 2011 17:06:23 -0400
-Received: by yic24 with SMTP id 24so2340625yic.0
-	for <grub-devel@gnu.org>; Sun, 11 Sep 2011 14:06:23 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=googlemail.com; s=gamma;
-	h=mime-version:sender:in-reply-to:references:date
-	:x-google-sender-auth:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=bNa2IGziXo3wNvqHz+CWZSuKmNbAtOqxOuUW1Ov6orI=;
-	b=BlHfKas8vek4JId2w9C+DvWnMqZBxvP/3C4ItWhhoGJUe2fZBbKhPTESDSy1VEzeBN
-	pVZZra/12OB4povtuTd5MTP39xBRSJ7bVY/YsWLXM+iFvLDkvqbw/FrRjSbpkHMYGZW6
-	tLm7ds3PhF07z94wQGfGR1iT7I7eKeqai0+tc=
+	(envelope-from <mario_limonciello@dell.com>) id 1R3t0v-00050W-5o
+	for grub-devel@gnu.org; Wed, 14 Sep 2011 13:12:45 -0400
+X-Loopcount0: from 10.9.160.253
+Message-ID: <4E70E08C.4040807@dell.com>
+Date: Wed, 14 Sep 2011 12:12:44 -0500
+From: Mario Limonciello <mario_limonciello@dell.com>
+Organization: Dell Inc.
+User-Agent: Mozilla/5.0 (X11; Linux i686;
+	rv:5.0) Gecko/20110627 Thunderbird/5.0
 MIME-Version: 1.0
-Received: by 10.42.157.199 with SMTP id e7mr1036256icx.290.1315775181941; Sun,
-	11 Sep 2011 14:06:21 -0700 (PDT)
-Sender: b3no.gamedev@googlemail.com
-Received: by 10.42.240.73 with HTTP; Sun, 11 Sep 2011 14:06:21 -0700 (PDT)
-In-Reply-To: <4E6D0D26.9000106@gmail.com>
-References: <CAKw11hpSt1M+9j=3jjCmN=4SiE6w2eoDqPR24yL7=PgputP-pg@mail.gmail.com>
-	<4E6D0D26.9000106@gmail.com>
-Date: Sun, 11 Sep 2011 23:06:21 +0200
-X-Google-Sender-Auth: ow6rLyOth_4nhIa8mVOQ2pfypFs
-Message-ID: <CAKw11hpG5-eOwE2KtL_WgFV0RccJ2FEMN4KjGh+OfRETt9DPHg@mail.gmail.com>
-Subject: Re: Gfxmenu does not work for me
-From: Bernard Kolobara <bernard.kolobara@fer.hr>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 209.85.218.41
+To: "grub-devel@gnu.org" <grub-devel@gnu.org>
+Subject: Re: Merge request: more-mingw32-support
+References: <4E66CB26.5050900@dell.com>
+In-Reply-To: <4E66CB26.5050900@dell.com>
+X-Enigmail-Version: 1.2
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 143.166.148.206
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -53,93 +42,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 11 Sep 2011 21:06:27 -0000
+X-List-Received-Date: Wed, 14 Sep 2011 17:12:51 -0000
 
-Thank you.
-"terminal_output gfxterm" did it.
 
-I could nowhere find up to date documentation for the grub.cfg file.
-Can you recommend some resources? Also for the theming file?
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA1
 
-2011/9/11 Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com>:
-> On 11.09.2011 21:22, Bernard Kolobara wrote:
->> Hello,
->>
->> I downloaded the latest GRUB source from the Bazaar today and compiled
->> it for the i686-pc platform.
->> I installed grub on a NTFS formatted USB flash drive with:
->>
->> grub-install --no-floppy --boot-directory=3D/media/USB /dev/sdb
->> (this takes 100x more time than installing to a fat32 USB)
->>
->> After that I got grub to boot without grub.cfg
->>
->> I tried Colin Bennett's grub.cfg file from here:
->>
->> http://grub.gibibit.com/files/overlay_2009-07-19.tar.gz
->>
-> Format for old version. New ones are under
-> http://download.savannah.nongnu.org/releases/grub-extras/
->> with all the themes/fonts.
->>
->> But after booting grub complains about not having the pc.mod file and
->> boots into the standard UI.
->>
->> Here is the grub.cfg:
->>
->> insmod pc
->> insmod biosdisk
-> both of above useless
->> insmod font
->> insmod vbe
->> insmod gfxterm
->> insmod videotest
->> insmod tga
->> insmod png
->> insmod gfxmenu
->>
->> menuviewer=3D"gfxmenu"
-> useless
->> gfxmode=3D"640x480"
->>
->> theme=3D"/grub/themes/ubuntu1/theme.txt"
->>
->> gfxterm_font=3D"Fixed Regular 12"
->>
-> missing "terminal_output gfxterm"
->> timeout=3D8
->> default=3D"3"
->> fallback=3D"2 1"
->>
->> menuentry "OpenSUSE" --cl
->> .....
->> .....
->>
->> loadfont /grub/fonts/10x20.pf2
->> loadfont /grub/fonts/4x6.pf2
->> .....
->>
->> What am I doing wrong?
+On 09/06/2011 08:38 PM, Mario Limonciello wrote:
+> Hello,
 >
->> Regards, Bernard.
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> https://lists.gnu.org/mailman/listinfo/grub-devel
->>
+> I've assembled a small collection of patches that get mingw support a little bit futher along, particularly for grub-setup. With these patches i'm able to build a MinGW target by:
+>
+> # ./autogen.sh
+> # CC=i586-mingw32msvc-gcc ./configure --host=i586-mingw32msvc
+> # cd grub-core/gnulib && make > /dev/null && cd ../..
+> # make grub_script.tab.h grub_script.yy.h grub-setup.exe
+>
+> The collection is at this URL :
+> https://code.launchpad.net/~superm1/grub/more-mingw32-support
+> And can be merged from lp:~superm1/grub/more-mingw32-support
+>
+> Specifically here are links for the individual patches:
+> http://bazaar.launchpad.net/~superm1/grub/more-mingw32-support/revision/3423
+> http://bazaar.launchpad.net/~superm1/grub/more-mingw32-support/revision/3424
+> http://bazaar.launchpad.net/~superm1/grub/more-mingw32-support/revision/3425
+> http://bazaar.launchpad.net/~superm1/grub/more-mingw32-support/revision/3426
+> http://bazaar.launchpad.net/~superm1/grub/more-mingw32-support/revision/3427
+>
+> If requested, i'll be happy to resend all of these as individual patches to the mailing list as well.
+>
+> Thanks,
 >
 >
-> --
-> Regards
-> Vladimir '=CF=86-coder/phcoder' Serbinenko
->
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
->
+Hello,
+
+Can I get some feedback on this merge request?
+
+Thanks,
+- -- 
+Mario Limonciello
+Linux Engineer
+Dell | OS Engineering
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.11 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+
+iEYEARECAAYFAk5w4IIACgkQ2CrZjkA73YtoSACfZQN5H4CIRNECh+bxqmKoexhT
+hNMAn002qGKGhvgPA2jzwNG2DJ3a/SYa
+=jmuo
+-----END PGP SIGNATURE-----
+
 
