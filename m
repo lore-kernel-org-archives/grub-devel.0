@@ -1,49 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1R3tNT-00027q-QG
-	for mharc-grub-devel@gnu.org; Wed, 14 Sep 2011 13:36:03 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:35531)
+	id 1R3uNI-0000qU-N5
+	for mharc-grub-devel@gnu.org; Wed, 14 Sep 2011 14:39:56 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:34529)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1R3tNQ-00027i-FT
-	for grub-devel@gnu.org; Wed, 14 Sep 2011 13:36:01 -0400
+	(envelope-from <pendorbound@gmail.com>) id 1R3uNF-0000p8-W8
+	for grub-devel@gnu.org; Wed, 14 Sep 2011 14:39:55 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1R3tNP-0008Jq-8Z
-	for grub-devel@gnu.org; Wed, 14 Sep 2011 13:36:00 -0400
-Received: from mail-wy0-f169.google.com ([74.125.82.169]:37741)
+	(envelope-from <pendorbound@gmail.com>) id 1R3uNE-00054Y-Bq
+	for grub-devel@gnu.org; Wed, 14 Sep 2011 14:39:53 -0400
+Received: from mail-qy0-f169.google.com ([209.85.216.169]:51509)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1R3tNP-0008Ix-2l
-	for grub-devel@gnu.org; Wed, 14 Sep 2011 13:35:59 -0400
-Received: by wyi11 with SMTP id 11so2025212wyi.0
-	for <grub-devel@gnu.org>; Wed, 14 Sep 2011 10:35:57 -0700 (PDT)
+	(envelope-from <pendorbound@gmail.com>) id 1R3uNE-00054B-5r
+	for grub-devel@gnu.org; Wed, 14 Sep 2011 14:39:52 -0400
+Received: by qyl38 with SMTP id 38so3505637qyl.0
+	for <grub-devel@gnu.org>; Wed, 14 Sep 2011 11:39:51 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	bh=m2Mho1OZdrOn3dCJRskOILp/wN8RXWfIZpTAj92BmbY=;
-	b=GOocefT5ITVNi5tOF+sTUJgxq2z7ADE8qjmv+qSfvtnMFZkVBdEOeG72rfMi1f80/9
-	4o068lVkgAl2R9W1soiI2e1r4OWbxlQC+Vjumy5tTstFXDetoJuG+drROX4Okx1oahIK
-	mN25v1UepL0ainHy8Xhvm5PyCQcaeYQGsYBss=
-Received: by 10.216.19.72 with SMTP id m50mr73142wem.114.1316021757270;
-	Wed, 14 Sep 2011 10:35:57 -0700 (PDT)
-Received: from debian.x201.phnet (gprs05.swisscom-mobile.ch. [193.247.250.5])
-	by mx.google.com with ESMTPS id er8sm4849958wbb.0.2011.09.14.10.35.53
+	h=from:mime-version:content-type:subject:date:in-reply-to:to
+	:references:message-id:x-mailer;
+	bh=gFzwRPOy/eVs86HYZ9r+0EwGvA9eSS8+rZmFSI4xBcU=;
+	b=u452ecer55wwNgOJQdSHpnTiVBeXW8zLkN17SNU/qP/ZSoCcNILB33KtkoDB6gN3Ow
+	D66Cib7GVSFTKjafJHinsyrHx1nJGMisFEF1JRtzwMgFYAMsbeVa7n640KxgjhotPv7R
+	Z2OjqOez/eVlThNofaKk2X+0s4He4IHDBrEqk=
+Received: by 10.229.68.65 with SMTP id u1mr183137qci.7.1316025591200;
+	Wed, 14 Sep 2011 11:39:51 -0700 (PDT)
+Received: from [192.1.8.247] ([207.29.40.2])
+	by mx.google.com with ESMTPS id ed9sm5309798qab.5.2011.09.14.11.39.48
 	(version=TLSv1/SSLv3 cipher=OTHER);
-	Wed, 14 Sep 2011 10:35:54 -0700 (PDT)
-Message-ID: <4E70E5F8.5050900@gmail.com>
-Date: Wed, 14 Sep 2011 19:35:52 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.2.21) Gecko/20110831 Iceowl/1.0b2 Icedove/3.1.13
-MIME-Version: 1.0
-To: grub-devel@gnu.org
-Subject: Re: Merge request: more-mingw32-support
-References: <4E66CB26.5050900@dell.com>
-In-Reply-To: <4E66CB26.5050900@dell.com>
-X-Enigmail-Version: 1.1.2
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig922BBB5D3EAF4002E7FD0133"
+	Wed, 14 Sep 2011 11:39:49 -0700 (PDT)
+From: Zachary Bedell <pendorbound@gmail.com>
+Mime-Version: 1.0 (Apple Message framework v1244.3)
+Content-Type: multipart/mixed;
+	boundary="Apple-Mail=_B8E0B485-7506-4244-B208-93E8E46AFFCB"
+Subject: Re: [Patch] Enable libzfs detection on Linux
+Date: Wed, 14 Sep 2011 14:39:48 -0400
+In-Reply-To: <4E4D42A8.4000503@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+References: <37B025F9-45D9-4424-8458-6B40D2D5A249@gmail.com>
+	<4E4D42A8.4000503@gmail.com>
+Message-Id: <DC3AA724-559C-4129-BFFC-5AA148E9BAC4@gmail.com>
+X-Mailer: Apple Mail (2.1244.3)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 74.125.82.169
+X-Received-From: 209.85.216.169
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -56,83 +53,296 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 14 Sep 2011 17:36:01 -0000
+X-List-Received-Date: Wed, 14 Sep 2011 18:39:55 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig922BBB5D3EAF4002E7FD0133
-Content-Type: text/plain; charset=UTF-8
+
+--Apple-Mail=_B8E0B485-7506-4244-B208-93E8E46AFFCB
 Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain;
+	charset=utf-8
 
-On 07.09.2011 03:38, Mario Limonciello wrote:
-> Hello,
->
-> I've assembled a small collection of patches that get mingw support a
-> little bit futher along, particularly for grub-setup.  With these
-> patches i'm able to build a MinGW target by:
->
-> # ./autogetn.sh
-> # CC=3Di586-mingw32msvc-gcc ./configure --host=3Di586-mingw32msvc
-> # make grub-setup.exe
->
-> The collection is at this URL :
-> https://code.launchpad.net/~superm1/grub/more-mingw32-support
-> <https://code.launchpad.net/%7Esuperm1/grub/more-mingw32-support>
-> And can be merged from lp:~superm1/grub/more-mingw32-support
->
-> Specifically here are links for the individual patches:
-> http://bazaar.launchpad.net/~superm1/grub/more-mingw32-support/revision=
-/3423
-> http://bazaar.launchpad.net/~superm1/grub/more-mingw32-support/revision=
-/3424
-> http://bazaar.launchpad.net/~superm1/grub/more-mingw32-support/revision=
-/3425
-> http://bazaar.launchpad.net/~superm1/grub/more-mingw32-support/revision=
-/3426
-> http://bazaar.launchpad.net/~superm1/grub/more-mingw32-support/revision=
-/3427
->
-> If requested, i'll be happy to resend all of these as individual
-> patches to the mailing list as well.
->
-Yes. We need to have the patches go through ML for the record. Some of
-your patches are no-brain merge but others are no-brain reject (like
-using #undef GRUB_UTIL which is wrong in idea (let's disable the code we
-don't seem to use) (it will result in frequent breakage) and
-implementation (undefing something completely unrelated)).
-Please send one patch per mail
-> Thanks,
->
-> --=20
-> *Mario Limonciello*
-> Linux Engineer
-> *Dell*| OS Engineering
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+Finally getting back to this & trying address concerns below:
+
+On Aug 18, 2011, at 12:49 PM, Vladimir '=CF=86-coder/phcoder' Serbinenko =
+wrote:
+> On 09.08.2011 19:48, Zachary Bedell wrote:
+>>=20
+>> * Scan /proc/mounts and /etc/mtab in addition to /etc/mnttab to =
+discover mounted filesystems in grub_find_zpool_from_dir.
+
+> /etc/mtab is just a regular file and in many cases is out-of-sync with =
+real state of affairs. Should be ignored altogether. Use of /etc/mnttab =
+is unfortunate but I know of no other way on other platforms (since I =
+haven't looked into it).
+
+Easy enough to remove mtab.
+
+>> These patches have been in use by a number of folks using ZfsOnLinux =
+for some time, and they've been robust on those systems.  I've tried to =
+ensure the changes won't impact non-Linux platforms, though I'm not sure =
+I trust my knowledge of autoconf enough to be positive there are no side =
+effects.
+>>=20
+> You forget the effect of other code changes (below)
+>> - FILE *mnttab =3D fopen ("/etc/mnttab", "r");
+>> +    FILE *mnttab;
+>> +    mnttab =3D fopen ("/proc/mounts", "r");
+> /proc on FreeBSD is very different from Linux one. Don't try
+> /proc/mounts except if you have Linux.
+
+If I'm reading the pre-existing ifdef's there, the code added for =
+/proc/mounts wouldn't apply on FreeBSD (assuming the comments there =
+aren't lying).  The ifdef around line 1399:
+
+#if defined(HAVE_STRUCT_STATFS_F_FSTYPENAME) && =
+defined(HAVE_STRUCT_STATFS_F_MNTFROMNAME)
+  /* FreeBSD and GNU/kFreeBSD.  */
+
+would be hit on BSD and thus exclude the /proc/mounts code.  That said, =
+easy enough to add an extra '#ifdef __linux__' around the proc code so =
+it doesn't fire on Solaris and yank the mtab code.
+
+>> -if [ "x`${grub_probe} --device ${GRUB_DEVICE} --target=3Dfs =
+2>/dev/null || true`" =3D xbtrfs ]; then
+>> +LINUX_ROOT_FS=3D`${grub_probe} --device ${GRUB_DEVICE} --target=3Dfs =
+2>/dev/null || true`
+>> +LINUX_ROOT_STAT=3D`stat -f --printf=3D%T / || true`
+>> +
+>> +if [ "x${LINUX_ROOT_FS}" =3D xbtrfs ] || [ "x${LINUX_ROOT_STAT}" =3D =
+xbtrfs ]; then
+> This changes logic for btrfs. I don't think it's necessary or good to
+> just change it.
+
+Looking back, I think this may have been the result of forward porting =
+this patch from an older Grub codebase.  I've changed it to restore the =
+original btrfs logic from trunk.
+
+>> +if [ "x${LINUX_ROOT_FS}" =3D xzfs ]; then
+>> +  GRUB_CMDLINE_LINUX=3D"boot=3Dzfs \$bootfs ${GRUB_CMDLINE_LINUX}"
+>> +fi
+>> +
+>>   fi
+>> +  if [ "x${LINUX_ROOT_FS}" =3D xzfs ]; then
+>> +    cat << EOF
+>> +	insmod zfsinfo
+>> +	zfs-bootfs (\$root) bootfs
+>> +EOF
+> In this place $root refers to whereever kernel is. So if /boot is
+> separate it will be wrong. Moreover you completely forget the possible
+> subvolumes. One could have e.g.
+> FreeBSD in /freebsd/@/...
+> GNU/Linux in /gnu/linux/@
+> /boot in /boot/@
+> In this case $bootfs has to take subvolume into account.
+> Also nothing guarantees that / is accessible from GRUB proper at all.
+> The ZFS in question may be on e.g. SAN. You need to figure parameters =
+in
+> 10_linux, not on boot time.
+
+Taking a closer look at these, I don't think they're necessary with the =
+initrd scripts used by the current Linux implementations (one in Ubuntu =
+& the Dracut scripts in the ZFSonLinux distribution being the two I'm =
+aware of).  The only thing required in the second half of 10_linux was =
+the change to exclude root=3D=E2=80=A6 and the ro attribute for ZFS.  =
+Once grub loads kernel & initrd, the initrd does the work of finding the =
+root pool and importing it using the full ZFS kernel module, so there's =
+no need to use Grub's logic to do the same.
+
+Remixed patch is attached.
 
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+--Apple-Mail=_B8E0B485-7506-4244-B208-93E8E46AFFCB
+Content-Disposition: attachment;
+	filename=grub-zfs-linux.patch
+Content-Type: application/octet-stream;
+	name="grub-zfs-linux.patch"
+Content-Transfer-Encoding: 7bit
+
+diff --git a/configure.ac b/configure.ac
+index e6d7265..3137869 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -295,9 +295,14 @@ else
+   AC_PATH_PROG(HELP2MAN, help2man)
+ fi
+ 
++# The Solaris Portability Layer is required to link grub against zfs-lib on Linux.
++AC_CHECK_LIB([spl], [getextmntent], [ LIBS="$LIBS -pthread -lspl"
++  AC_DEFINE([HAVE_LIBSPL], [1], [Define to 1 if you have the SPL library.])],)
++
+ # Check for functions and headers.
+ AC_CHECK_FUNCS(posix_memalign memalign asprintf vasprintf getextmntent)
+-AC_CHECK_HEADERS(libzfs.h libnvpair.h sys/param.h sys/mount.h sys/mnttab.h sys/mkdev.h)
++AC_CHECK_HEADERS(libzfs.h libnvpair.h sys/param.h sys/mount.h sys/mnttab.h sys/mkdev.h,[],[],[$ac_includes_default
++#include <zfs-linux/zfs_config.h>])
+ 
+ AC_CHECK_MEMBERS([struct statfs.f_fstypename],,,[$ac_includes_default
+ #include <sys/param.h>
+@@ -922,17 +927,19 @@ AC_CHECK_LIB([lzma], [lzma_code],
+                         [Define to 1 if you have the LZMA library.])],)
+ AC_SUBST([LIBLZMA])
+ 
+-AC_CHECK_LIB([zfs], [libzfs_init],
+-             [LIBZFS="-lzfs"
+-              AC_DEFINE([HAVE_LIBZFS], [1],
+-                        [Define to 1 if you have the ZFS library.])],)
+-AC_SUBST([LIBZFS])
++# These libraries and zpool below are external to libzfs on Linux,
++# but usually internal or intrinsic on other platforms.
++AC_CHECK_LIB([avl], [avl_create], [LIBS="$LIBS -lavl"])
++AC_CHECK_LIB([efi], [efi_alloc_and_init], [LIBS="$LIBS -lefi"])
++AC_CHECK_LIB([unicode], [u8_strcmp], [LIBS="$LIBS -lunicode"])
+ 
+-AC_CHECK_LIB([nvpair], [nvlist_print],
+-             [LIBNVPAIR="-lnvpair"
+-              AC_DEFINE([HAVE_LIBNVPAIR], [1],
+-                        [Define to 1 if you have the NVPAIR library.])],)
++AC_CHECK_LIB([nvpair], [nvlist_print], [LIBS="$LIBS -lnvpair" LIBNVPAIR="$LIBS"
++  AC_DEFINE([HAVE_LIBNVPAIR], [1], [Define to 1 if you have the NVPAIR library.])],)
+ AC_SUBST([LIBNVPAIR])
++AC_CHECK_LIB([zpool], [zfs_prop_init], [LIBS="$LIBS -lzpool"])
++AC_CHECK_LIB([zfs], [libzfs_init], [LIBS="$LIBS -lzfs" LIBZFS="$LIBS"
++  AC_DEFINE([HAVE_LIBZFS], [1], [Define to 1 if you have the ZFS library.])],)
++AC_SUBST([LIBZFS])
+ 
+ LIBS=""
+ 
+diff --git a/util/getroot.c b/util/getroot.c
+index 7106458..592a02f 100644
+--- a/util/getroot.c
++++ b/util/getroot.c
+@@ -34,6 +34,17 @@
+ #include <stdint.h>
+ #include <grub/util/misc.h>
+ #include <grub/cryptodisk.h>
++#if defined(HAVE_LIBSPL) && defined(__linux__)
++# include <sys/ioctl.h>
++/*
++ * The Solaris Compatibility Layer provides getextmntent on Linux, which is
++ * required for grub-probe to recognize a native ZFS root filesystem on
++ * a Linux system. This typedef is required because including the SPL
++ * types.h here conflicts with an earlier Linux types.h inclusion.
++ */
++  typedef unsigned int uint_t;
++# include <libspl/sys/mnttab.h>
++#endif
+ 
+ #ifdef HAVE_DEVICE_MAPPER
+ # include <libdevmapper.h>
+@@ -598,16 +609,16 @@ grub_guess_root_device (const char *dir)
+   struct stat st;
+   dev_t dev;
+ 
+-#ifdef __linux__
+-  if (!os_dev)
+-    os_dev = grub_find_root_device_from_mountinfo (dir, NULL);
+-#endif /* __linux__ */
+-
+ #if defined(HAVE_LIBZFS) && defined(HAVE_LIBNVPAIR)
+   if (!os_dev)
+     os_dev = find_root_device_from_libzfs (dir);
+ #endif
+ 
++#ifdef __linux__
++  if (!os_dev)
++    os_dev = grub_find_root_device_from_mountinfo (dir, NULL);
++#endif /* __linux__ */
++
+   if (os_dev)
+     {
+       char *tmp = os_dev;
+@@ -1399,7 +1410,7 @@ grub_find_zpool_from_dir (const char *dir, char **poolname, char **poolfs)
+     *poolname = xstrdup (mnt.f_mntfromname);
+   }
+ #elif defined(HAVE_GETEXTMNTENT)
+-  /* Solaris.  */
++  /* Solaris and ZFSonLinux (but not FUSE).  */
+   {
+     struct stat st;
+     struct extmnttab mnt;
+@@ -1407,7 +1418,17 @@ grub_find_zpool_from_dir (const char *dir, char **poolname, char **poolfs)
+     if (stat (dir, &st) != 0)
+       return;
+ 
+-    FILE *mnttab = fopen ("/etc/mnttab", "r");
++    FILE *mnttab = NULL;
++
++#ifdef __linux__
++    /* Look in proc only for Linux.  Solaris (and anything else with 
++       HAVE_GETEXTMNTENT) won't need it. */
++    mnttab = fopen ("/proc/mounts", "r");
++#endif
++
++    if (! mnttab)
++      mnttab = fopen ("/etc/mnttab", "r");
++
+     if (! mnttab)
+       return;
+ 
+diff --git a/util/grub.d/10_linux.in b/util/grub.d/10_linux.in
+index 97e7c65..5624607 100644
+--- a/util/grub.d/10_linux.in
++++ b/util/grub.d/10_linux.in
+@@ -51,12 +51,15 @@ else
+   LINUX_ROOT_DEVICE=UUID=${GRUB_DEVICE_UUID}
+ fi
+ 
+-if [ "x`${grub_probe} --device ${GRUB_DEVICE} --target=fs 2>/dev/null || true`" = xbtrfs ]; then
++LINUX_ROOT_FS=`${grub_probe} --device ${GRUB_DEVICE} --target=fs 2>/dev/null || true`
++if [ "x${LINUX_ROOT_FS}" = xbtrfs ] ; then
+   rootsubvol="`make_system_path_relative_to_its_root /`"
+   rootsubvol="${rootsubvol#/}"
+   if [ "x${rootsubvol}" != x ]; then
+     GRUB_CMDLINE_LINUX="rootflags=subvol=${rootsubvol} ${GRUB_CMDLINE_LINUX}"
+   fi
++elif [ "x${LINUX_ROOT_FS}" = xzfs ]; then
++  GRUB_CMDLINE_LINUX="boot=zfs ${GRUB_CMDLINE_LINUX}"
+ fi
+ 
+ linux_entry ()
+@@ -113,10 +116,16 @@ EOF
+     fi
+     printf '%s\n' "${prepare_boot_cache}"
+   fi
++  if [ "x${LINUX_ROOT_FS}" = xzfs ]; then
++    # ZFS doesn't want root=... or read-only.
++    rootentry=""
++  else
++    rootentry="root=${linux_root_device_thisversion} ro"
++  fi
+   message="$(gettext_printf "Loading Linux %s ..." ${version})"
+   cat << EOF
+ 	echo	'$message'
+-	linux	${rel_dirname}/${basename} root=${linux_root_device_thisversion} ro ${args}
++	linux	${rel_dirname}/${basename} ${rootentry} ${args}
+ EOF
+   if test -n "${initrd}" ; then
+     message="$(gettext_printf "Loading initial ramdisk ...")"
+
+--Apple-Mail=_B8E0B485-7506-4244-B208-93E8E46AFFCB
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain;
+	charset=us-ascii
 
 
 
---------------enig922BBB5D3EAF4002E7FD0133
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+FWIW, my commit comment locally for this was:
+ * Adjusts autoconf logic to properly detect libzfs on Linux.
+ * Includes additional headers necessary for libspl.
+ * Changes order that filesystems are detected in to allow ZFS a chance =
+to be found.
+ * Add necessary boot parameters & detection logic to grub.d script for =
+Linux.
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.11 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+Sorry for the interminable delay in getting back to this.  Debugging =
+this took a rather "creative" turn as I found a few more cases where =
+pools that worked in the ZFS driver were rejected by Grub.  I have a =
+second patch that fixes a number of these cases which I'll be posting =
+shortly.
 
-iF4EAREKAAYFAk5w5fgACgkQNak7dOguQglwiQEAsQEArrVIIX6DX6G6fSs/Z9D1
-HQPUlFP4SvBSrtFN8LMA/2SF3vOruSiZy3GJRwIGYGXg5KNN/M6lyZpaRh19mr4e
-=DIRg
------END PGP SIGNATURE-----
+Best regards,
+Zac Bedell
 
---------------enig922BBB5D3EAF4002E7FD0133--
+
+--Apple-Mail=_B8E0B485-7506-4244-B208-93E8E46AFFCB--
 
