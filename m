@@ -1,47 +1,31 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1R6IsC-0004mk-0I
-	for mharc-grub-devel@gnu.org; Wed, 21 Sep 2011 05:13:44 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:51245)
+	id 1R6TjN-0004c6-3k
+	for mharc-grub-devel@gnu.org; Wed, 21 Sep 2011 16:49:21 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:44279)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <gregoire.sutre@gmail.com>) id 1R6Is8-0004lR-Sd
-	for grub-devel@gnu.org; Wed, 21 Sep 2011 05:13:42 -0400
+	(envelope-from <mario_limonciello@dell.com>) id 1R6TjL-0004bv-4Z
+	for grub-devel@gnu.org; Wed, 21 Sep 2011 16:49:20 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <gregoire.sutre@gmail.com>) id 1R6Is4-0008IH-WF
-	for grub-devel@gnu.org; Wed, 21 Sep 2011 05:13:40 -0400
-Received: from mail-wy0-f180.google.com ([74.125.82.180]:39567)
+	(envelope-from <mario_limonciello@dell.com>) id 1R6TjK-0006I1-9U
+	for grub-devel@gnu.org; Wed, 21 Sep 2011 16:49:19 -0400
+Received: from ausxippc101.us.dell.com ([143.166.85.207]:1731)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <gregoire.sutre@gmail.com>) id 1R6Is4-0008IC-Oh
-	for grub-devel@gnu.org; Wed, 21 Sep 2011 05:13:36 -0400
-Received: by wyj26 with SMTP id 26so2486828wyj.39
-	for <grub-devel@gnu.org>; Wed, 21 Sep 2011 02:13:36 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	bh=xLDOgR2ATUI1GX3R7bXrAOI+egpDCVPry09LN0g+YsY=;
-	b=disBRy41sKxH0JMJ0TdrxrReSS6Q/fbV/fIKRFUieAihOWEnpjDO7z24hDm4Lz0YQ/
-	DtgYKEgQ8Dl1UCz/V+BPChYGeQrqBmHCPXSRlA12sZ2Pb1gszJIyQe4yz661w7xWpiBM
-	d7DZk6ouIFgpX9d9Bbe11CQbjXR+ZA8RPeMOY=
-Received: by 10.227.28.17 with SMTP id k17mr472027wbc.3.1316596415072;
-	Wed, 21 Sep 2011 02:13:35 -0700 (PDT)
-Received: from [192.168.1.37] (c2433-1-88-160-112-182.fbx.proxad.net.
-	[88.160.112.182])
-	by mx.google.com with ESMTPS id j18sm6108864wbo.6.2011.09.21.02.13.33
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Wed, 21 Sep 2011 02:13:34 -0700 (PDT)
-Message-ID: <4E79AABD.3020306@gmail.com>
-Date: Wed, 21 Sep 2011 11:13:33 +0200
-From: =?ISO-8859-1?Q?Gr=E9goire_Sutre?= <gregoire.sutre@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.2.21) Gecko/20110831 Iceowl/1.0b2 Icedove/3.1.13
+	(envelope-from <mario_limonciello@dell.com>) id 1R6TjK-0006HH-5y
+	for grub-devel@gnu.org; Wed, 21 Sep 2011 16:49:18 -0400
+X-Loopcount0: from 10.9.160.253
+Message-ID: <4E7A4DD5.3070300@dell.com>
+Date: Wed, 21 Sep 2011 15:49:25 -0500
+From: Mario Limonciello <mario_limonciello@dell.com>
+Organization: Dell Inc.
+User-Agent: Mozilla/5.0 (X11; Linux i686;
+	rv:6.0.2) Gecko/20110906 Thunderbird/6.0.2
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Subject: Re: [patch] Make knetbsd pass the root device
-References: <4E7920D0.3090401@gmail.com>
-In-Reply-To: <4E7920D0.3090401@gmail.com>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 74.125.82.180
+To: "grub-devel@gnu.org" <grub-devel@gnu.org>
+Subject: [PATCH 2/3] Use _fullpath instead of realpath on mingw32
+Content-Type: multipart/mixed; boundary="------------040608010202060003000606"
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 143.166.85.207
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -54,14 +38,94 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 21 Sep 2011 09:13:42 -0000
+X-List-Received-Date: Wed, 21 Sep 2011 20:49:20 -0000
 
-On 09/21/2011 01:25 AM, Grégoire Sutre wrote:
-> +  dev = grub_device_open (0);
-> +  if (! (dev&&  dev->disk&&  dev->disk->partition))
-> +    return;
+This is a multi-part message in MIME format.
+--------------040608010202060003000606
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 8bit
 
-This `return' should be a `goto fail'.
+=== modified file 'ChangeLog'
+--- ChangeLog   2011-09-21 20:36:50 +0000
++++ ChangeLog   2011-09-21 20:38:06 +0000
+@@ -1,6 +1,7 @@
+  2011-09-21  Mario Limonciello <mario_limonciello@dell.com>
 
-Grégoire
+         * Remove extra declaration of sleep for mingw32.
++       * No realpath on mingw32.  Instead use _fullpath.
+
+  2011-09-17  Grégoire Sutre <gregoire.sutre@gmail.com>
+
+
+=== modified file 'grub-core/kern/emu/misc.c'
+--- grub-core/kern/emu/misc.c   2011-07-08 11:33:12 +0000
++++ grub-core/kern/emu/misc.c   2011-09-21 20:38:06 +0000
+@@ -224,6 +224,11 @@
+  canonicalize_file_name (const char *path)
+  {
+    char *ret;
++#ifdef __MINGW32__
++  ret = xmalloc(PATH_MAX);
++  if (!_fullpath(ret, path, PATH_MAX))
++    return NULL;
++#else
+  #ifdef PATH_MAX
+    ret = xmalloc (PATH_MAX);
+    if (!realpath (path, ret))
+@@ -231,6 +236,7 @@
+  #else
+    ret = realpath (path, NULL);
+  #endif
++#endif /* __MINGW32__ */
+    return ret;
+  }
+
+
+
+
+--------------040608010202060003000606
+Content-Type: text/x-diff;
+ name="ml_3426.patch"
+Content-Transfer-Encoding: 8bit
+Content-Disposition: attachment;
+ filename="ml_3426.patch"
+
+=== modified file 'ChangeLog'
+--- ChangeLog	2011-09-21 20:36:50 +0000
++++ ChangeLog	2011-09-21 20:38:06 +0000
+@@ -1,6 +1,7 @@
+ 2011-09-21  Mario Limonciello <mario_limonciello@dell.com>
+ 
+ 	* Remove extra declaration of sleep for mingw32.
++	* No realpath on mingw32.  Instead use _fullpath.
+ 
+ 2011-09-17  GrÃ©goire Sutre  <gregoire.sutre@gmail.com>
+ 
+
+=== modified file 'grub-core/kern/emu/misc.c'
+--- grub-core/kern/emu/misc.c	2011-07-08 11:33:12 +0000
++++ grub-core/kern/emu/misc.c	2011-09-21 20:38:06 +0000
+@@ -224,6 +224,11 @@
+ canonicalize_file_name (const char *path)
+ {
+   char *ret;
++#ifdef __MINGW32__
++  ret = xmalloc(PATH_MAX);
++  if (!_fullpath(ret, path, PATH_MAX))
++    return NULL;
++#else
+ #ifdef PATH_MAX
+   ret = xmalloc (PATH_MAX);
+   if (!realpath (path, ret))
+@@ -231,6 +236,7 @@
+ #else
+   ret = realpath (path, NULL);
+ #endif
++#endif /* __MINGW32__ */
+   return ret;
+ }
+ 
+
+
+--------------040608010202060003000606--
 
