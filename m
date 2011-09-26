@@ -1,50 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1R6Uxo-0002jT-C2
-	for mharc-grub-devel@gnu.org; Wed, 21 Sep 2011 18:08:20 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:60549)
+	id 1R8Hm4-0005kh-SY
+	for mharc-grub-devel@gnu.org; Mon, 26 Sep 2011 16:27:36 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:47865)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1R6Uxm-0002ib-8t
-	for grub-devel@gnu.org; Wed, 21 Sep 2011 18:08:19 -0400
+	(envelope-from <mario_limonciello@dell.com>) id 1R8Hm2-0005kb-Hs
+	for grub-devel@gnu.org; Mon, 26 Sep 2011 16:27:35 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1R6Uxl-0005sw-70
-	for grub-devel@gnu.org; Wed, 21 Sep 2011 18:08:18 -0400
-Received: from mail-fx0-f41.google.com ([209.85.161.41]:39376)
+	(envelope-from <mario_limonciello@dell.com>) id 1R8Hm1-000375-GM
+	for grub-devel@gnu.org; Mon, 26 Sep 2011 16:27:34 -0400
+Received: from ausxippc101.us.dell.com ([143.166.85.207]:47471)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1R6Uxl-0005si-2X
-	for grub-devel@gnu.org; Wed, 21 Sep 2011 18:08:17 -0400
-Received: by fxh17 with SMTP id 17so2435796fxh.0
-	for <grub-devel@gnu.org>; Wed, 21 Sep 2011 15:08:16 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	bh=54SjhrNOhu7Ju2NfP+JIiXxF3b1Qsh1veFiLr9k3B9Q=;
-	b=bOXmFyFJcSgSV2QI9izMO9vdZi72E+4PpzE1wcvyBQtP2UncH27LjssL3QmkvgVTh2
-	43jawdCj2Xwrrmn03rmaGecnr3f8AdtxAcLe9A0PeRZZSsuQ+BFcehVmmWqm2NEacwa5
-	XGoFaSMR26RQth5lKki41u54rrvkkFLBk7ziM=
-Received: by 10.223.10.84 with SMTP id o20mr1808239fao.25.1316642896412;
-	Wed, 21 Sep 2011 15:08:16 -0700 (PDT)
-Received: from debian.x201.phnet (gprs17.swisscom-mobile.ch. [193.247.250.17])
-	by mx.google.com with ESMTPS id m26sm5530626fac.6.2011.09.21.15.08.14
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Wed, 21 Sep 2011 15:08:15 -0700 (PDT)
-Message-ID: <4E7A604C.3090308@gmail.com>
-Date: Thu, 22 Sep 2011 00:08:12 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.2.21) Gecko/20110831 Iceowl/1.0b2 Icedove/3.1.13
+	(envelope-from <mario_limonciello@dell.com>) id 1R8Hm1-00036u-Cw
+	for grub-devel@gnu.org; Mon, 26 Sep 2011 16:27:33 -0400
+X-Loopcount0: from 10.9.160.253
+Message-ID: <4E80E041.5050503@dell.com>
+Date: Mon, 26 Sep 2011 15:27:45 -0500
+From: Mario Limonciello <mario_limonciello@dell.com>
+Organization: Dell Inc.
+User-Agent: Mozilla/5.0 (X11; Linux i686;
+	rv:6.0.2) Gecko/20110906 Thunderbird/6.0.2
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Subject: Re: [PATCH 2/2] Disable unsupported grub_util_get_fd_sectors in geli
-	on MINGW32
-References: <4E7A574D.5000606@dell.com>
-In-Reply-To: <4E7A574D.5000606@dell.com>
-X-Enigmail-Version: 1.1.2
-Content-Type: multipart/signed; micalg=pgp-sha512;
+To: "grub-devel@gnu.org" <grub-devel@gnu.org>
+Subject: [PATCH] Reset grub_errno after embedding test on non-fatal failures
+X-Enigmail-Version: 1.3.2
+Content-Type: multipart/signed; micalg=pgp-sha1;
 	protocol="application/pgp-signature";
-	boundary="------------enigAFEB382C8FF4FEED70FB9C51"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 209.85.161.41
+	boundary="------------enigE81E25542A0FDB8DA400BDAC"
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 143.166.85.207
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -57,32 +41,76 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 21 Sep 2011 22:08:19 -0000
+X-List-Received-Date: Mon, 26 Sep 2011 20:27:35 -0000
 
 This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigAFEB382C8FF4FEED70FB9C51
-Content-Type: text/plain; charset=UTF-8
+--------------enigE81E25542A0FDB8DA400BDAC
+Content-Type: multipart/mixed;
+ boundary="------------080003050802000301000205"
+
+This is a multi-part message in MIME format.
+--------------080003050802000301000205
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: quoted-printable
 
-On 21.09.2011 23:29, Mario Limonciello wrote:
-> +#if !defined(__MINGW32__)
->    s =3D grub_util_get_fd_sectors (fd, &log_secsize);
->    grub_util_fd_seek (fd, dev, (s << log_secsize) - 512);
-> +#endif
-This would make GRUB behave erratically if this code is ever reached
-which is always a bad thing. While doing something like
-#if defined (GRUB_UTIL) && ! defined (__MINGW32__)
-on whole function is a cheap and functionality-reducing way to port,
-correct way is to add a windows equivalent of this call (getting
-disk/file size)
+Hello,
+
+In additional MinGW testing, i've found that there are instances where th=
+e embedding test used in grub-setup will fail to seek on certain devices =
+(such as card readers where no cards are physically present).  This sets =
+grub_errno during the embedding test as the different disks in the system=
+ are tested.  It gets set even when installing to a different disk (all t=
+he physical disks are seeked).  Consequently grub_errno remains set up to=
+ the point when the core image is to be written out and mistakingly will =
+indicate grub-setup failed for a seek error that happened at the start.
+
+So this patch resets grub_errno while completing the embedding test only =
+on the non fatal failures.
+
+Thanks,
 
 --=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+*Mario Limonciello*
+Linux Engineer
+*Dell*| OS Engineering
+
+--------------080003050802000301000205
+Content-Type: text/x-diff;
+ name="errno.patch"
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: attachment;
+ filename="errno.patch"
+
+=3D=3D=3D modified file 'ChangeLog'
+--- ChangeLog	2011-09-17 21:40:10 +0000
++++ ChangeLog	2011-09-26 20:21:14 +0000
+@@ -1,3 +1,7 @@
++2011-09-26  Mario Limonciello <mario_limonciello@dell.com>
++
++	* Reset grub_errno after embedding test on a non-fatal failure.
++
+ 2011-09-17  Gr=C3=A9goire Sutre  <gregoire.sutre@gmail.com>
+=20
+ 	* Makefile.util.def (grub-mkrelpath): Add LIBUTIL for getrawpartition(3=
+)
+
+=3D=3D=3D modified file 'grub-core/partmap/msdos.c'
+--- grub-core/partmap/msdos.c	2011-07-07 21:52:58 +0000
++++ grub-core/partmap/msdos.c	2011-09-26 20:22:52 +0000
+@@ -253,7 +253,7 @@
+ 	return grub_errno;
+       for (i =3D 0; i < *nsectors; i++)
+ 	(*sectors)[i] =3D 1 + i;
+-      return GRUB_ERR_NONE;
++      return grub_error(GRUB_ERR_NONE,"");
+     }
+=20
+   if (end <=3D 1)
 
 
+--------------080003050802000301000205--
 
---------------enigAFEB382C8FF4FEED70FB9C51
+--------------enigE81E25542A0FDB8DA400BDAC
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -91,10 +119,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.11 (GNU/Linux)
 Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-iF4EAREKAAYFAk56YEwACgkQNak7dOguQglYnAD/RN6r7hzrXz7WPq6mBQoCxuuE
-NTJOQ/vMjcg+BOe9issA/2NjmdtmQzFomeAy04R7Ca/Etd85Etttsn59Q3xEsis/
-=Mk1b
+iEYEARECAAYFAk6A4EEACgkQ2CrZjkA73YsHzACgm+jboC/E5TEB0pq5DD/c+WZd
+/L8AoI1oBiVdEGfBxKw/9L3G6YLVFGOp
+=5O7a
 -----END PGP SIGNATURE-----
 
---------------enigAFEB382C8FF4FEED70FB9C51--
+--------------enigE81E25542A0FDB8DA400BDAC--
 
