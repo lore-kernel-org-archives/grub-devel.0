@@ -1,51 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1R8HrP-0007Vl-UN
-	for mharc-grub-devel@gnu.org; Mon, 26 Sep 2011 16:33:07 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:45785)
+	id 1R8dUh-0006kI-MP
+	for mharc-grub-devel@gnu.org; Tue, 27 Sep 2011 15:39:07 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:34467)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1R8HrL-0007RN-Ki
-	for grub-devel@gnu.org; Mon, 26 Sep 2011 16:33:04 -0400
+	(envelope-from <seth.goldberg@oracle.com>) id 1R8dUf-0006kB-89
+	for grub-devel@gnu.org; Tue, 27 Sep 2011 15:39:06 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1R8HrK-0004Ns-IA
-	for grub-devel@gnu.org; Mon, 26 Sep 2011 16:33:03 -0400
-Received: from mail-ww0-f49.google.com ([74.125.82.49]:33574)
+	(envelope-from <seth.goldberg@oracle.com>) id 1R8dUd-0006Gq-V9
+	for grub-devel@gnu.org; Tue, 27 Sep 2011 15:39:05 -0400
+Received: from acsinet15.oracle.com ([141.146.126.227]:57888)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1R8HrK-0004No-Dr
-	for grub-devel@gnu.org; Mon, 26 Sep 2011 16:33:02 -0400
-Received: by wwp14 with SMTP id 14so5483665wwp.30
-	for <grub-devel@gnu.org>; Mon, 26 Sep 2011 13:33:01 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	bh=jquUxSHjihxpPfahhCjsoUczqtZiYhA1vHFhdsTmbyE=;
-	b=yGGB/jVHdszDe1AcH1Lzsjfn4M1CYwn9dx+L79HzVB+u9TyZM53SVpzgUuB1EPICg9
-	ZmvMAX+zv36sx0IpvzAHeqRpC+NnDUhYuTQwVF5XtvxGdNkFtjYBa7GQFNGSD3RIRJQG
-	81lUK+fdDEqmAF6M8YnxGd3QvHbB/Sjz0Q2qg=
-Received: by 10.227.20.6 with SMTP id d6mr7710345wbb.49.1317069180847;
-	Mon, 26 Sep 2011 13:33:00 -0700 (PDT)
-Received: from debian.x201.phnet (gprs49.swisscom-mobile.ch. [193.247.250.49])
-	by mx.google.com with ESMTPS id
-	l40sm18132167wbm.10.2011.09.26.13.32.56
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Mon, 26 Sep 2011 13:32:57 -0700 (PDT)
-Message-ID: <4E80E16E.8070607@gmail.com>
-Date: Mon, 26 Sep 2011 22:32:46 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.2.21) Gecko/20110831 Iceowl/1.0b2 Icedove/3.1.13
-MIME-Version: 1.0
-To: grub-devel@gnu.org
+	(envelope-from <seth.goldberg@oracle.com>) id 1R8dUd-0006GN-QI
+	for grub-devel@gnu.org; Tue, 27 Sep 2011 15:39:03 -0400
+Received: from ucsinet24.oracle.com (ucsinet24.oracle.com [156.151.31.67])
+	by acsinet15.oracle.com (Switch-3.4.4/Switch-3.4.4) with ESMTP id
+	p8RJcw87026893
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL)
+	for <grub-devel@gnu.org>; Tue, 27 Sep 2011 19:39:00 GMT
+Received: from acsmt358.oracle.com (acsmt358.oracle.com [141.146.40.158])
+	by ucsinet24.oracle.com (8.14.4+Sun/8.14.4) with ESMTP id
+	p8RJXI0t029814
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NO)
+	for <grub-devel@gnu.org>; Tue, 27 Sep 2011 19:33:19 GMT
+Received: from abhmt107.oracle.com (abhmt107.oracle.com [141.146.116.59])
+	by acsmt358.oracle.com (8.12.11.20060308/8.12.11) with ESMTP id
+	p8RJcqcf016667
+	for <grub-devel@gnu.org>; Tue, 27 Sep 2011 14:38:52 -0500
+Received: from bergsoft (/10.132.136.136)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Tue, 27 Sep 2011 12:38:51 -0700
+Date: Tue, 27 Sep 2011 12:38:36 -0700 (PDT)
+From: Seth Goldberg <seth.goldberg@oracle.com>
+X-X-Sender: sethg@bergsoft
+To: The development of GNU GRUB <grub-devel@gnu.org>
 Subject: Re: [PATCH] Reset grub_errno after embedding test on non-fatal
 	failures
-References: <4E80E041.5050503@dell.com>
-In-Reply-To: <4E80E041.5050503@dell.com>
-X-Enigmail-Version: 1.1.2
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig3B6BEC111068F2293914C4E3"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 74.125.82.49
+In-Reply-To: <4E80E16E.8070607@gmail.com>
+Message-ID: <alpine.GSO.2.00.1109271236360.101470@oretfbsg>
+References: <4E80E041.5050503@dell.com> <4E80E16E.8070607@gmail.com>
+User-Agent: Alpine 2.00 (GSO 1167 2008-08-23)
+MIME-Version: 1.0
+Content-Type: TEXT/PLAIN; charset=US-ASCII; format=flowed
+X-Source-IP: ucsinet24.oracle.com [156.151.31.67]
+X-CT-RefId: str=0001.0A090202.4E822654.010B,ss=1,re=0.000,fgs=0
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 1)
+X-Received-From: 141.146.126.227
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -58,38 +57,93 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 26 Sep 2011 20:33:04 -0000
+X-List-Received-Date: Tue, 27 Sep 2011 19:39:06 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig3B6BEC111068F2293914C4E3
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Hi,
 
-On 26.09.2011 22:27, Mario Limonciello wrote:
-> -      return GRUB_ERR_NONE;
-> +      return grub_error(GRUB_ERR_NONE,"");
-This is obviously the wrong place. It's the successful return clause. if
-grub_errno isn't 0 at this point then the code is wrong somewhere else.
-
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+   I finally got fed up with having no 'c' to continue when pager was set to 
+1.  This may be a bit hackish, so I'm bracing for the flame ;), but it's here 
+if it'll help someone else.
 
 
+--------------
+--- grub-core/normal/term.c     2011-04-10 11:56:23 +0000
++++ grub-core/normal/term.c     2011-09-27 19:33:34 +0000
+@@ -40,7 +40,7 @@
+  static struct term_state *term_states = NULL;
 
---------------enig3B6BEC111068F2293914C4E3
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+  /* If the more pager is active.  */
+-static int grub_more;
++int grub_more, real_grub_more;
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.11 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+  static void
+  putcode_real (grub_uint32_t code, struct grub_term_output *term);
+@@ -60,11 +60,11 @@
+    grub_uint16_t *pos;
+    grub_term_output_t term;
+    grub_uint32_t *unicode_str, *unicode_last_position;
++  const char *PROMPT_STRING = "--MORE-- ('c' to disable paging for the remainder of this command)";
 
-iF4EAREKAAYFAk6A4XcACgkQNak7dOguQgmkDQD/cqOc+9F4pRMvynD59Jjun1/L
-3TjBAt65NqvKyG7SKs4A/3Ku8S3MkDih6rY8/3IqsTxKzwBtzAxaIP/fwrvDqJyG
-=YNUJ
------END PGP SIGNATURE-----
+    pos = grub_term_save_pos ();
 
---------------enig3B6BEC111068F2293914C4E3--
+-  grub_utf8_to_ucs4_alloc ("--MORE--", &unicode_str,
+-                          &unicode_last_position);
++  grub_utf8_to_ucs4_alloc (PROMPT_STRING, &unicode_str, &unicode_last_position);
+
+    if (!unicode_str)
+      {
+@@ -87,7 +87,7 @@
+    /* Remove the message.  */
+    grub_term_restore_pos (pos);
+    FOR_ACTIVE_TERM_OUTPUTS(term)
+-    grub_print_spaces (term, 8);
++    grub_print_spaces (term, grub_strlen(PROMPT_STRING));
+    grub_term_restore_pos (pos);
+    grub_free (pos);
+
+@@ -99,6 +99,11 @@
+        for (state = term_states; state; state = state->next)
+         state->num_lines--;
+      }
++  else if (key == 'c' || key == 'C')
++    {
++      grub_more = 0;
++      grub_normal_reset_more ();
++    }
+    else
+      grub_normal_reset_more ();
+  }
+@@ -107,9 +112,10 @@
+  grub_set_more (int onoff)
+  {
+    if (onoff == 1)
+-    grub_more++;
+-  else
+-    grub_more--;
++    real_grub_more++;
++  else if (real_grub_more > 0)
++    real_grub_more--;
++  grub_more = real_grub_more;
+    grub_normal_reset_more ();
+  }
+
+
+=== modified file 'grub-core/script/execute.c'
+--- grub-core/script/execute.c  2010-12-02 09:31:06 +0000
++++ grub-core/script/execute.c  2011-09-27 19:25:12 +0000
+@@ -445,11 +445,13 @@
+  {
+    int ret;
+    char errnobuf[ERRNO_DIGITS_MAX + 1];
++  extern int grub_more, real_grub_more;
+
+    if (cmd == 0)
+      return 0;
+
+    ret = cmd->exec (cmd);
++  grub_more = real_grub_more;
+
+    grub_snprintf (errnobuf, sizeof (errnobuf), "%d", ret);
+    grub_env_set ("?", errnobuf);
+
 
