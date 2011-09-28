@@ -1,48 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1R8zWP-0001ks-6H
-	for mharc-grub-devel@gnu.org; Wed, 28 Sep 2011 15:10:21 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:33547)
+	id 1R91Bt-00013R-2Y
+	for mharc-grub-devel@gnu.org; Wed, 28 Sep 2011 16:57:17 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:52687)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <seth.goldberg@oracle.com>) id 1R8zWN-0001km-2u
-	for grub-devel@gnu.org; Wed, 28 Sep 2011 15:10:19 -0400
+	(envelope-from <phcoder@gmail.com>) id 1R91Bq-00011F-0W
+	for grub-devel@gnu.org; Wed, 28 Sep 2011 16:57:14 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <seth.goldberg@oracle.com>) id 1R8zWM-0000dx-09
-	for grub-devel@gnu.org; Wed, 28 Sep 2011 15:10:19 -0400
-Received: from rcsinet15.oracle.com ([148.87.113.117]:63834)
+	(envelope-from <phcoder@gmail.com>) id 1R91Bo-0003Go-SV
+	for grub-devel@gnu.org; Wed, 28 Sep 2011 16:57:13 -0400
+Received: from mail-fx0-f41.google.com ([209.85.161.41]:61647)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <seth.goldberg@oracle.com>) id 1R8zWL-0000ds-JL
-	for grub-devel@gnu.org; Wed, 28 Sep 2011 15:10:17 -0400
-Received: from acsinet21.oracle.com (acsinet21.oracle.com [141.146.126.237])
-	by rcsinet15.oracle.com (Switch-3.4.4/Switch-3.4.4) with ESMTP id
-	p8SJAElp007514
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
-	for <grub-devel@gnu.org>; Wed, 28 Sep 2011 19:10:16 GMT
-Received: from acsmt357.oracle.com (acsmt357.oracle.com [141.146.40.157])
-	by acsinet21.oracle.com (8.14.4+Sun/8.14.4) with ESMTP id
-	p8SJAEn2005920
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NO)
-	for <grub-devel@gnu.org>; Wed, 28 Sep 2011 19:10:14 GMT
-Received: from abhmt117.oracle.com (abhmt117.oracle.com [141.146.116.69])
-	by acsmt357.oracle.com (8.12.11.20060308/8.12.11) with ESMTP id
-	p8SJA8CB003740
-	for <grub-devel@gnu.org>; Wed, 28 Sep 2011 14:10:08 -0500
-Received: from bergsoft (/10.132.136.136)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Wed, 28 Sep 2011 12:10:08 -0700
-Date: Wed, 28 Sep 2011 12:10:06 -0700 (PDT)
-From: Seth Goldberg <seth.goldberg@oracle.com>
-X-X-Sender: sethg@bergsoft
-To: grub-devel@gnu.org
-Subject: Any documentation on the new network subsystem?
-Message-ID: <alpine.GSO.2.00.1109281208340.101470@oretfbsg>
-User-Agent: Alpine 2.00 (GSO 1167 2008-08-23)
+	(envelope-from <phcoder@gmail.com>) id 1R91Bo-0003Gd-O4
+	for grub-devel@gnu.org; Wed, 28 Sep 2011 16:57:12 -0400
+Received: by fxh17 with SMTP id 17so1252097fxh.0
+	for <grub-devel@gnu.org>; Wed, 28 Sep 2011 13:57:11 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	bh=oBY+I+dLa0rB/cm9ISNzCnNWfk5w6wK0we7G93wl7rY=;
+	b=QLTePO0AKcMp0dZfEJ0lIBLz0FYshWN5HdEYHhTUbZfT1l6zbwBy3WNDHOnuvo6VVf
+	XGO8vGqJhD9U2J31YANeTQbOo0DTkn73EwrnQ6VD3qcoybsQy5B7s1zbOwx+FBkwTgvd
+	1gxmZLXkRmbruv+mjLV29IBQNa3sqUUT71XwQ=
+Received: by 10.223.101.2 with SMTP id a2mr1671714fao.2.1317243431803;
+	Wed, 28 Sep 2011 13:57:11 -0700 (PDT)
+Received: from debian.x201.phnet (67-232.197-178.cust.bluewin.ch.
+	[178.197.232.67])
+	by mx.google.com with ESMTPS id w6sm36847fah.0.2011.09.28.13.57.09
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Wed, 28 Sep 2011 13:57:10 -0700 (PDT)
+Message-ID: <4E838A23.4080107@gmail.com>
+Date: Wed, 28 Sep 2011 22:57:07 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
+	rv:1.9.2.21) Gecko/20110831 Iceowl/1.0b2 Icedove/3.1.13
 MIME-Version: 1.0
-Content-Type: TEXT/PLAIN; format=flowed; charset=US-ASCII
-X-Source-IP: acsinet21.oracle.com [141.146.126.237]
-X-Auth-Type: Internal IP
-X-CT-RefId: str=0001.0A090209.4E837118.00D6:SCFMA922111,ss=1,re=-4.000,fgs=0
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 1)
-X-Received-From: 148.87.113.117
+To: grub-devel@gnu.org
+Subject: Re: [patch] Make knetbsd pass the root device
+References: <4E7920D0.3090401@gmail.com> <4E835FC3.90307@gmail.com>
+In-Reply-To: <4E835FC3.90307@gmail.com>
+X-Enigmail-Version: 1.1.2
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig4103140DDA80C749BF694CC3"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+X-Received-From: 209.85.161.41
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -55,23 +57,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 28 Sep 2011 19:10:19 -0000
+X-List-Received-Date: Wed, 28 Sep 2011 20:57:15 -0000
 
-Hi,
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig4103140DDA80C749BF694CC3
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-   The instructions in the docs/grub2.texi are outdated after the integration 
-of:
+On 28.09.2011 19:56, Gr=C3=A9goire Sutre wrote:
+> +  grub_uint64_t buf[(GRUB_DISK_SECTOR_SIZE + 7) / 8];
+No need for + 7 since you know that GRUB_DISK_SECTOR_SIZE is divisible
+by 8. Other than this patch looks good. Go ahead (I assume that you
+checked that it works well with NetBSD)
+
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
-2011-06-24  Vladimir Serbinenko  <phcoder@gmail.com>
-2011-06-24  Manoel Rebelo Abranches <mrabran@gmail.com>
 
-         Network infrastructure.
-         The ARP protocol was made by Paulo Pinatti <ppinatti@br.ibm.com>
+--------------enig4103140DDA80C749BF694CC3
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.11 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-  Are there any examples of how to use the new network stuff?
+iF4EAREKAAYFAk6DiiMACgkQNak7dOguQgmB1wEAoFI3yiFVDEwLgN3MaDetECR8
+2WNpr65k3U4jjC5mT2MA/jajiNc6RFTFHCILqaTBo0NLeW3QkEEBVtpdJhQss//x
+=lisx
+-----END PGP SIGNATURE-----
 
-  Thanks,
-  --S
+--------------enig4103140DDA80C749BF694CC3--
 
