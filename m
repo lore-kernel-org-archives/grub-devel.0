@@ -1,51 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1R9CKG-0007DT-JH
-	for mharc-grub-devel@gnu.org; Thu, 29 Sep 2011 04:50:40 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:49327)
+	id 1R9CRi-00013X-De
+	for mharc-grub-devel@gnu.org; Thu, 29 Sep 2011 04:58:22 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:33416)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1R9CKA-0007A3-7a
-	for grub-devel@gnu.org; Thu, 29 Sep 2011 04:50:38 -0400
+	(envelope-from <phcoder@gmail.com>) id 1R9CRd-0000zm-0Z
+	for grub-devel@gnu.org; Thu, 29 Sep 2011 04:58:20 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1R9CK4-0003tn-EL
-	for grub-devel@gnu.org; Thu, 29 Sep 2011 04:50:33 -0400
-Received: from mail-ww0-f49.google.com ([74.125.82.49]:62378)
+	(envelope-from <phcoder@gmail.com>) id 1R9CRY-0006OV-GL
+	for grub-devel@gnu.org; Thu, 29 Sep 2011 04:58:16 -0400
+Received: from mail-wy0-f169.google.com ([74.125.82.169]:65015)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1R9CK3-0003sD-Jm
-	for grub-devel@gnu.org; Thu, 29 Sep 2011 04:50:27 -0400
-Received: by wwp14 with SMTP id 14so476483wwp.30
-	for <grub-devel@gnu.org>; Thu, 29 Sep 2011 01:50:26 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1R9CRY-0006O1-85
+	for grub-devel@gnu.org; Thu, 29 Sep 2011 04:58:12 -0400
+Received: by wyf22 with SMTP id 22so51638wyf.0
+	for <grub-devel@gnu.org>; Thu, 29 Sep 2011 01:58:11 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:x-enigmail-version:content-type;
-	bh=etdKNQY05N3PwsulE8//IXW1VWdOEdsApbUeFnMky1w=;
-	b=kHE3TwXPItgDj6DV2htPsGX7Sz1V5/juZ1+wC9KoTrv0w0WzWTHaH2jl5mLEvVVtJW
-	g5oGJQUjt5FJPrioxr8SvI52ov1qioW2/LUMpHoBeJ76pb5WUBmIA0uXc+YSKRWnyn8Y
-	QnWjFnsI3oXOJSDqytXCBjXPl+/vFf3ttsEH4=
-Received: by 10.216.54.20 with SMTP id h20mr19127wec.97.1317285731465;
-	Thu, 29 Sep 2011 01:42:11 -0700 (PDT)
+	bh=6roCloW4sNHkDd6fG7tkN1guYL0Ni7mqmT9MkrSZOQs=;
+	b=BROOeQrWoiuD3hyDyDfrdW+FjkRQ52HwwIc3ggsYHXkTygi1yjlRU16Gf0rO0kHTUa
+	Zz3drLZPXSf1hGqX7cfG5qGjtL9RkeHmXWpxQIhcBvxRWbsv4PAbpI84natr92q2MFKN
+	QYsK+t7/+XnuXHR3rAzGmK9JnD56YC7gElO34=
+Received: by 10.227.5.138 with SMTP id 10mr10263517wbv.35.1317286691257;
+	Thu, 29 Sep 2011 01:58:11 -0700 (PDT)
 Received: from debian.x201.phnet (public-docking-hg-6-254.ethz.ch.
 	[129.132.216.254])
-	by mx.google.com with ESMTPS id p2sm1378872wbo.17.2011.09.29.01.42.09
+	by mx.google.com with ESMTPS id f26sm1461736wbp.7.2011.09.29.01.58.09
 	(version=TLSv1/SSLv3 cipher=OTHER);
-	Thu, 29 Sep 2011 01:42:10 -0700 (PDT)
-Message-ID: <4E842F60.1020007@gmail.com>
-Date: Thu, 29 Sep 2011 10:42:08 +0200
+	Thu, 29 Sep 2011 01:58:09 -0700 (PDT)
+Message-ID: <4E843320.3010109@gmail.com>
+Date: Thu, 29 Sep 2011 10:58:08 +0200
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
 	rv:1.9.2.21) Gecko/20110831 Iceowl/1.0b2 Icedove/3.1.13
 MIME-Version: 1.0
 To: grub-devel@gnu.org
-Subject: Re: [PATCH 2/2] Disable unsupported grub_util_get_fd_sectors in geli
-	on MINGW32
-References: <4E7A574D.5000606@dell.com>
-In-Reply-To: <4E7A574D.5000606@dell.com>
+Subject: Re: Using grub on fuloong 6004
+References: <87sjpxuu9j.fsf@snail.Pool>
+	<4E2AB7C1.5070305@gmail.com>	<87oc0luope.fsf@snail.Pool>
+	<4E2AF535.6090500@gmail.com>	<87fwlwx827.fsf@snail.Pool>
+	<4E2C03CB.1000900@gmail.com>	<8762mryh2f.fsf@snail.Pool>
+	<4E2CBC25.7050409@gmail.com> <871uxe9got.fsf@snail.Pool>
+In-Reply-To: <871uxe9got.fsf@snail.Pool>
 X-Enigmail-Version: 1.1.2
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="------------enig06F8A32DD0512A9EDBB71F03"
+	boundary="------------enig2EC6A29E6EB8E2E3A547AACA"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 74.125.82.49
+X-Received-From: 74.125.82.169
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -58,51 +61,102 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 29 Sep 2011 08:50:38 -0000
+X-List-Received-Date: Thu, 29 Sep 2011 08:58:20 -0000
 
 This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig06F8A32DD0512A9EDBB71F03
+--------------enig2EC6A29E6EB8E2E3A547AACA
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-Rejected. Better a compilation error than an eratic behaviour on runtime.=
+On 25.07.2011 23:46, David Kuehling wrote:
+>>>>>> "Vladimir" =3D=3D Vladimir '=CF=86-coder/phcoder' Serbinenko <phco=
+der@gmail.com> writes:
+> [..]
+>>> - keyoard still not working.  Tried plugging in after grub startup,
+>>> but doesn't help (for grub-diy.elf i had to shortly plug in the
+>>> keyboard to select it in pmon, so mayb that doesn't count).  Also
+>>> mouse was disconnected.
+>>>
+>> I've been unable to recreate. Keyboard worked fine both when GRUB
+>> loaded as ELF and when GRUB is firmware. I've uploaded them to
+>> http://download-mirror.savannah.gnu.org/releases/grub/phcoder/grub.elf=
 
-On 21.09.2011 23:29, Mario Limonciello wrote:
-> =3D=3D=3D modified file 'ChangeLog'
-> --- ChangeLog   2011-09-21 21:00:59 +0000
-> +++ ChangeLog   2011-09-21 21:18:21 +0000
-> @@ -6,6 +6,8 @@
->         Windows CreateFile calls.
->         * Undefine GRUB_UTIL in grub-core/lib/crypto.c for MINGW32 as
->         termios is not supported.
-> +       * Disable unsupported grub_util_get_fd_sectors in geli on
-> +       MINGW32.
+>> and
+>> http://download-mirror.savannah.gnu.org/releases/grub/phcoder/grub-ful=
+oong.img.
+>> do you see any messages if you set debug=3Dusb,ohci ?
+> If I use your grub.elf, it just prints something like 'Press Esc to ski=
+p
+> loading grub.cfg from hard-disk', then waits a few seconds, then the
+> screen gets black and the hdd led light flickers and it's trying to boo=
+t
+> something without success.
+That's because you have a separate /boot and the version I uploaded
+looks only for /boot/grub/grub.cfg, not /grub/grub.cfg and in case of
+failure it retries. So other than keyboard not working it works as expect=
+ed.
+>   Pressing Esc on the keyboard doesn not have
+> any observable effect.
 >
->  2011-09-17  Gr=C3=A9goire Sutre <gregoire.sutre@gmail.com>
+> I tried with 4 different keyboards with no success. =20
 >
+That's weird given that code works with several keyboards here and also
+on yeeloong.
+> With my own grub.elf, adding debug=3Dusb,ohci to my /boot/grub/grub.cfg=
+
+> does not produce any output, but maybe it's just hidden by the menu
+> showing up?  Anything that I can do to be sure to see messages?
+> Redirect them to the serial port?
+As a possibility. Or add an interruptible sleep at the end
+> Just to be sure, I now updated my grub.cfg to contain
 >
-> =3D=3D=3D modified file 'grub-core/disk/geli.c'
-> --- grub-core/disk/geli.c       2011-04-25 12:52:07 +0000
-> +++ grub-core/disk/geli.c       2011-09-21 21:18:21 +0000
-> @@ -189,8 +189,10 @@
->    if (fd < 0)
->      return NULL;
+>   insmod ohci
+>   insmod usb
+>   insmod usb_keyboard
+>   [..]
+>   terminal_input usb_keyboard
 >
-> +#if !defined(__MINGW32__)
->    s =3D grub_util_get_fd_sectors (fd, &log_secsize);
->    grub_util_fd_seek (fd, dev, (s << log_secsize) - 512);
-> +#endif
+> Which was generated from usr/local/etc/default/grub via the lines
 >
->    uuid =3D xmalloc (GRUB_MD_SHA256->mdlen * 2 + 1);
->    if (grub_util_fd_read (fd, (void *) &hdr, 512) < 0)
+>   GRUB_TERMINAL_INPUT=3Dusb_keyboard
+>   GRUB_PRELOAD_MODULES=3D"ohci usb usb_keyboard"
 >
+> The debug=3D lines I added before insmod ohci (but of course it's gone
+> after update-grub).
+>
+> In case it is of any help, I attach 'lspci -vv' and 'lsusb -vv' output.=
+
+>
+Seems to be same as mine other than keyboard model, of course. In short,
+I'm puzzled.
+>>> - menu looks a little grabled (lots of '@' instead of border), but
+>>> won't complain about that
+>>>
+>> It just means that no unifont was supplied
+> Yeah, with my dm-crypt partitions, grub has no chance to access its
+> fonts.  Moved them to /boot and added=20
+>
+>   GRUB_FONT=3D/boot/grub/fonts/euro.pf2
+>
+> to my default/grub, now that part is fixed (I wonder why you don't copy=
+
+> fonts to /boot when you detect partitions unaccessible to grub in
+> 00_header.  debian's grub.d/05_debian_theme applies such a handling to
+> the splash images, copying them if neccessary).
+Because we recommended a too small /boot/grub partition on PowerMacs in
+the past.
+> BTW the device.map file is still misgenerated by grub-mkdevmap on
+> loongson.  It writes 'hd0' where it should use 'ata0'.
+doesn't matter as long as UUIDs are correct.
+> cheers,
+>
+> David
 >
 >
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > https://lists.gnu.org/mailman/listinfo/grub-devel
->
 
 
 --=20
@@ -111,7 +165,7 @@ Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
 
---------------enig06F8A32DD0512A9EDBB71F03
+--------------enig2EC6A29E6EB8E2E3A547AACA
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -120,10 +174,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.11 (GNU/Linux)
 Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-iF4EAREKAAYFAk6EL2AACgkQNak7dOguQgnPEwD9HUQjpvy5VwNfpniJN9ZUvD7K
-vxqhH7IUn+/2pfvt3uMA+gJNNwVo4b9zIdBBBmcGllMzzd2aP+mN7etMaKMLNSPZ
-=mED+
+iF4EAREKAAYFAk6EMyAACgkQNak7dOguQgkevQEAuH8m5SlqvyPXeOQEfg3Xljkc
+1FssmsnfkUApexvIYEUA+gK1Zn+IA8iEwIrX/NqRFj2rkhlp9uQsXImoir6vhRda
+=dzw8
 -----END PGP SIGNATURE-----
 
---------------enig06F8A32DD0512A9EDBB71F03--
+--------------enig2EC6A29E6EB8E2E3A547AACA--
 
