@@ -1,55 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1RA7g3-0000bf-GS
-	for mharc-grub-devel@gnu.org; Sat, 01 Oct 2011 18:04:59 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:41661)
+	id 1RBBSY-0008KL-VU
+	for mharc-grub-devel@gnu.org; Tue, 04 Oct 2011 16:19:26 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:34240)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <starous@volny.cz>) id 1RA7g0-0000YW-Vc
-	for grub-devel@gnu.org; Sat, 01 Oct 2011 18:04:57 -0400
+	(envelope-from <szymon@janc.net.pl>) id 1RBBSV-0008IZ-Kz
+	for grub-devel@gnu.org; Tue, 04 Oct 2011 16:19:24 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <starous@volny.cz>) id 1RA7fz-0006uD-V3
-	for grub-devel@gnu.org; Sat, 01 Oct 2011 18:04:56 -0400
-Received: from smtp-out3.iol.cz ([194.228.2.91]:51485)
+	(envelope-from <szymon@janc.net.pl>) id 1RBBSU-0000e8-FK
+	for grub-devel@gnu.org; Tue, 04 Oct 2011 16:19:23 -0400
+Received: from cox.rootnode.net ([89.248.165.14]:46854)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <starous@volny.cz>) id 1RA7fz-0006s8-Lw
-	for grub-devel@gnu.org; Sat, 01 Oct 2011 18:04:55 -0400
-Received: from antivir5.iol.cz (unknown [192.168.30.212])
-	by smtp-out3.iol.cz (Postfix) with ESMTP id 8F276BC80DE
-	for <grub-devel@gnu.org>; Sat,  1 Oct 2011 22:04:53 +0000 (UTC)
-Received: from localhost (antivir5.iol.cz [127.0.0.1])
-	by antivir5.iol.cz (Postfix) with ESMTP id 7CB821E80AC
-	for <grub-devel@gnu.org>; Sun,  2 Oct 2011 00:04:53 +0200 (CEST)
-X-Virus-Scanned: amavisd-new at iol.cz
-Received: from antivir5.iol.cz ([127.0.0.1])
-	by localhost (antivir5.iol.cz [127.0.0.1]) (amavisd-new, port 10224)
-	with LMTP id ek5-Ut29LR7d for <grub-devel@gnu.org>;
-	Sun,  2 Oct 2011 00:04:53 +0200 (CEST)
-Received: from port8.iol.cz (unknown [192.168.30.98])
-	by antivir5.iol.cz (Postfix) with ESMTP id 519DD1E80A5
-	for <grub-devel@gnu.org>; Sun,  2 Oct 2011 00:04:53 +0200 (CEST)
-X-SBRS: None
-X-SBRS-none: None
-X-RECVLIST: MTA-OUT-IOL
-X-IronPort-Anti-Spam-Filtered: true
-X-IronPort-Anti-Spam-Result: AtAfACSOh05VRnXk/2dsb2JhbABBhGV5hFSfCIFOAQQBAQQBCAEBGQ8BBR8BLAIDBQIBAxoCBSECAhQBBBQGJAYbAgECAwGHYggCBKcCkEiBLYRkMmEEpSI
-Received: from 228.117.broadband3.iol.cz (HELO pracovna) ([85.70.117.228])
-	by port8.iol.cz with ESMTP; 02 Oct 2011 00:04:53 +0200
-Message-ID: <C34071B254E74BA195F9DC4A395AD1FE@pracovna>
-From: =?UTF-8?Q?Ale=C5=A1_Nesrsta?= <starous@volny.cz>
-To: "The development of GNU GRUB" <grub-devel@gnu.org>
-References: <1309029199.2532.35.camel@pracovna>	<201106252151.12483.szymon@janc.net.pl>	<1309120668.3268.153.camel@pracovna><4E28A149.4010008@gmail.com>	<1314463338.2555.56.camel@pracovna><4E85E22C.2010804@gmail.com>
-	<1317456941.3063.76.camel@pracovna> <4E875653.40902@gmail.com>
-Subject: Re: [PATCH] EHCI driver - USB 2.0 support - alignment...
-Date: Sun, 2 Oct 2011 00:03:58 +0200
+	(envelope-from <szymon@janc.net.pl>) id 1RBBSU-0000dh-8d
+	for grub-devel@gnu.org; Tue, 04 Oct 2011 16:19:22 -0400
+Received: from DSPAM-Daemon (localhost [127.0.0.1])
+	by cox.rootnode.net (Postfix) with SMTP id 14A82801FC4F
+	for <grub-devel@gnu.org>; Tue,  4 Oct 2011 22:11:42 +0200 (CEST)
+Received: from athlon.localnet (93-181-164-64.internetia.net.pl
+	[93.181.164.64])
+	(using TLSv1 with cipher ECDHE-RSA-AES256-SHA (256/256 bits))
+	(No client certificate requested)
+	by cox.rootnode.net (Postfix) with ESMTPSA id DD13580144E7;
+	Tue,  4 Oct 2011 22:11:41 +0200 (CEST)
+From: Szymon Janc <szymon@janc.net.pl>
+To: grub-devel@gnu.org
+Subject: Re: [RFC] LZO support
+Date: Tue, 4 Oct 2011 22:11:40 +0200
+User-Agent: KMail/1.13.7 (Linux/3.0.0-1-686-pae; KDE/4.6.5; i686; ; )
+References: <201109142120.06740.szymon@janc.net.pl>
+	<4E83940C.8060601@gmail.com>
+In-Reply-To: <4E83940C.8060601@gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; format=flowed; charset="UTF-8"; reply-type=original
-X-Priority: 3
-X-MSMail-Priority: Normal
-X-Mailer: Microsoft Outlook Express 6.00.2900.5931
-X-MimeOLE: Produced By Microsoft MimeOLE V6.00.2900.6109
+Content-Type: Text/Plain;
+  charset="utf-8"
+Message-Id: <201110042211.40185.szymon@janc.net.pl>
+X-Greylist: Sender succeeded SMTP AUTH, not delayed by milter-greylist-4.3.8
+	(cox.rootnode.net [0.0.0.0]);
+	Tue, 04 Oct 2011 22:11:41 +0200 (CEST)
+X-DSPAM-Result: Whitelisted
+X-DSPAM-Processed: Tue Oct  4 22:11:42 2011
+X-DSPAM-Confidence: 0.9937
+X-DSPAM-Probability: 0.0000
+X-DSPAM-Signature: 4e8b687e255565315134984
 Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6, seldom 2.4 (older,
-	4)
-X-Received-From: 194.228.2.91
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-Received-From: 89.248.165.14
+Cc: Vladimir =?utf-8?q?=27=CF=86-coder/phcoder=27?= Serbinenko
+	<phcoder@gmail.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,99 +58,80 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 01 Oct 2011 22:04:58 -0000
+X-List-Received-Date: Tue, 04 Oct 2011 20:19:24 -0000
 
-Hi Vladimir,
-see below...
+On Wednesday 28 September 2011 23:39:24 Vladimir '=CF=86-coder/phcoder' S=
+erbinenko=20
+wrote:
+> On 14.09.2011 21:20, Szymon Janc wrote:
+> > Hello,
+> >=20
+> > I've implemented support for LZO in grub, this includes:
+> > - import of minilzo library (from [1])
+> > - support for LZO (de)compression in btrfs (compress=3Dlzo mount opti=
+on)
+> > - lzopio - for reading lzop compressed files
+>=20
+> +  common =3D lib/minilzo/minilzo.c;
+> @@ -1650,6 +1653,14 @@
+> +  common =3D lib/minilzo/minilzo.c;
+> Please don't include same file twice in different modules it creates a
+> symbol conflict. It's ok to have btrfs depend on lzopio if necessary, a=
+t
+> least for now.
 
->> Currently I have only note to discussed "packed" attribute "problem":
->> ...
->> 2. AFAIK (but maybe it is not true, maybe it was never true...?)
->> compilers are using default alignment of variables usually according t=
-o
->> native length of CPU "word". So, as we have 64-bit machines now, it
->> could be only question of time when compilers will use 64 bits alignme=
-nt
->> as default.
->Reading and writing into a byte aligned on word doesn't bring any
->advantage and wastes memory and decreases portability so no compiler
->will ever do it.
->The whole reason to align is because of performance advantages and
->instruction availability.
+Done.
 
-Aah, it looks like we are both speaking about different things !
-I am talking about alignment of structure MEMBERS.
-You are probably talking about alignment of WHOLE STRUCTURE.
+> +#include "minilzo.h"
+> I'd prefer <minilzo.h> and an explicit -I on cppflags if necessary.
 
-First to alignment of whole structure:
-Structure(s), we are talking about, are special structures related to HW=20
-which must be in any case aligned to 32 BYTES.
-This is solved by grub_memalign allocation in driver code. I.e., structur=
-e=20
-will never 1 BYTE or 1 WORD aligned, so there should not be any performan=
-ce=20
-problem.
+Done.
 
-Now to alignment of members in structure:
-In these special HW related structures are DWORD variables which must be=20
-placed in memory immediately one after another without any space between=20
-them.
-I.e., offsets of structure members in structure should look like that:
-0x00000000    variable1
-0x00000004    variable2
-0x00000008    variable3
-0x0000000c    variable4
-I am afraid new compilers in future can use default alignment 64 bits, so=
-=20
-offsets of structure members in structure can, without any attribute, loo=
-k=20
-like that:
-0x00000000    variable1
-0x00000008    variable2
-0x00000010    variable3
-0x00000018    variable4
-To prevent this wrong situation, I am using "packed" attribute for=20
-structure - it will prevent any change of structure members alignment in=20
-future. Independent of default compiler alignment, the variables will be=20
-placed in memory immediately one after another. As all variables are of=20
-DWORD type and whole structure (begin of structure) is always aligned to =
-32=20
-bytes (i.e. to multiple of DWORD), there also should not be any problem w=
-ith=20
-performance.
+> -      grub_disk_addr_t *outaddr, grub_size_t *outsize,
+> +      grub_disk_addr_t * outaddr, grub_size_t * outsize,
+> this is a stylistic regression. (several such occurences)
+> -      if (desc->data[desc->depth - 1].iter
+> -         < desc->data[desc->depth - 1].maxiter)
+> +      if (desc->data[desc->depth - 1].iter <
+> +         desc->data[desc->depth - 1].maxiter)
+> Likewise.
 
-Even if it looks maybe little bit confusing and surprising, using of=20
-"packed" attribute for whole structure does mean it is applied for any=20
-member of structure (and not for whole structure) alignment - according e=
-.g.=20
-this
-( http://gcc.gnu.org/onlinedocs/gcc/Type-Attributes.html ):
-"...
-packed
-This attribute, attached to struct or union type definition, specifies th=
-at=20
-each member (other than zero-width bitfields) of the structure or union i=
-s=20
-placed to minimize the memory required. When attached to an enum definiti=
-on,=20
-it indicates that the smallest integral type should be used.
-Specifying this attribute for struct and union types is equivalent to=20
-specifying the packed attribute on each of the structure or union members=
-.=20
-Specifying the -fshort-enums flag on the line is equivalent to specifying=
-=20
-the packed attribute on all enum definitions.
+Oops. Fixed.
 
-..."
+> +      grub_uint8_t context[lzopio->ccheck_fun->contextsize];
+> This isn't necessarily well-aligned. Use grub_uint64_t
+> context[(lzopio->ccheck_fun->contextsize + 7) / 8];
+> (several occurences)
 
-Best regards
-Ales
+Done.
 
-> --=20
-> Regards
-> Vladimir '=CF=86-coder/phcoder' Serbinenko
+> +  file->size =3D GRUB_FILE_SIZE_UNKNOWN;
+> Several components have trouble with such files. Is there any way to
+> retrieve the size of lzio compressed file?
 
-Best regards
-Ales=20
+It is possible and it is already implemented, please see=20
+calculate_uncompressed_size().  Actually, uncompressed size is always=20
+calculated. There is TODO to not do it on not-easily-seekable files as do=
+ne in=20
+other ios. And GRUB_FILE_SIZE_UNKNOWN is set for 'future proof' only.
+
+>=20
+> > - lzopio works ok with grub-fstest (crc, testload), also able to load
+> > modules
+> >=20
+> >   compressed with lzop, but compressing all modules and doing
+> >   grub-install --modules=3Dlzopio fails to boot, still need to invest=
+igate
+> >   that
+>=20
+> That because dependencies on hashes are soft so it's not correctly
+> tracked by grub-install and so you end up in an infinite recursion.
+
+
+Branch on savannah updated.
+
+--=20
+Szymon K. Janc
+szymon@janc.net.pl // GG: 1383435
 
 
