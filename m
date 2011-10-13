@@ -1,49 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1RDzBT-0004XS-Fq
-	for mharc-grub-devel@gnu.org; Wed, 12 Oct 2011 09:49:23 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:43612)
+	id 1RESvv-0002Og-S7
+	for mharc-grub-devel@gnu.org; Thu, 13 Oct 2011 17:35:19 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:37647)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1RDzBM-0004T8-PG
-	for grub-devel@gnu.org; Wed, 12 Oct 2011 09:49:21 -0400
+	(envelope-from <gcbgd-grub-devel@m.gmane.org>) id 1RESvt-0002Lx-80
+	for grub-devel@gnu.org; Thu, 13 Oct 2011 17:35:18 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1RDzBL-0004lX-HM
-	for grub-devel@gnu.org; Wed, 12 Oct 2011 09:49:16 -0400
-Received: from mail-wy0-f169.google.com ([74.125.82.169]:48244)
+	(envelope-from <gcbgd-grub-devel@m.gmane.org>) id 1RESvs-0002gH-82
+	for grub-devel@gnu.org; Thu, 13 Oct 2011 17:35:17 -0400
+Received: from lo.gmane.org ([80.91.229.12]:50599)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1RDzBL-0004l6-Co
-	for grub-devel@gnu.org; Wed, 12 Oct 2011 09:49:15 -0400
-Received: by wyi40 with SMTP id 40so840070wyi.0
-	for <grub-devel@gnu.org>; Wed, 12 Oct 2011 06:49:14 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	bh=SWq8NZZoFClMxV6Hjhq2slofUMm1d1l6U7I2oEYLfZI=;
-	b=fLvv5eNGtqgloFeG5y8/+nTSGekj+wexyhC7ithGHdoqo+DHPk4Jh6vL6VW9Z2L7JJ
-	SYrwPj0cy9yfx7PAJ5kEPYqjq6oY6UnA80ixaJkcJ5okSp2qqYyKtZGRCFgDz32kIaOS
-	BLd/TSwYjgvKaH8Hr7sEzXEMLorFyR3uLyNX8=
-Received: by 10.227.142.140 with SMTP id q12mr9655796wbu.18.1318427353846;
-	Wed, 12 Oct 2011 06:49:13 -0700 (PDT)
-Received: from debian.x201.phnet (gprs31.swisscom-mobile.ch. [193.247.250.31])
-	by mx.google.com with ESMTPS id a12sm124539wbo.9.2011.10.12.06.49.10
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Wed, 12 Oct 2011 06:49:11 -0700 (PDT)
-Message-ID: <4E959ACE.8010100@gmail.com>
-Date: Wed, 12 Oct 2011 15:49:02 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.2.23) Gecko/20111005 Iceowl/1.0b2 Icedove/3.1.15
-MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: Read Sectors
-References: <7E907DA1EF69544ABFBAD2B96C02A5117B1DEE@radamantis.ve.sbp.com>
-In-Reply-To: <7E907DA1EF69544ABFBAD2B96C02A5117B1DEE@radamantis.ve.sbp.com>
-X-Enigmail-Version: 1.1.2
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig4EA178061590BDE387300CF0"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 74.125.82.169
+	(envelope-from <gcbgd-grub-devel@m.gmane.org>) id 1RESvr-0002gA-U6
+	for grub-devel@gnu.org; Thu, 13 Oct 2011 17:35:16 -0400
+Received: from list by lo.gmane.org with local (Exim 4.69)
+	(envelope-from <gcbgd-grub-devel@m.gmane.org>) id 1RESvp-0002aC-Ip
+	for grub-devel@gnu.org; Thu, 13 Oct 2011 23:35:13 +0200
+Received: from cpc7-slam5-2-0-cust920.2-4.cable.virginmedia.com
+	([86.15.35.153]) by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
+	id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Thu, 13 Oct 2011 23:35:13 +0200
+Received: from jamie by cpc7-slam5-2-0-cust920.2-4.cable.virginmedia.com with
+	local (Gmexim 0.1 (Debian)) id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Thu, 13 Oct 2011 23:35:13 +0200
+X-Injected-Via-Gmane: http://gmane.org/
+To: grub-devel@gnu.org
+From: Jamie Kitson <jamie@kitten-x.com>
+Subject: Re: Add prefix option to grub-mkconfig
+Date: Thu, 13 Oct 2011 21:29:00 +0000 (UTC)
+Message-ID: <loom.20111013T232741-512@post.gmane.org>
+References: <CAH0pPxS_TrN0PFjJtAOHitkhFGD6PtPZVu0zz77PqYdJHCjbxw@mail.gmail.com>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+X-Complaints-To: usenet@dough.gmane.org
+X-Gmane-NNTP-Posting-Host: sea.gmane.org
+User-Agent: Loom/3.14 (http://gmane.org/)
+X-Loom-IP: 86.15.35.153 (Mozilla/5.0 (X11; Linux x86_64;
+	rv:7.0.1) Gecko/20100101 Firefox/7.0.1)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-Received-From: 80.91.229.12
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -56,70 +51,10 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 12 Oct 2011 13:49:21 -0000
+X-List-Received-Date: Thu, 13 Oct 2011 21:35:18 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig4EA178061590BDE387300CF0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+I was about to report this as an issue too.
 
-On 12.10.2011 05:03, Julio Alberto Cruz Barroso wrote:
->
-> Dear all,
->
-> =20
->
-> I have a module to read some byte sectors from a OS partition to get a
-> HASH and validate the OS.
->
-> =20
->
-> I try to use grub_file_open and grub_disk_open function without success=
-=2E
->
-And I'm telepath to know what exactly the code you're trying. And if you
-code for anything have a look around for the use of the function in
-question e.g. in ntldr.c
->
-> =20
->
-> My system have two (2) compact flash (hard disk). The system must boot
-> with one CF or two CF (with priority setup).
->
-> =20
->
-> Thanks all,
->
-> =20
->
-> Julio
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+Jamie
 
-
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
-
-
-
---------------enig4EA178061590BDE387300CF0
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.11 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iF4EAREKAAYFAk6VmtUACgkQNak7dOguQgnMPAEAmGeYYZX6IUpQtgWO7dc08AbI
-H2VnsHR6KonqQuFv7bQA/07ivhefLY0VcFdGIqfSogqjXwmKFzA8+mCC4C0mLJOA
-=8UOc
------END PGP SIGNATURE-----
-
---------------enig4EA178061590BDE387300CF0--
 
