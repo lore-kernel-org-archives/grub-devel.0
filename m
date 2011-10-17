@@ -1,50 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1RFZZZ-00008M-6Y
-	for mharc-grub-devel@gnu.org; Sun, 16 Oct 2011 18:52:49 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:57935)
+	id 1RFdOu-0005WS-9N
+	for mharc-grub-devel@gnu.org; Sun, 16 Oct 2011 22:58:04 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:42832)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1RFZZX-00008A-5w
-	for grub-devel@gnu.org; Sun, 16 Oct 2011 18:52:48 -0400
+	(envelope-from <seth.goldberg@oracle.com>) id 1RFdOo-0005TV-Jh
+	for grub-devel@gnu.org; Sun, 16 Oct 2011 22:58:02 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1RFZZW-0007Gx-2m
-	for grub-devel@gnu.org; Sun, 16 Oct 2011 18:52:47 -0400
-Received: from mail-bw0-f41.google.com ([209.85.214.41]:37088)
+	(envelope-from <seth.goldberg@oracle.com>) id 1RFdOd-0003VH-1L
+	for grub-devel@gnu.org; Sun, 16 Oct 2011 22:57:56 -0400
+Received: from acsinet15.oracle.com ([141.146.126.227]:62138)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1RFZZV-0007FD-QI
-	for grub-devel@gnu.org; Sun, 16 Oct 2011 18:52:46 -0400
-Received: by bkbzu5 with SMTP id zu5so5659985bkb.0
-	for <grub-devel@gnu.org>; Sun, 16 Oct 2011 15:52:44 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	bh=+lixI6U8fHs69TnhIHhb0/wpNz6eBrVXMncHkffqvPc=;
-	b=JIeS5N0Ds4s2uZBeRYNbf13lour6MRalm7Q/PIHZJCUYhNtZY/7E15W/zHfNU1S1mr
-	n8SWrPayBAu4WOBJ8Eq9VXrh78YprLzTf6ppMvScuSJcmk80I7YxD5zCLufBJDsetGsA
-	XHB/hby3HqOZPuPDpIgOHZWKCP2sUhUNqOEeQ=
-Received: by 10.223.16.76 with SMTP id n12mr20800511faa.25.1318805564157;
-	Sun, 16 Oct 2011 15:52:44 -0700 (PDT)
-Received: from debian.x201.phnet (gprs37.swisscom-mobile.ch. [193.247.250.37])
-	by mx.google.com with ESMTPS id
-	r16sm19911581fam.8.2011.10.16.15.52.42
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Sun, 16 Oct 2011 15:52:42 -0700 (PDT)
-Message-ID: <4E9B6038.3060807@gmail.com>
-Date: Mon, 17 Oct 2011 00:52:40 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.2.23) Gecko/20111005 Iceowl/1.0b2 Icedove/3.1.15
+	(envelope-from <seth.goldberg@oracle.com>) id 1RFdOc-0003Ru-Kp
+	for grub-devel@gnu.org; Sun, 16 Oct 2011 22:57:46 -0400
+Received: from acsinet21.oracle.com (acsinet21.oracle.com [141.146.126.237])
+	by acsinet15.oracle.com (Switch-3.4.4/Switch-3.4.4) with ESMTP id
+	p9H2vfRw012576
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
+	for <grub-devel@gnu.org>; Mon, 17 Oct 2011 02:57:43 GMT
+Received: from acsmt358.oracle.com (acsmt358.oracle.com [141.146.40.158])
+	by acsinet21.oracle.com (8.14.4+Sun/8.14.4) with ESMTP id
+	p9H2veFf022813
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NO)
+	for <grub-devel@gnu.org>; Mon, 17 Oct 2011 02:57:41 GMT
+Received: from abhmt110.oracle.com (abhmt110.oracle.com [141.146.116.62])
+	by acsmt358.oracle.com (8.12.11.20060308/8.12.11) with ESMTP id
+	p9H2vZl8031963
+	for <grub-devel@gnu.org>; Sun, 16 Oct 2011 21:57:35 -0500
+Received: from bergsoft (/10.132.136.136)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Sun, 16 Oct 2011 19:57:35 -0700
+Date: Sun, 16 Oct 2011 19:57:04 -0700 (PDT)
+From: Seth Goldberg <seth.goldberg@oracle.com>
+X-X-Sender: sethg@bergsoft
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: getroot for ZFS without libzfs?
+In-Reply-To: <CAOfDtXPoFk7UOBvFBi4iEP1rs3aAQdNRke3Yxkk4EjDCcQB-5Q@mail.gmail.com>
+Message-ID: <alpine.GSO.2.00.1110161955030.306301@oretfbsg>
+References: <624ACA48-86E4-4ECB-A975-A47B1FB7F7E6@gmail.com>
+	<CAOfDtXOFuXCsPQ3A4MrYz1+XjgQOECZqs009ackzi4V2r5=SYw@mail.gmail.com>
+	<C36D84C7-AF74-4D0F-8EA5-98D761F2C0A1@oracle.com>
+	<CAOfDtXPoFk7UOBvFBi4iEP1rs3aAQdNRke3Yxkk4EjDCcQB-5Q@mail.gmail.com>
+User-Agent: Alpine 2.00 (GSO 1167 2008-08-23)
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Subject: Re: Resizing moving & deleting partitions
-References: <20111016224002.GB3402@pavo.local>
-In-Reply-To: <20111016224002.GB3402@pavo.local>
-X-Enigmail-Version: 1.1.2
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig6FD12D87DCA2FB4982D098D3"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 209.85.214.41
+Content-Type: MULTIPART/MIXED;
+	BOUNDARY="-559023410-1155464158-1318820225=:306301"
+X-Source-IP: acsinet21.oracle.com [141.146.126.237]
+X-Auth-Type: Internal IP
+X-CT-RefId: str=0001.0A090204.4E9B99A7.00E0:SCFMA922111,ss=1,re=-4.000,fgs=0
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 1)
+X-Received-From: 141.146.126.227
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -57,62 +61,61 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 16 Oct 2011 22:52:48 -0000
+X-List-Received-Date: Mon, 17 Oct 2011 02:58:02 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig6FD12D87DCA2FB4982D098D3
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
 
-On 17.10.2011 00:40, Chris Jones wrote:
-> Lately, I had to increase the size of the partition where grub-pc is
-> managed. Upon rebooting, the grub menu had become inaccessible, all
-> I could see was an "Error: file not found". As far as I can remember,
-> there was also a shell-like prompt with "rescue" or "grub rescue"
-> followed by the greater than ">" sign but I wasn't able to make much of=
+---559023410-1155464158-1318820225=:306301
+Content-Type: TEXT/PLAIN; charset=utf-8; format=flowed
+Content-Transfer-Encoding: QUOTED-PRINTABLE
 
-> that.
+
+
+Quoting Robert Millan, who wrote the following on Sun, 16 Oct 2011:
+
+> 2011/10/15 Seth Goldberg <seth.goldberg@oracle.com>:
+>> Hi again,
+>>
+>> =C2=A0Also: can we please retain the libzfs usage for those platforms th=
+at actually have it and that would rather use it?
 >
-Unless the UUID was changed (in which case the partitioning tool is to
-blame), number of /boot was changed, embed area was affected or it was a
-blocklist install to begin with (in which case you've been warned) it
-shouldn't happen. If you can provide a way to recreate it on loopback
-(in preference a script), please file a bug report.
-Using UUIDs to locate /boot is currently done only on cross-disk
-installs as it eats valuable embedding space.
-> Backing up everything and reinstalling on top of LVM would probably mak=
-e
-> it easier to move stuff around, but since grub.cfg config files appear
-> to point to bootable partitions via their ordinal numbers - i.e. msdos3=
-,
-> msdos7, etc. - I doubt this would make much difference (?).
-Read better. grub.cfg uses UUIDs, partition ids are only a fallback.
-> Will UEFI help solve the catch22 situation where you need to boot
-> a given system to fix a broken boot loader?
-Nope. UEFI is useless in most senses. Its only advantage is that you
-don't need embedding area to take special care of.
+> What for?  libzfs is only needed for a single operation (determining
+> physical device list).  With my patch that operation is no longer
+> required.
+
+   Ah, ok -- I missed that :).
+
+>
+>> I can certainly understand the desire to eliminate it for platforms that=
+ don't have or don't want to port it, but eliminating it from all platforms=
+ is overkill.
+>
+> It's not a portability problem.  It seems libzfs isn't really meant to
+> be used externally.  ABI changes without notice, there's no soname
+> update and no versioning information.  See:
+> http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=3D645305
+
+   That's true, though in practice there hasn't been much churn.  I like th=
+e=20
+idea of using the code that will be running at boot time anyway to do all=
+=20
+operations required.  And I really like the abstraction -- I think that's=
+=20
+what's been missing as a precursor to mirroring support (or raidzX support)=
+,=20
+so thanks for doing the work!
+
+  --S
 
 
-
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
-
-
-
---------------enig6FD12D87DCA2FB4982D098D3
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.11 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iF4EAREKAAYFAk6bYDgACgkQNak7dOguQgntCgD5AQsM23OQZVJ2onAuqdSkzYqa
-rJK2KZkBPys1VIZNSBsBAISCJQ9tGG3SdBv/xHrCdKtaK6JW9dNF7YUnV2Zbr40U
-=uCa6
------END PGP SIGNATURE-----
-
---------------enig6FD12D87DCA2FB4982D098D3--
+>
+> --=20
+> Robert Millan
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+---559023410-1155464158-1318820225=:306301--
 
