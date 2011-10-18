@@ -1,50 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1RFu6H-0006Qj-IJ
-	for mharc-grub-devel@gnu.org; Mon, 17 Oct 2011 16:47:57 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:54117)
+	id 1RG1bL-00080K-CV
+	for mharc-grub-devel@gnu.org; Tue, 18 Oct 2011 00:48:31 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:49223)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1RFu6F-0006Po-Br
-	for grub-devel@gnu.org; Mon, 17 Oct 2011 16:47:56 -0400
+	(envelope-from <anton@samba.org>) id 1RG1bI-0007xw-VB
+	for grub-devel@gnu.org; Tue, 18 Oct 2011 00:48:29 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1RFu6E-0000Ta-27
-	for grub-devel@gnu.org; Mon, 17 Oct 2011 16:47:55 -0400
-Received: from mail-wy0-f169.google.com ([74.125.82.169]:54877)
+	(envelope-from <anton@samba.org>) id 1RG1bH-000765-U0
+	for grub-devel@gnu.org; Tue, 18 Oct 2011 00:48:28 -0400
+Received: from ozlabs.org ([203.10.76.45]:34485)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1RFu6D-0000TT-Md
-	for grub-devel@gnu.org; Mon, 17 Oct 2011 16:47:53 -0400
-Received: by wyg34 with SMTP id 34so2781690wyg.0
-	for <grub-devel@gnu.org>; Mon, 17 Oct 2011 13:47:52 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	bh=YvlarCGfNs0ISRd7SpGjTZz1VfIX5vTA1zV4VsdxsC4=;
-	b=iBA1Y/+1H/fvsK3j6rxGmytg+iv0qAZP1yp28Svwvo5/UbfYfY0rfhe/o0Okuu+JtX
-	8kbPp0TgBeXEt2OSiE5LhxFJUU9NxPteTLi6+TXotHOzsIpUe7zB8S4pjHukBCR5saVk
-	rOJ+vD+2NTW6NNXO/qXuF8vOErwPQY/9WKxk0=
-Received: by 10.227.13.135 with SMTP id c7mr2430694wba.84.1318884472679;
-	Mon, 17 Oct 2011 13:47:52 -0700 (PDT)
-Received: from debian.x201.phnet (gprs35.swisscom-mobile.ch. [193.247.250.35])
-	by mx.google.com with ESMTPS id
-	fy13sm33216407wbb.18.2011.10.17.13.47.50
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Mon, 17 Oct 2011 13:47:51 -0700 (PDT)
-Message-ID: <4E9C9468.4030403@gmail.com>
-Date: Mon, 17 Oct 2011 22:47:36 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.2.23) Gecko/20111005 Iceowl/1.0b2 Icedove/3.1.15
-MIME-Version: 1.0
-To: grub-devel@gnu.org
-Subject: Re: unknown LVM metadata header errors
-References: <4E9C8A92.8070500@cfl.rr.com>
-In-Reply-To: <4E9C8A92.8070500@cfl.rr.com>
-X-Enigmail-Version: 1.1.2
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enigF9873891D2EB5AAC55FC1D6D"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 74.125.82.169
+	(envelope-from <anton@samba.org>) id 1RG1bH-000759-3P
+	for grub-devel@gnu.org; Tue, 18 Oct 2011 00:48:27 -0400
+Received: from kryten (ppp121-44-79-234.lns20.syd6.internode.on.net
+	[121.44.79.234])
+	(using TLSv1 with cipher DHE-RSA-AES128-SHA (128/128 bits))
+	(Client did not present a certificate)
+	by ozlabs.org (Postfix) with ESMTPSA id D94BFB70C6
+	for <grub-devel@gnu.org>; Tue, 18 Oct 2011 15:48:21 +1100 (EST)
+Date: Tue, 18 Oct 2011 15:48:17 +1100
+From: Anton Blanchard <anton@samba.org>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: [PATCH] Fix module relocation errors on PowerPC
+Message-ID: <20111018154817.752a92f6@kryten>
+X-Mailer: Claws Mail 3.7.8 (GTK+ 2.24.4; i686-pc-linux-gnu)
+Mime-Version: 1.0
+Content-Type: multipart/mixed; boundary="MP_/bXQwTF6bv5lOagBTnzwUd.E"
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 203.10.76.45
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -57,68 +41,73 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 17 Oct 2011 20:47:56 -0000
+X-List-Received-Date: Tue, 18 Oct 2011 04:48:29 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigF9873891D2EB5AAC55FC1D6D
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-On 17.10.2011 22:05, Phillip Susi wrote:
-> When running update-grub, I get several lines of:
->
-> error: unknown LVM metadata header.
->
-While this message is verbose, it doesn't actually prevent GRUB from
-working and you report refers to no other problem
-> This appears to be caused by grub-probe locating the LVM PV label secto=
-r
-> on the underlying physical disk ( hd3,msdos1 ), and incorrectly
-> following the pointer to the mda header.  At this point, it has already=
-
-> scanned the 4 physical disks, found the first partition on them, found
-> the mdadm 1.0 superblock, and correctly located the LVM PV label sector=
-
-> inside (md/0).  The first few sectors of (md/0) ( 4 disk raid-5 array
-> ) are aliased to (hd3,msdos1), but obviously the offsets are wrong
-> since they are relative to the md array, not the disk partition.
->
-> My first thought was that once the mdadm superblock is found on the
-> partition, that should take ownership of it and prevent scanning for
-> LVM, but theoretically it is possible to have mdadm inside LVM instead
-> of the other way around, and that would no longer work if you didn't
-> scan for both.
->
-> Any ideas on what could be done to get rid of this error?
->
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
+--MP_/bXQwTF6bv5lOagBTnzwUd.E
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+Hi,
+
+I tried grub2 on a POWER6 box and got:
 
 
+Welcome to GRUB!
 
---------------enigF9873891D2EB5AAC55FC1D6D
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+error: relocation overflow.
+Entering rescue mode...
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.11 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-iF4EAREKAAYFAk6clHQACgkQNak7dOguQgnQRAD/eP2ubj4cy3eLKOLsMu9rOhzE
-3nB+TMmeBaP2qPX9jawA/17T4pZ76pj7+KEGlmcwK3Ehf353VzFgoZFOoSNp+e3H
-=ZrbR
------END PGP SIGNATURE-----
+Modules (and therefore the heap) need to be close to the executable to
+avoid requiring more complicated relocations. This patch uses the same
+method sparc does and puts the heap directly above the executable.
 
---------------enigF9873891D2EB5AAC55FC1D6D--
+We use the OF stack so we don't need to reserve any memory for it. Is
+it time to create GRUB_MACHINE_POWERPC?
+
+Anton
+--MP_/bXQwTF6bv5lOagBTnzwUd.E
+Content-Type: application/octet-stream; name=fix_module_relocation
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename=fix_module_relocation
+
+MjAxMS0xMC0xOCAgQW50b24gQmxhbmNoYXJkICA8YW50b25Ac2FtYmEub3JnPgoKCSogZ3J1Yi1j
+b3JlL2tlcm4vaWVlZTEyNzUvaW5pdC5jOiBVc2Ugc3BhcmMgdmVyc2lvbiBvZiBncnViX2NsYWlt
+X2hlYXAKCW9uIHBvd2VycGMuCgkqIGluY2x1ZGUvZ3J1Yi9wb3dlcnBjL2llZWUxMjc1L2llZWUx
+Mjc1Lmg6IERlZmluZQoJR1JVQl9LRVJORUxfTUFDSElORV9TVEFDS19TSVpFLgoJKiBncnViLWNv
+cmUva2Vybi9tYWluLmM6IFVzZSBncnViX21vZHVsZXNfZ2V0X2VuZCBvbiBwb3dlcnBjLgoKCklu
+ZGV4OiBncnViL2dydWItY29yZS9rZXJuL2llZWUxMjc1L2luaXQuYwo9PT09PT09PT09PT09PT09
+PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09Ci0tLSBn
+cnViLm9yaWcvZ3J1Yi1jb3JlL2tlcm4vaWVlZTEyNzUvaW5pdC5jCTIwMTEtMTAtMTggMTU6MDE6
+NTAuODk0NjUyODUyICsxMTAwCisrKyBncnViL2dydWItY29yZS9rZXJuL2llZWUxMjc1L2luaXQu
+YwkyMDExLTEwLTE4IDE1OjAyOjE0LjY1OTA3ODQwNCArMTEwMApAQCAtMTM1LDcgKzEzNSw3IEBA
+IGdydWJfbWFjaGluZV9nZXRfYm9vdGxvY2F0aW9uIChjaGFyICoqZGUKIH0KIAogLyogQ2xhaW0g
+c29tZSBhdmFpbGFibGUgbWVtb3J5IGluIHRoZSBmaXJzdCAvbWVtb3J5IG5vZGUuICovCi0jaWZk
+ZWYgX19zcGFyY19fCisjaWYgZGVmaW5lZChfX3NwYXJjX18pIHx8IGRlZmluZWQoX19wb3dlcnBj
+X18pCiBzdGF0aWMgdm9pZCAKIGdydWJfY2xhaW1faGVhcCAodm9pZCkKIHsKSW5kZXg6IGdydWIv
+aW5jbHVkZS9ncnViL3Bvd2VycGMvaWVlZTEyNzUvaWVlZTEyNzUuaAo9PT09PT09PT09PT09PT09
+PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09Ci0tLSBn
+cnViLm9yaWcvaW5jbHVkZS9ncnViL3Bvd2VycGMvaWVlZTEyNzUvaWVlZTEyNzUuaAkyMDExLTEw
+LTE4IDE1OjA3OjExLjQwODQ4ODE2MyArMTEwMAorKysgZ3J1Yi9pbmNsdWRlL2dydWIvcG93ZXJw
+Yy9pZWVlMTI3NS9pZWVlMTI3NS5oCTIwMTEtMTAtMTggMTU6MDc6MTMuOTI0NTM0MjE2ICsxMTAw
+CkBAIC0yMCw2ICsyMCw4IEBACiAjaWZuZGVmIEdSVUJfSUVFRTEyNzVfTUFDSElORV9IRUFERVIK
+ICNkZWZpbmUgR1JVQl9JRUVFMTI3NV9NQUNISU5FX0hFQURFUgkxCiAKKyNkZWZpbmUgR1JVQl9L
+RVJORUxfTUFDSElORV9TVEFDS19TSVpFCTAKKwogI2luY2x1ZGUgPGdydWIvdHlwZXMuaD4KIAog
+I2RlZmluZSBHUlVCX0lFRUUxMjc1X0NFTExfU0laRU9GIDQKSW5kZXg6IGdydWIvZ3J1Yi1jb3Jl
+L2tlcm4vbWFpbi5jCj09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09
+PT09PT09PT09PT09PT09PT09PT09PT0KLS0tIGdydWIub3JpZy9ncnViLWNvcmUva2Vybi9tYWlu
+LmMJMjAxMS0xMC0xOCAxNTowNzo1NC43NjEyODE1MTQgKzExMDAKKysrIGdydWIvZ3J1Yi1jb3Jl
+L2tlcm4vbWFpbi5jCTIwMTEtMTAtMTggMTU6MDg6MzcuMTE0MDU2MzA0ICsxMTAwCkBAIC0zMSw3
+ICszMSw3IEBACiAjaW5jbHVkZSA8Z3J1Yi9wYXJzZXIuaD4KIAogLyogVGhpcyBpcyBhY3R1YWx5
+IHBsYXRmb3JtLWluZGVwZW5kYW50IGJ1dCB1c2VkIG9ubHkgb24gbG9vbmdzb24gYW5kIHNwYXJj
+LiAgKi8KLSNpZiBkZWZpbmVkIChHUlVCX01BQ0hJTkVfTUlQU19MT09OR1NPTikgfHwgZGVmaW5l
+ZCAoR1JVQl9NQUNISU5FX01JUFNfUUVNVV9NSVBTKSB8fCBkZWZpbmVkIChHUlVCX01BQ0hJTkVf
+U1BBUkM2NCkKKyNpZiBkZWZpbmVkIChHUlVCX01BQ0hJTkVfTUlQU19MT09OR1NPTikgfHwgZGVm
+aW5lZCAoR1JVQl9NQUNISU5FX01JUFNfUUVNVV9NSVBTKSB8fCBkZWZpbmVkIChHUlVCX01BQ0hJ
+TkVfU1BBUkM2NCkgfHwgZGVmaW5lZCAoX19wb3dlcnBjX18pCiBncnViX2FkZHJfdAogZ3J1Yl9t
+b2R1bGVzX2dldF9lbmQgKHZvaWQpCiB7Cg==
+
+--MP_/bXQwTF6bv5lOagBTnzwUd.E--
 
