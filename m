@@ -1,37 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1RG2Yg-0008Gf-GZ
-	for mharc-grub-devel@gnu.org; Tue, 18 Oct 2011 01:49:50 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:58643)
+	id 1RHN5T-0003vh-VP
+	for mharc-grub-devel@gnu.org; Fri, 21 Oct 2011 17:57:11 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:49286)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <anton@samba.org>) id 1RG2Yb-0008GT-3j
-	for grub-devel@gnu.org; Tue, 18 Oct 2011 01:49:48 -0400
+	(envelope-from <cjns1989@gmail.com>) id 1RHN5Q-0003v3-O0
+	for grub-devel@gnu.org; Fri, 21 Oct 2011 17:57:10 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <anton@samba.org>) id 1RG2Ya-0000Nf-7b
-	for grub-devel@gnu.org; Tue, 18 Oct 2011 01:49:45 -0400
-Received: from ozlabs.org ([203.10.76.45]:56954)
+	(envelope-from <cjns1989@gmail.com>) id 1RHN5P-0007JC-MW
+	for grub-devel@gnu.org; Fri, 21 Oct 2011 17:57:08 -0400
+Received: from mta6.srv.hcvlny.cv.net ([167.206.4.212]:59111)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <anton@samba.org>) id 1RG2YZ-0000NZ-TB
-	for grub-devel@gnu.org; Tue, 18 Oct 2011 01:49:44 -0400
-Received: from kryten (ppp121-44-79-234.lns20.syd6.internode.on.net
-	[121.44.79.234])
-	(using TLSv1 with cipher DHE-RSA-AES128-SHA (128/128 bits))
-	(Client did not present a certificate)
-	by ozlabs.org (Postfix) with ESMTPSA id 59D9CB70DC
-	for <grub-devel@gnu.org>; Tue, 18 Oct 2011 16:49:41 +1100 (EST)
-Date: Tue, 18 Oct 2011 16:49:40 +1100
-From: Anton Blanchard <anton@samba.org>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] Fix module relocation errors on PowerPC
-Message-ID: <20111018164940.42101700@kryten>
-In-Reply-To: <20111018154817.752a92f6@kryten>
-References: <20111018154817.752a92f6@kryten>
-X-Mailer: Claws Mail 3.7.8 (GTK+ 2.24.4; i686-pc-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 203.10.76.45
+	(envelope-from <cjns1989@gmail.com>) id 1RHN5P-0007J0-Ji
+	for grub-devel@gnu.org; Fri, 21 Oct 2011 17:57:07 -0400
+Received: from pavo.local (ool-457596d4.dyn.optonline.net [69.117.150.212])
+	by mta6.srv.hcvlny.cv.net
+	(Sun Java System Messaging Server 6.2-9.20 (built Jul 15 2010))
+	with ESMTP id <0LTF00D26RN5YLB0@mta6.srv.hcvlny.cv.net> for
+	grub-devel@gnu.org; Fri, 21 Oct 2011 17:57:05 -0400 (EDT)
+Received: from gavron by pavo.local with local (Exim 4.69)
+	(envelope-from <cjns1989@gmail.com>)
+	id 1RHN5N-0007xk-3i	for grub-devel@gnu.org;
+	Fri, 21 Oct 2011 17:57:05 -0400
+Date: Fri, 21 Oct 2011 17:57:05 -0400
+From: Chris Jones <cjns1989@gmail.com>
+Subject: Re: Resizing moving & deleting partitions
+In-reply-to: <4E9B6038.3060807@gmail.com>
+To: grub-devel@gnu.org
+Mail-followup-to: grub-devel@gnu.org
+Message-id: <20111021215705.GB3422@pavo.local>
+MIME-version: 1.0
+Content-type: text/plain; charset=utf-8
+Content-transfer-encoding: quoted-printable
+Content-disposition: inline
+References: <20111016224002.GB3402@pavo.local> <4E9B6038.3060807@gmail.com>
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-detected-operating-system: by eggs.gnu.org: Solaris 10 (beta)
+X-Received-From: 167.206.4.212
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -44,48 +48,65 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 18 Oct 2011 05:49:49 -0000
+X-List-Received-Date: Fri, 21 Oct 2011 21:57:10 -0000
 
-Hi,
+On Sun, Oct 16, 2011 at 06:52:40PM EDT, Vladimir '=CF=86-coder/phcoder' Ser=
+binenko wrote:
+> On 17.10.2011 00:40, Chris Jones wrote:
 
-> Modules (and therefore the heap) need to be close to the executable to
-> avoid requiring more complicated relocations. This patch uses the same
-> method sparc does and puts the heap directly above the executable.
+> > Lately, I had to increase the size of the partition where grub-pc is
+> > managed. Upon rebooting, the grub menu had become inaccessible, all
+> > I could see was an "Error: file not found". As far as I can
+> > remember, there was also a shell-like prompt with "rescue" or "grub
+> > rescue" followed by the greater than ">" sign but I wasn't able to
+> > make much of that.
+> >
 
-Sparc doesn't appear to claim the heap. Adding this patch on top of the
-relocation one fixes things for me on PowerPC.
+> Unless the UUID was changed (in which case the partitioning tool is to
+> blame), number of /boot was changed, embed area was affected or it was
+> a blocklist install to begin with (in which case you've been warned)
+> it shouldn't happen. If you can provide a way to recreate it on
+> loopback (in preference a script), please file a bug report. Using
+> UUIDs to locate /boot is currently done only on cross-disk installs as
+> it eats valuable embedding space.
 
-Any suggestions on the best way to fix it? The non Sparc version of
-grub_claim_heap is rather complicated and I'm not sure why it just
-doesn't allocate a couple of MB right above the executable. Assuming
-we have ~4MB of free space at the address OF loads us is pretty
-reasonable to me.
+Apologies, I should've made it clear I wasn't reporting a bug, just
+giving a general idea of the =E2=80=98context=E2=80=99.
 
-Anton
+This type of question should probably been asked on a grub user list,
+anyway.
 
---
+> > Backing up everything and reinstalling on top of LVM would probably
+> > make it easier to move stuff around, but since grub.cfg config files
+> > appear to point to bootable partitions via their ordinal numbers
+> > - i.e. msdos3, msdos7, etc. - I doubt this would make much
+> > difference (?).
 
-Index: grub/grub-core/kern/ieee1275/init.c
-===================================================================
---- grub.orig/grub-core/kern/ieee1275/init.c	2011-10-18 16:30:03.824984376 +1100
-+++ grub/grub-core/kern/ieee1275/init.c	2011-10-18 16:38:34.394100481 +1100
-@@ -139,8 +139,16 @@ grub_machine_get_bootlocation (char **de
- static void 
- grub_claim_heap (void)
- {
--  grub_mm_init_region ((void *) (grub_modules_get_end ()
--				 + GRUB_KERNEL_MACHINE_STACK_SIZE), 0x200000);
-+  grub_uint64_t addr, len;
-+
-+  addr = grub_modules_get_end () + GRUB_KERNEL_MACHINE_STACK_SIZE;
-+  len = 0x200000;
-+
-+  if (grub_claimmap (addr, len) < 0)
-+    grub_error (GRUB_ERR_OUT_OF_MEMORY,
-+		"failed to claim heap at 0x%llx, len 0x%llx",
-+		addr, len);
-+  grub_mm_init_region ((void *) (grub_addr_t)addr, len);
- }
- #else
- static void 
+> Read better. grub.cfg uses UUIDs, partition ids are only a fallback.
+
+ibid.
+
+[..]
+
+Something that I could have put to excellent use is the internal SD
+adapter on this laptop, so that I wouldn't have a silly USB key sticking
+out like a sore thumb (more like an accident waiting to happen), but it
+doesn't seem my BIOS allows booting off of whatever's in it.
+
+If it did, I could then have my boot loader =E2=80=98on a chip=E2=80=99 so-=
+to-speak.
+
+I would always know where my boot loader lives, where it is managed, and
+never have to worry about having a live CD handy to address situations
+that require one - partition maintenance, reinstalling/repairing the
+boot loader.. but also cold back ups, restores, replacing a hard drive,
+etc.=20
+
+All the same, thanks for your comments.
+
+CJ
+
+
+
+
 
