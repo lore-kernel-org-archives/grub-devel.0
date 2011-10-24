@@ -1,41 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1RHN5T-0003vh-VP
-	for mharc-grub-devel@gnu.org; Fri, 21 Oct 2011 17:57:11 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:49286)
+	id 1RIHLb-0003um-L5
+	for mharc-grub-devel@gnu.org; Mon, 24 Oct 2011 06:01:35 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:51358)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cjns1989@gmail.com>) id 1RHN5Q-0003v3-O0
-	for grub-devel@gnu.org; Fri, 21 Oct 2011 17:57:10 -0400
+	(envelope-from <phcoder@gmail.com>) id 1RIHLY-0003uB-5P
+	for grub-devel@gnu.org; Mon, 24 Oct 2011 06:01:33 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <cjns1989@gmail.com>) id 1RHN5P-0007JC-MW
-	for grub-devel@gnu.org; Fri, 21 Oct 2011 17:57:08 -0400
-Received: from mta6.srv.hcvlny.cv.net ([167.206.4.212]:59111)
+	(envelope-from <phcoder@gmail.com>) id 1RIHLW-0005hS-Rt
+	for grub-devel@gnu.org; Mon, 24 Oct 2011 06:01:32 -0400
+Received: from mail-bw0-f41.google.com ([209.85.214.41]:37913)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cjns1989@gmail.com>) id 1RHN5P-0007J0-Ji
-	for grub-devel@gnu.org; Fri, 21 Oct 2011 17:57:07 -0400
-Received: from pavo.local (ool-457596d4.dyn.optonline.net [69.117.150.212])
-	by mta6.srv.hcvlny.cv.net
-	(Sun Java System Messaging Server 6.2-9.20 (built Jul 15 2010))
-	with ESMTP id <0LTF00D26RN5YLB0@mta6.srv.hcvlny.cv.net> for
-	grub-devel@gnu.org; Fri, 21 Oct 2011 17:57:05 -0400 (EDT)
-Received: from gavron by pavo.local with local (Exim 4.69)
-	(envelope-from <cjns1989@gmail.com>)
-	id 1RHN5N-0007xk-3i	for grub-devel@gnu.org;
-	Fri, 21 Oct 2011 17:57:05 -0400
-Date: Fri, 21 Oct 2011 17:57:05 -0400
-From: Chris Jones <cjns1989@gmail.com>
-Subject: Re: Resizing moving & deleting partitions
-In-reply-to: <4E9B6038.3060807@gmail.com>
+	(envelope-from <phcoder@gmail.com>) id 1RIHLW-0005hJ-N4
+	for grub-devel@gnu.org; Mon, 24 Oct 2011 06:01:30 -0400
+Received: by bkbzu5 with SMTP id zu5so9126087bkb.0
+	for <grub-devel@gnu.org>; Mon, 24 Oct 2011 03:01:29 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	bh=jftiWejWROY80doumNsspZDrMxnov0jgIY3fLZ3eI5Q=;
+	b=uNWqUMyoWiLY57PFsPQ0fWdsCwiXRJdnl0+l8XQDmDISa1EbzxLLOCuQklTop5Ipfo
+	DlH33FmtBqApqr3jSoEo++W/6tQ7H7nMDxT3IClEC4B+oe6w8lgilzeTHpBl7aWVrrZe
+	jiz9TidIJMTbQ2bnAQdszCHSgCjeGsmwx4aQA=
+Received: by 10.204.133.218 with SMTP id g26mr11009373bkt.98.1319450489232;
+	Mon, 24 Oct 2011 03:01:29 -0700 (PDT)
+Received: from debian.x201.phnet (gprs39.swisscom-mobile.ch. [193.247.250.39])
+	by mx.google.com with ESMTPS id
+	v20sm12215858faf.1.2011.10.24.03.01.25
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Mon, 24 Oct 2011 03:01:26 -0700 (PDT)
+Message-ID: <4EA53774.2010005@gmail.com>
+Date: Mon, 24 Oct 2011 12:01:24 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
+	rv:1.9.2.23) Gecko/20111005 Iceowl/1.0b2 Icedove/3.1.15
+MIME-Version: 1.0
 To: grub-devel@gnu.org
-Mail-followup-to: grub-devel@gnu.org
-Message-id: <20111021215705.GB3422@pavo.local>
-MIME-version: 1.0
-Content-type: text/plain; charset=utf-8
-Content-transfer-encoding: quoted-printable
-Content-disposition: inline
-References: <20111016224002.GB3402@pavo.local> <4E9B6038.3060807@gmail.com>
-User-Agent: Mutt/1.5.18 (2008-05-17)
-X-detected-operating-system: by eggs.gnu.org: Solaris 10 (beta)
-X-Received-From: 167.206.4.212
+Subject: Re: getroot for ZFS without libzfs?
+References: <624ACA48-86E4-4ECB-A975-A47B1FB7F7E6@gmail.com>
+	<CAOfDtXOFuXCsPQ3A4MrYz1+XjgQOECZqs009ackzi4V2r5=SYw@mail.gmail.com>
+In-Reply-To: <CAOfDtXOFuXCsPQ3A4MrYz1+XjgQOECZqs009ackzi4V2r5=SYw@mail.gmail.com>
+X-Enigmail-Version: 1.1.2
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig08C12F36433C9E23CC9E8151"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+X-Received-From: 209.85.214.41
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -48,65 +58,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 21 Oct 2011 21:57:10 -0000
+X-List-Received-Date: Mon, 24 Oct 2011 10:01:33 -0000
 
-On Sun, Oct 16, 2011 at 06:52:40PM EDT, Vladimir '=CF=86-coder/phcoder' Ser=
-binenko wrote:
-> On 17.10.2011 00:40, Chris Jones wrote:
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig08C12F36433C9E23CC9E8151
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-> > Lately, I had to increase the size of the partition where grub-pc is
-> > managed. Upon rebooting, the grub menu had become inaccessible, all
-> > I could see was an "Error: file not found". As far as I can
-> > remember, there was also a shell-like prompt with "rescue" or "grub
-> > rescue" followed by the greater than ">" sign but I wasn't able to
-> > make much of that.
-> >
+On 15.10.2011 18:59, Robert Millan wrote:
+> Hi,
+>
+> Please test / comment on proof-of-concept attached patch, it gets rid
+> of libzfs dependency in GRUB.
+>
+It looks like this patch would map all zpools with the same name to the
+same device. That's a problem since system may have several
+identically-named pools or misdetect a pool somewhere where there is none=
+=2E
+> The approach is to implement a disk abstraction, like LVM does, but in
+> this case a very simple one (passthrough).  Then grub-probe et al can
+> obtain their information from this abstraction layer like they
+> currently do with LVM or mdRAID, but they don't need the device node
+> list anymore (since it's filled with a full scan, as with LVM).
+>
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
-> Unless the UUID was changed (in which case the partitioning tool is to
-> blame), number of /boot was changed, embed area was affected or it was
-> a blocklist install to begin with (in which case you've been warned)
-> it shouldn't happen. If you can provide a way to recreate it on
-> loopback (in preference a script), please file a bug report. Using
-> UUIDs to locate /boot is currently done only on cross-disk installs as
-> it eats valuable embedding space.
 
-Apologies, I should've made it clear I wasn't reporting a bug, just
-giving a general idea of the =E2=80=98context=E2=80=99.
-
-This type of question should probably been asked on a grub user list,
-anyway.
-
-> > Backing up everything and reinstalling on top of LVM would probably
-> > make it easier to move stuff around, but since grub.cfg config files
-> > appear to point to bootable partitions via their ordinal numbers
-> > - i.e. msdos3, msdos7, etc. - I doubt this would make much
-> > difference (?).
-
-> Read better. grub.cfg uses UUIDs, partition ids are only a fallback.
-
-ibid.
-
-[..]
-
-Something that I could have put to excellent use is the internal SD
-adapter on this laptop, so that I wouldn't have a silly USB key sticking
-out like a sore thumb (more like an accident waiting to happen), but it
-doesn't seem my BIOS allows booting off of whatever's in it.
-
-If it did, I could then have my boot loader =E2=80=98on a chip=E2=80=99 so-=
-to-speak.
-
-I would always know where my boot loader lives, where it is managed, and
-never have to worry about having a live CD handy to address situations
-that require one - partition maintenance, reinstalling/repairing the
-boot loader.. but also cold back ups, restores, replacing a hard drive,
-etc.=20
-
-All the same, thanks for your comments.
-
-CJ
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
 
+--------------enig08C12F36433C9E23CC9E8151
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.11 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+
+iF4EAREKAAYFAk6lN3QACgkQNak7dOguQglwJgD/ZQNSOpgSULaXOLT/u/2aswZA
+an+D2yUWJuJvQJkfvnYA+gK5gZXWNKGweIAEHe7SecwrdjlXCnBK0uKJKPHQuBB9
+=5zR6
+-----END PGP SIGNATURE-----
+
+--------------enig08C12F36433C9E23CC9E8151--
 
