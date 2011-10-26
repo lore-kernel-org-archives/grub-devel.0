@@ -1,40 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1RJALJ-0004aR-Bq
-	for mharc-grub-devel@gnu.org; Wed, 26 Oct 2011 16:44:57 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:34870)
+	id 1RJAPS-0005Uc-7M
+	for mharc-grub-devel@gnu.org; Wed, 26 Oct 2011 16:49:14 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:43791)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <the.ridikulus.rat@gmail.com>) id 1RJALF-0004XT-1O
-	for grub-devel@gnu.org; Wed, 26 Oct 2011 16:44:54 -0400
+	(envelope-from <seth.goldberg@oracle.com>) id 1RJAPO-0005PJ-Fh
+	for grub-devel@gnu.org; Wed, 26 Oct 2011 16:49:11 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <the.ridikulus.rat@gmail.com>) id 1RJALC-0006AN-U2
-	for grub-devel@gnu.org; Wed, 26 Oct 2011 16:44:53 -0400
-Received: from mail-ey0-f169.google.com ([209.85.215.169]:43551)
+	(envelope-from <seth.goldberg@oracle.com>) id 1RJAPN-000787-6y
+	for grub-devel@gnu.org; Wed, 26 Oct 2011 16:49:10 -0400
+Received: from acsinet15.oracle.com ([141.146.126.227]:31825)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <the.ridikulus.rat@gmail.com>) id 1RJALC-0006AF-PX
-	for grub-devel@gnu.org; Wed, 26 Oct 2011 16:44:50 -0400
-Received: by eye4 with SMTP id 4so2186623eye.0
-	for <grub-devel@gnu.org>; Wed, 26 Oct 2011 13:44:49 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
-	:content-type; bh=yrNfxm4EcXzsJn/6McmXjEj7hAr9DS4nubwCgupzA7E=;
-	b=PF7n48r5GTScix8dtsictWCDFI0/mMuWbHZZomTo9ilMyRsDdHWvwnoKqrro9IXPV7
-	SfLJOs7qnc9s3QjFyFXU60SzSTvq437eDoKrQey436viNbOAOdyRrSRUWFPUDlusAMDx
-	b+oR1xCCEPSRniJip7B2qxl8NCPKW2C+5ZDak=
-Received: by 10.182.74.4 with SMTP id p4mr5740992obv.15.1319661889135; Wed, 26
-	Oct 2011 13:44:49 -0700 (PDT)
-MIME-Version: 1.0
-Received: by 10.182.43.8 with HTTP; Wed, 26 Oct 2011 13:44:29 -0700 (PDT)
-In-Reply-To: <loom.20111013T232741-512@post.gmane.org>
+	(envelope-from <seth.goldberg@oracle.com>) id 1RJAPN-00077Z-2A
+	for grub-devel@gnu.org; Wed, 26 Oct 2011 16:49:09 -0400
+Received: from acsinet21.oracle.com (acsinet21.oracle.com [141.146.126.237])
+	by acsinet15.oracle.com (Switch-3.4.4/Switch-3.4.4) with ESMTP id
+	p9QKn4xX008830
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
+	for <grub-devel@gnu.org>; Wed, 26 Oct 2011 20:49:05 GMT
+Received: from acsmt356.oracle.com (acsmt356.oracle.com [141.146.40.156])
+	by acsinet21.oracle.com (8.14.4+Sun/8.14.4) with ESMTP id
+	p9QKn4aC010484
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NO)
+	for <grub-devel@gnu.org>; Wed, 26 Oct 2011 20:49:04 GMT
+Received: from abhmt106.oracle.com (abhmt106.oracle.com [141.146.116.58])
+	by acsmt356.oracle.com (8.12.11.20060308/8.12.11) with ESMTP id
+	p9QKmwTs009043
+	for <grub-devel@gnu.org>; Wed, 26 Oct 2011 15:48:59 -0500
+Received: from bergsoft (/10.132.136.136)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Wed, 26 Oct 2011 13:48:58 -0700
+Date: Wed, 26 Oct 2011 13:48:07 -0700 (PDT)
+From: Seth Goldberg <seth.goldberg@oracle.com>
+X-X-Sender: sethg@bergsoft
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: Add prefix option to grub-mkconfig
+In-Reply-To: <CAMPnHXxjWP1kes0W9_1CO8LcBxyABnH1pLwSyV51oossP6WV+A@mail.gmail.com>
+Message-ID: <alpine.GSO.2.00.1110261347260.445683@oretfbsg>
 References: <CAH0pPxS_TrN0PFjJtAOHitkhFGD6PtPZVu0zz77PqYdJHCjbxw@mail.gmail.com>
 	<loom.20111013T232741-512@post.gmane.org>
-From: Keshav P R <the.ridikulus.rat@gmail.com>
-Date: Thu, 27 Oct 2011 02:14:29 +0530
-Message-ID: <CAMPnHXxjWP1kes0W9_1CO8LcBxyABnH1pLwSyV51oossP6WV+A@mail.gmail.com>
-Subject: Re: Add prefix option to grub-mkconfig
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=f46d044518292024c004b039ba98
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 209.85.215.169
+	<CAMPnHXxjWP1kes0W9_1CO8LcBxyABnH1pLwSyV51oossP6WV+A@mail.gmail.com>
+User-Agent: Alpine 2.00 (GSO 1167 2008-08-23)
+MIME-Version: 1.0
+Content-Type: TEXT/PLAIN; charset=US-ASCII; format=flowed
+X-Source-IP: acsinet21.oracle.com [141.146.126.237]
+X-Auth-Type: Internal IP
+X-CT-RefId: str=0001.0A020207.4EA87241.0091:SCFMA922111,ss=1,re=-4.000,fgs=0
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 1)
+X-Received-From: 141.146.126.227
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -47,44 +59,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 26 Oct 2011 20:44:54 -0000
+X-List-Received-Date: Wed, 26 Oct 2011 20:49:11 -0000
 
---f46d044518292024c004b039ba98
-Content-Type: text/plain; charset=UTF-8
+Hi,
 
-Hi all,
-        As discussed in #grub irc, I think going the --boot-directory way as
-phcoder suggested will lead to unnecessary complexity. I would prefer
-directly mentioning the path to grub_prefix dir, as in case of uefi installs
-the prefix dir could be anything (/efi/grub, /efi/grub2, /efi/grub_custom,
-/efi/redhat, /efi/ubuntu etc.). Using --boot-directory in such a case also
-requires --bootloader-id etc. to be provided.
-       Proper GRUB_PREFIX is required for video.lst and locale_dir setting
-in grub.cfg. The patch with --prefix option is at
-http://pastie.org/2763921. Please give your views.
+  Personally, I'd love to see boot-directory go away also -- I think you should 
+be able to specify the exact directory you want without worrying about /grub 
+being appended.  Same goes for mkconfig.
 
-Regards.
+   --S
 
-Keshav
+Quoting Keshav P R, who wrote the following on Thu, 27 Oct 2011:
 
---f46d044518292024c004b039ba98
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-Hi all, <br>=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 As discussed in #gru=
-b irc, I think going the --boot-directory way as phcoder suggested will lea=
-d to unnecessary complexity. I would prefer directly mentioning the path to=
- grub_prefix dir, as in case of uefi installs the prefix dir could be anyth=
-ing (/efi/grub, /efi/grub2, /efi/grub_custom, /efi/redhat, /efi/ubuntu etc.=
-). Using --boot-directory in such a case also requires --bootloader-id etc.=
- to be provided. <br>
-
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 Proper GRUB_PREFIX is required for vid=
-eo.lst and locale_dir setting in grub.cfg. The patch with --prefix option i=
-s at <a href=3D"http://pastie.org/2763921">http://pastie.org/2763921</a> . =
-Please give your views.<br>
-<br>
-Regards.<br><br>Keshav<br>
-
---f46d044518292024c004b039ba98--
+> Hi all,
+>        As discussed in #grub irc, I think going the --boot-directory way as
+> phcoder suggested will lead to unnecessary complexity. I would prefer
+> directly mentioning the path to grub_prefix dir, as in case of uefi installs
+> the prefix dir could be anything (/efi/grub, /efi/grub2, /efi/grub_custom,
+> /efi/redhat, /efi/ubuntu etc.). Using --boot-directory in such a case also
+> requires --bootloader-id etc. to be provided.
+>       Proper GRUB_PREFIX is required for video.lst and locale_dir setting
+> in grub.cfg. The patch with --prefix option is at
+> http://pastie.org/2763921. Please give your views.
+>
+> Regards.
+>
+> Keshav
+>
 
