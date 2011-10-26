@@ -1,41 +1,40 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1RIiLD-0007Ut-QD
-	for mharc-grub-devel@gnu.org; Tue, 25 Oct 2011 10:50:59 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:56646)
+	id 1RJALJ-0004aR-Bq
+	for mharc-grub-devel@gnu.org; Wed, 26 Oct 2011 16:44:57 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:34870)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <julio.cruz@smartmatic.com>) id 1RIiLA-0007UF-Mz
-	for grub-devel@gnu.org; Tue, 25 Oct 2011 10:50:58 -0400
+	(envelope-from <the.ridikulus.rat@gmail.com>) id 1RJALF-0004XT-1O
+	for grub-devel@gnu.org; Wed, 26 Oct 2011 16:44:54 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <julio.cruz@smartmatic.com>) id 1RIiL4-0003Du-Sz
-	for grub-devel@gnu.org; Tue, 25 Oct 2011 10:50:56 -0400
-Received: from na3sys010aog101.obsmtp.com ([74.125.245.70]:37557)
-	by eggs.gnu.org with smtp (Exim 4.71)
-	(envelope-from <julio.cruz@smartmatic.com>) id 1RIiL4-0003Dd-JJ
-	for grub-devel@gnu.org; Tue, 25 Oct 2011 10:50:50 -0400
-Received: from radamantis.ve.sbp.com ([200.75.155.180]) by
-	na3sys010aob101.postini.com ([74.125.244.12]) with SMTP; 
-	Tue, 25 Oct 2011 07:50:49 PDT
-x-mimeole: Produced By Microsoft Exchange V6.5
-Content-class: urn:content-classes:message
+	(envelope-from <the.ridikulus.rat@gmail.com>) id 1RJALC-0006AN-U2
+	for grub-devel@gnu.org; Wed, 26 Oct 2011 16:44:53 -0400
+Received: from mail-ey0-f169.google.com ([209.85.215.169]:43551)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <the.ridikulus.rat@gmail.com>) id 1RJALC-0006AF-PX
+	for grub-devel@gnu.org; Wed, 26 Oct 2011 16:44:50 -0400
+Received: by eye4 with SMTP id 4so2186623eye.0
+	for <grub-devel@gnu.org>; Wed, 26 Oct 2011 13:44:49 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
+	:content-type; bh=yrNfxm4EcXzsJn/6McmXjEj7hAr9DS4nubwCgupzA7E=;
+	b=PF7n48r5GTScix8dtsictWCDFI0/mMuWbHZZomTo9ilMyRsDdHWvwnoKqrro9IXPV7
+	SfLJOs7qnc9s3QjFyFXU60SzSTvq437eDoKrQey436viNbOAOdyRrSRUWFPUDlusAMDx
+	b+oR1xCCEPSRniJip7B2qxl8NCPKW2C+5ZDak=
+Received: by 10.182.74.4 with SMTP id p4mr5740992obv.15.1319661889135; Wed, 26
+	Oct 2011 13:44:49 -0700 (PDT)
 MIME-Version: 1.0
-Content-Type: text/plain;
-	charset="utf-8"
-Content-Transfer-Encoding: base64
-Subject: RE: Read Sectors
-Date: Tue, 25 Oct 2011 10:45:29 -0400
-Message-ID: <7E907DA1EF69544ABFBAD2B96C02A5118331E9@radamantis.ve.sbp.com>
-In-Reply-To: <7E907DA1EF69544ABFBAD2B96C02A511833151@radamantis.ve.sbp.com>
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-Thread-Topic: Read Sectors
-Thread-Index: AcyI5XZsyWK3aKXHT1u2GlySjMd4ggJzEnPwABy0P/A=
-References: <7E907DA1EF69544ABFBAD2B96C02A5117B1DEE@radamantis.ve.sbp.com><4E959ACE.8010100@gmail.com>
-	<7E907DA1EF69544ABFBAD2B96C02A511833151@radamantis.ve.sbp.com>
-From: "Julio Alberto Cruz Barroso" <julio.cruz@smartmatic.com>
-To: "The development of GNU GRUB" <grub-devel@gnu.org>
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6, seldom 2.4 (older,
-	4)
-X-Received-From: 74.125.245.70
+Received: by 10.182.43.8 with HTTP; Wed, 26 Oct 2011 13:44:29 -0700 (PDT)
+In-Reply-To: <loom.20111013T232741-512@post.gmane.org>
+References: <CAH0pPxS_TrN0PFjJtAOHitkhFGD6PtPZVu0zz77PqYdJHCjbxw@mail.gmail.com>
+	<loom.20111013T232741-512@post.gmane.org>
+From: Keshav P R <the.ridikulus.rat@gmail.com>
+Date: Thu, 27 Oct 2011 02:14:29 +0530
+Message-ID: <CAMPnHXxjWP1kes0W9_1CO8LcBxyABnH1pLwSyV51oossP6WV+A@mail.gmail.com>
+Subject: Re: Add prefix option to grub-mkconfig
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary=f46d044518292024c004b039ba98
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+X-Received-From: 209.85.215.169
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -48,75 +47,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 25 Oct 2011 14:50:58 -0000
+X-List-Received-Date: Wed, 26 Oct 2011 20:44:54 -0000
 
-SSB1c2VkIHRoaXMgd2l0aCBzdWNjZXNzOg0KDQotLS0tLS0tLS0tLS0tLQ0KMTEuMyBIb3cgdG8g
-c3BlY2lmeSBibG9jayBsaXN0cw0KDQpBIGJsb2NrIGxpc3QgaXMgdXNlZCBmb3Igc3BlY2lmeWlu
-ZyBhIGZpbGUgdGhhdCBkb2Vzbid0IGFwcGVhciBpbiB0aGUgZmlsZXN5c3RlbSwgbGlrZSBhIGNo
-YWlubG9hZGVyLiBUaGUgc3ludGF4IGlzIFtvZmZzZXRdK2xlbmd0aFssW29mZnNldF0rbGVuZ3Ro
-XS4uLi4gSGVyZSBpcyBhbiBleGFtcGxlOg0KDQogICAgIDArMTAwLDIwMCsxLDMwMCszMDANClRo
-aXMgcmVwcmVzZW50cyB0aGF0IEdSVUIgc2hvdWxkIHJlYWQgYmxvY2tzIDAgdGhyb3VnaCA5OSwg
-YmxvY2sgMjAwLCBhbmQgYmxvY2tzIDMwMCB0aHJvdWdoIDU5OS4gSWYgeW91IG9taXQgYW4gb2Zm
-c2V0LCB0aGVuIEdSVUIgYXNzdW1lcyB0aGUgb2Zmc2V0IGlzIHplcm8uDQoNCkxpa2UgdGhlIGZp
-bGUgbmFtZSBzeW50YXggKHNlZSBGaWxlIG5hbWUgc3ludGF4KSwgaWYgYSBibG9ja2xpc3QgZG9l
-cyBub3QgY29udGFpbiBhIGRldmljZSBuYW1lLCB0aGVuIEdSVUIgdXNlcyBHUlVCJ3Mgcm9vdCBk
-ZXZpY2UuIFNvIChoZDAsMikrMSBpcyB0aGUgc2FtZSBhcyArMSB3aGVuIHRoZSByb290IGRldmlj
-ZSBpcyDigJgoaGQwLDIp4oCZLg0KLS0tLS0tLS0tLS0tLS0tDQoNClJlZ2FyZHMsDQoNCkpDDQoN
-Ci0tLS0tT3JpZ2luYWwgTWVzc2FnZS0tLS0tDQpGcm9tOiBncnViLWRldmVsLWJvdW5jZXMranVs
-aW8uY3J1ej1zbWFydG1hdGljLmNvbUBnbnUub3JnIFttYWlsdG86Z3J1Yi1kZXZlbC1ib3VuY2Vz
-K2p1bGlvLmNydXo9c21hcnRtYXRpYy5jb21AZ251Lm9yZ10gT24gQmVoYWxmIE9mIEp1bGlvIEFs
-YmVydG8gQ3J1eiBCYXJyb3NvDQpTZW50OiBUdWVzZGF5LCBPY3RvYmVyIDI1LCAyMDExIDk6MDkg
-QU0NClRvOiBUaGUgZGV2ZWxvcG1lbnQgb2YgR05VIEdSVUINClN1YmplY3Q6IFJFOiBSZWFkIFNl
-Y3RvcnMNCg0KT0ssIE9LLiANCg0KSSB1c2UgdGhlIGZvbGxvd2luZyBmdW5jdGlvbiB0byByZWFk
-IGZpbGVzIHdpdGggc3VjY2VzczoNCg0KLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0t
-LS0tLS0tDQpzdGF0aWMgaW50IA0Kc210dF9zZW5kX2ZpbGUoY2hhciAqIHBhdGhuYW1lKQ0Kew0K
-IHN0YXRpYyB1bnNpZ25lZCBjaGFyIEJ1ZmZlcltGSUxFX0JVRkZFUl9TSVpFXTsNCiBncnViX2Zp
-bGVfdCBmaWxlID0gMDsNCiBncnViX29mZl90IG9mcywgbGVuOw0KIHVuc2lnbmVkIGxvbmcgbG9u
-ZyBieXRlc19zZW50ID0gMDsNCiBmaWxlID0gZ3J1Yl9maWxlX29wZW4gKHBhdGhuYW1lKTsNCiAN
-CiBpZiAoIWZpbGUpDQogICAgew0KICAgICAgZ3J1Yl9kcHJpbnRmICgibWN1IiwiY2Fubm90IG9w
-ZW4gZmlsZSAlcyIsIHBhdGhuYW1lKTsNCiAgICAgIHJldHVybiAtMTsNCiAgICB9DQoNCg0KZ3J1
-Yl9kcHJpbnRmICgibWN1IiwiZmlsZSBzaXplIDogJWxsZCBcbiIsICh1bnNpZ25lZCBsb25nIGxv
-bmcpIGZpbGUtPnNpemUpOw0KDQoNCg0KDQpvZnMgPSAwOw0KbGVuID0gZmlsZS0+c2l6ZTsNCg0K
-ZmlsZS0+b2Zmc2V0ID0gMDsNCg0KDQp3aGlsZSAobGVuKQ0KICAgIHsNCiAgICAgIGdydWJfc3Np
-emVfdCBzejsNCiAgICAgIHN6ID0gZ3J1Yl9maWxlX3JlYWQgKGZpbGUsIEJ1ZmZlciwgKGxlbiA+
-IEZJTEVfQlVGRkVSX1NJWkUpID8gRklMRV9CVUZGRVJfU0laRSA6IGxlbik7DQogICAgICBpZiAo
-c3ogPCAwKQ0KCXsNCgkgIGdydWJfZHByaW50ZiAoIm1jdSIsInJlYWQgZXJyb3IgYXQgb2Zmc2V0
-ICVsbHU6ICVzXG4iLCBvZnMsIGdydWJfZXJybXNnKTsNCgkgIGJyZWFrOw0KCX0NCiNpZmRlZiBN
-Q1VERUJVRw0KICAgICBncnViX2dldGtleSgpOw0KICAgICAgZ3J1Yl9wcmludGYgKCJzZW5kaW5n
-IHBhY2sgJWxsdSBcbiIsIG9mcyk7DQojZW5kaWYNCiAgICAgIGlmKCFzbXR0X3NlbmRfcGFja2Fn
-ZSAoIEJ1ZmZlciwgc3opKQ0KCXsNCiAgICAgICAgICBieXRlc19zZW50ICs9c3o7DQoJICBpZiAo
-KHN6ID09IDApKQ0KCSAgYnJlYWs7DQogICAgICAgICAgb2ZzICs9IHN6Ow0KICAgICAgICAgIGxl
-biAtPSBzejsNCgl9DQoJZWxzZQ0KCXsNCgkgIGdydWJfZHByaW50ZigibWN1IiwgIkVycm9yIFNl
-bmRpbmcgUGFja2FnZVxuIik7DQogICAgICAgICAgYnJlYWs7DQoJfQ0KICAgIH0NCi8vZ3J1Yl9w
-cmludGYgKCJmaWxlIHNpemUgOiAlbGxkIFxuIiwgKHVuc2lnbmVkIGxvbmcgbG9uZykgZmlsZS0+
-c2l6ZSk7DQovL2dydWJfcHJpbnRmICgiQnl0ZXMgU2VuZHM6ICVsbGQgXG4iLCBieXRlc19zZW50
-KTsNCmdydWJfZmlsZV9jbG9zZSAoZmlsZSk7DQoNCnJldHVybiAwOw0KfQ0KLS0tLS0tLS0tLS0t
-LS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tDQoNCk5vdywgSSBu
-ZWVkIHRvIHJlYWQgdGhlIE9TIHBhcnRpdGlvbiBzZWN0b3JzIChub3QgZmlsZXMpLiBGb3IgZXhh
-bXBsZSwgZnJvbSBzZWN0b3IgMSB0byBzZWN0b3IgNTAwLiANCg0KSSdtIG5vdCBzdXJlIHdoaWNo
-IGZ1bmN0aW9uIHRvIHVzZSB0byBnZXQgdGhpcy4gRm9yIGV4YW1wbGUsIHRoZSBmdW5jdGlvbnMg
-InJlYWQiIGFuZCAid3JpdGUiIGluIGEgQy9DKysgTGludXggcHJvZ3JhbS4NCg0KSnVsaW8NCg0K
-DQoNCi0tLS0tT3JpZ2luYWwgTWVzc2FnZS0tLS0tDQpGcm9tOiBncnViLWRldmVsLWJvdW5jZXMr
-anVsaW8uY3J1ej1zbWFydG1hdGljLmNvbUBnbnUub3JnIFttYWlsdG86Z3J1Yi1kZXZlbC1ib3Vu
-Y2VzK2p1bGlvLmNydXo9c21hcnRtYXRpYy5jb21AZ251Lm9yZ10gT24gQmVoYWxmIE9mIFZsYWRp
-bWlyICdmLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28NClNlbnQ6IFdlZG5lc2RheSwgT2N0b2Jl
-ciAxMiwgMjAxMSA5OjQ5IFBNDQpUbzogVGhlIGRldmVsb3BtZW50IG9mIEdOVSBHUlVCDQpTdWJq
-ZWN0OiBSZTogUmVhZCBTZWN0b3JzDQoNCk9uIDEyLjEwLjIwMTEgMDU6MDMsIEp1bGlvIEFsYmVy
-dG8gQ3J1eiBCYXJyb3NvIHdyb3RlOg0KPg0KPiBEZWFyIGFsbCwNCj4NCj4gIA0KPg0KPiBJIGhh
-dmUgYSBtb2R1bGUgdG8gcmVhZCBzb21lIGJ5dGUgc2VjdG9ycyBmcm9tIGEgT1MgcGFydGl0aW9u
-IHRvIGdldCBhIA0KPiBIQVNIIGFuZCB2YWxpZGF0ZSB0aGUgT1MuDQo+DQo+ICANCj4NCj4gSSB0
-cnkgdG8gdXNlIGdydWJfZmlsZV9vcGVuIGFuZCBncnViX2Rpc2tfb3BlbiBmdW5jdGlvbiB3aXRo
-b3V0IHN1Y2Nlc3MuDQo+DQpBbmQgSSdtIHRlbGVwYXRoIHRvIGtub3cgd2hhdCBleGFjdGx5IHRo
-ZSBjb2RlIHlvdSdyZSB0cnlpbmcuIEFuZCBpZiB5b3UgY29kZSBmb3IgYW55dGhpbmcgaGF2ZSBh
-IGxvb2sgYXJvdW5kIGZvciB0aGUgdXNlIG9mIHRoZSBmdW5jdGlvbiBpbiBxdWVzdGlvbiBlLmcu
-IGluIG50bGRyLmMNCj4NCj4gIA0KPg0KPiBNeSBzeXN0ZW0gaGF2ZSB0d28gKDIpIGNvbXBhY3Qg
-Zmxhc2ggKGhhcmQgZGlzaykuIFRoZSBzeXN0ZW0gbXVzdCBib290IA0KPiB3aXRoIG9uZSBDRiBv
-ciB0d28gQ0YgKHdpdGggcHJpb3JpdHkgc2V0dXApLg0KPg0KPiAgDQo+DQo+IFRoYW5rcyBhbGws
-DQo+DQo+ICANCj4NCj4gSnVsaW8NCj4NCj4NCj4gX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX18NCj4gR3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3QNCj4gR3J1Yi1k
-ZXZlbEBnbnUub3JnDQo+IGh0dHBzOi8vbGlzdHMuZ251Lm9yZy9tYWlsbWFuL2xpc3RpbmZvL2dy
-dWItZGV2ZWwNCg0KDQotLQ0KUmVnYXJkcw0KVmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNl
-cmJpbmVua28NCg0KDQpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fXw0KR3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3QNCkdydWItZGV2ZWxAZ251Lm9yZw0KaHR0cHM6
-Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGluZm8vZ3J1Yi1kZXZlbA0K
+--f46d044518292024c004b039ba98
+Content-Type: text/plain; charset=UTF-8
+
+Hi all,
+        As discussed in #grub irc, I think going the --boot-directory way as
+phcoder suggested will lead to unnecessary complexity. I would prefer
+directly mentioning the path to grub_prefix dir, as in case of uefi installs
+the prefix dir could be anything (/efi/grub, /efi/grub2, /efi/grub_custom,
+/efi/redhat, /efi/ubuntu etc.). Using --boot-directory in such a case also
+requires --bootloader-id etc. to be provided.
+       Proper GRUB_PREFIX is required for video.lst and locale_dir setting
+in grub.cfg. The patch with --prefix option is at
+http://pastie.org/2763921. Please give your views.
+
+Regards.
+
+Keshav
+
+--f46d044518292024c004b039ba98
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+Hi all, <br>=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 As discussed in #gru=
+b irc, I think going the --boot-directory way as phcoder suggested will lea=
+d to unnecessary complexity. I would prefer directly mentioning the path to=
+ grub_prefix dir, as in case of uefi installs the prefix dir could be anyth=
+ing (/efi/grub, /efi/grub2, /efi/grub_custom, /efi/redhat, /efi/ubuntu etc.=
+). Using --boot-directory in such a case also requires --bootloader-id etc.=
+ to be provided. <br>
+
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 Proper GRUB_PREFIX is required for vid=
+eo.lst and locale_dir setting in grub.cfg. The patch with --prefix option i=
+s at <a href=3D"http://pastie.org/2763921">http://pastie.org/2763921</a> . =
+Please give your views.<br>
+<br>
+Regards.<br><br>Keshav<br>
+
+--f46d044518292024c004b039ba98--
 
