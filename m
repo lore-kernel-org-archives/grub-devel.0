@@ -1,49 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1RLKFW-00070W-8W
-	for mharc-grub-devel@gnu.org; Tue, 01 Nov 2011 15:43:54 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:48827)
+	id 1RLL6t-0008Oi-2m
+	for mharc-grub-devel@gnu.org; Tue, 01 Nov 2011 16:39:03 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:52800)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1RLKFT-0006zd-FU
-	for grub-devel@gnu.org; Tue, 01 Nov 2011 15:43:52 -0400
+	(envelope-from <Bremby@seznam.cz>) id 1RLL6q-0008OW-Sj
+	for grub-devel@gnu.org; Tue, 01 Nov 2011 16:39:02 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1RLKFQ-0004un-Sz
-	for grub-devel@gnu.org; Tue, 01 Nov 2011 15:43:51 -0400
-Received: from mail-wy0-f169.google.com ([74.125.82.169]:34995)
+	(envelope-from <Bremby@seznam.cz>) id 1RLL6o-0008Vf-Ao
+	for grub-devel@gnu.org; Tue, 01 Nov 2011 16:39:00 -0400
+Received: from mxl2.seznam.cz ([77.75.76.44]:38847)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1RLKFQ-0004tS-Mn
-	for grub-devel@gnu.org; Tue, 01 Nov 2011 15:43:48 -0400
-Received: by wyg24 with SMTP id 24so2649175wyg.0
-	for <grub-devel@gnu.org>; Tue, 01 Nov 2011 12:43:46 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	bh=zxyVSNq+AQWwp9NRRVfBZc+lwgKRg1fkWPfVqUq7yWI=;
-	b=EkSrJ2o4nLqLYMotpOZ0xx4ZXVr4keZ7txqBqCj5QZ2rY6+tpxfOm2vRbH0ml2SyPX
-	qaIEblLpxdC01WGUDX8VfffxLubbpRnvODl+xLC2+2GOU00bpaIWh+oSxlPCR2HI780n
-	aGE80iw97YjyuR20RZvY605WtGK3Duhlo32Lw=
-Received: by 10.227.209.69 with SMTP id gf5mr1244310wbb.13.1320176626738;
-	Tue, 01 Nov 2011 12:43:46 -0700 (PDT)
-Received: from debian.x201.phnet (gprs37.swisscom-mobile.ch. [193.247.250.37])
-	by mx.google.com with ESMTPS id fi11sm31907wbb.9.2011.11.01.12.43.44
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Tue, 01 Nov 2011 12:43:45 -0700 (PDT)
-Message-ID: <4EB04BEE.8080500@gmail.com>
-Date: Tue, 01 Nov 2011 20:43:42 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.2.23) Gecko/20111005 Iceowl/1.0b2 Icedove/3.1.15
-MIME-Version: 1.0
-To: grub-devel@gnu.org
-Subject: Re: porting info
-References: <15425.439.683-28710-676871465-1319806058@seznam.cz>
-In-Reply-To: <15425.439.683-28710-676871465-1319806058@seznam.cz>
-X-Enigmail-Version: 1.1.2
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig0EE0109C26C9784EAC56700D"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 74.125.82.169
+	(envelope-from <Bremby@seznam.cz>) id 1RLL6o-0008Su-5N
+	for grub-devel@gnu.org; Tue, 01 Nov 2011 16:38:58 -0400
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=beta; d=seznam.cz;
+	h=In-Reply-To:Received:Date:To:From:Subject:Mime-Version:Message-Id:Content-Transfer-Encoding:Content-Type:X-Country:X-Abuse:X-Seznam-User;
+	b=Y88lbafAfX9bsx7VFvOyTUCDzKRL1s6uuepvpR59HYN6QR3zE2IRYh0XR3pQRTujr
+	Mv9Az1IN7rHWl/N7IsMCkgkFnYbf0jj1nANn0JscocRaWT0hM/L5sdKo6j7bkkPFuMR
+	RsjOZjwpJC/gP8xxo16QqqdIjLq7nU7/ZheEnUY=
+In-Reply-To: <4EB04BEE.8080500@gmail.com>
+Received: from eddy.kolej.mff.cuni.cz (eddy.kolej.mff.cuni.cz
+	[78.128.198.216])	by email.seznam.cz (Email.Seznam.cz) with
+	HTTP	for Bremby@seznam.cz; Tue, 1 Nov 2011 21:35:42 +0100 (CET)
+Date: Tue, 01 Nov 2011 21:38:53 +0100 (CET)
+To: =?us-ascii?Q?The=20development=20of=20GNU=20GRUB?= <grub-devel@gnu.org>
+From: =?iso-8859-2?Q?Dominik=20T=E1borsk=FD?= <Bremby@seznam.cz>
+Subject: =?us-ascii?Q?Re=3A=20porting=20info?=
+Mime-Version: 1.0
+Message-Id: <15578.484.790-20957-551239258-1320179933@seznam.cz>
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain;	charset="utf-8"
+X-Country: --
+X-Abuse: abuse@seznam.cz
+X-Seznam-User: Bremby@seznam.cz
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-Received-From: 77.75.76.44
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -56,64 +46,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 01 Nov 2011 19:43:52 -0000
-
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig0EE0109C26C9784EAC56700D
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-On 28.10.2011 14:47, Dominik T=C3=A1borsk=C3=BD wrote:
-> Hi,
->
-> I am considering porting Grub2 to HelenOS system, which does not prefer=
- any standard API and instead has its own.
->
-> On the IRC channel a guy told me I need to port just grub-probe and gru=
-b-setup (please correct me if wrong). I am looking for some information, =
-overview or something that would help me understand how things work insid=
-e GRUB2.
->
-> Primarily I'd like to know what should be ported (files and stuff) and =
-a bit of guidance (like "don't try to fix that [...]").
->
-> Any help would be much appreciated.
->
-BTW I've just checked. GRUB2 is able to load HelenOS just fine (I used
-legacy_configfile). So porting is limited to compiling it under HelenOS.
-bdsh is obviously not enough to hold our build system or scripts. For
-the required dependencies see INSTALL. In case of more questions you can
-ask here.
-> Thanks in advance
->
-> Dominik
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
+X-List-Received-Date: Tue, 01 Nov 2011 20:39:02 -0000
 
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+> ------------ P=C5=AFvodn=C3=AD zpr=C3=A1va ------------
+> Od: Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com>
+> P=C5=99edm=C4=9Bt: Re: porting info
+> Datum: 01.11.2011 20:44:06
+> ----------------------------------------
+> On 28.10.2011 14:47, Dominik T=C3=A1borsk=C3=BD wrote:
+> > Hi,
+> >
+> > I am considering porting Grub2 to HelenOS system, which does not pr=
+efer any
+> standard API and instead has its own.
+> >
+> > On the IRC channel a guy told me I need to port just grub-probe and=
+ grub-setup
+> (please correct me if wrong). I am looking for some information, over=
+view or
+> something that would help me understand how things work inside GRUB2.=
+
+> >
+> > Primarily I'd like to know what should be ported (files and stuff) =
+and a bit
+> of guidance (like "don't try to fix that [...]").
+> >
+> > Any help would be much appreciated.
+> >
+> BTW I've just checked. GRUB2 is able to load HelenOS just fine (I use=
+d
+> legacy_configfile). So porting is limited to compiling it under Helen=
+OS.
+> bdsh is obviously not enough to hold our build system or scripts. For=
+
+> the required dependencies see INSTALL. 
+
+Yes, I know :-) But thanks for caring :-)
+PCC and binutils have already been ported, so I was advised to check th=
+em out, how has it been done. But I haven't had time, yet...
+
+> In case of more questions you can
+> ask here.
+
+Thanks a lot for this one...
 
 
-
---------------enig0EE0109C26C9784EAC56700D
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.11 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iF4EAREKAAYFAk6wS+4ACgkQNak7dOguQgnQ/wD+LYNuTcDiCuuvXM/MNESvXC0i
-M3IgWgIIRulG2WIhRlYA/jR4+ZJW18XZAPuQL2bYwnCu8pa09n9Oh1qgvGYey0b4
-=k2Zy
------END PGP SIGNATURE-----
-
---------------enig0EE0109C26C9784EAC56700D--
+Dominik
 
