@@ -1,37 +1,48 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1RLfbx-0003b8-W9
-	for mharc-grub-devel@gnu.org; Wed, 02 Nov 2011 14:32:29 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:49445)
+	id 1RLoAt-0007Tt-2V
+	for mharc-grub-devel@gnu.org; Wed, 02 Nov 2011 23:41:07 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:48157)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <james.leddy@ubuntu.com>) id 1RLfbv-0003aK-Rf
-	for grub-devel@gnu.org; Wed, 02 Nov 2011 14:32:28 -0400
+	(envelope-from <seth.goldberg@oracle.com>) id 1RLoAq-0007RZ-A0
+	for grub-devel@gnu.org; Wed, 02 Nov 2011 23:41:04 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <james.leddy@ubuntu.com>) id 1RLfbu-00031z-2f
-	for grub-devel@gnu.org; Wed, 02 Nov 2011 14:32:27 -0400
-Received: from youngberry.canonical.com ([91.189.89.112]:56429)
+	(envelope-from <seth.goldberg@oracle.com>) id 1RLoAn-0007ox-QR
+	for grub-devel@gnu.org; Wed, 02 Nov 2011 23:41:04 -0400
+Received: from acsinet15.oracle.com ([141.146.126.227]:26114)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <james.leddy@ubuntu.com>) id 1RLfbt-00031u-Uc
-	for grub-devel@gnu.org; Wed, 02 Nov 2011 14:32:26 -0400
-Received: from [71.46.235.243] (helo=[10.155.39.108])
-	by youngberry.canonical.com with esmtpsa
-	(TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.71)
-	(envelope-from <james.leddy@ubuntu.com>) id 1RLfbs-0003uf-8D
-	for grub-devel@gnu.org; Wed, 02 Nov 2011 18:32:24 +0000
-Message-ID: <4EB18C9B.7020407@ubuntu.com>
-Date: Wed, 02 Nov 2011 14:31:55 -0400
-From: "James M. Leddy" <james.leddy@ubuntu.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:7.0.1) Gecko/20110929 Thunderbird/7.0.1
-MIME-Version: 1.0
+	(envelope-from <seth.goldberg@oracle.com>) id 1RLoAn-0007oF-Lb
+	for grub-devel@gnu.org; Wed, 02 Nov 2011 23:41:01 -0400
+Received: from acsinet22.oracle.com (acsinet22.oracle.com [141.146.126.238])
+	by acsinet15.oracle.com (Switch-3.4.4/Switch-3.4.4) with ESMTP id
+	pA33evY2012053
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
+	for <grub-devel@gnu.org>; Thu, 3 Nov 2011 03:40:57 GMT
+Received: from acsmt357.oracle.com (acsmt357.oracle.com [141.146.40.157])
+	by acsinet22.oracle.com (8.14.4+Sun/8.14.4) with ESMTP id
+	pA33euS6018162
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NO)
+	for <grub-devel@gnu.org>; Thu, 3 Nov 2011 03:40:56 GMT
+Received: from abhmt111.oracle.com (abhmt111.oracle.com [141.146.116.63])
+	by acsmt357.oracle.com (8.12.11.20060308/8.12.11) with ESMTP id
+	pA33epex004896
+	for <grub-devel@gnu.org>; Wed, 2 Nov 2011 22:40:51 -0500
+Received: from bergsoft (/10.132.136.136)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Wed, 02 Nov 2011 20:40:50 -0700
+Date: Wed, 2 Nov 2011 20:39:44 -0700 (PDT)
+From: Seth Goldberg <seth.goldberg@oracle.com>
+X-X-Sender: sethg@bergsoft
 To: grub-devel@gnu.org
-Subject: Re: luks testing and source deb pkg
-References: <4EB0792D.6060701@canonical.com>
-	<CACB1AetBp9qjqaMWL3fpYeX-XaO3gFMJCOmauBHQH1=3B0OKWw@mail.gmail.com>
-In-Reply-To: <CACB1AetBp9qjqaMWL3fpYeX-XaO3gFMJCOmauBHQH1=3B0OKWw@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-X-Received-From: 91.189.89.112
+Subject: regexp should be a (weak, at least) dep of normal
+Message-ID: <alpine.GSO.2.00.1111022037390.2375@oretfbsg>
+User-Agent: Alpine 2.00 (GSO 1167 2008-08-23)
+MIME-Version: 1.0
+Content-Type: TEXT/PLAIN; format=flowed; charset=US-ASCII
+X-Source-IP: acsinet22.oracle.com [141.146.126.238]
+X-Auth-Type: Internal IP
+X-CT-RefId: str=0001.0A090205.4EB20D49.00B6,ss=1,re=0.000,fgs=0
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 1)
+X-Received-From: 141.146.126.227
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -44,89 +55,16 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 02 Nov 2011 18:32:29 -0000
+X-List-Received-Date: Thu, 03 Nov 2011 03:41:05 -0000
 
-On 11/02/2011 01:59 PM, Lukas Anzinger wrote:
-> Hi,
->
-> I'm currently also trying to use to the luks code from trunk by using
-> a modified Debian package and the latest source from the Bazaar
-> repository.
+Hi there,
 
-Please let me know where I can find this tree so that I can test myself. 
-Additionally, if you know if it should "just work" to just install the 
-Debian version to Ubuntu, please let me know. I'm a recent convert from 
-Fedora so a lot of this is new to me.
+   On #irc, there was a discussion about why globbing wasn't working when using 
+normal in a rescue image and the underlying cause was that the regexp module 
+wasn't loaded.  I think it would be a good idea to either make regexp an 
+explicit (so it's reflected in the modules.lst) or weak dependency (normal 
+does a mod_load of regexp) so that users aren't baffled by the missing 
+globbing functionality.  Any comments?
 
->
-> However after entering the password, the grub menu doesn't show up and
-> it states that the password is incorrect. I used 12345 which is
-> obviously very hard to misspell repeatedly. I then tried to insert the
-> master password from the LUKS partition directly into the source code
-> and luckily succeeded with that! I'll post the snippet and my
-> modifications to the package tomorrow if someone is interested. Since
-> there is practically no information about this in the internet, I'll
-> probably write a tutorial on how to do a full system encryption
-> "TrueCrypt style" (i.e. with an encrypted /boot partition).
-
-Expect one from me as well @ jmleddy.wordpress.com
->
-> So my question is, James, how did you create your encrypted partition
-> and what file system did you use?
->
-> I always use "cryptsetup luksFormat /dev/sda1" (on Debian Sid) which
-> uses aes-cbc-essiv as a default value AFAIK and ext3.
-
-That's exactly what I did, except with ext4. The file system shouldn't 
-matter in evaluating the password. From dmsetup table:
-
-aes-cbc-essiv:sha256
-
-> Could you also append your tared "debian" folder which generates the
-> grub package(s)?
-
-Sure thing when I have a little more time.
-
->
-> Regards,
->
-> Lukas
->
-> On Tue, Nov 1, 2011 at 23:56, James M. Leddy<james.leddy@canonical.com>  wrote:
->> Hi,
->>
->> I've successfully tested the luks code in ubuntu using a modified grub2
->> package. You can test yourself if you're already using crypted root and
->> separate /boot by rsying the /boot dev to the root filesyste, removing the
->> /etc/fstab entry, and running:
->>
->> # GRUB_CRYPTODISK_ENABLE=y grub-install --debug --modules=configfile
->> --modules=gcry_sha1 --modules=gcry_sha256 --modules=fshelp
->> --modules=biosdisk --modules=part_msdos --modules=linux --modules=ext2
->> --modules=help --modules=minicmd --modules=crypto --modules=cryptodisk
->> --modules=gcry_rijndael --modules=luks /dev/sda
->> # GRUB_CRYPTODISK_ENABLE=y update-grub
->>
->>
->> The merged source is available here:
->>
->> https://code.launchpad.net/~jm-leddy/+junk/grub-luks
->>
->> just do a :
->>
->>    $ bzr branch lp:~jm-leddy/+junk/grub-luks
->>    $ cd grub-luks
->> $ bzr builddeb
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> https://lists.gnu.org/mailman/listinfo/grub-devel
->>
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
-
+  --S
 
