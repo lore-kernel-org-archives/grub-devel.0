@@ -1,57 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1RM2d0-0008Jp-Rs
-	for mharc-grub-devel@gnu.org; Thu, 03 Nov 2011 15:07:06 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:36787)
+	id 1RMIeA-0005mC-Tz
+	for mharc-grub-devel@gnu.org; Fri, 04 Nov 2011 08:13:22 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:40839)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <demetrioussharpe@netscape.net>) id 1RM2cy-0008Ji-11
-	for grub-devel@gnu.org; Thu, 03 Nov 2011 15:07:04 -0400
+	(envelope-from <hahn@univention.de>) id 1RLtYF-0003Q7-MI
+	for grub-devel@gnu.org; Thu, 03 Nov 2011 05:25:36 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <demetrioussharpe@netscape.net>) id 1RM2cw-0003YD-Uu
-	for grub-devel@gnu.org; Thu, 03 Nov 2011 15:07:03 -0400
-Received: from imr-db03.mx.aol.com ([205.188.91.97]:40141)
+	(envelope-from <hahn@univention.de>) id 1RLtYE-0006xK-9x
+	for grub-devel@gnu.org; Thu, 03 Nov 2011 05:25:35 -0400
+Received: from mail.univention.de ([82.198.197.8]:1491)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <demetrioussharpe@netscape.net>) id 1RM2cw-0003Vk-SR
-	for grub-devel@gnu.org; Thu, 03 Nov 2011 15:07:02 -0400
-Received: from mtaout-mb06.r1000.mx.aol.com (mtaout-mb06.r1000.mx.aol.com
-	[172.29.41.70])
-	by imr-db03.mx.aol.com (8.14.1/8.14.1) with ESMTP id pA3J6k51018698;
-	Thu, 3 Nov 2011 15:06:46 -0400
-Received: from [127.0.0.1] (cpe-24-242-51-135.hot.res.rr.com [24.242.51.135])
-	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
-	(No client certificate requested)
-	by mtaout-mb06.r1000.mx.aol.com (MUA/Third Party Client Interface) with
-	ESMTPSA id 88371E0000A6; Thu,  3 Nov 2011 15:06:45 -0400 (EDT)
-Message-ID: <4EB2E63A.4030106@netscape.net>
-Date: Thu, 03 Nov 2011 14:06:34 -0500
-From: Dee Sharpe <demetrioussharpe@netscape.net>
-User-Agent: Mozilla/5.0 (Windows NT 6.1;
-	rv:7.0.1) Gecko/20110929 Thunderbird/7.0.1
+	(envelope-from <hahn@univention.de>) id 1RLtYE-0006wn-56
+	for grub-devel@gnu.org; Thu, 03 Nov 2011 05:25:34 -0400
+Received: from localhost (localhost [127.0.0.1])
+	by slugis.knut.univention.de (Postfix) with ESMTP id 771B3E5B10C;
+	Thu,  3 Nov 2011 10:25:28 +0100 (CET)
+Received: from localhost (localhost [127.0.0.1])
+	by slugis.knut.univention.de (Postfix) with ESMTP id 68E69E5B10F;
+	Thu,  3 Nov 2011 10:25:28 +0100 (CET)
+X-Virus-Scanned: by amavisd-new-2.6.1 (20080629) (Debian) at knut.univention.de
+Received: from mail.univention.de ([127.0.0.1])
+	by localhost (slugis.knut.univention.de [127.0.0.1]) (amavisd-new,
+	port 10024)
+	with ESMTP id Dv8GPj7YjRcJ; Thu,  3 Nov 2011 10:25:28 +0100 (CET)
+Received: from stave.knut.univention.de (stave.knut.univention.de
+	[192.168.0.191])
+	by slugis.knut.univention.de (Postfix) with ESMTPSA id 147ADE5B10C;
+	Thu,  3 Nov 2011 10:25:28 +0100 (CET)
+Received: by stave.knut.univention.de (Postfix, from userid 2260)
+	id 50C37180BA6; Thu,  3 Nov 2011 10:25:23 +0100 (CET)
+Date: Thu, 3 Nov 2011 10:25:23 +0100
+From: Philipp Hahn <hahn@univention.de>
+To: The development of GNU GRUB <grub-devel@gnu.org>, starous@volny.cz
+Subject: Re: [PATCH] EHCI driver - USB 2.0 support
+Message-ID: <20111103092507.GA29134@stave.knut.univention.de>
+References: <1309029199.2532.35.camel@pracovna>
+	<201106252151.12483.szymon@janc.net.pl>
+	<1309120668.3268.153.camel@pracovna> <4E28A149.4010008@gmail.com>
+	<1314463338.2555.56.camel@pracovna>
 MIME-Version: 1.0
-To: grub-devel@gnu.org, =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNl?=
-	=?UTF-8?B?cmJpbmVua28=?= <phcoder@gmail.com>
-Subject: Re: AFS and BFS removed. Unacceptable license.
-References: <4EABC96A.70904@gmail.com>
-	<E653F58A-12EE-411D-96D8-B6F033508D5C@netscape.net>
-	<4EAC1DCA.4040809@gmail.com>
-In-Reply-To: <4EAC1DCA.4040809@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-x-aol-global-disposition: G
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mx.aol.com;
-	s=20110426; t=1320347206;
-	bh=A6n+bTVPmONCaGUnZN5AFvFu3ZZNLIFkWqG1PtPVrOQ=;
-	h=From:To:Subject:Message-ID:Date:MIME-Version:Content-Type;
-	b=IRCZOnyx8/k0+aU8y/sBPPjA6VbDnv8JdtQubpd7zWamqw3DYfmigMyA9Yi0JJu7x
-	37Sbli9oEfW53R3KmDAewprd7bA/NDunnzfZJFaD/TcG/+vPmKE92tC05GDInvTOZK
-	zL9maDxKwgD4IEr08xbibwici9svoWA6xtAEYXeY=
-X-AOL-SCOLL-SCORE: 0:2:422229888:93952408  
-X-AOL-SCOLL-URL_COUNT: 0  
-x-aol-sid: 3039ac1d29464eb2e645117e
-X-AOL-IP: 24.242.51.135
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <1314463338.2555.56.camel@pracovna>
+Organization: Univention GmbH
+User-Agent: Mutt/1.5.18 (2008-05-17)
 Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by imr-db03.mx.aol.com id
-	pA3J6k51018698
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-X-Received-From: 205.188.91.97
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+X-Received-From: 82.198.197.8
+X-Mailman-Approved-At: Fri, 04 Nov 2011 08:13:21 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -64,34 +60,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 03 Nov 2011 19:07:04 -0000
+X-List-Received-Date: Thu, 03 Nov 2011 09:25:36 -0000
 
-On 10/29/2011 10:37 AM, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
-> On 29.10.2011 17:22, Dee Sharpe wrote:
->> Ok, so I'd assume that the AFS driver needs to be rewritten. Is it abs=
-olutely mandatory that copyright be assigned to the FSF?
->>
-> They need to be rewritten. Assignment can be discussed. I've already
-> done a part of BFS (using "practical file system design" book as a
-> reference) and since AFS is similar it can use same file with some
-> defines. So it should
-> Actually if you want to help what I need the most is the way of mkfs an=
-d
-> write to AFS (or as a variant something which already generates AFS wit=
-h
-> files on it like xorriso can do for iso9660) for automated testing purp=
-oses.
-> It has to run on my testing system (Debian GNU/Linux)
-Ok, I will see what I can find. I'm sure that this stuff is in the repo,=20
-it's just a matter of me finding where it's located.
+Hello,
 
+I had a look at your EHCI driver, while investigating why grub-1.99
+needs 2 minutes to load my 58 MB InitRd.
 
+On Sat, Aug 27, 2011 at 06:42:18PM +0200, Ale=C5=A1 Nesrsta wrote:
+> Changes in other files are still the same (more precisely, I hope - I
+> didn't check if there are some other unrelated changes from anybody els=
+e
+> in newest trunk revision...) - usb_ehci_110625_0.
+
+Compiling on x86_86 failed for me in grub-core/bus/usb/usbhub.c:104
+
+>  grub_dprintf ("usb", "Added new usb device: %08x, addr=3D%d\n",
+>    (grub_uint32_t)dev, i);
+
+because dev is a 64 bit pointer which GCC didn't like to cast to an
+uint32 with the compiler options used by Debian. I fixed this locally by
+changing those two lines to use '%p' instead of '%08x' and without the
+cast:
+
+  grub_dprintf ("usb", "Added new usb device: %p, addr=3D%d\n",
+    dev, i);
+
+Even without that I wasn't able to get EHCI working: If I insmod 'usbms'
+and 'ehci', no disk is detected. Only when I insmod 'ohci' is the stick
+detected. With 'set debug=3Dehci pager=3D1' I get some lines, before the
+screen is spammed with 'STATUS'-lines and the computer reboots.
+Did I miss something obvious or can I help debug this?
+
+Sincerely
+Philipp
 --=20
-
-Dee Sharpe
-
-The difference between what IS done
-&  what COULD be done is relational to
-what you ARE doing&  what you COULD be doing!
-
+Philipp Hahn           Open Source Software Engineer      hahn@univention=
+.de
+Univention GmbH        Linux for Your Business        fon: +49 421 22 232=
+- 0
+Mary-Somerville-Str.1  D-28359 Bremen                 fax: +49 421 22 232=
+-99
+                                                   http://www.univention.=
+de/
 
