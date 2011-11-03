@@ -1,51 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1RLyf8-0001c1-0w
-	for mharc-grub-devel@gnu.org; Thu, 03 Nov 2011 10:53:02 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:38575)
+	id 1RM1dN-00010j-5L
+	for mharc-grub-devel@gnu.org; Thu, 03 Nov 2011 14:03:25 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:60195)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1RLyez-0001bi-Mf
-	for grub-devel@gnu.org; Thu, 03 Nov 2011 10:53:00 -0400
+	(envelope-from <phcoder@gmail.com>) id 1RM1dE-0000jf-Qk
+	for grub-devel@gnu.org; Thu, 03 Nov 2011 14:03:21 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1RLyes-0005vQ-OG
-	for grub-devel@gnu.org; Thu, 03 Nov 2011 10:52:53 -0400
-Received: from mail-ww0-f49.google.com ([74.125.82.49]:46886)
+	(envelope-from <phcoder@gmail.com>) id 1RM1dC-0004qI-TE
+	for grub-devel@gnu.org; Thu, 03 Nov 2011 14:03:16 -0400
+Received: from mail-wy0-f169.google.com ([74.125.82.169]:46345)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1RLyes-0005vB-Gk
-	for grub-devel@gnu.org; Thu, 03 Nov 2011 10:52:46 -0400
-Received: by wwe3 with SMTP id 3so1511206wwe.30
-	for <grub-devel@gnu.org>; Thu, 03 Nov 2011 07:52:45 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1RM1dC-0004q7-Lg
+	for grub-devel@gnu.org; Thu, 03 Nov 2011 14:03:14 -0400
+Received: by wyg24 with SMTP id 24so1875516wyg.0
+	for <grub-devel@gnu.org>; Thu, 03 Nov 2011 11:03:14 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:x-enigmail-version:content-type;
-	bh=0iXOR/S0yscC2Y591rUBcGWLkjSUiAYOoCnOT6Yh7DI=;
-	b=v19FsNdcDzAfbzNVA47uQKRH360qkVS73bJycZf9KfoMm7H4yLNDxIdCJxcB3xhpPF
-	MBoBOZOTXJ+I7R1OYeDUNBQkl9lxrU8+x2i0scoVj3bjYzgBHzUn27ZtAIxlP5qrGCHN
-	Xj3xrsMbclY91jqk5Xqnr7ehSpsTejGZAAQJc=
-Received: by 10.227.197.71 with SMTP id ej7mr12218075wbb.15.1320331964169;
-	Thu, 03 Nov 2011 07:52:44 -0700 (PDT)
-Received: from debian.x201.phnet (gprs45.swisscom-mobile.ch. [193.247.250.45])
+	bh=81zRFmfCqK9puGFjJH59Cecw/WNQPmhyvZLmWtLUcYE=;
+	b=HVa/RyffHuK1BcJbbC+bpnDh0vXgwEG3p17A2EVougsx0otEEW6NguZvCOqsKzH1+M
+	mEXOOdZFa71qTes4FqbO+hWx7q7sNiZSH64BDvJIf/G0DrMu1Ad1i9Wr9UDDfKs/1LvY
+	QkzaWE0PmRG/vsjdKY0UCLkTfZYW/RRFF0lZ4=
+Received: by 10.227.202.140 with SMTP id fe12mr13099449wbb.27.1320343393237;
+	Thu, 03 Nov 2011 11:03:13 -0700 (PDT)
+Received: from debian.x201.phnet (gprs03.swisscom-mobile.ch. [193.247.250.3])
 	by mx.google.com with ESMTPS id
-	em4sm1751304wbb.20.2011.11.03.07.51.08
+	fw16sm11541198wbb.13.2011.11.03.11.03.11
 	(version=TLSv1/SSLv3 cipher=OTHER);
-	Thu, 03 Nov 2011 07:52:43 -0700 (PDT)
-Message-ID: <4EB2AA55.60408@gmail.com>
-Date: Thu, 03 Nov 2011 15:51:01 +0100
+	Thu, 03 Nov 2011 11:03:12 -0700 (PDT)
+Message-ID: <4EB2D75D.3020706@gmail.com>
+Date: Thu, 03 Nov 2011 19:03:09 +0100
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
 	rv:1.9.2.23) Gecko/20111010 Iceowl/1.0b2 Icedove/3.1.15
 MIME-Version: 1.0
 To: grub-devel@gnu.org
-Subject: Re: [Patch] Enable libzfs detection on Linux
-References: <37B025F9-45D9-4424-8458-6B40D2D5A249@gmail.com>	<4E4D42A8.4000503@gmail.com>
-	<DC3AA724-559C-4129-BFFC-5AA148E9BAC4@gmail.com>
-In-Reply-To: <DC3AA724-559C-4129-BFFC-5AA148E9BAC4@gmail.com>
+Subject: Re: [PATCH] Fix module relocation errors on PowerPC
+References: <20111018154817.752a92f6@kryten>
+In-Reply-To: <20111018154817.752a92f6@kryten>
 X-Enigmail-Version: 1.1.2
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="------------enig24579A0D5928589BB894077B"
+	boundary="------------enig70C35FEB569F2258E2B0E390"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 74.125.82.49
+X-Received-From: 74.125.82.169
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -58,308 +57,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 03 Nov 2011 14:53:00 -0000
+X-List-Received-Date: Thu, 03 Nov 2011 18:03:22 -0000
 
 This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig24579A0D5928589BB894077B
+--------------enig70C35FEB569F2258E2B0E390
+Content-Type: multipart/mixed;
+ boundary="------------030700070006060604000702"
+
+This is a multi-part message in MIME format.
+--------------030700070006060604000702
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On 14.09.2011 20:39, Zachary Bedell wrote:
-> Finally getting back to this & trying address concerns below:
+Please try the attached patch
+On 18.10.2011 06:48, Anton Blanchard wrote:
+> Hi,
 >
-> On Aug 18, 2011, at 12:49 PM, Vladimir '=CF=86-coder/phcoder' Serbinenk=
-o wrote:
->> > On 09.08.2011 19:48, Zachary Bedell wrote:
->>> >>=20
->>> >> * Scan /proc/mounts and /etc/mtab in addition to /etc/mnttab to di=
-scover mounted filesystems in grub_find_zpool_from_dir.
->> > /etc/mtab is just a regular file and in many cases is out-of-sync wi=
-th real state of affairs. Should be ignored altogether. Use of /etc/mntta=
-b is unfortunate but I know of no other way on other platforms (since I h=
-aven't looked into it).
-> Easy enough to remove mtab.
->
->>> >> These patches have been in use by a number of folks using ZfsOnLin=
-ux for some time, and they've been robust on those systems.  I've tried t=
-o ensure the changes won't impact non-Linux platforms, though I'm not sur=
-e I trust my knowledge of autoconf enough to be positive there are no sid=
-e effects.
->>> >>=20
->> > You forget the effect of other code changes (below)
->>> >> - FILE *mnttab =3D fopen ("/etc/mnttab", "r");
->>> >> +    FILE *mnttab;
->>> >> +    mnttab =3D fopen ("/proc/mounts", "r");
->> > /proc on FreeBSD is very different from Linux one. Don't try
->> > /proc/mounts except if you have Linux.
-> If I'm reading the pre-existing ifdef's there, the code added for /proc=
-/mounts wouldn't apply on FreeBSD (assuming the comments there aren't lyi=
-ng).  The ifdef around line 1399:
->
-> #if defined(HAVE_STRUCT_STATFS_F_FSTYPENAME) && defined(HAVE_STRUCT_STA=
-TFS_F_MNTFROMNAME)
->   /* FreeBSD and GNU/kFreeBSD.  */
->
-> would be hit on BSD and thus exclude the /proc/mounts code.  That said,=
- easy enough to add an extra '#ifdef __linux__' around the proc code so i=
-t doesn't fire on Solaris and yank the mtab code.
->
->>> >> -if [ "x`${grub_probe} --device ${GRUB_DEVICE} --target=3Dfs 2>/de=
-v/null || true`" =3D xbtrfs ]; then
->>> >> +LINUX_ROOT_FS=3D`${grub_probe} --device ${GRUB_DEVICE} --target=3D=
-fs 2>/dev/null || true`
->>> >> +LINUX_ROOT_STAT=3D`stat -f --printf=3D%T / || true`
->>> >> +
->>> >> +if [ "x${LINUX_ROOT_FS}" =3D xbtrfs ] || [ "x${LINUX_ROOT_STAT}" =
-=3D xbtrfs ]; then
->> > This changes logic for btrfs. I don't think it's necessary or good t=
-o
->> > just change it.
-> Looking back, I think this may have been the result of forward porting =
-this patch from an older Grub codebase.  I've changed it to restore the o=
-riginal btrfs logic from trunk.
->
->>> >> +if [ "x${LINUX_ROOT_FS}" =3D xzfs ]; then
->>> >> +  GRUB_CMDLINE_LINUX=3D"boot=3Dzfs \$bootfs ${GRUB_CMDLINE_LINUX}=
-"
->>> >> +fi
->>> >> +
->>> >>   fi
->>> >> +  if [ "x${LINUX_ROOT_FS}" =3D xzfs ]; then
->>> >> +    cat << EOF
->>> >> +	insmod zfsinfo
->>> >> +	zfs-bootfs (\$root) bootfs
->>> >> +EOF
->> > In this place $root refers to whereever kernel is. So if /boot is
->> > separate it will be wrong. Moreover you completely forget the possib=
-le
->> > subvolumes. One could have e.g.
->> > FreeBSD in /freebsd/@/...
->> > GNU/Linux in /gnu/linux/@
->> > /boot in /boot/@
->> > In this case $bootfs has to take subvolume into account.
->> > Also nothing guarantees that / is accessible from GRUB proper at all=
-=2E
->> > The ZFS in question may be on e.g. SAN. You need to figure parameter=
-s in
->> > 10_linux, not on boot time.
-> Taking a closer look at these, I don't think they're necessary with the=
- initrd scripts used by the current Linux implementations (one in Ubuntu =
-& the Dracut scripts in the ZFSonLinux distribution being the two I'm awa=
-re of).  The only thing required in the second half of 10_linux was the c=
-hange to exclude root=3D=E2=80=A6 and the ro attribute for ZFS.  Once gru=
-b loads kernel & initrd, the initrd does the work of finding the root poo=
-l and importing it using the full ZFS kernel module, so there's no need t=
-o use Grub's logic to do the same.
->
-> Remixed patch is attached.
->
-> grub-zfs-linux.patch
+> I tried grub2 on a POWER6 box and got:
 >
 >
-> diff --git a/configure.ac b/configure.ac
-> index e6d7265..3137869 100644
-> --- a/configure.ac
-> +++ b/configure.ac
-> @@ -295,9 +295,14 @@ else
->    AC_PATH_PROG(HELP2MAN, help2man)
->  fi
-> =20
-> +# The Solaris Portability Layer is required to link grub against zfs-l=
-ib on Linux.
-> +AC_CHECK_LIB([spl], [getextmntent], [ LIBS=3D"$LIBS -pthread -lspl"
-> +  AC_DEFINE([HAVE_LIBSPL], [1], [Define to 1 if you have the SPL libra=
-ry.])],)
-> +
->  # Check for functions and headers.
->  AC_CHECK_FUNCS(posix_memalign memalign asprintf vasprintf getextmntent=
-)
-> -AC_CHECK_HEADERS(libzfs.h libnvpair.h sys/param.h sys/mount.h sys/mntt=
-ab.h sys/mkdev.h)
-> +AC_CHECK_HEADERS(libzfs.h libnvpair.h sys/param.h sys/mount.h sys/mntt=
-ab.h sys/mkdev.h,[],[],[$ac_includes_default
-> +#include <zfs-linux/zfs_config.h>])
-> =20
-This will fail on Solaris or FreeBSD due to missing zfs-linux/zfs_config.=
-h.
->  AC_CHECK_MEMBERS([struct statfs.f_fstypename],,,[$ac_includes_default
->  #include <sys/param.h>
-> @@ -922,17 +927,19 @@ AC_CHECK_LIB([lzma], [lzma_code],
->                          [Define to 1 if you have the LZMA library.])],=
-)
->  AC_SUBST([LIBLZMA])
-> =20
-> -AC_CHECK_LIB([zfs], [libzfs_init],
-> -             [LIBZFS=3D"-lzfs"
-> -              AC_DEFINE([HAVE_LIBZFS], [1],
-> -                        [Define to 1 if you have the ZFS library.])],)=
-
-> -AC_SUBST([LIBZFS])
-> +# These libraries and zpool below are external to libzfs on Linux,
-> +# but usually internal or intrinsic on other platforms.
-> +AC_CHECK_LIB([avl], [avl_create], [LIBS=3D"$LIBS -lavl"])
-> +AC_CHECK_LIB([efi], [efi_alloc_and_init], [LIBS=3D"$LIBS -lefi"])
-> +AC_CHECK_LIB([unicode], [u8_strcmp], [LIBS=3D"$LIBS -lunicode"])
-> =20
-Why do you need those libraries? I see no reference to these functions.
-> -AC_CHECK_LIB([nvpair], [nvlist_print],
-> -             [LIBNVPAIR=3D"-lnvpair"
-> -              AC_DEFINE([HAVE_LIBNVPAIR], [1],
-> -                        [Define to 1 if you have the NVPAIR library.])=
-],)
-> +AC_CHECK_LIB([nvpair], [nvlist_print], [LIBS=3D"$LIBS -lnvpair" LIBNVP=
-AIR=3D"$LIBS"
-> +  AC_DEFINE([HAVE_LIBNVPAIR], [1], [Define to 1 if you have the NVPAIR=
- library.])],)
->  AC_SUBST([LIBNVPAIR])
-> +AC_CHECK_LIB([zpool], [zfs_prop_init], [LIBS=3D"$LIBS -lzpool"])
-> +AC_CHECK_LIB([zfs], [libzfs_init], [LIBS=3D"$LIBS -lzfs" LIBZFS=3D"$LI=
-BS"
-> +  AC_DEFINE([HAVE_LIBZFS], [1], [Define to 1 if you have the ZFS libra=
-ry.])],)
-> +AC_SUBST([LIBZFS])
-> =20
->  LIBS=3D""
-> =20
-> diff --git a/util/getroot.c b/util/getroot.c
-> index 7106458..592a02f 100644
-> --- a/util/getroot.c
-> +++ b/util/getroot.c
-> @@ -34,6 +34,17 @@
->  #include <stdint.h>
->  #include <grub/util/misc.h>
->  #include <grub/cryptodisk.h>
-> +#if defined(HAVE_LIBSPL) && defined(__linux__)
-> +# include <sys/ioctl.h>
-> +/*
-> + * The Solaris Compatibility Layer provides getextmntent on Linux, whi=
-ch is
-> + * required for grub-probe to recognize a native ZFS root filesystem o=
-n
-> + * a Linux system. This typedef is required because including the SPL
-> + * types.h here conflicts with an earlier Linux types.h inclusion.
-> + */
-> +  typedef unsigned int uint_t;
-> +# include <libspl/sys/mnttab.h>
-> +#endif
-> =20
->  #ifdef HAVE_DEVICE_MAPPER
->  # include <libdevmapper.h>
-> @@ -598,16 +609,16 @@ grub_guess_root_device (const char *dir)
->    struct stat st;
->    dev_t dev;
-> =20
-> -#ifdef __linux__
-> -  if (!os_dev)
-> -    os_dev =3D grub_find_root_device_from_mountinfo (dir, NULL);
-> -#endif /* __linux__ */
-> -
->  #if defined(HAVE_LIBZFS) && defined(HAVE_LIBNVPAIR)
->    if (!os_dev)
->      os_dev =3D find_root_device_from_libzfs (dir);
->  #endif
-> =20
-> +#ifdef __linux__
-> +  if (!os_dev)
-> +    os_dev =3D grub_find_root_device_from_mountinfo (dir, NULL);
-> +#endif /* __linux__ */
-> +
->    if (os_dev)
->      {
->        char *tmp =3D os_dev;
-> @@ -1399,7 +1410,7 @@ grub_find_zpool_from_dir (const char *dir, char *=
-*poolname, char **poolfs)
->      *poolname =3D xstrdup (mnt.f_mntfromname);
->    }
->  #elif defined(HAVE_GETEXTMNTENT)
-> -  /* Solaris.  */
-> +  /* Solaris and ZFSonLinux (but not FUSE).  */
->    {
->      struct stat st;
->      struct extmnttab mnt;
-> @@ -1407,7 +1418,17 @@ grub_find_zpool_from_dir (const char *dir, char =
-**poolname, char **poolfs)
->      if (stat (dir, &st) !=3D 0)
->        return;
-> =20
-> -    FILE *mnttab =3D fopen ("/etc/mnttab", "r");
-> +    FILE *mnttab =3D NULL;
-> +
-> +#ifdef __linux__
-> +    /* Look in proc only for Linux.  Solaris (and anything else with=20
-> +       HAVE_GETEXTMNTENT) won't need it. */
-> +    mnttab =3D fopen ("/proc/mounts", "r");
-> +#endif
-> +
-> +    if (! mnttab)
-> +      mnttab =3D fopen ("/etc/mnttab", "r");
-> +
->      if (! mnttab)
->        return;
-> =20
-> diff --git a/util/grub.d/10_linux.in b/util/grub.d/10_linux.in
-> index 97e7c65..5624607 100644
-> --- a/util/grub.d/10_linux.in
-> +++ b/util/grub.d/10_linux.in
-> @@ -51,12 +51,15 @@ else
->    LINUX_ROOT_DEVICE=3DUUID=3D${GRUB_DEVICE_UUID}
->  fi
-> =20
-> -if [ "x`${grub_probe} --device ${GRUB_DEVICE} --target=3Dfs 2>/dev/nul=
-l || true`" =3D xbtrfs ]; then
-> +LINUX_ROOT_FS=3D`${grub_probe} --device ${GRUB_DEVICE} --target=3Dfs 2=
->/dev/null || true`
-> +if [ "x${LINUX_ROOT_FS}" =3D xbtrfs ] ; then
->    rootsubvol=3D"`make_system_path_relative_to_its_root /`"
->    rootsubvol=3D"${rootsubvol#/}"
->    if [ "x${rootsubvol}" !=3D x ]; then
->      GRUB_CMDLINE_LINUX=3D"rootflags=3Dsubvol=3D${rootsubvol} ${GRUB_CM=
-DLINE_LINUX}"
->    fi
-> +elif [ "x${LINUX_ROOT_FS}" =3D xzfs ]; then
-> +  GRUB_CMDLINE_LINUX=3D"boot=3Dzfs ${GRUB_CMDLINE_LINUX}"
->  fi
-> =20
->  linux_entry ()
-> @@ -113,10 +116,16 @@ EOF
->      fi
->      printf '%s\n' "${prepare_boot_cache}"
->    fi
-> +  if [ "x${LINUX_ROOT_FS}" =3D xzfs ]; then
-> +    # ZFS doesn't want root=3D... or read-only.
-> +    rootentry=3D""
-> +  else
-> +    rootentry=3D"root=3D${linux_root_device_thisversion} ro"
-> +  fi
->    message=3D"$(gettext_printf "Loading Linux %s ..." ${version})"
->    cat << EOF
->  	echo	'$message'
-> -	linux	${rel_dirname}/${basename} root=3D${linux_root_device_thisversi=
-on} ro ${args}
-> +	linux	${rel_dirname}/${basename} ${rootentry} ${args}
->  EOF
->    if test -n "${initrd}" ; then
->      message=3D"$(gettext_printf "Loading initial ramdisk ...")"
+> Welcome to GRUB!
+>
+> error: relocation overflow.
+> Entering rescue mode...
 >
 >
+> Modules (and therefore the heap) need to be close to the executable to
+> avoid requiring more complicated relocations. This patch uses the same
+> method sparc does and puts the heap directly above the executable.
 >
+> We use the OF stack so we don't need to reserve any memory for it. Is
+> it time to create GRUB_MACHINE_POWERPC?
 >
-> FWIW, my commit comment locally for this was:
->  * Adjusts autoconf logic to properly detect libzfs on Linux.
->  * Includes additional headers necessary for libspl.
->  * Changes order that filesystems are detected in to allow ZFS a chance=
- to be found.
->  * Add necessary boot parameters & detection logic to grub.d script for=
- Linux.
->
-> Sorry for the interminable delay in getting back to this.  Debugging th=
-is took a rather "creative" turn as I found a few more cases where pools =
-that worked in the ZFS driver were rejected by Grub.  I have a second pat=
-ch that fixes a number of these cases which I'll be posting shortly.
->
-> Best regards,
-> Zac Bedell
->
+> Anton
 >
 >
 > _______________________________________________
@@ -373,8 +103,246 @@ Regards
 Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
+--------------030700070006060604000702
+Content-Type: text/x-diff;
+ name="ppc_tramp.diff"
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: attachment;
+ filename="ppc_tramp.diff"
 
---------------enig24579A0D5928589BB894077B
+=3D=3D=3D modified file 'grub-core/kern/dl.c'
+--- grub-core/kern/dl.c	2011-07-06 15:40:36 +0000
++++ grub-core/kern/dl.c	2011-11-03 17:54:44 +0000
+@@ -233,7 +233,7 @@
+   unsigned i;
+   Elf_Shdr *s;
+   grub_size_t tsize =3D 0, talign =3D 1;
+-#ifdef __ia64__
++#if defined (__ia64__) || defined (__powerpc__)
+   grub_size_t tramp;
+   grub_size_t got;
+ #endif
+@@ -248,9 +248,9 @@
+ 	talign =3D s->sh_addralign;
+     }
+=20
+-#ifdef __ia64__
++#if defined (__ia64__) || defined (__powerpc__)
+   grub_arch_dl_get_tramp_got_size (e, &tramp, &got);
+-  tramp *=3D GRUB_IA64_DL_TRAMP_SIZE;
++  tramp *=3D GRUB_ARCH_DL_TRAMP_SIZE;
+   got *=3D sizeof (grub_uint64_t);
+   tsize +=3D ALIGN_UP (tramp, GRUB_ARCH_DL_TRAMP_ALIGN);
+   if (talign < GRUB_ARCH_DL_TRAMP_ALIGN)
+@@ -316,7 +316,7 @@
+ 	  mod->segment =3D seg;
+ 	}
+     }
+-#ifdef __ia64__
++#if defined (__ia64__) || defined (__powerpc__)
+   ptr =3D (char *) ALIGN_UP ((grub_addr_t) ptr, GRUB_ARCH_DL_TRAMP_ALIGN=
+);
+   mod->tramp =3D ptr;
+   ptr +=3D tramp;
+@@ -575,15 +575,9 @@
+ static void
+ grub_dl_flush_cache (grub_dl_t mod)
+ {
+-  grub_dl_segment_t seg;
+-
+-  for (seg =3D mod->segment; seg; seg =3D seg->next) {
+-    if (seg->size) {
+-      grub_dprintf ("modules", "flushing 0x%lx bytes at %p\n",
+-		    (unsigned long) seg->size, seg->addr);
+-      grub_arch_sync_caches (seg->addr, seg->size);
+-    }
+-  }
++  grub_dprintf ("modules", "flushing 0x%lx bytes at %p\n",
++		(unsigned long) mod->sz, mod->base);
++  grub_arch_sync_caches (mod->base, mod->sz);
+ }
+=20
+ /* Load a module from core memory.  */
+
+=3D=3D=3D modified file 'grub-core/kern/ia64/dl.c'
+--- grub-core/kern/ia64/dl.c	2011-05-08 15:07:40 +0000
++++ grub-core/kern/ia64/dl.c	2011-11-03 17:52:40 +0000
+@@ -104,13 +104,13 @@
+     }
+ }
+=20
+-static grub_uint8_t nopm[5] =3D
++static const grub_uint8_t nopm[5] =3D
+   {
+     /* [MLX]       nop.m 0x0 */
+     0x05, 0x00, 0x00, 0x00, 0x01
+   };
+=20
+-static grub_uint8_t jump[0x20] =3D
++static const grub_uint8_t jump[0x20] =3D
+   {
+     /* ld8 r16=3D[r15],8 */
+     0x02, 0x80, 0x20, 0x1e, 0x18, 0x14,
+
+=3D=3D=3D modified file 'grub-core/kern/powerpc/dl.c'
+--- grub-core/kern/powerpc/dl.c	2010-01-03 22:05:07 +0000
++++ grub-core/kern/powerpc/dl.c	2011-11-03 17:52:01 +0000
+@@ -37,6 +37,65 @@
+   return GRUB_ERR_NONE;
+ }
+=20
++void
++grub_arch_dl_get_tramp_got_size (const void *ehdr, grub_size_t *tramp,
++				 grub_size_t *got)
++{
++  const Elf_Ehdr *e =3D ehdr;
++  const Elf_Shdr *s;
++  Elf_Word entsize;
++  unsigned i;
++
++  *tramp =3D 0;
++  *got =3D 0;
++
++  /* Find a symbol table.  */
++  for (i =3D 0, s =3D (const Elf_Shdr *) ((const char *) e + e->e_shoff)=
+;
++       i < e->e_shnum;
++       i++, s =3D (const Elf_Shdr *) ((const char *) s + e->e_shentsize)=
+)
++    if (s->sh_type =3D=3D SHT_SYMTAB)
++      break;
++
++  if (i =3D=3D e->e_shnum)
++    return;
++
++  entsize =3D s->sh_entsize;
++
++  for (i =3D 0, s =3D (const Elf_Shdr *) ((const char *) e + e->e_shoff)=
+;
++       i < e->e_shnum;
++       i++, s =3D (const Elf_Shdr *) ((const char *) s + e->e_shentsize)=
+)
++    if (s->sh_type =3D=3D SHT_RELA)
++      {
++	const Elf_Rela *rel, *max;
++=09
++	for (rel =3D (const Elf_Rela *) ((const char *) e + s->sh_offset),
++	       max =3D rel + s->sh_size / s->sh_entsize;
++	     rel < max;
++	     rel++)
++	  if (ELF_R_TYPE (rel->r_info) =3D=3D R_PPC_REL24)
++	    (*tramp)++;
++=09
++      }
++
++  return;
++}
++
++/* For low-endian reverse lis and addr_high as well as ori and addr_low.=
+ */
++struct trampoline
++{
++  grub_uint32_t lis;
++  grub_uint32_t ori;
++  grub_uint32_t mtctr;
++  grub_uint32_t bctr;
++};
++
++static const struct trampoline trampoline_template =3D=20
++  {
++    0x3c000000,
++    0x60000000,
++    0x7c0903a6,
++    0x4e800420,
++  };
+=20
+ /* Relocate symbols.  */
+ grub_err_t
+@@ -46,6 +105,7 @@
+   Elf_Shdr *s;
+   Elf_Word entsize;
+   unsigned i;
++  struct trampoline *tptr =3D mod->tramp;
+=20
+   /* Find a symbol table.  */
+   for (i =3D 0, s =3D (Elf_Shdr *) ((char *) e + e->e_shoff);
+@@ -105,6 +165,18 @@
+ 		    {
+ 		      Elf_Sword delta =3D value - (Elf_Word) addr;
+=20
++		      //if (delta << 6 >> 6 !=3D delta)
++		      {
++			COMPILE_TIME_ASSERT (sizeof (struct trampoline)
++					     =3D=3D GRUB_ARCH_DL_TRAMP_SIZE);
++			grub_memcpy (tptr, &trampoline_template,
++				     sizeof (*tptr));
++			delta =3D (grub_uint8_t *) tptr - (grub_uint8_t *) addr;
++			tptr->lis |=3D (((value) >> 16) & 0xffff);
++			tptr->ori |=3D ((value) & 0xffff);
++			tptr++;
++		      }
++		=09
+ 		      if (delta << 6 >> 6 !=3D delta)
+ 			return grub_error (GRUB_ERR_BAD_MODULE, "relocation overflow");
+ 		      *addr =3D (*addr & 0xfc000003) | (delta & 0x3fffffc);
+
+=3D=3D=3D modified file 'include/grub/dl.h'
+--- include/grub/dl.h	2011-06-23 22:29:21 +0000
++++ include/grub/dl.h	2011-11-03 17:54:10 +0000
+@@ -136,11 +136,12 @@
+   Elf_Sym *symtab;
+   void (*init) (struct grub_dl *mod);
+   void (*fini) (void);
+-#ifdef __ia64__
++#if defined (__ia64__) || defined (__powerpc__)
+   void *got;
+   void *tramp;
+ #endif
+   void *base;
++  grub_size_t sz;
+   struct grub_dl *next;
+ };
+ typedef struct grub_dl *grub_dl_t;
+@@ -176,10 +177,20 @@
+ grub_ia64_dl_get_tramp_got_size (const void *ehdr, grub_size_t *tramp,
+ 				 grub_size_t *got);
+=20
+-#ifdef __ia64__
++#if defined (__ia64__)
+ #define GRUB_ARCH_DL_TRAMP_ALIGN 16
+ #define GRUB_ARCH_DL_GOT_ALIGN 16
+ #define grub_arch_dl_get_tramp_got_size grub_ia64_dl_get_tramp_got_size
++#else
++void
++grub_arch_dl_get_tramp_got_size (const void *ehdr, grub_size_t *tramp,
++				 grub_size_t *got);
++#endif
++
++#ifdef __powerpc__
++#define GRUB_ARCH_DL_TRAMP_SIZE 16
++#define GRUB_ARCH_DL_TRAMP_ALIGN 4
++#define GRUB_ARCH_DL_GOT_ALIGN 4
+ #endif
+=20
+ #endif
+
+=3D=3D=3D modified file 'include/grub/kernel.h'
+--- include/grub/kernel.h	2011-10-18 13:21:51 +0000
++++ include/grub/kernel.h	2011-11-03 17:27:25 +0000
+@@ -34,7 +34,7 @@
+ struct grub_module_header
+ {
+   /* The type of object.  */
+-  grub_uint8_t type;
++  grub_uint32_t type;
+   /* The size of object (including this header).  */
+   grub_uint32_t size;
+ };
+
+
+--------------030700070006060604000702--
+
+--------------enig70C35FEB569F2258E2B0E390
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -383,10 +351,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.11 (GNU/Linux)
 Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-iF4EAREKAAYFAk6yqlUACgkQNak7dOguQgnnHQD8C1o7KiLfMHOEFqJ9UCfa4rVP
-mnWDVjPyytRh7uJbmbwBAJkIx/RQUw2+TTAhtqPl+waKhb2qU7FzOTrDrAHnHyhg
-=sSUJ
+iF4EAREKAAYFAk6y110ACgkQNak7dOguQgngrgD/e61lALPUT2mccmuVannyhWt2
+Yd9PTj0DKFK8TuxRxCIA/i6u2jcR/H//qrOuMIsOC2Wt6jp/DGrkqMsGZ85qaJcG
+=J36w
 -----END PGP SIGNATURE-----
 
---------------enig24579A0D5928589BB894077B--
+--------------enig70C35FEB569F2258E2B0E390--
 
