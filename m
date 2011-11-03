@@ -1,55 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1RLuAc-00033B-4Y
-	for mharc-grub-devel@gnu.org; Thu, 03 Nov 2011 06:05:14 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:50781)
+	id 1RLuxV-0003KC-9E
+	for mharc-grub-devel@gnu.org; Thu, 03 Nov 2011 06:55:45 -0400
+Received: from eggs.gnu.org ([140.186.70.92]:58707)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <johan.lenthamre@saabgroup.com>) id 1RLuAW-00030y-4I
-	for Grub-devel@gnu.org; Thu, 03 Nov 2011 06:05:11 -0400
+	(envelope-from <phcoder@gmail.com>) id 1RLuxR-0003JF-PJ
+	for grub-devel@gnu.org; Thu, 03 Nov 2011 06:55:42 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <johan.lenthamre@saabgroup.com>) id 1RLuAQ-0000yC-R3
-	for Grub-devel@gnu.org; Thu, 03 Nov 2011 06:05:08 -0400
-Received: from weald.air.saab.se ([136.163.212.3]:45589)
+	(envelope-from <phcoder@gmail.com>) id 1RLuxQ-000451-Ld
+	for grub-devel@gnu.org; Thu, 03 Nov 2011 06:55:41 -0400
+Received: from mail-ww0-f41.google.com ([74.125.82.41]:39415)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <johan.lenthamre@saabgroup.com>) id 1RLuAQ-0000x0-I1
-	for Grub-devel@gnu.org; Thu, 03 Nov 2011 06:05:02 -0400
-Received: from mailhub1.air.saab.se ([136.163.213.4])
-	by weald.air.saab.se (8.13.6/8.13.6) with ESMTP id pA3A4sCC011599
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NO)
-	for <Grub-devel@gnu.org>; Thu, 3 Nov 2011 11:04:54 +0100
-Received: from corpappl743.corp.saab.se ([136.163.101.18])
-	by mailhub1.air.saab.se (8.13.8/8.13.8) with ESMTP id pA3A4nVR028604
-	for <Grub-devel@gnu.org>; Thu, 3 Nov 2011 11:04:49 +0100
-Received: from CORPAPPL747.corp.saab.se ([169.254.4.228]) by
-	corpappl743.corp.saab.se ([136.163.101.18]) with mapi id 14.01.0289.001;
-	Thu, 3 Nov 2011 11:04:49 +0100
-From: Lenthamre Johan <johan.lenthamre@saabgroup.com>
-To: "Grub-devel@gnu.org" <Grub-devel@gnu.org>
-Subject: Stall due to babble when reading card ATR from CCID device using UHCI
-Thread-Topic: Stall due to babble when reading card ATR from CCID device
-	using UHCI
-Thread-Index: AcyaEAQR4WnEWUbjTZKq2TCe+2f3eA==
-Date: Thu, 3 Nov 2011 10:04:47 +0000
-Message-ID: <337158B407DC184B80C1AAF740ABE8A701B2BD@corpappl747.corp.saab.se>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-x-originating-ip: [139.58.77.171]
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+	(envelope-from <phcoder@gmail.com>) id 1RLuxQ-00044w-Gj
+	for grub-devel@gnu.org; Thu, 03 Nov 2011 06:55:40 -0400
+Received: by wwf27 with SMTP id 27so425572wwf.0
+	for <grub-devel@gnu.org>; Thu, 03 Nov 2011 03:55:39 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	bh=q/7kOh8IIO9yXytPn3LZa6pBGTQKtdluZKA5DrkDFA0=;
+	b=f6y21f0BeVEWryYkRKAF5KPCfyILMYB/AzVauvl+IvaxuYjwFJMsTGBXxkFNldCcR7
+	XTNqDgPTdysyb3+7/ZiS7FAtDaouztb/qN/yT+whOM0aRNUapRuCSIYmfpFCO0kDgeDP
+	S/w78gh/EyAKGPN2IMlEhswf7eDZMhHg4QaLA=
+Received: by 10.216.159.146 with SMTP id s18mr7246559wek.93.1320317739564;
+	Thu, 03 Nov 2011 03:55:39 -0700 (PDT)
+Received: from debian.x201.phnet (gprs13.swisscom-mobile.ch. [193.247.250.13])
+	by mx.google.com with ESMTPS id
+	a27sm9425817wbp.16.2011.11.03.03.55.37
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Thu, 03 Nov 2011 03:55:38 -0700 (PDT)
+Message-ID: <4EB27328.4090804@gmail.com>
+Date: Thu, 03 Nov 2011 11:55:36 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
+	rv:1.9.2.23) Gecko/20111010 Iceowl/1.0b2 Icedove/3.1.15
 MIME-Version: 1.0
-X-Saab-MailScanner-Information: Please contact the ISP for more information
-X-Saab-MailScanner-ID: pA3A4nVR028604
-X-Saab-MailScanner: Found to be clean
-X-Saab-MailScanner-SpamCheck: not spam (whitelisted),
-	SpamAssassin (not cached, score=0.293, required 5, BAYES_00 -0.50,
-	RDNS_NONE 0.79)
-X-Saab-MailScanner-From: johan.lenthamre@saabgroup.com
-X-Greylist: Sender IP whitelisted, not delayed by milter-greylist-4.0rc2
-	(weald.air.saab.se [136.163.212.3]);
-	Thu, 03 Nov 2011 11:04:54 +0100 (CET)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-X-Received-From: 136.163.212.3
+To: grub-devel@gnu.org
+Subject: Re: luks testing and source deb pkg
+References: <4EB0792D.6060701@canonical.com>	<CACB1AetBp9qjqaMWL3fpYeX-XaO3gFMJCOmauBHQH1=3B0OKWw@mail.gmail.com>	<4EB18C9B.7020407@ubuntu.com>
+	<CACB1AevF1npM7KMDfP+QmwpvWXw-976pnvj5r+6noCduCQqE9w@mail.gmail.com>
+In-Reply-To: <CACB1AevF1npM7KMDfP+QmwpvWXw-976pnvj5r+6noCduCQqE9w@mail.gmail.com>
+X-Enigmail-Version: 1.1.2
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig57408FF1D6169CD09E662337"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+X-Received-From: 74.125.82.41
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,41 +58,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 03 Nov 2011 10:05:12 -0000
+X-List-Received-Date: Thu, 03 Nov 2011 10:55:43 -0000
 
-Hi,
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig57408FF1D6169CD09E662337
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-When reading card ATR from a CCID device (RDR_to_PC_DataBlock), the bulk-in=
- endpoint is stalled due to babble. I still get the complete ATR though. I'=
-ve successfully issued other commands, such as PC_to_RDR_GetSlotStatus and =
-read back the result ok. The reader is a 2.0 device plugged into a 1.1 cont=
-roller using GRUB's UHCI driver. The TD status is 0x18500009; stall + babbl=
-e. I am not really sure where to go from here or where to start looking. An=
-y hints are appreciated.
+On 03.11.2011 07:47, Lukas Anzinger wrote:
+> Do you mean the core.img created from the latest revision without any
+> modifications?
+No, I mean to send to me a LUKS image with which GRUB2 doesn't work.
 
-Clear halt doesn't solve the issue.
-
-BR
-
-/Johan
-
----------------------------------------
-Johan Lenthamre
-Software Engineer
-Command and Control Systems Division
-Security and Defence Solutions
-Telephone: +46 8 5808 4818
-Mobile: +46 73 437 4818
-johan.lenthamre@saabgroup.com=20
-Saab
-Nettov=E4gen 6
-SE-175 88 J=E4rf=E4lla
-www.saabgroup.com=20
----------------------------------------
-This e-mail is private and confidential between the sender and the addresse=
-e. In the event of misdirection, the recipient is prohibited from using, co=
-pying or disseminating it or any information in it. Please notify the above=
- of any such misdirection.
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
+
+--------------enig57408FF1D6169CD09E662337
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.11 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+
+iF4EAREKAAYFAk6ycygACgkQNak7dOguQgnEuQD/QG5Za6o05gU0/E9JBmi1URoX
+CaqSwpiEZox/Sy/yZAcBAJjW78bmHi1t2PCx6xIpzwfOMuzXFlvGqTcyy6AypoU6
+=Bqdo
+-----END PGP SIGNATURE-----
+
+--------------enig57408FF1D6169CD09E662337--
 
