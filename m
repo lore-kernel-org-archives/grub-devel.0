@@ -1,34 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1RMRCt-0001wo-Hx
-	for mharc-grub-devel@gnu.org; Fri, 04 Nov 2011 17:21:47 -0400
-Received: from eggs.gnu.org ([140.186.70.92]:35622)
+	id 1RMw3S-0007dG-Ul
+	for mharc-grub-devel@gnu.org; Sun, 06 Nov 2011 01:18:06 -0500
+Received: from eggs.gnu.org ([140.186.70.92]:34212)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <starous@volny.cz>) id 1RMRCr-0001wi-7i
-	for grub-devel@gnu.org; Fri, 04 Nov 2011 17:21:46 -0400
+	(envelope-from <development@efficientek.com>) id 1RMw3Q-0007bZ-QW
+	for grub-devel@gnu.org; Sun, 06 Nov 2011 01:18:05 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <starous@volny.cz>) id 1RMRCp-0006yQ-Lw
-	for grub-devel@gnu.org; Fri, 04 Nov 2011 17:21:45 -0400
-Received: from [178.17.94.131] (port=38555 helo=mail.generalnet.cz)
+	(envelope-from <development@efficientek.com>) id 1RMw3Q-0005gA-0M
+	for grub-devel@gnu.org; Sun, 06 Nov 2011 01:18:04 -0500
+Received: from mail-gx0-f169.google.com ([209.85.161.169]:53262)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <starous@volny.cz>) id 1RMRCp-0006xE-FB
-	for grub-devel@gnu.org; Fri, 04 Nov 2011 17:21:43 -0400
-Received: from [192.168.4.2] (unknown [192.168.200.11])
-	by mail.generalnet.cz (Postfix) with ESMTP id 9C438318D
-	for <grub-devel@gnu.org>; Fri,  4 Nov 2011 22:21:29 +0100 (CET)
-Subject: Re: Stall due to babble when reading card ATR from CCID device
-	using UHCI
-From: =?UTF-8?Q?Ale=C5=A1?= Nesrsta <starous@volny.cz>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-In-Reply-To: <337158B407DC184B80C1AAF740ABE8A701B2BD@corpappl747.corp.saab.se>
-References: <337158B407DC184B80C1AAF740ABE8A701B2BD@corpappl747.corp.saab.se>
-Content-Type: text/plain; charset="UTF-8"
-Date: Fri, 04 Nov 2011 22:21:29 +0100
-Message-ID: <1320441689.19968.52.camel@pracovna>
+	(envelope-from <development@efficientek.com>) id 1RMw3P-0005g2-UA
+	for grub-devel@gnu.org; Sun, 06 Nov 2011 01:18:03 -0500
+Received: by ggnh4 with SMTP id h4so4649033ggn.0
+	for <grub-devel@gnu.org>; Sat, 05 Nov 2011 23:18:02 -0700 (PDT)
+Received: by 10.236.185.228 with SMTP id u64mr28266809yhm.91.1320560282416;
+	Sat, 05 Nov 2011 23:18:02 -0700 (PDT)
+Received: from crass-z570.?null? (cpe-70-113-31-121.austin.res.rr.com.
+	[70.113.31.121])
+	by mx.google.com with ESMTPS id 32sm24213313anu.10.2011.11.05.23.18.01
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Sat, 05 Nov 2011 23:18:01 -0700 (PDT)
+Date: Sun, 6 Nov 2011 01:17:58 -0500
+From: Glenn Washburn <development@efficientek.com>
+To: grub-devel@gnu.org
+Subject: [PATCH] Add comments to rescue parser
+Message-ID: <4eb62699.2015640a.1e6f.79c7@mx.google.com>
+X-Mailer: Claws Mail 3.7.10 (GTK+ 2.24.6; x86_64-pc-linux-gnu)
 Mime-Version: 1.0
-X-Mailer: Evolution 2.30.3 
-Content-Transfer-Encoding: quoted-printable
+Content-Type: multipart/mixed; boundary="MP_/QxcwLrQj=exVWkbS9_/u+Te"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 178.17.94.131
+X-Received-From: 209.85.161.169
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -41,64 +43,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 04 Nov 2011 21:21:46 -0000
+X-List-Received-Date: Sun, 06 Nov 2011 06:18:05 -0000
 
-Hi,
+--MP_/QxcwLrQj=exVWkbS9_/u+Te
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-AFAIK, the babble is fatal bus error which should not normally occur, so
-if You get it regularly, there is probably something wrong in protocol
-data / parameters / request sent into device.
-I expect that only reset of the device or some class-specific reset can
-help in recovery. Try see into related CCID class specification or USB
-1.1 specification for bubble recovery.
-Unfortunately I don't know USB CCID class device protocol (and I have no
-time to study it yet...), so I cannot help You more.
+Hi all,
 
-BR,
-Ales
+Attached is an extremely simple patch to support full line comments
+(lines prefixed by a '#').  This was useful to me to have comments in
+an embedded config file without the rescue parser complaining.  It might
+be nice to have comments at the tail of commands, and I haven't tested
+to see if this works with comments preceded by spaces.  Let me know if
+there's a better way to handle this.
 
-Lenthamre Johan p=C3=AD=C5=A1e v =C4=8Ct 03. 11. 2011 v 10:04 +0000:
-> Hi,
->=20
-> When reading card ATR from a CCID device (RDR_to_PC_DataBlock), the bul=
-k-in endpoint is stalled due to babble. I still get the complete ATR thou=
-gh. I've successfully issued other commands, such as PC_to_RDR_GetSlotSta=
-tus and read back the result ok. The reader is a 2.0 device plugged into =
-a 1.1 controller using GRUB's UHCI driver. The TD status is 0x18500009; s=
-tall + babble. I am not really sure where to go from here or where to sta=
-rt looking. Any hints are appreciated.
->=20
-> Clear halt doesn't solve the issue.
->=20
-> BR
->=20
-> /Johan
->=20
-> ---------------------------------------
-> Johan Lenthamre
-> Software Engineer
-> Command and Control Systems Division
-> Security and Defence Solutions
-> Telephone: +46 8 5808 4818
-> Mobile: +46 73 437 4818
-> johan.lenthamre@saabgroup.com=20
-> Saab
-> Nettov=C3=A4gen 6
-> SE-175 88 J=C3=A4rf=C3=A4lla
-> www.saabgroup.com=20
-> ---------------------------------------
-> This e-mail is private and confidential between the sender and the addr=
-essee. In the event of misdirection, the recipient is prohibited from usi=
-ng, copying or disseminating it or any information in it. Please notify t=
-he above of any such misdirection.
->=20
->=20
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->=20
+Glenn
+--MP_/QxcwLrQj=exVWkbS9_/u+Te
+Content-Type: text/x-patch
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment; filename=grub.rescue_parser_comments.patch
+
+=== modified file 'grub-core/kern/rescue_parser.c'
+--- grub-core/kern/rescue_parser.c	2010-03-26 23:19:42 +0000
++++ grub-core/kern/rescue_parser.c	2011-11-05 01:15:31 +0000
+@@ -52,8 +52,8 @@
+   /* Get the command name.  */
+   name = args[0];
+ 
+-  /* If nothing is specified, restart.  */
+-  if (*name == '\0')
++  /* If nothing is specified or a comment, restart.  */
++  if (*name == '\0' || *name == '#')
+     goto quit;
+ 
+   cmd = grub_command_find (name);
 
 
+--MP_/QxcwLrQj=exVWkbS9_/u+Te--
 
