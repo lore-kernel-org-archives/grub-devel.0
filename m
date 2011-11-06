@@ -1,36 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1RMwFw-0008OI-E9
-	for mharc-grub-devel@gnu.org; Sun, 06 Nov 2011 01:31:00 -0500
-Received: from eggs.gnu.org ([140.186.70.92]:40024)
+	id 1RN8RD-0006jY-Nh
+	for mharc-grub-devel@gnu.org; Sun, 06 Nov 2011 14:31:27 -0500
+Received: from eggs.gnu.org ([140.186.70.92]:33312)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <development@efficientek.com>) id 1RMwFu-0008OC-AU
-	for grub-devel@gnu.org; Sun, 06 Nov 2011 01:30:59 -0500
+	(envelope-from <phcoder@gmail.com>) id 1RN8RA-0006i3-FF
+	for grub-devel@gnu.org; Sun, 06 Nov 2011 14:31:25 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <development@efficientek.com>) id 1RMwFt-0007Yw-B6
-	for grub-devel@gnu.org; Sun, 06 Nov 2011 01:30:58 -0500
-Received: from mail-yw0-f41.google.com ([209.85.213.41]:42376)
+	(envelope-from <phcoder@gmail.com>) id 1RN8R9-0002nn-3t
+	for grub-devel@gnu.org; Sun, 06 Nov 2011 14:31:24 -0500
+Received: from mail-wy0-f169.google.com ([74.125.82.169]:39988)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <development@efficientek.com>) id 1RMwFt-0007Ys-8h
-	for grub-devel@gnu.org; Sun, 06 Nov 2011 01:30:57 -0500
-Received: by ywa17 with SMTP id 17so4650487ywa.0
-	for <grub-devel@gnu.org>; Sat, 05 Nov 2011 23:30:56 -0700 (PDT)
-Received: by 10.236.179.2 with SMTP id g2mr27874376yhm.27.1320561056757;
-	Sat, 05 Nov 2011 23:30:56 -0700 (PDT)
-Received: from crass-z570.?null? (cpe-70-113-31-121.austin.res.rr.com.
-	[70.113.31.121])
-	by mx.google.com with ESMTPS id h20sm22727966yhj.18.2011.11.05.23.30.55
+	(envelope-from <phcoder@gmail.com>) id 1RN8R8-0002nJ-Vn
+	for grub-devel@gnu.org; Sun, 06 Nov 2011 14:31:23 -0500
+Received: by wyg24 with SMTP id 24so4702552wyg.0
+	for <grub-devel@gnu.org>; Sun, 06 Nov 2011 11:31:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	bh=t9Y7G60Kpj7KB70f5zMHwQjVJpRSkq+5oVr76L7lVEw=;
+	b=BV22LcWZdfFjVWbYw21JB18tMnbqCzreBT5y6V1Kx5B4vAshrZB1d6dbauEIVIt4FL
+	cXvMARP/hDNe16bC9hhtbTkborwhJvTpPqiMCKjPniG/jN4OkBWEG3riwiupZmOrmdfH
+	CVyEWUuAi8RqYEj5OoOlVVTirnexGrG8C5bRc=
+Received: by 10.227.205.2 with SMTP id fo2mr26149519wbb.21.1320607881467;
+	Sun, 06 Nov 2011 11:31:21 -0800 (PST)
+Received: from debian.x201.phnet (134-129.203-62.cust.bluewin.ch.
+	[62.203.129.134])
+	by mx.google.com with ESMTPS id gd6sm24961493wbb.1.2011.11.06.11.31.17
 	(version=TLSv1/SSLv3 cipher=OTHER);
-	Sat, 05 Nov 2011 23:30:56 -0700 (PDT)
-Date: Sun, 6 Nov 2011 01:30:53 -0500
-From: Glenn Washburn <development@efficientek.com>
+	Sun, 06 Nov 2011 11:31:19 -0800 (PST)
+Message-ID: <4EB6E082.5020509@gmail.com>
+Date: Sun, 06 Nov 2011 20:31:14 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
+	rv:1.9.2.23) Gecko/20111010 Iceowl/1.0b2 Icedove/3.1.15
+MIME-Version: 1.0
 To: grub-devel@gnu.org
-Subject: [PATCH] Memdisk and embedded config options for grub-install
-Message-ID: <4eb629a0.148eec0a.7af5.ffff8c24@mx.google.com>
-X-Mailer: Claws Mail 3.7.10 (GTK+ 2.24.6; x86_64-pc-linux-gnu)
-Mime-Version: 1.0
-Content-Type: multipart/mixed; boundary="MP_/NowMlev8k3g8=yu9EVmR60L"
+Subject: Re: [PATCH] Memdisk and embedded config options for grub-install
+References: <4eb629a0.148eec0a.7af5.ffff8c24@mx.google.com>
+In-Reply-To: <4eb629a0.148eec0a.7af5.ffff8c24@mx.google.com>
+X-Enigmail-Version: 1.1.2
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig8F3211DB31CD96DC947D5FC6"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 209.85.213.41
+X-Received-From: 74.125.82.169
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -43,81 +57,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 06 Nov 2011 06:30:59 -0000
+X-List-Received-Date: Sun, 06 Nov 2011 19:31:25 -0000
 
---MP_/NowMlev8k3g8=yu9EVmR60L
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig8F3211DB31CD96DC947D5FC6
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi all,
-
-I've attached a patch to grub-install which adds an extra option for
-specifying a memdisk to install and an option to specify an embedded
-config which will be appended to the already generated embedded config
-(written to $prefix as load.cfg).  I don't really need the options to
-be user visible, if that lowers the chance of the patch being
-included.  But its nice to have these options when you want it.
-
-Glenn
-
---MP_/NowMlev8k3g8=yu9EVmR60L
-Content-Type: text/x-patch
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment;
- filename=grub.specify-memdisk-at-install.patch
-
-=== modified file 'util/grub-install.in'
---- util/grub-install.in	2011-11-05 11:15:07 +0000
-+++ util/grub-install.in	2011-11-05 23:38:45 +0000
-@@ -54,6 +54,8 @@
- recheck=no
- debug=no
- debug_image=
-+extra_config=
-+memdisk=
- 
- update_nvram=yes
- 
-@@ -107,6 +109,8 @@
-   --no-floppy             do not probe any floppy drive
-   --allow-floppy          Make the drive also bootable as floppy 
-                           (default for fdX devices). May break on some BIOSes.
-+  --extra-config=FILE     Append FILE to generated embedded config
-+  --memdisk=FILE          add memdisk FILE to image
-   --recheck               probe a device map even if it already exists
-   --force                 install even if problems are detected
- EOF
-@@ -249,6 +253,12 @@
-     -f | --force)
-         setup_force="--force" ;;
- 
-+    -c | --extra-config)
-+        extra_config="`argument "$option" "$@"`"; shift;;
-+
-+    -m | --memdisk)
-+        memdisk="`argument "$option" "$@"`"; shift;;
-+
-     -*)
- 	echo "Unrecognized option \`$option'" 1>&2
- 	usage
-@@ -583,6 +593,15 @@
-     prefix_drive=`"$grub_probe" --device-map="${device_map}" --target=drive --device "${grub_device}"` || exit 1
- fi
- 
-+if [ "x${extra_config}" != x ]; then
-+    cat "${extra_config}" >> "${grubdir}/load.cfg"
-+    config_opt="-c ${grubdir}/load.cfg "
-+fi
-+
-+if [ "x${memdisk}" != x ]; then
-+    config_opt="${config_opt} -m ${memdisk} "
-+fi
-+
- case "${target_cpu}-${platform}" in
-     sparc64-ieee1275) mkimage_target=sparc64-ieee1275-raw ;;
-     mipsel-loongson) mkimage_target=mipsel-loongson-elf ;;
+On 06.11.2011 07:30, Glenn Washburn wrote:
+> Hi all,
+>
+> I've attached a patch to grub-install which adds an extra option for
+> specifying a memdisk to install and an option to specify an embedded
+> config which will be appended to the already generated embedded config
+> (written to $prefix as load.cfg).  I don't really need the options to
+> be user visible, if that lowers the chance of the patch being
+> included.  But its nice to have these options when you want it.
+>
+What's the use of memdisk if prefix doesn't point to it? As for load.cfg
+it's use is only to find the prefix. if it doesn't do it correctly, it's
+a separate issue which must be dealt separately.
+> Glenn
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
 
---MP_/NowMlev8k3g8=yu9EVmR60L--
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
+
+
+
+--------------enig8F3211DB31CD96DC947D5FC6
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.11 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+
+iF4EAREKAAYFAk624IIACgkQNak7dOguQgkyXwD9HWYYtlgy+3lXmIx6FtiTNqfv
+H4WHMCbav1cZcHCnAocBAJ63jg/86nEnhzYsPz0NWlr/XcfXepNucyGA9sb5iwbX
+=uq3a
+-----END PGP SIGNATURE-----
+
+--------------enig8F3211DB31CD96DC947D5FC6--
 
