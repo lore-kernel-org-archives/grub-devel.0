@@ -1,36 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1RMw3S-0007dG-Ul
-	for mharc-grub-devel@gnu.org; Sun, 06 Nov 2011 01:18:06 -0500
-Received: from eggs.gnu.org ([140.186.70.92]:34212)
+	id 1RMwFw-0008OI-E9
+	for mharc-grub-devel@gnu.org; Sun, 06 Nov 2011 01:31:00 -0500
+Received: from eggs.gnu.org ([140.186.70.92]:40024)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <development@efficientek.com>) id 1RMw3Q-0007bZ-QW
-	for grub-devel@gnu.org; Sun, 06 Nov 2011 01:18:05 -0500
+	(envelope-from <development@efficientek.com>) id 1RMwFu-0008OC-AU
+	for grub-devel@gnu.org; Sun, 06 Nov 2011 01:30:59 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <development@efficientek.com>) id 1RMw3Q-0005gA-0M
-	for grub-devel@gnu.org; Sun, 06 Nov 2011 01:18:04 -0500
-Received: from mail-gx0-f169.google.com ([209.85.161.169]:53262)
+	(envelope-from <development@efficientek.com>) id 1RMwFt-0007Yw-B6
+	for grub-devel@gnu.org; Sun, 06 Nov 2011 01:30:58 -0500
+Received: from mail-yw0-f41.google.com ([209.85.213.41]:42376)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <development@efficientek.com>) id 1RMw3P-0005g2-UA
-	for grub-devel@gnu.org; Sun, 06 Nov 2011 01:18:03 -0500
-Received: by ggnh4 with SMTP id h4so4649033ggn.0
-	for <grub-devel@gnu.org>; Sat, 05 Nov 2011 23:18:02 -0700 (PDT)
-Received: by 10.236.185.228 with SMTP id u64mr28266809yhm.91.1320560282416;
-	Sat, 05 Nov 2011 23:18:02 -0700 (PDT)
+	(envelope-from <development@efficientek.com>) id 1RMwFt-0007Ys-8h
+	for grub-devel@gnu.org; Sun, 06 Nov 2011 01:30:57 -0500
+Received: by ywa17 with SMTP id 17so4650487ywa.0
+	for <grub-devel@gnu.org>; Sat, 05 Nov 2011 23:30:56 -0700 (PDT)
+Received: by 10.236.179.2 with SMTP id g2mr27874376yhm.27.1320561056757;
+	Sat, 05 Nov 2011 23:30:56 -0700 (PDT)
 Received: from crass-z570.?null? (cpe-70-113-31-121.austin.res.rr.com.
 	[70.113.31.121])
-	by mx.google.com with ESMTPS id 32sm24213313anu.10.2011.11.05.23.18.01
+	by mx.google.com with ESMTPS id h20sm22727966yhj.18.2011.11.05.23.30.55
 	(version=TLSv1/SSLv3 cipher=OTHER);
-	Sat, 05 Nov 2011 23:18:01 -0700 (PDT)
-Date: Sun, 6 Nov 2011 01:17:58 -0500
+	Sat, 05 Nov 2011 23:30:56 -0700 (PDT)
+Date: Sun, 6 Nov 2011 01:30:53 -0500
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org
-Subject: [PATCH] Add comments to rescue parser
-Message-ID: <4eb62699.2015640a.1e6f.79c7@mx.google.com>
+Subject: [PATCH] Memdisk and embedded config options for grub-install
+Message-ID: <4eb629a0.148eec0a.7af5.ffff8c24@mx.google.com>
 X-Mailer: Claws Mail 3.7.10 (GTK+ 2.24.6; x86_64-pc-linux-gnu)
 Mime-Version: 1.0
-Content-Type: multipart/mixed; boundary="MP_/QxcwLrQj=exVWkbS9_/u+Te"
+Content-Type: multipart/mixed; boundary="MP_/NowMlev8k3g8=yu9EVmR60L"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 209.85.161.169
+X-Received-From: 209.85.213.41
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -43,43 +43,81 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 06 Nov 2011 06:18:05 -0000
+X-List-Received-Date: Sun, 06 Nov 2011 06:30:59 -0000
 
---MP_/QxcwLrQj=exVWkbS9_/u+Te
+--MP_/NowMlev8k3g8=yu9EVmR60L
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
 
 Hi all,
 
-Attached is an extremely simple patch to support full line comments
-(lines prefixed by a '#').  This was useful to me to have comments in
-an embedded config file without the rescue parser complaining.  It might
-be nice to have comments at the tail of commands, and I haven't tested
-to see if this works with comments preceded by spaces.  Let me know if
-there's a better way to handle this.
+I've attached a patch to grub-install which adds an extra option for
+specifying a memdisk to install and an option to specify an embedded
+config which will be appended to the already generated embedded config
+(written to $prefix as load.cfg).  I don't really need the options to
+be user visible, if that lowers the chance of the patch being
+included.  But its nice to have these options when you want it.
 
 Glenn
---MP_/QxcwLrQj=exVWkbS9_/u+Te
+
+--MP_/NowMlev8k3g8=yu9EVmR60L
 Content-Type: text/x-patch
 Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename=grub.rescue_parser_comments.patch
+Content-Disposition: attachment;
+ filename=grub.specify-memdisk-at-install.patch
 
-=== modified file 'grub-core/kern/rescue_parser.c'
---- grub-core/kern/rescue_parser.c	2010-03-26 23:19:42 +0000
-+++ grub-core/kern/rescue_parser.c	2011-11-05 01:15:31 +0000
-@@ -52,8 +52,8 @@
-   /* Get the command name.  */
-   name = args[0];
+=== modified file 'util/grub-install.in'
+--- util/grub-install.in	2011-11-05 11:15:07 +0000
++++ util/grub-install.in	2011-11-05 23:38:45 +0000
+@@ -54,6 +54,8 @@
+ recheck=no
+ debug=no
+ debug_image=
++extra_config=
++memdisk=
  
--  /* If nothing is specified, restart.  */
--  if (*name == '\0')
-+  /* If nothing is specified or a comment, restart.  */
-+  if (*name == '\0' || *name == '#')
-     goto quit;
+ update_nvram=yes
  
-   cmd = grub_command_find (name);
+@@ -107,6 +109,8 @@
+   --no-floppy             do not probe any floppy drive
+   --allow-floppy          Make the drive also bootable as floppy 
+                           (default for fdX devices). May break on some BIOSes.
++  --extra-config=FILE     Append FILE to generated embedded config
++  --memdisk=FILE          add memdisk FILE to image
+   --recheck               probe a device map even if it already exists
+   --force                 install even if problems are detected
+ EOF
+@@ -249,6 +253,12 @@
+     -f | --force)
+         setup_force="--force" ;;
+ 
++    -c | --extra-config)
++        extra_config="`argument "$option" "$@"`"; shift;;
++
++    -m | --memdisk)
++        memdisk="`argument "$option" "$@"`"; shift;;
++
+     -*)
+ 	echo "Unrecognized option \`$option'" 1>&2
+ 	usage
+@@ -583,6 +593,15 @@
+     prefix_drive=`"$grub_probe" --device-map="${device_map}" --target=drive --device "${grub_device}"` || exit 1
+ fi
+ 
++if [ "x${extra_config}" != x ]; then
++    cat "${extra_config}" >> "${grubdir}/load.cfg"
++    config_opt="-c ${grubdir}/load.cfg "
++fi
++
++if [ "x${memdisk}" != x ]; then
++    config_opt="${config_opt} -m ${memdisk} "
++fi
++
+ case "${target_cpu}-${platform}" in
+     sparc64-ieee1275) mkimage_target=sparc64-ieee1275-raw ;;
+     mipsel-loongson) mkimage_target=mipsel-loongson-elf ;;
 
 
---MP_/QxcwLrQj=exVWkbS9_/u+Te--
+--MP_/NowMlev8k3g8=yu9EVmR60L--
 
