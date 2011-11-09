@@ -1,47 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ROHmm-0008TL-Uw
-	for mharc-grub-devel@gnu.org; Wed, 09 Nov 2011 18:42:28 -0500
-Received: from eggs.gnu.org ([140.186.70.92]:46722)
+	id 1ROI35-0004xW-Cm
+	for mharc-grub-devel@gnu.org; Wed, 09 Nov 2011 18:59:19 -0500
+Received: from eggs.gnu.org ([140.186.70.92]:35286)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <gregoire.sutre@gmail.com>) id 1ROHmk-0008Sr-Ks
-	for grub-devel@gnu.org; Wed, 09 Nov 2011 18:42:27 -0500
+	(envelope-from <seth.goldberg@oracle.com>) id 1ROI2z-0004uT-FV
+	for grub-devel@gnu.org; Wed, 09 Nov 2011 18:59:17 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <gregoire.sutre@gmail.com>) id 1ROHmi-0000Id-Rj
-	for grub-devel@gnu.org; Wed, 09 Nov 2011 18:42:26 -0500
-Received: from mail-ww0-f49.google.com ([74.125.82.49]:38434)
+	(envelope-from <seth.goldberg@oracle.com>) id 1ROI2y-0003MY-9o
+	for grub-devel@gnu.org; Wed, 09 Nov 2011 18:59:13 -0500
+Received: from rcsinet15.oracle.com ([148.87.113.117]:51296)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <gregoire.sutre@gmail.com>) id 1ROHmi-0000IT-MP
-	for grub-devel@gnu.org; Wed, 09 Nov 2011 18:42:24 -0500
-Received: by wwe3 with SMTP id 3so2607323wwe.30
-	for <grub-devel@gnu.org>; Wed, 09 Nov 2011 15:42:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	bh=v/Wr08xNwqUhmiO7SCIYskJeCAvGA7IJ52X9+tvbS+Y=;
-	b=A0H7LPAarN+lCP1a6UUiZmQG0rZnXkXn5k085W/W6H3CLeHBcn9hSeW2ifpan9nnCc
-	xR2bQi5gyk0eOJQmRMByfCJePJ1qrJcjFIUNnr3u7Q93x/Sb5Jt3hBPKuQV88cA4GtSr
-	0HWwOzYkQKdsB1TEsCPJKrCHVaDtfN4ErjHFg=
-Received: by 10.180.19.9 with SMTP id a9mr5446325wie.32.1320882143185;
-	Wed, 09 Nov 2011 15:42:23 -0800 (PST)
-Received: from [192.168.1.114] (c2433-1-88-160-112-182.fbx.proxad.net.
-	[88.160.112.182])
-	by mx.google.com with ESMTPS id en13sm7416058wbb.22.2011.11.09.15.42.22
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Wed, 09 Nov 2011 15:42:22 -0800 (PST)
-Message-ID: <4EBB0FDD.5020606@gmail.com>
-Date: Thu, 10 Nov 2011 00:42:21 +0100
-From: =?ISO-8859-1?Q?Gr=E9goire_Sutre?= <gregoire.sutre@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.2.23) Gecko/20111010 Iceowl/1.0b2 Icedove/3.1.15
-MIME-Version: 1.0
+	(envelope-from <seth.goldberg@oracle.com>) id 1ROI2y-0003MU-4g
+	for grub-devel@gnu.org; Wed, 09 Nov 2011 18:59:12 -0500
+Received: from acsinet21.oracle.com (acsinet21.oracle.com [141.146.126.237])
+	by rcsinet15.oracle.com (Switch-3.4.4/Switch-3.4.4) with ESMTP id
+	pA9NxAVQ004322
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
+	for <grub-devel@gnu.org>; Wed, 9 Nov 2011 23:59:11 GMT
+Received: from acsmt356.oracle.com (acsmt356.oracle.com [141.146.40.156])
+	by acsinet21.oracle.com (8.14.4+Sun/8.14.4) with ESMTP id
+	pA9Nx9lG005725
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NO)
+	for <grub-devel@gnu.org>; Wed, 9 Nov 2011 23:59:10 GMT
+Received: from abhmt104.oracle.com (abhmt104.oracle.com [141.146.116.56])
+	by acsmt356.oracle.com (8.12.11.20060308/8.12.11) with ESMTP id
+	pA9Nx49Y010209
+	for <grub-devel@gnu.org>; Wed, 9 Nov 2011 17:59:04 -0600
+Received: from bergsoft (/10.132.136.136)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Wed, 09 Nov 2011 15:59:04 -0800
+Date: Wed, 9 Nov 2011 15:57:43 -0800 (PST)
+From: Seth Goldberg <seth.goldberg@oracle.com>
+X-X-Sender: sethg@bergsoft
 To: The development of GNU GRUB <grub-devel@gnu.org>
 Subject: Re: Issue in netbsd_bootinfo.h
+In-Reply-To: <4EBB0FDD.5020606@gmail.com>
+Message-ID: <alpine.GSO.2.00.1111091556590.9801@oretfbsg>
 References: <alpine.GSO.2.00.1111081608500.965@oretfbsg>
-In-Reply-To: <alpine.GSO.2.00.1111081608500.965@oretfbsg>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 74.125.82.49
+	<4EBB0FDD.5020606@gmail.com>
+User-Agent: Alpine 2.00 (GSO 1167 2008-08-23)
+MIME-Version: 1.0
+Content-Type: MULTIPART/MIXED; BOUNDARY="-559023410-731129261-1320883064=:9801"
+X-Source-IP: acsinet21.oracle.com [141.146.126.237]
+X-Auth-Type: Internal IP
+X-CT-RefId: str=0001.0A090209.4EBB13CF.0065,ss=1,re=0.000,fgs=0
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 1)
+X-Received-From: 148.87.113.117
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -54,42 +58,70 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 09 Nov 2011 23:42:27 -0000
+X-List-Received-Date: Wed, 09 Nov 2011 23:59:17 -0000
 
-On 11/09/2011 01:14 AM, Seth Goldberg wrote:
-> Hi,
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
+
+---559023410-731129261-1320883064=:9801
+Content-Type: TEXT/PLAIN; charset=iso-8859-1; format=flowed
+Content-Transfer-Encoding: QUOTED-PRINTABLE
+
+Hi,
+
+  Great.  My guess is: some linkers are more forgiving than others.  Can yo=
+u=20
+get this fixed for non-Netbsd platforms where __packed is undefined, please=
+?
+
+  Thanks,
+  --S
+
+Quoting Gr=E9goire Sutre, who wrote the following on Thu, 10 Nov 2011:
+
+> On 11/09/2011 01:14 AM, Seth Goldberg wrote:
+>> Hi,
+>>=20
+>> The following structure definition is causing linker failures (not with =
+GNU
+>> ld) when building GRUB2:
+>>=20
+>> struct grub_netbsd_btinfo_bootwedge {
+>> grub_uint32_t biosdev;
+>> grub_disk_addr_t startblk;
+>> grub_uint64_t nblks;
+>> grub_disk_addr_t matchblk;
+>> grub_uint64_t matchnblks;
+>> grub_uint8_t matchhash[16]; /* MD5 hash */
+>> } __packed;
+>>=20
+>>=20
+>> The question is: Is this a valid way to declare a structure with a packe=
+d
+>> data structure on NetBSD?
 >
-> The following structure definition is causing linker failures (not with GNU
-> ld) when building GRUB2:
+> Yes.  IIRC, this struct declaration was inspired from:
 >
-> struct grub_netbsd_btinfo_bootwedge {
-> grub_uint32_t biosdev;
-> grub_disk_addr_t startblk;
-> grub_uint64_t nblks;
-> grub_disk_addr_t matchblk;
-> grub_uint64_t matchnblks;
-> grub_uint8_t matchhash[16]; /* MD5 hash */
-> } __packed;
+> http://nxr.netbsd.org/xref/src/sys/arch/x86/include/bootinfo.h#70
+>
+>> Or did you mean to add "__attribute__((packed))"
+>> there?
+>
+> Indeed, you're right.  NetBSD defines __packed depending on the
+> compiler:
+>
+> http://nxr.netbsd.org/source/xref/src/sys/sys/cdefs.h#314
+>
+> For GCC, it's "__attribute__((__packed__))" as you said.  Sorry
+> about that.  I wonder why it didn't cause problems until now, though.
+>
+> Gr=E9goire
 >
 >
-> The question is: Is this a valid way to declare a structure with a packed
-> data structure on NetBSD?
-
-Yes.  IIRC, this struct declaration was inspired from:
-
-http://nxr.netbsd.org/xref/src/sys/arch/x86/include/bootinfo.h#70
-
- > Or did you mean to add "__attribute__((packed))"
-> there?
-
-Indeed, you're right.  NetBSD defines __packed depending on the
-compiler:
-
-http://nxr.netbsd.org/source/xref/src/sys/sys/cdefs.h#314
-
-For GCC, it's "__attribute__((__packed__))" as you said.  Sorry
-about that.  I wonder why it didn't cause problems until now, though.
-
-Grégoire
-
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
+---559023410-731129261-1320883064=:9801--
 
