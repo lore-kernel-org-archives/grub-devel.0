@@ -1,42 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1RO2YX-0006SA-Ev
-	for mharc-grub-devel@gnu.org; Wed, 09 Nov 2011 02:26:45 -0500
-Received: from eggs.gnu.org ([140.186.70.92]:38728)
+	id 1RO3ti-0001py-OS
+	for mharc-grub-devel@gnu.org; Wed, 09 Nov 2011 03:52:42 -0500
+Received: from eggs.gnu.org ([140.186.70.92]:49309)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <l.anzinger@gmail.com>) id 1RO2YU-0006NJ-CS
-	for grub-devel@gnu.org; Wed, 09 Nov 2011 02:26:43 -0500
+	(envelope-from <phcoder@gmail.com>) id 1RO3tg-0001pH-4N
+	for grub-devel@gnu.org; Wed, 09 Nov 2011 03:52:40 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <l.anzinger@gmail.com>) id 1RO2YS-0000me-VP
-	for grub-devel@gnu.org; Wed, 09 Nov 2011 02:26:42 -0500
-Received: from mail-qy0-f176.google.com ([209.85.216.176]:33898)
+	(envelope-from <phcoder@gmail.com>) id 1RO3tf-0006tJ-6Z
+	for grub-devel@gnu.org; Wed, 09 Nov 2011 03:52:40 -0500
+Received: from mail-fx0-f41.google.com ([209.85.161.41]:35382)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <l.anzinger@gmail.com>) id 1RO2YS-0000mS-TA
-	for grub-devel@gnu.org; Wed, 09 Nov 2011 02:26:40 -0500
-Received: by qyk29 with SMTP id 29so1652120qyk.0
-	for <grub-devel@gnu.org>; Tue, 08 Nov 2011 23:26:40 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1RO3tf-0006t2-0X
+	for grub-devel@gnu.org; Wed, 09 Nov 2011 03:52:39 -0500
+Received: by faaq16 with SMTP id q16so1815443faa.0
+	for <grub-devel@gnu.org>; Wed, 09 Nov 2011 00:52:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
-	:content-type:content-transfer-encoding;
-	bh=nPythxuCfDwrMtVWfuGQZyWmYt68DKre9LdNWD1U82o=;
-	b=aw8N1lj7ced6mzpNtJEXTVNRvXHg/PrAJdzDqJhvrPgRC098R7Dt/ULFyzDKulZeVF
-	MuIsFSJi16atPeZXjT2CWMvlFzOe42yQ61jFpkQryJ2E91BKWVOXh1XiN5Vk7Zo8riio
-	jPB/FehdQDY1E24EPw2xZloWPXWnwoJmFVBOM=
-Received: by 10.229.66.159 with SMTP id n31mr51224qci.55.1320823598457; Tue,
-	08 Nov 2011 23:26:38 -0800 (PST)
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	bh=ibnkJibp5qqBd4JWXrA6wsBgx7yZ4F2YoyU5cFOEy8A=;
+	b=xTGZmXAYM1WYG1QijeHXJlI7S5mWsXbPDhCxSZ/SwL9Erw44UlIH4S4H6DC+UF0vR7
+	1IZSw+KsIop5m1+t6UOqg6pvhWOTmzI7a1oquEI4KZPWskL9jyWM98R9lnb6SZ28z5et
+	Af/4mO3xPRgINJ0o0+Tl6PfNT+LryiivHTodY=
+Received: by 10.223.14.3 with SMTP id e3mr3498888faa.25.1320828757262;
+	Wed, 09 Nov 2011 00:52:37 -0800 (PST)
+Received: from debian.x201.phnet (gprs07.swisscom-mobile.ch. [193.247.250.7])
+	by mx.google.com with ESMTPS id e17sm5844948faf.4.2011.11.09.00.52.35
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Wed, 09 Nov 2011 00:52:36 -0800 (PST)
+Message-ID: <4EBA3F49.2020508@gmail.com>
+Date: Wed, 09 Nov 2011 09:52:25 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
+	rv:1.9.2.23) Gecko/20111010 Iceowl/1.0b2 Icedove/3.1.15
 MIME-Version: 1.0
-Received: by 10.229.51.135 with HTTP; Tue, 8 Nov 2011 23:26:17 -0800 (PST)
-In-Reply-To: <alpine.GSO.2.00.1111082210170.9801@oretfbsg>
-References: <alpine.GSO.2.00.1111082154140.9801@oretfbsg>
-	<alpine.GSO.2.00.1111082210170.9801@oretfbsg>
-From: Lukas Anzinger <l.anzinger@gmail.com>
-Date: Wed, 9 Nov 2011 08:26:17 +0100
-Message-ID: <CACB1Aevdps9OR85g=dKa81--TKw2kDUOMt=GZ5VpDdeZFoKstA@mail.gmail.com>
-Subject: Re: 64-bit UEFI build is broken
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+To: grub-devel@gnu.org
+Subject: Re: EFI Graphics
+References: <4EB9E16A.8040705@cfl.rr.com>
+In-Reply-To: <4EB9E16A.8040705@cfl.rr.com>
+X-Enigmail-Version: 1.1.2
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig44ED216ACC18744E38B9DF68"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 209.85.216.176
+X-Received-From: 209.85.161.41
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -49,91 +56,52 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 09 Nov 2011 07:26:43 -0000
+X-List-Received-Date: Wed, 09 Nov 2011 08:52:41 -0000
 
-I also encountered the same problem when I tried to build Debian
-packages out of trunk.
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig44ED216ACC18744E38B9DF68
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-http://lists.gnu.org/archive/html/grub-devel/2011-10/msg00048.html
+On 09.11.2011 03:11, Phillip Susi wrote:
+> So far I have gathered that grub uses the GOP ( Graphics Output
+> Protocol ) EFI interface for graphics.  Am I correct in assuming that
+> interface is implemented via an EFI option rom driver on the video
+> card, or a bios fallback?  It seems that my system is limited to a
+> simple text mode ( and the EFI shell could upgrade it to only a
+> slightly higher line count mode, didn't even get to 50 ).  Is this a
+> limitation of my particular interface, or the GOP protocol?  In other
+> words, if I had a different video card, could grub-efi possibly run
+> gfxmenu?
+With GOP GRUB just uses whatever EFI gives it. How it is implemented
+inside EFI GRUB has no idea and no control over it. So you have to ask
+EFI developpers.
+_______________________________________________
+Grub-devel mailing list
+Grub-devel@gnu.org
+https://lists.gnu.org/mailman/listinfo/grub-devel
 
-Answer from Vladimir:
-http://lists.gnu.org/archive/html/grub-devel/2011-11/msg00016.html
 
-I have not tried the suggested workaround from Vladimir yet, though.
 
-Regards,
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
 
-Lukas
 
-On Wed, Nov 9, 2011 at 07:17, Seth Goldberg <seth.goldberg@oracle.com> wrot=
-e:
-> Hi,
->
-> =C2=A0Just a followup -- it appears that the root cause is a missing "-m6=
-4" --
-> since the compilation for this platform should be done with -m64, the
-> preprocessing done for .lst generation should also be done with that cfla=
-g,
-> otherwise (at least in this case), the library gets confused.
->
-> =C2=A0Adding 'TARGET_CPPFLAGS=3D-m64" to the configure line allowed the b=
-uild to
-> finish without errors (though I'm not sure if that's the proper fix).
->
-> =C2=A0--S
->
-> Quoting Seth Goldberg, who wrote the following on Tue, 8 Nov 2011:
->
->>
->> Latest trunk (Linux host, configured with "--target=3Dx86_64
->> --with-platform=3Defi") stops while building btrfs:
->>
->> gcc -E -DGRUB_LST_GENERATOR -Dgrub_fs_register=3DFS_LIST_MARKER
->> -Dgrub_video_register=3DVIDEO_LIST_MARKER
->> -Dgrub_parttool_register=3DPARTTOOL_LIST_MARKER
->> -Dgrub_partition_map_register=3DPARTMAP_LIST_MARKER
->> '-Dgrub_term_register_input(...)=3DINPUT_TERMINAL_LIST_MARKER(__VA_ARGS_=
-_)'
->> '-Dgrub_term_register_output(...)=3DOUTPUT_TERMINAL_LIST_MARKER(__VA_ARG=
-S__)'
->> '-Dgrub_register_command(...)=3DCOMMAND_LIST_MARKER(__VA_ARGS__)'
->> '-Dgrub_register_extcmd(...)=3DEXTCOMMAND_LIST_MARKER(__VA_ARGS__)'
->> '-Dgrub_register_command_p1(...)=3DP1COMMAND_LIST_MARKER(__VA_ARGS__)'
->> -DHAVE_CONFIG_H -I. -I../../grub-core -I.. =C2=A0-Wall -W -I../../includ=
-e
->> -I../include =C2=A0-DGRUB_MACHINE_EFI=3D1 -DGRUB_MACHINE=3DX86_64_EFI -n=
-ostdinc
->> -isystem /usr/lib/gcc/i686-linux-gnu/4.6.1/include
->> -DGRUB_FILE=3D\"fs/btrfs.c\" -I. -I../../grub-core -I.. -I../..
->> -I../../include -I../include -I../../grub-core/lib/posix_wrap
->> -I../../grub-core/lib/minilzo -DMINILZO_HAVE_CONFIG_H
->> ../../grub-core/fs/btrfs.c ../../grub-core/lib/crc.c
->>>
->>> btrfs.marker.new || (rm -f btrfs.marker; exit 1)
->>
->> In file included from ../../grub-core/lib/minilzo/lzoconf.h:75:0,
->> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0from ../../grub-c=
-ore/lib/minilzo/minilzo.h:60,
->> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0from ../../grub-c=
-ore/fs/btrfs.c:29:
->> ../../grub-core/lib/minilzo/lzodefs.h:849:6: error: #error "this should
->> not happen"
->> make[3]: *** [btrfs.marker] Error 1
->>
->>
->> =C2=A0It's not expecting sizeof(ulong_t) to exceed 32-bits.
->>
->> --S
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> https://lists.gnu.org/mailman/listinfo/grub-devel
->>
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
+
+--------------enig44ED216ACC18744E38B9DF68
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.11 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+
+iF4EAREKAAYFAk66P1AACgkQNak7dOguQgl6PQEAgP9BJ6mjDyN3Ci9pL6OU/Jk6
+hzGFPdcg4We6T/pWT6UA/jrJiv4BP/I+zZMKTsI/ROXdW/K2zkJYo/ktxvZ+oSZp
+=flUf
+-----END PGP SIGNATURE-----
+
+--------------enig44ED216ACC18744E38B9DF68--
 
