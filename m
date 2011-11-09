@@ -1,44 +1,47 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1RODxv-00007b-Th
-	for mharc-grub-devel@gnu.org; Wed, 09 Nov 2011 14:37:43 -0500
-Received: from eggs.gnu.org ([140.186.70.92]:45492)
+	id 1ROHmm-0008TL-Uw
+	for mharc-grub-devel@gnu.org; Wed, 09 Nov 2011 18:42:28 -0500
+Received: from eggs.gnu.org ([140.186.70.92]:46722)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jljusten@gmail.com>) id 1RODxp-00007R-4s
-	for grub-devel@gnu.org; Wed, 09 Nov 2011 14:37:42 -0500
+	(envelope-from <gregoire.sutre@gmail.com>) id 1ROHmk-0008Sr-Ks
+	for grub-devel@gnu.org; Wed, 09 Nov 2011 18:42:27 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jljusten@gmail.com>) id 1RODxo-0007Ki-Dg
-	for grub-devel@gnu.org; Wed, 09 Nov 2011 14:37:37 -0500
-Received: from mail-gy0-f169.google.com ([209.85.160.169]:48948)
+	(envelope-from <gregoire.sutre@gmail.com>) id 1ROHmi-0000Id-Rj
+	for grub-devel@gnu.org; Wed, 09 Nov 2011 18:42:26 -0500
+Received: from mail-ww0-f49.google.com ([74.125.82.49]:38434)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jljusten@gmail.com>) id 1RODxo-0007Kc-B9
-	for grub-devel@gnu.org; Wed, 09 Nov 2011 14:37:36 -0500
-Received: by gyg10 with SMTP id 10so2514123gyg.0
-	for <grub-devel@gnu.org>; Wed, 09 Nov 2011 11:37:35 -0800 (PST)
+	(envelope-from <gregoire.sutre@gmail.com>) id 1ROHmi-0000IT-MP
+	for grub-devel@gnu.org; Wed, 09 Nov 2011 18:42:24 -0500
+Received: by wwe3 with SMTP id 3so2607323wwe.30
+	for <grub-devel@gnu.org>; Wed, 09 Nov 2011 15:42:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:cc:content-type:content-transfer-encoding;
-	bh=64P9xzXeRt6Od7tl8oFEXyltOynpEbyFMZ74xCpwD/o=;
-	b=VGE2PAatmVLhfv/iBwuUFwy6MwkviaIVmGE8RV9dKUw5gxkZgXwllL6BQXwwD0CQMQ
-	d312Jsyui4oMuZDmSqghgnhEa6Y+6CFIfbEa3WH+aHxfj3Ohe7EjMn/DtX0xh/p/EJI5
-	5Wof+6CIDzzIRp0eqxUtMUMXl5OQPeCjDyuSg=
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	bh=v/Wr08xNwqUhmiO7SCIYskJeCAvGA7IJ52X9+tvbS+Y=;
+	b=A0H7LPAarN+lCP1a6UUiZmQG0rZnXkXn5k085W/W6H3CLeHBcn9hSeW2ifpan9nnCc
+	xR2bQi5gyk0eOJQmRMByfCJePJ1qrJcjFIUNnr3u7Q93x/Sb5Jt3hBPKuQV88cA4GtSr
+	0HWwOzYkQKdsB1TEsCPJKrCHVaDtfN4ErjHFg=
+Received: by 10.180.19.9 with SMTP id a9mr5446325wie.32.1320882143185;
+	Wed, 09 Nov 2011 15:42:23 -0800 (PST)
+Received: from [192.168.1.114] (c2433-1-88-160-112-182.fbx.proxad.net.
+	[88.160.112.182])
+	by mx.google.com with ESMTPS id en13sm7416058wbb.22.2011.11.09.15.42.22
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Wed, 09 Nov 2011 15:42:22 -0800 (PST)
+Message-ID: <4EBB0FDD.5020606@gmail.com>
+Date: Thu, 10 Nov 2011 00:42:21 +0100
+From: =?ISO-8859-1?Q?Gr=E9goire_Sutre?= <gregoire.sutre@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
+	rv:1.9.2.23) Gecko/20111010 Iceowl/1.0b2 Icedove/3.1.15
 MIME-Version: 1.0
-Received: by 10.101.112.8 with SMTP id p8mr1743139anm.90.1320867455148; Wed,
-	09 Nov 2011 11:37:35 -0800 (PST)
-Received: by 10.151.84.19 with HTTP; Wed, 9 Nov 2011 11:37:35 -0800 (PST)
-In-Reply-To: <4EBACDE3.6070803@cfl.rr.com>
-References: <4EB9E16A.8040705@cfl.rr.com> <4EBA3F49.2020508@gmail.com>
-	<4EBACDE3.6070803@cfl.rr.com>
-Date: Wed, 9 Nov 2011 11:37:35 -0800
-Message-ID: <CAFe8ug8bX25WAvZhfbbmU5sckMJv+qQPzGvqmxK_9GwCdWW=ug@mail.gmail.com>
-Subject: Re: EFI Graphics
-From: Jordan Justen <jljusten@gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-7
-Content-Transfer-Encoding: quoted-printable
+Subject: Re: Issue in netbsd_bootinfo.h
+References: <alpine.GSO.2.00.1111081608500.965@oretfbsg>
+In-Reply-To: <alpine.GSO.2.00.1111081608500.965@oretfbsg>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 209.85.160.169
-Cc: =?ISO-8859-7?Q?Vladimir_=27=F6=2Dcoder=2Fphcoder=27_Serbinenko?=
-	<phcoder@gmail.com>
+X-Received-From: 74.125.82.49
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -51,33 +54,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 09 Nov 2011 19:37:42 -0000
+X-List-Received-Date: Wed, 09 Nov 2011 23:42:27 -0000
 
-2011/11/9 Phillip Susi <psusi@cfl.rr.com>:
-> On 11/9/2011 3:52 AM, Vladimir '=F6-coder/phcoder' Serbinenko wrote:
->>
->> With GOP GRUB just uses whatever EFI gives it. How it is implemented
->> inside EFI GRUB has no idea and no control over it. So you have to ask
->> EFI developpers.
+On 11/09/2011 01:14 AM, Seth Goldberg wrote:
+> Hi,
 >
-> Yes, but is EFI capable of supplying grub with graphics support or is the
-> GOP interface inherently text only?
+> The following structure definition is causing linker failures (not with GNU
+> ld) when building GRUB2:
+>
+> struct grub_netbsd_btinfo_bootwedge {
+> grub_uint32_t biosdev;
+> grub_disk_addr_t startblk;
+> grub_uint64_t nblks;
+> grub_disk_addr_t matchblk;
+> grub_uint64_t matchnblks;
+> grub_uint8_t matchhash[16]; /* MD5 hash */
+> } __packed;
+>
+>
+> The question is: Is this a valid way to declare a structure with a packed
+> data structure on NetBSD?
 
-GOP is the GraphicsOutput protocol, so it is not text based.  There is
-often a GraphicsConsole driver that will allow text to be drawn on the
-screen (via GOP).
+Yes.  IIRC, this struct declaration was inspired from:
 
-At the EFI shell, you might be able to verify GOP is present with dh.
-For example:
+http://nxr.netbsd.org/xref/src/sys/arch/x86/include/bootinfo.h#70
 
-Shell> dh -p graphicsoutput
-Handle dump by protocol 'GraphicsOutput'
- 71: DevPath (..0x2,0x0)/AcpiAdr(0x80010100))Txtout GraphicsOutput ConOut
+ > Or did you mean to add "__attribute__((packed))"
+> there?
 
-Some older EFI systems may not support UEFI 2.0, which is when GOP was
-added.  You might look at the output of the ver shell command.  But,
-there are other reasons why GOP may not be available in the system
-too.
+Indeed, you're right.  NetBSD defines __packed depending on the
+compiler:
 
--Jordan
+http://nxr.netbsd.org/source/xref/src/sys/sys/cdefs.h#314
+
+For GCC, it's "__attribute__((__packed__))" as you said.  Sorry
+about that.  I wonder why it didn't cause problems until now, though.
+
+Grégoire
+
 
