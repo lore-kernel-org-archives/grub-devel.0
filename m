@@ -1,35 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1RPxzu-0007yP-5B
-	for mharc-grub-devel@gnu.org; Mon, 14 Nov 2011 09:58:58 -0500
-Received: from eggs.gnu.org ([140.186.70.92]:51372)
+	id 1RPzNS-0006N9-S9
+	for mharc-grub-devel@gnu.org; Mon, 14 Nov 2011 11:27:22 -0500
+Received: from eggs.gnu.org ([140.186.70.92]:58263)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1RPxzr-0007yJ-Im
-	for grub-devel@gnu.org; Mon, 14 Nov 2011 09:58:56 -0500
+	(envelope-from <phcoder@gmail.com>) id 1RPzNP-0006LB-KM
+	for grub-devel@gnu.org; Mon, 14 Nov 2011 11:27:20 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1RPxzq-0004cc-4I
-	for grub-devel@gnu.org; Mon, 14 Nov 2011 09:58:55 -0500
-Received: from mail-fx0-f41.google.com ([209.85.161.41]:35783)
+	(envelope-from <phcoder@gmail.com>) id 1RPzNO-0005RI-3x
+	for grub-devel@gnu.org; Mon, 14 Nov 2011 11:27:19 -0500
+Received: from mail-bw0-f41.google.com ([209.85.214.41]:41090)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1RPxzp-0004cW-Uf
-	for grub-devel@gnu.org; Mon, 14 Nov 2011 09:58:54 -0500
-Received: by faas10 with SMTP id s10so3370352faa.0
-	for <grub-devel@gnu.org>; Mon, 14 Nov 2011 06:58:52 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1RPzNN-0005R1-Q2
+	for grub-devel@gnu.org; Mon, 14 Nov 2011 11:27:17 -0500
+Received: by bke17 with SMTP id 17so5943690bke.0
+	for <grub-devel@gnu.org>; Mon, 14 Nov 2011 08:27:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:x-enigmail-version:content-type;
-	bh=y32QklWyaDGHACGcK9gk6jFQvq6MQNcbU4/l2Wi7yzU=;
-	b=BZqUIB14/HLNui5M2QiRdutzLKYnjnYuuwh3i2teY/YResC6OQYCioq/GqwTACZn/P
-	XyI9KaWbH1reALQpJ/ZtLjHPGseMbPieIpub2CoiNHwCPYC3tRGjQLzWS4RaM+/1SPkA
-	+nazaFZ/Tjn1zcB6lLxXrwjHsvK61QfEu4Om0=
-Received: by 10.204.156.133 with SMTP id x5mr19618020bkw.87.1321282732761;
-	Mon, 14 Nov 2011 06:58:52 -0800 (PST)
+	bh=BQBFABfIsHqOzblkvOD0ftf10YXG7KjI8x/RHF2cmxY=;
+	b=EG0dVXKZ4t+1lBVHmF3zg8l3K37R00rbt+y+DFYceLsHeN9YtXUwEj8BI29JpTtUPq
+	J2au06tjUVyGcGhFTAl7txyVB02jSfKCkV1NFiA/jI/0w2l+XLc9AYATX0VbNLOrlzcU
+	A5TN/ofCixQH/zotfTH8rOsVlR+n1oxzTR0Ts=
+Received: by 10.205.120.20 with SMTP id fw20mr20429821bkc.39.1321288036464;
+	Mon, 14 Nov 2011 08:27:16 -0800 (PST)
 Received: from debian.x201.phnet (gprs11.swisscom-mobile.ch. [193.247.250.11])
 	by mx.google.com with ESMTPS id
-	z15sm32788466bkv.4.2011.11.14.06.58.50
+	dq2sm32661672bkb.11.2011.11.14.08.27.14
 	(version=TLSv1/SSLv3 cipher=OTHER);
-	Mon, 14 Nov 2011 06:58:51 -0800 (PST)
-Message-ID: <4EC12CA7.1030508@gmail.com>
-Date: Mon, 14 Nov 2011 15:58:47 +0100
+	Mon, 14 Nov 2011 08:27:15 -0800 (PST)
+Message-ID: <4EC14160.5020404@gmail.com>
+Date: Mon, 14 Nov 2011 17:27:12 +0100
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
@@ -43,9 +43,9 @@ In-Reply-To: <CAAJw_Zuq-2J1H8FoFsKQm2DhX-s2eq-pYuoJxoOCecxmJs_Tgg@mail.gmail.com
 X-Enigmail-Version: 1.1.2
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="------------enig09CEADC52E3483D95128BF61"
+	boundary="------------enig8204ED9A9B62FE83DA12097E"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 209.85.161.41
+X-Received-From: 209.85.214.41
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -58,10 +58,10 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 14 Nov 2011 14:58:56 -0000
+X-List-Received-Date: Mon, 14 Nov 2011 16:27:20 -0000
 
 This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig09CEADC52E3483D95128BF61
+--------------enig8204ED9A9B62FE83DA12097E
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
@@ -69,7 +69,10 @@ On 14.11.2011 15:46, Jeff Chua wrote:
 > I'm getting this error trying to compile grub2 from bzr. The bzr pull
 > prior to Nov 11 compiled ok.
 >
-Looks like your compiler is worse at size-optimising than mine...
+Try increasing
+#define GRUB_KERNEL_I386_PC_NO_REED_SOLOMON_PART 0x6e0
+in include/grub/offsets.h, but keep it divisible by 8 and don't increase
+too much.
 > System config:
 >
 > 64-bit Linux 3.2.0-rc1 (with COMMAND_LINE_SIZE set to 392 for Linux)
@@ -116,7 +119,7 @@ Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
 
---------------enig09CEADC52E3483D95128BF61
+--------------enig8204ED9A9B62FE83DA12097E
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -125,10 +128,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.11 (GNU/Linux)
 Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-iF4EAREKAAYFAk7BLKcACgkQNak7dOguQgmJSQEAwpKz5p83qGYB38nePxVgFJWl
-OmvkXY/lHCcAvwkS/hYA/0k5aqNvPKoVi7tkmcdEwBYw5WPjA2vm5PAVYznGXVUO
-=EcJ4
+iF4EAREKAAYFAk7BQWAACgkQNak7dOguQgnekwD+NwbImo+Y1nf1qR0n2BfiOoqb
+9uOjXADS65COB7RLT6wBAKthO3kzhyxzQnEmkza+hW1UruxSjnWAzp6ro74dc0qV
+=w3LN
 -----END PGP SIGNATURE-----
 
---------------enig09CEADC52E3483D95128BF61--
+--------------enig8204ED9A9B62FE83DA12097E--
 
