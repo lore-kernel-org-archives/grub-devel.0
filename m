@@ -1,36 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1RQ1Kc-0000YU-7j
-	for mharc-grub-devel@gnu.org; Mon, 14 Nov 2011 13:32:34 -0500
-Received: from eggs.gnu.org ([140.186.70.92]:57361)
+	id 1RQ4hx-0001Fy-FT
+	for mharc-grub-devel@gnu.org; Mon, 14 Nov 2011 17:08:53 -0500
+Received: from eggs.gnu.org ([140.186.70.92]:57070)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <starous@volny.cz>) id 1RQ1KY-0000Rh-If
-	for grub-devel@gnu.org; Mon, 14 Nov 2011 13:32:31 -0500
+	(envelope-from <phcoder@gmail.com>) id 1RQ4ht-0001BM-8Q
+	for grub-devel@gnu.org; Mon, 14 Nov 2011 17:08:50 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <starous@volny.cz>) id 1RQ1KW-0002cl-Te
-	for grub-devel@gnu.org; Mon, 14 Nov 2011 13:32:30 -0500
-Received: from [178.17.94.131] (port=46677 helo=mail.generalnet.cz)
+	(envelope-from <phcoder@gmail.com>) id 1RQ4hr-0002O5-MG
+	for grub-devel@gnu.org; Mon, 14 Nov 2011 17:08:49 -0500
+Received: from mail-bw0-f41.google.com ([209.85.214.41]:59269)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <starous@volny.cz>) id 1RQ1KW-0002b1-IR
-	for grub-devel@gnu.org; Mon, 14 Nov 2011 13:32:28 -0500
-Received: from [192.168.4.2] (unknown [192.168.200.11])
-	by mail.generalnet.cz (Postfix) with ESMTP id 77CE64BB
-	for <grub-devel@gnu.org>; Mon, 14 Nov 2011 19:32:24 +0100 (CET)
-Subject: RE: Stall due to babble when reading card ATR from CCID device
-	using UHCI
-From: =?UTF-8?Q?Ale=C5=A1?= Nesrsta <starous@volny.cz>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-In-Reply-To: <337158B407DC184B80C1AAF740ABE8A701B457@corpappl747.corp.saab.se>
-References: <337158B407DC184B80C1AAF740ABE8A701B2BD@corpappl747.corp.saab.se>
-	<1320441689.19968.52.camel@pracovna>
-	<337158B407DC184B80C1AAF740ABE8A701B457@corpappl747.corp.saab.se>
-Content-Type: text/plain; charset="UTF-8"
-Date: Mon, 14 Nov 2011 19:32:23 +0100
-Message-ID: <1321295543.2766.60.camel@pracovna>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.30.3 
-Content-Transfer-Encoding: quoted-printable
+	(envelope-from <phcoder@gmail.com>) id 1RQ4hr-0002Nu-HO
+	for grub-devel@gnu.org; Mon, 14 Nov 2011 17:08:47 -0500
+Received: by bke17 with SMTP id 17so6340655bke.0
+	for <grub-devel@gnu.org>; Mon, 14 Nov 2011 14:08:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	bh=Jcxt760c6Ytnf6HuJkTHBA5s/ZhFIdLtMXFNdJ5/iQk=;
+	b=Qs0YW8AsdrwtTcFdE4HlZiCdI89gmQl+IiXriXhYqVO1q1k84/lkx4hihflBqiSbVI
+	kmlf5A39bsppLe6Bi9UlRE1PkLGmSnkXmgkRI2gyYWVMAsQ5XAzyV1IxEXGVZbWhXMco
+	/jsgWqbikRflhAssXXvC6T3G23m/ngUb2GwVA=
+Received: by 10.205.133.148 with SMTP id hy20mr13548698bkc.132.1321308526605; 
+	Mon, 14 Nov 2011 14:08:46 -0800 (PST)
+Received: from debian.x201.phnet (93-232.197-178.cust.bluewin.ch.
+	[178.197.232.93])
+	by mx.google.com with ESMTPS id dq2sm34504621bkb.11.2011.11.14.14.08.44
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Mon, 14 Nov 2011 14:08:45 -0800 (PST)
+Message-ID: <4EC1916A.8030601@gmail.com>
+Date: Mon, 14 Nov 2011 23:08:42 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
+	rv:1.9.2.23) Gecko/20111010 Iceowl/1.0b2 Icedove/3.1.15
+MIME-Version: 1.0
+To: The development of GRUB 2 <grub-devel@gnu.org>, 
+	Lubomir Rintel <lkundrak@v3.sk>
+Subject: Re: gdb script merged
+References: <4EC04228.6020906@gmail.com>
+In-Reply-To: <4EC04228.6020906@gmail.com>
+X-Enigmail-Version: 1.1.2
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig0928CF119F19CDEA6D92E2B5"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 178.17.94.131
+X-Received-From: 209.85.214.41
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -43,128 +58,66 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 14 Nov 2011 18:32:31 -0000
+X-List-Received-Date: Mon, 14 Nov 2011 22:08:50 -0000
 
-Hi Johan,
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig0928CF119F19CDEA6D92E2B5
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-support of companion controllers should work, it is included in driver.
+I've created a branch "gdb" for gdb-serial stub. It doesn't all work
+nice and round (especially if you connect debugger before launching
+stub) but is useful
+On 13.11.2011 23:18, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
+> Hello, all. Looking though archives I found old script by Lubomir Rinte=
+l
+> for gdb. I integrated it into our build system and committed, now you
+> just have to run gdb -x gdb_grub from grub-core directory. It's limited=
 
-But You need to load both modules - for EHCI and OHCI/UHCI.
-Also order of drivers loading can be critical, I suggest first to load
-EHCI and then OHCI/UHCI. In fact, also reverse order should work - but
-EHCI probably resets USB devices configured by OHCI/UHCI driver
-It works on my computer - I have EHCI with UHCI companion controllers.
+> to platforms with predefined load address, so *-efi is excluded but all=
 
-But because my knowledges (and HW for testing, and time etc. ...) are
-very limited, there could be some reasons why companion drivers will not
-work. So, if it will not work for You even if You load right
-EHCI/companion driver combination, it will be interesting to find the
-reason. In this case, for the first look try to send to me outputs of
-"lspci -vvv" and "lsusb -vvv" (from Linux command line, not from
-GRUB :-) ).
+> others platforms should work, didn't test it with anything else than
+> i386-pc though.
+> At first I wanted to install it as well but then I noticed that it has
+> an important problem:
+> - It uses insecure temporary files. While fine if you own current
+> directory (like grub-core), it has to use mktemp if to be installed
+> globally.
+> - I don't know how to implement the logic "check if kernel.exec is in .=
+,
+> if so use it, otherwise use @platformdir@/kernel.exec" in gdb scripts.
+> Note: @platformdir@ is expanded by automake.
+> Also I would prefer script to be less chatty and use python but it's no=
+t
+> very important.
+> I attach a simple patch to install those scripts if needed.
+> Also there is a serial-gdb patch in same series, while also interesting=
 
-If You will play with EHCI driver, don't forget known problems of EHCI
-drivers which are still not fixed (details see in little bit older post
-in thread "[PATCH] EHCI driver - USB 2.0 support") - I am unfortunately
-too busy for long time to maintain it, sorry.
+> it would need more work (and can be integrated with my another work for=
 
-Best regards
-Ales
-
-
-Lenthamre Johan p=C3=AD=C5=A1e v Po 07. 11. 2011 v 13:09 +0000:
-> Hi Ales,
->=20
-> I'm fairly new to USB at this lower level, and I realized that I used t=
-he wrong read API call. Since the ATR is of variable size I should've use=
- the grub_usb_bulk_read_extended() call. Reading less resulted in babble =
-and reading too much in a timeout. Using read_extended() worked fine.
->=20
-> Ales, I also downloaded your EHCI branch; any idea when/if it will supp=
-ort companion controllers?
->=20
-> Anyhow, thanks for your input!
->=20
-> Regards,
->=20
-> /Johan
->=20
-> -----Original Message-----
-> From: grub-devel-bounces+johan.lenthamre=3Dsaabgroup.com@gnu.org [mailt=
-o:grub-devel-bounces+johan.lenthamre=3Dsaabgroup.com@gnu.org] On Behalf O=
-f Ale=C5=A1 Nesrsta
-> Sent: den 4 november 2011 22:21
-> To: The development of GNU GRUB
-> Subject: Re: Stall due to babble when reading card ATR from CCID device=
- using UHCI
->=20
-> Hi,
->=20
-> AFAIK, the babble is fatal bus error which should not normally occur, s=
-o if You get it regularly, there is probably something wrong in protocol =
-data / parameters / request sent into device.
-> I expect that only reset of the device or some class-specific reset can=
- help in recovery. Try see into related CCID class specification or USB
-> 1.1 specification for bubble recovery.
-> Unfortunately I don't know USB CCID class device protocol (and I have n=
-o time to study it yet...), so I cannot help You more.
->=20
-> BR,
-> Ales
->=20
-> Lenthamre Johan p=C3=AD=C5=A1e v =C4=8Ct 03. 11. 2011 v 10:04 +0000:
-> > Hi,
-> >=20
-> > When reading card ATR from a CCID device (RDR_to_PC_DataBlock), the b=
-ulk-in endpoint is stalled due to babble. I still get the complete ATR th=
-ough. I've successfully issued other commands, such as PC_to_RDR_GetSlotS=
-tatus and read back the result ok. The reader is a 2.0 device plugged int=
-o a 1.1 controller using GRUB's UHCI driver. The TD status is 0x18500009;=
- stall + babble. I am not really sure where to go from here or where to s=
-tart looking. Any hints are appreciated.
-> >=20
-> > Clear halt doesn't solve the issue.
-> >=20
-> > BR
-> >=20
-> > /Johan
-> >=20
-> > ---------------------------------------
-> > Johan Lenthamre
-> > Software Engineer
-> > Command and Control Systems Division
-> > Security and Defence Solutions
-> > Telephone: +46 8 5808 4818
-> > Mobile: +46 73 437 4818
-> > johan.lenthamre@saabgroup.com
-> > Saab
-> > Nettov=C3=A4gen 6
-> > SE-175 88 J=C3=A4rf=C3=A4lla
-> > www.saabgroup.com
-> > ---------------------------------------
-> > This e-mail is private and confidential between the sender and the ad=
-dressee. In the event of misdirection, the recipient is prohibited from u=
-sing, copying or disseminating it or any information in it. Please notify=
- the above of any such misdirection.
-> >=20
-> >=20
-> >=20
-> > _______________________________________________
-> > Grub-devel mailing list
-> > Grub-devel@gnu.org
-> > https://lists.gnu.org/mailman/listinfo/grub-devel
-> >=20
->=20
->=20
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+> backtracing on grub_fatal and exceptions)
+>
 
 
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
+
+
+
+--------------enig0928CF119F19CDEA6D92E2B5
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.11 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+
+iF4EAREKAAYFAk7BkWoACgkQNak7dOguQgm9HgEAuMCMRTVUGtaVvxIi4kZErG48
+bOpqJwtntm/zyr1h8GkBAJaCLQxim/UxdYVFEahHfGK1Gay/wGELuZ47LdkDMMA2
+=+2Kh
+-----END PGP SIGNATURE-----
+
+--------------enig0928CF119F19CDEA6D92E2B5--
 
