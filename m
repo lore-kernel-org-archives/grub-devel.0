@@ -1,53 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1RQr6f-0004Xc-4z
-	for mharc-grub-devel@gnu.org; Wed, 16 Nov 2011 20:49:37 -0500
-Received: from eggs.gnu.org ([140.186.70.92]:53437)
+	id 1RQuRg-000427-3O
+	for mharc-grub-devel@gnu.org; Thu, 17 Nov 2011 00:23:32 -0500
+Received: from eggs.gnu.org ([140.186.70.92]:42698)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1RQr6b-0004XU-Ml
-	for grub-devel@gnu.org; Wed, 16 Nov 2011 20:49:34 -0500
+	(envelope-from <jeff.chua.linux@gmail.com>) id 1RQuRb-0003uQ-K2
+	for grub-devel@gnu.org; Thu, 17 Nov 2011 00:23:28 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1RQr6a-0000Kz-KM
-	for grub-devel@gnu.org; Wed, 16 Nov 2011 20:49:33 -0500
-Received: from mail-bw0-f41.google.com ([209.85.214.41]:58067)
+	(envelope-from <jeff.chua.linux@gmail.com>) id 1RQuRa-0008Ok-LS
+	for grub-devel@gnu.org; Thu, 17 Nov 2011 00:23:27 -0500
+Received: from mail-ww0-f49.google.com ([74.125.82.49]:61200)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1RQr6a-0000Kv-DK
-	for grub-devel@gnu.org; Wed, 16 Nov 2011 20:49:32 -0500
-Received: by bke17 with SMTP id 17so1616391bke.0
-	for <grub-devel@gnu.org>; Wed, 16 Nov 2011 17:49:31 -0800 (PST)
+	(envelope-from <jeff.chua.linux@gmail.com>) id 1RQuRa-0008Oc-6S
+	for grub-devel@gnu.org; Thu, 17 Nov 2011 00:23:26 -0500
+Received: by wwe32 with SMTP id 32so1729116wwe.30
+	for <grub-devel@gnu.org>; Wed, 16 Nov 2011 21:23:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	bh=EaGYkk7dUDSvuBxf4oama4Xs76Lon277XS8o0CV5ksE=;
-	b=cUODNtCOoPMHn5nNMxFO2GKkRtmb1xZyhsce8gkP80MPpmCEPs2W/ZqD5GnMx3sKGT
-	+/WyvVw0zlTBpKVXAEQgWnwa36nJFMJ41iicm26ImWqL23sysZ/Fn/EAdcPLPeqqjGPs
-	ojJLMBbRsxfGV2g34qPAaU80kwdX9IkL+XDwk=
-Received: by 10.205.132.16 with SMTP id hs16mr31127401bkc.7.1321494571444;
-	Wed, 16 Nov 2011 17:49:31 -0800 (PST)
-Received: from debian.x201.phnet (115-232.197-178.cust.bluewin.ch.
-	[178.197.232.115])
-	by mx.google.com with ESMTPS id e20sm512480fab.2.2011.11.16.17.49.29
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Wed, 16 Nov 2011 17:49:30 -0800 (PST)
-Message-ID: <4EC4681E.1070104@gmail.com>
-Date: Thu, 17 Nov 2011 02:49:18 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.2.23) Gecko/20111010 Iceowl/1.0b2 Icedove/3.1.15
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type; bh=QJi2HMPtMyFT1xGLjzkhu6dHWqEvn2Rk8XLcZCMzd5Y=;
+	b=Vbx3F/ZMcCh3mN4tXfzHGzMhbO7095BhAXmva0fGPS2f8aAY/lvvcGvCQrt15YvM44
+	X5NL2Q7yhT/YQYO0tCb01RL5GqTAJ66z0nhw0fPM+ejzHt1b0q28X1JQ8MUcjOxAZxln
+	a8ufKiKdIlV1ZNFHSR6peXIyIUdEyfNUaMx1Y=
 MIME-Version: 1.0
-To: Samuel Thibault <samuel.thibault@ens-lyon.org>, 
-	The development of GRUB 2 <grub-devel@gnu.org>,
-	xen-devel@lists.xensource.com
-Subject: Re: [Grub2] Xen branches
-References: <4EC45B57.80602@gmail.com>
-	<20111117005949.GR4275@type.famille.thibault.fr>
-In-Reply-To: <20111117005949.GR4275@type.famille.thibault.fr>
-X-Enigmail-Version: 1.1.2
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enigC421A44E4F79C88FBD7A0766"
+Received: by 10.182.49.1 with SMTP id q1mr10021740obn.48.1321507404621; Wed,
+	16 Nov 2011 21:23:24 -0800 (PST)
+Received: by 10.182.187.66 with HTTP; Wed, 16 Nov 2011 21:23:24 -0800 (PST)
+In-Reply-To: <4EC458D4.2090602@gmail.com>
+References: <CAAJw_Zuq-2J1H8FoFsKQm2DhX-s2eq-pYuoJxoOCecxmJs_Tgg@mail.gmail.com>
+	<4EC14160.5020404@gmail.com>
+	<CAAJw_ZsFcae4rATuK4oMNV7bJzVfAQd5_gJw1t7tXhR59S-zzQ@mail.gmail.com>
+	<4EC458D4.2090602@gmail.com>
+Date: Thu, 17 Nov 2011 13:23:24 +0800
+Message-ID: <CAAJw_ZucPUZA-r4uD7TzWSYzQhZfDTQ20JRReZVJP=jMf2keTA@mail.gmail.com>
+Subject: Re: boot/i386/pc/startup_raw.S:115: Error: attempt to move .org
+	backwards
+From: Jeff Chua <jeff.chua.linux@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: multipart/mixed; boundary=f46d0447850b6ba68104b1e76bcb
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 209.85.214.41
+X-Received-From: 74.125.82.49
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -60,55 +50,125 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 17 Nov 2011 01:49:35 -0000
+X-List-Received-Date: Thu, 17 Nov 2011 05:23:28 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigC421A44E4F79C88FBD7A0766
-Content-Type: text/plain; charset=UTF-8
+--f46d0447850b6ba68104b1e76bcb
+Content-Type: text/plain; charset=ISO-8859-7
 Content-Transfer-Encoding: quoted-printable
 
-On 17.11.2011 01:59, Samuel Thibault wrote:
-> Nice!
-Thanks.
-> Vladimir '=CF=86-coder/phcoder' Serbinenko, le Thu 17 Nov 2011 01:54:47=
- +0100, a =C3=A9crit :
->> -network
->> -disks
-> It can be useful to just re-use the drivers from Mini-OS, but you may
-> want to reimplement them.
->
-They don't seem to be difficult to implement judging from the spec. On
-the other hand making MiniOS building system work nicely with ours
-sounds like hell.
->> -loaders
-> I strongly recommend to re-use libxc's code, and use my kexec code to
-> actually switch from within the PV domain.
->
-I'm not that far yet. But I've seen kexec call and I suppose it can be
-used pretty straighforwardely.
-> Samuel
->
+2011/11/17 Vladimir '=F6-coder/phcoder' Serbinenko <phcoder@gmail.com>:
+> Make sure that you don't try to use old grub-setup with new images or
+> vice-versa.
 
+It's a full install. "make" followed by "make install".
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+Also another possible trouble is gcc adding unexpected
+> sections. Can you submit your lzma_decompress.image?
 
+Attached.
 
+--f46d0447850b6ba68104b1e76bcb
+Content-Type: application/octet-stream; name="lzma_decompress.image"
+Content-Disposition: attachment; filename="lzma_decompress.image"
+Content-Transfer-Encoding: base64
+X-Attachment-Id: f_gv3bd1ki1
 
---------------enigC421A44E4F79C88FBD7A0766
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.11 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iF4EAREKAAYFAk7EaCcACgkQNak7dOguQglVKgD+P7ZezLKFW0oLnD5zU0aNugo9
-IQNCbt5WI49dqWCE14gA/jL6Eu0jrz5yhs1MtxhDb2SUSqiAxdMdgcBWDsJGBNS9
-=wes5
------END PGP SIGNATURE-----
-
---------------enigC421A44E4F79C88FBD7A0766--
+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
+mQEAAFaLAAAAAAAAAAABAKsBAAB3iwAAAAAAAAAAAQDOAQAAoosAAAAAAAAAAAEA7wEAAJGLAAAA
+AAAAAAABAA4CAAAWjAAAAAAAAAAAAQAkAgAAYowAAAAAAAAAAAEAPgIAAGKMAAAAAAAAAAABAF8C
+AACOjAAAAAAAAAAAAQBtAgAA1IwAAAAAAAAAAAEAdwIAAByNAAAAAAAAAAABAIgCAAAAggAAAAAA
+ABAAAQCPAgAAQI8AAAAAAAAQAPH/mwIAAECPAAAAAAAAEADx/6ICAABAjwAAAAAAABAA8f+nAgAA
+AIIAAAAAAAAQAAEArQIAADmJAACtAAAAEgABAAByZWVkX3NvbG9tb24uYwBzdGFydHVwX3Jhdy5T
+AExfYmFzZQBMX2NvZGVzdGFydABMX2NvbXByZXNzZWRfc2l6ZQBMX3VuY29tcHJlc3NlZF9zaXpl
+AHJlZWRfc29sb21vbl9yZWR1bmRhbmN5AExfYm9vdF9kZXYATF9ib290X2RyaXZlAHJlYWxfdG9f
+cHJvdABncnViX2dhdGVfYTIwAExfZGVjb21wcmVzc29yX2VuZABwb3N0X3JlZWRfc29sb21vbgBn
+YXVzc19zb2x2ZQBzY3JhdGNoAGRlY29kZV9ibG9jawBtdWx0aWJvb3RfaGVhZGVyAG11bHRpYm9v
+dF9lbnRyeQBtdWx0aWJvb3RfdHJhbXBvbGluZQBwcm90X3RvX3JlYWwAX0x6bWFEZWNvZGVBAHBy
+b3RzdGFjawBnZHQAZ2R0ZGVzYwBwcm90Y3NlZwB0bXBjc2VnAHJlYWxjc2VnAGdhdGVfYTIwX3Rl
+c3RfY3VycmVudF9zdGF0ZQBnYXRlX2EyMF9jaGVja19zdGF0ZQBnYXRlX2EyMF90cnlfYmlvcwBn
+YXRlX2EyMF90cnlfc3lzdGVtX2NvbnRyb2xfcG9ydF9hAGdhdGVfYTIwX3RyeV9rZXlib2FyZF9j
+b250cm9sbGVyAGdhdGVfYTIwX2ZsdXNoX2tleWJvYXJkX2J1ZmZlcgBSYW5nZURlY29kZXJCaXRE
+ZWNvZGUAUmFuZ2VEZWNvZGVyQml0VHJlZURlY29kZQBSYW5nZURlY29kZXJSZXZlcnNlQml0VHJl
+ZURlY29kZQBMem1hTGVuRGVjb2RlAFdyaXRlQnl0ZQBsem1hX2RlY29kZV9sb29wAF9zdGFydABf
+X2Jzc19zdGFydABfZWRhdGEAX2VuZABzdGFydABncnViX3JlZWRfc29sb21vbl9yZWNvdmVyAA==
+--f46d0447850b6ba68104b1e76bcb--
 
