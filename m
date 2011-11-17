@@ -1,49 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1RQxwh-0000ik-M1
-	for mharc-grub-devel@gnu.org; Thu, 17 Nov 2011 04:07:47 -0500
-Received: from eggs.gnu.org ([140.186.70.92]:41533)
+	id 1RQyEO-0003fw-Ue
+	for mharc-grub-devel@gnu.org; Thu, 17 Nov 2011 04:26:04 -0500
+Received: from eggs.gnu.org ([140.186.70.92]:37464)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <samuel.thibault@ens-lyon.org>) id 1RQxwc-0000eK-4d
-	for grub-devel@gnu.org; Thu, 17 Nov 2011 04:07:45 -0500
+	(envelope-from <phcoder@gmail.com>) id 1RQyEH-0003eg-TG
+	for grub-devel@gnu.org; Thu, 17 Nov 2011 04:26:03 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <samuel.thibault@ens-lyon.org>) id 1RQxwW-0004Ui-FA
-	for grub-devel@gnu.org; Thu, 17 Nov 2011 04:07:42 -0500
-Received: from solo.fdn.fr ([80.67.169.19]:58461)
+	(envelope-from <phcoder@gmail.com>) id 1RQyEC-0000BQ-Vl
+	for grub-devel@gnu.org; Thu, 17 Nov 2011 04:25:57 -0500
+Received: from mail-ey0-f169.google.com ([209.85.215.169]:57192)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <samuel.thibault@ens-lyon.org>) id 1RQxwW-0004UZ-5j
-	for grub-devel@gnu.org; Thu, 17 Nov 2011 04:07:36 -0500
-Received: from type.ipv6 (youpi.is-a-geek.org [80.67.176.89])
-	(using TLSv1 with cipher AES256-SHA (256/256 bits))
-	(Client did not present a certificate)
-	by solo.fdn.fr (Postfix) with ESMTPS id 972BC443FF;
-	Thu, 17 Nov 2011 10:07:34 +0100 (CET)
-Received: from samy by type.ipv6 with local (Exim 4.77)
-	(envelope-from <samuel.thibault@ens-lyon.org>)
-	id 1RQxwO-0002G4-UJ; Thu, 17 Nov 2011 10:07:28 +0100
-Date: Thu, 17 Nov 2011 10:07:28 +0100
-From: Samuel Thibault <samuel.thibault@ens-lyon.org>
-To: Vladimir =?utf-8?Q?'=CF=86-coder=2Fphcoder'?= Serbinenko
+	(envelope-from <phcoder@gmail.com>) id 1RQyEC-0000BK-MK
+	for grub-devel@gnu.org; Thu, 17 Nov 2011 04:25:52 -0500
+Received: by eye4 with SMTP id 4so1901729eye.0
+	for <grub-devel@gnu.org>; Thu, 17 Nov 2011 01:25:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	bh=m5tX7kEBTVkvesg+c3/fYp4TKiKeH/HZb+Da3L47lds=;
+	b=UHgkhAi2Ow/L3GbV87psBKfj3r/ndJkWkdS8r7k5PSn37LSrclLjTLN/RMbvE831PM
+	0htnPeo16qiSnuRg+a7iDZt44SiMR0fHV8byn6ryvPgrpkKhrIYt3C6wUMFVlz/GhBXO
+	rky/mhWGf80Pe7ERjARwKJFxOo9LGiAcqmAPw=
+Received: by 10.213.109.1 with SMTP id h1mr586785ebp.73.1321521951372;
+	Thu, 17 Nov 2011 01:25:51 -0800 (PST)
+Received: from debian.x201.phnet (115-232.197-178.cust.bluewin.ch.
+	[178.197.232.115])
+	by mx.google.com with ESMTPS id b2sm3006853fao.1.2011.11.17.01.25.48
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Thu, 17 Nov 2011 01:25:49 -0800 (PST)
+Message-ID: <4EC4D31B.4020605@gmail.com>
+Date: Thu, 17 Nov 2011 10:25:47 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
-Subject: Re: [Grub2] Xen branches
-Message-ID: <20111117090728.GX4275@type.famille.thibault.fr>
-Mail-Followup-To: Samuel Thibault <samuel.thibault@ens-lyon.org>,
-	Vladimir =?utf-8?Q?'=CF=86-coder=2Fphcoder'?= Serbinenko
-	<phcoder@gmail.com>, 
-	The development of GRUB 2 <grub-devel@gnu.org>,
-	xen-devel@lists.xensource.com
-References: <4EC45B57.80602@gmail.com>
-	<20111117005949.GR4275@type.famille.thibault.fr>
-	<4EC4681E.1070104@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
+	rv:1.9.2.23) Gecko/20111010 Iceowl/1.0b2 Icedove/3.1.15
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <4EC4681E.1070104@gmail.com>
-User-Agent: Mutt/1.5.21+34 (58baf7c9f32f) (2010-12-30)
-Content-Transfer-Encoding: quoted-printable
+To: grub-devel@gnu.org
+Subject: Re: boot/i386/pc/startup_raw.S:115: Error: attempt to move
+	.org	backwards
+References: <CAAJw_Zuq-2J1H8FoFsKQm2DhX-s2eq-pYuoJxoOCecxmJs_Tgg@mail.gmail.com>	<4EC14160.5020404@gmail.com>
+	<CAAJw_ZsFcae4rATuK4oMNV7bJzVfAQd5_gJw1t7tXhR59S-zzQ@mail.gmail.com>
+In-Reply-To: <CAAJw_ZsFcae4rATuK4oMNV7bJzVfAQd5_gJw1t7tXhR59S-zzQ@mail.gmail.com>
+X-Enigmail-Version: 1.1.2
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig7802BF997A3FE1B4998345BD"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 80.67.169.19
-Cc: The development of GRUB 2 <grub-devel@gnu.org>,
-	xen-devel@lists.xensource.com
+X-Received-From: 209.85.215.169
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -56,38 +59,60 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 17 Nov 2011 09:07:46 -0000
+X-List-Received-Date: Thu, 17 Nov 2011 09:26:03 -0000
 
-Vladimir '=CF=86-coder/phcoder' Serbinenko, le Thu 17 Nov 2011 02:49:18 +=
-0100, a =C3=A9crit :
-> On 17.11.2011 01:59, Samuel Thibault wrote:
-> > Nice!
-> Thanks.
-> > Vladimir '=CF=86-coder/phcoder' Serbinenko, le Thu 17 Nov 2011 01:54:=
-47 +0100, a =C3=A9crit :
-> >> -network
-> >> -disks
-> > It can be useful to just re-use the drivers from Mini-OS, but you may
-> > want to reimplement them.
-> >
-> They don't seem to be difficult to implement judging from the spec.
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig7802BF997A3FE1B4998345BD
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Well, the evil lies in the details :)
+On 17.11.2011 01:29, Jeff Chua wrote:
+> 2011/11/15 Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.co=
+m>:
+>> On 14.11.2011 15:46, Jeff Chua wrote:
+>>> I'm getting this error trying to compile grub2 from bzr. The bzr pull=
 
-> On the other hand making MiniOS building system work nicely with ours
-> sounds like hell.
+>>> prior to Nov 11 compiled ok.
+>>>
+>> Try increasing
+>> #define GRUB_KERNEL_I386_PC_NO_REED_SOLOMON_PART 0x6e0
+>> in include/grub/offsets.h, but keep it divisible by 8 and don't increa=
+se
+>> too much.
+> Vladimir,
+>
+> I increased from 0x6e0 to 0x7f0 (the smallest that works) so it
+> compiled without any problem. Booted and it's stuck at the very first
+> grub notification "grub ...".
+Is it "GRUB" or "GRUB Loading"?
+>
+> Jeff
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
-Probably, indeed. Grub1 was not too hard because its building system was
-quite simple.
 
-> >> -loaders
-> > I strongly recommend to re-use libxc's code, and use my kexec code to
-> > actually switch from within the PV domain.
-> >
-> I'm not that far yet. But I've seen kexec call and I suppose it can be
-> used pretty straighforwardely.
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
 
-Ok.
 
-Samuel
+
+--------------enig7802BF997A3FE1B4998345BD
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.11 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+
+iF4EAREKAAYFAk7E0xsACgkQNak7dOguQgl4UQEAkOUYV+QqDbc3twS0cyrl114J
+Eexz5gWFuyO5ed7FI58A/0kKpHbjOPaV0sREw4qB/48xM3wKTuZG4GfeQB28jiO5
+=4vIq
+-----END PGP SIGNATURE-----
+
+--------------enig7802BF997A3FE1B4998345BD--
 
