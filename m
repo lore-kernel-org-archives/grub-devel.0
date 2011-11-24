@@ -1,49 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1RSmYe-000200-1L
-	for mharc-grub-devel@gnu.org; Tue, 22 Nov 2011 04:22:28 -0500
-Received: from eggs.gnu.org ([140.186.70.92]:46840)
+	id 1RTd9w-0006Vi-KZ
+	for mharc-grub-devel@gnu.org; Thu, 24 Nov 2011 12:32:28 -0500
+Received: from eggs.gnu.org ([140.186.70.92]:49077)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <the.ridikulus.rat@gmail.com>) id 1RSmYb-0001xr-ME
-	for grub-devel@gnu.org; Tue, 22 Nov 2011 04:22:26 -0500
+	(envelope-from <samuel.thibault@ens-lyon.org>) id 1RTd9u-0006Vc-Ef
+	for grub-devel@gnu.org; Thu, 24 Nov 2011 12:32:27 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <the.ridikulus.rat@gmail.com>) id 1RSmYY-0006Yx-M1
-	for grub-devel@gnu.org; Tue, 22 Nov 2011 04:22:25 -0500
-Received: from mail-pz0-f47.google.com ([209.85.210.47]:55889)
+	(envelope-from <samuel.thibault@ens-lyon.org>) id 1RTd9s-0003SE-LO
+	for grub-devel@gnu.org; Thu, 24 Nov 2011 12:32:26 -0500
+Received: from toccata.ens-lyon.org ([140.77.166.68]:42130)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <the.ridikulus.rat@gmail.com>) id 1RSmYY-0006YO-A3
-	for grub-devel@gnu.org; Tue, 22 Nov 2011 04:22:22 -0500
-Received: by pzk1 with SMTP id 1so15726808pzk.6
-	for <grub-devel@gnu.org>; Tue, 22 Nov 2011 01:22:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
-	:content-type; bh=d/HDgJF6GRN9EfV04plvzdRFQ30bPGJvshu1apxGfb8=;
-	b=S1nRBsriVn/7ctpnnuQNXdiQ6PRjeIVH9DjKiP1hQzHNvu9KEUAzbbvZyOx06I5+TB
-	K3YJdGbi02HylReelAnkUO0AlZ0ER8P0d46eeL0DrPV88z+fAEeWSaZmr/gmYXCV6NqO
-	WtSNFSaW2QGekDaDPeKd3nK1v8R30MF7XqRcQ=
-Received: by 10.68.122.169 with SMTP id lt9mr39157206pbb.114.1321953740088;
-	Tue, 22 Nov 2011 01:22:20 -0800 (PST)
+	(envelope-from <samuel.thibault@ens-lyon.org>) id 1RTd9s-0003Rv-GX
+	for grub-devel@gnu.org; Thu, 24 Nov 2011 12:32:24 -0500
+Received: from localhost (localhost [127.0.0.1])
+	by toccata.ens-lyon.org (Postfix) with ESMTP id 5C1D284086;
+	Thu, 24 Nov 2011 18:32:11 +0100 (CET)
+X-Virus-Scanned: Debian amavisd-new at toccata.ens-lyon.org
+Received: from toccata.ens-lyon.org ([127.0.0.1])
+	by localhost (toccata.ens-lyon.org [127.0.0.1]) (amavisd-new,
+	port 10024)
+	with ESMTP id UrsS9QMer6CK; Thu, 24 Nov 2011 18:32:11 +0100 (CET)
+Received: from type.ipv6 (unknown [91.103.36.196])
+	(using TLSv1 with cipher AES256-SHA (256/256 bits))
+	(No client certificate requested)
+	by toccata.ens-lyon.org (Postfix) with ESMTPSA id 0B88284080;
+	Thu, 24 Nov 2011 18:32:11 +0100 (CET)
+Received: from samy by type.ipv6 with local (Exim 4.77)
+	(envelope-from <samuel.thibault@ens-lyon.org>)
+	id 1RTd9d-0001JJ-MH; Thu, 24 Nov 2011 18:32:09 +0100
+Date: Thu, 24 Nov 2011 18:32:09 +0100
+From: Samuel Thibault <samuel.thibault@ens-lyon.org>
+To: Ian Jackson <Ian.Jackson@eu.citrix.com>
+Subject: Re: [Xen-devel] Xen branches
+Message-ID: <20111124173209.GA4188@type>
+References: <m2n.s.1RQqJL-149396@chiark.greenend.org.uk>
+	<20174.30403.935317.872549@mariner.uk.xensource.com>
 MIME-Version: 1.0
-Received: by 10.142.50.17 with HTTP; Tue, 22 Nov 2011 01:21:58 -0800 (PST)
-In-Reply-To: <alpine.GSO.2.00.1110261522140.445683@oretfbsg>
-References: <CAH0pPxS_TrN0PFjJtAOHitkhFGD6PtPZVu0zz77PqYdJHCjbxw@mail.gmail.com>
-	<loom.20111013T232741-512@post.gmane.org>
-	<CAMPnHXxjWP1kes0W9_1CO8LcBxyABnH1pLwSyV51oossP6WV+A@mail.gmail.com>
-	<alpine.GSO.2.00.1110261347260.445683@oretfbsg>
-	<CAMPnHXyks35BPNSbBMjE8Y=bknGOO04mE1i=iLJPRtM2JsUs4A@mail.gmail.com>
-	<4EA875C0.3010803@gmail.com>
-	<alpine.GSO.2.00.1110261407060.445683@oretfbsg>
-	<4EA87832.3000909@gmail.com>
-	<alpine.GSO.2.00.1110261417450.445683@oretfbsg>
-	<4EA87EC3.7080701@gmail.com>
-	<alpine.GSO.2.00.1110261522140.445683@oretfbsg>
-From: Keshav P R <the.ridikulus.rat@gmail.com>
-Date: Tue, 22 Nov 2011 14:51:58 +0530
-Message-ID: <CAMPnHXwUX+VL4-SWYjpeectsVmxZR2viTQpkK-yqHR2vqUuq2A@mail.gmail.com>
-Subject: Re: Add prefix option to grub-mkconfig
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary=e89a8f642d3816634e04b24f5747
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 209.85.210.47
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20174.30403.935317.872549@mariner.uk.xensource.com>
+User-Agent: Mutt/1.5.21+34 (58baf7c9f32f) (2010-12-30)
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 1)
+X-Received-From: 140.77.166.68
+Cc: Vladimir =?utf-8?Q?'=CF=86-coder=2Fphcoder'?= Serbinenko
+	<phcoder@gmail.com>, The development of GRUB 2 <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -56,119 +57,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 22 Nov 2011 09:22:26 -0000
+X-List-Received-Date: Thu, 24 Nov 2011 17:32:27 -0000
 
---e89a8f642d3816634e04b24f5747
-Content-Type: multipart/alternative; boundary=e89a8f642d3816634b04b24f5745
+Ian Jackson, le Thu 24 Nov 2011 16:54:27 +0000, a =C3=A9crit :
+> Vladimir '=CF=86-coder/phcoder' Serbinenko writes ("[Xen-devel] Xen bra=
+nches"):
+> > Hello, all. I have push some work for paravirtualised GRUB2 to XEN
+> > branch: http://bzr.savannah.gnu.org/lh/grub/branches/xen. Currently o=
+nly
+> > x86-64 (I'm much less interested in i386). What works:
+> > - modules, normal mode, console, date, all of the all-platform comman=
+ds
+> > (not all are tested though)
+> > What doesn't (not implemented):
+> > -network
+> > -disks
+> > -loaders
+> > -most of platform-specific commands (well as expected, xen is a separ=
+ate
+> > platforms so its platform-specific commands will be different if any)
+> > What's kludgy:
+> > -Finding and checking xen headers (/usr/include hardcoded, no checkin=
+g,
+> > also it's so annoying that xen mixes its kernels intended for standal=
+one
+> > environment with standard userspace headers)
+> > -Stack. Right now I just allocate space in .bss.
+> > -Heap. Likewise.
+>=20
+> This is exciting.  We've been wanting a pv grub2 for some time.  Do
+> you think this work will be upstreamable into grub2 master ?
 
---e89a8f642d3816634b04b24f5745
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+(Just for the record: Vladimir *is* upstream :) I just added the Cc to
+Xen-devel to the grub-devel thread)
 
-On Thu, Oct 27, 2011 at 03:53, Seth Goldberg <seth.goldberg@oracle.com>wrot=
-e:
-
->
-> Quoting Vladimir '=CF=86-coder/phcoder' Serbinenko, who wrote the followi=
-ng
-> on...:
->
->  prefix will be "X". Just on runtime it will add platform to it when
->> loading modules and .lst (but not locale, themes and grub.cfg)
->>
->
->  Sorry -- prefix is the wrong term.  It is interesting that you're going
-> beyond what I thought, though; I thought you were just going to do what
-> grub-mkrescue did by creating the platform subdirs and putting grub.cfg i=
-n
-> there that does platform-specific stuff then sources ../grub.cfg;  I thin=
-k
-> that was a good approach, since you ended up with the generic entries in
-> the ../grub.cfg file and platform-specific goodness in the platform dirs.
->
-
-
-For now can you please check-in
-grub-mkconfig-Use_outside_GRUB_PREFIX_if_defined.patch (file attached). I
-can't think of any other way more simple than this. For usage like (as root=
-)
-
-  # GRUB_PREFIX=3D"/boot/efi/efi/grub" grub-mkconfig -o
-/boot/efi/efi/grub/grub.cfg
-
-This is definitely not the best or the long-term solution but for now this
-will suffice (till the actual option to be used is decided). Thanks in
-advance.
-
-Regards.
-
-Keshav
-
---e89a8f642d3816634b04b24f5745
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-<div class=3D"gmail_quote">On Thu, Oct 27, 2011 at 03:53, Seth Goldberg <sp=
-an dir=3D"ltr">&lt;<a href=3D"mailto:seth.goldberg@oracle.com">seth.goldber=
-g@oracle.com</a>&gt;</span> wrote:<br><blockquote class=3D"gmail_quote" sty=
-le=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex;">
-
-<div class=3D"im">
-<br>
-Quoting Vladimir &#39;=CF=86-coder/phcoder&#39; Serbinenko, who wrote the f=
-ollowing on...:<br>
-<br>
-</div><div class=3D"im"><blockquote class=3D"gmail_quote" style=3D"margin:0=
- 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">
-
-prefix will be &quot;X&quot;. Just on runtime it will add platform to it wh=
-en<br>
-loading modules and .lst (but not locale, themes and grub.cfg)<br>
-</blockquote>
-<br></div>
- =C2=A0Sorry -- prefix is the wrong term. =C2=A0It is interesting that you&=
-#39;re going beyond what I thought, though; I thought you were just going t=
-o do what grub-mkrescue did by creating the platform subdirs and putting gr=
-ub.cfg in there that does platform-specific stuff then sources ../grub.cfg;=
- =C2=A0I think that was a good approach, since you ended up with the generi=
-c entries in the ../grub.cfg file and platform-specific goodness in the pla=
-tform dirs.<span class=3D"HOEnZb"><font color=3D"#888888"><br>
-
-
-</font></span>=C2=A0</blockquote><div><br>For now can you please check-in g=
-rub-mkconfig-Use_outside_GRUB_PREFIX_if_defined.patch (file attached). I ca=
-n&#39;t think of any other way more simple than this. For usage like (as ro=
-ot)<br>
-
-<br>=C2=A0 # GRUB_PREFIX=3D&quot;/boot/efi/efi/grub&quot; grub-mkconfig -o =
-/boot/efi/efi/grub/grub.cfg <br><br>This is definitely not the best or the =
-long-term solution but for now this will suffice (till the actual option to=
- be used is decided). Thanks in advance.<br>
-
-<br>Regards.<br><br>Keshav<br></div></div>
-
---e89a8f642d3816634b04b24f5745--
---e89a8f642d3816634e04b24f5747
-Content-Type: text/x-patch; charset=US-ASCII; 
-	name="grub-mkconfig-Use_outside_GRUB_PREFIX_if_defined.patch"
-Content-Disposition: attachment; 
-	filename="grub-mkconfig-Use_outside_GRUB_PREFIX_if_defined.patch"
-Content-Transfer-Encoding: base64
-X-Attachment-Id: f_gvap0m1q0
-
-Y29tbWl0IGU3NDRmZTQ1ZGMwZjM0OTE1NmQ5MmIzNzM0OTYxOWNmYmFlYzhmMmYKQXV0aG9yOiBL
-ZXNoYXYgUCBSIDx0aGUucmlkaWt1bHVzLnJhdEBnbWFpbC5jb20+CkRhdGU6ICAgVHVlIE5vdiAy
-MiAxNDozOTo1NCAyMDExICswNTMwCgogICAgZ3J1Yi1ta2NvbmZpZzogVXNlIG91dHNpZGUgR1JV
-Ql9QUkVGSVggaWYgZGVmaW5lZAoKZGlmZiAtLWdpdCBhL3V0aWwvZ3J1Yi1ta2NvbmZpZy5pbiBi
-L3V0aWwvZ3J1Yi1ta2NvbmZpZy5pbgppbmRleCBlMzE3Mjc5Li5hMjI5ODExIDEwMDY0NAotLS0g
-YS91dGlsL2dydWItbWtjb25maWcuaW4KKysrIGIvdXRpbC9ncnViLW1rY29uZmlnLmluCkBAIC00
-MCw3ICs0MCw5IEBAIGdydWJfbWtkZXZpY2VtYXA9JHtzYmluZGlyfS9gZWNobyBncnViLW1rZGV2
-aWNlbWFwIHwgc2VkICIke3RyYW5zZm9ybX0iYAogZ3J1Yl9wcm9iZT0ke3NiaW5kaXJ9L2BlY2hv
-IGdydWItcHJvYmUgfCBzZWQgIiR7dHJhbnNmb3JtfSJgCiBncnViX3NjcmlwdF9jaGVjaz0iJHti
-aW5kaXJ9L2BlY2hvIGdydWItc2NyaXB0LWNoZWNrIHwgc2VkICIke3RyYW5zZm9ybX0iYCIKIAot
-R1JVQl9QUkVGSVg9YGVjaG8gJy9AYm9vdGRpcm5hbWVAL0BncnViZGlybmFtZUAnIHwgc2VkICJz
-LC8vKiwvLGciYAoraWYgdGVzdCAteiAiJHtHUlVCX1BSRUZJWH0iOyB0aGVuCisgICAgR1JVQl9Q
-UkVGSVg9YGVjaG8gJy9AYm9vdGRpcm5hbWVAL0BncnViZGlybmFtZUAnIHwgc2VkICJzLC8vKiwv
-LGciYAorZmkKIAogIyBVc2FnZTogdXNhZ2UKICMgUHJpbnQgdGhlIHVzYWdlLgo=
---e89a8f642d3816634e04b24f5747--
+Samuel
 
