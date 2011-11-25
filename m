@@ -1,54 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1RTdoT-0007SD-2G
-	for mharc-grub-devel@gnu.org; Thu, 24 Nov 2011 13:14:21 -0500
-Received: from eggs.gnu.org ([140.186.70.92]:52518)
+	id 1RTvNU-0005bb-Nq
+	for mharc-grub-devel@gnu.org; Fri, 25 Nov 2011 07:59:40 -0500
+Received: from eggs.gnu.org ([140.186.70.92]:33042)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <Ian.Jackson@eu.citrix.com>) id 1RTca6-0006YX-1c
-	for grub-devel@gnu.org; Thu, 24 Nov 2011 11:55:27 -0500
+	(envelope-from <phcoder@gmail.com>) id 1RTvNM-0005Lq-TB
+	for grub-devel@gnu.org; Fri, 25 Nov 2011 07:59:38 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <Ian.Jackson@eu.citrix.com>) id 1RTca4-00046J-TQ
-	for grub-devel@gnu.org; Thu, 24 Nov 2011 11:55:25 -0500
-Received: from smtp.eu.citrix.com ([62.200.22.115]:2995)
+	(envelope-from <phcoder@gmail.com>) id 1RTvNF-0000Cg-Ay
+	for grub-devel@gnu.org; Fri, 25 Nov 2011 07:59:29 -0500
+Received: from mail-ww0-f49.google.com ([74.125.82.49]:33497)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <Ian.Jackson@eu.citrix.com>) id 1RTca4-00046C-P5
-	for grub-devel@gnu.org; Thu, 24 Nov 2011 11:55:24 -0500
-X-IronPort-AV: E=Sophos;i="4.69,565,1315180800"; 
-   d="scan'208";a="9117980"
-Received: from lonpmailmx01.citrite.net ([10.30.203.162])
-	by LONPIPO01.EU.CITRIX.COM with ESMTP/TLS/RC4-MD5;
-	24 Nov 2011 16:55:24 +0000
-Received: from norwich.cam.xci-test.com (10.80.248.129) by
-	smtprelay.citrix.com (10.30.203.162) with Microsoft SMTP Server id
-	8.3.213.0; Thu, 24 Nov 2011 16:55:24 +0000
-Received: from mariner.cam.xci-test.com	([10.80.2.22]
-	helo=mariner.uk.xensource.com ident=Debian-exim)	by
-	norwich.cam.xci-test.com
-	with esmtp (Exim 4.72)	(envelope-from <Ian.Jackson@eu.citrix.com>)	id
-	1RTca3-0006wa-PF; Thu, 24 Nov 2011 16:55:23 +0000
-Received: from iwj by mariner.uk.xensource.com with local (Exim 4.72)
-	(envelope-from <Ian.Jackson@eu.citrix.com>)	id 1RTca3-0004Tn-Oc;
-	Thu, 24 Nov 2011 16:55:23 +0000
-From: Ian Jackson <Ian.Jackson@eu.citrix.com>
+	(envelope-from <phcoder@gmail.com>) id 1RTvNF-0000Cc-6d
+	for grub-devel@gnu.org; Fri, 25 Nov 2011 07:59:25 -0500
+Received: by wwf5 with SMTP id 5so2230312wwf.30
+	for <grub-devel@gnu.org>; Fri, 25 Nov 2011 04:59:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject
+	:content-type:content-transfer-encoding;
+	bh=epW0v/n54Dr9V7zOEyH6rYX+3vLap0hngU1y/Z8sdC8=;
+	b=MJD8DY1wkPNyEqqRxqHqRvoPEI3NMJ3M0Vfn8pyNIGtYo4iUSgOCRKHyfXfepPAzm5
+	5HcAZLZt8B/TwDT2Sk3E0F8uPLhup2cOe1iX1tvnYopHhBxJF4e0UHSI+88swsVdO9RH
+	ZCd3DVbK1Ip1vAmFpXN5k+K15ITLba3yRZRZ4=
+Received: by 10.180.18.165 with SMTP id x5mr33787655wid.24.1322225963921;
+	Fri, 25 Nov 2011 04:59:23 -0800 (PST)
+Received: from debian.bg45.phcoder (public-docking-hg-2-022.ethz.ch.
+	[129.132.247.22])
+	by mx.google.com with ESMTPS id fg15sm4063733wbb.7.2011.11.25.04.59.22
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Fri, 25 Nov 2011 04:59:22 -0800 (PST)
+Message-ID: <4ECF9127.1040800@gmail.com>
+Date: Fri, 25 Nov 2011 13:59:19 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
+	rv:1.9.2.24) Gecko/20111114 Icedove/3.1.16
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Subject: Nested func attr and gcc < 4.5
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-Message-ID: <20174.30459.750301.824392@mariner.uk.xensource.com>
-Date: Thu, 24 Nov 2011 16:55:23 +0000
-To: Vladimir =?utf-8?Q?'=CF=86-coder/phcoder'?= Serbinenko <phcoder@gmail.com>
-Subject: [Xen-devel] Re: [Grub2] Xen branches
-Newsgroups: chiark.mail.xen.devel
-In-Reply-To: <m2n.s.1RR00M-272707@chiark.greenend.org.uk>
-References: <4EC45B57.80602@gmail.com>
-	<20111117005949.GR4275@type.famille.thibault.fr>
-	<m2n.s.1RR00M-272707@chiark.greenend.org.uk>
-X-Mailer: VM 8.1.0 under 23.2.1 (i486-pc-linux-gnu)
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 62.200.22.115
-X-Mailman-Approved-At: Thu, 24 Nov 2011 13:14:19 -0500
-Cc: Samuel Thibault <samuel.thibault@ens-lyon.org>,
-	xen-devel@lists.xensource.com,
-	The development of GRUB 2 <grub-devel@gnu.org>
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+X-Received-From: 74.125.82.49
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,19 +53,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 24 Nov 2011 16:55:27 -0000
+X-List-Received-Date: Fri, 25 Nov 2011 12:59:38 -0000
 
-Vladimir 'φ-coder/phcoder' Serbinenko writes ("[Xen-devel] Re: [Grub2] Xen branches"):
-> On 17.11.2011 01:59, Samuel Thibault wrote:
-> > It can be useful to just re-use the drivers from Mini-OS, but you may
-> > want to reimplement them.
-> 
-> They don't seem to be difficult to implement judging from the spec. On
-> the other hand making MiniOS building system work nicely with ours
-> sounds like hell.
+Hello, all. It seems that NESTED_FUNC_ATTR strikes again. This time 
+since most of our devs use  gcc >= 4.5 (I use 4.6) where the compiler 
+bug is fixe, it's a bigger problem than before. So I propose the 
+following: If gcc has this bug, compile with mregparms=1 and show a 
+message recommendation to upgrade. Since we may be unable to execute 
+target programs, we have to rely on version check but it shouldn't cause 
+much trouble. This way we continue to support gcc < 4.5 without 
+sacrificing reliability and finally get rid of the need of 
+NESTED_FUNC_ATTR. The only downside is increased binary size with gcc < 4.5.
 
-Yes.  I would avoid the minios build system; it's awful.  Feel free to
-lift any code that looks useful though.
+-- 
+Regards
+Vladimir 'φ-coder/phcoder' Serbinenko
 
-Ian.
 
