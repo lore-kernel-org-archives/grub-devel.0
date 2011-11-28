@@ -1,38 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1RUxDL-00039N-0P
-	for mharc-grub-devel@gnu.org; Mon, 28 Nov 2011 04:09:27 -0500
-Received: from eggs.gnu.org ([140.186.70.92]:59866)
+	id 1RV1DE-0001wS-23
+	for mharc-grub-devel@gnu.org; Mon, 28 Nov 2011 08:25:36 -0500
+Received: from eggs.gnu.org ([140.186.70.92]:47839)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <l.anzinger@gmail.com>) id 1RUxDE-00038m-1b
-	for grub-devel@gnu.org; Mon, 28 Nov 2011 04:09:25 -0500
+	(envelope-from <phcoder@gmail.com>) id 1RV1D8-0001uE-BG
+	for grub-devel@gnu.org; Mon, 28 Nov 2011 08:25:34 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <l.anzinger@gmail.com>) id 1RUxD9-0004wV-PM
-	for grub-devel@gnu.org; Mon, 28 Nov 2011 04:09:19 -0500
-Received: from mail-qy0-f169.google.com ([209.85.216.169]:51860)
+	(envelope-from <phcoder@gmail.com>) id 1RV1D2-0006vC-FV
+	for grub-devel@gnu.org; Mon, 28 Nov 2011 08:25:30 -0500
+Received: from mail-ww0-f49.google.com ([74.125.82.49]:38553)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <l.anzinger@gmail.com>) id 1RUxD9-0004wD-Gk
-	for grub-devel@gnu.org; Mon, 28 Nov 2011 04:09:15 -0500
-Received: by qyg14 with SMTP id 14so1385917qyg.0
-	for <grub-devel@gnu.org>; Mon, 28 Nov 2011 01:09:14 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1RV1D2-0006v6-9P
+	for grub-devel@gnu.org; Mon, 28 Nov 2011 08:25:24 -0500
+Received: by wwf25 with SMTP id 25so1887014wwf.30
+	for <grub-devel@gnu.org>; Mon, 28 Nov 2011 05:25:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=mime-version:from:date:message-id:subject:to:content-type;
-	bh=3BVhq9XY6n2sglvc6ue5Bbep/MiKMVn7VwqI0FKSbeQ=;
-	b=ahMjX9FduHh/vsRYewMamJzRSwb7unTnOCCusFE/jVs//31xJ/PZXbBFSxTsapMQLl
-	kXv8OpQ92YanbmgM6e/ANoBTBpyG1bQ1v7YF/sr46sVefPuXq8LjZTxeRcu7pbG7ja8v
-	UksNSWhWXnZct5wpxtHa/ky2Ft1wr00sduWOs=
-Received: by 10.229.72.81 with SMTP id l17mr4641519qcj.113.1322471354395; Mon,
-	28 Nov 2011 01:09:14 -0800 (PST)
+	h=message-id:date:from:user-agent:mime-version:to:subject
+	:content-type; bh=IZbHkdgE+0ntvIz6aPAgC41db9Dtt6/kn5Goib0sqXk=;
+	b=Rnrtb+ztJax0NIjhWiqa+UN2SCLp6J6wTD4oRV0qum0mR64wLMUUswS2vfVyu7iNvR
+	lCxOYNhi+ftXjT6XwSWfrWa9T90Y4j+piTtnMf63ARIkrWoVVcMbko4PCvnLL6XKpqWP
+	N6KyDCEhXyJYcShTLEBS1h0ob5lf6vvySsRS4=
+Received: by 10.180.105.3 with SMTP id gi3mr5519463wib.36.1322486723338;
+	Mon, 28 Nov 2011 05:25:23 -0800 (PST)
+Received: from debian.x201.phnet (cx-public-docking-1-004.ethz.ch.
+	[129.132.149.4]) by mx.google.com with ESMTPS id
+	et20sm39074542wbb.15.2011.11.28.05.25.21
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Mon, 28 Nov 2011 05:25:21 -0800 (PST)
+Message-ID: <4ED38BC0.6090100@gmail.com>
+Date: Mon, 28 Nov 2011 14:25:20 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
+	rv:1.9.2.24) Gecko/20111114 Icedove/3.1.16
 MIME-Version: 1.0
-Received: by 10.229.214.68 with HTTP; Mon, 28 Nov 2011 01:08:54 -0800 (PST)
-From: Lukas Anzinger <l.anzinger@gmail.com>
-Date: Mon, 28 Nov 2011 10:08:54 +0100
-Message-ID: <CACB1AetQQ26zYAJJVTsKmzhdXz1kYsJCQpEjZvYKbyFPYFiseA@mail.gmail.com>
-Subject: Remove the usage of "local" in scripts introduces a small bug in
-	"version_test_gt()"
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Subject: [PATCH, RFC, RFT] Mactel integration
+Content-Type: multipart/mixed; boundary="------------070807040002030201020503"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 209.85.216.169
+X-Received-From: 74.125.82.49
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -45,45 +51,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 28 Nov 2011 09:09:25 -0000
+X-List-Received-Date: Mon, 28 Nov 2011 13:25:34 -0000
 
-Hi,
+This is a multi-part message in MIME format.
+--------------070807040002030201020503
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-it looks to me that the patch which removes the usage of "local" in
-scripts (http://lists.gnu.org/archive/html/grub-devel/2011-11/msg00037.html)
-introduces a bug in the function version_test_gt() in the file
-util/grub-mkconfig_lib.in:
+Hello all. Based on the information from 
+http://mjg59.dreamwidth.org/7468.html I intend to add support for such 
+install. It requires a small HFS+ volume mounted at /boot/mactel. I also 
+simplify handling of EFI directories by adding explicit option to 
+specify it and removing some "compatibility" kludges (they don't make 
+anything compatible with anything since "old behaviour" was mostly not 
+to install at all) which made the code in question difficult to 
+maintain. Patch attached and branch "mactel" pushed. I've tested only as 
+far as to see the appropriate directory structure in place. Can anybody 
+test it on real mac?
 
-The variable $cmp is set to "gt" or "ge", however,
-$version_test_gt_cmp is used instead and the case has no effect.
+-- 
+Regards
+Vladimir 'φ-coder/phcoder' Serbinenko
 
-This patch should fix it:
 
---- a/util/grub-mkconfig_lib.in	2011-11-28 09:42:11.000000000 +0100
-+++ b/util/grub-mkconfig_lib.in	2011-11-28 10:00:00.000000000 +0100
-@@ -198,8 +198,8 @@
-   fi
-   case "$version_test_gt_a:$version_test_gt_b" in
-     *.old:*.old) ;;
--    *.old:*) version_test_gt_a="`echo -n "$version_test_gt_a" | sed
--e 's/\.old$//'`" ; cmp=gt ;;
--    *:*.old) version_test_gt_b="`echo -n "$version_test_gt_b" | sed
--e 's/\.old$//'`" ; cmp=ge ;;
-+    *.old:*) version_test_gt_a="`echo -n "$version_test_gt_a" | sed
--e 's/\.old$//'`" ; version_test_gt_cmp=gt ;;
-+    *:*.old) version_test_gt_b="`echo -n "$version_test_gt_b" | sed
--e 's/\.old$//'`" ; version_test_gt_cmp=ge ;;
-   esac
-   version_test_numeric "$version_test_gt_a" "$version_test_gt_cmp"
-"$version_test_gt_b"
-   return "$?"
+--------------070807040002030201020503
+Content-Type: text/x-diff;
+ name="mactel.diff"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment;
+ filename="mactel.diff"
 
-I noticed the problem when I tried to apply the patch
-"dpkg_version_comparison.patch" from Debian.
+=== modified file 'grub-core/fs/iso9660.c'
+--- grub-core/fs/iso9660.c	2011-11-10 08:31:06 +0000
++++ grub-core/fs/iso9660.c	2011-11-26 21:20:33 +0000
+@@ -533,10 +533,12 @@
+   grub_off_t len;
+   char *symlink = 0;
+ 
+-  auto void add_part (const char *part, int len);
+-
+   /* Extend the symlink.  */
+-  void add_part (const char *part, int len2)
++  auto inline void  __attribute__ ((always_inline)) add_part (const char *part,
++							      int len2);
++
++  auto inline void  __attribute__ ((always_inline)) add_part (const char *part,
++							      int len2)
+     {
+       int size = symlink ? grub_strlen (symlink) : 0;
+ 
 
-Maybe someone should take a look at the other variables ...
 
-Regards,
-
-Lukas
+--------------070807040002030201020503--
 
