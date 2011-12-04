@@ -1,37 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1RX8gG-0000z2-29
-	for mharc-grub-devel@gnu.org; Sun, 04 Dec 2011 04:48:20 -0500
-Received: from eggs.gnu.org ([140.186.70.92]:55611)
+	id 1RX8rB-000226-1b
+	for mharc-grub-devel@gnu.org; Sun, 04 Dec 2011 04:59:37 -0500
+Received: from eggs.gnu.org ([140.186.70.92]:33313)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <the.ridikulus.rat@gmail.com>) id 1RX8gD-0000yK-6V
-	for grub-devel@gnu.org; Sun, 04 Dec 2011 04:48:18 -0500
+	(envelope-from <the.ridikulus.rat@gmail.com>) id 1RX8r6-000217-J3
+	for grub-devel@gnu.org; Sun, 04 Dec 2011 04:59:34 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <the.ridikulus.rat@gmail.com>) id 1RX8gC-0002eI-2X
-	for grub-devel@gnu.org; Sun, 04 Dec 2011 04:48:17 -0500
-Received: from mail-gx0-f169.google.com ([209.85.161.169]:61716)
+	(envelope-from <the.ridikulus.rat@gmail.com>) id 1RX8r5-0004hi-4j
+	for grub-devel@gnu.org; Sun, 04 Dec 2011 04:59:32 -0500
+Received: from mail-gx0-f169.google.com ([209.85.161.169]:39677)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <the.ridikulus.rat@gmail.com>) id 1RX8gB-0002eE-RB
-	for grub-devel@gnu.org; Sun, 04 Dec 2011 04:48:16 -0500
-Received: by ggnq4 with SMTP id q4so5100551ggn.0
-	for <grub-devel@gnu.org>; Sun, 04 Dec 2011 01:48:15 -0800 (PST)
+	(envelope-from <the.ridikulus.rat@gmail.com>) id 1RX8r4-0004hY-V6
+	for grub-devel@gnu.org; Sun, 04 Dec 2011 04:59:31 -0500
+Received: by ggnq4 with SMTP id q4so5103728ggn.0
+	for <grub-devel@gnu.org>; Sun, 04 Dec 2011 01:59:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
-	:content-type; bh=LFB0pIH/FBHhL0Py4xHmqy8vVC1F5bK/RV1ByfcZngU=;
-	b=OeAKIHGwwoImDdbriNSJdsI2mNBz2hfkUEnOh2uY+MkfvlUUNXSsMTgNiFmePj9QnH
-	bmPtqjaqAiQTrB2uvSz4qF0vDnaalx0uETtG8dS1eXGotFrsVgIzeNXtly2GlxoT1io/
-	uGduCFWKnymE+QHgVKfStViMkMFYN5TTDZJrg=
-Received: by 10.182.188.34 with SMTP id fx2mr935927obc.31.1322992095252; Sun,
-	04 Dec 2011 01:48:15 -0800 (PST)
+	:content-type; bh=Bm5ZDRtjY1QyZqa1cW/v9xrW0iSoOV4NqYo7TgFpXzA=;
+	b=fnymZLy/JgDEXrXGCQW8OMGrDjPFbHOtuG7IpU8VYUG1Jx1+hi2cf7cQt8aLty35W4
+	KKOb6xDmyU5velEDfP2Fr8LklENUBWPPhXdvropbCH/thKZBJFRE4SXg8bVWJMmQ5mp1
+	2rG9a0spTsbkMyQXgisoDKcgaqgNPxqmLzfq0=
+Received: by 10.182.2.136 with SMTP id 8mr922182obu.71.1322992770394; Sun, 04
+	Dec 2011 01:59:30 -0800 (PST)
 MIME-Version: 1.0
-Received: by 10.182.152.105 with HTTP; Sun, 4 Dec 2011 01:47:54 -0800 (PST)
-In-Reply-To: <CAMPnHXw0jMeXwaimMoDBZ+4En6r6WbjAOs=0+Lh=d1gVBuhCjA@mail.gmail.com>
+Received: by 10.182.152.105 with HTTP; Sun, 4 Dec 2011 01:59:09 -0800 (PST)
+In-Reply-To: <CAMPnHXxDQjhfn9uJbVhgn-tarq3SsSCYbcyMnA_yTnD8ydTyWw@mail.gmail.com>
 References: <CAMPnHXw0jMeXwaimMoDBZ+4En6r6WbjAOs=0+Lh=d1gVBuhCjA@mail.gmail.com>
+	<CAMPnHXxDQjhfn9uJbVhgn-tarq3SsSCYbcyMnA_yTnD8ydTyWw@mail.gmail.com>
 From: Keshav P R <the.ridikulus.rat@gmail.com>
-Date: Sun, 4 Dec 2011 15:17:54 +0530
-Message-ID: <CAMPnHXxDQjhfn9uJbVhgn-tarq3SsSCYbcyMnA_yTnD8ydTyWw@mail.gmail.com>
+Date: Sun, 4 Dec 2011 15:29:09 +0530
+Message-ID: <CAMPnHXzGKj_M7yYgtg_-G3_t_YgzGY2Kntu+kUDW-a-54jyeHg@mail.gmail.com>
 Subject: Re: grub-mkstandalone fixes
 To: grub-devel <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary=f46d04446a67e0d26b04b3411922
+Content-Type: multipart/mixed; boundary=f46d044518631eaa9c04b34142a8
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
 X-Received-From: 209.85.161.169
 X-BeenThere: grub-devel@gnu.org
@@ -46,58 +47,69 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 04 Dec 2011 09:48:18 -0000
+X-List-Received-Date: Sun, 04 Dec 2011 09:59:34 -0000
 
---f46d04446a67e0d26b04b3411922
-Content-Type: multipart/alternative; boundary=f46d04446a67e0d26804b3411920
+--f46d044518631eaa9c04b34142a8
+Content-Type: multipart/alternative; boundary=f46d044518631eaa9704b34142a6
 
---f46d04446a67e0d26804b3411920
+--f46d044518631eaa9704b34142a6
 Content-Type: text/plain; charset=UTF-8
 
-On Sun, Dec 4, 2011 at 15:12, Keshav P R <the.ridikulus.rat@gmail.com>wrote:
+On Sun, Dec 4, 2011 at 15:17, Keshav P R <the.ridikulus.rat@gmail.com>wrote:
 
-> Hi,
->     It seems like grub-mkstandalone was copied directly from grub-mkrescue
-> without checking the options. Also there is no way to specify a grub.cfg to
-> be copied as (memdisk)/boot/grub/grub.cfg . The attached patch fixes all of
-> this. Pleas apply it.
+> On Sun, Dec 4, 2011 at 15:12, Keshav P R <the.ridikulus.rat@gmail.com>wrote:
 >
-> Regards.
+>> Hi,
+>>     It seems like grub-mkstandalone was copied directly from
+>> grub-mkrescue without checking the options. Also there is no way to specify
+>> a grub.cfg to be copied as (memdisk)/boot/grub/grub.cfg . The attached
+>> patch fixes all of this. Pleas apply it.
+>>
+>> Regards.
+>>
+>> Keshav
+>>
 >
-> Keshav
+> Minor fix in previous patch, new file attached.
 >
 
-Minor fix in previous patch, new file attached.
-
---f46d04446a67e0d26804b3411920
+--f46d044518631eaa9704b34142a6
 Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-<div class=3D"gmail_quote">On Sun, Dec 4, 2011 at 15:12, Keshav P R <span d=
+<div class=3D"gmail_quote">On Sun, Dec 4, 2011 at 15:17, Keshav P R <span d=
 ir=3D"ltr">&lt;<a href=3D"mailto:the.ridikulus.rat@gmail.com">the.ridikulus=
 .rat@gmail.com</a>&gt;</span> wrote:<br><blockquote class=3D"gmail_quote" s=
 tyle=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex;">
 
+<div class=3D"HOEnZb"><div class=3D"h5"><div class=3D"gmail_quote">On Sun, =
+Dec 4, 2011 at 15:12, Keshav P R <span dir=3D"ltr">&lt;<a href=3D"mailto:th=
+e.ridikulus.rat@gmail.com" target=3D"_blank">the.ridikulus.rat@gmail.com</a=
+>&gt;</span> wrote:<br>
+
+<blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1p=
+x #ccc solid;padding-left:1ex">
 Hi,<br>=C2=A0=C2=A0=C2=A0 It seems like grub-mkstandalone was copied direct=
 ly from grub-mkrescue without checking the options. Also there is no way to=
  specify a grub.cfg to be copied as (memdisk)/boot/grub/grub.cfg . The atta=
 ched patch fixes all of this. Pleas apply it.<br>
 
 
-<br>Regards.<span class=3D"HOEnZb"><font color=3D"#888888"><br><br>Keshav<b=
-r>
-</font></span></blockquote></div><br>Minor fix in previous patch, new file =
-attached.<br>
 
---f46d04446a67e0d26804b3411920--
---f46d04446a67e0d26b04b3411922
+<br>Regards.<span><font color=3D"#888888"><br><br>Keshav<br>
+</font></span></blockquote></div><br></div></div>Minor fix in previous patc=
+h, new file attached.<br>
+</blockquote></div><br>
+
+--f46d044518631eaa9704b34142a6--
+--f46d044518631eaa9c04b34142a8
 Content-Type: text/x-patch; charset=US-ASCII; name="grub-mkstandalone-fixes.patch"
 Content-Disposition: attachment; filename="grub-mkstandalone-fixes.patch"
 Content-Transfer-Encoding: base64
-X-Attachment-Id: f_gvrvbj1f1
+X-Attachment-Id: f_gvrvl4rf1
 
 ZGlmZiAtLWdpdCBhL3V0aWwvZ3J1Yi1ta3N0YW5kYWxvbmUuaW4gYi91dGlsL2dydWItbWtzdGFu
-ZGFsb25lLmluCmluZGV4IGUxNDBlY2MuLjNhNzc4NzAgMTAwNjQ0Ci0tLSBhL3V0aWwvZ3J1Yi1t
+ZGFsb25lLmluCmluZGV4IGUxNDBlY2MuLmRjYjIzNzIgMTAwNjQ0Ci0tLSBhL3V0aWwvZ3J1Yi1t
 a3N0YW5kYWxvbmUuaW4KKysrIGIvdXRpbC9ncnViLW1rc3RhbmRhbG9uZS5pbgpAQCAtMzEsNyAr
 MzEsNyBAQCBwa2dsaWJfREFUQT0ibW9kZGVwLmxzdCBjb21tYW5kLmxzdCBmcy5sc3QgcGFydG1h
 cC5sc3QgcGFydHRvb2wubHN0IGhhbmRsZXIubHN0CiAKIHNlbGY9YGJhc2VuYW1lICQwYAogCi1z
@@ -128,21 +140,21 @@ JG9wdGlvbiAiJEAiYDsgc2hpZnQgOzsKQEAgLTEwOCwxMiArMTE0LDEyIEBAIGRvCiAgICAgLS1j
 b21wcmVzc2lvbiB8IC1DKQogCWNvbXByZXNzaW9uPWBhcmd1bWVudCAkb3B0aW9uICIkQCJgOyBz
 aGlmdCA7OwogICAgIC0tY29tcHJlc3Npb249KikKLSAgICAgICAgY29tcHJlc3Npb249YGVjaG8g
 IiR7b3B0aW9ufS8iIHwgc2VkICdzLy0teG9ycmlzbz0vLydgIDs7CisJY29tcHJlc3Npb249YGVj
-aG8gIiR7b3B0aW9ufS8iIHwgc2VkICdzLy0tY29tcHJlc3Npb249Ly8nYCA7OwogCiAgICAgLS1m
-b3JtYXQgfCAtTykKIAlmb3JtYXQ9YGFyZ3VtZW50ICRvcHRpb24gIiRAImA7IHNoaWZ0IDs7CiAg
-ICAgLS1mb3JtYXQ9KikKLSAgICAgICAgZm9ybWF0PWBlY2hvICIke29wdGlvbn0vIiB8IHNlZCAn
-cy8tLXhvcnJpc289Ly8nYCA7OworCWZvcm1hdD1gZWNobyAiJHtvcHRpb259LyIgfCBzZWQgJ3Mv
-LS1mb3JtYXQ9Ly8nYCA7OwogCiAgICAgKikKIAlzb3VyY2U9IiR7c291cmNlfSAke29wdGlvbn0g
-JEAiOyBicmVhayA7OwpAQCAtMTYyLDEyICsxNjgsMTcgQEAgZm9yIGZpbGUgaW4gIiR7c291cmNl
-X2RpcmVjdG9yeX0vIioubW9kICIke3NvdXJjZV9kaXJlY3Rvcnl9LyJlZmllbXUzMi5vICIke3Nv
-dXIKICAgICAgICAgY3AgLWYgIiRmaWxlIiAiJHttZW1kaXNrX2Rpcn0iL2Jvb3QvZ3J1Yi8KICAg
-ICBmaQogZG9uZQorCiBmb3IgZmlsZSBpbiAke3BrZ2xpYl9EQVRBfTsgZG8KICAgICBpZiB0ZXN0
-IC1mICIke3NvdXJjZV9kaXJlY3Rvcnl9LyR7ZmlsZX0iOyB0aGVuCiAgICAgICAgIGNwIC1mICIk
-e3NvdXJjZV9kaXJlY3Rvcnl9LyR7ZmlsZX0iICIke21lbWRpc2tfZGlyfSIvYm9vdC9ncnViLwog
-ICAgIGZpCiBkb25lCiAKK2lmIHRlc3QgLWYgIiR7Y29uZmlnX2ZpbGV9IjsgdGhlbgorICAgIGNw
-IC1mICIke2NvbmZpZ19maWxlfSIgIiR7bWVtZGlza19kaXJ9Ii9ib290L2dydWIvZ3J1Yi5jZmcK
-K2ZpCisKIG1rZGlyIC1wICIke21lbWRpc2tfZGlyfSIvYm9vdC9ncnViL2xvY2FsZQogZm9yIGZp
-bGUgaW4gIiR7c291cmNlX2RpcmVjdG9yeX0iL3BvLyoubW87IGRvCiAgICAgaWYgdGVzdCAtZiAi
-JGZpbGUiOyB0aGVuCg==
---f46d04446a67e0d26b04b3411922--
+aG8gIiR7b3B0aW9ufSIgfCBzZWQgJ3MvLS1jb21wcmVzc2lvbj0vLydgIDs7CiAKICAgICAtLWZv
+cm1hdCB8IC1PKQogCWZvcm1hdD1gYXJndW1lbnQgJG9wdGlvbiAiJEAiYDsgc2hpZnQgOzsKICAg
+ICAtLWZvcm1hdD0qKQotICAgICAgICBmb3JtYXQ9YGVjaG8gIiR7b3B0aW9ufS8iIHwgc2VkICdz
+Ly0teG9ycmlzbz0vLydgIDs7CisJZm9ybWF0PWBlY2hvICIke29wdGlvbn0iIHwgc2VkICdzLy0t
+Zm9ybWF0PS8vJ2AgOzsKIAogICAgICopCiAJc291cmNlPSIke3NvdXJjZX0gJHtvcHRpb259ICRA
+IjsgYnJlYWsgOzsKQEAgLTE2MiwxMiArMTY4LDE3IEBAIGZvciBmaWxlIGluICIke3NvdXJjZV9k
+aXJlY3Rvcnl9LyIqLm1vZCAiJHtzb3VyY2VfZGlyZWN0b3J5fS8iZWZpZW11MzIubyAiJHtzb3Vy
+CiAgICAgICAgIGNwIC1mICIkZmlsZSIgIiR7bWVtZGlza19kaXJ9Ii9ib290L2dydWIvCiAgICAg
+ZmkKIGRvbmUKKwogZm9yIGZpbGUgaW4gJHtwa2dsaWJfREFUQX07IGRvCiAgICAgaWYgdGVzdCAt
+ZiAiJHtzb3VyY2VfZGlyZWN0b3J5fS8ke2ZpbGV9IjsgdGhlbgogICAgICAgICBjcCAtZiAiJHtz
+b3VyY2VfZGlyZWN0b3J5fS8ke2ZpbGV9IiAiJHttZW1kaXNrX2Rpcn0iL2Jvb3QvZ3J1Yi8KICAg
+ICBmaQogZG9uZQogCitpZiB0ZXN0IC1mICIke2NvbmZpZ19maWxlfSI7IHRoZW4KKyAgICBjcCAt
+ZiAiJHtjb25maWdfZmlsZX0iICIke21lbWRpc2tfZGlyfSIvYm9vdC9ncnViL2dydWIuY2ZnCitm
+aQorCiBta2RpciAtcCAiJHttZW1kaXNrX2Rpcn0iL2Jvb3QvZ3J1Yi9sb2NhbGUKIGZvciBmaWxl
+IGluICIke3NvdXJjZV9kaXJlY3Rvcnl9Ii9wby8qLm1vOyBkbwogICAgIGlmIHRlc3QgLWYgIiRm
+aWxlIjsgdGhlbgo=
+--f46d044518631eaa9c04b34142a8--
 
