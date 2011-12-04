@@ -1,47 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1RWn2m-0005j7-Oq
-	for mharc-grub-devel@gnu.org; Sat, 03 Dec 2011 05:42:08 -0500
-Received: from eggs.gnu.org ([140.186.70.92]:49955)
+	id 1RX8b6-0000V4-Hg
+	for mharc-grub-devel@gnu.org; Sun, 04 Dec 2011 04:43:00 -0500
+Received: from eggs.gnu.org ([140.186.70.92]:44115)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1RWn2k-0005ip-Ge
-	for grub-devel@gnu.org; Sat, 03 Dec 2011 05:42:07 -0500
+	(envelope-from <the.ridikulus.rat@gmail.com>) id 1RX8b3-0000TD-0S
+	for grub-devel@gnu.org; Sun, 04 Dec 2011 04:42:57 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1RWn2j-0006U1-5i
-	for grub-devel@gnu.org; Sat, 03 Dec 2011 05:42:06 -0500
-Received: from mail-ww0-f49.google.com ([74.125.82.49]:54556)
+	(envelope-from <the.ridikulus.rat@gmail.com>) id 1RX8b2-0001fS-0p
+	for grub-devel@gnu.org; Sun, 04 Dec 2011 04:42:56 -0500
+Received: from mail-gx0-f169.google.com ([209.85.161.169]:45431)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1RWn2i-0006Tx-QV
-	for grub-devel@gnu.org; Sat, 03 Dec 2011 05:42:05 -0500
-Received: by wgbdt11 with SMTP id dt11so2628379wgb.30
-	for <grub-devel@gnu.org>; Sat, 03 Dec 2011 02:42:04 -0800 (PST)
+	(envelope-from <the.ridikulus.rat@gmail.com>) id 1RX8b1-0001fI-T4
+	for grub-devel@gnu.org; Sun, 04 Dec 2011 04:42:55 -0500
+Received: by ggnq4 with SMTP id q4so5098962ggn.0
+	for <grub-devel@gnu.org>; Sun, 04 Dec 2011 01:42:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	bh=Y9LiTN3lLRkoFOJiUJ1YRYeCl6460sLb9MwEY3MXcsI=;
-	b=CPR2s5EfCUwysxbp3YCoJVQBabeS8jzmBeZdu4E6LvW6/CKZGL4HnnwNxTgYSzSksV
-	rylntZRNWdWUtZF+jrX0y6tLFOv4rJKrXGAnzqgFagx8qvAAPrcJMzNZLaclqradRp7M
-	vOU1lVKHGyc6AKSZwa4hUj6jDlM+23bZtR5X4=
-Received: by 10.216.132.215 with SMTP id o65mr489903wei.17.1322908922228;
-	Sat, 03 Dec 2011 02:42:02 -0800 (PST)
-Received: from debian.x201.phnet (25-53.203-62.cust.bluewin.ch. [62.203.53.25])
-	by mx.google.com with ESMTPS id dw6sm5370383wib.12.2011.12.03.02.41.59
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Sat, 03 Dec 2011 02:42:00 -0800 (PST)
-Message-ID: <4ED9FCF6.2010703@gmail.com>
-Date: Sat, 03 Dec 2011 11:41:58 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.2.24) Gecko/20111114 Icedove/3.1.16
+	h=mime-version:from:date:message-id:subject:to:content-type;
+	bh=KK8fT+PS5pKHrHin2DFCMBF+ZXeYqDCH4qy/ay2vg00=;
+	b=CzkD7NSxDC9ynMhFl7wgR0lOBkotD7V1yyn0TLMmjBZ0N8XXh8xHYJEIVPxW3KGZsN
+	dJb+hwV07pzpvnzOjsCW8+UzLITWWubD1eShceMs31ggbCLB7/heS4KcCVnuBjPm1AXD
+	JsPS4Oe2KWlBcpEctNW/YlVztSWoZ1/Ftzypc=
+Received: by 10.182.92.97 with SMTP id cl1mr927869obb.21.1322991774381; Sun,
+	04 Dec 2011 01:42:54 -0800 (PST)
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Subject: Re: New command to check NT's hibernation state
-References: <4ED9AC2B.3080307@gmail.com>
-In-Reply-To: <4ED9AC2B.3080307@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Received: by 10.182.152.105 with HTTP; Sun, 4 Dec 2011 01:42:33 -0800 (PST)
+From: Keshav P R <the.ridikulus.rat@gmail.com>
+Date: Sun, 4 Dec 2011 15:12:33 +0530
+Message-ID: <CAMPnHXw0jMeXwaimMoDBZ+4En6r6WbjAOs=0+Lh=d1gVBuhCjA@mail.gmail.com>
+Subject: grub-mkstandalone fixes
+To: grub-devel <grub-devel@gnu.org>
+Content-Type: multipart/mixed; boundary=14dae93b5c8cc0b64804b34106c6
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 74.125.82.49
+X-Received-From: 209.85.161.169
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -54,167 +44,78 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 03 Dec 2011 10:42:07 -0000
+X-List-Received-Date: Sun, 04 Dec 2011 09:42:58 -0000
 
-On 03.12.2011 05:57, Peter Lustig wrote:
-> /* nthibr.c - tests whether an MS Windows system partition is hibernated */
-> /*
->   *  GRUB  --  GRand Unified Bootloader
->   *  Copyright (C) 2007,2008,2009,2011  Free Software Foundation, Inc.
->   *
->   *  GRUB is free software: you can redistribute it and/or modify
->   *  it under the terms of the GNU General Public License as published by
->   *  the Free Software Foundation, either version 3 of the License, or
->   *  (at your option) any later version.
->   *
->   *  GRUB is distributed in the hope that it will be useful,
->   *  but WITHOUT ANY WARRANTY; without even the implied warranty of
->   *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
->   *  GNU General Public License for more details.
->   *
->   *  You should have received a copy of the GNU General Public License
->   *  along with GRUB.  If not, see<http://www.gnu.org/licenses/>.
->   */
->
-> #include<grub/types.h>
-> #include<grub/mm.h>
-> #include<grub/disk.h>
-> #include<grub/file.h>
-> #include<grub/misc.h>
-> #include<grub/dl.h>
-> #include<grub/extcmd.h>
-> #include<grub/lib/arg.h>
-> #include<grub/err.h>
-> #include<grub/i18n.h>
->
-> GRUB_MOD_LICENSE("GPLv3+");
->
-> /* Define this 'empty' array to let the '-h' and '-u' switches be processed */
-> static const struct grub_arg_option options[] = {
->    {0, 0, 0, 0, 0, 0}
-> };
->
-No need for empty array. passing 0 instead of this array works.
-> static grub_err_t
-> grub_cmd_nthibr (grub_extcmd_context_t ctxt __attribute__ ((unused)),
->                   int argc, char **args)
-> {
->    grub_err_t status = GRUB_ERR_NONE;
->    char *partition_name, *hibr_file_path = 0, hibr_file_magic[5];
->    grub_size_t name_length;
->    grub_ssize_t magic_size;
->    grub_disk_t partition;
->    grub_file_t hibr_file = 0;
->
->    /* Check argument count */
->    if (!argc)
->      {
->        status = grub_error (GRUB_ERR_BAD_ARGUMENT,
->                             N_("too few arguments specified"));
->        goto exit;
->      }
->    else if (argc>  1)
->      {
->        status = grub_error (GRUB_ERR_BAD_ARGUMENT,
->                             N_("too many arguments specified"));
->        goto exit;
->      }
->
->    partition_name = args[0];
->    name_length = grub_strlen (partition_name);
->
->    /* Check if partition specifier 'looks right' */
->    if (partition_name[0] != '(' || partition_name[name_length - 1] != ')')
->      {
->        status = grub_error (GRUB_ERR_BAD_FILENAME,
->                             N_("invalid partition specifier"));
->        goto exit;
->      }
->
-I would recommend adding '(' and ')' if none found rather than giving error.
->    /* Check if partition actually exists */
->    partition_name[name_length - 1] = '\0';
->    partition = grub_disk_open (partition_name + 1);
->    if (!partition)
->      {
->        status = grub_error (GRUB_ERR_UNKNOWN_DEVICE,
->                             N_("partition not found"));
-No need to run grub_error here. grub_disk_open already sets grub_errno 
-and grub_errmsg. Just status = grub_errno is enough.
->        goto exit;
->      }
->    else
->      {
->        grub_disk_close (partition);
->        partition_name[name_length - 1] = ')';
->      }
->
-No need for 'else' clause (goto already takes care of it)
->    /* Build path to 'hiberfil.sys' */
->    hibr_file_path = grub_malloc (grub_strlen (partition_name)
->                                  + grub_strlen ("/hiberfil.sys") + 1);
->    if (!hibr_file_path)
->      {
->        status = grub_error (GRUB_ERR_OUT_OF_MEMORY,
->                             N_("out of memory"));
->        goto exit;
->      }
->    else
->      {
->        grub_strcpy (hibr_file_path, partition_name);
->        grub_strcat (hibr_file_path, "/hiberfil.sys");
->      }
->
-Same here (no need for grub_error and else)
->    /* Try to open 'hiberfil.sys' */
->    hibr_file = grub_file_open (hibr_file_path);
->    if (!hibr_file)
->      {
->        status = grub_error (GRUB_ERR_FILE_NOT_FOUND,
->                             N_("'hiberfil.sys' not found"));
-ditto
->        goto exit;
->      }
->
->    /* Try to read magic number of 'hiberfil.sys' */
->    magic_size = sizeof (hibr_file_magic) - 1;
->    grub_memset (hibr_file_magic, 0, sizeof (hibr_file_magic));
->    if (grub_file_read (hibr_file, hibr_file_magic, magic_size)<  magic_size)
->      {
->        status = grub_error (GRUB_ERR_BAD_FILE_TYPE,
->                             N_("'hiberfil.sys' too small"));
-you need to conditionalize call to grub_error. if (!grub_errno) ... 
-since incomplete read may indicate an FS problem in which case you want 
-the original error message to remain.
->        goto exit;
->      }
->
->    /* Return SUCCESS if magic indicates file is active; else return FAILURE */
->    if (!grub_strncasecmp ("hibr", hibr_file_magic, magic_size))
->      grub_puts (N_("The system is hibernated."));
->    else
->      {
->        grub_puts (N_("The system is NOT hibernated."));
->        status = GRUB_ERR_TEST_FAILURE;
->      }
->
-We also do grub_error (GRUB_ERR_TEST_FAILURE, "false");
-> exit:
->    /* Ensure unmanaged resources are cleaned up */
->    if (hibr_file_path)
->      grub_free (hibr_file_path);
-grub_free already checks for not-NULL pointers.
->    if (hibr_file)
->      grub_file_close (hibr_file);
->
->    return status;
-You can eliminate status and the need of keeping one by using return 
-grub_errno;
-> }
+--14dae93b5c8cc0b64804b34106c6
+Content-Type: multipart/alternative; boundary=14dae93b5c8cc0b64304b34106c4
 
+--14dae93b5c8cc0b64304b34106c4
+Content-Type: text/plain; charset=UTF-8
 
--- 
-Regards
-Vladimir 'φ-coder/phcoder' Serbinenko
+Hi,
+    It seems like grub-mkstandalone was copied directly from grub-mkrescue
+without checking the options. Also there is no way to specify a grub.cfg to
+be copied as (memdisk)/boot/grub/grub.cfg . The attached patch fixes all of
+this. Pleas apply it.
 
+Regards.
+
+Keshav
+
+--14dae93b5c8cc0b64304b34106c4
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+Hi,<br>=C2=A0=C2=A0=C2=A0 It seems like grub-mkstandalone was copied direct=
+ly from grub-mkrescue without checking the options. Also there is no way to=
+ specify a grub.cfg to be copied as (memdisk)/boot/grub/grub.cfg . The atta=
+ched patch fixes all of this. Pleas apply it.<br>
+
+<br>Regards.<br><br>Keshav<br>
+
+--14dae93b5c8cc0b64304b34106c4--
+--14dae93b5c8cc0b64804b34106c6
+Content-Type: text/x-patch; charset=US-ASCII; name="grub-mkstandalone-fixes.patch"
+Content-Disposition: attachment; filename="grub-mkstandalone-fixes.patch"
+Content-Transfer-Encoding: base64
+X-Attachment-Id: f_gvrv40mm0
+
+ZGlmZiAtLWdpdCBhL3V0aWwvZ3J1Yi1ta3N0YW5kYWxvbmUuaW4gYi91dGlsL2dydWItbWtzdGFu
+ZGFsb25lLmluCmluZGV4IGUxNDBlY2MuLjE1YWY2YWQgMTAwNjQ0Ci0tLSBhL3V0aWwvZ3J1Yi1t
+a3N0YW5kYWxvbmUuaW4KKysrIGIvdXRpbC9ncnViLW1rc3RhbmRhbG9uZS5pbgpAQCAtODYsNyAr
+ODYsNyBAQCBkbwogCWV4aXQgMCA7OwogCiAgICAgLS1tb2R1bGVzKQotICAgICAgICBtb2R1bGVz
+PWBhcmd1bWVudCAkb3B0aW9uICIkQCJgOyBzaGlmdCA7OworCW1vZHVsZXM9YGFyZ3VtZW50ICRv
+cHRpb24gIiRAImA7IHNoaWZ0IDs7CiAgICAgLS1tb2R1bGVzPSopCiAJbW9kdWxlcz1gZWNobyAi
+JG9wdGlvbiIgfCBzZWQgJ3MvLS1tb2R1bGVzPS8vJ2AgOzsKIApAQCAtOTUsMTAgKzk1LDE1IEBA
+IGRvCiAgICAgLS1vdXRwdXQ9KikKIAlvdXRwdXRfaW1hZ2U9YGVjaG8gIiRvcHRpb24iIHwgc2Vk
+ICdzLy0tb3V0cHV0PS8vJ2AgOzsKIAorICAgIC1jIHwgLS1jb25maWcpCisJY29uZmlnX2ZpbGU9
+YGFyZ3VtZW50ICRvcHRpb24gIiRAImA7IHNoaWZ0IDs7CisgICAgLS1jb25maWc9KikKKwljb25m
+aWdfZmlsZT1gZWNobyAiJG9wdGlvbiIgfCBzZWQgJ3MvLS1jb25maWc9Ly8nYCA7OworCiAgICAg
+LS1kaXJlY3RvcnkgfCAtZCkKLSAgICAgICAgc291cmNlX2RpcmVjdG9yeT1gYXJndW1lbnQgJG9w
+dGlvbiAiJEAiYDsgc2hpZnQgOzsKKwlzb3VyY2VfZGlyZWN0b3J5PWBhcmd1bWVudCAkb3B0aW9u
+ICIkQCJgOyBzaGlmdCA7OwogICAgIC0tZGlyZWN0b3J5PSopCi0Jc291cmNlX2RpcmVjdG9yeT1g
+ZWNobyAiJG9wdGlvbiIgfCBzZWQgJ3MvLS1yb20tZGlyZWN0b3J5PS8vJ2AgOzsKKwlzb3VyY2Vf
+ZGlyZWN0b3J5PWBlY2hvICIkb3B0aW9uIiB8IHNlZCAncy8tLWRpcmVjdG9yeT0vLydgIDs7CiAK
+ICAgICAtLWdydWItbWtpbWFnZSkKIAlncnViX21raW1hZ2U9YGFyZ3VtZW50ICRvcHRpb24gIiRA
+ImA7IHNoaWZ0IDs7CkBAIC0xMDgsMTIgKzExMywxMiBAQCBkbwogICAgIC0tY29tcHJlc3Npb24g
+fCAtQykKIAljb21wcmVzc2lvbj1gYXJndW1lbnQgJG9wdGlvbiAiJEAiYDsgc2hpZnQgOzsKICAg
+ICAtLWNvbXByZXNzaW9uPSopCi0gICAgICAgIGNvbXByZXNzaW9uPWBlY2hvICIke29wdGlvbn0v
+IiB8IHNlZCAncy8tLXhvcnJpc289Ly8nYCA7OworCWNvbXByZXNzaW9uPWBlY2hvICIke29wdGlv
+bn0vIiB8IHNlZCAncy8tLWNvbXByZXNzaW9uPS8vJ2AgOzsKIAogICAgIC0tZm9ybWF0IHwgLU8p
+CiAJZm9ybWF0PWBhcmd1bWVudCAkb3B0aW9uICIkQCJgOyBzaGlmdCA7OwogICAgIC0tZm9ybWF0
+PSopCi0gICAgICAgIGZvcm1hdD1gZWNobyAiJHtvcHRpb259LyIgfCBzZWQgJ3MvLS14b3JyaXNv
+PS8vJ2AgOzsKKwlmb3JtYXQ9YGVjaG8gIiR7b3B0aW9ufS8iIHwgc2VkICdzLy0tZm9ybWF0PS8v
+J2AgOzsKIAogICAgICopCiAJc291cmNlPSIke3NvdXJjZX0gJHtvcHRpb259ICRAIjsgYnJlYWsg
+OzsKQEAgLTE2MiwxMiArMTY3LDE3IEBAIGZvciBmaWxlIGluICIke3NvdXJjZV9kaXJlY3Rvcnl9
+LyIqLm1vZCAiJHtzb3VyY2VfZGlyZWN0b3J5fS8iZWZpZW11MzIubyAiJHtzb3VyCiAgICAgICAg
+IGNwIC1mICIkZmlsZSIgIiR7bWVtZGlza19kaXJ9Ii9ib290L2dydWIvCiAgICAgZmkKIGRvbmUK
+KwogZm9yIGZpbGUgaW4gJHtwa2dsaWJfREFUQX07IGRvCiAgICAgaWYgdGVzdCAtZiAiJHtzb3Vy
+Y2VfZGlyZWN0b3J5fS8ke2ZpbGV9IjsgdGhlbgogICAgICAgICBjcCAtZiAiJHtzb3VyY2VfZGly
+ZWN0b3J5fS8ke2ZpbGV9IiAiJHttZW1kaXNrX2Rpcn0iL2Jvb3QvZ3J1Yi8KICAgICBmaQogZG9u
+ZQogCitpZiB0ZXN0IC1mICIke2NvbmZpZ19maWxlfSI7IHRoZW4KKyAgICBjcCAtZiAiJHtjb25m
+aWdfZmlsZX0iICIke21lbWRpc2tfZGlyfSIvYm9vdC9ncnViL2dydWIuY2ZnCitmaQorCiBta2Rp
+ciAtcCAiJHttZW1kaXNrX2Rpcn0iL2Jvb3QvZ3J1Yi9sb2NhbGUKIGZvciBmaWxlIGluICIke3Nv
+dXJjZV9kaXJlY3Rvcnl9Ii9wby8qLm1vOyBkbwogICAgIGlmIHRlc3QgLWYgIiRmaWxlIjsgdGhl
+bgo=
+--14dae93b5c8cc0b64804b34106c6--
 
