@@ -1,52 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1RXyBq-00062S-9J
-	for mharc-grub-devel@gnu.org; Tue, 06 Dec 2011 11:48:22 -0500
-Received: from eggs.gnu.org ([140.186.70.92]:33192)
+	id 1RYjp3-000305-Ti
+	for mharc-grub-devel@gnu.org; Thu, 08 Dec 2011 14:40:01 -0500
+Received: from eggs.gnu.org ([140.186.70.92]:45228)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <kent.loving@boeing.com>) id 1RXyBi-000607-Uz
-	for Grub-devel@gnu.org; Tue, 06 Dec 2011 11:48:20 -0500
+	(envelope-from <IBarker@acmepacket.com>) id 1RYjp1-0002zN-2p
+	for grub-devel@gnu.org; Thu, 08 Dec 2011 14:39:59 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <kent.loving@boeing.com>) id 1RXyBh-0002Ah-Qj
-	for Grub-devel@gnu.org; Tue, 06 Dec 2011 11:48:14 -0500
-Received: from stl-smtpout-01.boeing.com ([130.76.96.56]:36784)
+	(envelope-from <IBarker@acmepacket.com>) id 1RYjoz-0006b3-R4
+	for grub-devel@gnu.org; Thu, 08 Dec 2011 14:39:59 -0500
+Received: from etmail.acmepacket.com ([216.41.24.6]:14203)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <kent.loving@boeing.com>) id 1RXyBh-0002AP-LV
-	for Grub-devel@gnu.org; Tue, 06 Dec 2011 11:48:13 -0500
-Received: from slb-av-01.boeing.com (slb-av-01.boeing.com [129.172.13.4])
-	by stl-smtpout-01.ns.cs.boeing.com (8.14.4/8.14.4/8.14.4/SMTPOUT) with
-	ESMTP id pB6GmAwv000907
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL)
-	for <Grub-devel@gnu.org>; Tue, 6 Dec 2011 10:48:20 -0600 (CST)
-Received: from slb-av-01.boeing.com (localhost [127.0.0.1])
-	by slb-av-01.boeing.com (8.14.4/8.14.4/DOWNSTREAM_RELAY) with ESMTP id
-	pB6Glv49028735
-	for <Grub-devel@gnu.org>; Tue, 6 Dec 2011 08:47:58 -0800 (PST)
-Received: from XCH-NWHT-08.nw.nos.boeing.com (xch-nwht-08.nw.nos.boeing.com
-	[130.247.25.112])
-	by slb-av-01.boeing.com (8.14.4/8.14.4/UPSTREAM_RELAY) with ESMTP id
-	pB6GlvBv028720
-	(version=TLSv1/SSLv3 cipher=RC4-MD5 bits=128 verify=OK)
-	for <Grub-devel@gnu.org>; Tue, 6 Dec 2011 08:47:57 -0800 (PST)
-Received: from XCH-NW-08V.nw.nos.boeing.com ([130.247.25.89]) by
-	XCH-NWHT-08.nw.nos.boeing.com ([130.247.25.112]) with mapi;
-	Tue, 6 Dec 2011 08:47:57 -0800
-From: "Loving, Kent" <kent.loving@boeing.com>
-To: "Grub-devel@gnu.org" <Grub-devel@gnu.org>
-Date: Tue, 6 Dec 2011 08:47:55 -0800
-Subject: does the chainloader command ever return?
-Thread-Topic: does the chainloader command ever return?
-Thread-Index: Acy0Ns2cbsULrVV0TQCoxtTWFe1f/A==
-Message-ID: <CDEDD3F85588BD4DA6850F876161950B4C7C5FF267@XCH-NW-08V.nw.nos.boeing.com>
+	(envelope-from <IBarker@acmepacket.com>)
+	id 1RYjoz-0006aw-NZ; Thu, 08 Dec 2011 14:39:57 -0500
+Received: from MAIL1.acmepacket.com (10.0.0.21) by etmail.acmepacket.com
+	(216.41.24.6) with Microsoft SMTP Server (TLS) id 8.2.254.0;
+	Thu, 8 Dec 2011 14:39:56 -0500
+Received: from MAIL2.acmepacket.com ([169.254.2.175]) by Mail1.acmepacket.com
+	([169.254.1.150]) with mapi id 14.01.0270.001;
+	Thu, 8 Dec 2011 14:39:56 -0500
+From: Iain Barker <IBarker@acmepacket.com>
+To: "bug-grub@gnu.org" <bug-grub@gnu.org>
+Subject: HP root-caues analysis for GRUB "Red screen of death" on
+	DL120/DL360 G7 servers
+Thread-Topic: HP root-caues analysis for GRUB "Red screen of death" on
+	DL120/DL360 G7 servers
+Thread-Index: Acy1vs2foTFMJmEjRdWDrAJTs4MKWw==
+Date: Thu, 8 Dec 2011 19:39:56 +0000
+Message-ID: <6F28EE1C9AAED6468989841A3FB66CB44980B21C@Mail2.acmepacket.com>
 Accept-Language: en-US
 Content-Language: en-US
 X-MS-Has-Attach: 
 X-MS-TNEF-Correlator: 
-acceptlanguage: en-US
-Content-Type: multipart/alternative;
-	boundary="_000_CDEDD3F85588BD4DA6850F876161950B4C7C5FF267XCHNW08Vnwnos_"
+x-originating-ip: [10.0.0.30]
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 MIME-Version: 1.0
-X-detected-operating-system: by eggs.gnu.org: Solaris 9.1
-X-Received-From: 130.76.96.56
+X-Brightmail-Tracker: AAAAAQAAAWE=
+X-detected-operating-system: by eggs.gnu.org: Windows 2000 SP4, XP SP1+
+X-Received-From: 216.41.24.6
+Cc: "grub-devel@gnu.org" <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -59,94 +51,69 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 06 Dec 2011 16:48:20 -0000
+X-List-Received-Date: Thu, 08 Dec 2011 19:40:00 -0000
 
---_000_CDEDD3F85588BD4DA6850F876161950B4C7C5FF267XCHNW08Vnwnos_
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+I am posting the following information with permission from HP support, in =
+the hope that it may be useful for future GRUB developer reference.
 
-In all the grub config files I've scanned, chainloader is always the last c=
-ommand, which makes sense. But if there is an error in starting the chain l=
-oad, does chainloader return with some error code?
+Summary:
+When using GRUB to chain-load from one device to another device (e.g. USB t=
+o HDD), the HP BIOS used in DL120/DL360 and other G7 servers reports "Illeg=
+al Opcode" and a red crashdump screen.  This failure did not occur on previ=
+ous generation (G6) servers of the same models, which used AMI/Phoenix BIOS=
+.
 
-I want a dual-boot system (windows XP/linux) that normally boots the window=
-s XP partition, but if that partition is not yet loaded or horribly corrupt=
-ed, I want grub to automatically boot the other (linux) partition.
+References:
+Acme Packet opened HP support case 4635415916 for additional clarification =
+in reference to the public HP customer advisory number c02695572
 
+http://bizsupport1.austin.hp.com/bizsupport/TechSupport/Document.jsp?object=
+ID=3Dc02695572&lang=3Den&cc=3Dus&taskId=3D101&prodSeriesId=3D4091408&prodTy=
+peId=3D15351
 
-Kent Loving
-425-315-3043 (cell)
-206-544-8038 (desk)
+Root cause analysis:
+HP level3 engineering identified the root cause as follows:
 
---_000_CDEDD3F85588BD4DA6850F876161950B4C7C5FF267XCHNW08Vnwnos_
-Content-Type: text/html; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+_start_quoted_text_
 
-<html xmlns:v=3D"urn:schemas-microsoft-com:vml" xmlns:o=3D"urn:schemas-micr=
-osoft-com:office:office" xmlns:w=3D"urn:schemas-microsoft-com:office:word" =
-xmlns:m=3D"http://schemas.microsoft.com/office/2004/12/omml" xmlns=3D"http:=
-//www.w3.org/TR/REC-html40"><head><meta http-equiv=3DContent-Type content=
-=3D"text/html; charset=3Dus-ascii"><meta name=3DGenerator content=3D"Micros=
-oft Word 12 (filtered medium)"><style><!--
-/* Font Definitions */
-@font-face
-	{font-family:"Cambria Math";
-	panose-1:2 4 5 3 5 4 6 3 2 4;}
-@font-face
-	{font-family:Calibri;
-	panose-1:2 15 5 2 2 2 4 3 2 4;}
-@font-face
-	{font-family:Ravie;
-	panose-1:4 4 8 5 5 8 9 2 6 2;}
-/* Style Definitions */
-p.MsoNormal, li.MsoNormal, div.MsoNormal
-	{margin:0in;
-	margin-bottom:.0001pt;
-	font-size:11.0pt;
-	font-family:"Calibri","sans-serif";}
-a:link, span.MsoHyperlink
-	{mso-style-priority:99;
-	color:blue;
-	text-decoration:underline;}
-a:visited, span.MsoHyperlinkFollowed
-	{mso-style-priority:99;
-	color:purple;
-	text-decoration:underline;}
-span.EmailStyle17
-	{mso-style-type:personal-compose;
-	font-family:"Calibri","sans-serif";
-	color:windowtext;}
-.MsoChpDefault
-	{mso-style-type:export-only;}
-@page WordSection1
-	{size:8.5in 11.0in;
-	margin:1.0in 1.0in 1.0in 1.0in;}
-div.WordSection1
-	{page:WordSection1;}
---></style><!--[if gte mso 9]><xml>
-<o:shapedefaults v:ext=3D"edit" spidmax=3D"1026" />
-</xml><![endif]--><!--[if gte mso 9]><xml>
-<o:shapelayout v:ext=3D"edit">
-<o:idmap v:ext=3D"edit" data=3D"1" />
-</o:shapelayout></xml><![endif]--></head><body lang=3DEN-US link=3Dblue vli=
-nk=3Dpurple><div class=3DWordSection1><p class=3DMsoNormal>In all the grub =
-config files I&#8217;ve scanned, chainloader is always the last command, wh=
-ich makes sense. But if there is an error in starting the chain load, does =
-chainloader return with some error code?<o:p></o:p></p><p class=3DMsoNormal=
-><o:p>&nbsp;</o:p></p><p class=3DMsoNormal>I want a dual-boot system (windo=
-ws XP/linux) that normally boots the windows XP partition, but if that part=
-ition is not yet loaded or horribly corrupted, I want grub to automatically=
- boot the other (linux) partition.<o:p></o:p></p><p class=3DMsoNormal><o:p>=
-&nbsp;</o:p></p><p class=3DMsoNormal><span style=3D'font-size:12.0pt;font-f=
-amily:"Times New Roman","serif"'><o:p>&nbsp;</o:p></span></p><p class=3DMso=
-Normal><span style=3D'font-size:12.0pt;font-family:Ravie;color:fuchsia'>Ken=
-t Loving</span><span style=3D'font-size:12.0pt;font-family:"Times New Roman=
-","serif"'> <br></span><span style=3D'font-size:12.0pt;font-family:Ravie;co=
-lor:fuchsia'>425-315-3043 (cell)</span><span style=3D'font-size:12.0pt;font=
--family:"Times New Roman","serif"'> <br></span><span style=3D'font-size:12.=
-0pt;font-family:Ravie;color:fuchsia'>206-544-8038 (desk)</span><span style=
-=3D'font-size:12.0pt;font-family:"Times New Roman","serif"'> </span><o:p></=
-o:p></p></div></body></html>=
+HP Level-3 engineering have found that the HP BIOS on the DL120 G7 is not c=
+ausing the red screen.   GRUB loads its own INT13 handler in the interrupt =
+vector table, so it will now intercept all int13 calls.  Some time after it=
+ does that, GRUB does some type of memory copy operation which overrides th=
+e data at the address where Grub stores the INT13 handler code.   As a resu=
+lt, on the next Int13 call in grub, the interrupt handler is no longer ther=
+e so the processor just starts to execute whatever data overwrote where the=
+ int13 handler code was. =20
+=20
+Here is how the red screen happens: When the processor executes an illegal =
+instruction (like when it tries to execute whatever is in the overwritten i=
+nt13 handler), the processor causes and interrupt which the BIOS then handl=
+es by printing the red screen with the register dump and the message.  So o=
+ur BIOS just prints out the red screen, but the cause of the red screen is =
+Grub. =20
+=20
+The specific scenario which leads to this is identified as follows:
 
---_000_CDEDD3F85588BD4DA6850F876161950B4C7C5FF267XCHNW08Vnwnos_--
+1) Grub installs its own INT13 handler
+2) Near the end of the chain loading process, Grub loads an image of the Li=
+nux kernel into memory which wipes out their Int13 handler.
+3) Right before grub transfers control to the kernel to boot, grub makes a =
+call to a function to turn off the floppy drive.
+4) The call to the floppy code then makes an Int13 call to the handler whic=
+h has been overwritten by the kernel and thereby results in the red screen.
+=A0
+The problem seems to be that Grub made assumptions about the memory layout =
+in our system which is not accurate.=A0 HP systems that use HP developed BI=
+OSes instead of outsourced (AMI) BIOSes use more of a memory area called EB=
+DA than a typical system does.=A0=A0 As a result, Grub assumes there's memo=
+ry that it could safely use instead of properly calculating an area of safe=
+ memory to use. That's probably why Grub worked=A0 on the other systems and=
+ fails on G7.=A0=20
+
+_end quoted text_
+
+Regards,
+Iain Barker - Platform Engineering, Acme Packet.
+[yoshac@member.fsf.org]
+
 
