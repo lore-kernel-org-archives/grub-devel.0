@@ -1,47 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1RbQgi-0004ZU-QU
-	for mharc-grub-devel@gnu.org; Fri, 16 Dec 2011 00:50:32 -0500
-Received: from eggs.gnu.org ([140.186.70.92]:42745)
+	id 1RbZfh-0003iV-Nz
+	for mharc-grub-devel@gnu.org; Fri, 16 Dec 2011 10:26:05 -0500
+Received: from eggs.gnu.org ([140.186.70.92]:36941)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <seth.goldberg@oracle.com>) id 1RbQgg-0004ZO-OS
-	for grub-devel@gnu.org; Fri, 16 Dec 2011 00:50:31 -0500
+	(envelope-from <phcoder@gmail.com>) id 1RbZfg-0003i5-03
+	for grub-devel@gnu.org; Fri, 16 Dec 2011 10:26:04 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <seth.goldberg@oracle.com>) id 1RbQgf-0004O8-Lc
-	for grub-devel@gnu.org; Fri, 16 Dec 2011 00:50:30 -0500
-Received: from rcsinet15.oracle.com ([148.87.113.117]:21327)
+	(envelope-from <phcoder@gmail.com>) id 1RbZfa-00035Y-EM
+	for grub-devel@gnu.org; Fri, 16 Dec 2011 10:26:03 -0500
+Received: from mail-ee0-f41.google.com ([74.125.83.41]:51671)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <seth.goldberg@oracle.com>) id 1RbQgf-0004Nt-Fa
-	for grub-devel@gnu.org; Fri, 16 Dec 2011 00:50:29 -0500
-Received: from ucsinet21.oracle.com (ucsinet21.oracle.com [156.151.31.93])
-	by rcsinet15.oracle.com (Switch-3.4.4/Switch-3.4.4) with ESMTP id
-	pBG5oP1N001873
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
-	for <grub-devel@gnu.org>; Fri, 16 Dec 2011 05:50:26 GMT
-Received: from acsmt357.oracle.com (acsmt357.oracle.com [141.146.40.157])
-	by ucsinet21.oracle.com (8.14.4+Sun/8.14.4) with ESMTP id
-	pBG5oOae019499
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NO)
-	for <grub-devel@gnu.org>; Fri, 16 Dec 2011 05:50:25 GMT
-Received: from abhmt110.oracle.com (abhmt110.oracle.com [141.146.116.62])
-	by acsmt357.oracle.com (8.12.11.20060308/8.12.11) with ESMTP id
-	pBG5oOBc026895
-	for <grub-devel@gnu.org>; Thu, 15 Dec 2011 23:50:24 -0600
-Received: from bergsoft (/10.132.136.136)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Thu, 15 Dec 2011 21:50:24 -0800
-Date: Thu, 15 Dec 2011 21:49:55 -0800 (PST)
-From: Seth Goldberg <seth.goldberg@oracle.com>
-X-X-Sender: sethg@bergsoft
-To: grub-devel@gnu.org
-Subject: lzma_decode.S moved causes make dist to fail
-Message-ID: <alpine.GSO.2.00.1112152144120.717@oretfbsg>
-User-Agent: Alpine 2.00 (GSO 1167 2008-08-23)
+	(envelope-from <phcoder@gmail.com>) id 1RbZfa-00035L-A0
+	for grub-devel@gnu.org; Fri, 16 Dec 2011 10:25:58 -0500
+Received: by eekc41 with SMTP id c41so3491393eek.0
+	for <grub-devel@gnu.org>; Fri, 16 Dec 2011 07:25:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	bh=HIWcmbQwdBD0N4ZS4nMhcXnQ9vCDhwiKwmQZBRNstpU=;
+	b=VxzWIyCWwE67mBLUgPRIAMvvTw9Vgz4s+OS0tLCXicHsH2zxPToIf2YTx9CNc8nTyi
+	3ufFovbsfHs6G5AZ9Ph+aA8QbTrTiI3W+2VIqiISvDIUqNFLYjpE7Z0/umfgvywhp2p1
+	PegXwy9cjJc7bPuCkMvZqZ6ay5Louy9THe78E=
+Received: by 10.14.10.166 with SMTP id 38mr3383296eev.4.1324049157062;
+	Fri, 16 Dec 2011 07:25:57 -0800 (PST)
+Received: from debian.x201.phnet (67-234.197-178.cust.bluewin.ch.
+	[178.197.234.67])
+	by mx.google.com with ESMTPS id 54sm39191264eeo.10.2011.12.16.07.25.51
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Fri, 16 Dec 2011 07:25:54 -0800 (PST)
+Message-ID: <4EEB62E5.2030400@gmail.com>
+Date: Fri, 16 Dec 2011 16:25:25 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
+	rv:1.9.2.24) Gecko/20111114 Icedove/3.1.16
 MIME-Version: 1.0
-Content-Type: TEXT/PLAIN; format=flowed; charset=US-ASCII
-X-Source-IP: ucsinet21.oracle.com [156.151.31.93]
-X-CT-RefId: str=0001.0A090209.4EEADC22.0137,ss=1,re=0.000,fgs=0
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 1)
-X-Received-From: 148.87.113.117
+To: grub-devel@gnu.org
+Subject: Re: New command to check NT's hibernation state
+References: <mailman.207.1322931671.23776.grub-devel@gnu.org>
+	<4EE2F646.1050309@gmail.com>
+In-Reply-To: <4EE2F646.1050309@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+X-Received-From: 74.125.83.41
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -54,29 +56,17 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 16 Dec 2011 05:50:31 -0000
+X-List-Received-Date: Fri, 16 Dec 2011 15:26:04 -0000
 
-Hi there,
+On 10.12.2011 07:03, Peter Lustig wrote:
+> I've followed all your recommendations (as far as possible).  Here's 
+> the code again.
+The empty options are still there. Your arguments for having it aren't 
+command-specific so it's a wrong to put such workarounds here. Also 
+please user command and not extcmd since you have no arguments.
 
-   In commit 3590, kern/i386/pc/lzma_decode.S was moved to 
-boot/i386/pc/lzma_decode.S, but grub-core/Makefile.core.def was not updated. 
-This causes make dist to choke.
+-- 
+Regards
+Vladimir 'φ-coder/phcoder' Serbinenko
 
-=== modified file 'grub-core/Makefile.core.def'
---- grub-core/Makefile.core.def 2011-12-15 07:49:43 +0000
-+++ grub-core/Makefile.core.def 2011-12-16 05:45:05 +0000
-@@ -233,7 +233,7 @@
-
-    extra_dist = kern/i386/int.S;
-    extra_dist = kern/i386/realmode.S;
--  extra_dist = kern/i386/pc/lzma_decode.S;
-+  extra_dist = boot/i386/pc/lzma_decode.S;
-    extra_dist = kern/mips/cache_flush.S;
-  };
-
-
-
-   Fixes it.
-
-  --S
 
