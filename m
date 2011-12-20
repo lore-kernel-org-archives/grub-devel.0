@@ -1,43 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1RcP9y-0000Je-Mr
-	for mharc-grub-devel@gnu.org; Sun, 18 Dec 2011 17:24:46 -0500
-Received: from eggs.gnu.org ([140.186.70.92]:47106)
+	id 1Rd63a-00050b-Lr
+	for mharc-grub-devel@gnu.org; Tue, 20 Dec 2011 15:13:02 -0500
+Received: from eggs.gnu.org ([140.186.70.92]:38229)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1RcP9w-0000JY-1l
-	for grub-devel@gnu.org; Sun, 18 Dec 2011 17:24:45 -0500
+	(envelope-from <bruce.dubbs@gmail.com>) id 1Rd63X-0004xr-Sy
+	for grub-devel@gnu.org; Tue, 20 Dec 2011 15:13:00 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1RcP9u-0004We-Mn
-	for grub-devel@gnu.org; Sun, 18 Dec 2011 17:24:44 -0500
-Received: from chiark.greenend.org.uk ([212.13.197.229]:42177)
+	(envelope-from <bruce.dubbs@gmail.com>) id 1Rd63W-0002C5-In
+	for grub-devel@gnu.org; Tue, 20 Dec 2011 15:12:59 -0500
+Received: from mail-yx0-f169.google.com ([209.85.213.169]:42523)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1RcP9u-0004Wa-IX
-	for grub-devel@gnu.org; Sun, 18 Dec 2011 17:24:42 -0500
-Received: from [172.20.153.9] (helo=riva.pelham.vpn.ucam.org)
-	by chiark.greenend.org.uk (Debian Exim 4.72 #1) with esmtp
-	(return-path cjwatson@ubuntu.com) id 1RcP9s-0007DP-Pd
-	for grub-devel@gnu.org; Sun, 18 Dec 2011 22:24:41 +0000
-Received: from sarantium.pelham.vpn.ucam.org
-	([2001:470:95d9:0:21c:23ff:fe97:5cf2])
-	by riva.pelham.vpn.ucam.org with esmtp (Exim 4.72)
-	(envelope-from <cjwatson@ubuntu.com>) id 1RcP9r-0003EF-0t
-	for grub-devel@gnu.org; Sun, 18 Dec 2011 22:24:39 +0000
-Received: from riva.dynamic.greenend.org.uk (localhost [127.0.0.1])
-	by sarantium.pelham.vpn.ucam.org (Postfix) with ESMTPS id 8E0A03E40C1
-	for <grub-devel@gnu.org>; Sun, 18 Dec 2011 22:24:36 +0000 (GMT)
-Date: Sun, 18 Dec 2011 22:24:35 +0000
-From: Colin Watson <cjwatson@ubuntu.com>
-To: grub-devel@gnu.org
-Subject: Re: does the chainloader command ever return?
-Message-ID: <20111218222435.GF24811@riva.dynamic.greenend.org.uk>
-References: <CDEDD3F85588BD4DA6850F876161950B4C7C5FF267@XCH-NW-08V.nw.nos.boeing.com>
+	(envelope-from <bruce.dubbs@gmail.com>) id 1Rd63W-0002By-GG
+	for grub-devel@gnu.org; Tue, 20 Dec 2011 15:12:58 -0500
+Received: by yenq10 with SMTP id q10so5096060yen.0
+	for <grub-devel@gnu.org>; Tue, 20 Dec 2011 12:12:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:cc:subject
+	:content-type:content-transfer-encoding;
+	bh=bgwObAntuAx7N95l9jsmj4eu/2KrUy/RyFPOLw5kzBg=;
+	b=OAmtA8vi94KwejB/3NOlAOZL/gQ5exHpW1IO+I9f9PcvM0FUIEm64JjpxQreqvQ4qL
+	OK9oSterXatljsHWx/oc0FPhVLPV4JuY1pYyp3l427yxvXogWQ2gCO5EmTRkNo3KsIU9
+	Tb04Sjdsn64+Jeoj0kPyfpUI5utjwb88rSYqI=
+Received: by 10.236.152.102 with SMTP id c66mr6239767yhk.75.1324411977471;
+	Tue, 20 Dec 2011 12:12:57 -0800 (PST)
+Received: from [192.168.0.75] (cpe-67-11-147-202.satx.res.rr.com.
+	[67.11.147.202])
+	by mx.google.com with ESMTPS id u47sm5117101yhl.0.2011.12.20.12.12.55
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Tue, 20 Dec 2011 12:12:56 -0800 (PST)
+Message-ID: <4EF0EC46.3080802@gmail.com>
+Date: Tue, 20 Dec 2011 14:12:54 -0600
+From: Bruce Dubbs <bruce.dubbs@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
+	rv:1.8.1.16) Gecko/20080722 SeaMonkey/1.1.11
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <CDEDD3F85588BD4DA6850F876161950B4C7C5FF267@XCH-NW-08V.nw.nos.boeing.com>
-User-Agent: Mutt/1.5.21 (2010-09-15)
-Content-Transfer-Encoding: quoted-printable
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: [Fwd: GRUB 1.99 Documentation Observation]
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 212.13.197.229
+X-Received-From: 209.85.213.169
+Cc: Douglas Morris <dougbmorris@yahoo.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -50,43 +53,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 18 Dec 2011 22:24:45 -0000
+X-List-Received-Date: Tue, 20 Dec 2011 20:13:00 -0000
 
-On Tue, Dec 06, 2011 at 08:47:55AM -0800, Loving, Kent wrote:
->    In all the grub config files I=E2=80=99ve scanned, chainloader is al=
-ways the last
->    command, which makes sense. But if there is an error in starting the=
- chain
->    load, does chainloader return with some error code?
+Forwarding.
+   -- Bruce
 
-The 'chainloader' command itself only loads the image into memory and
-doesn't actually boot it (it will return an error if that fails).  The
-thing that actually boots the image is the 'boot' command, which is
-implicit at the end of a menu entry.  That will return an error if there
-is some error that GRUB is capable of catching, which basically boils
-down to memory handling errors.  If something goes wrong after GRUB has
-handed over control, you're out of luck.
+-------- Original Message --------
+Subject: GRUB 1.99 Documentation Observation
+Date: Tue, 20 Dec 2011 11:55:54 -0800 (PST)
+From: Douglas Morris <dougbmorris@yahoo.com>
+Reply-To: Douglas Morris <dougbmorris@yahoo.com>
 
->    I want a dual-boot system (windows XP/linux) that normally boots the
->    windows XP partition, but if that partition is not yet loaded or hor=
-ribly
->    corrupted, I want grub to automatically boot the other (linux) parti=
-tion.
 
-If 'chainloader' is unable to load the sector(s) you ask for from the
-disk, then you can catch that in your configuration file and do
-something else instead.  However, I rather suspect that this failure
-mode is unlikely compared to the possibility that GRUB would be able to
-load the sector but that it contains garbage, and in that case what will
-probably happen is that GRUB will transfer control to garbage which will
-do nothing sensible and hopefully halt the machine.  There isn't a whole
-lot we can do about this; chainloading is a rather primitive boot
-protocol with very little in the way of available error checking.
+Thanks for your work on documenting grub which I plan to use with my 
+installation of GNU/Linux. I have a comment on the GRUB documentation 
+posted online for version 1.99.
 
-I suppose it might be possible to come up with some other way to check
-the integrity of the Windows XP boot sector.  It might involve a custom
-GRUB module.
+3.4 BIOS Installation, MBR section says: "there are two ways to install 
+GRUB: it can be
+embedded in the area between the MBR and the first partition (...), or 
+the core image can be installed in a
+file system and a list of the blocks that make it up can be stored in the
+first sector of that partition."
 
---=20
-Colin Watson                                       [cjwatson@ubuntu.com]
+However, when I look at 3.1 Installing GRUB using grub-install, there is 
+no explanation about where the 'core image' is installed or how its 
+placement is controlled.
+
+My observation comes from trying to find out if I can boot GRUB if I 
+'install' it in a /boot logical partition on an MBR harddrive. I will 
+just try it not knowing the particulars and see what happens. I can 
+always start over using Clonezilla, which seems to have worked for me 
+once. It seems that OEM Windows 7 installed in an MBR format will not 
+adapt to the GPT format and I am not paying for MS installation CDs. So 
+no GPT for me. Happy Holidays and any religious salutations suitable to 
+your self-identity.
+
+Doug Morris
+
 
