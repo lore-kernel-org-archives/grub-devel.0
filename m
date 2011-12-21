@@ -1,45 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1RdHZC-0001Ke-CS
-	for mharc-grub-devel@gnu.org; Wed, 21 Dec 2011 03:30:26 -0500
-Received: from eggs.gnu.org ([140.186.70.92]:53087)
+	id 1RdJcd-0002iy-QR
+	for mharc-grub-devel@gnu.org; Wed, 21 Dec 2011 05:42:07 -0500
+Received: from eggs.gnu.org ([140.186.70.92]:41147)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <yxjcaesar@163.com>) id 1RdHZ1-0001Im-Nq
-	for grub-devel@gnu.org; Wed, 21 Dec 2011 03:30:24 -0500
+	(envelope-from <phcoder@gmail.com>) id 1RdJcN-0002UW-Vi
+	for grub-devel@gnu.org; Wed, 21 Dec 2011 05:41:59 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <yxjcaesar@163.com>) id 1RdHYx-0007kk-53
-	for grub-devel@gnu.org; Wed, 21 Dec 2011 03:30:15 -0500
-Received: from m12-17.163.com ([220.181.12.17]:35584)
+	(envelope-from <phcoder@gmail.com>) id 1RdJcF-0001fD-TS
+	for grub-devel@gnu.org; Wed, 21 Dec 2011 05:41:51 -0500
+Received: from mail-wi0-f169.google.com ([209.85.212.169]:38931)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <yxjcaesar@163.com>) id 1RdHYw-0007eu-A2
-	for grub-devel@gnu.org; Wed, 21 Dec 2011 03:30:11 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Received:From:To:Subject:Date:Message-ID:
-	MIME-Version:Content-Type:Content-language:Thread-index; bh=OzEh
-	c1R+G5QDdWjOkFFezwWL7VoUzrVM3EfK/qhG2ts=; b=OBs3/h2TFBv6D9I3Xx1a
-	HyG28rr4Un2V+x/9Wzy5zt6DJA1Jl825E7+yxPQGFlndabYO1VqkdWzkdzzJiTY9
-	UAWIIYKW1K11x+gmsIkWXCYzIASmxoCiDjOUtHKwxHr6jWvdPVu0c4YFLM5RgMiR
-	zshenE+i7ClEbYeCrfDp8HM=
-Received: from caesar (unknown [36.40.35.215])
-	by smtp13 (Coremail) with SMTP id EcCowGBp2WMGmfFOStt6AQ--.7825S3;
-	Wed, 21 Dec 2011 16:29:58 +0800 (CST)
-From: <yxjcaesar@163.com>
-To: <grub-devel@gnu.org>
-Subject: I want to subscribe to grub devel
-Date: Wed, 21 Dec 2011 16:29:59 +0800
-Message-ID: <000c01ccbfba$ba9968a0$2fcc39e0$@163.com>
+	(envelope-from <phcoder@gmail.com>) id 1RdJcF-0001dG-0B
+	for grub-devel@gnu.org; Wed, 21 Dec 2011 05:41:43 -0500
+Received: by wibhq12 with SMTP id hq12so2430535wib.0
+	for <grub-devel@gnu.org>; Wed, 21 Dec 2011 02:41:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	bh=Z+bUm6aFTZBf22Az3uc6k5x097nydWbyxhxcfyh/8M4=;
+	b=FJ0Nsr9VbhVRk+dLI1PZFmHsQ0tnHrFh1F7KAme4mDy7KykP2/ppGaYnIOf/DQZpGe
+	e4eH544ujmsk1fmeBdk2rfmJpy4l2b9KnhZLMSuZ1aFzztuHgX3btYIqezeLld2WXwxx
+	N29UYn7iODSk0s6PbcrFbJe2hnmKHYhFITN8k=
+Received: by 10.180.107.134 with SMTP id hc6mr10490415wib.21.1324464101502;
+	Wed, 21 Dec 2011 02:41:41 -0800 (PST)
+Received: from debian.x201.phnet (cx-public-docking-1-027.ethz.ch.
+	[129.132.149.27]) by mx.google.com with ESMTPS id
+	en20sm12394672wid.10.2011.12.21.02.41.38
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Wed, 21 Dec 2011 02:41:39 -0800 (PST)
+Message-ID: <4EF1B7E1.30803@gmail.com>
+Date: Wed, 21 Dec 2011 11:41:37 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
+	rv:1.9.2.24) Gecko/20111114 Icedove/3.1.16
 MIME-Version: 1.0
-Content-Type: multipart/alternative;
-	boundary="----=_NextPart_000_000D_01CCBFFD.C8BCA8A0"
-X-Mailer: Microsoft Outlook 14.0
-Content-language: zh-cn
-Thread-index: Acy/urecdZH7X2HvQGmGoMsMSxPaMg==
-X-CM-TRANSID: EcCowGBp2WMGmfFOStt6AQ--.7825S3
-X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxUSJ3vUUUUU
-X-CM-SenderInfo: 510muthhvd2qqrwthudrp/xtbB0wUdS0ij9iSvvAAAsq
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6, seldom 2.4 (older,
-	4)
-X-Received-From: 220.181.12.17
+To: grub-devel@gnu.org
+Subject: Re: does the chainloader command ever return?
+References: <CDEDD3F85588BD4DA6850F876161950B4C7C5FF267@XCH-NW-08V.nw.nos.boeing.com>
+	<20111218222435.GF24811@riva.dynamic.greenend.org.uk>
+In-Reply-To: <20111218222435.GF24811@riva.dynamic.greenend.org.uk>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+X-Received-From: 209.85.212.169
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -52,82 +56,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 21 Dec 2011 08:30:25 -0000
-
-This is a multipart message in MIME format.
-
-------=_NextPart_000_000D_01CCBFFD.C8BCA8A0
-Content-Type: text/plain;
-	charset="us-ascii"
-Content-Transfer-Encoding: 7bit
-
- 
+X-List-Received-Date: Wed, 21 Dec 2011 10:41:59 -0000
 
 
-------=_NextPart_000_000D_01CCBFFD.C8BCA8A0
-Content-Type: text/html;
-	charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+>>     I want a dual-boot system (windows XP/linux) that normally boots the
+>>     windows XP partition, but if that partition is not yet loaded or horribly
+>>     corrupted, I want grub to automatically boot the other (linux) partition.
+> I suppose it might be possible to come up with some other way to check
+> the integrity of the Windows XP boot sector.  It might involve a custom
+> GRUB module.
+>
+For the case of Windows we can do better than that: we can skip boot 
+sector altogether and load ntldr/bootmgr directly thus bootsector 
+problems other the ones which make partition unreadable (in which case 
+you'll get an FS error) are irrelevant. ntldr/bootmgr isn't thoroughly 
+checked and may be corrupted in which case we're back to running 
+garbage. However it's much less likely for the file with given name on 
+apparently intact FS to be corrupted than the sector 0 of a partition 
+with unknown FS status. This problem isn't unique to ntldr/bootmgr but 
+other payloads are affected as well to various degrees.
+Whether doing more checks is warranted is unclear. Even perfectly 
+correct image can fail because of corruption in other files or hw 
+issues. While it's theoretically possible to simulate the whole boot to 
+see if it fails, it's not practicable due to effort and boot time 
+needed. Some simple checks would be good provided that they are fast and 
+don't result in false negatives but are unlikely to make difference. 
+Checksums and signatures are another story but unless it's maintained 
+together with or inside the image, it's likely to fail on updates. We 
+could check checksum and signatures on following payloads:
+-Linux (CRC32)
+-Solaris (ELF signature)
+Something else?
+However signature checking increases the dependencies of loader modules 
+but it's probably small price to pay compared to the risk of loading and 
+running damaged kernel.
+Bottom line is: you can't check for sure that something will boot, at 
+most you can check that it wasn't damaged after compilation.
 
-<html xmlns:v=3D"urn:schemas-microsoft-com:vml" =
-xmlns:o=3D"urn:schemas-microsoft-com:office:office" =
-xmlns:w=3D"urn:schemas-microsoft-com:office:word" =
-xmlns:m=3D"http://schemas.microsoft.com/office/2004/12/omml" =
-xmlns=3D"http://www.w3.org/TR/REC-html40"><head><META =
-HTTP-EQUIV=3D"Content-Type" CONTENT=3D"text/html; =
-charset=3Dus-ascii"><meta name=3DGenerator content=3D"Microsoft Word 14 =
-(filtered medium)"><style><!--
-/* Font Definitions */
-@font-face
-	{font-family:\5B8B\4F53;
-	panose-1:2 1 6 0 3 1 1 1 1 1;}
-@font-face
-	{font-family:\5B8B\4F53;
-	panose-1:2 1 6 0 3 1 1 1 1 1;}
-@font-face
-	{font-family:Calibri;
-	panose-1:2 15 5 2 2 2 4 3 2 4;}
-@font-face
-	{font-family:"\@\5B8B\4F53";
-	panose-1:2 1 6 0 3 1 1 1 1 1;}
-/* Style Definitions */
-p.MsoNormal, li.MsoNormal, div.MsoNormal
-	{margin:0cm;
-	margin-bottom:.0001pt;
-	text-align:justify;
-	text-justify:inter-ideograph;
-	font-size:10.5pt;
-	font-family:"Calibri","sans-serif";}
-a:link, span.MsoHyperlink
-	{mso-style-priority:99;
-	color:blue;
-	text-decoration:underline;}
-a:visited, span.MsoHyperlinkFollowed
-	{mso-style-priority:99;
-	color:purple;
-	text-decoration:underline;}
-span.EmailStyle17
-	{mso-style-type:personal-compose;
-	font-family:"Calibri","sans-serif";
-	color:windowtext;}
-.MsoChpDefault
-	{mso-style-type:export-only;}
-/* Page Definitions */
-@page WordSection1
-	{size:612.0pt 792.0pt;
-	margin:72.0pt 90.0pt 72.0pt 90.0pt;}
-div.WordSection1
-	{page:WordSection1;}
---></style><!--[if gte mso 9]><xml>
-<o:shapedefaults v:ext=3D"edit" spidmax=3D"1026" />
-</xml><![endif]--><!--[if gte mso 9]><xml>
-<o:shapelayout v:ext=3D"edit">
-<o:idmap v:ext=3D"edit" data=3D"1" />
-</o:shapelayout></xml><![endif]--></head><body lang=3DZH-CN link=3Dblue =
-vlink=3Dpurple style=3D'text-justify-trim:punctuation'><div =
-class=3DWordSection1><p class=3DMsoNormal><span =
-lang=3DEN-US><o:p>&nbsp;</o:p></span></p></div></body></html>
-------=_NextPart_000_000D_01CCBFFD.C8BCA8A0--
-
+-- 
+Regards
+Vladimir 'φ-coder/phcoder' Serbinenko
 
 
