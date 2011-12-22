@@ -1,37 +1,48 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1RdgYT-0004g0-J2
-	for mharc-grub-devel@gnu.org; Thu, 22 Dec 2011 06:11:21 -0500
-Received: from eggs.gnu.org ([140.186.70.92]:51031)
+	id 1RdgaV-0007GC-7B
+	for mharc-grub-devel@gnu.org; Thu, 22 Dec 2011 06:13:27 -0500
+Received: from eggs.gnu.org ([140.186.70.92]:51405)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daletomega@gmail.com>) id 1RdgYQ-0004fF-Cc
-	for grub-devel@gnu.org; Thu, 22 Dec 2011 06:11:19 -0500
+	(envelope-from <phcoder@gmail.com>) id 1RdgaN-0007F8-Bm
+	for grub-devel@gnu.org; Thu, 22 Dec 2011 06:13:25 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daletomega@gmail.com>) id 1RdgYP-0002Zt-9R
-	for grub-devel@gnu.org; Thu, 22 Dec 2011 06:11:18 -0500
-Received: from mail-ey0-f169.google.com ([209.85.215.169]:52123)
+	(envelope-from <phcoder@gmail.com>) id 1RdgaH-0003O6-MW
+	for grub-devel@gnu.org; Thu, 22 Dec 2011 06:13:19 -0500
+Received: from mail-wi0-f169.google.com ([209.85.212.169]:65193)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daletomega@gmail.com>) id 1RdgYO-0002ZJ-Pg
-	for grub-devel@gnu.org; Thu, 22 Dec 2011 06:11:17 -0500
-Received: by eabm6 with SMTP id m6so7233160eab.0
-	for <grub-devel@gnu.org>; Thu, 22 Dec 2011 03:11:15 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1RdgaH-0003Nh-Fx
+	for grub-devel@gnu.org; Thu, 22 Dec 2011 06:13:13 -0500
+Received: by wibhq12 with SMTP id hq12so3248653wib.0
+	for <grub-devel@gnu.org>; Thu, 22 Dec 2011 03:13:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=mime-version:date:message-id:subject:from:to:content-type;
-	bh=mZeRkfzLLrqWKOUpRsNW4imZ/wyPYtg+VUx1smMOjQQ=;
-	b=cEOFfAPQGECSIbJRRjOIyPRwf/f7xQzMfn1OoLxpptwiuqmScMHIkPLSpO3e97wlFw
-	pQikliMvoTuVx2PJHc7TSbmXO2UxL9Ms9t0mNiKiZSJZnfTT3hQb6cDuslj01oESmDU+
-	U3BF7iDSJsZMhyadMuST5kDOryZRhMSBTmRYc=
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	bh=uwA+SeWR81iqquECeGbK825c2lpPFWeyFJjxY57mt2U=;
+	b=EedFXdL56jK1uDOCT/rewwEARC0wWpLUM01/0fQ//qIOh92lJl3uEeuVhIm4aqFNQ8
+	wqNq7q0A4uIxBcISXn6cgey9QdKkGwpf5Je0ODLIx3rA9um8ZQbWudKqWrc8uBNiHHVi
+	Ggw9DDacQzh6zxzgkOXswPf8yX395lqb2x4jo=
+Received: by 10.180.90.40 with SMTP id bt8mr22609535wib.4.1324552392466;
+	Thu, 22 Dec 2011 03:13:12 -0800 (PST)
+Received: from debian.x201.phnet (public-docking-hg-8-016.ethz.ch.
+	[195.176.121.16])
+	by mx.google.com with ESMTPS id b5sm9320377wbh.4.2011.12.22.03.13.10
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Thu, 22 Dec 2011 03:13:11 -0800 (PST)
+Message-ID: <4EF310C5.2040004@gmail.com>
+Date: Thu, 22 Dec 2011 12:13:09 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
+	rv:1.9.2.24) Gecko/20111114 Icedove/3.1.16
 MIME-Version: 1.0
-Received: by 10.205.128.12 with SMTP id hc12mr2902639bkc.133.1324552274814;
-	Thu, 22 Dec 2011 03:11:14 -0800 (PST)
-Received: by 10.204.16.133 with HTTP; Thu, 22 Dec 2011 03:11:14 -0800 (PST)
-Date: Thu, 22 Dec 2011 12:11:14 +0100
-Message-ID: <CA+dAtZm502WhguSUGTH75XA3hW8bR+ebsNciw2j3WgPJTYrSDQ@mail.gmail.com>
-Subject: Default theme for GRUB 2
-From: Dalet Omega <daletomega@gmail.com>
 To: grub-devel@gnu.org
-Content-Type: multipart/mixed; boundary=000e0cdfd87ed3a72804b4ac5bd1
+Subject: Re: Default theme for GRUB 2
+References: <CA+dAtZm502WhguSUGTH75XA3hW8bR+ebsNciw2j3WgPJTYrSDQ@mail.gmail.com>
+In-Reply-To: <CA+dAtZm502WhguSUGTH75XA3hW8bR+ebsNciw2j3WgPJTYrSDQ@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 209.85.215.169
+X-Received-From: 209.85.212.169
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -44,65 +55,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 22 Dec 2011 11:11:19 -0000
+X-List-Received-Date: Thu, 22 Dec 2011 11:13:26 -0000
 
---000e0cdfd87ed3a72804b4ac5bd1
-Content-Type: multipart/alternative; boundary=000e0cdfd87ed3a72104b4ac5bcf
+Hello, Dalet Omega.
+On 22.12.2011 12:11, Dalet Omega wrote:
+> Hello,
+>
+> I composed a theme for GRUB2. You can find it at 
+> http://download-mirror.savannah.gnu.org/releases/grub/daletomega/ 
+> (uploaded by phcoder). In order to get rid of information texts in the 
+> theme.txt, the attached patch is needed. No proprietary material has 
+> been used for the theme.
+>
+That's very good news. At last we have a theme that we can distribute 
+with GRUB. I intend to make it the default one.
+> Kind Regards
+>
+> Daletomega
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
---000e0cdfd87ed3a72104b4ac5bcf
-Content-Type: text/plain; charset=ISO-8859-1
 
-Hello,
+-- 
+Regards
+Vladimir 'φ-coder/phcoder' Serbinenko
 
-I composed a theme for GRUB2. You can find it at
-http://download-mirror.savannah.gnu.org/releases/grub/daletomega/ (uploaded
-by phcoder). In order to get rid of information texts in the theme.txt, the
-attached patch is needed. No proprietary material has been used for the
-theme.
-
-Kind Regards
-
-Daletomega
-
---000e0cdfd87ed3a72104b4ac5bcf
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-
-Hello,<br><br>I composed a theme for GRUB2. You can find it at <a href=3D"h=
-ttp://download-mirror.savannah.gnu.org/releases/grub/daletomega/">http://do=
-wnload-mirror.savannah.gnu.org/releases/grub/daletomega/</a> (uploaded by p=
-hcoder). In order to get rid of information texts in the theme.txt, the att=
-ached patch is needed. No proprietary material has been used for the theme.=
-<br>
-<br>Kind Regards<br><br>Daletomega<br>
-
---000e0cdfd87ed3a72104b4ac5bcf--
---000e0cdfd87ed3a72804b4ac5bd1
-Content-Type: text/x-patch; charset=US-ASCII; name="temp.diff"
-Content-Disposition: attachment; filename="temp.diff"
-Content-Transfer-Encoding: base64
-X-Attachment-Id: f_gwhnz5080
-
-PT09IG1vZGlmaWVkIGZpbGUgJ2dydWItY29yZS9nZnhtZW51L2d1aV9sYWJlbC5jJwotLS0gZ3J1
-Yi1jb3JlL2dmeG1lbnUvZ3VpX2xhYmVsLmMJMjAxMC0xMi0xMCAxNjo0NTo1OCArMDAwMAorKysg
-Z3J1Yi1jb3JlL2dmeG1lbnUvZ3VpX2xhYmVsLmMJMjAxMS0xMi0xNSAxMjoxNTozMSArMDAwMApA
-QCAtMjIsNiArMjIsNyBAQAogI2luY2x1ZGUgPGdydWIvZ3VpLmg+CiAjaW5jbHVkZSA8Z3J1Yi9m
-b250Lmg+CiAjaW5jbHVkZSA8Z3J1Yi9ndWlfc3RyaW5nX3V0aWwuaD4KKyNpbmNsdWRlIDxncnVi
-L2kxOG4uaD4KIAogc3RhdGljIGNvbnN0IGNoYXIgKmFsaWduX29wdGlvbnNbXSA9CiB7CkBAIC0x
-NzYsNiArMTc3LDE3IEBAIGxhYmVsX3NldF9wcm9wZXJ0eSAodm9pZCAqdnNlbGYsIGNvbnN0IGMK
-IAl9CiAgICAgICBlbHNlCiAJeworCSAgIGlmIChncnViX3N0cmNtcCAodmFsdWUsICJAS0VZTUFQ
-X0xPTkdAIikgPT0gMCkKKwkgICAgdmFsdWUgPSBfKCJQcmVzcyBlbnRlciB0byBib290IHRoZSBz
-ZWxlY3RlZCBPUywgIgorCSAgICAgICAiXCdlXCcgdG8gZWRpdCB0aGUgY29tbWFuZHMgYmVmb3Jl
-IGJvb3RpbmcgIgorCSAgICAgICAib3IgXCdjXCcgZm9yIGEgY29tbWFuZC1saW5lLiBFU0MgdG8g
-cmV0dXJuIHByZXZpb3VzIG1lbnUuIik7CisgICAgICAgICAgIGVsc2UgaWYgKGdydWJfc3RyY21w
-ICh2YWx1ZSwgIkBLRVlNQVBfTUlERExFQCIpID09IDApCisJICAgIHZhbHVlID0gXygiUHJlc3Mg
-ZW50ZXIgdG8gYm9vdCB0aGUgc2VsZWN0ZWQgT1MsICIKKwkgICAgICAgIlwnZVwnIHRvIGVkaXQg
-dGhlIGNvbW1hbmRzIGJlZm9yZSBib290aW5nICIKKwkgICAgICAgIm9yIFwnY1wnIGZvciBhIGNv
-bW1hbmQtbGluZS4iKTsKKwkgICBlbHNlIGlmIChncnViX3N0cmNtcCAodmFsdWUsICJAS0VZTUFQ
-X1NIT1JUQCIpID09IDApCisJICAgIHZhbHVlID0gXygiZW50ZXI6IGJvb3QsIFwnZVwnOiBvcHRp
-b25zLCBcJ2NcJzogY21kLWxpbmUiKTsKKwkgICAvKiBGSVhNRTogQWRkIG1vcmUgdGVtcGxhdGVz
-IGhlcmUgaWYgbmVlZGVkLiAgKi8KIAkgIHNlbGYtPnRlbXBsYXRlID0gZ3J1Yl9zdHJkdXAgKHZh
-bHVlKTsKIAkgIHNlbGYtPnRleHQgPSBncnViX3hhc3ByaW50ZiAodmFsdWUsIHNlbGYtPnZhbHVl
-KTsKIAl9Cgo=
---000e0cdfd87ed3a72804b4ac5bd1--
 
