@@ -1,48 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1RdgaV-0007GC-7B
-	for mharc-grub-devel@gnu.org; Thu, 22 Dec 2011 06:13:27 -0500
-Received: from eggs.gnu.org ([140.186.70.92]:51405)
+	id 1RdhQc-0005pd-Th
+	for mharc-grub-devel@gnu.org; Thu, 22 Dec 2011 07:07:18 -0500
+Received: from eggs.gnu.org ([140.186.70.92]:58645)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1RdgaN-0007F8-Bm
-	for grub-devel@gnu.org; Thu, 22 Dec 2011 06:13:25 -0500
+	(envelope-from <phcoder@gmail.com>) id 1RdhQV-0005l7-Po
+	for grub-devel@gnu.org; Thu, 22 Dec 2011 07:07:15 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1RdgaH-0003O6-MW
-	for grub-devel@gnu.org; Thu, 22 Dec 2011 06:13:19 -0500
-Received: from mail-wi0-f169.google.com ([209.85.212.169]:65193)
+	(envelope-from <phcoder@gmail.com>) id 1RdhQQ-0002bi-20
+	for grub-devel@gnu.org; Thu, 22 Dec 2011 07:07:11 -0500
+Received: from mail-ww0-f49.google.com ([74.125.82.49]:45390)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1RdgaH-0003Nh-Fx
-	for grub-devel@gnu.org; Thu, 22 Dec 2011 06:13:13 -0500
-Received: by wibhq12 with SMTP id hq12so3248653wib.0
-	for <grub-devel@gnu.org>; Thu, 22 Dec 2011 03:13:12 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1RdhQP-0002bQ-Ps
+	for grub-devel@gnu.org; Thu, 22 Dec 2011 07:07:05 -0500
+Received: by wgbdt11 with SMTP id dt11so12634475wgb.30
+	for <grub-devel@gnu.org>; Thu, 22 Dec 2011 04:07:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:content-type:content-transfer-encoding;
-	bh=uwA+SeWR81iqquECeGbK825c2lpPFWeyFJjxY57mt2U=;
-	b=EedFXdL56jK1uDOCT/rewwEARC0wWpLUM01/0fQ//qIOh92lJl3uEeuVhIm4aqFNQ8
-	wqNq7q0A4uIxBcISXn6cgey9QdKkGwpf5Je0ODLIx3rA9um8ZQbWudKqWrc8uBNiHHVi
-	Ggw9DDacQzh6zxzgkOXswPf8yX395lqb2x4jo=
-Received: by 10.180.90.40 with SMTP id bt8mr22609535wib.4.1324552392466;
-	Thu, 22 Dec 2011 03:13:12 -0800 (PST)
-Received: from debian.x201.phnet (public-docking-hg-8-016.ethz.ch.
-	[195.176.121.16])
-	by mx.google.com with ESMTPS id b5sm9320377wbh.4.2011.12.22.03.13.10
+	bh=ztJmDYBa+Ggtfda2igOk6raO57Uk8jvTosQCZeS8f/s=;
+	b=HthNHfoOfXgPZfvg1EbhlrZsN5M+lXQ25RLspf5d5lFUiuFxiPl31Qr8lzvD+1v1+f
+	9XHmZ1MJ9C/bGTy9D89id0W+OAD6qDH0Tf+KmWhtvnAsJMOK3mShbaZlLDw/x9tYnyHt
+	eWeFtZhNISHF05ppQWBrWtr8IV16TqUU7dVQg=
+Received: by 10.216.136.152 with SMTP id w24mr5738285wei.43.1324555625206;
+	Thu, 22 Dec 2011 04:07:05 -0800 (PST)
+Received: from debian.x201.phnet (cx-public-docking-1-046.ethz.ch.
+	[129.132.149.46])
+	by mx.google.com with ESMTPS id b5sm9475856wbh.4.2011.12.22.04.07.02
 	(version=TLSv1/SSLv3 cipher=OTHER);
-	Thu, 22 Dec 2011 03:13:11 -0800 (PST)
-Message-ID: <4EF310C5.2040004@gmail.com>
-Date: Thu, 22 Dec 2011 12:13:09 +0100
+	Thu, 22 Dec 2011 04:07:03 -0800 (PST)
+Message-ID: <4EF31D65.20505@gmail.com>
+Date: Thu, 22 Dec 2011 13:07:01 +0100
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
 	rv:1.9.2.24) Gecko/20111114 Icedove/3.1.16
 MIME-Version: 1.0
 To: grub-devel@gnu.org
-Subject: Re: Default theme for GRUB 2
-References: <CA+dAtZm502WhguSUGTH75XA3hW8bR+ebsNciw2j3WgPJTYrSDQ@mail.gmail.com>
-In-Reply-To: <CA+dAtZm502WhguSUGTH75XA3hW8bR+ebsNciw2j3WgPJTYrSDQ@mail.gmail.com>
+Subject: Re: grub-mkstandalone fixes
+References: <CAMPnHXw0jMeXwaimMoDBZ+4En6r6WbjAOs=0+Lh=d1gVBuhCjA@mail.gmail.com>	<CAMPnHXxDQjhfn9uJbVhgn-tarq3SsSCYbcyMnA_yTnD8ydTyWw@mail.gmail.com>	<CAMPnHXzGKj_M7yYgtg_-G3_t_YgzGY2Kntu+kUDW-a-54jyeHg@mail.gmail.com>	<CAMPnHXxx5QcNTs8PS4p34onLNCoUxVyEEVG=JZH2yO4CRhSDqA@mail.gmail.com>
+	<CAMPnHXxZShvZ1RM1ncyy1Br1RfLf5s-vfSPD_3f5FL=NOvWOZA@mail.gmail.com>
+In-Reply-To: <CAMPnHXxZShvZ1RM1ncyy1Br1RfLf5s-vfSPD_3f5FL=NOvWOZA@mail.gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 209.85.212.169
+X-Received-From: 74.125.82.49
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -55,23 +56,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 22 Dec 2011 11:13:26 -0000
+X-List-Received-Date: Thu, 22 Dec 2011 12:07:15 -0000
 
-Hello, Dalet Omega.
-On 22.12.2011 12:11, Dalet Omega wrote:
-> Hello,
+On 18.12.2011 22:23, Keshav P R wrote:
 >
-> I composed a theme for GRUB2. You can find it at 
-> http://download-mirror.savannah.gnu.org/releases/grub/daletomega/ 
-> (uploaded by phcoder). In order to get rid of information texts in the 
-> theme.txt, the attached patch is needed. No proprietary material has 
-> been used for the theme.
+>             On Sun, Dec 4, 2011 at 15:12, Keshav P R
+>             <the.ridikulus.rat@gmail.com
+>             <mailto:the.ridikulus.rat@gmail.com>> wrote:
 >
-That's very good news. At last we have a theme that we can distribute 
-with GRUB. I intend to make it the default one.
-> Kind Regards
+>                 Hi,
+>                     It seems like grub-mkstandalone was copied
+>                 directly from grub-mkrescue without checking the
+>                 options. Also there is no way to specify a grub.cfg to
+>                 be copied as (memdisk)/boot/grub/grub.cfg . The
+>                 attached patch fixes all of this. Please apply it.
 >
-> Daletomega
+>                 Regards.
+>
+>                 Keshav
+>
+>
+> Updated patch with --config option removed and with a ChangeLog entry 
+> (now contains only trivial/typo fixes) attached.
+>
+Comitted, thanks
+> Regards.
+>
+> Keshav
 >
 >
 > _______________________________________________
