@@ -1,48 +1,45 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Ridbr-00072F-Br
-	for mharc-grub-devel@gnu.org; Wed, 04 Jan 2012 22:03:19 -0500
-Received: from eggs.gnu.org ([140.186.70.92]:42101)
+	id 1RixDh-000595-5T
+	for mharc-grub-devel@gnu.org; Thu, 05 Jan 2012 18:59:41 -0500
+Received: from eggs.gnu.org ([140.186.70.92]:38765)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <seth.goldberg@oracle.com>) id 1Ridbq-000728-0u
-	for grub-devel@gnu.org; Wed, 04 Jan 2012 22:03:18 -0500
+	(envelope-from <bruce.dubbs@gmail.com>) id 1RixDe-00058b-R2
+	for grub-devel@gnu.org; Thu, 05 Jan 2012 18:59:39 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <seth.goldberg@oracle.com>) id 1Ridbo-0000sI-Q5
-	for grub-devel@gnu.org; Wed, 04 Jan 2012 22:03:17 -0500
-Received: from rcsinet15.oracle.com ([148.87.113.117]:65156)
+	(envelope-from <bruce.dubbs@gmail.com>) id 1RixDd-0006OJ-Ne
+	for grub-devel@gnu.org; Thu, 05 Jan 2012 18:59:38 -0500
+Received: from mail-yw0-f41.google.com ([209.85.213.41]:57244)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <seth.goldberg@oracle.com>) id 1Ridbo-0000s3-Kp
-	for grub-devel@gnu.org; Wed, 04 Jan 2012 22:03:16 -0500
-Received: from acsinet22.oracle.com (acsinet22.oracle.com [141.146.126.238])
-	by rcsinet15.oracle.com (Switch-3.4.4/Switch-3.4.4) with ESMTP id
-	q0533C2g013305
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
-	for <grub-devel@gnu.org>; Thu, 5 Jan 2012 03:03:13 GMT
-Received: from acsmt358.oracle.com (acsmt358.oracle.com [141.146.40.158])
-	by acsinet22.oracle.com (8.14.4+Sun/8.14.4) with ESMTP id
-	q0533Bel025824
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NO)
-	for <grub-devel@gnu.org>; Thu, 5 Jan 2012 03:03:12 GMT
-Received: from abhmt102.oracle.com (abhmt102.oracle.com [141.146.116.54])
-	by acsmt358.oracle.com (8.12.11.20060308/8.12.11) with ESMTP id
-	q0533Bqw016777
-	for <grub-devel@gnu.org>; Wed, 4 Jan 2012 21:03:11 -0600
-Received: from bergsoft (/10.132.136.136)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Wed, 04 Jan 2012 19:03:11 -0800
-Date: Wed, 4 Jan 2012 19:02:01 -0800 (PST)
-From: Seth Goldberg <seth.goldberg@oracle.com>
-X-X-Sender: sethg@bergsoft
-To: grub-devel@gnu.org
-Subject: Bug in arg.c
-Message-ID: <alpine.GSO.2.00.1201041859140.717@oretfbsg>
-User-Agent: Alpine 2.00 (GSO 1167 2008-08-23)
+	(envelope-from <bruce.dubbs@gmail.com>) id 1RixDd-0006OB-LI
+	for grub-devel@gnu.org; Thu, 05 Jan 2012 18:59:37 -0500
+Received: by yhgm50 with SMTP id m50so470889yhg.0
+	for <grub-devel@gnu.org>; Thu, 05 Jan 2012 15:59:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject
+	:content-type:content-transfer-encoding;
+	bh=OtUptFUa+U0fH1P0POPTi7Xafw0/k9vd3hhKQWM9zRo=;
+	b=uqxU0/1aQZJ6scOWV+zKXdPGkG5LHy1QOaat9yZxQNPV/Ehb9WlmLiqACh6s0NAcyE
+	B109rW0eu6o82AcdjJ4eu0LdRkTwqIeEmVlCV9azDPtq5Fvcrj87z36yAF/NvolthV9n
+	IumFiirll90JAzURrhP0D3wnMwlZt0kbq/zAE=
+Received: by 10.236.155.74 with SMTP id i50mr4679296yhk.23.1325807977073;
+	Thu, 05 Jan 2012 15:59:37 -0800 (PST)
+Received: from [192.168.0.75] (cpe-67-11-147-202.satx.res.rr.com.
+	[67.11.147.202])
+	by mx.google.com with ESMTPS id b36sm47877793yhj.22.2012.01.05.15.59.35
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Thu, 05 Jan 2012 15:59:36 -0800 (PST)
+Message-ID: <4F063966.8060003@gmail.com>
+Date: Thu, 05 Jan 2012 17:59:34 -0600
+From: Bruce Dubbs <bruce.dubbs@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
+	rv:1.8.1.16) Gecko/20080722 SeaMonkey/1.1.11
 MIME-Version: 1.0
-Content-Type: TEXT/PLAIN; format=flowed; charset=US-ASCII
-X-Source-IP: acsinet22.oracle.com [141.146.126.238]
-X-Auth-Type: Internal IP
-X-CT-RefId: str=0001.0A090207.4F0512F1.005D,ss=1,re=0.000,fgs=0
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 1)
-X-Received-From: 148.87.113.117
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: GNU Grub Web Page
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+X-Received-From: 209.85.213.41
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -55,23 +52,12 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 05 Jan 2012 03:03:18 -0000
+X-List-Received-Date: Thu, 05 Jan 2012 23:59:39 -0000
 
-Hi,
+At the request of the GNU Webmasters, I've renamed all the pages for the 
+web site from filename.en.html to just filename.html and adjusted all 
+the links at http://www.gnu.org/software/grub/.  If I missed anything or 
+a page needs an update, please let me know.
 
-   If you supply an invalid long option with an argument, null pointer 
-dereference will result.  The fix is simple:
-
---- a/grub-core/lib/arg.c    Wed Jan 04 17:38:56 2012 -0800
-+++ b/grub-core/lib/arg.c    Wed Jan 04 18:59:08 2012 -0800
-@@ -351,7 +351,7 @@
-           opt = find_long (cmd->options, arg + 2, arglen);
-
-           if (!option && argv[curarg + 1] && argv[curarg + 1][0] != '-'
--             && opt->type != ARG_TYPE_NONE)
-+             && opt && opt->type != ARG_TYPE_NONE)
-             option = argv[++curarg];
-
-           if (!opt && (cmd->cmd->flags & GRUB_COMMAND_ACCEPT_DASH))
-
+   -- Bruce
 
