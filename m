@@ -1,45 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1RixDh-000595-5T
-	for mharc-grub-devel@gnu.org; Thu, 05 Jan 2012 18:59:41 -0500
-Received: from eggs.gnu.org ([140.186.70.92]:38765)
+	id 1RkakU-000121-Nw
+	for mharc-grub-devel@gnu.org; Tue, 10 Jan 2012 07:24:18 -0500
+Received: from eggs.gnu.org ([140.186.70.92]:43645)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <bruce.dubbs@gmail.com>) id 1RixDe-00058b-R2
-	for grub-devel@gnu.org; Thu, 05 Jan 2012 18:59:39 -0500
+	(envelope-from <Darren.Moffat@Oracle.COM>) id 1RkakN-00010O-7R
+	for grub-devel@gnu.org; Tue, 10 Jan 2012 07:24:16 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <bruce.dubbs@gmail.com>) id 1RixDd-0006OJ-Ne
-	for grub-devel@gnu.org; Thu, 05 Jan 2012 18:59:38 -0500
-Received: from mail-yw0-f41.google.com ([209.85.213.41]:57244)
+	(envelope-from <Darren.Moffat@Oracle.COM>) id 1RkakE-0008Ax-TK
+	for grub-devel@gnu.org; Tue, 10 Jan 2012 07:24:11 -0500
+Received: from acsinet15.oracle.com ([141.146.126.227]:62319)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <bruce.dubbs@gmail.com>) id 1RixDd-0006OB-LI
-	for grub-devel@gnu.org; Thu, 05 Jan 2012 18:59:37 -0500
-Received: by yhgm50 with SMTP id m50so470889yhg.0
-	for <grub-devel@gnu.org>; Thu, 05 Jan 2012 15:59:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject
-	:content-type:content-transfer-encoding;
-	bh=OtUptFUa+U0fH1P0POPTi7Xafw0/k9vd3hhKQWM9zRo=;
-	b=uqxU0/1aQZJ6scOWV+zKXdPGkG5LHy1QOaat9yZxQNPV/Ehb9WlmLiqACh6s0NAcyE
-	B109rW0eu6o82AcdjJ4eu0LdRkTwqIeEmVlCV9azDPtq5Fvcrj87z36yAF/NvolthV9n
-	IumFiirll90JAzURrhP0D3wnMwlZt0kbq/zAE=
-Received: by 10.236.155.74 with SMTP id i50mr4679296yhk.23.1325807977073;
-	Thu, 05 Jan 2012 15:59:37 -0800 (PST)
-Received: from [192.168.0.75] (cpe-67-11-147-202.satx.res.rr.com.
-	[67.11.147.202])
-	by mx.google.com with ESMTPS id b36sm47877793yhj.22.2012.01.05.15.59.35
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Thu, 05 Jan 2012 15:59:36 -0800 (PST)
-Message-ID: <4F063966.8060003@gmail.com>
-Date: Thu, 05 Jan 2012 17:59:34 -0600
-From: Bruce Dubbs <bruce.dubbs@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
-	rv:1.8.1.16) Gecko/20080722 SeaMonkey/1.1.11
+	(envelope-from <Darren.Moffat@Oracle.COM>) id 1RkakE-0008Ai-Lh
+	for grub-devel@gnu.org; Tue, 10 Jan 2012 07:24:02 -0500
+Received: from ucsinet21.oracle.com (ucsinet21.oracle.com [156.151.31.93])
+	by acsinet15.oracle.com (Switch-3.4.4/Switch-3.4.4) with ESMTP id
+	q0ACO0Gb019213
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
+	for <grub-devel@gnu.org>; Tue, 10 Jan 2012 12:24:01 GMT
+Received: from acsmt357.oracle.com (acsmt357.oracle.com [141.146.40.157])
+	by ucsinet21.oracle.com (8.14.4+Sun/8.14.4) with ESMTP id
+	q0ACNxjG011199
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NO)
+	for <grub-devel@gnu.org>; Tue, 10 Jan 2012 12:24:00 GMT
+Received: from abhmt110.oracle.com (abhmt110.oracle.com [141.146.116.62])
+	by acsmt357.oracle.com (8.12.11.20060308/8.12.11) with ESMTP id
+	q0ACNxa8029202
+	for <grub-devel@gnu.org>; Tue, 10 Jan 2012 06:23:59 -0600
+Received: from [10.163.198.80] (/10.163.198.80)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Tue, 10 Jan 2012 04:23:59 -0800
+Message-ID: <4F0C2DDE.7070703@Oracle.COM>
+Date: Tue, 10 Jan 2012 12:23:58 +0000
+From: Darren J Moffat <Darren.Moffat@Oracle.COM>
+Organization: Oracle Solaris Security
+User-Agent: Mozilla/5.0 (X11; SunOS i86pc;
+	rv:8.0) Gecko/20111202 Thunderbird/8.0
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: GNU Grub Web Page
+To: grub-devel@gnu.org
+Subject: ZFS Crypto key hand off to kernel
 Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 209.85.213.41
+X-Source-IP: ucsinet21.oracle.com [156.151.31.93]
+X-CT-RefId: str=0001.0A090208.4F0C2DE1.0166,ss=1,re=0.000,fgs=0
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 1)
+X-Received-From: 141.146.126.227
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -52,12 +56,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 05 Jan 2012 23:59:39 -0000
+X-List-Received-Date: Tue, 10 Jan 2012 12:24:16 -0000
 
-At the request of the GNU Webmasters, I've renamed all the pages for the 
-web site from filename.en.html to just filename.html and adjusted all 
-the links at http://www.gnu.org/software/grub/.  If I missed anything or 
-a page needs an update, please let me know.
+I've been testing the ZFS Crypto support in GRUB2 with Solaris 11 and 
+found it works great - many thanks!
 
-   -- Bruce
+The 'zfskey' command works very nicely, however the key is only 
+available to grub and isn't handed off to the kernel that GRUB2 starts up.
+
+I'm considering an extension to the multiboot2 spec to provide a 
+mechanism to hand off the key from GRUB2 to the running kernel.
+
+I would like for this not to be specific to the ZFS crypto support but 
+to be usable for LUKS and other systems that allow for an encrypted 
+root/boot where both GRUB2 and the kernel need the same key.
+
+Is this something that would be of interest for GRUB2 ?  If so I'll look 
+at developing the spec update and a patch for GRUB2 to support it for 
+the zfs crypto support.
+
+-- 
+Darren J Moffat
 
