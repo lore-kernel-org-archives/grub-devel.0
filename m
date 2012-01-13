@@ -1,47 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1RlhxN-0005mQ-85
-	for mharc-grub-devel@gnu.org; Fri, 13 Jan 2012 09:18:13 -0500
-Received: from eggs.gnu.org ([140.186.70.92]:48137)
+	id 1Rli6O-0003R0-GZ
+	for mharc-grub-devel@gnu.org; Fri, 13 Jan 2012 09:27:32 -0500
+Received: from eggs.gnu.org ([140.186.70.92]:54430)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1RlhxK-0005iP-5v
-	for grub-devel@gnu.org; Fri, 13 Jan 2012 09:18:11 -0500
+	(envelope-from <Darren.Moffat@Oracle.COM>) id 1Rli6F-0003Km-Om
+	for grub-devel@gnu.org; Fri, 13 Jan 2012 09:27:29 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1RlhxG-0001On-47
-	for grub-devel@gnu.org; Fri, 13 Jan 2012 09:18:10 -0500
-Received: from mail-ww0-f49.google.com ([74.125.82.49]:45934)
+	(envelope-from <Darren.Moffat@Oracle.COM>) id 1Rli6B-000353-9u
+	for grub-devel@gnu.org; Fri, 13 Jan 2012 09:27:23 -0500
+Received: from acsinet15.oracle.com ([141.146.126.227]:61778)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1RlhxF-0001Og-U3
-	for grub-devel@gnu.org; Fri, 13 Jan 2012 09:18:06 -0500
-Received: by wgbdt13 with SMTP id dt13so2796289wgb.30
-	for <grub-devel@gnu.org>; Fri, 13 Jan 2012 06:18:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	bh=YwqwE2khy21n9nPPg2y+O7LcYjJNPa8sY7YF3ueDvog=;
-	b=TRegBbBPqNK82xAKXaL2Bfzyu/deyIR2Da62UuT9mdmbjc1mMeCodvjLoqV9rh81U/
-	MnQLCEMH6fozlNcZTaKgvu4pLX10wT9mETw1qpfPODl66Dj1ErrDGPpmx1hJbCEnsW5I
-	tVdfqir06VkHbrhZ4hUsqPqJIt+fG7s9n8ThE=
-Received: by 10.180.88.10 with SMTP id bc10mr2226481wib.13.1326464285105;
-	Fri, 13 Jan 2012 06:18:05 -0800 (PST)
-Received: from debian.x201.phnet (49-234.197-178.cust.bluewin.ch.
-	[178.197.234.49])
-	by mx.google.com with ESMTPS id gy6sm4105634wib.11.2012.01.13.06.18.02
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Fri, 13 Jan 2012 06:18:03 -0800 (PST)
-Message-ID: <4F103D17.4020903@gmail.com>
-Date: Fri, 13 Jan 2012 15:17:59 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:8.0) Gecko/20120104 Icedove/8.0
+	(envelope-from <Darren.Moffat@Oracle.COM>) id 1Rli6A-00034c-U6
+	for grub-devel@gnu.org; Fri, 13 Jan 2012 09:27:19 -0500
+Received: from ucsinet22.oracle.com (ucsinet22.oracle.com [156.151.31.94])
+	by acsinet15.oracle.com (Switch-3.4.4/Switch-3.4.4) with ESMTP id
+	q0DERDEw000380
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
+	Fri, 13 Jan 2012 14:27:14 GMT
+Received: from acsmt356.oracle.com (acsmt356.oracle.com [141.146.40.156])
+	by ucsinet22.oracle.com (8.14.4+Sun/8.14.4) with ESMTP id
+	q0DERCXJ025401
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NO);
+	Fri, 13 Jan 2012 14:27:13 GMT
+Received: from abhmt103.oracle.com (abhmt103.oracle.com [141.146.116.55])
+	by acsmt356.oracle.com (8.12.11.20060308/8.12.11) with ESMTP id
+	q0DERCBI031647; Fri, 13 Jan 2012 08:27:12 -0600
+Received: from [10.163.198.80] (/10.163.198.80)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Fri, 13 Jan 2012 06:27:12 -0800
+Message-ID: <4F103F3D.3090103@Oracle.COM>
+Date: Fri, 13 Jan 2012 14:27:09 +0000
+From: Darren J Moffat <Darren.Moffat@Oracle.COM>
+Organization: Oracle Solaris Security
+User-Agent: Mozilla/5.0 (X11; SunOS i86pc;
+	rv:8.0) Gecko/20111202 Thunderbird/8.0
 MIME-Version: 1.0
-To: grub-devel@gnu.org
+To: The development of GNU GRUB <grub-devel@gnu.org>
 Subject: Re: ZFS Crypto key hand off to kernel
-References: <4F0C2DDE.7070703@Oracle.COM>
-In-Reply-To: <4F0C2DDE.7070703@Oracle.COM>
+References: <4F0C2DDE.7070703@Oracle.COM> <4F103D17.4020903@gmail.com>
+In-Reply-To: <4F103D17.4020903@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 74.125.82.49
+X-Source-IP: ucsinet22.oracle.com [156.151.31.94]
+X-CT-RefId: str=0001.0A090207.4F103F42.0124,ss=1,re=0.000,fgs=0
+Content-Transfer-Encoding: quoted-printable
+X-MIME-Autoconverted: from 8bit to quoted-printable by acsinet15.oracle.com id
+	q0DERDEw000380
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 1)
+X-Received-From: 141.146.126.227
+Cc: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -54,38 +61,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 13 Jan 2012 14:18:11 -0000
+X-List-Received-Date: Fri, 13 Jan 2012 14:27:29 -0000
 
-On 10.01.2012 13:23, Darren J Moffat wrote:
-> I've been testing the ZFS Crypto support in GRUB2 with Solaris 11 and 
-> found it works great - many thanks!
->
-> The 'zfskey' command works very nicely, however the key is only 
-> available to grub and isn't handed off to the kernel that GRUB2 starts 
-> up.
->
-> I'm considering an extension to the multiboot2 spec to provide a 
-> mechanism to hand off the key from GRUB2 to the running kernel.
->
-> I would like for this not to be specific to the ZFS crypto support but 
-> to be usable for LUKS and other systems that allow for an encrypted 
-> root/boot where both GRUB2 and the kernel need the same key.
->
-> Is this something that would be of interest for GRUB2 ?  If so I'll 
-> look at developing the spec update and a patch for GRUB2 to support it 
-> for the zfs crypto support.
->
-That would be most welcome. The main issues are:
-1) What to consider a key? IMHO it should be the master key, and not 
-password or session key.
-2) How to match keys to actual devices? I think it should be UUID for 
-LUKS and POOLUUID+FSNAME for ZFS, or perhaps just POOLUUD.
-3) GRUB may have some keys without knowing which pool/fs it's used for. 
-They should be marked as such.
+On 01/13/12 14:17, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
+>> Is this something that would be of interest for GRUB2 ? If so I'll
+>> look at developing the spec update and a patch for GRUB2 to support it
+>> for the zfs crypto support.
+>>
+> That would be most welcome. The main issues are:
+> 1) What to consider a key? IMHO it should be the master key, and not
+> password or session key.
 
+Agreed, it is really helpful that GRUB2 has already done the PKCS#5 PBE=20
+transform in the case of a ZFS encrypted dataset. So there is no need to=20
+give the passphrase to the kernel when you can give the real key.
 
--- 
-Regards
-Vladimir 'φ-coder/phcoder' Serbinenko
+Also it wouldn't actually be useful in the case of ZFS encryption for=20
+GRUB2 to hand off the list of actual data encryption keys all we need is=20
+the key encryption key (aka master key, aka wrapping key).
 
+> 2) How to match keys to actual devices? I think it should be UUID for
+> LUKS and POOLUUID+FSNAME for ZFS, or perhaps just POOLUUD.
+
+I need to brush up on LUKS it has been a while since I looked at it but=20
+that sounds correct to me.
+
+For ZFS I think it might be enough to give the dataset name but I like=20
+the idea of passing the POOL GUID as well. If I had both I would=20
+certainly use them.
+
+> 3) GRUB may have some keys without knowing which pool/fs it's used for.
+> They should be marked as such.
+
+I must be missing something here, how could that happen in the ZFS case?=20
+Or do you mean in general ?
+
+--=20
+Darren J Moffat
 
