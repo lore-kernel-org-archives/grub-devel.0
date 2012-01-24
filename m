@@ -1,43 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1RpaYj-0005M3-Mm
-	for mharc-grub-devel@gnu.org; Tue, 24 Jan 2012 02:12:49 -0500
-Received: from eggs.gnu.org ([140.186.70.92]:39545)
+	id 1RphYf-00045P-5x
+	for mharc-grub-devel@gnu.org; Tue, 24 Jan 2012 09:41:13 -0500
+Received: from eggs.gnu.org ([140.186.70.92]:57493)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <rlaager@wiktel.com>) id 1RpaYg-0005LK-AX
-	for grub-devel@gnu.org; Tue, 24 Jan 2012 02:12:47 -0500
+	(envelope-from <mail@jomammele.de>) id 1RphYW-0003to-P0
+	for grub-devel@gnu.org; Tue, 24 Jan 2012 09:41:10 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <rlaager@wiktel.com>) id 1RpaYe-0004Tx-GU
-	for grub-devel@gnu.org; Tue, 24 Jan 2012 02:12:46 -0500
-Received: from spam1.wiktel.com ([69.89.207.151]:60448)
+	(envelope-from <mail@jomammele.de>) id 1RphYO-00019M-4e
+	for grub-devel@gnu.org; Tue, 24 Jan 2012 09:41:04 -0500
+Received: from smtprelay06.ispgateway.de ([80.67.31.96]:47586)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <rlaager@wiktel.com>) id 1RpaYe-0004Ta-9N
-	for grub-devel@gnu.org; Tue, 24 Jan 2012 02:12:44 -0500
-Received: from [172.16.0.253] (thief-pool2-121-14.mncable.net [24.225.121.14])
-	(authenticated bits=0)
-	by spam1.wiktel.com (8.13.5.20060308/8.13.5/Debian-3ubuntu1.1) with
-	ESMTP id q0O7Ccsa001672; Tue, 24 Jan 2012 01:12:38 -0600
-Subject: Re: [Patch] Robustly search for ZFS labels & uberblocks
-From: Richard Laager <rlaager@wiktel.com>
-To: Vladimir =?UTF-8?Q?=27=CF=86-coder/phcoder=27?= Serbinenko
-	<phcoder@gmail.com>
-In-Reply-To: <4F1C1ABD.1010303@gmail.com>
-References: <A304D3F4-D71E-4B50-AF4C-3008327FE7A9@gmail.com>
-	<4E838F85.6060001@gmail.com>
-	<1326973014.6387.224.camel@watermelon.coderich.net>
-	<4F1C1ABD.1010303@gmail.com>
-Content-Type: multipart/signed; micalg="pgp-sha1";
-	protocol="application/pgp-signature";
-	boundary="=-j/uFkUqVNF2oa2NNcJoQ"
-Date: Tue, 24 Jan 2012 01:12:37 -0600
-Message-ID: <1327389157.4089.109.camel@watermelon.coderich.net>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.32.2 
-X-bounce-key: wiktel.com-1; rlaager@wiktel.com; 1327389158;
-	1EvF1K7OZ8wS19Dv9DHIQGzPxWQ; 
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 69.89.207.151
-Cc: grub-devel@gnu.org, Zachary Bedell <pendorbound@gmail.com>
+	(envelope-from <mail@jomammele.de>) id 1RphYN-00018N-Vf
+	for grub-devel@gnu.org; Tue, 24 Jan 2012 09:40:56 -0500
+Received: from [141.58.71.60]
+	by smtprelay06.ispgateway.de with esmtpsa (TLSv1:AES256-SHA:256)
+	(Exim 4.68) (envelope-from <mail@jomammele.de>) id 1RphYL-0001CM-9j
+	for grub-devel@gnu.org; Tue, 24 Jan 2012 15:40:53 +0100
+Message-ID: <4F1EC2F2.20304@jomammele.de>
+Date: Tue, 24 Jan 2012 15:40:50 +0100
+From: Joachim Mammele <mail@jomammele.de>
+User-Agent: Mozilla/5.0 (Windows NT 6.1;
+	rv:9.0) Gecko/20111222 Thunderbird/9.0.1
+MIME-Version: 1.0
+To: grub-devel@gnu.org
+Subject: undefined reference to 'system'
+Content-Type: text/plain; charset=ISO-8859-15; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Df-Sender: bWFpbEBqb21hbW1lbGUuZGU=
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-Received-From: 80.67.31.96
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -50,30 +41,59 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 24 Jan 2012 07:12:47 -0000
+X-List-Received-Date: Tue, 24 Jan 2012 14:41:10 -0000
+
+Hi everybody,
+I have got a tablet with special frontkeys and I would like to install 
+and adapt android on it. This works fine with the project android-x86.org
+
+On grub I would like to select the bootitems with the frontkeys.
+The frontkeys can be read with the following code (this is working,
+file named readFrontKey.c).
+#include <unistd.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <sys/io.h>
+int main()
+{
+   unsigned char bits8, bits9, bits0, bitsA, bitsB, bitsC, bitsD,
+bitsE, bits;
+   if(ioperm(0x208, 8, 1) < 0) {
+         perror("0x208");
+         return 1;
+   }
+         bits = 32;
+         outb(bits, 0x20A);
+         outw(-16832, 0x20C);
+         bits9 = inb(0x209);
+         return bits9;
+}
+But when I add the following code to external/grub/stage2/stage2.c I get an
+"undefined reference to `system' " error message:
+
+The code I added to stage2.c (at roundabout line 391) is
+bits9 = system("readFrontKey");
+           if (bits9 == 64)
+                 entryno = 1;
+           if (bits9 == 32)
+                 entryno = 2;
+           if (bits9 == 16)
+             entryno = 3;
+           goto boot_entry;
+       /* Check for a keypress, however if TIMEOUT has been expired
+          (GRUB_TIMEOUT == -1) relax in GETKEY even if no key has been
+          pressed.
+
+stage2.c has stdlib.h included.
+
+I added the program readfrontkey.c to Makefile.am and also adapted
+Makefile.in
+Any help woud be apreciated
+Joachim Mammele
+
+P.S. The repository that I use can be found here: 
+http://android-x86.git.sourceforge.net/git/gitweb.cgi?p=android-x86/korg_external_grub.git;a=summary
 
 
---=-j/uFkUqVNF2oa2NNcJoQ
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-I tested in a virtual machine on a pool with ashift=3D12 set. It works!
-
---=20
-Richard
-
---=-j/uFkUqVNF2oa2NNcJoQ
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.11 (GNU/Linux)
-
-iEYEABECAAYFAk8eWdgACgkQbfU6uV4fG87RGgCfa2PmFVktMUP1lkN6F3ZMIhNE
-K2UAniOtwZEL6LXTCT214K+kkc7c3qjx
-=ydGh
------END PGP SIGNATURE-----
-
---=-j/uFkUqVNF2oa2NNcJoQ--
 
 
