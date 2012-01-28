@@ -1,39 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1RrCbH-0008FT-7K
-	for mharc-grub-devel@gnu.org; Sat, 28 Jan 2012 13:02:07 -0500
-Received: from eggs.gnu.org ([140.186.70.92]:52617)
+	id 1RrD5d-0004wz-HQ
+	for mharc-grub-devel@gnu.org; Sat, 28 Jan 2012 13:33:29 -0500
+Received: from eggs.gnu.org ([140.186.70.92]:48920)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jcarneiro@netcabo.pt>) id 1Rr6Ok-0000yM-JX
-	for grub-devel@gnu.org; Sat, 28 Jan 2012 06:24:47 -0500
+	(envelope-from <rlaager@wiktel.com>) id 1RrD5b-0004w5-G8
+	for grub-devel@gnu.org; Sat, 28 Jan 2012 13:33:28 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jcarneiro@netcabo.pt>) id 1Rr6Oj-0005hY-Fg
-	for grub-devel@gnu.org; Sat, 28 Jan 2012 06:24:46 -0500
-Received: from mx.netcabo.pt ([212.113.174.24]:46768)
+	(envelope-from <rlaager@wiktel.com>) id 1RrD5a-0008BD-GH
+	for grub-devel@gnu.org; Sat, 28 Jan 2012 13:33:27 -0500
+Received: from spam1.wiktel.com ([69.89.207.151]:36507)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jcarneiro@netcabo.pt>) id 1Rr6Oj-0005hS-9v
-	for grub-devel@gnu.org; Sat, 28 Jan 2012 06:24:45 -0500
-X-IronPort-Anti-Spam-Filtered: true
-X-IronPort-Anti-Spam-Result: An8QALPZI09cgAIY/2dsb2JhbAApGoJNgj6gOIgGAYEHgQaCARszLgoDBwE9AjskGwkKh2MGKZhUjguRO4hwBjIGBCcRDQMCAYJkSQOBN4IGM2MEjUOSXIdJ
-Received: from amontsouris-756-1-27-24.w92-128.abo.wanadoo.fr (HELO
-	jcarneiroPC) ([92.128.2.24])
-	by neti06smtpa.hdi.tvcabo with ESMTP; 28 Jan 2012 11:24:44 +0000
-Message-ID: <280DAACFC704413087935A0838C86378@jcarneiroPC>
-From: "Joao Carneiro" <jcarneiro@netcabo.pt>
-To: <grub-devel@gnu.org>
-Subject: uefi install, grub2 - relocator.c:529 blocking at
-Date: Sat, 28 Jan 2012 12:23:59 +0100
-MIME-Version: 1.0
-Content-Type: multipart/alternative;
-	boundary="----=_NextPart_000_0074_01CCDDB7.B64439E0"
-X-Priority: 3
-X-MSMail-Priority: Normal
-Importance: Normal
-X-Mailer: Microsoft Windows Live Mail 15.4.3538.513
-X-MimeOLE: Produced By Microsoft MimeOLE V15.4.3538.513
+	(envelope-from <rlaager@wiktel.com>) id 1RrD5a-0008B9-AG
+	for grub-devel@gnu.org; Sat, 28 Jan 2012 13:33:26 -0500
+Received: from [172.16.0.253] (thief-pool2-121-14.mncable.net [24.225.121.14])
+	(authenticated bits=0)
+	by spam1.wiktel.com (8.13.5.20060308/8.13.5/Debian-3ubuntu1.1) with
+	ESMTP id q0SIXLX1000797; Sat, 28 Jan 2012 12:33:21 -0600
+Subject: Re: [Patch] Robustly search for ZFS labels & uberblocks
+From: Richard Laager <rlaager@wiktel.com>
+To: Vladimir =?UTF-8?Q?=27=CF=86-coder/phcoder=27?= Serbinenko
+	<phcoder@gmail.com>
+In-Reply-To: <4F23EF3C.9050407@gmail.com>
+References: <A304D3F4-D71E-4B50-AF4C-3008327FE7A9@gmail.com>
+	<4E838F85.6060001@gmail.com>
+	<1326973014.6387.224.camel@watermelon.coderich.net>
+	<4F1C1ABD.1010303@gmail.com>
+	<C2AFC8B8-54EC-4D2C-824D-C01B2070DBF6@gmail.com>
+	<1327719035.9477.68.camel@watermelon.coderich.net>
+	<4F23EF3C.9050407@gmail.com>
+Content-Type: multipart/signed; micalg="pgp-sha1";
+	protocol="application/pgp-signature";
+	boundary="=-0GnLOasEtm0Tyf5vVdf2"
+Date: Sat, 28 Jan 2012 12:33:20 -0600
+Message-ID: <1327775600.9477.174.camel@watermelon.coderich.net>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.32.2 
+X-bounce-key: wiktel.com-1; rlaager@wiktel.com; 1327775601;
+	PzAhIV2p0+mkxsJFsTaiE37kFjo; 
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 212.113.174.24
-X-Mailman-Approved-At: Sat, 28 Jan 2012 13:02:05 -0500
+X-Received-From: 69.89.207.151
+Cc: grub-devel@gnu.org, Zachary Bedell <pendorbound@gmail.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -46,77 +53,103 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 28 Jan 2012 11:24:47 -0000
+X-List-Received-Date: Sat, 28 Jan 2012 18:33:28 -0000
 
-This is a multi-part message in MIME format.
 
-------=_NextPart_000_0074_01CCDDB7.B64439E0
-Content-Type: text/plain;
-	charset="UTF-8"
+--=-0GnLOasEtm0Tyf5vVdf2
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hi all!
+On Sat, 2012-01-28 at 13:51 +0100, Vladimir '=CF=86-coder/phcoder' Serbinen=
+ko
+wrote:
+> > Index: grub/util/grub.d/10_linux.in
+> > =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> > --- grub.orig/util/grub.d/10_linux.in	2012-01-24 23:44:10.530591000 -06=
+00
+> > +++ grub/util/grub.d/10_linux.in	2012-01-24 23:44:10.706928000 -0600
+> > @@ -56,8 +56,10 @@
+> >     LINUX_ROOT_DEVICE=3DUUID=3D${GRUB_DEVICE_UUID}
+> >   fi
+> >
+> > -if [ "x`${grub_probe} --device ${GRUB_DEVICE} --target=3Dfs 2>/dev/nul=
+l || true`" =3D xbtrfs ] \
+> > -    || [ "x`stat -f --printf=3D%T /`" =3D xbtrfs ]; then
+> > +LINUX_ROOT_FS=3D`${grub_probe} --device ${GRUB_DEVICE} --target=3Dfs 2=
+>/dev/null || true`
+> > +LINUX_ROOT_STAT=3D`stat -f --printf=3D%T / || true`
+> > +
+> > +if [ "x${LINUX_ROOT_FS}" =3D xbtrfs -o "x${LINUX_ROOT_STAT}" =3D xbtrf=
+s ]; then
+> >     rootsubvol=3D"`make_system_path_relative_to_its_root /`"
+> >     rootsubvol=3D"${rootsubvol#/}"
+> >     if [ "x${rootsubvol}" !=3D x ]; then
+> > @@ -76,6 +78,10 @@
+> >       GRUB_CMDLINE_EXTRA=3D"$GRUB_CMDLINE_EXTRA crashkernel=3D384M-2G:6=
+4M,2G-:128M"
+> >   fi
+> >
+> > +if [ "x${LINUX_ROOT_FS}" =3D xzfs ]; then
+> > +  GRUB_CMDLINE_LINUX=3D"boot=3Dzfs \$bootfs ${GRUB_CMDLINE_LINUX}"
+> > +fi
+> > +
+> >   linux_entry ()
+> >   {
+> >     os=3D"$1"
+> > @@ -114,6 +120,12 @@
+> >       fi
+> >       printf '%s\n' "${prepare_boot_cache}"
+> >     fi
+> > +  if [ "x${LINUX_ROOT_FS}" =3D xzfs ]; then
+> > +    cat<<  EOF
+> > +	insmod zfsinfo
+> > +	zfs-bootfs (\$root) bootfs
+> This makes 3 wrong assumptions in a row:
+> - / and /boot may be different.
 
-Used arch for a couple years.=20
-Currently trying to get it to work on my asus n43sl, dual boot with =
-windows 7 uefi mode.
+Despite the variable being called LINUX_ROOT_FS, this is really the
+output from grub-probe --device ${GRUB_DEVICE}. When / !=3D /boot, is
+$GRUB_DEVICE the device of / or /boot?
 
-Followed install instructions on wiki about efi/gpt/grub2_efi_x86_64
-Install went fine but cannot get grub2 to boot arch, as system hangs =
-loading ramdisk.
+> - Linux may be in a non-root subvolume. Then the subvolid points to=20
+> wrong one.
 
-Using verbose I find the same as reported here:
-http://imgur.com/40lLO
-https://bbs.archlinux.org/viewtopic.php =E2=80=A6 64#p887664
+By "Linux", you're talking about the kernel, as opposed to the root
+filesystem, correct?
 
-Couldn't find any solution.
+What do you mean by "non-root subvolume"? That sounds like a btrfs term,
+not a ZFS term, so I don't follow.
 
-Can anyone point me out to some hints?
-Thanks!
+> - / may be unaccessible to GRUB altogether.
 
+Are you talking about at grub-install time or boot time? Can you provide
+an example of when this might happen, so I can understand.
 
-posted here: https://bbs.archlinux.org/viewtopic.php?id=3D134536
+> In short: this command line part has to be generated on grub-mkconfig=20
+> time and have a stable representation. I'd recommend UUID and subvolume=
+=20
+> name.
 
-------=_NextPart_000_0074_01CCDDB7.B64439E0
-Content-Type: text/html;
-	charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+By "this command line part", are you talking about the path to the
+kernel?
 
-<HTML><HEAD></HEAD>
-<BODY dir=3Dltr>
-<DIV dir=3Dltr>
-<DIV style=3D"FONT-FAMILY: 'Calibri'; COLOR: #000000; FONT-SIZE: 12pt">
-<DIV class=3Dpostmsg>
-<P><FONT face=3D"Times New Roman">Hi all!</FONT></P>
-<P><FONT face=3D"Times New Roman">Used arch for a couple years. =
-<BR>Currently=20
-trying to get it to work on my asus n43sl, dual boot with windows 7 uefi =
+--=20
+Richard
 
-mode.</FONT></P>
-<P><FONT face=3D"Times New Roman">Followed install instructions on wiki =
-about=20
-efi/gpt/grub2_efi_x86_64<BR>Install went fine but cannot get grub2 to =
-boot arch,=20
-as system hangs loading ramdisk.</FONT></P>
-<P><FONT face=3D"Times New Roman">Using verbose I find the same as =
-reported=20
-here:<BR></FONT><A href=3D"http://imgur.com/40lLO"><FONT=20
-face=3D"Times New Roman">http://imgur.com/40lLO</FONT></A><BR><A=20
-href=3D"https://bbs.archlinux.org/viewtopic.php?pid=3D887664#p887664"><FO=
-NT=20
-face=3D"Times New Roman">https://bbs.archlinux.org/viewtopic.php =
-=E2=80=A6=20
-64#p887664</FONT></A></P>
-<P><FONT face=3D"Times New Roman">Couldn't find any solution.</FONT></P>
-<P><FONT face=3D"Times New Roman">Can anyone point me out to some=20
-hints?<BR>Thanks!</FONT></P>
-<P><FONT face=3D"Times New Roman"></FONT></P>
-<P><FONT face=3D"Times New Roman">posted here: <A=20
-title=3Dhttps://bbs.archlinux.org/viewtopic.php?id=3D134536=20
-href=3D"https://bbs.archlinux.org/viewtopic.php?id=3D134536">https://bbs.=
-archlinux.org/viewtopic.php?id=3D134536</A></FONT></P></DIV></DIV></DIV><=
-/BODY></HTML>
+--=-0GnLOasEtm0Tyf5vVdf2
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part
 
-------=_NextPart_000_0074_01CCDDB7.B64439E0--
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.11 (GNU/Linux)
+
+iEYEABECAAYFAk8kP2sACgkQbfU6uV4fG84oTgCgt7y9aQWMy5Elmfwt1vWj1oWO
+lqEAnAyXM7LRC8NPMqk7ghr/Vrx5zItb
+=z9Wk
+-----END PGP SIGNATURE-----
+
+--=-0GnLOasEtm0Tyf5vVdf2--
 
 
