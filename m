@@ -1,58 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1RrCFu-00051v-3N
-	for mharc-grub-devel@gnu.org; Sat, 28 Jan 2012 12:40:02 -0500
-Received: from eggs.gnu.org ([140.186.70.92]:34680)
+	id 1RrCbH-0008FT-7K
+	for mharc-grub-devel@gnu.org; Sat, 28 Jan 2012 13:02:07 -0500
+Received: from eggs.gnu.org ([140.186.70.92]:52617)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1RrCFp-0004xK-9A
-	for grub-devel@gnu.org; Sat, 28 Jan 2012 12:39:58 -0500
+	(envelope-from <jcarneiro@netcabo.pt>) id 1Rr6Ok-0000yM-JX
+	for grub-devel@gnu.org; Sat, 28 Jan 2012 06:24:47 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1RrCFk-0002Yw-OA
-	for grub-devel@gnu.org; Sat, 28 Jan 2012 12:39:57 -0500
-Received: from mail-we0-f169.google.com ([74.125.82.169]:59407)
+	(envelope-from <jcarneiro@netcabo.pt>) id 1Rr6Oj-0005hY-Fg
+	for grub-devel@gnu.org; Sat, 28 Jan 2012 06:24:46 -0500
+Received: from mx.netcabo.pt ([212.113.174.24]:46768)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1RrCFk-0002YZ-FH
-	for grub-devel@gnu.org; Sat, 28 Jan 2012 12:39:52 -0500
-Received: by wera13 with SMTP id a13so2612333wer.0
-	for <grub-devel@gnu.org>; Sat, 28 Jan 2012 09:39:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:cc:subject
-	:references:in-reply-to:content-type:content-transfer-encoding;
-	bh=PgdAHeAiMaPeswo1xUG+7kYAJYKBQDR0qwcCCM3RCs4=;
-	b=kzcRLYnOBFR61UXOJ4uKc5SIRH7rMdIt5hnY0cruoEPyCtK8zHaAOkY3vV2W1KARiJ
-	7Y9VI+dXrQT2IQ29eJGAXgbWOKj7Y2tPr2xiDO6dXlsoy66IcRq83JohUPOFAFZVegk4
-	w4MRRpzKI7CxnqSMgsuWmVfTsFwaPBegBMf+c=
-Received: by 10.216.136.132 with SMTP id w4mr4519338wei.53.1327772391346;
-	Sat, 28 Jan 2012 09:39:51 -0800 (PST)
-Received: from fedora.x201.phnet (94-26.62-81.cust.bluewin.ch. [81.62.26.94])
-	by mx.google.com with ESMTPS id
-	j16sm34770314wie.4.2012.01.28.09.39.49
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Sat, 28 Jan 2012 09:39:50 -0800 (PST)
-Message-ID: <4F2432E4.4090907@gmail.com>
-Date: Sat, 28 Jan 2012 18:39:48 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:9.0) Gecko/20111222 Thunderbird/9.0
+	(envelope-from <jcarneiro@netcabo.pt>) id 1Rr6Oj-0005hS-9v
+	for grub-devel@gnu.org; Sat, 28 Jan 2012 06:24:45 -0500
+X-IronPort-Anti-Spam-Filtered: true
+X-IronPort-Anti-Spam-Result: An8QALPZI09cgAIY/2dsb2JhbAApGoJNgj6gOIgGAYEHgQaCARszLgoDBwE9AjskGwkKh2MGKZhUjguRO4hwBjIGBCcRDQMCAYJkSQOBN4IGM2MEjUOSXIdJ
+Received: from amontsouris-756-1-27-24.w92-128.abo.wanadoo.fr (HELO
+	jcarneiroPC) ([92.128.2.24])
+	by neti06smtpa.hdi.tvcabo with ESMTP; 28 Jan 2012 11:24:44 +0000
+Message-ID: <280DAACFC704413087935A0838C86378@jcarneiroPC>
+From: "Joao Carneiro" <jcarneiro@netcabo.pt>
+To: <grub-devel@gnu.org>
+Subject: uefi install, grub2 - relocator.c:529 blocking at
+Date: Sat, 28 Jan 2012 12:23:59 +0100
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [Patch] Robustly search for ZFS labels & uberblocks
-References: <A304D3F4-D71E-4B50-AF4C-3008327FE7A9@gmail.com>
-	<4E838F85.6060001@gmail.com>
-	<1326973014.6387.224.camel@watermelon.coderich.net>
-	<4F1C1ABD.1010303@gmail.com>
-	<C2AFC8B8-54EC-4D2C-824D-C01B2070DBF6@gmail.com>
-	<1327719035.9477.68.camel@watermelon.coderich.net>
-	<4F23EF3C.9050407@gmail.com>
-	<1327769447.9477.126.camel@watermelon.coderich.net>
-	<CAPbcu1NKih2n4+T7F+kd9kGCLTk4vNkAGC8eh0iwVK4yWT4Rmw@mail.gmail.com>
-In-Reply-To: <CAPbcu1NKih2n4+T7F+kd9kGCLTk4vNkAGC8eh0iwVK4yWT4Rmw@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/alternative;
+	boundary="----=_NextPart_000_0074_01CCDDB7.B64439E0"
+X-Priority: 3
+X-MSMail-Priority: Normal
+Importance: Normal
+X-Mailer: Microsoft Windows Live Mail 15.4.3538.513
+X-MimeOLE: Produced By Microsoft MimeOLE V15.4.3538.513
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 74.125.82.169
-Cc: Darik Horn <dajhorn@vanadac.com>
+X-Received-From: 212.113.174.24
+X-Mailman-Approved-At: Sat, 28 Jan 2012 13:02:05 -0500
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -65,26 +46,77 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 28 Jan 2012 17:39:58 -0000
+X-List-Received-Date: Sat, 28 Jan 2012 11:24:47 -0000
 
-On 28.01.2012 18:06, Darik Horn wrote:
-> 2012/1/28 Richard Laager<rlaager@wiktel.com>:
->> I tried to apply your patch to revision 3781 and got this:
->>
->> util/grub-setup.c:541:12:
->>     error 'struct grub_fs' has no member named 'blocklist_install'
-> This is not caused by the proposed zfs patch.
-It is. blocklist_install from unreleated change slipped into zfs.diff. 
-No such thing exists in trunk.
->    The grub trunk fails to
-> build on Debian, Ubuntu, and OpenIndiana.
-What's the error? Builds here on Debian and Fedora just fine.
-> Which grub branch or which distribution should we use for testing?
->
+This is a multi-part message in MIME format.
+
+------=_NextPart_000_0074_01CCDDB7.B64439E0
+Content-Type: text/plain;
+	charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hi all!
+
+Used arch for a couple years.=20
+Currently trying to get it to work on my asus n43sl, dual boot with =
+windows 7 uefi mode.
+
+Followed install instructions on wiki about efi/gpt/grub2_efi_x86_64
+Install went fine but cannot get grub2 to boot arch, as system hangs =
+loading ramdisk.
+
+Using verbose I find the same as reported here:
+http://imgur.com/40lLO
+https://bbs.archlinux.org/viewtopic.php =E2=80=A6 64#p887664
+
+Couldn't find any solution.
+
+Can anyone point me out to some hints?
+Thanks!
 
 
--- 
-Regards
-Vladimir 'φ-coder/phcoder' Serbinenko
+posted here: https://bbs.archlinux.org/viewtopic.php?id=3D134536
+
+------=_NextPart_000_0074_01CCDDB7.B64439E0
+Content-Type: text/html;
+	charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<HTML><HEAD></HEAD>
+<BODY dir=3Dltr>
+<DIV dir=3Dltr>
+<DIV style=3D"FONT-FAMILY: 'Calibri'; COLOR: #000000; FONT-SIZE: 12pt">
+<DIV class=3Dpostmsg>
+<P><FONT face=3D"Times New Roman">Hi all!</FONT></P>
+<P><FONT face=3D"Times New Roman">Used arch for a couple years. =
+<BR>Currently=20
+trying to get it to work on my asus n43sl, dual boot with windows 7 uefi =
+
+mode.</FONT></P>
+<P><FONT face=3D"Times New Roman">Followed install instructions on wiki =
+about=20
+efi/gpt/grub2_efi_x86_64<BR>Install went fine but cannot get grub2 to =
+boot arch,=20
+as system hangs loading ramdisk.</FONT></P>
+<P><FONT face=3D"Times New Roman">Using verbose I find the same as =
+reported=20
+here:<BR></FONT><A href=3D"http://imgur.com/40lLO"><FONT=20
+face=3D"Times New Roman">http://imgur.com/40lLO</FONT></A><BR><A=20
+href=3D"https://bbs.archlinux.org/viewtopic.php?pid=3D887664#p887664"><FO=
+NT=20
+face=3D"Times New Roman">https://bbs.archlinux.org/viewtopic.php =
+=E2=80=A6=20
+64#p887664</FONT></A></P>
+<P><FONT face=3D"Times New Roman">Couldn't find any solution.</FONT></P>
+<P><FONT face=3D"Times New Roman">Can anyone point me out to some=20
+hints?<BR>Thanks!</FONT></P>
+<P><FONT face=3D"Times New Roman"></FONT></P>
+<P><FONT face=3D"Times New Roman">posted here: <A=20
+title=3Dhttps://bbs.archlinux.org/viewtopic.php?id=3D134536=20
+href=3D"https://bbs.archlinux.org/viewtopic.php?id=3D134536">https://bbs.=
+archlinux.org/viewtopic.php?id=3D134536</A></FONT></P></DIV></DIV></DIV><=
+/BODY></HTML>
+
+------=_NextPart_000_0074_01CCDDB7.B64439E0--
 
 
