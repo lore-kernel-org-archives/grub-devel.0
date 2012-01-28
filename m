@@ -1,25 +1,32 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1RrD5d-0004wz-HQ
-	for mharc-grub-devel@gnu.org; Sat, 28 Jan 2012 13:33:29 -0500
-Received: from eggs.gnu.org ([140.186.70.92]:48920)
+	id 1RrDCx-0006J0-A0
+	for mharc-grub-devel@gnu.org; Sat, 28 Jan 2012 13:41:03 -0500
+Received: from eggs.gnu.org ([140.186.70.92]:44239)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <rlaager@wiktel.com>) id 1RrD5b-0004w5-G8
-	for grub-devel@gnu.org; Sat, 28 Jan 2012 13:33:28 -0500
+	(envelope-from <dajhorn@vanadac.com>) id 1RrDCv-0006FP-78
+	for grub-devel@gnu.org; Sat, 28 Jan 2012 13:41:02 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <rlaager@wiktel.com>) id 1RrD5a-0008BD-GH
-	for grub-devel@gnu.org; Sat, 28 Jan 2012 13:33:27 -0500
-Received: from spam1.wiktel.com ([69.89.207.151]:36507)
+	(envelope-from <dajhorn@vanadac.com>) id 1RrDCt-0000cD-Q7
+	for grub-devel@gnu.org; Sat, 28 Jan 2012 13:41:01 -0500
+Received: from mail-iy0-f169.google.com ([209.85.210.169]:46293)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <rlaager@wiktel.com>) id 1RrD5a-0008B9-AG
-	for grub-devel@gnu.org; Sat, 28 Jan 2012 13:33:26 -0500
-Received: from [172.16.0.253] (thief-pool2-121-14.mncable.net [24.225.121.14])
-	(authenticated bits=0)
-	by spam1.wiktel.com (8.13.5.20060308/8.13.5/Debian-3ubuntu1.1) with
-	ESMTP id q0SIXLX1000797; Sat, 28 Jan 2012 12:33:21 -0600
-Subject: Re: [Patch] Robustly search for ZFS labels & uberblocks
-From: Richard Laager <rlaager@wiktel.com>
-To: Vladimir =?UTF-8?Q?=27=CF=86-coder/phcoder=27?= Serbinenko
-	<phcoder@gmail.com>
+	(envelope-from <dajhorn@vanadac.com>) id 1RrDCt-0000c6-IG
+	for grub-devel@gnu.org; Sat, 28 Jan 2012 13:40:59 -0500
+Received: by iadk27 with SMTP id k27so4414726iad.0
+	for <grub-devel@gnu.org>; Sat, 28 Jan 2012 10:40:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vanadac.com; s=google;
+	h=mime-version:x-originating-ip:in-reply-to:references:date
+	:message-id:subject:from:to:cc:content-type
+	:content-transfer-encoding;
+	bh=cVhhQRDFS2XF1dKzq1rEcv1fgJX4sgzDfs9KQlJsNQs=;
+	b=fqIgk+uetJeTaqZnFwMteUA6+7lksNTY5cK7pCde6mmaCvFD2YW5Nk7+e6oRLkhRB3
+	2azdhCEvchVrEyWGgkk0/g4es0a0DoykoZUN/xPR3CAkXIVa2bvDjYjvtW/0zlbxr0r+
+	gTVrEKuZEQmP7DLUYgSXqZL8odFl1t5sqXs5o=
+MIME-Version: 1.0
+Received: by 10.50.155.193 with SMTP id vy1mr11523725igb.14.1327776058703;
+	Sat, 28 Jan 2012 10:40:58 -0800 (PST)
+Received: by 10.50.34.225 with HTTP; Sat, 28 Jan 2012 10:40:58 -0800 (PST)
+X-Originating-IP: [99.74.253.20]
 In-Reply-To: <4F23EF3C.9050407@gmail.com>
 References: <A304D3F4-D71E-4B50-AF4C-3008327FE7A9@gmail.com>
 	<4E838F85.6060001@gmail.com>
@@ -28,19 +35,17 @@ References: <A304D3F4-D71E-4B50-AF4C-3008327FE7A9@gmail.com>
 	<C2AFC8B8-54EC-4D2C-824D-C01B2070DBF6@gmail.com>
 	<1327719035.9477.68.camel@watermelon.coderich.net>
 	<4F23EF3C.9050407@gmail.com>
-Content-Type: multipart/signed; micalg="pgp-sha1";
-	protocol="application/pgp-signature";
-	boundary="=-0GnLOasEtm0Tyf5vVdf2"
-Date: Sat, 28 Jan 2012 12:33:20 -0600
-Message-ID: <1327775600.9477.174.camel@watermelon.coderich.net>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.32.2 
-X-bounce-key: wiktel.com-1; rlaager@wiktel.com; 1327775601;
-	PzAhIV2p0+mkxsJFsTaiE37kFjo; 
+Date: Sat, 28 Jan 2012 12:40:58 -0600
+Message-ID: <CAPbcu1N9o_hFHV0Fy2woe-jqLf45g45eascNKz4F137XZCcUdg@mail.gmail.com>
+Subject: Re: [Patch] Robustly search for ZFS labels & uberblocks
+From: Darik Horn <dajhorn@vanadac.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-7
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 69.89.207.151
-Cc: grub-devel@gnu.org, Zachary Bedell <pendorbound@gmail.com>
+X-Received-From: 209.85.210.169
+Cc: Richard Laager <rlaager@wiktel.com>, Zachary Bedell <pendorbound@gmail.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -53,103 +58,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 28 Jan 2012 18:33:28 -0000
+X-List-Received-Date: Sat, 28 Jan 2012 18:41:02 -0000
 
+2012/1/28 Vladimir '=F6-coder/phcoder' Serbinenko <phcoder@gmail.com>:
+>
+> I already commented on 10_linux.in changes. They are pretty sloppy. (most=
+ly
+> is "it works for me and I don't care about other legitimate configs")
 
---=-0GnLOasEtm0Tyf5vVdf2
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+How do you want these things changed?  I searched the email archive
+and couldn't find where you gave an example of another legitimate
+configuration, or suggested to how improve any of the related
+submissions by Robert Millan, Richard Laager, or Zachary Bedell.
 
-On Sat, 2012-01-28 at 13:51 +0100, Vladimir '=CF=86-coder/phcoder' Serbinen=
-ko
-wrote:
-> > Index: grub/util/grub.d/10_linux.in
-> > =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-> > --- grub.orig/util/grub.d/10_linux.in	2012-01-24 23:44:10.530591000 -06=
-00
-> > +++ grub/util/grub.d/10_linux.in	2012-01-24 23:44:10.706928000 -0600
-> > @@ -56,8 +56,10 @@
-> >     LINUX_ROOT_DEVICE=3DUUID=3D${GRUB_DEVICE_UUID}
-> >   fi
-> >
-> > -if [ "x`${grub_probe} --device ${GRUB_DEVICE} --target=3Dfs 2>/dev/nul=
-l || true`" =3D xbtrfs ] \
-> > -    || [ "x`stat -f --printf=3D%T /`" =3D xbtrfs ]; then
-> > +LINUX_ROOT_FS=3D`${grub_probe} --device ${GRUB_DEVICE} --target=3Dfs 2=
->/dev/null || true`
-> > +LINUX_ROOT_STAT=3D`stat -f --printf=3D%T / || true`
-> > +
-> > +if [ "x${LINUX_ROOT_FS}" =3D xbtrfs -o "x${LINUX_ROOT_STAT}" =3D xbtrf=
-s ]; then
-> >     rootsubvol=3D"`make_system_path_relative_to_its_root /`"
-> >     rootsubvol=3D"${rootsubvol#/}"
-> >     if [ "x${rootsubvol}" !=3D x ]; then
-> > @@ -76,6 +78,10 @@
-> >       GRUB_CMDLINE_EXTRA=3D"$GRUB_CMDLINE_EXTRA crashkernel=3D384M-2G:6=
-4M,2G-:128M"
-> >   fi
-> >
-> > +if [ "x${LINUX_ROOT_FS}" =3D xzfs ]; then
-> > +  GRUB_CMDLINE_LINUX=3D"boot=3Dzfs \$bootfs ${GRUB_CMDLINE_LINUX}"
-> > +fi
-> > +
-> >   linux_entry ()
-> >   {
-> >     os=3D"$1"
-> > @@ -114,6 +120,12 @@
-> >       fi
-> >       printf '%s\n' "${prepare_boot_cache}"
-> >     fi
-> > +  if [ "x${LINUX_ROOT_FS}" =3D xzfs ]; then
-> > +    cat<<  EOF
-> > +	insmod zfsinfo
-> > +	zfs-bootfs (\$root) bootfs
-> This makes 3 wrong assumptions in a row:
-> - / and /boot may be different.
+Keep in mind that ZoL cannot resolve the grub mdnobj number, or use
+the Solaris bootpath or devid.  The only thing that matters on the
+Linux command line is the pool name, and everything else is for
+interface compatibility with Solaris.
 
-Despite the variable being called LINUX_ROOT_FS, this is really the
-output from grub-probe --device ${GRUB_DEVICE}. When / !=3D /boot, is
-$GRUB_DEVICE the device of / or /boot?
+Also note that this code is in the latest ZFS patch:
 
-> - Linux may be in a non-root subvolume. Then the subvolid points to=20
-> wrong one.
+  if (strcmp (name, "mirror") && !sscanf (name, "mirror-%u", &dummy)
+    && !sscanf (name, "raidz%u", &dummy)
 
-By "Linux", you're talking about the kernel, as opposed to the root
-filesystem, correct?
+That format doesn't match the `zpool status` output on my current
+Solaris and Linux computers.  The vdev names now have the RAID level
+number and a dash character like this:
 
-What do you mean by "non-root subvolume"? That sounds like a btrfs term,
-not a ZFS term, so I don't follow.
+  raidz1-0
+  raidz1-1
+  raidz2-0
+  raidz3-0
 
-> - / may be unaccessible to GRUB altogether.
-
-Are you talking about at grub-install time or boot time? Can you provide
-an example of when this might happen, so I can understand.
-
-> In short: this command line part has to be generated on grub-mkconfig=20
-> time and have a stable representation. I'd recommend UUID and subvolume=
-=20
-> name.
-
-By "this command line part", are you talking about the path to the
-kernel?
+Additionally, OpenIndiana currently changes an unqualified `zpool
+create tank raidz ...` into "raidz1".
 
 --=20
-Richard
-
---=-0GnLOasEtm0Tyf5vVdf2
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.11 (GNU/Linux)
-
-iEYEABECAAYFAk8kP2sACgkQbfU6uV4fG84oTgCgt7y9aQWMy5Elmfwt1vWj1oWO
-lqEAnAyXM7LRC8NPMqk7ghr/Vrx5zItb
-=z9Wk
------END PGP SIGNATURE-----
-
---=-0GnLOasEtm0Tyf5vVdf2--
-
+Darik Horn <dajhorn@vanadac.com>
 
