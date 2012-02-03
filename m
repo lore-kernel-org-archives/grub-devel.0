@@ -1,44 +1,47 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1RtNpx-0006dr-IY
-	for mharc-grub-devel@gnu.org; Fri, 03 Feb 2012 13:26:17 -0500
-Received: from eggs.gnu.org ([140.186.70.92]:51609)
+	id 1RtRJN-0003Zj-72
+	for mharc-grub-devel@gnu.org; Fri, 03 Feb 2012 17:08:53 -0500
+Received: from eggs.gnu.org ([140.186.70.92]:46576)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <gregoire.sutre@gmail.com>) id 1RtNpu-0006dl-Q8
-	for grub-devel@gnu.org; Fri, 03 Feb 2012 13:26:15 -0500
+	(envelope-from <mjg@redhat.com>) id 1RtQ6p-0004B5-8f
+	for grub-devel@gnu.org; Fri, 03 Feb 2012 15:51:53 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <gregoire.sutre@gmail.com>) id 1RtNpt-00061d-IE
-	for grub-devel@gnu.org; Fri, 03 Feb 2012 13:26:14 -0500
-Received: from mail-wi0-f169.google.com ([209.85.212.169]:50706)
+	(envelope-from <mjg@redhat.com>) id 1RtQ6m-00032I-SR
+	for grub-devel@gnu.org; Fri, 03 Feb 2012 15:51:51 -0500
+Received: from mx1.redhat.com ([209.132.183.28]:53964)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <gregoire.sutre@gmail.com>) id 1RtNpt-00061N-2R
-	for grub-devel@gnu.org; Fri, 03 Feb 2012 13:26:13 -0500
-Received: by wibhj13 with SMTP id hj13so4031648wib.0
-	for <grub-devel@gnu.org>; Fri, 03 Feb 2012 10:26:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject
-	:content-type; bh=USpaFYR00p6yd5HfC6NycVbjQnECkw1YwoIpVCMPams=;
-	b=Gv5kCXY26spU8SrzGHFjIEjZ+IV/hBhL7KFQF7bEkSHyMnghfpUFCcPrigsRaEXkCL
-	iR6wcXLgwE27QCwTq+Z1VPYu13Xa/MwPFjMUCPF0mSA+5fa6uzuQbrIS4cgTYAk10ZAP
-	N6olYZHM4uKQ1rss9lu042tSPkAshweMSemwc=
-Received: by 10.180.78.98 with SMTP id a2mr13301510wix.17.1328293572099;
-	Fri, 03 Feb 2012 10:26:12 -0800 (PST)
-Received: from [192.168.1.37] (c2433-1-88-160-112-182.fbx.proxad.net.
-	[88.160.112.182])
-	by mx.google.com with ESMTPS id cb8sm8351718wib.0.2012.02.03.10.26.10
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Fri, 03 Feb 2012 10:26:11 -0800 (PST)
-Message-ID: <4F2C26C3.6050804@gmail.com>
-Date: Fri, 03 Feb 2012 19:26:11 +0100
-From: =?ISO-8859-1?Q?Gr=E9goire_Sutre?= <gregoire.sutre@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.2.24) Gecko/20111114 Iceowl/1.0b2 Icedove/3.1.16
-MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Build break (uninitialized variable)
-Content-Type: multipart/mixed; boundary="------------050205020802030509010603"
+	(envelope-from <mjg@redhat.com>) id 1RtQ6m-00031s-Lp
+	for grub-devel@gnu.org; Fri, 03 Feb 2012 15:51:48 -0500
+Received: from int-mx11.intmail.prod.int.phx2.redhat.com
+	(int-mx11.intmail.prod.int.phx2.redhat.com [10.5.11.24])
+	by mx1.redhat.com (8.14.4/8.14.4) with ESMTP id q13KpjIZ011384
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
+	for <grub-devel@gnu.org>; Fri, 3 Feb 2012 15:51:45 -0500
+Received: from cavan.codon.org.uk (ovpn-113-122.phx2.redhat.com [10.3.113.122])
+	by int-mx11.intmail.prod.int.phx2.redhat.com (8.14.4/8.14.4) with ESMTP
+	id q13Kpix4022398
+	(version=TLSv1/SSLv3 cipher=AES256-SHA bits=256 verify=NO);
+	Fri, 3 Feb 2012 15:51:45 -0500
+Received: from 209-6-41-104.c3-0.smr-ubr1.sbo-smr.ma.cable.rcn.com
+	([209.6.41.104] helo=localhost.localdomain)
+	by cavan.codon.org.uk with esmtpsa (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.72) (envelope-from <mjg@redhat.com>)
+	id 1RtQ6g-0007qb-TX; Fri, 03 Feb 2012 20:51:43 +0000
+From: Matthew Garrett <mjg@redhat.com>
+To: grub-devel@gnu.org
+Subject: [PATCH 1/3] Update the Linux boot protocol
+Date: Fri,  3 Feb 2012 15:51:24 -0500
+Message-Id: <1328302286-6623-1-git-send-email-mjg@redhat.com>
+X-SA-Do-Not-Run: Yes
+X-SA-Exim-Connect-IP: 209.6.41.104
+X-SA-Exim-Mail-From: mjg@redhat.com
+X-SA-Exim-Scanned: No (on cavan.codon.org.uk); SAEximRunCond expanded to false
+X-Scanned-By: MIMEDefang 2.68 on 10.5.11.24
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 209.85.212.169
+X-Received-From: 209.132.183.28
+X-Mailman-Approved-At: Fri, 03 Feb 2012 17:08:49 -0500
+Cc: Matthew Garrett <mjg@redhat.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -51,68 +54,86 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 03 Feb 2012 18:26:16 -0000
+X-List-Received-Date: Fri, 03 Feb 2012 20:51:53 -0000
 
-This is a multi-part message in MIME format.
---------------050205020802030509010603
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 8bit
+The Linux boot header includes information on the kernel's desired load
+address and alignment. Add support for that.
 
-The compiler complains about `totsize' being possibly uninitialized
-in grub-core/disk/diskfilter.c, function grub_diskfilter_make_raid().
-I get this error with gcc 4.5.3 on NetBSD, and also with gcc 4.6.2 on
-Debian GNU/Linux.
+---
+ ChangeLog                 |    6 ++++++
+ include/grub/i386/linux.h |   28 +++++++++++++++++++++++-----
+ 2 files changed, 29 insertions(+), 5 deletions(-)
 
-I'm not familiar with that code.  The attached patch fixes this by
-returning NULL when the argument `level' has an unexpected value.
-
-Grégoire
-
-gcc -DHAVE_CONFIG_H -I. -I..  -Wall -W -I../include -I../include 
--DGRUB_MACHINE_PCBIOS=1 -DGRUB_MACHINE=I386_PC -DGRUB_TARGET_CPU_I386=1 
--m32 -DGRUB_FILE=\"disk/diskfilter.c\" -I. -I. -I.. -I.. -I../include 
--I../include     -Os -Wall -W -Wshadow -Wpointer-arith 
--Wmissing-prototypes -Wundef -Wstrict-prototypes -g -falign-jumps=1 
--falign-loops=1 -falign-functions=1 -mno-mmx -mno-sse -mno-sse2 
--mno-3dnow -fno-dwarf2-cfi-asm -fno-asynchronous-unwind-tables -m32 
--fno-stack-protector -mno-stack-arg-probe -Werror   -mrtd -mregparm=3 
-   -ffreestanding   -MT disk/diskfilter_module-diskfilter.o -MD -MP -MF 
-disk/.deps-core/diskfilter_module-diskfilter.Tpo -c -o 
-disk/diskfilter_module-diskfilter.o `test -f 'disk/diskfilter.c' || echo 
-'./'`disk/diskfilter.c
-cc1: warnings being treated as errors
-disk/diskfilter.c: In function 'grub_diskfilter_make_raid':
-disk/diskfilter.c:813:17: error: 'totsize' may be used uninitialized in 
-this function
-gmake[3]: *** [disk/diskfilter_module-diskfilter.o] Error 1
-gmake[3]: Leaving directory `/tmp/grub/grub-core'
-gmake[2]: *** [all] Error 2
-gmake[2]: Leaving directory `/tmp/grub/grub-core'
-gmake[1]: *** [all-recursive] Error 1
-gmake[1]: Leaving directory `/tmp/grub'
-gmake: *** [all] Error 2
-
---------------050205020802030509010603
-Content-Type: text/x-patch;
- name="diskfilter-totsize.diff"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment;
- filename="diskfilter-totsize.diff"
-
-=== modified file 'grub-core/disk/diskfilter.c'
---- grub-core/disk/diskfilter.c	2012-01-29 13:28:01 +0000
-+++ grub-core/disk/diskfilter.c	2012-02-03 18:21:07 +0000
-@@ -837,6 +837,9 @@ grub_diskfilter_make_raid (grub_size_t u
-     case 6:
-       totsize = (nmemb - level / 3) * disk_size;
-       break;
+diff --git a/ChangeLog b/ChangeLog
+index e5a5d72..028691d 100644
+--- a/ChangeLog
++++ b/ChangeLog
+@@ -1,3 +1,9 @@
++2012-02-03  Matthew Garrett  <mjg@redhat.com>
 +
-+    default:
-+      return NULL;
-     }
++	* include/grub/i386/linux.h (linux_kernel_header): Update to
++	boot protocol 2.10.
++	(linux_kernel_params): Likewise
++
+ 2012-02-03  Vladimir Serbinenko  <phcoder@gmail.com>
  
-   array = grub_diskfilter_get_vg_by_uuid (uuidlen, uuid);
+ 	* util/grub-mkrescue.in: Use same message as
+diff --git a/include/grub/i386/linux.h b/include/grub/i386/linux.h
+index 6aa2391..8e27b93 100644
+--- a/include/grub/i386/linux.h
++++ b/include/grub/i386/linux.h
+@@ -86,7 +86,7 @@ enum
+     GRUB_VIDEO_LINUX_TYPE_SIMPLE = 0x70    /* Linear framebuffer without any additional functions.  */
+   };
+ 
+-/* For the Linux/i386 boot protocol version 2.03.  */
++/* For the Linux/i386 boot protocol version 2.10.  */
+ struct linux_kernel_header
+ {
+   grub_uint8_t code1[0x0020];
+@@ -131,8 +131,16 @@ struct linux_kernel_header
+   grub_uint32_t initrd_addr_max;        /* Highest address for initrd */
+   grub_uint32_t kernel_alignment;
+   grub_uint8_t relocatable;
+-  grub_uint8_t pad[3];
++  grub_uint8_t min_alignment;
++  grub_uint8_t pad[2];
+   grub_uint32_t cmdline_size;
++  grub_uint32_t hardware_subarch;
++  grub_uint64_t hardware_subarch_data;
++  grub_uint32_t payload_offset;
++  grub_uint32_t payload_length;
++  grub_uint64_t setup_data;
++  grub_uint64_t pref_address;
++  grub_uint64_t init_size;
+ } __attribute__ ((packed));
+ 
+ /* Boot parameters for Linux based on 2.6.12. This is used by the setup
+@@ -276,10 +284,20 @@ struct linux_kernel_params
+   grub_uint32_t ramdisk_size;		/* initrd size */
+   grub_uint32_t bootsect_kludge;	/* obsolete */
+   grub_uint16_t heap_end_ptr;		/* Free memory after setup end */
+-  grub_uint16_t pad1;			/* Unused */
++  grub_uint8_t ext_loader_ver;		/* Extended loader version */
++  grub_uint8_t ext_loader_type;		/* Extended loader type */  
+   grub_uint32_t cmd_line_ptr;		/* Points to the kernel command line */
+-
+-  grub_uint8_t pad2[164];		/* 22c */
++  grub_uint32_t initrd_addr_max;	/* Maximum initrd address */
++  grub_uint32_t kernel_alignment;	/* Alignment of the kernel */
++  grub_uint8_t relocatable_kernel;	/* Is the kernel relocatable */
++  grub_uint8_t pad1[3];
++  grub_uint32_t cmdline_size;		/* Size of the kernel command line */
++  grub_uint32_t hardware_subarch;
++  grub_uint64_t hardware_subarch_data;
++  grub_uint32_t payload_offset;
++  grub_uint32_t payload_length;
++  grub_uint64_t setup_data;
++  grub_uint8_t pad2[120];		/* 258 */
+   struct grub_e820_mmap e820_map[GRUB_E820_MAX_ENTRY];	/* 2d0 */
+ 
+ } __attribute__ ((packed));
+-- 
+1.7.7.6
 
-
---------------050205020802030509010603--
 
