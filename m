@@ -1,43 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1RtHnd-00028i-RL
-	for mharc-grub-devel@gnu.org; Fri, 03 Feb 2012 06:59:29 -0500
-Received: from eggs.gnu.org ([140.186.70.92]:45798)
+	id 1RtNpx-0006dr-IY
+	for mharc-grub-devel@gnu.org; Fri, 03 Feb 2012 13:26:17 -0500
+Received: from eggs.gnu.org ([140.186.70.92]:51609)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <rlaager@wiktel.com>) id 1RtHnb-00028c-5s
-	for grub-devel@gnu.org; Fri, 03 Feb 2012 06:59:28 -0500
+	(envelope-from <gregoire.sutre@gmail.com>) id 1RtNpu-0006dl-Q8
+	for grub-devel@gnu.org; Fri, 03 Feb 2012 13:26:15 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <rlaager@wiktel.com>) id 1RtHnX-00089e-4w
-	for grub-devel@gnu.org; Fri, 03 Feb 2012 06:59:27 -0500
-Received: from spam1.wiktel.com ([69.89.207.151]:46168)
+	(envelope-from <gregoire.sutre@gmail.com>) id 1RtNpt-00061d-IE
+	for grub-devel@gnu.org; Fri, 03 Feb 2012 13:26:14 -0500
+Received: from mail-wi0-f169.google.com ([209.85.212.169]:50706)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <rlaager@wiktel.com>) id 1RtHnW-00089P-RV
-	for grub-devel@gnu.org; Fri, 03 Feb 2012 06:59:23 -0500
-Received: from [172.16.0.253] (thief-pool2-121-14.mncable.net [24.225.121.14])
-	(authenticated bits=0)
-	by spam1.wiktel.com (8.13.5.20060308/8.13.5/Debian-3ubuntu1.1) with
-	ESMTP id q13BxJYD003208; Fri, 3 Feb 2012 05:59:19 -0600
-Subject: Re: [PATCH] Don't create grubenv on ZFS
-From: Richard Laager <rlaager@wiktel.com>
-To: Vladimir =?UTF-8?Q?=27=CF=86-coder/phcoder=27?= Serbinenko
-	<phcoder@gmail.com>
-In-Reply-To: <4F2BB548.5010106@gmail.com>
-References: <1328181390.3572.74.camel@watermelon.coderich.net>
-	<4F2BB14C.8040207@gmail.com>
-	<1328263657.17279.16.camel@watermelon.coderich.net>
-	<4F2BB548.5010106@gmail.com>
-Content-Type: multipart/signed; micalg="pgp-sha1";
-	protocol="application/pgp-signature";
-	boundary="=-KYiB2pIKLtT4rJnZGwev"
-Date: Fri, 03 Feb 2012 05:59:19 -0600
-Message-ID: <1328270359.5007.3.camel@watermelon.coderich.net>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.32.2 
-X-bounce-key: wiktel.com-1; rlaager@wiktel.com; 1328270360;
-	1bFW2RUOUbZJRlNPSqP+X2G6kL0; 
+	(envelope-from <gregoire.sutre@gmail.com>) id 1RtNpt-00061N-2R
+	for grub-devel@gnu.org; Fri, 03 Feb 2012 13:26:13 -0500
+Received: by wibhj13 with SMTP id hj13so4031648wib.0
+	for <grub-devel@gnu.org>; Fri, 03 Feb 2012 10:26:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject
+	:content-type; bh=USpaFYR00p6yd5HfC6NycVbjQnECkw1YwoIpVCMPams=;
+	b=Gv5kCXY26spU8SrzGHFjIEjZ+IV/hBhL7KFQF7bEkSHyMnghfpUFCcPrigsRaEXkCL
+	iR6wcXLgwE27QCwTq+Z1VPYu13Xa/MwPFjMUCPF0mSA+5fa6uzuQbrIS4cgTYAk10ZAP
+	N6olYZHM4uKQ1rss9lu042tSPkAshweMSemwc=
+Received: by 10.180.78.98 with SMTP id a2mr13301510wix.17.1328293572099;
+	Fri, 03 Feb 2012 10:26:12 -0800 (PST)
+Received: from [192.168.1.37] (c2433-1-88-160-112-182.fbx.proxad.net.
+	[88.160.112.182])
+	by mx.google.com with ESMTPS id cb8sm8351718wib.0.2012.02.03.10.26.10
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Fri, 03 Feb 2012 10:26:11 -0800 (PST)
+Message-ID: <4F2C26C3.6050804@gmail.com>
+Date: Fri, 03 Feb 2012 19:26:11 +0100
+From: =?ISO-8859-1?Q?Gr=E9goire_Sutre?= <gregoire.sutre@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
+	rv:1.9.2.24) Gecko/20111114 Iceowl/1.0b2 Icedove/3.1.16
+MIME-Version: 1.0
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Build break (uninitialized variable)
+Content-Type: multipart/mixed; boundary="------------050205020802030509010603"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 69.89.207.151
-Cc: grub-devel@gnu.org
+X-Received-From: 209.85.212.169
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -50,92 +51,68 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 03 Feb 2012 11:59:28 -0000
+X-List-Received-Date: Fri, 03 Feb 2012 18:26:16 -0000
+
+This is a multi-part message in MIME format.
+--------------050205020802030509010603
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 8bit
+
+The compiler complains about `totsize' being possibly uninitialized
+in grub-core/disk/diskfilter.c, function grub_diskfilter_make_raid().
+I get this error with gcc 4.5.3 on NetBSD, and also with gcc 4.6.2 on
+Debian GNU/Linux.
+
+I'm not familiar with that code.  The attached patch fixes this by
+returning NULL when the argument `level' has an unexpected value.
+
+Grégoire
+
+gcc -DHAVE_CONFIG_H -I. -I..  -Wall -W -I../include -I../include 
+-DGRUB_MACHINE_PCBIOS=1 -DGRUB_MACHINE=I386_PC -DGRUB_TARGET_CPU_I386=1 
+-m32 -DGRUB_FILE=\"disk/diskfilter.c\" -I. -I. -I.. -I.. -I../include 
+-I../include     -Os -Wall -W -Wshadow -Wpointer-arith 
+-Wmissing-prototypes -Wundef -Wstrict-prototypes -g -falign-jumps=1 
+-falign-loops=1 -falign-functions=1 -mno-mmx -mno-sse -mno-sse2 
+-mno-3dnow -fno-dwarf2-cfi-asm -fno-asynchronous-unwind-tables -m32 
+-fno-stack-protector -mno-stack-arg-probe -Werror   -mrtd -mregparm=3 
+   -ffreestanding   -MT disk/diskfilter_module-diskfilter.o -MD -MP -MF 
+disk/.deps-core/diskfilter_module-diskfilter.Tpo -c -o 
+disk/diskfilter_module-diskfilter.o `test -f 'disk/diskfilter.c' || echo 
+'./'`disk/diskfilter.c
+cc1: warnings being treated as errors
+disk/diskfilter.c: In function 'grub_diskfilter_make_raid':
+disk/diskfilter.c:813:17: error: 'totsize' may be used uninitialized in 
+this function
+gmake[3]: *** [disk/diskfilter_module-diskfilter.o] Error 1
+gmake[3]: Leaving directory `/tmp/grub/grub-core'
+gmake[2]: *** [all] Error 2
+gmake[2]: Leaving directory `/tmp/grub/grub-core'
+gmake[1]: *** [all-recursive] Error 1
+gmake[1]: Leaving directory `/tmp/grub'
+gmake: *** [all] Error 2
+
+--------------050205020802030509010603
+Content-Type: text/x-patch;
+ name="diskfilter-totsize.diff"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment;
+ filename="diskfilter-totsize.diff"
+
+=== modified file 'grub-core/disk/diskfilter.c'
+--- grub-core/disk/diskfilter.c	2012-01-29 13:28:01 +0000
++++ grub-core/disk/diskfilter.c	2012-02-03 18:21:07 +0000
+@@ -837,6 +837,9 @@ grub_diskfilter_make_raid (grub_size_t u
+     case 6:
+       totsize = (nmemb - level / 3) * disk_size;
+       break;
++
++    default:
++      return NULL;
+     }
+ 
+   array = grub_diskfilter_get_vg_by_uuid (uuidlen, uuid);
 
 
---=-KYiB2pIKLtT4rJnZGwev
-Content-Type: multipart/mixed; boundary="=-yiR84mx8bOYQOFhRNREo"
-
-
---=-yiR84mx8bOYQOFhRNREo
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-I've attached an updated patch.
-
-I also noticed a whitespace inconsistency when looking at another case
-statement. I've attached a patch.
-
-Both patches are -p0 and have a ChangeLog entry (in a separate file,
-which I think is the convention).
-
---=20
-Richard
-
---=-yiR84mx8bOYQOFhRNREo
-Content-Disposition: attachment; filename="zfs-no-grubenv.patch"
-Content-Type: text/x-patch; name="zfs-no-grubenv.patch"; charset="UTF-8"
-Content-Transfer-Encoding: base64
-
-LS0tIHV0aWwvZ3J1Yi1pbnN0YWxsLmluCTIwMTItMDItMDMgMDQ6MTY6MzYuMDMyMjY1MDAwIC0w
-NjAwDQorKysgdXRpbC9ncnViLWluc3RhbGwuaW4JMjAxMi0wMi0wMyAwNTozNTo1MC4zNjI2Mjgw
-MDAgLTA2MDANCkBAIC00NjksNyArNDY5LDEyIEBADQogZ3J1Yl9kZXZpY2U9ImAiJGdydWJfcHJv
-YmUiIC0tZGV2aWNlLW1hcD0iJHtkZXZpY2VfbWFwfSIgLS10YXJnZXQ9ZGV2aWNlICIke2dydWJk
-aXJ9ImAiIHx8IGV4aXQgMQ0KIA0KIGlmICEgdGVzdCAtZiAiJHtncnViZGlyfSIvZ3J1YmVudjsg
-dGhlbg0KLSAgICAiJGdydWJfZWRpdGVudiIgIiR7Z3J1YmRpcn0iL2dydWJlbnYgY3JlYXRlDQor
-ICAgIGNhc2UgImAiJGdydWJfcHJvYmUiIC0tdGFyZ2V0PWZzICIke2dydWJkaXJ9ImAiIGluDQor
-ICAgICAgICBidHJmcyB8IGNwaW9mcyB8IG5ld2MgfCBvZGMgfCByb21mcyB8IHNxdWFzaDQgfCB0
-YXJmcyB8IHpmcykNCisJICAgIDs7DQorICAgICAgICAqKQ0KKyAgICAgICAgICAgICIkZ3J1Yl9l
-ZGl0ZW52IiAiJHtncnViZGlyfSIvZ3J1YmVudiBjcmVhdGUNCisgICAgZXNhYw0KIGZpDQogDQog
-IyBDcmVhdGUgdGhlIGNvcmUgaW1hZ2UuIEZpcnN0LCBhdXRvLWRldGVjdCB0aGUgZmlsZXN5c3Rl
-bSBtb2R1bGUuDQotLS0gL2Rldi9udWxsCTE5NzAtMDEtMDEgMDA6MDA6MDAuMDAwMDAwMDAwICsw
-MDAwDQorKysgQ2hhbmdlTG9nLnpmcy1uby1ncnViZW52CTIwMTItMDItMDMgMDU6NDk6MjcuOTc3
-Mzc2MDAwIC0wNjAwDQpAQCAtMCwwICsxLDUgQEANCisyMDEyLTAyLTAzICBSaWNoYXJkIExhYWdl
-ciA8cmxhYWdlckB3aWt0ZWwuY29tPg0KKw0KKwkqIHV0aWwvZ3J1Yi1pbnN0YWxsLmluOiBEb24n
-dCBjcmVhdGUgYSBncnViZW52IGZpbGUgb24gZmlsZXN5c3RlbXMNCisJdG8gd2hpY2ggR1JVQiBj
-YW5ub3Qgd3JpdGUuDQorDQo=
-
-
---=-yiR84mx8bOYQOFhRNREo
-Content-Disposition: attachment; filename="grub-install-whitespace.patch"
-Content-Type: text/x-patch; name="grub-install-whitespace.patch"; charset="UTF-8"
-Content-Transfer-Encoding: base64
-
-LS0tIC9kZXYvbnVsbAkxOTcwLTAxLTAxIDAwOjAwOjAwLjAwMDAwMDAwMCArMDAwMA0KKysrIENo
-YW5nZUxvZy5ncnViLWluc3RhbGwtd2hpdGVzcGFjZQkyMDEyLTAyLTAzIDA1OjUyOjUxLjQzOTk0
-MjAwMCAtMDYwMA0KQEAgLTAsMCArMSw0IEBADQorMjAxMi0wMi0wMyAgUmljaGFyZCBMYWFnZXIg
-PHJsYWFnZXJAd2lrdGVsLmNvbT4NCisNCisJKiB1dGlsL2dydWItaW5zdGFsbC5pbjogRml4IHNv
-bWUgaW5jb25zaXN0ZW50IHdoaXRlc3BhY2UuDQorDQotLS0gdXRpbC9ncnViLWluc3RhbGwuaW4J
-MjAxMi0wMi0wMyAwNTo1MzozNi4wMzk0NjU3NjkgLTA2MDANCisrKyB1dGlsL2dydWItaW5zdGFs
-bC5pbgkyMDEyLTAyLTAzIDA1OjU0OjA0Ljc3MTY5NzAwMCAtMDYwMA0KQEAgLTQ4NiwxMyArNDg2
-LDEzIEBADQogIyBmaWxlc3lzdGVtIHdpbGwgYmUgYWNjZXNzaWJsZSkuDQogcGFydG1hcF9tb2R1
-bGU9DQogZm9yIHggaW4gYGVjaG8gIiR7Z3J1Yl9kZXZpY2V9IiB8IHhhcmdzICIkZ3J1Yl9wcm9i
-ZSIgLS1kZXZpY2UtbWFwPSIke2RldmljZV9tYXB9IiAtLXRhcmdldD1wYXJ0bWFwIC0tZGV2aWNl
-IDI+IC9kZXYvbnVsbGA7IGRvDQotICAgY2FzZSAiJHgiIGluDQotICAgICAgIG5ldGJzZCB8IG9w
-ZW5ic2QpIA0KLQkgICBwYXJ0bWFwX21vZHVsZT0iJHBhcnRtYXBfbW9kdWxlIHBhcnRfYnNkIjs7
-DQotICAgICAgICIiKSA7Ow0KLSAgICAgICAqKQ0KLQkgICBwYXJ0bWFwX21vZHVsZT0iJHBhcnRt
-YXBfbW9kdWxlIHBhcnRfJHgiOzsNCi0gICBlc2FjDQorICAgIGNhc2UgIiR4IiBpbg0KKyAgICAg
-ICAgbmV0YnNkIHwgb3BlbmJzZCkNCisgICAgICAgICAgICBwYXJ0bWFwX21vZHVsZT0iJHBhcnRt
-YXBfbW9kdWxlIHBhcnRfYnNkIjs7DQorICAgICAgICAiIikgOzsNCisgICAgICAgICopDQorICAg
-ICAgICAgICAgcGFydG1hcF9tb2R1bGU9IiRwYXJ0bWFwX21vZHVsZSBwYXJ0XyR4Ijs7DQorICAg
-IGVzYWMNCiBkb25lDQogDQogIyBEZXZpY2UgYWJzdHJhY3Rpb24gbW9kdWxlLCBpZiBhbnkgKGx2
-bSwgcmFpZCkuDQo=
-
-
---=-yiR84mx8bOYQOFhRNREo--
-
---=-KYiB2pIKLtT4rJnZGwev
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.11 (GNU/Linux)
-
-iEYEABECAAYFAk8rzBEACgkQbfU6uV4fG8512QCfYh8NOPX0pvZ7qEILyTGNtEaa
-RiYAoLKaP3qGol8Ujc14XVJd0e8aOu2H
-=Wz52
------END PGP SIGNATURE-----
-
---=-KYiB2pIKLtT4rJnZGwev--
-
+--------------050205020802030509010603--
 
