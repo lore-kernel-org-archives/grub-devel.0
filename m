@@ -1,48 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1RtHA9-0002vz-G9
-	for mharc-grub-devel@gnu.org; Fri, 03 Feb 2012 06:18:41 -0500
-Received: from eggs.gnu.org ([140.186.70.92]:48450)
+	id 1RtHCc-0003RX-84
+	for mharc-grub-devel@gnu.org; Fri, 03 Feb 2012 06:21:14 -0500
+Received: from eggs.gnu.org ([140.186.70.92]:40061)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1RtHA7-0002ta-01
-	for grub-devel@gnu.org; Fri, 03 Feb 2012 06:18:40 -0500
+	(envelope-from <rlaager@wiktel.com>) id 1RtHCX-0003RE-A2
+	for grub-devel@gnu.org; Fri, 03 Feb 2012 06:21:13 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1RtHA1-0000G4-AK
-	for grub-devel@gnu.org; Fri, 03 Feb 2012 06:18:38 -0500
-Received: from mail-we0-f169.google.com ([74.125.82.169]:43641)
+	(envelope-from <rlaager@wiktel.com>) id 1RtHCO-0000ow-Ai
+	for grub-devel@gnu.org; Fri, 03 Feb 2012 06:21:09 -0500
+Received: from spam1.wiktel.com ([69.89.207.151]:48851)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1RtHA1-0000Fy-5Q
-	for grub-devel@gnu.org; Fri, 03 Feb 2012 06:18:33 -0500
-Received: by wera13 with SMTP id a13so3370339wer.0
-	for <grub-devel@gnu.org>; Fri, 03 Feb 2012 03:18:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	bh=adIcpGXCtUJC3J9wTyRDADNfPWLuU/7ROjNMtNG8daU=;
-	b=fgf2kW/ddipHeezqrzgALHZWauI98pXdyblrwo5rfMyqtIz0a8lFjfcHijjQroStaN
-	4EKvMvgG1/t9nTk0D6d/jV2LrVun/6mRupI+NCnlSP7SJNZFzoRKTqn60Y8ede8pkc0b
-	9g3TksRrlGtumdqGPzq1TwpTBD/qPJxkkm+30=
-Received: by 10.216.140.15 with SMTP id d15mr6184900wej.16.1328267912386;
-	Fri, 03 Feb 2012 03:18:32 -0800 (PST)
-Received: from debian.x201.phnet (180-34.203-62.cust.bluewin.ch.
-	[62.203.34.180])
-	by mx.google.com with ESMTPS id m8sm16318521wia.11.2012.02.03.03.18.30
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Fri, 03 Feb 2012 03:18:31 -0800 (PST)
-Message-ID: <4F2BC285.9090800@gmail.com>
-Date: Fri, 03 Feb 2012 12:18:29 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	(envelope-from <rlaager@wiktel.com>) id 1RtHCO-0000oc-4Z
+	for grub-devel@gnu.org; Fri, 03 Feb 2012 06:21:00 -0500
+Received: from [172.16.0.253] (thief-pool2-121-14.mncable.net [24.225.121.14])
+	(authenticated bits=0)
+	by spam1.wiktel.com (8.13.5.20060308/8.13.5/Debian-3ubuntu1.1) with
+	ESMTP id q13BKsio028165; Fri, 3 Feb 2012 05:20:55 -0600
+Subject: Re: [Patch] Robustly search for ZFS labels & uberblocks
+From: Richard Laager <rlaager@wiktel.com>
+To: Vladimir =?UTF-8?Q?=27=CF=86-coder/phcoder=27?= Serbinenko
 	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:8.0) Gecko/20120104 Icedove/8.0
-MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] NetBSD disk wedge support
-References: <4F2BBB72.2060507@gmail.com>
-In-Reply-To: <4F2BBB72.2060507@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+In-Reply-To: <4F2BAE50.5060809@gmail.com>
+References: <A304D3F4-D71E-4B50-AF4C-3008327FE7A9@gmail.com>
+	<4E838F85.6060001@gmail.com>
+	<1326973014.6387.224.camel@watermelon.coderich.net>
+	<4F1C1ABD.1010303@gmail.com>
+	<C2AFC8B8-54EC-4D2C-824D-C01B2070DBF6@gmail.com>
+	<1327719035.9477.68.camel@watermelon.coderich.net>
+	<4F23EF3C.9050407@gmail.com>
+	<1327775600.9477.174.camel@watermelon.coderich.net>
+	<4F25CB6C.7090204@gmail.com>
+	<1327999542.3471.20.camel@watermelon.coderich.net>
+	<4F2BAE50.5060809@gmail.com>
+Content-Type: multipart/signed; micalg="pgp-sha1";
+	protocol="application/pgp-signature";
+	boundary="=-c4ybhZLQBYlPmgWsbmWn"
+Date: Fri, 03 Feb 2012 05:20:54 -0600
+Message-ID: <1328268054.17279.25.camel@watermelon.coderich.net>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.32.2 
+X-bounce-key: wiktel.com-1; rlaager@wiktel.com; 1328268055;
+	FnwqwRa7PxdPmH/lVQaIFbyZeHc; 
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 74.125.82.169
+X-Received-From: 69.89.207.151
+Cc: grub-devel@gnu.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -55,28 +57,96 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 03 Feb 2012 11:18:40 -0000
-
-Go ahead.
-
-On 03.02.2012 11:48, Grégoire Sutre wrote:
-> The attached patch makes it possible to install GRUB from NetBSD
-> on a GPT partition.  Those are available as so-called disk wedges
-> on NetBSD (see [1]).  Tested under NetBSD -current.
->
-> Grégoire
->
-> [1] http://netbsd.gw.com/cgi-bin/man-cgi?dk++NetBSD-current
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+X-List-Received-Date: Fri, 03 Feb 2012 11:21:13 -0000
 
 
--- 
-Regards
-Vladimir 'φ-coder/phcoder' Serbinenko
+--=-c4ybhZLQBYlPmgWsbmWn
+Content-Type: multipart/mixed; boundary="=-qDT+SV7jYPxKVBapt5GT"
+
+
+--=-qDT+SV7jYPxKVBapt5GT
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+On Fri, 2012-02-03 at 10:52 +0100, Vladimir '=CF=86-coder/phcoder' Serbinen=
+ko
+wrote:
+> > zfs-on-linux-rlaager6.patch
+> >
+> >
+> > Handle pool names with trailing spaces
+> What about the ones with spaces in the middle? It feels like the logic=
+=20
+> is broken elsewhere and using strncmp is just a workaround which works=
+=20
+> only for one particular case
+
+I've attached a new patch. I've tested it with both cases.
+
+I've also attached a patch that handles `zpool status` outputting full
+device paths.
+
+--=20
+Richard
+
+--=-qDT+SV7jYPxKVBapt5GT
+Content-Disposition: attachment; filename="zfs-devices.patch"
+Content-Transfer-Encoding: base64
+Content-Type: text/x-patch; name="zfs-devices.patch"; charset="UTF-8"
+
+SGFuZGxlIHZkZXZzIHdpdGggZnVsbCBwYXRocw0KDQpJbmRleDogdXRpbC9nZXRyb290LmMNCj09
+PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09
+PT09PT09PT0NCi0tLSB1dGlsL2dldHJvb3QuYwkyMDEyLTAyLTAzIDA0OjIxOjI5LjE5OTI0OTU5
+NCAtMDYwMA0KKysrIHV0aWwvZ2V0cm9vdC5jCTIwMTItMDItMDMgMDU6MDI6NTUuNjkzMjExMDAw
+IC0wNjAwDQpAQCAtMzAyLDcgKzMwMSwxMCBAQA0KIAkJICAgIGRldmljZXMgPSB4cmVhbGxvYyAo
+ZGV2aWNlcywgc2l6ZW9mIChkZXZpY2VzWzBdKQ0KIAkJCQkJKiBkZXZpY2VzX2FsbG9jYXRlZCk7
+DQogCQkgIH0NCi0JCWRldmljZXNbbmRldmljZXMrK10gPSB4YXNwcmludGYgKCIvZGV2LyVzIiwg
+bmFtZSk7DQorCQlpZiAobmFtZVswXSA9PSAnLycpDQorCQkgIGRldmljZXNbbmRldmljZXMrK10g
+PSB4c3RyZHVwIChuYW1lKTsNCisJCWVsc2UNCisJCSAgZGV2aWNlc1tuZGV2aWNlcysrXSA9IHhh
+c3ByaW50ZiAoIi9kZXYvJXMiLCBuYW1lKTsNCiAJICAgICAgfQ0KIAkgICAgYnJlYWs7DQogCSAg
+fQ0K
+
+
+--=-qDT+SV7jYPxKVBapt5GT
+Content-Disposition: attachment; filename="zfs-poolname-spaces.patch"
+Content-Transfer-Encoding: base64
+Content-Type: text/x-patch; name="zfs-poolname-spaces.patch"; charset="UTF-8"
+
+SGFuZGxlIHBvb2wgbmFtZXMgd2l0aCBzcGFjZXMNCg0KSW5kZXg6IHV0aWwvZ2V0cm9vdC5jDQo9
+PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09
+PT09PT09PT09DQotLS0gdXRpbC9nZXRyb290LmMJMjAxMi0wMi0wMyAwNDoyMToyOS4xOTkyNDk1
+OTQgLTA2MDANCisrKyB1dGlsL2dldHJvb3QuYwkyMDEyLTAyLTAzIDA1OjAyOjU1LjY5MzIxMTAw
+MCAtMDYwMA0KQEAgLTI2MCw3ICsyNjAsNyBAQA0KICAgY2hhciBja3N1bVsyNTddLCBub3Rlc1sy
+NTddOw0KICAgdW5zaWduZWQgaW50IGR1bW15Ow0KIA0KLSAgY21kID0geGFzcHJpbnRmICgienBv
+b2wgc3RhdHVzICVzIiwgcG9vbG5hbWUpOw0KKyAgY21kID0geGFzcHJpbnRmICgienBvb2wgc3Rh
+dHVzIFwiJXNcIiIsIHBvb2xuYW1lKTsNCiAgIGZwID0gcG9wZW4gKGNtZCwgInIiKTsNCiAgIGZy
+ZWUgKGNtZCk7DQogDQpAQCAtMjg1LDggKzI4NSw3IEBADQogCSAgICAgIHN0Kys7DQogCSAgICBi
+cmVhazsNCiAJICBjYXNlIDE6DQotCSAgICBpZiAoIXN0cmNtcCAobmFtZSwgcG9vbG5hbWUpKQ0K
+LQkgICAgICBzdCsrOw0KKwkgICAgc3QrKzsNCiAJICAgIGJyZWFrOw0KIAkgIGNhc2UgMjoNCiAJ
+ICAgIGlmIChzdHJjbXAgKG5hbWUsICJtaXJyb3IiKSAmJiAhc3NjYW5mIChuYW1lLCAibWlycm9y
+LSV1IiwgJmR1bW15KQ0KQEAgLTQyMCw2ICs0MjIsOSBAQA0KICAgICAgIGlmIChzc2NhbmYgKHNl
+cCwgIiVzICVzIiwgZW50cnkuZnN0eXBlLCBlbnRyeS5kZXZpY2UpICE9IDIpDQogCWNvbnRpbnVl
+Ow0KIA0KKyAgICAgIHVuZXNjYXBlIChlbnRyeS5mc3R5cGUpOw0KKyAgICAgIHVuZXNjYXBlIChl
+bnRyeS5kZXZpY2UpOw0KKw0KICAgICAgIC8qIFVzaW5nIHRoZSBtb3VudCBJRHMsIGZpbmQgb3V0
+IHdoZXJlIHRoaXMgZml0cyBpbiB0aGUgbGlzdCBvZg0KIAkgdmlzaWJsZSBtb3VudCBlbnRyaWVz
+IHdlJ3ZlIHNlZW4gc28gZmFyLiAgVGhlcmUgYXJlIHRocmVlDQogCSBpbnRlcmVzdGluZyBjYXNl
+cy4gIEZpcnN0bHksIGl0IG1heSBiZSBpbnNlcnRlZCBhdCB0aGUgZW5kOiB0aGlzIGlzDQo=
+
+
+--=-qDT+SV7jYPxKVBapt5GT--
+
+--=-c4ybhZLQBYlPmgWsbmWn
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.11 (GNU/Linux)
+
+iEYEABECAAYFAk8rwwoACgkQbfU6uV4fG87Y/wCcCQXDB2obSJEUKwDiE/LjxyxE
+ar0AnR0E8HnNMDttjDefPkw50p+5p04Z
+=Zxxe
+-----END PGP SIGNATURE-----
+
+--=-c4ybhZLQBYlPmgWsbmWn--
 
 
