@@ -1,48 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1RtG3Q-0007PV-29
-	for mharc-grub-devel@gnu.org; Fri, 03 Feb 2012 05:07:40 -0500
-Received: from eggs.gnu.org ([140.186.70.92]:58106)
+	id 1RtG3k-0007g1-5Z
+	for mharc-grub-devel@gnu.org; Fri, 03 Feb 2012 05:08:00 -0500
+Received: from eggs.gnu.org ([140.186.70.92]:58162)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1RtG3J-0007Op-FC
-	for grub-devel@gnu.org; Fri, 03 Feb 2012 05:07:39 -0500
+	(envelope-from <rlaager@wiktel.com>) id 1RtG3i-0007fs-Gf
+	for grub-devel@gnu.org; Fri, 03 Feb 2012 05:07:59 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1RtG3I-0002JZ-0s
-	for grub-devel@gnu.org; Fri, 03 Feb 2012 05:07:33 -0500
-Received: from mail-ww0-f49.google.com ([74.125.82.49]:53156)
+	(envelope-from <rlaager@wiktel.com>) id 1RtG3c-0002Ly-Nj
+	for grub-devel@gnu.org; Fri, 03 Feb 2012 05:07:58 -0500
+Received: from spam1.wiktel.com ([69.89.207.151]:38749)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1RtG3H-0002JS-Ik
-	for grub-devel@gnu.org; Fri, 03 Feb 2012 05:07:31 -0500
-Received: by wgbdt13 with SMTP id dt13so2827947wgb.30
-	for <grub-devel@gnu.org>; Fri, 03 Feb 2012 02:07:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	bh=JXBiQuRmGSAH1wAfZlnIvF8BszRUsgbRobo5QETRfE4=;
-	b=nIj6noaptw+jYeQX5Wh2ZA7H68PLtphg6YqfsA8ZwK9HboVfu31KoTCMkDTy4ceqOy
-	jsg70a3E9ZSg30tCsua7vygfwy4D0wEiHQoCT6UXK6HHzlsXWdkB7f+99PkW+ZKgHIOC
-	97fAOaOvejC6sawZpU7/ss2XN96KJ2ywsvhfs=
-Received: by 10.180.81.66 with SMTP id y2mr10263227wix.20.1328263650830;
-	Fri, 03 Feb 2012 02:07:30 -0800 (PST)
-Received: from debian.x201.phnet (180-34.203-62.cust.bluewin.ch.
-	[62.203.34.180])
-	by mx.google.com with ESMTPS id l6sm5397610wiv.11.2012.02.03.02.07.28
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Fri, 03 Feb 2012 02:07:29 -0800 (PST)
-Message-ID: <4F2BB1DF.8030301@gmail.com>
-Date: Fri, 03 Feb 2012 11:07:27 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	(envelope-from <rlaager@wiktel.com>) id 1RtG3c-0002Lu-J6
+	for grub-devel@gnu.org; Fri, 03 Feb 2012 05:07:52 -0500
+Received: from [172.16.0.253] (thief-pool2-121-14.mncable.net [24.225.121.14])
+	(authenticated bits=0)
+	by spam1.wiktel.com (8.13.5.20060308/8.13.5/Debian-3ubuntu1.1) with
+	ESMTP id q13A7cSP014808; Fri, 3 Feb 2012 04:07:38 -0600
+Subject: Re: [PATCH] Don't create grubenv on ZFS
+From: Richard Laager <rlaager@wiktel.com>
+To: Vladimir =?UTF-8?Q?=27=CF=86-coder/phcoder=27?= Serbinenko
 	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:8.0) Gecko/20120104 Icedove/8.0
-MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] Fix format-security compile warnings/errors
-References: <1328078721.2878.291.camel@watermelon.coderich.net>
-In-Reply-To: <1328078721.2878.291.camel@watermelon.coderich.net>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+In-Reply-To: <4F2BB14C.8040207@gmail.com>
+References: <1328181390.3572.74.camel@watermelon.coderich.net>
+	<4F2BB14C.8040207@gmail.com>
+Content-Type: multipart/signed; micalg="pgp-sha1";
+	protocol="application/pgp-signature";
+	boundary="=-rfgDV60euXD4w1W1kKWi"
+Date: Fri, 03 Feb 2012 04:07:37 -0600
+Message-ID: <1328263657.17279.16.camel@watermelon.coderich.net>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.32.2 
+X-bounce-key: wiktel.com-1; rlaager@wiktel.com; 1328263659;
+	NYTrMadc+3rd+NawQL57DuQjExA; 
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 74.125.82.49
+X-Received-From: 69.89.207.151
+Cc: grub-devel@gnu.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -55,24 +48,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 03 Feb 2012 10:07:39 -0000
-
-On 01.02.2012 07:45, Richard Laager wrote:
-> The attached trivial patch fixes a couple of format-security
-> warnings/errors (if -Werror=format-security is set, as is becoming more
-> popular on distros).
->
-Committed, thanks
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+X-List-Received-Date: Fri, 03 Feb 2012 10:07:59 -0000
 
 
--- 
-Regards
-Vladimir 'φ-coder/phcoder' Serbinenko
+--=-rfgDV60euXD4w1W1kKWi
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+On Fri, 2012-02-03 at 11:05 +0100, Vladimir '=CF=86-coder/phcoder' Serbinen=
+ko
+wrote:
+> On 02.02.2012 12:16, Richard Laager wrote:
+> > GRUB can't write to ZFS.  Creating a grubenv file leads to a misleading
+> > "sparse file not allowed" error on boot.  The attached patch for
+> > grub-install skips the creation of a grubenv file on ZFS.
+> This isn't specific to ZFS. BtrFS, squash4, all variants of cpio, tar=20
+> and romfs are affected by the same problem. Could you expand your patch=
+=20
+> to handle those?
+
+I suspect that handling them by name is not the best way to do this. How
+can I tell if a filesystem doesn't support writing?
+
+--=20
+Richard
+
+--=-rfgDV60euXD4w1W1kKWi
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.11 (GNU/Linux)
+
+iEYEABECAAYFAk8rseQACgkQbfU6uV4fG84LpQCgqdNN8MLxPCnXsWckGtofucvk
+9GsAoLzWah2OP2YYdGgB1+aBBdo7Z0Z9
+=NDFP
+-----END PGP SIGNATURE-----
+
+--=-rfgDV60euXD4w1W1kKWi--
 
 
