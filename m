@@ -1,49 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Rto9H-0004H4-Hq
-	for mharc-grub-devel@gnu.org; Sat, 04 Feb 2012 17:31:59 -0500
-Received: from eggs.gnu.org ([140.186.70.92]:36317)
+	id 1RtoCO-0005IQ-SE
+	for mharc-grub-devel@gnu.org; Sat, 04 Feb 2012 17:35:12 -0500
+Received: from eggs.gnu.org ([140.186.70.92]:53073)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Rto9D-0004CC-Nn
-	for grub-devel@gnu.org; Sat, 04 Feb 2012 17:31:56 -0500
+	(envelope-from <jordan.uggla@gmail.com>) id 1RtoCJ-0005Ff-LS
+	for grub-devel@gnu.org; Sat, 04 Feb 2012 17:35:11 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Rto9B-00067H-Np
-	for grub-devel@gnu.org; Sat, 04 Feb 2012 17:31:55 -0500
-Received: from mail-wi0-f169.google.com ([209.85.212.169]:37624)
+	(envelope-from <jordan.uggla@gmail.com>) id 1RtoCF-0006SK-JX
+	for grub-devel@gnu.org; Sat, 04 Feb 2012 17:35:07 -0500
+Received: from mail-tul01m020-f169.google.com ([209.85.214.169]:52370)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Rto9B-00067A-9B
-	for grub-devel@gnu.org; Sat, 04 Feb 2012 17:31:53 -0500
-Received: by wibhj13 with SMTP id hj13so4824284wib.0
-	for <grub-devel@gnu.org>; Sat, 04 Feb 2012 14:31:52 -0800 (PST)
+	(envelope-from <jordan.uggla@gmail.com>) id 1RtoCF-0006S5-9B
+	for grub-devel@gnu.org; Sat, 04 Feb 2012 17:35:03 -0500
+Received: by obbta7 with SMTP id ta7so7045975obb.0
+	for <grub-devel@gnu.org>; Sat, 04 Feb 2012 14:35:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:cc:subject
-	:references:in-reply-to:content-type:content-transfer-encoding;
-	bh=eUMaC7/9ghQaYKDzOJhGcBuJ1NK9/apIS9GxqNceL1c=;
-	b=fTAWSJupk/DRlm1jN7134j6iLSW8s3rNsNnYvMoVVVHAF1lBG3Vgp/XJXBVRXvOL/j
-	9DLxyz65guZSztDCaX/edMYqTPHd6wdQt4AZGiG7rgLFGQH67fNtrPJAEMQ0zOMsg6fa
-	mLHMDt2KAfpprz33Pj7pKB6mEA7yYQuxxELsA=
-Received: by 10.180.82.39 with SMTP id f7mr6144402wiy.19.1328394712307;
-	Sat, 04 Feb 2012 14:31:52 -0800 (PST)
-Received: from fedora.x201.phnet (79-5.62-81.cust.bluewin.ch. [81.62.5.79])
-	by mx.google.com with ESMTPS id bj10sm15405011wib.9.2012.02.04.14.31.50
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Sat, 04 Feb 2012 14:31:50 -0800 (PST)
-Message-ID: <4F2DB1D5.8070200@gmail.com>
-Date: Sat, 04 Feb 2012 23:31:49 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:10.0) Gecko/20120131 Thunderbird/10.0
+	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
+	:content-type:content-transfer-encoding;
+	bh=0bY7L4qbyICfpmT4l0cPiA/5BurfXwIQb+nIBIXGMRg=;
+	b=jGAiofuaSuWg+BwK2Tdt2uUdf/qjBDkdKsnrT4AHNM9xyhPvlFVMDEsohmHrV8qs+v
+	p/mjlWGocj1FfTHFvHag+mFf3WM1YuZ35mhMWCmIoV3rzgOA3/XvlEpyuBZhaszABsdg
+	oc/5q6u+qYoHpHLdPdGiXQdTg3PU7nvUDVzUc=
+Received: by 10.182.160.2 with SMTP id xg2mr11402985obb.33.1328394902231; Sat,
+	04 Feb 2012 14:35:02 -0800 (PST)
 MIME-Version: 1.0
+Received: by 10.182.10.193 with HTTP; Sat, 4 Feb 2012 14:34:22 -0800 (PST)
+In-Reply-To: <1328181390.3572.74.camel@watermelon.coderich.net>
+References: <1328181390.3572.74.camel@watermelon.coderich.net>
+From: Jordan Uggla <jordan.uggla@gmail.com>
+Date: Sat, 4 Feb 2012 14:34:22 -0800
+Message-ID: <CAHh2SOQps3sbHNJ_hp-i7s2SBCbo6Vz=mLkhUO8S7Rfc1rjWjQ@mail.gmail.com>
+Subject: Re: [PATCH] Don't create grubenv on ZFS
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: Build break (uninitialized variable)
-References: <4F2C26C3.6050804@gmail.com>
-In-Reply-To: <4F2C26C3.6050804@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 209.85.212.169
-Cc: =?UTF-8?B?R3LDqWdvaXJlIFN1dHJl?= <gregoire.sutre@gmail.com>
+X-Received-From: 209.85.214.169
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -56,56 +49,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 04 Feb 2012 22:31:57 -0000
+X-List-Received-Date: Sat, 04 Feb 2012 22:35:11 -0000
 
-On 03.02.2012 19:26, Grégoire Sutre wrote:
-> The compiler complains about `totsize' being possibly uninitialized
-> in grub-core/disk/diskfilter.c, function grub_diskfilter_make_raid().
-> I get this error with gcc 4.5.3 on NetBSD, and also with gcc 4.6.2 on
-> Debian GNU/Linux.
->
-> I'm not familiar with that code.  The attached patch fixes this by
-> returning NULL when the argument `level' has an unexpected value.
->
-I've looked at other code and seen that return NULL will result in the 
-skipping of those devices altogether, exactly what we want. So I think 
-it's a reasonable behaviour for this function. So go ahead
-> Grégoire
->
-> gcc -DHAVE_CONFIG_H -I. -I..  -Wall -W -I../include -I../include 
-> -DGRUB_MACHINE_PCBIOS=1 -DGRUB_MACHINE=I386_PC 
-> -DGRUB_TARGET_CPU_I386=1 -m32 -DGRUB_FILE=\"disk/diskfilter.c\" -I. 
-> -I. -I.. -I.. -I../include -I../include     -Os -Wall -W -Wshadow 
-> -Wpointer-arith -Wmissing-prototypes -Wundef -Wstrict-prototypes -g 
-> -falign-jumps=1 -falign-loops=1 -falign-functions=1 -mno-mmx -mno-sse 
-> -mno-sse2 -mno-3dnow -fno-dwarf2-cfi-asm 
-> -fno-asynchronous-unwind-tables -m32 -fno-stack-protector 
-> -mno-stack-arg-probe -Werror   -mrtd -mregparm=3   -ffreestanding   
-> -MT disk/diskfilter_module-diskfilter.o -MD -MP -MF 
-> disk/.deps-core/diskfilter_module-diskfilter.Tpo -c -o 
-> disk/diskfilter_module-diskfilter.o `test -f 'disk/diskfilter.c' || 
-> echo './'`disk/diskfilter.c
-> cc1: warnings being treated as errors
-> disk/diskfilter.c: In function 'grub_diskfilter_make_raid':
-> disk/diskfilter.c:813:17: error: 'totsize' may be used uninitialized 
-> in this function
-> gmake[3]: *** [disk/diskfilter_module-diskfilter.o] Error 1
-> gmake[3]: Leaving directory `/tmp/grub/grub-core'
-> gmake[2]: *** [all] Error 2
-> gmake[2]: Leaving directory `/tmp/grub/grub-core'
-> gmake[1]: *** [all-recursive] Error 1
-> gmake[1]: Leaving directory `/tmp/grub'
-> gmake: *** [all] Error 2
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+On Thu, Feb 2, 2012 at 3:16 AM, Richard Laager <rlaager@wiktel.com> wrote:
+> GRUB can't write to ZFS. =A0Creating a grubenv file leads to a misleading
+> "sparse file not allowed" error on boot. =A0The attached patch for
+> grub-install skips the creation of a grubenv file on ZFS.
 
+I think that not writing /boot/grub/grubenv is a poor work around for
+the problem of grubenv not being writable.
 
--- 
-Regards
-Vladimir 'φ-coder/phcoder' Serbinenko
+1: Even if it doesn't now, I would expect an error message when
+save_env is run and no grubenv is present, so there should be an error
+message either way.
 
+2: There are uses for grubenv that do not involve writing to it at
+boot. Fedora's grub2 documentation recommends grub-set-default as the
+best way to change the default menu entry:
+http://fedoraproject.org/wiki/Grub2#Setting_default_entry and if I
+understand correctly this should continue to work on any filesystem
+which grub can read.
+
+3: It can't be determined with certainty that grubenv will be
+writeable at boot. I have run into problems where I installed grub to
+an SD card and then flipped the write protect switch on the card,
+which could not have been anticipated at grub-install time. For this
+reason I think the focus should be on graceful degradation and
+understandable error messages when save_env is called with a read only
+grubenv (and possibly there should be ways to disable calls to grubenv
+in grub-mkconfig, especially in the case of Ubuntu's recordfail
+modifications).
+
+I do however think that some utilities should warn (but not otherwise
+change their behavior) when grubenv does not appear to be writable.
+The prime example of this would be grub-reboot. When grub-reboot is
+called with a filesytem / abstraction which will prevent grub from
+writing to the grubenv at boot, grub-reboot cannot possibly function.
+It already degrades to basically having no effect, so there is no harm
+in making the changes to grubenv on the off chance the user knows
+better, but it should produce a clear warning that grub-reboot cannot
+function without a grubenv writeable by grub at boot.
+
+--=20
+Jordan Uggla (Jordan_U on irc.freenode.net)
 
