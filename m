@@ -1,42 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Rtutq-0002ZN-QI
-	for mharc-grub-devel@gnu.org; Sun, 05 Feb 2012 00:44:30 -0500
-Received: from eggs.gnu.org ([140.186.70.92]:57851)
+	id 1Ru1kQ-00042B-U4
+	for mharc-grub-devel@gnu.org; Sun, 05 Feb 2012 08:03:14 -0500
+Received: from eggs.gnu.org ([140.186.70.92]:53767)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <floppym@gentoo.org>) id 1Rtuto-0002Yt-7l
-	for grub-devel@gnu.org; Sun, 05 Feb 2012 00:44:29 -0500
+	(envelope-from <phcoder@gmail.com>) id 1Ru1kO-00041x-QX
+	for grub-devel@gnu.org; Sun, 05 Feb 2012 08:03:13 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <floppym@gentoo.org>) id 1Rtutn-0006Wf-6H
-	for grub-devel@gnu.org; Sun, 05 Feb 2012 00:44:28 -0500
-Received: from smtp.gentoo.org ([140.211.166.183]:47521)
+	(envelope-from <phcoder@gmail.com>) id 1Ru1kN-0001OR-LP
+	for grub-devel@gnu.org; Sun, 05 Feb 2012 08:03:12 -0500
+Received: from mail-ww0-f49.google.com ([74.125.82.49]:49208)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <floppym@gentoo.org>) id 1Rtutn-0006WS-0a
-	for grub-devel@gnu.org; Sun, 05 Feb 2012 00:44:27 -0500
-Received: from [192.168.0.4] (d14-69-47-19.try.wideopenwest.com [69.14.19.47])
-	(using TLSv1 with cipher ECDHE-RSA-AES256-SHA (256/256 bits))
-	(No client certificate requested) (Authenticated sender: floppym)
-	by smtp.gentoo.org (Postfix) with ESMTPSA id 73BAB1B4003;
-	Sun,  5 Feb 2012 05:44:25 +0000 (UTC)
-Message-ID: <4F2E1735.6010002@gentoo.org>
-Date: Sun, 05 Feb 2012 00:44:21 -0500
-From: Mike Gilbert <floppym@gentoo.org>
+	(envelope-from <phcoder@gmail.com>) id 1Ru1kN-0001OG-Ek
+	for grub-devel@gnu.org; Sun, 05 Feb 2012 08:03:11 -0500
+Received: by wgbdt13 with SMTP id dt13so4140720wgb.30
+	for <grub-devel@gnu.org>; Sun, 05 Feb 2012 05:03:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject
+	:content-type:content-transfer-encoding;
+	bh=RzPbTzjHlNZiKPt5uJBF92aZVK5+K6UbWf07Z4OoRA4=;
+	b=sstYnoGhlWPLzSix+TQGAwnGAwI1o5tMis2prHSonMwsu1pA+4xapIqp6wezKN7DvW
+	gXKzCkY5ndeKDInvScJEf+N1HTdacx0TmHow73vp6YxEzqOdpulNii0q4qDwDw91lC7j
+	S7IQguqLgfCdzQmtTXE7YYKi9zwXyBJF7buJg=
+Received: by 10.180.82.39 with SMTP id f7mr8789846wiy.19.1328446989749;
+	Sun, 05 Feb 2012 05:03:09 -0800 (PST)
+Received: from fedora.x201.phnet (65-63.203-62.cust.bluewin.ch. [62.203.63.65])
+	by mx.google.com with ESMTPS id q2sm18688156wiy.7.2012.02.05.05.03.07
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Sun, 05 Feb 2012 05:03:08 -0800 (PST)
+Message-ID: <4F2E7E09.1090703@gmail.com>
+Date: Sun, 05 Feb 2012 14:03:05 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:9.0) Gecko/20120105 Thunderbird/9.0
+	rv:10.0) Gecko/20120131 Thunderbird/10.0
 MIME-Version: 1.0
-To: Darik Horn <dajhorn@vanadac.com>
-Subject: Re: [MERGE] Add a --disable-zfs configure flag.
-References: <4F2D8D69.8040101@gentoo.org> <4F2D8FD8.40604@gmail.com>
-	<4F2D9912.5040702@gentoo.org> <4F2DB2FB.5090309@gentoo.org>
-	<CAPbcu1MrfnogN54iJzDMkRgj9at_bv-uy2yfn6YPDBb9JpRCMw@mail.gmail.com>
-In-Reply-To: <CAPbcu1MrfnogN54iJzDMkRgj9at_bv-uy2yfn6YPDBb9JpRCMw@mail.gmail.com>
-X-Enigmail-Version: 1.3.4
-Content-Type: multipart/signed; micalg=pgp-sha256;
-	protocol="application/pgp-signature";
-	boundary="------------enig746A437F91691317A5C2EFD5"
+To: The development of GRUB 2 <grub-devel@gnu.org>, tgingold@free.fr
+Subject: Removal of "payload" command on ia64
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 140.211.166.183
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
+X-Received-From: 74.125.82.49
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -49,42 +53,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 05 Feb 2012 05:44:29 -0000
+X-List-Received-Date: Sun, 05 Feb 2012 13:03:13 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig746A437F91691317A5C2EFD5
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
+Hello, all. When I was looking at the ambiguous strings and 
+mistranslations I came accross "payload" ia64 command in Linux loader. 
+Its description was so vague that it could do anything and still match 
+the description. So I've decided to investigate to find out what it's 
+about. But boot parameter structure in Linux files stops at initrd 
+fields. Moreover the only reference on Google to ia64_boot_payload is 
+our code. Could someone supply more details? If not I'll assume that it 
+was just some debug feature during developpement and isn't used by 
+anyone and remove it.
 
-On 02/04/2012 10:40 PM, Darik Horn wrote:
-> On Sat, Feb 4, 2012 at 16:36, Mike Gilbert <floppym@gentoo.org> wrote:
->>
->> 1. grub's configure is failing to detect libnvpair due to some breakag=
-e
->> upstream. See https://github.com/zfsonlinux/zfs/issues/560 .
->>
->=20
-> Please try the attached patch, which should fix this build failure on
-> Gentoo. Remember to run ./autogen.sh after applying the patch.
->=20
-> The same patch is posted to your Github ticket.
->=20
+-- 
+Regards
+Vladimir 'φ-coder/phcoder' Serbinenko
 
-Thanks, that fixes AC_CHECK_LIB(nvpair, nvlist_print).
-
-
---------------enig746A437F91691317A5C2EFD5
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2.0.17 (GNU/Linux)
-
-iF4EAREIAAYFAk8uFzUACgkQC77qH+pIQ6Q9EgD/XdCKUJBw/5UUUfdSEjDSmD/h
-8mrAXOreI57nNIgfPWAA/AzSDOCWmQXqEn9LxAiP7AJV3ksAOvi7dUGVoIxE9/t3
-=w3ZR
------END PGP SIGNATURE-----
-
---------------enig746A437F91691317A5C2EFD5--
 
