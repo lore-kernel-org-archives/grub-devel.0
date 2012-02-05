@@ -1,45 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1RtsyO-0002YR-5H
-	for mharc-grub-devel@gnu.org; Sat, 04 Feb 2012 22:41:04 -0500
-Received: from eggs.gnu.org ([140.186.70.92]:60836)
+	id 1Rtutq-0002ZN-QI
+	for mharc-grub-devel@gnu.org; Sun, 05 Feb 2012 00:44:30 -0500
+Received: from eggs.gnu.org ([140.186.70.92]:57851)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dajhorn@vanadac.com>) id 1RtsyL-0002YL-68
-	for grub-devel@gnu.org; Sat, 04 Feb 2012 22:41:02 -0500
+	(envelope-from <floppym@gentoo.org>) id 1Rtuto-0002Yt-7l
+	for grub-devel@gnu.org; Sun, 05 Feb 2012 00:44:29 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dajhorn@vanadac.com>) id 1RtsyJ-0006pG-DL
-	for grub-devel@gnu.org; Sat, 04 Feb 2012 22:41:01 -0500
-Received: from mail-iy0-f169.google.com ([209.85.210.169]:54363)
+	(envelope-from <floppym@gentoo.org>) id 1Rtutn-0006Wf-6H
+	for grub-devel@gnu.org; Sun, 05 Feb 2012 00:44:28 -0500
+Received: from smtp.gentoo.org ([140.211.166.183]:47521)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dajhorn@vanadac.com>) id 1RtsyJ-0006p4-6O
-	for grub-devel@gnu.org; Sat, 04 Feb 2012 22:40:59 -0500
-Received: by iagz16 with SMTP id z16so8748702iag.0
-	for <grub-devel@gnu.org>; Sat, 04 Feb 2012 19:40:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vanadac.com; s=google;
-	h=mime-version:x-originating-ip:in-reply-to:references:date
-	:message-id:subject:from:to:cc:content-type;
-	bh=XTE34qp/sTXRClGtjeGthAnW9IrnBMmtj+RmsN+tkPo=;
-	b=OZsNSTzQXaZHrPINVcumgXLluYjodKdskOx9pb4uM064G7DJY/qRC1ZQeTmDxV/HfW
-	uX1g34ud7EyKSOkXys8fV4p+qYzQb1a5TP2DU0M+bZxjHT0+gk/zl3/LcSiR/tioiXLI
-	jnRY0OiYq+IKENovQHs2mi3DDXh8NcLYfDNk8=
+	(envelope-from <floppym@gentoo.org>) id 1Rtutn-0006WS-0a
+	for grub-devel@gnu.org; Sun, 05 Feb 2012 00:44:27 -0500
+Received: from [192.168.0.4] (d14-69-47-19.try.wideopenwest.com [69.14.19.47])
+	(using TLSv1 with cipher ECDHE-RSA-AES256-SHA (256/256 bits))
+	(No client certificate requested) (Authenticated sender: floppym)
+	by smtp.gentoo.org (Postfix) with ESMTPSA id 73BAB1B4003;
+	Sun,  5 Feb 2012 05:44:25 +0000 (UTC)
+Message-ID: <4F2E1735.6010002@gentoo.org>
+Date: Sun, 05 Feb 2012 00:44:21 -0500
+From: Mike Gilbert <floppym@gentoo.org>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:9.0) Gecko/20120105 Thunderbird/9.0
 MIME-Version: 1.0
-Received: by 10.50.236.67 with SMTP id us3mr4637909igc.14.1328413257689; Sat,
-	04 Feb 2012 19:40:57 -0800 (PST)
-Received: by 10.50.34.225 with HTTP; Sat, 4 Feb 2012 19:40:57 -0800 (PST)
-X-Originating-IP: [99.74.253.20]
-In-Reply-To: <4F2DB2FB.5090309@gentoo.org>
+To: Darik Horn <dajhorn@vanadac.com>
+Subject: Re: [MERGE] Add a --disable-zfs configure flag.
 References: <4F2D8D69.8040101@gentoo.org> <4F2D8FD8.40604@gmail.com>
 	<4F2D9912.5040702@gentoo.org> <4F2DB2FB.5090309@gentoo.org>
-Date: Sat, 4 Feb 2012 21:40:57 -0600
-Message-ID: <CAPbcu1MrfnogN54iJzDMkRgj9at_bv-uy2yfn6YPDBb9JpRCMw@mail.gmail.com>
-Subject: Re: [MERGE] Add a --disable-zfs configure flag.
-From: Darik Horn <dajhorn@vanadac.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary=14dae9340ba956eb8304b82f50db
-X-Gm-Message-State: ALoCoQnHHLdN84SkxeKbW/CILovE3HsEqmHr6p9hygK4KaNJTcsUxNvBcvi9GOKjimK3L9whmNnp
+	<CAPbcu1MrfnogN54iJzDMkRgj9at_bv-uy2yfn6YPDBb9JpRCMw@mail.gmail.com>
+In-Reply-To: <CAPbcu1MrfnogN54iJzDMkRgj9at_bv-uy2yfn6YPDBb9JpRCMw@mail.gmail.com>
+X-Enigmail-Version: 1.3.4
+Content-Type: multipart/signed; micalg=pgp-sha256;
+	protocol="application/pgp-signature";
+	boundary="------------enig746A437F91691317A5C2EFD5"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 209.85.210.169
-Cc: Mike Gilbert <floppym@gentoo.org>
+X-Received-From: 140.211.166.183
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -52,59 +49,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 05 Feb 2012 03:41:02 -0000
+X-List-Received-Date: Sun, 05 Feb 2012 05:44:29 -0000
 
---14dae9340ba956eb8304b82f50db
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig746A437F91691317A5C2EFD5
 Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
 
-On Sat, Feb 4, 2012 at 16:36, Mike Gilbert <floppym@gentoo.org> wrote:
->
-> 1. grub's configure is failing to detect libnvpair due to some breakage
-> upstream. See https://github.com/zfsonlinux/zfs/issues/560 .
->
+On 02/04/2012 10:40 PM, Darik Horn wrote:
+> On Sat, Feb 4, 2012 at 16:36, Mike Gilbert <floppym@gentoo.org> wrote:
+>>
+>> 1. grub's configure is failing to detect libnvpair due to some breakag=
+e
+>> upstream. See https://github.com/zfsonlinux/zfs/issues/560 .
+>>
+>=20
+> Please try the attached patch, which should fix this build failure on
+> Gentoo. Remember to run ./autogen.sh after applying the patch.
+>=20
+> The same patch is posted to your Github ticket.
+>=20
 
-Please try the attached patch, which should fix this build failure on
-Gentoo. Remember to run ./autogen.sh after applying the patch.
+Thanks, that fixes AC_CHECK_LIB(nvpair, nvlist_print).
 
-The same patch is posted to your Github ticket.
 
--- 
-Darik Horn <dajhorn@vanadac.com>
+--------------enig746A437F91691317A5C2EFD5
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
---14dae9340ba956eb8304b82f50db
-Content-Type: text/x-patch; charset=US-ASCII; 
-	name="0001-Let-libnvpair-be-linked-independently-of-libzfs.patch"
-Content-Disposition: attachment; 
-	filename="0001-Let-libnvpair-be-linked-independently-of-libzfs.patch"
-Content-Transfer-Encoding: base64
-X-Attachment-Id: f_gy9ispzq1
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2.0.17 (GNU/Linux)
 
-RnJvbSAzNDgzYjY3ZGFlODVhYzFmMDM5NjEzODY2YzU2YjUxZjYzNGZhZWI3IE1vbiBTZXAgMTcg
-MDA6MDA6MDAgMjAwMQpGcm9tOiBEYXJpayBIb3JuIDxkYWpob3JuQHZhbmFkYWMuY29tPgpEYXRl
-OiBTYXQsIDQgRmViIDIwMTIgMjA6NTQ6NDMgLTA2MDAKU3ViamVjdDogW1BBVENIXSBMZXQgbGli
-bnZwYWlyIGJlIGxpbmtlZCBpbmRlcGVuZGVudGx5IG9mIGxpYnpmcy4KCkF1dG9jb25mIHdpbGwg
-ZmFpbCB0byBkZXRlY3QgdGhlIFpvTCBsaWJudnBhaXIgb24gc3lzdGVtcyB0aGF0IGRvIG5vdApp
-bXBsaWNpdGx5IGxpbmsgbGlicmFyeSBydW50aW1lIGRlcGVuZGVuY2llcywgd2hpY2ggaXMgYW55
-dGhpbmcgdGhhdApoYXMgdGhlIEdDQyA0LjUgRENPIHVwZGF0ZS4KCkJ1aWxkIGxpYnV1dGlsIGJl
-Zm9yZSBsaWJudnBhaXIsIGFuZCBwdXQgaXQgb24gdGhlIHRoZSBMREFERCBsaW5lIG9mCnRoZSBs
-aWJudnBhaXIgYXV0b21ha2UgdGVtcGxhdGUuCgpDbG9zZXM6ICM1NjAKLS0tCiBsaWIvTWFrZWZp
-bGUuYW0gICAgICAgICAgIHwgICAgMiArLQogbGliL2xpYm52cGFpci9NYWtlZmlsZS5hbSB8ICAg
-IDMgKysrCiAyIGZpbGVzIGNoYW5nZWQsIDQgaW5zZXJ0aW9ucygrKSwgMSBkZWxldGlvbnMoLSkK
-CmRpZmYgLS1naXQgYS9saWIvTWFrZWZpbGUuYW0gYi9saWIvTWFrZWZpbGUuYW0KaW5kZXggNTFh
-OGFiZC4uMDkxMzlkNSAxMDA2NDQKLS0tIGEvbGliL01ha2VmaWxlLmFtCisrKyBiL2xpYi9NYWtl
-ZmlsZS5hbQpAQCAtNCw0ICs0LDQgQEAgU1VCRElSUyA9IGxpYnNwbCBsaWJhdmwgbGliZWZpIGxp
-YnNoYXJlIGxpYnVuaWNvZGUKIAogIyBUaGVzZSBmb3VyIGxpYnJhcmllcywgd2hpY2ggYXJlIGlu
-c3RhbGxlZCBhcyB0aGUgZmluYWwgYnVpbGQgcHJvZHVjdCwKICMgaW5jb3Jwb3JhdGUgdGhlIGZp
-dmUgY29udmVuaWVuY2UgbGlicmFyaWVzIGdpdmVuIGFib3ZlLgotU1VCRElSUyArPSBsaWJudnBh
-aXIgbGlidXV0aWwgbGlienBvb2wgbGliemZzCitTVUJESVJTICs9IGxpYnV1dGlsIGxpYm52cGFp
-ciBsaWJ6cG9vbCBsaWJ6ZnMKZGlmZiAtLWdpdCBhL2xpYi9saWJudnBhaXIvTWFrZWZpbGUuYW0g
-Yi9saWIvbGlibnZwYWlyL01ha2VmaWxlLmFtCmluZGV4IGIwY2Y4YWQuLjQ2N2Y0NjEgMTAwNjQ0
-Ci0tLSBhL2xpYi9saWJudnBhaXIvTWFrZWZpbGUuYW0KKysrIGIvbGliL2xpYm52cGFpci9NYWtl
-ZmlsZS5hbQpAQCAtMTQsNiArMTQsOSBAQCBsaWJudnBhaXJfbGFfU09VUkNFUyA9IFwKIAkkKHRv
-cF9zcmNkaXIpL21vZHVsZS9udnBhaXIvbnZwYWlyX2FsbG9jX2ZpeGVkLmMgXAogCSQodG9wX3Ny
-Y2RpcikvbW9kdWxlL252cGFpci9udnBhaXIuYwogCitsaWJudnBhaXJfbGFfTElCQUREID0gXAor
-ICAgICAgICAkKHRvcF9idWlsZGRpcikvbGliL2xpYnV1dGlsL2xpYnV1dGlsLmxhCisKIGxpYm52
-cGFpcl9sYV9MREZMQUdTID0gLXZlcnNpb24taW5mbyAxOjE6MAogCiBFWFRSQV9ESVNUID0gXAot
-LSAKMS43LjUuNAoK
---14dae9340ba956eb8304b82f50db--
+iF4EAREIAAYFAk8uFzUACgkQC77qH+pIQ6Q9EgD/XdCKUJBw/5UUUfdSEjDSmD/h
+8mrAXOreI57nNIgfPWAA/AzSDOCWmQXqEn9LxAiP7AJV3ksAOvi7dUGVoIxE9/t3
+=w3ZR
+-----END PGP SIGNATURE-----
+
+--------------enig746A437F91691317A5C2EFD5--
 
