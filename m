@@ -1,48 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1RuRkw-0005sY-S7
-	for mharc-grub-devel@gnu.org; Mon, 06 Feb 2012 11:49:30 -0500
-Received: from eggs.gnu.org ([140.186.70.92]:35390)
+	id 1RuVAO-0004Qa-HB
+	for mharc-grub-devel@gnu.org; Mon, 06 Feb 2012 15:28:00 -0500
+Received: from eggs.gnu.org ([140.186.70.92]:59861)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <the.ridikulus.rat@gmail.com>) id 1RuRku-0005sM-1H
-	for grub-devel@gnu.org; Mon, 06 Feb 2012 11:49:29 -0500
+	(envelope-from <rlaager@wiktel.com>) id 1RuVAM-0004QU-6S
+	for grub-devel@gnu.org; Mon, 06 Feb 2012 15:27:59 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <the.ridikulus.rat@gmail.com>) id 1RuRks-0006FJ-2Q
-	for grub-devel@gnu.org; Mon, 06 Feb 2012 11:49:27 -0500
-Received: from mail-tul01m020-f169.google.com ([209.85.214.169]:41548)
+	(envelope-from <rlaager@wiktel.com>) id 1RuVAK-0005cz-C9
+	for grub-devel@gnu.org; Mon, 06 Feb 2012 15:27:58 -0500
+Received: from spam1.wiktel.com ([69.89.207.151]:41740)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <the.ridikulus.rat@gmail.com>) id 1RuRkr-0006FE-UR
-	for grub-devel@gnu.org; Mon, 06 Feb 2012 11:49:26 -0500
-Received: by obbta7 with SMTP id ta7so8916724obb.0
-	for <grub-devel@gnu.org>; Mon, 06 Feb 2012 08:49:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
-	:cc:content-type;
-	bh=OJkY4JzYLLwDPBNnq8osln6p7h+X8bf6Pex/Gch1TEM=;
-	b=I0pbac8Rt/e4/F8JS6LBeW5z7jJpVyUrAj5+CAjKYU5IlCNu3gfG9bcGYdbN3h3vP6
-	WRkM7vhthjT7GhX8qIubkHokMu/GHO8YkxxjWhZLjWavoiJUPCFfaUURhshBmAdtmGY2
-	WhZXxaFXCo7CyW+I6HvXC092JQfCzocTUFP+8=
-Received: by 10.182.38.70 with SMTP id e6mr17417449obk.13.1328546965261; Mon,
-	06 Feb 2012 08:49:25 -0800 (PST)
-MIME-Version: 1.0
-Received: by 10.182.50.234 with HTTP; Mon, 6 Feb 2012 08:49:05 -0800 (PST)
-In-Reply-To: <CAMPnHXztZ3zHTKPeskCefSObSsh+xB2yYzk9pS7a9he8H3ZtEg@mail.gmail.com>
-References: <1328543585-23977-1-git-send-email-mjg@redhat.com>
-	<1328543585-23977-3-git-send-email-mjg@redhat.com>
-	<CAMPnHXxqNo=7awxGdXtGepPMsWqs-zXJ6eZkmRnC4ggDn9KimQ@mail.gmail.com>
-	<CAMPnHXw4cOt60GQq3QkC9UfaQtFwRRqxpjo5aXG6UO8x2AvroQ@mail.gmail.com>
-	<20120206163814.GB32368@srcf.ucam.org>
-	<CAMPnHXztZ3zHTKPeskCefSObSsh+xB2yYzk9pS7a9he8H3ZtEg@mail.gmail.com>
-From: Keshav P R <the.ridikulus.rat@gmail.com>
-Date: Mon, 6 Feb 2012 22:19:05 +0530
-Message-ID: <CAMPnHXxxUibg-7U7fh3X-zw_d7xsbSLv1Luec_HgroLqaPwwiA@mail.gmail.com>
-Subject: Re: [PATCH V2 3/3] Update Linux loader to follow the kernel's
-	preferences
-To: Matthew Garrett <mjg59@srcf.ucam.org>
-Content-Type: text/plain; charset=UTF-8
+	(envelope-from <rlaager@wiktel.com>) id 1RuVAK-0005cr-5i
+	for grub-devel@gnu.org; Mon, 06 Feb 2012 15:27:56 -0500
+Received: from [10.10.10.26] (vpn.wiktel.com [69.89.205.192])
+	(authenticated bits=0)
+	by spam1.wiktel.com (8.13.5.20060308/8.13.5/Debian-3ubuntu1.1) with
+	ESMTP id q16KRoae024173; Mon, 6 Feb 2012 14:27:50 -0600
+Subject: RAIDZ Support
+From: Richard Laager <rlaager@wiktel.com>
+To: Vladimir =?UTF-8?Q?=27=CF=86-coder/phcoder=27?= Serbinenko
+	<phcoder@gmail.com>
+Content-Type: multipart/signed; micalg="pgp-sha1";
+	protocol="application/pgp-signature";
+	boundary="=-GxkWORygAyU82t1VBrns"
+Date: Mon, 06 Feb 2012 14:27:50 -0600
+Message-ID: <1328560070.4213.14.camel@watermelon.coderich.net>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.32.2 
+X-bounce-key: wiktel.com-1; rlaager@wiktel.com; 1328560071;
+	xSoOrOxQbIonaK/2w7O6HjOmHEo; 
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 209.85.214.169
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
+X-Received-From: 69.89.207.151
+Cc: grub-devel@gnu.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -55,52 +45,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 06 Feb 2012 16:49:29 -0000
-
-On Mon, Feb 6, 2012 at 22:10, Keshav P R <the.ridikulus.rat@gmail.com> wrote:
-> On Mon, Feb 6, 2012 at 22:08, Matthew Garrett <mjg59@srcf.ucam.org> wrote:
->> On Mon, Feb 06, 2012 at 10:00:30PM +0530, Keshav P R wrote:
->>> loader/i386/pc/plan9_module-plan9.o `test -f 'loader/i386/pc/plan9.c'
->>> || echo './'`loader/i386/pc/plan9.c
->>> loader/i386/pc/plan9.c: In function 'grub_cmd_plan9':
->>> loader/i386/pc/plan9.c:420:9: error: too few arguments to function
->>> 'grub_relocator_alloc_chunk_addr'
->>> ../include/grub/relocator.h:34:1: note: declared here
->>> loader/i386/pc/plan9.c:451:9: error: too few arguments to function
->>> 'grub_relocator_alloc_chunk_addr'
->>> ../include/grub/relocator.h:34:1: note: declared here
->>> make[3]: *** [loader/i386/pc/plan9_module-plan9.o] Error 1
->>>
->>>
->>> with all the three V2 patches applied in order (didn't try V1). No
->>> error in x86_64-efi compile.
->>
->> Sigh. Sorry, I missed that the plan9 loader had been added. Just add a 0
->> as an additional argument to grub_relocator_alloc_chunk_addr() in
->> plan9.c.
->>
->
-> Any other files that require this change?
->
-
-After applying the patch, "git grep -n
-grub_relocator_alloc_chunk_addr" shows, among them the to-be-changed
-files (I think)
-
-grub-core/loader/i386/coreboot/chainloader.c:71:  err =
-grub_relocator_alloc_chunk_addr (relocator, &ch,
-grub-core/loader/i386/pc/chainloader.c:168:    err =
-grub_relocator_alloc_chunk_addr (rel, &ch, 0x7C00,
-grub-core/loader/i386/pc/chainloader.c:173:    err =
-grub_relocator_alloc_chunk_addr (rel, &ch,
-grub-core/loader/i386/pc/plan9.c:419:    err =
-grub_relocator_alloc_chunk_addr (rel, &ch, GRUB_PLAN9_CONFIG_ADDR,
-grub-core/loader/i386/pc/plan9.c:450:    err =
-grub_relocator_alloc_chunk_addr (rel, &ch, GRUB_PLAN9_TARGET,
-grub-core/loader/i386/pc/pxechainloader.c:133:    err =
-grub_relocator_alloc_chunk_addr (rel, &ch, 0x7c00, imagesize);
+X-List-Received-Date: Mon, 06 Feb 2012 20:27:59 -0000
 
 
->> --
->> Matthew Garrett | mjg59@srcf.ucam.org
+--=-GxkWORygAyU82t1VBrns
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+I tried booting off a 3-disk raidz1 pool. By default, ZFS on Linux uses
+a GPT label even for whole-disk pools. I've also tried overriding that
+and putting the zpool directly on the 3 disks.
+
+Either way, grub-probe / is happy. grub-install /dev/sda doesn't
+complain (though grub-install /dev/sd[bc] fails). But when I try to
+boot, GRUB says "error: no such device: 451dab4c40fdb4c1." (the GUID
+obviously changed when I recreated the pool).
+
+One way, prefix and root use "hd0, gpt1". The other way, they use "hd0".
+
+What should I do to start debugging this?
+
+How can I enable the grub_dprintf() output?
+
+--=20
+Richard
+
+--=-GxkWORygAyU82t1VBrns
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.11 (GNU/Linux)
+
+iEYEABECAAYFAk8wN8EACgkQbfU6uV4fG84RhgCg5rvsMkROKmHc04/rhG+MqrEt
+7scAoMccqtOlEKL7Pyf4Zy9RECuTUI2i
+=pR6s
+-----END PGP SIGNATURE-----
+
+--=-GxkWORygAyU82t1VBrns--
+
 
