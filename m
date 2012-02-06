@@ -1,51 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1RuAMT-0004Za-EV
-	for mharc-grub-devel@gnu.org; Sun, 05 Feb 2012 17:15:05 -0500
-Received: from eggs.gnu.org ([140.186.70.92]:57468)
+	id 1RuQsp-0005RR-HA
+	for mharc-grub-devel@gnu.org; Mon, 06 Feb 2012 10:53:35 -0500
+Received: from eggs.gnu.org ([140.186.70.92]:34999)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <kurtz.alex@googlemail.com>) id 1RuAMN-0004Wt-Ln
-	for grub-devel@gnu.org; Sun, 05 Feb 2012 17:15:03 -0500
+	(envelope-from <mjg@redhat.com>) id 1RuQsl-0005Ps-BO
+	for grub-devel@gnu.org; Mon, 06 Feb 2012 10:53:33 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <kurtz.alex@googlemail.com>) id 1RuAMJ-0000sc-KK
-	for grub-devel@gnu.org; Sun, 05 Feb 2012 17:14:59 -0500
-Received: from mail-bk0-f41.google.com ([209.85.214.41]:40464)
+	(envelope-from <mjg@redhat.com>) id 1RuQsi-0004J4-QA
+	for grub-devel@gnu.org; Mon, 06 Feb 2012 10:53:31 -0500
+Received: from mx1.redhat.com ([209.132.183.28]:49777)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <kurtz.alex@googlemail.com>) id 1RuAMJ-0000sP-2g
-	for grub-devel@gnu.org; Sun, 05 Feb 2012 17:14:55 -0500
-Received: by bkbzs2 with SMTP id zs2so5102422bkb.0
-	for <grub-devel@gnu.org>; Sun, 05 Feb 2012 14:14:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=googlemail.com; s=gamma;
-	h=message-id:subject:from:to:cc:date:in-reply-to:references
-	:content-type:x-mailer:mime-version;
-	bh=cZKXGPL+HRofqjHq/fTVC4BMG9Iba0puUlaccd+cZaI=;
-	b=GUabj2mVh/NqjyTvVSFy36b+tInKPfKQWTvggnPCbuJfTNSLFhXsEGtfZNhaOkdn/3
-	tn2YuUxpQwkcb2InjpRt6NGRI1NChaVeBSePJ5ZogcEhh8vhewjqrTNCy71YYVwRfJ9L
-	ypyBplrQsa4EMrRIYj0iD4XmanCremQclhRvM=
-Received: by 10.204.141.11 with SMTP id k11mr7451361bku.5.1328480093833;
-	Sun, 05 Feb 2012 14:14:53 -0800 (PST)
-Received: from [192.168.2.2] (p57B1F9B4.dip.t-dialin.net. [87.177.249.180])
-	by mx.google.com with ESMTPS id bw9sm38890569bkb.8.2012.02.05.14.14.52
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Sun, 05 Feb 2012 14:14:53 -0800 (PST)
-Message-ID: <1328480103.20697.25.camel@puppet>
-Subject: Re: New configuration variables for setting GRUB's colors in
-	/etc/default/grub (Debian bug #608283)
-From: Alexander Kurtz <kurtz.alex@googlemail.com>
-To: Vladimir =?UTF-8?Q?=27=CF=86-coder/phcoder=27?= Serbinenko
-	<phcoder@gmail.com>
-Date: Sun, 05 Feb 2012 23:15:03 +0100
-In-Reply-To: <4F2D17CA.1020500@gmail.com>
-References: <1306413279.3096.32.camel@alexander> <4F2D17CA.1020500@gmail.com>
-Content-Type: multipart/signed; micalg="pgp-sha1";
-	protocol="application/pgp-signature"; 
-	boundary="=-xu5icn0ZssH64h6knDg7"
-X-Mailer: Evolution 3.2.2-1 
-Mime-Version: 1.0
+	(envelope-from <mjg@redhat.com>) id 1RuQsi-0004Ir-H8
+	for grub-devel@gnu.org; Mon, 06 Feb 2012 10:53:28 -0500
+Received: from int-mx11.intmail.prod.int.phx2.redhat.com
+	(int-mx11.intmail.prod.int.phx2.redhat.com [10.5.11.24])
+	by mx1.redhat.com (8.14.4/8.14.4) with ESMTP id q16FrRJH029728
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
+	for <grub-devel@gnu.org>; Mon, 6 Feb 2012 10:53:27 -0500
+Received: from cavan.codon.org.uk (ovpn-113-122.phx2.redhat.com [10.3.113.122])
+	by int-mx11.intmail.prod.int.phx2.redhat.com (8.14.4/8.14.4) with ESMTP
+	id q16FrPh2016393
+	(version=TLSv1/SSLv3 cipher=AES256-SHA bits=256 verify=NO);
+	Mon, 6 Feb 2012 10:53:26 -0500
+Received: from nat-pool-rdu.redhat.com ([66.187.233.202]
+	helo=2530p.boston.devel.redhat.com)
+	by cavan.codon.org.uk with esmtpsa (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.72) (envelope-from <mjg@redhat.com>)
+	id 1RuQsc-00084l-6e; Mon, 06 Feb 2012 15:53:22 +0000
+From: Matthew Garrett <mjg@redhat.com>
+To: grub-devel@gnu.org
+Subject: [PATCH V2 1/3] Update the Linux boot protocol
+Date: Mon,  6 Feb 2012 10:53:03 -0500
+Message-Id: <1328543585-23977-1-git-send-email-mjg@redhat.com>
+X-SA-Do-Not-Run: Yes
+X-SA-Exim-Connect-IP: 66.187.233.202
+X-SA-Exim-Mail-From: mjg@redhat.com
+X-SA-Exim-Scanned: No (on cavan.codon.org.uk); SAEximRunCond expanded to false
+X-Scanned-By: MIMEDefang 2.68 on 10.5.11.24
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 209.85.214.41
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
+X-Received-From: 209.132.183.28
+Cc: Matthew Garrett <mjg@redhat.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -58,55 +53,85 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 05 Feb 2012 22:15:03 -0000
+X-List-Received-Date: Mon, 06 Feb 2012 15:53:33 -0000
 
+The Linux boot header includes information on the kernel's desired load
+address and alignment. Add support for that.
+---
+ ChangeLog                 |    6 ++++++
+ include/grub/i386/linux.h |   28 +++++++++++++++++++++++-----
+ 2 files changed, 29 insertions(+), 5 deletions(-)
 
---=-xu5icn0ZssH64h6knDg7
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-On Sat, 2012-02-04 at 12:34 +0100, Vladimir '=CF=86-coder/phcoder' Serbinen=
-ko wrote:
-> On 26.05.2011 14:34, Alexander Kurtz wrote:
-> > I have attached a patch which makes grub-mkconfig export these new
-> > variables. What do you think?
-> This patch does only exporting, not any actual usage.
-
-You are correct. I want to use these new variables to improve
-Debian's /etc/grub.d/05_debian_theme[0]. As written earlier, many Debian
-and Ubuntu users want a comfortable way to customize menu colors.
-However, I think the basic configuration options shouldn't be specific
-to Debian or Ubuntu. That's what this patch is for. Will you include it?
-
-Best regards
-
-Alexander Kurtz=20
-
-[0] http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=3D608283#80
-
---=-xu5icn0ZssH64h6knDg7
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part
-Content-Transfer-Encoding: 7bit
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.11 (GNU/Linux)
-
-iQIcBAABAgAGBQJPLv9nAAoJECmUnEL6df6Rkz4P/1X9GbMEU3UxyQjOXxBICED2
-6bO7tjKONsYifQ3FFagIJj8AzE3aZBwEAuT6nUVM7e9rTQr5nWiwt2vGKCyL6jeV
-MYVTRUW8FJwZmyZYEIBZ7o6GV2bLy0WAXS7Z864J9xZk74RUJlnqTgc0zEgUY1ds
-OgN3V7GrTcPnxf4lTu4wSMv50Eb2yMTQNySkuqZY73yCAB8KRx2JNfYKPiWYzsc6
-SPVRlS3uAnbpn+AARGfX1c2c0I+drc6oGPfPjRJVzV9CF6CzmSu6YmDlqQcjWG18
-txLRrj0HRGV5X70SJrYM0nvXIA4hznApYwjMgHuhY3+eRhu/1NOofmKlJotR73et
-4Mvv3Rej5TvhgiIKQL2Ki938RmjylVSgKhCx6SlE3afMQbWANEW11cE7+1jBGYX/
-Jj4RiCVdEGwkbVLjpP+1wvINkJYXb5RsjvsoPzhGYgxuWf8LWlXcg3SgcTwacz7j
-MNWRLpgb4A9njrGLBwOgbO61/qWsbX+mlWuxiy7rJ6EkQFWggjBz+lmVVKJY9WyM
-IUsBOinsaLLz5IyhfpCq8j+7ykWvieGnRID77TrDmepY1+4m4OSLOedF8NZsUg+Q
-iJ2tGFsjp5IKnU/kYNhIFiemmHz6bY0aimm33yV2ELfSNuGqIAxf/ZeXEltGZnzJ
-d3bP5ek0tRlrZvawqOiM
-=C0h0
------END PGP SIGNATURE-----
-
---=-xu5icn0ZssH64h6knDg7--
+diff --git a/ChangeLog b/ChangeLog
+index 313d135..943efe1 100644
+--- a/ChangeLog
++++ b/ChangeLog
+@@ -1,3 +1,9 @@
++2012-02-06  Matthew Garrett  <mjg@redhat.com>
++
++	* include/grub/i386/linux.h (linux_kernel_header): Update to
++	boot protocol 2.10.
++	(linux_kernel_params): Likewise
++
+ 2012-02-05  Vladimir Serbinenko  <phcoder@gmail.com>
+ 
+ 	* grub-core/commands/minicmd.c (GRUB_MOD_INIT): Add missing SIZE
+diff --git a/include/grub/i386/linux.h b/include/grub/i386/linux.h
+index 6aa2391..8e27b93 100644
+--- a/include/grub/i386/linux.h
++++ b/include/grub/i386/linux.h
+@@ -86,7 +86,7 @@ enum
+     GRUB_VIDEO_LINUX_TYPE_SIMPLE = 0x70    /* Linear framebuffer without any additional functions.  */
+   };
+ 
+-/* For the Linux/i386 boot protocol version 2.03.  */
++/* For the Linux/i386 boot protocol version 2.10.  */
+ struct linux_kernel_header
+ {
+   grub_uint8_t code1[0x0020];
+@@ -131,8 +131,16 @@ struct linux_kernel_header
+   grub_uint32_t initrd_addr_max;        /* Highest address for initrd */
+   grub_uint32_t kernel_alignment;
+   grub_uint8_t relocatable;
+-  grub_uint8_t pad[3];
++  grub_uint8_t min_alignment;
++  grub_uint8_t pad[2];
+   grub_uint32_t cmdline_size;
++  grub_uint32_t hardware_subarch;
++  grub_uint64_t hardware_subarch_data;
++  grub_uint32_t payload_offset;
++  grub_uint32_t payload_length;
++  grub_uint64_t setup_data;
++  grub_uint64_t pref_address;
++  grub_uint64_t init_size;
+ } __attribute__ ((packed));
+ 
+ /* Boot parameters for Linux based on 2.6.12. This is used by the setup
+@@ -276,10 +284,20 @@ struct linux_kernel_params
+   grub_uint32_t ramdisk_size;		/* initrd size */
+   grub_uint32_t bootsect_kludge;	/* obsolete */
+   grub_uint16_t heap_end_ptr;		/* Free memory after setup end */
+-  grub_uint16_t pad1;			/* Unused */
++  grub_uint8_t ext_loader_ver;		/* Extended loader version */
++  grub_uint8_t ext_loader_type;		/* Extended loader type */  
+   grub_uint32_t cmd_line_ptr;		/* Points to the kernel command line */
+-
+-  grub_uint8_t pad2[164];		/* 22c */
++  grub_uint32_t initrd_addr_max;	/* Maximum initrd address */
++  grub_uint32_t kernel_alignment;	/* Alignment of the kernel */
++  grub_uint8_t relocatable_kernel;	/* Is the kernel relocatable */
++  grub_uint8_t pad1[3];
++  grub_uint32_t cmdline_size;		/* Size of the kernel command line */
++  grub_uint32_t hardware_subarch;
++  grub_uint64_t hardware_subarch_data;
++  grub_uint32_t payload_offset;
++  grub_uint32_t payload_length;
++  grub_uint64_t setup_data;
++  grub_uint8_t pad2[120];		/* 258 */
+   struct grub_e820_mmap e820_map[GRUB_E820_MAX_ENTRY];	/* 2d0 */
+ 
+ } __attribute__ ((packed));
+-- 
+1.7.7.6
 
 
