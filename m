@@ -1,38 +1,48 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1RuVAO-0004Qa-HB
-	for mharc-grub-devel@gnu.org; Mon, 06 Feb 2012 15:28:00 -0500
-Received: from eggs.gnu.org ([140.186.70.92]:59861)
+	id 1RvAl7-0000j9-9l
+	for mharc-grub-devel@gnu.org; Wed, 08 Feb 2012 11:52:41 -0500
+Received: from eggs.gnu.org ([140.186.70.92]:52433)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <rlaager@wiktel.com>) id 1RuVAM-0004QU-6S
-	for grub-devel@gnu.org; Mon, 06 Feb 2012 15:27:59 -0500
+	(envelope-from <mjg@redhat.com>) id 1RvAl0-0000ig-8b
+	for grub-devel@gnu.org; Wed, 08 Feb 2012 11:52:39 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <rlaager@wiktel.com>) id 1RuVAK-0005cz-C9
-	for grub-devel@gnu.org; Mon, 06 Feb 2012 15:27:58 -0500
-Received: from spam1.wiktel.com ([69.89.207.151]:41740)
+	(envelope-from <mjg@redhat.com>) id 1RvAku-0000dr-Lq
+	for grub-devel@gnu.org; Wed, 08 Feb 2012 11:52:34 -0500
+Received: from mx1.redhat.com ([209.132.183.28]:57175)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <rlaager@wiktel.com>) id 1RuVAK-0005cr-5i
-	for grub-devel@gnu.org; Mon, 06 Feb 2012 15:27:56 -0500
-Received: from [10.10.10.26] (vpn.wiktel.com [69.89.205.192])
-	(authenticated bits=0)
-	by spam1.wiktel.com (8.13.5.20060308/8.13.5/Debian-3ubuntu1.1) with
-	ESMTP id q16KRoae024173; Mon, 6 Feb 2012 14:27:50 -0600
-Subject: RAIDZ Support
-From: Richard Laager <rlaager@wiktel.com>
-To: Vladimir =?UTF-8?Q?=27=CF=86-coder/phcoder=27?= Serbinenko
-	<phcoder@gmail.com>
-Content-Type: multipart/signed; micalg="pgp-sha1";
-	protocol="application/pgp-signature";
-	boundary="=-GxkWORygAyU82t1VBrns"
-Date: Mon, 06 Feb 2012 14:27:50 -0600
-Message-ID: <1328560070.4213.14.camel@watermelon.coderich.net>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.32.2 
-X-bounce-key: wiktel.com-1; rlaager@wiktel.com; 1328560071;
-	xSoOrOxQbIonaK/2w7O6HjOmHEo; 
+	(envelope-from <mjg@redhat.com>) id 1RvAku-0000dQ-EL
+	for grub-devel@gnu.org; Wed, 08 Feb 2012 11:52:28 -0500
+Received: from int-mx02.intmail.prod.int.phx2.redhat.com
+	(int-mx02.intmail.prod.int.phx2.redhat.com [10.5.11.12])
+	by mx1.redhat.com (8.14.4/8.14.4) with ESMTP id q18GqRPc016542
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
+	for <grub-devel@gnu.org>; Wed, 8 Feb 2012 11:52:27 -0500
+Received: from cavan.codon.org.uk (ovpn-113-122.phx2.redhat.com [10.3.113.122])
+	by int-mx02.intmail.prod.int.phx2.redhat.com (8.13.8/8.13.8) with ESMTP
+	id q18GqPN0015795
+	(version=TLSv1/SSLv3 cipher=AES256-SHA bits=256 verify=NO);
+	Wed, 8 Feb 2012 11:52:27 -0500
+Received: from nat-pool-rdu.redhat.com ([66.187.233.202]
+	helo=2530p.boston.devel.redhat.com)
+	by cavan.codon.org.uk with esmtpsa (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.72) (envelope-from <mjg@redhat.com>)
+	id 1RvAkq-00011F-JV; Wed, 08 Feb 2012 16:52:25 +0000
+From: Matthew Garrett <mjg@redhat.com>
+To: grub-devel@gnu.org
+Subject: [PATCH 2/4] Add grub_efi_get_variable
+Date: Wed,  8 Feb 2012 11:51:56 -0500
+Message-Id: <1328719918-4789-3-git-send-email-mjg@redhat.com>
+In-Reply-To: <1328719918-4789-1-git-send-email-mjg@redhat.com>
+References: <1328719918-4789-1-git-send-email-mjg@redhat.com>
+X-SA-Do-Not-Run: Yes
+X-SA-Exim-Connect-IP: 66.187.233.202
+X-SA-Exim-Mail-From: mjg@redhat.com
+X-SA-Exim-Scanned: No (on cavan.codon.org.uk); SAEximRunCond expanded to false
+X-Scanned-By: MIMEDefang 2.67 on 10.5.11.12
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 69.89.207.151
-Cc: grub-devel@gnu.org
+X-Received-From: 209.132.183.28
+Cc: Matthew Garrett <mjg@redhat.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -45,43 +55,106 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 06 Feb 2012 20:27:59 -0000
+X-List-Received-Date: Wed, 08 Feb 2012 16:52:39 -0000
 
+Code may wish to obtain system information from EFI variables. Add support
+for making the platform call.
+---
+ ChangeLog                |    6 ++++++
+ grub-core/kern/efi/efi.c |   32 ++++++++++++++++++++++++++++++++
+ include/grub/efi/api.h   |    4 ++++
+ include/grub/efi/efi.h   |    3 ++-
+ 4 files changed, 44 insertions(+), 1 deletions(-)
 
---=-GxkWORygAyU82t1VBrns
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-I tried booting off a 3-disk raidz1 pool. By default, ZFS on Linux uses
-a GPT label even for whole-disk pools. I've also tried overriding that
-and putting the zpool directly on the 3 disks.
-
-Either way, grub-probe / is happy. grub-install /dev/sda doesn't
-complain (though grub-install /dev/sd[bc] fails). But when I try to
-boot, GRUB says "error: no such device: 451dab4c40fdb4c1." (the GUID
-obviously changed when I recreated the pool).
-
-One way, prefix and root use "hd0, gpt1". The other way, they use "hd0".
-
-What should I do to start debugging this?
-
-How can I enable the grub_dprintf() output?
-
---=20
-Richard
-
---=-GxkWORygAyU82t1VBrns
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.11 (GNU/Linux)
-
-iEYEABECAAYFAk8wN8EACgkQbfU6uV4fG84RhgCg5rvsMkROKmHc04/rhG+MqrEt
-7scAoMccqtOlEKL7Pyf4Zy9RECuTUI2i
-=pR6s
------END PGP SIGNATURE-----
-
---=-GxkWORygAyU82t1VBrns--
+diff --git a/ChangeLog b/ChangeLog
+index ca07786..e662f3d 100644
+--- a/ChangeLog
++++ b/ChangeLog
+@@ -1,5 +1,11 @@
+ 2012-02-08  Matthew Garrett  <mjg@redhat.com>
+ 
++	* grub-core/kern/efi/efi.c (grub_efi_get_variable): Add new function.
++	* include/grub/efi/efi.h: Likewise.
++	* include/grub/efi/api.h: Add guid for EFI-specified variables.
++
++2012-02-08  Matthew Garrett  <mjg@redhat.com>
++
+ 	* include/grub/efi/pci.h: New file to define EFI PCI protocols.
+ 
+ 2012-02-07  Vladimir Serbinenko  <phcoder@gmail.com>
+diff --git a/grub-core/kern/efi/efi.c b/grub-core/kern/efi/efi.c
+index 9a2c5e6..d366f8a 100644
+--- a/grub-core/kern/efi/efi.c
++++ b/grub-core/kern/efi/efi.c
+@@ -182,6 +182,38 @@ grub_efi_set_virtual_address_map (grub_efi_uintn_t memory_map_size,
+   return grub_error (GRUB_ERR_IO, "set_virtual_address_map failed");
+ }
+ 
++void *
++grub_efi_get_variable(grub_uint8_t *var, grub_efi_guid_t *guid)
++{
++  grub_efi_status_t status;
++  grub_efi_uintn_t datasize = 0;
++  grub_efi_runtime_services_t *r;
++  grub_efi_char16_t *var16;
++  int i;
++  void *data;
++
++  var16 = grub_malloc((grub_strlen((char *)var) +1) * 2);
++
++  for (i=0; i<(int)grub_strlen((char *)var); i++)
++    var16[i] = var[i];
++  var16[i] = '\0';
++
++  r = grub_efi_system_table->runtime_services;
++
++  status = efi_call_5 (r->get_variable, var16, guid, NULL, &datasize, NULL);
++
++  data = grub_malloc(datasize);
++
++  status = efi_call_5 (r->get_variable, var16, guid, NULL, &datasize, data);
++
++  grub_free(var16);
++
++  if (status == GRUB_EFI_SUCCESS)
++      return data;
++
++  return NULL;
++}
++
+ grub_uint64_t
+ grub_rtc_get_time_ms (void)
+ {
+diff --git a/include/grub/efi/api.h b/include/grub/efi/api.h
+index b3ec663..c954d03 100644
+--- a/include/grub/efi/api.h
++++ b/include/grub/efi/api.h
+@@ -1025,6 +1025,10 @@ struct grub_efi_runtime_services
+   grub_efi_status_t
+   (*convert_pointer) (grub_efi_uintn_t debug_disposition, void **address);
+ 
++#define GRUB_EFI_GLOBAL_VARIABLE_GUID \
++  { 0x8BE4DF61, 0x93CA, 0x11d2, { 0xAA, 0x0D, 0x00, 0xE0, 0x98, 0x03, 0x2B,0x8C }}
++
++
+   grub_efi_status_t
+   (*get_variable) (grub_efi_char16_t *variable_name,
+ 		   grub_efi_guid_t *vendor_guid,
+diff --git a/include/grub/efi/efi.h b/include/grub/efi/efi.h
+index 7ecda58..3182972 100644
+--- a/include/grub/efi/efi.h
++++ b/include/grub/efi/efi.h
+@@ -61,7 +61,8 @@ grub_err_t EXPORT_FUNC (grub_efi_set_virtual_address_map) (grub_efi_uintn_t memo
+ 							   grub_efi_uintn_t descriptor_size,
+ 							   grub_efi_uint32_t descriptor_version,
+ 							   grub_efi_memory_descriptor_t *virtual_map);
+-
++void* EXPORT_FUNC (grub_efi_get_variable) (grub_uint8_t *variable,
++						grub_efi_guid_t *guid);
+ int
+ EXPORT_FUNC (grub_efi_compare_device_paths) (const grub_efi_device_path_t *dp1,
+ 					     const grub_efi_device_path_t *dp2);
+-- 
+1.7.7.6
 
 
