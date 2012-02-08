@@ -1,48 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1RvAoX-0003ML-2s
-	for mharc-grub-devel@gnu.org; Wed, 08 Feb 2012 11:56:13 -0500
-Received: from eggs.gnu.org ([140.186.70.92]:50934)
+	id 1RvApd-0003wF-FH
+	for mharc-grub-devel@gnu.org; Wed, 08 Feb 2012 11:57:21 -0500
+Received: from eggs.gnu.org ([140.186.70.92]:51319)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mjg@redhat.com>) id 1RvAoJ-0002qV-19
-	for grub-devel@gnu.org; Wed, 08 Feb 2012 11:56:08 -0500
+	(envelope-from <the.ridikulus.rat@gmail.com>) id 1RvApX-0003vV-D4
+	for grub-devel@gnu.org; Wed, 08 Feb 2012 11:57:20 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <mjg@redhat.com>) id 1RvAoC-0001OE-55
-	for grub-devel@gnu.org; Wed, 08 Feb 2012 11:55:59 -0500
-Received: from mx1.redhat.com ([209.132.183.28]:8785)
+	(envelope-from <the.ridikulus.rat@gmail.com>) id 1RvApR-0001bZ-F8
+	for grub-devel@gnu.org; Wed, 08 Feb 2012 11:57:15 -0500
+Received: from mail-tul01m020-f169.google.com ([209.85.214.169]:53319)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mjg@redhat.com>) id 1RvAoB-0001O6-QV
-	for grub-devel@gnu.org; Wed, 08 Feb 2012 11:55:52 -0500
-Received: from int-mx09.intmail.prod.int.phx2.redhat.com
-	(int-mx09.intmail.prod.int.phx2.redhat.com [10.5.11.22])
-	by mx1.redhat.com (8.14.4/8.14.4) with ESMTP id q18GtpCK026238
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
-	for <grub-devel@gnu.org>; Wed, 8 Feb 2012 11:55:51 -0500
-Received: from cavan.codon.org.uk (ovpn-113-122.phx2.redhat.com [10.3.113.122])
-	by int-mx09.intmail.prod.int.phx2.redhat.com (8.14.4/8.14.4) with ESMTP
-	id q18Gtmk7017784
-	(version=TLSv1/SSLv3 cipher=AES256-SHA bits=256 verify=NO);
-	Wed, 8 Feb 2012 11:55:50 -0500
-Received: from nat-pool-rdu.redhat.com ([66.187.233.202]
-	helo=2530p.boston.devel.redhat.com)
-	by cavan.codon.org.uk with esmtpsa (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.72) (envelope-from <mjg@redhat.com>)
-	id 1RvAo5-00012Z-5N; Wed, 08 Feb 2012 16:55:46 +0000
-From: Matthew Garrett <mjg@redhat.com>
-To: grub-devel@gnu.org
-Subject: [PATCH V3 2/3] Add support for avoiding firmware in relocations
-Date: Wed,  8 Feb 2012 11:55:01 -0500
-Message-Id: <1328720102-4914-2-git-send-email-mjg@redhat.com>
-In-Reply-To: <1328720102-4914-1-git-send-email-mjg@redhat.com>
-References: <1328720102-4914-1-git-send-email-mjg@redhat.com>
-X-SA-Do-Not-Run: Yes
-X-SA-Exim-Connect-IP: 66.187.233.202
-X-SA-Exim-Mail-From: mjg@redhat.com
-X-SA-Exim-Scanned: No (on cavan.codon.org.uk); SAEximRunCond expanded to false
-X-Scanned-By: MIMEDefang 2.68 on 10.5.11.22
+	(envelope-from <the.ridikulus.rat@gmail.com>) id 1RvApR-0001bO-AP
+	for grub-devel@gnu.org; Wed, 08 Feb 2012 11:57:09 -0500
+Received: by obbta7 with SMTP id ta7so1323016obb.0
+	for <grub-devel@gnu.org>; Wed, 08 Feb 2012 08:57:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
+	:cc:content-type;
+	bh=JAvh+l89wSfafVndCzTifutKeNjj+el3oJMP0kM+QLQ=;
+	b=nuoqP7MI7YHNwZM4dfMlBsS97YwAhRjOi9whbhd4AD40XHvy6w1WBy/XVvIWuxR3EH
+	qZI9LTSjck6wOp7kRn/RwV5D4PbGlIDqU2eDOd5Pctw6AXeQL74p54b9jw2nVZGw6VR+
+	e0IpLS18XcqjEZRpyDCVy1c5/WtN9WfLlTnro=
+Received: by 10.182.160.2 with SMTP id xg2mr26498125obb.33.1328720228201; Wed,
+	08 Feb 2012 08:57:08 -0800 (PST)
+MIME-Version: 1.0
+Received: by 10.182.50.234 with HTTP; Wed, 8 Feb 2012 08:56:48 -0800 (PST)
+In-Reply-To: <CAMPnHXxxUibg-7U7fh3X-zw_d7xsbSLv1Luec_HgroLqaPwwiA@mail.gmail.com>
+References: <1328543585-23977-1-git-send-email-mjg@redhat.com>
+	<1328543585-23977-3-git-send-email-mjg@redhat.com>
+	<CAMPnHXxqNo=7awxGdXtGepPMsWqs-zXJ6eZkmRnC4ggDn9KimQ@mail.gmail.com>
+	<CAMPnHXw4cOt60GQq3QkC9UfaQtFwRRqxpjo5aXG6UO8x2AvroQ@mail.gmail.com>
+	<20120206163814.GB32368@srcf.ucam.org>
+	<CAMPnHXztZ3zHTKPeskCefSObSsh+xB2yYzk9pS7a9he8H3ZtEg@mail.gmail.com>
+	<CAMPnHXxxUibg-7U7fh3X-zw_d7xsbSLv1Luec_HgroLqaPwwiA@mail.gmail.com>
+From: Keshav P R <the.ridikulus.rat@gmail.com>
+Date: Wed, 8 Feb 2012 22:26:48 +0530
+Message-ID: <CAMPnHXxb--xZJHTo3kkLz4q5zgBYTNzvB8_9R-E2Ne=w1dnHTQ@mail.gmail.com>
+Subject: Re: [PATCH V2 3/3] Update Linux loader to follow the kernel's
+	preferences
+To: Matthew Garrett <mjg59@srcf.ucam.org>
+Content-Type: multipart/mixed; boundary=f46d0447961d3533cd04b876c96b
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 209.132.183.28
-Cc: Matthew Garrett <mjg@redhat.com>
+X-Received-From: 209.85.214.169
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -55,575 +56,122 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 08 Feb 2012 16:56:08 -0000
+X-List-Received-Date: Wed, 08 Feb 2012 16:57:20 -0000
 
-EFI and OF both support firmware regions which may be in use during loading.
-Add support for avoiding these.
----
- ChangeLog                                    |   10 +++++
- grub-core/lib/efi/relocator.c                |   51 ++++++++++++++++++++++++++
- grub-core/lib/ieee1275/relocator.c           |   27 ++++++++++++++
- grub-core/lib/relocator.c                    |   12 ++++++-
- grub-core/loader/i386/bsd.c                  |   19 ++++++----
- grub-core/loader/i386/bsdXX.c                |    8 ++--
- grub-core/loader/i386/coreboot/chainloader.c |    2 +-
- grub-core/loader/i386/linux.c                |    4 +-
- grub-core/loader/i386/multiboot_mbi.c        |    2 +-
- grub-core/loader/i386/pc/chainloader.c       |    4 +-
- grub-core/loader/i386/pc/freedos.c           |    2 +-
- grub-core/loader/i386/pc/linux.c             |    4 +-
- grub-core/loader/i386/pc/ntldr.c             |    4 +-
- grub-core/loader/i386/pc/plan9.c             |    4 +-
- grub-core/loader/i386/pc/pxechainloader.c    |    2 +-
- grub-core/loader/mips/linux.c                |    6 ++--
- grub-core/loader/multiboot_elfxx.c           |    2 +-
- grub-core/loader/multiboot_mbi2.c            |    2 +-
- grub-core/loader/xnu.c                       |    2 +-
- grub-core/loader/xnu_resume.c                |    2 +-
- include/grub/relocator.h                     |    3 +-
- include/grub/relocator_private.h             |    2 +
- 22 files changed, 139 insertions(+), 35 deletions(-)
+--f46d0447961d3533cd04b876c96b
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-diff --git a/ChangeLog b/ChangeLog
-index 2bdb3a0..8bef256 100644
---- a/ChangeLog
-+++ b/ChangeLog
-@@ -1,5 +1,15 @@
- 2012-02-08  Matthew Garrett  <mjg@redhat.com>
- 
-+	* grub-core/lib/efi/relocator.c (grub_relocator_alloc_chunk_addr):
-+	Add argument to fail allocation when target address overlaps
-+	firmware regions. All users updated.
-+	* grub-core/lib/efi/relocator.c (grub_relocator_firmware_overlaps):
-+	New function
-+	* grub-core/lib/ieee1275/relocator.c (grub_relocator_firmware_overlaps):
-+	Likewise
-+
-+2012-02-08  Matthew Garrett  <mjg@redhat.com>
-+
- 	* include/grub/i386/linux.h (linux_kernel_header): Update to
- 	boot protocol 2.10.
- 	(linux_kernel_params): Likewise
-diff --git a/grub-core/lib/efi/relocator.c b/grub-core/lib/efi/relocator.c
-index 0d346be..9d51a27 100644
---- a/grub-core/lib/efi/relocator.c
-+++ b/grub-core/lib/efi/relocator.c
-@@ -39,6 +39,57 @@ grub_relocator_firmware_get_max_events (void)
-   return 2 * (mmapsize / descriptor_size + 10);
- }
- 
-+unsigned
-+grub_relocator_firmware_overlaps (grub_phys_addr_t target, grub_size_t size)
-+{
-+  grub_efi_uintn_t mmapsize = 0, desc_size = 0;
-+  grub_efi_uint32_t descriptor_version = 0;
-+  grub_efi_memory_descriptor_t *descs = NULL;
-+  grub_efi_uintn_t key;
-+  int overlap = 0;
-+  grub_efi_memory_descriptor_t *desc;
-+
-+  grub_efi_get_memory_map (&mmapsize, NULL, &key, &desc_size,
-+			   &descriptor_version);
-+  descs = grub_malloc (mmapsize);
-+  if (!descs)
-+    return 0;
-+
-+  grub_efi_get_memory_map (&mmapsize, descs, &key, &desc_size,
-+			   &descriptor_version);
-+
-+  for (desc = descs;
-+       (char *) desc < ((char *) descs + mmapsize);
-+       desc = NEXT_MEMORY_DESCRIPTOR (desc, desc_size))
-+    {
-+      grub_uint64_t start = desc->physical_start;
-+      grub_uint64_t end = desc->physical_start + (desc->num_pages << 12);
-+
-+      switch (desc->type) {
-+      case GRUB_EFI_CONVENTIONAL_MEMORY:
-+      case GRUB_EFI_LOADER_CODE:
-+      case GRUB_EFI_LOADER_DATA:
-+	continue;
-+      }
-+
-+      if (target >= start && target <= end)
-+	{
-+	  overlap = 1;
-+	  break;
-+	}
-+
-+      if (target + size >= start && target + size <= end)
-+	{
-+	  overlap = 1;
-+	  break;
-+	}
-+    }
-+
-+  grub_free(descs);
-+
-+  return overlap;
-+}
-+
- unsigned 
- grub_relocator_firmware_fill_events (struct grub_relocator_mmap_event *events)
- {
-diff --git a/grub-core/lib/ieee1275/relocator.c b/grub-core/lib/ieee1275/relocator.c
-index 021f0ce..28258d7 100644
---- a/grub-core/lib/ieee1275/relocator.c
-+++ b/grub-core/lib/ieee1275/relocator.c
-@@ -42,6 +42,33 @@ grub_relocator_firmware_get_max_events (void)
-   return 2 * counter;
- }
- 
-+unsigned
-+grub_relocator_firmware_overlaps (grub_phys_addr_t target, grub_size_t size)
-+{
-+  int overlap = 0;
-+  auto int NESTED_FUNC_ATTR check (grub_uint64_t addr, grub_uint64_t len,
-+				  grub_memory_type_t type);
-+  int NESTED_FUNC_ATTR check (grub_uint64_t addr, grub_uint64_t len,
-+			     grub_memory_type_t type)
-+  {
-+    grub_uint64_t end = addr + len;
-+
-+    if (type == GRUB_MEMORY_AVAILABLE)
-+      return 0;
-+
-+    if (target >= addr && target <= end)
-+      overlap = 1;
-+
-+    if (target + size >= addr && target + size <= end)
-+      overlap = 1;
-+
-+    return 0;
-+  }
-+
-+  grub_machine_mmap_iterate (check);
-+  return overlap;
-+}
-+
- unsigned 
- grub_relocator_firmware_fill_events (struct grub_relocator_mmap_event *events)
- {
-diff --git a/grub-core/lib/relocator.c b/grub-core/lib/relocator.c
-index 6630646..7e202a5 100644
---- a/grub-core/lib/relocator.c
-+++ b/grub-core/lib/relocator.c
-@@ -1203,7 +1203,8 @@ adjust_limits (struct grub_relocator *rel,
- grub_err_t
- grub_relocator_alloc_chunk_addr (struct grub_relocator *rel,
- 				 grub_relocator_chunk_t *out,
--				 grub_phys_addr_t target, grub_size_t size)
-+				 grub_phys_addr_t target, grub_size_t size,
-+				 int avoid_firmware)
- {
-   struct grub_relocator_chunk *chunk;
-   grub_phys_addr_t min_addr = 0, max_addr;
-@@ -1213,6 +1214,15 @@ grub_relocator_alloc_chunk_addr (struct grub_relocator *rel,
- 
-   adjust_limits (rel, &min_addr, &max_addr, target, target);
- 
-+  if (avoid_firmware)
-+    {
-+#if GRUB_RELOCATOR_HAVE_FIRMWARE_REQUESTS
-+      if (grub_relocator_firmware_overlaps(target, size))
-+
-+      return grub_error(GRUB_ERR_BAD_ARGUMENT, "target overlaps with firmware");
-+#endif
-+    }
-+
-   for (chunk = rel->chunks; chunk; chunk = chunk->next)
-     if ((chunk->target <= target && target < chunk->target + chunk->size)
- 	|| (target <= chunk->target && chunk->target < target + size))
-diff --git a/grub-core/loader/i386/bsd.c b/grub-core/loader/i386/bsd.c
-index 835f146..f7b89a6 100644
---- a/grub-core/loader/i386/bsd.c
-+++ b/grub-core/loader/i386/bsd.c
-@@ -606,7 +606,7 @@ grub_freebsd_boot (void)
-   {
-     grub_relocator_chunk_t ch;
-     err = grub_relocator_alloc_chunk_addr (relocator, &ch,
--					   kern_end, p_size);
-+					   kern_end, p_size, 0);
-     if (err)
-       return err;
-     p = get_virtual_current_address (ch);
-@@ -788,7 +788,7 @@ grub_openbsd_boot (void)
-     err = grub_relocator_alloc_chunk_addr (relocator, &ch, buf_target,
- 					   tag_buf_len
- 					   + sizeof (struct grub_openbsd_bootargs)
--					   + 9 * sizeof (grub_uint32_t));
-+					   + 9 * sizeof (grub_uint32_t), 0);
-     if (err)
-       return err;
-     buf0 = get_virtual_current_address (ch);
-@@ -1079,7 +1079,8 @@ grub_netbsd_boot (void)
-     err = grub_relocator_alloc_chunk_addr (relocator, &ch,
- 					   arg_target, tag_buf_len
- 					   + sizeof (struct grub_netbsd_bootinfo)
--					   + tag_count * sizeof (grub_uint32_t));
-+					   + tag_count * sizeof (grub_uint32_t),
-+					   0);
-     if (err)
-       return err;
-     curarg = get_virtual_current_address (ch);
-@@ -1219,7 +1220,8 @@ grub_bsd_load_aout (grub_file_t file, const char *filename)
-     grub_relocator_chunk_t ch;
- 
-     err = grub_relocator_alloc_chunk_addr (relocator, &ch,
--					   kern_start, kern_end - kern_start);
-+					   kern_start, kern_end - kern_start,
-+					   0);
-     if (err)
-       return err;
-     kern_chunk_src = get_virtual_current_address (ch);
-@@ -1330,7 +1332,8 @@ grub_bsd_load_elf (grub_elf_t elf)
-       if (err)
- 	return err;
-       err = grub_relocator_alloc_chunk_addr (relocator, &ch,
--					     kern_start, kern_end - kern_start);
-+					     kern_start, kern_end - kern_start,
-+					     0);
-       if (err)
- 	return err;
- 
-@@ -1373,7 +1376,7 @@ grub_bsd_load_elf (grub_elf_t elf)
- 	grub_relocator_chunk_t ch;
- 
- 	err = grub_relocator_alloc_chunk_addr (relocator, &ch, kern_start,
--					       kern_end - kern_start);
-+					       kern_end - kern_start, 0);
- 	if (err)
- 	  return err;
- 	kern_chunk_src = get_virtual_current_address (ch);
-@@ -1837,7 +1840,7 @@ grub_cmd_freebsd_module (grub_command_t cmd __attribute__ ((unused)),
-   {
-     grub_relocator_chunk_t ch;
-     err = grub_relocator_alloc_chunk_addr (relocator, &ch, kern_end, 
--					   file->size);
-+					   file->size, 0);
-     if (err)
-       goto fail;
-     src = get_virtual_current_address (ch);
-@@ -1888,7 +1891,7 @@ grub_netbsd_module_load (char *filename, grub_uint32_t type)
-   {
-     grub_relocator_chunk_t ch;
-     err = grub_relocator_alloc_chunk_addr (relocator, &ch, kern_end, 
--					   file->size);
-+					   file->size, 0);
-     if (err)
-       goto fail;
- 
-diff --git a/grub-core/loader/i386/bsdXX.c b/grub-core/loader/i386/bsdXX.c
-index 7cec7a8..239c633 100644
---- a/grub-core/loader/i386/bsdXX.c
-+++ b/grub-core/loader/i386/bsdXX.c
-@@ -106,7 +106,7 @@ SUFFIX (grub_freebsd_load_elfmodule_obj) (struct grub_relocator *relocator,
-   {
-     grub_relocator_chunk_t ch;
-     err = grub_relocator_alloc_chunk_addr (relocator, &ch,
--					   module, chunk_size);
-+					   module, chunk_size, 0);
-     if (err)
-       return err;
-     chunk_src = get_virtual_current_address (ch);
-@@ -204,7 +204,7 @@ SUFFIX (grub_freebsd_load_elfmodule) (struct grub_relocator *relocator,
-     grub_relocator_chunk_t ch;
- 
-     err = grub_relocator_alloc_chunk_addr (relocator, &ch,
--					   module, chunk_size);
-+					   module, chunk_size, 0);
-     if (err)
-       return err;
- 
-@@ -319,7 +319,7 @@ SUFFIX (grub_freebsd_load_elf_meta) (struct grub_relocator *relocator,
-   {
-     grub_relocator_chunk_t ch;
-     err = grub_relocator_alloc_chunk_addr (relocator, &ch,
--					   symtarget, chunk_size);
-+					   symtarget, chunk_size, 0);
-     if (err)
-       return err;
-     sym_chunk = get_virtual_current_address (ch);
-@@ -434,7 +434,7 @@ SUFFIX (grub_netbsd_load_elf_meta) (struct grub_relocator *relocator,
-   {
-     grub_relocator_chunk_t ch;
-     err = grub_relocator_alloc_chunk_addr (relocator, &ch,
--					   symtarget, chunk_size);
-+					   symtarget, chunk_size, 0);
-     if (err)
-       return err;
-     sym_chunk = get_virtual_current_address (ch);
-diff --git a/grub-core/loader/i386/coreboot/chainloader.c b/grub-core/loader/i386/coreboot/chainloader.c
-index 3f85aa3..2bf0c6a 100644
---- a/grub-core/loader/i386/coreboot/chainloader.c
-+++ b/grub-core/loader/i386/coreboot/chainloader.c
-@@ -69,7 +69,7 @@ grub_chain_elf32_hook (Elf32_Phdr * phdr, grub_addr_t * addr, int *do_load)
- 
-   *do_load = 1;
-   err = grub_relocator_alloc_chunk_addr (relocator, &ch,
--					 phdr->p_paddr, phdr->p_memsz);
-+					 phdr->p_paddr, phdr->p_memsz, 0);
-   if (err)
-     return err;
- 
-diff --git a/grub-core/loader/i386/linux.c b/grub-core/loader/i386/linux.c
-index a5bcb24..67a4533 100644
---- a/grub-core/loader/i386/linux.c
-+++ b/grub-core/loader/i386/linux.c
-@@ -266,7 +266,7 @@ allocate_pages (grub_size_t prot_size)
-     err = grub_relocator_alloc_chunk_addr (relocator, &ch,
- 					   real_mode_target,
- 					   (real_size + mmap_size 
--					    + efi_mmap_size));
-+					    + efi_mmap_size), 0);
-     if (err)
-       goto fail;
-     real_mode_mem = get_virtual_current_address (ch);
-@@ -278,7 +278,7 @@ allocate_pages (grub_size_t prot_size)
-   {
-     grub_relocator_chunk_t ch;
-     err = grub_relocator_alloc_chunk_addr (relocator, &ch,
--					   prot_mode_target, prot_size);
-+					   prot_mode_target, prot_size, 0);
-     if (err)
-       goto fail;
-     prot_mode_mem = get_virtual_current_address (ch);
-diff --git a/grub-core/loader/i386/multiboot_mbi.c b/grub-core/loader/i386/multiboot_mbi.c
-index abd4ae9..a95abc9 100644
---- a/grub-core/loader/i386/multiboot_mbi.c
-+++ b/grub-core/loader/i386/multiboot_mbi.c
-@@ -119,7 +119,7 @@ grub_multiboot_load (grub_file_t file)
- 
-       err = grub_relocator_alloc_chunk_addr (grub_multiboot_relocator, 
- 					     &ch, header->load_addr,
--					     code_size);
-+					     code_size, 0);
-       if (err)
- 	{
- 	  grub_dprintf ("multiboot_loader", "Error loading aout kludge\n");
-diff --git a/grub-core/loader/i386/pc/chainloader.c b/grub-core/loader/i386/pc/chainloader.c
-index 30b1e8b..9da0128 100644
---- a/grub-core/loader/i386/pc/chainloader.c
-+++ b/grub-core/loader/i386/pc/chainloader.c
-@@ -166,13 +166,13 @@ grub_chainloader_cmd (const char *filename, grub_chainloader_flags_t flags)
-     grub_err_t err;
- 
-     err = grub_relocator_alloc_chunk_addr (rel, &ch, 0x7C00,
--					   GRUB_DISK_SECTOR_SIZE);
-+					   GRUB_DISK_SECTOR_SIZE, 0);
-     if (err)
-       goto fail;
-     bs = get_virtual_current_address (ch);
-     err = grub_relocator_alloc_chunk_addr (rel, &ch,
- 					   GRUB_MEMORY_MACHINE_PART_TABLE_ADDR,
--					   64);
-+					   64, 0);
-     if (err)
-       goto fail;
-     ptable = get_virtual_current_address (ch);
-diff --git a/grub-core/loader/i386/pc/freedos.c b/grub-core/loader/i386/pc/freedos.c
-index 1f088e2..24b6dce 100644
---- a/grub-core/loader/i386/pc/freedos.c
-+++ b/grub-core/loader/i386/pc/freedos.c
-@@ -101,7 +101,7 @@ grub_cmd_freedos (grub_command_t cmd __attribute__ ((unused)),
-   {
-     grub_relocator_chunk_t ch;
-     err = grub_relocator_alloc_chunk_addr (rel, &ch, GRUB_FREEDOS_SEGMENT << 4,
--					   kernelsyssize);
-+					   kernelsyssize, 0);
-     if (err)
-       goto fail;
-     kernelsys = get_virtual_current_address (ch);
-diff --git a/grub-core/loader/i386/pc/linux.c b/grub-core/loader/i386/pc/linux.c
-index 7c4a4be..dee4126 100644
---- a/grub-core/loader/i386/pc/linux.c
-+++ b/grub-core/loader/i386/pc/linux.c
-@@ -273,7 +273,7 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
-     err = grub_relocator_alloc_chunk_addr (relocator, &ch,
- 					   grub_linux_real_target,
- 					   GRUB_LINUX_CL_OFFSET
--					   + maximal_cmdline_size);
-+					   + maximal_cmdline_size, 0);
-     if (err)
-       return err;
-     grub_linux_real_chunk = get_virtual_current_address (ch);
-@@ -317,7 +317,7 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
-     grub_relocator_chunk_t ch;
-     err = grub_relocator_alloc_chunk_addr (relocator, &ch,
- 					   grub_linux_prot_target,
--					   grub_linux16_prot_size);
-+					   grub_linux16_prot_size, 0);
-     if (err)
-       return err;
-     grub_linux_prot_chunk = get_virtual_current_address (ch);
-diff --git a/grub-core/loader/i386/pc/ntldr.c b/grub-core/loader/i386/pc/ntldr.c
-index 153b605..f613887 100644
---- a/grub-core/loader/i386/pc/ntldr.c
-+++ b/grub-core/loader/i386/pc/ntldr.c
-@@ -97,7 +97,7 @@ grub_cmd_ntldr (grub_command_t cmd __attribute__ ((unused)),
-   {
-     grub_relocator_chunk_t ch;
-     err = grub_relocator_alloc_chunk_addr (rel, &ch, 0x7C00,
--					   GRUB_DISK_SECTOR_SIZE);
-+					   GRUB_DISK_SECTOR_SIZE, 0);
-     if (err)
-       goto fail;
-     bs = get_virtual_current_address (ch);
-@@ -124,7 +124,7 @@ grub_cmd_ntldr (grub_command_t cmd __attribute__ ((unused)),
-   {
-     grub_relocator_chunk_t ch;
-     err = grub_relocator_alloc_chunk_addr (rel, &ch, GRUB_NTLDR_SEGMENT << 4,
--					   ntldrsize);
-+					   ntldrsize, 0);
-     if (err)
-       goto fail;
-     ntldr = get_virtual_current_address (ch);
-diff --git a/grub-core/loader/i386/pc/plan9.c b/grub-core/loader/i386/pc/plan9.c
-index 169f83a..7de8c54 100644
---- a/grub-core/loader/i386/pc/plan9.c
-+++ b/grub-core/loader/i386/pc/plan9.c
-@@ -417,7 +417,7 @@ grub_cmd_plan9 (grub_extcmd_context_t ctxt, int argc, char *argv[])
-     grub_relocator_chunk_t ch;
-     grub_err_t err;
-     err = grub_relocator_alloc_chunk_addr (rel, &ch, GRUB_PLAN9_CONFIG_ADDR,
--					   configsize);
-+					   configsize, 0);
-     if (err)
-       goto fail;
-     config = get_virtual_current_address (ch);
-@@ -448,7 +448,7 @@ grub_cmd_plan9 (grub_extcmd_context_t ctxt, int argc, char *argv[])
-     grub_err_t err;
- 
-     err = grub_relocator_alloc_chunk_addr (rel, &ch, GRUB_PLAN9_TARGET,
--					   memsize);
-+					   memsize, 0);
-     if (err)
-       goto fail;
-     mem = get_virtual_current_address (ch);
-diff --git a/grub-core/loader/i386/pc/pxechainloader.c b/grub-core/loader/i386/pc/pxechainloader.c
-index 30a4c24..e0d8e7c 100644
---- a/grub-core/loader/i386/pc/pxechainloader.c
-+++ b/grub-core/loader/i386/pc/pxechainloader.c
-@@ -130,7 +130,7 @@ grub_cmd_pxechain (grub_command_t cmd __attribute__ ((unused)),
-   imagesize = grub_file_size (file);
-   {
-     grub_relocator_chunk_t ch;
--    err = grub_relocator_alloc_chunk_addr (rel, &ch, 0x7c00, imagesize);
-+    err = grub_relocator_alloc_chunk_addr (rel, &ch, 0x7c00, imagesize, 0);
-     if (err)
-       goto fail;
-     image = get_virtual_current_address (ch);
-diff --git a/grub-core/loader/mips/linux.c b/grub-core/loader/mips/linux.c
-index 7fda817..8fba174 100644
---- a/grub-core/loader/mips/linux.c
-+++ b/grub-core/loader/mips/linux.c
-@@ -87,7 +87,7 @@ grub_linux_boot (void)
- 
-     err = grub_relocator_alloc_chunk_addr (relocator, &ch,
- 					   ((16 << 20) - 264),
--					   grub_strlen (params) + 1 + 8);
-+					   grub_strlen (params) + 1 + 8, 0);
-     if (err)
-       return err;
-     memsize = get_virtual_current_address (ch);
-@@ -159,7 +159,7 @@ grub_linux_load32 (grub_elf_t elf, void **extra_mem, grub_size_t extra_size)
-     grub_relocator_chunk_t ch;
-     err = grub_relocator_alloc_chunk_addr (relocator, &ch,
- 					   target_addr & 0x1fffffff,
--					   linux_size);
-+					   linux_size, 0);
-     if (err)
-       return err;
-     playground = get_virtual_current_address (ch);
-@@ -214,7 +214,7 @@ grub_linux_load64 (grub_elf_t elf, void **extra_mem, grub_size_t extra_size)
-     grub_relocator_chunk_t ch;
-     err = grub_relocator_alloc_chunk_addr (relocator, &ch,
- 					   target_addr & 0x1fffffff,
--					   linux_size);
-+					   linux_size, 0);
-     if (err)
-       return err;
-     playground = get_virtual_current_address (ch);
-diff --git a/grub-core/loader/multiboot_elfxx.c b/grub-core/loader/multiboot_elfxx.c
-index c6c88f1..9bbc10b 100644
---- a/grub-core/loader/multiboot_elfxx.c
-+++ b/grub-core/loader/multiboot_elfxx.c
-@@ -102,7 +102,7 @@ CONCAT(grub_multiboot_load_elf, XX) (grub_file_t file, void *buffer)
- 	    grub_relocator_chunk_t ch;
- 	    err = grub_relocator_alloc_chunk_addr (grub_multiboot_relocator, 
- 						   &ch, phdr(i)->p_paddr,
--						   phdr(i)->p_memsz);
-+						   phdr(i)->p_memsz, 0);
- 	    if (err)
- 	      {
- 		grub_dprintf ("multiboot_loader", "Error loading phdr %d\n", i);
-diff --git a/grub-core/loader/multiboot_mbi2.c b/grub-core/loader/multiboot_mbi2.c
-index 9a81afe..15760d0 100644
---- a/grub-core/loader/multiboot_mbi2.c
-+++ b/grub-core/loader/multiboot_mbi2.c
-@@ -227,7 +227,7 @@ grub_multiboot_load (grub_file_t file)
- 
-       err = grub_relocator_alloc_chunk_addr (grub_multiboot_relocator, 
- 					     &ch, addr_tag->load_addr,
--					     code_size);
-+					     code_size, 0);
-       if (err)
- 	{
- 	  grub_dprintf ("multiboot_loader", "Error loading aout kludge\n");
-diff --git a/grub-core/loader/xnu.c b/grub-core/loader/xnu.c
-index ec7c342..5d70145 100644
---- a/grub-core/loader/xnu.c
-+++ b/grub-core/loader/xnu.c
-@@ -60,7 +60,7 @@ grub_xnu_heap_malloc (int size, void **src, grub_addr_t *target)
-   
-   err = grub_relocator_alloc_chunk_addr (grub_xnu_relocator, &ch,
- 					 grub_xnu_heap_target_start
--					 + grub_xnu_heap_size, size);
-+					 + grub_xnu_heap_size, size, 0);
-   if (err)
-     return err;
- 
-diff --git a/grub-core/loader/xnu_resume.c b/grub-core/loader/xnu_resume.c
-index d7f9ada..e4fdb95 100644
---- a/grub-core/loader/xnu_resume.c
-+++ b/grub-core/loader/xnu_resume.c
-@@ -110,7 +110,7 @@ grub_xnu_resume (char *imagename)
-   {
-     grub_relocator_chunk_t ch;
-     err = grub_relocator_alloc_chunk_addr (grub_xnu_relocator, &ch, codedest,
--					   codesize + GRUB_XNU_PAGESIZE);
-+					   codesize + GRUB_XNU_PAGESIZE, 0);
-     if (err)
-       {
- 	grub_file_close (file);
-diff --git a/include/grub/relocator.h b/include/grub/relocator.h
-index 653a00e..b250512 100644
---- a/include/grub/relocator.h
-+++ b/include/grub/relocator.h
-@@ -33,7 +33,8 @@ struct grub_relocator *grub_relocator_new (void);
- grub_err_t
- grub_relocator_alloc_chunk_addr (struct grub_relocator *rel,
- 				 grub_relocator_chunk_t *out,
--				 grub_phys_addr_t target, grub_size_t size);
-+				 grub_phys_addr_t target, grub_size_t size,
-+				 int avoid_firmware);
- 
- void *
- get_virtual_current_address (grub_relocator_chunk_t in);
-diff --git a/include/grub/relocator_private.h b/include/grub/relocator_private.h
-index 1c563cb..1948af4 100644
---- a/include/grub/relocator_private.h
-+++ b/include/grub/relocator_private.h
-@@ -104,6 +104,8 @@ struct grub_relocator_mmap_event
- #if GRUB_RELOCATOR_HAVE_FIRMWARE_REQUESTS
- int grub_relocator_firmware_alloc_region (grub_phys_addr_t start,
- 					  grub_size_t size);
-+unsigned grub_relocator_firmware_overlaps (grub_phys_addr_t start,
-+					   grub_size_t size);
- unsigned grub_relocator_firmware_fill_events (struct grub_relocator_mmap_event *events);
- unsigned grub_relocator_firmware_get_max_events (void);
- void grub_relocator_firmware_free_region (grub_phys_addr_t start,
--- 
-1.7.7.6
+On Mon, Feb 6, 2012 at 22:19, Keshav P R <the.ridikulus.rat@gmail.com> wrot=
+e:
+> On Mon, Feb 6, 2012 at 22:10, Keshav P R <the.ridikulus.rat@gmail.com> wr=
+ote:
+>> On Mon, Feb 6, 2012 at 22:08, Matthew Garrett <mjg59@srcf.ucam.org> wrot=
+e:
+>>> On Mon, Feb 06, 2012 at 10:00:30PM +0530, Keshav P R wrote:
+>>>> loader/i386/pc/plan9_module-plan9.o `test -f 'loader/i386/pc/plan9.c'
+>>>> || echo './'`loader/i386/pc/plan9.c
+>>>> loader/i386/pc/plan9.c: In function 'grub_cmd_plan9':
+>>>> loader/i386/pc/plan9.c:420:9: error: too few arguments to function
+>>>> 'grub_relocator_alloc_chunk_addr'
+>>>> ../include/grub/relocator.h:34:1: note: declared here
+>>>> loader/i386/pc/plan9.c:451:9: error: too few arguments to function
+>>>> 'grub_relocator_alloc_chunk_addr'
+>>>> ../include/grub/relocator.h:34:1: note: declared here
+>>>> make[3]: *** [loader/i386/pc/plan9_module-plan9.o] Error 1
+>>>>
+>>>>
+>>>> with all the three V2 patches applied in order (didn't try V1). No
+>>>> error in x86_64-efi compile.
+>>>
+>>> Sigh. Sorry, I missed that the plan9 loader had been added. Just add a =
+0
+>>> as an additional argument to grub_relocator_alloc_chunk_addr() in
+>>> plan9.c.
+>>>
+>>
+>> Any other files that require this change?
+>>
+>
+> After applying the patch, "git grep -n
+> grub_relocator_alloc_chunk_addr" shows, among them the to-be-changed
+> files (I think)
+>
+> grub-core/loader/i386/coreboot/chainloader.c:71: =C2=A0err =3D
+> grub_relocator_alloc_chunk_addr (relocator, &ch,
+> grub-core/loader/i386/pc/chainloader.c:168: =C2=A0 =C2=A0err =3D
+> grub_relocator_alloc_chunk_addr (rel, &ch, 0x7C00,
+> grub-core/loader/i386/pc/chainloader.c:173: =C2=A0 =C2=A0err =3D
+> grub_relocator_alloc_chunk_addr (rel, &ch,
+> grub-core/loader/i386/pc/plan9.c:419: =C2=A0 =C2=A0err =3D
+> grub_relocator_alloc_chunk_addr (rel, &ch, GRUB_PLAN9_CONFIG_ADDR,
+> grub-core/loader/i386/pc/plan9.c:450: =C2=A0 =C2=A0err =3D
+> grub_relocator_alloc_chunk_addr (rel, &ch, GRUB_PLAN9_TARGET,
+> grub-core/loader/i386/pc/pxechainloader.c:133: =C2=A0 =C2=A0err =3D
+> grub_relocator_alloc_chunk_addr (rel, &ch, 0x7c00, imagesize);
+>
+>
+>>> --
+>>> Matthew Garrett | mjg59@srcf.ucam.org
 
+Patch attached that fixes the remaining files (atleast i386-pc build succee=
+ds)
+
+- Keshav
+
+--f46d0447961d3533cd04b876c96b
+Content-Type: text/x-patch; charset=US-ASCII; name="mjg_missing_arg_fixes.patch"
+Content-Disposition: attachment; filename="mjg_missing_arg_fixes.patch"
+Content-Transfer-Encoding: base64
+X-Attachment-Id: f_gyelq6dw0
+
+ZGlmZiAtLWdpdCBhL2dydWItY29yZS9sb2FkZXIvaTM4Ni9jb3JlYm9vdC9jaGFpbmxvYWRlci5j
+IGIvZ3J1Yi1jb3JlL2xvYWRlci9pMzg2L2NvcmVib290L2NoYWlubG9hZGVyLmMKaW5kZXggM2Y4
+NWFhMy4uMmJmMGM2YSAxMDA2NDQKLS0tIGEvZ3J1Yi1jb3JlL2xvYWRlci9pMzg2L2NvcmVib290
+L2NoYWlubG9hZGVyLmMKKysrIGIvZ3J1Yi1jb3JlL2xvYWRlci9pMzg2L2NvcmVib290L2NoYWlu
+bG9hZGVyLmMKQEAgLTY5LDcgKzY5LDcgQEAgZ3J1Yl9jaGFpbl9lbGYzMl9ob29rIChFbGYzMl9Q
+aGRyICogcGhkciwgZ3J1Yl9hZGRyX3QgKiBhZGRyLCBpbnQgKmRvX2xvYWQpCiAKICAgKmRvX2xv
+YWQgPSAxOwogICBlcnIgPSBncnViX3JlbG9jYXRvcl9hbGxvY19jaHVua19hZGRyIChyZWxvY2F0
+b3IsICZjaCwKLQkJCQkJIHBoZHItPnBfcGFkZHIsIHBoZHItPnBfbWVtc3opOworCQkJCQkgcGhk
+ci0+cF9wYWRkciwgcGhkci0+cF9tZW1zeiwgMCk7CiAgIGlmIChlcnIpCiAgICAgcmV0dXJuIGVy
+cjsKIApkaWZmIC0tZ2l0IGEvZ3J1Yi1jb3JlL2xvYWRlci9pMzg2L3BjL2NoYWlubG9hZGVyLmMg
+Yi9ncnViLWNvcmUvbG9hZGVyL2kzODYvcGMvY2hhaW5sb2FkZXIuYwppbmRleCAzMGIxZThiLi45
+ZGEwMTI4IDEwMDY0NAotLS0gYS9ncnViLWNvcmUvbG9hZGVyL2kzODYvcGMvY2hhaW5sb2FkZXIu
+YworKysgYi9ncnViLWNvcmUvbG9hZGVyL2kzODYvcGMvY2hhaW5sb2FkZXIuYwpAQCAtMTY2LDEz
+ICsxNjYsMTMgQEAgZ3J1Yl9jaGFpbmxvYWRlcl9jbWQgKGNvbnN0IGNoYXIgKmZpbGVuYW1lLCBn
+cnViX2NoYWlubG9hZGVyX2ZsYWdzX3QgZmxhZ3MpCiAgICAgZ3J1Yl9lcnJfdCBlcnI7CiAKICAg
+ICBlcnIgPSBncnViX3JlbG9jYXRvcl9hbGxvY19jaHVua19hZGRyIChyZWwsICZjaCwgMHg3QzAw
+LAotCQkJCQkgICBHUlVCX0RJU0tfU0VDVE9SX1NJWkUpOworCQkJCQkgICBHUlVCX0RJU0tfU0VD
+VE9SX1NJWkUsIDApOwogICAgIGlmIChlcnIpCiAgICAgICBnb3RvIGZhaWw7CiAgICAgYnMgPSBn
+ZXRfdmlydHVhbF9jdXJyZW50X2FkZHJlc3MgKGNoKTsKICAgICBlcnIgPSBncnViX3JlbG9jYXRv
+cl9hbGxvY19jaHVua19hZGRyIChyZWwsICZjaCwKIAkJCQkJICAgR1JVQl9NRU1PUllfTUFDSElO
+RV9QQVJUX1RBQkxFX0FERFIsCi0JCQkJCSAgIDY0KTsKKwkJCQkJICAgNjQsIDApOwogICAgIGlm
+IChlcnIpCiAgICAgICBnb3RvIGZhaWw7CiAgICAgcHRhYmxlID0gZ2V0X3ZpcnR1YWxfY3VycmVu
+dF9hZGRyZXNzIChjaCk7CmRpZmYgLS1naXQgYS9ncnViLWNvcmUvbG9hZGVyL2kzODYvcGMvcGxh
+bjkuYyBiL2dydWItY29yZS9sb2FkZXIvaTM4Ni9wYy9wbGFuOS5jCmluZGV4IDE2OWY4M2EuLjdk
+ZThjNTQgMTAwNjQ0Ci0tLSBhL2dydWItY29yZS9sb2FkZXIvaTM4Ni9wYy9wbGFuOS5jCisrKyBi
+L2dydWItY29yZS9sb2FkZXIvaTM4Ni9wYy9wbGFuOS5jCkBAIC00MTcsNyArNDE3LDcgQEAgZ3J1
+Yl9jbWRfcGxhbjkgKGdydWJfZXh0Y21kX2NvbnRleHRfdCBjdHh0LCBpbnQgYXJnYywgY2hhciAq
+YXJndltdKQogICAgIGdydWJfcmVsb2NhdG9yX2NodW5rX3QgY2g7CiAgICAgZ3J1Yl9lcnJfdCBl
+cnI7CiAgICAgZXJyID0gZ3J1Yl9yZWxvY2F0b3JfYWxsb2NfY2h1bmtfYWRkciAocmVsLCAmY2gs
+IEdSVUJfUExBTjlfQ09ORklHX0FERFIsCi0JCQkJCSAgIGNvbmZpZ3NpemUpOworCQkJCQkgICBj
+b25maWdzaXplLCAwKTsKICAgICBpZiAoZXJyKQogICAgICAgZ290byBmYWlsOwogICAgIGNvbmZp
+ZyA9IGdldF92aXJ0dWFsX2N1cnJlbnRfYWRkcmVzcyAoY2gpOwpAQCAtNDQ4LDcgKzQ0OCw3IEBA
+IGdydWJfY21kX3BsYW45IChncnViX2V4dGNtZF9jb250ZXh0X3QgY3R4dCwgaW50IGFyZ2MsIGNo
+YXIgKmFyZ3ZbXSkKICAgICBncnViX2Vycl90IGVycjsKIAogICAgIGVyciA9IGdydWJfcmVsb2Nh
+dG9yX2FsbG9jX2NodW5rX2FkZHIgKHJlbCwgJmNoLCBHUlVCX1BMQU45X1RBUkdFVCwKLQkJCQkJ
+ICAgbWVtc2l6ZSk7CisJCQkJCSAgIG1lbXNpemUsIDApOwogICAgIGlmIChlcnIpCiAgICAgICBn
+b3RvIGZhaWw7CiAgICAgbWVtID0gZ2V0X3ZpcnR1YWxfY3VycmVudF9hZGRyZXNzIChjaCk7CmRp
+ZmYgLS1naXQgYS9ncnViLWNvcmUvbG9hZGVyL2kzODYvcGMvcHhlY2hhaW5sb2FkZXIuYyBiL2dy
+dWItY29yZS9sb2FkZXIvaTM4Ni9wYy9weGVjaGFpbmxvYWRlci5jCmluZGV4IDMwYTRjMjQuLmUw
+ZDhlN2MgMTAwNjQ0Ci0tLSBhL2dydWItY29yZS9sb2FkZXIvaTM4Ni9wYy9weGVjaGFpbmxvYWRl
+ci5jCisrKyBiL2dydWItY29yZS9sb2FkZXIvaTM4Ni9wYy9weGVjaGFpbmxvYWRlci5jCkBAIC0x
+MzAsNyArMTMwLDcgQEAgZ3J1Yl9jbWRfcHhlY2hhaW4gKGdydWJfY29tbWFuZF90IGNtZCBfX2F0
+dHJpYnV0ZV9fICgodW51c2VkKSksCiAgIGltYWdlc2l6ZSA9IGdydWJfZmlsZV9zaXplIChmaWxl
+KTsKICAgewogICAgIGdydWJfcmVsb2NhdG9yX2NodW5rX3QgY2g7Ci0gICAgZXJyID0gZ3J1Yl9y
+ZWxvY2F0b3JfYWxsb2NfY2h1bmtfYWRkciAocmVsLCAmY2gsIDB4N2MwMCwgaW1hZ2VzaXplKTsK
+KyAgICBlcnIgPSBncnViX3JlbG9jYXRvcl9hbGxvY19jaHVua19hZGRyIChyZWwsICZjaCwgMHg3
+YzAwLCBpbWFnZXNpemUsIDApOwogICAgIGlmIChlcnIpCiAgICAgICBnb3RvIGZhaWw7CiAgICAg
+aW1hZ2UgPSBnZXRfdmlydHVhbF9jdXJyZW50X2FkZHJlc3MgKGNoKTsK
+--f46d0447961d3533cd04b876c96b--
 
