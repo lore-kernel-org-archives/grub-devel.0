@@ -1,49 +1,45 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1RvFxQ-0004jD-Ts
-	for mharc-grub-devel@gnu.org; Wed, 08 Feb 2012 17:25:44 -0500
-Received: from eggs.gnu.org ([140.186.70.92]:38415)
+	id 1RvQxT-0005Ve-2n
+	for mharc-grub-devel@gnu.org; Thu, 09 Feb 2012 05:10:31 -0500
+Received: from eggs.gnu.org ([140.186.70.92]:42183)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1RvFxN-0004hZ-UU
-	for grub-devel@gnu.org; Wed, 08 Feb 2012 17:25:43 -0500
+	(envelope-from <schumann@informatik.hu-berlin.de>)
+	id 1RvQxK-0005CW-8w
+	for grub-devel@gnu.org; Thu, 09 Feb 2012 05:10:27 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1RvFxM-0007ck-LL
-	for grub-devel@gnu.org; Wed, 08 Feb 2012 17:25:41 -0500
-Received: from mail-wi0-f169.google.com ([209.85.212.169]:56837)
+	(envelope-from <schumann@informatik.hu-berlin.de>)
+	id 1RvQwz-0000z0-F1
+	for grub-devel@gnu.org; Thu, 09 Feb 2012 05:10:10 -0500
+Received: from mailslv1.informatik.hu-berlin.de ([141.20.20.51]:42566)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1RvFxM-0007cf-9s
-	for grub-devel@gnu.org; Wed, 08 Feb 2012 17:25:40 -0500
-Received: by wibhj13 with SMTP id hj13so979159wib.0
-	for <grub-devel@gnu.org>; Wed, 08 Feb 2012 14:25:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:cc:subject
-	:references:in-reply-to:content-type:content-transfer-encoding;
-	bh=TAhWWxLEOFD88nUW1p5tj2+OOkdcQs9MEKJE8keEOTI=;
-	b=t8xdCYixpuDKbZVcygt9kFKc47PKac/TFlWUSNT9Cp2Zer2/IZ5zBf0IASnP9YMD6b
-	TbM9d8MMtKtsymrYSC3wTwVDDjP2JBxysiCQCViofHb1D4S2Dga1GuQFBNQdaqk/HsMO
-	blqtEkGHW0jyxeYGolT592g4osoHVzj78KgyE=
-Received: by 10.216.136.68 with SMTP id v46mr10936713wei.31.1328739939690;
-	Wed, 08 Feb 2012 14:25:39 -0800 (PST)
-Received: from debian.x201.phnet (62-62.203-62.cust.bluewin.ch. [62.203.62.62])
-	by mx.google.com with ESMTPS id eq5sm1771465wib.2.2012.02.08.14.25.37
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Wed, 08 Feb 2012 14:25:38 -0800 (PST)
-Message-ID: <4F32F660.7080409@gmail.com>
-Date: Wed, 08 Feb 2012 23:25:36 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:8.0) Gecko/20120104 Icedove/8.0
+	(envelope-from <schumann@informatik.hu-berlin.de>)
+	id 1RvQwz-0000ui-6v
+	for grub-devel@gnu.org; Thu, 09 Feb 2012 05:10:01 -0500
+Received: from laptux.home.zz ([141.20.6.195]) (authenticated bits=0)
+	by mailslv1.informatik.hu-berlin.de
+	(8.14.2+Sun/8.14.2/INF-2.0-MA-SOLARIS-2.10-26) with ESMTP id
+	q199lg1u007661
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NO)
+	for <grub-devel@gnu.org>; Thu, 9 Feb 2012 10:47:42 +0100 (CET)
+Message-ID: <4F33963E.1070406@informatik.hu-berlin.de>
+Date: Thu, 09 Feb 2012 10:47:42 +0100
+From: Robert Schumann <schumann@informatik.hu-berlin.de>
+User-Agent: Mozilla/5.0 (X11; U; Linux i686 (x86_64); de;
+	rv:1.8.1.23) Gecko/20090812 Lightning/0.9 Thunderbird/2.0.0.23
+	Mnenhy/0.7.6.666
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH V3 2/3] Add support for avoiding firmware in relocations
-References: <1328720102-4914-1-git-send-email-mjg@redhat.com>
-	<1328720102-4914-2-git-send-email-mjg@redhat.com>
-In-Reply-To: <1328720102-4914-2-git-send-email-mjg@redhat.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 209.85.212.169
-Cc: Matthew Garrett <mjg@redhat.com>
+To: grub-devel@gnu.org
+Subject: grub 1.99 add own module / dep problem
+X-Enigmail-Version: 1.3.2
+OpenPGP: url=http://remembrance.de/gpg/0xA5A5FAA2.asc
+Content-Type: text/plain; charset=UTF-8
+X-Virus-Scanned: clamav-milter 0.96.3 at sigma
+X-Virus-Status: Clean
+Content-Transfer-Encoding: quoted-printable
+X-MIME-Autoconverted: from 8bit to quoted-printable by
+	mailslv1.informatik.hu-berlin.de id q199lg1u007661
+X-detected-operating-system: by eggs.gnu.org: Solaris 10 (beta)
+X-Received-From: 141.20.20.51
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -56,17 +52,71 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 08 Feb 2012 22:25:43 -0000
+X-List-Received-Date: Thu, 09 Feb 2012 10:10:28 -0000
 
-On 08.02.2012 17:55, Matthew Garrett wrote:
-> EFI and OF both support firmware regions which may be in use during loading.
-> Add support for avoiding these.
-Also Seth Goldberg noticed that using chunk_align with start=end=target 
-does exactly what we want (as if avoid=1). You may need to modify 
-efi/relocator.c though as to which regions it considers available.
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA1
 
--- 
-Regards
-Vladimir 'φ-coder/phcoder' Serbinenko
+Heyho guys!
 
+I'm sorry if I didn't RTFM somewhere but I just couldn't find _any_
+information on how to correctly add/patch own modules into the grub
+1.99. The problem:
+
+1. mymod.c depends on a function in biosdisk.c
+2. mymod.c includes the biosdisk.h header correctly I suppose
+3. I patched grub-core/Makefile.core.def with
+
+module =3D {
+  name =3D mymod;
+  common =3D mymod/mymod.c;
+  enable =3D biosdisk;
+};
+
+4. I patched grub-core/Makefile.core.am with basically a copy from the
+hello.c module stuff (although I should probably take the arch
+dependend definitions from biosdisk mod? but I'm building i386 so it
+should work any way?)
+
+5. ./configure && make works as expected for another module which
+doesn't include a foreign function.
+
+6. For mymod.c I receive
+mymod/mymod.c:68: error: implicit declaration of function
+'grub_biosdisk_get_diskinfo_standard'
+
+which is of course in biosdisk.c. Now my question: How do I solve this
+mystery on a code/patch base? ;) I know that I can add the biosdisk.c
+to the common code functions, but that shouldn't be necessary, huh? I
+thought that enable =3D biosdisk would do the trick with linked
+functions, but well... maybe you could shed some light on it.
+
+Cheers
+Robert
+
+- --=20
+
+|-------------------------------------------------address-+
+| work:  jacob-und-wilhelm-grimm-zentrum
+|        geschwister-scholl-str. 1, 10117 berlin
+| mail:  humboldt-universit=C3=A4t zu berlin
+|        computer- und medienservice
+|        unter den linden 6, 10099 berlin
+|-------------------------------------------------contact-+
+| mail:  schumann@informatik.hu-berlin.de
+| icq:   93163687  |  xmpp:  betulichergutmensch@gmail.com
+| fb: 	 fb.com/rschumann  |  phone:  +49(0)30-2093-70133
+|-------------------------------------------------gpg/pgp-+
+| key:   remembrance.de/gpg/0xA5A5FAA2.asc
+| fprnt: 9220-9732-7390-7A0C-5623-3336-4233-FDF8-A5A5-FAA2
+|---------------------------------------------------------+
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.11 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+
+iEYEARECAAYFAk8zljkACgkQQjP9+KWl+qLypgCfb6Hbwo8YwvjTbGg7h9BVKZJd
+QNQAoLSsg7RhpsZ/ovACGkuO42JpZozI
+=3DoLeZ
+-----END PGP SIGNATURE-----
 
