@@ -1,34 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1RwAzk-0006NZ-NF
-	for mharc-grub-devel@gnu.org; Sat, 11 Feb 2012 06:19:56 -0500
-Received: from eggs.gnu.org ([140.186.70.92]:50852)
+	id 1RwBru-0000mH-Q0
+	for mharc-grub-devel@gnu.org; Sat, 11 Feb 2012 07:15:54 -0500
+Received: from eggs.gnu.org ([140.186.70.92]:49031)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1RwAzh-0006LV-LK
-	for grub-devel@gnu.org; Sat, 11 Feb 2012 06:19:54 -0500
+	(envelope-from <phcoder@gmail.com>) id 1RwBrr-0000lA-J4
+	for grub-devel@gnu.org; Sat, 11 Feb 2012 07:15:52 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1RwAzg-0008TA-F6
-	for grub-devel@gnu.org; Sat, 11 Feb 2012 06:19:53 -0500
-Received: from mail-we0-f169.google.com ([74.125.82.169]:42542)
+	(envelope-from <phcoder@gmail.com>) id 1RwBrq-0007Ux-EY
+	for grub-devel@gnu.org; Sat, 11 Feb 2012 07:15:51 -0500
+Received: from mail-we0-f169.google.com ([74.125.82.169]:46537)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1RwAzg-0008T5-9h
-	for grub-devel@gnu.org; Sat, 11 Feb 2012 06:19:52 -0500
-Received: by wera13 with SMTP id a13so3156366wer.0
-	for <grub-devel@gnu.org>; Sat, 11 Feb 2012 03:19:51 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1RwBrq-0007Uj-8p
+	for grub-devel@gnu.org; Sat, 11 Feb 2012 07:15:50 -0500
+Received: by wera13 with SMTP id a13so3178328wer.0
+	for <grub-devel@gnu.org>; Sat, 11 Feb 2012 04:15:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=message-id:date:from:user-agent:mime-version:to:cc:subject
 	:references:in-reply-to:x-enigmail-version:content-type;
-	bh=2NHzSthzLr+ao2xsUleJKvUwvBRt7T9DtpBY8XKHIuM=;
-	b=WbAtmdh4EhycSe74YFI5TRUbdbQnH8eqaozPXEizTSm7WWjI+xxZ83jtWjrMJpTmj1
-	A+jUaSZ5oLGrVw+qTCYMIDe+f7wYhUAMq2ujOxgfVYP6sRlL8N3BI9WWfJ7lllae1yGR
-	djX2tiHnyrXzpKWLuQI8MB2apmG/8UBMNzia4=
-Received: by 10.216.139.165 with SMTP id c37mr3576620wej.53.1328959191606;
-	Sat, 11 Feb 2012 03:19:51 -0800 (PST)
+	bh=kZl9ToSQ9xDQN+ssl2pPm1BZVJzX2YvbN2ITMyNkaB0=;
+	b=lqCDhTCP+SA/vz3gqyZ29VJhaYjK0Gt8j8F+aEuB5lHwt8WvzIhAK91U+0Y9woG2UR
+	lCVFJUp8/s10v4MV5WOn0qQ2tvBEcRhjZtSdYEhhTi89e7SkJZUw4NPC17uULe3v1py7
+	t5ctGKpCHBcQzhNTw6E4K6+Fv518ch3ALeltY=
+Received: by 10.180.96.230 with SMTP id dv6mr14564266wib.11.1328962549558;
+	Sat, 11 Feb 2012 04:15:49 -0800 (PST)
 Received: from fedora.x201.phnet (39-63.203-62.cust.bluewin.ch. [62.203.63.39])
-	by mx.google.com with ESMTPS id y6sm8882719wix.10.2012.02.11.03.19.49
+	by mx.google.com with ESMTPS id s8sm9146228wiz.8.2012.02.11.04.15.47
 	(version=TLSv1/SSLv3 cipher=OTHER);
-	Sat, 11 Feb 2012 03:19:50 -0800 (PST)
-Message-ID: <4F364ED4.2000402@gmail.com>
-Date: Sat, 11 Feb 2012 12:19:48 +0100
+	Sat, 11 Feb 2012 04:15:48 -0800 (PST)
+Message-ID: <4F365BF2.3090809@gmail.com>
+Date: Sat, 11 Feb 2012 13:15:46 +0100
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
@@ -39,16 +39,17 @@ Subject: Re: Bug#659460: grub-pc: grub-install can't install on raid0 device
 	(grub-probe can't find /boot)
 References: <20120211101400.32649.13427.reportbug@debian>
 	<4F3642FF.1080205@gmail.com> <4F364ABC.6050806@calvaedi.com>
-In-Reply-To: <4F364ABC.6050806@calvaedi.com>
+	<4F364ED4.2000402@gmail.com> <4F3652A2.8040000@calvaedi.com>
+In-Reply-To: <4F3652A2.8040000@calvaedi.com>
 X-Enigmail-Version: 1.3.5
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="------------enigAA0ECC348A0C6DC6BAA3C685"
+	boundary="------------enigBD9F3165ABABB94E71D32DF7"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
 X-Received-From: 74.125.82.169
 Cc: The development of GRUB 2 <grub-devel@gnu.org>,
-	John Hughes <john@calva.com>, 659460@bugs.debian.org
+	John Hughes <john@Calva.COM>, 659460@bugs.debian.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,37 +62,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 11 Feb 2012 11:19:54 -0000
+X-List-Received-Date: Sat, 11 Feb 2012 12:15:52 -0000
 
 This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigAA0ECC348A0C6DC6BAA3C685
+--------------enigBD9F3165ABABB94E71D32DF7
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On 11.02.2012 12:02, John Hughes wrote:
-> On 11/02/12 11:29, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
->> On 11.02.2012 11:14, John Hughes wrote:
->>> Package: grub-pc
->>> Version: 1.99-14
->>> Severity: important
->>> Tags: d-i
+On 11.02.2012 12:36, John Hughes wrote:
+> On 11/02/12 12:19, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
+>> On 11.02.2012 12:02, John Hughes wrote:
 >>>
+>>> The difference is rather blurred now that it's mdadm that's handling
+>>> it rather than the old dm-raid.
 >>>
->>> /usr/sbin/grub-probe: error: no such disk /dev/md126p5
->> This looks like fakeraid rather than a honest software raid. You need =
-to
->> manually add it to device.map.
+>> This is exactly the problem. GRUB can't distinguish between the both. =
+Do
+>> you know an ioctl, or at very least a command to distinguish them?
+>> Also honest raid doesn't try to scam you into believing that it's a
+>> hardware raid.
 >
-> The difference is rather blurred now that it's mdadm that's handling
-> it rather than the old dm-raid.
+> What scam?  As far as I can tell it's just a mdadm raid with an intel
+> container format rather than a mdadm container format.
 >
-This is exactly the problem. GRUB can't distinguish between the both. Do
-you know an ioctl, or at very least a command to distinguish them?
-Also honest raid doesn't try to scam you into believing that it's a
-hardware raid.
-> I'll try adding it to the map by hand.
->
-> Which seems to work.
+Adding BIOS driver for this screws things up.
+And the scam is adding this to mobo features as a "RAID" and an attempt
+to make this pass as if it was a hardware RAID.
+GRUB currently considers mdX as a non-available through BIOS unless user
+overrides it in device.map, we need to add a logic to handle the
+fakeraid as a BIOS disk.
+It's possible to add support for intel RAID but it will be useless since
+the member disks aren't available through BIOS to begin with.
 >
 >
 
@@ -102,7 +103,7 @@ Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
 
---------------enigAA0ECC348A0C6DC6BAA3C685
+--------------enigBD9F3165ABABB94E71D32DF7
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -111,10 +112,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.11 (GNU/Linux)
 Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-iF4EAREKAAYFAk82TtQACgkQNak7dOguQglCqQEAlyXBM4kWJuh4Bo2tJpa3Dgyy
-qst3oxmxznPKGRREajgA/2c1NrMRmG+nmQlvTZNPpwmMoZZK03DngG+Cx7uaW5Va
-=k/YH
+iF4EAREKAAYFAk82W/IACgkQNak7dOguQgloeAD9F/sKRBHptNnCyqnXxoSzt6o4
+B/T4oj9kT/3278wuLX4BAI/VkJ7Pjx1Zl9R8BITyPe4qfbuOJvvBW5iBcm8jUd/q
+=cw4a
 -----END PGP SIGNATURE-----
 
---------------enigAA0ECC348A0C6DC6BAA3C685--
+--------------enigBD9F3165ABABB94E71D32DF7--
 
