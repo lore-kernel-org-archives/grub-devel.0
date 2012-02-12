@@ -1,44 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1RwdQS-0005PW-Dh
-	for mharc-grub-devel@gnu.org; Sun, 12 Feb 2012 12:41:24 -0500
-Received: from eggs.gnu.org ([140.186.70.92]:44339)
+	id 1RwftT-0003Yt-6X
+	for mharc-grub-devel@gnu.org; Sun, 12 Feb 2012 15:19:31 -0500
+Received: from eggs.gnu.org ([140.186.70.92]:55897)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1RwdQO-0005IF-W3
-	for grub-devel@gnu.org; Sun, 12 Feb 2012 12:41:22 -0500
+	(envelope-from <bruce.dubbs@gmail.com>) id 1RwftO-0003Ia-Nj
+	for grub-devel@gnu.org; Sun, 12 Feb 2012 15:19:27 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1RwdQN-000504-OJ
-	for grub-devel@gnu.org; Sun, 12 Feb 2012 12:41:20 -0500
-Received: from caffeine.csclub.uwaterloo.ca ([129.97.134.17]:53081)
+	(envelope-from <bruce.dubbs@gmail.com>) id 1RwftN-00014f-Nu
+	for grub-devel@gnu.org; Sun, 12 Feb 2012 15:19:26 -0500
+Received: from mail-tul01m020-f169.google.com ([209.85.214.169]:62197)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1RwdQN-0004zx-JP
-	for grub-devel@gnu.org; Sun, 12 Feb 2012 12:41:19 -0500
-Received: by caffeine.csclub.uwaterloo.ca (Postfix, from userid 20367)
-	id DBA38C1A; Sun, 12 Feb 2012 12:41:18 -0500 (EST)
-Date: Sun, 12 Feb 2012 12:41:18 -0500
-To: Lennart Sorensen <lsorense@csclub.uwaterloo.ca>
-Subject: Re: Various build failures in current bzr tree
-Message-ID: <20120212174118.GR27742@caffeine.csclub.uwaterloo.ca>
-References: <20120210191421.GJ27742@caffeine.csclub.uwaterloo.ca>
-	<4F356F2C.1000308@gmail.com>
-	<20120210202507.GK27742@caffeine.csclub.uwaterloo.ca>
-	<4F358041.5090600@gmail.com>
-	<20120210204301.GN27742@caffeine.csclub.uwaterloo.ca>
-	<20120210231425.GO27742@caffeine.csclub.uwaterloo.ca>
-	<4F35AA81.4010706@gmail.com>
-	<20120212000258.GP27742@caffeine.csclub.uwaterloo.ca>
-	<4F370FA5.3020707@gmail.com>
-	<20120212173512.GQ27742@caffeine.csclub.uwaterloo.ca>
+	(envelope-from <bruce.dubbs@gmail.com>) id 1RwftN-00014a-KZ
+	for grub-devel@gnu.org; Sun, 12 Feb 2012 15:19:25 -0500
+Received: by obbta7 with SMTP id ta7so7042324obb.0
+	for <grub-devel@gnu.org>; Sun, 12 Feb 2012 12:19:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	bh=I8GMkH07C8GFZj6WRhAkMdIBG1hOOdlrLSO1nPLtdOY=;
+	b=D6fFaxXYUY1BTBsq4Vip5NqvJaEMpRPxc9ZpCop3yLZVCHNnxzS+WpKU7SebQsunm8
+	MW7wTx9Nq/xxA+s4MCmT4cGNLuArDI3IbkkIpkeRs+wcAcLmJv5f1djFiUWMFycfWb7R
+	iCLPhLBWF9peLQw6CkjFnUCJeyU/C5Ro+MG5c=
+Received: by 10.182.37.99 with SMTP id x3mr9825886obj.31.1329077964542;
+	Sun, 12 Feb 2012 12:19:24 -0800 (PST)
+Received: from [192.168.0.75] (cpe-67-11-147-202.satx.res.rr.com.
+	[67.11.147.202])
+	by mx.google.com with ESMTPS id v7sm15283513obh.1.2012.02.12.12.19.22
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Sun, 12 Feb 2012 12:19:23 -0800 (PST)
+Message-ID: <4F381EC9.1050008@gmail.com>
+Date: Sun, 12 Feb 2012 14:19:21 -0600
+From: Bruce Dubbs <bruce.dubbs@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
+	rv:1.8.1.16) Gecko/20080722 SeaMonkey/1.1.11
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: Various build failures in current bzr tree
+References: <20120210190852.GH27742@caffeine.csclub.uwaterloo.ca>	<20120210191421.GJ27742@caffeine.csclub.uwaterloo.ca>	<4F356F2C.1000308@gmail.com>	<20120210202507.GK27742@caffeine.csclub.uwaterloo.ca>	<4F358041.5090600@gmail.com>	<20120210204301.GN27742@caffeine.csclub.uwaterloo.ca>	<20120210231425.GO27742@caffeine.csclub.uwaterloo.ca>	<4F35AA81.4010706@gmail.com>	<20120212000258.GP27742@caffeine.csclub.uwaterloo.ca>	<4F370FA5.3020707@gmail.com>
+	<20120212173512.GQ27742@caffeine.csclub.uwaterloo.ca>
 In-Reply-To: <20120212173512.GQ27742@caffeine.csclub.uwaterloo.ca>
-User-Agent: Mutt/1.5.20 (2009-06-14)
-From: lsorense@csclub.uwaterloo.ca (Lennart Sorensen)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-X-Received-From: 129.97.134.17
-Cc: Vladimir =?utf-8?Q?'=CF=86-coder=2Fphcoder'?= Serbinenko
-	<phcoder@gmail.com>, The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 209.85.214.169
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -51,52 +56,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 12 Feb 2012 17:41:22 -0000
+X-List-Received-Date: Sun, 12 Feb 2012 20:19:27 -0000
 
-On Sun, Feb 12, 2012 at 12:35:12PM -0500, Lennart Sorensen wrote:
+Lennart Sorensen wrote:
+
+>> Looks like they all come from double-linked list code. This should help:
+>> === modified file 'include/grub/list.h'
+>> --- include/grub/list.h    2012-01-29 17:09:53 +0000
+>> +++ include/grub/list.h    2012-02-12 01:00:48 +0000
+>> @@ -24,6 +24,10 @@
+>>  #include <grub/types.h>
+>>  #include <grub/misc.h>
+>>  
+>> +struct grub_list __attribute__ ((may_alias));
+>> +struct grub_named_list __attribute__ ((may_alias));
+>> +struct grub_prio_list __attribute__ ((may_alias));
+>> +
+>>  struct grub_list
+>>  {
+>>    struct grub_list *next;
+> 
 > I think you got it.
->=20
+> 
 > Doing a clean build to be sure.
 
-Oops.  Greping for warning: isn't enough.  Have to look for error: too.
+You posted at the bottom.  That's good.  But did you really have to 
+quote 428 lines from the previous message to post your 2 lines of input?
 
-gcc-4.4 -DHAVE_CONFIG_H -I. -I../..  -Wall -W -I./include -DGRUB_UTIL=3D1 -=
-DGRUB_LIBDIR=3D\"/usr/lib/grub\" -DLOCALEDIR=3D\"/usr/share/locale\"  -DGRU=
-B_MACHINE_EMU=3D1 -DGRUB_MACHINE=3DPOWERPC_EMU -DGRUB_TARGET_CPU_POWERPC=3D=
-1 -DGRUB_FILE=3D\"grub-core/kern/emu/hostdisk.c\" -I. -I../.. -I. -I../.. -=
-I../../include -I./include  -I./grub-core/gnulib -I../../grub-core/gnulib  =
-              -g -Wall -O2 -Wall -W -Wshadow -Wold-style-declaration -Wold-=
-style-definition -Wpointer-arith -Wundef -Wextra -Waddress -Warray-bounds -=
-Wattributes -Wbuiltin-macro-redefined -Wcast-align -Wchar-subscripts -Wclob=
-bered -Wcomment -Wcoverage-mismatch -Wdeprecated -Wdeprecated-declarations =
--Wdisabled-optimization -Wdiv-by-zero -Wempty-body -Wendif-labels -Wfloat-e=
-qual -Wformat-contains-nul -Wformat-extra-args -Wformat-security -Wformat-y=
-2k -Wignored-qualifiers -Wimplicit -Wimplicit-function-declaration -Wimplic=
-it-int -Winit-self -Wint-to-pointer-cast -Winvalid-pch -Wunsafe-loop-optimi=
-zations -Wlogical-op -Wmain -Wmissing-braces -Wmissing-field-initializers -=
-Wmissing-format-attribute -Wmissing-noreturn -Wmudflap -Wmultichar -Wnonnul=
-l -Woverflow -Wpacked-bitfield-compat -Wparentheses -Wpointer-arith -Wpoint=
-er-to-int-cast -Wreturn-type -Wsequence-point -Wshadow -Wsign-compare -Wsta=
-ck-protector -Wstrict-aliasing -Wswitch -Wsync-nand -Wtrigraphs  -Wtype-lim=
-its -Wundef -Wuninitialized -Wunknown-pragmas -Wunreachable-code -Wunused -=
-Wunused-function -Wunused-label -Wunused-parameter -Wunused-result -Wunused=
--value  -Wunused-variable -Wvariadic-macros -Wvolatile-register-var -Wwrite=
--strings -Wmissing-declarations -Wmissing-parameter-type  -Wmissing-prototy=
-pes -Wnested-externs -Wstrict-prototypes -Wpointer-sign -Werror  -Wno-undef=
- -Wno-sign-compare -Wno-unused -Wno-unused-parameter -Wno-redundant-decls -=
-Wno-unreachable-code -Wno-conversion -Wno-old-style-definition             =
-   -c -o grub-core/kern/emu/libgrubkern_a-hostdisk.o `test -f 'grub-core/ke=
-rn/emu/hostdisk.c' || echo '../../'`grub-core/kern/emu/hostdisk.c
-cc1: warnings being treated as errors
-=2E./../grub-core/kern/emu/hostdisk.c: In function 'open_device':
-=2E./../include/grub/list.h:45: error: dereferencing pointer 'linux_partiti=
-on_cache_list.66' does break strict-aliasing rules
-=2E./../grub-core/kern/emu/hostdisk.c:717: note: initialized from here
+   -- Bruce
 
-I am trying to make sure I patched properly since with --disable-werror it
-seems to build. but I thought it would still generate the same warnings.
-I think the patch is applied properly.
 
---=20
-Len Sorensen
+
 
