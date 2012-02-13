@@ -1,46 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Rwy07-0005ar-Pn
-	for mharc-grub-devel@gnu.org; Mon, 13 Feb 2012 10:39:35 -0500
-Received: from eggs.gnu.org ([140.186.70.92]:36257)
+	id 1RwycX-0001xL-Ep
+	for mharc-grub-devel@gnu.org; Mon, 13 Feb 2012 11:19:17 -0500
+Received: from eggs.gnu.org ([140.186.70.92]:43498)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1Rwxzw-0005Wp-3L
-	for grub-devel@gnu.org; Mon, 13 Feb 2012 10:39:33 -0500
+	(envelope-from <psusi@ubuntu.com>) id 1RwycM-0001vW-K5
+	for grub-devel@gnu.org; Mon, 13 Feb 2012 11:19:15 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1Rwxzr-0001Tl-4j
-	for grub-devel@gnu.org; Mon, 13 Feb 2012 10:39:24 -0500
-Received: from physclub.uwaterloo.ca ([129.97.134.17]:58315
-	helo=caffeine.csclub.uwaterloo.ca)
+	(envelope-from <psusi@ubuntu.com>) id 1RwycG-0002G6-Md
+	for grub-devel@gnu.org; Mon, 13 Feb 2012 11:19:06 -0500
+Received: from cdptpa-omtalb.mail.rr.com ([75.180.132.120]:29053)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1Rwxzr-0001R6-2G
-	for grub-devel@gnu.org; Mon, 13 Feb 2012 10:39:19 -0500
-Received: by caffeine.csclub.uwaterloo.ca (Postfix, from userid 20367)
-	id C2C89222; Mon, 13 Feb 2012 10:39:17 -0500 (EST)
-Date: Mon, 13 Feb 2012 10:39:17 -0500
-To: Vladimir =?utf-8?Q?'=CF=86-coder=2Fphcoder'?= Serbinenko
-	<phcoder@gmail.com>
-Subject: Re: Various build failures in current bzr tree
-Message-ID: <20120213153917.GT27742@caffeine.csclub.uwaterloo.ca>
-References: <20120210190852.GH27742@caffeine.csclub.uwaterloo.ca>
-	<20120210191421.GJ27742@caffeine.csclub.uwaterloo.ca>
-	<4F356F2C.1000308@gmail.com>
-	<20120210202507.GK27742@caffeine.csclub.uwaterloo.ca>
-	<4F358041.5090600@gmail.com>
-	<20120210204301.GN27742@caffeine.csclub.uwaterloo.ca>
-	<20120210231425.GO27742@caffeine.csclub.uwaterloo.ca>
-	<4F35AA81.4010706@gmail.com>
-	<20120212000258.GP27742@caffeine.csclub.uwaterloo.ca>
-	<4F370FA5.3020707@gmail.com>
+	(envelope-from <psusi@ubuntu.com>) id 1RwycG-0002Fw-KS
+	for grub-devel@gnu.org; Mon, 13 Feb 2012 11:19:00 -0500
+X-Authority-Analysis: v=2.0 cv=XsF4yC59 c=1 sm=0 a=/DbS/tiKggfTkRRHPZEB4g==:17
+	a=ODbK2BMGt0IA:10 a=LEE9ow5P1loA:10 a=S1A5HrydsesA:10
+	a=IkcTkHD0fZMA:10 a=xe8BsctaAAAA:8 a=bGC1a8iv4AcPdIcp0HMA:9
+	a=QEXdDO2ut3YA:10 a=/DbS/tiKggfTkRRHPZEB4g==:117
+X-Cloudmark-Score: 0
+X-Originating-IP: 67.78.168.186
+Received: from [67.78.168.186] ([67.78.168.186:58778] helo=[10.1.1.230])
+	by cdptpa-oedge02.mail.rr.com (envelope-from <psusi@ubuntu.com>)
+	(ecelerity 2.2.3.46 r()) with ESMTP
+	id E6/3B-04325-2F7393F4; Mon, 13 Feb 2012 16:18:59 +0000
+Message-ID: <4F3937F2.3030204@ubuntu.com>
+Date: Mon, 13 Feb 2012 11:18:58 -0500
+From: Phillip Susi <psusi@ubuntu.com>
+User-Agent: Mozilla/5.0 (Windows NT 6.1;
+	rv:10.0) Gecko/20120129 Thunderbird/10.0
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <4F370FA5.3020707@gmail.com>
-User-Agent: Mutt/1.5.20 (2009-06-14)
-From: lsorense@csclub.uwaterloo.ca (Lennart Sorensen)
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-X-Received-From: 129.97.134.17
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
-	Lennart Sorensen <lsorense@csclub.uwaterloo.ca>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: Bug#659460: grub-pc: grub-install can't install on raid0 device
+	(grub-probe can't find /boot)
+References: <20120211101400.32649.13427.reportbug@debian>
+	<4F3642FF.1080205@gmail.com> <4F364ABC.6050806@calvaedi.com>
+	<4F364ED4.2000402@gmail.com> <4F3652A2.8040000@calvaedi.com>
+	<4F365BF2.3090809@gmail.com>
+In-Reply-To: <4F365BF2.3090809@gmail.com>
+X-Enigmail-Version: 1.3.5
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 75.180.132.120
+Cc: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>, John Hughes <john@Calva.COM>,
+	John Hughes <john@calvaedi.com>, 659460@bugs.debian.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -53,31 +57,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 13 Feb 2012 15:39:33 -0000
+X-List-Received-Date: Mon, 13 Feb 2012 16:19:16 -0000
 
-On Sun, Feb 12, 2012 at 02:02:29AM +0100, Vladimir '=CF=86-coder/phcoder'=
- Serbinenko wrote:
-> Looks like they all come from double-linked list code. This should help=
-:
-> =3D=3D=3D modified file 'include/grub/list.h'
-> --- include/grub/list.h    2012-01-29 17:09:53 +0000
-> +++ include/grub/list.h    2012-02-12 01:00:48 +0000
-> @@ -24,6 +24,10 @@
->  #include <grub/types.h>
->  #include <grub/misc.h>
-> =20
-> +struct grub_list __attribute__ ((may_alias));
-> +struct grub_named_list __attribute__ ((may_alias));
-> +struct grub_prio_list __attribute__ ((may_alias));
-> +
->  struct grub_list
->  {
->    struct grub_list *next;
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA1
 
-Well that doesn't really seem to be helping.  I just checked out the
-latest tree from bzr and applied this one patch, and I am still getting
-close to 5000 warnings.
+On 2/11/2012 7:15 AM, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
+> Adding BIOS driver for this screws things up. And the scam is
+> adding this to mobo features as a "RAID" and an attempt to make
+> this pass as if it was a hardware RAID. GRUB currently considers
+> mdX as a non-available through BIOS unless user overrides it in
+> device.map, we need to add a logic to handle the fakeraid as a BIOS
+> disk. It's possible to add support for intel RAID but it will be
+> useless since the member disks aren't available through BIOS to
+> begin with.
 
---=20
-Len Sorensen
+I started a cross mailing list discussion of this last year, and I
+think the conclusion was that grub needs to ask mdadm what the
+metadata format is, and if it is the intel format, assume the raid is
+bios accessible the way it currently does for dmraid.
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2.0.17 (MingW32)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+
+iQEcBAEBAgAGBQJPOTfxAAoJEJrBOlT6nu75giwIAIepAzVB43PV2Ix4i02cQie6
+sy3MK9uqjHkLX75XPCDB68Tyfejb9KenBxEjJqZmVt3m9flK5dIbcLRe8baMvVuZ
+pu2uMZ9dLc+WVVrQ3Jwd5eJfy13wRgo5bKiBvgnUVta+6DKtFCR5en9DWzmgBjWg
+qF88ClnG7iNjZ4wpqMkcubcBA5/lGPP69Z7ohCtQ2a4vcmBWpmyPmu4dcnyaM8OY
+CviSULB/nCyMs9cCCYx8IPiOdsEiB1jGaxL8Dab7oJzNTN3PDb+7Z7rUJCKK5nxS
+L3SCQYPGe8zSun6GCCObMkZ0O9AFMRpXFnMSVLcFVoklXnEP4MUzPuAWH/oQBlY=
+=mFNd
+-----END PGP SIGNATURE-----
 
