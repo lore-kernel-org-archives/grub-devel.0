@@ -1,50 +1,40 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1RwycX-0001xL-Ep
-	for mharc-grub-devel@gnu.org; Mon, 13 Feb 2012 11:19:17 -0500
-Received: from eggs.gnu.org ([140.186.70.92]:43498)
+	id 1RxYmE-0003aE-KK
+	for mharc-grub-devel@gnu.org; Wed, 15 Feb 2012 01:55:42 -0500
+Received: from eggs.gnu.org ([140.186.70.92]:37890)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <psusi@ubuntu.com>) id 1RwycM-0001vW-K5
-	for grub-devel@gnu.org; Mon, 13 Feb 2012 11:19:15 -0500
+	(envelope-from <the.ridikulus.rat@gmail.com>) id 1RxYm9-0003VD-Tf
+	for grub-devel@gnu.org; Wed, 15 Feb 2012 01:55:38 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <psusi@ubuntu.com>) id 1RwycG-0002G6-Md
-	for grub-devel@gnu.org; Mon, 13 Feb 2012 11:19:06 -0500
-Received: from cdptpa-omtalb.mail.rr.com ([75.180.132.120]:29053)
+	(envelope-from <the.ridikulus.rat@gmail.com>) id 1RxYm5-0001ly-JW
+	for grub-devel@gnu.org; Wed, 15 Feb 2012 01:55:37 -0500
+Received: from mail-tul01m020-f169.google.com ([209.85.214.169]:47097)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <psusi@ubuntu.com>) id 1RwycG-0002Fw-KS
-	for grub-devel@gnu.org; Mon, 13 Feb 2012 11:19:00 -0500
-X-Authority-Analysis: v=2.0 cv=XsF4yC59 c=1 sm=0 a=/DbS/tiKggfTkRRHPZEB4g==:17
-	a=ODbK2BMGt0IA:10 a=LEE9ow5P1loA:10 a=S1A5HrydsesA:10
-	a=IkcTkHD0fZMA:10 a=xe8BsctaAAAA:8 a=bGC1a8iv4AcPdIcp0HMA:9
-	a=QEXdDO2ut3YA:10 a=/DbS/tiKggfTkRRHPZEB4g==:117
-X-Cloudmark-Score: 0
-X-Originating-IP: 67.78.168.186
-Received: from [67.78.168.186] ([67.78.168.186:58778] helo=[10.1.1.230])
-	by cdptpa-oedge02.mail.rr.com (envelope-from <psusi@ubuntu.com>)
-	(ecelerity 2.2.3.46 r()) with ESMTP
-	id E6/3B-04325-2F7393F4; Mon, 13 Feb 2012 16:18:59 +0000
-Message-ID: <4F3937F2.3030204@ubuntu.com>
-Date: Mon, 13 Feb 2012 11:18:58 -0500
-From: Phillip Susi <psusi@ubuntu.com>
-User-Agent: Mozilla/5.0 (Windows NT 6.1;
-	rv:10.0) Gecko/20120129 Thunderbird/10.0
+	(envelope-from <the.ridikulus.rat@gmail.com>) id 1RxYm5-0001lr-GN
+	for grub-devel@gnu.org; Wed, 15 Feb 2012 01:55:33 -0500
+Received: by obbta7 with SMTP id ta7so1265959obb.0
+	for <grub-devel@gnu.org>; Tue, 14 Feb 2012 22:55:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=mime-version:from:date:message-id:subject:to:content-type;
+	bh=84SZuOYDyiSgU71uId0Vhs60tr71gsTCRSSefYc9eQ0=;
+	b=FUQfNAgIRobTXr/0r++SpwfBJLaUQlHuwdUbevRLLaCXSny5FC0HoMjXQ61X/mICNw
+	5bWcyI5TB+Hh6UCIL3UbA2kcRXYOwXJd+N7yAbasEXy3jGBUseFJacj8rIIwh2fZGomE
+	+EQCUeujU8G2QyA1U19OmkH7t2Qe4RDWCKLX0=
+Received: by 10.60.21.8 with SMTP id r8mr2041328oee.64.1329288932295; Tue, 14
+	Feb 2012 22:55:32 -0800 (PST)
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: Bug#659460: grub-pc: grub-install can't install on raid0 device
-	(grub-probe can't find /boot)
-References: <20120211101400.32649.13427.reportbug@debian>
-	<4F3642FF.1080205@gmail.com> <4F364ABC.6050806@calvaedi.com>
-	<4F364ED4.2000402@gmail.com> <4F3652A2.8040000@calvaedi.com>
-	<4F365BF2.3090809@gmail.com>
-In-Reply-To: <4F365BF2.3090809@gmail.com>
-X-Enigmail-Version: 1.3.5
+Received: by 10.182.50.234 with HTTP; Tue, 14 Feb 2012 22:55:11 -0800 (PST)
+From: Keshav P R <the.ridikulus.rat@gmail.com>
+Date: Wed, 15 Feb 2012 12:25:11 +0530
+Message-ID: <CAMPnHXwer6kYarnv_nXzcmuR0DLAvc0VS54Hjajxk=4rdq2-ew@mail.gmail.com>
+Subject: Request: FS support in search hints
+To: grub-devel <grub-devel@gnu.org>, 
+	=?UTF-8?Q?Vladimir_=27=CF=86=2Dcoder=2Fphcoder=27_Serbinenko?=
+	<phcoder@gmail.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 75.180.132.120
-Cc: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>, John Hughes <john@Calva.COM>,
-	John Hughes <john@calvaedi.com>, 659460@bugs.debian.org
+X-Received-From: 209.85.214.169
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -57,36 +47,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 13 Feb 2012 16:19:16 -0000
+X-List-Received-Date: Wed, 15 Feb 2012 06:55:38 -0000
 
------BEGIN PGP SIGNED MESSAGE-----
-Hash: SHA1
+Hi,
+    Is it possible to add support for --hints-fs=ext4 (for example) in
+grub-probe hints_string and to the search command in grub2 env. Whi;e
+hints speeds up the search for the partition, it does not speed up the
+fs related tasks due to some time taken for detecing the filesystem of
+the partition. This might speed up the search using FS LABEL and FS
+UUID for which grub2 first tries each FS one by one before checking
+the UUID/LABEL.
 
-On 2/11/2012 7:15 AM, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
-> Adding BIOS driver for this screws things up. And the scam is
-> adding this to mobo features as a "RAID" and an attempt to make
-> this pass as if it was a hardware RAID. GRUB currently considers
-> mdX as a non-available through BIOS unless user overrides it in
-> device.map, we need to add a logic to handle the fakeraid as a BIOS
-> disk. It's possible to add support for intel RAID but it will be
-> useless since the member disks aren't available through BIOS to
-> begin with.
+Also in grub-install (and other scripts), for example
 
-I started a cross mailing list discussion of this last year, and I
-think the conclusion was that grub needs to ask mdadm what the
-metadata format is, and if it is the intel format, assume the raid is
-bios accessible the way it currently does for dmraid.
+"${pkgdatadir}/grub-mkconfig_lib" =>
+"/usr/share/grub-efi/grub-mkconfig_lib" , while the file is at
+"/usr/share/grub/grub-mkconfig_lib" . grub-mkconfig_lib should honour
+the program-transform-name option passed to configure. Please fix
+this. Thanks in advance.
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2.0.17 (MingW32)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+Regards.
 
-iQEcBAEBAgAGBQJPOTfxAAoJEJrBOlT6nu75giwIAIepAzVB43PV2Ix4i02cQie6
-sy3MK9uqjHkLX75XPCDB68Tyfejb9KenBxEjJqZmVt3m9flK5dIbcLRe8baMvVuZ
-pu2uMZ9dLc+WVVrQ3Jwd5eJfy13wRgo5bKiBvgnUVta+6DKtFCR5en9DWzmgBjWg
-qF88ClnG7iNjZ4wpqMkcubcBA5/lGPP69Z7ohCtQ2a4vcmBWpmyPmu4dcnyaM8OY
-CviSULB/nCyMs9cCCYx8IPiOdsEiB1jGaxL8Dab7oJzNTN3PDb+7Z7rUJCKK5nxS
-L3SCQYPGe8zSun6GCCObMkZ0O9AFMRpXFnMSVLcFVoklXnEP4MUzPuAWH/oQBlY=
-=mFNd
------END PGP SIGNATURE-----
+Keshav
 
