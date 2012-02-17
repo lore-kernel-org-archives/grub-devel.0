@@ -1,55 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1RyWV1-0003j2-8w
-	for mharc-grub-devel@gnu.org; Fri, 17 Feb 2012 17:41:55 -0500
-Received: from eggs.gnu.org ([140.186.70.92]:47557)
+	id 1RylPX-0001fk-JR
+	for mharc-grub-devel@gnu.org; Sat, 18 Feb 2012 09:37:15 -0500
+Received: from eggs.gnu.org ([140.186.70.92]:35913)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <gus_zernial@yahoo.com>) id 1RyWUy-0003gz-FP
-	for grub-devel@gnu.org; Fri, 17 Feb 2012 17:41:53 -0500
+	(envelope-from <arbiel.perlacremaz@gmail.com>) id 1RyJU4-0005RA-0U
+	for grub-devel@gnu.org; Fri, 17 Feb 2012 03:48:11 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <gus_zernial@yahoo.com>) id 1RyWUx-0007Iz-2u
-	for grub-devel@gnu.org; Fri, 17 Feb 2012 17:41:52 -0500
-Received: from nm24-vm0.bullet.mail.ne1.yahoo.com ([98.138.90.34]:24417)
-	by eggs.gnu.org with smtp (Exim 4.71)
-	(envelope-from <gus_zernial@yahoo.com>) id 1RyWUw-0007I6-IG
-	for grub-devel@gnu.org; Fri, 17 Feb 2012 17:41:50 -0500
-Received: from [98.138.90.51] by nm24.bullet.mail.ne1.yahoo.com with NNFMP;
-	17 Feb 2012 22:41:47 -0000
-Received: from [98.138.89.232] by tm4.bullet.mail.ne1.yahoo.com with NNFMP;
-	17 Feb 2012 22:41:47 -0000
-Received: from [127.0.0.1] by omp1047.mail.ne1.yahoo.com with NNFMP;
-	17 Feb 2012 22:41:47 -0000
-X-Yahoo-Newman-Property: ymail-3
-X-Yahoo-Newman-Id: 798712.20502.bm@omp1047.mail.ne1.yahoo.com
-Received: (qmail 91478 invoked by uid 60001); 17 Feb 2012 22:41:47 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s1024;
-	t=1329518507; bh=j293eicgu9nyzpT75LV3+feh/EkZKQrY5lGIOkvuQUk=;
-	h=X-YMail-OSG:Received:X-Mailer:Message-ID:Date:From:Reply-To:Subject:To:MIME-Version:Content-Type;
-	b=TcXoRwSKM+TEkqpVLVBC9/L2isvtLab36tQFwAv0aT9trZhdl3IQBnXeCJfwhrijuUQqwiqhBFGoijzjf/Km1jQyarEIRBGbQcN19wukXry7QjiIqNPeM+7hdIy8qMUq9reBFrKnEbHVfpghMNBEmEpJz0CW717HbzWqjsRhCfo=
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.com;
-	h=X-YMail-OSG:Received:X-Mailer:Message-ID:Date:From:Reply-To:Subject:To:MIME-Version:Content-Type;
-	b=4FQjFQIUpCllouQFC9R0D4fIS83l1C4BPmzfhhySTjE2zASauj8+2uyHETaG1zHCkYimaoZ3rgdWb82799Uk7cz3p9bHQthAXrHUVjLSRjAY5Duii2ybSOxWNRbnlGLHnLNWTLFd5BvvjQz1k4OxKUi2kqL2qGz4ASa6KLoeVnM=;
-X-YMail-OSG: nO._lFgVM1k5BU2i9GF3zX9Bymu66lZjbOBYBJ.g2jyfJxM
-	AHmotHodGmMGsbcX9ioAFYk0avEJPFWkzW.eH8ur_LwKgMHoR7TZggekH5Me
-	4RLUcobnNnxACzBnFttXA3Fr8ToNAVDa5hK7ojh.RiZ7qjpJPRam3WYleEF0
-	ScmaZ4D4bksJsB8fAMRgEpG8ovEWzDsQqnQmF.cd2topRQPfSaBqH0XgQVlB
-	Kh5Dl7IqXfB0ABZxI2UZ362garmWzkikwyFM6gE.ZRqyPd5zUCOwX9Ckx_gI
-	FChQwXOv.2BxWxEEPxAK0IoeWT7ekrhzrN7ZQjPocUwhefbgDBroMt1ENL_M
-	u7MP53WMb4WvToFQG3.43obP2bepUuUyNmitrPKSJaRbdrYJNoJIkB74GLyT
-	P9CZdUrit89sa_JApeXIBeC6HTdTmH.tR1xM7oAXDOsj0t5jjlsuo9CT6qEh
-	eUXGdlVg_
-Received: from [207.204.243.82] by web125701.mail.ne1.yahoo.com via HTTP;
-	Fri, 17 Feb 2012 14:41:47 PST
-X-Mailer: YahooMailWebService/0.8.116.338427
-Message-ID: <1329518507.85889.YahooMailNeo@web125701.mail.ne1.yahoo.com>
-Date: Fri, 17 Feb 2012 14:41:47 -0800 (PST)
-From: Gus Zernial <gus_zernial@yahoo.com>
-Subject: Grub 2 Problem with SSD
-To: "grub-devel@gnu.org" <grub-devel@gnu.org>
+	(envelope-from <arbiel.perlacremaz@gmail.com>) id 1RyJTy-0002Zy-CX
+	for grub-devel@gnu.org; Fri, 17 Feb 2012 03:48:03 -0500
+Received: from mail-tul01m020-f169.google.com ([209.85.214.169]:38127)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <arbiel.perlacremaz@gmail.com>) id 1RyJTy-0002Zs-7y
+	for grub-devel@gnu.org; Fri, 17 Feb 2012 03:47:58 -0500
+Received: by obbta7 with SMTP id ta7so5062852obb.0
+	for <grub-devel@gnu.org>; Fri, 17 Feb 2012 00:47:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	bh=ld61HB8rGClDTYzyfSl37hYIpMW0rt/+CcolgIW9kYw=;
+	b=Z6zbzNXqk7D6uvzSguybCTlFKhggbdyf0TmjGet3ePKaDHxFxbn8RHQ0Bf3L5fay4B
+	e/4k5zLAWeMv+bCFDo+3w6UjYF79SRfBKAMMcBMN6zFdrUc0Uzo1r3xjFuuHHoOUFBot
+	SSd1cnp4gFxH5yoB2iGCEuS1RhvGMFxYMzvcs=
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Received: by 10.60.30.99 with SMTP id r3mr2302878oeh.73.1329468477297; Fri, 17
+	Feb 2012 00:47:57 -0800 (PST)
+Received: by 10.182.133.105 with HTTP; Fri, 17 Feb 2012 00:47:57 -0800 (PST)
+Date: Fri, 17 Feb 2012 09:47:57 +0100
+Message-ID: <CAM7r_M4udkr8DZrPQKQNOPz4JTnNYh2AC3NDD2RP3GmxnccqUA@mail.gmail.com>
+Subject: Unhidding the partition to boot
+From: Arbiel Perlacremaz <arbiel.perlacremaz@gmail.com>
+To: grub-devel@gnu.org
+Content-Type: multipart/alternative; boundary=e89a8ff1c60e5453b404b9250090
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 98.138.90.34
+X-Received-From: 209.85.214.169
+X-Mailman-Approved-At: Sat, 18 Feb 2012 09:37:13 -0500
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,15 +46,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 17 Feb 2012 22:41:53 -0000
+X-List-Received-Date: Fri, 17 Feb 2012 08:48:11 -0000
 
-I have a Kubuntu 11.10 on an amd64 system with kernel 3.0.0-16-generic. My grub version is 1.99-12ubuntu5. My root and boot directories were on an OCZ-AGILITY2 SATA II SSD, and /home was and is on conventional SATA hard disks. All was well for several months, untile I suddenly started getting Grub error: out of disk, no boot, drops into grub rescue>.
+--e89a8ff1c60e5453b404b9250090
+Content-Type: text/plain; charset=ISO-8859-1
 
-I tried various things to no avail, then installed a conventional SATA hard disk and dd'd the root partition to it. It would not boot to the new root disk either, giving GRUB error: "ELF header smaller than expected, thereafter dropping again into grub rescue>. So, as root, I then did apt-get update; then apt-get purge grub-common grub-gfxpayload-lists grub-pc grub-pc-bin grub2 grub2-common; then reinstalled grub2 including it's dependencies. At that point and since, I can successfully boot from the conventional SATA hard disk.
+Hi
 
-My SSD remained as it had been prior to dd'ing it to the conventional SATA hard disk. Hoping to resuscitate it, I hooked it back up again and repeated the apt-get purge and install process that had worked on the conventional SATA hard disk. No dice - when trying to boot from the SSD I'm back to the original Grub error: out of disk, no boot, drops into grub rescue>.
+When a Windows partition is hidden, it turns out that trying to boot it
+will fail. This is apparently the case for Windows 7 as well as Windows XP.
 
-Is there a way to cure the grub2 out of disk error re-establish grub2 booting from the SSD?
+The hiding of the partition may result from a blunder of the user. However,
+this blunder can easily get fixed by the insertion of the command
 
-Thanks, Gus
+parttool ${root} hidden-
+
+between the search and the linux command of the menuentry
+
+I run a test, and it works perfectly.
+
+Can somebody update the /etc/grub.d/30_os-prober to distribute this
+modification.
+
+Thanks
+
+Arbiel
+
+--e89a8ff1c60e5453b404b9250090
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+
+Hi<br><br>When a Windows partition is hidden, it turns out that trying to b=
+oot it will fail. This is apparently the case for Windows 7 as well as Wind=
+ows XP. <br><br>The hiding of the partition may result from a blunder of th=
+e user. However, this blunder can easily get fixed by the insertion of the =
+command<br>
+<br>parttool ${root} hidden-<br><br>between the search and the linux comman=
+d of the menuentry<br><br>I run a test, and it works perfectly.<br><br>Can =
+somebody update the /etc/grub.d/30_os-prober to distribute this modificatio=
+n.<br>
+<br>Thanks<br><br>Arbiel<br>
+
+--e89a8ff1c60e5453b404b9250090--
 
