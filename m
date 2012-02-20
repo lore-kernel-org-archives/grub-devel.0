@@ -1,50 +1,48 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1RzXL9-0003Kd-PR
-	for mharc-grub-devel@gnu.org; Mon, 20 Feb 2012 12:47:55 -0500
-Received: from eggs.gnu.org ([140.186.70.92]:60662)
+	id 1RzcTQ-0006Fp-1d
+	for mharc-grub-devel@gnu.org; Mon, 20 Feb 2012 18:16:48 -0500
+Received: from eggs.gnu.org ([140.186.70.92]:39202)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <the.ridikulus.rat@gmail.com>) id 1RzXKy-000353-64
-	for grub-devel@gnu.org; Mon, 20 Feb 2012 12:47:52 -0500
+	(envelope-from <adrianburns1@gmail.com>) id 1RzcTM-0006Fh-Ic
+	for grub-devel@gnu.org; Mon, 20 Feb 2012 18:16:46 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <the.ridikulus.rat@gmail.com>) id 1RzXKq-0002sS-9u
-	for grub-devel@gnu.org; Mon, 20 Feb 2012 12:47:44 -0500
-Received: from mail-tul01m020-f169.google.com ([209.85.214.169]:33271)
+	(envelope-from <adrianburns1@gmail.com>) id 1RzcTI-0002Gq-4m
+	for grub-devel@gnu.org; Mon, 20 Feb 2012 18:16:44 -0500
+Received: from mail-vx0-f169.google.com ([209.85.220.169]:58912)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <the.ridikulus.rat@gmail.com>) id 1RzXKp-0002sD-8l
-	for grub-devel@gnu.org; Mon, 20 Feb 2012 12:47:36 -0500
-Received: by obbta7 with SMTP id ta7so9047274obb.0
-	for <grub-devel@gnu.org>; Mon, 20 Feb 2012 09:47:34 -0800 (PST)
-Received-SPF: pass (google.com: domain of the.ridikulus.rat@gmail.com
-	designates 10.60.7.70 as permitted sender) client-ip=10.60.7.70;
-Authentication-Results: mr.google.com; spf=pass (google.com: domain of
-	the.ridikulus.rat@gmail.com designates 10.60.7.70 as permitted
-	sender) smtp.mail=the.ridikulus.rat@gmail.com;
-	dkim=pass header.i=the.ridikulus.rat@gmail.com
-Received: from mr.google.com ([10.60.7.70])
-	by 10.60.7.70 with SMTP id h6mr9915580oea.44.1329760054256 (num_hops =
-	1); Mon, 20 Feb 2012 09:47:34 -0800 (PST)
+	(envelope-from <adrianburns1@gmail.com>) id 1RzcTH-0002Gk-Vh
+	for grub-devel@gnu.org; Mon, 20 Feb 2012 18:16:40 -0500
+Received: by vcbf13 with SMTP id f13so4856046vcb.0
+	for <grub-devel@gnu.org>; Mon, 20 Feb 2012 15:16:38 -0800 (PST)
+Received-SPF: pass (google.com: domain of adrianburns1@gmail.com designates
+	10.52.66.225 as permitted sender) client-ip=10.52.66.225; 
+Authentication-Results: mr.google.com;
+	spf=pass (google.com: domain of adrianburns1@gmail.com
+	designates 10.52.66.225 as permitted sender)
+	smtp.mail=adrianburns1@gmail.com;
+	dkim=pass header.i=adrianburns1@gmail.com
+Received: from mr.google.com ([10.52.66.225])
+	by 10.52.66.225 with SMTP id i1mr10719108vdt.65.1329779798698 (num_hops
+	= 1); Mon, 20 Feb 2012 15:16:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=mime-version:from:date:message-id:subject:to:content-type;
-	bh=IUBtBsuKuazKzKyMeDh7ybE8qdDQXemQEaqN33iawE4=;
-	b=x/ftlmHXj+HrIksRuB/gBr29BUPTCHhKB5/3xvb2F78ld0MrKZUNXoD94hgI/FkRVL
-	z73G5ltI6dxkTJPZjZN7F3DdLVtQO3p18GejCt1cSY4Qq1lyByjkW/Kzo+JDrPlGkebj
-	Q0G8WQwY1trvWZx5okTiXxMPZjr4+Se/7mIjs=
-Received: by 10.60.7.70 with SMTP id h6mr8491800oea.44.1329760054212; Mon, 20
-	Feb 2012 09:47:34 -0800 (PST)
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	bh=HeA7oUtepenH66JZsAYYV4axMLx1PalMLxCEmbe5DHY=;
+	b=bjFBUXxX2CqsUDHvkMbsWmAd9WIUxCjAZHjb05s0CXroSo2YbXK13A0k2L0u3bnfQD
+	+Y1WJZhvsBErKP+fwwF64uc9l6ZKQ48Qq7FVEG9RK8ZghyWiqHWre3SrA9Xz5JCrpwpu
+	xRuPAnsaaTVpk3kopkRYjW1nvrdY/AvXkvH0U=
 MIME-Version: 1.0
-Received: by 10.182.50.234 with HTTP; Mon, 20 Feb 2012 09:47:14 -0800 (PST)
-From: Keshav P R <the.ridikulus.rat@gmail.com>
-Date: Mon, 20 Feb 2012 23:17:14 +0530
-Message-ID: <CAMPnHXxYkjvTmRnuT7AdzCOT-Urh5jEfz98F92OE_BnK05pAyA@mail.gmail.com>
-Subject: Fix for pkgdatadir grub-mkconfig_lib in all util scripts and grub.d
-	scripts
-To: grub-devel <grub-devel@gnu.org>, 
-	=?UTF-8?Q?Vladimir_=27=CF=86=2Dcoder=2Fphcoder=27_Serbinenko?=
-	<phcoder@gmail.com>
-Content-Type: multipart/mixed; boundary=e89a8fb1f174aaf69904b968e37b
+Received: by 10.52.66.225 with SMTP id i1mr8680105vdt.65.1329779798535; Mon,
+	20 Feb 2012 15:16:38 -0800 (PST)
+Received: by 10.220.148.133 with HTTP; Mon, 20 Feb 2012 15:16:38 -0800 (PST)
+Date: Mon, 20 Feb 2012 23:16:38 +0000
+Message-ID: <CAGi1eXWPtaJXq0j0KZAZNQvH-RxNXnkq5ia-oQF1-eSGvBdi_Q@mail.gmail.com>
+Subject: GRUB2: Keeping debug symbols in an image
+From: Adrian Burns <adrianburns1@gmail.com>
+To: grub-devel@gnu.org
+Content-Type: text/plain; charset=ISO-8859-1
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 209.85.214.169
+X-Received-From: 209.85.220.169
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -57,215 +55,105 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 20 Feb 2012 17:47:52 -0000
+X-List-Received-Date: Mon, 20 Feb 2012 23:16:46 -0000
 
---e89a8fb1f174aaf69904b968e37b
-Content-Type: text/plain; charset=UTF-8
+Hi, i had sent this out to help-grub@gnu.org but perhaps its best sent to devel
 
-Hi,
-    Attached patch fixes runtime error due to sed transform used in pkgdatadir
+Im looking for GRUB2's grub-mkimage to produce an efi file for target
+execution along with a matching elf file that has all the debug
+symbols included so that i can use a debugger to step through the
+GRUB2 code. So far i see that strip is used in
+grub/grub-core/genmod.sh.in to strip debug sections from the *.o files
+as the build generates the *.mod file (i used readelf to verify this
+after commenting out the strip command below) Then in grub-mkimage.c,
+the generate_image() function appears to make no attempt to preserve
+symbols. Is there a way to tell the build system to leave modules and
+images with full symbol table and debugging information?
 
-# /_grub_/grub_uefi_x86_64/bin/grub_uefi_x86_64-mkstandalone -h
-/_grub_/grub_uefi_x86_64/bin/grub_uefi_x86_64-mkstandalone: line 46:
-/_grub_/grub_uefi_x86_64/share/grub_uefi_x86_64/grub-mkconfig_lib: No
-such file or directory
+for the image....has anyone modified grub-mkimage.c to retain debug
+symbols in generated image?
 
-File is at /_grub_/grub_uefi_x86_64/share/grub/grub-mkconfig_lib (in my case).
+thanks,
+Adrian
 
-Please apply this. Thanks in advance.
 
-Regards.
 
-Keshav
+####################################### see line 58 of
+grub/grub-core/genmod.sh.in where files get stripped
+      if test x@platform@ != xemu; then
+          @STRIP@ --strip-unneeded \
+              -K grub_mod_init -K grub_mod_fini \
+              -K _grub_mod_init -K _grub_mod_fini \
+              -R .note -R .comment $tmpfile || exit 1
+      fi
+#######################################
 
---e89a8fb1f174aaf69904b968e37b
-Content-Type: text/x-patch; charset=US-ASCII; name="grub-mkconfig_lib_pkgdatadir_fix.patch"
-Content-Disposition: attachment; 
-	filename="grub-mkconfig_lib_pkgdatadir_fix.patch"
-Content-Transfer-Encoding: base64
-X-Attachment-Id: f_gyvssuxp0
 
-Y29tbWl0IGJjZDA1YmFiZjZjYmNhZTY1NDgyNGRmY2YwZmVkYTI5OTJiMDJjYWQKQXV0aG9yOiBL
-ZXNoYXYgUCBSIDx0aGUucmlkaWt1bHVzLnJhdEBnbWFpbC5jb20+CkRhdGU6ICAgTW9uIEZlYiAy
-MCAyMzoxMTowMyAyMDEyICswNTMwCgogICAgVXNlIHBrZ2RhdGFkaXIgYW5kIG5vIHNlZCB0cmFu
-c2Zvcm0gZm9yIGFsbCAuaW4gdXRpbCBzY3JpcHRzIGFuZCBncnViLmQgc2NyaXB0cwoKZGlmZiAt
-LWdpdCBhL0NoYW5nZUxvZyBiL0NoYW5nZUxvZwppbmRleCAyMDQ5OWQ3Li5lNTBkMzk4IDEwMDY0
-NAotLS0gYS9DaGFuZ2VMb2cKKysrIGIvQ2hhbmdlTG9nCkBAIC0xLDMgKzEsMjUgQEAKKzIwMTIt
-MDItMjAgIEtlc2hhdiBQIFIgIDx0aGUucmlkaWt1bHVzLnJhdEBnbWFpbC5jb20+CisKKwkqIHV0
-aWwvZ3J1Yi1pbnN0YWxsLmluIChwa2dkYXRhZGlyKTogUmVtb3ZlIHNlZCB0cmFuc2Zvcm0uCisJ
-KiB1dGlsL2dydWIta2JkY29tcC5pbjogTGlrZXdpc2UuCisJKiB1dGlsL2dydWItbWtjb25maWcu
-aW46IExpa2V3aXNlLgorCSogdXRpbC9ncnViLW1rY29uZmlnX2xpYi5pbjogTGlrZXdpc2UuCisJ
-KiB1dGlsL2dydWItbWtuZXRkaXIuaW46IExpa2V3aXNlLgorCSogdXRpbC9ncnViLW1rcmVzY3Vl
-LmluOiBMaWtld2lzZS4KKwkqIHV0aWwvZ3J1Yi1ta3N0YW5kYWxvbmUuaW46IExpa2V3aXNlLgor
-CSogdXRpbC9ncnViLXJlYm9vdC5pbjogTGlrZXdpc2UuCisJKiB1dGlsL2dydWItc2V0LWRlZmF1
-bHQuaW46IExpa2V3aXNlLgorCSogdXRpbC9ncnViLmQvMDBfaGVhZGVyLmluOiBBZGQgcGtnZGF0
-YWRpciBhbmQgc291cmNlIAorCWdydWItbWtjb25maWdfbGliIGZyb20gdGhlcmUuCisJKiB1dGls
-L2dydWIuZC8xMF9odXJkLmluOiBMaWtld2lzZS4KKwkqIHV0aWwvZ3J1Yi5kLzEwX2lsbHVtb3Mu
-aW46IExpa2V3aXNlLgorCSogdXRpbC9ncnViLmQvMTBfa2ZyZWVic2QuaW46IExpa2V3aXNlLgor
-CSogdXRpbC9ncnViLmQvMTBfbGludXguaW46IExpa2V3aXNlLgorCSogdXRpbC9ncnViLmQvMTBf
-bmV0YnNkLmluOiBMaWtld2lzZS4KKwkqIHV0aWwvZ3J1Yi5kLzEwX3dpbmRvd3MuaW46IExpa2V3
-aXNlLgorCSogdXRpbC9ncnViLmQvMjBfbGludXhfeGVuLmluOiBMaWtld2lzZS4KKwkqIHV0aWwv
-Z3J1Yi5kLzMwX29zLXByb2Jlci5pbjogTGlrZXdpc2UuCisKIDIwMTItMDItMTkgIFNhbXVlbCBU
-aGliYXVsdCAgPHNhbXVlbC50aGliYXVsdEBlbnMtbHlvbi5vcmc+CiAKIAkqIHV0aWwvZ3J1Yi1t
-a2NvbmZpZy5pbiAoR1JVQl9DTURMSU5FX0dOVU1BQ0gpOiBFeHBvcnQgdmFyaWFibGUuCmRpZmYg
-LS1naXQgYS91dGlsL2dydWItaW5zdGFsbC5pbiBiL3V0aWwvZ3J1Yi1pbnN0YWxsLmluCmluZGV4
-IDc0N2VmMTcuLmFjY2UwNDYgMTAwNjQ0Ci0tLSBhL3V0aWwvZ3J1Yi1pbnN0YWxsLmluCisrKyBi
-L3V0aWwvZ3J1Yi1pbnN0YWxsLmluCkBAIC0zNSw3ICszNSw3IEBAIGhvc3Rfb3M9QGhvc3Rfb3NA
-CiBwa2dsaWJkaXI9IiR7bGliZGlyfS9gZWNobyAke1BBQ0tBR0VfVEFSTkFNRX0vJHt0YXJnZXRf
-Y3B1fS0ke3BsYXRmb3JtfSB8IHNlZCAke3RyYW5zZm9ybX1gIgogZGF0YWRpcj0iQGRhdGFkaXJA
-IgogaWYgWyAieCRwa2dkYXRhZGlyIiA9IHggXTsgdGhlbgotICAgIHBrZ2RhdGFkaXI9IiR7ZGF0
-YWRpcn0vYGVjaG8gQFBBQ0tBR0VfVEFSTkFNRUAgfCBzZWQgIiR7dHJhbnNmb3JtfSJgIgorICAg
-IHBrZ2RhdGFkaXI9IiR7ZGF0YWRpcn0vQFBBQ0tBR0VfVEFSTkFNRUAiCiBmaQogbG9jYWxlZGly
-PSJAZGF0YWRpckAvbG9jYWxlIgogCmRpZmYgLS1naXQgYS91dGlsL2dydWIta2JkY29tcC5pbiBi
-L3V0aWwvZ3J1Yi1rYmRjb21wLmluCmluZGV4IDM5Mzg3MzQuLjg3YzAxMDAgMTAwNjQ0Ci0tLSBh
-L3V0aWwvZ3J1Yi1rYmRjb21wLmluCisrKyBiL3V0aWwvZ3J1Yi1rYmRjb21wLmluCkBAIC04LDcg
-KzgsNyBAQCBiaW5kaXI9IkBiaW5kaXJAIgogZGF0YXJvb3RkaXI9IkBkYXRhcm9vdGRpckAiCiBk
-YXRhZGlyPSJAZGF0YWRpckAiCiBpZiBbICJ4JHBrZ2RhdGFkaXIiID0geCBdOyB0aGVuCi0gICAg
-cGtnZGF0YWRpcj0iJHtkYXRhZGlyfS9gZWNobyBAUEFDS0FHRV9UQVJOQU1FQCB8IHNlZCAiJHt0
-cmFuc2Zvcm19ImAiCisgICAgcGtnZGF0YWRpcj0iJHtkYXRhZGlyfS9AUEFDS0FHRV9UQVJOQU1F
-QCIKIGZpCiAKIGdydWJfbWtsYXlvdXQ9IiR7YmluZGlyfS9gZWNobyBncnViLW1rbGF5b3V0IHwg
-c2VkICR7dHJhbnNmb3JtfWAiCmRpZmYgLS1naXQgYS91dGlsL2dydWItbWtjb25maWcuaW4gYi91
-dGlsL2dydWItbWtjb25maWcuaW4KaW5kZXggOWM0MDUwNS4uZGZiOTgyOSAxMDA2NDQKLS0tIGEv
-dXRpbC9ncnViLW1rY29uZmlnLmluCisrKyBiL3V0aWwvZ3J1Yi1ta2NvbmZpZy5pbgpAQCAtMzIs
-NyArMzIsNyBAQCBQQUNLQUdFX1ZFUlNJT049QFBBQ0tBR0VfVkVSU0lPTkAKIGhvc3Rfb3M9QGhv
-c3Rfb3NACiBkYXRhZGlyPSJAZGF0YWRpckAiCiBpZiBbICJ4JHBrZ2RhdGFkaXIiID0geCBdOyB0
-aGVuCi0gICAgcGtnZGF0YWRpcj0iJHtkYXRhZGlyfS9gZWNobyBAUEFDS0FHRV9UQVJOQU1FQCB8
-IHNlZCAiJHt0cmFuc2Zvcm19ImAiCisgICAgcGtnZGF0YWRpcj0iJHtkYXRhZGlyfS9AUEFDS0FH
-RV9UQVJOQU1FQCIKIGZpCiBncnViX2NmZz0iIgogZ3J1Yl9ta2NvbmZpZ19kaXI9IiR7c3lzY29u
-ZmRpcn0iL2dydWIuZApkaWZmIC0tZ2l0IGEvdXRpbC9ncnViLW1rY29uZmlnX2xpYi5pbiBiL3V0
-aWwvZ3J1Yi1ta2NvbmZpZ19saWIuaW4KaW5kZXggYTMyYTJiMi4uZWYwY2Y2YyAxMDA2NDQKLS0t
-IGEvdXRpbC9ncnViLW1rY29uZmlnX2xpYi5pbgorKysgYi91dGlsL2dydWItbWtjb25maWdfbGli
-LmluCkBAIC0yMiw3ICsyMiw3IEBAIGRhdGFyb290ZGlyPSJAZGF0YXJvb3RkaXJAIgogZGF0YWRp
-cj0iQGRhdGFkaXJAIgogYmluZGlyPSJAYmluZGlyQCIKIHNiaW5kaXI9IkBzYmluZGlyQCIKLXBr
-Z2RhdGFkaXI9IiR7ZGF0YWRpcn0vYGVjaG8gIkBQQUNLQUdFX1RBUk5BTUVAIiB8IHNlZCAiJHt0
-cmFuc2Zvcm19ImAiCitwa2dkYXRhZGlyPSIke2RhdGFkaXJ9L0BQQUNLQUdFX1RBUk5BTUVAIgog
-CiBpZiB0ZXN0ICJ4JGdydWJfcHJvYmUiID0geDsgdGhlbgogICBncnViX3Byb2JlPSIke3NiaW5k
-aXJ9L2BlY2hvIGdydWItcHJvYmUgfCBzZWQgIiR7dHJhbnNmb3JtfSJgIgpkaWZmIC0tZ2l0IGEv
-dXRpbC9ncnViLW1rbmV0ZGlyLmluIGIvdXRpbC9ncnViLW1rbmV0ZGlyLmluCmluZGV4IGVlYzE3
-MGEuLjM3MjZkZGUgMTAwNjQ0Ci0tLSBhL3V0aWwvZ3J1Yi1ta25ldGRpci5pbgorKysgYi91dGls
-L2dydWItbWtuZXRkaXIuaW4KQEAgLTMxLDcgKzMxLDcgQEAgaG9zdF9vcz1AaG9zdF9vc0AKIHBr
-Z2xpYl9EQVRBPSJtb2RkZXAubHN0IGNvbW1hbmQubHN0IGZzLmxzdCBwYXJ0bWFwLmxzdCBwYXJ0
-dG9vbC5sc3QgaGFuZGxlci5sc3QgdmlkZW8ubHN0IGNyeXB0by5sc3QgdGVybWluYWwubHN0Igog
-ZGF0YWRpcj0iQGRhdGFkaXJAIgogaWYgWyAieCRwa2dkYXRhZGlyIiA9IHggXTsgdGhlbgotICAg
-IHBrZ2RhdGFkaXI9IiR7ZGF0YWRpcn0vYGVjaG8gQFBBQ0tBR0VfVEFSTkFNRUAgfCBzZWQgIiR7
-dHJhbnNmb3JtfSJgIgorICAgIHBrZ2RhdGFkaXI9IiR7ZGF0YWRpcn0vQFBBQ0tBR0VfVEFSTkFN
-RUAiCiBmaQogCiBzZWxmPWBiYXNlbmFtZSAkMGAKZGlmZiAtLWdpdCBhL3V0aWwvZ3J1Yi1ta3Jl
-c2N1ZS5pbiBiL3V0aWwvZ3J1Yi1ta3Jlc2N1ZS5pbgppbmRleCBjZDU3ZDQxLi4zM2M2M2UxIDEw
-MDY0NAotLS0gYS91dGlsL2dydWItbWtyZXNjdWUuaW4KKysrIGIvdXRpbC9ncnViLW1rcmVzY3Vl
-LmluCkBAIC0zMSw3ICszMSw3IEBAIFBBQ0tBR0VfVEFSTkFNRT1AUEFDS0FHRV9UQVJOQU1FQAog
-UEFDS0FHRV9WRVJTSU9OPUBQQUNLQUdFX1ZFUlNJT05ACiBkYXRhZGlyPSJAZGF0YWRpckAiCiBp
-ZiBbICJ4JHBrZ2RhdGFkaXIiID0geCBdOyB0aGVuCi0gICAgcGtnZGF0YWRpcj0iJHtkYXRhZGly
-fS9gZWNobyBAUEFDS0FHRV9UQVJOQU1FQCB8IHNlZCAiJHt0cmFuc2Zvcm19ImAiCisgICAgcGtn
-ZGF0YWRpcj0iJHtkYXRhZGlyfS9AUEFDS0FHRV9UQVJOQU1FQCIKIGZpCiBwa2dsaWJfREFUQT0i
-bW9kZGVwLmxzdCBjb21tYW5kLmxzdCBmcy5sc3QgcGFydG1hcC5sc3QgcGFydHRvb2wubHN0IGhh
-bmRsZXIubHN0IHZpZGVvLmxzdCBjcnlwdG8ubHN0IHRlcm1pbmFsLmxzdCIKIApkaWZmIC0tZ2l0
-IGEvdXRpbC9ncnViLW1rc3RhbmRhbG9uZS5pbiBiL3V0aWwvZ3J1Yi1ta3N0YW5kYWxvbmUuaW4K
-aW5kZXggMjM1MTQ3Ny4uZjU1NGZjOSAxMDA2NDQKLS0tIGEvdXRpbC9ncnViLW1rc3RhbmRhbG9u
-ZS5pbgorKysgYi91dGlsL2dydWItbWtzdGFuZGFsb25lLmluCkBAIC0zMiw3ICszMiw3IEBAIFBB
-Q0tBR0VfVkVSU0lPTj1AUEFDS0FHRV9WRVJTSU9OQAogcGtnbGliX0RBVEE9Im1vZGRlcC5sc3Qg
-Y29tbWFuZC5sc3QgZnMubHN0IHBhcnRtYXAubHN0IHBhcnR0b29sLmxzdCBoYW5kbGVyLmxzdCB2
-aWRlby5sc3QgY3J5cHRvLmxzdCB0ZXJtaW5hbC5sc3QiCiBkYXRhZGlyPSJAZGF0YWRpckAiCiBp
-ZiBbICJ4JHBrZ2RhdGFkaXIiID0geCBdOyB0aGVuCi0gICAgcGtnZGF0YWRpcj0iJHtkYXRhZGly
-fS9gZWNobyBAUEFDS0FHRV9UQVJOQU1FQCB8IHNlZCAiJHt0cmFuc2Zvcm19ImAiCisgICAgcGtn
-ZGF0YWRpcj0iJHtkYXRhZGlyfS9AUEFDS0FHRV9UQVJOQU1FQCIKIGZpCiAKIHNlbGY9YGJhc2Vu
-YW1lICQwYApkaWZmIC0tZ2l0IGEvdXRpbC9ncnViLXJlYm9vdC5pbiBiL3V0aWwvZ3J1Yi1yZWJv
-b3QuaW4KaW5kZXggMWRmYTM4Mi4uNjkyZmU1YiAxMDA2NDQKLS0tIGEvdXRpbC9ncnViLXJlYm9v
-dC5pbgorKysgYi91dGlsL2dydWItcmVib290LmluCkBAIC0yNyw3ICsyNyw3IEBAIFBBQ0tBR0Vf
-VkVSU0lPTj1AUEFDS0FHRV9WRVJTSU9OQAogZGF0YXJvb3RkaXI9IkBkYXRhcm9vdGRpckAiCiBk
-YXRhZGlyPSJAZGF0YWRpckAiCiBpZiBbICJ4JHBrZ2RhdGFkaXIiID0geCBdOyB0aGVuCi0gICAg
-cGtnZGF0YWRpcj0iJHtkYXRhZGlyfS9gZWNobyBAUEFDS0FHRV9UQVJOQU1FQCB8IHNlZCAiJHt0
-cmFuc2Zvcm19ImAiCisgICAgcGtnZGF0YWRpcj0iJHtkYXRhZGlyfS9AUEFDS0FHRV9UQVJOQU1F
-QCIKIGZpCiAKIHNlbGY9YGJhc2VuYW1lICQwYApkaWZmIC0tZ2l0IGEvdXRpbC9ncnViLXNldC1k
-ZWZhdWx0LmluIGIvdXRpbC9ncnViLXNldC1kZWZhdWx0LmluCmluZGV4IDQ5ZTdhNGQuLjA0MDY1
-YzUgMTAwNjQ0Ci0tLSBhL3V0aWwvZ3J1Yi1zZXQtZGVmYXVsdC5pbgorKysgYi91dGlsL2dydWIt
-c2V0LWRlZmF1bHQuaW4KQEAgLTI3LDcgKzI3LDcgQEAgUEFDS0FHRV9WRVJTSU9OPUBQQUNLQUdF
-X1ZFUlNJT05ACiBkYXRhcm9vdGRpcj0iQGRhdGFyb290ZGlyQCIKIGRhdGFkaXI9IkBkYXRhZGly
-QCIKIGlmIFsgIngkcGtnZGF0YWRpciIgPSB4IF07IHRoZW4KLSAgICBwa2dkYXRhZGlyPSIke2Rh
-dGFkaXJ9L2BlY2hvIEBQQUNLQUdFX1RBUk5BTUVAIHwgc2VkICIke3RyYW5zZm9ybX0iYCIKKyAg
-ICBwa2dkYXRhZGlyPSIke2RhdGFkaXJ9L0BQQUNLQUdFX1RBUk5BTUVAIgogZmkKIAogc2VsZj1g
-YmFzZW5hbWUgJDBgCmRpZmYgLS1naXQgYS91dGlsL2dydWIuZC8wMF9oZWFkZXIuaW4gYi91dGls
-L2dydWIuZC8wMF9oZWFkZXIuaW4KaW5kZXggZDliY2MxNS4uNjk0YWU0MyAxMDA2NDQKLS0tIGEv
-dXRpbC9ncnViLmQvMDBfaGVhZGVyLmluCisrKyBiL3V0aWwvZ3J1Yi5kLzAwX2hlYWRlci5pbgpA
-QCAtMjQsOCArMjQsMTIgQEAgZXhlY19wcmVmaXg9IkBleGVjX3ByZWZpeEAiCiBkYXRhcm9vdGRp
-cj0iQGRhdGFyb290ZGlyQCIKIGxvY2FsZV9kaXI9YGVjaG8gJHtHUlVCX1BSRUZJWH0vbG9jYWxl
-IHwgc2VkICR7dHJhbnNmb3JtfWAKIGdydWJfbGFuZz1gZWNobyAkTEFORyB8IGN1dCAtZCAuIC1m
-IDFgCitkYXRhZGlyPSJAZGF0YWRpckAiCitpZiBbICJ4JHBrZ2RhdGFkaXIiID0geCBdOyB0aGVu
-CisgICAgcGtnZGF0YWRpcj0iJHtkYXRhZGlyfS9AUEFDS0FHRV9UQVJOQU1FQCIKK2ZpCiAKLS4g
-IkBkYXRhZGlyQC9AUEFDS0FHRUAvZ3J1Yi1ta2NvbmZpZ19saWIiCisuICIke3BrZ2RhdGFkaXJ9
-L2dydWItbWtjb25maWdfbGliIgogCiAjIERvIHRoaXMgYXMgZWFybHkgYXMgcG9zc2libGUsIHNp
-bmNlIG90aGVyIGNvbW1hbmRzIG1pZ2h0IGRlcGVuZCBvbiBpdC4KICMgKGUuZy4gdGhlIGBsb2Fk
-Zm9udCcgY29tbWFuZCBtaWdodCBuZWVkIGx2bSBvciByYWlkIG1vZHVsZXMpCmRpZmYgLS1naXQg
-YS91dGlsL2dydWIuZC8xMF9odXJkLmluIGIvdXRpbC9ncnViLmQvMTBfaHVyZC5pbgppbmRleCA2
-YTBkMjJiLi45ODBhM2QzIDEwMDY0NAotLS0gYS91dGlsL2dydWIuZC8xMF9odXJkLmluCisrKyBi
-L3V0aWwvZ3J1Yi5kLzEwX2h1cmQuaW4KQEAgLTIwLDcgKzIwLDEyIEBAIHNldCAtZQogcHJlZml4
-PSJAcHJlZml4QCIKIGV4ZWNfcHJlZml4PSJAZXhlY19wcmVmaXhAIgogZGF0YXJvb3RkaXI9IkBk
-YXRhcm9vdGRpckAiCi0uICJAZGF0YWRpckAvQFBBQ0tBR0VAL2dydWItbWtjb25maWdfbGliIgor
-ZGF0YWRpcj0iQGRhdGFkaXJAIgoraWYgWyAieCRwa2dkYXRhZGlyIiA9IHggXTsgdGhlbgorICAg
-IHBrZ2RhdGFkaXI9IiR7ZGF0YWRpcn0vQFBBQ0tBR0VfVEFSTkFNRUAiCitmaQorCisuICIke3Br
-Z2RhdGFkaXJ9L2dydWItbWtjb25maWdfbGliIgogCiBDTEFTUz0iLS1jbGFzcyBnbnUgLS1jbGFz
-cyBvcyIKIApkaWZmIC0tZ2l0IGEvdXRpbC9ncnViLmQvMTBfaWxsdW1vcy5pbiBiL3V0aWwvZ3J1
-Yi5kLzEwX2lsbHVtb3MuaW4KaW5kZXggYTRiZTdiYS4uZWFjMWQzNSAxMDA2NDQKLS0tIGEvdXRp
-bC9ncnViLmQvMTBfaWxsdW1vcy5pbgorKysgYi91dGlsL2dydWIuZC8xMF9pbGx1bW9zLmluCkBA
-IC0yMCw3ICsyMCwxMiBAQCBzZXQgLWUKIHByZWZpeD0iQHByZWZpeEAiCiBleGVjX3ByZWZpeD0i
-QGV4ZWNfcHJlZml4QCIKIGRhdGFyb290ZGlyPSJAZGF0YXJvb3RkaXJAIgotLiAiQGRhdGFkaXJA
-L0BQQUNLQUdFQC9ncnViLW1rY29uZmlnX2xpYiIKK2RhdGFkaXI9IkBkYXRhZGlyQCIKK2lmIFsg
-IngkcGtnZGF0YWRpciIgPSB4IF07IHRoZW4KKyAgICBwa2dkYXRhZGlyPSIke2RhdGFkaXJ9L0BQ
-QUNLQUdFX1RBUk5BTUVAIgorZmkKKworLiAiJHtwa2dkYXRhZGlyfS9ncnViLW1rY29uZmlnX2xp
-YiIKIAogZXhwb3J0IFRFWFRET01BSU49QFBBQ0tBR0VACiBleHBvcnQgVEVYVERPTUFJTkRJUj0i
-QGxvY2FsZWRpckAiCmRpZmYgLS1naXQgYS91dGlsL2dydWIuZC8xMF9rZnJlZWJzZC5pbiBiL3V0
-aWwvZ3J1Yi5kLzEwX2tmcmVlYnNkLmluCmluZGV4IGMzMTU1MTIuLmQ5Yjk2YjUgMTAwNjQ0Ci0t
-LSBhL3V0aWwvZ3J1Yi5kLzEwX2tmcmVlYnNkLmluCisrKyBiL3V0aWwvZ3J1Yi5kLzEwX2tmcmVl
-YnNkLmluCkBAIC0yMCw3ICsyMCwxMiBAQCBzZXQgLWUKIHByZWZpeD0iQHByZWZpeEAiCiBleGVj
-X3ByZWZpeD0iQGV4ZWNfcHJlZml4QCIKIGRhdGFyb290ZGlyPSJAZGF0YXJvb3RkaXJAIgotLiAi
-QGRhdGFkaXJAL0BQQUNLQUdFQC9ncnViLW1rY29uZmlnX2xpYiIKK2RhdGFkaXI9IkBkYXRhZGly
-QCIKK2lmIFsgIngkcGtnZGF0YWRpciIgPSB4IF07IHRoZW4KKyAgICBwa2dkYXRhZGlyPSIke2Rh
-dGFkaXJ9L0BQQUNLQUdFX1RBUk5BTUVAIgorZmkKKworLiAiJHtwa2dkYXRhZGlyfS9ncnViLW1r
-Y29uZmlnX2xpYiIKIAogZXhwb3J0IFRFWFRET01BSU49QFBBQ0tBR0VACiBleHBvcnQgVEVYVERP
-TUFJTkRJUj0iQGxvY2FsZWRpckAiCmRpZmYgLS1naXQgYS91dGlsL2dydWIuZC8xMF9saW51eC5p
-biBiL3V0aWwvZ3J1Yi5kLzEwX2xpbnV4LmluCmluZGV4IGJjNzM4ZjIuLjRlOTU0NzUgMTAwNjQ0
-Ci0tLSBhL3V0aWwvZ3J1Yi5kLzEwX2xpbnV4LmluCisrKyBiL3V0aWwvZ3J1Yi5kLzEwX2xpbnV4
-LmluCkBAIC0yMCw4ICsyMCwxMiBAQCBzZXQgLWUKIHByZWZpeD0iQHByZWZpeEAiCiBleGVjX3By
-ZWZpeD0iQGV4ZWNfcHJlZml4QCIKIGRhdGFyb290ZGlyPSJAZGF0YXJvb3RkaXJAIgorZGF0YWRp
-cj0iQGRhdGFkaXJAIgoraWYgWyAieCRwa2dkYXRhZGlyIiA9IHggXTsgdGhlbgorICAgIHBrZ2Rh
-dGFkaXI9IiR7ZGF0YWRpcn0vQFBBQ0tBR0VfVEFSTkFNRUAiCitmaQogCi0uICJAZGF0YWRpckAv
-QFBBQ0tBR0VAL2dydWItbWtjb25maWdfbGliIgorLiAiJHtwa2dkYXRhZGlyfS9ncnViLW1rY29u
-ZmlnX2xpYiIKIAogZXhwb3J0IFRFWFRET01BSU49QFBBQ0tBR0VACiBleHBvcnQgVEVYVERPTUFJ
-TkRJUj0iQGxvY2FsZWRpckAiCmRpZmYgLS1naXQgYS91dGlsL2dydWIuZC8xMF9uZXRic2QuaW4g
-Yi91dGlsL2dydWIuZC8xMF9uZXRic2QuaW4KaW5kZXggMjM2ODQyZC4uYjYwMmFiMSAxMDA2NDQK
-LS0tIGEvdXRpbC9ncnViLmQvMTBfbmV0YnNkLmluCisrKyBiL3V0aWwvZ3J1Yi5kLzEwX25ldGJz
-ZC5pbgpAQCAtMjAsNyArMjAsMTIgQEAgc2V0IC1lCiBwcmVmaXg9IkBwcmVmaXhAIgogZXhlY19w
-cmVmaXg9IkBleGVjX3ByZWZpeEAiCiBkYXRhcm9vdGRpcj0iQGRhdGFyb290ZGlyQCIKLS4gIkBk
-YXRhZGlyQC9AUEFDS0FHRUAvZ3J1Yi1ta2NvbmZpZ19saWIiCitkYXRhZGlyPSJAZGF0YWRpckAi
-CitpZiBbICJ4JHBrZ2RhdGFkaXIiID0geCBdOyB0aGVuCisgICAgcGtnZGF0YWRpcj0iJHtkYXRh
-ZGlyfS9AUEFDS0FHRV9UQVJOQU1FQCIKK2ZpCisKKy4gIiR7cGtnZGF0YWRpcn0vZ3J1Yi1ta2Nv
-bmZpZ19saWIiCiAKIGV4cG9ydCBURVhURE9NQUlOPUBQQUNLQUdFQAogZXhwb3J0IFRFWFRET01B
-SU5ESVI9IkBsb2NhbGVkaXJAIgpkaWZmIC0tZ2l0IGEvdXRpbC9ncnViLmQvMTBfd2luZG93cy5p
-biBiL3V0aWwvZ3J1Yi5kLzEwX3dpbmRvd3MuaW4KaW5kZXggNGQ4MzMxZC4uMDI1MDNlYyAxMDA2
-NDQKLS0tIGEvdXRpbC9ncnViLmQvMTBfd2luZG93cy5pbgorKysgYi91dGlsL2dydWIuZC8xMF93
-aW5kb3dzLmluCkBAIC0yMCw4ICsyMCwxMiBAQCBzZXQgLWUKIHByZWZpeD0iQHByZWZpeEAiCiBl
-eGVjX3ByZWZpeD0iQGV4ZWNfcHJlZml4QCIKIGRhdGFyb290ZGlyPSJAZGF0YXJvb3RkaXJAIgor
-ZGF0YWRpcj0iQGRhdGFkaXJAIgoraWYgWyAieCRwa2dkYXRhZGlyIiA9IHggXTsgdGhlbgorICAg
-IHBrZ2RhdGFkaXI9IiR7ZGF0YWRpcn0vQFBBQ0tBR0VfVEFSTkFNRUAiCitmaQogCi0uICJAZGF0
-YWRpckAvQFBBQ0tBR0VAL2dydWItbWtjb25maWdfbGliIgorLiAiJHtwa2dkYXRhZGlyfS9ncnVi
-LW1rY29uZmlnX2xpYiIKIAogY2FzZSAiYHVuYW1lIDI+L2Rldi9udWxsYCIgaW4KICAgQ1lHV0lO
-KikgIDs7CmRpZmYgLS1naXQgYS91dGlsL2dydWIuZC8yMF9saW51eF94ZW4uaW4gYi91dGlsL2dy
-dWIuZC8yMF9saW51eF94ZW4uaW4KaW5kZXggNTY3NzFhYi4uOWI1YjBkZCAxMDA2NDQKLS0tIGEv
-dXRpbC9ncnViLmQvMjBfbGludXhfeGVuLmluCisrKyBiL3V0aWwvZ3J1Yi5kLzIwX2xpbnV4X3hl
-bi5pbgpAQCAtMjAsOCArMjAsMTIgQEAgc2V0IC1lCiBwcmVmaXg9IkBwcmVmaXhAIgogZXhlY19w
-cmVmaXg9IkBleGVjX3ByZWZpeEAiCiBkYXRhcm9vdGRpcj0iQGRhdGFyb290ZGlyQCIKK2RhdGFk
-aXI9IkBkYXRhZGlyQCIKK2lmIFsgIngkcGtnZGF0YWRpciIgPSB4IF07IHRoZW4KKyAgICBwa2dk
-YXRhZGlyPSIke2RhdGFkaXJ9L0BQQUNLQUdFX1RBUk5BTUVAIgorZmkKIAotLiAiQGRhdGFkaXJA
-L0BQQUNLQUdFQC9ncnViLW1rY29uZmlnX2xpYiIKKy4gIiR7cGtnZGF0YWRpcn0vZ3J1Yi1ta2Nv
-bmZpZ19saWIiCiAKIGV4cG9ydCBURVhURE9NQUlOPUBQQUNLQUdFQAogZXhwb3J0IFRFWFRET01B
-SU5ESVI9IkBsb2NhbGVkaXJAIgpkaWZmIC0tZ2l0IGEvdXRpbC9ncnViLmQvMzBfb3MtcHJvYmVy
-LmluIGIvdXRpbC9ncnViLmQvMzBfb3MtcHJvYmVyLmluCmluZGV4IDYzODAwYzEuLjYyMDcyZGMg
-MTAwNjQ0Ci0tLSBhL3V0aWwvZ3J1Yi5kLzMwX29zLXByb2Jlci5pbgorKysgYi91dGlsL2dydWIu
-ZC8zMF9vcy1wcm9iZXIuaW4KQEAgLTIwLDggKzIwLDEyIEBAIHNldCAtZQogcHJlZml4PSJAcHJl
-Zml4QCIKIGV4ZWNfcHJlZml4PSJAZXhlY19wcmVmaXhAIgogZGF0YXJvb3RkaXI9IkBkYXRhcm9v
-dGRpckAiCitkYXRhZGlyPSJAZGF0YWRpckAiCitpZiBbICJ4JHBrZ2RhdGFkaXIiID0geCBdOyB0
-aGVuCisgICAgcGtnZGF0YWRpcj0iJHtkYXRhZGlyfS9AUEFDS0FHRV9UQVJOQU1FQCIKK2ZpCiAK
-LS4gIkBkYXRhZGlyQC9AUEFDS0FHRUAvZ3J1Yi1ta2NvbmZpZ19saWIiCisuICIke3BrZ2RhdGFk
-aXJ9L2dydWItbWtjb25maWdfbGliIgogCiBpZiBbICJ4JHtHUlVCX0RJU0FCTEVfT1NfUFJPQkVS
-fSIgPSAieHRydWUiIF07IHRoZW4KICAgZXhpdCAwCg==
---e89a8fb1f174aaf69904b968e37b--
+####################################### debug sections have been
+stripped in *.mod files
+> objdump -h grub-core/fat.mod
+
+grub-core/fat.mod:     file format elf32-i386
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+ 0 .text         00000e56  00000000  00000000  00000034  2**2
+                CONTENTS, ALLOC, LOAD, RELOC, READONLY, CODE
+ 1 .rodata.str1.1 00000099  00000000  00000000  00000e8a  2**0
+                CONTENTS, ALLOC, LOAD, READONLY, DATA
+ 2 .data         00000024  00000000  00000000  00000f24  2**2
+                CONTENTS, ALLOC, LOAD, RELOC, DATA
+ 3 .module_license 0000000f  00000000  00000000  00000f48  2**2
+                CONTENTS, ALLOC, LOAD, DATA
+ 4 .bss          00000004  00000000  00000000  00000f58  2**2
+                ALLOC
+ 5 .comment.SUSE.OPTs 00000006  00000000  00000000  00000f58  2**0
+                CONTENTS, READONLY
+ 6 .note.GNU-stack 00000000  00000000  00000000  00000f5e  2**0
+                CONTENTS, READONLY, CODE
+ 7 .modname      00000004  00000000  00000000  00000f5e  2**0
+                CONTENTS, READONLY
+
+
+
+
+####################################### debug sections are being
+compiled into *.o files
+> readelf -e grub-core/fs/fat_module-fat.o
+...
+...
+Section Headers:
+ [Nr] Name              Type            Addr     Off    Size   ES Flg Lk Inf Al
+ [ 0]                   NULL            00000000 000000 000000 00      0   0  0
+ [ 1] .text             PROGBITS        00000000 000034 000e56 00  AX  0   0  4
+ [ 2] .rel.text         REL             00000000 0059ec 000348 08     26   1  4
+ [ 3] .data             PROGBITS        00000000 000e8c 000024 00  WA  0   0  4
+ [ 4] .rel.data         REL             00000000 005d34 000038 08     26   3  4
+ [ 5] .bss              NOBITS          00000000 000eb0 000004 00  WA  0   0  4
+ [ 6] .debug_abbrev     PROGBITS        00000000 000eb0 0003ea 00      0   0  1
+ [ 7] .debug_info       PROGBITS        00000000 00129a 0018aa 00      0   0  1
+ [ 8] .rel.debug_info   REL             00000000 005d6c 000fc0 08     26   7  4
+ [ 9] .debug_line       PROGBITS        00000000 002b44 000360 00      0   0  1
+ [10] .rel.debug_line   REL             00000000 006d2c 000008 08     26   9  4
+ [11] .rodata.str1.1    PROGBITS        00000000 002ea4 000099 01 AMS  0   0  1
+ [12] .module_license   PROGBITS        00000000 002f40 00000f 00  WA  0   0  4
+ [13] .debug_frame      PROGBITS        00000000 002f50 000260 00      0   0  4
+ [14] .rel.debug_frame  REL             00000000 006d34 000100 08     26  13  4
+ [15] .debug_loc        PROGBITS        00000000 0031b0 000e4f 00      0   0  1
+ [16] .debug_pubnames   PROGBITS        00000000 003fff 000036 00      0   0  1
+ [17] .rel.debug_pubnam REL             00000000 006e34 000008 08     26  16  4
+ [18] .debug_aranges    PROGBITS        00000000 004035 000020 00      0   0  1
+ [19] .rel.debug_arange REL             00000000 006e3c 000010 08     26  18  4
+ [20] .debug_ranges     PROGBITS        00000000 004055 000060 00      0   0  1
+ [21] .debug_str        PROGBITS        00000000 0040b5 000de1 01  MS  0   0  1
+ [22] .comment          PROGBITS        00000000 004e96 00003a 01  MS  0   0  1
+ [23] .comment.SUSE.OPT PROGBITS        00000000 004ed0 000006 01  MS  0   0  1
+ [24] .note.GNU-stack   PROGBITS        00000000 004ed6 000000 00   X  0   0  1
+ [25] .shstrtab         STRTAB          00000000 004ed6 000109 00      0   0  1
+ [26] .symtab           SYMTAB          00000000 005440 000390 10     27  36  4
+ [27] .strtab           STRTAB          00000000 0057d0 00021c 00      0   0  1
+Key to Flags:
+ W (write), A (alloc), X (execute), M (merge), S (strings)
+ I (info), L (link order), G (group), x (unknown)
+ O (extra OS processing required) o (OS specific), p (processor specific)
 
