@@ -1,61 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1RzwKz-0000RD-2G
-	for mharc-grub-devel@gnu.org; Tue, 21 Feb 2012 15:29:25 -0500
-Received: from eggs.gnu.org ([140.186.70.92]:52746)
+	id 1Rzxtf-00078Y-Pt
+	for mharc-grub-devel@gnu.org; Tue, 21 Feb 2012 17:09:19 -0500
+Received: from eggs.gnu.org ([140.186.70.92]:59896)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1RzwKt-0000R7-Bx
-	for grub-devel@gnu.org; Tue, 21 Feb 2012 15:29:23 -0500
+	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1RzxRn-0000vh-Fl
+	for grub-devel@gnu.org; Tue, 21 Feb 2012 16:40:41 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1RzwKo-000074-HI
-	for grub-devel@gnu.org; Tue, 21 Feb 2012 15:29:19 -0500
-Received: from mail-ee0-f41.google.com ([74.125.83.41]:35650)
+	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1RzxRc-0005pj-26
+	for grub-devel@gnu.org; Tue, 21 Feb 2012 16:40:31 -0500
+Received: from physclub.uwaterloo.ca ([129.97.134.17]:40361
+	helo=caffeine.csclub.uwaterloo.ca)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1RzwKo-00006t-65
-	for grub-devel@gnu.org; Tue, 21 Feb 2012 15:29:14 -0500
-Received: by eekc13 with SMTP id c13so2969089eek.0
-	for <grub-devel@gnu.org>; Tue, 21 Feb 2012 12:29:13 -0800 (PST)
-Received-SPF: pass (google.com: domain of phcoder@gmail.com designates
-	10.14.119.202 as permitted sender) client-ip=10.14.119.202; 
-Authentication-Results: mr.google.com;
-	spf=pass (google.com: domain of phcoder@gmail.com
-	designates 10.14.119.202 as permitted sender)
-	smtp.mail=phcoder@gmail.com;
-	dkim=pass header.i=phcoder@gmail.com
-Received: from mr.google.com ([10.14.119.202])
-	by 10.14.119.202 with SMTP id n50mr13889122eeh.120.1329856153343
-	(num_hops = 1); Tue, 21 Feb 2012 12:29:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=IsemSDPBMZWc70iwCQDFYz+Tg6JPak6ka2D9zWr2ixo=;
-	b=Vpm69rjQkXi3kZ1wAuD0EcdkXGJ0lfiWeo2OBDy9GQBxvqLrLKqgTZ9L5UAbwaFhar
-	U4p3qVlnA/y/PwuB4x0dg7K7NcixoOmsHLQddSTa3fd2nTGg9HzuDNIscgm/L8BcImKa
-	iCZ9836Vhr5ck0T0hDa+kd+3L9vqLpGMXIy6E=
-Received: by 10.14.119.202 with SMTP id n50mr11088443eeh.120.1329856153277;
-	Tue, 21 Feb 2012 12:29:13 -0800 (PST)
-Received: from debian.x201.phnet (85-234.197-178.cust.bluewin.ch.
-	[178.197.234.85])
-	by mx.google.com with ESMTPS id c16sm93934739eei.1.2012.02.21.12.29.10
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Tue, 21 Feb 2012 12:29:12 -0800 (PST)
-Message-ID: <4F43FE94.3040401@gmail.com>
-Date: Tue, 21 Feb 2012 21:29:08 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:8.0) Gecko/20120216 Icedove/8.0
-MIME-Version: 1.0
+	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1RzxRb-0005p3-E2
+	for grub-devel@gnu.org; Tue, 21 Feb 2012 16:40:20 -0500
+Received: by caffeine.csclub.uwaterloo.ca (Postfix, from userid 20367)
+	id 1C5D21A65; Tue, 21 Feb 2012 16:40:14 -0500 (EST)
+Date: Tue, 21 Feb 2012 16:40:14 -0500
 To: The development of GNU GRUB <grub-devel@gnu.org>
 Subject: Re: Lists and aliasing (Re: Freeze on 27 February)
+Message-ID: <20120221214014.GA28036@caffeine.csclub.uwaterloo.ca>
 References: <4F43C25C.2040106@gmail.com>
 	<20120221161943.GI27742@caffeine.csclub.uwaterloo.ca>
 	<4F43CFD0.3010703@gmail.com>
 	<20120221184627.GK27742@caffeine.csclub.uwaterloo.ca>
 	<20120221195838.GA24235@caffeine.csclub.uwaterloo.ca>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="wRRV7LY7NUeQGEoC"
+Content-Disposition: inline
 In-Reply-To: <20120221195838.GA24235@caffeine.csclub.uwaterloo.ca>
-Content-Type: multipart/mixed; boundary="------------050305010600020007020308"
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 74.125.83.41
+User-Agent: Mutt/1.5.20 (2009-06-14)
+From: lsorense@csclub.uwaterloo.ca (Lennart Sorensen)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-Received-From: 129.97.134.17
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -68,408 +44,1054 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 21 Feb 2012 20:29:24 -0000
+X-List-Received-Date: Tue, 21 Feb 2012 22:09:17 -0000
 
-This is a multi-part message in MIME format.
---------------050305010600020007020308
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
 
-On 21.02.2012 20:58, Lennart Sorensen wrote:
-> On Tue, Feb 21, 2012 at 01:46:27PM -0500, Lennart Sorensen wrote:
->> That actually seems to have done it.  I am still trying to wrap my head
->> around why that made a difference since it appears to be identical code
->> moved somewhere else.  It isn't inlined anymore, but should that make
->> a big difference?
->>
->> Only 509 warnings left (down from 5000 or so).
+--wRRV7LY7NUeQGEoC
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+
+On Tue, Feb 21, 2012 at 02:58:38PM -0500,  wrote:
 > Using gcc 4.6 drops that to 199 warnings, so gcc 4.4 is a bit more whiny
 > than 4.6.
->
 
+60% of those warnings are for three functions in argp.h not having
+prototypes.  After stupidly adding those prototypes (there might be a
+better way to handle it than I did), the warnings with gcc 4.6 drops to
+about 80.
+
+Here is the trimmed down log of just the compile commands that had
+warnings using gcc 4.6 which did not involve argp.h prototypes.
 
 -- 
-Regards
-Vladimir 'φ-coder/phcoder' Serbinenko
+Len Sorensen
 
-
---------------050305010600020007020308
-Content-Type: text/x-diff;
- name="warn.diff"
+--wRRV7LY7NUeQGEoC
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: attachment; filename="build.gcc46.warnings.log"
 Content-Transfer-Encoding: quoted-printable
-Content-Disposition: attachment;
- filename="warn.diff"
 
-diff --exclude Makefile.util.am --exclude Makefile.in --exclude grub.info=
- --exclude configure --exclude aclocal.m4 --exclude '*autom4te.cache*' -u=
-r mainline/configure.ac mainline-mod/configure.ac
---- mainline/configure.ac	2012-02-21 14:29:15.000000000 +0100
-+++ mainline-mod/configure.ac	2012-02-21 20:18:57.327763779 +0100
-@@ -377,7 +377,7 @@
- LIBS=3D""
-=20
- # debug flags.
--WARN_FLAGS=3D"-Wall -W -Wshadow -Wold-style-declaration -Wold-style-defi=
-nition -Wpointer-arith -Wundef -Wextra -Waddress -Warray-bounds -Wattribu=
-tes -Wbuiltin-macro-redefined -Wcast-align -Wchar-subscripts -Wclobbered =
--Wcomment -Wcoverage-mismatch -Wdeprecated -Wdeprecated-declarations -Wdi=
-sabled-optimization -Wdiv-by-zero -Wempty-body -Wendif-labels -Wfloat-equ=
-al -Wformat-contains-nul -Wformat-extra-args -Wformat-security -Wformat-y=
-2k -Wignored-qualifiers -Wimplicit -Wimplicit-function-declaration -Wimpl=
-icit-int -Winit-self -Wint-to-pointer-cast -Winvalid-pch -Wunsafe-loop-op=
-timizations -Wlogical-op -Wmain -Wmissing-braces -Wmissing-field-initiali=
-zers -Wmissing-format-attribute -Wmissing-noreturn -Wmudflap -Wmultichar =
--Wnonnull -Woverflow -Wpacked-bitfield-compat -Wparentheses -Wpointer-ari=
-th -Wpointer-to-int-cast -Wreturn-type -Wsequence-point -Wshadow -Wsign-c=
-ompare -Wstack-protector -Wstrict-aliasing -Wswitch -Wsync-nand -Wtrigrap=
-hs  -Wtype-limits -Wundef -Wuninitialized -Wunknown-pragmas -Wunreachable=
--code -Wunused -Wunused-function -Wunused-label -Wunused-parameter -Wunus=
-ed-result -Wunused-value  -Wunused-variable -Wvariadic-macros -Wvolatile-=
-register-var -Wwrite-strings -Wmissing-declarations -Wmissing-parameter-t=
-ype  -Wmissing-prototypes -Wnested-externs -Wstrict-prototypes -Wpointer-=
-sign"
-+WARN_FLAGS=3D"-Wall -W -Wshadow -Wold-style-declaration -Wold-style-defi=
-nition -Wpointer-arith -Wundef -Wextra -Waddress -Warray-bounds -Wattribu=
-tes -Wbuiltin-macro-redefined -Wcast-align -Wchar-subscripts -Wclobbered =
--Wcomment -Wcoverage-mismatch -Wdeprecated -Wdeprecated-declarations -Wdi=
-sabled-optimization -Wdiv-by-zero -Wempty-body -Wendif-labels -Wfloat-equ=
-al -Wformat-contains-nul -Wformat-extra-args -Wformat-security -Wformat-y=
-2k -Wignored-qualifiers -Wimplicit -Wimplicit-function-declaration -Wimpl=
-icit-int -Winit-self -Wint-to-pointer-cast -Winvalid-pch -Wunsafe-loop-op=
-timizations -Wlogical-op -Wmain -Wmissing-braces -Wmissing-field-initiali=
-zers -Wmissing-format-attribute -Wmissing-noreturn -Wmudflap -Wmultichar =
--Wnonnull -Woverflow -Wpacked-bitfield-compat -Wparentheses -Wpointer-ari=
-th -Wpointer-to-int-cast -Wreturn-type -Wsequence-point -Wshadow -Wsign-c=
-ompare -Wstrict-aliasing -Wswitch -Wsync-nand -Wtrigraphs  -Wtype-limits =
--Wundef -Wuninitialized -Wunknown-pragmas -Wunused -Wunused-function -Wun=
-used-label -Wunused-parameter -Wunused-result -Wunused-value  -Wunused-va=
-riable -Wvariadic-macros -Wvolatile-register-var -Wwrite-strings -Wmissin=
-g-declarations -Wmissing-parameter-type  -Wmissing-prototypes -Wnested-ex=
-terns -Wstrict-prototypes -Wpointer-sign"
- HOST_CFLAGS=3D"$HOST_CFLAGS $WARN_FLAGS"
- TARGET_CFLAGS=3D"$TARGET_CFLAGS $WARN_FLAGS -g -Wredundant-decls -Wmissi=
-ng-prototypes"
- TARGET_CCASFLAGS=3D"$TARGET_CCASFLAGS -g"
-diff --exclude Makefile.util.am --exclude Makefile.in --exclude grub.info=
- --exclude configure --exclude aclocal.m4 --exclude '*autom4te.cache*' -u=
-r mainline/grub-core/commands/testload.c mainline-mod/grub-core/commands/=
-testload.c
---- mainline/grub-core/commands/testload.c	2012-02-08 00:13:14.000000000 =
-+0100
-+++ mainline-mod/grub-core/commands/testload.c	2012-02-21 20:57:08.003762=
-787 +0100
-@@ -100,7 +100,10 @@
-     {
-       char sector[GRUB_DISK_SECTOR_SIZE];
-=20
--      pos -=3D GRUB_DISK_SECTOR_SIZE;
-+      if (pos >=3D GRUB_DISK_SECTOR_SIZE)
-+	pos -=3D GRUB_DISK_SECTOR_SIZE;
-+      else
-+	pos =3D 0;
-=20
-       grub_file_seek (file, pos);
-=20
-diff --exclude Makefile.util.am --exclude Makefile.in --exclude grub.info=
- --exclude configure --exclude aclocal.m4 --exclude '*autom4te.cache*' -u=
-r mainline/grub-core/fs/affs.c mainline-mod/grub-core/fs/affs.c
---- mainline/grub-core/fs/affs.c	2012-01-29 18:28:10.000000000 +0100
-+++ mainline-mod/grub-core/fs/affs.c	2012-02-21 21:05:56.271763053 +0100
-@@ -143,7 +143,7 @@
-   mod =3D (grub_uint32_t) fileblock % data->htsize;
-   /* Find the block that points to the fileblock we are looking up by
-      following the chain until the right table is reached.  */
--  for (curblock =3D node->last_block_cache + 1; curblock <=3D target; cu=
-rblock++)
-+  for (curblock =3D node->last_block_cache + 1; curblock < target + 1; c=
-urblock++)
-     {
-       grub_disk_read (data->disk,
- 		      node->block_cache[curblock - 1] + data->blocksize - 1,
-diff --exclude Makefile.util.am --exclude Makefile.in --exclude grub.info=
- --exclude configure --exclude aclocal.m4 --exclude '*autom4te.cache*' -u=
-r mainline/grub-core/kern/corecmd.c mainline-mod/grub-core/kern/corecmd.c=
+gcc-4.6 -DHAVE_CONFIG_H -I. -I../..  -Wall -W -I./include -DGRUB_UTIL=3D1 -=
+DGRUB_LIBDIR=3D\"/usr/lib/grub\" -DLOCALEDIR=3D\"/usr/share/locale\"  -DGRU=
+B_MACHINE_EMU=3D1 -DGRUB_MACHINE=3DPOWERPC_EMU -DGRUB_TARGET_CPU_POWERPC=3D=
+1 -DGRUB_FILE=3D\"grub-core/fs/zfs/zfs_sha256.c\" -I. -I../.. -I. -I../.. -=
+I../../include -I./include  -I../../grub-core/lib/minilzo -I../../grub-core=
+/lib/xzembed -DMINILZO_HAVE_CONFIG_H                -g -Wall -O2 -Wall -W -=
+Wshadow -Wold-style-declaration -Wold-style-definition -Wpointer-arith -Wun=
+def -Wextra -Waddress -Warray-bounds -Wattributes -Wbuiltin-macro-redefined=
+ -Wcast-align -Wchar-subscripts -Wclobbered -Wcomment -Wcoverage-mismatch -=
+Wdeprecated -Wdeprecated-declarations -Wdisabled-optimization -Wdiv-by-zero=
+ -Wempty-body -Wendif-labels -Wfloat-equal -Wformat-contains-nul -Wformat-e=
+xtra-args -Wformat-security -Wformat-y2k -Wignored-qualifiers -Wimplicit -W=
+implicit-function-declaration -Wimplicit-int -Winit-self -Wint-to-pointer-c=
+ast -Winvalid-pch -Wunsafe-loop-optimizations -Wlogical-op -Wmain -Wmissing=
+-braces -Wmissing-field-initializers -Wmissing-format-attribute -Wmissing-n=
+oreturn -Wmudflap -Wmultichar -Wnonnull -Woverflow -Wpacked-bitfield-compat=
+ -Wparentheses -Wpointer-arith -Wpointer-to-int-cast -Wreturn-type -Wsequen=
+ce-point -Wshadow -Wsign-compare -Wstack-protector -Wstrict-aliasing -Wswit=
+ch -Wsync-nand -Wtrigraphs  -Wtype-limits -Wundef -Wuninitialized -Wunknown=
+-pragmas -Wunreachable-code -Wunused -Wunused-function -Wunused-label -Wunu=
+sed-parameter -Wunused-result -Wunused-value  -Wunused-variable -Wvariadic-=
+macros -Wvolatile-register-var -Wwrite-strings -Wmissing-declarations -Wmis=
+sing-parameter-type  -Wmissing-prototypes -Wnested-externs -Wstrict-prototy=
+pes -Wpointer-sign  -fno-builtin -Wno-undef                -c -o grub-core/=
+fs/zfs/libgrubmods_a-zfs_sha256.o `test -f 'grub-core/fs/zfs/zfs_sha256.c' =
+|| echo '../../'`grub-core/fs/zfs/zfs_sha256.c
+=2E./../grub-core/fs/zfs/zfs_sha256.c: In function 'zio_checksum_SHA256':
+=2E./../grub-core/fs/zfs/zfs_sha256.c:132:3: warning: cannot optimize loop,=
+ the loop counter may overflow [-Wunsafe-loop-optimizations]
+gcc-4.6 -DHAVE_CONFIG_H -I. -I../..  -Wall -W -I./include -DGRUB_UTIL=3D1 -=
+DGRUB_LIBDIR=3D\"/usr/lib/grub\" -DLOCALEDIR=3D\"/usr/share/locale\"  -DGRU=
+B_MACHINE_EMU=3D1 -DGRUB_MACHINE=3DPOWERPC_EMU -DGRUB_TARGET_CPU_POWERPC=3D=
+1 -DGRUB_FILE=3D\"grub-core/lib/LzmaEnc.c\" -I. -I../.. -I. -I../.. -I../..=
+/include -I./include  -I../../grub-core/lib/minilzo -I../../grub-core/lib/x=
+zembed -DMINILZO_HAVE_CONFIG_H                -g -Wall -O2 -Wall -W -Wshado=
+w -Wold-style-declaration -Wold-style-definition -Wpointer-arith -Wundef -W=
+extra -Waddress -Warray-bounds -Wattributes -Wbuiltin-macro-redefined -Wcas=
+t-align -Wchar-subscripts -Wclobbered -Wcomment -Wcoverage-mismatch -Wdepre=
+cated -Wdeprecated-declarations -Wdisabled-optimization -Wdiv-by-zero -Wemp=
+ty-body -Wendif-labels -Wfloat-equal -Wformat-contains-nul -Wformat-extra-a=
+rgs -Wformat-security -Wformat-y2k -Wignored-qualifiers -Wimplicit -Wimplic=
+it-function-declaration -Wimplicit-int -Winit-self -Wint-to-pointer-cast -W=
+invalid-pch -Wunsafe-loop-optimizations -Wlogical-op -Wmain -Wmissing-brace=
+s -Wmissing-field-initializers -Wmissing-format-attribute -Wmissing-noretur=
+n -Wmudflap -Wmultichar -Wnonnull -Woverflow -Wpacked-bitfield-compat -Wpar=
+entheses -Wpointer-arith -Wpointer-to-int-cast -Wreturn-type -Wsequence-poi=
+nt -Wshadow -Wsign-compare -Wstack-protector -Wstrict-aliasing -Wswitch -Ws=
+ync-nand -Wtrigraphs  -Wtype-limits -Wundef -Wuninitialized -Wunknown-pragm=
+as -Wunreachable-code -Wunused -Wunused-function -Wunused-label -Wunused-pa=
+rameter -Wunused-result -Wunused-value  -Wunused-variable -Wvariadic-macros=
+ -Wvolatile-register-var -Wwrite-strings -Wmissing-declarations -Wmissing-p=
+arameter-type  -Wmissing-prototypes -Wnested-externs -Wstrict-prototypes -W=
+pointer-sign  -fno-builtin -Wno-undef                -c -o grub-core/lib/li=
+bgrubmods_a-LzmaEnc.o `test -f 'grub-core/lib/LzmaEnc.c' || echo '../../'`g=
+rub-core/lib/LzmaEnc.c
+=2E./../grub-core/lib/LzmaEnc.c: In function 'LzmaEnc_Encode':
+=2E./../grub-core/lib/LzmaEnc.c:1214:9: warning: cannot optimize possibly i=
+nfinite loops [-Wunsafe-loop-optimizations]
+gcc-4.6 -DHAVE_CONFIG_H -I. -I../..  -Wall -W -I./include -DGRUB_UTIL=3D1 -=
+DGRUB_LIBDIR=3D\"/usr/lib/grub\" -DLOCALEDIR=3D\"/usr/share/locale\"  -DGRU=
+B_MACHINE_EMU=3D1 -DGRUB_MACHINE=3DPOWERPC_EMU -DGRUB_TARGET_CPU_POWERPC=3D=
+1 -DGRUB_FILE=3D\"grub-core/io/gzio.c\" -I. -I../.. -I. -I../.. -I../../inc=
+lude -I./include  -I../../grub-core/lib/minilzo -I../../grub-core/lib/xzemb=
+ed -DMINILZO_HAVE_CONFIG_H                -g -Wall -O2 -Wall -W -Wshadow -W=
+old-style-declaration -Wold-style-definition -Wpointer-arith -Wundef -Wextr=
+a -Waddress -Warray-bounds -Wattributes -Wbuiltin-macro-redefined -Wcast-al=
+ign -Wchar-subscripts -Wclobbered -Wcomment -Wcoverage-mismatch -Wdeprecate=
+d -Wdeprecated-declarations -Wdisabled-optimization -Wdiv-by-zero -Wempty-b=
+ody -Wendif-labels -Wfloat-equal -Wformat-contains-nul -Wformat-extra-args =
+-Wformat-security -Wformat-y2k -Wignored-qualifiers -Wimplicit -Wimplicit-f=
+unction-declaration -Wimplicit-int -Winit-self -Wint-to-pointer-cast -Winva=
+lid-pch -Wunsafe-loop-optimizations -Wlogical-op -Wmain -Wmissing-braces -W=
+missing-field-initializers -Wmissing-format-attribute -Wmissing-noreturn -W=
+mudflap -Wmultichar -Wnonnull -Woverflow -Wpacked-bitfield-compat -Wparenth=
+eses -Wpointer-arith -Wpointer-to-int-cast -Wreturn-type -Wsequence-point -=
+Wshadow -Wsign-compare -Wstack-protector -Wstrict-aliasing -Wswitch -Wsync-=
+nand -Wtrigraphs  -Wtype-limits -Wundef -Wuninitialized -Wunknown-pragmas -=
+Wunreachable-code -Wunused -Wunused-function -Wunused-label -Wunused-parame=
+ter -Wunused-result -Wunused-value  -Wunused-variable -Wvariadic-macros -Wv=
+olatile-register-var -Wwrite-strings -Wmissing-declarations -Wmissing-param=
+eter-type  -Wmissing-prototypes -Wnested-externs -Wstrict-prototypes -Wpoin=
+ter-sign  -fno-builtin -Wno-undef                -c -o grub-core/io/libgrub=
+mods_a-gzio.o `test -f 'grub-core/io/gzio.c' || echo '../../'`grub-core/io/=
+gzio.c
+=2E./../grub-core/io/gzio.c: In function 'grub_gzio_read_real':
+=2E./../grub-core/io/gzio.c:716:8: warning: cannot optimize loop, the loop =
+counter may overflow [-Wunsafe-loop-optimizations]
+=2E./../grub-core/io/gzio.c:711:7: warning: cannot optimize loop, the loop =
+counter may overflow [-Wunsafe-loop-optimizations]
+=2E./../grub-core/io/gzio.c:694:8: warning: cannot optimize loop, the loop =
+counter may overflow [-Wunsafe-loop-optimizations]
+=2E./../grub-core/io/gzio.c:672:3: warning: cannot optimize loop, the loop =
+counter may overflow [-Wunsafe-loop-optimizations]
+gcc-4.6 -DHAVE_CONFIG_H -I. -I../..  -Wall -W -I./include -DGRUB_UTIL=3D1 -=
+DGRUB_LIBDIR=3D\"/usr/lib/grub\" -DLOCALEDIR=3D\"/usr/share/locale\"  -DGRU=
+B_MACHINE_EMU=3D1 -DGRUB_MACHINE=3DPOWERPC_EMU -DGRUB_TARGET_CPU_POWERPC=3D=
+1 -DGRUB_FILE=3D\"grub-core/lib/xzembed/xz_dec_bcj.c\" -I. -I../.. -I. -I..=
+/.. -I../../include -I./include  -I../../grub-core/lib/minilzo -I../../grub=
+-core/lib/xzembed -DMINILZO_HAVE_CONFIG_H                -g -Wall -O2 -Wall=
+ -W -Wshadow -Wold-style-declaration -Wold-style-definition -Wpointer-arith=
+ -Wundef -Wextra -Waddress -Warray-bounds -Wattributes -Wbuiltin-macro-rede=
+fined -Wcast-align -Wchar-subscripts -Wclobbered -Wcomment -Wcoverage-misma=
+tch -Wdeprecated -Wdeprecated-declarations -Wdisabled-optimization -Wdiv-by=
+-zero -Wempty-body -Wendif-labels -Wfloat-equal -Wformat-contains-nul -Wfor=
+mat-extra-args -Wformat-security -Wformat-y2k -Wignored-qualifiers -Wimplic=
+it -Wimplicit-function-declaration -Wimplicit-int -Winit-self -Wint-to-poin=
+ter-cast -Winvalid-pch -Wunsafe-loop-optimizations -Wlogical-op -Wmain -Wmi=
+ssing-braces -Wmissing-field-initializers -Wmissing-format-attribute -Wmiss=
+ing-noreturn -Wmudflap -Wmultichar -Wnonnull -Woverflow -Wpacked-bitfield-c=
+ompat -Wparentheses -Wpointer-arith -Wpointer-to-int-cast -Wreturn-type -Ws=
+equence-point -Wshadow -Wsign-compare -Wstack-protector -Wstrict-aliasing -=
+Wswitch -Wsync-nand -Wtrigraphs  -Wtype-limits -Wundef -Wuninitialized -Wun=
+known-pragmas -Wunreachable-code -Wunused -Wunused-function -Wunused-label =
+-Wunused-parameter -Wunused-result -Wunused-value  -Wunused-variable -Wvari=
+adic-macros -Wvolatile-register-var -Wwrite-strings -Wmissing-declarations =
+-Wmissing-parameter-type  -Wmissing-prototypes -Wnested-externs -Wstrict-pr=
+ototypes -Wpointer-sign  -fno-builtin -Wno-undef                -c -o grub-=
+core/lib/xzembed/libgrubmods_a-xz_dec_bcj.o `test -f 'grub-core/lib/xzembed=
+/xz_dec_bcj.c' || echo '../../'`grub-core/lib/xzembed/xz_dec_bcj.c
+=2E./../grub-core/lib/xzembed/xz_dec_bcj.c: In function 'bcj_powerpc.isra.0=
+':
+=2E./../grub-core/lib/xzembed/xz_dec_bcj.c:171:2: warning: cannot optimize =
+loop, the loop counter may overflow [-Wunsafe-loop-optimizations]
+gcc-4.6 -DHAVE_CONFIG_H -I. -I../..  -Wall -W -I./include -DGRUB_UTIL=3D1 -=
+DGRUB_LIBDIR=3D\"/usr/lib/grub\" -DLOCALEDIR=3D\"/usr/share/locale\"  -DGRU=
+B_MACHINE_EMU=3D1 -DGRUB_MACHINE=3DPOWERPC_EMU -DGRUB_TARGET_CPU_POWERPC=3D=
+1 -DGRUB_FILE=3D\"grub-core/lib/libgcrypt-grub/cipher/serpent.c\" -I. -I../=
+=2E. -I. -I../.. -I../../include -I./include  -I../../grub-core/lib/libgcry=
+pt_wrap                -g -Wall -O2 -Wall -W -Wshadow -Wold-style-declarati=
+on -Wold-style-definition -Wpointer-arith -Wundef -Wextra -Waddress -Warray=
+-bounds -Wattributes -Wbuiltin-macro-redefined -Wcast-align -Wchar-subscrip=
+ts -Wclobbered -Wcomment -Wcoverage-mismatch -Wdeprecated -Wdeprecated-decl=
+arations -Wdisabled-optimization -Wdiv-by-zero -Wempty-body -Wendif-labels =
+-Wfloat-equal -Wformat-contains-nul -Wformat-extra-args -Wformat-security -=
+Wformat-y2k -Wignored-qualifiers -Wimplicit -Wimplicit-function-declaration=
+ -Wimplicit-int -Winit-self -Wint-to-pointer-cast -Winvalid-pch -Wunsafe-lo=
+op-optimizations -Wlogical-op -Wmain -Wmissing-braces -Wmissing-field-initi=
+alizers -Wmissing-format-attribute -Wmissing-noreturn -Wmudflap -Wmultichar=
+ -Wnonnull -Woverflow -Wpacked-bitfield-compat -Wparentheses -Wpointer-arit=
+h -Wpointer-to-int-cast -Wreturn-type -Wsequence-point -Wshadow -Wsign-comp=
+are -Wstack-protector -Wstrict-aliasing -Wswitch -Wsync-nand -Wtrigraphs  -=
+Wtype-limits -Wundef -Wuninitialized -Wunknown-pragmas -Wunreachable-code -=
+Wunused -Wunused-function -Wunused-label -Wunused-parameter -Wunused-result=
+ -Wunused-value  -Wunused-variable -Wvariadic-macros -Wvolatile-register-va=
+r -Wwrite-strings -Wmissing-declarations -Wmissing-parameter-type  -Wmissin=
+g-prototypes -Wnested-externs -Wstrict-prototypes -Wpointer-sign  -Wno-erro=
+r -Wno-missing-field-initializers                -c -o grub-core/lib/libgcr=
+ypt-grub/cipher/libgrubgcry_a-serpent.o `test -f 'grub-core/lib/libgcrypt-g=
+rub/cipher/serpent.c' || echo '../../'`grub-core/lib/libgcrypt-grub/cipher/=
+serpent.c
+=2E./../grub-core/lib/libgcrypt-grub/cipher/serpent.c: In function 'serpent=
+_key_prepare':
+=2E./../grub-core/lib/libgcrypt-grub/cipher/serpent.c:591:17: warning: comp=
+arison between signed and unsigned integer expressions [-Wsign-compare]
+gcc-4.6 -DHAVE_CONFIG_H -I. -I../..  -Wall -W -I./include -DGRUB_UTIL=3D1 -=
+DGRUB_LIBDIR=3D\"/usr/lib/grub\" -DLOCALEDIR=3D\"/usr/share/locale\"  -DGRU=
+B_MACHINE_EMU=3D1 -DGRUB_MACHINE=3DPOWERPC_EMU -DGRUB_TARGET_CPU_POWERPC=3D=
+1 -DGRUB_FILE=3D\"grub-core/lib/libgcrypt-grub/cipher/rijndael.c\" -I. -I..=
+/.. -I. -I../.. -I../../include -I./include  -I../../grub-core/lib/libgcryp=
+t_wrap                -g -Wall -O2 -Wall -W -Wshadow -Wold-style-declaratio=
+n -Wold-style-definition -Wpointer-arith -Wundef -Wextra -Waddress -Warray-=
+bounds -Wattributes -Wbuiltin-macro-redefined -Wcast-align -Wchar-subscript=
+s -Wclobbered -Wcomment -Wcoverage-mismatch -Wdeprecated -Wdeprecated-decla=
+rations -Wdisabled-optimization -Wdiv-by-zero -Wempty-body -Wendif-labels -=
+Wfloat-equal -Wformat-contains-nul -Wformat-extra-args -Wformat-security -W=
+format-y2k -Wignored-qualifiers -Wimplicit -Wimplicit-function-declaration =
+-Wimplicit-int -Winit-self -Wint-to-pointer-cast -Winvalid-pch -Wunsafe-loo=
+p-optimizations -Wlogical-op -Wmain -Wmissing-braces -Wmissing-field-initia=
+lizers -Wmissing-format-attribute -Wmissing-noreturn -Wmudflap -Wmultichar =
+-Wnonnull -Woverflow -Wpacked-bitfield-compat -Wparentheses -Wpointer-arith=
+ -Wpointer-to-int-cast -Wreturn-type -Wsequence-point -Wshadow -Wsign-compa=
+re -Wstack-protector -Wstrict-aliasing -Wswitch -Wsync-nand -Wtrigraphs  -W=
+type-limits -Wundef -Wuninitialized -Wunknown-pragmas -Wunreachable-code -W=
+unused -Wunused-function -Wunused-label -Wunused-parameter -Wunused-result =
+-Wunused-value  -Wunused-variable -Wvariadic-macros -Wvolatile-register-var=
+ -Wwrite-strings -Wmissing-declarations -Wmissing-parameter-type  -Wmissing=
+-prototypes -Wnested-externs -Wstrict-prototypes -Wpointer-sign  -Wno-error=
+ -Wno-missing-field-initializers                -c -o grub-core/lib/libgcry=
+pt-grub/cipher/libgrubgcry_a-rijndael.o `test -f 'grub-core/lib/libgcrypt-g=
+rub/cipher/rijndael.c' || echo '../../'`grub-core/lib/libgcrypt-grub/cipher=
+/rijndael.c
+=2E./../grub-core/lib/libgcrypt-grub/cipher/rijndael.c: In function 'do_set=
+key':
+=2E./../grub-core/lib/libgcrypt-grub/cipher/rijndael.c:173:21: warning: com=
+parison between signed and unsigned integer expressions [-Wsign-compare]
+=2E./../grub-core/lib/libgcrypt-grub/cipher/rijndael.c: In function 'do_enc=
+rypt_aligned':
+=2E./../grub-core/lib/libgcrypt-grub/cipher/rijndael.c:324:3: warning: dere=
+ferencing type-punned pointer will break strict-aliasing rules [-Wstrict-al=
+iasing]
+=2E./../grub-core/lib/libgcrypt-grub/cipher/rijndael.c:324:3: warning: dere=
+ferencing type-punned pointer will break strict-aliasing rules [-Wstrict-al=
+iasing]
+=2E./../grub-core/lib/libgcrypt-grub/cipher/rijndael.c:347:7: warning: dere=
+ferencing type-punned pointer will break strict-aliasing rules [-Wstrict-al=
+iasing]
+=2E./../grub-core/lib/libgcrypt-grub/cipher/rijndael.c:371:3: warning: dere=
+ferencing type-punned pointer will break strict-aliasing rules [-Wstrict-al=
+iasing]
+=2E./../grub-core/lib/libgcrypt-grub/cipher/rijndael.c: In function 'do_dec=
+rypt_aligned':
+=2E./../grub-core/lib/libgcrypt-grub/cipher/rijndael.c:515:3: warning: dere=
+ferencing type-punned pointer will break strict-aliasing rules [-Wstrict-al=
+iasing]
+=2E./../grub-core/lib/libgcrypt-grub/cipher/rijndael.c:539:7: warning: dere=
+ferencing type-punned pointer will break strict-aliasing rules [-Wstrict-al=
+iasing]
+=2E./../grub-core/lib/libgcrypt-grub/cipher/rijndael.c:562:3: warning: dere=
+ferencing type-punned pointer will break strict-aliasing rules [-Wstrict-al=
+iasing]
+=2E./../grub-core/lib/libgcrypt-grub/cipher/rijndael.c:582:3: warning: dere=
+ferencing type-punned pointer will break strict-aliasing rules [-Wstrict-al=
+iasing]
+gcc-4.6 -DHAVE_CONFIG_H -I. -I../..  -Wall -W -I./include -DGRUB_UTIL=3D1 -=
+DGRUB_LIBDIR=3D\"/usr/lib/grub\" -DLOCALEDIR=3D\"/usr/share/locale\"  -DGRU=
+B_MACHINE_EMU=3D1 -DGRUB_MACHINE=3DPOWERPC_EMU -DGRUB_TARGET_CPU_POWERPC=3D=
+1 -DGRUB_FILE=3D\"util/grub-mkfont.c\" -I. -I../.. -I. -I../.. -I../../incl=
+ude -I./include -I./grub-core/gnulib -I../../grub-core/gnulib   -g -Wall -O=
+2 -Wall -W -Wshadow -Wold-style-declaration -Wold-style-definition -Wpointe=
+r-arith -Wundef -Wextra -Waddress -Warray-bounds -Wattributes -Wbuiltin-mac=
+ro-redefined -Wcast-align -Wchar-subscripts -Wclobbered -Wcomment -Wcoverag=
+e-mismatch -Wdeprecated -Wdeprecated-declarations -Wdisabled-optimization -=
+Wdiv-by-zero -Wempty-body -Wendif-labels -Wfloat-equal -Wformat-contains-nu=
+l -Wformat-extra-args -Wformat-security -Wformat-y2k -Wignored-qualifiers -=
+Wimplicit -Wimplicit-function-declaration -Wimplicit-int -Winit-self -Wint-=
+to-pointer-cast -Winvalid-pch -Wunsafe-loop-optimizations -Wlogical-op -Wma=
+in -Wmissing-braces -Wmissing-field-initializers -Wmissing-format-attribute=
+ -Wmissing-noreturn -Wmudflap -Wmultichar -Wnonnull -Woverflow -Wpacked-bit=
+field-compat -Wparentheses -Wpointer-arith -Wpointer-to-int-cast -Wreturn-t=
+ype -Wsequence-point -Wshadow -Wsign-compare -Wstack-protector -Wstrict-ali=
+asing -Wswitch -Wsync-nand -Wtrigraphs  -Wtype-limits -Wundef -Wuninitializ=
+ed -Wunknown-pragmas -Wunreachable-code -Wunused -Wunused-function -Wunused=
+-label -Wunused-parameter -Wunused-result -Wunused-value  -Wunused-variable=
+ -Wvariadic-macros -Wvolatile-register-var -Wwrite-strings -Wmissing-declar=
+ations -Wmissing-parameter-type  -Wmissing-prototypes -Wnested-externs -Wst=
+rict-prototypes -Wpointer-sign -Wno-undef -Wno-sign-compare -Wno-unused -Wn=
+o-unused-parameter -Wno-redundant-decls -Wno-unreachable-code -Wno-conversi=
+on -Wno-old-style-definition -I/usr/include/freetype2   -c -o util/grub_mkf=
+ont-grub-mkfont.o `test -f 'util/grub-mkfont.c' || echo '../../'`util/grub-=
+mkfont.c
+=2E./../util/grub-mkfont.c: In function 'main':
+=2E./../util/grub-mkfont.c:720:7: warning: cannot optimize possibly infinit=
+e loops [-Wunsafe-loop-optimizations]
+gcc-4.6 -DHAVE_CONFIG_H -I. -I../../../grub-core -I..  -Wall -W -I../../../=
+include -I../include  -DGRUB_MACHINE_EMU=3D1 -DGRUB_MACHINE=3DPOWERPC_EMU -=
+DGRUB_TARGET_CPU_POWERPC=3D1 -m32 -DGRUB_FILE=3D\"io/gzio.c\" -I. -I../../.=
+=2E/grub-core -I.. -I../../.. -I../../../include -I../include     -Os -Wall=
+ -W -Wshadow -Wold-style-declaration -Wold-style-definition -Wpointer-arith=
+ -Wundef -Wextra -Waddress -Warray-bounds -Wattributes -Wbuiltin-macro-rede=
+fined -Wcast-align -Wchar-subscripts -Wclobbered -Wcomment -Wcoverage-misma=
+tch -Wdeprecated -Wdeprecated-declarations -Wdisabled-optimization -Wdiv-by=
+-zero -Wempty-body -Wendif-labels -Wfloat-equal -Wformat-contains-nul -Wfor=
+mat-extra-args -Wformat-security -Wformat-y2k -Wignored-qualifiers -Wimplic=
+it -Wimplicit-function-declaration -Wimplicit-int -Winit-self -Wint-to-poin=
+ter-cast -Winvalid-pch -Wunsafe-loop-optimizations -Wlogical-op -Wmain -Wmi=
+ssing-braces -Wmissing-field-initializers -Wmissing-format-attribute -Wmiss=
+ing-noreturn -Wmudflap -Wmultichar -Wnonnull -Woverflow -Wpacked-bitfield-c=
+ompat -Wparentheses -Wpointer-arith -Wpointer-to-int-cast -Wreturn-type -Ws=
+equence-point -Wshadow -Wsign-compare -Wstack-protector -Wstrict-aliasing -=
+Wswitch -Wsync-nand -Wtrigraphs  -Wtype-limits -Wundef -Wuninitialized -Wun=
+known-pragmas -Wunreachable-code -Wunused -Wunused-function -Wunused-label =
+-Wunused-parameter -Wunused-result -Wunused-value  -Wunused-variable -Wvari=
+adic-macros -Wvolatile-register-var -Wwrite-strings -Wmissing-declarations =
+-Wmissing-parameter-type  -Wmissing-prototypes -Wnested-externs -Wstrict-pr=
+ototypes -Wpointer-sign -g -Wredundant-decls -Wmissing-prototypes -fno-dwar=
+f2-cfi-asm -fno-asynchronous-unwind-tables -m32 -fno-stack-protector -Wno-t=
+rampolines -DUSE_ASCII_FAILBACK=3D1 -DHAVE_UNIFONT_WIDTHSPEC=3D1         -f=
+freestanding   -c -o io/gzio_module-gzio.o `test -f 'io/gzio.c' || echo '..=
+/../../grub-core/'`io/gzio.c
+=2E./../../grub-core/io/gzio.c: In function 'init_dynamic_block':
+=2E./../../grub-core/io/gzio.c:918:4: warning: cannot optimize loop, the lo=
+op counter may overflow [-Wunsafe-loop-optimizations]
+=2E./../../grub-core/io/gzio.c:931:4: warning: cannot optimize loop, the lo=
+op counter may overflow [-Wunsafe-loop-optimizations]
+=2E./../../grub-core/io/gzio.c:946:4: warning: cannot optimize loop, the lo=
+op counter may overflow [-Wunsafe-loop-optimizations]
+=2E./../../grub-core/io/gzio.c:888:7: warning: cannot optimize loop, the lo=
+op counter may overflow [-Wunsafe-loop-optimizations]
+=2E./../../grub-core/io/gzio.c:876:3: warning: cannot optimize loop, the lo=
+op counter may overflow [-Wunsafe-loop-optimizations]
+=2E./../../grub-core/io/gzio.c:873:3: warning: cannot optimize loop, the lo=
+op counter may overflow [-Wunsafe-loop-optimizations]
+=2E./../../grub-core/io/gzio.c:870:3: warning: cannot optimize loop, the lo=
+op counter may overflow [-Wunsafe-loop-optimizations]
+=2E./../../grub-core/io/gzio.c: In function 'grub_gzio_read_real':
+=2E./../../grub-core/io/gzio.c:716:8: warning: cannot optimize loop, the lo=
+op counter may overflow [-Wunsafe-loop-optimizations]
+=2E./../../grub-core/io/gzio.c:711:7: warning: cannot optimize loop, the lo=
+op counter may overflow [-Wunsafe-loop-optimizations]
+=2E./../../grub-core/io/gzio.c:694:8: warning: cannot optimize loop, the lo=
+op counter may overflow [-Wunsafe-loop-optimizations]
+=2E./../../grub-core/io/gzio.c:672:3: warning: cannot optimize loop, the lo=
+op counter may overflow [-Wunsafe-loop-optimizations]
+=2E./../../grub-core/io/gzio.c:788:3: warning: cannot optimize loop, the lo=
+op counter may overflow [-Wunsafe-loop-optimizations]
+=2E./../../grub-core/io/gzio.c:785:3: warning: cannot optimize loop, the lo=
+op counter may overflow [-Wunsafe-loop-optimizations]
+=2E./../../grub-core/io/gzio.c:1009:3: warning: cannot optimize loop, the l=
+oop counter may overflow [-Wunsafe-loop-optimizations]
+gcc-4.6 -DHAVE_CONFIG_H -I. -I../../../grub-core -I..  -Wall -W -I../../../=
+include -I../include  -DGRUB_MACHINE_EMU=3D1 -DGRUB_MACHINE=3DPOWERPC_EMU -=
+DGRUB_TARGET_CPU_POWERPC=3D1 -m32 -DGRUB_FILE=3D\"normal/cmdline.c\" -I. -I=
+=2E./../../grub-core -I.. -I../../.. -I../../../include -I../include   -I..=
+/../../grub-core/lib/posix_wrap   -Os -Wall -W -Wshadow -Wold-style-declara=
+tion -Wold-style-definition -Wpointer-arith -Wundef -Wextra -Waddress -Warr=
+ay-bounds -Wattributes -Wbuiltin-macro-redefined -Wcast-align -Wchar-subscr=
+ipts -Wclobbered -Wcomment -Wcoverage-mismatch -Wdeprecated -Wdeprecated-de=
+clarations -Wdisabled-optimization -Wdiv-by-zero -Wempty-body -Wendif-label=
+s -Wfloat-equal -Wformat-contains-nul -Wformat-extra-args -Wformat-security=
+ -Wformat-y2k -Wignored-qualifiers -Wimplicit -Wimplicit-function-declarati=
+on -Wimplicit-int -Winit-self -Wint-to-pointer-cast -Winvalid-pch -Wunsafe-=
+loop-optimizations -Wlogical-op -Wmain -Wmissing-braces -Wmissing-field-ini=
+tializers -Wmissing-format-attribute -Wmissing-noreturn -Wmudflap -Wmultich=
+ar -Wnonnull -Woverflow -Wpacked-bitfield-compat -Wparentheses -Wpointer-ar=
+ith -Wpointer-to-int-cast -Wreturn-type -Wsequence-point -Wshadow -Wsign-co=
+mpare -Wstack-protector -Wstrict-aliasing -Wswitch -Wsync-nand -Wtrigraphs =
+ -Wtype-limits -Wundef -Wuninitialized -Wunknown-pragmas -Wunreachable-code=
+ -Wunused -Wunused-function -Wunused-label -Wunused-parameter -Wunused-resu=
+lt -Wunused-value  -Wunused-variable -Wvariadic-macros -Wvolatile-register-=
+var -Wwrite-strings -Wmissing-declarations -Wmissing-parameter-type  -Wmiss=
+ing-prototypes -Wnested-externs -Wstrict-prototypes -Wpointer-sign -g -Wred=
+undant-decls -Wmissing-prototypes -fno-dwarf2-cfi-asm -fno-asynchronous-unw=
+ind-tables -m32 -fno-stack-protector -Wno-trampolines -DUSE_ASCII_FAILBACK=
+=3D1 -DHAVE_UNIFONT_WIDTHSPEC=3D1         -ffreestanding -fno-builtin -Wno-=
+redundant-decls   -c -o normal/normal_module-cmdline.o `test -f 'normal/cmd=
+line.c' || echo '../../../grub-core/'`normal/cmdline.c
+=2E./../../grub-core/normal/cmdline.c: In function 'grub_set_history':
+=2E./../../grub-core/normal/cmdline.c:56:4: warning: cannot optimize possib=
+ly infinite loops [-Wunsafe-loop-optimizations]
+gcc-4.6 -DHAVE_CONFIG_H -I. -I../../../grub-core -I..  -Wall -W -I../../../=
+include -I../include  -DGRUB_MACHINE_EMU=3D1 -DGRUB_MACHINE=3DPOWERPC_EMU -=
+DGRUB_TARGET_CPU_POWERPC=3D1 -m32 -DGRUB_FILE=3D\"normal/charset.c\" -I. -I=
+=2E./../../grub-core -I.. -I../../.. -I../../../include -I../include   -I..=
+/../../grub-core/lib/posix_wrap   -Os -Wall -W -Wshadow -Wold-style-declara=
+tion -Wold-style-definition -Wpointer-arith -Wundef -Wextra -Waddress -Warr=
+ay-bounds -Wattributes -Wbuiltin-macro-redefined -Wcast-align -Wchar-subscr=
+ipts -Wclobbered -Wcomment -Wcoverage-mismatch -Wdeprecated -Wdeprecated-de=
+clarations -Wdisabled-optimization -Wdiv-by-zero -Wempty-body -Wendif-label=
+s -Wfloat-equal -Wformat-contains-nul -Wformat-extra-args -Wformat-security=
+ -Wformat-y2k -Wignored-qualifiers -Wimplicit -Wimplicit-function-declarati=
+on -Wimplicit-int -Winit-self -Wint-to-pointer-cast -Winvalid-pch -Wunsafe-=
+loop-optimizations -Wlogical-op -Wmain -Wmissing-braces -Wmissing-field-ini=
+tializers -Wmissing-format-attribute -Wmissing-noreturn -Wmudflap -Wmultich=
+ar -Wnonnull -Woverflow -Wpacked-bitfield-compat -Wparentheses -Wpointer-ar=
+ith -Wpointer-to-int-cast -Wreturn-type -Wsequence-point -Wshadow -Wsign-co=
+mpare -Wstack-protector -Wstrict-aliasing -Wswitch -Wsync-nand -Wtrigraphs =
+ -Wtype-limits -Wundef -Wuninitialized -Wunknown-pragmas -Wunreachable-code=
+ -Wunused -Wunused-function -Wunused-label -Wunused-parameter -Wunused-resu=
+lt -Wunused-value  -Wunused-variable -Wvariadic-macros -Wvolatile-register-=
+var -Wwrite-strings -Wmissing-declarations -Wmissing-parameter-type  -Wmiss=
+ing-prototypes -Wnested-externs -Wstrict-prototypes -Wpointer-sign -g -Wred=
+undant-decls -Wmissing-prototypes -fno-dwarf2-cfi-asm -fno-asynchronous-unw=
+ind-tables -m32 -fno-stack-protector -Wno-trampolines -DUSE_ASCII_FAILBACK=
+=3D1 -DHAVE_UNIFONT_WIDTHSPEC=3D1         -ffreestanding -fno-builtin -Wno-=
+redundant-decls   -c -o normal/normal_module-charset.o `test -f 'normal/cha=
+rset.c' || echo '../../../grub-core/'`normal/charset.c
+=2E./../../grub-core/normal/charset.c: In function 'grub_bidi_line_logical_=
+to_visual':
+=2E./../../grub-core/normal/charset.c:737:6: warning: cannot optimize possi=
+bly infinite loops [-Wunsafe-loop-optimizations]
+=2E./../../grub-core/normal/charset.c:611:5: warning: cannot optimize possi=
+bly infinite loops [-Wunsafe-loop-optimizations]
+=2E./../../grub-core/normal/charset.c:668:6: warning: cannot optimize possi=
+bly infinite loops [-Wunsafe-loop-optimizations]
+gcc-4.6 -DHAVE_CONFIG_H -I. -I../../../grub-core -I..  -Wall -W -I../../../=
+include -I../include  -DGRUB_MACHINE_EMU=3D1 -DGRUB_MACHINE=3DPOWERPC_EMU -=
+DGRUB_TARGET_CPU_POWERPC=3D1 -m32 -DGRUB_FILE=3D\"commands/legacycfg.c\" -I=
+=2E -I../../../grub-core -I.. -I../../.. -I../../../include -I../include   =
+  -Os -Wall -W -Wshadow -Wold-style-declaration -Wold-style-definition -Wpo=
+inter-arith -Wundef -Wextra -Waddress -Warray-bounds -Wattributes -Wbuiltin=
+-macro-redefined -Wcast-align -Wchar-subscripts -Wclobbered -Wcomment -Wcov=
+erage-mismatch -Wdeprecated -Wdeprecated-declarations -Wdisabled-optimizati=
+on -Wdiv-by-zero -Wempty-body -Wendif-labels -Wfloat-equal -Wformat-contain=
+s-nul -Wformat-extra-args -Wformat-security -Wformat-y2k -Wignored-qualifie=
+rs -Wimplicit -Wimplicit-function-declaration -Wimplicit-int -Winit-self -W=
+int-to-pointer-cast -Winvalid-pch -Wunsafe-loop-optimizations -Wlogical-op =
+-Wmain -Wmissing-braces -Wmissing-field-initializers -Wmissing-format-attri=
+bute -Wmissing-noreturn -Wmudflap -Wmultichar -Wnonnull -Woverflow -Wpacked=
+-bitfield-compat -Wparentheses -Wpointer-arith -Wpointer-to-int-cast -Wretu=
+rn-type -Wsequence-point -Wshadow -Wsign-compare -Wstack-protector -Wstrict=
+-aliasing -Wswitch -Wsync-nand -Wtrigraphs  -Wtype-limits -Wundef -Wuniniti=
+alized -Wunknown-pragmas -Wunreachable-code -Wunused -Wunused-function -Wun=
+used-label -Wunused-parameter -Wunused-result -Wunused-value  -Wunused-vari=
+able -Wvariadic-macros -Wvolatile-register-var -Wwrite-strings -Wmissing-de=
+clarations -Wmissing-parameter-type  -Wmissing-prototypes -Wnested-externs =
+-Wstrict-prototypes -Wpointer-sign -g -Wredundant-decls -Wmissing-prototype=
+s -fno-dwarf2-cfi-asm -fno-asynchronous-unwind-tables -m32 -fno-stack-prote=
+ctor -Wno-trampolines -DUSE_ASCII_FAILBACK=3D1 -DHAVE_UNIFONT_WIDTHSPEC=3D1=
+         -ffreestanding   -c -o commands/legacycfg_module-legacycfg.o `test=
+ -f 'commands/legacycfg.c' || echo '../../../grub-core/'`commands/legacycfg=
+=2Ec
+=2E./../../grub-core/commands/legacycfg.c: In function 'check_password_md5_=
+real':
+=2E./../../grub-core/commands/legacycfg.c:567:3: warning: cannot optimize l=
+oop, the loop counter may overflow [-Wunsafe-loop-optimizations]
+gcc-4.6 -DHAVE_CONFIG_H -I. -I../../../grub-core -I..  -Wall -W -I../../../=
+include -I../include  -DGRUB_MACHINE_EMU=3D1 -DGRUB_MACHINE=3DPOWERPC_EMU -=
+DGRUB_TARGET_CPU_POWERPC=3D1 -m32 -DGRUB_FILE=3D\"lib/xzembed/xz_dec_bcj.c\=
+" -I. -I../../../grub-core -I.. -I../../.. -I../../../include -I../include =
+  -I../../../grub-core/lib/posix_wrap -I../../../grub-core/lib/xzembed   -O=
+s -Wall -W -Wshadow -Wold-style-declaration -Wold-style-definition -Wpointe=
+r-arith -Wundef -Wextra -Waddress -Warray-bounds -Wattributes -Wbuiltin-mac=
+ro-redefined -Wcast-align -Wchar-subscripts -Wclobbered -Wcomment -Wcoverag=
+e-mismatch -Wdeprecated -Wdeprecated-declarations -Wdisabled-optimization -=
+Wdiv-by-zero -Wempty-body -Wendif-labels -Wfloat-equal -Wformat-contains-nu=
+l -Wformat-extra-args -Wformat-security -Wformat-y2k -Wignored-qualifiers -=
+Wimplicit -Wimplicit-function-declaration -Wimplicit-int -Winit-self -Wint-=
+to-pointer-cast -Winvalid-pch -Wunsafe-loop-optimizations -Wlogical-op -Wma=
+in -Wmissing-braces -Wmissing-field-initializers -Wmissing-format-attribute=
+ -Wmissing-noreturn -Wmudflap -Wmultichar -Wnonnull -Woverflow -Wpacked-bit=
+field-compat -Wparentheses -Wpointer-arith -Wpointer-to-int-cast -Wreturn-t=
+ype -Wsequence-point -Wshadow -Wsign-compare -Wstack-protector -Wstrict-ali=
+asing -Wswitch -Wsync-nand -Wtrigraphs  -Wtype-limits -Wundef -Wuninitializ=
+ed -Wunknown-pragmas -Wunreachable-code -Wunused -Wunused-function -Wunused=
+-label -Wunused-parameter -Wunused-result -Wunused-value  -Wunused-variable=
+ -Wvariadic-macros -Wvolatile-register-var -Wwrite-strings -Wmissing-declar=
+ations -Wmissing-parameter-type  -Wmissing-prototypes -Wnested-externs -Wst=
+rict-prototypes -Wpointer-sign -g -Wredundant-decls -Wmissing-prototypes -f=
+no-dwarf2-cfi-asm -fno-asynchronous-unwind-tables -m32 -fno-stack-protector=
+ -Wno-trampolines -DUSE_ASCII_FAILBACK=3D1 -DHAVE_UNIFONT_WIDTHSPEC=3D1    =
+     -ffreestanding -Wno-unreachable-code   -c -o lib/xzembed/xzio_module-x=
+z_dec_bcj.o `test -f 'lib/xzembed/xz_dec_bcj.c' || echo '../../../grub-core=
+/'`lib/xzembed/xz_dec_bcj.c
+=2E./../../grub-core/lib/xzembed/xz_dec_bcj.c: In function 'bcj_powerpc.isr=
+a.0':
+=2E./../../grub-core/lib/xzembed/xz_dec_bcj.c:171:2: warning: cannot optimi=
+ze loop, the loop counter may overflow [-Wunsafe-loop-optimizations]
+gcc-4.6 -DHAVE_CONFIG_H -I. -I../../../grub-core -I..  -Wall -W -I../../../=
+include -I../include  -DGRUB_MACHINE_EMU=3D1 -DGRUB_MACHINE=3DPOWERPC_EMU -=
+DGRUB_TARGET_CPU_POWERPC=3D1 -m32 -DGRUB_FILE=3D\"lib/libgcrypt-grub/cipher=
+/serpent.c\" -I. -I../../../grub-core -I.. -I../../.. -I../../../include -I=
+=2E./include   -I../../../grub-core/lib/libgcrypt_wrap   -Os -Wall -W -Wsha=
+dow -Wold-style-declaration -Wold-style-definition -Wpointer-arith -Wundef =
+-Wextra -Waddress -Warray-bounds -Wattributes -Wbuiltin-macro-redefined -Wc=
+ast-align -Wchar-subscripts -Wclobbered -Wcomment -Wcoverage-mismatch -Wdep=
+recated -Wdeprecated-declarations -Wdisabled-optimization -Wdiv-by-zero -We=
+mpty-body -Wendif-labels -Wfloat-equal -Wformat-contains-nul -Wformat-extra=
+-args -Wformat-security -Wformat-y2k -Wignored-qualifiers -Wimplicit -Wimpl=
+icit-function-declaration -Wimplicit-int -Winit-self -Wint-to-pointer-cast =
+-Winvalid-pch -Wunsafe-loop-optimizations -Wlogical-op -Wmain -Wmissing-bra=
+ces -Wmissing-field-initializers -Wmissing-format-attribute -Wmissing-noret=
+urn -Wmudflap -Wmultichar -Wnonnull -Woverflow -Wpacked-bitfield-compat -Wp=
+arentheses -Wpointer-arith -Wpointer-to-int-cast -Wreturn-type -Wsequence-p=
+oint -Wshadow -Wsign-compare -Wstack-protector -Wstrict-aliasing -Wswitch -=
+Wsync-nand -Wtrigraphs  -Wtype-limits -Wundef -Wuninitialized -Wunknown-pra=
+gmas -Wunreachable-code -Wunused -Wunused-function -Wunused-label -Wunused-=
+parameter -Wunused-result -Wunused-value  -Wunused-variable -Wvariadic-macr=
+os -Wvolatile-register-var -Wwrite-strings -Wmissing-declarations -Wmissing=
+-parameter-type  -Wmissing-prototypes -Wnested-externs -Wstrict-prototypes =
+-Wpointer-sign -g -Wredundant-decls -Wmissing-prototypes -fno-dwarf2-cfi-as=
+m -fno-asynchronous-unwind-tables -m32 -fno-stack-protector -Wno-trampoline=
+s -DUSE_ASCII_FAILBACK=3D1 -DHAVE_UNIFONT_WIDTHSPEC=3D1         -ffreestand=
+ing -Wno-error -Wno-missing-field-initializers   -c -o lib/libgcrypt-grub/c=
+ipher/gcry_serpent_module-serpent.o `test -f 'lib/libgcrypt-grub/cipher/ser=
+pent.c' || echo '../../../grub-core/'`lib/libgcrypt-grub/cipher/serpent.c
+=2E./../../grub-core/lib/libgcrypt-grub/cipher/serpent.c: In function 'serp=
+ent_key_prepare':
+=2E./../../grub-core/lib/libgcrypt-grub/cipher/serpent.c:591:17: warning: c=
+omparison between signed and unsigned integer expressions [-Wsign-compare]
+gcc-4.6 -DHAVE_CONFIG_H -I. -I../../../grub-core -I..  -Wall -W -I../../../=
+include -I../include  -DGRUB_MACHINE_EMU=3D1 -DGRUB_MACHINE=3DPOWERPC_EMU -=
+DGRUB_TARGET_CPU_POWERPC=3D1 -m32 -DGRUB_FILE=3D\"lib/libgcrypt-grub/cipher=
+/rijndael.c\" -I. -I../../../grub-core -I.. -I../../.. -I../../../include -=
+I../include   -I../../../grub-core/lib/libgcrypt_wrap   -Os -Wall -W -Wshad=
+ow -Wold-style-declaration -Wold-style-definition -Wpointer-arith -Wundef -=
+Wextra -Waddress -Warray-bounds -Wattributes -Wbuiltin-macro-redefined -Wca=
+st-align -Wchar-subscripts -Wclobbered -Wcomment -Wcoverage-mismatch -Wdepr=
+ecated -Wdeprecated-declarations -Wdisabled-optimization -Wdiv-by-zero -Wem=
+pty-body -Wendif-labels -Wfloat-equal -Wformat-contains-nul -Wformat-extra-=
+args -Wformat-security -Wformat-y2k -Wignored-qualifiers -Wimplicit -Wimpli=
+cit-function-declaration -Wimplicit-int -Winit-self -Wint-to-pointer-cast -=
+Winvalid-pch -Wunsafe-loop-optimizations -Wlogical-op -Wmain -Wmissing-brac=
+es -Wmissing-field-initializers -Wmissing-format-attribute -Wmissing-noretu=
+rn -Wmudflap -Wmultichar -Wnonnull -Woverflow -Wpacked-bitfield-compat -Wpa=
+rentheses -Wpointer-arith -Wpointer-to-int-cast -Wreturn-type -Wsequence-po=
+int -Wshadow -Wsign-compare -Wstack-protector -Wstrict-aliasing -Wswitch -W=
+sync-nand -Wtrigraphs  -Wtype-limits -Wundef -Wuninitialized -Wunknown-prag=
+mas -Wunreachable-code -Wunused -Wunused-function -Wunused-label -Wunused-p=
+arameter -Wunused-result -Wunused-value  -Wunused-variable -Wvariadic-macro=
+s -Wvolatile-register-var -Wwrite-strings -Wmissing-declarations -Wmissing-=
+parameter-type  -Wmissing-prototypes -Wnested-externs -Wstrict-prototypes -=
+Wpointer-sign -g -Wredundant-decls -Wmissing-prototypes -fno-dwarf2-cfi-asm=
+ -fno-asynchronous-unwind-tables -m32 -fno-stack-protector -Wno-trampolines=
+ -DUSE_ASCII_FAILBACK=3D1 -DHAVE_UNIFONT_WIDTHSPEC=3D1         -ffreestandi=
+ng -Wno-error -Wno-missing-field-initializers -Wno-cast-align -Wno-strict-a=
+liasing   -c -o lib/libgcrypt-grub/cipher/gcry_rijndael_module-rijndael.o `=
+test -f 'lib/libgcrypt-grub/cipher/rijndael.c' || echo '../../../grub-core/=
+'`lib/libgcrypt-grub/cipher/rijndael.c
+=2E./../../grub-core/lib/libgcrypt-grub/cipher/rijndael.c: In function 'do_=
+setkey':
+=2E./../../grub-core/lib/libgcrypt-grub/cipher/rijndael.c:173:21: warning: =
+comparison between signed and unsigned integer expressions [-Wsign-compare]
+gcc-4.6 -DHAVE_CONFIG_H -I. -I../../../grub-core -I..  -Wall -W -I../../../=
+include -I../include  -DGRUB_MACHINE_EMU=3D1 -DGRUB_MACHINE=3DPOWERPC_EMU -=
+DGRUB_TARGET_CPU_POWERPC=3D1 -m32 -DGRUB_FILE=3D\"kern/corecmd.c\" -I. -I..=
+/../../grub-core -I.. -I../../.. -I../../../include -I../include   -I../gru=
+b-core/gnulib -I../../../grub-core/gnulib   -Os -Wall -W -Wshadow -Wold-sty=
+le-declaration -Wold-style-definition -Wpointer-arith -Wundef -Wextra -Wadd=
+ress -Warray-bounds -Wattributes -Wbuiltin-macro-redefined -Wcast-align -Wc=
+har-subscripts -Wclobbered -Wcomment -Wcoverage-mismatch -Wdeprecated -Wdep=
+recated-declarations -Wdisabled-optimization -Wdiv-by-zero -Wempty-body -We=
+ndif-labels -Wfloat-equal -Wformat-contains-nul -Wformat-extra-args -Wforma=
+t-security -Wformat-y2k -Wignored-qualifiers -Wimplicit -Wimplicit-function=
+-declaration -Wimplicit-int -Winit-self -Wint-to-pointer-cast -Winvalid-pch=
+ -Wunsafe-loop-optimizations -Wlogical-op -Wmain -Wmissing-braces -Wmissing=
+-field-initializers -Wmissing-format-attribute -Wmissing-noreturn -Wmudflap=
+ -Wmultichar -Wnonnull -Woverflow -Wpacked-bitfield-compat -Wparentheses -W=
+pointer-arith -Wpointer-to-int-cast -Wreturn-type -Wsequence-point -Wshadow=
+ -Wsign-compare -Wstack-protector -Wstrict-aliasing -Wswitch -Wsync-nand -W=
+trigraphs  -Wtype-limits -Wundef -Wuninitialized -Wunknown-pragmas -Wunreac=
+hable-code -Wunused -Wunused-function -Wunused-label -Wunused-parameter -Wu=
+nused-result -Wunused-value  -Wunused-variable -Wvariadic-macros -Wvolatile=
+-register-var -Wwrite-strings -Wmissing-declarations -Wmissing-parameter-ty=
+pe  -Wmissing-prototypes -Wnested-externs -Wstrict-prototypes -Wpointer-sig=
+n -g -Wredundant-decls -Wmissing-prototypes -fno-dwarf2-cfi-asm -fno-asynch=
+ronous-unwind-tables -m32 -fno-stack-protector -Wno-trampolines -DUSE_ASCII=
+_FAILBACK=3D1 -DHAVE_UNIFONT_WIDTHSPEC=3D1         -ffreestanding -Wno-unde=
+f -Wno-sign-compare -Wno-unused -Wno-unused-parameter -Wno-redundant-decls =
+-Wno-unreachable-code -Wno-conversion -Wno-old-style-definition   -c -o ker=
+n/kernel_exec-corecmd.o `test -f 'kern/corecmd.c' || echo '../../../grub-co=
+re/'`kern/corecmd.c
+=2E./../../grub-core/kern/corecmd.c: In function 'grub_core_cmd_ls':
+=2E./../../grub-core/kern/corecmd.c:171:10: warning: 'dev' may be used unin=
+itialized in this function [-Wuninitialized]
+gcc-4.6 -DHAVE_CONFIG_H -I. -I../..            -Wall -W -I./include -DGRUB_=
+UTIL=3D1 -DGRUB_LIBDIR=3D\"/usr/lib/grub\" -DLOCALEDIR=3D\"/usr/share/local=
+e\"  -DGRUB_MACHINE_IEEE1275=3D1 -DGRUB_MACHINE=3DPOWERPC_IEEE1275 -DGRUB_T=
+ARGET_CPU_POWERPC=3D1 -DGRUB_FILE=3D\"grub-core/fs/zfs/zfs_sha256.c\" -I. -=
+I../.. -I. -I../.. -I../../include -I./include  -I../../grub-core/lib/minil=
+zo -I../../grub-core/lib/xzembed -DMINILZO_HAVE_CONFIG_H                -g =
+-Wall -O2 -Wall -W -Wshadow -Wold-style-declaration -Wold-style-definition =
+-Wpointer-arith -Wundef -Wextra -Waddress -Warray-bounds -Wattributes -Wbui=
+ltin-macro-redefined -Wcast-align -Wchar-subscripts -Wclobbered -Wcomment -=
+Wcoverage-mismatch -Wdeprecated -Wdeprecated-declarations -Wdisabled-optimi=
+zation -Wdiv-by-zero -Wempty-body -Wendif-labels -Wfloat-equal -Wformat-con=
+tains-nul -Wformat-extra-args -Wformat-security -Wformat-y2k -Wignored-qual=
+ifiers -Wimplicit -Wimplicit-function-declaration -Wimplicit-int -Winit-sel=
+f -Wint-to-pointer-cast -Winvalid-pch -Wunsafe-loop-optimizations -Wlogical=
+-op -Wmain -Wmissing-braces -Wmissing-field-initializers -Wmissing-format-a=
+ttribute -Wmissing-noreturn -Wmudflap -Wmultichar -Wnonnull -Woverflow -Wpa=
+cked-bitfield-compat -Wparentheses -Wpointer-arith -Wpointer-to-int-cast -W=
+return-type -Wsequence-point -Wshadow -Wsign-compare -Wstack-protector -Wst=
+rict-aliasing -Wswitch -Wsync-nand -Wtrigraphs  -Wtype-limits -Wundef -Wuni=
+nitialized -Wunknown-pragmas -Wunreachable-code -Wunused -Wunused-function =
+-Wunused-label -Wunused-parameter -Wunused-result -Wunused-value  -Wunused-=
+variable -Wvariadic-macros -Wvolatile-register-var -Wwrite-strings -Wmissin=
+g-declarations -Wmissing-parameter-type  -Wmissing-prototypes -Wnested-exte=
+rns -Wstrict-prototypes -Wpointer-sign  -fno-builtin -Wno-undef      -c -o =
+grub-core/fs/zfs/libgrubmods_a-zfs_sha256.o `test -f 'grub-core/fs/zfs/zfs_=
+sha256.c' || echo '../../'`grub-core/fs/zfs/zfs_sha256.c
+=2E./../grub-core/fs/zfs/zfs_sha256.c: In function 'zio_checksum_SHA256':
+=2E./../grub-core/fs/zfs/zfs_sha256.c:132:3: warning: cannot optimize loop,=
+ the loop counter may overflow [-Wunsafe-loop-optimizations]
+gcc-4.6 -DHAVE_CONFIG_H -I. -I../..            -Wall -W -I./include -DGRUB_=
+UTIL=3D1 -DGRUB_LIBDIR=3D\"/usr/lib/grub\" -DLOCALEDIR=3D\"/usr/share/local=
+e\"  -DGRUB_MACHINE_IEEE1275=3D1 -DGRUB_MACHINE=3DPOWERPC_IEEE1275 -DGRUB_T=
+ARGET_CPU_POWERPC=3D1 -DGRUB_FILE=3D\"grub-core/lib/LzmaEnc.c\" -I. -I../..=
+ -I. -I../.. -I../../include -I./include  -I../../grub-core/lib/minilzo -I.=
+=2E/../grub-core/lib/xzembed -DMINILZO_HAVE_CONFIG_H                -g -Wal=
+l -O2 -Wall -W -Wshadow -Wold-style-declaration -Wold-style-definition -Wpo=
+inter-arith -Wundef -Wextra -Waddress -Warray-bounds -Wattributes -Wbuiltin=
+-macro-redefined -Wcast-align -Wchar-subscripts -Wclobbered -Wcomment -Wcov=
+erage-mismatch -Wdeprecated -Wdeprecated-declarations -Wdisabled-optimizati=
+on -Wdiv-by-zero -Wempty-body -Wendif-labels -Wfloat-equal -Wformat-contain=
+s-nul -Wformat-extra-args -Wformat-security -Wformat-y2k -Wignored-qualifie=
+rs -Wimplicit -Wimplicit-function-declaration -Wimplicit-int -Winit-self -W=
+int-to-pointer-cast -Winvalid-pch -Wunsafe-loop-optimizations -Wlogical-op =
+-Wmain -Wmissing-braces -Wmissing-field-initializers -Wmissing-format-attri=
+bute -Wmissing-noreturn -Wmudflap -Wmultichar -Wnonnull -Woverflow -Wpacked=
+-bitfield-compat -Wparentheses -Wpointer-arith -Wpointer-to-int-cast -Wretu=
+rn-type -Wsequence-point -Wshadow -Wsign-compare -Wstack-protector -Wstrict=
+-aliasing -Wswitch -Wsync-nand -Wtrigraphs  -Wtype-limits -Wundef -Wuniniti=
+alized -Wunknown-pragmas -Wunreachable-code -Wunused -Wunused-function -Wun=
+used-label -Wunused-parameter -Wunused-result -Wunused-value  -Wunused-vari=
+able -Wvariadic-macros -Wvolatile-register-var -Wwrite-strings -Wmissing-de=
+clarations -Wmissing-parameter-type  -Wmissing-prototypes -Wnested-externs =
+-Wstrict-prototypes -Wpointer-sign  -fno-builtin -Wno-undef      -c -o grub=
+-core/lib/libgrubmods_a-LzmaEnc.o `test -f 'grub-core/lib/LzmaEnc.c' || ech=
+o '../../'`grub-core/lib/LzmaEnc.c
+=2E./../grub-core/lib/LzmaEnc.c: In function 'LzmaEnc_Encode':
+=2E./../grub-core/lib/LzmaEnc.c:1214:9: warning: cannot optimize possibly i=
+nfinite loops [-Wunsafe-loop-optimizations]
+gcc-4.6 -DHAVE_CONFIG_H -I. -I../..            -Wall -W -I./include -DGRUB_=
+UTIL=3D1 -DGRUB_LIBDIR=3D\"/usr/lib/grub\" -DLOCALEDIR=3D\"/usr/share/local=
+e\"  -DGRUB_MACHINE_IEEE1275=3D1 -DGRUB_MACHINE=3DPOWERPC_IEEE1275 -DGRUB_T=
+ARGET_CPU_POWERPC=3D1 -DGRUB_FILE=3D\"grub-core/io/gzio.c\" -I. -I../.. -I.=
+ -I../.. -I../../include -I./include  -I../../grub-core/lib/minilzo -I../..=
+/grub-core/lib/xzembed -DMINILZO_HAVE_CONFIG_H                -g -Wall -O2 =
+-Wall -W -Wshadow -Wold-style-declaration -Wold-style-definition -Wpointer-=
+arith -Wundef -Wextra -Waddress -Warray-bounds -Wattributes -Wbuiltin-macro=
+-redefined -Wcast-align -Wchar-subscripts -Wclobbered -Wcomment -Wcoverage-=
+mismatch -Wdeprecated -Wdeprecated-declarations -Wdisabled-optimization -Wd=
+iv-by-zero -Wempty-body -Wendif-labels -Wfloat-equal -Wformat-contains-nul =
+-Wformat-extra-args -Wformat-security -Wformat-y2k -Wignored-qualifiers -Wi=
+mplicit -Wimplicit-function-declaration -Wimplicit-int -Winit-self -Wint-to=
+-pointer-cast -Winvalid-pch -Wunsafe-loop-optimizations -Wlogical-op -Wmain=
+ -Wmissing-braces -Wmissing-field-initializers -Wmissing-format-attribute -=
+Wmissing-noreturn -Wmudflap -Wmultichar -Wnonnull -Woverflow -Wpacked-bitfi=
+eld-compat -Wparentheses -Wpointer-arith -Wpointer-to-int-cast -Wreturn-typ=
+e -Wsequence-point -Wshadow -Wsign-compare -Wstack-protector -Wstrict-alias=
+ing -Wswitch -Wsync-nand -Wtrigraphs  -Wtype-limits -Wundef -Wuninitialized=
+ -Wunknown-pragmas -Wunreachable-code -Wunused -Wunused-function -Wunused-l=
+abel -Wunused-parameter -Wunused-result -Wunused-value  -Wunused-variable -=
+Wvariadic-macros -Wvolatile-register-var -Wwrite-strings -Wmissing-declarat=
+ions -Wmissing-parameter-type  -Wmissing-prototypes -Wnested-externs -Wstri=
+ct-prototypes -Wpointer-sign  -fno-builtin -Wno-undef      -c -o grub-core/=
+io/libgrubmods_a-gzio.o `test -f 'grub-core/io/gzio.c' || echo '../../'`gru=
+b-core/io/gzio.c
+=2E./../grub-core/io/gzio.c: In function 'grub_gzio_read_real':
+=2E./../grub-core/io/gzio.c:716:8: warning: cannot optimize loop, the loop =
+counter may overflow [-Wunsafe-loop-optimizations]
+=2E./../grub-core/io/gzio.c:711:7: warning: cannot optimize loop, the loop =
+counter may overflow [-Wunsafe-loop-optimizations]
+=2E./../grub-core/io/gzio.c:694:8: warning: cannot optimize loop, the loop =
+counter may overflow [-Wunsafe-loop-optimizations]
+=2E./../grub-core/io/gzio.c:672:3: warning: cannot optimize loop, the loop =
+counter may overflow [-Wunsafe-loop-optimizations]
+gcc-4.6 -DHAVE_CONFIG_H -I. -I../..            -Wall -W -I./include -DGRUB_=
+UTIL=3D1 -DGRUB_LIBDIR=3D\"/usr/lib/grub\" -DLOCALEDIR=3D\"/usr/share/local=
+e\"  -DGRUB_MACHINE_IEEE1275=3D1 -DGRUB_MACHINE=3DPOWERPC_IEEE1275 -DGRUB_T=
+ARGET_CPU_POWERPC=3D1 -DGRUB_FILE=3D\"grub-core/lib/xzembed/xz_dec_bcj.c\" =
+-I. -I../.. -I. -I../.. -I../../include -I./include  -I../../grub-core/lib/=
+minilzo -I../../grub-core/lib/xzembed -DMINILZO_HAVE_CONFIG_H              =
+  -g -Wall -O2 -Wall -W -Wshadow -Wold-style-declaration -Wold-style-defini=
+tion -Wpointer-arith -Wundef -Wextra -Waddress -Warray-bounds -Wattributes =
+-Wbuiltin-macro-redefined -Wcast-align -Wchar-subscripts -Wclobbered -Wcomm=
+ent -Wcoverage-mismatch -Wdeprecated -Wdeprecated-declarations -Wdisabled-o=
+ptimization -Wdiv-by-zero -Wempty-body -Wendif-labels -Wfloat-equal -Wforma=
+t-contains-nul -Wformat-extra-args -Wformat-security -Wformat-y2k -Wignored=
+-qualifiers -Wimplicit -Wimplicit-function-declaration -Wimplicit-int -Wini=
+t-self -Wint-to-pointer-cast -Winvalid-pch -Wunsafe-loop-optimizations -Wlo=
+gical-op -Wmain -Wmissing-braces -Wmissing-field-initializers -Wmissing-for=
+mat-attribute -Wmissing-noreturn -Wmudflap -Wmultichar -Wnonnull -Woverflow=
+ -Wpacked-bitfield-compat -Wparentheses -Wpointer-arith -Wpointer-to-int-ca=
+st -Wreturn-type -Wsequence-point -Wshadow -Wsign-compare -Wstack-protector=
+ -Wstrict-aliasing -Wswitch -Wsync-nand -Wtrigraphs  -Wtype-limits -Wundef =
+-Wuninitialized -Wunknown-pragmas -Wunreachable-code -Wunused -Wunused-func=
+tion -Wunused-label -Wunused-parameter -Wunused-result -Wunused-value  -Wun=
+used-variable -Wvariadic-macros -Wvolatile-register-var -Wwrite-strings -Wm=
+issing-declarations -Wmissing-parameter-type  -Wmissing-prototypes -Wnested=
+-externs -Wstrict-prototypes -Wpointer-sign  -fno-builtin -Wno-undef      -=
+c -o grub-core/lib/xzembed/libgrubmods_a-xz_dec_bcj.o `test -f 'grub-core/l=
+ib/xzembed/xz_dec_bcj.c' || echo '../../'`grub-core/lib/xzembed/xz_dec_bcj.c
+=2E./../grub-core/lib/xzembed/xz_dec_bcj.c: In function 'bcj_powerpc.isra.0=
+':
+=2E./../grub-core/lib/xzembed/xz_dec_bcj.c:171:2: warning: cannot optimize =
+loop, the loop counter may overflow [-Wunsafe-loop-optimizations]
+gcc-4.6 -DHAVE_CONFIG_H -I. -I../..            -Wall -W -I./include -DGRUB_=
+UTIL=3D1 -DGRUB_LIBDIR=3D\"/usr/lib/grub\" -DLOCALEDIR=3D\"/usr/share/local=
+e\"  -DGRUB_MACHINE_IEEE1275=3D1 -DGRUB_MACHINE=3DPOWERPC_IEEE1275 -DGRUB_T=
+ARGET_CPU_POWERPC=3D1 -DGRUB_FILE=3D\"grub-core/lib/libgcrypt-grub/cipher/s=
+erpent.c\" -I. -I../.. -I. -I../.. -I../../include -I./include  -I../../gru=
+b-core/lib/libgcrypt_wrap                -g -Wall -O2 -Wall -W -Wshadow -Wo=
+ld-style-declaration -Wold-style-definition -Wpointer-arith -Wundef -Wextra=
+ -Waddress -Warray-bounds -Wattributes -Wbuiltin-macro-redefined -Wcast-ali=
+gn -Wchar-subscripts -Wclobbered -Wcomment -Wcoverage-mismatch -Wdeprecated=
+ -Wdeprecated-declarations -Wdisabled-optimization -Wdiv-by-zero -Wempty-bo=
+dy -Wendif-labels -Wfloat-equal -Wformat-contains-nul -Wformat-extra-args -=
+Wformat-security -Wformat-y2k -Wignored-qualifiers -Wimplicit -Wimplicit-fu=
+nction-declaration -Wimplicit-int -Winit-self -Wint-to-pointer-cast -Winval=
+id-pch -Wunsafe-loop-optimizations -Wlogical-op -Wmain -Wmissing-braces -Wm=
+issing-field-initializers -Wmissing-format-attribute -Wmissing-noreturn -Wm=
+udflap -Wmultichar -Wnonnull -Woverflow -Wpacked-bitfield-compat -Wparenthe=
+ses -Wpointer-arith -Wpointer-to-int-cast -Wreturn-type -Wsequence-point -W=
+shadow -Wsign-compare -Wstack-protector -Wstrict-aliasing -Wswitch -Wsync-n=
+and -Wtrigraphs  -Wtype-limits -Wundef -Wuninitialized -Wunknown-pragmas -W=
+unreachable-code -Wunused -Wunused-function -Wunused-label -Wunused-paramet=
+er -Wunused-result -Wunused-value  -Wunused-variable -Wvariadic-macros -Wvo=
+latile-register-var -Wwrite-strings -Wmissing-declarations -Wmissing-parame=
+ter-type  -Wmissing-prototypes -Wnested-externs -Wstrict-prototypes -Wpoint=
+er-sign  -Wno-error -Wno-missing-field-initializers      -c -o grub-core/li=
+b/libgcrypt-grub/cipher/libgrubgcry_a-serpent.o `test -f 'grub-core/lib/lib=
+gcrypt-grub/cipher/serpent.c' || echo '../../'`grub-core/lib/libgcrypt-grub=
+/cipher/serpent.c
+=2E./../grub-core/lib/libgcrypt-grub/cipher/serpent.c: In function 'serpent=
+_key_prepare':
+=2E./../grub-core/lib/libgcrypt-grub/cipher/serpent.c:591:17: warning: comp=
+arison between signed and unsigned integer expressions [-Wsign-compare]
+gcc-4.6 -DHAVE_CONFIG_H -I. -I../..            -Wall -W -I./include -DGRUB_=
+UTIL=3D1 -DGRUB_LIBDIR=3D\"/usr/lib/grub\" -DLOCALEDIR=3D\"/usr/share/local=
+e\"  -DGRUB_MACHINE_IEEE1275=3D1 -DGRUB_MACHINE=3DPOWERPC_IEEE1275 -DGRUB_T=
+ARGET_CPU_POWERPC=3D1 -DGRUB_FILE=3D\"grub-core/lib/libgcrypt-grub/cipher/r=
+ijndael.c\" -I. -I../.. -I. -I../.. -I../../include -I./include  -I../../gr=
+ub-core/lib/libgcrypt_wrap                -g -Wall -O2 -Wall -W -Wshadow -W=
+old-style-declaration -Wold-style-definition -Wpointer-arith -Wundef -Wextr=
+a -Waddress -Warray-bounds -Wattributes -Wbuiltin-macro-redefined -Wcast-al=
+ign -Wchar-subscripts -Wclobbered -Wcomment -Wcoverage-mismatch -Wdeprecate=
+d -Wdeprecated-declarations -Wdisabled-optimization -Wdiv-by-zero -Wempty-b=
+ody -Wendif-labels -Wfloat-equal -Wformat-contains-nul -Wformat-extra-args =
+-Wformat-security -Wformat-y2k -Wignored-qualifiers -Wimplicit -Wimplicit-f=
+unction-declaration -Wimplicit-int -Winit-self -Wint-to-pointer-cast -Winva=
+lid-pch -Wunsafe-loop-optimizations -Wlogical-op -Wmain -Wmissing-braces -W=
+missing-field-initializers -Wmissing-format-attribute -Wmissing-noreturn -W=
+mudflap -Wmultichar -Wnonnull -Woverflow -Wpacked-bitfield-compat -Wparenth=
+eses -Wpointer-arith -Wpointer-to-int-cast -Wreturn-type -Wsequence-point -=
+Wshadow -Wsign-compare -Wstack-protector -Wstrict-aliasing -Wswitch -Wsync-=
+nand -Wtrigraphs  -Wtype-limits -Wundef -Wuninitialized -Wunknown-pragmas -=
+Wunreachable-code -Wunused -Wunused-function -Wunused-label -Wunused-parame=
+ter -Wunused-result -Wunused-value  -Wunused-variable -Wvariadic-macros -Wv=
+olatile-register-var -Wwrite-strings -Wmissing-declarations -Wmissing-param=
+eter-type  -Wmissing-prototypes -Wnested-externs -Wstrict-prototypes -Wpoin=
+ter-sign  -Wno-error -Wno-missing-field-initializers      -c -o grub-core/l=
+ib/libgcrypt-grub/cipher/libgrubgcry_a-rijndael.o `test -f 'grub-core/lib/l=
+ibgcrypt-grub/cipher/rijndael.c' || echo '../../'`grub-core/lib/libgcrypt-g=
+rub/cipher/rijndael.c
+=2E./../grub-core/lib/libgcrypt-grub/cipher/rijndael.c: In function 'do_set=
+key':
+=2E./../grub-core/lib/libgcrypt-grub/cipher/rijndael.c:173:21: warning: com=
+parison between signed and unsigned integer expressions [-Wsign-compare]
+=2E./../grub-core/lib/libgcrypt-grub/cipher/rijndael.c: In function 'do_enc=
+rypt_aligned':
+=2E./../grub-core/lib/libgcrypt-grub/cipher/rijndael.c:324:3: warning: dere=
+ferencing type-punned pointer will break strict-aliasing rules [-Wstrict-al=
+iasing]
+=2E./../grub-core/lib/libgcrypt-grub/cipher/rijndael.c:324:3: warning: dere=
+ferencing type-punned pointer will break strict-aliasing rules [-Wstrict-al=
+iasing]
+=2E./../grub-core/lib/libgcrypt-grub/cipher/rijndael.c:347:7: warning: dere=
+ferencing type-punned pointer will break strict-aliasing rules [-Wstrict-al=
+iasing]
+=2E./../grub-core/lib/libgcrypt-grub/cipher/rijndael.c:371:3: warning: dere=
+ferencing type-punned pointer will break strict-aliasing rules [-Wstrict-al=
+iasing]
+=2E./../grub-core/lib/libgcrypt-grub/cipher/rijndael.c: In function 'do_dec=
+rypt_aligned':
+=2E./../grub-core/lib/libgcrypt-grub/cipher/rijndael.c:515:3: warning: dere=
+ferencing type-punned pointer will break strict-aliasing rules [-Wstrict-al=
+iasing]
+=2E./../grub-core/lib/libgcrypt-grub/cipher/rijndael.c:539:7: warning: dere=
+ferencing type-punned pointer will break strict-aliasing rules [-Wstrict-al=
+iasing]
+=2E./../grub-core/lib/libgcrypt-grub/cipher/rijndael.c:562:3: warning: dere=
+ferencing type-punned pointer will break strict-aliasing rules [-Wstrict-al=
+iasing]
+=2E./../grub-core/lib/libgcrypt-grub/cipher/rijndael.c:582:3: warning: dere=
+ferencing type-punned pointer will break strict-aliasing rules [-Wstrict-al=
+iasing]
+gcc-4.6 -DHAVE_CONFIG_H -I. -I../..  -Wall -W -I./include -DGRUB_UTIL=3D1 -=
+DGRUB_LIBDIR=3D\"/usr/lib/grub\" -DLOCALEDIR=3D\"/usr/share/locale\"  -DGRU=
+B_MACHINE_IEEE1275=3D1 -DGRUB_MACHINE=3DPOWERPC_IEEE1275 -DGRUB_TARGET_CPU_=
+POWERPC=3D1 -DGRUB_FILE=3D\"util/grub-mkfont.c\" -I. -I../.. -I. -I../.. -I=
+=2E./../include -I./include -I./grub-core/gnulib -I../../grub-core/gnulib  =
+ -g -Wall -O2 -Wall -W -Wshadow -Wold-style-declaration -Wold-style-definit=
+ion -Wpointer-arith -Wundef -Wextra -Waddress -Warray-bounds -Wattributes -=
+Wbuiltin-macro-redefined -Wcast-align -Wchar-subscripts -Wclobbered -Wcomme=
+nt -Wcoverage-mismatch -Wdeprecated -Wdeprecated-declarations -Wdisabled-op=
+timization -Wdiv-by-zero -Wempty-body -Wendif-labels -Wfloat-equal -Wformat=
+-contains-nul -Wformat-extra-args -Wformat-security -Wformat-y2k -Wignored-=
+qualifiers -Wimplicit -Wimplicit-function-declaration -Wimplicit-int -Winit=
+-self -Wint-to-pointer-cast -Winvalid-pch -Wunsafe-loop-optimizations -Wlog=
+ical-op -Wmain -Wmissing-braces -Wmissing-field-initializers -Wmissing-form=
+at-attribute -Wmissing-noreturn -Wmudflap -Wmultichar -Wnonnull -Woverflow =
+-Wpacked-bitfield-compat -Wparentheses -Wpointer-arith -Wpointer-to-int-cas=
+t -Wreturn-type -Wsequence-point -Wshadow -Wsign-compare -Wstack-protector =
+-Wstrict-aliasing -Wswitch -Wsync-nand -Wtrigraphs  -Wtype-limits -Wundef -=
+Wuninitialized -Wunknown-pragmas -Wunreachable-code -Wunused -Wunused-funct=
+ion -Wunused-label -Wunused-parameter -Wunused-result -Wunused-value  -Wunu=
+sed-variable -Wvariadic-macros -Wvolatile-register-var -Wwrite-strings -Wmi=
+ssing-declarations -Wmissing-parameter-type  -Wmissing-prototypes -Wnested-=
+externs -Wstrict-prototypes -Wpointer-sign -Wno-undef -Wno-sign-compare -Wn=
+o-unused -Wno-unused-parameter -Wno-redundant-decls -Wno-unreachable-code -=
+Wno-conversion -Wno-old-style-definition -I/usr/include/freetype2   -c -o u=
+til/grub_mkfont-grub-mkfont.o `test -f 'util/grub-mkfont.c' || echo '../../=
+'`util/grub-mkfont.c
+=2E./../util/grub-mkfont.c: In function 'main':
+=2E./../util/grub-mkfont.c:720:7: warning: cannot optimize possibly infinit=
+e loops [-Wunsafe-loop-optimizations]
+gcc-4.6 -DHAVE_CONFIG_H -I. -I../../../grub-core -I..  -Wall -W -I../../../=
+include -I../include  -DGRUB_MACHINE_IEEE1275=3D1 -DGRUB_MACHINE=3DPOWERPC_=
+IEEE1275 -DGRUB_TARGET_CPU_POWERPC=3D1 -m32 -nostdinc -isystem /usr/lib/gcc=
+/powerpc-linux-gnu/4.6/include -DGRUB_FILE=3D\"io/gzio.c\" -I. -I../../../g=
+rub-core -I.. -I../../.. -I../../../include -I../include     -Os -Wall -W -=
+Wshadow -Wold-style-declaration -Wold-style-definition -Wpointer-arith -Wun=
+def -Wextra -Waddress -Warray-bounds -Wattributes -Wbuiltin-macro-redefined=
+ -Wcast-align -Wchar-subscripts -Wclobbered -Wcomment -Wcoverage-mismatch -=
+Wdeprecated -Wdeprecated-declarations -Wdisabled-optimization -Wdiv-by-zero=
+ -Wempty-body -Wendif-labels -Wfloat-equal -Wformat-contains-nul -Wformat-e=
+xtra-args -Wformat-security -Wformat-y2k -Wignored-qualifiers -Wimplicit -W=
+implicit-function-declaration -Wimplicit-int -Winit-self -Wint-to-pointer-c=
+ast -Winvalid-pch -Wunsafe-loop-optimizations -Wlogical-op -Wmain -Wmissing=
+-braces -Wmissing-field-initializers -Wmissing-format-attribute -Wmissing-n=
+oreturn -Wmudflap -Wmultichar -Wnonnull -Woverflow -Wpacked-bitfield-compat=
+ -Wparentheses -Wpointer-arith -Wpointer-to-int-cast -Wreturn-type -Wsequen=
+ce-point -Wshadow -Wsign-compare -Wstack-protector -Wstrict-aliasing -Wswit=
+ch -Wsync-nand -Wtrigraphs  -Wtype-limits -Wundef -Wuninitialized -Wunknown=
+-pragmas -Wunreachable-code -Wunused -Wunused-function -Wunused-label -Wunu=
+sed-parameter -Wunused-result -Wunused-value  -Wunused-variable -Wvariadic-=
+macros -Wvolatile-register-var -Wwrite-strings -Wmissing-declarations -Wmis=
+sing-parameter-type  -Wmissing-prototypes -Wnested-externs -Wstrict-prototy=
+pes -Wpointer-sign -g -Wredundant-decls -Wmissing-prototypes -fno-dwarf2-cf=
+i-asm -fno-asynchronous-unwind-tables -m32 -fno-stack-protector -Wno-trampo=
+lines -DUSE_ASCII_FAILBACK=3D1 -DHAVE_UNIFONT_WIDTHSPEC=3D1         -ffrees=
+tanding   -c -o io/gzio_module-gzio.o `test -f 'io/gzio.c' || echo '../../.=
+=2E/grub-core/'`io/gzio.c
+=2E./../../grub-core/io/gzio.c: In function 'init_dynamic_block':
+=2E./../../grub-core/io/gzio.c:918:4: warning: cannot optimize loop, the lo=
+op counter may overflow [-Wunsafe-loop-optimizations]
+=2E./../../grub-core/io/gzio.c:931:4: warning: cannot optimize loop, the lo=
+op counter may overflow [-Wunsafe-loop-optimizations]
+=2E./../../grub-core/io/gzio.c:946:4: warning: cannot optimize loop, the lo=
+op counter may overflow [-Wunsafe-loop-optimizations]
+=2E./../../grub-core/io/gzio.c:888:7: warning: cannot optimize loop, the lo=
+op counter may overflow [-Wunsafe-loop-optimizations]
+=2E./../../grub-core/io/gzio.c:876:3: warning: cannot optimize loop, the lo=
+op counter may overflow [-Wunsafe-loop-optimizations]
+=2E./../../grub-core/io/gzio.c:873:3: warning: cannot optimize loop, the lo=
+op counter may overflow [-Wunsafe-loop-optimizations]
+=2E./../../grub-core/io/gzio.c:870:3: warning: cannot optimize loop, the lo=
+op counter may overflow [-Wunsafe-loop-optimizations]
+=2E./../../grub-core/io/gzio.c: In function 'grub_gzio_read_real':
+=2E./../../grub-core/io/gzio.c:716:8: warning: cannot optimize loop, the lo=
+op counter may overflow [-Wunsafe-loop-optimizations]
+=2E./../../grub-core/io/gzio.c:711:7: warning: cannot optimize loop, the lo=
+op counter may overflow [-Wunsafe-loop-optimizations]
+=2E./../../grub-core/io/gzio.c:694:8: warning: cannot optimize loop, the lo=
+op counter may overflow [-Wunsafe-loop-optimizations]
+=2E./../../grub-core/io/gzio.c:672:3: warning: cannot optimize loop, the lo=
+op counter may overflow [-Wunsafe-loop-optimizations]
+=2E./../../grub-core/io/gzio.c:788:3: warning: cannot optimize loop, the lo=
+op counter may overflow [-Wunsafe-loop-optimizations]
+=2E./../../grub-core/io/gzio.c:785:3: warning: cannot optimize loop, the lo=
+op counter may overflow [-Wunsafe-loop-optimizations]
+=2E./../../grub-core/io/gzio.c:1009:3: warning: cannot optimize loop, the l=
+oop counter may overflow [-Wunsafe-loop-optimizations]
+gcc-4.6 -DHAVE_CONFIG_H -I. -I../../../grub-core -I..  -Wall -W -I../../../=
+include -I../include  -DGRUB_MACHINE_IEEE1275=3D1 -DGRUB_MACHINE=3DPOWERPC_=
+IEEE1275 -DGRUB_TARGET_CPU_POWERPC=3D1 -m32 -nostdinc -isystem /usr/lib/gcc=
+/powerpc-linux-gnu/4.6/include -DGRUB_FILE=3D\"normal/cmdline.c\" -I. -I../=
+=2E./../grub-core -I.. -I../../.. -I../../../include -I../include   -I../..=
+/../grub-core/lib/posix_wrap   -Os -Wall -W -Wshadow -Wold-style-declaratio=
+n -Wold-style-definition -Wpointer-arith -Wundef -Wextra -Waddress -Warray-=
+bounds -Wattributes -Wbuiltin-macro-redefined -Wcast-align -Wchar-subscript=
+s -Wclobbered -Wcomment -Wcoverage-mismatch -Wdeprecated -Wdeprecated-decla=
+rations -Wdisabled-optimization -Wdiv-by-zero -Wempty-body -Wendif-labels -=
+Wfloat-equal -Wformat-contains-nul -Wformat-extra-args -Wformat-security -W=
+format-y2k -Wignored-qualifiers -Wimplicit -Wimplicit-function-declaration =
+-Wimplicit-int -Winit-self -Wint-to-pointer-cast -Winvalid-pch -Wunsafe-loo=
+p-optimizations -Wlogical-op -Wmain -Wmissing-braces -Wmissing-field-initia=
+lizers -Wmissing-format-attribute -Wmissing-noreturn -Wmudflap -Wmultichar =
+-Wnonnull -Woverflow -Wpacked-bitfield-compat -Wparentheses -Wpointer-arith=
+ -Wpointer-to-int-cast -Wreturn-type -Wsequence-point -Wshadow -Wsign-compa=
+re -Wstack-protector -Wstrict-aliasing -Wswitch -Wsync-nand -Wtrigraphs  -W=
+type-limits -Wundef -Wuninitialized -Wunknown-pragmas -Wunreachable-code -W=
+unused -Wunused-function -Wunused-label -Wunused-parameter -Wunused-result =
+-Wunused-value  -Wunused-variable -Wvariadic-macros -Wvolatile-register-var=
+ -Wwrite-strings -Wmissing-declarations -Wmissing-parameter-type  -Wmissing=
+-prototypes -Wnested-externs -Wstrict-prototypes -Wpointer-sign -g -Wredund=
+ant-decls -Wmissing-prototypes -fno-dwarf2-cfi-asm -fno-asynchronous-unwind=
+-tables -m32 -fno-stack-protector -Wno-trampolines -DUSE_ASCII_FAILBACK=3D1=
+ -DHAVE_UNIFONT_WIDTHSPEC=3D1         -ffreestanding -fno-builtin -Wno-redu=
+ndant-decls   -c -o normal/normal_module-cmdline.o `test -f 'normal/cmdline=
+=2Ec' || echo '../../../grub-core/'`normal/cmdline.c
+=2E./../../grub-core/normal/cmdline.c: In function 'grub_set_history':
+=2E./../../grub-core/normal/cmdline.c:56:4: warning: cannot optimize possib=
+ly infinite loops [-Wunsafe-loop-optimizations]
+gcc-4.6 -DHAVE_CONFIG_H -I. -I../../../grub-core -I..  -Wall -W -I../../../=
+include -I../include  -DGRUB_MACHINE_IEEE1275=3D1 -DGRUB_MACHINE=3DPOWERPC_=
+IEEE1275 -DGRUB_TARGET_CPU_POWERPC=3D1 -m32 -nostdinc -isystem /usr/lib/gcc=
+/powerpc-linux-gnu/4.6/include -DGRUB_FILE=3D\"normal/charset.c\" -I. -I../=
+=2E./../grub-core -I.. -I../../.. -I../../../include -I../include   -I../..=
+/../grub-core/lib/posix_wrap   -Os -Wall -W -Wshadow -Wold-style-declaratio=
+n -Wold-style-definition -Wpointer-arith -Wundef -Wextra -Waddress -Warray-=
+bounds -Wattributes -Wbuiltin-macro-redefined -Wcast-align -Wchar-subscript=
+s -Wclobbered -Wcomment -Wcoverage-mismatch -Wdeprecated -Wdeprecated-decla=
+rations -Wdisabled-optimization -Wdiv-by-zero -Wempty-body -Wendif-labels -=
+Wfloat-equal -Wformat-contains-nul -Wformat-extra-args -Wformat-security -W=
+format-y2k -Wignored-qualifiers -Wimplicit -Wimplicit-function-declaration =
+-Wimplicit-int -Winit-self -Wint-to-pointer-cast -Winvalid-pch -Wunsafe-loo=
+p-optimizations -Wlogical-op -Wmain -Wmissing-braces -Wmissing-field-initia=
+lizers -Wmissing-format-attribute -Wmissing-noreturn -Wmudflap -Wmultichar =
+-Wnonnull -Woverflow -Wpacked-bitfield-compat -Wparentheses -Wpointer-arith=
+ -Wpointer-to-int-cast -Wreturn-type -Wsequence-point -Wshadow -Wsign-compa=
+re -Wstack-protector -Wstrict-aliasing -Wswitch -Wsync-nand -Wtrigraphs  -W=
+type-limits -Wundef -Wuninitialized -Wunknown-pragmas -Wunreachable-code -W=
+unused -Wunused-function -Wunused-label -Wunused-parameter -Wunused-result =
+-Wunused-value  -Wunused-variable -Wvariadic-macros -Wvolatile-register-var=
+ -Wwrite-strings -Wmissing-declarations -Wmissing-parameter-type  -Wmissing=
+-prototypes -Wnested-externs -Wstrict-prototypes -Wpointer-sign -g -Wredund=
+ant-decls -Wmissing-prototypes -fno-dwarf2-cfi-asm -fno-asynchronous-unwind=
+-tables -m32 -fno-stack-protector -Wno-trampolines -DUSE_ASCII_FAILBACK=3D1=
+ -DHAVE_UNIFONT_WIDTHSPEC=3D1         -ffreestanding -fno-builtin -Wno-redu=
+ndant-decls   -c -o normal/normal_module-charset.o `test -f 'normal/charset=
+=2Ec' || echo '../../../grub-core/'`normal/charset.c
+=2E./../../grub-core/normal/charset.c: In function 'grub_bidi_line_logical_=
+to_visual':
+=2E./../../grub-core/normal/charset.c:737:6: warning: cannot optimize possi=
+bly infinite loops [-Wunsafe-loop-optimizations]
+=2E./../../grub-core/normal/charset.c:611:5: warning: cannot optimize possi=
+bly infinite loops [-Wunsafe-loop-optimizations]
+=2E./../../grub-core/normal/charset.c:668:6: warning: cannot optimize possi=
+bly infinite loops [-Wunsafe-loop-optimizations]
+gcc-4.6 -DHAVE_CONFIG_H -I. -I../../../grub-core -I..  -Wall -W -I../../../=
+include -I../include  -DGRUB_MACHINE_IEEE1275=3D1 -DGRUB_MACHINE=3DPOWERPC_=
+IEEE1275 -DGRUB_TARGET_CPU_POWERPC=3D1 -m32 -nostdinc -isystem /usr/lib/gcc=
+/powerpc-linux-gnu/4.6/include -DGRUB_FILE=3D\"lib/xzembed/xz_dec_bcj.c\" -=
+I. -I../../../grub-core -I.. -I../../.. -I../../../include -I../include   -=
+I../../../grub-core/lib/posix_wrap -I../../../grub-core/lib/xzembed   -Os -=
+Wall -W -Wshadow -Wold-style-declaration -Wold-style-definition -Wpointer-a=
+rith -Wundef -Wextra -Waddress -Warray-bounds -Wattributes -Wbuiltin-macro-=
+redefined -Wcast-align -Wchar-subscripts -Wclobbered -Wcomment -Wcoverage-m=
+ismatch -Wdeprecated -Wdeprecated-declarations -Wdisabled-optimization -Wdi=
+v-by-zero -Wempty-body -Wendif-labels -Wfloat-equal -Wformat-contains-nul -=
+Wformat-extra-args -Wformat-security -Wformat-y2k -Wignored-qualifiers -Wim=
+plicit -Wimplicit-function-declaration -Wimplicit-int -Winit-self -Wint-to-=
+pointer-cast -Winvalid-pch -Wunsafe-loop-optimizations -Wlogical-op -Wmain =
+-Wmissing-braces -Wmissing-field-initializers -Wmissing-format-attribute -W=
+missing-noreturn -Wmudflap -Wmultichar -Wnonnull -Woverflow -Wpacked-bitfie=
+ld-compat -Wparentheses -Wpointer-arith -Wpointer-to-int-cast -Wreturn-type=
+ -Wsequence-point -Wshadow -Wsign-compare -Wstack-protector -Wstrict-aliasi=
+ng -Wswitch -Wsync-nand -Wtrigraphs  -Wtype-limits -Wundef -Wuninitialized =
+-Wunknown-pragmas -Wunreachable-code -Wunused -Wunused-function -Wunused-la=
+bel -Wunused-parameter -Wunused-result -Wunused-value  -Wunused-variable -W=
+variadic-macros -Wvolatile-register-var -Wwrite-strings -Wmissing-declarati=
+ons -Wmissing-parameter-type  -Wmissing-prototypes -Wnested-externs -Wstric=
+t-prototypes -Wpointer-sign -g -Wredundant-decls -Wmissing-prototypes -fno-=
+dwarf2-cfi-asm -fno-asynchronous-unwind-tables -m32 -fno-stack-protector -W=
+no-trampolines -DUSE_ASCII_FAILBACK=3D1 -DHAVE_UNIFONT_WIDTHSPEC=3D1       =
+  -ffreestanding -Wno-unreachable-code   -c -o lib/xzembed/xzio_module-xz_d=
+ec_bcj.o `test -f 'lib/xzembed/xz_dec_bcj.c' || echo '../../../grub-core/'`=
+lib/xzembed/xz_dec_bcj.c
+=2E./../../grub-core/lib/xzembed/xz_dec_bcj.c: In function 'bcj_powerpc.isr=
+a.0':
+=2E./../../grub-core/lib/xzembed/xz_dec_bcj.c:171:2: warning: cannot optimi=
+ze loop, the loop counter may overflow [-Wunsafe-loop-optimizations]
+gcc-4.6 -DHAVE_CONFIG_H -I. -I../../../grub-core -I..  -Wall -W -I../../../=
+include -I../include  -DGRUB_MACHINE_IEEE1275=3D1 -DGRUB_MACHINE=3DPOWERPC_=
+IEEE1275 -DGRUB_TARGET_CPU_POWERPC=3D1 -m32 -nostdinc -isystem /usr/lib/gcc=
+/powerpc-linux-gnu/4.6/include -DGRUB_FILE=3D\"lib/libgcrypt-grub/cipher/se=
+rpent.c\" -I. -I../../../grub-core -I.. -I../../.. -I../../../include -I../=
+include   -I../../../grub-core/lib/libgcrypt_wrap   -Os -Wall -W -Wshadow -=
+Wold-style-declaration -Wold-style-definition -Wpointer-arith -Wundef -Wext=
+ra -Waddress -Warray-bounds -Wattributes -Wbuiltin-macro-redefined -Wcast-a=
+lign -Wchar-subscripts -Wclobbered -Wcomment -Wcoverage-mismatch -Wdeprecat=
+ed -Wdeprecated-declarations -Wdisabled-optimization -Wdiv-by-zero -Wempty-=
+body -Wendif-labels -Wfloat-equal -Wformat-contains-nul -Wformat-extra-args=
+ -Wformat-security -Wformat-y2k -Wignored-qualifiers -Wimplicit -Wimplicit-=
+function-declaration -Wimplicit-int -Winit-self -Wint-to-pointer-cast -Winv=
+alid-pch -Wunsafe-loop-optimizations -Wlogical-op -Wmain -Wmissing-braces -=
+Wmissing-field-initializers -Wmissing-format-attribute -Wmissing-noreturn -=
+Wmudflap -Wmultichar -Wnonnull -Woverflow -Wpacked-bitfield-compat -Wparent=
+heses -Wpointer-arith -Wpointer-to-int-cast -Wreturn-type -Wsequence-point =
+-Wshadow -Wsign-compare -Wstack-protector -Wstrict-aliasing -Wswitch -Wsync=
+-nand -Wtrigraphs  -Wtype-limits -Wundef -Wuninitialized -Wunknown-pragmas =
+-Wunreachable-code -Wunused -Wunused-function -Wunused-label -Wunused-param=
+eter -Wunused-result -Wunused-value  -Wunused-variable -Wvariadic-macros -W=
+volatile-register-var -Wwrite-strings -Wmissing-declarations -Wmissing-para=
+meter-type  -Wmissing-prototypes -Wnested-externs -Wstrict-prototypes -Wpoi=
+nter-sign -g -Wredundant-decls -Wmissing-prototypes -fno-dwarf2-cfi-asm -fn=
+o-asynchronous-unwind-tables -m32 -fno-stack-protector -Wno-trampolines -DU=
+SE_ASCII_FAILBACK=3D1 -DHAVE_UNIFONT_WIDTHSPEC=3D1         -ffreestanding -=
+Wno-error -Wno-missing-field-initializers   -c -o lib/libgcrypt-grub/cipher=
+/gcry_serpent_module-serpent.o `test -f 'lib/libgcrypt-grub/cipher/serpent.=
+c' || echo '../../../grub-core/'`lib/libgcrypt-grub/cipher/serpent.c
+=2E./../../grub-core/lib/libgcrypt-grub/cipher/serpent.c: In function 'serp=
+ent_key_prepare':
+=2E./../../grub-core/lib/libgcrypt-grub/cipher/serpent.c:591:17: warning: c=
+omparison between signed and unsigned integer expressions [-Wsign-compare]
+gcc-4.6 -DHAVE_CONFIG_H -I. -I../../../grub-core -I..  -Wall -W -I../../../=
+include -I../include  -DGRUB_MACHINE_IEEE1275=3D1 -DGRUB_MACHINE=3DPOWERPC_=
+IEEE1275 -DGRUB_TARGET_CPU_POWERPC=3D1 -m32 -nostdinc -isystem /usr/lib/gcc=
+/powerpc-linux-gnu/4.6/include -DGRUB_FILE=3D\"lib/libgcrypt-grub/cipher/ri=
+jndael.c\" -I. -I../../../grub-core -I.. -I../../.. -I../../../include -I..=
+/include   -I../../../grub-core/lib/libgcrypt_wrap   -Os -Wall -W -Wshadow =
+-Wold-style-declaration -Wold-style-definition -Wpointer-arith -Wundef -Wex=
+tra -Waddress -Warray-bounds -Wattributes -Wbuiltin-macro-redefined -Wcast-=
+align -Wchar-subscripts -Wclobbered -Wcomment -Wcoverage-mismatch -Wdepreca=
+ted -Wdeprecated-declarations -Wdisabled-optimization -Wdiv-by-zero -Wempty=
+-body -Wendif-labels -Wfloat-equal -Wformat-contains-nul -Wformat-extra-arg=
+s -Wformat-security -Wformat-y2k -Wignored-qualifiers -Wimplicit -Wimplicit=
+-function-declaration -Wimplicit-int -Winit-self -Wint-to-pointer-cast -Win=
+valid-pch -Wunsafe-loop-optimizations -Wlogical-op -Wmain -Wmissing-braces =
+-Wmissing-field-initializers -Wmissing-format-attribute -Wmissing-noreturn =
+-Wmudflap -Wmultichar -Wnonnull -Woverflow -Wpacked-bitfield-compat -Wparen=
+theses -Wpointer-arith -Wpointer-to-int-cast -Wreturn-type -Wsequence-point=
+ -Wshadow -Wsign-compare -Wstack-protector -Wstrict-aliasing -Wswitch -Wsyn=
+c-nand -Wtrigraphs  -Wtype-limits -Wundef -Wuninitialized -Wunknown-pragmas=
+ -Wunreachable-code -Wunused -Wunused-function -Wunused-label -Wunused-para=
+meter -Wunused-result -Wunused-value  -Wunused-variable -Wvariadic-macros -=
+Wvolatile-register-var -Wwrite-strings -Wmissing-declarations -Wmissing-par=
+ameter-type  -Wmissing-prototypes -Wnested-externs -Wstrict-prototypes -Wpo=
+inter-sign -g -Wredundant-decls -Wmissing-prototypes -fno-dwarf2-cfi-asm -f=
+no-asynchronous-unwind-tables -m32 -fno-stack-protector -Wno-trampolines -D=
+USE_ASCII_FAILBACK=3D1 -DHAVE_UNIFONT_WIDTHSPEC=3D1         -ffreestanding =
+-Wno-error -Wno-missing-field-initializers -Wno-cast-align -Wno-strict-alia=
+sing   -c -o lib/libgcrypt-grub/cipher/gcry_rijndael_module-rijndael.o `tes=
+t -f 'lib/libgcrypt-grub/cipher/rijndael.c' || echo '../../../grub-core/'`l=
+ib/libgcrypt-grub/cipher/rijndael.c
+=2E./../../grub-core/lib/libgcrypt-grub/cipher/rijndael.c: In function 'do_=
+setkey':
+=2E./../../grub-core/lib/libgcrypt-grub/cipher/rijndael.c:173:21: warning: =
+comparison between signed and unsigned integer expressions [-Wsign-compare]
+gcc-4.6 -DHAVE_CONFIG_H -I. -I../../../grub-core -I..  -Wall -W -I../../../=
+include -I../include  -DGRUB_MACHINE_IEEE1275=3D1 -DGRUB_MACHINE=3DPOWERPC_=
+IEEE1275 -DGRUB_TARGET_CPU_POWERPC=3D1 -m32 -nostdinc -isystem /usr/lib/gcc=
+/powerpc-linux-gnu/4.6/include -DGRUB_FILE=3D\"kern/corecmd.c\" -I. -I../..=
+/../grub-core -I.. -I../../.. -I../../../include -I../include     -Os -Wall=
+ -W -Wshadow -Wold-style-declaration -Wold-style-definition -Wpointer-arith=
+ -Wundef -Wextra -Waddress -Warray-bounds -Wattributes -Wbuiltin-macro-rede=
+fined -Wcast-align -Wchar-subscripts -Wclobbered -Wcomment -Wcoverage-misma=
+tch -Wdeprecated -Wdeprecated-declarations -Wdisabled-optimization -Wdiv-by=
+-zero -Wempty-body -Wendif-labels -Wfloat-equal -Wformat-contains-nul -Wfor=
+mat-extra-args -Wformat-security -Wformat-y2k -Wignored-qualifiers -Wimplic=
+it -Wimplicit-function-declaration -Wimplicit-int -Winit-self -Wint-to-poin=
+ter-cast -Winvalid-pch -Wunsafe-loop-optimizations -Wlogical-op -Wmain -Wmi=
+ssing-braces -Wmissing-field-initializers -Wmissing-format-attribute -Wmiss=
+ing-noreturn -Wmudflap -Wmultichar -Wnonnull -Woverflow -Wpacked-bitfield-c=
+ompat -Wparentheses -Wpointer-arith -Wpointer-to-int-cast -Wreturn-type -Ws=
+equence-point -Wshadow -Wsign-compare -Wstack-protector -Wstrict-aliasing -=
+Wswitch -Wsync-nand -Wtrigraphs  -Wtype-limits -Wundef -Wuninitialized -Wun=
+known-pragmas -Wunreachable-code -Wunused -Wunused-function -Wunused-label =
+-Wunused-parameter -Wunused-result -Wunused-value  -Wunused-variable -Wvari=
+adic-macros -Wvolatile-register-var -Wwrite-strings -Wmissing-declarations =
+-Wmissing-parameter-type  -Wmissing-prototypes -Wnested-externs -Wstrict-pr=
+ototypes -Wpointer-sign -g -Wredundant-decls -Wmissing-prototypes -fno-dwar=
+f2-cfi-asm -fno-asynchronous-unwind-tables -m32 -fno-stack-protector -Wno-t=
+rampolines -DUSE_ASCII_FAILBACK=3D1 -DHAVE_UNIFONT_WIDTHSPEC=3D1         -f=
+freestanding   -c -o kern/kernel_exec-corecmd.o `test -f 'kern/corecmd.c' |=
+| echo '../../../grub-core/'`kern/corecmd.c
+=2E./../../grub-core/kern/corecmd.c: In function 'grub_core_cmd_ls':
+=2E./../../grub-core/kern/corecmd.c:171:10: warning: 'dev' may be used unin=
+itialized in this function [-Wuninitialized]
 
---- mainline/grub-core/kern/corecmd.c	2012-02-12 15:26:18.000000000 +0100=
-
-+++ mainline-mod/grub-core/kern/corecmd.c	2012-02-21 20:50:07.351761943 +=
-0100
-@@ -128,7 +128,7 @@
-   else
-     {
-       char *device_name;
--      grub_device_t dev;
-+      grub_device_t dev =3D 0;
-       grub_fs_t fs;
-       char *path;
-=20
-diff --exclude Makefile.util.am --exclude Makefile.in --exclude grub.info=
- --exclude configure --exclude aclocal.m4 --exclude '*autom4te.cache*' -u=
-r mainline/grub-core/kern/disk.c mainline-mod/grub-core/kern/disk.c
---- mainline/grub-core/kern/disk.c	2012-02-11 18:19:04.000000000 +0100
-+++ mainline-mod/grub-core/kern/disk.c	2012-02-21 19:22:18.931756689 +010=
-0
-@@ -660,7 +660,7 @@
- 	    goto finish;
-=20
- 	  sector +=3D (1 << (disk->log_sector_size - GRUB_DISK_SECTOR_BITS));
--	  buf =3D (char *) buf + len;
-+	  buf =3D (const char *) buf + len;
- 	  size -=3D len;
- 	  real_offset =3D 0;
- 	}
-@@ -678,7 +678,7 @@
- 	  while (n--)
- 	    grub_disk_cache_invalidate (disk->dev->id, disk->id, sector++);
-=20
--	  buf =3D (char *) buf + len;
-+	  buf =3D (const char *) buf + len;
- 	  size -=3D len;
- 	}
-     }
-diff --exclude Makefile.util.am --exclude Makefile.in --exclude grub.info=
- --exclude configure --exclude aclocal.m4 --exclude '*autom4te.cache*' -u=
-r mainline/grub-core/kern/emu/hostdisk.c mainline-mod/grub-core/kern/emu/=
-hostdisk.c
---- mainline/grub-core/kern/emu/hostdisk.c	2012-02-10 00:25:33.000000000 =
-+0100
-+++ mainline-mod/grub-core/kern/emu/hostdisk.c	2012-02-21 19:49:41.495760=
-624 +0100
-@@ -1145,8 +1145,9 @@
-   int lineno =3D 0;
-   struct stat st;
-=20
--  auto void show_error (const char *msg);
--  void show_error (const char *msg)
-+  auto void show_error (const char *msg)
-+    __attribute__ ((noreturn));
-+  void __attribute__ ((noreturn)) show_error (const char *msg)
-     {
-       grub_util_error ("%s:%d: %s", dev_map, lineno, msg);
-     }
-diff --exclude Makefile.util.am --exclude Makefile.in --exclude grub.info=
- --exclude configure --exclude aclocal.m4 --exclude '*autom4te.cache*' -u=
-r mainline/grub-core/kern/list.c mainline-mod/grub-core/kern/list.c
---- mainline/grub-core/kern/list.c	2012-01-24 13:19:05.000000000 +0100
-+++ mainline-mod/grub-core/kern/list.c	2012-02-21 20:13:45.891763027 +010=
-0
-@@ -68,3 +68,24 @@
-   if (! inactive)
-     nitem->prio |=3D GRUB_PRIO_LIST_FLAG_ACTIVE;
- }
-+
-+void
-+grub_list_push (grub_list_t *head, grub_list_t item)
-+{
-+  item->prev =3D head;
-+  if (*head)
-+    (*head)->prev =3D &item->next;
-+  item->next =3D *head;
-+  *head =3D item;
-+}
-+
-+void
-+grub_list_remove (grub_list_t item)
-+{
-+  if (item->prev)
-+    *item->prev =3D item->next;
-+  if (item->next)
-+    item->next->prev =3D item->prev;
-+  item->next =3D 0;
-+  item->prev =3D 0;
-+}
-diff --exclude Makefile.util.am --exclude Makefile.in --exclude grub.info=
- --exclude configure --exclude aclocal.m4 --exclude '*autom4te.cache*' -u=
-r mainline/grub-core/lib/pbkdf2.c mainline-mod/grub-core/lib/pbkdf2.c
---- mainline/grub-core/lib/pbkdf2.c	2012-02-09 15:13:25.000000000 +0100
-+++ mainline-mod/grub-core/lib/pbkdf2.c	2012-02-21 21:00:08.475756929 +01=
-00
-@@ -70,13 +70,13 @@
-=20
-   grub_memcpy (tmp, S, Slen);
-=20
--  for (i =3D 1; i <=3D l; i++)
-+  for (i =3D 1; i - 1 < l; i++)
-     {
-       grub_memset (T, 0, hLen);
-=20
--      for (u =3D 1; u <=3D c; u++)
-+      for (u =3D 0; u < c; u++)
- 	{
--	  if (u =3D=3D 1)
-+	  if (u =3D=3D 0)
- 	    {
- 	      tmp[Slen + 0] =3D (i & 0xff000000) >> 24;
- 	      tmp[Slen + 1] =3D (i & 0x00ff0000) >> 16;
-diff --exclude Makefile.util.am --exclude Makefile.in --exclude grub.info=
- --exclude configure --exclude aclocal.m4 --exclude '*autom4te.cache*' -u=
-r mainline/grub-core/lib/xzembed/xz_dec_bcj.c mainline-mod/grub-core/lib/=
-xzembed/xz_dec_bcj.c
---- mainline/grub-core/lib/xzembed/xz_dec_bcj.c	2010-12-01 15:45:43.00000=
-0000 +0100
-+++ mainline-mod/grub-core/lib/xzembed/xz_dec_bcj.c	2012-02-21 21:10:05.8=
-95761645 +0100
-@@ -168,7 +168,7 @@
- 	size_t i;
- 	uint32_t instr;
-=20
--	for (i =3D 0; i + 4 <=3D size; i +=3D 4) {
-+	for (i =3D 0; i + 3 < size; i +=3D 4) {
- 		instr =3D get_unaligned_be32(buf + i);
- 		if ((instr & 0xFC000003) =3D=3D 0x48000001) {
- 			instr &=3D 0x03FFFFFC;
-diff --exclude Makefile.util.am --exclude Makefile.in --exclude grub.info=
- --exclude configure --exclude aclocal.m4 --exclude '*autom4te.cache*' -u=
-r mainline/grub-core/net/net.c mainline-mod/grub-core/net/net.c
---- mainline/grub-core/net/net.c	2012-02-21 16:15:54.000000000 +0100
-+++ mainline-mod/grub-core/net/net.c	2012-02-21 20:54:22.291756835 +0100
-@@ -608,8 +608,8 @@
- 			struct grub_net_network_level_interface **interf)
- {
-   struct grub_net_route *route;
--  int depth =3D 0;
--  int routecnt =3D 0;
-+  unsigned depth =3D 0;
-+  unsigned routecnt =3D 0;
-   struct grub_net_network_level_protocol *prot =3D NULL;
-   grub_net_network_level_address_t curtarget =3D addr;
-=20
-@@ -618,7 +618,7 @@
-   FOR_NET_ROUTES(route)
-     routecnt++;
-=20
--  for (depth =3D 0; depth < routecnt + 2; depth++)
-+  for (depth =3D 0; depth < routecnt + 2 && depth !=3D (unsigned) -1; de=
-pth++)
-     {
-       struct grub_net_route *bestroute =3D NULL;
-       FOR_NET_ROUTES(route)
-diff --exclude Makefile.util.am --exclude Makefile.in --exclude grub.info=
- --exclude configure --exclude aclocal.m4 --exclude '*autom4te.cache*' -u=
-r mainline/grub-core/normal/charset.c mainline-mod/grub-core/normal/chars=
-et.c
---- mainline/grub-core/normal/charset.c	2012-02-09 22:27:51.000000000 +01=
-00
-+++ mainline-mod/grub-core/normal/charset.c	2012-02-21 21:04:33.019756480=
- +0100
-@@ -608,7 +608,7 @@
-   {
-     struct grub_unicode_glyph t;
-     unsigned i, tl;
--    for (i =3D 0; i <=3D (end - start) / 2; i++)
-+    for (i =3D 0; i < (end - start) / 2 + 1; i++)
-       {
- 	t =3D visual[start + i];
- 	visual[start + i] =3D visual[end - i];
-@@ -665,7 +665,7 @@
- 	  {
- 	    unsigned j;	 =20
- 	    /* FIXME: can be optimized.  */
--	    for (j =3D max_level; j >=3D min_odd_level; j--)
-+	    for (j =3D max_level; j > min_odd_level - 1; j--)
- 	      {
- 		unsigned in =3D 0;
- 		unsigned i;
-@@ -734,7 +734,7 @@
- 	  {
- 	    int right_join =3D 0;
- 	    signed i;
--	    for (i =3D k - 1; i >=3D (signed) line_start; i--)
-+	    for (i =3D k - 1; i > (signed) line_start - 1; i--)
- 	      {
- 		enum grub_join_type join_type =3D get_join_type (visual[i].base);
- 		if (!(visual[i].attributes
-diff --exclude Makefile.util.am --exclude Makefile.in --exclude grub.info=
- --exclude configure --exclude aclocal.m4 --exclude '*autom4te.cache*' -u=
-r mainline/grub-core/normal/cmdline.c mainline-mod/grub-core/normal/cmdli=
-ne.c
---- mainline/grub-core/normal/cmdline.c	2012-02-12 15:26:18.000000000 +01=
-00
-+++ mainline-mod/grub-core/normal/cmdline.c	2012-02-21 21:09:16.035762789=
- +0100
-@@ -49,13 +49,13 @@
-       /* Remove the lines that don't fit in the new buffer.  */
-       if (newsize < hist_used)
- 	{
--	  int i;
--	  int delsize =3D hist_used - newsize;
-+	  grub_ssize_t i;
-+	  grub_ssize_t delsize =3D hist_used - newsize;
- 	  hist_used =3D newsize;
-=20
--	  for (i =3D 1; i <=3D delsize; i++)
-+	  for (i =3D 1; i < delsize + 1; i++)
- 	    {
--	      int pos =3D hist_end - i;
-+	      grub_ssize_t pos =3D hist_end - i;
- 	      if (pos < 0)
- 		pos +=3D hist_size;
- 	      grub_free (old_hist_lines[pos]);
-diff --exclude Makefile.util.am --exclude Makefile.in --exclude grub.info=
- --exclude configure --exclude aclocal.m4 --exclude '*autom4te.cache*' -u=
-r mainline/include/grub/list.h mainline-mod/include/grub/list.h
---- mainline/include/grub/list.h	2012-02-21 16:15:01.000000000 +0100
-+++ mainline-mod/include/grub/list.h	2012-02-21 20:13:45.891763027 +0100
-@@ -31,26 +31,8 @@
- };
- typedef struct grub_list *grub_list_t;
-=20
--static inline void
--grub_list_push (grub_list_t *head, grub_list_t item)
--{
--  item->prev =3D head;
--  if (*head)
--    (*head)->prev =3D &item->next;
--  item->next =3D *head;
--  *head =3D item;
--}
--
--static inline void
--grub_list_remove (grub_list_t item)
--{
--  if (item->prev)
--    *item->prev =3D item->next;
--  if (item->next)
--    item->next->prev =3D item->prev;
--  item->next =3D 0;
--  item->prev =3D 0;
--}
-+void EXPORT_FUNC(grub_list_push) (grub_list_t *head, grub_list_t item);
-+void EXPORT_FUNC(grub_list_remove) (grub_list_t item);
-=20
- #define FOR_LIST_ELEMENTS(var, list) for ((var) =3D (list); (var); (var)=
- =3D (var)->next)
-=20
-diff --exclude Makefile.util.am --exclude Makefile.in --exclude grub.info=
- --exclude configure --exclude aclocal.m4 --exclude '*autom4te.cache*' -u=
-r mainline/Makefile.util.def mainline-mod/Makefile.util.def
---- mainline/Makefile.util.def	2012-02-21 18:52:37.000000000 +0100
-+++ mainline-mod/Makefile.util.def	2012-02-21 20:29:09.323764500 +0100
-@@ -36,7 +36,7 @@
-=20
- library =3D {
-   name =3D libgrubmods.a;
--  cflags =3D '$(CFLAGS_POSIX) -Wno-undef';
-+  cflags =3D '$(CFLAGS_POSIX) -Wno-undef -Wno-error=3Dlogical-op -Wno-er=
-ror=3Dmissing-noreturn';
-   cppflags =3D '-I$(top_srcdir)/grub-core/lib/minilzo -I$(srcdir)/grub-c=
-ore/lib/xzembed -DMINILZO_HAVE_CONFIG_H';
-=20
-   common_nodist =3D grub_script.tab.c;
-diff --exclude Makefile.util.am --exclude Makefile.in --exclude grub.info=
- --exclude configure --exclude aclocal.m4 --exclude '*autom4te.cache*' -u=
-r mainline/util/bin2h.c mainline-mod/util/bin2h.c
---- mainline/util/bin2h.c	2011-07-05 23:04:16.000000000 +0200
-+++ mainline-mod/util/bin2h.c	2012-02-21 20:42:18.695761246 +0100
-@@ -31,7 +31,7 @@
-     {0, 0, 0, 0 }
-   };
-=20
--static void
-+static void __attribute__ ((noreturn))
- usage (int status)
- {
-   if (status)
-
---------------050305010600020007020308--
+--wRRV7LY7NUeQGEoC--
 
