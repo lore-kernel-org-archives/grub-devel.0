@@ -1,59 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1RzsYj-0002Lu-L8
-	for mharc-grub-devel@gnu.org; Tue, 21 Feb 2012 11:27:21 -0500
-Received: from eggs.gnu.org ([140.186.70.92]:46415)
+	id 1Rzshm-0000Rt-FL
+	for mharc-grub-devel@gnu.org; Tue, 21 Feb 2012 11:36:42 -0500
+Received: from eggs.gnu.org ([140.186.70.92]:41619)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1RzsYg-0002LV-QE
-	for grub-devel@gnu.org; Tue, 21 Feb 2012 11:27:19 -0500
+	(envelope-from <the.ridikulus.rat@gmail.com>) id 1Rzshe-00007A-Mh
+	for grub-devel@gnu.org; Tue, 21 Feb 2012 11:36:40 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1RzsYb-000379-1w
-	for grub-devel@gnu.org; Tue, 21 Feb 2012 11:27:18 -0500
-Received: from mail-we0-f169.google.com ([74.125.82.169]:57164)
+	(envelope-from <the.ridikulus.rat@gmail.com>) id 1RzshY-0005jY-Tm
+	for grub-devel@gnu.org; Tue, 21 Feb 2012 11:36:34 -0500
+Received: from mail-tul01m020-f169.google.com ([209.85.214.169]:41235)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1RzsYa-000373-SR
-	for grub-devel@gnu.org; Tue, 21 Feb 2012 11:27:12 -0500
-Received: by wera13 with SMTP id a13so5088405wer.0
-	for <grub-devel@gnu.org>; Tue, 21 Feb 2012 08:27:12 -0800 (PST)
-Received-SPF: pass (google.com: domain of phcoder@gmail.com designates
-	10.180.93.194 as permitted sender) client-ip=10.180.93.194; 
-Authentication-Results: mr.google.com;
-	spf=pass (google.com: domain of phcoder@gmail.com
-	designates 10.180.93.194 as permitted sender)
-	smtp.mail=phcoder@gmail.com;
-	dkim=pass header.i=phcoder@gmail.com
-Received: from mr.google.com ([10.180.93.194])
-	by 10.180.93.194 with SMTP id cw2mr27030955wib.0.1329841632176
-	(num_hops = 1); Tue, 21 Feb 2012 08:27:12 -0800 (PST)
+	(envelope-from <the.ridikulus.rat@gmail.com>) id 1RzshY-0005jF-C6
+	for grub-devel@gnu.org; Tue, 21 Feb 2012 11:36:28 -0500
+Received: by obbta7 with SMTP id ta7so10608473obb.0
+	for <grub-devel@gnu.org>; Tue, 21 Feb 2012 08:36:27 -0800 (PST)
+Received-SPF: pass (google.com: domain of the.ridikulus.rat@gmail.com
+	designates 10.182.11.6 as permitted sender)
+	client-ip=10.182.11.6; 
+Authentication-Results: mr.google.com; spf=pass (google.com: domain of
+	the.ridikulus.rat@gmail.com designates 10.182.11.6 as permitted
+	sender) smtp.mail=the.ridikulus.rat@gmail.com;
+	dkim=pass header.i=the.ridikulus.rat@gmail.com
+Received: from mr.google.com ([10.182.11.6])
+	by 10.182.11.6 with SMTP id m6mr15913668obb.74.1329842187271 (num_hops
+	= 1); Tue, 21 Feb 2012 08:36:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:cc:subject
-	:references:in-reply-to:content-type:content-transfer-encoding;
-	bh=pmsDbgaSeBGhtBT/pQ1oElOQoRymZKXX2mmQ4rPgoZM=;
-	b=RK+zVQ0vLh+0E/WsH9l99rx/5TlMe538Pj3o9n7ccGgaoCt+y5zkJ9eu0n+uEz1CHs
-	kpo8QFd6xnpzmrbiiM3QPj0rdM2gn6Ctwp8PJjmO86ZFCPPFIKQ0Vs7yNwiXFsZAGTgH
-	4Sbl7cQL0zHPdJ9169f1zpJ1Yi/DU2XbhZAqQ=
-Received: by 10.180.93.194 with SMTP id cw2mr22522375wib.0.1329841632138;
-	Tue, 21 Feb 2012 08:27:12 -0800 (PST)
-Received: from debian.x201.phnet (public-docking-hg-2-013.ethz.ch.
-	[129.132.247.13])
-	by mx.google.com with ESMTPS id ga1sm57554119wib.5.2012.02.21.08.27.09
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Tue, 21 Feb 2012 08:27:10 -0800 (PST)
-Message-ID: <4F43C5DC.7040303@gmail.com>
-Date: Tue, 21 Feb 2012 17:27:08 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:8.0) Gecko/20120216 Icedove/8.0
+	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
+	:content-type:content-transfer-encoding;
+	bh=1h3ONqpiudMDWOaTLmf32/aUXIRtK8vlua4w/uwkQjM=;
+	b=exCrbPMPHGpItaGap15oln3tZJPZvghAvkqczlmBErh1vKaxA+6y3yW3bVv4NkmthU
+	H+YYRgwpzC2lMJnz6Tcot82Ph6oeiMoKGAqyZ0rk7GspZkdJdDQ1aHRjExdcc065vhPG
+	rQr5Z7uY1R0BnAx2/NL4f5P8T5f9Eo+5sK9Ak=
+Received: by 10.182.11.6 with SMTP id m6mr13547103obb.74.1329842187226; Tue,
+	21 Feb 2012 08:36:27 -0800 (PST)
 MIME-Version: 1.0
-To: =?UTF-8?B?TWFyaW8gQmzDpHR0ZXJtYW5u?= <mario.blaettermann@gmail.com>
-Subject: Re: Unclear gettextized strings
-References: <4F2EC938.1090708@gmail.com> <4F2ECE45.5000201@gmail.com>
-In-Reply-To: <4F2ECE45.5000201@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Received: by 10.182.50.234 with HTTP; Tue, 21 Feb 2012 08:36:07 -0800 (PST)
+In-Reply-To: <4F42DDF4.5080204@gmail.com>
+References: <CAMPnHXxYkjvTmRnuT7AdzCOT-Urh5jEfz98F92OE_BnK05pAyA@mail.gmail.com>
+	<4F42DDF4.5080204@gmail.com>
+From: Keshav P R <the.ridikulus.rat@gmail.com>
+Date: Tue, 21 Feb 2012 22:06:07 +0530
+Message-ID: <CAMPnHXzD2fuYDcOAo3ahFFkOXQcBaigLxcjm9fU3LK0sR=KSgQ@mail.gmail.com>
+Subject: Re: Fix for pkgdatadir grub-mkconfig_lib in all util scripts and
+	grub.d scripts
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 74.125.82.169
-Cc: The development of GRUB 2 <grub-devel@gnu.org>, yurchor@ukr.net
+X-Received-From: 209.85.214.169
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -66,30 +61,53 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 21 Feb 2012 16:27:19 -0000
+X-List-Received-Date: Tue, 21 Feb 2012 16:36:40 -0000
 
-On 05.02.2012 19:45, Mario Blättermann wrote:
-> Am 05.02.2012 19:23, schrieb Vladimir 'φ-coder/phcoder' Serbinenko:
->> We use the word "key" several times to refer to the key that you 
->> press but the same word also means a key in catalog and both Yuri and 
->> Mario understood messages like "unknown key" in the second sense. 
->> I've rephrased those somehow, now it should be clear.
-> I've translated "key" in sense of an "encryption key" and not a 
-> keyboard key, which could be wrong in some (or almost all?) cases. 
-> Besides your recent source code changes, you should  add some 
-> translator comments and send the updated pot file to the TP Robot.
-I both agree and disagree. I agree that some of the strings are too 
-short. But I also think that in most cases one should make the string 
-themselves clearer.
-Also please don't do manual line-breaking in .po since GRUB already 
-handles it and takes the real screen width into account.
-I've submitted the new tgz. It contains also .po which is fixed a bit. I 
-hope that TP robot will pick those de.po and uk.po
+2012/2/21 Gr=C3=A9goire Sutre <gregoire.sutre@gmail.com>:
+> On 02/20/2012 06:47 PM, Keshav P R wrote:
+>>
+>> Hi,
+>> =C2=A0 =C2=A0 Attached patch fixes runtime error due to sed transform us=
+ed in
+>> pkgdatadir
 >
+>
+> Maybe we should apply the sed transform to grub-mkconfig_lib's
+> installation directory, i.e., install grub-mkconfig_lib alongside
+> unicode.pf2 and friends?
 
+That might make it difficult for third party scripts in /etc/grub.d
+(like os-prober or memtest) to source grub-mkconfig_lib since they do
+not know about the sed transform.
 
--- 
-Regards
-Vladimir 'φ-coder/phcoder' Serbinenko
-
+>
+> Gr=C3=A9goire
+>
+>> # /_grub_/grub_uefi_x86_64/bin/grub_uefi_x86_64-mkstandalone -h
+>> /_grub_/grub_uefi_x86_64/bin/grub_uefi_x86_64-mkstandalone: line 46:
+>> /_grub_/grub_uefi_x86_64/share/grub_uefi_x86_64/grub-mkconfig_lib: No
+>> such file or directory
+>>
+>> File is at /_grub_/grub_uefi_x86_64/share/grub/grub-mkconfig_lib (in my
+>> case).
+>>
+>> Please apply this. Thanks in advance.
+>>
+>> Regards.
+>>
+>> Keshav
+>>
+>>
+>>
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
