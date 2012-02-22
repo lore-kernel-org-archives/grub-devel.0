@@ -1,25 +1,24 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1S0L1H-0001hd-A1
-	for mharc-grub-devel@gnu.org; Wed, 22 Feb 2012 17:50:43 -0500
-Received: from eggs.gnu.org ([140.186.70.92]:51257)
+	id 1S0LDM-0003Yg-VA
+	for mharc-grub-devel@gnu.org; Wed, 22 Feb 2012 18:03:12 -0500
+Received: from eggs.gnu.org ([140.186.70.92]:38872)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1S0L1E-0001gr-F8
-	for grub-devel@gnu.org; Wed, 22 Feb 2012 17:50:41 -0500
+	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1S0LDK-0003Ww-9Q
+	for grub-devel@gnu.org; Wed, 22 Feb 2012 18:03:11 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1S0L1C-0001Lm-Ox
-	for grub-devel@gnu.org; Wed, 22 Feb 2012 17:50:40 -0500
-Received: from caffeine.csclub.uwaterloo.ca ([129.97.134.17]:52129)
+	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1S0LDI-0003nt-VP
+	for grub-devel@gnu.org; Wed, 22 Feb 2012 18:03:10 -0500
+Received: from caffeine.csclub.uwaterloo.ca ([129.97.134.17]:48426)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1S0L1C-0001Lg-LW
-	for grub-devel@gnu.org; Wed, 22 Feb 2012 17:50:38 -0500
+	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1S0LDI-0003na-PN
+	for grub-devel@gnu.org; Wed, 22 Feb 2012 18:03:08 -0500
 Received: by caffeine.csclub.uwaterloo.ca (Postfix, from userid 20367)
-	id 65F5B169A; Wed, 22 Feb 2012 17:50:37 -0500 (EST)
-Date: Wed, 22 Feb 2012 17:50:37 -0500
+	id 0E87325BE; Wed, 22 Feb 2012 18:03:07 -0500 (EST)
+Date: Wed, 22 Feb 2012 18:03:07 -0500
 To: The development of GNU GRUB <grub-devel@gnu.org>
 Subject: Re: Lists and aliasing (Re: Freeze on 27 February)
-Message-ID: <20120222225037.GB13612@caffeine.csclub.uwaterloo.ca>
-References: <20120222162522.GH24235@caffeine.csclub.uwaterloo.ca>
-	<4F451CD7.9080106@gmail.com>
+Message-ID: <20120222230307.GC13612@caffeine.csclub.uwaterloo.ca>
+References: <4F451CD7.9080106@gmail.com>
 	<20120222171612.GL24235@caffeine.csclub.uwaterloo.ca>
 	<4F452775.9070900@gmail.com>
 	<20120222174156.GN24235@caffeine.csclub.uwaterloo.ca>
@@ -28,11 +27,12 @@ References: <20120222162522.GH24235@caffeine.csclub.uwaterloo.ca>
 	<20120222182806.GQ24235@caffeine.csclub.uwaterloo.ca>
 	<20120222184104.GS24235@caffeine.csclub.uwaterloo.ca>
 	<4F453B66.4040406@gmail.com>
+	<20120222225037.GB13612@caffeine.csclub.uwaterloo.ca>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <4F453B66.4040406@gmail.com>
+In-Reply-To: <20120222225037.GB13612@caffeine.csclub.uwaterloo.ca>
 User-Agent: Mutt/1.5.20 (2009-06-14)
 From: lsorense@csclub.uwaterloo.ca (Lennart Sorensen)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
@@ -49,48 +49,58 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 22 Feb 2012 22:50:41 -0000
+X-List-Received-Date: Wed, 22 Feb 2012 23:03:11 -0000
 
-On Wed, Feb 22, 2012 at 08:00:54PM +0100, Vladimir '=CF=86-coder/phcoder' S=
-erbinenko wrote:
-> Alternative is to add a condition which will ensure the loop
-> termination but don't interfere with it other wise by using the fact
-> that min (UINT_MAX, r)=3Dr if r is unsigned int.
+On Wed, Feb 22, 2012 at 05:50:37PM -0500, Lennart Sorensen wrote:
+> Now I get:
 >=20
->=20
-> --=20
-> Regards
-> Vladimir '=CF=86-coder/phcoder' Serbinenko
->=20
+> gcc-4.6 -DHAVE_CONFIG_H -I. -I../../../grub-core -I..  -Wall -W -I../../.=
+=2E/include -I../include  -DGRUB_MACHINE_EMU=3D1 -DGRUB_MACHINE=3DPOWERPC_E=
+MU -DGRUB_TARGET_CPU_POWERPC=3D1 -m32 -DGRUB_FILE=3D\"normal/charset.c\" -I=
+=2E -I../../../grub-core -I.. -I../../.. -I../../../include -I../include   =
+-I../../../grub-core/lib/posix_wrap   -Os -Wall -W -Wshadow -Wold-style-dec=
+laration -Wold-style-definition -Wpointer-arith -Wundef -Wextra -Waddress -=
+Warray-bounds -Wattributes -Wbuiltin-macro-redefined -Wcast-align -Wchar-su=
+bscripts -Wclobbered -Wcomment -Wcoverage-mismatch -Wdeprecated -Wdeprecate=
+d-declarations -Wdisabled-optimization -Wdiv-by-zero -Wempty-body -Wendif-l=
+abels -Wfloat-equal -Wformat-contains-nul -Wformat-extra-args -Wformat-secu=
+rity -Wformat-y2k -Wignored-qualifiers -Wimplicit -Wimplicit-function-decla=
+ration -Wimplicit-int -Winit-self -Wint-to-pointer-cast -Winvalid-pch -Wuns=
+afe-loop-optimizations -Wlogical-op -Wmain -Wmissing-braces -Wmissing-field=
+-initializers -Wmissing-format-attribute -Wmissing-noreturn -W
+> mudflap -Wmultichar -Wnonnull -Woverflow -Wpacked-bitfield-compat -Wparen=
+theses -Wpointer-arith -Wpointer-to-int-cast -Wreturn-type -Wsequence-point=
+ -Wshadow -Wsign-compare -Wstrict-aliasing -Wswitch -Wsync-nand -Wtrigraphs=
+  -Wtype-limits -Wundef -Wuninitialized -Wunknown-pragmas -Wunused -Wunused=
+-function -Wunused-label -Wunused-parameter -Wunused-value  -Wunused-variab=
+le -Wvariadic-macros -Wvolatile-register-var -Wwrite-strings -Wmissing-para=
+meter-type -Wnested-externs -Wstrict-prototypes -Wpointer-sign -g -Wredunda=
+nt-decls -Wmissing-prototypes -Wmissing-declarations -fno-dwarf2-cfi-asm -f=
+no-asynchronous-unwind-tables -m32 -fno-stack-protector -Werror -Wno-trampo=
+lines -DUSE_ASCII_FAILBACK=3D1 -DHAVE_UNIFONT_WIDTHSPEC=3D1         -ffrees=
+tanding -fno-builtin -Wno-redundant-decls   -c -o normal/normal_module-char=
+set.o `test -f 'normal/charset.c' || echo '../../../grub-core/'`normal/char=
+set.c
+> ../../../grub-core/normal/charset.c: In function 'bidi_line_wrap':
+> ../../../grub-core/normal/charset.c:737:55: error: comparison between sig=
+ned and unsigned integer expressions [-Werror=3Dsign-compare]
+> cc1: all warnings being treated as errors
 
-> =3D=3D=3D modified file 'conf/Makefile.common'
-> --- conf/Makefile.common	2012-02-22 15:27:39 +0000
-> +++ conf/Makefile.common	2012-02-22 17:26:03 +0000
-> @@ -104,7 +104,7 @@
->  CFLAGS_GCRY =3D -Wno-error -Wno-missing-field-initializers
->  CPPFLAGS_GCRY =3D -I$(top_srcdir)/grub-core/lib/libgcrypt_wrap
-> =20
-> -CFLAGS_GNULIB =3D -Wno-undef -Wno-sign-compare -Wno-unused -Wno-unused-p=
-arameter -Wno-redundant-decls -Wno-unreachable-code -Wno-conversion -Wno-ol=
-d-style-definition
-> +CFLAGS_GNULIB =3D -Wno-undef -Wno-sign-compare -Wno-unused -Wno-unused-p=
-arameter -Wno-redundant-decls -Wno-unreachable-code -Wno-conversion -Wno-ol=
-d-style-definition -Wno-unsafe-loop-optimizations
->  CPPFLAGS_GNULIB =3D -I$(top_builddir)/grub-core/gnulib -I$(top_srcdir)/g=
-rub-core/gnulib
-> =20
->  CFLAGS_POSIX =3D -fno-builtin
->=20
-> =3D=3D=3D modified file 'configure.ac'
-> --- configure.ac	2012-02-22 03:56:45 +0000
-> +++ configure.ac	2012-02-22 16:51:06 +0000
-> @@ -377,9 +377,9 @@
->  LIBS=3D""
-[snip]
+For some reason the compiler thinks GRUB_INT_MIN which is defined as
+-0x80000000 is unsigned.
 
-Now I get:
+If I do:
 
-gcc-4.6 -DHAVE_CONFIG_H -I. -I../../../grub-core -I..  -Wall -W -I../../../=
+            int right_join =3D 0;
+            signed i;
+            for (i =3D k - 1; i > (signed) line_start - 1 && i > (signed) G=
+RUB_INT_MIN;
+                 i--)
+              {
+
+then gcc 4.6 stops complaining, but gcc 4.4 complains about:
+
+gcc-4.4 -DHAVE_CONFIG_H -I. -I../../../grub-core -I..  -Wall -W -I../../../=
 include -I../include  -DGRUB_MACHINE_EMU=3D1 -DGRUB_MACHINE=3DPOWERPC_EMU -=
 DGRUB_TARGET_CPU_POWERPC=3D1 -m32 -DGRUB_FILE=3D\"normal/charset.c\" -I. -I=
 =2E./../../grub-core -I.. -I../../.. -I../../../include -I../include   -I..=
@@ -112,14 +122,21 @@ label -Wunused-parameter -Wunused-value  -Wunused-variable -Wvariadic-macro=
 s -Wvolatile-register-var -Wwrite-strings -Wmissing-parameter-type -Wnested=
 -externs -Wstrict-prototypes -Wpointer-sign -g -Wredundant-decls -Wmissing-=
 prototypes -Wmissing-declarations -fno-dwarf2-cfi-asm -fno-asynchronous-unw=
-ind-tables -m32 -fno-stack-protector -Werror -Wno-trampolines -DUSE_ASCII_F=
-AILBACK=3D1 -DHAVE_UNIFONT_WIDTHSPEC=3D1         -ffreestanding -fno-builti=
-n -Wno-redundant-decls   -c -o normal/normal_module-charset.o `test -f 'nor=
-mal/charset.c' || echo '../../../grub-core/'`normal/charset.c
-=2E./../../grub-core/normal/charset.c: In function 'bidi_line_wrap':
-=2E./../../grub-core/normal/charset.c:737:55: error: comparison between sig=
-ned and unsigned integer expressions [-Werror=3Dsign-compare]
-cc1: all warnings being treated as errors
+ind-tables -m32 -fno-stack-protector -Werror -DUSE_ASCII_FAILBACK=3D1 -DHAV=
+E_UNIFONT_WIDTHSPEC=3D1         -ffreestanding -fno-builtin -Wno-redundant-=
+decls   -c -o normal/normal_module-charset.o `test -f 'normal/charset.c' ||=
+ echo '../../../grub-core/'`normal/charset.c
+cc1: warnings being treated as errors
+=2E./../../grub-core/normal/charset.c: In function 'grub_bidi_line_logical_=
+to_visual':
+=2E./../../grub-core/normal/charset.c:737: error: cannot optimize possibly =
+infinite loops
+
+If I do what is already done for GRUB_LONG_MIN and use:
+#define GRUB_INT_MIN (-0x7fffffff - 1)
+
+=2E..then gcc 4.6 is happy.  gcc 4.4 goes on complaining about the inability
+to optimize possibly infinite loops.
 
 --=20
 Len Sorensen
