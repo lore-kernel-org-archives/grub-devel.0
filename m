@@ -1,23 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1S0H7l-0004Jg-Ca
-	for mharc-grub-devel@gnu.org; Wed, 22 Feb 2012 13:41:09 -0500
-Received: from eggs.gnu.org ([140.186.70.92]:43961)
+	id 1S0HRG-0006F4-KP
+	for mharc-grub-devel@gnu.org; Wed, 22 Feb 2012 14:01:18 -0500
+Received: from eggs.gnu.org ([140.186.70.92]:55077)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1S0H7i-0004JZ-Od
-	for grub-devel@gnu.org; Wed, 22 Feb 2012 13:41:07 -0500
+	(envelope-from <phcoder@gmail.com>) id 1S0HR7-0005od-7y
+	for grub-devel@gnu.org; Wed, 22 Feb 2012 14:01:13 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1S0H7h-00080o-K7
-	for grub-devel@gnu.org; Wed, 22 Feb 2012 13:41:06 -0500
-Received: from caffeine.csclub.uwaterloo.ca ([129.97.134.17]:38945)
+	(envelope-from <phcoder@gmail.com>) id 1S0HQy-0003O9-H4
+	for grub-devel@gnu.org; Wed, 22 Feb 2012 14:01:06 -0500
+Received: from mail-ee0-f41.google.com ([74.125.83.41]:38537)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1S0H7h-00080i-FY
-	for grub-devel@gnu.org; Wed, 22 Feb 2012 13:41:05 -0500
-Received: by caffeine.csclub.uwaterloo.ca (Postfix, from userid 20367)
-	id C23E7EF2; Wed, 22 Feb 2012 13:41:04 -0500 (EST)
-Date: Wed, 22 Feb 2012 13:41:04 -0500
+	(envelope-from <phcoder@gmail.com>) id 1S0HQy-0003Nw-2G
+	for grub-devel@gnu.org; Wed, 22 Feb 2012 14:01:00 -0500
+Received: by eekc13 with SMTP id c13so136081eek.0
+	for <grub-devel@gnu.org>; Wed, 22 Feb 2012 11:00:59 -0800 (PST)
+Received-SPF: pass (google.com: domain of phcoder@gmail.com designates
+	10.14.119.194 as permitted sender) client-ip=10.14.119.194; 
+Authentication-Results: mr.google.com;
+	spf=pass (google.com: domain of phcoder@gmail.com
+	designates 10.14.119.194 as permitted sender)
+	smtp.mail=phcoder@gmail.com;
+	dkim=pass header.i=phcoder@gmail.com
+Received: from mr.google.com ([10.14.119.194])
+	by 10.14.119.194 with SMTP id n42mr14523806eeh.113.1329937259103
+	(num_hops = 1); Wed, 22 Feb 2012 11:00:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type;
+	bh=wXQrccCYk5QNmDth7WuGBC2X0ncEQuDwWSQq5bVa58c=;
+	b=KxPhcK+DlVduQJEmmhF7xk5I8GeHbY4bEmImY3YW7aIDMnXMSkyNL7B/yKyxsI/IjG
+	PFmimw8LJPCh8wZUYUL64+6FbCyc/em9CgkaWentp9llbNvKrIY4+9YUaGILrnQHfGVv
+	4SDLtZsUDkb3UdodWhRoqEHiXytmf+9uz5Q4A=
+Received: by 10.14.119.194 with SMTP id n42mr11590518eeh.113.1329937258989;
+	Wed, 22 Feb 2012 11:00:58 -0800 (PST)
+Received: from debian.x201.phnet (77-233.197-178.cust.bluewin.ch.
+	[178.197.233.77])
+	by mx.google.com with ESMTPS id w60sm105589325eeb.4.2012.02.22.11.00.56
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Wed, 22 Feb 2012 11:00:57 -0800 (PST)
+Message-ID: <4F453B66.4040406@gmail.com>
+Date: Wed, 22 Feb 2012 20:00:54 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:8.0) Gecko/20120216 Icedove/8.0
+MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
 Subject: Re: Lists and aliasing (Re: Freeze on 27 February)
-Message-ID: <20120222184104.GS24235@caffeine.csclub.uwaterloo.ca>
 References: <4F451057.5080404@gmail.com>
 	<20120222161854.GG24235@caffeine.csclub.uwaterloo.ca>
 	<20120222162522.GH24235@caffeine.csclub.uwaterloo.ca>
@@ -28,14 +56,12 @@ References: <4F451057.5080404@gmail.com>
 	<20120222174614.GO24235@caffeine.csclub.uwaterloo.ca>
 	<20120222180141.GP24235@caffeine.csclub.uwaterloo.ca>
 	<20120222182806.GQ24235@caffeine.csclub.uwaterloo.ca>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20120222182806.GQ24235@caffeine.csclub.uwaterloo.ca>
-User-Agent: Mutt/1.5.20 (2009-06-14)
-From: lsorense@csclub.uwaterloo.ca (Lennart Sorensen)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-X-Received-From: 129.97.134.17
+	<20120222184104.GS24235@caffeine.csclub.uwaterloo.ca>
+In-Reply-To: <20120222184104.GS24235@caffeine.csclub.uwaterloo.ca>
+Content-Type: multipart/mixed; boundary="------------000503000504070409040208"
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 74.125.83.41
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -48,31 +74,373 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 22 Feb 2012 18:41:07 -0000
+X-List-Received-Date: Wed, 22 Feb 2012 19:01:13 -0000
 
-On Wed, Feb 22, 2012 at 01:28:06PM -0500, Lennart Sorensen wrote:
-> Oh the feature for doing multiple #pragma statements throughout the code
-> is new in gcc 4.6.  It can't be done in earlier versions.  In older
-> versions whatever you say last applies to the whole file.
-> 
-> Perhaps a slightly ugly solution could solve it by having a #if that
-> checks that gcc is 4.6 or higher around the #pragma that reenables
-> the warning.
-> 
-> ie:
-> 
-> #if __GNUC__ > 4 || (__GNUC__ == 4 && __GNUC_MINOR__ >= 6)
-> #pragma GCC diagnostic error "-Wunsafe-loop-optimizations"
-> #endif
-> 
-> At least this way you get to have the warning for most of the code on
-> newer gcc versions, but don't break older gcc versions that are still
-> in common use.
+This is a multi-part message in MIME format.
+--------------000503000504070409040208
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Well it compiles when I do that at least with gcc 4.4, although obviously
-it does mean -Wunsafe-loop-optimizations is disabled entirely for those
-4 files rather than just for the one function that causes a problem.
+On 22.02.2012 19:41, Lennart Sorensen wrote:
+> On Wed, Feb 22, 2012 at 01:28:06PM -0500, Lennart Sorensen wrote:
+>> Oh the feature for doing multiple #pragma statements throughout the code
+>> is new in gcc 4.6.  It can't be done in earlier versions.  In older
+>> versions whatever you say last applies to the whole file.
+>>
+>> Perhaps a slightly ugly solution could solve it by having a #if that
+>> checks that gcc is 4.6 or higher around the #pragma that reenables
+>> the warning.
+>>
+>> ie:
+>>
+>> #if __GNUC__>  4 || (__GNUC__ == 4&&  __GNUC_MINOR__>= 6)
+>> #pragma GCC diagnostic error "-Wunsafe-loop-optimizations"
+>> #endif
+>>
+>> At least this way you get to have the warning for most of the code on
+>> newer gcc versions, but don't break older gcc versions that are still
+>> in common use.
+> Well it compiles when I do that at least with gcc 4.4, although obviously
+> it does mean -Wunsafe-loop-optimizations is disabled entirely for those
+> 4 files rather than just for the one function that causes a problem.
+Alternative is to add a condition which will ensure the loop termination 
+but don't interfere with it other wise by using the fact that min 
+(UINT_MAX, r)=r if r is unsigned int.
+
 
 -- 
-Len Sorensen
+Regards
+Vladimir 'φ-coder/phcoder' Serbinenko
+
+
+--------------000503000504070409040208
+Content-Type: text/x-diff;
+ name="warn.diff"
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: attachment;
+ filename="warn.diff"
+
+=3D=3D=3D modified file 'conf/Makefile.common'
+--- conf/Makefile.common	2012-02-22 15:27:39 +0000
++++ conf/Makefile.common	2012-02-22 17:26:03 +0000
+@@ -104,7 +104,7 @@
+ CFLAGS_GCRY =3D -Wno-error -Wno-missing-field-initializers
+ CPPFLAGS_GCRY =3D -I$(top_srcdir)/grub-core/lib/libgcrypt_wrap
+=20
+-CFLAGS_GNULIB =3D -Wno-undef -Wno-sign-compare -Wno-unused -Wno-unused-p=
+arameter -Wno-redundant-decls -Wno-unreachable-code -Wno-conversion -Wno-=
+old-style-definition
++CFLAGS_GNULIB =3D -Wno-undef -Wno-sign-compare -Wno-unused -Wno-unused-p=
+arameter -Wno-redundant-decls -Wno-unreachable-code -Wno-conversion -Wno-=
+old-style-definition -Wno-unsafe-loop-optimizations
+ CPPFLAGS_GNULIB =3D -I$(top_builddir)/grub-core/gnulib -I$(top_srcdir)/g=
+rub-core/gnulib
+=20
+ CFLAGS_POSIX =3D -fno-builtin
+
+=3D=3D=3D modified file 'configure.ac'
+--- configure.ac	2012-02-22 03:56:45 +0000
++++ configure.ac	2012-02-22 16:51:06 +0000
+@@ -377,9 +377,9 @@
+ LIBS=3D""
+=20
+ # debug flags.
+-WARN_FLAGS=3D"-Wall -W -Wshadow -Wold-style-declaration -Wold-style-defi=
+nition -Wpointer-arith -Wundef -Wextra -Waddress -Warray-bounds -Wattribu=
+tes -Wbuiltin-macro-redefined -Wcast-align -Wchar-subscripts -Wclobbered =
+-Wcomment -Wcoverage-mismatch -Wdeprecated -Wdeprecated-declarations -Wdi=
+sabled-optimization -Wdiv-by-zero -Wempty-body -Wendif-labels -Wfloat-equ=
+al -Wformat-contains-nul -Wformat-extra-args -Wformat-security -Wformat-y=
+2k -Wignored-qualifiers -Wimplicit -Wimplicit-function-declaration -Wimpl=
+icit-int -Winit-self -Wint-to-pointer-cast -Winvalid-pch -Wunsafe-loop-op=
+timizations -Wlogical-op -Wmain -Wmissing-braces -Wmissing-field-initiali=
+zers -Wmissing-format-attribute -Wmissing-noreturn -Wmudflap -Wmultichar =
+-Wnonnull -Woverflow -Wpacked-bitfield-compat -Wparentheses -Wpointer-ari=
+th -Wpointer-to-int-cast -Wreturn-type -Wsequence-point -Wshadow -Wsign-c=
+ompare -Wstrict-aliasing -Wswitch -Wsync-nand -Wtrigraphs  -Wtype-limits =
+-Wundef -Wuninitialized -Wunknown-pragmas -Wunused -Wunused-function -Wun=
+used-label -Wunused-parameter -Wunused-value  -Wunused-variable -Wvariadi=
+c-macros -Wvolatile-register-var -Wwrite-strings -Wmissing-declarations -=
+Wmissing-parameter-type  -Wmissing-prototypes -Wnested-externs -Wstrict-p=
+rototypes -Wpointer-sign"
++WARN_FLAGS=3D"-Wall -W -Wshadow -Wold-style-declaration -Wold-style-defi=
+nition -Wpointer-arith -Wundef -Wextra -Waddress -Warray-bounds -Wattribu=
+tes -Wbuiltin-macro-redefined -Wcast-align -Wchar-subscripts -Wclobbered =
+-Wcomment -Wcoverage-mismatch -Wdeprecated -Wdeprecated-declarations -Wdi=
+sabled-optimization -Wdiv-by-zero -Wempty-body -Wendif-labels -Wfloat-equ=
+al -Wformat-contains-nul -Wformat-extra-args -Wformat-security -Wformat-y=
+2k -Wignored-qualifiers -Wimplicit -Wimplicit-function-declaration -Wimpl=
+icit-int -Winit-self -Wint-to-pointer-cast -Winvalid-pch -Wunsafe-loop-op=
+timizations -Wlogical-op -Wmain -Wmissing-braces -Wmissing-field-initiali=
+zers -Wmissing-format-attribute -Wmissing-noreturn -Wmudflap -Wmultichar =
+-Wnonnull -Woverflow -Wpacked-bitfield-compat -Wparentheses -Wpointer-ari=
+th -Wpointer-to-int-cast -Wreturn-type -Wsequence-point -Wshadow -Wsign-c=
+ompare -Wstrict-aliasing -Wswitch -Wsync-nand -Wtrigraphs  -Wtype-limits =
+-Wundef -Wuninitialized -Wunknown-pragmas -Wunused -Wunused-function -Wun=
+used-label -Wunused-parameter -Wunused-value  -Wunused-variable -Wvariadi=
+c-macros -Wvolatile-register-var -Wwrite-strings -Wmissing-parameter-type=
+ -Wnested-externs -Wstrict-prototypes -Wpointer-sign"
+ HOST_CFLAGS=3D"$HOST_CFLAGS $WARN_FLAGS"
+-TARGET_CFLAGS=3D"$TARGET_CFLAGS $WARN_FLAGS -g -Wredundant-decls -Wmissi=
+ng-prototypes"
++TARGET_CFLAGS=3D"$TARGET_CFLAGS $WARN_FLAGS -g -Wredundant-decls -Wmissi=
+ng-prototypes -Wmissing-declarations"
+ TARGET_CCASFLAGS=3D"$TARGET_CCASFLAGS -g"
+=20
+ # Force no alignment to save space on i386.
+
+=3D=3D=3D modified file 'grub-core/commands/legacycfg.c'
+--- grub-core/commands/legacycfg.c	2012-02-12 14:25:25 +0000
++++ grub-core/commands/legacycfg.c	2012-02-22 18:58:57 +0000
+@@ -543,15 +543,17 @@
+   grub_uint8_t hash[MD5_HASHLEN];
+ };
+=20
++#pragma GCC diagnostic ignored "-Wunsafe-loop-optimizations"
++
+ static int
+ check_password_md5_real (const char *entered,
+ 			 struct legacy_md5_password *pw)
+ {
+-  int enteredlen =3D grub_strlen (entered);
++  grub_size_t enteredlen =3D grub_strlen (entered);
+   unsigned char alt_result[MD5_HASHLEN];
+   unsigned char *digest;
+   grub_uint8_t ctx[GRUB_MD_MD5->contextsize];
+-  int i;
++  grub_size_t i;
+=20
+   GRUB_MD_MD5->init (ctx);
+   GRUB_MD_MD5->write (ctx, entered, enteredlen);
+
+=3D=3D=3D modified file 'grub-core/commands/testload.c'
+--- grub-core/commands/testload.c	2012-02-22 04:04:54 +0000
++++ grub-core/commands/testload.c	2012-02-22 16:25:36 +0000
+@@ -77,19 +77,24 @@
+   grub_printf ("Reading %s sequentially again", argv[0]);
+   grub_file_seek (file, 0);
+=20
+-  for (pos =3D 0; pos < size; pos +=3D GRUB_DISK_SECTOR_SIZE)
++  for (pos =3D 0; pos < size;)
+     {
+       char sector[GRUB_DISK_SECTOR_SIZE];
+-
+-      if (grub_file_read (file, sector, GRUB_DISK_SECTOR_SIZE)
+-	  !=3D GRUB_DISK_SECTOR_SIZE)
++      grub_size_t curlen =3D GRUB_DISK_SECTOR_SIZE;
++
++      if (curlen > size - pos)
++	curlen =3D size - pos;
++
++      if (grub_file_read (file, sector, curlen)
++	  !=3D (grub_ssize_t) curlen)
+ 	goto fail;
+=20
+-      if (grub_memcmp (sector, buf + pos, GRUB_DISK_SECTOR_SIZE) !=3D 0)=
+
++      if (grub_memcmp (sector, buf + pos, curlen) !=3D 0)
+ 	{
+ 	  grub_printf ("\nDiffers in %lld\n", (unsigned long long) pos);
+ 	  goto fail;
+ 	}
++      pos +=3D curlen;
+     }
+   grub_printf (" Done.\n");
+=20
+
+=3D=3D=3D modified file 'grub-core/disk/ldm.c'
+--- grub-core/disk/ldm.c	2012-02-10 11:36:02 +0000
++++ grub-core/disk/ldm.c	2012-02-22 17:26:19 +0000
+@@ -831,7 +831,7 @@
+ {
+   struct grub_diskfilter_pv *pv =3D NULL;
+   struct grub_diskfilter_vg *vg =3D NULL;
+-  struct grub_diskfilter_lv *res, *lv;
++  struct grub_diskfilter_lv *res =3D 0, *lv, *res_lv =3D 0;
+=20
+   pv =3D grub_diskfilter_get_pv_from_disk (disk, &vg);
+=20
+@@ -844,19 +844,21 @@
+ 	&& lv->segments->nodes->pv =3D=3D pv
+ 	&& lv->segments->nodes->start + pv->start_sector =3D=3D start)
+       {
+-	res =3D lv;
++	res_lv =3D lv;
+ 	break;
+       }
++  if (!res_lv)
++    return NULL;
+   for (lv =3D vg->lvs; lv; lv =3D lv->next)
+     if (lv->segment_count =3D=3D 1 && lv->segments->node_count =3D=3D 1
+ 	&& lv->segments->type =3D=3D GRUB_DISKFILTER_MIRROR
+-	&& lv->segments->nodes->lv =3D=3D lv)
++	&& lv->segments->nodes->lv =3D=3D res_lv)
+       {
+ 	res =3D lv;
+ 	break;
+       }
+-  if (res->fullname)
+-    return grub_strdup (lv->fullname);
++  if (res && res->fullname)
++    return grub_strdup (res->fullname);
+   return NULL;
+ }
+=20
+
+=3D=3D=3D modified file 'grub-core/fs/zfs/zfs_sha256.c'
+--- grub-core/fs/zfs/zfs_sha256.c	2010-12-01 21:55:26 +0000
++++ grub-core/fs/zfs/zfs_sha256.c	2012-02-22 16:17:39 +0000
+@@ -129,7 +129,7 @@
+   for (i =3D 0; i < 8; i++)
+     pad[padsize++] =3D (size << 3) >> (56 - 8 * i);
+  =20
+-  for (i =3D 0; i < padsize; i +=3D 64)
++  for (i =3D 0; i < padsize && i <=3D 64; i +=3D 64)
+     SHA256Transform(H, pad + i);
+  =20
+   zcp->zc_word[0] =3D grub_cpu_to_zfs64 ((grub_uint64_t)H[0] << 32 | H[1=
+],=20
+
+=3D=3D=3D modified file 'grub-core/io/gzio.c'
+--- grub-core/io/gzio.c	2012-02-12 14:25:25 +0000
++++ grub-core/io/gzio.c	2012-02-22 16:45:45 +0000
+@@ -363,6 +363,8 @@
+   0x01ff, 0x03ff, 0x07ff, 0x0fff, 0x1fff, 0x3fff, 0x7fff, 0xffff
+ };
+=20
++#pragma GCC diagnostic ignored "-Wunsafe-loop-optimizations"
++
+ #define NEEDBITS(n) do {while(k<(n)){b|=3D((ulg)get_byte(gzio))<<k;k+=3D=
+8;}} while (0)
+ #define DUMPBITS(n) do {b>>=3D(n);k-=3D(n);} while (0)
+=20
+
+=3D=3D=3D modified file 'grub-core/lib/LzmaEnc.c'
+--- grub-core/lib/LzmaEnc.c	2012-02-10 15:48:48 +0000
++++ grub-core/lib/LzmaEnc.c	2012-02-22 16:16:26 +0000
+@@ -1211,7 +1211,7 @@
+       {
+         UInt32 i;
+         reps[0] =3D prevOpt->backs[pos];
+-        for (i =3D 1; i <=3D pos; i++)
++        for (i =3D 1; i < pos + 1; i++)
+           reps[i] =3D prevOpt->backs[i - 1];
+         for (; i < LZMA_NUM_REPS; i++)
+           reps[i] =3D prevOpt->backs[i];
+
+=3D=3D=3D modified file 'grub-core/net/net.c'
+--- grub-core/net/net.c	2012-02-21 15:16:45 +0000
++++ grub-core/net/net.c	2012-02-22 18:55:00 +0000
+@@ -608,8 +608,8 @@
+ 			struct grub_net_network_level_interface **interf)
+ {
+   struct grub_net_route *route;
+-  int depth =3D 0;
+-  int routecnt =3D 0;
++  unsigned int depth =3D 0;
++  unsigned int routecnt =3D 0;
+   struct grub_net_network_level_protocol *prot =3D NULL;
+   grub_net_network_level_address_t curtarget =3D addr;
+=20
+@@ -618,7 +618,7 @@
+   FOR_NET_ROUTES(route)
+     routecnt++;
+=20
+-  for (depth =3D 0; depth < routecnt + 2; depth++)
++  for (depth =3D 0; depth < routecnt + 2 && depth < GRUB_UINT_MAX; depth=
+++)
+     {
+       struct grub_net_route *bestroute =3D NULL;
+       FOR_NET_ROUTES(route)
+
+=3D=3D=3D modified file 'grub-core/normal/charset.c'
+--- grub-core/normal/charset.c	2012-02-22 04:19:11 +0000
++++ grub-core/normal/charset.c	2012-02-22 18:57:27 +0000
+@@ -734,7 +734,8 @@
+ 	  {
+ 	    int right_join =3D 0;
+ 	    signed i;
+-	    for (i =3D k - 1; i > (signed) line_start - 1; i--)
++	    for (i =3D k - 1; i > (signed) line_start - 1 && i > GRUB_INT_MIN;
++		 i--)
+ 	      {
+ 		enum grub_join_type join_type =3D get_join_type (visual[i].base);
+ 		if (!(visual[i].attributes
+
+=3D=3D=3D modified file 'grub-core/normal/cmdline.c'
+--- grub-core/normal/cmdline.c	2012-02-12 18:24:23 +0000
++++ grub-core/normal/cmdline.c	2012-02-22 16:21:47 +0000
+@@ -49,13 +49,13 @@
+       /* Remove the lines that don't fit in the new buffer.  */
+       if (newsize < hist_used)
+ 	{
+-	  int i;
+-	  int delsize =3D hist_used - newsize;
++	  grub_size_t i;
++	  grub_size_t delsize =3D hist_used - newsize;
+ 	  hist_used =3D newsize;
+=20
+-	  for (i =3D 1; i <=3D delsize; i++)
++	  for (i =3D 1; i < delsize + 1; i++)
+ 	    {
+-	      int pos =3D hist_end - i;
++	      grub_ssize_t pos =3D hist_end - i;
+ 	      if (pos < 0)
+ 		pos +=3D hist_size;
+ 	      grub_free (old_hist_lines[pos]);
+
+=3D=3D=3D modified file 'grub-core/script/parser.y'
+--- grub-core/script/parser.y	2012-02-10 15:48:48 +0000
++++ grub-core/script/parser.y	2012-02-22 17:31:45 +0000
+@@ -31,6 +31,9 @@
+ #include "grub_script.tab.h"
+=20
+ #pragma GCC diagnostic ignored "-Wunreachable-code"
++#pragma GCC diagnostic ignored "-Wmissing-declarations"
++#pragma GCC diagnostic ignored "-Wunsafe-loop-optimizations"
++
+ %}
+=20
+ %union {
+
+=3D=3D=3D modified file 'grub-core/script/yylex.l'
+--- grub-core/script/yylex.l	2012-02-03 10:56:49 +0000
++++ grub-core/script/yylex.l	2012-02-22 16:49:25 +0000
+@@ -27,6 +27,8 @@
+=20
+ #pragma GCC diagnostic ignored "-Wunused-parameter"
+ #pragma GCC diagnostic ignored "-Wmissing-prototypes"
++#pragma GCC diagnostic ignored "-Wmissing-declarations"
++#pragma GCC diagnostic ignored "-Wunsafe-loop-optimizations"
+=20
+ #define yyfree    grub_lexer_yyfree
+ #define yyalloc   grub_lexer_yyalloc
+
+=3D=3D=3D modified file 'include/grub/types.h'
+--- include/grub/types.h	2012-01-29 22:27:31 +0000
++++ include/grub/types.h	2012-02-22 18:56:02 +0000
+@@ -124,6 +124,7 @@
+ #define GRUB_SHRT_MAX 0x7fff
+ #define GRUB_UINT_MAX 4294967295U
+ #define GRUB_INT_MAX 0x7fffffff
++#define GRUB_INT_MIN -0x80000000
+=20
+ #if GRUB_CPU_SIZEOF_LONG =3D=3D 8
+ # define GRUB_ULONG_MAX 18446744073709551615UL
+
+=3D=3D=3D modified file 'util/grub-mkfont.c'
+--- util/grub-mkfont.c	2012-02-10 12:31:43 +0000
++++ util/grub-mkfont.c	2012-02-22 18:56:38 +0000
+@@ -717,7 +717,7 @@
+=20
+       bitmap =3D glyph->bitmap;
+       mask =3D 0x80;
+-      for (y =3D ymax - 1; y >=3D ymin; y--)
++      for (y =3D ymax - 1; y > ymin - 1 && y > GRUB_INT_MIN; y--)
+ 	{
+ 	  int line_pos;
+=20
+
+
+--------------000503000504070409040208--
 
