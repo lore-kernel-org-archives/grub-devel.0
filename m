@@ -1,55 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1S01mG-0002iU-7b
-	for mharc-grub-devel@gnu.org; Tue, 21 Feb 2012 21:17:56 -0500
-Received: from eggs.gnu.org ([140.186.70.92]:59332)
+	id 1S01yE-00047A-Hk
+	for mharc-grub-devel@gnu.org; Tue, 21 Feb 2012 21:30:18 -0500
+Received: from eggs.gnu.org ([140.186.70.92]:40063)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <towheedm@yahoo.com>) id 1S01mE-0002iL-1H
-	for grub-devel@gnu.org; Tue, 21 Feb 2012 21:17:55 -0500
+	(envelope-from <floppym@gentoo.org>) id 1S01yB-00046m-Hy
+	for grub-devel@gnu.org; Tue, 21 Feb 2012 21:30:17 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <towheedm@yahoo.com>) id 1S01mC-0006aN-Mu
-	for grub-devel@gnu.org; Tue, 21 Feb 2012 21:17:54 -0500
-Received: from nm10-vm0.bullet.mail.sp2.yahoo.com ([98.139.91.198]:45652)
-	by eggs.gnu.org with smtp (Exim 4.71)
-	(envelope-from <towheedm@yahoo.com>) id 1S01mC-0006aE-B1
-	for grub-devel@gnu.org; Tue, 21 Feb 2012 21:17:52 -0500
-Received: from [98.139.91.69] by nm10.bullet.mail.sp2.yahoo.com with NNFMP;
-	22 Feb 2012 02:17:51 -0000
-Received: from [98.139.91.3] by tm9.bullet.mail.sp2.yahoo.com with NNFMP;
-	22 Feb 2012 02:17:51 -0000
-Received: from [127.0.0.1] by omp1003.mail.sp2.yahoo.com with NNFMP;
-	22 Feb 2012 02:17:51 -0000
-X-Yahoo-Newman-Property: ymail-3
-X-Yahoo-Newman-Id: 47474.22218.bm@omp1003.mail.sp2.yahoo.com
-Received: (qmail 96578 invoked by uid 60001); 22 Feb 2012 02:17:50 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s1024;
-	t=1329877070; bh=U+cbnleMPZ7+NS43T85eSY3IKaozkER4fPt04yTxtKU=;
-	h=X-YMail-OSG:Received:X-Mailer:Message-ID:Date:From:Reply-To:Subject:To:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	b=xeMxTg+j2hvVJahZzXK19/jG92zul05+NZ+Y7L1RqTBTTz3V10RUherRHuWv8v/4xqx3eUSi/dOVQT31nYd2qngC/YEhPuh0SN/ecBBDi59+7TDURbt5lW0B463pIGuy/dM2ih0jm++WEURvswgcmsdwyYPvDBN+qJz3L1AU8PY=
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.com;
-	h=X-YMail-OSG:Received:X-Mailer:Message-ID:Date:From:Reply-To:Subject:To:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	b=VMyyDx2dih8r224t9sweaR3upar0D0iuazafZZfYPLAIflyvTqxVJ6vCizKArrVFLpk+fDoW4so6/8ANABYDMtVi1LujPPUuIqLYBV2RJXMg77s25QvevNG4szaW1rr0aBf6OTP0t9iYosjYhOCy6cKFdIHO6FaABhskMNCB5rw=;
-X-YMail-OSG: ZX_tHGsVM1k1mDOZxfCfrwDWTapw2ZoZE9Qssy9YA57WdQA
-	kKW7hNwKmVlE2FUF9Vctc9655euxP6VYUaUeledLLPS05I6Trt2K2lCO3yzm
-	8zu45y04PmeiiRfSEfyZHWUeYg9.zFWxq2c2KV7n0mZeIRBRj_fwU6kfZNmX
-	zMHzjVl9E2klQii2q9m5oFG0gV8LJBhZbuAt5LP2rhoQAQSah4Augzo.6vPD
-	VHnYIoB6SXKHQcobyL7gEWrkaWZmpRW_v1pl.V2cku5d.azWLNUFFOF6LZ8Q
-	1Xqv714xpLXg3o4IvdYQAm_7QlIHklZCqecxnrovkHnw.arkERwyTnZ1M2lJ
-	.Mw4a54MkldFz6BLVWnkid8HUkI65iFjolniTvIoc.SEcs4bnJdIZLZHiNSj
-	c9_BIUI8L4iRIJiK5qDnG0.fG1X0PrzhPOkXjkz87W1PIJwNgv6uJo.vg.j1 JdLfY
-Received: from [190.213.201.176] by web113507.mail.gq1.yahoo.com via HTTP;
-	Tue, 21 Feb 2012 18:17:50 PST
-X-Mailer: YahooMailWebService/0.8.116.338427
-Message-ID: <1329877070.93805.YahooMailNeo@web113507.mail.gq1.yahoo.com>
-Date: Tue, 21 Feb 2012 18:17:50 -0800 (PST)
-From: Towheed Mohammed <towheedm@yahoo.com>
-Subject: grub-mkfont generate errors when converting truetype fonts
-To: "grub-devel@gnu.org" <grub-devel@gnu.org>
+	(envelope-from <floppym@gentoo.org>) id 1S01y8-0000b4-3i
+	for grub-devel@gnu.org; Tue, 21 Feb 2012 21:30:14 -0500
+Received: from smtp.gentoo.org ([140.211.166.183]:56641)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <floppym@gentoo.org>) id 1S01y7-0000ae-Tk
+	for grub-devel@gnu.org; Tue, 21 Feb 2012 21:30:12 -0500
+Received: from mail-pw0-f41.google.com (mail-pw0-f41.google.com
+	[209.85.160.41])
+	(using TLSv1 with cipher ECDHE-RSA-RC4-SHA (128/128 bits))
+	(No client certificate requested) (Authenticated sender: floppym)
+	by smtp.gentoo.org (Postfix) with ESMTPSA id 5CF8F641F7
+	for <grub-devel@gnu.org>; Wed, 22 Feb 2012 02:30:07 +0000 (UTC)
+Received: by pbcwz17 with SMTP id wz17so8470619pbc.0
+	for <grub-devel@gnu.org>; Tue, 21 Feb 2012 18:30:04 -0800 (PST)
+Received-SPF: pass (google.com: domain of floppym@gentoo.org designates
+	10.68.216.40 as permitted sender) client-ip=10.68.216.40; 
+Authentication-Results: mr.google.com;
+	spf=pass (google.com: domain of floppym@gentoo.org
+	designates 10.68.216.40 as permitted sender)
+	smtp.mail=floppym@gentoo.org
+Received: from mr.google.com ([10.68.216.40])
+	by 10.68.216.40 with SMTP id on8mr82087822pbc.97.1329877804917
+	(num_hops = 1); Tue, 21 Feb 2012 18:30:04 -0800 (PST)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Received: by 10.68.216.40 with SMTP id on8mr67488838pbc.97.1329877804903; Tue,
+	21 Feb 2012 18:30:04 -0800 (PST)
+Received: by 10.68.46.135 with HTTP; Tue, 21 Feb 2012 18:30:04 -0800 (PST)
+In-Reply-To: <87aa4biwp1.fsf@pip.fifthhorseman.net>
+References: <87aa4biwp1.fsf@pip.fifthhorseman.net>
+Date: Tue, 21 Feb 2012 21:30:04 -0500
+Message-ID: <CAJ0EP40JhujEzMPR5ED0Qs24p1p_LJZpeLHRvP9Az4uwswkWmw@mail.gmail.com>
+Subject: Re: failed to build bzr head on powerpc (ieee1275)
+From: Mike Gilbert <floppym@gentoo.org>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 98.139.91.198
+X-Received-From: 140.211.166.183
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,36 +57,55 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 22 Feb 2012 02:17:55 -0000
+X-List-Received-Date: Wed, 22 Feb 2012 02:30:17 -0000
 
-Whenever you grub-mkfont is used to convert truetype fonts to PFF2 fonts, i=
-t generates several errors.=A0 For example:=0Agrub-mkfont -v -s 12 -r 0x0-0=
-x7F -o ~/Documents/dejavu-sans-12.pf2 /usr/share/fonts/truetype/ttf-dejavu/=
-DejaVuSans.ttf=0Agives the following error:=0A=A0=A0=A0=A0=A0=A0=A0 Unknown=
- gsub feature 0x63636d70 (ccmp)=0A=A0=A0=A0=A0=A0=A0=A0 Unknown gsub featur=
-e 0x63636d70 (ccmp)=0A=A0=A0=A0=A0=A0=A0=A0 Unknown gsub feature 0x63636d70=
- (ccmp)=0A=A0=A0=A0=A0=A0=A0=A0 Unknown gsub feature 0x63636d70 (ccmp)=0A=
-=A0=A0=A0=A0=A0=A0=A0 Unknown gsub feature 0x646c6967 (dlig)=0A=A0=A0=A0=A0=
-=A0=A0=A0 Unknown gsub feature 0x646c6967 (dlig)=0A=A0=A0=A0=A0=A0=A0=A0 Un=
-known gsub feature 0x646c6967 (dlig)=0A=A0=A0=A0=A0=A0=A0=A0 Unsupported su=
-bstitution flag: 0x9=0A=A0=A0=A0=A0=A0=A0=A0 Unsupported substitution flag:=
- 0x9=0A=A0=A0=A0=A0=A0=A0=A0 Unknown gsub feature 0x686c6967 (hlig)=0A=A0=
-=A0=A0=A0=A0=A0=A0 Unknown gsub feature 0x686c6967 (hlig)=0A=A0=A0=A0=A0=A0=
-=A0=A0 Unsupported substitution flag: 0x9=0A=A0=A0=A0=A0=A0=A0=A0 Unsupport=
-ed substitution flag: 0x9=0A=A0=A0=A0=A0=A0=A0=A0 Unknown gsub feature 0x6c=
-6f636c (locl)=0A=A0=A0=A0=A0=A0=A0=A0 Unknown gsub feature 0x6c6f636c (locl=
-)=0A=A0=A0=A0=A0=A0=A0=A0 Unknown gsub feature 0x6c6f636c (locl)=0A=A0=A0=
-=A0=A0=A0=A0=A0 Unsupported substitution flag: 0x9=0A=A0=A0=A0=A0=A0=A0=A0 =
-Unsupported substitution flag: 0x9=0A=A0=A0=A0=A0=A0=A0=A0 Unknown gsub fea=
-ture 0x73616c74 (salt)=0A=A0=A0=A0=A0=A0=A0=A0 Unknown gsub feature 0x73616=
-c74 (salt)=0A=A0=A0=A0=A0=A0=A0=A0 Unknown gsub feature 0x73616c74 (salt)=
-=0A=A0=A0=A0=A0=A0=A0=A0 Font name: DejaVu Sans Regular 12=0A=A0=A0=A0=A0=
-=A0=A0=A0 Max width: 11=0A=A0=A0=A0=A0=A0=A0=A0 Max height: 12=0A=A0=A0=A0=
-=A0=A0=A0=A0 Font ascent: 10=0A=A0=A0=A0=A0=A0=A0=A0 Font descent: 3=0A=A0=
-=A0=A0=A0=A0=A0=A0 Number of glyph: 95=0A=0A=0AThis happens with any TTF fo=
-nt.=A0 Depending on the font, it, may generate more or less errors.=A0 Conv=
-erting X11's .pcf.gz works just fine.=0A=0A=0AThis is a long-standing issue=
- with grub-mkfont that started somewhere in the later releases of 1.98.=A0 =
-This never occurred in earlier releaes of 1.98.=A0 Will it be fixed in the =
-2.00 release?
+On Tue, Feb 21, 2012 at 6:38 PM, Daniel Kahn Gillmor
+<dkg@fifthhorseman.net> wrote:
+> In trying to test phcoder's patch for http://bugs.debian.org/611588 , i
+> pulled the bzr head and built it (using --disable-werror to work around
+> several remaining warnings about loop unrolling). =C2=A0I'm running into =
+a
+> failure with the translations, i think:
+>
+> 0 dkg@hollywood:~/src/grub/grub$ bzr info
+> Standalone tree (format: 2a)
+> Location:
+> =C2=A0branch root: .
+>
+> Related branches:
+> =C2=A0parent branch: http://bzr.savannah.gnu.org/r/grub/trunk/grub/
+>
+> 0 dkg@hollywood:~/src/grub/grub$ ./autoreconf
+> =C2=A0[...]
+> 0 dkg@hollywood:~/src/grub/grub$ ./configure --enable-grub-mkfont --with-=
+platform=3Dieee1275 --disable-werror
+> =C2=A0[...]
+> 0 dkg@hollywood:~/src/grub/grub$ make
+> =C2=A0[...]
+> Making all in po
+> make[2]: Entering directory `/home/dkg/src/grub/grub/po'
+> make grub.pot-update
+> make[3]: Entering directory `/home/dkg/src/grub/grub/po'
+> make[3]: *** No rule to make target `.././grub-core/kern/emu/console.c', =
+needed by `grub.pot-update'. =C2=A0Stop.
+> make[3]: Leaving directory `/home/dkg/src/grub/grub/po'
+> make[2]: *** [grub.pot] Error 2
+> make[2]: Leaving directory `/home/dkg/src/grub/grub/po'
+> make[1]: *** [all-recursive] Error 1
+> make[1]: Leaving directory `/home/dkg/src/grub/grub'
+> make: *** [all] Error 2
+> 2 dkg@hollywood:~/src/grub/grub$ find . -name console.c
+> ./grub-core/term/ieee1275/console.c
+> ./grub-core/term/efi/console.c
+> ./grub-core/term/i386/pc/console.c
+> ./grub-core/term/arc/console.c
+> ./grub-core/term/emu/console.c
+> 0 dkg@hollywood:~/src/grub/grub$
+>
+> Let me know if i can provide more useful information.
+>
+
+I ran into that myself this weekend. Solution: regenerate POTFILES.in.
+
+find . -name '*.c' -print | sort > po/POTFILES.in
 
