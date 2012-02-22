@@ -1,68 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1S0CJd-0001qR-2O
-	for mharc-grub-devel@gnu.org; Wed, 22 Feb 2012 08:33:05 -0500
-Received: from eggs.gnu.org ([140.186.70.92]:36439)
+	id 1S0DmP-0003yi-Gn
+	for mharc-grub-devel@gnu.org; Wed, 22 Feb 2012 10:06:53 -0500
+Received: from eggs.gnu.org ([140.186.70.92]:46262)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S0CJV-0001Xv-LN
-	for grub-devel@gnu.org; Wed, 22 Feb 2012 08:33:01 -0500
+	(envelope-from <phcoder@gmail.com>) id 1S0DmJ-0003xX-Rb
+	for grub-devel@gnu.org; Wed, 22 Feb 2012 10:06:51 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S0CJN-0006XR-ET
-	for grub-devel@gnu.org; Wed, 22 Feb 2012 08:32:57 -0500
-Received: from mail-ee0-f41.google.com ([74.125.83.41]:32773)
+	(envelope-from <phcoder@gmail.com>) id 1S0DmE-00006e-55
+	for grub-devel@gnu.org; Wed, 22 Feb 2012 10:06:47 -0500
+Received: from mail-ey0-f169.google.com ([209.85.215.169]:45165)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S0CJN-0006XC-99
-	for grub-devel@gnu.org; Wed, 22 Feb 2012 08:32:49 -0500
-Received: by eekc13 with SMTP id c13so3255187eek.0
-	for <grub-devel@gnu.org>; Wed, 22 Feb 2012 05:32:48 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1S0DmE-00006T-0T
+	for grub-devel@gnu.org; Wed, 22 Feb 2012 10:06:42 -0500
+Received: by eaag11 with SMTP id g11so37247eaa.0
+	for <grub-devel@gnu.org>; Wed, 22 Feb 2012 07:06:41 -0800 (PST)
 Received-SPF: pass (google.com: domain of phcoder@gmail.com designates
-	10.213.8.68 as permitted sender) client-ip=10.213.8.68; 
+	10.213.110.17 as permitted sender) client-ip=10.213.110.17; 
 Authentication-Results: mr.google.com;
 	spf=pass (google.com: domain of phcoder@gmail.com
-	designates 10.213.8.68 as permitted sender)
+	designates 10.213.110.17 as permitted sender)
 	smtp.mail=phcoder@gmail.com;
 	dkim=pass header.i=phcoder@gmail.com
-Received: from mr.google.com ([10.213.8.68])
-	by 10.213.8.68 with SMTP id g4mr4890603ebg.90.1329917568469 (num_hops =
-	1); Wed, 22 Feb 2012 05:32:48 -0800 (PST)
+Received: from mr.google.com ([10.213.110.17])
+	by 10.213.110.17 with SMTP id l17mr4928210ebp.112.1329923201147
+	(num_hops = 1); Wed, 22 Feb 2012 07:06:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	bh=ea8PstfypeUuDPuj5APDYVixT2cY2vDO+lFX4i8YRwg=;
-	b=IEmeNNCEtjPomrxNdl2yuLAU6tas8nb62NyLs4ZyDwWHJCfkZb7m688GyeorOIZRLk
-	rUdVrf+DVH1ajrjINjKX0ILAMyKx0t9/NY7Ma9Zs0vIZFqfXNtKA/BjBx6Xm3udurt2u
-	1gSICINoisA5ONSJLQNetRfiFD6HkPorARjeY=
-Received: by 10.213.8.68 with SMTP id g4mr3899115ebg.90.1329917568330;
-	Wed, 22 Feb 2012 05:32:48 -0800 (PST)
-Received: from debian.x201.phnet (77-234.197-178.cust.bluewin.ch.
-	[178.197.234.77])
-	by mx.google.com with ESMTPS id y14sm73355068eef.10.2012.02.22.05.32.45
+	h=message-id:date:from:user-agent:mime-version:to:cc:subject
+	:references:in-reply-to:content-type:content-transfer-encoding;
+	bh=JADfBrfluca0CeP/sA8dA/LgicnXhwsbbxpO16btXA0=;
+	b=I+By7rYS0n0Z8r2QVFUZZHctKLZx13Ikp6inbjRhgKkqLHp8EaULwjJ5W92EIDR103
+	55dQ5Ipj0bAuoiH50zgMnIip+3I9WefRam3ZpTAkvtYDW5X2nhyJq3TeM/5vary1LL5Z
+	kH1fLHow0JetGFc8Jj+MyWgmYaJ/5q6In6RR8=
+Received: by 10.213.110.17 with SMTP id l17mr3945037ebp.112.1329923201034;
+	Wed, 22 Feb 2012 07:06:41 -0800 (PST)
+Received: from debian.x201.phnet (77-233.197-178.cust.bluewin.ch.
+	[178.197.233.77])
+	by mx.google.com with ESMTPS id z47sm103454723eeh.9.2012.02.22.07.06.36
 	(version=TLSv1/SSLv3 cipher=OTHER);
-	Wed, 22 Feb 2012 05:32:46 -0800 (PST)
-Message-ID: <4F44EE79.6040309@gmail.com>
-Date: Wed, 22 Feb 2012 14:32:41 +0100
+	Wed, 22 Feb 2012 07:06:38 -0800 (PST)
+Message-ID: <4F45047A.6020808@gmail.com>
+Date: Wed, 22 Feb 2012 16:06:34 +0100
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:8.0) Gecko/20120216 Icedove/8.0
 MIME-Version: 1.0
-To: Timothy Wang <ooooxxxx2003@hotmail.com>, 
-	The development of GRUB 2 <grub-devel@gnu.org>
-Subject: Re: GNU GRUB pxe.mod missing with efi
-References: <20120215-093605.sv87125.27686@savannah.gnu.org>
-	<4F3B8D6A.9070003@gmail.com>
-	<CAGSrjUpzsMtKkW4ACRBg3RJBKkJ8tdx0QU=ysZ9NQYVnT8maXg@mail.gmail.com>
-	<4F3CB81F.9040709@gmail.com>
-	<CAGSrjUpypuGmxhEMR29n3sWr0kz0yLN6J-eGi65e0G6ZD4CfaA@mail.gmail.com>
-	<4F3CCC77.2000008@gmail.com>
-	<CAGSrjUoHnuo9=FgjnDixdi84qbvqYY9pR1sfFR-nrtMh0R72yQ@mail.gmail.com>
-	<CAGSrjUrjLv4CvaGY4XPvhDspeUyejzQFZCpPa3VuAEr_6QERUw@mail.gmail.com>
-	<4F44C6BE.2090600@gmail.com>
-	<CAGSrjUqfoBzkc-D-fHgC+cS77J0Uu8yh2Ch8gDGu_8J9GCdT1Q@mail.gmail.com>
-In-Reply-To: <CAGSrjUqfoBzkc-D-fHgC+cS77J0Uu8yh2Ch8gDGu_8J9GCdT1Q@mail.gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: How can write the menu grub on the right in arabic language?
+References: <BANLkTimU75SyjFU_FaWE4iVO0Wn3HnbbJQ@mail.gmail.com>
+In-Reply-To: <BANLkTimU75SyjFU_FaWE4iVO0Wn3HnbbJQ@mail.gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 74.125.83.41
+X-Received-From: 209.85.215.169
+Cc: Elham Rastgoo <elhamrastgoo@gmail.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -75,57 +66,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 22 Feb 2012 13:33:02 -0000
+X-List-Received-Date: Wed, 22 Feb 2012 15:06:52 -0000
 
-
-Keep the list CC'ed.
-
-On 22.02.2012 14:24, Timothy Wang wrote:
-> grub_dl_resolove_symbols gives me a "error: symbol 'grub_checkkey' not 
-> found"
+On 19.04.2011 07:59, Elham Rastgoo wrote:
 >
-This means that core and module version mismatches
-> The arp problem is harder to explain.
-> I have three network cards in my computer
-> the ethernet I am using is the second one.
-> Grub keep listening on the first network card
-> so the arp response can never be receive.
-> I believe....
-GRUB listens on all cards. If not it's a bug which isn't solved by skipping.
+> > >  When I write the menu grub in arabic language and move title to  the
+> > > right
+> > >    in grub.cfg , it just stays on  the left :(
+> > >    Whereas I can move english title to the left or right !!!
+> > >    why??
+> Easy: you put the spaces before, so they are rendered to the *right* of
+> the text, not to the left.
 >
-> Thank you
+Since there is still no translation of GRUB into ARabic there is no 
+motivation to fix this. If someone translates GRUB into Arabic or 
+Hebrew, I'll personally fix the layout, otherwise there is no reason to 
+fix this.
 >
-> Tim
->
->
-> 2012/2/22 Vladimir 'φ-coder/phcoder' Serbinenko <phcoder@gmail.com 
-> <mailto:phcoder@gmail.com>>
->
->     Please keep the list CC'ed
->
->     On 22.02.2012 11:11, Timothy Wang wrote:
->
->         Dear Vladimir Serbinenko,
->
->         There is a bug in the bzr.
->         Suppose to be after ver 3940
->         in dl.c function grub_dl_resolove_sumbols
->         the function still checks for the old name grub_checkkey.
->
->     I don't see what you mean, this function doesn't check for anything
->
->         Also, for the arp problem I asked before.
->         in net.c function grub_net_poll_cards in FOR_NET_CARDS
->         the loop requires
->         if( card -> num_ifaces == 0 )
->           continue;
->         to skip card without interfaces.
->
->     Why? We poll them to see if we get any packet useful in the future
->     (e.g. DHCP or SLAAC broadcast)-- Regards Vladimir
->     'φ-coder/phcoder' Serbinenko
+> -- 
+> Best Regards
+> E.R
 >
 >
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
 
 
 -- 
