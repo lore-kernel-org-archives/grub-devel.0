@@ -1,42 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1S0chN-00084Y-DS
-	for mharc-grub-devel@gnu.org; Thu, 23 Feb 2012 12:43:21 -0500
-Received: from eggs.gnu.org ([140.186.70.92]:58207)
+	id 1S0fYq-0007Zo-TE
+	for mharc-grub-devel@gnu.org; Thu, 23 Feb 2012 15:46:44 -0500
+Received: from eggs.gnu.org ([140.186.70.92]:57845)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1S0chF-00083R-11
-	for grub-devel@gnu.org; Thu, 23 Feb 2012 12:43:18 -0500
+	(envelope-from <kees.bakker@xs4all.nl>) id 1S0fYo-0007Za-Sm
+	for grub-devel@gnu.org; Thu, 23 Feb 2012 15:46:43 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1S0chB-0002MC-UV
-	for grub-devel@gnu.org; Thu, 23 Feb 2012 12:43:12 -0500
-Received: from caffeine.csclub.uwaterloo.ca ([129.97.134.17]:40061)
+	(envelope-from <kees.bakker@xs4all.nl>) id 1S0fYn-0004il-Gc
+	for grub-devel@gnu.org; Thu, 23 Feb 2012 15:46:42 -0500
+Received: from mandjes.xs4all.nl ([82.95.177.154]:51018)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1S0chB-0002Lm-Ov
-	for grub-devel@gnu.org; Thu, 23 Feb 2012 12:43:09 -0500
-Received: by caffeine.csclub.uwaterloo.ca (Postfix, from userid 20367)
-	id 2C4FBF9F; Thu, 23 Feb 2012 12:43:08 -0500 (EST)
-Date: Thu, 23 Feb 2012 12:43:08 -0500
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: Lists and aliasing (Re: Freeze on 27 February)
-Message-ID: <20120223174308.GG13612@caffeine.csclub.uwaterloo.ca>
-References: <4F452775.9070900@gmail.com>
-	<20120222174156.GN24235@caffeine.csclub.uwaterloo.ca>
-	<20120222174614.GO24235@caffeine.csclub.uwaterloo.ca>
-	<20120222180141.GP24235@caffeine.csclub.uwaterloo.ca>
-	<20120222182806.GQ24235@caffeine.csclub.uwaterloo.ca>
-	<20120222184104.GS24235@caffeine.csclub.uwaterloo.ca>
-	<4F453B66.4040406@gmail.com>
-	<20120222225037.GB13612@caffeine.csclub.uwaterloo.ca>
-	<20120222230307.GC13612@caffeine.csclub.uwaterloo.ca>
-	<4F45DA0D.10901@gmail.com>
+	(envelope-from <kees.bakker@xs4all.nl>) id 1S0fYn-0004iU-5i
+	for grub-devel@gnu.org; Thu, 23 Feb 2012 15:46:41 -0500
+Received: from profit.local (profit.local [172.29.0.17])
+	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
+	(No client certificate requested) (Authenticated sender: kees)
+	by mandjes.xs4all.nl (Postfix) with ESMTPSA id C8D5C19D95E
+	for <grub-devel@gnu.org>; Thu, 23 Feb 2012 21:46:37 +0100 (CET)
+Message-ID: <4F46A5AD.5080804@xs4all.nl>
+Date: Thu, 23 Feb 2012 21:46:37 +0100
+From: Kees Bakker <kees.bakker@xs4all.nl>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:10.0.2) Gecko/20120216 Thunderbird/10.0.2
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <4F45DA0D.10901@gmail.com>
-User-Agent: Mutt/1.5.20 (2009-06-14)
-From: lsorense@csclub.uwaterloo.ca (Lennart Sorensen)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-X-Received-From: 129.97.134.17
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: grub-mount (ubuntu) hangs with hfs+ partition
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 1)
+X-Received-From: 82.95.177.154
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -49,54 +41,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 23 Feb 2012 17:43:18 -0000
+X-List-Received-Date: Thu, 23 Feb 2012 20:46:43 -0000
 
-On Thu, Feb 23, 2012 at 07:17:49AM +0100, Vladimir '=CF=86-coder/phcoder' S=
-erbinenko wrote:
-> >../../../grub-core/normal/charset.c: In function
-> 'grub_bidi_line_logical_to_visual':
-> ../../../grub-core/normal/charset.c:737: error: cannot optimize
-> possibly infinite
-> > loops If I do what is already done for GRUB_LONG_MIN and use:
-> #define GRUB_INT_MIN (-0x7fffffff - 1) ...then gcc 4.6 is happy. gcc
-> 4.4 goes on complaining
-> > about the inability to optimize possibly infinite loops.
-> in charset.c we actually want to ensure that it doesn't go negative.
-> In grub-mkfont.c it's ok to disable warning altogether. Here is the
-> patch (+grub-install fix)
+Hi,
 
-gcc-4.6 -DHAVE_CONFIG_H -I. -I../..  -Wall -W -I./include -DGRUB_UTIL=3D1 -=
-DGRUB_LIBDIR=3D\"/usr/lib/grub\" -DLOCALEDIR=3D\"/usr/share/locale\"  -DGRU=
-B_MACHINE_EMU=3D1 -DGRUB_MACHINE=3DPOWERPC_EMU -DGRUB_TARGET_CPU_POWERPC=3D=
-1 -DGRUB_FILE=3D\"grub-core/disk/diskfilter.c\" -I. -I../.. -I. -I../.. -I.=
-=2E/../include -I./include  -I./grub-core/gnulib -I../../grub-core/gnulib  =
-              -g -Wall -O2 -Wall -W -Wshadow -Wold-style-declaration -Wold-=
-style-definition -Wpointer-arith -Wundef -Wextra -Waddress -Warray-bounds -=
-Wattributes -Wbuiltin-macro-redefined -Wcast-align -Wchar-subscripts -Wclob=
-bered -Wcomment -Wcoverage-mismatch -Wdeprecated -Wdeprecated-declarations =
--Wdisabled-optimization -Wdiv-by-zero -Wempty-body -Wendif-labels -Wfloat-e=
-qual -Wformat-contains-nul -Wformat-extra-args -Wformat-security -Wformat-y=
-2k -Wignored-qualifiers -Wimplicit -Wimplicit-function-declaration -Wimplic=
-it-int -Winit-self -Wint-to-pointer-cast -Winvalid-pch -Wunsafe-loop-optimi=
-zations -Wlogical-op -Wmain -Wmissing-braces -Wmissing-field-initializers -=
-Wmissing-format-attribute -Wmissing-noreturn -Wmudflap -Wmultichar -Wnonnul=
-l -Woverflow -Wpacked-bitfield-compat -Wparentheses -Wpointer-arith -Wpoint=
-er-to-int-cast -Wreturn-type -Wsequence-point -Wshadow -Wsign-compare -Wstr=
-ict-aliasing -Wswitch -Wsync-nand -Wtrigraphs  -Wtype-limits -Wundef -Wunin=
-itialized -Wunknown-pragmas -Wunused -Wunused-function -Wunused-label -Wunu=
-sed-parameter -Wunused-value  -Wunused-variable -Wvariadic-macros -Wvolatil=
-e-register-var -Wwrite-strings -Wmissing-parameter-type -Wnested-externs -W=
-strict-prototypes -Wpointer-sign -Werror  -Wno-undef -Wno-sign-compare -Wno=
--unused -Wno-unused-parameter -Wno-redundant-decls -Wno-unreachable-code -W=
-no-conversion -Wno-old-style-definition -Wno-unsafe-loop-optimizations     =
-           -c -o grub-core/disk/libgrubkern_a-diskfilter.o `test -f 'grub-c=
-ore/disk/diskfilter.c' || echo '../../'`grub-core/disk/diskfilter.c
-=2E./../grub-core/disk/diskfilter.c: In function 'insert_array':
-=2E./../grub-core/disk/diskfilter.c:975:14: error: declaration of 'disk' sh=
-adows a parameter [-Werror=3Dshadow]
-=2E./../grub-core/disk/diskfilter.c:953:27: error: shadowed declaration is =
-here [-Werror=3Dshadow]
+In Ubuntu (and Debian I guess) there is a grub-mount command.
+It's added to grub with branch_fuse.patch, and in that file it mentions
+http://lists.gnu.org/archive/html/grub-devel/2011-01/msg00056.html
 
---=20
-Len Sorensen
+I have a MacPro system with Ubuntu installed and some HFS+
+partitions. Everytime I do a kernel update (and update-grub)
+it hangs when a grub-mount command is used on one of the HFS+
+partitions.
+
+The grub-mount command does not hang on all my HFS+ partitions.
+But the fact that it hangs on one of them makes it very annoying.
+
+I've tried to debug this problem, but I am not making any progress.
+The program hangs in a while(1) loop at line 657 in grub-core/fs/hfsplus.c
+
+BTW. I've also tried to contact Macro Gerards (the contributor of the HFS+
+code), but I didn't get a reply from him.
+-- 
+Kees
+
 
