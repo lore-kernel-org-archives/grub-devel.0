@@ -1,41 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1S0Q5L-000226-SP
-	for mharc-grub-devel@gnu.org; Wed, 22 Feb 2012 23:15:15 -0500
-Received: from eggs.gnu.org ([140.186.70.92]:42451)
+	id 1S0RAq-0008AZ-CD
+	for mharc-grub-devel@gnu.org; Thu, 23 Feb 2012 00:25:00 -0500
+Received: from eggs.gnu.org ([140.186.70.92]:49437)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <ryuo@frugalware.org>) id 1S0Q5J-00020k-EN
-	for grub-devel@gnu.org; Wed, 22 Feb 2012 23:15:14 -0500
+	(envelope-from <phcoder@gmail.com>) id 1S0RAn-00088M-AM
+	for grub-devel@gnu.org; Thu, 23 Feb 2012 00:24:58 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <ryuo@frugalware.org>) id 1S0Q5H-0008Jd-Mm
-	for grub-devel@gnu.org; Wed, 22 Feb 2012 23:15:13 -0500
-Received: from virgo.iok.hu ([212.40.97.103]:40180)
+	(envelope-from <phcoder@gmail.com>) id 1S0RAl-0004qs-US
+	for grub-devel@gnu.org; Thu, 23 Feb 2012 00:24:57 -0500
+Received: from mail-ee0-f41.google.com ([74.125.83.41]:60615)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <ryuo@frugalware.org>) id 1S0Q5H-0008Fr-Hi
-	for grub-devel@gnu.org; Wed, 22 Feb 2012 23:15:11 -0500
-Received: from kag.elte.hu (kag.elte.hu [157.181.177.1])
-	by virgo.iok.hu (Postfix) with ESMTP id 3F1195809E
-	for <grub-devel@gnu.org>; Thu, 23 Feb 2012 05:15:04 +0100 (CET)
-Received: from genesis.frugalware.org (frugalware.elte.hu [157.181.177.34])
-	by kag.elte.hu (Postfix) with ESMTP id 2C47C44945
-	for <grub-devel@gnu.org>; Thu, 23 Feb 2012 05:15:04 +0100 (CET)
-Received: from webmail.frugalware.org (frugalware.elte.hu [157.181.177.34])
-	by genesis.frugalware.org (Postfix) with ESMTP id 5F256224CBE5
-	for <grub-devel@gnu.org>; Thu, 23 Feb 2012 05:14:38 +0100 (CET)
-Received: from 70.94.80.251 (SquirrelMail authenticated user ryuo)
-	by webmail.frugalware.org with HTTP; Thu, 23 Feb 2012 05:14:38 +0100
-Message-ID: <fc00e67ec8f0e787bdad4d23f9a1e0bb.squirrel@webmail.frugalware.org>
-Date: Thu, 23 Feb 2012 05:14:38 +0100
-Subject: grub legacy to grub2 upgrade path
-From: ryuo@frugalware.org
-To: grub-devel@gnu.org
-User-Agent: SquirrelMail/1.4.22
+	(envelope-from <phcoder@gmail.com>) id 1S0RAl-0004ql-N3
+	for grub-devel@gnu.org; Thu, 23 Feb 2012 00:24:55 -0500
+Received: by eekc13 with SMTP id c13so315571eek.0
+	for <grub-devel@gnu.org>; Wed, 22 Feb 2012 21:24:54 -0800 (PST)
+Received-SPF: pass (google.com: domain of phcoder@gmail.com designates
+	10.213.3.198 as permitted sender) client-ip=10.213.3.198; 
+Authentication-Results: mr.google.com;
+	spf=pass (google.com: domain of phcoder@gmail.com
+	designates 10.213.3.198 as permitted sender)
+	smtp.mail=phcoder@gmail.com;
+	dkim=pass header.i=phcoder@gmail.com
+Received: from mr.google.com ([10.213.3.198])
+	by 10.213.3.198 with SMTP id 6mr172392ebo.61.1329974694859 (num_hops =
+	1); Wed, 22 Feb 2012 21:24:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	bh=jZPE+eeAiHcOh74YkVy0gczVCORHtEtg8J/AQ53Przs=;
+	b=Ts/BNhFwiMWOQxhhinYd0qj3oYGXdznjDy6awBTa2/rTUzlxCwQtNlEPqdEx17PMeE
+	ghvdnbyHDeEN3sCbM73JE6hwUF0JGEl/bBdSFMDQgFZQZcqqzJuWRaFGX9hmJZYDsP9d
+	Cwas5my6iE+bCEm7WFs9HeKUm/BMUdMG443/U=
+Received: by 10.213.3.198 with SMTP id 6mr133879ebo.61.1329974694693;
+	Wed, 22 Feb 2012 21:24:54 -0800 (PST)
+Received: from debian.x201.phnet (1-234.197-178.cust.bluewin.ch.
+	[178.197.234.1])
+	by mx.google.com with ESMTPS id s48sm1240482eem.0.2012.02.22.21.24.52
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Wed, 22 Feb 2012 21:24:53 -0800 (PST)
+Message-ID: <4F45CD9F.7020408@gmail.com>
+Date: Thu, 23 Feb 2012 06:24:47 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:8.0) Gecko/20120216 Icedove/8.0
 MIME-Version: 1.0
-Content-Type: text/plain;charset=iso-8859-1
-X-Priority: 3 (Normal)
-Importance: Normal
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-X-Received-From: 212.40.97.103
+To: grub-devel@gnu.org
+Subject: Re: The submenu command shows a text-based menu when using a GFX
+	theme.
+References: <1329961829.75149.YahooMailNeo@web113502.mail.gq1.yahoo.com>
+In-Reply-To: <1329961829.75149.YahooMailNeo@web113502.mail.gq1.yahoo.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 74.125.83.41
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -48,33 +66,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 23 Feb 2012 04:15:14 -0000
+X-List-Received-Date: Thu, 23 Feb 2012 05:24:58 -0000
 
-I am a senior developer for the Frugalware Linux distribution, and I am
-trying to find an upgrade path so we can leave grub legacy behind. Normal
-disk installations work perfectly under testing, however I have found a
-snag with RAID installations we have to support that were setup under gru=
-b
-legacy, which we installed under metadata 0.90 because of the limitations
-of grub legacy.
+On 23.02.2012 02:50, Towheed Mohammed wrote:
+> If a gfx theme is being used and the submenu command is used to show a submenu, the submenu does not use the gfx theme.  Instead a text-based menu is shown.  The only way a regular user can workaround this at the moment is to reload the theme after the submenu menuentry item is selected.
+>
+> In Ubuntu's (about the only distro that uses the submenu command at this time) use of the submenu in 10_linux:
+>
+>    if [ "$list" ]&&  ! $in_submenu; then
+>      in_submenu=:
+>    fi
+>
+> A regular user must patch 10_linux thus:
+>
+>    if [ "$list" ]&&  ! $in_submenu; then
+>      echo "submenu \"Previous Linux versions\" --class submenu {"
+>          if [ "x$GRUB_THEME" != x ]&&  [ -f "$GRUB_THEME" ] \
+>              &&  is_path_readable_by_grub "$GRUB_THEME"; then
+>              prepare_grub_to_access_device `${grub_probe} --target=device "$GRUB_THEME"`
+>              cat<<  EOF
+> set theme=(\$root)`make_system_path_relative_to_its_root $GRUB_THEME`
+> EOF
+>          fi
+>      in_submenu=:
+>    fi
+What a perfect example of overengineering just to compensate for missing 
+"export theme". I've fixed it in trunk
+>
+> to reload the theme and have a themed submenu.
+>
+> Will this be fixed in the 2.00 release?
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
-The problem appears to be this bug: http://savannah.gnu.org/bugs/?34250
 
-It effects RAID setups that only use a single partition per disk, and in
-my tests I got errors from grub-install of this kind:
-http://frugalware.org/paste/13418
-
-The problem seems to be that grub2 is unable to deduce *where* the RAID
-really is.
-
-I tried installing to the MBR of both disks and RAID device, using a
-simple grub-install command. (grub-install /dev/md0, etc.) I did my
-testing with a mostly vanilla 1.99 grub2.
-
-If any of our users happen to run into this issue, what are we to tell
-them to do? I'd like another option than forcing them to have to redo
-their RAID setup.
-
-Any insights would be appreciated.
+-- 
+Regards
+Vladimir 'φ-coder/phcoder' Serbinenko
 
 
