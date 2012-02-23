@@ -1,59 +1,58 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1S0RAq-0008AZ-CD
-	for mharc-grub-devel@gnu.org; Thu, 23 Feb 2012 00:25:00 -0500
-Received: from eggs.gnu.org ([140.186.70.92]:49437)
+	id 1S0RSr-0002dC-KY
+	for mharc-grub-devel@gnu.org; Thu, 23 Feb 2012 00:43:37 -0500
+Received: from eggs.gnu.org ([140.186.70.92]:51518)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S0RAn-00088M-AM
-	for grub-devel@gnu.org; Thu, 23 Feb 2012 00:24:58 -0500
+	(envelope-from <phcoder@gmail.com>) id 1S0RSn-0002bF-IY
+	for grub-devel@gnu.org; Thu, 23 Feb 2012 00:43:35 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S0RAl-0004qs-US
-	for grub-devel@gnu.org; Thu, 23 Feb 2012 00:24:57 -0500
-Received: from mail-ee0-f41.google.com ([74.125.83.41]:60615)
+	(envelope-from <phcoder@gmail.com>) id 1S0RSm-0000DE-8C
+	for grub-devel@gnu.org; Thu, 23 Feb 2012 00:43:33 -0500
+Received: from mail-ey0-f169.google.com ([209.85.215.169]:39860)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S0RAl-0004ql-N3
-	for grub-devel@gnu.org; Thu, 23 Feb 2012 00:24:55 -0500
-Received: by eekc13 with SMTP id c13so315571eek.0
-	for <grub-devel@gnu.org>; Wed, 22 Feb 2012 21:24:54 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1S0RSl-0000Cy-WD
+	for grub-devel@gnu.org; Thu, 23 Feb 2012 00:43:32 -0500
+Received: by eaag11 with SMTP id g11so337609eaa.0
+	for <grub-devel@gnu.org>; Wed, 22 Feb 2012 21:43:31 -0800 (PST)
 Received-SPF: pass (google.com: domain of phcoder@gmail.com designates
-	10.213.3.198 as permitted sender) client-ip=10.213.3.198; 
+	10.213.22.133 as permitted sender) client-ip=10.213.22.133; 
 Authentication-Results: mr.google.com;
 	spf=pass (google.com: domain of phcoder@gmail.com
-	designates 10.213.3.198 as permitted sender)
+	designates 10.213.22.133 as permitted sender)
 	smtp.mail=phcoder@gmail.com;
 	dkim=pass header.i=phcoder@gmail.com
-Received: from mr.google.com ([10.213.3.198])
-	by 10.213.3.198 with SMTP id 6mr172392ebo.61.1329974694859 (num_hops =
-	1); Wed, 22 Feb 2012 21:24:54 -0800 (PST)
+Received: from mr.google.com ([10.213.22.133])
+	by 10.213.22.133 with SMTP id n5mr192875ebb.26.1329975811163 (num_hops
+	= 1); Wed, 22 Feb 2012 21:43:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	bh=jZPE+eeAiHcOh74YkVy0gczVCORHtEtg8J/AQ53Przs=;
-	b=Ts/BNhFwiMWOQxhhinYd0qj3oYGXdznjDy6awBTa2/rTUzlxCwQtNlEPqdEx17PMeE
-	ghvdnbyHDeEN3sCbM73JE6hwUF0JGEl/bBdSFMDQgFZQZcqqzJuWRaFGX9hmJZYDsP9d
-	Cwas5my6iE+bCEm7WFs9HeKUm/BMUdMG443/U=
-Received: by 10.213.3.198 with SMTP id 6mr133879ebo.61.1329974694693;
-	Wed, 22 Feb 2012 21:24:54 -0800 (PST)
+	:in-reply-to:content-type;
+	bh=JNT03xYoaOUam5upJ6/8qb6iXPB6I1CqxOmMsqOpW8c=;
+	b=igTrraG9FcQuJahzl9ESaJX46cnH9/BCWTBTVayLhVNIFaXjkPuoYnx5I/r+4/n0I4
+	iC+myNkQYe4XU7I1MM5q/fKRLUZ68OzyYAMUdje6gihqZSYd4jZxRJ7Q7M/o8a0Ak6ln
+	tak0kEw9qNW570NTq3GkK8t+lUEQF4OkRw6o0=
+Received: by 10.213.22.133 with SMTP id n5mr151035ebb.26.1329975810918;
+	Wed, 22 Feb 2012 21:43:30 -0800 (PST)
 Received: from debian.x201.phnet (1-234.197-178.cust.bluewin.ch.
 	[178.197.234.1])
-	by mx.google.com with ESMTPS id s48sm1240482eem.0.2012.02.22.21.24.52
+	by mx.google.com with ESMTPS id n56sm1344637eeh.6.2012.02.22.21.43.28
 	(version=TLSv1/SSLv3 cipher=OTHER);
-	Wed, 22 Feb 2012 21:24:53 -0800 (PST)
-Message-ID: <4F45CD9F.7020408@gmail.com>
-Date: Thu, 23 Feb 2012 06:24:47 +0100
+	Wed, 22 Feb 2012 21:43:29 -0800 (PST)
+Message-ID: <4F45D1FB.2070205@gmail.com>
+Date: Thu, 23 Feb 2012 06:43:23 +0100
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:8.0) Gecko/20120216 Icedove/8.0
 MIME-Version: 1.0
 To: grub-devel@gnu.org
-Subject: Re: The submenu command shows a text-based menu when using a GFX
-	theme.
-References: <1329961829.75149.YahooMailNeo@web113502.mail.gq1.yahoo.com>
-In-Reply-To: <1329961829.75149.YahooMailNeo@web113502.mail.gq1.yahoo.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Subject: Re: grub RAID heuristics (how can we avoid "superfluous RAID member
+	(2 found)")
+References: <4F29DEF7.80009@fifthhorseman.net>
+In-Reply-To: <4F29DEF7.80009@fifthhorseman.net>
+Content-Type: multipart/mixed; boundary="------------030703060308030002020800"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 74.125.83.41
+X-Received-From: 209.85.215.169
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -66,37 +65,62 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 23 Feb 2012 05:24:58 -0000
+X-List-Received-Date: Thu, 23 Feb 2012 05:43:35 -0000
 
-On 23.02.2012 02:50, Towheed Mohammed wrote:
-> If a gfx theme is being used and the submenu command is used to show a submenu, the submenu does not use the gfx theme.  Instead a text-based menu is shown.  The only way a regular user can workaround this at the moment is to reload the theme after the submenu menuentry item is selected.
+This is a multi-part message in MIME format.
+--------------030703060308030002020800
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+
+On 02.02.2012 01:55, Daniel Kahn Gillmor wrote:
+> hi folks--
 >
-> In Ubuntu's (about the only distro that uses the submenu command at this time) use of the submenu in 10_linux:
+> i was speaking with phcoder today on #grub, about getting messages like
+> this from grub when a partition that is part of a Linux SW RAID set
+> (with metadata 0.9x) is close to the end of its containing block device:
 >
->    if [ "$list" ]&&  ! $in_submenu; then
->      in_submenu=:
->    fi
+>    superfluous RAID member (2 found)
+Try attached patch
+> Here's phcoder's explanation of the problem:
 >
-> A regular user must patch 10_linux thus:
+>> 16:08<  phcoder>  if you have<  64KiB between end of disk and end of partition
+>>                   the metadata is exactly in the same place for either if the
+>>                   whole disks are raided or only partitions. And no field which
+>>                   allows to distinguish those
+>   [...]
+>> 16:09<  phcoder>  thing is that mdraid format rounds it down to a 64K aligned
+>>                   boundary
+>> 16:10<  dkg0>  64KiB aligned to the parent disk, or to the partition itself?
+>> 16:10<  phcoder>  to whatever the host of the raid is. For your error to occur
+>>                   it has to be both
+>> 16:10<  dkg0>  hm, i suppose if the partition itself starts evenly aligned with
+>>                a 64KiB boundary, it'd be the same thing.
 >
->    if [ "$list" ]&&  ! $in_submenu; then
->      echo "submenu \"Previous Linux versions\" --class submenu {"
->          if [ "x$GRUB_THEME" != x ]&&  [ -f "$GRUB_THEME" ] \
->              &&  is_path_readable_by_grub "$GRUB_THEME"; then
->              prepare_grub_to_access_device `${grub_probe} --target=device "$GRUB_THEME"`
->              cat<<  EOF
-> set theme=(\$root)`make_system_path_relative_to_its_root $GRUB_THEME`
-> EOF
->          fi
->      in_submenu=:
->    fi
-What a perfect example of overengineering just to compensate for missing 
-"export theme". I've fixed it in trunk
+> It sounds like there might be some circumstances (e.g. a RAID0 set of
+> sda and sdb, creating md0, and a partition table on top of md0) where it
+> is legitimately difficult to decide the correct interpretation.
 >
-> to reload the theme and have a themed submenu.
+> However, i think there might be a reasonable heuristic that can be used
+> in the case of RAID1 sets that would avoid the ambiguity (and the scary
+> messages/warnings to the user:
 >
-> Will this be fixed in the 2.00 release?
+> Select the smallest known block device that can completely enclose the
+> RAID member.  The larger block device(s) should not be considered to be
+> exporting that RAID.
 >
+> these heuristics would mean that RAID1 sets with 0.9x metadata on any
+> sort of disklabel would only have their member components show up once
+> during a scan, rather than treating them as a duplicate.
+>
+> phcoder mentioned that the RAID code was undergoing something of an
+> overhaul.  perhaps these heuristics could play into that update?
+>
+> I'm not sure how to address it with RAID0 or RAID10, but if we could fix
+> the RAID1 case, that would be a big win for a lot of users.
+>
+> Regards,
+>
+> 	--dkg
 >
 > _______________________________________________
 > Grub-devel mailing list
@@ -109,4 +133,81 @@ What a perfect example of overengineering just to compensate for missing
 Regards
 Vladimir 'φ-coder/phcoder' Serbinenko
 
+
+--------------030703060308030002020800
+Content-Type: text/x-diff;
+ name="filterguess.diff"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment;
+ filename="filterguess.diff"
+
+=== modified file 'grub-core/disk/diskfilter.c'
+--- grub-core/disk/diskfilter.c	2012-02-12 14:25:25 +0000
++++ grub-core/disk/diskfilter.c	2012-02-23 05:42:14 +0000
+@@ -972,35 +972,40 @@
+ 	: (pv->id.id == id->id))
+       {
+ 	struct grub_diskfilter_lv *lv;
++	grub_disk_t disk;
+ 	/* FIXME: Check whether the update time of the superblocks are
+ 	   the same.  */
++	disk = grub_disk_open (disk->name);
++	if (!disk)
++	  return grub_errno;
++	if (disk && pv->disk && grub_disk_get_size (disk) >= pv->part_size)
++	  {
++	    grub_disk_close (disk);
++	    return GRUB_ERR_NONE;
++	  }
++	pv->disk = disk;
+ 	/* This could happen to LVM on RAID, pv->disk points to the
+ 	   raid device, we shouldn't change it.  */
+-	if (! pv->disk)
+-	  {
+-	    pv->disk = grub_disk_open (disk->name);
+-	    if (! pv->disk)
+-	      return grub_errno;
+-	    pv->part_start = grub_partition_get_start (disk->partition);
+-	    pv->part_size = grub_disk_get_size (disk);
++	pv->start_sector -= pv->part_start;
++	pv->part_start = grub_partition_get_start (disk->partition);
++	pv->part_size = grub_disk_get_size (disk);
+ 
+ #ifdef GRUB_UTIL
+-	    {
+-	      grub_size_t s = 1;
+-	      grub_partition_t p;
+-	      for (p = disk->partition; p; p = p->parent)
+-		s++;
+-	      pv->partmaps = xmalloc (s * sizeof (pv->partmaps[0]));
+-	      s = 0;
+-	      for (p = disk->partition; p; p = p->parent)
+-		pv->partmaps[s++] = xstrdup (p->partmap->name);
+-	      pv->partmaps[s++] = 0;
+-	    }
++	{
++	  grub_size_t s = 1;
++	  grub_partition_t p;
++	  for (p = disk->partition; p; p = p->parent)
++	    s++;
++	  pv->partmaps = xmalloc (s * sizeof (pv->partmaps[0]));
++	  s = 0;
++	  for (p = disk->partition; p; p = p->parent)
++	    pv->partmaps[s++] = xstrdup (p->partmap->name);
++	  pv->partmaps[s++] = 0;
++	}
+ #endif
+-	    if (start_sector != (grub_uint64_t)-1)
+-	      pv->start_sector = start_sector;
+-	    pv->start_sector += pv->part_start;
+-	  }
++	if (start_sector != (grub_uint64_t)-1)
++	  pv->start_sector = start_sector;
++	pv->start_sector += pv->part_start;
+ 	/* Add the device to the array. */
+ 	for (lv = array->lvs; lv; lv = lv->next)
+ 	  if (!lv->became_readable_at && lv->fullname && is_lv_readable (lv))
+
+
+--------------030703060308030002020800--
 
