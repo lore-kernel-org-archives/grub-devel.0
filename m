@@ -1,48 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1S12SM-0001On-2h
-	for mharc-grub-devel@gnu.org; Fri, 24 Feb 2012 16:13:34 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:56054)
+	id 1S12iq-00088i-Pu
+	for mharc-grub-devel@gnu.org; Fri, 24 Feb 2012 16:30:36 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:58787)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <venkivoice@gmail.com>) id 1S12SJ-0001Mh-9n
-	for grub-devel@gnu.org; Fri, 24 Feb 2012 16:13:32 -0500
+	(envelope-from <phcoder@gmail.com>) id 1S12io-00087u-4r
+	for grub-devel@gnu.org; Fri, 24 Feb 2012 16:30:35 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <venkivoice@gmail.com>) id 1S12SI-0004G2-3Y
-	for grub-devel@gnu.org; Fri, 24 Feb 2012 16:13:31 -0500
-Received: from mail-we0-f169.google.com ([74.125.82.169]:51753)
+	(envelope-from <phcoder@gmail.com>) id 1S12in-00077G-1a
+	for grub-devel@gnu.org; Fri, 24 Feb 2012 16:30:33 -0500
+Received: from mail-ey0-f169.google.com ([209.85.215.169]:48740)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <venkivoice@gmail.com>) id 1S12SH-0004Fy-Sr
-	for grub-devel@gnu.org; Fri, 24 Feb 2012 16:13:30 -0500
-Received: by wera13 with SMTP id a13so2233524wer.0
-	for <grub-devel@gnu.org>; Fri, 24 Feb 2012 13:13:28 -0800 (PST)
-Received-SPF: pass (google.com: domain of venkivoice@gmail.com designates
-	10.180.96.8 as permitted sender) client-ip=10.180.96.8; 
+	(envelope-from <phcoder@gmail.com>) id 1S12im-000772-Pa
+	for grub-devel@gnu.org; Fri, 24 Feb 2012 16:30:32 -0500
+Received: by eaag11 with SMTP id g11so1188747eaa.0
+	for <grub-devel@gnu.org>; Fri, 24 Feb 2012 13:30:31 -0800 (PST)
+Received-SPF: pass (google.com: domain of phcoder@gmail.com designates
+	10.14.119.194 as permitted sender) client-ip=10.14.119.194; 
 Authentication-Results: mr.google.com;
-	spf=pass (google.com: domain of venkivoice@gmail.com
-	designates 10.180.96.8 as permitted sender)
-	smtp.mail=venkivoice@gmail.com;
-	dkim=pass header.i=venkivoice@gmail.com
-Received: from mr.google.com ([10.180.96.8])
-	by 10.180.96.8 with SMTP id do8mr8656793wib.21.1330118008557 (num_hops
-	= 1); Fri, 24 Feb 2012 13:13:28 -0800 (PST)
+	spf=pass (google.com: domain of phcoder@gmail.com
+	designates 10.14.119.194 as permitted sender)
+	smtp.mail=phcoder@gmail.com;
+	dkim=pass header.i=phcoder@gmail.com
+Received: from mr.google.com ([10.14.119.194])
+	by 10.14.119.194 with SMTP id n42mr2432087eeh.113.1330119031700
+	(num_hops = 1); Fri, 24 Feb 2012 13:30:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=mime-version:from:date:message-id:subject:to:content-type;
-	bh=rJRYkRbDLzBdZ8Y19H+1gwwG6LaD+56K61oj8lsEsAs=;
-	b=BMGHDch/xGnJuJVW6h3lxRzbZs0bhiSYqteTP5VcILMBLvJfZR6APy8fB6jJ4RZ3sl
-	RJ0OjO7SQWSupzE/Z2v33BKBVgjd8rTLmZzaM65IBmkPXDpVxxHrKtpPOv19mLZBBm5/
-	rEL/mNOsdIc895oyIBT4voHpU76/5Qc4JFWlE=
-Received: by 10.180.96.8 with SMTP id do8mr6901779wib.21.1330118008340; Fri,
-	24 Feb 2012 13:13:28 -0800 (PST)
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	bh=dMSgSRIcny8kllF74yNSmH9Dhafbp0MjGiZv0Izadp4=;
+	b=hq3+4qeCLor8ptbHO3o+7UP7RpJgUTM8wCQ9/nc/WBWpvPNbHwZYTs/jd+IQWJgclQ
+	soyCqJu9PEFtARRjo2Mfo49xrU774bIq0+bBav9cAELunzW3cUuwx/mzcjNGMXm+5VtL
+	ITVhl7Djo/a6CQwsqALK16LOVAlfB8dJN6v6c=
+Received: by 10.14.119.194 with SMTP id n42mr1810116eeh.113.1330119031613;
+	Fri, 24 Feb 2012 13:30:31 -0800 (PST)
+Received: from debian.x201.phnet (107-233.197-178.cust.bluewin.ch.
+	[178.197.233.107])
+	by mx.google.com with ESMTPS id w60sm22720893eeb.4.2012.02.24.13.30.28
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Fri, 24 Feb 2012 13:30:29 -0800 (PST)
+Message-ID: <4F480172.3050908@gmail.com>
+Date: Fri, 24 Feb 2012 22:30:26 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:8.0) Gecko/20120216 Icedove/8.0
 MIME-Version: 1.0
-Received: by 10.216.39.65 with HTTP; Fri, 24 Feb 2012 13:13:08 -0800 (PST)
-From: venkat raman <venkivoice@gmail.com>
-Date: Sat, 25 Feb 2012 02:43:08 +0530
-Message-ID: <CAGghiOJNp=6cHA5KHpwCZkb4n2F15kgKUtDTDjAiUT1nA0BgVw@mail.gmail.com>
-Subject: Help needed with Grub2 customization
-To: grub-devel@gnu.org
-Content-Type: multipart/alternative; boundary=f46d0444813b6580a304b9bc3baa
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: grub-mount (ubuntu) hangs with hfs+ partition
+References: <4F46A5AD.5080804@xs4all.nl> <4F4767C2.5090206@gmail.com>
+	<4F47F2FC.6040308@xs4all.nl>
+In-Reply-To: <4F47F2FC.6040308@xs4all.nl>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 74.125.82.169
+X-Received-From: 209.85.215.169
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -55,45 +66,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 24 Feb 2012 21:13:32 -0000
+X-List-Received-Date: Fri, 24 Feb 2012 21:30:35 -0000
 
---f46d0444813b6580a304b9bc3baa
-Content-Type: text/plain; charset=ISO-8859-1
+On 24.02.2012 21:28, Kees Bakker wrote:
+> On 24-02-12 11:34, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
+>> On 23.02.2012 21:46, Kees Bakker wrote:
+>>>
+>>> I've tried to debug this problem, but I am not making any progress.
+>>> The program hangs in a while(1) loop at line 657 in 
+>>> grub-core/fs/hfsplus.c
+>>>
+>> there is no loop at this location in the latest trunk. Could you use 
+>> this please?
+>
+> Correct, the while (1) is at line 665.
+>
+> Here is the good news: the hang does not happen with the trunk version
+> anymore.
+But there is still a minor bug that you can make this loop hang with a 
+broken FS (btree loop). I've added standard Brent's check to avoid this.
+>
+> Great work Vladimir. You seem to have done quite a bit of work there,
+> according to the ChangeLog. Thanks a lot.
+>
+> Now, if only Ubuntu would like to take a more recent upstream version ...
 
-Hi All,
 
-I need help in achieving below task.
+-- 
+Regards
+Vladimir 'φ-coder/phcoder' Serbinenko
 
-"I have to configure grub that it would check for a file in windows boot
-partition during boot. If the file is there it has to boot into linux else
-it has to boot into windows. I also need to keymap a fnkey for booting into
-Linux even the file is not there in the windows partition."
-
-If I have not explained my requirement I can explain it in more detail.
-
-Any help would be much appreciated.
-
-Cheers,
-
-Venkat
-http://brainreaders.blogspot.com/
-
---f46d0444813b6580a304b9bc3baa
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-
-Hi All,<br><br>I need help in achieving below task.<br><br>&quot;I have to =
-configure grub that it would check for a file in windows boot partition dur=
-ing boot. If the file is there it has to boot into linux else it has to boo=
-t into windows. I also need to keymap a fnkey for booting into Linux even t=
-he file is not there in the windows partition.&quot;<br>
-
-<br>If I have not explained my requirement I can explain it in more detail.=
-<br><br>Any help would be much appreciated.<br><br clear=3D"all">Cheers,<br=
-><br>Venkat<br><a href=3D"http://brainreaders.blogspot.com/">http://brainre=
-aders.blogspot.com/</a><br>
-
-<br>
-
---f46d0444813b6580a304b9bc3baa--
 
