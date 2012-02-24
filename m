@@ -1,36 +1,58 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1S11l4-0007XS-Af
-	for mharc-grub-devel@gnu.org; Fri, 24 Feb 2012 15:28:50 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:34967)
+	id 1S128m-0005Iu-Na
+	for mharc-grub-devel@gnu.org; Fri, 24 Feb 2012 15:53:20 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:48075)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <kees.bakker@xs4all.nl>) id 1S11l1-0007W7-8e
-	for grub-devel@gnu.org; Fri, 24 Feb 2012 15:28:48 -0500
+	(envelope-from <phcoder@gmail.com>) id 1S128j-0005El-HP
+	for grub-devel@gnu.org; Fri, 24 Feb 2012 15:53:18 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <kees.bakker@xs4all.nl>) id 1S11l0-0003Ms-4L
-	for grub-devel@gnu.org; Fri, 24 Feb 2012 15:28:47 -0500
-Received: from mandjes.xs4all.nl ([82.95.177.154]:37360)
+	(envelope-from <phcoder@gmail.com>) id 1S128i-0000rn-Ey
+	for grub-devel@gnu.org; Fri, 24 Feb 2012 15:53:17 -0500
+Received: from mail-ey0-f169.google.com ([209.85.215.169]:50467)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <kees.bakker@xs4all.nl>) id 1S11kz-0003Ka-Tf
-	for grub-devel@gnu.org; Fri, 24 Feb 2012 15:28:46 -0500
-Received: from profit.local (profit.local [172.29.0.17])
-	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
-	(No client certificate requested) (Authenticated sender: kees)
-	by mandjes.xs4all.nl (Postfix) with ESMTPSA id 9F13219D958
-	for <grub-devel@gnu.org>; Fri, 24 Feb 2012 21:28:44 +0100 (CET)
-Message-ID: <4F47F2FC.6040308@xs4all.nl>
-Date: Fri, 24 Feb 2012 21:28:44 +0100
-From: Kees Bakker <kees.bakker@xs4all.nl>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:10.0.2) Gecko/20120216 Thunderbird/10.0.2
+	(envelope-from <phcoder@gmail.com>) id 1S128i-0000rj-8d
+	for grub-devel@gnu.org; Fri, 24 Feb 2012 15:53:16 -0500
+Received: by eaag11 with SMTP id g11so1173716eaa.0
+	for <grub-devel@gnu.org>; Fri, 24 Feb 2012 12:53:15 -0800 (PST)
+Received-SPF: pass (google.com: domain of phcoder@gmail.com designates
+	10.213.14.80 as permitted sender) client-ip=10.213.14.80; 
+Authentication-Results: mr.google.com;
+	spf=pass (google.com: domain of phcoder@gmail.com
+	designates 10.213.14.80 as permitted sender)
+	smtp.mail=phcoder@gmail.com;
+	dkim=pass header.i=phcoder@gmail.com
+Received: from mr.google.com ([10.213.14.80])
+	by 10.213.14.80 with SMTP id f16mr1189870eba.135.1330116795089
+	(num_hops = 1); Fri, 24 Feb 2012 12:53:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	bh=eGgGb4d6t2mn6uXyTTLHD6XTumSw5Gvdj/cVUeNkZTw=;
+	b=t1haXLADfkgzIU1PTIRDZCCWLXPmV5c3E1qCztzJYyNl8v7Vu9LeQAG2GyLLGPW2Lg
+	XlF3AotAkQ5tzYNjidYd7weQtUukQxU3bCr7YK73Lz9BG2+HrdiEgt+E2Ic2nNxjsNyb
+	NXZgiWgibfz+f3s/4OBWBXkRXR3nfpIEhS1wc=
+Received: by 10.213.14.80 with SMTP id f16mr890122eba.135.1330116794997;
+	Fri, 24 Feb 2012 12:53:14 -0800 (PST)
+Received: from debian.x201.phnet (107-233.197-178.cust.bluewin.ch.
+	[178.197.233.107])
+	by mx.google.com with ESMTPS id z47sm22301007eeh.9.2012.02.24.12.53.06
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Fri, 24 Feb 2012 12:53:13 -0800 (PST)
+Message-ID: <4F47F8AE.4090700@gmail.com>
+Date: Fri, 24 Feb 2012 21:53:02 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:8.0) Gecko/20120216 Icedove/8.0
 MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: grub-mount (ubuntu) hangs with hfs+ partition
-References: <4F46A5AD.5080804@xs4all.nl> <4F4767C2.5090206@gmail.com>
-In-Reply-To: <4F4767C2.5090206@gmail.com>
+Subject: Re: Search for images within sub-directories of the theme's directory.
+References: <1330050577.28785.YahooMailNeo@web113511.mail.gq1.yahoo.com>
+In-Reply-To: <1330050577.28785.YahooMailNeo@web113511.mail.gq1.yahoo.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 1)
-X-Received-From: 82.95.177.154
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 209.85.215.169
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -43,28 +65,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 24 Feb 2012 20:28:48 -0000
+X-List-Received-Date: Fri, 24 Feb 2012 20:53:18 -0000
 
-On 24-02-12 11:34, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
-> On 23.02.2012 21:46, Kees Bakker wrote:
->>
->> I've tried to debug this problem, but I am not making any progress.
->> The program hangs in a while(1) loop at line 657 in=20
->> grub-core/fs/hfsplus.c
->>
-> there is no loop at this location in the latest trunk. Could you use=20
-> this please?
+On 24.02.2012 03:29, Towheed Mohammed wrote:
+> The following components:
+> 1. image
+> 2. progress_bar, and
+>
+> 3. circular_progress
+>
+> have the 'theme_dir' property.  A theme designer can use this property to place image files within sub-directories of the theme's directory.  However, 00_header searches for images only in the theme's directory:
+theme_dir isn't intended to be set in theme file. It's internal.
 
-Correct, the while (1) is at line 665.
 
-Here is the good news: the hang does not happen with the trunk version
-anymore.
-
-Great work Vladimir. You seem to have done quite a bit of work there,
-according to the ChangeLog. Thanks a lot.
-
-Now, if only Ubuntu would like to take a more recent upstream version ...
---=20
-Kees
+-- 
+Regards
+Vladimir 'φ-coder/phcoder' Serbinenko
 
 
