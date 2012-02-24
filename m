@@ -1,45 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1S0vIl-0008S7-He
-	for mharc-grub-devel@gnu.org; Fri, 24 Feb 2012 08:35:11 -0500
-Received: from eggs.gnu.org ([140.186.70.92]:60956)
+	id 1S10lc-0001py-NX
+	for mharc-grub-devel@gnu.org; Fri, 24 Feb 2012 14:25:20 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:56034)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <ryuo@frugalware.org>) id 1S0vIa-0008LP-8N
-	for grub-devel@gnu.org; Fri, 24 Feb 2012 08:35:09 -0500
+	(envelope-from <kees.bakker@xs4all.nl>) id 1S10lZ-0001nM-Bz
+	for grub-devel@gnu.org; Fri, 24 Feb 2012 14:25:18 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <ryuo@frugalware.org>) id 1S0vIP-0002ci-T7
-	for grub-devel@gnu.org; Fri, 24 Feb 2012 08:34:59 -0500
-Received: from virgo.iok.hu ([212.40.97.103]:48880)
+	(envelope-from <kees.bakker@xs4all.nl>) id 1S10lS-0001iX-Om
+	for grub-devel@gnu.org; Fri, 24 Feb 2012 14:25:17 -0500
+Received: from mandjes.xs4all.nl ([82.95.177.154]:37318)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <ryuo@frugalware.org>) id 1S0vIP-0002b9-Ny
-	for grub-devel@gnu.org; Fri, 24 Feb 2012 08:34:49 -0500
-Received: from kag.elte.hu (kag.elte.hu [157.181.177.1])
-	by virgo.iok.hu (Postfix) with ESMTP id DCDE6580B3
-	for <grub-devel@gnu.org>; Fri, 24 Feb 2012 14:34:40 +0100 (CET)
-Received: from genesis.frugalware.org (frugalware.elte.hu [157.181.177.34])
-	by kag.elte.hu (Postfix) with ESMTP id CBA4844945
-	for <grub-devel@gnu.org>; Fri, 24 Feb 2012 14:34:40 +0100 (CET)
-Received: from webmail.frugalware.org (frugalware.elte.hu [157.181.177.34])
-	by genesis.frugalware.org (Postfix) with ESMTP id 73F13224CBE5
-	for <grub-devel@gnu.org>; Fri, 24 Feb 2012 14:34:13 +0100 (CET)
-Received: from 70.94.80.251 (SquirrelMail authenticated user ryuo)
-	by webmail.frugalware.org with HTTP; Fri, 24 Feb 2012 14:34:13 +0100
-Message-ID: <45938f70b1cae3723ed180bab0b00896.squirrel@webmail.frugalware.org>
-In-Reply-To: <CAHh2SOT0mX9DajUSiHcwSBfSH_2aFFOE_mLpoWSS0zyN82rRPA@mail.gmail.com>
-References: <fc00e67ec8f0e787bdad4d23f9a1e0bb.squirrel@webmail.frugalware.org>
-	<4F45D228.5030409@gmail.com>
-	<CAHh2SOT0mX9DajUSiHcwSBfSH_2aFFOE_mLpoWSS0zyN82rRPA@mail.gmail.com>
-Date: Fri, 24 Feb 2012 14:34:13 +0100
-Subject: Re: grub legacy to grub2 upgrade path
-From: ryuo@frugalware.org
-To: "The development of GNU GRUB" <grub-devel@gnu.org>
-User-Agent: SquirrelMail/1.4.22
+	(envelope-from <kees.bakker@xs4all.nl>) id 1S10lS-0001iN-Hn
+	for grub-devel@gnu.org; Fri, 24 Feb 2012 14:25:10 -0500
+Received: from profit.local (profit.local [172.29.0.17])
+	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
+	(No client certificate requested) (Authenticated sender: kees)
+	by mandjes.xs4all.nl (Postfix) with ESMTPSA id 3650119D958
+	for <grub-devel@gnu.org>; Fri, 24 Feb 2012 20:25:08 +0100 (CET)
+Message-ID: <4F47E414.5050107@xs4all.nl>
+Date: Fri, 24 Feb 2012 20:25:08 +0100
+From: Kees Bakker <kees.bakker@xs4all.nl>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:10.0.2) Gecko/20120216 Thunderbird/10.0.2
 MIME-Version: 1.0
-Content-Type: text/plain;charset=iso-8859-1
-X-Priority: 3 (Normal)
-Importance: Normal
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: grub-mount (ubuntu) hangs with hfs+ partition
+References: <4F46A5AD.5080804@xs4all.nl> <4F4767C2.5090206@gmail.com>
+In-Reply-To: <4F4767C2.5090206@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-X-Received-From: 212.40.97.103
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 1)
+X-Received-From: 82.95.177.154
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -52,18 +43,55 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 24 Feb 2012 13:35:09 -0000
+X-List-Received-Date: Fri, 24 Feb 2012 19:25:18 -0000
 
-> And ryuo, I assume that phcoder's recent request there for testing of
-> a patch for this applies to you as well.
+On 24-02-12 11:34, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
+> On 23.02.2012 21:46, Kees Bakker wrote:
+>> I've tried to debug this problem, but I am not making any progress.
+>> The program hangs in a while(1) loop at line 657 in=20
+>> grub-core/fs/hfsplus.c
+>>
+> there is no loop at this location in the latest trunk. Could you use=20
+> this please?
+OK. I'll take a look (but please be patient, because I am moving
+to a new location, and I won't have internet access at least until March =
+19)
 
-Interesting patch, but I realize now grub2 isn't the one at fault. The
-problem is in an innate flaw in the 0.90 metadata. Even mdadm can get
-confused. This happens if I try to setup the RAID with its UUID. I did
-find a potential conversion method by telling mdadm to zero out the old
-superblock and reconstruct it using metadata version 1.0. This doesn't
-have the ambiguity problem. Thanks for the help.
+>   Also what is the value of currnode on every loop iteration?
 
+I've added several print statement and limited the loop to
+10 iterations. currnode has these values. So, the first time it
+is 0x8d7d and all next iterations it is 0x4bdff.
 
+    reading node currnode=3D0000000000008d7d
+    match, currkey=3D0x9e531e, pointer=3D0x9e532c, keylen=3D0c00,=20
+currnode=3D000000000004bdff
+    reading node currnode=3D000000000004bdff
+    match, currkey=3D0x9e531e, pointer=3D0x9e532c, keylen=3D0c00,=20
+currnode=3D000000000004bdff
+    reading node currnode=3D000000000004bdff
+    match, currkey=3D0x9e531e, pointer=3D0x9e532c, keylen=3D0c00,=20
+currnode=3D000000000004bdff
+    reading node currnode=3D000000000004bdff
+    match, currkey=3D0x9e531e, pointer=3D0x9e532c, keylen=3D0c00,=20
+currnode=3D000000000004bdff
+    reading node currnode=3D000000000004bdff
+    match, currkey=3D0x9e531e, pointer=3D0x9e532c, keylen=3D0c00,=20
+currnode=3D000000000004bdff
+    reading node currnode=3D000000000004bdff
+    match, currkey=3D0x9e531e, pointer=3D0x9e532c, keylen=3D0c00,=20
+currnode=3D000000000004bdff
+    reading node currnode=3D000000000004bdff
+    match, currkey=3D0x9e531e, pointer=3D0x9e532c, keylen=3D0c00,=20
+currnode=3D000000000004bdff
+    reading node currnode=3D000000000004bdff
+    match, currkey=3D0x9e531e, pointer=3D0x9e532c, keylen=3D0c00,=20
+currnode=3D000000000004bdff
+    reading node currnode=3D000000000004bdff
+    match, currkey=3D0x9e531e, pointer=3D0x9e532c, keylen=3D0c00,=20
+currnode=3D000000000004bdff
+
+--=20
+Kees
 
 
