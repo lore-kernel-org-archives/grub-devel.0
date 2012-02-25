@@ -1,54 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1S1AaH-0000JT-SH
-	for mharc-grub-devel@gnu.org; Sat, 25 Feb 2012 00:54:17 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:46414)
+	id 1S1Kjz-0003Cw-L3
+	for mharc-grub-devel@gnu.org; Sat, 25 Feb 2012 11:44:59 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:41230)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <floppym@gentoo.org>) id 1S1Aa9-0000JE-BB
-	for grub-devel@gnu.org; Sat, 25 Feb 2012 00:54:16 -0500
+	(envelope-from <kees.bakker@xs4all.nl>) id 1S1Kjs-0003Ck-Gq
+	for grub-devel@gnu.org; Sat, 25 Feb 2012 11:44:58 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <floppym@gentoo.org>) id 1S1Aa2-0001Xt-93
-	for grub-devel@gnu.org; Sat, 25 Feb 2012 00:54:09 -0500
-Received: from smtp.gentoo.org ([140.211.166.183]:55971)
+	(envelope-from <kees.bakker@xs4all.nl>) id 1S1Kjm-0006KX-NQ
+	for grub-devel@gnu.org; Sat, 25 Feb 2012 11:44:52 -0500
+Received: from mandjes.xs4all.nl ([82.95.177.154]:38132)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <floppym@gentoo.org>) id 1S1Aa2-0001Xi-3T
-	for grub-devel@gnu.org; Sat, 25 Feb 2012 00:54:02 -0500
-Received: from mail-pz0-f41.google.com (mail-pz0-f41.google.com
-	[209.85.210.41])
-	(using TLSv1 with cipher ECDHE-RSA-RC4-SHA (128/128 bits))
-	(No client certificate requested) (Authenticated sender: floppym)
-	by smtp.gentoo.org (Postfix) with ESMTPSA id DFAC31B4004
-	for <grub-devel@gnu.org>; Sat, 25 Feb 2012 05:53:59 +0000 (UTC)
-Received: by dadv6 with SMTP id v6so3391724dad.0
-	for <grub-devel@gnu.org>; Fri, 24 Feb 2012 21:53:58 -0800 (PST)
-Received-SPF: pass (google.com: domain of floppym@gentoo.org designates
-	10.68.203.71 as permitted sender) client-ip=10.68.203.71; 
-Authentication-Results: mr.google.com;
-	spf=pass (google.com: domain of floppym@gentoo.org
-	designates 10.68.203.71 as permitted sender)
-	smtp.mail=floppym@gentoo.org
-Received: from mr.google.com ([10.68.203.71])
-	by 10.68.203.71 with SMTP id ko7mr15943568pbc.76.1330149238484
-	(num_hops = 1); Fri, 24 Feb 2012 21:53:58 -0800 (PST)
+	(envelope-from <kees.bakker@xs4all.nl>) id 1S1Kjm-0006K6-H7
+	for grub-devel@gnu.org; Sat, 25 Feb 2012 11:44:46 -0500
+Received: from profit.local (profit.local [172.29.0.17])
+	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
+	(No client certificate requested) (Authenticated sender: kees)
+	by mandjes.xs4all.nl (Postfix) with ESMTPSA id 099AA19D958
+	for <grub-devel@gnu.org>; Sat, 25 Feb 2012 17:44:42 +0100 (CET)
+Message-ID: <4F490FFA.4060007@xs4all.nl>
+Date: Sat, 25 Feb 2012 17:44:42 +0100
+From: Kees Bakker <kees.bakker@xs4all.nl>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:10.0.2) Gecko/20120216 Thunderbird/10.0.2
 MIME-Version: 1.0
-Received: by 10.68.203.71 with SMTP id ko7mr13156264pbc.76.1330149238473; Fri,
-	24 Feb 2012 21:53:58 -0800 (PST)
-Received: by 10.68.46.135 with HTTP; Fri, 24 Feb 2012 21:53:58 -0800 (PST)
-In-Reply-To: <4F43D032.6020103@gmail.com>
-References: <CAMPnHXxYkjvTmRnuT7AdzCOT-Urh5jEfz98F92OE_BnK05pAyA@mail.gmail.com>
-	<4F42DDF4.5080204@gmail.com>
-	<CAMPnHXzD2fuYDcOAo3ahFFkOXQcBaigLxcjm9fU3LK0sR=KSgQ@mail.gmail.com>
-	<4F43D032.6020103@gmail.com>
-Date: Sat, 25 Feb 2012 00:53:58 -0500
-Message-ID: <CAJ0EP43iEWKxq3m45i3m+_2ZRz49kafvsi+QT+uvbds-g4YxSQ@mail.gmail.com>
-Subject: Re: Fix for pkgdatadir grub-mkconfig_lib in all util scripts and
-	grub.d scripts
-From: Mike Gilbert <floppym@gentoo.org>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
+Subject: Re: grub-mount (ubuntu) hangs with hfs+ partition
+References: <4F46A5AD.5080804@xs4all.nl> <4F4767C2.5090206@gmail.com>
+	<4F47F2FC.6040308@xs4all.nl> <4F480172.3050908@gmail.com>
+In-Reply-To: <4F480172.3050908@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 140.211.166.183
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 1)
+X-Received-From: 82.95.177.154
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,33 +44,15 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 25 Feb 2012 05:54:16 -0000
+X-List-Received-Date: Sat, 25 Feb 2012 16:44:58 -0000
 
-2012/2/21 Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com>:
-> On 21.02.2012 17:36, Keshav P R wrote:
->>
->> 2012/2/21 Gr=C3=A9goire Sutre<gregoire.sutre@gmail.com>:
->>>
->>> On 02/20/2012 06:47 PM, Keshav P R wrote:
->>>>
->>>> Hi,
->>>> =C2=A0 =C2=A0 Attached patch fixes runtime error due to sed transform =
-used in
->>>> pkgdatadir
->>>
->>>
->>> Maybe we should apply the sed transform to grub-mkconfig_lib's
->>> installation directory, i.e., install grub-mkconfig_lib alongside
->>> unicode.pf2 and friends?
->>
->> That might make it difficult for third party scripts in /etc/grub.d
->> (like os-prober or memtest) to source grub-mkconfig_lib since they do
->> not know about the sed transform.
->
-> This is not an argument. Ad absurdum you could say the same about any bin=
-ary
-> or script name , yet their names are transformed
+On 24-02-12 22:30, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
+> On 24.02.2012 21:28, Kees Bakker wrote:
+>> Here is the good news: the hang does not happen with the trunk version
+>> anymore.
+> But there is still a minor bug that you can make this loop hang with a=20
+> broken FS (btree loop). I've added standard Brent's check to avoid this=
+.
+OK. Great.
 
-Can we get a fix applied for this please, either way? The scripts are
-currently broken if the --program-transform-name flag is used.
 
