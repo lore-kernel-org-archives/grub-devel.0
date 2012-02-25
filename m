@@ -1,42 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1S14NS-0006n1-Np
-	for mharc-grub-devel@gnu.org; Fri, 24 Feb 2012 18:16:38 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:53268)
+	id 1S1AaH-0000JT-SH
+	for mharc-grub-devel@gnu.org; Sat, 25 Feb 2012 00:54:17 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:46414)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1S14NO-0006l4-UG
-	for grub-devel@gnu.org; Fri, 24 Feb 2012 18:16:36 -0500
+	(envelope-from <floppym@gentoo.org>) id 1S1Aa9-0000JE-BB
+	for grub-devel@gnu.org; Sat, 25 Feb 2012 00:54:16 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1S14NN-0006sW-KK
-	for grub-devel@gnu.org; Fri, 24 Feb 2012 18:16:34 -0500
-Received: from caffeine.csclub.uwaterloo.ca ([129.97.134.17]:36052)
+	(envelope-from <floppym@gentoo.org>) id 1S1Aa2-0001Xt-93
+	for grub-devel@gnu.org; Sat, 25 Feb 2012 00:54:09 -0500
+Received: from smtp.gentoo.org ([140.211.166.183]:55971)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1S14NN-0006sS-FU
-	for grub-devel@gnu.org; Fri, 24 Feb 2012 18:16:33 -0500
-Received: by caffeine.csclub.uwaterloo.ca (Postfix, from userid 20367)
-	id 7F95B109F; Fri, 24 Feb 2012 18:16:32 -0500 (EST)
-Date: Fri, 24 Feb 2012 18:16:32 -0500
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: Lists and aliasing (Re: Freeze on 27 February)
-Message-ID: <20120224231632.GN13612@caffeine.csclub.uwaterloo.ca>
-References: <20120222174156.GN24235@caffeine.csclub.uwaterloo.ca>
-	<20120222174614.GO24235@caffeine.csclub.uwaterloo.ca>
-	<20120222180141.GP24235@caffeine.csclub.uwaterloo.ca>
-	<20120222182806.GQ24235@caffeine.csclub.uwaterloo.ca>
-	<20120222184104.GS24235@caffeine.csclub.uwaterloo.ca>
-	<4F453B66.4040406@gmail.com>
-	<20120222225037.GB13612@caffeine.csclub.uwaterloo.ca>
-	<20120222230307.GC13612@caffeine.csclub.uwaterloo.ca>
-	<4F45DA0D.10901@gmail.com>
-	<20120223174308.GG13612@caffeine.csclub.uwaterloo.ca>
+	(envelope-from <floppym@gentoo.org>) id 1S1Aa2-0001Xi-3T
+	for grub-devel@gnu.org; Sat, 25 Feb 2012 00:54:02 -0500
+Received: from mail-pz0-f41.google.com (mail-pz0-f41.google.com
+	[209.85.210.41])
+	(using TLSv1 with cipher ECDHE-RSA-RC4-SHA (128/128 bits))
+	(No client certificate requested) (Authenticated sender: floppym)
+	by smtp.gentoo.org (Postfix) with ESMTPSA id DFAC31B4004
+	for <grub-devel@gnu.org>; Sat, 25 Feb 2012 05:53:59 +0000 (UTC)
+Received: by dadv6 with SMTP id v6so3391724dad.0
+	for <grub-devel@gnu.org>; Fri, 24 Feb 2012 21:53:58 -0800 (PST)
+Received-SPF: pass (google.com: domain of floppym@gentoo.org designates
+	10.68.203.71 as permitted sender) client-ip=10.68.203.71; 
+Authentication-Results: mr.google.com;
+	spf=pass (google.com: domain of floppym@gentoo.org
+	designates 10.68.203.71 as permitted sender)
+	smtp.mail=floppym@gentoo.org
+Received: from mr.google.com ([10.68.203.71])
+	by 10.68.203.71 with SMTP id ko7mr15943568pbc.76.1330149238484
+	(num_hops = 1); Fri, 24 Feb 2012 21:53:58 -0800 (PST)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Received: by 10.68.203.71 with SMTP id ko7mr13156264pbc.76.1330149238473; Fri,
+	24 Feb 2012 21:53:58 -0800 (PST)
+Received: by 10.68.46.135 with HTTP; Fri, 24 Feb 2012 21:53:58 -0800 (PST)
+In-Reply-To: <4F43D032.6020103@gmail.com>
+References: <CAMPnHXxYkjvTmRnuT7AdzCOT-Urh5jEfz98F92OE_BnK05pAyA@mail.gmail.com>
+	<4F42DDF4.5080204@gmail.com>
+	<CAMPnHXzD2fuYDcOAo3ahFFkOXQcBaigLxcjm9fU3LK0sR=KSgQ@mail.gmail.com>
+	<4F43D032.6020103@gmail.com>
+Date: Sat, 25 Feb 2012 00:53:58 -0500
+Message-ID: <CAJ0EP43iEWKxq3m45i3m+_2ZRz49kafvsi+QT+uvbds-g4YxSQ@mail.gmail.com>
+Subject: Re: Fix for pkgdatadir grub-mkconfig_lib in all util scripts and
+	grub.d scripts
+From: Mike Gilbert <floppym@gentoo.org>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <20120223174308.GG13612@caffeine.csclub.uwaterloo.ca>
-User-Agent: Mutt/1.5.20 (2009-06-14)
-From: lsorense@csclub.uwaterloo.ca (Lennart Sorensen)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-X-Received-From: 129.97.134.17
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 140.211.166.183
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -49,76 +61,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 24 Feb 2012 23:16:36 -0000
+X-List-Received-Date: Sat, 25 Feb 2012 05:54:16 -0000
 
-On Thu, Feb 23, 2012 at 12:43:08PM -0500, Lennart Sorensen wrote:
-> gcc-4.6 -DHAVE_CONFIG_H -I. -I../..  -Wall -W -I./include -DGRUB_UTIL=3D1=
- -DGRUB_LIBDIR=3D\"/usr/lib/grub\" -DLOCALEDIR=3D\"/usr/share/locale\"  -DG=
-RUB_MACHINE_EMU=3D1 -DGRUB_MACHINE=3DPOWERPC_EMU -DGRUB_TARGET_CPU_POWERPC=
-=3D1 -DGRUB_FILE=3D\"grub-core/disk/diskfilter.c\" -I. -I../.. -I. -I../.. =
--I../../include -I./include  -I./grub-core/gnulib -I../../grub-core/gnulib =
-               -g -Wall -O2 -Wall -W -Wshadow -Wold-style-declaration -Wold=
--style-definition -Wpointer-arith -Wundef -Wextra -Waddress -Warray-bounds =
--Wattributes -Wbuiltin-macro-redefined -Wcast-align -Wchar-subscripts -Wclo=
-bbered -Wcomment -Wcoverage-mismatch -Wdeprecated -Wdeprecated-declarations=
- -Wdisabled-optimization -Wdiv-by-zero -Wempty-body -Wendif-labels -Wfloat-=
-equal -Wformat-contains-nul -Wformat-extra-args -Wformat-security -Wformat-=
-y2k -Wignored-qualifiers -Wimplicit -Wimplicit-function-declaration -Wimpli=
-cit-int -Winit-self -Wint-to-pointer-cast -Winvalid-pch -Wunsafe-loop-optim=
-izations -Wlogical-op -Wmain -Wmissing-braces -Wmissing-field-ini
-> tializers -Wmissing-format-attribute -Wmissing-noreturn -Wmudflap -Wmulti=
-char -Wnonnull -Woverflow -Wpacked-bitfield-compat -Wparentheses -Wpointer-=
-arith -Wpointer-to-int-cast -Wreturn-type -Wsequence-point -Wshadow -Wsign-=
-compare -Wstrict-aliasing -Wswitch -Wsync-nand -Wtrigraphs  -Wtype-limits -=
-Wundef -Wuninitialized -Wunknown-pragmas -Wunused -Wunused-function -Wunuse=
-d-label -Wunused-parameter -Wunused-value  -Wunused-variable -Wvariadic-mac=
-ros -Wvolatile-register-var -Wwrite-strings -Wmissing-parameter-type -Wnest=
-ed-externs -Wstrict-prototypes -Wpointer-sign -Werror  -Wno-undef -Wno-sign=
--compare -Wno-unused -Wno-unused-parameter -Wno-redundant-decls -Wno-unreac=
-hable-code -Wno-conversion -Wno-old-style-definition -Wno-unsafe-loop-optim=
-izations                -c -o grub-core/disk/libgrubkern_a-diskfilter.o `te=
-st -f 'grub-core/disk/diskfilter.c' || echo '../../'`grub-core/disk/diskfil=
-ter.c
-> ../../grub-core/disk/diskfilter.c: In function 'insert_array':
-> ../../grub-core/disk/diskfilter.c:975:14: error: declaration of 'disk' sh=
-adows a parameter [-Werror=3Dshadow]
-> ../../grub-core/disk/diskfilter.c:953:27: error: shadowed declaration is =
-here [-Werror=3Dshadow]
+2012/2/21 Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com>:
+> On 21.02.2012 17:36, Keshav P R wrote:
+>>
+>> 2012/2/21 Gr=C3=A9goire Sutre<gregoire.sutre@gmail.com>:
+>>>
+>>> On 02/20/2012 06:47 PM, Keshav P R wrote:
+>>>>
+>>>> Hi,
+>>>> =C2=A0 =C2=A0 Attached patch fixes runtime error due to sed transform =
+used in
+>>>> pkgdatadir
+>>>
+>>>
+>>> Maybe we should apply the sed transform to grub-mkconfig_lib's
+>>> installation directory, i.e., install grub-mkconfig_lib alongside
+>>> unicode.pf2 and friends?
+>>
+>> That might make it difficult for third party scripts in /etc/grub.d
+>> (like os-prober or memtest) to source grub-mkconfig_lib since they do
+>> not know about the sed transform.
+>
+> This is not an argument. Ad absurdum you could say the same about any bin=
+ary
+> or script name , yet their names are transformed
 
-OK just as an update, with a current bzr checkout I get:
-
-gcc-4.4 -DHAVE_CONFIG_H -I. -I../../../grub-core -I..  -Wall -W -I../../../=
-include -I../include  -DGRUB_MACHINE_EMU=3D1 -DGRUB_MACHINE=3DPOWERPC_EMU -=
-DGRUB_TARGET_CPU_POWERPC=3D1 -m32 -DGRUB_FILE=3D\"normal/charset.c\" -I. -I=
-=2E./../../grub-core -I.. -I../../.. -I../../../include -I../include   -I..=
-/../../grub-core/lib/posix_wrap   -Os -Wall -W -Wshadow -Wold-style-declara=
-tion -Wold-style-definition -Wpointer-arith -Wundef -Wextra -Waddress -Warr=
-ay-bounds -Wattributes -Wbuiltin-macro-redefined -Wcast-align -Wchar-subscr=
-ipts -Wclobbered -Wcomment -Wcoverage-mismatch -Wdeprecated -Wdeprecated-de=
-clarations -Wdisabled-optimization -Wdiv-by-zero -Wempty-body -Wendif-label=
-s -Wfloat-equal -Wformat-contains-nul -Wformat-extra-args -Wformat-security=
- -Wformat-y2k -Wignored-qualifiers -Wimplicit -Wimplicit-function-declarati=
-on -Wimplicit-int -Winit-self -Wint-to-pointer-cast -Winvalid-pch -Wunsafe-=
-loop-optimizations -Wlogical-op -Wmain -Wmissing-braces -Wmissing-field-ini=
-tializers -Wmissing-format-attribute -Wmissing-noreturn -Wmudflap -Wmultich=
-ar -Wnonnull -Woverflow -Wpacked-bitfield-compat -Wparentheses -Wpointer-ar=
-ith -Wpointer-to-int-cast -Wreturn-type -Wsequence-point -Wshadow -Wsign-co=
-mpare -Wstrict-aliasing -Wswitch -Wsync-nand -Wtrigraphs  -Wtype-limits -Wu=
-ndef -Wuninitialized -Wunknown-pragmas -Wunused -Wunused-function -Wunused-=
-label -Wunused-parameter -Wunused-value  -Wunused-variable -Wvariadic-macro=
-s -Wvolatile-register-var -Wwrite-strings -Wmissing-parameter-type -Wnested=
--externs -Wstrict-prototypes -Wpointer-sign -g -Wredundant-decls -Wmissing-=
-prototypes -Wmissing-declarations -fno-dwarf2-cfi-asm -fno-asynchronous-unw=
-ind-tables -m32 -fno-stack-protector -Werror -DUSE_ASCII_FAILBACK=3D1 -DHAV=
-E_UNIFONT_WIDTHSPEC=3D1         -ffreestanding -fno-builtin -Wno-redundant-=
-decls   -c -o normal/normal_module-charset.o `test -f 'normal/charset.c' ||=
- echo '../../../grub-core/'`normal/charset.c
-cc1: warnings being treated as errors
-=2E./../../grub-core/normal/charset.c: In function 'grub_bidi_line_logical_=
-to_visual':
-=2E./../../grub-core/normal/charset.c:737: error: cannot optimize possibly =
-infinite loops
-
---=20
-Len Sorensen
+Can we get a fix applied for this please, either way? The scripts are
+currently broken if the --program-transform-name flag is used.
 
