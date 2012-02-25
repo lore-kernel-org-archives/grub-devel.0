@@ -1,52 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1S1Nyt-00073T-LM
-	for mharc-grub-devel@gnu.org; Sat, 25 Feb 2012 15:12:35 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:46816)
+	id 1S1PU6-0001aW-KP
+	for mharc-grub-devel@gnu.org; Sat, 25 Feb 2012 16:48:54 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:48088)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <floppym@gentoo.org>) id 1S1Nyl-00070L-Jd
-	for grub-devel@gnu.org; Sat, 25 Feb 2012 15:12:33 -0500
+	(envelope-from <dkg@fifthhorseman.net>) id 1S1PTx-0001Zf-Aa
+	for grub-devel@gnu.org; Sat, 25 Feb 2012 16:48:52 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <floppym@gentoo.org>) id 1S1Nyf-0002pW-Er
-	for grub-devel@gnu.org; Sat, 25 Feb 2012 15:12:27 -0500
-Received: from smtp.gentoo.org ([140.211.166.183]:55267)
+	(envelope-from <dkg@fifthhorseman.net>) id 1S1PTq-0006YH-9e
+	for grub-devel@gnu.org; Sat, 25 Feb 2012 16:48:45 -0500
+Received: from che.mayfirst.org ([209.234.253.108]:35282)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <floppym@gentoo.org>) id 1S1Nyf-0002pR-5s
-	for grub-devel@gnu.org; Sat, 25 Feb 2012 15:12:21 -0500
-Received: from mail-pz0-f41.google.com (mail-pz0-f41.google.com
-	[209.85.210.41])
-	(using TLSv1 with cipher ECDHE-RSA-RC4-SHA (128/128 bits))
-	(No client certificate requested) (Authenticated sender: floppym)
-	by smtp.gentoo.org (Postfix) with ESMTPSA id 035B61B4008
-	for <grub-devel@gnu.org>; Sat, 25 Feb 2012 20:12:19 +0000 (UTC)
-Received: by dadv6 with SMTP id v6so3867232dad.0
-	for <grub-devel@gnu.org>; Sat, 25 Feb 2012 12:12:18 -0800 (PST)
-Received-SPF: pass (google.com: domain of floppym@gentoo.org designates
-	10.68.136.42 as permitted sender) client-ip=10.68.136.42; 
-Authentication-Results: mr.google.com;
-	spf=pass (google.com: domain of floppym@gentoo.org
-	designates 10.68.136.42 as permitted sender)
-	smtp.mail=floppym@gentoo.org
-Received: from mr.google.com ([10.68.136.42])
-	by 10.68.136.42 with SMTP id px10mr7425057pbb.139.1330200738718
-	(num_hops = 1); Sat, 25 Feb 2012 12:12:18 -0800 (PST)
+	(envelope-from <dkg@fifthhorseman.net>) id 1S1PTq-0006YC-5C
+	for grub-devel@gnu.org; Sat, 25 Feb 2012 16:48:38 -0500
+Received: from pip.fifthhorseman.net (lair.fifthhorseman.net [108.58.6.98])
+	by che.mayfirst.org (Postfix) with ESMTPSA id F1B4DF970;
+	Sat, 25 Feb 2012 16:48:34 -0500 (EST)
+Received: by pip.fifthhorseman.net (Postfix, from userid 1000)
+	id BABE31188A; Sat, 25 Feb 2012 16:49:02 -0500 (EST)
+From: Daniel Kahn Gillmor <dkg@fifthhorseman.net>
+To: Vladimir =?utf-8?Q?'=CF=86-coder=2Fphcoder'?= Serbinenko
+	<phcoder@gmail.com>, grub-devel@gnu.org
+Subject: Re: grub RAID heuristics (how can we avoid "superfluous RAID member
+	(2 found)")
+In-Reply-To: <4F45D1FB.2070205@gmail.com>
+References: <4F29DEF7.80009@fifthhorseman.net> <4F45D1FB.2070205@gmail.com>
+User-Agent: Notmuch/0.11.1 (http://notmuchmail.org) Emacs/23.3.1
+	(i486-pc-linux-gnu)
+Date: Sat, 25 Feb 2012 16:49:00 -0500
+Message-ID: <87ipiuwpmb.fsf@pip.fifthhorseman.net>
 MIME-Version: 1.0
-Received: by 10.68.136.42 with SMTP id px10mr6474861pbb.139.1330200738708;
-	Sat, 25 Feb 2012 12:12:18 -0800 (PST)
-Received: by 10.68.46.135 with HTTP; Sat, 25 Feb 2012 12:12:18 -0800 (PST)
-In-Reply-To: <4F492FD0.6040004@gmail.com>
-References: <CAJ0EP411inWBu2Hf54O=pN81SYQW2EX09e1XgM9OjEQhyER7Jg@mail.gmail.com>
-	<4F43ED9C.9070700@gmail.com>
-	<CAJ0EP42eE+JqKou9ZpxoeCZERgiYobnF7aGa5oLUUHbHyVGiOg@mail.gmail.com>
-	<4F492FD0.6040004@gmail.com>
-Date: Sat, 25 Feb 2012 15:12:18 -0500
-Message-ID: <CAJ0EP43FUZtW3ZnjeT3hOy9uTc-+mf3mvUmjvtHM0Ayi8pGChw@mail.gmail.com>
-Subject: Re: disable-libzfs configure flag (Re: Freeze on 27 February)
-From: Mike Gilbert <floppym@gentoo.org>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary=047d7b15a9d582bc1904b9cf7e2c
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 140.211.166.183
+Content-Type: multipart/signed; boundary="==-=-=";
+	micalg=pgp-sha512; protocol="application/pgp-signature"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 1)
+X-Received-From: 209.234.253.108
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -59,157 +45,158 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 25 Feb 2012 20:12:33 -0000
+X-List-Received-Date: Sat, 25 Feb 2012 21:48:52 -0000
 
---047d7b15a9d582bc1904b9cf7e2c
-Content-Type: text/plain; charset=UTF-8
+--==-=-=
+Content-Type: multipart/mixed; boundary="=-=-="
+
+--=-=-=
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-2012/2/25 Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com>:
-> On 25.02.2012 19:44, Mike Gilbert wrote:
->>
->> +if test x"$libzfs_excuse" =3D x ; then
->> + =C2=A0# Only check for system headers if libzfs support has not been
->> disabled.
->> + =C2=A0AC_CHECK_HEADERS(libzfs.h libnvpair.h)
->> +fi
->
-> You should set excuse here if the headers aren't found.
+On Thu, 23 Feb 2012 06:43:23 +0100, Vladimir '=CF=86-coder/phcoder' Serbine=
+nko <phcoder@gmail.com> wrote:
+> [dkg wrote:]
+> > Select the smallest known block device that can completely enclose the
+> > RAID member.  The larger block device(s) should not be considered to be
+> > exporting that RAID.
 
-I left that out intentionally. If the system headers are not found,
-include/grub/util/libzfs.h declares the necessary functions itself.
+phcoder pointed me to the attached patch for improved heuristics for
+this case, which applies cleanly to the current head of bzr.  Applied,
+it removes the spurious error messages from grub-probe, as seen here
+compared against debian's grub-probe 1.99-14:
 
-This is actually very common since the libzfs headers are currently
-installed outside of the default include search path by the ZfsOnLinux
-package. Ideally, a pkgconfig file should be provided by ZfsOnLinux
-and we could use that to retrieve appropriate pre-processor flags.
+0 root@trash:/home/dkg/src/grub/grub# grub-probe --target=3Ddevice /
+error: found two disks with the index 1 for RAID md0.
+error: superfluous RAID member (2 found).
+/dev/mapper/vg_trash0-root
+0 root@trash:/home/dkg/src/grub/grub# ./grub-probe --target=3Ddevice /
+/dev/mapper/vg_trash0-root
+0 root@trash:/home/dkg/src/grub/grub#=20
 
-However, this is outside the scope of this patch.
+I think it's worth applying.
 
-> Also it should fail if libzfs is explicitly enable but unavailable
+Thanks for your work on this, phcoder!
 
-Done. Updated patch attached.
+       --dkg
 
-+if test x"$enable_libzfs" =3D xyes && test x"$libzfs_excuse" !=3D x ; then
-+  AC_MSG_ERROR([libzfs support was explicitly requested but
-requirements are not satisfied])
-+fi
+
+--=-=-=
+Content-Type: text/x-diff
+Content-Disposition: inline; filename=grub-raid-heuristics.patch
+Content-Transfer-Encoding: quoted-printable
+
+=3D=3D=3D modified file 'grub-core/disk/diskfilter.c'
+=2D-- grub-core/disk/diskfilter.c	2012-02-12 14:25:25 +0000
++++ grub-core/disk/diskfilter.c	2012-02-24 21:06:10 +0000
+@@ -974,33 +974,33 @@
+ 	struct grub_diskfilter_lv *lv;
+ 	/* FIXME: Check whether the update time of the superblocks are
+ 	   the same.  */
++	if (pv->disk && grub_disk_get_size (disk) >=3D pv->part_size)
++	  return GRUB_ERR_NONE;
++	pv->disk =3D grub_disk_open (disk->name);
++	if (!pv->disk)
++	  return grub_errno;
+ 	/* This could happen to LVM on RAID, pv->disk points to the
+ 	   raid device, we shouldn't change it.  */
+=2D	if (! pv->disk)
+=2D	  {
+=2D	    pv->disk =3D grub_disk_open (disk->name);
+=2D	    if (! pv->disk)
+=2D	      return grub_errno;
+=2D	    pv->part_start =3D grub_partition_get_start (disk->partition);
+=2D	    pv->part_size =3D grub_disk_get_size (disk);
++	pv->start_sector -=3D pv->part_start;
++	pv->part_start =3D grub_partition_get_start (disk->partition);
++	pv->part_size =3D grub_disk_get_size (disk);
+=20
+ #ifdef GRUB_UTIL
+=2D	    {
+=2D	      grub_size_t s =3D 1;
+=2D	      grub_partition_t p;
+=2D	      for (p =3D disk->partition; p; p =3D p->parent)
+=2D		s++;
+=2D	      pv->partmaps =3D xmalloc (s * sizeof (pv->partmaps[0]));
+=2D	      s =3D 0;
+=2D	      for (p =3D disk->partition; p; p =3D p->parent)
+=2D		pv->partmaps[s++] =3D xstrdup (p->partmap->name);
+=2D	      pv->partmaps[s++] =3D 0;
+=2D	    }
++	{
++	  grub_size_t s =3D 1;
++	  grub_partition_t p;
++	  for (p =3D disk->partition; p; p =3D p->parent)
++	    s++;
++	  pv->partmaps =3D xmalloc (s * sizeof (pv->partmaps[0]));
++	  s =3D 0;
++	  for (p =3D disk->partition; p; p =3D p->parent)
++	    pv->partmaps[s++] =3D xstrdup (p->partmap->name);
++	  pv->partmaps[s++] =3D 0;
++	}
+ #endif
+=2D	    if (start_sector !=3D (grub_uint64_t)-1)
+=2D	      pv->start_sector =3D start_sector;
+=2D	    pv->start_sector +=3D pv->part_start;
+=2D	  }
++	if (start_sector !=3D (grub_uint64_t)-1)
++	  pv->start_sector =3D start_sector;
++	pv->start_sector +=3D pv->part_start;
+ 	/* Add the device to the array. */
+ 	for (lv =3D array->lvs; lv; lv =3D lv->next)
+ 	  if (!lv->became_readable_at && lv->fullname && is_lv_readable (lv))
+
+=3D=3D=3D modified file 'grub-core/disk/mdraid_linux.c'
+=2D-- grub-core/disk/mdraid_linux.c	2012-01-29 13:28:01 +0000
++++ grub-core/disk/mdraid_linux.c	2012-02-24 21:11:29 +0000
+@@ -201,6 +201,11 @@
+       return NULL;
+     }
+=20
++  /* No need for explicit check that sb.size is 0 (unspecified) since
++     0 >=3D non-0 is false.  */
++  if (((grub_disk_addr_t) grub_le_to_cpu32 (sb.size)) * 2 >=3D size)
++    return NULL;
 +
+   /* FIXME: Check the checksum.  */
+=20
+   level =3D grub_le_to_cpu32 (sb.level);
+@@ -241,7 +246,8 @@
+   grub_snprintf (buf, sizeof (buf), "md%d", grub_le_to_cpu32 (sb.md_minor)=
+);
+   return grub_diskfilter_make_raid (16, (char *) uuid,
+ 				    grub_le_to_cpu32 (sb.raid_disks), buf,
+=2D				    (sb.size) ? grub_le_to_cpu32 (sb.size) * 2=20
++				    (sb.size) ? ((grub_disk_addr_t)
++						 grub_le_to_cpu32 (sb.size)) * 2
+ 				    : sector,
+ 				    grub_le_to_cpu32 (sb.chunk_size) >> 9,
+ 				    grub_le_to_cpu32 (sb.layout),
 
-Thanks again.
 
---047d7b15a9d582bc1904b9cf7e2c
-Content-Type: text/x-patch; charset=US-ASCII; name="libzfs-configure-r2.patch"
-Content-Disposition: attachment; filename="libzfs-configure-r2.patch"
-Content-Transfer-Encoding: base64
-X-Attachment-Id: f_gz32xxv80
+--=-=-=--
 
-IyBCYXphYXIgbWVyZ2UgZGlyZWN0aXZlIGZvcm1hdCAyIChCYXphYXIgMC45MCkKIyByZXZpc2lv
-bl9pZDogZmxvcHB5bUBnZW50b28ub3JnLTIwMTIwMjI1MTk1NTMxLXU1YzJlZjVkam5hMzBjMXEK
-IyB0YXJnZXRfYnJhbmNoOiBmaWxlOi8vL2hvbWUvZmxvcHB5bS9zcmMvZ3J1Yi90cnVuay8KIyB0
-ZXN0YW1lbnRfc2hhMTogN2I4ZGQ5NWY1N2JkZjBmODcxMmRkZTVlYzc3NjEzMzk1OGE1OWI5Ngoj
-IHRpbWVzdGFtcDogMjAxMi0wMi0yNSAxNDo1Njo1NiAtMDUwMAojIGJhc2VfcmV2aXNpb25faWQ6
-IHBoY29kZXJAZ21haWwuY29tLTIwMTIwMjI1MDAxNTI5LWh1cG8xOHNobXRhMTR2MWIKIyAKIyBC
-ZWdpbiBwYXRjaAo9PT0gbW9kaWZpZWQgZmlsZSAnQ2hhbmdlTG9nJwotLS0gQ2hhbmdlTG9nCTIw
-MTItMDItMjUgMDA6MTU6MjkgKzAwMDAKKysrIENoYW5nZUxvZwkyMDEyLTAyLTI1IDE4OjM2OjUz
-ICswMDAwCkBAIC0xLDMgKzEsOSBAQAorMjAxMi0wMi0yNSAgTWlrZSBHaWxiZXJ0ICA8ZmxvcHB5
-bUBnZW50b28ub3JnPgorCisJQWRkIGNvbmZpZ3VyZSBmbGFnIHRvIGNvbnRyb2wgbGliemZzIGlu
-dGVncmF0aW9uLgorCisJKiBjb25maWd1cmUuYWM6IEFkZCBBQ19BUkdfRU5BQkxFKGxpYnpmcyAu
-Li4pIGFuZCBhc3NvY2lhdGVkIGxvZ2ljLgorCiAyMDEyLTAyLTI1ICBWbGFkaW1pciBTZXJiaW5l
-bmtvICA8cGhjb2RlckBnbWFpbC5jb20+CiAKIAlDb252ZXJ0IGdydWItZW11IHRvIGFyZ3AuCgo9
-PT0gbW9kaWZpZWQgZmlsZSAnY29uZmlndXJlLmFjJwotLS0gY29uZmlndXJlLmFjCTIwMTItMDIt
-MjQgMTE6MzA6MzIgKzAwMDAKKysrIGNvbmZpZ3VyZS5hYwkyMDEyLTAyLTI1IDE5OjU1OjMxICsw
-MDAwCkBAIC0zMDIsNyArMzAyLDcgQEAKIAogIyBDaGVjayBmb3IgZnVuY3Rpb25zIGFuZCBoZWFk
-ZXJzLgogQUNfQ0hFQ0tfRlVOQ1MocG9zaXhfbWVtYWxpZ24gbWVtYWxpZ24gYXNwcmludGYgdmFz
-cHJpbnRmIGdldGV4dG1udGVudCkKLUFDX0NIRUNLX0hFQURFUlMobGliemZzLmggbGlibnZwYWly
-Lmggc3lzL3BhcmFtLmggc3lzL21vdW50Lmggc3lzL21udHRhYi5oIHN5cy9ta2Rldi5oIGxpbWl0
-cy5oKQorQUNfQ0hFQ0tfSEVBREVSUyhzeXMvcGFyYW0uaCBzeXMvbW91bnQuaCBzeXMvbW50dGFi
-Lmggc3lzL21rZGV2LmggbGltaXRzLmgpCiAKIEFDX0NIRUNLX01FTUJFUlMoW3N0cnVjdCBzdGF0
-ZnMuZl9mc3R5cGVuYW1lXSwsLFskYWNfaW5jbHVkZXNfZGVmYXVsdAogI2luY2x1ZGUgPHN5cy9w
-YXJhbS5oPgpAQCAtMTAwNiwxNiArMTAwNiw0NSBAQAogICAgICAgICAgICAgICAgICAgICAgICAg
-W0RlZmluZSB0byAxIGlmIHlvdSBoYXZlIHRoZSBMWk1BIGxpYnJhcnkuXSldLCkKIEFDX1NVQlNU
-KFtMSUJMWk1BXSkKIAotQUNfQ0hFQ0tfTElCKFt6ZnNdLCBbbGliemZzX2luaXRdLAotICAgICAg
-ICAgICAgIFtMSUJaRlM9Ii1semZzIgotICAgICAgICAgICAgICBBQ19ERUZJTkUoW0hBVkVfTElC
-WkZTXSwgWzFdLAotICAgICAgICAgICAgICAgICAgICAgICAgW0RlZmluZSB0byAxIGlmIHlvdSBo
-YXZlIHRoZSBaRlMgbGlicmFyeS5dKV0sKQorQUNfQVJHX0VOQUJMRShbbGliemZzXSwKKyAgICAg
-ICAgICAgICAgW0FTX0hFTFBfU1RSSU5HKFstLWVuYWJsZS1saWJ6ZnNdLAorICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgW2VuYWJsZSBsaWJ6ZnMgaW50ZWdyYXRpb24gKGRlZmF1bHQ9Z3Vl
-c3NlZCldKV0pCitpZiB0ZXN0IHgiJGVuYWJsZV9saWJ6ZnMiID0geG5vIDsgdGhlbgorICBsaWJ6
-ZnNfZXhjdXNlPSJleHBsaWNpdGx5IGRpc2FibGVkIgorZmkKKworaWYgdGVzdCB4IiRsaWJ6ZnNf
-ZXhjdXNlIiA9IHggOyB0aGVuCisgICMgT25seSBjaGVjayBmb3Igc3lzdGVtIGhlYWRlcnMgaWYg
-bGliemZzIHN1cHBvcnQgaGFzIG5vdCBiZWVuIGRpc2FibGVkLgorICBBQ19DSEVDS19IRUFERVJT
-KGxpYnpmcy5oIGxpYm52cGFpci5oKQorZmkKKworaWYgdGVzdCB4IiRsaWJ6ZnNfZXhjdXNlIiA9
-IHggOyB0aGVuCisgIEFDX0NIRUNLX0xJQihbemZzXSwgW2xpYnpmc19pbml0XSwKKyAgICAgICAg
-ICAgICAgIFtdLAorICAgICAgICAgICAgICAgW2xpYnpmc19leGN1c2U9Im5lZWQgemZzIGxpYnJh
-cnkiXSkKK2ZpCisKK2lmIHRlc3QgeCIkbGliemZzX2V4Y3VzZSIgPSB4IDsgdGhlbgorICBBQ19D
-SEVDS19MSUIoW252cGFpcl0sIFtudmxpc3RfcHJpbnRdLAorICAgICAgICAgICAgICAgW10sCisg
-ICAgICAgICAgICAgICBbbGliemZzX2V4Y3VzZT0ibmVlZCBudnBhaXIgbGlicmFyeSJdKQorZmkK
-KworaWYgdGVzdCB4IiRlbmFibGVfbGliemZzIiA9IHh5ZXMgJiYgdGVzdCB4IiRsaWJ6ZnNfZXhj
-dXNlIiAhPSB4IDsgdGhlbgorICBBQ19NU0dfRVJST1IoW2xpYnpmcyBzdXBwb3J0IHdhcyBleHBs
-aWNpdGx5IHJlcXVlc3RlZCBidXQgcmVxdWlyZW1lbnRzIGFyZSBub3Qgc2F0aXNmaWVkXSkKK2Zp
-CisKK2lmIHRlc3QgeCIkbGliemZzX2V4Y3VzZSIgPSB4IDsgdGhlbgorICAjIFdlIG5lZWQgYm90
-aCBsaWJ6ZnMgYW5kIGxpYm52cGFpciBmb3IgYSBzdWNjZXNzZnVsIGJ1aWxkLgorICBMSUJaRlM9
-Ii1semZzIgorICBBQ19ERUZJTkUoW0hBVkVfTElCWkZTXSwgWzFdLAorICAgICAgICAgICAgW0Rl
-ZmluZSB0byAxIGlmIHlvdSBoYXZlIHRoZSBaRlMgbGlicmFyeS5dKQorICBMSUJOVlBBSVI9Ii1s
-bnZwYWlyIgorICBBQ19ERUZJTkUoW0hBVkVfTElCTlZQQUlSXSwgWzFdLAorICAgICAgICAgICAg
-W0RlZmluZSB0byAxIGlmIHlvdSBoYXZlIHRoZSBOVlBBSVIgbGlicmFyeS5dKQorZmkKKwogQUNf
-U1VCU1QoW0xJQlpGU10pCi0KLUFDX0NIRUNLX0xJQihbbnZwYWlyXSwgW252bGlzdF9wcmludF0s
-Ci0gICAgICAgICAgICAgW0xJQk5WUEFJUj0iLWxudnBhaXIiCi0gICAgICAgICAgICAgIEFDX0RF
-RklORShbSEFWRV9MSUJOVlBBSVJdLCBbMV0sCi0gICAgICAgICAgICAgICAgICAgICAgICBbRGVm
-aW5lIHRvIDEgaWYgeW91IGhhdmUgdGhlIE5WUEFJUiBsaWJyYXJ5Ll0pXSwpCiBBQ19TVUJTVChb
-TElCTlZQQUlSXSkKIAogTElCUz0iIgpAQCAtMTE2OSw1ICsxMTk4LDEwIEBACiBlbHNlCiBlY2hv
-IHN0YXJmaWVsZCB0aGVtZTogTm8gIigkc3RhcmZpZWxkX2V4Y3VzZSkiCiBmaQoraWYgWyB4IiRs
-aWJ6ZnNfZXhjdXNlIiA9IHggXTsgdGhlbgorZWNobyBXaXRoIGxpYnpmcyBzdXBwb3J0OiBZZXMK
-K2Vsc2UKK2VjaG8gV2l0aCBsaWJ6ZnMgc3VwcG9ydDogTm8gIigkbGliemZzX2V4Y3VzZSkiCitm
-aQogZWNobyAiKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioq
-KioqKioqKiIKIF0KCiMgQmVnaW4gYnVuZGxlCkl5QkNZWHBoWVhJZ2NtVjJhWE5wYjI0Z1luVnVa
-R3hsSUhZMENpTUtRbHBvT1RGQldTWlRXVm5LZ0VBQUJCaC9nQUI0QUJCOWQvLy8KZisvZHVyLy8v
-L0JnQ0l2anZiMndBQVNQYXluV3JicWdBQWhKSkNub1FlcG9HMnFlalQxUWVvQWFOR2dBQUFBMEJL
-SkVhZVFSazFNZwowOG8wOVJvQUFOTkFEMUFBQUdvcDRwNmpKNmdEVFFBQUFBQUFEUUFBQklvVVQw
-OVNlcDZqVXdtR29ZVEV6UUp2VTBOQUptZ2pSNm1BCjQwWk1qQ01RRENhREFKb05BeVpOR1RJWVFH
-RWtRUUFJWWhxQ1pOQ2JRMU1vL1VhZ2FQU0cwbnFlb2Vrd2tJbGJaV1NEZHcrbVNRWWoKY1pUZWx6
-Q043czFFTEZjS1hVQWV4TXhmRmtlWkRTaEtyVjBDQlo3b2o2aUpXMXg4V2lJVkxoVkpjVnhia3Ry
-RHVxbEFKMVZRTitPUwpFb0NQb3dGYlg2eU1kMUxrbCtCV01obUJtWnBhQzNXeUtTc2NJbHp4YzNZ
-dkFZaUdGUkppVVl5ZmlpckN3dlMrSkFXeHhUcG43Q2dlCkg0N0JYOU9acXJDNXYrdCtndy9wQ2dl
-SWtLSUZ2QVFGamV4NlNsa0tNUXZsSm1tam9TOUVFNGhsUUdTTjNKWXprcXJGUkZEL3NRb1YKbVp2
-TU1ZVXpoU1ppSEtkOFRTODRFUy9DeTduR3JyOG5tZ2laM0svem4rbFNlenRQVkxHQUdPUWljSERr
-TWhSbWNCZ25paTYrb3BibwpKQnhBcCtIc0RtdmozVVlCd0s3Y3ZFNGFScm9ZZ2xuQ3djQUtzTHhy
-a1JWWjVjS0MxdENvS2JnMzhnMU8yZHRSYUIzbzgvNS9sbG5ICnYrdENMbDVqejc3cmgzZWtPR3RJ
-Z3h5SDZqeENUVEZ3R213Q2FFQWVnYm5KSkV5djdaRTJrOUpBcGdPSjNZWGVsRVVVZldwQ1llY3gK
-eC9VeGtLOFZiV3Nub2NLa3VvZnhheGtXQzJEcDhPMHRGbFJJbVJ0SXNraWpjL2twM08wVEFwRk8z
-NnNCa1JNRXJUOHk4d2lHVllUSworRU8zVTFCWGRXZlVGZHRaWFNLRHdzQ0M4d3owN0hsQ2pqdHR2
-dGlLc0ZwZngyYSs5cllRNENqNzNTUTZTTThIMk81UFVraUlzTTdhCm5FaDdwakJrZElxQTU5Tnh6
-dUFsbWNTekVLMUZwamk3Z1dXWlJWaXdLaEtLYkZOcUtJcUhLRlFhekx5bmRlZEhBVldRSjlMQ3RX
-REUKaS9NeElGbUszbEI0M1VOaTBVcjNJVXZFdEw5UWpSQ1BVaVlhb3VHeE41Wkx4WUxyTFJndnR5
-TGdySkNES3BETnNDdUZUY01LRlpCbQo0T0xEbE1jeEZ4TEJSTGFhMnlJUXJnOFNUVGdiNWd1ZWNH
-dGlUM0c1S0JyVHFLdUt1NEdMYUN3eHpvT0E1eGN3TUVwOERUV2ZZS3N1Cm1ZTU5UQllWVmtBWElj
-aVBwaFJPNmcza01DT2hwcGdYbFJuVmtYVnR6QlJDa1U1U2pFT1ZHNGVnVXBpek5hSWxJNzJNS29p
-Yjk4YUsKbjQ3eUtHTjVYUm1VWEd4YlVZQmxpVUVDb1pLNGtOTXJIUkFpUVNraHlZMDBVZ1RrTWFp
-OU4xUVRHSE8xdTdsUm1Vc1k3Z01ZOWtnMwpBbGV1blNvRjVDTHFQMnFzaE5vM3p6WG90dnhMQndu
-a1pOcHRNVEgzcUlUdEF3Z0l4Z09WbHA4MWFWTUdxK1E5SU9mK0xFZi9YcnJwClcyNVhGWjh3YThY
-L0NqRlNEMktaU3pOZGs4TGlLM3FFeHFnK2lmSlhUaTMzcTVOWXFhMUsrQTMwazlGSzBXNkJ2VjZN
-QnZ2WTQvSWcKZjdQbTQ1SVlZeXFJOERFZGVJb0dYcG1WUlVvRllmSlpVd0Q2cHFXaENGTUthNUdB
-aU1NTUJXNjdCZlB6WlNzaEc1RlBvQlRGeGxaTApCZktESFBlM2p3WklnbUtBSVN1eFp1aW1TTjQ1
-eHBuZ2JISWc1RHRma1M0TUROWEpmMW9nTUNpSDZ5SWxTcUdKS3d5bWV1dmxvZEp3CkNKOE16Um9h
-YW5SOEtpd09xd2ZoelVaVml6SmZ3UGlRQ0NaSVh0UXBHYkJBWTZDNkpLU3lpYU1ZK1dXRGlRdXNG
-bUoyamlldHJ5a0wKMFl5Z2wrSGhuRXFQaVRIeGMyUjVVY0NsVkZZdzRkd0tqdC9FUm9YbHc0enNC
-MHQwZVF6eTJPanJMaXNVcVV2T2RCRXVPV2RJRjkxRgpoeUc0UWpMcGZtdG9id3NHUVdrUElDbUsx
-cXNxUjZxVFlYZVpPT2xTazRETGorSFZ5M0c4aEFZNlg1cWZuOGk5S3VVSzJYcUdjbmNtCkFZYVRG
-NGtvVFZ3bGhzTnRVWU9qWE1MQlFUTkx5WlJsU3NJeGxJbEhjWEZTVStHUnUzdVd2OUNBYW1GZXhp
-bEwzL0w4aVNLVUk2eGQKUkJJMm5waUdJUExmU28vZDJnY2JsTGtSNGVHeElIWUliZXNRQVFEVVFs
-cWJQa0ZWdkZtOFZPb0ZGQ3VTa0k1SEV1c2pIUkJKNXBwRwpGUkxMVlF4N2pOTWUxRERqUE5VU1JB
-NmhKZHdLdUJpZUMyUWh5aGdNOWtJa05GSzJSWXNwSXIwVXhhYXBFWUlHVUgzUlpNWVJVRXZBCkZR
-RUR2QVBxNXBjeEdKU3M2RDJvQTd5RG1nNW13QXlaUVR5R0pyVFJKSXdyUUYwcmFrZ29DM1JXQkly
-dHZrdnM3RFVtVjZEREpYb3UKTVNKb2d3My9ZYUhzVmFsU0tKam9KeWZTdDRGejlneU9ZRmlDd2NE
-UWlsM2pDWU5SYWpDOXpGaENGL3VTbEJkYWZQWGlaRk41TXZRagp3QmU4VVo1SFBteFZMTkZ2dVFq
-c1J6UkJTT2s0bzVuZlVNVEpJOUlNVUpTb2QwajlST0hCVUpTRVA2eWFGQ0t2SCtQMjBIQXFHazZa
-Ck1rSnFSMEY4QmJkZEdqdzVmSFU0OEJ5MUNPa093N1VjdmxjRGtFc0FYdEhRcWtJaXBJUmNRQTlp
-RU9qeEZZaUlyeksvck9DNGVWSFgKMWtFeVhqSkZCQkd5MkM1RElpaEhva1JRamNDL2VoaGVJdEFV
-TkJkUVZjbmJzZzVBT2dFeUhnQkhNRHVXQ2dNQkljRnZEQTlBNktVSQpxeXl1aWprb3hJQ3ZtRGd3
-eXJHR0dITmxRUmVsZ2NZQ0hJSEVudUtUbmJVWjRpSk5qUVFjUEt6WXIwQkpBNnNEdlpOUVhBcnJR
-d0dTCnBZTUxRTUVNeTcyeW9ZM05rTzlxVmk4b0tCTTN4dVpUMkYwQnVnUUdLQ1NlSmFoVW5FVnRa
-RkJTUXNNQWdqYVpNTEVJc0FaSWhRNEQKbjhxamlsUFMzeE9oamlyN3I2K0FWb3FTSWlKVkhIckNv
-eEZ3aWdjVStvWVREQU1vQ0dPYktFRWh0Rm1NeDBDWVhJNWRLRVRNa2JyNApndVFaSlRZTEdSc05J
-cFBnWGNrVTRVSkJaeW9CQUE9PQo=
---047d7b15a9d582bc1904b9cf7e2c--
+--==-=-=
+Content-Type: application/pgp-signature
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.12 (GNU/Linux)
+
+iQJ8BAEBCgBmBQJPSVdNXxSAAAAAAC4AKGlzc3Vlci1mcHJAbm90YXRpb25zLm9w
+ZW5wZ3AuZmlmdGhob3JzZW1hbi5uZXQwRUU1QkU5NzkyODJEODBCOUY3NTQwRjFD
+Q0QyRUQ5NEQyMTczOUU5AAoJEMzS7ZTSFznpKG8P/3p2/zI0/7Fqrv4kCnUPYp0/
+83hEyxXc2MlmTVUJv5HbBeEPvM32s1qlvAJq+pLADQzVzVhG1oFBIslkTwPTQ4AK
+uPV/bbw/7RgJ1c7pHnU2PbjRqAii/FZJFO7HewIG816+FK/xY7QKOXYWnRFTyHdd
+b5tuGq3hayMCQxEHBgxlBt8rUrBm4MyktRFnOAugzaRka7pK0IRXP8xCnME6PJtr
+7wBRz/6pHq1oGgHTA3HuxdqvxE7pho1MUxGRZEvaiIWTit6MleQ+KyS23KCWqQcO
+3UE8lAxkyUsDW2vvwFSUqgys78bovDCvAcH5ApI0gN/Nr9kD0+HKNGbojFsRqfbo
+ComlVO9sDdGLKXUY6/sHHc1Q7t6/ePG17YiGoBSWdUDeUKfHt1Ht44awhwQiO1N0
+2eUWWO/ak99cl6fo+VgwpSmJcJOpMswDYFeQJZznsVM2mq9gyuX+GFKm2bhp8pCf
+dWeNP4zK5hKw9enQTl+zG3PRt3AO0r22QLCEyIaAXEXR4bO25DLXIS0MSLVGO+s/
+9nc5n9faVfcR4qFgiWdqWxuXeKRudVJpveAObLCYYxCE54kWTR2ptEAC2O8g01te
+qDJdRCVomeJD1yvgYTirgmKgRbjGDJaJ72uqOAs+7riHMY0H3636JJyVB+0+N3+V
+8YDKhNMdrSkqS/9BzqSe
+=YAj+
+-----END PGP SIGNATURE-----
+--==-=-=--
 
