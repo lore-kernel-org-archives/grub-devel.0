@@ -1,60 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1S1MrX-0000tE-Ao
-	for mharc-grub-devel@gnu.org; Sat, 25 Feb 2012 14:00:55 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:44535)
+	id 1S1Nyt-00073T-LM
+	for mharc-grub-devel@gnu.org; Sat, 25 Feb 2012 15:12:35 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:46816)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S1MrN-0000mg-GR
-	for grub-devel@gnu.org; Sat, 25 Feb 2012 14:00:52 -0500
+	(envelope-from <floppym@gentoo.org>) id 1S1Nyl-00070L-Jd
+	for grub-devel@gnu.org; Sat, 25 Feb 2012 15:12:33 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S1MrG-0000oj-5I
-	for grub-devel@gnu.org; Sat, 25 Feb 2012 14:00:45 -0500
-Received: from mail-ey0-f169.google.com ([209.85.215.169]:51395)
+	(envelope-from <floppym@gentoo.org>) id 1S1Nyf-0002pW-Er
+	for grub-devel@gnu.org; Sat, 25 Feb 2012 15:12:27 -0500
+Received: from smtp.gentoo.org ([140.211.166.183]:55267)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S1MrF-0000oG-Tv
-	for grub-devel@gnu.org; Sat, 25 Feb 2012 14:00:38 -0500
-Received: by eaag11 with SMTP id g11so1494969eaa.0
-	for <grub-devel@gnu.org>; Sat, 25 Feb 2012 11:00:36 -0800 (PST)
-Received-SPF: pass (google.com: domain of phcoder@gmail.com designates
-	10.14.194.136 as permitted sender) client-ip=10.14.194.136; 
+	(envelope-from <floppym@gentoo.org>) id 1S1Nyf-0002pR-5s
+	for grub-devel@gnu.org; Sat, 25 Feb 2012 15:12:21 -0500
+Received: from mail-pz0-f41.google.com (mail-pz0-f41.google.com
+	[209.85.210.41])
+	(using TLSv1 with cipher ECDHE-RSA-RC4-SHA (128/128 bits))
+	(No client certificate requested) (Authenticated sender: floppym)
+	by smtp.gentoo.org (Postfix) with ESMTPSA id 035B61B4008
+	for <grub-devel@gnu.org>; Sat, 25 Feb 2012 20:12:19 +0000 (UTC)
+Received: by dadv6 with SMTP id v6so3867232dad.0
+	for <grub-devel@gnu.org>; Sat, 25 Feb 2012 12:12:18 -0800 (PST)
+Received-SPF: pass (google.com: domain of floppym@gentoo.org designates
+	10.68.136.42 as permitted sender) client-ip=10.68.136.42; 
 Authentication-Results: mr.google.com;
-	spf=pass (google.com: domain of phcoder@gmail.com
-	designates 10.14.194.136 as permitted sender)
-	smtp.mail=phcoder@gmail.com;
-	dkim=pass header.i=phcoder@gmail.com
-Received: from mr.google.com ([10.14.194.136])
-	by 10.14.194.136 with SMTP id m8mr4189243een.97.1330196436247 (num_hops
-	= 1); Sat, 25 Feb 2012 11:00:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	bh=WY0ZL0NR0HHW0JvxeQyNFfPdwYS2cAOSFDFwcBgscMs=;
-	b=vlr1pihouvM4fawFMI0mNpuXFFDsMVjSv5zfNs4qb2wDt2MhoIM6jCXGjTJvt4a97j
-	M+4XKIgg/3Fnb0NHf5AmAqedVHJOhys8HO2D7p4jz15zsnp56NjSfWbp/lWraxdMFHCf
-	mXUOtwvGwvhy/meUooFu7McqgZbF0aqtJhnqg=
-Received: by 10.14.194.136 with SMTP id m8mr3160901een.97.1330196436103;
-	Sat, 25 Feb 2012 11:00:36 -0800 (PST)
-Received: from debian.x201.phnet (111-233.197-178.cust.bluewin.ch.
-	[178.197.233.111])
-	by mx.google.com with ESMTPS id w60sm34893127eeb.4.2012.02.25.11.00.34
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Sat, 25 Feb 2012 11:00:34 -0800 (PST)
-Message-ID: <4F492FD0.6040004@gmail.com>
-Date: Sat, 25 Feb 2012 20:00:32 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:8.0) Gecko/20120216 Icedove/8.0
+	spf=pass (google.com: domain of floppym@gentoo.org
+	designates 10.68.136.42 as permitted sender)
+	smtp.mail=floppym@gentoo.org
+Received: from mr.google.com ([10.68.136.42])
+	by 10.68.136.42 with SMTP id px10mr7425057pbb.139.1330200738718
+	(num_hops = 1); Sat, 25 Feb 2012 12:12:18 -0800 (PST)
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: disable-libzfs configure flag (Re: Freeze on 27 February)
+Received: by 10.68.136.42 with SMTP id px10mr6474861pbb.139.1330200738708;
+	Sat, 25 Feb 2012 12:12:18 -0800 (PST)
+Received: by 10.68.46.135 with HTTP; Sat, 25 Feb 2012 12:12:18 -0800 (PST)
+In-Reply-To: <4F492FD0.6040004@gmail.com>
 References: <CAJ0EP411inWBu2Hf54O=pN81SYQW2EX09e1XgM9OjEQhyER7Jg@mail.gmail.com>
 	<4F43ED9C.9070700@gmail.com>
 	<CAJ0EP42eE+JqKou9ZpxoeCZERgiYobnF7aGa5oLUUHbHyVGiOg@mail.gmail.com>
-In-Reply-To: <CAJ0EP42eE+JqKou9ZpxoeCZERgiYobnF7aGa5oLUUHbHyVGiOg@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+	<4F492FD0.6040004@gmail.com>
+Date: Sat, 25 Feb 2012 15:12:18 -0500
+Message-ID: <CAJ0EP43FUZtW3ZnjeT3hOy9uTc-+mf3mvUmjvtHM0Ayi8pGChw@mail.gmail.com>
+Subject: Re: disable-libzfs configure flag (Re: Freeze on 27 February)
+From: Mike Gilbert <floppym@gentoo.org>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: multipart/mixed; boundary=047d7b15a9d582bc1904b9cf7e2c
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 209.85.215.169
+X-Received-From: 140.211.166.183
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -67,18 +59,157 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 25 Feb 2012 19:00:52 -0000
+X-List-Received-Date: Sat, 25 Feb 2012 20:12:33 -0000
 
-On 25.02.2012 19:44, Mike Gilbert wrote:
-> +if test x"$libzfs_excuse" = x ; then
-> +  # Only check for system headers if libzfs support has not been disabled.
-> +  AC_CHECK_HEADERS(libzfs.h libnvpair.h)
-> +fi
-You should set excuse here if the headers aren't found.
-Also it should fail if libzfs is explicitly enable but unavailable
+--047d7b15a9d582bc1904b9cf7e2c
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
--- 
-Regards
-Vladimir 'φ-coder/phcoder' Serbinenko
+2012/2/25 Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com>:
+> On 25.02.2012 19:44, Mike Gilbert wrote:
+>>
+>> +if test x"$libzfs_excuse" =3D x ; then
+>> + =C2=A0# Only check for system headers if libzfs support has not been
+>> disabled.
+>> + =C2=A0AC_CHECK_HEADERS(libzfs.h libnvpair.h)
+>> +fi
+>
+> You should set excuse here if the headers aren't found.
 
+I left that out intentionally. If the system headers are not found,
+include/grub/util/libzfs.h declares the necessary functions itself.
+
+This is actually very common since the libzfs headers are currently
+installed outside of the default include search path by the ZfsOnLinux
+package. Ideally, a pkgconfig file should be provided by ZfsOnLinux
+and we could use that to retrieve appropriate pre-processor flags.
+
+However, this is outside the scope of this patch.
+
+> Also it should fail if libzfs is explicitly enable but unavailable
+
+Done. Updated patch attached.
+
++if test x"$enable_libzfs" =3D xyes && test x"$libzfs_excuse" !=3D x ; then
++  AC_MSG_ERROR([libzfs support was explicitly requested but
+requirements are not satisfied])
++fi
++
+
+Thanks again.
+
+--047d7b15a9d582bc1904b9cf7e2c
+Content-Type: text/x-patch; charset=US-ASCII; name="libzfs-configure-r2.patch"
+Content-Disposition: attachment; filename="libzfs-configure-r2.patch"
+Content-Transfer-Encoding: base64
+X-Attachment-Id: f_gz32xxv80
+
+IyBCYXphYXIgbWVyZ2UgZGlyZWN0aXZlIGZvcm1hdCAyIChCYXphYXIgMC45MCkKIyByZXZpc2lv
+bl9pZDogZmxvcHB5bUBnZW50b28ub3JnLTIwMTIwMjI1MTk1NTMxLXU1YzJlZjVkam5hMzBjMXEK
+IyB0YXJnZXRfYnJhbmNoOiBmaWxlOi8vL2hvbWUvZmxvcHB5bS9zcmMvZ3J1Yi90cnVuay8KIyB0
+ZXN0YW1lbnRfc2hhMTogN2I4ZGQ5NWY1N2JkZjBmODcxMmRkZTVlYzc3NjEzMzk1OGE1OWI5Ngoj
+IHRpbWVzdGFtcDogMjAxMi0wMi0yNSAxNDo1Njo1NiAtMDUwMAojIGJhc2VfcmV2aXNpb25faWQ6
+IHBoY29kZXJAZ21haWwuY29tLTIwMTIwMjI1MDAxNTI5LWh1cG8xOHNobXRhMTR2MWIKIyAKIyBC
+ZWdpbiBwYXRjaAo9PT0gbW9kaWZpZWQgZmlsZSAnQ2hhbmdlTG9nJwotLS0gQ2hhbmdlTG9nCTIw
+MTItMDItMjUgMDA6MTU6MjkgKzAwMDAKKysrIENoYW5nZUxvZwkyMDEyLTAyLTI1IDE4OjM2OjUz
+ICswMDAwCkBAIC0xLDMgKzEsOSBAQAorMjAxMi0wMi0yNSAgTWlrZSBHaWxiZXJ0ICA8ZmxvcHB5
+bUBnZW50b28ub3JnPgorCisJQWRkIGNvbmZpZ3VyZSBmbGFnIHRvIGNvbnRyb2wgbGliemZzIGlu
+dGVncmF0aW9uLgorCisJKiBjb25maWd1cmUuYWM6IEFkZCBBQ19BUkdfRU5BQkxFKGxpYnpmcyAu
+Li4pIGFuZCBhc3NvY2lhdGVkIGxvZ2ljLgorCiAyMDEyLTAyLTI1ICBWbGFkaW1pciBTZXJiaW5l
+bmtvICA8cGhjb2RlckBnbWFpbC5jb20+CiAKIAlDb252ZXJ0IGdydWItZW11IHRvIGFyZ3AuCgo9
+PT0gbW9kaWZpZWQgZmlsZSAnY29uZmlndXJlLmFjJwotLS0gY29uZmlndXJlLmFjCTIwMTItMDIt
+MjQgMTE6MzA6MzIgKzAwMDAKKysrIGNvbmZpZ3VyZS5hYwkyMDEyLTAyLTI1IDE5OjU1OjMxICsw
+MDAwCkBAIC0zMDIsNyArMzAyLDcgQEAKIAogIyBDaGVjayBmb3IgZnVuY3Rpb25zIGFuZCBoZWFk
+ZXJzLgogQUNfQ0hFQ0tfRlVOQ1MocG9zaXhfbWVtYWxpZ24gbWVtYWxpZ24gYXNwcmludGYgdmFz
+cHJpbnRmIGdldGV4dG1udGVudCkKLUFDX0NIRUNLX0hFQURFUlMobGliemZzLmggbGlibnZwYWly
+Lmggc3lzL3BhcmFtLmggc3lzL21vdW50Lmggc3lzL21udHRhYi5oIHN5cy9ta2Rldi5oIGxpbWl0
+cy5oKQorQUNfQ0hFQ0tfSEVBREVSUyhzeXMvcGFyYW0uaCBzeXMvbW91bnQuaCBzeXMvbW50dGFi
+Lmggc3lzL21rZGV2LmggbGltaXRzLmgpCiAKIEFDX0NIRUNLX01FTUJFUlMoW3N0cnVjdCBzdGF0
+ZnMuZl9mc3R5cGVuYW1lXSwsLFskYWNfaW5jbHVkZXNfZGVmYXVsdAogI2luY2x1ZGUgPHN5cy9w
+YXJhbS5oPgpAQCAtMTAwNiwxNiArMTAwNiw0NSBAQAogICAgICAgICAgICAgICAgICAgICAgICAg
+W0RlZmluZSB0byAxIGlmIHlvdSBoYXZlIHRoZSBMWk1BIGxpYnJhcnkuXSldLCkKIEFDX1NVQlNU
+KFtMSUJMWk1BXSkKIAotQUNfQ0hFQ0tfTElCKFt6ZnNdLCBbbGliemZzX2luaXRdLAotICAgICAg
+ICAgICAgIFtMSUJaRlM9Ii1semZzIgotICAgICAgICAgICAgICBBQ19ERUZJTkUoW0hBVkVfTElC
+WkZTXSwgWzFdLAotICAgICAgICAgICAgICAgICAgICAgICAgW0RlZmluZSB0byAxIGlmIHlvdSBo
+YXZlIHRoZSBaRlMgbGlicmFyeS5dKV0sKQorQUNfQVJHX0VOQUJMRShbbGliemZzXSwKKyAgICAg
+ICAgICAgICAgW0FTX0hFTFBfU1RSSU5HKFstLWVuYWJsZS1saWJ6ZnNdLAorICAgICAgICAgICAg
+ICAgICAgICAgICAgICAgICAgW2VuYWJsZSBsaWJ6ZnMgaW50ZWdyYXRpb24gKGRlZmF1bHQ9Z3Vl
+c3NlZCldKV0pCitpZiB0ZXN0IHgiJGVuYWJsZV9saWJ6ZnMiID0geG5vIDsgdGhlbgorICBsaWJ6
+ZnNfZXhjdXNlPSJleHBsaWNpdGx5IGRpc2FibGVkIgorZmkKKworaWYgdGVzdCB4IiRsaWJ6ZnNf
+ZXhjdXNlIiA9IHggOyB0aGVuCisgICMgT25seSBjaGVjayBmb3Igc3lzdGVtIGhlYWRlcnMgaWYg
+bGliemZzIHN1cHBvcnQgaGFzIG5vdCBiZWVuIGRpc2FibGVkLgorICBBQ19DSEVDS19IRUFERVJT
+KGxpYnpmcy5oIGxpYm52cGFpci5oKQorZmkKKworaWYgdGVzdCB4IiRsaWJ6ZnNfZXhjdXNlIiA9
+IHggOyB0aGVuCisgIEFDX0NIRUNLX0xJQihbemZzXSwgW2xpYnpmc19pbml0XSwKKyAgICAgICAg
+ICAgICAgIFtdLAorICAgICAgICAgICAgICAgW2xpYnpmc19leGN1c2U9Im5lZWQgemZzIGxpYnJh
+cnkiXSkKK2ZpCisKK2lmIHRlc3QgeCIkbGliemZzX2V4Y3VzZSIgPSB4IDsgdGhlbgorICBBQ19D
+SEVDS19MSUIoW252cGFpcl0sIFtudmxpc3RfcHJpbnRdLAorICAgICAgICAgICAgICAgW10sCisg
+ICAgICAgICAgICAgICBbbGliemZzX2V4Y3VzZT0ibmVlZCBudnBhaXIgbGlicmFyeSJdKQorZmkK
+KworaWYgdGVzdCB4IiRlbmFibGVfbGliemZzIiA9IHh5ZXMgJiYgdGVzdCB4IiRsaWJ6ZnNfZXhj
+dXNlIiAhPSB4IDsgdGhlbgorICBBQ19NU0dfRVJST1IoW2xpYnpmcyBzdXBwb3J0IHdhcyBleHBs
+aWNpdGx5IHJlcXVlc3RlZCBidXQgcmVxdWlyZW1lbnRzIGFyZSBub3Qgc2F0aXNmaWVkXSkKK2Zp
+CisKK2lmIHRlc3QgeCIkbGliemZzX2V4Y3VzZSIgPSB4IDsgdGhlbgorICAjIFdlIG5lZWQgYm90
+aCBsaWJ6ZnMgYW5kIGxpYm52cGFpciBmb3IgYSBzdWNjZXNzZnVsIGJ1aWxkLgorICBMSUJaRlM9
+Ii1semZzIgorICBBQ19ERUZJTkUoW0hBVkVfTElCWkZTXSwgWzFdLAorICAgICAgICAgICAgW0Rl
+ZmluZSB0byAxIGlmIHlvdSBoYXZlIHRoZSBaRlMgbGlicmFyeS5dKQorICBMSUJOVlBBSVI9Ii1s
+bnZwYWlyIgorICBBQ19ERUZJTkUoW0hBVkVfTElCTlZQQUlSXSwgWzFdLAorICAgICAgICAgICAg
+W0RlZmluZSB0byAxIGlmIHlvdSBoYXZlIHRoZSBOVlBBSVIgbGlicmFyeS5dKQorZmkKKwogQUNf
+U1VCU1QoW0xJQlpGU10pCi0KLUFDX0NIRUNLX0xJQihbbnZwYWlyXSwgW252bGlzdF9wcmludF0s
+Ci0gICAgICAgICAgICAgW0xJQk5WUEFJUj0iLWxudnBhaXIiCi0gICAgICAgICAgICAgIEFDX0RF
+RklORShbSEFWRV9MSUJOVlBBSVJdLCBbMV0sCi0gICAgICAgICAgICAgICAgICAgICAgICBbRGVm
+aW5lIHRvIDEgaWYgeW91IGhhdmUgdGhlIE5WUEFJUiBsaWJyYXJ5Ll0pXSwpCiBBQ19TVUJTVChb
+TElCTlZQQUlSXSkKIAogTElCUz0iIgpAQCAtMTE2OSw1ICsxMTk4LDEwIEBACiBlbHNlCiBlY2hv
+IHN0YXJmaWVsZCB0aGVtZTogTm8gIigkc3RhcmZpZWxkX2V4Y3VzZSkiCiBmaQoraWYgWyB4IiRs
+aWJ6ZnNfZXhjdXNlIiA9IHggXTsgdGhlbgorZWNobyBXaXRoIGxpYnpmcyBzdXBwb3J0OiBZZXMK
+K2Vsc2UKK2VjaG8gV2l0aCBsaWJ6ZnMgc3VwcG9ydDogTm8gIigkbGliemZzX2V4Y3VzZSkiCitm
+aQogZWNobyAiKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioq
+KioqKioqKiIKIF0KCiMgQmVnaW4gYnVuZGxlCkl5QkNZWHBoWVhJZ2NtVjJhWE5wYjI0Z1luVnVa
+R3hsSUhZMENpTUtRbHBvT1RGQldTWlRXVm5LZ0VBQUJCaC9nQUI0QUJCOWQvLy8KZisvZHVyLy8v
+L0JnQ0l2anZiMndBQVNQYXluV3JicWdBQWhKSkNub1FlcG9HMnFlalQxUWVvQWFOR2dBQUFBMEJL
+SkVhZVFSazFNZwowOG8wOVJvQUFOTkFEMUFBQUdvcDRwNmpKNmdEVFFBQUFBQUFEUUFBQklvVVQw
+OVNlcDZqVXdtR29ZVEV6UUp2VTBOQUptZ2pSNm1BCjQwWk1qQ01RRENhREFKb05BeVpOR1RJWVFH
+RWtRUUFJWWhxQ1pOQ2JRMU1vL1VhZ2FQU0cwbnFlb2Vrd2tJbGJaV1NEZHcrbVNRWWoKY1pUZWx6
+Q043czFFTEZjS1hVQWV4TXhmRmtlWkRTaEtyVjBDQlo3b2o2aUpXMXg4V2lJVkxoVkpjVnhia3Ry
+RHVxbEFKMVZRTitPUwpFb0NQb3dGYlg2eU1kMUxrbCtCV01obUJtWnBhQzNXeUtTc2NJbHp4YzNZ
+dkFZaUdGUkppVVl5ZmlpckN3dlMrSkFXeHhUcG43Q2dlCkg0N0JYOU9acXJDNXYrdCtndy9wQ2dl
+SWtLSUZ2QVFGamV4NlNsa0tNUXZsSm1tam9TOUVFNGhsUUdTTjNKWXprcXJGUkZEL3NRb1YKbVp2
+TU1ZVXpoU1ppSEtkOFRTODRFUy9DeTduR3JyOG5tZ2laM0svem4rbFNlenRQVkxHQUdPUWljSERr
+TWhSbWNCZ25paTYrb3BibwpKQnhBcCtIc0RtdmozVVlCd0s3Y3ZFNGFScm9ZZ2xuQ3djQUtzTHhy
+a1JWWjVjS0MxdENvS2JnMzhnMU8yZHRSYUIzbzgvNS9sbG5ICnYrdENMbDVqejc3cmgzZWtPR3RJ
+Z3h5SDZqeENUVEZ3R213Q2FFQWVnYm5KSkV5djdaRTJrOUpBcGdPSjNZWGVsRVVVZldwQ1llY3gK
+eC9VeGtLOFZiV3Nub2NLa3VvZnhheGtXQzJEcDhPMHRGbFJJbVJ0SXNraWpjL2twM08wVEFwRk8z
+NnNCa1JNRXJUOHk4d2lHVllUSworRU8zVTFCWGRXZlVGZHRaWFNLRHdzQ0M4d3owN0hsQ2pqdHR2
+dGlLc0ZwZngyYSs5cllRNENqNzNTUTZTTThIMk81UFVraUlzTTdhCm5FaDdwakJrZElxQTU5Tnh6
+dUFsbWNTekVLMUZwamk3Z1dXWlJWaXdLaEtLYkZOcUtJcUhLRlFhekx5bmRlZEhBVldRSjlMQ3RX
+REUKaS9NeElGbUszbEI0M1VOaTBVcjNJVXZFdEw5UWpSQ1BVaVlhb3VHeE41Wkx4WUxyTFJndnR5
+TGdySkNES3BETnNDdUZUY01LRlpCbQo0T0xEbE1jeEZ4TEJSTGFhMnlJUXJnOFNUVGdiNWd1ZWNH
+dGlUM0c1S0JyVHFLdUt1NEdMYUN3eHpvT0E1eGN3TUVwOERUV2ZZS3N1Cm1ZTU5UQllWVmtBWElj
+aVBwaFJPNmcza01DT2hwcGdYbFJuVmtYVnR6QlJDa1U1U2pFT1ZHNGVnVXBpek5hSWxJNzJNS29p
+Yjk4YUsKbjQ3eUtHTjVYUm1VWEd4YlVZQmxpVUVDb1pLNGtOTXJIUkFpUVNraHlZMDBVZ1RrTWFp
+OU4xUVRHSE8xdTdsUm1Vc1k3Z01ZOWtnMwpBbGV1blNvRjVDTHFQMnFzaE5vM3p6WG90dnhMQndu
+a1pOcHRNVEgzcUlUdEF3Z0l4Z09WbHA4MWFWTUdxK1E5SU9mK0xFZi9YcnJwClcyNVhGWjh3YThY
+L0NqRlNEMktaU3pOZGs4TGlLM3FFeHFnK2lmSlhUaTMzcTVOWXFhMUsrQTMwazlGSzBXNkJ2VjZN
+QnZ2WTQvSWcKZjdQbTQ1SVlZeXFJOERFZGVJb0dYcG1WUlVvRllmSlpVd0Q2cHFXaENGTUthNUdB
+aU1NTUJXNjdCZlB6WlNzaEc1RlBvQlRGeGxaTApCZktESFBlM2p3WklnbUtBSVN1eFp1aW1TTjQ1
+eHBuZ2JISWc1RHRma1M0TUROWEpmMW9nTUNpSDZ5SWxTcUdKS3d5bWV1dmxvZEp3CkNKOE16Um9h
+YW5SOEtpd09xd2ZoelVaVml6SmZ3UGlRQ0NaSVh0UXBHYkJBWTZDNkpLU3lpYU1ZK1dXRGlRdXNG
+bUoyamlldHJ5a0wKMFl5Z2wrSGhuRXFQaVRIeGMyUjVVY0NsVkZZdzRkd0tqdC9FUm9YbHc0enNC
+MHQwZVF6eTJPanJMaXNVcVV2T2RCRXVPV2RJRjkxRgpoeUc0UWpMcGZtdG9id3NHUVdrUElDbUsx
+cXNxUjZxVFlYZVpPT2xTazRETGorSFZ5M0c4aEFZNlg1cWZuOGk5S3VVSzJYcUdjbmNtCkFZYVRG
+NGtvVFZ3bGhzTnRVWU9qWE1MQlFUTkx5WlJsU3NJeGxJbEhjWEZTVStHUnUzdVd2OUNBYW1GZXhp
+bEwzL0w4aVNLVUk2eGQKUkJJMm5waUdJUExmU28vZDJnY2JsTGtSNGVHeElIWUliZXNRQVFEVVFs
+cWJQa0ZWdkZtOFZPb0ZGQ3VTa0k1SEV1c2pIUkJKNXBwRwpGUkxMVlF4N2pOTWUxRERqUE5VU1JB
+NmhKZHdLdUJpZUMyUWh5aGdNOWtJa05GSzJSWXNwSXIwVXhhYXBFWUlHVUgzUlpNWVJVRXZBCkZR
+RUR2QVBxNXBjeEdKU3M2RDJvQTd5RG1nNW13QXlaUVR5R0pyVFJKSXdyUUYwcmFrZ29DM1JXQkly
+dHZrdnM3RFVtVjZEREpYb3UKTVNKb2d3My9ZYUhzVmFsU0tKam9KeWZTdDRGejlneU9ZRmlDd2NE
+UWlsM2pDWU5SYWpDOXpGaENGL3VTbEJkYWZQWGlaRk41TXZRagp3QmU4VVo1SFBteFZMTkZ2dVFq
+c1J6UkJTT2s0bzVuZlVNVEpJOUlNVUpTb2QwajlST0hCVUpTRVA2eWFGQ0t2SCtQMjBIQXFHazZa
+Ck1rSnFSMEY4QmJkZEdqdzVmSFU0OEJ5MUNPa093N1VjdmxjRGtFc0FYdEhRcWtJaXBJUmNRQTlp
+RU9qeEZZaUlyeksvck9DNGVWSFgKMWtFeVhqSkZCQkd5MkM1RElpaEhva1JRamNDL2VoaGVJdEFV
+TkJkUVZjbmJzZzVBT2dFeUhnQkhNRHVXQ2dNQkljRnZEQTlBNktVSQpxeXl1aWprb3hJQ3ZtRGd3
+eXJHR0dITmxRUmVsZ2NZQ0hJSEVudUtUbmJVWjRpSk5qUVFjUEt6WXIwQkpBNnNEdlpOUVhBcnJR
+d0dTCnBZTUxRTUVNeTcyeW9ZM05rTzlxVmk4b0tCTTN4dVpUMkYwQnVnUUdLQ1NlSmFoVW5FVnRa
+RkJTUXNNQWdqYVpNTEVJc0FaSWhRNEQKbjhxamlsUFMzeE9oamlyN3I2K0FWb3FTSWlKVkhIckNv
+eEZ3aWdjVStvWVREQU1vQ0dPYktFRWh0Rm1NeDBDWVhJNWRLRVRNa2JyNApndVFaSlRZTEdSc05J
+cFBnWGNrVTRVSkJaeW9CQUE9PQo=
+--047d7b15a9d582bc1904b9cf7e2c--
 
