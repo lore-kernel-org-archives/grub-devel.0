@@ -1,67 +1,60 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1S1hwh-0000d5-Hd
-	for mharc-grub-devel@gnu.org; Sun, 26 Feb 2012 12:31:39 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:45104)
+	id 1S1i9C-000292-18
+	for mharc-grub-devel@gnu.org; Sun, 26 Feb 2012 12:44:34 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:42987)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <towheedm@yahoo.com>) id 1S1hwc-0000Wf-Hi
-	for grub-devel@gnu.org; Sun, 26 Feb 2012 12:31:35 -0500
+	(envelope-from <phcoder@gmail.com>) id 1S1i98-000276-W5
+	for grub-devel@gnu.org; Sun, 26 Feb 2012 12:44:32 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <towheedm@yahoo.com>) id 1S1hwb-0003IS-8a
-	for grub-devel@gnu.org; Sun, 26 Feb 2012 12:31:34 -0500
-Received: from nm24-vm0.bullet.mail.sp2.yahoo.com ([98.139.91.226]:47752)
-	by eggs.gnu.org with smtp (Exim 4.71)
-	(envelope-from <towheedm@yahoo.com>) id 1S1hwa-0003IN-Ug
-	for grub-devel@gnu.org; Sun, 26 Feb 2012 12:31:33 -0500
-Received: from [98.139.91.65] by nm24.bullet.mail.sp2.yahoo.com with NNFMP;
-	26 Feb 2012 17:31:31 -0000
-Received: from [98.139.91.39] by tm5.bullet.mail.sp2.yahoo.com with NNFMP;
-	26 Feb 2012 17:31:31 -0000
-Received: from [127.0.0.1] by omp1039.mail.sp2.yahoo.com with NNFMP;
-	26 Feb 2012 17:31:31 -0000
-X-Yahoo-Newman-Property: ymail-3
-X-Yahoo-Newman-Id: 926506.63918.bm@omp1039.mail.sp2.yahoo.com
-Received: (qmail 23511 invoked by uid 60001); 26 Feb 2012 17:31:31 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s1024;
-	t=1330277491; bh=oikmGcKPRdbHEMu2ewNLnZbCyXerO8aAooWdHF3ny8Q=;
-	h=X-YMail-OSG:Received:X-Mailer:References:Message-ID:Date:From:Reply-To:Subject:To:In-Reply-To:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	b=19P5kuk/VWXaByVRZRChk1E+9a8BAfrjpx1YO1nEoURz8j4ApzG+6skuqSvmqYui8RzFXjZiKhLKYeYslehXos8CzJ7ApIiq/tyHbr3Ke+0+/LO8d6aZrXiucSQ3CgooFoyrfUTLO+k1NvH6RDbr4If6JWFLjKUFma0Kk8ySzWg=
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.com;
-	h=X-YMail-OSG:Received:X-Mailer:References:Message-ID:Date:From:Reply-To:Subject:To:In-Reply-To:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	b=ITsW6EobrOHS6lSuhGUoml2Rh1nZ1iNpiki75PjsJ6ceFc6fAr3VVJ4cMh8sQshxRiWFcLfweXvmEFc1Dc80v3r3gp6G912KFtZnuBnkhus+rgCVUv7MZYe3zTWwNULDzZO1IlrNToNLjWYDv2m+fUef9WNS0fYfb4LPkl+8oSY=;
-X-YMail-OSG: rZouLzoVM1ky7UhJaYBw3Xc2bBC7E.n68sY_0PXH1HBwtLF
-	ujrUKa1P1Yp7IzPeoG_k.k1sySM0fY8.pRxJDAPJUg3n3xHZrCPw3OfsNbnC
-	eEi5Msw2jeduTNEDgoRn8cIPODlxQkCspVJoiimyaXZ_duvzMI76_6H.GJs9
-	oClshm4sD3HGFq7fVWDv4By7qIvL8p_IqflLunQTvOHqlHZjAWA9LKOkzddA
-	pXwo0MVWHHawyigj3rBXiMR1kyqn.dXjpZYf7PPtIgb6BZOJxiwZRuMxwdHo
-	uxKLDE39RL2O8uCsmYuQ0nPXPtxqOzlfrYkNT6nYjaQBJsxXWp5VhF2V460d
-	dHdsudoM71iDYMGBahyy7ws.KHjrTK4KXeTPq.wUae8XsBa6P3EcZeg3HkiU
-	MBXkD5ituLO3HN5Nr7PcDva2voLiV3RUIDjF6SyDJkF51MOU3xoh7g0oekWP ofodR
-Received: from [190.213.201.176] by web113517.mail.gq1.yahoo.com via HTTP;
-	Sun, 26 Feb 2012 09:31:31 PST
-X-Mailer: YahooMailWebService/0.8.116.338427
-References: <1329961829.75149.YahooMailNeo@web113502.mail.gq1.yahoo.com>
-	<4F45CD9F.7020408@gmail.com>
-	<1330046651.95459.YahooMailNeo@web113503.mail.gq1.yahoo.com>
-	<4F473FE2.7050301@gmail.com>
-	<1330123849.11966.YahooMailNeo@web113501.mail.gq1.yahoo.com>
-	<4F48174D.90800@gmail.com>
-	<1330222728.2745.YahooMailNeo@web113509.mail.gq1.yahoo.com>
-	<4F49FAF2.3030303@gmail.com>
-	<1330273259.58740.YahooMailNeo@web113512.mail.gq1.yahoo.com>
-	<4F4A6596.9040600@gmail.com>
-Message-ID: <1330277491.22711.YahooMailNeo@web113517.mail.gq1.yahoo.com>
-Date: Sun, 26 Feb 2012 09:31:31 -0800 (PST)
-From: Towheed Mohammed <towheedm@yahoo.com>
-Subject: Re: The submenu command shows a text-based menu when using a GFX
-	theme.
-To: The development of GNU GRUB <grub-devel@gnu.org>
-In-Reply-To: <4F4A6596.9040600@gmail.com>
+	(envelope-from <phcoder@gmail.com>) id 1S1i97-0004ye-EN
+	for grub-devel@gnu.org; Sun, 26 Feb 2012 12:44:30 -0500
+Received: from mail-ee0-f41.google.com ([74.125.83.41]:43249)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <phcoder@gmail.com>) id 1S1i97-0004ya-70
+	for grub-devel@gnu.org; Sun, 26 Feb 2012 12:44:29 -0500
+Received: by eeke53 with SMTP id e53so1338548eek.0
+	for <grub-devel@gnu.org>; Sun, 26 Feb 2012 09:44:28 -0800 (PST)
+Received-SPF: pass (google.com: domain of phcoder@gmail.com designates
+	10.14.193.134 as permitted sender) client-ip=10.14.193.134; 
+Authentication-Results: mr.google.com;
+	spf=pass (google.com: domain of phcoder@gmail.com
+	designates 10.14.193.134 as permitted sender)
+	smtp.mail=phcoder@gmail.com;
+	dkim=pass header.i=phcoder@gmail.com
+Received: from mr.google.com ([10.14.193.134])
+	by 10.14.193.134 with SMTP id k6mr6110318een.114.1330278268007
+	(num_hops = 1); Sun, 26 Feb 2012 09:44:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	bh=LAMb48czRa2XZ4163DsloeZCjecn5g7Q1EyCvpPevdQ=;
+	b=k7v6WBNZKn71IjWLahVKdtW0tOa8BjU9khTmA1FpsJCEIPVlPa7QHXfPd64sYX3jsg
+	n31hWPcY1gL8vaLmlPaMJXfZtRSDsfHvyYkL7lIv226AZQmLEDyTJK6LYoeHfvMoxmKZ
+	aW8yc3HDYcC2PHaGSg6DsaqObdaqvrUExUgQk=
+Received: by 10.14.193.134 with SMTP id k6mr4611927een.114.1330278267909;
+	Sun, 26 Feb 2012 09:44:27 -0800 (PST)
+Received: from debian.x201.phnet (51-234.197-178.cust.bluewin.ch.
+	[178.197.234.51])
+	by mx.google.com with ESMTPS id s48sm47652002eem.0.2012.02.26.09.44.25
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Sun, 26 Feb 2012 09:44:26 -0800 (PST)
+Message-ID: <4F4A6F77.7010002@gmail.com>
+Date: Sun, 26 Feb 2012 18:44:23 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:8.0) Gecko/20120216 Icedove/8.0
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: Fix for pkgdatadir grub-mkconfig_lib in all util scripts and
+	grub.d	scripts
+References: <CAMPnHXxYkjvTmRnuT7AdzCOT-Urh5jEfz98F92OE_BnK05pAyA@mail.gmail.com>
+	<4F42DDF4.5080204@gmail.com>
+In-Reply-To: <4F42DDF4.5080204@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 98.139.91.226
+X-Received-From: 74.125.83.41
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -74,31 +67,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 26 Feb 2012 17:31:35 -0000
+X-List-Received-Date: Sun, 26 Feb 2012 17:44:32 -0000
 
-Makes much sense, thanks for the clarification.=0A=0ATowheed Mohammed=0A=0A=
-=0A=0A----- Original Message -----=0AFrom: Vladimir '=CF=86-coder/phcoder' =
-Serbinenko <phcoder@gmail.com>=0ATo: The development of GNU GRUB <grub-deve=
-l@gnu.org>=0ACc: =0ASent: Sunday, February 26, 2012 1:02 PM=0ASubject: Re: =
-The submenu command shows a text-based menu when using a GFX theme.=0A=0AOn=
- 26.02.2012 17:20, Towheed Mohammed wrote:=0A> I have tested this on separa=
-te distros, including but not limited to: ArchLinux, Debian (and Debian-bas=
-ed distros), Slackware, Fedora, VectorLinux and openSUSE (some others I can=
-'t recall ATM), all with and without separate /boot partitions and all with=
- GRUB 1.99 installed..=C2=A0 Actually, my demo theme is located in /usr/sha=
-re/grub and not in /boot/grub.=C2=A0 As it is, the fully qualified filename=
- works as intended.=C2=A0 Placing the themes in /usr/share/grub removes the=
- incompatibility of having a separate /boot partition and also removes any =
-incompatibility from=C2=A0 some distro that use /boot/grub2 instead of /boo=
-t/grub.=0AThen think about a separate /usr. theme files are static and have=
- no way of knowing about adjusted for some reason directories.=0AMoreover /=
- and /usr may be unavailable to GRUB, e.g. it may be on NFS or encrypted. W=
-e can assume only that the $prefix with subdirectories and files needed to =
-boot OS (in case of GNU/Linux it's Linux and initrd in /boot, other OS may =
-have files outside /boot which may assume readable e.g. /mach_kernel for xn=
-u).=0AThat's the reason I've adjusted grub-install to copy theme and fonts =
-to $prefix/themes resp $prefix/fonts.=0A=0A-- Regards=0AVladimir '=CF=86-co=
-der/phcoder' Serbinenko=0A=0A=0A___________________________________________=
-____=0AGrub-devel mailing list=0AGrub-devel@gnu.org=0Ahttps://lists.gnu.org=
-/mailman/listinfo/grub-devel=0A
+On 21.02.2012 00:57, Grégoire Sutre wrote:
+> On 02/20/2012 06:47 PM, Keshav P R wrote:
+>> Hi,
+>>      Attached patch fixes runtime error due to sed transform used in 
+>> pkgdatadir
+>
+> Maybe we should apply the sed transform to grub-mkconfig_lib's
+> installation directory, i.e., install grub-mkconfig_lib alongside
+> unicode.pf2 and friends?
+>
+It seems that the guys on autoconf ML use another convention for 
+pkgdatadir/pkglibdir. So I made GRUB to behave more like what autoconf 
+guys told me. I didn't use any of supplied patches since sed is faster 
+than checking a patch by hand.
+> Grégoire
+>
+>> # /_grub_/grub_uefi_x86_64/bin/grub_uefi_x86_64-mkstandalone -h
+>> /_grub_/grub_uefi_x86_64/bin/grub_uefi_x86_64-mkstandalone: line 46:
+>> /_grub_/grub_uefi_x86_64/share/grub_uefi_x86_64/grub-mkconfig_lib: No
+>> such file or directory
+>>
+>> File is at /_grub_/grub_uefi_x86_64/share/grub/grub-mkconfig_lib (in 
+>> my case).
+>>
+>> Please apply this. Thanks in advance.
+>>
+>> Regards.
+>>
+>> Keshav
+>>
+>>
+>>
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+
+
+-- 
+Regards
+Vladimir 'φ-coder/phcoder' Serbinenko
+
 
