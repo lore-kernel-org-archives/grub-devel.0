@@ -1,56 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1S1Tto-00028K-28
-	for mharc-grub-devel@gnu.org; Sat, 25 Feb 2012 21:31:44 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:41818)
+	id 1S1aOH-0007HA-Gz
+	for mharc-grub-devel@gnu.org; Sun, 26 Feb 2012 04:27:37 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:55919)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <towheedm@yahoo.com>) id 1S1Ttd-00026S-LS
-	for grub-devel@gnu.org; Sat, 25 Feb 2012 21:31:41 -0500
+	(envelope-from <phcoder@gmail.com>) id 1S1aO8-0007F0-EY
+	for grub-devel@gnu.org; Sun, 26 Feb 2012 04:27:35 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <towheedm@yahoo.com>) id 1S1TtR-0003px-PK
-	for grub-devel@gnu.org; Sat, 25 Feb 2012 21:31:33 -0500
-Received: from nm18-vm0.bullet.mail.sp2.yahoo.com ([98.139.91.214]:46652)
-	by eggs.gnu.org with smtp (Exim 4.71)
-	(envelope-from <towheedm@yahoo.com>) id 1S1TtR-0003pj-Fx
-	for grub-devel@gnu.org; Sat, 25 Feb 2012 21:31:21 -0500
-Received: from [98.139.91.65] by nm18.bullet.mail.sp2.yahoo.com with NNFMP;
-	26 Feb 2012 02:31:20 -0000
-Received: from [98.139.91.37] by tm5.bullet.mail.sp2.yahoo.com with NNFMP;
-	26 Feb 2012 02:31:20 -0000
-Received: from [127.0.0.1] by omp1037.mail.sp2.yahoo.com with NNFMP;
-	26 Feb 2012 02:31:20 -0000
-X-Yahoo-Newman-Property: ymail-3
-X-Yahoo-Newman-Id: 132282.41675.bm@omp1037.mail.sp2.yahoo.com
-Received: (qmail 55227 invoked by uid 60001); 26 Feb 2012 02:31:19 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s1024;
-	t=1330223479; bh=zYnPCivINEC7pKPc3Gr0vPYv55ZWCEpeGk74tDY/KxM=;
-	h=X-YMail-OSG:Received:X-Mailer:Message-ID:Date:From:Reply-To:Subject:To:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	b=HiIwdJ857CcSWjQQotg3C1LplOX8Vx1/XMJbdJkuzi3HNtsq7bher8DDtGXZCnplEvtMl6CEBKSgTQZZbQJ+4jkJPZTmT3X9s4/WDX3JW7txt3ZeRlB7UUieghohPMxJO//yn1l2CksuldCbQjz3V5mGjR34oNLJV5RV/qJL5Qs=
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.com;
-	h=X-YMail-OSG:Received:X-Mailer:Message-ID:Date:From:Reply-To:Subject:To:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	b=osdDLWPspl76WNc6tnsVUPdinHSx4+6na3BdSYAvYMSFyZq2S/8Kg+MrwQ5pGK9UeWPRW8j1lHAnr6hxGRpcmnKl2ThpK4vW9+SVSwA/ZT7Sb/h0ObkQPZlXSLJ1Tv1LxC4H/TQhFLeOkgLkjVO9qRl0Ie4gVAAvOlWqdlSxkOI=;
-X-YMail-OSG: PXpP1g0VM1mgHUp_j4SPs3fVgzpEaHYH60kliJ9Zd1X5MJL
-	Fe17FHc0xH7BtfVDwuNDU65lbw16HIODCTSw_XQNPZTEYP2dzDjfMcRxHKEq
-	tPSy3D5VQx_YFuHQggWp.7r8UxuQkv5cwioogDbxurpL2EB2jQMzi.YhPW8Y
-	Fwv4Y05lHrEGp6qHogx.9oPB0cGyr3pPQzbbd8A7vC9oBlgL_snPoY1ek6mM
-	cmuA7u1r6c.c_zfczS4K94JLy1lnnh_5lm.YS6jrT1L6yWozbV1C9xZtcW_n
-	ZM9.eqErK5DbfGITNa2MGLmyZQrXn4AXrvUqC5FBB9SaVOhsXy8Jol0F2Wr0
-	.OOlEJl.aCltXL1mL0NzDKvnixUfzwVrPkhmZ3AqRCKaqZkh.qxofBSbw2DQ
-	XblRLgKc5Ro.mBI6vhXW4so0rzfPqoZxrDpM6flxY.xyzIocVIH5Zai00BO0 OcZgF
-Received: from [190.213.201.176] by web113517.mail.gq1.yahoo.com via HTTP;
-	Sat, 25 Feb 2012 18:31:19 PST
-X-Mailer: YahooMailWebService/0.8.116.338427
-Message-ID: <1330223479.53564.YahooMailNeo@web113517.mail.gq1.yahoo.com>
-Date: Sat, 25 Feb 2012 18:31:19 -0800 (PST)
-From: Towheed Mohammed <towheedm@yahoo.com>
-Subject: GFXMENU: Allow for the use of a background image in the terminal
-	window
-To: "grub-devel@gnu.org" <grub-devel@gnu.org>
+	(envelope-from <phcoder@gmail.com>) id 1S1aNz-0000QO-77
+	for grub-devel@gnu.org; Sun, 26 Feb 2012 04:27:28 -0500
+Received: from mail-ee0-f41.google.com ([74.125.83.41]:53723)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <phcoder@gmail.com>) id 1S1aNz-0000Q3-0f
+	for grub-devel@gnu.org; Sun, 26 Feb 2012 04:27:19 -0500
+Received: by eeke53 with SMTP id e53so1219847eek.0
+	for <grub-devel@gnu.org>; Sun, 26 Feb 2012 01:27:18 -0800 (PST)
+Received-SPF: pass (google.com: domain of phcoder@gmail.com designates
+	10.213.10.82 as permitted sender) client-ip=10.213.10.82; 
+Authentication-Results: mr.google.com;
+	spf=pass (google.com: domain of phcoder@gmail.com
+	designates 10.213.10.82 as permitted sender)
+	smtp.mail=phcoder@gmail.com;
+	dkim=pass header.i=phcoder@gmail.com
+Received: from mr.google.com ([10.213.10.82])
+	by 10.213.10.82 with SMTP id o18mr2701685ebo.142.1330248438032
+	(num_hops = 1); Sun, 26 Feb 2012 01:27:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	bh=6Oii9XaHD9FzfZbOwoc9uYtKAik724TX1Yy0QZjtTEo=;
+	b=eb+GHSruLDQtsEyCtwV45/Y+tWVPUhYVh8ljrMF7PUoc9XVuEZN2vV4gzvURA7VVoO
+	2+0E2jzIE7Mf4RWl51o14KVuuBbJpFmuzvvWx8uqIk8E4/4eQzQyg9O14E98z7EmImrp
+	0NbiJgoXHvDvmM5t/RiOBiEBZcNBqW10sRpu4=
+Received: by 10.213.10.82 with SMTP id o18mr2048669ebo.142.1330248437934;
+	Sun, 26 Feb 2012 01:27:17 -0800 (PST)
+Received: from debian.x201.phnet (51-234.197-178.cust.bluewin.ch.
+	[178.197.234.51])
+	by mx.google.com with ESMTPS id u9sm42624741eem.11.2012.02.26.01.27.15
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Sun, 26 Feb 2012 01:27:16 -0800 (PST)
+Message-ID: <4F49FAF2.3030303@gmail.com>
+Date: Sun, 26 Feb 2012 10:27:14 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:8.0) Gecko/20120216 Icedove/8.0
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Transfer-Encoding: quoted-printable
+To: grub-devel@gnu.org
+Subject: Re: The submenu command shows a text-based menu when using a GFX
+	theme.
+References: <1329961829.75149.YahooMailNeo@web113502.mail.gq1.yahoo.com>
+	<4F45CD9F.7020408@gmail.com>
+	<1330046651.95459.YahooMailNeo@web113503.mail.gq1.yahoo.com>
+	<4F473FE2.7050301@gmail.com>
+	<1330123849.11966.YahooMailNeo@web113501.mail.gq1.yahoo.com>
+	<4F48174D.90800@gmail.com>
+	<1330222728.2745.YahooMailNeo@web113509.mail.gq1.yahoo.com>
+In-Reply-To: <1330222728.2745.YahooMailNeo@web113509.mail.gq1.yahoo.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 98.139.91.214
+X-Received-From: 74.125.83.41
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,15 +72,18 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 26 Feb 2012 02:31:41 -0000
+X-List-Received-Date: Sun, 26 Feb 2012 09:27:35 -0000
 
-Because GRUB_THEME takes precedence over GRUB_BACKGROUND, the terminal-wind=
-ow never shows a background image.=A0 Could we allow for the use of a backg=
-round image in the terminal-window?=A0 This will certainly make a theme mor=
-e complete.=0A=0AI can think of two ways to do this:=0A1.=A0 Remove the pre=
-cedence of GRUB_THEME over GRUB_BACKGROUND in 00_header and patch the code =
-to scale the image properly to flt within the center slice of the terminal =
-window.=0A2.=A0 Allow the center slice to be used as a background image.=A0=
- Presently, the image for the center slice is replaced by a black backgroun=
-d.=0A=0AThank you.=0ATowheed Mohammed=0A
+On 26.02.2012 03:18, Towheed Mohammed wrote:
+> Also consider this.  As in the case of the image component, it's file property allows for a fully qualified filename:
+> + image {
+>    file = "/usr/share/grub/themes/demo/images/gnu.jpg"
+This possibility is kept for backward compatibility but shouldn't be 
+used in new themes and is unreliable. Consider e.g. a case of separate 
+/boot. Perhaps we should remove this possibility altogether.
+
+-- 
+Regards
+Vladimir 'φ-coder/phcoder' Serbinenko
+
 
