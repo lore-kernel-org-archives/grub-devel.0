@@ -1,43 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1S32DJ-0000hA-LQ
-	for mharc-grub-devel@gnu.org; Thu, 01 Mar 2012 04:22:17 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:32771)
+	id 1S32DL-0000lW-UA
+	for mharc-grub-devel@gnu.org; Thu, 01 Mar 2012 04:22:19 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:38970)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <chriscooper@coopertronix.com>) id 1S30aq-0002uN-4V
-	for grub-devel@gnu.org; Thu, 01 Mar 2012 02:38:33 -0500
+	(envelope-from <jianfengtu@gmail.com>) id 1S31mM-0003X8-Qo
+	for grub-devel@gnu.org; Thu, 01 Mar 2012 03:54:32 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <chriscooper@coopertronix.com>) id 1S30al-00063M-3n
-	for grub-devel@gnu.org; Thu, 01 Mar 2012 02:38:27 -0500
-Received: from rotherham.webhosting.uk.com ([109.75.168.37]:26437)
+	(envelope-from <jianfengtu@gmail.com>) id 1S31mL-0002ej-8K
+	for grub-devel@gnu.org; Thu, 01 Mar 2012 03:54:26 -0500
+Received: from mail-pz0-f51.google.com ([209.85.210.51]:52229)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <chriscooper@coopertronix.com>) id 1S30ak-00062F-U0
-	for grub-devel@gnu.org; Thu, 01 Mar 2012 02:38:23 -0500
-Received: from cpc3-shep11-2-0-cust978.8-3.cable.virginmedia.com
-	([86.26.215.211]:44694 helo=f1r31c3r.f1r3b0x.f1r3w0rk)
-	by rotherham.webhosting.uk.com with esmtpsa (TLSv1:AES128-SHA:128)
-	(Exim 4.69) (envelope-from <chriscooper@coopertronix.com>)
-	id 1S30aZ-0003GQ-Gs
-	for grub-devel@gnu.org; Thu, 01 Mar 2012 07:38:11 +0000
-Date: Thu, 1 Mar 2012 07:37:38 +0000
-From: Chris C <chriscooper@coopertronix.com>
+	(envelope-from <jianfengtu@gmail.com>) id 1S31mK-0002e2-Vv
+	for grub-devel@gnu.org; Thu, 01 Mar 2012 03:54:25 -0500
+Received: by dady9 with SMTP id y9so534605dad.38
+	for <grub-devel@gnu.org>; Thu, 01 Mar 2012 00:54:22 -0800 (PST)
+Received-SPF: pass (google.com: domain of jianfengtu@gmail.com designates
+	10.68.201.101 as permitted sender) client-ip=10.68.201.101; 
+Authentication-Results: mr.google.com;
+	spf=pass (google.com: domain of jianfengtu@gmail.com
+	designates 10.68.201.101 as permitted sender)
+	smtp.mail=jianfengtu@gmail.com;
+	dkim=pass header.i=jianfengtu@gmail.com
+Received: from mr.google.com ([10.68.201.101])
+	by 10.68.201.101 with SMTP id jz5mr17137539pbc.152.1330592062087
+	(num_hops = 1); Thu, 01 Mar 2012 00:54:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=subject:from:to:content-type:date:message-id:mime-version:x-mailer
+	:content-transfer-encoding;
+	bh=AhqivXWiRAHRlb52cV6JhOEWWdpdo1Jt2wAiqZ6cVMc=;
+	b=hMZJlFvdiAV4tp1lXKCW/s9ky8WO6OxiVTQYM5PYgP99g9YHABujQnFHSSi0S2FjTn
+	ZkmnIKE/PYGdEbXso++pimTbE+RJp2/MqSzVeFGEA6QxWeyh0rwmI8UfH7bVYRIne+2k
+	LNnVqUZAdWMA9qtX0X6IxCfHWtu+hS9OC1nnk=
+Received: by 10.68.201.101 with SMTP id jz5mr14198453pbc.152.1330592062062;
+	Thu, 01 Mar 2012 00:54:22 -0800 (PST)
+Received: from [10.150.30.62] ([202.111.52.116])
+	by mx.google.com with ESMTPS id f3sm1532721pbr.61.2012.03.01.00.54.18
+	(version=SSLv3 cipher=OTHER); Thu, 01 Mar 2012 00:54:19 -0800 (PST)
+Subject: a subscribe request for grub2
+From: "Tu.Jianfeng" <jianfengtu@gmail.com>
 To: grub-devel@gnu.org
-Subject: hello
-Message-ID: <20120301073738.1261aa19@f1r31c3r.f1r3b0x.f1r3w0rk>
-Organization: CooperTronix
-X-Mailer: Claws Mail 3.7.10 (GTK+ 2.24.8; i686-pc-linux-gnu)
+Content-Type: text/plain
+Date: Mon, 27 Feb 2012 16:29:14 +0800
+Message-ID: <1330331354.15548.0.camel@tubuntu-mobile>
 Mime-Version: 1.0
-Content-Type: multipart/signed; micalg=PGP-SHA1;
-	boundary="Sig_/=zKYQ9n5Q_bbBz0N=faPwoj";
-	protocol="application/pgp-signature"
-X-AntiAbuse: This header was added to track abuse,
-	please include it with any abuse report
-X-AntiAbuse: Primary Hostname - rotherham.webhosting.uk.com
-X-AntiAbuse: Original Domain - gnu.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - coopertronix.com
-X-detected-operating-system: by eggs.gnu.org: Linux 2.6? (barebone, rare!)
-X-Received-From: 109.75.168.37
-X-Mailman-Approved-At: Thu, 01 Mar 2012 04:22:16 -0500
+X-Mailer: Evolution 3.2.2- 
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 209.85.210.51
+X-Mailman-Approved-At: Thu, 01 Mar 2012 04:22:18 -0500
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -50,56 +61,10 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 01 Mar 2012 07:38:34 -0000
+X-List-Received-Date: Thu, 01 Mar 2012 08:54:33 -0000
 
---Sig_/=zKYQ9n5Q_bbBz0N=faPwoj
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: quoted-printable
+Please tell me how to take part in development of grub2.
 
-Hi=20
+Thanks!
 
-I am sending a mail to access to the list.
-
-I cant make head of tails to the new V2.0 beta0 code. Its very broken,
-compiles and runs well. Cant see why it mkconfig makes a grub.cfg.new
-and no grub.cfg=20
-
-Want to get involved in the code and thought rather than we going
-through file after file i would read up more on how you organise it
-before all that.
-
-Thanks
-
---=20
-Kind Regards
-
-C Cooper
-IT & Electronics Specialist
-...
-Email-1: chriscooper@coopertronix.com
-Email-2: f1r31c3r@gmail.com
-...
-Landline Head office: +44 (0) 1509 551995
-UK England Mobile: +44 (0) 7528 846694
-BlackBerry Mobile: +44 (0) 7963873901
-BlackBerry PIN:27DABF15
-International Mobile: +44 (0) 7582929492
-...
-Web: http://www.coopertronix.com
-...
-CooperTronix is a VAT registered business
-
---Sig_/=zKYQ9n5Q_bbBz0N=faPwoj
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Disposition: attachment; filename=signature.asc
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2.0.17 (GNU/Linux)
-
-iEYEARECAAYFAk9PJ00ACgkQzHYhDrfZe9gaFACfZcQ1dX30YrDpPEn6jVieXEIP
-pC4AoMV39wr6WIDxGANQtcHEEU5OYTYS
-=1JHa
------END PGP SIGNATURE-----
-
---Sig_/=zKYQ9n5Q_bbBz0N=faPwoj--
 
