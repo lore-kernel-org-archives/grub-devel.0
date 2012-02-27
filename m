@@ -1,39 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1S1rGk-00019G-JV
-	for mharc-grub-devel@gnu.org; Sun, 26 Feb 2012 22:28:58 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:38583)
+	id 1S1uXc-0001a7-MU
+	for mharc-grub-devel@gnu.org; Mon, 27 Feb 2012 01:58:36 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:33275)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkg@fifthhorseman.net>) id 1S1rGh-00018K-RR
-	for grub-devel@gnu.org; Sun, 26 Feb 2012 22:28:56 -0500
+	(envelope-from <rlaager@wiktel.com>) id 1S1uXb-0001a1-2I
+	for grub-devel@gnu.org; Mon, 27 Feb 2012 01:58:35 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkg@fifthhorseman.net>) id 1S1rGg-0000tB-LP
-	for grub-devel@gnu.org; Sun, 26 Feb 2012 22:28:55 -0500
-Received: from che.mayfirst.org ([209.234.253.108]:38178)
+	(envelope-from <rlaager@wiktel.com>) id 1S1uXa-0003yJ-0y
+	for grub-devel@gnu.org; Mon, 27 Feb 2012 01:58:34 -0500
+Received: from spam1.wiktel.com ([69.89.207.151]:54527)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkg@fifthhorseman.net>) id 1S1rGg-0000q1-Gg
-	for grub-devel@gnu.org; Sun, 26 Feb 2012 22:28:54 -0500
-Received: from pip.fifthhorseman.net (lair.fifthhorseman.net [108.58.6.98])
-	by che.mayfirst.org (Postfix) with ESMTPSA id 4C16AF970;
-	Sun, 26 Feb 2012 22:28:50 -0500 (EST)
-Received: by pip.fifthhorseman.net (Postfix, from userid 1000)
-	id E9A501569E; Sun, 26 Feb 2012 22:29:23 -0500 (EST)
-From: Daniel Kahn Gillmor <dkg@fifthhorseman.net>
-To: Vladimir =?utf-8?Q?'=CF=86-coder=2Fphcoder'?= Serbinenko
-	<phcoder@gmail.com>, grub-devel@gnu.org
-Subject: Re: grub RAID heuristics (how can we avoid "superfluous RAID member
-	(2 found)")
-In-Reply-To: <87ipiuwpmb.fsf@pip.fifthhorseman.net>
-References: <4F29DEF7.80009@fifthhorseman.net> <4F45D1FB.2070205@gmail.com>
-	<87ipiuwpmb.fsf@pip.fifthhorseman.net>
-User-Agent: Notmuch/0.11.1 (http://notmuchmail.org) Emacs/23.3.1
-	(i486-pc-linux-gnu)
-Date: Sun, 26 Feb 2012 22:29:12 -0500
-Message-ID: <87ipitc5tj.fsf@pip.fifthhorseman.net>
-MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="=-=-=";
-	micalg=pgp-sha512; protocol="application/pgp-signature"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 1)
-X-Received-From: 209.234.253.108
+	(envelope-from <rlaager@wiktel.com>) id 1S1uXZ-0003y9-R9
+	for grub-devel@gnu.org; Mon, 27 Feb 2012 01:58:33 -0500
+Received: from [172.16.7.82] ([66.135.231.130]) (authenticated bits=0)
+	by spam1.wiktel.com (8.13.5.20060308/8.13.5/Debian-3ubuntu1.1) with
+	ESMTP id q1R6wSeZ026941; Mon, 27 Feb 2012 00:58:28 -0600
+Subject: Re: Freeze on 27 February
+From: Richard Laager <rlaager@wiktel.com>
+To: Vladimir =?UTF-8?Q?=27=CF=86-coder/phcoder=27?= Serbinenko
+	<phcoder@gmail.com>
+In-Reply-To: <4F45DDF0.2090908@gmail.com>
+References: <4F43C25C.2040106@gmail.com>
+	<1329888906.16648.134.camel@watermelon.coderich.net>
+	<4F45DDF0.2090908@gmail.com>
+Content-Type: multipart/signed; micalg="pgp-sha1";
+	protocol="application/pgp-signature";
+	boundary="=-ApOdc1T4HKiLvFKSyNRn"
+Date: Mon, 27 Feb 2012 00:58:27 -0600
+Message-ID: <1330325907.2901.28.camel@watermelon.coderich.net>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.32.2 
+X-bounce-key: wiktel.com-1; rlaager@wiktel.com; 1330325909;
+	mbRb0WqhN0jWdlhJBp0JBlzMlmA; 
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 69.89.207.151
+Cc: The development of GRUB 2 <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -46,101 +48,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 27 Feb 2012 03:28:56 -0000
+X-List-Received-Date: Mon, 27 Feb 2012 06:58:36 -0000
 
---=-=-=
-Content-Type: text/plain; charset=utf-8
+
+--=-ApOdc1T4HKiLvFKSyNRn
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Sat, 25 Feb 2012 16:49:00 -0500, Daniel Kahn Gillmor <dkg@fifthhorseman.=
-net> wrote:
-> On Thu, 23 Feb 2012 06:43:23 +0100, Vladimir '=CF=86-coder/phcoder' Serbi=
-nenko <phcoder@gmail.com> wrote:
-> > [dkg wrote:]
-> > > Select the smallest known block device that can completely enclose the
-> > > RAID member.  The larger block device(s) should not be considered to =
-be
-> > > exporting that RAID.
+On Thu, 2012-02-23 at 07:34 +0100, Vladimir '=CF=86-coder/phcoder' Serbinen=
+ko
+wrote:
+> > zfs-poolname-spaces.patch
+> ...
+> > @@ -420,6 +419,9 @@
+> >         if (sscanf (sep, "%s %s", entry.fstype, entry.device) !=3D 2)
+> >   	continue;
+> >
+> > +      unescape (entry.fstype);
+> > +      unescape (entry.device);
+> > +
+> You need to increase the size of storage for these fields.
 
-I just built the latest (r4008) bzr head, which i believe includes the
-proposed changes, and installed it on a machine with two disks in RAID1:
+On second look... why? The unescape() function modifies the string in
+place, and it changes multi-character escape sequences into single
+unescaped characters. I don't understand how this would change the size
+requirement.
 
-0 root@trash:/home/dkg/src/grub/grub# cat /proc/partitions=20
-major minor  #blocks  name
+--=20
+Richard
 
-   8        0   19531250 sda
-   8        1    6266913 sda1
-   8        2   13256178 sda2
-   8       16   13260240 sdb
-   8       17   13258192 sdb1
-   9        0   13256064 md0
- 253        0    3145728 dm-0
-0 root@trash:/home/dkg/src/grub/grub# cat /proc/mdstat=20
-Personalities : [raid1]=20
-md0 : active raid1 sdb1[0] sda2[1]
-      13256064 blocks [2/2] [UU]
-=20=20=20=20=20=20
-unused devices: <none>
-0 root@trash:/home/dkg/src/grub/grub# pvs
-  PV         VG        Fmt  Attr PSize  PFree
-  /dev/md0   vg_trash0 lvm2 a--  12.64g 9.64g
-0 root@trash:/home/dkg/src/grub/grub# vgs
-  VG        #PV #LV #SN Attr   VSize  VFree
-  vg_trash0   1   1   0 wz--n- 12.64g 9.64g
-0 root@trash:/home/dkg/src/grub/grub# lvs
-  LV   VG        Attr   LSize Origin Snap%  Move Log Copy%  Convert
-  root vg_trash0 -wi-ao 3.00g=20=20=20=20=20=20=20=20=20=20=20=20=20=20=20=
-=20=20=20=20=20=20=20=20=20=20=20=20=20=20=20=20=20=20=20=20=20=20=20
-0 root@trash:/home/dkg/src/grub/grub#=20
-
-
-it boots correctly on this setup, yay!
-
-booting to the grub command line, however, i do see some weirdness:
-
-grub> ls
-(lvm/vg_trash0-root) (hd0) (hd0,msdos2) (hd0,msdos1) (hd1) (hd1,msdos1)
-(fd0) (lvm/vg_trash0-root)
-
-grub> insmod mdraid09
-grub> ls
-(lvm/vg_trash0-root) (hd0) (hd0,msdos2) (hd0,msdos1) (hd1) (hd1,msdos1)
-(fd0) (md/md0) (md/md0,msdos2) (md/md0,msdos1) (lvm/vg_trash0-root)
-
-grub> rmmod mdraid09
-grub> ls
-(md/md0) (lvm/vg_trash0-root) (hd0) (hd0,msdos2) (hd0,msdos1) (hd1)
-(hd1,msdos1) (fd0) (md/md0)
-
-grub> insmod mdraid09
-grub> ls
-(md/md0) (lvm/vg_trash0-root) (hd0) (hd0,msdos2) (hd0,msdos1) (hd1)
-(hd1,msdos1) (fd0) (md/md0)
-
-
-             --dkg
-
---=-=-=
-Content-Type: application/pgp-signature
+--=-ApOdc1T4HKiLvFKSyNRn
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part
 
 -----BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.12 (GNU/Linux)
+Version: GnuPG v1.4.11 (GNU/Linux)
 
-iQJ8BAEBCgBmBQJPSviJXxSAAAAAAC4AKGlzc3Vlci1mcHJAbm90YXRpb25zLm9w
-ZW5wZ3AuZmlmdGhob3JzZW1hbi5uZXQwRUU1QkU5NzkyODJEODBCOUY3NTQwRjFD
-Q0QyRUQ5NEQyMTczOUU5AAoJEMzS7ZTSFznpfDsQAJK7LzK0NnXcmF3sXDh++h+5
-u18MmJKLheEDw4EelqaSG361dSR9SjGV6aTedKNtQ1D+yCf4gYLd7veMRStWcO9m
-Yo8+xwjDgF4LjZ2YHDkv5NK8qhoEogmf9mFpofyE5NFM+YiZ+lyA/Hj10igqJV0D
-yPlTHXNJnsgmxqKOJlIwiypktRUrCqQFnGOUfd22oNXZsNCCfelWHTrVJSoEdVoA
-n7kBvO/8e8zkleBlrUSpSZHM43SaozXfoOK8j8sonWMlWgVoOl4FRm4c1AI5HvIi
-mjjlrOtCqPJkG+G05S3cNYIdqTmxWgkMY8VAN1oMK63b18oBqGdyHUne4XNTUi2g
-y/nYuM8+gxPTs2apFp0PAMVifOjlf2vSQaQ/J/o/D/M0Pa79GGXmtCiLjYjHzsqh
-C7MF5eoRnQej4A2bTtOFDss3yrVeOh/d1H0P/539qY12tOLOaBW1P6x6t88w3fjO
-FAnFiJsP6X5CbpdJEQpU6G3o4ArFXfH0r2/ypufC70dDk+3SBaH6CosUmW6dA24E
-6vPzzzZj1fOxi7lTFUZyddYO69wPvhuzCNypAvA2YKU4HDTh7ZACVev2T51xFjg6
-k4gcQ6/++jrstSuFnfyj9mVWho51Z5f1940E3+SvSNV33w75O8OevYq4XR5VfoMK
-xgwJEUke9iMgbEKjUN6f
-=1xnQ
+iEYEABECAAYFAk9LKY0ACgkQbfU6uV4fG8675ACg9TfoUWNssvW1MwrHLmoir9ye
+QZQAmwZXJdrIaeqonBBzGOB2EajFgNWh
+=4s9g
 -----END PGP SIGNATURE-----
---=-=-=--
+
+--=-ApOdc1T4HKiLvFKSyNRn--
+
 
