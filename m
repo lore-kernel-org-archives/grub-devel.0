@@ -1,55 +1,47 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1S29zM-0003CD-SF
-	for mharc-grub-devel@gnu.org; Mon, 27 Feb 2012 18:28:16 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:38903)
+	id 1S2DTB-0005zJ-O4
+	for mharc-grub-devel@gnu.org; Mon, 27 Feb 2012 22:11:17 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:49685)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jordan.uggla@gmail.com>) id 1S29zJ-0003BJ-G8
-	for grub-devel@gnu.org; Mon, 27 Feb 2012 18:28:15 -0500
+	(envelope-from <floppym@gentoo.org>) id 1S2DT9-0005zD-Dn
+	for grub-devel@gnu.org; Mon, 27 Feb 2012 22:11:16 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jordan.uggla@gmail.com>) id 1S29z7-0001ri-Oh
-	for grub-devel@gnu.org; Mon, 27 Feb 2012 18:28:12 -0500
-Received: from mail-pz0-f41.google.com ([209.85.210.41]:43810)
+	(envelope-from <floppym@gentoo.org>) id 1S2DT7-0007Mw-I6
+	for grub-devel@gnu.org; Mon, 27 Feb 2012 22:11:14 -0500
+Received: from smtp.gentoo.org ([140.211.166.183]:40558)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jordan.uggla@gmail.com>) id 1S29z7-0001rV-CV
-	for grub-devel@gnu.org; Mon, 27 Feb 2012 18:28:01 -0500
-Received: by dadv6 with SMTP id v6so5858540dad.0
-	for <grub-devel@gnu.org>; Mon, 27 Feb 2012 15:27:58 -0800 (PST)
-Received-SPF: pass (google.com: domain of jordan.uggla@gmail.com designates
-	10.68.201.101 as permitted sender) client-ip=10.68.201.101; 
+	(envelope-from <floppym@gentoo.org>) id 1S2DT7-0007Mo-8n
+	for grub-devel@gnu.org; Mon, 27 Feb 2012 22:11:13 -0500
+Received: from mail-pz0-f41.google.com (mail-pz0-f41.google.com
+	[209.85.210.41])
+	(using TLSv1 with cipher ECDHE-RSA-RC4-SHA (128/128 bits))
+	(No client certificate requested) (Authenticated sender: floppym)
+	by smtp.gentoo.org (Postfix) with ESMTPSA id 5C3F11B4006
+	for <grub-devel@gnu.org>; Tue, 28 Feb 2012 03:11:10 +0000 (UTC)
+Received: by dadv6 with SMTP id v6so6036558dad.0
+	for <grub-devel@gnu.org>; Mon, 27 Feb 2012 19:11:09 -0800 (PST)
+Received-SPF: pass (google.com: domain of floppym@gentoo.org designates
+	10.68.211.201 as permitted sender) client-ip=10.68.211.201; 
 Authentication-Results: mr.google.com;
-	spf=pass (google.com: domain of jordan.uggla@gmail.com
-	designates 10.68.201.101 as permitted sender)
-	smtp.mail=jordan.uggla@gmail.com;
-	dkim=pass header.i=jordan.uggla@gmail.com
-Received: from mr.google.com ([10.68.201.101])
-	by 10.68.201.101 with SMTP id jz5mr46330069pbc.152.1330385278421
-	(num_hops = 1); Mon, 27 Feb 2012 15:27:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:cc:subject
-	:content-type:content-transfer-encoding;
-	bh=kWP+h1iEdFbu2FaaW6jGXqwYPkEVWPWCvsXC3Ac9qa0=;
-	b=p5whwDOlCXRJQr48crC/+ulX9AcKpO7izUc2HM7kMbdXoxUfUqf2OQSBaDQ/3abxXo
-	JP9STq3FVvwRKxQP2vYwxLf/+A0kugfdAoWvLE8ZYzGsGvhDJn+EiV2DOP4oFdyJVwNc
-	DW96G4zbPNBQ6b3/CIIzoLF0WFCTF2jfCA2lw=
-Received: by 10.68.201.101 with SMTP id jz5mr39104758pbc.152.1330385278362;
-	Mon, 27 Feb 2012 15:27:58 -0800 (PST)
-Received: from [192.168.1.2] ([216.57.70.194])
-	by mx.google.com with ESMTPS id u8sm13893649pbr.53.2012.02.27.15.27.56
-	(version=SSLv3 cipher=OTHER); Mon, 27 Feb 2012 15:27:57 -0800 (PST)
-Message-ID: <4F4C117D.5090800@gmail.com>
-Date: Mon, 27 Feb 2012 15:27:57 -0800
-From: Jordan Uggla <jordan.uggla@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:11.0) Gecko/20120217 Thunderbird/11.0
+	spf=pass (google.com: domain of floppym@gentoo.org
+	designates 10.68.211.201 as permitted sender)
+	smtp.mail=floppym@gentoo.org
+Received: from mr.google.com ([10.68.211.201])
+	by 10.68.211.201 with SMTP id ne9mr29854453pbc.97.1330398669098
+	(num_hops = 1); Mon, 27 Feb 2012 19:11:09 -0800 (PST)
 MIME-Version: 1.0
+Received: by 10.68.211.201 with SMTP id ne9mr25428177pbc.97.1330398669085;
+	Mon, 27 Feb 2012 19:11:09 -0800 (PST)
+Received: by 10.68.46.135 with HTTP; Mon, 27 Feb 2012 19:11:09 -0800 (PST)
+Date: Mon, 27 Feb 2012 22:11:09 -0500
+Message-ID: <CAJ0EP43_-_FGXO1uLmbZqnnAc7BA7B6hfc7Ydtt3hL0aD41G_g@mail.gmail.com>
+Subject: Segfault in grub_find_root_devices_from_btrfs
+From: Mike Gilbert <floppym@gentoo.org>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: [PATCH] Add submenu support to 10_linux (grub-mkconfig)
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/mixed; boundary=e89a8ffba93f149d7004b9fd94c3
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 209.85.210.41
-Cc: cjwatson@ubuntu.com
+X-Received-From: 140.211.166.183
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,180 +54,65 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 27 Feb 2012 23:28:15 -0000
+X-List-Received-Date: Tue, 28 Feb 2012 03:11:16 -0000
 
-Below is a patch for adding submenu support to 10_linux (grub-mkconfig).
-This is *not* the patch which Ubuntu has been carying for submenu
-support and so I'd especially like feedback from Ubuntu folks.
+--e89a8ffba93f149d7004b9fd94c3
+Content-Type: text/plain; charset=UTF-8
 
-With GRUB_ENABLE_SUBMENUS=true in /etc/default/grub this patch will
-create a simple primary menu entry without any information about the
-kernel version in the title. Something like "Debian GNU/Linux". Below
-this main entry will be a submenu titled "Advanced options for Debian
-GNU/Linux". Selecting this entry will get you a list of all of the menu
-entries as they would be listed for that OS if submenus weren't enabled.
-So the submenu will contain an entry for every kernel version (including
-the one which would be booted by the main entry, so there is a
-duplication there) and recovery mode entries (if GRUB_DISABLE_RECOVERY
-!= true) with the normal inclusion of the kernel version in the titles.
+grub-probe is segfaulting in grub_find_root_devices_from_btrfs. Back
+trace attached.
 
-This patch only affects 10_linux. If it's agreed that it's sound I will
-make similar patches for 20_xen and for the other 10_* where it is
-appropriate but I won't be able to test those easily myself. I'll also
-make a patch for 30_os-prober (which I will be able to test easily) and
-for grub.texi. I would have liked to have those already done but I've
-been pretty busy. I should be able to get the rest made by the end of
-this week.
+The variable "j" is being used as an array offset. However, j is never
+initialized or set to any value.
 
+--e89a8ffba93f149d7004b9fd94c3
+Content-Type: text/plain; name="gdb.txt"
+Content-Disposition: attachment; filename="gdb.txt"
+Content-Transfer-Encoding: base64
+X-Attachment-Id: f_gz6cwzw10
 
-What follows is my reasoning for differing from Ubuntu in this case.
-It's longer than I expected it to be when I started writing this email,
-and isn't important to the contents of the patch itself, so if you'd
-just like to review the changes for sanity you can skip to the patch.
-
-
-This is contrasted with Ubuntu's patch which has an entry for the newest
-kernel (with kernel version included in the title), a recovery mode
-entry for the same version, then a submenu with all previous versions.
-The main reasons I dislike this approach are 1: Most people don't need
-to know the kernel version they're booting by default 2: Including the
-kernel version by default means that a user can't simply use
-GRUB_DEFAULT="Debian GNU/Linux" to specify that they want the newest
-Debian kernel to be booted by default.
-
-Other differences from Ubuntu's patch:
-
-This patch makes submenus optional. If you don't add
-GRUB_ENABLE_SUBMENUS=true to /etc/default/grub then nothing will change
-because of this patch.
-
-This patch makes defaults and saved defaults more intuative and useful.
-In addition to being able to simply use GRUB_DEFAULT="Debian GNU/Linux"
-you can also specify that you would like what *currently* happens to be
-the newest kernel to be used in the future as well, even if a newer
-kernel gets installed. With this patch you could use
-GRUB_DEFAULT="Advanced options for Debian GNU/Linux>Debian GNU/Linux
-with Linux 3.2.0-17". With Ubuntu you might try GRUB_DEFAULT="Ubuntu
-with Linux 3.2.0-17" but the moment a newer kernel is installed that
-entry will need to change to "Previous Linux versions>Ubuntu with Linux
-3.2.0-17". This patch also makes saved defaults more intuitive and
-useful because if a user chooses simply "Debian GNU/Linux", and they're
-using GRUB_SAVEDEFAULT=true, they probably want and expect that on the
-next boot this same entry will be selected again, even if it represents
-a newer kernel version. If however the user decides to choose "Advanced
-options for Debian GNU/Linux>Debian GNU/Linux with Linux 3.2.0-17" they
-probably want and expect the exact same kernel version to be the default
-for the next boot.
-
-This patch adds indentation for "menuentry" commands within the submenu
-in the grub.cfg, to make the grub.cfg more readable.
-
-This patch creates a predictable number of menu entries in the main
-menu. One main entry and one submenu. With Ubuntu if you had more than
-one kernel version you'd get one default entry for the newest, one
-recovery mode entry for the newest, and a submenu. If you only had one
-kernel version the submenu would be omitted.
-
--- 
-Jordan Uggla (Jordan_U on irc.freenode.net)
-
-=== modified file 'util/grub-mkconfig.in'
---- util/grub-mkconfig.in	2012-02-26 17:37:54 +0000
-+++ util/grub-mkconfig.in	2012-02-27 08:22:48 +0000
-@@ -206,7 +206,8 @@
-   GRUB_INIT_TUNE \
-   GRUB_SAVEDEFAULT \
-   GRUB_ENABLE_CRYPTODISK \
--  GRUB_BADRAM
-+  GRUB_BADRAM \
-+  GRUB_ENABLE_SUBMENUS
- 
- if test "x${grub_cfg}" != "x"; then
-   rm -f "${grub_cfg}.new"
-
-=== modified file 'util/grub.d/10_linux.in'
---- util/grub.d/10_linux.in	2012-02-26 16:28:05 +0000
-+++ util/grub.d/10_linux.in	2012-02-27 08:55:21 +0000
-@@ -63,15 +63,25 @@
- {
-   os="$1"
-   version="$2"
--  recovery="$3"
-+  type="$3"
-   args="$4"
--  if ${recovery} ; then
--    title="$(gettext_quoted "%s, with Linux %s (recovery mode)")"
-+
-+  case $type in
-+  simple)
-+    title="$(gettext_quoted "%s")" ;;
-+  recovery)
-+    title="$(gettext_quoted "%s, with Linux %s (recovery mode)")" ;;
-+  *)
-+    title="$(gettext_quoted "%s, with Linux %s")" ;;
-+  esac
-+
-+  if [ "x$type" = "xsimple" ]; then
-+    printf "menuentry '${title}' ${CLASS} {\n" "${os}"
-   else
--    title="$(gettext_quoted "%s, with Linux %s")"
-+    printf "menuentry '${title}' ${CLASS} {\n" "${os}" "${version}"
-   fi
--  printf "menuentry '${title}' ${CLASS} {\n" "${os}" "${version}"
--  if ! ${recovery} ; then
-+
-+  if [ x$type != xrecovery ] ; then
-       save_default_entry | sed -e "s/^/\t/"
-   fi
- 
-@@ -145,6 +155,11 @@
- prepare_boot_cache=
- prepare_root_cache=
- 
-+# Extra indentation to add to menu entries in a submenu. We're not in a submenu
-+# yet, so it's empty. In a submenu it will be equal to '\t' (one tab).
-+submenu_indentation=""
-+
-+is_first_entry=true
- while [ "x$list" != "x" ] ; do
-   linux=`version_find_latest $list`
-   gettext_printf "Found linux image: %s\n" "$linux" >&2
-@@ -189,12 +204,32 @@
-     linux_root_device_thisversion=${GRUB_DEVICE}
-   fi
- 
--  linux_entry "${OS}" "${version}" false \
--      "${GRUB_CMDLINE_LINUX} ${GRUB_CMDLINE_LINUX_DEFAULT}"
-+  if [ "x$GRUB_ENABLE_SUBMENUS" = xtrue -a "x$is_first_entry" = xtrue ]; then
-+    linux_entry "${OS}" "${version}" simple \
-+    "${GRUB_CMDLINE_LINUX} ${GRUB_CMDLINE_LINUX_DEFAULT}"
-+
-+    submenu_indentation="\t"
-+
-+    cat << EOF
-+submenu '$(gettext_quoted "Advanced options for ${OS}")' {
-+EOF
-+  fi
-+
-+  linux_entry "${OS}" "${version}" advanced \
-+              "${GRUB_CMDLINE_LINUX} ${GRUB_CMDLINE_LINUX_DEFAULT}" \
-+              | sed "s/^/$submenu_indentation/"
-   if [ "x${GRUB_DISABLE_RECOVERY}" != "xtrue" ]; then
--    linux_entry "${OS}" "${version}" true \
--	"single ${GRUB_CMDLINE_LINUX}"
-+    linux_entry "${OS}" "${version}" recovery \
-+                "single ${GRUB_CMDLINE_LINUX}" \
-+                | sed "s/^/$submenu_indentation/"
-   fi
- 
-   list=`echo $list | tr ' ' '\n' | grep -vx $linux | tr '\n' ' '`
-+  is_first_entry=false
- done
-+
-+# If submenus are enabled, and at least one kernel was found, then we need to
-+# add a closing '}' for the submenu command.
-+if [ x"$GRUB_ENABLE_SUBMENUS" = xtrue -a x"$is_first_entry" != xtrue ]; then
-+  echo '}'
-+fi
-
+U3RhcnRpbmcgcHJvZ3JhbTogL2hvbWUvZmxvcHB5bS9zcmMvZ3J1Yi9idWlsZDEvZ3J1Yi1wcm9i
+ZSAtLXRhcmdldD1kZXZpY2UgLwpbVGhyZWFkIGRlYnVnZ2luZyB1c2luZyBsaWJ0aHJlYWRfZGIg
+ZW5hYmxlZF0KClByb2dyYW0gcmVjZWl2ZWQgc2lnbmFsIFNJR1NFR1YsIFNlZ21lbnRhdGlvbiBm
+YXVsdC4KMHgwMDAwMDAwMDAwNDkwZTAzIGluIGdydWJfZmluZF9yb290X2RldmljZXNfZnJvbV9i
+dHJmcyAoZGlyPTB4NmYyNzEwICIvIikKICAgIGF0IC4uL2JyYW5jaDEvdXRpbC9nZXRyb290LmM6
+NDg5CjQ4OQkgIHJldFtqXSA9IDA7CiMwICAweDAwMDAwMDAwMDA0OTBlMDMgaW4gZ3J1Yl9maW5k
+X3Jvb3RfZGV2aWNlc19mcm9tX2J0cmZzIChkaXI9MHg2ZjI3MTAgIi8iKQogICAgYXQgLi4vYnJh
+bmNoMS91dGlsL2dldHJvb3QuYzo0ODkKICAgICAgICBmZCA9IDkKICAgICAgICBmc2kgPSB7bWF4
+X2lkID0gMSwgbnVtX2RldmljZXMgPSAxLCBmc2lkID0gIiDHtFwzNTRcMzcxXDM2N0V4XDIyNXJc
+MDIxXDM2MidcMzA0XDMxNFciLCAKICAgICAgICAgIHJlc2VydmVkID0gezAgPHJlcGVhdHMgMTI0
+IHRpbWVzPn19CiAgICAgICAgaSA9IDEKICAgICAgICBqID0gNDIwNjE3NgogICAgICAgIHJldCA9
+IDB4NmYxMDgwCiMxICAweDAwMDAwMDAwMDA0OTE0YzkgaW4gZ3J1Yl9maW5kX3Jvb3RfZGV2aWNl
+c19mcm9tX21vdW50aW5mbyAoZGlyPTB4NmYyNzEwICIvIiwgcmVscm9vdD0weDApCiAgICBhdCAu
+Li9icmFuY2gxL3V0aWwvZ2V0cm9vdC5jOjYyNgogICAgICAgIHJldCA9IDB4MAogICAgICAgIGZw
+ID0gMHg2ZjM3MjAKICAgICAgICBidWYgPSAweDZmMzk2MCAiMzIgMTYgODoxIC8gL2Jvb3Qgcncs
+cmVsYXRpbWUgLSBleHQyIC9kZXYvc2RhMSBydyx1c2VyX3hhdHRyLGFjbCxiYXJyaWVyPTFcbiIK
+ICAgICAgICBsZW4gPSAxMjAKICAgICAgICBlbnRyeV9sZW4gPSAyCiAgICAgICAgZW50cnlfbWF4
+ID0gNAogICAgICAgIGVudHJpZXMgPSAweDdmZmZmNzNjMDAxMAogICAgICAgIHBhcmVudF9lbnRy
+eSA9IHtpZCA9IDE2LCBtYWpvciA9IDAsIG1pbm9yID0gMCwgZW5jX3Jvb3QgPSAnXDAwMCcgPHJl
+cGVhdHMgMTYzODQgdGltZXM+LCAKICAgICAgICAgIGVuY19wYXRoID0gJ1wwMDAnIDxyZXBlYXRz
+IDE2Mzg0IHRpbWVzPiwgZnN0eXBlID0gJ1wwMDAnIDxyZXBlYXRzIDE2Mzg0IHRpbWVzPiwgCiAg
+ICAgICAgICBkZXZpY2UgPSAnXDAwMCcgPHJlcGVhdHMgMTYzODQgdGltZXM+fQogICAgICAgIGkg
+PSAxCiMyICAweDAwMDAwMDAwMDA0OTFhODUgaW4gZ3J1Yl9ndWVzc19yb290X2RldmljZXMgKGRp
+cj0weDZmMjcxMCAiLyIpCiAgICBhdCAuLi9icmFuY2gxL3V0aWwvZ2V0cm9vdC5jOjk3MwogICAg
+ICAgIG9zX2RldiA9IDB4MAogICAgICAgIHN0ID0ge3N0X2RldiA9IDAsIHN0X2lubyA9IDAsIHN0
+X25saW5rID0gMCwgc3RfbW9kZSA9IDQxNTg1NjM2MjgsIHN0X3VpZCA9IDMyNzY3LCAKICAgICAg
+ICAgIHN0X2dpZCA9IDEsIF9fcGFkMCA9IDAsIHN0X3JkZXYgPSAwLCBzdF9zaXplID0gMTQwNzM3
+NDg4MzQ3NjgwLCAKICAgICAgICAgIHN0X2Jsa3NpemUgPSAxNDA3MzczNDU5NjQ5ODQsIHN0X2Js
+b2NrcyA9IDE0MDczNzQ4ODM0ODQxNiwgc3RfYXRpbSA9IHt0dl9zZWMgPSAwLCAKICAgICAgICAg
+ICAgdHZfbnNlYyA9IDE0MDczNzQ4ODM0NzcyOH0sIHN0X210aW0gPSB7dHZfc2VjID0gNDIwNjE3
+NiwgdHZfbnNlYyA9IDE0MDczNzQ4ODM0ODQxNn0sIAogICAgICAgICAgc3RfY3RpbSA9IHt0dl9z
+ZWMgPSAxNDA3MzczNTE5NzY4NTMsIHR2X25zZWMgPSA3Mjc5MzkyfSwgX191bnVzZWQgPSB7MTAw
+LCA3Mjg0NDk2LCAwfX0KICAgICAgICBkZXYgPSAwCiMzICAweDAwMDAwMDAwMDA0MDM4NGEgaW4g
+cHJvYmUgKHBhdGg9MHg2ZjEzMjAgIi8iLCBkZXZpY2VfbmFtZXM9MHgwLCBkZWxpbT0xMCAnXG4n
+KQogICAgYXQgLi4vYnJhbmNoMS91dGlsL2dydWItcHJvYmUuYzozMzMKICAgICAgICBkcml2ZXNf
+bmFtZXMgPSAweDAKICAgICAgICBjdXJkZXYgPSAweDAKICAgICAgICBjdXJkcml2ZSA9IDB4N2Zm
+ZmZmZmZlMzkwCiAgICAgICAgZ3J1Yl9wYXRoID0gMHg2ZjI3MTAgIi8iCiAgICAgICAgbmRldiA9
+IDAKIzQgIDB4MDAwMDAwMDAwMDQwNGQ1MSBpbiBtYWluIChhcmdjPTMsIGFyZ3Y9MHg3ZmZmZmZm
+ZmU1MDgpIGF0IC4uL2JyYW5jaDEvdXRpbC9ncnViLXByb2JlLmM6ODc4CiAgICAgICAgZGVsaW0g
+PSAxMCAnXG4nCiAgICAgICAgYXJndW1lbnRzID0ge2RldmljZXMgPSAweDZmMTA1MCwgZGV2aWNl
+X21heCA9IDQsIG5kZXZpY2VzID0gMSwgZGV2X21hcCA9IDB4MCwgCiAgICAgICAgICB6ZXJvX2Rl
+bGltID0gMH0KQSBkZWJ1Z2dpbmcgc2Vzc2lvbiBpcyBhY3RpdmUuCgoJSW5mZXJpb3IgMSBbcHJv
+Y2VzcyAyNDM4XSB3aWxsIGJlIGtpbGxlZC4KClF1aXQgYW55d2F5PyAoeSBvciBuKSA=
+--e89a8ffba93f149d7004b9fd94c3--
 
