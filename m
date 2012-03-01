@@ -1,54 +1,58 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1S32DL-0000lW-UA
-	for mharc-grub-devel@gnu.org; Thu, 01 Mar 2012 04:22:19 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:38970)
+	id 1S340F-0000pZ-F6
+	for mharc-grub-devel@gnu.org; Thu, 01 Mar 2012 06:16:55 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:54212)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jianfengtu@gmail.com>) id 1S31mM-0003X8-Qo
-	for grub-devel@gnu.org; Thu, 01 Mar 2012 03:54:32 -0500
+	(envelope-from <phcoder@gmail.com>) id 1S33zq-0000nw-KU
+	for grub-devel@gnu.org; Thu, 01 Mar 2012 06:16:53 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jianfengtu@gmail.com>) id 1S31mL-0002ej-8K
-	for grub-devel@gnu.org; Thu, 01 Mar 2012 03:54:26 -0500
-Received: from mail-pz0-f51.google.com ([209.85.210.51]:52229)
+	(envelope-from <phcoder@gmail.com>) id 1S33zR-0004Uj-U8
+	for grub-devel@gnu.org; Thu, 01 Mar 2012 06:16:30 -0500
+Received: from mail-ey0-f169.google.com ([209.85.215.169]:42994)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jianfengtu@gmail.com>) id 1S31mK-0002e2-Vv
-	for grub-devel@gnu.org; Thu, 01 Mar 2012 03:54:25 -0500
-Received: by dady9 with SMTP id y9so534605dad.38
-	for <grub-devel@gnu.org>; Thu, 01 Mar 2012 00:54:22 -0800 (PST)
-Received-SPF: pass (google.com: domain of jianfengtu@gmail.com designates
-	10.68.201.101 as permitted sender) client-ip=10.68.201.101; 
+	(envelope-from <phcoder@gmail.com>) id 1S33zR-0004UP-KI
+	for grub-devel@gnu.org; Thu, 01 Mar 2012 06:16:05 -0500
+Received: by eaal1 with SMTP id l1so152269eaa.0
+	for <grub-devel@gnu.org>; Thu, 01 Mar 2012 03:16:03 -0800 (PST)
+Received-SPF: pass (google.com: domain of phcoder@gmail.com designates
+	10.213.32.148 as permitted sender) client-ip=10.213.32.148; 
 Authentication-Results: mr.google.com;
-	spf=pass (google.com: domain of jianfengtu@gmail.com
-	designates 10.68.201.101 as permitted sender)
-	smtp.mail=jianfengtu@gmail.com;
-	dkim=pass header.i=jianfengtu@gmail.com
-Received: from mr.google.com ([10.68.201.101])
-	by 10.68.201.101 with SMTP id jz5mr17137539pbc.152.1330592062087
-	(num_hops = 1); Thu, 01 Mar 2012 00:54:22 -0800 (PST)
+	spf=pass (google.com: domain of phcoder@gmail.com
+	designates 10.213.32.148 as permitted sender)
+	smtp.mail=phcoder@gmail.com;
+	dkim=pass header.i=phcoder@gmail.com
+Received: from mr.google.com ([10.213.32.148])
+	by 10.213.32.148 with SMTP id c20mr131019ebd.109.1330600563713
+	(num_hops = 1); Thu, 01 Mar 2012 03:16:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=subject:from:to:content-type:date:message-id:mime-version:x-mailer
-	:content-transfer-encoding;
-	bh=AhqivXWiRAHRlb52cV6JhOEWWdpdo1Jt2wAiqZ6cVMc=;
-	b=hMZJlFvdiAV4tp1lXKCW/s9ky8WO6OxiVTQYM5PYgP99g9YHABujQnFHSSi0S2FjTn
-	ZkmnIKE/PYGdEbXso++pimTbE+RJp2/MqSzVeFGEA6QxWeyh0rwmI8UfH7bVYRIne+2k
-	LNnVqUZAdWMA9qtX0X6IxCfHWtu+hS9OC1nnk=
-Received: by 10.68.201.101 with SMTP id jz5mr14198453pbc.152.1330592062062;
-	Thu, 01 Mar 2012 00:54:22 -0800 (PST)
-Received: from [10.150.30.62] ([202.111.52.116])
-	by mx.google.com with ESMTPS id f3sm1532721pbr.61.2012.03.01.00.54.18
-	(version=SSLv3 cipher=OTHER); Thu, 01 Mar 2012 00:54:19 -0800 (PST)
-Subject: a subscribe request for grub2
-From: "Tu.Jianfeng" <jianfengtu@gmail.com>
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	bh=Zovk36C+lYOJ9DnV5zI4tSotlWdvuDK1ZfYyiR8iP8c=;
+	b=lf7LAO5F7elAMVtndhSF+MW4lWckxjA83PZnt6Q+DIkl5WyAZKOG209M7Gyo9xcKwy
+	+j29+AGUMrx7AnhR4N/Qp7SimNBnwMypaDzQpFqM0b2pfar+MCU1HHRQVRgUvcigjKaB
+	rxZR2cHRVuY7tMcIHKONcnD3ShkIjHIVI3EKU=
+Received: by 10.213.32.148 with SMTP id c20mr98531ebd.109.1330600563491;
+	Thu, 01 Mar 2012 03:16:03 -0800 (PST)
+Received: from debian.x201.phnet (15-234.197-178.cust.bluewin.ch.
+	[178.197.234.15])
+	by mx.google.com with ESMTPS id i10sm6134311eea.8.2012.03.01.03.16.01
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Thu, 01 Mar 2012 03:16:02 -0800 (PST)
+Message-ID: <4F4F5A6F.9060301@gmail.com>
+Date: Thu, 01 Mar 2012 12:15:59 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:8.0) Gecko/20120216 Icedove/8.0
+MIME-Version: 1.0
 To: grub-devel@gnu.org
-Content-Type: text/plain
-Date: Mon, 27 Feb 2012 16:29:14 +0800
-Message-ID: <1330331354.15548.0.camel@tubuntu-mobile>
-Mime-Version: 1.0
-X-Mailer: Evolution 3.2.2- 
-Content-Transfer-Encoding: 7bit
+Subject: Re: a subscribe request for grub2
+References: <1330331354.15548.0.camel@tubuntu-mobile>
+In-Reply-To: <1330331354.15548.0.camel@tubuntu-mobile>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 209.85.210.51
-X-Mailman-Approved-At: Thu, 01 Mar 2012 04:22:18 -0500
+X-Received-From: 209.85.215.169
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,10 +65,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 01 Mar 2012 08:54:33 -0000
+X-List-Received-Date: Thu, 01 Mar 2012 11:16:53 -0000
 
-Please tell me how to take part in development of grub2.
+On 27.02.2012 09:29, Tu.Jianfeng wrote:
+> Please tell me how to take part in development of grub2.
+lists.gnu.org/mailman/listinfo/grub-devel
+Start with reading source and developper manual.
+What are your areas of interest?
+> Thanks!
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
-Thanks!
+
+-- 
+Regards
+Vladimir 'φ-coder/phcoder' Serbinenko
 
 
