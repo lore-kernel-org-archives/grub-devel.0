@@ -1,58 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1S355j-0005ZD-TD
-	for mharc-grub-devel@gnu.org; Thu, 01 Mar 2012 07:26:39 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:39633)
+	id 1S364I-0006un-JW
+	for mharc-grub-devel@gnu.org; Thu, 01 Mar 2012 08:29:14 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:37322)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S355K-0005Y5-OY
-	for grub-devel@gnu.org; Thu, 01 Mar 2012 07:26:38 -0500
+	(envelope-from <Andreas.Vogel@anvo-it.de>) id 1S364B-0006uT-A2
+	for grub-devel@gnu.org; Thu, 01 Mar 2012 08:29:13 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S354u-0003Od-Tp
-	for grub-devel@gnu.org; Thu, 01 Mar 2012 07:26:14 -0500
-Received: from mail-ey0-f169.google.com ([209.85.215.169]:33697)
+	(envelope-from <Andreas.Vogel@anvo-it.de>) id 1S3643-000146-LP
+	for grub-devel@gnu.org; Thu, 01 Mar 2012 08:29:06 -0500
+Received: from wp191.webpack.hosteurope.de ([80.237.132.198]:49921)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S354u-0003Nu-II
-	for grub-devel@gnu.org; Thu, 01 Mar 2012 07:25:48 -0500
-Received: by eaal1 with SMTP id l1so174196eaa.0
-	for <grub-devel@gnu.org>; Thu, 01 Mar 2012 04:25:46 -0800 (PST)
-Received-SPF: pass (google.com: domain of phcoder@gmail.com designates
-	10.14.200.196 as permitted sender) client-ip=10.14.200.196; 
-Authentication-Results: mr.google.com;
-	spf=pass (google.com: domain of phcoder@gmail.com
-	designates 10.14.200.196 as permitted sender)
-	smtp.mail=phcoder@gmail.com;
-	dkim=pass header.i=phcoder@gmail.com
-Received: from mr.google.com ([10.14.200.196])
-	by 10.14.200.196 with SMTP id z44mr2855628een.116.1330604746625
-	(num_hops = 1); Thu, 01 Mar 2012 04:25:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	bh=LpZQuzGtBFQM1JWLYFOXDIiiRBF+zAA0WNALcAiSfpM=;
-	b=wtZ1myLeWj4jGEuMib5m75o2NQw9I5x9FqBOm6hchjn25zWmydLTpjJtpbR63y4Eq5
-	5lFtRVLLIVsJSn4C/7OC2sTS3D+EAnBLW7Vi1wv8D7eJDG82EyRQny+GRh6y8vN1T/VA
-	BtnjFjRKJuu0Azwgvz5E8QtsuND2u2815MrJ8=
-Received: by 10.14.200.196 with SMTP id z44mr2191594een.116.1330604746434;
-	Thu, 01 Mar 2012 04:25:46 -0800 (PST)
-Received: from debian.x201.phnet (39-234.197-178.cust.bluewin.ch.
-	[178.197.234.39])
-	by mx.google.com with ESMTPS id y14sm6727838eef.10.2012.03.01.04.25.43
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Thu, 01 Mar 2012 04:25:44 -0800 (PST)
-Message-ID: <4F4F6AC5.8060702@gmail.com>
-Date: Thu, 01 Mar 2012 13:25:41 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:8.0) Gecko/20120216 Icedove/8.0
+	(envelope-from <Andreas.Vogel@anvo-it.de>) id 1S3643-00012q-D7
+	for grub-devel@gnu.org; Thu, 01 Mar 2012 08:28:59 -0500
+Received: from p54ba6680.dip.t-dialin.net ([84.186.102.128]
+	helo=neptun.omega.ssw.de); authenticated
+	by wp191.webpack.hosteurope.de running ExIM with esmtpsa
+	(TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	id 1S3641-000380-DQ; Thu, 01 Mar 2012 14:28:57 +0100
+Received: from localhost (localhost [127.0.0.1])
+	by neptun.omega.ssw.de (Postfix) with ESMTP id 7DC16E180A8
+	for <grub-devel@gnu.org>; Thu,  1 Mar 2012 14:28:56 +0100 (CET)
+X-Virus-Scanned: amavisd-new at omega.ssw.de
+Received: from neptun.omega.ssw.de ([127.0.0.1])
+	by localhost (neptun.omega.ssw.de [127.0.0.1]) (amavisd-new, port 10024)
+	with ESMTP id 3tYWITICqy7o for <grub-devel@gnu.org>;
+	Thu,  1 Mar 2012 14:28:42 +0100 (CET)
+Received: from [192.168.2.43] (p640.fritz.box [192.168.2.43])
+	(using TLSv1 with cipher DHE-RSA-CAMELLIA256-SHA (256/256 bits))
+	(No client certificate requested)
+	by neptun.omega.ssw.de (Postfix) with ESMTP id 152CDE180A7
+	for <grub-devel@gnu.org>; Thu,  1 Mar 2012 14:28:42 +0100 (CET)
+Message-ID: <4F4F798E.3060101@anvo-it.de>
+Date: Thu, 01 Mar 2012 14:28:46 +0100
+From: Andreas Vogel <Andreas.Vogel@anvo-it.de>
+User-Agent: Mozilla/5.0 (Windows NT 5.1;
+	rv:10.0.2) Gecko/20120216 Thunderbird/10.0.2
 MIME-Version: 1.0
-To: grub-devel@gnu.org
+To: The development of GNU GRUB <grub-devel@gnu.org>
 Subject: Re: [Q] Indentation rules for GRUB source code
-References: <4F4F6704.6090203@anvo-it.de>
-In-Reply-To: <4F4F6704.6090203@anvo-it.de>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+References: <4F4F6704.6090203@anvo-it.de> <4F4F6AC5.8060702@gmail.com>
+In-Reply-To: <4F4F6AC5.8060702@gmail.com>
+X-Enigmail-Version: 1.3.5
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-bounce-key: webpack.hosteurope.de; andreas.vogel@anvo-it.de; 1330608539;
+	8348cdbc; 
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 209.85.215.169
+X-Received-From: 80.237.132.198
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -65,44 +60,58 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 01 Mar 2012 12:26:38 -0000
+X-List-Received-Date: Thu, 01 Mar 2012 13:29:13 -0000
 
-On 01.03.2012 13:09, Andreas Vogel wrote:
-> I tried to find all relevant docs and read what I've found (e.g.
-> grub-dev.texi), so please excuse me if this questions has been already
-> answered somewhere.
->
-> I would like to change and submit code for GRUB and from what i see
-> right now indentation of the code doesn't seem to follow any rules. Most
-> of the time the visible indentation is 2 spaces which is either achieved
-> by using a TAB (which needs that the editor is configured to show TABs
-> as 2 spaces) or it's done by just using 2 spaces.
-We use GNU identation as described in GCS 
-(http://www.gnu.org/prep/standards/)
-and as is the default in emacs and "indent" except some imported code 
-which may follow other modes for practical reasons
->
-> Regarding to what code I've seen until now, the indentation of quite a
-> lot of code is messed up and makes reading more difficult.
-Displays fine here in emacs
-> What are the preferred rules to follow when submitting changes or new
-> code regarding indentation?
-Run indent on all new code.
->
-> BTW, it might be a good idea to propose the TAB setting configurations
-> for the most popular editors, e.g. I'm using vim right now.
-it's the standard GNU one.
-> Andreas
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
+Thanks for clarification and the pointer to GCS.
+
+Just for reference: the appropriate indentation setting for VIM is
+
+     set tabstop=3D8 softtabstop=3D2 shiftwidth=3D2 noexpandtab
+
+so that indentation is 2 spaces and each bunch of 8 spaces will be
+converted into a TAB char.
+
+Andreas
 
 
--- 
-Regards
-Vladimir 'φ-coder/phcoder' Serbinenko
+Am 01.03.2012 13:25, schrieb Vladimir '=CF=86-coder/phcoder' Serbinenko:
+> On 01.03.2012 13:09, Andreas Vogel wrote:
+>> I tried to find all relevant docs and read what I've found (e.g.
+>> grub-dev.texi), so please excuse me if this questions has been already=
+
+>> answered somewhere.
+>>
+>> I would like to change and submit code for GRUB and from what i see
+>> right now indentation of the code doesn't seem to follow any rules. Mo=
+st
+>> of the time the visible indentation is 2 spaces which is either achiev=
+ed
+>> by using a TAB (which needs that the editor is configured to show TABs=
+
+>> as 2 spaces) or it's done by just using 2 spaces.
+> We use GNU identation as described in GCS
+> (http://www.gnu.org/prep/standards/)
+> and as is the default in emacs and "indent" except some imported code
+> which may follow other modes for practical reasons
+>>
+>> Regarding to what code I've seen until now, the indentation of quite a=
+
+>> lot of code is messed up and makes reading more difficult.
+> Displays fine here in emacs
+>> What are the preferred rules to follow when submitting changes or new
+>> code regarding indentation?
+> Run indent on all new code.
+>>
+>> BTW, it might be a good idea to propose the TAB setting configurations=
+
+>> for the most popular editors, e.g. I'm using vim right now.
+> it's the standard GNU one.
+>> Andreas
+>>
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> https://lists.gnu.org/mailman/listinfo/grub-devel
+>>
 
 
