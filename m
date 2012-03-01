@@ -1,32 +1,62 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1S3CEp-00067U-1j
-	for mharc-grub-devel@gnu.org; Thu, 01 Mar 2012 15:04:31 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:51109)
+	id 1S3CI6-0007Si-RH
+	for mharc-grub-devel@gnu.org; Thu, 01 Mar 2012 15:07:54 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:52994)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1S3CEi-00065q-N8
-	for grub-devel@gnu.org; Thu, 01 Mar 2012 15:04:29 -0500
+	(envelope-from <phcoder@gmail.com>) id 1S3CI3-0007RR-ET
+	for grub-devel@gnu.org; Thu, 01 Mar 2012 15:07:53 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1S3CEN-0001jb-U7
-	for grub-devel@gnu.org; Thu, 01 Mar 2012 15:04:24 -0500
-Received: from caffeine.csclub.uwaterloo.ca ([129.97.134.17]:33178)
+	(envelope-from <phcoder@gmail.com>) id 1S3CHu-0002tv-2T
+	for grub-devel@gnu.org; Thu, 01 Mar 2012 15:07:50 -0500
+Received: from mail-ey0-f169.google.com ([209.85.215.169]:47500)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1S3CEN-0001hi-Ps
-	for grub-devel@gnu.org; Thu, 01 Mar 2012 15:04:03 -0500
-Received: by caffeine.csclub.uwaterloo.ca (Postfix, from userid 20367)
-	id EAC7EF61F; Thu,  1 Mar 2012 15:04:01 -0500 (EST)
-Date: Thu, 1 Mar 2012 15:04:01 -0500
+	(envelope-from <phcoder@gmail.com>) id 1S3CHt-0002sq-Pm
+	for grub-devel@gnu.org; Thu, 01 Mar 2012 15:07:41 -0500
+Received: by eaal1 with SMTP id l1so390254eaa.0
+	for <grub-devel@gnu.org>; Thu, 01 Mar 2012 12:07:39 -0800 (PST)
+Received-SPF: pass (google.com: domain of phcoder@gmail.com designates
+	10.213.21.145 as permitted sender) client-ip=10.213.21.145; 
+Authentication-Results: mr.google.com;
+	spf=pass (google.com: domain of phcoder@gmail.com
+	designates 10.213.21.145 as permitted sender)
+	smtp.mail=phcoder@gmail.com;
+	dkim=pass header.i=phcoder@gmail.com
+Received: from mr.google.com ([10.213.21.145])
+	by 10.213.21.145 with SMTP id j17mr668992ebb.139.1330632459928
+	(num_hops = 1); Thu, 01 Mar 2012 12:07:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=message-id:date:from:user-agent:mime-version:to:cc:subject
+	:references:in-reply-to:content-type:content-transfer-encoding;
+	bh=wsSuTbpLQuRJAJfQIeFuO79wRGVMPZUbpL8LwWvLBYo=;
+	b=MbPM1QnA2MnGfLkwpuVPF3sw/M5k+Al8n7brKlIeOZX1BMJRpAkrmpZgFWRRyfRw/T
+	uTuTOH0V+d/p5jycwlmW4Bxd3NiKV3mBFVANWrB9u+L4GSKRzeZTJXp+gBjfGiKGQoEh
+	nWTwIvx2XmM7/v6PU4T6Zw3rPQ6ITuIewGFOd/gCW+CWqXnmIsvlbKTVGBIXJfoI70F1
+	qtq2v8dev7GkzgcW9JtLZTs4ue8RX0XOSsSeYmubskMy430Pypx/KSbGgyeHLd3QCE7z
+	0P961m1PQvaXSKUe+bKafzhJeQhSnCMgKWabIHo4CzeFqeVLQVjLfq5IpOYRO5lMXpXJ
+	i0hQ==
+Received: by 10.213.21.145 with SMTP id j17mr508323ebb.139.1330632459841;
+	Thu, 01 Mar 2012 12:07:39 -0800 (PST)
+Received: from debian.x201.phnet (71-233.197-178.cust.bluewin.ch.
+	[178.197.233.71])
+	by mx.google.com with ESMTPS id n17sm10982039eei.3.2012.03.01.12.07.36
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Thu, 01 Mar 2012 12:07:37 -0800 (PST)
+Message-ID: <4F4FD706.7030204@gmail.com>
+Date: Thu, 01 Mar 2012 21:07:34 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:8.0) Gecko/20120216 Icedove/8.0
+MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
 Subject: Re: grub-probe seems to be having problems
-Message-ID: <20120301200401.GF22241@caffeine.csclub.uwaterloo.ca>
 References: <20120301194758.GE22241@caffeine.csclub.uwaterloo.ca>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
 In-Reply-To: <20120301194758.GE22241@caffeine.csclub.uwaterloo.ca>
-User-Agent: Mutt/1.5.20 (2009-06-14)
-From: lsorense@csclub.uwaterloo.ca (Lennart Sorensen)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-X-Received-From: 129.97.134.17
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 209.85.215.169
+Cc: Lennart Sorensen <lsorense@csclub.uwaterloo.ca>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -39,92 +69,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 01 Mar 2012 20:04:29 -0000
+X-List-Received-Date: Thu, 01 Mar 2012 20:07:53 -0000
 
-On Thu, Mar 01, 2012 at 02:47:58PM -0500, Lennart Sorensen wrote:
+On 01.03.2012 20:47, Lennart Sorensen wrote:
 > root@rceng03new:~# /usr/sbin/grub-probe --device /dev/md1 --target=partmap
 > /usr/sbin/grub-probe: error: disk `mduuid/dc00bd3a0e9491bb0b66fa8b9246c2e8' not found.
-> 
+Is the uuid correct?
 > That seems wrong.
-> 
+>
 > So does:
-> 
+>
 > root@rceng03new:~# /usr/sbin/grub-probe --device /dev/md0 --target=partmap
 > /usr/sbin/grub-probe: error: Couldn't find physical volume `(null)'. Check your device.map.
-> 
-> root@rceng03new:~# cat /proc/mdstat 
-> Personalities : [raid1] [raid6] [raid5] [raid4] 
+The problem is that code stops scanning as soon as it detects enough 
+devices to read from RAID.
+> root@rceng03new:~# cat /proc/mdstat
+> Personalities : [raid1] [raid6] [raid5] [raid4]
 > md1 : active raid5 sdd3[4] sdc3[3](F) sda3[0] sdb3[1]
->       284773376 blocks super 1.2 level 5, 512k chunk, algorithm 2 [3/3] [UUU]
->       
+>        284773376 blocks super 1.2 level 5, 512k chunk, algorithm 2 [3/3] [UUU]
+>
 > md0 : active raid1 sdd2[2] sda2[0] sdb2[1]
->       976884 blocks super 1.2 [3/3] [UUU]
->       
-> unused devices: <none>
-> 
+>        976884 blocks super 1.2 [3/3] [UUU]
+>
+> unused devices:<none>
+>
 > grub-install never seems to generate a device.map file anymore either,
 > although --recheck happily deletes it for me.
-> 
+>
 > What is supposed to generate the /boot/grub/device.map these days?
+Nothing, it's not used by default anymore and its main use is manual 
+override.
 
-Some more raid details if it helps:
-
-root@rceng03new:~# mdadm --detail /dev/md0
-/dev/md0:
-        Version : 1.2
-  Creation Time : Wed Feb  8 14:39:24 2012
-     Raid Level : raid1
-     Array Size : 976884 (954.15 MiB 1000.33 MB)
-  Used Dev Size : 976884 (954.15 MiB 1000.33 MB)
-   Raid Devices : 3
-  Total Devices : 3
-    Persistence : Superblock is persistent
-
-    Update Time : Thu Mar  1 15:02:06 2012
-          State : clean
- Active Devices : 3
-Working Devices : 3
- Failed Devices : 0
-  Spare Devices : 0
-
-           Name : rceng03new:0  (local to host rceng03new)
-           UUID : 88d43dc8:2888fece:34c1486f:49caa398
-         Events : 74
-
-    Number   Major   Minor   RaidDevice State
-       0       8        2        0      active sync   /dev/sda2
-       1       8       18        1      active sync   /dev/sdb2
-       2       8       50        2      active sync   /dev/sdd2
-root@rceng03new:~# mdadm --detail /dev/md1
-/dev/md1:
-        Version : 1.2
-  Creation Time : Wed Feb  8 14:51:32 2012
-     Raid Level : raid5
-     Array Size : 284773376 (271.58 GiB 291.61 GB)
-  Used Dev Size : 142386688 (135.79 GiB 145.80 GB)
-   Raid Devices : 3
-  Total Devices : 3
-    Persistence : Superblock is persistent
-
-    Update Time : Thu Mar  1 15:02:44 2012
-          State : clean
- Active Devices : 3
-Working Devices : 3
- Failed Devices : 0
-  Spare Devices : 0
-
-         Layout : left-symmetric
-     Chunk Size : 512K
-
-           Name : rceng03new:1  (local to host rceng03new)
-           UUID : dc00bd3a:0e9491bb:0b66fa8b:9246c2e8
-         Events : 30538
-
-    Number   Major   Minor   RaidDevice State
-       0       8        3        0      active sync   /dev/sda3
-       1       8       19        1      active sync   /dev/sdb3
-       4       8       51        2      active sync   /dev/sdd3
 
 -- 
-Len Sorensen
+Regards
+Vladimir 'φ-coder/phcoder' Serbinenko
+
 
