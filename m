@@ -1,53 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1S364I-0006un-JW
-	for mharc-grub-devel@gnu.org; Thu, 01 Mar 2012 08:29:14 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:37322)
+	id 1S38pX-0001im-3J
+	for mharc-grub-devel@gnu.org; Thu, 01 Mar 2012 11:26:11 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:56958)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <Andreas.Vogel@anvo-it.de>) id 1S364B-0006uT-A2
-	for grub-devel@gnu.org; Thu, 01 Mar 2012 08:29:13 -0500
+	(envelope-from <gregoire.sutre@gmail.com>) id 1S38pB-0001eZ-Ea
+	for grub-devel@gnu.org; Thu, 01 Mar 2012 11:26:09 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <Andreas.Vogel@anvo-it.de>) id 1S3643-000146-LP
-	for grub-devel@gnu.org; Thu, 01 Mar 2012 08:29:06 -0500
-Received: from wp191.webpack.hosteurope.de ([80.237.132.198]:49921)
+	(envelope-from <gregoire.sutre@gmail.com>) id 1S38p9-0002q5-Ib
+	for grub-devel@gnu.org; Thu, 01 Mar 2012 11:25:49 -0500
+Received: from mail-we0-f169.google.com ([74.125.82.169]:57756)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <Andreas.Vogel@anvo-it.de>) id 1S3643-00012q-D7
-	for grub-devel@gnu.org; Thu, 01 Mar 2012 08:28:59 -0500
-Received: from p54ba6680.dip.t-dialin.net ([84.186.102.128]
-	helo=neptun.omega.ssw.de); authenticated
-	by wp191.webpack.hosteurope.de running ExIM with esmtpsa
-	(TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	id 1S3641-000380-DQ; Thu, 01 Mar 2012 14:28:57 +0100
-Received: from localhost (localhost [127.0.0.1])
-	by neptun.omega.ssw.de (Postfix) with ESMTP id 7DC16E180A8
-	for <grub-devel@gnu.org>; Thu,  1 Mar 2012 14:28:56 +0100 (CET)
-X-Virus-Scanned: amavisd-new at omega.ssw.de
-Received: from neptun.omega.ssw.de ([127.0.0.1])
-	by localhost (neptun.omega.ssw.de [127.0.0.1]) (amavisd-new, port 10024)
-	with ESMTP id 3tYWITICqy7o for <grub-devel@gnu.org>;
-	Thu,  1 Mar 2012 14:28:42 +0100 (CET)
-Received: from [192.168.2.43] (p640.fritz.box [192.168.2.43])
-	(using TLSv1 with cipher DHE-RSA-CAMELLIA256-SHA (256/256 bits))
-	(No client certificate requested)
-	by neptun.omega.ssw.de (Postfix) with ESMTP id 152CDE180A7
-	for <grub-devel@gnu.org>; Thu,  1 Mar 2012 14:28:42 +0100 (CET)
-Message-ID: <4F4F798E.3060101@anvo-it.de>
-Date: Thu, 01 Mar 2012 14:28:46 +0100
-From: Andreas Vogel <Andreas.Vogel@anvo-it.de>
-User-Agent: Mozilla/5.0 (Windows NT 5.1;
-	rv:10.0.2) Gecko/20120216 Thunderbird/10.0.2
+	(envelope-from <gregoire.sutre@gmail.com>) id 1S38p9-0002p3-5v
+	for grub-devel@gnu.org; Thu, 01 Mar 2012 11:25:47 -0500
+Received: by werj55 with SMTP id j55so634977wer.0
+	for <grub-devel@gnu.org>; Thu, 01 Mar 2012 08:25:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:subject
+	:content-type; bh=nHkONRXRAeEnyu7gnfWXu+cbLyGN1ahEMkdCFu9aQ+4=;
+	b=oCC+Hv+QIOt+hGKDYBltEBJ1szmuzLc5m/b3sXCkiJyMqp9n8HUXI8pJVGAU8oFa3R
+	w0KVxD7hBuuos/gDuoyIf/cabmtIB02HhlZFuoiuOIPzM7W8twOsw63J/tdf9nad0dCj
+	IKPgRpv03SD/7Q4wfw9uahAQNTd/eqWSryroY=
+Received: by 10.180.101.37 with SMTP id fd5mr3767995wib.1.1330619143959;
+	Thu, 01 Mar 2012 08:25:43 -0800 (PST)
+Received: from [147.210.128.95] (laptop-147-210-128-95.labri.fr.
+	[147.210.128.95])
+	by mx.google.com with ESMTPS id s8sm42746035wiz.8.2012.03.01.08.25.41
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Thu, 01 Mar 2012 08:25:42 -0800 (PST)
+Message-ID: <4F4FA304.3050903@gmail.com>
+Date: Thu, 01 Mar 2012 17:25:40 +0100
+From: =?UTF-8?B?R3LDqWdvaXJlIFN1dHJl?= <gregoire.sutre@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
+	rv:1.9.2.24) Gecko/20111114 Iceowl/1.0b2 Icedove/3.1.16
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [Q] Indentation rules for GRUB source code
-References: <4F4F6704.6090203@anvo-it.de> <4F4F6AC5.8060702@gmail.com>
-In-Reply-To: <4F4F6AC5.8060702@gmail.com>
-X-Enigmail-Version: 1.3.5
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-bounce-key: webpack.hosteurope.de; andreas.vogel@anvo-it.de; 1330608539;
-	8348cdbc; 
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Subject: [PATCH] Fix unused label/function warnings on NetBSD
+Content-Type: multipart/mixed; boundary="------------080303050300040601070607"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 80.237.132.198
+X-Received-From: 74.125.82.169
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -60,58 +51,62 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 01 Mar 2012 13:29:13 -0000
+X-List-Received-Date: Thu, 01 Mar 2012 16:26:09 -0000
 
-Thanks for clarification and the pointer to GCS.
+This is a multi-part message in MIME format.
+--------------080303050300040601070607
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Just for reference: the appropriate indentation setting for VIM is
+The attached patch fixes the following warnings when building GRUB on
+NetBSD (and probably other BSDs):
 
-     set tabstop=3D8 softtabstop=3D2 shiftwidth=3D2 noexpandtab
+util/getroot.c: In function 'grub_make_system_path_relative_to_its_root':
+util/getroot.c:2711:2: error: label 'parsedir' defined but not used
+util/getroot.c: At top level:
+util/getroot.c:1084:1: error: 'get_dm_uuid' defined but not used
+util/getroot.c:1119:1: error: 'grub_util_get_dm_abstraction' defined but not 
+used
 
-so that indentation is 2 spaces and each bunch of 8 spaces will be
-converted into a TAB char.
+Grégoire
 
-Andreas
+--------------080303050300040601070607
+Content-Type: text/x-patch;
+ name="patch-unused-label-function.diff"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment;
+ filename="patch-unused-label-function.diff"
+
+=== modified file 'util/getroot.c'
+--- util/getroot.c	2012-02-29 13:14:08 +0000
++++ util/getroot.c	2012-03-01 17:15:32 +0000
+@@ -1080,6 +1080,7 @@ grub_util_open_dm (const char *os_dev, s
+ 
+ #endif
+ 
++#ifdef __linux__
+ static char *
+ get_dm_uuid (const char *os_dev)
+ {
+@@ -1145,6 +1146,7 @@ grub_util_get_dm_abstraction (const char
+   return GRUB_DEV_ABSTRACTION_LVM;  
+ #endif
+ }
++#endif
+ 
+ #if defined (__FreeBSD__) || defined(__FreeBSD_kernel__)
+ #include <libgeom.h>
+@@ -2708,7 +2710,9 @@ grub_make_system_path_relative_to_its_ro
+     }
+ #endif
+ 
++#ifdef __linux__
+  parsedir:
++#endif
+   /* Remove trailing slashes, return empty string if root directory.  */
+   len = strlen (buf3);
+   while (len > 0 && buf3[len - 1] == '/')
 
 
-Am 01.03.2012 13:25, schrieb Vladimir '=CF=86-coder/phcoder' Serbinenko:
-> On 01.03.2012 13:09, Andreas Vogel wrote:
->> I tried to find all relevant docs and read what I've found (e.g.
->> grub-dev.texi), so please excuse me if this questions has been already=
-
->> answered somewhere.
->>
->> I would like to change and submit code for GRUB and from what i see
->> right now indentation of the code doesn't seem to follow any rules. Mo=
-st
->> of the time the visible indentation is 2 spaces which is either achiev=
-ed
->> by using a TAB (which needs that the editor is configured to show TABs=
-
->> as 2 spaces) or it's done by just using 2 spaces.
-> We use GNU identation as described in GCS
-> (http://www.gnu.org/prep/standards/)
-> and as is the default in emacs and "indent" except some imported code
-> which may follow other modes for practical reasons
->>
->> Regarding to what code I've seen until now, the indentation of quite a=
-
->> lot of code is messed up and makes reading more difficult.
-> Displays fine here in emacs
->> What are the preferred rules to follow when submitting changes or new
->> code regarding indentation?
-> Run indent on all new code.
->>
->> BTW, it might be a good idea to propose the TAB setting configurations=
-
->> for the most popular editors, e.g. I'm using vim right now.
-> it's the standard GNU one.
->> Andreas
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> https://lists.gnu.org/mailman/listinfo/grub-devel
->>
-
+--------------080303050300040601070607--
 
