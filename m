@@ -1,44 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1S38pX-0001im-3J
-	for mharc-grub-devel@gnu.org; Thu, 01 Mar 2012 11:26:11 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:56958)
+	id 1S3AsV-00027U-Gb
+	for mharc-grub-devel@gnu.org; Thu, 01 Mar 2012 13:37:23 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:46804)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <gregoire.sutre@gmail.com>) id 1S38pB-0001eZ-Ea
-	for grub-devel@gnu.org; Thu, 01 Mar 2012 11:26:09 -0500
+	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1S3AsQ-00025Z-Lq
+	for grub-devel@gnu.org; Thu, 01 Mar 2012 13:37:21 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <gregoire.sutre@gmail.com>) id 1S38p9-0002q5-Ib
-	for grub-devel@gnu.org; Thu, 01 Mar 2012 11:25:49 -0500
-Received: from mail-we0-f169.google.com ([74.125.82.169]:57756)
+	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1S3AsL-0008Of-36
+	for grub-devel@gnu.org; Thu, 01 Mar 2012 13:37:18 -0500
+Received: from caffeine.csclub.uwaterloo.ca ([129.97.134.17]:39409)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <gregoire.sutre@gmail.com>) id 1S38p9-0002p3-5v
-	for grub-devel@gnu.org; Thu, 01 Mar 2012 11:25:47 -0500
-Received: by werj55 with SMTP id j55so634977wer.0
-	for <grub-devel@gnu.org>; Thu, 01 Mar 2012 08:25:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:subject
-	:content-type; bh=nHkONRXRAeEnyu7gnfWXu+cbLyGN1ahEMkdCFu9aQ+4=;
-	b=oCC+Hv+QIOt+hGKDYBltEBJ1szmuzLc5m/b3sXCkiJyMqp9n8HUXI8pJVGAU8oFa3R
-	w0KVxD7hBuuos/gDuoyIf/cabmtIB02HhlZFuoiuOIPzM7W8twOsw63J/tdf9nad0dCj
-	IKPgRpv03SD/7Q4wfw9uahAQNTd/eqWSryroY=
-Received: by 10.180.101.37 with SMTP id fd5mr3767995wib.1.1330619143959;
-	Thu, 01 Mar 2012 08:25:43 -0800 (PST)
-Received: from [147.210.128.95] (laptop-147-210-128-95.labri.fr.
-	[147.210.128.95])
-	by mx.google.com with ESMTPS id s8sm42746035wiz.8.2012.03.01.08.25.41
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Thu, 01 Mar 2012 08:25:42 -0800 (PST)
-Message-ID: <4F4FA304.3050903@gmail.com>
-Date: Thu, 01 Mar 2012 17:25:40 +0100
-From: =?UTF-8?B?R3LDqWdvaXJlIFN1dHJl?= <gregoire.sutre@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.2.24) Gecko/20111114 Iceowl/1.0b2 Icedove/3.1.16
+	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1S3AsK-0008OU-Vr
+	for grub-devel@gnu.org; Thu, 01 Mar 2012 13:37:13 -0500
+Received: by caffeine.csclub.uwaterloo.ca (Postfix, from userid 20367)
+	id EA645DDB; Thu,  1 Mar 2012 13:37:10 -0500 (EST)
+Date: Thu, 1 Mar 2012 13:37:10 -0500
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: Frozen
+Message-ID: <20120301183710.GB22241@caffeine.csclub.uwaterloo.ca>
+References: <4F4C4CE8.6010001@gmail.com>
+	<20120228163932.GO13612@caffeine.csclub.uwaterloo.ca>
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Subject: [PATCH] Fix unused label/function warnings on NetBSD
-Content-Type: multipart/mixed; boundary="------------080303050300040601070607"
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 74.125.82.169
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <20120228163932.GO13612@caffeine.csclub.uwaterloo.ca>
+User-Agent: Mutt/1.5.20 (2009-06-14)
+From: lsorense@csclub.uwaterloo.ca (Lennart Sorensen)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-Received-From: 129.97.134.17
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -51,62 +41,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 01 Mar 2012 16:26:09 -0000
+X-List-Received-Date: Thu, 01 Mar 2012 18:37:22 -0000
 
-This is a multi-part message in MIME format.
---------------080303050300040601070607
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+On Tue, Feb 28, 2012 at 11:39:32AM -0500, Lennart Sorensen wrote:
+> I should do another powerpc build of trunk to make sure we got all the
+> warnings now.
 
-The attached patch fixes the following warnings when building GRUB on
-NetBSD (and probably other BSDs):
+gcc-4.4 -DHAVE_CONFIG_H -I. -I../../../grub-core -I..  -Wall -W -I../../../=
+include -I../include  -DGRUB_MACHINE_EMU=3D1 -DGRUB_MACHINE=3DPOWERPC_EMU -=
+DGRUB_TARGET_CPU_POWERPC=3D1 -m32 -DGRUB_FILE=3D\"normal/charset.c\" -I. -I=
+=2E./../../grub-core -I.. -I../../.. -I../../../include -I../include   -I..=
+/../../grub-core/lib/posix_wrap   -Os -Wall -W -Wshadow -Wold-style-declara=
+tion -Wold-style-definition -Wpointer-arith -Wundef -Wextra -Waddress -Warr=
+ay-bounds -Wattributes -Wbuiltin-macro-redefined -Wcast-align -Wchar-subscr=
+ipts -Wclobbered -Wcomment -Wcoverage-mismatch -Wdeprecated -Wdeprecated-de=
+clarations -Wdisabled-optimization -Wdiv-by-zero -Wempty-body -Wendif-label=
+s -Wfloat-equal -Wformat-contains-nul -Wformat-extra-args -Wformat-security=
+ -Wformat-y2k -Wignored-qualifiers -Wimplicit -Wimplicit-function-declarati=
+on -Wimplicit-int -Winit-self -Wint-to-pointer-cast -Winvalid-pch -Wunsafe-=
+loop-optimizations -Wlogical-op -Wmain -Wmissing-braces -Wmissing-field-ini=
+tializers -Wmissing-format-attribute -Wmissing-noreturn -Wmudflap -Wmultich=
+ar -Wnonnull -Woverflow -Wpacked-bitfield-compat -Wparentheses -Wpointer-ar=
+ith -Wpointer-to-int-cast -Wreturn-type -Wsequence-point -Wshadow -Wsign-co=
+mpare -Wstrict-aliasing -Wswitch -Wsync-nand -Wtrigraphs  -Wtype-limits -Wu=
+ndef -Wuninitialized -Wunknown-pragmas -Wunused -Wunused-function -Wunused-=
+label -Wunused-parameter -Wunused-value  -Wunused-variable -Wvariadic-macro=
+s -Wvolatile-register-var -Wwrite-strings -Wmissing-parameter-type -Wnested=
+-externs -Wstrict-prototypes -Wpointer-sign -g -Wredundant-decls -Wmissing-=
+prototypes -Wmissing-declarations -fno-dwarf2-cfi-asm -fno-asynchronous-unw=
+ind-tables -m32 -fno-stack-protector -Werror -DUSE_ASCII_FAILBACK=3D1 -DHAV=
+E_UNIFONT_WIDTHSPEC=3D1         -ffreestanding -fno-builtin -Wno-redundant-=
+decls   -c -o normal/normal_module-charset.o `test -f 'normal/charset.c' ||=
+ echo '../../../grub-core/'`normal/charset.c
+cc1: warnings being treated as errors
+=2E./../../grub-core/normal/charset.c: In function 'grub_bidi_line_logical_=
+to_visual':
+=2E./../../grub-core/normal/charset.c:636: error: cannot optimize possibly =
+infinite loops
 
-util/getroot.c: In function 'grub_make_system_path_relative_to_its_root':
-util/getroot.c:2711:2: error: label 'parsedir' defined but not used
-util/getroot.c: At top level:
-util/getroot.c:1084:1: error: 'get_dm_uuid' defined but not used
-util/getroot.c:1119:1: error: 'grub_util_get_dm_abstraction' defined but not 
-used
-
-Grégoire
-
---------------080303050300040601070607
-Content-Type: text/x-patch;
- name="patch-unused-label-function.diff"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment;
- filename="patch-unused-label-function.diff"
-
-=== modified file 'util/getroot.c'
---- util/getroot.c	2012-02-29 13:14:08 +0000
-+++ util/getroot.c	2012-03-01 17:15:32 +0000
-@@ -1080,6 +1080,7 @@ grub_util_open_dm (const char *os_dev, s
- 
- #endif
- 
-+#ifdef __linux__
- static char *
- get_dm_uuid (const char *os_dev)
- {
-@@ -1145,6 +1146,7 @@ grub_util_get_dm_abstraction (const char
-   return GRUB_DEV_ABSTRACTION_LVM;  
- #endif
- }
-+#endif
- 
- #if defined (__FreeBSD__) || defined(__FreeBSD_kernel__)
- #include <libgeom.h>
-@@ -2708,7 +2710,9 @@ grub_make_system_path_relative_to_its_ro
-     }
- #endif
- 
-+#ifdef __linux__
-  parsedir:
-+#endif
-   /* Remove trailing slashes, return empty string if root directory.  */
-   len = strlen (buf3);
-   while (len > 0 && buf3[len - 1] == '/')
-
-
---------------080303050300040601070607--
+--=20
+Len Sorensen
 
