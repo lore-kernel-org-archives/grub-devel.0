@@ -1,59 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1S343A-0001MN-5C
-	for mharc-grub-devel@gnu.org; Thu, 01 Mar 2012 06:19:56 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:41129)
+	id 1S34pb-00034k-HK
+	for mharc-grub-devel@gnu.org; Thu, 01 Mar 2012 07:09:59 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:54970)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S3432-0001L1-Le
-	for grub-devel@gnu.org; Thu, 01 Mar 2012 06:19:54 -0500
+	(envelope-from <Andreas.Vogel@anvo-it.de>) id 1S34pZ-00034d-3F
+	for grub-devel@gnu.org; Thu, 01 Mar 2012 07:09:58 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S3430-0005Ci-Nl
-	for grub-devel@gnu.org; Thu, 01 Mar 2012 06:19:48 -0500
-Received: from mail-ey0-f169.google.com ([209.85.215.169]:51018)
+	(envelope-from <Andreas.Vogel@anvo-it.de>) id 1S34pS-0008Ju-T9
+	for grub-devel@gnu.org; Thu, 01 Mar 2012 07:09:56 -0500
+Received: from wp191.webpack.hosteurope.de ([80.237.132.198]:34131)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S3430-0005C9-Er
-	for grub-devel@gnu.org; Thu, 01 Mar 2012 06:19:46 -0500
-Received: by eaal1 with SMTP id l1so153443eaa.0
-	for <grub-devel@gnu.org>; Thu, 01 Mar 2012 03:19:44 -0800 (PST)
-Received-SPF: pass (google.com: domain of phcoder@gmail.com designates
-	10.14.94.200 as permitted sender) client-ip=10.14.94.200; 
-Authentication-Results: mr.google.com;
-	spf=pass (google.com: domain of phcoder@gmail.com
-	designates 10.14.94.200 as permitted sender)
-	smtp.mail=phcoder@gmail.com;
-	dkim=pass header.i=phcoder@gmail.com
-Received: from mr.google.com ([10.14.94.200])
-	by 10.14.94.200 with SMTP id n48mr2823110eef.48.1330600784612 (num_hops
-	= 1); Thu, 01 Mar 2012 03:19:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=message-id:date:from:user-agent:mime-version:to:cc:subject
-	:references:in-reply-to:content-type:content-transfer-encoding;
-	bh=8zBOwERXBXtnuyQ4bPgMUd8ak9w/yD2JZTCptKVaNq4=;
-	b=CywbyUrpn4JLG3ncYpQAL64+ZKNve7lQABcpoQeLmim5DHwwKYyOElSARlCS0ub71b
-	k5xY0GAJ+c7Su8XUv3YN03iTkVxHaQVA0FjwHxABNV6f8FpTzZSXsjUednFfpamULKMr
-	uKBAidrV7rPVWHUlqwChgfa+1p+htsbRTjxZg=
-Received: by 10.14.94.200 with SMTP id n48mr2172115eef.48.1330600784495;
-	Thu, 01 Mar 2012 03:19:44 -0800 (PST)
-Received: from debian.x201.phnet (15-234.197-178.cust.bluewin.ch.
-	[178.197.234.15])
-	by mx.google.com with ESMTPS id i10sm6167120eea.8.2012.03.01.03.19.42
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Thu, 01 Mar 2012 03:19:43 -0800 (PST)
-Message-ID: <4F4F5B4C.1000204@gmail.com>
-Date: Thu, 01 Mar 2012 12:19:40 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:8.0) Gecko/20120216 Icedove/8.0
+	(envelope-from <Andreas.Vogel@anvo-it.de>) id 1S34pS-0008JJ-LZ
+	for grub-devel@gnu.org; Thu, 01 Mar 2012 07:09:50 -0500
+Received: from p54ba6680.dip.t-dialin.net ([84.186.102.128]
+	helo=neptun.omega.ssw.de); authenticated
+	by wp191.webpack.hosteurope.de running ExIM with esmtpsa
+	(TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	id 1S34pP-0000bD-H6; Thu, 01 Mar 2012 13:09:47 +0100
+Received: from localhost (localhost [127.0.0.1])
+	by neptun.omega.ssw.de (Postfix) with ESMTP id B08BCE180A8
+	for <grub-devel@gnu.org>; Thu,  1 Mar 2012 13:09:46 +0100 (CET)
+X-Virus-Scanned: amavisd-new at omega.ssw.de
+Received: from neptun.omega.ssw.de ([127.0.0.1])
+	by localhost (neptun.omega.ssw.de [127.0.0.1]) (amavisd-new, port 10024)
+	with ESMTP id ayps5d5yDJpY for <grub-devel@gnu.org>;
+	Thu,  1 Mar 2012 13:09:36 +0100 (CET)
+Received: from [192.168.2.43] (p640.fritz.box [192.168.2.43])
+	(using TLSv1 with cipher DHE-RSA-CAMELLIA256-SHA (256/256 bits))
+	(No client certificate requested)
+	by neptun.omega.ssw.de (Postfix) with ESMTP id 04247E180A7
+	for <grub-devel@gnu.org>; Thu,  1 Mar 2012 13:09:35 +0100 (CET)
+Message-ID: <4F4F6704.6090203@anvo-it.de>
+Date: Thu, 01 Mar 2012 13:09:40 +0100
+From: Andreas Vogel <Andreas.Vogel@anvo-it.de>
+User-Agent: Mozilla/5.0 (Windows NT 5.1;
+	rv:10.0.2) Gecko/20120216 Thunderbird/10.0.2
 MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: hello
-References: <20120301073738.1261aa19@f1r31c3r.f1r3b0x.f1r3w0rk>
-In-Reply-To: <20120301073738.1261aa19@f1r31c3r.f1r3b0x.f1r3w0rk>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Subject: [Q] Indentation rules for GRUB source code
+X-Enigmail-Version: 1.3.5
+Content-Type: text/plain; charset=ISO-8859-15
+Content-Transfer-Encoding: 7bit
+X-bounce-key: webpack.hosteurope.de; andreas.vogel@anvo-it.de; 1330603790;
+	8c16bd8d; 
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 209.85.215.169
-Cc: Chris C <chriscooper@coopertronix.com>
+X-Received-From: 80.237.132.198
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -66,38 +58,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 01 Mar 2012 11:19:54 -0000
+X-List-Received-Date: Thu, 01 Mar 2012 12:09:58 -0000
 
-On 01.03.2012 08:37, Chris C wrote:
-> Hi
->
-> I am sending a mail to access to the list.
-Subscription is here: lists.gnu.org/mailman/listinfo/grub-devel
->
-> I cant make head of tails to the new V2.0 beta0 code. Its very broken,
-Just "very broken" is utterly unconstructive. You need to be more 
-specific so we can discuss
-> compiles and runs well. Cant see why it mkconfig makes a grub.cfg.new
-> and no grub.cfg
-Becyause grub.cfg.new is checked for syntax errors before being copied 
-to grub.cfg
->
-> Want to get involved in the code and thought rather than we going
-> through file after file i would read up more on how you organise it
-> before all that.
-There is a developper manual.
-> Thanks
->
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+I tried to find all relevant docs and read what I've found (e.g.
+grub-dev.texi), so please excuse me if this questions has been already
+answered somewhere.
 
+I would like to change and submit code for GRUB and from what i see
+right now indentation of the code doesn't seem to follow any rules. Most
+of the time the visible indentation is 2 spaces which is either achieved
+by using a TAB (which needs that the editor is configured to show TABs
+as 2 spaces) or it's done by just using 2 spaces.
 
--- 
-Regards
-Vladimir 'φ-coder/phcoder' Serbinenko
+Regarding to what code I've seen until now, the indentation of quite a
+lot of code is messed up and makes reading more difficult.
 
+What are the preferred rules to follow when submitting changes or new
+code regarding indentation?
+
+BTW, it might be a good idea to propose the TAB setting configurations
+for the most popular editors, e.g. I'm using vim right now.
+
+Andreas
 
