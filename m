@@ -1,61 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1S3vIB-000283-2d
-	for mharc-grub-devel@gnu.org; Sat, 03 Mar 2012 15:10:59 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:52323)
+	id 1S3voQ-0007ah-Db
+	for mharc-grub-devel@gnu.org; Sat, 03 Mar 2012 15:44:18 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:45621)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S3vI5-00023N-UJ
-	for grub-devel@gnu.org; Sat, 03 Mar 2012 15:10:55 -0500
+	(envelope-from <Andreas.Vogel@anvo-it.de>) id 1S3voN-0007aS-BB
+	for grub-devel@gnu.org; Sat, 03 Mar 2012 15:44:16 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S3vI3-0004Fs-UB
-	for grub-devel@gnu.org; Sat, 03 Mar 2012 15:10:53 -0500
-Received: from mail-ee0-f41.google.com ([74.125.83.41]:33411)
+	(envelope-from <Andreas.Vogel@anvo-it.de>) id 1S3voL-0001ON-AU
+	for grub-devel@gnu.org; Sat, 03 Mar 2012 15:44:14 -0500
+Received: from wp191.webpack.hosteurope.de ([80.237.132.198]:56825)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S3vI3-0004FU-L4
-	for grub-devel@gnu.org; Sat, 03 Mar 2012 15:10:51 -0500
-Received: by eeke53 with SMTP id e53so1055135eek.0
-	for <grub-devel@gnu.org>; Sat, 03 Mar 2012 12:10:49 -0800 (PST)
-Received-SPF: pass (google.com: domain of phcoder@gmail.com designates
-	10.14.39.130 as permitted sender) client-ip=10.14.39.130; 
-Authentication-Results: mr.google.com;
-	spf=pass (google.com: domain of phcoder@gmail.com
-	designates 10.14.39.130 as permitted sender)
-	smtp.mail=phcoder@gmail.com;
-	dkim=pass header.i=phcoder@gmail.com
-Received: from mr.google.com ([10.14.39.130])
-	by 10.14.39.130 with SMTP id d2mr6874997eeb.84.1330805449789 (num_hops
-	= 1); Sat, 03 Mar 2012 12:10:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	bh=zIl6wBfx8o0+qzUHc/KBhRRf3xQEShQbBzLKZiwefqc=;
-	b=N5zQAYx3cf0ekPB8MV5Qetg1jgLJWIDSktLp1L/yCvTGiOMYIvKABzYMemZGNyw0RZ
-	yIo4P5i8t8Y/1MoHCAmjVW0gypoRgcQvdF4wfCnXOBP3XdnQXfAaj4aPaWvWYTw/sgig
-	m1cUy33g9QKVwLuUkbDin92epXHbK+uc7BZ3YS7CdmDpUCou/mEANWj9LQscTuRjIgsT
-	qpnugNTdK93kUTdHfqp1AauA/U69LRKUJ78rC0EFG7v4o33AcND7GShxxT5lVQl43hAl
-	6MGaGhQ0sLZe7HxwNwtW3ysATPd/Ka32G5onIUzfxEU4EO9nJO7Tp4UNox6cy4XQRvBr
-	OXQA==
-Received: by 10.14.39.130 with SMTP id d2mr5240406eeb.84.1330805449716;
-	Sat, 03 Mar 2012 12:10:49 -0800 (PST)
-Received: from debian.x201.phnet (127-109.62-81.cust.bluewin.ch.
-	[81.62.109.127])
-	by mx.google.com with ESMTPS id v51sm38371757eef.2.2012.03.03.12.10.48
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Sat, 03 Mar 2012 12:10:48 -0800 (PST)
-Message-ID: <4F527AC6.3010109@gmail.com>
-Date: Sat, 03 Mar 2012 21:10:46 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:8.0) Gecko/20120216 Icedove/8.0
+	(envelope-from <Andreas.Vogel@anvo-it.de>) id 1S3voK-0001Nz-TS
+	for grub-devel@gnu.org; Sat, 03 Mar 2012 15:44:13 -0500
+Received: from p54ba694b.dip.t-dialin.net ([84.186.105.75]
+	helo=neptun.omega.ssw.de); authenticated
+	by wp191.webpack.hosteurope.de running ExIM with esmtpsa
+	(TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	id 1S3voI-0000Wh-SS; Sat, 03 Mar 2012 21:44:10 +0100
+Received: from localhost (localhost [127.0.0.1])
+	by neptun.omega.ssw.de (Postfix) with ESMTP id 18294E180A8
+	for <grub-devel@gnu.org>; Sat,  3 Mar 2012 21:44:10 +0100 (CET)
+X-Virus-Scanned: amavisd-new at omega.ssw.de
+Received: from neptun.omega.ssw.de ([127.0.0.1])
+	by localhost (neptun.omega.ssw.de [127.0.0.1]) (amavisd-new, port 10024)
+	with ESMTP id ZqBWgA-Eto+P for <grub-devel@gnu.org>;
+	Sat,  3 Mar 2012 21:43:59 +0100 (CET)
+Received: from [192.168.3.102] (ANVOIT-2.fritz.box [192.168.2.21])
+	(using TLSv1 with cipher DHE-RSA-CAMELLIA256-SHA (256/256 bits))
+	(No client certificate requested)
+	by neptun.omega.ssw.de (Postfix) with ESMTP id E6EBCE180A7
+	for <grub-devel@gnu.org>; Sat,  3 Mar 2012 21:43:58 +0100 (CET)
+Message-ID: <4F528288.7030200@anvo-it.de>
+Date: Sat, 03 Mar 2012 21:43:52 +0100
+From: Andreas Vogel <Andreas.Vogel@anvo-it.de>
+User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64;
+	rv:10.0.2) Gecko/20120216 Thunderbird/10.0.2
 MIME-Version: 1.0
 To: grub-devel@gnu.org
-Subject: Re: Device instability, gettext and default
-References: <4F521E88.7070401@gmail.com> <4F527A21.4010108@anvo-it.de>
-In-Reply-To: <4F527A21.4010108@anvo-it.de>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Subject: [PATCH] Enhanced hotkey handling for menuentry
+Content-Type: multipart/mixed; boundary="------------090308070702040102050701"
+X-bounce-key: webpack.hosteurope.de; andreas.vogel@anvo-it.de; 1330807452;
+	31a08465; 
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 74.125.83.41
+X-Received-From: 80.237.132.198
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -68,24 +56,192 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 03 Mar 2012 20:10:55 -0000
+X-List-Received-Date: Sat, 03 Mar 2012 20:44:17 -0000
 
-On 03.03.2012 21:08, Andreas Vogel wrote:
->> +  menu_id = grub_strdup (id ? : menu_title);
-> I don't know about the policy for grub code regarding GNU compiler
-> extensions... at least you don't need in this place.
-We support only GCC. Any of its extensions available since 4.2 and not 
-too obscure can be used freely.
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
+This is a multi-part message in MIME format.
+--------------090308070702040102050701
+Content-Type: text/plain; charset=ISO-8859-15
+Content-Transfer-Encoding: 7bit
 
+Here is a small patch which enhances the hotkey handling for menu entries.
+        - new static function parse_key()
+        - hotkey aliases are now case insensitive
+        - additional hotkey aliases
+        - handling now <SHIFT> and <CTRL> modifiers for hotkeys
 
--- 
-Regards
-Vladimir 'φ-coder/phcoder' Serbinenko
+Any chance that this is included (Vladimir: taking into account that
+might do some work in these area anyway)? Any comments?
 
+Andreas
+
+--------------090308070702040102050701
+Content-Type: text/plain;
+ name="01-menuentry_enhanced_hotkeys.patch"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment;
+ filename="01-menuentry_enhanced_hotkeys.patch"
+
+------------------------------------------------------------
+revno: 4098
+committer: Andreas Vogel <Andreas.F.Vogel@gmail.com>
+branch nick: 01-menuentry_enhanced_hotkeys
+timestamp: Thu 2012-03-01 22:38:32 +0100
+message:
+  	* grub-core/commands/menuentry.c: enhanced hotkey handling:
+  	  - new static function parse_key()
+  	  - hotkey aliases are now case insensitive
+  	  - additional hotkey aliases
+  	  - handling now <SHIFT> and <CTRL> modifiers for hotkeys
+diff:
+=== modified file 'grub-core/commands/menuentry.c'
+--- grub-core/commands/menuentry.c	2012-02-26 16:28:05 +0000
++++ grub-core/commands/menuentry.c	2012-03-01 21:38:32 +0000
+@@ -45,24 +45,110 @@
+   int key;
+ } hotkey_aliases[] =
+   {
+-    {"backspace", '\b'},
+-    {"tab", '\t'},
+-    {"delete", GRUB_TERM_KEY_DC},
+-    {"insert", GRUB_TERM_KEY_INSERT},
+-    {"f1", GRUB_TERM_KEY_F1},
+-    {"f2", GRUB_TERM_KEY_F2},
+-    {"f3", GRUB_TERM_KEY_F3},
+-    {"f4", GRUB_TERM_KEY_F4},
+-    {"f5", GRUB_TERM_KEY_F5},
+-    {"f6", GRUB_TERM_KEY_F6},
+-    {"f7", GRUB_TERM_KEY_F7},
+-    {"f8", GRUB_TERM_KEY_F8},
+-    {"f9", GRUB_TERM_KEY_F9},
+-    {"f10", GRUB_TERM_KEY_F10},
+-    {"f11", GRUB_TERM_KEY_F11},
+-    {"f12", GRUB_TERM_KEY_F12},
++    { "backspace", '\b'},
++    { "tab",       '\t'},
++    { "delete",    GRUB_TERM_KEY_DC },
++    { "insert",    GRUB_TERM_KEY_INSERT },
++    { "up",        GRUB_TERM_KEY_UP },
++    { "down",      GRUB_TERM_KEY_DOWN },
++    { "left",      GRUB_TERM_KEY_LEFT },
++    { "right",     GRUB_TERM_KEY_RIGHT },
++    { "prev",      GRUB_TERM_KEY_PPAGE },
++    { "next",      GRUB_TERM_KEY_NPAGE },
++    { "home",      GRUB_TERM_KEY_HOME },
++    { "end",       GRUB_TERM_KEY_END },
++    { "f1",        GRUB_TERM_KEY_F1 },
++    { "f2",        GRUB_TERM_KEY_F2 },
++    { "f3",        GRUB_TERM_KEY_F3 },
++    { "f4",        GRUB_TERM_KEY_F4 },
++    { "f5",        GRUB_TERM_KEY_F5 },
++    { "f6",        GRUB_TERM_KEY_F6 },
++    { "f7",        GRUB_TERM_KEY_F7 },
++    { "f8",        GRUB_TERM_KEY_F8 },
++    { "f9",        GRUB_TERM_KEY_F9 },
++    { "f10",       GRUB_TERM_KEY_F10 },
++    { "f11",       GRUB_TERM_KEY_F11 },
++    { "f12",       GRUB_TERM_KEY_F12 },
+   };
+ 
++
++/* Parse the given string and return a GRUB_TERM key.
++   The given string can be one of the predefined key names (aliases),
++   otherwise the first character of the given str is taken as key.
++   Modifiers like "<SHIFT>" or "<CTRL>" are handled. They may appear
++   in any order but need to be in front of the alias or key.
++   Spaces between the modifiers and key are silently ignored.
++   Comparison with alias names is case independent. */
++
++static int
++parse_key (const char *string)
++{
++  char *str, *ptr, *keystr;
++  int key = 0;
++  int i;
++
++  if (string == 0 || *string == 0)
++    return 0;
++
++  str = grub_strdup (string);
++  if (!str)
++    return 0;
++
++#define STRING_CTRL  "<CTRL>"
++#define STRING_SHIFT "<SHIFT>"
++
++  /* check for CTRL modifier */
++  ptr = grub_strstr (str, STRING_CTRL);
++  if (ptr)
++  {
++    /* replace modifier string with spaces */
++    for (i = 0; i < grub_strlen (STRING_CTRL); i++)
++      *(ptr + i) = ' ';
++    key |= GRUB_TERM_CTRL;
++  }
++
++  /* check for SHIFT modifier */
++  ptr = grub_strstr (str, STRING_SHIFT);
++  if (ptr)
++  {
++    /* replace modifier string with spaces */
++    for (i = 0; i < grub_strlen (STRING_SHIFT); i++)
++      *(ptr + i) = ' ';
++    key |= GRUB_TERM_SHIFT;
++  }
++
++  /* remove/zero trailing spaces */
++  for (ptr = str + grub_strlen (str) - 1; ptr >= str && *ptr == ' '; ptr--)
++  *ptr = 0;
++
++  /* skip leading spaces */
++  for (ptr = str; *ptr == ' '; ptr++) /*NOTHING*/;
++
++  /* the remaining chars are the real key string */
++  keystr = ptr;
++
++  /* check if the key string is an alias name */
++  for (i = 0; i < ARRAY_SIZE (hotkey_aliases); i++)
++  {
++    /* case is not significant for key aliases */
++    if (grub_strcasecmp (keystr, hotkey_aliases[i].name) == 0)
++    {
++      key |= hotkey_aliases[i].key;
++      break;
++    }
++  }
++
++  if (i == ARRAY_SIZE (hotkey_aliases))
++  {
++    /* no alias matched, so use the first char in the given string as the key */
++    key |= keystr[0];
++  }
++
++  grub_free (str);
++
++  return key;
++}
++
+ /* Add a menu entry to the current menu context (as given by the environment
+    variable data slot `menu').  As the configuration file is read, the script
+    parser calls this when a menu entry is to be created.  */
+@@ -117,17 +203,7 @@
+     }
+ 
+   if (hotkey)
+-    {
+-      unsigned i;
+-      for (i = 0; i < ARRAY_SIZE (hotkey_aliases); i++)
+-	if (grub_strcmp (hotkey, hotkey_aliases[i].name) == 0)
+-	  {
+-	    menu_hotkey = hotkey_aliases[i].key;
+-	    break;
+-	  }
+-      if (i == ARRAY_SIZE (hotkey_aliases))
+-	menu_hotkey = hotkey[0];
+-    }
++    menu_hotkey = parse_key (hotkey);
+ 
+   if (! argc)
+     {
+
+--------------090308070702040102050701--
 
