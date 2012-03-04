@@ -1,62 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1S4C8s-0005wT-58
-	for mharc-grub-devel@gnu.org; Sun, 04 Mar 2012 09:10:30 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:43916)
+	id 1S4CFR-0007Db-Cw
+	for mharc-grub-devel@gnu.org; Sun, 04 Mar 2012 09:17:17 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:50132)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S4C8p-0005uw-56
-	for grub-devel@gnu.org; Sun, 04 Mar 2012 09:10:28 -0500
+	(envelope-from <f1r31c3r@gmail.com>) id 1S4CFP-0007DQ-CW
+	for grub-devel@gnu.org; Sun, 04 Mar 2012 09:17:16 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S4C8m-0006CA-E7
-	for grub-devel@gnu.org; Sun, 04 Mar 2012 09:10:26 -0500
-Received: from mail-ee0-f41.google.com ([74.125.83.41]:40944)
+	(envelope-from <f1r31c3r@gmail.com>) id 1S4CFN-00070L-LZ
+	for grub-devel@gnu.org; Sun, 04 Mar 2012 09:17:14 -0500
+Received: from mail-ww0-f49.google.com ([74.125.82.49]:50233)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S4C8m-0006Bx-4y
-	for grub-devel@gnu.org; Sun, 04 Mar 2012 09:10:24 -0500
-Received: by eeke53 with SMTP id e53so1213558eek.0
-	for <grub-devel@gnu.org>; Sun, 04 Mar 2012 06:10:22 -0800 (PST)
-Received-SPF: pass (google.com: domain of phcoder@gmail.com designates
-	10.213.13.72 as permitted sender) client-ip=10.213.13.72; 
-Authentication-Results: mr.google.com;
-	spf=pass (google.com: domain of phcoder@gmail.com
-	designates 10.213.13.72 as permitted sender)
-	smtp.mail=phcoder@gmail.com;
-	dkim=pass header.i=phcoder@gmail.com
-Received: from mr.google.com ([10.213.13.72])
-	by 10.213.13.72 with SMTP id b8mr1371082eba.150.1330870222150 (num_hops
-	= 1); Sun, 04 Mar 2012 06:10:22 -0800 (PST)
+	(envelope-from <f1r31c3r@gmail.com>) id 1S4CFN-000708-Cu
+	for grub-devel@gnu.org; Sun, 04 Mar 2012 09:17:13 -0500
+Received: by wgbdr1 with SMTP id dr1so1118269wgb.30
+	for <grub-devel@gnu.org>; Sun, 04 Mar 2012 06:17:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:cc:subject
-	:references:in-reply-to:content-type:content-transfer-encoding;
-	bh=ZZtQz3uUprZg2XOJV/p+TcsE70B1gXplhMLaDVCtmW4=;
-	b=obT7fRlIcypBW7H8lJ7XVTC59BCPaP3ojG/4YPt1LxLtFkUhE3FkmRZYva7voAWq7U
-	vnwFEaKFwCdxYFJYDV73lrrdZSMmSyhBMLe6j6GC6eBRxFLyfHw+QellD+Hz0YfH4wJD
-	HshwY5jv0Cv2Rhp/WSSer3dJX7QZ3pUWiCoIG83vx0WM+7VaHY42B9PbIiJvhI2315Wi
-	1SuEu07roIqBzHMSrvt0npcH3weOIup1jh1/nmHxc0czvRYSKPWLudcMH+lfHowVU3sS
-	Q1xTeKC7IXEnHr8TRvNYYh7OCo7hanmMXSVqijEz4HRklQiqPEfZMZxrtludBn8G5B1x
-	zGTQ==
-Received: by 10.213.13.72 with SMTP id b8mr1050065eba.150.1330870222072;
-	Sun, 04 Mar 2012 06:10:22 -0800 (PST)
-Received: from debian.x201.phnet (220-15.62-81.cust.bluewin.ch. [81.62.15.220])
-	by mx.google.com with ESMTPS id n55sm8608243eef.6.2012.03.04.06.10.20
+	h=date:from:to:subject:message-id:organization:x-mailer:mime-version
+	:content-type; bh=sOaAGC53ug3HM9V6hjdwsUDQ0nuynIceCSDxQVLO+H4=;
+	b=VLoYLc4xEoPnpLU43RmoaX7HCqXixrcdLpTByrdf2cBPqQKkpwbdkzolDdq5sRinEa
+	J0+iFxo25ZQ5Cu5+d4UpemVR3L2cTz7IRyuPqH31npQ5TK2ezoamAS+j6AlCuLnam+ho
+	V8r7kX2TVB6n9H8/Rzv3OXK0kbBC2hDbXIxGcbp45b4w5ndjla0BInnOv9z9HSKsXai4
+	w6v62kZ9O/3VM4DpJpVHUtuozE9Mr7avxqyZe3fCFXZIKH6DXEi9LRP9AdQa9gkcas+u
+	EpinhptJj3bxsgt+dQzMUYEB5W3Sy5bjwBrfiMFihkwr0+t8uD5QzoQIbE2BsqeRZz6C
+	9xvw==
+Received: by 10.180.90.225 with SMTP id bz1mr7431051wib.5.1330870630877;
+	Sun, 04 Mar 2012 06:17:10 -0800 (PST)
+Received: from f1r31c3r.f1r3b0x.f1r3w0rk
+	(cpc14-shep11-2-0-cust225.8-3.cable.virginmedia.com. [86.24.151.226])
+	by mx.google.com with ESMTPS id s8sm15045927wiz.8.2012.03.04.06.17.10
 	(version=TLSv1/SSLv3 cipher=OTHER);
-	Sun, 04 Mar 2012 06:10:21 -0800 (PST)
-Message-ID: <4F5377CA.4020709@gmail.com>
-Date: Sun, 04 Mar 2012 15:10:18 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:8.0) Gecko/20120216 Icedove/8.0
-MIME-Version: 1.0
-To: Andreas Vogel <Andreas.Vogel@anvo-it.de>
-Subject: Re: [PATCH] Making exported variables really global
-References: <4F536941.8070805@anvo-it.de> <4F536B8A.6060501@gmail.com>
-	<4F537261.3070402@anvo-it.de>
-In-Reply-To: <4F537261.3070402@anvo-it.de>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+	Sun, 04 Mar 2012 06:17:10 -0800 (PST)
+Date: Sun, 4 Mar 2012 14:16:52 +0000
+From: Chris C <f1r31c3r@gmail.com>
+To: grub-devel@gnu.org
+Subject: hey all
+Message-ID: <20120304141652.3ca9870b@f1r31c3r.f1r3b0x.f1r3w0rk>
+Organization: CooperTronix
+X-Mailer: Claws Mail 3.7.10 (GTK+ 2.24.8; i686-pc-linux-gnu)
+Mime-Version: 1.0
+Content-Type: multipart/signed; micalg=PGP-SHA1;
+	boundary="Sig_/37HySi1mWloshXxUI5YxyEn";
+	protocol="application/pgp-signature"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 74.125.83.41
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
+X-Received-From: 74.125.82.49
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -69,41 +56,60 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 04 Mar 2012 14:10:28 -0000
+X-List-Received-Date: Sun, 04 Mar 2012 14:17:16 -0000
 
-On 04.03.2012 14:47, Andreas Vogel wrote:
-> Am 04.03.2012 14:18, schrieb Vladimir 'φ-coder/phcoder' Serbinenko:
->> On 04.03.2012 14:08, Andreas Vogel wrote:
->>> Hi all,
->>>
->>> This tiny patch makes exported variables really global. Right now
->>> exported variables are set in the context of a submenu when running it.
->>> But any changes to those vars are lost when leaving the submenu. This
->>> patch sets and exports all vars in the calling context for the submenu
->>> which are exported in the context of the submenu.
->> We follow the bash behaviour. And the bash behaviour is exactly what
->> GRUB does:
->> phcoder@debian.x201.phnet:14:15:11:~/grub2/bzr/mainline$ bash
->> phcoder@debian.x201.phnet:14:15:15:~/grub2/bzr/mainline$ export XYZ=x
->> phcoder@debian.x201.phnet:14:15:19:~/grub2/bzr/mainline$ exit
->> phcoder@debian.x201.phnet:14:15:20:~/grub2/bzr/mainline$ echo $XYZ
->>
->> phcoder@debian.x201.phnet:14:15:24:~/grub2/bzr/mainline$
->>
-> I understand your point, but IMHO we do need to be able to set global
-> vars in submenus, that's my patch about.
->
-> Otherwise how can you use a "Settings..." submenu to configure
-> environment variables which are used by other menu entries for booting?
-> The analogy with bash is not useful here.
-We can add a command with traits of both "menuentry" (same context, same 
-menu) and "submenu" (new context, new menu), sth like submemu_source 
-(same context, new menu)
->
+--Sig_/37HySi1mWloshXxUI5YxyEn
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: quoted-printable
 
 
--- 
-Regards
-Vladimir 'φ-coder/phcoder' Serbinenko
+Hi
 
+I is new here and thought it would be a good idea to contribute to the
+project seen as i been using grub for so long.
+
+Not sure what the current status or idea is for setting the install
+environment, eg qemu, multiboot, pc etc. There is lots of junk info
+floating around the net concerning Bios GPT partitions. Some say the
+bios ef02 partition needs be setup at sector 1 or it wont work, some
+soy there should be a space around this partition. Others say that
+gparted blats the gpt table so it wont work with bios gpt boot.=20
+
+I have tested it on a 2tb drive in every way shape or form and as long
+as the partition is made and set to ef02 grub works on it.=20
+
+Major problem for grub >=3DV1.99 is setting the platform its to be
+installed on. I dont think it can be done automatically. I set it as a
+parameter, moded the grub2-install script and made it so i add
+grub2-install --platform=3Dpcgpt --no-floppy /dev/xxx
+
+Not sure if thats the best way to do it. Unfortunately i only did it
+for my platform so its the only option it works for, i was just
+testing it really.
+
+I see that grub2.0beta has the platform specified under the
+transform=3D"s,grub,grub2,"=20
+so that sends my idea out the window lol.=20
+
+There is no user output telling the user in anyway that there
+installing in i386-qemu platform etc.
+
+I find most aspect generally very stable indeed. Some very good work on
+this version of grub. Good job
+
+--=20
+
+--Sig_/37HySi1mWloshXxUI5YxyEn
+Content-Type: application/pgp-signature; name=signature.asc
+Content-Disposition: attachment; filename=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2.0.17 (GNU/Linux)
+
+iEYEARECAAYFAk9TeWEACgkQj+uNvSvCjRGkJACffXW+woGu+rRI058C35Mhuc1q
+jKYAoJVHzxtIB3wX0W7lyqymXXy0Ewb0
+=+Peu
+-----END PGP SIGNATURE-----
+
+--Sig_/37HySi1mWloshXxUI5YxyEn--
 
