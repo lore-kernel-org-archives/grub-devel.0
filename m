@@ -1,64 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1S4K9r-0001UO-Pt
-	for mharc-grub-devel@gnu.org; Sun, 04 Mar 2012 17:44:03 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:32959)
+	id 1S4KEu-00024L-Qf
+	for mharc-grub-devel@gnu.org; Sun, 04 Mar 2012 17:49:16 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:38255)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <futur.andy@googlemail.com>) id 1S4K9p-0001TP-4P
-	for grub-devel@gnu.org; Sun, 04 Mar 2012 17:44:02 -0500
+	(envelope-from <Andreas.Vogel@anvo-it.de>) id 1S4KEs-00024F-Jk
+	for grub-devel@gnu.org; Sun, 04 Mar 2012 17:49:16 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <futur.andy@googlemail.com>) id 1S4K9n-0002Zs-54
-	for grub-devel@gnu.org; Sun, 04 Mar 2012 17:44:00 -0500
-Received: from mail-ee0-f41.google.com ([74.125.83.41]:54496)
+	(envelope-from <Andreas.Vogel@anvo-it.de>) id 1S4KEq-0003KG-Ee
+	for grub-devel@gnu.org; Sun, 04 Mar 2012 17:49:14 -0500
+Received: from wp191.webpack.hosteurope.de ([80.237.132.198]:56104)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <futur.andy@googlemail.com>) id 1S4K9m-0002Z7-Rt
-	for grub-devel@gnu.org; Sun, 04 Mar 2012 17:43:59 -0500
-Received: by eeke53 with SMTP id e53so1317957eek.0
-	for <grub-devel@gnu.org>; Sun, 04 Mar 2012 14:43:56 -0800 (PST)
-Received-SPF: pass (google.com: domain of futur.andy@googlemail.com designates
-	10.213.30.16 as permitted sender) client-ip=10.213.30.16; 
-Authentication-Results: mr.google.com; spf=pass (google.com: domain of
-	futur.andy@googlemail.com designates 10.213.30.16 as permitted
-	sender) smtp.mail=futur.andy@googlemail.com;
-	dkim=pass header.i=futur.andy@googlemail.com
-Received: from mr.google.com ([10.213.30.16])
-	by 10.213.30.16 with SMTP id s16mr1706521ebc.177.1330901036689
-	(num_hops = 1); Sun, 04 Mar 2012 14:43:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=googlemail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	bh=CiHdNl0wvyQWXQraTxbjySZESy2nFnP9hvT+9oJvcq0=;
-	b=rE3OwBKs4oOsIyPDUQcU0TrZjbwNT63+YynDA27CYQ8fM9E31RNcJPYlxhrqgSaRv2
-	k1dYHPva/h/qkffDZPt/zaCUPUKRGsAQkGSRK7mIta344WtTjd10yUEEctwGAYHrca8W
-	vH/1SEy5z6aVAjmj/dOEzQYFBFkC578+fkRnUDHT3zXUtnYIOenT25yA1Vwi9+baJNqQ
-	y1dqlf3Iljo8StpNRSjTRdtB7lF8Qxjs/2OuSEC/W3ZHMO2RJD1dtjGVUv8XJx1dmFz4
-	1p7XvQPG954R0ZjI5zA4roMeNX1EAjJl35z01Bg0d+Xsagy7tvZjN+yOGTbUxT/gmDHj
-	aNBQ==
-Received: by 10.213.30.16 with SMTP id s16mr1291100ebc.177.1330901036614;
-	Sun, 04 Mar 2012 14:43:56 -0800 (PST)
-Received: from [192.168.178.55] (p5091D536.dip.t-dialin.net. [80.145.213.54])
-	by mx.google.com with ESMTPS id d54sm7834827eei.9.2012.03.04.14.43.55
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Sun, 04 Mar 2012 14:43:55 -0800 (PST)
-Message-ID: <4F53F029.5090103@googlemail.com>
-Date: Sun, 04 Mar 2012 23:43:53 +0100
-From: Andreas Born <futur.andy@googlemail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:10.0.2) Gecko/20120220 Thunderbird/10.0.2
+	(envelope-from <Andreas.Vogel@anvo-it.de>) id 1S4KEq-0003KC-4j
+	for grub-devel@gnu.org; Sun, 04 Mar 2012 17:49:12 -0500
+Received: from p54ba7a6e.dip.t-dialin.net ([84.186.122.110]
+	helo=neptun.omega.ssw.de); authenticated
+	by wp191.webpack.hosteurope.de running ExIM with esmtpsa
+	(TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	id 1S4KEo-0008Mw-HK; Sun, 04 Mar 2012 23:49:10 +0100
+Received: from localhost (localhost [127.0.0.1])
+	by neptun.omega.ssw.de (Postfix) with ESMTP id 74F67E180A8;
+	Sun,  4 Mar 2012 23:49:09 +0100 (CET)
+X-Virus-Scanned: amavisd-new at omega.ssw.de
+Received: from neptun.omega.ssw.de ([127.0.0.1])
+	by localhost (neptun.omega.ssw.de [127.0.0.1]) (amavisd-new, port 10024)
+	with ESMTP id ISDPAaPVyoxF; Sun,  4 Mar 2012 23:48:58 +0100 (CET)
+Received: from [192.168.2.43] (p640.fritz.box [192.168.2.43])
+	(using TLSv1 with cipher DHE-RSA-CAMELLIA256-SHA (256/256 bits))
+	(No client certificate requested)
+	by neptun.omega.ssw.de (Postfix) with ESMTP id 58434E180A7;
+	Sun,  4 Mar 2012 23:48:58 +0100 (CET)
+Message-ID: <4F53F155.5010104@anvo-it.de>
+Date: Sun, 04 Mar 2012 23:48:53 +0100
+From: Andreas Vogel <Andreas.Vogel@anvo-it.de>
+User-Agent: Mozilla/5.0 (Windows NT 5.1;
+	rv:10.0.2) Gecko/20120216 Thunderbird/10.0.2
 MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: Frozen
-References: <4F4C4CE8.6010001@gmail.com>
-	<20120228163932.GO13612@caffeine.csclub.uwaterloo.ca>
-	<20120301183710.GB22241@caffeine.csclub.uwaterloo.ca>
-	<20120301191517.GC22241@caffeine.csclub.uwaterloo.ca>
-	<4F535D59.2080704@gmail.com>
-In-Reply-To: <4F535D59.2080704@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH] Making exported variables really global
+References: <4F536941.8070805@anvo-it.de> <4F536B8A.6060501@gmail.com>
+	<4F537261.3070402@anvo-it.de> <4F5377CA.4020709@gmail.com>
+	<4F539556.4070709@anvo-it.de> <4F53AC9D.7080108@anvo-it.de>
+	<4F53D8B7.5010205@googlemail.com>
+In-Reply-To: <4F53D8B7.5010205@googlemail.com>
+X-Enigmail-Version: 1.3.5
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+X-bounce-key: webpack.hosteurope.de; andreas.vogel@anvo-it.de; 1330901352;
+	d82c9ee4; 
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 74.125.83.41
+X-Received-From: 80.237.132.198
+Cc: Andreas Born <futur.andy@googlemail.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -71,57 +63,93 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 04 Mar 2012 22:44:02 -0000
+X-List-Received-Date: Sun, 04 Mar 2012 22:49:16 -0000
 
-Am 04.03.2012 13:17, schrieb Vladimir 'φ-coder/phcoder' Serbinenko:
-> You forget the case line_start = 0. Please try:
-> -        for (i = k - 1; i > (signed) line_start - 1 && i >= 0;
-> +        for (i = k - 1; i >= 0 && (unsigned) i >= line_start; 
 
-Fixes it here with gcc 4.5.2. But now getting:
-gcc -DHAVE_CONFIG_H -I. -I..  -Wall -W -I../include -I../include  
--DGRUB_MACHINE_PCBIOS=1 -DGRUB_MACHINE=I386_PC -DGRUB_TARGET_CPU_I386=1 
--m32 -nostdinc -isystem 
-/usr/lib64/gcc/x86_64-slackware-linux/4.5.2/include 
--DGRUB_FILE=\"video/bitmap_scale.c\" -I. -I. -I.. -I.. -I../include 
--I../include     -Os -Wall -W -Wshadow -Wold-style-declaration 
--Wold-style-definition -Wpointer-arith -Wundef -Wextra -Waddress 
--Warray-bounds -Wattributes -Wbuiltin-macro-redefined -Wcast-align 
--Wchar-subscripts -Wclobbered -Wcomment -Wcoverage-mismatch -Wdeprecated 
--Wdeprecated-declarations -Wdisabled-optimization -Wdiv-by-zero 
--Wempty-body -Wendif-labels -Wfloat-equal -Wformat-contains-nul 
--Wformat-extra-args -Wformat-security -Wformat-y2k -Wignored-qualifiers 
--Wimplicit -Wimplicit-function-declaration -Wimplicit-int -Winit-self 
--Wint-to-pointer-cast -Winvalid-pch -Wunsafe-loop-optimizations 
--Wlogical-op -Wmain -Wmissing-braces -Wmissing-field-initializers 
--Wmissing-format-attribute -Wmissing-noreturn -Wmudflap -Wmultichar 
--Wnonnull -Woverflow -Wpacked-bitfield-compat -Wparentheses 
--Wpointer-arith -Wpointer-to-int-cast -Wreturn-type -Wsequence-point 
--Wshadow -Wsign-compare -Wstrict-aliasing -Wswitch -Wsync-nand 
--Wtrigraphs  -Wtype-limits -Wundef -Wuninitialized -Wunknown-pragmas 
--Wunused -Wunused-function -Wunused-label -Wunused-parameter 
--Wunused-value  -Wunused-variable -Wvariadic-macros 
--Wvolatile-register-var -Wwrite-strings -Wmissing-parameter-type 
--Wnested-externs -Wstrict-prototypes -Wpointer-sign -g -Wredundant-decls 
--Wmissing-prototypes -Wmissing-declarations -falign-jumps=1 
--falign-loops=1 -falign-functions=1 -mno-mmx -mno-sse -mno-sse2 
--mno-3dnow -fno-dwarf2-cfi-asm -fno-asynchronous-unwind-tables -m32 
--fno-stack-protector -mno-stack-arg-probe -Werror   -mrtd 
--mregparm=3       -ffreestanding   -MT 
-video/bitmap_scale_module-bitmap_scale.o -MD -MP -MF 
-video/.deps-core/bitmap_scale_module-bitmap_scale.Tpo -c -o 
-video/bitmap_scale_module-bitmap_scale.o `test -f 'video/bitmap_scale.c' 
-|| echo './'`video/bitmap_scale.c
-distcc[1015] ERROR: compile /home/shador/.ccache/tmp/linux.tmp.nyx.927.i 
-on localhost failed
-cc1: warnings being treated as errors
-loader/i386/linux.c: In function 'grub_cmd_linux':
-loader/i386/linux.c:292:13: error: cannot optimize possibly infinite loops
-make[3]: *** [loader/i386/linux_module-linux.o] Error 1
+First of all thanks for your detailed comment.
 
-Suggestion:
--    for (; err && *align >= min_align; (*align)--)
-+    for (; err && *align + 1 > min_align; (*align)--)
+Am 04.03.2012 22:03, schrieb Andreas Born:
+> Am 04.03.2012 18:55, schrieb Andreas Vogel:
+>> Please let me summarize this issue after thinking about it again:
+>>
+>> Right now the submenu command opens a new context. All exported vars in
+>> the parent context are also exported to the new context of the submenu.
+>> This is the same behaviour like for Unix shells. The menuentry command
+>> doesn't open a new context, it runs in the context of the caller.
+>>
+>> For submenus there are 3 possibilities for how to behave:
+>>
+>> 1) Create a new context and run the submenu in the new context. After
+>> exiting the submenu, all variables in the submenu context are lost (this
+>> is the current behavior).
+> Personally, I like that solution best.
+> What's the problem? Currently there's no way and absolutely no way to
+> reliably get data from a submenu to a parent menu. This makes it
+> impossible to use submenus e.g. for settings menus.
+> By sharing the context this would not only be consistent with
+> menuentries but while significantly improving the situation it can't
+> cause any major harm. In case somebody relies on variables being
+> local, I'm pretty sure there's always a solution to achieve similar
+> behaviour by multiple variables. So making the context shared wouldn't
+> create any real troubles. But the way it is now - separate context for
+> submenu - does create problems. For example no settings menus and
+> there's no solution for that need at all! As in my opinion this is a
+> major applications for submenus something should be done about it.
+It seems you are missing the point here. Option 1) describes the
+situation like it is right now and means not to change the code and not
+being able to have submenus which are able to set variables in the
+callers context. As far as I understood Vladimirs first answer, there is
+already some kind of common understanding that this is something what
+should be changed in the future.
 
-That's the last one I get with my version of gcc.
+>> 2) Don't create a new context and run the submenu in the same context as
+>> the caller. This would be the same behavior as for menuentry commands.
+>> This can be implemented by having a separate submenu command (e.g.
+>> submenu_source, or submenu_shared) or introducing a new submenu option
+>> (e.g. --shared 0| 1).
+> While I could live with such a solution, it seems just flawed to me.
+> Such a construct introduces unecessary complexity and inconsistency.
+> If there's such a switch for submenus why shouldn't there be one for
+> source, menuentry, ...?
+> As pointed out previously a separated context offers pretty much
+> nothing that's not possible with a shared one, so in most cases
+> --shared 1 would be fine. But having to write every time --shared 1
+> after a submenu or submenu_shared is quite cluttered. The use of such
+> constructs doesn't create the impression of a well designed language
+> for my part either.
+As far as I understood your comment, you're voting for option 2) but
+without needing to specify that the context should be shared with the
+calling context. In other words sharing the context should be enabled by
+default. Right?
+
+>> 3) Create a new context for the submenu. On exit all exported
+>> environment variables in the submenu context are exported to the context
+>> of the caller. By this you have the advantage that all local
+>> (unexported) variables in the submenu context are really local, even for
+>> further submenu entries in the submenu, but all exported variables are
+>> global for the whole menu tree. Like for option 2) this can be achieved
+>> by establishing a new command or using an new option for the submenu
+>> command. But this behavior can also be the default behavior for submenus
+>> without the need to be able to enable/disable it.
+> I don't really like this one. It introduces a completely new and
+> complicated behaviour, which is not commonly found among other
+> software, especially not with bash.
+> I see the risk that even with very good documentation, this
+> implementation leads to unexpected results. And I think it could
+> happen that users won't be able to understand what's causing the
+> problems because shared and local variables are mixed. Such
+> unintuitive solutions should be avoided wherever possible and there
+> are two other possibilities which are in my view much better.
+The rule for this option is very simple and can be expressed in one
+sentence: "Regarding the menu system, all exported variables have a
+global scope."
+BTW, right now GRUB makes a difference between local (unexported) and
+global (exported) vars: global vars are "handed over" to the context of
+submenus, local vars not. Options 3) just enhances this paradigm and
+treats global vars as read/write instead of readonly.
+The comparison with bash is senseless - we are talking about a menu
+system and not about subshells in general.
+
+Andreas
+
 
