@@ -1,64 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1S4ANg-0008Vb-Tt
-	for mharc-grub-devel@gnu.org; Sun, 04 Mar 2012 07:17:40 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:59008)
+	id 1S4ATu-0002lq-Hh
+	for mharc-grub-devel@gnu.org; Sun, 04 Mar 2012 07:24:06 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:42718)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S4ANe-0008VS-Gu
-	for grub-devel@gnu.org; Sun, 04 Mar 2012 07:17:39 -0500
+	(envelope-from <Andreas.Vogel@anvo-it.de>) id 1S4ATs-0002lf-2g
+	for grub-devel@gnu.org; Sun, 04 Mar 2012 07:24:05 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S4ANc-0003dr-H4
-	for grub-devel@gnu.org; Sun, 04 Mar 2012 07:17:38 -0500
-Received: from mail-ey0-f169.google.com ([209.85.215.169]:49021)
+	(envelope-from <Andreas.Vogel@anvo-it.de>) id 1S4ATq-0004d9-0o
+	for grub-devel@gnu.org; Sun, 04 Mar 2012 07:24:03 -0500
+Received: from wp191.webpack.hosteurope.de ([80.237.132.198]:35962)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S4ANc-0003dl-7P
-	for grub-devel@gnu.org; Sun, 04 Mar 2012 07:17:36 -0500
-Received: by eaal1 with SMTP id l1so1148381eaa.0
-	for <grub-devel@gnu.org>; Sun, 04 Mar 2012 04:17:33 -0800 (PST)
-Received-SPF: pass (google.com: domain of phcoder@gmail.com designates
-	10.213.17.132 as permitted sender) client-ip=10.213.17.132; 
-Authentication-Results: mr.google.com;
-	spf=pass (google.com: domain of phcoder@gmail.com
-	designates 10.213.17.132 as permitted sender)
-	smtp.mail=phcoder@gmail.com;
-	dkim=pass header.i=phcoder@gmail.com
-Received: from mr.google.com ([10.213.17.132])
-	by 10.213.17.132 with SMTP id s4mr1327009eba.207.1330863453277
-	(num_hops = 1); Sun, 04 Mar 2012 04:17:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:cc:subject
-	:references:in-reply-to:content-type:content-transfer-encoding;
-	bh=OihUG2ul3QVOhLYrCQvH58ObeXoLs8vuQ0nvhGQBKtw=;
-	b=FMewKot7eBcKQl2rGdtPbPQoTubWihZS1h2ux/5k7z15b2o69GTAu6XYyuQE4RROIe
-	waAhCMeaPdGnrWzyElJAQtmlmNEPBuoyN9kEJHqiumQ/D+zi4FprRC1d3WLmrChB467a
-	QnLGVaLI+HqNUcOWwZEQQxY8pZvY/bAiuzYcD+gh7oY9eHMc5CoEJogDeFRi6CmGHARj
-	mhmI05kjwjVSR4nUwBFWIhqXyfDx26JKUZtuP4R43coKzv8Qpfyu5MbxtZ6J6/9RDtJw
-	4mHxAL34bUXmYCuzqSwyxE0PIQvh3N3+l+n4iSOGdX01K/w/mH0hkPnF3vTz3l0CMXXh
-	3j0Q==
-Received: by 10.213.17.132 with SMTP id s4mr1015551eba.207.1330863453188;
-	Sun, 04 Mar 2012 04:17:33 -0800 (PST)
-Received: from debian.x201.phnet (220-15.62-81.cust.bluewin.ch. [81.62.15.220])
-	by mx.google.com with ESMTPS id u9sm47399475eem.11.2012.03.04.04.17.30
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Sun, 04 Mar 2012 04:17:31 -0800 (PST)
-Message-ID: <4F535D59.2080704@gmail.com>
-Date: Sun, 04 Mar 2012 13:17:29 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:8.0) Gecko/20120216 Icedove/8.0
+	(envelope-from <Andreas.Vogel@anvo-it.de>) id 1S4ATp-0004ZY-On
+	for grub-devel@gnu.org; Sun, 04 Mar 2012 07:24:01 -0500
+Received: from p54ba7451.dip.t-dialin.net ([84.186.116.81]
+	helo=neptun.omega.ssw.de); authenticated
+	by wp191.webpack.hosteurope.de running ExIM with esmtpsa
+	(TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	id 1S4ATn-0004Va-OR; Sun, 04 Mar 2012 13:23:59 +0100
+Received: from localhost (localhost [127.0.0.1])
+	by neptun.omega.ssw.de (Postfix) with ESMTP id DC517E180A8;
+	Sun,  4 Mar 2012 13:23:58 +0100 (CET)
+X-Virus-Scanned: amavisd-new at omega.ssw.de
+Received: from neptun.omega.ssw.de ([127.0.0.1])
+	by localhost (neptun.omega.ssw.de [127.0.0.1]) (amavisd-new, port 10024)
+	with ESMTP id bColNy8CKdoi; Sun,  4 Mar 2012 13:23:47 +0100 (CET)
+Received: from [192.168.2.43] (p640.fritz.box [192.168.2.43])
+	(using TLSv1 with cipher DHE-RSA-CAMELLIA256-SHA (256/256 bits))
+	(No client certificate requested)
+	by neptun.omega.ssw.de (Postfix) with ESMTP id 354CEE180A7;
+	Sun,  4 Mar 2012 13:23:47 +0100 (CET)
+Message-ID: <4F535ECF.9010403@anvo-it.de>
+Date: Sun, 04 Mar 2012 13:23:43 +0100
+From: Andreas Vogel <Andreas.Vogel@anvo-it.de>
+User-Agent: Mozilla/5.0 (Windows NT 5.1;
+	rv:10.0.2) Gecko/20120216 Thunderbird/10.0.2
 MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: Frozen
-References: <4F4C4CE8.6010001@gmail.com>
-	<20120228163932.GO13612@caffeine.csclub.uwaterloo.ca>
-	<20120301183710.GB22241@caffeine.csclub.uwaterloo.ca>
-	<20120301191517.GC22241@caffeine.csclub.uwaterloo.ca>
-In-Reply-To: <20120301191517.GC22241@caffeine.csclub.uwaterloo.ca>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH] Enhanced hotkey handling for menuentry
+References: <4F528288.7030200@anvo-it.de> <4F5286AD.1000506@gmail.com>
+	<4F528D83.4020603@anvo-it.de>
+In-Reply-To: <4F528D83.4020603@anvo-it.de>
+X-Enigmail-Version: 1.3.5
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-bounce-key: webpack.hosteurope.de; andreas.vogel@anvo-it.de; 1330863841;
+	d54a8fcd; 
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 209.85.215.169
-Cc: Lennart Sorensen <lsorense@csclub.uwaterloo.ca>
+X-Received-From: 80.237.132.198
+Cc: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -71,61 +62,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 04 Mar 2012 12:17:40 -0000
+X-List-Received-Date: Sun, 04 Mar 2012 12:24:05 -0000
 
-On 01.03.2012 20:15, Lennart Sorensen wrote:
-> On Thu, Mar 01, 2012 at 01:37:10PM -0500, Lennart Sorensen wrote:
->> gcc-4.4 -DHAVE_CONFIG_H -I. -I../../../grub-core -I..  -Wall -W -I../.=
-=2E/../include -I../include  -DGRUB_MACHINE_EMU=3D1 -DGRUB_MACHINE=3DPOWE=
-RPC_EMU -DGRUB_TARGET_CPU_POWERPC=3D1 -m32 -DGRUB_FILE=3D\"normal/charset=
-=2Ec\" -I. -I../../../grub-core -I.. -I../../.. -I../../../include -I../i=
-nclude   -I../../../grub-core/lib/posix_wrap   -Os -Wall -W -Wshadow -Wol=
-d-style-declaration -Wold-style-definition -Wpointer-arith -Wundef -Wextr=
-a -Waddress -Warray-bounds -Wattributes -Wbuiltin-macro-redefined -Wcast-=
-align -Wchar-subscripts -Wclobbered -Wcomment -Wcoverage-mismatch -Wdepre=
-cated -Wdeprecated-declarations -Wdisabled-optimization -Wdiv-by-zero -We=
-mpty-body -Wendif-labels -Wfloat-equal -Wformat-contains-nul -Wformat-ext=
-ra-args -Wformat-security -Wformat-y2k -Wignored-qualifiers -Wimplicit -W=
-implicit-function-declaration -Wimplicit-int -Winit-self -Wint-to-pointer=
--cast -Winvalid-pch -Wunsafe-loop-optimizations -Wlogical-op -Wmain -Wmis=
-sing-braces -Wmissing-field-initializers -Wmissing-format-attribute -Wmis=
-sing-noreturn -W
->> mudflap -Wmultichar -Wnonnull -Woverflow -Wpacked-bitfield-compat -Wpa=
-rentheses -Wpointer-arith -Wpointer-to-int-cast -Wreturn-type -Wsequence-=
-point -Wshadow -Wsign-compare -Wstrict-aliasing -Wswitch -Wsync-nand -Wtr=
-igraphs  -Wtype-limits -Wundef -Wuninitialized -Wunknown-pragmas -Wunused=
- -Wunused-function -Wunused-label -Wunused-parameter -Wunused-value  -Wun=
-used-variable -Wvariadic-macros -Wvolatile-register-var -Wwrite-strings -=
-Wmissing-parameter-type -Wnested-externs -Wstrict-prototypes -Wpointer-si=
-gn -g -Wredundant-decls -Wmissing-prototypes -Wmissing-declarations -fno-=
-dwarf2-cfi-asm -fno-asynchronous-unwind-tables -m32 -fno-stack-protector =
--Werror -DUSE_ASCII_FAILBACK=3D1 -DHAVE_UNIFONT_WIDTHSPEC=3D1         -ff=
-reestanding -fno-builtin -Wno-redundant-decls   -c -o normal/normal_modul=
-e-charset.o `test -f 'normal/charset.c' || echo '../../../grub-core/'`nor=
-mal/charset.c
->> cc1: warnings being treated as errors
->> ../../../grub-core/normal/charset.c: In function 'grub_bidi_line_logic=
-al_to_visual':
->> ../../../grub-core/normal/charset.c:636: error: cannot optimize possib=
-ly infinite loops
-> Would using this instead work:
->
-> for (i =3D k - 1; i>=3D 0&&  (unsigned) i>  line_start - 1;
->
-> After all if i already had to be>=3D0 then casting it to unsigned has n=
-o
-> harm, whereas casting line_start to signed could potentially generate
-> a very negative number if line_start was very big.
-You forget the case line_start =3D 0. Please try:
--        for (i =3D k - 1; i > (signed) line_start - 1 && i >=3D 0;
-+        for (i =3D k - 1; i >=3D 0 && (unsigned) i >=3D line_start;
-> The compiler approves.
->
+Am 03.03.2012 22:30, schrieb Andreas Vogel:
+>>>          - new static function parse_key()
+>>>          - hotkey aliases are now case insensitive
+>>>          - additional hotkey aliases
+>> All added aliases conflict with normal function of these keys (arrows
+>> and pages)
+> Yes, I know. But it doesn't harm anyway and it might be useful to have
+> the code already in case the use of the keys change in the future.
+> Anyway, if you insist of leaving them out i'll obey.
+Thought about it again: when being now able to use modifiers ALT, CTRL
+and SHIFT, using the keys which have a already defined function (like
+arrows and pages) doesn't conflict. Even though e.g. KEY_UP is already
+used in menu I would like to be able to use SHIFT-UP as a hotkey. So in
+my opinion the hotkey parse function should handle all possible keys.
 
+>>>          - handling now<SHIFT>  and<CTRL>  modifiers for hotkeys
+>> Could you change to the emacs notation?
+> What is the emacs notation? I have no idea.
+I did a search and from what I've seen I assume you mean to use the
+following:
+    - "C-" for CTRL
+    - "A-" for ALT (even though emacs seems to use "M-" for ALT on most
+system)
+    - "S-" for SHIFT (emacs doesn't seem to have any notion for SHIFT,
+but here we would need it)
+Using this notion valid hotkeys could be e.g. "C-F1", "C-S-F1" and
+"C-A-S-F1". The order of the modifiers are not significant so "C-A-S-F1"
+== "S-A-C-F1".
+Any comments? Please advise.
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+>> Shift flag isn't valid with alphanumeric keys.
+> Ah, ok. Am I right that it's enough just not to set the SHIFT mask in
+> case isalnum() is true?
+Right now I don't fully understand the way GRUB key handling works in
+detail regarding modifiers.
+Form what I've learned until now it seems to be like this:
+    - all alphanumeric keys never have the SHIFT modifier set
+    - all keys having a #define GRUB_TERM_KEY_* all modifiers (CTRL,
+ALT, SHIFT) are possible
+    - I'm not sure about GRUB_TER_BACKSPACE, GRUB_TERM_TAB and
+GRUB_TERM_ESC. What modifiers are allowed for them?
 
+BTW about using isalnum(): couldn't find any GRUB replacement. Is it
+save to include <ctype.h> and use those functions?
 
 
