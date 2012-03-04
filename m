@@ -1,61 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1S4Iwl-0004EM-4Q
-	for mharc-grub-devel@gnu.org; Sun, 04 Mar 2012 16:26:27 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:53230)
+	id 1S4K9r-0001UO-Pt
+	for mharc-grub-devel@gnu.org; Sun, 04 Mar 2012 17:44:03 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:32959)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S4Iwi-0004D1-HJ
-	for grub-devel@gnu.org; Sun, 04 Mar 2012 16:26:25 -0500
+	(envelope-from <futur.andy@googlemail.com>) id 1S4K9p-0001TP-4P
+	for grub-devel@gnu.org; Sun, 04 Mar 2012 17:44:02 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S4Iwg-0006aa-E0
-	for grub-devel@gnu.org; Sun, 04 Mar 2012 16:26:24 -0500
-Received: from mail-ey0-f169.google.com ([209.85.215.169]:43563)
+	(envelope-from <futur.andy@googlemail.com>) id 1S4K9n-0002Zs-54
+	for grub-devel@gnu.org; Sun, 04 Mar 2012 17:44:00 -0500
+Received: from mail-ee0-f41.google.com ([74.125.83.41]:54496)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S4Iwg-0006aF-5d
-	for grub-devel@gnu.org; Sun, 04 Mar 2012 16:26:22 -0500
-Received: by eaal1 with SMTP id l1so1255538eaa.0
-	for <grub-devel@gnu.org>; Sun, 04 Mar 2012 13:26:20 -0800 (PST)
-Received-SPF: pass (google.com: domain of phcoder@gmail.com designates
-	10.14.135.144 as permitted sender) client-ip=10.14.135.144; 
-Authentication-Results: mr.google.com;
-	spf=pass (google.com: domain of phcoder@gmail.com
-	designates 10.14.135.144 as permitted sender)
-	smtp.mail=phcoder@gmail.com;
-	dkim=pass header.i=phcoder@gmail.com
-Received: from mr.google.com ([10.14.135.144])
-	by 10.14.135.144 with SMTP id u16mr9800168eei.77.1330896380064
-	(num_hops = 1); Sun, 04 Mar 2012 13:26:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	(envelope-from <futur.andy@googlemail.com>) id 1S4K9m-0002Z7-Rt
+	for grub-devel@gnu.org; Sun, 04 Mar 2012 17:43:59 -0500
+Received: by eeke53 with SMTP id e53so1317957eek.0
+	for <grub-devel@gnu.org>; Sun, 04 Mar 2012 14:43:56 -0800 (PST)
+Received-SPF: pass (google.com: domain of futur.andy@googlemail.com designates
+	10.213.30.16 as permitted sender) client-ip=10.213.30.16; 
+Authentication-Results: mr.google.com; spf=pass (google.com: domain of
+	futur.andy@googlemail.com designates 10.213.30.16 as permitted
+	sender) smtp.mail=futur.andy@googlemail.com;
+	dkim=pass header.i=futur.andy@googlemail.com
+Received: from mr.google.com ([10.213.30.16])
+	by 10.213.30.16 with SMTP id s16mr1706521ebc.177.1330901036689
+	(num_hops = 1); Sun, 04 Mar 2012 14:43:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=googlemail.com; s=20120113;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:content-type:content-transfer-encoding;
-	bh=N4zZ9XShaQC7rz3RDR0v8tJNy17H7HQl5jv0/8qer6s=;
-	b=ghGYiCc4IlXRDHuU7JscCcl6LPD3FvtJFiXBgCOA8bu40d6g9oRHjt1UF07joX6ZkA
-	JVAkAazAOikuoUJxaXYRiNkTxgQokeSX7RvWXt/muXQ0fPuhK7rqZSACkJK4sRPjhty+
-	fH7BvUUuJlCktJVnfXQzkVScp5E9mjc5LkSMm+mi3D3Wiraod1nE05P52MTIMeliYPBR
-	q73EIAvsWqePhVNcY7waknGYNlZvK6cncTm1YdBx7PkYAfEnzQaGjSgjQU3h8PSYQfwL
-	u24rny3mRSu4GMdFSYeNN1NvoEEc8Bvl5+zAXl0+QqatPE6QqG0ZVQNiox9GdCS+Udmv
-	VTKw==
-Received: by 10.14.135.144 with SMTP id u16mr7458545eei.77.1330896379992;
-	Sun, 04 Mar 2012 13:26:19 -0800 (PST)
-Received: from debian.x201.phnet (106-191.203-62.cust.bluewin.ch.
-	[62.203.191.106])
-	by mx.google.com with ESMTPS id s48sm53175916eem.0.2012.03.04.13.26.18
+	bh=CiHdNl0wvyQWXQraTxbjySZESy2nFnP9hvT+9oJvcq0=;
+	b=rE3OwBKs4oOsIyPDUQcU0TrZjbwNT63+YynDA27CYQ8fM9E31RNcJPYlxhrqgSaRv2
+	k1dYHPva/h/qkffDZPt/zaCUPUKRGsAQkGSRK7mIta344WtTjd10yUEEctwGAYHrca8W
+	vH/1SEy5z6aVAjmj/dOEzQYFBFkC578+fkRnUDHT3zXUtnYIOenT25yA1Vwi9+baJNqQ
+	y1dqlf3Iljo8StpNRSjTRdtB7lF8Qxjs/2OuSEC/W3ZHMO2RJD1dtjGVUv8XJx1dmFz4
+	1p7XvQPG954R0ZjI5zA4roMeNX1EAjJl35z01Bg0d+Xsagy7tvZjN+yOGTbUxT/gmDHj
+	aNBQ==
+Received: by 10.213.30.16 with SMTP id s16mr1291100ebc.177.1330901036614;
+	Sun, 04 Mar 2012 14:43:56 -0800 (PST)
+Received: from [192.168.178.55] (p5091D536.dip.t-dialin.net. [80.145.213.54])
+	by mx.google.com with ESMTPS id d54sm7834827eei.9.2012.03.04.14.43.55
 	(version=TLSv1/SSLv3 cipher=OTHER);
-	Sun, 04 Mar 2012 13:26:19 -0800 (PST)
-Message-ID: <4F53DDF9.2060103@gmail.com>
-Date: Sun, 04 Mar 2012 22:26:17 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:8.0) Gecko/20120216 Icedove/8.0
+	Sun, 04 Mar 2012 14:43:55 -0800 (PST)
+Message-ID: <4F53F029.5090103@googlemail.com>
+Date: Sun, 04 Mar 2012 23:43:53 +0100
+From: Andreas Born <futur.andy@googlemail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:10.0.2) Gecko/20120220 Thunderbird/10.0.2
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Subject: Re: Support for different hotkey action than execute
-References: <4F4ABB64.6020305@googlemail.com> <4F53DB0B.1070500@googlemail.com>
-In-Reply-To: <4F53DB0B.1070500@googlemail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: Frozen
+References: <4F4C4CE8.6010001@gmail.com>
+	<20120228163932.GO13612@caffeine.csclub.uwaterloo.ca>
+	<20120301183710.GB22241@caffeine.csclub.uwaterloo.ca>
+	<20120301191517.GC22241@caffeine.csclub.uwaterloo.ca>
+	<4F535D59.2080704@gmail.com>
+In-Reply-To: <4F535D59.2080704@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 209.85.215.169
+X-Received-From: 74.125.83.41
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -68,51 +71,57 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 04 Mar 2012 21:26:26 -0000
+X-List-Received-Date: Sun, 04 Mar 2012 22:44:02 -0000
 
-On 04.03.2012 22:13, Andreas Born wrote:
-> Any problem with this patch? Or why is there no comment? I know, it's 
-> really long. ;)
->
-> In fact, if possible, I'd be very happy if we can still get this into 
-> 2.00.
->
-It can't it arrived too late in release cycle.
-> Am 27.02.2012 00:08, schrieb Andreas Born:
->> Attached patch introduces a new environment variable hotkey_action. 
->> It can be set to select or execute, whereas the latter is the 
->> default. So the default behaviour doesn't change. With select set 
->> instead a menu entry is just selected and not executed/booted on 
->> hotkey press.
->>
->> This is for example useful for long menus to directly jump to some 
->> initial and afterwards select the desired entry without going through 
->> the whole menu. One still has to explicitly mark the menu entry to 
->> jump to with the hotkey attribute. This patch only allows to change 
->> the action to take on hotkey press.
->>
->> Not much code and most is inspired from grub_menu_get_timeout. 
->> Applies and works with r3991.
->>
->>     Add support to the menu for changing the action on hotkey press:
->>     execute (default), select
->>
->>     * grub-core/normal/menu.c (DEFAULT_HOTKEY_ACTION): New define.
->>     (run_menu): Handle hotkey_action.
->>     (grub_menu_get_hotkey_action): New function.
->>     * include/grub/menu.h (grub_menu_get_hotkey_action): New prototype.
->>     (grub_hotkey_action_type_t): New enum.
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
+Am 04.03.2012 13:17, schrieb Vladimir 'φ-coder/phcoder' Serbinenko:
+> You forget the case line_start = 0. Please try:
+> -        for (i = k - 1; i > (signed) line_start - 1 && i >= 0;
+> +        for (i = k - 1; i >= 0 && (unsigned) i >= line_start; 
 
+Fixes it here with gcc 4.5.2. But now getting:
+gcc -DHAVE_CONFIG_H -I. -I..  -Wall -W -I../include -I../include  
+-DGRUB_MACHINE_PCBIOS=1 -DGRUB_MACHINE=I386_PC -DGRUB_TARGET_CPU_I386=1 
+-m32 -nostdinc -isystem 
+/usr/lib64/gcc/x86_64-slackware-linux/4.5.2/include 
+-DGRUB_FILE=\"video/bitmap_scale.c\" -I. -I. -I.. -I.. -I../include 
+-I../include     -Os -Wall -W -Wshadow -Wold-style-declaration 
+-Wold-style-definition -Wpointer-arith -Wundef -Wextra -Waddress 
+-Warray-bounds -Wattributes -Wbuiltin-macro-redefined -Wcast-align 
+-Wchar-subscripts -Wclobbered -Wcomment -Wcoverage-mismatch -Wdeprecated 
+-Wdeprecated-declarations -Wdisabled-optimization -Wdiv-by-zero 
+-Wempty-body -Wendif-labels -Wfloat-equal -Wformat-contains-nul 
+-Wformat-extra-args -Wformat-security -Wformat-y2k -Wignored-qualifiers 
+-Wimplicit -Wimplicit-function-declaration -Wimplicit-int -Winit-self 
+-Wint-to-pointer-cast -Winvalid-pch -Wunsafe-loop-optimizations 
+-Wlogical-op -Wmain -Wmissing-braces -Wmissing-field-initializers 
+-Wmissing-format-attribute -Wmissing-noreturn -Wmudflap -Wmultichar 
+-Wnonnull -Woverflow -Wpacked-bitfield-compat -Wparentheses 
+-Wpointer-arith -Wpointer-to-int-cast -Wreturn-type -Wsequence-point 
+-Wshadow -Wsign-compare -Wstrict-aliasing -Wswitch -Wsync-nand 
+-Wtrigraphs  -Wtype-limits -Wundef -Wuninitialized -Wunknown-pragmas 
+-Wunused -Wunused-function -Wunused-label -Wunused-parameter 
+-Wunused-value  -Wunused-variable -Wvariadic-macros 
+-Wvolatile-register-var -Wwrite-strings -Wmissing-parameter-type 
+-Wnested-externs -Wstrict-prototypes -Wpointer-sign -g -Wredundant-decls 
+-Wmissing-prototypes -Wmissing-declarations -falign-jumps=1 
+-falign-loops=1 -falign-functions=1 -mno-mmx -mno-sse -mno-sse2 
+-mno-3dnow -fno-dwarf2-cfi-asm -fno-asynchronous-unwind-tables -m32 
+-fno-stack-protector -mno-stack-arg-probe -Werror   -mrtd 
+-mregparm=3       -ffreestanding   -MT 
+video/bitmap_scale_module-bitmap_scale.o -MD -MP -MF 
+video/.deps-core/bitmap_scale_module-bitmap_scale.Tpo -c -o 
+video/bitmap_scale_module-bitmap_scale.o `test -f 'video/bitmap_scale.c' 
+|| echo './'`video/bitmap_scale.c
+distcc[1015] ERROR: compile /home/shador/.ccache/tmp/linux.tmp.nyx.927.i 
+on localhost failed
+cc1: warnings being treated as errors
+loader/i386/linux.c: In function 'grub_cmd_linux':
+loader/i386/linux.c:292:13: error: cannot optimize possibly infinite loops
+make[3]: *** [loader/i386/linux_module-linux.o] Error 1
 
--- 
-Regards
-Vladimir 'φ-coder/phcoder' Serbinenko
+Suggestion:
+-    for (; err && *align >= min_align; (*align)--)
++    for (; err && *align + 1 > min_align; (*align)--)
 
+That's the last one I get with my version of gcc.
 
