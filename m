@@ -1,62 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1S4MsL-0008T2-Lz
-	for mharc-grub-devel@gnu.org; Sun, 04 Mar 2012 20:38:09 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:38133)
+	id 1S4MvI-0000qF-DQ
+	for mharc-grub-devel@gnu.org; Sun, 04 Mar 2012 20:41:12 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:49950)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S4MsG-0008Sw-HB
-	for grub-devel@gnu.org; Sun, 04 Mar 2012 20:38:07 -0500
+	(envelope-from <phcoder@gmail.com>) id 1S4MvC-0000pU-U4
+	for grub-devel@gnu.org; Sun, 04 Mar 2012 20:41:11 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S4MsC-0004Od-1U
-	for grub-devel@gnu.org; Sun, 04 Mar 2012 20:38:04 -0500
-Received: from mail-ee0-f41.google.com ([74.125.83.41]:44230)
+	(envelope-from <phcoder@gmail.com>) id 1S4Mv8-0004vY-I5
+	for grub-devel@gnu.org; Sun, 04 Mar 2012 20:41:06 -0500
+Received: from mail-ee0-f41.google.com ([74.125.83.41]:39807)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S4MsB-0004OV-Ok
-	for grub-devel@gnu.org; Sun, 04 Mar 2012 20:37:59 -0500
-Received: by eeke53 with SMTP id e53so1340842eek.0
-	for <grub-devel@gnu.org>; Sun, 04 Mar 2012 17:37:57 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1S4Mv8-0004vS-8k
+	for grub-devel@gnu.org; Sun, 04 Mar 2012 20:41:02 -0500
+Received: by eeke53 with SMTP id e53so1341152eek.0
+	for <grub-devel@gnu.org>; Sun, 04 Mar 2012 17:41:00 -0800 (PST)
 Received-SPF: pass (google.com: domain of phcoder@gmail.com designates
-	10.213.113.205 as permitted sender) client-ip=10.213.113.205; 
+	10.14.119.136 as permitted sender) client-ip=10.14.119.136; 
 Authentication-Results: mr.google.com;
 	spf=pass (google.com: domain of phcoder@gmail.com
-	designates 10.213.113.205 as permitted sender)
+	designates 10.14.119.136 as permitted sender)
 	smtp.mail=phcoder@gmail.com;
 	dkim=pass header.i=phcoder@gmail.com
-Received: from mr.google.com ([10.213.113.205])
-	by 10.213.113.205 with SMTP id b13mr2878908ebq.114.1330911477820
-	(num_hops = 1); Sun, 04 Mar 2012 17:37:57 -0800 (PST)
+Received: from mr.google.com ([10.14.119.136])
+	by 10.14.119.136 with SMTP id n8mr10040057eeh.87.1330911660331
+	(num_hops = 1); Sun, 04 Mar 2012 17:41:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=message-id:date:from:user-agent:mime-version:to:cc:subject
 	:references:in-reply-to:content-type:content-transfer-encoding;
-	bh=/UmmrsF4bgoVXp1jiQvyshJyKCxKNsHK5S6o4mPWTcM=;
-	b=XUFYQS+eCUfKpzvlronUMRP7c4bUsUZ7VAPlfsuqFzvT/u1Uq8Crl/Zo/g3+UKyNLI
-	lQwuYVBtp+S7sSENyg/3w7+D7T4w5xCp2a7M3jdelNtGsnLJ/RmyWe6LzUbwdY76Hayb
-	HH1YpFbuZOWIX3kAky14F+VD+ZZh+NFWh6xje47ms89v4lk4cQLib37xj8USQQj4Sr8M
-	WbOX6gI7XsTUtcJzGFCOsD50fmlm3JRvXvyrkUryr64OE/QG6j/XvXjEaRf7ZmNs+nyw
-	8nDAwdmSO09m/BdWz3Y/UznVmUS0RaZh/tvpqQ7DtSzELTEWwB8RShTMTU9R4c9oR6GU
-	rljg==
-Received: by 10.213.113.205 with SMTP id b13mr2180569ebq.114.1330911477593;
-	Sun, 04 Mar 2012 17:37:57 -0800 (PST)
+	bh=dnZcTLg8HhioSyzi9NMlBkEPIDJAw+BMEwMBiVzZHpg=;
+	b=fwH2xG9h72bfiYbYgdzJ93etzQbdwuHC0yteMZ0b0+ZHoUY4X4zxwnEnpRsWdOoObg
+	UDvZsFt3PAPjV+iHzotYigmAQKapqpLZceRD0IYLVC9c4s/jhaXRNEO6JCruisobg7Cu
+	0c9AqaLLUGrh93fBX9NET1dqsUBSKjH3670Mv5LsQY2fSiDLUTAgoFykGspaydV+uFuf
+	ap0wwJA29Alf2T9fgyJNFpQZXdVrYAO5Llib9L6pjvFVGD9dMLX+UFDChInNNc2lQ0C6
+	Apnu2rhD8IWej8IDSY81AZGFaVT3b4Ysc98+lmN+NkWU6c08Cle4+Oy3xr3zdty50JpR
+	6Q9w==
+Received: by 10.14.119.136 with SMTP id n8mr7642465eeh.87.1330911660252;
+	Sun, 04 Mar 2012 17:41:00 -0800 (PST)
 Received: from debian.x201.phnet (106-191.203-62.cust.bluewin.ch.
 	[62.203.191.106])
-	by mx.google.com with ESMTPS id s48sm55473942eem.0.2012.03.04.17.37.55
+	by mx.google.com with ESMTPS id o11sm47080690eef.4.2012.03.04.17.40.58
 	(version=TLSv1/SSLv3 cipher=OTHER);
-	Sun, 04 Mar 2012 17:37:56 -0800 (PST)
-Message-ID: <4F5418F2.7000707@gmail.com>
-Date: Mon, 05 Mar 2012 02:37:54 +0100
+	Sun, 04 Mar 2012 17:40:59 -0800 (PST)
+Message-ID: <4F5419A9.1080300@gmail.com>
+Date: Mon, 05 Mar 2012 02:40:57 +0100
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:8.0) Gecko/20120216 Icedove/8.0
 MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: Support for different hotkey action than execute
-References: <4F4ABB64.6020305@googlemail.com>
-In-Reply-To: <4F4ABB64.6020305@googlemail.com>
+Subject: Re: Ideas for the future
+References: <4F541349.7070704@anvo-it.de> <4F541723.6030105@gmail.com>
+	<20120305013504.GW4285@type.famille.thibault.fr>
+In-Reply-To: <20120305013504.GW4285@type.famille.thibault.fr>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
 X-Received-From: 74.125.83.41
-Cc: Andreas Born <futur.andy@googlemail.com>
+Cc: Samuel Thibault <samuel.thibault@ens-lyon.org>,
+	Andreas Vogel <Andreas.Vogel@anvo-it.de>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -69,37 +71,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 05 Mar 2012 01:38:08 -0000
+X-List-Received-Date: Mon, 05 Mar 2012 01:41:11 -0000
 
-On 27.02.2012 00:08, Andreas Born wrote:
-> Attached patch introduces a new environment variable hotkey_action. It 
-> can be set to select or execute, whereas the latter is the default. So 
-> the default behaviour doesn't change. With select set instead a menu 
-> entry is just selected and not executed/booted on hotkey press.
->
-> This is for example useful for long menus to directly jump to some 
-> initial and afterwards select the desired entry without going through 
-> the whole menu. One still has to explicitly mark the menu entry to 
-> jump to with the hotkey attribute. This patch only allows to change 
-> the action to take on hotkey press.
->
-> Not much code and most is inspired from grub_menu_get_timeout. Applies 
-> and works with r3991.
->
->     Add support to the menu for changing the action on hotkey press:
->     execute (default), select
->
->     * grub-core/normal/menu.c (DEFAULT_HOTKEY_ACTION): New define.
-This is a global change (affecting all menuentries) for a local goal 
-(have a jump hotkey for a menuentry). This has a drawback of making 
-simultaneous inclusion of two files with different behaviour 
-problematic. This should be implemented as a separate --jump-hotkey with 
-additional benefit of allowing both hotkey and jump hotkey at the same time.
->     (run_menu): Handle hotkey_action.
->     (grub_menu_get_hotkey_action): New function.
->     * include/grub/menu.h (grub_menu_get_hotkey_action): New prototype.
->     (grub_hotkey_action_type_t): New enum.
->
+On 05.03.2012 02:35, Samuel Thibault wrote:
+> Vladimir 'φ-coder/phcoder' Serbinenko, le Mon 05 Mar 2012 02:30:11 +0100, a écrit :
+>>> 6) menuentry --enabled 0|1
+>>> It's a good practice to show menuentries even if they are not applicable
+>>> in different situations (that's common for all major menu systems). If a
+>>> menu entry is disabled, it is shown but it is not operable. E.g. one
+>>> might have a general grub config file which supports booting a bunch of
+>>> ISO images. When an ISO image is not found and instead of not showing a
+>>> menuentry for that, those menuentry could be shown as disabled.
+>> This seems like just cluttering the view. Remember that in some applications
+>> (e.g. braille) menu has to be very concise. We support even the tiny (40x1)
+>> terminal geometries.
+> Actually, 40x1 is relatively large for a braille device. A lot of them
+> are 20x1.
+20x1 works as well. The bare minimum is 5x1 (we need 4 positions to 
+indicate that there are more entries or more chars in the entry).
+For less than 20x1  4 special positions become wasteful and the code 
+should probably check those explicitly.
+Is less than 20x1 common?
+> Samuel
 >
 > _______________________________________________
 > Grub-devel mailing list
