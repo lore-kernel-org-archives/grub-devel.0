@@ -1,32 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1S4ZO7-0000Th-4X
-	for mharc-grub-devel@gnu.org; Mon, 05 Mar 2012 09:59:47 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:59077)
+	id 1S4a4l-00070y-WF
+	for mharc-grub-devel@gnu.org; Mon, 05 Mar 2012 10:43:52 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:50858)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1S4ZNr-0000Sl-Ki
-	for grub-devel@gnu.org; Mon, 05 Mar 2012 09:59:45 -0500
+	(envelope-from <Andreas.Vogel@anvo-it.de>) id 1S4a4V-0006dA-OB
+	for grub-devel@gnu.org; Mon, 05 Mar 2012 10:43:50 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1S4ZNl-0005PF-9r
-	for grub-devel@gnu.org; Mon, 05 Mar 2012 09:59:31 -0500
-Received: from caffeine.csclub.uwaterloo.ca ([129.97.134.17]:54337)
+	(envelope-from <Andreas.Vogel@anvo-it.de>) id 1S4a4O-0006Pp-LK
+	for grub-devel@gnu.org; Mon, 05 Mar 2012 10:43:35 -0500
+Received: from wp191.webpack.hosteurope.de ([80.237.132.198]:51332)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1S4ZNl-0005Ox-5c
-	for grub-devel@gnu.org; Mon, 05 Mar 2012 09:59:25 -0500
-Received: by caffeine.csclub.uwaterloo.ca (Postfix, from userid 20367)
-	id 84BA710C8; Mon,  5 Mar 2012 09:59:23 -0500 (EST)
-Date: Mon, 5 Mar 2012 09:59:23 -0500
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: hey all
-Message-ID: <20120305145923.GC14853@caffeine.csclub.uwaterloo.ca>
-References: <20120304141652.3ca9870b@f1r31c3r.f1r3b0x.f1r3w0rk>
+	(envelope-from <Andreas.Vogel@anvo-it.de>) id 1S4a4O-0006PT-DC
+	for grub-devel@gnu.org; Mon, 05 Mar 2012 10:43:28 -0500
+Received: from p4ff1551c.dip.t-dialin.net ([79.241.85.28]
+	helo=neptun.omega.ssw.de); authenticated
+	by wp191.webpack.hosteurope.de running ExIM with esmtpsa
+	(TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	id 1S4a4M-0005i5-4I; Mon, 05 Mar 2012 16:43:26 +0100
+Received: from localhost (localhost [127.0.0.1])
+	by neptun.omega.ssw.de (Postfix) with ESMTP id 540AEE180A8;
+	Mon,  5 Mar 2012 16:43:25 +0100 (CET)
+X-Virus-Scanned: amavisd-new at omega.ssw.de
+Received: from neptun.omega.ssw.de ([127.0.0.1])
+	by localhost (neptun.omega.ssw.de [127.0.0.1]) (amavisd-new, port 10024)
+	with ESMTP id kcsnPlNaXDUu; Mon,  5 Mar 2012 16:43:14 +0100 (CET)
+Received: from [192.168.2.43] (p640.fritz.box [192.168.2.43])
+	(using TLSv1 with cipher DHE-RSA-CAMELLIA256-SHA (256/256 bits))
+	(No client certificate requested)
+	by neptun.omega.ssw.de (Postfix) with ESMTP id 324BAE180A7;
+	Mon,  5 Mar 2012 16:43:14 +0100 (CET)
+Message-ID: <4F54DF19.7000804@anvo-it.de>
+Date: Mon, 05 Mar 2012 16:43:21 +0100
+From: Andreas Vogel <Andreas.Vogel@anvo-it.de>
+User-Agent: Mozilla/5.0 (Windows NT 5.1;
+	rv:10.0.2) Gecko/20120216 Thunderbird/10.0.2
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20120304141652.3ca9870b@f1r31c3r.f1r3b0x.f1r3w0rk>
-User-Agent: Mutt/1.5.20 (2009-06-14)
-From: lsorense@csclub.uwaterloo.ca (Lennart Sorensen)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-X-Received-From: 129.97.134.17
+To: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+Subject: Re: Ideas for the future
+References: <4F541349.7070704@anvo-it.de> <4F541723.6030105@gmail.com>
+	<4F54A094.1000000@anvo-it.de> <4F54B78B.9010707@gmail.com>
+In-Reply-To: <4F54B78B.9010707@gmail.com>
+X-Enigmail-Version: 1.3.5
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-bounce-key: webpack.hosteurope.de; andreas.vogel@anvo-it.de; 1330962208;
+	12c00dcc; 
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 80.237.132.198
+Cc: The development of GNU GRUB <grub-devel@gnu.org>,
+	Colin Watson <cjwatson@ubuntu.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -39,49 +63,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 05 Mar 2012 14:59:46 -0000
+X-List-Received-Date: Mon, 05 Mar 2012 15:43:50 -0000
 
-On Sun, Mar 04, 2012 at 02:16:52PM +0000, Chris C wrote:
-> I is new here and thought it would be a good idea to contribute to the
-> project seen as i been using grub for so long.
-> 
-> Not sure what the current status or idea is for setting the install
-> environment, eg qemu, multiboot, pc etc. There is lots of junk info
-> floating around the net concerning Bios GPT partitions. Some say the
-> bios ef02 partition needs be setup at sector 1 or it wont work, some
-> soy there should be a space around this partition. Others say that
-> gparted blats the gpt table so it wont work with bios gpt boot. 
+Am 05.03.2012 13:54, schrieb Vladimir '=CF=86-coder/phcoder' Serbinenko:
+>> option with an optional argument. By this we would have had what you
+>> preference and my way too. Regarding optional arguments the option
+>> handling in GRUB is actually broken by design, so this is,
+>> unfortunately, not an option.
+> When i implemented my patches, i wanted to use both ways: a command lin=
+e
+> Again it's unfortunate that noone noticed it when it was committed and
+> now we're stuck with it.
 
-Given GPT goes from sector 1 to 33, clearly that's wrong.  No partition
-could start before sector 34 typically.
+You should think about that again. GRUB is broken regarding that and it
+should be fixed anyway. Right now it seems that there is only one
+command which uses GRUB_ARG_OPTION_OPTIONAL so maybe it's one of the
+last chances to have a cheap fix.
 
-I have not personally had any restrictions on where the ef02 partition
-is placed.
+The (only!?) place where an optional option is used is the --set option
+for the search command.
 
-> I have tested it on a 2tb drive in every way shape or form and as long
-> as the partition is made and set to ef02 grub works on it. 
+The manual entry for search states:
 
-That is my experience too.
+     search [--file|--label|--fs-uuid] [--set [var]] [--no-floppy] name
 
-> Major problem for grub >=V1.99 is setting the platform its to be
-> installed on. I dont think it can be done automatically. I set it as a
-> parameter, moded the grub2-install script and made it so i add
-> grub2-install --platform=pcgpt --no-floppy /dev/xxx
-> 
-> Not sure if thats the best way to do it. Unfortunately i only did it
-> for my platform so its the only option it works for, i was just
-> testing it really.
-> 
-> I see that grub2.0beta has the platform specified under the
-> transform="s,grub,grub2," 
-> so that sends my idea out the window lol. 
-> 
-> There is no user output telling the user in anyway that there
-> installing in i386-qemu platform etc.
-> 
-> I find most aspect generally very stable indeed. Some very good work on
-> this version of grub. Good job
+The description is wrong. For --set it's only possible to omit "var" iff
+another option is following the --set option.
 
--- 
-Len Sorensen
+    OK: search  --file  --set  --nofloppy  /boot/grub/grub.cfg
+    OK: search  --file  --set  --  /boot/grub/grub.cfg
+    ERROR: search  --file  --set  /boot/grub/grub.cfg
+
+It's either needed to correct the manual or to fix the code.
+
+If it's decided that the code cannot be fixed (for whatever reasons) the
+use of optional option arguments should be strongly discouraged or even
+forbidden then.
+
+Andreas
+
 
