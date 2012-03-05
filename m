@@ -1,36 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1S4a4l-00070y-WF
-	for mharc-grub-devel@gnu.org; Mon, 05 Mar 2012 10:43:52 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:50858)
+	id 1S4arE-0003EL-29
+	for mharc-grub-devel@gnu.org; Mon, 05 Mar 2012 11:33:56 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:46889)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <Andreas.Vogel@anvo-it.de>) id 1S4a4V-0006dA-OB
-	for grub-devel@gnu.org; Mon, 05 Mar 2012 10:43:50 -0500
+	(envelope-from <Andreas.Vogel@anvo-it.de>) id 1S4ar3-0003Dz-BE
+	for grub-devel@gnu.org; Mon, 05 Mar 2012 11:33:54 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <Andreas.Vogel@anvo-it.de>) id 1S4a4O-0006Pp-LK
-	for grub-devel@gnu.org; Mon, 05 Mar 2012 10:43:35 -0500
-Received: from wp191.webpack.hosteurope.de ([80.237.132.198]:51332)
+	(envelope-from <Andreas.Vogel@anvo-it.de>) id 1S4aqx-0002vt-4V
+	for grub-devel@gnu.org; Mon, 05 Mar 2012 11:33:44 -0500
+Received: from wp191.webpack.hosteurope.de ([80.237.132.198]:42583)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <Andreas.Vogel@anvo-it.de>) id 1S4a4O-0006PT-DC
-	for grub-devel@gnu.org; Mon, 05 Mar 2012 10:43:28 -0500
+	(envelope-from <Andreas.Vogel@anvo-it.de>) id 1S4aqw-0002va-Sz
+	for grub-devel@gnu.org; Mon, 05 Mar 2012 11:33:39 -0500
 Received: from p4ff1551c.dip.t-dialin.net ([79.241.85.28]
 	helo=neptun.omega.ssw.de); authenticated
 	by wp191.webpack.hosteurope.de running ExIM with esmtpsa
 	(TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	id 1S4a4M-0005i5-4I; Mon, 05 Mar 2012 16:43:26 +0100
+	id 1S4aqt-0005xR-Ug; Mon, 05 Mar 2012 17:33:35 +0100
 Received: from localhost (localhost [127.0.0.1])
-	by neptun.omega.ssw.de (Postfix) with ESMTP id 540AEE180A8;
-	Mon,  5 Mar 2012 16:43:25 +0100 (CET)
+	by neptun.omega.ssw.de (Postfix) with ESMTP id 311D9E180A8;
+	Mon,  5 Mar 2012 17:33:35 +0100 (CET)
 X-Virus-Scanned: amavisd-new at omega.ssw.de
 Received: from neptun.omega.ssw.de ([127.0.0.1])
 	by localhost (neptun.omega.ssw.de [127.0.0.1]) (amavisd-new, port 10024)
-	with ESMTP id kcsnPlNaXDUu; Mon,  5 Mar 2012 16:43:14 +0100 (CET)
+	with ESMTP id f+Z5J0kPEVhh; Mon,  5 Mar 2012 17:33:24 +0100 (CET)
 Received: from [192.168.2.43] (p640.fritz.box [192.168.2.43])
 	(using TLSv1 with cipher DHE-RSA-CAMELLIA256-SHA (256/256 bits))
 	(No client certificate requested)
-	by neptun.omega.ssw.de (Postfix) with ESMTP id 324BAE180A7;
-	Mon,  5 Mar 2012 16:43:14 +0100 (CET)
-Message-ID: <4F54DF19.7000804@anvo-it.de>
-Date: Mon, 05 Mar 2012 16:43:21 +0100
+	by neptun.omega.ssw.de (Postfix) with ESMTP id 7C341E180A7;
+	Mon,  5 Mar 2012 17:33:24 +0100 (CET)
+Message-ID: <4F54EADD.8070104@anvo-it.de>
+Date: Mon, 05 Mar 2012 17:33:33 +0100
 From: Andreas Vogel <Andreas.Vogel@anvo-it.de>
 User-Agent: Mozilla/5.0 (Windows NT 5.1;
 	rv:10.0.2) Gecko/20120216 Thunderbird/10.0.2
@@ -44,8 +44,8 @@ In-Reply-To: <4F54B78B.9010707@gmail.com>
 X-Enigmail-Version: 1.3.5
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
-X-bounce-key: webpack.hosteurope.de; andreas.vogel@anvo-it.de; 1330962208;
-	12c00dcc; 
+X-bounce-key: webpack.hosteurope.de; andreas.vogel@anvo-it.de; 1330965218;
+	33a478de; 
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
 X-Received-From: 80.237.132.198
@@ -63,42 +63,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 05 Mar 2012 15:43:50 -0000
+X-List-Received-Date: Mon, 05 Mar 2012 16:33:54 -0000
 
 Am 05.03.2012 13:54, schrieb Vladimir '=CF=86-coder/phcoder' Serbinenko:
->> option with an optional argument. By this we would have had what you
->> preference and my way too. Regarding optional arguments the option
->> handling in GRUB is actually broken by design, so this is,
->> unfortunately, not an option.
-> When i implemented my patches, i wanted to use both ways: a command lin=
-e
-> Again it's unfortunate that noone noticed it when it was committed and
-> now we're stuck with it.
+>>>> 5) menuentry --silent 0|1
+>>>> When using menuentries which just sets some variables or do some oth=
+er
+>>>> (non booting tasks), it's really bothering to see a flickering empty=
 
-You should think about that again. GRUB is broken regarding that and it
-should be fixed anyway. Right now it seems that there is only one
-command which uses GRUB_ARG_OPTION_OPTIONAL so maybe it's one of the
-last chances to have a cheap fix.
+>>>> terminal box just for nothing. When this flag is set, the terminal b=
+ox
+>>>> will not be shown by default when the entry is executed. Execution o=
+f
+>>>> submenus should be always silent.
+>>> Rather than removing messages better move them to some status bar in
+>>> the theme.
+>> You didn't get the point. Why should any terminal box open when there =
+is
+>> nothing to display?
+> I think you don't get mine: if this message goes to status bar it
+> doesn't go to the terminal and so it doesn't open.=20
 
-The (only!?) place where an optional option is used is the --set option
-for the search command.
+There are *no* messages at all when executing such entries. No need for
+any terminal box or status bar. No messages are removed or need to be
+directed to anywhere, because there are no messages, not even one single
+character of output. A menuentry flagged as --silent will not produce
+any output, never ever. It might produce errors and in this case the
+terminal box is opened and the error is shown as it is the case in the
+current version.
 
-The manual entry for search states:
-
-     search [--file|--label|--fs-uuid] [--set [var]] [--no-floppy] name
-
-The description is wrong. For --set it's only possible to omit "var" iff
-another option is following the --set option.
-
-    OK: search  --file  --set  --nofloppy  /boot/grub/grub.cfg
-    OK: search  --file  --set  --  /boot/grub/grub.cfg
-    ERROR: search  --file  --set  /boot/grub/grub.cfg
-
-It's either needed to correct the manual or to fix the code.
-
-If it's decided that the code cannot be fixed (for whatever reasons) the
-use of optional option arguments should be strongly discouraged or even
-forbidden then.
+Anyway, I tried to check out your proposal at least... where can i find
+the code handling a status bar?
 
 Andreas
 
