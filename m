@@ -1,56 +1,48 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1S5D6I-00024S-Cg
-	for mharc-grub-devel@gnu.org; Wed, 07 Mar 2012 04:24:02 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:43323)
+	id 1S5PpT-000777-1V
+	for mharc-grub-devel@gnu.org; Wed, 07 Mar 2012 17:59:31 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:44047)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <razvan.raschitor@yahoo.com>) id 1S5Ci7-0005C7-Kn
-	for grub-devel@gnu.org; Wed, 07 Mar 2012 03:59:12 -0500
+	(envelope-from <arbiel.perlacremaz@gmail.com>) id 1S5PpQ-000770-HF
+	for grub-devel@gnu.org; Wed, 07 Mar 2012 17:59:29 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <razvan.raschitor@yahoo.com>) id 1S5Chz-0004EO-Qk
-	for grub-devel@gnu.org; Wed, 07 Mar 2012 03:59:03 -0500
-Received: from nm14.bullet.mail.sp2.yahoo.com ([98.139.91.84]:26733)
-	by eggs.gnu.org with smtp (Exim 4.71)
-	(envelope-from <razvan.raschitor@yahoo.com>) id 1S5Chz-00049g-Dl
-	for grub-devel@gnu.org; Wed, 07 Mar 2012 03:58:55 -0500
-Received: from [98.139.91.70] by nm14.bullet.mail.sp2.yahoo.com with NNFMP;
-	07 Mar 2012 08:58:53 -0000
-Received: from [72.30.22.202] by tm10.bullet.mail.sp2.yahoo.com with NNFMP;
-	07 Mar 2012 08:58:53 -0000
-Received: from [127.0.0.1] by omp1064.mail.sp2.yahoo.com with NNFMP;
-	07 Mar 2012 08:58:53 -0000
-X-Yahoo-Newman-Property: ymail-3
-X-Yahoo-Newman-Id: 162433.40120.bm@omp1064.mail.sp2.yahoo.com
-Received: (qmail 13058 invoked by uid 60001); 7 Mar 2012 08:58:53 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s1024;
-	t=1331110732; bh=O3zptorJ3dA0xT9R6fH9kZtax3YxHIL+9cWALlSEmEs=;
-	h=X-YMail-OSG:Received:X-Mailer:Message-ID:Date:From:Reply-To:Subject:To:MIME-Version:Content-Type;
-	b=yKAdxLGjRVbPTJdz5SJGY1V7fRt6XWWd6ovL4cTl7DBa4euaQyJGRnk2LFokHg7lHwTW3A2jfEedqdpWo3Pqzly9sbpkXhi+1A7Zt6O9gSJ9jUUjPiLKiXM4mya64yYy/muLo6mke7D6ApFyLz+2qYukkRZX8M515mnAdVNv9cM=
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.com;
-	h=X-YMail-OSG:Received:X-Mailer:Message-ID:Date:From:Reply-To:Subject:To:MIME-Version:Content-Type;
-	b=0PpQw7AePYOVAwcBOmO8usRS/c7xs80/04g2e085AW76E+KZaV7ZR+8RuKzpIOzjllbTxGI5DuebCo2OV7Sx34gMg6ClrcqVSK+CbAdxuaZwCW8FQkItwG7bK+6FYSw0ACWF3/51XMSYHk8N3HyAGvpTQ+EGYS4jBcSkVo/1DRU=;
-X-YMail-OSG: F5nI6LYVM1kIiMLE49qHOnoxsy7OwU71x3WTfdjkrxWjMXa
-	nY5GlHln453d7zEymanvUd9vx7cao8aDFlTXbz8wc1V3vvDGv2ANa_2qTz3W
-	dLcsHyISfpcLbEk83O7EFgimX40r7OrD1EtyBSq.neyDdvTtSr45wdvRbpmC
-	JrjEWXUHj0WuKIRhhqM_BDcd_mx.9iZZDDB48FoEBsdmAJ3xYT6k4xCUKb5B
-	606T5pY2e9WTETOPFQKqE8bRCttmVZWUpU6HoVA1SiM5V4bUx2IP2HMv.s0i
-	Me66hQ0cxBMaX7ebMhF0yBtA_lBmbdYaB8SKwLWOZVXbA4I_6jmqeNZ_7z5b
-	ZUE03f4qzX5uzV7YkMvQ757Ch5jGwzLliJfiSiJ4kYxrJsN2FAL2fsxOQOfe
-	sDkCehOe6z8GrMSUjH6kp3fU-
-Received: from [94.177.41.178] by web46316.mail.sp1.yahoo.com via HTTP;
-	Wed, 07 Mar 2012 00:58:52 PST
-X-Mailer: YahooMailWebService/0.8.116.338427
-Message-ID: <1331110732.11278.YahooMailNeo@web46316.mail.sp1.yahoo.com>
-Date: Wed, 7 Mar 2012 00:58:52 -0800 (PST)
-From: Razvan Raschitor <razvan.raschitor@yahoo.com>
-Subject: GRUB debug
-To: "grub-devel@gnu.org" <grub-devel@gnu.org>
+	(envelope-from <arbiel.perlacremaz@gmail.com>) id 1S5Pp6-0005Ah-16
+	for grub-devel@gnu.org; Wed, 07 Mar 2012 17:59:28 -0500
+Received: from mail-we0-f169.google.com ([74.125.82.169]:57024)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <arbiel.perlacremaz@gmail.com>) id 1S5Pp5-00059U-OG
+	for grub-devel@gnu.org; Wed, 07 Mar 2012 17:59:07 -0500
+Received: by werj55 with SMTP id j55so5352055wer.0
+	for <grub-devel@gnu.org>; Wed, 07 Mar 2012 14:59:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=message-id:disposition-notification-to:date:from:user-agent
+	:mime-version:to:subject:content-type:content-transfer-encoding;
+	bh=IoJZToV9JkMgBZS+JogR01vyKvBkwTanCIxKQd33SCw=;
+	b=p+XOfpY2LEB5H1tzoeWJi8baewqH5lPooQ1kc3TDAYCoj6yhd6hsw+1OV3jJgk3iEl
+	3ZtyItw+UHymDPgeKo1RVUxsQTuOA2DV3VXk9IP5q/k5wI1CMdsNFZk3R5rSei0Wk9jY
+	vIOeyArmuZARnszyC6JstfYXCDgJLEFocbPMi0pUjsRhBF/jVTRPfCvAaG9H05W2yVrg
+	fwlnIkFCcZSz8ueW/8qpqfUt8nc18kedUeRt3rD8wuidbbr/YVoEYlLwcCHBh71ABxtD
+	+4jZdxBM7bZXkv3RdV9c1MRjIqwKuQVgAxwoVwwxOUDLoIBooZ0AUNThMl2nVCZn8m2I
+	PTZg==
+Received: by 10.180.100.228 with SMTP id fb4mr7499207wib.1.1331161145574;
+	Wed, 07 Mar 2012 14:59:05 -0800 (PST)
+Received: from [192.168.2.37] (145.159.101.84.rev.sfr.net. [84.101.159.145])
+	by mx.google.com with ESMTPS id
+	hn8sm101685836wib.11.2012.03.07.14.59.04
+	(version=SSLv3 cipher=OTHER); Wed, 07 Mar 2012 14:59:05 -0800 (PST)
+Message-ID: <4F57E833.1060501@gmail.com>
+Date: Wed, 07 Mar 2012 23:58:59 +0100
+From: Arbiel Perlacremaz <arbiel.perlacremaz@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux i686;
+	rv:8.0) Gecko/20111124 Thunderbird/8.0
 MIME-Version: 1.0
-Content-Type: multipart/alternative;
-	boundary="238981999-439804499-1331110732=:11278"
+To: grub-devel@gnu.org
+Subject: Helping upgrading Grub2's documentation
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 98.139.91.84
-X-Mailman-Approved-At: Wed, 07 Mar 2012 04:24:00 -0500
+X-Received-From: 74.125.82.169
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,49 +55,14 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 07 Mar 2012 08:59:12 -0000
+X-List-Received-Date: Wed, 07 Mar 2012 22:59:29 -0000
 
---238981999-439804499-1331110732=:11278
-Content-Type: text/plain; charset=iso-8859-1
-Content-Transfer-Encoding: quoted-printable
+I would be glad to help upgrade Grub2's documentation.
 
-Hello,=0A=0A=A0 =A0 I'm not sure is this is the right place to ask, but her=
-e it is. I want to lean how to develop a grub module. First step for me is =
-to try to debug. I've tried this on the existing module : hello.=A0=0AThe p=
-roblem is that I don't manage to do this. I've searched all over the web fo=
-r tutorials, but they are all outdated ( I found some patches that=A0suppos=
-ed to enable debug).=A0=0AWhat I did is compile the last grub 2 build, and =
-then I build a bootable image that=A0contains=A0the hello.mod that I compil=
-ed. I tried to put a break at a certain line from GDB, but it doesn't work.=
-=A0=0AI loaded the symbols from hello.module, and I want to break when the =
-hello message is displayed.=A0=0AIs there any tutorial that will help be fi=
-gure out how to debug? Can you help me?
---238981999-439804499-1331110732=:11278
-Content-Type: text/html; charset=iso-8859-1
-Content-Transfer-Encoding: quoted-printable
+1) Where is the latest Grub manual ?
+2) What procedure is to be used to update it ?
+3) Is a complete list of commands available ?
+4) Is there a tool to test the commands ?
 
-<html><body><div style=3D"color:#000; background-color:#fff; font-family:ti=
-mes new roman, new york, times, serif;font-size:12pt"><div style=3D"font-fa=
-mily: 'times new roman', 'new york', times, serif; font-size: 12pt; ">Hello=
-,</div><div style=3D"font-family: 'times new roman', 'new york', times, ser=
-if; font-size: 12pt; "><br></div><div style=3D"font-family: 'times new roma=
-n', 'new york', times, serif; font-size: 12pt; ">&nbsp; &nbsp; I'm not sure=
- is this is the right place to ask, but here it is. I want to lean how to d=
-evelop a grub module. First step for me is to try to debug. I've tried this=
- on the existing module : hello.&nbsp;</div><div><font face=3D"'times new r=
-oman', 'new york', times, serif" size=3D"3">The problem is that I don't man=
-age to do this. I've searched all over the web for tutorials, but they are =
-all outdated ( I found some patches that&nbsp;</font><font face=3D"'times n=
-ew roman', 'new york', times, serif">supposed to enable
- debug).&nbsp;</font></div><div><span><font face=3D"'times new roman', 'new=
- york', times, serif">What I did is compile the last grub 2 build, and then=
- I build a bootable image that&nbsp;contains&nbsp;the hello.mod that I comp=
-iled. I tried to put a break at a certain line from GDB, but it doesn't wor=
-k.&nbsp;</font></span></div><div><span style=3D"font-family: 'times new rom=
-an', 'new york', times, serif; ">I loaded the symbols from hello.module, an=
-d I want to break when the hello message is displayed.&nbsp;</span></div><d=
-iv><span style=3D"font-family: 'times new roman', 'new york', times, serif;=
- ">Is there any tutorial that will help be figure out how to debug? Can you=
- help me?</span></div></div></body></html>
---238981999-439804499-1331110732=:11278--
+Arbiel
 
