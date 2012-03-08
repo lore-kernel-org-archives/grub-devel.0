@@ -1,60 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1S5fwY-0000cj-KX
-	for mharc-grub-devel@gnu.org; Thu, 08 Mar 2012 11:11:54 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:39138)
+	id 1S5hQk-0000fS-Hw
+	for mharc-grub-devel@gnu.org; Thu, 08 Mar 2012 12:47:10 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:54519)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <Andreas.Vogel@anvo-it.de>) id 1S5fwN-0000aP-I2
-	for grub-devel@gnu.org; Thu, 08 Mar 2012 11:11:52 -0500
+	(envelope-from <phcoder@gmail.com>) id 1S5hQd-0000eg-RP
+	for grub-devel@gnu.org; Thu, 08 Mar 2012 12:47:08 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <Andreas.Vogel@anvo-it.de>) id 1S5fwF-0000KE-Pk
-	for grub-devel@gnu.org; Thu, 08 Mar 2012 11:11:43 -0500
-Received: from wp191.webpack.hosteurope.de ([80.237.132.198]:33473)
+	(envelope-from <phcoder@gmail.com>) id 1S5hQP-0002CZ-Jp
+	for grub-devel@gnu.org; Thu, 08 Mar 2012 12:47:03 -0500
+Received: from mail-ey0-f169.google.com ([209.85.215.169]:34989)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <Andreas.Vogel@anvo-it.de>) id 1S5fwF-0000JK-Ej
-	for grub-devel@gnu.org; Thu, 08 Mar 2012 11:11:35 -0500
-Received: from p4fc26eb5.dip.t-dialin.net ([79.194.110.181]
-	helo=neptun.omega.ssw.de); authenticated
-	by wp191.webpack.hosteurope.de running ExIM with esmtpsa
-	(TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	id 1S5fwD-0005ux-8b; Thu, 08 Mar 2012 17:11:33 +0100
-Received: from localhost (localhost [127.0.0.1])
-	by neptun.omega.ssw.de (Postfix) with ESMTP id 8B2AEE180A8;
-	Thu,  8 Mar 2012 17:11:32 +0100 (CET)
-X-Virus-Scanned: amavisd-new at omega.ssw.de
-Received: from neptun.omega.ssw.de ([127.0.0.1])
-	by localhost (neptun.omega.ssw.de [127.0.0.1]) (amavisd-new, port 10024)
-	with ESMTP id H0QiFCZIiI-p; Thu,  8 Mar 2012 17:11:20 +0100 (CET)
-Received: from [192.168.2.43] (p640.fritz.box [192.168.2.43])
-	(using TLSv1 with cipher DHE-RSA-CAMELLIA256-SHA (256/256 bits))
-	(No client certificate requested)
-	by neptun.omega.ssw.de (Postfix) with ESMTP id 3AE94E180A7;
-	Thu,  8 Mar 2012 17:11:20 +0100 (CET)
-Message-ID: <4F58DA30.7050007@anvo-it.de>
-Date: Thu, 08 Mar 2012 17:11:28 +0100
-From: Andreas Vogel <Andreas.Vogel@anvo-it.de>
-User-Agent: Mozilla/5.0 (Windows NT 5.1;
-	rv:10.0.2) Gecko/20120216 Thunderbird/10.0.2
+	(envelope-from <phcoder@gmail.com>) id 1S5hQP-0002CV-Af
+	for grub-devel@gnu.org; Thu, 08 Mar 2012 12:46:49 -0500
+Received: by eaal1 with SMTP id l1so236732eaa.0
+	for <grub-devel@gnu.org>; Thu, 08 Mar 2012 09:46:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	bh=WAZI/w7P/G1OJZym+xaxfLoSva3XJpmfsdawyqC09v0=;
+	b=wAUhzLmsFuhVKQ4HTZbcfcIqmKRzNAJCPtFGbLXzeHeNVTDculBgbsW6NoWH1KkdQn
+	zhTVWpbv0ZpMQ8+KBf6e5SolJkfqlkdgn00QhGYRDCVTWQWcQ6pnqyswLLHDulGhDTMt
+	i+OK818yS7AKt0AXOBz7mS+jHbcUCZNsYQzBljCbFnIe+ndGoR+hXsmJ10dPClidRBxL
+	Ajk+KfM7VvkQusYViiwaPw1jLpGxzt7WJ0nqlNyNTNo5Rjfgo7f18N/WCGOdtSlkpfHd
+	Ahk4x7tzG23zJ8ZvBIlBSNvMWOp5iHkZgi+kz4IPJj1ZZOieDmk1pJRP7aukcv3GQKRe
+	A6KQ==
+Received: by 10.213.10.196 with SMTP id q4mr1332092ebq.6.1331228806989;
+	Thu, 08 Mar 2012 09:46:46 -0800 (PST)
+Received: from debian.x201.phnet (95-233.197-178.cust.bluewin.ch.
+	[178.197.233.95])
+	by mx.google.com with ESMTPS id n55sm8472856eef.6.2012.03.08.09.46.44
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Thu, 08 Mar 2012 09:46:45 -0800 (PST)
+Message-ID: <4F58F082.1090504@gmail.com>
+Date: Thu, 08 Mar 2012 18:46:42 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:8.0) Gecko/20120216 Icedove/8.0
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [BUG] GRUBs option parsing needs fixing
-References: <4F541349.7070704@anvo-it.de> <4F541723.6030105@gmail.com>
-	<4F54A094.1000000@anvo-it.de> <4F54B78B.9010707@gmail.com>
-	<4F54DF19.7000804@anvo-it.de> <4F58B03E.2050908@anvo-it.de>
-	<4F58BEE8.3050006@gmail.com> <4F58C2E7.6080000@gmail.com>
-	<4F58CA35.2060506@anvo-it.de> <4F58CDAD.3010300@gmail.com>
-	<20120308152804.GR14853@caffeine.csclub.uwaterloo.ca>
-	<4F58D23A.5020508@gmail.com>
-In-Reply-To: <4F58D23A.5020508@gmail.com>
-X-Enigmail-Version: 1.3.5
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-bounce-key: webpack.hosteurope.de; andreas.vogel@anvo-it.de; 1331223095;
-	1337648c; 
+To: grub-devel@gnu.org
+Subject: Re: grub-probe seems to be having problems
+References: <20120301194758.GE22241@caffeine.csclub.uwaterloo.ca>
+	<4F52947C.3010500@gmail.com>
+	<20120305200729.GE14853@caffeine.csclub.uwaterloo.ca>
+In-Reply-To: <20120305200729.GE14853@caffeine.csclub.uwaterloo.ca>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 80.237.132.198
-Cc: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
+X-Received-From: 209.85.215.169
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -67,43 +60,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 08 Mar 2012 16:11:53 -0000
+X-List-Received-Date: Thu, 08 Mar 2012 17:47:08 -0000
 
-Am 08.03.2012 16:37, schrieb Vladimir '=CF=86-coder/phcoder' Serbinenko:
-> On 08.03.2012 16:28, Lennart Sorensen wrote:
->> On Thu, Mar 08, 2012 at 04:18:05PM +0100, Vladimir '=CF=86-coder/phcod=
-er'
->> Serbinenko wrote:
->>> We don't have to recreate whole GNU in GRUB either, we don't write
->>> an OS but a bootloader. In particular having -xfoo for isn't
->>> necessarry and moreover it will conflict with
->>> search -su<UUID>
->> So a 'short' option that looks like a 'long' option?
->>
->> Or is that -s and -u together?
-> It's -s and -u together and so -s has no argument. With Andreas
-> proposition "u" would be the argument
-Btw, that's the POSIX/GNU proposition. ;)
+On 05.03.2012 21:07, Lennart Sorensen wrote:
+> On Sat, Mar 03, 2012 at 11:00:28PM +0100, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
+>> On 01.03.2012 20:47, Lennart Sorensen wrote:
+>>> root@rceng03new:~# /usr/sbin/grub-probe --device /dev/md1 --target=partmap
+>>> /usr/sbin/grub-probe: error: disk `mduuid/dc00bd3a0e9491bb0b66fa8b9246c2e8' not found.
+>> Attached patch eliminates some idiosyncracies problems with mdraid
+>> 1.x. Also fixes partial import problem and raid5 partial array
+>> problem.
+> No improvement that I can see.
+>
+> Is it possible there is endianess bugs in the code?
+Yes, I've just fixed one. grub-fstest works on big-endian now. Couldn't 
+test grub-probe since the Ubuntu on my PPC test machine is outdated.
+> 1.x format is ALWAYS little endian, but I am on a big endian machine.
+> 0.9 format is host endianess.
+GRUB always assumes that RAID metadata is in little-endian. We don't 
+have any "native-endian parsers" since we assume that grub-probe results 
+are valid for GRUB runtime as well even if they run on different 
+endianness. If we need any support for structures which can be either le 
+or be we compile code twice, once for le, once for be (look at e.g. cpio 
+code). I couldn't test the images created on big-endian platform due to 
+ancient distro.
+>
 
->> Options can get confusing at times?
->>
->>> which is already used in the wild.
->>> The case of --long-option optional argument can be changed
->>> especially taking into account migration from 1.98 but -xfoo is
->>> probably out of the question.
->> I don't see how -xfoo where foo is a parameter for -x can work if you
->> support multiple short options being merged (which seems common in
->> GNU programs).
-> You can if when encountering an option needing parameter you parse the
-> rest as parameter. But then again optional parameter are tricky.
-> Behaviour similar to other GNU is important but compatibility with
-> previous version of GRUB is more so, especially when it comes to the
-> rarely used features like -xfoo.=20
-That's the big misinterpretation done in the past: without being able to
-handle "-xfoo" you'll not be able to handle optional arguments in a
-proper way. So it's nothing about using a rarely used feature.
 
-The guys writing the POSIX/GNU recommendation did a great job and they
-knew exactly what they proposed and for what reasons.
+-- 
+Regards
+Vladimir 'φ-coder/phcoder' Serbinenko
 
 
