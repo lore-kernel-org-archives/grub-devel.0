@@ -1,55 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1S5f7i-00070e-5b
-	for mharc-grub-devel@gnu.org; Thu, 08 Mar 2012 10:19:22 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:33974)
+	id 1S5fDD-0002b0-5v
+	for mharc-grub-devel@gnu.org; Thu, 08 Mar 2012 10:25:03 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:43980)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S5f7b-0006yI-Kv
-	for grub-devel@gnu.org; Thu, 08 Mar 2012 10:19:21 -0500
+	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1S5fD7-0002Ye-4Q
+	for grub-devel@gnu.org; Thu, 08 Mar 2012 10:25:01 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S5f7L-0005yz-FJ
-	for grub-devel@gnu.org; Thu, 08 Mar 2012 10:19:15 -0500
-Received: from mail-ee0-f41.google.com ([74.125.83.41]:48443)
+	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1S5fCj-0007LC-O6
+	for grub-devel@gnu.org; Thu, 08 Mar 2012 10:24:56 -0500
+Received: from caffeine.csclub.uwaterloo.ca ([129.97.134.17]:52321)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S5f7L-0005xD-6N
-	for grub-devel@gnu.org; Thu, 08 Mar 2012 10:18:59 -0500
-Received: by eeke53 with SMTP id e53so194637eek.0
-	for <grub-devel@gnu.org>; Thu, 08 Mar 2012 07:18:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:cc:subject
-	:references:in-reply-to:content-type:content-transfer-encoding;
-	bh=ROotDwYNQVhoF25efMEHnvrc4uxNt/+C8kTCA4VndjA=;
-	b=gnK9lIBprdc9iMQ8trG1/ZWP5bO+9+WGdB7PV0knQ/K+5wld4AWO5jrf+FYdjtHauB
-	h7LOHjOU9A0aAjbeY9AQBVWJK8xcN36uWKNMYId/Hkw+uZ/XoysraA03U75n1gpT7Z0W
-	tYsHj9IE6AI2+fe53eqL7S0AHFpSq6I45Ekleocxw3ATnE0JLLI7iMZf34bx1BWXPMjk
-	xnY4f65qe75/UMeVon7zCHNQdj4nwEXj07GYjEXty6TDl+O207LWh8bs/V4XtCV6kCI9
-	DUY0GSINdieN29u3GolCV/sJjDw6T86wVS2i56wPYowtY4jNEAKwW2eOAwnU69Cl9mWl
-	gRdA==
-Received: by 10.213.26.71 with SMTP id d7mr1311760ebc.30.1331219937100;
-	Thu, 08 Mar 2012 07:18:57 -0800 (PST)
-Received: from debian.x201.phnet (91-233.197-178.cust.bluewin.ch.
-	[178.197.233.91])
-	by mx.google.com with ESMTPS id o11sm7120208eef.4.2012.03.08.07.18.55
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Thu, 08 Mar 2012 07:18:56 -0800 (PST)
-Message-ID: <4F58CDDE.7080608@gmail.com>
-Date: Thu, 08 Mar 2012 16:18:54 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:8.0) Gecko/20120216 Icedove/8.0
-MIME-Version: 1.0
-To: Andreas Vogel <Andreas.Vogel@anvo-it.de>
-Subject: Re: Ideas for the future
+	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1S5fCj-0007Kx-JH
+	for grub-devel@gnu.org; Thu, 08 Mar 2012 10:24:33 -0500
+Received: by caffeine.csclub.uwaterloo.ca (Postfix, from userid 20367)
+	id BE82619DF; Thu,  8 Mar 2012 10:24:31 -0500 (EST)
+Date: Thu, 8 Mar 2012 10:24:31 -0500
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [BUG] GRUBs option parsing needs fixing
+Message-ID: <20120308152431.GP14853@caffeine.csclub.uwaterloo.ca>
 References: <4F541349.7070704@anvo-it.de> <4F541723.6030105@gmail.com>
 	<4F54A094.1000000@anvo-it.de> <4F54B78B.9010707@gmail.com>
-	<4F54DF19.7000804@anvo-it.de> <4F58BE22.1020003@gmail.com>
-	<4F58CCDB.7090001@anvo-it.de>
-In-Reply-To: <4F58CCDB.7090001@anvo-it.de>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 74.125.83.41
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
+	<4F54DF19.7000804@anvo-it.de> <4F58B03E.2050908@anvo-it.de>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <4F58B03E.2050908@anvo-it.de>
+User-Agent: Mutt/1.5.20 (2009-06-14)
+From: lsorense@csclub.uwaterloo.ca (Lennart Sorensen)
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-Received-From: 129.97.134.17
+Cc: Vladimir =?utf-8?Q?'=CF=86-coder=2Fphcoder'?= Serbinenko
+	<phcoder@gmail.com>, Colin Watson <cjwatson@ubuntu.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,43 +44,104 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 08 Mar 2012 15:19:21 -0000
+X-List-Received-Date: Thu, 08 Mar 2012 15:25:01 -0000
 
-On 08.03.2012 16:14, Andreas Vogel wrote:
-> Am 08.03.2012 15:11, schrieb Vladimir 'φ-coder/phcoder' Serbinenko:
->> On 05.03.2012 16:43, Andreas Vogel wrote:
->>> Am 05.03.2012 13:54, schrieb Vladimir 'φ-coder/phcoder' Serbinenko:
->>>>> option with an optional argument. By this we would have had what you
->>>>> preference and my way too. Regarding optional arguments the option
->>>>> handling in GRUB is actually broken by design, so this is,
->>>>> unfortunately, not an option.
->>>> When i implemented my patches, i wanted to use both ways: a command
->>>> line
->>>> Again it's unfortunate that noone noticed it when it was committed and
->>>> now we're stuck with it.
->>> You should think about that again. GRUB is broken regarding that and it
->>> should be fixed anyway. Right now it seems that there is only one
->>> command which uses GRUB_ARG_OPTION_OPTIONAL so maybe it's one of the
->>> last chances to have a cheap fix.
->> Learn to use rgrep before making unsupported, easy to check claims:
->> ./grub-core/commands/search_wrap.c:    {"set",        's',
->> GRUB_ARG_OPTION_OPTIONAL,
->> ./grub-core/loader/i386/bsd.c:    {"serial", 'h',
->> GRUB_ARG_OPTION_OPTIONAL,
->> ./grub-core/loader/i386/bsd.c:    {"serial", 'h',
->> GRUB_ARG_OPTION_OPTIONAL,
-> Yes, you're right, I missed to make 100% sure that i checked all source
-> files, mea culpa. That's why i wrote "It seems that there is only one...".
->
-> BTW, I spent quite some time to investigate this issue and tried my
-> best, your reaction is demotivating at least. Just wanna let you know.
-Sorry about that, I have a lot of things in my head right now (mostly 
-not GRUB-related)
->
+On Thu, Mar 08, 2012 at 02:12:30PM +0100, Andreas Vogel wrote:
+> I start a new thread with this mail in order to have a thread on its ow=
+n
+> for this subject.
 
+Actually you did not, you hijacked an existing thread by replying to it
+and changing the subject.  Anyone with a threaded mail client now sees
+your messages attached to the thread you hijacked.
 
--- 
-Regards
-Vladimir 'φ-coder/phcoder' Serbinenko
+> In another thread we've already had some discussion about GRUBs option
+> parsing. I wanna summarize and describe here about the issue.
+>=20
+> Right now I see 2 problems with GRUBs argument parsing:
+>=20
+> 1) GRUBs argument parsing is not POSIX compliant.
+>=20
+> Problem:
+> POSIX (and GNU too) recommends (see
+> http://www.gnu.org/software/libc/manual/html_node/Argument-Syntax.html)=
+:
+>=20
+> "An option and its argument may or may not appear as separate tokens.
+> (In other words, the whitespace separating them is optional.) Thus, =E2=
+=80=98-o
+> foo=E2=80=99 and =E2=80=98-ofoo=E2=80=99 are equivalent."
+>=20
+> This is doesn't hold for GRUB.
+> When I try
+>     load_env -fenv
+> an error message
+>     error: unknown argument '-e'.
+> is returned.
+>=20
+> Solution:
+> The GRUB argument parser needs to be fixed so that short options are
+> parsed according to POSIX/GNU standards.
+>=20
+> 2) Optional option argument is not handled correctly (and not according
+> to POSIX/GNU standard)
+>=20
+> Problem:
+> Right now the GRUB argument parser doesn't handle optional arguments
+> properly and it doesn't comply to POSIX/GNU standards.
+>=20
+> For short options parsing fails for the reason described above and
+> because the parser allows that the option and its (optional) argument
+> might be separated with whitespace.
+>=20
+> For long options parsing fails too because the parser allows that the
+> option and its (optional) argument might be separated with whitespace.
+> Example:
+>     OK: search  --file  --set  --nofloppy  /boot/grub/grub.cfg
+>     OK: search  --file  --set  --  /boot/grub/grub.cfg
+>     ERROR: search  --file  --set  /boot/grub/grub.cfg
+>=20
+> Solution:
+> This solution follows just the POSIX/GNU standards for argument syntax
+> as stated in the above mentioned HTML document.
+> In order to be able to handle optional arguments for options the GRUB
+> argument parser needs to implement parsing according to the following
+> syntax:
+>=20
+> a) Short option: e.g. option name 'x' taking an optional argument '<arg=
+>'
+>      Possible options: "-x"   or   "-x<arg>"
+>=20
+> b) Long option: e.g. option name 'xlong' taking an optional argument '<=
+arg>'
+>      Possible options: "--xlong"   or   "--xlong=3D<arg>"  or  "--xlong=
+=3D"
+>      For the third form the upcoming implementation is somehow free to
+> decide how to interpret that option. Regarding to GNUs getopt() man
+> page, this form will be interpreted by getopt() as if the option isn't
+> specified at all (due to a bug). Because that interpretation is based o=
+n
+> a bug and because it might make more sense the third form could/should
+> be interpreted as if "--xlong" has been specified (meaning: options is
+> present but without value).
+>=20
+> So for both, short and long options taking an optional value, no
+> whitespace between option and its value (if the value is present) is
+> allowed.
+>=20
+> IMHO the option parsing code in GRUB2 should be fixed as soon as
+> possible. The later it will be done the more we'll have to fight with
+> compatibility issues.
+>=20
+> Any comments?
 
+Well as a user I had never noticed.  I suppose I am used to many programs
+requireing spaces around arguments, so I consider those that don't odd,
+and those that don't allow spaces to be annoying.
+
+Doesn't mean it wouldn't be nice if grub was consistent with other
+GNU things.
+
+--=20
+Len Sorensen
 
