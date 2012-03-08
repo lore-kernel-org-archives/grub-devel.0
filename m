@@ -1,38 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1S5ZWJ-0005e2-2O
-	for mharc-grub-devel@gnu.org; Thu, 08 Mar 2012 04:20:23 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:59330)
+	id 1S5Zja-0007Rr-8C
+	for mharc-grub-devel@gnu.org; Thu, 08 Mar 2012 04:34:06 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:46206)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jordan.uggla@gmail.com>) id 1S5ZWG-0005dw-Q7
-	for grub-devel@gnu.org; Thu, 08 Mar 2012 04:20:22 -0500
+	(envelope-from <jordan.uggla@gmail.com>) id 1S5ZjS-0007RX-TD
+	for grub-devel@gnu.org; Thu, 08 Mar 2012 04:34:04 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jordan.uggla@gmail.com>) id 1S5ZVt-0004fp-9M
-	for grub-devel@gnu.org; Thu, 08 Mar 2012 04:20:20 -0500
-Received: from mail-tul01m020-f169.google.com ([209.85.214.169]:48336)
+	(envelope-from <jordan.uggla@gmail.com>) id 1S5ZjQ-00075L-V5
+	for grub-devel@gnu.org; Thu, 08 Mar 2012 04:33:58 -0500
+Received: from mail-tul01m020-f169.google.com ([209.85.214.169]:39586)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jordan.uggla@gmail.com>) id 1S5ZVt-0004fU-1h
-	for grub-devel@gnu.org; Thu, 08 Mar 2012 04:19:57 -0500
-Received: by obbta14 with SMTP id ta14so467831obb.0
-	for <grub-devel@gnu.org>; Thu, 08 Mar 2012 01:19:54 -0800 (PST)
+	(envelope-from <jordan.uggla@gmail.com>) id 1S5ZjQ-00073o-NY
+	for grub-devel@gnu.org; Thu, 08 Mar 2012 04:33:56 -0500
+Received: by obbta14 with SMTP id ta14so487384obb.0
+	for <grub-devel@gnu.org>; Thu, 08 Mar 2012 01:33:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
-	:content-type; bh=0Ho5NBHfKJqy7hUmm5aszQlNsmafTrlZpMD6zlz39CM=;
-	b=wFrLPRFIdXtdxlg0juZbI5hSr8+Rrivo5UpG/xQ2b47M9UfJSg+DHIEu8Nnny9a9Us
-	/BsEjP6B2WHr4MSmHdPMPiOwN1EeMt2DHX8YPGHHun/qW4j9cJBGh1PGBGJ/wYnO0MMa
-	W6PEVytCoEXx+44RA6f6AWLo21yF//zl4/8F2SXftnR0kJbSAk8r4Q1Np1MyMMQpNQfL
-	Gb9ic0ezBJiWBWGGkAqhxwIa6RSBgYHnRvOxO4K9PrVg6oBRv3UPUbVov38i4X8YBVuI
-	0aEtW3wKTfQnOEakvFppt2ayBEfbH8WR3+m3WvbWBAfgFnmn4htSII/CGOi6O7s/IqgN
-	s8Iw==
-Received: by 10.182.119.101 with SMTP id kt5mr2029048obb.70.1331198394335;
-	Thu, 08 Mar 2012 01:19:54 -0800 (PST)
+	:content-type; bh=oRkWriK+jVSrm0nV2ODzKBiFHDIhJguwqJMdrN2iCTs=;
+	b=VT0rOg8H9FgdyirFAOqYfsG5Avq+XKw8i2aqCjAePe8GDMRw72NqhAJb3UBKXMa6Ez
+	rnG02f/qOJTRNXIHj6MZ+H/Q8j7n6sxgAs1DlqEWETldEHMIHvQRnk1NmJ8OYj7Atmsx
+	RUdv3va4puA+SuPeGBdeL3bNuv883l2hUF1OONLRoDt01pdWkS0TMRnAyMSec0w2wV5u
+	h9kD5gkX9sPDRnxHuyyWuExp6micsloEbd6hRcGU9lZm8e+g3FvP+u7HWuVQ6ZCPCDdp
+	GAVJK1U7VsshOF7A5+CCCGEwpas6u92Ps9EooDcyKvxC5gkjPuEFZ7ii+HoNWADiPIkf
+	oJbw==
+Received: by 10.182.119.101 with SMTP id kt5mr2040960obb.70.1331199234683;
+	Thu, 08 Mar 2012 01:33:54 -0800 (PST)
 MIME-Version: 1.0
-Received: by 10.182.49.233 with HTTP; Thu, 8 Mar 2012 01:19:14 -0800 (PST)
-In-Reply-To: <4F57E833.1060501@gmail.com>
-References: <4F57E833.1060501@gmail.com>
+Received: by 10.182.49.233 with HTTP; Thu, 8 Mar 2012 01:33:12 -0800 (PST)
+In-Reply-To: <4F57E9A4.5030006@gmail.com>
+References: <4F57E9A4.5030006@gmail.com>
 From: Jordan Uggla <jordan.uggla@gmail.com>
-Date: Thu, 8 Mar 2012 01:19:14 -0800
-Message-ID: <CAHh2SOQh1Tqb1P4tGddKfuuFQjo7svr11QU56yDSSk5ztGTwTA@mail.gmail.com>
-Subject: Re: Helping upgrading Grub2's documentation
+Date: Thu, 8 Mar 2012 01:33:12 -0800
+Message-ID: <CAHh2SORBZzeer9igzxezit7i4Mym0mt-AW+aBCxnpNsiEmRB+g@mail.gmail.com>
+Subject: Re: Source, configfile and normal
 To: The development of GNU GRUB <grub-devel@gnu.org>
 Content-Type: text/plain; charset=ISO-8859-1
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
@@ -50,56 +50,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 08 Mar 2012 09:20:22 -0000
+X-List-Received-Date: Thu, 08 Mar 2012 09:34:04 -0000
 
-On Wed, Mar 7, 2012 at 2:58 PM, Arbiel Perlacremaz
+On Wed, Mar 7, 2012 at 3:05 PM, Arbiel Perlacremaz
 <arbiel.perlacremaz@gmail.com> wrote:
-> I would be glad to help upgrade Grub2's documentation.
+> What are the differences between
+> normal file.cfg
 
-Firstly, thank you. Documentation is very important and any help you
-can give will be greatly appreciated.
+The command "normal" does not take any arguments. It changes from
+rescue mode to normal mode. Normal mode then loads $prefix/grub.cfg
+automatically. I'm pretty sure that the only time that a user should
+ever run "normal" is documented here:
+http://www.gnu.org/software/grub/manual/grub.html#GRUB-only-offers-a-rescue-shell
+
+> configfile file.cfg
+
+All paths in grub are absolute, so it would need to be "configfile
+/file.cfg", which would execute file.cfg in a new context *and* create
+a new menu. It follows basically the same environment variable
+semantics as "bash file.sh" in that only exported variables will be
+available to file.cfg, and file.cfg cannot modify the environment
+variables of its parent.
 
 >
-> 1) Where is the latest Grub manual ?
+> I understand
+> source file.cfg
+> to be equivalent to the inclusion into the current file of the file.cfg. In
+> particular, variables are not to be exported to be available to file.cfg
+> commands.
 
-http://www.gnu.org/software/grub/manual/grub.html is an html version
-of the manual and is generally kept fairly up to date. But the source
-is a texinfo manual, http://www.gnu.org/software/texinfo/ , kept in
-docs/grub.texi in the source tree. You can check out latest grub
-source with "bzr branch
-http://bzr.savannah.gnu.org/r/grub/trunk/grub/". You can also view the
-file at http://bazaar.launchpad.net/~vcs-imports/grub/grub2-bzr/view/head:/docs/grub.texi
-but since you plan to contribute you'll want to become familiar with
-bazaar.
+Correct, much like "source file.sh" in bash.
 
-> 2) What procedure is to be used to update it ?
-
-You edit docs/grub.texi and submit a patch to this mailing list (with
-your changes to docs/grub.texi and a new entry in Changelog). If
-you're not familiar with the process of writing/submitting patches
-feel free to ask more. There is also a developers manual at
-docs/grub-dev.texi; It's aimed more at those wishing to contribute
-code, but some of it applies to contributing documentation as well.
-
-> 3) Is a complete list of commands available ?
-
-Are you asking about userland utilities like grub-install or
-grub-script commands like configfile?
-
-For grub-script commands there is a partial list in the current
-manual: http://www.gnu.org/software/grub/manual/grub.html#Commands
-
-You can get a "full" list by running "pager=1; help" from the grub
-shell. This is obviously not ideal, and will only include commands
-available for the platform you're using, for instance grub-pc won't
-include the "appleloader" command. Hopefully someone else can give you
-a better list.
-
-> 4) Is there a tool to test the commands ?
-
-I'm not sure exactly what you mean. "make check" does do automated
-testing, but not all commands are tested in "make check".
-
+>
+> Am I right ?
 >
 > Arbiel
 >
@@ -107,9 +90,6 @@ testing, but not all commands are tested in "make check".
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > https://lists.gnu.org/mailman/listinfo/grub-devel
-
-It might also be useful to pop into the #grub IRC channel on freenode,
-http://webchat.freenode.net/?channels=grub&uio=d4
 
 -- 
 Jordan Uggla (Jordan_U on irc.freenode.net)
