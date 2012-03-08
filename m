@@ -1,54 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1S5eOH-00043X-SF
-	for mharc-grub-devel@gnu.org; Thu, 08 Mar 2012 09:32:25 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:52275)
+	id 1S5esZ-0001Ky-40
+	for mharc-grub-devel@gnu.org; Thu, 08 Mar 2012 10:03:43 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:55920)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S5eOB-000434-Vi
-	for grub-devel@gnu.org; Thu, 08 Mar 2012 09:32:24 -0500
+	(envelope-from <Andreas.Vogel@anvo-it.de>) id 1S5esW-0001Jn-E4
+	for grub-devel@gnu.org; Thu, 08 Mar 2012 10:03:41 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S5eO5-0003za-LT
-	for grub-devel@gnu.org; Thu, 08 Mar 2012 09:32:19 -0500
-Received: from mail-ee0-f41.google.com ([74.125.83.41]:38413)
+	(envelope-from <Andreas.Vogel@anvo-it.de>) id 1S5esL-0002Mf-Ou
+	for grub-devel@gnu.org; Thu, 08 Mar 2012 10:03:40 -0500
+Received: from wp191.webpack.hosteurope.de ([80.237.132.198]:32853)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S5eO5-0003zM-CQ
-	for grub-devel@gnu.org; Thu, 08 Mar 2012 09:32:13 -0500
-Received: by eeke53 with SMTP id e53so178040eek.0
-	for <grub-devel@gnu.org>; Thu, 08 Mar 2012 06:32:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:cc:subject
-	:references:in-reply-to:content-type:content-transfer-encoding;
-	bh=grICbEUJCZPMTLi1Cq+8SIGXr36zUXWQW488AYsiXfQ=;
-	b=u8iDDf+aa6OfjvTnb+NVgdesh+2krqddda9mee1R7rifW+TGJ3Agm5G5AkyTHhdw16
-	/9op/bRO3WbLSAN4Hzq7qx5paWDVbhddx5SgDGqUujDn/Qm0O27tu5XPbJxMJgOZdV45
-	WSIaLw1GGRn3BlqQfG1wHxOltT92dJYUX+d0zJ5R8IFkjhqX7hk81ZCt4uoH/xpwS9fe
-	M4BPq4gUsagAY+XzAvCt3X2OLHbd2ZTNqnJgJXhBU847WELmKufdC9srOaufGAsOFFPD
-	eKGSF6iK2tnVJUY/aeKGpIK3JO7AKtTBBqyI6DIksc05f4/Y3+rM00wlxNXYpqv09aiC
-	kDtA==
-Received: by 10.213.19.196 with SMTP id c4mr1240309ebb.96.1331217131175;
-	Thu, 08 Mar 2012 06:32:11 -0800 (PST)
-Received: from debian.x201.phnet (91-233.197-178.cust.bluewin.ch.
-	[178.197.233.91])
-	by mx.google.com with ESMTPS id y11sm6710591eem.3.2012.03.08.06.32.09
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Thu, 08 Mar 2012 06:32:10 -0800 (PST)
-Message-ID: <4F58C2E7.6080000@gmail.com>
-Date: Thu, 08 Mar 2012 15:32:07 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:8.0) Gecko/20120216 Icedove/8.0
+	(envelope-from <Andreas.Vogel@anvo-it.de>) id 1S5esL-0002MW-Gl
+	for grub-devel@gnu.org; Thu, 08 Mar 2012 10:03:29 -0500
+Received: from p4fc26eb5.dip.t-dialin.net ([79.194.110.181]
+	helo=neptun.omega.ssw.de); authenticated
+	by wp191.webpack.hosteurope.de running ExIM with esmtpsa
+	(TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	id 1S5esG-000181-9E; Thu, 08 Mar 2012 16:03:24 +0100
+Received: from localhost (localhost [127.0.0.1])
+	by neptun.omega.ssw.de (Postfix) with ESMTP id 833B9E180A8;
+	Thu,  8 Mar 2012 16:03:23 +0100 (CET)
+X-Virus-Scanned: amavisd-new at omega.ssw.de
+Received: from neptun.omega.ssw.de ([127.0.0.1])
+	by localhost (neptun.omega.ssw.de [127.0.0.1]) (amavisd-new, port 10024)
+	with ESMTP id bz-MWa9tMQj1; Thu,  8 Mar 2012 16:03:10 +0100 (CET)
+Received: from [192.168.2.43] (p640.fritz.box [192.168.2.43])
+	(using TLSv1 with cipher DHE-RSA-CAMELLIA256-SHA (256/256 bits))
+	(No client certificate requested)
+	by neptun.omega.ssw.de (Postfix) with ESMTP id 3E49CE180A7;
+	Thu,  8 Mar 2012 16:03:10 +0100 (CET)
+Message-ID: <4F58CA35.2060506@anvo-it.de>
+Date: Thu, 08 Mar 2012 16:03:17 +0100
+From: Andreas Vogel <Andreas.Vogel@anvo-it.de>
+User-Agent: Mozilla/5.0 (Windows NT 5.1;
+	rv:10.0.2) Gecko/20120216 Thunderbird/10.0.2
 MIME-Version: 1.0
-To: Andreas Vogel <Andreas.Vogel@anvo-it.de>
+To: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
 Subject: Re: [BUG] GRUBs option parsing needs fixing
 References: <4F541349.7070704@anvo-it.de> <4F541723.6030105@gmail.com>
 	<4F54A094.1000000@anvo-it.de> <4F54B78B.9010707@gmail.com>
 	<4F54DF19.7000804@anvo-it.de> <4F58B03E.2050908@anvo-it.de>
-	<4F58BEE8.3050006@gmail.com>
-In-Reply-To: <4F58BEE8.3050006@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+	<4F58BEE8.3050006@gmail.com> <4F58C2E7.6080000@gmail.com>
+In-Reply-To: <4F58C2E7.6080000@gmail.com>
+X-Enigmail-Version: 1.3.5
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-bounce-key: webpack.hosteurope.de; andreas.vogel@anvo-it.de; 1331219009;
+	5e72e34f; 
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 74.125.83.41
+X-Received-From: 80.237.132.198
 Cc: The development of GNU GRUB <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
@@ -62,58 +64,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 08 Mar 2012 14:32:24 -0000
+X-List-Received-Date: Thu, 08 Mar 2012 15:03:41 -0000
 
-On 08.03.2012 15:15, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
-> On 08.03.2012 14:12, Andreas Vogel wrote:
->> Hi all,
->>
->> I start a new thread with this mail in order to have a thread on its own
->> for this subject.
-> Please don't CC Colin Watson (or me for that matter) for everything, 
-> it's bad tone.
->> In another thread we've already had some discussion about GRUBs option
->> parsing. I wanna summarize and describe here about the issue.
->>
->> Right now I see 2 problems with GRUBs argument parsing:
->>
->> 1) GRUBs argument parsing is not POSIX compliant.
-> We don't follow POSIX.
->>
->> 2) Optional option argument is not handled correctly (and not according
->> to POSIX/GNU standard)
-> Well it's possible to do something like
->
-> === modified file 'grub-core/lib/arg.c'
-> --- grub-core/lib/arg.c    2012-02-08 18:26:01 +0000
-> +++ grub-core/lib/arg.c    2012-03-08 14:13:21 +0000
-> @@ -294,7 +291,8 @@
->          }
->            else
->          {
-> -          if (opt->type != ARG_TYPE_NONE)
-> +          if (opt->type != ARG_TYPE_NONE
-> + && !(opt->flags & GRUB_ARG_OPTION_OPTIONAL))
->              {
->                if (curarg + 1 < argc)
->              {
-> @@ -333,7 +331,8 @@
->        opt = find_long (cmd->options, arg + 2, arglen);
->
->        if (!option && argv[curarg + 1] && argv[curarg + 1][0] != '-'
-> - && opt && opt->type != ARG_TYPE_NONE)
-> + && opt && opt->type != ARG_TYPE_NONE
-> + && !(opt->flags & GRUB_ARG_OPTION_OPTIONAL))
->          option = argv[++curarg];
->
->        if (!opt && (cmd->cmd->flags & GRUB_COMMAND_ACCEPT_DASH))
->
-> But it would break configurations like -h com0 or -s root.
->
-A possible compromise would be to change the behaviour of long options only.
 
--- 
-Regards
-Vladimir 'φ-coder/phcoder' Serbinenko
+Am 08.03.2012 15:32, schrieb Vladimir '=CF=86-coder/phcoder' Serbinenko:
+> On 08.03.2012 15:15, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
+>> On 08.03.2012 14:12, Andreas Vogel wrote:
+>>> Hi all,
+>>>
+>>> I start a new thread with this mail in order to have a thread on its
+>>> own
+>>> for this subject.
+>> Please don't CC Colin Watson (or me for that matter) for everything,
+>> it's bad tone.
+I just used Reply-All in my mail program, so please excuse me and I
+really hope that i didn't offend anyone, it was not by purpose.
+
+>>> In another thread we've already had some discussion about GRUBs optio=
+n
+>>> parsing. I wanna summarize and describe here about the issue.
+>>>
+>>> Right now I see 2 problems with GRUBs argument parsing:
+>>>
+>>> 1) GRUBs argument parsing is not POSIX compliant.
+>> We don't follow POSIX.
+But you were telling that you follow GNU, right? And regarding this
+subject GNU follows POSIX, qed.
+
 
 
