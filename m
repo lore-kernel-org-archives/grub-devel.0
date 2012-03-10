@@ -1,63 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1S6QRn-0005BH-N5
-	for mharc-grub-devel@gnu.org; Sat, 10 Mar 2012 12:51:15 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:52315)
+	id 1S6S5n-0007SE-J7
+	for mharc-grub-devel@gnu.org; Sat, 10 Mar 2012 14:36:39 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:37104)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S6QRl-0005Ad-3G
-	for grub-devel@gnu.org; Sat, 10 Mar 2012 12:51:14 -0500
+	(envelope-from <william.bittner@gmail.com>) id 1S6S5l-0007RQ-6N
+	for grub-devel@gnu.org; Sat, 10 Mar 2012 14:36:38 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S6QRi-0003J6-RQ
-	for grub-devel@gnu.org; Sat, 10 Mar 2012 12:51:12 -0500
-Received: from mail-wi0-f171.google.com ([209.85.212.171]:44912)
+	(envelope-from <william.bittner@gmail.com>) id 1S6S5i-0005EM-AN
+	for grub-devel@gnu.org; Sat, 10 Mar 2012 14:36:36 -0500
+Received: from mail-lb0-f169.google.com ([209.85.217.169]:43802)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S6QRi-0003IW-Ii
-	for grub-devel@gnu.org; Sat, 10 Mar 2012 12:51:10 -0500
-Received: by wibhj13 with SMTP id hj13so1461252wib.12
-	for <grub-devel@gnu.org>; Sat, 10 Mar 2012 09:51:08 -0800 (PST)
+	(envelope-from <william.bittner@gmail.com>) id 1S6S5i-0005E4-0Q
+	for grub-devel@gnu.org; Sat, 10 Mar 2012 14:36:34 -0500
+Received: by lbbgf7 with SMTP id gf7so744543lbb.0
+	for <grub-devel@gnu.org>; Sat, 10 Mar 2012 11:36:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:cc:subject
-	:references:in-reply-to:x-enigmail-version:content-type;
-	bh=jJw+oSC68MPHY6dv11xF7RE9AD6ir4E3evZ74XYiKiU=;
-	b=UDMn+Uly1GOSxjQHiCN7/FWe9IZzgRI/aH3XjLZHZpmMjOAiCjZtJhgg3debNnosc/
-	yFeLrrACEz8fabXaoliC7uSrUa0GC1umYfSKpFtF4eSWTic6PXoZQSdkFR/QRvwhaByh
-	+8ic57MEeIA5er3KVbhuwYcOtomw9aWRxJGUw5iaypVYSK2euKq7mFat3mwa8OOw+v7T
-	iXTTqpxNYBJ1UbBnDj1ll1b3hzr0iWpsgxyiAOq2oeeLapcP/xgDGql/IwMlOKGAyj+Y
-	y3Hy50ons54KQfXFaSV19NVlhUEVLwDZJbcDxGBVfMIR4VQCI4MrFKUYCWdmSxCh/cKu
-	vsAw==
-Received: by 10.216.134.41 with SMTP id r41mr3953641wei.13.1331401868312;
-	Sat, 10 Mar 2012 09:51:08 -0800 (PST)
-Received: from fedora.x201.phnet (207-116.62-81.cust.bluewin.ch.
-	[81.62.116.207])
-	by mx.google.com with ESMTPS id dw7sm16406531wib.4.2012.03.10.09.51.06
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Sat, 10 Mar 2012 09:51:07 -0800 (PST)
-Message-ID: <4F5B9489.5090505@gmail.com>
-Date: Sat, 10 Mar 2012 18:51:05 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:10.0) Gecko/20120131 Thunderbird/10.0
+	h=mime-version:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=sOlLIBYetdG+MhGBYxIJqMHLJPrTq9Kh32A5SQUaizw=;
+	b=PBNA4A2IeIZPIlIRzN1vx5Dk5AJqRu6mcxkU9mDaKAMfF+TnuTkzl5CQ5FkzjtZ1H3
+	DEsHUOba7mWqjZI6kDvxPf0/iA0Hihq0VkHy55Nfny359K1klb2BpsopeZacIW8Q85Ek
+	gnKLdE8UqHT1J5z1Hk57ZgwDtkPOCdJEKDWfUr5q4mYC8Sol/JXeIiQMCIbaIvW6kfVf
+	KoX5+wqZEcsnRmdiTNOa1gYaIymSoFnMkvXWBpDntj91Roi4C7h4GSZV0c/Tz+ACbMx9
+	qtdB5DVKcVSPnxUEDQBDcHnKg/Qp6vLatuExGZ0/aBO33s1off23tU0AMfcuYzQlW7Pa
+	q/7A==
 MIME-Version: 1.0
-To: Richard Laager <rlaager@wiktel.com>
-Subject: Re: Remaining ZFS Changes for 2.00 (Was: Re: Freeze on 27 February)
-References: <4F43C25C.2040106@gmail.com>
-	<1329888906.16648.134.camel@watermelon.coderich.net>
-	<4F45DDF0.2090908@gmail.com>
-	<1330033617.3895.26.camel@watermelon.coderich.net>
-	<4F4AC782.1090402@gmail.com>
-	<1330322499.2901.5.camel@watermelon.coderich.net>
-	<4F4BC95C.5040706@gmail.com>
-	<1330371970.2901.34.camel@watermelon.coderich.net>
-	<1331247110.6821.26.camel@watermelon.coderich.net>
-In-Reply-To: <1331247110.6821.26.camel@watermelon.coderich.net>
-X-Enigmail-Version: 1.3.5
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enigD2D8F272347DB850D5922B9C"
+Received: by 10.152.128.163 with SMTP id np3mr4975064lab.51.1331408190883;
+	Sat, 10 Mar 2012 11:36:30 -0800 (PST)
+Received: by 10.112.67.36 with HTTP; Sat, 10 Mar 2012 11:36:30 -0800 (PST)
+Date: Sat, 10 Mar 2012 19:36:30 +0000
+Message-ID: <CAHtwe=81PaN_eQH66YyLNEuOpvVy7+7NMwnBXvcz1vNRyaWJ7w@mail.gmail.com>
+Subject: import_unicode.py
+From: William Bittner <william.bittner@gmail.com>
+To: grub-devel@gnu.org
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 209.85.212.171
-Cc: The development of GRUB 2 <grub-devel@gnu.org>
+X-Received-From: 209.85.217.169
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -70,61 +50,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 10 Mar 2012 17:51:14 -0000
+X-List-Received-Date: Sat, 10 Mar 2012 19:36:38 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigD2D8F272347DB850D5922B9C
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Hi,
+  A line in import_unicode.py was breaking my build. Just a simple
+fix. Thanks. Sorry if the patch format is not correct.  I couldn't
+find directions on how the mailing list wants their patches. Thanks.
 
-On 08.03.2012 23:51, Richard Laager wrote:
-> I believe the following change is still needed to support pool names
-> with spaces. That said, maybe we shouldn't care about pool names with
-> spaces. If a pool name has spaces, then we need some way to escape it
-> when building the linux_entry command line. Then the initrd needs to
-> unescape it. That seems like a lot of hassle for a configuration that's=
-
-> likely to be extremely uncommon even if GRUB does support it.
->
-> Index: grub/util/getroot.c
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-> --- grub.orig/util/getroot.c	2012-02-03 05:21:06.838056692 -0600
-> +++ grub/util/getroot.c	2012-02-03 05:22:36.227364000 -0600
-> @@ -285,8 +285,7 @@
->  	      st++;
->  	    break;
->  	  case 1:
-> -	    if (!strcmp (name, poolname))
-> -	      st++;
-> +	    st++;
->
-The root cause of the problem is that sscanf on the top of this loop is
-improper way to parse strings with spaces so probably this will create
-more problems e.g. if for some reason we have an extra empty line. Also
-if a space is present if member devices e're back to the same problem.
+---------- Forwarded message ----------
+From: root <root@tripl3fault.com>
+Date: Sat, Mar 10, 2012 at 7:32 PM
+Subject: Grub2 patch
+To: william.bittner@gmail.com
 
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+=3D=3D=3D modified file 'util/import_unicode.py'
+--- util/import_unicode.py =A0 =A0 =A02011-12-25 15:03:42 +0000
++++ util/import_unicode.py =A0 =A0 =A02012-03-10 13:33:42 +0000
+@@ -135,7 +135,7 @@
+=A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0=
+ =A0lastcombtype, lastmirrortype, \
+=A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0=
+ =A0lastjoin)))
+=A0 =A0 =A0 =A0 =A0 =A0 if lastcode - begincode + 1 >=3D 0x200:
+- =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0print "Too long range"
++ =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0print("Too long range")
+=A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 raise
+=A0 =A0 =A0 =A0 begincode =3D curcode
+=A0 =A0 lastcode =3D curcode
 
 
 
---------------enigD2D8F272347DB850D5922B9C
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.12 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iF4EAREKAAYFAk9blIkACgkQNak7dOguQgn+FgEAjJKi1sEMMYG+qMOEpotu+uhb
-Ja/Hvk2yP+QeDtJYzmkA/iDzUUGnxqrt42qTmUAEKvwoHGXVu3/ye61WfqHC1XUm
-=JMc6
------END PGP SIGNATURE-----
-
---------------enigD2D8F272347DB850D5922B9C--
+--
+William K. Bittner
+william.bittner@gmail.com
+Senior, Physics & Mathematics
+Research Assistant, High Energy Physics Group A
+Florida Institute of Technology
 
