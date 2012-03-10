@@ -1,43 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1S6Oji-0000FO-DB
-	for mharc-grub-devel@gnu.org; Sat, 10 Mar 2012 11:01:38 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:54318)
+	id 1S6QRn-0005BH-N5
+	for mharc-grub-devel@gnu.org; Sat, 10 Mar 2012 12:51:15 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:52315)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S6Ojd-0000BY-Uw
-	for grub-devel@gnu.org; Sat, 10 Mar 2012 11:01:35 -0500
+	(envelope-from <phcoder@gmail.com>) id 1S6QRl-0005Ad-3G
+	for grub-devel@gnu.org; Sat, 10 Mar 2012 12:51:14 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S6Ojc-0000zF-1i
-	for grub-devel@gnu.org; Sat, 10 Mar 2012 11:01:33 -0500
-Received: from mail-wi0-f169.google.com ([209.85.212.169]:56883)
+	(envelope-from <phcoder@gmail.com>) id 1S6QRi-0003J6-RQ
+	for grub-devel@gnu.org; Sat, 10 Mar 2012 12:51:12 -0500
+Received: from mail-wi0-f171.google.com ([209.85.212.171]:44912)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S6Ojb-0000z7-Mj
-	for grub-devel@gnu.org; Sat, 10 Mar 2012 11:01:31 -0500
-Received: by wibhm17 with SMTP id hm17so1452692wib.0
-	for <grub-devel@gnu.org>; Sat, 10 Mar 2012 08:01:29 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1S6QRi-0003IW-Ii
+	for grub-devel@gnu.org; Sat, 10 Mar 2012 12:51:10 -0500
+Received: by wibhj13 with SMTP id hj13so1461252wib.12
+	for <grub-devel@gnu.org>; Sat, 10 Mar 2012 09:51:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	bh=DlyHCArBUlY640P87ANGHu1KXBa7xdSc5wc5kS9U5hw=;
-	b=i/vyO/fWF20jTQICvQKZyz3x1q04RVNnMwUB2t2v2anMJ8WkWT8ILvhQLeBBkeDgnE
-	Dy2UdqBUCLBhd0jmjv+LmCNuBzi561ySKFSRNI9vdejenOrrniAslarTwsouhS0jFUYM
-	VE4itGmVe4cHG9BlZZhl8smgBJ8qHiHn9VZkapiPi9MFMIitKxVmiUFG8hkc2YEibN6K
-	bJDRDDN/CEJS1W0sgTG+pVlu/5BBy3WdcaWylixafwcBkyBkVMc81i0nT+MIcOa2B1nT
-	Z9gHjKECR8MhOfKMGORlaVxFVZ0iJ9UhKPGG1ycUtfjnyMycC7XeBjkFEPwZOcZkTMFF
-	mCNA==
-Received: by 10.180.85.70 with SMTP id f6mr13918494wiz.5.1331395289602;
-	Sat, 10 Mar 2012 08:01:29 -0800 (PST)
-Received: from fedora.x201.phnet (60-68.203-62.cust.bluewin.ch. [62.203.68.60])
-	by mx.google.com with ESMTPS id n15sm15549390wiw.6.2012.03.10.08.01.27
+	h=message-id:date:from:user-agent:mime-version:to:cc:subject
+	:references:in-reply-to:x-enigmail-version:content-type;
+	bh=jJw+oSC68MPHY6dv11xF7RE9AD6ir4E3evZ74XYiKiU=;
+	b=UDMn+Uly1GOSxjQHiCN7/FWe9IZzgRI/aH3XjLZHZpmMjOAiCjZtJhgg3debNnosc/
+	yFeLrrACEz8fabXaoliC7uSrUa0GC1umYfSKpFtF4eSWTic6PXoZQSdkFR/QRvwhaByh
+	+8ic57MEeIA5er3KVbhuwYcOtomw9aWRxJGUw5iaypVYSK2euKq7mFat3mwa8OOw+v7T
+	iXTTqpxNYBJ1UbBnDj1ll1b3hzr0iWpsgxyiAOq2oeeLapcP/xgDGql/IwMlOKGAyj+Y
+	y3Hy50ons54KQfXFaSV19NVlhUEVLwDZJbcDxGBVfMIR4VQCI4MrFKUYCWdmSxCh/cKu
+	vsAw==
+Received: by 10.216.134.41 with SMTP id r41mr3953641wei.13.1331401868312;
+	Sat, 10 Mar 2012 09:51:08 -0800 (PST)
+Received: from fedora.x201.phnet (207-116.62-81.cust.bluewin.ch.
+	[81.62.116.207])
+	by mx.google.com with ESMTPS id dw7sm16406531wib.4.2012.03.10.09.51.06
 	(version=TLSv1/SSLv3 cipher=OTHER);
-	Sat, 10 Mar 2012 08:01:28 -0800 (PST)
-Message-ID: <4F5B7AD6.2050705@gmail.com>
-Date: Sat, 10 Mar 2012 17:01:26 +0100
+	Sat, 10 Mar 2012 09:51:07 -0800 (PST)
+Message-ID: <4F5B9489.5090505@gmail.com>
+Date: Sat, 10 Mar 2012 18:51:05 +0100
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
 	rv:10.0) Gecko/20120131 Thunderbird/10.0
 MIME-Version: 1.0
-To: grub-devel@gnu.org
+To: Richard Laager <rlaager@wiktel.com>
 Subject: Re: Remaining ZFS Changes for 2.00 (Was: Re: Freeze on 27 February)
 References: <4F43C25C.2040106@gmail.com>
 	<1329888906.16648.134.camel@watermelon.coderich.net>
@@ -48,16 +49,15 @@ References: <4F43C25C.2040106@gmail.com>
 	<4F4BC95C.5040706@gmail.com>
 	<1330371970.2901.34.camel@watermelon.coderich.net>
 	<1331247110.6821.26.camel@watermelon.coderich.net>
-	<4F5B597A.8030508@gmail.com>
-	<1331394694.23327.147.camel@watermelon.coderich.net>
-In-Reply-To: <1331394694.23327.147.camel@watermelon.coderich.net>
+In-Reply-To: <1331247110.6821.26.camel@watermelon.coderich.net>
 X-Enigmail-Version: 1.3.5
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="------------enig76B95639F5B8525B2A9AF778"
+	boundary="------------enigD2D8F272347DB850D5922B9C"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 209.85.212.169
+X-Received-From: 209.85.212.171
+Cc: The development of GRUB 2 <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -70,29 +70,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 10 Mar 2012 16:01:35 -0000
+X-List-Received-Date: Sat, 10 Mar 2012 17:51:14 -0000
 
 This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig76B95639F5B8525B2A9AF778
+--------------enigD2D8F272347DB850D5922B9C
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On 10.03.2012 16:51, Richard Laager wrote:
-> On Sat, 2012-03-10 at 14:39 +0100, Vladimir '=CF=86-coder/phcoder' Serb=
-inenko
-> wrote:
->> Please, don't forget xen counterpart in the future. It's not the first=
+On 08.03.2012 23:51, Richard Laager wrote:
+> I believe the following change is still needed to support pool names
+> with spaces. That said, maybe we shouldn't care about pool names with
+> spaces. If a pool name has spaces, then we need some way to escape it
+> when building the linux_entry command line. Then the initrd needs to
+> unescape it. That seems like a lot of hassle for a configuration that's=
 
->> time I have to fix your patches for them
-> I didn't realize the Linux code was duplicated for Xen. That seems
-> sub-optimal. Can that be avoided somehow?
-Yes, it can be moved to some common file but not during the freeze.
+> likely to be extremely uncommon even if GRUB does support it.
 >
+> Index: grub/util/getroot.c
+> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> --- grub.orig/util/getroot.c	2012-02-03 05:21:06.838056692 -0600
+> +++ grub/util/getroot.c	2012-02-03 05:22:36.227364000 -0600
+> @@ -285,8 +285,7 @@
+>  	      st++;
+>  	    break;
+>  	  case 1:
+> -	    if (!strcmp (name, poolname))
+> -	      st++;
+> +	    st++;
 >
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+The root cause of the problem is that sscanf on the top of this loop is
+improper way to parse strings with spaces so probably this will create
+more problems e.g. if for some reason we have an extra empty line. Also
+if a space is present if member devices e're back to the same problem.
 
 
 --=20
@@ -101,7 +112,7 @@ Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
 
---------------enig76B95639F5B8525B2A9AF778
+--------------enigD2D8F272347DB850D5922B9C
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -110,10 +121,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.12 (GNU/Linux)
 Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-iF4EAREKAAYFAk9betYACgkQNak7dOguQglyuAD+Nk2yB9HfjSQVz4P95Sb0TCx6
-aqC1hvc9UDEGKlj4RZ4A/3CVlmqnvD+0Yks6IGv1ISdfWWhA/nhfKwKo/JJQFpe7
-=12hJ
+iF4EAREKAAYFAk9blIkACgkQNak7dOguQgn+FgEAjJKi1sEMMYG+qMOEpotu+uhb
+Ja/Hvk2yP+QeDtJYzmkA/iDzUUGnxqrt42qTmUAEKvwoHGXVu3/ye61WfqHC1XUm
+=JMc6
 -----END PGP SIGNATURE-----
 
---------------enig76B95639F5B8525B2A9AF778--
+--------------enigD2D8F272347DB850D5922B9C--
 
