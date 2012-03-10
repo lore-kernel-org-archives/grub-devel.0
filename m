@@ -1,37 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1S6Ler-00007M-Nx
-	for mharc-grub-devel@gnu.org; Sat, 10 Mar 2012 07:44:25 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:43102)
+	id 1S6MVw-0005ri-5s
+	for mharc-grub-devel@gnu.org; Sat, 10 Mar 2012 08:39:16 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:46562)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S6Leo-00007D-8m
-	for grub-devel@gnu.org; Sat, 10 Mar 2012 07:44:24 -0500
+	(envelope-from <phcoder@gmail.com>) id 1S6MVt-0005rX-JN
+	for grub-devel@gnu.org; Sat, 10 Mar 2012 08:39:14 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S6Lem-0005AB-FZ
-	for grub-devel@gnu.org; Sat, 10 Mar 2012 07:44:21 -0500
-Received: from mail-wi0-f177.google.com ([209.85.212.177]:34249)
+	(envelope-from <phcoder@gmail.com>) id 1S6MVr-000502-Og
+	for grub-devel@gnu.org; Sat, 10 Mar 2012 08:39:13 -0500
+Received: from mail-wi0-f171.google.com ([209.85.212.171]:50202)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S6Lem-0005A5-6l
-	for grub-devel@gnu.org; Sat, 10 Mar 2012 07:44:20 -0500
-Received: by wibhj13 with SMTP id hj13so1305663wib.12
-	for <grub-devel@gnu.org>; Sat, 10 Mar 2012 04:44:18 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1S6MVr-0004zx-FI
+	for grub-devel@gnu.org; Sat, 10 Mar 2012 08:39:11 -0500
+Received: by wibhj13 with SMTP id hj13so1307757wib.12
+	for <grub-devel@gnu.org>; Sat, 10 Mar 2012 05:39:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=message-id:date:from:user-agent:mime-version:to:cc:subject
 	:references:in-reply-to:x-enigmail-version:content-type;
-	bh=4xvNq/eh7fCoI+z6lx570ALo0T5g0xOHynDjTtMQE6w=;
-	b=cGqdxDTlFmzDxoXFkdemzpaTpi9bHaj3JNA0cx2qVdpShYdw4hmoSSarXOHFrhJCyU
-	M5ra8yk5vvx8xAaPwEeke86kJKqRm6ivXXMLPu7rYROc30jBAo6GBBHx1PTJyFbcdG1M
-	r8UW0OPA5luIOVU2FyBZKccvv3tO7G3dkGjIo49/+nyquEaRePP9yY5bgY00bgIMk9CU
-	X1+WGE9jA0VUnv7zs9N0CbQUgM/ofj5B3vrJ8alSe0w3bChlU40I20peQ/O8SCR1eAF3
-	Due4USsbjWhSgQrhamsSje5Bu2sufux8QyP0+cVLanIldILc+LzrxorweVCVIr1X/J88
-	2oow==
-Received: by 10.180.91.10 with SMTP id ca10mr12172667wib.17.1331383458228;
-	Sat, 10 Mar 2012 04:44:18 -0800 (PST)
+	bh=lV3dGYX80dJsJHjbPBxsIMK1MlFLP0FYFzU6422o9js=;
+	b=nlPAB7NOt0yFpMM5H0ulM7lXs+L4mBKwJA7QVSdvYsk90HvRmzieV/aQxfM9KrxD1s
+	kI17y1SY3WQtPjIDvOLjuCmT4cieigTclzdirO0c7qSUudnHatslpuqN70Nl+vLK6rxV
+	HqjrK4gCi33BJjvGptN+3IY+yR8ZGPT6kgHEF79ppySNDmJgAzhhK2sJJnFw7hE7WePW
+	of75kAREm1oAuiWNK+2sGOjZnRSw1T+RbtaABRHSAiJ/1tw17DPRe8bIfI6tnp0F11NP
+	td96c4Jc374sXh0vMB90tjNhBN260avyD75mpRT81tVUw3vB11RJ+PPIC2MwFDHaDJLb
+	cptw==
+Received: by 10.180.98.8 with SMTP id ee8mr13117651wib.14.1331386749212;
+	Sat, 10 Mar 2012 05:39:09 -0800 (PST)
 Received: from fedora.x201.phnet (60-68.203-62.cust.bluewin.ch. [62.203.68.60])
-	by mx.google.com with ESMTPS id d7sm25726177wiz.6.2012.03.10.04.44.15
+	by mx.google.com with ESMTPS id e6sm11409938wix.8.2012.03.10.05.39.07
 	(version=TLSv1/SSLv3 cipher=OTHER);
-	Sat, 10 Mar 2012 04:44:16 -0800 (PST)
-Message-ID: <4F5B4C9E.60704@gmail.com>
-Date: Sat, 10 Mar 2012 13:44:14 +0100
+	Sat, 10 Mar 2012 05:39:08 -0800 (PST)
+Message-ID: <4F5B597A.8030508@gmail.com>
+Date: Sat, 10 Mar 2012 14:39:06 +0100
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
@@ -52,10 +52,10 @@ In-Reply-To: <1331247110.6821.26.camel@watermelon.coderich.net>
 X-Enigmail-Version: 1.3.5
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="------------enigEEF6DA1851D0E41E42347AB0"
+	boundary="------------enigFC0D1E62113BF5197B45EE92"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 209.85.212.177
+X-Received-From: 209.85.212.171
 Cc: The development of GRUB 2 <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
@@ -69,26 +69,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 10 Mar 2012 12:44:24 -0000
+X-List-Received-Date: Sat, 10 Mar 2012 13:39:15 -0000
 
 This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigEEF6DA1851D0E41E42347AB0
+--------------enigFC0D1E62113BF5197B45EE92
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
 On 08.03.2012 23:51, Richard Laager wrote:
-> I believe the following change is still needed to support pool names
-> with spaces. That said, maybe we shouldn't care about pool names with
-> spaces. If a pool name has spaces, then we need some way to escape it
-> when building the linux_entry command line.
-HAve you tried simply putting single quotes around it
->  Then the initrd needs to
-> unescape it.
-If it uses /proc/cmdline then yes. If it gets arguments from init then
-it wouldn't be a problem.
->  That seems like a lot of hassle for a configuration that's
-> likely to be extremely uncommon even if GRUB does support it.
-
+> I've rebased my patch sets against BZR revision 4144 and tested. Aside
+>
+> Index: grub/util/grub.d/10_linux.in
+> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> --- grub.orig/util/grub.d/10_linux.in	2012-03-08 14:06:00.641410243 -06=
+00
+> +++ grub/util/grub.d/10_linux.in	2012-03-08 15:30:53.557993000 -0600
+> @@ -61,9 +61,9 @@ case x"$GRUBFS" in
+>  	    GRUB_CMDLINE_LINUX=3D"rootflags=3Dsubvol=3D${rootsubvol} ${GRUB_C=
+MDLINE_LINUX}"
+>  	fi;;
+>      xzfs)
+> +	rpool=3D`${grub_probe} --device ${GRUB_DEVICE} --target=3Dfs_label 2>=
+/dev/null || true`
+>  	bootfs=3D"`make_system_path_relative_to_its_root / | sed -e "s,@$,,"`=
+"
+> -	LINUX_ROOT_DEVICE=3D"ZFS=3D${RPOOL}${bootfs}"
+> -	GRUB_CMDLINE_LINUX=3D"boot=3Dzfs rpool=3D${RPOOL} bootfs=3D${RPOOL}${=
+bootfs} ${cmdline} ${GRUB_CMDLINE_LINUX}";;
+> +	LINUX_ROOT_DEVICE=3D"ZFS=3D${rpool}${bootfs}"
+>  esac
+> =20
+>  title_correction_code=3D
+>
+Please, don't forget xen counterpart in the future. It's not the first
+time I have to fix your patches for them
 
 --=20
 Regards
@@ -96,7 +112,7 @@ Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
 
---------------enigEEF6DA1851D0E41E42347AB0
+--------------enigFC0D1E62113BF5197B45EE92
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -105,10 +121,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.12 (GNU/Linux)
 Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-iF4EAREKAAYFAk9bTJ4ACgkQNak7dOguQgkYqQD9EZ6eUBXeqTfs0iThHWm+oH6d
-hjoQ9Pw123SzviaLyjgBAI6ytoAdKD0Jz4Q29Z7ZHkRSfKqCfiuo5TwGynr7OHXn
-=ZDfl
+iF4EAREKAAYFAk9bWXoACgkQNak7dOguQgm+UgD+Jwpb9K0rn8rFyPcc+IRr3Mx/
+RZperYlH1+w9QfhNs4oA/2FSETTe26DwgxJvWxwyVUciJfUq1ZGJneSbHSbr4Zmz
+=w47r
 -----END PGP SIGNATURE-----
 
---------------enigEEF6DA1851D0E41E42347AB0--
+--------------enigFC0D1E62113BF5197B45EE92--
 
