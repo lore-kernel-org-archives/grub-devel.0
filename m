@@ -1,37 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1S6MVw-0005ri-5s
-	for mharc-grub-devel@gnu.org; Sat, 10 Mar 2012 08:39:16 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:46562)
+	id 1S6MY2-0006GB-EZ
+	for mharc-grub-devel@gnu.org; Sat, 10 Mar 2012 08:41:26 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:46816)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S6MVt-0005rX-JN
-	for grub-devel@gnu.org; Sat, 10 Mar 2012 08:39:14 -0500
+	(envelope-from <phcoder@gmail.com>) id 1S6MY0-0006Fm-1v
+	for grub-devel@gnu.org; Sat, 10 Mar 2012 08:41:25 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S6MVr-000502-Og
-	for grub-devel@gnu.org; Sat, 10 Mar 2012 08:39:13 -0500
-Received: from mail-wi0-f171.google.com ([209.85.212.171]:50202)
+	(envelope-from <phcoder@gmail.com>) id 1S6MXy-0005Gb-96
+	for grub-devel@gnu.org; Sat, 10 Mar 2012 08:41:23 -0500
+Received: from mail-we0-f169.google.com ([74.125.82.169]:60319)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S6MVr-0004zx-FI
-	for grub-devel@gnu.org; Sat, 10 Mar 2012 08:39:11 -0500
-Received: by wibhj13 with SMTP id hj13so1307757wib.12
-	for <grub-devel@gnu.org>; Sat, 10 Mar 2012 05:39:09 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1S6MXy-0005GL-0G
+	for grub-devel@gnu.org; Sat, 10 Mar 2012 08:41:22 -0500
+Received: by werj55 with SMTP id j55so2343366wer.0
+	for <grub-devel@gnu.org>; Sat, 10 Mar 2012 05:41:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=message-id:date:from:user-agent:mime-version:to:cc:subject
 	:references:in-reply-to:x-enigmail-version:content-type;
-	bh=lV3dGYX80dJsJHjbPBxsIMK1MlFLP0FYFzU6422o9js=;
-	b=nlPAB7NOt0yFpMM5H0ulM7lXs+L4mBKwJA7QVSdvYsk90HvRmzieV/aQxfM9KrxD1s
-	kI17y1SY3WQtPjIDvOLjuCmT4cieigTclzdirO0c7qSUudnHatslpuqN70Nl+vLK6rxV
-	HqjrK4gCi33BJjvGptN+3IY+yR8ZGPT6kgHEF79ppySNDmJgAzhhK2sJJnFw7hE7WePW
-	of75kAREm1oAuiWNK+2sGOjZnRSw1T+RbtaABRHSAiJ/1tw17DPRe8bIfI6tnp0F11NP
-	td96c4Jc374sXh0vMB90tjNhBN260avyD75mpRT81tVUw3vB11RJ+PPIC2MwFDHaDJLb
-	cptw==
-Received: by 10.180.98.8 with SMTP id ee8mr13117651wib.14.1331386749212;
-	Sat, 10 Mar 2012 05:39:09 -0800 (PST)
+	bh=Ijr8OpoMXSK3tqulPn0w4oEZQreE2gS+S4epqewdxKY=;
+	b=jVF808VditTpR/2/1db9+XxNcBd6cQue5G5ugYAM4GRkBuF7T2cthvEjrwY4VaswhT
+	K5Z2iT0wVw3IEIYW3sVPet/iB4QQ+jmZ6uKmlzu8rj9I/BVSg36OT5wpJSr1KSzWL+Z9
+	rWtZD2CQN01/qDdbqxCDrY67uIsh0gR3WABVf4kns+1LvWWtYxRsxhuETDidkMEUkhk1
+	eYtsoeUFCdmtBK1zfSCzONtz9MTPJxK5N/bxbeBcuJiVcBT4coiXOdXt05kfY1/Ib63a
+	wRr0pdeVV5Mrb/MA11jKRAzq8B7QsfVKC95N6KdPwTO8LMjrMJkLPnJsTMiQb3ypQzKx
+	DHmw==
+Received: by 10.216.134.19 with SMTP id r19mr3557605wei.66.1331386879933;
+	Sat, 10 Mar 2012 05:41:19 -0800 (PST)
 Received: from fedora.x201.phnet (60-68.203-62.cust.bluewin.ch. [62.203.68.60])
-	by mx.google.com with ESMTPS id e6sm11409938wix.8.2012.03.10.05.39.07
+	by mx.google.com with ESMTPS id w14sm14489718wiv.11.2012.03.10.05.41.18
 	(version=TLSv1/SSLv3 cipher=OTHER);
-	Sat, 10 Mar 2012 05:39:08 -0800 (PST)
-Message-ID: <4F5B597A.8030508@gmail.com>
-Date: Sat, 10 Mar 2012 14:39:06 +0100
+	Sat, 10 Mar 2012 05:41:18 -0800 (PST)
+Message-ID: <4F5B59FD.6070506@gmail.com>
+Date: Sat, 10 Mar 2012 14:41:17 +0100
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
@@ -52,10 +52,10 @@ In-Reply-To: <1331247110.6821.26.camel@watermelon.coderich.net>
 X-Enigmail-Version: 1.3.5
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="------------enigFC0D1E62113BF5197B45EE92"
+	boundary="------------enig5979BC4C270D3D030EEE0E7D"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 209.85.212.171
+X-Received-From: 74.125.82.169
 Cc: The development of GRUB 2 <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
@@ -69,16 +69,14 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 10 Mar 2012 13:39:15 -0000
+X-List-Received-Date: Sat, 10 Mar 2012 13:41:25 -0000
 
 This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigFC0D1E62113BF5197B45EE92
+--------------enig5979BC4C270D3D030EEE0E7D
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
 On 08.03.2012 23:51, Richard Laager wrote:
-> I've rebased my patch sets against BZR revision 4144 and tested. Aside
->
 > Index: grub/util/grub.d/10_linux.in
 > =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
 =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
@@ -102,9 +100,10 @@ bootfs} ${cmdline} ${GRUB_CMDLINE_LINUX}";;
 >  esac
 > =20
 >  title_correction_code=3D
->
-Please, don't forget xen counterpart in the future. It's not the first
-time I have to fix your patches for them
+And test your patches, please, in particular this one contains a syntax
+error (missing ;;). It would take much more time for me to evaluate your
+patches if I presuppose that you haven't even tested them as I can
+conclude from this patch.
 
 --=20
 Regards
@@ -112,7 +111,7 @@ Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
 
---------------enigFC0D1E62113BF5197B45EE92
+--------------enig5979BC4C270D3D030EEE0E7D
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -121,10 +120,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.12 (GNU/Linux)
 Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-iF4EAREKAAYFAk9bWXoACgkQNak7dOguQgm+UgD+Jwpb9K0rn8rFyPcc+IRr3Mx/
-RZperYlH1+w9QfhNs4oA/2FSETTe26DwgxJvWxwyVUciJfUq1ZGJneSbHSbr4Zmz
-=w47r
+iF4EAREKAAYFAk9bWf0ACgkQNak7dOguQgmaRAEAkC1AWqe99y3CqGn5rZxiSQJ7
+3knK1wDIrWHiQ2zI43kBALH620FvADEOG+ARDpXG2CwbHqlDa12rsV2Iooehonec
+=seJ8
 -----END PGP SIGNATURE-----
 
---------------enigFC0D1E62113BF5197B45EE92--
+--------------enig5979BC4C270D3D030EEE0E7D--
 
