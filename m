@@ -1,60 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1S6SJ1-0000V6-6i
-	for mharc-grub-devel@gnu.org; Sat, 10 Mar 2012 14:50:19 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:38292)
+	id 1S6UjR-0000mB-EH
+	for mharc-grub-devel@gnu.org; Sat, 10 Mar 2012 17:25:45 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:56533)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S6SIy-0000Uc-Uk
-	for grub-devel@gnu.org; Sat, 10 Mar 2012 14:50:18 -0500
+	(envelope-from <phcoder@gmail.com>) id 1S6UjP-0000lz-3P
+	for grub-devel@gnu.org; Sat, 10 Mar 2012 17:25:44 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S6SIx-0007sn-1j
-	for grub-devel@gnu.org; Sat, 10 Mar 2012 14:50:16 -0500
-Received: from mail-we0-f169.google.com ([74.125.82.169]:60753)
+	(envelope-from <phcoder@gmail.com>) id 1S6Uj4-00064Q-ID
+	for grub-devel@gnu.org; Sat, 10 Mar 2012 17:25:42 -0500
+Received: from mail-wi0-f171.google.com ([209.85.212.171]:49636)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S6SIw-0007sg-PD
-	for grub-devel@gnu.org; Sat, 10 Mar 2012 14:50:14 -0500
-Received: by werj55 with SMTP id j55so2566045wer.0
-	for <grub-devel@gnu.org>; Sat, 10 Mar 2012 11:50:12 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1S6Uj4-000648-8z
+	for grub-devel@gnu.org; Sat, 10 Mar 2012 17:25:22 -0500
+Received: by wibhj13 with SMTP id hj13so1604796wib.12
+	for <grub-devel@gnu.org>; Sat, 10 Mar 2012 14:25:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:cc:subject
-	:references:in-reply-to:x-enigmail-version:content-type
-	:content-transfer-encoding;
-	bh=yYkkvm+5+mj+LLYl2lKeaOdbBWJmUuvbBit7HhcehT4=;
-	b=TsCWkwRw2cOALpO6vjT0NLT0X9+JXncmhjXAYPCigaJ4akPVXWUDvhsUn3NjODjkRl
-	TbRP/70fB9Ep/8Ak3SfsHMtyQD5h+wp+9ayWfFAsMxjvRDb7ZFboBPLW3HG9prR6oofM
-	Xhd8uU+TEa4142zPnaUIiusEz8bCthwXHVb7NSUPIx0QX3fhEIX1lwP53cnLsjF7LIwP
-	yfuwK/8Novvh9TkYBMIX5dDtc8MC7mwowONihvqic62vPP0RqzYX3Nwj1GsQSoOH+kgw
-	qoRV7FiYp6UgsR6Sh/ch/q9eHjV98VZLKnggytmo2nHHA87UMX/3UzUP+MJVN0nmXVQI
-	Kajw==
-Received: by 10.216.134.142 with SMTP id s14mr1463235wei.45.1331409012642;
-	Sat, 10 Mar 2012 11:50:12 -0800 (PST)
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	bh=4VdXdn3UMHjubx+jlrQ/aACyfYyFPN0eMPd3E0vlcxk=;
+	b=NIqedehk19YeayfaNbaUWy3/u94MKehKZaLSLtYP0p8Ru6JQnLoXAYnr+s183og9Be
+	adG5cMWZNESXtuRVl2GDAHL/AtsPgR7JZFd/1tG1Q5Tnq5zgTLLtQAHlc4iuqN+3C1Kj
+	LFxXqoT0UfaTfhanHayNP3USaiYujN1o/rQdoh0MYxR/TW/zkaURRnRJQlhuMRX5O4gR
+	ZS7keBEdCmpSpSptAYSnRqbOGrJXQL2uugFncVHjKfNSQ+jK5ANznH66j7fyPhFoF9cH
+	KW+oH2syDKN8fBmhRBN+UWBWczvAatgMhTZnSaCnwM0zTTqCTxYcqy8BIQVRieVrDODF
+	XFoA==
+Received: by 10.216.139.78 with SMTP id b56mr4160221wej.21.1331418320253;
+	Sat, 10 Mar 2012 14:25:20 -0800 (PST)
 Received: from fedora.x201.phnet (207-116.62-81.cust.bluewin.ch.
 	[81.62.116.207])
-	by mx.google.com with ESMTPS id df3sm17337917wib.1.2012.03.10.11.50.09
+	by mx.google.com with ESMTPS id n15sm18437969wiw.6.2012.03.10.14.25.17
 	(version=TLSv1/SSLv3 cipher=OTHER);
-	Sat, 10 Mar 2012 11:50:10 -0800 (PST)
-Message-ID: <4F5BB06A.504@gmail.com>
-Date: Sat, 10 Mar 2012 20:50:02 +0100
+	Sat, 10 Mar 2012 14:25:19 -0800 (PST)
+Message-ID: <4F5BD4C9.4010708@gmail.com>
+Date: Sat, 10 Mar 2012 23:25:13 +0100
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
 	rv:10.0) Gecko/20120131 Thunderbird/10.0
 MIME-Version: 1.0
-To: Andreas Vogel <Andreas.Vogel@anvo-it.de>
-Subject: Re: [BUG] GRUBs option parsing needs fixing
-References: <4F541349.7070704@anvo-it.de> <4F541723.6030105@gmail.com>
-	<4F54A094.1000000@anvo-it.de> <4F54B78B.9010707@gmail.com>
-	<4F54DF19.7000804@anvo-it.de> <4F58B03E.2050908@anvo-it.de>
-	<4F58BEE8.3050006@gmail.com> <4F58C2E7.6080000@gmail.com>
-	<4F58CA35.2060506@anvo-it.de> <4F58CDAD.3010300@gmail.com>
-	<4F58D436.7040709@anvo-it.de>
-In-Reply-To: <4F58D436.7040709@anvo-it.de>
+To: grub-devel@gnu.org
+Subject: Re: gettext in scripts
+References: <4F35A00F.2010209@gmail.com> <4F35B480.9020402@googlemail.com>
+In-Reply-To: <4F35B480.9020402@googlemail.com>
 X-Enigmail-Version: 1.3.5
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enigC6D9714EE379EE45FC8AC5BC"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 74.125.82.169
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
+X-Received-From: 209.85.212.171
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -67,43 +61,52 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 10 Mar 2012 19:50:18 -0000
+X-List-Received-Date: Sat, 10 Mar 2012 22:25:44 -0000
 
-On 08.03.2012 16:45, Andreas Vogel wrote:
->> Don't Reply or Reply-All to start a new thread. It messes up with
->> threading.
-> Didn't i write that it was by accident??
-No you didn't. You explicitly said that you used Reply-All to start a
-new thread.
->  What else can i do other than
-> to beg for pardon?
-If I have something against you, it's your unwillingness to compromise.
-With others it's easy to find compromise but with your approach "all or
-nothing" it makes the whole thing much more stressful for both of us
-without changing the final outcome. That's about basic rules of
-communication and cooperation,
-> C'mon, I'm talking about the GNU conventions/recommendations regarding
-> argument parsing. I'm not talking about the GNU operating system, I
-> thought I made it clear by even giving the link to that document.
-> Without being able to parse '-xfoo' you will not be able to handle
-> optional arguments in a consistent way. Because of this I disagree:
-> "-xfoo" is necessary. You are right, "search -su UUID" demonstrates
-> perfectly the weakness of the actual argument parsing. It's just buggy.
-What is buggy and what isn't depends on what is considered correct. The
-syntax "-s root" is widely used and is expected by many people. In fact
-many people would consider it a bug if we don'r
-> If nothing will be changed for short options, at least you need to
-> mention in the manual that "search -s -u UUID" is OK but "search -u -s
-> UUID" is NOT OK. And you need to mention that "search -su UUID" is OK
-> but "search -us UUID" is NOT OK. I'm just mentioning the problems. If
-> you or whoever decide that it's impossible to fix this (e.g. because
-> of backward compatibility), that's another issue. Don't let's mix
-> arguments for how smth should be and what the consequences will be. 
-We're not in Platon's world of ideas. It's irrelevant how it should be.
-At the end of the day there are only actions and consequences.
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enigC6D9714EE379EE45FC8AC5BC
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
--- 
+On 11.02.2012 01:21, Andreas Born wrote:
+> I think for common use cases it would be enough to add additionally to
+> the already implemented locale_dir=3D$dir1 a second environment variabl=
+e
+> like additional_locale_dir=3D$dir2. That would overcome the problem of
+> reloading all directories/ comparing lists. It offers less
+> flexibility, but a too long list of files to search would probably
+> have a negative performance penalty anyway.=20
+I think everyone reached this consensus. Additionally it makes it
+similar to bash with TEXTDOMAIN variable. So the use is
+secondary_locale_dir=3D<my .mo directory>
+echo $"Text to translate"
+
+Because I discovered an important bug in gettext (inability to disable
+it or change locale_dir) it needed a restructure and squeezing this was
+trivial. Given gettext importance I did so.
+
+However currently there is no "printf" in grub and it would be too big
+for freeze exception. Lack of printf puts limits to localisation.
+
+--=20
 Regards
-Vladimir 'φ-coder/phcoder' Serbinenko
+Vladimir '=CF=86-coder/phcoder' Serbinenko
 
+
+
+--------------enigC6D9714EE379EE45FC8AC5BC
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.12 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+
+iF4EAREKAAYFAk9b1MoACgkQNak7dOguQgmGOQEAgkCwUfeqFODDgbGnJfH7nJUw
+wdn2lKWvQrkEfpE6cFgA/1nGQUljLMvIMEwbZhKvJ5nuqAizwihtbH1JTOl+Ve5T
+=r3XB
+-----END PGP SIGNATURE-----
+
+--------------enigC6D9714EE379EE45FC8AC5BC--
 
