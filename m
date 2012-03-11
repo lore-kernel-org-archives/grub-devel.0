@@ -1,38 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1S6XV2-0000rC-9N
-	for mharc-grub-devel@gnu.org; Sat, 10 Mar 2012 20:23:04 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:53372)
+	id 1S6Xss-0002sS-8p
+	for mharc-grub-devel@gnu.org; Sat, 10 Mar 2012 20:47:42 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:42664)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S6XUx-0000oG-Bu
-	for grub-devel@gnu.org; Sat, 10 Mar 2012 20:23:01 -0500
+	(envelope-from <phcoder@gmail.com>) id 1S6Xsn-0002qB-N2
+	for grub-devel@gnu.org; Sat, 10 Mar 2012 20:47:39 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S6XUv-00074r-4J
-	for grub-devel@gnu.org; Sat, 10 Mar 2012 20:22:58 -0500
-Received: from mail-we0-f169.google.com ([74.125.82.169]:61392)
+	(envelope-from <phcoder@gmail.com>) id 1S6Xsl-0002Nn-2w
+	for grub-devel@gnu.org; Sat, 10 Mar 2012 20:47:37 -0500
+Received: from mail-wi0-f171.google.com ([209.85.212.171]:51395)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S6XUu-00074e-Nq
-	for grub-devel@gnu.org; Sat, 10 Mar 2012 20:22:57 -0500
-Received: by werj55 with SMTP id j55so2705324wer.0
-	for <grub-devel@gnu.org>; Sat, 10 Mar 2012 17:22:54 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1S6Xsk-0002Ne-My
+	for grub-devel@gnu.org; Sat, 10 Mar 2012 20:47:35 -0500
+Received: by wibhj13 with SMTP id hj13so1683208wib.12
+	for <grub-devel@gnu.org>; Sat, 10 Mar 2012 17:47:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:x-enigmail-version:content-type;
-	bh=ch3kURqWterX0IbMIUFCVJvWrolJUXaCwYTGMfkCdCM=;
-	b=qJeTgXs1ZhCeGHPAuTLiP56/Iw7K3PXxwYos/3xUZ3yIP5tQdUJ0XJvByW/2NxkkyZ
-	pNN1Ij609cs2HUUrsiAyT1+3zb49Q46zYpJTJwWonuVw1KmTOMOx89X0Lgqi8aj0Z+O2
-	3zwiEpgA/dqbdOu+5isLZjNfwLriZPjtGWTvx9YwHRxEcBx/jei1FTwpxS9JfqRUbk/x
-	4BePiMjOKDLc9dZlSHY6WG3vQXpqu+S6UwXnYi5u/vprSD3HNDpnrdAqppY91MRwBD9o
-	2zns7vMVpWfqYa0UoAoAHeB8A3fYUe3AKnpcJ8UdeD1OJt0p1XrODRrVvYoRAhjNtbqa
-	3Lvg==
-Received: by 10.216.136.72 with SMTP id v50mr4343107wei.73.1331428974707;
-	Sat, 10 Mar 2012 17:22:54 -0800 (PST)
+	bh=hrEFzxXfSUl/HybHnmV1US8FhUMKKUGXyCKHFI9+PkY=;
+	b=tX6DSFmQLy2mgRMCmRJJNhvnpuaBQx93lXr4R7ocb4BXzHmtpv3j2Ma0u8rNRS482j
+	i5nBPjxKl8WXFdpeXTktl7xXI6lZYR7gYsst7PeUTRZXhndsIFL/4ireVR+4C8nUBoR0
+	6LTke/RlivryDeAyEFB71zd+bKX1NJ71tHQsUnMrsYJsA7wVlYqx2haU8Dqv6bYYbk+Z
+	p5ljFz/lSPlxLqP3Jl2PbWmAjkhg6M8pmduaZ3r1aa/d5myOyVKR69lkL414L7Kftbav
+	ShM5zcl/GL85CnyIi8YQSwr2FlJ1MI/WcC56HpxP+k7R4ng+2IE2IT5RF1Ka/qEo2Mdp
+	AtNw==
+Received: by 10.216.133.39 with SMTP id p39mr4242563wei.40.1331430452455;
+	Sat, 10 Mar 2012 17:47:32 -0800 (PST)
 Received: from fedora.x201.phnet (207-116.62-81.cust.bluewin.ch.
 	[81.62.116.207])
-	by mx.google.com with ESMTPS id p10sm20693854wic.0.2012.03.10.17.22.52
+	by mx.google.com with ESMTPS id 9sm34756372wid.2.2012.03.10.17.47.30
 	(version=TLSv1/SSLv3 cipher=OTHER);
-	Sat, 10 Mar 2012 17:22:53 -0800 (PST)
-Message-ID: <4F5BFE6A.90301@gmail.com>
-Date: Sun, 11 Mar 2012 02:22:50 +0100
+	Sat, 10 Mar 2012 17:47:31 -0800 (PST)
+Message-ID: <4F5C0430.90500@gmail.com>
+Date: Sun, 11 Mar 2012 02:47:28 +0100
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
@@ -40,15 +40,15 @@ User-Agent: Mozilla/5.0 (X11; Linux x86_64;
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
 Subject: Re: gettext $"..."
-References: <4F5BFB64.5060101@gmail.com>
-In-Reply-To: <4F5BFB64.5060101@gmail.com>
+References: <4F5BFB64.5060101@gmail.com> <4F5BFE6A.90301@gmail.com>
+In-Reply-To: <4F5BFE6A.90301@gmail.com>
 X-Enigmail-Version: 1.3.5
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="------------enig607EF518FD73D2213688512C"
+	boundary="------------enigAE5B75571A4E681164B40C2D"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 74.125.82.169
+X-Received-From: 209.85.212.171
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,42 +61,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 11 Mar 2012 01:23:01 -0000
+X-List-Received-Date: Sun, 11 Mar 2012 01:47:39 -0000
 
 This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig607EF518FD73D2213688512C
+--------------enigAE5B75571A4E681164B40C2D
 Content-Type: multipart/mixed;
- boundary="------------060004030302060309020807"
+ boundary="------------050603040006080309050708"
 
 This is a multi-part message in MIME format.
---------------060004030302060309020807
+--------------050603040006080309050708
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-Update to fix escaping.
-$"<string>" as long as <string> doesn't contain $* or $@ in absence of
-gettext should behave the same as "<string>"
-On 11.03.2012 02:09, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
-> Hello, all. Following discussion with Jordan Uggla it was found out tha=
-t
-> current syntax of $"..." without variable expansion isn't enough for a
-> meaningful i18n and committing ourselves to it by releasing a version
-> with it would be counter-productive as later we'll need something bette=
-r
-> but won't be able to remove something mostly useless. Since the bash
-> behaviour is unsafe due to variable expansion in translated strings. Bu=
-t
-> it's the very feature that is interesting for translation. There is
-> however a compromise by allowing in translated string only same
-> variables as in the original.This allows translator to rearrange
-> variables as he sees fit but in the same time makes it safe (basically
-> it's printf with reduced syntax and named tokens and without ability to=
+Underscore handling.
+On 11.03.2012 02:22, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
+> Update to fix escaping.
+> $"<string>" as long as <string> doesn't contain $* or $@ in absence of
+> gettext should behave the same as "<string>"
+> On 11.03.2012 02:09, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
+>> Hello, all. Following discussion with Jordan Uggla it was found out th=
+at
+>> current syntax of $"..." without variable expansion isn't enough for a=
 
-> run over the end). Fortunately only betas were released with $"..."
-> feature and no project has used it for i18n yet. Attached patch
-> implements the described behaviour.
-> Variables $* and $@ can't be used inside $"...".
-> Can someone have a look, comment on approach and/or provide tests?
+>> meaningful i18n and committing ourselves to it by releasing a version
+>> with it would be counter-productive as later we'll need something bett=
+er
+>> but won't be able to remove something mostly useless. Since the bash
+>> behaviour is unsafe due to variable expansion in translated strings. B=
+ut
+>> it's the very feature that is interesting for translation. There is
+>> however a compromise by allowing in translated string only same
+>> variables as in the original.This allows translator to rearrange
+>> variables as he sees fit but in the same time makes it safe (basically=
+
+>> it's printf with reduced syntax and named tokens and without ability t=
+o
+>> run over the end). Fortunately only betas were released with $"..."
+>> feature and no project has used it for i18n yet. Attached patch
+>> implements the described behaviour.
+>> Variables $* and $@ can't be used inside $"...".
+>> Can someone have a look, comment on approach and/or provide tests?
+>>
 >
 
 
@@ -105,7 +110,7 @@ Regards
 Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
---------------060004030302060309020807
+--------------050603040006080309050708
 Content-Type: text/x-diff;
  name="gettext.diff"
 Content-Transfer-Encoding: quoted-printable
@@ -114,8 +119,8 @@ Content-Disposition: attachment;
 
 =3D=3D=3D modified file 'grub-core/script/execute.c'
 --- grub-core/script/execute.c	2012-03-10 12:19:46 +0000
-+++ grub-core/script/execute.c	2012-03-11 01:18:47 +0000
-@@ -321,6 +321,196 @@
++++ grub-core/script/execute.c	2012-03-11 01:46:49 +0000
+@@ -321,6 +321,197 @@
    return grub_env_set (name, val);
  }
 =20
@@ -174,7 +179,8 @@ Content-Disposition: attachment;
 +	    optr =3D ptr;
 +	    while ((*ptr >=3D '0' && *ptr <=3D '9')
 +		   || (*ptr >=3D 'a' && *ptr <=3D 'z')
-+		   || (*ptr >=3D 'A' && *ptr <=3D 'Z'))
++		   || (*ptr >=3D 'A' && *ptr <=3D 'Z')
++		   || *ptr =3D=3D '_')
 +	      ptr++;
 +	    if (hook (optr, ptr - optr))
 +	      return 1;
@@ -313,7 +319,7 @@ cnt);
  /* Convert arguments in ARGLIST into ARGV form.  */
  static int
  grub_script_arglist_to_argv (struct grub_script_arglist *arglist,
-@@ -406,8 +596,7 @@
+@@ -406,8 +597,7 @@
 =20
  	    case GRUB_SCRIPT_ARG_TYPE_GETTEXT:
  	      {
@@ -346,9 +352,9 @@ cnt);
 =20
 
 
---------------060004030302060309020807--
+--------------050603040006080309050708--
 
---------------enig607EF518FD73D2213688512C
+--------------enigAE5B75571A4E681164B40C2D
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -357,10 +363,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.12 (GNU/Linux)
 Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-iF4EAREKAAYFAk9b/msACgkQNak7dOguQglYOgD9HqnHqb9uk5z+HZl9008iIM60
-okYq3Nvvg1G+LoDNYHwA+wa4ZzbXqoIV5enxTyXYtLcmIZuwfPLMCVk5e2mNrhf1
-=FaEb
+iF4EAREKAAYFAk9cBDAACgkQNak7dOguQgmoKAD8DXw9xkjE1NF+vTG2AKqIbzbK
+5xBgUuTM5ZAiwysEKq4BAK3kZS2n8Z289bq1wo8UEhaWmWXrsPDlGVuZX1+1UslP
+=rYG3
 -----END PGP SIGNATURE-----
 
---------------enig607EF518FD73D2213688512C--
+--------------enigAE5B75571A4E681164B40C2D--
 
