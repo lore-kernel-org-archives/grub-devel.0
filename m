@@ -1,52 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1S6V6p-0005Pi-08
-	for mharc-grub-devel@gnu.org; Sat, 10 Mar 2012 17:49:55 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:33826)
+	id 1S6WKp-0004Du-Jv
+	for mharc-grub-devel@gnu.org; Sat, 10 Mar 2012 19:08:27 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:51179)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S6V6m-0005PS-9k
-	for grub-devel@gnu.org; Sat, 10 Mar 2012 17:49:53 -0500
+	(envelope-from <Andreas.Vogel@anvo-it.de>) id 1S6WKm-0004Dm-LY
+	for grub-devel@gnu.org; Sat, 10 Mar 2012 19:08:26 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S6V6k-0001OL-Dh
-	for grub-devel@gnu.org; Sat, 10 Mar 2012 17:49:51 -0500
-Received: from mail-we0-f169.google.com ([74.125.82.169]:33059)
+	(envelope-from <Andreas.Vogel@anvo-it.de>) id 1S6WKk-0004aX-NW
+	for grub-devel@gnu.org; Sat, 10 Mar 2012 19:08:24 -0500
+Received: from wp191.webpack.hosteurope.de ([80.237.132.198]:45066)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S6V6k-0001LG-4g
-	for grub-devel@gnu.org; Sat, 10 Mar 2012 17:49:50 -0500
-Received: by mail-we0-f169.google.com with SMTP id j55so2649598wer.0
-	for <grub-devel@gnu.org>; Sat, 10 Mar 2012 14:49:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject
-	:x-enigmail-version:content-type;
-	bh=5eZmIISIXqVltbdthOMIZyr3nO21vMsFiW9+xDPkSqY=;
-	b=jibxxXCd1kWZrfJMVyZIRhzZzspHTibD1I5ohCT561YJMcpNTdUSr9qX0tThKw5MjX
-	3J/jf9ptsWpYgFuybsTRob9bj0zfTwC0G6g9oGCDIe/HI+RJ7bY9ZW+jqMGWzrYRIROE
-	h/CHhZiSqHVJgtQ2j/7f4ccH0qVtntYZL9Letc1XkFtK5AgNUR+Ug0n5w8Hp9DutCsIr
-	U9YBe0FeFm85NokDqQpwM/T1HUbRMlQ0G5Vwl9M4Oh3Jqc1myS4dJE1P7TU7511+71Kk
-	V0F7kBU6rAQQUB7bO20/A6DsZbUdZxUiU6rjS7qlGYA4xtwbjph2iyghOdgFMeztWmp5
-	8nlA==
-Received: by 10.216.134.30 with SMTP id r30mr3878936wei.42.1331419789133;
-	Sat, 10 Mar 2012 14:49:49 -0800 (PST)
-Received: from fedora.x201.phnet (207-116.62-81.cust.bluewin.ch.
-	[81.62.116.207])
-	by mx.google.com with ESMTPS id p10sm19739717wic.0.2012.03.10.14.49.47
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Sat, 10 Mar 2012 14:49:48 -0800 (PST)
-Message-ID: <4F5BDA89.4030500@gmail.com>
-Date: Sat, 10 Mar 2012 23:49:45 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:10.0) Gecko/20120131 Thunderbird/10.0
+	(envelope-from <Andreas.Vogel@anvo-it.de>) id 1S6WKk-0004aI-EF
+	for grub-devel@gnu.org; Sat, 10 Mar 2012 19:08:22 -0500
+Received: from p4fc277c1.dip.t-dialin.net ([79.194.119.193]
+	helo=neptun.omega.ssw.de); authenticated
+	by wp191.webpack.hosteurope.de running ExIM with esmtpsa
+	(TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	id 1S6WKh-0002nJ-VY; Sun, 11 Mar 2012 01:08:20 +0100
+Received: from localhost (localhost [127.0.0.1])
+	by neptun.omega.ssw.de (Postfix) with ESMTP id 061BFE180A8;
+	Sun, 11 Mar 2012 01:08:19 +0100 (CET)
+X-Virus-Scanned: amavisd-new at omega.ssw.de
+Received: from neptun.omega.ssw.de ([127.0.0.1])
+	by localhost (neptun.omega.ssw.de [127.0.0.1]) (amavisd-new, port 10024)
+	with ESMTP id hizJ1GbOnLp6; Sun, 11 Mar 2012 01:08:06 +0100 (CET)
+Received: from [192.168.2.43] (p640.fritz.box [192.168.2.43])
+	(using TLSv1 with cipher DHE-RSA-CAMELLIA256-SHA (256/256 bits))
+	(No client certificate requested)
+	by neptun.omega.ssw.de (Postfix) with ESMTP id 8DD33E180A7;
+	Sun, 11 Mar 2012 01:08:06 +0100 (CET)
+Message-ID: <4F5BECE8.7060007@anvo-it.de>
+Date: Sun, 11 Mar 2012 01:08:08 +0100
+From: Andreas Vogel <Andreas.Vogel@anvo-it.de>
+User-Agent: Mozilla/5.0 (Windows NT 5.1;
+	rv:10.0.2) Gecko/20120216 Thunderbird/10.0.2
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Subject: ngettext
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [BUG] GRUBs option parsing needs fixing
+References: <4F541349.7070704@anvo-it.de> <4F541723.6030105@gmail.com>
+	<4F54A094.1000000@anvo-it.de> <4F54B78B.9010707@gmail.com>
+	<4F54DF19.7000804@anvo-it.de> <4F58B03E.2050908@anvo-it.de>
+	<4F58BEE8.3050006@gmail.com> <4F58C2E7.6080000@gmail.com>
+	<4F58CA35.2060506@anvo-it.de> <4F58CDAD.3010300@gmail.com>
+	<4F58D436.7040709@anvo-it.de> <4F5BB06A.504@gmail.com>
+In-Reply-To: <4F5BB06A.504@gmail.com>
 X-Enigmail-Version: 1.3.5
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig917EE7516C650032DB1243CB"
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-bounce-key: webpack.hosteurope.de; andreas.vogel@anvo-it.de; 1331424502;
+	35bd1e8e; 
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 74.125.82.169
+X-Received-From: 80.237.132.198
+Cc: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -59,62 +66,77 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 10 Mar 2012 22:49:53 -0000
+X-List-Received-Date: Sun, 11 Mar 2012 00:08:26 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig917EE7516C650032DB1243CB
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Am 10.03.2012 20:50, schrieb Vladimir '=CF=86-coder/phcoder' Serbinenko:
+>>  What else can i do other than
+>> to beg for pardon?
+> If I have something against you, it's your unwillingness to compromise.=
 
-Hello, all. Full gettext has an important feature of ngettext. In GRUB
-we don't have this feature. There was a proposal patch however it lacked
-the most important part: formula parser. In GRUB codebase there are 4
-strings which would normally require ngettext.
-Already gettextized: " - Total size %llu sectors", "Mirror with %d
-children\n"
-Can be gettextized in future (after 2.00 is out): "%d files couldn't be
-read and hash of %d files mismatches", "%d files couldn't be read."
-Possible solutions are
-1) Do as if there wasn't any problem. The strings already gettextised
-don't have a big problem with languages that use the same construct for
-n >=3D 2 (English, French, Italian, Spanish, ...). However it makes it
-slightly awkward for the languages like Russian.
-2) Reformulate the strings in question to avoid requiring ngettext. Does
-anyone have any propositions?
+> With others it's easy to find compromise but with your approach "all or=
 
-Solution 1 or 2 is adopted for 2.00
+> nothing" it makes the whole thing much more stressful for both of us
+> without changing the final outcome. That's about basic rules of
+> communication and cooperation,
+Sad to hear this, sad that you think about me like this and sad that
+you're becoming personal. I just tried to discuss about where I see
+problems.
+It hurts that you think that I don't follow basic rules of communication
+and cooperation.
 
-3) Have a list of possible plural forms. This can easily work as long as
-we have access to all translations but it would imply that some
-languages need new GRUB version and can't be simply installed in
-(without getting awkward plural form)
-4) Have a reasonably complete formula parser. It has an advantage of
-simple and natural use but its maintenance cost is high independently of
-whether we use hand-written parser, our bison parser or import the
-parser from full gettext (which uses bison). It seems an overkill for 4
-strings.
+>> C'mon, I'm talking about the GNU conventions/recommendations regarding=
 
-Any other ideas?
+>> argument parsing. I'm not talking about the GNU operating system, I
+>> thought I made it clear by even giving the link to that document.
+>> Without being able to parse '-xfoo' you will not be able to handle
+>> optional arguments in a consistent way. Because of this I disagree:
+>> "-xfoo" is necessary. You are right, "search -su UUID" demonstrates
+>> perfectly the weakness of the actual argument parsing. It's just buggy=
+=2E
+> What is buggy and what isn't depends on what is considered correct. The=
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+> syntax "-s root" is widely used and is expected by many people. In fact=
 
+> many people would consider it a bug if we don'r
+Regarding what i read from you until now, you always insisted on being
+compatible with GNUs ideas. And you are perfectly right doing so. I
+consider GNUs recommendation regarding argument handling to be correct
+and very well designed. Imho it would be wise to follow them.
+Of course you are right with "-s root", even I was using it that way
+until now. The only problem is that the "-s" flag allows the argument to
+be optional. Without that we wouldn't have any problem.
 
+>> If nothing will be changed for short options, at least you need to
+>> mention in the manual that "search -s -u UUID" is OK but "search -u -s=
 
---------------enig917EE7516C650032DB1243CB
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+>> UUID" is NOT OK. And you need to mention that "search -su UUID" is OK
+>> but "search -us UUID" is NOT OK. I'm just mentioning the problems. If
+>> you or whoever decide that it's impossible to fix this (e.g. because
+>> of backward compatibility), that's another issue. Don't let's mix
+>> arguments for how smth should be and what the consequences will be.=20
+> We're not in Platon's world of ideas. It's irrelevant how it should be.=
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.12 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+> At the end of the day there are only actions and consequences.
+In the text above I'm showing concrete examples why the argument
+handling in GRUB is inconsistent and therefore buggy. I cannot remember
+that you even confirmed that it's inconsistent.
+I wonder why you don't discuss the example I am giving. Am I right with
+what i wrote? It's a real question and I hoped that i would get some
+constructive feedback.
 
-iF4EAREKAAYFAk9b2okACgkQNak7dOguQgnC7QEAu3LXR0ArsOM8S/HnPQ4ATofm
-IbFWEKjTwdCj3xVkyqkA/2iwa4bH7bbPe46Q6IWuIPBfGMmJ6smaZcRUKNh6m9u0
-=nQHu
------END PGP SIGNATURE-----
+Maybe we are different in the way we're trying to solve issues: I'm
+trying to analyse a problem, see what is wrong and how it should be.
+Then I'm thinking about what can be done and what is acceptable and what
+are the consequences. Finally it's time for acting. So for me it's
+really strange that for you it's irrelevant how it should be.
 
---------------enig917EE7516C650032DB1243CB--
+I just hoped that I could help by identifying and investigating a
+problem which I found out when working with GRUB. I wanted to show the
+current situation, the problem with it and what would need to be changed
+in my opinion. I'm really sorry to be told now that I failed and that my
+discussion is not welcomed. This was not my intention and, believe it or
+not, I just wanted to help.
+
+Andreas
+
 
