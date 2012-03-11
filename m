@@ -1,61 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1S6XAG-0007nk-03
-	for mharc-grub-devel@gnu.org; Sat, 10 Mar 2012 20:01:36 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:42552)
+	id 1S6XIU-0008MX-Sv
+	for mharc-grub-devel@gnu.org; Sat, 10 Mar 2012 20:10:06 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:43944)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S6XAC-0007ld-7i
-	for grub-devel@gnu.org; Sat, 10 Mar 2012 20:01:33 -0500
+	(envelope-from <phcoder@gmail.com>) id 1S6XIS-0008Lh-Gv
+	for grub-devel@gnu.org; Sat, 10 Mar 2012 20:10:06 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S6XAA-0004CE-0u
-	for grub-devel@gnu.org; Sat, 10 Mar 2012 20:01:31 -0500
-Received: from mail-wi0-f171.google.com ([209.85.212.171]:59209)
+	(envelope-from <phcoder@gmail.com>) id 1S6XIQ-0005RT-6K
+	for grub-devel@gnu.org; Sat, 10 Mar 2012 20:10:04 -0500
+Received: from mail-we0-f169.google.com ([74.125.82.169]:58012)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S6XA9-0004C0-L4
-	for grub-devel@gnu.org; Sat, 10 Mar 2012 20:01:29 -0500
-Received: by wibhj13 with SMTP id hj13so1666832wib.12
-	for <grub-devel@gnu.org>; Sat, 10 Mar 2012 17:01:27 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1S6XIP-0005QL-QD
+	for grub-devel@gnu.org; Sat, 10 Mar 2012 20:10:02 -0500
+Received: by werj55 with SMTP id j55so2701369wer.0
+	for <grub-devel@gnu.org>; Sat, 10 Mar 2012 17:09:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:cc:subject
-	:references:in-reply-to:x-enigmail-version:content-type;
-	bh=/0RbDhriDu+KngX4sfGdoSoeYpQoLXh+L1G5f9sL4JU=;
-	b=NFFJVU9Jnm9rT/PY9gqn6aBtaHV8LYofc7oN+mI1UZ5Yezcm9yjob4RnmVKQqR7fTb
-	28GYNTkxfSchjzB+BOM9wavS2NtGni7LB5P4XUQWESWnzy1Qc0hp8UYUzDfyHKCi01JT
-	SPazKuI2B994qkpXUFm49RvJ9KigbiUC7vc3GH7Ko1hpZ8TaOj6oPP7bAoeOAlln/4uT
-	PC/SBXkfJKUaQuIcYAnWXiulQEj2gVEO5VKQxg0VTBTOXNc1QopMmGR6d5EdUwhr3sXU
-	1DVkj7lPAoAG2cuwtiPNnYKRekEY2g/b5pT/2NL29fxut2Oeavu6G96y0aOBQy6pnDbJ
-	33Lw==
-Received: by 10.180.85.35 with SMTP id e3mr16084674wiz.6.1331427687129;
-	Sat, 10 Mar 2012 17:01:27 -0800 (PST)
+	h=message-id:date:from:user-agent:mime-version:to:subject
+	:x-enigmail-version:content-type;
+	bh=myvrTnBUdB5mDGgeayoZXdrhKcse87VSYVs2ri7YG+M=;
+	b=mgxeehKIgsJ8wbbwxWih0og6leS0Ct8B8tZSlXCJ+CKNmd6e/jvHC8H+PBBPWIQXKX
+	DAa4A3o2qLcfbY8a+uHb+h7EgYjvht9J7myeA1eyw+Lv1e/1PWewix9OMIMmOhEY/kPb
+	Rep9W6sS+ln1A/x3QKmj6vz80TEtOCH/62Am8MC2ubbd7F1HSciByi3mgVaB0ID3UFhz
+	iwAAxmn6aY3nrddraIlPBfZ1z5aXKMMBKoRJ7UCGKtwM/Gub0qUm0Py8FlwStZfownkz
+	UQYBT4J8VsRgyvDF1XX+E9tHrFEG9sTN/A6pJJnULjZ/5R2kA2vuXOuRlnJPWL73sT2B
+	V/PQ==
+Received: by 10.180.24.4 with SMTP id q4mr16094183wif.7.1331428199788;
+	Sat, 10 Mar 2012 17:09:59 -0800 (PST)
 Received: from fedora.x201.phnet (207-116.62-81.cust.bluewin.ch.
 	[81.62.116.207])
-	by mx.google.com with ESMTPS id 9sm34285694wid.2.2012.03.10.17.01.24
+	by mx.google.com with ESMTPS id ff2sm34267647wib.9.2012.03.10.17.09.57
 	(version=TLSv1/SSLv3 cipher=OTHER);
-	Sat, 10 Mar 2012 17:01:26 -0800 (PST)
-Message-ID: <4F5BF963.3000307@gmail.com>
-Date: Sun, 11 Mar 2012 02:01:23 +0100
+	Sat, 10 Mar 2012 17:09:58 -0800 (PST)
+Message-ID: <4F5BFB64.5060101@gmail.com>
+Date: Sun, 11 Mar 2012 02:09:56 +0100
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
 	rv:10.0) Gecko/20120131 Thunderbird/10.0
 MIME-Version: 1.0
-To: Andreas Vogel <Andreas.Vogel@anvo-it.de>
-Subject: Re: [BUG] GRUBs option parsing needs fixing
-References: <4F541349.7070704@anvo-it.de> <4F541723.6030105@gmail.com>
-	<4F54A094.1000000@anvo-it.de> <4F54B78B.9010707@gmail.com>
-	<4F54DF19.7000804@anvo-it.de> <4F58B03E.2050908@anvo-it.de>
-	<4F58BEE8.3050006@gmail.com> <4F58C2E7.6080000@gmail.com>
-	<4F58CA35.2060506@anvo-it.de> <4F58CDAD.3010300@gmail.com>
-	<4F58D436.7040709@anvo-it.de> <4F5BB06A.504@gmail.com>
-	<4F5BECE8.7060007@anvo-it.de>
-In-Reply-To: <4F5BECE8.7060007@anvo-it.de>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Subject: gettext $"..."
 X-Enigmail-Version: 1.3.5
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="------------enig500322483EB89FA2609EB605"
+	boundary="------------enigDADF40536EF1DF682DAC9FFC"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 209.85.212.171
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
+X-Received-From: 74.125.82.169
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -68,130 +59,254 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 11 Mar 2012 01:01:33 -0000
+X-List-Received-Date: Sun, 11 Mar 2012 01:10:06 -0000
 
 This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig500322483EB89FA2609EB605
+--------------enigDADF40536EF1DF682DAC9FFC
+Content-Type: multipart/mixed;
+ boundary="------------000601070405020109070901"
+
+This is a multi-part message in MIME format.
+--------------000601070405020109070901
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On 11.03.2012 01:08, Andreas Vogel wrote:
-> Am 10.03.2012 20:50, schrieb Vladimir '=CF=86-coder/phcoder' Serbinenko=
-:
->>>  What else can i do other than
->>> to beg for pardon?
->> If I have something against you, it's your unwillingness to compromise=
-=2E
->> With others it's easy to find compromise but with your approach "all o=
-r
->> nothing" it makes the whole thing much more stressful for both of us
->> without changing the final outcome. That's about basic rules of
->> communication and cooperation,
-> Sad to hear this, sad that you think about me like this and sad that
-> you're becoming personal. I just tried to discuss about where I see
-> problems.
-Yes, I see why you consider the parsing to be a problem.
-I believe that we can reach a logical compromise about possible actions.
-But we have to both have open mind about the solution.
-Actually you remind me of several people including myself, how I was
-when I started.
-> It hurts that you think that I don't follow basic rules of communicatio=
-n
-> and cooperation.
-That's the expression I've got. My position shifted somewhat but yours
-remains unchanged. You look stubborn from this angle.
->>> C'mon, I'm talking about the GNU conventions/recommendations regardin=
-g
->>> argument parsing. I'm not talking about the GNU operating system, I
->>> thought I made it clear by even giving the link to that document.
->>> Without being able to parse '-xfoo' you will not be able to handle
->>> optional arguments in a consistent way. Because of this I disagree:
->>> "-xfoo" is necessary. You are right, "search -su UUID" demonstrates
->>> perfectly the weakness of the actual argument parsing. It's just bugg=
-y.
->> What is buggy and what isn't depends on what is considered correct. Th=
-e
->> syntax "-s root" is widely used and is expected by many people. In fac=
-t
->> many people would consider it a bug if we don'r
-> Regarding what i read from you until now, you always insisted on being
-> compatible with GNUs ideas. And you are perfectly right doing so. I
-> consider GNUs recommendation regarding argument handling to be correct
-> and very well designed.
-But in this case in addition to recommendation there is the reality and
-reality of backward compatibility with last several years is important.
->  Imho it would be wise to follow them.
-> Of course you are right with "-s root", even I was using it that way
-> until now. The only problem is that the "-s" flag allows the argument t=
-o
-> be optional. Without that we wouldn't have any problem.
-Yes. And allowing "-s root" to continue is more important than to allow
--s with no argument.
-Actually another possibility is to keep this or this + 2 other
-occurencies to this behaviour while making all future uses to the GNU
-standards.
-We can rename ARG_OPTIONAL to ARG_OLD_OPTIONAL, make ARG_OLD_OPTIONAL to
-behave as to ignore X in  --set X as possible argument.
->>> If nothing will be changed for short options, at least you need to
->>> mention in the manual that "search -s -u UUID" is OK but "search -u -=
-s
->>> UUID" is NOT OK. And you need to mention that "search -su UUID" is OK=
-
->>> but "search -us UUID" is NOT OK. I'm just mentioning the problems. If=
-
->>> you or whoever decide that it's impossible to fix this (e.g. because
->>> of backward compatibility), that's another issue. Don't let's mix
->>> arguments for how smth should be and what the consequences will be.=20
->> We're not in Platon's world of ideas. It's irrelevant how it should be=
-=2E
->> At the end of the day there are only actions and consequences.
-> In the text above I'm showing concrete examples why the argument
-> handling in GRUB is inconsistent and therefore buggy. I cannot remember=
-
-> that you even confirmed that it's inconsistent.
-> I wonder why you don't discuss the example I am giving. Am I right with=
-
-> what i wrote? It's a real question and I hoped that i would get some
-> constructive feedback.
-I do not see the examples you provided as inconsistent. They might be
-unexpected but they are consistent.
-> Maybe we are different in the way we're trying to solve issues: I'm
-> trying to analyse a problem, see what is wrong and how it should be.
-> Then I'm thinking about what can be done and what is acceptable and wha=
-t
-> are the consequences. Finally it's time for acting. So for me it's
-> really strange that for you it's irrelevant how it should be.
-This is just a way of thinking. The result is action followed by
-consequences and this is what counts.
-> I just hoped that I could help by identifying and investigating a
-> problem which I found out when working with GRUB.
-Yes, it is helpful and I'm grateful for it. But there is a limit as to
-what can be improved without causing worse nightmare. Old bug is better
-than two new ones.
->  I wanted to show the
-> current situation, the problem with it and what would need to be change=
-d
-> in my opinion. I'm really sorry to be told now that I failed and that m=
-y
-> discussion is not welcomed.
-Discussion is welcomed. Just your messages seem to repeat the same
-things over and over and this isn't productive. Be concise and just
-write the new elements, not the whole story again every time.
->  This was not my intention and, believe it or
-> not, I just wanted to help.
->
-> Andreas
->
->
-
+Hello, all. Following discussion with Jordan Uggla it was found out that
+current syntax of $"..." without variable expansion isn't enough for a
+meaningful i18n and committing ourselves to it by releasing a version
+with it would be counter-productive as later we'll need something better
+but won't be able to remove something mostly useless. Since the bash
+behaviour is unsafe due to variable expansion in translated strings. But
+it's the very feature that is interesting for translation. There is
+however a compromise by allowing in translated string only same
+variables as in the original.This allows translator to rearrange
+variables as he sees fit but in the same time makes it safe (basically
+it's printf with reduced syntax and named tokens and without ability to
+run over the end). Fortunately only betas were released with $"..."
+feature and no project has used it for i18n yet. Attached patch
+implements the described behaviour.
+Variables $* and $@ can't be used inside $"...".
+Can someone have a look, comment on approach and/or provide tests?
 
 --=20
 Regards
 Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
+--------------000601070405020109070901
+Content-Type: text/x-diff;
+ name="gettext.diff"
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: attachment;
+ filename="gettext.diff"
 
---------------enig500322483EB89FA2609EB605
+=3D=3D=3D modified file 'grub-core/script/execute.c'
+--- grub-core/script/execute.c	2012-03-10 12:19:46 +0000
++++ grub-core/script/execute.c	2012-03-11 00:29:19 +0000
+@@ -321,6 +321,187 @@
+   return grub_env_set (name, val);
+ }
+=20
++static int
++parse_string (const char *str,
++	      int (*hook) (const char *var, grub_size_t varlen),
++	      char **put)
++{
++  const char *ptr;
++  int escaped =3D 0;
++  const char *optr;
++
++  for (ptr =3D str; ptr && *ptr; )
++    switch (*ptr)
++      {
++      case '\\':
++	escaped =3D !escaped;
++	if (!escaped && put)
++	  *((*put)++) =3D '\\';
++	ptr++;
++	break;
++      case '$':
++	if (!escaped)
++	  {
++	    ptr++;
++	    switch (*ptr)
++	      {
++	      case '{':
++		{
++		  optr =3D ptr + 1;
++		  ptr =3D grub_strchr (optr, '}');
++		  if (!ptr)
++		    break;
++		  if (hook (optr, ptr - optr))
++		    return 1;
++		  ptr++;
++		  break;
++		}
++	      case '0' ... '9':
++		optr =3D ptr;
++		while (*ptr >=3D '0' && *ptr <=3D '9')
++		  ptr++;
++		if (hook (optr, ptr - optr))
++		  return 1;
++		break;
++	      case 'a' ... 'z':
++	      case 'A' ... 'Z':
++	      case '_':
++		optr =3D ptr;
++		while ((*ptr >=3D '0' && *ptr <=3D '9')
++		       || (*ptr >=3D 'a' && *ptr <=3D 'z')
++		       || (*ptr >=3D 'A' && *ptr <=3D 'Z'))
++		  ptr++;
++		if (hook (optr, ptr - optr))
++		  return 1;
++		break;
++	      case '?':
++	      case '#':
++		if (hook (ptr, 1))
++		  return 1;
++		ptr++;
++		break;
++	      }
++	  }
++      default:
++	escaped =3D 0;
++	if (put)
++	  *((*put)++) =3D *ptr;
++	ptr++;
++	break;
++      }
++  return 0;
++}
++
++static int
++gettext_append (struct grub_script_argv *result, const char *orig_str)
++{
++  const char *template;
++  char *res =3D 0, *ptr;
++  char **allowed_strings;
++  grub_size_t nallowed_strings =3D 0;
++  grub_size_t additional_len =3D 1;
++  int rval =3D 1;
++  const char *iptr;
++
++  auto int save_allow (const char *str, grub_size_t len);
++  int save_allow (const char *str, grub_size_t len)
++  {
++    allowed_strings[nallowed_strings++] =3D grub_strndup (str, len);
++    if (!allowed_strings[nallowed_strings - 1])
++      return 1;
++    return 0;
++  }
++
++  auto int getlen (const char *str, grub_size_t len);
++  int getlen (const char *str, grub_size_t len)
++  {
++    const char *var;
++    grub_size_t i;
++
++    for (i =3D 0; i < nallowed_strings; i++)
++      if (grub_strncmp (allowed_strings[i], str, len) =3D=3D 0
++	  && allowed_strings[i][len] =3D=3D 0)
++	break;
++    if (i =3D=3D nallowed_strings)
++      return 0;
++
++    /* Enough for any number.  */
++    if (len =3D=3D 1 && str[0] =3D=3D '#')
++      {
++	additional_len +=3D 30;
++	return 0;
++      }
++    var =3D grub_env_get (allowed_strings[i]);
++    if (var)
++      additional_len +=3D grub_strlen (var);
++    return 0;
++  }
++
++  auto int putvar (const char *str, grub_size_t len);
++  int putvar (const char *str, grub_size_t len)
++  {
++    const char *var;
++    grub_size_t i;
++
++    for (i =3D 0; i < nallowed_strings; i++)
++      if (grub_strncmp (allowed_strings[i], str, len) =3D=3D 0
++	  && allowed_strings[i][len] =3D=3D 0)
++       	{
++	  break;
++	}
++    if (i =3D=3D nallowed_strings)
++      return 0;
++
++    /* Enough for any number.  */
++    if (len =3D=3D 1 && str[0] =3D=3D '#')
++      {
++	grub_snprintf (ptr, 30, "%u", scope->argv.argc);
++	ptr +=3D grub_strlen (ptr);
++	return 0;
++      }
++    var =3D grub_env_get (allowed_strings[i]);
++    if (var)
++      ptr =3D grub_stpcpy (ptr, var);
++    return 0;
++  }
++
++  grub_size_t dollar_cnt =3D 0;
++
++  for (iptr =3D orig_str; *iptr; iptr++)
++    if (*iptr =3D=3D '$')
++      dollar_cnt++;
++  allowed_strings =3D grub_malloc (sizeof (allowed_strings[0]) * dollar_=
+cnt);
++
++  if (parse_string (orig_str, save_allow, 0))
++    goto fail;
++
++  template =3D _(orig_str);
++
++  if (parse_string (template, getlen, 0))
++    goto fail;
++
++  res =3D grub_malloc (grub_strlen (template) + additional_len);
++  if (!res)
++    goto fail;
++  ptr =3D res;
++
++  if (parse_string (template, putvar, &ptr))
++    goto fail;
++
++  if (grub_script_argv_append (result, res, ptr - res))
++    goto fail;
++  rval =3D 0;
++ fail:
++  grub_free (res);
++  {
++    grub_size_t i;
++    for (i =3D 0; i < nallowed_strings; i++)
++      grub_free (allowed_strings[i]);
++  }
++  grub_free (allowed_strings);
++  return rval;
++}
++
+ /* Convert arguments in ARGLIST into ARGV form.  */
+ static int
+ grub_script_arglist_to_argv (struct grub_script_arglist *arglist,
+@@ -406,8 +587,7 @@
+=20
+ 	    case GRUB_SCRIPT_ARG_TYPE_GETTEXT:
+ 	      {
+-		const char *t =3D _(arg->str);
+-		if (grub_script_argv_append (&result, t, grub_strlen (t)))
++		if (gettext_append (&result, arg->str))
+ 		  goto fail;
+ 	      }
+ 	      break;
+
+
+--------------000601070405020109070901--
+
+--------------enigDADF40536EF1DF682DAC9FFC
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -200,10 +315,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.12 (GNU/Linux)
 Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-iF4EAREKAAYFAk9b+WMACgkQNak7dOguQgkY+QD/a+elyUMbnfjTwCQ/SoL/KuOC
-5nu3oxD8lNRGapggCTcA/jV8cEUAZBUyqH6mfVGsdfX4heJ5QeR2Q5nqcO1Tkw1y
-=6Y0e
+iF4EAREKAAYFAk9b+2QACgkQNak7dOguQgnVKwD+K6s2glM99Heb87rdsXeX/OST
+UMoosH1qN4y8e8YTAwoA/iG2ukBafgEvNGNLIN9BB9dCQ3EiM7FqnvefNzaGbK3Y
+=fuYD
 -----END PGP SIGNATURE-----
 
---------------enig500322483EB89FA2609EB605--
+--------------enigDADF40536EF1DF682DAC9FFC--
 
