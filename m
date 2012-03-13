@@ -1,54 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1S710h-0007EL-Gs
-	for mharc-grub-devel@gnu.org; Mon, 12 Mar 2012 04:53:43 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:60764)
+	id 1S7ITp-00037w-RZ
+	for mharc-grub-devel@gnu.org; Mon, 12 Mar 2012 23:32:57 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:52439)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S710e-0007Db-Bu
-	for grub-devel@gnu.org; Mon, 12 Mar 2012 04:53:41 -0400
+	(envelope-from <floppym@gentoo.org>) id 1S7ITn-00037U-Q8
+	for grub-devel@gnu.org; Mon, 12 Mar 2012 23:32:56 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S710Z-0006pQ-GG
-	for grub-devel@gnu.org; Mon, 12 Mar 2012 04:53:39 -0400
-Received: from mail-ee0-f41.google.com ([74.125.83.41]:53860)
+	(envelope-from <floppym@gentoo.org>) id 1S7ITm-0001XB-3m
+	for grub-devel@gnu.org; Mon, 12 Mar 2012 23:32:55 -0400
+Received: from smtp.gentoo.org ([140.211.166.183]:32807)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1S710Z-0006p9-7Z
-	for grub-devel@gnu.org; Mon, 12 Mar 2012 04:53:35 -0400
-Received: by eeke53 with SMTP id e53so970440eek.0
-	for <grub-devel@gnu.org>; Mon, 12 Mar 2012 01:53:32 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	bh=GcOHppelSe4tDxnJdTv7lUmQlXyHwA9gg3WmFpnZdfQ=;
-	b=NiOs/hWfgEcifusNTT6ej3PykGYrpgZ30QR3tR+xnOC/A/aAnXGXuJWLdaUBt1aQVv
-	Muur4n9RMJ/UmDrm9yVNHv0a1Jn89K1idtG6ZZwTFn2PBfBMEoZblDdqwAqWyXpOKiX7
-	/Vxx/5rVT12uZyzaVdD0/zKiHPftT4MocDMmBXVgGYKSNtyz7piSeL1NlhzgFcdV3+o8
-	aJR+bHIyp3BYfIbVXPeCR258Hd/lrjVlOGJ2j/bpeU2RRL5Df2vHjtniTq2e1TPYB2yj
-	IHUF6cPiuzvM7oN6Owo5Hh1a2NcswRZDI1IgTFOfMqEkk+WmkvtJQCPjV3NLBOWV3y5l
-	VXUQ==
-Received: by 10.213.4.140 with SMTP id 12mr924601ebr.64.1331542411872;
-	Mon, 12 Mar 2012 01:53:31 -0700 (PDT)
-Received: from fedora.x201.phnet (public-docking-hg-9-165.ethz.ch.
-	[129.132.27.165])
-	by mx.google.com with ESMTPS id n56sm25739935eeb.4.2012.03.12.01.53.29
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Mon, 12 Mar 2012 01:53:30 -0700 (PDT)
-Message-ID: <4F5DB988.1000802@gmail.com>
-Date: Mon, 12 Mar 2012 09:53:28 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:10.0) Gecko/20120131 Thunderbird/10.0
+	(envelope-from <floppym@gentoo.org>) id 1S7ITl-0001Wf-UU
+	for grub-devel@gnu.org; Mon, 12 Mar 2012 23:32:54 -0400
+Received: from mail-yx0-f169.google.com (mail-yx0-f169.google.com
+	[209.85.213.169])
+	(using TLSv1 with cipher ECDHE-RSA-RC4-SHA (128/128 bits))
+	(No client certificate requested) (Authenticated sender: floppym)
+	by smtp.gentoo.org (Postfix) with ESMTPSA id A37211B4023
+	for <grub-devel@gnu.org>; Tue, 13 Mar 2012 03:32:51 +0000 (UTC)
+Received: by yenm8 with SMTP id m8so116097yen.0
+	for <grub-devel@gnu.org>; Mon, 12 Mar 2012 20:32:49 -0700 (PDT)
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Subject: Re: what is the install_device argument for grub-mknetdir
-References: <4F5D6338.3020902@fifthhorseman.net>
-In-Reply-To: <4F5D6338.3020902@fifthhorseman.net>
-X-Enigmail-Version: 1.3.5
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig4222C97DC0B25DC5A1BBD117"
+Received: by 10.224.203.6 with SMTP id fg6mr10747299qab.94.1331609569691; Mon,
+	12 Mar 2012 20:32:49 -0700 (PDT)
+Received: by 10.229.25.199 with HTTP; Mon, 12 Mar 2012 20:32:49 -0700 (PDT)
+Date: Mon, 12 Mar 2012 23:32:49 -0400
+Message-ID: <CAJ0EP43tibYNObqs_tjZ8=FqzP-jE7Fh=7X9n2RkzDcvK3_uWA@mail.gmail.com>
+Subject: grub-mkconfig_lib fails to detect sort -V option
+From: Mike Gilbert <floppym@gentoo.org>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 74.125.83.41
+X-Received-From: 140.211.166.183
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,56 +45,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 12 Mar 2012 08:53:41 -0000
+X-List-Received-Date: Tue, 13 Mar 2012 03:32:57 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig4222C97DC0B25DC5A1BBD117
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+With the release of linux-3.2.10, I found grub-mkconfig is improperly
+sorting my kernels.
 
-On 12.03.2012 03:45, Daniel Kahn Gillmor wrote:
-> according to the man page and grub-mknetdir --help, the usage is:
->
->   grub-mknetdir [OPTION] install_device
-This was a mistake and is fixed in 2.00~beta2
->
-> But it's not clear what the install_device should refer to, since
-> you're really just preparing a directory -- there's no device needed,
-> afaict.
->
-> Can someone explain the need for this argument more clearly?  Or give
-> an example of what should go there?
->
-> Thanks,
->
->     --dkg
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
+Generating grub.cfg ...
+Found linux image: /boot/vmlinuz-3.2.9
+Found linux image: /boot/vmlinuz-3.2.9.old
+Found linux image: /boot/vmlinuz-3.2.8
+Found linux image: /boot/vmlinuz-3.2.8.old
+Found linux image: /boot/vmlinuz-3.2.7
+Found linux image: /boot/vmlinuz-3.2.7.old
+Found linux image: /boot/vmlinuz-3.2.6
+Found linux image: /boot/vmlinuz-3.2.5
+Found linux image: /boot/vmlinuz-3.2.10
+
+It looks like a simple typo in grub-mkconfig_lib. Patch below.
 
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
-
-
-
---------------enig4222C97DC0B25DC5A1BBD117
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.12 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iF4EAREKAAYFAk9duYgACgkQNak7dOguQgk+KwEAjXXswGKfVK+cB6GFV2oYkaGX
-6rXEbggH0g1ebmQ0VG0A/Rg6SDL0p0cS1MsBRA+TFwdsfGvCBFqSebQpYRCEwJca
-=4Tig
------END PGP SIGNATURE-----
-
---------------enig4222C97DC0B25DC5A1BBD117--
+=== modified file 'util/grub-mkconfig_lib.in'
+--- util/grub-mkconfig_lib.in	2012-03-04 22:13:16 +0000
++++ util/grub-mkconfig_lib.in	2012-03-13 03:31:29 +0000
+@@ -193,7 +193,7 @@
+     no)
+       LC_ALL=C sort -n;;
+     *)
+-      if sort -v </dev/null > /dev/null 2>&1; then
++      if sort -V </dev/null > /dev/null 2>&1; then
+         version_sort_sort_has_v=yes
+ 	LC_ALL=C sort -V
+       else
 
