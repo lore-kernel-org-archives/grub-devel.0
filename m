@@ -1,37 +1,27 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1S7sTC-0003JV-LN
-	for mharc-grub-devel@gnu.org; Wed, 14 Mar 2012 13:58:42 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:56060)
+	id 1S8Cfc-0006Qc-P7
+	for mharc-grub-devel@gnu.org; Thu, 15 Mar 2012 11:32:52 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:34220)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arbiel.perlacremaz@gmail.com>) id 1S7sT9-0003HO-DC
-	for grub-devel@gnu.org; Wed, 14 Mar 2012 13:58:40 -0400
+	(envelope-from <remi.mathieu@neuf.fr>) id 1S7mUz-0007lz-01
+	for grub-devel@gnu.org; Wed, 14 Mar 2012 07:36:13 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arbiel.perlacremaz@gmail.com>) id 1S7sT7-0003sD-3P
-	for grub-devel@gnu.org; Wed, 14 Mar 2012 13:58:38 -0400
-Received: from mail-ee0-f41.google.com ([74.125.83.41]:51115)
+	(envelope-from <remi.mathieu@neuf.fr>) id 1S7mUx-0004L2-7R
+	for grub-devel@gnu.org; Wed, 14 Mar 2012 07:36:08 -0400
+Received: from smtp21.services.sfr.fr ([93.17.128.2]:20867)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arbiel.perlacremaz@gmail.com>) id 1S7sT6-0003ry-QV
-	for grub-devel@gnu.org; Wed, 14 Mar 2012 13:58:37 -0400
-Received: by eeke53 with SMTP id e53so1312997eek.0
-	for <grub-devel@gnu.org>; Wed, 14 Mar 2012 10:58:34 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:disposition-notification-to:date:from:user-agent
-	:mime-version:to:subject:content-type:content-transfer-encoding;
-	bh=T/CN/M25Qm5uN3FaRf1HhyxSbPqGNLjH/NpOFs7qRfI=;
-	b=nHzy/agkdQWJusCTqNexRYQ7FQtHQhPQDYfhSYtWTsk3aXlyOitplZazD+Qvo5B6fq
-	dDSJafkstL6gr+YLOim8Lemskao2X/8pk979XFCyi9Ivun1dhme28EmdgbL6AwUj4lfF
-	j1pQ+r4X2LLMFcuxUlpFPLipYzw5OXLtQU03sme4CoZB9geXK3kTKuXuBGzk5Ynv98QI
-	DTn6pO2eBHy3XMNjFBbw6TqbG9j4bEBM8Q3wFCDIxSAOPCIESYBXgiR0um7bvyI/Kf05
-	MLp5XoWMDmKGOcmd/Fh8yh+BeUbpoczj4le71MBoW/fBKXQm9HmIYRCXPExk7k/nrzdT
-	9FNQ==
-Received: by 10.213.20.129 with SMTP id f1mr283812ebb.240.1331747914032;
-	Wed, 14 Mar 2012 10:58:34 -0700 (PDT)
-Received: from [192.168.1.13] (96.174.62.62.rev.sfr.net. [62.62.174.96])
-	by mx.google.com with ESMTPS id v15sm15916552eem.1.2012.03.14.10.58.33
-	(version=SSLv3 cipher=OTHER); Wed, 14 Mar 2012 10:58:33 -0700 (PDT)
-Message-ID: <4F60DC48.5090302@gmail.com>
-Date: Wed, 14 Mar 2012 18:58:32 +0100
-From: Arbiel Perlacremaz <arbiel.perlacremaz@gmail.com>
+	(envelope-from <remi.mathieu@neuf.fr>) id 1S7mUx-0004Kj-14
+	for grub-devel@gnu.org; Wed, 14 Mar 2012 07:36:07 -0400
+Received: from filter.sfr.fr (localhost [127.0.0.1])
+	by msfrf2106.sfr.fr (SMTP Server) with ESMTP id 94C2570000BF
+	for <grub-devel@gnu.org>; Wed, 14 Mar 2012 12:36:04 +0100 (CET)
+Received: from [192.168.1.13] (96.174.62.62.rev.sfr.net [62.62.174.96])
+	by msfrf2106.sfr.fr (SMTP Server) with ESMTP id 6FB217000086
+	for <grub-devel@gnu.org>; Wed, 14 Mar 2012 12:36:04 +0100 (CET)
+X-SFR-UUID: 20120314113604457.6FB217000086@msfrf2106.sfr.fr
+Message-ID: <4F6082A4.7000304@neuf.fr>
+Date: Wed, 14 Mar 2012 12:36:04 +0100
+From: =?ISO-8859-1?Q?R=E9mi_Mathieu?= <remi.mathieu@neuf.fr>
 User-Agent: Mozilla/5.0 (X11; Linux i686;
 	rv:8.0) Gecko/20111124 Thunderbird/8.0
 MIME-Version: 1.0
@@ -41,7 +31,8 @@ Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 74.125.83.41
+X-Received-From: 93.17.128.2
+X-Mailman-Approved-At: Thu, 15 Mar 2012 11:32:51 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -54,7 +45,7 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 14 Mar 2012 17:58:40 -0000
+X-List-Received-Date: Wed, 14 Mar 2012 11:36:13 -0000
 
 Hi everybody
 
@@ -88,10 +79,6 @@ with a "timeout=0", Grub as to boot immediately the default entry,
 unless a predefined "WaitKey" (one of the three status keys : Ctrl, Alt 
 or Shift) in pressed down, in which case Grub behaves as with the 
 "timeout=-1" situation
-
-Is it possible to modify the /etc/grub.d files so that Grub behaves that 
-way ? I am not sure to be able to do it myself, and this would be 
-destroyed by any subsequent grub-install + grub-mkconfig
 
 Arbiel
 
