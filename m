@@ -1,38 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1S8Cfc-0006Qc-P7
-	for mharc-grub-devel@gnu.org; Thu, 15 Mar 2012 11:32:52 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:34220)
+	id 1S8TDp-0006mc-Un
+	for mharc-grub-devel@gnu.org; Fri, 16 Mar 2012 05:13:17 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:55099)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <remi.mathieu@neuf.fr>) id 1S7mUz-0007lz-01
-	for grub-devel@gnu.org; Wed, 14 Mar 2012 07:36:13 -0400
+	(envelope-from <mail@jomammele.de>) id 1S8TDi-0006k2-VV
+	for grub-devel@gnu.org; Fri, 16 Mar 2012 05:13:16 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <remi.mathieu@neuf.fr>) id 1S7mUx-0004L2-7R
-	for grub-devel@gnu.org; Wed, 14 Mar 2012 07:36:08 -0400
-Received: from smtp21.services.sfr.fr ([93.17.128.2]:20867)
+	(envelope-from <mail@jomammele.de>) id 1S8TDK-0005wf-9M
+	for grub-devel@gnu.org; Fri, 16 Mar 2012 05:13:10 -0400
+Received: from smtprelay02.ispgateway.de ([80.67.31.25]:47754)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <remi.mathieu@neuf.fr>) id 1S7mUx-0004Kj-14
-	for grub-devel@gnu.org; Wed, 14 Mar 2012 07:36:07 -0400
-Received: from filter.sfr.fr (localhost [127.0.0.1])
-	by msfrf2106.sfr.fr (SMTP Server) with ESMTP id 94C2570000BF
-	for <grub-devel@gnu.org>; Wed, 14 Mar 2012 12:36:04 +0100 (CET)
-Received: from [192.168.1.13] (96.174.62.62.rev.sfr.net [62.62.174.96])
-	by msfrf2106.sfr.fr (SMTP Server) with ESMTP id 6FB217000086
-	for <grub-devel@gnu.org>; Wed, 14 Mar 2012 12:36:04 +0100 (CET)
-X-SFR-UUID: 20120314113604457.6FB217000086@msfrf2106.sfr.fr
-Message-ID: <4F6082A4.7000304@neuf.fr>
-Date: Wed, 14 Mar 2012 12:36:04 +0100
-From: =?ISO-8859-1?Q?R=E9mi_Mathieu?= <remi.mathieu@neuf.fr>
-User-Agent: Mozilla/5.0 (X11; Linux i686;
-	rv:8.0) Gecko/20111124 Thunderbird/8.0
+	(envelope-from <mail@jomammele.de>) id 1S8TDJ-0005wE-Vm
+	for grub-devel@gnu.org; Fri, 16 Mar 2012 05:12:46 -0400
+Received: from [188.105.76.107] (helo=[192.168.1.3])
+	by smtprelay02.ispgateway.de with esmtpsa (TLSv1:AES256-SHA:256)
+	(Exim 4.68) (envelope-from <mail@jomammele.de>) id 1S8TDH-0004SX-6U
+	for grub-devel@gnu.org; Fri, 16 Mar 2012 10:12:43 +0100
+Message-ID: <4F63040D.8020408@jomammele.de>
+Date: Fri, 16 Mar 2012 10:12:45 +0100
+From: Joachim Mammele <mail@jomammele.de>
+User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64;
+	rv:10.0.2) Gecko/20120216 Thunderbird/10.0.2
 MIME-Version: 1.0
 To: grub-devel@gnu.org
-Subject: Timeout and menu management
+Subject: getting status of frontkeys
 Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 93.17.128.2
-X-Mailman-Approved-At: Thu, 15 Mar 2012 11:32:51 -0400
+X-Df-Sender: bWFpbEBqb21hbW1lbGUuZGU=
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-Received-From: 80.67.31.25
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -45,40 +41,93 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 14 Mar 2012 11:36:13 -0000
+X-List-Received-Date: Fri, 16 Mar 2012 09:13:17 -0000
 
-Hi everybody
+Hi everybody,
 
-As a user, I don't really understand Grub's menu management, and 
-particularly the hiding of the menu for "timeout" seconds before 
-booting, to allow for the blind stricking of the key by the user in 
-order to undertake special actions.
+I wrote a mail to this list some time ago wondering if it might be 
+possible to get the status of some frontkeys of a tablet.
 
-For a while, I have been using the option of chosing the previously 
-chosen entry, with no timeout delay before booting. However, I found it 
-difficult to get out of it, even with the existence of the grub-editenv 
-command.  So I came back to a regular display of the menu, and the 
-waiting of a few second to allow me for the choice of an alternate entry.
+Vladimir answered me and mentioned that Grub Legacy wouldn't be 
+supported any more. Would it be possible then with Grub2 instead?
 
-Tired of this Grub's behavior, I inserted a 06_custom file into 
-/etc/grub.d to have the ability to skip the waiting, unless I press the 
-Ctrl key as soon as my PC enters BIOS. In that case, Grub displays the 
-menu and waits for "timeout" second before booting. It could wait for a 
-infinite timeout, as I obviously attend the PC and do not need any 
-default action to be taken (unless I die all of a suden, in which case, 
-I dont give a damn of what the PC does).
+Vladimir answered aswell the following:
+ > bits9 = system("readFrontKey");
+You can't use usual syscalls inside bootloader. GRUB2 has its own API 
+which is somewhat posix-like but has no such things as "system", pipes 
+or forks, and normally there shouldn't be any need.
 
-So my point is the following :
+I had a look at this page: 
+http://www.gnu.org/software/grub/manual/grub.html#Command_002dline-and-menu-entry-commands
 
-with a "timeout=-1" statement, the menu is to be displayed, whatever 
-other options are specified , no countdown is to be displayed
-with a "timeout > 0" statement, the menu is to be displayed, and I do 
-not see any reason for hiding it ; countdown may be displayed or hidden, 
-according to the related option
-with a "timeout=0", Grub as to boot immediately the default entry, 
-unless a predefined "WaitKey" (one of the three status keys : Ctrl, Alt 
-or Shift) in pressed down, in which case Grub behaves as with the 
-"timeout=-1" situation
+So I'm wondering if there might be any way to select the system to boot 
+depending on which key is pressed?
 
-Arbiel
+Greetings
+Joachiim
+
+
+
+
+Here my old mail:
+----
+
+Hi everybody,
+I have got a tablet with special frontkeys and I would like to install 
+and adapt android on it. This works fine with the project android-x86.org
+
+On grub I would like to select the bootitems with the frontkeys.
+The frontkeys can be read with the following code (this is working,
+file named readFrontKey.c).
+#include <unistd.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <sys/io.h>
+int main()
+{
+   unsigned char bits8, bits9, bits0, bitsA, bitsB, bitsC, bitsD,
+bitsE, bits;
+   if(ioperm(0x208, 8, 1) < 0) {
+         perror("0x208");
+         return 1;
+   }
+         bits = 32;
+         outb(bits, 0x20A);
+         outw(-16832, 0x20C);
+         bits9 = inb(0x209);
+         return bits9;
+}
+But when I add the following code to external/grub/stage2/stage2.c I get an
+"undefined reference to `system' " error message:
+
+The code I added to stage2.c (at roundabout line 391) is
+bits9 = system("readFrontKey");
+           if (bits9 == 64)
+                 entryno = 1;
+           if (bits9 == 32)
+                 entryno = 2;
+           if (bits9 == 16)
+             entryno = 3;
+           goto boot_entry;
+       /* Check for a keypress, however if TIMEOUT has been expired
+          (GRUB_TIMEOUT == -1) relax in GETKEY even if no key has been
+          pressed.
+
+stage2.c has stdlib.h included.
+
+I added the program readfrontkey.c to Makefile.am and also adapted
+Makefile.in
+Any help woud be apreciated
+Joachim Mammele
+
+P.S. The repository that I use can be found here: 
+http://android-x86.git.sourceforge.net/git/gitweb.cgi?p=android-x86/korg_external_grub.git;a=summary
+
+
+
+
+_______________________________________________
+Grub-devel mailing list
+Grub-devel@gnu.org
+https://lists.gnu.org/mailman/listinfo/grub-devel
 
