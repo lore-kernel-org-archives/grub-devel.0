@@ -1,35 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1S8YNM-0002OT-Sr
-	for mharc-grub-devel@gnu.org; Fri, 16 Mar 2012 10:43:28 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:33246)
-	by lists.gnu.org with esmtp (Exim 4.71) (envelope-from <aj@suse.de>)
-	id 1S8TIo-0001S2-Bf
-	for grub-devel@gnu.org; Fri, 16 Mar 2012 05:18:30 -0400
+	id 1S95gp-0000zB-SI
+	for mharc-grub-devel@gnu.org; Sat, 17 Mar 2012 22:17:47 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:49641)
+	by lists.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <jlcenter@comcast.net>) id 1S95gm-0000xt-J9
+	for grub-devel@gnu.org; Sat, 17 Mar 2012 22:17:45 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <aj@suse.de>) id 1S8TIh-0008CC-Gs
-	for grub-devel@gnu.org; Fri, 16 Mar 2012 05:18:25 -0400
-Received: from cantor2.suse.de ([195.135.220.15]:59842 helo=mx2.suse.de)
-	by eggs.gnu.org with esmtp (Exim 4.71) (envelope-from <aj@suse.de>)
-	id 1S8TIh-0008Bw-7x
-	for grub-devel@gnu.org; Fri, 16 Mar 2012 05:18:19 -0400
-Received: from relay2.suse.de (unknown [195.135.220.254])
-	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
-	(No client certificate requested)
-	by mx2.suse.de (Postfix) with ESMTP id 8BA1689471
-	for <grub-devel@gnu.org>; Fri, 16 Mar 2012 10:18:17 +0100 (CET)
-Message-ID: <4F630543.1020703@suse.de>
-Date: Fri, 16 Mar 2012 10:17:55 +0100
-From: Andreas Jaeger <aj@suse.de>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:11.0) Gecko/20120312 Thunderbird/11.0
-MIME-Version: 1.0
+	(envelope-from <jlcenter@comcast.net>) id 1S95gk-0008Dc-Jj
+	for grub-devel@gnu.org; Sat, 17 Mar 2012 22:17:44 -0400
+Received: from qmta14.westchester.pa.mail.comcast.net ([76.96.59.212]:49487)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <jlcenter@comcast.net>) id 1S95gk-0008DW-FW
+	for grub-devel@gnu.org; Sat, 17 Mar 2012 22:17:42 -0400
+Received: from omta15.westchester.pa.mail.comcast.net ([76.96.62.87])
+	by qmta14.westchester.pa.mail.comcast.net with comcast
+	id mpen1i0011swQuc5EqHhVx; Sun, 18 Mar 2012 02:17:41 +0000
+Received: from sz0019.wc.mail.comcast.net ([76.96.58.67])
+	by omta15.westchester.pa.mail.comcast.net with comcast
+	id mqHh1i0061T1lLC3bqHhnT; Sun, 18 Mar 2012 02:17:41 +0000
+Date: Sun, 18 Mar 2012 02:17:40 +0000 (UTC)
+From: jlcenter@comcast.net
 To: grub-devel@gnu.org
-Subject: Properly set linker flags
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Message-ID: <1043983079.155440.1332037060960.JavaMail.root@sz0019a.westchester.pa.mail.comcast.net>
+In-Reply-To: <132467877.151472.1332023764717.JavaMail.root@sz0019a.westchester.pa.mail.comcast.net>
+Subject: Build problems with trunk
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4-2.6
-X-Received-From: 195.135.220.15
-X-Mailman-Approved-At: Fri, 16 Mar 2012 10:43:27 -0400
+X-Originating-IP: [98.225.199.152]
+X-Mailer: Zimbra 6.0.13_GA_2944 (ZimbraWebClient - FF3.0
+	(Linux)/6.0.13_GA_2944)
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 76.96.59.212
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -42,60 +45,57 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 16 Mar 2012 09:18:30 -0000
+X-List-Received-Date: Sun, 18 Mar 2012 02:17:46 -0000
 
-Compiling grub2 with gcc 4.7
-gcc -Os -Wall -W -Wshadow -Wpointer-arith -Wmissing-prototypes -Wundef=20
--Wstrict-prototypes -g -fno-dwarf2-cfi-asm -m64 -mcmodel=3Dlarge=20
--mno-red-zone -fno-stack-protector -mno-stack-arg-probe -Werror=20
--Wno-trampolines -DUSE_ASCII_FAILBACK=3D1 -DHAVE_UNIFONT_WIDTHSPEC=3D1=20
-    -ffreestanding   -static -m64 -Wl,--build-id=3Dnone  -melf_x86_64=20
--nostdlib -Wl,-N,-r,-d   -o trig.module  trig_module-trigtables.o
-gcc -DHAVE_CONFIG_H -I. -I..  -Wall -W -I../include -I../include=20
--DGRUB_MACHINE_EFI=3D1 -DGRUB_MACHINE=3DX86_64_EFI -nostdinc -isystem=20
-/usr/lib64/gcc/x86_64-suse-linux/4.7/include=20
--DGRUB_FILE=3D\"bus/usb/usbtrans.c\" -I. -I. -I.. -I.. -I../include=20
--I../include     -Os -Wall -W -Wshadow -Wpointer-arith=20
--Wmissing-prototypes -Wundef -Wstrict-prototypes -g -fno-dwarf2-cfi-asm=20
--m64 -mcmodel=3Dlarge -mno-red-zone -fno-stack-protector=20
--mno-stack-arg-probe -Werror -Wno-trampolines -DUSE_ASCII_FAILBACK=3D1=20
--DHAVE_UNIFONT_WIDTHSPEC=3D1         -ffreestanding   -c -o=20
-bus/usb/usb_module-usbtrans.o `test -f 'bus/usb/usbtrans.c' || echo=20
-'./'`bus/usb/usbtrans.c
-gcc: error: unrecognized command line option '-melf_x86_64'
+Hi,
 
-to pass linker flags to gcc, we should use -Wl,-melf_x86_64
+I'm trying to build the current grub trunk & I'm getting the following erro=
+r:
 
-Here's the obvious patch against 1.99 that should still apply to current=20
-head,
+gcc -Os -Wall -W -Wshadow -Wold-style-definition -Wpointer-arith -Wundef -W=
+extra -Waddress -Wattributes -Wcast-align -Wchar-subscripts -Wcomment -Wdep=
+recated-declarations -Wdisabled-optimization -Wdiv-by-zero -Wempty-body -We=
+ndif-labels -Wfloat-equal -Wformat-extra-args -Wformat-security -Wformat-y2=
+k -Wimplicit -Wimplicit-function-declaration -Wimplicit-int -Winit-self -Wi=
+nt-to-pointer-cast -Winvalid-pch -Wmain -Wmissing-braces -Wmissing-field-in=
+itializers -Wmissing-format-attribute -Wmissing-noreturn -Wmultichar -Wnonn=
+ull -Woverflow -Wparentheses -Wpointer-arith -Wpointer-to-int-cast -Wreturn=
+-type -Wsequence-point -Wshadow -Wsign-compare -Wstrict-aliasing -Wswitch -=
+Wtrigraphs -Wundef -Wuninitialized -Wunknown-pragmas -Wunused -Wunused-func=
+tion -Wunused-label -Wunused-parameter -Wunused-value  -Wunused-variable -W=
+variadic-macros -Wvolatile-register-var -Wwrite-strings -Wnested-externs -W=
+strict-prototypes -Wpointer-sign -g -Wredundant-decls -Wmissing-prototypes =
+-Wmissing-declarations -falign-jumps=3D1 -falign-loops=3D1 -falign-function=
+s=3D1 -mno-mmx -mno-sse -mno-sse2 -mno-3dnow -fno-dwarf2-cfi-asm -fno-async=
+hronous-unwind-tables -m32 -fno-stack-protector -mno-stack-arg-probe -Werro=
+r -Wno-trampolines   -m32 -Wl,--build-id=3Dnone  -o kernel.exec -m32 -Wl,--=
+build-id=3Dnone   -nostdlib -Wl,-N -static-libgcc -Wl,-N -Wl,-Ttext,0x9000 =
+ kern/i386/pc/kernel_exec-startup.o kern/generic/kernel_exec-rtc_get_time_m=
+s.o term/i386/kernel_exec-vga_common.o kern/i386/pc/kernel_exec-init.o kern=
+/i386/pc/kernel_exec-mmap.o kern/i386/kernel_exec-tsc.o term/i386/pc/kernel=
+_exec-console.o kern/i386/kernel_exec-dl.o kern/i386/kernel_exec-pit.o kern=
+/kernel_exec-mm.o kern/kernel_exec-time.o kern/generic/kernel_exec-millisle=
+ep.o kern/kernel_exec-command.o kern/kernel_exec-corecmd.o kern/kernel_exec=
+-device.o kern/kernel_exec-disk.o kern/kernel_exec-dl.o kern/kernel_exec-en=
+v.o kern/kernel_exec-err.o kern/kernel_exec-file.o kern/kernel_exec-fs.o ke=
+rn/kernel_exec-list.o kern/kernel_exec-main.o kern/kernel_exec-misc.o kern/=
+kernel_exec-parser.o kern/kernel_exec-partition.o kern/kernel_exec-rescue_p=
+arser.o kern/kernel_exec-rescue_reader.o kern/kernel_exec-term.o kernel_exe=
+c-symlist.o  =20
 
-Andreas
+kern/i386/pc/kernel_exec-startup.o: In function `L_cont':
+/var/local/john/grub/grub-core/kern/i386/pc/startup.S:88: undefined referen=
+ce to `BSS_START_SYMBOL'
+/var/local/john/grub/grub-core/kern/i386/pc/startup.S:91: undefined referen=
+ce to `END_SYMBOL'
+collect2: ld returned 1 exit status
+make[3]: *** [kernel.exec] Error 1
 
-Index: grub-1.99/conf/Makefile.common
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
---- grub-1.99.orig/conf/Makefile.common
-+++ grub-1.99/conf/Makefile.common
-@@ -11,10 +11,10 @@ if COND_i386_pc
-    CFLAGS_PLATFORM +=3D -mrtd -mregparm=3D3
-  endif
-  if COND_i386_efi
--  LDFLAGS_PLATFORM =3D -melf_i386
-+  LDFLAGS_PLATFORM =3D -Wl,-melf_i386
-  endif
-  if COND_x86_64_efi
--  LDFLAGS_PLATFORM =3D -melf_x86_64
-+  LDFLAGS_PLATFORM =3D -Wl,-melf_x86_64
-  endif
-  if COND_i386_qemu
-    CFLAGS_PLATFORM +=3D -mrtd -mregparm=3D3
+I not very familar with the grub build environment.  Any idea what could be=
+ causing this?
 
---=20
-  Andreas Jaeger aj@{suse.com,opensuse.org} Twitter/Identica: jaegerandi
-   SUSE LINUX Products GmbH, Maxfeldstr. 5, 90409 N=FCrnberg, Germany
-    GF: Jeff Hawn,Jennifer Guild,Felix Imend=F6rffer,HRB16746 (AG N=FCrnb=
-erg)
-     GPG fingerprint =3D 93A3 365E CE47 B889 DF7F  FED1 389A 563C C272 A1=
-26
+Thanks.
+
+    -John
+
 
