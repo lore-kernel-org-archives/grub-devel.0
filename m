@@ -1,29 +1,29 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1S95gp-0000zB-SI
-	for mharc-grub-devel@gnu.org; Sat, 17 Mar 2012 22:17:47 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:49641)
+	id 1S97zj-0006lq-6g
+	for mharc-grub-devel@gnu.org; Sun, 18 Mar 2012 00:45:27 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:44557)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jlcenter@comcast.net>) id 1S95gm-0000xt-J9
-	for grub-devel@gnu.org; Sat, 17 Mar 2012 22:17:45 -0400
+	(envelope-from <jlcenter@comcast.net>) id 1S97zg-0006lE-Q7
+	for grub-devel@gnu.org; Sun, 18 Mar 2012 00:45:26 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jlcenter@comcast.net>) id 1S95gk-0008Dc-Jj
-	for grub-devel@gnu.org; Sat, 17 Mar 2012 22:17:44 -0400
-Received: from qmta14.westchester.pa.mail.comcast.net ([76.96.59.212]:49487)
+	(envelope-from <jlcenter@comcast.net>) id 1S97ze-0001vY-IH
+	for grub-devel@gnu.org; Sun, 18 Mar 2012 00:45:24 -0400
+Received: from qmta11.westchester.pa.mail.comcast.net ([76.96.59.211]:59853)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jlcenter@comcast.net>) id 1S95gk-0008DW-FW
-	for grub-devel@gnu.org; Sat, 17 Mar 2012 22:17:42 -0400
-Received: from omta15.westchester.pa.mail.comcast.net ([76.96.62.87])
-	by qmta14.westchester.pa.mail.comcast.net with comcast
-	id mpen1i0011swQuc5EqHhVx; Sun, 18 Mar 2012 02:17:41 +0000
+	(envelope-from <jlcenter@comcast.net>) id 1S97ze-0001vP-Dq
+	for grub-devel@gnu.org; Sun, 18 Mar 2012 00:45:22 -0400
+Received: from omta17.westchester.pa.mail.comcast.net ([76.96.62.89])
+	by QMTA11.westchester.pa.mail.comcast.net with comcast
+	id msjm1i0011vXlb85BslMq1; Sun, 18 Mar 2012 04:45:21 +0000
 Received: from sz0019.wc.mail.comcast.net ([76.96.58.67])
-	by omta15.westchester.pa.mail.comcast.net with comcast
-	id mqHh1i0061T1lLC3bqHhnT; Sun, 18 Mar 2012 02:17:41 +0000
-Date: Sun, 18 Mar 2012 02:17:40 +0000 (UTC)
+	by omta17.westchester.pa.mail.comcast.net with comcast
+	id mslM1i00A1T1lLC3dslMsN; Sun, 18 Mar 2012 04:45:21 +0000
+Date: Sun, 18 Mar 2012 04:45:21 +0000 (UTC)
 From: jlcenter@comcast.net
-To: grub-devel@gnu.org
-Message-ID: <1043983079.155440.1332037060960.JavaMail.root@sz0019a.westchester.pa.mail.comcast.net>
-In-Reply-To: <132467877.151472.1332023764717.JavaMail.root@sz0019a.westchester.pa.mail.comcast.net>
-Subject: Build problems with trunk
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Message-ID: <1664610342.157190.1332045921767.JavaMail.root@sz0019a.westchester.pa.mail.comcast.net>
+In-Reply-To: <1043983079.155440.1332037060960.JavaMail.root@sz0019a.westchester.pa.mail.comcast.net>
+Subject: Re: Build problems with trunk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
@@ -32,7 +32,7 @@ X-Mailer: Zimbra 6.0.13_GA_2944 (ZimbraWebClient - FF3.0
 	(Linux)/6.0.13_GA_2944)
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 76.96.59.212
+X-Received-From: 76.96.59.211
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -45,7 +45,17 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 18 Mar 2012 02:17:46 -0000
+X-List-Received-Date: Sun, 18 Mar 2012 04:45:26 -0000
+
+Nevermind, I trusted "apt-get build-dep grub", but I was missing something =
+in my build environment.  I got it to build now.  -John
+
+
+----- Original Message -----
+From: jlcenter@comcast.net
+To: grub-devel@gnu.org
+Sent: Saturday, March 17, 2012 10:17:40 PM
+Subject: Build problems with trunk
 
 Hi,
 
@@ -98,4 +108,9 @@ Thanks.
 
     -John
 
+
+_______________________________________________
+Grub-devel mailing list
+Grub-devel@gnu.org
+https://lists.gnu.org/mailman/listinfo/grub-devel
 
