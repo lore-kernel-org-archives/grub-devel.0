@@ -1,38 +1,47 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1S97zj-0006lq-6g
-	for mharc-grub-devel@gnu.org; Sun, 18 Mar 2012 00:45:27 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:44557)
+	id 1S9PGy-0007bP-DH
+	for mharc-grub-devel@gnu.org; Sun, 18 Mar 2012 19:12:24 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:59056)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jlcenter@comcast.net>) id 1S97zg-0006lE-Q7
-	for grub-devel@gnu.org; Sun, 18 Mar 2012 00:45:26 -0400
+	(envelope-from <gregoire.sutre@gmail.com>) id 1S9PGw-0007av-Fc
+	for grub-devel@gnu.org; Sun, 18 Mar 2012 19:12:23 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jlcenter@comcast.net>) id 1S97ze-0001vY-IH
-	for grub-devel@gnu.org; Sun, 18 Mar 2012 00:45:24 -0400
-Received: from qmta11.westchester.pa.mail.comcast.net ([76.96.59.211]:59853)
+	(envelope-from <gregoire.sutre@gmail.com>) id 1S9PGu-0001hO-Or
+	for grub-devel@gnu.org; Sun, 18 Mar 2012 19:12:22 -0400
+Received: from mail-wi0-f171.google.com ([209.85.212.171]:62664)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jlcenter@comcast.net>) id 1S97ze-0001vP-Dq
-	for grub-devel@gnu.org; Sun, 18 Mar 2012 00:45:22 -0400
-Received: from omta17.westchester.pa.mail.comcast.net ([76.96.62.89])
-	by QMTA11.westchester.pa.mail.comcast.net with comcast
-	id msjm1i0011vXlb85BslMq1; Sun, 18 Mar 2012 04:45:21 +0000
-Received: from sz0019.wc.mail.comcast.net ([76.96.58.67])
-	by omta17.westchester.pa.mail.comcast.net with comcast
-	id mslM1i00A1T1lLC3dslMsN; Sun, 18 Mar 2012 04:45:21 +0000
-Date: Sun, 18 Mar 2012 04:45:21 +0000 (UTC)
-From: jlcenter@comcast.net
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <1664610342.157190.1332045921767.JavaMail.root@sz0019a.westchester.pa.mail.comcast.net>
-In-Reply-To: <1043983079.155440.1332037060960.JavaMail.root@sz0019a.westchester.pa.mail.comcast.net>
-Subject: Re: Build problems with trunk
+	(envelope-from <gregoire.sutre@gmail.com>) id 1S9PGu-0001h2-GB
+	for grub-devel@gnu.org; Sun, 18 Mar 2012 19:12:20 -0400
+Received: by wibhj13 with SMTP id hj13so2335533wib.12
+	for <grub-devel@gnu.org>; Sun, 18 Mar 2012 16:12:17 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=message-id:date:from:user-agent:mime-version:to:subject
+	:content-type; bh=R08/dpacRGt8ZDAfZY6f1Xj4RHR+AIIO1o+myDwXDoE=;
+	b=kMetpT1h7LrD6lRRN2Z6ctI0F6jx98ZGdPgPB0hOCXLitW6XTvYzkd6CP+bU2H3WkP
+	P+DUp0egGVHZECcJBO5UlS3Zt4FS1d/+Zs2O5baN42dyGzNRSdo0Hx//PNfKBdA6nhtR
+	wDAjp+XUD+nD15lGEegCT0Xj57S7jQnk+Aw1HkJ3O79bV7CbDI2OLUKGGQ2wZ8L3eQ2o
+	huGPjaUOjPHe8XrrLl/JaJNBcBJEFTcWy9NnZWqyOccVxeSxSnD2BiE3duETh51oLF3M
+	Tmiivd3vnfhKS6IsI2pzEuWLejfsyyqjSLAt6MvvjuHi2tJaw503wPweI+7X0HqvKXQw
+	x9WA==
+Received: by 10.216.133.139 with SMTP id q11mr5811617wei.44.1332112337691;
+	Sun, 18 Mar 2012 16:12:17 -0700 (PDT)
+Received: from [192.168.1.37] (c2433-1-88-160-112-182.fbx.proxad.net.
+	[88.160.112.182])
+	by mx.google.com with ESMTPS id fn2sm20062210wib.0.2012.03.18.16.12.16
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Sun, 18 Mar 2012 16:12:17 -0700 (PDT)
+Message-ID: <4F666BD0.6050103@gmail.com>
+Date: Mon, 19 Mar 2012 00:12:16 +0100
+From: =?ISO-8859-1?Q?Gr=E9goire_Sutre?= <gregoire.sutre@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
+	rv:1.9.2.24) Gecko/20111114 Iceowl/1.0b2 Icedove/3.1.16
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-Originating-IP: [98.225.199.152]
-X-Mailer: Zimbra 6.0.13_GA_2944 (ZimbraWebClient - FF3.0
-	(Linux)/6.0.13_GA_2944)
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: [patch] fix out-of-bounds error
+Content-Type: multipart/mixed; boundary="------------070908020405010608020007"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 76.96.59.211
+X-Received-From: 209.85.212.171
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -45,72 +54,70 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 18 Mar 2012 04:45:26 -0000
+X-List-Received-Date: Sun, 18 Mar 2012 23:12:23 -0000
 
-Nevermind, I trusted "apt-get build-dep grub", but I was missing something =
-in my build environment.  I got it to build now.  -John
+This is a multi-part message in MIME format.
+--------------070908020405010608020007
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 8bit
+
+I get the following warning on Debian GNU/Linux when compiling
+with -O2.  This is with GCC 4.6.3.
+
+$ CFLAGS='-O2' ./configure && make
+...
+gdb/cstub.c: In function 'grub_gdb_trap':
+gdb/cstub.c:83:21: error: array subscript is above array bounds 
+[-Werror=array-bounds]
+cc1: all warnings being treated as errors
+make[3]: *** [gdb/gdb_module-cstub.o] Error 1
+make[3]: Leaving directory `/tmp/GRUB/trunk/grub-core'
+
+Afaics, the out-of-bounds error is real, and the attached patch
+fixes it.
+
+Grégoire
+
+--------------070908020405010608020007
+Content-Type: text/x-patch;
+ name="gdb_cstub.diff"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment;
+ filename="gdb_cstub.diff"
+
+=== modified file 'grub-core/gdb/cstub.c'
+--- grub-core/gdb/cstub.c	2012-02-26 18:10:52 +0000
++++ grub-core/gdb/cstub.c	2012-03-18 13:46:51 +0000
+@@ -57,27 +57,27 @@ grub_gdb_getpacket (void)
+ 
+   while (1)
+     {
+       /* Wait around for the start character, ignore all other
+          characters.  */
+       while ((ch = grub_serial_port_fetch (grub_gdb_port)) != '$');
+ 
+     retry:
+       checksum = 0;
+       xmitcsum = -1;
+       count = 0;
+ 
+       /* Now read until a # or end of buffer is found.  */
+-      while (count < GRUB_GDB_COMBUF_SIZE)
++      while (count < GRUB_GDB_COMBUF_SIZE - 1)
+ 	{
+ 	  do
+ 	    ch = grub_serial_port_fetch (grub_gdb_port);
+ 	  while (ch < 0);
+ 	  if (ch == '$')
+ 	    goto retry;
+ 	  if (ch == '#')
+ 	    break;
+ 	  checksum += ch;
+ 	  buffer[count] = ch;
+ 	  count = count + 1;
+ 	}
+       buffer[count] = 0;
 
 
------ Original Message -----
-From: jlcenter@comcast.net
-To: grub-devel@gnu.org
-Sent: Saturday, March 17, 2012 10:17:40 PM
-Subject: Build problems with trunk
-
-Hi,
-
-I'm trying to build the current grub trunk & I'm getting the following erro=
-r:
-
-gcc -Os -Wall -W -Wshadow -Wold-style-definition -Wpointer-arith -Wundef -W=
-extra -Waddress -Wattributes -Wcast-align -Wchar-subscripts -Wcomment -Wdep=
-recated-declarations -Wdisabled-optimization -Wdiv-by-zero -Wempty-body -We=
-ndif-labels -Wfloat-equal -Wformat-extra-args -Wformat-security -Wformat-y2=
-k -Wimplicit -Wimplicit-function-declaration -Wimplicit-int -Winit-self -Wi=
-nt-to-pointer-cast -Winvalid-pch -Wmain -Wmissing-braces -Wmissing-field-in=
-itializers -Wmissing-format-attribute -Wmissing-noreturn -Wmultichar -Wnonn=
-ull -Woverflow -Wparentheses -Wpointer-arith -Wpointer-to-int-cast -Wreturn=
--type -Wsequence-point -Wshadow -Wsign-compare -Wstrict-aliasing -Wswitch -=
-Wtrigraphs -Wundef -Wuninitialized -Wunknown-pragmas -Wunused -Wunused-func=
-tion -Wunused-label -Wunused-parameter -Wunused-value  -Wunused-variable -W=
-variadic-macros -Wvolatile-register-var -Wwrite-strings -Wnested-externs -W=
-strict-prototypes -Wpointer-sign -g -Wredundant-decls -Wmissing-prototypes =
--Wmissing-declarations -falign-jumps=3D1 -falign-loops=3D1 -falign-function=
-s=3D1 -mno-mmx -mno-sse -mno-sse2 -mno-3dnow -fno-dwarf2-cfi-asm -fno-async=
-hronous-unwind-tables -m32 -fno-stack-protector -mno-stack-arg-probe -Werro=
-r -Wno-trampolines   -m32 -Wl,--build-id=3Dnone  -o kernel.exec -m32 -Wl,--=
-build-id=3Dnone   -nostdlib -Wl,-N -static-libgcc -Wl,-N -Wl,-Ttext,0x9000 =
- kern/i386/pc/kernel_exec-startup.o kern/generic/kernel_exec-rtc_get_time_m=
-s.o term/i386/kernel_exec-vga_common.o kern/i386/pc/kernel_exec-init.o kern=
-/i386/pc/kernel_exec-mmap.o kern/i386/kernel_exec-tsc.o term/i386/pc/kernel=
-_exec-console.o kern/i386/kernel_exec-dl.o kern/i386/kernel_exec-pit.o kern=
-/kernel_exec-mm.o kern/kernel_exec-time.o kern/generic/kernel_exec-millisle=
-ep.o kern/kernel_exec-command.o kern/kernel_exec-corecmd.o kern/kernel_exec=
--device.o kern/kernel_exec-disk.o kern/kernel_exec-dl.o kern/kernel_exec-en=
-v.o kern/kernel_exec-err.o kern/kernel_exec-file.o kern/kernel_exec-fs.o ke=
-rn/kernel_exec-list.o kern/kernel_exec-main.o kern/kernel_exec-misc.o kern/=
-kernel_exec-parser.o kern/kernel_exec-partition.o kern/kernel_exec-rescue_p=
-arser.o kern/kernel_exec-rescue_reader.o kern/kernel_exec-term.o kernel_exe=
-c-symlist.o  =20
-
-kern/i386/pc/kernel_exec-startup.o: In function `L_cont':
-/var/local/john/grub/grub-core/kern/i386/pc/startup.S:88: undefined referen=
-ce to `BSS_START_SYMBOL'
-/var/local/john/grub/grub-core/kern/i386/pc/startup.S:91: undefined referen=
-ce to `END_SYMBOL'
-collect2: ld returned 1 exit status
-make[3]: *** [kernel.exec] Error 1
-
-I not very familar with the grub build environment.  Any idea what could be=
- causing this?
-
-Thanks.
-
-    -John
-
-
-_______________________________________________
-Grub-devel mailing list
-Grub-devel@gnu.org
-https://lists.gnu.org/mailman/listinfo/grub-devel
+--------------070908020405010608020007--
 
