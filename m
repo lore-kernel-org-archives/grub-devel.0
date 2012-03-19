@@ -1,45 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1S9jTt-0000kT-EF
-	for mharc-grub-devel@gnu.org; Mon, 19 Mar 2012 16:47:05 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:45914)
+	id 1S9k8P-00054G-KK
+	for mharc-grub-devel@gnu.org; Mon, 19 Mar 2012 17:28:57 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:39590)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <groknok@gmail.com>) id 1S9jTm-0000kC-5H
-	for grub-devel@gnu.org; Mon, 19 Mar 2012 16:47:03 -0400
+	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1S9k8M-0004y9-Lp
+	for grub-devel@gnu.org; Mon, 19 Mar 2012 17:28:56 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <groknok@gmail.com>) id 1S9jTk-0001BC-95
-	for grub-devel@gnu.org; Mon, 19 Mar 2012 16:46:57 -0400
-Received: from mail-pz0-f41.google.com ([209.85.210.41]:62394)
+	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1S9k8K-000115-TB
+	for grub-devel@gnu.org; Mon, 19 Mar 2012 17:28:54 -0400
+Received: from caffeine.csclub.uwaterloo.ca ([129.97.134.17]:38820)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <groknok@gmail.com>) id 1S9jTk-0001AB-0R
-	for grub-devel@gnu.org; Mon, 19 Mar 2012 16:46:56 -0400
-Received: by dadv6 with SMTP id v6so11142062dad.0
-	for <grub-devel@gnu.org>; Mon, 19 Mar 2012 13:46:53 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	bh=Pj53cpOEWfIAfyEayKqjgLSE+JDOJaIkqwmmLNlwhCg=;
-	b=BeIW1WXsL5R/NqLZkjKkaUCpe4bdt2XAPLB/ExMFW+W3rwGQPurq5lFLQy8ATYLZ0u
-	hoK4/1Fm6//8slMrKmvPI/MgfjmeEjhwrDmFsthpZFRDpEYJHEkDgXPR4Fs/iTWU7xeT
-	oo5XlZ79QBFWteNIr+OnaLZX9/jWn8rXb9TvPnXt/BzPFM2CEimFh/cYGN7Ri9jEAaZ6
-	zpfKgIkqNf9dqc1DIRqKDul7H3DInf9OUoXNH06O6ClurCYwZmM7nTYxtasgdRZEMgCF
-	ewdzOVGHFn5bESVi2A5fCDsG+wL0mKdhtTm8FHSRD0qBZR7HF2SYHSUDvR2sg3oj+U7b
-	o08g==
+	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1S9k8K-00010q-PQ
+	for grub-devel@gnu.org; Mon, 19 Mar 2012 17:28:52 -0400
+Received: by caffeine.csclub.uwaterloo.ca (Postfix, from userid 20367)
+	id 6D33EC785; Mon, 19 Mar 2012 17:28:50 -0400 (EDT)
+Date: Mon, 19 Mar 2012 17:28:50 -0400
+To: Lennart Sorensen <lsorense@csclub.uwaterloo.ca>
+Subject: Re: grub-probe seems to be having problems
+Message-ID: <20120319212850.GE10301@caffeine.csclub.uwaterloo.ca>
+References: <4F590500.3040101@gmail.com>
+	<20120308201506.GU14853@caffeine.csclub.uwaterloo.ca>
+	<4F594A95.9060103@gmail.com>
+	<20120309153907.GX14853@caffeine.csclub.uwaterloo.ca>
+	<20120309154342.GY14853@caffeine.csclub.uwaterloo.ca>
+	<4F5A2667.1000908@gmail.com>
+	<20120309160538.GA14853@caffeine.csclub.uwaterloo.ca>
+	<4F5A48CF.50607@gmail.com>
+	<20120309183946.GB14853@caffeine.csclub.uwaterloo.ca>
+	<20120309203757.GC14853@caffeine.csclub.uwaterloo.ca>
 MIME-Version: 1.0
-Received: by 10.68.225.70 with SMTP id ri6mr30577852pbc.88.1332190012952; Mon,
-	19 Mar 2012 13:46:52 -0700 (PDT)
-Received: by 10.68.32.73 with HTTP; Mon, 19 Mar 2012 13:46:52 -0700 (PDT)
-In-Reply-To: <CAJ0EP43tibYNObqs_tjZ8=FqzP-jE7Fh=7X9n2RkzDcvK3_uWA@mail.gmail.com>
-References: <CAJ0EP43tibYNObqs_tjZ8=FqzP-jE7Fh=7X9n2RkzDcvK3_uWA@mail.gmail.com>
-Date: Mon, 19 Mar 2012 20:46:52 +0000
-Message-ID: <CAFMg86skipN_DiG-Zd5WfkgJ5wpyXhSkLKDzHXSm1d-pAjBGjQ@mail.gmail.com>
-Subject: Re: grub-mkconfig_lib fails to detect sort -V option
-From: Piscium <groknok@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 209.85.210.41
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20120309203757.GC14853@caffeine.csclub.uwaterloo.ca>
+User-Agent: Mutt/1.5.20 (2009-06-14)
+From: lsorense@csclub.uwaterloo.ca (Lennart Sorensen)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-Received-From: 129.97.134.17
+Cc: Vladimir =?utf-8?Q?'=CF=86-coder=2Fphcoder'?= Serbinenko
+	<phcoder@gmail.com>, Marco d'Itri <md@Linux.IT>,
+	The development of GRUB 2 <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -52,42 +51,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 19 Mar 2012 20:47:03 -0000
+X-List-Received-Date: Mon, 19 Mar 2012 21:28:56 -0000
 
-On 13 March 2012 03:32, Mike Gilbert <floppym@gentoo.org> wrote:
-> With the release of linux-3.2.10, I found grub-mkconfig is improperly
-> sorting my kernels.
->
-> Generating grub.cfg ...
-> Found linux image: /boot/vmlinuz-3.2.9
-> Found linux image: /boot/vmlinuz-3.2.9.old
-> Found linux image: /boot/vmlinuz-3.2.8
-> Found linux image: /boot/vmlinuz-3.2.8.old
-> Found linux image: /boot/vmlinuz-3.2.7
-> Found linux image: /boot/vmlinuz-3.2.7.old
-> Found linux image: /boot/vmlinuz-3.2.6
-> Found linux image: /boot/vmlinuz-3.2.5
-> Found linux image: /boot/vmlinuz-3.2.10
->
-> It looks like a simple typo in grub-mkconfig_lib. Patch below.
->
->
-> =3D=3D=3D modified file 'util/grub-mkconfig_lib.in'
-> --- util/grub-mkconfig_lib.in =A0 2012-03-04 22:13:16 +0000
-> +++ util/grub-mkconfig_lib.in =A0 2012-03-13 03:31:29 +0000
-> @@ -193,7 +193,7 @@
-> =A0 =A0 no)
-> =A0 =A0 =A0 LC_ALL=3DC sort -n;;
-> =A0 =A0 *)
-> - =A0 =A0 =A0if sort -v </dev/null > /dev/null 2>&1; then
-> + =A0 =A0 =A0if sort -V </dev/null > /dev/null 2>&1; then
-> =A0 =A0 =A0 =A0 version_sort_sort_has_v=3Dyes
-> =A0 =A0 =A0 =A0LC_ALL=3DC sort -V
-> =A0 =A0 =A0 else
+On Fri, Mar 09, 2012 at 03:37:57PM -0500, Lennart Sorensen wrote:
+> Interestingly after poking at reading all the disks and poking mdadm
+> --examine and --detail, now grub-prob likes md1, but still dislikes md0.
+> 
+> root@rceng03new:/tmp# /usr/sbin/grub-probe --device-map= --target=abstraction --device /dev/md1 
+> diskfilter mdraid1x raid5rec 
+> root@rceng03new:/tmp# /usr/sbin/grub-probe --device-map= --target=abstraction --device /dev/md0 
+> /usr/sbin/grub-probe: error: Couldn't find physical volume `(null)'. Check your device.map.
+> 
+> md1 was failing before with the same grub code.
+> 
+> I don't get it.  I wonder if there is any known issues in 2.6.32 kernel
+> and/or mdadm - v3.1.4 - 31st August 2010
 
-Replacing "sort -n" with "sort -V" in
-/usr/local/lib/grub/grub-mkconfig_lib fixed this issue for me (with
-Fedora kernels).
+Any suggestion for how to try and debug this myself, like which
+file/function to start debuging at?  I would like to put this machine
+in to production use soon, but I would also like to take this chance to
+fix the bug in grub first.
 
-I was wondering if this fix will go into the upcoming grub 2.0.0?
+-- 
+Len Sorensen
 
