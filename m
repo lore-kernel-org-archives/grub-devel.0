@@ -1,44 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1S9k8P-00054G-KK
-	for mharc-grub-devel@gnu.org; Mon, 19 Mar 2012 17:28:57 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:39590)
+	id 1S9pIO-0002PP-Pq
+	for mharc-grub-devel@gnu.org; Mon, 19 Mar 2012 22:59:36 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:60827)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1S9k8M-0004y9-Lp
-	for grub-devel@gnu.org; Mon, 19 Mar 2012 17:28:56 -0400
+	(envelope-from <jlcenter@comcast.net>) id 1S9pIM-0002OO-8t
+	for grub-devel@gnu.org; Mon, 19 Mar 2012 22:59:35 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1S9k8K-000115-TB
-	for grub-devel@gnu.org; Mon, 19 Mar 2012 17:28:54 -0400
-Received: from caffeine.csclub.uwaterloo.ca ([129.97.134.17]:38820)
+	(envelope-from <jlcenter@comcast.net>) id 1S9pIK-0003rK-Gk
+	for grub-devel@gnu.org; Mon, 19 Mar 2012 22:59:33 -0400
+Received: from qmta15.westchester.pa.mail.comcast.net ([76.96.59.228]:38618)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1S9k8K-00010q-PQ
-	for grub-devel@gnu.org; Mon, 19 Mar 2012 17:28:52 -0400
-Received: by caffeine.csclub.uwaterloo.ca (Postfix, from userid 20367)
-	id 6D33EC785; Mon, 19 Mar 2012 17:28:50 -0400 (EDT)
-Date: Mon, 19 Mar 2012 17:28:50 -0400
-To: Lennart Sorensen <lsorense@csclub.uwaterloo.ca>
-Subject: Re: grub-probe seems to be having problems
-Message-ID: <20120319212850.GE10301@caffeine.csclub.uwaterloo.ca>
-References: <4F590500.3040101@gmail.com>
-	<20120308201506.GU14853@caffeine.csclub.uwaterloo.ca>
-	<4F594A95.9060103@gmail.com>
-	<20120309153907.GX14853@caffeine.csclub.uwaterloo.ca>
-	<20120309154342.GY14853@caffeine.csclub.uwaterloo.ca>
-	<4F5A2667.1000908@gmail.com>
-	<20120309160538.GA14853@caffeine.csclub.uwaterloo.ca>
-	<4F5A48CF.50607@gmail.com>
-	<20120309183946.GB14853@caffeine.csclub.uwaterloo.ca>
-	<20120309203757.GC14853@caffeine.csclub.uwaterloo.ca>
+	(envelope-from <jlcenter@comcast.net>) id 1S9pIK-0003r2-CT
+	for grub-devel@gnu.org; Mon, 19 Mar 2012 22:59:32 -0400
+Received: from omta04.westchester.pa.mail.comcast.net ([76.96.62.35])
+	by qmta15.westchester.pa.mail.comcast.net with comcast
+	id neux1i0070ldTLk5FezW85; Tue, 20 Mar 2012 02:59:30 +0000
+Received: from sz0019.wc.mail.comcast.net ([76.96.58.67])
+	by omta04.westchester.pa.mail.comcast.net with comcast
+	id nezW1i01B1T1lLC3QezWxl; Tue, 20 Mar 2012 02:59:30 +0000
+Date: Tue, 20 Mar 2012 02:59:30 +0000 (UTC)
+From: jlcenter@comcast.net
+To: grub-devel@gnu.org
+Message-ID: <1841110845.228119.1332212370884.JavaMail.root@sz0019a.westchester.pa.mail.comcast.net>
+In-Reply-To: <1349444435.226199.1332208994856.JavaMail.root@sz0019a.westchester.pa.mail.comcast.net>
+Subject: Configure options questions
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20120309203757.GC14853@caffeine.csclub.uwaterloo.ca>
-User-Agent: Mutt/1.5.20 (2009-06-14)
-From: lsorense@csclub.uwaterloo.ca (Lennart Sorensen)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-X-Received-From: 129.97.134.17
-Cc: Vladimir =?utf-8?Q?'=CF=86-coder=2Fphcoder'?= Serbinenko
-	<phcoder@gmail.com>, Marco d'Itri <md@Linux.IT>,
-	The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+X-Originating-IP: [98.225.199.152]
+X-Mailer: Zimbra 6.0.13_GA_2944 (ZimbraWebClient - FF3.0
+	(Linux)/6.0.13_GA_2944)
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 76.96.59.228
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -51,27 +45,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 19 Mar 2012 21:28:56 -0000
+X-List-Received-Date: Tue, 20 Mar 2012 02:59:35 -0000
 
-On Fri, Mar 09, 2012 at 03:37:57PM -0500, Lennart Sorensen wrote:
-> Interestingly after poking at reading all the disks and poking mdadm
-> --examine and --detail, now grub-prob likes md1, but still dislikes md0.
-> 
-> root@rceng03new:/tmp# /usr/sbin/grub-probe --device-map= --target=abstraction --device /dev/md1 
-> diskfilter mdraid1x raid5rec 
-> root@rceng03new:/tmp# /usr/sbin/grub-probe --device-map= --target=abstraction --device /dev/md0 
-> /usr/sbin/grub-probe: error: Couldn't find physical volume `(null)'. Check your device.map.
-> 
-> md1 was failing before with the same grub code.
-> 
-> I don't get it.  I wonder if there is any known issues in 2.6.32 kernel
-> and/or mdadm - v3.1.4 - 31st August 2010
+Hi,
 
-Any suggestion for how to try and debug this myself, like which
-file/function to start debuging at?  I would like to put this machine
-in to production use soon, but I would also like to take this chance to
-fix the bug in grub first.
+I built the latest version of grub with the following configure options:
 
--- 
-Len Sorensen
+./configure --prefix=/ --exec-prefix=/usr --datarootdir=/usr/share --program-prefix=""
+
+This seemed like this matched the Ubuntu locations.  I ran grub-install & it reconfigured the old /boot/grub directory like this:
+
+root@ubuntu:/boot/grub# ls
+core.efi    fonts     grub.efi  i386-pc   locale
+device.map  grub.cfg  grubenv   load.cfg  themes
+
+I was a pleasantly surprised how the grub directory was reorganized, though some of the old files (device.map) were left behind.  After I rebooted, I got errors that grub couldn't find the various modules that used to be in /boot/grub, but are now in /boot/grub/i386-pc.  Did I misconfigure something in the configure options?  
+
+After rebooting with a livecd, I looked at the grub.cfg file & saw that "$prefix" is still there, instead of the entry from 00_header.  I ran grub-mkconfig by hand & it didn't change & I didn't see any errors.  Is this related to the problem above?
+
+Any help would be greatly appreciated.
+
+    -John
+
 
