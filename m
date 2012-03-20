@@ -1,38 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1SA0lt-0003iz-2j
-	for mharc-grub-devel@gnu.org; Tue, 20 Mar 2012 11:14:49 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:58580)
+	id 1SA28Y-0002EV-5r
+	for mharc-grub-devel@gnu.org; Tue, 20 Mar 2012 12:42:18 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:52109)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jlcenter@comcast.net>) id 1SA0ll-0003gn-4p
-	for grub-devel@gnu.org; Tue, 20 Mar 2012 11:14:47 -0400
+	(envelope-from <floppym@gentoo.org>) id 1SA289-0002DI-3p
+	for grub-devel@gnu.org; Tue, 20 Mar 2012 12:42:17 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jlcenter@comcast.net>) id 1SA0lg-0008De-6H
-	for grub-devel@gnu.org; Tue, 20 Mar 2012 11:14:40 -0400
-Received: from qmta11.westchester.pa.mail.comcast.net ([76.96.59.211]:59535)
+	(envelope-from <floppym@gentoo.org>) id 1SA282-0000xD-S7
+	for grub-devel@gnu.org; Tue, 20 Mar 2012 12:41:52 -0400
+Received: from smtp.gentoo.org ([140.211.166.183]:48313)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jlcenter@comcast.net>) id 1SA0lg-0008DX-29
-	for grub-devel@gnu.org; Tue, 20 Mar 2012 11:14:36 -0400
-Received: from omta11.westchester.pa.mail.comcast.net ([76.96.62.36])
-	by QMTA11.westchester.pa.mail.comcast.net with comcast
-	id nrBP1i00D0mv7h05BrEbn7; Tue, 20 Mar 2012 15:14:35 +0000
-Received: from sz0019.wc.mail.comcast.net ([76.96.58.67])
-	by omta11.westchester.pa.mail.comcast.net with comcast
-	id nrEb1i00v1T1lLC3XrEbHr; Tue, 20 Mar 2012 15:14:35 +0000
-Date: Tue, 20 Mar 2012 15:14:35 +0000 (UTC)
-From: jlcenter@comcast.net
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <1126756475.244542.1332256475490.JavaMail.root@sz0019a.westchester.pa.mail.comcast.net>
-In-Reply-To: <4F689937.7040407@gmail.com>
-Subject: Re: Configure options questions
+	(envelope-from <floppym@gentoo.org>) id 1SA282-0000x9-Lz
+	for grub-devel@gnu.org; Tue, 20 Mar 2012 12:41:46 -0400
+Received: from mail-qc0-f169.google.com (mail-qc0-f169.google.com
+	[209.85.216.169])
+	(using TLSv1 with cipher ECDHE-RSA-RC4-SHA (128/128 bits))
+	(No client certificate requested) (Authenticated sender: floppym)
+	by smtp.gentoo.org (Postfix) with ESMTPSA id DB9281B403F
+	for <grub-devel@gnu.org>; Tue, 20 Mar 2012 16:41:43 +0000 (UTC)
+Received: by qcsd16 with SMTP id d16so129603qcs.0
+	for <grub-devel@gnu.org>; Tue, 20 Mar 2012 09:41:41 -0700 (PDT)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Received: by 10.229.75.138 with SMTP id y10mr222526qcj.110.1332261701800; Tue,
+	20 Mar 2012 09:41:41 -0700 (PDT)
+Received: by 10.229.214.134 with HTTP; Tue, 20 Mar 2012 09:41:39 -0700 (PDT)
+In-Reply-To: <CAFMg86skipN_DiG-Zd5WfkgJ5wpyXhSkLKDzHXSm1d-pAjBGjQ@mail.gmail.com>
+References: <CAJ0EP43tibYNObqs_tjZ8=FqzP-jE7Fh=7X9n2RkzDcvK3_uWA@mail.gmail.com>
+	<CAFMg86skipN_DiG-Zd5WfkgJ5wpyXhSkLKDzHXSm1d-pAjBGjQ@mail.gmail.com>
+Date: Tue, 20 Mar 2012 12:41:39 -0400
+Message-ID: <CAJ0EP40F4t7xw_KtHXnGbLeQX9xPv4VfoJbe15TAwdhfDbYpsQ@mail.gmail.com>
+Subject: Re: grub-mkconfig_lib fails to detect sort -V option
+From: Mike Gilbert <floppym@gentoo.org>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
-X-Originating-IP: [98.225.199.152]
-X-Mailer: Zimbra 6.0.13_GA_2944 (ZimbraWebClient - FF3.0
-	(Linux)/6.0.13_GA_2944)
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 76.96.59.211
+X-Received-From: 140.211.166.183
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -45,49 +49,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 20 Mar 2012 15:14:47 -0000
+X-List-Received-Date: Tue, 20 Mar 2012 16:42:17 -0000
 
-
------ Original Message -----
-From: "Vladimir '=CF=86-coder/phcoder' Serbinenko" <phcoder@gmail.com>
-To: grub-devel@gnu.org
-Sent: Tuesday, March 20, 2012 10:50:31 AM
-Subject: Re: Configure options questions
-
-On 20.03.2012 15:41, jlcenter@comcast.net wrote:
->
-> ----- Original Message -----
-> From: "Vladimir '=CF=86-coder/phcoder' Serbinenko" <phcoder@gmail.com>
-> To: grub-devel@gnu.org
-> Sent: Tuesday, March 20, 2012 10:31:49 AM
-> Subject: Re: Configure options questions
->
-> On 20.03.2012 15:16, jlcenter@comcast.net wrote:
->> Unfortunately, the messages scrolled by so quickly I wasn't able to see =
-which ones.  In /etc/default/grub, I had added:
+On Mon, Mar 19, 2012 at 4:46 PM, Piscium <groknok@gmail.com> wrote:
+> On 13 March 2012 03:32, Mike Gilbert <floppym@gentoo.org> wrote:
+>> With the release of linux-3.2.10, I found grub-mkconfig is improperly
+>> sorting my kernels.
 >>
->> GRUB_PRELOAD_MODULES=3D"raid mdraid1x part_gpt btrfs"
-> Very unlikely.
->> I think it was these.  They were added to grub.cfg by the 00_header when=
- I ran grub-mkconfig.  Is there a way to get grub to pause on error, or to =
-step through its execution at boot, so that I can capture which ones exactl=
-y?
-> Do you have any real problem?
+>> Generating grub.cfg ...
+>> Found linux image: /boot/vmlinuz-3.2.9
+>> Found linux image: /boot/vmlinuz-3.2.9.old
+>> Found linux image: /boot/vmlinuz-3.2.8
+>> Found linux image: /boot/vmlinuz-3.2.8.old
+>> Found linux image: /boot/vmlinuz-3.2.7
+>> Found linux image: /boot/vmlinuz-3.2.7.old
+>> Found linux image: /boot/vmlinuz-3.2.6
+>> Found linux image: /boot/vmlinuz-3.2.5
+>> Found linux image: /boot/vmlinuz-3.2.10
+>>
+>> It looks like a simple typo in grub-mkconfig_lib. Patch below.
+>>
+>>
+>> =3D=3D=3D modified file 'util/grub-mkconfig_lib.in'
+>> --- util/grub-mkconfig_lib.in =C2=A0 2012-03-04 22:13:16 +0000
+>> +++ util/grub-mkconfig_lib.in =C2=A0 2012-03-13 03:31:29 +0000
+>> @@ -193,7 +193,7 @@
+>> =C2=A0 =C2=A0 no)
+>> =C2=A0 =C2=A0 =C2=A0 LC_ALL=3DC sort -n;;
+>> =C2=A0 =C2=A0 *)
+>> - =C2=A0 =C2=A0 =C2=A0if sort -v </dev/null > /dev/null 2>&1; then
+>> + =C2=A0 =C2=A0 =C2=A0if sort -V </dev/null > /dev/null 2>&1; then
+>> =C2=A0 =C2=A0 =C2=A0 =C2=A0 version_sort_sort_has_v=3Dyes
+>> =C2=A0 =C2=A0 =C2=A0 =C2=A0LC_ALL=3DC sort -V
+>> =C2=A0 =C2=A0 =C2=A0 else
 >
-> Thanks for responding.  Yes, at boot, I got these errors, then it dropped=
- to the initramfs prompt.  I was trying to eliminate the errors first, to d=
-etermine if these were the cause of the boot failure.
-If you get as far as initramfs prompt at all, it's very unlikely that
-GRUB has done anything wrong
+> Replacing "sort -n" with "sort -V" in
+> /usr/local/lib/grub/grub-mkconfig_lib fixed this issue for me (with
+> Fedora kernels).
+>
+> I was wondering if this fix will go into the upcoming grub 2.0.0?
+>
 
-Thanks, that's good to know.  Should I assume that the messages were more c=
-osmetic than not?  If anything is missing that I need to add or fix, please=
- let me know.  Otherwise, I'll concentrate on troubleshooting initramfs.
-
-Thanks, again.
-
-    -John
-
-
-
+phcoder committed a fix yesterday.
 
