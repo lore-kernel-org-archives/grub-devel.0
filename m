@@ -1,38 +1,45 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1SABII-0004pn-2s
-	for mharc-grub-devel@gnu.org; Tue, 20 Mar 2012 22:28:58 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:60031)
+	id 1SAUOB-0008HL-Mq
+	for mharc-grub-devel@gnu.org; Wed, 21 Mar 2012 18:52:19 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:55870)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jlcenter@comcast.net>) id 1SABIF-0004pI-3U
-	for grub-devel@gnu.org; Tue, 20 Mar 2012 22:28:56 -0400
+	(envelope-from <groknok@gmail.com>) id 1SAUO9-0008GS-Aa
+	for grub-devel@gnu.org; Wed, 21 Mar 2012 18:52:18 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jlcenter@comcast.net>) id 1SABID-0000yZ-CN
-	for grub-devel@gnu.org; Tue, 20 Mar 2012 22:28:54 -0400
-Received: from qmta01.westchester.pa.mail.comcast.net ([76.96.62.16]:58578)
+	(envelope-from <groknok@gmail.com>) id 1SAUO7-0007Sr-PV
+	for grub-devel@gnu.org; Wed, 21 Mar 2012 18:52:16 -0400
+Received: from mail-pz0-f41.google.com ([209.85.210.41]:36411)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jlcenter@comcast.net>) id 1SABID-0000yL-8U
-	for grub-devel@gnu.org; Tue, 20 Mar 2012 22:28:53 -0400
-Received: from omta02.westchester.pa.mail.comcast.net ([76.96.62.19])
-	by qmta01.westchester.pa.mail.comcast.net with comcast
-	id o2RW1i0070QuhwU512Us7a; Wed, 21 Mar 2012 02:28:52 +0000
-Received: from sz0019.wc.mail.comcast.net ([76.96.58.67])
-	by omta02.westchester.pa.mail.comcast.net with comcast
-	id o2Us1i00A1T1lLC3N2Us9J; Wed, 21 Mar 2012 02:28:52 +0000
-Date: Wed, 21 Mar 2012 02:28:52 +0000 (UTC)
-From: jlcenter@comcast.net
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <684197074.276651.1332296932720.JavaMail.root@sz0019a.westchester.pa.mail.comcast.net>
-In-Reply-To: <4F685D14.1080301@gmail.com>
-Subject: Re: Configure options questions
+	(envelope-from <groknok@gmail.com>) id 1SAUO7-0007Sh-Gw
+	for grub-devel@gnu.org; Wed, 21 Mar 2012 18:52:15 -0400
+Received: by dadv6 with SMTP id v6so2401813dad.0
+	for <grub-devel@gnu.org>; Wed, 21 Mar 2012 15:52:12 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type; bh=J3B3q0CrvMy0oh0D4W+7cq5YnUDAlOIrgqezzfPBeIg=;
+	b=kWw/b8rICPhzpI2cRndUXh9v4ZMXnDGTcX2dpgBv+qKbYB/redq91gKvm8ENt4a2jd
+	2owisiE2yIKTyp3mTNJJjNflWGIMqJwHzjpxVZdq7hn+6Vv1ZdU2djPop34u396fqpxn
+	OMTxYBAeJ0Gws0BcB9eJ6aXFBgudG87UdiUE10aPS312H8qnG0mWAOfZMQ7gu1BdxG84
+	e4PfveUGDS1dyk13xPONtJn6MtiIH3fdd9Wql/4iFLOmRd+q+JOs8htSP8l0shvvaCIe
+	C+vY2YbTXkV+/YsYlC/jcbL88lTdUIKfuMTgaVo/fXcvATH9Xardg+XnJVUVhTBPFYOv
+	tfGQ==
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-Originating-IP: [98.225.199.152]
-X-Mailer: Zimbra 6.0.13_GA_2944 (ZimbraWebClient - FF3.0
-	(Linux)/6.0.13_GA_2944)
+Received: by 10.68.136.162 with SMTP id qb2mr15327042pbb.67.1332370332128;
+	Wed, 21 Mar 2012 15:52:12 -0700 (PDT)
+Received: by 10.68.32.73 with HTTP; Wed, 21 Mar 2012 15:52:12 -0700 (PDT)
+In-Reply-To: <CAJ0EP40F4t7xw_KtHXnGbLeQX9xPv4VfoJbe15TAwdhfDbYpsQ@mail.gmail.com>
+References: <CAJ0EP43tibYNObqs_tjZ8=FqzP-jE7Fh=7X9n2RkzDcvK3_uWA@mail.gmail.com>
+	<CAFMg86skipN_DiG-Zd5WfkgJ5wpyXhSkLKDzHXSm1d-pAjBGjQ@mail.gmail.com>
+	<CAJ0EP40F4t7xw_KtHXnGbLeQX9xPv4VfoJbe15TAwdhfDbYpsQ@mail.gmail.com>
+Date: Wed, 21 Mar 2012 22:52:12 +0000
+Message-ID: <CAFMg86u4=MsGE5Dwv4Dd8paSKBCABL30oJkXYj+M45cPoRSCRQ@mail.gmail.com>
+Subject: Re: grub-mkconfig_lib fails to detect sort -V option
+From: Piscium <groknok@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 76.96.62.16
+X-Received-From: 209.85.210.41
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -45,48 +52,14 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 21 Mar 2012 02:28:56 -0000
+X-List-Received-Date: Wed, 21 Mar 2012 22:52:18 -0000
 
+On 20 March 2012 16:41, Mike Gilbert <floppym@gentoo.org> wrote:
 
+>> I was wondering if this fix will go into the upcoming grub 2.0.0?
+>>
+>
+> phcoder committed a fix yesterday.
 
------ Original Message -----
-From: "Vladimir '=CF=86-coder/phcoder' Serbinenko" <phcoder@gmail.com>
-To: grub-devel@gnu.org
-Sent: Tuesday, March 20, 2012 6:33:56 AM
-Subject: Re: Configure options questions
-
-On 20.03.2012 03:59, jlcenter@comcast.net wrote:
-> various modules
-Exact error message?
-
-Hi Vladimir,
-
-Just to followup on this, I was able to use my iPad's camera to capture the=
- boot sequence & here's what the messages were:
-
-error: file "/@/boot/grub/i386-pc/raid.mod" not found.
-error: file "/@/boot/grub/i386-pc/efi_gop.mod" not found.
-error: file "/@/boot/grub/i386-pc/efi_uga.mod" not found.
-error: file "/@/boot/grub/locale/en.mo.gz" not found.
-error: no suitable video mode found.
-error: no video mode activated.
-error: file "/@/boot/grub/i386-pc/efi_gop.mod" not found.
-error: file "/@/boot/grub/i386-pc/efi_uga.mod" not found.
-  Booting "Ubuntu, with Linux 3.2.0-17-generic"
-error: sparse file not allowed.
-
-The last message is a known problem with grubenv on btrfs.  The other error=
- messages I think have to do with the Gigabyte hybrid BIOS, which can handl=
-e drives larger than 2TB.  (My MB is a Gigabyte X58A-UD3Rv2.)  GRUB is dete=
-cting this at boot & tries to configure it, though my drives are 1TB.  I di=
-dn't build the efi support, only the bios support so these files don't exis=
-t in i386-pc, & that's why these messages are appearing.
-
-After this, the boot does proceed, but I still have the initramfs problem. =
- So, GRUB does appear to be working correctly & the configure options do ap=
-pear to be the minimum I need.
-
-Thanks for your help!
-
-    -John
+Good, thanks.
 
