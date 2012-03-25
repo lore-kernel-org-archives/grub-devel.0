@@ -1,53 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1SBv0K-0002u0-N4
-	for mharc-grub-devel@gnu.org; Sun, 25 Mar 2012 17:29:36 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:40952)
+	id 1SBv6l-0004gr-B4
+	for mharc-grub-devel@gnu.org; Sun, 25 Mar 2012 17:36:15 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:54903)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1SBv0G-0002rl-Qh
-	for grub-devel@gnu.org; Sun, 25 Mar 2012 17:29:34 -0400
+	(envelope-from <anton@samba.org>) id 1SBv6i-0004gb-QE
+	for grub-devel@gnu.org; Sun, 25 Mar 2012 17:36:13 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1SBv0F-0005i2-1K
-	for grub-devel@gnu.org; Sun, 25 Mar 2012 17:29:32 -0400
-Received: from mail-wg0-f49.google.com ([74.125.82.49]:39105)
+	(envelope-from <anton@samba.org>) id 1SBv6g-0006nc-V0
+	for grub-devel@gnu.org; Sun, 25 Mar 2012 17:36:12 -0400
+Received: from ozlabs.org ([203.10.76.45]:45876)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1SBv0E-0005hw-Ow
-	for grub-devel@gnu.org; Sun, 25 Mar 2012 17:29:30 -0400
-Received: by wgbdr1 with SMTP id dr1so2538952wgb.30
-	for <grub-devel@gnu.org>; Sun, 25 Mar 2012 14:29:28 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	bh=yr1EazNhphGbpuDPEN7V6NvCxzqWaQpJECcpzPGTrL4=;
-	b=kKP3NIfx7wjSuQpkwgcr+8AuUITxJKemzI/WbR1yp/q8lac2kB/bqo/3ZPc2Jgd9gk
-	nBYZVhxoreU0GUYqGFt6AgxGx5hLxTDIgX4cA97WB2DEUSAfmciWm5WKYk4w/7MAjbaE
-	l5uapEBdZDx7JwobHFD6myyjz8goPijDDYF/SlYqCrnZplZiF14xEt3aDzWxB8MI43kd
-	35J8OlxbmDsGcRnkYAOl4MCsgrkkgs0ntx06l9VGAZHsoh5oow9LzvMk1RGIKzXCI84B
-	ct8Vw7XYkv1NTwyeKbhI/M0nD8aPdvd45aehyHyCrdEGkN2xJLcnRi6Ub+EzHNoPwOQ+
-	Cr+w==
-Received: by 10.180.101.231 with SMTP id fj7mr13149769wib.15.1332710968779;
-	Sun, 25 Mar 2012 14:29:28 -0700 (PDT)
-Received: from debian.x201.phnet (76-59.203-62.cust.bluewin.ch. [62.203.59.76])
-	by mx.google.com with ESMTPS id fn2sm57896918wib.0.2012.03.25.14.29.26
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Sun, 25 Mar 2012 14:29:27 -0700 (PDT)
-Message-ID: <4F6F8E33.4030700@gmail.com>
-Date: Sun, 25 Mar 2012 23:29:23 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:8.0) Gecko/20120216 Icedove/8.0
-MIME-Version: 1.0
+	(envelope-from <anton@samba.org>) id 1SBv6g-0006nG-Iy
+	for grub-devel@gnu.org; Sun, 25 Mar 2012 17:36:10 -0400
+Received: from kryten (ppp121-44-32-91.lns20.syd6.internode.on.net
+	[121.44.32.91])
+	(using TLSv1 with cipher DHE-RSA-AES128-SHA (128/128 bits))
+	(Client did not present a certificate)
+	by ozlabs.org (Postfix) with ESMTPSA id 71DD6B6EE7
+	for <grub-devel@gnu.org>; Mon, 26 Mar 2012 08:36:07 +1100 (EST)
+Date: Mon, 26 Mar 2012 08:36:06 +1100
+From: Anton Blanchard <anton@samba.org>
 To: grub-devel@gnu.org
-Subject: Re: [PATCH] Big endian fixes for btrfs
-References: <20120326003636.38c4fdd5@kryten> <4F6F21F7.90409@gmail.com>
-	<20120326081008.37315b3c@kryten>
-In-Reply-To: <20120326081008.37315b3c@kryten>
-X-Enigmail-Version: 1.3.4
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enigEB586357C871A1060CACA9D4"
+Subject: [PATCH] Big endian fix for iso9660
+Message-ID: <20120326083606.3dd952f7@kryten>
+X-Mailer: Claws Mail 3.7.8 (GTK+ 2.24.4; i686-pc-linux-gnu)
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 74.125.82.49
+X-Received-From: 203.10.76.45
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -60,42 +42,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 25 Mar 2012 21:29:34 -0000
+X-List-Received-Date: Sun, 25 Mar 2012 21:36:14 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigEB586357C871A1060CACA9D4
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+2012-03-26  Anton Blanchard  <anton@samba.org>
 
-On 25.03.2012 23:10, Anton Blanchard wrote:
-> -  data->inode =3D key_in.object_id;
-> +  data->inode =3D grub_le_to_cpu64 (key_in.object_id);
-the inode field is in little-endian as well (not native endian)
+	* grub-core/fs/iso9660.c (grub_iso9660_iterate_dir): Do not byteswap
+	8 bit values.
 
->-         if (key_out.object_id !=3D ino
->+         if (grub_le_to_cpu64 (key_out.object_id) !=3D ino
-
-Not if you keep both sides little-endian
-
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
-
-
-
---------------enigEB586357C871A1060CACA9D4
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.12 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iF4EAREKAAYFAk9vjjMACgkQNak7dOguQgmVUwD/SNZTWHKOfBgLOq2ZQURsdyv0
-hywwhnREMrKFYLjX/TwA/17qpFhmlan3ozeprYaT7z7XTH3sWbiZ0OsoUyUiMQCR
-=50Hh
------END PGP SIGNATURE-----
-
---------------enigEB586357C871A1060CACA9D4--
+Index: grub/grub-core/fs/iso9660.c
+===================================================================
+--- grub.orig/grub-core/fs/iso9660.c	2012-03-09 11:22:11.198004000 +1100
++++ grub/grub-core/fs/iso9660.c	2012-03-26 08:30:18.281488042 +1100
+@@ -620,7 +620,7 @@ grub_iso9660_iterate_dir (grub_fshelp_no
+ 	  unsigned int pos = 1;
+ 
+ 	  /* The symlink is not stored as a POSIX symlink, translate it.  */
+-	  while (pos + sizeof (*entry) < grub_le_to_cpu32 (entry->len))
++	  while (pos + sizeof (*entry) < entry->len)
+ 	    {
+ 	      /* The current position is the `Component Flag'.  */
+ 	      switch (entry->data[pos] & 30)
 
