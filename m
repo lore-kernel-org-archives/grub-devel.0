@@ -1,35 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1SBncr-0007dq-SA
-	for mharc-grub-devel@gnu.org; Sun, 25 Mar 2012 09:36:53 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:46916)
+	id 1SBnnZ-00015s-Kv
+	for mharc-grub-devel@gnu.org; Sun, 25 Mar 2012 09:47:57 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:43647)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <anton@samba.org>) id 1SBnco-0007dR-GT
-	for grub-devel@gnu.org; Sun, 25 Mar 2012 09:36:52 -0400
+	(envelope-from <phcoder@gmail.com>) id 1SBnnX-00015E-5P
+	for grub-devel@gnu.org; Sun, 25 Mar 2012 09:47:56 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <anton@samba.org>) id 1SBnck-0005HE-LB
-	for grub-devel@gnu.org; Sun, 25 Mar 2012 09:36:50 -0400
-Received: from ozlabs.org ([203.10.76.45]:36952)
+	(envelope-from <phcoder@gmail.com>) id 1SBnnV-0007QO-Je
+	for grub-devel@gnu.org; Sun, 25 Mar 2012 09:47:54 -0400
+Received: from mail-we0-f169.google.com ([74.125.82.169]:41467)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <anton@samba.org>) id 1SBncj-0005Gn-NT
-	for grub-devel@gnu.org; Sun, 25 Mar 2012 09:36:46 -0400
-Received: from kryten (ppp121-44-32-91.lns20.syd6.internode.on.net
-	[121.44.32.91])
-	(using TLSv1 with cipher DHE-RSA-AES128-SHA (128/128 bits))
-	(Client did not present a certificate)
-	by ozlabs.org (Postfix) with ESMTPSA id 80D73B6EF3
-	for <grub-devel@gnu.org>; Mon, 26 Mar 2012 00:36:39 +1100 (EST)
-Date: Mon, 26 Mar 2012 00:36:36 +1100
-From: Anton Blanchard <anton@samba.org>
+	(envelope-from <phcoder@gmail.com>) id 1SBnnV-0007Q9-Af
+	for grub-devel@gnu.org; Sun, 25 Mar 2012 09:47:53 -0400
+Received: by werj55 with SMTP id j55so4677069wer.0
+	for <grub-devel@gnu.org>; Sun, 25 Mar 2012 06:47:50 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	bh=c86+Zi3iu0t0Fz9+0gBWtiq6GOFJZsyrIlenQnOvNGw=;
+	b=HNZbn/r1yRr9bgJObhVIIvGy6YfpWVDCeOXBRzwKk5+hft9GiyM4xATNO9eP2WD0Ik
+	tIgU7/McTBa9CNn+/8v/3v7aMe0r0EOkgxKZ+f/OvdMYgyNBj+1UQFEUPjftZOw2EC2X
+	31ckPVGBugNxjISt7ltSy5SDv+nQlOaAeSRYqejHcTUWXwA/ijN3ZhYC8nXTZAuW5pe1
+	Jo84OSDAizJ2mzK/I/+8BqAF9/u0VA5fO8RCSAV763zwZkE4WR9vrEXZHj78+hu4Bll9
+	z1kNde0omRgAHv+hRAw4i1bx56XKCs9rMYSvBCi+iLRu7tNXxRgmARgkBXboARLRi2Yc
+	ZQKA==
+Received: by 10.216.136.100 with SMTP id v78mr10633196wei.88.1332683270063;
+	Sun, 25 Mar 2012 06:47:50 -0700 (PDT)
+Received: from debian.x201.phnet (138-39.203-62.cust.bluewin.ch.
+	[62.203.39.138])
+	by mx.google.com with ESMTPS id j3sm52810663wiw.1.2012.03.25.06.47.48
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Sun, 25 Mar 2012 06:47:49 -0700 (PDT)
+Message-ID: <4F6F21F7.90409@gmail.com>
+Date: Sun, 25 Mar 2012 15:47:35 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:8.0) Gecko/20120216 Icedove/8.0
+MIME-Version: 1.0
 To: grub-devel@gnu.org
-Subject: [PATCH] Big endian fixes for btrfs
-Message-ID: <20120326003636.38c4fdd5@kryten>
-X-Mailer: Claws Mail 3.7.8 (GTK+ 2.24.4; i686-pc-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] Big endian fixes for btrfs
+References: <20120326003636.38c4fdd5@kryten>
+In-Reply-To: <20120326003636.38c4fdd5@kryten>
+X-Enigmail-Version: 1.3.4
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enigA56EB6AC13DAA72E0879096B"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 203.10.76.45
+X-Received-From: 74.125.82.169
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -42,216 +60,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 25 Mar 2012 13:36:52 -0000
+X-List-Received-Date: Sun, 25 Mar 2012 13:47:56 -0000
 
-2012-03-25  Anton Blanchard  <anton@samba.org>
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enigA56EB6AC13DAA72E0879096B
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-	* grub-core/fs/btrfs.c (read_sblock): Fix incorrect endian conversion.
-	(key_cmp): Likewise.
-	(lower_bound): Likewise.
-	(grub_btrfs_read_logical): Likewise.
-	(grub_btrfs_read_inode): Likewise.
-	(grub_btrfs_extent_read): Likewise.
-	(find_path): Likewise.
-	(grub_btrfs_dir): Likewise.
-	(grub_btrfs_open): Likewise.
+object_id is left unconverted on purpose and is converted only on
+comparisons.
 
-Index: grub/grub-core/fs/btrfs.c
-===================================================================
---- grub.orig/grub-core/fs/btrfs.c	2012-03-26 00:19:28.690769829 +1100
-+++ grub/grub-core/fs/btrfs.c	2012-03-26 00:23:40.019447649 +1100
-@@ -279,9 +279,9 @@ read_sblock (grub_disk_t disk, struct gr
- static int
- key_cmp (const struct grub_btrfs_key *a, const struct grub_btrfs_key *b)
- {
--  if (grub_cpu_to_le64 (a->object_id) < grub_cpu_to_le64 (b->object_id))
-+  if (grub_le_to_cpu64 (a->object_id) < grub_le_to_cpu64 (b->object_id))
-     return -1;
--  if (grub_cpu_to_le64 (a->object_id) > grub_cpu_to_le64 (b->object_id))
-+  if (grub_le_to_cpu64 (a->object_id) > grub_le_to_cpu64 (b->object_id))
-     return +1;
- 
-   if (a->type < b->type)
-@@ -289,9 +289,9 @@ key_cmp (const struct grub_btrfs_key *a,
-   if (a->type > b->type)
-     return +1;
- 
--  if (grub_cpu_to_le64 (a->offset) < grub_cpu_to_le64 (b->offset))
-+  if (grub_le_to_cpu64 (a->offset) < grub_le_to_cpu64 (b->offset))
-     return -1;
--  if (grub_cpu_to_le64 (a->offset) > grub_cpu_to_le64 (b->offset))
-+  if (grub_le_to_cpu64 (a->offset) > grub_le_to_cpu64 (b->offset))
-     return +1;
-   return 0;
- }
-@@ -400,7 +400,8 @@ lower_bound (struct grub_btrfs_data *dat
-   grub_dprintf ("btrfs",
- 		"retrieving %" PRIxGRUB_UINT64_T
- 		" %x %" PRIxGRUB_UINT64_T "\n",
--		key_in->object_id, key_in->type, key_in->offset);
-+		grub_le_to_cpu64 (key_in->object_id), key_in->type,
-+		grub_le_to_cpu64 (key_in->offset));
- 
-   while (1)
-     {
-@@ -430,8 +431,9 @@ lower_bound (struct grub_btrfs_data *dat
- 	      grub_dprintf ("btrfs",
- 			    "internal node (depth %d) %" PRIxGRUB_UINT64_T
- 			    " %x %" PRIxGRUB_UINT64_T "\n", depth,
--			    node.key.object_id, node.key.type,
--			    node.key.offset);
-+			    grub_le_to_cpu64 (node.key.object_id),
-+			    node.key.type,
-+			    grub_le_to_cpu64 (node.key.offset));
- 
- 	      if (key_cmp (&node.key, key_in) == 0)
- 		{
-@@ -482,7 +484,8 @@ lower_bound (struct grub_btrfs_data *dat
- 	    grub_dprintf ("btrfs",
- 			  "leaf (depth %d) %" PRIxGRUB_UINT64_T
- 			  " %x %" PRIxGRUB_UINT64_T "\n", depth,
--			  leaf.key.object_id, leaf.key.type, leaf.key.offset);
-+			  grub_le_to_cpu64 (leaf.key.object_id), leaf.key.type,
-+			  grub_le_to_cpu64 (leaf.key.offset));
- 
- 	    if (key_cmp (&leaf.key, key_in) == 0)
- 	      {
-@@ -642,9 +645,9 @@ grub_btrfs_read_logical (struct grub_btr
- 	    * grub_le_to_cpu16 (chunk->nstripes);
- 	}
- 
--      key_in.object_id = GRUB_BTRFS_OBJECT_ID_CHUNK;
-+      key_in.object_id = grub_cpu_to_le64 (GRUB_BTRFS_OBJECT_ID_CHUNK);
-       key_in.type = GRUB_BTRFS_ITEM_TYPE_CHUNK;
--      key_in.offset = addr;
-+      key_in.offset = grub_cpu_to_le64 (addr);
-       err = lower_bound (data, &key_in, &key_out,
- 			 grub_le_to_cpu64 (data->sblock.chunk_tree),
- 			 &chaddr, &chsize, NULL);
-@@ -776,7 +779,7 @@ grub_btrfs_read_logical (struct grub_btr
- 		   With RAID5-like it will be more difficult.  */
- 		stripe += stripen + i;
- 
--		paddr = stripe->offset + stripe_offset;
-+		paddr = grub_le_to_cpu64 (stripe->offset) + stripe_offset;
- 
- 		grub_dprintf ("btrfs", "chunk 0x%" PRIxGRUB_UINT64_T
- 			      "+0x%" PRIxGRUB_UINT64_T
-@@ -788,7 +791,7 @@ grub_btrfs_read_logical (struct grub_btr
- 			      grub_le_to_cpu16 (chunk->nstripes),
- 			      grub_le_to_cpu16 (chunk->nsubstripes),
- 			      grub_le_to_cpu64 (chunk->stripe_length),
--			      stripen, stripe->offset);
-+			      stripen, grub_le_to_cpu64 (stripe->offset));
- 		grub_dprintf ("btrfs", "reading paddr 0x%" PRIxGRUB_UINT64_T
- 			      " for laddr 0x%" PRIxGRUB_UINT64_T "\n", paddr,
- 			      addr);
-@@ -883,14 +886,14 @@ grub_btrfs_read_inode (struct grub_btrfs
-   grub_size_t elemsize;
-   grub_err_t err;
- 
--  key_in.object_id = num;
-+  key_in.object_id = grub_cpu_to_le64 (num);
-   key_in.type = GRUB_BTRFS_ITEM_TYPE_INODE_ITEM;
-   key_in.offset = 0;
- 
-   err = lower_bound (data, &key_in, &key_out, tree, &elemaddr, &elemsize, NULL);
-   if (err)
-     return err;
--  if (num != key_out.object_id
-+  if (num != grub_le_to_cpu64 (key_out.object_id)
-       || key_out.type != GRUB_BTRFS_ITEM_TYPE_INODE_ITEM)
-     return grub_error (GRUB_ERR_BAD_FS, "inode not found");
- 
-@@ -990,14 +993,14 @@ grub_btrfs_extent_read (struct grub_btrf
- 	  grub_size_t elemsize;
- 
- 	  grub_free (data->extent);
--	  key_in.object_id = ino;
-+	  key_in.object_id = grub_cpu_to_le64 (ino);
- 	  key_in.type = GRUB_BTRFS_ITEM_TYPE_EXTENT_ITEM;
- 	  key_in.offset = grub_cpu_to_le64 (pos);
- 	  err = lower_bound (data, &key_in, &key_out, tree,
- 			     &elemaddr, &elemsize, NULL);
- 	  if (err)
- 	    return -1;
--	  if (key_out.object_id != ino
-+	  if (grub_le_to_cpu64 (key_out.object_id) != ino
- 	      || key_out.type != GRUB_BTRFS_ITEM_TYPE_EXTENT_ITEM)
- 	    {
- 	      grub_error (GRUB_ERR_BAD_FS, "extent not found");
-@@ -1174,7 +1177,7 @@ find_path (struct grub_btrfs_data *data,
-   unsigned symlinks_max = 32;
- 
-   *type = GRUB_BTRFS_DIR_ITEM_TYPE_DIRECTORY;
--  *tree = data->sblock.root_tree;
-+  *tree = grub_le_to_cpu64 (data->sblock.root_tree);
-   key->object_id = data->sblock.root_dir_objectid;
-   key->type = GRUB_BTRFS_ITEM_TYPE_DIR_ITEM;
-   key->offset = 0;
-@@ -1292,7 +1295,8 @@ find_path (struct grub_btrfs_data *data,
- 	    }
- 
- 	  err = grub_btrfs_read_inode (data, &inode,
--				       cdirel->key.object_id, *tree);
-+				       grub_le_to_cpu64 (cdirel->key.object_id),
-+				       *tree);
- 	  if (err)
- 	    {
- 	      grub_free (direl);
-@@ -1310,7 +1314,8 @@ find_path (struct grub_btrfs_data *data,
- 	      return grub_errno;
- 	    }
- 
--	  if (grub_btrfs_extent_read (data, cdirel->key.object_id,
-+	  if (grub_btrfs_extent_read (data,
-+				      grub_le_to_cpu64 (cdirel->key.object_id),
- 				      *tree, 0, tmp,
- 				      grub_le_to_cpu64 (inode.size))
- 	      != (grub_ssize_t) grub_le_to_cpu64 (inode.size))
-@@ -1344,7 +1349,7 @@ find_path (struct grub_btrfs_data *data,
- 	  {
- 	    struct grub_btrfs_root_item ri;
- 	    err = lower_bound (data, &cdirel->key, &key_out,
--			       data->sblock.root_tree,
-+			       grub_le_to_cpu64 (data->sblock.root_tree),
- 			       &elemaddr, &elemsize, NULL);
- 	    if (err)
- 	      {
-@@ -1372,7 +1377,7 @@ find_path (struct grub_btrfs_data *data,
- 	      }
- 	    key->type = GRUB_BTRFS_ITEM_TYPE_DIR_ITEM;
- 	    key->offset = 0;
--	    key->object_id = GRUB_BTRFS_OBJECT_ID_CHUNK;
-+	    key->object_id = grub_cpu_to_le64 (GRUB_BTRFS_OBJECT_ID_CHUNK);
- 	    *tree = grub_le_to_cpu64 (ri.tree);
- 	    break;
- 	  }
-@@ -1487,14 +1492,15 @@ grub_btrfs_dir (grub_device_t device, co
- 	  char c;
- 	  struct grub_btrfs_inode inode;
- 	  struct grub_dirhook_info info;
--	  err = grub_btrfs_read_inode (data, &inode, cdirel->key.object_id,
-+	  err = grub_btrfs_read_inode (data, &inode,
-+				       grub_le_to_cpu64 (cdirel->key.object_id),
- 				       tree);
- 	  grub_memset (&info, 0, sizeof (info));
- 	  if (err)
- 	    grub_errno = GRUB_ERR_NONE;
- 	  else
- 	    {
--	      info.mtime = inode.mtime.sec;
-+	      info.mtime = grub_le_to_cpu64 (inode.mtime.sec);
- 	      info.mtimeset = 1;
- 	    }
- 	  c = cdirel->name[grub_le_to_cpu16 (cdirel->n)];
-@@ -1541,7 +1547,7 @@ grub_btrfs_open (struct grub_file *file,
-       return grub_error (GRUB_ERR_BAD_FILE_TYPE, N_("not a regular file"));
-     }
- 
--  data->inode = key_in.object_id;
-+  data->inode = grub_le_to_cpu64 (key_in.object_id);
-   err = grub_btrfs_read_inode (data, &inode, data->inode, data->tree);
-   if (err)
-     {
+
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
+
+
+
+--------------enigA56EB6AC13DAA72E0879096B
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.12 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+
+iF4EAREKAAYFAk9vIgMACgkQNak7dOguQglfrQD9H4nWxtrwtpw5pN4SGzuyM4t5
+3igJVXcMYDCNGCFpm20A/2vZXilAHVpToPw2Oob2BY/VhSS2MmY43FG/8yRcPng9
+=Ynz/
+-----END PGP SIGNATURE-----
+
+--------------enigA56EB6AC13DAA72E0879096B--
 
