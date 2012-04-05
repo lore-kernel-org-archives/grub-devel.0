@@ -1,50 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1SFaqW-00010g-2p
-	for mharc-grub-devel@gnu.org; Wed, 04 Apr 2012 20:46:40 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:50564)
+	id 1SFbjD-0006Y2-6u
+	for mharc-grub-devel@gnu.org; Wed, 04 Apr 2012 21:43:11 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:57651)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mads@kiilerich.com>) id 1SFaqS-0000zx-5M
-	for grub-devel@gnu.org; Wed, 04 Apr 2012 20:46:38 -0400
+	(envelope-from <phcoder@gmail.com>) id 1SFbjA-0006XK-QM
+	for grub-devel@gnu.org; Wed, 04 Apr 2012 21:43:10 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <mads@kiilerich.com>) id 1SFaqN-0005K2-Rx
-	for grub-devel@gnu.org; Wed, 04 Apr 2012 20:46:35 -0400
-Received: from mail-bk0-f41.google.com ([209.85.214.41]:52829)
+	(envelope-from <phcoder@gmail.com>) id 1SFbj5-0000Ov-Ly
+	for grub-devel@gnu.org; Wed, 04 Apr 2012 21:43:08 -0400
+Received: from mail-wg0-f49.google.com ([74.125.82.49]:40021)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mads@kiilerich.com>) id 1SFaqN-0005Jm-LF
-	for grub-devel@gnu.org; Wed, 04 Apr 2012 20:46:31 -0400
-Received: by bkwq16 with SMTP id q16so1008907bkw.0
-	for <grub-devel@gnu.org>; Wed, 04 Apr 2012 17:46:26 -0700 (PDT)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=google.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject
-	:content-type:x-gm-message-state;
-	bh=bAo1wxmJdZUMBpcTazi1HrBHmPTNHeEnuKFbHz/uZos=;
-	b=Kf+RK5wAvNAcGFf2DaBynGmqJF11YlmAfgVwbcxCrrvujQ0MMIUJiOqM+RxveOV1nY
-	yGO4DnDxjovC6AxrpK/1r5r3g0PLJyg0I8F+o7UqF/G1MlMEgn8PAKr9YJAqwoJr7DbV
-	s3ToJ5uAVdqkofFWLTduJA2X8PB+VKzmDOL/fQwlqWU1OY9vRE1wGykjrMEj3nEsu36T
-	mYBhu8DfFk9lUZPNKe/rgRezRfDhnutob6F1eOjxhkRxN8CygL0wL7E7+Uzl9kdJLTCK
-	jCAuMIUIG7OqIR/e9RNHVA+OxiH5qRs7e/ICtHYbW0qZaSlbRPcpXSo6qFr7moHUfluV
-	RF+Q==
-Received: by 10.204.149.204 with SMTP id u12mr229183bkv.45.1333586786463;
-	Wed, 04 Apr 2012 17:46:26 -0700 (PDT)
-Received: from [172.16.15.177] (mail.excitor.com. [62.243.244.130])
-	by mx.google.com with ESMTPS id p19sm5169377bka.1.2012.04.04.17.46.08
+	(envelope-from <phcoder@gmail.com>) id 1SFbj4-0000OV-Ej
+	for grub-devel@gnu.org; Wed, 04 Apr 2012 21:43:03 -0400
+Received: by wgbdr1 with SMTP id dr1so623913wgb.30
+	for <grub-devel@gnu.org>; Wed, 04 Apr 2012 18:42:57 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	bh=EzndtwPCYan+oQnLEkVlgKfE/AoxG3G5vxXf0ggr324=;
+	b=uRPlhnZREN0qSoJhOha9/GSBstQY9kATbTkCazx1nDQGc8pzWcWk1JwHUfXbEICPty
+	SUNFkvebcvVf47T/AiVO5EMpEZGb/9dljbOGbm1HWI8cBVgZV/xqdWqTPzSegtLPVJRy
+	xYGTQMnnkd8fncYDG/f4/vnwkJ3fQeYi6nEC3om0J7HMxZe6zUZZYrsQCPfq4Ss1qXD6
+	+WQEc3dGYCrCdB/paIFNAVUCdbtfAC6Hd4gqVXymmRrLdt6Gy8UvHMZukbHGlE9uIRyE
+	KoSDO2Id+91RdKdnjl7Jhtub+CdpWORj1nqr6qCGxxGYAMdtCT6+4msx1cLkhfXmja4d
+	HJvw==
+Received: by 10.216.132.8 with SMTP id n8mr514344wei.36.1333590177245;
+	Wed, 04 Apr 2012 18:42:57 -0700 (PDT)
+Received: from debian.x201.phnet (103-232.197-178.cust.bluewin.ch.
+	[178.197.232.103])
+	by mx.google.com with ESMTPS id fz9sm9460046wib.3.2012.04.04.18.42.55
 	(version=TLSv1/SSLv3 cipher=OTHER);
-	Wed, 04 Apr 2012 17:46:19 -0700 (PDT)
-Message-ID: <4F7CEB4F.5040307@kiilerich.com>
-Date: Thu, 05 Apr 2012 02:46:07 +0200
-From: Mads Kiilerich <mads@kiilerich.com>
-User-Agent: Mozilla/5.0 (X11; Linux i686;
-	rv:11.0) Gecko/20120329 Thunderbird/11.0.1
+	Wed, 04 Apr 2012 18:42:56 -0700 (PDT)
+Message-ID: <4F7CF89D.6000501@gmail.com>
+Date: Thu, 05 Apr 2012 03:42:53 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:10.0.3) Gecko/20120329 Icedove/10.0.3
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: [PATCH] Files left by the rpm package manager should be considered
+To: grub-devel@gnu.org
+Subject: Re: [PATCH] Files left by the rpm package manager should be considered
 	garbage
-Content-Type: multipart/mixed; boundary="------------080002010103000301090100"
-X-Gm-Message-State: ALoCoQkZgOSPweclYzbaxdJVRdNcHcMnduCJ0rhHGzR6Fx8oK6GD5LPm3G5KGQnEchf4naebYyvB
+References: <4F7CEB4F.5040307@kiilerich.com>
+In-Reply-To: <4F7CEB4F.5040307@kiilerich.com>
+X-Enigmail-Version: 1.4
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig26EA2B39B9EDCC63CB5592CB"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 209.85.214.41
+X-Received-From: 74.125.82.49
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -57,41 +62,53 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 05 Apr 2012 00:46:38 -0000
+X-List-Received-Date: Thu, 05 Apr 2012 01:43:10 -0000
 
-This is a multi-part message in MIME format.
---------------080002010103000301090100
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig26EA2B39B9EDCC63CB5592CB
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Files left by the rpm package manager should be considered garbage too.
+On 05.04.2012 02:46, Mads Kiilerich wrote:
+> Files left by the rpm package manager should be considered garbage too.=
 
-Especially *.rpmnew and *.rpmsave could cause unexpected behaviour in 
-/etc/grub.d .
+>
+> Especially *.rpmnew and *.rpmsave could cause unexpected behaviour in
+> /etc/grub.d .
+>
+Could you restrict to those as it's not uncommon to have ".rpm" in
+extra_version
+>
+> 2012-04-05  Mads Kiilerich <mads@kiilerich.com>
+>
+>         * grub-mkconfig_lib.in: ignore *.rpm*.
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
 
-2012-04-05  Mads Kiilerich <mads@kiilerich.com>
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
 
-         * grub-mkconfig_lib.in: ignore *.rpm*.
 
---------------080002010103000301090100
-Content-Type: text/x-patch;
- name="rpm-garbage.patch"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment;
- filename="rpm-garbage.patch"
 
-=== modified file 'util/grub-mkconfig_lib.in'
---- util/grub-mkconfig_lib.in	2012-03-19 15:27:59 +0000
-+++ util/grub-mkconfig_lib.in	2012-04-03 13:12:01 +0000
-@@ -177,6 +177,7 @@
-   if test -f "$1" ; then
-     case "$1" in
-       *.dpkg-*) return 1 ;; # debian dpkg
-+      *.rpm*) return 1 ;;
-       README*|*/README*)  return 1 ;; # documentation
-     esac
-   else
+--------------enig26EA2B39B9EDCC63CB5592CB
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
---------------080002010103000301090100--
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.12 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+
+iF4EAREKAAYFAk98+J0ACgkQNak7dOguQgn/twD+IrHHUyJYF5o8J3k82Hxd43o8
+Y9aZe1Kw7BIV0MIWMJYBALYFXkYtQK7l2sWK33pjbtjFL+SJ8Pbi0wQnvkt+tIE+
+=+JuX
+-----END PGP SIGNATURE-----
+
+--------------enig26EA2B39B9EDCC63CB5592CB--
 
