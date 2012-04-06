@@ -1,41 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1SG9bk-0003H6-Do
-	for mharc-grub-devel@gnu.org; Fri, 06 Apr 2012 09:53:44 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:42759)
+	id 1SGD6p-0006J5-Rh
+	for mharc-grub-devel@gnu.org; Fri, 06 Apr 2012 13:38:03 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:33872)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <rajivkrishnaomar@gmail.com>) id 1SG9bd-0003Fm-KU
-	for grub-devel@gnu.org; Fri, 06 Apr 2012 09:53:43 -0400
+	(envelope-from <mads@kiilerich.com>) id 1SGD6l-0006DB-8N
+	for grub-devel@gnu.org; Fri, 06 Apr 2012 13:38:02 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <rajivkrishnaomar@gmail.com>) id 1SG9bT-0005vN-1j
-	for grub-devel@gnu.org; Fri, 06 Apr 2012 09:53:34 -0400
-Received: from mail-iy0-f169.google.com ([209.85.210.169]:36172)
+	(envelope-from <mads@kiilerich.com>) id 1SGD6j-00039O-9t
+	for grub-devel@gnu.org; Fri, 06 Apr 2012 13:37:58 -0400
+Received: from mail-bk0-f41.google.com ([209.85.214.41]:64772)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <rajivkrishnaomar@gmail.com>) id 1SG9bS-0005uA-Ph
-	for grub-devel@gnu.org; Fri, 06 Apr 2012 09:53:26 -0400
-Received: by iajr24 with SMTP id r24so3934227iaj.0
-	for <grub-devel@gnu.org>; Fri, 06 Apr 2012 06:53:17 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:date:message-id:subject:from:to:content-type;
-	bh=xijiQPTQzUb4vvMA2NyjvxvO+sqBTmR9Exnuedtq1Ak=;
-	b=jULdZQlnVrssRWLp+3jNZZ2gUuQTNkXTfnV37MKHr1wFU7Gs24ECrHNrpqjKdEmFnr
-	+OYbCOOAjeWoQcFMvver+qvzvQdV3Gn82nBRWx+p+7bIpmVtjulINTJxWDqbr+B1BPeK
-	+v8g5cD3mHBi8tkTybw1rHE9r+zZOvO1Tw/kcn7zRdF5Dt0zlymozUNPK1sJ2IOckSOq
-	WBRAMGDvu0xQfez4ZPS7QtJOki5iW+Mbu1D6pIDyKXHLkDIHXLjW0tHuh3s4wqOACl2I
-	FbOG8ngfXYx7e8QGRqfwLe3uvxdDHNQbWQJlxaFTEtBokYUd0F3pRT5+nWGGucJQNFqv
-	YOTg==
+	(envelope-from <mads@kiilerich.com>) id 1SGD6j-00039A-2n
+	for grub-devel@gnu.org; Fri, 06 Apr 2012 13:37:57 -0400
+Received: by bkwq16 with SMTP id q16so2614555bkw.0
+	for <grub-devel@gnu.org>; Fri, 06 Apr 2012 10:37:54 -0700 (PDT)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=google.com; s=20120113;
+	h=message-id:date:from:user-agent:mime-version:to:subject
+	:content-type:x-gm-message-state;
+	bh=f6vL6eEYTKXPTcIg13TDmajN38uMfiZSpcS9gdJDVvY=;
+	b=M84yQnoZMyr80utspFDAIc0YeRVh5//yLwF3ooMYMiArum42cvBJXHxXaEINA6SU0H
+	rB3wjglFZUHhypLB4yOW3vDGhsU7AQ2HGj4jzIoqjE90MhvzKmVZqyxaGOhpKK/QaQGa
+	IxkAJ9pLfugpZx7g2cjxd5lzhLSKjIPMa5QRSaoZty4JejyX6G81Wksp0OcV4rD4vjL2
+	Xlvh1lXQ/8VOf2WqOTd5ZiPiL467zEfD2BnyLpym5ov0eZyBRzFW6Gd0xrhToaJXnlRP
+	fhZ1FtYahkvv7+l3XO7Ue+Ju8QKfBMX7OYYawcB+4xnAUv8cb64Alzsrc8PJYdAFV8nB
+	1QMQ==
+Received: by 10.205.122.144 with SMTP id gg16mr3397193bkc.12.1333733874620;
+	Fri, 06 Apr 2012 10:37:54 -0700 (PDT)
+Received: from [192.168.2.4] ([77.75.167.238])
+	by mx.google.com with ESMTPS id gu12sm8251319bkc.1.2012.04.06.10.37.51
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Fri, 06 Apr 2012 10:37:53 -0700 (PDT)
+Message-ID: <4F7F29EE.8080808@kiilerich.com>
+Date: Fri, 06 Apr 2012 19:37:50 +0200
+From: Mads Kiilerich <mads@kiilerich.com>
+User-Agent: Mozilla/5.0 (X11; Linux i686;
+	rv:11.0) Gecko/20120329 Thunderbird/11.0.1
 MIME-Version: 1.0
-Received: by 10.50.153.132 with SMTP id vg4mr5094542igb.2.1333720397933; Fri,
-	06 Apr 2012 06:53:17 -0700 (PDT)
-Received: by 10.42.74.196 with HTTP; Fri, 6 Apr 2012 06:53:17 -0700 (PDT)
-Date: Fri, 6 Apr 2012 19:23:17 +0530
-Message-ID: <CALAKb-ezZ_NiE7Y+BQhSTf-tdNUuHv3GkUiC5aHRi-vVNFi4FQ@mail.gmail.com>
-Subject: Mentor for gsoc for parted integration.
-From: RAJIV KRISHNA OMAR <rajivkrishnaomar@gmail.com>
-To: grub-devel@gnu.org
-Content-Type: multipart/alternative; boundary=e89a8f3ba9e38c6b4704bd02fac3
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: [PATCH] Make the unifont FONT_SOURCE configurable as
+	--with-unifont=FILE
+Content-Type: multipart/mixed; boundary="------------030406010806020708090908"
+X-Gm-Message-State: ALoCoQlV5HfVPMjN/T8qsi+uoWUGpGnM3ie+42IpPZYtlPnHHZCAu+ILmQ46uEHxn61IUvd25SjM
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 209.85.210.169
+X-Received-From: 209.85.214.41
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -48,19 +57,75 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 06 Apr 2012 13:53:43 -0000
+X-List-Received-Date: Fri, 06 Apr 2012 17:38:03 -0000
 
---e89a8f3ba9e38c6b4704bd02fac3
-Content-Type: text/plain; charset=ISO-8859-1
+This is a multi-part message in MIME format.
+--------------030406010806020708090908
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi,
-I am interested in parted integration in grub and it is my proposal in
-gsoc. Any one willing to mentor this project.
+Fonts might be located in different locations, and the default fonts 
+(Unifont and DejaVu Sans)
+are not available on all systems or other fonts might be preferred.
 
---e89a8f3ba9e38c6b4704bd02fac3
-Content-Type: text/html; charset=ISO-8859-1
+2012-04-06  Mads Kiilerich <mads@kiilerich.com>
 
-Hi,<br>I am interested in parted integration in grub and it is my proposal in gsoc. Any one willing to mentor this project.<br>
+         * configure.ac: Make the unifont FONT_SOURCE configurable as 
+--with-unifont=FILE
 
---e89a8f3ba9e38c6b4704bd02fac3--
+
+--------------030406010806020708090908
+Content-Type: text/x-patch;
+ name="grub-configure-unifont.patch"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment;
+ filename="grub-configure-unifont.patch"
+
+=== modified file 'configure.ac'
+--- configure.ac	2012-04-01 19:54:45 +0000
++++ configure.ac	2012-04-06 17:21:55 +0000
+@@ -238,16 +238,23 @@
+   AC_MSG_ERROR([bison is not found])
+ fi
+ 
+-FONT_SOURCE=
++AC_ARG_WITH([unifont],
++            AS_HELP_STRING([--with-unifont=FILE],
++                           [set the unifont source [[guessed]]]))
+ 
+-for ext in pcf pcf.gz bdf bdf.gz ttf ttf.gz; do
+-  for dir in . /usr/src /usr/share/fonts/X11/misc /usr/share/fonts/unifont; do
+-    if test -f "$dir/unifont.$ext"; then
+-      FONT_SOURCE="$dir/unifont.$ext"
+-      break 2
+-    fi
++if test "x$with_unifont" = x; then
++  FONT_SOURCE=
++  for ext in pcf pcf.gz bdf bdf.gz ttf ttf.gz; do
++    for dir in . /usr/src /usr/share/fonts/X11/misc /usr/share/fonts/unifont; do
++      if test -f "$dir/unifont.$ext"; then
++        FONT_SOURCE="$dir/unifont.$ext"
++        break 2
++      fi
++    done
+   done
+-done
++else
++  FONT_SOURCE="$with_unifont"
++fi
+ 
+ if test "x$FONT_SOURCE" = x && ( test "x$platform" = xqemu || test "x$platform" = xloongson || test "x$platform" = xqemu_mips); then
+    AC_MSG_ERROR([qemu and loongson ports need unifont])
+@@ -930,7 +937,7 @@
+ AC_SUBST([freetype_cflags])
+ AC_SUBST([freetype_libs])
+ 
+-DJVU_FONT_SOURCE=
++DJVU_FONT_SOURCE="$FONT_SOURCE"
+ 
+ starfield_excuse=
+ 
+
+
+--------------030406010806020708090908--
 
