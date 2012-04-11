@@ -1,54 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1SHaAM-0000Sd-UN
-	for mharc-grub-devel@gnu.org; Tue, 10 Apr 2012 08:27:22 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:36318)
+	id 1SHnjW-0008Bn-0C
+	for mharc-grub-devel@gnu.org; Tue, 10 Apr 2012 22:56:34 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:57188)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1SHaAF-0000SK-MJ
-	for grub-devel@gnu.org; Tue, 10 Apr 2012 08:27:21 -0400
+	(envelope-from <floppym@gentoo.org>) id 1SHnjT-0008Aa-0l
+	for grub-devel@gnu.org; Tue, 10 Apr 2012 22:56:32 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1SHaA9-0007Ng-29
-	for grub-devel@gnu.org; Tue, 10 Apr 2012 08:27:15 -0400
-Received: from mail-ee0-f41.google.com ([74.125.83.41]:41071)
+	(envelope-from <floppym@gentoo.org>) id 1SHnjR-000626-7U
+	for grub-devel@gnu.org; Tue, 10 Apr 2012 22:56:30 -0400
+Received: from smtp.gentoo.org ([140.211.166.183]:57484)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1SHaA8-0007NL-P4
-	for grub-devel@gnu.org; Tue, 10 Apr 2012 08:27:08 -0400
-Received: by eeke53 with SMTP id e53so1348816eek.0
-	for <grub-devel@gnu.org>; Tue, 10 Apr 2012 05:27:05 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	bh=jQqhyVEbSVDmyYjE9W4CChuMaTVojX3fNNy/cQ3PUxw=;
-	b=dk8JY5hm1/6CMiRwHRy7vT5DbaeQWZVWiIz1nYXOAjutUXNDiS8WDQ3ajUrIwkNwGJ
-	pynMrbhM25sTSfjsYNuJmL9y3ivLU4MmyB6nZWXk9/OJCOmy/zhTP2H1IcmWl3fwstQf
-	z6SNYxIOgPL/fz890k0JYhOSKuoXat1k1inoMF7BMIofxe+QMGQPkRynkwCCeMzdtE02
-	d63MOaXnZqF2gaez71vrpa8zmLUtA9gFVDK9CV5DF5Iaqb93WB+UR8Yc1vqcxCUCQFl8
-	woRXFmHxmD8bDiiraBbQ41G+m1OPbiItLEYoIQcGFDZ3dfSg7D/kdQy04AyfnRZ1Z4fc
-	jyuQ==
-Received: by 10.14.37.194 with SMTP id y42mr1325100eea.128.1334060825573;
-	Tue, 10 Apr 2012 05:27:05 -0700 (PDT)
-Received: from fedora.x201.phnet (public-docking-hg-2-019.ethz.ch.
-	[129.132.247.19])
-	by mx.google.com with ESMTPS id y11sm82867475eem.3.2012.04.10.05.27.02
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Tue, 10 Apr 2012 05:27:03 -0700 (PDT)
-Message-ID: <4F84270E.2090003@gmail.com>
-Date: Tue, 10 Apr 2012 14:26:54 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
+	(envelope-from <floppym@gentoo.org>) id 1SHnjR-00061r-1p
+	for grub-devel@gnu.org; Tue, 10 Apr 2012 22:56:29 -0400
+Received: from [192.168.0.4] (d14-69-47-19.try.wideopenwest.com [69.14.19.47])
+	(using TLSv1 with cipher ECDHE-RSA-AES256-SHA (256/256 bits))
+	(No client certificate requested) (Authenticated sender: floppym)
+	by smtp.gentoo.org (Postfix) with ESMTPSA id B697B1B4006
+	for <grub-devel@gnu.org>; Wed, 11 Apr 2012 02:56:25 +0000 (UTC)
+Message-ID: <4F84F2D4.9030305@gentoo.org>
+Date: Tue, 10 Apr 2012 22:56:20 -0400
+From: Mike Gilbert <floppym@gentoo.org>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:11.0) Gecko/20120316 Thunderbird/11.0
+	rv:11.0) Gecko/20120329 Thunderbird/11.0.1
 MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: Getting Started
-References: <002f01cd1708$8ab027f0$6400a8c0@Compaq1>
-In-Reply-To: <002f01cd1708$8ab027f0$6400a8c0@Compaq1>
+Subject: Re: Improve support for genkernel in 10_linux
+References: <4F80B7AE.9000607@gentoo.org>
+In-Reply-To: <4F80B7AE.9000607@gentoo.org>
 X-Enigmail-Version: 1.4
-Content-Type: multipart/signed; micalg=pgp-sha512;
+Content-Type: multipart/signed; micalg=pgp-sha256;
 	protocol="application/pgp-signature";
-	boundary="------------enigD43D9CD7EE5B56C9510190AE"
+	boundary="------------enigD03B35827EC3D90CAE54FCC3"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 74.125.83.41
+X-Received-From: 140.211.166.183
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,92 +46,96 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 10 Apr 2012 12:27:21 -0000
+X-List-Received-Date: Wed, 11 Apr 2012 02:56:32 -0000
 
 This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigD43D9CD7EE5B56C9510190AE
-Content-Type: text/plain; charset=UTF-8
+--------------enigD03B35827EC3D90CAE54FCC3
+Content-Type: multipart/mixed;
+ boundary="------------040508060003090006040703"
+
+This is a multi-part message in MIME format.
+--------------040508060003090006040703
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: quoted-printable
 
-On 10.04.2012 12:56, Steve Burtchin wrote:
-> On Sun, 8 Apr 2012 03:50:18 -0400 Steve Burtchin worte:
-> +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-> >On Sat, 07 Apr 2012 13:17:15 +0200 Vladimir '?-coder/phcoder'
-> Serbinenko wrote:
-> >----------------------------------------------------------------------=
---------------
-> >On 07.04.2012 11:54, Steve Burtchin wrote:
-> >> GRUB Developers,
-> >>=20
-> >> Please help me get started developing GRUB2.  I would like to add so=
-me
-> >> additional functionality to the 'parttool' command (functionally
-> >> similar to the code changes I proposed for GRUB-Legacy).
-> >Could you give more details?
-> >----------------------------------------------------------------------=
---------------
-> >
-> >I had hoped I could answer the details question with a URL link, but
-> I cannot find that
-> >bug report now.=20
-> +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-> =20
-> I found the URL to the bug report.  It is
-> http://savannah.gnu.org/bugs/?19410.  In summary (and more
-> specifically), I wish to add the following features to the GRUB2
-> 'parttool' command:
-> =20
-> 1) Create or delete a primary partition.  This functionality was
-> provided by the 'partnew' command in GRUB Legacy.  See also
-> http://savannah.gnu.org/bugs/?19389.
-As I've explained in a parallel thread (the one concerning SoC), any
-writing to disk is potentially dangerous and so we need a good reason to
-do it. Why would you want to regularly create and destroy partitions in
-GRUB?
-> =20
-> 2) Edit extended partition tables (EPBRs).  This functionality was
-> added to GRUB Legacy with the 'eptedit' command as described in bug
-> report #19410.
-> =20
-I feel like improvements into our gptsync (i.a. support for creating
-secondary partitions when possible) solves the same problems (having
-more than 4 OS requiring primary partitions) but in a more standartised
-way and with a benefit of that GPT-aware tools will handle the whole
-thing correctly.
-> NOTE: Not mentioned in the original bug report: with the ability to
-> edit EPBRs, the potential number of logical partitions is limited only
-> by the disk geometry for any SATA, PATA or SCSI disk.
-> =20
-> Regards,
-> =20
-> Steve Burtchin
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+On 04/07/2012 05:54 PM, Mike Gilbert wrote:
+> Secondly, genkernel looks for the "real_root" kernel command line optio=
+n
+> to determine the root filesystem. This is a holdover from the days when=
+
+> we used true initrd images and we needed to use root=3D/dev/ram0.
+>=20
+
+It was brought to my attention that genkernel's initramfs code will in
+fact utilize "root" if "real_root" is unset. This part of my previous
+patch is therefore pointless.
+
+I have attached a revised patch containing only the changes necessary to
+detect a genkernel initramfs image.
+
+--------------040508060003090006040703
+Content-Type: text/x-patch;
+ name="grub-2.00-genkernel.patch"
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: attachment;
+ filename="grub-2.00-genkernel.patch"
+
+=3D=3D=3D modified file 'ChangeLog'
+--- ChangeLog	2012-04-07 18:11:04 +0000
++++ ChangeLog	2012-04-11 02:53:02 +0000
+@@ -1,3 +1,7 @@
++2012-04-10  Mike Gilbert  <floppym@gentoo.org>
++
++	* util/grub.d/10_linux.in: Fix detection of genkernel initramfs.
++
+ 2012-04-07  Vladimir Serbinenko  <phcoder@gmail.com>
+=20
+ 	* grub-core/normal/charset.c (grub_ucs4_to_utf8): Return number of
+
+=3D=3D=3D modified file 'util/grub.d/10_linux.in'
+--- util/grub.d/10_linux.in	2012-03-10 14:21:25 +0000
++++ util/grub.d/10_linux.in	2012-04-11 02:32:46 +0000
+@@ -182,17 +182,19 @@
+   linux_root_device_thisversion=3D"${LINUX_ROOT_DEVICE}"
+=20
+   initrd=3D
++  pushd "${dirname}" > /dev/null
+   for i in "initrd.img-${version}" "initrd-${version}.img" "initrd-${ver=
+sion}.gz" \
+ 	   "initrd-${version}" "initramfs-${version}.img" \
+ 	   "initrd.img-${alt_version}" "initrd-${alt_version}.img" \
+ 	   "initrd-${alt_version}" "initramfs-${alt_version}.img" \
+-	   "initramfs-genkernel-${version}" \
+-	   "initramfs-genkernel-${alt_version}"; do
+-    if test -e "${dirname}/${i}" ; then
++	   "initramfs-genkernel"*"-${version}" \
++	   "initramfs-genkernel"*"-${alt_version}"; do
++    if test -e "${i}" ; then
+       initrd=3D"$i"
+       break
+     fi
+   done
++  popd > /dev/null
+=20
+   config=3D
+   for i in "${dirname}/config-${version}" "${dirname}/config-${alt_versi=
+on}" "/etc/kernels/kernel-config-${version}" ; do
 
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+--------------040508060003090006040703--
 
-
-
---------------enigD43D9CD7EE5B56C9510190AE
+--------------enigD03B35827EC3D90CAE54FCC3
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.12 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+Version: GnuPG v2.0.17 (GNU/Linux)
 
-iF4EAREKAAYFAk+EJxQACgkQNak7dOguQgnVtAD/bILwQm67cQJop/cWtcrO3gt5
-Ll2bgZ16VihK7y97l8IA+wXnmkTGgkca/gWPsapyZcu19wwI8pHLuxt56lRQYyGV
-=uSi3
+iF4EAREIAAYFAk+E8tQACgkQC77qH+pIQ6Q/AAEAszTCWDZltGp2MLF0VdqNh6cW
+XmeXqZMTF4sRAdKqhL8A/1POuuR3BNA5ZeOiD/144Hr4T4+zazoeHm70whmiG5g4
+=ZjZc
 -----END PGP SIGNATURE-----
 
---------------enigD43D9CD7EE5B56C9510190AE--
+--------------enigD03B35827EC3D90CAE54FCC3--
 
