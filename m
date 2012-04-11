@@ -1,42 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1SHzr0-0000yQ-MS
-	for mharc-grub-devel@gnu.org; Wed, 11 Apr 2012 11:53:06 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:54641)
+	id 1SI25b-0007Qm-Mz
+	for mharc-grub-devel@gnu.org; Wed, 11 Apr 2012 14:16:19 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:57936)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <floppym@gentoo.org>) id 1SHzqt-0000xu-Pb
-	for grub-devel@gnu.org; Wed, 11 Apr 2012 11:53:05 -0400
+	(envelope-from <dkg@fifthhorseman.net>) id 1SI25Y-0007QU-N0
+	for grub-devel@gnu.org; Wed, 11 Apr 2012 14:16:18 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <floppym@gentoo.org>) id 1SHzqr-0000pS-W7
-	for grub-devel@gnu.org; Wed, 11 Apr 2012 11:52:59 -0400
-Received: from smtp.gentoo.org ([140.211.166.183]:55461)
+	(envelope-from <dkg@fifthhorseman.net>) id 1SI25W-0003JO-Oi
+	for grub-devel@gnu.org; Wed, 11 Apr 2012 14:16:16 -0400
+Received: from che.mayfirst.org ([209.234.253.108]:54398)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <floppym@gentoo.org>) id 1SHzqr-0000pA-QY
-	for grub-devel@gnu.org; Wed, 11 Apr 2012 11:52:57 -0400
-Received: from mail-qc0-f169.google.com (mail-qc0-f169.google.com
-	[209.85.216.169])
-	(using TLSv1 with cipher ECDHE-RSA-RC4-SHA (128/128 bits))
-	(No client certificate requested) (Authenticated sender: floppym)
-	by smtp.gentoo.org (Postfix) with ESMTPSA id 82B1664194
-	for <grub-devel@gnu.org>; Wed, 11 Apr 2012 15:52:55 +0000 (UTC)
-Received: by qcsd16 with SMTP id d16so746311qcs.0
-	for <grub-devel@gnu.org>; Wed, 11 Apr 2012 08:52:53 -0700 (PDT)
+	(envelope-from <dkg@fifthhorseman.net>) id 1SI25W-0003JH-L1
+	for grub-devel@gnu.org; Wed, 11 Apr 2012 14:16:14 -0400
+Received: from pip.fifthhorseman.net (dsl254-070-154.nyc1.dsl.speakeasy.net
+	[216.254.70.154])
+	by che.mayfirst.org (Postfix) with ESMTPSA id 262DDF975
+	for <grub-devel@gnu.org>; Wed, 11 Apr 2012 14:16:10 -0400 (EDT)
+Received: by pip.fifthhorseman.net (Postfix, from userid 1000)
+	id 061D81187C; Wed, 11 Apr 2012 14:16:10 -0400 (EDT)
+From: Daniel Kahn Gillmor <dkg@fifthhorseman.net>
+To: Grub 2 Development List <grub-devel@gnu.org>
+Subject: Re: grub.pxe, ARP-after-boot, DMA, and trouble
+In-Reply-To: <87sjggw1ar.fsf@pip.fifthhorseman.net>
+References: <87sjggw1ar.fsf@pip.fifthhorseman.net>
+User-Agent: Notmuch/0.12 (http://notmuchmail.org) Emacs/23.4.1
+	(i486-pc-linux-gnu)
+Date: Wed, 11 Apr 2012 14:16:04 -0400
+Message-ID: <87ty0quobf.fsf@pip.fifthhorseman.net>
 MIME-Version: 1.0
-Received: by 10.224.179.201 with SMTP id br9mr20551234qab.34.1334159573463;
-	Wed, 11 Apr 2012 08:52:53 -0700 (PDT)
-Received: by 10.229.24.130 with HTTP; Wed, 11 Apr 2012 08:52:53 -0700 (PDT)
-In-Reply-To: <4F857384.10907@gmail.com>
-References: <4F80B7AE.9000607@gentoo.org> <4F84F2D4.9030305@gentoo.org>
-	<4F857384.10907@gmail.com>
-Date: Wed, 11 Apr 2012 11:52:53 -0400
-Message-ID: <CAJ0EP43TTM1K=VCFQtvFL45p=EGz684-Gs50D7XxyfKARir9fg@mail.gmail.com>
-Subject: Re: Improve support for genkernel in 10_linux
-From: Mike Gilbert <floppym@gentoo.org>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 140.211.166.183
+Content-Type: multipart/signed; boundary="==-=-=";
+	micalg=pgp-sha512; protocol="application/pgp-signature"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 1)
+X-Received-From: 209.234.253.108
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -49,48 +44,101 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 11 Apr 2012 15:53:05 -0000
+X-List-Received-Date: Wed, 11 Apr 2012 18:16:18 -0000
 
-2012/4/11 Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com>:
-> On 11.04.2012 04:56, Mike Gilbert wrote:
->> On 04/07/2012 05:54 PM, Mike Gilbert wrote:
->>> Secondly, genkernel looks for the "real_root" kernel command line optio=
-n
->>> to determine the root filesystem. This is a holdover from the days when
->>> we used true initrd images and we needed to use root=3D/dev/ram0.
->>>
->> It was brought to my attention that genkernel's initramfs code will in
->> fact utilize "root" if "real_root" is unset. This part of my previous
->> patch is therefore pointless.
->>
->> I have attached a revised patch containing only the changes necessary to
->> detect a genkernel initramfs image.
->>
-> pushd/popd isn't POSIX so we can't use it in our scripts. Also I don't
-> feel like glob expansion is the right thing to use here. Why not infer
-> the architecture from uname ?
+--==-=-=
+Content-Type: multipart/mixed; boundary="=-=-="
 
-That should also work. Here's the logic that genkernel uses to populate ARC=
-H:
+--=-=-=
+Content-Type: text/plain
 
-ARCH=3D`uname -m`
-case "${ARCH}" in
-	i?86)
-		ARCH=3D"x86"
-		;;
-	mips|mips64)
-		ARCH=3D"mips"
-		;;
-	arm*)
-		ARCH=3Darm
-		;;
-	*)
-		;;
-esac
+On Sat, 07 Apr 2012 01:36:44 -0400, Daniel Kahn Gillmor <dkg@fifthhorseman.net> wrote:
+> In particular, i suspect that *after* the bootloader has turned over
+> control to the kernel (memtest in this case), the PXE-driven NIC is
+> continuing to DMA received packets into active RAM.
 
-I'm thinking it would be a good idea to rename ARCH to something like
-GENKERNEL_ARCH. We should also let the user override this in
-/etc/default/grub.
+phcoder sent me the patch below to address the PXE DMA issue.
 
-Does that sound ok?
+I tested it against the current bzr head.
+
+My testing grub.cfg is just:
+
+----------------------
+serial --speed=115200
+terminal_input console serial
+terminal_output console serial
+
+linux16 (pxe)/memtest86+.bin console=ttyS0,115200n8
+boot
+----------------------
+
+Using grub bzr head without this patch, i get these RAM "failures" on
+the net-booted ThinkCentre M70 within ~15 seconds on roughly every other
+boot (i haven't found the right packets to inject to force the DMA to
+happen consistently, alas).
+
+Using grub bzr head with the patch, i have been unable to reproduce
+a single RAM failures in more than 20 trials.
+
+I think this patch resolves the issue, and should go into the mainline.
+
+Thanks, phcoder!
+
+        --dkg
+
+
+--=-=-=
+Content-Type: text/x-diff
+Content-Disposition: inline; filename=pxe-dma-fix.patch
+Content-Transfer-Encoding: quoted-printable
+Content-Description: phcoder's fix
+
+=3D=3D=3D modified file 'grub-core/net/drivers/i386/pc/pxe.c'
+=2D-- grub-core/net/drivers/i386/pc/pxe.c	2012-02-08 18:26:01 +0000
++++ grub-core/net/drivers/i386/pc/pxe.c	2012-04-11 12:53:17 +0000
+@@ -278,9 +278,14 @@
+ grub_pxe_close (const struct grub_net_card *dev __attribute__ ((unused)))
+ {
+   if (pxe_rm_entry)
+=2D    grub_pxe_call (GRUB_PXENV_UNDI_CLOSE,
+=2D		   (void *) GRUB_MEMORY_MACHINE_SCRATCH_ADDR,
+=2D		   pxe_rm_entry);
++    {
++      grub_pxe_call (GRUB_PXENV_UNDI_CLOSE,
++		     (void *) GRUB_MEMORY_MACHINE_SCRATCH_ADDR,
++		     pxe_rm_entry);
++      grub_pxe_call (GRUB_PXENV_UNDI_SHUTDOWN,
++		     (void *) GRUB_MEMORY_MACHINE_SCRATCH_ADDR,
++		     pxe_rm_entry);
++    }
+ }
+=20
+ static grub_err_t
+
+
+--=-=-=--
+
+--==-=-=
+Content-Type: application/pgp-signature
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.12 (GNU/Linux)
+
+iQJ8BAEBCgBmBQJPhcplXxSAAAAAAC4AKGlzc3Vlci1mcHJAbm90YXRpb25zLm9w
+ZW5wZ3AuZmlmdGhob3JzZW1hbi5uZXQwRUU1QkU5NzkyODJEODBCOUY3NTQwRjFD
+Q0QyRUQ5NEQyMTczOUU5AAoJEMzS7ZTSFznpZr4QAIi+w9zlDGVLHqifwKR1308/
+oieq8CTextBUt8KjAiStLMlnKgbzRXVXyLzNXiWnn5e/8386e44Jg6gv9KqHBE7f
+vqwtwJ9C5OImMoVn2iusTEaU2OHjwfu3L1cseL6w3SuAl/0VMfCpVSdgDFzKesZ9
+ynBHCx606csrygx0SadjmPvUoCZCv8DWy5P2+oi43W5QEaCxA+lM4TTLAnCTaArY
+1h4YqM8oCUU9azjwJfZU3IRNRsiJQyJMM3ZoE1o5iK7fkh/h+VEk3FgYrrV04lKe
+QTmL66NsC9QDh6W3pRzpAJpmp6SUVsdJyM1tx7/LkW41G15xjyAOT7ldHls8RuTo
+yhw9k8592UX+e2bMJLzQyj4ErkJn/GgTB/SYnm2hxGZoZU98epec6+QXlE/XHqBy
+VUsVaoc289ijYEPuGf5L6Fyb0+BWRX1In7K4XzLq80WAH2Lj12FggwotPE5JZfAu
+9dUvpsC04ep3Fh5aS1QgG3DmgpsjA40PWVZGDg0gCz/NmlkJLrj4xs64ONwSIsSV
+OQyt1u7pwCrrzLF9aIbpTNV5PXySKxDJAKcnTnp3oZ+8hC6UcJCEbLoZu741r3Li
+NadsFo3b7SUcB8aL5p0tiYnMKLgbbCrJGdKJCfpVzZpeJ3kNflCLDQcz5kFUvKy2
+xHaUcJJpJhzQfSTKKBe/
+=xM1U
+-----END PGP SIGNATURE-----
+--==-=-=--
 
