@@ -1,42 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1SIKeQ-0001Ww-Ih
-	for mharc-grub-devel@gnu.org; Thu, 12 Apr 2012 10:05:30 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:60914)
+	id 1SILFz-0008PZ-FL
+	for mharc-grub-devel@gnu.org; Thu, 12 Apr 2012 10:44:19 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:33470)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <samuel.thibault@ens-lyon.org>) id 1SIKeK-0001Uw-8W
-	for grub-devel@gnu.org; Thu, 12 Apr 2012 10:05:29 -0400
+	(envelope-from <tripun@gmail.com>) id 1SILFs-0008PM-53
+	for grub-devel@gnu.org; Thu, 12 Apr 2012 10:44:17 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <samuel.thibault@ens-lyon.org>) id 1SIKeE-0005E2-3M
-	for grub-devel@gnu.org; Thu, 12 Apr 2012 10:05:23 -0400
-Received: from mail1-relais-roc.national.inria.fr ([192.134.164.82]:59750)
+	(envelope-from <tripun@gmail.com>) id 1SILFk-0002hg-3i
+	for grub-devel@gnu.org; Thu, 12 Apr 2012 10:44:11 -0400
+Received: from mail-vb0-f41.google.com ([209.85.212.41]:46752)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <samuel.thibault@ens-lyon.org>) id 1SIKeD-0005Dj-Su
-	for grub-devel@gnu.org; Thu, 12 Apr 2012 10:05:18 -0400
-X-IronPort-AV: E=Sophos;i="4.75,410,1330902000"; d="scan'208";a="153744775"
-Received: from unknown (HELO type.ipv6) ([193.50.110.104])
-	by mail1-relais-roc.national.inria.fr with ESMTP/TLS/AES256-SHA;
-	12 Apr 2012 16:05:16 +0200
-Received: from samy by type.ipv6 with local (Exim 4.77)
-	(envelope-from <samuel.thibault@ens-lyon.org>)
-	id 1SIKeC-0007oK-74; Thu, 12 Apr 2012 16:05:16 +0200
-Date: Thu, 12 Apr 2012 16:05:16 +0200
-From: Samuel Thibault <samuel.thibault@ens-lyon.org>
-To: Vladimir =?utf-8?Q?'=CF=86-coder=2Fphcoder'?= Serbinenko
-	<phcoder@gmail.com>
-Subject: Re: Mentor for gsoc for parted integration.
-Message-ID: <20120412140516.GO29685@type.bordeaux.inria.fr>
-References: <CALAKb-ezZ_NiE7Y+BQhSTf-tdNUuHv3GkUiC5aHRi-vVNFi4FQ@mail.gmail.com>
-	<4F86E0CF.20802@gmail.com>
+	(envelope-from <tripun@gmail.com>) id 1SILFj-0002e2-TH
+	for grub-devel@gnu.org; Thu, 12 Apr 2012 10:44:04 -0400
+Received: by vbbey12 with SMTP id ey12so1754924vbb.0
+	for <grub-devel@gnu.org>; Thu, 12 Apr 2012 07:44:02 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
+	:content-type:content-transfer-encoding;
+	bh=PZRbFrcovjFw16fjjNy4dCkRkszzwe0sErb3eV9gNsM=;
+	b=Oa45t3p++7v1NaH8wQwhRfOLUv6+8mk4yQ4kFV0f/n6GWWth461qQJSnK7PReJY48M
+	8EnHZX2Odo2WICLDPvrfRYCvMonK/uWgQTYqYhoVg58/5YC7WFC5fwEQoAJYw/jfbOB/
+	FU3mjA62RRloT7xNWGWLAqw2xwYVPX30FWeHT3V8zp3vMd/cqD597KZYhj1deFs6cHwK
+	WcciDKc67As/leacGGe5/cb538uqELBKCEGCMNNmtUGSbj+LaNkBS9qS2cGk+na2F19o
+	AImW0YlP12teUgx88rGN3f9u8E2FbLBEHNVH8UavfEWGnOZC1HwNZioS1/aTTPdhOYwQ
+	lqWQ==
+Received: by 10.52.98.8 with SMTP id ee8mr1135204vdb.49.1334241842171; Thu, 12
+	Apr 2012 07:44:02 -0700 (PDT)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <4F86E0CF.20802@gmail.com>
-User-Agent: Mutt/1.5.21+34 (58baf7c9f32f) (2010-12-30)
+Received: by 10.220.176.137 with HTTP; Thu, 12 Apr 2012 07:43:46 -0700 (PDT)
+In-Reply-To: <4F86DFB9.4010702@gmail.com>
+References: <CAF49s6Ge9LZ50rVxeoSDssXAPAS3SoekUkgLuKU30sL2LyCPsQ@mail.gmail.com>
+	<4F86DFB9.4010702@gmail.com>
+From: tripun goel <tripun@gmail.com>
+Date: Thu, 12 Apr 2012 20:13:46 +0530
+Message-ID: <CAF49s6FddAUgNrGx0_r4n1D77Un9n6Rtkx7j-vE9bTS2OC7vDQ@mail.gmail.com>
+Subject: Re: disklabel support
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-7
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 192.134.164.82
-Cc: grub-devel@gnu.org
+X-Received-From: 209.85.212.41
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -49,18 +53,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 12 Apr 2012 14:05:29 -0000
+X-List-Received-Date: Thu, 12 Apr 2012 14:44:18 -0000
 
-Vladimir 'φ-coder/phcoder' Serbinenko, le Thu 12 Apr 2012 16:03:59 +0200, a écrit :
-> On 06.04.2012 15:53, RAJIV KRISHNA OMAR wrote:
-> > I am interested in parted integration in grub and it is my proposal in
-> > gsoc. Any one willing to mentor this project.
-> >
-> What do you think about implementing voice synthesis for GRUB for the
-> use by sight-impended people? Samuel may be interested to mentor this
-> and is surely qualified to.
+On Thu, Apr 12, 2012 at 7:29 PM, Vladimir '=F6-coder/phcoder' Serbinenko
+<phcoder@gmail.com> wrote:
+> On 12.04.2012 14:52, tripun goel wrote:
+>> Hi all ,
+>> Well I =A0wonder whether there is a way for =A0grub2 to support 64 bit
+>> disklabels (for eg =A0DragonflyBSD disklabel) or not ? I could not find
+>> it =A0on any help manual
+> Do you have the documentation on on-disk format.
+ Please see if this helps ?
+http://leaf.dragonflybsd.org/cgi/web-man?command=3Ddisklabel64&section=3D8
 
-More than interested indeed!
-
-Samuel
+>> If not , then can somebody suggest how should i go about editing the
+>> source code to add support for such a disklabel .
+> If the difference from standard disklabel is minor (e.g. only type
+> change) the best way is to have a grub-core/partmap/bsdlong.c which
+> defines MODE_LONG and modify grub-core/partmap/bsd.c to change types,
+> module name and partmap name (must be in [a-z]+, hence no name "bsd64"
+> is possible) when MODE_LONG is defined
+>> Please help
+>> Thank you
+>> Tripun
+>>
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> https://lists.gnu.org/mailman/listinfo/grub-devel
+>>
+>
+>
+> --
+> Regards
+> Vladimir '=F6-coder/phcoder' Serbinenko
+>
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
