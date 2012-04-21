@@ -1,44 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1SLKoz-0007mq-Kn
-	for mharc-grub-devel@gnu.org; Fri, 20 Apr 2012 16:52:49 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:39187)
+	id 1SLQRV-0008UK-13
+	for mharc-grub-devel@gnu.org; Fri, 20 Apr 2012 22:52:57 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:48936)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <psusi@ubuntu.com>) id 1SLKow-0007m4-SC
-	for grub-devel@gnu.org; Fri, 20 Apr 2012 16:52:48 -0400
+	(envelope-from <f1r31c3r@gmail.com>) id 1SLQRS-0008Ty-LY
+	for grub-devel@gnu.org; Fri, 20 Apr 2012 22:52:55 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <psusi@ubuntu.com>) id 1SLKov-0004kP-2R
-	for grub-devel@gnu.org; Fri, 20 Apr 2012 16:52:46 -0400
-Received: from cdptpa-omtalb.mail.rr.com ([75.180.132.120]:20645)
+	(envelope-from <f1r31c3r@gmail.com>) id 1SLQRQ-0002Em-Uy
+	for grub-devel@gnu.org; Fri, 20 Apr 2012 22:52:54 -0400
+Received: from mail-wg0-f49.google.com ([74.125.82.49]:40315)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <psusi@ubuntu.com>) id 1SLKou-0004j3-Uc
-	for grub-devel@gnu.org; Fri, 20 Apr 2012 16:52:44 -0400
-X-Authority-Analysis: v=2.0 cv=eq5dP/VX c=1 sm=0 a=/DbS/tiKggfTkRRHPZEB4g==:17
-	a=Qsx_du5GiBkA:10 a=vnNYxAp2wzwA:10 a=S1A5HrydsesA:10
-	a=8nJEP1OIZ-IA:10 a=mDV3o1hIAAAA:8 a=b4ULBws-Zxtv6IJbB2kA:9
-	a=wPNLvfGTeEIA:10 a=ii61gXl28gQA:10
-	a=/DbS/tiKggfTkRRHPZEB4g==:117
-X-Cloudmark-Score: 0
-X-Originating-IP: 67.78.168.186
-Received: from [67.78.168.186] ([67.78.168.186:59637] helo=[10.1.1.230])
-	by cdptpa-oedge02.mail.rr.com (envelope-from <psusi@ubuntu.com>)
-	(ecelerity 2.2.3.46 r()) with ESMTP
-	id FD/94-05935-A9CC19F4; Fri, 20 Apr 2012 20:52:42 +0000
-Message-ID: <4F91CC9A.8070005@ubuntu.com>
-Date: Fri, 20 Apr 2012 16:52:42 -0400
-From: Phillip Susi <psusi@ubuntu.com>
-User-Agent: Mozilla/5.0 (Windows NT 6.1;
-	rv:11.0) Gecko/20120327 Thunderbird/11.0.1
-MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: Bug fix for ata.c
-References: <CAF-6-Q0zr2KKEvegBS3BVAg-438yaxYQQObDBQSc71CpxJHfzw@mail.gmail.com>
-In-Reply-To: <CAF-6-Q0zr2KKEvegBS3BVAg-438yaxYQQObDBQSc71CpxJHfzw@mail.gmail.com>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
+	(envelope-from <f1r31c3r@gmail.com>) id 1SLQRQ-0002Ef-L1
+	for grub-devel@gnu.org; Fri, 20 Apr 2012 22:52:52 -0400
+Received: by wgbdr1 with SMTP id dr1so7575579wgb.30
+	for <grub-devel@gnu.org>; Fri, 20 Apr 2012 19:52:49 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=date:from:to:subject:message-id:in-reply-to:references:organization
+	:x-mailer:mime-version:content-type;
+	bh=4zGvF3jq6AVaT4WfkIyhbnEyWQbtIMEoYFEW4a7XVY4=;
+	b=TmbCYiW44wx4ZxVrbuiwWrqe5WuBRFWp9VAu2Xwzfq0RrTetDRWZE5PN/tEWpQfjFk
+	75hFAnYiOFd8wDIqXUMnlcd91JmxQYdi4ppHkJytQhCnrkhADndjILcNri1JgTZe077f
+	5+pucXoQySQ+7KCfJmatJoClFWokUZsNEGi3els3BXoaPpjbWjGDlrJ4qpfkl06Lkc3D
+	k3+cDR4eBfGXpAYYIOUYqwW5MRSNLROHZjlE1mK8EN9wy+AO6vCvLQVa6iVLWJF3DmSA
+	e1rniwGRE8QAnPV54ozQWEgYCReEiXT3ngRcUGDUHwTnBxqxtyygdQ2lTuuRUJNiguAF
+	iNlA==
+Received: by 10.216.137.149 with SMTP id y21mr5223478wei.110.1334976769707;
+	Fri, 20 Apr 2012 19:52:49 -0700 (PDT)
+Received: from f1r31c3r.f1r3b0x.f1r3w0rk
+	(cpc14-shep11-2-0-cust225.8-3.cable.virginmedia.com. [86.24.151.226])
+	by mx.google.com with ESMTPS id ff2sm3301393wib.9.2012.04.20.19.52.48
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Fri, 20 Apr 2012 19:52:49 -0700 (PDT)
+Date: Sat, 21 Apr 2012 03:48:33 +0100
+From: Chris C <f1r31c3r@gmail.com>
+To: grub-devel@gnu.org
+Subject: Nasty bug with fonts and jpg background
+Message-ID: <20120421034833.401a15ec@f1r31c3r.f1r3b0x.f1r3w0rk>
+In-Reply-To: <mailman.79.1334851226.18462.grub-devel@gnu.org>
+References: <mailman.79.1334851226.18462.grub-devel@gnu.org>
+Organization: CooperTronix
+X-Mailer: Claws Mail 3.8.0 (GTK+ 2.24.8; i686-pc-linux-gnu)
+Mime-Version: 1.0
+Content-Type: multipart/signed; micalg=PGP-SHA1;
+	boundary="Sig_/guybCm_1XWJAfA6IgsThBc0";
+	protocol="application/pgp-signature"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 75.180.132.120
-Cc: Bean <bean123ch@gmail.com>
+X-Received-From: 74.125.82.49
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -51,24 +59,59 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 20 Apr 2012 20:52:48 -0000
+X-List-Received-Date: Sat, 21 Apr 2012 02:52:56 -0000
 
-Your mail client appears to be buggy:  it doesn't specify a User-Agent: 
-header identifying what it is, and it set the mime type for the patch to 
-application/octet-stream, causing it to be treated as a binary file and 
-not viewable with the email.
+--Sig_/guybCm_1XWJAfA6IgsThBc0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: quoted-printable
 
-On 4/16/2012 3:24 PM, Bean wrote:
-> Hi everyone,
->
-> This is a bug in the grub_ata_strncpy function. (main trunk r4220)
->
->
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+Hi all
 
+I am still working on tracking this down but grub2-mkconfig bails out
+while processing the 00_header script.
+
+Line 163 of the header script:
+
+( prepare_grub_to_access_device `${grub_probe} --target=3Ddevice
+"${font_path}" )
+
+If i comment out this line it allows the program to jump over this
+script and continue.
+
+It then bails out again when you have a jpg set in
+the /etc/default/grub set. It then reports correctly yet bails out:
+
+( terminal_output gfxterm
+  Found background: /boot/NoEvilLinux.jpg )
+
+If i remove the line out of my /etc/default/grub
+
+( #GRUB_BACKGROUND=3D"/boot/NoEvilLinux.jpg" ) then the program continues
+to process and makes a grub.cfg successfully.
+
+Of course while the program bails out it remains in the grb.cfg.new
+and is incomplete as it never got to process any further scripts
+beyond the header script.
+
+Of course the most important failure to deal with is the fonts one that
+i commented out as a quick bodge to step over it. Any help on
+tracking it down is greatly appreciated and i hope this
+helps out in making it more stable for future release.
+
+Thanks all and i am loving this version of grub so its well worth all
+the efforts.
+
+--Sig_/guybCm_1XWJAfA6IgsThBc0
+Content-Type: application/pgp-signature; name=signature.asc
+Content-Disposition: attachment; filename=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2.0.17 (GNU/Linux)
+
+iEYEARECAAYFAk+SIAwACgkQj+uNvSvCjREakwCgjKIOhJYac7ktCFjjTjf7GNI2
+3s0AoJz7OCuQBA3oMhmjJJsoLMI2lSlh
+=sns7
+-----END PGP SIGNATURE-----
+
+--Sig_/guybCm_1XWJAfA6IgsThBc0--
 
