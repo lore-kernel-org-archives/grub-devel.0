@@ -1,54 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1SMJok-0003cb-II
-	for mharc-grub-devel@gnu.org; Mon, 23 Apr 2012 10:00:38 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:48208)
+	id 1SMKDM-0001P5-Q9
+	for mharc-grub-devel@gnu.org; Mon, 23 Apr 2012 10:26:04 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:37958)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mads@kiilerich.com>) id 1SMJog-0003bm-M9
-	for grub-devel@gnu.org; Mon, 23 Apr 2012 10:00:37 -0400
+	(envelope-from <Leo.Baltus+grub2@tech.omroep.nl>) id 1SMKDA-0001OF-VO
+	for grub-devel@gnu.org; Mon, 23 Apr 2012 10:26:03 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <mads@kiilerich.com>) id 1SMJoe-0000iV-QS
-	for grub-devel@gnu.org; Mon, 23 Apr 2012 10:00:34 -0400
-Received: from mail-bk0-f41.google.com ([209.85.214.41]:32849)
+	(envelope-from <Leo.Baltus+grub2@tech.omroep.nl>) id 1SMKD4-0001kp-Iz
+	for grub-devel@gnu.org; Mon, 23 Apr 2012 10:25:52 -0400
+Received: from out1a.mail.omroep.nl ([145.58.30.184]:36355)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mads@kiilerich.com>) id 1SMJoe-0000iF-Ji
-	for grub-devel@gnu.org; Mon, 23 Apr 2012 10:00:32 -0400
-Received: by bkvi17 with SMTP id i17so517318bkv.0
-	for <grub-devel@gnu.org>; Mon, 23 Apr 2012 07:00:29 -0700 (PDT)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=google.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:cc:subject
-	:references:in-reply-to:content-type:content-transfer-encoding
-	:x-gm-message-state;
-	bh=O8scA93ekhvnBCbvSVzzGDRO3g9oHG99K3Nx6YI3DNQ=;
-	b=P0ZSJ6rucPuj7Ag1NKsm9sNBuQMPRZPDclsvRBKUJ4u9/PVSNZgV/t/cYLqXAOF2KO
-	eb6Zu4AmtFKFPUGnSVU5DfDfE3BFZpAK6uk8/a7JQ8MEm2aUpVw6s988eSlGSBqqRVCc
-	p/YKU3Mse47BgGRQttjFih5hdd28aMYXBositisy23762hHLa1nJBqwZFi6+czi/6h89
-	C85LTl129QBGG8zENQPjJpxNQCOl/W2+YdUOTabq3pT2rvtU9j66DNZT3s40T51xbTNL
-	AhKLBHJiAzVucOyYZ8uZbpCWm2d0/CM/Fsw33ZnEoW3vMLUq23hncZ0x9Ey1lAdCHEau
-	qMJw==
-Received: by 10.205.137.14 with SMTP id im14mr5081378bkc.137.1335189629496;
-	Mon, 23 Apr 2012 07:00:29 -0700 (PDT)
-Received: from [172.16.15.177] (mail.excitor.com. [62.243.244.130])
-	by mx.google.com with ESMTPS id c4sm25361706bkh.0.2012.04.23.07.00.27
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Mon, 23 Apr 2012 07:00:28 -0700 (PDT)
-Message-ID: <4F95607A.8070300@kiilerich.com>
-Date: Mon, 23 Apr 2012 16:00:26 +0200
-From: Mads Kiilerich <mads@kiilerich.com>
-User-Agent: Mozilla/5.0 (X11; Linux i686;
-	rv:11.0) Gecko/20120329 Thunderbird/11.0.1
-MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
+	(envelope-from <Leo.Baltus+grub2@tech.omroep.nl>) id 1SMKD4-0001ki-9w
+	for grub-devel@gnu.org; Mon, 23 Apr 2012 10:25:46 -0400
+Received: from localhost (ou1aclean [10.10.30.156])
+	by out1a.mail.omroep.nl (Postfix MTA - NPO ICT) with ESMTP id
+	561E3800430; Mon, 23 Apr 2012 16:25:44 +0200 (CEST)
+X-Virus-Scanned: NPO ICT
+Received: from tech1a.mail.omroep.nl (tech1a.mail.omroep.nl [145.58.71.108])
+	by out1a.mail.omroep.nl (Postfix MTA - NPO ICT) with ESMTP id
+	3EF738000B9; Mon, 23 Apr 2012 16:25:44 +0200 (CEST)
+Received: from localhost (unknown [IPv6:2a02:458:101:13:21f:29ff:fe39:5d45])
+	by tech1a.mail.omroep.nl (Postfix MTA - NPO ICT) with ESMTPSA id
+	2034E2015AC0; Mon, 23 Apr 2012 16:25:44 +0200 (CEST)
+Date: Mon, 23 Apr 2012 16:25:44 +0200
+From: Leo Baltus <Leo.Baltus+grub2@tech.omroep.nl>
+To: Mads Kiilerich <mads@kiilerich.com>
 Subject: Re: grub2 md-linear unsupported?
-References: <20120423131942.GB31280@omroep.nl>
-In-Reply-To: <20120423131942.GB31280@omroep.nl>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Gm-Message-State: ALoCoQkwyMrYTRM9Rzc8Myzl70nEVmmiEyyLcOyhI6Ujotmj8ayqFjSNdl3u+ccmttLk/RU5Fg2o
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 209.85.214.41
-Cc: Leo Baltus <Leo.Baltus+grub2@tech.omroep.nl>
+Message-ID: <20120423142543.GD31280@omroep.nl>
+References: <20120423131942.GB31280@omroep.nl> <4F95607A.8070300@kiilerich.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <4F95607A.8070300@kiilerich.com>
+X-Disclaimer: Geregistreerd bij Kamer van Koophandel Gooi & Eemland onder nr
+	32043579 Registered at the Chamber of Commerce
+User-Agent: Mutt/1.5.21 (2010-09-15)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-Received-From: 145.58.30.184
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,27 +50,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 23 Apr 2012 14:00:37 -0000
+X-List-Received-Date: Mon, 23 Apr 2012 14:26:03 -0000
 
-On 04/23/2012 03:19 PM, Leo Baltus wrote:
-> Hi,
->
-> I just tested with grub2-1.99-13 (fedora16) on an md-device with raid-
-> level 'linear'.
->
-> On grub2-install is says:
+Op 23/04/2012 om 16:00:26 +0200, schreef Mads Kiilerich:
+> On 04/23/2012 03:19 PM, Leo Baltus wrote:
+> >Hi,
+> >
+> >I just tested with grub2-1.99-13 (fedora16) on an md-device with raid-
+> >level 'linear'.
+> >
+> >On grub2-install is says:
+> 
+> Exactly which full command is it that fails?
 
-Exactly which full command is it that fails?
+Im am working from a busybox shell, prepare my disk, mount on /mnt,
+polulate it with rsync, bind mount dev on it and do
 
-What do you have in /boot/grub2/device.map?
+	chroot /mnt grub2-install /dev/sda
+> 
+> What do you have in /boot/grub2/device.map?
+> 
 
-/Mads
+I'm not using a device.map
 
-> error: unsupported RAID level: -1.
-> /sbin/grub2-probe: error: no such disk.
-> Auto-detection of a filesystem of /dev/md0 failed.
->
-> Is this really unsupported?
->
+> 
+> >error: unsupported RAID level: -1.
+> >/sbin/grub2-probe: error: no such disk.
+> >Auto-detection of a filesystem of /dev/md0 failed.
+> >
+> >Is this really unsupported?
+> >
+> 
 
+-- 
+Leo Baltus, internetbeheerder                         /\
+NPO ICT Internet Services                            /NPO/\
+Sumatralaan 45, 1217 GP Hilversum, Filmcentrum, west \  /\/
+beheer@omroep.nl, 035-6773555                         \/
 
