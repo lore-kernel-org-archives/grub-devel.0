@@ -1,46 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1SMKn6-00005i-8F
-	for mharc-grub-devel@gnu.org; Mon, 23 Apr 2012 11:03:00 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:45920)
+	id 1SMKpK-0002NK-2b
+	for mharc-grub-devel@gnu.org; Mon, 23 Apr 2012 11:05:18 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:46337)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <bean123ch@gmail.com>) id 1SMKmy-000057-Tq
-	for grub-devel@gnu.org; Mon, 23 Apr 2012 11:02:59 -0400
+	(envelope-from <phcoder@gmail.com>) id 1SMKpH-0002MV-5F
+	for grub-devel@gnu.org; Mon, 23 Apr 2012 11:05:16 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <bean123ch@gmail.com>) id 1SMKmt-00063i-LY
-	for grub-devel@gnu.org; Mon, 23 Apr 2012 11:02:52 -0400
-Received: from mail-qa0-f48.google.com ([209.85.216.48]:55046)
+	(envelope-from <phcoder@gmail.com>) id 1SMKpB-0007DQ-Ju
+	for grub-devel@gnu.org; Mon, 23 Apr 2012 11:05:14 -0400
+Received: from mail-wi0-f177.google.com ([209.85.212.177]:53082)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <bean123ch@gmail.com>) id 1SMKmt-00063d-FA
-	for grub-devel@gnu.org; Mon, 23 Apr 2012 11:02:47 -0400
-Received: by qam2 with SMTP id 2so1756429qam.0
-	for <grub-devel@gnu.org>; Mon, 23 Apr 2012 08:02:45 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1SMKpB-0007AL-BC
+	for grub-devel@gnu.org; Mon, 23 Apr 2012 11:05:09 -0400
+Received: by wibhj13 with SMTP id hj13so2324637wib.12
+	for <grub-devel@gnu.org>; Mon, 23 Apr 2012 08:05:07 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	bh=RGOVc5EOtQ7YC3WU313hJp5dOOAPDenqDmEqvNf0SWU=;
-	b=bzMabZiHJGGy8MMP4K438cnulC/Y+i2Ma/bmQW7mTsy+5lrgtiIizdPKFEqrxTTY7e
-	nkl/Q2oSm90gxYBJJNbmWT2Dz5L6DaNvO1ZoCESI01hMOYOr+In5smKehZoPVGadlDlt
-	+SNpmzaxwr3LH9XJOItxV3fSQhgxCrTk5FrhajwYVI9KLjKcjPiML+YU8f8Qs6WWHcnW
-	8jXNTMwqgqSifMDxmm1VkKpJj5lsD5nNPrBoG5DWsayyzdTsJjybWl8u0YXqesxiaEdZ
-	ZSwGcDksVZ+VVzBStsBItKerASZYAlsYLbUnuNboGU/4xwkboVvdWkYU8Q0NFljqB7PJ
-	ZXyg==
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	bh=k/SCyMSN0zyyeGQuq32kG19iqrGIg/CZtKV3GThX9qs=;
+	b=unhaYfYnAYQ76FSQ1xrE0MMx/zaZwyohrkRv+4pm/GqpEdXb4JRNI8btUBNHtEByPu
+	eGNBNSjtgRk+yTd1uDl7KhfbcqjGZ9a0gSMb6zyg08+Ms91gBu+CRplFWoxt70SLdkky
+	Aky5wvVP2OL/P2aptMUy3+z011Tm+aATPLUS5ZIsUOjYVvQEBkJANfHJ0oQ6ZFCpIIdj
+	RqtZU7Po/P8hoz0mxbvjxlhMCAuYKxeDkheYg4+UHzXvA5EaQmYTT/Xu19c95249TBws
+	ar46pv3LNYNt2G9D3oYD8NYWhmsbZhYv0ogP3YndnguSXxPvd1FXPsK3KstDwuNsUDF4
+	1AbQ==
+Received: by 10.180.81.166 with SMTP id b6mr22295079wiy.0.1335193507364;
+	Mon, 23 Apr 2012 08:05:07 -0700 (PDT)
+Received: from debian.x201.phnet (1-234.197-178.cust.bluewin.ch.
+	[178.197.234.1])
+	by mx.google.com with ESMTPS id j3sm35931777wiw.1.2012.04.23.08.05.04
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Mon, 23 Apr 2012 08:05:06 -0700 (PDT)
+Message-ID: <4F956F96.6030502@gmail.com>
+Date: Mon, 23 Apr 2012 17:04:54 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:10.0.3) Gecko/20120329 Icedove/10.0.3
 MIME-Version: 1.0
-Received: by 10.224.182.75 with SMTP id cb11mr10639848qab.26.1335193365778;
-	Mon, 23 Apr 2012 08:02:45 -0700 (PDT)
-Received: by 10.229.35.9 with HTTP; Mon, 23 Apr 2012 08:02:45 -0700 (PDT)
-In-Reply-To: <20120423142543.GD31280@omroep.nl>
-References: <20120423131942.GB31280@omroep.nl> <4F95607A.8070300@kiilerich.com>
-	<20120423142543.GD31280@omroep.nl>
-Date: Mon, 23 Apr 2012 23:02:45 +0800
-Message-ID: <CAF-6-Q17QqLYLeyRXUkgnVsgd56k9yAtOQV24duN1FkMxp2T0Q@mail.gmail.com>
-Subject: Re: grub2 md-linear unsupported?
-From: Bean <bean123ch@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
+To: grub-devel@gnu.org
+Subject: Re: [PATCH] bug fix for ntfs
+References: <CAF-6-Q2=O+waSt9jaWvEzMHj5iHRBFP7TejncQ8n-S6X4Weuqw@mail.gmail.com>
+In-Reply-To: <CAF-6-Q2=O+waSt9jaWvEzMHj5iHRBFP7TejncQ8n-S6X4Weuqw@mail.gmail.com>
+X-Enigmail-Version: 1.4
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig38E11D1238720CE07FF3B930"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 209.85.216.48
+X-Received-From: 209.85.212.177
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -53,54 +61,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 23 Apr 2012 15:02:59 -0000
+X-List-Received-Date: Mon, 23 Apr 2012 15:05:16 -0000
 
-Hi,
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig38E11D1238720CE07FF3B930
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-I believe it only support raid level 0/1/4/5/6/10. It's easy to add
-linear support, but i guess grub2 is currently in frozen state so you
-might need to wait a bit.
-
-On Mon, Apr 23, 2012 at 10:25 PM, Leo Baltus
-<Leo.Baltus+grub2@tech.omroep.nl> wrote:
-> Op 23/04/2012 om 16:00:26 +0200, schreef Mads Kiilerich:
->> On 04/23/2012 03:19 PM, Leo Baltus wrote:
->> >Hi,
->> >
->> >I just tested with grub2-1.99-13 (fedora16) on an md-device with raid-
->> >level 'linear'.
->> >
->> >On grub2-install is says:
->>
->> Exactly which full command is it that fails?
+On 23.04.2012 16:41, Bean wrote:
+> Hi all,
 >
-> Im am working from a busybox shell, prepare my disk, mount on /mnt,
-> polulate it with rsync, bind mount dev on it and do
+> This patch fix three issues:
 >
-> =A0 =A0 =A0 =A0chroot /mnt grub2-install /dev/sda
->>
->> What do you have in /boot/grub2/device.map?
->>
+> 1, In ntfsdoc, it says namespace =3D 0 means POSIX and it's case
+> sensitive. However, i found out this is not sure in Windows 7 as some
+> system directory use this value as well. Now i ignore this flag and
+> treat all files in ntfs as case insensitive.
+This would be wrong. It's cert=D0=B0inly possible to create files differi=
+ng
+only in case in POSIX namespace, so it's case-sensitive. If some system
+directory uses this namespace it's case-sensitive
+> 2, Previous version doesn't return blocklist information for small
+> files embed in MFT, this patch fixes it. For example, create a
+> 512-byte file test in ntfs and try this command:
 >
-> I'm not using a device.map
+> grub-fstest /ntfs.img blocklist /test
+It looks like this part of patch has issues. Like that it doesn't handle
+the case when the read is split across 2 sectors or if MFT entry is at
+offset >=3D1024. Or that it adds some checks (like "invalid mft offset")
+which weren't there previously and which would make GRUB bail out on
+weird FS even if user doesn't want blocklists.
+AFAIR MFT is duplicated and so we can't just overwrite it, also MFT can
+more easily change place. In such cases we intentionally skip the
+blocklists (like we do for ZFS and BtrFS). In any case I feel like this
+part shouldn't go it until after 2.00 as it doesn't fix any end-user
+problem (blocklists for embed files would be rejected by any of
+blocklist users, other than blocklist command) and it may cause new
+problems.
+> 3, Missing break in switch statement in grub-fstest
+Will commit this part shortly.
 >
->>
->> >error: unsupported RAID level: -1.
->> >/sbin/grub2-probe: error: no such disk.
->> >Auto-detection of a filesystem of /dev/md0 failed.
->> >
->> >Is this really unsupported?
->> >
->>
->
-> --
-> Leo Baltus, internetbeheerder =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0=
- =A0 /\
-> NPO ICT Internet Services =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0=
- =A0 =A0/NPO/\
-> Sumatralaan 45, 1217 GP Hilversum, Filmcentrum, west \ =A0/\/
-> beheer@omroep.nl, 035-6773555 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0=
- =A0 \/
 >
 > _______________________________________________
 > Grub-devel mailing list
@@ -108,8 +108,25 @@ On Mon, Apr 23, 2012 at 10:25 PM, Leo Baltus
 > https://lists.gnu.org/mailman/listinfo/grub-devel
 
 
-
 --=20
-Best wishes
-Bean
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
+
+
+
+--------------enig38E11D1238720CE07FF3B930
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.12 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+
+iF4EAREKAAYFAk+Vb58ACgkQNak7dOguQgk/zwEAreq8xJfQRZR9VItA/FMcN5wL
+jyU5dRZIR1C8ORZ8Ad0A/2l2yjjILH/LhQi7KfMndb17gvdpz7SMtHZdZN+XQ0jd
+=8Nqq
+-----END PGP SIGNATURE-----
+
+--------------enig38E11D1238720CE07FF3B930--
 
