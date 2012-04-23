@@ -1,36 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1SN2z1-0007SI-Tp
-	for mharc-grub-devel@gnu.org; Wed, 25 Apr 2012 10:14:15 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:45362)
+	id 1SN4co-0005oG-Qg
+	for mharc-grub-devel@gnu.org; Wed, 25 Apr 2012 11:59:26 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:55844)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mail@jomammele.de>) id 1SN2yN-0004z2-VJ
-	for grub-devel@gnu.org; Wed, 25 Apr 2012 10:14:14 -0400
+	(envelope-from <jeffrey.sheinberg@gmail.com>) id 1SN4ci-0005lf-CF
+	for grub-devel@gnu.org; Wed, 25 Apr 2012 11:59:25 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <mail@jomammele.de>) id 1SN2ic-0001OZ-Ky
-	for grub-devel@gnu.org; Wed, 25 Apr 2012 09:57:37 -0400
-Received: from smtprelay06.ispgateway.de ([80.67.31.104]:37591)
+	(envelope-from <jeffrey.sheinberg@gmail.com>) id 1SN4cc-0005f6-7c
+	for grub-devel@gnu.org; Wed, 25 Apr 2012 11:59:19 -0400
+Received: from mail-qa0-f41.google.com ([209.85.216.41]:62791)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mail@jomammele.de>) id 1SN2ic-0001Nf-Au
-	for grub-devel@gnu.org; Wed, 25 Apr 2012 09:57:18 -0400
-Received: from [88.67.16.117] (helo=[192.168.1.11])
-	by smtprelay06.ispgateway.de with esmtpsa (TLSv1:AES256-SHA:256)
-	(Exim 4.68) (envelope-from <mail@jomammele.de>) id 1SN1FZ-0007f4-Lr
-	for grub-devel@gnu.org; Wed, 25 Apr 2012 14:23:14 +0200
-Message-ID: <4F97ECBF.6010500@jomammele.de>
-Date: Wed, 25 Apr 2012 14:23:27 +0200
-From: Joachim Mammele <mail@jomammele.de>
-User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64;
-	rv:11.0) Gecko/20120327 Thunderbird/11.0.1
-MIME-Version: 1.0
+	(envelope-from <jeffrey.sheinberg@gmail.com>) id 1SN4cc-0005et-12
+	for grub-devel@gnu.org; Wed, 25 Apr 2012 11:59:14 -0400
+Received: by qabg27 with SMTP id g27so1535423qab.0
+	for <grub-devel@gnu.org>; Wed, 25 Apr 2012 08:59:11 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=sender:from:resent-from:resent-date:resent-message-id:resent-to
+	:date:to:subject:message-id:mail-followup-to:references:mime-version
+	:content-type:content-disposition:in-reply-to:user-agent;
+	bh=/rVZBq9kmZfLOB5TC6/eYO36R47oJugwRvgg5redSwM=;
+	b=D8kpS/gXRIeMT7jk+cljwgqDL7H0TYZDNgrdnxFAwFhGdRkfy6Z2k0lmTIrWafw/Ej
+	pzf04NWCg9EyL56dKP5G7KeaC1ys93mGLOJDpREUZwPwpo4sbZzZIrBoKlUvMrEPasmr
+	rsrZknGOpEWVDC2amRVs1ovXA1KlWRiR9sERRiDDH8aaNwhNQ09kMjuHFOJbnQhEYTJV
+	bIK7DLIk0ZTsOLjb7IEtrSAm4YrCvaQ+qtN+5mHySgBiMJC8gUiQ/IX5/pglyw2o23PN
+	naxhZyTk+IYpDB/qJRIkAUNbLm3Bbq7vC2vD43jmkihfF24WEogEpBA89wAnqcFbSYKp
+	KpLg==
+Received: by 10.224.179.201 with SMTP id br9mr2571449qab.34.1335369551497;
+	Wed, 25 Apr 2012 08:59:11 -0700 (PDT)
+Received: from l2.bsrd.net (pool-96-246-16-16.nycmny.fios.verizon.net.
+	[96.246.16.16])
+	by mx.google.com with ESMTPS id df8sm883282qab.6.2012.04.25.08.59.10
+	(version=TLSv1/SSLv3 cipher=AES128-SHA);
+	Wed, 25 Apr 2012 08:59:11 -0700 (PDT)
+Sender: Jeffrey Sheinberg <jeffrey.sheinberg@gmail.com>
+From: jeff@bsrd.net
+Received: by l2.bsrd.net (Postfix, from userid 1001)
+	id 4DE17379; Wed, 25 Apr 2012 11:59:09 -0400 (EDT)
+Resent-From: Jeffrey Sheinberg <jeff@l2.bsrd.net>
+Resent-Date: Wed, 25 Apr 2012 11:59:09 -0400
+Resent-Message-ID: <20120425155909.GB8929@l2.bsrd.net>
+Resent-To: grub-devel@gnu.org
+Date: Mon, 23 Apr 2012 16:02:00 -0400
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: using a new grub command
-References: <4F97C800.5000307@jomammele.de> <4F97CAA3.6010100@gmail.com>
-In-Reply-To: <4F97CAA3.6010100@gmail.com>
-Content-Type: multipart/alternative;
-	boundary="------------050309050109000004000803"
-X-Df-Sender: bWFpbEBqb21hbW1lbGUuZGU=
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-X-Received-From: 80.67.31.104
+Subject: Re: [PATCH] bug fix for ntfs
+Message-ID: <20120423200200.GA5450@l2.bsrd.net>
+Mail-Followup-To: The development of GNU GRUB <grub-devel@gnu.org>
+References: <CAF-6-Q2=O+waSt9jaWvEzMHj5iHRBFP7TejncQ8n-S6X4Weuqw@mail.gmail.com>
+	<4F956F96.6030502@gmail.com>
+	<CAF-6-Q0BtFC6S0fdoUz+yRL=NGVzHBAduHcgE2OJfLBLEPJ-RA@mail.gmail.com>
+	<4F957816.9030104@gmail.com>
+	<CAF-6-Q0RSmZfx1hYShNjhi=eG_Dkn=8NBDB+FehEsnxv5Gj5_g@mail.gmail.com>
+	<4F9583E7.8060500@gmail.com>
+	<CAF-6-Q1nXp8e2aEuXBDxdLJ3V_fiSABP9k0LVfc4UQB5311=Sg@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAF-6-Q1nXp8e2aEuXBDxdLJ3V_fiSABP9k0LVfc4UQB5311=Sg@mail.gmail.com>
+User-Agent: Mutt/1.5.21 (2010-09-15)
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 209.85.216.41
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -43,96 +72,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 25 Apr 2012 14:14:14 -0000
+X-List-Received-Date: Wed, 25 Apr 2012 15:59:25 -0000
+Message-ID: <20120423200200.Ifjb0vq9mZKr0Nm376ZaC-nDbcKQgKKKEXiHWGHjH9A@z>
 
-This is a multi-part message in MIME format.
---------------050309050109000004000803
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
+On Tue, Apr 24, 2012 at 12:54:03AM +0800, Bean wrote:
 
-Thank you.
+> Actually there is no problem. Windows 7 stores boot files in one
+> partition and system files in another, so you won't find Windows
+> directory in the boot partition. I constantly forget about it.
+ 
+One cannot assume that the Windows 7 bootmgr files are stored on a
+partition that is different from the Windows 7 system files.
 
-With this I want to assign the value that was returned by checkfrontkeys 
-to checkfrontkeysresult in order to echo it in the next line (and later 
-on work with in doing some if(checkfrontkeysresult == "0x12")...
-And what do I need to change in grub.cfg in order to call hello.
-Would the command "hello" be enough or do I need also a "insmod hello"?
-
-
-Am 25.04.2012 11:57, schrieb Vladimir '?-coder/phcoder' Serbinenko:
-> On 25.04.2012 11:46, Joachim Mammele wrote:
->> checkfrontkeysresult = checkfrontkeys;
-> There is no such syntax in neither bash nor GRUB
-> Look at hello.c as to how make a command.
->
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
-
+If there is no existing primary partition on the boot drive that
+contains the bootmgr files, and if the installer is directed to install
+to an existing primary partition on that same boot drive, then the
+bootmgr files and the system files will both be installed to that
+existing partition.
 
 -- 
-Joachim Mammele
-Egelhaafstrasse 3
-70565 Stuttgart
-Mobil: 0162/4603792
-E-Mail: mail@jomammele.de
+Jeffrey Sheinberg
 
-
---------------050309050109000004000803
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-
-<html>
-  <head>
-    <meta content="text/html; charset=ISO-8859-1"
-      http-equiv="Content-Type">
-  </head>
-  <body bgcolor="#FFFFFF" text="#000000">
-    Thank you.<br>
-    <br>
-    With this I want to assign the value that was returned by
-    checkfrontkeys to checkfrontkeysresult in order to echo it in the
-    next line (and later on work with in doing some
-    if(checkfrontkeysresult == "0x12")...<br>
-    And what do I need to change in grub.cfg in order to call hello.<br>
-    Would the command "hello" be enough or do I need also a "insmod
-    hello"?<br>
-    <br>
-    <br>
-    Am 25.04.2012 11:57, schrieb Vladimir '&#966;-coder/phcoder' Serbinenko:
-    <blockquote cite="mid:4F97CAA3.6010100@gmail.com" type="cite">
-      <pre wrap="">On 25.04.2012 11:46, Joachim Mammele wrote:
-</pre>
-      <blockquote type="cite">
-        <pre wrap="">checkfrontkeysresult = checkfrontkeys;
-</pre>
-      </blockquote>
-      <pre wrap="">There is no such syntax in neither bash nor GRUB
-Look at hello.c as to how make a command.
-
-</pre>
-      <br>
-      <fieldset class="mimeAttachmentHeader"></fieldset>
-      <br>
-      <pre wrap="">_______________________________________________
-Grub-devel mailing list
-<a class="moz-txt-link-abbreviated" href="mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a>
-<a class="moz-txt-link-freetext" href="https://lists.gnu.org/mailman/listinfo/grub-devel">https://lists.gnu.org/mailman/listinfo/grub-devel</a>
-</pre>
-    </blockquote>
-    <br>
-    <br>
-    <pre class="moz-signature" cols="72">-- 
-Joachim Mammele
-Egelhaafstrasse 3
-70565 Stuttgart
-Mobil: 0162/4603792
-E-Mail: <a class="moz-txt-link-abbreviated" href="mailto:mail@jomammele.de">mail@jomammele.de</a></pre>
-  </body>
-</html>
-
---------------050309050109000004000803--
 
