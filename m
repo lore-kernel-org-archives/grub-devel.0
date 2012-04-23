@@ -1,34 +1,45 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1SMMcn-0005e9-Li
-	for mharc-grub-devel@gnu.org; Mon, 23 Apr 2012 13:00:29 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:51790)
+	id 1SMPSd-0003k7-QJ
+	for mharc-grub-devel@gnu.org; Mon, 23 Apr 2012 16:02:11 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:37715)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <bean123ch@gmail.com>) id 1SMMcl-0005ds-9B
-	for grub-devel@gnu.org; Mon, 23 Apr 2012 13:00:28 -0400
+	(envelope-from <jeffrey.sheinberg@gmail.com>) id 1SMPSa-0003jm-9D
+	for grub-devel@gnu.org; Mon, 23 Apr 2012 16:02:10 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <bean123ch@gmail.com>) id 1SMMcg-0000j2-86
-	for grub-devel@gnu.org; Mon, 23 Apr 2012 13:00:26 -0400
-Received: from mail-qc0-f169.google.com ([209.85.216.169]:51809)
+	(envelope-from <jeffrey.sheinberg@gmail.com>) id 1SMPSY-0001SQ-Fx
+	for grub-devel@gnu.org; Mon, 23 Apr 2012 16:02:07 -0400
+Received: from mail-qa0-f48.google.com ([209.85.216.48]:37323)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <bean123ch@gmail.com>) id 1SMMcg-0000hW-0q
-	for grub-devel@gnu.org; Mon, 23 Apr 2012 13:00:22 -0400
-Received: by qcsd16 with SMTP id d16so8167004qcs.0
-	for <grub-devel@gnu.org>; Mon, 23 Apr 2012 10:00:20 -0700 (PDT)
+	(envelope-from <jeffrey.sheinberg@gmail.com>) id 1SMPSY-0001RS-9D
+	for grub-devel@gnu.org; Mon, 23 Apr 2012 16:02:06 -0400
+Received: by qam2 with SMTP id 2so1998777qam.0
+	for <grub-devel@gnu.org>; Mon, 23 Apr 2012 13:02:03 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	bh=AXlWItwwZXjfxMtjMB8R6DuMqYncki91Rr5EDOC4HN4=;
-	b=SuD73OQ2gstycRDZTKtqUHDv4uQpL+LGX4gm9su5LEHP6BLtxSb5ATI5rrxs9K3lQD
-	PIcjPnnK7F2NJY+ylg6br/kR5wBsmTxw7oxF4SMdcXEbI40tvFvh7vDsseTj4Jn5KGTD
-	+xKyWAbfBmsd7wUXC9+llX9bPDBVT3rbnJ8J+CLB/bfqbikdHJRKYbTqpQFO7d1FFHUS
-	Tq98ZTgk8pN+nXkh2dqslwqti0+y7aGPaUZ+X+o0YKjWdyJBk+5fJbD2Xqw7WyDqRPNo
-	PtVcHzadlUE0rkDViyD75wlYzjuLdl+UIcENWK1XLnIFJc4BtarzbWnwm4asLF+psmeV
-	GpdA==
-MIME-Version: 1.0
-Received: by 10.224.185.201 with SMTP id cp9mr14486256qab.91.1335200420313;
-	Mon, 23 Apr 2012 10:00:20 -0700 (PDT)
-Received: by 10.229.35.9 with HTTP; Mon, 23 Apr 2012 10:00:20 -0700 (PDT)
-In-Reply-To: <CAF-6-Q1nXp8e2aEuXBDxdLJ3V_fiSABP9k0LVfc4UQB5311=Sg@mail.gmail.com>
+	h=sender:date:to:subject:message-id:mail-followup-to:references
+	:mime-version:content-type:content-disposition:in-reply-to
+	:user-agent:from;
+	bh=/rVZBq9kmZfLOB5TC6/eYO36R47oJugwRvgg5redSwM=;
+	b=ZSagYxUYCzCaiPLwMZtnpR6uCc3YN+tRJH8+mdAXrlPnkH2xfhot5L6u27Rwnklvfx
+	xWrmF0cIyNdQpqZncm3lsvnnrP2kpgEnTGTYmjMc+yrpw4D0NaQfkuDRDbT4GDeH9yEJ
+	3VnXtA0UV5tmHELKpWiydl9aCGJE6OpP1O/dEM3F5o5xPg7UULPU3roH9O7ZB8MYu1nx
+	WCu5rYRb9FByVPTJYsvR1mOL7vAIhst+IL9gH2dc3xhjY6zjKpdScW6OQXsS6C1JacI7
+	NoLlrUmDKKCLHap8lf6ANpG248/70BM8NfKwsVaxTgbr/siAQA9U/U9cKNkFk8lwsKEL
+	aahA==
+Received: by 10.229.135.202 with SMTP id o10mr4550860qct.84.1335211323765;
+	Mon, 23 Apr 2012 13:02:03 -0700 (PDT)
+Received: from l2.bsrd.net (pool-173-56-7-120.nycmny.fios.verizon.net.
+	[173.56.7.120])
+	by mx.google.com with ESMTPS id i8sm23293117qap.0.2012.04.23.13.02.01
+	(version=TLSv1/SSLv3 cipher=AES128-SHA);
+	Mon, 23 Apr 2012 13:02:02 -0700 (PDT)
+Sender: Jeffrey Sheinberg <jeffrey.sheinberg@gmail.com>
+Received: by l2.bsrd.net (Postfix, from userid 1001)
+	id A9DF837F; Mon, 23 Apr 2012 16:02:00 -0400 (EDT)
+Date: Mon, 23 Apr 2012 16:02:00 -0400
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH] bug fix for ntfs
+Message-ID: <20120423200200.GA5450@l2.bsrd.net>
+Mail-Followup-To: The development of GNU GRUB <grub-devel@gnu.org>
 References: <CAF-6-Q2=O+waSt9jaWvEzMHj5iHRBFP7TejncQ8n-S6X4Weuqw@mail.gmail.com>
 	<4F956F96.6030502@gmail.com>
 	<CAF-6-Q0BtFC6S0fdoUz+yRL=NGVzHBAduHcgE2OJfLBLEPJ-RA@mail.gmail.com>
@@ -36,16 +47,15 @@ References: <CAF-6-Q2=O+waSt9jaWvEzMHj5iHRBFP7TejncQ8n-S6X4Weuqw@mail.gmail.com>
 	<CAF-6-Q0RSmZfx1hYShNjhi=eG_Dkn=8NBDB+FehEsnxv5Gj5_g@mail.gmail.com>
 	<4F9583E7.8060500@gmail.com>
 	<CAF-6-Q1nXp8e2aEuXBDxdLJ3V_fiSABP9k0LVfc4UQB5311=Sg@mail.gmail.com>
-Date: Tue, 24 Apr 2012 01:00:20 +0800
-Message-ID: <CAF-6-Q15cDGb18b6pdJhxEtfg2nRr_qcHe0Awau58_ADaq9kHw@mail.gmail.com>
-Subject: Re: [PATCH] bug fix for ntfs
-From: Bean <bean123ch@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAF-6-Q1nXp8e2aEuXBDxdLJ3V_fiSABP9k0LVfc4UQB5311=Sg@mail.gmail.com>
+User-Agent: Mutt/1.5.21 (2010-09-15)
+From: jeff@bsrd.net (Jeffrey Sheinberg)
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 209.85.216.169
+X-Received-From: 209.85.216.48
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -58,24 +68,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 23 Apr 2012 17:00:28 -0000
+X-List-Received-Date: Mon, 23 Apr 2012 20:02:10 -0000
 
-Hi,
+On Tue, Apr 24, 2012 at 12:54:03AM +0800, Bean wrote:
 
-2012/4/24 Bean <bean123ch@gmail.com>:
-> BTW, I think i understand how this flag works. If the file is
-> installed by Windows and not writable, it has a TrustedInstaller
-> security descriptor and namespace is set =A0to 0, for example
-> C:\Windows\notepad.exe. If the file is modified, there is no
-> TrustedInstaller descriptor and namespace is set to 1, such as
-> C:\Windows\win.ini. It seems this flag is not used for unix namespace
-> anymore.
+> Actually there is no problem. Windows 7 stores boot files in one
+> partition and system files in another, so you won't find Windows
+> directory in the boot partition. I constantly forget about it.
+ 
+One cannot assume that the Windows 7 bootmgr files are stored on a
+partition that is different from the Windows 7 system files.
 
-Oh, C:\Windows\notepad.exe also set namespace =3D 0, but files created
-after installation set namespace =3D 1, like
-C:\Windows\WindowsUpdate.log
+If there is no existing primary partition on the boot drive that
+contains the bootmgr files, and if the installer is directed to install
+to an existing primary partition on that same boot drive, then the
+bootmgr files and the system files will both be installed to that
+existing partition.
 
---=20
-Best wishes
-Bean
+-- 
+Jeffrey Sheinberg
+
 
