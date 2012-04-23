@@ -1,42 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1SM6kI-00047X-PC
-	for mharc-grub-devel@gnu.org; Sun, 22 Apr 2012 20:03:10 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:39895)
+	id 1SMBks-0005ao-R9
+	for mharc-grub-devel@gnu.org; Mon, 23 Apr 2012 01:24:06 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:42353)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <karthikkrishna2012@gmail.com>) id 1SM1qg-0005ie-HG
-	for grub-devel@gnu.org; Sun, 22 Apr 2012 14:49:27 -0400
+	(envelope-from <lists@colorremedies.com>) id 1SMBkq-0005aQ-FR
+	for grub-devel@gnu.org; Mon, 23 Apr 2012 01:24:05 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <karthikkrishna2012@gmail.com>) id 1SM1qe-00043v-KD
-	for grub-devel@gnu.org; Sun, 22 Apr 2012 14:49:26 -0400
-Received: from mail-iy0-f169.google.com ([209.85.210.169]:37650)
+	(envelope-from <lists@colorremedies.com>) id 1SMBko-0001Mp-Df
+	for grub-devel@gnu.org; Mon, 23 Apr 2012 01:24:04 -0400
+Received: from qmta04.emeryville.ca.mail.comcast.net ([76.96.30.40]:59162)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <karthikkrishna2012@gmail.com>) id 1SM1qe-00043k-CF
-	for grub-devel@gnu.org; Sun, 22 Apr 2012 14:49:24 -0400
-Received: by iajr24 with SMTP id r24so19507565iaj.0
-	for <grub-devel@gnu.org>; Sun, 22 Apr 2012 11:49:21 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:from:date:message-id:subject:to:content-type;
-	bh=KCjpoSwaHbAL29kKWtA/MH4aY/dNIp1s7DShZfUOI8E=;
-	b=ZMyQE0Difg1H/5TlIdBfM1PGz4fFdVtjGX6J8jXzMEYp8GFOLLveT0HBDSv7C4xnX2
-	lnyJfmzXnZ+NnmRVXNhrSftMl5yjVorPTG1vD4YJKjVWa7gjSjh0F2OHXfu3p9WfAc0C
-	77XsdaF5++9Rxa2Bps9znuKWA3eyqVlOSngclvjlBuJXS8wotKxHmxDJa1OVW13Mndju
-	VLwZjKOmY55g/K/zCO3yaT6hlKpbZgr4Obe9vH6Q12Ak0b797Ajo3caSPCJMHfBQ1B4B
-	3GEagcQQEjmBgeKhNjooYRkwiFqn0vLup3OzedfRsddZcH4QFvQ+iD8jnwD95pARRewR
-	wAzg==
-Received: by 10.50.157.164 with SMTP id wn4mr4439014igb.2.1335120561579; Sun,
-	22 Apr 2012 11:49:21 -0700 (PDT)
-MIME-Version: 1.0
-Received: by 10.231.138.74 with HTTP; Sun, 22 Apr 2012 11:49:01 -0700 (PDT)
-From: Karthik Krishna <karthikkrishna2012@gmail.com>
-Date: Mon, 23 Apr 2012 00:19:01 +0530
-Message-ID: <CAAHgbjqi-e2yKwu9UnarWi1rEnU4LXC7nkDgoghRjuWO8gB1oA@mail.gmail.com>
-Subject: Some suggestions for improvements in GRUB
-To: grub-devel@gnu.org
-Content-Type: multipart/alternative; boundary=e89a8f235a27ce283204be48fa49
+	(envelope-from <lists@colorremedies.com>) id 1SMBko-0001Lx-4o
+	for grub-devel@gnu.org; Mon, 23 Apr 2012 01:24:02 -0400
+Received: from omta04.emeryville.ca.mail.comcast.net ([76.96.30.35])
+	by qmta04.emeryville.ca.mail.comcast.net with comcast
+	id 1HPh1j0050lTkoCA4HPy91; Mon, 23 Apr 2012 05:23:58 +0000
+Received: from [192.168.1.145] ([24.9.202.143])
+	by omta04.emeryville.ca.mail.comcast.net with comcast
+	id 1HPw1j00e368SEo8QHPxL6; Mon, 23 Apr 2012 05:23:58 +0000
+Content-Type: text/plain; charset=us-ascii
+Mime-Version: 1.0 (Apple Message framework v1084)
+Subject: Re: Some suggestions for improvements in GRUB
+From: Chris Murphy <lists@colorremedies.com>
+In-Reply-To: <CAAHgbjqi-e2yKwu9UnarWi1rEnU4LXC7nkDgoghRjuWO8gB1oA@mail.gmail.com>
+Date: Sun, 22 Apr 2012 23:23:56 -0600
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <C63F7EDB-9660-4EBA-92F0-DF940D8938B8@colorremedies.com>
+References: <CAAHgbjqi-e2yKwu9UnarWi1rEnU4LXC7nkDgoghRjuWO8gB1oA@mail.gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+X-Mailer: Apple Mail (2.1084)
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 209.85.210.169
-X-Mailman-Approved-At: Sun, 22 Apr 2012 20:03:07 -0400
+X-Received-From: 76.96.30.40
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -49,78 +44,66 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 22 Apr 2012 18:49:28 -0000
+X-List-Received-Date: Mon, 23 Apr 2012 05:24:05 -0000
 
---e89a8f235a27ce283204be48fa49
-Content-Type: text/plain; charset=ISO-8859-1
 
-Hi there,
+On Apr 22, 2012, at 12:49 PM, Karthik Krishna wrote:
 
-I am an engineering student from India. I have been using Linux Distros for
-some time. With its varied uses i have come to like GRUB very much. But i
-wish to say that there are certain things that are not user friendly and
-needs a bit of change.
+> Hi there,
+>=20
+> I am an engineering student from India. I have been using Linux =
+Distros for some time. With its varied uses i have come to like GRUB =
+very much. But i wish to say that there are certain things that are not =
+user friendly and needs a bit of change.
+>=20
+> First of all, if a drive is deleted or edited using any partition =
+manager, GRUB does not know anything about it. And so in the ensuing =
+part of booting, it shows a boot error. i have been seeing this as my =
+friends keep coming to me to "FIX" their boot. The problem lies in =
+GRUB's steep learning curve in the  fixing department. when the grub =
+error screen comes up, one has to come up with a plan to go to the =
+internet and see the required grub error codes and relevant data to fix =
+it. Thereby restoring grubs working.  But the thing is you need an =
+another PC/laptop with a working internet to see the codes or relevant =
+data. i have been doing this for some time. i see that people who wish =
+to use Linux have a hard time using it fully, especially when it comes =
+to its boot-loader.
+>=20
+> The onset of boot-loader problems really bogs down the motivation to =
+move forward.
+>=20
+> So I wish to develop GRUB a bit so that it may be easy to use even in =
+the case of error handling. I just dont know where to start. I know =
+assembly, a bit of c and c++. I have heard of nasm and used gcc. So how =
+do i develop it? I wanted to make a code that automatically detects =
+partitions and checks it with a library of partitions to see if it has =
+been changed or not. So that way the user is given the freedom of not =
+doing anything rather letting GRUB doing the work for the user. i can =
+develop the code using a simple algorithm. i want to make grub more =
+smarter when it comes to handling errors and freeing the user.
 
-First of all, if a drive is deleted or edited using any partition manager,
-GRUB does not know anything about it. And so in the ensuing part of
-booting, it shows a boot error. i have been seeing this as my friends keep
-coming to me to "FIX" their boot. The problem lies in GRUB's steep learning
-curve in the  fixing department. when the grub error screen comes up, one
-has to come up with a plan to go to the internet and see the required grub
-error codes and relevant data to fix it. Thereby restoring grubs working.
-But the thing is you need an another PC/laptop with a working internet to
-see the codes or relevant data. i have been doing this for some time. i see
-that people who wish to use Linux have a hard time using it fully,
-especially when it comes to its boot-loader.
 
-The onset of boot-loader problems really bogs down the motivation to move
-forward.
+Brilliant.=20
 
-So I wish to develop GRUB a bit so that it may be easy to use even in the
-case of error handling. I just dont know where to start. I know assembly, a
-bit of c and c++. I have heard of nasm and used gcc. So how do i develop
-it? I wanted to make a code that automatically detects partitions and
-checks it with a library of partitions to see if it has been changed or
-not. So that way the user is given the freedom of not doing anything rather
-letting GRUB doing the work for the user. i can develop the code using a
-simple algorithm. i want to make grub more smarter when it comes to
-handling errors and freeing the user.
+I've been wondering if it's possible to get the existing grub-mkconfig =
+script and os-prober code, etc. wrapped into a GRUB module, and have it =
+dynamically create a grub.cfg at boot time. It would not need to write =
+out a grub.cfg, but use it as a "master" cfg, while incorporating any =
+located grub.cfg on-disk in a separate menu. That way, there's both.=20
 
-Karthik Krishna
+But I agree, I know way way way way too much about GRUB to get reliable =
+booting. mkconfig is leap years beyond the asylum of having to hand =
+write menu.lst but even more automatic is better.
 
---e89a8f235a27ce283204be48fa49
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
+For UEFI systems, I think GRUB2 is way too complicated, IMO. "All" =
+that's needed there is a way to make up for the fact so many UEFI =
+implementations have no interface to choose the bootloader for other =
+OS's. And a prettier menu, kinda like rEFIt (now rEFInd) or the way =
+Apple does it, for basic mode UI would be so much of a better =
+experience. Fine, have an advanced menu to get to for people who need a =
+GRUB prompt, but I don't think most users need to be interacting with =
+GRUB as much as they have been historically.
 
-Hi there,<br><br>I am an engineering student from India. I have been using =
-Linux Distros for some time. With its varied uses i have come to like GRUB =
-very much. But i wish to say that there are certain things that are not use=
-r friendly and needs a bit of change.<br>
 
-<br>First of all, if a drive is deleted or edited using any partition manag=
-er, GRUB does not know anything about it. And so in the ensuing part of boo=
-ting, it shows a boot error. i have been seeing this as my friends keep com=
-ing to me to &quot;FIX&quot; their boot. The problem lies in GRUB&#39;s ste=
-ep learning curve in the=A0 fixing department. when the grub error screen c=
-omes up, one has to come up with a plan to go to the internet and see the r=
-equired grub error codes and relevant data to fix it. Thereby restoring gru=
-bs working.=A0 But the thing is you need an another PC/laptop with a workin=
-g internet to see the codes or relevant data. i have been doing this for so=
-me time. i see that people who wish to use Linux have a hard time using it =
-fully, especially when it comes to its boot-loader.<br>
-
-<br>The onset of boot-loader problems really bogs down the motivation to mo=
-ve forward.<br><br>So I wish to develop GRUB a bit so that it may be easy t=
-o use even in the case of error handling. I just dont know where to start. =
-I know assembly, a bit of c and c++. I have heard of nasm and used gcc. So =
-how do i develop it? I wanted to make a code that automatically detects par=
-titions and checks it with a library of partitions to see if it has been ch=
-anged or not. So that way the user is given the freedom of not doing anythi=
-ng rather letting GRUB doing the work for the user. i can develop the code =
-using a simple algorithm. i want to make grub more smarter when it comes to=
- handling errors and freeing the user.<br>
-
-<br clear=3D"all">Karthik Krishna <br><br>
-
---e89a8f235a27ce283204be48fa49--
+Chris Murphy=
 
