@@ -1,41 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1SMKSF-0006Xm-2Q
-	for mharc-grub-devel@gnu.org; Mon, 23 Apr 2012 10:41:27 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:53638)
+	id 1SMKn6-00005i-8F
+	for mharc-grub-devel@gnu.org; Mon, 23 Apr 2012 11:03:00 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:45920)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <bean123ch@gmail.com>) id 1SMKS8-0006XD-OG
-	for grub-devel@gnu.org; Mon, 23 Apr 2012 10:41:25 -0400
+	(envelope-from <bean123ch@gmail.com>) id 1SMKmy-000057-Tq
+	for grub-devel@gnu.org; Mon, 23 Apr 2012 11:02:59 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <bean123ch@gmail.com>) id 1SMKS6-00075A-Cm
-	for grub-devel@gnu.org; Mon, 23 Apr 2012 10:41:20 -0400
-Received: from mail-qa0-f41.google.com ([209.85.216.41]:42130)
+	(envelope-from <bean123ch@gmail.com>) id 1SMKmt-00063i-LY
+	for grub-devel@gnu.org; Mon, 23 Apr 2012 11:02:52 -0400
+Received: from mail-qa0-f48.google.com ([209.85.216.48]:55046)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <bean123ch@gmail.com>) id 1SMKS6-00074s-6N
-	for grub-devel@gnu.org; Mon, 23 Apr 2012 10:41:18 -0400
-Received: by qafl39 with SMTP id l39so2025002qaf.14
-	for <grub-devel@gnu.org>; Mon, 23 Apr 2012 07:41:15 -0700 (PDT)
+	(envelope-from <bean123ch@gmail.com>) id 1SMKmt-00063d-FA
+	for grub-devel@gnu.org; Mon, 23 Apr 2012 11:02:47 -0400
+Received: by qam2 with SMTP id 2so1756429qam.0
+	for <grub-devel@gnu.org>; Mon, 23 Apr 2012 08:02:45 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:date:message-id:subject:from:to:content-type;
-	bh=++yIQTmYjIcNS7p71j0LtG1uheS79G+asLD3o8oYpJ8=;
-	b=um49uU7cJabuVV94gxSga9Lwe9rmiFhCjhWqAIGMO9zHMsF2qZ7K6CS9rHAqgJ41mG
-	7bnlRCfRb2uXVBNofi5sgivgtWQ3rGpQGk4bc/RfYb6UbW+YvnYn4HmU6zLMpUbEJBcV
-	IphNhoYltMfzc0gAb3S25oGfVJLXgK6CS0aFX110hekUC0MMNGGyjsZlxDAMKKAnExuM
-	0w+PIoK0In8C8H6oYpDN5sd80EAMAW+rbikto43LL+WS9aZzOvyPKBaVmVcXe84Rw/X2
-	kbQJHsJEkzMLQbn64mmSRZKRKaIsbRGK4n8wlIuKkb+g/hPZlk68mxUxK2UWEiRdS/Rh
-	teKQ==
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	bh=RGOVc5EOtQ7YC3WU313hJp5dOOAPDenqDmEqvNf0SWU=;
+	b=bzMabZiHJGGy8MMP4K438cnulC/Y+i2Ma/bmQW7mTsy+5lrgtiIizdPKFEqrxTTY7e
+	nkl/Q2oSm90gxYBJJNbmWT2Dz5L6DaNvO1ZoCESI01hMOYOr+In5smKehZoPVGadlDlt
+	+SNpmzaxwr3LH9XJOItxV3fSQhgxCrTk5FrhajwYVI9KLjKcjPiML+YU8f8Qs6WWHcnW
+	8jXNTMwqgqSifMDxmm1VkKpJj5lsD5nNPrBoG5DWsayyzdTsJjybWl8u0YXqesxiaEdZ
+	ZSwGcDksVZ+VVzBStsBItKerASZYAlsYLbUnuNboGU/4xwkboVvdWkYU8Q0NFljqB7PJ
+	ZXyg==
 MIME-Version: 1.0
-Received: by 10.229.111.79 with SMTP id r15mr4270668qcp.3.1335192075324; Mon,
-	23 Apr 2012 07:41:15 -0700 (PDT)
-Received: by 10.229.35.9 with HTTP; Mon, 23 Apr 2012 07:41:15 -0700 (PDT)
-Date: Mon, 23 Apr 2012 22:41:15 +0800
-Message-ID: <CAF-6-Q2=O+waSt9jaWvEzMHj5iHRBFP7TejncQ8n-S6X4Weuqw@mail.gmail.com>
-Subject: [PATCH] bug fix for ntfs
+Received: by 10.224.182.75 with SMTP id cb11mr10639848qab.26.1335193365778;
+	Mon, 23 Apr 2012 08:02:45 -0700 (PDT)
+Received: by 10.229.35.9 with HTTP; Mon, 23 Apr 2012 08:02:45 -0700 (PDT)
+In-Reply-To: <20120423142543.GD31280@omroep.nl>
+References: <20120423131942.GB31280@omroep.nl> <4F95607A.8070300@kiilerich.com>
+	<20120423142543.GD31280@omroep.nl>
+Date: Mon, 23 Apr 2012 23:02:45 +0800
+Message-ID: <CAF-6-Q17QqLYLeyRXUkgnVsgd56k9yAtOQV24duN1FkMxp2T0Q@mail.gmail.com>
+Subject: Re: grub2 md-linear unsupported?
 From: Bean <bean123ch@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary=0023544709885b4f2c04be59a17a
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 209.85.216.41
+X-Received-From: 209.85.216.48
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -48,116 +53,63 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 23 Apr 2012 14:41:25 -0000
+X-List-Received-Date: Mon, 23 Apr 2012 15:02:59 -0000
 
---0023544709885b4f2c04be59a17a
-Content-Type: text/plain; charset=ISO-8859-1
+Hi,
 
-Hi all,
+I believe it only support raid level 0/1/4/5/6/10. It's easy to add
+linear support, but i guess grub2 is currently in frozen state so you
+might need to wait a bit.
 
-This patch fix three issues:
+On Mon, Apr 23, 2012 at 10:25 PM, Leo Baltus
+<Leo.Baltus+grub2@tech.omroep.nl> wrote:
+> Op 23/04/2012 om 16:00:26 +0200, schreef Mads Kiilerich:
+>> On 04/23/2012 03:19 PM, Leo Baltus wrote:
+>> >Hi,
+>> >
+>> >I just tested with grub2-1.99-13 (fedora16) on an md-device with raid-
+>> >level 'linear'.
+>> >
+>> >On grub2-install is says:
+>>
+>> Exactly which full command is it that fails?
+>
+> Im am working from a busybox shell, prepare my disk, mount on /mnt,
+> polulate it with rsync, bind mount dev on it and do
+>
+> =A0 =A0 =A0 =A0chroot /mnt grub2-install /dev/sda
+>>
+>> What do you have in /boot/grub2/device.map?
+>>
+>
+> I'm not using a device.map
+>
+>>
+>> >error: unsupported RAID level: -1.
+>> >/sbin/grub2-probe: error: no such disk.
+>> >Auto-detection of a filesystem of /dev/md0 failed.
+>> >
+>> >Is this really unsupported?
+>> >
+>>
+>
+> --
+> Leo Baltus, internetbeheerder =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0=
+ =A0 /\
+> NPO ICT Internet Services =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0=
+ =A0 =A0/NPO/\
+> Sumatralaan 45, 1217 GP Hilversum, Filmcentrum, west \ =A0/\/
+> beheer@omroep.nl, 035-6773555 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0=
+ =A0 \/
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
-1, In ntfsdoc, it says namespace = 0 means POSIX and it's case
-sensitive. However, i found out this is not sure in Windows 7 as some
-system directory use this value as well. Now i ignore this flag and
-treat all files in ntfs as case insensitive.
 
-2, Previous version doesn't return blocklist information for small
-files embed in MFT, this patch fixes it. For example, create a
-512-byte file test in ntfs and try this command:
 
-grub-fstest /ntfs.img blocklist /test
-
-3, Missing break in switch statement in grub-fstest
-
--- 
+--=20
 Best wishes
 Bean
-
---0023544709885b4f2c04be59a17a
-Content-Type: text/plain; charset=US-ASCII; name="ntfs.txt"
-Content-Disposition: attachment; filename="ntfs.txt"
-Content-Transfer-Encoding: base64
-X-Attachment-Id: f_h1dmu3ib0
-
-PT09IG1vZGlmaWVkIGZpbGUgJ2dydWItY29yZS9mcy9udGZzLmMnCi0tLSBncnViLWNvcmUvZnMv
-bnRmcy5jCTIwMTItMDItMjcgMjA6MzY6NTggKzAwMDAKKysrIGdydWItY29yZS9mcy9udGZzLmMJ
-MjAxMi0wNC0yMyAxNDoyNDozOSArMDAwMApAQCAtMjcsNiArMjcsNyBAQAogI2luY2x1ZGUgPGdy
-dWIvZnNoZWxwLmg+CiAjaW5jbHVkZSA8Z3J1Yi9udGZzLmg+CiAjaW5jbHVkZSA8Z3J1Yi9jaGFy
-c2V0Lmg+CisjaW5jbHVkZSA8Z3J1Yi9wYXJ0aXRpb24uaD4KIAogR1JVQl9NT0RfTElDRU5TRSAo
-IkdQTHYzKyIpOwogCkBAIC04Nyw3ICs4OCw4IEBACiB9CiAKIHN0YXRpYyBncnViX2Vycl90IHJl
-YWRfbWZ0IChzdHJ1Y3QgZ3J1Yl9udGZzX2RhdGEgKmRhdGEsIGNoYXIgKmJ1ZiwKLQkJCSAgICBn
-cnViX3VpbnQzMl90IG1mdG5vKTsKKwkJCSAgICBncnViX3VpbnQzMl90IG1mdG5vLAorCQkJICAg
-IGdydWJfZGlza19hZGRyX3QgKnN0YXJ0X3NlY3Rvcik7CiBzdGF0aWMgZ3J1Yl9lcnJfdCByZWFk
-X2F0dHIgKHN0cnVjdCBncnViX250ZnNfYXR0ciAqYXQsIGNoYXIgKmRlc3QsCiAJCQkgICAgIGdy
-dWJfZGlza19hZGRyX3Qgb2ZzLCBncnViX3NpemVfdCBsZW4sCiAJCQkgICAgIGludCBjYWNoZWQs
-CkBAIC0xNTQsNyArMTU2LDcgQEAKIAkgICAgICBlbHNlCiAJCXsKIAkJICBpZiAocmVhZF9tZnQg
-KGF0LT5tZnQtPmRhdGEsIGF0LT5lbWZ0X2J1ZiwKLQkJCQl1MzJhdCAoYXQtPmF0dHJfY3VyLCAw
-eDEwKSkpCisJCQkJdTMyYXQgKGF0LT5hdHRyX2N1ciwgMHgxMCksIE5VTEwpKQogCQkgICAgcmV0
-dXJuIE5VTEw7CiAJCX0KIApAQCAtMzk4LDcgKzQwMCwxNiBAQAogICAgIHsKICAgICAgIGlmIChv
-ZnMgKyBsZW4gPiB1MzJhdCAocGEsIDB4MTApKQogCXJldHVybiBncnViX2Vycm9yIChHUlVCX0VS
-Ul9CQURfRlMsICJyZWFkIG91dCBvZiByYW5nZSIpOwotICAgICAgZ3J1Yl9tZW1jcHkgKGRlc3Qs
-IHBhICsgdTMyYXQgKHBhLCAweDE0KSArIG9mcywgbGVuKTsKKyAgICAgIHBhICs9IHUzMmF0IChw
-YSwgMHgxNCkgKyBvZnM7CisgICAgICBncnViX21lbWNweSAoZGVzdCwgcGEsIGxlbik7CisgICAg
-ICBpZiAocmVhZF9ob29rKQorCXsKKwkgIGlmICgocGEgPj0gYXQtPm1mdC0+YnVmKSAmJiAocGEg
-PCBhdC0+bWZ0LT5idWYgKyA1MTIpKQorCSAgICByZWFkX2hvb2sgKGF0LT5tZnQtPnNlY3Rvciwg
-cGEgLSBhdC0+bWZ0LT5idWYsIGxlbik7CisJICBlbHNlIGlmICgocGEgPj0gYXQtPm1mdC0+YnVm
-ICsgNTEyKSAmJiAocGEgPCBhdC0+bWZ0LT5idWYgKyAxMDI0KSkKKwkgICAgcmVhZF9ob29rIChh
-dC0+bWZ0LT5zZWN0b3IgKyAxLCBwYSAtIGF0LT5tZnQtPmJ1ZiAtIDUxMiwKKwkJICAgICAgIGxl
-bik7CisJfQogICAgICAgcmV0dXJuIDA7CiAgICAgfQogCkBAIC01MzcsMTEgKzU0OCwyOCBAQAog
-fQogCiBzdGF0aWMgZ3J1Yl9lcnJfdAotcmVhZF9tZnQgKHN0cnVjdCBncnViX250ZnNfZGF0YSAq
-ZGF0YSwgY2hhciAqYnVmLCBncnViX3VpbnQzMl90IG1mdG5vKQorcmVhZF9tZnQgKHN0cnVjdCBn
-cnViX250ZnNfZGF0YSAqZGF0YSwgY2hhciAqYnVmLCBncnViX3VpbnQzMl90IG1mdG5vLAorCSAg
-Z3J1Yl9kaXNrX2FkZHJfdCAqc3RhcnRfc2VjdG9yKQogeworICBhdXRvIHZvaWQgTkVTVEVEX0ZV
-TkNfQVRUUiByZWFkX2hvb2sgKGdydWJfZGlza19hZGRyX3Qgc2VjdG9yLAorCQkJCSAgIHVuc2ln
-bmVkIG9mZnNldCwKKwkJCQkgICB1bnNpZ25lZCBsZW5ndGgpOworICB2b2lkIE5FU1RFRF9GVU5D
-X0FUVFIgcmVhZF9ob29rIChncnViX2Rpc2tfYWRkcl90IHNlY3RvciwKKwkJCQkgICB1bnNpZ25l
-ZCBvZmZzZXQsCisJCQkJICAgdW5zaWduZWQgbGVuZ3RoKQorICB7CisgICAgaWYgKHN0YXJ0X3Nl
-Y3RvcikKKyAgICAgIHsKKwlpZiAoKG9mZnNldCAhPSAwKSB8fCAobGVuZ3RoICE9IEdSVUJfRElT
-S19TRUNUT1JfU0laRSkpCisJICBncnViX2Vycm9yIChHUlVCX0VSUl9CQURfRlMsICJpbnZhbGlk
-IG1mdCBsb2NhdGlvbiIpOworCSpzdGFydF9zZWN0b3IgPSBzZWN0b3I7CisJc3RhcnRfc2VjdG9y
-ID0gTlVMTDsKKyAgICAgIH0KKyAgfQorCiAgIGlmIChyZWFkX2F0dHIKICAgICAgICgmZGF0YS0+
-bW1mdC5hdHRyLCBidWYsIG1mdG5vICogKChncnViX2Rpc2tfYWRkcl90KSBkYXRhLT5tZnRfc2l6
-ZSA8PCBHUlVCX05URlNfQkxLX1NIUiksCi0gICAgICAgZGF0YS0+bWZ0X3NpemUgPDwgR1JVQl9O
-VEZTX0JMS19TSFIsIDAsIDApKQorICAgICAgIGRhdGEtPm1mdF9zaXplIDw8IEdSVUJfTlRGU19C
-TEtfU0hSLCAwLCByZWFkX2hvb2spKQogICAgIHJldHVybiBncnViX2Vycm9yIChHUlVCX0VSUl9C
-QURfRlMsICJyZWFkIE1GVCAweCVYIGZhaWxzIiwgbWZ0bm8pOwogICByZXR1cm4gZml4dXAgKGJ1
-ZiwgZGF0YS0+bWZ0X3NpemUsICJGSUxFIik7CiB9CkBAIC01NTcsNyArNTg1LDcgQEAKICAgaWYg
-KG1mdC0+YnVmID09IE5VTEwpCiAgICAgcmV0dXJuIGdydWJfZXJybm87CiAKLSAgaWYgKHJlYWRf
-bWZ0IChtZnQtPmRhdGEsIG1mdC0+YnVmLCBtZnRubykpCisgIGlmIChyZWFkX21mdCAobWZ0LT5k
-YXRhLCBtZnQtPmJ1ZiwgbWZ0bm8sICZtZnQtPnNlY3RvcikpCiAgICAgcmV0dXJuIGdydWJfZXJy
-bm87CiAKICAgZmxhZyA9IHUxNmF0IChtZnQtPmJ1ZiwgMHgxNik7CkBAIC02NjEsMTAgKzY4OSw4
-IEBACiAKIAkgICAgKmdydWJfdXRmMTZfdG9fdXRmOCAoKGdydWJfdWludDhfdCAqKSB1c3RyLCB0
-bXAsIG5zKSA9ICdcMCc7CiAJICB9Ci0gICAgICAgICAgaWYgKG5hbWVzcGFjZSkKLSAgICAgICAg
-ICAgIHR5cGUgfD0gR1JVQl9GU0hFTFBfQ0FTRV9JTlNFTlNJVElWRTsKIAotCSAgaWYgKGhvb2sg
-KHVzdHIsIHR5cGUsIGZkaXJvKSkKKwkgIGlmIChob29rICh1c3RyLCB0eXBlIHwgR1JVQl9GU0hF
-TFBfQ0FTRV9JTlNFTlNJVElWRSwgZmRpcm8pKQogCSAgICB7CiAJICAgICAgZ3J1Yl9mcmVlICh1
-c3RyKTsKIAkgICAgICByZXR1cm4gMTsKQEAgLTcwNiw3ICs3MzIsNyBAQAogICBpZiAobWZ0LT5i
-dWYgPT0gTlVMTCkKICAgICByZXR1cm4gTlVMTDsKIAotICBpZiAocmVhZF9tZnQgKG1mdC0+ZGF0
-YSwgbWZ0LT5idWYsIG1mdC0+aW5vKSkKKyAgaWYgKHJlYWRfbWZ0IChtZnQtPmRhdGEsIG1mdC0+
-YnVmLCBtZnQtPmlubywgJm1mdC0+c2VjdG9yKSkKICAgICByZXR1cm4gTlVMTDsKIAogICBwYSA9
-IGxvY2F0ZV9hdHRyICgmbWZ0LT5hdHRyLCBtZnQsIEdSVUJfTlRGU19BVF9TWU1MSU5LKTsKQEAg
-LTk3Nyw2ICsxMDAzLDggQEAKICAgaWYgKGdydWJfZGlza19yZWFkCiAgICAgICAoZGlzaywgZGF0
-YS0+bWZ0X3N0YXJ0LCAwLCBkYXRhLT5tZnRfc2l6ZSA8PCBHUlVCX05URlNfQkxLX1NIUiwgZGF0
-YS0+bW1mdC5idWYpKQogICAgIGdvdG8gZmFpbDsKKyAgZGF0YS0+bW1mdC5zZWN0b3IgPSBkYXRh
-LT5tZnRfc3RhcnQgKworICAgIGdydWJfcGFydGl0aW9uX2dldF9zdGFydCAoZGlzay0+cGFydGl0
-aW9uKTsKIAogICBkYXRhLT51dWlkID0gZ3J1Yl9sZV90b19jcHU2NCAoYnBiLm51bV9zZXJpYWwp
-OwogCkBAIC0xMTcwLDcgKzExOTgsNyBAQAogICAgICAgaWYgKG1mdC0+YnVmID09IE5VTEwpCiAJ
-Z290byBmYWlsOwogCi0gICAgICBpZiAocmVhZF9tZnQgKG1mdC0+ZGF0YSwgbWZ0LT5idWYsIG1m
-dC0+aW5vKSkKKyAgICAgIGlmIChyZWFkX21mdCAobWZ0LT5kYXRhLCBtZnQtPmJ1ZiwgbWZ0LT5p
-bm8sICZtZnQtPnNlY3RvcikpCiAJZ290byBmYWlsOwogICAgIH0KIAoKPT09IG1vZGlmaWVkIGZp
-bGUgJ2luY2x1ZGUvZ3J1Yi9udGZzLmgnCi0tLSBpbmNsdWRlL2dydWIvbnRmcy5oCTIwMTItMDEt
-MjAgMTQ6MDE6MzUgKzAwMDAKKysrIGluY2x1ZGUvZ3J1Yi9udGZzLmgJMjAxMi0wNC0yMyAxMzo1
-ODoyNiArMDAwMApAQCAtMTQ2LDYgKzE0Niw3IEBACiAgIGdydWJfdWludDY0X3QgbXRpbWU7CiAg
-IGdydWJfdWludDMyX3QgaW5vOwogICBpbnQgaW5vZGVfcmVhZDsKKyAgZ3J1Yl9kaXNrX2FkZHJf
-dCBzZWN0b3I7CiAgIHN0cnVjdCBncnViX250ZnNfYXR0ciBhdHRyOwogfTsKIAoKPT09IG1vZGlm
-aWVkIGZpbGUgJ3V0aWwvZ3J1Yi1mc3Rlc3QuYycKLS0tIHV0aWwvZ3J1Yi1mc3Rlc3QuYwkyMDEy
-LTAzLTA4IDE4OjA5OjA1ICswMDAwCisrKyB1dGlsL2dydWItZnN0ZXN0LmMJMjAxMi0wNC0yMyAx
-MzozMDozNCArMDAwMApAQCAtMzg5LDkgKzM4OSwxMSBAQAogICAgIGNhc2UgQ01EX0JMT0NLTElT
-VDoKICAgICAgIGV4ZWN1dGVfY29tbWFuZCAoImJsb2NrbGlzdCIsIG4sIGFyZ3MpOwogICAgICAg
-Z3J1Yl9wcmludGYgKCJcbiIpOworICAgICAgYnJlYWs7CiAgICAgY2FzZSBDTURfVEVTVExPQUQ6
-CiAgICAgICBleGVjdXRlX2NvbW1hbmQgKCJ0ZXN0bG9hZCIsIG4sIGFyZ3MpOwogICAgICAgZ3J1
-Yl9wcmludGYgKCJcbiIpOworICAgICAgYnJlYWs7CiAgICAgY2FzZSBDTURfWE5VX1VVSUQ6CiAg
-ICAgICB7CiAJZ3J1Yl9kZXZpY2VfdCBkZXY7Cgo=
---0023544709885b4f2c04be59a17a--
 
