@@ -1,58 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1SMHGq-0006Qd-CI
-	for mharc-grub-devel@gnu.org; Mon, 23 Apr 2012 07:17:28 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:38639)
+	id 1SMImj-0002y4-4A
+	for mharc-grub-devel@gnu.org; Mon, 23 Apr 2012 08:54:29 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:39233)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1SMHGm-0006OO-UF
-	for grub-devel@gnu.org; Mon, 23 Apr 2012 07:17:26 -0400
+	(envelope-from <mail@jomammele.de>) id 1SMImg-0002xn-NO
+	for grub-devel@gnu.org; Mon, 23 Apr 2012 08:54:28 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1SMHGj-0007yH-7C
-	for grub-devel@gnu.org; Mon, 23 Apr 2012 07:17:24 -0400
-Received: from mail-wi0-f177.google.com ([209.85.212.177]:45785)
+	(envelope-from <mail@jomammele.de>) id 1SMImc-0001qD-RP
+	for grub-devel@gnu.org; Mon, 23 Apr 2012 08:54:26 -0400
+Received: from smtprelay05.ispgateway.de ([80.67.31.100]:52221)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1SMHGi-0007xf-UF
-	for grub-devel@gnu.org; Mon, 23 Apr 2012 07:17:21 -0400
-Received: by wibhj13 with SMTP id hj13so2149830wib.12
-	for <grub-devel@gnu.org>; Mon, 23 Apr 2012 04:17:18 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	bh=4DX1J5aToiD4fgqZ8C7+lGPe/eyaAivuGsBaOjg26HI=;
-	b=k4sFF+17NRKWHipGmR9KpQsHXjiz2WmlkRTRFw89nzdt6adTo+JNNPXGvAsahIbGOB
-	HcaL9neMo1H49mc38sdR5DGUS2nC2p0DfvtiHngJWzcGHrFZbtNsuBYPeNhgLI9VqLcX
-	sfPm+dwQPzWVjmx6WnbVb1FwZDxps8VHEZxySL4ekAHjivix6HfL6+EyzR7evT22mVo4
-	PX+hGLhE7F1m9rKMbPEF8ZSeqWErMt9Ky/UwD3d5Iru5avItS05qAlMa4vlgF84x6OiF
-	e93RfPlTTflnXPVbLx+4NKAabI/6SzvNVmSC4JNvEbuzB7raNdXkDVwf/XwM7qtcaqI+
-	14xQ==
-Received: by 10.216.138.17 with SMTP id z17mr9831404wei.18.1335179838900;
-	Mon, 23 Apr 2012 04:17:18 -0700 (PDT)
-Received: from fedora.x201.phnet (public-docking-etx-2-251.ethz.ch.
-	[192.33.88.251])
-	by mx.google.com with ESMTPS id h8sm34157054wix.4.2012.04.23.04.17.17
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Mon, 23 Apr 2012 04:17:17 -0700 (PDT)
-Message-ID: <4F953A3B.3000708@gmail.com>
-Date: Mon, 23 Apr 2012 13:17:15 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:11.0) Gecko/20120329 Thunderbird/11.0.1
+	(envelope-from <mail@jomammele.de>) id 1SMImc-0001px-Ko
+	for grub-devel@gnu.org; Mon, 23 Apr 2012 08:54:22 -0400
+Received: from [88.67.16.117] (helo=[192.168.1.11])
+	by smtprelay05.ispgateway.de with esmtpsa (TLSv1:AES256-SHA:256)
+	(Exim 4.68) (envelope-from <mail@jomammele.de>) id 1SMIma-0000oS-1Z
+	for grub-devel@gnu.org; Mon, 23 Apr 2012 14:54:20 +0200
+Message-ID: <4F955106.8010603@jomammele.de>
+Date: Mon, 23 Apr 2012 14:54:30 +0200
+From: Joachim Mammele <mail@jomammele.de>
+User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64;
+	rv:11.0) Gecko/20120327 Thunderbird/11.0.1
 MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH,HURD] Fix grub-probe with userland partition support
-References: <20120422182439.GE4755@type.famille.thibault.fr>
-	<4F951839.4070309@gmail.com>
-	<20120423094030.GB4755@type.famille.thibault.fr>
-	<4F9532B5.9050701@gmail.com>
-	<20120423110627.GL4755@type.famille.thibault.fr>
-In-Reply-To: <20120423110627.GL4755@type.famille.thibault.fr>
-X-Enigmail-Version: 1.4
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enigA6FB8C56FA7CABB43DA8D9D3"
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 209.85.212.177
+Subject: select menu item depending on frontkey
+Content-Type: text/plain; charset=ISO-8859-15; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Df-Sender: bWFpbEBqb21hbW1lbGUuZGU=
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-Received-From: 80.67.31.100
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -65,78 +41,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 23 Apr 2012 11:17:26 -0000
+X-List-Received-Date: Mon, 23 Apr 2012 12:54:28 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigA6FB8C56FA7CABB43DA8D9D3
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Hi,
+accrding to Vladimirs hints I adapted my grub-configuration.
 
-On 23.04.2012 13:06, Samuel Thibault wrote:
-> Vladimir '=CF=86-coder/phcoder' Serbinenko, le Mon 23 Apr 2012 12:45:09=
- +0200, a =C3=A9crit :
->> On 23.04.2012 11:40, Samuel Thibault wrote:
->>> Vladimir '=CF=86-coder/phcoder' Serbinenko, le Mon 23 Apr 2012 10:52:=
-09 +0200, a =C3=A9crit :
->>>> map was never intended to be globally visible. At most perhaps
->>>> "semi-local" due to difficulties of split between getroot.c and host=
-disk.c
->>>> Moreover the behaviour of find_root_device must be independent of wh=
-at
->>>> is already in map since we don't rely anymore at map being populated=
- at
->>>> all and at entries only on as-needed basis.
->>> How can I get the same information, then? (the unix path correspondin=
-g
->>> to a disk opened with grub_disk_open())
->> The problem is bigger than just getting the device from a disk. The
->> problem is that you assume that grub_disk_dev_iterate will go through
->> the disk in question which isn't necessarily true.
-> And so?
->
-> Our need is to iterate over all disks that GRUB sees, to match that wit=
-h
-> where the file resides.
-It looks like you have missed some of 2.00 developement. We auto-add the
-device to map if necessary right after find_root_devices so at
-find_root_devices the disk won't be seen yet but find_root_devices has
-to work nevertheless.
-This function has nothing to do with the rest of GRUB. It could be a
-standalone program with syntax like
-find_root_devices DIR
-Output:
-/dev/sda1 /dev/sdb2
-Any of GRUB context is irrelevant. (and actually so is the GRUB
-partition view, but you can use partition functions as they are
-stateless but beware that their view is likely to be different from
-GRUB's one).
-> Samuel
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+What I changed in /boot/grub/grub.cfg is the following: (I'm aware that 
+editing grub.cfg isn't the best option as it gets rewritten on executing 
+the config-scripts)
+(the whole file can be found here http://pastebin.com/K57RHjwn)
 
+### BEGIN /etc/grub.d/00_header ###
+if [ -s $prefix/grubenv ]; then
+   load_env
+fi
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+#unsigned char bits9, keybits;
 
+set keybits = "32";
+grub_outb(keybits, 0x20A);
+grub_outw(-16832, 0x20C);
+set bits9 = grub_inb(0x209);
 
+echo "bits9= "
+echo bits9
 
---------------enigA6FB8C56FA7CABB43DA8D9D3
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+if (bits9 == 64)
+     set default="1"
+if (bits9 == 32)
+     set default="2"
+if (bits9 == 16)
+     set default="3"
+else
+     set default="0"
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.12 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+On starting grub I see some error log-messages but before I can read 
+them the grub-menu appears.
+I'm using ubuntu 10.04 (Kernel 2.6.32-40)
 
-iF4EAREKAAYFAk+VOjsACgkQNak7dOguQgmZhwD+IlxxC4vlylCbAiKqQCWDCGHj
-3wzyhy8ht6SHXzskoFEA/0LpUMBjyelVgHvL8hptd+C4/q/Nahq/eP7+7KVdmybC
-=G8qm
------END PGP SIGNATURE-----
+Any help would be appreciated.
 
---------------enigA6FB8C56FA7CABB43DA8D9D3--
+Greetings
+Joachim
 
