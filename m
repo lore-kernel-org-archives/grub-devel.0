@@ -1,54 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1SMKpK-0002NK-2b
-	for mharc-grub-devel@gnu.org; Mon, 23 Apr 2012 11:05:18 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:46337)
+	id 1SMKtQ-0005u0-CM
+	for mharc-grub-devel@gnu.org; Mon, 23 Apr 2012 11:09:32 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:52257)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1SMKpH-0002MV-5F
-	for grub-devel@gnu.org; Mon, 23 Apr 2012 11:05:16 -0400
+	(envelope-from <phcoder@gmail.com>) id 1SMKtK-0005sp-9v
+	for grub-devel@gnu.org; Mon, 23 Apr 2012 11:09:30 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1SMKpB-0007DQ-Ju
-	for grub-devel@gnu.org; Mon, 23 Apr 2012 11:05:14 -0400
-Received: from mail-wi0-f177.google.com ([209.85.212.177]:53082)
+	(envelope-from <phcoder@gmail.com>) id 1SMKtI-00005W-1r
+	for grub-devel@gnu.org; Mon, 23 Apr 2012 11:09:25 -0400
+Received: from mail-wg0-f49.google.com ([74.125.82.49]:55304)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1SMKpB-0007AL-BC
-	for grub-devel@gnu.org; Mon, 23 Apr 2012 11:05:09 -0400
-Received: by wibhj13 with SMTP id hj13so2324637wib.12
-	for <grub-devel@gnu.org>; Mon, 23 Apr 2012 08:05:07 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1SMKtH-00004w-O4
+	for grub-devel@gnu.org; Mon, 23 Apr 2012 11:09:23 -0400
+Received: by wgbdr1 with SMTP id dr1so8842698wgb.30
+	for <grub-devel@gnu.org>; Mon, 23 Apr 2012 08:09:21 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:x-enigmail-version:content-type;
-	bh=k/SCyMSN0zyyeGQuq32kG19iqrGIg/CZtKV3GThX9qs=;
-	b=unhaYfYnAYQ76FSQ1xrE0MMx/zaZwyohrkRv+4pm/GqpEdXb4JRNI8btUBNHtEByPu
-	eGNBNSjtgRk+yTd1uDl7KhfbcqjGZ9a0gSMb6zyg08+Ms91gBu+CRplFWoxt70SLdkky
-	Aky5wvVP2OL/P2aptMUy3+z011Tm+aATPLUS5ZIsUOjYVvQEBkJANfHJ0oQ6ZFCpIIdj
-	RqtZU7Po/P8hoz0mxbvjxlhMCAuYKxeDkheYg4+UHzXvA5EaQmYTT/Xu19c95249TBws
-	ar46pv3LNYNt2G9D3oYD8NYWhmsbZhYv0ogP3YndnguSXxPvd1FXPsK3KstDwuNsUDF4
-	1AbQ==
-Received: by 10.180.81.166 with SMTP id b6mr22295079wiy.0.1335193507364;
-	Mon, 23 Apr 2012 08:05:07 -0700 (PDT)
+	bh=nufj1pkqhS/Jq8bBFq4vuj25Ln/ROkEoxutbu9E7Af4=;
+	b=NdhBvd99ecpOq57y67X6TgCBIEopx7K+H9097sZoRz4iq3lctpLB0QQ20Lg+dwko9K
+	h0+usmFq/g2m9/USUMLdNFK3X1Xn0W0EUBR6rrtWpYMvDyt29KmMU3+g02pCp1ZbZZ2L
+	AUbzaY/iXX8QuWRUODXYGNugbBjEtusUu2kD76VYDOV1xslOx3/QnsgWlCZuancxGzVU
+	xyRKTd0udx+suu/vW1ubkjno57dQRArfEunyw+vZ2rE9CV/NHl7OfbtK4rnYxBcnhK5F
+	cH/QKHSjcLusBa3UmgXUIRqPXxTDnZyEC9rYoGFL3jW/kaltJFYzCwZMqsM8OlT6b4Vi
+	Qz3Q==
+Received: by 10.180.80.70 with SMTP id p6mr22043126wix.21.1335193761800;
+	Mon, 23 Apr 2012 08:09:21 -0700 (PDT)
 Received: from debian.x201.phnet (1-234.197-178.cust.bluewin.ch.
 	[178.197.234.1])
-	by mx.google.com with ESMTPS id j3sm35931777wiw.1.2012.04.23.08.05.04
+	by mx.google.com with ESMTPS id j3sm35963065wiw.1.2012.04.23.08.09.18
 	(version=TLSv1/SSLv3 cipher=OTHER);
-	Mon, 23 Apr 2012 08:05:06 -0700 (PDT)
-Message-ID: <4F956F96.6030502@gmail.com>
-Date: Mon, 23 Apr 2012 17:04:54 +0200
+	Mon, 23 Apr 2012 08:09:20 -0700 (PDT)
+Message-ID: <4F957096.7050706@gmail.com>
+Date: Mon, 23 Apr 2012 17:09:10 +0200
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
 	rv:10.0.3) Gecko/20120329 Icedove/10.0.3
 MIME-Version: 1.0
 To: grub-devel@gnu.org
-Subject: Re: [PATCH] bug fix for ntfs
-References: <CAF-6-Q2=O+waSt9jaWvEzMHj5iHRBFP7TejncQ8n-S6X4Weuqw@mail.gmail.com>
-In-Reply-To: <CAF-6-Q2=O+waSt9jaWvEzMHj5iHRBFP7TejncQ8n-S6X4Weuqw@mail.gmail.com>
+Subject: Re: grub2 md-linear unsupported?
+References: <20120423131942.GB31280@omroep.nl> <4F95607A.8070300@kiilerich.com>
+	<20120423142543.GD31280@omroep.nl>
+	<CAF-6-Q17QqLYLeyRXUkgnVsgd56k9yAtOQV24duN1FkMxp2T0Q@mail.gmail.com>
+In-Reply-To: <CAF-6-Q17QqLYLeyRXUkgnVsgd56k9yAtOQV24duN1FkMxp2T0Q@mail.gmail.com>
 X-Enigmail-Version: 1.4
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="------------enig38E11D1238720CE07FF3B930"
+	boundary="------------enigF73139A6D72B730F0C912244"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 209.85.212.177
+X-Received-From: 74.125.82.49
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,51 +63,62 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 23 Apr 2012 15:05:16 -0000
+X-List-Received-Date: Mon, 23 Apr 2012 15:09:31 -0000
 
 This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig38E11D1238720CE07FF3B930
+--------------enigF73139A6D72B730F0C912244
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On 23.04.2012 16:41, Bean wrote:
-> Hi all,
+On 23.04.2012 17:02, Bean wrote:
+> Hi,
 >
-> This patch fix three issues:
+> I believe it only support raid level 0/1/4/5/6/10. It's easy to add
+> linear support, but i guess grub2 is currently in frozen state so you
+> might need to wait a bit.
+It depends on the kind of the problem. If it's just small probe issue
+(like I suppose given that mdraid1x_linux.c has code to alias -1 to 0)
+then it can be fixed before 2.00. If it's something more serious it will
+have to wait.
 >
-> 1, In ntfsdoc, it says namespace =3D 0 means POSIX and it's case
-> sensitive. However, i found out this is not sure in Windows 7 as some
-> system directory use this value as well. Now i ignore this flag and
-> treat all files in ntfs as case insensitive.
-This would be wrong. It's cert=D0=B0inly possible to create files differi=
-ng
-only in case in POSIX namespace, so it's case-sensitive. If some system
-directory uses this namespace it's case-sensitive
-> 2, Previous version doesn't return blocklist information for small
-> files embed in MFT, this patch fixes it. For example, create a
-> 512-byte file test in ntfs and try this command:
+> On Mon, Apr 23, 2012 at 10:25 PM, Leo Baltus
+> <Leo.Baltus+grub2@tech.omroep.nl> wrote:
+>> Op 23/04/2012 om 16:00:26 +0200, schreef Mads Kiilerich:
+>>> On 04/23/2012 03:19 PM, Leo Baltus wrote:
+>>>> Hi,
+>>>>
+>>>> I just tested with grub2-1.99-13 (fedora16) on an md-device with rai=
+d-
+>>>> level 'linear'.
+>>>>
+>>>> On grub2-install is says:
+>>> Exactly which full command is it that fails?
+>> Im am working from a busybox shell, prepare my disk, mount on /mnt,
+>> polulate it with rsync, bind mount dev on it and do
+>>
+>>        chroot /mnt grub2-install /dev/sda
+>>> What do you have in /boot/grub2/device.map?
+>>>
+>> I'm not using a device.map
+>>
+>>>> error: unsupported RAID level: -1.
+>>>> /sbin/grub2-probe: error: no such disk.
+>>>> Auto-detection of a filesystem of /dev/md0 failed.
+>>>>
+>>>> Is this really unsupported?
+>>>>
+>> --
+>> Leo Baltus, internetbeheerder                         /\
+>> NPO ICT Internet Services                            /NPO/\
+>> Sumatralaan 45, 1217 GP Hilversum, Filmcentrum, west \  /\/
+>> beheer@omroep.nl, 035-6773555                         \/
+>>
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> https://lists.gnu.org/mailman/listinfo/grub-devel
 >
-> grub-fstest /ntfs.img blocklist /test
-It looks like this part of patch has issues. Like that it doesn't handle
-the case when the read is split across 2 sectors or if MFT entry is at
-offset >=3D1024. Or that it adds some checks (like "invalid mft offset")
-which weren't there previously and which would make GRUB bail out on
-weird FS even if user doesn't want blocklists.
-AFAIR MFT is duplicated and so we can't just overwrite it, also MFT can
-more easily change place. In such cases we intentionally skip the
-blocklists (like we do for ZFS and BtrFS). In any case I feel like this
-part shouldn't go it until after 2.00 as it doesn't fix any end-user
-problem (blocklists for embed files would be rejected by any of
-blocklist users, other than blocklist command) and it may cause new
-problems.
-> 3, Missing break in switch statement in grub-fstest
-Will commit this part shortly.
 >
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
 
 
 --=20
@@ -114,7 +127,7 @@ Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
 
---------------enig38E11D1238720CE07FF3B930
+--------------enigF73139A6D72B730F0C912244
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -123,10 +136,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.12 (GNU/Linux)
 Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-iF4EAREKAAYFAk+Vb58ACgkQNak7dOguQgk/zwEAreq8xJfQRZR9VItA/FMcN5wL
-jyU5dRZIR1C8ORZ8Ad0A/2l2yjjILH/LhQi7KfMndb17gvdpz7SMtHZdZN+XQ0jd
-=8Nqq
+iF4EAREKAAYFAk+VcJYACgkQNak7dOguQgnRkQD+MLqAZRXXHyd64BjPRHVzZx/1
+GNmfCq7FRrUeUpUuIWYBAL1kmoNFavUvHoeC953O8FEw494tgycnBpsHZ3BlE+lU
+=Rzh0
 -----END PGP SIGNATURE-----
 
---------------enig38E11D1238720CE07FF3B930--
+--------------enigF73139A6D72B730F0C912244--
 
