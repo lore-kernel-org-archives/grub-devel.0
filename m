@@ -1,48 +1,47 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1SMbrV-0003df-PK
-	for mharc-grub-devel@gnu.org; Tue, 24 Apr 2012 05:16:41 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:57345)
+	id 1SMbuF-0004Zn-LW
+	for mharc-grub-devel@gnu.org; Tue, 24 Apr 2012 05:19:31 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:56965)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <samuel.thibault@ens-lyon.org>) id 1SMbrQ-0003dW-25
-	for grub-devel@gnu.org; Tue, 24 Apr 2012 05:16:40 -0400
+	(envelope-from <samuel.thibault@ens-lyon.org>) id 1SMbu8-0004YP-7P
+	for grub-devel@gnu.org; Tue, 24 Apr 2012 05:19:30 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <samuel.thibault@ens-lyon.org>) id 1SMbrJ-00013n-RO
-	for grub-devel@gnu.org; Tue, 24 Apr 2012 05:16:35 -0400
-Received: from mail1-relais-roc.national.inria.fr ([192.134.164.82]:36269)
+	(envelope-from <samuel.thibault@ens-lyon.org>) id 1SMbu1-0001Et-Ms
+	for grub-devel@gnu.org; Tue, 24 Apr 2012 05:19:23 -0400
+Received: from mail4-relais-sop.national.inria.fr ([192.134.164.105]:52649)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <samuel.thibault@ens-lyon.org>) id 1SMbrJ-00013i-LM
-	for grub-devel@gnu.org; Tue, 24 Apr 2012 05:16:29 -0400
-X-IronPort-AV: E=Sophos;i="4.75,472,1330902000"; d="scan'208";a="155289247"
+	(envelope-from <samuel.thibault@ens-lyon.org>) id 1SMbu1-0001ET-GN
+	for grub-devel@gnu.org; Tue, 24 Apr 2012 05:19:17 -0400
+X-IronPort-AV: E=Sophos;i="4.75,472,1330902000"; d="scan'208";a="141306841"
 Received: from unknown (HELO type.ipv6) ([193.50.110.104])
-	by mail1-relais-roc.national.inria.fr with ESMTP/TLS/AES256-SHA;
-	24 Apr 2012 11:16:27 +0200
+	by mail4-relais-sop.national.inria.fr with ESMTP/TLS/AES256-SHA;
+	24 Apr 2012 11:19:16 +0200
 Received: from samy by type.ipv6 with local (Exim 4.77)
-	(envelope-from <samuel.thibault@ens-lyon.org>) id 1SMbrH-0001KB-EZ
-	for grub-devel@gnu.org; Tue, 24 Apr 2012 11:16:27 +0200
-Date: Tue, 24 Apr 2012 11:16:27 +0200
+	(envelope-from <samuel.thibault@ens-lyon.org>) id 1SMbtz-0002Xb-Rv
+	for grub-devel@gnu.org; Tue, 24 Apr 2012 11:19:15 +0200
+Date: Tue, 24 Apr 2012 11:19:15 +0200
 From: Samuel Thibault <samuel.thibault@ens-lyon.org>
 To: The development of GNU GRUB <grub-devel@gnu.org>
 Subject: Re: [PATCH,HURD] Fix grub-probe with userland partition support
-Message-ID: <20120424091627.GC4453@type.bordeaux.inria.fr>
-References: <4F951839.4070309@gmail.com>
+Message-ID: <20120424091915.GD4453@type.bordeaux.inria.fr>
+References: <20120422182439.GE4755@type.famille.thibault.fr>
+	<4F951839.4070309@gmail.com>
 	<20120423094030.GB4755@type.famille.thibault.fr>
 	<4F9532B5.9050701@gmail.com>
 	<20120423110627.GL4755@type.famille.thibault.fr>
 	<4F953A3B.3000708@gmail.com>
 	<20120423212606.GV4755@type.famille.thibault.fr>
 	<20120423233423.GC4755@type.famille.thibault.fr>
-	<4F966A79.8050700@gmail.com>
-	<20120424090056.GB4453@type.bordeaux.inria.fr>
-	<4F966E6B.7010306@gmail.com>
+	<4F966CAE.3080300@gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <4F966E6B.7010306@gmail.com>
+In-Reply-To: <4F966CAE.3080300@gmail.com>
 User-Agent: Mutt/1.5.21+34 (58baf7c9f32f) (2010-12-30)
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 192.134.164.82
+X-Received-From: 192.134.164.105
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -55,29 +54,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 24 Apr 2012 09:16:40 -0000
+X-List-Received-Date: Tue, 24 Apr 2012 09:19:30 -0000
 
-Vladimir 'φ-coder/phcoder' Serbinenko, le Tue 24 Apr 2012 11:12:11 +0200, a écrit :
-> On 24.04.2012 11:00, Samuel Thibault wrote:
-> > Vladimir 'φ-coder/phcoder' Serbinenko, le Tue 24 Apr 2012 10:55:21 +0200, a écrit :
-> >> On 24.04.2012 01:34, Samuel Thibault wrote:
-> >>> +	  if (errno == ENOENT && part >= 5)
-> >>> +	    {
-> >> This introduces an assumption that if part >=5 is missing then there are
-> >> no additional partitions. While this is true for msdos, it's false for
-> >> GPT, where such config is common after deleting a partition. Moreover,
-> >> APM (apple) partitions often start at 8.
-> > Ok, but what do you suggest?  By the very nature of parted-based
-> > translators, there is no way to know how many partitions there are.
-> Can we know whether given device is partition? If we know that it is we
-> can iterate as long as we can, adding some restriction like your 1000
-> and issuing error if it's hit since it should never happen.
+Vladimir 'φ-coder/phcoder' Serbinenko, le Tue 24 Apr 2012 11:04:46 +0200, a écrit :
+> On 24.04.2012 01:34, Samuel Thibault wrote:
+> > +/* Retrieve the storage information for PATH, and search which partitions
+> > + * contains its start.  */
+> > +static char *
+> > +find_hurd_root_device (const char *path)
+> > +{
+> > +  struct store *path_store, *part_store;
+> > +  char *devpath = NULL;
+> > +  const char *prefix;
+> > +  size_t len, prefix_len;
+> > +  store_offset_t path_start;
+> > +  int part;
+> > +
+> > +  path_store = storeinfo_store (path);
+> > +  if (! path_store)
+> > +    grub_util_error ("Could not retrieve storage information for `%s'", path);
+> > +  if (! path_store->name)
+> > +    grub_util_error ("No storage name associated with `%s'", path);
+> grub_util_error messages should be marked for translation. And probably
+> have a TRANSLATORS comment about the context.
 
-I don't see how knowing whether the device is partition will help to
-know where to stop. A user could very well have all partition nodes in
-/dev up to 100, they'll all be partitions. Whether they actually exist
-is another story, but as you say, you can't assume anything with the
-absence of a partition.
+Ah, I had only had a look at the existing grub_util_info calls, which
+are not marked for translation.
+
+> > +      if (first_run->start * part_store->block_size <= path_start &&
+> > +	  (last_run->start + last_run->length) * part_store->block_size > path_start) {
+> Why this weird check rather than just check that start is the same?
+
+Because path_start is the start of the file, not of the partition
+containing the file.
+
+> Some partitions may contain more partitions, like logical container
+> contains logical partitions.
+
+Yes, but we do not have defined /dev namings for these yet, so we don't
+know how to look for them grom GRUB yet.
 
 Samuel
 
