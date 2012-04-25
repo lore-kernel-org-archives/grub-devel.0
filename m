@@ -1,61 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1SMxh0-00051J-R9
-	for mharc-grub-devel@gnu.org; Wed, 25 Apr 2012 04:35:18 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:48057)
+	id 1SMxj0-0005JK-L8
+	for mharc-grub-devel@gnu.org; Wed, 25 Apr 2012 04:37:22 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:43638)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1SMxgt-0004gj-4v
-	for grub-devel@gnu.org; Wed, 25 Apr 2012 04:35:17 -0400
+	(envelope-from <phcoder@gmail.com>) id 1SMxir-0005Il-MZ
+	for grub-devel@gnu.org; Wed, 25 Apr 2012 04:37:21 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1SMxgi-0004Zx-QU
-	for grub-devel@gnu.org; Wed, 25 Apr 2012 04:35:10 -0400
-Received: from mail-wi0-f171.google.com ([209.85.212.171]:64417)
+	(envelope-from <phcoder@gmail.com>) id 1SMxim-0005O3-CO
+	for grub-devel@gnu.org; Wed, 25 Apr 2012 04:37:13 -0400
+Received: from mail-we0-f169.google.com ([74.125.82.169]:52999)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1SMxgi-0004Y3-HH
-	for grub-devel@gnu.org; Wed, 25 Apr 2012 04:35:00 -0400
-Received: by wibhj13 with SMTP id hj13so3680471wib.12
-	for <grub-devel@gnu.org>; Wed, 25 Apr 2012 01:34:58 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1SMxim-0005Nb-3c
+	for grub-devel@gnu.org; Wed, 25 Apr 2012 04:37:08 -0400
+Received: by werj55 with SMTP id j55so1268941wer.0
+	for <grub-devel@gnu.org>; Wed, 25 Apr 2012 01:37:06 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:x-enigmail-version:content-type;
-	bh=2sysgbIf8YGkSXpCzpupShD8zCCgRaqEUXs7wHSao9o=;
-	b=iiUTngjWg0pP9aSEDj//sF02DMZvlkuFLjHZ5s0XyXQ6D1P3BzZw6wt+gC6st1+NCU
-	wZoHXEVkONjRbSIVO6ccoYSq1gUALRkorX4vtZPCbxTohKmdZyel0izak6AOh/Ch9VNv
-	cnjztinttUa2jFSFwuZLrNnBGVrpNvoJ5VAw2/9iTE2VO46FLDM0WuAri0q84e64mARn
-	dNmpsgY9K4gcnY1q1taqHb3vxu0mk99CdFXbHHFY5LzNi73rTTDq2gw6PsoRfr3DHaki
-	/fkshDPKuZT5Bi7DT0DIWW3FUoEwg9q8344Sa0zwhfbuCFqQgqeFZWGA6AtT2WhnyXjg
-	o2rw==
-Received: by 10.180.75.241 with SMTP id f17mr4374221wiw.11.1335342898575;
-	Wed, 25 Apr 2012 01:34:58 -0700 (PDT)
+	bh=aMb7sO5s5FlZLSKpjpcr5gW4voRCbCSjDRs3tcv+2e8=;
+	b=vm8ngaMplM9tXUqwpMDCkhS3asxngqR6wUuH3UEAEh08ZkSoqyv05XFTMX4+iXeBdL
+	ngXOYVgxr6kuYwxTfk+gK/A0AYi0+zRmpIxM8pM7tqHMWgSmBxvfTMESFqFea8Qfohzo
+	IJXdQtxReqKfUVut3xo0pA87O9TN177xFbPPSon0WwrgPIZB0mu+az4/YwGb8ceX0ffV
+	If18QWl/SzhxAG3Fp6l51On2sE9z67acx4+wk9+OXseyoL7rZbkwzhU348KbyzFXSvMF
+	88yFgE566Bf0NIjXpSlUuaxazmqJMwiYlturCTz2DFaxeeybvpwIiboEH3/MkmCg8oBJ
+	idpA==
+Received: by 10.180.105.194 with SMTP id go2mr4344890wib.22.1335343025923;
+	Wed, 25 Apr 2012 01:37:05 -0700 (PDT)
 Received: from debian.x201.phnet (57-233.197-178.cust.bluewin.ch.
 	[178.197.233.57])
-	by mx.google.com with ESMTPS id u9sm35830508wix.0.2012.04.25.01.34.56
+	by mx.google.com with ESMTPS id gd4sm56398190wib.6.2012.04.25.01.37.04
 	(version=TLSv1/SSLv3 cipher=OTHER);
-	Wed, 25 Apr 2012 01:34:57 -0700 (PDT)
-Message-ID: <4F97B72E.9010400@gmail.com>
-Date: Wed, 25 Apr 2012 10:34:54 +0200
+	Wed, 25 Apr 2012 01:37:05 -0700 (PDT)
+Message-ID: <4F97B7AB.90400@gmail.com>
+Date: Wed, 25 Apr 2012 10:36:59 +0200
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
 	rv:10.0.3) Gecko/20120329 Icedove/10.0.3
 MIME-Version: 1.0
 To: grub-devel@gnu.org
-Subject: Re: [PATCH] bug fix for ntfs
-References: <CAF-6-Q2=O+waSt9jaWvEzMHj5iHRBFP7TejncQ8n-S6X4Weuqw@mail.gmail.com>
-	<4F956F96.6030502@gmail.com>
-	<CAF-6-Q0BtFC6S0fdoUz+yRL=NGVzHBAduHcgE2OJfLBLEPJ-RA@mail.gmail.com>
-	<4F957816.9030104@gmail.com>
-	<CAF-6-Q0RSmZfx1hYShNjhi=eG_Dkn=8NBDB+FehEsnxv5Gj5_g@mail.gmail.com>
-	<CAChj19PPZZif5AQaRe8Nx=Uwa7ot-SNM-=B3AhZ+U9Gftd1VOQ@mail.gmail.com>
-	<CAF-6-Q1xAD1GwvOW9SSfsnoxRokxbpOaAynNekwmxFemCmASpg@mail.gmail.com>
-	<CAChj19Oz38KvSQbTn6EGOQ4UNp4hiptKpVL1Pp18rqWfBBj+vA@mail.gmail.com>
-In-Reply-To: <CAChj19Oz38KvSQbTn6EGOQ4UNp4hiptKpVL1Pp18rqWfBBj+vA@mail.gmail.com>
+Subject: Re: [PATCH,HURD] Fix grub-probe with userland partition support
+References: <20120424091915.GD4453@type.bordeaux.inria.fr>
+	<4F967895.3010203@gmail.com>
+	<20120424124220.GS4453@type.bordeaux.inria.fr>
+	<4F96A85D.3040303@gmail.com>
+	<20120424171358.GT4433@type.famille.thibault.fr>
+	<4F9709A9.6090707@gmail.com>
+	<20120424222110.GD29782@type.famille.thibault.fr>
+	<4F9729BE.1060105@gmail.com>
+	<20120424235202.GX29782@type.famille.thibault.fr>
+	<4F973E02.9020700@gmail.com>
+	<20120425002736.GB29782@type.famille.thibault.fr>
+In-Reply-To: <20120425002736.GB29782@type.famille.thibault.fr>
 X-Enigmail-Version: 1.4.1
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="------------enigF9CE18D1A8602E20E45FCD5A"
+	boundary="------------enig9B3156C5B55093CD213C2E4F"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 209.85.212.171
+X-Received-From: 74.125.82.169
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -68,51 +71,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 25 Apr 2012 08:35:18 -0000
+X-List-Received-Date: Wed, 25 Apr 2012 08:37:22 -0000
 
 This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigF9CE18D1A8602E20E45FCD5A
+--------------enig9B3156C5B55093CD213C2E4F
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On 25.04.2012 08:11, Thomas Frauendorfer wrote:
-> On Wed, Apr 25, 2012 at 5:01 AM, Bean <bean123ch@gmail.com> wrote:
->> Thanks for the info, I don't have any 4K drive to test. You can check
->> if ntfs fs driver is working properly since I don't remember if I have=
+On 25.04.2012 02:27, Samuel Thibault wrote:
+> Vladimir '=CF=86-coder/phcoder' Serbinenko, le Wed 25 Apr 2012 01:57:54=
+ +0200, a =C3=A9crit :
+>> On 25.04.2012 01:52, Samuel Thibault wrote:
+>>> +    grub_util_error (_("Could not open path `%s'"), path);
+>> This one should be unified with other similar messages.
+> Err, in the file I can see various ways: "Unable to", "cannot", "failed=
 
->> made the 1024 MFT assumption elsewhere.
-> I don't know yet when I will have the time to test it because the 4k
-> drives are test hardware at work.
-man mkfs.ntfs:
-       -s, --sector-size BYTES
-              Specify  the  size of sectors in bytes. Valid sector size
-values
-              are 256, 512, 1024, 2048 and 4096 bytes per sector. If=20
-omitted,
-              mkntfs  attempts  to determine the sector-size
-automatically and
-              if that fails a default of 512 bytes per sector is used.
-modinfo scsi_debug:
-parm:           sector_size:logical block size in bytes (def=3D512) (int)=
+> to", "couldn't", "can't".  Which one should be used.
+Where? For open we always use:
+msgid "cannot open `%s': %s"
 
-
-revno: 3759
-committer: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
-branch nick: grub
-timestamp: Fri 2012-01-20 15:01:35 +0100
-message:
-        Support 4K-sector NTFS.
-=20
-        * include/grub/ntfs.h (GRUB_NTFS_MAX_MFT): Increase to 8.
-        (grub_ntfs_data): Remove blocksize.
-        * grub-core/fs/ntfs.c (fixup): Fix size comparison.
-        Remove data argument. All users updated.
-
+>
+>> It would also have advantage of giving strerror.
+> Oops, indeed.
+>
+> Samuel
+>
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > https://lists.gnu.org/mailman/listinfo/grub-devel
->
 
 
 --=20
@@ -121,7 +108,7 @@ Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
 
---------------enigF9CE18D1A8602E20E45FCD5A
+--------------enig9B3156C5B55093CD213C2E4F
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -130,10 +117,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.12 (GNU/Linux)
 Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-iF4EAREKAAYFAk+Xty4ACgkQNak7dOguQgnc3QEAwdXa9TIkreSsyiOWJPI72Qi0
-/WNdnCTs4wjpIxVgmD0A/2pyRTGdlomLeZa3AaEW29VhS2932jmrqzC7BY0AtFBZ
-=fWKj
+iF4EAREKAAYFAk+Xt6sACgkQNak7dOguQgkvVAD+PFLukjY88pnV+xWmFxKUtalz
+ATt9XdkCHSIA/+r3x0gA/28A5WMQuwH493g+4kbWq0wHuUzN511+QuDCbskXfuLv
+=40Hj
 -----END PGP SIGNATURE-----
 
---------------enigF9CE18D1A8602E20E45FCD5A--
+--------------enig9B3156C5B55093CD213C2E4F--
 
