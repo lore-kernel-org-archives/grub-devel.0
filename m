@@ -1,48 +1,47 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1SN8hd-0000nV-TR
-	for mharc-grub-devel@gnu.org; Wed, 25 Apr 2012 16:20:41 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:50040)
+	id 1SN8iK-000148-3P
+	for mharc-grub-devel@gnu.org; Wed, 25 Apr 2012 16:21:24 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:50229)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <shihping.chan@gmail.com>) id 1SN8hb-0000nP-25
-	for grub-devel@gnu.org; Wed, 25 Apr 2012 16:20:40 -0400
+	(envelope-from <bean123ch@gmail.com>) id 1SN8iG-00013a-Mr
+	for grub-devel@gnu.org; Wed, 25 Apr 2012 16:21:23 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <shihping.chan@gmail.com>) id 1SN8hX-0002Np-1F
-	for grub-devel@gnu.org; Wed, 25 Apr 2012 16:20:38 -0400
-Received: from mail-qc0-f169.google.com ([209.85.216.169]:36505)
+	(envelope-from <bean123ch@gmail.com>) id 1SN8iE-0002TY-CA
+	for grub-devel@gnu.org; Wed, 25 Apr 2012 16:21:20 -0400
+Received: from mail-qa0-f48.google.com ([209.85.216.48]:35012)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <shihping.chan@gmail.com>) id 1SN8hW-0002NY-Pr
-	for grub-devel@gnu.org; Wed, 25 Apr 2012 16:20:34 -0400
-Received: by qcsd16 with SMTP id d16so370892qcs.0
-	for <grub-devel@gnu.org>; Wed, 25 Apr 2012 13:20:33 -0700 (PDT)
+	(envelope-from <bean123ch@gmail.com>) id 1SN8iE-0002T6-4w
+	for grub-devel@gnu.org; Wed, 25 Apr 2012 16:21:18 -0400
+Received: by qam2 with SMTP id 2so1227514qam.0
+	for <grub-devel@gnu.org>; Wed, 25 Apr 2012 13:21:16 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:sender:in-reply-to:references:date
-	:x-google-sender-auth:message-id:subject:from:to:content-type;
-	bh=vJlmy7J1EL7ho0dPc32yfyxAthPqvcgVu1OyGJlRAoQ=;
-	b=PSWJ8UhEtJBsdugI/qShsZn/X9Tyzisw2qivTRl6lc7kEd63Zklywf2bUF/FlRIogT
-	XE9e4bMvrMNw86dJjoxfdZ7pFJJV1hmoR6jwd822thOyuLkYVw+qwmd1Lg1UBY3uSXQD
-	DE+m189DugcRe/0gf099xMY66MpcMLqxIBLBzJVQOknEsdQ6HhnD8nj2mbKfzHLPtu35
-	9h1XcpgrV1jelqW9mJJjM8Nlxt9UTA3wh2c1jz4bsY1f5QOvKACS3kwJ5KAtHgXJ8ng9
-	vHbsOdSR6+bffWW7pMGNzQJLbRJh6/NU2S1XeQX+ipKD/+ZKL5G2ZCMPYEBkg+VLYWSs
-	Kd3g==
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	bh=DqUh0mYftvwEJg4j2wBptOsjYbkoSdC594UnJ/9d0sk=;
+	b=sAOzb4fpjOG5Z9vC19ry688Lf+ygdWGB+amfBd6w6u9+xdsCYP+Jcw+aYEWqvPcGB5
+	5b9BRNkpOmOT2Zladyq9zoMgp1MFICJYkwNRYqkibmhcf5ttgJ1xfSfffqCtwy2AAgR1
+	TRMVFBF9/U7imI7VY2GDwyDWUh2Md3WMGgkFs/lp0ZP+Es5EueOAI6uDJI9xMo3HQUW8
+	8PNR9GA5valqnrrUaEs/A92pv2l+T1Hlj0EI+yFLHAqVcBRaRXcFmplRUydU+pFezESm
+	TEiVJqyK2cb72abb7u5s04OB4S1+r46fmvDqVk55UVjYarCYqffLtBGt7BmCos79YNmm
+	XGbw==
 MIME-Version: 1.0
-Received: by 10.229.137.133 with SMTP id w5mr931056qct.105.1335385232893; Wed,
-	25 Apr 2012 13:20:32 -0700 (PDT)
-Sender: shihping.chan@gmail.com
-Received: by 10.229.165.7 with HTTP; Wed, 25 Apr 2012 13:20:32 -0700 (PDT)
+Received: by 10.229.111.79 with SMTP id r15mr973827qcp.3.1335385276529; Wed,
+	25 Apr 2012 13:21:16 -0700 (PDT)
+Received: by 10.229.35.9 with HTTP; Wed, 25 Apr 2012 13:21:16 -0700 (PDT)
 In-Reply-To: <040FDB2A-4241-48C8-BCE3-D39A1786AE78@oracle.com>
 References: <CAHonLzhmt8U_H0vk3UPg-5pmsE3TdNQMi1OdaRg+0Qe53gUY7g@mail.gmail.com>
 	<CAF-6-Q38QHQ-mZOdcxM1cYo1y9NmoN4hzy1yiODBv-DidmecSw@mail.gmail.com>
 	<040FDB2A-4241-48C8-BCE3-D39A1786AE78@oracle.com>
-Date: Thu, 26 Apr 2012 04:20:32 +0800
-X-Google-Sender-Auth: T_AE54OmSEL6FUkO4D3HtN6mKTQ
-Message-ID: <CAHonLzjMk2eHQBRBMNTwCPf92EyDcF7jMp8rWfDLUKDn=PS=BA@mail.gmail.com>
+Date: Thu, 26 Apr 2012 04:21:16 +0800
+Message-ID: <CAF-6-Q24uJk2NzDgBuYg+1EuHMroiXxRoWXFTJT=TjMX6ejqtA@mail.gmail.com>
 Subject: Re: RFC: UEFI/PXE and emulating grub-legacy-uefi-hacked behaviour
-From: Richard Chan <rspchan@starhub.net.sg>
+From: Bean <bean123ch@gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
 Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 209.85.216.169
+X-Received-From: 209.85.216.48
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -55,47 +54,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 25 Apr 2012 20:20:40 -0000
+X-List-Received-Date: Wed, 25 Apr 2012 20:21:23 -0000
 
-Hi Vladimir and list
+On Thu, Apr 26, 2012 at 1:57 AM, Seth Goldberg <seth.goldberg@oracle.com> w=
+rote:
+> =A0Just to chime in here with some data -- I've found numerous UEFI syste=
+ms' network functionality to be buggy (what a shock, right). =A0Specificall=
+y, using the TFTP APIs allow files to be retrieved, but using GRUB 2's TFTP=
+ stack, those same files fail to download, with the failure lying somewhere=
+ within the network driver. =A0In other words, there is close coupling betw=
+een the network driver and the TFTP implementation in some vendors' UEFI im=
+plementations such that when you try to just use SNP, you end up with rando=
+m timeouts that kill performance or dropped packets. =A0So, supporting use =
+of UEFI's TFTP APIs seems like a good thing to do to deal with those types =
+of systems.
 
-"The information from EFI network is used only if efinet is embed in
-grub.efi. Otherwise you have to call net_bootp manually"
+Hi,
 
-1. How do you "embed" efinet.mod into the image so that
-grub_efi_net_config is called?
-I presume you mean somthing different from preload of module?
+Actually I believe the problem is not in snp, but in timeout handling
+mechanism. I once implemented a tftp service using udp, and found its
+performance very bad compared to the native driver. After some
+debugging, I found out that it set an event which is signaled by snp
+while udp set the timeout to 0 so that it always returned whether or
+not there is available packet. When I use similar technique, my own
+tftp run as fast as the native service.
 
-./grub-core/kern/efi/init.c:  if (!*device && grub_efi_net_config)
-
-./grub-core/net/drivers/efi/efinet.c:  grub_efi_net_config =
-grub_efi_net_config_real;
-
-The latter function populates the NIC structure from PXE, but in my case, it is
-not being called.
-
-2. For net_bootp, I can see the BOOTP request/reply but GRUB will
-timeout setting the IP address. It is as if it doesn't see the BOOTP
-reply.
-
-3. On a Dell UEFI I have successfully used GRUB net/tftp with manual
-IP addressing but can't see a simple way to set the netmask
-insmod tftp
-insmod efinet
-net_bootp efinet0
-## timeout , even though I can see BOOTP request/reply on the wire
-
-insmod tftp
-insmod efinet
-net_add_addr em1 efinet0 172.31.0.167
-## sets /16 netmask, any way to make it /nn?
-net_del_route em1:local
-net_add_route em1:local 172.31.0.0/24 em1
-## now I can actualy ping the interface from another machine
-##
-linux (pxe:1.2.3.4)/vmlinuz root=/dev/sda3 ro
-initrd (pxe:1.2.3.4)/initramfs.img
-## Dell EFI network driver + GRUB tftp works  :-) :-)
-
-Richard
+--=20
+Best wishes
+Bean
 
