@@ -1,48 +1,48 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1SMq59-0000bO-F0
-	for mharc-grub-devel@gnu.org; Tue, 24 Apr 2012 20:27:43 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:33828)
+	id 1SMsUK-0004j0-RR
+	for mharc-grub-devel@gnu.org; Tue, 24 Apr 2012 23:01:52 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:36456)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <samuel.thibault@ens-lyon.org>) id 1SMq56-0000bG-QM
-	for grub-devel@gnu.org; Tue, 24 Apr 2012 20:27:41 -0400
+	(envelope-from <bean123ch@gmail.com>) id 1SMsUH-0004ij-MU
+	for grub-devel@gnu.org; Tue, 24 Apr 2012 23:01:50 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <samuel.thibault@ens-lyon.org>) id 1SMq54-0006bo-PU
-	for grub-devel@gnu.org; Tue, 24 Apr 2012 20:27:40 -0400
-Received: from solo.fdn.fr ([80.67.169.19]:49507)
+	(envelope-from <bean123ch@gmail.com>) id 1SMsUF-0000GB-PQ
+	for grub-devel@gnu.org; Tue, 24 Apr 2012 23:01:49 -0400
+Received: from mail-qa0-f41.google.com ([209.85.216.41]:34508)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <samuel.thibault@ens-lyon.org>) id 1SMq54-0006be-JI
-	for grub-devel@gnu.org; Tue, 24 Apr 2012 20:27:38 -0400
-Received: from type.ipv6 (youpi.is-a-geek.org [80.67.176.89])
-	(using TLSv1 with cipher AES256-SHA (256/256 bits))
-	(Client did not present a certificate)
-	by solo.fdn.fr (Postfix) with ESMTPS id 209A244040
-	for <grub-devel@gnu.org>; Wed, 25 Apr 2012 02:27:37 +0200 (CEST)
-Received: from samy by type.ipv6 with local (Exim 4.77)
-	(envelope-from <samuel.thibault@ens-lyon.org>) id 1SMq52-0001m1-8H
-	for grub-devel@gnu.org; Wed, 25 Apr 2012 02:27:36 +0200
-Date: Wed, 25 Apr 2012 02:27:36 +0200
-From: Samuel Thibault <samuel.thibault@ens-lyon.org>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH,HURD] Fix grub-probe with userland partition support
-Message-ID: <20120425002736.GB29782@type.famille.thibault.fr>
-References: <20120424091915.GD4453@type.bordeaux.inria.fr>
-	<4F967895.3010203@gmail.com>
-	<20120424124220.GS4453@type.bordeaux.inria.fr>
-	<4F96A85D.3040303@gmail.com>
-	<20120424171358.GT4433@type.famille.thibault.fr>
-	<4F9709A9.6090707@gmail.com>
-	<20120424222110.GD29782@type.famille.thibault.fr>
-	<4F9729BE.1060105@gmail.com>
-	<20120424235202.GX29782@type.famille.thibault.fr>
-	<4F973E02.9020700@gmail.com>
+	(envelope-from <bean123ch@gmail.com>) id 1SMsUF-0000Fi-ID
+	for grub-devel@gnu.org; Tue, 24 Apr 2012 23:01:47 -0400
+Received: by qabg27 with SMTP id g27so1121222qab.0
+	for <grub-devel@gnu.org>; Tue, 24 Apr 2012 20:01:45 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type; bh=2etH6OUAuGKErKndasgrD03+0M1wL+kG8ssTrFiZiu0=;
+	b=osALDjt8xguAOL8KWHIjESyqpVBEH+CXrWXYN8O0cbfhHSijQ00q3UpTkxepbwFpsh
+	0D6UpdjDfIG/N+jdt/JmECCZOHcHwYTdE5ZYUkI+4xPElW1pZpfC/fMzkVzRnk2yLcuM
+	hAC0re/D/dkLLdm87PkruERQfryWuxXKWaEEzp8R/R5QfNOKCWSALni7cedMOa6SAaTF
+	UZ6GTn8N7S+x5J5FP1YNV9EFx67UKppSwT+KyYQHSP7Yd7yDYWvSlWA6ialKgs0RJgJq
+	KN5W5n4l6sCjGAr8OmdRF2zOpCOvWSxzJ2nvtfeERfetHyOas6EucfkGtR9qNYUk5EcI
+	RDXw==
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <4F973E02.9020700@gmail.com>
-User-Agent: Mutt/1.5.21+34 (58baf7c9f32f) (2010-12-30)
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 80.67.169.19
+Received: by 10.224.195.195 with SMTP id ed3mr910076qab.65.1335322905139; Tue,
+	24 Apr 2012 20:01:45 -0700 (PDT)
+Received: by 10.229.35.9 with HTTP; Tue, 24 Apr 2012 20:01:45 -0700 (PDT)
+In-Reply-To: <CAChj19PPZZif5AQaRe8Nx=Uwa7ot-SNM-=B3AhZ+U9Gftd1VOQ@mail.gmail.com>
+References: <CAF-6-Q2=O+waSt9jaWvEzMHj5iHRBFP7TejncQ8n-S6X4Weuqw@mail.gmail.com>
+	<4F956F96.6030502@gmail.com>
+	<CAF-6-Q0BtFC6S0fdoUz+yRL=NGVzHBAduHcgE2OJfLBLEPJ-RA@mail.gmail.com>
+	<4F957816.9030104@gmail.com>
+	<CAF-6-Q0RSmZfx1hYShNjhi=eG_Dkn=8NBDB+FehEsnxv5Gj5_g@mail.gmail.com>
+	<CAChj19PPZZif5AQaRe8Nx=Uwa7ot-SNM-=B3AhZ+U9Gftd1VOQ@mail.gmail.com>
+Date: Wed, 25 Apr 2012 11:01:45 +0800
+Message-ID: <CAF-6-Q1xAD1GwvOW9SSfsnoxRokxbpOaAynNekwmxFemCmASpg@mail.gmail.com>
+Subject: Re: [PATCH] bug fix for ntfs
+From: Bean <bean123ch@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 209.85.216.41
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -55,20 +55,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 25 Apr 2012 00:27:42 -0000
+X-List-Received-Date: Wed, 25 Apr 2012 03:01:50 -0000
 
-Vladimir '=CF=86-coder/phcoder' Serbinenko, le Wed 25 Apr 2012 01:57:54 +=
-0200, a =C3=A9crit :
-> On 25.04.2012 01:52, Samuel Thibault wrote:
-> > +    grub_util_error (_("Could not open path `%s'"), path);
-> This one should be unified with other similar messages.
+Hi,
 
-Err, in the file I can see various ways: "Unable to", "cannot", "failed
-to", "couldn't", "can't".  Which one should be used.
+On Tue, Apr 24, 2012 at 11:36 PM, Thomas Frauendorfer
+<thomas.frauendorfer@googlemail.com> wrote:
+> When I formated a disk with 4K sectors in Windows it used a complete
+> sector for each MFT record. The block size is not relevant for the MFT
+> record size, but the sector size of the disk is.
 
-> It would also have advantage of giving strerror.
+Thanks for the info, I don't have any 4K drive to test. You can check
+if ntfs fs driver is working properly since I don't remember if I have
+made the 1024 MFT assumption elsewhere.
 
-Oops, indeed.
-
-Samuel
+-- 
+Best wishes
+Bean
 
