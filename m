@@ -1,54 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1SN906-00050P-Jt
-	for mharc-grub-devel@gnu.org; Wed, 25 Apr 2012 16:39:46 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:33867)
+	id 1SNCh1-0002Y0-Cn
+	for mharc-grub-devel@gnu.org; Wed, 25 Apr 2012 20:36:19 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:40758)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1SN902-000502-Lm
-	for grub-devel@gnu.org; Wed, 25 Apr 2012 16:39:44 -0400
+	(envelope-from <phcoder@gmail.com>) id 1SNCgz-0002XZ-5h
+	for grub-devel@gnu.org; Wed, 25 Apr 2012 20:36:18 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1SN8zz-00007p-B7
-	for grub-devel@gnu.org; Wed, 25 Apr 2012 16:39:42 -0400
-Received: from mail-wg0-f49.google.com ([74.125.82.49]:53824)
+	(envelope-from <phcoder@gmail.com>) id 1SNCgx-0005at-8A
+	for grub-devel@gnu.org; Wed, 25 Apr 2012 20:36:16 -0400
+Received: from mail-wg0-f49.google.com ([74.125.82.49]:46304)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1SN8zy-0008WD-W5
-	for grub-devel@gnu.org; Wed, 25 Apr 2012 16:39:39 -0400
-Received: by wgbds1 with SMTP id ds1so395498wgb.30
-	for <grub-devel@gnu.org>; Wed, 25 Apr 2012 13:39:36 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1SNCgw-0005ac-Vi
+	for grub-devel@gnu.org; Wed, 25 Apr 2012 20:36:15 -0400
+Received: by wgbds1 with SMTP id ds1so513549wgb.30
+	for <grub-devel@gnu.org>; Wed, 25 Apr 2012 17:36:13 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:x-enigmail-version:content-type;
-	bh=nZVlYiMB0Snq27+Bw1mHXUJWTGBSu9gNZs47UMXP6dA=;
-	b=Nc1RtdVnOA+zhZyFbO1k/DlCbr8fnN+9ExMqNHTCWHeV20pqA6NQO9X8svrvh3yREV
-	1sLzxjbdAdZG5mdfTovnC42kIwEUs4oaFKjQHN40iokLECZGXj/CYYgxe+muuAG/Y0+q
-	zfxyNO0E0WDrPuNfjj0cXBGG8KnaXwwpXI9iAML8dzB1XnTyAUNb+NGRI5oFa5HqE95X
-	6VivGMgYWXK/YrD/wxEhK039A2kA84/tBNFhCKQvqBrGNTySi7I2Dghmay30S7cBKTBX
-	vPy5Mx4zOZnadf79h9uUP8UrwT93R+Ft74BHkLjC6gMDx04Vu7EonpK2AgSmqCqcUy2B
-	THgA==
-Received: by 10.180.95.74 with SMTP id di10mr61559652wib.1.1335386376876;
-	Wed, 25 Apr 2012 13:39:36 -0700 (PDT)
-Received: from debian.x201.phnet (111-233.197-178.cust.bluewin.ch.
-	[178.197.233.111])
-	by mx.google.com with ESMTPS id o2sm2792579wiv.11.2012.04.25.13.39.34
+	bh=rtiawnRC1tCJ/vCJhfgYTG+vnq30Is5wurRa37Bg2to=;
+	b=R0evzZ31N5E1K0Xy4OO96I3t9IfZd3R61182coM/W4bRgqRRgHzTPVJGmTJEBdOCvg
+	Dkj0p9raeh4oWtl/vy9e7cxJHjXurKqRdJPpquOl+TsoLk13pjFOZzQE3+1uE9TwF8xO
+	R7KuvVOoqEsYvLl+z8qqsA3gGN+9ZHUuiTnwnA67Dt3lON3V+lzfSLAkhDLTLwITyk2A
+	gPi0kX2AKaeipP8cgAvQkiB80F404s5PmHWKSmzST7ZTseVJxG6iq0hV7Dpgc3jA4qt2
+	VhDHKXZ4bAeRELojl7zsAPv49r+oBc/quf70cW0do7t3byayQjrKCkhrllzb3dFRiVzk
+	eI5w==
+Received: by 10.180.103.35 with SMTP id ft3mr11313719wib.0.1335400572872;
+	Wed, 25 Apr 2012 17:36:12 -0700 (PDT)
+Received: from debian.x201.phnet (37-234.197-178.cust.bluewin.ch.
+	[178.197.234.37])
+	by mx.google.com with ESMTPS id n20sm4862713wiw.5.2012.04.25.17.36.10
 	(version=TLSv1/SSLv3 cipher=OTHER);
-	Wed, 25 Apr 2012 13:39:35 -0700 (PDT)
-Message-ID: <4F986102.8070106@gmail.com>
-Date: Wed, 25 Apr 2012 22:39:30 +0200
+	Wed, 25 Apr 2012 17:36:11 -0700 (PDT)
+Message-ID: <4F989876.2090600@gmail.com>
+Date: Thu, 26 Apr 2012 02:36:06 +0200
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
 	rv:10.0.3) Gecko/20120329 Icedove/10.0.3
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: RFC: UEFI/PXE and emulating grub-legacy-uefi-hacked behaviour
-References: <CAHonLzhmt8U_H0vk3UPg-5pmsE3TdNQMi1OdaRg+0Qe53gUY7g@mail.gmail.com>
-	<CAF-6-Q38QHQ-mZOdcxM1cYo1y9NmoN4hzy1yiODBv-DidmecSw@mail.gmail.com>
-	<040FDB2A-4241-48C8-BCE3-D39A1786AE78@oracle.com>
-	<CAF-6-Q24uJk2NzDgBuYg+1EuHMroiXxRoWXFTJT=TjMX6ejqtA@mail.gmail.com>
-In-Reply-To: <CAF-6-Q24uJk2NzDgBuYg+1EuHMroiXxRoWXFTJT=TjMX6ejqtA@mail.gmail.com>
+To: Jiro SEKIBA <jir@unicus.jp>, 
+	The development of GRUB 2 <grub-devel@gnu.org>
+Subject: Re: NILFS2 in GRUB with blocksize=1024
+References: <4F984C87.8050506@gmail.com>
+In-Reply-To: <4F984C87.8050506@gmail.com>
 X-Enigmail-Version: 1.4.1
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="------------enig1890F7BAD258238056863A89"
+	boundary="------------enig3AB72EA8A751B394D09A127B"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
 X-Received-From: 74.125.82.49
@@ -64,39 +62,62 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 25 Apr 2012 20:39:44 -0000
+X-List-Received-Date: Thu, 26 Apr 2012 00:36:18 -0000
 
 This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig1890F7BAD258238056863A89
+--------------enig3AB72EA8A751B394D09A127B
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On 25.04.2012 22:21, Bean wrote:
-> On Thu, Apr 26, 2012 at 1:57 AM, Seth Goldberg <seth.goldberg@oracle.co=
-m> wrote:
->>  Just to chime in here with some data -- I've found numerous UEFI syst=
-ems' network functionality to be buggy (what a shock, right).  Specifical=
-ly, using the TFTP APIs allow files to be retrieved, but using GRUB 2's T=
-FTP stack, those same files fail to download, with the failure lying some=
-where within the network driver.  In other words, there is close coupling=
- between the network driver and the TFTP implementation in some vendors' =
-UEFI implementations such that when you try to just use SNP, you end up w=
-ith random timeouts that kill performance or dropped packets.  So, suppor=
-ting use of UEFI's TFTP APIs seems like a good thing to do to deal with t=
-hose types of systems.
-> Hi,
->
-> Actually I believe the problem is not in snp, but in timeout handling
-> mechanism. I once implemented a tftp service using udp, and found its
-> performance very bad compared to the native driver. After some
-> debugging, I found out that it set an event which is signaled by snp
-> while udp set the timeout to 0 so that it always returned whether or
-> not there is available packet. When I use similar technique, my own
-> tftp run as fast as the native service.
-It's very good that you found the real reason for this brain damage. I'm
-happy that someone did. Do you have this in code/as patch?
->
+On 25.04.2012 21:12, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
+> Hello, with the attached script grub-fstest fails completely with
+> blocksize=3D1024 and partially with 2048. Do you have any idea why? I
+> tried to debug and my finding is that grub_nilfs2_read_checkpoint reads=
 
+> garbage. pptr makes sense but it points inside a file instead of to the=
+
+> metadata. If I load the other superblock I'm able to read empty disk
+> (what's there before script starts putting files).
+Easier way to reproduce and log:
+~/compile/nilfs$ qemu-img create 1.img 500M
+Formatting '1.img', fmt=3Draw size=3D524288000
+~/compile/nilfs$ mkfs.nilfs2 -b 1024 1.img
+mkfs.nilfs2 (nilfs-utils 2.1.0)
+Start writing file system initial data to the device
+       Blocksize:1024  Device:1.img  Device Size:524288000
+File system initialization succeeded !!
+~/compile/nilfs$ sudo mount 1.img /mnt/1/ -o loop
+mount.nilfs2: cannot modify /etc/mtab.
+Please remount the partition with -f option after making /etc/mtab writab=
+le.
+nilfs_cleanerd not started
+~/compile/nilfs$ ./grub-fstest ./1.img ls -- -l
+Device loop0: Filesystem type nilfs2 - UUID
+88cf7708-5700-481c-8039-d05d3fedab13 - Total size 1024000 sectors
+Device host: Filesystem type hostfs - Total size 0 sectors
+
+~/compile/nilfs$ sudo dd if=3D/dev/zero of=3D/mnt/1/x2 bs=3D1M count=3D30=
+
+30+0 records in
+30+0 records out
+31457280 bytes (31 MB) copied, 0.292755 s, 107 MB/s
+~/compile/nilfs$ sync
+~/compile/nilfs$ ./grub-fstest ./1.img ls -- -l /
+31457280      x2
+
+~/compile/nilfs$ sudo dd if=3D/dev/zero of=3D/mnt/1/x1 bs=3D1M count=3D30=
+
+30+0 records in
+30+0 records out
+31457280 bytes (31 MB) copied, 0.324172 s, 97.0 MB/s
+~/compile/nilfs$ sync
+~/compile/nilfs$ ./grub-fstest ./1.img ls -- -l /
+
+~/compile/nilfs$ ./grub-fstest ./1.img ls -- -l
+Device loop0: Filesystem type nilfs2 - UUID
+88cf7708-5700-481c-8039-d05d3fedab13 - Total size 1024000 sectors
+Device host: Filesystem type hostfs - Total size 0 sectors
+(it reads all-zeros from file as checkpoint descriptor)
 
 --=20
 Regards
@@ -104,7 +125,9 @@ Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
 
---------------enig1890F7BAD258238056863A89
+
+
+--------------enig3AB72EA8A751B394D09A127B
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -113,10 +136,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.12 (GNU/Linux)
 Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-iF4EAREKAAYFAk+YYQIACgkQNak7dOguQgkvywD/dlTmla4pCei9AgnajYKPLybi
-OAs7vVDbVdp6k4K3CdAA/jfhCbqDT++fP9SZG7BB+ERe7aVrVzq09FXgoydwHdIM
-=LiTS
+iF4EAREKAAYFAk+YmHYACgkQNak7dOguQgk8dAD/Zr7OJDe6LFB5dpIQMBTWdB84
+LiVxnUsWPgMdYgKAScAA/0ZdHhBHJi21AfgutIftGv5om+jysMSSggiiZJR3ugDa
+=Y6I0
 -----END PGP SIGNATURE-----
 
---------------enig1890F7BAD258238056863A89--
+--------------enig3AB72EA8A751B394D09A127B--
 
