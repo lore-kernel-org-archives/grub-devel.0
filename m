@@ -1,56 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1SNGoF-0000TT-Ht
-	for mharc-grub-devel@gnu.org; Thu, 26 Apr 2012 01:00:03 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:55330)
+	id 1SNKsF-0007Z0-WE
+	for mharc-grub-devel@gnu.org; Thu, 26 Apr 2012 05:20:28 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:41163)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <seth.goldberg@oracle.com>) id 1SNGoC-0000Rr-MT
-	for grub-devel@gnu.org; Thu, 26 Apr 2012 01:00:02 -0400
+	(envelope-from <phcoder@gmail.com>) id 1SNKs8-0007Yq-Fw
+	for grub-devel@gnu.org; Thu, 26 Apr 2012 05:20:26 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <seth.goldberg@oracle.com>) id 1SNGoA-0000FK-Rs
-	for grub-devel@gnu.org; Thu, 26 Apr 2012 01:00:00 -0400
-Received: from acsinet15.oracle.com ([141.146.126.227]:25775)
+	(envelope-from <phcoder@gmail.com>) id 1SNKs1-0000wh-TD
+	for grub-devel@gnu.org; Thu, 26 Apr 2012 05:20:20 -0400
+Received: from mail-wg0-f49.google.com ([74.125.82.49]:43399)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <seth.goldberg@oracle.com>) id 1SNGoA-0000F9-LA
-	for grub-devel@gnu.org; Thu, 26 Apr 2012 00:59:58 -0400
-Received: from acsinet22.oracle.com (acsinet22.oracle.com [141.146.126.238])
-	by acsinet15.oracle.com (Sentrion-MTA-4.2.2/Sentrion-MTA-4.2.2) with
-	ESMTP id q3Q4xqFI026278
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
-	for <grub-devel@gnu.org>; Thu, 26 Apr 2012 04:59:52 GMT
-Received: from acsmt357.oracle.com (acsmt357.oracle.com [141.146.40.157])
-	by acsinet22.oracle.com (8.14.4+Sun/8.14.4) with ESMTP id
-	q3Q4xp9O004969
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NO)
-	for <grub-devel@gnu.org>; Thu, 26 Apr 2012 04:59:52 GMT
-Received: from abhmt106.oracle.com (abhmt106.oracle.com [141.146.116.58])
-	by acsmt357.oracle.com (8.12.11.20060308/8.12.11) with ESMTP id
-	q3Q4xpIL017749
-	for <grub-devel@gnu.org>; Wed, 25 Apr 2012 23:59:51 -0500
-Received: from [10.0.1.7] (/24.252.92.22)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Wed, 25 Apr 2012 21:59:51 -0700
-Subject: Re: RFC: UEFI/PXE and emulating grub-legacy-uefi-hacked behaviour
-References: <CAHonLzhmt8U_H0vk3UPg-5pmsE3TdNQMi1OdaRg+0Qe53gUY7g@mail.gmail.com>
-	<CAF-6-Q38QHQ-mZOdcxM1cYo1y9NmoN4hzy1yiODBv-DidmecSw@mail.gmail.com>
-	<040FDB2A-4241-48C8-BCE3-D39A1786AE78@oracle.com>
-	<CAF-6-Q24uJk2NzDgBuYg+1EuHMroiXxRoWXFTJT=TjMX6ejqtA@mail.gmail.com>
-	<4F986102.8070106@gmail.com>
-	<CAF-6-Q3zsWawEn_zs0NiGK6BzQYn6q+OPyVFYcRZam2V9MVeGw@mail.gmail.com>
-	<BB30CFAB-F476-4C1A-A0B0-1CBDAEE1318A@oracle.com>
-	<CAF-6-Q149gKdWBDw5dfMCuUVoQUFLcDQ37b_E667gVuef6Uw-Q@mail.gmail.com>
-From: Seth Goldberg <seth.goldberg@oracle.com>
-Content-Type: text/plain;
-	charset=us-ascii
-X-Mailer: iPad Mail (9B176)
-In-Reply-To: <CAF-6-Q149gKdWBDw5dfMCuUVoQUFLcDQ37b_E667gVuef6Uw-Q@mail.gmail.com>
-Message-Id: <DFF7533A-132F-401D-B888-89EEDC8D55EA@oracle.com>
-Date: Wed, 25 Apr 2012 23:59:51 -0500
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Transfer-Encoding: quoted-printable
-Mime-Version: 1.0 (1.0)
-X-Source-IP: acsinet22.oracle.com [141.146.126.238]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 1)
-X-Received-From: 141.146.126.227
+	(envelope-from <phcoder@gmail.com>) id 1SNKs1-0000tQ-JX
+	for grub-devel@gnu.org; Thu, 26 Apr 2012 05:20:13 -0400
+Received: by wgbds1 with SMTP id ds1so196500wgb.30
+	for <grub-devel@gnu.org>; Thu, 26 Apr 2012 02:20:11 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	bh=GuGaHoBR96hMQCO54WNFzZk6F/gD4I8SMalVZ08XBNI=;
+	b=EVO+BSpr2A88J2Q2fylx0UqaXRGVmzzAu4+6+OWeKUzcq9Hnlr1fWawm1ZXlwYLjD9
+	GOM4RR1nTenm14C6FUobBSXPOADe5DRAwZYHEOVzm2w041tWa/cHpHv0x4VcXRPnz7r8
+	wTmB4Aa4XUC3ECFOQs8IBK6A5SYBO/TNP0D0BMCr9jFPRdnimuehNOLSQKCwVS7BFP5N
+	/E2iIFv2aRNmpURIMXLLa10GB3r1dwWyxmtOgxppMaszQD6tFkSnT8dUn/5Ka4XlU+XT
+	+J6R5EJXPEtMva3KH90pz8CQl2FOvGvrhwl9mnWCNK4IiHjRYSogtNuLUtfl9TmEfirb
+	rFeg==
+Received: by 10.216.138.38 with SMTP id z38mr3707809wei.63.1335432011221;
+	Thu, 26 Apr 2012 02:20:11 -0700 (PDT)
+Received: from debian.x201.phnet (13-233.197-178.cust.bluewin.ch.
+	[178.197.233.13])
+	by mx.google.com with ESMTPS id o2sm9126683wiv.11.2012.04.26.02.20.09
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Thu, 26 Apr 2012 02:20:09 -0700 (PDT)
+Message-ID: <4F99133D.9080009@gmail.com>
+Date: Thu, 26 Apr 2012 11:19:57 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:10.0.3) Gecko/20120329 Icedove/10.0.3
+MIME-Version: 1.0
+To: Jiro SEKIBA <jir@unicus.jp>, 
+	The development of GRUB 2 <grub-devel@gnu.org>
+Subject: Re: NILFS2 in GRUB with blocksize=1024
+References: <4F984C87.8050506@gmail.com> <4F989876.2090600@gmail.com>
+In-Reply-To: <4F989876.2090600@gmail.com>
+X-Enigmail-Version: 1.4.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enigE526738471304901E752FC53"
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 74.125.82.49
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,49 +62,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 26 Apr 2012 05:00:02 -0000
+X-List-Received-Date: Thu, 26 Apr 2012 09:20:26 -0000
+
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enigE526738471304901E752FC53
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+On 26.04.2012 02:36, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
+> On 25.04.2012 21:12, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
+>> Hello, with the attached script grub-fstest fails completely with
+>> blocksize=3D1024 and partially with 2048. Do you have any idea why? I
+>> tried to debug and my finding is that grub_nilfs2_read_checkpoint read=
+s
+>> garbage. pptr makes sense but it points inside a file instead of to th=
+e
+>> metadata. If I load the other superblock I'm able to read empty disk
+>> (what's there before script starts putting files).
+Image is available on request (19KiB compressed)
+
+
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
 
-On Apr 25, 2012, at 11:22 PM, Bean <bean123ch@gmail.com> wrote:
+--------------enigE526738471304901E752FC53
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
-> On Thu, Apr 26, 2012 at 12:10 PM, Seth Goldberg
-> <seth.goldberg@oracle.com> wrote:
->>  How does this work around the issue?  I'm not seeing it -- we call SNP d=
-irectly.  We don't go through UDP or any other upper layers in efinet.  When=
- I did the investigation, I removed ALL other consumers of SNP manually via t=
-he efi shell before loading GRUB 2 and still saw packet loss.
->=20
-> Hi,
->=20
-> Normal OS has interrupt handler that removes the packet from nic
-> buffer as soon as possible, but grub2 is basically single thread and
-> use pull mode. So we should make the pulling loop as short as
-> possible. In async mode, if a packet is not found, it has to returned
-> to upper layer and retry, while in sync mode, the loop is inside the
-> driver which make it more efficient. It's something like reading 100
-> bytes from disk is much faster than 100 x 1 byte.
->=20
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.12 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-  Marginally.  We still need to handle that packet inside grub once it is re=
-ceived.  Besides, modern nic hardware has receive rings and overrun is rare e=
-specially with non-pipelined tftp (unless there is a ton of broadcast or uni=
-cast packets sent to the client while in grub which is unlikely in practice,=
- so I'm not seeing where the real benefit is here.  I can definitely underst=
-and your finding inefficiencies in the uefi udp-snp (or in systems I've seen=
- it's more like UDP-MNP-SNP), so no argument there, but for grub 2, it's alr=
-eady using the lowest level interface it can (without calling undi directly)=
-.
+iF4EAREKAAYFAk+ZE0QACgkQNak7dOguQgmx9QD/QGWZ3YfU2wfSQ9iIsEBtQEPB
+/sEYvv62XRCV9Ho00nUA/1BfB3gGfCTX46fws4nmH1cbNal7nDWbxoVrVitIozCR
+=EzXq
+-----END PGP SIGNATURE-----
 
- --S
-
->=20
-> --=20
-> Best wishes
-> Bean
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+--------------enigE526738471304901E752FC53--
 
