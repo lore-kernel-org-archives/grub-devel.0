@@ -1,50 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1SNojE-00079f-IA
-	for mharc-grub-devel@gnu.org; Fri, 27 Apr 2012 13:13:08 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:56605)
+	id 1SNpV3-0007Ku-3P
+	for mharc-grub-devel@gnu.org; Fri, 27 Apr 2012 14:02:33 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:33467)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <bakshi12@gmail.com>) id 1SNoj8-000776-DK
-	for grub-devel@gnu.org; Fri, 27 Apr 2012 13:13:06 -0400
+	(envelope-from <albzey@googlemail.com>) id 1SNlnu-0007gQ-Sm
+	for grub-devel@gnu.org; Fri, 27 Apr 2012 10:05:51 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <bakshi12@gmail.com>) id 1SNoj2-0001xx-7M
-	for grub-devel@gnu.org; Fri, 27 Apr 2012 13:13:01 -0400
-Received: from mail-pb0-f41.google.com ([209.85.160.41]:65049)
+	(envelope-from <albzey@googlemail.com>) id 1SNlnn-0001zo-AG
+	for grub-devel@gnu.org; Fri, 27 Apr 2012 10:05:46 -0400
+Received: from mail-pz0-f51.google.com ([209.85.210.51]:36268)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <bakshi12@gmail.com>) id 1SNoj1-0001xg-V4
-	for grub-devel@gnu.org; Fri, 27 Apr 2012 13:12:56 -0400
-Received: by pbcup15 with SMTP id up15so1265044pbc.0
-	for <grub-devel@gnu.org>; Fri, 27 Apr 2012 10:12:53 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:subject:message-id:in-reply-to:references:x-mailer
-	:mime-version:content-type:content-transfer-encoding;
-	bh=3/hYd1TTfI2m/tvJ723uJg/CR17nE3N9lBIjVpMWLJM=;
-	b=LCXU2BMLCtCo24laIV36Y2JRqtGrOkpcLQjr0MSLsXFRxAVh3AxSDpdXo4gEwT22qz
-	LGfmSmfKMn2pfGLitCn3g0XqQOKneUTJBpqaWaYyW8Avbj7xbXzrtaZleAO+Ubfd7HnO
-	P+/KU2W85muSVGCa6JY88ThWWD3BahVYrH5eeXSliAmr68U5iLwzwjF2mBORsNJNOrxe
-	+j2B3AlM2OnoBIQdXPrW8tQFY80FON4sjantOupR6+6SAEBjTg6jx/Td+yMBBBYWqD5h
-	mAQJqTVSfbPfMmYelee0A1yiqJ3yoesaMuyAODAWH3uwpJs8GP4gl4pj9eymm/Z+lUd3
-	0Ukw==
-Received: by 10.68.135.40 with SMTP id pp8mr24720133pbb.13.1335546773785;
-	Fri, 27 Apr 2012 10:12:53 -0700 (PDT)
-Received: from shiva.selfip.org ([113.21.73.126])
-	by mx.google.com with ESMTPS id s7sm6993907pbl.31.2012.04.27.10.12.51
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Fri, 27 Apr 2012 10:12:52 -0700 (PDT)
-Date: Fri, 27 Apr 2012 22:42:34 +0530
-From: "J. Bakshi" <bakshi12@gmail.com>
+	(envelope-from <albzey@googlemail.com>) id 1SNlnn-0001zQ-12
+	for grub-devel@gnu.org; Fri, 27 Apr 2012 10:05:39 -0400
+Received: by dadz8 with SMTP id z8so915637dad.38
+	for <grub-devel@gnu.org>; Fri, 27 Apr 2012 07:05:35 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=googlemail.com; s=20120113;
+	h=mime-version:date:message-id:subject:from:to:cc:content-type;
+	bh=BOspQrcDoq4ayfPsa6sf70blCa4KyCd7eJQ3aZU4SxM=;
+	b=osLBsdRQuxSWdniCPbRznG3QSJr/9XXZQFrDoO4s0mu2Z69TfvSoia2omnyRmP3FPt
+	41JVEHA9t5ZjC6xnjwHn4vWuZONmtfHQEqIC1aHxaU24JSnXqZ613txcxjIu9OPR00HP
+	Osj09CBPmoI5G2ox8NDlsE5q9S7kxlt4An8bIGYhxMlc04etZk+gChJW1j6YGYyjYB4W
+	VNauI6cu0h7IN9TWqfK3RzrROCiKFpbbpkxKe/xrzwit/l179o7QM7LQNQFZiISpLyQc
+	Ym1Pv6kIBoQ7VwdQqD9LBCkRwLoucC7kowCNMK/8VqWADTSi3WdZryWyJnklWBDmrOYr
+	PZZg==
+MIME-Version: 1.0
+Received: by 10.68.213.226 with SMTP id nv2mr18757033pbc.94.1335535535678;
+	Fri, 27 Apr 2012 07:05:35 -0700 (PDT)
+Received: by 10.68.221.138 with HTTP; Fri, 27 Apr 2012 07:05:35 -0700 (PDT)
+Date: Fri, 27 Apr 2012 16:05:35 +0200
+Message-ID: <CAO1Q+jcf-aQZ704GCoJYvWnM3gyssB9aZwtnRJWEp4VC8T3W3A@mail.gmail.com>
+Subject: ReiserFS reading performance patch
+From: Albert Zeyer <albzey@googlemail.com>
 To: grub-devel@gnu.org
-Subject: Re: grub2  loop back is not working
-Message-ID: <20120427224234.5abba34d@shiva.selfip.org>
-In-Reply-To: <4F9ABAE8.8060709@gmail.com>
-References: <20120427202423.1499b925@shiva.selfip.org>
-	<4F9ABAE8.8060709@gmail.com>
-X-Mailer: Claws Mail 3.8.0 (GTK+ 2.24.10; x86_64-pc-linux-gnu)
-Mime-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 209.85.160.41
+X-Received-From: 209.85.210.51
+X-Mailman-Approved-At: Fri, 27 Apr 2012 14:02:31 -0400
+Cc: Dave Vasilevsky <dave@vasilevsky.ca>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -57,39 +51,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 27 Apr 2012 17:13:06 -0000
+X-List-Received-Date: Fri, 27 Apr 2012 14:05:52 -0000
 
-On Fri, 27 Apr 2012 17:27:36 +0200
-Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> wrote:
+Hi,
 
-> On 27.04.2012 16:54, J. Bakshi wrote:
-> > Dear list,
-> >
-> > I have upgraded my grub installed in my pendrive from 1.95 to 1.99
-> > And now the .iso images are not booting any more. oOne such configurati=
-on
-> > is
-> 1.95 is very old anyway. Also now we're in release process for 2.00 and
-> I suggest trying latest HEAD.
-> "not booting" is very vague. You have to be way more precise than that
+A while ago, I improved the grub-mount patches a bit. Mostly:
 
-Thanks for your response. As I have mentioned, the problem is with those
-having loop as below.
+* Write a simplified compile.py script.
+* Remove nested functions. They don't work on Mac because of stack
+execution protection.
+* Improve ReiserFS reading performance.
 
-> >
-> > `  `  `  `
-> >  menuentry "Ubuntu Live 11.10 64bit" {
-> >
-> > 	set root=3D(hd0,2)
-> >         loopback loop (hd0,2)/ubuntu-11.10-desktop-amd64.iso
-> >         linux (loop)/casper/vmlinuz boot=3Dcasper iso-scan/filename=3D/=
-ubuntu-11.10-desktop-amd64.iso noeject noprompt --
-> >         initrd (loop)/casper/initrd.lz
-> > }
-> >
-> > ` ` ` ` `
-> >
-> > I have found only the entry having loop is causing the problem.
-> > How can I use the configuration in grub2 then ?
-> >
+The whole fork:
+https://github.com/albertz/grub-fuse
+
+The full list of my changes:
+https://github.com/albertz/grub-fuse/compare/35be80a3c6c0f1b9d56563221e17728151f51cbd...master
+
+This is based on earlier work on grub-mount. I think that is all this:
+https://github.com/albertz/grub-fuse/compare/f5d6558771f1ab2c8d324b23a5b2079a0dfb76a6...35be80a3c6c0f1b9d56563221e17728151f51cbd
+
+I'm not sure wether any of this is of interest here. But maybe the
+ReiserFS reading performance patch is, so some more details:
+
+The reading performance was quite bad. Basically, the reading speed on
+some position x in some file was linear(!) to x. Thus, reading a file
+of length n is quadratic to n. With my patch, it is linear to n, as it
+should be.
+
+However, my patch is C++, so I'm not sure wether this is of interest.
+Maybe something similar can be recoded in C.
+
+The changes were just done in fs/reiserfs.c in grub_reiserfs_read.
+Basically I added:
+* _forward_optimal_position(key.directory_id, key.object_id,
+initial_position, &current_position, &current_key_offset);
+* _save_pos(key.directory_id, key.object_id, current_position,
+current_key_offset);
+https://github.com/albertz/grub-fuse/blob/master/grub-core/fs/reiserfs.c
+
+The implementations of _forward_optimal_position and _save_pos:
+https://github.com/albertz/grub-fuse/blob/master/grub-core/fs/reiserfs_key_cache.cpp
+
+And the cache:
+https://github.com/albertz/grub-fuse/blob/master/include/cache.h
+
+I just needed this to grab some huge files from some ReiserFS usb disk
+and it greatly helped me. The speed difference for files such as
+1GB were *huge*: in the original implementation, it would have taken
+about 10-20h, in my, it was about 20-30min.
+
+Regards,
+Albert
 
