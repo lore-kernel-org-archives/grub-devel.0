@@ -1,55 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1SNaK7-0000HW-Fc
-	for mharc-grub-devel@gnu.org; Thu, 26 Apr 2012 21:50:15 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:39551)
+	id 1SNdva-0002Uh-MA
+	for mharc-grub-devel@gnu.org; Fri, 27 Apr 2012 01:41:10 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:58475)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <bean123ch@gmail.com>) id 1SNaK4-0000H6-L0
-	for grub-devel@gnu.org; Thu, 26 Apr 2012 21:50:14 -0400
+	(envelope-from <shihping.chan@gmail.com>) id 1SNdvY-0002UM-84
+	for grub-devel@gnu.org; Fri, 27 Apr 2012 01:41:09 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <bean123ch@gmail.com>) id 1SNaK2-0003dO-4p
-	for grub-devel@gnu.org; Thu, 26 Apr 2012 21:50:12 -0400
-Received: from mail-qc0-f169.google.com ([209.85.216.169]:60620)
+	(envelope-from <shihping.chan@gmail.com>) id 1SNdvV-00008T-Ps
+	for grub-devel@gnu.org; Fri, 27 Apr 2012 01:41:07 -0400
+Received: from mail-qa0-f41.google.com ([209.85.216.41]:55086)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <bean123ch@gmail.com>) id 1SNaK1-0003d8-Ue
-	for grub-devel@gnu.org; Thu, 26 Apr 2012 21:50:10 -0400
-Received: by qcsd16 with SMTP id d16so146221qcs.0
-	for <grub-devel@gnu.org>; Thu, 26 Apr 2012 18:50:08 -0700 (PDT)
+	(envelope-from <shihping.chan@gmail.com>) id 1SNdvV-00008G-Hc
+	for grub-devel@gnu.org; Fri, 27 Apr 2012 01:41:05 -0400
+Received: by qabg27 with SMTP id g27so159920qab.0
+	for <grub-devel@gnu.org>; Thu, 26 Apr 2012 22:41:03 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	bh=DphNcHwruPYAXbkQOEedkqfW+MvAa2uV+YSYHgGXLZQ=;
-	b=cz102ZLyrf480p3FuFpLDyBGoyvVE5fwWM/oYiw/ftBxB+UF/gcQkRzcmVh/CF6bhe
-	PZNvmhK6bgV7CSn/8QX1RaIXOiyGM/FDXZmU5Q71ZsIU7EidQ6SxyI9fHr5hYCsbxd4n
-	9EKSqUTnI7+CEgSIgyEcyT7De8/fb+zCJ1SlnVJK2KGfzMBRll7v7SvczFn29XjZfiIH
-	tldd65QApyhDS+DLJPglux2DYk/6zFDhbSxYHZ26L13yc+4voNefKC3XFifoulTR+pre
-	yedPIwUusE7Asqd1ettJdWdy77koQMS8duNtLIiCnPVcXx2Brb2LfhCbKkyi03NLOO44
-	8tXw==
+	h=mime-version:sender:in-reply-to:references:date
+	:x-google-sender-auth:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=BfqXZsw6NDv1qu3xbU6wU6t72vChrcSN1fv7wUgIAQU=;
+	b=vroS310d3WQL/zjo7ooQSW7IlvhcOlRfG9CTbWyXr+XePclrtkLVRPFOvBB2+79Qp2
+	KJlpCB1dMGV2US+DTGEVfGD/vGolEwpPbDIBkBY3IUz9zz2HkvVV1s0ihwZoGbfjben2
+	XRTQsHg2pN5Zagx5oN48nDH7Nh+95cLHDryTN6RNeOCDHw/7g5R4Ac0nVkNf9wg95B3s
+	rUo1HnQheC7StJh9jnhS0SKSQBGVdHXiEndPhB7bMSkZvzRqDMks/9zrxYi0dihxQsTE
+	DsAZuBan/v7lF2U/8oCjjlnxIcEL2SiEJj1Fbzr5pWm2vBvJFigk3Fa/wWpSdIJs4z6K
+	mtkg==
 MIME-Version: 1.0
-Received: by 10.229.137.79 with SMTP id v15mr2155239qct.142.1335491408249;
-	Thu, 26 Apr 2012 18:50:08 -0700 (PDT)
-Received: by 10.229.35.9 with HTTP; Thu, 26 Apr 2012 18:50:08 -0700 (PDT)
-In-Reply-To: <D41F5B3D-999D-4BE9-B39E-E5FA050A50BB@oracle.com>
+Received: by 10.229.137.13 with SMTP id u13mr2295736qct.90.1335505263091; Thu,
+	26 Apr 2012 22:41:03 -0700 (PDT)
+Sender: shihping.chan@gmail.com
+Received: by 10.229.165.7 with HTTP; Thu, 26 Apr 2012 22:41:03 -0700 (PDT)
+In-Reply-To: <4F9860BA.3040701@gmail.com>
 References: <CAHonLzhmt8U_H0vk3UPg-5pmsE3TdNQMi1OdaRg+0Qe53gUY7g@mail.gmail.com>
 	<CAF-6-Q38QHQ-mZOdcxM1cYo1y9NmoN4hzy1yiODBv-DidmecSw@mail.gmail.com>
 	<040FDB2A-4241-48C8-BCE3-D39A1786AE78@oracle.com>
-	<CAF-6-Q24uJk2NzDgBuYg+1EuHMroiXxRoWXFTJT=TjMX6ejqtA@mail.gmail.com>
-	<4F986102.8070106@gmail.com>
-	<CAF-6-Q3zsWawEn_zs0NiGK6BzQYn6q+OPyVFYcRZam2V9MVeGw@mail.gmail.com>
-	<BB30CFAB-F476-4C1A-A0B0-1CBDAEE1318A@oracle.com>
-	<CAF-6-Q149gKdWBDw5dfMCuUVoQUFLcDQ37b_E667gVuef6Uw-Q@mail.gmail.com>
-	<DFF7533A-132F-401D-B888-89EEDC8D55EA@oracle.com>
-	<CAF-6-Q2TOoL+L-KCLBTFNFeLPYByegio-Ty5jqy95Uv214HZaQ@mail.gmail.com>
-	<D41F5B3D-999D-4BE9-B39E-E5FA050A50BB@oracle.com>
-Date: Fri, 27 Apr 2012 09:50:08 +0800
-Message-ID: <CAF-6-Q3_vTbbEq4H+avu34RzrEWkK9GYCcHYanw6Ki8cWtx+NQ@mail.gmail.com>
+	<CAHonLzjMk2eHQBRBMNTwCPf92EyDcF7jMp8rWfDLUKDn=PS=BA@mail.gmail.com>
+	<4F9860BA.3040701@gmail.com>
+Date: Fri, 27 Apr 2012 13:41:03 +0800
+X-Google-Sender-Auth: 4isP1AmVWF2aksgigo9-VlcOqbg
+Message-ID: <CAHonLzhPGggdAeRTzqJkri_VvzvGh5Ka24dKydn2RfuHJYJOBA@mail.gmail.com>
 Subject: Re: RFC: UEFI/PXE and emulating grub-legacy-uefi-hacked behaviour
-From: Bean <bean123ch@gmail.com>
+From: Richard Chan <rspchan@starhub.net.sg>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 209.85.216.169
+X-Received-From: 209.85.216.41
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,77 +59,68 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 27 Apr 2012 01:50:14 -0000
+X-List-Received-Date: Fri, 27 Apr 2012 05:41:10 -0000
 
-On Fri, Apr 27, 2012 at 1:10 AM, Seth Goldberg <seth.goldberg@oracle.com> w=
-rote:
->
->
-> On Apr 26, 2012, at 6:46 AM, Bean <bean123ch@gmail.com> wrote:
->
->> On Thu, Apr 26, 2012 at 12:59 PM, Seth Goldberg
->> <seth.goldberg@oracle.com> wrote:
->>>
->>>
->>> On Apr 25, 2012, at 11:22 PM, Bean <bean123ch@gmail.com> wrote:
->>>
->>>> On Thu, Apr 26, 2012 at 12:10 PM, Seth Goldberg
->>>> <seth.goldberg@oracle.com> wrote:
->>>>> =A0How does this work around the issue? =A0I'm not seeing it -- we ca=
-ll SNP directly. =A0We don't go through UDP or any other upper layers in ef=
-inet. =A0When I did the investigation, I removed ALL other consumers of SNP=
- manually via the efi shell before loading GRUB 2 and still saw packet loss=
-.
->>>>
->>>> Hi,
->>>>
->>>> Normal OS has interrupt handler that removes the packet from nic
->>>> buffer as soon as possible, but grub2 is basically single thread and
->>>> use pull mode. So we should make the pulling loop as short as
->>>> possible. In async mode, if a packet is not found, it has to returned
->>>> to upper layer and retry, while in sync mode, the loop is inside the
->>>> driver which make it more efficient. It's something like reading 100
->>>> bytes from disk is much faster than 100 x 1 byte.
->>>>
->>>
->>> =A0Marginally. =A0We still need to handle that packet inside grub once =
-it is received. =A0Besides, modern nic hardware has receive rings and overr=
-un is rare especially with non-pipelined tftp (unless there is a ton of bro=
-adcast or unicast packets sent to the client while in grub which is unlikel=
-y in practice, so I'm not seeing where the real benefit is here. =A0I can d=
-efinitely understand your finding inefficiencies in the uefi udp-snp (or in=
- systems I've seen it's more like UDP-MNP-SNP), so no argument there, but f=
-or grub 2, it's already using the lowest level interface it can (without ca=
-lling undi directly).
+I found what seems to be an incompatiblity when GRUB/UEFI bootp is
+used with PXE active: you cannot reuse the same IP address. I.e. you
+cannot DHCP twice - once by UEFI/PXE and the 2nd time by GRUB/bootp
+The 2nd attempt will fail.
+
+Eg., UEFI/PXE has received address 172.31.0.202.
+If I try to reuse the same IP address (either manually by net_add_addr
+or via net_bootp) I get the error message "timeout cannot resolve
+hardware address".
+If I use a different IP address it works.
+
+Hence it seems that with the native PXE stack active you cannot reuse
+the same IP for GRUB IP stack and UEFI/PXE.
+
+Is there a command that allows me to shutdown the PXE stack from the
+grub shell? Then I might be able to try net_bootp again.
+
+
+
+
+
+
+2012/4/26 Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com>:
+> On 25.04.2012 22:20, Richard Chan wrote:
+>> Hi Vladimir and list
 >>
->> Hi,
+>> "The information from EFI network is used only if efinet is embed in
+>> grub.efi. Otherwise you have to call net_bootp manually"
 >>
->> Well, it's possible that different uefi implementation has different
->> issues, but at least this method works quite well for the machines I
->> tested. I can send you a test program if you want to give it a try.
+>> 1. How do you "embed" efinet.mod into the image so that
+>> grub_efi_net_config is called?
+>> I presume you mean somthing different from preload of module?
+> No, just preload
+>> ./grub-core/kern/efi/init.c: =C2=A0if (!*device && grub_efi_net_config)
+>>
+>> ./grub-core/net/drivers/efi/efinet.c: =C2=A0grub_efi_net_config =3D
+>> grub_efi_net_config_real;
+>>
+>> The latter function populates the NIC structure from PXE, but in my case=
+, it is
+>> not being called.
+> Network config is started only if root is on network. Otherwise network
+> config is considered unnecessary and skipped.
+>>
+>> 2. For net_bootp, I can see the BOOTP request/reply but GRUB will
+>> timeout setting the IP address. It is as if it doesn't see the BOOTP
+>> reply.
+> Do you have full dumps? It's possible GRUB rejects them for some field
+> mismatch (not all bootp servers are good).
 >
-> =A0Sure! =A0Thanks!
-
-Hi,
-
-I sent it to your email yesterday but it seems the mail server blocks
-binary attachment, anyway, i upload it here:
-
-http://download.gna.org/grubutil/efitest.zip
-
-The main program is efiload.efi, I also include edk driver snp, bc and
-pxedhcp4 just in case the firmware doesn't contain them.
-
-Loading imagefile using native tftp function:
-efiload /imagename 0 1
-
-Loading imagefile using custom tftp function
-efiload /imagename 16
-
-The third parameter here is the block size (in KB), you can set it as
-large as 60, while native tftp normally support up to 8K.
-
---=20
-Best wishes
-Bean
+>
+> --
+> Regards
+> Vladimir '=CF=86-coder/phcoder' Serbinenko
+>
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
