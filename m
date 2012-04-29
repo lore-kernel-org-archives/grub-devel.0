@@ -1,50 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1SOUwe-0007aK-58
-	for mharc-grub-devel@gnu.org; Sun, 29 Apr 2012 10:17:48 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:36716)
+	id 1SOVhC-0002uk-OQ
+	for mharc-grub-devel@gnu.org; Sun, 29 Apr 2012 11:05:54 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:50153)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mads@kiilerich.com>) id 1SOUwb-0007a3-MJ
-	for grub-devel@gnu.org; Sun, 29 Apr 2012 10:17:46 -0400
+	(envelope-from <bean123ch@gmail.com>) id 1SOVh9-0002tj-JK
+	for grub-devel@gnu.org; Sun, 29 Apr 2012 11:05:52 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <mads@kiilerich.com>) id 1SOUwZ-0007Dp-ON
-	for grub-devel@gnu.org; Sun, 29 Apr 2012 10:17:45 -0400
-Received: from mail-bk0-f41.google.com ([209.85.214.41]:41919)
+	(envelope-from <bean123ch@gmail.com>) id 1SOVh7-0007SV-Kc
+	for grub-devel@gnu.org; Sun, 29 Apr 2012 11:05:51 -0400
+Received: from mail-qc0-f169.google.com ([209.85.216.169]:45727)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mads@kiilerich.com>) id 1SOUwZ-0007DN-HH
-	for grub-devel@gnu.org; Sun, 29 Apr 2012 10:17:43 -0400
-Received: by bkwj4 with SMTP id j4so1687094bkw.0
-	for <grub-devel@gnu.org>; Sun, 29 Apr 2012 07:17:40 -0700 (PDT)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=google.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject
-	:content-type:x-gm-message-state;
-	bh=KCFdSFH3jPgI9mr9rnxBs+MZ7HBI7kwJzX+EWPqIW+M=;
-	b=I6wRdfXtriAes/WIix2/OGQPjqa4uuqrv4Ks6q2KF2Wv/VTwS0igX0Rrw/vBwiX9+j
-	AX+GnJfYm1X6AeLL1BhRCZL4pgwS5wat0bGySzJIjW6xU1k17WKEGjo71ETAT+Ns3TVt
-	slWebrr6ecE2QLWYmVlmDJddrruY/UuegnhyHUj/ESvAe3e2iSpJkVrO9rNhtaMCK9Hb
-	kMw12zD426i2cT+8BYkdN+Cr7HHNWSqJWEIRImjZeRWaNY/ZoeHSACVMoJ/t/UVOSN28
-	t2+PYiJniACEJzM+HUANkpQ2DbcWctWB9ODY1Jg1fbRrB4m6YUhqacNZwLHnF8dSY6jD
-	XdCQ==
-Received: by 10.204.156.150 with SMTP id x22mr3361248bkw.55.1335709060391;
-	Sun, 29 Apr 2012 07:17:40 -0700 (PDT)
-Received: from [192.168.2.4] ([77.75.167.238])
-	by mx.google.com with ESMTPS id h18sm21691935bkh.8.2012.04.29.07.17.39
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Sun, 29 Apr 2012 07:17:39 -0700 (PDT)
-Message-ID: <4F9D4D80.8020008@kiilerich.com>
-Date: Sun, 29 Apr 2012 16:17:36 +0200
-From: Mads Kiilerich <mads@kiilerich.com>
-User-Agent: Mozilla/5.0 (X11; Linux i686;
-	rv:11.0) Gecko/20120329 Thunderbird/11.0.1
+	(envelope-from <bean123ch@gmail.com>) id 1SOVh7-0007SQ-Cs
+	for grub-devel@gnu.org; Sun, 29 Apr 2012 11:05:49 -0400
+Received: by qcsd16 with SMTP id d16so1254116qcs.0
+	for <grub-devel@gnu.org>; Sun, 29 Apr 2012 08:05:47 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type; bh=aLrdgdHPYF2iKYRdF5tJAJ5tNvf1r0BOHoJ63xzLvBI=;
+	b=espzHsNpYUm/ouy23pl539FchLK3ctjD/qStqCWLY2iSf7c578LlTDGvYmjeQsXUWQ
+	OuT9bq4esuZEd+g8exEH1+mc+ADS/vm4XXWMgW2aoQu5zp8iD6piTqsTk4wLo5BaYDiV
+	ejVOQLIWRHOyB8M2H8Fvq+IP5jGNQG4iWqVUhJxH1UIEvw0sCcMbGUkwe7vOv4uDNTrm
+	3juVPnf8OZMHE7/LheHPyU/D4CBSZRsTDxdgqmoaxpv71iTXgSiDFFGDfYQElPz9QvF7
+	Yh+gukqGlD6Ni3bokF9O+DrsJcIFtmc5ANLxTvIY4xluik6X13sae8XUuVf8J0ro2WIt
+	hRDQ==
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: [PATCH] Detect starfield theme font path
-	/usr/share/fonts/dejavu/DejaVuSans.ttf for Fedora
-Content-Type: multipart/mixed; boundary="------------040605020701000109000107"
-X-Gm-Message-State: ALoCoQlKMir0kfzMa17242Hhn7o7A65G1EWa5FnxNgPnS2te3/ecNQnaE+dzfhPGE6TTleH+ZBdG
+Received: by 10.229.135.209 with SMTP id o17mr4606940qct.152.1335711947011;
+	Sun, 29 Apr 2012 08:05:47 -0700 (PDT)
+Received: by 10.229.35.9 with HTTP; Sun, 29 Apr 2012 08:05:46 -0700 (PDT)
+In-Reply-To: <CAF-6-Q1+yRzFZOXjqG3bUPAzL-W0PQ5BKYusmemf7Twbw48sMg@mail.gmail.com>
+References: <CAF-6-Q1+yRzFZOXjqG3bUPAzL-W0PQ5BKYusmemf7Twbw48sMg@mail.gmail.com>
+Date: Sun, 29 Apr 2012 23:05:46 +0800
+Message-ID: <CAF-6-Q0eGrNUZLxrxv7D4t5oAqoVfWx6YmOB4EmfBvgYhxdOuA@mail.gmail.com>
+Subject: Re: [PATCH] bug fix for efi network
+From: Bean <bean123ch@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: multipart/mixed; boundary=00248c6a671a1fb59504bed2ac83
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 209.85.214.41
+X-Received-From: 209.85.216.169
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -57,77 +50,102 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 29 Apr 2012 14:17:47 -0000
+X-List-Received-Date: Sun, 29 Apr 2012 15:05:53 -0000
 
-This is a multi-part message in MIME format.
---------------040605020701000109000107
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
+--00248c6a671a1fb59504bed2ac83
+Content-Type: text/plain; charset=ISO-8859-1
 
-=== modified file 'ChangeLog'
---- ChangeLog    2012-04-26 18:51:06 +0000
-+++ ChangeLog    2012-04-29 14:13:52 +0000
-@@ -1,3 +1,8 @@
-+2012-04-29  Mads Kiilerich <mads@kiilerich.com>
-+
-+    * configure.ac: Detect starfield theme font path
-+    /usr/share/fonts/dejavu/DejaVuSans.ttf for Fedora
-+
-  2012-04-26  Vladimir Serbinenko <phcoder@gmail.com>
+Hi,
 
-      * grub-core/term/ieee1275/console.c (grub_console_dimensions): Use 
-80x24
+Update: I also rewrite the send_card_buffer function. Also add support
+for tftp_block_size environment variable which allows user to specify
+customized block size (default is 8192).
 
-=== modified file 'configure.ac'
---- configure.ac    2012-04-19 09:34:43 +0000
-+++ configure.ac    2012-04-29 14:11:37 +0000
-@@ -940,7 +940,7 @@
+for example:
 
-  if test x"$starfield_excuse" != x; then
-     for ext in pcf pcf.gz bdf bdf.gz ttf ttf.gz; do
--     for dir in . /usr/src /usr/share/fonts/X11/misc 
-/usr/share/fonts/truetype/ttf-dejavu; do
-+     for dir in . /usr/src /usr/share/fonts/X11/misc 
-/usr/share/fonts/truetype/ttf-dejavu /usr/share/fonts/dejavu; do
-          if test -f "$dir/DejaVuSans.$ext"; then
-            DJVU_FONT_SOURCE="$dir/DejaVuSans.$ext"
-            break 2
+set tftp_block_size=16384
+testspeed (tftp)/imagefile
 
+When testing in virtual machine, try not to set block size too high
+since it could cause timeouts, this is not an issue for real machine
+since it normally have more nic buffer.
 
+-- 
+Best wishes
+Bean
 
---------------040605020701000109000107
-Content-Type: text/x-patch;
- name="deja.patch"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment;
- filename="deja.patch"
+--00248c6a671a1fb59504bed2ac83
+Content-Type: text/plain; charset=US-ASCII; name="tftp.txt"
+Content-Disposition: attachment; filename="tftp.txt"
+Content-Transfer-Encoding: base64
+X-Attachment-Id: f_h1m8bn1f1
 
-=== modified file 'ChangeLog'
---- ChangeLog	2012-04-26 18:51:06 +0000
-+++ ChangeLog	2012-04-29 14:13:52 +0000
-@@ -1,3 +1,8 @@
-+2012-04-29  Mads Kiilerich  <mads@kiilerich.com>
-+
-+	* configure.ac: Detect starfield theme font path
-+	/usr/share/fonts/dejavu/DejaVuSans.ttf for Fedora
-+
- 2012-04-26  Vladimir Serbinenko  <phcoder@gmail.com>
- 
- 	* grub-core/term/ieee1275/console.c (grub_console_dimensions): Use 80x24
-
-=== modified file 'configure.ac'
---- configure.ac	2012-04-19 09:34:43 +0000
-+++ configure.ac	2012-04-29 14:11:37 +0000
-@@ -940,7 +940,7 @@
- 
- if test x"$starfield_excuse" != x; then
-    for ext in pcf pcf.gz bdf bdf.gz ttf ttf.gz; do
--     for dir in . /usr/src /usr/share/fonts/X11/misc /usr/share/fonts/truetype/ttf-dejavu; do
-+     for dir in . /usr/src /usr/share/fonts/X11/misc /usr/share/fonts/truetype/ttf-dejavu /usr/share/fonts/dejavu; do
-         if test -f "$dir/DejaVuSans.$ext"; then
-           DJVU_FONT_SOURCE="$dir/DejaVuSans.$ext"
-           break 2
-
-
---------------040605020701000109000107--
+PT09IG1vZGlmaWVkIGZpbGUgJ2dydWItY29yZS9uZXQvZHJpdmVycy9lZmkvZWZpbmV0LmMnCi0t
+LSBncnViLWNvcmUvbmV0L2RyaXZlcnMvZWZpL2VmaW5ldC5jCTIwMTItMDMtMTAgMTk6NDE6Mjgg
+KzAwMDAKKysrIGdydWItY29yZS9uZXQvZHJpdmVycy9lZmkvZWZpbmV0LmMJMjAxMi0wNC0yOSAx
+NDo0NDowOCArMDAwMApAQCAtMzYsMjIgKzM2LDU1IEBACiB7CiAgIGdydWJfZWZpX3N0YXR1c190
+IHN0OwogICBncnViX2VmaV9zaW1wbGVfbmV0d29ya190ICpuZXQgPSBkZXYtPmVmaV9uZXQ7Ci0g
+IGdydWJfdWludDY0X3QgbGltaXRfdGltZSA9IGdydWJfZ2V0X3RpbWVfbXMgKCkgKyA0MDAwOwot
+ICBzdCA9IGVmaV9jYWxsXzcgKG5ldC0+dHJhbnNtaXQsIG5ldCwgMCwgKHBhY2stPnRhaWwgLSBw
+YWNrLT5kYXRhKSwKLQkJICAgcGFjay0+ZGF0YSwgTlVMTCwgTlVMTCwgTlVMTCk7Ci0gIGlmIChz
+dCAhPSBHUlVCX0VGSV9TVUNDRVNTKQotICAgIHJldHVybiBncnViX2Vycm9yIChHUlVCX0VSUl9J
+TywgTl8oImNvdWxkbid0IHNlbmQgbmV0d29yayBwYWNrZXQiKSk7Ci0gIHdoaWxlICgxKQorICBn
+cnViX3VpbnQzMl90IGludF9zdGF0dXM7CisgIGludCBpOworCisgIGZvciAoaSA9IDA7IGkgPCAz
+OyBpKyspCiAgICAgeworICAgICAgZ3J1Yl91aW50NjRfdCBsaW1pdF90aW1lOyAgICAgIAorICAg
+ICAgCisgICAgICBlZmlfY2FsbF8zIChuZXQtPmdldF9zdGF0dXMsIG5ldCwgJmludF9zdGF0dXMs
+IDApOworCisgICAgICBsaW1pdF90aW1lID0gZ3J1Yl9nZXRfdGltZV9tcyAoKSArIDU7CisgICAg
+ICBmb3IgKDs7KQorCXsKKwkgIHN0ID0gZWZpX2NhbGxfNyAobmV0LT50cmFuc21pdCwgbmV0LCAw
+LCAocGFjay0+dGFpbCAtIHBhY2stPmRhdGEpLAorCQkJICAgcGFjay0+ZGF0YSwgTlVMTCwgTlVM
+TCwgTlVMTCk7CisJICBpZiAoc3QgIT0gR1JVQl9FRklfTk9UX1JFQURZKQorCSAgICBicmVhazsK
+KworCSAgaWYgKGxpbWl0X3RpbWUgPCBncnViX2dldF90aW1lX21zICgpKQorCSAgICB7CisJICAg
+ICAgc3QgPSBHUlVCX0VGSV9USU1FT1VUOworCSAgICAgIGJyZWFrOworCSAgICB9CisJfQorCisg
+ICAgICBpZiAoc3QpCisJZ290byBxdWl0OworCiAgICAgICB2b2lkICp0eGJ1ZiA9IE5VTEw7Ci0g
+ICAgICBzdCA9IGVmaV9jYWxsXzMgKG5ldC0+Z2V0X3N0YXR1cywgbmV0LCAwLCAmdHhidWYpOwot
+ICAgICAgaWYgKHN0ICE9IEdSVUJfRUZJX1NVQ0NFU1MpCi0JcmV0dXJuIGdydWJfZXJyb3IgKEdS
+VUJfRVJSX0lPLCBOXygiY291bGRuJ3Qgc2VuZCBuZXR3b3JrIHBhY2tldCIpKTsKLSAgICAgIGlm
+ICh0eGJ1ZikKLQlyZXR1cm4gR1JVQl9FUlJfTk9ORTsKLSAgICAgIGlmIChsaW1pdF90aW1lIDwg
+Z3J1Yl9nZXRfdGltZV9tcyAoKSkKLQlyZXR1cm4gZ3J1Yl9lcnJvciAoR1JVQl9FUlJfVElNRU9V
+VCwgTl8oImNvdWxkbid0IHNlbmQgbmV0d29yayBwYWNrZXQiKSk7CisgICAgICBsaW1pdF90aW1l
+ID0gZ3J1Yl9nZXRfdGltZV9tcyAoKSArIDU7CisgICAgICBmb3IgKDs7KQorCXsJIAkgIAorCSAg
+c3QgPSBlZmlfY2FsbF8zIChuZXQtPmdldF9zdGF0dXMsIG5ldCwgJmludF9zdGF0dXMsICZ0eGJ1
+Zik7CisKKwkgIGlmICh0eGJ1ZiAhPSBOVUxMKQorCSAgICBicmVhazsKKworCSAgaWYgKGxpbWl0
+X3RpbWUgPCBncnViX2dldF90aW1lX21zICgpKQorCSAgICB7CisJICAgICAgc3QgPSBHUlVCX0VG
+SV9USU1FT1VUOworCSAgICAgIGJyZWFrOworCSAgICB9CisJfQorCisgICAgcXVpdDoKKyAgICAg
+IGlmIChzdCAhPSBHUlVCX0VGSV9USU1FT1VUKQorCWJyZWFrOwogICAgIH0KKworICByZXR1cm4g
+c3Q7CiB9CiAKIHN0YXRpYyBzdHJ1Y3QgZ3J1Yl9uZXRfYnVmZiAqCkBAIC02MywxNCArOTYsMTMg
+QEAKICAgZ3J1Yl9lZmlfdWludG5fdCBidWZzaXplID0gMTUzNjsKICAgc3RydWN0IGdydWJfbmV0
+X2J1ZmYgKm5iOwogCi0gIG5iID0gZ3J1Yl9uZXRidWZmX2FsbG9jIChidWZzaXplKTsKKyAgbmIg
+PSBncnViX25ldGJ1ZmZfYWxsb2MgKGJ1ZnNpemUgKyAyKTsKICAgaWYgKCFuYikKICAgICByZXR1
+cm4gTlVMTDsKIAogICAvKiBSZXNlcnZlIDIgYnl0ZXMgc28gdGhhdCAyICsgMTQvMTggYnl0ZXMg
+b2YgZXRoZXJuZXQgaGVhZGVyIGlzIGRpdmlzaWJsZQogICAgICBieSA0LiBTbyB0aGF0IElQIGhl
+YWRlciBpcyBhbGlnbmVkIG9uIDQgYnl0ZXMuICovCi0gIGdydWJfbmV0YnVmZl9yZXNlcnZlIChu
+YiwgMik7Ci0gIGlmICghbmIpCisgIGlmIChncnViX25ldGJ1ZmZfcmVzZXJ2ZSAobmIsIDIpKQog
+ICAgIHsKICAgICAgIGdydWJfbmV0YnVmZl9mcmVlIChuYik7CiAgICAgICByZXR1cm4gTlVMTDsK
+QEAgLTg0LDE0ICsxMTYsMTMgQEAKIAogICAgICAgYnVmc2l6ZSA9IEFMSUdOX1VQIChidWZzaXpl
+LCAzMik7CiAKLSAgICAgIG5iID0gZ3J1Yl9uZXRidWZmX2FsbG9jIChidWZzaXplKTsKKyAgICAg
+IG5iID0gZ3J1Yl9uZXRidWZmX2FsbG9jIChidWZzaXplICsgMik7CiAgICAgICBpZiAoIW5iKQog
+CXJldHVybiBOVUxMOwogCiAgICAgICAvKiBSZXNlcnZlIDIgYnl0ZXMgc28gdGhhdCAyICsgMTQv
+MTggYnl0ZXMgb2YgZXRoZXJuZXQgaGVhZGVyIGlzIGRpdmlzaWJsZQogCSBieSA0LiBTbyB0aGF0
+IElQIGhlYWRlciBpcyBhbGlnbmVkIG9uIDQgYnl0ZXMuICovCi0gICAgICBncnViX25ldGJ1ZmZf
+cmVzZXJ2ZSAobmIsIDIpOwotICAgICAgaWYgKCFuYikKKyAgICAgIGlmIChncnViX25ldGJ1ZmZf
+cmVzZXJ2ZSAobmIsIDIpKQogCXsKIAkgIGdydWJfbmV0YnVmZl9mcmVlIChuYik7CiAJICByZXR1
+cm4gTlVMTDsKCj09PSBtb2RpZmllZCBmaWxlICdncnViLWNvcmUvbmV0L3RmdHAuYycKLS0tIGdy
+dWItY29yZS9uZXQvdGZ0cC5jCTIwMTItMDItMTIgMTg6MTE6MDYgKzAwMDAKKysrIGdydWItY29y
+ZS9uZXQvdGZ0cC5jCTIwMTItMDQtMjkgMTQ6MzE6MTIgKzAwMDAKQEAgLTI3LDYgKzI3LDcgQEAK
+ICNpbmNsdWRlIDxncnViL2ZpbGUuaD4KICNpbmNsdWRlIDxncnViL3ByaW9yaXR5X3F1ZXVlLmg+
+CiAjaW5jbHVkZSA8Z3J1Yi9pMThuLmg+CisjaW5jbHVkZSA8Z3J1Yi9lbnYuaD4KIAogR1JVQl9N
+T0RfTElDRU5TRSAoIkdQTHYzKyIpOwogCkBAIC0yODgsNiArMjg5LDcgQEAKICAgZ3J1Yl9lcnJf
+dCBlcnI7CiAgIGdydWJfdWludDhfdCAqbmJkOwogICBncnViX25ldF9uZXR3b3JrX2xldmVsX2Fk
+ZHJlc3NfdCBhZGRyOworICBjb25zdCBjaGFyICpibG9ja19zaXplOwogCiAgIGRhdGEgPSBncnVi
+X3phbGxvYyAoc2l6ZW9mICgqZGF0YSkpOwogICBpZiAoIWRhdGEpCkBAIC0zMjAsOSArMzIyLDEy
+IEBACiAgIHJycWxlbiArPSBncnViX3N0cmxlbiAoImJsa3NpemUiKSArIDE7CiAgIHJycSArPSBn
+cnViX3N0cmxlbiAoImJsa3NpemUiKSArIDE7CiAKLSAgZ3J1Yl9zdHJjcHkgKHJycSwgIjEwMjQi
+KTsKLSAgcnJxbGVuICs9IGdydWJfc3RybGVuICgiMTAyNCIpICsgMTsKLSAgcnJxICs9IGdydWJf
+c3RybGVuICgiMTAyNCIpICsgMTsKKyAgYmxvY2tfc2l6ZSA9IGdydWJfZW52X2dldCAoInRmdHBf
+YmxvY2tfc2l6ZSIpOworICBpZiAoYmxvY2tfc2l6ZSA9PSBOVUxMKQorICAgIGJsb2NrX3NpemUg
+PSAiODE5MiI7CisgIGdydWJfc3RyY3B5IChycnEsIGJsb2NrX3NpemUpOworICBycnFsZW4gKz0g
+Z3J1Yl9zdHJsZW4gKGJsb2NrX3NpemUpICsgMTsKKyAgcnJxICs9IGdydWJfc3RybGVuIChibG9j
+a19zaXplKSArIDE7CiAKICAgZ3J1Yl9zdHJjcHkgKHJycSwgInRzaXplIik7CiAgIHJycWxlbiAr
+PSBncnViX3N0cmxlbiAoInRzaXplIikgKyAxOwoK
+--00248c6a671a1fb59504bed2ac83--
 
