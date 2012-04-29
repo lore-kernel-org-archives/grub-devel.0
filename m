@@ -1,41 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1SOVnJ-0003V8-4S
-	for mharc-grub-devel@gnu.org; Sun, 29 Apr 2012 11:12:13 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:60989)
+	id 1SOWAn-0008Sl-UI
+	for mharc-grub-devel@gnu.org; Sun, 29 Apr 2012 11:36:29 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:34283)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <bean123ch@gmail.com>) id 1SOVnF-0003V2-Uj
-	for grub-devel@gnu.org; Sun, 29 Apr 2012 11:12:11 -0400
+	(envelope-from <phcoder@gmail.com>) id 1SOWAj-0008SS-Og
+	for grub-devel@gnu.org; Sun, 29 Apr 2012 11:36:27 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <bean123ch@gmail.com>) id 1SOVnE-0000eb-2y
-	for grub-devel@gnu.org; Sun, 29 Apr 2012 11:12:09 -0400
-Received: from mail-qa0-f48.google.com ([209.85.216.48]:41183)
+	(envelope-from <phcoder@gmail.com>) id 1SOWAh-0000qa-OX
+	for grub-devel@gnu.org; Sun, 29 Apr 2012 11:36:25 -0400
+Received: from mail-wg0-f49.google.com ([74.125.82.49]:62829)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <bean123ch@gmail.com>) id 1SOVnD-0000eU-SA
-	for grub-devel@gnu.org; Sun, 29 Apr 2012 11:12:08 -0400
-Received: by qady23 with SMTP id y23so1281696qad.14
-	for <grub-devel@gnu.org>; Sun, 29 Apr 2012 08:12:06 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1SOWAh-0000qP-Ci
+	for grub-devel@gnu.org; Sun, 29 Apr 2012 11:36:23 -0400
+Received: by wgbds1 with SMTP id ds1so1618216wgb.30
+	for <grub-devel@gnu.org>; Sun, 29 Apr 2012 08:36:21 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:date:message-id:subject:from:to:content-type;
-	bh=SMBEvre6qmp1tusdQBiq1mhSY4b9OiAJrzm66TGPces=;
-	b=QoAVVZzYY9ibVqR6l0Pk986eW0X4+a3+aVcrnGJxIyi1e6zesaYW/CykCyEPgqXlRe
-	LEAVvUzT8YZ27n5FyYv/K+LWhE+T6I8253TfUgwd+SchbCPykM2GnSTsODi5zAYciKpe
-	rWO5fndC4y9Ouxh6fBaCfxwms+zZzVJq8rs+9ufngnAlMGEynxreyAiqEYyDxvAVErAb
-	p1GCabUFITnHCySMmn74+uXjKv7eOXcRLPNIhwqHXC2jEnmxRZK3I7ba+Dn9+/JSVszq
-	nlbyJrGyRaIRJLXkOGH84JKHB2uLij8HMG+eUPl09oqfGTknxaXvqgYYdGUuJBkHR6BS
-	J11A==
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	bh=GmKYMV3mz6X7tqT/pO8RYieWNLFvUe/erB7x1RTt2bQ=;
+	b=rfXM+24syZ4UKArEngrzlMb79ahG3zyA5NscuLQx5hKb2LrzSl+sENcvYhTc0P2Lde
+	20KRrsPNsMkUrCORwajbLZiwdchtRl4nexfANg5ATD//qgb5QiQo7FxOF8eZu6fXAI/g
+	4US1eT3h0SlJXb5t6or1JS5NERXT6tmc9uUoEuW+qt/gkynPAimBkBGBcmET031RFsjJ
+	/DdjL49P8O1oAAPh0buAuTrqm/cey0XxeJlxznbBSjc3HfSvy63cJ9VokLWa5oxI3V8P
+	Ah2DiewGvzeO6Vr7D6gYOSsdb58F7CGT97PdviyyoRnC4IGr8+C2ylFH7CMqZipCAU6t
+	s/2A==
+Received: by 10.180.100.230 with SMTP id fb6mr12680852wib.3.1335713781313;
+	Sun, 29 Apr 2012 08:36:21 -0700 (PDT)
+Received: from debian.x201.phnet (226-72.76-83.cust.bluewin.ch. [83.76.72.226])
+	by mx.google.com with ESMTPS id ca3sm21570604wib.6.2012.04.29.08.36.19
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Sun, 29 Apr 2012 08:36:20 -0700 (PDT)
+Message-ID: <4F9D5FE6.9040909@gmail.com>
+Date: Sun, 29 Apr 2012 17:36:06 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:10.0.3) Gecko/20120329 Icedove/10.0.3
 MIME-Version: 1.0
-Received: by 10.229.137.79 with SMTP id v15mr4500229qct.142.1335712326225;
-	Sun, 29 Apr 2012 08:12:06 -0700 (PDT)
-Received: by 10.229.35.9 with HTTP; Sun, 29 Apr 2012 08:12:06 -0700 (PDT)
-Date: Sun, 29 Apr 2012 23:12:06 +0800
-Message-ID: <CAF-6-Q2+tkzMPMaLfnc1ATQ9MPWDCi4+e49qTungLPU898B34w@mail.gmail.com>
-Subject: [PATCH] New command testspeed
-From: Bean <bean123ch@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary=00235452f490ba0f5404bed2c21a
+To: grub-devel@gnu.org
+Subject: Re: [PATCH] New command testspeed
+References: <CAF-6-Q2+tkzMPMaLfnc1ATQ9MPWDCi4+e49qTungLPU898B34w@mail.gmail.com>
+In-Reply-To: <CAF-6-Q2+tkzMPMaLfnc1ATQ9MPWDCi4+e49qTungLPU898B34w@mail.gmail.com>
+X-Enigmail-Version: 1.4.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enigCF5276D63093D268DE958619"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 209.85.216.48
+X-Received-From: 74.125.82.49
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -48,88 +60,158 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 29 Apr 2012 15:12:11 -0000
+X-List-Received-Date: Sun, 29 Apr 2012 15:36:27 -0000
 
---00235452f490ba0f5404bed2c21a
-Content-Type: text/plain; charset=ISO-8859-1
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enigCF5276D63093D268DE958619
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi,
+On 29.04.2012 17:12, Bean wrote:
+> Hi,
+>
+> This patch add a new command testspeed which read a file and then
+> print the speed. It's quite useful in debugging the efficiency of fs
+> or network drivers.
+>
+> -- Best wishes Bean
+>
+> testspeed.txt
+>
+>
+> =3D=3D=3D modified file 'grub-core/Makefile.core.def'
+> --- grub-core/Makefile.core.def	2012-04-01 19:35:18 +0000
+> +++ grub-core/Makefile.core.def	2012-04-29 12:10:27 +0000
+> @@ -1840,3 +1840,7 @@
+>    enable =3D i386;
+>  };
+> =20
+> +module =3D {
+> +  name =3D testspeed;
+> +  common =3D commands/testspeed.c;
+> +};
+>
+> =3D=3D=3D added file 'grub-core/commands/testspeed.c'
+> --- grub-core/commands/testspeed.c	1970-01-01 00:00:00 +0000
+> +++ grub-core/commands/testspeed.c	2012-04-29 15:10:24 +0000
+> @@ -0,0 +1,114 @@
+> +/* testspeed.c - Command to test file read speed  */
+> +/*
+> + *  GRUB  --  GRand Unified Bootloader
+> + *  Copyright (C) 2011  Free Software Foundation, Inc.
+We're in 2012, not 2011.
+> + *
+> +
+> +static const struct grub_arg_option options[] =3D
+> +  {
+> +    {"size", 's', 0, N_("Specify block size."), 0, ARG_TYPE_INT},
+The name of the option is confusing. Someone may think it's about
+limiting total size.
+> +    {0, 0, 0, 0, 0, 0}
+> +  };
+> +
+> +static grub_err_t
+> +grub_cmd_testspeed (grub_extcmd_context_t ctxt, int argc, char **args)=
 
-This patch add a new command testspeed which read a file and then
-print the speed. It's quite useful in debugging the efficiency of fs
-or network drivers.
+> +{
+> +  struct grub_arg_list *state =3D ctxt->state;
+> +  grub_uint32_t start;
+> +  grub_uint32_t end;
+> +  grub_size_t block_size;
+> +  grub_disk_addr_t total_size;
+> +  char *buffer;
+> +  grub_file_t file;
+> +
+> +  if (argc =3D=3D 0)
+> +    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("no filename is speci=
+fied"));
+Please avoid adding strings for translation meaning exactly the same as
+an already present string but using another form.
+In this case it should have been "filename expected"
+> +
+> +  block_size =3D (state[0].set) ?
+> +    grub_strtoul (state[0].arg, 0, 0) : DEFAULT_BLOCK_SIZE;
+You forget to check the validity of block_size. (in particular 0 is
+invalid, overflowing numbers probably as well)
+> +
+> +  buffer =3D grub_malloc (block_size);
+> +  if (buffer =3D=3D NULL)
+> +    return grub_errno;
+> +
+> +  file =3D grub_file_open (args[0]);
+> +  if (file =3D=3D NULL)
+> +    goto quit;
+> +
+> +  total_size =3D 0;
+> +  start =3D grub_get_time_ms ();
+> +  while (1)
+> +    {
+> +      grub_ssize_t size =3D grub_file_read (file, buffer, block_size);=
 
--- 
-Best wishes
-Bean
+> +      if (size <=3D 0)
+> +	break;
+> +      total_size +=3D size;
+> +    }
+> +  end =3D grub_get_time_ms ();
+> +  grub_file_close (file);
+> +
+> +  grub_printf_ (N_("File size: %llu bytes \n"), (unsigned long long) t=
+otal_size);
+> +  grub_printf_ (N_("Elapsed time: %d.%03d seconds \n"), (end - start) =
+/ 1000,
+> +		(end - start) % 1000);
+Even in English these sentences are numerically incorrect. E.g
+"File size: 1 bytes"
+In other languages it gets worse since the form may depend on trailing
+digit. Please use units abbreviations as they are invariant.
+> +
+> +  if (end !=3D start)
+> +    {
+> +      grub_uint64_t q, r;
+> +      const char *suffix =3D " KMG";
+> +
+> +      q =3D grub_divmod64(total_size * 1000000, end - start, NULL);
+> +      while (q > 1024000 && suffix[1] !=3D 0)
+It should be >=3D
+> +	{
+> +	  q >>=3D 10;
+> +	  suffix++;
+> +	}
+> +
+> +      q =3D grub_divmod64(q, 1000, &r);
+This whole algorithm uses too much divisions. Moreover a better
+algorithm is already available in ls.c. Please avoid duplicating code
+and use already present algorithm.
+> +      grub_printf_ (N_("Speed: %llu.%03d %cB/s \n"),
+> +		    (unsigned long long) q, (int) r, suffix[0]);
+It's wrong since you work with binary prefixes and so it should be KiB
+and not KB. Also suffixes need to be translatable as well. E.g. in
+Russian one would use "=D0=93=D0=B8=D0=91" and not "Gi=D0=91".
+While old code isn't properly localisable yet (i.a. hdparm code is a
+mess) and it's part of ongoing effort, all new code has to be fully
+localisable, other than the limitations documented in manual or
+developer manual.
 
---00235452f490ba0f5404bed2c21a
-Content-Type: text/plain; charset=US-ASCII; name="testspeed.txt"
-Content-Disposition: attachment; filename="testspeed.txt"
-Content-Transfer-Encoding: base64
-X-Attachment-Id: f_h1m8lhhs0
 
-PT09IG1vZGlmaWVkIGZpbGUgJ2dydWItY29yZS9NYWtlZmlsZS5jb3JlLmRlZicKLS0tIGdydWIt
-Y29yZS9NYWtlZmlsZS5jb3JlLmRlZgkyMDEyLTA0LTAxIDE5OjM1OjE4ICswMDAwCisrKyBncnVi
-LWNvcmUvTWFrZWZpbGUuY29yZS5kZWYJMjAxMi0wNC0yOSAxMjoxMDoyNyArMDAwMApAQCAtMTg0
-MCwzICsxODQwLDcgQEAKICAgZW5hYmxlID0gaTM4NjsKIH07CiAKK21vZHVsZSA9IHsKKyAgbmFt
-ZSA9IHRlc3RzcGVlZDsKKyAgY29tbW9uID0gY29tbWFuZHMvdGVzdHNwZWVkLmM7Cit9OwoKPT09
-IGFkZGVkIGZpbGUgJ2dydWItY29yZS9jb21tYW5kcy90ZXN0c3BlZWQuYycKLS0tIGdydWItY29y
-ZS9jb21tYW5kcy90ZXN0c3BlZWQuYwkxOTcwLTAxLTAxIDAwOjAwOjAwICswMDAwCisrKyBncnVi
-LWNvcmUvY29tbWFuZHMvdGVzdHNwZWVkLmMJMjAxMi0wNC0yOSAxNToxMDoyNCArMDAwMApAQCAt
-MCwwICsxLDExNCBAQAorLyogdGVzdHNwZWVkLmMgLSBDb21tYW5kIHRvIHRlc3QgZmlsZSByZWFk
-IHNwZWVkICAqLworLyoKKyAqICBHUlVCICAtLSAgR1JhbmQgVW5pZmllZCBCb290bG9hZGVyCisg
-KiAgQ29weXJpZ2h0IChDKSAyMDExICBGcmVlIFNvZnR3YXJlIEZvdW5kYXRpb24sIEluYy4KKyAq
-CisgKiAgR1JVQiBpcyBmcmVlIHNvZnR3YXJlOiB5b3UgY2FuIHJlZGlzdHJpYnV0ZSBpdCBhbmQv
-b3IgbW9kaWZ5CisgKiAgaXQgdW5kZXIgdGhlIHRlcm1zIG9mIHRoZSBHTlUgR2VuZXJhbCBQdWJs
-aWMgTGljZW5zZSBhcyBwdWJsaXNoZWQgYnkKKyAqICB0aGUgRnJlZSBTb2Z0d2FyZSBGb3VuZGF0
-aW9uLCBlaXRoZXIgdmVyc2lvbiAzIG9mIHRoZSBMaWNlbnNlLCBvcgorICogIChhdCB5b3VyIG9w
-dGlvbikgYW55IGxhdGVyIHZlcnNpb24uCisgKgorICogIEdSVUIgaXMgZGlzdHJpYnV0ZWQgaW4g
-dGhlIGhvcGUgdGhhdCBpdCB3aWxsIGJlIHVzZWZ1bCwKKyAqICBidXQgV0lUSE9VVCBBTlkgV0FS
-UkFOVFk7IHdpdGhvdXQgZXZlbiB0aGUgaW1wbGllZCB3YXJyYW50eSBvZgorICogIE1FUkNIQU5U
-QUJJTElUWSBvciBGSVRORVNTIEZPUiBBIFBBUlRJQ1VMQVIgUFVSUE9TRS4gIFNlZSB0aGUKKyAq
-ICBHTlUgR2VuZXJhbCBQdWJsaWMgTGljZW5zZSBmb3IgbW9yZSBkZXRhaWxzLgorICoKKyAqICBZ
-b3Ugc2hvdWxkIGhhdmUgcmVjZWl2ZWQgYSBjb3B5IG9mIHRoZSBHTlUgR2VuZXJhbCBQdWJsaWMg
-TGljZW5zZQorICogIGFsb25nIHdpdGggR1JVQi4gIElmIG5vdCwgc2VlIDxodHRwOi8vd3d3Lmdu
-dS5vcmcvbGljZW5zZXMvPi4KKyAqLworCisjaW5jbHVkZSA8Z3J1Yi9tbS5oPgorI2luY2x1ZGUg
-PGdydWIvZmlsZS5oPgorI2luY2x1ZGUgPGdydWIvdGltZS5oPgorI2luY2x1ZGUgPGdydWIvbWlz
-Yy5oPgorI2luY2x1ZGUgPGdydWIvZGwuaD4KKyNpbmNsdWRlIDxncnViL2V4dGNtZC5oPgorI2lu
-Y2x1ZGUgPGdydWIvaTE4bi5oPgorCitHUlVCX01PRF9MSUNFTlNFICgiR1BMdjMrIik7CisKKyNk
-ZWZpbmUgREVGQVVMVF9CTE9DS19TSVpFCTY1NTM2CisKK3N0YXRpYyBjb25zdCBzdHJ1Y3QgZ3J1
-Yl9hcmdfb3B0aW9uIG9wdGlvbnNbXSA9CisgIHsKKyAgICB7InNpemUiLCAncycsIDAsIE5fKCJT
-cGVjaWZ5IGJsb2NrIHNpemUuIiksIDAsIEFSR19UWVBFX0lOVH0sCisgICAgezAsIDAsIDAsIDAs
-IDAsIDB9CisgIH07CisKK3N0YXRpYyBncnViX2Vycl90CitncnViX2NtZF90ZXN0c3BlZWQgKGdy
-dWJfZXh0Y21kX2NvbnRleHRfdCBjdHh0LCBpbnQgYXJnYywgY2hhciAqKmFyZ3MpCit7CisgIHN0
-cnVjdCBncnViX2FyZ19saXN0ICpzdGF0ZSA9IGN0eHQtPnN0YXRlOworICBncnViX3VpbnQzMl90
-IHN0YXJ0OworICBncnViX3VpbnQzMl90IGVuZDsKKyAgZ3J1Yl9zaXplX3QgYmxvY2tfc2l6ZTsK
-KyAgZ3J1Yl9kaXNrX2FkZHJfdCB0b3RhbF9zaXplOworICBjaGFyICpidWZmZXI7CisgIGdydWJf
-ZmlsZV90IGZpbGU7CisKKyAgaWYgKGFyZ2MgPT0gMCkKKyAgICByZXR1cm4gZ3J1Yl9lcnJvciAo
-R1JVQl9FUlJfQkFEX0FSR1VNRU5ULCBOXygibm8gZmlsZW5hbWUgaXMgc3BlY2lmaWVkIikpOwor
-CisgIGJsb2NrX3NpemUgPSAoc3RhdGVbMF0uc2V0KSA/CisgICAgZ3J1Yl9zdHJ0b3VsIChzdGF0
-ZVswXS5hcmcsIDAsIDApIDogREVGQVVMVF9CTE9DS19TSVpFOworCisgIGJ1ZmZlciA9IGdydWJf
-bWFsbG9jIChibG9ja19zaXplKTsKKyAgaWYgKGJ1ZmZlciA9PSBOVUxMKQorICAgIHJldHVybiBn
-cnViX2Vycm5vOworCisgIGZpbGUgPSBncnViX2ZpbGVfb3BlbiAoYXJnc1swXSk7CisgIGlmIChm
-aWxlID09IE5VTEwpCisgICAgZ290byBxdWl0OworCisgIHRvdGFsX3NpemUgPSAwOworICBzdGFy
-dCA9IGdydWJfZ2V0X3RpbWVfbXMgKCk7CisgIHdoaWxlICgxKQorICAgIHsKKyAgICAgIGdydWJf
-c3NpemVfdCBzaXplID0gZ3J1Yl9maWxlX3JlYWQgKGZpbGUsIGJ1ZmZlciwgYmxvY2tfc2l6ZSk7
-CisgICAgICBpZiAoc2l6ZSA8PSAwKQorCWJyZWFrOworICAgICAgdG90YWxfc2l6ZSArPSBzaXpl
-OworICAgIH0KKyAgZW5kID0gZ3J1Yl9nZXRfdGltZV9tcyAoKTsKKyAgZ3J1Yl9maWxlX2Nsb3Nl
-IChmaWxlKTsKKworICBncnViX3ByaW50Zl8gKE5fKCJGaWxlIHNpemU6ICVsbHUgYnl0ZXMgXG4i
-KSwgKHVuc2lnbmVkIGxvbmcgbG9uZykgdG90YWxfc2l6ZSk7CisgIGdydWJfcHJpbnRmXyAoTl8o
-IkVsYXBzZWQgdGltZTogJWQuJTAzZCBzZWNvbmRzIFxuIiksIChlbmQgLSBzdGFydCkgLyAxMDAw
-LAorCQkoZW5kIC0gc3RhcnQpICUgMTAwMCk7CisKKyAgaWYgKGVuZCAhPSBzdGFydCkKKyAgICB7
-CisgICAgICBncnViX3VpbnQ2NF90IHEsIHI7CisgICAgICBjb25zdCBjaGFyICpzdWZmaXggPSAi
-IEtNRyI7CisKKyAgICAgIHEgPSBncnViX2Rpdm1vZDY0KHRvdGFsX3NpemUgKiAxMDAwMDAwLCBl
-bmQgLSBzdGFydCwgTlVMTCk7CisgICAgICB3aGlsZSAocSA+IDEwMjQwMDAgJiYgc3VmZml4WzFd
-ICE9IDApCisJeworCSAgcSA+Pj0gMTA7CisJICBzdWZmaXgrKzsKKwl9CisKKyAgICAgIHEgPSBn
-cnViX2Rpdm1vZDY0KHEsIDEwMDAsICZyKTsKKyAgICAgIGdydWJfcHJpbnRmXyAoTl8oIlNwZWVk
-OiAlbGx1LiUwM2QgJWNCL3MgXG4iKSwKKwkJICAgICh1bnNpZ25lZCBsb25nIGxvbmcpIHEsIChp
-bnQpIHIsIHN1ZmZpeFswXSk7CisgICAgfQorCisgcXVpdDoKKyAgZ3J1Yl9mcmVlIChidWZmZXIp
-OworCisgIHJldHVybiBncnViX2Vycm5vOworfQorCitzdGF0aWMgZ3J1Yl9leHRjbWRfdCBjbWQ7
-CisMCitHUlVCX01PRF9JTklUKHRpbWUpCit7CisgIGNtZCA9IGdydWJfcmVnaXN0ZXJfZXh0Y21k
-ICgidGVzdHNwZWVkIiwgZ3J1Yl9jbWRfdGVzdHNwZWVkLCAwLCBOXygiWy1zIFNJWkVdIEZJTEVO
-QU1FIiksCisJCQkgICAgICBOXygiVGVzdCBmaWxlIHJlYWQgc3BlZWQuIiksCisJCQkgICAgICBv
-cHRpb25zKTsKK30KKworR1JVQl9NT0RfRklOSSh0aW1lKQoreworICBncnViX3VucmVnaXN0ZXJf
-ZXh0Y21kIChjbWQpOworfQoK
---00235452f490ba0f5404bed2c21a--
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
+
+
+
+--------------enigCF5276D63093D268DE958619
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.12 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+
+iF4EAREKAAYFAk+dX/AACgkQNak7dOguQgkM8QD+Ky+7Q2gQvao5N03foNXgoHBA
+dln24wnyp4ow4YUWMAMA/iMfxz59tBPKVMkCCFMtell9+/u2evFOMNvIZgsw2Lzh
+=Jnhc
+-----END PGP SIGNATURE-----
+
+--------------enigCF5276D63093D268DE958619--
 
