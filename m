@@ -1,49 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1SPJHf-0005w6-3z
-	for mharc-grub-devel@gnu.org; Tue, 01 May 2012 16:02:51 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:44392)
+	id 1SPJLA-0007fR-Bs
+	for mharc-grub-devel@gnu.org; Tue, 01 May 2012 16:06:28 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:49753)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <bean123ch@gmail.com>) id 1SPJHd-0005vl-8S
-	for grub-devel@gnu.org; Tue, 01 May 2012 16:02:50 -0400
+	(envelope-from <phcoder@gmail.com>) id 1SPJL7-0007f1-Nv
+	for grub-devel@gnu.org; Tue, 01 May 2012 16:06:27 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <bean123ch@gmail.com>) id 1SPJHb-0008Nu-Cu
-	for grub-devel@gnu.org; Tue, 01 May 2012 16:02:48 -0400
-Received: from mail-qc0-f169.google.com ([209.85.216.169]:46565)
+	(envelope-from <phcoder@gmail.com>) id 1SPJL4-0001Pa-T1
+	for grub-devel@gnu.org; Tue, 01 May 2012 16:06:25 -0400
+Received: from mail-we0-f169.google.com ([74.125.82.169]:56584)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <bean123ch@gmail.com>) id 1SPJHb-0008Np-6a
-	for grub-devel@gnu.org; Tue, 01 May 2012 16:02:47 -0400
-Received: by qcsd16 with SMTP id d16so2506878qcs.0
-	for <grub-devel@gnu.org>; Tue, 01 May 2012 13:02:45 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1SPJL4-0001PG-KA
+	for grub-devel@gnu.org; Tue, 01 May 2012 16:06:22 -0400
+Received: by werj55 with SMTP id j55so3448093wer.0
+	for <grub-devel@gnu.org>; Tue, 01 May 2012 13:06:20 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	bh=iuH3jW3ZnB+Mml8e8qNF7m1RYYfoau9tT4mExbSfE5I=;
-	b=lEXrrkOUO9zEBeIrR5l1QroK3uRAtNcpTZrzNVwfbsY3Ge7z34rLGUfVZeESX+aaD+
-	eoiEOpt5vse0Hvq1p+fYTdhqF/+TpknZNviiLEWD8vOrb91+HMNJzZfRPh3px0OX/bTj
-	gDeKP37s03Ics1adQVXkLGVszCldIk4rioTFu60yjhrCHaufCtfeIaw8jdsMTBmLzsQ+
-	vPNFTyoe+JsKRfcYUPhkuZYBnBV+t22UzNjtoizr4+QbHDYAeFHwYPkLnJ1aO6ZKtPvw
-	wiyIGjdh6kgg4CM7GQTmNrfyYT69riCcQx2xTL6cPDRwFzK9rZhPt7br5Dn5iEdymzFA
-	NYsA==
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	bh=FiTT+Z0MB0yFQ1CFis7XhU+u+4bLWDKIibPfQ/WUft4=;
+	b=MmItFEixpua1yBjfaXmGwDJ+nJrgs56RpbdkQ3AAyXeN1sjEcypO5XEGn3S2KRp+bv
+	mlohgoLlvPKCsKO9+xMI078mkGQqqDtX7JUtrJ2AjLSypGee2lun9dQ1mgnPrGy3sFLs
+	9aBmHGJ95u/QYn8UTi153C60LuaaDbhk8bXa1yVl2Rl/+OeDR++XpCp6oynMmHx1JSuu
+	yAhxPMZ1RDvaZ2MhogdoA7rsPDHj2AqWXJKNkQYlMA5jTcGbyrdMQQlXHM3zDKNaL1lC
+	HMFWQpc72GC3vXc2h1IWITJKKju+LJzuEM94GhctJy1EWBEW7/g0EDuXjiFOsSYI24PX
+	gaHw==
+Received: by 10.180.78.40 with SMTP id y8mr7665661wiw.15.1335902780617;
+	Tue, 01 May 2012 13:06:20 -0700 (PDT)
+Received: from debian.x201.phnet (9-234.197-178.cust.bluewin.ch.
+	[178.197.234.9])
+	by mx.google.com with ESMTPS id ff2sm61301390wib.9.2012.05.01.13.06.17
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Tue, 01 May 2012 13:06:19 -0700 (PDT)
+Message-ID: <4FA04234.2060002@gmail.com>
+Date: Tue, 01 May 2012 22:06:12 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:10.0.3) Gecko/20120329 Icedove/10.0.3
 MIME-Version: 1.0
-Received: by 10.229.137.79 with SMTP id v15mr6704268qct.142.1335902565468;
-	Tue, 01 May 2012 13:02:45 -0700 (PDT)
-Received: by 10.229.222.197 with HTTP; Tue, 1 May 2012 13:02:45 -0700 (PDT)
-In-Reply-To: <4FA03FF2.30607@gmail.com>
+To: grub-devel@gnu.org
+Subject: Re: Mysterious memory corruption bug
 References: <CAF-6-Q3wDjwHRCmuAgc8BWkJaASjOH7RULbyxU7N0qywigSA7Q@mail.gmail.com>
 	<4FA034B2.2030400@gmail.com>
 	<CAF-6-Q2nj3Jh7e=0dovm6RDSa8FY9jJgT3mEB33Y3Y-MVDd9Tw@mail.gmail.com>
 	<CAF-6-Q3UShPLwV1d_iKg1K-GcSxdj5CzABAz=hc76seHOWNJzA@mail.gmail.com>
 	<4FA03FF2.30607@gmail.com>
-Date: Wed, 2 May 2012 04:02:45 +0800
-Message-ID: <CAF-6-Q1E1LfngAmajoVBdth-GinQqYBgOSuM6mCh9m5-49dXQw@mail.gmail.com>
-Subject: Re: Mysterious memory corruption bug
-From: Bean <bean123ch@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-7
-Content-Transfer-Encoding: quoted-printable
+	<CAF-6-Q1E1LfngAmajoVBdth-GinQqYBgOSuM6mCh9m5-49dXQw@mail.gmail.com>
+In-Reply-To: <CAF-6-Q1E1LfngAmajoVBdth-GinQqYBgOSuM6mCh9m5-49dXQw@mail.gmail.com>
+X-Enigmail-Version: 1.4.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig8D7582CBEDAE6E8E67AC7A15"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 209.85.216.169
+X-Received-From: 74.125.82.169
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -56,66 +66,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 01 May 2012 20:02:50 -0000
+X-List-Received-Date: Tue, 01 May 2012 20:06:27 -0000
 
-On Wed, May 2, 2012 at 3:56 AM, Vladimir '=F6-coder/phcoder' Serbinenko
-<phcoder@gmail.com> wrote:
-> On 01.05.2012 21:52, Bean wrote:
->> On Wed, May 2, 2012 at 3:46 AM, Bean <bean123ch@gmail.com> wrote:
->>> On Wed, May 2, 2012 at 3:08 AM, Vladimir '=F6-coder/phcoder' Serbinenko
->>> <phcoder@gmail.com> wrote:
->>>> On 01.05.2012 20:53, Bean wrote:
->>>>> Hi,
->>>>>
->>>>> Thanks to Vladimir's memory patch, it's actually quite easy to
->>>>> reproduce mysterious issue.
->>>>>
->>>>> First, there are two memory leaks in ip.c.
->>>>>
->>>>> It allocates the rsm but never frees it. free_rsm frees its content,
->>>>> but not the pointer itself. You can see it in printmem at ip.c:473
->>>>> =A0 =A0 =A0 rsm =3D grub_malloc (sizeof (*rsm));
->>>>>
->>>>> Another problem is at ip.c:594:
->>>>> =A0 return handle_dgram (ret, card, src_hwaddress,
->>>>> =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0hwaddress,=
- proto, &source, &dest,
->>>>> =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0ttl);
->>>>> here, ret is netbuff. grub_netbuff_alloc get a buffer for both data
->>>>> and header (data go first), so when it frees the data pointer, the
->>>>> header goes away as well. But here, the header is allocated separatel=
-y
->>>>> so that it's not free using , you can see it from printmem at ip.c:58=
-0
->>>>> =A0 =A0 =A0 ret =3D grub_malloc (sizeof (*ret));
->>>>>
->>>>> Now here's the tricky part, when i fix both problem, it actually when
->>>>> you call this: (memdisk size is 19,180, just in case it matters).
->>>>>
->>>>> testspeed /memdisk
->>>>>
->>>>> So there must be a memory corruption somewhere.
->>>> You can check for memory corruptions by calling grub_mm_check often
->>>> enough in the code.
->>> Hi,
->>>
->>> Thanks for the tip. But when I add a few grub_mm_check and printf here
->>> and there, it doesn't halt any more. So this could be a memory
->>> overflown issue or even compiler bug, very strange indeed.
->> Hi,
->>
->> Well, actually it does halt with a larger file, so at least the
->> behavior is predictable.
-> Could you try to allocate the buffer for receive/send EFI calls only
-> once per card? It will result in needless copying but would solve few
-> DMA issues if network driver is badly coded.
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig8D7582CBEDAE6E8E67AC7A15
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi,
+On 01.05.2012 22:02, Bean wrote:
+> Hi,
+>
+> Yeah, I have a patch that save the buffer for later use when there is
+> no data, it can solve the unnecessary alloc/free loop.
+No, what I mean: allocate a buffer once for every card and then do
+send/recv with only this buffer and copy to/from it when necessary. This
+way if the card DMAs the packet to the same buffer it won't corrupt
+anything.
 
-Yeah, I have a patch that save the buffer for later use when there is
-no data, it can solve the unnecessary alloc/free loop.
 
 --=20
-Best wishes
-Bean
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
+
+
+
+--------------enig8D7582CBEDAE6E8E67AC7A15
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.12 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+
+iF4EAREKAAYFAk+gQjUACgkQNak7dOguQgnzkAD+K4BlkNwKSEq183ziFOcB8iIr
+HR+WNs5TfkpU6vOSC4YBAKgH2zY3x6+RmQlbl+jJAPAdHVMGkad1ra4EuB9mBSC1
+=lz4d
+-----END PGP SIGNATURE-----
+
+--------------enig8D7582CBEDAE6E8E67AC7A15--
 
