@@ -1,56 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1SPKAz-0006IK-QV
-	for mharc-grub-devel@gnu.org; Tue, 01 May 2012 17:00:01 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:48621)
+	id 1SPMK7-0001jk-2j
+	for mharc-grub-devel@gnu.org; Tue, 01 May 2012 19:17:35 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:36338)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <gregg.drwho8@gmail.com>) id 1SPKAw-0006Hx-Bp
-	for grub-devel@gnu.org; Tue, 01 May 2012 16:59:59 -0400
+	(envelope-from <phcoder@gmail.com>) id 1SPMK3-0001j9-Rz
+	for grub-devel@gnu.org; Tue, 01 May 2012 19:17:33 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <gregg.drwho8@gmail.com>) id 1SPKAu-0004ha-Cc
-	for grub-devel@gnu.org; Tue, 01 May 2012 16:59:57 -0400
-Received: from mail-lb0-f169.google.com ([209.85.217.169]:42761)
+	(envelope-from <phcoder@gmail.com>) id 1SPMK1-0005ZR-PE
+	for grub-devel@gnu.org; Tue, 01 May 2012 19:17:31 -0400
+Received: from mail-wi0-f169.google.com ([209.85.212.169]:36056)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <gregg.drwho8@gmail.com>) id 1SPJuZ-0006yv-9U
-	for grub-devel@gnu.org; Tue, 01 May 2012 16:43:03 -0400
-Received: by lbjn8 with SMTP id n8so2876717lbj.0
-	for <grub-devel@gnu.org>; Tue, 01 May 2012 13:43:00 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1SPMK1-0005ZM-DD
+	for grub-devel@gnu.org; Tue, 01 May 2012 19:17:29 -0400
+Received: by wibhm17 with SMTP id hm17so3397738wib.0
+	for <grub-devel@gnu.org>; Tue, 01 May 2012 16:17:27 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:cc:content-type:content-transfer-encoding;
-	bh=sivyghO3VGqrekWjXrVAZvSgDXWIDbYyc8/QgxAhOfo=;
-	b=u+ANZrJOnjUVQ62u8haKhLz8P2sGtw9DJbu9BOY/iwrSltf2V6vktGH1sLW7lWWX0e
-	iYQ7K5OK5xsjV9jv0w2auchGnov+CK6dIW/r9bTjQK4FivLJ1O2WdvRD70Gfg3mEksau
-	Kki1tUQ6zLc3OZMhECpo1hvRRb7BM5YX6M0hgIAH3I3zvlTxeKWLqgJtYHjYyBMWT+2G
-	K5i/6lOi9nWR9Zl4h3tOW+La1kyhLuNKbPHazjNokjxv0px7DkIBT1rsbLgwU8X6MjZu
-	vwBFXvZF+ZRF699oIagrVFr0BZ34XmrZvjs7Lk3yS91yYEtDP0+0j/1RwgS0uDwqT3cL
-	bWiw==
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	bh=VJcG3nah7Akz/+K3W/FsG3hlA/k5g1jSt1hxPCrHAYQ=;
+	b=IxMpmCfjOppyI8XOE1IQS1tDqX6f5gkdw6wUPBFXIiHU6h/dYWHHjQCEXi+weKyDVW
+	FGfKQl0clRR6POSoWULLqzi8fWF+QfnlET6VmpJr+TvvLj0RgNKhcSYMNM5E0psnkake
+	aaZkcYWjeV3EB9c4bOPDS9+xxXOoKKwfKPjYn5EIQGtj/OTYvy4E8ggO0/Jo/D+UU4pi
+	AxIa+/sjDt6ecIBJN4LQ0lM0B3GNkBEFSwnNv0YJS8dqJNdWTv/fkpcrsVfePGZjGZ9S
+	oYkXBHLz+IwBlWfpHmMvufj7mP2bXIrGfqsOYrGZm45DlexzEGwHrJlhMQ8U3vUsmpkx
+	3nZA==
+Received: by 10.216.139.194 with SMTP id c44mr16145345wej.112.1335914247352;
+	Tue, 01 May 2012 16:17:27 -0700 (PDT)
+Received: from debian.x201.phnet (35-233.197-178.cust.bluewin.ch.
+	[178.197.233.35])
+	by mx.google.com with ESMTPS id ff9sm40038368wib.2.2012.05.01.16.17.25
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Tue, 01 May 2012 16:17:26 -0700 (PDT)
+Message-ID: <4FA06F02.7070007@gmail.com>
+Date: Wed, 02 May 2012 01:17:22 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:10.0.3) Gecko/20120329 Icedove/10.0.3
 MIME-Version: 1.0
-Received: by 10.152.132.166 with SMTP id ov6mr10325804lab.35.1335904980162;
-	Tue, 01 May 2012 13:43:00 -0700 (PDT)
-Received: by 10.112.114.234 with HTTP; Tue, 1 May 2012 13:43:00 -0700 (PDT)
-In-Reply-To: <1335904501.31051.74.camel@localhost>
-References: <CAF-6-Q3wDjwHRCmuAgc8BWkJaASjOH7RULbyxU7N0qywigSA7Q@mail.gmail.com>
-	<4FA034B2.2030400@gmail.com>
-	<CAF-6-Q2nj3Jh7e=0dovm6RDSa8FY9jJgT3mEB33Y3Y-MVDd9Tw@mail.gmail.com>
-	<CAF-6-Q3UShPLwV1d_iKg1K-GcSxdj5CzABAz=hc76seHOWNJzA@mail.gmail.com>
-	<4FA03FF2.30607@gmail.com>
-	<CAF-6-Q1E1LfngAmajoVBdth-GinQqYBgOSuM6mCh9m5-49dXQw@mail.gmail.com>
-	<4FA04234.2060002@gmail.com>
-	<CAF-6-Q3Fojnk7FTm9BF+YzKSs3eNZ=iXjRqh1tmhT-61WrJm-g@mail.gmail.com>
-	<4FA0448F.2040901@gmail.com>
-	<CAF-6-Q0m=ef3CdcOGDvMXYNaP5NV=49EkS5mjuv_fv4riBaPkQ@mail.gmail.com>
-	<1335904501.31051.74.camel@localhost>
-Date: Tue, 1 May 2012 16:43:00 -0400
-Message-ID: <CAC5iaNGyEWiJUkw1xPphp43t9Tyj0B=zNUVBajFvC9Jn6WuqNQ@mail.gmail.com>
-Subject: Re: unsubscribe
-From: Gregg Levine <gregg.drwho8@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-7
-Content-Transfer-Encoding: quoted-printable
+To: grub-devel@gnu.org
+Subject: Re: [PATCH] Increase flexibility of kernel naming, allow non-versioned
+	kernels.
+References: <4F9CC7A0.3090406@gentoo.org> <4F9D6C1C.6040202@gmail.com>
+	<4F9D9F6A.7080803@gentoo.org>
+In-Reply-To: <4F9D9F6A.7080803@gentoo.org>
+X-Enigmail-Version: 1.4.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enigB283BD590562AE2D3AB5E12D"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 209.85.217.169
-Cc: daniel@synchrodesign.com
+X-Received-From: 209.85.212.169
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,42 +63,104 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 01 May 2012 21:00:00 -0000
+X-List-Received-Date: Tue, 01 May 2012 23:17:33 -0000
 
-On Tue, May 1, 2012 at 4:35 PM, Daniel Senderowicz
-<daniel@synchrodesign.com> wrote:
-> Please unsubscribe
->
-> On Wed, 2012-05-02 at 04:34 +0800, Bean wrote:
->
-> On Wed, May 2, 2012 at 4:16 AM, Vladimir '=F6-coder/phcoder' Serbinenko
-> <phcoder@gmail.com> wrote:
->> On 01.05.2012 22:09, Bean wrote:
->>> On Wed, May 2, 2012 at 4:06 AM, Vladimir '=F6-coder/phcoder' Serbinenko
->>> <phcoder@gmail.com> wrote:
->>>> On 01.05.2012 22:02, Bean wrote:
->>>>> Hi,
->>>>>
->>>>> Yeah, I have a patch that save the buffer for later use when there is
->>>>> no data, it can solve the unnecessary alloc/free loop.
->>>> No, what I mean: allocate a buffer once for every card and then do
->>>> send/recv with only this buffer and copy to/from it when necessary. Th=
-is
->>>> way if the card DMAs the packet to the same buffer it won't corrupt
->>>> anything.
->>> Hi,
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enigB283BD590562AE2D3AB5E12D
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+On 29.04.2012 22:07, Mike Gilbert wrote:
+> On 04/29/2012 12:28 PM, Vladimir '=CF=86-coder/phcoder' Serbinenko wrot=
+e:
+>> On 29.04.2012 06:46, Mike Gilbert wrote:
+>>> I am relaying a patch by Robin Johnson, one of the core infrastructur=
+e
+>>> staff at Gentoo Linux. In the process of building some Gentoo servers=
+
+>>> utilizing GRUB 2, he has made some changes to 10_linux that should ma=
+ke
+>>> grub-mkconfig "out of the box" for additional users.
 >>>
->>> It's not ok with fragmentation, since there could be multiple ethernet
->>> packet for an ip packet, we need to store the buffer for assembling.
->> We use the buffer I said only for actual calls. It's copied to
->> newly-allocated packet as soon as the call returns.
+>>> I did a little work to clean up the indentation and wrote a proper
+>>> changelog. Credit should go to him.
+>>>
+>>> Here is his description:
+>>>
+>>> Increase flexibility of kernel naming, allow non-versioned kernels.
+>>> The block that tried to find the kernels was getting unweidly long, a=
+s
+>>> was not
+>>> easily customizable by users or distributors. Refactor to introduce a=
+ new
+>>> variable, GRUB_KERNEL_GLOB, that allows complete control over the nam=
+ing
+>>> used
+>>> to search for kernel binaries.
+>> It was well structured and its length is solely due to distros using
+>> multiple names. We can't make it shorter and this patch surely didn't.=
+
+> Right. I think the intent is not to make it "shorter", just slightly
+> easier to manage.
+Well it didn't. So I'll prefer these tossing around to be kept out and
+I'll skip discussing them in the rest of this mail.
+As for the goal of moving this part out of the script altogether and
+making it distro-specific config it's an impossible goal since upstream
+version has to be functional on common distros unless distros go out of
+their way to make it difficult.
+>> I don't consider that being able to customise the kernel naming is of
+>> any advantage. Saying otherwise is like saying "let's make location of=
+
+>> /etc/passwd customizable". Some objects just have to be named as given=
+=2E
+> I do not follow that analogy. In contrast to /etc/passwd, the only
+> program on the system that actually needs to know the path to the kerne=
+l
+> is the boot loader. So long as the boot loader can find it, you can put=
+
+> the kernel anywhere, and name it anything.
+Even if it was though, it still creates problem for no benefit.
+Also Super GRUB Disk and bootinfoscript both need to find the kernels
+and initrds.
+>> I don't see any advantage to renaming kernels, especially given that y=
+ou
+>> can change versionstring as you see fit.
+> I agree that there is no "advantage" to these various naming schemes; i=
+t
+> is just something that people have done over the years due to the lack
+> of a standard back in the day.
 >
-> Hi,
+> We have many users on Gentoo who compile their kernel and then manually=
+
+> copy the resulting bzImage to /boot with whatever name they please. Thi=
+s
+> patch is an attempt GRUB compatible with that reality.
 >
-> Yeah, after more thought, it's doable. We can use a ring buffer for
-> current active ip frames, and copy ethernet frame to it. This way we
-> can get rid of the rsm dynamic queue. It can also get rid of tons of
-> grub_netbuff_free scattered around in various layers.
+> I am respectfully asking you to merge it to save myself some work in
+> re-basing a disto-specific patch, or my users from having to change
+> their behavior due to a somewhat rigid boot loader configuration file
+> generator.
+I fail to see how "configure your uncommon naming scheme into a config
+file" is less annoying than "stick to a common naming scheme". Both
+require informing users and both require user action. Sticking to
+standard naming scheme has obvious benefits of standardising the
+filenames which is especially interesting for tools like os-prober,
+bootinfoscript, Super GRUB Disk.
+>>> Add 'bzImage' to the list of default names to support more distributi=
+on
+>>> naming
+>>> variants.
+>>>
+>>> Adjust the default set of globs to look for unversioned kernels befor=
+e
+>>> versioned kernels, to find symlinked kernel names.
+>> Additionally empty version would probably result in some quirks not
+>> addressed in this patch.
+> Could you expand on this? I do not have the knowledge you do in this
+> area, so I cannot predict all possible problems.
+Off the top of my head: it's used for title, id, initrd name and
+sorting. All those would have to be adjusted.
+> Thanks.
 >
 >
 >
@@ -106,14 +168,27 @@ is
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > https://lists.gnu.org/mailman/listinfo/grub-devel
->
 
-Hello!
-Daniel should you really want to do this, please do not send such
-messages to the list. Please make use of the header. There you will
-find methods to leave this wonderful list.
 
------
-Gregg C Levine gregg.drwho8@gmail.com
-"This signature fought the Time Wars, time and again."
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
+
+
+
+--------------enigB283BD590562AE2D3AB5E12D
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.12 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+
+iF4EAREKAAYFAk+gbwIACgkQNak7dOguQglFJAEAmqYQJ7dyXrutEvsEzf4KKOS8
+Gtz4T6a6SxT6EYpni0IA/0t3s/TjLfeMTheFWWIzri/IRfNILM5/xHEkCcayNfWH
+=tjWK
+-----END PGP SIGNATURE-----
+
+--------------enigB283BD590562AE2D3AB5E12D--
 
