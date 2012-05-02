@@ -1,54 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1SPTFU-00049b-Mn
-	for mharc-grub-devel@gnu.org; Wed, 02 May 2012 02:41:16 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:55458)
+	id 1SPZMf-0008Cn-1H
+	for mharc-grub-devel@gnu.org; Wed, 02 May 2012 09:13:05 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:47496)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1SPTFR-00048K-LR
-	for grub-devel@gnu.org; Wed, 02 May 2012 02:41:15 -0400
+	(envelope-from <mail@jomammele.de>) id 1SPZMT-0007zc-S0
+	for grub-devel@gnu.org; Wed, 02 May 2012 09:13:03 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1SPTFP-00018H-GN
-	for grub-devel@gnu.org; Wed, 02 May 2012 02:41:13 -0400
-Received: from mail-wi0-f171.google.com ([209.85.212.171]:61519)
+	(envelope-from <mail@jomammele.de>) id 1SPZMS-0000zH-0B
+	for grub-devel@gnu.org; Wed, 02 May 2012 09:12:53 -0400
+Received: from smtprelay03.ispgateway.de ([80.67.29.7]:44112)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1SPTFP-00017q-4Q
-	for grub-devel@gnu.org; Wed, 02 May 2012 02:41:11 -0400
-Received: by wibhj13 with SMTP id hj13so3246433wib.12
-	for <grub-devel@gnu.org>; Tue, 01 May 2012 23:41:09 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	bh=aGDGsTUiHYCvB64z75bdlEWIr4w/xIxkSqdWQXTV394=;
-	b=h9+hZ4WwpTvMgB3E+1xCG38iiCWnH93j90CepZaBs+71r8VcpXrIqtymM+4/5aGISg
-	VKqf4i9c9Wb9VPSxEv7dlf59mWeCKV9bqcwxKvHU7T2JVXYkwFRWBe+gXvoxvABzvbEt
-	3BC62+Zy9B8cyqCmCdHRieeuuSaUOjmvyjjWaGSkABsp7w0imxKMIFlpuiVuYiWHL34m
-	m3O+nIqsLswZUk7gBiZ8XaI87520wSYnrR4PBdupO6w7kTmnZFAnlaO8TCVD1P6PBatE
-	4kWcIAMQbI4dsHM3lCidy7o9YXJiVL+gqRCIQJO1sqbnMSgSIAESzrDI0djBnxhD7WzF
-	jI5A==
-Received: by 10.216.215.33 with SMTP id d33mr4703699wep.59.1335940868933;
-	Tue, 01 May 2012 23:41:08 -0700 (PDT)
-Received: from debian.x201.phnet (35-233.197-178.cust.bluewin.ch.
-	[178.197.233.35])
-	by mx.google.com with ESMTPS id ea6sm42235721wib.5.2012.05.01.23.41.06
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Tue, 01 May 2012 23:41:07 -0700 (PDT)
-Message-ID: <4FA0D6F9.5080102@gmail.com>
-Date: Wed, 02 May 2012 08:40:57 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:10.0.3) Gecko/20120329 Icedove/10.0.3
+	(envelope-from <mail@jomammele.de>) id 1SPZMR-0000yr-N7
+	for grub-devel@gnu.org; Wed, 02 May 2012 09:12:51 -0400
+Received: from [88.67.16.117] (helo=[192.168.1.11])
+	by smtprelay03.ispgateway.de with esmtpsa (TLSv1:AES256-SHA:256)
+	(Exim 4.68) (envelope-from <mail@jomammele.de>) id 1SPZMP-0001Xs-2f
+	for grub-devel@gnu.org; Wed, 02 May 2012 15:12:49 +0200
+Message-ID: <4FA132D0.20703@jomammele.de>
+Date: Wed, 02 May 2012 15:12:48 +0200
+From: Joachim Mammele <mail@jomammele.de>
+User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64;
+	rv:11.0) Gecko/20120327 Thunderbird/11.0.1
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: Looking for a Grub frontend for end user
-References: <CAPbQyUQSbsUjpxdFg3LSFgWGkBrHwg7OP+XSL74sWYfPH3A6cQ@mail.gmail.com>
-In-Reply-To: <CAPbQyUQSbsUjpxdFg3LSFgWGkBrHwg7OP+XSL74sWYfPH3A6cQ@mail.gmail.com>
-X-Enigmail-Version: 1.4.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig26BDCE562DAB7DDF1F746B21"
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 209.85.212.171
+To: grub-devel@gnu.org
+Subject: assigning a value to a variable in 00_header
+Content-Type: multipart/alternative;
+	boundary="------------070409000708080309090802"
+X-Df-Sender: bWFpbEBqb21hbW1lbGUuZGU=
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-Received-From: 80.67.29.7
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,90 +41,166 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 02 May 2012 06:41:15 -0000
+X-List-Received-Date: Wed, 02 May 2012 13:13:03 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig26BDCE562DAB7DDF1F746B21
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+This is a multi-part message in MIME format.
+--------------070409000708080309090802
+Content-Type: text/plain; charset=ISO-8859-15; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On 02.05.2012 04:27, Kf Lee wrote:
-> 2) The user OS are all installed in the usb. When computer startup,
-the Grub take the control and check which usb has an OS in it that is
-bootable. In this way I can play with different OS having them installed
-in several usb.
-Most of USB sticks around are a cheap unreliable stuff slow compared to
-SSDs or traditional HDDs for most tasks. They're useful for recovery
-scenarios and to have a familiar environment when travelling but are of
-bad quality for primary OS.
->
-> 3) In office, the staff carry their entire OS with him. Plug in and
-> work at any computer, when job done, take him usb with him.  All
-> security issue solved. If his OS got virus, he is the only one suffer
-> from it.
->
-This point simply doesn't hold. Using USB rather than fixed HDD presents
-no additional challenges to a virus writer. After all, if the virus is
-able to write itself on a HDD, what makes USB different?
-Quite the opposite, the USB themselves that people carry all the time
-with them is in itself a major virus carrier. Even if you put
-regulations like "Don't put this USB stick into other computers",
-someone who need to transfer data and by chance has only this stick will
-use it and in the meanwhile get all the viruses of both target and
-destination computer. It makes data theft more likely since people may
-intentionally or unintentionally often carry these sticks around and
-they'll get stolen or lost. After all, it's easier to get one of your
-employees drunk beyond remembering in a bar and get the stick off him
-than it's to break into an adequately protected physical facility.
-Moreover in the case of break-in into your facility the law is on your
-side (you're a victim of break-in) while in later it's against you (you
-failed to secure customer data) and depending on country penalties apply
-and your public image will get disastrous as well.
-Also it puts everyone into managing his own OS which is a bad thing
-unless all your stuff consists of sysadmins. It's unreasonable to
-require anyone from cleaner (who have no idea) to CEO (who consider it
-too low for their duties), including the people in non-IT jobs like
-accountants (who are neither educated nor paid for computer security) to
-be an educated sysadmin. Imagine a village where everyone constructs his
-own house without knowing anything about building. Many of them will be
-shaky from the beginning and crumble in few days, most won't survive
-full year, and after a good winter only few will remain, probably, done
-by people who learned how to build or have a talent.
-Even if you distribute initial OS yourself there are still many routine
-tasks you simply can't expect everyone to do properly.
-For security just stick to usual scenarios (network of centrally managed
-computers or servers+thin clients) with adequate permission policy. Also
-if you have no idea about security or don't have enough experience hire
-someone who does (if your company is big enough) or purchase a network
-administration contract with a company who offers such services or, most
-commonly, some combination of both like a part- or full-time sysadmin
-and a support contract with a company like Red Hat. After all you
-buy/rent your building from specialists rather than attempting to
-construct yourself.
-In my country, and probably in others, failing to secure adequately
-customer data is a criminal offence, so it's probably better not to risk
-it and let professionals do their job.
+Hi everybody,
+
+I'd like to add a value to a user variable in 00_header but I get the 
+error "not an assignment".
+but if I echo directly the value everything works fine.
+
+What can I do? How can I use a variable my_variable? Is there another 
+way to check for different values of \$?  ?
+
+Any help would be appreciated.
+
+Greetings
+Joachim
 
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+this is what is working fine:
+
+checkfrontkeys
+echo "pressed key: \$?"
+
+
+-------------
+
+this is what I'm struggling with (I've also been trying to use "case \$? 
+"instead of "if $pressed_key" but this didn't work neither):
+
+checkfrontkeys
+set pressed_key = $?
+echo "pressed key: "
+echo $pressed_key
+echo "\n"
+
+if [ $pressed_key == 1 ]; then
+     echo "pressed 1"
+     set default="1"
+elif [ $pressed_key == 2]; then
+     echo "pressed 2"
+     set default="2"
+elif [ $pressed_key == 3]; then
+     echo "pressed 3"
+     set default="3"
+elif [ $pressed_key == 4]; then
+     echo "pressed 4"
+     set default="4"
+else
+     echo "nothing pressed\n"
+     set default="6"
+
+fi
+
+echo "default = ${default}\n"
+echo "after checkfrontkeys"
 
 
 
---------------enig26BDCE562DAB7DDF1F746B21
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.12 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-iF4EAREKAAYFAk+g1voACgkQNak7dOguQgnU1QD/ajcMVxVq1m6lgP3OGTpx6cH1
-KCbDwYV89rI3HhVmOJYBAI/4okyExMIvePpDXTa0dqyTl5l+F5lwbXl32xmJcdGT
-=RUTI
------END PGP SIGNATURE-----
 
---------------enig26BDCE562DAB7DDF1F746B21--
+--------------070409000708080309090802
+Content-Type: text/html; charset=ISO-8859-15
+Content-Transfer-Encoding: 8bit
+
+<html>
+  <head>
+
+    <meta http-equiv="content-type" content="text/html; charset=ISO-8859-15">
+  </head>
+  <body bgcolor="#FFFFFF" text="#000000">
+    Hi everybody,<br>
+    <br>
+    I'd like to add a value to a user variable in 00_header but I get
+    the error "not an assignment".<br>
+    but if I echo directly the value everything works fine.<br>
+    <br>
+    What can I do? How can I use a variable my_variable? Is there
+    another way to check for different values of \$?  ?<br>
+    <br>
+    Any help would be appreciated.<br>
+    <br>
+    Greetings<br>
+    Joachim<br>
+    <br>
+    <br>
+    this is what is working fine:<br>
+    <br>
+    checkfrontkeys<br>
+    echo "pressed key: \$?"<br>
+    <br>
+    <br>
+    -------------<br>
+    <br>
+    this is what I'm struggling with (I've also been trying to use "case
+    \$? "instead of "if $pressed_key" but this didn't work neither):<br>
+    <div class="moz-text-flowed" style="font-family: -moz-fixed;
+      font-size: 14px;" lang="x-western">
+      <br>
+      checkfrontkeys
+      <br>
+      set pressed_key = $?
+      <br>
+      echo "pressed key: "
+      <br>
+      echo $pressed_key
+      <br>
+      echo "\n"
+      <br>
+      <br>
+      if [ $pressed_key == 1 ]; then
+      <br>
+          echo "pressed 1"
+      <br>
+          set default="1"
+      <br>
+      elif [ $pressed_key == 2]; then
+      <br>
+          echo "pressed 2"
+      <br>
+          set default="2"
+      <br>
+      elif [ $pressed_key == 3]; then
+      <br>
+          echo "pressed 3"
+      <br>
+          set default="3"
+      <br>
+      elif [ $pressed_key == 4]; then
+      <br>
+          echo "pressed 4"
+      <br>
+          set default="4"
+      <br>
+      else
+      <br>
+          echo "nothing pressed\n"
+      <br>
+          set default="6"
+      <br>
+      <br>
+      fi
+      <br>
+      <br>
+      echo "default = ${default}\n"
+      <br>
+      echo "after checkfrontkeys"
+      <br>
+      <br>
+      <br>
+    </div>
+    <br>
+    <br>
+    <br>
+  </body>
+</html>
+
+--------------070409000708080309090802--
 
