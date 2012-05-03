@@ -1,54 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1SQ1hg-0002vu-Ed
-	for mharc-grub-devel@gnu.org; Thu, 03 May 2012 15:28:40 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:36202)
+	id 1SQ1t1-0005Cq-GJ
+	for mharc-grub-devel@gnu.org; Thu, 03 May 2012 15:40:23 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:33029)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1SQ1hd-0002uz-Qj
-	for grub-devel@gnu.org; Thu, 03 May 2012 15:28:38 -0400
+	(envelope-from <bean123ch@gmail.com>) id 1SQ1sy-0005Ck-BT
+	for grub-devel@gnu.org; Thu, 03 May 2012 15:40:22 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1SQ1hc-0004MI-0y
-	for grub-devel@gnu.org; Thu, 03 May 2012 15:28:37 -0400
-Received: from mail-wg0-f49.google.com ([74.125.82.49]:62664)
+	(envelope-from <bean123ch@gmail.com>) id 1SQ1sv-0003QF-JE
+	for grub-devel@gnu.org; Thu, 03 May 2012 15:40:19 -0400
+Received: from mail-qa0-f48.google.com ([209.85.216.48]:44027)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1SQ1hb-0004Lv-Np
-	for grub-devel@gnu.org; Thu, 03 May 2012 15:28:35 -0400
-Received: by wgbds1 with SMTP id ds1so1590244wgb.30
-	for <grub-devel@gnu.org>; Thu, 03 May 2012 12:28:33 -0700 (PDT)
+	(envelope-from <bean123ch@gmail.com>) id 1SQ1sv-0003PZ-AV
+	for grub-devel@gnu.org; Thu, 03 May 2012 15:40:17 -0400
+Received: by qady23 with SMTP id y23so700935qad.14
+	for <grub-devel@gnu.org>; Thu, 03 May 2012 12:40:15 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	bh=66KsJBOk00DuVLlcsiimLqArWDAvlofTAfYWPLrW+fg=;
-	b=OHcBvU/J+aQUa6s36fCJOvDrzolpqKm5NO8nP+q9XpUNcQ7mwoe9e+DNd1yofvjw87
-	ZXLm7v2k03zKgSjA44pleEdq9z6ITFhRrE6FoXx7El0mdJ3WIS9wWKm0Ibf7Zckmh/iS
-	HEaNok22l2gONpbXKveKfwa+y9En4YCFyjTVP1J5cV/+33UeMcFYSFcnDnc1yPfkZZPD
-	whl19o8aqerGPxcYfu+3OyQ8dqd9alFtYw/nfcEHZR8Q1/Fg6jCUEEQ0LCoBo+rKlTo+
-	61rfHc4t91g8TDb3YRB+VKIkV8J5yW+b639TF5/8VHkxSL6K9vieISG8O3auO37f1ah/
-	XH0Q==
-Received: by 10.180.78.9 with SMTP id x9mr6036419wiw.18.1336073313779;
-	Thu, 03 May 2012 12:28:33 -0700 (PDT)
-Received: from debian.x201.phnet (93-234.197-178.cust.bluewin.ch.
-	[178.197.234.93])
-	by mx.google.com with ESMTPS id e6sm1735286wix.8.2012.05.03.12.28.31
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Thu, 03 May 2012 12:28:32 -0700 (PDT)
-Message-ID: <4FA2DC5E.4050708@gmail.com>
-Date: Thu, 03 May 2012 21:28:30 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:10.0.3) Gecko/20120329 Icedove/10.0.3
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type; bh=oV85407OS9WUvlmx9h3qq095G/OMemdj0199XhfvGsA=;
+	b=ckYLH5wPQcu7OOPpWkxDafCruyTWQbVmVQG5Od7bgspxp4lkIfcPJNZlKsC4twiobY
+	h+ZK3DtBLxfEG/qKuoU91gLHQBFhrg0Sa6JXESH1taxmnWMXnI4sZm2DtcC6XB5cB3Ib
+	DuPRWSSUWzTCeZU1qVhKtDIzncBiIx6Fm5ZJTUTOCn+xuF8mgi3EQ9/MpRUG+jE1v1rk
+	C/1FpAhzPwz35Vd91Ibkde3+gY7hn+t0p7pnjeRDvzMBGRoJQRhFRYapW2gqmlXrXndG
+	rWFSDsYHJNCwrWS/StEn6yQDYoPizjItZsdU0/pr/VWYI+k1QnysKqWumNBUMw3+mIL8
+	DLXA==
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Subject: Re: [PATCH] network mega patch
+Received: by 10.224.72.204 with SMTP id n12mr5784704qaj.89.1336074015673; Thu,
+	03 May 2012 12:40:15 -0700 (PDT)
+Received: by 10.229.222.197 with HTTP; Thu, 3 May 2012 12:40:15 -0700 (PDT)
+In-Reply-To: <4FA2DC5E.4050708@gmail.com>
 References: <CAF-6-Q2zqwK2LsNwm6CQJAHVTRh1ELRbcAfeXQy9BgKv1jN1zA@mail.gmail.com>
-In-Reply-To: <CAF-6-Q2zqwK2LsNwm6CQJAHVTRh1ELRbcAfeXQy9BgKv1jN1zA@mail.gmail.com>
-X-Enigmail-Version: 1.4.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig4271DE8519D8AF6DFA901860"
+	<4FA2DC5E.4050708@gmail.com>
+Date: Fri, 4 May 2012 03:40:15 +0800
+Message-ID: <CAF-6-Q23FGovqgnPDp7tnwZq+nX_X8MkVbndzOo0yA1UJ7wFmQ@mail.gmail.com>
+Subject: Re: [PATCH] network mega patch
+From: Bean <bean123ch@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: multipart/mixed; boundary=20cf3074d8c0190c8104bf26f991
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 74.125.82.49
+X-Received-From: 209.85.216.48
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,52 +51,191 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 03 May 2012 19:28:39 -0000
+X-List-Received-Date: Thu, 03 May 2012 19:40:22 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig4271DE8519D8AF6DFA901860
+--20cf3074d8c0190c8104bf26f991
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On 03.05.2012 21:19, Bean wrote:
-> Hi,
+Hi,
+
+No problem. I split the patch into two parts.
+
+On Fri, May 4, 2012 at 3:28 AM, Vladimir '=CF=86-coder/phcoder' Serbinenko
+<phcoder@gmail.com> wrote:
+> On 03.05.2012 21:19, Bean wrote:
+>> Hi,
+>>
+>> This patch fixes some serious bugs and memory leaks in the network
+>> stack. It also contains two optimization:
+>>
+>> 1, use default block size of 4096. block size is configurable via
+>> tftp_block_size environment variable.
+>> 2, reuse netbuff in efinet driver when there is no data, this saves
+>> some alloc/free loops.
+> Could you send the parts which actually fix bugs? And based on the HEAD,
+> not on older checkout.
+>>
+>>
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> https://lists.gnu.org/mailman/listinfo/grub-devel
 >
-> This patch fixes some serious bugs and memory leaks in the network
-> stack. It also contains two optimization:
 >
-> 1, use default block size of 4096. block size is configurable via
-> tftp_block_size environment variable.
-> 2, reuse netbuff in efinet driver when there is no data, this saves
-> some alloc/free loops.
-Could you send the parts which actually fix bugs? And based on the HEAD,
-not on older checkout.
+> --
+> Regards
+> Vladimir '=CF=86-coder/phcoder' Serbinenko
+>
 >
 >
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > https://lists.gnu.org/mailman/listinfo/grub-devel
+>
+
 
 
 --=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+Best wishes
+Bean
 
+--20cf3074d8c0190c8104bf26f991
+Content-Type: text/plain; charset=US-ASCII; name="bug.txt"
+Content-Disposition: attachment; filename="bug.txt"
+Content-Transfer-Encoding: base64
+X-Attachment-Id: f_h1s7y80h1
 
+PT09IG1vZGlmaWVkIGZpbGUgJ2dydWItY29yZS9uZXQvaXAuYycKLS0tIGdydWItY29yZS9uZXQv
+aXAuYwkyMDEyLTA1LTAxIDEzOjI5OjQ0ICswMDAwCisrKyBncnViLWNvcmUvbmV0L2lwLmMJMjAx
+Mi0wNS0wMyAxOTozMjoxOSArMDAwMApAQCAtODQsNyArODQsNyBAQAogICBncnViX3VpbnQ4X3Qg
+cHJvdG87CiAgIGdydWJfdWludDY0X3QgbGFzdF90aW1lOwogICBncnViX3ByaW9yaXR5X3F1ZXVl
+X3QgcHE7Ci0gIGdydWJfdWludDhfdCAqYXNtX2J1ZmZlcjsKKyAgc3RydWN0IGdydWJfbmV0X2J1
+ZmYgKmFzbV9uZXRidWZmOwogICBncnViX3NpemVfdCB0b3RhbF9sZW47CiAgIGdydWJfc2l6ZV90
+IGN1cl9wdHI7CiAgIGdydWJfdWludDhfdCB0dGw7CkBAIC0zNTEsOCArMzUxLDEwIEBACiAgICAg
+ICBncnViX25ldGJ1ZmZfZnJlZSAoKm5iKTsKICAgICAgIGdydWJfcHJpb3JpdHlfcXVldWVfcG9w
+IChyc20tPnBxKTsKICAgICB9Ci0gIGdydWJfZnJlZSAocnNtLT5hc21fYnVmZmVyKTsKKyAgaWYg
+KHJzbS0+YXNtX25ldGJ1ZmYpCisgICAgZ3J1Yl9uZXRidWZmX2ZyZWUgKHJzbS0+YXNtX25ldGJ1
+ZmYpOwogICBncnViX3ByaW9yaXR5X3F1ZXVlX2Rlc3Ryb3kgKHJzbS0+cHEpOworICBncnViX2Zy
+ZWUgKHJzbSk7CiB9Cgogc3RhdGljIHZvaWQKQEAgLTM2MSwxMiArMzYzLDE2IEBACiAgIHN0cnVj
+dCByZWFzc2VtYmxlICpyc20sICoqcHJldjsKICAgZ3J1Yl91aW50NjRfdCBsaW1pdF90aW1lID0g
+Z3J1Yl9nZXRfdGltZV9tcyAoKSAtIDkwMDAwOwoKLSAgZm9yIChwcmV2ID0gJnJlYXNzZW1ibGVz
+LCByc20gPSAqcHJldjsgcnNtOyBwcmV2ID0gJnJzbS0+bmV4dCwgcnNtID0gKnByZXYpCisgIGZv
+ciAocHJldiA9ICZyZWFzc2VtYmxlcywgcnNtID0gKnByZXY7IHJzbTsgcnNtID0gKnByZXYpCiAg
+ICAgaWYgKHJzbS0+bGFzdF90aW1lIDwgbGltaXRfdGltZSkKICAgICAgIHsKIAkqcHJldiA9IHJz
+bS0+bmV4dDsKIAlmcmVlX3JzbSAocnNtKTsKICAgICAgIH0KKyAgICBlbHNlCisgICAgICB7CisJ
+cHJldiA9ICZyc20tPm5leHQ7CisgICAgICB9CiB9Cgogc3RhdGljIGdydWJfZXJyX3QKQEAgLTQ3
+Myw3ICs0NzksNyBAQAogCSAgZ3J1Yl9mcmVlIChyc20pOwogCSAgcmV0dXJuIGdydWJfZXJybm87
+CiAJfQotICAgICAgcnNtLT5hc21fYnVmZmVyID0gMDsKKyAgICAgIHJzbS0+YXNtX25ldGJ1ZmYg
+PSAwOwogICAgICAgcnNtLT50b3RhbF9sZW4gPSAwOwogICAgICAgcnNtLT5jdXJfcHRyID0gMDsK
+ICAgICAgIHJzbS0+dHRsID0gMHhmZjsKQEAgLTQ5MiwyMiArNDk4LDIxIEBACiAgICAgICByc20t
+PnRvdGFsX2xlbiA9ICg4ICogKGdydWJfYmVfdG9fY3B1MTYgKGlwaC0+ZnJhZ3MpICYgT0ZGU0VU
+X01BU0spCiAJCQkrIChuYi0+dGFpbCAtIG5iLT5kYXRhKSk7CiAgICAgICByc20tPnRvdGFsX2xl
+biAtPSAoKGlwaC0+dmVyaGRybGVuICYgMHhmKSAqIHNpemVvZiAoZ3J1Yl91aW50MzJfdCkpOwot
+ICAgICAgcnNtLT5hc21fYnVmZmVyID0gZ3J1Yl96YWxsb2MgKHJzbS0+dG90YWxfbGVuKTsKLSAg
+ICAgIGlmICghcnNtLT5hc21fYnVmZmVyKQorICAgICAgcnNtLT5hc21fbmV0YnVmZiA9IGdydWJf
+bmV0YnVmZl9hbGxvYyAocnNtLT50b3RhbF9sZW4pOworICAgICAgaWYgKCFyc20tPmFzbV9uZXRi
+dWZmKQogCXsKIAkgICpwcmV2ID0gcnNtLT5uZXh0OwogCSAgZnJlZV9yc20gKHJzbSk7CiAJICBy
+ZXR1cm4gZ3J1Yl9lcnJubzsKIAl9CiAgICAgfQotICBpZiAoIXJzbS0+YXNtX2J1ZmZlcikKKyAg
+aWYgKCFyc20tPmFzbV9uZXRidWZmKQogICAgIHJldHVybiBHUlVCX0VSUl9OT05FOwoKICAgd2hp
+bGUgKDEpCiAgICAgewogICAgICAgc3RydWN0IGdydWJfbmV0X2J1ZmYgKipuYl90b3BfcCwgKm5i
+X3RvcDsKICAgICAgIGdydWJfc2l6ZV90IGNvcHk7Ci0gICAgICBncnViX3VpbnQ4X3QgKnJlczsK
+ICAgICAgIGdydWJfc2l6ZV90IHJlc19sZW47CiAgICAgICBzdHJ1Y3QgZ3J1Yl9uZXRfYnVmZiAq
+cmV0OwogICAgICAgZ3J1Yl9uZXRfaXBfcHJvdG9jb2xfdCBwcm90bzsKQEAgLTUzMiw3ICs1Mzcs
+MTAgQEAKIAl9CiAgICAgICBpZiAocnNtLT5jdXJfcHRyIDwgKGdydWJfc2l6ZV90KSA4ICogKGdy
+dWJfYmVfdG9fY3B1MTYgKGlwaC0+ZnJhZ3MpCiAJCQkJCSAgICAmIE9GRlNFVF9NQVNLKSkKLQly
+ZXR1cm4gR1JVQl9FUlJfTk9ORTsKKwl7CisJICBncnViX25ldGJ1ZmZfZnJlZSAobmJfdG9wKTsK
+KwkgIHJldHVybiBHUlVCX0VSUl9OT05FOworCX0KCiAgICAgICByc20tPmN1cl9wdHIgPSAoOCAq
+IChncnViX2JlX3RvX2NwdTE2IChpcGgtPmZyYWdzKSAmIE9GRlNFVF9NQVNLKQogCQkgICAgICAr
+IChuYl90b3AtPnRhaWwgLSBuYl90b3AtPmhlYWQpKTsKQEAgLTU0NywzMSArNTU1LDMzIEBACiAJ
+ICA8IGNvcHkpCiAJY29weSA9IHJzbS0+dG90YWxfbGVuIC0gOCAqIChncnViX2JlX3RvX2NwdTE2
+IChpcGgtPmZyYWdzKQogCQkJCSAgICAgJiBPRkZTRVRfTUFTSyk7Ci0gICAgICBncnViX21lbWNw
+eSAoJnJzbS0+YXNtX2J1ZmZlcls4ICogKGdydWJfYmVfdG9fY3B1MTYgKGlwaC0+ZnJhZ3MpCisg
+ICAgICBncnViX21lbWNweSAoJnJzbS0+YXNtX25ldGJ1ZmYtPmRhdGFbOCAqIChncnViX2JlX3Rv
+X2NwdTE2IChpcGgtPmZyYWdzKQogCQkJCQkgJiBPRkZTRVRfTUFTSyldLAogCQkgICBuYl90b3At
+PmRhdGEsIGNvcHkpOwoKICAgICAgIGlmICgoZ3J1Yl9iZV90b19jcHUxNiAoaXBoLT5mcmFncykg
+JiBNT1JFX0ZSQUdNRU5UUykpCi0JY29udGludWU7Ci0KLSAgICAgIHJlcyA9IHJzbS0+YXNtX2J1
+ZmZlcjsKKwl7CisJICBncnViX25ldGJ1ZmZfZnJlZSAobmJfdG9wKTsKKwkgIGNvbnRpbnVlOwor
+CX0KKyAgICAgIGdydWJfbmV0YnVmZl9mcmVlIChuYl90b3ApOworCisgICAgICByZXQgPSByc20t
+PmFzbV9uZXRidWZmOwogICAgICAgcHJvdG8gPSByc20tPnByb3RvOwogICAgICAgc3JjID0gcnNt
+LT5zb3VyY2U7CiAgICAgICBkc3QgPSByc20tPmRlc3Q7CiAgICAgICB0dGwgPSByc20tPnR0bDsK
+Ci0gICAgICByc20tPmFzbV9idWZmZXIgPSAwOworICAgICAgcnNtLT5hc21fbmV0YnVmZiA9IDA7
+CiAgICAgICByZXNfbGVuID0gcnNtLT50b3RhbF9sZW47CiAgICAgICAqcHJldiA9IHJzbS0+bmV4
+dDsKICAgICAgIGZyZWVfcnNtIChyc20pOwotICAgICAgcmV0ID0gZ3J1Yl9tYWxsb2MgKHNpemVv
+ZiAoKnJldCkpOwotICAgICAgaWYgKCFyZXQpCisKKyAgICAgIGlmIChncnViX25ldGJ1ZmZfcHV0
+IChyZXQsIHJlc19sZW4pKQogCXsKLQkgIGdydWJfZnJlZSAocmVzKTsKLQkgIHJldHVybiBncnVi
+X2Vycm5vOworCSAgZ3J1Yl9uZXRidWZmX2ZyZWUgKHJldCk7CisJICByZXR1cm4gR1JVQl9FUlJf
+Tk9ORTsKIAl9Ci0gICAgICByZXQtPmRhdGEgPSByZXQtPmhlYWQgPSByZXM7Ci0gICAgICByZXQt
+PnRhaWwgPSByZXQtPmVuZCA9IHJlcyArIHJlc19sZW47CgogICAgICAgc291cmNlLnR5cGUgPSBH
+UlVCX05FVF9ORVRXT1JLX0xFVkVMX1BST1RPQ09MX0lQVjQ7CiAgICAgICBzb3VyY2UuaXB2NCA9
+IHNyYzsKCj09PSBtb2RpZmllZCBmaWxlICdncnViLWNvcmUvbmV0L3RmdHAuYycKLS0tIGdydWIt
+Y29yZS9uZXQvdGZ0cC5jCTIwMTItMDItMTIgMTg6MTE6MDYgKzAwMDAKKysrIGdydWItY29yZS9u
+ZXQvdGZ0cC5jCTIwMTItMDUtMDMgMTk6MTM6MDMgKzAwMDAKQEAgLTIxNCw2ICsyMTUsNyBAQAog
+CSAgICB0ZnRwaCA9IChzdHJ1Y3QgdGZ0cGhkciAqKSBuYl90b3AtPmRhdGE7CiAJICAgIGlmIChn
+cnViX2JlX3RvX2NwdTE2ICh0ZnRwaC0+dS5kYXRhLmJsb2NrKSA+PSBkYXRhLT5ibG9jayArIDEp
+CiAJICAgICAgYnJlYWs7CisJICAgIGdydWJfbmV0YnVmZl9mcmVlIChuYl90b3ApOwogCSAgICBn
+cnViX3ByaW9yaXR5X3F1ZXVlX3BvcCAoZGF0YS0+cHEpOwogCSAgfQogCWlmIChncnViX2JlX3Rv
+X2NwdTE2ICh0ZnRwaC0+dS5kYXRhLmJsb2NrKSA9PSBkYXRhLT5ibG9jayArIDEpCkBAIC0yNDgs
+NyArMjUwLDcgQEAKIAkgICAgaWYgKChuYl90b3AtPnRhaWwgLSBuYl90b3AtPmRhdGEpID4gMCkK
+IAkgICAgICBncnViX25ldF9wdXRfcGFja2V0ICgmZmlsZS0+ZGV2aWNlLT5uZXQtPnBhY2tzLCBu
+Yl90b3ApOwogCSAgICBlbHNlCi0JICAgICAgZ3J1Yl9uZXRidWZmX2ZyZWUgKG5iKTsKKwkgICAg
+ICBncnViX25ldGJ1ZmZfZnJlZSAobmJfdG9wKTsKIAkgIH0KICAgICAgIH0KICAgICAgIHJldHVy
+biBHUlVCX0VSUl9OT05FOwpAQCAtMjY5LDcgKzI3MSwxMCBAQAogewogICBzdHJ1Y3QgZ3J1Yl9u
+ZXRfYnVmZiAqKm5iX3A7CiAgIHdoaWxlICgobmJfcCA9IGdydWJfcHJpb3JpdHlfcXVldWVfdG9w
+IChkYXRhLT5wcSkpKQotICAgIGdydWJfbmV0YnVmZl9mcmVlICgqbmJfcCk7CisgICAgeworICAg
+ICAgZ3J1Yl9uZXRidWZmX2ZyZWUgKCpuYl9wKTsKKyAgICAgIGdydWJfcHJpb3JpdHlfcXVldWVf
+cG9wIChkYXRhLT5wcSk7CisgICAgfQoKICAgZ3J1Yl9wcmlvcml0eV9xdWV1ZV9kZXN0cm95IChk
+YXRhLT5wcSk7CiB9Cg==
+--20cf3074d8c0190c8104bf26f991
+Content-Type: text/plain; charset=US-ASCII; name="opt.txt"
+Content-Disposition: attachment; filename="opt.txt"
+Content-Transfer-Encoding: base64
+X-Attachment-Id: f_h1s7ye542
 
---------------enig4271DE8519D8AF6DFA901860
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.12 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iF4EAREKAAYFAk+i3F4ACgkQNak7dOguQgnynwD+LRDLReDn/7kzxn/1sicWmKGE
-gjASgx1Ym08MGJKLojwA/3SJtATI34zFZieKPdFIKWvfCq9NweL2CMxrFPMlZq/W
-=XPrr
------END PGP SIGNATURE-----
-
---------------enig4271DE8519D8AF6DFA901860--
+PT09IG1vZGlmaWVkIGZpbGUgJ2dydWItY29yZS9uZXQvZHJpdmVycy9lZmkvZWZpbmV0LmMnDQot
+LS0gZ3J1Yi1jb3JlL25ldC9kcml2ZXJzL2VmaS9lZmluZXQuYwkyMDEyLTA0LTI5IDE2OjQzOjIy
+ICswMDAwDQorKysgZ3J1Yi1jb3JlL25ldC9kcml2ZXJzL2VmaS9lZmluZXQuYwkyMDEyLTA1LTAz
+IDE5OjM1OjM1ICswMDAwDQpAQCAtNTQsNiArNTQsOCBAQA0KICAgICB9DQogfQ0KDQorc3RydWN0
+IGdydWJfbmV0X2J1ZmYgKnNhdmVkX25iOw0KKw0KIHN0YXRpYyBzdHJ1Y3QgZ3J1Yl9uZXRfYnVm
+ZiAqDQogZ2V0X2NhcmRfcGFja2V0IChjb25zdCBzdHJ1Y3QgZ3J1Yl9uZXRfY2FyZCAqZGV2KQ0K
+IHsNCkBAIC02Myw5ICs2NSwxOCBAQA0KICAgZ3J1Yl9lZmlfdWludG5fdCBidWZzaXplID0gMTUz
+NjsNCiAgIHN0cnVjdCBncnViX25ldF9idWZmICpuYjsNCg0KLSAgbmIgPSBncnViX25ldGJ1ZmZf
+YWxsb2MgKGJ1ZnNpemUgKyAyKTsNCi0gIGlmICghbmIpDQotICAgIHJldHVybiBOVUxMOw0KKyAg
+aWYgKHNhdmVkX25iKQ0KKyAgICB7DQorICAgICAgbmIgPSBzYXZlZF9uYjsNCisgICAgICBncnVi
+X25ldGJ1ZmZfY2xlYXIgKG5iKTsNCisgICAgICBzYXZlZF9uYiA9IE5VTEw7DQorICAgIH0NCisg
+IGVsc2UNCisgICAgew0KKyAgICAgIG5iID0gZ3J1Yl9uZXRidWZmX2FsbG9jIChidWZzaXplICsg
+Mik7DQorICAgICAgaWYgKCFuYikNCisJcmV0dXJuIE5VTEw7DQorICAgIH0NCg0KICAgLyogUmVz
+ZXJ2ZSAyIGJ5dGVzIHNvIHRoYXQgMiArIDE0LzE4IGJ5dGVzIG9mIGV0aGVybmV0IGhlYWRlciBp
+cyBkaXZpc2libGUNCiAgICAgIGJ5IDQuIFNvIHRoYXQgSVAgaGVhZGVyIGlzIGFsaWduZWQgb24g
+NCBieXRlcy4gKi8NCkBAIC0xMDAsMTMgKzExMSwxMyBAQA0KICAgICB9DQogICBpZiAoc3QgIT0g
+R1JVQl9FRklfU1VDQ0VTUykNCiAgICAgew0KLSAgICAgIGdydWJfbmV0YnVmZl9mcmVlIChuYik7
+DQorICAgICAgc2F2ZWRfbmIgPSBuYjsNCiAgICAgICByZXR1cm4gTlVMTDsNCiAgICAgfQ0KICAg
+ZXJyID0gZ3J1Yl9uZXRidWZmX3B1dCAobmIsIGJ1ZnNpemUpOw0KICAgaWYgKGVycikNCiAgICAg
+ew0KLSAgICAgIGdydWJfbmV0YnVmZl9mcmVlIChuYik7DQorICAgICAgc2F2ZWRfbmIgPSBuYjsN
+CiAgICAgICByZXR1cm4gTlVMTDsNCiAgICAgfQ0KDQpAQCAtMjM0LDYgKzI0NSw5IEBADQogew0K
+ICAgc3RydWN0IGdydWJfbmV0X2NhcmQgKmNhcmQsICpuZXh0Ow0KDQorICBpZiAoc2F2ZWRfbmIp
+DQorICAgIGdydWJfbmV0YnVmZl9mcmVlIChzYXZlZF9uYik7DQorDQogICBGT1JfTkVUX0NBUkRT
+X1NBRkUgKGNhcmQsIG5leHQpDQogICAgIGlmIChjYXJkLT5kcml2ZXIgPT0gJmVmaWRyaXZlcikN
+CiAgICAgICBncnViX25ldF9jYXJkX3VucmVnaXN0ZXIgKGNhcmQpOw0KDQo9PT0gbW9kaWZpZWQg
+ZmlsZSAnZ3J1Yi1jb3JlL25ldC90ZnRwLmMnDQotLS0gZ3J1Yi1jb3JlL25ldC90ZnRwLmMJMjAx
+Mi0wMi0xMiAxODoxMTowNiArMDAwMA0KKysrIGdydWItY29yZS9uZXQvdGZ0cC5jCTIwMTItMDUt
+MDMgMTk6MTM6MDMgKzAwMDANCkBAIC0yNyw2ICsyNyw3IEBADQogI2luY2x1ZGUgPGdydWIvZmls
+ZS5oPg0KICNpbmNsdWRlIDxncnViL3ByaW9yaXR5X3F1ZXVlLmg+DQogI2luY2x1ZGUgPGdydWIv
+aTE4bi5oPg0KKyNpbmNsdWRlIDxncnViL2Vudi5oPg0KDQogR1JVQl9NT0RfTElDRU5TRSAoIkdQ
+THYzKyIpOw0KDQpAQCAtMjg4LDYgKzI5Myw3IEBADQogICBncnViX2Vycl90IGVycjsNCiAgIGdy
+dWJfdWludDhfdCAqbmJkOw0KICAgZ3J1Yl9uZXRfbmV0d29ya19sZXZlbF9hZGRyZXNzX3QgYWRk
+cjsNCisgIGNvbnN0IGNoYXIgKnRmdHBfYmxvY2tfc2l6ZTsNCg0KICAgZGF0YSA9IGdydWJfemFs
+bG9jIChzaXplb2YgKCpkYXRhKSk7DQogICBpZiAoIWRhdGEpDQpAQCAtMzIwLDkgKzMyNiwxMiBA
+QA0KICAgcnJxbGVuICs9IGdydWJfc3RybGVuICgiYmxrc2l6ZSIpICsgMTsNCiAgIHJycSArPSBn
+cnViX3N0cmxlbiAoImJsa3NpemUiKSArIDE7DQoNCi0gIGdydWJfc3RyY3B5IChycnEsICIxMDI0
+Iik7DQotICBycnFsZW4gKz0gZ3J1Yl9zdHJsZW4gKCIxMDI0IikgKyAxOw0KLSAgcnJxICs9IGdy
+dWJfc3RybGVuICgiMTAyNCIpICsgMTsNCisgIHRmdHBfYmxvY2tfc2l6ZSA9IGdydWJfZW52X2dl
+dCAoInRmdHBfYmxvY2tfc2l6ZSIpOw0KKyAgaWYgKHRmdHBfYmxvY2tfc2l6ZSA9PSBOVUxMKQ0K
+KyAgICB0ZnRwX2Jsb2NrX3NpemUgPSAiNDA5NiI7DQorICBncnViX3N0cmNweSAocnJxLCB0ZnRw
+X2Jsb2NrX3NpemUpOw0KKyAgcnJxbGVuICs9IGdydWJfc3RybGVuICh0ZnRwX2Jsb2NrX3NpemUp
+ICsgMTsNCisgIHJycSArPSBncnViX3N0cmxlbiAodGZ0cF9ibG9ja19zaXplKSArIDE7DQoNCiAg
+IGdydWJfc3RyY3B5IChycnEsICJ0c2l6ZSIpOw0KICAgcnJxbGVuICs9IGdydWJfc3RybGVuICgi
+dHNpemUiKSArIDE7DQoNCg==
+--20cf3074d8c0190c8104bf26f991--
 
