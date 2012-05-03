@@ -1,56 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1SQ23G-0006FW-HS
-	for mharc-grub-devel@gnu.org; Thu, 03 May 2012 15:50:58 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:56087)
+	id 1SQ3nn-000318-FM
+	for mharc-grub-devel@gnu.org; Thu, 03 May 2012 17:43:07 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:53845)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1SQ23E-0006FO-KY
-	for grub-devel@gnu.org; Thu, 03 May 2012 15:50:57 -0400
+	(envelope-from <phcoder@gmail.com>) id 1SQ3nk-00030m-4g
+	for grub-devel@gnu.org; Thu, 03 May 2012 17:43:05 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1SQ23C-0000Tn-MR
-	for grub-devel@gnu.org; Thu, 03 May 2012 15:50:56 -0400
-Received: from mail-wi0-f169.google.com ([209.85.212.169]:34349)
+	(envelope-from <phcoder@gmail.com>) id 1SQ3ni-0007VA-DM
+	for grub-devel@gnu.org; Thu, 03 May 2012 17:43:03 -0400
+Received: from mail-wi0-f177.google.com ([209.85.212.177]:39539)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1SQ23C-0000T0-EA
-	for grub-devel@gnu.org; Thu, 03 May 2012 15:50:54 -0400
-Received: by wibhm17 with SMTP id hm17so626877wib.0
-	for <grub-devel@gnu.org>; Thu, 03 May 2012 12:50:52 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1SQ3ni-0007Un-3k
+	for grub-devel@gnu.org; Thu, 03 May 2012 17:43:02 -0400
+Received: by wibhj13 with SMTP id hj13so644245wib.12
+	for <grub-devel@gnu.org>; Thu, 03 May 2012 14:43:00 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:x-enigmail-version:content-type;
-	bh=CNZHPWZ+j5d7b4t8BR+/LL85Lxilgf7BT/kd3W/w528=;
-	b=LmdLnrZejGkwAvNTAlGuaXp0Ar0u0ocJW3uGubnWuT3fBS0I1RaD5E1abeOpRkpG93
-	eEcQz/hlJKHmDeCnRiApugWQG590ctFED68bhwbKedpqUAnQEWokCkXl5VJZRqHuy5eD
-	2UKlkN2uquKws5eWPcbrsl74UCroxs9EJWh93ER8AcLawYknhfRx9Jm4L0mTRmBOtwLD
-	TeoH+h9PtzrNumq88kvsf0aYqWLC4Uc8udBweaXGr9Oe8MRdPdVWiCeahWuz7EeeiSSZ
-	W13YsUtrDw0YfVMv3p/KYunaijYNyR7+GOL3bU0WbYn0/rRhwqZJgeGWXRl+Gu8pGXaF
-	/Ljg==
-Received: by 10.216.205.35 with SMTP id i35mr2312459weo.17.1336074652440;
-	Thu, 03 May 2012 12:50:52 -0700 (PDT)
+	bh=orrYtPeDRfIjlcJVfmD7ukrdc8YEE13lvxRzKEnf5Y8=;
+	b=if4ffMRCzxXsCmZtxAj/gLzxB/3HKSJLP4dqz2t2WZiEsy3d6dmugPDaZVpRfM5Oiq
+	Q5JtRon6dHo5hq1AyPN3HD3fXyxxcyyO53uyGzlvlUyjEa8sKxP3x4iPJnw+naYg2jXN
+	NN7ejA9caC0WdhR2HB7tTH8VyQ953CwoPmqqPi3JQ/IKqtR4CAYGIAq1MB1p7UoJBTag
+	CCYGuCrZxpJiFzXve+jYX0K7fQ6cpKEQvhfJXNwztm49QMX6RB98PzG09Q73NKYtqwZt
+	T7vWrwUxbtiO3ddhvidjIqhuGp9KAFhTAnD8PfgH3cC2VZk3Ve8MGKWHER7z5geKQKUn
+	phTQ==
+Received: by 10.180.80.104 with SMTP id q8mr6869752wix.14.1336081380058;
+	Thu, 03 May 2012 14:43:00 -0700 (PDT)
 Received: from debian.x201.phnet (93-234.197-178.cust.bluewin.ch.
 	[178.197.234.93])
-	by mx.google.com with ESMTPS id ff2sm6419599wib.9.2012.05.03.12.50.50
+	by mx.google.com with ESMTPS id ca3sm9419wib.6.2012.05.03.14.42.57
 	(version=TLSv1/SSLv3 cipher=OTHER);
-	Thu, 03 May 2012 12:50:51 -0700 (PDT)
-Message-ID: <4FA2E198.6060900@gmail.com>
-Date: Thu, 03 May 2012 21:50:48 +0200
+	Thu, 03 May 2012 14:42:58 -0700 (PDT)
+Message-ID: <4FA2FBE0.9070603@gmail.com>
+Date: Thu, 03 May 2012 23:42:56 +0200
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
 	rv:10.0.3) Gecko/20120329 Icedove/10.0.3
 MIME-Version: 1.0
 To: grub-devel@gnu.org
-Subject: Re: [PATCH] network mega patch
-References: <CAF-6-Q2zqwK2LsNwm6CQJAHVTRh1ELRbcAfeXQy9BgKv1jN1zA@mail.gmail.com>
-	<4FA2DC5E.4050708@gmail.com>
-	<CAF-6-Q23FGovqgnPDp7tnwZq+nX_X8MkVbndzOo0yA1UJ7wFmQ@mail.gmail.com>
-In-Reply-To: <CAF-6-Q23FGovqgnPDp7tnwZq+nX_X8MkVbndzOo0yA1UJ7wFmQ@mail.gmail.com>
+Subject: Re: [PATCH,HURD] Fix grub-probe with userland partition support
+References: <20120424171358.GT4433@type.famille.thibault.fr>
+	<4F9709A9.6090707@gmail.com>
+	<20120424222110.GD29782@type.famille.thibault.fr>
+	<4F9729BE.1060105@gmail.com>
+	<20120424235202.GX29782@type.famille.thibault.fr>
+	<4F973E02.9020700@gmail.com>
+	<20120425002736.GB29782@type.famille.thibault.fr>
+	<4F97B7AB.90400@gmail.com>
+	<20120425093721.GX29782@type.famille.thibault.fr>
+	<4F9AE957.1050209@gmail.com>
+	<20120430185846.GA11980@type.famille.thibault.fr>
+In-Reply-To: <20120430185846.GA11980@type.famille.thibault.fr>
 X-Enigmail-Version: 1.4.1
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="------------enig939B1F529713B8DC3762C3F3"
+	boundary="------------enigCA81EDEA7266624616663EE0"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 209.85.212.169
+X-Received-From: 209.85.212.177
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,19 +71,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 03 May 2012 19:50:57 -0000
+X-List-Received-Date: Thu, 03 May 2012 21:43:05 -0000
 
 This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig939B1F529713B8DC3762C3F3
+--------------enigCA81EDEA7266624616663EE0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On 03.05.2012 21:40, Bean wrote:
-> +  if (rsm->asm_netbuff)
-> +    grub_netbuff_free (rsm->asm_netbuff);
- Could you make grub_netbuff_free skip on NULL and so simplify it here?
-When you've done this you can commit bug.diff.
-Thank you
+On 30.04.2012 20:58, Samuel Thibault wrote:
+> Here is an updated patch.
+>
+> Samuel
+Committed.
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+
 
 --=20
 Regards
@@ -83,7 +97,7 @@ Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
 
---------------enig939B1F529713B8DC3762C3F3
+--------------enigCA81EDEA7266624616663EE0
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -92,10 +106,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.12 (GNU/Linux)
 Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-iF4EAREKAAYFAk+i4ZgACgkQNak7dOguQgljTQEAgT9k7M2NqR+WOr5YMM2I/xxV
-yEDP8RKEpZ2I+BhFBSgBAMM4jo5fRCfOuNWkG432XHgWhnVV+CtXqqOYiVgm6RV6
-=1lDg
+iF4EAREKAAYFAk+i++AACgkQNak7dOguQgkBVQEAoJN6HZ+0gJCh+ZM2AtKutUmD
+I8CzSyckdWGVbpJI7mwBAL5iEPMYskKdnsp6YAuUcc+/LfMl80umiBa2yROqCCA6
+=7STc
 -----END PGP SIGNATURE-----
 
---------------enig939B1F529713B8DC3762C3F3--
+--------------enigCA81EDEA7266624616663EE0--
 
