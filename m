@@ -1,46 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1SRRhD-0008QU-NV
-	for mharc-grub-devel@gnu.org; Mon, 07 May 2012 13:26:03 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:45029)
+	id 1SRUUv-0003ez-Rv
+	for mharc-grub-devel@gnu.org; Mon, 07 May 2012 16:25:33 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:41446)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <sburtchin@woh.rr.com>) id 1SRRhA-0008QN-Np
-	for grub-devel@gnu.org; Mon, 07 May 2012 13:26:03 -0400
+	(envelope-from <phcoder@gmail.com>) id 1SRUUs-0003et-V7
+	for grub-devel@gnu.org; Mon, 07 May 2012 16:25:32 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <sburtchin@woh.rr.com>) id 1SRRh8-0004mg-6A
-	for grub-devel@gnu.org; Mon, 07 May 2012 13:26:00 -0400
-Received: from hrndva-omtalb.mail.rr.com ([71.74.56.122]:16818)
+	(envelope-from <phcoder@gmail.com>) id 1SRUUq-00077K-Fq
+	for grub-devel@gnu.org; Mon, 07 May 2012 16:25:30 -0400
+Received: from mail-we0-f169.google.com ([74.125.82.169]:59642)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <sburtchin@woh.rr.com>) id 1SRRh8-0004ls-1B
-	for grub-devel@gnu.org; Mon, 07 May 2012 13:25:58 -0400
-X-Authority-Analysis: v=2.0 cv=cssZYiEi c=1 sm=0 a=GQpMQi24lnsKYP9NfO+s/Q==:17
-	a=C7yowfB5DScA:10 a=05ChyHeVI94A:10 a=8nJEP1OIZ-IA:10
-	a=mDV3o1hIAAAA:8 a=28bguoTQAAAA:8 a=42d_1A9FdfBS1XbMKdkA:9
-	a=M2Dwz0TsTcz2BUGchs8A:7 a=wPNLvfGTeEIA:10 a=b-q2oYM9R0MA:10
-	a=3X6xGEgkdvYA:10 a=GQpMQi24lnsKYP9NfO+s/Q==:117
-X-Cloudmark-Score: 0
-X-Originating-IP: 98.31.3.209
-Received: from [98.31.3.209] ([98.31.3.209:1048] helo=Compaq1)
-	by hrndva-oedge04.mail.rr.com (envelope-from <sburtchin@woh.rr.com>)
-	(ecelerity 2.2.3.46 r()) with ESMTP
-	id B6/D8-09134-1A508AF4; Mon, 07 May 2012 17:25:54 +0000
-Message-ID: <000001cd2c76$0e14ce20$d1031f62@Compaq1>
-From: "Steve Burtchin" <sburtchin@woh.rr.com>
-To: <grub-devel@gnu.org>
-References: <mailman.89.1334332817.24000.grub-devel@gnu.org>
-Subject: Re: Getting Started
-Date: Wed, 2 May 2012 00:27:00 -0400
+	(envelope-from <phcoder@gmail.com>) id 1SRUUq-000777-3L
+	for grub-devel@gnu.org; Mon, 07 May 2012 16:25:28 -0400
+Received: by werc12 with SMTP id c12so726345wer.0
+	for <grub-devel@gnu.org>; Mon, 07 May 2012 13:25:25 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	bh=rvgg+uBkz617QJnK7+yDazLAuN53vppytodJURZ4haU=;
+	b=lmF4yPIP2n7RgXirjgOOR6oxSQbizuZQEfvAU3nqxAxiyi5fnRHb5cNCbPcJXj5RTM
+	XvwKSuZQ4hgS2BHxmkodujpBI3cg/hDiU0OWkG55rh6umHIdR2ODWPQZaMNJCZRWPuyV
+	n2IGzjirB+qVNkk9YbDkS170Ae2WROiWPet6BmMjoeTfBXrCQt2tRKBXaYYPGMsYGKtH
+	XdWP+d7Urr+k4LvD2Gnk+qoLr4HTkK20xDljMYfGBWQzGSNHHQo59xKsJp92ZlE5T/CL
+	R0qYjnkRzgfPnQAacGPa9PR/ijamT/nZt+WuXvc7kU1WmFs+d7ZWU/I4HW8I98kxgiqz
+	9Ywg==
+Received: by 10.216.144.228 with SMTP id n78mr6721151wej.100.1336422325529;
+	Mon, 07 May 2012 13:25:25 -0700 (PDT)
+Received: from debian.x201.phnet (89-232.197-178.cust.bluewin.ch.
+	[178.197.232.89])
+	by mx.google.com with ESMTPS id f19sm37628612wiw.11.2012.05.07.13.25.23
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Mon, 07 May 2012 13:25:24 -0700 (PDT)
+Message-ID: <4FA82FB1.2080707@gmail.com>
+Date: Mon, 07 May 2012 22:25:21 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:10.0.3) Gecko/20120329 Icedove/10.0.3
 MIME-Version: 1.0
-Content-Type: text/plain;
-	charset="iso-8859-1"
-Content-Transfer-Encoding: 7bit
-X-Priority: 3
-X-MSMail-Priority: Normal
-X-Mailer: Microsoft Outlook Express 6.00.2800.2001
-X-MimeOLE: Produced By Microsoft MimeOLE V6.00.2800.2001
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: Getting Started
+References: <mailman.89.1334332817.24000.grub-devel@gnu.org>
+	<000001cd2c76$0e14ce20$d1031f62@Compaq1>
+In-Reply-To: <000001cd2c76$0e14ce20$d1031f62@Compaq1>
+X-Enigmail-Version: 1.4.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enigC21D7696E647547E8B0C7AA9"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 71.74.56.122
-Cc: Steve Burtchin <sburtchin@woh.rr.com>
+X-Received-From: 74.125.82.169
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -53,213 +62,107 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 07 May 2012 17:26:03 -0000
+X-List-Received-Date: Mon, 07 May 2012 20:25:32 -0000
 
-On Fri, 13 Apr 2012 12:04:26 +0200 Vladimir '?-coder/phcoder' Serbinenko
-wrote:
-> On 13.04.2012 11:39, Steve Burtchin wrote:
-> > On Tue, 10 Apr 2012 14:26:54 +0200 Vladimir '?-coder/phcoder'
-> > Serbinenko wrote:
-> > >On 10.04.2012 12:56, Steve Burtchin wrote:
-> > >> I found the URL to the bug report.  It is
-> > >> http://savannah.gnu.org/bugs/?19410.  In summary (and more
-> > >> specifically), I wish to add the following features to the GRUB2
-> > >> 'parttool' command:
-> > >>
-> > >> 1) Create or delete a primary partition.  This functionality was
-> > >> provided by the 'partnew' command in GRUB Legacy.  See also
-> > >> http://savannah.gnu.org/bugs/?19389.
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enigC21D7696E647547E8B0C7AA9
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-> > I was using the terminology from the GRUB legacy manual:
-> > "partnew . . . Create a new primary partition."  IMHO this would be
-> > more appropriately described as "Edit a slot in the MPT
-> Please stop inventing your own shortcuts, it makes it difficult to read
-> and understand you.
-Please accept my appologies.  These shortcuts are frequently used on many
-computing forums, but I should not have assumed that they were being used
-here.  I shall refrain from their use in the future.  For the reference of
-anyone following this thread:
-IMHO - In My Humble Opinion (although "IMO" has been used here - ref: Vol
-98, Issue 18)
-MHO - My Humble Opinion
-JMHO - Just My Humble Opinion
-MPT - Master Partition Table (widespread usage)
-"slot in MPT" = "master partition table entry"
-wrt. - with respect to
-EPBR = PBR - Extended Partition Boot Record (widespread usage)
-HDD - Hard Disk Drive
-EPT - Extended Partition Table (same as PBR) (PowerQuest terminology - not
-in widespread use)
-AFAIK - As Far As I Know
+On 02.05.2012 06:27, Steve Burtchin wrote:
+> Assuming such support is added, this would allow for a few or more
+> specialized logical partitions that could have shared usage between the=
 
-> > (to define an alternate primary partition)."  The corresponding
-> > terminology ("delete") would IMHO be more appropriately described as
-> > "Zero a slot in the MPT (to thoroughly hide a primary partition from
-> > aggressive installers)."  For example, suppose I want to install
-> > WindowsXP to hda3.  The safest approach would be to create a menuitem
-> > in grub.cfg to zero out slots 1, 2 & 4 of the MPT, and then boot the
-> > CD.  The installer then only sees one partition with the rest being
-> > free space, for which it will ask you before overwriting it.
-> Not true. Some installers take free space to silently create some
-> partitions it believes should be "always present". Moreover most of
-> concerned OS ignore partitions with unknown type so just setting hidden
-> flag is enough.
-I am sure you are far more knowledgeable in regards to installers than I am.
-I have personally been the victum of aggressive installers messing with
-defined partitions, and I have read the horror stories of many others, but I
-should not have assumed the converse situation was not also a problem.  In
-the future, when in doubt, I will leave the partition definitions in place
-(when installing OSs).  And of course, always have everything backed-up.
-Thank you for this information.
+> GPT-unaware OSs.  However, this extended partition would not be usable =
+by
+> any GPT-aware OS unless each logical partition has a duplicate definiti=
+on in
+> the GPT.  It is beyond my expertise to say if this is practical or supp=
+orted
+> by any partitioning software.
+The only difficulty with creating logical partition is a need to have
+some space before partition for pointer. This can be encapsulated into a
+GPT partition of newly defined type. Having same partitions in GPT and
+as logical is of no problem otherwise. parted and gpart can be extended
+to offer creating such buffers when requested.
+Also a long time ago I wrote a tool which can be used to transform
+between primary and logical partitions at will at GRUB time without any
+need to type numbers manually but in the light of recent developpement
+it's preffered to use GPT for "permanent storage".
+> I was unaware any partitioning tool supported this (ie. creating an ext=
+ended
+> partition in the protective MBR), and still not convinced such a hybrid=
 
-Now that you have pointed this out, would it not be true that except in two
-special cases {that is: where the three partitions (other than the '0xEE')
-defined
-in the hybrid protective MBR are either (physically) the first three or last
-three
-on the disk} the installer of any GPT-unaware OS would always perceive
-there to be some free space on the disk?  {this assumes 'gptsync' modifies
-the hybrid MBR in an intelligent way (explained next paragraph)}  It is
-beyond my expertise to say
-if this is a problem, but as you pointed out, some installers may silently
-use any area they believe to be free space.
+> state would be safe for unsuspecting users (ref:
+> http://www.rodsbooks.com/gdisk/hybrid.html).  I do not have first hand
+> knowledge to say if this is a potential problem,
+> but quoting from the referenced link: "There's no telling how some rand=
+om
+> disk utility will react to a hybrid MBR; it's conceivable that somethin=
+g
+> intended to rescue your data will end up destroying it." (Rod Smith).
 
-If the hybrid MBR is modified in an intelligent way by 'gptsync', IMO the
-partition of type '0xEE' would ideally span as much of
-the space as possible not included in the other three primary partition
-entries.  With 'gptsync' as it is described in the GRUB2 manual, what is not
-clear to me is how (or if) this entry is kept consistent.  Migrating the
-GRUB Legacy
-'partnew' functionality to GRUB2 would provide one possibility for dealing
-with this issue.
+>
+> Except as just stated, I have no concerns with using such a partitionin=
+g
+> scheme, but have my
+> concerns for leaving the protective MBR in a pseudo-random hybrid state=
 
-What is worse IMO is an inconsistent hybrid MBR where the '0xEE' entry spans
-the entire disk and overlaps the other three entries.  This is the
-implication as 'gptsync' is described.  Any unsuspecting user may try to use
-a utility that automatically "fixes" something it thinks is amiss.
+> (that is determined by the most recent boot configuration) to
+> be seen by utilities or OS's that may think something is amiss and then=
+ try
+> to fix.
+It applies to all kind of MBR workarounds
+> If it is the vision for GRUB2 to support an extended partition in the h=
+ybrid
+> MBR, then in my humble opinion the ability to edit an EBR at boot time =
+would
+> be a desirable feature.  If one wants to share such an extended partiti=
+on
+> between LBA-aware and LBA-unaware OSs, then it is an essential feature =
+IMO.
+Some features are usable but are a recipe for a disaster in long term
+like e.g. if you move your partitions and forget to change numbers in
+config file. This is like asking people to locate their files by sectors
+or enter the programs in hex manually. Such arrangements should be
+discouraged when better ones are available.
+> You cut off reading my previous message at this point.  I know that I m=
+ade
+> some false assumptions, but I would only hope that you would
+> reconsider my previous message in its totality.
+I won't. Your messages are way too long for the ideas you want to
+transfer. Brevity and exactness are essential in such kind of conversatio=
+ns.
+> By limiting GRUB2 support to GPT disks for users wanting more than 4
+primary partitions, you are forcing them to migrate to GPT partitioning
+even if they are not running any GPT-aware OSs or have no other reasons
+to migrate.
+Nobody is forcing anyone to this. You can modify yourself your own
+system to your preferences. Or hire anyone to do this. Ad absurdum by
+not putting a big red button on desktop which deletes all files you
+deprive users of freedom to screw up by their stupidity.
+Argument "implement this or you deprive me of my freedom" is an old
+trick and it's not how free software works
 
-> >
-> >  the intended use of my
-> > proposed new functionality (wrt. item 1) would be esentially identical
-> > to that of the 'gptsync' command, the only difference being that the
-> > source of the MPT data would reside in 'menu.cfg' rather than in the
-> > GPT partition entries.
-> You need partition table in the first place in order to access grub.cfg
-> (and it's not menu.cfg).
-In my haste I was conflating GRUB Legacy with GRUB2.  My sincere apologies.
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
 
-Thank you for pointing this out.  In my case, I have a small FAT partition
-at the beginning of the disk containing all the GRUB Legacy files.  This
-partition (by necessity) remains defined in all boot configurations.  One
-would never want
-to delete the partition (table entry) containing 'grub.cfg', else GRUB2
-would not be able to find it on the subsequent
-boot.  The other partition table entries may be changed as appropriate.
 
-I also have GRUB Legacy
-installed to a floppy with a special 'menu.lst' residing on
-the floppy that can be used to restore the partition
-tables in the event of a disaster.  IMO this functionality (not currently in
-GRUB2) is a valuable (and safe) asset for recovery if ever the partition
-tables get corupted.
 
-> > >>
-> > >> 2) Edit extended partition tables (EPBRs).  This functionality was
-> > >> added to GRUB Legacy with the 'eptedit' command as described in bug
-> > >> report #19410.
-> > >>
-> > > I feel like improvements into our gptsync (i.a. support for creating
-> > > secondary partitions when possible) solves the same problems (having
-> > > more than 4 OS requiring primary partitions) but in a more
-standartised
-> > > way and with a benefit of that GPT-aware tools will handle the whole
-> > > thing correctly.
-> >
-> > It is entirely true that with a GPT partitioned disk and 'gptsync' one
-> > could setup GRUB2 to boot more than 100 GPT-unaware operating systems
-> > each requiring its own primary partition to boot.  However, in
-> > practice this is severly restrictive in the great majority of
-> > computers sold for home use (and business workstation computers) which
-> > have only one HDD.  With only one HDD, this leaves only two other
-> > partitions for sharing and storing data for GPT-unaware OSs.
-> As I said: I'd rather add a support for creating extended partitions in
-> protective MBR.
-Assuming such support is added, this would allow for a few or more
-specialized logical partitions that could have shared usage between the
-GPT-unaware OSs.  However, this extended partition would not be usable by
-any GPT-aware OS unless each logical partition has a duplicate definition in
-the GPT.  It is beyond my expertise to say if this is practical or supported
-by any partitioning software.
+--------------enigC21D7696E647547E8B0C7AA9
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
-I was unaware any partitioning tool supported this (ie. creating an extended
-partition in the protective MBR), and still not convinced such a hybrid
-state would be safe for unsuspecting users (ref:
-http://www.rodsbooks.com/gdisk/hybrid.html).  I do not have first hand
-knowledge to say if this is a potential problem,
-but quoting from the referenced link: "There's no telling how some random
-disk utility will react to a hybrid MBR; it's conceivable that something
-intended to rescue your data will end up destroying it." (Rod Smith).
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.12 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-Except as just stated, I have no concerns with using such a partitioning
-scheme, but have my
-concerns for leaving the protective MBR in a pseudo-random hybrid state
-(that is determined by the most recent boot configuration) to
-be seen by utilities or OS's that may think something is amiss and then try
-to fix.
+iF4EAREKAAYFAk+oL7EACgkQNak7dOguQglihQD+Op20hE+MFy2uiKWkSpWibTW3
+kzjo7QE1ji+eCQhEFg8BAIZGTYesRgBXsCxNIuTkKRglLRwciQ4koKgA9+miyWsd
+=5L7o
+-----END PGP SIGNATURE-----
 
-If it is the vision for GRUB2 to support an extended partition in the hybrid
-MBR, then in my humble opinion the ability to edit an EBR at boot time would
-be a desirable feature.  If one wants to share such an extended partition
-between LBA-aware and LBA-unaware OSs, then it is an essential feature IMO.
-
-You cut off reading my previous message at this point.  I know that I made
-some false assumptions, but I would only hope that you would
-reconsider my previous message in its totality.
-
-As I stated in my previous message: "in a single disk system, and in systems
-where the second HDD is > 2TB, it is MHO (my humble opinion) that the
-superior arrangement would be to have the first HDD (hard disk drive) MBR
-partitioned.  In these systems (the greater majority in existence today)
-this provides the greatest amount of flexibility in terms of the quantity of
-common partitions available to all GPT-unaware and GPT-aware OSs (and
-GPT-unaware imaging tools)."
-
-#########################################################
-
-The GNU Project defines free software as having four essential freedoms.  In
-'The Free Software Definition' (ref:
-http://www.gnu.org/philosophy/free-sw.html) 'freedom 0' is defined as "The
-freedom to run the program, for any purpose".  This is further clarified as
-follows:
-
-"The freedom to run the program means the freedom for any kind of person or
-organization to use it on any kind of computer system, for any kind of
-overall job and purpose, . . .  In this freedom, it is the user's purpose
-that matters, not the developer's purpose; you as a user are free to run the
-program for your purposes, and if you distribute it to someone else, she is
-then free to run it for her purposes, but you are not entitled to impose
-your purposes on her."
-
-By limiting GRUB2 support to GPT
-disks for users wanting more than 4 primary partitions, you are forcing them
-to migrate to GPT partitioning even if they are not running any GPT-aware
-OSs or have no other reasons to migrate.  You are also denying these users
-the right to choose when to abandon use of their favorite partitioning,
-imaging, and other utilities.  In essence the 'developer's purpose' is being
-imposed on some users of GRUB2, forcing them to make changes in the way they
-do their partitioning, imaging, data management, etc.  It is understandable
-that in the release of a new software product, it may not initially contain
-every feature a user may want or need, and the development team may have to
-prioritize its resources.  However, when an outsider such as myself is
-willing to donate support for configurations still in widespread usage, and
-such support is mandated by your own stated philosophy, I do not understand
-why you would not accept the offer.
-
-> -- 
-> Regards
-> Vladimir '?-coder/phcoder' Serbinenko
-
-Cordially
-Stephen Burtchin
-
+--------------enigC21D7696E647547E8B0C7AA9--
 
