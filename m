@@ -1,45 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1SS2cx-0006E0-KO
-	for mharc-grub-devel@gnu.org; Wed, 09 May 2012 04:52:07 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:53584)
-	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <sburtchin@woh.rr.com>) id 1SS2ct-00069p-1l
-	for grub-devel@gnu.org; Wed, 09 May 2012 04:52:05 -0400
+	id 1SS3sK-0001fu-Vj
+	for mharc-grub-devel@gnu.org; Wed, 09 May 2012 06:12:04 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:54911)
+	by lists.gnu.org with esmtp (Exim 4.71) (envelope-from
+	<s-uM1Z9eCJ2Z24_e4sPDyYx0hLhApHKjfFg5MY39Uj-ZtQi5s-Doeu80@bounce.linkedin.com>)
+	id 1SS3sD-0001ek-AV
+	for grub-devel@gnu.org; Wed, 09 May 2012 06:12:03 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <sburtchin@woh.rr.com>) id 1SS2cl-0003mu-9e
-	for grub-devel@gnu.org; Wed, 09 May 2012 04:52:02 -0400
-Received: from hrndva-omtalb.mail.rr.com ([71.74.56.122]:28344)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <sburtchin@woh.rr.com>) id 1SS2cl-0003mR-5Y
-	for grub-devel@gnu.org; Wed, 09 May 2012 04:51:55 -0400
-X-Authority-Analysis: v=2.0 cv=OMylLFmB c=1 sm=0 a=mDgWK73dBuBIoefmGD85HA==:17
-	a=yCWh9YYOXtQA:10 a=05ChyHeVI94A:10 a=8nJEP1OIZ-IA:10
-	a=A2ISaVMC80UMW6k1uS0A:9 a=f-tz8hiDAwLixfRmSDMA:7
-	a=wPNLvfGTeEIA:10 a=mDgWK73dBuBIoefmGD85HA==:117
-X-Cloudmark-Score: 0
-X-Originating-IP: 98.31.10.175
-Received: from [98.31.10.175] ([98.31.10.175:60545] helo=Compaq1)
-	by hrndva-oedge02.mail.rr.com (envelope-from <sburtchin@woh.rr.com>)
-	(ecelerity 2.2.3.46 r()) with ESMTP
-	id 46/4F-27984-6203AAF4; Wed, 09 May 2012 08:51:51 +0000
-Message-ID: <002c01cd2dc0$909420d0$6500a8c0@Compaq1>
-From: "Steve Burtchin" <sburtchin@woh.rr.com>
+	(envelope-from
+	<s-uM1Z9eCJ2Z24_e4sPDyYx0hLhApHKjfFg5MY39Uj-ZtQi5s-Doeu80@bounce.linkedin.com>)
+	id 1SS3s7-0005UT-3K
+	for grub-devel@gnu.org; Wed, 09 May 2012 06:11:56 -0400
+Received: from maile-af.linkedin.com ([69.28.147.169]:41576)
+	by eggs.gnu.org with esmtp (Exim 4.71) (envelope-from
+	<s-uM1Z9eCJ2Z24_e4sPDyYx0hLhApHKjfFg5MY39Uj-ZtQi5s-Doeu80@bounce.linkedin.com>)
+	id 1SS3s6-0005U6-Oa
+	for grub-devel@gnu.org; Wed, 09 May 2012 06:11:51 -0400
+DomainKey-Signature: q=dns; a=rsa-sha1; c=nofws; s=prod; d=linkedin.com;
+	h=DKIM-Signature:Sender:Date:From:To:Message-ID:Subject:MIME-Version:Content-Type:X-LinkedIn-Template:X-LinkedIn-Class:X-LinkedIn-fbl;
+	b=PE6FYxhIwhIm3hpyL8IH/wDo/xfbblLo+Bpc55s/FWcaM/5CUgz6TQuHOKO4FMcv
+	zvlZEBUEqXSMdcMbyprD+uKxwIaR5q030T20pHUKFehe7t9uZZdNAbmFx84yPRhp
+DKIM-Signature: v=1; a=rsa-sha1; d=linkedin.com; s=proddkim; c=relaxed/relaxed;
+	q=dns/txt; i=@linkedin.com; t=1336558308;
+	h=From:Subject:Date:To:MIME-Version:Content-Type:X-LinkedIn-Class:X-LinkedIn-fbl:
+	X-LinkedIn-Template; bh=aC4NMBRImFCGyGUFJU1Bw7x/klc=;
+	b=LMwNPXGa2g04Jawf+QLuHpC0Kq3ra8tc5xldw9LQbEUTy0C2DEHPBsXv6by1sgog
+	mVOOWnkUmmYkCOikMvRZBBITHwatQcOcrbiQn6UIdE1EdrTZlLTiQJJqf/6vJzxF;
+Sender: messages-noreply@bounce.linkedin.com
+Date: Wed, 9 May 2012 10:11:48 +0000 (UTC)
+From: Anthony Cunningham <anthony.cunningham@gmail.com>
 To: <grub-devel@gnu.org>
-References: <mailman.75.1336492816.24481.grub-devel@gnu.org>
-Subject: Re: Getting Started
-Date: Wed, 9 May 2012 04:48:54 -0400
+Message-ID: <1021930911.1333883.1336558308029.JavaMail.app@ela4-bed83.prod>
+Subject: Invitation to connect on LinkedIn
 MIME-Version: 1.0
-Content-Type: text/plain;
-	charset="iso-8859-1"
-Content-Transfer-Encoding: 7bit
-X-Priority: 3
-X-MSMail-Priority: Normal
-X-Mailer: Microsoft Outlook Express 6.00.2800.2001
-X-MimeOLE: Produced By Microsoft MimeOLE V6.00.2800.2001
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_1333882_1157770794.1336558308028"
+X-LinkedIn-Template: invite_guest_59
+X-LinkedIn-Class: INVITE-GUEST
+X-LinkedIn-fbl: s-uM1Z9eCJ2Z24_e4sPDyYx0hLhApHKjfFg5MY39Uj-ZtQi5s-Doeu80
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 71.74.56.122
-Cc: Steve Burtchin <sburtchin@woh.rr.com>
+X-Received-From: 69.28.147.169
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -52,80 +53,120 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 09 May 2012 08:52:05 -0000
+X-List-Received-Date: Wed, 09 May 2012 10:12:03 -0000
 
-On Mon, 07 May 2012 22:25:21 +0200 Vladimir '?-coder/phcoder' Serbinenko
-wrote:
-> On 02.05.2012 06:27, Steve Burtchin wrote:
-> > Assuming such support is added, this would allow for a few or more
-> > specialized logical partitions that could have shared usage between the
-> > GPT-unaware OSs.
-> The only difficulty with creating logical partition is a need to have
-> some space before partition for pointer. This can be encapsulated into a
-> GPT partition of newly defined type. Having same partitions in GPT and
-> as logical is of no problem otherwise. parted and gpart can be extended
-> to offer creating such buffers when requested.
-> . . . in the light of recent developpement
-> it's preffered to use GPT for "permanent storage".
-I shall set-up a test machine with GPT partitioned disk including extended
-parition to see what trade-offs might be needed compared to my current
-practice before arguing this point (MBR partitioning) further.  In theory,
-two primaries + extended should always be sufficient for any GPT-unaware OS.
+------=_Part_1333882_1157770794.1336558308028
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-> > have my concerns for leaving the protective MBR in a pseudo-random
-> > hybrid state (that is determined by the most recent boot configuration)
-to
-> > be seen by utilities or OS's that may think something is amiss and then
-try
-> > to fix.
-> It applies to all kind of MBR workarounds
-Your point is well taken.  In practice I only use naturally occuring
-partition configurations (which usually includes some "apparent" free
-space).  With capacity to mess with partition tables, another user may
-create any kind of wierd partitioning arrangement.
+LinkedIn
+------------
 
-> > If it is the vision for GRUB2 to support an extended partition in the
-hybrid
-> > MBR, then in my humble opinion the ability to edit an EBR at boot time
-would
-> > be a desirable feature.  If one wants to share such an extended
-partition
-> > between LBA-aware and LBA-unaware OSs, then it is an essential feature
-IMO.
-> Some features are usable but are a recipe for a disaster in long term
-> like e.g. if you move your partitions and forget to change numbers in
-> config file. This is like asking people to locate their files by sectors
-> or enter the programs in hex manually. Such arrangements should be
-> discouraged when better ones are available.
-The analogy of "locating files by sector" is a good one.  I will agree with
-that, and that changing numbers in a config file is prone to error.  In
-defining a truncated extended partition for the LBA-unaware OSs, these are
-mostly old and have well understood space requirements.  In practice I never
-found the need to move this transition point.  Skipping over some logicals
-(to keep Windows from going nuts) on my disk with 39 partitions was a bit
-trickier.  The typical worst case after resizing some logicals was that GRUB
-Legacy could not find where to write the revised EBR (the "55AAh" wasn't
-found, so nothing was written) or wrote an EBR pointing to the wrong sector.
-Any user knowing enough of partition tables to mess with the EBRs in the
-first place should immediately recognize the problem when half the extended
-partition disappears.  However, I will experiment with the possibilities of
-creating alternate extended partitions on a GPT disk before arguing this
-point further.
 
-> > By limiting GRUB2 support to GPT disks for users wanting more than 4
-> > primary partitions, you are forcing them to migrate to GPT partitioning
-> > even if they are not running any GPT-aware OSs or have no other reasons
-> > to migrate.
-> Nobody is forcing anyone to this.
-> . . .
-> Argument "implement this or you deprive me of my freedom" is an old
-> trick and it's not how free software works
-"Coercing" would have been a better choice of words, but I see you point.  I
-am still free to install GRUB2 to the partition boot sector of any distro
-which demands it, and chainload GRUB2 from GRUB Legacy or any other boot
-loader I choose.
 
-Regards
-Stephen Burtchin
+I'd like to add you to my professional network on LinkedIn.
 
+- Anthony
+
+Anthony Cunningham
+Level 3 Support at IBM Tivoli Software
+Ireland
+
+Confirm that you know Anthony Cunningham:
+https://www.linkedin.com/e/-1h5wad-h208b2re-4e/isd/7027864603/vgucZa0H/?hs=false&tok=1PZfSz7ti3VRc1
+
+--
+You are receiving Invitation to Connect emails. Click to unsubscribe:
+http://www.linkedin.com/e/-1h5wad-h208b2re-4e/vtz5DF4rLu1TuAfZbar7FTs90LBKct/goo/grub-devel%40gnu%2Eorg/20061/I2404662762_1/?hs=false&tok=1FRYzD3Ju3VRc1
+
+(c) 2012 LinkedIn Corporation. 2029 Stierlin Ct, Mountain View, CA 94043, USA.
+
+
+------=_Part_1333882_1157770794.1336558308028
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+
+
+<html>
+  <body >
+
+
+
+
+  
+  
+      <table border="0" cellspacing="0" cellpadding="0" style="font-family:Arial;" width="100%" bgcolor="#F4F4F4"><tr><td align="center">
+
+
+
+
+<table border="0" cellspacing="0" cellpadding="0" style="font-family:Arial;" width="550">
+  <tr><td>
+    <table width="1" border="0" cellspacing="0" cellpadding="0"><tr><td><div style="height:10px;font-size:10px;line-height:10px;">&nbsp;</div></td></tr></table>
+  </td></tr>
+  <tr><td align="left">
+    <img src="http://www.linkedin.com/scds/common/u/img/logos/logo_emails_trans_98x24.png" alt="LinkedIn" border="0" height="24" width="98">
+  </td></tr>
+  <tr><td>
+    <table width="1" border="0" cellspacing="0" cellpadding="0"><tr><td><div style="height:10px;font-size:10px;line-height:10px;">&nbsp;</div></td></tr></table>
+  </td></tr>
+</table>
+
+<table border="0" cellspacing="0" cellpadding="0" style="font-family:Arial;border:solid 1px #DDDDDD;-moz-border-radius:5px;-webkit-border-radius:5px;border-radius:5px;" bgcolor="#FFFFFF" width="550"><tr><td colspan="3"><table width="1" border="0" cellspacing="0" cellpadding="0"><tr><td><div style="height:15px;font-size:15px;line-height:15px;">&nbsp;</div></td></tr></table></td></tr><tr><td width="1%"><table width="15" border="0" cellspacing="0" cellpadding="0"><tr><td><div style="height:0px;font-size:0px;line-height:0px;">&nbsp;</div></td></tr></table></td><td width="98%" valign="top" align="">
+  <table border="0" cellspacing="0" cellpadding="0" style="font-family:Arial;" width="100%">
+    <tr>
+      <td style="font-family:Arial,sans-serif;font-size:12px">
+        <div>
+          <b style="font-size:16px;margin-right:12px">From Anthony Cunningham</b>
+        </div>
+           <table width="1" border="0" cellspacing="0" cellpadding="0"><tr><td><div style="height:6px;font-size:6px;line-height:6px;">&nbsp;</div></td></tr></table>
+           <div style="color:#666666">Level 3 Support at IBM Tivoli Software</div>
+            <div style="color:#666666">Ireland</div>
+        <table width="1" border="0" cellspacing="0" cellpadding="0"><tr><td><div style="height:16px;font-size:16px;line-height:16px;">&nbsp;</div></td></tr></table>
+      </td>
+    </tr>
+    <tr>
+      <td style="border:1px dotted #DDDDDD;border-width:1px 0">
+        <table border="0" cellspacing="0" cellpadding="0" style="font-family:Arial;background:#F2FAFF;width:100%" >
+        <tr><td colspan="3"><table width="1" border="0" cellspacing="0" cellpadding="0"><tr><td><div style="height:4px;font-size:4px;line-height:4px;">&nbsp;</div></td></tr></table></td></tr>
+        <tr>
+          <td><table width="5" border="0" cellspacing="0" cellpadding="0"><tr><td><div style="height:0px;font-size:0px;line-height:0px;">&nbsp;</div></td></tr></table></td>
+          <td style="font-family:Arial,sans-serif;font-size:12px">
+            <p>
+              I'd like to add you to my professional network on LinkedIn.<br/>
+<br/>
+- Anthony
+            </p>
+          </td>
+          <td><table width="5" border="0" cellspacing="0" cellpadding="0"><tr><td><div style="height:0px;font-size:0px;line-height:0px;">&nbsp;</div></td></tr></table></td>
+        </tr>
+        <tr><td colspan="3"><table width="1" border="0" cellspacing="0" cellpadding="0"><tr><td><div style="height:5px;font-size:5px;line-height:5px;">&nbsp;</div></td></tr></table></td></tr>
+        </table>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <table width="1" border="0" cellspacing="0" cellpadding="0"><tr><td><div style="height:12px;font-size:12px;line-height:12px;">&nbsp;</div></td></tr></table>
+          <table border="0" cellpadding="6" cellspacing="1" align=""><tr><td align="center" valign="middle" bgcolor="#FFE86C" background="http://www.linkedin.com/scds/common/u/img/bg/yellow_button_back.png" style="background:url(http://www.linkedin.com/scds/common/u/img/bg/yellow_button_back.png) repeat-x scroll 100% 0 #FFE86C;background-color:#FFE86C;border:1px solid #E8B463;-moz-border-radius:4px;-webkit-border-radius:4px;border-radius:4px;"><div style="padding-right:10px;padding-left:10px;"><a href="https://www.linkedin.com/e/-1h5wad-h208b2re-4e/isd/7027864603/vgucZa0H/?hs=false&amp;tok=1PZfSz7ti3VRc1" style="text-decoration:none;"><span style="font-size:12px;font-family:Arial;font-weight:bold;color:#333333;white-space:nowrap;display:block;">Confirm that you know Anthony</span></a></div></td></tr></table>
+      </td>
+    </tr>
+  </table>
+</td><td width="1%"><table width="15" border="0" cellspacing="0" cellpadding="0"><tr><td><div style="height:0px;font-size:0px;line-height:0px;">&nbsp;</div></td></tr></table></td></tr><tr><td colspan="3"><table width="1" border="0" cellspacing="0" cellpadding="0"><tr><td><div style="height:15px;font-size:15px;line-height:15px;">&nbsp;</div></td></tr></table></td></tr></table>
+<table width="1" border="0" cellspacing="0" cellpadding="0"><tr><td><div style="height:5px;font-size:5px;line-height:5px;">&nbsp;</div></td></tr></table>
+<table border="0" cellspacing="0" cellpadding="0" style="font-family:Arial;width:550px" >
+  <tr>
+    <td style="color:#999;font-family:Arial,sans-serif;font-size:11px;line-height:15px">
+      <div>You are receiving Invitation to Connect emails. <a href="http://www.linkedin.com/e/-1h5wad-h208b2re-4e/vtz5DF4rLu1TuAfZbar7FTs90LBKct/goo/grub-devel%40gnu%2Eorg/20061/I2404662762_1/?hs=false&amp;tok=1FRYzD3Ju3VRc1">Unsubscribe</a></div>
+      <div>&copy; 2012, LinkedIn Corporation. 2029 Stierlin Ct. Mountain View, CA 94043, USA<table width="1" border="0" cellspacing="0" cellpadding="0"><tr><td><div style="height:1px;font-size:1px;line-height:1px;">&nbsp;</div></td></tr></table></div>
+    </td>
+  </tr>
+</table>
+
+
+    </td></tr></table>
+
+
+<img src="http://www.linkedin.com/emimp/-1h5wad-h208b2re-4e.gif" style="width:1px; height:1px;"/></body>
+</html>
+------=_Part_1333882_1157770794.1336558308028--
 
