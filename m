@@ -1,55 +1,45 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1SS6eG-0006o4-18
-	for mharc-grub-devel@gnu.org; Wed, 09 May 2012 09:09:44 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:39703)
+	id 1SSMuU-0007AF-Fw
+	for mharc-grub-devel@gnu.org; Thu, 10 May 2012 02:31:34 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:42940)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1SS6e9-0006mu-Ll
-	for grub-devel@gnu.org; Wed, 09 May 2012 09:09:42 -0400
+	(envelope-from <sburtchin@woh.rr.com>) id 1SSMuR-00078t-RE
+	for grub-devel@gnu.org; Thu, 10 May 2012 02:31:33 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1SS6e4-0007k4-R2
-	for grub-devel@gnu.org; Wed, 09 May 2012 09:09:37 -0400
-Received: from mail-wg0-f49.google.com ([74.125.82.49]:55337)
+	(envelope-from <sburtchin@woh.rr.com>) id 1SSMuQ-0006bz-4m
+	for grub-devel@gnu.org; Thu, 10 May 2012 02:31:31 -0400
+Received: from hrndva-omtalb.mail.rr.com ([71.74.56.122]:33172)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1SS6e4-0007jj-IQ
-	for grub-devel@gnu.org; Wed, 09 May 2012 09:09:32 -0400
-Received: by wgbds1 with SMTP id ds1so175263wgb.30
-	for <grub-devel@gnu.org>; Wed, 09 May 2012 06:09:30 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	bh=o8DiJuDraOnZiVUf5XXfSVyQqNqsBBK1Hvxw05Oszts=;
-	b=K7ly13nckC2MhPk7E5TVhyXyeM2sYcHWje3vpZ7v5B/cG04rfgViAcPJCvs6by+5j/
-	fI9u+2g3uCOLYbfjl/kHZcBpXdT4FRKdPA2TZWrxpCLfWKlflWci0/YPeAIL9q2PZvO4
-	uMaWvChGxEyAXNimu6Yr1K4zC5Z+27eSkATua7i2aMVSqYQO/FGHYEkhfWdRWtT6kPyU
-	L9REBUxVfep93i9dEmI7AhscEGShGaAiOcS5n+v0INtmum2BpmiFGtJQLb60YQlNhdRG
-	ebnrLB+BcxgadvIXuUgjLA6WmvfxrKubh62GCw/5W9gZqa/l7ADylz1dQma9g4ySg6l7
-	FwFw==
-Received: by 10.180.78.164 with SMTP id c4mr6911979wix.10.1336568970619;
-	Wed, 09 May 2012 06:09:30 -0700 (PDT)
-Received: from debian.x201.phnet (public-docking-hg-r-164.ethz.ch.
-	[195.176.113.164])
-	by mx.google.com with ESMTPS id r2sm9492834wif.7.2012.05.09.06.09.29
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Wed, 09 May 2012 06:09:29 -0700 (PDT)
-Message-ID: <4FAA6C87.3090201@gmail.com>
-Date: Wed, 09 May 2012 15:09:27 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:10.0.3) Gecko/20120329 Icedove/10.0.3
-MIME-Version: 1.0
-To: grub-devel@gnu.org
+	(envelope-from <sburtchin@woh.rr.com>) id 1SSMuQ-0006br-12
+	for grub-devel@gnu.org; Thu, 10 May 2012 02:31:30 -0400
+X-Authority-Analysis: v=2.0 cv=ae7jbGUt c=1 sm=0 a=mDgWK73dBuBIoefmGD85HA==:17
+	a=yCWh9YYOXtQA:10 a=05ChyHeVI94A:10 a=8nJEP1OIZ-IA:10
+	a=2hVYkazhxtFUIXBLdyoA:9 a=wPNLvfGTeEIA:10
+	a=mDgWK73dBuBIoefmGD85HA==:117
+X-Cloudmark-Score: 0
+X-Originating-IP: 98.31.10.175
+Received: from [98.31.10.175] ([98.31.10.175:60723] helo=Compaq1)
+	by hrndva-oedge01.mail.rr.com (envelope-from <sburtchin@woh.rr.com>)
+	(ecelerity 2.2.3.46 r()) with ESMTP
+	id FB/2C-11677-FB06BAF4; Thu, 10 May 2012 06:31:27 +0000
+Message-ID: <000c01cd2e76$1d9b7b80$6500a8c0@Compaq1>
+From: "Steve Burtchin" <sburtchin@woh.rr.com>
+To: <grub-devel@gnu.org>
+References: <mailman.75.1336579215.3475.grub-devel@gnu.org>
 Subject: Re: Getting Started
-References: <mailman.75.1336492816.24481.grub-devel@gnu.org>
-	<002c01cd2dc0$909420d0$6500a8c0@Compaq1>
-In-Reply-To: <002c01cd2dc0$909420d0$6500a8c0@Compaq1>
-X-Enigmail-Version: 1.4.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig1089BE6A299A34569366FF53"
+Date: Thu, 10 May 2012 02:28:29 -0400
+MIME-Version: 1.0
+Content-Type: text/plain;
+	charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
+X-Priority: 3
+X-MSMail-Priority: Normal
+X-Mailer: Microsoft Outlook Express 6.00.2800.2001
+X-MimeOLE: Produced By Microsoft MimeOLE V6.00.2800.2001
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 74.125.82.49
+X-Received-From: 71.74.56.122
+Cc: Steve Burtchin <sburtchin@woh.rr.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,53 +52,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 09 May 2012 13:09:42 -0000
+X-List-Received-Date: Thu, 10 May 2012 06:31:33 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig1089BE6A299A34569366FF53
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-
-> "Coercing" would have been a better choice of words, but I see you poin=
-t.  I
-> am still free to install GRUB2 to the partition boot sector of any dist=
-ro
-> which demands it, and chainload GRUB2 from GRUB Legacy or any other boo=
-t
-> loader I choose.
-Make sure that you understand the insecurity and unreliability of this
-config (blocklist issue).
+On Wed, 09 May 2012 15:09:27 +0200 Vladimir '?-coder/phcoder' Serbinenko
+wrote:
+> > I am still free to install GRUB2 to the partition boot sector of any
+distro
+> > which demands it, and chainload GRUB2 from GRUB Legacy or any other boot
+> > loader I choose.
+> Make sure that you understand the insecurity and unreliability of this
+> config (blocklist issue).
+Thanks for the reminder.  GRUB2 in compatible config should have its own
+dedicated partition intentionally kept static, else it likely would become
+unpredictably broken.
+> > Regards
+> > Stephen Burtchin
+> >
+> -- 
 > Regards
-> Stephen Burtchin
+> Vladimir '?-coder/phcoder' Serbinenko
 >
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
-
-
---=20
 Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+Stephen Burtchin
 
-
-
---------------enig1089BE6A299A34569366FF53
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.12 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iF4EAREKAAYFAk+qbIgACgkQNak7dOguQgmGpgD+NPACduWIuBoQOJXhYJnexLs1
-76VUc5TZtp8HCX+AxboBALgP4XdwPSABsQvOjVkFxlfTa67bu/n+qTKCShggy1oe
-=PN1S
------END PGP SIGNATURE-----
-
---------------enig1089BE6A299A34569366FF53--
 
