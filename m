@@ -1,42 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1SW9Ou-0004sE-P5
-	for mharc-grub-devel@gnu.org; Sun, 20 May 2012 12:54:36 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:42032)
+	id 1SXZ55-0004sg-Kj
+	for mharc-grub-devel@gnu.org; Thu, 24 May 2012 10:31:59 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:56882)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <raziebe@gmail.com>) id 1SW7XR-0003Tu-7u
-	for grub-devel@gnu.org; Sun, 20 May 2012 10:55:18 -0400
+	(envelope-from <pjones@redhat.com>) id 1SXZ4x-0004rJ-Sz
+	for grub-devel@gnu.org; Thu, 24 May 2012 10:31:57 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <raziebe@gmail.com>) id 1SW7XP-0000lk-Cv
-	for grub-devel@gnu.org; Sun, 20 May 2012 10:55:16 -0400
-Received: from mail-ee0-f41.google.com ([74.125.83.41]:45817)
+	(envelope-from <pjones@redhat.com>) id 1SXZ4r-0002Ss-4u
+	for grub-devel@gnu.org; Thu, 24 May 2012 10:31:51 -0400
+Received: from mx1.redhat.com ([209.132.183.28]:47825)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <raziebe@gmail.com>) id 1SW7XP-0000lI-2F
-	for grub-devel@gnu.org; Sun, 20 May 2012 10:55:15 -0400
-Received: by eekb47 with SMTP id b47so1200835eek.0
-	for <grub-devel@gnu.org>; Sun, 20 May 2012 07:55:12 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:from:date:message-id:subject:to:content-type;
-	bh=RH6CeoLRgHhzXqbnKNT16mQlEqlQTN5uFgWT2X/Ohk8=;
-	b=zTJxsyMF0YWdAW+esTM1hrYL+3PwLM0NB11SmfVnwn5qsx2dj3VyiTYPM6C40hIPdJ
-	hhm0BkUxFNxQFqQA+f1c3sX4JwgbsDTQECl93+LCZ7Yn8gemTLzHbC5wvkOwMzVl+cnL
-	/bKQt7BNpRji984okdGsFG4/1nykt/NFY95/bx6S01LYnOZgjHxZkTd2YrPNHFYEMne3
-	NXsBEv3YxrKqMUUjTvfTguMbaZx5D005oOLG6HDismL4GcTae7E0EKoIjEHQ1uUMYyy4
-	mUGgyxaPzAl7RqMlQqt1u+4+Zp5MbXtJAO8W2J3AO60nliyCWTIJzgBQmTxCVACqeqw6
-	xMjg==
-Received: by 10.14.45.3 with SMTP id o3mr3235696eeb.24.1337525712384; Sun, 20
-	May 2012 07:55:12 -0700 (PDT)
-MIME-Version: 1.0
-Received: by 10.14.220.72 with HTTP; Sun, 20 May 2012 07:54:52 -0700 (PDT)
-From: Raz <raziebe@gmail.com>
-Date: Sun, 20 May 2012 17:54:52 +0300
-Message-ID: <CAPB=Z-oostzWmX10kS24cNMZttrzODYiF4hGjLfr2jcvWm1GdA@mail.gmail.com>
-Subject: accessing card memory from grub
+	(envelope-from <pjones@redhat.com>) id 1SXZ4q-0002QY-SH
+	for grub-devel@gnu.org; Thu, 24 May 2012 10:31:45 -0400
+Received: from int-mx02.intmail.prod.int.phx2.redhat.com
+	(int-mx02.intmail.prod.int.phx2.redhat.com [10.5.11.12])
+	by mx1.redhat.com (8.14.4/8.14.4) with ESMTP id q4OEVgh6001134
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
+	for <grub-devel@gnu.org>; Thu, 24 May 2012 10:31:42 -0400
+Received: from eddie.install.bos.redhat.com (ovpn-113-55.phx2.redhat.com
+	[10.3.113.55])
+	by int-mx02.intmail.prod.int.phx2.redhat.com (8.13.8/8.13.8) with ESMTP
+	id q4OEVf7N017845; Thu, 24 May 2012 10:31:42 -0400
+From: Peter Jones <pjones@redhat.com>
 To: grub-devel@gnu.org
-Content-Type: multipart/alternative; boundary=90e6ba5bbaeff6f33b04c078f840
+Subject: [PATCH] Add support for entering the firmware setup screen.
+Date: Thu, 24 May 2012 10:31:36 -0400
+Message-Id: <1337869896-3671-1-git-send-email-pjones@redhat.com>
+X-Scanned-By: MIMEDefang 2.67 on 10.5.11.12
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 74.125.83.41
-X-Mailman-Approved-At: Sun, 20 May 2012 12:54:36 -0400
+X-Received-From: 209.132.183.28
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -49,35 +42,219 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 20 May 2012 14:55:18 -0000
+X-List-Received-Date: Thu, 24 May 2012 14:31:58 -0000
 
---90e6ba5bbaeff6f33b04c078f840
-Content-Type: text/plain; charset=ISO-8859-1
+This adds a command "fwsetup", with which you can enter your firmware
+setup screen.  The mechanism is to set a global UEFI variable with a
+specific value and reboot.
+---
+ ChangeLog                           |    8 ++++
+ grub-core/Makefile.core.def         |    6 +++
+ grub-core/commands/efi/efifwsetup.c |   88 +++++++++++++++++++++++++++++++++++
+ grub-core/kern/efi/efi.c            |   30 ++++++++++++
+ include/grub/efi/api.h              |    2 +
+ include/grub/efi/efi.h              |    5 ++
+ 6 files changed, 139 insertions(+)
+ create mode 100644 grub-core/commands/efi/efifwsetup.c
 
-Hello
+diff --git a/ChangeLog b/ChangeLog
+index ce52576..29ebcbd 100644
+--- a/ChangeLog
++++ b/ChangeLog
+@@ -1,3 +1,11 @@
++2012-05-24  Peter Jones <pjones@redhat.com>
++
++	* grub-core/Makefile.core.def: add efifwsetup module
++	* grub-core/commands/efi/efifwsetup.c: add code for fwsetup command
++	* grub-core/kern/efi/efi.c (grub_efi_set_variable): New function
++	* include/grub/efi/api.h: add define for OsIndications variable
++	* include/grub/efi/efi.h: export grub_efi_set_variable
++
+ 2012-04-18  Vladimir Serbinenko  <phcoder@gmail.com>
+ 
+ 	* configure.ac: Bump to beta5.
+diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+index 000cf0d..d0c06d5 100644
+--- a/grub-core/Makefile.core.def
++++ b/grub-core/Makefile.core.def
+@@ -576,6 +576,12 @@ module = {
+ };
+ 
+ module = {
++  name = efifwsetup;
++  efi = commands/efi/efifwsetup.c;
++  enable = efi;
++};
++
++module = {
+   name = blocklist;
+   common = commands/blocklist.c;
+ };
+diff --git a/grub-core/commands/efi/efifwsetup.c b/grub-core/commands/efi/efifwsetup.c
+new file mode 100644
+index 0000000..b1cf414
+--- /dev/null
++++ b/grub-core/commands/efi/efifwsetup.c
+@@ -0,0 +1,88 @@
++/* fwsetup.c - Reboot into firmware setup menu. */
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2012  Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++#include <grub/types.h>
++#include <grub/mm.h>
++#include <grub/misc.h>
++#include <grub/efi/api.h>
++#include <grub/efi/efi.h>
++#include <grub/command.h>
++
++GRUB_MOD_LICENSE ("GPLv3+");
++
++static grub_err_t
++grub_cmd_fwsetup (grub_command_t cmd __attribute__ ((unused)),
++		  int argc __attribute__ ((unused)),
++		  char **args __attribute__ ((unused)))
++{
++  grub_efi_uint64_t *old_os_indications;
++  grub_efi_uint64_t os_indications = GRUB_EFI_OS_INDICATIONS_BOOT_TO_FW_UI;
++  grub_err_t status;
++  grub_size_t oi_size;
++  grub_efi_guid_t global = GRUB_EFI_GLOBAL_VARIABLE_GUID;
++
++  old_os_indications = grub_efi_get_variable("OsIndications", &global,
++					     &oi_size);
++
++  if (old_os_indications != NULL && oi_size == 8)
++    os_indications |= *old_os_indications;
++
++  status = grub_efi_set_variable("OsIndications", &global, &os_indications,
++				 sizeof (os_indications));
++  if (status != GRUB_ERR_NONE)
++    return status;
++
++  grub_reboot();
++
++  return GRUB_ERR_BUG;
++}
++
++static grub_command_t cmd = NULL;
++
++static grub_efi_boolean_t
++efifwsetup_is_supported(void)
++{
++  grub_efi_uint64_t *os_indications_supported = NULL;
++  grub_size_t oi_size = 0;
++  grub_efi_guid_t global = GRUB_EFI_GLOBAL_VARIABLE_GUID;
++
++  os_indications_supported = grub_efi_get_variable("OsIndicationsSupported",
++						  &global, &oi_size);
++
++  if (!os_indications_supported)
++    return 0;
++
++  if (*os_indications_supported & GRUB_EFI_OS_INDICATIONS_BOOT_TO_FW_UI)
++    return 1;
++
++  return 0;
++}
++
++GRUB_MOD_INIT(efifwsetup)
++{
++  if (efifwsetup_is_supported())
++    cmd = grub_register_command("fwsetup", grub_cmd_fwsetup, "",
++				"Reboot into firmware setup menu.");
++
++}
++
++GRUB_MOD_FINI(efifwsetup)
++{
++  if (cmd)
++    grub_unregister_command (cmd);
++}
+diff --git a/grub-core/kern/efi/efi.c b/grub-core/kern/efi/efi.c
+index 6f12c76..7a418a6 100644
+--- a/grub-core/kern/efi/efi.c
++++ b/grub-core/kern/efi/efi.c
+@@ -230,6 +230,36 @@ grub_efi_get_variable (const char *var, const grub_efi_guid_t *guid,
+   return NULL;
+ }
+ 
++grub_err_t
++grub_efi_set_variable(const char *var, const grub_efi_guid_t *guid,
++		      void *data, grub_size_t datasize)
++{
++  grub_efi_status_t status;
++  grub_efi_runtime_services_t *r;
++  grub_efi_char16_t *var16;
++  grub_size_t len, len16;
++
++  len = grub_strlen (var);
++  len16 = len * GRUB_MAX_UTF16_PER_UTF8;
++  var16 = grub_malloc ((len16 + 1) * sizeof (var16[0]));
++  if (!var16)
++    return grub_errno;
++  len16 = grub_utf8_to_utf16 (var16, len16, (grub_uint8_t *) var, len, NULL);
++  var16[len16] = 0;
++
++  r = grub_efi_system_table->runtime_services;
++
++  grub_efi_uint32_t attributes = GRUB_EFI_VARIABLE_NON_VOLATILE |
++				 GRUB_EFI_VARIABLE_BOOTSERVICE_ACCESS |
++				 GRUB_EFI_VARIABLE_RUNTIME_ACCESS;
++
++  status = efi_call_5 (r->set_variable, var16, guid, attributes, datasize,data);
++  if (status == GRUB_EFI_SUCCESS)
++    return GRUB_ERR_NONE;
++
++  return grub_error (GRUB_ERR_IO, "could not set EFI variable `%s'", var);
++}
++
+ grub_uint64_t
+ grub_rtc_get_time_ms (void)
+ {
+diff --git a/include/grub/efi/api.h b/include/grub/efi/api.h
+index 26127de..a47a4e3 100644
+--- a/include/grub/efi/api.h
++++ b/include/grub/efi/api.h
+@@ -58,6 +58,8 @@
+ #define GRUB_EFI_OPEN_PROTOCOL_BY_DRIVER		0x00000010
+ #define GRUB_EFI_OPEN_PROTOCOL_BY_EXCLUSIVE		0x00000020
+ 
++#define GRUB_EFI_OS_INDICATIONS_BOOT_TO_FW_UI	0x0000000000000001ULL
++
+ #define GRUB_EFI_VARIABLE_NON_VOLATILE		0x0000000000000001
+ #define GRUB_EFI_VARIABLE_BOOTSERVICE_ACCESS	0x0000000000000002
+ #define GRUB_EFI_VARIABLE_RUNTIME_ACCESS	0x0000000000000004
+diff --git a/include/grub/efi/efi.h b/include/grub/efi/efi.h
+index e67d92b..489cf9e 100644
+--- a/include/grub/efi/efi.h
++++ b/include/grub/efi/efi.h
+@@ -64,6 +64,11 @@ grub_err_t EXPORT_FUNC (grub_efi_set_virtual_address_map) (grub_efi_uintn_t memo
+ void *EXPORT_FUNC (grub_efi_get_variable) (const char *variable,
+ 					   const grub_efi_guid_t *guid,
+ 					   grub_size_t *datasize_out);
++grub_err_t
++EXPORT_FUNC (grub_efi_set_variable) (const char *var,
++				     const grub_efi_guid_t *guid,
++				     void *data,
++				     grub_size_t datasize);
+ int
+ EXPORT_FUNC (grub_efi_compare_device_paths) (const grub_efi_device_path_t *dp1,
+ 					     const grub_efi_device_path_t *dp2);
+-- 
+1.7.10.1
 
-I have a device that has a dip switch. This dip switch controlls
-the way the computer boots ( Intel processor );
-I need to read the dip switch setting from grub.
-I assume that grub use physical memory mappings and not virtual addressing
-is done.
-So, Question:
-Given the fact that I know what is this memory location , how can i access
-it from grub ?
-
-thank you
-
---90e6ba5bbaeff6f33b04c078f840
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr">Hello<br><br>I have a device that has a dip switch. This d=
-ip switch controlls<br>the way the computer boots ( Intel processor );<br>I=
- need to read the dip switch setting from grub. <br>I assume that grub use =
-physical memory mappings and not virtual addressing is done.<br>
-
-So, Question:<br>Given the fact that I know what is this memory location , =
-how can i access it from grub ?<br><br>thank you<br>=A0=A0 <br></div>
-
---90e6ba5bbaeff6f33b04c078f840--
 
