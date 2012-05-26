@@ -1,37 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1SXnyq-0001W0-LX
-	for mharc-grub-devel@gnu.org; Fri, 25 May 2012 02:26:32 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:51022)
+	id 1SYE4p-0003Dp-FK
+	for mharc-grub-devel@gnu.org; Sat, 26 May 2012 06:18:27 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:37393)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <Stuart_Hayes@Dell.com>) id 1SXbpd-0003Xt-EM
-	for grub-devel@gnu.org; Thu, 24 May 2012 13:28:14 -0400
+	(envelope-from <phcoder@gmail.com>) id 1SYE4n-0003Dj-8b
+	for grub-devel@gnu.org; Sat, 26 May 2012 06:18:26 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <Stuart_Hayes@Dell.com>) id 1SXbpX-00022a-6j
-	for grub-devel@gnu.org; Thu, 24 May 2012 13:28:13 -0400
-Received: from ausxippc101.us.dell.com ([143.166.85.207]:55021)
+	(envelope-from <phcoder@gmail.com>) id 1SYE4l-0007Ff-3V
+	for grub-devel@gnu.org; Sat, 26 May 2012 06:18:24 -0400
+Received: from mail-we0-f169.google.com ([74.125.82.169]:64195)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <Stuart_Hayes@Dell.com>) id 1SXbpW-000209-Lw
-	for grub-devel@gnu.org; Thu, 24 May 2012 13:28:07 -0400
-X-Loopcount0: from 10.175.216.250
-From: <Stuart_Hayes@Dell.com>
-To: <grub-devel@gnu.org>
-Date: Thu, 24 May 2012 12:27:57 -0500
-Subject: [bug #36532] boot in EFI mode (x86_64) fails on some systems
-Thread-Topic: [bug #36532] boot in EFI mode (x86_64) fails on some systems
-Thread-Index: Ac050o+P97afjN0hQGe5GqvLv3EroA==
-Message-ID: <959D45574D89AF41A9DADF6F446A2E9A2AE52B06DA@AUSX7MCPS310.AMER.DELL.COM>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-acceptlanguage: en-US
-Content-Type: multipart/alternative;
-	boundary="_000_959D45574D89AF41A9DADF6F446A2E9A2AE52B06DAAUSX7MCPS310A_"
+	(envelope-from <phcoder@gmail.com>) id 1SYE4k-0007FK-RP
+	for grub-devel@gnu.org; Sat, 26 May 2012 06:18:23 -0400
+Received: by wefh52 with SMTP id h52so1350698wef.0
+	for <grub-devel@gnu.org>; Sat, 26 May 2012 03:18:20 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	bh=PwC6veS+wNOfcY8MxWEXXk/pcLEin94nXHlKOyp8FWk=;
+	b=Hk2wuqNf7gkbf6vdVERStGHoglNKmIaM1HO5Ucmtp3MHmO5cl0JXM51OJGPpIEphNd
+	VKFOQY09DSbNcVYz1dFdKkq2H+xuwCUknly6sSIuNtangVAJuIG/vUSkNf1HYn9WtXUI
+	53C+O1cXRvdO3kIT35RL+WRdI633rO+gVijh6aRAGJogKkrzA+B1ieabqv/CC4HjIqiA
+	gZM1jw2zrt9m9ZjNIItwnHhsAQ9pjI95PhO7PATnW436BJBSFFtBABc45yx3FCc5u8mz
+	vVwevqlv105MSiGykblmhWNrDIdKCINUce91LXyyUmuH0ylJyP834RzBQsD4bwE+drhk
+	GgIg==
+Received: by 10.180.86.194 with SMTP id r2mr2718271wiz.15.1338027500234;
+	Sat, 26 May 2012 03:18:20 -0700 (PDT)
+Received: from debian.x201.phnet (203-122.62-81.cust.bluewin.ch.
+	[81.62.122.203])
+	by mx.google.com with ESMTPS id j4sm3675968wiz.1.2012.05.26.03.18.18
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Sat, 26 May 2012 03:18:19 -0700 (PDT)
+Message-ID: <4FC0ADE9.8000904@gmail.com>
+Date: Sat, 26 May 2012 12:18:17 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:10.0.4) Gecko/20120510 Icedove/10.0.4
 MIME-Version: 1.0
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [bug #36532] boot in EFI mode (x86_64) fails on some systems
+References: <959D45574D89AF41A9DADF6F446A2E9A2AE52B06DA@AUSX7MCPS310.AMER.DELL.COM>
+In-Reply-To: <959D45574D89AF41A9DADF6F446A2E9A2AE52B06DA@AUSX7MCPS310.AMER.DELL.COM>
+X-Enigmail-Version: 1.4.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig95D92761BA1D9B8E611DF8D9"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 143.166.85.207
-X-Mailman-Approved-At: Fri, 25 May 2012 02:26:30 -0400
+X-Received-From: 74.125.82.169
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -44,123 +61,57 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 24 May 2012 17:28:15 -0000
+X-List-Received-Date: Sat, 26 May 2012 10:18:26 -0000
 
---_000_959D45574D89AF41A9DADF6F446A2E9A2AE52B06DAAUSX7MCPS310A_
-Content-Type: text/plain; charset="iso-8859-1"
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig95D92761BA1D9B8E611DF8D9
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-Hello...
+On 24.05.2012 19:27, Stuart_Hayes@Dell.com wrote:
 
-I just submitted a grub2 bug, along with a patch, at <http://savannah.gnu.o=
-rg/bugs/?36532>.
+> Hello=E2=80=A6
+>=20
+> =20
+>=20
+> I just submitted a grub2 bug, along with a patch, at
+> <http://savannah.gnu.org/bugs/?36532>.
+>=20
+> =20
+>=20
+> Is that the right place for a patch, or should I sent it to this mailin=
+g
+> list?
 
-Is that the right place for a patch, or should I sent it to this mailing li=
-st?
+This patch is for 1.99. Could you update it to 2.00~beta5 and post here
+inline? Also problematic are:
+- Huge copy-paste for determining load address. It should be something
+like having a function for allocation of initrd-like chunk.
+- No need to probe for mmap size if we don't use the size. It's
+extremely unlikely that this call fails for any reason other than small
+buffer.
+- You allocate the exact size of mmap. This is wrong as allocating may
+increase the size of mmap slightly. You need to allocate at least 4K more=
+=2E
 
-Thanks!
-Stuart
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
---_000_959D45574D89AF41A9DADF6F446A2E9A2AE52B06DAAUSX7MCPS310A_
-Content-Type: text/html; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+--------------enig95D92761BA1D9B8E611DF8D9
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
-<html xmlns:v=3D"urn:schemas-microsoft-com:vml" xmlns:o=3D"urn:schemas-micr=
-osoft-com:office:office" xmlns:w=3D"urn:schemas-microsoft-com:office:word" =
-xmlns:x=3D"urn:schemas-microsoft-com:office:excel" xmlns:p=3D"urn:schemas-m=
-icrosoft-com:office:powerpoint" xmlns:a=3D"urn:schemas-microsoft-com:office=
-:access" xmlns:dt=3D"uuid:C2F41010-65B3-11d1-A29F-00AA00C14882" xmlns:s=3D"=
-uuid:BDC6E3F0-6DA3-11d1-A2A3-00AA00C14882" xmlns:rs=3D"urn:schemas-microsof=
-t-com:rowset" xmlns:z=3D"#RowsetSchema" xmlns:b=3D"urn:schemas-microsoft-co=
-m:office:publisher" xmlns:ss=3D"urn:schemas-microsoft-com:office:spreadshee=
-t" xmlns:c=3D"urn:schemas-microsoft-com:office:component:spreadsheet" xmlns=
-:odc=3D"urn:schemas-microsoft-com:office:odc" xmlns:oa=3D"urn:schemas-micro=
-soft-com:office:activation" xmlns:html=3D"http://www.w3.org/TR/REC-html40" =
-xmlns:q=3D"http://schemas.xmlsoap.org/soap/envelope/" xmlns:rtc=3D"http://m=
-icrosoft.com/officenet/conferencing" xmlns:D=3D"DAV:" xmlns:Repl=3D"http://=
-schemas.microsoft.com/repl/" xmlns:mt=3D"http://schemas.microsoft.com/share=
-point/soap/meetings/" xmlns:x2=3D"http://schemas.microsoft.com/office/excel=
-/2003/xml" xmlns:ppda=3D"http://www.passport.com/NameSpace.xsd" xmlns:ois=
-=3D"http://schemas.microsoft.com/sharepoint/soap/ois/" xmlns:dir=3D"http://=
-schemas.microsoft.com/sharepoint/soap/directory/" xmlns:ds=3D"http://www.w3=
-.org/2000/09/xmldsig#" xmlns:dsp=3D"http://schemas.microsoft.com/sharepoint=
-/dsp" xmlns:udc=3D"http://schemas.microsoft.com/data/udc" xmlns:xsd=3D"http=
-://www.w3.org/2001/XMLSchema" xmlns:sub=3D"http://schemas.microsoft.com/sha=
-repoint/soap/2002/1/alerts/" xmlns:ec=3D"http://www.w3.org/2001/04/xmlenc#"=
- xmlns:sp=3D"http://schemas.microsoft.com/sharepoint/" xmlns:sps=3D"http://=
-schemas.microsoft.com/sharepoint/soap/" xmlns:xsi=3D"http://www.w3.org/2001=
-/XMLSchema-instance" xmlns:udcs=3D"http://schemas.microsoft.com/data/udc/so=
-ap" xmlns:udcxf=3D"http://schemas.microsoft.com/data/udc/xmlfile" xmlns:udc=
-p2p=3D"http://schemas.microsoft.com/data/udc/parttopart" xmlns:wf=3D"http:/=
-/schemas.microsoft.com/sharepoint/soap/workflow/" xmlns:dsss=3D"http://sche=
-mas.microsoft.com/office/2006/digsig-setup" xmlns:dssi=3D"http://schemas.mi=
-crosoft.com/office/2006/digsig" xmlns:mdssi=3D"http://schemas.openxmlformat=
-s.org/package/2006/digital-signature" xmlns:mver=3D"http://schemas.openxmlf=
-ormats.org/markup-compatibility/2006" xmlns:m=3D"http://schemas.microsoft.c=
-om/office/2004/12/omml" xmlns:mrels=3D"http://schemas.openxmlformats.org/pa=
-ckage/2006/relationships" xmlns:spwp=3D"http://microsoft.com/sharepoint/web=
-partpages" xmlns:ex12t=3D"http://schemas.microsoft.com/exchange/services/20=
-06/types" xmlns:ex12m=3D"http://schemas.microsoft.com/exchange/services/200=
-6/messages" xmlns:pptsl=3D"http://schemas.microsoft.com/sharepoint/soap/Sli=
-deLibrary/" xmlns:spsl=3D"http://microsoft.com/webservices/SharePointPortal=
-Server/PublishedLinksService" xmlns:Z=3D"urn:schemas-microsoft-com:" xmlns:=
-st=3D"&#1;" xmlns=3D"http://www.w3.org/TR/REC-html40"><head><meta http-equi=
-v=3DContent-Type content=3D"text/html; charset=3Diso-8859-1"><meta name=3DG=
-enerator content=3D"Microsoft Word 12 (filtered medium)"><style><!--
-/* Font Definitions */
-@font-face
-	{font-family:SimSun;
-	panose-1:2 1 6 0 3 1 1 1 1 1;}
-@font-face
-	{font-family:"Cambria Math";
-	panose-1:2 4 5 3 5 4 6 3 2 4;}
-@font-face
-	{font-family:"\@SimSun";
-	panose-1:2 1 6 0 3 1 1 1 1 1;}
-/* Style Definitions */
-p.MsoNormal, li.MsoNormal, div.MsoNormal
-	{margin:0in;
-	margin-bottom:.0001pt;
-	font-size:12.0pt;
-	font-family:"Times New Roman","serif";}
-a:link, span.MsoHyperlink
-	{mso-style-priority:99;
-	color:blue;
-	text-decoration:underline;}
-a:visited, span.MsoHyperlinkFollowed
-	{mso-style-priority:99;
-	color:purple;
-	text-decoration:underline;}
-span.EmailStyle17
-	{mso-style-type:personal-compose;
-	font-family:"Times New Roman","serif";
-	color:windowtext;}
-.MsoChpDefault
-	{mso-style-type:export-only;
-	font-size:10.0pt;}
-@page WordSection1
-	{size:8.5in 11.0in;
-	margin:1.0in 1.0in 1.0in 1.0in;}
-div.WordSection1
-	{page:WordSection1;}
---></style><!--[if gte mso 9]><xml>
-<o:shapedefaults v:ext=3D"edit" spidmax=3D"1026" />
-</xml><![endif]--><!--[if gte mso 9]><xml>
-<o:shapelayout v:ext=3D"edit">
-<o:idmap v:ext=3D"edit" data=3D"1" />
-</o:shapelayout></xml><![endif]--></head><body lang=3DEN-US link=3Dblue vli=
-nk=3Dpurple><div class=3DWordSection1><p class=3DMsoNormal><span style=3D'f=
-ont-size:11.0pt'>Hello&#8230;<o:p></o:p></span></p><p class=3DMsoNormal><sp=
-an style=3D'font-size:11.0pt'><o:p>&nbsp;</o:p></span></p><p class=3DMsoNor=
-mal><span style=3D'font-size:11.0pt'>I just submitted a grub2 bug, along wi=
-th a patch, at </span>&lt;<a href=3D"http://savannah.gnu.org/bugs/?36532">h=
-ttp://savannah.gnu.org/bugs/?36532</a>&gt;.<o:p></o:p></p><p class=3DMsoNor=
-mal><o:p>&nbsp;</o:p></p><p class=3DMsoNormal>Is that the right place for a=
- patch, or should I sent it to this mailing list?<o:p></o:p></p><p class=3D=
-MsoNormal><o:p>&nbsp;</o:p></p><p class=3DMsoNormal>Thanks!<br>Stuart<o:p><=
-/o:p></p><p class=3DMsoNormal><span style=3D'font-size:11.0pt'><o:p>&nbsp;<=
-/o:p></span></p></div></body></html>=
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.12 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
---_000_959D45574D89AF41A9DADF6F446A2E9A2AE52B06DAAUSX7MCPS310A_--
+iF4EAREKAAYFAk/AreoACgkQNak7dOguQgnBiwD/V1Yi5o+6ipS++5gzlNi/iUSV
+3v7qEdRAr5N4WL4nbXsBAJWoN2JBmfwemeqv80n/toD43BQqYf8llPUjBrRG0NTH
+=5GNB
+-----END PGP SIGNATURE-----
+
+--------------enig95D92761BA1D9B8E611DF8D9--
 
