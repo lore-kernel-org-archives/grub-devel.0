@@ -1,54 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1SZ1hG-0001UV-3O
-	for mharc-grub-devel@gnu.org; Mon, 28 May 2012 11:17:26 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:52006)
+	id 1SZP96-0004Dn-KU
+	for mharc-grub-devel@gnu.org; Tue, 29 May 2012 12:19:44 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:39921)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1SZ1h7-0001RG-Rj
-	for grub-devel@gnu.org; Mon, 28 May 2012 11:17:24 -0400
+	(envelope-from <wingel@gmail.com>) id 1SZIPP-0000ol-3x
+	for grub-devel@gnu.org; Tue, 29 May 2012 05:08:15 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1SZ1h1-00022Y-Mq
-	for grub-devel@gnu.org; Mon, 28 May 2012 11:17:17 -0400
-Received: from mail-bk0-f41.google.com ([209.85.214.41]:36767)
+	(envelope-from <wingel@gmail.com>) id 1SZIPI-0002A4-NT
+	for grub-devel@gnu.org; Tue, 29 May 2012 05:08:06 -0400
+Received: from mail-lb0-f169.google.com ([209.85.217.169]:37416)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1SZ1h1-00021v-Bm
-	for grub-devel@gnu.org; Mon, 28 May 2012 11:17:11 -0400
-Received: by bkcjm19 with SMTP id jm19so2810353bkc.0
-	for <grub-devel@gnu.org>; Mon, 28 May 2012 08:17:08 -0700 (PDT)
+	(envelope-from <wingel@gmail.com>) id 1SZIPI-00029i-D9
+	for grub-devel@gnu.org; Tue, 29 May 2012 05:08:00 -0400
+Received: by lbjn8 with SMTP id n8so2914806lbj.0
+	for <grub-devel@gnu.org>; Tue, 29 May 2012 02:07:57 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	bh=86B0wYUDmHalfj3M8hKc8ecA0laM8nMrD/VFMKOr3dk=;
-	b=GcN3PSKnOkhYTApw/wIabKSNhB8oZc0CVOzb6k6IujCdh9Ks//rCHlswxMyWsAFr9Z
-	XC+/c5U/yPybldK1PW7d7lnzTpUxb+3enr0s/2CzluzUJ78wbNC7AdZBdD9qxkR8BCpa
-	E9hT9b8mSRWBxJbOdQltho74XuZd046oQ/lSU4kxqj1b88cA7OI1qogQL59GYnlfUr2Y
-	oJmMbCzhKVSqcmmkT7+f+S2mvV7GKpNyLqAzcz4ZBPYZzYlJq24RyAh3fgf0i9+0cHRf
-	UzJXBmc6hEhfcz2uxh1DJfzywGTXVEBMpZw+nSblXk42+njySyOXRRE95XyjmsuSsDSk
-	VkJw==
-Received: by 10.204.148.83 with SMTP id o19mr3845763bkv.96.1338218228548;
-	Mon, 28 May 2012 08:17:08 -0700 (PDT)
-Received: from debian.x201.phnet (103-45.203-62.cust.bluewin.ch.
-	[62.203.45.103])
-	by mx.google.com with ESMTPS id iq16sm14578515bkc.6.2012.05.28.08.17.07
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Mon, 28 May 2012 08:17:08 -0700 (PDT)
-Message-ID: <4FC396F2.8010407@gmail.com>
-Date: Mon, 28 May 2012 17:17:06 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
+	h=sender:message-id:date:from:user-agent:mime-version:to:subject
+	:content-type:content-transfer-encoding;
+	bh=JM7cZNO7A1HFqZ1tSf/CMikXdd+z26tEaZB+dTHtUlg=;
+	b=0i9nowQU6dx3hc1EZUqsEQtgmM6v2xTSJ9gKxCDputdV5YUaQ7MxPHEp6AwFkd3twh
+	vVjmkN3iPTISz3cs8MYHPyCu7GwOFPhX6wRADfq4YSTQy9k9adA+iD8GX8ncniLSCQiV
+	ry9CqJl3gMltkOXPDk/L63jVkz+lXDTbBpinFqb9oxi4muyqGKPJLwiPXUCOUo6Q2WTN
+	q7PEEGgg8PG8CUPoIAqnRXxKhiZ169cZG3T9XPj+3hnqJjHQ5+m1iDu9HgVvD2Ggju7r
+	2YrF5B6jgvuSismtDt60Wf/GKrFi3z1z0YOVyrO2BSFBTtuwnrHi8lu851gccVDO687h
+	qbJg==
+Received: by 10.112.40.33 with SMTP id u1mr5025607lbk.28.1338282477592;
+	Tue, 29 May 2012 02:07:57 -0700 (PDT)
+Received: from [10.88.1.50] ([139.58.234.4])
+	by mx.google.com with ESMTPS id d3sm8596049lbh.3.2012.05.29.02.07.56
+	(version=SSLv3 cipher=OTHER); Tue, 29 May 2012 02:07:57 -0700 (PDT)
+Sender: Christer Weinigel <wingel@gmail.com>
+Message-ID: <4FC491EC.8010808@weinigel.se>
+Date: Tue, 29 May 2012 11:07:56 +0200
+From: Christer Weinigel <christer@weinigel.se>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:10.0.4) Gecko/20120510 Icedove/10.0.4
+	rv:12.0) Gecko/20120430 Thunderbird/12.0.1
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: PXE boot server options patch follow up
-References: <201205281041.57924.twhitehead@gmail.com>
-In-Reply-To: <201205281041.57924.twhitehead@gmail.com>
-X-Enigmail-Version: 1.4.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig06B717EA699C526A63DDD103"
+To: grub-devel@gnu.org
+Subject: EHCI driver
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 209.85.214.41
+X-Received-From: 209.85.217.169
+X-Mailman-Approved-At: Tue, 29 May 2012 12:19:41 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,53 +56,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 28 May 2012 15:17:24 -0000
+X-List-Received-Date: Tue, 29 May 2012 09:08:16 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig06B717EA699C526A63DDD103
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Hi list,
 
-On 28.05.2012 16:41, Tyson Whitehead wrote:
+the EHCI driver in GRUB has some known problems with low-speed transfers
+and split transactions [1].  On older machines this is not a big problem
+since it's possible to connect low speed devices such a USB keyboard
+directly to a port and use the UHCI driver instead.  But modern Intel
+chipsets do not have a UHCI companion controller any more, they only
+have a EHCI controller with a normal USB 2.0 rate matching hub
+permanently connected to the EHCI port inside the chipset.
 
-> Hi All,
->=20
-> Back in December I submitted a patch to get grub to also parse the boot=
- server=20
-> packet as well for information (in accordance to the PXE spec).
->=20
-> http://savannah.gnu.org/bugs/?35193
->=20
-> I'm following up here as I can't seem to comment on my own bug report.
->=20
-> Is there any reason this patch can't go in?  There hasn't been any reso=
-nse to=20
-> the bug report.  Some feedback one way or another would be appreciated.=
+Has anybody had time to look any more at the EHCI driver?  Any ideas for
+how to fix this?
 
->=20
+  /Christer
 
-Well the patch is for old network support which has been long since
-replaced by new one. I recommend using newest version as base for
-testing and submitting patches.
-
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+[1] http://lists.gnu.org/archive/html/grub-devel/2011-10/msg00007.html
 
 
---------------enig06B717EA699C526A63DDD103
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.12 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iF4EAREKAAYFAk/DlvIACgkQNak7dOguQgnO5QD/SKLPPFOZpTSPIbus3puKd0xO
-tK8Cy+z7UkRvwHnTl4QA/inaU0vTQ4lf5IlBRpzQ48mbXLaNjU6tb/8J6o1l6iEO
-=/i/S
------END PGP SIGNATURE-----
-
---------------enig06B717EA699C526A63DDD103--
+-- 
+Have laptop, will travel.  I'm a consultant looking for interesting
+jobs anywhere in the world.  I'm an experienced software engineer with
+a solid understanding of hardware.  Specialties: Linux, device
+drivers and embedded systems in general.  Find me at www.weinigel.se.
 
