@@ -1,56 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1SZmte-00062x-LQ
-	for mharc-grub-devel@gnu.org; Wed, 30 May 2012 13:41:22 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:40698)
+	id 1SZpUv-0005E6-Px
+	for mharc-grub-devel@gnu.org; Wed, 30 May 2012 16:28:01 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:55013)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1SZmtY-00062h-SH
-	for grub-devel@gnu.org; Wed, 30 May 2012 13:41:21 -0400
+	(envelope-from <pjones@redhat.com>) id 1SZpUs-0005Dv-Mg
+	for grub-devel@gnu.org; Wed, 30 May 2012 16:28:00 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1SZmtU-0003bA-2L
-	for grub-devel@gnu.org; Wed, 30 May 2012 13:41:16 -0400
-Received: from mail-wi0-f177.google.com ([209.85.212.177]:53520)
+	(envelope-from <pjones@redhat.com>) id 1SZpUq-0002XX-EU
+	for grub-devel@gnu.org; Wed, 30 May 2012 16:27:58 -0400
+Received: from mx1.redhat.com ([209.132.183.28]:53629)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1SZmtT-0003af-PZ
-	for grub-devel@gnu.org; Wed, 30 May 2012 13:41:11 -0400
-Received: by wibhm14 with SMTP id hm14so53767wib.12
-	for <grub-devel@gnu.org>; Wed, 30 May 2012 10:41:09 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	bh=MdZfFgDtJpPOLCoee+BnnHYhvBV10UtEtIU9kYHZbDo=;
-	b=VJ8W5AJOq4NDNTqxep/i5MOBiY2Zqn4KvaRUnsCMcokTJayDKrQcob7qUSSV1ypME4
-	dPOB43f4KoROnY8hnI5/bOJRF7X/BKf0VooR5ysWjMZi8C/TZgXz1sHNpiCj4U0ob54D
-	u3CWHWS27BLt3SZx6xVgfOPsUShrz7hZ/ifCz144vWGfIRfBYeCGTGCGF4U8LsaJECkD
-	aev/I3HcqOubSFDJC2CI4a9epN8OljvDyh4ybuBequV2tmycOc8J7uBao3PtnQ9PdZGr
-	ZoK8RJgfvHft64HolhsgxZR1jMetl19gbKnSuj6vU8hII7+X+ydZW/7PQ4rYAhLiENNz
-	Osgg==
-Received: by 10.216.193.166 with SMTP id k38mr11179766wen.200.1338399669735;
-	Wed, 30 May 2012 10:41:09 -0700 (PDT)
-Received: from debian.x201.phnet (31-234.197-178.cust.bluewin.ch.
-	[178.197.234.31])
-	by mx.google.com with ESMTPS id gv7sm36382777wib.4.2012.05.30.10.41.08
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Wed, 30 May 2012 10:41:09 -0700 (PDT)
-Message-ID: <4FC65BAA.1050002@gmail.com>
-Date: Wed, 30 May 2012 19:40:58 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:10.0.4) Gecko/20120510 Icedove/10.0.4
-MIME-Version: 1.0
+	(envelope-from <pjones@redhat.com>) id 1SZpUp-0002Wo-Rk
+	for grub-devel@gnu.org; Wed, 30 May 2012 16:27:56 -0400
+Received: from int-mx02.intmail.prod.int.phx2.redhat.com
+	(int-mx02.intmail.prod.int.phx2.redhat.com [10.5.11.12])
+	by mx1.redhat.com (8.14.4/8.14.4) with ESMTP id q4UKRqI8023505
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
+	for <grub-devel@gnu.org>; Wed, 30 May 2012 16:27:52 -0400
+Received: from eddie.install.bos.redhat.com ([10.3.112.8])
+	by int-mx02.intmail.prod.int.phx2.redhat.com (8.13.8/8.13.8) with ESMTP
+	id q4UKRobX012877; Wed, 30 May 2012 16:27:51 -0400
+From: Peter Jones <pjones@redhat.com>
 To: grub-devel@gnu.org
-Subject: Re: EHCI driver
-References: <4FC491EC.8010808@weinigel.se>
-	<1338331586.6016.156.camel@king.jenpiliny.cz>
-	<4FC61184.2020109@gmail.com> <1338398916.10187.78.camel@pracovna>
-In-Reply-To: <1338398916.10187.78.camel@pracovna>
-X-Enigmail-Version: 1.4.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig909CD629041C8FB188BDC69E"
+Subject: [PATCH] Error if efi_mmap_hi and efi_system_table_hi are needed but
+	not found.
+Date: Wed, 30 May 2012 16:27:26 -0400
+Message-Id: <1338409646-25122-1-git-send-email-pjones@redhat.com>
+X-Scanned-By: MIMEDefang 2.67 on 10.5.11.12
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 209.85.212.177
+X-Received-From: 209.132.183.28
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,48 +42,104 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 30 May 2012 17:41:21 -0000
+X-List-Received-Date: Wed, 30 May 2012 20:28:00 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig909CD629041C8FB188BDC69E
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+efi_mmap_hi and efi_system_table_hi were implemented when bootloader
+version was 0x0208, so require that to access them, and also fail to
+boot if they're needed but unsupported.  This way the bootloader will
+give you an error instead of the system starting to boot and crashing.
+---
+ grub-core/loader/i386/linux.c |   30 +++++++++++++++++++++++++-----
+ include/grub/i386/linux.h     |   13 ++++++++++++-
+ 2 files changed, 37 insertions(+), 6 deletions(-)
 
-On 30.05.2012 19:28, Ale=C5=A1 Nesrsta wrote:
+diff --git a/grub-core/loader/i386/linux.c b/grub-core/loader/i386/linux.c
+index 4c382b1..53aa14e 100644
+--- a/grub-core/loader/i386/linux.c
++++ b/grub-core/loader/i386/linux.c
+@@ -618,15 +618,23 @@ grub_linux_boot (void)
+     efi_mmap_target = real_mode_target 
+       + ((grub_uint8_t *) efi_mmap_buf - (grub_uint8_t *) real_mode_mem);
+     /* Pass EFI parameters.  */
+-    if (grub_le_to_cpu16 (params->version) >= 0x0206)
++    if (grub_le_to_cpu16 (params->version) >= 0x0208)
++      {
++	params->v0208.efi_mem_desc_size = efi_desc_size;
++	params->v0208.efi_mem_desc_version = efi_desc_version;
++	params->v0208.efi_mmap = efi_mmap_target;
++	params->v0208.efi_mmap_size = efi_mmap_size;
++
++#ifdef __x86_64__
++	params->v0206.efi_mmap_hi = (efi_mmap_target >> 32);
++#endif
++      }
++    else if (grub_le_to_cpu16 (params->version) >= 0x0206)
+       {
+ 	params->v0206.efi_mem_desc_size = efi_desc_size;
+ 	params->v0206.efi_mem_desc_version = efi_desc_version;
+ 	params->v0206.efi_mmap = efi_mmap_target;
+ 	params->v0206.efi_mmap_size = efi_mmap_size;
+-#ifdef __x86_64__
+-	params->v0206.efi_mmap_hi = (efi_mmap_target >> 32);
+-#endif
+       }
+     else if (grub_le_to_cpu16 (params->version) >= 0x0204)
+       {
+@@ -827,7 +835,14 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
+   params->font_size = 16; /* XXX */
+ 
+ #ifdef GRUB_MACHINE_EFI
+-  if (grub_le_to_cpu16 (params->version) >= 0x0206)
++  if (grub_le_to_cpu16 (params->version < 0x0208) &&
++      ((efi_mmap_target >> 32) != 0 || (grub_efi_system_table >> 32) != 0))
++    {
++      return grub_error(GRUB_ERR_BAD_KERNEL,
++			"kernel does not support 64-bit addressing");
++    }
++
++  if (grub_le_to_cpu16 (params->version) >= 0x0208)
+     {
+       params->v0206.efi_signature = GRUB_LINUX_EFI_SIGNATURE;
+       params->v0206.efi_system_table = (grub_uint32_t) (unsigned long) grub_efi_system_table;
+@@ -835,6 +850,11 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
+       params->v0206.efi_system_table_hi = (grub_uint32_t) ((grub_uint64_t) grub_efi_system_table >> 32);
+ #endif
+     }
++  else if (grub_le_to_cpu16 (params->version) >= 0x0206)
++    {
++      params->v0206.efi_signature = GRUB_LINUX_EFI_SIGNATURE;
++      params->v0206.efi_system_table = (grub_uint32_t) (unsigned long) grub_efi_system_table;
++    }
+   else if (grub_le_to_cpu16 (params->version) >= 0x0204)
+     {
+       params->v0204.efi_signature = GRUB_LINUX_EFI_SIGNATURE_0204;
+diff --git a/include/grub/i386/linux.h b/include/grub/i386/linux.h
+index 8dde9c2..b2a92f6 100644
+--- a/include/grub/i386/linux.h
++++ b/include/grub/i386/linux.h
+@@ -246,9 +246,20 @@ struct linux_kernel_params
+           grub_uint32_t efi_mem_desc_version;	/* 1cc */
+           grub_uint32_t efi_mmap;		/* 1d0 */
+           grub_uint32_t efi_mmap_size;		/* 1d4 */
++	} v0206;
++      struct
++        {
++          grub_uint32_t padding7_1;		/* 1b8 */
++          grub_uint32_t padding7_2;		/* 1bc */
++          grub_uint32_t efi_signature;		/* 1c0 */
++          grub_uint32_t efi_system_table;	/* 1c4 */
++          grub_uint32_t efi_mem_desc_size;	/* 1c8 */
++          grub_uint32_t efi_mem_desc_version;	/* 1cc */
++          grub_uint32_t efi_mmap;		/* 1d0 */
++          grub_uint32_t efi_mmap_size;		/* 1d4 */
+           grub_uint32_t efi_system_table_hi;	/* 1d8 */
+           grub_uint32_t efi_mmap_hi;		/* 1dc */
+-        } v0206;
++        } v0208;
+     };
+ 
+   grub_uint32_t alt_mem;		/* 1e0 */
+-- 
+1.7.10.2
 
-> It is probably not necessary - I think, really there will be "allocated=
-"
-> the same total number of QHs during communication by this new algorithm=
-
-> as with old algorithm.
-> The reason is: Now will be used more "sync. QHs" but less "async.
-> QHs" (because some "async. QHs" were "allocated" before to "emulate"
-> interrupt transfer via bulk) - so the total sum should be the same now
-> as before.
-
-It's not about the used size but about code simplicity and avoiding
-iterating through all QHs when not needed. Previously we had only one
-type of QHs in one list, now we need 2 and clearly separating them would
-make the code simpler.
-
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
-
-
---------------enig909CD629041C8FB188BDC69E
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.12 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iF4EAREKAAYFAk/GW6oACgkQNak7dOguQgllwgD+KRcfQHb4hrD3AbsYWqQDWZNY
-dHo21rKoZyy8kuoQqJ4BAI1Zr2eiyHj6rP7yxtu3893fW+lL1YxpWRwa4u5xCU9B
-=TRyM
------END PGP SIGNATURE-----
-
---------------enig909CD629041C8FB188BDC69E--
 
