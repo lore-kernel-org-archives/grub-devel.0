@@ -1,51 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Sa1vs-0004jf-6y
-	for mharc-grub-devel@gnu.org; Thu, 31 May 2012 05:44:40 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:48158)
+	id 1Sa1xZ-0005H6-Ph
+	for mharc-grub-devel@gnu.org; Thu, 31 May 2012 05:46:25 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:50703)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Sa1vl-0004iy-6O
-	for grub-devel@gnu.org; Thu, 31 May 2012 05:44:38 -0400
+	(envelope-from <phcoder@gmail.com>) id 1Sa1xU-0005Gv-N3
+	for grub-devel@gnu.org; Thu, 31 May 2012 05:46:25 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Sa1vf-0001Kz-04
-	for grub-devel@gnu.org; Thu, 31 May 2012 05:44:32 -0400
-Received: from mail-we0-f169.google.com ([74.125.82.169]:55340)
+	(envelope-from <phcoder@gmail.com>) id 1Sa1xR-0001oP-OL
+	for grub-devel@gnu.org; Thu, 31 May 2012 05:46:20 -0400
+Received: from mail-we0-f169.google.com ([74.125.82.169]:42993)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Sa1ve-0001Kl-Ni
-	for grub-devel@gnu.org; Thu, 31 May 2012 05:44:26 -0400
-Received: by wefh52 with SMTP id h52so605238wef.0
-	for <grub-devel@gnu.org>; Thu, 31 May 2012 02:44:24 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1Sa1xR-0001nW-FL
+	for grub-devel@gnu.org; Thu, 31 May 2012 05:46:17 -0400
+Received: by wefh52 with SMTP id h52so606652wef.0
+	for <grub-devel@gnu.org>; Thu, 31 May 2012 02:46:15 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:x-enigmail-version:content-type;
-	bh=dmcxRgPMP7NiDW+veDd3iP6hRNV+CTCtZziJvSB7ifI=;
-	b=xqn0K4Yi+a93RW7hQYDsfYFikgAbjuvFienxBUzGqxh3feC9SLvj+OqUTWMgScJ9XL
-	Hjhlf4/3+cyHcB6Gvp+miy5YknFPQUcgBAsAp6qEB7Jy51P9wYBu/l7vuTT5HxvhT+9v
-	kSfBiydEgkgTeO9TysDMWe25O4IdZbpaHJw1ysLCxvdRkp3oUBpGQuOVTYBIbIR0GiYD
-	FqFI1udapY1tS8tBQofMtCmLyS52UJBJtoqO7uolMnwHZ6RKUHqALbnjZqR5LQPGtRKF
-	O+fiXqNA4xsGvujOQrIFLbtHcX0f01JU7Je8OjbpTWyfuspUI+qRCebAqLlJh/8hjL9P
-	RoZg==
-Received: by 10.216.220.81 with SMTP id n59mr13405081wep.220.1338457464120;
-	Thu, 31 May 2012 02:44:24 -0700 (PDT)
+	bh=T4aFgo/eCJxaGUy7pPM+DoOxxn2+5RokFF+1lXfg+Uc=;
+	b=kVcoxUQlXv9j+DEFF5ifX+jlmH7GOX31AlRaOYKDjeQ3hT+czfZeLHPJHl2OCfPYRB
+	ySLUuml6UPx/HvGzvSQ+0fAAmccCNMBAGlJ3FBoiZb58Qw873go5JeKmdbZo5m29luK1
+	ZP8kaEXRFQBaaqYGK9hEmJsLdKmf05uDi77XTTBXMI14bhdn7aOBNqu201mCpQtHA+JV
+	ehQNmpdoC7oV6nVBWD1X7i7dYLlD6Kiha0+TKKE1p+hfaqAnYO9rP9T4clKnreg0gje2
+	IXuhY0RvRNZ2zwaxlVAxzNYz1qIh9l0D85B/LSSnB1U9xu9JAG+FGJdCztSXu5pZ5u73
+	FYtg==
+Received: by 10.216.194.195 with SMTP id m45mr1302415wen.8.1338457575476;
+	Thu, 31 May 2012 02:46:15 -0700 (PDT)
 Received: from debian.x201.phnet (59-232.197-178.cust.bluewin.ch.
 	[178.197.232.59])
-	by mx.google.com with ESMTPS id i10sm4696397wiy.10.2012.05.31.02.44.22
+	by mx.google.com with ESMTPS id fl2sm4756885wib.2.2012.05.31.02.46.13
 	(version=TLSv1/SSLv3 cipher=OTHER);
-	Thu, 31 May 2012 02:44:23 -0700 (PDT)
-Message-ID: <4FC73D6A.6000408@gmail.com>
-Date: Thu, 31 May 2012 11:44:10 +0200
+	Thu, 31 May 2012 02:46:14 -0700 (PDT)
+Message-ID: <4FC73DDD.1000909@gmail.com>
+Date: Thu, 31 May 2012 11:46:05 +0200
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
 	rv:10.0.4) Gecko/20120510 Icedove/10.0.4
 MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: EHCI: don't stop after finding the first controller
-References: <4FC72FD3.2030203@weinigel.se>
-In-Reply-To: <4FC72FD3.2030203@weinigel.se>
+Subject: Re: Standalone Application in GRUB
+References: <CAEcpi1KmRTmu22Uhyn2ASLFU=v7wgDri6fYEV5uJke+aZQaqew@mail.gmail.com>
+In-Reply-To: <CAEcpi1KmRTmu22Uhyn2ASLFU=v7wgDri6fYEV5uJke+aZQaqew@mail.gmail.com>
 X-Enigmail-Version: 1.4.1
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="------------enigDE850CBD6493D71367231189"
+	boundary="------------enig7E9863A66F2D694DB2750B16"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
 X-Received-From: 74.125.82.169
@@ -61,49 +61,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 31 May 2012 09:44:39 -0000
+X-List-Received-Date: Thu, 31 May 2012 09:46:25 -0000
 
 This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigDE850CBD6493D71367231189
+--------------enig7E9863A66F2D694DB2750B16
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-Please update to latest bzr. Something similar was applied quite some
-time ago.
-On 31.05.2012 10:46, Christer Weinigel wrote:
+On 31.05.2012 08:44, Parul Aggarwal wrote:
 
-> Hi,
+> Hello,
 >=20
-> Modern Intel chipsets have multiple EHCI controllers but the EHCI code
-> will only detect the first one.  I noticed this because on a test
-> laptop all external USB ports are connected to the second EHCI
-> controller so none of them would show up in grub.
->=20
-> The reason is that the PCI code will stop if the PCI iterator function
-> returns a nonzero value.  Change the return value to zero on success so=
+> I have a standalone application which I want to run in GRUB environment=
 
-> that the PCI iterator continues with the next controller.
+> i.e. for e.g at GRUB prompt. So the flow would be I enter grub prompt
+> and from there run my standalone application binary. By adding multiboo=
+t
+> header to the binary I am able to do that.
 >=20
-> diff --git a/grub-core/bus/usb/ehci.c b/grub-core/bus/usb/ehci.c
-> index d8ecf26..240c0d5 100644
-> --- a/grub-core/bus/usb/ehci.c
-> +++ b/grub-core/bus/usb/ehci.c
-> @@ -839,7 +839,7 @@ grub_ehci_pci_iter (grub_pci_device_t dev,
->    grub_dprintf ("ehci", "EHCI grub_ehci_pci_iter: CONFIG_FLAG: %08x\n"=
-,
->                 grub_ehci_oper_read32 (e, GRUB_EHCI_CONFIG_FLAG));
+> Now in my application I want to access GRUB functions for e.g.
+> grub_printf(), so when I add this to my application and run the
+> application hangs. Can anyone suggest how to access GRUB functions from=
+
+> my application? Is it possible?
 >=20
-> -  return 1;
-> +  return 0;
+
+No. GRUB does a harakiri after launching its payload. No functions is
+available after boot.
+
+> What is the method defined in GRUB to run a custom application which
+> uses grub functions? Is grub modules the way or we can go with
+> standalone binary?
 >=20
->  fail:
->    if (e)
+
+Only GRUB modules can use GRUB functions. But be sure that:
+1) You compile it together with the rest of GRUB for dependency tracking
+(see also how grub-extras does it)
+2) Make sure that your module is under GPLv3+. You can distribute it
+dual-licensed under GPLv3+ and something else if you wish but GPLv3+ has
+to be one of available licenses.
+
+> Please suggest.
+>=20
+> Thanks,
+>=20
+>=20
 >=20
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > https://lists.gnu.org/mailman/listinfo/grub-devel
->=20
 
 
 
@@ -112,7 +119,7 @@ Regards
 Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
---------------enigDE850CBD6493D71367231189
+--------------enig7E9863A66F2D694DB2750B16
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -121,10 +128,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.12 (GNU/Linux)
 Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-iF4EAREKAAYFAk/HPXEACgkQNak7dOguQgn1iAEArmfCZ6yLF+fSi4wN8fpEfRiP
-U2KTbUyEiW1kb7zceE0A/RMIwiyaBTNuWZYTwLSWeiTliYFCrsPQAC1XfLWZvKrS
-=pXeg
+iF4EAREKAAYFAk/HPd0ACgkQNak7dOguQgnvJgEAgAnnBSWZMLuzIIJCyXTzboPG
+x4/QAXO2gaT6u8nwDsQBAJGCdMY1bnrpxVxf9maoKEa7I8SBNqRMGZPvjlU4/WV6
+=sgxb
 -----END PGP SIGNATURE-----
 
---------------enigDE850CBD6493D71367231189--
+--------------enig7E9863A66F2D694DB2750B16--
 
