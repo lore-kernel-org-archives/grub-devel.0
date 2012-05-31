@@ -1,47 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Sa2EP-00086r-IE
-	for mharc-grub-devel@gnu.org; Thu, 31 May 2012 06:03:49 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:34068)
+	id 1Sa2aq-0006kl-PC
+	for mharc-grub-devel@gnu.org; Thu, 31 May 2012 06:27:00 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:60762)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <parul.aggarwal@sibridgetech.com>) id 1Sa2ED-00085T-Tw
-	for grub-devel@gnu.org; Thu, 31 May 2012 06:03:47 -0400
+	(envelope-from <phcoder@gmail.com>) id 1Sa2ah-0006ey-JU
+	for grub-devel@gnu.org; Thu, 31 May 2012 06:26:57 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <parul.aggarwal@sibridgetech.com>) id 1Sa2E7-0005nL-Ck
-	for grub-devel@gnu.org; Thu, 31 May 2012 06:03:37 -0400
-Received: from mail-pb0-f41.google.com ([209.85.160.41]:55520)
+	(envelope-from <phcoder@gmail.com>) id 1Sa2ac-0003Ff-Md
+	for grub-devel@gnu.org; Thu, 31 May 2012 06:26:51 -0400
+Received: from mail-bk0-f41.google.com ([209.85.214.41]:60880)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <parul.aggarwal@sibridgetech.com>) id 1Sa2E7-0005mm-3z
-	for grub-devel@gnu.org; Thu, 31 May 2012 06:03:31 -0400
-Received: by pbbrp2 with SMTP id rp2so1306571pbb.0
-	for <grub-devel@gnu.org>; Thu, 31 May 2012 03:03:29 -0700 (PDT)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=google.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:x-gm-message-state;
-	bh=eDAT/QSQUza6HVCnE2H9920wHIX8Kjq1wZAAbWcpaS8=;
-	b=DoztFi+LnWGRTYERaX8gZoJCif6wTmbz/Is4BKATZd1wKhfHNmsa8++TQbMjEcjuPS
-	4JGxxJykDczwNA0jvKa+9Y16CaKcd/dzsEJ56FQui+2iDzBQVdBRDoW5GKjEdFg/6nuk
-	zRszYeLyCQ3dG4KypxQ/YqcJR5Evn2lklr1VQsATCyDsiyg37RwN/pIYeykTM5ykmFhu
-	TY62LaeaoIRMGWwa1k1T1EFwIr6J4WU9kfgtnzLXlD/cMuGQuBjTwSIV11ZAyP8Oo3tU
-	9YEkeJ0vgsn2d1Euu5eZiASKZUXRUzn/YuKtaodfmt7hGJWJkfTfXOYLJitbEDKzJBnQ
-	9mzg==
+	(envelope-from <phcoder@gmail.com>) id 1Sa2ac-0003FS-DR
+	for grub-devel@gnu.org; Thu, 31 May 2012 06:26:46 -0400
+Received: by bkcjm19 with SMTP id jm19so793644bkc.0
+	for <grub-devel@gnu.org>; Thu, 31 May 2012 03:26:44 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	bh=8jV3rcZG5m3ObL7YI3/tPMqA9nNdwg8Zho1RIbPLhWk=;
+	b=n7FGZ54lIDWbVXCidTWWYb251geca6BspA7oepfNx5UReWvfN8CRVP4h7+BooMcuqa
+	yO119HIIEvP1YCRyu/8CaSsd4b7dVu1kxXd4M0WORzZyD6EeZ0AB4hpDToaSaqigCkQV
+	KxtMrGWyU5TdwAU+X/Tm177TkoULhtom0ng8x0bUSsph6WnatVfT5eSW3nl0zWSdzeQF
+	cvRWN2wYfLMm/6b+qoyjSRABb99tLvZZgsved9DFEa611XdvZUkh2jJYBtvZ0PRFPjoQ
+	Zv25ZUvu+BTgztCDjtoxaS2dXR+U4fSy9+EK0atUWNhQz6M8ezm8+3vm9Fw1mjQ/h9c5
+	qYPw==
+Received: by 10.205.119.12 with SMTP id fs12mr687592bkc.49.1338460004261;
+	Thu, 31 May 2012 03:26:44 -0700 (PDT)
+Received: from debian.x201.phnet (59-232.197-178.cust.bluewin.ch.
+	[178.197.232.59])
+	by mx.google.com with ESMTPS id iq16sm2665010bkc.6.2012.05.31.03.26.43
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Thu, 31 May 2012 03:26:43 -0700 (PDT)
+Message-ID: <4FC74761.6030206@gmail.com>
+Date: Thu, 31 May 2012 12:26:41 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:10.0.4) Gecko/20120510 Icedove/10.0.4
 MIME-Version: 1.0
-Received: by 10.68.221.72 with SMTP id qc8mr5325773pbc.63.1338458609428; Thu,
-	31 May 2012 03:03:29 -0700 (PDT)
-Received: by 10.68.16.36 with HTTP; Thu, 31 May 2012 03:03:29 -0700 (PDT)
-In-Reply-To: <4FC73DDD.1000909@gmail.com>
+To: grub-devel@gnu.org
+Subject: Re: Standalone Application in GRUB
 References: <CAEcpi1KmRTmu22Uhyn2ASLFU=v7wgDri6fYEV5uJke+aZQaqew@mail.gmail.com>
 	<4FC73DDD.1000909@gmail.com>
-Date: Thu, 31 May 2012 15:33:29 +0530
-Message-ID: <CAEcpi1KycuBGHzpx8FoUeN3E=iYUcqusG8TY6+R2y1VFeficLg@mail.gmail.com>
-Subject: Re: Standalone Application in GRUB
-From: Parul Aggarwal <parul.aggarwal@sibridgetech.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=e89a8ff2567cf62b2604c1522d29
-X-Gm-Message-State: ALoCoQkmOcp6aiGjp/+IkmxP1B9s9ZVHJjt7Dty3IHGRZ+h6FY6OTNNtk9U9/HKXBjVNVmU5EaFE
+	<CAEcpi1KycuBGHzpx8FoUeN3E=iYUcqusG8TY6+R2y1VFeficLg@mail.gmail.com>
+In-Reply-To: <CAEcpi1KycuBGHzpx8FoUeN3E=iYUcqusG8TY6+R2y1VFeficLg@mail.gmail.com>
+X-Enigmail-Version: 1.4.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig07AF65C712B08DD1379E704C"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 209.85.160.41
+X-Received-From: 209.85.214.41
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -54,168 +63,59 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 31 May 2012 10:03:47 -0000
+X-List-Received-Date: Thu, 31 May 2012 10:26:57 -0000
 
---e89a8ff2567cf62b2604c1522d29
-Content-Type: text/plain; charset=ISO-8859-7
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig07AF65C712B08DD1379E704C
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-Thanks Vladimir.
+On 31.05.2012 12:03, Parul Aggarwal wrote:
 
-1. In uboot we can have standalone application (which uses uboot functions)
-compiled and run independently on uboot prompt. As I understand from your
-comments that in GRUB this is not possible. We wanted to run the
-application in a way similar to memtest in GRUB. But our application wants
-to use GRUB functions.
+> Thanks Vladimir.
+>=20
+> 1. In uboot we can have standalone application (which uses uboot
+> functions) compiled and run independently on uboot prompt. As I
+> understand from your comments that in GRUB this is not possible. We
+> wanted to run the application in a way similar to memtest in GRUB. But
+> our application wants to use GRUB functions.
 
-2. If I use dynamically loaded GRUB module for my application, does that
-mean that also I cannot compile module independently. Do i need to compile
-the whole GRUB for that?
+It's not possible because of 3 factors:
+- On all platforms except EFI (and EMU) GRUB is prelinked at
+predetermined address.
+- All protocols except appleloader, EFI chainloader, newer linux, ia64
+linux, ppc linux and sparc64 linux also load at predetermined address.
+- We don't have a complete control over memory map.
+Under such circumstances there is no way to ensure that there is no
+overlap between GRUB and payload.
+So you can't use GRUB functions.
 
-3. Licensing yes i will check.
-
-Regards,
-Parul
-
-On Thu, May 31, 2012 at 3:16 PM, Vladimir '=F6-coder/phcoder' Serbinenko <
-phcoder@gmail.com> wrote:
-
-> On 31.05.2012 08:44, Parul Aggarwal wrote:
->
-> > Hello,
-> >
-> > I have a standalone application which I want to run in GRUB environment
-> > i.e. for e.g at GRUB prompt. So the flow would be I enter grub prompt
-> > and from there run my standalone application binary. By adding multiboo=
+>=20
+> 2. If I use dynamically loaded GRUB module for my application, does tha=
 t
-> > header to the binary I am able to do that.
-> >
-> > Now in my application I want to access GRUB functions for e.g.
-> > grub_printf(), so when I add this to my application and run the
-> > application hangs. Can anyone suggest how to access GRUB functions from
-> > my application? Is it possible?
-> >
->
-> No. GRUB does a harakiri after launching its payload. No functions is
-> available after boot.
->
-> > What is the method defined in GRUB to run a custom application which
-> > uses grub functions? Is grub modules the way or we can go with
-> > standalone binary?
-> >
->
-> Only GRUB modules can use GRUB functions. But be sure that:
-> 1) You compile it together with the rest of GRUB for dependency tracking
-> (see also how grub-extras does it)
-> 2) Make sure that your module is under GPLv3+. You can distribute it
-> dual-licensed under GPLv3+ and something else if you wish but GPLv3+ has
-> to be one of available licenses.
->
-> > Please suggest.
-> >
-> > Thanks,
-> >
-> >
-> >
-> > _______________________________________________
-> > Grub-devel mailing list
-> > Grub-devel@gnu.org
-> > https://lists.gnu.org/mailman/listinfo/grub-devel
->
->
->
-> --
-> Regards
-> Vladimir '=F6-coder/phcoder' Serbinenko
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
->
+> mean that also I cannot compile module independently. Do i need to
+> compile the whole GRUB for that?
 
---e89a8ff2567cf62b2604c1522d29
-Content-Type: text/html; charset=ISO-8859-7
-Content-Transfer-Encoding: quoted-printable
+Currently dependency tracking is done at compile time and there is no
+way to dependency-track 2 sets of modules at the same time. Patches are
+welcome.--
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
 
-Thanks Vladimir.<br><br>1. In uboot we can have standalone application (whi=
-ch uses uboot functions) compiled and run independently on uboot prompt. As=
- I understand from your comments that in GRUB this is not possible. We want=
-ed to run the application in a way similar to memtest in GRUB. But our appl=
-ication wants to use GRUB functions.<br>
-<br>2. If I use dynamically loaded GRUB module for my application, does tha=
-t mean that also I cannot compile module independently. Do i need to compil=
-e the whole GRUB for that?<br><br>3. Licensing yes i will check.<br><br>
-Regards,<br>Parul<br><br><div class=3D"gmail_quote">On Thu, May 31, 2012 at=
- 3:16 PM, Vladimir &#39;=F6-coder/phcoder&#39; Serbinenko <span dir=3D"ltr"=
->&lt;<a href=3D"mailto:phcoder@gmail.com" target=3D"_blank">phcoder@gmail.c=
-om</a>&gt;</span> wrote:<br>
-<blockquote class=3D"gmail_quote" style=3D"margin:0pt 0pt 0pt 0.8ex;border-=
-left:1px solid rgb(204,204,204);padding-left:1ex"><div class=3D"im">On 31.0=
-5.2012 08:44, Parul Aggarwal wrote:<br>
-<br>
-&gt; Hello,<br>
-&gt;<br>
-&gt; I have a standalone application which I want to run in GRUB environmen=
-t<br>
-&gt; i.e. for e.g at GRUB prompt. So the flow would be I enter grub prompt<=
-br>
-&gt; and from there run my standalone application binary. By adding multibo=
-ot<br>
-&gt; header to the binary I am able to do that.<br>
-&gt;<br>
-&gt; Now in my application I want to access GRUB functions for e.g.<br>
-&gt; grub_printf(), so when I add this to my application and run the<br>
-&gt; application hangs. Can anyone suggest how to access GRUB functions fro=
-m<br>
-&gt; my application? Is it possible?<br>
-&gt;<br>
-<br>
-</div>No. GRUB does a harakiri after launching its payload. No functions is=
-<br>
-available after boot.<br>
-<div class=3D"im"><br>
-&gt; What is the method defined in GRUB to run a custom application which<b=
-r>
-&gt; uses grub functions? Is grub modules the way or we can go with<br>
-&gt; standalone binary?<br>
-&gt;<br>
-<br>
-</div>Only GRUB modules can use GRUB functions. But be sure that:<br>
-1) You compile it together with the rest of GRUB for dependency tracking<br=
->
-(see also how grub-extras does it)<br>
-2) Make sure that your module is under GPLv3+. You can distribute it<br>
-dual-licensed under GPLv3+ and something else if you wish but GPLv3+ has<br=
->
-to be one of available licenses.<br>
-<br>
-&gt; Please suggest.<br>
-&gt;<br>
-&gt; Thanks,<br>
-&gt;<br>
-&gt;<br>
-&gt;<br>
-&gt; _______________________________________________<br>
-&gt; Grub-devel mailing list<br>
-&gt; <a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
-&gt; <a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" target=
-=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
-<span class=3D"HOEnZb"><font color=3D"#888888"><br>
-<br>
-<br>
---<br>
-Regards<br>
-Vladimir &#39;=F6-coder/phcoder&#39; Serbinenko<br>
-<br>
-</font></span><br>_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bl=
-ank">https://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
-<br></blockquote></div><br>
 
---e89a8ff2567cf62b2604c1522d29--
+--------------enig07AF65C712B08DD1379E704C
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.12 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+
+iF4EAREKAAYFAk/HR2EACgkQNak7dOguQgnvRAD+LIsJu5JmKYwZCfJskDMCNuE0
+V8PBFbt9ZPwAnVqo+ZwA/1FfCectMFdhVDZthFtc+2NYE1k4BJZSIbAi5dzTYcU7
+=Vvqu
+-----END PGP SIGNATURE-----
+
+--------------enig07AF65C712B08DD1379E704C--
 
