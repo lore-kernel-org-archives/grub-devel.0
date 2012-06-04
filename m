@@ -1,23 +1,40 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1SbTBd-00041N-UK
-	for mharc-grub-devel@gnu.org; Mon, 04 Jun 2012 05:02:53 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:37386)
-	by lists.gnu.org with esmtp (Exim 4.71) (envelope-from <gw@oxff.net>)
-	id 1SbTBX-000413-89
-	for grub-devel@gnu.org; Mon, 04 Jun 2012 05:02:52 -0400
+	id 1SbU2X-00085x-3A
+	for mharc-grub-devel@gnu.org; Mon, 04 Jun 2012 05:57:33 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:50718)
+	by lists.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <phcoder@gmail.com>) id 1SbU2O-00080p-Nd
+	for grub-devel@gnu.org; Mon, 04 Jun 2012 05:57:29 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <gw@oxff.net>) id 1SbTBV-0006O5-9X
-	for grub-devel@gnu.org; Mon, 04 Jun 2012 05:02:46 -0400
-Received: from oxff.net ([46.4.99.131]:58322)
-	by eggs.gnu.org with esmtp (Exim 4.71) (envelope-from <gw@oxff.net>)
-	id 1SbTBV-0006Nc-3T
-	for grub-devel@gnu.org; Mon, 04 Jun 2012 05:02:45 -0400
-Received: from [192.168.178.25] (koln-4d0b3726.pool.mediaWays.net
-	[77.11.55.38]) by oxff.net (Postfix) with ESMTPSA id 4595C1F4090
-	for <grub-devel@gnu.org>; Mon,  4 Jun 2012 10:52:50 +0200 (CEST)
-Message-ID: <4FCC775A.8030905@oxff.net>
-Date: Mon, 04 Jun 2012 10:52:42 +0200
-From: Georg Wicherski <gw@oxff.net>
+	(envelope-from <phcoder@gmail.com>) id 1SbU2M-0004X7-4l
+	for grub-devel@gnu.org; Mon, 04 Jun 2012 05:57:24 -0400
+Received: from mail-we0-f169.google.com ([74.125.82.169]:60236)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <phcoder@gmail.com>) id 1SbU2L-0004Wg-ST
+	for grub-devel@gnu.org; Mon, 04 Jun 2012 05:57:22 -0400
+Received: by wefh52 with SMTP id h52so3409025wef.0
+	for <grub-devel@gnu.org>; Mon, 04 Jun 2012 02:57:19 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	bh=tPmCf+JgDvCbQOB8VAcLXxUUfsfjb+nSyPIy+zFiOnk=;
+	b=kR7Yb8emfgeo3sZhKPVT3gdgluBt8N3Na80DliS3BsIlbFVdN9kW/C3yQg2SZ9GeSW
+	t7iB1bJIr814bSSiM9Ro+I0aVqJfA1sxWIqYU7UfAPo1i6qV92lyBp9ElSon32EEIUzE
+	R+DmLNlLrCI0CV22tmNOra8FpIvb2hKt2DactBRFb6usdL+KWnjdtBBiaR0r291LEQFa
+	R5UdIZdNQ8czMaDehyLWhHVrfGrKyhoPmdLqgaL59yMgHYozCzKzFXC6QfQQTMKMVv7D
+	MBocFEN1Cv356NFLcrWJEpIAB/Z1xe34yCncMw9ei3IyYtvTIO+IqqpaXJh9iFSdwG4I
+	yNng==
+Received: by 10.216.218.216 with SMTP id k66mr10066378wep.191.1338803839690;
+	Mon, 04 Jun 2012 02:57:19 -0700 (PDT)
+Received: from fedora.x201.phnet (27-90.76-83.cust.bluewin.ch. [83.76.90.27])
+	by mx.google.com with ESMTPS id
+	m20sm19168125wie.6.2012.06.04.02.57.18
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Mon, 04 Jun 2012 02:57:18 -0700 (PDT)
+Message-ID: <4FCC8675.5050905@gmail.com>
+Date: Mon, 04 Jun 2012 11:57:09 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
 	rv:12.0) Gecko/20120430 Thunderbird/12.0.1
 MIME-Version: 1.0
@@ -25,10 +42,13 @@ To: grub-devel@gnu.org
 Subject: Re: grub-efi with latest mac mini
 References: <654DF80AD31A344E93DBCC6280BD6DEF4ADA4F37@NL0230MBX08N1.DIR.slb.com>
 In-Reply-To: <654DF80AD31A344E93DBCC6280BD6DEF4ADA4F37@NL0230MBX08N1.DIR.slb.com>
-X-Enigmail-Version: 1.5pre
-Content-Type: multipart/mixed; boundary="------------060502010107000902060804"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 46.4.99.131
+X-Enigmail-Version: 1.4.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig57897ECD9EC70C6017823964"
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 74.125.82.169
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -41,79 +61,101 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 04 Jun 2012 09:02:53 -0000
+X-List-Received-Date: Mon, 04 Jun 2012 09:57:29 -0000
 
-This is a multi-part message in MIME format.
---------------060502010107000902060804
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig57897ECD9EC70C6017823964
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-On 06/04/2012 10:12 AM, John Frankish wrote:
+On 04.06.2012 10:12, John Frankish wrote:
+
 > I've been trying to get grub-efi to work with the latest mac mini.
+>=20
+> To avoid having no way to boot if I cannot get grub-efi to work, I'm bo=
+oting via rEFIt at the moment.
+>=20
+> Grub-1.99 is installed to /mnt/sda2/efi/grub, and I can boot grub-efi v=
+ia the rEFIt menu, but:
 
-Assuming that you're speaking about the Mid-2011 Mini that I have.
+1.99 is old, especially for EFI. You need to use something newer.
 
-> To avoid having no way to boot if I cannot get grub-efi to work, I'm booting via rEFIt at the moment.
+>=20
+> 1. I do not get any screen display until the linux os (3.0.21) starts t=
+o boot
+>=20
 
-I simply wrote my GRUB to the EFI FAT partition at BOOTX64.EFI . You can
-then press the right Alt (Gr) key on your keyboard while powering on the
-Mini and select "EFI" from the native boot selection menu, it will then
-launch Grub. Once you feel satisfied with your setup, you can probably
-bless this as the default loader (never tried, not feeling so save yet).
-No need for rEFIt.
+Most likely GRUB 1.99 has autochosen a resolution which is too high for
+your screen or you've beet hit by some other EFI bug in 1.99 which,
+again, is too old.
 
-My initrd and kernel also reside on the EFI FAT partition, so I don't
-need any FS support but FAT in grub (I have HFS+ for supporting OS X at
-some point, but currently still using the default loader for OS X).
+> 2. Once booted, neither the usb mouse nor usb keyboard work
+>=20
 
-Building Grub 1.99 from source and invoking mkimage.sh from the build
-folder, it'll create my GRUB image with all I need for the Mini. My
-config is attached, too. You just need to substitute XXX with the /
-partition of your Linux and YYY with your kernel version.
+What happens after Linux is loaded is outside GRUB control.
+
+>=20
+> Grub-efi was installed with:
+>=20
+> $ x86_64-grub-mkimage -O x86_64-efi -d /usr/local/lib/x86_64-grub/x86_6=
+4-efi -o grub.efi -p "" part_gpt part_msdos hfsplus fat ext2 normal chain=
+ boot configfile linux multiboot pci lspci setpci usb_keyboard efi_gop oh=
+ci uhci usb video
+>=20
+
+Use grub-install, not the outdated manual instructions.
+
+> I've use the following for the display in grub.cfg:
+>=20
+> insmod font
+> loadfont /efi/grub/unicode.pf2
+> insmod gfxterm
+> set gfxmode=3Dauto
+> set gfxpayload=3Dkeep
+> terminal_output gfxterm
+>=20
+> ..and since I've used the usb module in grub-mkimage, I would have thou=
+ght the usb keyboard/mouse would work
+>=20
+
+USB bus modules without the relevant USB device modules will only
+takeover the USB but not make anything useful but it will prevent
+firmware keyboard driver to work. Either add usb_keyboard and usbms or
+remove USB modules altogether. Better still, use grub-install.
+
+> Any pointers would be much appreciated.
+>=20
+> Regards
+> John
+>=20
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+> .
+>=20
 
 
-Georg
 
---------------060502010107000902060804
-Content-Type: text/plain; charset=UTF-8;
- name="grub.cfg"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment;
- filename="grub.cfg"
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
 
-timeout=1
-default=0
 
-insmod efi_gop
-insmod gfxterm
+--------------enig57897ECD9EC70C6017823964
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
-if loadfont ${prefix}/unicode.pf2
-then
-  set gfxmode="1920x1200x32"
-  set gfxpayload=keep
-#  terminal_output gfxterm
-fi
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.12 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-menuentry "Debian Wheezy" {
-  linux ${prefix}/vmlinuz-YYY-amd64 root=/dev/XXX ro quiet splash
-  initrd ${prefix}/initrd.img-YYY-amd64
-  boot
-}
+iF4EAREKAAYFAk/Mhn0ACgkQNak7dOguQgnqWwEAvvQsnayvmSassAibceV1UmIT
+k2FHIn4ElizZPaya1ekA/iy8tvGVhk5rPkfXyFcZk5jNk9cf0kurznEFwaCBukVV
+=FLHg
+-----END PGP SIGNATURE-----
 
-menuentry "Reboot" {
-  reboot
-}
-
---------------060502010107000902060804
-Content-Type: application/x-shellscript;
- name="mkimage.sh"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment;
- filename="mkimage.sh"
-
-IyEvYmluL2Jhc2gKCi4vZ3J1Yi1ta2ltYWdlIC1PIHg4Nl82NC1lZmkgLWQgZ3J1Yi1jb3Jl
-IC1vIC4uL2dydWItY29uZmlnL0JPT1RYNjQuRUZJIC1wICcnIHBhcnRfZ3B0IGhmc3BsdXMg
-ZmF0IG5vcm1hbCBjaGFpbiBib290IGNvbmZpZ2ZpbGUgbGludXggbXVsdGlib290IHNlYXJj
-aCBwbmcgcmVib290IGVmaV9nb3AgZ2Z4bWVudSBnZnh0ZXJtCg==
---------------060502010107000902060804--
+--------------enig57897ECD9EC70C6017823964--
 
