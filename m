@@ -1,53 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1SbGnV-00054r-CX
-	for mharc-grub-devel@gnu.org; Sun, 03 Jun 2012 15:49:09 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:58909)
+	id 1SbSPq-0006k6-31
+	for mharc-grub-devel@gnu.org; Mon, 04 Jun 2012 04:13:30 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:60265)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1SbGnS-00054k-87
-	for grub-devel@gnu.org; Sun, 03 Jun 2012 15:49:07 -0400
+	(envelope-from <j-frankish@slb.com>) id 1SbSPh-0006h4-LW
+	for grub-devel@gnu.org; Mon, 04 Jun 2012 04:13:27 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1SbGnP-0004W8-RP
-	for grub-devel@gnu.org; Sun, 03 Jun 2012 15:49:05 -0400
-Received: from mail-wg0-f49.google.com ([74.125.82.49]:39172)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1SbGnP-0004Vr-IZ
-	for grub-devel@gnu.org; Sun, 03 Jun 2012 15:49:03 -0400
-Received: by wgbds1 with SMTP id ds1so2581673wgb.30
-	for <grub-devel@gnu.org>; Sun, 03 Jun 2012 12:49:01 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	bh=SF5N7H3pHEiiQ8ap66TccBXBCVzi48IS9C103NIDJac=;
-	b=bjf9uAg+VKXsN3fiBnpnFEkC/J+1PaV+iNd61Kg5usPSqQ5HS5VbkKVDV8Oo0x9Wb+
-	wrTEgX5/lHnW4WvIVUTqTbqpU7SS7y4LDg1JwmpJGwXNaI3xfNX15GZ+7raJzYsS+/LS
-	esxYMiW+XKHnXebUFOLbwV4WmpnDFqw0Zc1H3uGTT9bE+yNlBVDhbvDk8V9I5CuCLw9b
-	eZMoBEWuaHWMehUtfAPrtFKmGg9qb+1q2Bu6yLmtPE+NcA4xPnmjTWtGePbdiLEv/sTf
-	KOzj8qt3qTt7TfcWXeqhE2Gfd4VT4Agt7Aa1oppVjjUjw6cjzNjoabsQdjcxdwShIAts
-	r4hQ==
-Received: by 10.216.201.79 with SMTP id a57mr8162195weo.164.1338752941438;
-	Sun, 03 Jun 2012 12:49:01 -0700 (PDT)
-Received: from fedora.x201.phnet (49-52.203-62.cust.bluewin.ch. [62.203.52.49])
-	by mx.google.com with ESMTPS id e20sm14978778wiv.7.2012.06.03.12.48.59
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Sun, 03 Jun 2012 12:49:00 -0700 (PDT)
-Message-ID: <4FCBBFA9.5090105@gmail.com>
-Date: Sun, 03 Jun 2012 21:48:57 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:12.0) Gecko/20120430 Thunderbird/12.0.1
+	(envelope-from <j-frankish@slb.com>) id 1SbSPX-0003oh-TC
+	for grub-devel@gnu.org; Mon, 04 Jun 2012 04:13:21 -0400
+Received: from sx003.ddc-nl0105.slb.com ([199.6.154.22]:33221
+	helo=nl0105mta01.mail.slb.com) by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <j-frankish@slb.com>) id 1SbSPX-0003j4-Mt
+	for grub-devel@gnu.org; Mon, 04 Jun 2012 04:13:11 -0400
+Received: from nl0105mta01.mail.slb.com (localhost.localdomain [127.0.0.1])
+	by localhost (Postfix) with SMTP id 7220C5903EB
+	for <grub-devel@gnu.org>; Mon,  4 Jun 2012 08:12:47 +0000 (GMT)
+Received: from NL0230MBX02N1.DIR.slb.com (nl0230exchub.mail.slb.com
+	[199.6.132.7]) (using TLSv1 with cipher AES128-SHA (128/128 bits))
+	(No client certificate requested)
+	by nl0105mta01.mail.slb.com (Postfix) with ESMTPS id 621B159069B
+	for <grub-devel@gnu.org>; Mon,  4 Jun 2012 08:12:47 +0000 (GMT)
+Received: from NL0230MBX14N2.DIR.slb.com (199.6.133.31) by
+	NL0230MBX02N1.DIR.slb.com (199.6.132.7) with Microsoft SMTP Server
+	(TLS) id 14.1.270.1; Mon, 4 Jun 2012 10:12:47 +0200
+Received: from NL0230MBX08N1.DIR.slb.com ([169.254.1.98]) by
+	NL0230MBX14N2.DIR.slb.com ([169.254.2.144]) with mapi id 14.01.0270.001;
+	Mon, 4 Jun 2012 10:12:47 +0200
+From: John Frankish <j-frankish@slb.com>
+To: "grub-devel@gnu.org" <grub-devel@gnu.org>
+Subject: grub-efi with latest mac mini
+Thread-Topic: grub-efi with latest mac mini
+Thread-Index: Ac1CJ//BTWXMn7cHSiCTVS1Zbcj+Ew==
+Date: Mon, 4 Jun 2012 08:12:46 +0000
+Message-ID: <654DF80AD31A344E93DBCC6280BD6DEF4ADA4F37@NL0230MBX08N1.DIR.slb.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+x-originating-ip: [199.6.133.110]
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Subject: Re: initrd less config file at /etc/grub.d
-References: <CA+MoWDoHPbLixxc0O2S60BADTQvR+wOm_tejw6f+ovRZUyhFMA@mail.gmail.com>
-In-Reply-To: <CA+MoWDoHPbLixxc0O2S60BADTQvR+wOm_tejw6f+ovRZUyhFMA@mail.gmail.com>
-X-Enigmail-Version: 1.4.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig2650822F11D9325704401039"
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 74.125.82.49
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6, seldom 2.4 (older,
+	4)
+X-Received-From: 199.6.154.22
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -60,45 +56,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 03 Jun 2012 19:49:07 -0000
+X-List-Received-Date: Mon, 04 Jun 2012 08:13:27 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig2650822F11D9325704401039
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+I've been trying to get grub-efi to work with the latest mac mini.
 
-On 03.06.2012 17:10, Peter Senna Tschudin wrote:
+To avoid having no way to boot if I cannot get grub-efi to work, I'm bootin=
+g via rEFIt at the moment.
 
-> Dear list,
->=20
-> Do you have interest in adding a file at /etc/grub.d that would create
-> entries at grub2.cfg for booting without initrd?
->=20
+Grub-1.99 is installed to /mnt/sda2/efi/grub, and I can boot grub-efi via t=
+he rEFIt menu, but:
 
-If you don't need initrd, why is it generated at all? The correct
-solution would be not to generate initrd when not needed.
-But the problem is that because of disk name instability we need to use
-UUIDs which aren't supported w/o initrd.
-On most distros booting without initrd will fail in any configuration.
+1. I do not get any screen display until the linux os (3.0.21) starts to bo=
+ot
 
---=20
+2. Once booted, neither the usb mouse nor usb keyboard work
+
+
+Grub-efi was installed with:
+
+$ x86_64-grub-mkimage -O x86_64-efi -d /usr/local/lib/x86_64-grub/x86_64-ef=
+i -o grub.efi -p "" part_gpt part_msdos hfsplus fat ext2 normal chain boot =
+configfile linux multiboot pci lspci setpci usb_keyboard efi_gop ohci uhci =
+usb video
+
+I've use the following for the display in grub.cfg:
+
+insmod font
+loadfont /efi/grub/unicode.pf2
+insmod gfxterm
+set gfxmode=3Dauto
+set gfxpayload=3Dkeep
+terminal_output gfxterm
+
+..and since I've used the usb module in grub-mkimage, I would have thought =
+the usb keyboard/mouse would work
+
+Any pointers would be much appreciated.
+
 Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+John
 
-
---------------enig2650822F11D9325704401039
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.12 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iF4EAREKAAYFAk/Lv6kACgkQNak7dOguQgk4zwEAsH+VzCLzfvVBiB2B2fkcy1ll
-DFueijxATKWnPiyxqdIA/R1B53Jo+24KbzIgu2r65NhuorCYjngQXqjewo8y2h7f
-=nVfJ
------END PGP SIGNATURE-----
-
---------------enig2650822F11D9325704401039--
 
