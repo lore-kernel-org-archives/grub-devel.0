@@ -1,49 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1SbSPq-0006k6-31
-	for mharc-grub-devel@gnu.org; Mon, 04 Jun 2012 04:13:30 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:60265)
-	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <j-frankish@slb.com>) id 1SbSPh-0006h4-LW
-	for grub-devel@gnu.org; Mon, 04 Jun 2012 04:13:27 -0400
+	id 1SbTBd-00041N-UK
+	for mharc-grub-devel@gnu.org; Mon, 04 Jun 2012 05:02:53 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:37386)
+	by lists.gnu.org with esmtp (Exim 4.71) (envelope-from <gw@oxff.net>)
+	id 1SbTBX-000413-89
+	for grub-devel@gnu.org; Mon, 04 Jun 2012 05:02:52 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <j-frankish@slb.com>) id 1SbSPX-0003oh-TC
-	for grub-devel@gnu.org; Mon, 04 Jun 2012 04:13:21 -0400
-Received: from sx003.ddc-nl0105.slb.com ([199.6.154.22]:33221
-	helo=nl0105mta01.mail.slb.com) by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <j-frankish@slb.com>) id 1SbSPX-0003j4-Mt
-	for grub-devel@gnu.org; Mon, 04 Jun 2012 04:13:11 -0400
-Received: from nl0105mta01.mail.slb.com (localhost.localdomain [127.0.0.1])
-	by localhost (Postfix) with SMTP id 7220C5903EB
-	for <grub-devel@gnu.org>; Mon,  4 Jun 2012 08:12:47 +0000 (GMT)
-Received: from NL0230MBX02N1.DIR.slb.com (nl0230exchub.mail.slb.com
-	[199.6.132.7]) (using TLSv1 with cipher AES128-SHA (128/128 bits))
-	(No client certificate requested)
-	by nl0105mta01.mail.slb.com (Postfix) with ESMTPS id 621B159069B
-	for <grub-devel@gnu.org>; Mon,  4 Jun 2012 08:12:47 +0000 (GMT)
-Received: from NL0230MBX14N2.DIR.slb.com (199.6.133.31) by
-	NL0230MBX02N1.DIR.slb.com (199.6.132.7) with Microsoft SMTP Server
-	(TLS) id 14.1.270.1; Mon, 4 Jun 2012 10:12:47 +0200
-Received: from NL0230MBX08N1.DIR.slb.com ([169.254.1.98]) by
-	NL0230MBX14N2.DIR.slb.com ([169.254.2.144]) with mapi id 14.01.0270.001;
-	Mon, 4 Jun 2012 10:12:47 +0200
-From: John Frankish <j-frankish@slb.com>
-To: "grub-devel@gnu.org" <grub-devel@gnu.org>
-Subject: grub-efi with latest mac mini
-Thread-Topic: grub-efi with latest mac mini
-Thread-Index: Ac1CJ//BTWXMn7cHSiCTVS1Zbcj+Ew==
-Date: Mon, 4 Jun 2012 08:12:46 +0000
-Message-ID: <654DF80AD31A344E93DBCC6280BD6DEF4ADA4F37@NL0230MBX08N1.DIR.slb.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-x-originating-ip: [199.6.133.110]
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	(envelope-from <gw@oxff.net>) id 1SbTBV-0006O5-9X
+	for grub-devel@gnu.org; Mon, 04 Jun 2012 05:02:46 -0400
+Received: from oxff.net ([46.4.99.131]:58322)
+	by eggs.gnu.org with esmtp (Exim 4.71) (envelope-from <gw@oxff.net>)
+	id 1SbTBV-0006Nc-3T
+	for grub-devel@gnu.org; Mon, 04 Jun 2012 05:02:45 -0400
+Received: from [192.168.178.25] (koln-4d0b3726.pool.mediaWays.net
+	[77.11.55.38]) by oxff.net (Postfix) with ESMTPSA id 4595C1F4090
+	for <grub-devel@gnu.org>; Mon,  4 Jun 2012 10:52:50 +0200 (CEST)
+Message-ID: <4FCC775A.8030905@oxff.net>
+Date: Mon, 04 Jun 2012 10:52:42 +0200
+From: Georg Wicherski <gw@oxff.net>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:12.0) Gecko/20120430 Thunderbird/12.0.1
 MIME-Version: 1.0
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6, seldom 2.4 (older,
-	4)
-X-Received-From: 199.6.154.22
+To: grub-devel@gnu.org
+Subject: Re: grub-efi with latest mac mini
+References: <654DF80AD31A344E93DBCC6280BD6DEF4ADA4F37@NL0230MBX08N1.DIR.slb.com>
+In-Reply-To: <654DF80AD31A344E93DBCC6280BD6DEF4ADA4F37@NL0230MBX08N1.DIR.slb.com>
+X-Enigmail-Version: 1.5pre
+Content-Type: multipart/mixed; boundary="------------060502010107000902060804"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+X-Received-From: 46.4.99.131
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -56,44 +41,79 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 04 Jun 2012 08:13:27 -0000
+X-List-Received-Date: Mon, 04 Jun 2012 09:02:53 -0000
 
-I've been trying to get grub-efi to work with the latest mac mini.
+This is a multi-part message in MIME format.
+--------------060502010107000902060804
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 
-To avoid having no way to boot if I cannot get grub-efi to work, I'm bootin=
-g via rEFIt at the moment.
+On 06/04/2012 10:12 AM, John Frankish wrote:
+> I've been trying to get grub-efi to work with the latest mac mini.
 
-Grub-1.99 is installed to /mnt/sda2/efi/grub, and I can boot grub-efi via t=
-he rEFIt menu, but:
+Assuming that you're speaking about the Mid-2011 Mini that I have.
 
-1. I do not get any screen display until the linux os (3.0.21) starts to bo=
-ot
+> To avoid having no way to boot if I cannot get grub-efi to work, I'm booting via rEFIt at the moment.
 
-2. Once booted, neither the usb mouse nor usb keyboard work
+I simply wrote my GRUB to the EFI FAT partition at BOOTX64.EFI . You can
+then press the right Alt (Gr) key on your keyboard while powering on the
+Mini and select "EFI" from the native boot selection menu, it will then
+launch Grub. Once you feel satisfied with your setup, you can probably
+bless this as the default loader (never tried, not feeling so save yet).
+No need for rEFIt.
+
+My initrd and kernel also reside on the EFI FAT partition, so I don't
+need any FS support but FAT in grub (I have HFS+ for supporting OS X at
+some point, but currently still using the default loader for OS X).
+
+Building Grub 1.99 from source and invoking mkimage.sh from the build
+folder, it'll create my GRUB image with all I need for the Mini. My
+config is attached, too. You just need to substitute XXX with the /
+partition of your Linux and YYY with your kernel version.
 
 
-Grub-efi was installed with:
+Georg
 
-$ x86_64-grub-mkimage -O x86_64-efi -d /usr/local/lib/x86_64-grub/x86_64-ef=
-i -o grub.efi -p "" part_gpt part_msdos hfsplus fat ext2 normal chain boot =
-configfile linux multiboot pci lspci setpci usb_keyboard efi_gop ohci uhci =
-usb video
+--------------060502010107000902060804
+Content-Type: text/plain; charset=UTF-8;
+ name="grub.cfg"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment;
+ filename="grub.cfg"
 
-I've use the following for the display in grub.cfg:
+timeout=1
+default=0
 
-insmod font
-loadfont /efi/grub/unicode.pf2
+insmod efi_gop
 insmod gfxterm
-set gfxmode=3Dauto
-set gfxpayload=3Dkeep
-terminal_output gfxterm
 
-..and since I've used the usb module in grub-mkimage, I would have thought =
-the usb keyboard/mouse would work
+if loadfont ${prefix}/unicode.pf2
+then
+  set gfxmode="1920x1200x32"
+  set gfxpayload=keep
+#  terminal_output gfxterm
+fi
 
-Any pointers would be much appreciated.
+menuentry "Debian Wheezy" {
+  linux ${prefix}/vmlinuz-YYY-amd64 root=/dev/XXX ro quiet splash
+  initrd ${prefix}/initrd.img-YYY-amd64
+  boot
+}
 
-Regards
-John
+menuentry "Reboot" {
+  reboot
+}
 
+--------------060502010107000902060804
+Content-Type: application/x-shellscript;
+ name="mkimage.sh"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment;
+ filename="mkimage.sh"
+
+IyEvYmluL2Jhc2gKCi4vZ3J1Yi1ta2ltYWdlIC1PIHg4Nl82NC1lZmkgLWQgZ3J1Yi1jb3Jl
+IC1vIC4uL2dydWItY29uZmlnL0JPT1RYNjQuRUZJIC1wICcnIHBhcnRfZ3B0IGhmc3BsdXMg
+ZmF0IG5vcm1hbCBjaGFpbiBib290IGNvbmZpZ2ZpbGUgbGludXggbXVsdGlib290IHNlYXJj
+aCBwbmcgcmVib290IGVmaV9nb3AgZ2Z4bWVudSBnZnh0ZXJtCg==
+--------------060502010107000902060804--
 
