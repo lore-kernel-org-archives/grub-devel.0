@@ -1,44 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1SdJEk-0005Eq-5i
-	for mharc-grub-devel@gnu.org; Sat, 09 Jun 2012 06:49:42 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:44092)
+	id 1SdJeQ-0008CH-Je
+	for mharc-grub-devel@gnu.org; Sat, 09 Jun 2012 07:16:14 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:50519)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1SdJEh-0005Ek-Mw
-	for grub-devel@gnu.org; Sat, 09 Jun 2012 06:49:40 -0400
+	(envelope-from <j-frankish@slb.com>) id 1SdJeN-0008Br-9K
+	for grub-devel@gnu.org; Sat, 09 Jun 2012 07:16:12 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1SdJEf-0003Gw-BR
-	for grub-devel@gnu.org; Sat, 09 Jun 2012 06:49:39 -0400
-Received: from mail-wg0-f49.google.com ([74.125.82.49]:56651)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1SdJEf-0003Gk-2U
-	for grub-devel@gnu.org; Sat, 09 Jun 2012 06:49:37 -0400
-Received: by wgbds1 with SMTP id ds1so1190573wgb.30
-	for <grub-devel@gnu.org>; Sat, 09 Jun 2012 03:49:34 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	bh=/xg5WUNWGG7i2vlhbiCCKuZHhz2JgNunTbSr0l2dCFs=;
-	b=XgSo9t4uv3e+BjjCAr66xpfsOdDXke3muaPXzy8LfjPJRAao587X/kyGd+6y3IaTsM
-	1siXiYeBIXgCVFMg9WV3zm0pQ6vLCkDLYgyoGEMHCqb4yu6TnqgMqofu0tNmOfxIMcog
-	R8TsiHQhf7Cs3LZdcdsVQ6lvwLC+2OdWLp8EKWuoe1tU1SyPBNCmWHY7fTztR53rPkjA
-	P04GW/Fu9h66OE5L4/e5r+RbX2+gx7E0aGVVy3TF/dTINuQxjQPLbgojXOTTA632J3Yx
-	Qgo4fknj7R0qIj203kKmFh5C2/JZdgKcLk5tC5IszNvA6V4yPmhYzItEjSIKnBBlfmuh
-	dyLg==
-Received: by 10.216.198.162 with SMTP id v34mr3163316wen.75.1339238974853;
-	Sat, 09 Jun 2012 03:49:34 -0700 (PDT)
-Received: from debian.x201.phnet (42-66.62-81.cust.bluewin.ch. [81.62.66.42])
-	by mx.google.com with ESMTPS id z8sm13100874wiy.1.2012.06.09.03.49.33
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Sat, 09 Jun 2012 03:49:33 -0700 (PDT)
-Message-ID: <4FD32A3B.105@gmail.com>
-Date: Sat, 09 Jun 2012 12:49:31 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:10.0.4) Gecko/20120510 Icedove/10.0.4
-MIME-Version: 1.0
-To: grub-devel@gnu.org
-Subject: Re: FW: grub-efi with latest mac mini
+	(envelope-from <j-frankish@slb.com>) id 1SdJeL-0008JW-El
+	for grub-devel@gnu.org; Sat, 09 Jun 2012 07:16:10 -0400
+Received: from sx003.ddc-nl0105.slb.com ([199.6.154.22]:39539
+	helo=nl0105mta01.mail.slb.com) by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <j-frankish@slb.com>) id 1SdJeL-0008JP-5L
+	for grub-devel@gnu.org; Sat, 09 Jun 2012 07:16:09 -0400
+Received: from nl0105mta01.mail.slb.com (localhost.localdomain [127.0.0.1])
+	by localhost (Postfix) with SMTP id 82CDC590AF2
+	for <grub-devel@gnu.org>; Sat,  9 Jun 2012 11:16:05 +0000 (GMT)
+Received: from NL0230MBX02N1.DIR.slb.com (nl0230mbx02n1.dir.slb.com
+	[199.6.132.7]) (using TLSv1 with cipher AES128-SHA (128/128 bits))
+	(No client certificate requested)
+	by nl0105mta01.mail.slb.com (Postfix) with ESMTPS id 66CB6590B13
+	for <grub-devel@gnu.org>; Sat,  9 Jun 2012 11:16:05 +0000 (GMT)
+Received: from NL0230MBX09N1.DIR.slb.com (199.6.132.21) by
+	NL0230MBX02N1.DIR.slb.com (199.6.132.7) with Microsoft SMTP Server
+	(TLS) id 14.1.270.1; Sat, 9 Jun 2012 13:16:05 +0200
+Received: from NL0230MBX08N1.DIR.slb.com ([169.254.1.98]) by
+	NL0230MBX09N1.DIR.slb.com ([169.254.1.117]) with mapi id 14.01.0270.001;
+	Sat, 9 Jun 2012 13:16:04 +0200
+From: John Frankish <j-frankish@slb.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: RE: FW: grub-efi with latest mac mini
+Thread-Topic: FW: grub-efi with latest mac mini
+Thread-Index: Ac1CJ//BTWXMn7cHSiCTVS1Zbcj+E////0iA///c8ZD/+UD+UIANiB8A//+8GXAADUCVgP//2+Hg///SHwD//qhAAP/9bPIA//qnbSD/9WhjAP/qmicA/9VPCoD/qndpUA==
+Date: Sat, 9 Jun 2012 11:16:04 +0000
+Message-ID: <654DF80AD31A344E93DBCC6280BD6DEF4ADA7583@NL0230MBX08N1.DIR.slb.com>
 References: <654DF80AD31A344E93DBCC6280BD6DEF4ADA4F37@NL0230MBX08N1.DIR.slb.com>
 	<4FCC8675.5050905@gmail.com>
 	<654DF80AD31A344E93DBCC6280BD6DEF4ADA70E5@NL0230MBX08N1.DIR.slb.com>
@@ -52,14 +46,19 @@ References: <654DF80AD31A344E93DBCC6280BD6DEF4ADA4F37@NL0230MBX08N1.DIR.slb.com>
 	<654DF80AD31A344E93DBCC6280BD6DEF4ADA74FC@NL0230MBX08N1.DIR.slb.com>
 	<4FD312D6.1040000@gmail.com>
 	<654DF80AD31A344E93DBCC6280BD6DEF4ADA754D@NL0230MBX08N1.DIR.slb.com>
-In-Reply-To: <654DF80AD31A344E93DBCC6280BD6DEF4ADA754D@NL0230MBX08N1.DIR.slb.com>
-X-Enigmail-Version: 1.4.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig8C75BF399815D5E8E4BEA5DE"
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 74.125.82.49
+	<4FD32A3B.105@gmail.com>
+In-Reply-To: <4FD32A3B.105@gmail.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+x-originating-ip: [199.6.155.15]
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
+MIME-Version: 1.0
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6, seldom 2.4 (older,
+	4)
+X-Received-From: 199.6.154.22
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -72,109 +71,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 09 Jun 2012 10:49:41 -0000
+X-List-Received-Date: Sat, 09 Jun 2012 11:16:12 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig8C75BF399815D5E8E4BEA5DE
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-On 09.06.2012 12:29, John Frankish wrote:
-
->>>>>>>>>> -----Original Message-----
->>>>>>>>>> From: grub-devel-bounces+j-frankish=3Dslb.com@gnu.org
->>>>>>>>>> [mailto:grub-devel-
->>>>>>>>>> bounces+j-frankish=3Dslb.com@gnu.org] On Behalf Of Vladimir 'f=
--
->>>>>>>>>> coder/phcoder' Serbinenko
->>>>>>>>>> Sent: Friday, 08 June, 2012 19:29
->>>>>>>>>> To: grub-devel@gnu.org
->>>>>>>>>> Subject: Re: FW: grub-efi with latest mac mini
->>>>>>>>>>
->>>>>>
->>>>>> What does grub-probe -t fs /boot/grub say Do you run everything as=
-
->>>> root?
->>>>>
->>>>> $ sudo grub-probe -t fs /boot/grub
->>>>> Error: failed to get canonical path of /boot/grub $ sudo grub-probe=
-
->>>>> -t fs /efi/boot
->>>>> Error: failed to get canonical path of /efi/boot
->>>>>
->>>>
->>>> Do you have those directories?
->>>
->>> Yes:
->>> /mnt/sda1/EFI/BOOT (fat)
->>> /mnt/sda2/boot/grub (hfs+)
->>
->> /mnt/sda1/EFI/BOOT isn't /efi/boot.
->=20
-> Agreed, but it didn't find /mnt/sda2/boot/grub either...
->=20
-
-I don't have the exact output for those. Do you still have any problem
-with grub-install.
-
->>>>> Insmod videotest
->>>>> Insmod efi_gop
->>>>> Videotest
->>>>> [drops down a line, but no further output] <ctrl c> Color 0:
->>>>> ff000000 Color 1: ffa80000 ...
->>>>> Color 15: fffefefe
->>>>>
->>>>> Note that the video is output via hdmi -> dvi adapter that came wit=
-h
->>>>> the mac mini
->>>>
->>>> What does "videoinfo" say? Does "videotext" work if you set
->>>> gfxmode=3D"800x600" explicitly? (try other resolutions as well)
->>>>
->>> videoinfo
->>> List of supported video modes:
->>> Legend: mask/position =3D red/green/blue/reserved
->>> Adapter: `EFI GOP driver`:
->>> 0x000 1280 x 1024 x 32 direct color, mask 8/8/8/8 pos: 16/8/0/24
->>>
->>> gfxmode=3D1280x1024x32
->>>
->>
->> But does it make videotest work?
->=20
-> No, same thing - after <ctrl c> I get color 0, etc
->=20
-
-Hm, sounds like there is a firmware bug in GOP. What a surprise.
-
->> USB problem is on Linux side.
->=20
-> A combination of rEFIt/grub classic on the 4th (ext3) partition boots t=
-he same vmlinuz/initrd without problems.
-
-You probably boot in BIOS mode with GRUB Legacy which results in
-completely different hardware init and presence of BIOS tables in
-0xa0000-0x100000 range. This probably makes difference but the issue is
-either Linux or Apple hardware init.
-
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
-
-
---------------enig8C75BF399815D5E8E4BEA5DE
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.12 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iF4EAREKAAYFAk/TKjsACgkQNak7dOguQgnbwgD+NLUHlhcDHtqEXi8a9HrT2HN9
-4fjGmRF/knPOpjAk5d0A/2HqSmPXVwoUGysvBbTcuwKzXB90DKwgQYt1kMy8ay3x
-=Y/oB
------END PGP SIGNATURE-----
-
---------------enig8C75BF399815D5E8E4BEA5DE--
+PiAtLS0tLU9yaWdpbmFsIE1lc3NhZ2UtLS0tLQ0KPiBGcm9tOiBncnViLWRldmVsLWJvdW5jZXMr
+ai1mcmFua2lzaD1zbGIuY29tQGdudS5vcmcgW21haWx0bzpncnViLWRldmVsLQ0KPiBib3VuY2Vz
+K2otZnJhbmtpc2g9c2xiLmNvbUBnbnUub3JnXSBPbiBCZWhhbGYgT2YgVmxhZGltaXIgJ2YtDQo+
+IGNvZGVyL3BoY29kZXInIFNlcmJpbmVua28NCj4gU2VudDogU2F0dXJkYXksIDA5IEp1bmUsIDIw
+MTIgMTQ6NTANCj4gVG86IGdydWItZGV2ZWxAZ251Lm9yZw0KPiBTdWJqZWN0OiBSZTogRlc6IGdy
+dWItZWZpIHdpdGggbGF0ZXN0IG1hYyBtaW5pDQo+ID4+Pj4+PiBXaGF0IGRvZXMgZ3J1Yi1wcm9i
+ZSAtdCBmcyAvYm9vdC9ncnViIHNheSBEbyB5b3UgcnVuIGV2ZXJ5dGhpbmcNCj4gPj4+Pj4+IGFz
+DQo+ID4+Pj4gcm9vdD8NCj4gPj4+Pj4NCj4gPj4+Pj4gJCBzdWRvIGdydWItcHJvYmUgLXQgZnMg
+L2Jvb3QvZ3J1Yg0KPiA+Pj4+PiBFcnJvcjogZmFpbGVkIHRvIGdldCBjYW5vbmljYWwgcGF0aCBv
+ZiAvYm9vdC9ncnViICQgc3Vkbw0KPiA+Pj4+PiBncnViLXByb2JlIC10IGZzIC9lZmkvYm9vdA0K
+PiA+Pj4+PiBFcnJvcjogZmFpbGVkIHRvIGdldCBjYW5vbmljYWwgcGF0aCBvZiAvZWZpL2Jvb3QN
+Cj4gPj4+Pj4NCj4gPj4+Pg0KPiA+Pj4+IERvIHlvdSBoYXZlIHRob3NlIGRpcmVjdG9yaWVzPw0K
+PiA+Pj4NCj4gPj4+IFllczoNCj4gPj4+IC9tbnQvc2RhMS9FRkkvQk9PVCAoZmF0KQ0KPiA+Pj4g
+L21udC9zZGEyL2Jvb3QvZ3J1YiAoaGZzKykNCj4gPj4NCj4gPj4gL21udC9zZGExL0VGSS9CT09U
+IGlzbid0IC9lZmkvYm9vdC4NCj4gPg0KPiA+IEFncmVlZCwgYnV0IGl0IGRpZG4ndCBmaW5kIC9t
+bnQvc2RhMi9ib290L2dydWIgZWl0aGVyLi4uDQo+ID4NCj4gDQo+IEkgZG9uJ3QgaGF2ZSB0aGUg
+ZXhhY3Qgb3V0cHV0IGZvciB0aG9zZS4gRG8geW91IHN0aWxsIGhhdmUgYW55IHByb2JsZW0gd2l0
+aA0KPiBncnViLWluc3RhbGwuDQoNCkkgZGlkbid0IHRyeSBpdCBhZ2FpbiAtIEkgbm90ZSB0aGF0
+IGl0IGRpZCBub3QgY3JlYXRlIC9tbnQvc2RhMS9FRkkvQk9PVC9ncnViL2ZvbnRzLCBub3IgY29w
+eSB1bmljb2RlLnBmMiBpbnRvIC9mb250cw0KDQo+ID4+Pj4+IEluc21vZCB2aWRlb3Rlc3QNCj4g
+Pj4+Pj4gSW5zbW9kIGVmaV9nb3ANCj4gPj4+Pj4gVmlkZW90ZXN0DQo+ID4+Pj4+IFtkcm9wcyBk
+b3duIGEgbGluZSwgYnV0IG5vIGZ1cnRoZXIgb3V0cHV0XSA8Y3RybCBjPiBDb2xvciAwOg0KPiA+
+Pj4+PiBmZjAwMDAwMCBDb2xvciAxOiBmZmE4MDAwMCAuLi4NCj4gPj4+Pj4gQ29sb3IgMTU6IGZm
+ZmVmZWZlDQo+ID4+Pj4+DQo+ID4+Pj4+IE5vdGUgdGhhdCB0aGUgdmlkZW8gaXMgb3V0cHV0IHZp
+YSBoZG1pIC0+IGR2aSBhZGFwdGVyIHRoYXQgY2FtZQ0KPiA+Pj4+PiB3aXRoIHRoZSBtYWMgbWlu
+aQ0KPiA+Pj4+DQo+ID4+Pj4gV2hhdCBkb2VzICJ2aWRlb2luZm8iIHNheT8gRG9lcyAidmlkZW90
+ZXh0IiB3b3JrIGlmIHlvdSBzZXQNCj4gPj4+PiBnZnhtb2RlPSI4MDB4NjAwIiBleHBsaWNpdGx5
+PyAodHJ5IG90aGVyIHJlc29sdXRpb25zIGFzIHdlbGwpDQo+ID4+Pj4NCj4gPj4+IHZpZGVvaW5m
+bw0KPiA+Pj4gTGlzdCBvZiBzdXBwb3J0ZWQgdmlkZW8gbW9kZXM6DQo+ID4+PiBMZWdlbmQ6IG1h
+c2svcG9zaXRpb24gPSByZWQvZ3JlZW4vYmx1ZS9yZXNlcnZlZA0KPiA+Pj4gQWRhcHRlcjogYEVG
+SSBHT1AgZHJpdmVyYDoNCj4gPj4+IDB4MDAwIDEyODAgeCAxMDI0IHggMzIgZGlyZWN0IGNvbG9y
+LCBtYXNrIDgvOC84LzggcG9zOiAxNi84LzAvMjQNCj4gPj4+DQo+ID4+PiBnZnhtb2RlPTEyODB4
+MTAyNHgzMg0KPiA+Pj4NCj4gPj4NCj4gPj4gQnV0IGRvZXMgaXQgbWFrZSB2aWRlb3Rlc3Qgd29y
+az8NCj4gPg0KPiA+IE5vLCBzYW1lIHRoaW5nIC0gYWZ0ZXIgPGN0cmwgYz4gSSBnZXQgY29sb3Ig
+MCwgZXRjDQo+ID4NCj4gDQo+IEhtLCBzb3VuZHMgbGlrZSB0aGVyZSBpcyBhIGZpcm13YXJlIGJ1
+ZyBpbiBHT1AuIFdoYXQgYSBzdXJwcmlzZS4NCg0KaW5zbW9kIGZvbnQNCmxvYWRmb250IHVuaWNv
+ZGUNCnNldCBkZWJ1Zz12aWRlbw0KdmlkZW90ZXN0DQp2aWRlby9lZmlfZ29wLmMgMzg4OiBHT1A6
+IGtlZXBpbmcgbW9kZSAwDQp2aWRlby9lZmlfZ29wLmMgNDk2OiBHT1A6IGluaXRpYWxpemluZyBG
+QiBAIDB4OTEwMDAwMDAgMTI4MHgxMDI0eDMyDQp2aWRlby9lZmlfZ29wLmMgNTIxOiBHT1A6IHN1
+Y2Nlc3MNCjxjdHJsIGM+DQpjb2xvciAwLi4uDQoNCj4gPj4gVVNCIHByb2JsZW0gaXMgb24gTGlu
+dXggc2lkZS4NCj4gPg0KPiA+IEEgY29tYmluYXRpb24gb2YgckVGSXQvZ3J1YiBjbGFzc2ljIG9u
+IHRoZSA0dGggKGV4dDMpIHBhcnRpdGlvbiBib290cyB0aGUNCj4gc2FtZSB2bWxpbnV6L2luaXRy
+ZCB3aXRob3V0IHByb2JsZW1zLg0KPiANCj4gWW91IHByb2JhYmx5IGJvb3QgaW4gQklPUyBtb2Rl
+IHdpdGggR1JVQiBMZWdhY3kgd2hpY2ggcmVzdWx0cyBpbg0KPiBjb21wbGV0ZWx5IGRpZmZlcmVu
+dCBoYXJkd2FyZSBpbml0IGFuZCBwcmVzZW5jZSBvZiBCSU9TIHRhYmxlcyBpbg0KPiAweGEwMDAw
+LTB4MTAwMDAwIHJhbmdlLiBUaGlzIHByb2JhYmx5IG1ha2VzIGRpZmZlcmVuY2UgYnV0IHRoZSBp
+c3N1ZSBpcw0KPiBlaXRoZXIgTGludXggb3IgQXBwbGUgaGFyZHdhcmUgaW5pdC4NCj4gDQpJIG5v
+dGUgdGhlIGhkIGNvbnRyb2xsZXIgZG9lcyBub3Qgc3RhcnQgaW4gYWhjaSBtb2RlIHdpdGggZ3J1
+YiBsZWdhY3ksIGJ1dCBvdGhlcndpc2UgT0suDQoNClNob3VsZCB0aGUgZmFrZWJpb3MgY29tbWFu
+ZCBoZWxwIHdpdGggZ3J1YjItZWZpPw0K
 
