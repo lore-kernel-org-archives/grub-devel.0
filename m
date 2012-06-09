@@ -1,55 +1,45 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1SdQ2V-0002HW-Kg
-	for mharc-grub-devel@gnu.org; Sat, 09 Jun 2012 14:05:31 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:35975)
-	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lists@colorremedies.com>) id 1SdQ2T-0002HP-Nd
-	for grub-devel@gnu.org; Sat, 09 Jun 2012 14:05:30 -0400
+	id 1SdQcK-0000KC-Bs
+	for mharc-grub-devel@gnu.org; Sat, 09 Jun 2012 14:42:32 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:50824)
+	by lists.gnu.org with esmtp (Exim 4.71) (envelope-from <gw@oxff.net>)
+	id 1SdQcI-0000K4-1v
+	for grub-devel@gnu.org; Sat, 09 Jun 2012 14:42:31 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <lists@colorremedies.com>) id 1SdQ2S-0001SM-7t
-	for grub-devel@gnu.org; Sat, 09 Jun 2012 14:05:29 -0400
-Received: from qmta03.emeryville.ca.mail.comcast.net ([76.96.30.32]:58380)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lists@colorremedies.com>) id 1SdQ2R-0001Rv-Uz
-	for grub-devel@gnu.org; Sat, 09 Jun 2012 14:05:28 -0400
-Received: from omta19.emeryville.ca.mail.comcast.net ([76.96.30.76])
-	by qmta03.emeryville.ca.mail.comcast.net with comcast
-	id LJ4V1j0071eYJf8A3J5S4S; Sat, 09 Jun 2012 18:05:26 +0000
-Received: from mingisapsycho.hsd1.co.comcast.net ([75.70.181.10])
-	by omta19.emeryville.ca.mail.comcast.net with comcast
-	id LJ5Q1j00K0DrjNr01J5RVM; Sat, 09 Jun 2012 18:05:26 +0000
-Content-Type: text/plain; charset=us-ascii
-Mime-Version: 1.0 (Apple Message framework v1278)
+	(envelope-from <gw@oxff.net>) id 1SdQcG-0008JM-DE
+	for grub-devel@gnu.org; Sat, 09 Jun 2012 14:42:29 -0400
+Received: from oxff.net ([46.4.99.131]:44290)
+	by eggs.gnu.org with esmtp (Exim 4.71) (envelope-from <gw@oxff.net>)
+	id 1SdQcG-0008J2-6i
+	for grub-devel@gnu.org; Sat, 09 Jun 2012 14:42:28 -0400
+Received: from [192.168.178.25] (koln-4db4c7ae.pool.mediaWays.net
+	[77.180.199.174]) by oxff.net (Postfix) with ESMTPSA id BF24F1F4090
+	for <grub-devel@gnu.org>; Sat,  9 Jun 2012 20:42:32 +0200 (CEST)
+Message-ID: <4FD39912.9020601@oxff.net>
+Date: Sat, 09 Jun 2012 20:42:26 +0200
+From: Georg Wicherski <gw@oxff.net>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:12.0) Gecko/20120430 Thunderbird/12.0.1
+MIME-Version: 1.0
+To: grub-devel@gnu.org
 Subject: Re: grub-efi with latest mac mini
-From: Chris Murphy <lists@colorremedies.com>
-In-Reply-To: <654DF80AD31A344E93DBCC6280BD6DEF4ADA75C4@NL0230MBX08N1.DIR.slb.com>
-Date: Sat, 9 Jun 2012 12:05:27 -0600
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <426768EA-C6F3-4C4B-A083-C935DBE6A889@colorremedies.com>
 References: <654DF80AD31A344E93DBCC6280BD6DEF4ADA4F37@NL0230MBX08N1.DIR.slb.com>
 	<4FCC8675.5050905@gmail.com>
 	<654DF80AD31A344E93DBCC6280BD6DEF4ADA70E5@NL0230MBX08N1.DIR.slb.com>
 	<4FD21A3E.7040901@gmail.com>
 	<654DF80AD31A344E93DBCC6280BD6DEF4ADA7276@NL0230MBX08N1.DIR.slb.com>
-	<4FD23A37.9010503@gmail.com>
-	<654DF80AD31A344E93DBCC6280BD6DEF4ADA72A1@NL0230MBX08N1.DIR.slb.com>
-	<4FD24266.105@gmail.com>
-	<654DF80AD31A344E93DBCC6280BD6DEF4ADA74C1@NL0230MBX08N1.DIR.slb.com>
-	<4FD2FDEC.8020102@gmail.com>
-	<654DF80AD31A344E93DBCC6280BD6DEF4ADA74FC@NL0230MBX08N1.DIR.slb.com>
-	<4FD312D6.1040000@gmail.com>
-	<654DF80AD31A344E93DBCC6280BD6DEF4ADA754D@NL0230MBX08N1.DIR.slb.com>
-	<4FD32A3B.105@gmail.com>
-	<654DF80AD31A344E93DBCC6280BD6DEF4ADA7583@NL0230MBX08N1.DIR.slb.com>
-	<4FD331BA.8090908@gmail.com>
-	<654DF80AD31A344E93DBCC6280BD6DEF4ADA75A6@NL0230MBX08N1.DIR.slb.com>
-	<4FD33AC7.4030701@gmail.com>
-	<654DF80AD31A344E93DBCC6280BD6DEF4ADA75C4@NL0230MBX08N1.DIR.slb.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-X-Mailer: Apple Mail (2.1278)
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 76.96.30.32
+	<CAAgMG9zG+WHDHJnyVSh0Ov7E+ZGeP0zCGt1mjRPado2SkS7FEg@mail.gmail.com>
+	<2B404D24-6760-4E33-A174-242BEF55C4F2@colorremedies.com>
+	<4FD25A18.1070207@oxff.net>
+	<B5D9ABA0-5372-46EB-982C-5991C7E47A59@colorremedies.com>
+	<4FD33C9D.1000503@oxff.net>
+	<B26CC082-136F-409F-B094-154E58FC6C03@colorremedies.com>
+In-Reply-To: <B26CC082-136F-409F-B094-154E58FC6C03@colorremedies.com>
+X-Enigmail-Version: 1.5pre
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+X-Received-From: 46.4.99.131
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,18 +52,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 09 Jun 2012 18:05:31 -0000
+X-List-Received-Date: Sat, 09 Jun 2012 18:42:31 -0000
 
+Haters gonna hate! ;)
 
-On Jun 9, 2012, at 6:09 AM, John Frankish wrote:
->>=20
-> Well 3.0.21 is more recent than the hardware, but OK.
+On 06/09/2012 08:02 PM, Chris Murphy wrote:
+> dmesg | grep -i efi
 
-Means nothing, sorry. I'm running 3.3.7 and it still does not properly =
-deal with MacbookPro 8,2 Radeon video when booting in EFI mode, even =
-though that model is over 1 year old. And it was only recently with a =
-3.3.0 kernel that I could EFI boot a Macbook Pro 4,1 due to memory/VBIOS =
-corruption for Nvidia graphics. That hardware is, what, four years old?
-
-Chris Murphy=
+$ dmegs | egrep 'EFI|debian' | head -n5
+[    0.000000] Linux version ???-amd64 (Debian ???)
+(debian-kernel@lists.debian.org) (gcc version 4.6.3 (Debian 4.6.3-1) )
+#1 SMP Fri Apr 6 05:01:55 UTC 2012
+[    0.000000] Command line:
+BOOT_IMAGE=(hd0,gpt1)/EFI/BOOT/vmlinuz-???-amd64
+root=/dev/mapper/ssda-root ro quiet splash
+[    0.000000] EFI v1.10 by Apple
+[    0.000000] Kernel-defined memdesc doesn't match the one from EFI!
+[    0.000000] EFI: mem00: type=7, attr=0x80000000000000f,
+range=[0x0000000000000000-0x000000000008e000) (0MB)
 
