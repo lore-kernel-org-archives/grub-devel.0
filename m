@@ -1,28 +1,31 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1SdSeX-0008NY-8g
-	for mharc-grub-devel@gnu.org; Sat, 09 Jun 2012 16:52:57 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:37723)
-	by lists.gnu.org with esmtp (Exim 4.71) (envelope-from <gw@oxff.net>)
-	id 1SdSeU-0008Mn-ST
-	for grub-devel@gnu.org; Sat, 09 Jun 2012 16:52:55 -0400
+	id 1Sdnxc-0006gG-2J
+	for mharc-grub-devel@gnu.org; Sun, 10 Jun 2012 15:38:04 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:53256)
+	by lists.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <lists@colorremedies.com>) id 1SdnxY-0006f1-MX
+	for grub-devel@gnu.org; Sun, 10 Jun 2012 15:38:02 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <gw@oxff.net>) id 1SdSeT-0008Fd-9Y
-	for grub-devel@gnu.org; Sat, 09 Jun 2012 16:52:54 -0400
-Received: from oxff.net ([46.4.99.131]:59761)
-	by eggs.gnu.org with esmtp (Exim 4.71) (envelope-from <gw@oxff.net>)
-	id 1SdSeT-0008FO-3M
-	for grub-devel@gnu.org; Sat, 09 Jun 2012 16:52:53 -0400
-Received: from [192.168.178.25] (koln-4db4c7ae.pool.mediaWays.net
-	[77.180.199.174]) by oxff.net (Postfix) with ESMTPSA id 65CF11F4090
-	for <grub-devel@gnu.org>; Sat,  9 Jun 2012 22:52:58 +0200 (CEST)
-Message-ID: <4FD3B7A3.6060605@oxff.net>
-Date: Sat, 09 Jun 2012 22:52:51 +0200
-From: Georg Wicherski <gw@oxff.net>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:12.0) Gecko/20120430 Thunderbird/12.0.1
-MIME-Version: 1.0
-To: grub-devel@gnu.org
+	(envelope-from <lists@colorremedies.com>) id 1SdnxX-0002Dm-3E
+	for grub-devel@gnu.org; Sun, 10 Jun 2012 15:38:00 -0400
+Received: from qmta03.emeryville.ca.mail.comcast.net ([76.96.30.32]:48729)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <lists@colorremedies.com>) id 1SdnxW-0002Dc-QX
+	for grub-devel@gnu.org; Sun, 10 Jun 2012 15:37:59 -0400
+Received: from omta15.emeryville.ca.mail.comcast.net ([76.96.30.71])
+	by qmta03.emeryville.ca.mail.comcast.net with comcast
+	id LjdL1j0031Y3wxoA3jdvyD; Sun, 10 Jun 2012 19:37:55 +0000
+Received: from mingisapsycho.hsd1.co.comcast.net ([75.70.181.10])
+	by omta15.emeryville.ca.mail.comcast.net with comcast
+	id Ljds1j00Y0DrjNr8bjdux8; Sun, 10 Jun 2012 19:37:55 +0000
+Content-Type: text/plain; charset=us-ascii
+Mime-Version: 1.0 (Apple Message framework v1278)
 Subject: Re: grub-efi with latest mac mini
+From: Chris Murphy <lists@colorremedies.com>
+In-Reply-To: <4FD3B7A3.6060605@oxff.net>
+Date: Sun, 10 Jun 2012 13:37:54 -0600
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <75B25AD9-04D4-42C3-A195-428CB3C04370@colorremedies.com>
 References: <654DF80AD31A344E93DBCC6280BD6DEF4ADA4F37@NL0230MBX08N1.DIR.slb.com>
 	<4FCC8675.5050905@gmail.com>
 	<654DF80AD31A344E93DBCC6280BD6DEF4ADA70E5@NL0230MBX08N1.DIR.slb.com>
@@ -36,12 +39,12 @@ References: <654DF80AD31A344E93DBCC6280BD6DEF4ADA4F37@NL0230MBX08N1.DIR.slb.com>
 	<B26CC082-136F-409F-B094-154E58FC6C03@colorremedies.com>
 	<4FD39912.9020601@oxff.net>
 	<8FD04342-7C4F-42F3-9895-063BE3EADAD7@colorremedies.com>
-In-Reply-To: <8FD04342-7C4F-42F3-9895-063BE3EADAD7@colorremedies.com>
-X-Enigmail-Version: 1.5pre
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 46.4.99.131
+	<4FD3B7A3.6060605@oxff.net>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+X-Mailer: Apple Mail (2.1278)
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 76.96.30.32
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -54,14 +57,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 09 Jun 2012 20:52:56 -0000
+X-List-Received-Date: Sun, 10 Jun 2012 19:38:03 -0000
 
-On 06/09/2012 09:19 PM, Chris Murphy wrote:
-> Usually there's a ton of EFI related stuff with an EFI boot. Dozens of lines. But that the kernel memdesc doesn't match EFI's is a pretty good sign it's an EFI boot.
 
-I guess that's related to `head -n5`. ;)
+On Jun 9, 2012, at 2:52 PM, Georg Wicherski wrote:
+>=20
+>=20
+>> And what model hardware is this? And what Linux kernel version?
+>=20
+> Why does it matter? It works. :)
 
-> And what model hardware is this? And what Linux kernel version?
+It's irritating when people answer simple questions with irrelevant =
+questions.
 
-Why does it matter? It works. :)
+It matters because usually it does not work. Only until recently have =
+Macs been EFI booting instead of depending on the CSM, like when booting =
+Windows. So it's nice to know what machines can do this and which one's =
+can't. It's not universally working.=20
+
+Chris Murphy
+
+
 
