@@ -1,42 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1SehfP-0000OT-O0
-	for mharc-grub-devel@gnu.org; Wed, 13 Jun 2012 03:06:59 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:34096)
+	id 1SewGr-0001Dv-UO
+	for mharc-grub-devel@gnu.org; Wed, 13 Jun 2012 18:42:37 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:51428)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <fangyanxiang@gmail.com>) id 1Seekr-0003Ym-JU
-	for Grub-devel@gnu.org; Wed, 13 Jun 2012 00:00:26 -0400
+	(envelope-from <rmabee@comcast.net>) id 1SewGp-0001Ct-7X
+	for grub-devel@gnu.org; Wed, 13 Jun 2012 18:42:36 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <fangyanxiang@gmail.com>) id 1Seekp-0003F8-Tl
-	for Grub-devel@gnu.org; Wed, 13 Jun 2012 00:00:25 -0400
-Received: from mail-gh0-f169.google.com ([209.85.160.169]:38880)
+	(envelope-from <rmabee@comcast.net>) id 1SewGn-00083L-2n
+	for grub-devel@gnu.org; Wed, 13 Jun 2012 18:42:34 -0400
+Received: from qmta12.westchester.pa.mail.comcast.net ([76.96.59.227]:52642)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <fangyanxiang@gmail.com>) id 1Seekp-0003Ep-NC
-	for Grub-devel@gnu.org; Wed, 13 Jun 2012 00:00:23 -0400
-Received: by ghrr18 with SMTP id r18so85601ghr.0
-	for <Grub-devel@gnu.org>; Tue, 12 Jun 2012 21:00:20 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:date:message-id:subject:from:to:content-type;
-	bh=oDPhWLW/NjT4B7S8wLyyq1YpJkC8QdfkJVibPWKcio4=;
-	b=SIh49YVt/Pf9wEi+ryKa+adse0uU0RFs2wk+PJaA445+jggsLQaCgSl1COVXjFcV5N
-	uS+iMjVy5sRGhLUe5IfOq0kdST58a6m7EES0VQCXYt6X+jvT1VeRJwB3bSOg+egjTdtI
-	AFsqTw+ON9fXLd88m1svBZgIBOpyTOsuYGoOfz6jBQeGuuGirY4VityKjHFglDDJg0fz
-	ot3mOggzYLd7uEl21gY+UHiSSkWzqcRX1r4ac6I+GrFR6CUPc9394yac9QD/kNn+sRTn
-	Mhr/lrnZRVABJzwpesilRR1H1hOhxstSZ5iY/NMV6ixypSSEAi1Xu8SWvFSwGqgsTHq4
-	Aqwg==
+	(envelope-from <rmabee@comcast.net>) id 1SewGm-00082h-VF
+	for grub-devel@gnu.org; Wed, 13 Jun 2012 18:42:32 -0400
+Received: from omta21.westchester.pa.mail.comcast.net ([76.96.62.72])
+	by qmta12.westchester.pa.mail.comcast.net with comcast
+	id MyPD1j0011ZXKqc5CyiW4N; Wed, 13 Jun 2012 22:42:30 +0000
+Received: from [192.168.1.101] ([24.63.69.222])
+	by omta21.westchester.pa.mail.comcast.net with comcast
+	id MyiW1j00V4nkFao3hyiX7x; Wed, 13 Jun 2012 22:42:31 +0000
+Message-ID: <4FD91756.9080200@comcast.net>
+Date: Wed, 13 Jun 2012 18:42:30 -0400
+From: Robert Mabee <rmabee@comcast.net>
+User-Agent: Mozilla/5.0 (X11; Linux i686;
+	rv:12.0) Gecko/20120430 Thunderbird/12.0.1
 MIME-Version: 1.0
-Received: by 10.50.182.231 with SMTP id eh7mr9716001igc.42.1339560020673; Tue,
-	12 Jun 2012 21:00:20 -0700 (PDT)
-Received: by 10.231.238.73 with HTTP; Tue, 12 Jun 2012 21:00:20 -0700 (PDT)
-Date: Wed, 13 Jun 2012 12:00:20 +0800
-Message-ID: <CADoB5KFaAsHLwcKZvJopybO1J9yP5QASpZFfYjTVsX1krxgvjQ@mail.gmail.com>
-Subject: EHCI return GRUB_USB_ERR_TIMEOUT in grub_usb_device_initialize.
-From: yanxiang fang <fangyanxiang@gmail.com>
-To: christer@weinigel.se, Grub-devel@gnu.org
-Content-Type: multipart/alternative; boundary=14dae93406eb3004b704c2529faf
+To: grub-devel@gnu.org
+Subject: Re: [PATCH] '.' causes wildcard expansion
+References: <4FD59694.3080600@comcast.net>
+In-Reply-To: <4FD59694.3080600@comcast.net>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 209.85.160.169
-X-Mailman-Approved-At: Wed, 13 Jun 2012 03:06:56 -0400
+X-Received-From: 76.96.59.227
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -49,33 +45,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 13 Jun 2012 04:00:26 -0000
+X-List-Received-Date: Wed, 13 Jun 2012 22:42:36 -0000
 
---14dae93406eb3004b704c2529faf
-Content-Type: text/plain; charset=ISO-8859-1
+Having second thoughts.  Where I suggested taking out this call
 
-Hi, Vladimir Serbinenko.
+> -      else if (isregexop (ch))
+> +      else if (ch == '*')    /* only wildcard currently implemented */
+I should have just taken the extraneous '.' out of isregexop.  That would
+make it slightly simpler to add the remaining shell wildcards ('?' and '[')
+when desired.
 
-I used the ehci driver in grub2. It got a error code
-GRUB_USB_ERR_TIMEOUT when calling "grub_usb_device_initialize" (in
-grub_usb_hub_add_dev). I have run it many times, and get the same
-error code. Is this a bug?
+'[' already works, if there's also a * to trigger expansion, with the small
+bug that special chars within [] still get escaped or translated so the set
+may include an unexpected '.' or '\'.
 
+Other regex chars also work, which probably should be counted as a
+bug.  I assume the eventual goal is to behave just like a common shell.
 
-Best regards.
-
-Frank.
-
---14dae93406eb3004b704c2529faf
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-
-<pre><pre>Hi, Vladimir Serbinenko.</pre><pre>I used the ehci driver in grub=
-2. It got a error code GRUB_USB_ERR_TIMEOUT when calling &quot;grub_usb_dev=
-ice_initialize&quot; (in grub_usb_hub_add_dev). I have run it many times, a=
-nd get the same error code. Is this a bug?</pre>
-<pre><br></pre><pre>Best regards.</pre><pre>Frank.</pre>
-</pre>
-
---14dae93406eb3004b704c2529faf--
 
