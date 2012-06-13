@@ -1,38 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1SewGr-0001Dv-UO
-	for mharc-grub-devel@gnu.org; Wed, 13 Jun 2012 18:42:37 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:51428)
+	id 1SewUC-0002p7-VD
+	for mharc-grub-devel@gnu.org; Wed, 13 Jun 2012 18:56:24 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:39447)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <rmabee@comcast.net>) id 1SewGp-0001Ct-7X
-	for grub-devel@gnu.org; Wed, 13 Jun 2012 18:42:36 -0400
+	(envelope-from <j-frankish@slb.com>) id 1SewUB-0002ol-3p
+	for grub-devel@gnu.org; Wed, 13 Jun 2012 18:56:24 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <rmabee@comcast.net>) id 1SewGn-00083L-2n
-	for grub-devel@gnu.org; Wed, 13 Jun 2012 18:42:34 -0400
-Received: from qmta12.westchester.pa.mail.comcast.net ([76.96.59.227]:52642)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <rmabee@comcast.net>) id 1SewGm-00082h-VF
-	for grub-devel@gnu.org; Wed, 13 Jun 2012 18:42:32 -0400
-Received: from omta21.westchester.pa.mail.comcast.net ([76.96.62.72])
-	by qmta12.westchester.pa.mail.comcast.net with comcast
-	id MyPD1j0011ZXKqc5CyiW4N; Wed, 13 Jun 2012 22:42:30 +0000
-Received: from [192.168.1.101] ([24.63.69.222])
-	by omta21.westchester.pa.mail.comcast.net with comcast
-	id MyiW1j00V4nkFao3hyiX7x; Wed, 13 Jun 2012 22:42:31 +0000
-Message-ID: <4FD91756.9080200@comcast.net>
-Date: Wed, 13 Jun 2012 18:42:30 -0400
-From: Robert Mabee <rmabee@comcast.net>
-User-Agent: Mozilla/5.0 (X11; Linux i686;
-	rv:12.0) Gecko/20120430 Thunderbird/12.0.1
+	(envelope-from <j-frankish@slb.com>) id 1SewU9-0002xY-1E
+	for grub-devel@gnu.org; Wed, 13 Jun 2012 18:56:22 -0400
+Received: from sx003.ddc-nl0105.slb.com ([199.6.154.22]:33189
+	helo=nl0105mta01.mail.slb.com) by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <j-frankish@slb.com>) id 1SewU8-0002sR-O3
+	for grub-devel@gnu.org; Wed, 13 Jun 2012 18:56:20 -0400
+Received: from nl0105mta01.mail.slb.com (localhost.localdomain [127.0.0.1])
+	by localhost (Postfix) with SMTP id A7CC8590B29
+	for <grub-devel@gnu.org>; Wed, 13 Jun 2012 22:55:56 +0000 (GMT)
+Received: from NL0230MBX01N2.DIR.slb.com (nl0230mbx01n2.dir.slb.com
+	[199.6.133.5]) (using TLSv1 with cipher AES128-SHA (128/128 bits))
+	(No client certificate requested)
+	by nl0105mta01.mail.slb.com (Postfix) with ESMTPS id 993675908C4
+	for <grub-devel@gnu.org>; Wed, 13 Jun 2012 22:55:56 +0000 (GMT)
+Received: from NL0230MBX09N1.DIR.slb.com (199.6.132.21) by
+	NL0230MBX01N2.DIR.slb.com (199.6.133.5) with Microsoft SMTP Server
+	(TLS) id 14.1.270.1; Thu, 14 Jun 2012 00:55:56 +0200
+Received: from NL0230MBX08N1.DIR.slb.com ([169.254.1.98]) by
+	NL0230MBX09N1.DIR.slb.com ([169.254.1.117]) with mapi id 14.01.0270.001;
+	Thu, 14 Jun 2012 00:55:56 +0200
+From: John Frankish <j-frankish@slb.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: RE: Boot dell in uefi mode from usb stick
+Thread-Topic: Boot dell in uefi mode from usb stick
+Thread-Index: Ac1IOsWS255Yr0TuSX+vHWPaDK6nEQAeZaRwAECOL8A=
+Date: Wed, 13 Jun 2012 22:55:55 +0000
+Message-ID: <654DF80AD31A344E93DBCC6280BD6DEF4ADA92CD@NL0230MBX08N1.DIR.slb.com>
+References: <654DF80AD31A344E93DBCC6280BD6DEF4ADA8783@NL0230MBX08N1.DIR.slb.com>
+	<959D45574D89AF41A9DADF6F446A2E9A2AE56AE5A8@AUSX7MCPS310.AMER.DELL.COM>
+In-Reply-To: <959D45574D89AF41A9DADF6F446A2E9A2AE56AE5A8@AUSX7MCPS310.AMER.DELL.COM>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+x-originating-ip: [199.6.133.110]
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Subject: Re: [PATCH] '.' causes wildcard expansion
-References: <4FD59694.3080600@comcast.net>
-In-Reply-To: <4FD59694.3080600@comcast.net>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 76.96.59.227
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6, seldom 2.4 (older,
+	4)
+X-Received-From: 199.6.154.22
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -45,21 +59,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 13 Jun 2012 22:42:36 -0000
+X-List-Received-Date: Wed, 13 Jun 2012 22:56:24 -0000
 
-Having second thoughts.  Where I suggested taking out this call
+> > -----Original Message-----
+> > From: grub-devel-bounces+stuart_hayes=3Ddell.com@gnu.org [mailto:grub-
+> > devel-bounces+stuart_hayes=3Ddell.com@gnu.org] On Behalf Of John
+> > devel-bounces+Frankish
+> > Sent: Monday, June 11, 2012 8:38 PM
+> > To: grub-devel@gnu.org
+> > Subject: Boot dell in uefi mode from usb stick
+> >
+> > I'm not sure if this is possible, but I've been trying to boot a dell
+> > laptop (latitude e6220) in uefi mode from a usb stick without success.
+> >
+> > Using:
+> >
+> > $ sudo grub-install --target=3Dx86_64-efi --boot-directory=3D/mnt/sdc1/=
+efi
+> > --removable Installation finished. No error reported.
+> >
+> > ..but on booting the dell in uefi mode, no bootable device is found.
+> > Needless to say, it will boot from a usb stick in legacy bios mode.
+> >
+> > Does anybody know if the above is possible?
+> >
+> >
+> On a USB stick, the grub executable might need to be at exactly
+> /EFI/BOOT/BOOTx64.EFI (and the partition must be FAT of course).  See
+> section 3.4.1.1 of the UEFI 2.1 spec.  You could probably just copy the g=
+rub
+> executable to that location from wherever it is.
+>=20
+>=20
+In fact the issue seems to have been that the usb stick was partitioned wit=
+h fdisk.
 
-> -      else if (isregexop (ch))
-> +      else if (ch == '*')    /* only wildcard currently implemented */
-I should have just taken the extraneous '.' out of isregexop.  That would
-make it slightly simpler to add the remaining shell wildcards ('?' and '[')
-when desired.
+When I used gdisk to partition the usb stick, grub automatically created BO=
+OTX64.EFI, rather than grub.efi, and the
+usb stick was recognized in uefi boot.
 
-'[' already works, if there's also a * to trigger expansion, with the small
-bug that special chars within [] still get escaped or translated so the set
-may include an unexpected '.' or '\'.
-
-Other regex chars also work, which probably should be counted as a
-bug.  I assume the eventual goal is to behave just like a common shell.
-
+Thanks for the suggestion
 
