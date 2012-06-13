@@ -1,45 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1SeVy6-00026Y-TD
-	for mharc-grub-devel@gnu.org; Tue, 12 Jun 2012 14:37:30 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:54257)
+	id 1SehFu-0003SZ-JM
+	for mharc-grub-devel@gnu.org; Wed, 13 Jun 2012 02:40:38 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:46723)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jordan.uggla@gmail.com>) id 1SeVy1-0001zC-KM
-	for grub-devel@gnu.org; Tue, 12 Jun 2012 14:37:29 -0400
+	(envelope-from <fangyanxiang@gmail.com>) id 1SehFn-0003Rf-G4
+	for Grub-devel@gnu.org; Wed, 13 Jun 2012 02:40:37 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jordan.uggla@gmail.com>) id 1SeVxz-0005Y5-VO
-	for grub-devel@gnu.org; Tue, 12 Jun 2012 14:37:25 -0400
-Received: from mail-ob0-f169.google.com ([209.85.214.169]:44201)
+	(envelope-from <fangyanxiang@gmail.com>) id 1SehFi-0003Gf-Tb
+	for Grub-devel@gnu.org; Wed, 13 Jun 2012 02:40:31 -0400
+Received: from mail-gg0-f169.google.com ([209.85.161.169]:44081)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jordan.uggla@gmail.com>)
-	id 1SeVxv-0005PI-Vg; Tue, 12 Jun 2012 14:37:20 -0400
-Received: by obbwd18 with SMTP id wd18so12089865obb.0
-	for <multiple recipients>; Tue, 12 Jun 2012 11:37:16 -0700 (PDT)
+	(envelope-from <fangyanxiang@gmail.com>) id 1SehFi-0003Ga-Mo
+	for Grub-devel@gnu.org; Wed, 13 Jun 2012 02:40:26 -0400
+Received: by ggm4 with SMTP id 4so163279ggm.0
+	for <Grub-devel@gnu.org>; Tue, 12 Jun 2012 23:40:24 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
-	:cc:content-type;
-	bh=zxp0K2134BegV/L0JWfAvjH7a0uOWDS4h13+1I2wFNo=;
-	b=N5rQ4i4l0u7ulQZP6MYvFB+q3oGw/pDGiZJfu238vHcioGJSaCYYl9wj+MAlXy9Rpg
-	BEpO5XnFhT1CLjF9QwP9uj6iq2I1Wrs4l3u/8D2pGUPeqe5XCwO5AryvbsYo/8Qhkwgj
-	slfe4TQjOjRpn6vJSfICn7wWexKzdgJSv+4trMfqgakmg4pzgQEW81Sgi9wVZCuWa1aO
-	jGWRixTEN8yo8/Xru3RyUyC7sUdo18nY2by6gjBPt/wDxZzgHWCbYRNRBON7IJgXT2O4
-	BTFcdC62W9K4GdoUP6KQu82CEXYdEMYP3TLoSh/tI9JjfmNRTPNZOfjZYZBKCy5v04ge
-	TFEQ==
-Received: by 10.182.113.97 with SMTP id ix1mr21576815obb.79.1339526236360;
-	Tue, 12 Jun 2012 11:37:16 -0700 (PDT)
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	bh=KtYwbq2pmCyt9NcsxszQCyKi6e2K/mo6DMWtlkjJbsk=;
+	b=Ym5OHhAUC2CK1mOwOmh3cRnmY5p9lLeog8KpcJcJIf/CGSbXyZc+lpv4y6LdrVEPi/
+	tHpIWlK/BRi6hXhqMkeX+9AWf8fzIOVIxXOgnWtbBgTUN4d6cXZPAtgxZSWNNNAui+RC
+	ILYr2JMEULolQbJR4yCKuY+8XuSW/NiLADUOt0zVhg2ZWEqFfRetrdoWOEaRhRIwzbrv
+	xwPIifkBTfx+l4tkZJ1Dy+csIey+B9wjcHNdScm/ySyGc9lKBrvRuBYgI1T3yt7+Rbxz
+	N+sOrpYUvCym/JOICsFNxMic3OHrICkSPou8Y5xIWu9lOnch9uMZfpKHweYyiGl1oT7h
+	ZwsQ==
 MIME-Version: 1.0
-Received: by 10.182.77.161 with HTTP; Tue, 12 Jun 2012 11:36:36 -0700 (PDT)
-In-Reply-To: <654DF80AD31A344E93DBCC6280BD6DEF4ADA8783@NL0230MBX08N1.DIR.slb.com>
-References: <654DF80AD31A344E93DBCC6280BD6DEF4ADA8783@NL0230MBX08N1.DIR.slb.com>
-From: Jordan Uggla <jordan.uggla@gmail.com>
-Date: Tue, 12 Jun 2012 11:36:36 -0700
-Message-ID: <CAHh2SORbA7KpxJ4_NrxQ44x-btJK+LMRoT7vrdY4U8CNkgRoWw@mail.gmail.com>
-Subject: Re: Boot dell in uefi mode from usb stick
-To: The development of GNU GRUB <grub-devel@gnu.org>, j-frankish@slb.com
-Content-Type: text/plain; charset=ISO-8859-1
+Received: by 10.50.237.9 with SMTP id uy9mr9944774igc.40.1339569624652; Tue,
+	12 Jun 2012 23:40:24 -0700 (PDT)
+Received: by 10.231.238.73 with HTTP; Tue, 12 Jun 2012 23:40:24 -0700 (PDT)
+Date: Wed, 13 Jun 2012 14:40:24 +0800
+Message-ID: <CADoB5KEDRPzByaynLZdpeYk6n6d3ufdL5qeNicNFUTuGQ5OSAA@mail.gmail.com>
+Subject: EHCI return GRUB_USB_ERR_TIMEOUT in grub_usb_device_initialize.
+From: yanxiang fang <fangyanxiang@gmail.com>
+To: Grub-devel@gnu.org
+Content-Type: multipart/alternative; boundary=f46d044786eda11ba504c254db21
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 209.85.214.169
-Cc: help-grub <help-grub@gnu.org>
+X-Received-From: 209.85.161.169
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -52,32 +48,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 12 Jun 2012 18:37:30 -0000
+X-List-Received-Date: Wed, 13 Jun 2012 06:40:37 -0000
 
-On Mon, Jun 11, 2012 at 6:38 PM, John Frankish <j-frankish@slb.com> wrote:
-> I'm not sure if this is possible, but I've been trying to boot a dell laptop (latitude e6220) in uefi mode from a usb stick without success.
->
-> Using:
->
-> $ sudo grub-install --target=x86_64-efi --boot-directory=/mnt/sdc1/efi --removable
-> Installation finished. No error reported.
+--f46d044786eda11ba504c254db21
+Content-Type: text/plain; charset=ISO-8859-1
 
-This list is for grub development, user support questions should be
-sent to help-grub (which I've CCd in my reply).
-grub-install's --boot-directory option is for specifying the boot
-directory, grub-install's --efi-directory option is for specifying the
-directory which is the mountpoint for the EFI System Partition. Since
-this is a removable device, you probably don't want it as a semi
-permanent EFI boot entry, and you probably want other machines to be
-able to boot from it, so you should add the "--removable" option as
-well.
+Hi, everyone.
 
-Assuming that sdc1 is a proper EFI System Partition, mounted at
-/mnt/sdc1/, that gives you something like "sudo grub-install
---target=x86_64-efi --boot-directory=/mnt/sdc1/boot/
---efi-directory=/mnt/sdc1/ --removable". The --efi-directory option
-requires grub 2.00 beta6 or newer.
+I have just used the ehci driver in grub2. It got a error code
+GRUB_USB_ERR_TIMEOUT when calling "grub_usb_device_initialize" (in
+grub_usb_hub_add_dev). I have run it many times, and get the same
+error code. Is this a bug?
 
--- 
-Jordan Uggla (Jordan_U on irc.freenode.net)
+
+Best regards.
+
+Frank.
+
+--f46d044786eda11ba504c254db21
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+
+<pre style><pre style=3D"white-space:pre-wrap">Hi, everyone.</pre><pre styl=
+e=3D"white-space:pre-wrap">I have just used the ehci driver in grub2. It go=
+t a error code GRUB_USB_ERR_TIMEOUT when calling &quot;grub_usb_device_init=
+ialize&quot; (in grub_usb_hub_add_dev). I have run it many times, and get t=
+he same error code. Is this a bug?</pre>
+
+<pre style=3D"white-space:pre-wrap"><br></pre><pre style=3D"white-space:pre=
+-wrap">Best regards.</pre><pre style=3D"white-space:pre-wrap">Frank.</pre><=
+/pre>
+
+--f46d044786eda11ba504c254db21--
 
