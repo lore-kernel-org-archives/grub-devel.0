@@ -1,52 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1SewUC-0002p7-VD
-	for mharc-grub-devel@gnu.org; Wed, 13 Jun 2012 18:56:24 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:39447)
+	id 1SfOnZ-00041H-Md
+	for mharc-grub-devel@gnu.org; Fri, 15 Jun 2012 01:10:17 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:33406)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <j-frankish@slb.com>) id 1SewUB-0002ol-3p
-	for grub-devel@gnu.org; Wed, 13 Jun 2012 18:56:24 -0400
+	(envelope-from <rmabee@comcast.net>) id 1SfOnW-00041A-V5
+	for grub-devel@gnu.org; Fri, 15 Jun 2012 01:10:16 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <j-frankish@slb.com>) id 1SewU9-0002xY-1E
-	for grub-devel@gnu.org; Wed, 13 Jun 2012 18:56:22 -0400
-Received: from sx003.ddc-nl0105.slb.com ([199.6.154.22]:33189
-	helo=nl0105mta01.mail.slb.com) by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <j-frankish@slb.com>) id 1SewU8-0002sR-O3
-	for grub-devel@gnu.org; Wed, 13 Jun 2012 18:56:20 -0400
-Received: from nl0105mta01.mail.slb.com (localhost.localdomain [127.0.0.1])
-	by localhost (Postfix) with SMTP id A7CC8590B29
-	for <grub-devel@gnu.org>; Wed, 13 Jun 2012 22:55:56 +0000 (GMT)
-Received: from NL0230MBX01N2.DIR.slb.com (nl0230mbx01n2.dir.slb.com
-	[199.6.133.5]) (using TLSv1 with cipher AES128-SHA (128/128 bits))
-	(No client certificate requested)
-	by nl0105mta01.mail.slb.com (Postfix) with ESMTPS id 993675908C4
-	for <grub-devel@gnu.org>; Wed, 13 Jun 2012 22:55:56 +0000 (GMT)
-Received: from NL0230MBX09N1.DIR.slb.com (199.6.132.21) by
-	NL0230MBX01N2.DIR.slb.com (199.6.133.5) with Microsoft SMTP Server
-	(TLS) id 14.1.270.1; Thu, 14 Jun 2012 00:55:56 +0200
-Received: from NL0230MBX08N1.DIR.slb.com ([169.254.1.98]) by
-	NL0230MBX09N1.DIR.slb.com ([169.254.1.117]) with mapi id 14.01.0270.001;
-	Thu, 14 Jun 2012 00:55:56 +0200
-From: John Frankish <j-frankish@slb.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: RE: Boot dell in uefi mode from usb stick
-Thread-Topic: Boot dell in uefi mode from usb stick
-Thread-Index: Ac1IOsWS255Yr0TuSX+vHWPaDK6nEQAeZaRwAECOL8A=
-Date: Wed, 13 Jun 2012 22:55:55 +0000
-Message-ID: <654DF80AD31A344E93DBCC6280BD6DEF4ADA92CD@NL0230MBX08N1.DIR.slb.com>
-References: <654DF80AD31A344E93DBCC6280BD6DEF4ADA8783@NL0230MBX08N1.DIR.slb.com>
-	<959D45574D89AF41A9DADF6F446A2E9A2AE56AE5A8@AUSX7MCPS310.AMER.DELL.COM>
-In-Reply-To: <959D45574D89AF41A9DADF6F446A2E9A2AE56AE5A8@AUSX7MCPS310.AMER.DELL.COM>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-x-originating-ip: [199.6.133.110]
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	(envelope-from <rmabee@comcast.net>) id 1SfOnV-0005dA-3g
+	for grub-devel@gnu.org; Fri, 15 Jun 2012 01:10:14 -0400
+Received: from qmta09.westchester.pa.mail.comcast.net ([76.96.62.96]:46471)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <rmabee@comcast.net>) id 1SfOnU-0005cz-V9
+	for grub-devel@gnu.org; Fri, 15 Jun 2012 01:10:13 -0400
+Received: from omta17.westchester.pa.mail.comcast.net ([76.96.62.89])
+	by qmta09.westchester.pa.mail.comcast.net with comcast
+	id NUYW1j0021vXlb859VAAyF; Fri, 15 Jun 2012 05:10:10 +0000
+Received: from [192.168.1.101] ([24.63.69.222])
+	by omta17.westchester.pa.mail.comcast.net with comcast
+	id NVA71j00N4nkFao3dVA8yr; Fri, 15 Jun 2012 05:10:08 +0000
+Message-ID: <4FDAC3B1.3010303@comcast.net>
+Date: Fri, 15 Jun 2012 01:10:09 -0400
+From: Robert Mabee <rmabee@comcast.net>
+User-Agent: Mozilla/5.0 (X11; Linux i686;
+	rv:12.0) Gecko/20120430 Thunderbird/12.0.1
 MIME-Version: 1.0
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6, seldom 2.4 (older,
-	4)
-X-Received-From: 199.6.154.22
+To: grub-devel@gnu.org
+Subject: [PATCH] Don't look for a partition map on a floppy
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 76.96.62.96
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -59,44 +43,65 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 13 Jun 2012 22:56:24 -0000
+X-List-Received-Date: Fri, 15 Jun 2012 05:10:16 -0000
 
-> > -----Original Message-----
-> > From: grub-devel-bounces+stuart_hayes=3Ddell.com@gnu.org [mailto:grub-
-> > devel-bounces+stuart_hayes=3Ddell.com@gnu.org] On Behalf Of John
-> > devel-bounces+Frankish
-> > Sent: Monday, June 11, 2012 8:38 PM
-> > To: grub-devel@gnu.org
-> > Subject: Boot dell in uefi mode from usb stick
-> >
-> > I'm not sure if this is possible, but I've been trying to boot a dell
-> > laptop (latitude e6220) in uefi mode from a usb stick without success.
-> >
-> > Using:
-> >
-> > $ sudo grub-install --target=3Dx86_64-efi --boot-directory=3D/mnt/sdc1/=
-efi
-> > --removable Installation finished. No error reported.
-> >
-> > ..but on booting the dell in uefi mode, no bootable device is found.
-> > Needless to say, it will boot from a usb stick in legacy bios mode.
-> >
-> > Does anybody know if the above is possible?
-> >
-> >
-> On a USB stick, the grub executable might need to be at exactly
-> /EFI/BOOT/BOOTx64.EFI (and the partition must be FAT of course).  See
-> section 3.4.1.1 of the UEFI 2.1 spec.  You could probably just copy the g=
-rub
-> executable to that location from wherever it is.
->=20
->=20
-In fact the issue seems to have been that the usb stick was partitioned wit=
-h fdisk.
+"echo *" takes about 12 seconds on my system (PC, BIOS, empty floppy drive)
+because grub_partition_iterate tries to enumerate the partitions on the 
+floppy.
+"search --no-floppy" probably hits the same delay (not verified) since 
+it has to
+generate the partition names before it can discard fd[0-9].
 
-When I used gdisk to partition the usb stick, grub automatically created BO=
-OTX64.EFI, rather than grub.efi, and the
-usb stick was recognized in uefi boot.
+I suggest skipping tiny devices (ie < 4 MB) rather than looking at the name
+so it won't affect various 100 MB super floppies that might appear as BIOS
+floppies and therefore get indistinguishable names in fd[0-9].  Arguably
+these drives should continue to support partition maps, at the expense of
+long timeouts if they don't handle missing media any better than plain-old
+floppy drives do.
 
-Thanks for the suggestion
+=== modified file 'ChangeLog'
+--- old/ChangeLog    2012-06-09 17:58:38 +0000
++++ new/ChangeLog    2012-06-15 04:34:50 +0000
+@@ -1,3 +1,15 @@
++2012-06-15  Bob Mabee <rmabee@comcast.net>
++
++    * kern/partition.c (grub_partition_is_plausible): New function to
++    decide drive is too small (like floppy) to support partitioning.
++    * (grub_partition_iterate): Use above so search and (*) avoid long
++    timeouts trying to read partmap from a missing floppy.
++
+2012-06-09  Vladimir Serbinenko <phcoder@gmail.com>
+
+      * tests/grub_script_expansion.in: Explicitly tell grep that we handle
+
+=== modified file 'grub-core/kern/partition.c'
+--- old/grub-core/kern/partition.c    2012-02-08 19:19:44 +0000
++++ new/grub-core/kern/partition.c    2012-06-14 05:30:02 +0000
+@@ -162,12 +162,23 @@
+    return part;
+  }
+
++/* Very unlikely to find a partmap on a tiny floppy, but looking for a
++   map costs a long timeout if drive is empty, so skip device < 4 MB.
++   (Allowing for a lower-overhead format on biggest media, 2.88 MB.) */
++static int
++grub_partition_is_plausible (struct grub_disk *disk)
++{
++  grub_uint64_t n_bytes = grub_disk_get_size (disk) << 
+GRUB_DISK_SECTOR_BITS;
++  return n_bytes >= 4 << 20;
++}
++
+  int
+  grub_partition_iterate (struct grub_disk *disk,
+              int (*hook) (grub_disk_t disk,
+                       const grub_partition_t partition))
+  {
+    int ret = 0;
++  if (!grub_partition_is_plausible (disk)) return ret;
+
+    auto int part_iterate (grub_disk_t dsk, const grub_partition_t p);
+
+
+
 
