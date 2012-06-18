@@ -1,51 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1SgG79-0007rC-Ap
-	for mharc-grub-devel@gnu.org; Sun, 17 Jun 2012 10:06:03 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:52386)
+	id 1SgZkU-0000XE-Lm
+	for mharc-grub-devel@gnu.org; Mon, 18 Jun 2012 07:03:58 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:37671)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <j-frankish@slb.com>) id 1SgG76-0007qk-7Q
-	for grub-devel@gnu.org; Sun, 17 Jun 2012 10:06:01 -0400
+	(envelope-from <phcoder@gmail.com>) id 1SgZkO-0000Wm-7S
+	for grub-devel@gnu.org; Mon, 18 Jun 2012 07:03:58 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <j-frankish@slb.com>) id 1SgG74-0002xc-E1
-	for grub-devel@gnu.org; Sun, 17 Jun 2012 10:05:59 -0400
-Received: from sx003.ddc-nl0105.slb.com ([199.6.154.22]:40222
-	helo=nl0105mta01.mail.slb.com) by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <j-frankish@slb.com>) id 1SgG74-0002uX-5E
-	for grub-devel@gnu.org; Sun, 17 Jun 2012 10:05:58 -0400
-Received: from nl0105mta01.mail.slb.com (localhost.localdomain [127.0.0.1])
-	by localhost (Postfix) with SMTP id B11265907F6
-	for <grub-devel@gnu.org>; Sun, 17 Jun 2012 14:05:33 +0000 (GMT)
-Received: from NL0230MBX01N1.DIR.slb.com (nl0230mbx01n1.dir.slb.com
-	[199.6.132.5]) (using TLSv1 with cipher AES128-SHA (128/128 bits))
-	(No client certificate requested)
-	by nl0105mta01.mail.slb.com (Postfix) with ESMTPS id 9F836590798
-	for <grub-devel@gnu.org>; Sun, 17 Jun 2012 14:05:33 +0000 (GMT)
-Received: from NL0230MBX04N1.DIR.slb.com (199.6.132.11) by
-	NL0230MBX01N1.DIR.slb.com (199.6.132.5) with Microsoft SMTP Server
-	(TLS) id 14.1.270.1; Sun, 17 Jun 2012 16:05:33 +0200
-Received: from NL0230MBX08N1.DIR.slb.com ([169.254.1.98]) by
-	NL0230MBX04N1.DIR.slb.com ([169.254.1.208]) with mapi id 14.01.0270.001;
-	Sun, 17 Jun 2012 16:05:33 +0200
-From: John Frankish <j-frankish@slb.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: RE: Boot dell in uefi mode from usb stick
-Thread-Topic: Boot dell in uefi mode from usb stick
-Thread-Index: Ac1IOsWS255Yr0TuSX+vHWPaDK6nEQAeZaRwAECOL8AAts1YUA==
-Date: Sun, 17 Jun 2012 14:05:30 +0000
-Message-ID: <654DF80AD31A344E93DBCC6280BD6DEF4ADAAA3C@NL0230MBX08N1.DIR.slb.com>
-References: <654DF80AD31A344E93DBCC6280BD6DEF4ADA8783@NL0230MBX08N1.DIR.slb.com>
-	<959D45574D89AF41A9DADF6F446A2E9A2AE56AE5A8@AUSX7MCPS310.AMER.DELL.COM>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-x-originating-ip: [199.6.155.15]
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	(envelope-from <phcoder@gmail.com>) id 1SgZkE-0000ss-1Y
+	for grub-devel@gnu.org; Mon, 18 Jun 2012 07:03:51 -0400
+Received: from mail-bk0-f41.google.com ([209.85.214.41]:50634)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <phcoder@gmail.com>) id 1SgZkD-0000s0-OA
+	for grub-devel@gnu.org; Mon, 18 Jun 2012 07:03:41 -0400
+Received: by bkcjm19 with SMTP id jm19so4607469bkc.0
+	for <grub-devel@gnu.org>; Mon, 18 Jun 2012 04:03:39 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	bh=8uYMrACHR0Z97H2VWTKlg33puSIdElytDhGXAjfAz+0=;
+	b=hwKXKA9eyZZ8E6MtEdQF22iY3AEFYDmzAIA3+iaAFjTVFoMCH/EtQFwTxn2PX5yVl+
+	vYzQMhGLQrjG19oH/XIF1a5bfYVMiSiqKSZmmLXDLBk08JzhW8pPhO15N/r8N3UuGkYJ
+	GTikJyid5K9Fh3wM8EuwpE7uMVBcuCVPwMlttqtfWpVqsbJwrJ0Ck3w2qP7QlJuR9OV5
+	vR7QsSD+5rBHsWHqrjNO/uGFFeJ6KTS4jVVw/opeJPVN4IWqVJQBYtlGDn4Iv3YrOh56
+	MgaFhFgxNaRycN7LHJzB78GN7RwOjhR82B+d01/h0c2segZvoY1B2cy/b7UF215DlO5s
+	Qj7A==
+Received: by 10.205.127.140 with SMTP id ha12mr6134882bkc.105.1340017418999;
+	Mon, 18 Jun 2012 04:03:38 -0700 (PDT)
+Received: from debian.x201.phnet (79-232.197-178.cust.bluewin.ch.
+	[178.197.232.79])
+	by mx.google.com with ESMTPS id gm18sm18159130bkc.7.2012.06.18.04.03.37
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Mon, 18 Jun 2012 04:03:38 -0700 (PDT)
+Message-ID: <4FDF0AF3.3000503@gmail.com>
+Date: Mon, 18 Jun 2012 13:03:15 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:10.0.4) Gecko/20120510 Icedove/10.0.4
 MIME-Version: 1.0
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6, seldom 2.4 (older,
-	4)
-X-Received-From: 199.6.154.22
+To: grub-devel@gnu.org
+Subject: Re: [PATCH] '.' causes wildcard expansion
+References: <4FD59694.3080600@comcast.net> <4FD91756.9080200@comcast.net>
+In-Reply-To: <4FD91756.9080200@comcast.net>
+X-Enigmail-Version: 1.4.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig1EB4BF2CE81AC0FB6BBD93D3"
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 209.85.214.41
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -58,66 +61,134 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 17 Jun 2012 14:06:01 -0000
+X-List-Received-Date: Mon, 18 Jun 2012 11:03:58 -0000
 
-> > > -----Original Message-----
-> > > From: grub-devel-bounces+stuart_hayes=3Ddell.com@gnu.org
-> [mailto:grub-
-> > > devel-bounces+stuart_hayes=3Ddell.com@gnu.org] On Behalf Of John
-> > > devel-bounces+Frankish
-> > > Sent: Monday, June 11, 2012 8:38 PM
-> > > To: grub-devel@gnu.org
-> > > Subject: Boot dell in uefi mode from usb stick
-> > >
-> > > I'm not sure if this is possible, but I've been trying to boot a
-> > > dell laptop (latitude e6220) in uefi mode from a usb stick without su=
-ccess.
-> > >
-> > > Using:
-> > >
-> > > $ sudo grub-install --target=3Dx86_64-efi
-> > > --boot-directory=3D/mnt/sdc1/efi --removable Installation finished. N=
-o
-> error reported.
-> > >
-> > > ..but on booting the dell in uefi mode, no bootable device is found.
-> > > Needless to say, it will boot from a usb stick in legacy bios mode.
-> > >
-> > > Does anybody know if the above is possible?
-> > >
-> > >
-> > On a USB stick, the grub executable might need to be at exactly
-> > /EFI/BOOT/BOOTx64.EFI (and the partition must be FAT of course).  See
-> > section 3.4.1.1 of the UEFI 2.1 spec.  You could probably just copy
-> > the grub executable to that location from wherever it is.
-> >
-> >
-> In fact the issue seems to have been that the usb stick was partitioned w=
-ith
-> fdisk.
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig1EB4BF2CE81AC0FB6BBD93D3
+Content-Type: multipart/mixed;
+ boundary="------------040906030700060609000906"
+
+This is a multi-part message in MIME format.
+--------------040906030700060609000906
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+On 14.06.2012 00:42, Robert Mabee wrote:
+
+> Having second thoughts.  Where I suggested taking out this call
 >=20
-> When I used gdisk to partition the usb stick, grub automatically created
-> BOOTX64.EFI, rather than grub.efi, and the usb stick was recognized in ue=
-fi
-> boot.
+>> -      else if (isregexop (ch))
+>> +      else if (ch =3D=3D '*')    /* only wildcard currently implement=
+ed */
+> I should have just taken the extraneous '.' out of isregexop.
+
+
+It's used in other contexts as "needing escaping". So no, this part is fi=
+ne
+
+>  That would
+> make it slightly simpler to add the remaining shell wildcards ('?' and =
+'[')
+> when desired.
 >=20
-> Thanks for the suggestion
+> '[' already works,
 
-Just to confirm, the following copies the required files:
+Not properly: try a[b*
 
-$ sudo grub-install --target=3Dx86_64-efi --boot-directory=3D/mnt/sdb1/EFI/=
-BOOT --efi-directory=3D/mnt/sdb1 --removable
+> if there's also a * to trigger expansion, with the small
+> bug that special chars within [] still get escaped or translated so the=
+ set
+> may include an unexpected '.' or '\'.
+>=20
+> Other regex chars also work, which probably should be counted as a
+> bug.  I assume the eventual goal is to behave just like a common shell.=
 
-$ cat /mnt/sdb1/EFI/BOOT/grub/grub.cfg
 
-menuentry "core" {
-  linux (hd1,gpt2)/boot/vmlinuz quiet noswap tce=3Dsdb2 tz=3DGMT-4 blacklis=
-t=3Dbcma blacklist=3Dssb blacklist=3Db43 text
-  initrd (hd1,gpt2)/boot/core.gz
-}
+Please try attached patch
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
 
-In the F2 dell menu, you need to change from legacy (bios) boot to uefi, cr=
-eate a boot entry and navigate to /EFI/BOOT/BOOTX64.EFI
+--------------040906030700060609000906
+Content-Type: text/x-diff;
+ name="regex.diff"
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: attachment;
+ filename="regex.diff"
 
-Then things work :)   (with a 3.0.21 kernel)
+=3D=3D=3D modified file 'grub-core/commands/wildcard.c'
+--- grub-core/commands/wildcard.c	2012-06-08 20:54:21 +0000
++++ grub-core/commands/wildcard.c	2012-06-18 11:01:31 +0000
+@@ -80,7 +80,7 @@ merge (char **dest, char **ps)
+ static inline int
+ isregexop (char ch)
+ {
+-  return grub_strchr ("*.\\", ch) ? 1 : 0;
++  return grub_strchr ("*.\\|+{}[]", ch) ? 1 : 0;
+ }
+=20
+ static char *
+@@ -128,14 +128,22 @@ make_regex (const char *start, const cha
+ 	{
+ 	case '\\':
+ 	  buffer[i++] =3D ch;
+-	  if (*start !=3D '\0')
++	  if (*start =3D=3D '*' || *start =3D=3D '?')
+ 	    buffer[i++] =3D *start++;
++	  else
++	    buffer[i++] =3D '\\';
+ 	  break;
+=20
+ 	case '.':
+ 	case '(':
+ 	case ')':
+ 	case '@':
++	case '|':
++	case '+':
++	case '{':
++	case '}':
++	case '[':
++	case ']':
+ 	  buffer[i++] =3D '\\';
+ 	  buffer[i++] =3D ch;
+ 	  break;
+@@ -145,6 +153,10 @@ make_regex (const char *start, const cha
+ 	  buffer[i++] =3D '*';
+ 	  break;
+=20
++	case '?':
++	  buffer[i++] =3D '.';
++	  break;
++
+ 	default:
+ 	  buffer[i++] =3D ch;
+ 	}
+@@ -181,7 +193,7 @@ split_path (const char *str, const char
+       if (ch =3D=3D '\\' && end[1])
+ 	end++;
+=20
+-      else if (isregexop (ch))
++      else if (ch =3D=3D '*' || ch =3D=3D '?')
+ 	regex =3D 1;
+=20
+       else if (ch =3D=3D '/' && ! regex)
+
+
+--------------040906030700060609000906--
+
+--------------enig1EB4BF2CE81AC0FB6BBD93D3
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.12 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+
+iF4EAREKAAYFAk/fCwQACgkQNak7dOguQgk5kAEAqReX05/bRJ3SJC13FjsbqdGO
+hD4nCzsgOxAQJu3wuvcA/318lN5Yk86rGwaqHFY0wHdKx0zAVJfAdXwxmB+DZcp5
+=QV/7
+-----END PGP SIGNATURE-----
+
+--------------enig1EB4BF2CE81AC0FB6BBD93D3--
 
