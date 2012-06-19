@@ -1,38 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1SgZkU-0000XE-Lm
-	for mharc-grub-devel@gnu.org; Mon, 18 Jun 2012 07:03:58 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:37671)
+	id 1SgxPq-0004fl-Fq
+	for mharc-grub-devel@gnu.org; Tue, 19 Jun 2012 08:20:14 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:44511)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1SgZkO-0000Wm-7S
-	for grub-devel@gnu.org; Mon, 18 Jun 2012 07:03:58 -0400
+	(envelope-from <phcoder@gmail.com>) id 1SgxPg-0004aa-1s
+	for grub-devel@gnu.org; Tue, 19 Jun 2012 08:20:13 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1SgZkE-0000ss-1Y
-	for grub-devel@gnu.org; Mon, 18 Jun 2012 07:03:51 -0400
-Received: from mail-bk0-f41.google.com ([209.85.214.41]:50634)
+	(envelope-from <phcoder@gmail.com>) id 1SgxPa-0005SV-HI
+	for grub-devel@gnu.org; Tue, 19 Jun 2012 08:20:03 -0400
+Received: from mail-we0-f169.google.com ([74.125.82.169]:39771)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1SgZkD-0000s0-OA
-	for grub-devel@gnu.org; Mon, 18 Jun 2012 07:03:41 -0400
-Received: by bkcjm19 with SMTP id jm19so4607469bkc.0
-	for <grub-devel@gnu.org>; Mon, 18 Jun 2012 04:03:39 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1SgxPa-0005S7-7i
+	for grub-devel@gnu.org; Tue, 19 Jun 2012 08:19:58 -0400
+Received: by wefh52 with SMTP id h52so5592588wef.0
+	for <grub-devel@gnu.org>; Tue, 19 Jun 2012 05:19:55 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:x-enigmail-version:content-type;
-	bh=8uYMrACHR0Z97H2VWTKlg33puSIdElytDhGXAjfAz+0=;
-	b=hwKXKA9eyZZ8E6MtEdQF22iY3AEFYDmzAIA3+iaAFjTVFoMCH/EtQFwTxn2PX5yVl+
-	vYzQMhGLQrjG19oH/XIF1a5bfYVMiSiqKSZmmLXDLBk08JzhW8pPhO15N/r8N3UuGkYJ
-	GTikJyid5K9Fh3wM8EuwpE7uMVBcuCVPwMlttqtfWpVqsbJwrJ0Ck3w2qP7QlJuR9OV5
-	vR7QsSD+5rBHsWHqrjNO/uGFFeJ6KTS4jVVw/opeJPVN4IWqVJQBYtlGDn4Iv3YrOh56
-	MgaFhFgxNaRycN7LHJzB78GN7RwOjhR82B+d01/h0c2segZvoY1B2cy/b7UF215DlO5s
-	Qj7A==
-Received: by 10.205.127.140 with SMTP id ha12mr6134882bkc.105.1340017418999;
-	Mon, 18 Jun 2012 04:03:38 -0700 (PDT)
-Received: from debian.x201.phnet (79-232.197-178.cust.bluewin.ch.
-	[178.197.232.79])
-	by mx.google.com with ESMTPS id gm18sm18159130bkc.7.2012.06.18.04.03.37
+	bh=0zh6wE6y8j+V9aakY7Lluy7EmvLNjyzW4Tg0gzdnD6U=;
+	b=p+Y7Xo4KoQn6qyybCZTPNU68AfGckePXN8WvQC6q2nsH6dS+6wHPmJI+scmT3RQFtx
+	y8rA3BFH5qZ/qqyD+10c5XY57mIB2QYz/45EcvBYqZIxInfGzWRXK7cE+g+vv2iRW4iT
+	1eyd42hVGWcXTp+ujmmW7l8ruYVLZ075j/mcQUTJiJg9M622cP7Ya7oCL8ojtRB1RYj6
+	gQWIbaotaQtOgmYxXBeOSHgWBTi4VFwiD8MSMXcOs/elUbczkU/wvhQz+AdiAOh6pEue
+	B3EVK7Rh7bnhVkqQ4FvnTFRdeTL7V7i+9DHnu17SUS4UX0F+ArGvmg/dN5xA3LDpnD9j
+	PBpg==
+Received: by 10.180.24.68 with SMTP id s4mr3073515wif.4.1340108395477;
+	Tue, 19 Jun 2012 05:19:55 -0700 (PDT)
+Received: from debian.x201.phnet (67-232.197-178.cust.bluewin.ch.
+	[178.197.232.67])
+	by mx.google.com with ESMTPS id dg2sm58665179wib.4.2012.06.19.05.19.52
 	(version=TLSv1/SSLv3 cipher=OTHER);
-	Mon, 18 Jun 2012 04:03:38 -0700 (PDT)
-Message-ID: <4FDF0AF3.3000503@gmail.com>
-Date: Mon, 18 Jun 2012 13:03:15 +0200
+	Tue, 19 Jun 2012 05:19:54 -0700 (PDT)
+Message-ID: <4FE06E5F.5050204@gmail.com>
+Date: Tue, 19 Jun 2012 14:19:43 +0200
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
@@ -45,10 +45,10 @@ In-Reply-To: <4FD91756.9080200@comcast.net>
 X-Enigmail-Version: 1.4.1
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="------------enig1EB4BF2CE81AC0FB6BBD93D3"
+	boundary="------------enig54AA7CEA459DED1E0D425609"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 209.85.214.41
+X-Received-From: 74.125.82.169
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,15 +61,10 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 18 Jun 2012 11:03:58 -0000
+X-List-Received-Date: Tue, 19 Jun 2012 12:20:13 -0000
 
 This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig1EB4BF2CE81AC0FB6BBD93D3
-Content-Type: multipart/mixed;
- boundary="------------040906030700060609000906"
-
-This is a multi-part message in MIME format.
---------------040906030700060609000906
+--------------enig54AA7CEA459DED1E0D425609
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
@@ -80,103 +75,40 @@ On 14.06.2012 00:42, Robert Mabee wrote:
 >> -      else if (isregexop (ch))
 >> +      else if (ch =3D=3D '*')    /* only wildcard currently implement=
 ed */
-> I should have just taken the extraneous '.' out of isregexop.
-
-
-It's used in other contexts as "needing escaping". So no, this part is fi=
-ne
-
->  That would
+> I should have just taken the extraneous '.' out of isregexop.  That wou=
+ld
 > make it slightly simpler to add the remaining shell wildcards ('?' and =
 '[')
 > when desired.
 >=20
-> '[' already works,
-
-Not properly: try a[b*
-
-> if there's also a * to trigger expansion, with the small
+> '[' already works, if there's also a * to trigger expansion, with the s=
+mall
 > bug that special chars within [] still get escaped or translated so the=
  set
 > may include an unexpected '.' or '\'.
 >=20
+
+I've fixed these problems AFAICT now. Can you confirm?
+
 > Other regex chars also work, which probably should be counted as a
 > bug.  I assume the eventual goal is to behave just like a common shell.=
 
+>=20
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>=20
 
-Please try attached patch
+
+
 --=20
 Regards
 Vladimir '=CF=86-coder/phcoder' Serbinenko
 
---------------040906030700060609000906
-Content-Type: text/x-diff;
- name="regex.diff"
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: attachment;
- filename="regex.diff"
 
-=3D=3D=3D modified file 'grub-core/commands/wildcard.c'
---- grub-core/commands/wildcard.c	2012-06-08 20:54:21 +0000
-+++ grub-core/commands/wildcard.c	2012-06-18 11:01:31 +0000
-@@ -80,7 +80,7 @@ merge (char **dest, char **ps)
- static inline int
- isregexop (char ch)
- {
--  return grub_strchr ("*.\\", ch) ? 1 : 0;
-+  return grub_strchr ("*.\\|+{}[]", ch) ? 1 : 0;
- }
-=20
- static char *
-@@ -128,14 +128,22 @@ make_regex (const char *start, const cha
- 	{
- 	case '\\':
- 	  buffer[i++] =3D ch;
--	  if (*start !=3D '\0')
-+	  if (*start =3D=3D '*' || *start =3D=3D '?')
- 	    buffer[i++] =3D *start++;
-+	  else
-+	    buffer[i++] =3D '\\';
- 	  break;
-=20
- 	case '.':
- 	case '(':
- 	case ')':
- 	case '@':
-+	case '|':
-+	case '+':
-+	case '{':
-+	case '}':
-+	case '[':
-+	case ']':
- 	  buffer[i++] =3D '\\';
- 	  buffer[i++] =3D ch;
- 	  break;
-@@ -145,6 +153,10 @@ make_regex (const char *start, const cha
- 	  buffer[i++] =3D '*';
- 	  break;
-=20
-+	case '?':
-+	  buffer[i++] =3D '.';
-+	  break;
-+
- 	default:
- 	  buffer[i++] =3D ch;
- 	}
-@@ -181,7 +193,7 @@ split_path (const char *str, const char
-       if (ch =3D=3D '\\' && end[1])
- 	end++;
-=20
--      else if (isregexop (ch))
-+      else if (ch =3D=3D '*' || ch =3D=3D '?')
- 	regex =3D 1;
-=20
-       else if (ch =3D=3D '/' && ! regex)
-
-
---------------040906030700060609000906--
-
---------------enig1EB4BF2CE81AC0FB6BBD93D3
+--------------enig54AA7CEA459DED1E0D425609
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -185,10 +117,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.12 (GNU/Linux)
 Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-iF4EAREKAAYFAk/fCwQACgkQNak7dOguQgk5kAEAqReX05/bRJ3SJC13FjsbqdGO
-hD4nCzsgOxAQJu3wuvcA/318lN5Yk86rGwaqHFY0wHdKx0zAVJfAdXwxmB+DZcp5
-=QV/7
+iF4EAREKAAYFAk/gbl8ACgkQNak7dOguQgnLcQD8CL3fP1DcofhLxNtoACh2Jjz0
+lOqTUzc1d8oRLC8PGrIA/Rr1dc+5y6YEzh73fvHlQwOBbiejlz35yS9gk+IS6Ndg
+=yRX8
 -----END PGP SIGNATURE-----
 
---------------enig1EB4BF2CE81AC0FB6BBD93D3--
+--------------enig54AA7CEA459DED1E0D425609--
 
