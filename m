@@ -1,39 +1,32 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ShFu6-0002pf-Gz
-	for mharc-grub-devel@gnu.org; Wed, 20 Jun 2012 04:04:42 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:45847)
+	id 1ShG0G-0004pN-Qg
+	for mharc-grub-devel@gnu.org; Wed, 20 Jun 2012 04:11:04 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:50304)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <rmabee@comcast.net>) id 1ShFu3-0002pT-HS
-	for grub-devel@gnu.org; Wed, 20 Jun 2012 04:04:40 -0400
+	(envelope-from <scdbackup@gmx.net>) id 1ShG06-0004nc-EV
+	for grub-devel@gnu.org; Wed, 20 Jun 2012 04:11:03 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <rmabee@comcast.net>) id 1ShFu1-0005DS-PN
-	for grub-devel@gnu.org; Wed, 20 Jun 2012 04:04:39 -0400
-Received: from qmta05.westchester.pa.mail.comcast.net ([76.96.62.48]:35081)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <rmabee@comcast.net>) id 1ShFu1-0005DD-LR
-	for grub-devel@gnu.org; Wed, 20 Jun 2012 04:04:37 -0400
-Received: from omta16.westchester.pa.mail.comcast.net ([76.96.62.88])
-	by qmta05.westchester.pa.mail.comcast.net with comcast
-	id QXyS1j0031uE5Es55Y4bAj; Wed, 20 Jun 2012 08:04:35 +0000
-Received: from [192.168.1.101] ([24.63.69.222])
-	by omta16.westchester.pa.mail.comcast.net with comcast
-	id QY4c1j0014nkFao3cY4cuj; Wed, 20 Jun 2012 08:04:36 +0000
-Message-ID: <4FE18412.30109@comcast.net>
-Date: Wed, 20 Jun 2012 04:04:34 -0400
-From: Robert Mabee <rmabee@comcast.net>
-User-Agent: Mozilla/5.0 (X11; Linux i686;
-	rv:12.0) Gecko/20120430 Thunderbird/12.0.1
-MIME-Version: 1.0
+	(envelope-from <scdbackup@gmx.net>) id 1ShG00-0007Qf-7Y
+	for grub-devel@gnu.org; Wed, 20 Jun 2012 04:10:54 -0400
+Received: from mailout-de.gmx.net ([213.165.64.23]:50528)
+	by eggs.gnu.org with smtp (Exim 4.71)
+	(envelope-from <scdbackup@gmx.net>) id 1ShFzz-0007Pz-Hh
+	for grub-devel@gnu.org; Wed, 20 Jun 2012 04:10:47 -0400
+Received: (qmail invoked by alias); 20 Jun 2012 08:10:44 -0000
+Received: from 165.126.46.212.adsl.ncore.de [212.46.126.165]
+	by mail.gmx.net (mp029) with SMTP; 20 Jun 2012 10:10:44 +0200
+X-Authenticated: #2145628
+X-Provags-ID: V01U2FsdGVkX1/41MwcM3748NfQjKwI/gl2hD8nwXhHwkMZyARdmW
+	pCSh8HrfMGbSFO
+Date: Wed, 20 Jun 2012 10:11:52 +0200
+From: "Thomas Schmitt" <scdbackup@gmx.net>
 To: grub-devel@gnu.org
-Subject: Re: [PATCH] '.' causes wildcard expansion
-References: <4FD59694.3080600@comcast.net> <4FD91756.9080200@comcast.net>
-	<4FE06E5F.5050204@gmail.com>
-In-Reply-To: <4FE06E5F.5050204@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Subject: Trying to ping Vladimir Serbinenko
+Message-Id: <27304994356980754487@scdbackup.webframe.org>
+X-Y-GMX-Trusted: 0
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 76.96.62.48
+X-Received-From: 213.165.64.23
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -46,28 +39,64 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 20 Jun 2012 08:04:41 -0000
+X-List-Received-Date: Wed, 20 Jun 2012 08:11:03 -0000
 
-On 06/19/2012 08:19 AM, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
-> I've fixed these problems AFAICT now. Can you confirm?
-I agree that many extraneous regex chars are now properly quoted so no more
-functionality is exposed than is intended, now * and ?. I suggest also 
-quoting
-^ and $ just for completeness. I can not explain why @ is quoted; it's 
-not mentioned
-in the documentation for POSIX-compatible regex or in gnulib/regcomp.c.
+Hi,
 
-wildcard_escape in script/execute.c quotes the wild chars and [ , which 
-is no longer
-wild. This can lead to a surprising extra level of quoting, so for 
-example *'['*
-becomes the useless regexp pattern ^.*\\\[.*$
+since more than a week, my mail discussion with Vladimir about
+  https://lists.gnu.org/archive/html/grub-devel/2012-01/msg00061.html
+has stalled. (I did not see that mail in January but was pointed to
+it by Vladimir a month ago. xorriso is now making progress on the issue.)
 
-It appears the only remaining use of isregexop is in make_dir, which 
-removes \
-quoting only before regex chars, from path components that weren't wild.
-If this quoting was inserted by wildcard_escape then it should be 
-removed similarly
-to wildcard_unescape, which doesn't examine the quoted char.
+
+One question is particularly urgent:
+
+Vladimir prescribed MBR partition type 0x42 for PReP.
+About any other list of partition types says 0x41 instead.
+Vladimir: Can you confirm 0x41 ?
+
+
+-------------------------------------------------------------------------
+Vladimir: Did you get these mails by me ?
+If yes, did you answer them ?
+
+
+Sun, Jun 10 2012 10:03:12 +0200
+Re: Detailfragen zu -prep-boot und -chrp-boot.
+
+Sun, Jun 10 2012 12:39:07 +0200
+Re: Detailfragen zu -prep-boot und -chrp-boot.
+
+Sun, Jun 10 2012 16:25:19 +0200
+Backup GPT ist nun am Ende des Image
+
+Sun, Jun 10 2012 21:18:44 +0200
+Von -as mkisofs -fat nach Ecma119Image.fat
+
+Tue, Jun 12 2012 14:05:55 +0200
+Provisorische Moeglichkeit fuer PreP und EFI GPT
+
+Tue, Jun 12 2012 22:07:05 +0200
+CHRP boot kombinierbar mit HFS+ ?
+
+Thu, Jun 14 2012 14:11:25 +0200
+Umgebuat: hfsplus_classes.c und hfsplus_decompose.c
+
+Mon, Jun 18 2012 15:56:49 +0200
+Overall goals: Wo wir jetzt stehen
+
+Tue, Jun 19 2012 12:15:16 +0200
+grub-install revamp and grub-mkrescue adjustments <-> Overall goals
+
+Tue, 19 Jun 2012 21:10:39 +0200
+Re: grub-install revamp and grub-mkrescue adjustments <-> Overall goals
+(Correcting my confusion about -boot-info-table and isohybrid)
+
+-------------------------------------------------------------------------
+
+
+Have a nice day :)
+
+Thomas
 
 
