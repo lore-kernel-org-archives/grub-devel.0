@@ -1,54 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1SgxPq-0004fl-Fq
-	for mharc-grub-devel@gnu.org; Tue, 19 Jun 2012 08:20:14 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:44511)
+	id 1ShDmu-0005vY-FD
+	for mharc-grub-devel@gnu.org; Wed, 20 Jun 2012 01:49:08 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:59567)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1SgxPg-0004aa-1s
-	for grub-devel@gnu.org; Tue, 19 Jun 2012 08:20:13 -0400
+	(envelope-from <j-frankish@slb.com>) id 1ShDmr-0005uD-8h
+	for grub-devel@gnu.org; Wed, 20 Jun 2012 01:49:06 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1SgxPa-0005SV-HI
-	for grub-devel@gnu.org; Tue, 19 Jun 2012 08:20:03 -0400
-Received: from mail-we0-f169.google.com ([74.125.82.169]:39771)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1SgxPa-0005S7-7i
-	for grub-devel@gnu.org; Tue, 19 Jun 2012 08:19:58 -0400
-Received: by wefh52 with SMTP id h52so5592588wef.0
-	for <grub-devel@gnu.org>; Tue, 19 Jun 2012 05:19:55 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	bh=0zh6wE6y8j+V9aakY7Lluy7EmvLNjyzW4Tg0gzdnD6U=;
-	b=p+Y7Xo4KoQn6qyybCZTPNU68AfGckePXN8WvQC6q2nsH6dS+6wHPmJI+scmT3RQFtx
-	y8rA3BFH5qZ/qqyD+10c5XY57mIB2QYz/45EcvBYqZIxInfGzWRXK7cE+g+vv2iRW4iT
-	1eyd42hVGWcXTp+ujmmW7l8ruYVLZ075j/mcQUTJiJg9M622cP7Ya7oCL8ojtRB1RYj6
-	gQWIbaotaQtOgmYxXBeOSHgWBTi4VFwiD8MSMXcOs/elUbczkU/wvhQz+AdiAOh6pEue
-	B3EVK7Rh7bnhVkqQ4FvnTFRdeTL7V7i+9DHnu17SUS4UX0F+ArGvmg/dN5xA3LDpnD9j
-	PBpg==
-Received: by 10.180.24.68 with SMTP id s4mr3073515wif.4.1340108395477;
-	Tue, 19 Jun 2012 05:19:55 -0700 (PDT)
-Received: from debian.x201.phnet (67-232.197-178.cust.bluewin.ch.
-	[178.197.232.67])
-	by mx.google.com with ESMTPS id dg2sm58665179wib.4.2012.06.19.05.19.52
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Tue, 19 Jun 2012 05:19:54 -0700 (PDT)
-Message-ID: <4FE06E5F.5050204@gmail.com>
-Date: Tue, 19 Jun 2012 14:19:43 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:10.0.4) Gecko/20120510 Icedove/10.0.4
+	(envelope-from <j-frankish@slb.com>) id 1ShDmp-0001wO-Ai
+	for grub-devel@gnu.org; Wed, 20 Jun 2012 01:49:04 -0400
+Received: from sx003.ddc-nl0105.slb.com ([199.6.154.22]:49790
+	helo=nl0105mta01.mail.slb.com) by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <j-frankish@slb.com>) id 1ShDmp-0001gI-1Z
+	for grub-devel@gnu.org; Wed, 20 Jun 2012 01:49:03 -0400
+Received: from nl0105mta01.mail.slb.com (localhost.localdomain [127.0.0.1])
+	by localhost (Postfix) with SMTP id 7176C59071A
+	for <grub-devel@gnu.org>; Wed, 20 Jun 2012 05:48:38 +0000 (GMT)
+Received: from NL0230MBX02N1.DIR.slb.com (nl0230exchub.mail.slb.com
+	[199.6.132.7]) (using TLSv1 with cipher AES128-SHA (128/128 bits))
+	(No client certificate requested)
+	by nl0105mta01.mail.slb.com (Postfix) with ESMTPS id 5FECD59055E
+	for <grub-devel@gnu.org>; Wed, 20 Jun 2012 05:48:38 +0000 (GMT)
+Received: from NL0230MBX08N1.DIR.slb.com ([169.254.1.98]) by
+	NL0230MBX02N1.DIR.slb.com ([169.254.1.171]) with mapi id 14.01.0270.001;
+	Wed, 20 Jun 2012 07:48:38 +0200
+From: John Frankish <j-frankish@slb.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: RE: FW: grub-efi with latest mac mini
+Thread-Topic: FW: grub-efi with latest mac mini
+Thread-Index: AQHNR1F+vAxECcLNP0eK6TSs189iYpb0ifNQgA4q4+A=
+Date: Wed, 20 Jun 2012 05:48:37 +0000
+Message-ID: <654DF80AD31A344E93DBCC6280BD6DEF4ADABA02@NL0230MBX08N1.DIR.slb.com>
+References: <654DF80AD31A344E93DBCC6280BD6DEF4ADA4F37@NL0230MBX08N1.DIR.slb.com>
+	<4FCC8675.5050905@gmail.com>
+	<654DF80AD31A344E93DBCC6280BD6DEF4ADA70E5@NL0230MBX08N1.DIR.slb.com>
+	<4FD21A3E.7040901@gmail.com>
+	<654DF80AD31A344E93DBCC6280BD6DEF4ADA7276@NL0230MBX08N1.DIR.slb.com>
+	<4FD23A37.9010503@gmail.com>
+	<654DF80AD31A344E93DBCC6280BD6DEF4ADA72A1@NL0230MBX08N1.DIR.slb.com>
+	<4FD513EA.9060505@gmail.com> 
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+x-originating-ip: [199.6.155.12]
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Subject: Re: [PATCH] '.' causes wildcard expansion
-References: <4FD59694.3080600@comcast.net> <4FD91756.9080200@comcast.net>
-In-Reply-To: <4FD91756.9080200@comcast.net>
-X-Enigmail-Version: 1.4.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig54AA7CEA459DED1E0D425609"
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 74.125.82.169
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6, seldom 2.4 (older,
+	4)
+X-Received-From: 199.6.154.22
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,66 +61,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 19 Jun 2012 12:20:13 -0000
+X-List-Received-Date: Wed, 20 Jun 2012 05:49:06 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig54AA7CEA459DED1E0D425609
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-On 14.06.2012 00:42, Robert Mabee wrote:
-
-> Having second thoughts.  Where I suggested taking out this call
->=20
->> -      else if (isregexop (ch))
->> +      else if (ch =3D=3D '*')    /* only wildcard currently implement=
-ed */
-> I should have just taken the extraneous '.' out of isregexop.  That wou=
-ld
-> make it slightly simpler to add the remaining shell wildcards ('?' and =
-'[')
-> when desired.
->=20
-> '[' already works, if there's also a * to trigger expansion, with the s=
-mall
-> bug that special chars within [] still get escaped or translated so the=
- set
-> may include an unexpected '.' or '\'.
->=20
-
-I've fixed these problems AFAICT now. Can you confirm?
-
-> Other regex chars also work, which probably should be counted as a
-> bug.  I assume the eventual goal is to behave just like a common shell.=
-
->=20
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->=20
-
-
-
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
-
-
---------------enig54AA7CEA459DED1E0D425609
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.12 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iF4EAREKAAYFAk/gbl8ACgkQNak7dOguQgnLcQD8CL3fP1DcofhLxNtoACh2Jjz0
-lOqTUzc1d8oRLC8PGrIA/Rr1dc+5y6YEzh73fvHlQwOBbiejlz35yS9gk+IS6Ndg
-=yRX8
------END PGP SIGNATURE-----
-
---------------enig54AA7CEA459DED1E0D425609--
+PiA+IC0tLS0tT3JpZ2luYWwgTWVzc2FnZS0tLS0tDQo+ID4gRnJvbTogZ3J1Yi1kZXZlbC1ib3Vu
+Y2VzK2otZnJhbmtpc2g9c2xiLmNvbUBnbnUub3JnDQo+ID4gW21haWx0bzpncnViLWRldmVsLQ0K
+PiA+IGJvdW5jZXMrai1mcmFua2lzaD1zbGIuY29tQGdudS5vcmddIE9uIEJlaGFsZiBPZiBWbGFk
+aW1pciAnZi0NCj4gPiBjb2Rlci9waGNvZGVyJyBTZXJiaW5lbmtvDQo+ID4gU2VudDogTW9uZGF5
+LCAxMSBKdW5lLCAyMDEyIDAxOjM5DQo+ID4gVG86IGdydWItZGV2ZWxAZ251Lm9yZw0KPiA+IFN1
+YmplY3Q6IFJlOiBGVzogZ3J1Yi1lZmkgd2l0aCBsYXRlc3QgbWFjIG1pbmkNCj4gPg0KPiA+IENh
+biB5b3UgZ2l2ZSBhcyBleGFjdCByZWZlcmVuY2UgYWJvdXQgeW91ciBtYWM/DQo+ID4NCj4gPiAt
+LQ0KPiA+IFJlZ2FyZHMNCj4gPiBWbGFkaW1pciAnz4YtY29kZXIvcGhjb2RlcicgU2VyYmluZW5r
+bw0KPiANCj4gRnJvbSBkbWVzZzoNCj4gDQo+IERNSSAyLjQgcHJlc2VudC4NCj4gRE1JOiBBcHBs
+ZSBJbmMuIE1hY21pbmk1LDMvTWFjLTdCQTVCMjc5NEIyQ0RCMTIsIEJJT1MNCj4gTU01MS44OFou
+MDA3NS5CMDAuMTEwNjI3MTQ0MiAwNi8yNy8yMDExIE1hYyBtaW5pIHNlcnZlciAtIHF1YWQtY29y
+ZSBpNyAtDQo+IDhnYiByYW0gLSBzaW5nbGUgMjUwZ2Igc3NkDQoNCkZvciBzb21lIHJlYXNvbiwg
+SSBkb24ndCBzZWVtIHRvIGJlIGFibGUgdG8gbGVhdmUgdGhpcyBhbG9uZS4uLg0KDQpTb21lIG1v
+cmUgdGVzdGluZzoNCg0KMS4gSSBjYW4gYm9vdCBmcm9tIGEgdXNiIHN0aWNrIG9uIGEgZGVsbCBs
+YXRpdHVkZSBlNjIyMCB1c2luZyB1ZWZpIHdpdGhvdXQgcHJvYmxlbXMuIElmIEkgdGFrZSB0aGUg
+c2FtZSB1c2Igc3RpY2sNCmFuZCB0cnkgdG8gYm9vdCBvbiB0aGUgbWFjIG1pbmkgdXNpbmcgZWZp
+IGZyb20gcG93ZXItb24gPGFsdCBncj4sIGl0IGJvb3RzIHRvIFgsIGJ1dCB0aGUgdXNiIGtleWJv
+YXJkL21vdXNlIGRvIG5vdCB3b3JrLiANCg0KMi4gVXNpbmcgdGhlIHNhbWUgdmVyc2lvbiBvZiBn
+cnViMi4wMH5iZXRhNiwgaW5zdGFsbGVkIGluIHRoZSBzYW1lIHdheSwgb24gdGhlIGZpcnN0IChn
+cHQpIHBhcnRpdGlvbiBvZiB0aGUgbWFjIG1pbmkgaGQgKHNzZCksDQppdCBhcHBlYXJzIHRvIHN0
+YXJ0IGJvb3RpbmcsIGJ1dCB0aGUgc2NyZWVuIHJlbWFpbnMgYmxhbmsuDQoNCjMuIFdpdGggYm90
+aCB1c2Igc3RpY2svaGQgKHNzZCkgYm9vdCBvbiB0aGUgbWFjIG1pbmksIHRoZSBncnViLWVmaSBj
+b21tYW5kIGxpbmUgd29ya3MgYW5kIHRoZSBmb2xsb3dpbmcgc3dpdGNoZXMgdmlkZW8gbW9kZToN
+Cg0KaW5zbW9kIGZvbnQNCmxvYWRmb250IHVuaWNvZGUNCmluc21vZCBlZmlfZ29wDQppbnNtb2Qg
+Z2Z4dGVybQ0Kc2V0IGdmeHRlcm09YXV0bw0KdGVybWluYWxfb3V0cHV0IGdmeHRlcm0NCg0KV2l0
+aCB0aGUgdXNiIHN0aWNrIGJvb3QsIG5vdGhpbmcgaXMgZWNob2VkIHRvIHRoZSBzY3JlZW4gYWZ0
+ZXIgYm9vdCBmcm9tIHRoZSBncnViIHByb21wdCB1bnRpbCB0aGUga2VybmVsIGttb2RlIGRyaXZl
+ciBsb2FkcywNCndpdGggdGhlIGhkIChzc2QpIGJvb3Qgbm90aGluZyBpcyBlY2hvZWQgdG8gdGhl
+IHNjcmVlbiBhdCBhbGwuDQoNCldoYXQgSSBoYXZlIGRpZmZpY3VsdHkgdW5kZXJzdGFuZGluZyBp
+cyB0aGF0IHRoZSB1c2Igc3RpY2sgYm9vdCBmYWlscyBpbiBvbmUgd2F5IGFuZCB0aGUgaGQgKHNz
+ZCkgYm9vdCBmYWlscyBpbiBhIGRpZmZlcmVudCB3YXkgb24NCnRoZSBzYW1lIG1hY2hpbmUuIE5v
+dGUgdGhhdCBncnViLmNnZiB3YXMgY29waWVkIGZyb20gdGhlIHVzYiBzdGljayB0byB0aGUgaGQg
+KHNzZCkgYW5kIHRoZSBvbmx5IGNoYW5nZSBtYWRlIHdhcyB0aGUNCmxvY2F0aW9uIG9mIHRoZSBr
+ZXJuZWwvaW5pdHJkIC0gKGhkMixncHQyKSAtPiAoaGQxLGdwdDQpDQoNCkFueSBpZGVhcz8NCg==
 
