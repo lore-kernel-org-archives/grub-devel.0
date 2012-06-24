@@ -1,38 +1,47 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1SihGS-0005Ou-Hq
-	for mharc-grub-devel@gnu.org; Sun, 24 Jun 2012 03:29:44 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:41497)
+	id 1Sikqf-0002GY-AI
+	for mharc-grub-devel@gnu.org; Sun, 24 Jun 2012 07:19:21 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:49069)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <rmabee@comcast.net>) id 1SihGP-0005OG-CR
-	for grub-devel@gnu.org; Sun, 24 Jun 2012 03:29:42 -0400
+	(envelope-from <gregoire.sutre@gmail.com>) id 1Sikqc-0002GS-Gs
+	for grub-devel@gnu.org; Sun, 24 Jun 2012 07:19:19 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <rmabee@comcast.net>) id 1SihGN-00035H-N0
-	for grub-devel@gnu.org; Sun, 24 Jun 2012 03:29:40 -0400
-Received: from qmta13.westchester.pa.mail.comcast.net ([76.96.59.243]:44440)
+	(envelope-from <gregoire.sutre@gmail.com>) id 1Sikqa-0005lF-Rv
+	for grub-devel@gnu.org; Sun, 24 Jun 2012 07:19:18 -0400
+Received: from mail-wg0-f49.google.com ([74.125.82.49]:55902)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <rmabee@comcast.net>) id 1SihGN-000353-IV
-	for grub-devel@gnu.org; Sun, 24 Jun 2012 03:29:39 -0400
-Received: from omta23.westchester.pa.mail.comcast.net ([76.96.62.74])
-	by qmta13.westchester.pa.mail.comcast.net with comcast
-	id S7VV1j0011c6gX85D7VdPR; Sun, 24 Jun 2012 07:29:37 +0000
-Received: from [192.168.1.101] ([24.63.69.222])
-	by omta23.westchester.pa.mail.comcast.net with comcast
-	id S7VZ1j0044nkFao3j7Vaiu; Sun, 24 Jun 2012 07:29:34 +0000
-Message-ID: <4FE6C1DF.9050000@comcast.net>
-Date: Sun, 24 Jun 2012 03:29:35 -0400
-From: Robert Mabee <rmabee@comcast.net>
-User-Agent: Mozilla/5.0 (X11; Linux i686;
-	rv:12.0) Gecko/20120430 Thunderbird/12.0.1
+	(envelope-from <gregoire.sutre@gmail.com>) id 1Sikqa-0005l9-JJ
+	for grub-devel@gnu.org; Sun, 24 Jun 2012 07:19:16 -0400
+Received: by wgbds1 with SMTP id ds1so2187901wgb.30
+	for <grub-devel@gnu.org>; Sun, 24 Jun 2012 04:19:14 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=message-id:date:from:user-agent:mime-version:to:subject
+	:content-type; bh=/8ElrwY3h2vohVfVrVrxnJudP2u44XBYBpCnvOQ+wEI=;
+	b=hUKXItaP4iLfDTwJhg+AJY7OKBnW0jsNHl+eFTC+0mh44Sh8HpXo1ELE2vpSgzM6L3
+	ZG/UAcgAjnT2gwXtIExvugv1KKMRZCmwKO8TA17QbieuuBy6rQmJgt1puwJwQX1ZJ9t5
+	uGUQJEr9IdYFcp905DbiVAUn0lQ0DMPpPPjk5EMYVWwNsEl6f/oB/hzD+6R0qKXgnyEG
+	BrSsgCFxQmomOFfkpF+Ex/UJTBEfPche7319tlLYuR1KI8F/c4ZQvhBZich4WaBVx2Bw
+	X/zRCNtzN8v1K61Yklt8eI07/n9IuA2sHJgqjMwb568KJe+kA0dzxwnFk2rj/Cpyshqe
+	5KPA==
+Received: by 10.180.80.74 with SMTP id p10mr17058644wix.10.1340536753969;
+	Sun, 24 Jun 2012 04:19:13 -0700 (PDT)
+Received: from [192.168.1.37] (c2433-1-88-160-112-182.fbx.proxad.net.
+	[88.160.112.182])
+	by mx.google.com with ESMTPS id ch9sm20992446wib.8.2012.06.24.04.19.12
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Sun, 24 Jun 2012 04:19:13 -0700 (PDT)
+Message-ID: <4FE6F7AF.7080207@gmail.com>
+Date: Sun, 24 Jun 2012 13:19:11 +0200
+From: =?ISO-8859-1?Q?Gr=E9goire_Sutre?= <gregoire.sutre@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:10.0.4) Gecko/20120510 Icedove/10.0.4
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Subject: Re: Release of 2.00~rc1
-References: <4FE62E30.7080608@gmail.com>
-In-Reply-To: <4FE62E30.7080608@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: [PATCH] Fix overflow in grub_util_get_fd_size for NetBSD
+Content-Type: multipart/mixed; boundary="------------060902080804010806040902"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 76.96.59.243
+X-Received-From: 74.125.82.49
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -45,33 +54,55 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 24 Jun 2012 07:29:43 -0000
+X-List-Received-Date: Sun, 24 Jun 2012 11:19:19 -0000
 
-On 06/23/2012 04:59 PM, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
-> Hello, all. I'm proud to introduce 2.00~rc1 to you.
-> It's available as
-> ftp://alpha.gnu.org/gnu/grub/grub-2.00~rc1.tar.gz
-> or
-> ftp://alpha.gnu.org/gnu/grub/grub-2.00~rc1.tar.xz
-> As far as I'm aware all issues have been either postponed or resolved
-> correctly, so I'll release 2.00 on Monday. Give ~rc1 a spin over the
-> weekend and report any issues.
->
-Missed this one, where the symbol belongs to some other interface,
-but has a value close enough to require an insane test (a filename
-containing a newline) to get incorrect results:
+This is a multi-part message in MIME format.
+--------------060902080804010806040902
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 8bit
 
-=== modified file 'grub-core/commands/wildcard.c'
---- old/grub-core/commands/wildcard.c 2012-06-08 20:54:21 +0000
-+++ new/grub-core/commands/wildcard.c 2012-06-24 06:55:33 +0000
-@@ -153,7 +153,7 @@
-buffer[i] = '\0';
-grub_dprintf ("expand", "Regexp is %s\n", buffer);
+Hi,
 
-- if (regcomp (regexp, buffer, RE_SYNTAX_GNU_AWK))
-+ if (regcomp (regexp, buffer, REG_EXTENDED))
-{
-grub_free (buffer);
-return 1;
+The attached patch fixes grub-probe for NetBSD (the issue was
+introduced in commit 4068).
 
+Gr�goire
+
+--------------060902080804010806040902
+Content-Type: text/x-patch;
+ name="fix-overflow-for-disk-size.diff"
+Content-Transfer-Encoding: 8bit
+Content-Disposition: attachment;
+ filename="fix-overflow-for-disk-size.diff"
+
+=== modified file 'ChangeLog'
+--- ChangeLog	2012-06-23 20:56:19 +0000
++++ ChangeLog	2012-06-24 11:10:41 +0000
+@@ -1,3 +1,10 @@
++2012-06-24  Grégoire Sutre  <gregoire.sutre@gmail.com>
++
++	Fix overflow.
++
++	* grub-core/kern/emu/hostdisk.c (grub_util_get_fd_size)
++	[__NetBSD__]: Add explicit cast before bitshift.
++
+ 2012-06-23  Vladimir Serbinenko  <phcoder@gmail.com>
+ 
+ 	* configure.ac: Bump to 2.00~rc1.
+
+=== modified file 'grub-core/kern/emu/hostdisk.c'
+--- grub-core/kern/emu/hostdisk.c	2012-06-07 12:24:48 +0000
++++ grub-core/kern/emu/hostdisk.c	2012-06-24 11:07:23 +0000
+@@ -309,7 +309,7 @@
+ # if defined (__APPLE__)
+     return nr << log_sector_size;
+ # elif defined(__NetBSD__)
+-    return label.d_secperunit << log_sector_size;
++    return (grub_uint64_t)label.d_secperunit << log_sector_size;
+ # elif defined (__sun__)
+     return minfo.dki_capacity << log_sector_size;
+ # else
+
+
+--------------060902080804010806040902--
 
