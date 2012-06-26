@@ -1,38 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1SjcZK-00022V-Pl
-	for mharc-grub-devel@gnu.org; Tue, 26 Jun 2012 16:41:02 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:48216)
+	id 1SjdZu-0005so-ML
+	for mharc-grub-devel@gnu.org; Tue, 26 Jun 2012 17:45:42 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:43046)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1SjcZH-00022F-Q2
-	for grub-devel@gnu.org; Tue, 26 Jun 2012 16:41:01 -0400
+	(envelope-from <phcoder@gmail.com>) id 1SjdZr-0005sP-Uh
+	for grub-devel@gnu.org; Tue, 26 Jun 2012 17:45:41 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1SjcZF-0000Qn-W0
-	for grub-devel@gnu.org; Tue, 26 Jun 2012 16:40:59 -0400
-Received: from mail-we0-f169.google.com ([74.125.82.169]:51733)
+	(envelope-from <phcoder@gmail.com>) id 1SjdZq-0003xA-1w
+	for grub-devel@gnu.org; Tue, 26 Jun 2012 17:45:39 -0400
+Received: from mail-we0-f169.google.com ([74.125.82.169]:36253)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1SjcZF-0000Q6-Mz
-	for grub-devel@gnu.org; Tue, 26 Jun 2012 16:40:57 -0400
-Received: by wefh52 with SMTP id h52so291305wef.0
-	for <grub-devel@gnu.org>; Tue, 26 Jun 2012 13:40:55 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1SjdZp-0003wL-PD
+	for grub-devel@gnu.org; Tue, 26 Jun 2012 17:45:37 -0400
+Received: by wefh52 with SMTP id h52so335941wef.0
+	for <grub-devel@gnu.org>; Tue, 26 Jun 2012 14:45:35 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:x-enigmail-version:content-type;
-	bh=zAuOvacQymL+E8Tys9rNy3/PI4M5kVPDFiBcBps5YKo=;
-	b=i0EzUePTRN3mQU5x8afZvtaAovyfB+8LAzlhFpYojdziRSheB2hWjVbpXE2JofMzVc
-	QZTR5ZU43pQO40g3Nhw+54sxqN3+wKyI5f7Weutl1kbqOrepD6idF2Hxtj2Pu3In6rLD
-	ULp4YQ/JjSozmBgE1x2nsdeJ79jQuSh132G3SlTWPGgppTDnm9/1GjUStRXJNe5T3hWb
-	h4d23lI8ka9TOlPCBdKgAJte/OujKWQIOeNgD+rR18nsu9PfNWsElOHmeZg8wxogmwSJ
-	NkGxvWKtyCxC4T71mdVJc8r3Fk8pNsDn5mmQV8sb5+TF1uCnQ3HH13GZQ/B3NQaC1EQl
-	0dxQ==
-Received: by 10.216.143.206 with SMTP id l56mr2886wej.15.1340743255394;
-	Tue, 26 Jun 2012 13:40:55 -0700 (PDT)
+	bh=kQOV1eXxhqEViDn3KA/5nKMnd1I9m49ntj7bYXBSXD4=;
+	b=lc5HEPxB95EJu1f0e+K8wj6sXyDC/CpyHlrOf7CbBiblmvBEei9gFY6atjqUutKBLF
+	AiuehK6IxdEfizZtxg/YuQwPiIsrnYhrmb8YQtSOJyGkIN6zgjhzPSZ1xZ0jh0K5cbSx
+	jbKV3HJsIsBfQ+PEpc2+eSXdXMN0mkq+ZqcJUdGeJf2gPK0SJZkmnGHxFeOhsjI2xw0q
+	TtzwyBtNdVcUAi6QxX/GblhyCAR81Ntifds5eKfEJZQ62D0eZi80ulk+4uq2+8sjK6Zz
+	BBvfkvEl1QJCrcwfQiyiIaAJdb/vWvdjNDjNdv2wFgSfmqASZ1CrWKBAlvwtBfaMVz3f
+	o2kA==
+Received: by 10.216.208.80 with SMTP id p58mr8572530weo.139.1340747135589;
+	Tue, 26 Jun 2012 14:45:35 -0700 (PDT)
 Received: from debian.x201.phnet (140-33.203-62.cust.bluewin.ch.
 	[62.203.33.140])
-	by mx.google.com with ESMTPS id n6sm11380058wie.7.2012.06.26.13.40.53
+	by mx.google.com with ESMTPS id gb9sm6480933wib.8.2012.06.26.14.45.34
 	(version=TLSv1/SSLv3 cipher=OTHER);
-	Tue, 26 Jun 2012 13:40:53 -0700 (PDT)
-Message-ID: <4FEA1E53.5030502@gmail.com>
-Date: Tue, 26 Jun 2012 22:40:51 +0200
+	Tue, 26 Jun 2012 14:45:35 -0700 (PDT)
+Message-ID: <4FEA2D7C.9020903@gmail.com>
+Date: Tue, 26 Jun 2012 23:45:32 +0200
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
@@ -45,7 +45,7 @@ In-Reply-To: <EA1CD4FA-6DC5-4D6D-B27C-DFC2AF5E1791@zetam.org>
 X-Enigmail-Version: 1.4.1
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="------------enigF07C9FAA99DD73CB30F20FDD"
+	boundary="------------enig1974FB96069DEE047D261EAC"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
 X-Received-From: 74.125.82.169
@@ -61,41 +61,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 26 Jun 2012 20:41:01 -0000
+X-List-Received-Date: Tue, 26 Jun 2012 21:45:41 -0000
 
 This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigF07C9FAA99DD73CB30F20FDD
+--------------enig1974FB96069DEE047D261EAC
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
 On 26.06.2012 20:04, Yves Blusseau wrote:
 
-> Hi,
->=20
-> The attached patch fixes the printing of help messages on platform that=
- have a shell that don't support the -n option in the built-in echo comma=
-nd.
->=20
+> -	  echo -n " "
+> +      printf "%s" " "
 
-Other than the bad capitalisation in log entry, go ahead.
-
-> Yves.
->=20
->=20
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
-
-
+No need for extra indirection here
+printf " " should be fine.
 
 --=20
 Regards
 Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
---------------enigF07C9FAA99DD73CB30F20FDD
+--------------enig1974FB96069DEE047D261EAC
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -104,10 +90,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.12 (GNU/Linux)
 Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-iF4EAREKAAYFAk/qHlMACgkQNak7dOguQgnnCQD/ZHREeV8Z0Os7D2/8g0xGi1P5
-I9x1FUCKIZDP596o6DMA/2UiZywMPMRKewfm0PKjEudjZV3cXb5OCcrnAzisMFZm
-=WlDg
+iF4EAREKAAYFAk/qLX0ACgkQNak7dOguQgnssQEAimF/vZtkBUwby4jUPjcQE8w4
+vYLCFwawNPLla/8CENQA/iifT7rgqnu7h2xo2i8J69SX/pltRdYWbFdjkNuGgL9l
+=22D7
 -----END PGP SIGNATURE-----
 
---------------enigF07C9FAA99DD73CB30F20FDD--
+--------------enig1974FB96069DEE047D261EAC--
 
