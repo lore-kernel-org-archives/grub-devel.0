@@ -1,44 +1,25 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1SjzCO-0003fs-9M
-	for mharc-grub-devel@gnu.org; Wed, 27 Jun 2012 16:50:52 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:36751)
+	id 1SjzKR-0005fD-7J
+	for mharc-grub-devel@gnu.org; Wed, 27 Jun 2012 16:59:11 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:36200)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1SjzCL-0003bJ-Hl
-	for grub-devel@gnu.org; Wed, 27 Jun 2012 16:50:51 -0400
+	(envelope-from <Stuart_Hayes@Dell.com>) id 1SjzKO-0005da-9f
+	for grub-devel@gnu.org; Wed, 27 Jun 2012 16:59:09 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1SjzCJ-0000vg-NK
-	for grub-devel@gnu.org; Wed, 27 Jun 2012 16:50:49 -0400
-Received: from mail-wg0-f49.google.com ([74.125.82.49]:33285)
+	(envelope-from <Stuart_Hayes@Dell.com>) id 1SjzKM-0004w4-IT
+	for grub-devel@gnu.org; Wed, 27 Jun 2012 16:59:07 -0400
+Received: from ausc60pc101.us.dell.com ([143.166.85.206]:4637)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>)
-	id 1SjzCG-0000pX-3F; Wed, 27 Jun 2012 16:50:44 -0400
-Received: by wgbds1 with SMTP id ds1so1050624wgb.30
-	for <multiple recipients>; Wed, 27 Jun 2012 13:50:40 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:cc:subject
-	:references:in-reply-to:x-enigmail-version:content-type;
-	bh=lvO8Ri+pYiGTFkMDBrYEkfeKmK8Zuz6BrUJVCEuUghY=;
-	b=g+E1kSSQ8I+MfpoQKdWZO4LVYnV6cGwilrl2ZRaSWuwvbrPqr44gJtRICbAFXFnnMh
-	81Qpz1d5fqC+hTwgAh5+sewgkx6w8YvJlOQmXaZZAFWbXUIxJDU2WUw7b1jFVXKLSssN
-	cV9WZuFLu4CuD4nqffOAipj2R1q9FUNDdgizEwIQrN0NwCrAgJUgaDIfseXUIi79j1XW
-	DksJd9ulFJ9n9Cs81XCYW2yZR2SpZ0EwZR2jqhwUmW00mVg2l43+TBaS4a1Z6o9+MSkQ
-	jbxhROOZYoKMrBdzZdp51gmhgy0PhVqc8LmCcT0leFbuHp2e/qekVH//bffSIPngzbiP
-	7OFg==
-Received: by 10.180.87.35 with SMTP id u3mr7674185wiz.2.1340830240818;
-	Wed, 27 Jun 2012 13:50:40 -0700 (PDT)
-Received: from debian.x201.phnet (37-39.78-83.cust.bluewin.ch. [83.78.39.37])
-	by mx.google.com with ESMTPS id t8sm12384948wiy.3.2012.06.27.13.50.39
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Wed, 27 Jun 2012 13:50:40 -0700 (PDT)
-Message-ID: <4FEB721E.3080908@gmail.com>
-Date: Wed, 27 Jun 2012 22:50:38 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:10.0.5) Gecko/20120624 Icedove/10.0.5
-MIME-Version: 1.0
-To: Stuart_Hayes@Dell.com
-Subject: Re: [bug #36532] boot in EFI mode (x86_64) fails on some systems
+	(envelope-from <Stuart_Hayes@Dell.com>)
+	id 1SjzKM-0004v8-DN; Wed, 27 Jun 2012 16:59:06 -0400
+X-Loopcount0: from 10.175.216.250
+From: <Stuart_Hayes@Dell.com>
+To: <grub-devel@gnu.org>
+Date: Wed, 27 Jun 2012 15:58:51 -0500
+Subject: RE: [bug #36532] boot in EFI mode (x86_64) fails on some systems
+Thread-Topic: [bug #36532] boot in EFI mode (x86_64) fails on some systems
+Thread-Index: Ac1Upn8Dr/cunmb6Rz6nVsWYFZTrKwAABifw
+Message-ID: <959D45574D89AF41A9DADF6F446A2E9A2AEC02084A@AUSX7MCPS310.AMER.DELL.COM>
 References: <20120523-193311.sv88235.49420@savannah.gnu.org>
 	<20120531-112908.sv72589.64321@savannah.gnu.org>
 	<959D45574D89AF41A9DADF6F446A2E9A2AE507A772@AUSX7MCPS310.AMER.DELL.COM>
@@ -49,15 +30,20 @@ References: <20120523-193311.sv88235.49420@savannah.gnu.org>
 	<959D45574D89AF41A9DADF6F446A2E9A2AE56AEA8E@AUSX7MCPS310.AMER.DELL.COM>
 	<4FD79D9E.6010702@gmail.com>
 	<959D45574D89AF41A9DADF6F446A2E9A2AEC020701@AUSX7MCPS310.AMER.DELL.COM>
-In-Reply-To: <959D45574D89AF41A9DADF6F446A2E9A2AEC020701@AUSX7MCPS310.AMER.DELL.COM>
-X-Enigmail-Version: 1.4.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enigD03847785999472F865730B6"
+	<4FEB721E.3080908@gmail.com>
+In-Reply-To: <4FEB721E.3080908@gmail.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+acceptlanguage: en-US
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
+MIME-Version: 1.0
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 74.125.82.49
-Cc: bug-grub@gnu.org, grub-devel@gnu.org, Jared_Dominguez@DELL.com
+X-Received-From: 143.166.85.206
+Cc: bug-grub@gnu.org, Jared_Dominguez@DELL.com
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -70,68 +56,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 27 Jun 2012 20:50:51 -0000
+X-List-Received-Date: Wed, 27 Jun 2012 20:59:09 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigD03847785999472F865730B6
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-On 27.06.2012 21:59, Stuart_Hayes@Dell.com wrote:
-
->>
->> Well, this works, too (on top of HEAD from 7 june).
->>
->>
->> --- ../../grub/grub-core/loader/i386/linux.c	2012-05-31
->> 12:59:19.000000000 -0400
->> +++ grub-core/loader/i386/linux.c	2012-06-12 20:47:51.455718055 -0400
->> @@ -139,7 +139,7 @@ find_efi_mmap_size (void)
->>
->>    /* Increase the size a bit for safety, because GRUB allocates more
->> on
->>       later, and EFI itself may allocate more.  */
->> -  mmap_size +=3D (1 << 12);
->> +  mmap_size +=3D (3 << 12);
->>
->>    mmap_size =3D page_align (mmap_size);
->>    return mmap_size;
->=20
-> Vladimir,
->=20
-> The 2.00rc1 version of grub2 still doesn't fix the efi memory map buffe=
-r size I've been working on (though I can see you are now allocating the =
-efi memory map buffer very shortly before you are calling grub_efi_finish=
-_boot_services()).
->=20
-> Increasing the mmap_size in find_efi_mmap_size()--as in the patch immed=
-iately above this text--does fix the problem.  Even adding (2 << 12) (ins=
-tead of (1 << 12)) to the mmap_size will work on the system I'm testing w=
-ith.
->=20
-
-I've changed it to 3. Thanks. It's annoying that even such simple
-operations as we have between find_efi_mmap and finish drastically
-increase memory map size.
-
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
-
-
---------------enigD03847785999472F865730B6
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.12 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iF4EAREKAAYFAk/rch4ACgkQNak7dOguQgmmQAD9Fq74YF6nE2fZ78Gw60ifTM5s
-hsx3dVHVcvhPmAX2dRgBAKAp/QaekrBf8QE6V2UBDqKjV6Gv6GLmZMD9DYcPoJbw
-=VqIu
------END PGP SIGNATURE-----
-
---------------enigD03847785999472F865730B6--
+DQoNCj4gLS0tLS1PcmlnaW5hbCBNZXNzYWdlLS0tLS0NCj4gRnJvbTogZ3J1Yi1kZXZlbC1ib3Vu
+Y2VzK3N0dWFydF9oYXllcz1kZWxsLmNvbUBnbnUub3JnIFttYWlsdG86Z3J1Yi0NCj4gZGV2ZWwt
+Ym91bmNlcytzdHVhcnRfaGF5ZXM9ZGVsbC5jb21AZ251Lm9yZ10gT24gQmVoYWxmIE9mIFZsYWRp
+bWlyICdmLQ0KPiBjb2Rlci9waGNvZGVyJyBTZXJiaW5lbmtvDQo+IFNlbnQ6IFdlZG5lc2RheSwg
+SnVuZSAyNywgMjAxMiAzOjUxIFBNDQo+IFRvOiBIYXllcywgU3R1YXJ0DQo+IENjOiBidWctZ3J1
+YkBnbnUub3JnOyBncnViLWRldmVsQGdudS5vcmc7IERvbWluZ3VleiwgSmFyZWQNCj4gU3ViamVj
+dDogUmU6IFtidWcgIzM2NTMyXSBib290IGluIEVGSSBtb2RlICh4ODZfNjQpIGZhaWxzIG9uIHNv
+bWUNCj4gc3lzdGVtcw0KPiANCj4gT24gMjcuMDYuMjAxMiAyMTo1OSwgU3R1YXJ0X0hheWVzQERl
+bGwuY29tIHdyb3RlOg0KPiANCj4gPj4NCj4gPj4gV2VsbCwgdGhpcyB3b3JrcywgdG9vIChvbiB0
+b3Agb2YgSEVBRCBmcm9tIDcganVuZSkuDQo+ID4+DQo+ID4+DQo+ID4+IC0tLSAuLi8uLi9ncnVi
+L2dydWItY29yZS9sb2FkZXIvaTM4Ni9saW51eC5jCTIwMTItMDUtMzENCj4gPj4gMTI6NTk6MTku
+MDAwMDAwMDAwIC0wNDAwDQo+ID4+ICsrKyBncnViLWNvcmUvbG9hZGVyL2kzODYvbGludXguYwky
+MDEyLTA2LTEyIDIwOjQ3OjUxLjQ1NTcxODA1NQ0KPiAtMDQwMA0KPiA+PiBAQCAtMTM5LDcgKzEz
+OSw3IEBAIGZpbmRfZWZpX21tYXBfc2l6ZSAodm9pZCkNCj4gPj4NCj4gPj4gICAgLyogSW5jcmVh
+c2UgdGhlIHNpemUgYSBiaXQgZm9yIHNhZmV0eSwgYmVjYXVzZSBHUlVCIGFsbG9jYXRlcw0KPiBt
+b3JlDQo+ID4+IG9uDQo+ID4+ICAgICAgIGxhdGVyLCBhbmQgRUZJIGl0c2VsZiBtYXkgYWxsb2Nh
+dGUgbW9yZS4gICovDQo+ID4+IC0gIG1tYXBfc2l6ZSArPSAoMSA8PCAxMik7DQo+ID4+ICsgIG1t
+YXBfc2l6ZSArPSAoMyA8PCAxMik7DQo+ID4+DQo+ID4+ICAgIG1tYXBfc2l6ZSA9IHBhZ2VfYWxp
+Z24gKG1tYXBfc2l6ZSk7DQo+ID4+ICAgIHJldHVybiBtbWFwX3NpemU7DQo+ID4NCj4gPiBWbGFk
+aW1pciwNCj4gPg0KPiA+IFRoZSAyLjAwcmMxIHZlcnNpb24gb2YgZ3J1YjIgc3RpbGwgZG9lc24n
+dCBmaXggdGhlIGVmaSBtZW1vcnkgbWFwDQo+IGJ1ZmZlciBzaXplIEkndmUgYmVlbiB3b3JraW5n
+IG9uICh0aG91Z2ggSSBjYW4gc2VlIHlvdSBhcmUgbm93DQo+IGFsbG9jYXRpbmcgdGhlIGVmaSBt
+ZW1vcnkgbWFwIGJ1ZmZlciB2ZXJ5IHNob3J0bHkgYmVmb3JlIHlvdSBhcmUNCj4gY2FsbGluZyBn
+cnViX2VmaV9maW5pc2hfYm9vdF9zZXJ2aWNlcygpKS4NCj4gPg0KPiA+IEluY3JlYXNpbmcgdGhl
+IG1tYXBfc2l6ZSBpbiBmaW5kX2VmaV9tbWFwX3NpemUoKS0tYXMgaW4gdGhlIHBhdGNoDQo+IGlt
+bWVkaWF0ZWx5IGFib3ZlIHRoaXMgdGV4dC0tZG9lcyBmaXggdGhlIHByb2JsZW0uICBFdmVuIGFk
+ZGluZyAoMiA8PA0KPiAxMikgKGluc3RlYWQgb2YgKDEgPDwgMTIpKSB0byB0aGUgbW1hcF9zaXpl
+IHdpbGwgd29yayBvbiB0aGUgc3lzdGVtIEknbQ0KPiB0ZXN0aW5nIHdpdGguDQo+ID4NCj4gDQo+
+IEkndmUgY2hhbmdlZCBpdCB0byAzLiBUaGFua3MuIEl0J3MgYW5ub3lpbmcgdGhhdCBldmVuIHN1
+Y2ggc2ltcGxlDQo+IG9wZXJhdGlvbnMgYXMgd2UgaGF2ZSBiZXR3ZWVuIGZpbmRfZWZpX21tYXAg
+YW5kIGZpbmlzaCBkcmFzdGljYWxseQ0KPiBpbmNyZWFzZSBtZW1vcnkgbWFwIHNpemUuDQo+IA0K
+PiAtLQ0KPiBSZWdhcmRzDQo+IFZsYWRpbWlyICfPhi1jb2Rlci9waGNvZGVyJyBTZXJiaW5lbmtv
+DQoNClRoYW5rcyEgIEkgY29tcGxldGVseSBhZ3JlZSB0aGF0IGl0IGlzIGFubm95aW5nLg0KDQoN
+Cg==
 
