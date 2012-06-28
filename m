@@ -1,48 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1SkMRG-0004Yu-Vk
-	for mharc-grub-devel@gnu.org; Thu, 28 Jun 2012 17:39:46 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:47603)
+	id 1SkQB1-0005WL-4Q
+	for mharc-grub-devel@gnu.org; Thu, 28 Jun 2012 21:39:15 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:55053)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <Stuart_Hayes@Dell.com>) id 1SkMRD-0004XQ-V8
-	for grub-devel@gnu.org; Thu, 28 Jun 2012 17:39:45 -0400
+	(envelope-from <karl@kgoetz.id.au>) id 1SkNaj-00033W-Sg
+	for grub-devel@gnu.org; Thu, 28 Jun 2012 18:53:39 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <Stuart_Hayes@Dell.com>) id 1SkMRC-0005bl-8U
-	for grub-devel@gnu.org; Thu, 28 Jun 2012 17:39:43 -0400
-Received: from ausxipps301.us.dell.com ([143.166.148.223]:19321)
+	(envelope-from <karl@kgoetz.id.au>) id 1SkNai-0006HE-2w
+	for grub-devel@gnu.org; Thu, 28 Jun 2012 18:53:37 -0400
+Received: from hapkido.dreamhost.com ([66.33.216.122]:44514)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <Stuart_Hayes@Dell.com>)
-	id 1SkMRC-0005ak-2y; Thu, 28 Jun 2012 17:39:42 -0400
-X-Loopcount0: from 10.175.216.250
-From: <Stuart_Hayes@Dell.com>
-To: <grub-devel@gnu.org>
-Date: Thu, 28 Jun 2012 16:39:35 -0500
-Subject: RE: [bug #36532] boot in EFI mode (x86_64) fails on some systems
-Thread-Topic: [bug #36532] boot in EFI mode (x86_64) fails on some systems
-Thread-Index: Ac1Upn8Dr/cunmb6Rz6nVsWYFZTrKwAABifwADOwT1A=
-Message-ID: <959D45574D89AF41A9DADF6F446A2E9A2AEC085488@AUSX7MCPS310.AMER.DELL.COM>
-References: <20120523-193311.sv88235.49420@savannah.gnu.org>
-	<20120531-112908.sv72589.64321@savannah.gnu.org>
-	<959D45574D89AF41A9DADF6F446A2E9A2AE507A772@AUSX7MCPS310.AMER.DELL.COM>
-	<959D45574D89AF41A9DADF6F446A2E9A2AE55A707B@AUSX7MCPS310.AMER.DELL.COM>
-	<4FD1180B.8090709@gmail.com>
-	<959D45574D89AF41A9DADF6F446A2E9A2AE5668374@AUSX7MCPS310.AMER.DELL.COM>
-	<4FD646FE.4050301@gmail.com>
-	<959D45574D89AF41A9DADF6F446A2E9A2AE56AEA8E@AUSX7MCPS310.AMER.DELL.COM>
-	<4FD79D9E.6010702@gmail.com>
-	<959D45574D89AF41A9DADF6F446A2E9A2AEC020701@AUSX7MCPS310.AMER.DELL.COM>
-	<4FEB721E.3080908@gmail.com> 
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-acceptlanguage: en-US
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
-MIME-Version: 1.0
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 143.166.148.223
-Cc: bug-grub@gnu.org, Jared_Dominguez@DELL.com
+	(envelope-from <karl@kgoetz.id.au>) id 1SkNah-0006Gz-Q4
+	for grub-devel@gnu.org; Thu, 28 Jun 2012 18:53:35 -0400
+Received: from homiemail-a75.g.dreamhost.com (caiajhbdcbbj.dreamhost.com
+	[208.97.132.119])
+	by hapkido.dreamhost.com (Postfix) with ESMTP id 1E74A73A
+	for <grub-devel@gnu.org>; Thu, 28 Jun 2012 15:57:58 -0700 (PDT)
+Received: from homiemail-a75.g.dreamhost.com (localhost [127.0.0.1])
+	by homiemail-a75.g.dreamhost.com (Postfix) with ESMTP id 1314A5EC07C;
+	Thu, 28 Jun 2012 15:53:31 -0700 (PDT)
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=kgoetz.id.au; h=from:reply-to:to
+	:subject:references:in-reply-to:content-type:date:message-id:
+	mime-version; q=dns; s=kgoetz.id.au; b=Q3IEyJHAZR3QbxFjaPn+zvirG
+	GS0V6zoGGIL7i/bAhv3XeV0O6eSagKOTRTGzglenuoiobcd0m8z6a9qLfec9LmsU
+	JGB4DMYG0jaOxOQpgn79E+a5qApGjphJbVCKv3SJ/odLHb4foforUrGjPQQdBzAq
+	q7sxoSubDdmPgizZHQ=
+DKIM-Signature: v=1; a=rsa-sha1; c=relaxed; d=kgoetz.id.au; h=from
+	:reply-to:to:subject:references:in-reply-to:content-type:date
+	:message-id:mime-version; s=kgoetz.id.au; bh=SuXdrn4u3bpI21lnMru
+	R0vNQgE4=; b=f12j1c2keqXnsq2bVQSc4btLu3C9UYJGXBEcsgqzsTO0PA3XUQn
+	nIjsqBcDcyGBB2FKIxQIYoTG7Yvm75ThhScl2nsNmFEnkJv1tlPWMQatpWLpUSSx
+	Atai2heqSQzJnEWxHU34twYfHAbVdZB18wfYa6x72nGBY/PJlh9o0W18=
+Received: from [192.168.6.162] (hobart.office.squiz.net [150.101.108.218])
+	(using SSLv3 with cipher DHE-RSA-AES256-SHA (256/256 bits))
+	(No client certificate requested)
+	(Authenticated sender: karl@kgoetz.id.au)
+	by homiemail-a75.g.dreamhost.com (Postfix) with ESMTPSA id C31AE5EC079; 
+	Thu, 28 Jun 2012 15:53:29 -0700 (PDT)
+From: Karl Goetz <karl@kgoetz.id.au>
+To: The development of GRUB 2 <grub-devel@gnu.org>,
+	gnewsense-dev <gnewsense-dev@nongnu.org>
+Subject: Re: [Gnewsense-dev] GRUB 2.00 released
+X-Mailer: Modest 3.90.7
+References: <4FEBA1B2.1000504@gmail.com>
+In-Reply-To: <4FEBA1B2.1000504@gmail.com>
+Content-Type: multipart/alternative; boundary="=-YU54FMVc9dzMjlb8I+wf"
+Date: Fri, 29 Jun 2012 08:08:33 +1000
+Message-Id: <1340921313.15855.14.camel@Nokia-N900-02-8>
+Mime-Version: 1.0
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-Received-From: 66.33.216.122
+X-Mailman-Approved-At: Thu, 28 Jun 2012 21:39:14 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -55,27 +63,69 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 28 Jun 2012 21:39:45 -0000
+X-List-Received-Date: Thu, 28 Jun 2012 22:53:39 -0000
 
-PiA+ID4NCj4gPiA+IFZsYWRpbWlyLA0KPiA+ID4NCj4gPiA+IFRoZSAyLjAwcmMxIHZlcnNpb24g
-b2YgZ3J1YjIgc3RpbGwgZG9lc24ndCBmaXggdGhlIGVmaSBtZW1vcnkgbWFwDQo+ID4gYnVmZmVy
-IHNpemUgSSd2ZSBiZWVuIHdvcmtpbmcgb24gKHRob3VnaCBJIGNhbiBzZWUgeW91IGFyZSBub3cN
-Cj4gPiBhbGxvY2F0aW5nIHRoZSBlZmkgbWVtb3J5IG1hcCBidWZmZXIgdmVyeSBzaG9ydGx5IGJl
-Zm9yZSB5b3UgYXJlDQo+ID4gY2FsbGluZyBncnViX2VmaV9maW5pc2hfYm9vdF9zZXJ2aWNlcygp
-KS4NCj4gPiA+DQo+ID4gPiBJbmNyZWFzaW5nIHRoZSBtbWFwX3NpemUgaW4gZmluZF9lZmlfbW1h
-cF9zaXplKCktLWFzIGluIHRoZSBwYXRjaA0KPiA+IGltbWVkaWF0ZWx5IGFib3ZlIHRoaXMgdGV4
-dC0tZG9lcyBmaXggdGhlIHByb2JsZW0uICBFdmVuIGFkZGluZyAoMiA8PA0KPiA+IDEyKSAoaW5z
-dGVhZCBvZiAoMSA8PCAxMikpIHRvIHRoZSBtbWFwX3NpemUgd2lsbCB3b3JrIG9uIHRoZSBzeXN0
-ZW0NCj4gSSdtDQo+ID4gdGVzdGluZyB3aXRoLg0KPiA+ID4NCj4gPg0KPiA+IEkndmUgY2hhbmdl
-ZCBpdCB0byAzLiBUaGFua3MuIEl0J3MgYW5ub3lpbmcgdGhhdCBldmVuIHN1Y2ggc2ltcGxlDQo+
-ID4gb3BlcmF0aW9ucyBhcyB3ZSBoYXZlIGJldHdlZW4gZmluZF9lZmlfbW1hcCBhbmQgZmluaXNo
-IGRyYXN0aWNhbGx5DQo+ID4gaW5jcmVhc2UgbWVtb3J5IG1hcCBzaXplLg0KPiA+DQo+ID4gLS0N
-Cj4gPiBSZWdhcmRzDQo+ID4gVmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28N
-Cj4gDQo+IFRoYW5rcyEgIEkgY29tcGxldGVseSBhZ3JlZSB0aGF0IGl0IGlzIGFubm95aW5nLg0K
-PiANCg0KRllJLCB3aGlsZSBncnViLTIuMDAgd29ya3Mgb24gbXkgc3lzdGVtIG5vdywgc29tZW9u
-ZSBlbHNlIGhlcmUgYXQgRGVsbCBoYXMgdGVzdGVkIGl0IGFuZCBmb3VuZCB0aGF0IGl0IHN0aWxs
-IGRvZXNuJ3Qgd29yay4gIChJIHZlcmlmaWVkIHRoYXQgdGhleSB3ZXJlIGluZGVlZCB1c2luZyB2
-ZXJzaW9uIDIuMDAsIGFuZCBzYXcgdGhlIGVycm9yIG15c2VsZikuDQoNCkkgaGF2ZSBubyBpZGVh
-IGhvdyBvciB3aHkgdGhlIG1lbW9yeSBtYXAgc2l6ZSBpcyBncm93aW5nIHRoYXQgbXVjaC4gIEFz
-IEkgZ2V0IHRpbWUsIEknbGwgdHJ5IHRvIGZpZ3VyZSB0aGF0IG91dC4uLg0KDQo=
+
+--=-YU54FMVc9dzMjlb8I+wf
+Content-Type: text/plain; charset=utf-8
+Content-ID: <1340921312.15855.11.camel@Nokia-N900-02-8>
+Content-Transfer-Encoding: quoted-printable
+
+On Thu, 28 Jun 2012, 10:13:38 EST, Vladimir '=CF=86-coder/phcoder' Serbin=
+enko <phcoder@gmail.com> wrote:
+
+> Hello, all
+>=20
+> I'm proud to announce the release of GNU GRUB version 2.00.
+>=20
+> Since this version has a round number it has been paid special attentio=
+n
+> to, and hopefully, represents higher quality.
+
+Congrats to the grub team!
+
+> I hope you enjoy using GRUB as much as we enjoyed developing it.
+
+I Swear by it :)
+
+thanks,
+kk
+--=-YU54FMVc9dzMjlb8I+wf
+Content-Type: text/html; charset=utf-8
+Content-ID: <1340921312.15855.13.camel@Nokia-N900-02-8>
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://ww=
+w.w3.org/TR/html4/loose.dtd">
+<html><head>
+    <meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dutf=
+-8">
+    <meta name=3D"generator" content=3D"Osso Notes">
+    <title></title></head>
+<body>
+<p>On Thu, 28 Jun 2012, 10:13:38 EST, Vladimir '=CF=86-coder/phcoder' Ser=
+binenko &lt;<a href=3D"mailto:phcoder@gmail.com">phcoder@gmail.com</a>&gt=
+; wrote:
+<br>
+<br>&gt; Hello, all
+<br>&gt;=20
+<br>&gt; I'm proud to announce the release of GNU GRUB version 2.00.
+<br>&gt;=20
+<br>&gt; Since this version has a round number it has been paid special a=
+ttention
+<br>&gt; to, and hopefully, represents higher quality.
+<br>
+<br>Congrats to the grub team!
+<br>
+<br>&gt; I hope you enjoy using GRUB as much as we enjoyed developing it.
+<br>
+<br>I Swear by it :)
+<br>
+<br>thanks,
+<br>kk</p>
+</body>
+</html>
+
+--=-YU54FMVc9dzMjlb8I+wf--
+
 
