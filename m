@@ -1,65 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1SkiWq-0006lS-QQ
-	for mharc-grub-devel@gnu.org; Fri, 29 Jun 2012 17:15:00 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:35680)
+	id 1SkqT6-0001mO-CB
+	for mharc-grub-devel@gnu.org; Sat, 30 Jun 2012 01:43:40 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:58290)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1SkiWn-0006k1-As
-	for grub-devel@gnu.org; Fri, 29 Jun 2012 17:14:58 -0400
+	(envelope-from <pushbx@38.de>) id 1SkqT1-0001hK-1o
+	for grub-devel@gnu.org; Sat, 30 Jun 2012 01:43:36 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1SkiWl-0005SA-DC
-	for grub-devel@gnu.org; Fri, 29 Jun 2012 17:14:56 -0400
-Received: from mail-wi0-f171.google.com ([209.85.212.171]:49875)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1SkiWl-0005Rt-0q
-	for grub-devel@gnu.org; Fri, 29 Jun 2012 17:14:55 -0400
-Received: by wibhq4 with SMTP id hq4so1036342wib.12
-	for <grub-devel@gnu.org>; Fri, 29 Jun 2012 14:14:53 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	bh=u7XUSW+D+2nw0dBwgiSNM6qMCx/QDuQImwSxWm5vpX4=;
-	b=C5+AX5MzWcSQMltAfODBu96xnxmgTdoY3+GYlMNbJ/JKvDtkAcvrUvuPk/+zZomk8r
-	vV/PgWprF35nMXGLNZ4/ceFq+GonSal+GkcqX8aPq3MPz4xBqPuxSp3RwYsbyo1cnjbt
-	Do1SYL7Zy+toDUkyV2b580eCnW/m5RrZJ7aMGL8JnNET7JW9iO1C0XhMoxSigKhCGwZk
-	4JjF9r9Oi1W1/mM+OF6LVAV9t4Fj8hdQl+h/0MiJIxLBLmZd9sV4o/2ii/+Ntaz9cO0Q
-	fZWDJCaKrmFatXv63rqCbV3xrRMp5qbcX+ST6thqneJO5how1aJ/qrfXA+RP+ifPipsu
-	U1JQ==
-Received: by 10.180.94.4 with SMTP id cy4mr981024wib.2.1341004493050;
-	Fri, 29 Jun 2012 14:14:53 -0700 (PDT)
-Received: from debian.x201.phnet (105-233.197-178.cust.bluewin.ch.
-	[178.197.233.105])
-	by mx.google.com with ESMTPS id f10sm13807959wiw.1.2012.06.29.14.14.52
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Fri, 29 Jun 2012 14:14:52 -0700 (PDT)
-Message-ID: <4FEE1AB8.3050102@gmail.com>
-Date: Fri, 29 Jun 2012 23:14:32 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:10.0.5) Gecko/20120624 Icedove/10.0.5
-MIME-Version: 1.0
+	(envelope-from <pushbx@38.de>) id 1SkqSz-0004ma-8r
+	for grub-devel@gnu.org; Sat, 30 Jun 2012 01:43:34 -0400
+Received: from mail.38.de ([81.209.249.38]:56418)
+	by eggs.gnu.org with esmtp (Exim 4.71) (envelope-from <pushbx@38.de>)
+	id 1SkqSy-0004mO-OI
+	for grub-devel@gnu.org; Sat, 30 Jun 2012 01:43:33 -0400
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=38.de;
+	s=mail; 
+	h=Message-ID:From:MIME-Version:Cc:Date:To:Subject:Content-Type;
+	bh=9DziUEcaYLsQl3SmLO3aw4yB5yjZYJY7lBJshcWjt9g=; 
+	b=lPM++TpXzuJvfAT7jhRy6zuCkPCFhC90QXDj1OocNZAoSw+A9k0I2KyL1wk1C/KyJYBKaFlOOqxPASaIBFjjTS20cu4JFOYBy77gevNLWANxc0LsOog33xU+/kolGd4KdvKKTWETruAGx6E7JGhQTER6qmkZoqlgAg3Z1Qhiq8Q=;
+Received: from dslb-084-062-059-007.pools.arcor-ip.net ([84.62.59.7] helo=isor)
+	by mail.38.de with esmtpsa (TLSv1:AES256-SHA:256) (Exim 4.76)
+	(envelope-from <pushbx@38.de>)
+	id 1SkqSv-0001ZA-N6; Sat, 30 Jun 2012 07:43:30 +0200
+Content-Type: multipart/mixed; boundary=----------LPWSDpKRoAogWtUWPdBsaJ
+Subject: [PATCH] Improve FreeDOS direct loading support compatibility.
 To: grub-devel@gnu.org
-Subject: Re: [bug #36532] boot in EFI mode (x86_64) fails on some systems
-References: <20120523-193311.sv88235.49420@savannah.gnu.org>
-	<20120531-112908.sv72589.64321@savannah.gnu.org>
-	<959D45574D89AF41A9DADF6F446A2E9A2AE507A772@AUSX7MCPS310.AMER.DELL.COM>
-	<959D45574D89AF41A9DADF6F446A2E9A2AE55A707B@AUSX7MCPS310.AMER.DELL.COM>
-	<4FD1180B.8090709@gmail.com>
-	<959D45574D89AF41A9DADF6F446A2E9A2AE5668374@AUSX7MCPS310.AMER.DELL.COM>
-	<4FD646FE.4050301@gmail.com>
-	<959D45574D89AF41A9DADF6F446A2E9A2AE56AEA8E@AUSX7MCPS310.AMER.DELL.COM>
-	<4FD79D9E.6010702@gmail.com>
-	<959D45574D89AF41A9DADF6F446A2E9A2AEC020701@AUSX7MCPS310.AMER.DELL.COM>
-	<4FEB721E.3080908@gmail.com>
-	<959D45574D89AF41A9DADF6F446A2E9A2AEC0F46AF@AUSX7MCPS310.AMER.DELL.COM>
-In-Reply-To: <959D45574D89AF41A9DADF6F446A2E9A2AEC0F46AF@AUSX7MCPS310.AMER.DELL.COM>
-X-Enigmail-Version: 1.4.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enigB313998C9603EFF978490191"
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 209.85.212.171
+Date: Sat, 30 Jun 2012 07:43:30 +0200
+MIME-Version: 1.0
+From: "C. Masloch" <pushbx@38.de>
+Message-ID: <op.wgpbisbv6p67p9@isor>
+User-Agent: Opera Mail/12.00 (Win32)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+X-Received-From: 81.209.249.38
+Cc: freedos-kernel@lists.sourceforge.net
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -72,125 +44,186 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 29 Jun 2012 21:14:58 -0000
+X-List-Received-Date: Sat, 30 Jun 2012 05:43:36 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigB313998C9603EFF978490191
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+------------LPWSDpKRoAogWtUWPdBsaJ
+Content-Type: text/plain; charset=utf-8; format=flowed; delsp=yes
+Content-Transfer-Encoding: 7bit
 
-On 29.06.2012 22:49, Stuart_Hayes@Dell.com wrote:
+Hello,
 
->>>>> Vladimir,
->>>>>
->>>>> The 2.00rc1 version of grub2 still doesn't fix the efi memory map
->>>> buffer size I've been working on (though I can see you are now
->>>> allocating the efi memory map buffer very shortly before you are
->>>> calling grub_efi_finish_boot_services()).
->>>>>
->>>>> Increasing the mmap_size in find_efi_mmap_size()--as in the patch
->>>> immediately above this text--does fix the problem.  Even adding (2
->> <<
->>>> 12) (instead of (1 << 12)) to the mmap_size will work on the system
->>> I'm
->>>> testing with.
->>>>>
->>>>
->>>> I've changed it to 3. Thanks. It's annoying that even such simple
->>>> operations as we have between find_efi_mmap and finish drastically
->>>> increase memory map size.
->>>>
->>>> --
->>>> Regards
->>>> Vladimir '=CF=86-coder/phcoder' Serbinenko
->>>
->>> Thanks!  I completely agree that it is annoying.
->>>
->>
->> FYI, while grub-2.00 works on my system now, someone else here at Dell=
+A bit about me first; feel free to skip this paragraph. I know 86 assembly  
+language well and have been involved in FreeDOS kernel development. On the  
+freedos-user list I read that GRUB 2.00 added FreeDOS direct loading  
+support. I have reviewed GRUB's implementation of the FreeDOS load  
+protocol.
 
->> has tested it and found that it still doesn't work.  (I verified that
->> they were indeed using version 2.00, and saw the error myself).
->>
->> I have no idea how or why the memory map size is growing that much.  A=
-s
->> I get time, I'll try to figure that out...
->=20
-> FYI again:
->=20
-> I've found the problem.  The memory map is not growing wildly... it is =
-more of a firmware "quirk."  The firmware is thinking it needs a larger b=
-uffer than it actually needs.  So calls to GetMemoryMap with a buffer tha=
-t is smaller than (say) 52368 bytes will return EFI_BUFFER_TOO_SMALL and =
-say that the buffer needs to be 52368 bytes, but then when you call it wi=
-th a buffer that's 52368 bytes, it will put the memory map into the buffe=
-r and tell you that the memory map is in fact only (say) 24576 bytes.
->=20
-> Unfortunately, right now, find_efi_mmap_size() will then return 24576 b=
-ytes (plus 3 pages, aligned to a page size), which isn't enough, but not =
-because the memory map size is growing...
->=20
-> I'll send in a patch for grub that will make it immune to this quirk...=
- it should be pretty low risk (I'm thinking modify find_efi_mmap_size() t=
-o use the value of mmap_size that was passed to grub_efi_get_memory_map()=
-, rather than the value of mmap_size that was returned from that function=
-=2E)  With that, I don't believe it would even need to add 3 pages to the=
- memory map size (I watched the memory map size, and it is not growing si=
-gnificantly).
->=20
+The attached patch improves compatibility to the FreeDOS kernel and its  
+original loader as well as potential compatibility to other DOS-like  
+kernels and loaders. In particular, some requirements of the current  
+EDR-DOS load protocol are implemented by this as well (though possibly not  
+all of them) without harming the loading of FreeDOS kernels.
 
-What about this:
-=3D=3D=3D modified file 'grub-core/loader/i386/linux.c'
---- grub-core/loader/i386/linux.c	2012-06-27 20:55:09 +0000
-+++ grub-core/loader/i386/linux.c	2012-06-29 21:12:53 +0000
-@@ -118,12 +118,13 @@ find_efi_mmap_size (void)
-       int ret;
-       grub_efi_memory_descriptor_t *mmap;
-       grub_efi_uintn_t desc_size;
-+      grub_efi_uintn_t cur_mmap_size =3D mmap_size;
-=20
--      mmap =3D grub_malloc (mmap_size);
-+      mmap =3D grub_malloc (cur_mmap_size);
-       if (! mmap)
- 	return 0;
-=20
--      ret =3D grub_efi_get_memory_map (&mmap_size, mmap, 0, &desc_size, =
-0);
-+      ret =3D grub_efi_get_memory_map (&cur_mmap_size, mmap, 0, &desc_si=
-ze, 0);
-       grub_free (mmap);
-=20
-       if (ret < 0)
-@@ -134,6 +135,8 @@ find_efi_mmap_size (void)
-       else if (ret > 0)
- 	break;
-=20
-+      if (mmap_size < cur_mmap_size)
-+	mmap_size =3D cur_mmap_size;
-       mmap_size +=3D (1 << 12);
-     }
-=20
+Regards,
+Chris Masloch
+------------LPWSDpKRoAogWtUWPdBsaJ
+Content-Disposition: attachment; filename=improve-freedos-compatibility.diff
+Content-Type: application/octet-stream; name="improve-freedos-compatibility.diff"
+Content-Transfer-Encoding: Base64
 
-It will take the largest size returned which should be safe.
+U3ViamVjdDogW1BBVENIXSBJbXByb3ZlIEZyZWVET1MgZGlyZWN0IGxvYWRpbmcg
+c3VwcG9ydCBjb21wYXRpYmlsaXR5LgpGcm9tOiAiQy4gTWFzbG9jaCIgPHB1c2hi
+eEAzOC5kZT4KRGF0ZTogU2F0IEp1biAzMCAwNjo0NjowOCAyMDEyICswMjAwCgog
+Q2hhbmdlTG9nICAgICAgICAgICAgICAgICAgICAgICAgICB8ICAxNSArKysrKysK
+IGdydWItY29yZS9saWIvaTM4Ni9yZWxvY2F0b3IuYyAgICAgfCAgIDIgKwogZ3J1
+Yi1jb3JlL2xpYi9pMzg2L3JlbG9jYXRvcjE2LlMgICB8ICAgNSArKwogZ3J1Yi1j
+b3JlL2xvYWRlci9pMzg2L3BjL2ZyZWVkb3MuYyB8ICA4MyArKysrKysrKysrKysr
+KysrKysrKysrKysrKysrKysrKysrKy0tCiBpbmNsdWRlL2dydWIvaTM4Ni9yZWxv
+Y2F0b3IuaCAgICAgIHwgICAxICsKIDUgZmlsZXMgY2hhbmdlZCwgMTAxIGluc2Vy
+dGlvbnMoKyksIDUgZGVsZXRpb25zKC0pCgojIEhHIGNoYW5nZXNldCBwYXRjaAoj
+IFVzZXIgQy4gTWFzbG9jaCA8cHVzaGJ4QDM4LmRlPgojIERhdGUgMTM0MTAzMTU2
+OCAtNzIwMAojIE5vZGUgSUQgMTAwZDg3YWVmYjliMTAxZDA1ZGM2MTRlYWQzNmNi
+Y2JjZDVmNDY5MgojIFBhcmVudCAgY2Q0MDYwMDg1NTRjODQxMTk2OWI4YjVhYjEz
+ZTdiNThkM2YwODRhOApJbXByb3ZlIEZyZWVET1MgZGlyZWN0IGxvYWRpbmcgc3Vw
+cG9ydCBjb21wYXRpYmlsaXR5LgoKZGlmZiAtLWdpdCBhL0NoYW5nZUxvZyBiL0No
+YW5nZUxvZwotLS0gYS9DaGFuZ2VMb2cKKysrIGIvQ2hhbmdlTG9nCkBAIC0xLDMg
+KzEsMTggQEAKKzIwMTItMDYtMzAgIEMuIE1hc2xvY2ggIDxwdXNoYnhAMzguZGU+
+CisKKwlJbXByb3ZlIEZyZWVET1MgZGlyZWN0IGxvYWRpbmcgc3VwcG9ydCBjb21w
+YXRpYmlsaXR5LgorCisJKiBpbmNsdWRlL2dydWIvaTM4Ni9yZWxvY2F0b3IuaCAo
+Z3J1Yl9yZWxvY2F0b3IxNl9zdGF0ZSk6CisJTmV3IG1lbWJlciBlYnAuCisJKiBn
+cnViLWNvcmUvbGliL2kzODYvcmVsb2NhdG9yLmMgKGdydWJfcmVsb2NhdG9yMTZf
+ZWJwKTogTmV3IGV4dGVybgorCXZhcmlhYmxlLgorCShncnViX3JlbG9jYXRvcjE2
+X2Jvb3QpOiBIYW5kbGUgJWVicC4KKwkqIGdydWItY29yZS9saWIvaTM4Ni9yZWxv
+Y2F0b3IxNi5TOiBMaWtld2lzZS4KKwkqIGdydWItY29yZS9sb2FkZXIvaTM4Ni9w
+Yy9mcmVlZG9zLmM6CisJTG9hZCBCUEIgdG8gcGFzcyBrZXJuZWwgd2hpY2ggcGFy
+dGl0aW9uIHRvIGxvYWQgZnJvbS4KKwlDaGVjayB0aGF0IGtlcm5lbCBmaWxlIGlz
+IG5vdCB0b28gbGFyZ2UuCisJU2V0IHJlZ2lzdGVyIGRsIHRvIEJJT1MgdW5pdCBu
+dW1iZXIgYXMgd2VsbC4KKwogMjAxMi0wNi0yNyAgVmxhZGltaXIgU2VyYmluZW5r
+byAgPHBoY29kZXJAZ21haWwuY29tPgogCiAJKiBjb25maWd1cmUuYWM6IEJ1bXAg
+dmVyc2lvbiB0byAyLjAwLgpkaWZmIC0tZ2l0IGEvZ3J1Yi1jb3JlL2xpYi9pMzg2
+L3JlbG9jYXRvci5jIGIvZ3J1Yi1jb3JlL2xpYi9pMzg2L3JlbG9jYXRvci5jCi0t
+LSBhL2dydWItY29yZS9saWIvaTM4Ni9yZWxvY2F0b3IuYworKysgYi9ncnViLWNv
+cmUvbGliL2kzODYvcmVsb2NhdG9yLmMKQEAgLTU0LDYgKzU0LDcgQEAKIGV4dGVy
+biBncnViX3VpbnQzMl90IGdydWJfcmVsb2NhdG9yMTZfZWR4OwogZXh0ZXJuIGdy
+dWJfdWludDMyX3QgZ3J1Yl9yZWxvY2F0b3IxNl9lYng7CiBleHRlcm4gZ3J1Yl91
+aW50MzJfdCBncnViX3JlbG9jYXRvcjE2X2VzaTsKK2V4dGVybiBncnViX3VpbnQz
+Ml90IGdydWJfcmVsb2NhdG9yMTZfZWJwOwogCiBleHRlcm4gZ3J1Yl91aW50MTZf
+dCBncnViX3JlbG9jYXRvcjE2X2tlZXBfYTIwX2VuYWJsZWQ7CiAKQEAgLTIyNSw2
+ICsyMjYsNyBAQAogICBncnViX3JlbG9jYXRvcjE2X3NzID0gc3RhdGUuc3M7CiAg
+IGdydWJfcmVsb2NhdG9yMTZfc3AgPSBzdGF0ZS5zcDsKIAorICBncnViX3JlbG9j
+YXRvcjE2X2VicCA9IHN0YXRlLmVicDsKICAgZ3J1Yl9yZWxvY2F0b3IxNl9lYngg
+PSBzdGF0ZS5lYng7CiAgIGdydWJfcmVsb2NhdG9yMTZfZWR4ID0gc3RhdGUuZWR4
+OwogICBncnViX3JlbG9jYXRvcjE2X2VzaSA9IHN0YXRlLmVzaTsKZGlmZiAtLWdp
+dCBhL2dydWItY29yZS9saWIvaTM4Ni9yZWxvY2F0b3IxNi5TIGIvZ3J1Yi1jb3Jl
+L2xpYi9pMzg2L3JlbG9jYXRvcjE2LlMKLS0tIGEvZ3J1Yi1jb3JlL2xpYi9pMzg2
+L3JlbG9jYXRvcjE2LlMKKysrIGIvZ3J1Yi1jb3JlL2xpYi9pMzg2L3JlbG9jYXRv
+cjE2LlMKQEAgLTI1OSw2ICsyNTksMTEgQEAKIFZBUklBQkxFKGdydWJfcmVsb2Nh
+dG9yMTZfZWJ4KQogCS5sb25nCTAKIAorCS8qIG1vdmwgaW1tMzIsICVlYnAuICAq
+LworCS5ieXRlCTB4NjYsIDB4YmQKK1ZBUklBQkxFKGdydWJfcmVsb2NhdG9yMTZf
+ZWJwKQorCS5sb25nCTAKKwogCS8qIENsZWFyZWQgZGlyZWN0aW9uIGZsYWcgaXMg
+b2Ygbm8gcHJvYmxlbSB3aXRoIGFueSBjdXJyZW50CiAJICAgcGF5bG9hZCBhbmQg
+bWFrZXMgdGhpcyBpbXBsZW1lbnRhdGlvbiBlYXNpZXIuICAqLwogCWNsZApkaWZm
+IC0tZ2l0IGEvZ3J1Yi1jb3JlL2xvYWRlci9pMzg2L3BjL2ZyZWVkb3MuYyBiL2dy
+dWItY29yZS9sb2FkZXIvaTM4Ni9wYy9mcmVlZG9zLmMKLS0tIGEvZ3J1Yi1jb3Jl
+L2xvYWRlci9pMzg2L3BjL2ZyZWVkb3MuYworKysgYi9ncnViLWNvcmUvbG9hZGVy
+L2kzODYvcGMvZnJlZWRvcy5jCkBAIC0zMiw2ICszMiw3IEBACiAjaW5jbHVkZSA8
+Z3J1Yi92aWRlby5oPgogI2luY2x1ZGUgPGdydWIvbW0uaD4KICNpbmNsdWRlIDxn
+cnViL2NwdS9yZWxvY2F0b3IuaD4KKyNpbmNsdWRlIDxncnViL21hY2hpbmUvY2hh
+aW5sb2FkZXIuaD4KIAogR1JVQl9NT0RfTElDRU5TRSAoIkdQTHYzKyIpOwogCkBA
+IC00MCw4ICs0MSwyMyBAQAogc3RhdGljIGdydWJfdWludDMyX3QgZWJ4ID0gMHhm
+ZmZmZmZmZjsKIAogI2RlZmluZSBHUlVCX0ZSRUVET1NfU0VHTUVOVCAgICAgICAg
+IDB4NjAKKyNkZWZpbmUgR1JVQl9GUkVFRE9TX0FERFIgICAgICAgICAgICAoR1JV
+Ql9GUkVFRE9TX1NFR01FTlQ8PDQpCiAjZGVmaW5lIEdSVUJfRlJFRURPU19TVEFD
+S19TRUdNRU5UICAgICAgICAgMHgxZmUwCi0jZGVmaW5lIEdSVUJfRlJFRURPU19T
+VEFDS19QT0lOVEVSICAgICAgICAgMHg4MDAwCisjZGVmaW5lIEdSVUJfRlJFRURP
+U19TVEFDS19CUEJfUE9JTlRFUiAgICAgMHg3YzAwCisjZGVmaW5lIEdSVUJfRlJF
+RURPU19CUEJfQUREUiAgICAgICAgKChHUlVCX0ZSRUVET1NfU1RBQ0tfU0VHTUVO
+VDw8NCkgXAorICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAr
+R1JVQl9GUkVFRE9TX1NUQUNLX0JQQl9QT0lOVEVSKQorCisvKiBGcmVlRE9TIGJv
+b3QuYXNtIHBhc3NlcyByZWdpc3RlciBzcCBhcyBleGFjdGx5IHRoaXMuIEltcG9y
+dGFudGx5LAorICAgaXQgbXVzdCBwb2ludCBiZWxvdyB0aGUgQlBCICh0byBhdm9p
+ZCBvdmVyd3JpdGluZyBhbnkgb2YgaXQpLiAqLworI2RlZmluZSBHUlVCX0ZSRUVE
+T1NfU1RBQ0tfUE9JTlRFUiAgICAgICAgIChHUlVCX0ZSRUVET1NfU1RBQ0tfQlBC
+X1BPSU5URVIgXAorICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
+ICAgICAgICAtMHg2MCkKKworLyogSW4gdGhpcywgdGhlIGFkZGl0aW9uYWwgODE5
+MiBieXRlcyBhcmUgdGhlIHN0YWNrIHJlc2VydmF0aW9uOyB0aGUKKyAgIHJlbWFp
+bmluZyBwYXJ0cyB0cml2aWFsbHkgZ2l2ZSB0aGUgbWF4aW11bSBhbGxvd2VkIHNp
+emUuICovCisjZGVmaW5lIEdSVUJfRlJFRURPU19NQVhfU0laRSAgICAgICAgKChH
+UlVCX0ZSRUVET1NfU1RBQ0tfU0VHTUVOVDw8NCkgXAorICAgICAgICAgICAgICAg
+ICAgICAgICAgICAgICAgICAgICAgICArR1JVQl9GUkVFRE9TX1NUQUNLX1BPSU5U
+RVIgXAorICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAtR1JV
+Ql9GUkVFRE9TX0FERFIgXAorICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
+ICAgICAgICAtODE5MikKIAogc3RhdGljIGdydWJfZXJyX3QKIGdydWJfZnJlZWRv
+c19ib290ICh2b2lkKQpAQCAtNDksMTQgKzY1LDMwIEBACiAgIHN0cnVjdCBncnVi
+X3JlbG9jYXRvcjE2X3N0YXRlIHN0YXRlID0geyAKICAgICAuY3MgPSBHUlVCX0ZS
+RUVET1NfU0VHTUVOVCwKICAgICAuaXAgPSAwLAotICAgIC5kcyA9IDAsCisKKyAg
+ICAvKiBUaGlzIGlzIG5vdCBzdHJpY3RseSBuZWNlc3NhcnkgZm9yIHRoZSBjdXJy
+ZW50IEZyZWVET1Mga2VybmVsCisgICAgICAgYnV0IGltcHJvdmVzIHBvdGVudGlh
+bCBjb21wYXRpYmlsaXR5IHdpdGggdGhlIGN1cnJlbnQgRURSLURPUworICAgICAg
+IGxvYWQgcHJvdG9jb2wuCisgICAgICAgVGhlcmUgaXMgbm8gaGFybSBpbiBzZXR0
+aW5nIHRoaXMuICovCisgICAgLmRzID0gR1JVQl9GUkVFRE9TX1NUQUNLX1NFR01F
+TlQsCiAgICAgLmVzID0gMCwKICAgICAuZnMgPSAwLAogICAgIC5ncyA9IDAsCiAg
+ICAgLnNzID0gR1JVQl9GUkVFRE9TX1NUQUNLX1NFR01FTlQsCiAgICAgLnNwID0g
+R1JVQl9GUkVFRE9TX1NUQUNLX1BPSU5URVIsCisgICAgLmVicCA9IEdSVUJfRlJF
+RURPU19TVEFDS19CUEJfUE9JTlRFUiwKICAgICAuZWJ4ID0gZWJ4LAotICAgIC5l
+ZHggPSAwLAorCisgICAgLyogVGhpcyBpcyBub3Qgc3RyaWN0bHkgbmVjZXNzYXJ5
+IGZvciB0aGUgY3VycmVudCBGcmVlRE9TIGtlcm5lbAorICAgICAgIGJ1dCBpcyBj
+cnVjaWFsIGZvciBwb3RlbnRpYWwgY29tcGF0aWJpbGl0eSB3aXRoIHRoZSBsb2Fk
+CisgICAgICAgcHJvdG9jb2xzIG9mIGVnIHRoZSBjdXJyZW50IEVEUi1ET1Mga2Vy
+bmVsLCBvciBvdGhlciBET1MtbGlrZQorICAgICAgIGtlcm5lbHMgYW5kIGxvYWRl
+cnMuCisgICAgICAgKEFtb25nIHRob3NlLCBGcmVlRE9TJ3MgbG9hZCBwcm90b2Nv
+bCBtdXN0IGJlIGNvbnNpZGVyZWQgYQorICAgICAgIHNwZWNpYWwgY2FzZSBpbiB0
+aGF0IGl0IGRvZXNuJ3QgcmVxdWlyZSByZWdpc3RlciBkbCB0byBwYXNzCisgICAg
+ICAgdGhlIHVuaXQgbnVtYmVyLiBJbmNpZGVudGFsbHksIHRoZSBjdXJyZW50IEZy
+ZWVET1MgYm9vdC5hc20KKyAgICAgICBkb2VzIHBhc3MgaXQgaW4gYm90aCByZWdp
+c3RlcnMuKQorICAgICAgIFRoZXJlIGlzIG5vIGhhcm0gaW4gc2V0dGluZyB0aGlz
+LiAqLworICAgIC5lZHggPSBlYngsCiAgICAgLmEyMCA9IDEKICAgfTsKICAgZ3J1
+Yl92aWRlb19zZXRfbW9kZSAoInRleHQiLCAwLCAwKTsKQEAgLTc5LDggKzExMSw5
+IEBACiB7CiAgIGdydWJfZmlsZV90IGZpbGUgPSAwOwogICBncnViX2Vycl90IGVy
+cjsKLSAgdm9pZCAqa2VybmVsc3lzOworICB2b2lkICpicywgKmtlcm5lbHN5czsK
+ICAgZ3J1Yl9zaXplX3Qga2VybmVsc3lzc2l6ZTsKKyAgZ3J1Yl9kZXZpY2VfdCBk
+ZXY7CiAKICAgaWYgKGFyZ2MgPT0gMCkKICAgICByZXR1cm4gZ3J1Yl9lcnJvciAo
+R1JVQl9FUlJfQkFEX0FSR1VNRU5ULCBOXygiZmlsZW5hbWUgZXhwZWN0ZWQiKSk7
+CkBAIC05NSwxMiArMTI4LDUyIEBACiAgIGlmICghIGZpbGUpCiAgICAgZ290byBm
+YWlsOwogCisgIHsKKyAgICBncnViX3JlbG9jYXRvcl9jaHVua190IGNoOworICAg
+IGVyciA9IGdydWJfcmVsb2NhdG9yX2FsbG9jX2NodW5rX2FkZHIgKHJlbCwgJmNo
+LCBHUlVCX0ZSRUVET1NfQlBCX0FERFIsCisJCQkJCSAgIEdSVUJfRElTS19TRUNU
+T1JfU0laRSk7CisgICAgaWYgKGVycikKKyAgICAgIGdvdG8gZmFpbDsKKyAgICBi
+cyA9IGdldF92aXJ0dWFsX2N1cnJlbnRfYWRkcmVzcyAoY2gpOworICB9CisKICAg
+ZWJ4ID0gZ3J1Yl9nZXRfcm9vdF9iaW9zbnVtYmVyICgpOworICBkZXYgPSBncnVi
+X2RldmljZV9vcGVuICgwKTsKKworICBpZiAoZGV2ICYmIGRldi0+ZGlzaykKKyAg
+ICB7CisgICAgICBlcnIgPSBncnViX2Rpc2tfcmVhZCAoZGV2LT5kaXNrLCAwLCAw
+LCBHUlVCX0RJU0tfU0VDVE9SX1NJWkUsIGJzKTsKKyAgICAgIGlmIChlcnIpCisJ
+eworCSAgZ3J1Yl9kZXZpY2VfY2xvc2UgKGRldik7CisJICBnb3RvIGZhaWw7CisJ
+fQorICAgICAgZ3J1Yl9jaGFpbmxvYWRlcl9wYXRjaF9icGIgKGJzLCBkZXYsIGVi
+eCk7CisgICAgfQorCisgIGlmIChkZXYpCisgICAgZ3J1Yl9kZXZpY2VfY2xvc2Ug
+KGRldik7CiAKICAga2VybmVsc3lzc2l6ZSA9IGdydWJfZmlsZV9zaXplIChmaWxl
+KTsKKworICAvKiBUaGlzIGNoZWNrIGNvdWxkIGJlIGNvbnNpZGVyZWQgb3B0aW9u
+YWwsIGJ1dCBpdCBwcm92aWRlcyBhIG1vcmUKKyAgICAgc3BlY2lmaWMgZXJyb3Ig
+bWVzc2FnZSB0aGFuIGdydWJfcmVsb2NhdG9yX2FsbG9jX2NodW5rX2FkZHIgd291
+bGQsCisgICAgIGFuZCBhZGRpdGlvbmFsbHkgaXQgaW5zdXJlcyB0aGF0IGEgbGl0
+dGxlIGlzIHNldCBhc2lkZSBmb3IgdGhlCisgICAgIGluaXRpYWwgc3RhY2sgYXMg
+d2VsbC4KKyAgICAgUXVpcmtpbHksIGJlY2F1c2Ugb2YgaXRzIHNpemUgY29uc3Ry
+YWludHMgRnJlZURPUydzIG9yaWdpbmFsIGxvYWRlcgorICAgICBkb2Vzbid0IHBl
+cmZvcm0gc3VjaCBhIGNoZWNrIGF0IGFsbCAoYW5kIGNyYXNoZXMgaW5zdGVhZCku
+IFRoZSBmaWxlCisgICAgIHNpemUgbGltaXQgaXMgZG9jdW1lbnRlZCB0aG91Z2gu
+ICovCisgIGlmIChrZXJuZWxzeXNzaXplID4gR1JVQl9GUkVFRE9TX01BWF9TSVpF
+KQorICAgIHsKKyAgICAgICh2b2lkKWdydWJfZXJyb3IgKEdSVUJfRVJSX0JBRF9P
+UywKKwkJICAgICAgICAiZmlsZSBgJXMnIGlzIHRvbyBsYXJnZSBmb3IgYSB2YWxp
+ZCIKKwkJICAgICAgICAiIEZyZWVET1Mga2VybmVsLnN5cyIsIGFyZ3ZbMF0pOwor
+ICAgICAgZ290byBmYWlsOworICAgIH0KKwogICB7CiAgICAgZ3J1Yl9yZWxvY2F0
+b3JfY2h1bmtfdCBjaDsKLSAgICBlcnIgPSBncnViX3JlbG9jYXRvcl9hbGxvY19j
+aHVua19hZGRyIChyZWwsICZjaCwgR1JVQl9GUkVFRE9TX1NFR01FTlQgPDwgNCwK
+KyAgICBlcnIgPSBncnViX3JlbG9jYXRvcl9hbGxvY19jaHVua19hZGRyIChyZWws
+ICZjaCwgR1JVQl9GUkVFRE9TX0FERFIsCiAJCQkJCSAgIGtlcm5lbHN5c3NpemUp
+OwogICAgIGlmIChlcnIpCiAgICAgICBnb3RvIGZhaWw7CmRpZmYgLS1naXQgYS9p
+bmNsdWRlL2dydWIvaTM4Ni9yZWxvY2F0b3IuaCBiL2luY2x1ZGUvZ3J1Yi9pMzg2
+L3JlbG9jYXRvci5oCi0tLSBhL2luY2x1ZGUvZ3J1Yi9pMzg2L3JlbG9jYXRvci5o
+CisrKyBiL2luY2x1ZGUvZ3J1Yi9pMzg2L3JlbG9jYXRvci5oCkBAIC00OSw2ICs0
+OSw3IEBACiAgIGdydWJfdWludDMyX3QgZWJ4OwogICBncnViX3VpbnQzMl90IGVk
+eDsKICAgZ3J1Yl91aW50MzJfdCBlc2k7CisgIGdydWJfdWludDMyX3QgZWJwOwog
+ICBpbnQgYTIwOwogfTsKIAo=
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+------------LPWSDpKRoAogWtUWPdBsaJ--
 
-
---------------enigB313998C9603EFF978490191
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.12 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iF4EAREKAAYFAk/uGrgACgkQNak7dOguQgmUpQD9Fy1iGwbHiogUMLD5+oH7+dnW
-ubshtLAeYpRSmgyinSQA/293MtD7K30KdEuPimMI73cb+SO9wefmxre+9tAFAIWi
-=DfhR
------END PGP SIGNATURE-----
-
---------------enigB313998C9603EFF978490191--
 
