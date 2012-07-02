@@ -1,41 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1SlMeZ-0000ZY-SW
-	for mharc-grub-devel@gnu.org; Sun, 01 Jul 2012 12:05:39 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:48515)
+	id 1Slkl3-0005On-Jo
+	for mharc-grub-devel@gnu.org; Mon, 02 Jul 2012 13:49:57 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:49730)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <brmj.page@gmail.com>) id 1SlMeX-0000ZD-7I
-	for grub-devel@gnu.org; Sun, 01 Jul 2012 12:05:38 -0400
+	(envelope-from <Stuart_Hayes@Dell.com>) id 1Slkl0-0005OS-1y
+	for grub-devel@gnu.org; Mon, 02 Jul 2012 13:49:55 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <brmj.page@gmail.com>) id 1SlMeV-0000M2-Ej
-	for grub-devel@gnu.org; Sun, 01 Jul 2012 12:05:36 -0400
-Received: from mail-pb0-f41.google.com ([209.85.160.41]:39298)
+	(envelope-from <Stuart_Hayes@Dell.com>) id 1Slkky-0004ej-8K
+	for grub-devel@gnu.org; Mon, 02 Jul 2012 13:49:53 -0400
+Received: from ausxipps301.us.dell.com ([143.166.148.223]:26833)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <brmj.page@gmail.com>) id 1SlMeV-0000LA-39
-	for grub-devel@gnu.org; Sun, 01 Jul 2012 12:05:35 -0400
-Received: by pbbrp2 with SMTP id rp2so7277772pbb.0
-	for <grub-devel@gnu.org>; Sun, 01 Jul 2012 09:05:31 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:from:date:message-id:subject:to:content-type;
-	bh=ANqnn2Er8uNHLZcHHlT88diZKCRp+qcr19lzxCvi8+A=;
-	b=NNTuuEotd4yy1BdxrT3oxvSYnvsUohdz0JW0iQcTc1vf8HFYK20imoCLvF0ckzxHS1
-	e3miMNx2bfs+WnL+vbfwapVH4b/VFlPqD9P3rKW9iH5xcw1S46DBAq27rFtgMEDBR7eU
-	g+RDKZsumYg+DPvPMg/FKt+RRhCyZOrG8q4l0Epp2T/B5Ex+ROJxzL5+m1kHlKA7YG6s
-	K+vOa97fd80kcFuyKiJxlVPZd9e/6p3dA1wOGvPoQvFuj8SOoZfQMjC/wgQ0NybWKNtg
-	wy9+0zD6vUeDOnWK3wCBU6PkMw+Qsjtw8ozbfYzVhf4FuQA4SaLBrpGj25oc2T8Bwbki
-	HZ5w==
-Received: by 10.68.138.195 with SMTP id qs3mr23236235pbb.15.1341158731868;
-	Sun, 01 Jul 2012 09:05:31 -0700 (PDT)
+	(envelope-from <Stuart_Hayes@Dell.com>) id 1Slkky-0004e0-1H
+	for grub-devel@gnu.org; Mon, 02 Jul 2012 13:49:52 -0400
+X-Loopcount0: from 10.170.28.40
+From: <Stuart_Hayes@Dell.com>
+To: <grub-devel@gnu.org>
+Date: Mon, 2 Jul 2012 12:49:47 -0500
+Subject: RE: [bug #36532] boot in EFI mode (x86_64) fails on some systems
+Thread-Topic: [bug #36532] boot in EFI mode (x86_64) fails on some systems
+Thread-Index: Ac1WPCwifhf3h77SQLigHvff4DTexACPJMPA
+Message-ID: <959D45574D89AF41A9DADF6F446A2E9A2AEC19619B@AUSX7MCPS310.AMER.DELL.COM>
+References: <20120523-193311.sv88235.49420@savannah.gnu.org>
+	<20120531-112908.sv72589.64321@savannah.gnu.org>
+	<959D45574D89AF41A9DADF6F446A2E9A2AE507A772@AUSX7MCPS310.AMER.DELL.COM>
+	<959D45574D89AF41A9DADF6F446A2E9A2AE55A707B@AUSX7MCPS310.AMER.DELL.COM>
+	<4FD1180B.8090709@gmail.com>
+	<959D45574D89AF41A9DADF6F446A2E9A2AE5668374@AUSX7MCPS310.AMER.DELL.COM>
+	<4FD646FE.4050301@gmail.com>
+	<959D45574D89AF41A9DADF6F446A2E9A2AE56AEA8E@AUSX7MCPS310.AMER.DELL.COM>
+	<4FD79D9E.6010702@gmail.com>
+	<959D45574D89AF41A9DADF6F446A2E9A2AEC020701@AUSX7MCPS310.AMER.DELL.COM>
+	<4FEB721E.3080908@gmail.com>
+	<959D45574D89AF41A9DADF6F446A2E9A2AEC0F46AF@AUSX7MCPS310.AMER.DELL.COM>
+	<4FEE1AB8.3050102@gmail.com>
+In-Reply-To: <4FEE1AB8.3050102@gmail.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+acceptlanguage: en-US
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 MIME-Version: 1.0
-Received: by 10.143.66.18 with HTTP; Sun, 1 Jul 2012 09:05:10 -0700 (PDT)
-From: John Page <brmj.page@gmail.com>
-Date: Sun, 1 Jul 2012 18:05:10 +0200
-Message-ID: <CAFSmZZW5MuMUZeBL5jfAR2jEEP1Z6TiYqAQRx1Y_KLC3QMdCNA@mail.gmail.com>
-Subject: Re: Managing multiple linux installations on one box
-To: grub-devel@gnu.org
-Content-Type: multipart/alternative; boundary=047d7b15a58bcce83904c3c6d9a8
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 209.85.160.41
+X-Received-From: 143.166.148.223
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -48,336 +57,74 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 01 Jul 2012 16:05:38 -0000
+X-List-Received-Date: Mon, 02 Jul 2012 17:49:55 -0000
 
---047d7b15a58bcce83904c3c6d9a8
-Content-Type: text/plain; charset=ISO-8859-1
-
-I have always found the grub2 policy of listing all the installed kernels
-of other linux installations to be messy and rather impolite.
-Why should I have to boot into Debian to update the grub menu every time I
-upgrade the kernel in Ubuntu? That's just a waste of time.
-
-So I editied /etc/grub.d/30_os-prober like this:
-    linux)
-      LINUXPROBED="`linux-boot-prober ${DEVICE} 2> /dev/null | tr ' ' '^' |
-paste -s -d ' '`"
-      prepare_boot_cache=
-
-      OBOOT=
-      for LINUX in ${LINUXPROBED} ; do
-        LROOT="`echo ${LINUX} | cut -d ':' -f 1`"
-        LBOOT="`echo ${LINUX} | cut -d ':' -f 2`"
-        LLABEL="`echo ${LINUX} | cut -d ':' -f 3 | tr '^' ' '`"
-        LKERNEL="`echo ${LINUX} | cut -d ':' -f 4`"
-        LINITRD="`echo ${LINUX} | cut -d ':' -f 5`"
-        LPARAMS="`echo ${LINUX} | cut -d ':' -f 6- | tr '^' ' '`"
-
-        if [ "x${OBOOT}" = "x${LBOOT}" ]; then
-          continue
-        fi
-        OBOOT="${LBOOT}"
-
-        if [ -z "${LLABEL}" ] ; then
-          LLABEL="${LONGNAME}"
-        fi
-
-    if [ "${LROOT}" != "${LBOOT}" ]; then
-      LKERNEL="${LKERNEL#/boot}"
-      LINITRD="${LINITRD#/boot}"
-    fi
-
-    if [ -z "${prepare_boot_cache}" ]; then
-      prepare_boot_cache="$(prepare_grub_to_access_device ${LBOOT} | sed -e
-"s/^/\t/")"
-      [ "${prepare_boot_cache}" ] || continue
-    fi
-    found_other_os=1
-        cat << EOF
-menuentry "${LLABEL} (on ${DEVICE})" --class gnu-linux --class gnu --class
-os {
-EOF
-    save_default_entry | sed -e "s/^/\t/"
-    printf '%s\n' "${prepare_boot_cache}"
-
-        cat << EOF
-        if [ -f /boot/grub/grub.cfg ]; then
-          configfile /boot/grub/grub.cfg
-        elif [ -f /grub/grub.cfg ]; then
-          configfile /grub/grub.cfg
-        elif [ -f /boot/grub2/grub.cfg ]; then
-          configfile /boot/grub2/grub.cfg
-        elif [ -f /grub2/grub.cfg ]; then
-          configfile /grub2/grub.cfg
-        elif [ -f /boot/grub/menu.lst ]; then
-          legacy_configfile /boot/grub/menu.lst
-        elif [ -f /grub/menu.lst ]; then
-          legacy_configfile /grub/menu.lst
-        fi
-EOF
-#    cat <<  EOF
-#    linux ${LKERNEL} ${LPARAMS}
-#EOF
-#        if [ -n "${LINITRD}" ] ; then
-#          cat << EOF
-#    initrd ${LINITRD}
-#EOF
-#        fi
-        cat << EOF
-}
-EOF
-      done
-    ;;
-
---047d7b15a58bcce83904c3c6d9a8
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-
-<span style=3D"font-family:arial,sans-serif;font-size:13px;background-color=
-:rgb(255,255,255)">I have always found the grub2 policy of listing all the =
-installed kernels of other linux installations to be messy and rather impol=
-ite.</span><br style=3D"font-family:arial,sans-serif;font-size:13px;backgro=
-und-color:rgb(255,255,255)">
-
-<span style=3D"font-family:arial,sans-serif;font-size:13px;background-color=
-:rgb(255,255,255)">Why should I have to boot into Debian to update the grub=
- menu every time I upgrade the kernel in Ubuntu? That&#39;s just a waste of=
- time.</span><div style=3D"font-family:arial,sans-serif;font-size:13px;back=
-ground-color:rgb(255,255,255)">
-
-<br></div><div style=3D"font-family:arial,sans-serif;font-size:13px;backgro=
-und-color:rgb(255,255,255)">So I editied /etc/grub.d/30_os-prober like this=
-:<br><span style=3D"font-family:&#39;courier new&#39;,monospace">=A0=A0=A0 =
-linux)</span><br style=3D"font-family:&#39;courier new&#39;,monospace">
-
-<span style=3D"font-family:&#39;courier new&#39;,monospace">=A0=A0=A0=A0=A0=
- LINUXPROBED=3D&quot;`linux-boot-prober ${DEVICE} 2&gt; /dev/null | tr &#39=
-; &#39; &#39;^&#39; | paste -s -d &#39; &#39;`&quot;</span><br style=3D"fon=
-t-family:&#39;courier new&#39;,monospace">
-
-<span style=3D"font-family:&#39;courier new&#39;,monospace">=A0=A0=A0=A0=A0=
- prepare_boot_cache=3D</span><br style=3D"font-family:&#39;courier new&#39;=
-,monospace"><br style=3D"font-family:&#39;courier new&#39;,monospace"><span=
- style=3D"background-color:rgb(153,255,153);font-family:&#39;courier new&#3=
-9;,monospace">=A0=A0=A0=A0=A0 OBOOT=3D</span><br style=3D"font-family:&#39;=
-courier new&#39;,monospace;background-color:rgb(255,0,0)">
-
-<span style=3D"font-family:&#39;courier new&#39;,monospace">=A0=A0=A0=A0=A0=
- for LINUX in ${LINUXPROBED} ; do</span><br style=3D"font-family:&#39;couri=
-er new&#39;,monospace"><span style=3D"font-family:&#39;courier new&#39;,mon=
-ospace">=A0=A0=A0=A0=A0=A0=A0 LROOT=3D&quot;`echo ${LINUX} | cut -d &#39;:&=
-#39; -f 1`&quot;</span><br style=3D"font-family:&#39;courier new&#39;,monos=
-pace">
-
-<span style=3D"font-family:&#39;courier new&#39;,monospace">=A0=A0=A0=A0=A0=
-=A0=A0 LBOOT=3D&quot;`echo ${LINUX} | cut -d &#39;:&#39; -f 2`&quot;</span>=
-<br style=3D"font-family:&#39;courier new&#39;,monospace"><span style=3D"fo=
-nt-family:&#39;courier new&#39;,monospace">=A0=A0=A0=A0=A0=A0=A0 LLABEL=3D&=
-quot;`echo ${LINUX} | cut -d &#39;:&#39; -f 3 | tr &#39;^&#39; &#39; &#39;`=
-&quot;</span><br style=3D"font-family:&#39;courier new&#39;,monospace">
-
-<span style=3D"font-family:&#39;courier new&#39;,monospace">=A0=A0=A0=A0=A0=
-=A0=A0 LKERNEL=3D&quot;`echo ${LINUX} | cut -d &#39;:&#39; -f 4`&quot;</spa=
-n><br style=3D"font-family:&#39;courier new&#39;,monospace"><span style=3D"=
-font-family:&#39;courier new&#39;,monospace">=A0=A0=A0=A0=A0=A0=A0 LINITRD=
-=3D&quot;`echo ${LINUX} | cut -d &#39;:&#39; -f 5`&quot;</span><br style=3D=
-"font-family:&#39;courier new&#39;,monospace">
-
-<span style=3D"font-family:&#39;courier new&#39;,monospace">=A0=A0=A0=A0=A0=
-=A0=A0 LPARAMS=3D&quot;`echo ${LINUX} | cut -d &#39;:&#39; -f 6- | tr &#39;=
-^&#39; &#39; &#39;`&quot;</span><br style=3D"font-family:&#39;courier new&#=
-39;,monospace">
-<br style=3D"font-family:&#39;courier new&#39;,monospace">
-<span style=3D"font-family:&#39;courier new&#39;,monospace;background-color=
-:rgb(153,255,153)">=A0=A0=A0=A0=A0=A0=A0 if [ &quot;x${OBOOT}&quot; =3D &qu=
-ot;x${LBOOT}&quot; ]; then</span><br style=3D"font-family:&#39;courier new&=
-#39;,monospace;background-color:rgb(153,255,153)">
-
-<span style=3D"font-family:&#39;courier new&#39;,monospace;background-color=
-:rgb(153,255,153)">=A0=A0=A0=A0=A0=A0=A0=A0=A0 continue</span><br style=3D"=
-font-family:&#39;courier new&#39;,monospace;background-color:rgb(153,255,15=
-3)"><span style=3D"font-family:&#39;courier new&#39;,monospace;background-c=
-olor:rgb(153,255,153)">=A0=A0=A0=A0=A0=A0=A0 fi</span><br style=3D"font-fam=
-ily:&#39;courier new&#39;,monospace;background-color:rgb(153,255,153)">
-
-<span style=3D"font-family:&#39;courier new&#39;,monospace;background-color=
-:rgb(153,255,153)">=A0=A0=A0=A0=A0=A0=A0 OBOOT=3D&quot;${LBOOT}&quot;</span=
-><br style=3D"font-family:&#39;courier new&#39;,monospace;background-color:=
-rgb(153,255,153)">
-
-<br style=3D"font-family:&#39;courier new&#39;,monospace"><span style=3D"fo=
-nt-family:&#39;courier new&#39;,monospace">=A0=A0=A0=A0=A0=A0=A0 if [ -z &q=
-uot;${LLABEL}&quot; ] ; then</span><br style=3D"font-family:&#39;courier ne=
-w&#39;,monospace">
-
-<span style=3D"font-family:&#39;courier new&#39;,monospace">=A0=A0=A0=A0=A0=
-=A0=A0=A0=A0 LLABEL=3D&quot;${LONGNAME}&quot;</span><br style=3D"font-famil=
-y:&#39;courier new&#39;,monospace"><span style=3D"font-family:&#39;courier =
-new&#39;,monospace">=A0=A0=A0=A0=A0=A0=A0 fi</span><br style=3D"font-family=
-:&#39;courier new&#39;,monospace">
-
-<br style=3D"font-family:&#39;courier new&#39;,monospace"><span style=3D"fo=
-nt-family:&#39;courier new&#39;,monospace">=A0=A0=A0 if [ &quot;${LROOT}&qu=
-ot; !=3D &quot;${LBOOT}&quot; ]; then</span><br style=3D"font-family:&#39;c=
-ourier new&#39;,monospace">
-
-<span style=3D"font-family:&#39;courier new&#39;,monospace">=A0=A0=A0 =A0 L=
-KERNEL=3D&quot;${LKERNEL#/boot}&quot;</span><br style=3D"font-family:&#39;c=
-ourier new&#39;,monospace"><span style=3D"font-family:&#39;courier new&#39;=
-,monospace">=A0=A0=A0 =A0 LINITRD=3D&quot;${LINITRD#/boot}&quot;</span><br =
-style=3D"font-family:&#39;courier new&#39;,monospace">
-
-<span style=3D"font-family:&#39;courier new&#39;,monospace">=A0=A0=A0 fi</s=
-pan><br style=3D"font-family:&#39;courier new&#39;,monospace"><br style=3D"=
-font-family:&#39;courier new&#39;,monospace"><span style=3D"font-family:&#3=
-9;courier new&#39;,monospace">=A0=A0=A0 if [ -z &quot;${prepare_boot_cache}=
-&quot; ]; then</span><br style=3D"font-family:&#39;courier new&#39;,monospa=
-ce">
-
-<span style=3D"font-family:&#39;courier new&#39;,monospace">=A0=A0=A0 =A0 p=
-repare_boot_cache=3D&quot;$(prepare_grub_to_access_device ${LBOOT} | sed -e=
- &quot;s/^/\t/&quot;)&quot;</span><br style=3D"font-family:&#39;courier new=
-&#39;,monospace">
-
-<span style=3D"font-family:&#39;courier new&#39;,monospace">=A0=A0=A0 =A0 [=
- &quot;${prepare_boot_cache}&quot; ] || continue</span><br style=3D"font-fa=
-mily:&#39;courier new&#39;,monospace"><span style=3D"font-family:&#39;couri=
-er new&#39;,monospace">=A0=A0=A0 fi</span><br style=3D"font-family:&#39;cou=
-rier new&#39;,monospace">
-
-<span style=3D"font-family:&#39;courier new&#39;,monospace">=A0=A0=A0 found=
-_other_os=3D1</span><br style=3D"font-family:&#39;courier new&#39;,monospac=
-e"><span style=3D"font-family:&#39;courier new&#39;,monospace">=A0=A0=A0=A0=
-=A0=A0=A0 cat &lt;&lt; EOF</span><br style=3D"font-family:&#39;courier new&=
-#39;,monospace">
-
-<span style=3D"font-family:&#39;courier new&#39;,monospace">menuentry &quot=
-;${LLABEL} (on ${DEVICE})&quot; --class gnu-linux --class gnu --class os {<=
-/span><br style=3D"font-family:&#39;courier new&#39;,monospace"><span style=
-=3D"font-family:&#39;courier new&#39;,monospace">EOF</span><br style=3D"fon=
-t-family:&#39;courier new&#39;,monospace">
-
-<span style=3D"font-family:&#39;courier new&#39;,monospace">=A0=A0=A0 save_=
-default_entry | sed -e &quot;s/^/\t/&quot;</span><br style=3D"font-family:&=
-#39;courier new&#39;,monospace"><span style=3D"font-family:&#39;courier new=
-&#39;,monospace">=A0=A0=A0 printf &#39;%s\n&#39; &quot;${prepare_boot_cache=
-}&quot;</span><br style=3D"font-family:&#39;courier new&#39;,monospace">
-
-<br style=3D"font-family:&#39;courier new&#39;,monospace"><span style=3D"fo=
-nt-family:&#39;courier new&#39;,monospace;background-color:rgb(153,255,153)=
-">=A0=A0=A0=A0=A0=A0=A0 cat &lt;&lt; EOF</span><br style=3D"font-family:&#3=
-9;courier new&#39;,monospace;background-color:rgb(153,255,153)">
-
-<span style=3D"font-family:&#39;courier new&#39;,monospace;background-color=
-:rgb(153,255,153)">=A0=A0=A0=A0=A0=A0=A0 if [ -f /boot/grub/grub.cfg ]; the=
-n</span><br style=3D"font-family:&#39;courier new&#39;,monospace;background=
--color:rgb(153,255,153)">
-
-<span style=3D"font-family:&#39;courier new&#39;,monospace;background-color=
-:rgb(153,255,153)">=A0=A0=A0=A0=A0=A0=A0=A0=A0 configfile /boot/grub/grub.c=
-fg</span><br style=3D"font-family:&#39;courier new&#39;,monospace;backgroun=
-d-color:rgb(153,255,153)">
-
-<span style=3D"font-family:&#39;courier new&#39;,monospace;background-color=
-:rgb(153,255,153)">=A0=A0=A0=A0=A0=A0=A0 elif [ -f /grub/grub.cfg ]; then</=
-span><br style=3D"font-family:&#39;courier new&#39;,monospace;background-co=
-lor:rgb(153,255,153)">
-
-<span style=3D"font-family:&#39;courier new&#39;,monospace;background-color=
-:rgb(153,255,153)">=A0=A0=A0=A0=A0=A0=A0=A0=A0 configfile /grub/grub.cfg</s=
-pan><br style=3D"font-family:&#39;courier new&#39;,monospace;background-col=
-or:rgb(153,255,153)">
-
-<span style=3D"font-family:&#39;courier new&#39;,monospace;background-color=
-:rgb(153,255,153)">=A0=A0=A0=A0=A0=A0=A0 elif [ -f /boot/grub2/grub.cfg ]; =
-then</span><br style=3D"font-family:&#39;courier new&#39;,monospace;backgro=
-und-color:rgb(153,255,153)">
-
-<span style=3D"font-family:&#39;courier new&#39;,monospace;background-color=
-:rgb(153,255,153)">=A0=A0=A0=A0=A0=A0=A0=A0=A0 configfile /boot/grub2/grub.=
-cfg</span><br style=3D"font-family:&#39;courier new&#39;,monospace;backgrou=
-nd-color:rgb(153,255,153)">
-
-<span style=3D"font-family:&#39;courier new&#39;,monospace;background-color=
-:rgb(153,255,153)">=A0=A0=A0=A0=A0=A0=A0 elif [ -f /grub2/grub.cfg ]; then<=
-/span><br style=3D"font-family:&#39;courier new&#39;,monospace;background-c=
-olor:rgb(153,255,153)">
-
-<span style=3D"font-family:&#39;courier new&#39;,monospace;background-color=
-:rgb(153,255,153)">=A0=A0=A0=A0=A0=A0=A0=A0=A0 configfile /grub2/grub.cfg</=
-span><br style=3D"font-family:&#39;courier new&#39;,monospace;background-co=
-lor:rgb(153,255,153)">
-
-<span style=3D"font-family:&#39;courier new&#39;,monospace;background-color=
-:rgb(153,255,153)">=A0=A0=A0=A0=A0=A0=A0 elif [ -f /boot/grub/menu.lst ]; t=
-hen</span><br style=3D"font-family:&#39;courier new&#39;,monospace;backgrou=
-nd-color:rgb(153,255,153)">
-
-<span style=3D"font-family:&#39;courier new&#39;,monospace;background-color=
-:rgb(153,255,153)">=A0=A0=A0=A0=A0=A0=A0=A0=A0 legacy_configfile /boot/grub=
-/menu.lst</span><br style=3D"font-family:&#39;courier new&#39;,monospace;ba=
-ckground-color:rgb(153,255,153)">
-
-<span style=3D"font-family:&#39;courier new&#39;,monospace;background-color=
-:rgb(153,255,153)">=A0=A0=A0=A0=A0=A0=A0 elif [ -f /grub/menu.lst ]; then</=
-span><br style=3D"font-family:&#39;courier new&#39;,monospace;background-co=
-lor:rgb(153,255,153)">
-
-<span style=3D"font-family:&#39;courier new&#39;,monospace;background-color=
-:rgb(153,255,153)">=A0=A0=A0=A0=A0=A0=A0=A0=A0 legacy_configfile /grub/menu=
-.lst</span><br style=3D"font-family:&#39;courier new&#39;,monospace;backgro=
-und-color:rgb(153,255,153)">
-
-<span style=3D"font-family:&#39;courier new&#39;,monospace;background-color=
-:rgb(153,255,153)">=A0=A0=A0=A0=A0=A0=A0 fi</span><br style=3D"font-family:=
-&#39;courier new&#39;,monospace;background-color:rgb(153,255,153)"><span st=
-yle=3D"font-family:&#39;courier new&#39;,monospace;background-color:rgb(153=
-,255,153)">EOF</span><br style=3D"font-family:&#39;courier new&#39;,monospa=
-ce;background-color:rgb(153,255,153)">
-
-<span style=3D"font-family:&#39;courier new&#39;,monospace;background-color=
-:rgb(255,102,102)">#=A0=A0=A0 cat &lt;&lt;=A0 EOF</span><br style=3D"font-f=
-amily:&#39;courier new&#39;,monospace;background-color:rgb(255,102,102)"><s=
-pan style=3D"font-family:&#39;courier new&#39;,monospace;background-color:r=
-gb(255,102,102)">#=A0=A0=A0 linux ${LKERNEL} ${LPARAMS}</span><br style=3D"=
-font-family:&#39;courier new&#39;,monospace;background-color:rgb(255,102,10=
-2)">
-
-<span style=3D"font-family:&#39;courier new&#39;,monospace;background-color=
-:rgb(255,102,102)">#EOF</span><br style=3D"font-family:&#39;courier new&#39=
-;,monospace;background-color:rgb(255,102,102)"><span style=3D"font-family:&=
-#39;courier new&#39;,monospace;background-color:rgb(255,102,102)">#=A0=A0=
-=A0=A0=A0=A0=A0 if [ -n &quot;${LINITRD}&quot; ] ; then</span><br style=3D"=
-font-family:&#39;courier new&#39;,monospace;background-color:rgb(255,102,10=
-2)">
-
-<span style=3D"font-family:&#39;courier new&#39;,monospace;background-color=
-:rgb(255,102,102)">#=A0=A0=A0=A0=A0=A0=A0=A0=A0 cat &lt;&lt; EOF</span><br =
-style=3D"font-family:&#39;courier new&#39;,monospace;background-color:rgb(2=
-55,102,102)"><span style=3D"font-family:&#39;courier new&#39;,monospace;bac=
-kground-color:rgb(255,102,102)">#=A0=A0=A0 initrd ${LINITRD}</span><br styl=
-e=3D"font-family:&#39;courier new&#39;,monospace;background-color:rgb(255,1=
-02,102)">
-
-<span style=3D"font-family:&#39;courier new&#39;,monospace;background-color=
-:rgb(255,102,102)">#EOF</span><br style=3D"font-family:&#39;courier new&#39=
-;,monospace;background-color:rgb(255,102,102)"><span style=3D"font-family:&=
-#39;courier new&#39;,monospace;background-color:rgb(255,102,102)">#=A0=A0=
-=A0=A0=A0=A0=A0 fi</span><br style=3D"font-family:&#39;courier new&#39;,mon=
-ospace;background-color:rgb(255,102,102)">
-
-<span style=3D"font-family:&#39;courier new&#39;,monospace">=A0=A0=A0=A0=A0=
-=A0=A0 cat &lt;&lt; EOF</span><br style=3D"font-family:&#39;courier new&#39=
-;,monospace"><span style=3D"font-family:&#39;courier new&#39;,monospace">}<=
-/span><br style=3D"font-family:&#39;courier new&#39;,monospace">
-
-<span style=3D"font-family:&#39;courier new&#39;,monospace">EOF</span><br s=
-tyle=3D"font-family:&#39;courier new&#39;,monospace"><span style=3D"font-fa=
-mily:&#39;courier new&#39;,monospace">=A0=A0=A0=A0=A0 done</span><br style=
-=3D"font-family:&#39;courier new&#39;,monospace">
-
-<span style=3D"font-family:&#39;courier new&#39;,monospace">=A0=A0=A0 ;;</s=
-pan></div>
-
---047d7b15a58bcce83904c3c6d9a8--
+PiANCj4gT24gMjkuMDYuMjAxMiAyMjo0OSwgU3R1YXJ0X0hheWVzQERlbGwuY29tIHdyb3RlOg0K
+PiANCj4gPj4+Pj4gVmxhZGltaXIsDQo+ID4+Pj4+DQo+ID4+Pj4+IFRoZSAyLjAwcmMxIHZlcnNp
+b24gb2YgZ3J1YjIgc3RpbGwgZG9lc24ndCBmaXggdGhlIGVmaSBtZW1vcnkgbWFwDQo+ID4+Pj4g
+YnVmZmVyIHNpemUgSSd2ZSBiZWVuIHdvcmtpbmcgb24gKHRob3VnaCBJIGNhbiBzZWUgeW91IGFy
+ZSBub3cNCj4gPj4+PiBhbGxvY2F0aW5nIHRoZSBlZmkgbWVtb3J5IG1hcCBidWZmZXIgdmVyeSBz
+aG9ydGx5IGJlZm9yZSB5b3UgYXJlDQo+ID4+Pj4gY2FsbGluZyBncnViX2VmaV9maW5pc2hfYm9v
+dF9zZXJ2aWNlcygpKS4NCj4gPj4+Pj4NCj4gPj4+Pj4gSW5jcmVhc2luZyB0aGUgbW1hcF9zaXpl
+IGluIGZpbmRfZWZpX21tYXBfc2l6ZSgpLS1hcyBpbiB0aGUgcGF0Y2gNCj4gPj4+PiBpbW1lZGlh
+dGVseSBhYm92ZSB0aGlzIHRleHQtLWRvZXMgZml4IHRoZSBwcm9ibGVtLiAgRXZlbiBhZGRpbmcg
+KDINCj4gPj4gPDwNCj4gPj4+PiAxMikgKGluc3RlYWQgb2YgKDEgPDwgMTIpKSB0byB0aGUgbW1h
+cF9zaXplIHdpbGwgd29yayBvbiB0aGUNCj4gc3lzdGVtDQo+ID4+PiBJJ20NCj4gPj4+PiB0ZXN0
+aW5nIHdpdGguDQo+ID4+Pj4+DQo+ID4+Pj4NCj4gPj4+PiBJJ3ZlIGNoYW5nZWQgaXQgdG8gMy4g
+VGhhbmtzLiBJdCdzIGFubm95aW5nIHRoYXQgZXZlbiBzdWNoIHNpbXBsZQ0KPiA+Pj4+IG9wZXJh
+dGlvbnMgYXMgd2UgaGF2ZSBiZXR3ZWVuIGZpbmRfZWZpX21tYXAgYW5kIGZpbmlzaCBkcmFzdGlj
+YWxseQ0KPiA+Pj4+IGluY3JlYXNlIG1lbW9yeSBtYXAgc2l6ZS4NCj4gPj4+Pg0KPiA+Pj4+IC0t
+DQo+ID4+Pj4gUmVnYXJkcw0KPiA+Pj4+IFZsYWRpbWlyICfPhi1jb2Rlci9waGNvZGVyJyBTZXJi
+aW5lbmtvDQo+ID4+Pg0KPiA+Pj4gVGhhbmtzISAgSSBjb21wbGV0ZWx5IGFncmVlIHRoYXQgaXQg
+aXMgYW5ub3lpbmcuDQo+ID4+Pg0KPiA+Pg0KPiA+PiBGWUksIHdoaWxlIGdydWItMi4wMCB3b3Jr
+cyBvbiBteSBzeXN0ZW0gbm93LCBzb21lb25lIGVsc2UgaGVyZSBhdA0KPiA+PiBEZWxsIGhhcyB0
+ZXN0ZWQgaXQgYW5kIGZvdW5kIHRoYXQgaXQgc3RpbGwgZG9lc24ndCB3b3JrLiAgKEkNCj4gdmVy
+aWZpZWQNCj4gPj4gdGhhdCB0aGV5IHdlcmUgaW5kZWVkIHVzaW5nIHZlcnNpb24gMi4wMCwgYW5k
+IHNhdyB0aGUgZXJyb3IgbXlzZWxmKS4NCj4gPj4NCj4gPj4gSSBoYXZlIG5vIGlkZWEgaG93IG9y
+IHdoeSB0aGUgbWVtb3J5IG1hcCBzaXplIGlzIGdyb3dpbmcgdGhhdCBtdWNoLg0KPiA+PiBBcyBJ
+IGdldCB0aW1lLCBJJ2xsIHRyeSB0byBmaWd1cmUgdGhhdCBvdXQuLi4NCj4gPg0KPiA+IEZZSSBh
+Z2FpbjoNCj4gPg0KPiA+IEkndmUgZm91bmQgdGhlIHByb2JsZW0uICBUaGUgbWVtb3J5IG1hcCBp
+cyBub3QgZ3Jvd2luZyB3aWxkbHkuLi4gaXQNCj4gaXMgbW9yZSBvZiBhIGZpcm13YXJlICJxdWly
+ay4iICBUaGUgZmlybXdhcmUgaXMgdGhpbmtpbmcgaXQgbmVlZHMgYQ0KPiBsYXJnZXIgYnVmZmVy
+IHRoYW4gaXQgYWN0dWFsbHkgbmVlZHMuICBTbyBjYWxscyB0byBHZXRNZW1vcnlNYXAgd2l0aCBh
+DQo+IGJ1ZmZlciB0aGF0IGlzIHNtYWxsZXIgdGhhbiAoc2F5KSA1MjM2OCBieXRlcyB3aWxsIHJl
+dHVybg0KPiBFRklfQlVGRkVSX1RPT19TTUFMTCBhbmQgc2F5IHRoYXQgdGhlIGJ1ZmZlciBuZWVk
+cyB0byBiZSA1MjM2OCBieXRlcywNCj4gYnV0IHRoZW4gd2hlbiB5b3UgY2FsbCBpdCB3aXRoIGEg
+YnVmZmVyIHRoYXQncyA1MjM2OCBieXRlcywgaXQgd2lsbCBwdXQNCj4gdGhlIG1lbW9yeSBtYXAg
+aW50byB0aGUgYnVmZmVyIGFuZCB0ZWxsIHlvdSB0aGF0IHRoZSBtZW1vcnkgbWFwIGlzIGluDQo+
+IGZhY3Qgb25seSAoc2F5KSAyNDU3NiBieXRlcy4NCj4gPg0KPiA+IFVuZm9ydHVuYXRlbHksIHJp
+Z2h0IG5vdywgZmluZF9lZmlfbW1hcF9zaXplKCkgd2lsbCB0aGVuIHJldHVybiAyNDU3Ng0KPiBi
+eXRlcyAocGx1cyAzIHBhZ2VzLCBhbGlnbmVkIHRvIGEgcGFnZSBzaXplKSwgd2hpY2ggaXNuJ3Qg
+ZW5vdWdoLCBidXQNCj4gbm90IGJlY2F1c2UgdGhlIG1lbW9yeSBtYXAgc2l6ZSBpcyBncm93aW5n
+Li4uDQo+ID4NCj4gPiBJJ2xsIHNlbmQgaW4gYSBwYXRjaCBmb3IgZ3J1YiB0aGF0IHdpbGwgbWFr
+ZSBpdCBpbW11bmUgdG8gdGhpcw0KPiBxdWlyay4uLiBpdCBzaG91bGQgYmUgcHJldHR5IGxvdyBy
+aXNrIChJJ20gdGhpbmtpbmcgbW9kaWZ5DQo+IGZpbmRfZWZpX21tYXBfc2l6ZSgpIHRvIHVzZSB0
+aGUgdmFsdWUgb2YgbW1hcF9zaXplIHRoYXQgd2FzIHBhc3NlZCB0bw0KPiBncnViX2VmaV9nZXRf
+bWVtb3J5X21hcCgpLCByYXRoZXIgdGhhbiB0aGUgdmFsdWUgb2YgbW1hcF9zaXplIHRoYXQgd2Fz
+DQo+IHJldHVybmVkIGZyb20gdGhhdCBmdW5jdGlvbi4pICBXaXRoIHRoYXQsIEkgZG9uJ3QgYmVs
+aWV2ZSBpdCB3b3VsZCBldmVuDQo+IG5lZWQgdG8gYWRkIDMgcGFnZXMgdG8gdGhlIG1lbW9yeSBt
+YXAgc2l6ZSAoSSB3YXRjaGVkIHRoZSBtZW1vcnkgbWFwDQo+IHNpemUsIGFuZCBpdCBpcyBub3Qg
+Z3Jvd2luZyBzaWduaWZpY2FudGx5KS4NCj4gPg0KPiANCj4gV2hhdCBhYm91dCB0aGlzOg0KPiA9
+PT0gbW9kaWZpZWQgZmlsZSAnZ3J1Yi1jb3JlL2xvYWRlci9pMzg2L2xpbnV4LmMnDQo+IC0tLSBn
+cnViLWNvcmUvbG9hZGVyL2kzODYvbGludXguYwkyMDEyLTA2LTI3IDIwOjU1OjA5ICswMDAwDQo+
+ICsrKyBncnViLWNvcmUvbG9hZGVyL2kzODYvbGludXguYwkyMDEyLTA2LTI5IDIxOjEyOjUzICsw
+MDAwDQo+IEBAIC0xMTgsMTIgKzExOCwxMyBAQCBmaW5kX2VmaV9tbWFwX3NpemUgKHZvaWQpDQo+
+ICAgICAgICBpbnQgcmV0Ow0KPiAgICAgICAgZ3J1Yl9lZmlfbWVtb3J5X2Rlc2NyaXB0b3JfdCAq
+bW1hcDsNCj4gICAgICAgIGdydWJfZWZpX3VpbnRuX3QgZGVzY19zaXplOw0KPiArICAgICAgZ3J1
+Yl9lZmlfdWludG5fdCBjdXJfbW1hcF9zaXplID0gbW1hcF9zaXplOw0KPiANCj4gLSAgICAgIG1t
+YXAgPSBncnViX21hbGxvYyAobW1hcF9zaXplKTsNCj4gKyAgICAgIG1tYXAgPSBncnViX21hbGxv
+YyAoY3VyX21tYXBfc2l6ZSk7DQo+ICAgICAgICBpZiAoISBtbWFwKQ0KPiAgCXJldHVybiAwOw0K
+PiANCj4gLSAgICAgIHJldCA9IGdydWJfZWZpX2dldF9tZW1vcnlfbWFwICgmbW1hcF9zaXplLCBt
+bWFwLCAwLCAmZGVzY19zaXplLA0KPiAwKTsNCj4gKyAgICAgIHJldCA9IGdydWJfZWZpX2dldF9t
+ZW1vcnlfbWFwICgmY3VyX21tYXBfc2l6ZSwgbW1hcCwgMCwNCj4gKyAmZGVzY19zaXplLCAwKTsN
+Cj4gICAgICAgIGdydWJfZnJlZSAobW1hcCk7DQo+IA0KPiAgICAgICAgaWYgKHJldCA8IDApDQo+
+IEBAIC0xMzQsNiArMTM1LDggQEAgZmluZF9lZmlfbW1hcF9zaXplICh2b2lkKQ0KPiAgICAgICAg
+ZWxzZSBpZiAocmV0ID4gMCkNCj4gIAlicmVhazsNCj4gDQo+ICsgICAgICBpZiAobW1hcF9zaXpl
+IDwgY3VyX21tYXBfc2l6ZSkNCj4gKwltbWFwX3NpemUgPSBjdXJfbW1hcF9zaXplOw0KPiAgICAg
+ICAgbW1hcF9zaXplICs9ICgxIDw8IDEyKTsNCj4gICAgICB9DQo+IA0KPiANCj4gSXQgd2lsbCB0
+YWtlIHRoZSBsYXJnZXN0IHNpemUgcmV0dXJuZWQgd2hpY2ggc2hvdWxkIGJlIHNhZmUuDQo+IA0K
+PiAtLQ0KPiBSZWdhcmRzDQo+IFZsYWRpbWlyICfPhi1jb2Rlci9waGNvZGVyJyBTZXJiaW5lbmtv
+DQoNClRoYXQgd29ya3MgZ3JlYXQuICBUZXN0ZWQgb24gYSBjb3VwbGUgc3lzdGVtcywgaW5jbHVk
+aW5nIHRoZSBvbmUgb24gd2hpY2ggZ3J1Yi0yLjAwIGZhaWxlZC4NCg0KVGhhbmtzIQ0KU3R1YXJ0
+DQo=
 
