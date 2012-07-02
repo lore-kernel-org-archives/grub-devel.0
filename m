@@ -1,50 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Slkl3-0005On-Jo
+	id 1Slkl3-0005P8-Na
 	for mharc-grub-devel@gnu.org; Mon, 02 Jul 2012 13:49:57 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:49730)
+Received: from eggs.gnu.org ([208.118.235.92]:49719)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <Stuart_Hayes@Dell.com>) id 1Slkl0-0005OS-1y
+	(envelope-from <bookworm.as@gmail.com>) id 1Slkky-0005OR-EE
 	for grub-devel@gnu.org; Mon, 02 Jul 2012 13:49:55 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <Stuart_Hayes@Dell.com>) id 1Slkky-0004ej-8K
-	for grub-devel@gnu.org; Mon, 02 Jul 2012 13:49:53 -0400
-Received: from ausxipps301.us.dell.com ([143.166.148.223]:26833)
+	(envelope-from <bookworm.as@gmail.com>) id 1Slkkw-0004eL-MZ
+	for grub-devel@gnu.org; Mon, 02 Jul 2012 13:49:51 -0400
+Received: from mail-yx0-f169.google.com ([209.85.213.169]:48712)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <Stuart_Hayes@Dell.com>) id 1Slkky-0004e0-1H
-	for grub-devel@gnu.org; Mon, 02 Jul 2012 13:49:52 -0400
-X-Loopcount0: from 10.170.28.40
-From: <Stuart_Hayes@Dell.com>
-To: <grub-devel@gnu.org>
-Date: Mon, 2 Jul 2012 12:49:47 -0500
-Subject: RE: [bug #36532] boot in EFI mode (x86_64) fails on some systems
-Thread-Topic: [bug #36532] boot in EFI mode (x86_64) fails on some systems
-Thread-Index: Ac1WPCwifhf3h77SQLigHvff4DTexACPJMPA
-Message-ID: <959D45574D89AF41A9DADF6F446A2E9A2AEC19619B@AUSX7MCPS310.AMER.DELL.COM>
-References: <20120523-193311.sv88235.49420@savannah.gnu.org>
-	<20120531-112908.sv72589.64321@savannah.gnu.org>
-	<959D45574D89AF41A9DADF6F446A2E9A2AE507A772@AUSX7MCPS310.AMER.DELL.COM>
-	<959D45574D89AF41A9DADF6F446A2E9A2AE55A707B@AUSX7MCPS310.AMER.DELL.COM>
-	<4FD1180B.8090709@gmail.com>
-	<959D45574D89AF41A9DADF6F446A2E9A2AE5668374@AUSX7MCPS310.AMER.DELL.COM>
-	<4FD646FE.4050301@gmail.com>
-	<959D45574D89AF41A9DADF6F446A2E9A2AE56AEA8E@AUSX7MCPS310.AMER.DELL.COM>
-	<4FD79D9E.6010702@gmail.com>
-	<959D45574D89AF41A9DADF6F446A2E9A2AEC020701@AUSX7MCPS310.AMER.DELL.COM>
-	<4FEB721E.3080908@gmail.com>
-	<959D45574D89AF41A9DADF6F446A2E9A2AEC0F46AF@AUSX7MCPS310.AMER.DELL.COM>
-	<4FEE1AB8.3050102@gmail.com>
-In-Reply-To: <4FEE1AB8.3050102@gmail.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-acceptlanguage: en-US
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
-MIME-Version: 1.0
+	(envelope-from <bookworm.as@gmail.com>) id 1Slkkw-0004do-As
+	for grub-devel@gnu.org; Mon, 02 Jul 2012 13:49:50 -0400
+Received: by yenr5 with SMTP id r5so5113548yen.0
+	for <grub-devel@gnu.org>; Mon, 02 Jul 2012 10:49:47 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=subject:from:content-type:x-mailer:message-id:date:to
+	:content-transfer-encoding:mime-version;
+	bh=c7UfVINJNhMUWhaulWiTJZB5bXbh36JL86updPDMjWQ=;
+	b=kSXfWF+cM1LQC6MapoM1qsvGMEweDwSLrLkDKj9z4mpuQyTTuFux8NdGFzxhK6gXRH
+	0Mdd4LOsbRRqLtz4NQ8mgH3esjc/qXwZnbGg7wyGJRJQTerlGKoVRNjeBA8uJUbfkHR0
+	WershjJ8tS5Lvnfh66SqkTQ2JcdunosbTbCgqxeqKx3YjCnqmuxyBqufVLp2lFmh7NbC
+	XDmxF6wHL0sRfnvodJxC2vqUzesrjpiJ70FEJLVBxMC//78KQ2SsGaTaSzhjBOBqQwcx
+	dxuPaUrGRkM6hV9DVLWw/P/SRA3iEBDws2iRiiTsg2fMlE022P8AhXNFeOPvQkNXV7c2
+	0i2g==
+Received: by 10.50.149.170 with SMTP id ub10mr6159882igb.38.1341251387155;
+	Mon, 02 Jul 2012 10:49:47 -0700 (PDT)
+Received: from [192.168.1.199] (24-179-244-5.dhcp.roch.mn.charter.com.
+	[24.179.244.5])
+	by mx.google.com with ESMTPS id ch5sm9097524igb.0.2012.07.02.10.49.45
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Mon, 02 Jul 2012 10:49:46 -0700 (PDT)
+Subject: Question regarding numbering conventions
+From: Cipherboy <bookworm.as@gmail.com>
+Content-Type: multipart/alternative;
+	boundary=Apple-Mail-B42297EB-C229-4DDE-9C7C-8EBC59EA9E71
+X-Mailer: iPad Mail (9A405)
+Message-Id: <CAA05369-19F3-4DE8-8834-7DB5849D2F76@gmail.com>
+Date: Mon, 2 Jul 2012 12:49:44 -0500
+To: "grub-devel@gnu.org" <grub-devel@gnu.org>
+Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0 (1.0)
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 143.166.148.223
+X-Received-From: 209.85.213.169
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -59,72 +58,86 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Mon, 02 Jul 2012 17:49:55 -0000
 
-PiANCj4gT24gMjkuMDYuMjAxMiAyMjo0OSwgU3R1YXJ0X0hheWVzQERlbGwuY29tIHdyb3RlOg0K
-PiANCj4gPj4+Pj4gVmxhZGltaXIsDQo+ID4+Pj4+DQo+ID4+Pj4+IFRoZSAyLjAwcmMxIHZlcnNp
-b24gb2YgZ3J1YjIgc3RpbGwgZG9lc24ndCBmaXggdGhlIGVmaSBtZW1vcnkgbWFwDQo+ID4+Pj4g
-YnVmZmVyIHNpemUgSSd2ZSBiZWVuIHdvcmtpbmcgb24gKHRob3VnaCBJIGNhbiBzZWUgeW91IGFy
-ZSBub3cNCj4gPj4+PiBhbGxvY2F0aW5nIHRoZSBlZmkgbWVtb3J5IG1hcCBidWZmZXIgdmVyeSBz
-aG9ydGx5IGJlZm9yZSB5b3UgYXJlDQo+ID4+Pj4gY2FsbGluZyBncnViX2VmaV9maW5pc2hfYm9v
-dF9zZXJ2aWNlcygpKS4NCj4gPj4+Pj4NCj4gPj4+Pj4gSW5jcmVhc2luZyB0aGUgbW1hcF9zaXpl
-IGluIGZpbmRfZWZpX21tYXBfc2l6ZSgpLS1hcyBpbiB0aGUgcGF0Y2gNCj4gPj4+PiBpbW1lZGlh
-dGVseSBhYm92ZSB0aGlzIHRleHQtLWRvZXMgZml4IHRoZSBwcm9ibGVtLiAgRXZlbiBhZGRpbmcg
-KDINCj4gPj4gPDwNCj4gPj4+PiAxMikgKGluc3RlYWQgb2YgKDEgPDwgMTIpKSB0byB0aGUgbW1h
-cF9zaXplIHdpbGwgd29yayBvbiB0aGUNCj4gc3lzdGVtDQo+ID4+PiBJJ20NCj4gPj4+PiB0ZXN0
-aW5nIHdpdGguDQo+ID4+Pj4+DQo+ID4+Pj4NCj4gPj4+PiBJJ3ZlIGNoYW5nZWQgaXQgdG8gMy4g
-VGhhbmtzLiBJdCdzIGFubm95aW5nIHRoYXQgZXZlbiBzdWNoIHNpbXBsZQ0KPiA+Pj4+IG9wZXJh
-dGlvbnMgYXMgd2UgaGF2ZSBiZXR3ZWVuIGZpbmRfZWZpX21tYXAgYW5kIGZpbmlzaCBkcmFzdGlj
-YWxseQ0KPiA+Pj4+IGluY3JlYXNlIG1lbW9yeSBtYXAgc2l6ZS4NCj4gPj4+Pg0KPiA+Pj4+IC0t
-DQo+ID4+Pj4gUmVnYXJkcw0KPiA+Pj4+IFZsYWRpbWlyICfPhi1jb2Rlci9waGNvZGVyJyBTZXJi
-aW5lbmtvDQo+ID4+Pg0KPiA+Pj4gVGhhbmtzISAgSSBjb21wbGV0ZWx5IGFncmVlIHRoYXQgaXQg
-aXMgYW5ub3lpbmcuDQo+ID4+Pg0KPiA+Pg0KPiA+PiBGWUksIHdoaWxlIGdydWItMi4wMCB3b3Jr
-cyBvbiBteSBzeXN0ZW0gbm93LCBzb21lb25lIGVsc2UgaGVyZSBhdA0KPiA+PiBEZWxsIGhhcyB0
-ZXN0ZWQgaXQgYW5kIGZvdW5kIHRoYXQgaXQgc3RpbGwgZG9lc24ndCB3b3JrLiAgKEkNCj4gdmVy
-aWZpZWQNCj4gPj4gdGhhdCB0aGV5IHdlcmUgaW5kZWVkIHVzaW5nIHZlcnNpb24gMi4wMCwgYW5k
-IHNhdyB0aGUgZXJyb3IgbXlzZWxmKS4NCj4gPj4NCj4gPj4gSSBoYXZlIG5vIGlkZWEgaG93IG9y
-IHdoeSB0aGUgbWVtb3J5IG1hcCBzaXplIGlzIGdyb3dpbmcgdGhhdCBtdWNoLg0KPiA+PiBBcyBJ
-IGdldCB0aW1lLCBJJ2xsIHRyeSB0byBmaWd1cmUgdGhhdCBvdXQuLi4NCj4gPg0KPiA+IEZZSSBh
-Z2FpbjoNCj4gPg0KPiA+IEkndmUgZm91bmQgdGhlIHByb2JsZW0uICBUaGUgbWVtb3J5IG1hcCBp
-cyBub3QgZ3Jvd2luZyB3aWxkbHkuLi4gaXQNCj4gaXMgbW9yZSBvZiBhIGZpcm13YXJlICJxdWly
-ay4iICBUaGUgZmlybXdhcmUgaXMgdGhpbmtpbmcgaXQgbmVlZHMgYQ0KPiBsYXJnZXIgYnVmZmVy
-IHRoYW4gaXQgYWN0dWFsbHkgbmVlZHMuICBTbyBjYWxscyB0byBHZXRNZW1vcnlNYXAgd2l0aCBh
-DQo+IGJ1ZmZlciB0aGF0IGlzIHNtYWxsZXIgdGhhbiAoc2F5KSA1MjM2OCBieXRlcyB3aWxsIHJl
-dHVybg0KPiBFRklfQlVGRkVSX1RPT19TTUFMTCBhbmQgc2F5IHRoYXQgdGhlIGJ1ZmZlciBuZWVk
-cyB0byBiZSA1MjM2OCBieXRlcywNCj4gYnV0IHRoZW4gd2hlbiB5b3UgY2FsbCBpdCB3aXRoIGEg
-YnVmZmVyIHRoYXQncyA1MjM2OCBieXRlcywgaXQgd2lsbCBwdXQNCj4gdGhlIG1lbW9yeSBtYXAg
-aW50byB0aGUgYnVmZmVyIGFuZCB0ZWxsIHlvdSB0aGF0IHRoZSBtZW1vcnkgbWFwIGlzIGluDQo+
-IGZhY3Qgb25seSAoc2F5KSAyNDU3NiBieXRlcy4NCj4gPg0KPiA+IFVuZm9ydHVuYXRlbHksIHJp
-Z2h0IG5vdywgZmluZF9lZmlfbW1hcF9zaXplKCkgd2lsbCB0aGVuIHJldHVybiAyNDU3Ng0KPiBi
-eXRlcyAocGx1cyAzIHBhZ2VzLCBhbGlnbmVkIHRvIGEgcGFnZSBzaXplKSwgd2hpY2ggaXNuJ3Qg
-ZW5vdWdoLCBidXQNCj4gbm90IGJlY2F1c2UgdGhlIG1lbW9yeSBtYXAgc2l6ZSBpcyBncm93aW5n
-Li4uDQo+ID4NCj4gPiBJJ2xsIHNlbmQgaW4gYSBwYXRjaCBmb3IgZ3J1YiB0aGF0IHdpbGwgbWFr
-ZSBpdCBpbW11bmUgdG8gdGhpcw0KPiBxdWlyay4uLiBpdCBzaG91bGQgYmUgcHJldHR5IGxvdyBy
-aXNrIChJJ20gdGhpbmtpbmcgbW9kaWZ5DQo+IGZpbmRfZWZpX21tYXBfc2l6ZSgpIHRvIHVzZSB0
-aGUgdmFsdWUgb2YgbW1hcF9zaXplIHRoYXQgd2FzIHBhc3NlZCB0bw0KPiBncnViX2VmaV9nZXRf
-bWVtb3J5X21hcCgpLCByYXRoZXIgdGhhbiB0aGUgdmFsdWUgb2YgbW1hcF9zaXplIHRoYXQgd2Fz
-DQo+IHJldHVybmVkIGZyb20gdGhhdCBmdW5jdGlvbi4pICBXaXRoIHRoYXQsIEkgZG9uJ3QgYmVs
-aWV2ZSBpdCB3b3VsZCBldmVuDQo+IG5lZWQgdG8gYWRkIDMgcGFnZXMgdG8gdGhlIG1lbW9yeSBt
-YXAgc2l6ZSAoSSB3YXRjaGVkIHRoZSBtZW1vcnkgbWFwDQo+IHNpemUsIGFuZCBpdCBpcyBub3Qg
-Z3Jvd2luZyBzaWduaWZpY2FudGx5KS4NCj4gPg0KPiANCj4gV2hhdCBhYm91dCB0aGlzOg0KPiA9
-PT0gbW9kaWZpZWQgZmlsZSAnZ3J1Yi1jb3JlL2xvYWRlci9pMzg2L2xpbnV4LmMnDQo+IC0tLSBn
-cnViLWNvcmUvbG9hZGVyL2kzODYvbGludXguYwkyMDEyLTA2LTI3IDIwOjU1OjA5ICswMDAwDQo+
-ICsrKyBncnViLWNvcmUvbG9hZGVyL2kzODYvbGludXguYwkyMDEyLTA2LTI5IDIxOjEyOjUzICsw
-MDAwDQo+IEBAIC0xMTgsMTIgKzExOCwxMyBAQCBmaW5kX2VmaV9tbWFwX3NpemUgKHZvaWQpDQo+
-ICAgICAgICBpbnQgcmV0Ow0KPiAgICAgICAgZ3J1Yl9lZmlfbWVtb3J5X2Rlc2NyaXB0b3JfdCAq
-bW1hcDsNCj4gICAgICAgIGdydWJfZWZpX3VpbnRuX3QgZGVzY19zaXplOw0KPiArICAgICAgZ3J1
-Yl9lZmlfdWludG5fdCBjdXJfbW1hcF9zaXplID0gbW1hcF9zaXplOw0KPiANCj4gLSAgICAgIG1t
-YXAgPSBncnViX21hbGxvYyAobW1hcF9zaXplKTsNCj4gKyAgICAgIG1tYXAgPSBncnViX21hbGxv
-YyAoY3VyX21tYXBfc2l6ZSk7DQo+ICAgICAgICBpZiAoISBtbWFwKQ0KPiAgCXJldHVybiAwOw0K
-PiANCj4gLSAgICAgIHJldCA9IGdydWJfZWZpX2dldF9tZW1vcnlfbWFwICgmbW1hcF9zaXplLCBt
-bWFwLCAwLCAmZGVzY19zaXplLA0KPiAwKTsNCj4gKyAgICAgIHJldCA9IGdydWJfZWZpX2dldF9t
-ZW1vcnlfbWFwICgmY3VyX21tYXBfc2l6ZSwgbW1hcCwgMCwNCj4gKyAmZGVzY19zaXplLCAwKTsN
-Cj4gICAgICAgIGdydWJfZnJlZSAobW1hcCk7DQo+IA0KPiAgICAgICAgaWYgKHJldCA8IDApDQo+
-IEBAIC0xMzQsNiArMTM1LDggQEAgZmluZF9lZmlfbW1hcF9zaXplICh2b2lkKQ0KPiAgICAgICAg
-ZWxzZSBpZiAocmV0ID4gMCkNCj4gIAlicmVhazsNCj4gDQo+ICsgICAgICBpZiAobW1hcF9zaXpl
-IDwgY3VyX21tYXBfc2l6ZSkNCj4gKwltbWFwX3NpemUgPSBjdXJfbW1hcF9zaXplOw0KPiAgICAg
-ICAgbW1hcF9zaXplICs9ICgxIDw8IDEyKTsNCj4gICAgICB9DQo+IA0KPiANCj4gSXQgd2lsbCB0
-YWtlIHRoZSBsYXJnZXN0IHNpemUgcmV0dXJuZWQgd2hpY2ggc2hvdWxkIGJlIHNhZmUuDQo+IA0K
-PiAtLQ0KPiBSZWdhcmRzDQo+IFZsYWRpbWlyICfPhi1jb2Rlci9waGNvZGVyJyBTZXJiaW5lbmtv
-DQoNClRoYXQgd29ya3MgZ3JlYXQuICBUZXN0ZWQgb24gYSBjb3VwbGUgc3lzdGVtcywgaW5jbHVk
-aW5nIHRoZSBvbmUgb24gd2hpY2ggZ3J1Yi0yLjAwIGZhaWxlZC4NCg0KVGhhbmtzIQ0KU3R1YXJ0
-DQo=
+
+--Apple-Mail-B42297EB-C229-4DDE-9C7C-8EBC59EA9E71
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain;
+	charset=us-ascii
+
+A question to the community of developers,
+
+What is the numbering conventions for scripts set to run with update-grub2 i=
+n /etc/grub.d? Specifically, I created a script to detect isos and add them t=
+o the grub menu to select on boot which I want to commit back to the communi=
+ty. In the README, it says that 20_* is reserved for 3rd party scrips, memte=
+st86+ being an example. Would this be the best place to put it, even though p=
+eople could potentially have a dozens of live images, bumping other operatin=
+g systems (Windows comes to mind) further down the list?
+
+
+Thank you,
+Alex Scheel=
+
+--Apple-Mail-B42297EB-C229-4DDE-9C7C-8EBC59EA9E71
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html;
+	charset=utf-8
+
+<html><head></head><body bgcolor=3D"#FFFFFF"><div></div>A question to the co=
+mmunity of developers,<div style=3D"font-family: Noteworthy; font-size: 18px=
+; font-weight: bold; line-height: 24px; -webkit-tap-highlight-color: rgba(26=
+, 26, 26, 0.292969); -webkit-composition-fill-color: rgba(130, 98, 83, 0.089=
+8438); -webkit-composition-frame-color: rgba(191, 107, 82, 0.496094); -webki=
+t-text-size-adjust: none; "><font class=3D"Apple-style-span" face=3D"Helveti=
+ca"><span class=3D"Apple-style-span" style=3D"font-size: 17px; font-weight: n=
+ormal; line-height: normal; -webkit-tap-highlight-color: rgba(26, 26, 26, 0.=
+300781); -webkit-composition-fill-color: rgba(175, 192, 227, 0.234375); -web=
+kit-composition-frame-color: rgba(77, 128, 180, 0.234375); -webkit-text-size=
+-adjust: auto;"><br></span></font></div><div style=3D"font-family: Noteworth=
+y; font-size: 18px; font-weight: bold; line-height: 24px; -webkit-tap-highli=
+ght-color: rgba(26, 26, 26, 0.292969); -webkit-composition-fill-color: rgba(=
+130, 98, 83, 0.0898438); -webkit-composition-frame-color: rgba(191, 107, 82,=
+ 0.496094); -webkit-text-size-adjust: none; "><font class=3D"Apple-style-spa=
+n" face=3D"Helvetica"><span class=3D"Apple-style-span" style=3D"font-size: 1=
+7px; font-weight: normal; line-height: normal; -webkit-tap-highlight-color: r=
+gba(26, 26, 26, 0.300781); -webkit-composition-fill-color: rgba(175, 192, 22=
+7, 0.234375); -webkit-composition-frame-color: rgba(77, 128, 180, 0.234375);=
+ -webkit-text-size-adjust: auto;">What is the numbering conventions for scri=
+pts set to run with update-grub2 in /etc/grub.d? Specifically, I created a s=
+cript to detect isos and add them to the grub menu to select on boot which I=
+ want to commit back to the community. In the README, it says that 20_* is r=
+eserved for 3rd party scrips, memtest86+ being an example. Would this be the=
+ best place to put it, even though people could potentially have a dozens of=
+ live images, bumping other operating systems (Windows comes to mind) furthe=
+r down the list?</span></font></div><div style=3D"font-family: Noteworthy; f=
+ont-size: 18px; font-weight: bold; line-height: 24px; -webkit-tap-highlight-=
+color: rgba(26, 26, 26, 0.292969); -webkit-composition-fill-color: rgba(130,=
+ 98, 83, 0.0898438); -webkit-composition-frame-color: rgba(191, 107, 82, 0.4=
+96094); -webkit-text-size-adjust: none; "><font class=3D"Apple-style-span" f=
+ace=3D"Helvetica"><span class=3D"Apple-style-span" style=3D"font-size: 17px;=
+ font-weight: normal; line-height: normal; -webkit-tap-highlight-color: rgba=
+(26, 26, 26, 0.300781); -webkit-composition-fill-color: rgba(175, 192, 227, 0=
+.234375); -webkit-composition-frame-color: rgba(77, 128, 180, 0.234375); -we=
+bkit-text-size-adjust: auto;"><br></span></font></div><div style=3D"font-fam=
+ily: Noteworthy; font-size: 18px; font-weight: bold; line-height: 24px; -web=
+kit-tap-highlight-color: rgba(26, 26, 26, 0.292969); -webkit-composition-fil=
+l-color: rgba(130, 98, 83, 0.0898438); -webkit-composition-frame-color: rgba=
+(191, 107, 82, 0.496094); -webkit-text-size-adjust: none; "><font class=3D"A=
+pple-style-span" face=3D"Helvetica"><span class=3D"Apple-style-span" style=3D=
+"font-size: 17px; font-weight: normal; line-height: normal; -webkit-tap-high=
+light-color: rgba(26, 26, 26, 0.300781); -webkit-composition-fill-color: rgb=
+a(175, 192, 227, 0.234375); -webkit-composition-frame-color: rgba(77, 128, 1=
+80, 0.234375); -webkit-text-size-adjust: auto;"><br></span></font></div><div=
+ style=3D"font-family: Noteworthy; font-size: 18px; font-weight: bold; line-=
+height: 24px; -webkit-tap-highlight-color: rgba(26, 26, 26, 0.292969); -webk=
+it-composition-fill-color: rgba(130, 98, 83, 0.0898438); -webkit-composition=
+-frame-color: rgba(191, 107, 82, 0.496094); -webkit-text-size-adjust: none; "=
+><font class=3D"Apple-style-span" face=3D"Helvetica"><span class=3D"Apple-st=
+yle-span" style=3D"font-size: 17px; font-weight: normal; line-height: normal=
+; -webkit-tap-highlight-color: rgba(26, 26, 26, 0.300781); -webkit-compositi=
+on-fill-color: rgba(175, 192, 227, 0.234375); -webkit-composition-frame-colo=
+r: rgba(77, 128, 180, 0.234375); -webkit-text-size-adjust: auto;">Thank you,=
+</span></font></div><div>Alex Scheel</div></body></html>=
+
+--Apple-Mail-B42297EB-C229-4DDE-9C7C-8EBC59EA9E71--
 
