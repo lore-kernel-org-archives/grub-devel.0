@@ -1,50 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1SmFRm-0002dy-Bm
-	for mharc-grub-devel@gnu.org; Tue, 03 Jul 2012 22:36:06 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:56802)
+	id 1SmKBK-0002sY-8w
+	for mharc-grub-devel@gnu.org; Wed, 04 Jul 2012 03:39:26 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:52041)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <andy.canfield@pimco.mobi>) id 1SmE0p-0007d6-HM
-	for grub-devel@gnu.org; Tue, 03 Jul 2012 21:04:12 -0400
+	(envelope-from <arbiel.perlacremaz@laposte.net>) id 1SmKBD-0002kU-1M
+	for grub-devel@gnu.org; Wed, 04 Jul 2012 03:39:24 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <andy.canfield@pimco.mobi>) id 1SmE0n-0006tg-OY
-	for grub-devel@gnu.org; Tue, 03 Jul 2012 21:04:11 -0400
-Received: from mail-pb0-f41.google.com ([209.85.160.41]:34596)
+	(envelope-from <arbiel.perlacremaz@laposte.net>) id 1SmKB7-0007Kp-UM
+	for grub-devel@gnu.org; Wed, 04 Jul 2012 03:39:18 -0400
+Received: from smtp25.services.sfr.fr ([93.17.128.118]:52346)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <andy.canfield@pimco.mobi>) id 1SmE0n-0006tQ-I3
-	for grub-devel@gnu.org; Tue, 03 Jul 2012 21:04:09 -0400
-Received: by pbbrp2 with SMTP id rp2so11331428pbb.0
-	for <grub-devel@gnu.org>; Tue, 03 Jul 2012 18:04:05 -0700 (PDT)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=google.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject
-	:content-type:content-transfer-encoding:x-gm-message-state;
-	bh=CaKL6l0haOfp0mQ0NZvwI7Eh0zb8+o5+x4i/By2jSbI=;
-	b=Hj/3hN+iwfN7eukYxbvoMj73u+aEEGamNkCh40wi/RLVqQHtm5WzGPd/ptBeCF/TCB
-	qr+XhdONw6KuVc+FApL7syV8zAe8w/YSZeDZLRixC8LhfWIe2jW8Pcq3ni4tAY+/C/SW
-	YX+4NmP4wiB3cCJMUqt2byx7I+foH5Q0J7VWNdr0I1rMLpZA3kMdXL7TnW3enb1IoCId
-	IYiTrBZXxTWbS1lnDFhxWvoGCwePD53ONYL2MmiEdkZQbTCGrMMIHDFbQ1TMonACBtcL
-	8cKFO+E3xDpZlzmHn4aHnJoRVKQDpwLu3cd1GQl3gTUyyOwp1s45yQkkWKC86qpSxL5Y
-	Panw==
-Received: by 10.68.223.167 with SMTP id qv7mr12439949pbc.127.1341363845817;
-	Tue, 03 Jul 2012 18:04:05 -0700 (PDT)
-Received: from [192.168.1.112] ([49.48.149.33])
-	by mx.google.com with ESMTPS id se9sm16574254pbc.25.2012.07.03.18.04.02
-	(version=SSLv3 cipher=OTHER); Tue, 03 Jul 2012 18:04:04 -0700 (PDT)
-Message-ID: <4FF39680.9050004@pimco.mobi>
-Date: Wed, 04 Jul 2012 08:04:00 +0700
-From: Andy Canfield <andy.canfield@pimco.mobi>
+	(envelope-from <arbiel.perlacremaz@laposte.net>) id 1SmKB7-0007KW-Lp
+	for grub-devel@gnu.org; Wed, 04 Jul 2012 03:39:13 -0400
+Received: from filter.sfr.fr (localhost [127.0.0.1])
+	by msfrf2503.sfr.fr (SMTP Server) with ESMTP id 37F187000700
+	for <grub-devel@gnu.org>; Wed,  4 Jul 2012 09:39:11 +0200 (CEST)
+Received: from [192.168.1.13] (149.174.62.62.rev.sfr.net [62.62.174.149])
+	by msfrf2503.sfr.fr (SMTP Server) with ESMTP id 130C270006FE
+	for <grub-devel@gnu.org>; Wed,  4 Jul 2012 09:39:11 +0200 (CEST)
+X-SFR-UUID: 20120704073911781.130C270006FE@msfrf2503.sfr.fr
+Message-ID: <4FF3F31E.6060300@laposte.net>
+Date: Wed, 04 Jul 2012 09:39:10 +0200
+From: Arbiel Perlacremaz <arbiel.perlacremaz@laposte.net>
 User-Agent: Mozilla/5.0 (X11; Linux i686;
-	rv:13.0) Gecko/20120615 Thunderbird/13.0.1
+	rv:12.0) Gecko/20120430 Thunderbird/12.0.1
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Subject: Question
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Gm-Message-State: ALoCoQmuzN9qaWD34MfDi6Ox0mF5Ukfh2gWbsevv1ltxyhylthYL7M4Q7xZpOU2uNhxy+zxxmbGX
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: Question regarding numbering conventions
+References: <CAA05369-19F3-4DE8-8834-7DB5849D2F76@gmail.com>
+In-Reply-To: <CAA05369-19F3-4DE8-8834-7DB5849D2F76@gmail.com>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 209.85.160.41
-X-Mailman-Approved-At: Tue, 03 Jul 2012 22:36:05 -0400
+X-Received-From: 93.17.128.118
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -57,49 +46,59 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 04 Jul 2012 01:04:13 -0000
+X-List-Received-Date: Wed, 04 Jul 2012 07:39:25 -0000
 
-<html>
-  <head>
+Hi
 
-    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
-  </head>
-  <body bgcolor="#FFFFFF" text="#000000">
-    I have a question. Bruce Dubbs said "Ask on the grub-devel site".<br>
-    <br>
-    I went to <a class="moz-txt-link-freetext" href="http://www.gnu.org/software/grub/grub-development.html">http://www.gnu.org/software/grub/grub-development.html</a> and
-    read this:<br>
-    <blockquote>Those interested in its development should subscribe to
-      the <u>developers' mailing list</u>. As this list is a
-      members-only list, please subscribe to it then send e-mail to this
-      list.<br>
-    </blockquote>
-    Maybe I must subscribe to "the developer's mailing list" in order to
-    be able to get an answer to my question. So I clicked on the link,
-    and what I got was a blank e-mail addressed to <a class="moz-txt-link-rfc2396E" href="mailto:grub-devel@gnu.org">"grub-devel@gnu.org"</a>.
-    So I am asking. If I must subscribe to the mailing list to get the
-    answer, please sign me up.<br>
-    <br>
-    Here is the question:<br>
-    <br>
-    <div align="center"><b>Why can't grub boot from an standard bootable
-        CD</b>?<br>
-    </div>
-    <br>
-    I have many such CD's, such as the Microsoft Windows 98 install CD.
-    Why can't grub boot from that? There must be a technical reason, but
-    nobody says what it is. Grub can boot from all kinds of hard disks,
-    and from diskettes; why not CD's?<br>
-    <br>
-    I started on an IBM 360/20 many decades ago. You dialed "0080" on
-    the CPU and pressed the "LOAD" button. The CPU read the first card
-    into address 0x0080 and jumped to it. I still think of booting in
-    terms of "read it into memory and jump to it". Certainly grub should
-    be able to use the BIOS to read the CD into memory and jump to that
-    memory image. Why can the BIOS do that, but grub cannot?<br>
-    <br>
-    Thank you.<br>
-    <br>
-  </body>
-</html>
+Personnaly, I'm using custom.cfg. This file is incorporated at the end=20
+of grub's menu generation and you can
+
+either generate additionnal lines at the end of the standard menu
+or generate a brand new menu in using the configmenu command.
+
+I then added a folder in the /boot/grub folder to hold all my scripts,=20
+/boot/grub/greffons (this name stands for "addons" for english speaking=20
+people)
+
+So my custom.cfg file reads :
+
+source ${prefix}/greffons/shunt.menu.cfg
+source ${prefix}/greffons/iso.menu.cfg
+source ${prefix}/greffons/config.menu.cfg
+
+
+shunt.menu.cfg is used to boot directly with my prefered distribution=20
+without menu or delay, or display the menu if I hold the control key=20
+down during the boot process
+iso.menu.cfg is used to boot from my iso files, preventing me from=20
+burning CDs
+config.menu.cfg is used to look for the various grub.cfg's and display a=20
+menu to allow me to boot from the one I want
+
+The updating of custom.cfg is dynamic as you need not run grub-mkconfig=20
+to take the modifications into account.
+
+Arbiel
+
+Le 02/07/2012 19:49, Cipherboy a =E9crit :
+> A question to the community of developers,
+>
+> What is the numbering conventions for scripts set to run with=20
+> update-grub2 in /etc/grub.d? Specifically, I created a script to=20
+> detect isos and add them to the grub menu to select on boot which I=20
+> want to commit back to the community. In the README, it says that 20_*=20
+> is reserved for 3rd party scrips, memtest86+ being an example. Would=20
+> this be the best place to put it, even though people could potentially=20
+> have a dozens of live images, bumping other operating systems (Windows=20
+> comes to mind) further down the list?
+>
+>
+> Thank you,
+> Alex Scheel
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
