@@ -1,44 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Smh4j-0005td-JQ
-	for mharc-grub-devel@gnu.org; Thu, 05 Jul 2012 04:06:09 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:44067)
+	id 1Sml2o-0001WF-MP
+	for mharc-grub-devel@gnu.org; Thu, 05 Jul 2012 08:20:26 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:38123)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <npsomas@gmail.com>) id 1Smh4b-0005dr-Dh
-	for grub-devel@gnu.org; Thu, 05 Jul 2012 04:06:08 -0400
+	(envelope-from <yannubuntu@gmail.com>) id 1Sml2h-0001W4-Jl
+	for grub-devel@gnu.org; Thu, 05 Jul 2012 08:20:25 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <npsomas@gmail.com>) id 1Smh4W-0005kT-7K
-	for grub-devel@gnu.org; Thu, 05 Jul 2012 04:06:00 -0400
-Received: from mail-wi0-f171.google.com ([209.85.212.171]:35071)
+	(envelope-from <yannubuntu@gmail.com>) id 1Sml2b-0003SD-Gv
+	for grub-devel@gnu.org; Thu, 05 Jul 2012 08:20:19 -0400
+Received: from mail-gg0-f169.google.com ([209.85.161.169]:39257)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <npsomas@gmail.com>) id 1Smh4V-0005jy-SS
-	for grub-devel@gnu.org; Thu, 05 Jul 2012 04:05:56 -0400
-Received: by wibhq4 with SMTP id hq4so4434489wib.12
-	for <grub-devel@gnu.org>; Thu, 05 Jul 2012 01:05:54 -0700 (PDT)
+	(envelope-from <yannubuntu@gmail.com>)
+	id 1Sml2L-0003B3-QZ; Thu, 05 Jul 2012 08:19:57 -0400
+Received: by ggm4 with SMTP id 4so8557736ggm.0
+	for <multiple recipients>; Thu, 05 Jul 2012 05:19:54 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:sender:date:x-google-sender-auth:message-id:subject
-	:from:to:content-type;
-	bh=5KPYVpE77P8B4kxb/F9pj1guKKfE8/Ew0uxq5scftik=;
-	b=Ut1pRazy82y3TOEqu2bfl+zCwD9PFVSjPUJdlzZ9HpQo2tw7NHg4Xy8lPa06m9e6sV
-	5/vrX24UUCGt2lW0Ux/ZyS1CGGvnmfaWgT2SchyQ9DOsJuu9eRuSCaP1ZxapEdqNCWrP
-	/ePnCeyEHZEo/OM83yALw50R/jMi2g1hWAj0i9o9OYzM1JMUbwICyn5eMUbwyweyZ5dU
-	m1dC5M8D+KTfWwNj9iuhqwIvfI5kIzQNsltjyvJlh1Af54eukh/QVRJ/iyKPjvlzmk22
-	u+4JXWj6d+3/JYS3YJDsEvXqJAgCZ2sPfLqGpAAudNF/V8h8SOjBo1QnHJKrnL7nvLSa
-	RuVg==
+	h=mime-version:date:message-id:subject:from:to:cc:content-type;
+	bh=qXnx1kiVGzxu7NyZyUNBjSYiBPljcrp2oDUlhS49Gow=;
+	b=HJ6kJrvg8nS8hVEpHjVTpEAknFamwy9wKbdplCTs+kkQ50/b1ns6roW4kV7lPRsuPu
+	VIvvZckSDQRpjJsHuwDD3Rd4X/MhOK/b87rCzeKpy9RUh7zxF4ySbuTr6UTSQYuV61IM
+	HorhfCe49wll6ZinUV5SgM++PVQKtgWdgLn003kuSk8MsGQdI7JJTgyMQW/cFp62/uHF
+	nImHQyM+K1VLmjw3eBgGUpyclOqFVdDcknK0JWJHE7s09l0nG8MGZVDsE9j5A7BSZwwy
+	BGuhir/Il98J06K7f3GmgiS1dZkQiiXRI9OmwxuXkOb9tFcaZQ6WssY9Bs2FEcxXY0WL
+	p3RA==
 MIME-Version: 1.0
-Received: by 10.180.105.135 with SMTP id gm7mr46588990wib.10.1341475553901;
-	Thu, 05 Jul 2012 01:05:53 -0700 (PDT)
-Sender: npsomas@gmail.com
-Received: by 10.223.112.75 with HTTP; Thu, 5 Jul 2012 01:05:53 -0700 (PDT)
-Date: Thu, 5 Jul 2012 18:05:53 +1000
-X-Google-Sender-Auth: 2leg-z5HCOjy7E9z1NtExphW-xU
-Message-ID: <CAD+5muofyUe2+Gk+Ak2vkySV5P==OWrdBFuUCtWkBrruOrMmrw@mail.gmail.com>
-Subject: Measurements during boot
-From: Nicholas Psomas <npso385@cse.unsw.edu.au>
-To: grub-devel@gnu.org
-Content-Type: multipart/alternative; boundary=f46d04182578dd7aaa04c4109d24
+Received: by 10.50.87.227 with SMTP id bb3mr13813125igb.57.1341490794206; Thu,
+	05 Jul 2012 05:19:54 -0700 (PDT)
+Received: by 10.64.28.132 with HTTP; Thu, 5 Jul 2012 05:19:54 -0700 (PDT)
+Date: Thu, 5 Jul 2012 14:19:54 +0200
+Message-ID: <CAHCtW1jd5CcadEgOk-8Coz=UOgEQj0RSsyw0kMyxSWtmcE5bCQ@mail.gmail.com>
+Subject: --recheck option
+From: "yannubuntu@gmail.com" <yannubuntu@gmail.com>
+To: help-grub@gnu.org
+Content-Type: multipart/alternative; boundary=e89a8f3ba4d34216a704c4142ad5
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 209.85.212.171
+X-Received-From: 209.85.161.169
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -51,131 +49,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 05 Jul 2012 08:06:08 -0000
+X-List-Received-Date: Thu, 05 Jul 2012 12:20:25 -0000
 
---f46d04182578dd7aaa04c4109d24
+--e89a8f3ba4d34216a704c4142ad5
 Content-Type: text/plain; charset=ISO-8859-1
 
-Hi,
+Dear GRUB devs/helpers,
 
-I'm currently looking to add support to grub2 to provide code/data
-measurement to the TPM on supported PC's (if you want more information on
-this topic, google search "root of trust for reporting", otherwise I'm
-happy to explain in a further post or email).  I've begun writing some
-interfaces to the hardware (TPM), but was wondering what the best way of
-structuring this entire operation might be.  To make my current goal clear,
-I'm only beginning with the multiboot module as a starting point (but it
-would be preferable if it was generic enough to be widely useable in any
-loader modules), and I'm currently aiming for the boot loader to be used in
-a PXE environment, so am not concerned in measuring separate stages (my
-understanding for PXE at the moment is that everything is compiled together
-into a single image which is downloaded and measured from a server by a PXE
-boot rom, I don't intend to download separate grub modules afterwards).
+A) Which are the situations where the --recheck option of grub-install must
+NOT be used? why grub-install wouldn't systematically probe a device map by
+default?
 
-No matter how I look at it, I feel that the only possible solution will be
-one which edits the loader code to insert a call which measures the kernel
-and module (initrd, not grub modules) code, just before boot.  Is it
-worthwhile however hooking it in such a way that a user could create a line
-such as:
+B) Some people recommend to use "grub-install /dev/sdX && grub-install
+--recheck /dev/sdX", do you think it is correct/useful?
 
-measure multiboot /path/to/kernel kernel-cmd-line-args
-measure module /path/to/module
+Regards
+Yann
 
-or:
-
-measure
-multiboot /path/to/kernel kernel-cmd-line-args
-module /path/to/module
-
-as opposed to the usual configuration which is just:
-
-multiboot /path/to/kernel kernel-cmd-line-args
-module /path/to/module
-
-in their grub.cfg.  Otherwise I could just hard code the measurement
-process into the multiboot loader process, possibly making it optional at
-compile time with a #define?
-
-Thanks in advance for your time and input.
-
-Nick
-
---f46d04182578dd7aaa04c4109d24
+--e89a8f3ba4d34216a704c4142ad5
 Content-Type: text/html; charset=ISO-8859-1
 Content-Transfer-Encoding: quoted-printable
 
-<span style=3D"color:rgb(34,34,34);font-family:arial,sans-serif;font-size:1=
-3px;background-color:rgb(255,255,255)">Hi,</span><div style=3D"color:rgb(34=
-,34,34);font-family:arial,sans-serif;font-size:13px;background-color:rgb(25=
-5,255,255)">
-<br></div><div style=3D"color:rgb(34,34,34);font-family:arial,sans-serif;fo=
-nt-size:13px;background-color:rgb(255,255,255)">I&#39;m currently looking t=
-o add support to grub2 to provide code/data measurement to the TPM on suppo=
-rted PC&#39;s (if you want more information on this topic, google search &q=
-uot;root of trust for reporting&quot;, otherwise I&#39;m happy to explain i=
-n a further post or email). =A0I&#39;ve begun writing some interfaces to th=
-e hardware (TPM), but was wondering what the best way of structuring this e=
-ntire operation might be. =A0To make my current goal clear, I&#39;m only be=
-ginning with the multiboot module as a starting point (but it would be pref=
-erable if it was generic enough to be widely useable in any loader modules)=
-, and I&#39;m currently aiming for the boot loader to be used in a PXE envi=
-ronment, so am not concerned in measuring separate stages (my understanding=
- for PXE at the moment is that everything is compiled together into a singl=
-e image which is downloaded and measured from a server by a PXE boot rom, I=
- don&#39;t intend to download separate grub modules afterwards).</div>
-<div style=3D"color:rgb(34,34,34);font-family:arial,sans-serif;font-size:13=
-px;background-color:rgb(255,255,255)"><br></div><div style=3D"color:rgb(34,=
-34,34);font-family:arial,sans-serif;font-size:13px;background-color:rgb(255=
-,255,255)">
-No matter how I look at it, I feel that the only possible solution will be =
-one which edits the loader code to insert a call which measures the kernel =
-and module (initrd, not grub modules) code, just before boot. =A0Is it wort=
-hwhile however hooking it in such a way that a user could create a line suc=
-h as:</div>
-<div style=3D"color:rgb(34,34,34);font-family:arial,sans-serif;font-size:13=
-px;background-color:rgb(255,255,255)"><br></div><div style=3D"color:rgb(34,=
-34,34);font-family:arial,sans-serif;font-size:13px;background-color:rgb(255=
-,255,255)">
-measure multiboot /path/to/kernel kernel-cmd-line-args</div><div style=3D"c=
-olor:rgb(34,34,34);font-family:arial,sans-serif;font-size:13px;background-c=
-olor:rgb(255,255,255)">measure module /path/to/module</div><div style=3D"co=
-lor:rgb(34,34,34);font-family:arial,sans-serif;font-size:13px;background-co=
-lor:rgb(255,255,255)">
-<br></div><div style=3D"color:rgb(34,34,34);font-family:arial,sans-serif;fo=
-nt-size:13px;background-color:rgb(255,255,255)">or:</div><div style=3D"colo=
-r:rgb(34,34,34);font-family:arial,sans-serif;font-size:13px;background-colo=
-r:rgb(255,255,255)">
-<br></div><div style=3D"color:rgb(34,34,34);font-family:arial,sans-serif;fo=
-nt-size:13px;background-color:rgb(255,255,255)">measure</div><div style=3D"=
-color:rgb(34,34,34);font-family:arial,sans-serif;font-size:13px;background-=
-color:rgb(255,255,255)">
-multiboot /path/to/kernel kernel-cmd-line-args</div><div style=3D"color:rgb=
-(34,34,34);font-family:arial,sans-serif;font-size:13px;background-color:rgb=
-(255,255,255)">module /path/to/module</div><div style=3D"color:rgb(34,34,34=
-);font-family:arial,sans-serif;font-size:13px;background-color:rgb(255,255,=
-255)">
-<br></div><div style=3D"color:rgb(34,34,34);font-family:arial,sans-serif;fo=
-nt-size:13px;background-color:rgb(255,255,255)">as opposed to the usual con=
-figuration which is just:</div><div style=3D"color:rgb(34,34,34);font-famil=
-y:arial,sans-serif;font-size:13px;background-color:rgb(255,255,255)">
-<br></div><div style=3D"color:rgb(34,34,34);font-family:arial,sans-serif;fo=
-nt-size:13px;background-color:rgb(255,255,255)">multiboot /path/to/kernel k=
-ernel-cmd-line-args</div><div style=3D"color:rgb(34,34,34);font-family:aria=
-l,sans-serif;font-size:13px;background-color:rgb(255,255,255)">
-module /path/to/module</div><div style=3D"color:rgb(34,34,34);font-family:a=
-rial,sans-serif;font-size:13px;background-color:rgb(255,255,255)"><br></div=
-><div style=3D"color:rgb(34,34,34);font-family:arial,sans-serif;font-size:1=
-3px;background-color:rgb(255,255,255)">
-in their grub.cfg. =A0Otherwise I could just hard code the measurement proc=
-ess into the multiboot loader process, possibly making it optional at compi=
-le time with a #define?</div><div style=3D"color:rgb(34,34,34);font-family:=
-arial,sans-serif;font-size:13px;background-color:rgb(255,255,255)">
-<br></div><div style=3D"color:rgb(34,34,34);font-family:arial,sans-serif;fo=
-nt-size:13px;background-color:rgb(255,255,255)">Thanks in advance for your =
-time and input.</div><div style=3D"color:rgb(34,34,34);font-family:arial,sa=
-ns-serif;font-size:13px;background-color:rgb(255,255,255)">
-<br></div><div style=3D"color:rgb(34,34,34);font-family:arial,sans-serif;fo=
-nt-size:13px;background-color:rgb(255,255,255)">Nick</div>
+Dear GRUB devs/helpers,<br><br>A) Which are the situations where the --rech=
+eck option of grub-install must NOT be used? why grub-install wouldn&#39;t =
+systematically probe a device map by default?<br><br>B) Some people recomme=
+nd to use &quot;grub-install /dev/sdX &amp;&amp; grub-install --recheck /de=
+v/sdX&quot;, do you think it is correct/useful?<br>
+<br>Regards<br>Yann<br><br><br><br><br>
 
---f46d04182578dd7aaa04c4109d24--
+--e89a8f3ba4d34216a704c4142ad5--
 
