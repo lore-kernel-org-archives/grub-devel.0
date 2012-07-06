@@ -1,44 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Smpop-0002Bu-1N
-	for mharc-grub-devel@gnu.org; Thu, 05 Jul 2012 13:26:19 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:53076)
+	id 1SnBqG-000861-ID
+	for mharc-grub-devel@gnu.org; Fri, 06 Jul 2012 12:57:16 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:36637)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <yannubuntu@gmail.com>) id 1Smpol-00025Y-Ki
-	for grub-devel@gnu.org; Thu, 05 Jul 2012 13:26:17 -0400
+	(envelope-from <pabloctrujillov@gmail.com>) id 1SnBqD-00085s-Rv
+	for Grub-devel@gnu.org; Fri, 06 Jul 2012 12:57:15 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <yannubuntu@gmail.com>) id 1Smpoj-0003LZ-Hl
-	for grub-devel@gnu.org; Thu, 05 Jul 2012 13:26:15 -0400
-Received: from mail-yw0-f41.google.com ([209.85.213.41]:57490)
+	(envelope-from <pabloctrujillov@gmail.com>) id 1SnBqC-0005pB-8E
+	for Grub-devel@gnu.org; Fri, 06 Jul 2012 12:57:13 -0400
+Received: from mail-wg0-f49.google.com ([74.125.82.49]:54419)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <yannubuntu@gmail.com>)
-	id 1Smpoc-0003L4-HT; Thu, 05 Jul 2012 13:26:06 -0400
-Received: by yhr47 with SMTP id 47so9997032yhr.0
-	for <multiple recipients>; Thu, 05 Jul 2012 10:26:04 -0700 (PDT)
+	(envelope-from <pabloctrujillov@gmail.com>) id 1SnBqB-0005ox-VP
+	for Grub-devel@gnu.org; Fri, 06 Jul 2012 12:57:12 -0400
+Received: by wgbds1 with SMTP id ds1so6827917wgb.30
+	for <Grub-devel@gnu.org>; Fri, 06 Jul 2012 09:57:09 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type; bh=1MGpbkP+TmQwzK8sgDxehb1rHhlHZ86OHxlCsYZ3UsM=;
-	b=Kcm8ObwNgcOw08VCE4ygJMSKa5ERvQKyiJv2SrOkIuZtef4gTHL9tr+avoWW/7tf8F
-	z4F7a/mEwJBIhYEDvC38BPfZbTXAAxdsUyPVQpcyeu2qsLjiS2RDSQKU7SlN13ejP0pT
-	wij6JYrpU6ieDUJT5rnLCJMc89Pb1NqmFf0mcu7PxJm2xhuZ18II0XtSpYQnUjy0x3hf
-	n5sCzisQtI/p1N4pSbTS75KRxFRtMo6cYTzGdoAM3XjdcQonvnnLmWO8NLiGMS4jfA9r
-	iu8qabuDlo20OvaLbcI4AC7ZzrspeaViw4j5YYdkxaRie0hCUGcP22MZf3yKVD4z/a+s
-	WzFA==
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	bh=OBmTAQa4tZXiYOaAiDm5IrcBac5872MuCXOAfdVQFfY=;
+	b=DInF4eD/5I+4ABTdKTYdWVL+La0D4rjNRUfr0e0iewt/nbKoE+pPEAsVSyPBlgGSpr
+	FAGj8uOf5bbysIpyAhVN7Ch18U1NmuW0vUtY+61BB9fEcYLw3QtnYHqcVHaErQ/F6AQo
+	fxSUQjVtjXUmUWS8oWltBYmPQWmCRlVEu/4q2XiEW+AQoPshdeB37a1fhDGtNWwtXY8E
+	58wfh0heKjHVdbITQuVRxSfYM2nivJqYaDvgoWbIXPuDdEXG2TFS67ar/1k0Oxg71oZP
+	vkWGzL1cJlUUzOfHwjIctGcWf8sZGdhNivfnfJudtDMgQKlZYEdcS5M406eBUE7WHUvt
+	tRLw==
 MIME-Version: 1.0
-Received: by 10.50.41.226 with SMTP id i2mr512221igl.4.1341509163606; Thu, 05
-	Jul 2012 10:26:03 -0700 (PDT)
-Received: by 10.64.28.132 with HTTP; Thu, 5 Jul 2012 10:26:03 -0700 (PDT)
-In-Reply-To: <CAHh2SOTOu2gc5puMhvdaT4X4L1o_qRXPG=Q-0PjoXzmL0zWkAw@mail.gmail.com>
-References: <CAHCtW1jd5CcadEgOk-8Coz=UOgEQj0RSsyw0kMyxSWtmcE5bCQ@mail.gmail.com>
-	<CAHh2SOTOu2gc5puMhvdaT4X4L1o_qRXPG=Q-0PjoXzmL0zWkAw@mail.gmail.com>
-Date: Thu, 5 Jul 2012 19:26:03 +0200
-Message-ID: <CAHCtW1iXQrgzQY=RcKEVfG2-dC+KAhgzH_PCh+rco+pi=OSDLw@mail.gmail.com>
-Subject: Re: --recheck option
-From: "yannubuntu@gmail.com" <yannubuntu@gmail.com>
-To: help-grub@gnu.org, The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=bcaec5396b5828e16304c4187186
+Received: by 10.216.144.69 with SMTP id m47mr11602463wej.86.1341593829126;
+	Fri, 06 Jul 2012 09:57:09 -0700 (PDT)
+Received: by 10.216.36.149 with HTTP; Fri, 6 Jul 2012 09:57:09 -0700 (PDT)
+Date: Fri, 6 Jul 2012 11:57:09 -0500
+Message-ID: <CAPnd6cOApcmS1Xkn21jCCN87HdJnDtsXR8yca-DT0LbFH+Of6Q@mail.gmail.com>
+Subject: 
+From: Pablo Trujillo <pabloctrujillov@gmail.com>
+To: Grub-devel@gnu.org
+Content-Type: text/plain; charset=ISO-8859-1
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 209.85.213.41
+X-Received-From: 74.125.82.49
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -51,135 +48,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 05 Jul 2012 17:26:17 -0000
+X-List-Received-Date: Fri, 06 Jul 2012 16:57:15 -0000
 
---bcaec5396b5828e16304c4187186
-Content-Type: text/plain; charset=ISO-8859-1
+Hi all,
 
-2012/7/5 Jordan Uggla <jordan.uggla@gmail.com>
+I've no idea if this is posible with grub, i hope you can help me:
 
-> On Thu, Jul 5, 2012 at 5:19 AM, yannubuntu@gmail.com
-> <yannubuntu@gmail.com> wrote:
-> > Dear GRUB devs/helpers,
-> >
-> > A) Which are the situations where the --recheck option of grub-install
-> must
-> > NOT be used? why grub-install wouldn't systematically probe a device map
-> by
-> > default?
->
-> With grub 2.00, it does.
-> http://www.gnu.org/software/grub/manual/grub.html#Device-map .
->
-> >
-> > B) Some people recommend to use "grub-install /dev/sdX && grub-install
-> > --recheck /dev/sdX", do you think it is correct/useful?
->
-> As explained in the above documentation, grub utilities no longer need
-> a device.map file. Back when they did still need one, the first time
-> someone ran grub-install it would write a device.map (if one didn't
-> already exist). If that got out sync somehow then a later grub-install
-> might fail, and if that happened using the --recheck option (which
-> would write a new device.map, overwriting the old one) might allow the
-> installation to succeed.
->
-> Now, grub-install probes on the fly if no device.map exists, and never
-> creates a device.map file itself, and so "grub-install --recheck ..."
-> now actually simply deletes the device.map file, causing grub-install
-> to go back to the default state of probing on the fly.
->
-> Running grub-install twice is redundant, and adding the '--recheck' is
-> also usually not needed option at this point but won't hurt anything
-> (except in very specific situations like when you're passing an LVM
-> logical volume to a virtual machine as if it were a normal disk, in
-> which case you should know what you're doing and have a backup of your
-> device.map anyway).
->
-> So the advice is a little silly at this point, but not harmful.
->
-> --
-> Jordan Uggla (Jordan_U on irc.freenode.net)
->
+I need to parse tha output from the command lspci and take some
+considerations to boot diferents kernels
 
+it is posible to get something similar to grep or wak in grub?
 
-If I understood well,
-- we should recommend using --recheck for 1.98<=GRUB<2.00. Advanced users
-using device.map will know if they don't need --recheck.
-- using --recheck or not makes no difference for GRUB>=2.00
+thankyou
 
-Am I correct?
-
-(is the --recheck option kept in 2.00+ for retro-compatibility?)
-
-Thanks a lot
-Yann
-
---bcaec5396b5828e16304c4187186
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-
-<br><div class=3D"gmail_quote">2012/7/5 Jordan Uggla <span dir=3D"ltr">&lt;=
-<a href=3D"mailto:jordan.uggla@gmail.com" target=3D"_blank">jordan.uggla@gm=
-ail.com</a>&gt;</span><br><blockquote class=3D"gmail_quote" style=3D"margin=
-:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">
-<div class=3D"im">On Thu, Jul 5, 2012 at 5:19 AM, <a href=3D"mailto:yannubu=
-ntu@gmail.com">yannubuntu@gmail.com</a><br>
-&lt;<a href=3D"mailto:yannubuntu@gmail.com">yannubuntu@gmail.com</a>&gt; wr=
-ote:<br>
-&gt; Dear GRUB devs/helpers,<br>
-&gt;<br>
-&gt; A) Which are the situations where the --recheck option of grub-install=
- must<br>
-&gt; NOT be used? why grub-install wouldn&#39;t systematically probe a devi=
-ce map by<br>
-&gt; default?<br>
-<br>
-</div>With grub 2.00, it does.<br>
-<a href=3D"http://www.gnu.org/software/grub/manual/grub.html#Device-map" ta=
-rget=3D"_blank">http://www.gnu.org/software/grub/manual/grub.html#Device-ma=
-p</a> .<br>
-<div class=3D"im"><br>
-&gt;<br>
-&gt; B) Some people recommend to use &quot;grub-install /dev/sdX &amp;&amp;=
- grub-install<br>
-&gt; --recheck /dev/sdX&quot;, do you think it is correct/useful?<br>
-<br>
-</div>As explained in the above documentation, grub utilities no longer nee=
-d<br>
-a device.map file. Back when they did still need one, the first time<br>
-someone ran grub-install it would write a device.map (if one didn&#39;t<br>
-already exist). If that got out sync somehow then a later grub-install<br>
-might fail, and if that happened using the --recheck option (which<br>
-would write a new device.map, overwriting the old one) might allow the<br>
-installation to succeed.<br>
-<br>
-Now, grub-install probes on the fly if no device.map exists, and never<br>
-creates a device.map file itself, and so &quot;grub-install --recheck ...&q=
-uot;<br>
-now actually simply deletes the device.map file, causing grub-install<br>
-to go back to the default state of probing on the fly.<br>
-<br>
-Running grub-install twice is redundant, and adding the &#39;--recheck&#39;=
- is<br>
-also usually not needed option at this point but won&#39;t hurt anything<br=
->
-(except in very specific situations like when you&#39;re passing an LVM<br>
-logical volume to a virtual machine as if it were a normal disk, in<br>
-which case you should know what you&#39;re doing and have a backup of your<=
-br>
-device.map anyway).<br>
-<br>
-So the advice is a little silly at this point, but not harmful.<br>
-<span class=3D"HOEnZb"><font color=3D"#888888"><br>
---<br>
-Jordan Uggla (Jordan_U on <a href=3D"http://irc.freenode.net" target=3D"_bl=
-ank">irc.freenode.net</a>)<br>
-</font></span></blockquote></div><br><br>If I understood well,<br>- we shou=
-ld recommend using --recheck for 1.98&lt;=3DGRUB&lt;2.00. Advanced users us=
-ing device.map will know if they don&#39;t need --recheck.<br>- using --rec=
-heck or not makes no difference for GRUB&gt;=3D2.00<br>
-<br>Am I correct?<br><br>(is the --recheck option kept in 2.00+ for retro-c=
-ompatibility?)<br><br>Thanks a lot<br>Yann<br><br><br>
-
---bcaec5396b5828e16304c4187186--
+-- 
+# Pablus
+Linux User 517003
 
