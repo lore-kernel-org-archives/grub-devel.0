@@ -1,41 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1So9dg-0002m1-UX
-	for mharc-grub-devel@gnu.org; Mon, 09 Jul 2012 04:48:16 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:42880)
+	id 1SoJhw-0006rG-80
+	for mharc-grub-devel@gnu.org; Mon, 09 Jul 2012 15:33:20 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:53967)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <fangyanxiang@gmail.com>) id 1So9da-0002kq-PJ
-	for grub-devel@gnu.org; Mon, 09 Jul 2012 04:48:14 -0400
+	(envelope-from <legendary_bibo@hotmail.com>) id 1SoJht-0006qo-CH
+	for grub-devel@gnu.org; Mon, 09 Jul 2012 15:33:18 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <fangyanxiang@gmail.com>) id 1So9dZ-0004f0-8n
-	for grub-devel@gnu.org; Mon, 09 Jul 2012 04:48:10 -0400
-Received: from mail-gh0-f169.google.com ([209.85.160.169]:47013)
+	(envelope-from <legendary_bibo@hotmail.com>) id 1SoJhr-0006y8-Kt
+	for grub-devel@gnu.org; Mon, 09 Jul 2012 15:33:16 -0400
+Received: from col0-omc3-s11.col0.hotmail.com ([65.55.34.149]:4158)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <fangyanxiang@gmail.com>) id 1So9dZ-0004ev-1U
-	for grub-devel@gnu.org; Mon, 09 Jul 2012 04:48:09 -0400
-Received: by ghrr18 with SMTP id r18so11376263ghr.0
-	for <grub-devel@gnu.org>; Mon, 09 Jul 2012 01:48:06 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:date:message-id:subject:from:to:content-type;
-	bh=rMyCzNqMbbMgsawFxWXwhP6Nh9wFMr8v3YVrCPEPro8=;
-	b=AUA+GC5Zv+9ri4301/GWmwQXpDlRLBowHz7nimvFfQGoV8ZUPUVapfyZhHbzT93brm
-	9y/EV0ZGeLfYqUrlwIKlvn/5g38K5bljX0bybxoETUZbtd8Q2Uxe0nai+1T7Dh0gjyjt
-	2eTsGSZlJPcV36FLdlmhCJh2p2dPzKVJCRdmQ8S87teF4ajZzTdrhMzNVLt9q0r6GZtM
-	iiES1TAzXyQXImUHmEP9H9po9AGtpY7pipzpWtyxQ7w7G/bXZ0UnFi9OidbSCjaHS3Yd
-	+IIJ5n8okZZhT4VvVlBoJ5R2xSLsC9uqSM7skK47hxBK254GAjXiQwNTopoBF5dXQgbR
-	KzPg==
+	(envelope-from <legendary_bibo@hotmail.com>) id 1SoJhr-0006xf-Er
+	for grub-devel@gnu.org; Mon, 09 Jul 2012 15:33:15 -0400
+Received: from COL109-W13 ([65.55.34.135]) by col0-omc3-s11.col0.hotmail.com
+	with Microsoft SMTPSVC(6.0.3790.4675); 
+	Mon, 9 Jul 2012 12:33:12 -0700
+Message-ID: <COL109-W13672CE6C8C6461635265DFDD30@phx.gbl>
+Content-Type: multipart/alternative;
+	boundary="_3833b11e-5baa-4dcc-9a77-1c55fb5e1aa8_"
+X-Originating-IP: [184.98.53.104]
+From: Gerard Butler <legendary_bibo@hotmail.com>
+To: <grub-devel@gnu.org>
+Subject: Horizontal menus in grub themes
+Date: Mon, 9 Jul 2012 13:33:12 -0600
+Importance: Normal
 MIME-Version: 1.0
-Received: by 10.43.49.67 with SMTP id uz3mr19934878icb.47.1341823686043; Mon,
-	09 Jul 2012 01:48:06 -0700 (PDT)
-Received: by 10.231.23.139 with HTTP; Mon, 9 Jul 2012 01:48:05 -0700 (PDT)
-Date: Mon, 9 Jul 2012 16:48:05 +0800
-Message-ID: <CADoB5KFq1FXFvSW1TYC3Q=kmDjQVq+6pDeAmj-JkkUAy7G-pRQ@mail.gmail.com>
-Subject: EHCI driver
-From: yanxiang fang <fangyanxiang@gmail.com>
-To: grub-devel@gnu.org
-Content-Type: multipart/alternative; boundary=bcaec5299f6928680c04c461ac2b
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 209.85.160.169
+X-OriginalArrivalTime: 09 Jul 2012 19:33:12.0784 (UTC)
+	FILETIME=[ADD66D00:01CD5E09]
+X-detected-operating-system: by eggs.gnu.org: Windows 2000 SP4, XP SP1+
+X-Received-From: 65.55.34.149
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -48,24 +41,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 09 Jul 2012 08:48:15 -0000
+X-List-Received-Date: Mon, 09 Jul 2012 19:33:18 -0000
 
---bcaec5299f6928680c04c461ac2b
-Content-Type: text/plain; charset=ISO-8859-1
-
-The ehci driver cannot work for vmware ehci host controller.
-It can detect usb device, but failed to get device descriptor.
-Anyone get the same thing?
-
-Frank
-
---bcaec5299f6928680c04c461ac2b
-Content-Type: text/html; charset=ISO-8859-1
+--_3833b11e-5baa-4dcc-9a77-1c55fb5e1aa8_
+Content-Type: text/plain; charset="iso-8859-1"
 Content-Transfer-Encoding: quoted-printable
 
-<div>The ehci driver cannot work for vmware ehci host controller.</div><div=
->It can detect usb device, but failed to get device descriptor.</div><div>A=
-nyone get the same thing?</div><div>=A0</div><div>Frank</div>
 
---bcaec5299f6928680c04c461ac2b--
+Hey I was just wondering if this would be difficult to implement=2C and if =
+it would be possible for this to be a feature sometime in the future. It wo=
+uld open up some new theming capabilities=2C but I understand why you would=
+n't want diverge resources into this feature. This is just for curiosity's =
+sake. 		 	   		  =
+
+--_3833b11e-5baa-4dcc-9a77-1c55fb5e1aa8_
+Content-Type: text/html; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
+
+<html>
+<head>
+<style><!--
+.hmmessage P
+{
+margin:0px=3B
+padding:0px
+}
+body.hmmessage
+{
+font-size: 10pt=3B
+font-family:Tahoma
+}
+--></style></head>
+<body class=3D'hmmessage'><div dir=3D'ltr'>
+Hey I was just wondering if this would be difficult to implement=2C and if =
+it would be possible for this to be a feature sometime in the future. It wo=
+uld open up some new theming capabilities=2C but I understand why you would=
+n't want diverge resources into this feature. This is just for curiosity's =
+sake. 		 	   		  </div></body>
+</html>=
+
+--_3833b11e-5baa-4dcc-9a77-1c55fb5e1aa8_--
 
