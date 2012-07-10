@@ -1,47 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Soclc-0001ND-DL
-	for mharc-grub-devel@gnu.org; Tue, 10 Jul 2012 11:54:24 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:35806)
+	id 1SodJf-0000ow-Pz
+	for mharc-grub-devel@gnu.org; Tue, 10 Jul 2012 12:29:35 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:57100)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <richardvoigt@gmail.com>) id 1SoclV-0001K7-Gb
-	for grub-devel@gnu.org; Tue, 10 Jul 2012 11:54:22 -0400
+	(envelope-from <bruce.dubbs@gmail.com>) id 1SodJX-0000oO-T2
+	for grub-devel@gnu.org; Tue, 10 Jul 2012 12:29:34 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <richardvoigt@gmail.com>) id 1SoclI-0005lt-6I
-	for grub-devel@gnu.org; Tue, 10 Jul 2012 11:54:17 -0400
-Received: from mail-gg0-f169.google.com ([209.85.161.169]:46580)
+	(envelope-from <bruce.dubbs@gmail.com>) id 1SodJW-0008VP-6C
+	for grub-devel@gnu.org; Tue, 10 Jul 2012 12:29:27 -0400
+Received: from mail-gh0-f169.google.com ([209.85.160.169]:37147)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <richardvoigt@gmail.com>) id 1SoclH-0005lH-U9
-	for grub-devel@gnu.org; Tue, 10 Jul 2012 11:54:04 -0400
-Received: by ggm4 with SMTP id 4so165766ggm.0
-	for <grub-devel@gnu.org>; Tue, 10 Jul 2012 08:54:02 -0700 (PDT)
+	(envelope-from <bruce.dubbs@gmail.com>) id 1SodJV-0008Ux-VR
+	for grub-devel@gnu.org; Tue, 10 Jul 2012 12:29:26 -0400
+Received: by ghrr18 with SMTP id r18so207367ghr.0
+	for <grub-devel@gnu.org>; Tue, 10 Jul 2012 09:29:23 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	bh=7mp8In+/fQBhB7u+2nG22ANEdkMbyQ1YMe5Asy6Dbdw=;
-	b=hE3yGc8AFqWiAzQwGNrSULSSylp5yAQT9KM4nxiPXsHucRzRxNLRTjrJTtwdWwYf9E
-	MOSLOJ0CVBRiQsXEhhFoY/WciTequuQd2YrXgafn0nWLdRfqlrioXfa9F3V65q82vcxV
-	8DcLlMvB+9LsswYW3eo10F+WxpM6TeB1wXcKwm0fOs5omVlM/MV+xwL+D6NSyHRByvQH
-	hCbRPgRNjc1zdHcnIwT0lFt9c+LV6PUpZx03UwYOee5aJfu5Nnbs25AmK4v7oc5VCFN7
-	JXW9oAVMC77wjsEmHdvedDyZQfArW8Y3HD3RrCi5NZg7Al1/kjLishPqjY+qht2MMm84
-	sQ2w==
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	bh=4tNsI0hKalvb6E+iVTHWPhMj343+6yMzW+welpK6YRE=;
+	b=KVdjgVaMORD1jVWvDOF3jry179+QS7zz2hIgWM7pANevV+UqTZCDFxG276z9on3WOP
+	81/oMpMvLSRcL11pKUQKPSbm1ls7LiAT/2OrSvkO9Ym28sDWFJ5p/XFqX8jF0rNNHGp9
+	PLda+CIMJhGuQf1tIjMRGCf6+S9CRUNb08+l+fLdC0ye/mTo3jx99XQuqR4V0AqeVqyE
+	5uD6C3N8Y8760bOKqIu+nDo1bKEettQtSC/NtH6+3/h7xuzSC1y85BWl3UEqwKFsGkpS
+	HT2oDiSZFNIbo49zW7Zhub3Y2UVQEtzu/eIgxa/658b/eM4iZX1K7Voav2W9JKxg34dg
+	alWQ==
+Received: by 10.101.151.23 with SMTP id d23mr15754531ano.26.1341937763718;
+	Tue, 10 Jul 2012 09:29:23 -0700 (PDT)
+Received: from [192.168.0.75] (cpe-70-123-218-92.satx.res.rr.com.
+	[70.123.218.92])
+	by mx.google.com with ESMTPS id i16sm33204519anm.12.2012.07.10.09.29.21
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Tue, 10 Jul 2012 09:29:22 -0700 (PDT)
+Message-ID: <4FFC5861.5060104@gmail.com>
+Date: Tue, 10 Jul 2012 11:29:21 -0500
+From: Bruce Dubbs <bruce.dubbs@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux i686;
+	rv:13.0) Gecko/20120628 Firefox/13.0.1 SeaMonkey/2.10.1
 MIME-Version: 1.0
-Received: by 10.66.72.163 with SMTP id e3mr53319561pav.42.1341935641928; Tue,
-	10 Jul 2012 08:54:01 -0700 (PDT)
-Received: by 10.68.196.233 with HTTP; Tue, 10 Jul 2012 08:54:01 -0700 (PDT)
-In-Reply-To: <5CB4CA6B-9C7D-4683-9F9A-3DA7B32EAFD0@colorremedies.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: Secure Boot. Why don't you take the wind out of their sails?
 References: <1341873508.37363.YahooMailNeo@web171405.mail.ir2.yahoo.com>
 	<CAO_2OxX2mP_Q9U+4TY8EmJSxeDwjg8f4=Xif5bna-SUdNzfO2Q@mail.gmail.com>
 	<5CB4CA6B-9C7D-4683-9F9A-3DA7B32EAFD0@colorremedies.com>
-Date: Tue, 10 Jul 2012 10:54:01 -0500
-Message-ID: <CAO_2OxWC=VNVVDVj9SPGC7jOaF2UVU1WbkCkC4vEuq7nD-RxPQ@mail.gmail.com>
-Subject: Re: Secure Boot. Why don't you take the wind out of their sails?
-From: "richardvoigt@gmail.com" <richardvoigt@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+	<CAO_2OxWC=VNVVDVj9SPGC7jOaF2UVU1WbkCkC4vEuq7nD-RxPQ@mail.gmail.com>
+In-Reply-To: <CAO_2OxWC=VNVVDVj9SPGC7jOaF2UVU1WbkCkC4vEuq7nD-RxPQ@mail.gmail.com>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 209.85.161.169
+X-Received-From: 209.85.160.169
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -54,49 +61,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 10 Jul 2012 15:54:22 -0000
+X-List-Received-Date: Tue, 10 Jul 2012 16:29:34 -0000
 
-On Tue, Jul 10, 2012 at 12:04 AM, Chris Murphy <lists@colorremedies.com> wr=
-ote:
->
-> On Jul 9, 2012, at 7:23 PM, richardvoigt@gmail.com wrote:
->>  All
->> systems ship with verification disabled, and all the major motherboard
->> manufacturers have indicated that secure boot will always stay an
->> opt-in mechanism.
->
-> This is mystifying because it directly contradicts the Microsoft Windows =
-hardware certification requirements, which require that to get the made for=
- Windows 8 certification, the hardware must be UEFI, must implement Secure =
-Boot, must have it enabled by default (except servers), and must have a Mic=
-rosoft key included. It also requires a user chooseable option to disable S=
-ecure Boot on x86, but not ARM.
+richardvoigt@gmail.com wrote:
 
-Maybe I'm missing something, but when I read this, it doesn't say the
-hardware must have Secure Boot enabled by default.  Rather, it must be
-enabled by the OEM as part of the Windows preinstallation process, so
-that it's enabled when it reaches the end user.  System builders are
-still going to purchase UEFI Secure Boot-capable motherboards with
-Secure Boot disabled-by-default, and they will "just work" if you want
-to install Linux.  End-users who bought pre-installed Windows will
-have to change the configuration option in system setup, which for
-someone planning to install a new OS from scratch is not a major
-hurdle.  It will be a minor road bump for people using live-CD style
-media (including USB), but won't be a showstopper if the user actually
-has permission from the computer owner to boot the alternate media.
-What likely is that it will prevent unauthorized (by the owner)
-rebooting public computers using alternate media, but that's not
-exactly a valid scenario to begin with.
+> Maybe I'm missing something, but when I read this, it doesn't say the
+> hardware must have Secure Boot enabled by default.  Rather, it must be
+> enabled by the OEM as part of the Windows preinstallation process, so
+> that it's enabled when it reaches the end user.  System builders are
+> still going to purchase UEFI Secure Boot-capable motherboards with
+> Secure Boot disabled-by-default, and they will "just work" if you want
+> to install Linux.
 
-ARM is a red herring, IMO.  Pretty much all ARM processors include
-some sort of code security module that blocks external access to the
-bootloader without the correct reprogramming key.  This is pretty
-standard for embedded systems, and has been for decades.  Most
-embedded systems aren't designed to boot from removable media.
+For people who are not experts, trying Linux or another operating system 
+becomes much more intimidating.  They have to go into the BIOS and 
+change something.  Then, to go back to Windows, they have to do it again.
 
-Most tablets don't give the end user root privilege.  That's a shame,
-and something we should work to fix, but going around telling everyone
-that the world will end if Microsoft gets Secure Boot onto media
-devices is just dishonest.  Those devices have been locked down
-already, and the world didn't end.
+Will this discourage users from trying something else?  You bet.
+
+End-users who bought pre-installed Windows will
+> have to change the configuration option in system setup, which for
+> someone planning to install a new OS from scratch is not a major
+> hurdle.  It will be a minor road bump for people using live-CD style
+> media (including USB), but won't be a showstopper if the user actually
+> has permission from the computer owner to boot the alternate media.
+> What likely is that it will prevent unauthorized (by the owner)
+> rebooting public computers using alternate media, but that's not
+> exactly a valid scenario to begin with.
+
+But is is for private computers.  My LUG frequently gives out DVDs with 
+various Live system and say try it.  That will become much more 
+problematic.
+
+I still don't know how someone is supposed to be able to boot Windows 
+within a VM with this new paradigm.
+
+   -- Bruce
 
