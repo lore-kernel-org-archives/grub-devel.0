@@ -1,49 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Srxxd-0005aY-8c
-	for mharc-grub-devel@gnu.org; Thu, 19 Jul 2012 17:08:37 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:54849)
+	id 1Srz14-0005rd-9D
+	for mharc-grub-devel@gnu.org; Thu, 19 Jul 2012 18:16:14 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:54601)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <bruce.dubbs@gmail.com>) id 1Srxxa-0005aS-Mq
-	for grub-devel@gnu.org; Thu, 19 Jul 2012 17:08:35 -0400
+	(envelope-from <martin.jansa@gmail.com>) id 1Srz12-0005rS-4l
+	for grub-devel@gnu.org; Thu, 19 Jul 2012 18:16:13 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <bruce.dubbs@gmail.com>) id 1SrxxZ-0005aM-ME
-	for grub-devel@gnu.org; Thu, 19 Jul 2012 17:08:34 -0400
-Received: from mail-gg0-f169.google.com ([209.85.161.169]:38344)
+	(envelope-from <martin.jansa@gmail.com>) id 1Srz10-0007X6-Tw
+	for grub-devel@gnu.org; Thu, 19 Jul 2012 18:16:12 -0400
+Received: from mail-wg0-f49.google.com ([74.125.82.49]:64310)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <bruce.dubbs@gmail.com>) id 1SrxxZ-0005aC-Hx
-	for grub-devel@gnu.org; Thu, 19 Jul 2012 17:08:33 -0400
-Received: by ggm4 with SMTP id 4so3938073ggm.0
-	for <grub-devel@gnu.org>; Thu, 19 Jul 2012 14:08:32 -0700 (PDT)
+	(envelope-from <martin.jansa@gmail.com>) id 1Srz10-0007Wy-NM
+	for grub-devel@gnu.org; Thu, 19 Jul 2012 18:16:10 -0400
+Received: by wgbez12 with SMTP id ez12so2290031wgb.30
+	for <grub-devel@gnu.org>; Thu, 19 Jul 2012 15:16:09 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject
-	:content-type:content-transfer-encoding;
-	bh=QmS6eKLxbeH+MfpTVXjyqyvXwRQQv9fIggLYlG2Spbs=;
-	b=FKWsSG9nihkUNtibj0IRydJVfacoTdOrAPNCkXmO5Ogk3iDayOUi2fSTWuoT2ayRlZ
-	UjmBX7BHcLph6UXVXvtH++70ttRXX9c2t54NeFa7d4TVL0ZAG1HuH5Xj6D4PdVn5ZeSj
-	V8tFSG4BxbIjywiT6swDvcf/xavaPfK5L7MBkE3sjUN0UKkt6h7dtGTF0IBlC+HyVtIS
-	Cht2Eld4fxcfYFsMyqaIfWjMTN91BMaSb/tmAIlRRs5e3c4z0G5LEefkfCppnyQqGzvg
-	koKwxOMh/wYX1bV98IV2F5km+gULxZpbtNqKBDLBtj3L62aAvgC7FacWRgyXxlIPd+z5
-	911g==
-Received: by 10.236.153.39 with SMTP id e27mr3343239yhk.130.1342732112452;
-	Thu, 19 Jul 2012 14:08:32 -0700 (PDT)
-Received: from [192.168.0.75] (cpe-70-123-218-92.satx.res.rr.com.
-	[70.123.218.92])
-	by mx.google.com with ESMTPS id e19sm3090823ann.10.2012.07.19.14.08.30
+	h=date:from:to:subject:message-id:references:mime-version
+	:content-type:content-disposition:in-reply-to:user-agent;
+	bh=jxnhxTDEhozRXCib+WXHDHuuxqVlYsGfB/j2eBWJuqE=;
+	b=Tnsh3nxphBzlMD9hoBXy/Z1u7HaXHNbXJY7+ngLanA5KkipKv59wI9yWwMlX6+GS/w
+	m9mHx1xV+0EROoB53+rqOS3cg3ElVS/Vdc3YkdihUYBUqtsNkJbPT7A+ExGOJew3nlwj
+	iKMy5HZp/8lTXCO/bjkm0UfDmvXkQPKbfUpUs0X5uHNoTHMu3h13EG5XGpdmX7Xnq882
+	P1OMOyg/A4m6SSdjtDHFdSFR7TpcwqJtbwjpKctY+coHUkHyUivtVBa+DHMa6oJFPJYd
+	bSjIhnjVDO88fZepOyxdQzDWA1Bs8WybKNpJGRJxdHs+fnCveqfHQ9g8HyVGPQ7aEsAn
+	qbdw==
+Received: by 10.180.106.137 with SMTP id gu9mr8181090wib.20.1342736169542;
+	Thu, 19 Jul 2012 15:16:09 -0700 (PDT)
+Received: from localhost ([94.230.152.246])
+	by mx.google.com with ESMTPS id l5sm9487497wix.5.2012.07.19.15.16.07
 	(version=TLSv1/SSLv3 cipher=OTHER);
-	Thu, 19 Jul 2012 14:08:31 -0700 (PDT)
-Message-ID: <5008774D.3010307@gmail.com>
-Date: Thu, 19 Jul 2012 16:08:29 -0500
-From: Bruce Dubbs <bruce.dubbs@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux i686;
-	rv:13.0) Gecko/20120628 Firefox/13.0.1 SeaMonkey/2.10.1
-MIME-Version: 1.0
+	Thu, 19 Jul 2012 15:16:08 -0700 (PDT)
+Date: Fri, 20 Jul 2012 00:16:19 +0200
+From: Martin Jansa <martin.jansa@gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: grub-2.00 build problem (gets)
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Subject: Re: grub-2.00 build problem (gets)
+Message-ID: <20120719221619.GA3534@jama.jama.net>
+References: <5008774D.3010307@gmail.com>
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature"; boundary="IJpNTDwzlM2Ie8A6"
+Content-Disposition: inline
+In-Reply-To: <5008774D.3010307@gmail.com>
+User-Agent: Mutt/1.5.21 (2010-09-15)
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 209.85.161.169
+X-Received-From: 74.125.82.49
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -56,16 +57,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 19 Jul 2012 21:08:35 -0000
+X-List-Received-Date: Thu, 19 Jul 2012 22:16:13 -0000
 
-I ran into a minor problem building GRUB-2.00 with glibc-2.16.0.  I had 
-to run a simple command to bypass the problem:
 
-sed -i -e '/gets is a security/d' grub-core/gnulib/stdio.in.h
+--IJpNTDwzlM2Ie8A6
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-This may already be fixed, but I thought I'd post just in case.  This 
-has also been showing up in several other packages.
+On Thu, Jul 19, 2012 at 04:08:29PM -0500, Bruce Dubbs wrote:
+> I ran into a minor problem building GRUB-2.00 with glibc-2.16.0.  I had=
+=20
+> to run a simple command to bypass the problem:
+>=20
+> sed -i -e '/gets is a security/d' grub-core/gnulib/stdio.in.h
+>=20
+> This may already be fixed, but I thought I'd post just in case.  This=20
+> has also been showing up in several other packages.
 
-   -- Bruce
-      linuxfromscratch.org
+http://lists.gnu.org/archive/html/grub-devel/2012-07/msg00007.html
+
+Cheers,
+
+--=20
+Martin 'JaMa' Jansa     jabber: Martin.Jansa@gmail.com
+
+--IJpNTDwzlM2Ie8A6
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: Digital signature
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2.0.19 (GNU/Linux)
+
+iEYEARECAAYFAlAIhzMACgkQN1Ujt2V2gBxZxwCgglg81QQ6gPRh3ncPFPr/0JUv
+cqoAnjEdg483t71n4uzjXpZDAWiFbmMY
+=JNiA
+-----END PGP SIGNATURE-----
+
+--IJpNTDwzlM2Ie8A6--
 
