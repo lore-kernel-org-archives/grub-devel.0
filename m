@@ -1,41 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Sreei-0003Ty-Ur
-	for mharc-grub-devel@gnu.org; Wed, 18 Jul 2012 20:31:48 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:50852)
+	id 1SrtmU-0008BS-4o
+	for mharc-grub-devel@gnu.org; Thu, 19 Jul 2012 12:40:50 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:54115)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <fangyanxiang@gmail.com>) id 1Sreeg-0003Rz-6E
-	for grub-devel@gnu.org; Wed, 18 Jul 2012 20:31:46 -0400
+	(envelope-from <thuth@linux.vnet.ibm.com>) id 1SrtmK-0008Ah-0W
+	for grub-devel@gnu.org; Thu, 19 Jul 2012 12:40:49 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <fangyanxiang@gmail.com>) id 1Sreef-0004WM-A2
-	for grub-devel@gnu.org; Wed, 18 Jul 2012 20:31:46 -0400
-Received: from mail-yx0-f169.google.com ([209.85.213.169]:46323)
+	(envelope-from <thuth@linux.vnet.ibm.com>) id 1SrtmC-0006yj-LW
+	for grub-devel@gnu.org; Thu, 19 Jul 2012 12:40:39 -0400
+Received: from e06smtp17.uk.ibm.com ([195.75.94.113]:37037)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <fangyanxiang@gmail.com>) id 1Sreef-0004WH-67
-	for grub-devel@gnu.org; Wed, 18 Jul 2012 20:31:45 -0400
-Received: by yenr5 with SMTP id r5so2664255yen.0
-	for <grub-devel@gnu.org>; Wed, 18 Jul 2012 17:31:44 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:date:message-id:subject:from:to:content-type;
-	bh=55/aZUDwY0Jc/c5vz2RRmrS+rFDg6VerQG1FMu5vc2w=;
-	b=qgV5cHojB3CozUf+w2najJtJKlWWUevpL5Iw4ENq9eNjhcbCgpZvkY+SqshJIWbISQ
-	j84he5t06jRQe0SsT8aStldyHJcUWpElpVhr35xu7f1rRZjOJWdJFyaUzrFOdgiSldAQ
-	fJvBNcVueaoT6pplI1n8UMhTL8gUDY53bAWNvdVIxfb2FM9PPoqBSyd/sWrwgs5lLXoA
-	OhDEj5a1vYZOnQSJcRcM7BHMMu1m+1y62QfBANXlunzSQsgUBNXpr2+vm3MmjpFdeNxG
-	2cbcnyYaJr5TwmfDo3BFBbo6fOHaAKyRheAwCKg48qIMp7UVl3WLFHXmkHI5qL2Q8d7s
-	k1Ag==
-MIME-Version: 1.0
-Received: by 10.50.85.230 with SMTP id k6mr3637958igz.49.1342657903943; Wed,
-	18 Jul 2012 17:31:43 -0700 (PDT)
-Received: by 10.231.80.5 with HTTP; Wed, 18 Jul 2012 17:31:43 -0700 (PDT)
-Date: Thu, 19 Jul 2012 08:31:43 +0800
-Message-ID: <CADoB5KEQ0x=9oFqRfCVr3Wh+YaB2LHMs=1vyXgmGSKyhPE=QvA@mail.gmail.com>
-Subject: Re: EHCI driver
-From: yanxiang fang <fangyanxiang@gmail.com>
+	(envelope-from <thuth@linux.vnet.ibm.com>) id 1SrtmC-0006xH-8E
+	for grub-devel@gnu.org; Thu, 19 Jul 2012 12:40:32 -0400
+Received: from /spool/local
+	by e06smtp17.uk.ibm.com with IBM ESMTP SMTP Gateway: Authorized Use
+	Only! Violators will be prosecuted
+	for <grub-devel@gnu.org> from <thuth@linux.vnet.ibm.com>;
+	Thu, 19 Jul 2012 17:40:29 +0100
+Received: from d06nrmr1307.portsmouth.uk.ibm.com (9.149.38.129)
+	by e06smtp17.uk.ibm.com (192.168.101.147) with IBM ESMTP SMTP Gateway:
+	Authorized Use Only! Violators will be prosecuted; 
+	Thu, 19 Jul 2012 17:40:27 +0100
+Received: from d06av07.portsmouth.uk.ibm.com (d06av07.portsmouth.uk.ibm.com
+	[9.149.37.248])
+	by d06nrmr1307.portsmouth.uk.ibm.com (8.13.8/8.13.8/NCO v10.0) with
+	ESMTP id q6JGeQbv1646732
+	for <grub-devel@gnu.org>; Thu, 19 Jul 2012 17:40:26 +0100
+Received: from d06av07.portsmouth.uk.ibm.com (d06av07.portsmouth.uk.ibm.com
+	[127.0.0.1])
+	by d06av07.portsmouth.uk.ibm.com (8.14.4/8.13.1/NCO v10.0 AVout) with
+	ESMTP id q6JGKnqg026637
+	for <grub-devel@gnu.org>; Thu, 19 Jul 2012 12:20:49 -0400
+Received: from BR8GGW75.de.ibm.com (dyn-9-152-221-174.boeblingen.de.ibm.com
+	[9.152.221.174])
+	by d06av07.portsmouth.uk.ibm.com (8.14.4/8.13.1/NCO v10.0 AVin) with
+	ESMTP id q6JGKn5Z026630
+	for <grub-devel@gnu.org>; Thu, 19 Jul 2012 12:20:49 -0400
+Date: Thu, 19 Jul 2012 18:40:23 +0200
+From: Thomas Huth <thuth@linux.vnet.ibm.com>
 To: grub-devel@gnu.org
-Content-Type: multipart/alternative; boundary=e89a8f3ba85b6b60f204c523e706
+Subject: Problem when calling non-existing functions on Open Firmware
+Message-ID: <20120719184023.49814c75@BR8GGW75.de.ibm.com>
+Organization: IBM
+X-Mailer: Claws Mail 3.7.4 (GTK+ 2.20.1; i486-pc-linux-gnu)
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+x-cbid: 12071916-0542-0000-0000-00000282F62C
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 209.85.213.169
+X-Received-From: 195.75.94.113
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -48,26 +62,53 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 19 Jul 2012 00:31:47 -0000
+X-List-Received-Date: Thu, 19 Jul 2012 16:40:49 -0000
 
---e89a8f3ba85b6b60f204c523e706
-Content-Type: text/plain; charset=ISO-8859-1
 
-hi, Ales
+ Hi all!
 
-Great work!
-It can work now.
+There is a problem in Grub on IEEE1275 when it tries to call certain
+functions via "call-method" - it does not check the "catch_result" in
+some places to test whether the target function really exists,
+continues with bad data, finally leading to some obscure crashes.
 
-BR,
+We've hit this problen with the the code in the scan() function in the
+file grub-core/disk/ieee1275/ofdisk.c:
 
-Frank
+	INIT_IEEE1275_COMMON (&args.common, "call-method", 2, 3);
+	args.method = (grub_ieee1275_cell_t) "vscsi-report-luns";
+	args.ihandle = ihandle;
+	args.table = 0;
+	args.nentries = 0;
 
---e89a8f3ba85b6b60f204c523e706
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
+	if (IEEE1275_CALL_ENTRY_FN (&args) == -1)
+	  {
+	    grub_ieee1275_close (ihandle);
+	    return 0;
+	  }
 
-<div>hi, Ales</div><div>=A0</div><div>Great work!</div><div>It can work now=
-.</div><div>=A0</div><div>BR,</div><div>=A0</div><div>Frank</div>
+We've got an implementation of Open Firmware that features vscsi, but
+does not offer the vscsi-report-luns method (yet). Grub2 does not abort
+after trying to call the method, but continues with bad results and
+finally crashes.
 
---e89a8f3ba85b6b60f204c523e706--
+The fix for the crash is quite easy: Simply test the "catch_result" in
+the args structure. If it is non-zero, the call failed and the function
+should abort here, ie. the if-statement should rather look like this:
+
+	if (IEEE1275_CALL_ENTRY_FN (&args) == -1
+	    || args.catch_result != 0)
+	  {
+	    grub_ieee1275_close (ihandle);
+	    return 0;
+	  }
+
+Beside the code in ofdisk.c there are some other places in the code
+where Grub ignores the catch_result (simply search for "call-method"
+and have a look whether catch_result is being used or not). I guess
+these other spots should be fixed, too.
+
+ Regards,
+  Thomas Huth
+
 
