@@ -1,35 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1SrWFO-0005n9-04
-	for mharc-grub-devel@gnu.org; Wed, 18 Jul 2012 11:33:06 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:52085)
+	id 1Sreei-0003Ty-Ur
+	for mharc-grub-devel@gnu.org; Wed, 18 Jul 2012 20:31:48 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:50852)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <starous@volny.cz>) id 1SrWFI-0005hm-3K
-	for grub-devel@gnu.org; Wed, 18 Jul 2012 11:33:04 -0400
+	(envelope-from <fangyanxiang@gmail.com>) id 1Sreeg-0003Rz-6E
+	for grub-devel@gnu.org; Wed, 18 Jul 2012 20:31:46 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <starous@volny.cz>) id 1SrWFC-0008AY-77
-	for grub-devel@gnu.org; Wed, 18 Jul 2012 11:33:00 -0400
-Received: from smtp.volny.cz ([62.44.29.27]:60798)
+	(envelope-from <fangyanxiang@gmail.com>) id 1Sreef-0004WM-A2
+	for grub-devel@gnu.org; Wed, 18 Jul 2012 20:31:46 -0400
+Received: from mail-yx0-f169.google.com ([209.85.213.169]:46323)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <starous@volny.cz>) id 1SrWFC-00082h-0j
-	for grub-devel@gnu.org; Wed, 18 Jul 2012 11:32:54 -0400
-Received: from [192.168.6.161] (unknown [193.86.90.90])
-	(using TLSv1 with cipher AES256-SHA (256/256 bits))
-	(No client certificate requested)
-	by smtp.volny.cz (Postfix) with ESMTP id CC58CC0458
-	for <grub-devel@gnu.org>; Wed, 18 Jul 2012 17:32:51 +0200 (CEST)
+	(envelope-from <fangyanxiang@gmail.com>) id 1Sreef-0004WH-67
+	for grub-devel@gnu.org; Wed, 18 Jul 2012 20:31:45 -0400
+Received: by yenr5 with SMTP id r5so2664255yen.0
+	for <grub-devel@gnu.org>; Wed, 18 Jul 2012 17:31:44 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	bh=55/aZUDwY0Jc/c5vz2RRmrS+rFDg6VerQG1FMu5vc2w=;
+	b=qgV5cHojB3CozUf+w2najJtJKlWWUevpL5Iw4ENq9eNjhcbCgpZvkY+SqshJIWbISQ
+	j84he5t06jRQe0SsT8aStldyHJcUWpElpVhr35xu7f1rRZjOJWdJFyaUzrFOdgiSldAQ
+	fJvBNcVueaoT6pplI1n8UMhTL8gUDY53bAWNvdVIxfb2FM9PPoqBSyd/sWrwgs5lLXoA
+	OhDEj5a1vYZOnQSJcRcM7BHMMu1m+1y62QfBANXlunzSQsgUBNXpr2+vm3MmjpFdeNxG
+	2cbcnyYaJr5TwmfDo3BFBbo6fOHaAKyRheAwCKg48qIMp7UVl3WLFHXmkHI5qL2Q8d7s
+	k1Ag==
+MIME-Version: 1.0
+Received: by 10.50.85.230 with SMTP id k6mr3637958igz.49.1342657903943; Wed,
+	18 Jul 2012 17:31:43 -0700 (PDT)
+Received: by 10.231.80.5 with HTTP; Wed, 18 Jul 2012 17:31:43 -0700 (PDT)
+Date: Thu, 19 Jul 2012 08:31:43 +0800
+Message-ID: <CADoB5KEQ0x=9oFqRfCVr3Wh+YaB2LHMs=1vyXgmGSKyhPE=QvA@mail.gmail.com>
 Subject: Re: EHCI driver
-From: =?UTF-8?Q?Ale=C5=A1?= Nesrsta <starous@volny.cz>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-In-Reply-To: <CADoB5KHrc-aKeHix6_Sqwvy3enOQV7by6pFHqwbLWiHYLTYJYA@mail.gmail.com>
-References: <CADoB5KHrc-aKeHix6_Sqwvy3enOQV7by6pFHqwbLWiHYLTYJYA@mail.gmail.com>
-Content-Type: text/plain; charset="ISO-8859-2"
-Date: Wed, 18 Jul 2012 17:32:50 +0200
-Message-ID: <1342625570.2494.11.camel@pracovna>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.30.3 
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-X-Received-From: 62.44.29.27
+From: yanxiang fang <fangyanxiang@gmail.com>
+To: grub-devel@gnu.org
+Content-Type: multipart/alternative; boundary=e89a8f3ba85b6b60f204c523e706
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 209.85.213.169
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -42,53 +48,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 18 Jul 2012 15:33:05 -0000
+X-List-Received-Date: Thu, 19 Jul 2012 00:31:47 -0000
 
-Hi Frank,
+--e89a8f3ba85b6b60f204c523e706
+Content-Type: text/plain; charset=ISO-8859-1
 
-You are probably right - it might be the problem with PCI bus master
-settings! The same problem was solved in UHCI driver for coreboot by
-Rock some time ago.
+hi, Ales
 
-Try this patch, please:
-
-@@ -533,6 +533,11 @@ grub_ehci_pci_iter (grub_pci_device_t de
- 			"EHCI grub_ehci_pci_iter: registers above 4G are not supported\n");
- 	  return 0;
- 	}
-+
-+      /* Set bus master - needed for coreboot or broken BIOSes (and
-VMware?) */
-+      addr = grub_pci_make_address (dev, GRUB_PCI_REG_COMMAND);
-+      grub_pci_write_word(addr,
-+          GRUB_PCI_COMMAND_BUS_MASTER | grub_pci_read_word(addr));
-       
-       grub_dprintf ("ehci", "EHCI grub_ehci_pci_iter: 32-bit EHCI OK
-\n");
-     }
+Great work!
+It can work now.
 
 BR,
-Ales
 
+Frank
 
-yanxiang fang wrote:
-> Hi, Ales.
->  
-> I studied linux ehci driver which can work well in vmware. But found
-> nothing useful, mybe because it is too complex. So I turned to
-> other simpler OS to find some useful thing.
->  
-> I don't know anything about PCI. Do you think this problem having
-> something to do with PCI configuration?
->  
-> BR,
->  
-> frank
->  
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+--e89a8f3ba85b6b60f204c523e706
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
 
+<div>hi, Ales</div><div>=A0</div><div>Great work!</div><div>It can work now=
+.</div><div>=A0</div><div>BR,</div><div>=A0</div><div>Frank</div>
 
+--e89a8f3ba85b6b60f204c523e706--
 
