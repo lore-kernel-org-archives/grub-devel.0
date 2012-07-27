@@ -1,37 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1St1lZ-0007fn-SF
-	for mharc-grub-devel@gnu.org; Sun, 22 Jul 2012 15:24:33 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:55331)
+	id 1SusoW-0004Bv-C1
+	for mharc-grub-devel@gnu.org; Fri, 27 Jul 2012 18:15:16 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:57385)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <starous@volny.cz>) id 1St1lX-0007fg-TE
-	for grub-devel@gnu.org; Sun, 22 Jul 2012 15:24:32 -0400
+	(envelope-from <gregoire.sutre@gmail.com>) id 1SusoU-0004BR-25
+	for grub-devel@gnu.org; Fri, 27 Jul 2012 18:15:15 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <starous@volny.cz>) id 1St1lW-0002IM-PD
-	for grub-devel@gnu.org; Sun, 22 Jul 2012 15:24:31 -0400
-Received: from smtp.volny.cz ([62.44.29.27]:52920)
+	(envelope-from <gregoire.sutre@gmail.com>) id 1SusoS-0005np-Jo
+	for grub-devel@gnu.org; Fri, 27 Jul 2012 18:15:13 -0400
+Received: from mail-wg0-f49.google.com ([74.125.82.49]:43151)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <starous@volny.cz>) id 1St1lW-0002I1-IV
-	for grub-devel@gnu.org; Sun, 22 Jul 2012 15:24:30 -0400
-Received: from [192.168.6.161] (unknown [193.86.90.90])
-	(using TLSv1 with cipher AES256-SHA (256/256 bits))
-	(No client certificate requested)
-	by smtp.volny.cz (Postfix) with ESMTP id AAD96C0454
-	for <grub-devel@gnu.org>; Sun, 22 Jul 2012 21:24:17 +0200 (CEST)
-Subject: Re: EHCI driver
-From: =?UTF-8?Q?Ale=C5=A1?= Nesrsta <starous@volny.cz>
+	(envelope-from <gregoire.sutre@gmail.com>) id 1SusoS-0005ng-DQ
+	for grub-devel@gnu.org; Fri, 27 Jul 2012 18:15:12 -0400
+Received: by wgbez12 with SMTP id ez12so2588162wgb.30
+	for <grub-devel@gnu.org>; Fri, 27 Jul 2012 15:15:10 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=message-id:date:from:user-agent:mime-version:to:subject
+	:content-type:content-transfer-encoding;
+	bh=xTRmmgG3xCrwQlG/hs6vP0stheNP5gtOCnJm+DpaEIY=;
+	b=T0iLWxScOdBkLUFLqGHjgJMTcSfI6WqSdppXNq37ZAKiIs+DpaXHD4stELe++eu8Qe
+	ULBuvY2VsPffqLbx8KpLRuhLUWxqJVfLhO4e91G9BzmwkB8cSA2aRlE0a7tqpowu0euq
+	zMe6d/skJUHwX02cUTltkHG2jDeLHW5KP+t7bi4PvdZev2AfbRdbgBP9NiReAfHv1bBW
+	UPhP3xNYSErtOptKqur+wCfh3g9eJvx/awQKnxeXKrCZm+W8dN4KejB6Zh9BVlUSc0hF
+	QkFnUyxHLGgQG/pbsG1J5VE6XmGqc0XLM+fyX/wmcHyKwHkYn9akiardKKfha0sa6p8z
+	Bd+g==
+Received: by 10.216.132.156 with SMTP id o28mr1884941wei.141.1343427310769;
+	Fri, 27 Jul 2012 15:15:10 -0700 (PDT)
+Received: from [192.168.1.37] (c2433-1-88-160-112-182.fbx.proxad.net.
+	[88.160.112.182])
+	by mx.google.com with ESMTPS id cu1sm625499wib.6.2012.07.27.15.15.09
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Fri, 27 Jul 2012 15:15:10 -0700 (PDT)
+Message-ID: <501312ED.9050004@gmail.com>
+Date: Sat, 28 Jul 2012 00:15:09 +0200
+From: =?ISO-8859-1?Q?Gr=E9goire_Sutre?= <gregoire.sutre@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:10.0.4) Gecko/20120510 Icedove/10.0.4
+MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-In-Reply-To: <500C3130.1050705@gmail.com>
-References: <CADoB5KHrc-aKeHix6_Sqwvy3enOQV7by6pFHqwbLWiHYLTYJYA@mail.gmail.com>
-	<1342625570.2494.11.camel@pracovna>  <500C3130.1050705@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Date: Sun, 22 Jul 2012 21:24:16 +0200
-Message-ID: <1342985056.2754.16.camel@pracovna>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.30.3 
-Content-Transfer-Encoding: quoted-printable
+Subject: [build failure] GCC 4.1.3 support?
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 62.44.29.27
+X-Received-From: 74.125.82.49
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -44,80 +56,55 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 22 Jul 2012 19:24:32 -0000
+X-List-Received-Date: Fri, 27 Jul 2012 22:15:15 -0000
 
-Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
-> On 18.07.2012 17:32, Ale=C5=A1 Nesrsta wrote:
->=20
-> > Hi Frank,
-> >=20
-> > You are probably right - it might be the problem with PCI bus master
-> > settings! The same problem was solved in UHCI driver for coreboot by
-> > Rock some time ago.
-> >=20
-> > Try this patch, please:
-> >=20
->=20
-> Feel free to commit this patch (especially given the confirmation that
-> it works). My response time nowadays is long, feel free to commit USB
-> patches as you see fit.
+Hi,
 
-Hi Vladimir,
+Configuring GRUB 2.00 on NetBSD 5.1.2 gives the following error:
 
-I commited two simple USB patches as trunk revision 4559 (see below).
+checking if C symbols get an underscore after compilation... configure: 
+error: gcc failed to produce assembly code
 
-The first one is the same patch of EHCI which was tested by Frank (and
-also by me - in little bit another version of VMware).
-The second one is in fact the same correction but in OHCI driver - I
-expect there the same problem even nobody reported it yet (probably OHCI
-is not so wide used as UHCI/EHCI and nobody tried OHCI with coreboot
-yet...).
+This comes from warnings -Waddress, -Wempty-body and -Woverflow
+that are not supported by gcc on this system, which is:
 
-BR,
-Ales
+gcc (GCC) 4.1.3 20080704 prerelease (NetBSD nb2 20081120)
 
-Commited patches:
+The file INSTALL indicates, as requirement, GCC 4.1.3 or later.
+Is this requirement obsolete?  I guess so, since there isn't
+much build-testing done with GCC 4.1.3 nowadays.  So which GCC
+version should be understood as the real requirement?
 
-diff
--purB ./grub/grub-core/bus/usb/ehci.c ./grub_patched/grub-core/bus/usb/eh=
-ci.c
---- ./grub/grub-core/bus/usb/ehci.c	2012-07-19 23:05:24.993766000 +0200
-+++ ./grub_patched/grub-core/bus/usb/ehci.c	2012-07-19
-22:22:48.245011460 +0200
-@@ -533,6 +533,11 @@ grub_ehci_pci_iter (grub_pci_device_t de
- 			"EHCI grub_ehci_pci_iter: registers above 4G are not supported\n");
- 	  return 0;
- 	}
-+
-+      /* Set bus master - needed for coreboot, VMware, broken BIOSes
-etc. */
-+      addr =3D grub_pci_make_address (dev, GRUB_PCI_REG_COMMAND);
-+      grub_pci_write_word(addr,
-+          GRUB_PCI_COMMAND_BUS_MASTER | grub_pci_read_word(addr));
-      =20
-       grub_dprintf ("ehci", "EHCI grub_ehci_pci_iter: 32-bit EHCI OK
-\n");
-     }
-
-diff
--purB ./grub/grub-core/bus/usb/ohci.c ./grub_patched/grub-core/bus/usb/oh=
-ci.c
---- ./grub/grub-core/bus/usb/ohci.c	2012-07-19 23:05:24.993766000 +0200
-+++ ./grub_patched/grub-core/bus/usb/ohci.c	2012-07-19
-22:22:48.269010600 +0200
-@@ -270,6 +270,11 @@ grub_ohci_pci_iter (grub_pci_device_t de
- 	return 0;
- #endif
-=20
-+      /* Set bus master - needed for coreboot, VMware, broken BIOSes
-etc. */
-+      addr =3D grub_pci_make_address (dev, GRUB_PCI_REG_COMMAND);
-+      grub_pci_write_word(addr,
-+          GRUB_PCI_COMMAND_BUS_MASTER | grub_pci_read_word(addr));
-+
-       grub_dprintf ("ohci", "class=3D0x%02x 0x%02x interface 0x%02x\n",
- 		    class, subclass, interf);
-     }
+Grégoire
 
 
+Excerpt from config.log:
+
+configure:20704: checking if C symbols get an underscore after compilation
+configure:20720: gcc  -Os -Wall -W -Wshadow -Wold-style-definition 
+-Wpointer-arith -Wundef -Wextra -Waddress -Wattri
+butes -Wcast-align -Wchar-subscripts -Wcomment -Wdeprecated-declarations 
+-Wdisabled-optimization -Wdiv-by-zero -Wemp
+ty-body -Wendif-labels -Wfloat-equal -Wformat-extra-args 
+-Wformat-security -Wformat-y2k -Wimplicit -Wimplicit-functi
+on-declaration -Wimplicit-int -Winit-self -Wint-to-pointer-cast 
+-Winvalid-pch -Wmain -Wmissing-braces -Wmissing-fiel
+d-initializers -Wmissing-format-attribute -Wmissing-noreturn -Wmultichar 
+-Wnonnull -Woverflow -Wparentheses -Wpointe
+r-arith -Wpointer-to-int-cast -Wreturn-type -Wsequence-point -Wshadow 
+-Wsign-compare -Wstrict-aliasing -Wswitch -Wtr
+igraphs -Wundef -Wunknown-pragmas -Wunused -Wunused-function 
+-Wunused-label -Wunused-parameter -Wunused-value  -Wunu
+sed-variable -Wvariadic-macros -Wvolatile-register-var -Wwrite-strings 
+-Wnested-externs -Wstrict-prototypes -Wpointe
+r-sign -g -Wredundant-decls -Wmissing-prototypes -Wmissing-declarations 
+-falign-jumps=1 -falign-loops=1 -falign-func
+tions=1 -mno-mmx -mno-sse -mno-sse2 -mno-3dnow -m32 -fno-stack-protector 
+-mno-stack-arg-probe -Werror -nostdlib -Wl,
+--defsym,___main=0x8100 -Wno-error -S conftest.c
+cc1: error: unrecognized command line option "-Waddress"
+cc1: error: unrecognized command line option "-Wempty-body"
+cc1: error: unrecognized command line option "-Woverflow"
+configure:20723: $? = 1
+configure:20727: error: gcc failed to produce assembly code
 
