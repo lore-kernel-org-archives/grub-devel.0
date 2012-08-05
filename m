@@ -1,51 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Sy2Bd-0001Ll-ND
-	for mharc-grub-devel@gnu.org; Sun, 05 Aug 2012 10:52:09 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:45873)
+	id 1Sy9Bs-0002aW-BE
+	for mharc-grub-devel@gnu.org; Sun, 05 Aug 2012 18:20:52 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:33087)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <gregoire.sutre@gmail.com>) id 1Sy2Ba-0001LQ-LN
-	for grub-devel@gnu.org; Sun, 05 Aug 2012 10:52:08 -0400
+	(envelope-from <bruce.dubbs@gmail.com>) id 1Sy9Bp-0002Zs-T5
+	for grub-devel@gnu.org; Sun, 05 Aug 2012 18:20:50 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <gregoire.sutre@gmail.com>) id 1Sy2BZ-0005Vn-Ae
-	for grub-devel@gnu.org; Sun, 05 Aug 2012 10:52:06 -0400
-Received: from mail-we0-f169.google.com ([74.125.82.169]:48634)
+	(envelope-from <bruce.dubbs@gmail.com>) id 1Sy9Bo-0008TO-R3
+	for grub-devel@gnu.org; Sun, 05 Aug 2012 18:20:49 -0400
+Received: from mail-ob0-f169.google.com ([209.85.214.169]:60787)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <gregoire.sutre@gmail.com>) id 1Sy2BZ-0005VX-3k
-	for grub-devel@gnu.org; Sun, 05 Aug 2012 10:52:05 -0400
-Received: by weys10 with SMTP id s10so1639783wey.0
-	for <grub-devel@gnu.org>; Sun, 05 Aug 2012 07:52:04 -0700 (PDT)
+	(envelope-from <bruce.dubbs@gmail.com>) id 1Sy9Bo-0008TI-K2
+	for grub-devel@gnu.org; Sun, 05 Aug 2012 18:20:48 -0400
+Received: by obhx4 with SMTP id x4so5687175obh.0
+	for <grub-devel@gnu.org>; Sun, 05 Aug 2012 15:20:47 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	bh=uNT/byYFHUOw8l3+PJCG7Bu6d2ER2k6dwFEEr4DLsYA=;
-	b=HxvxZqDnj3oqYPbpa5JzkLGBdksaPQwwJO6jVYebql1xxVZNlDyUpolb8dWQZusEsm
-	BjHsUmEnUDjJo18gh6/sG8hIIIfyOA7NCW57dT4EYHsykTSiQQhrQ309RLv2I0BC1/Io
-	d1vcbCVGM0CamsAL7DYhC/RsU1jcm12Zlx3P7YCjVLEN/23twDQIO5MiVPsHLTJF6P9Y
-	mjPahqtRhDZk+FjZdwlHlbE+BY2fhquEH4N30XWvgTbWXHjuiNpTq1P4viiMQXuDV07R
-	Qg82k8WOaLalcOyxY2yWaGksUw5e4EjnXB0ZhsP/fUoj4/3duQhLWUmj953nqrL9OvWN
-	kMJA==
-Received: by 10.180.76.135 with SMTP id k7mr11251252wiw.7.1344178324303;
-	Sun, 05 Aug 2012 07:52:04 -0700 (PDT)
-Received: from [192.168.1.37] (c2433-1-88-160-112-182.fbx.proxad.net.
-	[88.160.112.182])
-	by mx.google.com with ESMTPS id cl8sm10049146wib.10.2012.08.05.07.52.03
+	h=message-id:date:from:user-agent:mime-version:to:subject
+	:content-type:content-transfer-encoding;
+	bh=5GRnve4GFtVC6joe/tVqajlYshVE4iGBqKv0+BJixtc=;
+	b=ZC3Qyw3z91FUFkPEMVCYNzJgBNP3GTp7nel74sQsUGqttWWp+D9yThkHuPn07gET2e
+	jpKJImtjNm578W3RN8czPA1NUOsbeRuXePDDQYlIyox4M1Jx8Pkbcnw+1CGR8oK7jbhj
+	uIawY2gUVcSfh+mGq8+/Jsyke+i05wqjenWS5LORSXBUx3jYRLwH/w+Y3HZMLx8OWlJg
+	jfzGiMUBUlFGlwO5N9GOej3dZA4nFQJYZPS+AwVWK+/YqbbnriGPDVKqo84LTU51wYtp
+	WbJds8f5OIxQbyz9HSVDCYIf20fd8wbTyi736o+2pyTCQXF55d3UBSt3QK8u8Jxr0zgJ
+	SvzA==
+Received: by 10.182.149.105 with SMTP id tz9mr16095855obb.65.1344205247708;
+	Sun, 05 Aug 2012 15:20:47 -0700 (PDT)
+Received: from [192.168.0.75] (cpe-70-123-218-92.satx.res.rr.com.
+	[70.123.218.92])
+	by mx.google.com with ESMTPS id qd7sm15841440obc.5.2012.08.05.15.20.46
 	(version=TLSv1/SSLv3 cipher=OTHER);
-	Sun, 05 Aug 2012 07:52:03 -0700 (PDT)
-Message-ID: <501E8893.8070408@gmail.com>
-Date: Sun, 05 Aug 2012 16:52:03 +0200
-From: =?UTF-8?B?R3LDqWdvaXJlIFN1dHJl?= <gregoire.sutre@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:10.0.5) Gecko/20120624 Icedove/10.0.5
+	Sun, 05 Aug 2012 15:20:47 -0700 (PDT)
+Message-ID: <501EF1BE.6030103@gmail.com>
+Date: Sun, 05 Aug 2012 17:20:46 -0500
+From: Bruce Dubbs <bruce.dubbs@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux i686;
+	rv:13.0) Gecko/20120628 Firefox/13.0.1 SeaMonkey/2.10.1
 MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] Strengthen the test for working -nostdinc -isystem
-References: <5018684B.30803@gmail.com> <501E44D1.2010301@gmail.com>
-In-Reply-To: <501E44D1.2010301@gmail.com>
+Subject: GRUB 2.00 build and flex-2.5.37
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 74.125.82.169
+X-Received-From: 209.85.214.169
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -58,23 +56,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 05 Aug 2012 14:52:08 -0000
+X-List-Received-Date: Sun, 05 Aug 2012 22:20:50 -0000
 
-On 08/05/2012 12:02 PM, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
-> On 01.08.2012 01:20, Grégoire Sutre wrote:
->
->> This prevents configure from believing that -nostdinc -isystem
->> works in some cases where it doesn't (NetBSD with non-native
->> gcc 4.4).
->>
->> The patch simply adds the requirement that #include<stddef.h>
->> works with -nostdinc -isystem.
->>
->
-> Go ahead.
+The latest flex makes the GRUB-2.00 build fail.  I can work around the 
+issues with --disable-werror, but grub-core/script/yylex.l causes two 
+warnings that do not work with -Werror.
 
-Done.  Thanks,
+./grub-core/script/yylex.l: At top level:
+grub_script.yy.c:2351:13: error: 'yy_fatal_error' defined but not used
 
-Grégoire
+This can be fixed by removing  #define YY_FATAL_ERROR(msg) in yylex.l.
 
+grub_script.yy.c: In function 'yy_scan_bytes':
+grub_script.yy.c:2296:17: error: comparison between signed and unsigned 
+integer expressions [-Werror=sign-compare]
+
+This one is a little more difficult because it is generated by flex.  I 
+don't know how to fix this except with a sed after grub_script.yy.c is 
+generated by flex.
+
+The gcc version -s 4.7.1.
+
+   -- Bruce
 
