@@ -1,49 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Sy9Bs-0002aW-BE
-	for mharc-grub-devel@gnu.org; Sun, 05 Aug 2012 18:20:52 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:33087)
+	id 1SyS9G-0000FB-9V
+	for mharc-grub-devel@gnu.org; Mon, 06 Aug 2012 14:35:26 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:34703)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <bruce.dubbs@gmail.com>) id 1Sy9Bp-0002Zs-T5
-	for grub-devel@gnu.org; Sun, 05 Aug 2012 18:20:50 -0400
+	(envelope-from <pabloctrujillov@gmail.com>) id 1SyS9B-0000Ev-Mk
+	for Grub-devel@gnu.org; Mon, 06 Aug 2012 14:35:25 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <bruce.dubbs@gmail.com>) id 1Sy9Bo-0008TO-R3
-	for grub-devel@gnu.org; Sun, 05 Aug 2012 18:20:49 -0400
-Received: from mail-ob0-f169.google.com ([209.85.214.169]:60787)
+	(envelope-from <pabloctrujillov@gmail.com>) id 1SyS99-0008R0-3L
+	for Grub-devel@gnu.org; Mon, 06 Aug 2012 14:35:21 -0400
+Received: from mail-we0-f169.google.com ([74.125.82.169]:33622)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <bruce.dubbs@gmail.com>) id 1Sy9Bo-0008TI-K2
-	for grub-devel@gnu.org; Sun, 05 Aug 2012 18:20:48 -0400
-Received: by obhx4 with SMTP id x4so5687175obh.0
-	for <grub-devel@gnu.org>; Sun, 05 Aug 2012 15:20:47 -0700 (PDT)
+	(envelope-from <pabloctrujillov@gmail.com>) id 1SyS98-0008Qm-Sy
+	for Grub-devel@gnu.org; Mon, 06 Aug 2012 14:35:19 -0400
+Received: by weys10 with SMTP id s10so2540673wey.0
+	for <Grub-devel@gnu.org>; Mon, 06 Aug 2012 11:35:17 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject
-	:content-type:content-transfer-encoding;
-	bh=5GRnve4GFtVC6joe/tVqajlYshVE4iGBqKv0+BJixtc=;
-	b=ZC3Qyw3z91FUFkPEMVCYNzJgBNP3GTp7nel74sQsUGqttWWp+D9yThkHuPn07gET2e
-	jpKJImtjNm578W3RN8czPA1NUOsbeRuXePDDQYlIyox4M1Jx8Pkbcnw+1CGR8oK7jbhj
-	uIawY2gUVcSfh+mGq8+/Jsyke+i05wqjenWS5LORSXBUx3jYRLwH/w+Y3HZMLx8OWlJg
-	jfzGiMUBUlFGlwO5N9GOej3dZA4nFQJYZPS+AwVWK+/YqbbnriGPDVKqo84LTU51wYtp
-	WbJds8f5OIxQbyz9HSVDCYIf20fd8wbTyi736o+2pyTCQXF55d3UBSt3QK8u8Jxr0zgJ
-	SvzA==
-Received: by 10.182.149.105 with SMTP id tz9mr16095855obb.65.1344205247708;
-	Sun, 05 Aug 2012 15:20:47 -0700 (PDT)
-Received: from [192.168.0.75] (cpe-70-123-218-92.satx.res.rr.com.
-	[70.123.218.92])
-	by mx.google.com with ESMTPS id qd7sm15841440obc.5.2012.08.05.15.20.46
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Sun, 05 Aug 2012 15:20:47 -0700 (PDT)
-Message-ID: <501EF1BE.6030103@gmail.com>
-Date: Sun, 05 Aug 2012 17:20:46 -0500
-From: Bruce Dubbs <bruce.dubbs@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux i686;
-	rv:13.0) Gecko/20120628 Firefox/13.0.1 SeaMonkey/2.10.1
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	bh=s406N3rO5DZzfATi79btnLb/SQTjaQEEaBNFGKWyTnQ=;
+	b=pxJYmfoZ4ZVBL98PTerdiPmfsldi98+94cPbdYnfFYu3Vxnqb0pkOvZxX7JydyMgJl
+	XreOxLZSvwkLsGH8tCsQ58NVIczfwlqM+EkU1oDw13OUB38ebfAxV80B/nkU1/UorEHr
+	+/UMf/9BbCedOTYCfsvvHaxI9evQME32Qed714/VZGKFbV+1WuE2vKllUWXm5l6aZut7
+	dRzg1ihad9j0nhP6p3F/+3LG86X6BqNLUA/t6iyzZDzukAsBdbAeeSd8R4nueqZha4Pg
+	RieCAufrDdQRKE6WnjQJRs6MTwyhvSByHajXZVo93O1FSz+eUEqmFLuyOWk9RxHIU3vz
+	a3+Q==
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: GRUB 2.00 build and flex-2.5.37
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Received: by 10.180.93.8 with SMTP id cq8mr3282493wib.16.1344278117297; Mon,
+	06 Aug 2012 11:35:17 -0700 (PDT)
+Received: by 10.216.36.149 with HTTP; Mon, 6 Aug 2012 11:35:17 -0700 (PDT)
+Date: Mon, 6 Aug 2012 13:35:17 -0500
+Message-ID: <CAPnd6cOcPVXFf12DZKtyhsimvLy2iGC_P0cTC1FA_Tjz1Mn66Q@mail.gmail.com>
+Subject: Read dmi data
+From: Pablo Trujillo <pabloctrujillov@gmail.com>
+To: Grub-devel@gnu.org
+Content-Type: multipart/alternative; boundary=f46d043892b1a92f4204c69d23d4
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 209.85.214.169
+X-Received-From: 74.125.82.169
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -56,26 +48,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 05 Aug 2012 22:20:50 -0000
+X-List-Received-Date: Mon, 06 Aug 2012 18:35:25 -0000
 
-The latest flex makes the GRUB-2.00 build fail.  I can work around the 
-issues with --disable-werror, but grub-core/script/yylex.l causes two 
-warnings that do not work with -Werror.
+--f46d043892b1a92f4204c69d23d4
+Content-Type: text/plain; charset=ISO-8859-1
 
-./grub-core/script/yylex.l: At top level:
-grub_script.yy.c:2351:13: error: 'yy_fatal_error' defined but not used
+Hi everyone,
 
-This can be fixed by removing  #define YY_FATAL_ERROR(msg) in yylex.l.
+There is some kind of grub module or method  to read the dmi data, for my
+proyect is necessary to get the vendor's name from there, any ideas?
 
-grub_script.yy.c: In function 'yy_scan_bytes':
-grub_script.yy.c:2296:17: error: comparison between signed and unsigned 
-integer expressions [-Werror=sign-compare]
+Thanks in advance.
 
-This one is a little more difficult because it is generated by flex.  I 
-don't know how to fix this except with a sed after grub_script.yy.c is 
-generated by flex.
 
-The gcc version -s 4.7.1.
+-- 
+# Pablus
+Linux User 517003
+Ing. Pablo Trujillo
+Ingeniero de Desarrollo
+Sistemas Operativos
+Smartmatic - Panama.
 
-   -- Bruce
+--f46d043892b1a92f4204c69d23d4
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+
+Hi everyone,<div><br></div><div>There is some kind of grub module or method=
+ =A0to read the dmi data, for my proyect is necessary to get the vendor&#39=
+;s name from there, any ideas?<span></span></div><div><br></div><div>Thanks=
+ in advance.</div>
+<br><br>-- <br># Pablus<br>Linux User 517003<br>Ing. Pablo Trujillo<br>Inge=
+niero de Desarrollo<br>Sistemas Operativos<br>Smartmatic - Panama.<br>
+
+--f46d043892b1a92f4204c69d23d4--
 
