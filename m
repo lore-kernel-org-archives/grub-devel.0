@@ -1,34 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1T5mIN-000200-En
-	for mharc-grub-devel@gnu.org; Sun, 26 Aug 2012 19:31:07 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:45583)
+	id 1T7CAS-0006tD-KR
+	for mharc-grub-devel@gnu.org; Thu, 30 Aug 2012 17:20:48 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:36233)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <ague@mailoo.org>) id 1T5mIJ-0001yj-BY
-	for grub-devel@gnu.org; Sun, 26 Aug 2012 19:31:05 -0400
+	(envelope-from <ivowel@gmail.com>) id 1T7CAQ-0006sV-93
+	for grub-devel@gnu.org; Thu, 30 Aug 2012 17:20:47 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <ague@mailoo.org>) id 1T5mII-00079g-An
-	for grub-devel@gnu.org; Sun, 26 Aug 2012 19:31:03 -0400
-Received: from foxnic.zionetrix.net ([212.85.154.181]:53185)
+	(envelope-from <ivowel@gmail.com>) id 1T7CAO-000520-3s
+	for grub-devel@gnu.org; Thu, 30 Aug 2012 17:20:46 -0400
+Received: from mail-ob0-f169.google.com ([209.85.214.169]:36662)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <ague@mailoo.org>) id 1T5mII-00079A-3z
-	for grub-devel@gnu.org; Sun, 26 Aug 2012 19:31:02 -0400
-Received: by foxnic.zionetrix.net (Postfix, from userid 5001)
-	id ABF05179D0; Mon, 27 Aug 2012 01:30:58 +0200 (CEST)
-Received: from localhost (tor1.digineo.de [62.141.53.224])
-	by foxnic.zionetrix.net (Postfix) with ESMTPSA id 7521C17A1F;
-	Mon, 27 Aug 2012 01:30:53 +0200 (CEST)
-Date: Sun, 26 Aug 2012 23:30:20 +0000
-From: Ague Mill <ague@mailoo.org>
-To: grub-devel@gnu.org
-Subject: kexec GRUB, multiboot port and qemu
-Message-ID: <20120826233020.GD4286@localhost>
+	(envelope-from <ivowel@gmail.com>) id 1T7CAN-00051w-Pt
+	for grub-devel@gnu.org; Thu, 30 Aug 2012 17:20:44 -0400
+Received: by obhx4 with SMTP id x4so4875024obh.0
+	for <grub-devel@gnu.org>; Thu, 30 Aug 2012 14:20:42 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=mime-version:sender:from:date:x-google-sender-auth:message-id
+	:subject:to:content-type;
+	bh=qRNPL0Mjik982z09TT1bo7ZDkFkuHpu/QMtNS1RSCOs=;
+	b=tuOO07A38IFjckD04JuumncjIFxG79pa+0MmmQy4lbXiHSHIzRIaXfvhhLJpaZH5h6
+	d5l9Bn9dTSGj8qCddDn0w6gs+rIgpLJboXu1VTFariW8cgvGXxy+Axpes/357287GmFw
+	KzD7Y/kAFuIvUQSDh0G8cdjfW+Ejjez8NqzpghY+sYpxMxBS/iaULVvTDdXfmqiePZ4N
+	mWePBGz0vyi6+usyEzxJ1apPTu6tXR6Bt/9qnpfvBptrrxEMcgf3vDL99F8fIhUVSLKq
+	lMhNxC4pWrHg1P8HFvDYtLN32cCK48wL+TVsJv7PHDdWif8OM2ue/G6IJ3VLneyc4+To
+	a3uQ==
+Received: by 10.60.172.49 with SMTP id az17mr2781290oec.44.1346361642914; Thu,
+	30 Aug 2012 14:20:42 -0700 (PDT)
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="cQXOx3fnlpmgJsTP"
-Content-Disposition: inline
-User-Agent: Mutt/1.5.20 (2009-06-14)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-X-Received-From: 212.85.154.181
+Sender: ivowel@gmail.com
+Received: by 10.182.65.106 with HTTP; Thu, 30 Aug 2012 14:20:22 -0700 (PDT)
+From: ivo welch <ivo.welch@gmail.com>
+Date: Thu, 30 Aug 2012 14:20:22 -0700
+X-Google-Sender-Auth: WBjqQC_HEpuZO62IA0mIX7TPxHA
+Message-ID: <CAPr7RtUCLRh3BNzu7kC=0wOivUVgDYee6AttYVic-PKq3eh-wg@mail.gmail.com>
+Subject: chained grub2 derivative bootauto system
+To: grub-devel@gnu.org
+Content-Type: multipart/alternative; boundary=bcaec54c548877139e04c8823f3c
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 209.85.214.169
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -41,88 +51,139 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 26 Aug 2012 23:31:05 -0000
+X-List-Received-Date: Thu, 30 Aug 2012 21:20:47 -0000
+
+--bcaec54c548877139e04c8823f3c
+Content-Type: text/plain; charset=ISO-8859-1
+
+dear grub2 developers:
+
+I have wrestled often with the problems of setting up grub2 on new systems.
+  I know booting is a low-level science in itself, so I don't dare to
+pretend that I know anything.  but I wanted to put up a small starting
+bounty of $500 for a grub2 derivative  type of boot loader, to be made
+available GPL, of course, in the main linux distributions (such as ubuntu)
+if one knowledgeable developer finds this interesting.
 
 
---cQXOx3fnlpmgJsTP
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+from the user perspective, this booting system should work as follows:
+
+if the user holds any key during the boot process, the new "B" loader (call
+it bootauto.bin) would scan all available partitions for bootable systems
+(such as Windows, linux, freebsd, etc.) and all root partitions for *.iso
+files, and present the user with a list of what it found where, and put the
+default selection line on the OS that was most recently booted.  the user
+should be able to select one of these, and then proceed booting from them.
+ the user presumably could also enter command line options at this stage,
+choose a common option (such as "rescue", "single user", or "single user
+read-only"), or possibly see all kernels, including older ones.
+ bootauto.bin obviously needs a whole lot more intelligence at boot time
+than what grub2 has.
+
+if the user does not hold down a key, then bootauto.bin would boot whatever
+it booted last, without delay.
+
+the setup is similar to an OSX boot, where holding down an "ALT" key
+presents all bootable OS's that are found.
+
+there would be no more grub configuration files, grub-install commands,
+etc.  bootauto.bin would do it all.  bootauto.bin would presumably always
+reside in a fixed spot, such as /bootauto.bin, and all that the boot sector
+would have to do would be to find it and pass control to it.
+
+from a user perspective, creating live USB flash sticks with multiple OS's,
+or booting from another hard disk now becomes much simpler.  end users only
+need to connect the bootable device or connect USB stick with a couple of
+ISOs on them, and it just works.
+
+the system-wide first-time installation of the bootloader would consist of
+one command that copies the bootauto.bin file to a designated partition and
+writes the bootsector.  "bootauto-install /dev/sda /mnt/sda1" would install
+the boot sector on /dev/sda that chain loads the B loader bootauto.bin on
+mnt/sda1/bootauto.bin (whatever file system /mnt/sda1/ uses; could be ntfs,
+ext4, etc).  the only error should be that /mnt/sda1 cannot be written.  no
+mysterious chroots, no --binds, no uuid's, no grub configuration file
+consultation.  no problems if disks get rearranged on the next boot. simple.
+
+it doesn't have to work on legacy systems more than 5 years old, either.
+ this is to move forward. /bootauto.bin can be big.
+
+
+if interested, send me a personal email, please.  I will pay upon
+completion (or put it into an escrow account at the FSF or another
+reasonable place).  maybe some others will supplement the funding---I know
+that $500 won't pay for it all.  I just wanted to start the ball rolling,
+and put my money where my mouth is.
+
+sincerely,
+
+/iaw
+----
+Ivo Welch (ivo.welch@gmail.com)
+
+--bcaec54c548877139e04c8823f3c
+Content-Type: text/html; charset=ISO-8859-1
 Content-Transfer-Encoding: quoted-printable
 
-Hi!
+<div><br></div><div>dear grub2 developers:</div><div><br></div><div>I have =
+wrestled often with the problems of setting up grub2 on new systems. =A0=A0=
+I know booting is a low-level science in itself, so I don&#39;t dare to pre=
+tend that I know anything. =A0but I wanted to=A0put up a small starting bou=
+nty of $500 for a grub2 derivative =A0type of boot loader, to be made avail=
+able GPL, of course, in the main linux distributions (such as ubuntu) if on=
+e knowledgeable developer finds this interesting.</div>
 
-As a developer working on Tails [1], a live distribution aimed at
-protecting its users' privacy, I am trying to tackle one of our
-long-standing issue: we need to properly overwrite the system memory
-with zeros on shutdown in order to erase traces of the user activity.
+<div><br></div><div><br></div><div>from the user perspective, this booting =
+system should work as follows:</div><div><br></div><div>if the user holds a=
+ny key during the boot process, the new &quot;B&quot; loader (call it boota=
+uto.bin) would scan all available partitions for bootable systems (such as =
+Windows, linux, freebsd, etc.) and all root partitions for *.iso files, and=
+ present the user with a list of what it found where, and put the default s=
+election line on the OS that was most recently booted. =A0the user should b=
+e able to select one of these, and then proceed booting from them. =A0the u=
+ser presumably could also enter command line options at this stage, choose =
+a common option (such as &quot;rescue&quot;, &quot;single user&quot;, or &q=
+uot;single user read-only&quot;), or possibly see all kernels, including ol=
+der ones. =A0bootauto.bin obviously needs a whole lot more intelligence at =
+boot time than what grub2 has.</div>
 
-Actually, after some long hours of hacking, it looks like GRUB could
-be all what we needed to nail this issue. Have a look at the current
-state of affairs [2] if you are interested in the details.
+<div><br></div><div>if the user does not hold down a key, then bootauto.bin=
+ would boot whatever it booted last, without delay.</div><div><br></div><di=
+v>the setup is similar to an OSX boot, where holding down an &quot;ALT&quot=
+; key presents all bootable OS&#39;s that are found.</div>
 
-[1] https://tails.boum.org/
-[2] https://tails.boum.org/bugs/sdmem_does_not_clear_all_memory/grub/
+<div><br></div><div><div>there would be no more grub configuration files, g=
+rub-install commands, etc. =A0bootauto.bin would do it all. =A0bootauto.bin=
+ would presumably always reside in a fixed spot, such as /bootauto.bin, and=
+ all that the boot sector would have to do would be to find it and pass con=
+trol to it.</div>
 
+</div><div><br></div><div>from a user perspective, creating live USB flash =
+sticks with multiple OS&#39;s, or booting from another hard disk now become=
+s much simpler. =A0end users only need to connect the bootable device or co=
+nnect USB stick with a couple of ISOs on them, and it just works.</div>
 
-I am currently stuck on how to obtain a standalone GRUB image that could
-be kexec'ed from Linux.
+<div><br></div><div>the system-wide first-time installation of the bootload=
+er would consist of one command that copies the bootauto.bin file to a desi=
+gnated partition and writes the bootsector. =A0&quot;bootauto-install /dev/=
+sda /mnt/sda1&quot; would install the boot sector on /dev/sda that chain lo=
+ads the B loader bootauto.bin on mnt/sda1/bootauto.bin (whatever file syste=
+m /mnt/sda1/ uses; could be ntfs, ext4, etc). =A0the only error should be t=
+hat /mnt/sda1 cannot be written. =A0no mysterious chroots, no --binds, no u=
+uid&#39;s, no grub configuration file consultation. =A0no problems if disks=
+ get rearranged on the next boot. simple.</div>
 
-When building an ELF image with the 'pc' port, kexec replies:
+<div><br></div><div>it doesn&#39;t have to work on legacy systems more than=
+ 5 years old, either. =A0this is to move forward. /bootauto.bin can be big.=
+</div><div><br></div><div><br></div><div>if interested, send me a personal =
+email, please. =A0I will pay upon completion (or put it into an escrow acco=
+unt at the FSF or another reasonable place). =A0maybe some others will supp=
+lement the funding---I know that $500 won&#39;t pay for it all. =A0I just w=
+anted to start the ball rolling, and put my money where my mouth is.</div>
 
-    Base address: 8200 is not page aligned
+<div><br></div><div>sincerely,</div><div><br></div><div>/iaw</div>----<br>I=
+vo Welch (<a href=3D"mailto:ivo.welch@gmail.com" target=3D"_blank">ivo.welc=
+h@gmail.com</a>)<br><br>
 
-The next candidate looked like the 'multiboot' port. But I can't get an
-image that will work in qemu. I have tried to build a strictly minimal
-boot image using the following commands:
-
-    ./configure --with-platform=3Dmultiboot --target=3Di386
-    make -j4
-    ./grub-mkimage -O i386-multiboot -C xz -d ./grub-core \
-        -o /tmp/multiboot.img
-
-Here is how I start qemu after:
-
-    qemu -kernel /tmp/multiboot.img -vga std -m 256
-
-And I get the following error:
-
-    Missing Multiboot memory information
-    Aborted.
-
-
-Is there any known working way to test multiboot images?
-Is there a better path to be able to use kexec to load and execute GRUB?
-
-
-I would very much like to offer the `wipe_memory` command for inclusion
-in GRUB (and do the necessary refinements on the patch) once we have
-something that works from one end to the other for Tails.
-
-Thanks for your help,
---=20
-Ague
-
---cQXOx3fnlpmgJsTP
-Content-Type: application/pgp-signature
-Content-Disposition: inline
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-
-iQIcBAABCgAGBQJQOrGLAAoJEMr7v5HdHblu74oP/A/J074rhjhU83ymVx5jMSfk
-baXTp2p1Y3oCsMph4Shq6c1PE7g5KnA3JX9WMWOTwDTPaGOcPtolvo2FN4/CJITP
-srawAE1zX4X+2/qmhu45M7GbddwaeKFByA7EJ8AT11Gom+hRMYBdnhZk47LXhc0Y
-fd4cqCe2Ph9Fiy8PzynuO9UcSzwSIErO9yedNQ7E4gwo73aCgEyBPfv9dJPLMytG
-FosyYTGTycNhKZ5Ehudh3LcvEwQBVNE7m6Ytnk0/a+QjI8sGGFHcy1iaCXZFGMKn
-fEHBy7swmPL/QxM/blEkzrYxds8IiK2UFoq6hX5UbaEweJB1e76k2D1vOIR/B2at
-VpOqsb6SGE8WG0oTfAkhq9QAo4Wnns1Y7NAvUrnObhYr6DRPmwfFrJ3TwDhNZKh0
-CWl2URsT+N2NEXDgRhB0DVga4NhAL5q95R7+FWQ2ioG/xUQESZb678K4Ix5tYUaF
-YsW4ACGUNm2R4Xl3naOeST02m+u5xKkcUMteG3SSJSr0w64KzuoQGBslqgUaQR+n
-q+kHBaRmRMcX5RSY0ba7riWtuSSnQQ+Rh33NJ43Y+rJCJw6VBw8MGylfP44Bf0lO
-QwNj9QTqPYBOPIISE4MQ9K39L57/XwFtMSVY7q9WzW7yQajVefbKb6HmdZaamh9+
-UVFzJQKH9y0K4TiC8Ea7
-=BwSo
------END PGP SIGNATURE-----
-
---cQXOx3fnlpmgJsTP--
+--bcaec54c548877139e04c8823f3c--
 
