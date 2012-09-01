@@ -1,46 +1,45 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1T7TIw-000715-Vq
-	for mharc-grub-devel@gnu.org; Fri, 31 Aug 2012 11:38:42 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:54691)
+	id 1T7gqX-0002Uo-Er
+	for mharc-grub-devel@gnu.org; Sat, 01 Sep 2012 02:06:17 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:52183)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <ivowel@gmail.com>) id 1T7TIu-0006ya-EG
-	for grub-devel@gnu.org; Fri, 31 Aug 2012 11:38:41 -0400
+	(envelope-from <btrotter@gmail.com>) id 1T7gqU-0002UH-Cg
+	for grub-devel@gnu.org; Sat, 01 Sep 2012 02:06:15 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <ivowel@gmail.com>) id 1T7TIq-0001Jv-Bp
-	for grub-devel@gnu.org; Fri, 31 Aug 2012 11:38:40 -0400
-Received: from mail-ob0-f169.google.com ([209.85.214.169]:53305)
+	(envelope-from <btrotter@gmail.com>) id 1T7gqT-0008MW-5G
+	for grub-devel@gnu.org; Sat, 01 Sep 2012 02:06:14 -0400
+Received: from mail-pz0-f41.google.com ([209.85.210.41]:52195)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <ivowel@gmail.com>) id 1T7TIq-0001Jn-6n
-	for grub-devel@gnu.org; Fri, 31 Aug 2012 11:38:36 -0400
-Received: by obhx4 with SMTP id x4so6610658obh.0
-	for <grub-devel@gnu.org>; Fri, 31 Aug 2012 08:38:35 -0700 (PDT)
+	(envelope-from <btrotter@gmail.com>) id 1T7gqS-0008MS-Sh
+	for grub-devel@gnu.org; Sat, 01 Sep 2012 02:06:13 -0400
+Received: by dadi14 with SMTP id i14so2496750dad.0
+	for <grub-devel@gnu.org>; Fri, 31 Aug 2012 23:06:11 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:sender:in-reply-to:references:from:date
-	:x-google-sender-auth:message-id:subject:to:content-type;
-	bh=Y29uZc6ZD2+EhIpV+9U2B5mCPwKfOyZGNBDzPvORUXQ=;
-	b=QDnQWDCJTT7KZK2xewJdm5jqXxj0Mh18fFG2xGNOlyQb0BuHyh20DF9XSDFFfhTJdp
-	p7uHZt/W0geQMqe8SA46hY36rFW9F1TCBO989KaYljVNM4OL/LB+8dvjKH/f4PK20v57
-	UZ7Q4rBnXuJWglFncEk+0QE3XL+PIKZYCt2dx7riSQSxKIy9vEfxLYQNzqShvuU9LSLE
-	OuYP36MdUWArFfpO3aXEBskF1qdoVowqx0Cnr4khGO+pXppK3kowPzvsYvRSqKahmnc2
-	3z3OKiXbjpAL+NXhImiQCZa+mpjfe6SWyxsaB2bexCLI/zRyNzHYkWvCJhQKawbiKW4B
-	PONg==
-Received: by 10.182.193.7 with SMTP id hk7mr8318117obc.30.1346427515627; Fri,
-	31 Aug 2012 08:38:35 -0700 (PDT)
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type; bh=B8culv5/sEeu8nwPB/3uqAIeGu2mgfaFOMXRN5eFScI=;
+	b=rF4fyBc2ce1BcZwnUfmM20HYlptsm5b0y7qz0HjUu2j101frjFPzJ8lvenGUPiFYU4
+	BjpVPIfY0SeEJTxHPrugt6r96yl0vLCT9uzFe+OiE1fCA8kTkoYkTFE9zmXwcUjK2GTl
+	Dk0ejRhWTjvaHSKWvJpo3iRl5TOh54vPJ5oNcl9GMkriQvtIin+/gwBddl9vVO5phPBj
+	lxl8xVvtPqGM6adpOBW1Rz+GGR3OEzATibyOfARwwUivdHpGf1SrmkG78RJPTZ39OyFy
+	BGM31+9tw8wtNv1AB+izFlCBRuDurljnFCQRxdEl6FthGMG0kbY9+o2dpcydW7qsPdYQ
+	bs2Q==
 MIME-Version: 1.0
-Sender: ivowel@gmail.com
-Received: by 10.182.65.106 with HTTP; Fri, 31 Aug 2012 08:38:14 -0700 (PDT)
-In-Reply-To: <mailman.495257.1346424207.854.grub-devel@gnu.org>
-References: <mailman.495257.1346424207.854.grub-devel@gnu.org>
-From: ivo welch <ivo.welch@gmail.com>
-Date: Fri, 31 Aug 2012 08:38:14 -0700
-X-Google-Sender-Auth: sJIYTnr7ss5e59NR4HWCXfAoZXE
-Message-ID: <CAPr7RtWx3jR=8zqCqPjzMFznRtd_OLa=ksDZ0ByCCJur9ypJKQ@mail.gmail.com>
-Subject: Re: Grub-devel Digest, Vol 102, Issue 12
-To: grub-devel@gnu.org
-Content-Type: multipart/alternative; boundary=f46d0447868fc8e9f304c89195f3
+Received: by 10.66.76.135 with SMTP id k7mr19691066paw.2.1346479571433; Fri,
+	31 Aug 2012 23:06:11 -0700 (PDT)
+Received: by 10.67.2.40 with HTTP; Fri, 31 Aug 2012 23:06:11 -0700 (PDT)
+In-Reply-To: <20120831142917.GW1237@csclub.uwaterloo.ca>
+References: <CAPr7RtUCLRh3BNzu7kC=0wOivUVgDYee6AttYVic-PKq3eh-wg@mail.gmail.com>
+	<24a099d672245db068e12c502da3a3a0@pricom.com.au>
+	<20120831142917.GW1237@csclub.uwaterloo.ca>
+Date: Sat, 1 Sep 2012 15:36:11 +0930
+Message-ID: <CAELHeEdggA_kx2ESuKXpFTF1aZpB03gM8LeUPQ8tbBSSoOnTxw@mail.gmail.com>
+Subject: Re: chained grub2 derivative bootauto system
+From: Brendan Trotter <btrotter@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 209.85.214.169
+X-Received-From: 209.85.210.41
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -53,40 +52,55 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 31 Aug 2012 15:38:41 -0000
+X-List-Received-Date: Sat, 01 Sep 2012 06:06:15 -0000
 
---f46d0447868fc8e9f304c89195f3
-Content-Type: text/plain; charset=ISO-8859-1
+Hi,
 
-thanks, everyone.  I now understand that this was a pipe dream.  sorry for
-having taken up the time.  I will check out isoscan.cfg.
+On Fri, Aug 31, 2012 at 11:59 PM, Lennart Sorensen
+<lsorense@csclub.uwaterloo.ca> wrote:
+> On Fri, Aug 31, 2012 at 09:19:43AM +1000, Philip Rhoades wrote:
+>> Ivo,
+>>
+>> Interesting idea - I particularly like the idea of booting from
+>> arbitrary isos.
+>
+> Too bad that accessing an iso on a usb key is nothing like an actual cd
+> or dvd and the sytem you boot must have support for the fact you put the
+> iso on the usb key rather than as a real disc.  Nothing the boot loader
+> can do to change that.
+>
+> If it was really that simple, someone would already have made such a
+> boot loader for use on usb keys.  The reason it doesn't exist yet is
+> that it can't exist.
 
-probably better to email just me:  is it possible to spawn a virtual
-machine that simulates the boot process while linux is still running (or
-get good diagnostics about my current setup if booted from drive X), so
-that I can actually see what would actually happen if I later execute the
-three-finger salute?  I always feel like I am flying IFR (blind, but with
-intelligent guesses) when I restart.
+For "PC BIOS", having a USB with multiple ISO images would actually be
+relatively easy.
 
-regards,
+The USB's boot code would need to hook Int 0x15 to steal some memory,
+then install code that emulates a CD (and El Torito) into the stolen memory.
+Obviously you'd also hook "Int 0x13" so that the BIOS disk services are
+redirected to your CD emulation code.
 
-/iaw
+I'd expect that similar would be possible for UEFI (e.g. create a special
+UEFI driver that emulates CD/s).
 
---f46d0447868fc8e9f304c89195f3
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
+The main problem is after the OS on the ISO tries to take control of hardware
+and fails to find its (emulated) CD. For some OSs this may not be a problem -
+e.g. MS-DOS and FreeDOS (which continue to use the BIOS services
+and don't take control of hardware), Linux (as long as the root
+partition isn't on
+the emulated CD), etc. For other OS's (Windows) it can't work.
 
-<br><div>thanks, everyone. =A0I now understand that this was a pipe dream. =
-=A0sorry for having taken up the time. =A0I will check out isoscan.cfg.</di=
-v><div><br></div><div>probably better to email just me: =A0is it possible t=
-o spawn a virtual machine that simulates the boot process while linux is st=
-ill running (or get good diagnostics about my current setup if booted from =
-drive X), so that I can actually see what would actually happen if I later =
-execute the three-finger salute? =A0I always feel like I am flying IFR (bli=
-nd, but with intelligent guesses) when I restart.</div>
+However, someone that wants to create a USB like this might not care about
+those "unsupportable" OSs anyway.
 
-<div><br></div><div>regards,</div><div><br></div><div>/iaw</div><div><br></=
-div>
+Finally; I'm not sure how a scheme like this would involve GRUB - you'd want
+relatively specialised USB boot code (not GRUB). GRUB could (potentially)
+be installed inside one or more of the ISOs, but this would be a normal
+"El Torito" (or UEFI) boot as far as GRUB would know.
 
---f46d0447868fc8e9f304c89195f3--
+
+Cheers,
+
+Brendan
 
