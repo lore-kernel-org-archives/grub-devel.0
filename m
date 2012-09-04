@@ -1,54 +1,48 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1T8wLq-0006oe-K7
-	for mharc-grub-devel@gnu.org; Tue, 04 Sep 2012 12:51:46 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:52112)
+	id 1T915b-0002L3-4U
+	for mharc-grub-devel@gnu.org; Tue, 04 Sep 2012 17:55:19 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:52577)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1T8wLk-0006il-QM
-	for grub-devel@gnu.org; Tue, 04 Sep 2012 12:51:45 -0400
+	(envelope-from <arnout.vandecappelle@essensium.com>)
+	id 1T8y7K-0004P8-1F
+	for grub-devel@gnu.org; Tue, 04 Sep 2012 14:44:55 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1T8wLj-0003IZ-FF
-	for grub-devel@gnu.org; Tue, 04 Sep 2012 12:51:40 -0400
-Received: from mail-bk0-f41.google.com ([209.85.214.41]:52932)
+	(envelope-from <arnout.vandecappelle@essensium.com>)
+	id 1T8y7H-0007eJ-Jp
+	for grub-devel@gnu.org; Tue, 04 Sep 2012 14:44:53 -0400
+Received: from 132.79-246-81.adsl-static.isp.belgacom.be
+	([81.246.79.132]:59642 helo=viper.mind.be)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1T8wLj-0003FU-8M
-	for grub-devel@gnu.org; Tue, 04 Sep 2012 12:51:39 -0400
-Received: by bkcjc3 with SMTP id jc3so2803082bkc.0
-	for <grub-devel@gnu.org>; Tue, 04 Sep 2012 09:51:37 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	bh=Afj+q5m/e0PpNqqnrzBdCZeDT2a35yAnue1DiHzl/1c=;
-	b=fABrmqR68c86EokkfGQi1dsSWg/rcec1zMDQf9c3TeSKa1ON0gcI/Kd/JVQf0PNWxL
-	S81nC9nOiRxB7SGi0rLqrlrYv3i/liLBuSZ9Mj3byNVEUfHAIp1josV6Dkm6Oot+EYps
-	9rf3cXDpjsiuxlKGyuWMgSefsOyQJtr3eueYY81hFC9QVkV/EpmDUZoz+PB2N8/C4jaf
-	Df0RVd/LyL437KZ2O0ME5C4I4KaHTFG+Vfhd8NCX0nk4P8uK8YxaqKVhfr6IRf3FErNV
-	J6iLCu7M581FCVsdkUYtSuI8qP0hEyUecL5w8oQXdp+Gm0gTKSIvNK5W47H0KZuVyLAd
-	hTEw==
-Received: by 10.204.128.214 with SMTP id l22mr8285690bks.86.1346777497653;
-	Tue, 04 Sep 2012 09:51:37 -0700 (PDT)
-Received: from debian.x201.phnet (69-232.197-178.cust.bluewin.ch.
-	[178.197.232.69])
-	by mx.google.com with ESMTPS id gq2sm10969383bkc.13.2012.09.04.09.51.35
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Tue, 04 Sep 2012 09:51:36 -0700 (PDT)
-Message-ID: <50463187.1090303@gmail.com>
-Date: Tue, 04 Sep 2012 18:51:19 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
+	(envelope-from <arnout.vandecappelle@essensium.com>)
+	id 1T8y7H-0007dR-As
+	for grub-devel@gnu.org; Tue, 04 Sep 2012 14:44:51 -0400
+Received: from [172.16.2.6] (helo=vandecaa-laptop)
+	by viper.mind.be with esmtp (Exim 4.69)
+	(envelope-from <arnout.vandecappelle@essensium.com>)
+	id 1T8y6x-0001jL-Cv; Tue, 04 Sep 2012 20:44:46 +0200
+Received: from localhost ([127.0.0.1])
+	by vandecaa-laptop with esmtp (Exim 4.80)
+	(envelope-from <arnout.vandecappelle@essensium.com>)
+	id 1T8y6w-00011l-V4; Tue, 04 Sep 2012 20:44:31 +0200
+Message-ID: <50464C0E.9010707@essensium.com>
+Date: Tue, 04 Sep 2012 20:44:30 +0200
+From: Arnout Vandecappelle <arnout.vandecappelle@essensium.com>
+Organization: Essensium/Mind
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
 	rv:10.0.6esrpre) Gecko/20120817 Icedove/10.0.6
 MIME-Version: 1.0
-To: grub-devel@gnu.org
+To: The development of GNU GRUB <grub-devel@gnu.org>
 Subject: Re: [PATCH] grub-setup: make it possible to specify the root device
 References: <1346769168-28089-1-git-send-email-arnout@mind.be>
-In-Reply-To: <1346769168-28089-1-git-send-email-arnout@mind.be>
-X-Enigmail-Version: 1.4.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig3236C2EB79990375886F9E3E"
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 209.85.214.41
+	<50463187.1090303@gmail.com>
+In-Reply-To: <50463187.1090303@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-Received-From: 81.246.79.132
+X-Mailman-Approved-At: Tue, 04 Sep 2012 17:55:16 -0400
+Cc: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,47 +55,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 04 Sep 2012 16:51:45 -0000
+X-List-Received-Date: Tue, 04 Sep 2012 18:44:55 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig3236C2EB79990375886F9E3E
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+On 09/04/12 18:51, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
+> On 04.09.2012 16:32, Arnout Vandecappelle (Essensium/Mind) wrote:
+>
+>> From: "Arnout Vandecappelle (Essensium/Mind)"<arnout@mind.be>
+>>
+>> When creating a bootable disk image in a file rather than on a physical
+>> device, it is not possible to guess the root partition.  Therefore,
+>> allow the root partition to be specified on the command line.
+>
+>
+> Looks like you just do it wrong. Correct way is to create a loopback and
+> then use kpartx to discover partitions, not use loopback with offset.
+> This "root device" is purely technical information and it should be
+> discovered automatically from the information we already have (we have a
+> directory)
 
-On 04.09.2012 16:32, Arnout Vandecappelle (Essensium/Mind) wrote:
+  I want to create an image file without superuser access.  So I can't mount
+a loopback device, so the grub directory is not actually inside the image:
+it's the directory from which the target filesystem is created.
 
-> From: "Arnout Vandecappelle (Essensium/Mind)" <arnout@mind.be>
->=20
-> When creating a bootable disk image in a file rather than on a physical=
-
-> device, it is not possible to guess the root partition.  Therefore,
-> allow the root partition to be specified on the command line.
-
-
-Looks like you just do it wrong. Correct way is to create a loopback and
-then use kpartx to discover partitions, not use loopback with offset.
-This "root device" is purely technical information and it should be
-discovered automatically from the information we already have (we have a
-directory)
-
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+  If there's another way to do that, I'd be glad to hear it.
 
 
---------------enig3236C2EB79990375886F9E3E
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+  By the way, I'm also thinking about patching the build infrastructure
+to support building a cross-installer (e.g. grub-mkimage as an x86 executable
+but cross-compiling lib/grub/powerpc-ieee1275/*).  Is there an interest for
+that?
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.12 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-iF4EAREKAAYFAlBGMZIACgkQNak7dOguQglUxwD+Nv/aolK/D/z+i8Ai4VibYUHZ
-+I/FcvyoUnek1jkm+PoA/R3zkCrbfGICQ8i9XYB/jIRWfOvJxmTiOH0Spc0GzHna
-=9CCC
------END PGP SIGNATURE-----
+  Regards,
+  Arnout
 
---------------enig3236C2EB79990375886F9E3E--
+-- 
+Arnout Vandecappelle             arnout dot vandecappelle at essensium dot com
+Senior Embedded Software Architect . . +32-16-286540 . +32-478-010353 (mobile)
+Essensium, Mind division . . . . . . . . . . . . . . . . . http://www.mind.be
+G.Geenslaan 9, 3001 Leuven, Belgium . . . . . . . . BE 872 984 063 RPR Leuven
+LinkedIn profile: http://www.linkedin.com/in/arnoutvandecappelle
+GPG fingerprint: 31BB CF53 8660 6F88 345D 54CC A836 5879 20D7 CF43
+
 
