@@ -1,54 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1T9GHo-0004D9-Aj
-	for mharc-grub-devel@gnu.org; Wed, 05 Sep 2012 10:08:56 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:41929)
+	id 1T9Gjh-00012b-9a
+	for mharc-grub-devel@gnu.org; Wed, 05 Sep 2012 10:37:45 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:53118)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1T9GHl-0004D3-63
-	for grub-devel@gnu.org; Wed, 05 Sep 2012 10:08:54 -0400
+	(envelope-from <ague@mailoo.org>) id 1T9GjV-00011b-Jw
+	for grub-devel@gnu.org; Wed, 05 Sep 2012 10:37:43 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1T9GHb-00016q-Ih
-	for grub-devel@gnu.org; Wed, 05 Sep 2012 10:08:53 -0400
-Received: from mail-bk0-f41.google.com ([209.85.214.41]:39184)
+	(envelope-from <ague@mailoo.org>) id 1T9GjM-0001uK-1U
+	for grub-devel@gnu.org; Wed, 05 Sep 2012 10:37:33 -0400
+Received: from foxnic.zionetrix.net ([212.85.154.181]:52034)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1T9GHb-00016k-BQ
-	for grub-devel@gnu.org; Wed, 05 Sep 2012 10:08:43 -0400
-Received: by bkcjc3 with SMTP id jc3so284191bkc.0
-	for <grub-devel@gnu.org>; Wed, 05 Sep 2012 07:08:42 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	bh=sONOIH7wJyrD+WDKwjGOr6Cfx7vyDWYO9OYFHIHm8yI=;
-	b=c+BdALFyO423MAwyQFctl9voOTvoz76nZfoDy72qt9P3Q8RRw7EmS7KVUV6gAf2PaT
-	1dre7Nq4o6DhcBL93W2+22b4ZpLfQWEFvkcxZ2/DJBQqAVRZXV6P7M4OS6SbtO9tbtF4
-	xAuuZl+/fQAS0+Oksb7zPn1xXrHcuJcaLEd02a3K50r2+P8qKcaUtJHQN0R/0VKauD9g
-	pNJq4QOxm5yTrMHKvxwP61N/c5+744oyxRyYLsd6n+kKvV3aaJtgK4/uLKoMPqkyWJ0o
-	0UHJgUG6oKqc5Ia0Mu8FFyN47zteR5o76eXIvtC9oMTD3YJRNBbTlG7dwR5zPrqaHw15
-	88Lg==
-Received: by 10.204.157.7 with SMTP id z7mr9637559bkw.14.1346854122430;
-	Wed, 05 Sep 2012 07:08:42 -0700 (PDT)
-Received: from debian.x201.phnet (75-233.197-178.cust.bluewin.ch.
-	[178.197.233.75])
-	by mx.google.com with ESMTPS id n5sm1261939bkv.14.2012.09.05.07.08.35
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Wed, 05 Sep 2012 07:08:40 -0700 (PDT)
-Message-ID: <50475CE1.9070109@gmail.com>
-Date: Wed, 05 Sep 2012 16:08:33 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:10.0.6esrpre) Gecko/20120817 Icedove/10.0.6
+	(envelope-from <ague@mailoo.org>) id 1T9GjL-0001tm-Nn
+	for grub-devel@gnu.org; Wed, 05 Sep 2012 10:37:23 -0400
+Received: by foxnic.zionetrix.net (Postfix, from userid 5001)
+	id D5564179CF; Wed,  5 Sep 2012 16:37:19 +0200 (CEST)
+Received: from localhost (unknown [93.182.129.86])
+	by foxnic.zionetrix.net (Postfix) with ESMTPSA id 3EB9E179C2;
+	Wed,  5 Sep 2012 16:37:14 +0200 (CEST)
+Date: Wed, 5 Sep 2012 14:37:04 +0000
+From: Ague Mill <ague@mailoo.org>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: kexec GRUB, multiboot port and qemu
+Message-ID: <20120905143704.GA4579@localhost>
+References: <20120826233020.GD4286@localhost>
+ <5046E6DE.5050907@gmail.com>
 MIME-Version: 1.0
-To: grub-devel@gnu.org, Jiri Slaby <jslaby@suse.cz>
-Subject: Re: [PATCH 1/5] search for fonts in /usr/share/fonts/uni
-References: <1341864150-9588-1-git-send-email-jslaby@suse.cz>
-In-Reply-To: <1341864150-9588-1-git-send-email-jslaby@suse.cz>
-X-Enigmail-Version: 1.4.1
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig405A089DB4583625F9FE2553"
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 209.85.214.41
+	protocol="application/pgp-signature"; boundary="X1bOJ3K7DJ5YkBrT"
+Content-Disposition: inline
+In-Reply-To: <5046E6DE.5050907@gmail.com>
+User-Agent: Mutt/1.5.20 (2009-06-14)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-Received-From: 212.85.154.181
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,53 +44,96 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 05 Sep 2012 14:08:54 -0000
+X-List-Received-Date: Wed, 05 Sep 2012 14:37:43 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig405A089DB4583625F9FE2553
-Content-Type: text/plain; charset=UTF-8
+
+--X1bOJ3K7DJ5YkBrT
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-Committed, thanks. Next time please attach ChangeLog entry. It will
-speed up the handling of your patch.
-On 09.07.2012 22:02, Jiri Slaby wrote:
+On Wed, Sep 05, 2012 at 07:45:02AM +0200, Vladimir '=CF=86-coder/phcoder' S=
+erbinenko wrote:
+> > Actually, after some long hours of hacking, it looks like GRUB could
+> > be all what we needed to nail this issue. Have a look at the current
+> > state of affairs [2] if you are interested in the details.
+>=20
+> kexec'ing GRUB for this is an overkill it's much easier to have just a
+> small loop for this. Also note that i386 GRUB is unable to access memory
+> beyond 4G. It's not a problem for loading kernels but is a problem for
+> your application.
 
-> diff --git a/configure.ac b/configure.ac
-> index 3a95b04..5ea7ffe 100644
-> --- a/configure.ac
-> +++ b/configure.ac
-> @@ -242,7 +242,7 @@ fi
->  FONT_SOURCE=3D
-> =20
->  for ext in pcf pcf.gz bdf bdf.gz ttf ttf.gz; do
-> -  for dir in . /usr/src /usr/share/fonts/X11/misc /usr/share/fonts/uni=
-font; do
-> +  for dir in . /usr/src /usr/share/fonts/X11/misc /usr/share/fonts/uni=
-font /usr/share/fonts/uni; do
->      if test -f "$dir/unifont.$ext"; then
->        FONT_SOURCE=3D"$dir/unifont.$ext"
->        break 2
+Thanks for having a look. But I suggest you take 2 more minutes to check
+<https://tails.boum.org/bugs/sdmem_does_not_clear_all_memory/grub/grub-wipe=
+-memory-v2.patch>.
+You will see that memory beyond 4G is zero'ed by setting up PAE and
+moving a window of 32 MB all the way through.
 
+That is why GRUB is of particular interest. It is a small framework that
+gives some support to output a nice progress bar, room for page mapping
+trickery, and APM, ACPI, EFI or other ways to halt the machine.
 
+Similar paging tricks with only Linux userspace code may be doable with
+advanced mmap() usage, but using GRUB looks to work quite well. :)
+
+Adding a 'wipe_memory' command to upstream GRUB would allow users to put
+that in front of their `grub.cfg` and have their memory erased on every
+reboot, without having to care about which operating system they have
+used. This might be a fringe use case, but I can imagine some people
+doing it.
+
+> > Here is how I start qemu after:
+> >=20
+> >     qemu -kernel /tmp/multiboot.img -vga std -m 256
+> >=20
+> > And I get the following error:
+> >=20
+> >     Missing Multiboot memory information
+> >     Aborted.
+> >=20
+> >=20
+>=20
+> qemu has a bug of always putting mbi at 0x9500 even if this location is
+> used by binary.
+
+As GRUB itself will be loaded at 0x8200, I understand why I see a
+corrupted MBI.
+
+I have also noticed that grub4dos will refuse to load a multiboot image
+with an entry point below 0x100000 (1 MB).=20
+
+How difficult do you think it would be to change the current multiboot
+port to use such address instead of the current 0x8200? Would it be a
+changed that could be accepted upstream? As I'd be happy to give it a
+shot, would you have some guidance on which part of the code might need
+to be adjusted?
+=20
+Thanks for your time!
 
 --=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+Ague
 
-
---------------enig405A089DB4583625F9FE2553
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+--X1bOJ3K7DJ5YkBrT
+Content-Type: application/pgp-signature
+Content-Disposition: inline
 
 -----BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.12 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+Version: GnuPG v1.4.10 (GNU/Linux)
 
-iF4EAREKAAYFAlBHXOEACgkQNak7dOguQglZDQD+PD+39ET+UrKjMvyS3oADjkZ5
-K8TD/OIcm9fahzUj/fwA/iaz/mQy1mNHT319pkwJ+CLnozMA/DGalEDJSgjrANGp
-=69qx
+iQIcBAABCgAGBQJQR2OMAAoJEMr7v5HdHbluuA8P/2DYlnD/c8lrEbPKqknSF+fJ
+ct84g8PJRI/+RqabfsWY5wQUlBnVubT3fSKXkWiF7HNx+wOelRLUaypwsecVmmMx
+QEaRTxxOXpQ7+dYGqhO+L+jIEZ0QYcaBRHzle7pgDEjPA6tjDNBXnOc65xtR2MHo
+C4+TRuLDYfRv3CmPVjwlkS7+LU26t2YJfxKTjKgFLYs5RvF9GmwxeYdx+SxGWdOv
+LpegwNzM2Y4BnbqgNJvYLHvx9eT+/oAAmRz+3vysuT4P30xxTFr4FiBKkLu1Y2qW
+BztzYOdpSV+HbzZER+MDx73qeHRLqfsezuD8OXIe/Qfdn9H3ibREkmIUHZsuMpgv
+WCGZAJUvKrlmpOjtCWAy+Z/b9cWCzbPSBiO2AWlBQhaOLMWllDn9mhqnmmfmlF94
+i4IIMi4a33SsHm84hwuVAqGX9kF5fZ+C9mFrseETj38138QAqi8h2vYatOK4bKmU
+StQujxpsiWbCS0g0n+NugPw3G38UoeVoTECLlsnQ+gJZAOuU4wicOU3oeJg/Ppf9
+WO4q5OE7XV3qbJQiUNvwQG5Mx8s6ASnzqZYJI6/dvRiR1lPTDo1X3lQhLpQCwWfE
+OojZrDGmpJE3BfucAVq5LGN0CPMb6CtErMWnPTdFGylc8yjdSYGcD6KI/htNabEf
+hOIMy/d20KCWpSYHfR0T
+=0lq3
 -----END PGP SIGNATURE-----
 
---------------enig405A089DB4583625F9FE2553--
+--X1bOJ3K7DJ5YkBrT--
 
