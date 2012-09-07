@@ -1,43 +1,45 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1T9shl-0004QG-PZ
-	for mharc-grub-devel@gnu.org; Fri, 07 Sep 2012 03:10:17 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:56028)
+	id 1T9uaO-00080Z-P0
+	for mharc-grub-devel@gnu.org; Fri, 07 Sep 2012 05:10:48 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:52935)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arnout.vandecappelle@essensium.com>)
-	id 1T9she-0004P3-4k
-	for grub-devel@gnu.org; Fri, 07 Sep 2012 03:10:15 -0400
+	(envelope-from <mchang.novell@gmail.com>) id 1T9uaH-0007ho-3l
+	for grub-devel@gnu.org; Fri, 07 Sep 2012 05:10:45 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arnout.vandecappelle@essensium.com>)
-	id 1T9shc-0007K5-CX
-	for grub-devel@gnu.org; Fri, 07 Sep 2012 03:10:10 -0400
-Received: from 132.79-246-81.adsl-static.isp.belgacom.be
-	([81.246.79.132]:45636 helo=viper.mind.be)
+	(envelope-from <mchang.novell@gmail.com>) id 1T9uaA-0003no-TX
+	for grub-devel@gnu.org; Fri, 07 Sep 2012 05:10:41 -0400
+Received: from mail-vb0-f41.google.com ([209.85.212.41]:35287)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arnout.vandecappelle@essensium.com>)
-	id 1T9shc-00076W-60
-	for grub-devel@gnu.org; Fri, 07 Sep 2012 03:10:08 -0400
-Received: from [172.16.2.6] by viper.mind.be with esmtp (Exim 4.69)
-	(envelope-from <arnout.vandecappelle@essensium.com>)
-	id 1T9shS-0001ZN-3m; Fri, 07 Sep 2012 09:10:00 +0200
-Message-ID: <5048E07A.4080204@essensium.com>
-Date: Thu, 06 Sep 2012 19:42:18 +0200
-From: Arnout Vandecappelle <arnout.vandecappelle@essensium.com>
-Organization: Essensium/Mind
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:10.0.6esrpre) Gecko/20120817 Icedove/10.0.6
-MIME-Version: 1.0
-To: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-Subject: Re: [PATCH] grub-setup: make it possible to specify the root device
-References: <1346769168-28089-1-git-send-email-arnout@mind.be>
-	<50463187.1090303@gmail.com> <50464C0E.9010707@essensium.com>
-	<5046DD63.4010700@gmail.com>
-In-Reply-To: <5046DD63.4010700@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-X-Received-From: 81.246.79.132
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
+	(envelope-from <mchang.novell@gmail.com>) id 1T9uaA-0003nd-NV
+	for grub-devel@gnu.org; Fri, 07 Sep 2012 05:10:34 -0400
+Received: by vbkv13 with SMTP id v13so3361236vbk.0
+	for <grub-devel@gnu.org>; Fri, 07 Sep 2012 02:10:34 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=sender:from:to:cc:subject:date:message-id:x-mailer;
+	bh=2uj+/z/6dYczW/msSZgTCetw7bbEr5p+5eLq0J+Zyws=;
+	b=VhSqWAjhUe48JWEB7a51PzcSYoktyRwuQ0KOQRZ80WtcIP3vZB2E/aASdDM333RZ2H
+	Ec06Oq8EGug4MUFiidhlFuvQ/m2lmHWptnFSmQ6RYUjVRL+jt0PJYCFr1XsnLjjIuakY
+	8mPEagN0XPd96As3BMgvQvPp+vb9ksIOfkDLwi/j2vTE3QUwZwueV4ovccvcsozWEsy2
+	Ey9hIND0ylUY18e8VnlcoQ6JVHLGqpfeMfdumGpGHfB/cxdmJ6x4LLYsZdUEA8nXXAi2
+	MZEre2Tg8YTe6GY6tdUNIvLnTm85UA3iYYz4hjiVGAQNmNLQMMJ7jiBnBxu9w5TwKiJ1
+	oQwQ==
+Received: by 10.221.2.2 with SMTP id ns2mr6200992vcb.74.1347009034022;
+	Fri, 07 Sep 2012 02:10:34 -0700 (PDT)
+Received: from localhost.localdomain ([130.57.30.250])
+	by mx.google.com with ESMTPS id da9sm3143746vdc.11.2012.09.07.02.10.31
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Fri, 07 Sep 2012 02:10:33 -0700 (PDT)
+Sender: =?UTF-8?B?5by15paH6I+v?= <mchang.novell@gmail.com>
+From: Michael Chang <mchang@suse.com>
+To: grub-devel@gnu.org
+Subject: [PATCH 1/2] Fix terminal-box not displaying background
+Date: Fri,  7 Sep 2012 17:08:14 +0800
+Message-Id: <1347008895-30048-1-git-send-email-mchang@suse.com>
+X-Mailer: git-send-email 1.7.3.4
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 209.85.212.41
+Cc: Michael Chang <mchang@suse.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -50,51 +52,134 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 07 Sep 2012 07:10:16 -0000
+X-List-Received-Date: Fri, 07 Sep 2012 09:10:46 -0000
 
+This patch fixes the terminal-box's background (center image) not
+update with terminal window's dirty area updates. If black is set
+as font's background color, as it is designated as transparent
+color, the terminal-box background will be displayed instead of
+black color.
 
+This makes terminal windows's background theme-able.
 
-On 09/05/12 07:04, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
-> On 04.09.2012 20:44, Arnout Vandecappelle wrote:
->
-[snip]
->>   I want to create an image file without superuser access.  So I can't mount
->> a loopback device, so the grub directory is not actually inside the image:
->> it's the directory from which the target filesystem is created.
->>
->>   If there's another way to do that, I'd be glad to hear it.
->>
->
-> grub-mkrescue
+Signed-off-by: Michael Chang <mchang@suse.com>
+---
+ grub-core/gfxmenu/view.c       |    2 ++
+ grub-core/gfxmenu/widget-box.c |    7 +++++++
+ grub-core/term/gfxterm.c       |   15 ++++++++++++++-
+ include/grub/gfxterm.h         |    1 +
+ include/grub/gfxwidgets.h      |    1 +
+ 5 files changed, 25 insertions(+), 1 deletions(-)
 
-  Sorry, I should have set: I want to create an *ext4* image file.  grub-mkrescue
-only makes an iso image and doesn't let me choose a partitioning.  I did look
-at patching grub-mkrescue first, but that just relies on xorriso to do the
-heavy lifting so that doesn't help.
-
-  Granted, I could just dd the grub image into the mbr, but I wasn't entirely sure
-how to do that and this patch was simpler.
-
-
->>   By the way, I'm also thinking about patching the build infrastructure
->> to support building a cross-installer (e.g. grub-mkimage as an x86
->> executable
->> but cross-compiling lib/grub/powerpc-ieee1275/*).  Is there an interest for
->> that?
->
-> Long since done. It's also use for automated tests.
-
-  Yeah, cool!  I didn't know I had to supply TARGET_CC - some other configures
-use CC_FOR_BUILD - hence the confusion.  Thanks!
-
-  Regards,
-  Arnout
+diff --git a/grub-core/gfxmenu/view.c b/grub-core/gfxmenu/view.c
+index 9023fd3..81c696d 100644
+--- a/grub-core/gfxmenu/view.c
++++ b/grub-core/gfxmenu/view.c
+@@ -356,6 +356,8 @@ grub_gfxmenu_draw_terminal_box (void)
+   term_box->draw (term_box,
+ 		  term_rect.x - term_box->get_left_pad (term_box),
+ 		  term_rect.y - term_box->get_top_pad (term_box));
++
++  bitmap_hook = term_box->get_center_scaled_pixmap(term_box);
+ }
+ 
+ static void
+diff --git a/grub-core/gfxmenu/widget-box.c b/grub-core/gfxmenu/widget-box.c
+index 18e2ef4..fe1a1ee 100644
+--- a/grub-core/gfxmenu/widget-box.c
++++ b/grub-core/gfxmenu/widget-box.c
+@@ -172,6 +172,12 @@ set_content_size (grub_gfxmenu_box_t self,
+     return;
+ }
+ 
++static struct grub_video_bitmap*
++get_center_scaled_pixmap (grub_gfxmenu_box_t self)
++{
++  return (self->scaled_pixmaps[BOX_PIXMAP_CENTER]);
++}
++
+ static int
+ get_border_width (grub_gfxmenu_box_t self)
+ {
+@@ -329,6 +335,7 @@ grub_gfxmenu_create_box (const char *pixmaps_prefix,
+ 
+   box->draw = draw;
+   box->set_content_size = set_content_size;
++  box->get_center_scaled_pixmap = get_center_scaled_pixmap;
+   box->get_border_width = get_border_width;
+ 
+   box->get_left_pad = get_left_pad;
+diff --git a/grub-core/term/gfxterm.c b/grub-core/term/gfxterm.c
+index c995b84..ecb8e22 100644
+--- a/grub-core/term/gfxterm.c
++++ b/grub-core/term/gfxterm.c
+@@ -111,6 +111,7 @@ struct grub_gfxterm_window
+ 
+ static struct grub_video_render_target *render_target;
+ void (*grub_gfxterm_decorator_hook) (void) = NULL;
++struct grub_video_bitmap *bitmap_hook = NULL;
+ static struct grub_gfxterm_window window;
+ static struct grub_virtual_screen virtual_screen;
+ static grub_gfxterm_repaint_callback_t repaint_callback;
+@@ -347,6 +348,7 @@ grub_gfxterm_fullscreen (void)
+     font_name = "";   /* Allow fallback to any font.  */
+ 
+   grub_gfxterm_decorator_hook = NULL;
++  bitmap_hook = NULL;
+ 
+   return grub_gfxterm_set_window (GRUB_VIDEO_RENDER_TARGET_DISPLAY,
+ 				  0, 0, mode_info.width, mode_info.height,
+@@ -425,6 +427,17 @@ redraw_screen_rect (unsigned int x, unsigned int y,
+                            (unsigned *) &saved_view.height);
+   grub_video_set_viewport (window.x, window.y, window.width, window.height);
+ 
++  if (bitmap_hook)
++    {
++      /* Render bitmap as background.  */
++      grub_video_blit_bitmap (bitmap_hook, GRUB_VIDEO_BLIT_REPLACE, x, y,
++                              x - virtual_screen.offset_x,
++                              y - virtual_screen.offset_y,
++                              width, height);
++      blend_text_bg = 1;
++
++    }
++
+   if (bitmap)
+     {
+       /* Render bitmap as background.  */
+@@ -472,7 +485,7 @@ redraw_screen_rect (unsigned int x, unsigned int y,
+ 	  grub_video_fill_rect (color, x, ty, width, h);
+         }
+     }
+-  else
++  else if (!bitmap_hook)
+     {
+       /* Render background layer.  */
+       color = virtual_screen.bg_color_display;
+diff --git a/include/grub/gfxterm.h b/include/grub/gfxterm.h
+index 3fc8d92..61e001a 100644
+--- a/include/grub/gfxterm.h
++++ b/include/grub/gfxterm.h
+@@ -38,5 +38,6 @@ void grub_gfxterm_set_repaint_callback (grub_gfxterm_repaint_callback_t func);
+ void EXPORT_FUNC (grub_gfxterm_schedule_repaint) (void);
+ 
+ extern void (*EXPORT_VAR (grub_gfxterm_decorator_hook)) (void);
++extern struct grub_video_bitmap *EXPORT_VAR(bitmap_hook);
+ 
+ #endif /* ! GRUB_GFXTERM_HEADER */
+diff --git a/include/grub/gfxwidgets.h b/include/grub/gfxwidgets.h
+index 8ce666c..9cecf0e 100644
+--- a/include/grub/gfxwidgets.h
++++ b/include/grub/gfxwidgets.h
+@@ -36,6 +36,7 @@ struct grub_gfxmenu_box
+   void (*draw) (grub_gfxmenu_box_t self, int x, int y);
+   void (*set_content_size) (grub_gfxmenu_box_t self,
+                             int width, int height);
++  struct grub_video_bitmap* (*get_center_scaled_pixmap) (grub_gfxmenu_box_t self);
+   int (*get_border_width) (grub_gfxmenu_box_t self);
+   int (*get_left_pad) (grub_gfxmenu_box_t self);
+   int (*get_top_pad) (grub_gfxmenu_box_t self);
 -- 
-Arnout Vandecappelle             arnout dot vandecappelle at essensium dot com
-Senior Embedded Software Architect . . +32-16-286540 . +32-478-010353 (mobile)
-Essensium, Mind division . . . . . . . . . . . . . . . . . http://www.mind.be
-G.Geenslaan 9, 3001 Leuven, Belgium . . . . . . . . BE 872 984 063 RPR Leuven
-LinkedIn profile: http://www.linkedin.com/in/arnoutvandecappelle
-GPG fingerprint: 31BB CF53 8660 6F88 345D 54CC A836 5879 20D7 CF43
+1.7.3.4
 
 
