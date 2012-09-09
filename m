@@ -1,35 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1TApCQ-0006Lu-PX
-	for mharc-grub-devel@gnu.org; Sun, 09 Sep 2012 17:37:50 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:33808)
+	id 1TApKY-0000sS-Ca
+	for mharc-grub-devel@gnu.org; Sun, 09 Sep 2012 17:46:14 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:53000)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <pushbx@38.de>) id 1TApCO-0006KZ-44
-	for grub-devel@gnu.org; Sun, 09 Sep 2012 17:37:49 -0400
+	(envelope-from <survey.response@live.com>) id 1TAjMV-0003Ya-NS
+	for grub-devel@gnu.org; Sun, 09 Sep 2012 11:23:53 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <pushbx@38.de>) id 1TApCM-00077x-KQ
-	for grub-devel@gnu.org; Sun, 09 Sep 2012 17:37:48 -0400
-Received: from mail.38.de ([81.209.249.38]:55108)
-	by eggs.gnu.org with esmtp (Exim 4.71) (envelope-from <pushbx@38.de>)
-	id 1TApCM-00077o-Al
-	for grub-devel@gnu.org; Sun, 09 Sep 2012 17:37:46 -0400
-Received: from dslb-084-062-006-140.pools.arcor-ip.net ([84.62.6.140]
-	helo=isor) by mail.38.de with esmtpsa (TLSv1:AES256-SHA:256)
-	(Exim 4.77) (envelope-from <pushbx@38.de>) id 1TApCK-0005YP-2S
-	for grub-devel@gnu.org; Sun, 09 Sep 2012 23:37:44 +0200
-Content-Type: text/plain; charset=utf-8; format=flowed; delsp=yes
-To: "The development of GNU GRUB" <grub-devel@gnu.org>
-Subject: Re: [PATCH] Improve FreeDOS direct loading support compatibility.
-References: <op.wgpbisbv6p67p9@isor> <4FF82A25.9070504@gmail.com>
-	<op.wg4chy1a6p67p9@isor> <504CF2E4.7070705@gmail.com>
-Date: Sun, 09 Sep 2012 23:37:45 +0200
+	(envelope-from <survey.response@live.com>) id 1TAjMU-0005CF-AI
+	for grub-devel@gnu.org; Sun, 09 Sep 2012 11:23:51 -0400
+Received: from col0-omc2-s11.col0.hotmail.com ([65.55.34.85]:61070)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <survey.response@live.com>) id 1TAjMU-0005AP-1W
+	for grub-devel@gnu.org; Sun, 09 Sep 2012 11:23:50 -0400
+Received: from COL111-W59 ([65.55.34.73]) by col0-omc2-s11.col0.hotmail.com
+	with Microsoft SMTPSVC(6.0.3790.4675); 
+	Sun, 9 Sep 2012 08:23:49 -0700
+Message-ID: <COL111-W5918EC97EB7D012F60EC1890AD0@phx.gbl>
+Content-Type: multipart/alternative;
+	boundary="_ac979169-d96a-4e3f-86c9-d8ccb06886d0_"
+X-Originating-IP: [96.242.240.15]
+From: Survey Response <survey.response@live.com>
+To: <arbiel.perlacremaz@laposte.net>, <grub-devel@gnu.org>
+Subject: RE: RE : Full Disk Encryption (including
+Date: Sun, 9 Sep 2012 08:23:48 -0700
+Importance: Normal
+In-Reply-To: <5hafxin601eeac13md39jisn.1347194040233@email.android.com>
+References: <5hafxin601eeac13md39jisn.1347194040233@email.android.com>
 MIME-Version: 1.0
-Content-Transfer-Encoding: Quoted-Printable
-From: "C. Masloch" <pushbx@38.de>
-Message-ID: <op.wkd007q46p67p9@isor>
-In-Reply-To: <504CF2E4.7070705@gmail.com>
-User-Agent: Opera Mail/12.02 (Win32)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
-X-Received-From: 81.209.249.38
+X-OriginalArrivalTime: 09 Sep 2012 15:23:49.0126 (UTC)
+	FILETIME=[1C69EA60:01CD8E9F]
+X-detected-operating-system: by eggs.gnu.org: Windows 2000 SP4, XP SP1+
+X-Received-From: 65.55.34.85
+X-Mailman-Approved-At: Sun, 09 Sep 2012 17:46:12 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -42,161 +44,174 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 09 Sep 2012 21:37:49 -0000
+X-List-Received-Date: Sun, 09 Sep 2012 15:23:53 -0000
 
-On 2012-09-09 21:49 +0200, Vladimir '=CF=86-coder/phcoder' Serbinenko wr=
-ote:
+--_ac979169-d96a-4e3f-86c9-d8ccb06886d0_
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 
->> +  {
->> +    grub_relocator_chunk_t ch;
->> +    err =3D grub_relocator_alloc_chunk_addr (rel, &ch,  =
 
->> GRUB_FREEDOS_BPB_ADDR,
->> +					   GRUB_DISK_SECTOR_SIZE);
->
-> I don't understand this. Shouldn't it be at 0x7c00 ?
+Hi Arbiel=2C
+The isofile is set with the leading "/" . The problem appears to be caused =
+by the fact that the system devices are not created at the time the kernel =
+is loaded. The LUKS partition appears to be decrypted=2C since I can list t=
+he ISO folder under (crypt0)=2C but there is no equivalent device under /de=
+v that I can pass to the linux command.
+Thanks=2CSteve
 
-This is intended to be at 0x27a00, not 0x7c00. GRUB_FREEDOS_BPB_ADDR  =
+Date: Sun=2C 9 Sep 2012 14:38:12 +0200
+Subject: RE : Full Disk Encryption (including
+From: arbiel.perlacremaz@laposte.net
+To: survey.response@live.com=3B grub-devel@gnu.org
 
-should evaluate to 0x27a00. I'll try to explain the reasoning for this -=
-  =
+Hi
+Did'nt you forget a "/" between the disk's UUID and the variable holding th=
+e file name in the linux command ?
+Arbiel
 
-if any of the following is unclear, please feel free to ask for  =
 
-clarification. Sorry that it's so verbose; I suggest you read the summar=
-y  =
 
-first if you prefer.
+Envoy=E9 depuis Samsung Galaxy Note=20
+Survey Response <survey.response@live.com> a =E9crit :
 
--
+Hi=2C
+On my USB drive=2C I have encrypted the entire disk as a single LUKS encryp=
+ted partition. I have the grub files on this partition with an ISO image fo=
+r a Debian-live based distribution. I compiled Grub 2.00 with the necessary=
+ crypto modules and left a larger embedding zone before the first LUKS part=
+ition to accommodate the larger second-stage bootloader (my core.img is abo=
+ut 44K). When I boot off this USB drive=2C GRUB asks me the password initia=
+lly for the encrypted drive and then gets to the point where it brings up t=
+he menu=2C but I couldn't get it to load the kernel since I need to pass th=
+e kernel the system device for the ISO image (the live-media and fromiso bo=
+ot parameters below) and I notice that the devices are not available at the=
+ time of loading the kernel (or later=2C for that matter). Can somebody hel=
+p me figure out what I am doing wrong? Would be much obliged=2C since I hav=
+e been spending some time trying to figure this out.
+Here is my grub.cfg
+menuentry 'FDE Live' {                set isofile=3D"/ISOs/linux.iso"
+        # The UUID for the encrypted LUKS partition as obtained by running =
+blkid        set encryptedfs_uuid=3D"377da6816e9a4c7092ae9016a719d04d"=20
+        # The UUID for the decrypted ext4 fs in the LUKS partition        s=
+et decryptedfs_uuid=3D"a8604976-269b-4ab1-8ecc-63960f60f008"
+        insmod part_msdos        insmod loopback        insmod iso9660     =
+   insmod cryptodisk        insmod luks
+        echo 'Mounting encrypted disk ...'         cryptomount -u ${encrypt=
+edfs_uuid}
+        echo 'Searching for the root fs in the decrypted fs...'        set =
+root=3D(cryptouuid/${encryptedfs_uuid})        search --no-floppy --fs-uuid=
+ --set=3Droot ${decryptedfs_uuid}
+        echo 'Setting up a loopback device to the CD image'        loopback=
+ loop $root/$isofile        set root=3Dloop
+        echo 'Loading Linux Kernel ...'        linux  /live/vmlinuz boot=3D=
+live live-media=3D/dev/disk/by-uuid/${decryptedfs_uuid} fromiso=3D/dev/disk=
+/by-uuid/${decryptedfs_uuid}$isofile initrd=3D/live/initrd.img config debug=
+ video=3D640x480 fbcon=3Dscrollback:128
+        echo 'Loading initial ramdisk ...'        initrd /live/initrd.img}
+From the debugging output on the console=2C I see that /dev/disk/by-uuid/a8=
+604976-269b-4ab1-8ecc-63960f60f008 (the decryptedfs_uuid) does not exist at=
+ the time the linux kernel is being loaded. I can access this folder from t=
+he grub command line using the Grub drive (cyrptuuid/377da6816e9a4c7092ae90=
+16a719d04d)/ISOs/linux.iso=2C but I need to be able to reference this in a =
+way the linux kernel would understand.
+Once again=2C thanks for any help. Pardon any newbie mistakes I may be maki=
+ng. It's a learning experience for me and I am hoping this would be a good =
+exercise in understanding how it all works.
+Thanks=2CSteve 		 	   		   		 	   		  =
 
-The FreeDOS kernel's original boot loader (boot/boot.asm in the kernel's=
-  =
+--_ac979169-d96a-4e3f-86c9-d8ccb06886d0_
+Content-Type: text/html; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 
-repo) first relocates itself to linear address 2_7A00h (formed as  =
+<html>
+<head>
+<style><!--
+.hmmessage P
+{
+margin:0px=3B
+padding:0px
+}
+body.hmmessage
+{
+font-size: 10pt=3B
+font-family:Tahoma
+}
+--></style></head>
+<body class=3D'hmmessage'><div dir=3D'ltr'>
+<div>Hi Arbiel=2C</div><div><br></div>The isofile is set with the leading "=
+/" . The problem appears to be caused by the fact that the system devices a=
+re not created at the time the kernel is loaded. The LUKS partition appears=
+ to be decrypted=2C since I can list the ISO folder under (crypt0)=2C but t=
+here is no equivalent device under /dev that I can pass to the linux comman=
+d.<div><br></div><div>Thanks=2C</div><div>Steve</div><div><br><br><div><div=
+ id=3D"SkyDrivePlaceholder"></div><hr id=3D"stopSpelling">Date: Sun=2C 9 Se=
+p 2012 14:38:12 +0200<br>Subject: RE : Full Disk Encryption (including<br>F=
+rom: arbiel.perlacremaz@laposte.net<br>To: survey.response@live.com=3B grub=
+-devel@gnu.org<br><br><div>Hi</div><div><br></div><div>Did'nt you forget a =
+"/" between the disk's UUID and the variable holding the file name in the l=
+inux command ?</div><div><br></div><div>Arbiel</div><div><br></div><div><br=
+></div><div><br></div><div><br></div><div><div style=3D"font-size:75%=3Bcol=
+or:#575757">Envoy=E9 depuis Samsung Galaxy Note</div></div> <br>Survey Resp=
+onse &lt=3Bsurvey.response@live.com&gt=3B a =E9crit :<br><div dir=3D"ltr">
+Hi=2C<div><br></div><div>On my USB drive=2C I have encrypted the entire dis=
+k as a single LUKS encrypted partition. I have the grub files on this parti=
+tion with an ISO image for a Debian-live based distribution. I compiled Gru=
+b 2.00 with the necessary crypto modules and left a larger embedding zone b=
+efore the first LUKS partition to&nbsp=3Baccommodate&nbsp=3Bthe larger seco=
+nd-stage bootloader (my core.img is about 44K). When I boot off this USB dr=
+ive=2C GRUB asks me the password initially for the encrypted drive and then=
+ gets to the point where it brings up the menu=2C but I couldn't get it to =
+load the kernel since I need to pass the kernel the system device for the I=
+SO image (the live-media and fromiso boot parameters below) and I notice th=
+at the devices are not available at the time of loading the kernel (or late=
+r=2C for that matter). Can somebody help me figure out what I am doing wron=
+g? Would be much obliged=2C since I have been spending some time trying to =
+figure this out.</div><div><br></div><div>Here is my grub.cfg</div><div><br=
+></div><div><div>menuentry 'FDE Live' {</div><div><span style=3D"font-size:=
+10pt">&nbsp=3B &nbsp=3B &nbsp=3B &nbsp=3B&nbsp=3B</span></div><div>&nbsp=3B=
+ &nbsp=3B &nbsp=3B &nbsp=3B set isofile=3D"/ISOs/linux.iso"</div><div><br><=
+/div><div>&nbsp=3B &nbsp=3B &nbsp=3B &nbsp=3B # The UUID for the encrypted =
+LUKS partition as obtained by running blkid</div><div>&nbsp=3B &nbsp=3B &nb=
+sp=3B &nbsp=3B set encryptedfs_uuid=3D"377da6816e9a4c7092ae9016a719d04d"&nb=
+sp=3B</div><div><br></div><div>&nbsp=3B &nbsp=3B &nbsp=3B &nbsp=3B # The UU=
+ID for the decrypted ext4 fs in the LUKS partition</div><div>&nbsp=3B &nbsp=
+=3B &nbsp=3B &nbsp=3B set decryptedfs_uuid=3D"a8604976-269b-4ab1-8ecc-63960=
+f60f008"</div><div><br></div><div>&nbsp=3B &nbsp=3B &nbsp=3B &nbsp=3B insmo=
+d part_msdos</div><div>&nbsp=3B &nbsp=3B &nbsp=3B &nbsp=3B insmod loopback<=
+/div><div>&nbsp=3B &nbsp=3B &nbsp=3B &nbsp=3B insmod iso9660</div><div>&nbs=
+p=3B &nbsp=3B &nbsp=3B &nbsp=3B insmod cryptodisk</div><div>&nbsp=3B &nbsp=
+=3B &nbsp=3B &nbsp=3B insmod luks</div><div><br></div><div>&nbsp=3B &nbsp=
+=3B &nbsp=3B &nbsp=3B echo 'Mounting encrypted disk ...'&nbsp=3B</div><div>=
+&nbsp=3B &nbsp=3B &nbsp=3B &nbsp=3B cryptomount -u ${encryptedfs_uuid}</div=
+><div><br></div><div>&nbsp=3B &nbsp=3B &nbsp=3B &nbsp=3B echo 'Searching fo=
+r the root fs in the decrypted fs...'</div><div>&nbsp=3B &nbsp=3B &nbsp=3B =
+&nbsp=3B set root=3D(cryptouuid/${encryptedfs_uuid})</div><div>&nbsp=3B &nb=
+sp=3B &nbsp=3B &nbsp=3B search --no-floppy --fs-uuid --set=3Droot ${decrypt=
+edfs_uuid}</div><div><br></div><div>&nbsp=3B &nbsp=3B &nbsp=3B &nbsp=3B ech=
+o 'Setting up a loopback device to the CD image<span style=3D"font-size:10p=
+t">'</span></div><div>&nbsp=3B &nbsp=3B &nbsp=3B &nbsp=3B loopback loop $ro=
+ot/$isofile</div><div>&nbsp=3B &nbsp=3B &nbsp=3B &nbsp=3B set root=3Dloop</=
+div></div><div><br></div><div><div>&nbsp=3B &nbsp=3B &nbsp=3B &nbsp=3B echo=
+ 'Loading Linux Kernel ...'</div><div>&nbsp=3B &nbsp=3B &nbsp=3B &nbsp=3B l=
+inux &nbsp=3B/live/vmlinuz boot=3Dlive live-media=3D/dev/disk/by-uuid/${dec=
+ryptedfs_uuid} fromiso=3D/dev/disk/by-uuid/${decryptedfs_uuid}$isofile init=
+rd=3D/live/initrd.img config debug video=3D640x480 fbcon=3Dscrollback:128</=
+div><div><br></div><div>&nbsp=3B &nbsp=3B &nbsp=3B &nbsp=3B echo 'Loading i=
+nitial ramdisk ...'</div><div>&nbsp=3B &nbsp=3B &nbsp=3B &nbsp=3B initrd /l=
+ive/initrd.img</div><div>}</div></div><div><br></div><div>From the debuggin=
+g output on the console=2C I see that /dev/disk/by-uuid/<span style=3D"font=
+-size:10pt">a8604976-269b-4ab1-8ecc-63960f60f008 (the decryptedfs_uuid) doe=
+s not exist at the time the linux kernel is being loaded. I can access this=
+ folder from the grub command line using the Grub drive (cyrptuuid/</span><=
+span style=3D"font-size:10pt">377da6816e9a4c7092ae9016a719d04d)/ISOs/linux.=
+iso=2C but I need to be able to reference this in a way the linux kernel wo=
+uld understand.</span></div><div><span style=3D"font-size:10pt"><br></span>=
+</div><div>Once again=2C thanks for any help. Pardon any newbie mistakes I =
+may be making. It's a learning experience for me and I am hoping this would=
+ be a good exercise in understanding how it all works.</div><div><br></div>=
+<div>Thanks=2C</div><div>Steve</div> 		 	   		  </div></div></div> 		 	   	=
+	  </div></body>
+</html>=
 
-segmented destination address 1FE0h:7C00h, the segmented source address =
- =
-
-being 0000h:7C00h). This is an adjustment from other/earlier loaders tha=
-t  =
-
-left the (boot sector) loader at (linear) 0_7C00h and thus restricted th=
-e  =
-
-next stage* to be loaded from disk to about 29 KiB, if it is to be loade=
-d  =
-
-into contiguous space starting at a lower address (used to be 0_0700h, n=
-ow  =
-
-0_0600h for current FreeDOS kernel releases). With this adjustment, the =
- =
-
-limit is increased to about 157 KiB.
-
-[* Earlier DOS-C (ie FreeDOS kernel) releases loaded a subsequent IPL  =
-
-stage first, possibly motivated by this ca. 29 KiB limit as well. Curren=
-t  =
-
-FreeDOS kernel releases typically directly load the whole kernel.]
-
-In principle, GRUB could of course write the BPB anywhere up to the top =
-of  =
-
-"conventional memory" (below A_0000h, or below an EBDA if present there)=
-  =
-
-and incidentally raise the file size limit. (Or potentially the kernel  =
-
-could be loaded to eg 0_8000h with the BPB placed somewhere below that, =
- =
-
-also raising the file size limit - however 0_0600h is clearly documented=
-  =
-
-as the canonical load address of the current protocol and the kernel mig=
-ht  =
-
-rely on it.)
-
-However, various programs might assume that the FreeDOS load protocol  =
-
-places the BPB at exactly 2_7A00h (with ss:bp and ds:bp specifying  =
-
-1FE0h:7C00h). I don't know whether the current kernel itself relies on  =
-
-this. I'm aware that at least MetaBoot** does search at that particular =
- =
-
-(linear) address, so placing the BPB/sector there is necessary (though n=
-ot  =
-
-sufficient) for it. (MetaBoot's only purpose is to reload a different  =
-
-next-stage file, hence loading it from GRUB isn't important because GRUB=
-  =
-
-can instead directly load the desired next-stage file. I merely mentione=
-d  =
-
-MetaBoot for its assumption that this particular position is implied by =
- =
-
-the load protocol.)
-
-[** MetaBoot belongs to the MetaKern loader for FreeDOS, developed by  =
-
-FreeDOS kernel maintainer Eric Auer. It is covered by the GPL 2 with an =
- =
-
-additional loading exception/permission, and distributed as part of  =
-
-FreeDOS.]
-
-In addition, arguably there is little use in raising the file size limit=
-  =
-
-above what the original loader can work with. This differs from my  =
-
-opinion, but might be a relevant view for GRUB to consider.
-
--
-
-So, summing it all up, the resulting 2_7A00h address of the BPB is to mo=
-st  =
-
-closely mimic the original loader, which arrived there to partially rais=
-e  =
-
-a limit caused by that loader's size constraints (from the original 29 K=
-iB  =
-
-limit to 157 KiB). That level of compatibility might be unnecessary (for=
-  =
-
-the kernel itself), but apart from reproducing the original's more recen=
-t  =
-
-file size limit there is no harm in it.
-
-Note that in GRUB's ntldr.c, the BPB is written at 0_7C00h and no  =
-
-equivalent file size limit exists because the next stage (NTLDR) file is=
-  =
-
-loaded starting at a higher address, 2_0000h.
-
-> Do you plan to contribute more? If so I'd prefer to make you sign a
-> copyright assignment, otherwise this patch can go in, once it's clear
-> with addresses.
-
-I could gladly sign an assignment, however I don't yet plan to contribut=
-e  =
-
-more.
-
-Regards,
-Chris Masloch
+--_ac979169-d96a-4e3f-86c9-d8ccb06886d0_--
 
