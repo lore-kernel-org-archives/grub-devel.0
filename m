@@ -1,55 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1TAnXw-0005OD-NP
-	for mharc-grub-devel@gnu.org; Sun, 09 Sep 2012 15:51:56 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:55512)
+	id 1TApCQ-0006Lu-PX
+	for mharc-grub-devel@gnu.org; Sun, 09 Sep 2012 17:37:50 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:33808)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1TAnXu-0005Nx-9e
-	for grub-devel@gnu.org; Sun, 09 Sep 2012 15:51:55 -0400
+	(envelope-from <pushbx@38.de>) id 1TApCO-0006KZ-44
+	for grub-devel@gnu.org; Sun, 09 Sep 2012 17:37:49 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1TAnXr-0002od-Ip
-	for grub-devel@gnu.org; Sun, 09 Sep 2012 15:51:54 -0400
-Received: from mail-wi0-f171.google.com ([209.85.212.171]:51424)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1TAnXr-0002oQ-Br
-	for grub-devel@gnu.org; Sun, 09 Sep 2012 15:51:51 -0400
-Received: by wibhq4 with SMTP id hq4so1175562wib.12
-	for <grub-devel@gnu.org>; Sun, 09 Sep 2012 12:51:50 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	bh=0Si1kvDJdqxLnbeU1T5nBuPUx5LpbWOShisvvwrmoB0=;
-	b=HtujLLimy8+lsmhF+WzYIQgtkSBw6xAEzWZEXFQQkf2qZ6Q9PcxWVPOol2exfCQJGE
-	IleTkJnPn9XHadGxccWa9+cGKPEXDH8VeYtxgF8Uv/7e9UIfh9EvVF+8pFGKkgIWZJgh
-	yfMcli86wfrzctzMShiYyn7lToEuNi/jxUFL0WgrujDn9+eiHce0wYm21YzZrra3ez30
-	uyd+xetLmXjzpAPYikdZugtm9F25e2nz4YzV+l5xmwok+Z5o0x65AB8aGdGBi2Ne3JzK
-	DnqA4v0h9WgKeDLQy1dJUtcK4GLEtwFZJ0I0iWduLPJw29mWqvaP52YH4OP/M97Exc+e
-	5ZaQ==
-Received: by 10.180.14.8 with SMTP id l8mr12091151wic.6.1347220310507;
-	Sun, 09 Sep 2012 12:51:50 -0700 (PDT)
-Received: from debian.x201.phnet (21-233.197-178.cust.bluewin.ch.
-	[178.197.233.21])
-	by mx.google.com with ESMTPS id cl8sm13080374wib.10.2012.09.09.12.51.48
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Sun, 09 Sep 2012 12:51:49 -0700 (PDT)
-Message-ID: <504CF352.6000409@gmail.com>
-Date: Sun, 09 Sep 2012 21:51:46 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:10.0.6esrpre) Gecko/20120817 Icedove/10.0.6
+	(envelope-from <pushbx@38.de>) id 1TApCM-00077x-KQ
+	for grub-devel@gnu.org; Sun, 09 Sep 2012 17:37:48 -0400
+Received: from mail.38.de ([81.209.249.38]:55108)
+	by eggs.gnu.org with esmtp (Exim 4.71) (envelope-from <pushbx@38.de>)
+	id 1TApCM-00077o-Al
+	for grub-devel@gnu.org; Sun, 09 Sep 2012 17:37:46 -0400
+Received: from dslb-084-062-006-140.pools.arcor-ip.net ([84.62.6.140]
+	helo=isor) by mail.38.de with esmtpsa (TLSv1:AES256-SHA:256)
+	(Exim 4.77) (envelope-from <pushbx@38.de>) id 1TApCK-0005YP-2S
+	for grub-devel@gnu.org; Sun, 09 Sep 2012 23:37:44 +0200
+Content-Type: text/plain; charset=utf-8; format=flowed; delsp=yes
+To: "The development of GNU GRUB" <grub-devel@gnu.org>
+Subject: Re: [PATCH] Improve FreeDOS direct loading support compatibility.
+References: <op.wgpbisbv6p67p9@isor> <4FF82A25.9070504@gmail.com>
+	<op.wg4chy1a6p67p9@isor> <504CF2E4.7070705@gmail.com>
+Date: Sun, 09 Sep 2012 23:37:45 +0200
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Subject: Re: [PATCH 2/5] grub-install: add --skip-fs-probe
-References: <1341864150-9588-1-git-send-email-jslaby@suse.cz>
-	<1341864150-9588-2-git-send-email-jslaby@suse.cz>
-In-Reply-To: <1341864150-9588-2-git-send-email-jslaby@suse.cz>
-X-Enigmail-Version: 1.4.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig8F0858D55D9D414EF8266C9A"
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 209.85.212.171
+Content-Transfer-Encoding: Quoted-Printable
+From: "C. Masloch" <pushbx@38.de>
+Message-ID: <op.wkd007q46p67p9@isor>
+In-Reply-To: <504CF2E4.7070705@gmail.com>
+User-Agent: Opera Mail/12.02 (Win32)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 2)
+X-Received-From: 81.209.249.38
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,98 +42,161 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 09 Sep 2012 19:51:55 -0000
+X-List-Received-Date: Sun, 09 Sep 2012 21:37:49 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig8F0858D55D9D414EF8266C9A
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+On 2012-09-09 21:49 +0200, Vladimir '=CF=86-coder/phcoder' Serbinenko wr=
+ote:
 
-On 09.07.2012 22:02, Jiri Slaby wrote:
+>> +  {
+>> +    grub_relocator_chunk_t ch;
+>> +    err =3D grub_relocator_alloc_chunk_addr (rel, &ch,  =
 
-> From: Michael Chang <mchang@suse.com>
->=20
-> To be able to install grub on an extended partition, user, if they are
-> convinced it is a good idea, has to use --skip-fs-probe for grub-setup.=
+>> GRUB_FREEDOS_BPB_ADDR,
+>> +					   GRUB_DISK_SECTOR_SIZE);
+>
+> I don't understand this. Shouldn't it be at 0x7c00 ?
 
->=20
+This is intended to be at 0x27a00, not 0x7c00. GRUB_FREEDOS_BPB_ADDR  =
 
-It needs to be documented in grub-install --help.
+should evaluate to 0x27a00. I'll try to explain the reasoning for this -=
+  =
 
-> For convenience, let us support --skip-fs-probe directly in
-> grub-install and pass it to grub-setup internally.
->=20
-> Otherwise with such a setup:
->    Device Boot      Start         End      Blocks   Id  System
-> /dev/sda1            2048     4208639     2103296   82  Linux swap / So=
-laris
-> /dev/sda2   *     4208640   213921791   104856576    f  W95 Ext'd (LBA)=
+if any of the following is unclear, please feel free to ask for  =
 
-> /dev/sda5         4210688    46153727    20971520   83  Linux
->=20
-> This fails:
-> $ grub2-install --force /dev/sda2
-> /usr/sbin/grub2-probe: error: cannot find a GRUB drive for /dev/sda2. C=
-heck your device.map.
->=20
-> Signed-off-by: Jiri Slaby <jslaby@suse.cz>
-> References: https://bugzilla.novell.com/show_bug.cgi?id=3D750897
-> ---
->  util/grub-install.in |    5 ++++-
->  1 file changed, 4 insertions(+), 1 deletion(-)
->=20
-> diff --git a/util/grub-install.in b/util/grub-install.in
-> index e19f1cd..3a7d332 100644
-> --- a/util/grub-install.in
-> +++ b/util/grub-install.in
-> @@ -253,6 +253,9 @@ do
->      -f | --force)
->          setup_force=3D"--force" ;;
-> =20
-> +    -s | --skip-fs-probe)
-> +        setup_skip_fs_probe=3D"--skip-fs-probe" ;;
-> +
->      -*)
->  	gettext_printf "Unrecognized option \`%s'\n" "$option" 1>&2
->  	usage
-> @@ -738,7 +741,7 @@ fi
->  # Perform the grub_modinfo_platform-dependent install
->  if [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" =3D "i386-p=
-c" ] || [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" =3D "spar=
-c64-ieee1275" ] ; then
->      # Now perform the installation.
-> -    "$grub_setup" ${allow_floppy} ${setup_verbose} ${setup_force} --di=
-rectory=3D"${grubdir}/${grub_modinfo_target_cpu}-$grub_modinfo_platform" =
-\
-> +    "$grub_setup" ${allow_floppy} ${setup_verbose} ${setup_force} ${se=
-tup_skip_fs_probe} --directory=3D"${grubdir}/${grub_modinfo_target_cpu}-$=
-grub_modinfo_platform" \
->  	--device-map=3D"${device_map}" "${install_device}" || exit 1
->  elif [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" =3D "i386=
--ieee1275" ] || [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" =3D=
- "powerpc-ieee1275" ]; then
-> =20
+clarification. Sorry that it's so verbose; I suggest you read the summar=
+y  =
 
+first if you prefer.
 
+-
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+The FreeDOS kernel's original boot loader (boot/boot.asm in the kernel's=
+  =
 
+repo) first relocates itself to linear address 2_7A00h (formed as  =
 
---------------enig8F0858D55D9D414EF8266C9A
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+segmented destination address 1FE0h:7C00h, the segmented source address =
+ =
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.12 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+being 0000h:7C00h). This is an adjustment from other/earlier loaders tha=
+t  =
 
-iF4EAREKAAYFAlBM81MACgkQNak7dOguQgnABAD+IDGsdrx9G0Y0JMyfiEK1rsm1
-HsTsZVHOO7B/pyndJL8A+gLEF/krqppAAjAH8K/BrOQRzJ/2qNoTfOZiV+c9sqbP
-=7Bo8
------END PGP SIGNATURE-----
+left the (boot sector) loader at (linear) 0_7C00h and thus restricted th=
+e  =
 
---------------enig8F0858D55D9D414EF8266C9A--
+next stage* to be loaded from disk to about 29 KiB, if it is to be loade=
+d  =
+
+into contiguous space starting at a lower address (used to be 0_0700h, n=
+ow  =
+
+0_0600h for current FreeDOS kernel releases). With this adjustment, the =
+ =
+
+limit is increased to about 157 KiB.
+
+[* Earlier DOS-C (ie FreeDOS kernel) releases loaded a subsequent IPL  =
+
+stage first, possibly motivated by this ca. 29 KiB limit as well. Curren=
+t  =
+
+FreeDOS kernel releases typically directly load the whole kernel.]
+
+In principle, GRUB could of course write the BPB anywhere up to the top =
+of  =
+
+"conventional memory" (below A_0000h, or below an EBDA if present there)=
+  =
+
+and incidentally raise the file size limit. (Or potentially the kernel  =
+
+could be loaded to eg 0_8000h with the BPB placed somewhere below that, =
+ =
+
+also raising the file size limit - however 0_0600h is clearly documented=
+  =
+
+as the canonical load address of the current protocol and the kernel mig=
+ht  =
+
+rely on it.)
+
+However, various programs might assume that the FreeDOS load protocol  =
+
+places the BPB at exactly 2_7A00h (with ss:bp and ds:bp specifying  =
+
+1FE0h:7C00h). I don't know whether the current kernel itself relies on  =
+
+this. I'm aware that at least MetaBoot** does search at that particular =
+ =
+
+(linear) address, so placing the BPB/sector there is necessary (though n=
+ot  =
+
+sufficient) for it. (MetaBoot's only purpose is to reload a different  =
+
+next-stage file, hence loading it from GRUB isn't important because GRUB=
+  =
+
+can instead directly load the desired next-stage file. I merely mentione=
+d  =
+
+MetaBoot for its assumption that this particular position is implied by =
+ =
+
+the load protocol.)
+
+[** MetaBoot belongs to the MetaKern loader for FreeDOS, developed by  =
+
+FreeDOS kernel maintainer Eric Auer. It is covered by the GPL 2 with an =
+ =
+
+additional loading exception/permission, and distributed as part of  =
+
+FreeDOS.]
+
+In addition, arguably there is little use in raising the file size limit=
+  =
+
+above what the original loader can work with. This differs from my  =
+
+opinion, but might be a relevant view for GRUB to consider.
+
+-
+
+So, summing it all up, the resulting 2_7A00h address of the BPB is to mo=
+st  =
+
+closely mimic the original loader, which arrived there to partially rais=
+e  =
+
+a limit caused by that loader's size constraints (from the original 29 K=
+iB  =
+
+limit to 157 KiB). That level of compatibility might be unnecessary (for=
+  =
+
+the kernel itself), but apart from reproducing the original's more recen=
+t  =
+
+file size limit there is no harm in it.
+
+Note that in GRUB's ntldr.c, the BPB is written at 0_7C00h and no  =
+
+equivalent file size limit exists because the next stage (NTLDR) file is=
+  =
+
+loaded starting at a higher address, 2_0000h.
+
+> Do you plan to contribute more? If so I'd prefer to make you sign a
+> copyright assignment, otherwise this patch can go in, once it's clear
+> with addresses.
+
+I could gladly sign an assignment, however I don't yet plan to contribut=
+e  =
+
+more.
+
+Regards,
+Chris Masloch
 
