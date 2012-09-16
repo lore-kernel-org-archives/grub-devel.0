@@ -1,50 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1TCwKL-0000l9-RP
-	for mharc-grub-devel@gnu.org; Sat, 15 Sep 2012 13:38:45 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:48421)
+	id 1TDIBY-0007Pq-5A
+	for mharc-grub-devel@gnu.org; Sun, 16 Sep 2012 12:59:08 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:44247)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1TCwKI-0000iK-LG
-	for grub-devel@gnu.org; Sat, 15 Sep 2012 13:38:43 -0400
+	(envelope-from <grub-devl-pma@catcity.dyndns.org>)
+	id 1TDIBW-0007Pk-6P
+	for grub-devel@gnu.org; Sun, 16 Sep 2012 12:59:07 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1TCwKH-0002Gi-MJ
-	for grub-devel@gnu.org; Sat, 15 Sep 2012 13:38:42 -0400
-Received: from mail-lpp01m010-f41.google.com ([209.85.215.41]:47289)
+	(envelope-from <grub-devl-pma@catcity.dyndns.org>)
+	id 1TDIBU-0004Mh-HT
+	for grub-devel@gnu.org; Sun, 16 Sep 2012 12:59:06 -0400
+Received: from woodbine.london.02.net ([87.194.255.145]:51572)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1TCwKH-0002Ga-EQ
-	for grub-devel@gnu.org; Sat, 15 Sep 2012 13:38:41 -0400
-Received: by lahd3 with SMTP id d3so3586834lah.0
-	for <grub-devel@gnu.org>; Sat, 15 Sep 2012 10:38:40 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:subject:from:to:date:in-reply-to:references:content-type
-	:x-mailer:mime-version:content-transfer-encoding;
-	bh=IpA/VYAZcq7Z3AqN3w6MMQKZ1JtvhllbNqQY3xX06Us=;
-	b=cpah/ORC2KCLO8abXAcOLwQT4ww576Q/BlA4iRYRPmQj2o5Kq0Bzc8M5A86Hfc5ElO
-	aT13qPvqBrbyv1LRqLfTbDHLoG/5KkAyjVIo/KJWvpcBLp1Rtql5ldq1SSHAnCLeJ2sb
-	i5fGAojLoTa6Td28MX+eKmOWfLdibpJV7kfQzLRsCwQesEXwR8rwRdGAmk0VR9DYat+Y
-	FPecPnEbNYBeQk0OoqX3yjG5DZKnO+BHYbbbEaytClhYOALGo5TRiU2kyBWBha6K6Cj4
-	kSeXt98xQoltL/CZpBl9amwT0TJtmpH+84njScOUwUteWGLk2r4FaFu+lASFPidUMjnu
-	poeA==
-Received: by 10.112.48.193 with SMTP id o1mr2390828lbn.62.1347730720235;
-	Sat, 15 Sep 2012 10:38:40 -0700 (PDT)
-Received: from [192.168.10.142] (ppp83-237-3-242.pppoe.mtu-net.ru.
-	[83.237.3.242])
-	by mx.google.com with ESMTPS id hh10sm1471311lab.10.2012.09.15.10.38.37
-	(version=SSLv3 cipher=OTHER); Sat, 15 Sep 2012 10:38:39 -0700 (PDT)
-Message-ID: <1347730716.1660.7.camel@opensuse.site>
-Subject: Re: grub-mkconfig locale vs. boot-time grub locale
-From: Andrey Borzenkov <arvidjaar@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Date: Sat, 15 Sep 2012 21:38:36 +0400
-In-Reply-To: <5054A352.1070808@gmail.com>
-References: <1347717791.11900.15.camel@opensuse.site>
-	<5054A352.1070808@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-X-Mailer: Evolution 3.4.4 
-Mime-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 209.85.215.41
+	(envelope-from <grub-devl-pma@catcity.dyndns.org>)
+	id 1TDIBU-0004Mb-5z
+	for grub-devel@gnu.org; Sun, 16 Sep 2012 12:59:04 -0400
+Received: from coldfusion.catcity.dyndns.org (87.194.150.96) by
+	woodbine.london.02.net (8.5.140)
+	id 4FED9DF1023393A3 for grub-devel@gnu.org;
+	Sun, 16 Sep 2012 17:59:01 +0100
+Received: from localhost (localhost [127.0.0.1])
+	by coldfusion.catcity.dyndns.org (Postfix) with ESMTP id D421A8BC2B
+	for <grub-devel@gnu.org>; Sun, 16 Sep 2012 17:58:59 +0100 (BST)
+Received: from coldfusion.catcity.dyndns.org ([127.0.0.1])
+	by localhost (coldfusion.catcity.dyndns.org [127.0.0.1]) (amavisd-new,
+	port 10024) with ESMTP id j+nroMu5dEbe for <grub-devel@gnu.org>;
+	Sun, 16 Sep 2012 17:58:59 +0100 (BST)
+Received: from [192.168.0.4] (nebula.catcity.dyndns.org [192.168.0.4])
+	by coldfusion.catcity.dyndns.org (Postfix) with ESMTPSA id 93DA08BBB8
+	for <grub-devel@gnu.org>; Sun, 16 Sep 2012 17:58:59 +0100 (BST)
+Message-ID: <505604DF.305@catcity.dyndns.org>
+Date: Sun, 16 Sep 2012 17:57:03 +0100
+From: Pete Appleton <grub-devl-pma@catcity.dyndns.org>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:15.0) Gecko/20120910 Thunderbird/15.0.1
+MIME-Version: 1.0
+To: grub-devel@gnu.org
+Subject: [PATCH] Allow user to choose between path or fs-label instead of UUID
+Content-Type: multipart/mixed; boundary="------------060604000703030805090902"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6, seldom 2.4 (older,
+	4)
+X-Received-From: 87.194.255.145
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -57,51 +53,185 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 15 Sep 2012 17:38:43 -0000
+X-List-Received-Date: Sun, 16 Sep 2012 16:59:07 -0000
 
-В Сб., 15/09/2012 в 17:48 +0200, Vladimir 'φ-coder/phcoder' Serbinenko
-пишет:
-> On 15.09.2012 16:03, Andrey Borzenkov wrote:
-> 
-> > Currently grub-mkconfig is using current (at the time of invocation)
-> > locale to
-> > 
-> > 1. output status messages during invocation
-> > 2. put translated messages (verbatim) into generated grub.cfg
-> > 3. set language in grub.cfg (set lang)
-> > 
-> > The problem is, user locale at the time of invocation does not
-> > necessarily correspond to default system locale. This becomes even more
-> > extreme as SSH and su/sudo often pass through locale environment
-> > variables by default; so user locale may be inherited from unpredictable
-> > value set on remote system.
-> > 
-> > Now imagine Chinese customer support employee remotely invoking
-> > grub-mkconfig for European customer ...
-> > 
-> > It seems that case 1 and 2/3 should be treated differently. Suggestion
-> > is
-> > 
-> > - export GRUB_LANG in grub-mkconfig for use in /etc/grub.d scripts.
-> > GRUB_LANG is supposed to be set to system wide default. This may be set
-> > by distributions in /etc/default/grub when system locale is changed or
-> > determined dynamically from existing configuration.
-> > 
-> > - provide convenience wrapper for scripts in /etc/grub.d which basically
-> > does LC_MESSAGES=$GRUB_LANG gettext ...
-> > 
-> > Does it sound sensible?
-> > 
-> 
-> Just set LC_ALL/LC_MESSAGES in /etc/default/grub. I don't see a reason
-> to have a separate variable for this in etc/default/grub if you can just
-> set standard ones there.
-> 
+This is a multi-part message in MIME format.
+--------------060604000703030805090902
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
 
-The primary reason to separate them is to let grub-mkconfig to emit
-messages in user's native locale. Which is not necessarily the one set
-as default.
+Hi all,
 
--andrey
+The file attached is intended to allow a Linux user to easily specify 
+whether GRUB2 should use the traditional device path (/dev/sda1) or the 
+filesystem label instead of the default UUID scheme.  This functionality 
+is currently supported by GRUB2 itself but the peripheral files 
+(grub-mkconfig, 10-linux etc) don't directly support it, requiring the 
+user to edit the distribution-supplied files on their installation with 
+the potential for consequent upgrade conflicts.
 
+This patch adds support for a new environment variable 
+GRUB_DEVICE_IDENTIFICATION taking as value one of {uuid, label, path}; 
+if not set or invalid then it defaults to uuid so that the current 
+semantics are respected.  If set to label then the 'search' clause and 
+root=XXX kernel parameter are written using file system label syntax as 
+opposed to the current single behaviour of device path if 
+GRUB_DISABLE_LINUX_UUID=true
+
+This patch was written after needing the functionality in my environment 
+as I frequently move filesystems around a multi-spindle system (using 
+the label to keep track of them) and seeing a few articles online 
+advising various modifications to distribution supplied files; I hope 
+that it is deemed useful enough to get incorporated into trunk to remove 
+this minor niggle with a great product.
+
+Thanks,
+
+Pete Appleton
+
+--------------060604000703030805090902
+Content-Type: text/x-patch;
+ name="linux_fslabel_support.patch"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment;
+ filename="linux_fslabel_support.patch"
+
+=== modified file 'docs/grub.texi'
+--- old/docs/grub.texi	2012-07-31 22:18:57 +0000
++++ new/docs/grub.texi	2012-09-16 16:41:08 +0000
+@@ -1285,6 +1285,14 @@
+ the Linux kernel, using a @samp{root=UUID=...} kernel parameter.  This is
+ usually more reliable, but in some cases it may not be appropriate.  To
+ disable the use of UUIDs, set this option to @samp{true}.
++@samp{GRUB_DEVICE_IDENTIFICATION} governs the scheme used instead of
++the UUID, either the file system label or the traditional device path
++
++@item GRUB_DEVICE_IDENTIFICATION
++Works in conjunction with GRUB_DISABLE_LINUX_UUID to determine how the root filesystem
++will be identified for the Linux kernel.  The default value is @samp{uuid}, which will use UUIDs. 
++Other alternatives are @samp{label} to use the file system label, or @samp{path} to use
++the traditional device path (@samp{/dev/sda1})
+ 
+ @item GRUB_DISABLE_RECOVERY
+ If this option is set to @samp{true}, disable the generation of recovery
+
+=== modified file 'util/grub-mkconfig.in'
+--- old/util/grub-mkconfig.in	2012-04-07 17:49:25 +0000
++++ new/util/grub-mkconfig.in	2012-09-16 16:33:06 +0000
+@@ -131,10 +131,12 @@
+ # Device containing our userland.  Typically used for root= parameter.
+ GRUB_DEVICE="`${grub_probe} --target=device /`"
+ GRUB_DEVICE_UUID="`${grub_probe} --device ${GRUB_DEVICE} --target=fs_uuid 2> /dev/null`" || true
++GRUB_DEVICE_LABEL="`${grub_probe} --device ${GRUB_DEVICE} --target=fs_label 2> /dev/null`" || true
+ 
+ # Device containing our /boot partition.  Usually the same as GRUB_DEVICE.
+ GRUB_DEVICE_BOOT="`${grub_probe} --target=device /boot`"
+ GRUB_DEVICE_BOOT_UUID="`${grub_probe} --device ${GRUB_DEVICE_BOOT} --target=fs_uuid 2> /dev/null`" || true
++GRUB_DEVICE_BOOT_LABEL="`${grub_probe} --device ${GRUB_DEVICE_BOOT} --target=fs_label 2> /dev/null`" || 
+ 
+ # Filesystem for the device containing our userland.  Used for stuff like
+ # choosing Hurd filesystem module.
+@@ -170,13 +172,20 @@
+ 
+ if [ "x${GRUB_ACTUAL_DEFAULT}" = "xsaved" ] ; then GRUB_ACTUAL_DEFAULT="`"${grub_editenv}" - list | sed -n '/^saved_entry=/ s,^saved_entry=,,p'`" ; fi
+ 
++# Default to UUID if GRUB_DEVICE_IDENTIFICATION is undefined or unrecognised
++if [ "x${GRUB_DEVICE_IDENTIFICATION}" = "x" ] ; then GRUB_DEVICE_IDENTIFICATION="uuid" ; fi
++if [ "${GRUB_DEVICE_IDENTIFICATION}" != "uuid" -a "${GRUB_DEVICE_IDENTIFICATION}" != "label" -a "${GRUB_DEVICE_IDENTIFICATION}" != "path" ] ; then
++    GRUB_DEVICE_IDENTIFICATION="uuid"
++fi
+ 
+ # These are defined in this script, export them here so that user can
+ # override them.
+ export GRUB_DEVICE \
+   GRUB_DEVICE_UUID \
++  GRUB_DEVICE_LABEL \
+   GRUB_DEVICE_BOOT \
+   GRUB_DEVICE_BOOT_UUID \
++  GRUB_DEVICE_BOOT_LABEL \
+   GRUB_FS \
+   GRUB_FONT \
+   GRUB_PRELOAD_MODULES \
+
+=== modified file 'util/grub-mkconfig_lib.in'
+--- old/util/grub-mkconfig_lib.in	2012-07-22 18:02:17 +0000
++++ new/util/grub-mkconfig_lib.in	2012-09-16 16:15:50 +0000
+@@ -146,22 +146,30 @@
+       done
+   fi
+ 
+-  # If there's a filesystem UUID that GRUB is capable of identifying, use it;
++  # If there's a filesystem UUID or label that GRUB is capable of identifying, use it according to GRUB_DEVICE_IDENTIFICATION
+   # otherwise set root as per value in device.map.
+   fs_hint="`"${grub_probe}" --device "${device}" --target=compatibility_hint`"
+   if [ "x$fs_hint" != x ]; then
+     echo "set root='$fs_hint'"
+   fi
+-  if fs_uuid="`"${grub_probe}" --device "${device}" --target=fs_uuid 2> /dev/null`" ; then
++  if [ "x${GRUB_DEVICE_IDENTIFICATION}" = "xlabel" ] && fs_label="`"${grub_probe}" --device "${device}" --target=fs_label 2> /dev/null`" ; then
+     hints="`"${grub_probe}" --device "${device}" --target=hints_string 2> /dev/null`" || hints=
+     echo "if [ x\$feature_platform_search_hint = xy ]; then"
+-    echo "  search --no-floppy --fs-uuid --set=root ${hints} ${fs_uuid}"
++    echo "  search --no-floppy --label --set=root ${hints} ${fs_label}"
+     echo "else"
+-    echo "  search --no-floppy --fs-uuid --set=root ${fs_uuid}"
++    echo "  search --no-floppy --label --set=root ${fs_label}"
+     echo "fi"
++  else
++    if fs_uuid="`"${grub_probe}" --device "${device}" --target=fs_uuid 2> /dev/null`" ; then
++      hints="`"${grub_probe}" --device "${device}" --target=hints_string 2> /dev/null`" || hints=
++      echo "if [ x\$feature_platform_search_hint = xy ]; then"
++      echo "  search --no-floppy --fs-uuid --set=root ${hints} ${fs_uuid}"
++      echo "else"
++      echo "  search --no-floppy --fs-uuid --set=root ${fs_uuid}"
++      echo "fi"
++    fi
+   fi
+ }
+-
+ grub_get_device_id ()
+ {
+   device="$1"
+
+=== modified file 'util/grub.d/10_linux.in'
+--- old/util/grub.d/10_linux.in	2012-07-22 18:02:17 +0000
++++ new/util/grub.d/10_linux.in	2012-09-16 16:21:41 +0000
+@@ -43,13 +43,27 @@
+   ;;
+ esac
+ 
+-if [ "x${GRUB_DEVICE_UUID}" = "x" ] || [ "x${GRUB_DISABLE_LINUX_UUID}" = "xtrue" ] \
+-    || ! test -e "/dev/disk/by-uuid/${GRUB_DEVICE_UUID}" \
+-    || uses_abstraction "${GRUB_DEVICE}" lvm; then
+-  LINUX_ROOT_DEVICE=${GRUB_DEVICE}
+-else
+-  LINUX_ROOT_DEVICE=UUID=${GRUB_DEVICE_UUID}
+-fi
++case x"$GRUB_DEVICE_IDENTIFICATION" in
++    xpath)
++        LINUX_ROOT_DEVICE=${GRUB_DEVICE}
++        ;;
++    xlabel)
++        if [ "x${GRUB_DEVICE_LABEL}" = "x" ] \
++            || ! test -e "/dev/disk/by-label/${GRUB_DEVICE_LABEL}" \
++            || uses_abstraction "${GRUB_DEVICE}" lvm; then
++            LINUX_ROOT_DEVICE=${GRUB_DEVICE}
++        else
++            LINUX_ROOT_DEVICE=LABEL=\"${GRUB_DEVICE_LABEL}\"
++        fi;;
++    *)
++        if [ "x{GRUB_DEVICE_UUID}" = "x" ] \
++            || ! test -e "/dev/disk/by-uuid/${GRUB_DEVICE_UUID}" \
++            || uses_abstraction "${GRUB_DEVICE}" lvm; then
++            LINUX_ROOT_DEVICE=${GRUB_DEVICE}
++        else
++            LINUX_ROOT_DEVICE=UUID=${GRUB_DEVICE_UUID}
++        fi;;      
++esac
+ 
+ GRUBFS="`${grub_probe} --device ${GRUB_DEVICE} --target=fs 2>/dev/null || true`"
+ 
+
+
+--------------060604000703030805090902--
 
