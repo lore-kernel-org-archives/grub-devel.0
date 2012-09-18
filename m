@@ -1,36 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1TE59B-0005u0-0s
-	for mharc-grub-devel@gnu.org; Tue, 18 Sep 2012 17:15:57 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:47280)
+	id 1TE5I6-0001uu-9t
+	for mharc-grub-devel@gnu.org; Tue, 18 Sep 2012 17:25:10 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:37398)
 	by lists.gnu.org with esmtp (Exim 4.71)
 	(envelope-from <grub-devl-pma@catcity.dyndns.org>)
-	id 1TE598-0005tO-90
-	for grub-devel@gnu.org; Tue, 18 Sep 2012 17:15:55 -0400
+	id 1TE5I3-0001tE-M0
+	for grub-devel@gnu.org; Tue, 18 Sep 2012 17:25:09 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
 	(envelope-from <grub-devl-pma@catcity.dyndns.org>)
-	id 1TE596-0005nL-SJ
-	for grub-devel@gnu.org; Tue, 18 Sep 2012 17:15:54 -0400
-Received: from april.london.02.net ([87.194.255.143]:49765)
+	id 1TE5I1-0000Su-Kt
+	for grub-devel@gnu.org; Tue, 18 Sep 2012 17:25:07 -0400
+Received: from anakin.london.02.net ([87.194.255.134]:37948)
 	by eggs.gnu.org with esmtp (Exim 4.71)
 	(envelope-from <grub-devl-pma@catcity.dyndns.org>)
-	id 1TE596-0005n9-Gh
-	for grub-devel@gnu.org; Tue, 18 Sep 2012 17:15:52 -0400
+	id 1TE5I1-0000Qe-CH
+	for grub-devel@gnu.org; Tue, 18 Sep 2012 17:25:05 -0400
 Received: from coldfusion.catcity.dyndns.org (87.194.150.96) by
-	april.london.02.net (8.5.140)
-	id 4FED9C490226D33F for grub-devel@gnu.org;
-	Tue, 18 Sep 2012 22:15:51 +0100
+	anakin.london.02.net (8.5.140)
+	id 4FED9D1502015445 for grub-devel@gnu.org;
+	Tue, 18 Sep 2012 22:25:04 +0100
 Received: from localhost (localhost [127.0.0.1])
-	by coldfusion.catcity.dyndns.org (Postfix) with ESMTP id 635C38BC3E
-	for <grub-devel@gnu.org>; Tue, 18 Sep 2012 22:15:50 +0100 (BST)
+	by coldfusion.catcity.dyndns.org (Postfix) with ESMTP id 4D4378BC3E
+	for <grub-devel@gnu.org>; Tue, 18 Sep 2012 22:25:03 +0100 (BST)
 Received: from coldfusion.catcity.dyndns.org ([127.0.0.1])
 	by localhost (coldfusion.catcity.dyndns.org [127.0.0.1]) (amavisd-new,
-	port 10024) with ESMTP id bfViQkUfn6ed for <grub-devel@gnu.org>;
-	Tue, 18 Sep 2012 22:15:50 +0100 (BST)
+	port 10024) with ESMTP id vuY-ZoFkMUV6 for <grub-devel@gnu.org>;
+	Tue, 18 Sep 2012 22:25:03 +0100 (BST)
 Received: from [192.168.0.4] (nebula.catcity.dyndns.org [192.168.0.4])
-	by coldfusion.catcity.dyndns.org (Postfix) with ESMTPSA id 2611A8BC2B
-	for <grub-devel@gnu.org>; Tue, 18 Sep 2012 22:15:50 +0100 (BST)
-Message-ID: <5058E404.9010608@catcity.dyndns.org>
-Date: Tue, 18 Sep 2012 22:13:40 +0100
+	by coldfusion.catcity.dyndns.org (Postfix) with ESMTPSA id 1200C8BC2B
+	for <grub-devel@gnu.org>; Tue, 18 Sep 2012 22:25:03 +0100 (BST)
+Message-ID: <5058E62E.2070709@catcity.dyndns.org>
+Date: Tue, 18 Sep 2012 22:22:54 +0100
 From: Pete Appleton <grub-devl-pma@catcity.dyndns.org>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
 	rv:15.0) Gecko/20120910 Thunderbird/15.0.1
@@ -41,11 +41,11 @@ Subject: Re: [PATCH] Allow user to choose between path or fs-label instead
 References: <505604DF.305@catcity.dyndns.org> <50560EFC.6080005@gmail.com>
 	<50563BC8.3060004@catcity.dyndns.org> <505836C4.1040103@gmail.com>
 	<5058BCD7.60109@catcity.dyndns.org> <5058C0AC.1060407@gmail.com>
-In-Reply-To: <5058C0AC.1060407@gmail.com>
-Content-Type: multipart/mixed; boundary="------------080402040602050902080703"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6, seldom 2.4 (older,
-	4)
-X-Received-From: 87.194.255.143
+	<5058E404.9010608@catcity.dyndns.org>
+In-Reply-To: <5058E404.9010608@catcity.dyndns.org>
+Content-Type: multipart/mixed; boundary="------------050707040302040503090905"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-Received-From: 87.194.255.134
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -58,39 +58,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 18 Sep 2012 21:15:55 -0000
+X-List-Received-Date: Tue, 18 Sep 2012 21:25:09 -0000
 
 This is a multi-part message in MIME format.
---------------080402040602050902080703
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: Quoted-Printable
+--------------050707040302040503090905
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
 
-
-On 18/09/12 19:42, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
-> On 18.09.2012 20:26, Pete Appleton wrote:
->
->>      GRUB_DEVICE_IDENTIFICATION renamed to LINUX_DEVICE_IDENTIFICATION
->>      GRUB_DEVICE_LABEL renamed to LINUX_DEVICE_LABEL as also Linux spe=
-cific
->>      GRUB_DEVICE_BOOT_LABEL removed completely as unused (was added
->> purely for symmetry)
->>      if statements replaced by case
-> Linux-specific vars aren't exempted from the need to be in GRUB_* names=
-pace.
-
-Renamed LINUX_DEVICE_IDENTIFICATION to GRUB_DEVICE_IDENTIFICATION_LINUX
-Renamed LINUX_DEVICE_LABEL to GRUB_DEVICE_LABEL_LINUX
+Apologies, please ignore previous patch file which had a replacement 
+missed out.
 
 Regards,
 
 Pete Appleton
 
---------------080402040602050902080703
+--------------050707040302040503090905
 Content-Type: text/x-patch;
  name="linux_fslabel_support.patch"
+Content-Transfer-Encoding: 7bit
 Content-Disposition: attachment;
  filename="linux_fslabel_support.patch"
-Content-Transfer-Encoding: 7Bit
 
 === modified file 'docs/grub.texi'
 --- old/docs/grub.texi	2012-07-31 22:18:57 +0000
@@ -118,7 +105,7 @@ Content-Transfer-Encoding: 7Bit
 
 === modified file 'util/grub-mkconfig.in'
 --- old/util/grub-mkconfig.in	2012-04-07 17:49:25 +0000
-+++ new/util/grub-mkconfig.in	2012-09-18 21:05:03 +0000
++++ new/util/grub-mkconfig.in	2012-09-18 21:19:14 +0000
 @@ -131,6 +131,7 @@
  # Device containing our userland.  Typically used for root= parameter.
  GRUB_DEVICE="`${grub_probe} --target=device /`"
@@ -136,7 +123,7 @@ Content-Transfer-Encoding: 7Bit
 +    xuuid) ;;
 +    xlabel) ;;
 +    xpath)) ;;
-+    *) LINUX_DEVICE_IDENTIFCATION = uuid ;;
++    *) GRUB_DEVICE_IDENTIFICATION_LINUX = uuid ;;
 +esac
  
  # These are defined in this script, export them here so that user can
@@ -239,5 +226,5 @@ Content-Transfer-Encoding: 7Bit
  
 
 
---------------080402040602050902080703--
+--------------050707040302040503090905--
 
