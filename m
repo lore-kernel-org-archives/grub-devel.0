@@ -1,49 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1TDLq9-0003OH-PP
-	for mharc-grub-devel@gnu.org; Sun, 16 Sep 2012 16:53:17 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:58927)
+	id 1TDt6F-00054V-Hv
+	for mharc-grub-devel@gnu.org; Tue, 18 Sep 2012 04:24:07 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:36580)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <grub-devl-pma@catcity.dyndns.org>)
-	id 1TDLq6-0003NV-2j
-	for grub-devel@gnu.org; Sun, 16 Sep 2012 16:53:15 -0400
+	(envelope-from <phcoder@gmail.com>) id 1TDt6C-00052G-W4
+	for grub-devel@gnu.org; Tue, 18 Sep 2012 04:24:06 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <grub-devl-pma@catcity.dyndns.org>)
-	id 1TDLq4-0001nJ-D3
-	for grub-devel@gnu.org; Sun, 16 Sep 2012 16:53:14 -0400
-Received: from woodbine.london.02.net ([87.194.255.145]:47530)
+	(envelope-from <phcoder@gmail.com>) id 1TDt66-0007lk-Un
+	for grub-devel@gnu.org; Tue, 18 Sep 2012 04:24:04 -0400
+Received: from mail-wg0-f49.google.com ([74.125.82.49]:50563)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <grub-devl-pma@catcity.dyndns.org>)
-	id 1TDLq4-0001nF-21
-	for grub-devel@gnu.org; Sun, 16 Sep 2012 16:53:12 -0400
-Received: from coldfusion.catcity.dyndns.org (87.194.150.96) by
-	woodbine.london.02.net (8.5.140)
-	id 4FED9DF1023489FC for grub-devel@gnu.org;
-	Sun, 16 Sep 2012 21:53:10 +0100
-Received: from localhost (localhost [127.0.0.1])
-	by coldfusion.catcity.dyndns.org (Postfix) with ESMTP id 5723D8BC2B
-	for <grub-devel@gnu.org>; Sun, 16 Sep 2012 21:53:09 +0100 (BST)
-Received: from coldfusion.catcity.dyndns.org ([127.0.0.1])
-	by localhost (coldfusion.catcity.dyndns.org [127.0.0.1]) (amavisd-new,
-	port 10024) with ESMTP id XD3c8gbonMdh for <grub-devel@gnu.org>;
-	Sun, 16 Sep 2012 21:53:09 +0100 (BST)
-Received: from [192.168.0.4] (nebula.catcity.dyndns.org [192.168.0.4])
-	by coldfusion.catcity.dyndns.org (Postfix) with ESMTPSA id 113198BBB8
-	for <grub-devel@gnu.org>; Sun, 16 Sep 2012 21:53:09 +0100 (BST)
-Message-ID: <50563BC8.3060004@catcity.dyndns.org>
-Date: Sun, 16 Sep 2012 21:51:20 +0100
-From: Pete Appleton <grub-devl-pma@catcity.dyndns.org>
+	(envelope-from <phcoder@gmail.com>) id 1TDt66-0007ld-OT
+	for grub-devel@gnu.org; Tue, 18 Sep 2012 04:23:58 -0400
+Received: by wgbdt14 with SMTP id dt14so1796373wgb.30
+	for <grub-devel@gnu.org>; Tue, 18 Sep 2012 01:23:57 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	bh=cBcwAG0JSMW92khW1HP5SESPDeYLwdyBQIv/5ngcEJg=;
+	b=hWjgR8MRGVkXoNRiGlY/VEXjI7bi//hPAHOEaHQJtFWB3vkaDRphAEcrndxAngmFw8
+	bLS3Ua5Vj4Tcn/5Op6YkzEvkcbTbGuXFLkuqLwjE/97om4cwtXc7PRVXgQV8EYGnvGVQ
+	jIUCEe6/8zG+bVrGY6xU2ad6rl3pZVUKErgMYgY7yieVgeibZNr4DCSmnStFJSJbDHGS
+	ZGvelu2CTXJYMdj5jFhEhjRHmk/TtFv7Cm5EvBx4gU0scCpj8zeWExBgbWQResEhgCYo
+	WdnXjvQ9mY3s2kW2fLPtmvesefV4/6FMUqD3U+Vc+GmsoDJ2mnKi/gFgMiQUFsCfDvqM
+	DSkA==
+Received: by 10.216.204.16 with SMTP id g16mr4640554weo.1.1347956637245;
+	Tue, 18 Sep 2012 01:23:57 -0700 (PDT)
+Received: from debian.x201.phnet ([2001:0:53aa:64c:100e:f117:4d3a:15fa])
+	by mx.google.com with ESMTPS id bc2sm30672780wib.0.2012.09.18.01.23.55
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Tue, 18 Sep 2012 01:23:56 -0700 (PDT)
+Message-ID: <50582F1A.3030606@gmail.com>
+Date: Tue, 18 Sep 2012 10:21:46 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:15.0) Gecko/20120910 Thunderbird/15.0.1
+	rv:10.0.6esrpre) Gecko/20120817 Icedove/10.0.6
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] Allow user to choose between path or fs-label instead
-	of UUID
-References: <505604DF.305@catcity.dyndns.org> <50560EFC.6080005@gmail.com>
-In-Reply-To: <50560EFC.6080005@gmail.com>
-Content-Type: multipart/mixed; boundary="------------040703060006080309000102"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6, seldom 2.4 (older,
-	4)
-X-Received-From: 87.194.255.145
+To: grub-devel@gnu.org
+Subject: Re: grub-mkconfig locale vs. boot-time grub locale
+References: <1347717791.11900.15.camel@opensuse.site>
+	<5054A352.1070808@gmail.com>
+	<1347730716.1660.7.camel@opensuse.site>
+In-Reply-To: <1347730716.1660.7.camel@opensuse.site>
+X-Enigmail-Version: 1.4.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig735011D8CD01C46E4B28DA8F"
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 74.125.82.49
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -56,213 +62,101 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 16 Sep 2012 20:53:15 -0000
+X-List-Received-Date: Tue, 18 Sep 2012 08:24:06 -0000
 
-This is a multi-part message in MIME format.
---------------040703060006080309000102
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: Quoted-Printable
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig735011D8CD01C46E4B28DA8F
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
+On 15.09.2012 19:38, Andrey Borzenkov wrote:
 
-On 16/09/12 18:40, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
-> On 16.09.2012 18:57, Pete Appleton wrote:
->
->> Hi all,
+> =D0=92 =D0=A1=D0=B1., 15/09/2012 =D0=B2 17:48 +0200, Vladimir '=CF=86-c=
+oder/phcoder' Serbinenko
+> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+>> On 15.09.2012 16:03, Andrey Borzenkov wrote:
 >>
->> The file attached is intended to allow a Linux user to easily specify
->> whether GRUB2 should use the traditional device path (/dev/sda1) or th=
-e
->> filesystem label instead of the default UUID scheme.  This functionali=
-ty
->> is currently supported by GRUB2 itself but the peripheral files
->> (grub-mkconfig, 10-linux etc) don't directly support it, requiring the
->> user to edit the distribution-supplied files on their installation wit=
-h
->> the potential for consequent upgrade conflicts.
+>>> Currently grub-mkconfig is using current (at the time of invocation)
+>>> locale to
+>>>
+>>> 1. output status messages during invocation
+>>> 2. put translated messages (verbatim) into generated grub.cfg
+>>> 3. set language in grub.cfg (set lang)
+>>>
+>>> The problem is, user locale at the time of invocation does not
+>>> necessarily correspond to default system locale. This becomes even mo=
+re
+>>> extreme as SSH and su/sudo often pass through locale environment
+>>> variables by default; so user locale may be inherited from unpredicta=
+ble
+>>> value set on remote system.
+>>>
+>>> Now imagine Chinese customer support employee remotely invoking
+>>> grub-mkconfig for European customer ...
+>>>
+>>> It seems that case 1 and 2/3 should be treated differently. Suggestio=
+n
+>>> is
+>>>
+>>> - export GRUB_LANG in grub-mkconfig for use in /etc/grub.d scripts.
+>>> GRUB_LANG is supposed to be set to system wide default. This may be s=
+et
+>>> by distributions in /etc/default/grub when system locale is changed o=
+r
+>>> determined dynamically from existing configuration.
+>>>
+>>> - provide convenience wrapper for scripts in /etc/grub.d which basica=
+lly
+>>> does LC_MESSAGES=3D$GRUB_LANG gettext ...
+>>>
+>>> Does it sound sensible?
+>>>
 >>
->> This patch adds support for a new environment variable
->> GRUB_DEVICE_IDENTIFICATION taking as value one of {uuid, label, path};
->> if not set or invalid then it defaults to uuid so that the current
->> semantics are respected.  If set to label then the 'search' clause and
->> root=3DXXX kernel parameter are written using file system label syntax=
- as
->> opposed to the current single behaviour of device path if
->> GRUB_DISABLE_LINUX_UUID=3Dtrue
->
-> In this patch the same option has effect on both how device is passed t=
-o
-> kernel and how it's identified internally. These 2 parts should be kept
-> separate.
+>> Just set LC_ALL/LC_MESSAGES in /etc/default/grub. I don't see a reason=
 
-Update attached which splits the option into GRUB_DEVICE_IDENTIFICATION=20
-(used by 10-linux for the root FS) and GRUB_SEARCH_METHOD, used by=20
-grub-mkconfig to generate the search clause.
+>> to have a separate variable for this in etc/default/grub if you can ju=
+st
+>> set standard ones there.
+>>
+>=20
+> The primary reason to separate them is to let grub-mkconfig to emit
+> messages in user's native locale. Which is not necessarily the one set
+> as default.
+>=20
 
-Pete Appleton
+Currently GRUB has no way of having separate locale for a part of it. It
+would need additional work since currently some parts of text are
+translated at grub-mkconfig time. I'm not sure how necessary it is to
+have more fine-grained model.
 
---------------040703060006080309000102
-Content-Type: text/x-patch;
- name="linux_fslabel_support.patch"
-Content-Disposition: attachment;
- filename="linux_fslabel_support.patch"
-Content-Transfer-Encoding: 7Bit
-
-=== modified file 'docs/grub.texi'
---- old/docs/grub.texi	2012-07-31 22:18:57 +0000
-+++ new/docs/grub.texi	2012-09-16 20:45:58 +0000
-@@ -1285,6 +1285,19 @@
- the Linux kernel, using a @samp{root=UUID=...} kernel parameter.  This is
- usually more reliable, but in some cases it may not be appropriate.  To
- disable the use of UUIDs, set this option to @samp{true}.
-+@samp{GRUB_DEVICE_IDENTIFICATION} governs the scheme used instead of
-+the UUID, either the file system label or the traditional device path
-+
-+@item GRUB_DEVICE_IDENTIFICATION
-+Works in conjunction with GRUB_DISABLE_LINUX_UUID to determine how the root filesystem
-+will be identified for the Linux kernel.  The default value is @samp{uuid}, which will use UUIDs. 
-+Other alternatives are @samp{label} to use the file system label, or @samp{path} to use
-+the traditional device path (@samp{/dev/sda1})
-+
-+@item GRUB_SEARCH_METHOD
-+Governs the method used to generate the search directive (as opposed to the Linux root filesysttem)
-+using the same settings as @samp{GRUB_DEVICE_IDENTIFICATION}.  If unset or unrecognised
-+then GRUB will default to searching by UUID
- 
- @item GRUB_DISABLE_RECOVERY
- If this option is set to @samp{true}, disable the generation of recovery
-
-=== modified file 'util/grub-mkconfig.in'
---- old/util/grub-mkconfig.in	2012-04-07 17:49:25 +0000
-+++ new/util/grub-mkconfig.in	2012-09-16 20:42:56 +0000
-@@ -131,10 +131,12 @@
- # Device containing our userland.  Typically used for root= parameter.
- GRUB_DEVICE="`${grub_probe} --target=device /`"
- GRUB_DEVICE_UUID="`${grub_probe} --device ${GRUB_DEVICE} --target=fs_uuid 2> /dev/null`" || true
-+GRUB_DEVICE_LABEL="`${grub_probe} --device ${GRUB_DEVICE} --target=fs_label 2> /dev/null`" || true
- 
- # Device containing our /boot partition.  Usually the same as GRUB_DEVICE.
- GRUB_DEVICE_BOOT="`${grub_probe} --target=device /boot`"
- GRUB_DEVICE_BOOT_UUID="`${grub_probe} --device ${GRUB_DEVICE_BOOT} --target=fs_uuid 2> /dev/null`" || true
-+GRUB_DEVICE_BOOT_LABEL="`${grub_probe} --device ${GRUB_DEVICE_BOOT} --target=fs_label 2> /dev/null`" || 
- 
- # Filesystem for the device containing our userland.  Used for stuff like
- # choosing Hurd filesystem module.
-@@ -170,13 +172,24 @@
- 
- if [ "x${GRUB_ACTUAL_DEFAULT}" = "xsaved" ] ; then GRUB_ACTUAL_DEFAULT="`"${grub_editenv}" - list | sed -n '/^saved_entry=/ s,^saved_entry=,,p'`" ; fi
- 
-+# Default to UUID if GRUB_DEVICE_IDENTIFICATION is undefined or unrecognised
-+if [ "x${GRUB_DEVICE_IDENTIFICATION}" = "x" ] ; then GRUB_DEVICE_IDENTIFICATION="uuid" ; fi
-+if [ "${GRUB_DEVICE_IDENTIFICATION}" != "uuid" -a "${GRUB_DEVICE_IDENTIFICATION}" != "label" -a "${GRUB_DEVICE_IDENTIFICATION}" != "path" ] ; then
-+    GRUB_DEVICE_IDENTIFICATION="uuid"
-+fi
-+if [ "x${GRUB_SEARCH_METHOD}" = "x" ] ; then GRUB_SEARCH_METHOD="uuid" ; fi
-+if [ "${GRUB_SEARCH_METHOD}" != "uuid" -a "${GRUB_SEARCH_METHOD}" != "label" -a "${GRUB_SEARCH_METHOD}" != "path" ] ; then
-+    GRUB_SEARCH_METHOD="uuid"
-+fi
- 
- # These are defined in this script, export them here so that user can
- # override them.
- export GRUB_DEVICE \
-   GRUB_DEVICE_UUID \
-+  GRUB_DEVICE_LABEL \
-   GRUB_DEVICE_BOOT \
-   GRUB_DEVICE_BOOT_UUID \
-+  GRUB_DEVICE_BOOT_LABEL \
-   GRUB_FS \
-   GRUB_FONT \
-   GRUB_PRELOAD_MODULES \
-@@ -216,7 +229,9 @@
-   GRUB_INIT_TUNE \
-   GRUB_SAVEDEFAULT \
-   GRUB_ENABLE_CRYPTODISK \
--  GRUB_BADRAM
-+  GRUB_BADRAM \
-+  GRUB_DEVICE_IDENTIFICATION \
-+  GRUB_SEARCH_METHOD
- 
- if test "x${grub_cfg}" != "x"; then
-   rm -f "${grub_cfg}.new"
-
-=== modified file 'util/grub-mkconfig_lib.in'
---- old/util/grub-mkconfig_lib.in	2012-07-22 18:02:17 +0000
-+++ new/util/grub-mkconfig_lib.in	2012-09-16 20:43:31 +0000
-@@ -146,22 +146,30 @@
-       done
-   fi
- 
--  # If there's a filesystem UUID that GRUB is capable of identifying, use it;
-+  # If there's a filesystem UUID or label that GRUB is capable of identifying, use it according to GRUB_SEARCH_METHOD
-   # otherwise set root as per value in device.map.
-   fs_hint="`"${grub_probe}" --device "${device}" --target=compatibility_hint`"
-   if [ "x$fs_hint" != x ]; then
-     echo "set root='$fs_hint'"
-   fi
--  if fs_uuid="`"${grub_probe}" --device "${device}" --target=fs_uuid 2> /dev/null`" ; then
-+  if [ "x${GRUB_SEARCH_METHOD}" = "xlabel" ] && fs_label="`"${grub_probe}" --device "${device}" --target=fs_label 2> /dev/null`" ; then
-     hints="`"${grub_probe}" --device "${device}" --target=hints_string 2> /dev/null`" || hints=
-     echo "if [ x\$feature_platform_search_hint = xy ]; then"
--    echo "  search --no-floppy --fs-uuid --set=root ${hints} ${fs_uuid}"
-+    echo "  search --no-floppy --label --set=root ${hints} ${fs_label}"
-     echo "else"
--    echo "  search --no-floppy --fs-uuid --set=root ${fs_uuid}"
-+    echo "  search --no-floppy --label --set=root ${fs_label}"
-     echo "fi"
-+  else
-+    if fs_uuid="`"${grub_probe}" --device "${device}" --target=fs_uuid 2> /dev/null`" ; then
-+      hints="`"${grub_probe}" --device "${device}" --target=hints_string 2> /dev/null`" || hints=
-+      echo "if [ x\$feature_platform_search_hint = xy ]; then"
-+      echo "  search --no-floppy --fs-uuid --set=root ${hints} ${fs_uuid}"
-+      echo "else"
-+      echo "  search --no-floppy --fs-uuid --set=root ${fs_uuid}"
-+      echo "fi"
-+    fi
-   fi
- }
--
- grub_get_device_id ()
- {
-   device="$1"
-
-=== modified file 'util/grub.d/10_linux.in'
---- old/util/grub.d/10_linux.in	2012-07-22 18:02:17 +0000
-+++ new/util/grub.d/10_linux.in	2012-09-16 16:21:41 +0000
-@@ -43,13 +43,27 @@
-   ;;
- esac
- 
--if [ "x${GRUB_DEVICE_UUID}" = "x" ] || [ "x${GRUB_DISABLE_LINUX_UUID}" = "xtrue" ] \
--    || ! test -e "/dev/disk/by-uuid/${GRUB_DEVICE_UUID}" \
--    || uses_abstraction "${GRUB_DEVICE}" lvm; then
--  LINUX_ROOT_DEVICE=${GRUB_DEVICE}
--else
--  LINUX_ROOT_DEVICE=UUID=${GRUB_DEVICE_UUID}
--fi
-+case x"$GRUB_DEVICE_IDENTIFICATION" in
-+    xpath)
-+        LINUX_ROOT_DEVICE=${GRUB_DEVICE}
-+        ;;
-+    xlabel)
-+        if [ "x${GRUB_DEVICE_LABEL}" = "x" ] \
-+            || ! test -e "/dev/disk/by-label/${GRUB_DEVICE_LABEL}" \
-+            || uses_abstraction "${GRUB_DEVICE}" lvm; then
-+            LINUX_ROOT_DEVICE=${GRUB_DEVICE}
-+        else
-+            LINUX_ROOT_DEVICE=LABEL=\"${GRUB_DEVICE_LABEL}\"
-+        fi;;
-+    *)
-+        if [ "x{GRUB_DEVICE_UUID}" = "x" ] \
-+            || ! test -e "/dev/disk/by-uuid/${GRUB_DEVICE_UUID}" \
-+            || uses_abstraction "${GRUB_DEVICE}" lvm; then
-+            LINUX_ROOT_DEVICE=${GRUB_DEVICE}
-+        else
-+            LINUX_ROOT_DEVICE=UUID=${GRUB_DEVICE_UUID}
-+        fi;;      
-+esac
- 
- GRUBFS="`${grub_probe} --device ${GRUB_DEVICE} --target=fs 2>/dev/null || true`"
- 
+> -andrey
+>=20
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
 
---------------040703060006080309000102--
+
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
+
+
+--------------enig735011D8CD01C46E4B28DA8F
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.12 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+
+iF4EAREKAAYFAlBYLxoACgkQNak7dOguQglAZwD/cke5LM1Oj6/m9rrR/tCIURqk
+2GX7qXAGZVPljKifZVUBAJ+8PCzPTDz4H0JEjhzpmrwCEYq+1pk96SMeq2OJ0XiZ
+=R137
+-----END PGP SIGNATURE-----
+
+--------------enig735011D8CD01C46E4B28DA8F--
 
