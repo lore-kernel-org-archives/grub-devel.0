@@ -1,51 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1TGN2K-0000hT-AT
-	for mharc-grub-devel@gnu.org; Tue, 25 Sep 2012 00:46:20 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:33526)
+	id 1TGU5B-0002nc-JH
+	for mharc-grub-devel@gnu.org; Tue, 25 Sep 2012 08:17:45 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:42219)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mchang.novell@gmail.com>) id 1TGN2H-0000fx-Qj
-	for grub-devel@gnu.org; Tue, 25 Sep 2012 00:46:18 -0400
+	(envelope-from <yannubuntu@gmail.com>) id 1TGU54-0002nR-Vn
+	for grub-devel@gnu.org; Tue, 25 Sep 2012 08:17:44 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <mchang.novell@gmail.com>) id 1TGN2G-0001fE-Gs
-	for grub-devel@gnu.org; Tue, 25 Sep 2012 00:46:17 -0400
-Received: from mail-gh0-f169.google.com ([209.85.160.169]:64542)
+	(envelope-from <yannubuntu@gmail.com>) id 1TGU50-0002YV-71
+	for grub-devel@gnu.org; Tue, 25 Sep 2012 08:17:38 -0400
+Received: from mail-ie0-f169.google.com ([209.85.223.169]:55483)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mchang.novell@gmail.com>) id 1TGN2G-0001f8-9Q
-	for grub-devel@gnu.org; Tue, 25 Sep 2012 00:46:16 -0400
-Received: by ghrr1 with SMTP id r1so1958987ghr.0
-	for <grub-devel@gnu.org>; Mon, 24 Sep 2012 21:46:15 -0700 (PDT)
+	(envelope-from <yannubuntu@gmail.com>)
+	id 1TGU4n-0002Wr-NR; Tue, 25 Sep 2012 08:17:21 -0400
+Received: by ied10 with SMTP id 10so15129899ied.0
+	for <multiple recipients>; Tue, 25 Sep 2012 05:17:21 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:sender:in-reply-to:references:date
-	:x-google-sender-auth:message-id:subject:from:to:cc:content-type
-	:content-transfer-encoding;
-	bh=CUu66CA1s+T3AUcpGn2dfmC05H1fm6ALZH7wZe+chfs=;
-	b=n1iJpjyhU6e8G/jZ7kZlXHAIBFCLGWDJodzkPNI7ly/IDb+5aNPoweROY4LD6IiaaM
-	X91f0u0uHV4880sv+LYrN7HU3dNmGxSTHEEqJVTSLpuQW5LBvIiuOZW5texzNWAL8o4F
-	QMJErpSxxXHFq2TDImU7h6JVg7ZmU3QCpbDeQ8PrHwUr7fcs/3g0v9bvPP56d9AzjqV3
-	v8VhTeeyO9HE98XXCowLR62ZZiT1Kl6CXB6QSzQ1rEpsmExN14DIG8+BPHLf8+bLq0lg
-	NE1v1uYW4hUSUzDQr60lZq5fsnHNlCc5kGHPxNu0+rY1m6/BhLNFKlGWJb2Rq3L1YP0Z
-	on9Q==
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type; bh=iBvSu1IbBcoyfHfCjkjXkIY4OIvQD5tgkJOxE+D4qOg=;
+	b=gmazNM1+g0XG5CVdRWt/qBh0REXNd/EdRBEm4d6rVaBhwSngq8uiQbVJBpjhzvKARy
+	KuSgbLL5W3iJXLFuAe/l6mAjAs5cCRxkj79+4ZkjD5JN7TtShMzFTduEk8ke2euTOkcx
+	L5yqAM4TdMXrbBEG1nLvI+gzbknMPeBt/9mu6x/hRh0QMtdHDkEGh6Y8urARPMSEgT6o
+	tYtmgCDXgLw6URXosAByMa2N3Kg5l4AXiCHVathzeg98WzIsWta0A09tBdObkV9vQMJ9
+	g4s1e713ZER89TCxgUSOoNmIu5hFuFGPtO+QvgK3AXN4yG0awLab6cqdnjuG6xU7Iie9
+	Ec1g==
 MIME-Version: 1.0
-Received: by 10.236.117.33 with SMTP id i21mr14818957yhh.81.1348548375547;
-	Mon, 24 Sep 2012 21:46:15 -0700 (PDT)
-Sender: mchang.novell@gmail.com
-Received: by 10.100.206.9 with HTTP; Mon, 24 Sep 2012 21:46:15 -0700 (PDT)
-In-Reply-To: <1348512057.1612.10.camel@opensuse.site>
-References: <1348469509-21079-1-git-send-email-mchang@suse.com>
-	<506029C8.8000804@kiilerich.com>
-	<1348512057.1612.10.camel@opensuse.site>
-Date: Tue, 25 Sep 2012 12:46:15 +0800
-X-Google-Sender-Auth: LYB4H57vDEKl02CA_zj1zuS5j_M
-Message-ID: <CAOx4COX8hjEBrWgTx8_PO-m9sB-Wy4zf3V8iBWU_nUo=9-913w@mail.gmail.com>
-Subject: Re: [PATCH] suppress error message "/grub2/locale/en.mo.gz not found"
-From: Michael Chang <mchang@suse.com>
-To: Andrey Borzenkov <arvidjaar@gmail.com>
-Content-Type: text/plain; charset=KOI8-R
-Content-Transfer-Encoding: quoted-printable
+Received: by 10.50.190.131 with SMTP id gq3mr4491739igc.68.1348575440976; Tue,
+	25 Sep 2012 05:17:20 -0700 (PDT)
+Received: by 10.64.129.132 with HTTP; Tue, 25 Sep 2012 05:17:20 -0700 (PDT)
+In-Reply-To: <CAO3UsUSR_5jgFQ5wd_72rcQSZkaeQDVBHpv7gYMcu4Kpax5R5Q@mail.gmail.com>
+References: <CAHCtW1j=H5WRXSvoCgst5mtYnAcXH_Pa-HWz==T5TCjoUXeTvQ@mail.gmail.com>
+	<CAO3UsUSR_5jgFQ5wd_72rcQSZkaeQDVBHpv7gYMcu4Kpax5R5Q@mail.gmail.com>
+Date: Tue, 25 Sep 2012 14:17:20 +0200
+Message-ID: <CAHCtW1gR7bWUes-P-UoOtGuatff9Q5fh53PCnYEysKZWWq-7rg@mail.gmail.com>
+Subject: Re: [2.00] grub-install use on UEFI system?
+From: "yannubuntu@gmail.com" <yannubuntu@gmail.com>
+To: help-grub@gnu.org, The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary=f46d04479f1b1cb9df04ca85b0df
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 209.85.160.169
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
+X-Received-From: 209.85.223.169
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -58,80 +51,111 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 25 Sep 2012 04:46:19 -0000
+X-List-Received-Date: Tue, 25 Sep 2012 12:17:44 -0000
 
-2012/9/25 Andrey Borzenkov <arvidjaar@gmail.com>:
-> =F7 =F0=CE., 24/09/2012 =D7 11:37 +0200, Mads Kiilerich =D0=C9=DB=C5=D4:
->> On 09/24/2012 08:51 AM, Michael Chang wrote:
->> > We don't insert gettext module if message catalog file missing to
->> > prevent error message from being logged.
->> >
->> > Signed-off-by: Michael Chang <mchang@suse.com>
->> > ---
->> >   util/grub.d/00_header.in |   10 +++++++---
->> >   1 files changed, 7 insertions(+), 3 deletions(-)
->> >
->> > diff --git a/util/grub.d/00_header.in b/util/grub.d/00_header.in
->> > index bb34ef2..d438d52 100644
->> > --- a/util/grub.d/00_header.in
->> > +++ b/util/grub.d/00_header.in
->> > @@ -182,10 +182,14 @@ EOF
->> >
->> >   # Gettext variables and module
->> >   if [ "x${LANG}" !=3D "xC" ] ; then
->>
->> Couldn't / sholdn't this check be replaced by the new check you introduc=
-e?
->>
->> > +# We don't insert gettext module if message catalog file missing
->> > +# To prevent error message from being logged (bnc#771393)
->>
->> That seems like a reference to some (internal Suse?) bugtracker? To me
->> it is https://bugzilla.redhat.com/show_bug.cgi?id=3D817187 , but I guess
->> https://savannah.gnu.org/bugs/?35880 is the best reference.
->>
->> >     cat << EOF
->> > -  set locale_dir=3D\$prefix/locale
->> > -  set lang=3D${grub_lang}
->> > -  insmod gettext
->> > +  if [ -f "\$prefix/locale/${grub_lang}.mo" ] ; then
->> > +    set locale_dir=3D\$prefix/locale
->> > +    set lang=3D${grub_lang}
->> > +    insmod gettext
->> > +  fi
->> >   EOF
->> >   fi
->>
->> I'm +1 for the principle, but does it really work for real world locales
->> like de_DE which will use de.mo on runtime?
->>
+--f46d04479f1b1cb9df04ca85b0df
+Content-Type: text/plain; charset=ISO-8859-1
+
+Try using the command:
+> grub-install --target=x86_64-efi --efi-directory="<root efi directory,
+> eg. /boot/efi>"
 >
-> No. It does not, except for zh_CN and zh_TW.
+
+Thank you Aaron
+
+With 1.99, i only had to use 'grub-install' (without any parameter, and not
+necessarily booted in EFI mode).
+It would be nice (for retrocompatibility) if 2.00 could do the same (eg it
+could guess the 32/64 architecture, and set --efi-directory to /boot/efi by
+default).
+
+
+
+> You can also specify any modules you want with --modules. However this
+> method does require you to already be booted via EFI grub-install can
+> access the EFI vars.
 >
->> I would guess that it also should handle all the logic in gettext.c
->> grub_gettext_init_ext() and grub_mofile_open_lang() and how these
->> functions are invoked: .gz extension, _CC stripping and
->> primary/secondary locale_dir.
->>
->
-> What about removing this error message altogether? Under OS gettext does
-> not complaint when catalog does not exist; why should it do it here?
-> Having English interface is enough indication that message catalog was
-> not found.
 
-I agree with you. IMHO the problem is it's not emitted directly from
-gettext module but from common underlying fs level, removing it would
-lead to other message which is fatal be ignored as well.
+ok thanks!
 
-Another question is : Is there any other good method offered by grub2
-to check the files existence that we could test before calling
-grub_file_open() in gettext.c ? Anybody has good idea on this ?
+Regards
+Yann
 
-Thanks,
-Michael
+
 
 >
-> -andrey
+> Thanks,
+> Aaron
 >
 >
+> On Tue, Sep 25, 2012 at 6:12 PM, yannubuntu@gmail.com
+> <yannubuntu@gmail.com> wrote:
+> > Dear all,
+> >
+> > Take a system with grub-efi 2.00 package already installed.
+> > How do you use 'grub-install' to create a new grub*.efi file in the ESP ?
+> >
+> > Regards
+> > Yann
+> >
+> >
+> >
+> > _______________________________________________
+> > Help-grub mailing list
+> > Help-grub@gnu.org
+> > https://lists.gnu.org/mailman/listinfo/help-grub
+> >
+>
+
+--f46d04479f1b1cb9df04ca85b0df
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+
+<br><br><div class=3D"gmail_quote"><blockquote class=3D"gmail_quote" style=
+=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">
+Try using the command:<br>
+grub-install --target=3Dx86_64-efi --efi-directory=3D&quot;&lt;root efi dir=
+ectory,<br>
+eg. /boot/efi&gt;&quot;<br></blockquote><div><br>Thank you Aaron<br><br>Wit=
+h 1.99, i only had to use &#39;grub-install&#39; (without any parameter, an=
+d not necessarily booted in EFI mode). <br>It would be nice (for retrocompa=
+tibility) if 2.00 could do the same (eg it could guess the 32/64 architectu=
+re, and set --efi-directory to /boot/efi by default).<br>
+<br>=A0</div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;b=
+order-left:1px #ccc solid;padding-left:1ex">
+
+You can also specify any modules you want with --modules. However this<br>
+method does require you to already be booted via EFI grub-install can<br>
+access the EFI vars.<br></blockquote><div><br>ok thanks!<br><br>Regards<br>=
+Yann<br><br>=A0</div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 =
+0 .8ex;border-left:1px #ccc solid;padding-left:1ex">
+<br>
+Thanks,<br>
+Aaron<br>
+<div><div class=3D"h5"><br>
+<br>
+On Tue, Sep 25, 2012 at 6:12 PM, <a href=3D"mailto:yannubuntu@gmail.com">ya=
+nnubuntu@gmail.com</a><br>
+&lt;<a href=3D"mailto:yannubuntu@gmail.com">yannubuntu@gmail.com</a>&gt; wr=
+ote:<br>
+&gt; Dear all,<br>
+&gt;<br>
+&gt; Take a system with grub-efi 2.00 package already installed.<br>
+&gt; How do you use &#39;grub-install&#39; to create a new grub*.efi file i=
+n the ESP ?<br>
+&gt;<br>
+&gt; Regards<br>
+&gt; Yann<br>
+&gt;<br>
+&gt;<br>
+&gt;<br>
+</div></div>&gt; _______________________________________________<br>
+&gt; Help-grub mailing list<br>
+&gt; <a href=3D"mailto:Help-grub@gnu.org">Help-grub@gnu.org</a><br>
+&gt; <a href=3D"https://lists.gnu.org/mailman/listinfo/help-grub" target=3D=
+"_blank">https://lists.gnu.org/mailman/listinfo/help-grub</a><br>
+&gt;<br>
+</blockquote></div><br>
+
+--f46d04479f1b1cb9df04ca85b0df--
 
