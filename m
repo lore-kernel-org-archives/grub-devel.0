@@ -1,53 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1TGX07-0007ZW-EB
-	for mharc-grub-devel@gnu.org; Tue, 25 Sep 2012 11:24:43 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:52409)
+	id 1TGYpZ-0003ab-Kl
+	for mharc-grub-devel@gnu.org; Tue, 25 Sep 2012 13:21:57 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:33073)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1TGX00-0007BO-67
-	for grub-devel@gnu.org; Tue, 25 Sep 2012 11:24:41 -0400
+	(envelope-from <lists@colorremedies.com>) id 1TGYpX-0003aF-98
+	for grub-devel@gnu.org; Tue, 25 Sep 2012 13:21:56 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1TGWzz-0000PV-2t
-	for grub-devel@gnu.org; Tue, 25 Sep 2012 11:24:36 -0400
-Received: from mail-lb0-f169.google.com ([209.85.217.169]:60463)
+	(envelope-from <lists@colorremedies.com>) id 1TGYpW-0007Zk-5K
+	for grub-devel@gnu.org; Tue, 25 Sep 2012 13:21:55 -0400
+Received: from qmta01.emeryville.ca.mail.comcast.net ([76.96.30.16]:46922)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1TGWzy-0000PN-Pf
-	for grub-devel@gnu.org; Tue, 25 Sep 2012 11:24:34 -0400
-Received: by lbok6 with SMTP id k6so335027lbo.0
-	for <grub-devel@gnu.org>; Tue, 25 Sep 2012 08:24:33 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:subject:from:to:cc:date:in-reply-to:references
-	:content-type:x-mailer:mime-version:content-transfer-encoding;
-	bh=KMTfNMqEnKDax2F8QDb77EPdOC8MTsg9LbXQ6vr3vU4=;
-	b=ocTo4pXOO5xde/8u5EyQCCvlJlr4+H/YpjTPVzWlkzhWoBAaAwFV0l4aLxrs2zJBgm
-	6816lJlJMd4Ed/oIQ954gmC2+GqG/Md39GiIS9IahTSNcfFUfLxhIJbQt7yWYywQiWB2
-	2RxFQju/sB0yw3uoSSse8nuLcUFcD6jgmwd80y0ZqduEa7Ozy/NzKzszoXDbfDjXEASa
-	/pdebPji+qC/Z5QsfbqAXpLJru9uL+6tEJaP2rXG4a2EHY8UHA1xct4nSszKT2vqTcVs
-	FC0jmOqaLXaO8t8xP/zuZWP3i1xuhCWhZmNU8kALR2oU5EByHtL3JZ59LkEmRRw9i61i
-	FQCg==
-Received: by 10.112.36.138 with SMTP id q10mr5788129lbj.63.1348586658484;
-	Tue, 25 Sep 2012 08:24:18 -0700 (PDT)
-Received: from [192.168.10.142] (ppp83-237-18-220.pppoe.mtu-net.ru.
-	[83.237.18.220])
-	by mx.google.com with ESMTPS id fr11sm181438lab.5.2012.09.25.08.24.16
-	(version=SSLv3 cipher=OTHER); Tue, 25 Sep 2012 08:24:17 -0700 (PDT)
-Message-ID: <1348586655.1610.3.camel@opensuse.site>
-Subject: Re: [PATCH] suppress error message "/grub2/locale/en.mo.gz not found"
-From: Andrey Borzenkov <arvidjaar@gmail.com>
-To: Michael Chang <mchang@suse.com>
-Date: Tue, 25 Sep 2012 19:24:15 +0400
-In-Reply-To: <CAOx4COX8hjEBrWgTx8_PO-m9sB-Wy4zf3V8iBWU_nUo=9-913w@mail.gmail.com>
-References: <1348469509-21079-1-git-send-email-mchang@suse.com>
-	<506029C8.8000804@kiilerich.com>
-	<1348512057.1612.10.camel@opensuse.site>
-	<CAOx4COX8hjEBrWgTx8_PO-m9sB-Wy4zf3V8iBWU_nUo=9-913w@mail.gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-X-Mailer: Evolution 3.4.4 
-Mime-Version: 1.0
-Content-Transfer-Encoding: 8bit
+	(envelope-from <lists@colorremedies.com>) id 1TGYpV-0007ZW-S6
+	for grub-devel@gnu.org; Tue, 25 Sep 2012 13:21:54 -0400
+Received: from omta05.emeryville.ca.mail.comcast.net ([76.96.30.43])
+	by qmta01.emeryville.ca.mail.comcast.net with comcast
+	id 3UiB1k00T0vp7WLA1VMrYE; Tue, 25 Sep 2012 17:21:51 +0000
+Received: from [192.168.1.145] ([24.9.205.42])
+	by omta05.emeryville.ca.mail.comcast.net with comcast
+	id 3VGq1k00Q0vQSkg8RVGrdY; Tue, 25 Sep 2012 17:16:51 +0000
+From: Chris Murphy <lists@colorremedies.com>
+Mime-Version: 1.0 (Apple Message framework v1278)
+Content-Type: multipart/alternative;
+	boundary="Apple-Mail=_4A122DCB-6318-4A9B-8C03-CEF8DB6E432A"
+Subject: Re: [2.00] grub-install use on UEFI system?
+Date: Tue, 25 Sep 2012 11:16:50 -0600
+In-Reply-To: <CAHCtW1gR7bWUes-P-UoOtGuatff9Q5fh53PCnYEysKZWWq-7rg@mail.gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+References: <CAHCtW1j=H5WRXSvoCgst5mtYnAcXH_Pa-HWz==T5TCjoUXeTvQ@mail.gmail.com>
+	<CAO3UsUSR_5jgFQ5wd_72rcQSZkaeQDVBHpv7gYMcu4Kpax5R5Q@mail.gmail.com>
+	<CAHCtW1gR7bWUes-P-UoOtGuatff9Q5fh53PCnYEysKZWWq-7rg@mail.gmail.com>
+Message-Id: <2454CB9A-1CA0-4A60-95E8-10CF0A1975EB@colorremedies.com>
+X-Mailer: Apple Mail (2.1278)
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 209.85.217.169
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
+X-Received-From: 76.96.30.16
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -60,42 +46,57 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 25 Sep 2012 15:24:41 -0000
+X-List-Received-Date: Tue, 25 Sep 2012 17:21:56 -0000
 
-В Вт., 25/09/2012 в 12:46 +0800, Michael Chang пишет:
-> 2012/9/25 Andrey Borzenkov <arvidjaar@gmail.com>:
-> > В Пн., 24/09/2012 в 11:37 +0200, Mads Kiilerich пишет:
-> >> On 09/24/2012 08:51 AM, Michael Chang wrote:
-> >> > We don't insert gettext module if message catalog file missing to
-> >> > prevent error message from being logged.
-[...]
-> >
-> > What about removing this error message altogether? Under OS gettext does
-> > not complaint when catalog does not exist; why should it do it here?
-> > Having English interface is enough indication that message catalog was
-> > not found.
-> 
-> I agree with you. IMHO the problem is it's not emitted directly from
-> gettext module but from common underlying fs level, removing it would
-> lead to other message which is fatal be ignored as well.
-> 
 
-As far as I can tell it is emitted explicitly when setting "lang":
+--Apple-Mail=_4A122DCB-6318-4A9B-8C03-CEF8DB6E432A
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain;
+	charset=iso-8859-1
 
-grub-core/gettext/gettext.c:grub_gettext_env_write_lang()
 
-  grub_err_t err;
-  err = grub_gettext_init_ext (&main_context, val, grub_env_get
-("locale_dir"),
-                               grub_env_get ("prefix"));
-  if (err)
-    grub_print_error ();
+On Sep 25, 2012, at 6:17 AM, yannubuntu@gmail.com wrote:
+>=20
+> With 1.99, i only had to use 'grub-install' (without any parameter, =
+and not necessarily booted in EFI mode).=20
+> It would be nice (for retrocompatibility) if 2.00 could do the same =
+(eg it could guess the 32/64 architecture, and set --efi-directory to =
+/boot/efi by default).
 
-and later. There are some more places which also try to reload catalog.
+It's not that simple. /boot/efi is just a mount point for the EFI System =
+partition. grub.efi can't free float on that partition, it won't be =
+found. It needs to go in /efi/grub or /efi/fedora or /efi/suse or =
+whatever, per the UEFI spec. I think for upstream grub it probably would =
+be <mountpoint>/efi/grub. And then each distribution can modify so their =
+grub-install will place grub.efi in the distribution specific location =
+on the EFI System partition.
 
-May be this messages can be turned into debugging message instead of
-error.
+Chris Murphy=
 
--andrey
+--Apple-Mail=_4A122DCB-6318-4A9B-8C03-CEF8DB6E432A
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html;
+	charset=iso-8859-1
 
+<html><head></head><body style=3D"word-wrap: break-word; =
+-webkit-nbsp-mode: space; -webkit-line-break: after-white-space; =
+"><br><div><div>On Sep 25, 2012, at 6:17 AM, <a =
+href=3D"mailto:yannubuntu@gmail.com">yannubuntu@gmail.com</a> =
+wrote:</div><blockquote type=3D"cite"><div =
+class=3D"gmail_quote"><div><font class=3D"Apple-style-span" =
+color=3D"#000000"><br></font>With 1.99, i only had to use 'grub-install' =
+(without any parameter, and not necessarily booted in EFI mode). <br>It =
+would be nice (for retrocompatibility) if 2.00 could do the same (eg it =
+could guess the 32/64 architecture, and set --efi-directory to /boot/efi =
+by default).</div></div></blockquote><br></div><div>It's not that =
+simple. /boot/efi is just a mount point for the EFI System partition. =
+grub.efi can't free float on that partition, it won't be found. It needs =
+to go in /efi/grub or /efi/fedora or /efi/suse or whatever, per the UEFI =
+spec. I think for upstream grub it probably would be =
+&lt;mountpoint&gt;/efi/grub. And then each distribution can modify so =
+their grub-install will place grub.efi in the distribution specific =
+location on the EFI System partition.</div><div><br></div><div>Chris =
+Murphy</div></body></html>=
+
+--Apple-Mail=_4A122DCB-6318-4A9B-8C03-CEF8DB6E432A--
 
