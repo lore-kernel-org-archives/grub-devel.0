@@ -1,46 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1TGa5W-00055r-9x
-	for mharc-grub-devel@gnu.org; Tue, 25 Sep 2012 14:42:30 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:52353)
+	id 1TGaFG-0007Y7-IC
+	for mharc-grub-devel@gnu.org; Tue, 25 Sep 2012 14:52:34 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:37961)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <yannubuntu@gmail.com>) id 1TGa5U-00054h-Da
-	for grub-devel@gnu.org; Tue, 25 Sep 2012 14:42:29 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1TGaFD-0007Xt-QJ
+	for grub-devel@gnu.org; Tue, 25 Sep 2012 14:52:32 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <yannubuntu@gmail.com>) id 1TGa5T-00084n-6c
-	for grub-devel@gnu.org; Tue, 25 Sep 2012 14:42:28 -0400
-Received: from mail-oa0-f41.google.com ([209.85.219.41]:60048)
+	(envelope-from <arvidjaar@gmail.com>) id 1TGaFB-0003Ds-IB
+	for grub-devel@gnu.org; Tue, 25 Sep 2012 14:52:31 -0400
+Received: from mail-lb0-f169.google.com ([209.85.217.169]:54321)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <yannubuntu@gmail.com>) id 1TGa5T-00084j-1A
-	for grub-devel@gnu.org; Tue, 25 Sep 2012 14:42:27 -0400
-Received: by oagk14 with SMTP id k14so4577474oag.0
-	for <grub-devel@gnu.org>; Tue, 25 Sep 2012 11:42:26 -0700 (PDT)
+	(envelope-from <arvidjaar@gmail.com>) id 1TGaFB-0003De-A5
+	for grub-devel@gnu.org; Tue, 25 Sep 2012 14:52:29 -0400
+Received: by lbok6 with SMTP id k6so635298lbo.0
+	for <grub-devel@gnu.org>; Tue, 25 Sep 2012 11:52:27 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type; bh=IafD2nbUUGjprJ95Z7Aikg8DkyxlLG1khQIMQeKf6sg=;
-	b=eUm661KNVfYKuuwCMEbLhUqNAFqX9wm0SaInf0faJYtJH00xNejodfmgf9+juzCpm+
-	b7lARjiRA7lZu4eYC4+PlcjyN4sixCHeBVLZSQlOxTy3Z7DjU+xSwELkFQ/UC0bwZC2Y
-	QmtZAwgxorEuXNAjjBj9frbmo91rewfhjxyUVnxRzxd86KYNzOeMAsRJMp9BuBW01Z4D
-	KnKSMRCKo+KSPM0ORM9VArv0XJ9Sv8AXI0amXAgJDYXoLvSwNt/3n50URKbMZMihnQuB
-	H939jxnhKP29TOv7BqLNhJkBEmDhg1xdd1zIf+Goc2oadrS7i5lzzyFgeUlJyP+OJOi3
-	56yQ==
-MIME-Version: 1.0
-Received: by 10.60.170.83 with SMTP id ak19mr12708876oec.113.1348598545876;
-	Tue, 25 Sep 2012 11:42:25 -0700 (PDT)
-Received: by 10.182.138.2 with HTTP; Tue, 25 Sep 2012 11:42:25 -0700 (PDT)
-In-Reply-To: <2454CB9A-1CA0-4A60-95E8-10CF0A1975EB@colorremedies.com>
-References: <CAHCtW1j=H5WRXSvoCgst5mtYnAcXH_Pa-HWz==T5TCjoUXeTvQ@mail.gmail.com>
-	<CAO3UsUSR_5jgFQ5wd_72rcQSZkaeQDVBHpv7gYMcu4Kpax5R5Q@mail.gmail.com>
-	<CAHCtW1gR7bWUes-P-UoOtGuatff9Q5fh53PCnYEysKZWWq-7rg@mail.gmail.com>
-	<2454CB9A-1CA0-4A60-95E8-10CF0A1975EB@colorremedies.com>
-Date: Tue, 25 Sep 2012 20:42:25 +0200
-Message-ID: <CAHCtW1goPzO4ZNhazGAi9WfO-gKsXTuXdz6X5U4DnsZHDeWzqw@mail.gmail.com>
-Subject: Re: [2.00] grub-install use on UEFI system?
-From: "yannubuntu@gmail.com" <yannubuntu@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=bcaec54a336845884a04ca8b11fb
+	h=message-id:subject:from:to:cc:date:in-reply-to:references
+	:content-type:x-mailer:mime-version;
+	bh=R/z+ZGlzuHNFoU4Raud1fKTCpDZs7rcbWSQnU8SfINY=;
+	b=XeReI1tQxffEc6V0XAzLtS8DSkarItET5++/0uOY458epQvI0NZrm+6G1HgTxtvQWj
+	k8gfuawI8RSazn+P06qtuqM7qTm9bH6xZQIokx1XUHj64On1/cHIstKzzmvhp8q6DSrf
+	vG+s/QKh+amKPE6r9xtFVUC8TBnsKbBjdoue34bYV5J75WeJf/JQGPdec9MhZDqRiYtE
+	3laO+Xpg6/jRavdjoOmh7XHDYn2KTC1QdDRzFcY7o4b7JugM6tPFf5jRiqqP687yCXD8
+	0mwrNYbbbenk0hv9YlMHjdh1IUtmJx1c42cWigK7komk5W0mZeg9v5oNbWhFdo0z9+p+
+	toQA==
+Received: by 10.112.82.6 with SMTP id e6mr5930506lby.93.1348599147830;
+	Tue, 25 Sep 2012 11:52:27 -0700 (PDT)
+Received: from [192.168.10.142] (ppp83-237-37-219.pppoe.mtu-net.ru.
+	[83.237.37.219])
+	by mx.google.com with ESMTPS id xw14sm301774lab.15.2012.09.25.11.52.25
+	(version=SSLv3 cipher=OTHER); Tue, 25 Sep 2012 11:52:26 -0700 (PDT)
+Message-ID: <1348599144.1760.2.camel@opensuse.site>
+Subject: Re: [PATCH] suppress error message "/grub2/locale/en.mo.gz not found"
+From: Andrey Borzenkov <arvidjaar@gmail.com>
+To: Michael Chang <mchang@suse.com>
+Date: Tue, 25 Sep 2012 22:52:24 +0400
+In-Reply-To: <1348586655.1610.3.camel@opensuse.site>
+References: <1348469509-21079-1-git-send-email-mchang@suse.com>
+	<506029C8.8000804@kiilerich.com>
+	<1348512057.1612.10.camel@opensuse.site>
+	<CAOx4COX8hjEBrWgTx8_PO-m9sB-Wy4zf3V8iBWU_nUo=9-913w@mail.gmail.com>
+	<1348586655.1610.3.camel@opensuse.site>
+Content-Type: multipart/mixed; boundary="=-GfQV0u1sYk4tDBtmAK75"
+X-Mailer: Evolution 3.4.4 
+Mime-Version: 1.0
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 209.85.219.41
+X-Received-From: 209.85.217.169
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -53,79 +60,88 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 25 Sep 2012 18:42:29 -0000
+X-List-Received-Date: Tue, 25 Sep 2012 18:52:32 -0000
 
---bcaec54a336845884a04ca8b11fb
-Content-Type: text/plain; charset=ISO-8859-1
 
-2012/9/25 Chris Murphy <lists@colorremedies.com>
+--=-GfQV0u1sYk4tDBtmAK75
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
->
-> On Sep 25, 2012, at 6:17 AM, yannubuntu@gmail.com wrote:
->
->
-> With 1.99, i only had to use 'grub-install' (without any parameter, and
-> not necessarily booted in EFI mode).
-> It would be nice (for retrocompatibility) if 2.00 could do the same (eg it
-> could guess the 32/64 architecture, and set --efi-directory to /boot/efi by
-> default).
->
->
-> It's not that simple. /boot/efi is just a mount point for the EFI System
-> partition. grub.efi can't free float on that partition, it won't be found.
-> It needs to go in /efi/grub or /efi/fedora or /efi/suse or whatever, per
-> the UEFI spec. I think for upstream grub it probably would be
-> <mountpoint>/efi/grub. And then each distribution can modify so their
-> grub-install will place grub.efi in the distribution specific location on
-> the EFI System partition.
->
+В Вт., 25/09/2012 в 19:24 +0400, Andrey Borzenkov пишет:
+> В Вт., 25/09/2012 в 12:46 +0800, Michael Chang пишет:
+> > 2012/9/25 Andrey Borzenkov <arvidjaar@gmail.com>:
+> > > В Пн., 24/09/2012 в 11:37 +0200, Mads Kiilerich пишет:
+> > >> On 09/24/2012 08:51 AM, Michael Chang wrote:
+> > >> > We don't insert gettext module if message catalog file missing to
+> > >> > prevent error message from being logged.
+> [...]
+> > >
+> > > What about removing this error message altogether? Under OS gettext does
+> > > not complaint when catalog does not exist; why should it do it here?
+> > > Having English interface is enough indication that message catalog was
+> > > not found.
+> > 
+> > I agree with you. IMHO the problem is it's not emitted directly from
+> > gettext module but from common underlying fs level, removing it would
+> > lead to other message which is fatal be ignored as well.
+> > 
+> 
+> As far as I can tell it is emitted explicitly when setting "lang":
+> 
+> grub-core/gettext/gettext.c:grub_gettext_env_write_lang()
+> 
+>   grub_err_t err;
+>   err = grub_gettext_init_ext (&main_context, val, grub_env_get
+> ("locale_dir"),
+>                                grub_env_get ("prefix"));
+>   if (err)
+>     grub_print_error ();
+> 
+> and later. There are some more places which also try to reload catalog.
+> 
 
-Thanks Chris,
+Attached is prototype patch (tested) which suppresses error return from
+grub_text_init_ext(). Proper patch would need to also change function
+prototype, as its return value is now useless.
 
-I agree that GRUB needs to know in which ESP's sub-folder (eg /efi/fedora)
-it needs to create the grub*.efi file, but then i wonder:
+> May be this messages can be turned into debugging message instead of
+> error.
+> 
 
-1) why does 'grub-install' (without any parameter) work for Ubuntu12.04
-(grub1.99) ?
-2) why does the command indicated by Aaron for 2.00 (grub-install
---target=x86_64-efi --efi-directory="<root efi directory, eg. /boot/efi>")
-does not specify this sub-folder ?
+That I do not know how to do.
 
-Regards
-Yann
+--=-GfQV0u1sYk4tDBtmAK75
+Content-Disposition: attachment; filename="grub2-no-error-on-missing-message-catalog.patch"
+Content-Type: text/x-patch; name="grub2-no-error-on-missing-message-catalog.patch";
+	charset="UTF-8"
+Content-Transfer-Encoding: 7bit
 
---bcaec54a336845884a04ca8b11fb
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
+Index: b/grub-core/gettext/gettext.c
+===================================================================
+--- a/grub-core/gettext/gettext.c
++++ b/grub-core/gettext/gettext.c
+@@ -395,6 +395,9 @@ grub_gettext_init_ext (struct grub_gette
+   if (!part1 || part1[0] == 0)
+     return 0;
+ 
++  /* It is not an error if message catalog does not exist */
++  grub_error_push ();
++
+   err = grub_mofile_open_lang (ctx, part1, part2, locale);
+ 
+   /* ll_CC didn't work, so try ll.  */
+@@ -412,7 +415,9 @@ grub_gettext_init_ext (struct grub_gette
+ 
+       grub_free (lang);
+     }
+-  return err;
++
++  grub_error_pop ();
++  return 0;
+ }
+ 
+ static char *
 
-<br><br><div class=3D"gmail_quote">2012/9/25 Chris Murphy <span dir=3D"ltr"=
->&lt;<a href=3D"mailto:lists@colorremedies.com" target=3D"_blank">lists@col=
-orremedies.com</a>&gt;</span><br><blockquote class=3D"gmail_quote" style=3D=
-"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">
-<div style=3D"word-wrap:break-word"><div class=3D"im"><br><div><div>On Sep =
-25, 2012, at 6:17 AM, <a href=3D"mailto:yannubuntu@gmail.com" target=3D"_bl=
-ank">yannubuntu@gmail.com</a> wrote:</div><blockquote type=3D"cite"><div cl=
-ass=3D"gmail_quote">
-<div><font color=3D"#000000"><br></font>With 1.99, i only had to use &#39;g=
-rub-install&#39; (without any parameter, and not necessarily booted in EFI =
-mode). <br>It would be nice (for retrocompatibility) if 2.00 could do the s=
-ame (eg it could guess the 32/64 architecture, and set --efi-directory to /=
-boot/efi by default).</div>
-</div></blockquote><br></div></div><div>It&#39;s not that simple. /boot/efi=
- is just a mount point for the EFI System partition. grub.efi can&#39;t fre=
-e float on that partition, it won&#39;t be found. It needs to go in /efi/gr=
-ub or /efi/fedora or /efi/suse or whatever, per the UEFI spec. I think for =
-upstream grub it probably would be &lt;mountpoint&gt;/efi/grub. And then ea=
-ch distribution can modify so their grub-install will place grub.efi in the=
- distribution specific location on the EFI System partition.<br>
-</div></div></blockquote><div><br>Thanks Chris,<br><br>I agree that GRUB ne=
-eds to know in which ESP&#39;s sub-folder (eg /efi/fedora) it needs to crea=
-te the grub*.efi file, but then i wonder:<br><br>1) why does &#39;grub-inst=
-all&#39; (without any parameter) work for Ubuntu12.04 (grub1.99) ?<br>
-2) why does the command indicated by Aaron for 2.00 (grub-install --target=
-=3Dx86_64-efi --efi-directory=3D&quot;&lt;root efi directory,
-eg. /boot/efi&gt;&quot;) does not specify this sub-folder ?<br><br>Regards<=
-br>Yann <br></div></div><br>
+--=-GfQV0u1sYk4tDBtmAK75--
 
---bcaec54a336845884a04ca8b11fb--
 
