@@ -1,51 +1,48 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1TGmIO-0000PF-Dx
-	for mharc-grub-devel@gnu.org; Wed, 26 Sep 2012 03:44:36 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:35950)
+	id 1TGmeU-0000ug-LE
+	for mharc-grub-devel@gnu.org; Wed, 26 Sep 2012 04:07:26 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:40386)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mchang.novell@gmail.com>) id 1TGmIL-0000NC-8z
-	for grub-devel@gnu.org; Wed, 26 Sep 2012 03:44:34 -0400
+	(envelope-from <yannubuntu@gmail.com>) id 1TGmeR-0000s0-AX
+	for grub-devel@gnu.org; Wed, 26 Sep 2012 04:07:24 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <mchang.novell@gmail.com>) id 1TGmIK-0003NS-44
-	for grub-devel@gnu.org; Wed, 26 Sep 2012 03:44:33 -0400
-Received: from mail-gg0-f169.google.com ([209.85.161.169]:36774)
+	(envelope-from <yannubuntu@gmail.com>) id 1TGmeM-0003i9-KI
+	for grub-devel@gnu.org; Wed, 26 Sep 2012 04:07:23 -0400
+Received: from mail-ie0-f169.google.com ([209.85.223.169]:64989)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mchang.novell@gmail.com>) id 1TGmIJ-0003MM-Vw
-	for grub-devel@gnu.org; Wed, 26 Sep 2012 03:44:32 -0400
-Received: by ggnf4 with SMTP id f4so68802ggn.0
-	for <grub-devel@gnu.org>; Wed, 26 Sep 2012 00:44:31 -0700 (PDT)
+	(envelope-from <yannubuntu@gmail.com>)
+	id 1TGmeB-0003gs-Rr; Wed, 26 Sep 2012 04:07:07 -0400
+Received: by ied10 with SMTP id 10so801669ied.0
+	for <multiple recipients>; Wed, 26 Sep 2012 01:07:07 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:sender:in-reply-to:references:date
-	:x-google-sender-auth:message-id:subject:from:to:cc:content-type;
-	bh=4igZU9s5mCcSPCQgKvAy2ks5V1l50zIcFOS5m/dBUzQ=;
-	b=Ahk5EgirRpUaz8e7JigOhce7LotRHvBMV+oFXxVHD1jrM31y8YW15/XY9wQNJy4dli
-	qHduOgrSCIsnMPrxq7i3uroECQZqQlMAf59E9gg24aqywouGlGRNPUB6tcR4QVMTCRM7
-	gkLq9S+njyvwXyhP96kcCaFIxWJzyLIqRdp2F4vVRUFPWZ5DH1+m01uVylj7Aljt7c+L
-	+aEtNr/bbNXDfymzm6OIRddSEaRBbOFy3LsL+SViL/dEK/lbhCcLmmZw6tJZ6TeRdxii
-	WRYjsmgRH732ZuKB3A6YYXCb9C3RuiKaQyNJrK960e3noaCgzT14Ml2TwHSZb1/0r2M0
-	NSeA==
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type; bh=qzlOV4CMoThepyqdveSLKVvllvKueQ3wHqY0FgzyO4I=;
+	b=l0F7i18sn8RKUIf3AuXX7YEYdOV/hHSX90VU4lZ+fXOVx2JNRH06L7aJoZlzEu7Nz/
+	KAm/Q2GrUnKC4OGol8vn7nEzz9w55cq7z05FXUMu/tyrUjzOlmcht06MvU/9x1pcZrmG
+	ZU9O8KEFdTvwN7mbQn3g50TuSmpdDvmfjX7DVBa/GIXKOlq8JMptIP1JgFQA/q/29B7j
+	hY0vNzIPNfDwzhbBt9P+jATCHsXxY0R2EPgQwZsEKQ28ha+SQ9aFanZVFKW9N3W8ml7U
+	CYLyHuNIjKqNZLeT04rgMLgXa+8eKzDdw6RG4EFRsz6qyZ7sIVrlR6xj9gauUrJUfPQ/
+	S4YA==
 MIME-Version: 1.0
-Received: by 10.236.170.106 with SMTP id o70mr19195241yhl.10.1348645471197;
-	Wed, 26 Sep 2012 00:44:31 -0700 (PDT)
-Sender: mchang.novell@gmail.com
-Received: by 10.100.206.9 with HTTP; Wed, 26 Sep 2012 00:44:31 -0700 (PDT)
-In-Reply-To: <20120925215411.GB25791@riva.dynamic.greenend.org.uk>
-References: <1348469509-21079-1-git-send-email-mchang@suse.com>
-	<506029C8.8000804@kiilerich.com>
-	<1348512057.1612.10.camel@opensuse.site>
-	<CAOx4COX8hjEBrWgTx8_PO-m9sB-Wy4zf3V8iBWU_nUo=9-913w@mail.gmail.com>
-	<20120925215411.GB25791@riva.dynamic.greenend.org.uk>
-Date: Wed, 26 Sep 2012 15:44:31 +0800
-X-Google-Sender-Auth: BqjtVvLUS9u45Paailr8NFMLuio
-Message-ID: <CAOx4COXpV2rpzB90tsX5toOTs3_e6QLE6che7JtTZq4hL-j8oQ@mail.gmail.com>
-Subject: Re: [PATCH] suppress error message "/grub2/locale/en.mo.gz not found"
-From: Michael Chang <mchang@suse.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
+Received: by 10.50.160.195 with SMTP id xm3mr10264110igb.12.1348646827184;
+	Wed, 26 Sep 2012 01:07:07 -0700 (PDT)
+Received: by 10.64.129.132 with HTTP; Wed, 26 Sep 2012 01:07:07 -0700 (PDT)
+In-Reply-To: <50629EE1.1080000@gmail.com>
+References: <CAHCtW1j=H5WRXSvoCgst5mtYnAcXH_Pa-HWz==T5TCjoUXeTvQ@mail.gmail.com>
+	<CAO3UsUSR_5jgFQ5wd_72rcQSZkaeQDVBHpv7gYMcu4Kpax5R5Q@mail.gmail.com>
+	<CAHCtW1gR7bWUes-P-UoOtGuatff9Q5fh53PCnYEysKZWWq-7rg@mail.gmail.com>
+	<2454CB9A-1CA0-4A60-95E8-10CF0A1975EB@colorremedies.com>
+	<CAHCtW1goPzO4ZNhazGAi9WfO-gKsXTuXdz6X5U4DnsZHDeWzqw@mail.gmail.com>
+	<50629EE1.1080000@gmail.com>
+Date: Wed, 26 Sep 2012 10:07:07 +0200
+Message-ID: <CAHCtW1i8RsBuEa3KVmxbxrSYY_BaxW-fQDoh_tQuWH4m1bvFFQ@mail.gmail.com>
+Subject: Re: [2.00] grub-install use on UEFI system?
+From: "yannubuntu@gmail.com" <yannubuntu@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>, help-grub@gnu.org
+Content-Type: multipart/alternative; boundary=14dae9340eb90fd08304ca964fc6
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 209.85.161.169
-Cc: Andrey Borzenkov <arvidjaar@gmail.com>
+X-Received-From: 209.85.223.169
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -58,45 +55,84 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 26 Sep 2012 07:44:34 -0000
+X-List-Received-Date: Wed, 26 Sep 2012 08:07:24 -0000
 
-2012/9/26 Colin Watson <cjwatson@ubuntu.com>:
-> On Tue, Sep 25, 2012 at 12:46:15PM +0800, Michael Chang wrote:
->> I agree with you. IMHO the problem is it's not emitted directly from
->> gettext module but from common underlying fs level, removing it would
->> lead to other message which is fatal be ignored as well.
->
-> That's incorrect; the gettext module is perfectly able to disregard
-> errors from lower-level methods that it doesn't care about.
+--14dae9340eb90fd08304ca964fc6
+Content-Type: text/plain; charset=ISO-8859-1
 
-I'd say I'm too careless in understanding how grub2 message logging. I
-see grub_error(...) and think it was logged to screen immediately
-after that function returns, which is completely wrong.
+> > 1) why does 'grub-install' (without any parameter) work for Ubuntu12.04
+> > (grub1.99) ?
+>
+> Probably because your kernel doesn't handle EFI properly so grub-install
+> wasn't able to detect it (/sys/firmware/efi was missing).
 
-The error message and number are staging in the buffer and it's up to
-the module to use grub_print_error (...) to flush all pending messages
-to the screen.  Nevertheless you could stack errors with push|pop,
-which is extremely useful as grub2 could be stacked by modules ..
 
-Glad to know one more good and flexible design of grub2. :)
+Hi Vladimir
 
-Thanks,
-Michael
+- here is an example where /sys/firmware/efi is not missing:
+http://paste.ubuntu.com/1227221
 
+
+
+> > 2) why does the command indicated by Aaron for 2.00 (grub-install
+> > --target=x86_64-efi --efi-directory="<root efi directory, eg.
+> > /boot/efi>") does not specify this sub-folder ?
+> >
 >
->> Another question is : Is there any other good method offered by grub2
->> to check the files existence that we could test before calling
->> grub_file_open() in gettext.c ? Anybody has good idea on this ?
 >
-> This is the wrong approach; you should try it and then handle errors,
-> not look-before-you-leap.
+> Because this is not part of efi-directory
+
+
+Yes, exactly. This is why i don't understand Chris comment.
+
+
+> (and RTFM)
 >
-> --
-> Colin Watson                                       [cjwatson@ubuntu.com]
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
+
+AFAIK there is nothing about this subject (grub-install for UEFI) in GRUB
+2.00 Manual:
+http://www.gnu.org/software/grub/manual/html_node/Invoking-grub_002dinstall.html#Invoking-grub_002dinstall
+
+Thanks in advance for any input. (GRUB with UEFI problems are more and more
+frequent on forums.)
+Yann
+
+--14dae9340eb90fd08304ca964fc6
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+
+<br><div class=3D"gmail_quote"><blockquote class=3D"gmail_quote" style=3D"m=
+argin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex"><div class=3D=
+"im">
+&gt; 1) why does &#39;grub-install&#39; (without any parameter) work for Ub=
+untu12.04<br>
+&gt; (grub1.99) ?<br>
+<br>
+</div>Probably because your kernel doesn&#39;t handle EFI properly so grub-=
+install<br>
+wasn&#39;t able to detect it (/sys/firmware/efi was missing).</blockquote><=
+div><br>Hi Vladimir<br><br>- here is an example where /sys/firmware/efi is =
+not missing: <a href=3D"http://paste.ubuntu.com/1227221">http://paste.ubunt=
+u.com/1227221</a><br>
+<br>=A0</div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;b=
+order-left:1px #ccc solid;padding-left:1ex"><div class=3D"im">
+&gt; 2) why does the command indicated by Aaron for 2.00 (grub-install<br>
+&gt; --target=3Dx86_64-efi --efi-directory=3D&quot;&lt;root efi directory, =
+eg.<br>
+&gt; /boot/efi&gt;&quot;) does not specify this sub-folder ?<br>
+&gt;<br>
+<br>
+</div><br>Because this is not part of efi-directory</blockquote><div><br>Ye=
+s, exactly. This is why i don&#39;t understand Chris comment.<br>=A0</div><=
+blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px=
+ #ccc solid;padding-left:1ex">
+ (and RTFM)<br></blockquote><div><br>AFAIK there is nothing about this subj=
+ect (grub-install for UEFI) in GRUB 2.00 Manual:<br><a href=3D"http://www.g=
+nu.org/software/grub/manual/html_node/Invoking-grub_002dinstall.html#Invoki=
+ng-grub_002dinstall">http://www.gnu.org/software/grub/manual/html_node/Invo=
+king-grub_002dinstall.html#Invoking-grub_002dinstall</a><br>
+<br>Thanks in advance for any input. (GRUB with UEFI problems are more and =
+more frequent on forums.)<br>Yann<br></div></div><br>
+
+--14dae9340eb90fd08304ca964fc6--
 
