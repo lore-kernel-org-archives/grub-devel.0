@@ -1,58 +1,57 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1TGl06-0004lw-9u
-	for mharc-grub-devel@gnu.org; Wed, 26 Sep 2012 02:21:38 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:56552)
+	id 1TGl2t-0005Jr-1u
+	for mharc-grub-devel@gnu.org; Wed, 26 Sep 2012 02:24:31 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:56859)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1TGl03-0004ks-PS
-	for grub-devel@gnu.org; Wed, 26 Sep 2012 02:21:36 -0400
+	(envelope-from <phcoder@gmail.com>) id 1TGl2q-0005J9-IY
+	for grub-devel@gnu.org; Wed, 26 Sep 2012 02:24:29 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1TGl02-000737-Gl
-	for grub-devel@gnu.org; Wed, 26 Sep 2012 02:21:35 -0400
-Received: from mail-wg0-f49.google.com ([74.125.82.49]:60910)
+	(envelope-from <phcoder@gmail.com>) id 1TGl2o-0007XR-Ni
+	for grub-devel@gnu.org; Wed, 26 Sep 2012 02:24:28 -0400
+Received: from mail-wi0-f171.google.com ([209.85.212.171]:36095)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1TGl02-000730-AG
-	for grub-devel@gnu.org; Wed, 26 Sep 2012 02:21:34 -0400
-Received: by wgbdt14 with SMTP id dt14so131609wgb.30
-	for <grub-devel@gnu.org>; Tue, 25 Sep 2012 23:21:32 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1TGl2o-0007X9-HB
+	for grub-devel@gnu.org; Wed, 26 Sep 2012 02:24:26 -0400
+Received: by wibhj13 with SMTP id hj13so1315944wib.12
+	for <grub-devel@gnu.org>; Tue, 25 Sep 2012 23:24:25 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:x-enigmail-version:content-type;
-	bh=9aeVQZE/x2zB5aarmrOmsI/xKwiuda1fAbQOr9yakvM=;
-	b=QePghheTsbpiDMDyyDMvtCC4rGzgLePw3OlfxYgn7ScXR3Mn8kVcPHllXJ/u2JqZ3k
-	QJ2O3148pgGvMn4UuIML40jyEnBZFli62ny/+djXrZmi9GgF5HSwI6dveQUeeJ4cUj+A
-	4ZswuvTmtkcDILxJDT4hKgw8SXJdVhsgPfGt5N4qggyvigTZSZKWx+KtcuoKyCi3cnmj
-	449G+4bulMcFhE0pYryB2dAe7sz5USVdZtLIu4KfX0G12OlBuCtVB1mjk8VJZgRBWx++
-	x0SgrwLX8cIcCouX9M3tAvLQY96/nyo3wa++e506MgFmZxfSapoV8jVc4/b4bQ41qt8b
-	r5VA==
-Received: by 10.180.8.41 with SMTP id o9mr26884933wia.3.1348640492813;
-	Tue, 25 Sep 2012 23:21:32 -0700 (PDT)
+	bh=b5k7rhu22fiSBYiIDT1MZ4DsWFuDyY2vHRyvHXZT6T8=;
+	b=uzZ2xACcWBfwTfeAb/zr5I47Bc4E+PXCpz7UpW4i6FIxLFI8KbR7dEiZFK1Spom8ML
+	DfVn0WPmuPCzbgAilpxdqWkRmptvCS9ary6PoVx8JyxTaI1B3VlLeqgiDdHmhiXFz7Io
+	S3s0gCQO8Wandwy2KOq7J8CDliGQufuSV1OUAUJinQ75aY7MfyTsf1SIDY14cW9ACiN6
+	p+1lxoR1peUavxlCBUIyI3jfYvHWBMp8kiCTVP/R+3gKFrcCRk/EZJevHdmuqDfJgio/
+	oUOK4HueXo2dG+zm/6a1XmqX74Ne/Ju9AuBp9we36SbDh6gUJqeiPyVfSD3uYjHSlxcH
+	KP1Q==
+Received: by 10.180.93.33 with SMTP id cr1mr26890151wib.8.1348640665831;
+	Tue, 25 Sep 2012 23:24:25 -0700 (PDT)
 Received: from debian.x201.phnet (39-233.197-178.cust.bluewin.ch.
 	[178.197.233.39])
-	by mx.google.com with ESMTPS id k2sm4869385wiz.7.2012.09.25.23.21.31
+	by mx.google.com with ESMTPS id f10sm4875208wiy.9.2012.09.25.23.24.24
 	(version=TLSv1/SSLv3 cipher=OTHER);
-	Tue, 25 Sep 2012 23:21:31 -0700 (PDT)
-Message-ID: <50629EE1.1080000@gmail.com>
-Date: Wed, 26 Sep 2012 08:21:21 +0200
+	Tue, 25 Sep 2012 23:24:25 -0700 (PDT)
+Message-ID: <50629F93.6090103@gmail.com>
+Date: Wed, 26 Sep 2012 08:24:19 +0200
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
 	rv:10.0.7) Gecko/20120922 Icedove/10.0.7
 MIME-Version: 1.0
 To: grub-devel@gnu.org
-Subject: Re: [2.00] grub-install use on UEFI system?
-References: <CAHCtW1j=H5WRXSvoCgst5mtYnAcXH_Pa-HWz==T5TCjoUXeTvQ@mail.gmail.com>
-	<CAO3UsUSR_5jgFQ5wd_72rcQSZkaeQDVBHpv7gYMcu4Kpax5R5Q@mail.gmail.com>
-	<CAHCtW1gR7bWUes-P-UoOtGuatff9Q5fh53PCnYEysKZWWq-7rg@mail.gmail.com>
-	<2454CB9A-1CA0-4A60-95E8-10CF0A1975EB@colorremedies.com>
-	<CAHCtW1goPzO4ZNhazGAi9WfO-gKsXTuXdz6X5U4DnsZHDeWzqw@mail.gmail.com>
-In-Reply-To: <CAHCtW1goPzO4ZNhazGAi9WfO-gKsXTuXdz6X5U4DnsZHDeWzqw@mail.gmail.com>
+Subject: Re: Bug#688799: grub-common: grub-mknetdir does not need to be run
+	by root -- move out of sbin?
+References: <20120925180646.4941.35599.reportbug@stylus.lair.fifthhorseman.net>
+	<20120925220431.GE29365@riva.dynamic.greenend.org.uk>
+	<20120925220613.GA14917@riva.dynamic.greenend.org.uk>
+In-Reply-To: <20120925220613.GA14917@riva.dynamic.greenend.org.uk>
 X-Enigmail-Version: 1.4.1
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="------------enigD58334F01F7E621A8B416A2D"
+	boundary="------------enig5B0976DBB659DEB2F4B33529"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 74.125.82.49
+X-Received-From: 209.85.212.171
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -65,70 +64,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 26 Sep 2012 06:21:36 -0000
+X-List-Received-Date: Wed, 26 Sep 2012 06:24:29 -0000
 
 This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigD58334F01F7E621A8B416A2D
+--------------enig5B0976DBB659DEB2F4B33529
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On 25.09.2012 20:42, yannubuntu@gmail.com wrote:
+On 26.09.2012 00:06, Colin Watson wrote:
 
+> On Tue, Sep 25, 2012 at 11:04:31PM +0100, Colin Watson wrote:
+>> It's a reasonable argument, yes.  If we do this, I think it should be
+>> upstream, as in the following patch.  What do folks on grub-devel thin=
+k?
 >=20
+> Oops, forgotten ChangeLog entry:
 >=20
-> 2012/9/25 Chris Murphy <lists@colorremedies.com
-> <mailto:lists@colorremedies.com>>
+> 2012-09-25  Colin Watson  <cjwatson@ubuntu.com>
 >=20
->=20
->     On Sep 25, 2012, at 6:17 AM, yannubuntu@gmail.com
->     <mailto:yannubuntu@gmail.com> wrote:
->>
->>     With 1.99, i only had to use 'grub-install' (without any
->>     parameter, and not necessarily booted in EFI mode).
->>     It would be nice (for retrocompatibility) if 2.00 could do the
->>     same (eg it could guess the 32/64 architecture, and set
->>     --efi-directory to /boot/efi by default).
->=20
->     It's not that simple. /boot/efi is just a mount point for the EFI
->     System partition. grub.efi can't free float on that partition, it
->     won't be found. It needs to go in /efi/grub or /efi/fedora or
->     /efi/suse or whatever, per the UEFI spec. I think for upstream grub=
-
->     it probably would be <mountpoint>/efi/grub. And then each
->     distribution can modify so their grub-install will place grub.efi i=
-n
->     the distribution specific location on the EFI System partition.
->=20
->=20
-> Thanks Chris,
->=20
-> I agree that GRUB needs to know in which ESP's sub-folder (eg
-> /efi/fedora) it needs to create the grub*.efi file, but then i wonder:
->=20
-> 1) why does 'grub-install' (without any parameter) work for Ubuntu12.04=
-
-> (grub1.99) ?
-
-Probably because your kernel doesn't handle EFI properly so grub-install
-wasn't able to detect it (/sys/firmware/efi was missing). For older
-versions only one flavour of GRUB could be installed at a time.
-
-> 2) why does the command indicated by Aaron for 2.00 (grub-install
-> --target=3Dx86_64-efi --efi-directory=3D"<root efi directory, eg.
-> /boot/efi>") does not specify this sub-folder ?
+> 	* Makefile.util.def (grub-mknetdir): Move to $prefix/bin.
 >=20
 
-Because this is not part of efi-directory (and RTFM)
+Go ahead.
 
-> Regards
-> Yann
+>> =3D=3D=3D modified file 'Makefile.util.def'
+>> --- Makefile.util.def	2012-09-22 20:19:58 +0000
+>> +++ Makefile.util.def	2012-09-25 21:48:23 +0000
+>> @@ -487,8 +487,8 @@ script =3D {
+>>  };
+>> =20
+>>  script =3D {
+>> -  mansection =3D 8;
+>> -  installdir =3D sbin;
+>> +  mansection =3D 1;
+>> +  installdir =3D bin;
+>>    name =3D grub-mknetdir;
+>> =20
+>>    common =3D util/grub-mknetdir.in;
 >=20
->=20
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
 
 
 
@@ -137,7 +110,7 @@ Regards
 Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
---------------enigD58334F01F7E621A8B416A2D
+--------------enig5B0976DBB659DEB2F4B33529
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -146,10 +119,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.12 (GNU/Linux)
 Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-iF4EAREKAAYFAlBinucACgkQNak7dOguQgmfmQD/VUfmQdWHUBNWnv+NCBgUGa1g
-0OSIRUP9m7g92TR4bz0A/219XxMZpTkH5oMoE1d//QzDEDF54LYavwNlu2ciDCjK
-=mdl6
+iF4EAREKAAYFAlBin5MACgkQNak7dOguQgnL5gD/YYFNmvjINjN97AGS+6NGKT5U
+zZBgqQGRdnUP1DVIArQBAJqLU1HL9XazmSqqN1XKf7kEl9FoE4GKBDmM3dtYmhnX
+=pr6v
 -----END PGP SIGNATURE-----
 
---------------enigD58334F01F7E621A8B416A2D--
+--------------enig5B0976DBB659DEB2F4B33529--
 
