@@ -1,68 +1,32 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1THK1F-00019v-Fh
-	for mharc-grub-devel@gnu.org; Thu, 27 Sep 2012 15:45:09 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:53548)
+	id 1THOYi-0005Vd-EB
+	for mharc-grub-devel@gnu.org; Thu, 27 Sep 2012 20:36:00 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:57646)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1THK18-00015d-LI
-	for grub-devel@gnu.org; Thu, 27 Sep 2012 15:45:08 -0400
+	(envelope-from <noodles@earth.li>) id 1THLqc-0002WJ-2w
+	for grub-devel@gnu.org; Thu, 27 Sep 2012 17:42:19 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1THK12-00028s-D7
-	for grub-devel@gnu.org; Thu, 27 Sep 2012 15:45:02 -0400
-Received: from mail-we0-f169.google.com ([74.125.82.169]:35106)
+	(envelope-from <noodles@earth.li>) id 1THLqa-0001EF-Mq
+	for grub-devel@gnu.org; Thu, 27 Sep 2012 17:42:18 -0400
+Received: from the.earth.li ([46.43.34.31]:32846)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1THK12-00028Y-6n
-	for grub-devel@gnu.org; Thu, 27 Sep 2012 15:44:56 -0400
-Received: by weyu3 with SMTP id u3so931465wey.0
-	for <grub-devel@gnu.org>; Thu, 27 Sep 2012 12:44:54 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	bh=PiYKhBEntCocN5SXavLC5jV9eYXPZ9m6txtmUMYWxKQ=;
-	b=rZBhTLBCBRHjde7UFAKIX26wbAK0XysyTdnNYgVSC7X2t5X9z6s5s88fmxs5SiRx3H
-	kt/j8zLWkRjFkDEFSDiVnk4b9JvY+YpL6a84NYyJeTLkZJoawnJDqZT+2SX+aP0ECYp1
-	3vLdSOJX/G6cMN1MJBoBbbs+PmaGGrQXP2paSHEoWkhDQ173Qtyu/NffPG2QIWibZ0Nc
-	55x5wsWrKoFbiY5Q9JyxKVSV1MSts4l82wk++yCWOxFhU/OZt+rHfPhA5dCS+BGSQ+wo
-	GAisOskEu6F3q2ZxT1ZZs3MnqSkJ34UmE6X1x7vk5nSJhfikTBWRQnkYHeGElV7QGWqd
-	/woQ==
-Received: by 10.180.108.45 with SMTP id hh13mr38623009wib.15.1348775094519;
-	Thu, 27 Sep 2012 12:44:54 -0700 (PDT)
-Received: from debian.x201.phnet (11-232.197-178.cust.bluewin.ch.
-	[178.197.232.11])
-	by mx.google.com with ESMTPS id w7sm32772246wiz.0.2012.09.27.12.44.48
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Thu, 27 Sep 2012 12:44:50 -0700 (PDT)
-Message-ID: <5064AC8D.1080706@gmail.com>
-Date: Thu, 27 Sep 2012 21:44:13 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:10.0.7) Gecko/20120922 Icedove/10.0.7
+	(envelope-from <noodles@earth.li>) id 1THLqa-0001E4-Fz
+	for grub-devel@gnu.org; Thu, 27 Sep 2012 17:42:16 -0400
+Received: from noodles by the.earth.li with local (Exim 4.72)
+	(envelope-from <noodles@earth.li>) id 1THLqV-0004Kn-Gb
+	for grub-devel@gnu.org; Thu, 27 Sep 2012 22:42:11 +0100
+Date: Thu, 27 Sep 2012 14:42:11 -0700
+From: Jonathan McDowell <noodles@earth.li>
+To: grub-devel@gnu.org
+Subject: [PATCH] Add testpci command
+Message-ID: <20120927214211.GS2289@earth.li>
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [2.00] grub-install use on UEFI system?
-References: <CAHCtW1j=H5WRXSvoCgst5mtYnAcXH_Pa-HWz==T5TCjoUXeTvQ@mail.gmail.com>
-	<CAO3UsUSR_5jgFQ5wd_72rcQSZkaeQDVBHpv7gYMcu4Kpax5R5Q@mail.gmail.com>
-	<CAHCtW1gR7bWUes-P-UoOtGuatff9Q5fh53PCnYEysKZWWq-7rg@mail.gmail.com>
-	<2454CB9A-1CA0-4A60-95E8-10CF0A1975EB@colorremedies.com>
-	<CAHCtW1goPzO4ZNhazGAi9WfO-gKsXTuXdz6X5U4DnsZHDeWzqw@mail.gmail.com>
-	<50629EE1.1080000@gmail.com>
-	<CAHCtW1i8RsBuEa3KVmxbxrSYY_BaxW-fQDoh_tQuWH4m1bvFFQ@mail.gmail.com>
-	<5062C6E7.5050603@gmail.com>
-	<98A9D87A-00D2-4F55-8A1D-ED0B5023F87A@colorremedies.com>
-	<506338A0.7090701@gmail.com>
-	<10BDB000-AA1A-4445-9FD7-A5E1BECA4A48@colorremedies.com>
-	<1348683759.1735.4.camel@opensuse.site>
-	<02C28A6B-C84C-46A3-BE5E-CA894A43363C@colorremedies.com>
-	<50635C40.5000803@gmail.com>
-	<1348758333.1735.7.camel@opensuse.site>
-In-Reply-To: <1348758333.1735.7.camel@opensuse.site>
-X-Enigmail-Version: 1.4.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enigED1D0BE30641FCB913FC0D82"
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 74.125.82.169
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/1.5.20 (2009-06-14)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-Received-From: 46.43.34.31
+X-Mailman-Approved-At: Thu, 27 Sep 2012 20:35:59 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -75,60 +39,130 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 27 Sep 2012 19:45:08 -0000
+X-List-Received-Date: Thu, 27 Sep 2012 21:42:19 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigED1D0BE30641FCB913FC0D82
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+I have a machine with both Linux and Windows installed on the hard
+drive. Linux runs on the bare metal and I occasionally run the Windows
+install in a VM using KVM pointed at /dev/sda. However if I'm not quick
+enough, or Windows decides to reboot when I'm not around to notice, the
+grub running under KVM will decide to boot Linux and much confusion
+ensues.
 
-On 27.09.2012 17:05, Andrey Borzenkov wrote:
+I couldn't find an easy way to test what the running environment was, so
+I knocked up a simple testpci command that allows me to test for the
+existence of a PCI device and change the default boot option based on
+that. I have:
 
-> =D0=92 =D0=A1=D1=80., 26/09/2012 =D0=B2 21:49 +0200, Vladimir '=CF=86-c=
-oder/phcoder' Serbinenko
-> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
->> I have no time to write this doc and
->> nobody else proposed himself to do it.
->=20
-> What does it involve beyond submitting a patch for documentation? I ask=
+| if testpci 8086:1237; then
+|   set default="2"
+| fi
 
-> because a while back I sent small doc patch and as still there is no
-> response I am not sure - was content wrong, was submission wrong or
-> documentation changes must go via different route.
->=20
+in my grub.cfg to correctly select the Windows partition if the qemu
+provided host bridge is present.
 
-Can you give me a link? I must have missed it.
+Signed-off-by: Jonathan McDowell <noodles@earth.li>
 
-> Thank you
->=20
-> -andrey
->=20
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+-----
+=== modified file 'grub-core/Makefile.core.def'
+--- grub-core/Makefile.core.def	2012-09-08 07:40:24 +0000
++++ grub-core/Makefile.core.def	2012-09-27 21:00:31 +0000
+@@ -837,6 +837,12 @@
+ };
+ 
+ module = {
++  name = testpci;
++  common = commands/testpci.c;
++  enable = pci;
++};
++
++module = {
+   name = true;
+   common = commands/true.c;
+ };
 
+=== added file 'grub-core/commands/testpci.c'
+--- grub-core/commands/testpci.c	1970-01-01 00:00:00 +0000
++++ grub-core/commands/testpci.c	2012-09-27 21:15:02 +0000
+@@ -0,0 +1,75 @@
++/* testpci.c - Test for PCI device existence.  */
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2012  Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#include <grub/pci.h>
++#include <grub/dl.h>
++#include <grub/extcmd.h>
++#include <grub/misc.h>
++#include <grub/i18n.h>
++
++GRUB_MOD_LICENSE ("GPLv3+");
++
++static int pcifound;
++static grub_pci_id_t pcisearch;
++
++static int NESTED_FUNC_ATTR
++grub_testpci_iter (grub_pci_device_t dev __attribute__ ((unused)),
++                   grub_pci_id_t pciid)
++{
++  if (pciid == pcisearch) {
++    pcifound = 1;
++    return 1;
++  }
++
++  return 0;
++}
++
++static grub_err_t
++grub_cmd_testpci (grub_command_t ctxt __attribute__ ((unused)),
++		  int argc,
++		  char **args)
++{
++  pcifound = 0;
++
++  if (argc != 1)
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Device to search for required");
++
++  if ((grub_strlen(args[0]) != 9) || args[0][4] != ':')
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Device ID must be xxxx:yyyy");
++
++  pcisearch = grub_strtoul(args[0], 0, 16) +
++    (grub_strtoul(&args[0][5], 0, 16) << 16);
++
++  grub_pci_iterate (grub_testpci_iter);
++
++  return pcifound ? GRUB_ERR_NONE : grub_error (GRUB_ERR_TEST_FAILURE, "false");
++}
++
++static grub_command_t cmd;
++
++GRUB_MOD_INIT(testpci)
++{
++  cmd = grub_register_command ("testpci", grub_cmd_testpci, "xxxx:yyyy",
++			       N_("Test for PCI device existence."));
++}
++
++GRUB_MOD_FINI(testpci)
++{
++  grub_unregister_command (cmd);
++}
+-----
 
+J.
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
-
-
---------------enigED1D0BE30641FCB913FC0D82
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.12 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iF4EAREKAAYFAlBkrJ4ACgkQNak7dOguQgn5ngEAgqgwIjAZ+kDx4NGNZ6WbXJQX
-uhbg+v+xHrObB5urJ98A/2rxNMvCjvbEX0PdgrB+7n7cHAzslf3ghOnMg2alolm4
-=95YN
------END PGP SIGNATURE-----
-
---------------enigED1D0BE30641FCB913FC0D82--
+-- 
+I'm out of bed and dressed.  What more do you want?
 
