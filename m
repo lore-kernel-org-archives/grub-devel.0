@@ -1,36 +1,48 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1THZft-0002uh-7t
-	for mharc-grub-devel@gnu.org; Fri, 28 Sep 2012 08:28:09 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:52671)
+	id 1THcHn-0002Xx-D3
+	for mharc-grub-devel@gnu.org; Fri, 28 Sep 2012 11:15:27 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:47803)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <nils.faerber@kernelconcepts.de>) id 1THZfq-0002uK-VR
-	for grub-devel@gnu.org; Fri, 28 Sep 2012 08:28:07 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1THcHc-0002XA-Tz
+	for grub-devel@gnu.org; Fri, 28 Sep 2012 11:15:26 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <nils.faerber@kernelconcepts.de>) id 1THZfl-0003xv-LK
-	for grub-devel@gnu.org; Fri, 28 Sep 2012 08:28:06 -0400
-Received: from mail.kernelconcepts.de ([212.60.202.196]:40454)
+	(envelope-from <arvidjaar@gmail.com>) id 1THcHb-0006pg-Px
+	for grub-devel@gnu.org; Fri, 28 Sep 2012 11:15:16 -0400
+Received: from mail-la0-f41.google.com ([209.85.215.41]:48433)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <nils.faerber@kernelconcepts.de>) id 1THZfl-0003xD-D8
-	for grub-devel@gnu.org; Fri, 28 Sep 2012 08:28:01 -0400
-Received: from [192.168.2.135] by mail.kernelconcepts.de with esmtpsa
-	(TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.72)
-	(envelope-from <nils.faerber@kernelconcepts.de>) id 1THZfI-0004Gl-TH
-	for grub-devel@gnu.org; Fri, 28 Sep 2012 14:27:32 +0200
-Message-ID: <506597CE.9030703@kernelconcepts.de>
-Date: Fri, 28 Sep 2012 14:27:58 +0200
-From: Nils Faerber <nils.faerber@kernelconcepts.de>
-Organization: kernel concepts GbR
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:15.0) Gecko/20120827 Thunderbird/15.0
-MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: CPU MSR register "tweak" module?
-X-Enigmail-Version: 1.4.4
-Content-Type: text/plain; charset=UTF-8
+	(envelope-from <arvidjaar@gmail.com>) id 1THcHb-0006nY-Ir
+	for grub-devel@gnu.org; Fri, 28 Sep 2012 11:15:15 -0400
+Received: by lagp5 with SMTP id p5so1110456lag.0
+	for <grub-devel@gnu.org>; Fri, 28 Sep 2012 08:15:14 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=message-id:subject:from:to:date:content-type:x-mailer:mime-version
+	:content-transfer-encoding;
+	bh=eMVO9FSNQh+A12+0/DnOoPUddbf6SnzqJjqpRaTB7xQ=;
+	b=mBMOryXcCmHrgw11qPv432AoS84M/BBvCkEbmzHaqk7w2Gw+FJF1lukts+D3ac0n/1
+	PaFZCSTH8ZIc4Bc9iTug5yFa1daTR0D/DmrvHgvIADQlMS3AIoS6zybn4+NkCWNhUBj0
+	nnhC2+8xHXBucz7HuP/HnBxDEClyzIdrDq/w1Sp1JE1pkc5CfjEPd39fR5uUFwHpLADn
+	eU54zZyvOLZUlkbeuU8zJYf0sXbNId4RGTLeehoBwFlNV7BZasa3xu48v675qqpZPd2D
+	yk/IE8QExWCnuiFJOe2ImisTzF1SwiRKwD9P6IUdZLmAnejVTgcfbFcRqU2+Sv5icvFV
+	Jdog==
+Received: by 10.152.123.133 with SMTP id ma5mr6203143lab.8.1348845314193;
+	Fri, 28 Sep 2012 08:15:14 -0700 (PDT)
+Received: from [192.168.10.142] (ppp83-237-44-142.pppoe.mtu-net.ru.
+	[83.237.44.142])
+	by mx.google.com with ESMTPS id c6sm2563525lbn.1.2012.09.28.08.15.12
+	(version=SSLv3 cipher=OTHER); Fri, 28 Sep 2012 08:15:12 -0700 (PDT)
+Message-ID: <1348845306.1718.9.camel@opensuse.site>
+Subject: Existing values of color_normal/color_highlight are ignored when
+	new video driver is loaded.
+From: Andrey Borzenkov <arvidjaar@gmail.com>
+To: grub-devel@gnu.org
+Date: Fri, 28 Sep 2012 19:15:06 +0400
+Content-Type: text/plain; charset="UTF-8"
+X-Mailer: Evolution 3.4.4 
+Mime-Version: 1.0
 Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 212.60.202.196
+X-Received-From: 209.85.215.41
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -43,38 +55,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 28 Sep 2012 12:28:08 -0000
+X-List-Received-Date: Fri, 28 Sep 2012 15:15:26 -0000
 
-Hello!
-Recently I purchased an AMD E-450 based netbook - my first AMD CPU for a
-long time. As expected Grub works perfectly on it - as does the Debian
-Linux I did install.
+All video drivers hardcode default text colors, so they ignore any value
+set before module was loaded. This could be quite confusing if you are
+looking for issues with colors during boot.
 
-Many AMD CPUs, and some Intel CPUs maybe too, can be tweaked for way
-lower power consumption by modifying the CPU MSR registers to lower the
-core voltage and eventually also the frequency (per P-state).
+Unfortunately fixing this appears somewhat not trivial. Is there any way
+in GRUB2 to conditionally execute function from another module,
+something like
 
-The drawback of this is that the new values are lost upon reboot or
-suspend-to-disk. And additionally some of the Linux kernel drivers that
-get loaded or re-initialised during boot/resume pick up those values
-from those registers before user-space can re-setup them.
+if module-foo-is-loaded
+  call function-from-foo
+else
+  do nothing
 
-So I was wondering if there is a possibility to configure Grub in a way
-that it will set-up specific registers with specific values. Ideally
-using the Grub config file... a small table with register/value pairs
-would be enough and they can just be written to the MSR registers
-without additional magic, so such a function should be pretty easy to
-implement - if it does not exist yet.
+?
 
-I did search through the docs and also had a brief look at the Grub
-source but could not find something like that.
+Or at least is it possible to test whether specific module is currently
+loaded?
 
-Cheers
-  nils
+Thank you
 
--- 
-kernel concepts GmbH       Tel: +49-271-771091-12
-Sieghuetter Hauptweg 48
-D-57072 Siegen             Mob: +49-176-21024535
-http://www.kernelconcepts.de
+-andrey
+
 
