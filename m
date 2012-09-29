@@ -1,58 +1,45 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1THgk1-0007Wd-2W
-	for mharc-grub-devel@gnu.org; Fri, 28 Sep 2012 16:00:53 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:41780)
+	id 1THyat-0000ku-78
+	for mharc-grub-devel@gnu.org; Sat, 29 Sep 2012 11:04:39 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:52257)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <tomdavies04@yahoo.co.uk>) id 1THgjy-0007WS-9J
-	for grub-devel@gnu.org; Fri, 28 Sep 2012 16:00:51 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1THyaq-0000jB-C0
+	for grub-devel@gnu.org; Sat, 29 Sep 2012 11:04:37 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <tomdavies04@yahoo.co.uk>) id 1THgjx-0003qK-CW
-	for grub-devel@gnu.org; Fri, 28 Sep 2012 16:00:50 -0400
-Received: from nm24-vm7.bullet.mail.ird.yahoo.com ([212.82.109.198]:31423)
-	by eggs.gnu.org with smtp (Exim 4.71)
-	(envelope-from <tomdavies04@yahoo.co.uk>) id 1THgjx-0003pz-10
-	for grub-devel@gnu.org; Fri, 28 Sep 2012 16:00:49 -0400
-Received: from [212.82.105.247] by nm24.bullet.mail.ird.yahoo.com with NNFMP;
-	28 Sep 2012 20:00:48 -0000
-Received: from [212.82.108.249] by tm19.bullet.mail.ird.yahoo.com with NNFMP;
-	28 Sep 2012 20:00:47 -0000
-Received: from [127.0.0.1] by omp1014.mail.ird.yahoo.com with NNFMP;
-	28 Sep 2012 20:00:47 -0000
-X-Yahoo-Newman-Property: ymail-3
-X-Yahoo-Newman-Id: 986667.50671.bm@omp1014.mail.ird.yahoo.com
-Received: (qmail 94706 invoked by uid 60001); 28 Sep 2012 20:00:47 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.co.uk; s=s1024;
-	t=1348862447; bh=DhcU4dnG0NCyQQePOnjwomMBtdrMVWqkfy8AoSeod1k=;
-	h=X-YMail-OSG:Received:X-Mailer:References:Message-ID:Date:From:Reply-To:Subject:To:In-Reply-To:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	b=caJOboTOYvV01LKAaVr7L8jFT8A8pyZSSednkv6OHslXCH+P79v8kw/EQ/gRymIkuZ/m9y1DemT/F+7+rHca9+MK78CeyaHck243p5sZZ4ZchoTHuqXupcy9x9aPj7lEZq+6iRgVuPKOfPcTRi21aGIXGZb+LT5thR2osmHAvh4=
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.co.uk;
-	h=X-YMail-OSG:Received:X-Mailer:References:Message-ID:Date:From:Reply-To:Subject:To:In-Reply-To:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	b=EgXZkMsB88+gG1OhYlxzHwwdlU60+DPudwR4xBYZ/xxj+qxYbSYxLVP7+p7CtfrYEMKop9J5hywzC3N8AiSiSVJ3uO+ddznPnsyLz3kB21E37fVbwEZ5ThXpmvbC1eS/9yx3rztgkhTyGtp+lxZP7ZEAPJZ92TWs7+txm32hMRc=;
-X-YMail-OSG: _B.txCkVM1mgZwygcuCCUDmcjrEztd5UxT_M4QnLqvl92Nv
-	yWdKkillsYhklX7HjRQa_losR50a9xR03_jDJxnS6c4V6Pvq3adgLv3GBn0W
-	cX6GKivz6FCQm7pui.yXKZDfPrMFtfx0tSddXAfMaGSY3LZCzxNdZyDT3ZTb
-	NsK6bU4lP3acsF0tIEI7hdcHumD7nIo_dF2nrL1ypGOfqaXPdWR7C74jhCjb
-	Ve5aArrLAaRHeLnjYX52Hiqa9Dvb9oC1lB4KH2C9z1CnJ.e2cY93.0e2Bmb6
-	5VAPAY7S6U2Aw5ps9GV91tS.cd1VfpXBObixPfW4CjIqiYRpxk3KuxVHfJkB
-	U9gh_AMMEBoPAzGoYtUWAp7aY2uIpZRffAbbjvY1UfvSNS6f8ZMdtaGZHh_F
-	U2dCg4jN5O_6sZDZfhAaQzpgXQCi0kfcbwGBzyy35ozJUwZ_8uCOyOw--
-Received: from [81.133.5.94] by web28902.mail.ir2.yahoo.com via HTTP;
-	Fri, 28 Sep 2012 21:00:46 BST
-X-Mailer: YahooMailWebService/0.8.121.434
-References: <mailman.48.1348848013.25404.grub-devel@gnu.org>
-	<1348862242.71078.YahooMailNeo@web28904.mail.ir2.yahoo.com>
-Message-ID: <1348862446.71070.YahooMailNeo@web28902.mail.ir2.yahoo.com>
-Date: Fri, 28 Sep 2012 21:00:46 +0100 (BST)
-From: Tom Davies <tomdavies04@yahoo.co.uk>
-Subject: 2. Re: [2.00] grub-install use on UEFI system? (Andrey Borzenkov)
-To: "grub-devel@gnu.org" <grub-devel@gnu.org>
-In-Reply-To: <1348862242.71078.YahooMailNeo@web28904.mail.ir2.yahoo.com>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Transfer-Encoding: quoted-printable
+	(envelope-from <arvidjaar@gmail.com>) id 1THyap-0003R7-5z
+	for grub-devel@gnu.org; Sat, 29 Sep 2012 11:04:36 -0400
+Received: from mail-lb0-f169.google.com ([209.85.217.169]:39754)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <arvidjaar@gmail.com>) id 1THyao-0003PI-QJ
+	for grub-devel@gnu.org; Sat, 29 Sep 2012 11:04:35 -0400
+Received: by lbok6 with SMTP id k6so3066651lbo.0
+	for <grub-devel@gnu.org>; Sat, 29 Sep 2012 08:04:33 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=message-id:subject:from:to:date:content-type:x-mailer:mime-version;
+	bh=On77ACWEeHUpDAtECIMQkWJTDWb5uqVTVGZqks4+wFo=;
+	b=W6Ker+p7LPRvhO8dmHNIS5xeicq9zqgP1k8CBzesYAZ+xkUPdJ6CRek3ySj0kCFMTI
+	Dy/H9iazpjloWDjsg/A7yOvxFCNZYikwCQ5UHjETQE1Bax7wmogFShPkYWNzwM6zrdMM
+	lHDQFnPjDkpGBenKxfp5CiSnBER8BNzn4WmXOKfslffPG4Vwki2E3NLxfmMsC1fbYOR7
+	2O5AufRm8YFA9vBBFLaHXsxd73qmGgCIVxmNofnnfn4uJObXm9Q2LWm3wBtXbCOza4ig
+	EcTaNQIwYFjvol1uDlK9KnrHFvQXVga3hhMmb3uP0rod2bDh3G02r2yhSW9WhhSTPT2U
+	EwpA==
+Received: by 10.112.38.67 with SMTP id e3mr3654548lbk.98.1348931073722;
+	Sat, 29 Sep 2012 08:04:33 -0700 (PDT)
+Received: from [192.168.10.142] (ppp83-237-18-178.pppoe.mtu-net.ru.
+	[83.237.18.178])
+	by mx.google.com with ESMTPS id gd18sm3233504lab.1.2012.09.29.08.04.31
+	(version=SSLv3 cipher=OTHER); Sat, 29 Sep 2012 08:04:32 -0700 (PDT)
+Message-ID: <1348931070.2008.14.camel@opensuse.site>
+Subject: [RFC] Support for UEFI ESP in os-prober
+From: Andrey Borzenkov <arvidjaar@gmail.com>
+To: grub-devel@gnu.org
+Date: Sat, 29 Sep 2012 19:04:30 +0400
+Content-Type: multipart/mixed; boundary="=-nGoM895tPzN684efMcTk"
+X-Mailer: Evolution 3.4.4 
+Mime-Version: 1.0
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 212.82.109.198
+X-Received-From: 209.85.217.169
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -65,9 +52,188 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 28 Sep 2012 20:00:51 -0000
+X-List-Received-Date: Sat, 29 Sep 2012 15:04:37 -0000
 
-Grrrr, sorry!!=A0 My last reply was meant to have subject-line =3D=0A=0A2. =
-Re: [2.00] grub-install use on UEFI system? (Andrey Borzenkov)=0A=0Abut i s=
-tuffed-up :(=0AApols and regards from=0ATom :)=0A
+
+--=-nGoM895tPzN684efMcTk
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
+
+Attached are suggested implementation for UEFI support. Because ESP can
+contain arbitrary number of boot entries, it is itself implemented as
+extensible framework.
+
+1. /usr/lib/os-prober/mounted/05efi
+
+Makes basic plausibility checks (FAT and /EFI exists) and calls scripts
+from /usr/lib/os-prober/mounted/efi/* to perform OS detection. Returns
+detected bootladers in the form ${device}@${path}:${long}:${short}:efi
+
+2. patch for /etc/grub.d/30_os-prober
+
+creates "chainloader ${path}" entry from the above
+
+3. Patch for /usr/lib/os-prober/mounted/20microsoft
+
+It seems that on UEFI systems Windows sometimes installs both legacy and
+UEFI bootloader. In this case os-prober adds menu entries for legacy
+Windows boot which do not work from within UEFI GRUB bootloader. Patch
+detects UEFI platform and skips running there. 
+
+4. /usr/lib/os-prober/mounted/efi/20microsoft
+
+Suggested implementation for Microsoft bootloader. We have no way to
+create entries for individual OSes here (this would involve parsing BCD
+store at the very least), so entry is titled as "Windows Boot Manager",
+the same as is automatically added to UEFI boot menu.
+
+This is successfully tested on VM with Windows 7/openSUSE 12.2 dual
+boot. As openSUSE 12.2 comes with GRUB2 as default bootloader, this
+issue seems to be hit by quite a number of users.
+
+Comments?
+
+-andrey
+
+--=-nGoM895tPzN684efMcTk
+Content-Disposition: attachment; filename="os-prober-skip-MS-legacy-on-UEFI.patch"
+Content-Type: text/x-patch; name="os-prober-skip-MS-legacy-on-UEFI.patch";
+	charset="UTF-8"
+Content-Transfer-Encoding: 7bit
+
+Index: b/os-probes/mounted/x86/20microsoft
+===================================================================
+--- a/os-probes/mounted/x86/20microsoft
++++ b/os-probes/mounted/x86/20microsoft
+@@ -7,6 +7,12 @@ partition="$1"
+ mpoint="$2"
+ type="$3"
+ 
++# This script looks for legacy BIOS bootloaders only. Skip if running UEFI
++if [ -d /sys/firmware/efi ]; then
++	debug "Skipping legacy bootloaders on UEFI system"
++	exit 1
++fi
++
+ # Weed out stuff that doesn't apply to us
+ case "$type" in
+ 	ntfs|ntfs-3g) debug "$1 is a NTFS partition" ;;
+
+--=-nGoM895tPzN684efMcTk
+Content-Disposition: attachment; filename="30_os-prober.patch"
+Content-Type: text/x-patch; name="30_os-prober.patch"; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
+
+--- /etc/grub.d/30_os-prober.orig	2012-09-28 22:12:51.047085849 +0400
++++ /etc/grub.d/30_os-prober	2012-09-29 18:35:25.949036128 +0400
+@@ -144,6 +144,22 @@ EOF
+ }
+ EOF
+     ;;
++    efi)
++
++	EFIPATH=${DEVICE#*@}
++	DEVICE=${DEVICE%@*}
++	onstr="$(gettext_printf "(on %s)" "${DEVICE}")"
++      cat << EOF
++menuentry '$(echo "${LONGNAME} $onstr" | grub_quote)' --class windows --class os \$menuentry_id_option 'osprober-efi-$(grub_get_device_id "${DEVICE}")' {
++EOF
++      save_default_entry | sed -e "s/^/\t/"
++      prepare_grub_to_access_device ${DEVICE} | sed -e "s/^/\t/"
++
++      cat <<EOF
++	chainloader ${EFIPATH}
++}
++EOF
++    ;;
+     linux)
+       LINUXPROBED="`linux-boot-prober ${DEVICE} 2> /dev/null | tr ' ' '^' | paste -s -d ' '`"
+       prepare_boot_cache=
+
+--=-nGoM895tPzN684efMcTk
+Content-Type: application/x-shellscript; name="05efi"
+Content-Disposition: attachment; filename="05efi"
+Content-Transfer-Encoding: 7bit
+
+#!/bin/sh
+# Detects all Microsoft OSes on a collection of partitions.
+
+. /usr/share/os-prober/common.sh
+
+partition="$1"
+mpoint="$2"
+type="$3"
+
+# This file is for UEFI platform only
+if [ ! -d /sys/firmware/efi ]; then
+	debug "Not on UEFI platform"
+	exit 1
+fi
+
+# Weed out stuff that doesn't apply to us
+case "$type" in
+	vfat) debug "$1 is a FAT32 partition" ;;
+	msdos) debug "$1 is a FAT16 partition" ;;
+	*) debug "$1 is not a ESP partition: exiting"; exit 1 ;;
+esac
+
+# FIXME we should check that partition is actually ESP; how to do it?
+
+efi=$(item_in_dir efi "$mpoint")
+if [ -z "$efi" ]; then
+	debug "$mpoint is not a ESP partition; exiting"
+	exit 1
+fi
+
+ret=1
+for test in /usr/lib/os-probes/mounted/efi/*; do
+	debug "running subtest $test"
+	if [ -f "$test" ] && [ -x "$test" ]; then
+		entry=$("$test" "$mpoint/$efi")
+		if [ -n "$entry" ]; then
+			debug "os found by subtest $test"
+			ret=0
+			result "${partition}@/$efi/${entry}:efi"
+		fi
+	fi
+done
+
+exit $ret
+
+--=-nGoM895tPzN684efMcTk
+Content-Type: application/x-shellscript; name="20microsoft"
+Content-Disposition: attachment; filename="20microsoft"
+Content-Transfer-Encoding: 7bit
+
+#!/bin/sh
+# Detects Microsoft bootloader on a EFI System Partition
+
+. /usr/share/os-prober/common.sh
+
+efi="$1"
+
+found=
+for microsoft in $(item_in_dir microsoft "$efi"); do
+	for boot in $(item_in_dir boot "$efi/$microsoft"); do
+		bcd=$(item_in_dir bcd "$efi/$microsoft/$boot")
+		bootmgfw=$(item_in_dir bootmgfw.efi "$efi/$microsoft/$boot")
+		if [ -n "$bcd" -a -n "$bootmgfw" ]; then
+			long="Windows Boot Manager"
+			short=Windows
+			path="$microsoft/$boot/$bootmgfw"
+			found=true
+			break
+		fi
+	done
+done
+
+
+if [ -n "$found" ]; then
+	label="$(count_next_label "$short")"
+	echo "${path}:${long}:${label}"
+fi
+exit 0
+
+--=-nGoM895tPzN684efMcTk--
+
 
