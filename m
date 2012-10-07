@@ -1,48 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1TKW3m-0002W1-7A
-	for mharc-grub-devel@gnu.org; Sat, 06 Oct 2012 11:12:58 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:57910)
+	id 1TKsFW-0003Z7-94
+	for mharc-grub-devel@gnu.org; Sun, 07 Oct 2012 10:54:34 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:56444)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <t.bubeck@reinform.de>) id 1TKW3k-0002Vl-Ah
-	for grub-devel@gnu.org; Sat, 06 Oct 2012 11:12:57 -0400
+	(envelope-from <michael-lists@physcip.uni-stuttgart.de>)
+	id 1TKsFU-0003Z1-Ft
+	for grub-devel@gnu.org; Sun, 07 Oct 2012 10:54:33 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <t.bubeck@reinform.de>) id 1TKW3i-0008WF-Q8
-	for grub-devel@gnu.org; Sat, 06 Oct 2012 11:12:56 -0400
-Received: from gw1.reinform.de ([82.141.45.9]:60701
-	helo=mail-out.dmz.loef.reinform.de)
+	(envelope-from <michael-lists@physcip.uni-stuttgart.de>)
+	id 1TKsFT-00056p-I9
+	for grub-devel@gnu.org; Sun, 07 Oct 2012 10:54:32 -0400
+Received: from medousa.rus.uni-stuttgart.de ([129.69.1.57]:50582)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <t.bubeck@reinform.de>) id 1TKW3i-0008W2-Dl
-	for grub-devel@gnu.org; Sat, 06 Oct 2012 11:12:54 -0400
-Received: from postfix.loef.reinform.de (postfix.loef.reinform.de [10.1.1.39])
-	by mail-out.dmz.loef.reinform.de (Postfix) with ESMTP id EB94DA839C
-	for <grub-devel@gnu.org>; Sat,  6 Oct 2012 17:12:50 +0200 (CEST)
-Received: from mail.reinform.de (mail.reinform.de [82.141.45.14])
-	by postfix.loef.reinform.de (Postfix) with ESMTP id A512D1BC08
-	for <grub-devel@gnu.org>; Sat,  6 Oct 2012 16:31:05 +0200 (CEST)
-Received: from brain.wid.reinform.de (p3E9E93DA.dip.t-dialin.net
-	[62.158.147.218])
-	(using TLSv1 with cipher ADH-CAMELLIA256-SHA (256/256 bits))
-	(No client certificate requested)
-	by mail.reinform.de (Postfix) with ESMTPSA id 8EFA7BB431
-	for <grub-devel@gnu.org>; Sat,  6 Oct 2012 17:12:49 +0200 (CEST)
-Received: from [10.2.1.32] (frodo.wid.reinform.de [10.2.1.32])
-	by brain.wid.reinform.de (Postfix) with ESMTP id 2A12387CDC
-	for <grub-devel@gnu.org>; Sat,  6 Oct 2012 17:12:48 +0200 (CEST)
-Message-ID: <50704A6F.3070406@reinform.de>
-Date: Sat, 06 Oct 2012 17:12:47 +0200
-From: "Dr. Tilmann Bubeck" <t.bubeck@reinform.de>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:15.0) Gecko/20120911 Thunderbird/15.0.1
-MIME-Version: 1.0
+	(envelope-from <michael-lists@physcip.uni-stuttgart.de>)
+	id 1TKsFT-00056l-CP
+	for grub-devel@gnu.org; Sun, 07 Oct 2012 10:54:31 -0400
+Received: from localhost (localhost [127.0.0.1])
+	by medousa.rus.uni-stuttgart.de (Postfix) with ESMTP id 7AB5938F0C
+	for <grub-devel@gnu.org>; Sun,  7 Oct 2012 16:54:29 +0200 (CEST)
+X-Virus-Scanned: by amavisd-new at medousa.rus.uni-stuttgart.de
+Received: from medousa.rus.uni-stuttgart.de ([127.0.0.1])
+	by localhost (medousa.rus.uni-stuttgart.de [127.0.0.1]) (amavisd-new,
+	port 10024) with ESMTP id 9enKi_KFrMyc for <grub-devel@gnu.org>;
+	Sun,  7 Oct 2012 16:54:28 +0200 (CEST)
+Received: from purple.physcip.uni-stuttgart.de
+	(purple.physcip.uni-stuttgart.de [129.69.74.129])
+	by medousa.rus.uni-stuttgart.de (Postfix) with ESMTP
+	for <grub-devel@gnu.org>; Sun,  7 Oct 2012 16:54:28 +0200 (CEST)
+Received: from mkuron-mbp.home.kuron-germany.de
+	(hsi-kbw-095-208-149-200.hsi5.kabel-badenwuerttemberg.de
+	[95.208.149.200])
+	by purple.physcip.uni-stuttgart.de (Postfix) with ESMTPSA id
+	037C31FAAC3D
+	for <grub-devel@gnu.org>; Sun,  7 Oct 2012 16:54:27 +0200 (CEST)
+From: Michael Kuron <michael-lists@physcip.uni-stuttgart.de>
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: quoted-printable
+Subject: hdparm Security Unlock
+Message-Id: <74D77075-2601-41CF-A2BA-E1305F751A42@physcip.uni-stuttgart.de>
+Date: Sun, 7 Oct 2012 16:54:27 +0200
 To: grub-devel@gnu.org
-Subject: Re: Conditional themes?
-References: <op.wlnqxkckw201t7@cnd0370px4.ent.rt.verigy.net>
-In-Reply-To: <op.wlnqxkckw201t7@cnd0370px4.ent.rt.verigy.net>
-Content-Type: text/plain; charset=ISO-8859-15; format=flowed
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 82.141.45.9
+Mime-Version: 1.0 (Mac OS X Mail 6.1 \(1498\))
+X-Mailer: Apple Mail (2.1498)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-Received-From: 129.69.1.57
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -55,111 +56,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 06 Oct 2012 15:12:57 -0000
+X-List-Received-Date: Sun, 07 Oct 2012 14:54:33 -0000
 
-Hello!
+Is there a reason why hdparm.mod does not currently support issuing the =
+ATA SECURITY UNLOCK command to a hard drive?
 
- > You can make your theme dynamic by using percentages in your theme.txt
+Looking at hdparm.c, the only change required would be adding write =
+support to grub_hdparm_do_ata_cmd() by doing the following. Write =
+support is already present in grub_ahci_readwrite_real() and =
+grub_pata_readwrite().
 
-Yes, this is right, but sometimes not enough. If you think of a 640x480 
-screen and compare its theme with a 1200x800 screen, than you see, that 
-totally different themes are needed. Its not only percentage. You may 
-decide to put more information into the boot screen or add more 
-graphics, which is simply not possible on smaller screens.
+@@ -66,7 +66,7 @@
+ static grub_err_t
+ grub_hdparm_do_ata_cmd (grub_ata_t ata, grub_uint8_t cmd,
+ 			grub_uint8_t features, grub_uint8_t sectors,
+-			void * buffer, int size)
++			void * buffer, int size, int write =3D 0)
+ {
+   struct grub_disk_ata_pass_through_parms apt;
+   grub_memset (&apt, 0, sizeof (apt));
+@@ -78,6 +78,7 @@
+=20
+   apt.buffer =3D buffer;
+   apt.size =3D size;
++  apt.write =3D write;
+=20
+   if (ata->dev->readwrite (ata, &apt, 0))
+     return grub_errno;
 
-Sure, we can offer two independent themes and switch them statically. 
-But I think of a generic solution having a bundle of themes, which get 
-selected automatically depending on resolution or other stuff.
+With that change, doing a Security Unlock should be possible using
 
- > videoinfo --show-width --set width
+#define GRUB_ATA_CMD_SECURITY_UNLOCK 0xf2
+grub_uint16_t buf[256];
+strncpy(buf+1, "Password", 32);
+grub_hdparm_do_ata_cmd (ata, GRUB_ATA_CMD_SECURITY_UNLOCK, 0, 1, buf, =
+sizeof (buf));
 
-Your above suggestion is a third method to get the width. We now have:
+According to the ATA command specification, buf is 512 bytes long. The =
+first byte is set to 0x00 when using the user password and 0x01 when =
+using the master password. The second byte is ignored, and starting from =
+the third byte we have the password string which has a length of 32 =
+characters. According to the spec, the sector field is ignored;  however =
+the Linux tool hdparm sets it to 1, so that's what I did above.
 
-1. ${gfxwidth}
-    A variable getting its value automatically.
+The Linux tool hdparm uses the command-line argument --security-unlock =
+PWD (it doesn't have a single-letter shorthand form), so maybe we could =
+use that here too (assuming the stuff above does actually work).
 
-2. videoinfo --show-width --set width
-    Extend videoinfo to offer "--show-width" and "--set"
-    to set the value to a variable.
+Regards,
+Michael
 
-3. $(videoinfo --show-width)
-    Extend videoinfo to offer "--show-width" and implement
-    shell backticks to get that value
-
-Its a matter of taste, so I ask you, the GRUB developers, what you like 
-more. Number 3 is most generic and most useful for other similar things 
-and number 1 is the most easiest to implement.
-
-Thanks for any feedback.
-
-Till
-
-
-Am 04.10.2012 16:09, schrieb Dr. Tilmann Bubeck:
-> Hello GRUB,
->
-> are there plans to make theming conditional, depending on screen
-> resolution? Today you have one theme, which is used for all screen
-> resolutions from 320x200 up to 1600x800. When using "gfxmode=auto" you
-> do not really know, which resolution you get. The theme may look ugly or
-> may be completly unusable (see
-> https://bugzilla.redhat.com/show_bug.cgi?id=850783).
->
-> I could think of some application logic in grub.cfg, e.g.
->
-> if [ "${gfxwidth}" -lt 800 ]; then
->    theme=${root}/grub2/themes/small
-> else
->    theme=${root}/grub2/themes/large
-> fi
->
-> What do you think about that?
->
-> An even more general idea would be to implement a shellish backticks
-> operator $() and extend some commands to print out information (here
-> "videoinfo"), like:
->
-> width=$(videoinfo --show-width)
-> if [ "${width}" -lt 800 ]; then
->    theme=${root}/grub2/themes/small
-> else
->    theme=${root}/grub2/themes/large
-> fi
->
-> Any comments?
->
-> Kind regards,
->   Tilmann
->
-> +-------+-------------------------------------------------------------+
-> |       | dr. tilmann bubeck               reinform medien- und       |
-> |       |                                  informationstechnologie AG |
-> | rein  | fon  : +49 (711) 7 82 76-52      loeffelstr. 40             |
-> | form  | fax  : +49 (711) 7 82 76-46      70597 stuttgart / germany  |
-> |    AG | cell.: +49 (172) 8 84 29 72      fon: +49 (711) 75 86 56-10 |
-> |       | email: t.bubeck@reinform.de      http://www.reinform.de     |
-> |       +-------------------------------------------------------------+
-> |       | pflichtangaben nach paragraph 80, AktG:                     |
-> |       | reinform medien- und informationstechnologie AG, stuttgart  |
-> |       | handelsregister stuttgart, HRB 23001                        |
-> |       | vorstand:     dr. tilmann bubeck (vorsitz)                  |
-> |       | aufsichtsrat: frank stege (vorsitz)                         |
-> +-------+-------------------------------------------------------------+
-
-
--- 
-+-------+-------------------------------------------------------------+
-|       | dr. tilmann bubeck               reinform medien- und       |
-|       |                                  informationstechnologie AG |
-| rein  | fon  : +49 (711) 7 82 76-52      loeffelstr. 40             |
-| form  | fax  : +49 (711) 7 82 76-46      70597 stuttgart / germany  |
-|    AG | cell.: +49 (172) 8 84 29 72      fon: +49 (711) 75 86 56-10 |
-|       | email: t.bubeck@reinform.de      http://www.reinform.de     |
-|       +-------------------------------------------------------------+
-|       | pflichtangaben nach paragraph 80, AktG:                     |
-|       | reinform medien- und informationstechnologie AG, stuttgart  |
-|       | handelsregister stuttgart, HRB 23001                        |
-|       | vorstand:     dr. tilmann bubeck (vorsitz)                  |
-|       | aufsichtsrat: frank stege (vorsitz)                         |
-+-------+-------------------------------------------------------------+
 
