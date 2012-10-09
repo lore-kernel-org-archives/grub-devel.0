@@ -1,42 +1,31 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1TLgvR-0007p7-SC
-	for mharc-grub-devel@gnu.org; Tue, 09 Oct 2012 17:01:13 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:60109)
+	id 1TLj1I-0001Tv-4E
+	for mharc-grub-devel@gnu.org; Tue, 09 Oct 2012 19:15:24 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:46722)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <psusi@ubuntu.com>) id 1TLgvP-0007mp-W9
-	for grub-devel@gnu.org; Tue, 09 Oct 2012 17:01:12 -0400
+	(envelope-from <gthomas@mokafive.com>) id 1TLj1G-0001Sm-7s
+	for grub-devel@gnu.org; Tue, 09 Oct 2012 19:15:23 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <psusi@ubuntu.com>) id 1TLgvK-0006JO-K4
-	for grub-devel@gnu.org; Tue, 09 Oct 2012 17:01:11 -0400
-Received: from cdptpa-omtalb.mail.rr.com ([75.180.132.120]:11324)
+	(envelope-from <gthomas@mokafive.com>) id 1TLj1F-0002Qq-0b
+	for grub-devel@gnu.org; Tue, 09 Oct 2012 19:15:22 -0400
+Received: from mx1.mokafive.com ([38.99.58.15]:3247)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <psusi@ubuntu.com>) id 1TLgvK-0006J1-G7
-	for grub-devel@gnu.org; Tue, 09 Oct 2012 17:01:06 -0400
-X-Authority-Analysis: v=2.0 cv=OOOlLFmB c=1 sm=0 a=/DbS/tiKggfTkRRHPZEB4g==:17
-	a=Qsx_du5GiBkA:10 a=orCKFiEqKuoA:10 a=S1A5HrydsesA:10
-	a=8nJEP1OIZ-IA:10 a=fxJcL_dCAAAA:8 a=8tT-LHwIKzYA:10
-	a=danhDmx_AAAA:8 a=QfKxxUxMAAAA:8 a=b3GqKVZ_OzPI7Xtyq0AA:9
-	a=wPNLvfGTeEIA:10 a=/DbS/tiKggfTkRRHPZEB4g==:117
-X-Cloudmark-Score: 0
-X-Originating-IP: 67.78.168.186
-Received: from [67.78.168.186] ([67.78.168.186:54381] helo=[10.1.1.235])
-	by cdptpa-oedge03.mail.rr.com (envelope-from <psusi@ubuntu.com>)
-	(ecelerity 2.2.3.46 r()) with ESMTP
-	id A4/0A-21565-19094705; Tue, 09 Oct 2012 21:01:05 +0000
-Message-ID: <50749091.7050300@ubuntu.com>
-Date: Tue, 09 Oct 2012 17:01:05 -0400
-From: Phillip Susi <psusi@ubuntu.com>
-User-Agent: Mozilla/5.0 (Windows NT 6.1;
-	rv:15.0) Gecko/20120907 Thunderbird/15.0.1
+	(envelope-from <gthomas@mokafive.com>) id 1TLj1E-0002Pw-RV
+	for grub-devel@gnu.org; Tue, 09 Oct 2012 19:15:20 -0400
+Received: from localhost (10.83.71.240) by mail.moka5.com (10.83.66.81) with
+	Microsoft SMTP Server id 8.3.264.0; Tue, 9 Oct 2012 15:54:37 -0700
+Date: Tue, 9 Oct 2012 15:54:26 -0700
+From: Geoffrey Thomas <gthomas@mokafive.com>
+X-X-Sender: gthomas@salmon-of-wisdom
+To: grub-devel@gnu.org
+Subject: Signature verification in GRUB
+Message-ID: <alpine.DEB.2.02.1210091456130.27430@salmon-of-wisdom>
+User-Agent: Alpine 2.02 (DEB 1266 2009-07-14)
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Ghost LDM partitions
-X-Enigmail-Version: 1.4.4
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 75.180.132.120
+Content-Type: text/plain; format=flowed; charset="US-ASCII"
+X-detected-operating-system: by eggs.gnu.org: Windows XP/2000 (RFC1323+, w+,
+	tstamp-)
+X-Received-From: 38.99.58.15
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -49,29 +38,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 09 Oct 2012 21:01:13 -0000
+X-List-Received-Date: Tue, 09 Oct 2012 23:15:23 -0000
 
------BEGIN PGP SIGNED MESSAGE-----
-Hash: SHA1
+Hi GRUB list,
 
-Re: https://bugs.launchpad.net/ubuntu/+source/grub2/+bug/1061255
+I'm working on adding verified boot / Secure Boot support to my company's 
+OS-level product (MokaFive BareMetal). As background, we use whole-image 
+updates to help with reliable unattended upgrades and for debugging; an 
+upgrade is delivered as a new ISO image, and we have GRUB configuration to 
+loop-mount the ISO and load further configuration, a kernel, and an 
+initrd.
 
-It sounds like the user has some left over LDM headers on the disk but
-is no longer using LDM.  Parted does not recognize the disk as LDM,
-but grub does.  I am guessing that this is because grub is failing to
-skip the LDM check if the dos partition table does not show it is an
-LDM partition?
+First, does GRUB has a mechanism for me to validate a digitally-signed 
+file of some sort? This could be e.g. a PGP-signed file or something from 
+`openssl dgst -sign`. I see that GRUB has all the relevant crypto 
+primitives to do this, but I can't find a command to invoke them. (As far 
+as I can tell, gcrypt is only used for PBKDF2 and cryptodisk support?)
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2.0.17 (MingW32)
-Comment: Using GnuPG with Mozilla - http://www.enigmail.net/
+If not, I'd like to add a command to verify a signature on a file, or 
+possibly to verify a signature on a GRUB configuration file and execute it 
+if it validates. Does this seem like a reasonable thing to add?
 
-iQEcBAEBAgAGBQJQdJCRAAoJEJrBOlT6nu75YoUIALX/m3TLBGAqRa3YrmB30/mI
-Jkz+WSHfDgBj0Ttj669ObUzoP5Bk7Bza1cfOoiJxlmEHbDgqXCw9RVkpkpbFivAM
-dkxy8Cxos77YWwcXCid4JLpF8KSJKh98AYKTYhdtPKYqK7mKezvy4FDJWvAKN0z8
-1Dv3TMt8yodGEkJfTaV/Z8tT+Qz1FBKKUOEknA6Xd6/w3lyjRy+37F2poMh1Mnmy
-zI8GvDxQiSXIfcsrP8OajLDWhV9sDYg76SrFcY1a9Mn1npLXejbQcCpjpA0HfpEt
-DqCYuQ2LZ/rDsRdoVtgynTo/1EYBiyxU377UikqzBvuFKqNIfjFJ+at1G6vP7p4=
-=gGXX
------END PGP SIGNATURE-----
+Secondarily, I'm curious if anyone has done work towards porting verity or 
+some similar signed (but not encrypted) disk support to GRUB. Since we're 
+already planning on using dm-verity once the kernel is booted, I think the 
+simplest solution will be to have a signature on the verity root hash, 
+mount the ISO using verity, and load the GRUB configuration / kernel / 
+initrd from the resulting block device. Does this support exist already? 
+(I've also asked this question on the dm-crypt list.)
+
+Finally, if there's an easier way to do verified boot with GRUB or some 
+existing effort along these lines that I should be helping out with, let 
+me know.
+
+Thanks,
+-- 
+Geoffrey Thomas
+gthomas@mokafive.com
 
