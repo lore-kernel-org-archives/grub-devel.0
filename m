@@ -1,31 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1TLj1I-0001Tv-4E
-	for mharc-grub-devel@gnu.org; Tue, 09 Oct 2012 19:15:24 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:46722)
+	id 1TLkJA-00013Y-V5
+	for mharc-grub-devel@gnu.org; Tue, 09 Oct 2012 20:37:56 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:44597)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <gthomas@mokafive.com>) id 1TLj1G-0001Sm-7s
-	for grub-devel@gnu.org; Tue, 09 Oct 2012 19:15:23 -0400
+	(envelope-from <lists@colorremedies.com>) id 1TLkJ8-00012y-O6
+	for grub-devel@gnu.org; Tue, 09 Oct 2012 20:37:55 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <gthomas@mokafive.com>) id 1TLj1F-0002Qq-0b
-	for grub-devel@gnu.org; Tue, 09 Oct 2012 19:15:22 -0400
-Received: from mx1.mokafive.com ([38.99.58.15]:3247)
+	(envelope-from <lists@colorremedies.com>) id 1TLkJ7-0005mt-Gs
+	for grub-devel@gnu.org; Tue, 09 Oct 2012 20:37:54 -0400
+Received: from qmta12.emeryville.ca.mail.comcast.net ([76.96.27.227]:49934)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <gthomas@mokafive.com>) id 1TLj1E-0002Pw-RV
-	for grub-devel@gnu.org; Tue, 09 Oct 2012 19:15:20 -0400
-Received: from localhost (10.83.71.240) by mail.moka5.com (10.83.66.81) with
-	Microsoft SMTP Server id 8.3.264.0; Tue, 9 Oct 2012 15:54:37 -0700
-Date: Tue, 9 Oct 2012 15:54:26 -0700
-From: Geoffrey Thomas <gthomas@mokafive.com>
-X-X-Sender: gthomas@salmon-of-wisdom
-To: grub-devel@gnu.org
-Subject: Signature verification in GRUB
-Message-ID: <alpine.DEB.2.02.1210091456130.27430@salmon-of-wisdom>
-User-Agent: Alpine 2.02 (DEB 1266 2009-07-14)
-MIME-Version: 1.0
-Content-Type: text/plain; format=flowed; charset="US-ASCII"
-X-detected-operating-system: by eggs.gnu.org: Windows XP/2000 (RFC1323+, w+,
-	tstamp-)
-X-Received-From: 38.99.58.15
+	(envelope-from <lists@colorremedies.com>) id 1TLkJ7-0005mS-7c
+	for grub-devel@gnu.org; Tue, 09 Oct 2012 20:37:53 -0400
+Received: from omta17.emeryville.ca.mail.comcast.net ([76.96.30.73])
+	by qmta12.emeryville.ca.mail.comcast.net with comcast
+	id 900l1k0091afHeLACCdrJZ; Wed, 10 Oct 2012 00:37:51 +0000
+Received: from [192.168.1.145] ([24.9.205.42])
+	by omta17.emeryville.ca.mail.comcast.net with comcast
+	id 9CYp1k00R0vQSkg8dCYq3F; Wed, 10 Oct 2012 00:32:51 +0000
+Content-Type: text/plain; charset=us-ascii
+Mime-Version: 1.0 (Apple Message framework v1283)
+Subject: Re: Signature verification in GRUB
+From: Chris Murphy <lists@colorremedies.com>
+In-Reply-To: <alpine.DEB.2.02.1210091456130.27430@salmon-of-wisdom>
+Date: Tue, 9 Oct 2012 18:32:49 -0600
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <0A339188-C432-43E9-AE19-23713E88A26E@colorremedies.com>
+References: <alpine.DEB.2.02.1210091456130.27430@salmon-of-wisdom>
+To: Geoffrey Thomas <gthomas@mokafive.com>,
+	The development of GNU GRUB <grub-devel@gnu.org>
+X-Mailer: Apple Mail (2.1283)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-Received-From: 76.96.27.227
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -38,41 +44,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 09 Oct 2012 23:15:23 -0000
+X-List-Received-Date: Wed, 10 Oct 2012 00:37:55 -0000
 
-Hi GRUB list,
+Google
+"secure boot" site:mjg59.dreamwidth.org
 
-I'm working on adding verified boot / Secure Boot support to my company's 
-OS-level product (MokaFive BareMetal). As background, we use whole-image 
-updates to help with reliable unattended upgrades and for debugging; an 
-upgrade is delivered as a new ISO image, and we have GRUB configuration to 
-loop-mount the ISO and load further configuration, a kernel, and an 
-initrd.
+Basically Fedora 18 will be the first Fedora to support UEFI Secure =
+Boot. They are moving to a shim bootloader before GRUB2 because GRUB2 is =
+GPLv3 licensed, which requires making signing keys available =
+(Installation Method requirement) so users can still make their own =
+modifications and boot the system with those modifications.
 
-First, does GRUB has a mechanism for me to validate a digitally-signed 
-file of some sort? This could be e.g. a PGP-signed file or something from 
-`openssl dgst -sign`. I see that GRUB has all the relevant crypto 
-primitives to do this, but I can't find a command to invoke them. (As far 
-as I can tell, gcrypt is only used for PBKDF2 and cryptodisk support?)
+The way I understand it is Fedora will use their own shim signed with =
+the Microsoft key, then have the shim load GRUB2. So everything has to =
+be signed or the adventure is pointless.
 
-If not, I'd like to add a command to verify a signature on a file, or 
-possibly to verify a signature on a GRUB configuration file and execute it 
-if it validates. Does this seem like a reasonable thing to add?
+Another strategy is what SUSE is doing, which is a bit different, and =
+worth looking into as well. This most recent post may be most applicable =
+but sorta depends on understanding the background:
+http://mjg59.dreamwidth.org/17542.html
 
-Secondarily, I'm curious if anyone has done work towards porting verity or 
-some similar signed (but not encrypted) disk support to GRUB. Since we're 
-already planning on using dm-verity once the kernel is booted, I think the 
-simplest solution will be to have a signature on the verity root hash, 
-mount the ISO using verity, and load the GRUB configuration / kernel / 
-initrd from the resulting block device. Does this support exist already? 
-(I've also asked this question on the dm-crypt list.)
 
-Finally, if there's an easier way to do verified boot with GRUB or some 
-existing effort along these lines that I should be helping out with, let 
-me know.
-
-Thanks,
--- 
-Geoffrey Thomas
-gthomas@mokafive.com
+Chris Murphy=
 
