@@ -1,56 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1TOHvE-0004E5-Kv
-	for mharc-grub-devel@gnu.org; Tue, 16 Oct 2012 20:55:44 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:44678)
+	id 1TOI5d-0000iS-R8
+	for mharc-grub-devel@gnu.org; Tue, 16 Oct 2012 21:06:29 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:47572)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <gustavold@linux.vnet.ibm.com>) id 1TOHvC-0004CV-5b
-	for grub-devel@gnu.org; Tue, 16 Oct 2012 20:55:43 -0400
+	(envelope-from <rlaager@wiktel.com>) id 1TOI5Z-0000fc-LT
+	for grub-devel@gnu.org; Tue, 16 Oct 2012 21:06:26 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <gustavold@linux.vnet.ibm.com>) id 1TOHvA-0002Tm-32
-	for grub-devel@gnu.org; Tue, 16 Oct 2012 20:55:42 -0400
-Received: from e24smtp02.br.ibm.com ([32.104.18.86]:45625)
+	(envelope-from <rlaager@wiktel.com>) id 1TOI5Y-0005Ol-RP
+	for grub-devel@gnu.org; Tue, 16 Oct 2012 21:06:25 -0400
+Received: from spam2.wiktel.com ([69.89.207.152]:54795)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <gustavold@linux.vnet.ibm.com>) id 1TOHv9-0002Rg-JJ
-	for grub-devel@gnu.org; Tue, 16 Oct 2012 20:55:40 -0400
-Received: from /spool/local
-	by e24smtp02.br.ibm.com with IBM ESMTP SMTP Gateway: Authorized Use
-	Only! Violators will be prosecuted
-	for <grub-devel@gnu.org> from <gustavold@linux.vnet.ibm.com>;
-	Tue, 16 Oct 2012 21:55:28 -0300
-Received: from d24dlp02.br.ibm.com (9.18.248.206)
-	by e24smtp02.br.ibm.com (10.172.0.142) with IBM ESMTP SMTP Gateway:
-	Authorized Use Only! Violators will be prosecuted; 
-	Tue, 16 Oct 2012 21:55:26 -0300
-Received: from d24relay03.br.ibm.com (d24relay03.br.ibm.com [9.13.184.25])
-	by d24dlp02.br.ibm.com (Postfix) with ESMTP id 585BD1DC0054
-	for <grub-devel@gnu.org>; Tue, 16 Oct 2012 20:55:25 -0400 (EDT)
-Received: from d24av03.br.ibm.com (d24av03.br.ibm.com [9.8.31.95])
-	by d24relay03.br.ibm.com (8.13.8/8.13.8/NCO v10.0) with ESMTP id
-	q9H0sChW45023388
-	for <grub-devel@gnu.org>; Tue, 16 Oct 2012 21:54:12 -0300
-Received: from d24av03.br.ibm.com (loopback [127.0.0.1])
-	by d24av03.br.ibm.com (8.14.4/8.13.1/NCO v10.0 AVout) with ESMTP id
-	q9GMtj13015541
-	for <grub-devel@gnu.org>; Tue, 16 Oct 2012 19:55:45 -0300
-Received: from [9.8.7.129] ([9.8.7.129])
-	by d24av03.br.ibm.com (8.14.4/8.13.1/NCO v10.0 AVin) with ESMTP id
-	q9GMtjYu015531
-	for <grub-devel@gnu.org>; Tue, 16 Oct 2012 19:55:45 -0300
-Message-ID: <507E01FB.4050303@linux.vnet.ibm.com>
-Date: Tue, 16 Oct 2012 21:55:23 -0300
-From: Gustavo Luiz Duarte <gustavold@linux.vnet.ibm.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:16.0) Gecko/20121009 Thunderbird/16.0
-MIME-Version: 1.0
-To: grub-devel@gnu.org
-Subject: [PATCH] Issue separate DNS queries for ipv4 and ipv6
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-X-Content-Scanned: Fidelis XPS MAILER
-x-cbid: 12101700-2194-0000-0000-00000362967E
+	(envelope-from <rlaager@wiktel.com>) id 1TOI5Y-0005OJ-L8
+	for grub-devel@gnu.org; Tue, 16 Oct 2012 21:06:24 -0400
+Received: from [172.16.0.253] (thief-pool2-121-14.mncable.net [24.225.121.14])
+	(authenticated bits=0)
+	by spam2.wiktel.com (8.13.5.20060308/8.13.5/Debian-3ubuntu1.1) with
+	ESMTP id q9H16L6A023075
+	(version=TLSv1/SSLv3 cipher=AES256-SHA bits=256 verify=NOT);
+	Tue, 16 Oct 2012 20:06:21 -0500
+Message-ID: <1350435969.7415.0.camel@watermelon.coderich.net>
+Subject: Re: [PATCH] Issue separate DNS queries for ipv4 and ipv6
+From: Richard Laager <rlaager@wiktel.com>
+To: Gustavo Luiz Duarte <gustavold@linux.vnet.ibm.com>
+Date: Tue, 16 Oct 2012 20:06:09 -0500
+In-Reply-To: <507E01FB.4050303@linux.vnet.ibm.com>
+References: <507E01FB.4050303@linux.vnet.ibm.com>
+Content-Type: multipart/signed; micalg="pgp-sha1";
+	protocol="application/pgp-signature"; 
+	boundary="=-YSGLIIiE+OnP6OPLbTfK"
+X-Mailer: Evolution 3.2.3-0ubuntu6 
+Mime-Version: 1.0
+X-bounce-key: wiktel.com-1; rlaager@wiktel.com; 1350435981;
+	ijepkxgUjRy90bJ7rmf+fJDpas4; 
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 32.104.18.86
+X-Received-From: 69.89.207.152
+Cc: grub-devel@gnu.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,232 +48,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 17 Oct 2012 00:55:43 -0000
+X-List-Received-Date: Wed, 17 Oct 2012 01:06:26 -0000
 
 
-Adding multiple questions on a single DNS query is not supportted by
-most DNS servers. This patch issues two separate DNS queries
-sequentially for ipv4 and then for ipv6.
+--=-YSGLIIiE+OnP6OPLbTfK
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-There are 4 possible config options:
- DNS_OPTION_IPV4: issue only one ipv4 query
- DNS_OPTION_IPV6: issue only one ipv6 query
- DNS_OPTION_PREFER_IPV4: issue the ipv4 query first and fallback to ipv6
- DNS_OPTION_PREFER_IPV6: issue the ipv6 query first and fallback to ipv4
-However, there is no code yet to set such config option. The default is
-DNS_OPTION_PREFER_IPV4.
+On Tue, 2012-10-16 at 21:55 -0300, Gustavo Luiz Duarte wrote:
+> The default is DNS_OPTION_PREFER_IPV4.
 
-Fixes: https://bugzilla.redhat.com/show_bug.cgi?id=860829
----
- grub-core/net/dns.c | 99 ++++++++++++++++++++++++++++++++++++-----------------
- include/grub/net.h  |  9 +++++
- 2 files changed, 76 insertions(+), 32 deletions(-)
+Why prefer IPv4 when most things prefer IPv6?
 
-diff --git a/grub-core/net/dns.c b/grub-core/net/dns.c
-index 3381ea7..725725c 100644
---- a/grub-core/net/dns.c
-+++ b/grub-core/net/dns.c
-@@ -34,6 +34,14 @@ struct dns_cache_element
- #define DNS_CACHE_SIZE 1021
- #define DNS_HASH_BASE 423
- 
-+typedef enum grub_dns_qtype_id
-+  {
-+    GRUB_DNS_QTYPE_A = 1,
-+    GRUB_DNS_QTYPE_AAAA = 28
-+  } grub_dns_qtype_id_t;
-+
-+static grub_dns_option_t dns_type_option = DNS_OPTION_PREFER_IPV4;
-+
- static struct dns_cache_element dns_cache[DNS_CACHE_SIZE];
- static struct grub_net_network_level_address *dns_servers;
- static grub_size_t dns_nservers, dns_servers_alloc;
-@@ -410,13 +418,13 @@ recv_hook (grub_net_udp_socket_t sock __attribute__ ((unused)),
-   return GRUB_ERR_NONE;
- }
- 
--grub_err_t
--grub_net_dns_lookup (const char *name,
-+static grub_err_t
-+grub_net_dns_lookup_qtype (const char *name,
- 		     const struct grub_net_network_level_address *servers,
- 		     grub_size_t n_servers,
- 		     grub_size_t *naddresses,
- 		     struct grub_net_network_level_address **addresses,
--		     int cache)
-+		     int cache, grub_dns_qtype_id_t qtype)
- {
-   grub_size_t send_servers = 0;
-   grub_size_t i, j;
-@@ -471,8 +479,7 @@ grub_net_dns_lookup (const char *name,
- 			   + GRUB_NET_MAX_LINK_HEADER_SIZE
- 			   + GRUB_NET_UDP_HEADER_SIZE
- 			   + sizeof (struct dns_header)
--			   + grub_strlen (name) + 2 + 4
--			   + 2 + 4);
-+			   + grub_strlen (name) + 2 + 4);
-   if (!nb)
-     {
-       grub_free (data.name);
-@@ -482,7 +489,7 @@ grub_net_dns_lookup (const char *name,
- 			+ GRUB_NET_MAX_LINK_HEADER_SIZE
- 			+ GRUB_NET_UDP_HEADER_SIZE);
-   grub_netbuff_put (nb, sizeof (struct dns_header)
--		    + grub_strlen (name) + 2 + 4 + 2 + 4);
-+		    + grub_strlen (name) + 2 + 4);
-   head = (struct dns_header *) nb->data;
-   optr = (grub_uint8_t *) (head + 1);
-   for (iptr = name; *iptr; )
-@@ -509,18 +516,7 @@ grub_net_dns_lookup (const char *name,
- 
-   /* Type: A.  */
-   *optr++ = 0;
--  *optr++ = 1;
--
--  /* Class.  */
--  *optr++ = 0;
--  *optr++ = 1;
--
--  /* Compressed name.  */
--  *optr++ = 0xc0;
--  *optr++ = 0x0c;
--  /* Type: AAAA.  */
--  *optr++ = 0;
--  *optr++ = 28;
-+  *optr++ = qtype;
- 
-   /* Class.  */
-   *optr++ = 0;
-@@ -529,7 +525,7 @@ grub_net_dns_lookup (const char *name,
-   head->id = data.id;
-   head->flags = FLAGS_RD;
-   head->ra_z_r_code = 0;
--  head->qdcount = grub_cpu_to_be16_compile_time (2);
-+  head->qdcount = grub_cpu_to_be16_compile_time (1);
-   head->ancount = grub_cpu_to_be16_compile_time (0);
-   head->nscount = grub_cpu_to_be16_compile_time (0);
-   head->arcount = grub_cpu_to_be16_compile_time (0);
-@@ -587,16 +583,47 @@ grub_net_dns_lookup (const char *name,
-   if (*data.naddresses)
-     return GRUB_ERR_NONE;
-   if (data.dns_err)
--    return grub_error (GRUB_ERR_NET_NO_DOMAIN,
--		       N_("no DNS record found"));
--    
-+    {
-+      grub_dprintf ("dns", "%s. QTYPE: %u QNAME: %s\n",
-+                    N_("no DNS record found"), qtype, name);
-+      return GRUB_ERR_NET_NO_DOMAIN;
-+    }
-   if (err)
-     {
-       grub_errno = err;
-       return err;
-     }
--  return grub_error (GRUB_ERR_TIMEOUT,
--		     N_("no DNS reply received"));
-+  grub_dprintf ("dns", "%s. QTYPE: %u QNAME: %s\n",
-+                N_("no DNS reply received"), qtype, name);
-+  return GRUB_ERR_TIMEOUT;
-+}
-+
-+grub_err_t
-+grub_net_dns_lookup (const char *name,
-+		     const struct grub_net_network_level_address *servers,
-+		     grub_size_t n_servers,
-+		     grub_size_t *naddresses,
-+		     struct grub_net_network_level_address **addresses,
-+		     int cache)
-+{
-+  if (dns_type_option == DNS_OPTION_IPV6 || dns_type_option == DNS_OPTION_PREFER_IPV6)
-+      grub_net_dns_lookup_qtype (name, servers, n_servers, naddresses,
-+                                 addresses, cache, GRUB_DNS_QTYPE_AAAA);
-+  else
-+      grub_net_dns_lookup_qtype (name, servers, n_servers, naddresses,
-+                                 addresses, cache, GRUB_DNS_QTYPE_A);
-+  if (!*naddresses)
-+    {
-+      if (dns_type_option == DNS_OPTION_PREFER_IPV4)
-+          grub_net_dns_lookup_qtype (name, servers, n_servers, naddresses,
-+                                     addresses, cache, GRUB_DNS_QTYPE_AAAA);
-+      else if (dns_type_option == DNS_OPTION_PREFER_IPV6)
-+          grub_net_dns_lookup_qtype (name, servers, n_servers, naddresses,
-+                                     addresses, cache, GRUB_DNS_QTYPE_A);
-+    }
-+  if (!*naddresses)
-+      return GRUB_ERR_NET_NO_DOMAIN;
-+  return GRUB_ERR_NONE;
- }
- 
- static grub_err_t
-@@ -604,22 +631,28 @@ grub_cmd_nslookup (struct grub_command *cmd __attribute__ ((unused)),
- 		   int argc, char **args)
- {
-   grub_err_t err;
--  grub_size_t naddresses, i;
-+  struct grub_net_network_level_address cmd_server;
-+  struct grub_net_network_level_address *servers;
-+  grub_size_t nservers, i, naddresses = 0;
-   struct grub_net_network_level_address *addresses = 0;
-   if (argc != 2 && argc != 1)
-     return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("two arguments expected"));
-   if (argc == 2)
-     {
--      struct grub_net_network_level_address server;
--      err = grub_net_resolve_address (args[1], &server);
-+      err = grub_net_resolve_address (args[1], &cmd_server);
-       if (err)
- 	return err;
--      err = grub_net_dns_lookup (args[0], &server, 1, &naddresses,
--				 &addresses, 0);
-+      servers = &cmd_server;
-+      nservers = 1;
-     }
-   else
--    err = grub_net_dns_lookup (args[0], dns_servers, dns_nservers, &naddresses,
--			       &addresses, 0);
-+    {
-+      servers = dns_servers;
-+      nservers = dns_nservers;
-+    }
-+
-+  grub_net_dns_lookup (args[0], servers, nservers, &naddresses,
-+                       &addresses, 0);
- 
-   for (i = 0; i < naddresses; i++)
-     {
-@@ -628,7 +661,9 @@ grub_cmd_nslookup (struct grub_command *cmd __attribute__ ((unused)),
-       grub_printf ("%s\n", buf);
-     }
-   grub_free (addresses);
--  return GRUB_ERR_NONE;
-+  if (naddresses)
-+    return GRUB_ERR_NONE;
-+  return grub_error (GRUB_ERR_NET_NO_DOMAIN, N_("no DNS record found"));
- }
- 
- static grub_err_t
-diff --git a/include/grub/net.h b/include/grub/net.h
-index 3877451..a7e5b2c 100644
---- a/include/grub/net.h
-+++ b/include/grub/net.h
-@@ -505,6 +505,15 @@ grub_err_t
- grub_net_link_layer_resolve (struct grub_net_network_level_interface *inf,
- 			     const grub_net_network_level_address_t *proto_addr,
- 			     grub_net_link_level_address_t *hw_addr);
-+
-+typedef enum
-+  {
-+    DNS_OPTION_IPV4,
-+    DNS_OPTION_IPV6,
-+    DNS_OPTION_PREFER_IPV4,
-+    DNS_OPTION_PREFER_IPV6
-+  } grub_dns_option_t;
-+
- grub_err_t
- grub_net_dns_lookup (const char *name,
- 		     const struct grub_net_network_level_address *servers,
--- 
-1.7.11.4
+--=20
+Richard
+
+--=-YSGLIIiE+OnP6OPLbTfK
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part
+Content-Transfer-Encoding: 7bit
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.11 (GNU/Linux)
+
+iEYEABECAAYFAlB+BIEACgkQbfU6uV4fG872IwCfWdTNTbtdIwehFeWhquivpOpv
+nzoAoPAP3zwhYCIE06lYgej9DRD5C6ip
+=gKsg
+-----END PGP SIGNATURE-----
+
+--=-YSGLIIiE+OnP6OPLbTfK--
 
 
