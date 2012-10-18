@@ -1,37 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1TOufy-0006AM-UY
-	for mharc-grub-devel@gnu.org; Thu, 18 Oct 2012 14:18:34 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:32870)
+	id 1TOupv-00012M-BV
+	for mharc-grub-devel@gnu.org; Thu, 18 Oct 2012 14:28:51 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:43122)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <gthomas@mokafive.com>) id 1TOufs-00066X-5r
-	for grub-devel@gnu.org; Thu, 18 Oct 2012 14:18:33 -0400
+	(envelope-from <phcoder@gmail.com>) id 1TOupt-000121-5e
+	for grub-devel@gnu.org; Thu, 18 Oct 2012 14:28:50 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <gthomas@mokafive.com>) id 1TOufq-0001dZ-Kd
-	for grub-devel@gnu.org; Thu, 18 Oct 2012 14:18:28 -0400
-Received: from mx1.mokafive.com ([38.99.58.15]:53905)
+	(envelope-from <phcoder@gmail.com>) id 1TOuWQ-0007AI-8d
+	for grub-devel@gnu.org; Thu, 18 Oct 2012 14:09:17 -0400
+Received: from mail-wi0-f169.google.com ([209.85.212.169]:60401)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <gthomas@mokafive.com>) id 1TOufq-0001Zo-BC
-	for grub-devel@gnu.org; Thu, 18 Oct 2012 14:18:26 -0400
-Received: from localhost (10.83.71.240) by mail.moka5.com (10.83.66.81) with
-	Microsoft SMTP Server id 8.3.264.0; Thu, 18 Oct 2012 11:18:16 -0700
-Date: Thu, 18 Oct 2012 11:17:56 -0700
-From: Geoffrey Thomas <gthomas@mokafive.com>
-X-X-Sender: gthomas@salmon-of-wisdom.skyblue-technologies.com
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: Signature verification in GRUB
-In-Reply-To: <50804513.8010804@gmail.com>
-Message-ID: <alpine.DEB.2.02.1210181117190.29940@salmon-of-wisdom.skyblue-technologies.com>
-References: <alpine.DEB.2.02.1210091456130.27430@salmon-of-wisdom>
-	<5079441B.6010809@gmail.com>
-	<alpine.DEB.2.02.1210151408490.29940@salmon-of-wisdom.skyblue-technologies.com>
-	<50804513.8010804@gmail.com>
-User-Agent: Alpine 2.02 (DEB 1266 2009-07-14)
+	(envelope-from <phcoder@gmail.com>) id 1TOuWQ-00079A-1k
+	for grub-devel@gnu.org; Thu, 18 Oct 2012 14:08:42 -0400
+Received: by mail-wi0-f169.google.com with SMTP id hq4so2017003wib.0
+	for <grub-devel@gnu.org>; Thu, 18 Oct 2012 11:08:41 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	bh=+JOlIvK5h73QzCJ0h6IkhxINwVc6ICukdlPGf+mYY0Q=;
+	b=YAytbMicEjqZpfKC4uiwbv/yQvS5h36VSsFOEs+qdkosQOlKqbNsV2EyMG8nwrY8BK
+	Qdt/WqeAK66KYah55lMa5butlmMhMY/i1OI8pUI4QF2w29AyYJnIA0BCUaOUdjPi2AZB
+	SNP23liHzVJbs6zbmh5c4SVwxc12d0iaQX8eFFtgofbVNUh7U0FjdQKw8rut7gaDNLdu
+	BmNhs0GTCfW/N13fqO/Yp4ObcXif3KVFV8lWLVbCctzlWinmgXh6feQN8cWW5EgVffcM
+	Cs2S47qSiFBhZq62RFWCAlIsvMu/1MMbIjsjZxdbpgjMusux2jTADgtfnLy9r7MPBIs8
+	Jbow==
+Received: by 10.180.90.201 with SMTP id by9mr13072441wib.5.1350583721089;
+	Thu, 18 Oct 2012 11:08:41 -0700 (PDT)
+Received: from debian.x201.phnet (113-18.203-62.cust.bluewin.ch.
+	[62.203.18.113])
+	by mx.google.com with ESMTPS id fp6sm10607072wib.0.2012.10.18.11.08.39
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Thu, 18 Oct 2012 11:08:40 -0700 (PDT)
+Message-ID: <508045A6.6040309@gmail.com>
+Date: Thu, 18 Oct 2012 20:08:38 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:10.0.7) Gecko/20120922 Icedove/10.0.7
 MIME-Version: 1.0
-Content-Type: multipart/mixed;
-	boundary="1393225799-115510013-1350584237=:29940"
-X-detected-operating-system: by eggs.gnu.org: Windows XP/2000 (RFC1323+, w+,
-	tstamp-)
-X-Received-From: 38.99.58.15
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: for ppc, include all modules in the core image
+References: <20121016062854.Horde.IYLUrZir309QfTbmkvaCoBA@imap.linux.ibm.com>
+In-Reply-To: <20121016062854.Horde.IYLUrZir309QfTbmkvaCoBA@imap.linux.ibm.com>
+X-Enigmail-Version: 1.4.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enigDE22DB685B5C31ECCCF64D29"
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 209.85.212.169
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -44,56 +61,75 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 18 Oct 2012 18:18:33 -0000
+X-List-Received-Date: Thu, 18 Oct 2012 18:28:50 -0000
 
---1393225799-115510013-1350584237=:29940
-Content-Type: text/plain; charset="utf-8"; format=flowed
-Content-Transfer-Encoding: QUOTED-PRINTABLE
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enigDE22DB685B5C31ECCCF64D29
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, 18 Oct 2012, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
+On 16.10.2012 12:28, Paulo Flabiano Smorigo/Brazil/IBM wrote:
 
->> http://code.google.com/p/cryptsetup/wiki/DMVerity
->> is the official documentation.
->>
->> Briefly, you generate a salted hash tree of each block (and in turn of
->> the blocks containing the hashes) until you get a root hash. So with a
->> trusted way to get the root hash, the original device, and a device/file
->> containing the hashes, you can generate a new (read-only) device that
->> validates hashes up to the root, and throws an IO error if the data has
->> been tampered with.
->>
->
-> Doesn't sound like best way. MAC-tree would be better cryptographically
-> (third party would be unable to verify, which is of advantage) and would
-> be easier to write to.
+> Hi all!
+>=20
+> This patch implements the solution suggested by Gustavo Luiz Duarte
+> <gustavold@linux.vnet.ibm.com>:
+>=20
+> Adding more modules to be built-in to the grub core ELF is easy. It is =
+a
+> parameter passed by grub2-install to grub2-mkimage. However, there is a=
 
-Sorry, I think I might have been unclear what the purpose of this is. This=
-=20
-is only for read-only filesystems, and is intended for the case where the=
-=20
-image should be publicly verifiable. For our use case (and in that of=20
-Chromium OS, who developed verity, and some other embedded-device users),=
-=20
-we want to provide a system update as a new signed image, so we can=20
-guarantee that the image has not been tampered with. This image is=20
-generated and signed on our build servers, and the same on all systems, so=
-=20
-it's intended that third parties can verify it and cannot modify to it.=20
-Read/write user data and configuration is on a separate partition, and=20
-does not contain things like kernels or kernel modules or initscripts.
+> downside
+> on adding many modules to the core ELF: they are fully initialized in
+> the grub's
+> first stage. It means you could hit a bug on a module you don't need an=
+d
+> end up
+> with a non-bootable system.
+>=20
+> Another downside is that you wouldn't get updates for these built-in
+> modules, as
+> updating the grub2 package only updates the modules residing in /boot
+> and not
+> the grub core ELF in the PReP partition.
+>=20
+> A proper solution would be to add to grub the ability of having built-i=
+n
+> *inactive* modules which would be loaded and initialized only on demand=
 
-The most obvious way to do this would be to make a digital signature of=20
-the entire disk image. But verifying about a gigabyte of data at once=20
-would unnecessarily slow down the boot process.
+> (i.e.
+> explicitly calling the insmod command).
+>=20
 
-There are other solutions for read/write images using HMAC and a secret=20
-key, including dm-integrity ( https://lwn.net/Articles/517381/ ). That's=20
-not the use case I'm interested in, although making dm-integrity available=
-=20
-to GRUB would probably also be useful to some people.
+This is what memdisk does (i.a.). Why do you need anything else?
+
+>=20
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+
+
 
 --=20
-Geoffrey Thomas
-gthomas@mokafive.com
---1393225799-115510013-1350584237=:29940--
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
+
+
+--------------enigDE22DB685B5C31ECCCF64D29
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.12 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+
+iF0EAREKAAYFAlCARaYACgkQNak7dOguQgkCAwD4h3R7jmfAfx6fjJw4wnYt1XoD
+ROKZiEoYEClnwjZBWAD/SFIWmOCX/7hrfPlWMrQBKgYmGAcyE8IRdqaJbSYwSUg=
+=TeFQ
+-----END PGP SIGNATURE-----
+
+--------------enigDE22DB685B5C31ECCCF64D29--
 
