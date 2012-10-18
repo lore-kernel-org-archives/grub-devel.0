@@ -1,54 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1TOupv-00012M-BV
-	for mharc-grub-devel@gnu.org; Thu, 18 Oct 2012 14:28:51 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:43122)
+	id 1TOxXk-0008F3-Oi
+	for mharc-grub-devel@gnu.org; Thu, 18 Oct 2012 17:22:16 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:54890)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1TOupt-000121-5e
-	for grub-devel@gnu.org; Thu, 18 Oct 2012 14:28:50 -0400
+	(envelope-from <gustavold@linux.vnet.ibm.com>) id 1TOxXi-0008D3-K3
+	for grub-devel@gnu.org; Thu, 18 Oct 2012 17:22:15 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1TOuWQ-0007AI-8d
-	for grub-devel@gnu.org; Thu, 18 Oct 2012 14:09:17 -0400
-Received: from mail-wi0-f169.google.com ([209.85.212.169]:60401)
+	(envelope-from <gustavold@linux.vnet.ibm.com>) id 1TOxXh-0001NI-GP
+	for grub-devel@gnu.org; Thu, 18 Oct 2012 17:22:14 -0400
+Received: from e24smtp01.br.ibm.com ([32.104.18.85]:49302)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1TOuWQ-00079A-1k
-	for grub-devel@gnu.org; Thu, 18 Oct 2012 14:08:42 -0400
-Received: by mail-wi0-f169.google.com with SMTP id hq4so2017003wib.0
-	for <grub-devel@gnu.org>; Thu, 18 Oct 2012 11:08:41 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	bh=+JOlIvK5h73QzCJ0h6IkhxINwVc6ICukdlPGf+mYY0Q=;
-	b=YAytbMicEjqZpfKC4uiwbv/yQvS5h36VSsFOEs+qdkosQOlKqbNsV2EyMG8nwrY8BK
-	Qdt/WqeAK66KYah55lMa5butlmMhMY/i1OI8pUI4QF2w29AyYJnIA0BCUaOUdjPi2AZB
-	SNP23liHzVJbs6zbmh5c4SVwxc12d0iaQX8eFFtgofbVNUh7U0FjdQKw8rut7gaDNLdu
-	BmNhs0GTCfW/N13fqO/Yp4ObcXif3KVFV8lWLVbCctzlWinmgXh6feQN8cWW5EgVffcM
-	Cs2S47qSiFBhZq62RFWCAlIsvMu/1MMbIjsjZxdbpgjMusux2jTADgtfnLy9r7MPBIs8
-	Jbow==
-Received: by 10.180.90.201 with SMTP id by9mr13072441wib.5.1350583721089;
-	Thu, 18 Oct 2012 11:08:41 -0700 (PDT)
-Received: from debian.x201.phnet (113-18.203-62.cust.bluewin.ch.
-	[62.203.18.113])
-	by mx.google.com with ESMTPS id fp6sm10607072wib.0.2012.10.18.11.08.39
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Thu, 18 Oct 2012 11:08:40 -0700 (PDT)
-Message-ID: <508045A6.6040309@gmail.com>
-Date: Thu, 18 Oct 2012 20:08:38 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
+	(envelope-from <gustavold@linux.vnet.ibm.com>) id 1TOxXh-0001N8-22
+	for grub-devel@gnu.org; Thu, 18 Oct 2012 17:22:13 -0400
+Received: from /spool/local
+	by e24smtp01.br.ibm.com with IBM ESMTP SMTP Gateway: Authorized Use
+	Only! Violators will be prosecuted
+	for <grub-devel@gnu.org> from <gustavold@linux.vnet.ibm.com>;
+	Thu, 18 Oct 2012 18:22:10 -0300
+Received: from d24dlp01.br.ibm.com (9.18.248.204)
+	by e24smtp01.br.ibm.com (10.172.0.143) with IBM ESMTP SMTP Gateway:
+	Authorized Use Only! Violators will be prosecuted; 
+	Thu, 18 Oct 2012 18:21:59 -0300
+Received: from d24relay02.br.ibm.com (d24relay02.br.ibm.com [9.13.184.26])
+	by d24dlp01.br.ibm.com (Postfix) with ESMTP id 90A303520054
+	for <grub-devel@gnu.org>; Thu, 18 Oct 2012 17:21:58 -0400 (EDT)
+Received: from d24av02.br.ibm.com (d24av02.br.ibm.com [9.8.31.93])
+	by d24relay02.br.ibm.com (8.13.8/8.13.8/NCO v10.0) with ESMTP id
+	q9ILKfWF21037338
+	for <grub-devel@gnu.org>; Thu, 18 Oct 2012 18:20:41 -0300
+Received: from d24av02.br.ibm.com (loopback [127.0.0.1])
+	by d24av02.br.ibm.com (8.14.4/8.13.1/NCO v10.0 AVout) with ESMTP id
+	q9ILLvCW030292
+	for <grub-devel@gnu.org>; Thu, 18 Oct 2012 18:21:57 -0300
+Received: from [9.8.11.108] ([9.8.11.108])
+	by d24av02.br.ibm.com (8.14.4/8.13.1/NCO v10.0 AVin) with ESMTP id
+	q9ILLvkM030283
+	for <grub-devel@gnu.org>; Thu, 18 Oct 2012 18:21:57 -0300
+Message-ID: <508072F5.6000908@linux.vnet.ibm.com>
+Date: Thu, 18 Oct 2012 18:21:57 -0300
+From: Gustavo Luiz Duarte <gustavold@linux.vnet.ibm.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:10.0.7) Gecko/20120922 Icedove/10.0.7
+	rv:16.0) Gecko/20121009 Thunderbird/16.0
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: for ppc, include all modules in the core image
-References: <20121016062854.Horde.IYLUrZir309QfTbmkvaCoBA@imap.linux.ibm.com>
-In-Reply-To: <20121016062854.Horde.IYLUrZir309QfTbmkvaCoBA@imap.linux.ibm.com>
-X-Enigmail-Version: 1.4.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enigDE22DB685B5C31ECCCF64D29"
+To: grub-devel@gnu.org
+Subject: Re: [PATCH] Issue separate DNS queries for ipv4 and ipv6
+References: <507E01FB.4050303@linux.vnet.ibm.com>
+	<1350435969.7415.0.camel@watermelon.coderich.net>
+In-Reply-To: <1350435969.7415.0.camel@watermelon.coderich.net>
+Content-Type: text/plain; charset=ISO-8859-15; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Content-Scanned: Fidelis XPS MAILER
+x-cbid: 12101821-1524-0000-0000-0000041A3F44
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 209.85.212.169
+X-Received-From: 32.104.18.85
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,75 +66,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 18 Oct 2012 18:28:50 -0000
+X-List-Received-Date: Thu, 18 Oct 2012 21:22:15 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigDE22DB685B5C31ECCCF64D29
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Because IPv4 is much more prevalent at present, what means less 
+unnecessary traffic and a slightly better performance on most of the 
+cases. We can always change the default in the future (when IPv6 is more 
+prevalent) as such "preference" is just an optimization.
+Also, I should soon have a patch to allow the user to configure this 
+lookup behavior if he/she wants it.
 
-On 16.10.2012 12:28, Paulo Flabiano Smorigo/Brazil/IBM wrote:
 
-> Hi all!
->=20
-> This patch implements the solution suggested by Gustavo Luiz Duarte
-> <gustavold@linux.vnet.ibm.com>:
->=20
-> Adding more modules to be built-in to the grub core ELF is easy. It is =
-a
-> parameter passed by grub2-install to grub2-mkimage. However, there is a=
 
-> downside
-> on adding many modules to the core ELF: they are fully initialized in
-> the grub's
-> first stage. It means you could hit a bug on a module you don't need an=
-d
-> end up
-> with a non-bootable system.
->=20
-> Another downside is that you wouldn't get updates for these built-in
-> modules, as
-> updating the grub2 package only updates the modules residing in /boot
-> and not
-> the grub core ELF in the PReP partition.
->=20
-> A proper solution would be to add to grub the ability of having built-i=
-n
-> *inactive* modules which would be loaded and initialized only on demand=
-
-> (i.e.
-> explicitly calling the insmod command).
->=20
-
-This is what memdisk does (i.a.). Why do you need anything else?
-
->=20
->=20
+On 10/16/2012 10:06 PM, Richard Laager wrote:
+> On Tue, 2012-10-16 at 21:55 -0300, Gustavo Luiz Duarte wrote:
+>> The default is DNS_OPTION_PREFER_IPV4.
+>
+> Why prefer IPv4 when most things prefer IPv6?
+>
+>
+>
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > https://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
-
-
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
-
-
---------------enigDE22DB685B5C31ECCCF64D29
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.12 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iF0EAREKAAYFAlCARaYACgkQNak7dOguQgkCAwD4h3R7jmfAfx6fjJw4wnYt1XoD
-ROKZiEoYEClnwjZBWAD/SFIWmOCX/7hrfPlWMrQBKgYmGAcyE8IRdqaJbSYwSUg=
-=TeFQ
------END PGP SIGNATURE-----
-
---------------enigDE22DB685B5C31ECCCF64D29--
 
