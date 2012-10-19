@@ -1,45 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1TPIZG-0003Lo-PN
-	for mharc-grub-devel@gnu.org; Fri, 19 Oct 2012 15:49:14 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:46604)
+	id 1TPIeZ-0005gw-VZ
+	for mharc-grub-devel@gnu.org; Fri, 19 Oct 2012 15:54:43 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:56911)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <adam.hunston@gmail.com>) id 1TPIZD-0003Jx-Ny
-	for grub-devel@gnu.org; Fri, 19 Oct 2012 15:49:13 -0400
+	(envelope-from <phcoder@gmail.com>) id 1TPIeX-0005gb-CK
+	for grub-devel@gnu.org; Fri, 19 Oct 2012 15:54:42 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <adam.hunston@gmail.com>) id 1TPIZC-0000or-E5
-	for grub-devel@gnu.org; Fri, 19 Oct 2012 15:49:11 -0400
-Received: from mail-la0-f41.google.com ([209.85.215.41]:65412)
+	(envelope-from <phcoder@gmail.com>) id 1TPIeW-0002yv-Cu
+	for grub-devel@gnu.org; Fri, 19 Oct 2012 15:54:41 -0400
+Received: from mail-wg0-f49.google.com ([74.125.82.49]:38435)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <adam.hunston@gmail.com>) id 1TPIZC-0000oH-1p
-	for grub-devel@gnu.org; Fri, 19 Oct 2012 15:49:10 -0400
-Received: by mail-la0-f41.google.com with SMTP id p5so610006lag.0
-	for <grub-devel@gnu.org>; Fri, 19 Oct 2012 12:49:08 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1TPIeW-0002yb-7G
+	for grub-devel@gnu.org; Fri, 19 Oct 2012 15:54:40 -0400
+Received: by mail-wg0-f49.google.com with SMTP id gg4so463726wgb.30
+	for <grub-devel@gnu.org>; Fri, 19 Oct 2012 12:54:39 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type; bh=tZltibNocNSHMxDBigyD3ExY2R6h/KW9g+nhEWN9CkQ=;
-	b=f9fDYdm55tS9xtFhp6/P2zLGMxzKV4aH9JNyDfjk+5FYBg1VuwqEUgiSdDdFsNMbCk
-	3Rjj+rWEKseI+BySioWJfO8HVvJk3oxrXWG5xIzSlj9mpNe/4081XLPy2ubL5c3DEnh5
-	GKJcaJIZ7pl2JhW+TyHYa9s6qVeI5LIjFLl21b74N4HTmapjMmMPpvU1f4SgP69drNLo
-	5v8yGNr/ge9cuw81psUPSwIS+m6PdiExXKhRnXO4eln/SQIct3nzoy9mVYG7a6oXqa7n
-	DEadrV6po0IJAkndp0A48ail6TMJhX2uMpYdnGiXShRd5xsVHecTUUl6nKERcloPUM1G
-	pykA==
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:x-enigmail-version:content-type;
+	bh=gw4M7CIHJvkqNFlc/EN3/Gjrp63j2toJonEkuosFRhk=;
+	b=n+v6NRIb2B5fiCn71pc4z8xbKP5yfuHWVBXHxOOix76bys5JWnS8oEr/myLWCM1atk
+	SR6iw7pBvMmdF/X0gHNY/d5JlwDtvP9H2qO43VVVIo4XRpUaZg2t63pcOoVCVVmp+yGV
+	I5eZL9WExv1jrA03qU5MHaXggKVjPoO0Hix1ooVFQJGcSDal+LESgX7RRY+hUx5dMgte
+	KzGPlaDfDfF0d9kl+dhWP2IXZQmCdRqHdKP7Dx838Cgr7GNPjoWsFIwvj8uabi5eQcg0
+	2fsrlpPLZG6IKegpupVnDaCp1zCbRSNtO8njaP7LhPFZOWVlcpdJ8jsww+bl9E0mkATS
+	YWiQ==
+Received: by 10.180.93.8 with SMTP id cq8mr5336085wib.16.1350676479207;
+	Fri, 19 Oct 2012 12:54:39 -0700 (PDT)
+Received: from debian.x201.phnet (18-108.78-83.cust.bluewin.ch. [83.78.108.18])
+	by mx.google.com with ESMTPS id ay10sm5226776wib.2.2012.10.19.12.54.35
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Fri, 19 Oct 2012 12:54:37 -0700 (PDT)
+Message-ID: <5081AFF7.7010309@gmail.com>
+Date: Fri, 19 Oct 2012 21:54:31 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:10.0.7) Gecko/20120922 Icedove/10.0.7
 MIME-Version: 1.0
-Received: by 10.152.104.115 with SMTP id gd19mr2045939lab.13.1350676148597;
-	Fri, 19 Oct 2012 12:49:08 -0700 (PDT)
-Received: by 10.114.37.170 with HTTP; Fri, 19 Oct 2012 12:49:08 -0700 (PDT)
-In-Reply-To: <5081A6BD.3090700@gmail.com>
+To: grub-devel@gnu.org
+Subject: Re: GRUB port for ARMv7-A U-Boot
 References: <5081a0af.21b4340a.1059.ffffb383SMTPIN_ADDED@mx.google.com>
 	<CAH+uV=y5JtnopfyW4rPRPyNEK1Pu+Q4ohHtnmC5Kefr9tV7EKw@mail.gmail.com>
 	<5081A6BD.3090700@gmail.com>
-Date: Fri, 19 Oct 2012 20:49:08 +0100
-Message-ID: <CAH+uV=ww4=xvGnVREJE153yz0sZYzt_55c8aGthnmGORyg5+nQ@mail.gmail.com>
-Subject: Re: GRUB port for ARMv7-A U-Boot
-From: Adam Hunston <adam.hunston@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=f46d04088d230b32ac04cc6ecce3
+	<CAH+uV=ww4=xvGnVREJE153yz0sZYzt_55c8aGthnmGORyg5+nQ@mail.gmail.com>
+In-Reply-To: <CAH+uV=ww4=xvGnVREJE153yz0sZYzt_55c8aGthnmGORyg5+nQ@mail.gmail.com>
+X-Enigmail-Version: 1.4.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig692863D883412120ADCED8D1"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 209.85.215.41
+X-Received-From: 74.125.82.49
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -52,123 +63,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 19 Oct 2012 19:49:13 -0000
+X-List-Received-Date: Fri, 19 Oct 2012 19:54:42 -0000
 
---f46d04088d230b32ac04cc6ecce3
-Content-Type: text/plain; charset=ISO-8859-7
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig692863D883412120ADCED8D1
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-I did state I was lost when it came to various licenses, and ARM was
-generic in my question as grub is a unified bootloader, so the different
-ARM versions on devices was implied intrinsically.
+On 19.10.2012 21:49, Adam Hunston wrote:
 
-As you are interested in specificity, the device I am working on as a
-testbed has the following specifications:
+> I did state I was lost when it came to various licenses,
 
-BogoMIPS        : 269.51
-Features        : swp half thumb fastmult edsp java
-CPU implementer : 0x41
-CPU architecture: 5TEJ
-CPU variant     : 0x0
-CPU part        : 0x926
-CPU revision    : 5
-Cache type      : write-back
-Cache clean     : cp15 c7 ops
-Cache lockdown  : format C
-Cache format    : Harvard
-I size          : 16384
-I assoc         : 4
-I line length   : 32
-I sets          : 128
-D size          : 16384
-D assoc         : 4
-D line length   : 32
-D sets          : 128
 
-Regards, Adam
+Then please avoid statements which may mislead others into breaking
+licenses.
 
-On Fri, Oct 19, 2012 at 8:15 PM, Vladimir '=F6-coder/phcoder' Serbinenko <
-phcoder@gmail.com> wrote:
+> and ARM was
+> generic in my question as grub is a unified bootloader, so the differen=
+t
+> ARM versions on devices was implied intrinsically.
+>=20
 
-> On 19.10.2012 21:08, Adam Hunston wrote:
->
-> > Sounds like you have accomplished what I set out to do, well done. In
-> > regards to Third Party software, I believe you can publish what you hav=
-e
-> > used, as long as you give credit to the original software, although
-> > sometimes I am lost in the bureaucracy...
->
-> This is wrong. Copyright isn't academic research. You have to respect
-> various licenses. In this case it seems that it can be easily done but
-> sometimes it's not so.
-> Also your original question made no sense since there are a lot of
-> different incompatible ARM platforms.
-> --
-> Regards
-> Vladimir '=F6-coder/phcoder' Serbinenko
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
->
+Some platform-specific code is necessary for every platform. You need to
+port to every platform you want GRUB to work on. You can't just "port to
+all ARMs".
 
---f46d04088d230b32ac04cc6ecce3
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+> As you are interested in specificity, the device I am working on as a
+> testbed has the following specifications:
+>=20
 
-I did state I was lost when it came to various licenses, and ARM was generi=
-c in my question as grub is a unified bootloader, so the different ARM vers=
-ions on devices was implied intrinsically. <br><br>As you are interested in=
- specificity, the device I am working on as a testbed has the following spe=
-cifications:<br>
-<br>BogoMIPS=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 : 269.51<br>Features=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 : swp half thumb fastmult edsp j=
-ava <br>CPU implementer : 0x41<br>CPU architecture: 5TEJ<br>CPU variant=C2=
-=A0=C2=A0=C2=A0=C2=A0 : 0x0<br>CPU part=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0 : 0x926<br>CPU revision=C2=A0=C2=A0=C2=A0 : 5<br>Cache type=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0 : write-back<br>
-Cache clean=C2=A0=C2=A0=C2=A0=C2=A0 : cp15 c7 ops<br>Cache lockdown=C2=A0 :=
- format C<br>Cache format=C2=A0=C2=A0=C2=A0 : Harvard<br>I size=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 : 16384<br>I assoc=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 : 4<br>I line length=C2=A0=C2=A0 : 32<=
-br>I sets=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 : 128<br>D =
-size=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 : 16384<br>D ass=
-oc=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 : 4<br>
-D line length=C2=A0=C2=A0 : 32<br>D sets=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0 : 128<br><br>Regards, Adam<br><br><div class=3D"gmail=
-_quote">On Fri, Oct 19, 2012 at 8:15 PM, Vladimir &#39;=CF=86-coder/phcoder=
-&#39; Serbinenko <span dir=3D"ltr">&lt;<a href=3D"mailto:phcoder@gmail.com"=
- target=3D"_blank">phcoder@gmail.com</a>&gt;</span> wrote:<br>
-<blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1p=
-x #ccc solid;padding-left:1ex">On 19.10.2012 21:08, Adam Hunston wrote:<br>
-<br>
-&gt; Sounds like you have accomplished what I set out to do, well done. In<=
-br>
-&gt; regards to Third Party software, I believe you can publish what you ha=
-ve<br>
-&gt; used, as long as you give credit to the original software, although<br=
->
-&gt; sometimes I am lost in the bureaucracy...<br>
-<br>
-This is wrong. Copyright isn&#39;t academic research. You have to respect<b=
-r>
-various licenses. In this case it seems that it can be easily done but<br>
-sometimes it&#39;s not so.<br>
-Also your original question made no sense since there are a lot of<br>
-different incompatible ARM platforms.<br>
-<span class=3D"HOEnZb"><font color=3D"#888888">--<br>
-Regards<br>
-Vladimir &#39;=CF=86-coder/phcoder&#39; Serbinenko<br>
-<br>
-</font></span><br>_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bl=
-ank">https://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
-<br></blockquote></div><br>
+This is just CPU specs which are useless to determine platform.
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
 
---f46d04088d230b32ac04cc6ecce3--
+
+--------------enig692863D883412120ADCED8D1
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.12 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+
+iF4EAREKAAYFAlCBr/gACgkQNak7dOguQgktmQD/ZzS4xSN/MhjSU0dikFpX/O38
+jwyA5AjJMWk0U2i2SV4A/37aCPXvtBLQirvSpgBJYMWFRIZyl45bagRrAy1Oenq7
+=53nD
+-----END PGP SIGNATURE-----
+
+--------------enig692863D883412120ADCED8D1--
 
