@@ -1,35 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1TQH6z-0000jZ-Br
-	for mharc-grub-devel@gnu.org; Mon, 22 Oct 2012 08:28:05 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:33306)
+	id 1TQLqr-0002V0-Kd
+	for mharc-grub-devel@gnu.org; Mon, 22 Oct 2012 13:31:45 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:51254)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@arm.com>) id 1TQH6p-0000jN-8j
-	for grub-devel@gnu.org; Mon, 22 Oct 2012 08:28:03 -0400
+	(envelope-from <pfsmorigo@br.ibm.com>) id 1TQLqp-0002Uu-Oj
+	for grub-devel@gnu.org; Mon, 22 Oct 2012 13:31:44 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <leif.lindholm@arm.com>) id 1TQH6j-00016N-GD
-	for grub-devel@gnu.org; Mon, 22 Oct 2012 08:27:55 -0400
-Received: from service87.mimecast.com ([91.220.42.44]:39133)
+	(envelope-from <pfsmorigo@br.ibm.com>) id 1TQLqo-00079N-Iu
+	for grub-devel@gnu.org; Mon, 22 Oct 2012 13:31:43 -0400
+Received: from e4.ny.us.ibm.com ([32.97.182.144]:37653)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@arm.com>) id 1TQH6j-00015D-6q
-	for grub-devel@gnu.org; Mon, 22 Oct 2012 08:27:49 -0400
-Received: from emea-cam-gw1.Emea.Arm.com (fw-tnat.cambridge.arm.com
-	[217.140.96.21]) (Using TLS) by service87.mimecast.com; Mon, 22 Oct 2012
-	13:27:46 +0100
-Received: from [10.1.69.77] (10.1.2.13) by emea-cam-gw1.Emea.Arm.com
-	(10.1.248.203) with Microsoft SMTP Server id 8.2.254.0; Mon, 22 Oct 2012
-	13:27:44 +0100
-Message-ID: <50853BBE.2010703@arm.com>
-Date: Mon, 22 Oct 2012 13:27:42 +0100
-From: Leif Lindholm <leif.lindholm@arm.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:15.0) Gecko/20120827 Thunderbird/15.0
+	(envelope-from <pfsmorigo@br.ibm.com>) id 1TQLqo-00078v-EL
+	for grub-devel@gnu.org; Mon, 22 Oct 2012 13:31:42 -0400
+Received: from /spool/local
+	by e4.ny.us.ibm.com with IBM ESMTP SMTP Gateway: Authorized Use Only!
+	Violators will be prosecuted
+	for <grub-devel@gnu.org> from <pfsmorigo@br.ibm.com>;
+	Mon, 22 Oct 2012 13:31:36 -0400
+Received: from d01dlp01.pok.ibm.com (9.56.250.166)
+	by e4.ny.us.ibm.com (192.168.1.104) with IBM ESMTP SMTP Gateway:
+	Authorized Use Only! Violators will be prosecuted; 
+	Mon, 22 Oct 2012 13:30:56 -0400
+Received: from d01relay07.pok.ibm.com (d01relay07.pok.ibm.com [9.56.227.147])
+	by d01dlp01.pok.ibm.com (Postfix) with ESMTP id 768B338C8068
+	for <grub-devel@gnu.org>; Mon, 22 Oct 2012 13:30:20 -0400 (EDT)
+Received: from d01av03.pok.ibm.com (d01av03.pok.ibm.com [9.56.224.217])
+	by d01relay07.pok.ibm.com (8.13.8/8.13.8/NCO v10.0) with ESMTP id
+	q9MHUJWx42205412
+	for <grub-devel@gnu.org>; Mon, 22 Oct 2012 13:30:19 -0400
+Received: from d01av03.pok.ibm.com (loopback [127.0.0.1])
+	by d01av03.pok.ibm.com (8.14.4/8.13.1/NCO v10.0 AVout) with ESMTP id
+	q9MHUI3u000518
+	for <grub-devel@gnu.org>; Mon, 22 Oct 2012 15:30:18 -0200
+Received: from imap.linux.ibm.com (maier.raleigh.ibm.com [9.37.253.158])
+	by d01av03.pok.ibm.com (8.14.4/8.13.1/NCO v10.0 AVin) with ESMTP id
+	q9MHUHRX000453
+	for <grub-devel@gnu.org>; Mon, 22 Oct 2012 15:30:18 -0200
+Received: by imap.linux.ibm.com (Postfix, from userid 48)
+	id C63C11600B0E; Mon, 22 Oct 2012 13:30:17 -0400 (EDT)
+Received: from beren.br.ibm.com (beren.br.ibm.com [9.18.235.130]) by
+	imap.linux.ibm.com (Horde Framework) with HTTP;
+	Mon, 22 Oct 2012 13:30:17 -0400
+Date: Mon, 22 Oct 2012 13:30:17 -0400
+Message-ID: <20121022133017.Horde.UPexMZir309QhYKpIRXChBA@imap.linux.ibm.com>
+From: Paulo Flabiano Smorigo/Brazil/IBM <pfsmorigo@br.ibm.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: for ppc, include all modules in the core image
+References: <20121016062854.Horde.IYLUrZir309QfTbmkvaCoBA@imap.linux.ibm.com>
+	<508045A6.6040309@gmail.com>
+In-Reply-To: <508045A6.6040309@gmail.com>
+User-Agent: Internet Messaging Program (IMP) H4 (5.0.22)
+Content-Type: text/plain; charset=utf-8; format=flowed; DelSp=Yes
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Subject: [PATCH] grub-mkimage: postpone free(arguments.output)
-X-MC-Unique: 112102213274600601
-Content-Type: multipart/mixed; boundary="------------070506070805080307000203"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
-X-Received-From: 91.220.42.44
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+X-Content-Scanned: Fidelis XPS MAILER
+x-cbid: 12102217-3534-0000-0000-00000E132418
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 32.97.182.144
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -42,43 +71,69 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 22 Oct 2012 12:28:03 -0000
+X-List-Received-Date: Mon, 22 Oct 2012 17:31:45 -0000
 
---------------070506070805080307000203
-Content-Type: text/plain; charset=WINDOWS-1252; format=flowed
-Content-Transfer-Encoding: quoted-printable
 
-The output filename is currently free()d before the call to generate_image(=
-),
-which takes this as a parameter.
+Quoting Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com>:
 
-This patch delays the free until after generate_image returns.
---------------070506070805080307000203
-Content-Type: text/x-patch; name=grub-mkimage-postpone-free.patch
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: attachment; filename="grub-mkimage-postpone-free.patch"
+> On 16.10.2012 12:28, Paulo Flabiano Smorigo/Brazil/IBM wrote:
+>
+>> Hi all!
+>>
+>> This patch implements the solution suggested by Gustavo Luiz Duarte
+>> <gustavold@linux.vnet.ibm.com>:
+>>
+>> Adding more modules to be built-in to the grub core ELF is easy. It is a
+>> parameter passed by grub2-install to grub2-mkimage. However, there is a
+>> downside
+>> on adding many modules to the core ELF: they are fully initialized in
+>> the grub's
+>> first stage. It means you could hit a bug on a module you don't need and
+>> end up
+>> with a non-bootable system.
+>>
+>> Another downside is that you wouldn't get updates for these built-in
+>> modules, as
+>> updating the grub2 package only updates the modules residing in /boot
+>> and not
+>> the grub core ELF in the PReP partition.
+>>
+>> A proper solution would be to add to grub the ability of having built-in
+>> *inactive* modules which would be loaded and initialized only on demand
+>> (i.e.
+>> explicitly calling the insmod command).
+>>
+>
+> This is what memdisk does (i.a.). Why do you need anything else?
+>
+>>
+>>
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
+>
+>
+> --
+> Regards
+> Vladimir '=CF=86-coder/phcoder' Serbinenko
 
-=3D=3D=3D modified file 'util/grub-mkimage.c'
---- util/grub-mkimage.c=092012-06-26 01:38:10 +0000
-+++ util/grub-mkimage.c=092012-10-22 12:13:38 +0000
-@@ -1862,7 +1862,6 @@
-       if (! fp)
- =09grub_util_error (_("cannot open `%s': %s"), arguments.output,
- =09=09=09 strerror (errno));
--      free (arguments.output);
-     }
-=20
-   if (!arguments.dir)
-@@ -1889,5 +1888,8 @@
-   if (arguments.dir)
-     free (arguments.dir);
-=20
-+  if (arguments.output)
-+    free (arguments.output);
-+
-   return 0;
- }
+Hi phcoder,
 
---------------070506070805080307000203--
+Thanks for the reply. I studied memdisk and tried to use grub-mkstandalone
+but the idea used in this patch is different. It's like a plan B just in
+case /boot isn't found. It gives the "grub rescue" a new level of recovery,
+increasing the chances to fix the system. This extra modules is stored in a
+different area and will *only* be used in this case.
+
+Otherwise, the normal modules, inside /boot, will be used normally and If
+there is an update or if grub.cfg changes, the new files will be used.
+
+Best regards,
+-- 
+Paulo Flabiano Smorigo
+Software Engineer
+Linux Technology Center - IBM Systems & Technology Group
 
 
