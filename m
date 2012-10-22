@@ -1,38 +1,33 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1TQFza-0006fa-10
-	for mharc-grub-devel@gnu.org; Mon, 22 Oct 2012 07:16:22 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:41252)
+	id 1TQGpK-0001Fg-6W
+	for mharc-grub-devel@gnu.org; Mon, 22 Oct 2012 08:09:50 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:45016)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@arm.com>) id 1TQFzN-0006cs-Te
-	for grub-devel@gnu.org; Mon, 22 Oct 2012 07:16:19 -0400
+	(envelope-from <leif.lindholm@arm.com>) id 1TQGpC-0001F0-Nt
+	for grub-devel@gnu.org; Mon, 22 Oct 2012 08:09:48 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <leif.lindholm@arm.com>) id 1TQFzL-0004jj-Qv
-	for grub-devel@gnu.org; Mon, 22 Oct 2012 07:16:09 -0400
-Received: from service87.mimecast.com ([91.220.42.44]:36827)
+	(envelope-from <leif.lindholm@arm.com>) id 1TQGp6-00045Y-K6
+	for grub-devel@gnu.org; Mon, 22 Oct 2012 08:09:42 -0400
+Received: from service87.mimecast.com ([91.220.42.44]:54690)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@arm.com>) id 1TQFzL-0004jU-Ib
-	for grub-devel@gnu.org; Mon, 22 Oct 2012 07:16:07 -0400
-Received: from cam-owa2.Emea.Arm.com (fw-tnat.cambridge.arm.com
-	[217.140.96.21]) by service87.mimecast.com;
-	Mon, 22 Oct 2012 12:16:05 +0100
-Received: from [10.1.69.77] ([10.1.255.212]) by cam-owa2.Emea.Arm.com with
-	Microsoft SMTPSVC(6.0.3790.3959); Mon, 22 Oct 2012 12:16:03 +0100
-Message-ID: <50852AF0.8090609@arm.com>
-Date: Mon, 22 Oct 2012 12:16:00 +0100
+	(envelope-from <leif.lindholm@arm.com>) id 1TQGp6-00045E-9T
+	for grub-devel@gnu.org; Mon, 22 Oct 2012 08:09:36 -0400
+Received: from emea-cam-gw1.Emea.Arm.com (fw-tnat.cambridge.arm.com
+	[217.140.96.21]) (Using TLS) by service87.mimecast.com; Mon, 22 Oct 2012
+	13:09:34 +0100
+Received: from [10.1.69.77] (10.1.2.13) by emea-cam-gw1.Emea.Arm.com
+	(10.1.248.203) with Microsoft SMTP Server id 8.2.254.0; Mon, 22 Oct 2012
+	13:09:31 +0100
+Message-ID: <50853779.5020107@arm.com>
+Date: Mon, 22 Oct 2012 13:09:29 +0100
 From: Leif Lindholm <leif.lindholm@arm.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
 	rv:15.0) Gecko/20120827 Thunderbird/15.0
 MIME-Version: 1.0
 To: grub-devel@gnu.org
-Subject: Re: GRUB port for ARMv7-A U-Boot
-References: <5081a0b0.0a4a340a.1cd2.ffffb04aSMTPIN_ADDED@mx.google.com>
-	<5081A5ED.1080003@gmail.com>
-In-Reply-To: <5081A5ED.1080003@gmail.com>
-X-OriginalArrivalTime: 22 Oct 2012 11:16:03.0201 (UTC)
-	FILETIME=[9F650710:01CDB046]
-X-MC-Unique: 112102212160503301
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
+Subject: [PATCH] update ARM definitions in elf.h
+X-MC-Unique: 112102213093409001
+Content-Type: multipart/mixed; boundary="------------010301090402050706090008"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
 X-Received-From: 91.220.42.44
 X-BeenThere: grub-devel@gnu.org
@@ -47,73 +42,150 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 22 Oct 2012 11:16:19 -0000
+X-List-Received-Date: Mon, 22 Oct 2012 12:09:49 -0000
 
-On 10/19/12 20:11, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
-> On 19.10.2012 20:47, Leif Lindholm wrote:
->> libfdt is dual-licensed, GPLv2+/BSD, and the copyright belongs to David
->> Gibson <dwg@au1.ibm.com>. I have a patch against the libfdt included in
->> http://jdl.com/software/dtc-v1.3.0.tgz that makes it build under GRUB.
->
-> I'd prefer rather without libfdt and share more code with openfirmware
-> since it's similar brain damage.
+--------------010301090402050706090008
+Content-Type: text/plain; charset=WINDOWS-1252; format=flowed
+Content-Transfer-Encoding: quoted-printable
 
-I would agree, but the current openfirmware code is very
-openfirmware-specific, and the devicetree code is not separated from the re=
-st.
+Updated definitions imported from binutils-2.22 include/elf/arm.h.
+--------------010301090402050706090008
+Content-Type: text/x-patch; name=grub-arm-elf-h-update.patch
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: attachment; filename="grub-arm-elf-h-update.patch"
 
-If they should be shared, would it not make sense to use libfdt for both?
-Openfirmware code would likely need to change anyway, and it would look a b=
-it
-confusing to insert calls to grub_ieee1275_finddevice() in the U-Boot code.
+=3D=3D=3D modified file 'include/grub/elf.h'
+--- include/grub/elf.h=092012-06-18 19:09:57 +0000
++++ include/grub/elf.h=092012-10-22 11:52:03 +0000
+@@ -145,6 +145,7 @@
+ #define ELFOSABI_TRU64=09=0910=09/* Compaq TRU64 UNIX.  */
+ #define ELFOSABI_MODESTO=0911=09/* Novell Modesto.  */
+ #define ELFOSABI_OPENBSD=0912=09/* OpenBSD.  */
++#define ELFOSABI_ARM_AEABI=0964=09/* ARM EABI */
+ #define ELFOSABI_ARM=09=0997=09/* ARM */
+ #define ELFOSABI_STANDALONE=09255=09/* Standalone (embedded) application *=
+/
+=20
+@@ -2005,15 +2006,18 @@
+ /* ARM specific declarations */
+=20
+ /* Processor specific flags for the ELF header e_flags field.  */
+-#define EF_ARM_RELEXEC     0x01
+-#define EF_ARM_HASENTRY    0x02
+-#define EF_ARM_INTERWORK   0x04
+-#define EF_ARM_APCS_26     0x08
+-#define EF_ARM_APCS_FLOAT  0x10
+-#define EF_ARM_PIC         0x20
+-#define EF_ARM_ALIGN8      0x40=09=09/* 8-bit structure alignment is in us=
+e */
+-#define EF_ARM_NEW_ABI     0x80
+-#define EF_ARM_OLD_ABI     0x100
++#define EF_ARM_RELEXEC     =090x01
++#define EF_ARM_HASENTRY    =090x02
++#define EF_ARM_INTERWORK   =090x04
++#define EF_ARM_APCS_26     =090x08
++#define EF_ARM_APCS_FLOAT  =090x10
++#define EF_ARM_PIC         =090x20
++#define EF_ARM_ALIGN8      =090x40 /* 8-bit structure alignment is in use =
+*/
++#define EF_ARM_NEW_ABI     =090x80
++#define EF_ARM_OLD_ABI     =090x100
++#define EF_ARM_SOFT_FLOAT=090x200
++#define EF_ARM_VFP_FLOAT=090x400
++#define EF_ARM_MAVERICK_FLOAT=090x800
+=20
+ /* Other constants defined in the ARM ELF spec. version B-01.  */
+ /* NB. These conflict with values defined above.  */
+@@ -2022,13 +2026,21 @@
+ #define EF_ARM_MAPSYMSFIRST=090x10
+ #define EF_ARM_EABIMASK=09=090XFF000000
+=20
++/* Constants defined in AAELF.  */
++#define EF_ARM_BE8=09    0x00800000
++#define EF_ARM_LE8=09    0x00400000
++
+ #define EF_ARM_EABI_VERSION(flags) ((flags) & EF_ARM_EABIMASK)
+ #define EF_ARM_EABI_UNKNOWN  0x00000000
+ #define EF_ARM_EABI_VER1     0x01000000
+ #define EF_ARM_EABI_VER2     0x02000000
++#define EF_ARM_EABI_VER3     0x03000000
++#define EF_ARM_EABI_VER4     0x04000000
++#define EF_ARM_EABI_VER5     0x05000000
+=20
+ /* Additional symbol types for Thumb */
+-#define STT_ARM_TFUNC      0xd
++#define STT_ARM_TFUNC=09     STT_LOPROC /* A Thumb function.  */
++#define STT_ARM_16BIT=09     STT_HIPROC /* A Thumb label.  */
+=20
+ /* ARM-specific values for sh_flags */
+ #define SHF_ARM_ENTRYSECT  0x10000000   /* Section contains an entry point=
+ */
+@@ -2038,6 +2050,17 @@
+ /* ARM-specific program header flags */
+ #define PF_ARM_SB          0x10000000   /* Segment contains the location
+ =09=09=09=09=09   addressed by the static base */
++#define PF_ARM_PI=09   0x20000000   /* Position-independent segment.  */
++#define PF_ARM_ABS=09   0x40000000   /* Absolute segment.  */
++
++/* Processor specific values for the Phdr p_type field.  */
++#define PT_ARM_EXIDX=09=09(PT_LOPROC + 1)=09/* ARM unwind segment.  */
++
++/* Processor specific values for the Shdr sh_type field.  */
++#define SHT_ARM_EXIDX=09=09(SHT_LOPROC + 1) /* ARM unwind section.  */
++#define SHT_ARM_PREEMPTMAP=09(SHT_LOPROC + 2) /* Preemption details.  */
++#define SHT_ARM_ATTRIBUTES=09(SHT_LOPROC + 3) /* ARM attributes section.  =
+*/
++
+=20
+ /* ARM relocs.  */
+ #define R_ARM_NONE=09=090=09/* No reloc */
+@@ -2050,7 +2073,7 @@
+ #define R_ARM_THM_ABS5=09=097
+ #define R_ARM_ABS8=09=098=09/* Direct 8 bit */
+ #define R_ARM_SBREL32=09=099
+-#define R_ARM_THM_PC22=09=0910
++#define R_ARM_THM_CALL=09=0910
+ #define R_ARM_THM_PC8=09=0911
+ #define R_ARM_AMP_VCALL9=0912
+ #define R_ARM_SWI24=09=0913
+@@ -2065,16 +2088,36 @@
+ #define R_ARM_GOTPC=09=0925=09/* 32 bit PC relative offset to GOT */
+ #define R_ARM_GOT32=09=0926=09/* 32 bit GOT entry */
+ #define R_ARM_PLT32=09=0927=09/* 32 bit PLT address */
++#define R_ARM_CALL=09=0928
++#define R_ARM_JUMP24=09=0929
++#define R_ARM_THM_JUMP24=0930
++#define R_ARM_BASE_ABS=09=0931
+ #define R_ARM_ALU_PCREL_7_0=0932
+ #define R_ARM_ALU_PCREL_15_8=0933
+ #define R_ARM_ALU_PCREL_23_15=0934
+ #define R_ARM_LDR_SBREL_11_0=0935
+ #define R_ARM_ALU_SBREL_19_12=0936
+ #define R_ARM_ALU_SBREL_27_20=0937
++#define R_ARM_TLS_GOTDESC=0990
++#define R_ARM_TLS_CALL=09=0991
++#define R_ARM_TLS_DESCSEQ=0992
++#define R_ARM_THM_TLS_CALL=0993
+ #define R_ARM_GNU_VTENTRY=09100
+ #define R_ARM_GNU_VTINHERIT=09101
+ #define R_ARM_THM_PC11=09=09102=09/* thumb unconditional branch */
+ #define R_ARM_THM_PC9=09=09103=09/* thumb conditional branch */
++#define R_ARM_TLS_GD32=09=09104=09/* PC-rel 32 bit for global dynamic
++=09=09=09=09=09   thread local data */
++#define R_ARM_TLS_LDM32=09=09105=09/* PC-rel 32 bit for local dynamic
++=09=09=09=09=09   thread local data */
++#define R_ARM_TLS_LDO32=09=09106=09/* 32 bit offset relative to TLS
++=09=09=09=09=09   block */
++#define R_ARM_TLS_IE32=09=09107=09/* PC-rel 32 bit for GOT entry of
++=09=09=09=09=09   static TLS block offset */
++#define R_ARM_TLS_LE32=09=09108=09/* 32 bit offset relative to static
++=09=09=09=09=09   TLS block */
++#define=09R_ARM_THM_TLS_DESCSEQ=09129
++#define R_ARM_IRELATIVE=09=09160
+ #define R_ARM_RXPC25=09=09249
+ #define R_ARM_RSBREL32=09=09250
+ #define R_ARM_THM_RPC22=09=09251
 
->> The U-Boot API is released under GPLv2+ consists of 3 source files. They
->>  are licensed under GPLv2+. The port also contains a crc32 checker I
->> included from the FreeBSD loader, copyright Gary S. Brown with the
->> statement that "You may use this program, or code or tables extracted
->> from it, as desired without restriction.". The crc32 checker is not
->> strictly speaking required, so could be removed if this poses any
->> problems.
->
-> GRUB already has crc32 from libgcrypt. Could you use it?
-
-I think that is available only as a module? And this is called effectively =
-as
-the first thing in grub_machine_init().
-
-I could simply leave it out for now...
-
->> In addition to this, the port includes libgcc helper functions (aeabi_*)
->> taken from linux/arch/arm/lib, licensed under GPLv2+.
->
-> These should be included at compile time from system libgcc.
-
-Unfortunately, there is a snag with that; arm libgcc also provides the
-__clear_cache function (for cleaning and synchronizing instruction and data
-caches). Calls to this function are generated by the compiler, for
-trampolines, when it encounters nested functions. However, unless building
-with a "bare-metal" cross-compiler, your libgcc implementation will contain=
- a
-system call for performing this privileged operation.
-
-U-Boot has a similar thing in place with CONFIG_PRIVATE_LIBGCC.
-
-All of the scavenged source files are (c) FSF.
-
->> My intent is to set up a public repository on launchpad.net containing
->> my modifications on Monday.
->
-> Could you send the patch here even if it's not finished?
-
-Of course.
-
-I will start with a couple of patches that could probably be included
-regardless of the rest, and follow on with one large patch for the ARM-uboo=
-t
-support, minus libfdt and crc32.
-
-Regards,
-
-Leif
+--------------010301090402050706090008--
 
 
