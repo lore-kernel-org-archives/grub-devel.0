@@ -1,56 +1,40 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1TPIeZ-0005gw-VZ
-	for mharc-grub-devel@gnu.org; Fri, 19 Oct 2012 15:54:43 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:56911)
+	id 1TQFza-0006fa-10
+	for mharc-grub-devel@gnu.org; Mon, 22 Oct 2012 07:16:22 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:41252)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1TPIeX-0005gb-CK
-	for grub-devel@gnu.org; Fri, 19 Oct 2012 15:54:42 -0400
+	(envelope-from <leif.lindholm@arm.com>) id 1TQFzN-0006cs-Te
+	for grub-devel@gnu.org; Mon, 22 Oct 2012 07:16:19 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1TPIeW-0002yv-Cu
-	for grub-devel@gnu.org; Fri, 19 Oct 2012 15:54:41 -0400
-Received: from mail-wg0-f49.google.com ([74.125.82.49]:38435)
+	(envelope-from <leif.lindholm@arm.com>) id 1TQFzL-0004jj-Qv
+	for grub-devel@gnu.org; Mon, 22 Oct 2012 07:16:09 -0400
+Received: from service87.mimecast.com ([91.220.42.44]:36827)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1TPIeW-0002yb-7G
-	for grub-devel@gnu.org; Fri, 19 Oct 2012 15:54:40 -0400
-Received: by mail-wg0-f49.google.com with SMTP id gg4so463726wgb.30
-	for <grub-devel@gnu.org>; Fri, 19 Oct 2012 12:54:39 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	bh=gw4M7CIHJvkqNFlc/EN3/Gjrp63j2toJonEkuosFRhk=;
-	b=n+v6NRIb2B5fiCn71pc4z8xbKP5yfuHWVBXHxOOix76bys5JWnS8oEr/myLWCM1atk
-	SR6iw7pBvMmdF/X0gHNY/d5JlwDtvP9H2qO43VVVIo4XRpUaZg2t63pcOoVCVVmp+yGV
-	I5eZL9WExv1jrA03qU5MHaXggKVjPoO0Hix1ooVFQJGcSDal+LESgX7RRY+hUx5dMgte
-	KzGPlaDfDfF0d9kl+dhWP2IXZQmCdRqHdKP7Dx838Cgr7GNPjoWsFIwvj8uabi5eQcg0
-	2fsrlpPLZG6IKegpupVnDaCp1zCbRSNtO8njaP7LhPFZOWVlcpdJ8jsww+bl9E0mkATS
-	YWiQ==
-Received: by 10.180.93.8 with SMTP id cq8mr5336085wib.16.1350676479207;
-	Fri, 19 Oct 2012 12:54:39 -0700 (PDT)
-Received: from debian.x201.phnet (18-108.78-83.cust.bluewin.ch. [83.78.108.18])
-	by mx.google.com with ESMTPS id ay10sm5226776wib.2.2012.10.19.12.54.35
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Fri, 19 Oct 2012 12:54:37 -0700 (PDT)
-Message-ID: <5081AFF7.7010309@gmail.com>
-Date: Fri, 19 Oct 2012 21:54:31 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
+	(envelope-from <leif.lindholm@arm.com>) id 1TQFzL-0004jU-Ib
+	for grub-devel@gnu.org; Mon, 22 Oct 2012 07:16:07 -0400
+Received: from cam-owa2.Emea.Arm.com (fw-tnat.cambridge.arm.com
+	[217.140.96.21]) by service87.mimecast.com;
+	Mon, 22 Oct 2012 12:16:05 +0100
+Received: from [10.1.69.77] ([10.1.255.212]) by cam-owa2.Emea.Arm.com with
+	Microsoft SMTPSVC(6.0.3790.3959); Mon, 22 Oct 2012 12:16:03 +0100
+Message-ID: <50852AF0.8090609@arm.com>
+Date: Mon, 22 Oct 2012 12:16:00 +0100
+From: Leif Lindholm <leif.lindholm@arm.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:10.0.7) Gecko/20120922 Icedove/10.0.7
+	rv:15.0) Gecko/20120827 Thunderbird/15.0
 MIME-Version: 1.0
 To: grub-devel@gnu.org
 Subject: Re: GRUB port for ARMv7-A U-Boot
-References: <5081a0af.21b4340a.1059.ffffb383SMTPIN_ADDED@mx.google.com>
-	<CAH+uV=y5JtnopfyW4rPRPyNEK1Pu+Q4ohHtnmC5Kefr9tV7EKw@mail.gmail.com>
-	<5081A6BD.3090700@gmail.com>
-	<CAH+uV=ww4=xvGnVREJE153yz0sZYzt_55c8aGthnmGORyg5+nQ@mail.gmail.com>
-In-Reply-To: <CAH+uV=ww4=xvGnVREJE153yz0sZYzt_55c8aGthnmGORyg5+nQ@mail.gmail.com>
-X-Enigmail-Version: 1.4.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig692863D883412120ADCED8D1"
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 74.125.82.49
+References: <5081a0b0.0a4a340a.1cd2.ffffb04aSMTPIN_ADDED@mx.google.com>
+	<5081A5ED.1080003@gmail.com>
+In-Reply-To: <5081A5ED.1080003@gmail.com>
+X-OriginalArrivalTime: 22 Oct 2012 11:16:03.0201 (UTC)
+	FILETIME=[9F650710:01CDB046]
+X-MC-Unique: 112102212160503301
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6 (newer, 3)
+X-Received-From: 91.220.42.44
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,54 +47,73 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 19 Oct 2012 19:54:42 -0000
+X-List-Received-Date: Mon, 22 Oct 2012 11:16:19 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig692863D883412120ADCED8D1
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+On 10/19/12 20:11, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
+> On 19.10.2012 20:47, Leif Lindholm wrote:
+>> libfdt is dual-licensed, GPLv2+/BSD, and the copyright belongs to David
+>> Gibson <dwg@au1.ibm.com>. I have a patch against the libfdt included in
+>> http://jdl.com/software/dtc-v1.3.0.tgz that makes it build under GRUB.
+>
+> I'd prefer rather without libfdt and share more code with openfirmware
+> since it's similar brain damage.
 
-On 19.10.2012 21:49, Adam Hunston wrote:
+I would agree, but the current openfirmware code is very
+openfirmware-specific, and the devicetree code is not separated from the re=
+st.
 
-> I did state I was lost when it came to various licenses,
+If they should be shared, would it not make sense to use libfdt for both?
+Openfirmware code would likely need to change anyway, and it would look a b=
+it
+confusing to insert calls to grub_ieee1275_finddevice() in the U-Boot code.
 
+>> The U-Boot API is released under GPLv2+ consists of 3 source files. They
+>>  are licensed under GPLv2+. The port also contains a crc32 checker I
+>> included from the FreeBSD loader, copyright Gary S. Brown with the
+>> statement that "You may use this program, or code or tables extracted
+>> from it, as desired without restriction.". The crc32 checker is not
+>> strictly speaking required, so could be removed if this poses any
+>> problems.
+>
+> GRUB already has crc32 from libgcrypt. Could you use it?
 
-Then please avoid statements which may mislead others into breaking
-licenses.
+I think that is available only as a module? And this is called effectively =
+as
+the first thing in grub_machine_init().
 
-> and ARM was
-> generic in my question as grub is a unified bootloader, so the differen=
+I could simply leave it out for now...
+
+>> In addition to this, the port includes libgcc helper functions (aeabi_*)
+>> taken from linux/arch/arm/lib, licensed under GPLv2+.
+>
+> These should be included at compile time from system libgcc.
+
+Unfortunately, there is a snag with that; arm libgcc also provides the
+__clear_cache function (for cleaning and synchronizing instruction and data
+caches). Calls to this function are generated by the compiler, for
+trampolines, when it encounters nested functions. However, unless building
+with a "bare-metal" cross-compiler, your libgcc implementation will contain=
+ a
+system call for performing this privileged operation.
+
+U-Boot has a similar thing in place with CONFIG_PRIVATE_LIBGCC.
+
+All of the scavenged source files are (c) FSF.
+
+>> My intent is to set up a public repository on launchpad.net containing
+>> my modifications on Monday.
+>
+> Could you send the patch here even if it's not finished?
+
+Of course.
+
+I will start with a couple of patches that could probably be included
+regardless of the rest, and follow on with one large patch for the ARM-uboo=
 t
-> ARM versions on devices was implied intrinsically.
->=20
+support, minus libfdt and crc32.
 
-Some platform-specific code is necessary for every platform. You need to
-port to every platform you want GRUB to work on. You can't just "port to
-all ARMs".
+Regards,
 
-> As you are interested in specificity, the device I am working on as a
-> testbed has the following specifications:
->=20
+Leif
 
-This is just CPU specs which are useless to determine platform.
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
-
-
---------------enig692863D883412120ADCED8D1
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.12 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iF4EAREKAAYFAlCBr/gACgkQNak7dOguQgktmQD/ZzS4xSN/MhjSU0dikFpX/O38
-jwyA5AjJMWk0U2i2SV4A/37aCPXvtBLQirvSpgBJYMWFRIZyl45bagRrAy1Oenq7
-=53nD
------END PGP SIGNATURE-----
-
---------------enig692863D883412120ADCED8D1--
 
