@@ -1,51 +1,45 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1TRQLz-00058l-QU
-	for mharc-grub-devel@gnu.org; Thu, 25 Oct 2012 12:32:19 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:35891)
+	id 1TSMRa-0001le-5s
+	for mharc-grub-devel@gnu.org; Sun, 28 Oct 2012 02:33:58 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:58478)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <petteri.pasila@gmail.com>) id 1TRQLx-00058Z-0o
-	for grub-devel@gnu.org; Thu, 25 Oct 2012 12:32:17 -0400
+	(envelope-from <james.dutton@gmail.com>) id 1TSMRX-0001lR-WD
+	for grub-devel@gnu.org; Sun, 28 Oct 2012 02:33:56 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <petteri.pasila@gmail.com>) id 1TRQLs-0005DR-Av
-	for grub-devel@gnu.org; Thu, 25 Oct 2012 12:32:16 -0400
-Received: from mail-bk0-f41.google.com ([209.85.214.41]:56968)
+	(envelope-from <james.dutton@gmail.com>) id 1TSMRX-0001aE-2w
+	for grub-devel@gnu.org; Sun, 28 Oct 2012 02:33:55 -0400
+Received: from mail-ee0-f41.google.com ([74.125.83.41]:64430)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <petteri.pasila@gmail.com>) id 1TRQLs-0005DN-4i
-	for grub-devel@gnu.org; Thu, 25 Oct 2012 12:32:12 -0400
-Received: by mail-bk0-f41.google.com with SMTP id jm1so902731bkc.0
-	for <grub-devel@gnu.org>; Thu, 25 Oct 2012 09:32:11 -0700 (PDT)
+	(envelope-from <james.dutton@gmail.com>) id 1TSMRW-0001YC-S8
+	for grub-devel@gnu.org; Sun, 28 Oct 2012 02:33:55 -0400
+Received: by mail-ee0-f41.google.com with SMTP id c4so1909949eek.0
+	for <grub-devel@gnu.org>; Sat, 27 Oct 2012 23:33:53 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	bh=Ii4BRHfpLaSwmbAfy3kkQnBdjxnBGLxkd7H7UP7y108=;
-	b=tI3T09cBd6kY9KT3P5iG/xRaLYylkGlwxLgcpjLioRrSTtXcu437hNbbP4ZIc72wxG
-	wH4Xz5Lo1Ym8Fhm4JxHLq2XjEgpxCJiSIhzcyBQKE2rx7UQXlPLlTQB8wO5YNXsy2R0P
-	RKUVEZNCQEmuBH2DWCvrw9DHaoUXvjTA6jfAhustm7ViIqV4Cl9g/QT9j61AnvfoCjb5
-	Gqt2nj6kCGv5wdADIWJTwqe5yHQs4yeHrBfRMLT/0QkIoFgQrxa2VsBq2nHx599M7GaW
-	XEu4EAAhHr0eXF08rSXUhhejwm92BtU5tX41sdi4/9dMcru28GpaLV5BFmi7M0oVl0bP
-	Cr5A==
-Received: by 10.112.48.133 with SMTP id l5mr7999535lbn.53.1351182731143;
-	Thu, 25 Oct 2012 09:32:11 -0700 (PDT)
-Received: from [192.168.100.20] (a91-154-13-129.elisa-laajakaista.fi.
-	[91.154.13.129])
-	by mx.google.com with ESMTPS id j9sm6023612lbk.17.2012.10.25.09.32.09
-	(version=SSLv3 cipher=OTHER); Thu, 25 Oct 2012 09:32:10 -0700 (PDT)
-Message-ID: <50896988.9070600@gmail.com>
-Date: Thu, 25 Oct 2012 19:32:08 +0300
-From: Petteri Pasila <petteri.pasila@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:16.0) Gecko/20121012 Thunderbird/16.0.1
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type; bh=m4HLkO+2hW51ayOvOr9X8dd1ijD3PPDQakm5ClZi9/o=;
+	b=IpX3msvCQzezBygCA8Qy03Ytcg5VmyD0LSTKCssrvZ4rBZePM0ihM+IWGbcyopYU0Z
+	l/MDx+S3pSTToR2vG83FRIJJvS0LOzxs+RSo9fVuf/JdAijwebkhQYdD5ZMyc5p5po0j
+	2sZItqTtRlP1dgPMoH9qHPZ5owLhgSk4uQSJ2qMUz4jVdvjR+WkI93bjrV7ELPLuv3ci
+	2bY0o+lnLcdo5K8wGNGlk6Yac598F+zN0F86ue8LWO2zDBJcierkkCFEz4oHugNhKd+p
+	rbFy5XHKP0U4gi3rR3PKPESqz+ZJeobdrXBkOhoRlPM7eXkDz4kDDQZC6GpUyNEe3kwv
+	pvfA==
 MIME-Version: 1.0
+Received: by 10.14.173.67 with SMTP id u43mr49103862eel.27.1351406033438; Sat,
+	27 Oct 2012 23:33:53 -0700 (PDT)
+Received: by 10.223.4.142 with HTTP; Sat, 27 Oct 2012 23:33:53 -0700 (PDT)
+Received: by 10.223.4.142 with HTTP; Sat, 27 Oct 2012 23:33:53 -0700 (PDT)
+In-Reply-To: <COL111-W5918EC97EB7D012F60EC1890AD0@phx.gbl>
+References: <5hafxin601eeac13md39jisn.1347194040233@email.android.com>
+	<COL111-W5918EC97EB7D012F60EC1890AD0@phx.gbl>
+Date: Sun, 28 Oct 2012 06:33:53 +0000
+Message-ID: <CAAMvbhFz+LsuQgH74RZEpG40q9Ow0fC=+NUAkzjn_1G7BUYqYw@mail.gmail.com>
+Subject: RE: RE : Full Disk Encryption (including
+From: James Courtier-Dutton <james.dutton@gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: Number shortcuts in boot menu?
-References: <50894E52.7080206@gmail.com>
-	<1351181519.1726.0.camel@opensuse.site>
-In-Reply-To: <1351181519.1726.0.camel@opensuse.site>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/alternative; boundary=047d7b621fba92084804cd18bc1d
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 209.85.214.41
+X-Received-From: 74.125.83.41
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -58,16 +52,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 25 Oct 2012 16:32:18 -0000
+X-List-Received-Date: Sun, 28 Oct 2012 06:33:56 -0000
 
-On 10/25/12 19:11, Andrey Borzenkov wrote:
-> В Чт., 25/10/2012 в 17:36 +0300, Petteri Pasila пишет:
->> Hey,
->>
->> Just came to my mind the other day and it doesn't seem like this has
->> already been suggested/rejected at some point.
->>
-> menuentry --hotkey=1 ...
+--047d7b621fba92084804cd18bc1d
+Content-Type: text/plain; charset=UTF-8
 
-Coolness!
+>
+> Once again, thanks for any help. Pardon any newbie mistakes I may be
+making. It's a learning experience for me and I am hoping this would be a
+good exercise in understanding how it all works.
+>
+my guess is this is one of two things:
+1) the initramfs does not have the correct usb drivers to see the device at
+boot time.
+2) the device id you are using is wrong.
+
+--047d7b621fba92084804cd18bc1d
+Content-Type: text/html; charset=UTF-8
+
+<p><br>
+&gt;<br>
+&gt; Once again, thanks for any help. Pardon any newbie mistakes I may be making. It&#39;s a learning experience for me and I am hoping this would be a good exercise in understanding how it all works.<br>
+&gt;<br>
+my guess is this is one of two things:<br>
+1) the initramfs does not have the correct usb drivers to see the device at boot time.<br>
+2) the device id you are using is wrong.<br>
+</p>
+
+--047d7b621fba92084804cd18bc1d--
 
