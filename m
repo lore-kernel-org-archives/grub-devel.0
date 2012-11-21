@@ -1,46 +1,47 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Tb0WS-00033E-9a
-	for mharc-grub-devel@gnu.org; Tue, 20 Nov 2012 21:58:44 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:42013)
+	id 1TbHlu-000801-MW
+	for mharc-grub-devel@gnu.org; Wed, 21 Nov 2012 16:23:50 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:35376)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Tb0WP-00032k-II
-	for grub-devel@gnu.org; Tue, 20 Nov 2012 21:58:42 -0500
+	(envelope-from <psusi@ubuntu.com>) id 1TbHls-0007zE-FW
+	for grub-devel@gnu.org; Wed, 21 Nov 2012 16:23:49 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Tb0WO-0004sB-AJ
-	for grub-devel@gnu.org; Tue, 20 Nov 2012 21:58:41 -0500
-Received: from mail-lb0-f169.google.com ([209.85.217.169]:52565)
+	(envelope-from <psusi@ubuntu.com>) id 1TbHlr-0002Fe-Cw
+	for grub-devel@gnu.org; Wed, 21 Nov 2012 16:23:48 -0500
+Received: from cdptpa-omtalb.mail.rr.com ([75.180.132.120]:60787)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Tb0WO-0004rx-12
-	for grub-devel@gnu.org; Tue, 20 Nov 2012 21:58:40 -0500
-Received: by mail-lb0-f169.google.com with SMTP id gk1so5717131lbb.0
-	for <grub-devel@gnu.org>; Tue, 20 Nov 2012 18:58:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:subject:message-id:x-mailer:mime-version:content-type
-	:content-transfer-encoding;
-	bh=fPoqclSQJg+DAjSA8c/OGVtl1RfYJtEAFKb7IJOXAfw=;
-	b=l4wJnD4c2s3E4q+sUMF0SXWgynbW168AG9sZfnGqPa5C4NMmxN9KyJag3cYOVqRYAm
-	lRdaYmkicyDCKLq/U3QKs16Kjq5CERixpdp9JMtlALTRHOuIEqRqJUCfGMhs3sSkU+el
-	5QWRA1TjTRqNso9uBtN9hPs89PzceylUmxNxmFhVy4XG19VJAS/9eLKlF2xHYgvshuuP
-	kvtfSO57kpqHQ5W+kHOE7q4+PuH5TynbBTX9U8djhikmC+sLBQ/Wi/aBgs5u+2d8ZgoI
-	OjNm+KV+Tp5YPvAyXXPDsc/HyDmiyTRJfn61g45QZx7oybliGivo6YzmQiSZrXmRHF7g
-	O4xQ==
-Received: by 10.152.106.237 with SMTP id gx13mr16112886lab.46.1353466717706;
-	Tue, 20 Nov 2012 18:58:37 -0800 (PST)
-Received: from opensuse.site (ppp83-237-28-2.pppoe.mtu-net.ru. [83.237.28.2])
-	by mx.google.com with ESMTPS id
-	hu6sm5467980lab.13.2012.11.20.18.58.35 (version=SSLv3 cipher=OTHER);
-	Tue, 20 Nov 2012 18:58:36 -0800 (PST)
-Date: Wed, 21 Nov 2012 06:58:33 +0400
-From: Andrey Borzenkov <arvidjaar@gmail.com>
-To: grub-devel@gnu.org
-Subject: Should LDM check be less aggressive?
-Message-ID: <20121121065833.7497e7e8@opensuse.site>
-X-Mailer: Claws Mail 3.8.1 (GTK+ 2.24.10; x86_64-suse-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+	(envelope-from <psusi@ubuntu.com>) id 1TbHlr-0002FX-8r
+	for grub-devel@gnu.org; Wed, 21 Nov 2012 16:23:47 -0500
+X-Authority-Analysis: v=2.0 cv=GZOVbHrL c=1 sm=0 a=/DbS/tiKggfTkRRHPZEB4g==:17
+	a=Qsx_du5GiBkA:10 a=1I5aD5_xVbAA:10 a=kbIWSPy-SZQA:10
+	a=S1A5HrydsesA:10 a=8nJEP1OIZ-IA:10 a=fxJcL_dCAAAA:8
+	a=N4gRs9jz_JEA:10 a=danhDmx_AAAA:8 a=QfKxxUxMAAAA:8
+	a=hq81g68AGuxr1uudoCYA:9 a=wPNLvfGTeEIA:10
+	a=/DbS/tiKggfTkRRHPZEB4g==:117
+X-Cloudmark-Score: 0
+X-Authenticated-User: 
+X-Originating-IP: 67.78.168.186
+Received: from [67.78.168.186] ([67.78.168.186:49444] helo=[10.1.1.235])
+	by cdptpa-oedge04.mail.rr.com (envelope-from <psusi@ubuntu.com>)
+	(ecelerity 2.2.3.46 r()) with ESMTP
+	id 18/37-20885-1664DA05; Wed, 21 Nov 2012 21:23:46 +0000
+Message-ID: <50AD4661.8080408@ubuntu.com>
+Date: Wed, 21 Nov 2012 16:23:45 -0500
+From: Phillip Susi <psusi@ubuntu.com>
+User-Agent: Mozilla/5.0 (Windows NT 6.1;
+	rv:16.0) Gecko/20121026 Thunderbird/16.0.2
+MIME-Version: 1.0
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: Should LDM check be less aggressive?
+References: <20121121065833.7497e7e8@opensuse.site>
+In-Reply-To: <20121121065833.7497e7e8@opensuse.site>
+X-Enigmail-Version: 1.4.6
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
-X-Received-From: 209.85.217.169
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 75.180.132.120
+Cc: Andrey Borzenkov <arvidjaar@gmail.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -53,145 +54,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 21 Nov 2012 02:58:42 -0000
+X-List-Received-Date: Wed, 21 Nov 2012 21:23:49 -0000
 
-There are multiple reports of GRUB2 refusing to install on disk which
-was used for LDM in the past. Example is:
-https://bugs.launchpad.net/ubuntu/+source/grub2/+bug/1061255
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA1
 
-I tested behavior of Windows and Linux on a disk with valid LDM
-signature but manually modified partition table. Both ignore LDM labels
-if disk does not contain SFS partition (0x42) and treat is as pure MBR
-disk. This differs from GRUB2 behavior which always checks for LDM
-label whether SFS partition exists or not.
+On 11/20/2012 9:58 PM, Andrey Borzenkov wrote:
+> There are multiple reports of GRUB2 refusing to install on disk
+> which was used for LDM in the past. Example is: 
+> https://bugs.launchpad.net/ubuntu/+source/grub2/+bug/1061255
+> 
+> I tested behavior of Windows and Linux on a disk with valid LDM 
+> signature but manually modified partition table. Both ignore LDM
+> labels if disk does not contain SFS partition (0x42) and treat is
+> as pure MBR disk. This differs from GRUB2 behavior which always
+> checks for LDM label whether SFS partition exists or not.
+> 
+> Would the following be appropriate? It adds additional check for 
+> partition 0x42 before checking for LDM labels.
 
-Would the following be appropriate? It adds additional check for
-partition 0x42 before checking for LDM labels.
+Looks nice to me.  The kernel has this requirement so grub should as well.
 
--andrey
 
-Index: grub-2.00/grub-core/disk/ldm.c
-===================================================================
---- grub-2.00.orig/grub-core/disk/ldm.c
-+++ grub-2.00/grub-core/disk/ldm.c
-@@ -22,6 +22,7 @@
- #include <grub/err.h>
- #include <grub/misc.h>
- #include <grub/diskfilter.h>
-+#include <grub/msdos_partition.h>
- #include <grub/gpt_partition.h>
- #include <grub/i18n.h>
- 
-@@ -103,6 +104,34 @@ read_int (grub_uint8_t *in, grub_size_t
-   return ret;
- }
- 
-+static int
-+msdos_has_ldm_partition (grub_disk_t dsk)
-+{
-+  grub_err_t err;
-+  int has_sfs = 0;
-+  auto int hook (grub_disk_t disk, const grub_partition_t p);
-+  int hook (grub_disk_t disk __attribute__ ((unused)), const grub_partition_t p)
-+  {
-+    if (p->number >= 4)
-+      return 1;
-+    if (p->msdostype == GRUB_PC_PARTITION_TYPE_SFS)
-+      {
-+	has_sfs = 1;
-+	return 1;
-+      }
-+    return 0;
-+  }
-+
-+  err = grub_partition_msdos_iterate (dsk, hook);
-+  if (err)
-+    {
-+      grub_errno = GRUB_ERR_NONE;
-+      return 0;
-+    }
-+
-+  return has_sfs;
-+}
-+
- static const grub_gpt_part_type_t ldm_type = GRUB_GPT_PARTITION_TYPE_LDM;
- 
- static grub_disk_addr_t
-@@ -756,17 +785,20 @@ grub_ldm_detect (grub_disk_t disk,
- 
-   {
-     int i;
-+    int has_sfs = msdos_has_ldm_partition (disk);
-     for (i = 0; i < 3; i++)
-       {
- 	grub_disk_addr_t sector = LDM_LABEL_SECTOR;
- 	switch (i)
- 	  {
- 	  case 0:
-+	    if (!has_sfs)
-+	      continue;
- 	    sector = LDM_LABEL_SECTOR;
- 	    break;
- 	  case 1:
- 	    /* LDM is never inside a partition.  */
--	    if (disk->partition)
-+	    if (!has_sfs || disk->partition)
- 	      continue;
- 	    sector = grub_disk_get_size (disk);
- 	    if (sector == GRUB_DISK_SIZE_UNKNOWN)
-@@ -867,6 +899,7 @@ int
- grub_util_is_ldm (grub_disk_t disk)
- {
-   int i;
-+  int has_sfs = msdos_has_ldm_partition (disk);
-   for (i = 0; i < 3; i++)
-     {
-       grub_disk_addr_t sector = LDM_LABEL_SECTOR;
-@@ -876,11 +909,13 @@ grub_util_is_ldm (grub_disk_t disk)
-       switch (i)
- 	{
- 	case 0:
-+	  if (!has_sfs)
-+	    continue;
- 	  sector = LDM_LABEL_SECTOR;
- 	  break;
- 	case 1:
- 	  /* LDM is never inside a partition.  */
--	  if (disk->partition)
-+	  if (!has_sfs || disk->partition)
- 	    continue;
- 	  sector = grub_disk_get_size (disk);
- 	  if (sector == GRUB_DISK_SIZE_UNKNOWN)
-Index: grub-2.00/include/grub/msdos_partition.h
-===================================================================
---- grub-2.00.orig/include/grub/msdos_partition.h
-+++ grub-2.00/include/grub/msdos_partition.h
-@@ -43,6 +43,7 @@
- #define GRUB_PC_PARTITION_TYPE_FAT16_LBA	0xe
- #define GRUB_PC_PARTITION_TYPE_WIN95_EXTENDED	0xf
- #define GRUB_PC_PARTITION_TYPE_PLAN9            0x39
-+#define GRUB_PC_PARTITION_TYPE_SFS		0x42
- #define GRUB_PC_PARTITION_TYPE_EZD		0x55
- #define GRUB_PC_PARTITION_TYPE_MINIX		0x80
- #define GRUB_PC_PARTITION_TYPE_LINUX_MINIX	0x81
-Index: grub-2.00/Makefile.util.def
-===================================================================
---- grub-2.00.orig/Makefile.util.def
-+++ grub-2.00/Makefile.util.def
-@@ -32,6 +32,7 @@ library = {
-   common = grub-core/disk/ldm.c;
-   common = grub-core/disk/diskfilter.c;
-   common = grub-core/partmap/gpt.c;
-+  common = grub-core/partmap/msdos.c;
- };
- 
- library = {
-@@ -109,7 +110,6 @@ library = {
-   common = grub-core/partmap/acorn.c;
-   common = grub-core/partmap/amiga.c;
-   common = grub-core/partmap/apple.c;
--  common = grub-core/partmap/msdos.c;
-   common = grub-core/partmap/sun.c;
-   common = grub-core/partmap/plan.c;
-   common = grub-core/partmap/dvh.c;
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2.0.17 (MingW32)
+Comment: Using GnuPG with undefined - http://www.enigmail.net/
+
+iQEcBAEBAgAGBQJQrUZhAAoJEJrBOlT6nu759uEH/RuU97hAKP2GcAHTkKjvcZqg
+Jih1USVExNW/CYzXglXXg8KjYOv7J5xQsj00KZ8LW8f0X+ns76kV1NsrraeJFETI
+repkr9FX55+qvUYzbl7PiykoWnC3RUp+TUzZYotZcfc0j1YraDzhAtNsZmDPfvwq
+n9Ljo0py/HBPrWU6rjE31voVA8tkYOUz6ztldghDT3x+OJI7w5KnXJgXEOYxqVoJ
+Sx9dHsCd/AKO68CwCjVuRHUeQQV1EIlVDKX0ZG21ZM2q79YEJnIChXVSvxbaySRD
+yB6W9BNg7hOtFPkJs9pr81qWu3YE9RwyreOLfgGR4qzPpMBQkGsdEMJqlQytq4k=
+=2Eyx
+-----END PGP SIGNATURE-----
 
