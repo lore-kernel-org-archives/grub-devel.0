@@ -1,53 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Tdgjd-0001Yl-SU
-	for mharc-grub-devel@gnu.org; Wed, 28 Nov 2012 07:27:25 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:38926)
+	id 1Tdh3I-0003u5-Ti
+	for mharc-grub-devel@gnu.org; Wed, 28 Nov 2012 07:47:44 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:47488)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1TdgjS-0001X9-OB
-	for grub-devel@gnu.org; Wed, 28 Nov 2012 07:27:24 -0500
+	(envelope-from <leif.lindholm@arm.com>) id 1Tdh39-0003ti-Am
+	for grub-devel@gnu.org; Wed, 28 Nov 2012 07:47:43 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1TdgjR-0000ki-Dm
-	for grub-devel@gnu.org; Wed, 28 Nov 2012 07:27:14 -0500
-Received: from mail-wg0-f49.google.com ([74.125.82.49]:37669)
+	(envelope-from <leif.lindholm@arm.com>) id 1Tdh34-00066H-4g
+	for grub-devel@gnu.org; Wed, 28 Nov 2012 07:47:35 -0500
+Received: from service88.mimecast.com ([195.130.217.12]:49515)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1TdgjR-0000kX-3v
-	for grub-devel@gnu.org; Wed, 28 Nov 2012 07:27:13 -0500
-Received: by mail-wg0-f49.google.com with SMTP id gg4so2871533wgb.30
-	for <grub-devel@gnu.org>; Wed, 28 Nov 2012 04:27:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	bh=JIaDMRWi7v8qj6dmbrPqzmQn6esW+O8fGqHkRP20sMg=;
-	b=LejooxP9HrkL87Uz4jiVvuviFWec7GiVAquTHC/JG3xdKLaS4dO4ttiDeaWy+JFfwh
-	dAw7QCF2qCYySfiU7s8KWYqotxvtdUhNxiX3M1coCfM16YGc9v4mToa/FA2T8UskRSNc
-	gm9u5WTrUGa7PujiBykoef7EK+h0YU0CDMlI72zL/xAqO/V5DBso0cgf+dtfEGxHbL2z
-	PhyGLsGIvaor4yb3aJSkWePT5PyEzfAHRcrGH3E8fTp7JqDShCuuQZzSKGkZRcfuIDyd
-	QOIt67ruVQeitbf4eAENT4+mztMR/YW7AOPzJLbIDo66bkvP6EjfT+2rQkk78A16ocPv
-	bJ4A==
-Received: by 10.180.103.39 with SMTP id ft7mr28995411wib.15.1354105632380;
-	Wed, 28 Nov 2012 04:27:12 -0800 (PST)
-Received: from debian.x201.phnet (27-233.197-178.cust.bluewin.ch.
-	[178.197.233.27])
-	by mx.google.com with ESMTPS id bd7sm7712182wib.8.2012.11.28.04.27.11
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Wed, 28 Nov 2012 04:27:11 -0800 (PST)
-Message-ID: <50B6031C.4010303@gmail.com>
-Date: Wed, 28 Nov 2012 13:27:08 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
+	(envelope-from <leif.lindholm@arm.com>) id 1Tdh33-00065w-SV
+	for grub-devel@gnu.org; Wed, 28 Nov 2012 07:47:30 -0500
+Received: from emea-cam-gw1.Emea.Arm.com (fw-tnat.cambridge.arm.com
+	[217.140.96.21]) (Using TLS) by service88.mimecast.com; Wed, 28 Nov 2012
+	12:47:26 +0000
+Received: from [10.1.79.61] (10.1.2.13) by emea-cam-gw1.Emea.Arm.com
+	(10.1.248.203) with Microsoft SMTP Server id 8.2.254.0; Wed, 28 Nov 2012
+	12:47:25 +0000
+Message-ID: <50B607DC.50500@arm.com>
+Date: Wed, 28 Nov 2012 12:47:24 +0000
+From: Leif Lindholm <leif.lindholm@arm.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:10.0.9) Gecko/20121014 Icedove/10.0.9
+	rv:16.0) Gecko/20121028 Thunderbird/16.0.2
 MIME-Version: 1.0
-To: grub-devel@gnu.org
+To: The development of GNU GRUB <grub-devel@gnu.org>
 Subject: Re: [PATCH] Typo in types.h
-References: <50B3AA6A.2000001@arm.com>
-In-Reply-To: <50B3AA6A.2000001@arm.com>
-X-Enigmail-Version: 1.4.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enigF83340286EF0B0BB120833BF"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
-X-Received-From: 74.125.82.49
+References: <50B3AA6A.2000001@arm.com> <50B6031C.4010303@gmail.com>
+In-Reply-To: <50B6031C.4010303@gmail.com>
+X-MC-Unique: 112112812472600502
+Content-Type: multipart/mixed; boundary="------------040605030704080204070909"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
+X-Received-From: 195.130.217.12
+Cc: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -60,52 +46,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 28 Nov 2012 12:27:24 -0000
+X-List-Received-Date: Wed, 28 Nov 2012 12:47:43 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigF83340286EF0B0BB120833BF
-Content-Type: text/plain; charset=UTF-8
+--------------040605030704080204070909
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: quoted-printable
 
-On 26.11.2012 18:44, Leif Lindholm wrote:
+On 28/11/12 12:27, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
+> On 26.11.2012 18:44, Leif Lindholm wrote:
+>> & -> &&
+>>
+>> Current version functionally correct, but reads a bit funny.
+>
+> Please add a correct ChangeLog entry.
 
-> & -> &&
->=20
-> Current version functionally correct, but reads a bit funny.
->=20
+Complete patch attached.
 
-Please add a correct ChangeLog entry.
+/
+     Leif
+--------------040605030704080204070909
+Content-Type: text/x-patch; name=types_h.patch
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: attachment; filename="types_h.patch"
 
-> Regards,
->=20
-> Leif
->=20
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+=3D=3D=3D modified file 'ChangeLog'
+--- ChangeLog=092012-10-28 10:55:22 +0000
++++ ChangeLog=092012-11-28 12:42:39 +0000
+@@ -1,3 +1,8 @@
++2012-11-28  Leif Lindholm  <leif.lindholm@arm.com>
++
++        * include/grub/types.h: Fix functionality unaffecting typo in=20
++        GRUB_TARGET_WORDSIZE conditional macro.
++
+ 2012-10-28  Gr=C3=83=C2=A9goire Sutre  <gregoire.sutre@gmail.com>
+=20
+ =09* util/grub.d/10_netbsd.in: Fix tab indentation and make sure
 
+=3D=3D=3D modified file 'include/grub/types.h'
+--- include/grub/types.h=092012-06-07 12:07:02 +0000
++++ include/grub/types.h=092012-11-26 17:40:33 +0000
+@@ -50,7 +50,7 @@
+ # error "This architecture is not supported because sizeof(void *) !=3D 4 =
+and sizeof(void *) !=3D 8"
+ #endif
+=20
+-#if !defined (GRUB_UTIL) & !defined (GRUB_TARGET_WORDSIZE)
++#if !defined (GRUB_UTIL) && !defined (GRUB_TARGET_WORDSIZE)
+ # if GRUB_TARGET_SIZEOF_VOID_P =3D=3D 4
+ #  define GRUB_TARGET_WORDSIZE 32
+ # elif GRUB_TARGET_SIZEOF_VOID_P =3D=3D 8
 
+--------------040605030704080204070909--
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
-
-
---------------enigF83340286EF0B0BB120833BF
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.12 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iF4EAREKAAYFAlC2AxwACgkQNak7dOguQgljuQD/X8g1UaYy4BqRzYN6ntJ6ZcjG
-BWsYZdnqnaPqZAVZ9VwA+QGiXxq8awYGfA5KaSSpwOHLNor1r+6Ggyy69PC3uRbJ
-=2Hs6
------END PGP SIGNATURE-----
-
---------------enigF83340286EF0B0BB120833BF--
 
