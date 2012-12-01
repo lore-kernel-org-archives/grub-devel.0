@@ -1,36 +1,33 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1TetE8-0000U6-9X
-	for mharc-grub-devel@gnu.org; Sat, 01 Dec 2012 14:59:52 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:39815)
+	id 1Tevpu-000311-HO
+	for mharc-grub-devel@gnu.org; Sat, 01 Dec 2012 17:47:02 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:43040)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <legendary_bibo@hotmail.com>) id 1TetE5-0000Tf-Qr
-	for grub-devel@gnu.org; Sat, 01 Dec 2012 14:59:50 -0500
+	(envelope-from <starous@volny.cz>) id 1Tevps-00030m-Q9
+	for grub-devel@gnu.org; Sat, 01 Dec 2012 17:47:01 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <legendary_bibo@hotmail.com>) id 1TetE4-0001eY-Sa
-	for grub-devel@gnu.org; Sat, 01 Dec 2012 14:59:49 -0500
-Received: from col0-omc3-s4.col0.hotmail.com ([65.55.34.142]:8683)
+	(envelope-from <starous@volny.cz>) id 1Tevpr-0008Da-J3
+	for grub-devel@gnu.org; Sat, 01 Dec 2012 17:47:00 -0500
+Received: from smtp.volny.cz ([62.44.29.27]:57249)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <legendary_bibo@hotmail.com>) id 1TetE4-0001eM-MN
-	for grub-devel@gnu.org; Sat, 01 Dec 2012 14:59:48 -0500
-Received: from COL002-W107 ([65.55.34.137]) by col0-omc3-s4.col0.hotmail.com
-	with Microsoft SMTPSVC(6.0.3790.4675); 
-	Sat, 1 Dec 2012 11:59:46 -0800
-Message-ID: <COL002-W107D88D9650E0C496DC06EBFD420@phx.gbl>
-Content-Type: multipart/alternative;
-	boundary="_73b3008c-9ec5-43b6-8c41-e3a7cd875fc0_"
-X-Originating-IP: [75.171.42.192]
-From: Gerard Butler <legendary_bibo@hotmail.com>
-To: "grub-devel@gnu.org" <grub-devel@gnu.org>
-Subject: RE: How can I contribute the patch to the upstream?
-Date: Sat, 1 Dec 2012 12:59:46 -0700
-Importance: Normal
-In-Reply-To: <1395399.J5T1BaS7HD@icedphoenix>
-References: <1395399.J5T1BaS7HD@icedphoenix>
-MIME-Version: 1.0
-X-OriginalArrivalTime: 01 Dec 2012 19:59:46.0522 (UTC)
-	FILETIME=[69AD4BA0:01CDCFFE]
-X-detected-operating-system: by eggs.gnu.org: Windows XP
-X-Received-From: 65.55.34.142
+	(envelope-from <starous@volny.cz>) id 1Tevpr-0008Bj-7t
+	for grub-devel@gnu.org; Sat, 01 Dec 2012 17:46:59 -0500
+Received: from [192.168.6.160] (unknown [193.86.90.90])
+	(using TLSv1 with cipher DHE-RSA-CAMELLIA256-SHA (256/256 bits))
+	(No client certificate requested) (Authenticated sender: starous)
+	by smtp.volny.cz (Postfix) with ESMTPSA id 8E696260A57
+	for <grub-devel@gnu.org>; Sat,  1 Dec 2012 23:46:56 +0100 (CET)
+Subject: [PATCH] Long USB transfers problem
+From: =?UTF-8?Q?Ale=C5=A1?= Nesrsta <starous@volny.cz>
+To: grub-devel@gnu.org
+Content-Type: multipart/mixed; boundary="=-3Fbj4nXy8m12XLWxcwf6"
+Date: Sat, 01 Dec 2012 23:46:49 +0100
+Message-ID: <1354402009.2479.108.camel@pracovna>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.30.3 
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 62.44.29.27
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -43,66 +40,104 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 01 Dec 2012 19:59:50 -0000
+X-List-Received-Date: Sat, 01 Dec 2012 22:47:01 -0000
 
---_73b3008c-9ec5-43b6-8c41-e3a7cd875fc0_
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
 
-Oh wow this is pretty neato. This opens up some new ideas for grub themes.
+--=-3Fbj4nXy8m12XLWxcwf6
+Content-Type: text/plain; charset="ISO-8859-2"
+Content-Transfer-Encoding: 7bit
 
-From: vladimir.testov@rosalab.ru
-To: grub-devel@gnu.org
-Subject: Re: How can I contribute the patch to the upstream?
-Date: Thu=2C 29 Nov 2012 19:41:26 +0400
+Hi,
+I found some USB problem:
 
-You're welcome to add this patch to the upstream.
-=20
-=3D(^_^)=3D
-=20
---=20
-With best regards=2C
-_______________________________
-Vladimir Testov=2C ROSA Laboratory.
-www.rosalab.ru
+Some part of GRUB wants read "long" data block from USB mass storage
+device when GRUB opens USB disk, e.g. when "ls" command is entered first
+time after EHCI/UHCI/OHCI module is loaded.
+"Long" means data block of 0x8000 bytes length - it is not too much
+nowadays :-)
 
-_______________________________________________=0A=
-Grub-devel mailing list=0A=
-Grub-devel@gnu.org=0A=
-https://lists.gnu.org/mailman/listinfo/grub-devel 		 	   		  =
+But:
+Some USB devices have too low limit of bulk data packet size, e.g. 32
+bytes or less - so, in such case the USB driver needs to use lot of
+Transfer Descriptors (TDs) to transfer 32Kbytes of data.
+Unfortunately, number of TDs is limited in GRUB driver(s) - and there is
+not enough TDs in this situation.
+The result is internal error, no data transfer is initiated by driver
+and error code is returned to calling function from usbms.c.
 
---_73b3008c-9ec5-43b6-8c41-e3a7cd875fc0_
-Content-Type: text/html; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+It is vary bad situation: USB device receives CBW command to transfer
+0x8000 bytes - but transfer of data is never started because driver run
+out of TDs...
+Some devices could be automatically recovered from such situation and
+works normally later when GRUB tries read disk by smaller parts.
+But some devices remains confused even if they are reset by USBMS
+specific reset command.
 
-<html>
-<head>
-<style><!--
-.hmmessage P
-{
-margin:0px=3B
-padding:0px
-}
-body.hmmessage
-{
-font-size: 12pt=3B
-font-family:Calibri
-}
---></style></head>
-<body class=3D'hmmessage'><div dir=3D'ltr'>Oh wow this is pretty neato. Thi=
-s opens up some new ideas for grub themes.<br><br><div><div id=3D"SkyDriveP=
-laceholder"></div>From: vladimir.testov@rosalab.ru<br>To: grub-devel@gnu.or=
-g<br>Subject: Re: How can I contribute the patch to the upstream?<br>Date: =
-Thu=2C 29 Nov 2012 19:41:26 +0400<br><br><pre>You're welcome to add this pa=
-tch to the upstream.<br> <br>=3D(^_^)=3D<br> <br>-- <br>With best regards=
-=2C<br>_______________________________<br>Vladimir Testov=2C ROSA Laborator=
-y.<br>www.rosalab.ru<br></pre><br>_________________________________________=
-______=0A=
-Grub-devel mailing list=0A=
-Grub-devel@gnu.org=0A=
-https://lists.gnu.org/mailman/listinfo/grub-devel</div> 		 	   		  </div></=
-body>
-</html>=
+So, I wrote simple experimental patch which splits "long" transfer into
+smaller parts - it looks to solve this issue.
+Patch solves only read transfer - AFAIK GRUB loader is not designed to
+write some data into disk, so there probably never be transfer of "long"
+data block in direction into USB mass storage device.
+Maximal size 2Kbyte of USB data transfer data block (defined in
+usbtrans.h) looks to be more or less optimal value.
 
---_73b3008c-9ec5-43b6-8c41-e3a7cd875fc0_--
+It is probably not critical patch because this situation happens mainly
+if USB device is full speed device - i.e. this problem is related mainly
+to very old USB flash disks or some (older) special mass storage devices
+like GPS devices, cameras, card readers etc. - which will be probably
+never used as boot devices... (but - who knows...)  :-) 
+
+BR,
+Ales
+
+--=-3Fbj4nXy8m12XLWxcwf6
+Content-Disposition: attachment; filename="usb_patch_121201_0"
+Content-Type: text/x-patch; name="usb_patch_121201_0"; charset="ISO-8859-2"
+Content-Transfer-Encoding: 7bit
+
+--- ./grub/include/grub/usbtrans.h	2012-11-11 21:01:57.000000000 +0100
++++ ./grub_patched/include/grub/usbtrans.h	2012-11-30 21:35:11.000000000 +0100
+@@ -19,6 +19,8 @@
+ #ifndef	GRUB_USBTRANS_H
+ #define	GRUB_USBTRANS_H	1
+ 
++#define MAX_USB_TRANSFER_LEN 0x0800
++
+ typedef enum
+   {
+     GRUB_USB_TRANSFER_TYPE_IN,
+--- ./grub/grub-core/bus/usb/usbtrans.c	2012-11-11 21:01:57.000000000 +0100
++++ ./grub_patched/grub-core/bus/usb/usbtrans.c	2012-11-30 22:42:04.000000000 +0100
+@@ -351,11 +351,23 @@ grub_usb_err_t
+ grub_usb_bulk_read (grub_usb_device_t dev,
+ 		    int endpoint, grub_size_t size, char *data)
+ {
+-  grub_size_t actual;
++  grub_size_t actual, transferred;
+   grub_usb_err_t err;
+-  err = grub_usb_bulk_readwrite (dev, endpoint, size, data,
+-				 GRUB_USB_TRANSFER_TYPE_IN, 1000, &actual);
+-  if (!err && actual != size)
++  grub_size_t current_size, position;
++
++  for (position = 0, transferred = 0;
++       position < size; position += MAX_USB_TRANSFER_LEN)
++    {
++      current_size = size - position;
++      if (current_size >= MAX_USB_TRANSFER_LEN)
++	current_size = MAX_USB_TRANSFER_LEN;
++      err = grub_usb_bulk_readwrite (dev, endpoint, current_size,
++              &data[position], GRUB_USB_TRANSFER_TYPE_IN, 1000, &actual);
++      transferred += actual;
++      if (err || (current_size != actual) ) break;
++    }
++
++  if (!err && transferred != size)
+     err = GRUB_USB_ERR_DATA;
+   return err;
+ }
+
+
+--=-3Fbj4nXy8m12XLWxcwf6--
+
 
