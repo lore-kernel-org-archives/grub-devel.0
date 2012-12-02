@@ -1,48 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Tf40y-0002bJ-QR
-	for mharc-grub-devel@gnu.org; Sun, 02 Dec 2012 02:31:00 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:42967)
+	id 1TfCIN-0005s0-92
+	for mharc-grub-devel@gnu.org; Sun, 02 Dec 2012 11:21:31 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:50892)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Tf40x-0002bD-9d
-	for grub-devel@gnu.org; Sun, 02 Dec 2012 02:30:59 -0500
+	(envelope-from <legendary_bibo@hotmail.com>) id 1TfCIL-0005ru-9P
+	for grub-devel@gnu.org; Sun, 02 Dec 2012 11:21:30 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Tf40w-0000bT-6j
-	for grub-devel@gnu.org; Sun, 02 Dec 2012 02:30:59 -0500
-Received: from mail-lb0-f169.google.com ([209.85.217.169]:62992)
+	(envelope-from <legendary_bibo@hotmail.com>) id 1TfCIJ-0000Ss-T9
+	for grub-devel@gnu.org; Sun, 02 Dec 2012 11:21:29 -0500
+Received: from col0-omc3-s4.col0.hotmail.com ([65.55.34.142]:13246)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Tf40v-0000bK-V4
-	for grub-devel@gnu.org; Sun, 02 Dec 2012 02:30:58 -0500
-Received: by mail-lb0-f169.google.com with SMTP id gk1so1649294lbb.0
-	for <grub-devel@gnu.org>; Sat, 01 Dec 2012 23:30:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:cc:subject:message-id:in-reply-to:references:x-mailer
-	:mime-version:content-type:content-transfer-encoding;
-	bh=MHDL3FX2HNrl0dRyoYrnM8skYz1VvFV3wlM/gixrGqU=;
-	b=y4bhcYhf98AaCNC7OOiSUBtOVZ8YIEwCoLXCWqoWaEaeKVGo91I92NyfcKqtmsNvFj
-	1964iRVb64nRd6aOMrXLQy80IxgqxgsEsYUsRR/q8yt0STg+I9QFEPVqF+UdLZJX8C3M
-	eCBMuB4S4j7MgFH2/jomuBNocaGwECRvR4DeDUSGHOUHmMx5mZoCKVo9bh56VxxjoyK6
-	cnZoot0+tnv9PyyjhPexiIOmoeTdKOuC9xagQVKHLq9e930X5kTT8Yt2nx8RGUshZq1d
-	DRryCL5dEUizdJdFz3FWs02mpLIdrewVlgmU5gSNf2rN7Sj1J1u3XMcsEDnjcExS+/1c
-	L+2w==
-Received: by 10.152.108.48 with SMTP id hh16mr5968016lab.25.1354433456693;
-	Sat, 01 Dec 2012 23:30:56 -0800 (PST)
-Received: from opensuse.site (ppp91-78-198-46.pppoe.mtu-net.ru. [91.78.198.46])
-	by mx.google.com with ESMTPS id p9sm3883265lbc.3.2012.12.01.23.30.54
-	(version=SSLv3 cipher=OTHER); Sat, 01 Dec 2012 23:30:55 -0800 (PST)
-Date: Sun, 2 Dec 2012 11:30:52 +0400
-From: Andrey Borzenkov <arvidjaar@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: Weird theme issue when using an image object
-Message-ID: <20121202113052.04b46ead@opensuse.site>
-In-Reply-To: <COL002-W4753C66EEC2F38351B5CBAFD410@phx.gbl>
-References: <COL002-W4753C66EEC2F38351B5CBAFD410@phx.gbl>
-X-Mailer: Claws Mail 3.8.1 (GTK+ 2.24.10; x86_64-suse-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=KOI8-R
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
-X-Received-From: 209.85.217.169
-Cc: legendary_bibo@hotmail.com
+	(envelope-from <legendary_bibo@hotmail.com>) id 1TfCIJ-0000Sf-Mt
+	for grub-devel@gnu.org; Sun, 02 Dec 2012 11:21:27 -0500
+Received: from COL002-W18 ([65.55.34.136]) by col0-omc3-s4.col0.hotmail.com
+	with Microsoft SMTPSVC(6.0.3790.4675); 
+	Sun, 2 Dec 2012 08:21:26 -0800
+Message-ID: <COL002-W180DACD0DA1EE823696181FD410@phx.gbl>
+Content-Type: multipart/alternative;
+	boundary="_8eb38624-72f9-4217-ac14-5a19140563ce_"
+X-Originating-IP: [75.171.42.192]
+From: Gerard Butler <legendary_bibo@hotmail.com>
+To: "grub-devel@gnu.org" <grub-devel@gnu.org>
+Subject: RE: Weird theme issue when using an image object
+Date: Sun, 2 Dec 2012 09:21:26 -0700
+Importance: Normal
+In-Reply-To: <20121202113052.04b46ead@opensuse.site>
+References: <COL002-W4753C66EEC2F38351B5CBAFD410@phx.gbl>,
+	<20121202113052.04b46ead@opensuse.site>
+MIME-Version: 1.0
+X-OriginalArrivalTime: 02 Dec 2012 16:21:26.0429 (UTC)
+	FILETIME=[13D37CD0:01CDD0A9]
+X-detected-operating-system: by eggs.gnu.org: Windows XP
+X-Received-From: 65.55.34.142
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -55,13 +44,82 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 02 Dec 2012 07:31:00 -0000
+X-List-Received-Date: Sun, 02 Dec 2012 16:21:30 -0000
 
-В Sat, 1 Dec 2012 21:39:57 -0700
-Gerard Butler <legendary_bibo@hotmail.com> пишет:
+--_8eb38624-72f9-4217-ac14-5a19140563ce_
+Content-Type: text/plain; charset="koi8-r"
+Content-Transfer-Encoding: quoted-printable
 
-> So I used an image object for the text in my theme and gave it a drop shadow, and when testing the theme at 640x480 every time I moved the selection the image object was getting refreshed in a way where the other image wasn't disappearing so that's why it has that black blobby shadow (I just held down the down arrow key for a few seconds), but at 1600x1200 (and I'm assuming the other resolutions) the image refresh issue didn't occur.
-> I'm using the stock grub from Ubuntu 12.04 so I don't know if this was a bug that was already fixed or not in a later version upstream. 		 	   		  
+Okay=2C here's the theme (it's not complete yet=2C but it's still usable)
+http://db.tt/1MgJRUF7
 
-Providing link to the theme you used may be helpful.
+> Date: Sun=2C 2 Dec 2012 11:30:52 +0400
+> From: arvidjaar@gmail.com
+> To: grub-devel@gnu.org
+> Subject: Re: Weird theme issue when using an image object
+> CC: legendary_bibo@hotmail.com
+>=20
+> =F7 Sat=2C 1 Dec 2012 21:39:57 -0700
+> Gerard Butler <legendary_bibo@hotmail.com> =D0=C9=DB=C5=D4:
+>=20
+> > So I used an image object for the text in my theme and gave it a drop s=
+hadow=2C and when testing the theme at 640x480 every time I moved the selec=
+tion the image object was getting refreshed in a way where the other image =
+wasn't disappearing so that's why it has that black blobby shadow (I just h=
+eld down the down arrow key for a few seconds)=2C but at 1600x1200 (and I'm=
+ assuming the other resolutions) the image refresh issue didn't occur.
+> > I'm using the stock grub from Ubuntu 12.04 so I don't know if this was =
+a bug that was already fixed or not in a later version upstream. 		 	   		 =
+=20
+>=20
+> Providing link to the theme you used may be helpful.
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+ 		 	   		  =
+
+--_8eb38624-72f9-4217-ac14-5a19140563ce_
+Content-Type: text/html; charset="koi8-r"
+Content-Transfer-Encoding: quoted-printable
+
+<html>
+<head>
+<style><!--
+.hmmessage P
+{
+margin:0px=3B
+padding:0px
+}
+body.hmmessage
+{
+font-size: 12pt=3B
+font-family:Calibri
+}
+--></style></head>
+<body class=3D'hmmessage'><div dir=3D'ltr'>Okay=2C here's the theme (it's n=
+ot complete yet=2C but it's still usable)<div><br></div><div><a href=3D"htt=
+p://db.tt/1MgJRUF7">http://db.tt/1MgJRUF7</a><br><br><div><div id=3D"SkyDri=
+vePlaceholder"></div>&gt=3B Date: Sun=2C 2 Dec 2012 11:30:52 +0400<br>&gt=
+=3B From: arvidjaar@gmail.com<br>&gt=3B To: grub-devel@gnu.org<br>&gt=3B Su=
+bject: Re: Weird theme issue when using an image object<br>&gt=3B CC: legen=
+dary_bibo@hotmail.com<br>&gt=3B <br>&gt=3B =F7 Sat=2C 1 Dec 2012 21:39:57 -=
+0700<br>&gt=3B Gerard Butler &lt=3Blegendary_bibo@hotmail.com&gt=3B =D0=C9=
+=DB=C5=D4:<br>&gt=3B <br>&gt=3B &gt=3B So I used an image object for the te=
+xt in my theme and gave it a drop shadow=2C and when testing the theme at 6=
+40x480 every time I moved the selection the image object was getting refres=
+hed in a way where the other image wasn't disappearing so that's why it has=
+ that black blobby shadow (I just held down the down arrow key for a few se=
+conds)=2C but at 1600x1200 (and I'm assuming the other resolutions) the ima=
+ge refresh issue didn't occur.<br>&gt=3B &gt=3B I'm using the stock grub fr=
+om Ubuntu 12.04 so I don't know if this was a bug that was already fixed or=
+ not in a later version upstream. 		 	   		  <br>&gt=3B <br>&gt=3B Providin=
+g link to the theme you used may be helpful.<br>&gt=3B <br>&gt=3B _________=
+______________________________________<br>&gt=3B Grub-devel mailing list<br=
+>&gt=3B Grub-devel@gnu.org<br>&gt=3B https://lists.gnu.org/mailman/listinfo=
+/grub-devel<br></div></div> 		 	   		  </div></body>
+</html>=
+
+--_8eb38624-72f9-4217-ac14-5a19140563ce_--
 
