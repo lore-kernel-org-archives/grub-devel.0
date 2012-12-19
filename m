@@ -1,46 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1TlLEk-00054D-5B
-	for mharc-grub-devel@gnu.org; Wed, 19 Dec 2012 10:07:10 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:53490)
+	id 1TlR6g-00057z-MQ
+	for mharc-grub-devel@gnu.org; Wed, 19 Dec 2012 16:23:14 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:51080)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <psusi@ubuntu.com>) id 1TlLEg-00052w-Re
-	for grub-devel@gnu.org; Wed, 19 Dec 2012 10:07:08 -0500
+	(envelope-from <starous@volny.cz>) id 1TlR6e-000571-Ax
+	for grub-devel@gnu.org; Wed, 19 Dec 2012 16:23:13 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <psusi@ubuntu.com>) id 1TlLEb-0002k4-Rl
-	for grub-devel@gnu.org; Wed, 19 Dec 2012 10:07:06 -0500
-Received: from cdptpa-omtalb.mail.rr.com ([75.180.132.120]:53994)
+	(envelope-from <starous@volny.cz>) id 1TlR6d-0001cs-7f
+	for grub-devel@gnu.org; Wed, 19 Dec 2012 16:23:12 -0500
+Received: from smtp.volny.cz ([62.44.29.27]:41017)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <psusi@ubuntu.com>) id 1TlLEb-0002k0-Nm
-	for grub-devel@gnu.org; Wed, 19 Dec 2012 10:07:01 -0500
-X-Authority-Analysis: v=2.0 cv=ScZ1h4tu c=1 sm=0 a=/DbS/tiKggfTkRRHPZEB4g==:17
-	a=Qsx_du5GiBkA:10 a=PJtIR_1cTkwA:10 a=0FHY1YBBu58A:10
-	a=S1A5HrydsesA:10 a=-CRmgG0JhlAA:10 a=fxJcL_dCAAAA:8
-	a=YGBv1Y2Tdq8A:10 a=QfKxxUxMAAAA:8 a=LfChgoqhyRHs5vx0FdUA:9
-	a=jiObf9B0YAUA:10 a=/DbS/tiKggfTkRRHPZEB4g==:117
-X-Cloudmark-Score: 0
-X-Authenticated-User: 
-X-Originating-IP: 67.78.168.186
-Received: from [67.78.168.186] ([67.78.168.186:22771] helo=[10.1.1.235])
-	by cdptpa-oedge04.mail.rr.com (envelope-from <psusi@ubuntu.com>)
-	(ecelerity 2.2.3.46 r()) with ESMTP
-	id 4C/DC-29976-418D1D05; Wed, 19 Dec 2012 15:07:01 +0000
-Message-ID: <50D1D814.2010407@ubuntu.com>
-Date: Wed, 19 Dec 2012 10:07:00 -0500
-From: Phillip Susi <psusi@ubuntu.com>
-User-Agent: Mozilla/5.0 (Windows NT 6.1; rv:17.0) Gecko/17.0 Thunderbird/17.0
-MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
+	(envelope-from <starous@volny.cz>) id 1TlR6d-0001cb-0w
+	for grub-devel@gnu.org; Wed, 19 Dec 2012 16:23:11 -0500
+Received: from [192.168.6.161] (unknown [193.86.90.90])
+	(using TLSv1 with cipher DHE-RSA-CAMELLIA256-SHA (256/256 bits))
+	(No client certificate requested) (Authenticated sender: starous)
+	by smtp.volny.cz (Postfix) with ESMTPSA id 07628260AF6
+	for <grub-devel@gnu.org>; Wed, 19 Dec 2012 22:23:08 +0100 (CET)
 Subject: Re: Boot GRUB from USB - potential problem
-References: <1355676885.3291.52.camel@pracovna> <50D0D381.4030508@ubuntu.com>
-	<1355868560.2783.62.camel@pracovna>
-In-Reply-To: <1355868560.2783.62.camel@pracovna>
-X-Enigmail-Version: 1.4.6
-Content-Type: text/plain; charset=ISO-8859-2
-Content-Transfer-Encoding: 8bit
+From: =?UTF-8?Q?Ale=C5=A1?= Nesrsta <starous@volny.cz>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+In-Reply-To: <50D1D814.2010407@ubuntu.com>
+References: <1355676885.3291.52.camel@pracovna>
+	<50D0D381.4030508@ubuntu.com> <1355868560.2783.62.camel@pracovna>
+	<50D1D814.2010407@ubuntu.com>
+Content-Type: text/plain; charset="ISO-8859-2"
+Date: Wed, 19 Dec 2012 22:23:02 +0100
+Message-ID: <1355952182.2871.30.camel@pracovna>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.30.3 
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 75.180.132.120
-Cc: =?ISO-8859-2?Q?Ale=B9_Nesrsta?= <starous@volny.cz>
+X-Received-From: 62.44.29.27
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -53,29 +45,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 19 Dec 2012 15:07:08 -0000
+X-List-Received-Date: Wed, 19 Dec 2012 21:23:13 -0000
 
------BEGIN PGP SIGNED MESSAGE-----
-Hash: SHA1
+> On 12/18/2012 5:09 PM, Ale=B9 Nesrsta wrote:
+> > Probably the only one possibility is to load all necessary USB
+> > GRUB modules manually before issuing "insmod ehci" as You
+> > recommend. I will try if it is working in this way, it could be
+> > usable.
+>=20
+> You can also put the modules into a ramdisk and load that.
+>=20
+Thanks for advice, I will try ramdisk also.
 
-On 12/18/2012 5:09 PM, Ale¹ Nesrsta wrote:
-> Probably the only one possibility is to load all necessary USB
-> GRUB modules manually before issuing "insmod ehci" as You
-> recommend. I will try if it is working in this way, it could be
-> usable.
+Today I tried pre-loading of all necessary USB modules followed by
+loading of ehci module. It works with some exceptions - I cannot issue
+some commands like e.g. "ls" after loading ehci module.
+It is probably because such commands lists or try access to all disks -
+and GRUB freezes when it tries to access BIOS boot disk (even if I have
+correctly set new values in root, prefix and locale_dir to USB disk
+newly created by USB modules).
 
-You can also put the modules into a ramdisk and load that.
+I tried to do "rmmod biosdisk" - it helps, GRUB does not freeze with
+"ls" command after that. But GRUB looks little bit unstable since then -
+it does sometimes something wrong...
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2.0.17 (MingW32)
-Comment: Using GnuPG with undefined - http://www.enigmail.net/
+But, generally, it works. It is fine that I found there exists some
+way(s) how to solve booting from USB devices together with use of GRUB
+USB driver when it will be necessary - that is all what I wanted to
+know.
 
-iQEcBAEBAgAGBQJQ0dgUAAoJEJrBOlT6nu75vDEH/A5xqOyePzqep4pAaBaSNtOm
-0p5+1a/qIA7okBoSnV85YIyB0LcsvMBGu0UZ+o6aumiHNvwEcEQDfj+fVycv6uyD
-fmMMaS+RG3ZNwZ0XGjDffXuUZYAbuT1s2j5HR73V7VXfAUwaZaaeH8DUIrESUbgl
-iaWyzGZQZLinLQWzJGJ8o2Y7pvr6WAcvKum7VtZaWU+ji9EN5UdlFAyE1WxVJrTQ
-x3OD3FeSbbL9zJlrmSsrkvV2rBcqshHKprPE2A0yg5s3Pj6OJJ70t5Opoox6d+f/
-HOSIqQdMAr9CnTYkBU3r4Y8LoOIz8RBjnF7B1JjEn6un6H5h5yz/xNlvsx7ThVo=
-=A+2p
------END PGP SIGNATURE-----
+BR,
+Ales
+
 
