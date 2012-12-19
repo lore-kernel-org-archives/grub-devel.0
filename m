@@ -1,36 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Tl5Lx-0005hb-Mh
-	for mharc-grub-devel@gnu.org; Tue, 18 Dec 2012 17:09:33 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:60213)
+	id 1TlLEk-00054D-5B
+	for mharc-grub-devel@gnu.org; Wed, 19 Dec 2012 10:07:10 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:53490)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <starous@volny.cz>) id 1Tl5Lv-0005hV-Ca
-	for grub-devel@gnu.org; Tue, 18 Dec 2012 17:09:32 -0500
+	(envelope-from <psusi@ubuntu.com>) id 1TlLEg-00052w-Re
+	for grub-devel@gnu.org; Wed, 19 Dec 2012 10:07:08 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <starous@volny.cz>) id 1Tl5Lt-0001gZ-IH
-	for grub-devel@gnu.org; Tue, 18 Dec 2012 17:09:31 -0500
-Received: from smtp.volny.cz ([62.44.29.27]:50415)
+	(envelope-from <psusi@ubuntu.com>) id 1TlLEb-0002k4-Rl
+	for grub-devel@gnu.org; Wed, 19 Dec 2012 10:07:06 -0500
+Received: from cdptpa-omtalb.mail.rr.com ([75.180.132.120]:53994)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <starous@volny.cz>) id 1Tl5Lt-0001dS-8T
-	for grub-devel@gnu.org; Tue, 18 Dec 2012 17:09:29 -0500
-Received: from [192.168.6.161] (unknown [193.86.90.90])
-	(using TLSv1 with cipher DHE-RSA-CAMELLIA256-SHA (256/256 bits))
-	(No client certificate requested) (Authenticated sender: starous)
-	by smtp.volny.cz (Postfix) with ESMTPSA id 77EFE260ABE
-	for <grub-devel@gnu.org>; Tue, 18 Dec 2012 23:09:26 +0100 (CET)
-Subject: Re: Boot GRUB from USB - potential problem
-From: =?UTF-8?Q?Ale=C5=A1?= Nesrsta <starous@volny.cz>
+	(envelope-from <psusi@ubuntu.com>) id 1TlLEb-0002k0-Nm
+	for grub-devel@gnu.org; Wed, 19 Dec 2012 10:07:01 -0500
+X-Authority-Analysis: v=2.0 cv=ScZ1h4tu c=1 sm=0 a=/DbS/tiKggfTkRRHPZEB4g==:17
+	a=Qsx_du5GiBkA:10 a=PJtIR_1cTkwA:10 a=0FHY1YBBu58A:10
+	a=S1A5HrydsesA:10 a=-CRmgG0JhlAA:10 a=fxJcL_dCAAAA:8
+	a=YGBv1Y2Tdq8A:10 a=QfKxxUxMAAAA:8 a=LfChgoqhyRHs5vx0FdUA:9
+	a=jiObf9B0YAUA:10 a=/DbS/tiKggfTkRRHPZEB4g==:117
+X-Cloudmark-Score: 0
+X-Authenticated-User: 
+X-Originating-IP: 67.78.168.186
+Received: from [67.78.168.186] ([67.78.168.186:22771] helo=[10.1.1.235])
+	by cdptpa-oedge04.mail.rr.com (envelope-from <psusi@ubuntu.com>)
+	(ecelerity 2.2.3.46 r()) with ESMTP
+	id 4C/DC-29976-418D1D05; Wed, 19 Dec 2012 15:07:01 +0000
+Message-ID: <50D1D814.2010407@ubuntu.com>
+Date: Wed, 19 Dec 2012 10:07:00 -0500
+From: Phillip Susi <psusi@ubuntu.com>
+User-Agent: Mozilla/5.0 (Windows NT 6.1; rv:17.0) Gecko/17.0 Thunderbird/17.0
+MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-In-Reply-To: <50D0D381.4030508@ubuntu.com>
+Subject: Re: Boot GRUB from USB - potential problem
 References: <1355676885.3291.52.camel@pracovna> <50D0D381.4030508@ubuntu.com>
-Content-Type: text/plain; charset="ISO-8859-2"
-Date: Tue, 18 Dec 2012 23:09:20 +0100
-Message-ID: <1355868560.2783.62.camel@pracovna>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.30.3 
-Content-Transfer-Encoding: quoted-printable
+	<1355868560.2783.62.camel@pracovna>
+In-Reply-To: <1355868560.2783.62.camel@pracovna>
+X-Enigmail-Version: 1.4.6
+Content-Type: text/plain; charset=ISO-8859-2
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 62.44.29.27
+X-Received-From: 75.180.132.120
+Cc: =?ISO-8859-2?Q?Ale=B9_Nesrsta?= <starous@volny.cz>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -43,88 +53,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 18 Dec 2012 22:09:32 -0000
+X-List-Received-Date: Wed, 19 Dec 2012 15:07:08 -0000
 
-Phillip Susi p=ED=B9e v =DAt 18. 12. 2012 v 15:35 -0500:
-> -----BEGIN PGP SIGNED MESSAGE-----
-> Hash: SHA1
->=20
-> On 12/16/2012 11:54 AM, Ale=B9 Nesrsta wrote:
-> > Hi,
-> >=20
-> > I found something not really bad but probably also not good,
-> > related to booting of GRUB from USB device. I expect it is probably
-> > (very) low priority thing. Sorry if it was discussed before, I
-> > didn't notice it.
-> >=20
-> > Consider this situation: - You have ordinary PC which (BIOS)
-> > supports boot from USB drive (such as flash disk etc.) - You boot
-> > GRUB on this PC from some USB device into command line environment=20
-> > - You do "insmod ehci" (or load any other USB module - uhci or ohci
-> > - it depends what USB host controller Your PC has) - immediately
-> > after issuing the command above the GRUB freezes
-> >=20
-> > Why? Because loading of GRUB USB driver stops BIOS support of USB
-> > device from which You have booted GRUB, i.e. GRUB has no longer
-> > access to any of its files.
->=20
-> GRUB only needs access to files when you tell it to load them.  You
-> can load other grub modules you need before ehci, or change the path
-> grub will load them from after loading ehci by setting the root and
-> prefix variables.
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA1
 
-Thanks for reply. But it is not exact true that GRUB loads some file
-exactly only when I want to do it - USB part of GRUB loads some modules
-automaticaly, e.g. usb.c loads module usbms or usb_keyboard or
-usbserial_xxx when related device is connected.
+On 12/18/2012 5:09 PM, Ale¹ Nesrsta wrote:
+> Probably the only one possibility is to load all necessary USB
+> GRUB modules manually before issuing "insmod ehci" as You
+> recommend. I will try if it is working in this way, it could be
+> usable.
 
-For example:
-I boot GRUB from some USB disk. This disk is mapped to GRUB as hd0 (by
-BIOS) and there is no another disk - i.e., I cannot copy files to some
-another disk and change GRUB environment variables. (Additionaly, AFAIK,
-GRUB cannot copy files because it has RO access to all disks - or?)
-When I load EHCI driver by "insmod ehci" command, driver immediately
-invalidates device hd0. EHCI detects new connected device (the booting
-USB disk) after some short time (before "insmod ehci" returns to command
-prompt) and USB subsystem wants load usbms module (to create disk usb0)
-- but it cannot, because hd0 is not accessible. So, GRUB freezes before
-return to command prompt.
-(There is question, if GRUB freezes "itself" after unsuccessful loading
-of usbms module (why?) or if GRUB freezes because of calling some BIOS
-disk function (related to "detached" EHCI USB host controller and boot
-USB disk) which freezes "inside" BIOS when trying to load usbms module.
-But it is probably not so important yet.)
+You can also put the modules into a ramdisk and load that.
 
-Probably the only one possibility is to load all necessary USB GRUB
-modules manually before issuing "insmod ehci" as You recommend. I will
-try if it is working in this way, it could be usable.
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2.0.17 (MingW32)
+Comment: Using GnuPG with undefined - http://www.enigmail.net/
 
-BR,
-Ales
-
-
-
-
->=20
->=20
->=20
-> -----BEGIN PGP SIGNATURE-----
-> Version: GnuPG v2.0.17 (MingW32)
-> Comment: Using GnuPG with undefined - http://www.enigmail.net/
->=20
-> iQEcBAEBAgAGBQJQ0NOBAAoJEJrBOlT6nu75LOwIAL0l3msEhg0QtvFU6o9pXyzw
-> XlinEIsoCeGJ8oQ0x965nfuaSfpdQvlypbSYf8gDBTxYdmJ0iKehmLqDRePGjQPV
-> w3QuSPg8H0pI4tKRwEC2LU6dlhlG3yqp2gxSAk0OuUK7BvULclkwnBkwnGsEs0Cc
-> 0MWEdfpKgblWi6PFH5bEUNIqVlfSpwOVZ7Kh+bbqKScdOFno9Ed0ypG+tkr6YLvO
-> QH8zcGrxG9OaXRlSCx47TQd7rmwctktBn3jf8T8YErF3FefXzthunHpppo5sWpd8
-> YgskiLNp3wCsv9+5MjWG+JbfbX0qyJ4WXP9kkJfVr+f4TFHkRs3c1/NkMwobXsE=3D
-> =3DRU2P
-> -----END PGP SIGNATURE-----
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
-
-
+iQEcBAEBAgAGBQJQ0dgUAAoJEJrBOlT6nu75vDEH/A5xqOyePzqep4pAaBaSNtOm
+0p5+1a/qIA7okBoSnV85YIyB0LcsvMBGu0UZ+o6aumiHNvwEcEQDfj+fVycv6uyD
+fmMMaS+RG3ZNwZ0XGjDffXuUZYAbuT1s2j5HR73V7VXfAUwaZaaeH8DUIrESUbgl
+iaWyzGZQZLinLQWzJGJ8o2Y7pvr6WAcvKum7VtZaWU+ji9EN5UdlFAyE1WxVJrTQ
+x3OD3FeSbbL9zJlrmSsrkvV2rBcqshHKprPE2A0yg5s3Pj6OJJ70t5Opoox6d+f/
+HOSIqQdMAr9CnTYkBU3r4Y8LoOIz8RBjnF7B1JjEn6un6H5h5yz/xNlvsx7ThVo=
+=A+2p
+-----END PGP SIGNATURE-----
 
