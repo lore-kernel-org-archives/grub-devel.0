@@ -1,48 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Tq9X3-0000PK-V0
-	for mharc-grub-devel@gnu.org; Tue, 01 Jan 2013 16:37:57 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:37053)
+	id 1TqAFj-0006Hn-Pv
+	for mharc-grub-devel@gnu.org; Tue, 01 Jan 2013 17:24:07 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:41768)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Tq9Ww-0000Oh-Sr
-	for grub-devel@gnu.org; Tue, 01 Jan 2013 16:37:56 -0500
+	(envelope-from <richardvoigt@gmail.com>) id 1TqAFg-0006HJ-QV
+	for grub-devel@gnu.org; Tue, 01 Jan 2013 17:24:05 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Tq9Wp-0001gU-Em
-	for grub-devel@gnu.org; Tue, 01 Jan 2013 16:37:50 -0500
-Received: from mail-la0-f42.google.com ([209.85.215.42]:63605)
+	(envelope-from <richardvoigt@gmail.com>) id 1TqAFd-0004hj-I6
+	for grub-devel@gnu.org; Tue, 01 Jan 2013 17:24:04 -0500
+Received: from mail-vb0-f51.google.com ([209.85.212.51]:62868)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Tq9Wp-0001gC-68
-	for grub-devel@gnu.org; Tue, 01 Jan 2013 16:37:43 -0500
-Received: by mail-la0-f42.google.com with SMTP id fe20so5262079lab.1
-	for <grub-devel@gnu.org>; Tue, 01 Jan 2013 13:37:41 -0800 (PST)
+	(envelope-from <richardvoigt@gmail.com>) id 1TqAFd-0004hb-E0
+	for grub-devel@gnu.org; Tue, 01 Jan 2013 17:24:01 -0500
+Received: by mail-vb0-f51.google.com with SMTP id fq11so13443220vbb.24
+	for <grub-devel@gnu.org>; Tue, 01 Jan 2013 14:24:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=x-received:date:from:to:subject:message-id:in-reply-to:references
-	:x-mailer:mime-version:content-type:content-transfer-encoding;
-	bh=QZs1YB1rpLG8K3vMTWDfZ1zrkOPYA2sblLNGeinuYYk=;
-	b=XxLCbn9wGQHRwd/cQocdX4xSwibWet/cdYmZlJZw/eRcD0fzEHSrXaGODue0sN8HNt
-	xuUcr0HQPTQr3byC3iryTWV7tHr8pPoJx/U/ROibKe93aLtHLWsye42aiKYTsdg+3wG3
-	zlEo289/zdHG+GN7nfrdAEIp/RmrvYhVtxE4zwp0CfKq+txhsYIDGx68VpC45tanhkuO
-	EyBtnTXvmJIqXp+glt02wsKrfY+avLWhhOKFImdxyZTrVR+JlKkJdEsqRxg1tvTkYBO7
-	WbXy341cny5nLtSTwPk8VHH7+eVPnZsLxsw6tCCxYD3pmkb6TIx1Yop0BdtmdHVPE/r8
-	1W2g==
-X-Received: by 10.152.110.18 with SMTP id hw18mr42348579lab.22.1357076261535; 
-	Tue, 01 Jan 2013 13:37:41 -0800 (PST)
-Received: from opensuse.site (ppp91-78-198-46.pppoe.mtu-net.ru. [91.78.198.46])
-	by mx.google.com with ESMTPS id
-	lx18sm16780436lab.14.2013.01.01.13.37.39
-	(version=SSLv3 cipher=OTHER); Tue, 01 Jan 2013 13:37:40 -0800 (PST)
-Date: Wed, 2 Jan 2013 01:37:38 +0400
-From: Andrey Borzenkov <arvidjaar@gmail.com>
-To: grub-devel@gnu.org
-Subject: Re: [PATCH] Removing nested functions, part one of lots
-Message-ID: <20130102013738.0f1034cb@opensuse.site>
-In-Reply-To: <20130101144204.GZ21216@riva.dynamic.greenend.org.uk>
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type; bh=P/uNvbxfu5soLOCyMc85GsYcdioXJrUAeFJxIvrhF80=;
+	b=vzfykHo1JFnJiaxbtH6IlbX+w6kBt9yFPKD7O+6zzsDF17OVjF5JUMJHcAfDq93KLP
+	UomUTLOFCmsv3SZxFFI8jACm/JNTBz+Azn3vTRjCCIA4GVl0EvjOvQ5VR2BL+p7lS0hH
+	1/wOxbGm86PU4Aco26kiridjOOAL9/+RMgrsIrJnSTPk6XeBX5fhFjM2phVPb0NPal/B
+	lzkqCeP6vmtj3ZfQugzL4A1GLROuD4w/K7Fs8pmK1yTkbbjoKbyvtzo0+9UCEFQjyw4q
+	IGrvzuu4XWBot3NAkXU0WALzMaMw/uo07/3FCF4kTxtzQbFyIGA7j/9eWedfAcwbipTz
+	brGQ==
+MIME-Version: 1.0
+Received: by 10.58.232.226 with SMTP id tr2mr70647103vec.48.1357079040734;
+	Tue, 01 Jan 2013 14:24:00 -0800 (PST)
+Received: by 10.58.207.14 with HTTP; Tue, 1 Jan 2013 14:24:00 -0800 (PST)
+In-Reply-To: <20130102013738.0f1034cb@opensuse.site>
 References: <20130101144204.GZ21216@riva.dynamic.greenend.org.uk>
-X-Mailer: Claws Mail 3.8.1 (GTK+ 2.24.10; x86_64-suse-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=KOI8-R
-Content-Transfer-Encoding: 8bit
+	<20130102013738.0f1034cb@opensuse.site>
+Date: Tue, 1 Jan 2013 17:24:00 -0500
+Message-ID: <CAO_2OxWXhD48WucVBxJS7E8vhmNB25=0NjFX-L9aM5QiDmcJiw@mail.gmail.com>
+Subject: Re: [PATCH] Removing nested functions, part one of lots
+From: "richardvoigt@gmail.com" <richardvoigt@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary=089e013a11a227b6a604d241966f
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
-X-Received-From: 209.85.215.42
+X-Received-From: 209.85.212.51
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -55,18 +50,77 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 01 Jan 2013 21:37:56 -0000
+X-List-Received-Date: Tue, 01 Jan 2013 22:24:06 -0000
 
-В Tue, 1 Jan 2013 14:42:04 +0000
-Colin Watson <cjwatson@ubuntu.com> пишет:
+--089e013a11a227b6a604d241966f
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-> 
->  * If a hook requires more than one local variable from its parent
->    function, declare "struct <name-of-parent>_ctx" with the necessary
->    variables, and convert both the hook and the parent to access the
->    variables in question via that structure.
+On Tue, Jan 1, 2013 at 4:37 PM, Andrey Borzenkov <arvidjaar@gmail.com>wrote=
+:
 
-Personally I find "ctx" part a bit confusing. It is not really execution
-context in usual sense, it is just collection of random variables. I
-would rather go with "struct <name-of-parent>_data" here.
+> =D0=92 Tue, 1 Jan 2013 14:42:04 +0000
+> Colin Watson <cjwatson@ubuntu.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+>
+> >
+> >  * If a hook requires more than one local variable from its parent
+> >    function, declare "struct <name-of-parent>_ctx" with the necessary
+> >    variables, and convert both the hook and the parent to access the
+> >    variables in question via that structure.
+>
+> Personally I find "ctx" part a bit confusing. It is not really execution
+> context in usual sense, it is just collection of random variables. I
+> would rather go with "struct <name-of-parent>_data" here.
+>
+
+It's acting as a closure.  That might be a more exact name.
+
+
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
+
+--089e013a11a227b6a604d241966f
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr">On Tue, Jan 1, 2013 at 4:37 PM, Andrey Borzenkov <span dir=
+=3D"ltr">&lt;<a href=3D"mailto:arvidjaar@gmail.com" target=3D"_blank">arvid=
+jaar@gmail.com</a>&gt;</span> wrote:<br><div class=3D"gmail_extra"><div cla=
+ss=3D"gmail_quote">
+<blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1p=
+x #ccc solid;padding-left:1ex">=D0=92 Tue, 1 Jan 2013 14:42:04 +0000<br>
+Colin Watson &lt;<a href=3D"mailto:cjwatson@ubuntu.com">cjwatson@ubuntu.com=
+</a>&gt; =D0=BF=D0=B8=D1=88=D0=B5=D1=82:<br>
+<div class=3D"im"><br>
+&gt;<br>
+&gt; =C2=A0* If a hook requires more than one local variable from its paren=
+t<br>
+&gt; =C2=A0 =C2=A0function, declare &quot;struct &lt;name-of-parent&gt;_ctx=
+&quot; with the necessary<br>
+&gt; =C2=A0 =C2=A0variables, and convert both the hook and the parent to ac=
+cess the<br>
+&gt; =C2=A0 =C2=A0variables in question via that structure.<br>
+<br>
+</div>Personally I find &quot;ctx&quot; part a bit confusing. It is not rea=
+lly execution<br>
+context in usual sense, it is just collection of random variables. I<br>
+would rather go with &quot;struct &lt;name-of-parent&gt;_data&quot; here.<b=
+r></blockquote><div><br></div><div style>It&#39;s acting as a closure. =C2=
+=A0That might be a more exact name.</div><div>=C2=A0</div><blockquote class=
+=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padd=
+ing-left:1ex">
+
+<div class=3D"HOEnZb"><div class=3D"h5"><br>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bl=
+ank">https://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
+</div></div></blockquote></div><br></div></div>
+
+--089e013a11a227b6a604d241966f--
 
