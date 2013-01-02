@@ -1,34 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1TqBIZ-00063C-8s
-	for mharc-grub-devel@gnu.org; Tue, 01 Jan 2013 18:31:07 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:51787)
+	id 1TqBqI-0003UM-EB
+	for mharc-grub-devel@gnu.org; Tue, 01 Jan 2013 19:05:58 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:56319)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <herve@guillemet.org>) id 1TqBIU-000622-NQ
-	for grub-devel@gnu.org; Tue, 01 Jan 2013 18:31:05 -0500
+	(envelope-from <cjwatson@ubuntu.com>) id 1TqBqB-0003UF-VR
+	for grub-devel@gnu.org; Tue, 01 Jan 2013 19:05:56 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <herve@guillemet.org>) id 1TqBIR-000603-UB
-	for grub-devel@gnu.org; Tue, 01 Jan 2013 18:31:02 -0500
-Received: from apteryx.fr ([178.33.44.46]:54508)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <herve@guillemet.org>) id 1TqBIR-0005zq-OC
-	for grub-devel@gnu.org; Tue, 01 Jan 2013 18:30:59 -0500
-Received: from [192.168.1.11]
-	(AClermont-Ferrand-552-1-255-234.w86-194.abo.wanadoo.fr
-	[86.194.230.234])
-	by apteryx.fr (Postfix) with ESMTPSA id F37862940F56
-	for <grub-devel@gnu.org>; Wed,  2 Jan 2013 00:30:57 +0100 (CET)
-Message-ID: <50E371C2.7000909@guillemet.org>
-Date: Wed, 02 Jan 2013 00:31:14 +0100
-From: =?ISO-8859-1?Q?Herv=E9_Guillemet?= <herve@guillemet.org>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/17.0 Thunderbird/17.0
-MIME-Version: 1.0
+	(envelope-from <cjwatson@ubuntu.com>) id 1TqBqA-0006rd-RU
+	for grub-devel@gnu.org; Tue, 01 Jan 2013 19:05:51 -0500
+Received: from v6.chiark.greenend.org.uk ([2001:ba8:1e3::]:43139
+	helo=chiark.greenend.org.uk) by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <cjwatson@ubuntu.com>) id 1TqBqA-0006rR-LQ
+	for grub-devel@gnu.org; Tue, 01 Jan 2013 19:05:50 -0500
+Received: from [172.20.153.9] (helo=riva.pelham.vpn.ucam.org)
+	by chiark.greenend.org.uk (Debian Exim 4.72 #1) with esmtps
+	(return-path cjwatson@ubuntu.com) id 1TqBq9-0006LI-O8
+	for grub-devel@gnu.org; Wed, 02 Jan 2013 00:05:49 +0000
+Received: from localhost ([127.0.0.1] helo=sarantium.pelham.vpn.ucam.org)
+	by riva.pelham.vpn.ucam.org with esmtp (Exim 4.72)
+	(envelope-from <cjwatson@ubuntu.com>) id 1TqBq3-0001OH-MN
+	for grub-devel@gnu.org; Wed, 02 Jan 2013 00:05:44 +0000
+Received: from riva.dynamic.greenend.org.uk (localhost [127.0.0.1])
+	by sarantium.pelham.vpn.ucam.org (Postfix) with ESMTPS id 299653E5083
+	for <grub-devel@gnu.org>; Wed,  2 Jan 2013 00:05:06 +0000 (GMT)
+Date: Wed, 2 Jan 2013 00:05:04 +0000
+From: Colin Watson <cjwatson@ubuntu.com>
 To: grub-devel@gnu.org
-Subject: Boot windows on external disk : "not a valid root device"
-Content-Type: text/plain; charset=ISO-8859-1
+Subject: Re: [PATCH] Removing nested functions, part one of lots
+Message-ID: <20130102000504.GA5547@riva.dynamic.greenend.org.uk>
+References: <20130101144204.GZ21216@riva.dynamic.greenend.org.uk>
+	<20130102013738.0f1034cb@opensuse.site>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20130102013738.0f1034cb@opensuse.site>
+User-Agent: Mutt/1.5.21 (2010-09-15)
 Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
-X-Received-From: 178.33.44.46
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2001:ba8:1e3::
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -41,28 +51,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 01 Jan 2013 23:31:05 -0000
+X-List-Received-Date: Wed, 02 Jan 2013 00:05:56 -0000
 
+On Wed, Jan 02, 2013 at 01:37:38AM +0400, Andrey Borzenkov wrote:
+> =D0=92 Tue, 1 Jan 2013 14:42:04 +0000
+> Colin Watson <cjwatson@ubuntu.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+> >  * If a hook requires more than one local variable from its parent
+> >    function, declare "struct <name-of-parent>_ctx" with the necessary
+> >    variables, and convert both the hook and the parent to access the
+> >    variables in question via that structure.
+>=20
+> Personally I find "ctx" part a bit confusing. It is not really executio=
+n
+> context in usual sense, it is just collection of random variables. I
+> would rather go with "struct <name-of-parent>_data" here.
 
-Hi,
-
-I have a new Asus N56VZ laptop and replaced the Windows hard drive by a
-SSD with Linux installed. EFI Grub2 successfully launchs Linux.
-Now I'd like to boot Windows from the original hard drive mounted by USB.
-
-No matter what I try, either using grub.cfg or command line, Grub's
-chainloader fails :
-
-> set root=3D(usb0,gpt1)
-> chainloader ($root)/EFI/Microsoft/Boot/bootmgfw.efi
-Error: not a valid root device.
-
-The content of the drive may be seen using "ls".
-
-What's the exact meaning of "not a valid root device" ?
-
-Thanks,
+I'm fine with that (and this is exactly why I posted this for a bit of a
+bikeshedding opportunity :-) ).  Vladimir, any opinions on the naming?
 
 --=20
-Herv=E9
+Colin Watson                                       [cjwatson@ubuntu.com]
 
