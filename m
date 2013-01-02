@@ -1,42 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1TqDgJ-0002u2-Dl
-	for mharc-grub-devel@gnu.org; Tue, 01 Jan 2013 21:03:47 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:43946)
+	id 1TqLU4-00029Z-Cj
+	for mharc-grub-devel@gnu.org; Wed, 02 Jan 2013 05:23:40 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:48439)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1TqDgE-0002fn-8X
-	for grub-devel@gnu.org; Tue, 01 Jan 2013 21:03:44 -0500
+	(envelope-from <cjwatson@ubuntu.com>) id 1TqLU2-000297-7l
+	for grub-devel@gnu.org; Wed, 02 Jan 2013 05:23:39 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1TqDgD-0003Wu-0G
-	for grub-devel@gnu.org; Tue, 01 Jan 2013 21:03:42 -0500
-Received: from v6.chiark.greenend.org.uk ([2001:ba8:1e3::]:47437
+	(envelope-from <cjwatson@ubuntu.com>) id 1TqLTy-0005Is-An
+	for grub-devel@gnu.org; Wed, 02 Jan 2013 05:23:38 -0500
+Received: from v6.chiark.greenend.org.uk ([2001:ba8:1e3::]:36636
 	helo=chiark.greenend.org.uk) by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1TqDgC-0003We-RJ
-	for grub-devel@gnu.org; Tue, 01 Jan 2013 21:03:40 -0500
+	(envelope-from <cjwatson@ubuntu.com>) id 1TqLTy-0005Ib-4k
+	for grub-devel@gnu.org; Wed, 02 Jan 2013 05:23:34 -0500
 Received: from [172.20.153.9] (helo=riva.pelham.vpn.ucam.org)
 	by chiark.greenend.org.uk (Debian Exim 4.72 #1) with esmtps
-	(return-path cjwatson@ubuntu.com) id 1TqDgB-0007wG-AO
-	for grub-devel@gnu.org; Wed, 02 Jan 2013 02:03:39 +0000
+	(return-path cjwatson@ubuntu.com) id 1TqLTw-0003ET-Jp
+	for grub-devel@gnu.org; Wed, 02 Jan 2013 10:23:32 +0000
 Received: from localhost ([127.0.0.1] helo=sarantium.pelham.vpn.ucam.org)
 	by riva.pelham.vpn.ucam.org with esmtp (Exim 4.72)
-	(envelope-from <cjwatson@ubuntu.com>) id 1TqDg7-0001xJ-10
-	for grub-devel@gnu.org; Wed, 02 Jan 2013 02:03:35 +0000
+	(envelope-from <cjwatson@ubuntu.com>) id 1TqLTv-0004YZ-LZ
+	for grub-devel@gnu.org; Wed, 02 Jan 2013 10:23:31 +0000
 Received: from riva.dynamic.greenend.org.uk (localhost [127.0.0.1])
-	by sarantium.pelham.vpn.ucam.org (Postfix) with ESMTPS id 0DCDB3E5015
-	for <grub-devel@gnu.org>; Wed,  2 Jan 2013 02:02:58 +0000 (GMT)
-Date: Wed, 2 Jan 2013 02:02:56 +0000
+	by sarantium.pelham.vpn.ucam.org (Postfix) with ESMTPS id 7EA8D3E400B
+	for <grub-devel@gnu.org>; Wed,  2 Jan 2013 10:22:54 +0000 (GMT)
+Date: Wed, 2 Jan 2013 10:22:53 +0000
 From: Colin Watson <cjwatson@ubuntu.com>
-To: grub-devel@gnu.org
-Subject: Re: [PATCH] Removing nested functions, part one of lots
-Message-ID: <20130102020256.GA18949@riva.dynamic.greenend.org.uk>
-References: <20130101144204.GZ21216@riva.dynamic.greenend.org.uk>
-	<20130102013738.0f1034cb@opensuse.site>
-	<20130102000504.GA5547@riva.dynamic.greenend.org.uk>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: GRUB 2.00 build and flex-2.5.37
+Message-ID: <20130102102252.GA4692@riva.dynamic.greenend.org.uk>
+References: <501EF1BE.6030103@gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20130102000504.GA5547@riva.dynamic.greenend.org.uk>
+In-Reply-To: <501EF1BE.6030103@gmail.com>
 User-Agent: Mutt/1.5.21 (2010-09-15)
-Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
 X-Received-From: 2001:ba8:1e3::
@@ -52,33 +49,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 02 Jan 2013 02:03:45 -0000
+X-List-Received-Date: Wed, 02 Jan 2013 10:23:39 -0000
 
-On Wed, Jan 02, 2013 at 12:05:04AM +0000, Colin Watson wrote:
-> On Wed, Jan 02, 2013 at 01:37:38AM +0400, Andrey Borzenkov wrote:
-> > =D0=92 Tue, 1 Jan 2013 14:42:04 +0000
-> > Colin Watson <cjwatson@ubuntu.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
-> > >  * If a hook requires more than one local variable from its parent
-> > >    function, declare "struct <name-of-parent>_ctx" with the necessa=
-ry
-> > >    variables, and convert both the hook and the parent to access th=
-e
-> > >    variables in question via that structure.
-> >=20
-> > Personally I find "ctx" part a bit confusing. It is not really execut=
-ion
-> > context in usual sense, it is just collection of random variables. I
-> > would rather go with "struct <name-of-parent>_data" here.
->=20
-> I'm fine with that (and this is exactly why I posted this for a bit of =
-a
-> bikeshedding opportunity :-) ).  Vladimir, any opinions on the naming?
+On Sun, Aug 05, 2012 at 05:20:46PM -0500, Bruce Dubbs wrote:
+> The latest flex makes the GRUB-2.00 build fail.  I can work around
+> the issues with --disable-werror, but grub-core/script/yylex.l
+> causes two warnings that do not work with -Werror.
+> 
+> ./grub-core/script/yylex.l: At top level:
+> grub_script.yy.c:2351:13: error: 'yy_fatal_error' defined but not used
+> 
+> This can be fixed by removing  #define YY_FATAL_ERROR(msg) in yylex.l.
 
-Actually, "*_data" is suboptimal because (particularly in filesystem
-code) there are many other variables and types called "data".  How about
-"*_vars"?  Then I can use "struct foo_vars *vars =3D data;" or similar as
-well and it should work out reasonably well.
+That would be incorrect; the default implementation of yy_fatal_error
+uses fprintf, which is not valid in parts of GRUB that need to run
+freestanding.  More correct would probably be to insert an artificial
+reference to yy_fatal_error, since flex offers no way to suppress its
+definition.
 
---=20
+> grub_script.yy.c: In function 'yy_scan_bytes':
+> grub_script.yy.c:2296:17: error: comparison between signed and
+> unsigned integer expressions [-Werror=sign-compare]
+> 
+> This one is a little more difficult because it is generated by flex.
+> I don't know how to fix this except with a sed after
+> grub_script.yy.c is generated by flex.
+
+I tried to reproduce this and the other warning with flex 2.5.37 and GCC
+4.7.2 and couldn't, so I'm reluctant to make a change that I can't test.
+Can you still reproduce this?  If so, could you attach your generated
+grub_script.yy.c?
+
+-- 
 Colin Watson                                       [cjwatson@ubuntu.com]
 
