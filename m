@@ -1,37 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1TqVEs-0002S8-3n
-	for mharc-grub-devel@gnu.org; Wed, 02 Jan 2013 15:48:38 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:38917)
+	id 1TqoMC-00055K-B0
+	for mharc-grub-devel@gnu.org; Thu, 03 Jan 2013 12:13:28 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:51309)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <herve@guillemet.org>) id 1TqVEo-0002RU-IE
-	for grub-devel@gnu.org; Wed, 02 Jan 2013 15:48:37 -0500
+	(envelope-from <phcoder@gmail.com>) id 1TqoM9-00052y-By
+	for grub-devel@gnu.org; Thu, 03 Jan 2013 12:13:26 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <herve@guillemet.org>) id 1TqVEm-0002O5-0m
-	for grub-devel@gnu.org; Wed, 02 Jan 2013 15:48:34 -0500
-Received: from apteryx.fr ([178.33.44.46]:51918)
+	(envelope-from <phcoder@gmail.com>) id 1TqoM8-0003Au-8x
+	for grub-devel@gnu.org; Thu, 03 Jan 2013 12:13:25 -0500
+Received: from mail-ea0-f178.google.com ([209.85.215.178]:64973)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <herve@guillemet.org>) id 1TqVEl-0002Np-Qv
-	for grub-devel@gnu.org; Wed, 02 Jan 2013 15:48:31 -0500
-Received: from [192.168.0.18] (gif [82.242.4.230])
-	by apteryx.fr (Postfix) with ESMTPSA id 640F32940F56
-	for <grub-devel@gnu.org>; Wed,  2 Jan 2013 21:48:30 +0100 (CET)
-Message-ID: <50E49D1D.4020100@guillemet.org>
-Date: Wed, 02 Jan 2013 21:48:29 +0100
-From: =?UTF-8?B?SGVydsOpIEd1aWxsZW1ldA==?= <herve@guillemet.org>
+	(envelope-from <phcoder@gmail.com>) id 1TqoM8-0003Aj-2C
+	for grub-devel@gnu.org; Thu, 03 Jan 2013 12:13:24 -0500
+Received: by mail-ea0-f178.google.com with SMTP id k11so6505704eaa.23
+	for <grub-devel@gnu.org>; Thu, 03 Jan 2013 09:13:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=x-received:message-id:date:from:user-agent:mime-version:to:subject
+	:references:in-reply-to:x-enigmail-version:content-type;
+	bh=MiBdDPpuRNP3aNhiDE2+6+m6aQj9lc4pst660/p4M/E=;
+	b=Ve8W5qpflyCTEdowsT9Sf2Q5ieSRaYtgg4VmdfDrQQLCzzhhSvFEndVMFSR3r4kgS9
+	wWiHXYRqUBm7vXPhrHcRZk+6SNmHy704rMgZ1i8Tm1DCFlNNoExr6Yqt/R9dnhS4bjbg
+	Ca3Sv6lIr/Iv1yiyAZhB0TW+8jgR906LbAT9V0vViMkl9YKyiAc4GUqu84CTpXFHZHPU
+	EfasQUrHvw2ggDC/eyG6UWczGKTN4O5zuLi3D3O2jEt61rixPaDRBUWtX6fDeWQWIrhF
+	G6ZhFWdWFgPlYCr5DwvKcDDzRojwvYzpnIcSsNDVM4ifb2bqAUEt8zigbm7/0VAp8C6U
+	lw/g==
+X-Received: by 10.14.221.5 with SMTP id q5mr135376000eep.33.1357233202518;
+	Thu, 03 Jan 2013 09:13:22 -0800 (PST)
+Received: from debian.x201.phnet (229-81.78-83.cust.bluewin.ch. [83.78.81.229])
+	by mx.google.com with ESMTPS id b2sm105113547eep.9.2013.01.03.09.13.20
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Thu, 03 Jan 2013 09:13:21 -0800 (PST)
+Message-ID: <50E5BC27.5090209@gmail.com>
+Date: Thu, 03 Jan 2013 18:13:11 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/17.0 Thunderbird/17.0
+	rv:10.0.11) Gecko/20121122 Icedove/10.0.11
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Subject: Re: Boot windows on external disk : "not a valid root device"
-References: <50E371C2.7000909@guillemet.org>
-	<20130102001448.GC5547@riva.dynamic.greenend.org.uk>
-	<50E38046.7010202@gmail.com> <50E387E5.8040309@guillemet.org>
-	<50E38AC9.4050102@gmail.com>
-In-Reply-To: <50E38AC9.4050102@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
-X-Received-From: 178.33.44.46
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH] Clean up dangling references to grub-setup
+References: <20130102171852.GC21216@riva.dynamic.greenend.org.uk>
+In-Reply-To: <20130102171852.GC21216@riva.dynamic.greenend.org.uk>
+X-Enigmail-Version: 1.4.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enigC653E8E907D12E4492D6385D"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
+X-Received-From: 209.85.215.178
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -44,83 +59,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 02 Jan 2013 20:48:37 -0000
+X-List-Received-Date: Thu, 03 Jan 2013 17:13:26 -0000
 
-Le 02/01/2013 02:18, Vladimir '=CF=86-coder/phcoder' Serbinenko a =C3=A9c=
-rit :
-> On 02.01.2013 02:05, Herv=C3=A9 Guillemet wrote:
->=20
->> Le 02/01/2013 01:33, Vladimir '=CF=86-coder/phcoder' Serbinenko a =C3=A9=
-crit :
->>> On 02.01.2013 01:14, Colin Watson wrote:
->>>
->>>> On Wed, Jan 02, 2013 at 12:31:14AM +0100, Herv=C3=A9 Guillemet wrote=
-:
->>>>> I have a new Asus N56VZ laptop and replaced the Windows hard drive =
-by a
->>>>> SSD with Linux installed. EFI Grub2 successfully launchs Linux.
->>>>> Now I'd like to boot Windows from the original hard drive mounted b=
-y USB.
->>>>>
->>>>> No matter what I try, either using grub.cfg or command line, Grub's
->>>>> chainloader fails :
->>>>>
->>>>>> set root=3D(usb0,gpt1)
->>>>>> chainloader ($root)/EFI/Microsoft/Boot/bootmgfw.efi
->>>>> Error: not a valid root device.
->>>>>
->>>>> The content of the drive may be seen using "ls".
->>>>>
->>>>> What's the exact meaning of "not a valid root device" ?
->>>>
->>>> It indicates that either no UEFI device handle corresponding to that
->>>> device was found, or that no UEFI protocol interface is available fo=
-r
->>>> that device handle.  In other words, "can't work out how to talk to =
-that
->>>> device using UEFI".
->>>>
->>>> I think your device naming is dubious: as far as I can see, GRUB's
->>>> efidisk module does not fully support calling a disk "usb0".  The "l=
-s"
->>>> command should show you the list of available disks and partitions, =
-or
->>>> you can type "set root=3D(" and then use tab-completion.  If the dis=
-k is
->>>> truly only accessible as "usb0", then perhaps efidisk needs some wor=
-k to
->>>> support that.
->>>>
->>>
->>> Other than loopback, all devices follow the naming scheme insluding t=
-ype
->>> prefix as detailed in manual. "usbN" means that the device is accesse=
-d
->>> using GRUB own modules. To use chainloader on EFI you have to avoid
->>> loading any USB modules and use hdX names.
->>
->> Ok, I tried, but then the external disk is not visible and ls only sho=
-ws
->> me hd0. Can you see a possible solution ?
->>
->=20
-> It probably means that EFI doesn't see you USB disk. Be sure that it's
-> connected on poweron and be sure to use recent GRUB. If still doesn't
-> help look if it's seen through EFI shell.
-> For using chainloader you need disk to be visible through EFI, otherwis=
-e
-> bootmgfw.ef won't be able to find rest of the files.
-> If the EFI doesn't see the USB disk in shell and/or in boot device
-> selection you should contact your manufacturer.
->=20
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enigC653E8E907D12E4492D6385D
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-EFI shell did not see it.
-However, after turning on some "Legacy USB support" option in the
-BIOS/UEFI setting, it does, as well as Grub using (hd0,gptX) !
-Windows has not appreciated to be relocated at the end of a USB cable
-though, but it's another story.
-Thanks to you 3 for yours answers and help,
+On 02.01.2013 18:18, Colin Watson wrote:
+
+> https://bugs.launchpad.net/ubuntu/+source/grub2/+bug/1082045 notes a
+> dangling documentation reference to grub-setup, and I found several
+> others.  This patch cleans them up as best I can manage; it would be a
+> little better if the .h2m files could contain architecture-specific
+> substitutions, but I think this is good enough.
+
+In general it's better to avoid mentionning grub-*-setup in user docs at
+all. Such info is inner workings and belongs to dev docs.
 
 --=20
-Herv=C3=A9
+
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
+
+
+--------------enigC653E8E907D12E4492D6385D
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.12 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+
+iF4EAREKAAYFAlDlvC8ACgkQNak7dOguQgkNTAD8CmCsGS+4PgbuvHAf30zrfmWR
+Gxp+UfhQOKzkr3jjdWgA/REPn/iMfRFcURWYe621hr8u8esd3khAbJXE84NVC9HE
+=GqOV
+-----END PGP SIGNATURE-----
+
+--------------enigC653E8E907D12E4492D6385D--
 
