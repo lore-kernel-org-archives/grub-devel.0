@@ -1,52 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1TqqO2-00052n-K5
-	for mharc-grub-devel@gnu.org; Thu, 03 Jan 2013 14:23:30 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:46735)
+	id 1TqqXC-0005yo-QE
+	for mharc-grub-devel@gnu.org; Thu, 03 Jan 2013 14:32:58 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:48259)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1TqqNz-00051g-0M
-	for grub-devel@gnu.org; Thu, 03 Jan 2013 14:23:29 -0500
+	(envelope-from <phcoder@gmail.com>) id 1TqqXA-0005xt-BR
+	for grub-devel@gnu.org; Thu, 03 Jan 2013 14:32:57 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1TqqNv-0007vh-3z
-	for grub-devel@gnu.org; Thu, 03 Jan 2013 14:23:26 -0500
-Received: from mail-ea0-f173.google.com ([209.85.215.173]:62743)
+	(envelope-from <phcoder@gmail.com>) id 1TqqX9-0002Ok-2m
+	for grub-devel@gnu.org; Thu, 03 Jan 2013 14:32:56 -0500
+Received: from mail-ee0-f41.google.com ([74.125.83.41]:59961)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1TqqNu-0007vY-Pq
-	for grub-devel@gnu.org; Thu, 03 Jan 2013 14:23:23 -0500
-Received: by mail-ea0-f173.google.com with SMTP id i13so6318874eaa.18
-	for <grub-devel@gnu.org>; Thu, 03 Jan 2013 11:23:22 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1TqqX8-0002Od-Su
+	for grub-devel@gnu.org; Thu, 03 Jan 2013 14:32:55 -0500
+Received: by mail-ee0-f41.google.com with SMTP id d41so7516159eek.14
+	for <grub-devel@gnu.org>; Thu, 03 Jan 2013 11:32:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=x-received:message-id:date:from:user-agent:mime-version:to:subject
 	:references:in-reply-to:x-enigmail-version:content-type;
-	bh=MyF96FDmJjFRTpn0lNQPMO3I/VY9wH2wWFm1/+eBWGw=;
-	b=PRwbCXMRu1OlT7qG/LUeGhWBOt1XghDjDaReVzmdiDZH+B5m99KMRYlrPFqWtqO9ey
-	K+5b7yezQOJSJupEOjlmG6t9JzvNDmYdL9ej9Uw8aHFMTd7J7rT/nTr6RwoDGNxuRMKG
-	7h5w8/w1H/gSFhDcchbuu4P+sd12miADliOHEaEB5cVQFpZAwKRwrKEYLafxzFXOrovR
-	h4EetyNCn4PM4JXwUE239iV/zd6MvdYcFaTEWVS2ErMWBZX74Am+pcqsUPuxEcByTMJp
-	rowBQ0Xw+mVtNeZsSCiJF45pgsE9WUZMTjoQttefZ9TgIpEanDMP09FsgsWqhlKOKsLG
-	epfQ==
-X-Received: by 10.14.1.195 with SMTP id 43mr136792390eed.31.1357241001995;
-	Thu, 03 Jan 2013 11:23:21 -0800 (PST)
+	bh=pPBI43ulD2y5js7Q5IH21uTxBiynGxZUKJEH3v1RAeg=;
+	b=mDOv+sLlevnpv26ZFrHsxIL1pJgv/tOnB+78xu0+33AEmLDbb32zvI8mKw/fux/YFH
+	AyCRsivDgPbE6Hc0cwsZdkVj9QVT3UgoMN2R4oCGvnwcznce86RuEKGAIbZMekkgZ2L2
+	rezjX/naO5i46mhXupiwdWBGyljUF7hmo2YkfeuvxK/kvAxSMiDX5JBUnn+LLuCMimXH
+	zoSFwmGDTH7aJS8lLQBTHBXEU4zKcWYIlEH0i+FufTvrti8YXSe+GS1JzJAg8a3XddMo
+	25rUCujQSrC4FPjYbpX455tonRZ9VelLSfjVitwRxN57Z77IhAF5Ir0R05zBu0zAu9DN
+	Ujhw==
+X-Received: by 10.14.1.195 with SMTP id 43mr136847468eed.31.1357241574061;
+	Thu, 03 Jan 2013 11:32:54 -0800 (PST)
 Received: from debian.x201.phnet (54-133.79-83.cust.bluewin.ch. [83.79.133.54])
-	by mx.google.com with ESMTPS id v46sm105760095eep.1.2013.01.03.11.23.20
+	by mx.google.com with ESMTPS id 44sm105790931eek.0.2013.01.03.11.32.52
 	(version=TLSv1/SSLv3 cipher=OTHER);
-	Thu, 03 Jan 2013 11:23:21 -0800 (PST)
-Message-ID: <50E5DAA7.6040801@gmail.com>
-Date: Thu, 03 Jan 2013 20:23:19 +0100
+	Thu, 03 Jan 2013 11:32:52 -0800 (PST)
+Message-ID: <50E5DCE2.6000608@gmail.com>
+Date: Thu, 03 Jan 2013 20:32:50 +0100
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
 	rv:10.0.11) Gecko/20121122 Icedove/10.0.11
 MIME-Version: 1.0
 To: grub-devel@gnu.org
-Subject: Re: [PATCH] Remove unnecessary zero-initialisations from *io.c
-References: <20130101145852.GA21398@riva.dynamic.greenend.org.uk>
-In-Reply-To: <20130101145852.GA21398@riva.dynamic.greenend.org.uk>
+Subject: Re: [PATCH] Removing nested functions, part one of lots
+References: <20130101144204.GZ21216@riva.dynamic.greenend.org.uk>
+In-Reply-To: <20130101144204.GZ21216@riva.dynamic.greenend.org.uk>
 X-Enigmail-Version: 1.4.1
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="------------enigE0EC99A228A1CB35C68C014B"
+	boundary="------------enigE5A144DE1999D9DB44A0311B"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
-X-Received-From: 209.85.215.173
+X-Received-From: 74.125.83.41
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -59,143 +59,58 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 03 Jan 2013 19:23:29 -0000
+X-List-Received-Date: Thu, 03 Jan 2013 19:32:57 -0000
 
 This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigE0EC99A228A1CB35C68C014B
+--------------enigE5A144DE1999D9DB44A0311B
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On 01.01.2013 15:58, Colin Watson wrote:
+On 01.01.2013 15:42, Colin Watson wrote:
 
-> This patch removes explicit zero-initialisations from *io.c in favour o=
-f
-> grub_zalloc.  Is there any good reason to initialise these explicitly?
-> This reduces the size of all four of these modules on i386-pc as
-> follows:
->=20
->   bufio         -56
->   gzio          -24
->   lzopio        -20
->   xzio          -64
+> I have a number of patches mostly ready to go, but I'd prefer to make
+> sure that this general approach is agreed before preparing and sending
+> more than one of them.  I'd like to work one *_iterate function at a
+> time (except where multiple iterators are entangled in a stack such tha=
+t
+> we need to change several at once, as is the case in parts of the
+> disk/filesystem stacks), as that's roughly the minimum sensible unit an=
+d
+> it makes it reasonably easy to grep for missing changes.
 
-Go ahead.
+There is also another approach of using iterators of the kind:
+
+struct pci_iterator;
+void pci_init (struct pci_iterator *pci);
+int pci_iter (struct pci_iterator *pci);
+#define FOR_PCI_DEVICE(x) for (pci_init (&x); pci_iter (&x);)
+
+I have done it for PCI but seem to have bzr problem:
+bzr: ERROR: Revision {phcoder@gmail.com-20110421142803-h6jncda1j0lf8msf}
+not present in
+"Graph(StackedParentsProvider(bzrlib.repository._LazyListJoin(([CachingPa=
+rentsProvider(CallableToParentsProviderAdapter(<bound
+method CHKInventoryRepository._get_parent_map_no_fallbacks of
+CHKInventoryRepository('file:///home/phcoder/grub2/bzr/.bzr/repository/')=
+>))],
+[]))))".
+
+Admittingly for disk/filesystems it's not viable and even for PCI it was
+somewhat messy but may be viable in some cases like where we already
+switch to FOR_* macros.
 
 >=20
-> 2013-01-01  Colin Watson  <cjwatson@ubuntu.com>
->=20
-> 	* grub-core/io/bufio.c (grub_bufio_open): Use grub_zalloc instead of
-> 	  explicitly zeroing elements.
-> 	* grub-core/io/gzio.c (grub_gzio_open): Likewise.
-> 	* grub-core/io/lzopio.c (grub_lzopio_open): Remove explicit zeroing
-> 	  of elements in a structure already allocated using grub_zalloc.
-> 	* grub-core/io/xzio.c (grub_xzio_open): Likewise.
->=20
-> =3D=3D=3D modified file 'grub-core/io/bufio.c'
-> --- grub-core/io/bufio.c	2011-12-25 14:43:15 +0000
-> +++ grub-core/io/bufio.c	2013-01-01 14:38:07 +0000
-> @@ -48,7 +48,7 @@ grub_bufio_open (grub_file_t io, int siz
->    grub_file_t file;
->    grub_bufio_t bufio =3D 0;
-> =20
-> -  file =3D (grub_file_t) grub_malloc (sizeof (*file));
-> +  file =3D (grub_file_t) grub_zalloc (sizeof (*file));
->    if (! file)
->      return 0;
-> =20
-> @@ -61,7 +61,7 @@ grub_bufio_open (grub_file_t io, int siz
->      size =3D ((io->size > GRUB_BUFIO_MAX_SIZE) ? GRUB_BUFIO_MAX_SIZE :=
-
->              io->size);
-> =20
-> -  bufio =3D grub_malloc (sizeof (struct grub_bufio) + size);
-> +  bufio =3D grub_zalloc (sizeof (struct grub_bufio) + size);
->    if (! bufio)
->      {
->        grub_free (file);
-> @@ -70,14 +70,10 @@ grub_bufio_open (grub_file_t io, int siz
-> =20
->    bufio->file =3D io;
->    bufio->block_size =3D size;
-> -  bufio->buffer_len =3D 0;
-> -  bufio->buffer_at =3D 0;
-> =20
->    file->device =3D io->device;
-> -  file->offset =3D 0;
->    file->size =3D io->size;
->    file->data =3D bufio;
-> -  file->read_hook =3D 0;
->    file->fs =3D &grub_bufio_fs;
->    file->not_easily_seekable =3D io->not_easily_seekable;
-> =20
->=20
-> =3D=3D=3D modified file 'grub-core/io/gzio.c'
-> --- grub-core/io/gzio.c	2012-03-06 13:11:10 +0000
-> +++ grub-core/io/gzio.c	2013-01-01 14:38:03 +0000
-> @@ -1130,7 +1130,7 @@ grub_gzio_open (grub_file_t io)
->    grub_file_t file;
->    grub_gzio_t gzio =3D 0;
-> =20
-> -  file =3D (grub_file_t) grub_malloc (sizeof (*file));
-> +  file =3D (grub_file_t) grub_zalloc (sizeof (*file));
->    if (! file)
->      return 0;
-> =20
-> @@ -1144,9 +1144,7 @@ grub_gzio_open (grub_file_t io)
->    gzio->file =3D io;
-> =20
->    file->device =3D io->device;
-> -  file->offset =3D 0;
->    file->data =3D gzio;
-> -  file->read_hook =3D 0;
->    file->fs =3D &grub_gzio_fs;
->    file->not_easily_seekable =3D 1;
-> =20
->=20
-> =3D=3D=3D modified file 'grub-core/io/lzopio.c'
-> --- grub-core/io/lzopio.c	2012-04-07 17:54:51 +0000
-> +++ grub-core/io/lzopio.c	2013-01-01 14:38:26 +0000
-> @@ -428,9 +428,7 @@ grub_lzopio_open (grub_file_t io)
->    lzopio->file =3D io;
-> =20
->    file->device =3D io->device;
-> -  file->offset =3D 0;
->    file->data =3D lzopio;
-> -  file->read_hook =3D 0;
->    file->fs =3D &grub_lzopio_fs;
->    file->size =3D GRUB_FILE_SIZE_UNKNOWN;
->    file->not_easily_seekable =3D 1;
->=20
-> =3D=3D=3D modified file 'grub-core/io/xzio.c'
-> --- grub-core/io/xzio.c	2012-02-12 14:25:25 +0000
-> +++ grub-core/io/xzio.c	2013-01-01 14:39:38 +0000
-> @@ -186,12 +186,9 @@ grub_xzio_open (grub_file_t io)
->      }
-> =20
->    xzio->file =3D io;
-> -  xzio->saved_offset =3D 0;
-> =20
->    file->device =3D io->device;
-> -  file->offset =3D 0;
->    file->data =3D xzio;
-> -  file->read_hook =3D 0;
->    file->fs =3D &grub_xzio_fs;
->    file->size =3D GRUB_FILE_SIZE_UNKNOWN;
->    file->not_easily_seekable =3D 1;
-> @@ -210,10 +207,7 @@ grub_xzio_open (grub_file_t io)
->      }
-> =20
->    xzio->buf.in =3D xzio->inbuf;
-> -  xzio->buf.in_pos =3D 0;
-> -  xzio->buf.in_size =3D 0;
->    xzio->buf.out =3D xzio->outbuf;
-> -  xzio->buf.out_pos =3D 0;
->    xzio->buf.out_size =3D XZBUFSIZ;
-> =20
->    /* FIXME: don't test footer on not easily seekable files.  */
+> Please review.
 >=20
 > Thanks,
 >=20
+>=20
+>=20
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
 
 
@@ -204,7 +119,7 @@ Regards
 Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
---------------enigE0EC99A228A1CB35C68C014B
+--------------enigE5A144DE1999D9DB44A0311B
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -213,10 +128,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.12 (GNU/Linux)
 Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-iF4EAREKAAYFAlDl2qcACgkQNak7dOguQglbZAD/QI2EsfDsb9UbvMwjrW7pLinB
-MwrrCKSCHudVbRCTqWoA/0XpKyasvoA1m1fm0RtypxKgSrboVnha5C8eDzgIQIBF
-=ixGr
+iF4EAREKAAYFAlDl3OIACgkQNak7dOguQgkRPwEAgI0ikI/0CXJhm4UpoXY80zDe
+U4tdU/CLd+IcV6RB3QgA/i/oZ5Czb2h7Sn+6NFQTLbgpSjUVxbm/vmLWYfvR/nyG
+=gsct
 -----END PGP SIGNATURE-----
 
---------------enigE0EC99A228A1CB35C68C014B--
+--------------enigE5A144DE1999D9DB44A0311B--
 
