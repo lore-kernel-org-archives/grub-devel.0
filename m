@@ -1,48 +1,47 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Tr1vo-0007Az-Ld
-	for mharc-grub-devel@gnu.org; Fri, 04 Jan 2013 02:43:08 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:50267)
+	id 1Tr2CA-0003uc-CD
+	for mharc-grub-devel@gnu.org; Fri, 04 Jan 2013 03:00:02 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:54963)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <chris@colorremedies.com>) id 1Tr1vk-0007Ah-NH
-	for grub-devel@gnu.org; Fri, 04 Jan 2013 02:43:07 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1Tr2C7-0003uL-AV
+	for grub-devel@gnu.org; Fri, 04 Jan 2013 03:00:00 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <chris@colorremedies.com>) id 1Tr1vh-0003I2-Rp
-	for grub-devel@gnu.org; Fri, 04 Jan 2013 02:43:04 -0500
-Received: from qmta11.emeryville.ca.mail.comcast.net ([76.96.27.211]:42385)
+	(envelope-from <arvidjaar@gmail.com>) id 1Tr2C3-0008KH-LA
+	for grub-devel@gnu.org; Fri, 04 Jan 2013 02:59:59 -0500
+Received: from mail-la0-f51.google.com ([209.85.215.51]:39258)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <chris@colorremedies.com>) id 1Tr1vh-0003Fx-J2
-	for grub-devel@gnu.org; Fri, 04 Jan 2013 02:43:01 -0500
-Received: from omta24.emeryville.ca.mail.comcast.net ([76.96.30.92])
-	by qmta11.emeryville.ca.mail.comcast.net with comcast
-	id jjiz1k0021zF43QABjizh2; Fri, 04 Jan 2013 07:42:59 +0000
-Received: from [192.168.1.145] ([24.9.205.42])
-	by omta24.emeryville.ca.mail.comcast.net with comcast
-	id jjix1k0080vQSkg8kjiyFa; Fri, 04 Jan 2013 07:42:58 +0000
-Content-Type: text/plain; charset=utf-8
-Mime-Version: 1.0 (Mac OS X Mail 6.2 \(1499\))
-Subject: Re: bootable RAID, number of member disks limitation
-From: Chris Murphy <chris@colorremedies.com>
-In-Reply-To: <50E5FF99.4040507@gmail.com>
-Date: Fri, 4 Jan 2013 00:42:57 -0700
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <7A9B9A31-B448-4D4D-A60F-30AA858F56C6@colorremedies.com>
-References: <23B0E78D-7EF4-46B4-85EA-5986CCD4E157@colorremedies.com>
-	<50E5FF99.4040507@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-X-Mailer: Apple Mail (2.1499)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=comcast.net;
-	s=q20121106; t=1357285379;
-	bh=okpcbrvLxtDWJ+MAJ8H6l7I8Rvs+0JXHN1utfDhmvKo=;
-	h=Received:Received:Content-Type:Mime-Version:Subject:From:Date:
-	Message-Id:To;
-	b=WAmBsmkDpnFJ/a24xVoGMTVA0lY74JwH8pOIcZ9ASEl/9lppCHOjcP/IEKXuhooRI
-	jHMBnQ81/q/x4R46YI7BzN6qV+GBJDaRSab5WtrNmDp79LTv5myShAFpYOI+g+E148
-	1U6ROxe1PYO8CYZ11sZgqKBS9gXzod545ymcRMbMaAJMXo9nDg+Q+OHM825f89huJA
-	qpW1dvxXtHXrJ3DtP2m8Rovd8HZamgITlqr0lpW87gKmugVwj/rM13qdgNhajw8EfP
-	tlIiTgNWVgn+LVCFJjT1GRuXzmKRRHJ1qlqpUR17ILm7DQgJMbSOMX33zSeb9AuYBU
-	UHjAl9a5r+exQ==
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
-X-Received-From: 76.96.27.211
+	(envelope-from <arvidjaar@gmail.com>) id 1Tr2C3-0008GV-Ch
+	for grub-devel@gnu.org; Fri, 04 Jan 2013 02:59:55 -0500
+Received: by mail-la0-f51.google.com with SMTP id fj20so9354291lab.38
+	for <grub-devel@gnu.org>; Thu, 03 Jan 2013 23:59:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=x-received:date:from:to:subject:message-id:in-reply-to:references
+	:x-mailer:mime-version:content-type:content-transfer-encoding;
+	bh=nGM/FoDkI+ky1GeurPamcZUSmjjV8ceQTf5kZ9zgpyk=;
+	b=UNlN3y3+bnsR1dsQcnZEKL/IsJRKnC2opw4TsA6RJDYawCQiX1DDPXrBuDLSgivboT
+	39M1qLCW+/3wIUftVvmk4ZScLXNkWl9HarG9Y5g5BR+p1oxrhYPXtHxHJU5+TPg5MQYc
+	XaIExisCRQxkQauMG75hLtjiCAUMHOyE9LUkVEdgHFPHXzcdgtzTATFgvZh4aICeH2Og
+	FbQV1a1G/Xc8hnEcPMrUOGcP3jCjFwEY/4yOXBqzdFOYXHqM9KuWVTY40kJUyzlcQTKZ
+	HdFAEyMJ0MZT2vl1d4EuKegzy1zuYAmBwexR/38hXC089e4qzsZny1aq0xpyFyaNmG72
+	SQVQ==
+X-Received: by 10.112.51.233 with SMTP id n9mr21637015lbo.47.1357286393522;
+	Thu, 03 Jan 2013 23:59:53 -0800 (PST)
+Received: from opensuse.site (ppp91-78-198-46.pppoe.mtu-net.ru. [91.78.198.46])
+	by mx.google.com with ESMTPS id er8sm17676122lbb.9.2013.01.03.23.59.51
+	(version=SSLv3 cipher=OTHER); Thu, 03 Jan 2013 23:59:52 -0800 (PST)
+Date: Fri, 4 Jan 2013 11:59:50 +0400
+From: Andrey Borzenkov <arvidjaar@gmail.com>
+To: Chris Murphy <lists@colorremedies.com>, grub-devel@gnu.org
+Subject: Re: hidden timeout, only Esc key works
+Message-ID: <20130104115950.011576f0@opensuse.site>
+In-Reply-To: <35ECF6FB-C8A0-4E94-9D42-9C8BF29DB4E2@colorremedies.com>
+References: <35ECF6FB-C8A0-4E94-9D42-9C8BF29DB4E2@colorremedies.com>
+X-Mailer: Claws Mail 3.8.1 (GTK+ 2.24.10; x86_64-suse-linux-gnu)
+Mime-Version: 1.0
+Content-Type: text/plain; charset=KOI8-R
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
+X-Received-From: 209.85.215.51
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -55,37 +54,73 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 04 Jan 2013 07:43:07 -0000
+X-List-Received-Date: Fri, 04 Jan 2013 08:00:00 -0000
+
+В Fri, 4 Jan 2013 00:08:26 -0700
+Chris Murphy <lists@colorremedies.com> пишет:
+
+> VirtualBox 4.1.22
+> grub2-2.00-15.fc18.x86_64
+> 
+> 
+> /etc/default/grub contains:
+> GRUB_TIMEOUT=0
+> GRUB_HIDDEN_TIMEOUT=1
+> GRUB_HIDDEN_TIMEOUT_QUIET=true
+> 
+> So I get a Welcome to Grub and then an immediate boot. Shift, space, letters, nothing is honored to interrupt this and get me to the GRUB menu, except for the Esc key. Is this expected?
 
 
-On Jan 3, 2013, at 3:00 PM, Vladimir '=CF=86-coder/phcoder' Serbinenko =
-<phcoder@gmail.com> wrote:
+Yes, it is expected. Patch below clarifies documentation.
 
-> GRUB has no limitation on number on devices other than free memory to
-> hold structures and 2^32 for IDs. If there is any other limit it's a =
-bug
-> and please file a bug report with the images in question (no need to
-> install, just use grub-fstest) However BIOS limits the number of disks
-> that can be accessed. Theoretically there could be up to 128 (or 256 =
-if
-> you use floppy numbers as well) accessible through BIOS. The =
-convention
-> is to use only 16 possible IDs for HDD (0x80-0x8f). In practice many
-> BIOSes are limited to less (8 is usual limit).
+---
 
-I'm totally unclear on how to use grub-fstest.
+From: Andrey Borzenkov <arvidjaar@gmail.com>
+Subject: [PATCH] clarify that GRUB_HIDDEN_TIMEOUT is interrupted by ESC
 
-Should ls at grub rescue report all attached devices?
+GRUB_HIDDEN_TIMEOUT calls sleep command which is interrupted by
+ESC only. Adjust documentation to make it clear.
 
-With single disk btrfs only (no md RAID), at a grub command prompt, ls =
-reports
-(hd0) (hd0,msdos1) (hd1) (hd2) (hd3)
+Signed-off-by: Andrey Borzenkov <arvidjaar@gmail.com>
 
-Yet there are 11 devices attached. This is VirtualBox, so this very well =
-may be a vbox limitation. I haven't tried it with KVM's SEABIOS yet.
+---
+ ChangeLog      |    5 +++++
+ docs/grub.texi |    7 ++++---
+ 2 files changed, 9 insertions(+), 3 deletions(-)
 
-With md RAID only (no Btrfs), ls reports:
-(md/root) (hd0) (hd0,msdos1) (hd1) (hd1,msdos1) (hd2) (hd1,msdos2)
-
-Chris Murphy=
+diff --git a/ChangeLog b/ChangeLog
+index a28a1f7..386f4b3 100644
+--- a/ChangeLog
++++ b/ChangeLog
+@@ -1,3 +1,8 @@
++2013-01-04  Andrey Borzenkov <arvidjaar@gmail.com>
++
++	* docs/grub.texi (Simple configuration): Clarify GRUB_HIDDEN_TIMEOUT
++	is interrupted by ESC.
++
+ 2013-01-03  Vladimir Serbinenko  <phcoder@gmail.com>
+ 
+ 	* util/grub.d/10_kfreebsd.in: Correct the patch to zpool.cache as it's
+diff --git a/docs/grub.texi b/docs/grub.texi
+index e23cecc..958a123 100644
+--- a/docs/grub.texi
++++ b/docs/grub.texi
+@@ -1201,11 +1201,12 @@ immediately without displaying the menu, or to @samp{-1} to wait
+ indefinitely.
+ 
+ @item GRUB_HIDDEN_TIMEOUT
+-Wait this many seconds for a key to be pressed before displaying the menu.
+-If no key is pressed during that time, display the menu for the number of
++Wait this many seconds for @key{ESC} to be pressed before displaying the menu.
++If no @key{ESC} is pressed during that time, display the menu for the number of
+ seconds specified in GRUB_TIMEOUT before booting the default entry. We expect
+ that most people who use GRUB_HIDDEN_TIMEOUT will want to have GRUB_TIMEOUT set 
+-to @samp{0} so that the menu is not displayed at all unless a key is pressed.
++to @samp{0} so that the menu is not displayed at all unless @key{ESC} is
++pressed.
+ Unset by default.
+ 
+ @item GRUB_HIDDEN_TIMEOUT_QUIET
+-- 
+tg: (515952a..) u/hidden-timeout-key (depends on: master)
 
