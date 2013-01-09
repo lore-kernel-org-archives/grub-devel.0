@@ -1,46 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1TsikN-0001Sr-0H
-	for mharc-grub-devel@gnu.org; Tue, 08 Jan 2013 18:38:19 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:60763)
+	id 1Tt2hs-0002r0-5D
+	for mharc-grub-devel@gnu.org; Wed, 09 Jan 2013 15:57:04 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:52917)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jordan.uggla@gmail.com>) id 1TsikK-0001Rz-6b
-	for grub-devel@gnu.org; Tue, 08 Jan 2013 18:38:17 -0500
+	(envelope-from <phcoder@gmail.com>) id 1Tt2hn-0002oV-Vw
+	for grub-devel@gnu.org; Wed, 09 Jan 2013 15:57:02 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jordan.uggla@gmail.com>) id 1TsikI-0006OD-TI
-	for grub-devel@gnu.org; Tue, 08 Jan 2013 18:38:16 -0500
-Received: from mail-vb0-f46.google.com ([209.85.212.46]:38416)
+	(envelope-from <phcoder@gmail.com>) id 1Tt2hl-0004q3-Vo
+	for grub-devel@gnu.org; Wed, 09 Jan 2013 15:56:59 -0500
+Received: from mail-we0-f172.google.com ([74.125.82.172]:35564)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jordan.uggla@gmail.com>) id 1TsikI-0006O8-PI
-	for grub-devel@gnu.org; Tue, 08 Jan 2013 18:38:14 -0500
-Received: by mail-vb0-f46.google.com with SMTP id b13so1002124vby.5
-	for <grub-devel@gnu.org>; Tue, 08 Jan 2013 15:38:13 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1Tt2hl-0004pt-ML
+	for grub-devel@gnu.org; Wed, 09 Jan 2013 15:56:57 -0500
+Received: by mail-we0-f172.google.com with SMTP id r3so1267867wey.31
+	for <grub-devel@gnu.org>; Wed, 09 Jan 2013 12:56:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
-	:content-type:content-transfer-encoding;
-	bh=8yhKzeXUAJq9t5BSlpXzA1ac02fcAqtbkKGU4pO35kI=;
-	b=eyJfAqZOEmhhMxWPB9s/0TgE6ca1shc3GvjICVI/HPBXqXKIgLrmfy5+i9alOLtSh3
-	7fdxvSL57g6e/H88AdHbouj8+RgTEbeFVtw/+ImapWQFAJ53AAZBoZWcQx92+DwnY4fh
-	1r2T9appE/HndNetZRbOaRmUOXr0PyMJEFO5qnn4PXT4NWOOisAb8Y4gvsJ3atpRkbiS
-	2F58gh2LACXZAFOnLfB7v9VDwwYWFHMbeKPsDbv6kbAncfcnfQP67MRya4k5nP+8OqVO
-	DVE/3fJ5sGxjFbKakgJKUufTV00XSJuQv3oHOrf2ElTgaWnbfRS63XjcK1JfaOXsjfyk
-	HzRg==
-Received: by 10.52.33.143 with SMTP id r15mr76507111vdi.78.1357688293766; Tue,
-	08 Jan 2013 15:38:13 -0800 (PST)
+	h=x-received:message-id:date:from:user-agent:mime-version:to:subject
+	:references:in-reply-to:x-enigmail-version:content-type;
+	bh=5C+z2XMSWtAQL+hcnaG9ER/G0vtKDq2gbfeDNDsS0/s=;
+	b=GcIcs+9/ovz3mV0srdC0h0O9Olhe6pJH9eTH06kPYa36E9lD0+jVjUpKTmHh1wVsIu
+	9A86d+2UkH3HU3AjUaHSRcoLqb6CKxH/0UjqYg8aNRGqJAx2rMsmav3ZX75s/6lERXof
+	HXUv7x3QT0nJlSwkHxgmUD7nguw/BoH7d24oOkaUHNdzS+LrsXS1909sXL+wXjGEu6Lb
+	Z+3Al7AYXfgWQHbu2mHmuPgzwDVcnhdk15LMs89tAg0asC7pP7N4wzVg9ZWlhaxGk5Xv
+	fCNIom1CtLROEqF4ECW+8ImKZTbaSUu6RvKDZrxEgAFdyubJubTtcSJbk7h3BnW3zIVh
+	JtWg==
+X-Received: by 10.180.95.169 with SMTP id dl9mr5417953wib.20.1357765015048;
+	Wed, 09 Jan 2013 12:56:55 -0800 (PST)
+Received: from debian.x201.phnet ([217.193.148.98])
+	by mx.google.com with ESMTPS id bw9sm5515754wib.5.2013.01.09.12.56.53
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Wed, 09 Jan 2013 12:56:54 -0800 (PST)
+Message-ID: <50EDD990.8010903@gmail.com>
+Date: Wed, 09 Jan 2013 21:56:48 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:10.0.11) Gecko/20121122 Icedove/10.0.11
 MIME-Version: 1.0
-Received: by 10.220.113.198 with HTTP; Tue, 8 Jan 2013 15:37:33 -0800 (PST)
-In-Reply-To: <7A9B9A31-B448-4D4D-A60F-30AA858F56C6@colorremedies.com>
-References: <23B0E78D-7EF4-46B4-85EA-5986CCD4E157@colorremedies.com>
-	<50E5FF99.4040507@gmail.com>
-	<7A9B9A31-B448-4D4D-A60F-30AA858F56C6@colorremedies.com>
-From: Jordan Uggla <jordan.uggla@gmail.com>
-Date: Tue, 8 Jan 2013 15:37:33 -0800
-Message-ID: <CAHh2SOT1uvyNDR-L65KwfQ3AqBwF9a7MOf4fx4AYjVMMSaSD5w@mail.gmail.com>
-Subject: Re: bootable RAID, number of member disks limitation
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-7
-Content-Transfer-Encoding: quoted-printable
+To: grub-devel@gnu.org
+Subject: Re: [PATCH] Clean up dangling references to grub-setup
+References: <20130102171852.GC21216@riva.dynamic.greenend.org.uk>
+	<50E5BC27.5090209@gmail.com>
+	<20130107105404.GC26167@riva.dynamic.greenend.org.uk>
+In-Reply-To: <20130107105404.GC26167@riva.dynamic.greenend.org.uk>
+X-Enigmail-Version: 1.4.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig69DE9A378BB83ED7A6023417"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
-X-Received-From: 209.85.212.46
+X-Received-From: 74.125.82.172
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -53,56 +61,252 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 08 Jan 2013 23:38:17 -0000
+X-List-Received-Date: Wed, 09 Jan 2013 20:57:02 -0000
 
-On Thu, Jan 3, 2013 at 11:42 PM, Chris Murphy <chris@colorremedies.com> wro=
-te:
->
-> On Jan 3, 2013, at 3:00 PM, Vladimir '=F6-coder/phcoder' Serbinenko <phco=
-der@gmail.com> wrote:
->
->> GRUB has no limitation on number on devices other than free memory to
->> hold structures and 2^32 for IDs. If there is any other limit it's a bug
->> and please file a bug report with the images in question (no need to
->> install, just use grub-fstest) However BIOS limits the number of disks
->> that can be accessed. Theoretically there could be up to 128 (or 256 if
->> you use floppy numbers as well) accessible through BIOS. The convention
->> is to use only 16 possible IDs for HDD (0x80-0x8f). In practice many
->> BIOSes are limited to less (8 is usual limit).
->
-> I'm totally unclear on how to use grub-fstest.
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig69DE9A378BB83ED7A6023417
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-I don't have a GNU/Linux system (other than my phone) to test this
-with at the moment, but I think "grub-fstest --diskcount=3D11
-/dev/sd{a..k} ls -- -l" should list all 11 disks, and their
-partitions, with information about the filesystem each contains. If
-(loop0,msdos1) is one of the devices that makes up this btrfs volume
-then you should be able to list files on the filesystem with:
+On 07.01.2013 11:54, Colin Watson wrote:
 
-grub-fstest --diskcount=3D11 /dev/sd{a..k} ls '(loop0,msdos1)/'
+> On Thu, Jan 03, 2013 at 06:13:11PM +0100, Vladimir '=CF=86-coder/phcode=
+r' Serbinenko wrote:
+>> On 02.01.2013 18:18, Colin Watson wrote:
+>>
+>>> https://bugs.launchpad.net/ubuntu/+source/grub2/+bug/1082045 notes a
+>>> dangling documentation reference to grub-setup, and I found several
+>>> others.  This patch cleans them up as best I can manage; it would be =
+a
+>>> little better if the .h2m files could contain architecture-specific
+>>> substitutions, but I think this is good enough.
+>>
+>> In general it's better to avoid mentionning grub-*-setup in user docs =
+at
+>> all. Such info is inner workings and belongs to dev docs.
+>=20
+> OK.  How about this?
 
->
-> Should ls at grub rescue report all attached devices?
+Good. Go ahead.
 
-Yes, if it doesn't then that's a pretty clear indication that your
-boot firmware can't properly handle many drives. You can also try
-"grub-install --disk-module=3Dnative /dev/sdX" to test if grub can
-access all of the drives using its own native disk drivers rather than
-relying on the boot firmware.
+>=20
+> 2013-01-07  Colin Watson  <cjwatson@ubuntu.com>
+>=20
+> 	* docs/grub.texi (Images): Refer generally to grub-install rather
+> 	than directly to grub-setup.
+> 	(Installing GRUB using grub-install): Remove direct reference to
+> 	grub-setup.
+> 	(Device map) Likewise.
+> 	(Invoking grub-install): Likewise.
+> 	* docs/man/grub-install.h2m (SEE ALSO): Likewise.
+> 	* docs/man/grub-mkimage.h2m (SEE ALSO): Likewise.
+> 	* util/grub-install.in (usage): Likewise.
+>=20
+> 	* util/bash-completion.d/grub-completion.bash.in (_grub_setup):
+> 	Apply to grub-bios-setup and grub-sparc64-setup rather than to
+> 	grub-setup.
+> 	* configure.ac: Remove grub_setup output variable.
+>=20
+> 	* docs/man/grub-bios-setup.h2m (NAME): Change name from grub-setup
+> 	to grub-bios-setup.
+> 	* docs/man/grub-sparc64-setup.h2m (NAME): Change name from
+> 	grub-setup to grub-sparc64-setup.
+>=20
+> =3D=3D=3D modified file 'configure.ac'
+> --- configure.ac	2013-01-03 20:34:34 +0000
+> +++ configure.ac	2013-01-07 10:34:22 +0000
+> @@ -64,7 +64,6 @@ grub_TRANSFORM([grub-probe])
+>  grub_TRANSFORM([grub-reboot])
+>  grub_TRANSFORM([grub-script-check])
+>  grub_TRANSFORM([grub-set-default])
+> -grub_TRANSFORM([grub-setup])
+>  grub_TRANSFORM([grub-sparc64-setup])
+> =20
+>  # Optimization flag.  Allow user to override.
+>=20
+> =3D=3D=3D modified file 'docs/grub.texi'
+> --- docs/grub.texi	2013-01-07 10:43:00 +0000
+> +++ docs/grub.texi	2013-01-07 10:48:40 +0000
+> @@ -622,11 +622,11 @@ This install doesn't conflict with stand
+>  separate directories.
+> =20
+>  Note that @command{grub-install} is actually just a shell script and t=
+he
+> -real task is done by @command{grub-mkimage} and @command{grub-setup}.
+> -Therefore, you may run those commands directly to install GRUB, withou=
+t
+> -using @command{grub-install}. Don't do that, however, unless you are v=
+ery
+> -familiar with the internals of GRUB. Installing a boot loader on a run=
+ning
+> -OS may be extremely dangerous.
+> +real task is done by other tools such as @command{grub-mkimage}. There=
+fore,
+> +you may run those commands directly to install GRUB, without using
+> +@command{grub-install}. Don't do that, however, unless you are very fa=
+miliar
+> +with the internals of GRUB. Installing a boot loader on a running OS m=
+ay be
+> +extremely dangerous.
+> =20
+>  @node Making a GRUB bootable CD-ROM
+>  @section Making a GRUB bootable CD-ROM
+> @@ -688,8 +688,8 @@ storage devices.
+>  @section The map between BIOS drives and OS devices
+> =20
+>  If the device map file exists, the GRUB utilities (@command{grub-probe=
+},
+> -@command{grub-setup}, etc.) read it to map BIOS drives to OS devices. =
+ This
+> -file consists of lines like this:
+> +etc.) read it to map BIOS drives to OS devices.  This file consists of=
+ lines
+> +like this:
+> =20
+>  @example
+>  (@var{device}) @var{file}
+> @@ -2283,8 +2283,8 @@ bytes.
+>  The sole function of @file{boot.img} is to read the first sector of th=
+e core
+>  image from a local disk and jump to it.  Because of the size restricti=
+on,
+>  @file{boot.img} cannot understand any file system structure, so
+> -@command{grub-setup} hardcodes the location of the first sector of the=
+ core
+> -image into @file{boot.img} when installing GRUB.
+> +@command{grub-install} hardcodes the location of the first sector of t=
+he
+> +core image into @file{boot.img} when installing GRUB.
+> =20
+>  @item diskboot.img
+>  This image is used as the first sector of the core image when booting =
+from a
+> @@ -4689,9 +4689,9 @@ GRUB.
+>  @node Invoking grub-install
+>  @chapter Invoking grub-install
+> =20
+> -The program @command{grub-install} installs GRUB on your drive using
+> -@command{grub-mkimage} and (on some platforms) @command{grub-setup}.  =
+You
+> -must specify the device name on which you want to install GRUB, like t=
+his:
+> +The program @command{grub-install} generates a GRUB core image using
+> +@command{grub-mkimage} and installs it on your system.  You must speci=
+fy the
+> +device name on which you want to install GRUB, like this:
+> =20
+>  @example
+>  grub-install @var{install_device}
+>=20
+> =3D=3D=3D modified file 'docs/man/grub-bios-setup.h2m'
+> --- docs/man/grub-bios-setup.h2m	2012-02-27 13:24:22 +0000
+> +++ docs/man/grub-bios-setup.h2m	2013-01-02 17:07:57 +0000
+> @@ -1,5 +1,5 @@
+>  [NAME]
+> -grub-setup \- set up a device to boot using GRUB
+> +grub-bios-setup \- set up a device to boot using GRUB
+>  [SEE ALSO]
+>  .BR grub-install (8),
+>  .BR grub-mkimage (1),
+>=20
+> =3D=3D=3D modified file 'docs/man/grub-install.h2m'
+> --- docs/man/grub-install.h2m	2011-04-21 14:17:48 +0000
+> +++ docs/man/grub-install.h2m	2013-01-07 10:49:45 +0000
+> @@ -3,5 +3,4 @@ grub-install \- install GRUB to a device
+>  [SEE ALSO]
+>  .BR grub-mkconfig (8),
+>  .BR grub-mkimage (1),
+> -.BR grub-setup (8),
+>  .BR grub-mkrescue (1)
+>=20
+> =3D=3D=3D modified file 'docs/man/grub-mkimage.h2m'
+> --- docs/man/grub-mkimage.h2m	2011-04-21 14:17:48 +0000
+> +++ docs/man/grub-mkimage.h2m	2013-01-07 10:49:54 +0000
+> @@ -2,6 +2,5 @@
+>  grub-mkimage \- make a bootable image of GRUB
+>  [SEE ALSO]
+>  .BR grub-install (8),
+> -.BR grub-setup (8),
+>  .BR grub-mkrescue (1),
+>  .BR grub-mknetdir (8)
+>=20
+> =3D=3D=3D modified file 'docs/man/grub-sparc64-setup.h2m'
+> --- docs/man/grub-sparc64-setup.h2m	2012-02-27 13:24:22 +0000
+> +++ docs/man/grub-sparc64-setup.h2m	2013-01-02 17:08:02 +0000
+> @@ -1,5 +1,5 @@
+>  [NAME]
+> -grub-setup \- set up a device to boot using GRUB
+> +grub-sparc64-setup \- set up a device to boot using GRUB
+>  [SEE ALSO]
+>  .BR grub-install (8),
+>  .BR grub-mkimage (1),
+>=20
+> =3D=3D=3D modified file 'util/bash-completion.d/grub-completion.bash.in=
+'
+> --- util/bash-completion.d/grub-completion.bash.in	2012-12-28 06:57:17 =
++0000
+> +++ util/bash-completion.d/grub-completion.bash.in	2013-01-02 17:09:52 =
++0000
+> @@ -252,10 +252,16 @@ _grub_setup () {
+>          _filedir
+>      fi
+>  }
+> -__grub_setup_program=3D"@grub_setup@"
+> -have ${__grub_setup_program} && \
+> - complete -F _grub_setup -o filenames ${__grub_setup_program}
+> -unset __grub_setup_program
+> +
+> +__grub_bios_setup_program=3D"@grub_bios_setup@"
+> +have ${__grub_bios_setup_program} && \
+> + complete -F _grub_setup -o filenames ${__grub_bios_setup_program}
+> +unset __grub_bios_setup_program
+> +
+> +__grub_sparc64_setup_program=3D"@grub_sparc64_setup@"
+> +have ${__grub_sparc64_setup_program} && \
+> + complete -F _grub_setup -o filenames ${__grub_sparc64_setup_program}
+> +unset __grub_sparc64_setup_program
+> =20
+> =20
+>  #
+>=20
+> =3D=3D=3D modified file 'util/grub-install.in'
+> --- util/grub-install.in	2012-12-28 06:57:17 +0000
+> +++ util/grub-install.in	2013-01-07 10:49:33 +0000
+> @@ -114,8 +114,8 @@ echo
+>  gettext "INSTALL_DEVICE must be system device filename.";echo
+>  echo
+> =20
+> -gettext_printf "%s copies GRUB images into %s, and uses grub-setup
+> -to install grub into the boot sector.\n" "$self" "$grubdir";echo
+> +gettext_printf "%s copies GRUB images into %s.  On some platforms, it
+> +may also install GRUB into the boot sector.\n" "$self" "$grubdir";echo=
 
->
-> With single disk btrfs only (no md RAID), at a grub command prompt, ls re=
-ports
-> (hd0) (hd0,msdos1) (hd1) (hd2) (hd3)
->
-> Yet there are 11 devices attached. This is VirtualBox, so this very well =
-may be a vbox limitation. I haven't tried it with KVM's SEABIOS yet.
+>  echo
+>  gettext "Report bugs to <bug-grub@gnu.org>."; echo
+>  }
+>=20
+>=20
 
 
-I am surprised to hear that this problem is appearing with VirtualBox
-rather than real hardware. If this is a bug in VirtualBox's BIOS then
-a bug report should definitely be filed with them.
 
 --=20
-Jordan Uggla (Jordan_U on irc.freenode.net)
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
+
+
+--------------enig69DE9A378BB83ED7A6023417
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.12 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+
+iF4EAREKAAYFAlDt2ZAACgkQNak7dOguQgkgGwD7Bcv2pqu/klwksOF4DhejV0OL
+yKyQFZvesglpU9fVCXQBAMNaImJKpFr5BShbeTUhbkM5Iwd1Ccu6YdjoCXwTdagZ
+=LAdp
+-----END PGP SIGNATURE-----
+
+--------------enig69DE9A378BB83ED7A6023417--
 
