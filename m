@@ -1,54 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Tt2hs-0002r0-5D
-	for mharc-grub-devel@gnu.org; Wed, 09 Jan 2013 15:57:04 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:52917)
+	id 1Tt2j5-0003r2-T3
+	for mharc-grub-devel@gnu.org; Wed, 09 Jan 2013 15:58:19 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:53154)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Tt2hn-0002oV-Vw
-	for grub-devel@gnu.org; Wed, 09 Jan 2013 15:57:02 -0500
+	(envelope-from <phcoder@gmail.com>) id 1Tt2j3-0003pd-DX
+	for grub-devel@gnu.org; Wed, 09 Jan 2013 15:58:18 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Tt2hl-0004q3-Vo
-	for grub-devel@gnu.org; Wed, 09 Jan 2013 15:56:59 -0500
-Received: from mail-we0-f172.google.com ([74.125.82.172]:35564)
+	(envelope-from <phcoder@gmail.com>) id 1Tt2ix-00050P-Nd
+	for grub-devel@gnu.org; Wed, 09 Jan 2013 15:58:17 -0500
+Received: from mail-wi0-f176.google.com ([209.85.212.176]:55308)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Tt2hl-0004pt-ML
-	for grub-devel@gnu.org; Wed, 09 Jan 2013 15:56:57 -0500
-Received: by mail-we0-f172.google.com with SMTP id r3so1267867wey.31
-	for <grub-devel@gnu.org>; Wed, 09 Jan 2013 12:56:55 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1Tt2ix-00050I-DU
+	for grub-devel@gnu.org; Wed, 09 Jan 2013 15:58:11 -0500
+Received: by mail-wi0-f176.google.com with SMTP id hm6so813898wib.15
+	for <grub-devel@gnu.org>; Wed, 09 Jan 2013 12:58:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=x-received:message-id:date:from:user-agent:mime-version:to:subject
 	:references:in-reply-to:x-enigmail-version:content-type;
-	bh=5C+z2XMSWtAQL+hcnaG9ER/G0vtKDq2gbfeDNDsS0/s=;
-	b=GcIcs+9/ovz3mV0srdC0h0O9Olhe6pJH9eTH06kPYa36E9lD0+jVjUpKTmHh1wVsIu
-	9A86d+2UkH3HU3AjUaHSRcoLqb6CKxH/0UjqYg8aNRGqJAx2rMsmav3ZX75s/6lERXof
-	HXUv7x3QT0nJlSwkHxgmUD7nguw/BoH7d24oOkaUHNdzS+LrsXS1909sXL+wXjGEu6Lb
-	Z+3Al7AYXfgWQHbu2mHmuPgzwDVcnhdk15LMs89tAg0asC7pP7N4wzVg9ZWlhaxGk5Xv
-	fCNIom1CtLROEqF4ECW+8ImKZTbaSUu6RvKDZrxEgAFdyubJubTtcSJbk7h3BnW3zIVh
-	JtWg==
-X-Received: by 10.180.95.169 with SMTP id dl9mr5417953wib.20.1357765015048;
-	Wed, 09 Jan 2013 12:56:55 -0800 (PST)
+	bh=xRwd4UJLJ68cbqg0LA/+uQX+2csnISM906jJwNoN4pE=;
+	b=o9fSeCnMg4UkFnPh8DI55zg2vDrqcxCpxJxYS+cbpHU9RrrtNAd0Ozti6VfZLtc7U6
+	isnD75SSZGhrFFe/RUSXmBIO+eY2oBwn064TjjJ4hG/mp7RGNDQZzHSeqsrFO+c4DxJw
+	aHxMNuOltZdEcaFOvZKfMQ3ky8zOR8RDI6+DzgFGFO8M1jSB5S0s2wWq5R59Qe+oMFm2
+	lZdEi7+zxk0pDJWPgNjPn5ajTd/AycGe1QitVFZzN5nxhSj4S34lYWFWg2PyBLM9DKjU
+	IurpaVrSo0icHpz83O9Qv3vVzaRKDhP6/fpnk8e/WdFLHMyC8JzNAdKbxyCjcPJ8r8gD
+	ZvJQ==
+X-Received: by 10.194.80.73 with SMTP id p9mr9869951wjx.4.1357765090468;
+	Wed, 09 Jan 2013 12:58:10 -0800 (PST)
 Received: from debian.x201.phnet ([217.193.148.98])
-	by mx.google.com with ESMTPS id bw9sm5515754wib.5.2013.01.09.12.56.53
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Wed, 09 Jan 2013 12:56:54 -0800 (PST)
-Message-ID: <50EDD990.8010903@gmail.com>
-Date: Wed, 09 Jan 2013 21:56:48 +0100
+	by mx.google.com with ESMTPS id s10sm6031854wiw.4.2013.01.09.12.58.08
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Wed, 09 Jan 2013 12:58:09 -0800 (PST)
+Message-ID: <50EDD9DC.4010107@gmail.com>
+Date: Wed, 09 Jan 2013 21:58:04 +0100
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
 	rv:10.0.11) Gecko/20121122 Icedove/10.0.11
 MIME-Version: 1.0
 To: grub-devel@gnu.org
-Subject: Re: [PATCH] Clean up dangling references to grub-setup
-References: <20130102171852.GC21216@riva.dynamic.greenend.org.uk>
-	<50E5BC27.5090209@gmail.com>
-	<20130107105404.GC26167@riva.dynamic.greenend.org.uk>
-In-Reply-To: <20130107105404.GC26167@riva.dynamic.greenend.org.uk>
+Subject: Re: [PATCH] Removing nested functions, part one of lots
+References: <20130101144204.GZ21216@riva.dynamic.greenend.org.uk>
+In-Reply-To: <20130101144204.GZ21216@riva.dynamic.greenend.org.uk>
 X-Enigmail-Version: 1.4.1
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="------------enig69DE9A378BB83ED7A6023417"
+	boundary="------------enig4300118BB5F6D406A17F060B"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
-X-Received-From: 74.125.82.172
+X-Received-From: 209.85.212.176
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,231 +59,128 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 09 Jan 2013 20:57:02 -0000
+X-List-Received-Date: Wed, 09 Jan 2013 20:58:18 -0000
 
 This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig69DE9A378BB83ED7A6023417
+--------------enig4300118BB5F6D406A17F060B
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On 07.01.2013 11:54, Colin Watson wrote:
+Looks like nobody objects and I'm fine with this patch. Go ahead.
 
-> On Thu, Jan 03, 2013 at 06:13:11PM +0100, Vladimir '=CF=86-coder/phcode=
-r' Serbinenko wrote:
->> On 02.01.2013 18:18, Colin Watson wrote:
->>
->>> https://bugs.launchpad.net/ubuntu/+source/grub2/+bug/1082045 notes a
->>> dangling documentation reference to grub-setup, and I found several
->>> others.  This patch cleans them up as best I can manage; it would be =
-a
->>> little better if the .h2m files could contain architecture-specific
->>> substitutions, but I think this is good enough.
->>
->> In general it's better to avoid mentionning grub-*-setup in user docs =
-at
->> all. Such info is inner workings and belongs to dev docs.
->=20
-> OK.  How about this?
+On 01.01.2013 15:42, Colin Watson wrote:
 
-Good. Go ahead.
+> (Part zero was a patch I already committed that dealt with some trivial=
+
+> cases.)
+>=20
+> As I mentioned on #grub, and following up on
+> https://lists.gnu.org/archive/html/grub-devel/2009-04/msg00406.html and=
+
+> thread, I'm working on a patch set to eliminate nested functions from
+> GRUB.  I'd like to add a couple of extra reasons to those given by Pave=
+l
+> nearly four years ago:
+>=20
+>  * The trampolines used when taking the address of a nested function ar=
+e
+>    a net cost in terms of code size.  With my full set of patches so
+>    far, the i386-pc (compressed) kernel gets 52 bytes smaller and a
+>    sample core image profile (biosdisk ext2 part_msdos lvm mdraid1x)
+>    gets 39 bytes smaller.  That's admittedly not lots, but there are
+>    some situations on i386-pc that are very close to the wire and where=
+
+>    every byte in the core image counts.
+>=20
+>  * Even several years on, we have failed to solve all the build system
+>    problems associated with nested functions.  See Savannah bugs #36669=
+
+>    and #37938.
+>=20
+>  * It is revealing that if you search the web for "gcc nested functions=
+"
+>    or similar, you find several GCC bug reports from GRUB developers.
+>    We appear to be in a small minority of free programs making use of
+>    this facility, and I for one would rather concentrate on producing a=
+
+>    high-quality boot loader rather than fighting arcane compiler
+>    features.
+>=20
+> The vast majority of the nested functions we use - or at any rate the
+> particularly problematic ones that involve trampolines - are iterator
+> hook functions.  In the general case, un-nesting these involves passing=
+
+> a context structure as an additional argument to the hook function.  I
+> have adopted a mostly formulaic approach to this, exemplified by the
+> attached patch which converts grub_pci_iterate to the new scheme.  My
+> approach, which I'll spell out for the sake of those maintaining
+> patches, is as follows:
+>=20
+>  * Whenever a function (usually *_iterate) takes a hook function pointe=
+r
+>    "foo" as a parameter, add an additional "void *foo_data" parameter
+>    immediately after it.
+>=20
+>  * If there is not already a typedef for the hook function type, add
+>    one.
+>=20
+>  * Update all implementations of the hook type in question to take an
+>    additional "void *data" parameter.
+>=20
+>  * Move each hook that was previously a nested function to the top leve=
+l
+>    of its file, and mark it static.
+>=20
+>  * If a hook requires no local variables from its parent function, mark=
+
+>    the data parameter __attribute__ ((unused)) and pass NULL when
+>    calling it (either directly or via the relevant *_iterate function).=
 
 >=20
-> 2013-01-07  Colin Watson  <cjwatson@ubuntu.com>
+>  * If a hook only requires a single local variable from its parent
+>    function, pass a reference to that variable as its data parameter,
+>    and have the hook declare an pointer variable at the top initialised=
+
+>    to data (e.g. "static int *found =3D data").
 >=20
-> 	* docs/grub.texi (Images): Refer generally to grub-install rather
-> 	than directly to grub-setup.
-> 	(Installing GRUB using grub-install): Remove direct reference to
-> 	grub-setup.
-> 	(Device map) Likewise.
-> 	(Invoking grub-install): Likewise.
-> 	* docs/man/grub-install.h2m (SEE ALSO): Likewise.
-> 	* docs/man/grub-mkimage.h2m (SEE ALSO): Likewise.
-> 	* util/grub-install.in (usage): Likewise.
+>  * If a hook requires more than one local variable from its parent
+>    function, declare "struct <name-of-parent>_ctx" with the necessary
+>    variables, and convert both the hook and the parent to access the
+>    variables in question via that structure.  I made use of GCC's
+>    non-constant aggregate automatic initialisers extension when
+>    initialising the context structure in the parent, which I found
+>    clearest.
 >=20
-> 	* util/bash-completion.d/grub-completion.bash.in (_grub_setup):
-> 	Apply to grub-bios-setup and grub-sparc64-setup rather than to
-> 	grub-setup.
-> 	* configure.ac: Remove grub_setup output variable.
+>  * If a hook has a reasonably clear name already, leave it alone.
+>    However, if it is called something excessively general such as
+>    "hook", then rename it either to something describing its purpose or=
+
+>    else simply to "<name-of-parent>_iter".
 >=20
-> 	* docs/man/grub-bios-setup.h2m (NAME): Change name from grub-setup
-> 	to grub-bios-setup.
-> 	* docs/man/grub-sparc64-setup.h2m (NAME): Change name from
-> 	grub-setup to grub-sparc64-setup.
+>  * Remove any NESTED_FUNC_ATTR from hook declarations, and from any
+>    pre-existing typedef for the hook function type.
 >=20
-> =3D=3D=3D modified file 'configure.ac'
-> --- configure.ac	2013-01-03 20:34:34 +0000
-> +++ configure.ac	2013-01-07 10:34:22 +0000
-> @@ -64,7 +64,6 @@ grub_TRANSFORM([grub-probe])
->  grub_TRANSFORM([grub-reboot])
->  grub_TRANSFORM([grub-script-check])
->  grub_TRANSFORM([grub-set-default])
-> -grub_TRANSFORM([grub-setup])
->  grub_TRANSFORM([grub-sparc64-setup])
-> =20
->  # Optimization flag.  Allow user to override.
->=20
-> =3D=3D=3D modified file 'docs/grub.texi'
-> --- docs/grub.texi	2013-01-07 10:43:00 +0000
-> +++ docs/grub.texi	2013-01-07 10:48:40 +0000
-> @@ -622,11 +622,11 @@ This install doesn't conflict with stand
->  separate directories.
-> =20
->  Note that @command{grub-install} is actually just a shell script and t=
-he
-> -real task is done by @command{grub-mkimage} and @command{grub-setup}.
-> -Therefore, you may run those commands directly to install GRUB, withou=
+> I have a number of patches mostly ready to go, but I'd prefer to make
+> sure that this general approach is agreed before preparing and sending
+> more than one of them.  I'd like to work one *_iterate function at a
+> time (except where multiple iterators are entangled in a stack such tha=
 t
-> -using @command{grub-install}. Don't do that, however, unless you are v=
-ery
-> -familiar with the internals of GRUB. Installing a boot loader on a run=
-ning
-> -OS may be extremely dangerous.
-> +real task is done by other tools such as @command{grub-mkimage}. There=
-fore,
-> +you may run those commands directly to install GRUB, without using
-> +@command{grub-install}. Don't do that, however, unless you are very fa=
-miliar
-> +with the internals of GRUB. Installing a boot loader on a running OS m=
-ay be
-> +extremely dangerous.
-> =20
->  @node Making a GRUB bootable CD-ROM
->  @section Making a GRUB bootable CD-ROM
-> @@ -688,8 +688,8 @@ storage devices.
->  @section The map between BIOS drives and OS devices
-> =20
->  If the device map file exists, the GRUB utilities (@command{grub-probe=
-},
-> -@command{grub-setup}, etc.) read it to map BIOS drives to OS devices. =
- This
-> -file consists of lines like this:
-> +etc.) read it to map BIOS drives to OS devices.  This file consists of=
- lines
-> +like this:
-> =20
->  @example
->  (@var{device}) @var{file}
-> @@ -2283,8 +2283,8 @@ bytes.
->  The sole function of @file{boot.img} is to read the first sector of th=
-e core
->  image from a local disk and jump to it.  Because of the size restricti=
-on,
->  @file{boot.img} cannot understand any file system structure, so
-> -@command{grub-setup} hardcodes the location of the first sector of the=
- core
-> -image into @file{boot.img} when installing GRUB.
-> +@command{grub-install} hardcodes the location of the first sector of t=
-he
-> +core image into @file{boot.img} when installing GRUB.
-> =20
->  @item diskboot.img
->  This image is used as the first sector of the core image when booting =
-from a
-> @@ -4689,9 +4689,9 @@ GRUB.
->  @node Invoking grub-install
->  @chapter Invoking grub-install
-> =20
-> -The program @command{grub-install} installs GRUB on your drive using
-> -@command{grub-mkimage} and (on some platforms) @command{grub-setup}.  =
-You
-> -must specify the device name on which you want to install GRUB, like t=
-his:
-> +The program @command{grub-install} generates a GRUB core image using
-> +@command{grub-mkimage} and installs it on your system.  You must speci=
-fy the
-> +device name on which you want to install GRUB, like this:
-> =20
->  @example
->  grub-install @var{install_device}
+> we need to change several at once, as is the case in parts of the
+> disk/filesystem stacks), as that's roughly the minimum sensible unit an=
+d
+> it makes it reasonably easy to grep for missing changes.
 >=20
-> =3D=3D=3D modified file 'docs/man/grub-bios-setup.h2m'
-> --- docs/man/grub-bios-setup.h2m	2012-02-27 13:24:22 +0000
-> +++ docs/man/grub-bios-setup.h2m	2013-01-02 17:07:57 +0000
-> @@ -1,5 +1,5 @@
->  [NAME]
-> -grub-setup \- set up a device to boot using GRUB
-> +grub-bios-setup \- set up a device to boot using GRUB
->  [SEE ALSO]
->  .BR grub-install (8),
->  .BR grub-mkimage (1),
+> Please review.
 >=20
-> =3D=3D=3D modified file 'docs/man/grub-install.h2m'
-> --- docs/man/grub-install.h2m	2011-04-21 14:17:48 +0000
-> +++ docs/man/grub-install.h2m	2013-01-07 10:49:45 +0000
-> @@ -3,5 +3,4 @@ grub-install \- install GRUB to a device
->  [SEE ALSO]
->  .BR grub-mkconfig (8),
->  .BR grub-mkimage (1),
-> -.BR grub-setup (8),
->  .BR grub-mkrescue (1)
->=20
-> =3D=3D=3D modified file 'docs/man/grub-mkimage.h2m'
-> --- docs/man/grub-mkimage.h2m	2011-04-21 14:17:48 +0000
-> +++ docs/man/grub-mkimage.h2m	2013-01-07 10:49:54 +0000
-> @@ -2,6 +2,5 @@
->  grub-mkimage \- make a bootable image of GRUB
->  [SEE ALSO]
->  .BR grub-install (8),
-> -.BR grub-setup (8),
->  .BR grub-mkrescue (1),
->  .BR grub-mknetdir (8)
->=20
-> =3D=3D=3D modified file 'docs/man/grub-sparc64-setup.h2m'
-> --- docs/man/grub-sparc64-setup.h2m	2012-02-27 13:24:22 +0000
-> +++ docs/man/grub-sparc64-setup.h2m	2013-01-02 17:08:02 +0000
-> @@ -1,5 +1,5 @@
->  [NAME]
-> -grub-setup \- set up a device to boot using GRUB
-> +grub-sparc64-setup \- set up a device to boot using GRUB
->  [SEE ALSO]
->  .BR grub-install (8),
->  .BR grub-mkimage (1),
->=20
-> =3D=3D=3D modified file 'util/bash-completion.d/grub-completion.bash.in=
-'
-> --- util/bash-completion.d/grub-completion.bash.in	2012-12-28 06:57:17 =
-+0000
-> +++ util/bash-completion.d/grub-completion.bash.in	2013-01-02 17:09:52 =
-+0000
-> @@ -252,10 +252,16 @@ _grub_setup () {
->          _filedir
->      fi
->  }
-> -__grub_setup_program=3D"@grub_setup@"
-> -have ${__grub_setup_program} && \
-> - complete -F _grub_setup -o filenames ${__grub_setup_program}
-> -unset __grub_setup_program
-> +
-> +__grub_bios_setup_program=3D"@grub_bios_setup@"
-> +have ${__grub_bios_setup_program} && \
-> + complete -F _grub_setup -o filenames ${__grub_bios_setup_program}
-> +unset __grub_bios_setup_program
-> +
-> +__grub_sparc64_setup_program=3D"@grub_sparc64_setup@"
-> +have ${__grub_sparc64_setup_program} && \
-> + complete -F _grub_setup -o filenames ${__grub_sparc64_setup_program}
-> +unset __grub_sparc64_setup_program
-> =20
-> =20
->  #
->=20
-> =3D=3D=3D modified file 'util/grub-install.in'
-> --- util/grub-install.in	2012-12-28 06:57:17 +0000
-> +++ util/grub-install.in	2013-01-07 10:49:33 +0000
-> @@ -114,8 +114,8 @@ echo
->  gettext "INSTALL_DEVICE must be system device filename.";echo
->  echo
-> =20
-> -gettext_printf "%s copies GRUB images into %s, and uses grub-setup
-> -to install grub into the boot sector.\n" "$self" "$grubdir";echo
-> +gettext_printf "%s copies GRUB images into %s.  On some platforms, it
-> +may also install GRUB into the boot sector.\n" "$self" "$grubdir";echo=
-
->  echo
->  gettext "Report bugs to <bug-grub@gnu.org>."; echo
->  }
+> Thanks,
 >=20
 >=20
+>=20
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
 
 
@@ -294,7 +189,7 @@ Regards
 Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
---------------enig69DE9A378BB83ED7A6023417
+--------------enig4300118BB5F6D406A17F060B
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -303,10 +198,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.12 (GNU/Linux)
 Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-iF4EAREKAAYFAlDt2ZAACgkQNak7dOguQgkgGwD7Bcv2pqu/klwksOF4DhejV0OL
-yKyQFZvesglpU9fVCXQBAMNaImJKpFr5BShbeTUhbkM5Iwd1Ccu6YdjoCXwTdagZ
-=LAdp
+iF4EAREKAAYFAlDt2dwACgkQNak7dOguQgm1igD/RoHUZVCNLK+5N8/gLxMX0WWy
+tF7+SVtsVQIGu+8jxFsBALWb+UEADWxwLRBwhN21fxhxu+rli818Mvy01r2gcprl
+=8cE6
 -----END PGP SIGNATURE-----
 
---------------enig69DE9A378BB83ED7A6023417--
+--------------enig4300118BB5F6D406A17F060B--
 
