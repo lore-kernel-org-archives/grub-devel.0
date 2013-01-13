@@ -1,49 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1TuJ0k-0005wj-9q
-	for mharc-grub-devel@gnu.org; Sun, 13 Jan 2013 03:33:46 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:46141)
+	id 1TuQip-0006vZ-98
+	for mharc-grub-devel@gnu.org; Sun, 13 Jan 2013 11:47:47 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:50555)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1TuJ0d-0005vi-My
-	for grub-devel@gnu.org; Sun, 13 Jan 2013 03:33:45 -0500
+	(envelope-from <phcoder@gmail.com>) id 1TuQih-0006ow-VD
+	for grub-devel@gnu.org; Sun, 13 Jan 2013 11:47:46 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1TuJ0Z-0001zs-Fb
-	for grub-devel@gnu.org; Sun, 13 Jan 2013 03:33:39 -0500
-Received: from mail-la0-f42.google.com ([209.85.215.42]:60686)
+	(envelope-from <phcoder@gmail.com>) id 1TuQib-0000x1-BE
+	for grub-devel@gnu.org; Sun, 13 Jan 2013 11:47:39 -0500
+Received: from mail-wg0-f50.google.com ([74.125.82.50]:63778)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1TuJ0Z-0001zo-8c
-	for grub-devel@gnu.org; Sun, 13 Jan 2013 03:33:35 -0500
-Received: by mail-la0-f42.google.com with SMTP id fe20so2967679lab.29
-	for <grub-devel@gnu.org>; Sun, 13 Jan 2013 00:33:33 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1TuQib-0000wk-50
+	for grub-devel@gnu.org; Sun, 13 Jan 2013 11:47:33 -0500
+Received: by mail-wg0-f50.google.com with SMTP id es5so1666308wgb.29
+	for <grub-devel@gnu.org>; Sun, 13 Jan 2013 08:47:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=x-received:date:from:to:subject:message-id:in-reply-to:references
-	:x-mailer:mime-version:content-type;
-	bh=HG9vjiQRnkv/IadaRTEy7VUPDkM+SQp24RxOsJapZOU=;
-	b=clwG3ePdaCkVFaFneGvxMBGb+F+1nKCJSFrlqbI9MyawYQ0+Bf1l6yMNzu2rmcYoQN
-	eEMstZQmgMZOsEjn3QNgKK/gin9HsRB4CACxavo9rdpLS89sZ/gh9SWAuk2WcRZWtXd+
-	gSseEyQksbq+6svKsBx+/xsHzv8pSnyi4F51dLMSzWYt2MSwVQUqqFoNB1IQPgW4Ev+C
-	mxHMFB04w88OFFhA75bIHzeiUSZlTPsVvlok7rCkwEY6q0C1czrtWJWKEqp1psl2X1xl
-	OzYaHaxhK1SFfjg+1yjIALQKnKJtJjToe2xn3/cb0sI8Kq39HAb82OUpsHayMp4O11Sw
-	vlJg==
-X-Received: by 10.152.144.71 with SMTP id sk7mr78065859lab.29.1358066013848;
-	Sun, 13 Jan 2013 00:33:33 -0800 (PST)
-Received: from opensuse.site (ppp91-78-198-46.pppoe.mtu-net.ru. [91.78.198.46])
-	by mx.google.com with ESMTPS id s9sm3866343lbc.12.2013.01.13.00.33.32
-	(version=SSLv3 cipher=RC4-SHA bits=128/128);
-	Sun, 13 Jan 2013 00:33:33 -0800 (PST)
-Date: Sun, 13 Jan 2013 12:33:30 +0400
-From: Andrey Borzenkov <arvidjaar@gmail.com>
+	h=x-received:message-id:date:from:user-agent:mime-version:to:subject
+	:references:in-reply-to:x-enigmail-version:content-type;
+	bh=7c47yDOOY1+7uLQpimDvjVV3jUX3refIZEgsqdDtG54=;
+	b=SXZp5A+nB/QBe/FhpYszisNDxlgvy3BD/V8p7hxEyjnTSkNRiKNhgPESf55vfJCBWS
+	LgvIeQJKOjwSDH22ZU39Kxb2PylOJloQPvx1+RiFvtjvyz2QC2MvRLwQViU0uMSdbDUc
+	+nhR5pZaBEBovAydVW/gdAYuuPzc+rdtsTzVvwREt/1KvCzs3FPrUuVdX4LWCMBm/kDY
+	c93jixWHP/5KBZgI6V5eFTNIsynLYoHH8vngIdV1FsLGst9GNKUc+KpDiZHe3fwP1387
+	uNaYJWzk2kjjGV3yzZT4SunhGMcezV1nzPyCvH/cP/MpKu2yNemEkP3jJ4ikRp+E7C5h
+	IpzQ==
+X-Received: by 10.180.39.143 with SMTP id p15mr8207372wik.14.1358095651668;
+	Sun, 13 Jan 2013 08:47:31 -0800 (PST)
+Received: from debian.x201.phnet (90-242.203-62.cust.bluewin.ch.
+	[62.203.242.90])
+	by mx.google.com with ESMTPS id gz3sm8878614wib.2.2013.01.13.08.47.30
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Sun, 13 Jan 2013 08:47:30 -0800 (PST)
+Message-ID: <50F2E51A.8000409@gmail.com>
+Date: Sun, 13 Jan 2013 17:47:22 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:10.0.11) Gecko/20121122 Icedove/10.0.11
+MIME-Version: 1.0
 To: grub-devel@gnu.org
 Subject: Re: DSA GnuPG signatures
-Message-ID: <20130113123330.32f5d374@opensuse.site>
-In-Reply-To: <50F07BFE.4050800@gmail.com>
 References: <50F07BFE.4050800@gmail.com>
-X-Mailer: Claws Mail 3.9.0 (GTK+ 2.24.10; x86_64-suse-linux-gnu)
-Mime-Version: 1.0
-Content-Type: multipart/signed; micalg=PGP-SHA1;
-	boundary="Sig_/sQSbksv2D8WLvRip9uJ_Z6s";
-	protocol="application/pgp-signature"
+	<20130113123330.32f5d374@opensuse.site>
+In-Reply-To: <20130113123330.32f5d374@opensuse.site>
+X-Enigmail-Version: 1.4.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig6B5903044DCC8E180B2B7A9E"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
-X-Received-From: 209.85.215.42
+X-Received-From: 74.125.82.50
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -56,57 +61,98 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 13 Jan 2013 08:33:45 -0000
+X-List-Received-Date: Sun, 13 Jan 2013 16:47:46 -0000
 
---Sig_/sQSbksv2D8WLvRip9uJ_Z6s
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig6B5903044DCC8E180B2B7A9E
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-=D0=92 Fri, 11 Jan 2013 21:54:22 +0100
-Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=B8=
-=D1=88=D0=B5=D1=82:
+On 13.01.2013 09:33, Andrey Borzenkov wrote:
 
-> Hello, all. I've just committed import of libgcrypt and implementation
-> of related code to check signatures. Short usage:
-> verify_detached FILE FILE.sig [pubkey.gpg]
-
-Just to be sure. Signature is created using
-
-gpg --detach-sign FILE
-
-correct?
-
-> trust KEY.gpg
-> distruct KEYID
-
-distrust?
-
-> check_signatures=3D[enforce|no]
->
-
-There is no command to list currently trusted keys. Would it be
-useful? key_list or "trust --list"?
-=20
-> grub-mkimage -k KEY gcry_dsa verify [...]
+> =D0=92 Fri, 11 Jan 2013 21:54:22 +0100
+> Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=
+=B8=D1=88=D0=B5=D1=82:
 >=20
-> When check_signatures=3Denforce every time anthing tries to open a file
-> its signature (file.sig) is looked for and the open fails if signature
-> is absent or invalid.
+>> Hello, all. I've just committed import of libgcrypt and implementation=
 
-This means - *any* file, including grub.cfg, themes etc? Or does it
-apply to modules only?
+>> of related code to check signatures. Short usage:
+>> verify_detached FILE FILE.sig [pubkey.gpg]
+>=20
+> Just to be sure. Signature is created using
+>=20
+> gpg --detach-sign FILE
+>=20
+> correct?
+>=20
 
---Sig_/sQSbksv2D8WLvRip9uJ_Z6s
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Disposition: attachment; filename=signature.asc
+
+
+Yes
+
+>> trust KEY.gpg
+>> distruct KEYID
+>=20
+> distrust?
+>=20
+
+
+
+The opposite of trust
+
+>> check_signatures=3D[enforce|no]
+>>
+>=20
+> There is no command to list currently trusted keys. Would it be
+> useful? key_list or "trust --list"?
+> =20
+
+Added.
+
+
+>> grub-mkimage -k KEY gcry_dsa verify [...]
+>>
+>> When check_signatures=3Denforce every time anthing tries to open a fil=
+e
+>> its signature (file.sig) is looked for and the open fails if signature=
+
+>> is absent or invalid.
+>=20
+> This means - *any* file, including grub.cfg, themes etc? Or does it
+> apply to modules only?
+>=20
+
+All files.
+
+>=20
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+
+
+
+
+
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
+
+
+--------------enig6B5903044DCC8E180B2B7A9E
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
-Version: GnuPG v2.0.19 (GNU/Linux)
+Version: GnuPG v1.4.12 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-iEYEARECAAYFAlDycVoACgkQR6LMutpd94z64gCfdDZZQMeSPsjsttdwAWteZvSz
-810AoMbm4L7r5wCTxDr7ywIWsDgHnVZH
-=HGxR
+iF4EAREKAAYFAlDy5RsACgkQNak7dOguQgnreQEAmSraw54WCuopmVm+JFC/aTsn
+CCyIierh/bpyCTHr3xYBAIkr4Npe8CZqXqmmwK111ZjdujihyWm4wIpyKJxQl1bS
+=thf1
 -----END PGP SIGNATURE-----
 
---Sig_/sQSbksv2D8WLvRip9uJ_Z6s--
+--------------enig6B5903044DCC8E180B2B7A9E--
 
