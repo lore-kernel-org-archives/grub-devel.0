@@ -1,52 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Tv4wq-00033m-15
-	for mharc-grub-devel@gnu.org; Tue, 15 Jan 2013 06:44:56 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:34793)
+	id 1TvAce-0005DA-KX
+	for mharc-grub-devel@gnu.org; Tue, 15 Jan 2013 12:48:28 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:47163)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Tv4wn-00032Q-TC
-	for grub-devel@gnu.org; Tue, 15 Jan 2013 06:44:54 -0500
+	(envelope-from <lavrin@gmail.com>) id 1TvAca-0005Bl-Mz
+	for grub-devel@gnu.org; Tue, 15 Jan 2013 12:48:27 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Tv4wm-0000dM-SM
-	for grub-devel@gnu.org; Tue, 15 Jan 2013 06:44:53 -0500
-Received: from mail-wi0-f181.google.com ([209.85.212.181]:52918)
+	(envelope-from <lavrin@gmail.com>) id 1TvAcY-0007Gf-24
+	for grub-devel@gnu.org; Tue, 15 Jan 2013 12:48:24 -0500
+Received: from mail-vc0-f177.google.com ([209.85.220.177]:60350)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Tv4wm-0000dD-LR
-	for grub-devel@gnu.org; Tue, 15 Jan 2013 06:44:52 -0500
-Received: by mail-wi0-f181.google.com with SMTP id hq4so2200576wib.14
-	for <grub-devel@gnu.org>; Tue, 15 Jan 2013 03:44:50 -0800 (PST)
+	(envelope-from <lavrin@gmail.com>) id 1TvAcX-0007GJ-Uo
+	for grub-devel@gnu.org; Tue, 15 Jan 2013 12:48:22 -0500
+Received: by mail-vc0-f177.google.com with SMTP id fo14so171586vcb.22
+	for <grub-devel@gnu.org>; Tue, 15 Jan 2013 09:48:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=x-received:message-id:date:from:user-agent:mime-version:to:subject
-	:references:in-reply-to:x-enigmail-version:content-type;
-	bh=v0IhfBQ3q3X3kDzun6TKTEwm+Pnjn19L9oKXSPG3YYQ=;
-	b=EOe8OKa3SpXWKNhDb61Lt091G8olKDtvpqv9cICS2pneTkrhhSepeTIp5NmLioT8kU
-	xupeYVaBYtiVprF/pNAVi7qlDnNtNQwtJtGDRmM2PXq2ZGk1U/KqG2+I2wZ4rmtAoXG8
-	LtAjPLfCWPKLwlHXRHTHXOGmzq96/XGXnoDm7gexcBIV1YW4IFf4TLg79y0zR3G93o6n
-	SxHtpVoFC0ZEZaU+AFkTXuVVHjNLTWXWb00Ja1/jgKcYPRZg2oLpi06BR+q6mMvkyI/b
-	SUtdAYMir8CmivRF43oi317tZR6eHHd5Dqx84QNnen3CefZp8FksN1inchY/QItN4XHl
-	qOOA==
-X-Received: by 10.194.240.129 with SMTP id wa1mr48433093wjc.21.1358250290107; 
-	Tue, 15 Jan 2013 03:44:50 -0800 (PST)
-Received: from debian.x201.phnet ([217.193.148.98])
-	by mx.google.com with ESMTPS id w5sm3072446wif.11.2013.01.15.03.44.48
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Tue, 15 Jan 2013 03:44:49 -0800 (PST)
-Message-ID: <50F5412E.7040604@gmail.com>
-Date: Tue, 15 Jan 2013 12:44:46 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:10.0.11) Gecko/20121122 Icedove/10.0.11
+	h=mime-version:date:message-id:subject:from:to:content-type
+	:content-transfer-encoding;
+	bh=uSnrCsUmKkb3152gnRf9p54ckZnwKwo/YW0OPulSKx8=;
+	b=vNiFNQE6cM9f9WmFeXhlkHBMYFOYDBbaEuHLsnum6G794JQ/Na1yqCVDDUy2o3uX0Q
+	kxsqs+73u2R5ZYw9VcuDVHt+l+0HI20NE6r9vJOY3201ozxHREZthEMlfgXJure3apgy
+	EWfcfxBlLFBNk2n+KpBPfA1fgcG9xfV+JOifxW/cqbOMTkjl1l0ew24fDxUEfODl2mD5
+	XS3tpxre4t3gpd+9+rOUd1Cl+79LjpR5uYgfaPKimlNwQbFVdX2sCuC4ihKNGPOQuekg
+	V99sfaanOGDtVji68XicJXkqOb6a3VnJRvYAUSeeqzUKU+h6i8BzwIychAPBbOzMkLKQ
+	HWew==
 MIME-Version: 1.0
+Received: by 10.52.20.108 with SMTP id m12mr93021038vde.11.1358272100719; Tue,
+	15 Jan 2013 09:48:20 -0800 (PST)
+Received: by 10.52.24.140 with HTTP; Tue, 15 Jan 2013 09:48:20 -0800 (PST)
+Date: Tue, 15 Jan 2013 18:48:20 +0100
+Message-ID: <CAG=dCO0h9+4hej27PGG-2nVTNud11e5K4HE1p_x00LnbmMgjqg@mail.gmail.com>
+Subject: Enabling DragonFly BSD disklabel64 read support
+From: =?UTF-8?Q?Rados=C5=82aw_Szymczyszyn?= <lavrin@gmail.com>
 To: grub-devel@gnu.org
-Subject: Re: [PATCH] Remove nested functions from script reading and parsing
-References: <20130115105634.GA29740@riva.dynamic.greenend.org.uk>
-In-Reply-To: <20130115105634.GA29740@riva.dynamic.greenend.org.uk>
-X-Enigmail-Version: 1.4.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig76E522F94FD7A68697ECB57E"
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
-X-Received-From: 209.85.212.181
+X-Received-From: 209.85.220.177
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -59,37 +49,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 15 Jan 2013 11:44:54 -0000
+X-List-Received-Date: Tue, 15 Jan 2013 17:48:27 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig76E522F94FD7A68697ECB57E
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Hello everyone,
 
-On 15.01.2013 11:56, Colin Watson wrote:
+I'd like to extend GRUB to be able to read the DragonFly BSD's
+disklabel64 format. On my way there, adding support for disklabel32 -
+unreadable by GRUB now, but similar to Free/Open/NetBSD disklabel - is
+an option, too.
 
-> Part three of my nested functions patch set.  Size changes:
+I've already played with GRUB a bit, run its test suite and prepared
+some disk images with MBR and FBSD disklabel, DFly disklabel and DFly
+disklabel64. I've also extended the build system to build and link
+with libgrubmods.a a new module placed in grub-core/partmap/dfly.c.
+These changes aren't available anywhere on the net, yet.
 
-Go ahead for parts 2 and 3.
+One thing I've found lacking in the documentation is the grub-shell's
+requirement for xorriso. It's nothing fancy, but the program is used
+on a script line whose both outputs are redirected to /dev/null, so
+finding out what's missing might not be that straightforward.
 
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
+On, to my questions:
+- Is there any up-to-date git mirror of GRUB available? Learning bzr
+isn't a showstopper, but staying with the tool I know would be
+preferable.
+- The source code includes some grub_dprintf diagnostics, but neither
+the tests nor running grub_shell shows any of this output. What's the
+proper way of enabling these diagnostic messages?
 
+Thanks in advance.
 
---------------enig76E522F94FD7A68697ECB57E
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.12 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iF4EAREKAAYFAlD1QS4ACgkQNak7dOguQgn+RwD7B8NX7T6bGnka0MERavedhahI
-CQNUb1iQPVf1c7ObcnUA/2pwfQdxO17DCIfga4oFNoIBZfPs/iQPOWKRRAjiXD/a
-=3Ta+
------END PGP SIGNATURE-----
-
---------------enig76E522F94FD7A68697ECB57E--
+Regards,
+Rados=C5=82aw Szymczyszyn
 
