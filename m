@@ -1,52 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Tx3do-00005j-Q6
-	for mharc-grub-devel@gnu.org; Sun, 20 Jan 2013 17:45:28 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:35326)
+	id 1Tx3k3-0000kz-HX
+	for mharc-grub-devel@gnu.org; Sun, 20 Jan 2013 17:51:55 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:36262)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Tx3dl-0008VJ-AO
-	for grub-devel@gnu.org; Sun, 20 Jan 2013 17:45:27 -0500
+	(envelope-from <phcoder@gmail.com>) id 1Tx3k1-0000kg-2j
+	for grub-devel@gnu.org; Sun, 20 Jan 2013 17:51:54 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Tx3dj-0005rk-VP
-	for grub-devel@gnu.org; Sun, 20 Jan 2013 17:45:25 -0500
-Received: from mail-ea0-f179.google.com ([209.85.215.179]:54180)
+	(envelope-from <phcoder@gmail.com>) id 1Tx3jy-0007G1-Lb
+	for grub-devel@gnu.org; Sun, 20 Jan 2013 17:51:52 -0500
+Received: from mail-ee0-f44.google.com ([74.125.83.44]:53541)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Tx3dj-0005rd-N6
-	for grub-devel@gnu.org; Sun, 20 Jan 2013 17:45:23 -0500
-Received: by mail-ea0-f179.google.com with SMTP id d12so1391813eaa.24
-	for <grub-devel@gnu.org>; Sun, 20 Jan 2013 14:45:22 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1Tx3jy-0007Fd-AJ
+	for grub-devel@gnu.org; Sun, 20 Jan 2013 17:51:50 -0500
+Received: by mail-ee0-f44.google.com with SMTP id l10so2659645eei.31
+	for <grub-devel@gnu.org>; Sun, 20 Jan 2013 14:51:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=x-received:message-id:date:from:user-agent:mime-version:to:subject
 	:references:in-reply-to:x-enigmail-version:content-type;
-	bh=+s5aGyhA7T81Wq7uO1xQlfJNaZAeCXCGk8F4xttqDLs=;
-	b=uIYUL6FLfAfSbBhjSIjG0eFlmuBRWs94/t0MIOihAr3M61M4MGsgi4YvggYzqVY5a0
-	rdnDLWtsYb4Trgkg4EjSTQIsf0yqQMBtdWREplGxVZ7sTBPs0CukJDQ9MdkIM0Td/LpX
-	M3XiREBd2Q5NeAvQ84m69JeNZ6xzixVbVPmFrplOoRCQQ5pMGKLKAonE8EiRy1ka4uYf
-	Vm/j3Powx2QeVnPqDr2zbC7M8ByJHJa2R/dX+bHvaqNq8mXDcowCrCqHdBc9t/uiJ/lg
-	vQAD3CNlzsezaDrltZfvra7UoNSigbmE5Ez8QL2OrQcj6lCiU4EkJuZk6ii0Py74mEN8
-	jnOA==
-X-Received: by 10.14.176.66 with SMTP id a42mr53357667eem.34.1358721922815;
-	Sun, 20 Jan 2013 14:45:22 -0800 (PST)
+	bh=bjNtOo1Kla2WzZfU6GVRWVWBfsGShwSX+0wSgI03ZvE=;
+	b=D2KNnrtcqKawxvDxbVTExLvanD6wn8RnTOZbk88Ebk2FPYVPw81Eh1F1c4PpQaxTQw
+	Bq2odfmo9HWwdXkjHm94C162GbgnuTgAR7EUY0I5l8YwNzwowMjIx92xaPiq1qVIDbgd
+	9bdyEun/MP0/unWSIs68ka2Ys3AJ5XXsbtP2FsRaAMcuX8jmgw6vb4eCJuoRzwZIWu8U
+	MEVSYlEqWBNPcwNojQbe8GKNNLRYDw9R0ZYG/sLBmh6fgLh8W5lpclHWIfhbvTlat+jU
+	iFmflnYNZRHgoc+lhvqLt2MI4X4wGShNZm91Acku1WXPzTbd4mXdKXJXvh8GtHwIg/aq
+	o0nA==
+X-Received: by 10.14.221.9 with SMTP id q9mr53735532eep.3.1358722309278;
+	Sun, 20 Jan 2013 14:51:49 -0800 (PST)
 Received: from debian.x201.phnet (90-165.78-83.cust.bluewin.ch. [83.78.165.90])
-	by mx.google.com with ESMTPS id l3sm19567932een.14.2013.01.20.14.45.21
+	by mx.google.com with ESMTPS id z8sm19575570eeo.11.2013.01.20.14.51.47
 	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Sun, 20 Jan 2013 14:45:22 -0800 (PST)
-Message-ID: <50FC7375.2080105@gmail.com>
-Date: Sun, 20 Jan 2013 23:45:09 +0100
+	Sun, 20 Jan 2013 14:51:48 -0800 (PST)
+Message-ID: <50FC7502.2070006@gmail.com>
+Date: Sun, 20 Jan 2013 23:51:46 +0100
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
 	rv:10.0.11) Gecko/20121122 Icedove/10.0.11
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Subject: Re: [PATCH] fix autogen rules
-References: <1358717712-10957-1-git-send-email-arvidjaar@gmail.com>
-In-Reply-To: <1358717712-10957-1-git-send-email-arvidjaar@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH] Document menuentry --id option
+References: <1347987201.1612.5.camel@opensuse.site>
+In-Reply-To: <1347987201.1612.5.camel@opensuse.site>
 X-Enigmail-Version: 1.4.1
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="------------enigEFB4BCA4FF3DA3796822922F"
+	boundary="------------enigC8FB19544DC63F183E6F8700"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
-X-Received-From: 209.85.215.179
+X-Received-From: 74.125.83.44
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -59,62 +59,100 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 20 Jan 2013 22:45:27 -0000
+X-List-Received-Date: Sun, 20 Jan 2013 22:51:55 -0000
 
 This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigEFB4BCA4FF3DA3796822922F
+--------------enigC8FB19544DC63F183E6F8700
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-Committed, thanks.
-On 20.01.2013 22:35, Andrey Borzenkov wrote:
+On 18.09.2012 18:53, Andrey Borzenkov wrote:
 
-> diff --git a/ChangeLog b/ChangeLog
-> index 3ac8171..5c4bbaf 100644
-> --- a/ChangeLog
-> +++ b/ChangeLog
-> @@ -1,3 +1,8 @@
-> +2013-01-20  Andrey Borzenkov <arvidjaar@gmail.com>
+>=20
+> =3D=3D=3D modified file 'ChangeLog'
+> --- old/ChangeLog	2012-09-18 11:04:06 +0000
+> +++ new/ChangeLog	2012-09-18 16:28:12 +0000
+> @@ -1,3 +1,7 @@
+> +2012-09-18  Andrey Borzenkov  <arvidjaar@gmail.com>
 > +
-> +	* conf/Makefile.common: Fix autogen rules to pass definition
-> +	files on stdin; Makefile.util.am needs Makefile.utilgcry.def
+> +	* docs/grub.texi: Document menuentry --id option.
 > +
->  2013-01-20  Colin Watson  <cjwatson@ubuntu.com>
+>  2012-09-18  Vladimir Serbinenko  <phcoder@gmail.com>
 > =20
->  	Remove nested functions from ELF iterators.
-> diff --git a/conf/Makefile.common b/conf/Makefile.common
-> index 5b9cd92..75c0a5e 100644
-> --- a/conf/Makefile.common
-> +++ b/conf/Makefile.common
-> @@ -169,12 +169,12 @@ $(top_srcdir)/Makefile.tpl: $(top_srcdir)/gentpl.=
-py
->  	mv $@.new $@
+>  	* util/grub-mkconfig_lib.in (grub_tab): New variable.
+>=20
+> =3D=3D=3D modified file 'docs/grub.texi'
+> --- old/docs/grub.texi	2012-07-31 22:18:57 +0000
+> +++ new/docs/grub.texi	2012-09-18 16:02:26 +0000
+> @@ -1502,7 +1502,7 @@
+>  exit status of a function is the exit status of the last command execu=
+ted in
+>  the body.
 > =20
->  .PRECIOUS: $(top_srcdir)/Makefile.util.am
-> -$(top_srcdir)/Makefile.util.am: $(top_srcdir)/Makefile.util.def $(top_=
-srcdir)/Makefile.tpl
-> -	autogen -T $(top_srcdir)/Makefile.tpl $< | sed -e '/^$$/{N;/^\\n$$/D;=
-}' > $@.new || (rm -f $@.new; exit 1)
-> +$(top_srcdir)/Makefile.util.am: $(top_srcdir)/Makefile.util.def $(top_=
-srcdir)/Makefile.utilgcry.def $(top_srcdir)/Makefile.tpl
-> +	cat $(top_srcdir)/Makefile.util.def $(top_srcdir)/Makefile.utilgcry.d=
-ef | autogen -T $(top_srcdir)/Makefile.tpl | sed -e '/^$$/{N;/^\\n$$/D;}'=
- > $@.new || (rm -f $@.new; exit 1)
->  	mv $@.new $@
+> -@item menuentry @var{title} [@option{--class=3Dclass} @dots{}] [@optio=
+n{--users=3Dusers}] [@option{--unrestricted}] [@option{--hotkey=3Dkey}] @=
+{ @var{command}; @dots{} @}
+> +@item menuentry @var{title} [@option{--class=3Dclass} @dots{}] [@optio=
+n{--users=3Dusers}] [@option{--unrestricted}] [@option{--hotkey=3Dkey}] [=
+@option{--id=3Did}] @{ @var{command}; @dots{} @}
+>  @xref{menuentry}.
+>  @end table
 > =20
->  .PRECIOUS: $(top_srcdir)/grub-core/Makefile.core.am
->  $(top_srcdir)/grub-core/Makefile.core.am: $(top_srcdir)/grub-core/Make=
-file.core.def $(top_srcdir)/grub-core/Makefile.gcry.def $(top_srcdir)/Mak=
-efile.tpl
->  	if [ "x$$GRUB_CONTRIB" !=3D x ]; then echo "You need to run ./autogen=
-=2Esh manually." >&2; exit 1; fi
-> -	autogen -T $(top_srcdir)/Makefile.tpl $(top_srcdir)/grub-core/Makefil=
-e.core.def $(top_srcdir)/grub-core/Makefile.gcry.def | sed -e '/^$$/{N;/^=
-\\n$$/D;}' > $@.new || (rm -f $@.new; exit 1)
-> +	cat $(top_srcdir)/grub-core/Makefile.core.def $(top_srcdir)/grub-core=
-/Makefile.gcry.def | autogen -T $(top_srcdir)/Makefile.tpl | sed -e '/^$$=
-/{N;/^\\n$$/D;}' > $@.new || (rm -f $@.new; exit 1)
->  	mv $@.new $@
+> @@ -3114,11 +3114,12 @@
+> =20
+>  @deffn Command menuentry @var{title} @
+>   [@option{--class=3Dclass} @dots{}] [@option{--users=3Dusers}] @
+> - [@option{--unrestricted}] [@option{--hotkey=3Dkey}] @
+> + [@option{--unrestricted}] [@option{--hotkey=3Dkey}] [@option{--id=3Di=
+d}] @
+>   @{ @var{command}; @dots{} @}
+>  This defines a GRUB menu entry named @var{title}.  When this entry is
+>  selected from the menu, GRUB will set the @var{chosen} environment var=
+iable
+> -to @var{title}, execute the list of commands given within braces, and =
+if the
+> +to value of @option{--id} or @var{title} if @option{--id} is not given=
+,
+> +execute the list of commands given within braces, and if the
+
+It's better to not mention the possible usage of title for this at all.
+Ehile it's kept for backward compatibility it has problems when language
+or disk name changes and hence discouraged.
+
+>  last command in the list returned successfully and a kernel was loaded=
+ it
+>  will execute the @command{boot} command.
+> =20
+> @@ -3135,6 +3136,9 @@
+>  The @option{--hotkey} option associates a hotkey with a menu entry.
+>  @var{key} may be a single letter, or one of the aliases @samp{backspac=
+e},
+>  @samp{tab}, or @samp{delete}.
+> +
+> +The @option{--id} may be used to associate unique identifier with a me=
+nu entry.
+> +@var{id} is arbitrary string.
+
+It has to be
+[a-zA-Z_][0-9a-zA-Z_]*
+(while arbitrary string would work it's not a good idea.
+
+>  @end deffn
+> =20
+> =20
+> @@ -3143,7 +3147,7 @@
+> =20
+>  @deffn Command submenu @var{title} @
+>   [@option{--class=3Dclass} @dots{}] [@option{--users=3Dusers}] @
+> - [@option{--unrestricted}] [@option{--hotkey=3Dkey}] @
+> + [@option{--unrestricted}] [@option{--hotkey=3Dkey}] [@option{--id=3Di=
+d}] @
+>   @{ @var{menu entries} @dots{} @}
+>  This defines a submenu.  An entry called @var{title} will be added to =
+the
+>  menu; when that entry is selected, a new menu will be displayed showin=
+g all
+>=20
 
 
 
@@ -123,7 +161,7 @@ Regards
 Vladimir '=CF=86-coder/phcoder' Serbinenko
 
 
---------------enigEFB4BCA4FF3DA3796822922F
+--------------enigC8FB19544DC63F183E6F8700
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -132,10 +170,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.12 (GNU/Linux)
 Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-iF4EAREKAAYFAlD8c3YACgkQNak7dOguQgkfNwD/e97mrXBk2FF3OarnGAIGs3c+
-DA8I3k96MSytvXf1ViYA/3DVi1FAw23m85QOgdWD4r4eHtAOtDfbZ1O2pmE0SqNO
-=MoAQ
+iF4EAREKAAYFAlD8dQIACgkQNak7dOguQglB6wD+Mf+9ESqLQy+5rrEz6+cMssCi
+eL5KECE4it4w8Rrieq8A/0ahS723Der944bfl+kun5Wa1rWPUIxqL7nICCx0VeJS
+=nJA+
 -----END PGP SIGNATURE-----
 
---------------enigEFB4BCA4FF3DA3796822922F--
+--------------enigC8FB19544DC63F183E6F8700--
 
