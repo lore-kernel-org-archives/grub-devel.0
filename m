@@ -1,43 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Tx2ZA-0004st-8u
-	for mharc-grub-devel@gnu.org; Sun, 20 Jan 2013 16:36:36 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:53009)
+	id 1Tx2iS-0007g1-AM
+	for mharc-grub-devel@gnu.org; Sun, 20 Jan 2013 16:46:12 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:54635)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Tx2Z7-0004sR-JH
-	for grub-devel@gnu.org; Sun, 20 Jan 2013 16:36:35 -0500
+	(envelope-from <phcoder@gmail.com>) id 1Tx2iP-0007fZ-7l
+	for grub-devel@gnu.org; Sun, 20 Jan 2013 16:46:10 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Tx2Z6-0006Os-6O
-	for grub-devel@gnu.org; Sun, 20 Jan 2013 16:36:33 -0500
-Received: from mail-lb0-f179.google.com ([209.85.217.179]:47804)
+	(envelope-from <phcoder@gmail.com>) id 1Tx2iO-0000EM-2S
+	for grub-devel@gnu.org; Sun, 20 Jan 2013 16:46:09 -0500
+Received: from mail-ee0-f50.google.com ([74.125.83.50]:49563)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Tx2Z5-0006Ok-UV
-	for grub-devel@gnu.org; Sun, 20 Jan 2013 16:36:32 -0500
-Received: by mail-lb0-f179.google.com with SMTP id gm13so4001828lbb.38
-	for <grub-devel@gnu.org>; Sun, 20 Jan 2013 13:36:30 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1Tx2iN-0000EF-SY
+	for grub-devel@gnu.org; Sun, 20 Jan 2013 16:46:08 -0500
+Received: by mail-ee0-f50.google.com with SMTP id e51so2633710eek.23
+	for <grub-devel@gnu.org>; Sun, 20 Jan 2013 13:46:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=x-received:from:to:subject:date:message-id:x-mailer;
-	bh=7a2XNilsNU+z7wDMGfZIyniBWyj5JQoqh0pCnJPzIwc=;
-	b=gMbXOE5ABNFWgFojqH2BgahOsWuWF+JKIrST2hbF/AYs2RuszelQUk7XXlQyjKzBV/
-	VNc8orE+Xnf+rPgxScwKxKgOm3oFj5SrgGvwPEsTEPvkDUKtyPbSxzQYap6WKf06vHQq
-	7jlZIVo2DS9/b0pZJ1xiKGognbNYvsshBd/VOofU3l+RoEfqxNO08fCa/JPSwZ2na679
-	3K4HIgpa8e5Ca8VlHHd7Fh3CJoxWw3Mukk1TTZYT1xe9NOt6fAN5MxXE4fWi/i3oqjef
-	dab2p9rwIRhIN+oaBS/pBetc8pqU+z5b+3b2rmV54GhZGdB3B738q7c32YtD9Y4zNTC4
-	oI/Q==
-X-Received: by 10.112.50.43 with SMTP id z11mr6674862lbn.36.1358717790745;
-	Sun, 20 Jan 2013 13:36:30 -0800 (PST)
-Received: from localhost.localdomain (ppp91-78-198-46.pppoe.mtu-net.ru.
-	[91.78.198.46])
-	by mx.google.com with ESMTPS id ml1sm4486889lab.15.2013.01.20.13.36.29
-	(version=TLSv1.2 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Sun, 20 Jan 2013 13:36:29 -0800 (PST)
-From: Andrey Borzenkov <arvidjaar@gmail.com>
+	h=x-received:message-id:date:from:user-agent:mime-version:to:subject
+	:references:in-reply-to:x-enigmail-version:content-type;
+	bh=wYozhwQ3sKlkTIEOwmrCOiknjUDl0pRM3VmLs1Uilyo=;
+	b=zaHuNVpjhbujkCljPWRC46S3kEMJwcqsx5JG1RGOgze60nWYNfqDcYCSBJbrn8ZQQo
+	sWL62fj5LVZ4CUMemHgfpNc667QSUGjzqU8onCnXAj/7ce7lWzk4z6VB90KZBJCRLWRd
+	1L3KuUMvzn/rcH2+VNzC0k1gpFS01bgGAbkV4aM6+xHoNN8et4JVgWkF7ogBmGFOHI/j
+	Cz7Gags4qZyRgByPeEC5tEPI58mxUmzmLK6iaDeD25ztiKqrXswTrHPi7wjTaA+VmvHJ
+	9YhpDhIGoy9/k5Swioxw+SGqDZ5Rv6a7jIiJ5omjD3CJ5kuFJMJaUB+DeY9wjLUH4bCi
+	KIxA==
+X-Received: by 10.14.224.199 with SMTP id x47mr52620574eep.19.1358718367072;
+	Sun, 20 Jan 2013 13:46:07 -0800 (PST)
+Received: from debian.x201.phnet (90-165.78-83.cust.bluewin.ch. [83.78.165.90])
+	by mx.google.com with ESMTPS id f49sm19369577eep.12.2013.01.20.13.46.05
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Sun, 20 Jan 2013 13:46:06 -0800 (PST)
+Message-ID: <50FC659C.6020105@gmail.com>
+Date: Sun, 20 Jan 2013 22:46:04 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:10.0.11) Gecko/20121122 Icedove/10.0.11
+MIME-Version: 1.0
 To: grub-devel@gnu.org
-Subject: [PATCH] fix autogen rules
-Date: Mon, 21 Jan 2013 01:35:12 +0400
-Message-Id: <1358717712-10957-1-git-send-email-arvidjaar@gmail.com>
-X-Mailer: git-send-email 1.7.10.4
+Subject: Re: [PATCH] Long USB transfers problem
+References: <1354402009.2479.108.camel@pracovna>
+In-Reply-To: <1354402009.2479.108.camel@pracovna>
+X-Enigmail-Version: 1.4.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig8A6394004AF9F23B7FFE3AD3"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
-X-Received-From: 209.85.217.179
+X-Received-From: 74.125.83.50
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -50,54 +59,96 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 20 Jan 2013 21:36:35 -0000
+X-List-Received-Date: Sun, 20 Jan 2013 21:46:10 -0000
 
-1. Makefile.util.am needs Makefile.utilgcry.def
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig8A6394004AF9F23B7FFE3AD3
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-2. autogen takes single definition file as parameter. Change autogen
-invocation to match autogen.sh script - pipe all input files instead
-of passing them as parameters.
 
-Signed-off-by: Andrey Borzenkov <arvidjaar@gmail.com>
+Committed, thanks
 
----
- ChangeLog            |    5 +++++
- conf/Makefile.common |    6 +++---
- 2 files changed, 8 insertions(+), 3 deletions(-)
+On 01.12.2012 23:46, Ale=C5=A1 Nesrsta wrote:
 
-diff --git a/ChangeLog b/ChangeLog
-index 3ac8171..5c4bbaf 100644
---- a/ChangeLog
-+++ b/ChangeLog
-@@ -1,3 +1,8 @@
-+2013-01-20  Andrey Borzenkov <arvidjaar@gmail.com>
-+
-+	* conf/Makefile.common: Fix autogen rules to pass definition
-+	files on stdin; Makefile.util.am needs Makefile.utilgcry.def
-+
- 2013-01-20  Colin Watson  <cjwatson@ubuntu.com>
- 
- 	Remove nested functions from ELF iterators.
-diff --git a/conf/Makefile.common b/conf/Makefile.common
-index 5b9cd92..75c0a5e 100644
---- a/conf/Makefile.common
-+++ b/conf/Makefile.common
-@@ -169,12 +169,12 @@ $(top_srcdir)/Makefile.tpl: $(top_srcdir)/gentpl.py
- 	mv $@.new $@
- 
- .PRECIOUS: $(top_srcdir)/Makefile.util.am
--$(top_srcdir)/Makefile.util.am: $(top_srcdir)/Makefile.util.def $(top_srcdir)/Makefile.tpl
--	autogen -T $(top_srcdir)/Makefile.tpl $< | sed -e '/^$$/{N;/^\\n$$/D;}' > $@.new || (rm -f $@.new; exit 1)
-+$(top_srcdir)/Makefile.util.am: $(top_srcdir)/Makefile.util.def $(top_srcdir)/Makefile.utilgcry.def $(top_srcdir)/Makefile.tpl
-+	cat $(top_srcdir)/Makefile.util.def $(top_srcdir)/Makefile.utilgcry.def | autogen -T $(top_srcdir)/Makefile.tpl | sed -e '/^$$/{N;/^\\n$$/D;}' > $@.new || (rm -f $@.new; exit 1)
- 	mv $@.new $@
- 
- .PRECIOUS: $(top_srcdir)/grub-core/Makefile.core.am
- $(top_srcdir)/grub-core/Makefile.core.am: $(top_srcdir)/grub-core/Makefile.core.def $(top_srcdir)/grub-core/Makefile.gcry.def $(top_srcdir)/Makefile.tpl
- 	if [ "x$$GRUB_CONTRIB" != x ]; then echo "You need to run ./autogen.sh manually." >&2; exit 1; fi
--	autogen -T $(top_srcdir)/Makefile.tpl $(top_srcdir)/grub-core/Makefile.core.def $(top_srcdir)/grub-core/Makefile.gcry.def | sed -e '/^$$/{N;/^\\n$$/D;}' > $@.new || (rm -f $@.new; exit 1)
-+	cat $(top_srcdir)/grub-core/Makefile.core.def $(top_srcdir)/grub-core/Makefile.gcry.def | autogen -T $(top_srcdir)/Makefile.tpl | sed -e '/^$$/{N;/^\\n$$/D;}' > $@.new || (rm -f $@.new; exit 1)
- 	mv $@.new $@
--- 
-tg: (6897280..) fu/libgcry-autogen (depends on: master)
+> Hi,
+> I found some USB problem:
+>=20
+> Some part of GRUB wants read "long" data block from USB mass storage
+> device when GRUB opens USB disk, e.g. when "ls" command is entered firs=
+t
+> time after EHCI/UHCI/OHCI module is loaded.
+> "Long" means data block of 0x8000 bytes length - it is not too much
+> nowadays :-)
+>=20
+> But:
+> Some USB devices have too low limit of bulk data packet size, e.g. 32
+> bytes or less - so, in such case the USB driver needs to use lot of
+> Transfer Descriptors (TDs) to transfer 32Kbytes of data.
+> Unfortunately, number of TDs is limited in GRUB driver(s) - and there i=
+s
+> not enough TDs in this situation.
+> The result is internal error, no data transfer is initiated by driver
+> and error code is returned to calling function from usbms.c.
+>=20
+> It is vary bad situation: USB device receives CBW command to transfer
+> 0x8000 bytes - but transfer of data is never started because driver run=
+
+> out of TDs...
+> Some devices could be automatically recovered from such situation and
+> works normally later when GRUB tries read disk by smaller parts.
+> But some devices remains confused even if they are reset by USBMS
+> specific reset command.
+>=20
+> So, I wrote simple experimental patch which splits "long" transfer into=
+
+> smaller parts - it looks to solve this issue.
+> Patch solves only read transfer - AFAIK GRUB loader is not designed to
+> write some data into disk, so there probably never be transfer of "long=
+"
+> data block in direction into USB mass storage device.
+> Maximal size 2Kbyte of USB data transfer data block (defined in
+> usbtrans.h) looks to be more or less optimal value.
+>=20
+> It is probably not critical patch because this situation happens mainly=
+
+> if USB device is full speed device - i.e. this problem is related mainl=
+y
+> to very old USB flash disks or some (older) special mass storage device=
+s
+> like GPS devices, cameras, card readers etc. - which will be probably
+> never used as boot devices... (but - who knows...)  :-)=20
+>=20
+> BR,
+> Ales
+>=20
+>=20
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+
+
+
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
+
+
+--------------enig8A6394004AF9F23B7FFE3AD3
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.12 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+
+iF4EAREKAAYFAlD8ZZwACgkQNak7dOguQgkF7AD8CLdYmrF8wAThWCjfU1o8IXkb
+4Cozw7jbvhhtiappWcMA/0jFXeTRyLCwjtoEoeDJiVL5W31XFno5/xtxuLOHOCJd
+=WZVu
+-----END PGP SIGNATURE-----
+
+--------------enig8A6394004AF9F23B7FFE3AD3--
 
