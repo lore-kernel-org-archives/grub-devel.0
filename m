@@ -1,46 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Txdb5-0005JL-AO
-	for mharc-grub-devel@gnu.org; Tue, 22 Jan 2013 08:09:03 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:57163)
+	id 1TxhDy-000192-4M
+	for mharc-grub-devel@gnu.org; Tue, 22 Jan 2013 12:01:26 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:40801)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Txdb2-0005Hy-6W
-	for grub-devel@gnu.org; Tue, 22 Jan 2013 08:09:01 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1TxhDu-00016U-8N
+	for grub-devel@gnu.org; Tue, 22 Jan 2013 12:01:24 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Txdax-0000j0-In
-	for grub-devel@gnu.org; Tue, 22 Jan 2013 08:09:00 -0500
-Received: from mail-la0-f50.google.com ([209.85.215.50]:58538)
+	(envelope-from <arvidjaar@gmail.com>) id 1TxhDo-0003hi-25
+	for grub-devel@gnu.org; Tue, 22 Jan 2013 12:01:22 -0500
+Received: from mail-lb0-f173.google.com ([209.85.217.173]:52346)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Txdax-0000iu-B5
-	for grub-devel@gnu.org; Tue, 22 Jan 2013 08:08:55 -0500
-Received: by mail-la0-f50.google.com with SMTP id ec20so3147260lab.23
-	for <grub-devel@gnu.org>; Tue, 22 Jan 2013 05:08:54 -0800 (PST)
+	(envelope-from <arvidjaar@gmail.com>) id 1TxhDn-0003hZ-P5
+	for grub-devel@gnu.org; Tue, 22 Jan 2013 12:01:15 -0500
+Received: by mail-lb0-f173.google.com with SMTP id gf7so4509204lbb.4
+	for <grub-devel@gnu.org>; Tue, 22 Jan 2013 09:01:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=x-received:date:from:to:subject:message-id:x-mailer:mime-version
-	:content-type:content-transfer-encoding;
-	bh=UnADr0g4it9e20fIoNiNpL2nXZmS6KzG6zuXkSbYpyk=;
-	b=sgE3Mb6BB7Ki0/i4TTwAWTJ9YL3Kh/apkA1t8eRNNU4blzGtPTV5WXkCoQozO9rPbH
-	KUAtvaaPYRaaWeIuLuOGJeJ+YvU9NyWmzsphdmx+Aw0L/3om991vmx3MVJYibpr8Rqu8
-	diX5H3dgLq+4qEk4MAHHTErsJlUbjiPIyPP6ZQf50L8+t/hVFcKg5+q96RrFm3vZypxy
-	m0qav9s6r5vXC5+QhwaXzjIFPolWNGPtX9neYFMYkf4LSQOr8xuB0QZGzxCNhjMG19zi
-	mWAjoANOz86uVmkkn7EQ/FVUDnEOM6RF4g+9XExQWd/uhrt6u9CgqFBcOzXypTZg6YMx
-	NKhA==
-X-Received: by 10.152.114.42 with SMTP id jd10mr21199469lab.31.1358860134309; 
-	Tue, 22 Jan 2013 05:08:54 -0800 (PST)
-Received: from opensuse.site (ppp91-78-198-46.pppoe.mtu-net.ru. [91.78.198.46])
-	by mx.google.com with ESMTPS id fh4sm6961714lbb.7.2013.01.22.05.08.52
-	(version=SSLv3 cipher=RC4-SHA bits=128/128);
-	Tue, 22 Jan 2013 05:08:53 -0800 (PST)
-Date: Tue, 22 Jan 2013 17:08:51 +0400
+	h=x-received:from:to:subject:date:message-id:x-mailer;
+	bh=BSBmYiv5kCZyOJhLZefBeussBqRSZ7AzR/5BJwfULJE=;
+	b=qbQ8vdOFFflQj44AJbEpKqHUF85Oc6T8wKng2NuvNzTGzZZXG/+10vl+BXynfD7KNQ
+	BXq5JNJl9YybpAPtBOND0rWPhchZ92/VEBOXCd4vAmn3IiaYYinQ+4Vinf2IyHZhHgZb
+	wMsiTeUlrBzsT36+XjT+zhub09WYeLNpETjxA0hOkdqd8XFmJT+mRokS4LNr9wvVfVmQ
+	lbg+Li7PlyEK8v1UZJOuue7oUpHIuYW3YnReTtpBGjOzegHIoN0n82fNY0W31vzRB35h
+	cQ8GLc1nBwlxhPgP570W8JBuVHqJXXG2kGb3kA1ZX4H5C5IHfVpiAEMFpxMejHs0EDGa
+	pGeg==
+X-Received: by 10.112.43.99 with SMTP id v3mr9463190lbl.103.1358874074399;
+	Tue, 22 Jan 2013 09:01:14 -0800 (PST)
+Received: from localhost.localdomain (ppp91-78-198-46.pppoe.mtu-net.ru.
+	[91.78.198.46])
+	by mx.google.com with ESMTPS id ox6sm7270265lab.16.2013.01.22.09.01.12
+	(version=TLSv1.2 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Tue, 22 Jan 2013 09:01:13 -0800 (PST)
 From: Andrey Borzenkov <arvidjaar@gmail.com>
 To: grub-devel@gnu.org
-Subject: Command documentation policy
-Message-ID: <20130122170851.1bb50f87@opensuse.site>
-X-Mailer: Claws Mail 3.9.0 (GTK+ 2.24.10; x86_64-suse-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Subject: [PATCH] change misleading comment about device.map in grub-install
+Date: Tue, 22 Jan 2013 21:01:08 +0400
+Message-Id: <1358874068-31100-1-git-send-email-arvidjaar@gmail.com>
+X-Mailer: git-send-email 1.7.10.4
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
-X-Received-From: 209.85.215.50
+X-Received-From: 209.85.217.173
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -53,9 +50,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 22 Jan 2013 13:09:01 -0000
+X-List-Received-Date: Tue, 22 Jan 2013 17:01:24 -0000
 
-Quit a number of commands are not documented. Is it intentional
-(because they are not considered "user level API")? Should
-documentation for them go into grub or grub-dev?
+grub-install is not supposed to create device.map; change comment
+to avoid confusion. It was already considered a bug by users.
+
+Signed-off-by: Andrey Borzenkov <arvidjaar@gmail.com>
+
+---
+ ChangeLog            |    5 +++++
+ util/grub-install.in |    2 +-
+ 2 files changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/ChangeLog b/ChangeLog
+index 8c4d087..61dda4e 100644
+--- a/ChangeLog
++++ b/ChangeLog
+@@ -1,3 +1,8 @@
++2013-01-22  Andrey Borzenkov <arvidjaar@gmail.com>
++
++	* util/grub-install.in: change misleading comment about
++	device.map creation
++
+ 2013-01-22  Colin Watson  <cjwatson@ubuntu.com>
+ 
+ 	* util/grub-reboot.in (usage): Document the need for
+diff --git a/util/grub-install.in b/util/grub-install.in
+index aac27c7..9e63cf5 100644
+--- a/util/grub-install.in
++++ b/util/grub-install.in
+@@ -505,7 +505,7 @@ if test $recheck = yes; then
+     rm -f "$device_map"
+ fi
+ 
+-# Create the device map file if it is not present.
++# Device map file is optional
+ if test -f "$device_map"; then
+     # Make sure that there is no duplicated entry.
+     tmp=`sed -n '/^([fh]d[0-9]*)/s/\(^(.*)\).*/\1/p' "$device_map" \
+-- 
+tg: (cd8fd59..) fu/device.map (depends on: master)
 
