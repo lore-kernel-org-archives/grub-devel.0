@@ -1,50 +1,47 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1TyrfS-0007Sx-UI
-	for mharc-grub-devel@gnu.org; Fri, 25 Jan 2013 17:22:38 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:50959)
+	id 1TzBdr-0007I2-J8
+	for mharc-grub-devel@gnu.org; Sat, 26 Jan 2013 14:42:19 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:49300)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lists@colorremedies.com>) id 1TyrfP-0007Qf-38
-	for grub-devel@gnu.org; Fri, 25 Jan 2013 17:22:36 -0500
+	(envelope-from <francescolavra.fl@gmail.com>) id 1TzBdl-0007G9-Th
+	for grub-devel@gnu.org; Sat, 26 Jan 2013 14:42:18 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <lists@colorremedies.com>) id 1TyrfM-00072a-BP
-	for grub-devel@gnu.org; Fri, 25 Jan 2013 17:22:35 -0500
-Received: from qmta02.emeryville.ca.mail.comcast.net ([76.96.30.24]:46102)
+	(envelope-from <francescolavra.fl@gmail.com>) id 1TzBdj-00016E-5a
+	for grub-devel@gnu.org; Sat, 26 Jan 2013 14:42:13 -0500
+Received: from mail-ea0-f171.google.com ([209.85.215.171]:57744)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lists@colorremedies.com>) id 1TyrfM-00072L-0X
-	for grub-devel@gnu.org; Fri, 25 Jan 2013 17:22:32 -0500
-Received: from omta13.emeryville.ca.mail.comcast.net ([76.96.30.52])
-	by qmta02.emeryville.ca.mail.comcast.net with comcast
-	id sLVH1k00317UAYkA2NNUWk; Fri, 25 Jan 2013 22:22:28 +0000
-Received: from mingisapsycho.hsd1.co.comcast.net ([24.9.205.42])
-	by omta13.emeryville.ca.mail.comcast.net with comcast
-	id sNNT1k0010vQSkg8ZNNTcf; Fri, 25 Jan 2013 22:22:28 +0000
-Content-Type: text/plain; charset=us-ascii
-Mime-Version: 1.0 (Mac OS X Mail 6.2 \(1499\))
-Subject: Re: SCO Unix
-From: Chris Murphy <lists@colorremedies.com>
-In-Reply-To: <20130125220853.GL1767@csclub.uwaterloo.ca>
-Date: Fri, 25 Jan 2013 15:22:26 -0700
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <523066A4-21A3-48ED-A68A-CA49A54E652D@colorremedies.com>
-References: <op.wrg22kxixh0hze@dell>
-	<20130125215414.GK1767@csclub.uwaterloo.ca>
-	<CB60CB1A-B47D-4710-9C7A-BBCC5B3833EE@colorremedies.com>
-	<20130125220853.GL1767@csclub.uwaterloo.ca>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-X-Mailer: Apple Mail (2.1499)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=comcast.net;
-	s=q20121106; t=1359152548;
-	bh=nD5G2+hVCSaOclbXDRbhoulYkgQxlZJUA9eiFf6y7w0=;
-	h=Received:Received:Content-Type:Mime-Version:Subject:From:Date:
-	Message-Id:To;
-	b=ltL+wqcPbpN/xFBKXt6Apt+PBz3FcpQnix2x6Dr3kl+mjSNuQGVcHf8ru6cOKkPdN
-	MwIgO11u2kIFZqk7Yrx3udOvpUzBPB+ZQaR9ryCD+BB+p0UlW0xI+CV/Bp1C+iSIYg
-	I/mFT5ZNgpDQ17O3VdY8Fd5F8jtCq0lQ+ioyO/zWZGPXZfNLbGnv2fILBN5k14zSae
-	XVVvcjcaqy2+tAs4kExgIIoEry+6Dt1g+VMf7KTVNoxH0tfty0upbnVzhj10ZT7sva
-	soiBHEeCzCmtUfGhj39COuImzy1SjMboTBSyqAtCIckJHMpmVY+ZLw5ALoMq8p9P29
-	DcCrCkh4MSIMw==
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
-X-Received-From: 76.96.30.24
+	(envelope-from <francescolavra.fl@gmail.com>) id 1TzBdi-00015u-VL
+	for grub-devel@gnu.org; Sat, 26 Jan 2013 14:42:11 -0500
+Received: by mail-ea0-f171.google.com with SMTP id c13so635863eaa.16
+	for <grub-devel@gnu.org>; Sat, 26 Jan 2013 11:42:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=x-received:message-id:date:from:user-agent:mime-version:to:subject
+	:content-type:content-transfer-encoding;
+	bh=FTTWz9wdfSFDt/kRAMfs0IoZelv3U1CsFJ6wouqnnC4=;
+	b=X7GFgDEQSn8SUOylqJPlKGPNwOZtEuu3UJYWZgmxN4GjHXEYnor0lNJPZq3U/9utk3
+	meJik2kF2r/QxEPn8pzdPGGYUiACEUrgF6oF3E/vWNHaajPDb35U8jjWna1h56sFkqop
+	vt4R7ISxvyk+aEaDYmUWgWyUrqdVdvR0onY2Xfwm4xw817+hSv0SywAwuv4cfoSd9HZH
+	Juoym2T/wYuWvp2s0j6KZGoDZgCfScDg3lAsvskYwemKM6Y08oqQnIFjYVS8/AOumokv
+	tTSDWUfsmb49e21ZmfXj4ZXf70aCi6chjup+oGoWVTInmQkugzOuPQoyUchgb8bk9mCZ
+	CLlg==
+X-Received: by 10.14.176.66 with SMTP id a42mr33193570eem.34.1359229329565;
+	Sat, 26 Jan 2013 11:42:09 -0800 (PST)
+Received: from [192.168.56.2] ([164.132.6.76])
+	by mx.google.com with ESMTPS id o3sm4144568eem.15.2013.01.26.11.42.07
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Sat, 26 Jan 2013 11:42:08 -0800 (PST)
+Message-ID: <510431B2.9010409@gmail.com>
+Date: Sat, 26 Jan 2013 20:42:42 +0100
+From: Francesco Lavra <francescolavra.fl@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux i686;
+	rv:7.0.1) Gecko/20110929 Thunderbird/7.0.1
+MIME-Version: 1.0
+To: grub-devel@gnu.org
+Subject: [PATCH]: Add EFI conditional
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
+X-Received-From: 209.85.215.171
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -57,33 +54,77 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 25 Jan 2013 22:22:37 -0000
+X-List-Received-Date: Sat, 26 Jan 2013 19:42:19 -0000
 
+This patch adds the automake conditional COND_efi, which is true for
+every configuration using the EFI platform. This conditional is used in
+grub-core/Makefile.am to remove some duplicated entries in
+KERNEL_HEADER_FILES.
+As the EFI platform is expected to be used in more architectures (work
+is in progress to port GRUB to ARM using EFI), this patch will allow
+not to have even more duplicated code in the future.
 
-On Jan 25, 2013, at 3:08 PM, Lennart Sorensen =
-<lsorense@csclub.uwaterloo.ca> wrote:
+2013-01-26  Francesco Lavra  <francescolavra.fl@gmail.com>
 
-> On Fri, Jan 25, 2013 at 03:06:32PM -0700, Chris Murphy wrote:
->> Fedora 15 and older, is GRUB 0.9x, and the grub.conf was manually =
-produced except for the Fedora entries (initially anaconda, and then =
-after that for kernel updates, grubby).
->>=20
->> Fedora 16 and newer, it's GRUB 2, and anaconda calls grub-mkconfig to =
-produce the initial grub.cfg, and uses grubby to add entries for kernel =
-updates.
->>=20
->> So actually I don't understand the question because Fedora itself =
-would not ever have detected another OS. Either it's manually added to =
-grub.conf in the old days, or it's autodetected (or not autodetected) by =
-os-prober via grub-mkconfig on more recent Fedoras.
->=20
-> I suspect your theory is even better than mine was.
+	* configure.ac (COND_efi): New condition.
+	* grub-core/Makefile.am (KERNEL_HEADER_FILES): Add EFI files under
+	COND_efi and remove duplicated entries.
 
-I vaguely recall that Fedora 16 DVD upgrades and preupgrade did step on =
-the old GRUB and replaced it with a new one, and called grub-mkconfig to =
-make a grub.cfg. So I'm going to guess that's what's happened. And the =
-OP thinks GRUB detects installed systems dynamically rather than =
-depending on a premade configuration file.
+=== modified file 'configure.ac'
+--- configure.ac	2013-01-12 13:30:37 +0000
++++ configure.ac	2013-01-26 19:33:43 +0000
+@@ -1132,6 +1132,7 @@
+ #
+ 
+ AM_CONDITIONAL([COND_emu], [test x$platform = xemu])
++AM_CONDITIONAL([COND_efi], [test x$platform = xefi])
+ AM_CONDITIONAL([COND_i386_pc], [test x$target_cpu = xi386 -a x$platform = xpc])
+ AM_CONDITIONAL([COND_i386_efi], [test x$target_cpu = xi386 -a x$platform = xefi])
+ AM_CONDITIONAL([COND_ia64_efi], [test x$target_cpu = xia64 -a x$platform = xefi])
 
-Chris Murphy=
+=== modified file 'grub-core/Makefile.am'
+--- grub-core/Makefile.am	2012-10-12 13:04:02 +0000
++++ grub-core/Makefile.am	2013-01-26 19:38:28 +0000
+@@ -102,8 +102,6 @@
+ endif
+ 
+ if COND_i386_efi
+-KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/efi/efi.h
+-KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/efi/disk.h
+ KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/i386/pit.h
+ KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/pci.h
+ endif
+@@ -132,17 +130,10 @@
+ endif
+ 
+ if COND_x86_64_efi
+-KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/efi/efi.h
+-KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/efi/disk.h
+ KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/i386/pit.h
+ KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/pci.h
+ endif
+ 
+-if COND_ia64_efi
+-KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/efi/efi.h
+-KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/efi/disk.h
+-endif
+-
+ if COND_mips
+ KERNEL_HEADER_FILES += $(top_builddir)/include/grub/cpu/kernel.h
+ endif
+@@ -225,6 +216,11 @@
+ endif
+ endif
+ 
++if COND_efi
++KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/efi/efi.h
++KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/efi/disk.h
++endif
++
+ symlist.h: $(top_builddir)/config.h $(KERNEL_HEADER_FILES)
+ 	@list='$^'; \
+ 	for p in $$list; do \
+
+--
+Francesco Lavra
 
