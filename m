@@ -1,50 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1U0HUx-0002pM-CN
-	for mharc-grub-devel@gnu.org; Tue, 29 Jan 2013 15:09:39 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:55074)
+	id 1U0Kfx-0003vt-Ka
+	for mharc-grub-devel@gnu.org; Tue, 29 Jan 2013 18:33:13 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:46695)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1U0HUu-0002oo-Pm
-	for grub-devel@gnu.org; Tue, 29 Jan 2013 15:09:38 -0500
+	(envelope-from <prarit@redhat.com>) id 1U0Kfs-0003uD-Ix
+	for grub-devel@gnu.org; Tue, 29 Jan 2013 18:33:11 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1U0HUt-00029e-Rx
-	for grub-devel@gnu.org; Tue, 29 Jan 2013 15:09:36 -0500
-Received: from mail-lb0-f176.google.com ([209.85.217.176]:50849)
+	(envelope-from <prarit@redhat.com>) id 1U0Kfn-0001sW-DZ
+	for grub-devel@gnu.org; Tue, 29 Jan 2013 18:33:08 -0500
+Received: from mx1.redhat.com ([209.132.183.28]:11800)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1U0HUt-00029X-Iy
-	for grub-devel@gnu.org; Tue, 29 Jan 2013 15:09:35 -0500
-Received: by mail-lb0-f176.google.com with SMTP id s4so1212185lbc.21
-	for <grub-devel@gnu.org>; Tue, 29 Jan 2013 12:09:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=x-received:date:from:to:cc:subject:message-id:in-reply-to
-	:references:x-mailer:mime-version:content-type
-	:content-transfer-encoding;
-	bh=Vrl+kAPOSZcGx3QfNgebHczMtRuNJeePYWdm2YJOKjc=;
-	b=ivuEErTFxmHyGWxuofXF65tQdqKAEVEKeACWdPosbRhMvehcC8N/S7xLmHgBrFwZr4
-	m7H9rNeiQpzOj3tuZu1G+Mu5vQWOtpyACsAa+pjuEGhVHhNlECvjAeN168PzTcWSUfv5
-	4RzFzg/rTLja+S4lFrq5ZzFoG7mTyHE94TdA6j0Otd9VeBszDk/QFuM6mMvXepc2ZJJH
-	7xFJTmK1Pwcvbg/61mMnIbNDwplziLdcr70Rh96Kvg00WSviUkJWJ2uVvMHd4QXtVW17
-	VJ912O7t7DhiE58OFINleE2hyKAQOQh9lfER5pOR5RhlZsMvfWdKg06VQHg//IVye529
-	lslw==
-X-Received: by 10.112.103.167 with SMTP id fx7mr983403lbb.19.1359490174149;
-	Tue, 29 Jan 2013 12:09:34 -0800 (PST)
-Received: from opensuse.site (ppp91-78-198-46.pppoe.mtu-net.ru. [91.78.198.46])
-	by mx.google.com with ESMTPS id pk1sm5545440lab.0.2013.01.29.12.09.32
-	(version=SSLv3 cipher=RC4-SHA bits=128/128);
-	Tue, 29 Jan 2013 12:09:33 -0800 (PST)
-Date: Wed, 30 Jan 2013 00:09:31 +0400
-From: Andrey Borzenkov <arvidjaar@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
+	(envelope-from <prarit@redhat.com>) id 1U0Kfn-0001sL-5f
+	for grub-devel@gnu.org; Tue, 29 Jan 2013 18:33:03 -0500
+Received: from int-mx09.intmail.prod.int.phx2.redhat.com
+	(int-mx09.intmail.prod.int.phx2.redhat.com [10.5.11.22])
+	by mx1.redhat.com (8.14.4/8.14.4) with ESMTP id r0TNX1Ye009994
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
+	Tue, 29 Jan 2013 18:33:01 -0500
+Received: from prarit.bos.redhat.com (prarit.bos.redhat.com [10.16.184.34])
+	by int-mx09.intmail.prod.int.phx2.redhat.com (8.14.4/8.14.4) with ESMTP
+	id r0TNX0Bd013910; Tue, 29 Jan 2013 18:33:01 -0500
+Message-ID: <51085C2C.8030206@redhat.com>
+Date: Tue, 29 Jan 2013 18:33:00 -0500
+From: Prarit Bhargava <prarit@redhat.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
+	rv:1.9.2.17) Gecko/20110419 Red Hat/3.1.10-1.el6_0
+	Thunderbird/3.1.10
+MIME-Version: 1.0
+To: Andrey Borzenkov <arvidjaar@gmail.com>
 Subject: Re: [PATCH]: Add GRUB_DISABLE_SUBMENU option
-Message-ID: <20130130000931.280e8823@opensuse.site>
-In-Reply-To: <1359487413-14528-1-git-send-email-prarit@redhat.com>
 References: <1359487413-14528-1-git-send-email-prarit@redhat.com>
-X-Mailer: Claws Mail 3.9.0 (GTK+ 2.24.10; x86_64-suse-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+	<20130130000931.280e8823@opensuse.site>
+In-Reply-To: <20130130000931.280e8823@opensuse.site>
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
-X-Received-From: 209.85.217.176
-Cc: prarit@redhat.com
+X-Scanned-By: MIMEDefang 2.68 on 10.5.11.22
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 209.132.183.28
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -57,15 +50,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 29 Jan 2013 20:09:38 -0000
+X-List-Received-Date: Tue, 29 Jan 2013 23:33:11 -0000
 
->   The problem is that the submenus get in the way of doing this.  grub2-reboot
->   does not allow one to set a reboot to a specific kernel.
->   
 
-It does.
 
-sudo /usr/sbin/grub2-reboot 'Advanced options for openSUSE 12.2>openSUSE 12.2, with Linux 3.4.6-2.10-desktop (recovery mode)'
+On 01/29/2013 03:09 PM, Andrey Borzenkov wrote:
+>>   The problem is that the submenus get in the way of doing this.  grub2-reboot
+>>   does not allow one to set a reboot to a specific kernel.
+>>   
+> 
+> It does.
+> 
+> sudo /usr/sbin/grub2-reboot 'Advanced options for openSUSE 12.2>openSUSE 12.2, with Linux 3.4.6-2.10-desktop (recovery mode)'
+> 
+> better is to use menuentry id, but this works too.
 
-better is to use menuentry id, but this works too.
+Hi Andrey,
+
+Interesting :), and I'm not going to deny I could code a script to do that.
+
+However, given the large number of requests for disabling the submenus (google
+"grub2 disable submenus") it would still be preferable to myself and others
+(from just a general debug point of view) to be able to have the entries in a
+single list so that I can use the numeric feature of grub2-reboot.
+
+ie) /usr/sbin/grub2-reboot 2
+
+is always easier than having to type
+
+/usr/sbin/grub2-reboot 'Advanced options for openSUSE 12.2>openSUSE 12.2, with
+Linux 3.4.6-2.10-desktop (recovery mode)'
+
+which requires me to grep through grub.cfg, figure out what submenu I'm under,
+and figure out what the entry is.
+
+Again, I could script that out, but there seems to be enough momentum behind
+disabling the submenus that I think the patch may still have some merit.
+
+Alternatively, would you object to me to adding some additional functionality to
+grub2-reboot that would grep grub.cfg and display a menu of entries so that
+'grub2-reboot #number' would work with submenus?
+
+P.
 
