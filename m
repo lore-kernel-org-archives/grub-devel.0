@@ -1,52 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1U0Pmf-0004eF-Kx
-	for mharc-grub-devel@gnu.org; Wed, 30 Jan 2013 00:00:29 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:39329)
+	id 1U0TB9-0002nL-PL
+	for mharc-grub-devel@gnu.org; Wed, 30 Jan 2013 03:37:59 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:46827)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1U0Pmd-0004dI-GA
-	for grub-devel@gnu.org; Wed, 30 Jan 2013 00:00:28 -0500
+	(envelope-from <phcoder@gmail.com>) id 1U0TB7-0002n5-Jr
+	for grub-devel@gnu.org; Wed, 30 Jan 2013 03:37:58 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1U0Pmc-0003k6-FV
-	for grub-devel@gnu.org; Wed, 30 Jan 2013 00:00:27 -0500
-Received: from mail-lb0-f169.google.com ([209.85.217.169]:39496)
+	(envelope-from <phcoder@gmail.com>) id 1U0TB5-0004jS-99
+	for grub-devel@gnu.org; Wed, 30 Jan 2013 03:37:57 -0500
+Received: from mail-ee0-f46.google.com ([74.125.83.46]:35488)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1U0Pmc-0003jv-7g
-	for grub-devel@gnu.org; Wed, 30 Jan 2013 00:00:26 -0500
-Received: by mail-lb0-f169.google.com with SMTP id m4so1688957lbo.0
-	for <grub-devel@gnu.org>; Tue, 29 Jan 2013 21:00:25 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1U0TB4-0004iZ-UV
+	for grub-devel@gnu.org; Wed, 30 Jan 2013 03:37:55 -0500
+Received: by mail-ee0-f46.google.com with SMTP id e49so644740eek.5
+	for <grub-devel@gnu.org>; Wed, 30 Jan 2013 00:37:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=x-received:date:from:to:cc:subject:message-id:in-reply-to
-	:references:x-mailer:mime-version:content-type
-	:content-transfer-encoding;
-	bh=IOXlcV28cCJNCl1cns9u+g+5S91kTS/ZnIQOQ6qJaXA=;
-	b=Gt+z5SFKTGL9f5uN/aQWCQUAseGnEiMhE6uNfdqsX9Ke0yyq3kaxBGFKLOrK804cyK
-	H0Wldl7G/pHNjEz05yoZ0J7LDFrXKwkHRbm85zdMgHpNI9sZS11OucJBKk09kyeMsgz1
-	S1jWQjbp6yrjBhgWpgzv5jgMsUh5P8C2W4QDyt/W0Ayp6BWYQFqS9NuHlIZk1pOs8vBD
-	edG94uf2daHZ7wEYLGnHR8lvqLYVNol6LIzI9BXuHEXrTfL6IAeOpcaMHYLZFsmWLtuX
-	+343U3LEqIinXCJF4kLqsUOLYJbMblYP3vdOx8zCygyGGb4pYO+kg3klBxM64JxfTs9u
-	ad3A==
-X-Received: by 10.152.136.20 with SMTP id pw20mr3292499lab.16.1359522025036;
-	Tue, 29 Jan 2013 21:00:25 -0800 (PST)
-Received: from opensuse.site (ppp91-78-198-46.pppoe.mtu-net.ru. [91.78.198.46])
-	by mx.google.com with ESMTPS id n7sm141633lbg.3.2013.01.29.21.00.23
-	(version=SSLv3 cipher=RC4-SHA bits=128/128);
-	Tue, 29 Jan 2013 21:00:23 -0800 (PST)
-Date: Wed, 30 Jan 2013 09:00:21 +0400
-From: Andrey Borzenkov <arvidjaar@gmail.com>
-To: Prarit Bhargava <prarit@redhat.com>
-Subject: Re: [PATCH]: Add GRUB_DISABLE_SUBMENU option
-Message-ID: <20130130090021.5e4e7e06@opensuse.site>
-In-Reply-To: <51085C2C.8030206@redhat.com>
-References: <1359487413-14528-1-git-send-email-prarit@redhat.com>
-	<20130130000931.280e8823@opensuse.site>
-	<51085C2C.8030206@redhat.com>
-X-Mailer: Claws Mail 3.9.0 (GTK+ 2.24.10; x86_64-suse-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=KOI8-R
-Content-Transfer-Encoding: 8bit
+	h=x-received:message-id:date:from:user-agent:mime-version:to:subject
+	:references:in-reply-to:x-enigmail-version:content-type;
+	bh=a7tN2ii2xlB2bt7itqEdABkULPxS8x1IbdRmDuuMXuw=;
+	b=s460VzO/QVGSe1UCebREZ3PMd9oW9GBZw49CC4ef34xUG1cof6jgs9vQPS4S7HW7I+
+	d1UZbg+qGQa7IMa9g3v8ut1v09ioN7prGdKxUzlKxnZCy7nLaLP9uAX/s5FYhxSEJsCJ
+	U5LcglGb/gstMzVr7hINS/xENdMkyxXDMM6SZDyEqrkAynUs8FufhkpyBziweLfijR2I
+	jpwq1uNnPBlEhULzHtJLcfyxa7sYBjfJo194S1N8dfyodgxR885tDn6CN56oZKdhwod4
+	DRfG/w0QSDBsJdxOHlm/9YOcHe6A/zQ6PYEl888FHJLeOTO4dpa42BVq3F2nEvMsawiR
+	+iFA==
+X-Received: by 10.14.201.69 with SMTP id a45mr12082713eeo.43.1359535073663;
+	Wed, 30 Jan 2013 00:37:53 -0800 (PST)
+Received: from debian.x201.phnet ([217.193.148.98])
+	by mx.google.com with ESMTPS id o3sm828878eem.15.2013.01.30.00.37.52
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Wed, 30 Jan 2013 00:37:52 -0800 (PST)
+Message-ID: <5108DBDF.1080407@gmail.com>
+Date: Wed, 30 Jan 2013 09:37:51 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:10.0.11) Gecko/20121122 Icedove/10.0.11
+MIME-Version: 1.0
+To: grub-devel@gnu.org
+Subject: Re: [PATCH] Support Openfirmware disks with non-512B sectors
+References: <20130122124416.Horde.fXeeqJir309Q-s-wfJhzDAA@imap.linux.ibm.com>
+	<50FF8EA7.1070409@gmail.com>
+	<20130128121821.Horde.BhpKgJir309RBrLdmAQXbVA@imap.linux.ibm.com>
+In-Reply-To: <20130128121821.Horde.BhpKgJir309RBrLdmAQXbVA@imap.linux.ibm.com>
+X-Enigmail-Version: 1.4.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig581C20343776F744BA1F53D7"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
-X-Received-From: 209.85.217.169
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
+X-Received-From: 74.125.83.46
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -59,61 +61,71 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 30 Jan 2013 05:00:28 -0000
+X-List-Received-Date: Wed, 30 Jan 2013 08:37:58 -0000
 
-В Tue, 29 Jan 2013 18:33:00 -0500
-Prarit Bhargava <prarit@redhat.com> пишет:
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig581C20343776F744BA1F53D7
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-> 
-> 
-> On 01/29/2013 03:09 PM, Andrey Borzenkov wrote:
-> >>   The problem is that the submenus get in the way of doing this.  grub2-reboot
-> >>   does not allow one to set a reboot to a specific kernel.
-> >>   
-> > 
-> > It does.
-> > 
-> > sudo /usr/sbin/grub2-reboot 'Advanced options for openSUSE 12.2>openSUSE 12.2, with Linux 3.4.6-2.10-desktop (recovery mode)'
-> > 
-> > better is to use menuentry id, but this works too.
-> 
-> Hi Andrey,
-> 
-> Interesting :), and I'm not going to deny I could code a script to do that.
-> 
-> However, given the large number of requests for disabling the submenus (google
-> "grub2 disable submenus") it would still be preferable to myself and others
-> (from just a general debug point of view) to be able to have the entries in a
-> single list so that I can use the numeric feature of grub2-reboot.
-> 
-> ie) /usr/sbin/grub2-reboot 2
-> 
-> is always easier than having to type
-> 
-> /usr/sbin/grub2-reboot 'Advanced options for openSUSE 12.2>openSUSE 12.2, with
-> Linux 3.4.6-2.10-desktop (recovery mode)'
-> 
+On 28.01.2013 18:18, Paulo Flabiano Smorigo/Brazil/IBM wrote:
 
-That's what good command line completion is for. Really :)
+>=20
+> Quoting Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com>:=
 
-How is user going to know which number to type? Open grub.cfg and count?
+>=20
+>> On 22.01.2013 18:44, Paulo Flabiano Smorigo/Brazil/IBM wrote:
+>>
+>>> +  grub_ieee1275_open (device, &dev_ihandle);
+>>
+>> Please don't open another handle. This can cause lockdown on some
+>> platforms. Use the already available framework.
+>>
+>> --=20
+>> Regards
+>> Vladimir '=CF=86-coder/phcoder' Serbinenko
+>=20
+> Hi phcoder,
+>=20
+> Here is a new version of my patch using last_ihandle. Is it ok now?
 
-> which requires me to grep through grub.cfg, figure out what submenu I'm under,
-> and figure out what the entry is.
-> 
-> Again, I could script that out, but there seems to be enough momentum behind
-> disabling the submenus that I think the patch may still have some merit.
-> 
+This patch lacks sanity checks. You need to check that sector size is
+sane (never trust openfirmware or BIOS). Like this (taken from biosdisk.c=
+):
+	      if (drp->bytes_per_sector
+		  && !(drp->bytes_per_sector & (drp->bytes_per_sector - 1))
+		  && drp->bytes_per_sector >=3D 512
+		  && drp->bytes_per_sector <=3D 16384)
 
-Actually I have patch to disable submenu somewhere around as well. So I
-can well understand your feelings, I just think this is unrelated to
-grub-reboot.
+>=20
+> Thanks in advance
+>=20
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
-> Alternatively, would you object to me to adding some additional functionality to
-> grub2-reboot that would grep grub.cfg and display a menu of entries so that
-> 'grub2-reboot #number' would work with submenus?
-> 
 
-I think something like "grub-reboot --select" would be interesting,
-yes. But it is not for me to decide :)
+
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
+
+
+--------------enig581C20343776F744BA1F53D7
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.12 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+
+iF4EAREKAAYFAlEI298ACgkQNak7dOguQglvmAD/XK0dTAoz9E/CTmqjCJ+2f7LP
+/R/zF+VPKFOl8kQtLMcBAMIsBxJOobfQo+pBdfQyhwbuok4viThXyhtYskbzZmZQ
+=56cB
+-----END PGP SIGNATURE-----
+
+--------------enig581C20343776F744BA1F53D7--
 
