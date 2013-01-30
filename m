@@ -1,54 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1U0TB9-0002nL-PL
-	for mharc-grub-devel@gnu.org; Wed, 30 Jan 2013 03:37:59 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:46827)
+	id 1U0Tf2-0004nO-4u
+	for mharc-grub-devel@gnu.org; Wed, 30 Jan 2013 04:08:52 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:54535)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1U0TB7-0002n5-Jr
-	for grub-devel@gnu.org; Wed, 30 Jan 2013 03:37:58 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1U0Tey-0004mK-8U
+	for grub-devel@gnu.org; Wed, 30 Jan 2013 04:08:49 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1U0TB5-0004jS-99
-	for grub-devel@gnu.org; Wed, 30 Jan 2013 03:37:57 -0500
-Received: from mail-ee0-f46.google.com ([74.125.83.46]:35488)
+	(envelope-from <arvidjaar@gmail.com>) id 1U0Tew-0005wH-QR
+	for grub-devel@gnu.org; Wed, 30 Jan 2013 04:08:48 -0500
+Received: from mail-lb0-f182.google.com ([209.85.217.182]:56725)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1U0TB4-0004iZ-UV
-	for grub-devel@gnu.org; Wed, 30 Jan 2013 03:37:55 -0500
-Received: by mail-ee0-f46.google.com with SMTP id e49so644740eek.5
-	for <grub-devel@gnu.org>; Wed, 30 Jan 2013 00:37:53 -0800 (PST)
+	(envelope-from <arvidjaar@gmail.com>) id 1U0Tew-0005w7-JG
+	for grub-devel@gnu.org; Wed, 30 Jan 2013 04:08:46 -0500
+Received: by mail-lb0-f182.google.com with SMTP id gg6so1878826lbb.13
+	for <grub-devel@gnu.org>; Wed, 30 Jan 2013 01:08:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=x-received:message-id:date:from:user-agent:mime-version:to:subject
-	:references:in-reply-to:x-enigmail-version:content-type;
-	bh=a7tN2ii2xlB2bt7itqEdABkULPxS8x1IbdRmDuuMXuw=;
-	b=s460VzO/QVGSe1UCebREZ3PMd9oW9GBZw49CC4ef34xUG1cof6jgs9vQPS4S7HW7I+
-	d1UZbg+qGQa7IMa9g3v8ut1v09ioN7prGdKxUzlKxnZCy7nLaLP9uAX/s5FYhxSEJsCJ
-	U5LcglGb/gstMzVr7hINS/xENdMkyxXDMM6SZDyEqrkAynUs8FufhkpyBziweLfijR2I
-	jpwq1uNnPBlEhULzHtJLcfyxa7sYBjfJo194S1N8dfyodgxR885tDn6CN56oZKdhwod4
-	DRfG/w0QSDBsJdxOHlm/9YOcHe6A/zQ6PYEl888FHJLeOTO4dpa42BVq3F2nEvMsawiR
-	+iFA==
-X-Received: by 10.14.201.69 with SMTP id a45mr12082713eeo.43.1359535073663;
-	Wed, 30 Jan 2013 00:37:53 -0800 (PST)
-Received: from debian.x201.phnet ([217.193.148.98])
-	by mx.google.com with ESMTPS id o3sm828878eem.15.2013.01.30.00.37.52
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Wed, 30 Jan 2013 00:37:52 -0800 (PST)
-Message-ID: <5108DBDF.1080407@gmail.com>
-Date: Wed, 30 Jan 2013 09:37:51 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:10.0.11) Gecko/20121122 Icedove/10.0.11
-MIME-Version: 1.0
+	h=x-received:from:to:subject:date:message-id:x-mailer;
+	bh=lwZ9N1ZK1eN01mCHv5FhgWa/puNzQsOGNS0jEkaf0M4=;
+	b=Kl2ROLldNp49aQOXuURd75TukKpZwOVmKgYbWk0uz/HOTrg0QR07sSLvtqFyTEaJXO
+	EA/VTkK3FYOlnZUDThLpfd3VS1zsWYI3eLNdOuU3OXjfb8/fQ3OQo1K7l1rLItE3ZenO
+	OTjcBybiAXemogR9oz5tOi3To5F7/tl/CFM6K4RLBu68ZrvNICYlSVGWgDsTclD3m2ug
+	hhbJ1zUplAOSzI94nyOiHLMKmM5t9zjTVemSq+6QUhVgOSB+9iuP+NBO78v+bn1Wnzpw
+	h02M9/zuRuLNrx4kp4Kvt5jJVxqJugLoJzH/fnpVuW5lvrv8jR5vgB1HLkKFM2xs4Fna
+	dPjw==
+X-Received: by 10.112.46.37 with SMTP id s5mr1635308lbm.67.1359536925483;
+	Wed, 30 Jan 2013 01:08:45 -0800 (PST)
+Received: from localhost.localdomain (ppp91-78-198-46.pppoe.mtu-net.ru.
+	[91.78.198.46])
+	by mx.google.com with ESMTPS id o2sm322115lby.11.2013.01.30.01.08.43
+	(version=TLSv1.2 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Wed, 30 Jan 2013 01:08:44 -0800 (PST)
+From: Andrey Borzenkov <arvidjaar@gmail.com>
 To: grub-devel@gnu.org
-Subject: Re: [PATCH] Support Openfirmware disks with non-512B sectors
-References: <20130122124416.Horde.fXeeqJir309Q-s-wfJhzDAA@imap.linux.ibm.com>
-	<50FF8EA7.1070409@gmail.com>
-	<20130128121821.Horde.BhpKgJir309RBrLdmAQXbVA@imap.linux.ibm.com>
-In-Reply-To: <20130128121821.Horde.BhpKgJir309RBrLdmAQXbVA@imap.linux.ibm.com>
-X-Enigmail-Version: 1.4.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig581C20343776F744BA1F53D7"
+Subject: [PATCH] reimplement grub-reboot to nor depend on GRUB_DEFAULT=saved
+Date: Wed, 30 Jan 2013 13:08:39 +0400
+Message-Id: <1359536919-25986-1-git-send-email-arvidjaar@gmail.com>
+X-Mailer: git-send-email 1.7.10.4
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
-X-Received-From: 74.125.83.46
+X-Received-From: 209.85.217.182
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,71 +50,112 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 30 Jan 2013 08:37:58 -0000
+X-List-Received-Date: Wed, 30 Jan 2013 09:08:49 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig581C20343776F744BA1F53D7
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Use separate environment variable next_entry to indicate one time
+boot entry. CMOS button still takes precedent. It makes grub-reboot
+usable also when GRUB_DEFAULT is set to explicit value.
 
-On 28.01.2013 18:18, Paulo Flabiano Smorigo/Brazil/IBM wrote:
+It retains support for prev_saved_entry for compatibility. Also
+grub-reboot will restore saved_entry from prev_saved_entry first time
+it is called.
 
->=20
-> Quoting Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com>:=
+As a side effect it also fixes a problem that saved_entry is lost
+after two consequitive grub-reboot calls.
 
->=20
->> On 22.01.2013 18:44, Paulo Flabiano Smorigo/Brazil/IBM wrote:
->>
->>> +  grub_ieee1275_open (device, &dev_ihandle);
->>
->> Please don't open another handle. This can cause lockdown on some
->> platforms. Use the already available framework.
->>
->> --=20
->> Regards
->> Vladimir '=CF=86-coder/phcoder' Serbinenko
->=20
-> Hi phcoder,
->=20
-> Here is a new version of my patch using last_ihandle. Is it ok now?
+Signed-off-by: Andrey Borzenkov <arvidjaar@gmail.com>
 
-This patch lacks sanity checks. You need to check that sector size is
-sane (never trust openfirmware or BIOS). Like this (taken from biosdisk.c=
-):
-	      if (drp->bytes_per_sector
-		  && !(drp->bytes_per_sector & (drp->bytes_per_sector - 1))
-		  && drp->bytes_per_sector >=3D 512
-		  && drp->bytes_per_sector <=3D 16384)
+---
 
->=20
-> Thanks in advance
->=20
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+Is there any reason why onetime reboot is restricted to the cases
+when we use saved menu entry? The implementation looks straightforward;
+are there any drawbacks I miss?
 
+ util/grub-reboot.in      |   17 ++++++-----------
+ util/grub-set-default.in |    1 +
+ util/grub.d/00_header.in |   14 +++++++++++++-
+ 3 files changed, 20 insertions(+), 12 deletions(-)
 
-
---=20
-Regards
-Vladimir '=CF=86-coder/phcoder' Serbinenko
-
-
---------------enig581C20343776F744BA1F53D7
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.12 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iF4EAREKAAYFAlEI298ACgkQNak7dOguQglvmAD/XK0dTAoz9E/CTmqjCJ+2f7LP
-/R/zF+VPKFOl8kQtLMcBAMIsBxJOobfQo+pBdfQyhwbuok4viThXyhtYskbzZmZQ
-=56cB
------END PGP SIGNATURE-----
-
---------------enig581C20343776F744BA1F53D7--
+diff --git a/util/grub-reboot.in b/util/grub-reboot.in
+index 1a91d36..d132e4f 100644
+--- a/util/grub-reboot.in
++++ b/util/grub-reboot.in
+@@ -46,8 +46,6 @@ export TEXTDOMAINDIR="@localedir@"
+ usage () {
+     gettext_printf "Usage: %s [OPTION] MENU_ENTRY\n" "$self"
+     gettext "Set the default boot menu entry for GRUB, for the next boot only."; echo
+-    gettext_printf "This requires setting GRUB_DEFAULT=saved in %s/default/grub.\n" "$sysconfdir"
+-    echo
+     print_option_help "-h, --help" "$(gettext "print this message and exit")"
+     print_option_help "-v, --version" "$(gettext "print the version information and exit")"
+     dirmsg="$(gettext_printf "expect GRUB images under the directory DIR/%s instead of the %s directory" "@grubdirname@" "$grubdir")"
+@@ -129,17 +127,14 @@ fi
+ 
+ grubdir=`echo "${bootdir}/@grubdirname@" | sed 's,//*,/,g'`
+ 
+-prev_saved_entry=`$grub_editenv ${grubdir}/grubenv list | sed -n 's/^saved_entry=//p'`
++# Restore saved_entry if it was set by previous version
++prev_saved_entry=`$grub_editenv ${grubdir}/grubenv list | sed -n 's/^prev_saved_entry=//p'`
+ if [ "$prev_saved_entry" ]; then
+-    $grub_editenv ${grubdir}/grubenv set prev_saved_entry="$prev_saved_entry"
+-else
+-    # We need some non-empty value for prev_saved_entry so that GRUB will
+-    # recognise that grub-reboot has been used and restore the previous
+-    # saved entry. "0" is the same as an empty value, i.e. the first menu
+-    # entry.
+-    $grub_editenv ${grubdir}/grubenv set prev_saved_entry=0
++    $grub_editenv ${grubdir}/grubenv set saved_entry="$prev_saved_entry"
++    $grub_editenv ${grubdir}/grubenv unset prev_saved_entry
+ fi
+-$grub_editenv ${grubdir}/grubenv set saved_entry="$entry"
++
++$grub_editenv ${grubdir}/grubenv set next_entry="$entry"
+ 
+ # Bye.
+ exit 0
+diff --git a/util/grub-set-default.in b/util/grub-set-default.in
+index ea18da1..d607318 100644
+--- a/util/grub-set-default.in
++++ b/util/grub-set-default.in
+@@ -130,6 +130,7 @@ fi
+ grubdir=`echo "${bootdir}/@grubdirname@" | sed 's,//*,/,g'`
+ 
+ $grub_editenv ${grubdir}/grubenv unset prev_saved_entry
++$grub_editenv ${grubdir}/grubenv unset next_entry
+ $grub_editenv ${grubdir}/grubenv set saved_entry="$entry"
+ 
+ # Bye.
+diff --git a/util/grub.d/00_header.in b/util/grub.d/00_header.in
+index 3da5d12..c3c1f43 100644
+--- a/util/grub.d/00_header.in
++++ b/util/grub.d/00_header.in
+@@ -51,13 +51,25 @@ if [ "x$GRUB_BUTTON_CMOS_ADDRESS" != "x" ]; then
+     cat <<EOF
+ if cmostest $GRUB_BUTTON_CMOS_ADDRESS ; then
+    set default="${GRUB_DEFAULT_BUTTON}"
++elif [ "\${next_entry}" ] ; then
++   set default="\${next_entry}"
++   set next_entry=
++   savenev next_entry
++   set boot_once=true
+ else
+    set default="${GRUB_DEFAULT}"
+ fi
+ EOF
+ else
+     cat <<EOF
+-set default="${GRUB_DEFAULT}"
++if [ "\${next_entry}" ] ; then
++   set default="\${next_entry}"
++   set next_entry=
++   savenev next_entry
++   set boot_once=true
++else
++   set default="${GRUB_DEFAULT}"
++fi
+ EOF
+ fi
+ cat <<EOF
+-- 
+tg: (16e3c9b..) u/boot-once (depends on: master)
 
