@@ -1,43 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1U0Xsf-0005t0-9K
-	for mharc-grub-devel@gnu.org; Wed, 30 Jan 2013 08:39:13 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:35472)
+	id 1U0cUm-00063g-Hc
+	for mharc-grub-devel@gnu.org; Wed, 30 Jan 2013 13:34:52 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:34655)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <prarit@redhat.com>) id 1U0Xsb-0005sn-3i
-	for grub-devel@gnu.org; Wed, 30 Jan 2013 08:39:11 -0500
+	(envelope-from <leif.lindholm@arm.com>) id 1U0cUi-0005tl-QO
+	for grub-devel@gnu.org; Wed, 30 Jan 2013 13:34:49 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <prarit@redhat.com>) id 1U0XsY-0004St-IZ
-	for grub-devel@gnu.org; Wed, 30 Jan 2013 08:39:09 -0500
-Received: from mx1.redhat.com ([209.132.183.28]:35107)
+	(envelope-from <leif.lindholm@arm.com>) id 1U0cUh-0002xP-KV
+	for grub-devel@gnu.org; Wed, 30 Jan 2013 13:34:48 -0500
+Received: from service87.mimecast.com ([91.220.42.44]:58164)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <prarit@redhat.com>) id 1U0XsY-0004Sk-9I
-	for grub-devel@gnu.org; Wed, 30 Jan 2013 08:39:06 -0500
-Received: from int-mx09.intmail.prod.int.phx2.redhat.com
-	(int-mx09.intmail.prod.int.phx2.redhat.com [10.5.11.22])
-	by mx1.redhat.com (8.14.4/8.14.4) with ESMTP id r0UDd53W012825
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
-	for <grub-devel@gnu.org>; Wed, 30 Jan 2013 08:39:05 -0500
-Received: from prarit.bos.redhat.com (prarit.bos.redhat.com [10.16.184.34])
-	by int-mx09.intmail.prod.int.phx2.redhat.com (8.14.4/8.14.4) with ESMTP
-	id r0UDd52G011817
-	for <grub-devel@gnu.org>; Wed, 30 Jan 2013 08:39:05 -0500
-Message-ID: <51092278.9000907@redhat.com>
-Date: Wed, 30 Jan 2013 08:39:04 -0500
-From: Prarit Bhargava <prarit@redhat.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
-	rv:1.9.2.17) Gecko/20110419 Red Hat/3.1.10-1.el6_0
-	Thunderbird/3.1.10
+	(envelope-from <leif.lindholm@arm.com>) id 1U0cUh-0002xC-CB
+	for grub-devel@gnu.org; Wed, 30 Jan 2013 13:34:47 -0500
+Received: from cam-owa2.Emea.Arm.com (fw-tnat.cambridge.arm.com
+	[217.140.96.21]) by service87.mimecast.com;
+	Wed, 30 Jan 2013 18:32:41 +0000
+Received: from [10.1.79.85] ([10.1.255.212]) by cam-owa2.Emea.Arm.com with
+	Microsoft SMTPSVC(6.0.3790.3959); Wed, 30 Jan 2013 18:32:40 +0000
+Message-ID: <51096747.8080100@arm.com>
+Date: Wed, 30 Jan 2013 18:32:39 +0000
+From: Leif Lindholm <leif.lindholm@arm.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:17.0) Gecko/20130106 Thunderbird/17.0.2
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Subject: Re: [PATCH]: Add GRUB_DISABLE_SUBMENU option
-References: <1359487413-14528-1-git-send-email-prarit@redhat.com>	<20130130000931.280e8823@opensuse.site>	<51085C2C.8030206@redhat.com>
-	<20130130090021.5e4e7e06@opensuse.site>
-In-Reply-To: <20130130090021.5e4e7e06@opensuse.site>
-Content-Type: text/plain; charset=KOI8-R
-Content-Transfer-Encoding: 7bit
-X-Scanned-By: MIMEDefang 2.68 on 10.5.11.22
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 209.132.183.28
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Trunk fails to build with -O<anything other than 0>
+X-OriginalArrivalTime: 30 Jan 2013 18:32:40.0294 (UTC)
+	FILETIME=[2F633060:01CDFF18]
+X-MC-Unique: 113013018324112201
+Content-Type: text/plain; charset=WINDOWS-1252; format=flowed
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
+X-Received-From: 91.220.42.44
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -50,52 +44,57 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 30 Jan 2013 13:39:11 -0000
+X-List-Received-Date: Wed, 30 Jan 2013 18:34:50 -0000
 
+Our Ubuntu (12.04/12.10) build environment defaults configuring with=20
+CFLAGS containing -O2. Trunk currently does not build successfully with=20
+this on either my ARM platform or my x86_64 desktop.
 
->>
->> /usr/sbin/grub2-reboot 'Advanced options for openSUSE 12.2>openSUSE 12.2, with
->> Linux 3.4.6-2.10-desktop (recovery mode)'
->>
-> 
-> That's what good command line completion is for. Really :)
+This isn't causing any serious problems, but I thought I would report=20
+what I've found.
 
-Heh :)  Fair enough :)
+Commit #4635 included source code changes that ended up causing build
+failures in several of the libcrypt cipher files with
+---
+libgrubgcry_a-arcfour.o `test -f=20
+'grub-core/lib/libgcrypt-grub/cipher/arcfour.c' || echo=20
+'./'`grub-core/lib/libgcrypt-grub/cipher/arcfour.c
+In file included from ./include/grub/misc.h:27:0,
+                  from ./grub-core/lib/libgcrypt_wrap/cipher_wrap.h:24,
+                  from grub-core/lib/libgcrypt-grub/cipher/types.h:2,
+                  from grub-core/lib/libgcrypt-grub/cipher/arcfour.c:30:
+./include/grub/i18n.h: In function '_':
+./include/grub/i18n.h:56:10: error: 'LC_MESSAGES' undeclared (first use=20
+in this function)
+./include/grub/i18n.h:56:10: note: each undeclared identifier is=20
+reported only once for each function it appears in
+make[3]: ***=20
+[grub-core/lib/libgcrypt-grub/cipher/libgrubgcry_a-arcfour.o] Error 1
+---
+when building the utils.
 
-> 
-> How is user going to know which number to type? Open grub.cfg and count?
+This occurs with any -O level other than -O0.
 
-This is what I used to do in grub1 ... I wrote a nice little script that dumped
-the contents of grub config and enumerated the entries so that I could select
-which one I wanted.
+I traced the culprit down to the (system) libintl.h, which has a cute
+little section which checks if __OPTIMIZE__ is set, and if so redefines
+gettext() as a macro for dcgettext (domainname, msgid, LC_MESSAGES).
+Since this is all preprocessor driven in the C library headers,=20
+-fno-builtin has no effect.
 
-FWIW, I could do *exactly* the same thing with grub2, but I'm wondering if there
-is a "better" way so that the kernel debugging users of grub2 could all benefit.
+Also, when building on my x86_64 workstation only, I get a failure when
+compiling grub-core/lib/crypto.c - due to (system) fgets() ending up=20
+with a warn-unused-result prototype when building with optimizations.
 
-> Actually I have patch to disable submenu somewhere around as well. So I
-> can well understand your feelings, I just think this is unrelated to
-> grub-reboot.
+And, also on my workstation only, util/ieee1275/ofpath.c (system) read()=20
+fails due to warn-unused-results, just like fgets() above.
 
-You're right, and I'm not saying it is :)  I like to provide a decent use-case
-scenario with a patch so people who read it later understand _why_ I've made a
-change.
+All but one of these issues "go away" with -U__OPTIMIZE__ :
+grub-core/lib/libgcrypt-grub/cipher/rijndael.c gives a few screenfuls
+of warnings anyway, and only builds successfully when -O2 is removed=20
+from the build command line (or -O0 is appended).
 
-> 
->> Alternatively, would you object to me to adding some additional functionality to
->> grub2-reboot that would grep grub.cfg and display a menu of entries so that
->> 'grub2-reboot #number' would work with submenus?
->>
-> 
-> I think something like "grub-reboot --select" would be interesting,
-> yes. But it is not for me to decide :)
+Regards,
 
-I've talked with a few other kernel engineers, and they like the idea of just
-adding GRUB_DISABLE_SUBMENU="true" to /etc/default/grub ... IMO it still seems
-like the easiest approach.
+Leif
 
-Beyond the grub-reboot stuff, do you have any objections to the patch going in?
-
-Thanks for your input (and the info!) Andrey.  That was really helpful :)
-
-P.
 
