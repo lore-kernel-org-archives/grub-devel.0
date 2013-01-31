@@ -1,49 +1,40 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1U0tgC-0006jc-L9
-	for mharc-grub-devel@gnu.org; Thu, 31 Jan 2013 07:55:48 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:40997)
+	id 1U0ula-00067O-7H
+	for mharc-grub-devel@gnu.org; Thu, 31 Jan 2013 09:05:26 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:33195)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1U0tg7-0006Vk-On
-	for grub-devel@gnu.org; Thu, 31 Jan 2013 07:55:46 -0500
+	(envelope-from <leif.lindholm@arm.com>) id 1U0ulX-00066z-Mg
+	for grub-devel@gnu.org; Thu, 31 Jan 2013 09:05:25 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1U0tg6-0005NV-IQ
-	for grub-devel@gnu.org; Thu, 31 Jan 2013 07:55:43 -0500
-Received: from mail-lb0-f171.google.com ([209.85.217.171]:40391)
+	(envelope-from <leif.lindholm@arm.com>) id 1U0ulW-0000Y1-3Z
+	for grub-devel@gnu.org; Thu, 31 Jan 2013 09:05:23 -0500
+Received: from service87.mimecast.com ([91.220.42.44]:39506)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1U0tg6-0005NA-Aw
-	for grub-devel@gnu.org; Thu, 31 Jan 2013 07:55:42 -0500
-Received: by mail-lb0-f171.google.com with SMTP id gg13so3354689lbb.30
-	for <grub-devel@gnu.org>; Thu, 31 Jan 2013 04:55:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=x-received:date:from:to:subject:message-id:in-reply-to:references
-	:x-mailer:mime-version:content-type;
-	bh=lTsCdH9crYV0imE2G68LfKkSEQugpHS0PTYV+hPh6Hs=;
-	b=ZgUdT6vnjyFeKFM0ITUaemJAlB1J4wWMpXAD2kV7Bl5YYfMoJrboGXNzU232B56c8d
-	xZzxx7kZ3TlWk1tAkNbf0103SfkSvMKWR3HcKn3oUx+7ggYYMjRI2eoDY9GvR7Wlcow4
-	JX4N+l9vQRg8L5I85inVjQRcbzdD5oIFI2yLY894UE3HPezblLD2BfX0GGMKv5j7X7Z4
-	KWgBKmNdl8gnrgBF5zfQdNxzk67Ujl/MLhbo+5cIUmHvALXpjO7jDqqWPSy9Xuc0InR9
-	yc8Flp2hWvObIv9I2Znrql3aqjZU0rkFqIeSWw5rOTFyf4i6xH6cqGh15jLwMP1CTQlZ
-	WdCg==
-X-Received: by 10.152.144.202 with SMTP id so10mr7856747lab.9.1359636559093;
-	Thu, 31 Jan 2013 04:49:19 -0800 (PST)
-Received: from opensuse.site (ppp91-78-198-46.pppoe.mtu-net.ru. [91.78.198.46])
-	by mx.google.com with ESMTPS id pk1sm2395236lab.0.2013.01.31.04.49.17
-	(version=SSLv3 cipher=RC4-SHA bits=128/128);
-	Thu, 31 Jan 2013 04:49:18 -0800 (PST)
-Date: Thu, 31 Jan 2013 16:49:15 +0400
-From: Andrey Borzenkov <arvidjaar@gmail.com>
-To: grub-devel@gnu.org
-Subject: Re: DSA GnuPG signatures
-Message-ID: <20130131164915.2b90aeed@opensuse.site>
-In-Reply-To: <50F07BFE.4050800@gmail.com>
-References: <50F07BFE.4050800@gmail.com>
-X-Mailer: Claws Mail 3.9.0 (GTK+ 2.24.10; x86_64-suse-linux-gnu)
-Mime-Version: 1.0
-Content-Type: multipart/signed; micalg=PGP-SHA1;
-	boundary="Sig_/1=dkYjA7zKB6a1.SUgHKYpv";
-	protocol="application/pgp-signature"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
-X-Received-From: 209.85.217.171
+	(envelope-from <leif.lindholm@arm.com>) id 1U0ulV-0000Xt-RC
+	for grub-devel@gnu.org; Thu, 31 Jan 2013 09:05:22 -0500
+Received: from cam-owa2.Emea.Arm.com (fw-tnat.cambridge.arm.com
+	[217.140.96.21]) by service87.mimecast.com;
+	Thu, 31 Jan 2013 14:05:07 +0000
+Received: from [10.1.79.85] ([10.1.255.212]) by cam-owa2.Emea.Arm.com with
+	Microsoft SMTPSVC(6.0.3790.3959); Thu, 31 Jan 2013 14:04:58 +0000
+Message-ID: <510A7A09.5090307@arm.com>
+Date: Thu, 31 Jan 2013 14:04:57 +0000
+From: Leif Lindholm <leif.lindholm@arm.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:17.0) Gecko/20130106 Thunderbird/17.0.2
+MIME-Version: 1.0
+To: Andrey Borzenkov <arvidjaar@gmail.com>
+Subject: Re: Trunk fails to build with -O<anything other than 0>
+References: <51096747.8080100@arm.com> <20130130234121.69db8dbb@opensuse.site>
+In-Reply-To: <20130130234121.69db8dbb@opensuse.site>
+X-OriginalArrivalTime: 31 Jan 2013 14:04:59.0025 (UTC)
+	FILETIME=[F489C810:01CDFFBB]
+X-MC-Unique: 113013114050743801
+Content-Type: text/plain; charset=KOI8-R; format=flowed
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
+X-Received-From: 91.220.42.44
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -56,55 +47,71 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 31 Jan 2013 12:55:46 -0000
+X-List-Received-Date: Thu, 31 Jan 2013 14:05:25 -0000
 
---Sig_/1=dkYjA7zKB6a1.SUgHKYpv
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+On 30/01/13 19:41, Andrey Borzenkov wrote:
+> =F7 Wed, 30 Jan 2013 18:32:39 +0000
+> Leif Lindholm <leif.lindholm@arm.com> =D0=C9=DB=C5=D4:
+>
+>> Our Ubuntu (12.04/12.10) build environment defaults configuring with
+>> CFLAGS containing -O2. Trunk currently does not build successfully with
+>> this on either my ARM platform or my x86_64 desktop.
+>
+> I wonder why it did not happen before. Apparently, empty locale.h is
+> present since 2010-04-10 (rev 2311). Removing it fixes the problem, but
+> I presume it should not be empty in the first place.
 
-=D0=92 Fri, 11 Jan 2013 21:54:22 +0100
-Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=B8=
-=D1=88=D0=B5=D1=82:
+Thank you - I can confirm that this resolves the "gettext" portion of my=20
+issue.
 
-> Hello, all. I've just committed import of libgcrypt and implementation
-> of related code to check signatures. Short usage:
-> verify_detached FILE FILE.sig [pubkey.gpg]
-> trust KEY.gpg
-> distruct KEYID
-> check_signatures=3D[enforce|no]
->=20
-> grub-mkimage -k KEY gcry_dsa verify [...]
->=20
-> When check_signatures=3Denforce every time anthing tries to open a file
-> its signature (file.sig) is looked for and the open fails if signature
-> is absent or invalid.
+Combined with the below (not suggested as a patch, simply to display the=20
+issue clearly), trunk now builds with -O2 again.
 
-There is no protection against file modification after signature was
-verified. Is it intentional (i.e. it is not considered as viable
-threat)? One possibility is to cache file in memory on first open,
-which ensures it cannot be modified externally.
+Regards,
 
-> Some limitations:
-> 1) DSA keys only. RSA is more tricky since it needs padding and RSA
-> should be progressively phased out, not put into new places due to some
-> vulnerabilities (large classes of semiprimes are factorisable up to the
-> point when a lot of care has to be taken to avoid them).
-> 2) Not efficient. Checking every file is slow. Some hashlists should be
-> implemented.
-> 3) Not efficient. File is read twice though it's avoidable in many cases.
+Leif
 
 
---Sig_/1=dkYjA7zKB6a1.SUgHKYpv
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Disposition: attachment; filename=signature.asc
+=3D=3D=3D modified file 'grub-core/lib/crypto.c'
+--- grub-core/lib/crypto.c      2013-01-11 20:32:42 +0000
++++ grub-core/lib/crypto.c      2013-01-31 13:41:36 +0000
+@@ -461,7 +461,8 @@
+      }
+    else
+      tty_changed =3D 0;
+-  fgets (buf, buf_size, stdin);
++  if (fgets (buf, buf_size, stdin) =3D=3D NULL)
++    return 0;
+    ptr =3D buf + strlen (buf) - 1;
+    while (buf <=3D ptr && (*ptr =3D=3D '\n' || *ptr =3D=3D '\r'))
+      *ptr-- =3D 0;
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2.0.19 (GNU/Linux)
+=3D=3D=3D modified file 'util/ieee1275/ofpath.c'
+--- util/ieee1275/ofpath.c      2013-01-13 21:45:16 +0000
++++ util/ieee1275/ofpath.c      2013-01-31 13:49:44 +0000
+@@ -143,7 +143,8 @@
+        size =3D st.st_size;
+        of_path =3D xmalloc (size + MAX_DISK_CAT + 1);
+        memset(of_path, 0, size + MAX_DISK_CAT + 1);
+-      read(fd, of_path, size);
++      if (read(fd, of_path, size) < 1)
++        return NULL;
+        close(fd);
 
-iEYEARECAAYFAlEKaEsACgkQR6LMutpd94zbQQCgnAbm70u1pphV8aG4OnvTCA0i
-5bcAoKIsk09w9inRcq7H9nwI504r5frP
-=ks5L
------END PGP SIGNATURE-----
+        trim_newline(of_path);
+@@ -354,7 +355,8 @@
+      grub_util_error (_("cannot open `%s': %s"), path, strerror (errno));
 
---Sig_/1=dkYjA7zKB6a1.SUgHKYpv--
+    memset (phy, 0, sizeof (phy));
+-  read (fd, phy, sizeof (phy));
++  if (read (fd, phy, sizeof (phy)) < 1)
++    grub_util_warn (_("cannot read `%s': %s"), path, strerror (errno));
+
+    sscanf (phy, "%d", tgt);
+
+
+/
+     Leif
+
+
 
