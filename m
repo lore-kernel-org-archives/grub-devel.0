@@ -1,34 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1U12Uf-0000c9-7I
-	for mharc-grub-devel@gnu.org; Thu, 31 Jan 2013 17:20:29 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:53676)
+	id 1U1Niw-0005kD-5S
+	for mharc-grub-devel@gnu.org; Fri, 01 Feb 2013 16:00:38 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:52293)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cyrille.lefevre-lists@laposte.net>)
-	id 1U12UY-0000YX-DI
-	for grub-devel@gnu.org; Thu, 31 Jan 2013 17:20:27 -0500
+	(envelope-from <phcoder@gmail.com>) id 1U1NfJ-0004C0-F0
+	for grub-devel@gnu.org; Fri, 01 Feb 2013 16:00:37 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <cyrille.lefevre-lists@laposte.net>)
-	id 1U12UU-0000k6-35
-	for grub-devel@gnu.org; Thu, 31 Jan 2013 17:20:22 -0500
-Received: from smtpout7.laposte.net ([193.253.67.232]:52852
-	helo=smtpout.laposte.net) by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cyrille.lefevre-lists@laposte.net>)
-	id 1U12UT-0000jN-KS
-	for grub-devel@gnu.org; Thu, 31 Jan 2013 17:20:18 -0500
-Received: from [192.168.1.133] ([82.237.83.42]) by mwinf8513-out with ME
-	id umLE1k00B0uni1u03mLEUo; Thu, 31 Jan 2013 23:20:15 +0100
-Message-ID: <510AEE21.20104@laposte.net>
-Date: Thu, 31 Jan 2013 23:20:17 +0100
-From: Cyrille Lefevre <cyrille.lefevre-lists@laposte.net>
-Organization: ACME
-User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; fr;
-	rv:1.8.1.3) Gecko/20070326 Thunderbird/2.0.0.0 Mnenhy/0.7.5.666
+	(envelope-from <phcoder@gmail.com>) id 1U1NeF-0004kJ-CI
+	for grub-devel@gnu.org; Fri, 01 Feb 2013 15:56:53 -0500
+Received: from mail-ee0-f49.google.com ([74.125.83.49]:50372)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <phcoder@gmail.com>) id 1U1NeF-0004j6-4p
+	for grub-devel@gnu.org; Fri, 01 Feb 2013 15:55:47 -0500
+Received: by mail-ee0-f49.google.com with SMTP id d4so2201411eek.36
+	for <grub-devel@gnu.org>; Fri, 01 Feb 2013 12:55:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=x-received:message-id:date:from:user-agent:mime-version:to:subject
+	:references:in-reply-to:x-enigmail-version:content-type;
+	bh=zY0IHBFtBZKyjxg1P95gfSHY1iKiQo3d2azKGTUB0C0=;
+	b=s/mO6U0BB8Em7m1GJF/GRp+Wi+IftOpqtyaCZv0ezmGmhPQh6/wjITCRbNknRFeGs4
+	n71Lmrcs0AEWiw6zcW8m8s9O4+xVeTTfA2U5h9zBiTpbI5KDlqT4XnrXsARo1z6w1tpE
+	DiPc5Dr/uPieeVv4ZhjxhRlWKOYBqXKLshcJ6I4B9HbDtll3Y2N5d/xQCcniWUojfkS+
+	75W++Y2xoBW2mfGV33aJ8YVB6Rl5DwFyMYpoi21xHYpFlsNS6LdXk9KcN+w4Skto6Yeh
+	OIyrnht7JWGsjVWz+SUoEadsduJDIC1nHLqL6pBJk08q6ZhiXDhwxgYQRyuwqBUtEu/t
+	1I2w==
+X-Received: by 10.14.201.69 with SMTP id a45mr42623301eeo.43.1359752145661;
+	Fri, 01 Feb 2013 12:55:45 -0800 (PST)
+Received: from debian.x201.phnet (vpn-global-dhcp2-136.ethz.ch.
+	[129.132.209.136])
+	by mx.google.com with ESMTPS id 46sm14337593eeg.4.2013.02.01.12.55.43
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Fri, 01 Feb 2013 12:55:44 -0800 (PST)
+Message-ID: <510C2BCD.4020803@gmail.com>
+Date: Fri, 01 Feb 2013 21:55:41 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:10.0.11) Gecko/20121122 Icedove/10.0.11
 MIME-Version: 1.0
 To: grub-devel@gnu.org
-Subject: grub2-rc1-emu under cygwin
-Content-Type: multipart/mixed; boundary="------------040303020202060607080807"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
-X-Received-From: 193.253.67.232
+Subject: Re: [PATCH] Fix crash on http
+References: <50649314.10406@linux.vnet.ibm.com>
+In-Reply-To: <50649314.10406@linux.vnet.ibm.com>
+X-Enigmail-Version: 1.4.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enigF260D84B3AA5638E2C4C01C7"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
+X-Received-From: 74.125.83.49
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -41,677 +60,126 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 31 Jan 2013 22:20:27 -0000
+X-List-Received-Date: Fri, 01 Feb 2013 21:00:37 -0000
+
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enigF260D84B3AA5638E2C4C01C7
+Content-Type: multipart/mixed;
+ boundary="------------080301020201060500090003"
 
 This is a multi-part message in MIME format.
---------------040303020202060607080807
-Content-Type: text/plain; charset=ISO-8859-15; format=flowed
-Content-Transfer-Encoding: 7bit
+--------------080301020201060500090003
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi,
+On 27.09.2012 19:55, Gustavo Luiz Duarte wrote:
 
-I'm attempting to build grub2-rc1 -emu under cygwin w/o success.
-I've made a fast and dirty patch about the missing stuff (emunet tap), 
-see attachment,
-but I don't known how to say to the build machine these symbols came 
-from cygwin
-and should be resolved at last ? see bellow... everything else seems to 
-be ok.
+>=20
+> Don't free file->data on receiving FIN flag since it is used all over w=
+ithout
+> checking. http_close() will be called later to free that memory.
+> Downstream bug: http://bugzilla.redhat.com/show_bug.cgi?id=3D860834
 
-thanks in advance.
+This patch of not just freeing fixes one instance of a more general
+problem. Please try the attached patch
 
-build environment => cygwin2 up-to-date w/ gcc4
-
-$ uname -a
-CYGWIN_NT-6.0 pcvista 1.7.17(0.262/5/3) 2012-10-19 14:39 i686 Cygwin
-
-the configure command I use :
-
-CC=gcc-4 ./configure --with-platform=emu --enable-grub-emu-usb 
---enable-grub-emu-sdl
-
-and the make command :
-
-make -j 1 -k
-
--j 1 is to avoid fork failures.
-
-what's wrong is :
-
-cat syminfo.lst | sort | awk -f ./genmoddep.awk > moddep.lst || (rm -f 
-moddep.lst; exit 1)
-__imp__CloseHandle@4 in emunet is not defined
-__imp__CreateEventA@16 in emunet is not defined
-__imp__CreateFileA@28 in emunet is not defined
-__imp__DeviceIoControl@32 in emunet is not defined
-__imp__GetLastError@0 in emunet is not defined
-__imp__GetOverlappedResult@16 in emunet is not defined
-__imp__ReadFile@20 in emunet is not defined
-__imp__RegCloseKey@4 in emunet is not defined
-__imp__RegEnumKeyExA@32 in emunet is not defined
-__imp__RegOpenKeyExA@20 in emunet is not defined
-__imp__RegQueryValueExA@24 in emunet is not defined
-__imp__ResetEvent@4 in emunet is not defined
-__imp__WaitForSingleObject@8 in emunet is not defined
-__imp__WriteFile@20 in emunet is not defined
-_cygwin_attach_handle_to_fd in emunet is not defined
-_get_osfhandle in emunet is not defined
-Makefile:81312: recipe for target `moddep.lst' failed
-
-Regards,
-
-Cyrille Lefevre
--- 
-mailto:Cyrille.Lefevre-lists@laposte.net
+> ---
+>  grub-core/net/http.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>=20
+> diff --git a/grub-core/net/http.c b/grub-core/net/http.c
+> index a7542d1..a5f6f31 100644
+> --- a/grub-core/net/http.c
+> +++ b/grub-core/net/http.c
+> @@ -386,7 +386,7 @@ http_establish (struct grub_file *file, grub_off_t =
+offset, int initial)
+>=20
+>    data->sock =3D grub_net_tcp_open (file->device->net->server,
+>                                   HTTP_PORT, http_receive,
+> -                                 http_err, http_err,
+> +                                 http_err, NULL,
+>                                   file);
+>    if (!data->sock)
+>      {
 
 
 
---------------040303020202060607080807
+--=20
+Regards
+Vladimir '=CF=86-coder/phcoder' Serbinenko
+
+--------------080301020201060500090003
 Content-Type: text/x-diff;
- name="grub_emu.diff"
-Content-Transfer-Encoding: 7bit
+ name="http.diff"
+Content-Transfer-Encoding: quoted-printable
 Content-Disposition: attachment;
- filename="grub_emu.diff"
+ filename="http.diff"
 
-diff -uN /opt/bzr/grub/grub-core/net/drivers/emu/emunet.c grub-core/net/drivers/emu/emunet.c
---- /opt/bzr/grub/grub-core/net/drivers/emu/emunet.c	2013-01-31 03:44:09.248831000 +0100
-+++ grub-core/net/drivers/emu/emunet.c	2013-01-31 08:57:26.999999900 +0100
-@@ -21,8 +21,7 @@
- #include <sys/socket.h>
- #include <grub/net.h>
- #include <sys/types.h>
--#include <linux/if.h>
--#include <linux/if_tun.h>
-+#include "emutuntap.h"
- #include <sys/ioctl.h>
- #include <fcntl.h>
- #include <unistd.h>
-@@ -31,15 +30,19 @@
- 
- GRUB_MOD_LICENSE ("GPLv3+");
- 
--static int fd;
-+#include "emutuntap.c"
- 
--static grub_err_t 
-+/* _xxx to avoid "declaration of 'xxx' shadows a global declaration" warning */
-+static char _dev[IFNAMSIZ];
-+static int _fd;
+=3D=3D=3D modified file 'grub-core/net/http.c'
+--- grub-core/net/http.c	2012-06-22 20:09:31 +0000
++++ grub-core/net/http.c	2013-01-28 09:27:26 +0000
+@@ -157,9 +157,10 @@
+=20
+   if (data->sock)
+     grub_net_tcp_close (data->sock, GRUB_NET_TCP_ABORT);
++  data->sock =3D 0;
+   if (data->current_line)
+     grub_free (data->current_line);
+-  grub_free (data);
++  data->current_line =3D 0;
+   file->device->net->eof =3D 1;
+   file->device->net->stall =3D 1;
+   if (file->size =3D=3D GRUB_FILE_SIZE_UNKNOWN)
+@@ -175,6 +176,12 @@
+   http_data_t data =3D file->data;
+   grub_err_t err;
+=20
++  if (!data->sock)
++    {
++      grub_netbuff_free (nb);
++      return GRUB_ERR_NONE;
++    }
 +
-+static grub_err_t
- send_card_buffer (struct grub_net_card *dev __attribute__ ((unused)),
- 		  struct grub_net_buff *pack)
- {
-   ssize_t actual;
- 
--  actual = write (fd, pack->data, pack->tail - pack->data);
-+  actual = tun_write (_fd, pack->data, pack->tail - pack->data);
-   if (actual < 0)
-     return grub_error (GRUB_ERR_IO, N_("couldn't send network packet"));
- 
-@@ -65,7 +68,7 @@
-       return NULL;
-     }
- 
--  actual = read (fd, nb->data, 1536);
-+  actual = tun_read (_fd, nb->data, 1536);
-   if (actual < 0)
+   while (1)
      {
-       grub_netbuff_free (nb);
-@@ -76,14 +79,14 @@
-   return nb;
+       char *ptr =3D (char *) nb->data;
+@@ -432,7 +439,8 @@
+   grub_err_t err;
+   old_data =3D file->data;
+   /* FIXME: Reuse socket?  */
+-  grub_net_tcp_close (old_data->sock, GRUB_NET_TCP_ABORT);
++  if (old_data->sock)
++    grub_net_tcp_close (old_data->sock, GRUB_NET_TCP_ABORT);
+   old_data->sock =3D 0;
+=20
+   while (file->device->net->packs.first)
+@@ -529,7 +537,8 @@
+=20
+   if (!file->device->net->eof)
+     file->device->net->stall =3D 0;
+-  grub_net_tcp_unstall (data->sock);
++  if (data && data->sock)
++    grub_net_tcp_unstall (data->sock);
+   return 0;
  }
- 
--static struct grub_net_card_driver emudriver = 
-+static struct grub_net_card_driver emudriver =
-   {
-     .name = "emu",
-     .send = send_card_buffer,
-     .recv = get_card_packet
-   };
- 
--static struct grub_net_card emucard = 
-+static struct grub_net_card emucard =
-   {
-     .name = "emu0",
-     .driver = &emudriver,
-@@ -97,26 +100,17 @@
- 
- GRUB_MOD_INIT(emunet)
- {
--  struct ifreq ifr;
--  fd = open ("/dev/net/tun", O_RDWR | O_NONBLOCK);
--  if (fd < 0)
-+  _fd = tun_open(_dev, IF_MODE_TAP);
-+  if (_fd < 0)
-     return;
--  grub_memset (&ifr, 0, sizeof (ifr));
--  ifr.ifr_flags = IFF_TAP | IFF_NO_PI;
--  if (ioctl (fd, TUNSETIFF, &ifr) < 0)
--    {
--      close (fd);
--      fd = -1;
--      return;
--    }
-   grub_net_card_register (&emucard);
- }
- 
- GRUB_MOD_FINI(emunet)
- {
--  if (fd >= 0)
-+  if (_fd >= 0)
-     {
--      close (fd);
-+      tun_close (_fd, _dev);
-       grub_net_card_unregister (&emucard);
-     }
- }
-diff -uN /opt/bzr/grub/grub-core/net/drivers/emu/emutuntap.c grub-core/net/drivers/emu/emutuntap.c
---- /opt/bzr/grub/grub-core/net/drivers/emu/emutuntap.c	1970-01-01 01:00:00.000000000 +0100
-+++ grub-core/net/drivers/emu/emutuntap.c	2013-01-31 08:57:48.999999900 +0100
-@@ -0,0 +1,365 @@
-+/* from http://svn.unix-ag.uni-kl.de/vpnc/trunk/sysdep.c */
-+
-+#if defined(__CYGWIN__)
-+
-+/*
-+ * Overlapped structures for asynchronous read and write
-+ */
-+static OVERLAPPED overlap_read, overlap_write;
-+
-+typedef enum {
-+	SEARCH_IF_GUID_FROM_NAME,
-+	SEARCH_IF_NAME_FROM_GUID
-+} search_if_en;
-+
-+/*
-+ * Get interface guid/name from registry
-+ */
-+static char *search_if(char *value, char *key, search_if_en type)
-+{
-+	int i = 0;
-+	LONG status;
-+	DWORD len;
-+	HKEY net_conn_key;
-+	BOOL found = FALSE;
-+	char guid[256];
-+	char ifname[256];
-+	char conn_string[512];
-+	HKEY conn_key;
-+	DWORD value_type;
-+
-+	if (!value || !key) {
-+		return NULL;
-+	}
-+
-+	status = RegOpenKeyEx(HKEY_LOCAL_MACHINE,
-+		NETWORK_CONNECTIONS_KEY,
-+		0,
-+		KEY_READ,
-+		&net_conn_key);
-+
-+	if (status != ERROR_SUCCESS) {
-+		printf("Error opening registry key: %s\n", NETWORK_CONNECTIONS_KEY);
-+		return NULL;
-+	}
-+
-+	while (!found) {
-+		len = sizeof(guid);
-+		status = RegEnumKeyEx(net_conn_key, i++, guid, &len,
-+			NULL, NULL, NULL, NULL);
-+		if (status == ERROR_NO_MORE_ITEMS) {
-+			break;
-+		} else if (status != ERROR_SUCCESS) {
-+			continue;
-+		}
-+		snprintf(conn_string, sizeof(conn_string),
-+			"%s\\%s\\Connection",
-+			NETWORK_CONNECTIONS_KEY, guid);
-+		status = RegOpenKeyEx(HKEY_LOCAL_MACHINE,
-+			conn_string,
-+			0,
-+			KEY_READ,
-+			&conn_key);
-+		if (status != ERROR_SUCCESS) {
-+			continue;
-+		}
-+		len = sizeof(ifname);
-+		status = RegQueryValueEx(conn_key, "Name", NULL,
-+			&value_type, (LPBYTE) ifname, &len);
-+		if (status != ERROR_SUCCESS || value_type != REG_SZ) {
-+			RegCloseKey(conn_key);
-+			continue;
-+		}
-+
-+		switch (type) {
-+		case SEARCH_IF_GUID_FROM_NAME:
-+			if (!grub_strcmp(key, ifname)) {
-+				grub_strcpy(value, guid);
-+				found = TRUE;
-+			}
-+			break;
-+		case SEARCH_IF_NAME_FROM_GUID:
-+			if (!grub_strcmp(key, guid)) {
-+				grub_strcpy(value, ifname);
-+				found = TRUE;
-+			}
-+			break;
-+		default:
-+			break;
-+		}
-+		RegCloseKey(conn_key);
-+	}
-+	RegCloseKey(net_conn_key);
-+
-+	if (found) {
-+		return value;
-+	}
-+
-+	return NULL;
-+}
-+
-+/*
-+ * Open the TUN/TAP device with the provided guid
-+ */
-+static int open_tun_device (char *guid __attribute__ ((unused)),
-+	char *dev __attribute__ ((unused)), enum if_mode_enum mode)
-+{
-+	HANDLE handle;
-+	ULONG len, status, info[3];
-+	char device_path[512];
-+
-+	printf("Device: %s\n", dev);
-+
-+	if (mode == IF_MODE_TUN) {
-+		printf("TUN mode is not supported\n");
-+		return -1;
-+	}
-+
-+	/*
-+	 * Let's try to open Windows TAP-Win32 adapter
-+	 */
-+	snprintf(device_path, sizeof(device_path), "%s%s%s",
-+		USERMODEDEVICEDIR, guid, TAPSUFFIX);
-+
-+	handle = CreateFile(device_path,
-+		GENERIC_READ | GENERIC_WRITE,
-+		0, /* Don't let other processes share or open
-+		the resource until the handle's been closed */
-+		0,
-+		OPEN_EXISTING,
-+		FILE_ATTRIBUTE_SYSTEM | FILE_FLAG_OVERLAPPED,
-+		0);
-+
-+	if (handle == INVALID_HANDLE_VALUE) {
-+		return -1;
-+	}
-+
-+	/*
-+	 * get driver version info
-+	 */
-+	grub_memset(info, 0, sizeof(info));
-+	if (DeviceIoControl(handle, TAP_IOCTL_GET_VERSION,
-+		&info, sizeof(info),
-+		&info, sizeof(info), &len, NULL)) {
-+		printf("TAP-Win32 Driver Version %d.%d %s\n",
-+		(int) info[0],
-+		(int) info[1],
-+		(info[2] ? "(DEBUG)" : ""));
-+	}
-+
-+	/*
-+	 * Set driver media status to 'connected'
-+	 */
-+	status = TRUE;
-+	if (!DeviceIoControl(handle, TAP_IOCTL_SET_MEDIA_STATUS,
-+		&status, sizeof(status),
-+		&status, sizeof(status), &len, NULL)) {
-+		printf("WARNING: The TAP-Win32 driver rejected a "
-+		"TAP_IOCTL_SET_MEDIA_STATUS DeviceIoControl call.\n");
-+	}
-+
-+	/*
-+	 * Initialize overlapped structures
-+	 */
-+	overlap_read.hEvent = CreateEvent(NULL, TRUE, FALSE, NULL);
-+	overlap_write.hEvent = CreateEvent(NULL, TRUE, FALSE, NULL);
-+	if (!overlap_read.hEvent || !overlap_write.hEvent) {
-+		return -1;
-+	}
-+
-+	/*
-+	 * Return fd
-+	 */
-+	return cygwin_attach_handle_to_fd(NULL, -1, handle, 1, GENERIC_READ | GENERIC_WRITE);
-+}
-+
-+/*
-+ * Allocate TUN device, returns opened fd.
-+ * Stores dev name in the first arg (must be large enough).
-+ */
-+int tun_open (char *dev, enum if_mode_enum mode)
-+{
-+	int fd = -1;
-+	HKEY unit_key;
-+	char guid[256];
-+	char comp_id[256];
-+	char enum_name[256];
-+	char unit_string[512];
-+	BOOL found = FALSE;
-+	HKEY adapter_key;
-+	DWORD value_type;
-+	LONG status;
-+	DWORD len;
-+
-+	if (!dev) {
-+		return -1;
-+	}
-+
-+	/*
-+	 * Device name has been provided. Open such device.
-+	 */
-+	if (*dev != '\0') {
-+		if (!search_if(guid, dev, SEARCH_IF_GUID_FROM_NAME)) {
-+			return -1;
-+		}
-+		return open_tun_device(guid, dev, mode);
-+	}
-+
-+	/*
-+	 * Device name has non been specified. Look for one available!
-+	 */
-+	int i = 0;
-+	status = RegOpenKeyEx(HKEY_LOCAL_MACHINE,
-+		ADAPTER_KEY,
-+		0,
-+		KEY_READ,
-+		&adapter_key);
-+	if (status != ERROR_SUCCESS) {
-+		printf("Error opening registry key: %s", ADAPTER_KEY);
-+		return -1;
-+	}
-+
-+	while (!found) {
-+		len = sizeof(enum_name);
-+		status = RegEnumKeyEx(adapter_key, i++,
-+			enum_name, &len,
-+			NULL, NULL, NULL, NULL);
-+		if (status == ERROR_NO_MORE_ITEMS) {
-+			break;
-+		} else if (status != ERROR_SUCCESS) {
-+			continue;
-+		}
-+		snprintf(unit_string, sizeof(unit_string), "%s\\%s",
-+			ADAPTER_KEY, enum_name);
-+		status = RegOpenKeyEx(HKEY_LOCAL_MACHINE,
-+			unit_string,
-+			0,
-+			KEY_READ,
-+			&unit_key);
-+		if (status != ERROR_SUCCESS) {
-+			continue;
-+		}
-+		len = sizeof(comp_id);
-+		status = RegQueryValueEx(unit_key,
-+			"ComponentId", NULL,
-+			&value_type, (LPBYTE) comp_id, &len);
-+		if (status != ERROR_SUCCESS || value_type != REG_SZ) {
-+			RegCloseKey(unit_key);
-+			continue;
-+		}
-+		len = sizeof(guid);
-+		status = RegQueryValueEx(unit_key,
-+			"NetCfgInstanceId", NULL,
-+			&value_type, (LPBYTE) guid, &len);
-+		if (status != ERROR_SUCCESS || value_type != REG_SZ) {
-+			RegCloseKey(unit_key);
-+			continue;
-+		}
-+
-+		int j = 0;
-+		while (TAP_COMPONENT_ID[j]) {
-+			if (!grub_strcmp(comp_id, TAP_COMPONENT_ID[j])) {
-+				break;
-+			}
-+			j++;
-+		}
-+		if (!TAP_COMPONENT_ID[j]) {
-+			RegCloseKey(unit_key);
-+			continue;
-+		}
-+
-+		/*
-+		 * Let's try to open this device
-+		 */
-+		search_if(dev, guid, SEARCH_IF_NAME_FROM_GUID);
-+		fd = open_tun_device(guid, dev, mode);
-+		if (fd != -1) {
-+			found = TRUE;
-+		}
-+
-+		RegCloseKey(unit_key);
-+	}
-+	RegCloseKey(adapter_key);
-+
-+	return fd;
-+}
-+
-+int tun_close(int fd, char *dev __attribute__ ((unused)))
-+{
-+	return CloseHandle((HANDLE) get_osfhandle(fd));
-+}
-+
-+int tun_read(int fd, unsigned char *buf, int len)
-+{
-+	DWORD read_size;
-+
-+	ResetEvent(overlap_read.hEvent);
-+	if (ReadFile((HANDLE) get_osfhandle(fd), buf, len, &read_size, &overlap_read)) {
-+		return read_size;
-+	}
-+	switch (GetLastError()) {
-+	case ERROR_IO_PENDING:
-+		WaitForSingleObject(overlap_read.hEvent, INFINITE);
-+		GetOverlappedResult((HANDLE) get_osfhandle(fd), &overlap_read, &read_size, FALSE);
-+		return read_size;
-+		break;
-+	default:
-+		break;
-+	}
-+
-+	return -1;
-+}
-+
-+int tun_write(int fd, unsigned char *buf, int len)
-+{
-+	DWORD write_size;
-+
-+	ResetEvent(overlap_write.hEvent);
-+	if (WriteFile((HANDLE) get_osfhandle(fd),
-+		buf,
-+		len,
-+		&write_size,
-+		&overlap_write)) {
-+		return write_size;
-+	}
-+	switch (GetLastError()) {
-+	case ERROR_IO_PENDING:
-+		WaitForSingleObject(overlap_write.hEvent, INFINITE);
-+		GetOverlappedResult((HANDLE) get_osfhandle(fd), &overlap_write,
-+			&write_size, FALSE);
-+		return write_size;
-+		break;
-+	default:
-+		break;
-+	}
-+
-+	return -1;
-+}
-+
-+#else
-+
-+int tun_open(char *dev, enum if_mode_enum mode)
-+{
-+	struct ifreq ifr;
-+	int fd;
-+
-+	/* sysdep.c doesn't have O_NONBLOCK */
-+	fd = open ("/dev/net/tun", O_RDWR | O_NONBLOCK);
-+	if (fd < 0)
-+		return -1;
-+
-+	grub_memset (&ifr, 0, sizeof (ifr));
-+	ifr.ifr_flags = ((mode == IF_MODE_TUN) ? IFF_TUN : IFF_TAP) | IFF_NO_PI;
-+	if (*dev)
-+		grub_strncpy(ifr.ifr_name, dev, IFNAMSIZ);
-+
-+	if (ioctl (fd, TUNSETIFF, &ifr) < 0) {
-+		close (fd);
-+		return -1;
-+	}
-+
-+	grub_strcpy(dev, ifr.ifr_name);
-+	return fd;
-+}
-+
-+#endif
-diff -uN /opt/bzr/grub/grub-core/net/drivers/emu/emutuntap.h grub-core/net/drivers/emu/emutuntap.h
---- /opt/bzr/grub/grub-core/net/drivers/emu/emutuntap.h	1970-01-01 01:00:00.000000000 +0100
-+++ grub-core/net/drivers/emu/emutuntap.h	2013-01-31 08:56:47.999999900 +0100
-@@ -0,0 +1,41 @@
-+/* from http://svn.unix-ag.uni-kl.de/vpnc/trunk/sysdep.c */
-+
-+#if defined(__CYGWIN__)
-+#include <io.h>
-+#include <w32api/windef.h>
-+#include <w32api/winbase.h>
-+#include <w32api/winnt.h>
-+#include <w32api/winioctl.h>
-+#include <w32api/iphlpapi.h>
-+#include <w32api/iptypes.h>
-+#include <w32api/winreg.h>
-+#include <sys/cygwin.h>
-+
-+#include "tap-win32.h"
-+
-+#ifdef IFNAMSIZ
-+#undef IFNAMSIZ
-+#endif
-+#define IFNAMSIZ 256
-+
-+#define printf(fmt, ...)
-+#define snprintf(fmt, ...)
-+
-+int tun_close(int fd, char *dev);
-+int tun_write(int fd, unsigned char *buf, int len);
-+int tun_read(int fd, unsigned char *buf, int len);
-+#else
-+#include <linux/if.h>
-+#include <linux/if_tun.h>
-+
-+#define tun_close(fd,dev) close(fd)
-+#define tun_read(fd,buf,len) read(fd,buf,len)
-+#define tun_write(fd,buf,len) write(fd,buf,len)
-+#endif
-+
-+enum if_mode_enum {
-+	IF_MODE_TUN,
-+	IF_MODE_TAP
-+};
-+
-+int tun_open(char *dev, enum if_mode_enum mode);
-diff -uN /opt/bzr/grub/grub-core/net/drivers/emu/tap-win32.h grub-core/net/drivers/emu/tap-win32.h
---- /opt/bzr/grub/grub-core/net/drivers/emu/tap-win32.h	1970-01-01 01:00:00.000000000 +0100
-+++ grub-core/net/drivers/emu/tap-win32.h	2013-01-31 06:44:38.999999900 +0100
-@@ -0,0 +1,87 @@
-+/* from http://svn.unix-ag.uni-kl.de/vpnc/trunk/sysdep.c */
-+
-+/*
-+ *  This file has been borrowed from the Win32 OpenVPN Tap driver
-+ *  (common.h is the original file name).
-+ *
-+ *  TAP-Win32 -- A kernel driver to provide virtual tap device functionality
-+ *               on Windows.  Originally derived from the CIPE-Win32
-+ *               project by Damion K. Wilson, with extensive modifications by
-+ *               James Yonan.
-+ *
-+ *  All source code which derives from the CIPE-Win32 project is
-+ *  Copyright (C) Damion K. Wilson, 2003, and is released under the
-+ *  GPL version 2 (see below).
-+ *
-+ *  All other source code is Copyright (C) 2002-2005 OpenVPN Solutions LLC,
-+ *  and is released under the GPL version 2 (see below).
-+ *
-+ *  This program is free software; you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License version 2
-+ *  as published by the Free Software Foundation.
-+ *
-+ *  This program is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with this program (see the file COPYING included with this
-+ *  distribution); if not, write to the Free Software Foundation, Inc.,
-+ *  59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
-+ */
-+
-+/* ===============================================
-+    This file is included both by OpenVPN and
-+    the TAP-Win32 driver and contains definitions
-+    common to both.
-+   =============================================== */
-+
-+/* =============
-+    TAP IOCTLs
-+   ============= */
-+
-+#define TAP_CONTROL_CODE(request,method) \
-+  CTL_CODE (FILE_DEVICE_UNKNOWN, request, method, FILE_ANY_ACCESS)
-+
-+/* Present in 8.1 */
-+
-+#define TAP_IOCTL_GET_MAC               TAP_CONTROL_CODE (1, METHOD_BUFFERED)
-+#define TAP_IOCTL_GET_VERSION           TAP_CONTROL_CODE (2, METHOD_BUFFERED)
-+#define TAP_IOCTL_GET_MTU               TAP_CONTROL_CODE (3, METHOD_BUFFERED)
-+#define TAP_IOCTL_GET_INFO              TAP_CONTROL_CODE (4, METHOD_BUFFERED)
-+#define TAP_IOCTL_CONFIG_POINT_TO_POINT TAP_CONTROL_CODE (5, METHOD_BUFFERED)
-+#define TAP_IOCTL_SET_MEDIA_STATUS      TAP_CONTROL_CODE (6, METHOD_BUFFERED)
-+#define TAP_IOCTL_CONFIG_DHCP_MASQ      TAP_CONTROL_CODE (7, METHOD_BUFFERED)
-+#define TAP_IOCTL_GET_LOG_LINE          TAP_CONTROL_CODE (8, METHOD_BUFFERED)
-+#define TAP_IOCTL_CONFIG_DHCP_SET_OPT   TAP_CONTROL_CODE (9, METHOD_BUFFERED)
-+
-+/* Added in 8.2 */
-+
-+/* obsoletes TAP_IOCTL_CONFIG_POINT_TO_POINT */
-+#define TAP_IOCTL_CONFIG_TUN            TAP_CONTROL_CODE (10, METHOD_BUFFERED)
-+
-+/* =================
-+    Registry keys
-+   ================= */
-+
-+#define ADAPTER_KEY "SYSTEM\\CurrentControlSet\\Control\\Class\\{4D36E972-E325-11CE-BFC1-08002BE10318}"
-+
-+#define NETWORK_CONNECTIONS_KEY "SYSTEM\\CurrentControlSet\\Control\\Network\\{4D36E972-E325-11CE-BFC1-08002BE10318}"
-+
-+/* ======================
-+    Filesystem prefixes
-+   ====================== */
-+
-+#define USERMODEDEVICEDIR "\\\\.\\Global\\"
-+#define SYSDEVICEDIR      "\\Device\\"
-+#define USERDEVICEDIR     "\\DosDevices\\Global\\"
-+#define TAPSUFFIX         ".tap"
-+
-+/* =========================================================
-+    TAP_COMPONENT_ID -- These strings defines the TAP driver
-+    types -- different component IDs can reside in the system
-+    simultaneously.
-+   ========================================================= */
-+
-+static const char* TAP_COMPONENT_ID[] = { "tap0901", "tap0801", NULL };
+=20
 
 
---------------040303020202060607080807--
+--------------080301020201060500090003--
+
+--------------enigF260D84B3AA5638E2C4C01C7
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.12 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+
+iF4EAREKAAYFAlEMK80ACgkQNak7dOguQgmkKgD9F6GPjGwgaEn1VfJgyid3aSeH
+Vu7WWToS16AmPpPZSKcBAJzyrB3OT23gxY7kcz2RvwhOmotq6uzuerwBPxzDiFGJ
+=2J/n
+-----END PGP SIGNATURE-----
+
+--------------enigF260D84B3AA5638E2C4C01C7--
 
