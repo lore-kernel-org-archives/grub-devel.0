@@ -1,41 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1U2Jrd-00072V-0x
-	for mharc-grub-devel@gnu.org; Mon, 04 Feb 2013 06:05:29 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:56876)
+	id 1U2Js4-0007I2-6v
+	for mharc-grub-devel@gnu.org; Mon, 04 Feb 2013 06:05:56 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:56988)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <me@massimo-maggi.eu>) id 1U2JrZ-00071x-84
-	for grub-devel@gnu.org; Mon, 04 Feb 2013 06:05:28 -0500
+	(envelope-from <me@massimo-maggi.eu>) id 1U2Js0-0007Ho-Ge
+	for grub-devel@gnu.org; Mon, 04 Feb 2013 06:05:55 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <me@massimo-maggi.eu>) id 1U2JrW-0008Bh-Fi
-	for grub-devel@gnu.org; Mon, 04 Feb 2013 06:05:25 -0500
-Received: from mmserver.massimo-maggi.eu ([94.23.66.90]:34917
+	(envelope-from <me@massimo-maggi.eu>) id 1U2Jrx-0008KV-Hx
+	for grub-devel@gnu.org; Mon, 04 Feb 2013 06:05:52 -0500
+Received: from mmserver.massimo-maggi.eu ([94.23.66.90]:34920
 	helo=mmserver.localdomain) by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <me@massimo-maggi.eu>) id 1U2JrW-0008Ba-4j
-	for grub-devel@gnu.org; Mon, 04 Feb 2013 06:05:22 -0500
+	(envelope-from <me@massimo-maggi.eu>) id 1U2Jrx-0008KR-6J
+	for grub-devel@gnu.org; Mon, 04 Feb 2013 06:05:49 -0500
 Received: from [IPv6:2001:b05:f:ffff::25] (unknown [IPv6:2001:b05:f:ffff::25])
-	by mmserver.localdomain (Postfix) with ESMTPSA id D7B2F3C0
-	for <grub-devel@gnu.org>; Mon,  4 Feb 2013 12:05:20 +0100 (CET)
+	by mmserver.localdomain (Postfix) with ESMTPSA id E7FBF3C0
+	for <grub-devel@gnu.org>; Mon,  4 Feb 2013 12:05:47 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=massimo-maggi.eu;
-	s=mmserver; t=1359975921;
-	bh=1g8p/6n4dKQA1o0lETkWDChft5aDfmvXfL1RCUfVbfM=;
+	s=mmserver; t=1359975948;
+	bh=10/HS/5dJdDGvJbaWpG6vIq8+gd+zeEe/JqUPSgFANE=;
 	h=Date:From:To:Subject:References:In-Reply-To;
-	b=EejSWu0Veag3cyy9tCdslWJ0f2c8OYafPGO6lgqtnvCa/p9weURWyQaOMXGZDtS4g
-	Y2sSW5qJhrc3jEjRarqbL//kwJ14eXQwBUoWIeUoCGrHeoWFj7WHFThwCnPYFZsXUw
-	hhGIxx+UQisyCJKUIPCez6IbpJxhve9ANtdfwA/I=
-Message-ID: <510F96B1.6080509@massimo-maggi.eu>
-Date: Mon, 04 Feb 2013 12:08:33 +0100
+	b=FmPRIdWsmc/swXNy5rLzou2TgOfxBji+m2blhxKUHhPwLBGu3sxP+LfWJN9k1P7zQ
+	bIyggWe6fYPH+dznWAejdppnwFB5Fe3mT3OxurwFPwn34lA95dGeJ7rxxcOUdpa0T4
+	oL1Lf9/V/X1EbjvrYSf5+Yb6OILS8N4Vf8vJ155g=
+Message-ID: <510F96CC.2060308@massimo-maggi.eu>
+Date: Mon, 04 Feb 2013 12:09:00 +0100
 From: Massimo Maggi <me@massimo-maggi.eu>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
 	rv:17.0) Gecko/20130128 Thunderbird/17.0.2
 MIME-Version: 1.0
 To: grub-devel@gnu.org
-Subject: [PATCH 1/5] Fix reporting of RAIDZ vdevs in zfsinfo
+Subject: [PATCH 2/5] Accept pool version 5000 for feature flags
 References: <cover.1359973957.git.me@massimo-maggi.eu>
 In-Reply-To: <cover.1359973957.git.me@massimo-maggi.eu>
 X-Enigmail-Version: 1.5
 Content-Type: multipart/signed; micalg=pgp-sha1;
 	protocol="application/pgp-signature";
-	boundary="----enig2EPNXUEMFSSFBHGDPCBDU"
+	boundary="----enig2ORKRUUJCGLSBVVTJPDTT"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
 X-Received-From: 94.23.66.90
 X-BeenThere: grub-devel@gnu.org
@@ -50,82 +50,93 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 04 Feb 2013 11:05:28 -0000
+X-List-Received-Date: Mon, 04 Feb 2013 11:05:55 -0000
 
 This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
-------enig2EPNXUEMFSSFBHGDPCBDU
+------enig2ORKRUUJCGLSBVVTJPDTT
 Content-Type: multipart/mixed;
- boundary="------------070208040701040406040102"
+ boundary="------------010400010204060202050700"
 
 This is a multi-part message in MIME format.
---------------070208040701040406040102
+--------------010400010204060202050700
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: quoted-printable
 
-Author: Massimo Maggi <me@massimo-maggi.eu>
+Ported to GRUB2 from IllumOS changeset 13700	2889e2596bd6
+
+Author: Christopher Siden <chris.siden@delphix.com>
+Ported-by: Massimo Maggi <me@massimo-maggi.eu>
 ---
- grub-core/fs/zfs/zfsinfo.c | 20 +++++++++++++++-----
- 1 file changed, 15 insertions(+), 5 deletions(-)
+ grub-core/fs/zfs/zfs.c | 14 +++++---------
+ include/grub/zfs/zfs.h |  9 +++++++--
+ 2 files changed, 12 insertions(+), 11 deletions(-)
 
-diff --git a/grub-core/fs/zfs/zfsinfo.c b/grub-core/fs/zfs/zfsinfo.c
-index fdb587a..c96bf21 100644
---- a/grub-core/fs/zfs/zfsinfo.c
-+++ b/grub-core/fs/zfs/zfsinfo.c
-@@ -132,21 +132,31 @@ print_vdev_info (char *nvlist, int tab)
-       grub_free (path);
-       return GRUB_ERR_NONE;
+diff --git a/grub-core/fs/zfs/zfs.c b/grub-core/fs/zfs/zfs.c
+index 822d65b..3ea9c95 100644
+--- a/grub-core/fs/zfs/zfs.c
++++ b/grub-core/fs/zfs/zfs.c
+@@ -490,15 +490,11 @@ uberblock_verify (uberblock_phys_t * ub,
+grub_uint64_t offset,
+    if (grub_zfs_to_cpu64 (uber->ub_magic, GRUB_ZFS_LITTLE_ENDIAN)
+       =3D=3D UBERBLOCK_MAGIC
+-      && grub_zfs_to_cpu64 (uber->ub_version, GRUB_ZFS_LITTLE_ENDIAN) >
+0 -      && grub_zfs_to_cpu64 (uber->ub_version, GRUB_ZFS_LITTLE_ENDIAN)
+-      <=3D SPA_VERSION)
+-    endian =3D GRUB_ZFS_LITTLE_ENDIAN;
++      && SPA_VERSION_IS_SUPPORTED(grub_zfs_to_cpu64 (uber->ub_version,
+GRUB_ZFS_LITTLE_ENDIAN)))
++     endian =3D GRUB_ZFS_LITTLE_ENDIAN;
+    if (grub_zfs_to_cpu64 (uber->ub_magic, GRUB_ZFS_BIG_ENDIAN) =3D=3D
+UBERBLOCK_MAGIC
+-      && grub_zfs_to_cpu64 (uber->ub_version, GRUB_ZFS_BIG_ENDIAN) > 0
+-      && grub_zfs_to_cpu64 (uber->ub_version, GRUB_ZFS_BIG_ENDIAN)
+-      <=3D SPA_VERSION)
++      && SPA_VERSION_IS_SUPPORTED(grub_zfs_to_cpu64 (uber->ub_version,
+GRUB_ZFS_BIG_ENDIAN)))
+     endian =3D GRUB_ZFS_BIG_ENDIAN;
+    if (endian =3D=3D GRUB_ZFS_UNKNOWN_ENDIAN)
+@@ -845,13 +841,13 @@ check_pool_label (struct grub_zfs_data *data,
      }
-+  char is_mirror=3D(grub_strcmp(type,VDEV_TYPE_MIRROR) =3D=3D 0);
-+  char is_raidz=3D(grub_strcmp(type,VDEV_TYPE_RAIDZ) =3D=3D 0);
- -  if (grub_strcmp (type, VDEV_TYPE_MIRROR) =3D=3D 0)
-+  if (is_mirror || is_raidz)
+   grub_dprintf ("zfs", "check 8 passed\n");
+ -  if (version > SPA_VERSION)
++  if (!SPA_VERSION_IS_SUPPORTED(version))
      {
-       int nelm, i;
-        nelm =3D grub_zfs_nvlist_lookup_nvlist_array_get_nelm
- 	(nvlist, ZPOOL_CONFIG_CHILDREN);
- +      if(is_mirror){
-+	 grub_puts_ (N_("This VDEV is a mirror"));
-+      }
-+      else if(is_raidz){
-+	 grub_uint64_t parity;
-+	 grub_zfs_nvlist_lookup_uint64(nvlist,"nparity",&parity);
-+	 grub_printf_ (N_("This VDEV is a RAIDZ%llu\n"),(unsigned long
-long)parity);
-+      }
-       print_tabs (tab);
-       if (nelm <=3D 0)
- 	{
--	  grub_puts_ (N_("Incorrect mirror"));
-+	  grub_puts_ (N_("Incorrect VDEV"));
- 	  return GRUB_ERR_NONE;
- 	}
--      grub_printf_ (N_("Mirror with %d children\n"), nelm);
-+      grub_printf_ (N_("VDEV with %d children\n"), nelm);
-       print_state (nvlist, tab);
-       for (i =3D 0; i < nelm; i++)
- 	{
-@@ -162,14 +172,14 @@ print_vdev_info (char *nvlist, int tab)
- 		 total element number. And the number itself is fine,
- 		 only the element isn't.
- 	      */
--	      grub_printf_ (N_("Mirror element number %d isn't correct\n"), i);=
-
-+	      grub_printf_ (N_("VDEV element number %d isn't correct\n"), i);
- 	      continue;
- 	    }
-  	  /* TRANSLATORS: it's the element carying the number %d, not
- 	     total element number. This is used in enumeration
- 	     "Element number 1", "Element number 2", ... */
--	  grub_printf_ (N_("Mirror element number %d:\n"), i);
-+	  grub_printf_ (N_("VDEV element number %d:\n"), i);
- 	  print_vdev_info (child, tab + 1);
-  	  grub_free (child);
+       grub_free (nvlist);
+       return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
+ 			 "too new version %llu > %llu",
+ 			 (unsigned long long) version,
+-			 (unsigned long long) SPA_VERSION);
++			 (unsigned long long) SPA_VERSION_BEFORE_FEATURES);
+     }
+   grub_dprintf ("zfs", "check 9 passed\n");
+ diff --git a/include/grub/zfs/zfs.h b/include/grub/zfs/zfs.h
+index e326c8b..20b23b7 100644
+--- a/include/grub/zfs/zfs.h
++++ b/include/grub/zfs/zfs.h
+@@ -36,8 +36,13 @@ typedef enum grub_zfs_endian
+ /*
+  * On-disk version number.
+  */
+-#define	SPA_VERSION			33ULL
+-
++#define	SPA_VERSION_INITIAL		1ULL
++#define	SPA_VERSION_BEFORE_FEATURES	33ULL
++#define	SPA_VERSION			5000ULL
++#define	SPA_VERSION_FEATURES		5000ULL
++#define	SPA_VERSION_IS_SUPPORTED(v) \
++	(((v) >=3D SPA_VERSION_INITIAL && (v) <=3D SPA_VERSION_BEFORE_FEATURES)=
+ || \
++	((v) >=3D SPA_VERSION_FEATURES && (v) <=3D SPA_VERSION))
+ /*
+  * The following are configuration names used in the nvlist describing
+a pool's
+  * configuration.
 --=20
 1.8.1.1
 
 
 
---------------070208040701040406040102
+--------------010400010204060202050700
 Content-Type: text/plain; charset=ISO-8859-1;
  name="Attached Message Part"
 Content-Transfer-Encoding: base64
@@ -133,9 +144,9 @@ Content-Disposition: attachment;
  filename="Attached Message Part"
 
 
---------------070208040701040406040102--
+--------------010400010204060202050700--
 
-------enig2EPNXUEMFSSFBHGDPCBDU
+------enig2ORKRUUJCGLSBVVTJPDTT
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -144,14 +155,14 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v2.0.19 (GNU/Linux)
 Comment: Using GnuPG with Thunderbird - http://www.enigmail.net/
 
-iQEcBAEBAgAGBQJRD5ayAAoJEEO073X3hHDOA2QH/Aiz8YT2M6UCeGWBfG0Q0bm3
-nSu8B3qtxN2F5Sn414d3s2nZtxymLAedy9GyGjSmnAueRUht/IFNDmYuYQ5iP1Wj
-UKwjNFs2S4U+Hr7iOtAcLNDWzMSlziB/gd6tCGEDdGdPnPrlDtU2xsCQxDsdW1+8
-BTjotJ9wv7DfMNSxYJIM+zrXgcNNj7JqKPSEg2tm6Hj3BbmsmJ6aQPoF0vO5Q8Mn
-ByalBnyO2Y2IHRbQ48DvMb+5KnOPum/n0evPf4DH/6W7ixHNbzItEnuiRmre3RoT
-zV91uljfKtjb6pSumqtpOJLMxNJjEe1qdPc/nvKojvdz5VqEJE3oZ3AGDm3b8lw=
-=Ni/+
+iQEcBAEBAgAGBQJRD5bMAAoJEEO073X3hHDOISIH/1fp70nHmVaEtLqeNYjz+sza
+6FUkhdm7sE946Ud5wnj3gtKHZ2bxpTIUHtY5U1t1bA0CrcnL5SXm7Ajw+nH8PklW
+vZuO0PtDvS/xLL/EYs8Q/zZ826qzSf5y6CAsPI2i3xz3IX1Q8JCu2yT8O5uSlbM2
+psHtPA2KTex8XNQdy0U5GmU3+CmVV4JvcOUORyD6ucfvQttWD6l+N2LxMEcRji+l
+5o/OixhU2oPoRxh9oqZPgD9WB50uGE6DUmZJNPIRsfbCWBbRjdfbgUVOm1zghXvP
+rkqBfML/2DEHuVNf49vWW5C96a/zjfgCDevxItBIEerMg6lwS/qDRkuZjsgnJSA=
+=h7PT
 -----END PGP SIGNATURE-----
 
-------enig2EPNXUEMFSSFBHGDPCBDU--
+------enig2ORKRUUJCGLSBVVTJPDTT--
 
