@@ -1,41 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1U2Jsv-0007v3-4v
-	for mharc-grub-devel@gnu.org; Mon, 04 Feb 2013 06:06:49 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:57255)
+	id 1U2JtA-00089t-BR
+	for mharc-grub-devel@gnu.org; Mon, 04 Feb 2013 06:07:04 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:57354)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <me@massimo-maggi.eu>) id 1U2Jsq-0007ty-5L
-	for grub-devel@gnu.org; Mon, 04 Feb 2013 06:06:47 -0500
+	(envelope-from <me@massimo-maggi.eu>) id 1U2Jt5-00089d-Fh
+	for grub-devel@gnu.org; Mon, 04 Feb 2013 06:07:02 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <me@massimo-maggi.eu>) id 1U2Jsi-0008T0-I3
-	for grub-devel@gnu.org; Mon, 04 Feb 2013 06:06:44 -0500
-Received: from mmserver.massimo-maggi.eu ([94.23.66.90]:34925
+	(envelope-from <me@massimo-maggi.eu>) id 1U2Jt1-00005a-27
+	for grub-devel@gnu.org; Mon, 04 Feb 2013 06:06:59 -0500
+Received: from mmserver.massimo-maggi.eu ([94.23.66.90]:34926
 	helo=mmserver.localdomain) by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <me@massimo-maggi.eu>) id 1U2Jsi-0008Sk-8I
-	for grub-devel@gnu.org; Mon, 04 Feb 2013 06:06:36 -0500
+	(envelope-from <me@massimo-maggi.eu>) id 1U2Jt0-00005Q-PV
+	for grub-devel@gnu.org; Mon, 04 Feb 2013 06:06:55 -0500
 Received: from [IPv6:2001:b05:f:ffff::25] (unknown [IPv6:2001:b05:f:ffff::25])
-	by mmserver.localdomain (Postfix) with ESMTPSA id 7937B3C0
-	for <grub-devel@gnu.org>; Mon,  4 Feb 2013 12:06:35 +0100 (CET)
+	by mmserver.localdomain (Postfix) with ESMTPSA id B8AA63C0
+	for <grub-devel@gnu.org>; Mon,  4 Feb 2013 12:06:53 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=massimo-maggi.eu;
-	s=mmserver; t=1359975995;
-	bh=YbWtZKl+z+AkkkcTnSIT5PJ8hLAU91fioFo192f0RCI=;
+	s=mmserver; t=1359976014;
+	bh=RKik849pUyxFeAf2xh10cwxYabTtuvQdeTv8XAg390M=;
 	h=Date:From:To:Subject:References:In-Reply-To;
-	b=RBAEI1SrF0Qf1VaeClyfYp4dSx1tiJouoYu8StjmDlUiJ3kdEOWpeTEqOmE061fbN
-	2prHMvw6e2sV1puiQMWP3SO9T45wVso/TQy/Z1U1GXvfduI+wlO4E+vIN3S+4dorsu
-	Fa0W2oO1SSMdMxOV/6r3F1JLR5yG9QwgEfwbVYBw=
-Message-ID: <510F96FD.7060904@massimo-maggi.eu>
-Date: Mon, 04 Feb 2013 12:09:49 +0100
+	b=Tp67StWpD6m+YvCxOMfmfE7IlGEj47ZzyvpCGUq6OxJuy7dHJQdfY95U8NMUSmwGC
+	tFpuiToX2EJ/yHYjICW7FWomT9d0mgVLtpB4gRg1z76ylhlvXIev4swRu5q/mFYEE1
+	fuOLMLSHSOf8UqSrWwR0wRDDpgRS98rm/1GVuTmU=
+Message-ID: <510F9710.6040600@massimo-maggi.eu>
+Date: Mon, 04 Feb 2013 12:10:08 +0100
 From: Massimo Maggi <me@massimo-maggi.eu>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
 	rv:17.0) Gecko/20130128 Thunderbird/17.0.2
 MIME-Version: 1.0
 To: grub-devel@gnu.org
-Subject: [PATCH 4/5] Check for feature flags needed to read from the pool.
+Subject: [PATCH 5/5] LZ4 compression in ZFS
 References: <cover.1359973957.git.me@massimo-maggi.eu>
 In-Reply-To: <cover.1359973957.git.me@massimo-maggi.eu>
 X-Enigmail-Version: 1.5
 Content-Type: multipart/signed; micalg=pgp-sha1;
 	protocol="application/pgp-signature";
-	boundary="----enig2AKWHWEOCXQIOTSNBHGIN"
+	boundary="----enig2ABXANENMTFKKLBRQUNIC"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
 X-Received-From: 94.23.66.90
 X-BeenThere: grub-devel@gnu.org
@@ -50,265 +50,470 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 04 Feb 2013 11:06:47 -0000
+X-List-Received-Date: Mon, 04 Feb 2013 11:07:03 -0000
 
 This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
-------enig2AKWHWEOCXQIOTSNBHGIN
+------enig2ABXANENMTFKKLBRQUNIC
 Content-Type: multipart/mixed;
- boundary="------------050908070307010502090708"
+ boundary="------------010209020205020509080507"
 
 This is a multi-part message in MIME format.
---------------050908070307010502090708
+--------------010209020205020509080507
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: quoted-printable
 
-Ported to GRUB2 from IllumOS changeset 13700    2889e2596bd6
+IllumOS issue #3035 - original commit
+a6f561b4aee75d0d028e7b36b151c8ed8a86bc76
 
-Author: Christopher Siden <chris.siden@delphix.com>
+Author:  Saso Kiselkov <skiselkov@gmail.com>
 Ported-by: Massimo Maggi <me@massimo-maggi.eu>
 ---
- grub-core/fs/zfs/zfs.c | 102
-++++++++++++++++++++++++++++++++++++++++++++++++-
- include/grub/zfs/dmu.h |  46 +++++++++++++++++++++-
- include/grub/zfs/zfs.h |   1 +
- 3 files changed, 146 insertions(+), 3 deletions(-)
+ Makefile.util.def           |   1 +
+ grub-core/Makefile.core.def |   1 +
+ grub-core/fs/zfs/zfs.c      |   7 +-
+ grub-core/fs/zfs/zfs_lz4.c  | 321
+++++++++++++++++++++++++++++++++++++++++++++
+ include/grub/zfs/zio.h      |   1 +
+ po/POTFILES.in              |   1 +
+ 6 files changed, 330 insertions(+), 2 deletions(-)
+ create mode 100644 grub-core/fs/zfs/zfs_lz4.c
 
+diff --git a/Makefile.util.def b/Makefile.util.def
+index 3ee5e4e..3ab043a 100644
+--- a/Makefile.util.def
++++ b/Makefile.util.def
+@@ -96,6 +96,7 @@ library =3D {
+   common =3D grub-core/fs/zfs/zfs.c;
+   common =3D grub-core/fs/zfs/zfsinfo.c;
+   common =3D grub-core/fs/zfs/zfs_lzjb.c;
++  common =3D grub-core/fs/zfs/zfs_lz4.c;
+   common =3D grub-core/fs/zfs/zfs_sha256.c;
+   common =3D grub-core/fs/zfs/zfs_fletcher.c;
+   common =3D grub-core/lib/envblk.c;
+diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+index 4609a4b..94dc6c9 100644
+--- a/grub-core/Makefile.core.def
++++ b/grub-core/Makefile.core.def
+@@ -1224,6 +1224,7 @@ module =3D {
+   name =3D zfs;
+   common =3D fs/zfs/zfs.c;
+   common =3D fs/zfs/zfs_lzjb.c;
++  common =3D fs/zfs/zfs_lz4.c;
+   common =3D fs/zfs/zfs_sha256.c;
+   common =3D fs/zfs/zfs_fletcher.c;
+ };
 diff --git a/grub-core/fs/zfs/zfs.c b/grub-core/fs/zfs/zfs.c
-index 7f76445..cf10534 100644
+index cf10534..aaf1af4 100644
 --- a/grub-core/fs/zfs/zfs.c
 +++ b/grub-core/fs/zfs/zfs.c
-@@ -272,6 +272,19 @@ grub_crypto_cipher_handle_t (*grub_zfs_load_key)
+@@ -154,11 +154,13 @@ ZAP_LEAF_ENTRY(zap_leaf_phys_t *l, int bs, int idx)=
+
+   /*
+- * Decompression Entry - lzjb
++ * Decompression Entry - lzjb & lz4
+  */
+  extern grub_err_t lzjb_decompress (void *, void *, grub_size_t,
+grub_size_t);
+ +extern grub_err_t lz4_decompress (void *, void *, grub_size_t,
+grub_size_t);
++
+ typedef grub_err_t zfs_decomp_func_t (void *s_start, void *d_start,
+ 				      grub_size_t s_len, grub_size_t d_len);
+ typedef struct decomp_entry
+@@ -278,7 +280,7 @@ grub_crypto_cipher_handle_t (*grub_zfs_load_key)
 (const struct grub_zfs_key *key
- 						  grub_size_t keysize,
- 						  grub_uint64_t salt,
- 						  grub_uint64_t algo) =3D NULL;
+  * to be listed here since grub opens pools in read-only mode.
+  */
+ static const char *spa_feature_names[] =3D {
+-	"max.test:feat1",NULL
++	"org.illumos:lz4_compress",NULL
+ };
+  static int
+@@ -344,6 +346,7 @@ static decomp_entry_t
+decomp_table[ZIO_COMPRESS_FUNCTIONS] =3D {
+   {"gzip-8", zlib_decompress},  /* ZIO_COMPRESS_GZIP8 */
+   {"gzip-9", zlib_decompress},  /* ZIO_COMPRESS_GZIP9 */
+   {"zle", zle_decompress},      /* ZIO_COMPRESS_ZLE   */
++  {"lz4", lz4_decompress},      /* ZIO_COMPRESS_LZ4   */
+ };
+  static grub_err_t zio_read_data (blkptr_t * bp, grub_zfs_endian_t endia=
+n,
+diff --git a/grub-core/fs/zfs/zfs_lz4.c b/grub-core/fs/zfs/zfs_lz4.c
+new file mode 100644
+index 0000000..f199434
+--- /dev/null
++++ b/grub-core/fs/zfs/zfs_lz4.c
+@@ -0,0 +1,321 @@
 +/*
-+ * List of pool features that the grub implementation of ZFS supports fo=
-r
-+ * read. Note that features that are only required for write do not need=
-
-+ * to be listed here since grub opens pools in read-only mode.
-+ */
-+static const char *spa_feature_names[] =3D {
-+	"max.test:feat1",NULL
-+};
-+
-+static int
-+check_feature(const char *name, grub_uint64_t val, struct
-grub_zfs_dir_ctx *ctx);
-+static int
-+check_mos_features(dnode_phys_t *mosmdn_phys,grub_zfs_endian_t
-endian,struct grub_zfs_data* data );
-  static grub_err_t  zlib_decompress (void *s, void *d,
-@@ -927,7 +940,7 @@ check_pool_label (struct grub_zfs_data *data,
- 		  int *inserted)
- {
-   grub_uint64_t pool_state, txg =3D 0;
--  char *nvlist;
-+  char *nvlist,*features;
- #if 0
-   char *nv;
- #endif
-@@ -1047,7 +1060,30 @@ check_pool_label (struct grub_zfs_data *data,
-     grub_free (nv);
-   }
-   grub_dprintf ("zfs", "check 10 passed\n");
--
-+  if ((features=3Dgrub_zfs_nvlist_lookup_nvlist(nvlist,
-ZPOOL_CONFIG_FEATURES_FOR_READ)))
-+  {
-+    const char *nvp=3DNULL;
-+    char *name =3D grub_zalloc(51);
-+    char *nameptr;
-+    int namelen;
-+    while ((nvp =3D nvlist_next_nvpair(features, nvp)) !=3D NULL)
-+    {
-+      nvpair_name(nvp, &nameptr,&namelen);
-+      if(namelen > 50){namelen=3D50;}
-+      grub_strncpy(name,nameptr,namelen);
-+      name[namelen]=3D0;
-+      grub_dprintf("zfs","namelen=3D%u str=3D%s\n",namelen,name);
-+      if (check_feature(name,1, NULL) !=3D 0)
-+      {
-+	grub_dprintf("zfs","feature missing in check_pool_label:%s\n",name);
-+	err=3D grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET," check_pool_label
-missing feature '%s' for read",name);
-+	grub_free(name);
-+	return err;
-+      }
-+    }
-+    grub_free(name);
-+  }
-+  grub_dprintf ("zfs", "check 12 passed (feature flags)\n");
-   grub_free (nvlist);
-    return GRUB_ERR_NONE;
-@@ -3502,6 +3538,10 @@ zfs_mount (grub_device_t dev)
-       return NULL;
-     }
- +    if (ub->ub_version >=3D SPA_VERSION_FEATURES &&
-+	check_mos_features(&((objset_phys_t *) osp)->os_meta_dnode,ub_endian,
-data) !=3D 0)
-+	  return NULL;
-+=09
-   /* Got the MOS. Save it at the memory addr MOS. */
-   grub_memmove (&(data->mos.dn), &((objset_phys_t *) osp)->os_meta_dnode=
-,
- 		DNODE_SIZE);
-@@ -4042,6 +4082,64 @@ grub_zfs_dir (grub_device_t device, const char *pa=
-th,
-   return grub_errno;
- }
- +static int
-+check_feature(const char *name, grub_uint64_t
-val,__attribute__((unused)) struct grub_zfs_dir_ctx *ctx)
-+{
-+  int i;
-+  if(val =3D=3D0) return 0;
-+  if(*name=3D=3D0) return 0;
-+  for (i =3D 0; spa_feature_names[i] !=3D NULL; i++) +  {
-+    if (grub_strcmp(name, spa_feature_names[i]) =3D=3D 0) +        retur=
-n 0;
-+  }
-+  grub_printf("missing feature for read '%s'\n",name);
-+  return 1;
-+}
-+
-+/*
-+ * Checks whether the MOS features that are active are supported by this=
-
-+ * (GRUB's) implementation of ZFS.
++ * LZ4 - Fast LZ compression algorithm
++ * Header File
++ * Copyright (C) 2011-2013, Yann Collet.
++ * BSD 2-Clause License
+(http://www.opensource.org/licenses/bsd-license.php)
 + *
-+ * Return:
-+ *	0: Success.
-+ *	errnum: Failure.
++ * Redistribution and use in source and binary forms, with or without
++ * modification, are permitted provided that the following conditions ar=
+e
++ * met:
++ *
++ *     * Redistributions of source code must retain the above copyright
++ * notice, this list of conditions and the following disclaimer.
++ *     * Redistributions in binary form must reproduce the above
++ * copyright notice, this list of conditions and the following disclaime=
+r
++ * in the documentation and/or other materials provided with the
++ * distribution.
++ *
++ * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
++ * "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
++ * LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR=
+
++ * A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
++ * OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,=
+
++ * SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
++ * LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,=
+
++ * DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY=
+
++ * THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
++ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE=
+
++ * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
++ *
++ * You can contact the author at :
++ * - LZ4 homepage : http://fastcompression.blogspot.com/p/lz4.html
++ * - LZ4 source repository : http://code.google.com/p/lz4/
 + */
-+	    	   +static int
-+check_mos_features(dnode_phys_t *mosmdn_phys,grub_zfs_endian_t
-endian,struct grub_zfs_data* data )
++
++#include <grub/err.h>
++#include <grub/mm.h>
++#include <grub/misc.h>
++#include <grub/types.h>
++
++static int LZ4_uncompress_unknownOutputSize(const char *source, char *de=
+st,
++					    int isize, int maxOutputSize);
++
++/*
++ * CPU Feature Detection
++ */
++
++/* 32 or 64 bits ? */
++#if (defined(__x86_64__) || defined(__x86_64) || defined(__amd64__) || \=
+
++	defined(__amd64) || defined(__ppc64__) || defined(_WIN64) || \
++	defined(__LP64__) || defined(_LP64))
++#define	LZ4_ARCH64	1
++#else
++#define	LZ4_ARCH64	0
++#endif
++
++/*
++ * Little Endian or Big Endian?
++ * Note: overwrite the below #define if you know your architecture
+endianess.
++ */
++#if (defined(__BIG_ENDIAN__) || defined(__BIG_ENDIAN) || \
++	defined(_BIG_ENDIAN) || defined(_ARCH_PPC) || defined(__PPC__) || \
++	defined(__PPC) || defined(PPC) || defined(__powerpc__) || \
++	defined(__powerpc) || defined(powerpc) || \
++	((defined(__BYTE_ORDER__)&&(__BYTE_ORDER__ =3D=3D __ORDER_BIG_ENDIAN__)=
+)))
++#define	LZ4_BIG_ENDIAN	1
++#else
++	/*
++	 * Little Endian assumed. PDP Endian and other very rare endian format
++	 * are unsupported.
++	 */
++#endif
++
++/*
++ * Compiler Options
++ */
++
++#if __STDC_VERSION__ >=3D 199901L	/* C99 */
++/* "restrict" is a known keyword */
++#else
++/* Disable restrict */
++#ifndef restrict
++#define	restrict /* Only if somebody already didn't take care of that.*/=
+
++#endif
++#endif
++
++#define	GCC_VERSION (__GNUC__ * 100 + __GNUC_MINOR__)
++
++#define	lz4_bswap16(x) ((unsigned short int) ((((x) >> 8) & 0xffu) \
++	| (((x) & 0xffu) << 8)))
++
++#if (GCC_VERSION >=3D 302) || (__INTEL_COMPILER >=3D 800) || defined(__c=
+lang__)
++#define	expect(expr, value)    (__builtin_expect((expr), (value)))
++#else
++#define	expect(expr, value)    (expr)
++#endif
++
++#define	likely(expr)	expect((expr) !=3D 0, 1)
++#define	unlikely(expr)	expect((expr) !=3D 0, 0)
++
++/* Basic types */
++#define	BYTE	grub_uint8_t
++#define	U16	grub_uint16_t
++#define	U32	grub_uint32_t
++#define	S32	grub_int32_t
++#define	U64	grub_uint64_t
++typedef grub_size_t size_t;
++
++typedef struct _U16_S {
++	U16 v;
++} U16_S;
++typedef struct _U32_S {
++	U32 v;
++} U32_S;
++typedef struct _U64_S {
++	U64 v;
++} U64_S;
++
++#define	A64(x)	(((U64_S *)(x))->v)
++#define	A32(x)	(((U32_S *)(x))->v)
++#define	A16(x)	(((U16_S *)(x))->v)
++
++/*
++ * Constants
++ */
++#define	MINMATCH 4
++
++#define	COPYLENGTH 8
++#define	LASTLITERALS 5
++
++#define	ML_BITS 4
++#define	ML_MASK ((1U<<ML_BITS)-1)
++#define	RUN_BITS (8-ML_BITS)
++#define	RUN_MASK ((1U<<RUN_BITS)-1)
++
++/*
++ * Architecture-specific macros
++ */
++#if LZ4_ARCH64
++#define	STEPSIZE 8
++#define	UARCH U64
++#define	AARCH A64
++#define	LZ4_COPYSTEP(s, d)	A64(d) =3D A64(s); d +=3D 8; s +=3D 8;
++#define	LZ4_COPYPACKET(s, d)	LZ4_COPYSTEP(s, d)
++#define	LZ4_SECURECOPY(s, d, e)	if (d < e) LZ4_WILDCOPY(s, d, e)
++#define	HTYPE U32
++#define	INITBASE(base)		const BYTE* const base =3D ip
++#else
++#define	STEPSIZE 4
++#define	UARCH U32
++#define	AARCH A32
++#define	LZ4_COPYSTEP(s, d)	A32(d) =3D A32(s); d +=3D 4; s +=3D 4;
++#define	LZ4_COPYPACKET(s, d)	LZ4_COPYSTEP(s, d); LZ4_COPYSTEP(s, d);
++#define	LZ4_SECURECOPY		LZ4_WILDCOPY
++#define	HTYPE const BYTE*
++#define	INITBASE(base)		const int base =3D 0
++#endif
++
++#if (defined(LZ4_BIG_ENDIAN) &&
+!defined(BIG_ENDIAN_NATIVE_BUT_INCOMPATIBLE))
++#define	LZ4_READ_LITTLEENDIAN_16(d, s, p) \
++	{ U16 v =3D A16(p); v =3D lz4_bswap16(v); d =3D (s) - v; }
++#define	LZ4_WRITE_LITTLEENDIAN_16(p, i) \
++	{ U16 v =3D (U16)(i); v =3D lz4_bswap16(v); A16(p) =3D v; p +=3D 2; }
++#else
++#define	LZ4_READ_LITTLEENDIAN_16(d, s, p) { d =3D (s) - A16(p); }
++#define	LZ4_WRITE_LITTLEENDIAN_16(p, v)  { A16(p) =3D v; p +=3D 2; }
++#endif
++
++/* Macros */
++#define	LZ4_WILDCOPY(s, d, e) do { LZ4_COPYPACKET(s, d) } while (d < e);=
+
++
++/* Decompression functions */
++grub_err_t
++lz4_decompress(void *s_start, void *d_start, size_t s_len, size_t d_len)=
+;
++
++grub_err_t
++lz4_decompress(void *s_start, void *d_start, size_t s_len, size_t d_len)=
+
 +{
-+  grub_uint64_t objnum;
-+  grub_uint8_t errnum =3D 0;
-+  dnode_end_t dn,mosmdn;
-+  mzap_phys_t* mzp;
-+  grub_zfs_endian_t endianzap;
-+  int size;
-+  grub_memmove(&(mosmdn.dn),mosmdn_phys,sizeof(dnode_phys_t));
-+  mosmdn.endian=3Dendian;
-+  if ((errnum =3D dnode_get(&mosmdn, DMU_POOL_DIRECTORY_OBJECT,
-+	  DMU_OT_OBJECT_DIRECTORY, &dn,data)) !=3D 0)
-+      return (errnum);
++	const BYTE *src =3D s_start;
++	U32 bufsiz =3D (src[0] << 24) | (src[1] << 16) | (src[2] << 8) |
++	    src[3];
 +
-+  /*
-+   * Find the object number for 'features_for_read' and retrieve its
-+   * corresponding dnode. Note that we don't check features_for_write
-+   * because GRUB is not opening the pool for write.
-+   */
-+  if ((errnum =3D zap_lookup(&dn, DMU_POOL_FEATURES_FOR_READ, &objnum,
-data,0)) !=3D 0)
-+      return (errnum);
-+  +  if ((errnum =3D dnode_get(&mosmdn, objnum, DMU_OTN_ZAP_METADATA,
-&dn, data)) !=3D 0)
-+      return (errnum);
++	/* invalid compressed buffer size encoded at start */
++	if (bufsiz + 4 > s_len)
++		return grub_error(GRUB_ERR_BAD_FS,"lz4 decompression failed.");
 +
-+  if ((errnum =3D dmu_read(&dn, 0, (void**)&mzp, &endianzap,data)) !=3D =
-0)
-+      return (errnum);
-+
-+  size =3D grub_zfs_to_cpu16 (dn.dn.dn_datablkszsec, dn.endian) <<
-SPA_MINBLOCKSHIFT;
-+  return (mzap_iterate(mzp,endianzap, size, check_feature,NULL));
++	/*
++	 * Returns 0 on success (decompression function returned non-negative)
++	 * and appropriate error on failure (decompression function returned
+negative).
++	 */
++	return (LZ4_uncompress_unknownOutputSize((char*)s_start + 4, d_start,
+bufsiz,
++	    d_len) < 0)?grub_error(GRUB_ERR_BAD_FS,"lz4 decompression failed.")=
+:0;
 +}
 +
++static int
++LZ4_uncompress_unknownOutputSize(const char *source,
++    char *dest, int isize, int maxOutputSize)
++{
++	/* Local Variables */
++	const BYTE *restrict ip =3D (const BYTE *) source;
++	const BYTE *const iend =3D ip + isize;
++	const BYTE *restrict ref;
 +
- #ifdef GRUB_UTIL
- static grub_err_t
- grub_zfs_embed (grub_device_t device __attribute__ ((unused)),
-diff --git a/include/grub/zfs/dmu.h b/include/grub/zfs/dmu.h
-index 8fc6dc5..4ad616c 100644
---- a/include/grub/zfs/dmu.h
-+++ b/include/grub/zfs/dmu.h
-@@ -22,6 +22,39 @@
-  #ifndef	_SYS_DMU_H
- #define	_SYS_DMU_H
-+#define	B_FALSE	0
-+#define	B_TRUE	1
++	BYTE *restrict op =3D (BYTE *) dest;
++	BYTE *const oend =3D op + maxOutputSize;
++	BYTE *cpy;
 +
-+#define	DMU_OT_NEWTYPE 0x80
-+#define	DMU_OT_METADATA 0x40
-+#define	DMU_OT_BYTESWAP_MASK 0x3f
++	size_t dec[] =3D { 0, 3, 2, 3, 0, 0, 0, 0 };
 +
-+#define	DMU_OT(byteswap, metadata) \
-+	(DMU_OT_NEWTYPE | \
-+	((metadata) ? DMU_OT_METADATA : 0) | \
-+	((byteswap) & DMU_OT_BYTESWAP_MASK))
++	/* Main Loop */
++	while (ip < iend) {
++		BYTE token;
++		int length;
 +
-+#define	DMU_OT_IS_VALID(ot) (((ot) & DMU_OT_NEWTYPE) ? \
-+	((ot) & DMU_OT_BYTESWAP_MASK) < DMU_BSWAP_NUMFUNCS : \
-+	(ot) < DMU_OT_NUMTYPES)
++		/* get runlength */
++		token =3D *ip++;
++		if ((length =3D (token >> ML_BITS)) =3D=3D RUN_MASK) {
++			int s =3D 255;
++			while ((ip < iend) && (s =3D=3D 255)) {
++				s =3D *ip++;
++				length +=3D s;
++			}
++		}
++		/* copy literals */
++		cpy =3D op + length;
++		if ((cpy > oend - COPYLENGTH) ||
++		    (ip + length > iend - COPYLENGTH)) {
++			if (cpy > oend)
++				/*
++				 * Error: request to write beyond destination
++				 * buffer.
++				 */
++				goto _output_error;
++			if (ip + length > iend)
++				/*
++				 * Error : request to read beyond source
++				 * buffer.
++				 */
++				goto _output_error;
++			grub_memcpy(op, ip, length);
++			op +=3D length;
++			ip +=3D length;
++			if (ip < iend)
++				/* Error : LZ4 format violation */
++				goto _output_error;
++			/* Necessarily EOF, due to parsing restrictions. */
++			break;
++		}
++		LZ4_WILDCOPY(ip, op, cpy);
++		ip -=3D (op - cpy);
++		op =3D cpy;
 +
-+#define	DMU_OT_IS_METADATA(ot) (((ot) & DMU_OT_NEWTYPE) ? \
-+	((ot) & DMU_OT_METADATA) : \
-+	dmu_ot[(ot)].ot_metadata)
++		/* get offset */
++		LZ4_READ_LITTLEENDIAN_16(ref, cpy, ip);
++		ip +=3D 2;
++		if (ref < (BYTE * const) dest)
++			/*
++			 * Error: offset creates reference outside of
++			 * destination buffer.
++			 */
++			goto _output_error;
 +
-+typedef enum dmu_object_byteswap {
-+	DMU_BSWAP_UINT8,
-+	DMU_BSWAP_UINT16,
-+	DMU_BSWAP_UINT32,
-+	DMU_BSWAP_UINT64,
-+	DMU_BSWAP_ZAP,
-+	DMU_BSWAP_DNODE,
-+	DMU_BSWAP_OBJSET,
-+	DMU_BSWAP_ZNODE,
-+	DMU_BSWAP_OLDACL,
-+	DMU_BSWAP_ACL,
-+	DMU_BSWAP_NUMFUNCS
-+} dmu_object_byteswap_t;
-  /*
-  * This file describes the interface that the DMU provides for its
-@@ -89,7 +122,17 @@ typedef enum dmu_object_type {
- 	DMU_OT_SA_ATTR_REGISTRATION,	/* ZAP */
- 	DMU_OT_SA_ATTR_LAYOUTS,		/* ZAP */
- 	DMU_OT_DSL_KEYCHAIN =3D 54,
--	DMU_OT_NUMTYPES
-+	DMU_OT_NUMTYPES,
-+	DMU_OTN_UINT8_DATA =3D DMU_OT(DMU_BSWAP_UINT8, B_FALSE),
-+	DMU_OTN_UINT8_METADATA =3D DMU_OT(DMU_BSWAP_UINT8, B_TRUE),
-+	DMU_OTN_UINT16_DATA =3D DMU_OT(DMU_BSWAP_UINT16, B_FALSE),
-+	DMU_OTN_UINT16_METADATA =3D DMU_OT(DMU_BSWAP_UINT16, B_TRUE),
-+	DMU_OTN_UINT32_DATA =3D DMU_OT(DMU_BSWAP_UINT32, B_FALSE),
-+	DMU_OTN_UINT32_METADATA =3D DMU_OT(DMU_BSWAP_UINT32, B_TRUE),
-+	DMU_OTN_UINT64_DATA =3D DMU_OT(DMU_BSWAP_UINT64, B_FALSE),
-+	DMU_OTN_UINT64_METADATA =3D DMU_OT(DMU_BSWAP_UINT64, B_TRUE),
-+	DMU_OTN_ZAP_DATA =3D DMU_OT(DMU_BSWAP_ZAP, B_FALSE),
-+	DMU_OTN_ZAP_METADATA =3D DMU_OT(DMU_BSWAP_ZAP, B_TRUE),
- } dmu_object_type_t;
-  typedef enum dmu_objset_type {
-@@ -116,5 +159,6 @@ typedef enum dmu_objset_type {
- #define	DMU_POOL_HISTORY		"history"
- #define	DMU_POOL_PROPS			"pool_props"
- #define	DMU_POOL_L2CACHE		"l2cache"
-+#define	DMU_POOL_FEATURES_FOR_READ	"features_for_read"
-  #endif	/* _SYS_DMU_H */
-diff --git a/include/grub/zfs/zfs.h b/include/grub/zfs/zfs.h
-index 20b23b7..761ade7 100644
---- a/include/grub/zfs/zfs.h
-+++ b/include/grub/zfs/zfs.h
-@@ -81,6 +81,7 @@ typedef enum grub_zfs_endian
- #define	ZPOOL_CONFIG_DDT_HISTOGRAM	"ddt_histogram"
- #define	ZPOOL_CONFIG_DDT_OBJ_STATS	"ddt_object_stats"
- #define	ZPOOL_CONFIG_DDT_STATS		"ddt_stats"
-+#define	ZPOOL_CONFIG_FEATURES_FOR_READ	"features_for_read"
- /*
-  * The persistent vdev state is stored as separate values rather than a
-single
-  * 'vdev_state' entry.  This is because a device can be in multiple
-states, such
++		/* get matchlength */
++		if ((length =3D (token & ML_MASK)) =3D=3D ML_MASK) {
++			while (ip < iend) {
++				int s =3D *ip++;
++				length +=3D s;
++				if (s =3D=3D 255)
++					continue;
++				break;
++			}
++		}
++		/* copy repeated sequence */
++		if unlikely(op - ref < STEPSIZE) {
++#if LZ4_ARCH64
++			size_t dec2table[] =3D { 0, 0, 0, -1, 0, 1, 2, 3 };
++			size_t dec2 =3D dec2table[op - ref];
++#else
++			const int dec2 =3D 0;
++#endif
++			*op++ =3D *ref++;
++			*op++ =3D *ref++;
++			*op++ =3D *ref++;
++			*op++ =3D *ref++;
++			ref -=3D dec[op - ref];
++			A32(op) =3D A32(ref);
++			op +=3D STEPSIZE - 4;
++			ref -=3D dec2;
++		} else {
++			LZ4_COPYSTEP(ref, op);
++		}
++		cpy =3D op + length - (STEPSIZE - 4);
++		if (cpy > oend - COPYLENGTH) {
++			if (cpy > oend)
++				/*
++				 * Error: request to write outside of
++				 * destination buffer.
++				 */
++				goto _output_error;
++			LZ4_SECURECOPY(ref, op, (oend - COPYLENGTH));
++			while (op < cpy)
++				*op++ =3D *ref++;
++			op =3D cpy;
++			if (op =3D=3D oend)
++				/*
++				 * Check EOF (should never happen, since last
++				 * 5 bytes are supposed to be literals).
++				 */
++				break;
++			continue;
++		}
++		LZ4_SECURECOPY(ref, op, cpy);
++		op =3D cpy;	/* correction */
++	}
++
++	/* end of decoding */
++	return (int)(((char *)op) - dest);
++
++	/* write overflow error detected */
++	_output_error:
++	return (int)(-(((char *)ip) - source));
++}
+diff --git a/include/grub/zfs/zio.h b/include/grub/zfs/zio.h
+index b1c46da..8fad2cc 100644
+--- a/include/grub/zfs/zio.h
++++ b/include/grub/zfs/zio.h
+@@ -88,6 +88,7 @@ enum zio_compress {
+ 	ZIO_COMPRESS_GZIP8,
+ 	ZIO_COMPRESS_GZIP9,
+ 	ZIO_COMPRESS_ZLE,
++	ZIO_COMPRESS_LZ4,
+ 	ZIO_COMPRESS_FUNCTIONS
+ };
+ diff --git a/po/POTFILES.in b/po/POTFILES.in
+index 01cc53c..a0a5d60 100644
+--- a/po/POTFILES.in
++++ b/po/POTFILES.in
+@@ -174,6 +174,7 @@
+ ./grub-core/fs/zfs/zfs_fletcher.c
+ ./grub-core/fs/zfs/zfsinfo.c
+ ./grub-core/fs/zfs/zfs_lzjb.c
++./grub-core/fs/zfs/zfs_lz4.c
+ ./grub-core/fs/zfs/zfs_sha256.c
+ ./grub-core/gdb/cstub.c
+ ./grub-core/gdb/gdb.c
 --=20
 1.8.1.1
 
 
-
---------------050908070307010502090708
+--------------010209020205020509080507
 Content-Type: text/plain; charset=ISO-8859-1;
  name="Attached Message Part"
 Content-Transfer-Encoding: base64
@@ -316,9 +521,9 @@ Content-Disposition: attachment;
  filename="Attached Message Part"
 
 
---------------050908070307010502090708--
+--------------010209020205020509080507--
 
-------enig2AKWHWEOCXQIOTSNBHGIN
+------enig2ABXANENMTFKKLBRQUNIC
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -327,14 +532,14 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v2.0.19 (GNU/Linux)
 Comment: Using GnuPG with Thunderbird - http://www.enigmail.net/
 
-iQEcBAEBAgAGBQJRD5b9AAoJEEO073X3hHDOIicIAImWQI1HiDN1Rc1dqDoLp+3E
-LHlKaAHt+Q+LxHgytbiAePZZrq7z6ANlRYSFyF0sSSr4hVEaacq9cnJoG6ErY5A+
-O/i+ZmZ6aUAKWhJ7yjlkg1cRnbLlIls3aD7phrALa46AgI3H++eA6mfjR5qkAZFK
-s7DL5S7jbd3SO0lKo8Eg9IT4MetIsH8czw3EQPiHcholkhI2VhGUEZjn4S7MrKkA
-+qs1SNWlT6WUwjUmQBWWG+V5GfbE843BETIFlLtGht3VkRfeQDHLmvR88bVryVsy
-eTj7TEI+92j14+7iquWfNtWXDZamEoRvQVYIBm7WMd79L160nBkdQbt3fvRBmWU=
-=Rmyf
+iQEcBAEBAgAGBQJRD5cRAAoJEEO073X3hHDOJL8H/0vpn/58TAfM1VCHS7wKS4v2
++0LQKY4NvTmBumwGY4BKjyKInKW1lop5j44U8FRTW4j/sUMeeVrDo47eVWedX+UR
+bdVPlAyUP8CcEtg5hsMETN+DpQ2HTpVeKr1Z/MJcvWC4GzSuS246XfN4VPn4z5AM
+7o9o43AhdaoPFI+7xEjdE+ACIqiln/DWmE/FsHzQVYu1xnf/ECBAB1Ws6hrAP5Mh
+xuSvCImt8ekCYvY2qwqivYvowzFkTxCb0NUBHUJn/7ZjZrY7JHfb5R8rjuhPtZso
+6CKGOOgrPYD60C7JOzS5+uOlaft/rTEcdyhd+BwSC4jLKmvT3WFdxjm6hDr0PQ0=
+=YYQz
 -----END PGP SIGNATURE-----
 
-------enig2AKWHWEOCXQIOTSNBHGIN--
+------enig2ABXANENMTFKKLBRQUNIC--
 
