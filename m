@@ -1,48 +1,40 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1U2kJD-0008LY-CK
-	for mharc-grub-devel@gnu.org; Tue, 05 Feb 2013 10:19:43 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:53054)
+	id 1U2ldD-0001ZR-SA
+	for mharc-grub-devel@gnu.org; Tue, 05 Feb 2013 11:44:27 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:49699)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <djringjr@gmail.com>) id 1U2kJ2-0008L3-9M
-	for grub-devel@gnu.org; Tue, 05 Feb 2013 10:19:41 -0500
+	(envelope-from <vladimir.testov@rosalab.ru>) id 1U2ld5-0001Z0-Qh
+	for grub-devel@gnu.org; Tue, 05 Feb 2013 11:44:25 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <djringjr@gmail.com>) id 1U2kIt-0005YO-Tz
-	for grub-devel@gnu.org; Tue, 05 Feb 2013 10:19:32 -0500
-Received: from mail-lb0-f178.google.com ([209.85.217.178]:48213)
+	(envelope-from <vladimir.testov@rosalab.ru>) id 1U2ld4-0006bT-3M
+	for grub-devel@gnu.org; Tue, 05 Feb 2013 11:44:19 -0500
+Received: from collab.rosalab.ru ([217.199.216.181]:41999)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <djringjr@gmail.com>) id 1U2kIt-0005YC-I4
-	for grub-devel@gnu.org; Tue, 05 Feb 2013 10:19:23 -0500
-Received: by mail-lb0-f178.google.com with SMTP id n1so307743lba.23
-	for <grub-devel@gnu.org>; Tue, 05 Feb 2013 07:19:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=x-received:mime-version:sender:in-reply-to:references:from:date
-	:x-google-sender-auth:message-id:subject:to:content-type;
-	bh=Ag7muhApwiSt6VJ7rXD9Kh2dCvSs78qW7WM2IBSHcbk=;
-	b=KeffTGLTfMM8o7k47xykF7AzkfH8Ofag6I1lnfMiDEDCZzzxcEmdenxT4cdf5ngEm5
-	4HWZj7GVt4EwLlJagsCzIgt00AxAy7IzhMif7WRdMnrzqoS36CewDDb/giGyS54Z4fEO
-	3RzkUX6HrCXsIHSzlN9dJffIGJWuP5ww9y96xV3UPMsxhGHZ675ZkqpuzbopciqfOZOI
-	8687XUMqi1nxXvBzrXBU/N6ao5Y3nS/d2o8yVYKsxqBQhMt7P1PPx8OaColJxvPYOsv5
-	yPeEwHp/6bxPL8iv9aWMQAsanR/WWTFcpMPKDuX+uZxwY9JPrD7li1Dic+nVCQsfKfHv
-	mIoQ==
-X-Received: by 10.112.50.109 with SMTP id b13mr9898473lbo.8.1360077562299;
-	Tue, 05 Feb 2013 07:19:22 -0800 (PST)
+	(envelope-from <vladimir.testov@rosalab.ru>) id 1U2ld3-0006al-Nq
+	for grub-devel@gnu.org; Tue, 05 Feb 2013 11:44:18 -0500
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by collab.rosalab.ru (Postfix) with ESMTP id D2E8F29C321
+	for <grub-devel@gnu.org>; Tue,  5 Feb 2013 20:44:14 +0400 (MSK)
+X-Virus-Scanned: amavisd-new at rosalab.ru
+Received: from collab.rosalab.ru ([127.0.0.1])
+	by localhost (collab.rosalab.ru [127.0.0.1]) (amavisd-new, port 10024)
+	with ESMTP id UDskpf-pR6Rv for <grub-devel@gnu.org>;
+	Tue,  5 Feb 2013 20:44:14 +0400 (MSK)
+Received: from collab.rosalab.ru (collab.rosalab.ru [192.168.1.89])
+	by collab.rosalab.ru (Postfix) with ESMTP id 3EE6F29C303
+	for <grub-devel@gnu.org>; Tue,  5 Feb 2013 20:44:14 +0400 (MSK)
+Date: Tue, 5 Feb 2013 19:44:14 +0300 (MSK)
+From: Vladimir Testov <vladimir.testov@rosalab.ru>
+To: grub-devel@gnu.org
+Message-ID: <905524412.2504.1360082654149.JavaMail.root@collab.rosalab.ru>
+In-Reply-To: <1553109984.2496.1360082210371.JavaMail.root@collab.rosalab.ru>
+Subject: fixed item-height, item-spacing, max-elements-shown etc
 MIME-Version: 1.0
-Sender: djringjr@gmail.com
-Received: by 10.114.69.47 with HTTP; Tue, 5 Feb 2013 07:18:42 -0800 (PST)
-In-Reply-To: <CADO5Rbhi5Z80MeDv5X58f8r1VBqG9pGr1PnZMMaCw6wZ=g4KpQ@mail.gmail.com>
-References: <CADO5Rbh-=WhzRaJ3kX8KPNcoOwQDnWQ-9vUykOPYPYmRn9b55w@mail.gmail.com>
-	<7BA83AD3-3A95-48E9-A48D-32A2EA555D7C@colorremedies.com>
-	<5110B696.6040705@gmail.com>
-	<CADO5Rbhi5Z80MeDv5X58f8r1VBqG9pGr1PnZMMaCw6wZ=g4KpQ@mail.gmail.com>
-From: "D.J.J. Ring, Jr." <n1ea@arrl.net>
-Date: Tue, 5 Feb 2013 10:18:42 -0500
-X-Google-Sender-Auth: gc1uVTfKDQdCuB6cAwne1g0E_8k
-Message-ID: <CADO5Rbi_0sC33nSfohfFFALRVHPoftPmNx7FAbtWmSwoxiYoUw@mail.gmail.com>
-Subject: Re: Console Resolution with GRUB2
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=f46d0401fbc9f7c78804d4fbbb03
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
-X-Received-From: 209.85.217.178
+Content-Type: multipart/mixed; 
+	boundary="----=_Part_2503_1419230463.1360082654147"
+X-Mailer: Zimbra 6.0.10_GA_2692 (ZimbraWebClient - FF3.0 (Win)/6.0.10_GA_2692)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
+X-Received-From: 217.199.216.181
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -55,236 +47,72 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 05 Feb 2013 15:19:41 -0000
+X-List-Received-Date: Tue, 05 Feb 2013 16:44:25 -0000
 
---f46d0401fbc9f7c78804d4fbbb03
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+------=_Part_2503_1419230463.1360082654147
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
 
-I understand that Chris typed the wrong directory.  Instead of mis it
-should have been misc.
+I'm going to write some patches for GRUB2 - mainly for theme handling.
 
-I also found I did not have the package unifont installed.
+First one - I've faced some bug: maximum number of displayed boot elements is counted in presumption that element's height is item_height and distance between elements is item_spacing. Nevertheless, this conceptions does not work during menu drawing if we have bitmap box of the selected element. Real height of the element will be (item_height + box_pad_top + box_pad_bottom - 1), where box_pad_top and box_pad_bottom are top and bottom dimensions of bitmap box. So we will have strange difficulties with understanding of what will be really drawn and what menu height we should use.
 
-I installed unifont, and now I have the file in the misc folder:
+The patch fixes these problemes. We will have item_height in every case. So, there will be no troubles with item_height, item_spacing and menu height. These three variables now mean what they suppose to mean.
 
- locate unifont.pcf.gz
-/usr/share/fonts/X11/misc/unifont.pcf.gz
+Would be glad if this patch will be accepted. I also have many ideas how to improve GRUB theming functionality. Some of them are completed and I can send them as patches as soon as this patch is accepted.
 
-However when I run this command I receive an error that I cannot generate
-24x24 font size.
+Should I create update-request in bugzilla?
 
-# grub-mkfont -s 24 -o unicode.pf2 /usr/share/fonts/X11/misc/unifont.pcf.gz
-grub-mkfont: error: can't set 24x24 font size.
+If something in the patch is not clear - you can ask me.
 
-Do I need a package to generate these font sizes, if so, which ones?
+Also, some time ago I've sent a patch which adds new option - item_pixmap_style for bitmap box of unselected elements. It was not accepted but I didn't received any feedback. With whom should I discuss this patch (now I want to modify it, if the current patch will be accepted).
 
-Thanks,
+Thanks for your attention.
 
-DR
+------=_Part_2503_1419230463.1360082654147
+Content-Type: text/x-patch; name=grub2-item-height-size-fix.patch
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename=grub2-item-height-size-fix.patch
 
-On Tue, Feb 5, 2013 at 10:10 AM, D.J.J. Ring, Jr. <n1ea@arrl.net> wrote:
-
-> I understand now.  The config files are up to the Distibution.
->
-> I tried what you advised, Chris, but I have no such directory:
->
->  ls /usr/share/fonts/X11/
-> 100dpi/    75dpi/     encodings/ misc/      Type1/     util/
->
-> So the command:
->
->
-> grub-mkfont -s 24 -o unicode.pf2 /usr/share/fonts/X11/mis/unifont.pcf.gz
->
-> fails on me.
-> # can't open file /usr/share/fonts/X11/mis/unifont.pcf.gz, index 0: error
-> 1: cannot open resource
->
-> Furthermore, I have no such file unifont.pcf.gz on the system.
->
-> Can you be of further help, I very much appreciate your help.
->
-> David J. Ring, Jr.
->
-> =3D30=3D
->
->
-> On Tue, Feb 5, 2013 at 2:36 AM, Vladimir '=CF=86-coder/phcoder' Serbinenk=
-o <
-> phcoder@gmail.com> wrote:
->
->> On 05.02.2013 06:32, Chris Murphy wrote:
->>
->> >
->> > On Feb 4, 2013, at 9:35 PM, "D.J.J. Ring, Jr." <n1ea@arrl.net> wrote:
->> >
->> >> Hello everyone,
->> >>
->> >> I thought I'd post here as my post is not exactly help, but that also
->> will be welcome.
->> >>
->> >> Prior to GRUB2 it was quite easy to change virtual console resolution=
-.
->> >>
->> >> There are some of us who still use console without  X windows.  One
->> such group is older persons who cannot see at anything except 640x480
->> resolution.
->> >
->> > Well technically that's a terrible resolution for reading due to
->> pixelization. The better way to deal with this is setting a larger font
->> size for the higher resolution of the display. I can't even think of any
->> laptop or desktop LCD's with a native resolution of 640x480. So to force=
- it
->> to a lower, and thus non-native resolution, makes the problem worse.
->> >
->>
->> Agreed. To increase font size regenerate unicode.pf2 using grub-mkfont
->> with appropriate -s option. E.g.
->> grub-mkfont -s 24 -o unicode.pf2 /usr/share/fonts/X11/mis/unifont.pcf.gz
->>
->> Put resulting file in /boot/grub/unicode_24.pf2 and add
->> GRUB_FONT_PATH=3D/boot/grub/unicode_24.pf2
->> to /etc/default/grub
->>
->> > Chris Murphy
->> > _______________________________________________
->> > Grub-devel mailing list
->> > Grub-devel@gnu.org
->> > https://lists.gnu.org/mailman/listinfo/grub-devel
->> >
->>
->>
->>
->> --
->> Regards
->> Vladimir '=CF=86-coder/phcoder' Serbinenko
->>
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> https://lists.gnu.org/mailman/listinfo/grub-devel
->>
->>
->
-
---f46d0401fbc9f7c78804d4fbbb03
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-I understand that Chris typed the wrong directory.=C2=A0 Instead of mis it =
-should have been misc.<br><br>I also found I did not have the package unifo=
-nt installed.<br><br>I installed unifont, and now I have the file in the mi=
-sc folder:<br>
-
-<br>=C2=A0locate unifont.pcf.gz<br>/usr/share/fonts/X11/misc/unifont.pcf.gz=
-<br><br>However when I run this command I receive an error that I cannot ge=
-nerate 24x24 font size.<br><br># grub-mkfont -s 24 -o unicode.pf2 /usr/shar=
-e/fonts/X11/misc/unifont.pcf.gz<br>
-
-grub-mkfont: error: can&#39;t set 24x24 font size.<br><br>Do I need a packa=
-ge to generate these font sizes, if so, which ones?<br><br>Thanks,<br><br>D=
-R<br><br><div class=3D"gmail_quote">On Tue, Feb 5, 2013 at 10:10 AM, D.J.J.=
- Ring, Jr. <span dir=3D"ltr">&lt;<a href=3D"mailto:n1ea@arrl.net" target=3D=
-"_blank">n1ea@arrl.net</a>&gt;</span> wrote:<br>
-
-<blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1p=
-x #ccc solid;padding-left:1ex">I understand now.=C2=A0 The config files are=
- up to the Distibution.<br><br>I tried what you advised, Chris, but I have =
-no such directory:<br>
-
-<br>=C2=A0ls /usr/share/fonts/X11/<br>100dpi/=C2=A0=C2=A0=C2=A0 75dpi/=C2=
-=A0=C2=A0=C2=A0=C2=A0 encodings/ misc/=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 Type1/=
-=C2=A0=C2=A0=C2=A0=C2=A0 util/<br>
-<br>So the command:<div class=3D"im"><br>=C2=A0<br>
-grub-mkfont -s 24 -o unicode.pf2 /usr/share/fonts/X11/mis/unifont.pcf.gz<br=
-><br></div>fails on me.<br clear=3D"all"><div><div>
-
-
-<div dir=3D"ltr" style=3D"font-size:13.3px;font-family:arial,sans-serif;pad=
-ding:10px 0pt 5px"># can&#39;t open file /usr/share/fonts/X11/mis/unifont.p=
-cf.gz, index 0: error 1: cannot open resource<br><br>Furthermore, I have no=
- such file unifont.pcf.gz on the system.<br>
-
-
-<br>Can you be of further help, I very much appreciate your help.<br><br>Da=
-vid J. Ring, Jr.<br><br><font style=3D"font-family:arial,sans-serif;font-si=
-ze:13.3px;vertical-align:middle"></font></div></div><div style=3D"font-size=
-:13.3px;padding-bottom:5px">
-
-
-<span style=3D"font-size:13.3px">=3D30=3D</span></div></div><div class=3D"H=
-OEnZb"><div class=3D"h5">
-<br><br><div class=3D"gmail_quote">On Tue, Feb 5, 2013 at 2:36 AM, Vladimir=
- &#39;=CF=86-coder/phcoder&#39; Serbinenko <span dir=3D"ltr">&lt;<a href=3D=
-"mailto:phcoder@gmail.com" target=3D"_blank">phcoder@gmail.com</a>&gt;</spa=
-n> wrote:<br>
-
-
-<blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1p=
-x #ccc solid;padding-left:1ex"><div>On 05.02.2013 06:32, Chris Murphy wrote=
-:<br>
-<br>
-&gt;<br>
-&gt; On Feb 4, 2013, at 9:35 PM, &quot;D.J.J. Ring, Jr.&quot; &lt;<a href=
-=3D"mailto:n1ea@arrl.net" target=3D"_blank">n1ea@arrl.net</a>&gt; wrote:<br=
->
-&gt;<br>
-&gt;&gt; Hello everyone,<br>
-&gt;&gt;<br>
-&gt;&gt; I thought I&#39;d post here as my post is not exactly help, but th=
-at also will be welcome.<br>
-&gt;&gt;<br>
-&gt;&gt; Prior to GRUB2 it was quite easy to change virtual console resolut=
-ion.<br>
-&gt;&gt;<br>
-&gt;&gt; There are some of us who still use console without =C2=A0X windows=
-. =C2=A0One such group is older persons who cannot see at anything except 6=
-40x480 resolution.<br>
-&gt;<br>
-&gt; Well technically that&#39;s a terrible resolution for reading due to p=
-ixelization. The better way to deal with this is setting a larger font size=
- for the higher resolution of the display. I can&#39;t even think of any la=
-ptop or desktop LCD&#39;s with a native resolution of 640x480. So to force =
-it to a lower, and thus non-native resolution, makes the problem worse.<br>
-
-
-
-&gt;<br>
-<br>
-</div>Agreed. To increase font size regenerate unicode.pf2 using grub-mkfon=
-t with appropriate -s option. E.g.<br>
-grub-mkfont -s 24 -o unicode.pf2 /usr/share/fonts/X11/mis/unifont.pcf.gz<br=
->
-<br>
-Put resulting file in /boot/grub/unicode_24.pf2 and add<br>
-GRUB_FONT_PATH=3D/boot/grub/unicode_24.pf2<br>
-to /etc/default/grub<br>
-<div><br>
-&gt; Chris Murphy<br>
-&gt; _______________________________________________<br>
-&gt; Grub-devel mailing list<br>
-&gt; <a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu=
-.org</a><br>
-&gt; <a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" target=
-=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
-&gt;<br>
-<br>
-<br>
-<br>
-</div><div><div>--<br>
-Regards<br>
-Vladimir &#39;=CF=86-coder/phcoder&#39; Serbinenko<br>
-<br>
-</div></div><br>_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
-/a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bl=
-ank">https://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
-<br></blockquote></div><br>
-</div></div></blockquote></div><br>
-
---f46d0401fbc9f7c78804d4fbbb03--
+ZGlmZiAtTmF1ciBncnViLTIuMDAvZ3J1Yi1jb3JlL2dmeG1lbnUvZ3VpX2xpc3QuYyBncnViLW5l
+dy9ncnViLWNvcmUvZ2Z4bWVudS9ndWlfbGlzdC5jCi0tLSBncnViLTIuMDAvZ3J1Yi1jb3JlL2dm
+eG1lbnUvZ3VpX2xpc3QuYwkyMDExLTEyLTE0IDE0OjM2OjA3LjAwMDAwMDAwMCArMDQwMAorKysg
+Z3J1Yi1uZXcvZ3J1Yi1jb3JlL2dmeG1lbnUvZ3VpX2xpc3QuYwkyMDEzLTAyLTAzIDEzOjUxOjE3
+LjAzODA1MTYyOCArMDQwMApAQCAtMjI3LDggKzIyNywxMCBAQAogCiAgIGdydWJfZ2Z4bWVudV9i
+b3hfdCBzZWxib3ggPSBzZWxmLT5zZWxlY3RlZF9pdGVtX2JveDsKICAgaW50IHNlbF9sZWZ0cGFk
+ID0gc2VsYm94LT5nZXRfbGVmdF9wYWQgKHNlbGJveCk7CisgIGludCBzZWxfdmVydGljYWxfcGFk
+ID0gc2VsX2xlZnRwYWQKKyAgICAgICAgICAgICAgICAgICAgICAgICsgc2VsYm94LT5nZXRfcmln
+aHRfcGFkIChzZWxib3gpOwogICBpbnQgc2VsX3RvcHBhZCA9IHNlbGJveC0+Z2V0X3RvcF9wYWQg
+KHNlbGJveCk7Ci0gIGludCBpdGVtX3RvcCA9IHNlbF90b3BwYWQ7CisgIGludCBpdGVtX3RvcCA9
+IDA7CiAgIGludCBtZW51X2luZGV4OwogICBpbnQgdmlzaWJsZV9pbmRleDsKICAgc3RydWN0IGdy
+dWJfdmlkZW9fcmVjdCBvdmlld3BvcnQ7CkBAIC0yNDcsMTQgKzI0OSwxOSBAQAogICAgICAgaW50
+IGlzX3NlbGVjdGVkID0gKG1lbnVfaW5kZXggPT0gc2VsZi0+dmlldy0+c2VsZWN0ZWQpOwogICAg
+ICAgc3RydWN0IGdydWJfdmlkZW9fYml0bWFwICppY29uOwogCisKICAgICAgIGlmIChpc19zZWxl
+Y3RlZCkKICAgICAgICAgewotCSAgaW50IGN3aWR0aCA9IG92aWV3cG9ydC53aWR0aCAtIDIgKiBi
+b3hwYWQgLSAyOwotCSAgaWYgKHNlbGJveC0+Z2V0X2JvcmRlcl93aWR0aCkKLQkgICAgY3dpZHRo
+IC09IHNlbGJveC0+Z2V0X2JvcmRlcl93aWR0aCAoc2VsYm94KTsKLQkgIHNlbGJveC0+c2V0X2Nv
+bnRlbnRfc2l6ZSAoc2VsYm94LCBjd2lkdGgsIGl0ZW1faGVpZ2h0IC0gMSk7Ci0gICAgICAgICAg
+c2VsYm94LT5kcmF3IChzZWxib3gsIDAsCi0gICAgICAgICAgICAgICAgICAgICAgICBpdGVtX3Rv
+cCAtIHNlbF90b3BwYWQpOworICAgICAgICAgIGludCBjd2lkdGggPSBvdmlld3BvcnQud2lkdGgg
+LSAyICogYm94cGFkIC0gMjsKKyAgICAgICAgICBpZiAoc2VsYm94LT5nZXRfYm9yZGVyX3dpZHRo
+KQorICAgICAgICAgICAgY3dpZHRoIC09IHNlbGJveC0+Z2V0X2JvcmRlcl93aWR0aCAoc2VsYm94
+KTsKKyAgICAgICAgICBpbnQgY2hlaWdodCA9IGl0ZW1faGVpZ2h0IC0gc2VsX3ZlcnRpY2FsX3Bh
+ZDsKKyAgICAgICAgICBpZiAoY3dpZHRoIDwgMSkKKyAgICAgICAgICAgIGN3aWR0aCA9IDE7Cisg
+ICAgICAgICAgaWYgKGNoZWlnaHQgPCAxKQorICAgICAgICAgICAgY2hlaWdodCA9IDE7CisgICAg
+ICAgICAgc2VsYm94LT5zZXRfY29udGVudF9zaXplIChzZWxib3gsIGN3aWR0aCwgY2hlaWdodCk7
+CisgICAgICAgICAgc2VsYm94LT5kcmF3IChzZWxib3gsIDAsIGl0ZW1fdG9wKTsKICAgICAgICAg
+fQogCiAgICAgICBpY29uID0gZ2V0X2l0ZW1faWNvbiAoc2VsZiwgbWVudV9pbmRleCk7CkBAIC0z
+OTEsOSArMzk4LDYgQEAKICAgICAgIGludCBib3hfYm90dG9tX3BhZCA9IGJveC0+Z2V0X2JvdHRv
+bV9wYWQgKGJveCk7CiAgICAgICB1bnNpZ25lZCB3aWR0aF9zOwogCi0gICAgICBncnViX2dmeG1l
+bnVfYm94X3Qgc2VsYm94ID0gc2VsZi0+c2VsZWN0ZWRfaXRlbV9ib3g7Ci0gICAgICBpbnQgc2Vs
+X3RvcHBhZCA9IHNlbGJveC0+Z2V0X3RvcF9wYWQgKHNlbGJveCk7Ci0gICAgICAKICAgICAgICp3
+aWR0aCA9IGdydWJfZm9udF9nZXRfc3RyaW5nX3dpZHRoIChzZWxmLT5pdGVtX2ZvbnQsICJUeXBp
+Y2FsIE9TIik7CiAgICAgICB3aWR0aF9zID0gZ3J1Yl9mb250X2dldF9zdHJpbmdfd2lkdGggKHNl
+bGYtPnNlbGVjdGVkX2l0ZW1fZm9udCwKIAkJCQkJICAgICJUeXBpY2FsIE9TIik7CkBAIC00MDYs
+NyArNDEwLDcgQEAKICAgICAgICpoZWlnaHQgPSAoaXRlbV9oZWlnaHQgKiBudW1faXRlbXMKICAg
+ICAgICAgICAgICAgICAgKyBpdGVtX3ZzcGFjZSAqIChudW1faXRlbXMgLSAxKQogICAgICAgICAg
+ICAgICAgICArIDIgKiBib3hwYWQKLSAgICAgICAgICAgICAgICAgKyBib3hfdG9wX3BhZCArIGJv
+eF9ib3R0b21fcGFkICsgc2VsX3RvcHBhZCk7CisgICAgICAgICAgICAgICAgICsgYm94X3RvcF9w
+YWQgKyBib3hfYm90dG9tX3BhZCk7CiAgICAgfQogICBlbHNlCiAgICAgewo=
+------=_Part_2503_1419230463.1360082654147--
 
