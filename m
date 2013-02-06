@@ -1,52 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1U2xYq-0000Gy-5c
-	for mharc-grub-devel@gnu.org; Wed, 06 Feb 2013 00:28:44 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:39595)
+	id 1U32Cu-0002L4-6C
+	for mharc-grub-devel@gnu.org; Wed, 06 Feb 2013 05:26:24 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:45764)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lists@colorremedies.com>) id 1U2xYm-0000Cm-JW
-	for grub-devel@gnu.org; Wed, 06 Feb 2013 00:28:41 -0500
+	(envelope-from <vladimir.testov@rosalab.ru>) id 1U32Cp-0002KP-Rk
+	for grub-devel@gnu.org; Wed, 06 Feb 2013 05:26:22 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <lists@colorremedies.com>) id 1U2xYl-000053-BS
-	for grub-devel@gnu.org; Wed, 06 Feb 2013 00:28:40 -0500
-Received: from [50.115.112.57] (port=53711 helo=slmp-550-94.slc.westdc.net)
+	(envelope-from <vladimir.testov@rosalab.ru>) id 1U32Cl-0001N7-05
+	for grub-devel@gnu.org; Wed, 06 Feb 2013 05:26:19 -0500
+Received: from collab.rosalab.ru ([217.199.216.181]:49633)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lists@colorremedies.com>) id 1U2xYl-0008WM-1d
-	for grub-devel@gnu.org; Wed, 06 Feb 2013 00:28:39 -0500
-Received: from c-24-9-205-42.hsd1.co.comcast.net ([24.9.205.42]:64201
-	helo=mingisapsycho.hsd1.co.comcast.net)
-	by slmp-550-94.slc.westdc.net with esmtpsa (TLSv1:AES128-SHA:128)
-	(Exim 4.80) (envelope-from <lists@colorremedies.com>)
-	id 1U2xYj-000EPk-HO
-	for grub-devel@gnu.org; Tue, 05 Feb 2013 22:28:37 -0700
-Content-Type: text/plain; charset=utf-8
-Mime-Version: 1.0 (Mac OS X Mail 6.2 \(1499\))
-Subject: Re: Console Resolution with GRUB2
-From: Chris Murphy <lists@colorremedies.com>
-In-Reply-To: <CADO5Rbg7yp34JWdyz1+NoAr0Z2HO9EUTYs1Dr9ieFc-06pH4zw@mail.gmail.com>
-Date: Tue, 5 Feb 2013 22:28:35 -0700
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <22B9967D-AB62-4323-9D75-D98EB9562388@colorremedies.com>
-References: <CADO5Rbh-=WhzRaJ3kX8KPNcoOwQDnWQ-9vUykOPYPYmRn9b55w@mail.gmail.com>
-	<7BA83AD3-3A95-48E9-A48D-32A2EA555D7C@colorremedies.com>
-	<5110B696.6040705@gmail.com>
-	<CADO5Rbhi5Z80MeDv5X58f8r1VBqG9pGr1PnZMMaCw6wZ=g4KpQ@mail.gmail.com>
-	<CADO5Rbi_0sC33nSfohfFFALRVHPoftPmNx7FAbtWmSwoxiYoUw@mail.gmail.com>
-	<CADO5Rbg7yp34JWdyz1+NoAr0Z2HO9EUTYs1Dr9ieFc-06pH4zw@mail.gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-X-Mailer: Apple Mail (2.1499)
-X-AntiAbuse: This header was added to track abuse,
-	please include it with any abuse report
-X-AntiAbuse: Primary Hostname - slmp-550-94.slc.westdc.net
-X-AntiAbuse: Original Domain - gnu.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - colorremedies.com
-X-Get-Message-Sender-Via: slmp-550-94.slc.westdc.net: authenticated_id:
-	whatever@colorremedies.com
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
+	(envelope-from <vladimir.testov@rosalab.ru>) id 1U32Ck-0001Ml-K7
+	for grub-devel@gnu.org; Wed, 06 Feb 2013 05:26:14 -0500
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by collab.rosalab.ru (Postfix) with ESMTP id 15C6829C334
+	for <grub-devel@gnu.org>; Wed,  6 Feb 2013 14:26:13 +0400 (MSK)
+X-Virus-Scanned: amavisd-new at rosalab.ru
+Received: from collab.rosalab.ru ([127.0.0.1])
+	by localhost (collab.rosalab.ru [127.0.0.1]) (amavisd-new, port 10024)
+	with ESMTP id lyaroczFxqhA for <grub-devel@gnu.org>;
+	Wed,  6 Feb 2013 14:26:12 +0400 (MSK)
+Received: from icedphoenix.localnet (unknown [10.168.1.56])
+	by collab.rosalab.ru (Postfix) with ESMTPSA id 83F2E29C333
+	for <grub-devel@gnu.org>; Wed,  6 Feb 2013 14:26:12 +0400 (MSK)
+From: Vladimir Testov <vladimir.testov@rosalab.ru>
+To: grub-devel@gnu.org
+Subject: Re: fixed item-height, item-spacing, max-elements-shown etc
+Date: Wed, 06 Feb 2013 14:26:12 +0400
+Message-ID: <6299254.Wc3jJadppc@icedphoenix>
+User-Agent: KMail/4.8.5 (Linux/3.2.0-36-generic; KDE/4.8.5; x86_64; ; )
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="nextPart12833850.gGBgeyBjpy"
+Content-Transfer-Encoding: 7Bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
-X-Received-From: 50.115.112.57
+X-Received-From: 217.199.216.181
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -59,30 +46,82 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 06 Feb 2013 05:28:41 -0000
+X-List-Received-Date: Wed, 06 Feb 2013 10:26:22 -0000
 
 
-On Feb 5, 2013, at 9:02 PM, "D.J.J. Ring, Jr." <n1ea@arrl.net> wrote:
+--nextPart12833850.gGBgeyBjpy
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/plain; charset="us-ascii"
 
-> I don't know if this message was seen  by the list.
->=20
-> DR
->=20
->=20
-> On Tue, Feb 5, 2013 at 2:36 AM, Vladimir '=CF=86-coder/phcoder' =
-Serbinenko <phcoder@gmail.com> wrote:
->=20
-> Agreed. To increase font size regenerate unicode.pf2 using grub-mkfont =
-with appropriate -s option. E.g.
-> grub-mkfont -s 24 -o unicode.pf2 =
-/usr/share/fonts/X11/mis/unifont.pcf.gz
->=20
-> Put resulting file in /boot/grub/unicode_24.pf2 and add
-> GRUB_FONT_PATH=3D/boot/grub/unicode_24.pf2
-> to /etc/default/grub
+Here it is. :) (fixed)
 
-Vladimir replied to my comment inline, with the above. It wasn't =
-supplied by me, hence I haven't commented further.
+-- 
+With best regards,
+_______________________________
+Vladimir Testov, ROSA Laboratory.
+www.rosalab.ru
+--nextPart12833850.gGBgeyBjpy
+Content-Disposition: attachment; filename="grub2-item-height-size-fix.patch"
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/x-patch; charset="UTF-8"; name="grub2-item-height-size-fix.patch"
 
-Chris Murphy=
+diff -Naur grub-2.00/grub-core/gfxmenu/gui_list.c grub-new/grub-core/gfxmenu/gui_list.c
+--- grub-2.00/grub-core/gfxmenu/gui_list.c	2011-12-14 14:36:07.000000000 +0400
++++ grub-new/grub-core/gfxmenu/gui_list.c	2013-02-06 14:11:24.536849714 +0400
+@@ -228,7 +228,9 @@
+   grub_gfxmenu_box_t selbox = self->selected_item_box;
+   int sel_leftpad = selbox->get_left_pad (selbox);
+   int sel_toppad = selbox->get_top_pad (selbox);
+-  int item_top = sel_toppad;
++  int sel_vertical_pad = sel_toppad
++                        + selbox->get_bottom_pad (selbox);
++  int item_top = 0;
+   int menu_index;
+   int visible_index;
+   struct grub_video_rect oviewport;
+@@ -247,14 +249,19 @@
+       int is_selected = (menu_index == self->view->selected);
+       struct grub_video_bitmap *icon;
+ 
++
+       if (is_selected)
+         {
+ 	  int cwidth = oviewport.width - 2 * boxpad - 2;
+ 	  if (selbox->get_border_width)
+ 	    cwidth -= selbox->get_border_width (selbox);
+-	  selbox->set_content_size (selbox, cwidth, item_height - 1);
+-          selbox->draw (selbox, 0,
+-                        item_top - sel_toppad);
++          int cheight = item_height - sel_vertical_pad;
++          if (cwidth < 1)
++            cwidth = 1;
++          if (cheight < 1)
++            cheight = 1;
++          selbox->set_content_size (selbox, cwidth, cheight);
++          selbox->draw (selbox, 0, item_top);
+         }
+ 
+       icon = get_item_icon (self, menu_index);
+@@ -391,9 +398,6 @@
+       int box_bottom_pad = box->get_bottom_pad (box);
+       unsigned width_s;
+ 
+-      grub_gfxmenu_box_t selbox = self->selected_item_box;
+-      int sel_toppad = selbox->get_top_pad (selbox);
+-      
+       *width = grub_font_get_string_width (self->item_font, "Typical OS");
+       width_s = grub_font_get_string_width (self->selected_item_font,
+ 					    "Typical OS");
+@@ -406,7 +410,7 @@
+       *height = (item_height * num_items
+                  + item_vspace * (num_items - 1)
+                  + 2 * boxpad
+-                 + box_top_pad + box_bottom_pad + sel_toppad);
++                 + box_top_pad + box_bottom_pad);
+     }
+   else
+     {
+
+--nextPart12833850.gGBgeyBjpy--
+
 
