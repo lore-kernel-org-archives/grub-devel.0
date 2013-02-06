@@ -1,52 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1U39W6-0005LD-NQ
-	for mharc-grub-devel@gnu.org; Wed, 06 Feb 2013 13:14:42 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:38430)
+	id 1U3DgW-0004lp-SZ
+	for mharc-grub-devel@gnu.org; Wed, 06 Feb 2013 17:41:44 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:51162)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1U39W1-00058S-35
-	for grub-devel@gnu.org; Wed, 06 Feb 2013 13:14:38 -0500
+	(envelope-from <pfsmorigo@br.ibm.com>) id 1U3DgR-0004lg-Mr
+	for grub-devel@gnu.org; Wed, 06 Feb 2013 17:41:43 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1U39Vz-0006sM-P8
-	for grub-devel@gnu.org; Wed, 06 Feb 2013 13:14:37 -0500
-Received: from mail-la0-x231.google.com ([2a00:1450:4010:c03::231]:33298)
+	(envelope-from <pfsmorigo@br.ibm.com>) id 1U3DgO-0001tK-Mv
+	for grub-devel@gnu.org; Wed, 06 Feb 2013 17:41:39 -0500
+Received: from e38.co.us.ibm.com ([32.97.110.159]:59560)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1U39Vz-0006s5-Hc
-	for grub-devel@gnu.org; Wed, 06 Feb 2013 13:14:35 -0500
-Received: by mail-la0-f49.google.com with SMTP id fs13so1708716lab.36
-	for <grub-devel@gnu.org>; Wed, 06 Feb 2013 10:14:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=x-received:date:from:to:cc:subject:message-id:in-reply-to
-	:references:x-mailer:mime-version:content-type
-	:content-transfer-encoding;
-	bh=CA8LcbDo1/3S2G7HQfAEbzhS9Iz6QDH3iokgDd/iYZI=;
-	b=rHbAxuGju3yqnMo6gihiyqWunbQZhBjUBjML9PwwoNz3au7v9GbP6JpB9vd9Y4oXDp
-	1UJu7MyfKJme35PvO6eFjuskvLkEP9keviVq/FSNcr1BitvQCZKfo6Wz73c1Lvqb0+J9
-	DawVeEnQPO4A3m57Z7P6KihSyOsHLCuI3G1D/TLitHgQrL17dlPDD2n0BBHFp7JXMELO
-	gxbVQ4aXZr3Pn0fn9vnNxpUeo7RWvD4dAlw/de2QRDQq1LuEvR/2ZC9ZzxkHk/oklX3n
-	FdigVHPnPAoZPN8Z2c4IZ36ui9vl7dLb3mLRma4PtI1o1q/gXz+OYSC0FiGtDjo1eyeW
-	AYIg==
-X-Received: by 10.152.144.4 with SMTP id si4mr27211054lab.10.1360174473589;
-	Wed, 06 Feb 2013 10:14:33 -0800 (PST)
-Received: from opensuse.site (ppp91-78-198-46.pppoe.mtu-net.ru. [91.78.198.46])
-	by mx.google.com with ESMTPS id if8sm13360261lab.1.2013.02.06.10.14.31
-	(version=SSLv3 cipher=RC4-SHA bits=128/128);
-	Wed, 06 Feb 2013 10:14:32 -0800 (PST)
-Date: Wed, 6 Feb 2013 22:14:29 +0400
-From: Andrey Borzenkov <arvidjaar@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: fixed item-height, item-spacing, max-elements-shown etc
-Message-ID: <20130206221429.6220950d@opensuse.site>
-In-Reply-To: <905524412.2504.1360082654149.JavaMail.root@collab.rosalab.ru>
-References: <1553109984.2496.1360082210371.JavaMail.root@collab.rosalab.ru>
-	<905524412.2504.1360082654149.JavaMail.root@collab.rosalab.ru>
-X-Mailer: Claws Mail 3.9.0 (GTK+ 2.24.10; x86_64-suse-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=KOI8-R
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::231
-Cc: vladimir.testov@rosalab.ru
+	(envelope-from <pfsmorigo@br.ibm.com>) id 1U3DgO-0001sV-E6
+	for grub-devel@gnu.org; Wed, 06 Feb 2013 17:41:36 -0500
+Received: from /spool/local
+	by e38.co.us.ibm.com with IBM ESMTP SMTP Gateway: Authorized Use Only!
+	Violators will be prosecuted
+	for <grub-devel@gnu.org> from <pfsmorigo@br.ibm.com>;
+	Wed, 6 Feb 2013 15:41:31 -0700
+Received: from d03dlp01.boulder.ibm.com (9.17.202.177)
+	by e38.co.us.ibm.com (192.168.1.138) with IBM ESMTP SMTP Gateway:
+	Authorized Use Only! Violators will be prosecuted; 
+	Wed, 6 Feb 2013 15:41:30 -0700
+Received: from d03relay04.boulder.ibm.com (d03relay04.boulder.ibm.com
+	[9.17.195.106])
+	by d03dlp01.boulder.ibm.com (Postfix) with ESMTP id 84D041FF0041
+	for <grub-devel@gnu.org>; Wed,  6 Feb 2013 15:41:27 -0700 (MST)
+Received: from d03av01.boulder.ibm.com (d03av01.boulder.ibm.com [9.17.195.167])
+	by d03relay04.boulder.ibm.com (8.13.8/8.13.8/NCO v10.0) with ESMTP id
+	r16MfSmh218566
+	for <grub-devel@gnu.org>; Wed, 6 Feb 2013 15:41:28 -0700
+Received: from d03av01.boulder.ibm.com (loopback [127.0.0.1])
+	by d03av01.boulder.ibm.com (8.14.4/8.13.1/NCO v10.0 AVout) with ESMTP
+	id r16MfL2Q023773
+	for <grub-devel@gnu.org>; Wed, 6 Feb 2013 15:41:21 -0700
+Received: from imap.linux.ibm.com (maier.raleigh.ibm.com [9.37.253.158])
+	by d03av01.boulder.ibm.com (8.14.4/8.13.1/NCO v10.0 AVin) with ESMTP id
+	r16MfLbJ023643
+	for <grub-devel@gnu.org>; Wed, 6 Feb 2013 15:41:21 -0700
+Received: by imap.linux.ibm.com (Postfix, from userid 48)
+	id 84F291600A7C; Wed,  6 Feb 2013 17:41:19 -0500 (EST)
+Received: from beren.br.ibm.com (beren.br.ibm.com [9.18.235.141]) by
+	imap.linux.ibm.com (Horde Framework) with HTTP;
+	Wed, 06 Feb 2013 17:41:19 -0500
+Date: Wed, 06 Feb 2013 17:41:19 -0500
+Message-ID: <20130206174119.Horde.V_FoIpir309REtwPc6vEf6A@imap.linux.ibm.com>
+From: Paulo Flabiano Smorigo/Brazil/IBM <pfsmorigo@br.ibm.com>
+To: grub-devel@gnu.org
+Subject: Add --memdisk parameter to grub-install
+User-Agent: Internet Messaging Program (IMP) H4 (5.0.22)
+Content-Type: multipart/mixed; boundary="=_NB0Ez5ir309REtwPc4fkf6A"
+MIME-Version: 1.0
+X-Content-Scanned: Fidelis XPS MAILER
+x-cbid: 13020622-5518-0000-0000-00000B5BE5D3
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+X-Received-From: 32.97.110.159
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -59,35 +66,160 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 06 Feb 2013 18:14:39 -0000
+X-List-Received-Date: Wed, 06 Feb 2013 22:41:43 -0000
 
-В Tue, 5 Feb 2013 19:44:14 +0300 (MSK)
-Vladimir Testov <vladimir.testov@rosalab.ru> пишет:
+This message is in MIME format.
 
-> I'm going to write some patches for GRUB2 - mainly for theme handling.
-> 
-> First one - I've faced some bug: maximum number of displayed boot elements is counted in presumption that element's height is item_height and distance between elements is item_spacing. Nevertheless, this conceptions does not work during menu drawing if we have bitmap box of the selected element. Real height of the element will be (item_height + box_pad_top + box_pad_bottom - 1), where box_pad_top and box_pad_bottom are top and bottom dimensions of bitmap box. So we will have strange difficulties with understanding of what will be really drawn and what menu height we should use.
-> 
-> The patch fixes these problemes. We will have item_height in every case. So, there will be no troubles with item_height, item_spacing and menu height. These three variables now mean what they suppose to mean.
-> 
+--=_NB0Ez5ir309REtwPc4fkf6A
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed; DelSp=Yes
+Content-Disposition: inline
 
-I am not sure whether it is appropriate fix. After your patch "box
-effect" on selected item is effectively lost (it makes
-selected_item_box the same height as selected item itself).
+Hi all,
 
-The actual fix looks much simpler - get_num_shown_items() should
-additionally account for self->selected_item_box->get_op_pad().
+This patch adds an option to store all modules inside the core. This  
+approach follows the suggestion from:
+http://lists.gnu.org/archive/html/grub-devel/2012-10/msg00053.html
 
-Could you make available theme that demonstrates this problem?
+It works this way:
 
-> Would be glad if this patch will be accepted. I also have many ideas how to improve GRUB theming functionality. Some of them are completed and I can send them as patches as soon as this patch is accepted.
-> 
-> Should I create update-request in bugzilla?
-> 
-> If something in the patch is not clear - you can ask me.
-> 
-> Also, some time ago I've sent a patch which adds new option - item_pixmap_style for bitmap box of unselected elements. It was not accepted but I didn't received any feedback. With whom should I discuss this patch (now I want to modify it, if the current patch will be accepted).
-> 
-> Thanks for your attention.
+grub rescue> set
+prefix=(mduuid/f897565f27383014091630e267aa4720)/grub
+root=mduuid/f897565f27383014091630e267aa4720
+grub rescue> set root=memdisk
+grub rescue> set prefix=($root)/
+grub rescue> ls /
+powerpc-ieee1275/
+grub rescue> insmod normal
+grub rescue> normal
+
+                              GNU GRUB  version 2.00
+
+    Minimal BASH-like line editing is supported. For the first word, TAB
+    lists possible command completions. Anywhere else TAB lists possible
+    device or file completions.
+
+
+grub>
+
+
+Tks!
+-- 
+Paulo Flabiano Smorigo
+Software Engineer
+Linux Technology Center - IBM Systems & Technology Group
+
+--=_NB0Ez5ir309REtwPc4fkf6A
+Content-Type: text/x-patch; charset=us-ascii;
+ name=grub_install_memdisk.patch
+Content-Disposition: attachment; filename=grub_install_memdisk.patch;
+ size=4482
+
+=== modified file 'ChangeLog'
+--- ChangeLog	2013-02-06 16:37:29 +0000
++++ ChangeLog	2013-02-06 22:08:33 +0000
+@@ -1,3 +1,7 @@
++2013-02-06  Paulo Flabiano Smorigo <pfsmorigo@br.ibm.com>
++
++	* util/grub-install.in: New option --memdisk.
++
+ 2013-02-06  Vladimir Serbinenko  <phcoder@gmail.com>
+ 
+ 	* grub-core/commands/lsacpi.c: Fix types on 64-bit platform.
+
+=== modified file 'util/grub-install.in'
+--- util/grub-install.in	2013-01-27 15:17:21 +0000
++++ util/grub-install.in	2013-02-06 22:08:48 +0000
+@@ -50,6 +50,8 @@
+ bootdir=
+ grubdir="`echo "/@bootdirname@/@grubdirname@" | sed 's,//*,/,g'`"
+ modules=
++memdisk=no
++memdisk_img=
+ 
+ install_device=
+ force_lba=
+@@ -110,6 +112,7 @@
+     print_option_help  "--removable" "$(gettext "the installation device is removable. This option is only available on EFI.")"
+     print_option_help  "--bootloader-id=$(gettext "ID")" "$(gettext "the ID of bootloader. This option is only available on EFI.")"
+     print_option_help "--efi-directory=$(gettext "DIR")" "$(gettext "use DIR as the EFI System Partition root.")"
++    print_option_help "--memdisk" "$(gettext "include all modules in memdisk.")"
+ echo
+ gettext "INSTALL_DEVICE must be system device filename.";echo
+ echo
+@@ -240,6 +243,9 @@
+     --no-nvram)
+ 	update_nvram=no ;;
+ 
++    --memdisk)
++	memdisk=yes ;;
++
+     # This is an undocumented feature...
+     --debug)
+ 	debug=yes ;;
+@@ -558,6 +564,22 @@
+     exit 1
+ fi
+ 
++if test $memdisk = yes; then
++  memdisk_dir="`mktemp -d "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"`" || exit 1
++
++  mkdir -p "${memdisk_dir}"/"${grub_modinfo_target_cpu}-${grub_modinfo_platform}"
++
++  for file in "${source_dir}"/*.mod "${source_dir}"/*.lst; do
++    cp -f "$file" "${memdisk_dir}"/"${grub_modinfo_target_cpu}-${grub_modinfo_platform}" || exit 1
++  done
++
++  memdisk_img=`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"` || exit 1
++  (cd "${memdisk_dir}"; tar -cf - *) > "${memdisk_img}"
++  rm -rf "${memdisk_dir}"
++
++  modules="$modules memdisk tar"
++fi
++
+ # Write device to a variable so we don't have to traverse /dev every time.
+ grub_device="`"$grub_probe" --device-map="${device_map}" --target=device "${grubdir}"`" || exit 1
+ 
+@@ -710,11 +732,15 @@
+     *) imgext=img ;;
+ esac
+ 
+-if [ x"$config_opt_file" = x ]; then
+-    "$grub_mkimage" -d "${source_dir}" -O "${mkimage_target}" --output="${grubdir}/${grub_modinfo_target_cpu}-$grub_modinfo_platform/core.${imgext}" --prefix="${prefix_drive}${relative_grubdir}" $modules || exit 1
+-else
+-    "$grub_mkimage" -c "${config_opt_file}" -d "${source_dir}" -O "${mkimage_target}" --output="${grubdir}/${grub_modinfo_target_cpu}-$grub_modinfo_platform/core.${imgext}" --prefix="${prefix_drive}${relative_grubdir}" $modules || exit 1
+-fi
++additional_options=
++if [ x"$config_opt_file" != x ]; then
++	additional_options="-c \"${config_opt_file}\""
++fi
++if [ x"$memdisk_img" != x ]; then
++	additional_options="${additional_options} -m ${memdisk_img}"
++fi
++
++"$grub_mkimage" ${additional_options} -d "${source_dir}" -O "${mkimage_target}" --output="${grubdir}/${grub_modinfo_target_cpu}-$grub_modinfo_platform/core.${imgext}" --prefix="${prefix_drive}${relative_grubdir}" $modules || exit 1
+ 
+ # Backward-compatibility kludges
+ if [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = "mipsel-loongson" ]; then
+@@ -723,13 +749,12 @@
+     cp "${grubdir}/${grub_modinfo_target_cpu}-$grub_modinfo_platform/core.${imgext}" "${grubdir}/grub"
+ elif [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = "i386-efi" ] || [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = "x86_64-efi" ]; then
+ 
+-    if [ x"$config_opt_file" = x ]; then
+-	"$grub_mkimage" -d "${source_dir}" -O "${mkimage_target}" --output="${grubdir}/${grub_modinfo_target_cpu}-$grub_modinfo_platform/grub.efi" --prefix="" $modules || exit 1
+-    else
+-	"$grub_mkimage" -c "${config_opt_file}" -d "${source_dir}" -O "${mkimage_target}" --output="${grubdir}/${grub_modinfo_target_cpu}-$grub_modinfo_platform/grub.efi" --prefix="" $modules || exit 1
+-    fi
++	"$grub_mkimage" ${additional_options} -d "${source_dir}" -O "${mkimage_target}" --output="${grubdir}/${grub_modinfo_target_cpu}-$grub_modinfo_platform/grub.efi" --prefix="" $modules || exit 1
+ fi
+ 
++if [ x"$memdisk_img" != x ]; then
++  rm -f "${memdisk_img}"
++fi
+ 
+ # Perform the grub_modinfo_platform-dependent install
+ if [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = "i386-pc" ] || [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = "sparc64-ieee1275" ] ; then
+
+
+--=_NB0Ez5ir309REtwPc4fkf6A--
 
 
