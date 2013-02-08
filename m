@@ -1,45 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1U3rZm-0003sz-HU
-	for mharc-grub-devel@gnu.org; Fri, 08 Feb 2013 12:17:26 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:50648)
+	id 1U3raT-0004SO-Nj
+	for mharc-grub-devel@gnu.org; Fri, 08 Feb 2013 12:18:09 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:50976)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1U3rZj-0003qC-80
-	for grub-devel@gnu.org; Fri, 08 Feb 2013 12:17:24 -0500
+	(envelope-from <martin.wilck@ts.fujitsu.com>) id 1U3raL-0004OT-Rr
+	for grub-devel@gnu.org; Fri, 08 Feb 2013 12:18:08 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1U3rZh-0007ZG-US
-	for grub-devel@gnu.org; Fri, 08 Feb 2013 12:17:23 -0500
-Received: from mail-ee0-f45.google.com ([74.125.83.45]:48144)
+	(envelope-from <martin.wilck@ts.fujitsu.com>) id 1U3raI-0007m9-UJ
+	for grub-devel@gnu.org; Fri, 08 Feb 2013 12:18:01 -0500
+Received: from dgate20.ts.fujitsu.com ([80.70.172.51]:33416)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1U3rZh-0007Yz-OF
-	for grub-devel@gnu.org; Fri, 08 Feb 2013 12:17:21 -0500
-Received: by mail-ee0-f45.google.com with SMTP id b57so2123804eek.4
-	for <grub-devel@gnu.org>; Fri, 08 Feb 2013 09:17:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:x-received:in-reply-to:references:date:message-id
-	:subject:from:to:content-type;
-	bh=GpHqNAxYEhO01dYQbzYj+/swbdYaYZdP82zt3sF1SYY=;
-	b=HbzqhoGoO0ua/Mdkw9mUtgoXtgonpXbpRYkYnOuPdwD79+/Etv6j3M59jmSuNxfgUd
-	JyGWdp+DxMVi9oTBDoHfLcHN1JgO9o20Pi1D+1bSu0iAggtvWjcENGj2E+H+Liqp+wAp
-	75HkgQoLwqyAVI0ZwG09TOJYwfWlLhxSAFCTdniz0n3VjqM7GKaOHmhZXdO915dDzc1h
-	7lJqc5Eo+LAu14SURPMtnF2JDlXDmuwnJJvjpWtF9hFjT3ehhOFPR9iJj2k6+BTK+Aw6
-	tgvkWUrszCOUh7rjYk+5VZERuFz4j18bihH5ZvXDz1Cb46pkE16TGckDdKhHwN6vXj14
-	o3vw==
+	(envelope-from <martin.wilck@ts.fujitsu.com>) id 1U3raI-0007m4-JP
+	for grub-devel@gnu.org; Fri, 08 Feb 2013 12:17:58 -0500
+DomainKey-Signature: s=s1536a; d=ts.fujitsu.com; c=nofws; q=dns;
+	h=X-SBRSScore:X-IronPort-AV:Received:X-IronPort-AV:
+	Received:Message-ID:Date:From:Organization:User-Agent:
+	MIME-Version:To:Subject:References:In-Reply-To:
+	X-Enigmail-Version:Content-Type:Content-Transfer-Encoding;
+	b=ZEBfD08nsHDJIghbPIBoptzc0XnNCOmUEjYVtx31/IvlwcWGqN842bDo
+	zso1nzHwuzmebFxhHQv5AfS00PW2GewtXNTg2CtACmrEAU2j5Xt64RGA4
+	OZx5ufcQfj8BPVTlIW90XGwb2GO7q/Mp8qe8F6b1X0fEtWgrroFLYUl6A
+	8tVAZLcs0nvjOwYs5QYAk+jtIRbtMUDYkgNSN1QABD2Ed7zQ+lELClXT1
+	FwysjERrzygeN+3Drre6hWPJnc5bA;
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
+	d=ts.fujitsu.com; i=@ts.fujitsu.com; q=dns/txt;
+	s=s1536b; t=1360343879; x=1391879879;
+	h=message-id:date:from:mime-version:to:subject:references:
+	in-reply-to:content-transfer-encoding;
+	bh=qerVhePXtXxQuBsnvgN0kjBHbddfjJl3WZVT0gzePfE=;
+	b=uuGDbUOBZFcGckIVCVHIXMR67Is9ER3rXdrVdmbga8mes2u1zjhQJ18L
+	uk8PqSRoVN+ez7V44B4+YNoaLq9eC78N8Qog378+X+iUDzZqlR1qC+BaW
+	mnS8C/VxzCZN5AsZwELAIXxhU7Hwk4MRuSQONk5p5Z68clVQVxL4HTssb
+	Wq94GJNRa/g/dyGu9OXCASKmNB+RCdxPrZsqILKDjH/9KVnelg2qhyGuT
+	ca/VLWbuPt+1nA0fY6C2SYv8iPiCn;
+X-SBRSScore: None
+X-IronPort-AV: E=Sophos;i="4.84,630,1355094000"; d="scan'208";a="115542652"
+Received: from unknown (HELO abgdgate60u.abg.fsc.net) ([172.25.138.90])
+	by dgate20u.abg.fsc.net with ESMTP; 08 Feb 2013 18:17:57 +0100
+X-IronPort-AV: E=Sophos;i="4.84,630,1355094000"; 
+   d="scan'208";a="5372218"
+Received: from unknown (HELO cooper.psw.pdbps.fsc.net) ([172.25.253.64])
+	by abgdgate60u.abg.fsc.net with ESMTP; 08 Feb 2013 18:17:57 +0100
+Message-ID: <51153345.2020509@ts.fujitsu.com>
+Date: Fri, 08 Feb 2013 18:17:57 +0100
+From: Martin Wilck <martin.wilck@ts.fujitsu.com>
+Organization: Fujitsu Technology Solutions
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:17.0) Gecko/20130110 Thunderbird/17.0.2
 MIME-Version: 1.0
-X-Received: by 10.14.202.197 with SMTP id d45mr18234489eeo.1.1360343840776;
-	Fri, 08 Feb 2013 09:17:20 -0800 (PST)
-Received: by 10.223.80.10 with HTTP; Fri, 8 Feb 2013 09:17:20 -0800 (PST)
-Received: by 10.223.80.10 with HTTP; Fri, 8 Feb 2013 09:17:20 -0800 (PST)
-In-Reply-To: <CAEaD8JPvEzCy=msDCzezzAn25Nc-n6cLfSTU2Jao1z2MS3UbmA@mail.gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: GRUB and the risk of block list corruption in extX
 References: <51138645.4050405@ts.fujitsu.com>
 	<CAEaD8JPvEzCy=msDCzezzAn25Nc-n6cLfSTU2Jao1z2MS3UbmA@mail.gmail.com>
-Date: Fri, 8 Feb 2013 18:17:20 +0100
-Message-ID: <CAEaD8JNAY8jkmVR4ANDpJ4NAr4JMpSjuz=MG-8aa+EXQ7Qz9Lg@mail.gmail.com>
-Subject: Re: GRUB and the risk of block list corruption in extX
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=047d7b343b0666e32a04d539bbcd
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
-X-Received-From: 74.125.83.45
+In-Reply-To: <CAEaD8JPvEzCy=msDCzezzAn25Nc-n6cLfSTU2Jao1z2MS3UbmA@mail.gmail.com>
+X-Enigmail-Version: 1.5.0
+Content-Type: text/plain; charset=ISO-8859-15
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 80.70.172.51
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -52,30 +71,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 08 Feb 2013 17:17:25 -0000
+X-List-Received-Date: Fri, 08 Feb 2013 17:18:08 -0000
 
---047d7b343b0666e32a04d539bbcd
-Content-Type: text/plain; charset=ISO-8859-1
+> This is not a complete answer but one of my problems is that such
+> requests don't even suply any kind of reason to go into such installs.
+> We nerd to consider usecases before even considering using an approach
+> which is known for some pretty serious problems. Will answer in more
+> details later.
 
-This is not a complete answer but one of my problems is that such requests
-don't even suply any kind of reason to go into such installs. We nerd to
-consider usecases before even considering using an approach which is known
-for some pretty serious problems. Will answer in more details later.
-On Feb 7, 2013 11:47 AM, "Martin Wilck" <martin.wilck@ts.fujitsu.com> wrote:
+In my case, the reason is a multiboot setup based on chainloading the
+indiviual installed OS's bootloaders from a central, primary bootloader.
+This is easily accomplished by installing the individual OS's
+bootloaders in their respective "/" or "/boot" partitions. Linux
+distributions have encouraged this kind of setup over several years -
+"install boot loader in first sector of root/boot partition" used to be
+a prominent option somewhere in the installation process (these
+distributions were usually GRUB 0.9x based - GRUB 0.9x developers didn't
+seem to have a big issue with stage1_5 being loaded via block lists).
 
---047d7b343b0666e32a04d539bbcd
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
+Recent GRUB2-based distributions like Fedora have removed this option,
+and some users are dissatisfied with that. I would like to understand
+what the actual risk is. So I'd appreciate examples for the "pretty
+serious problems" you mention.
 
-<p>This is not a complete answer but one of my problems is that such reques=
-ts don&#39;t even suply any kind of reason to go into such installs. We ner=
-d to consider usecases before even considering using an approach which is k=
-nown for some pretty serious problems. Will answer in more details later.</=
-p>
+Regards
+Martin
 
-<div class=3D"gmail_quote">On Feb 7, 2013 11:47 AM, &quot;Martin Wilck&quot=
-; &lt;<a href=3D"mailto:martin.wilck@ts.fujitsu.com">martin.wilck@ts.fujits=
-u.com</a>&gt; wrote:<br type=3D"attribution"></div>
 
---047d7b343b0666e32a04d539bbcd--
+-- 
+Dr. Martin Wilck
+PRIMERGY System Software Engineer
+x86 Server Engineering
+
+FUJITSU
+Fujitsu Technology Solutions GmbH
+Heinz-Nixdorf-Ring 1
+33106 Paderborn, Germany
+Phone:			++49 5251 525 2796
+Fax:			++49 5251 525 2820
+Email:			martin.wilck@ts.fujitsu.com
+Internet:		http://ts.fujitsu.com
+Company Details:	http://ts.fujitsu.com/imprint
 
