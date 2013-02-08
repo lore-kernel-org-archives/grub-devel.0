@@ -1,39 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1U3phz-0001KL-Cf
-	for mharc-grub-devel@gnu.org; Fri, 08 Feb 2013 10:17:47 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:48012)
+	id 1U3rHW-0007jl-Mw
+	for mharc-grub-devel@gnu.org; Fri, 08 Feb 2013 11:58:34 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:45181)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <vladimir.testov@rosalab.ru>) id 1U3phr-00010Z-TZ
-	for grub-devel@gnu.org; Fri, 08 Feb 2013 10:17:44 -0500
+	(envelope-from <phcoder@gmail.com>) id 1U3rGw-0007Z1-BS
+	for grub-devel@gnu.org; Fri, 08 Feb 2013 11:58:32 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <vladimir.testov@rosalab.ru>) id 1U3pho-0000qs-0z
-	for grub-devel@gnu.org; Fri, 08 Feb 2013 10:17:39 -0500
-Received: from collab.rosalab.ru ([217.199.216.181]:50926)
+	(envelope-from <phcoder@gmail.com>) id 1U3rGT-0002XT-9F
+	for grub-devel@gnu.org; Fri, 08 Feb 2013 11:57:58 -0500
+Received: from mail-ea0-f172.google.com ([209.85.215.172]:45062)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <vladimir.testov@rosalab.ru>) id 1U3phn-0000pN-I9
-	for grub-devel@gnu.org; Fri, 08 Feb 2013 10:17:35 -0500
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by collab.rosalab.ru (Postfix) with ESMTP id 4964029C29C
-	for <grub-devel@gnu.org>; Fri,  8 Feb 2013 19:17:33 +0400 (MSK)
-X-Virus-Scanned: amavisd-new at rosalab.ru
-Received: from collab.rosalab.ru ([127.0.0.1])
-	by localhost (collab.rosalab.ru [127.0.0.1]) (amavisd-new, port 10024)
-	with ESMTP id RNF8jfTgJPbr for <grub-devel@gnu.org>;
-	Fri,  8 Feb 2013 19:17:32 +0400 (MSK)
-Received: from icedphoenix.localnet (unknown [10.168.1.56])
-	by collab.rosalab.ru (Postfix) with ESMTPSA id C9C8629C250
-	for <grub-devel@gnu.org>; Fri,  8 Feb 2013 19:17:32 +0400 (MSK)
-From: Vladimir Testov <vladimir.testov@rosalab.ru>
-To: grub-devel@gnu.org
-Subject: Re: ticks_disappear option in circular_progress has no default value
-Date: Fri, 08 Feb 2013 19:17:32 +0400
-Message-ID: <3264485.AOix8cDIaf@icedphoenix>
-User-Agent: KMail/4.9.4 (Linux/3.5.0-23-generic; KDE/4.9.4; x86_64; ; )
+	(envelope-from <phcoder@gmail.com>) id 1U3rGS-0002XF-VY
+	for grub-devel@gnu.org; Fri, 08 Feb 2013 11:57:29 -0500
+Received: by mail-ea0-f172.google.com with SMTP id f13so1793128eaa.31
+	for <grub-devel@gnu.org>; Fri, 08 Feb 2013 08:57:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=mime-version:x-received:in-reply-to:references:date:message-id
+	:subject:from:to:content-type;
+	bh=F7FQCUfVdIO0Z01j1PliW1eEkkIkkOSr0DOkrYp0N/s=;
+	b=ZUav07eEinYZ453+apFatbDDaQ44F3Pqxa6myCVz8+BJj0bsy1eudUoe2x1TS43AY2
+	HH79z1Wbn78gnl5H6+t4pPM+lT70df/tLKB1hF/3vr/K+XFTLCAFemqIpj2bcx0DdWdw
+	WZNZxWDKcoJh7FcCkefuB5oBmVVnD8yPom9uv4YV00k97maaSA5Xuz3mbznjdxRG56u6
+	HiS2/9PLv6/9wc4/gS4wbYpJbsi01gkanZyJARdtvkD6KOCaIDVJpw5A2bCKLMYzMPsj
+	xVzK1FhpB9EFQuMS9DwYsfAzCoQADLx0sGADz3zvxlwwPWtwSkWWhF9LEnw+1oikymj8
+	lKag==
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="nextPart2544972.FIcBji60aU"
-Content-Transfer-Encoding: 7Bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
-X-Received-From: 217.199.216.181
+X-Received: by 10.14.179.5 with SMTP id g5mr17690372eem.41.1360342647392; Fri,
+	08 Feb 2013 08:57:27 -0800 (PST)
+Received: by 10.223.80.10 with HTTP; Fri, 8 Feb 2013 08:57:27 -0800 (PST)
+Received: by 10.223.80.10 with HTTP; Fri, 8 Feb 2013 08:57:27 -0800 (PST)
+In-Reply-To: <51138645.4050405@ts.fujitsu.com>
+References: <51138645.4050405@ts.fujitsu.com>
+Date: Fri, 8 Feb 2013 17:57:27 +0100
+Message-ID: <CAEaD8JPvEzCy=msDCzezzAn25Nc-n6cLfSTU2Jao1z2MS3UbmA@mail.gmail.com>
+Subject: Re: GRUB and the risk of block list corruption in extX
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary=047d7b603fe64547c304d53974ac
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
+X-Received-From: 209.85.215.172
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -46,75 +51,151 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 08 Feb 2013 15:17:45 -0000
+X-List-Received-Date: Fri, 08 Feb 2013 16:58:32 -0000
 
-This is a multi-part message in MIME format.
+--047d7b603fe64547c304d53974ac
+Content-Type: text/plain; charset=ISO-8859-1
 
---nextPart2544972.FIcBji60aU
-Content-Transfer-Encoding: 7Bit
-Content-Type: text/plain; charset="us-ascii"
+This is not a complete answer but one of my problems is that such requests
+don't even suply any kind of reason to go into such installs. We nerd to
+consider usecases before even considering using an approach which is known
+for some pretty serious problems. Will answer in more details later.
+On Feb 7, 2013 11:47 AM, "Martin Wilck" <martin.wilck@ts.fujitsu.com> wrote:
 
-My last mesage about this problem wasn't answered.
+> Hello,
+>
+> this is a question about the long-running topic of installing GRUB in
+> partitions or partitionless disks.
+>
+> Recently I have been involved in discussions about this on
+> https://bugzilla.redhat.com/show_bug.cgi?id=872826. The Fedora boot
+> loader can't be installed in partition headers any more. The major
+> reason given by the Fedora developers is the famous GRUB warning
+> "blocklists are UNRELIABLE and their use is discouraged."
+>
+> The Grub manual says "installing to a filesystem means that GRUB is
+> vulnerable to its blocks being moved around by filesystem features such
+> as tail packing, or even by aggressive fsck implementations".
+>
+> I'd like to understand how this blocklist corruption might come to pass
+> (except for cases where "core.img" itself is moved, deleted, or
+> overwritten by user space tools). Also, it has been recommended to
+> prevent accidental corruption by setting the IMMUTABLE flag on core.img,
+> and I'd like to ask for the GRUB experts' opinion about that.
+> Finally I'd like to know if it's true that the GRUB team plans to drop
+> block list support altogether in a future version.
+>
+> Regards
+> Martin Wilck
+>
+> PS: It has been stated that of recent filesystems, this matters most for
+> extX, because btrfs has a 64k header where embedding GRUB is usually
+> possible. Therefore I asked a similar question on ext4-devel.
+>
+>
+>
+> --
+> Dr. Martin Wilck
+> PRIMERGY System Software Engineer
+> x86 Server Engineering
+>
+> FUJITSU
+> Fujitsu Technology Solutions GmbH
+> Heinz-Nixdorf-Ring 1
+> 33106 Paderborn, Germany
+> Phone:                  ++49 5251 525 2796
+> Fax:                    ++49 5251 525 2820
+> Email:                  martin.wilck@ts.fujitsu.com
+> Internet:               http://ts.fujitsu.com
+> Company Details:        http://ts.fujitsu.com/imprint
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
-Maybe I should write more detailed message.
+--047d7b603fe64547c304d53974ac
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
 
-There is parameter for circular progress bar, which hasn't a default value.
+<p>This is not a complete answer but one of my problems is that such reques=
+ts don&#39;t even suply any kind of reason to go into such installs. We ner=
+d to consider usecases before even considering using an approach which is k=
+nown for some pretty serious problems. Will answer in more details later.</=
+p>
 
-ticks_disappear
+<div class=3D"gmail_quote">On Feb 7, 2013 11:47 AM, &quot;Martin Wilck&quot=
+; &lt;<a href=3D"mailto:martin.wilck@ts.fujitsu.com">martin.wilck@ts.fujits=
+u.com</a>&gt; wrote:<br type=3D"attribution"><blockquote class=3D"gmail_quo=
+te" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex"=
+>
+Hello,<br>
+<br>
+this is a question about the long-running topic of installing GRUB in<br>
+partitions or partitionless disks.<br>
+<br>
+Recently I have been involved in discussions about this on<br>
+<a href=3D"https://bugzilla.redhat.com/show_bug.cgi?id=3D872826" target=3D"=
+_blank">https://bugzilla.redhat.com/show_bug.cgi?id=3D872826</a>. The Fedor=
+a boot<br>
+loader can&#39;t be installed in partition headers any more. The major<br>
+reason given by the Fedora developers is the famous GRUB warning<br>
+&quot;blocklists are UNRELIABLE and their use is discouraged.&quot;<br>
+<br>
+The Grub manual says &quot;installing to a filesystem means that GRUB is<br=
+>
+vulnerable to its blocks being moved around by filesystem features such<br>
+as tail packing, or even by aggressive fsck implementations&quot;.<br>
+<br>
+I&#39;d like to understand how this blocklist corruption might come to pass=
+<br>
+(except for cases where &quot;core.img&quot; itself is moved, deleted, or<b=
+r>
+overwritten by user space tools). Also, it has been recommended to<br>
+prevent accidental corruption by setting the IMMUTABLE flag on core.img,<br=
+>
+and I&#39;d like to ask for the GRUB experts&#39; opinion about that.<br>
+Finally I&#39;d like to know if it&#39;s true that the GRUB team plans to d=
+rop<br>
+block list support altogether in a future version.<br>
+<br>
+Regards<br>
+Martin Wilck<br>
+<br>
+PS: It has been stated that of recent filesystems, this matters most for<br=
+>
+extX, because btrfs has a 64k header where embedding GRUB is usually<br>
+possible. Therefore I asked a similar question on ext4-devel.<br>
+<br>
+<br>
+<br>
+--<br>
+Dr. Martin Wilck<br>
+PRIMERGY System Software Engineer<br>
+x86 Server Engineering<br>
+<br>
+FUJITSU<br>
+Fujitsu Technology Solutions GmbH<br>
+Heinz-Nixdorf-Ring 1<br>
+33106 Paderborn, Germany<br>
+Phone: =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0<a href=3D"tel:%2B%2B49%205251%20=
+525%202796" value=3D"+4952515252796">++49 5251 525 2796</a><br>
+Fax: =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0<a href=3D"tel:%2B%2B49%205251%=
+20525%202820" value=3D"+4952515252820">++49 5251 525 2820</a><br>
+Email: =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0<a href=3D"mailto:martin.wilck@ts=
+.fujitsu.com">martin.wilck@ts.fujitsu.com</a><br>
+Internet: =A0 =A0 =A0 =A0 =A0 =A0 =A0 <a href=3D"http://ts.fujitsu.com" tar=
+get=3D"_blank">http://ts.fujitsu.com</a><br>
+Company Details: =A0 =A0 =A0 =A0<a href=3D"http://ts.fujitsu.com/imprint" t=
+arget=3D"_blank">http://ts.fujitsu.com/imprint</a><br>
+<br>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bl=
+ank">https://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
+</blockquote></div>
 
-If it set to "0" in terms of source code ("true" in terms of grub2 theme) then 
-ticks will APPEAR.
-If it set to "1" in terms of source code ("false" in terms of grub2 theme) 
-then ticks will DISAPPEAR.
-
-Two patches are included for making some value to be default (grub2-ticks-
-appear-default.patch and grub2-ticks-disappear-default.patch)
-
-One of them should be used. (In current situations there is no default value 
-and I see some kind of instability if none "ticks_disappear" was mentioned in 
-a theme.)
-
-Thanks. )
-
--- 
-With best regards,
-_______________________________
-Vladimir Testov, ROSA Laboratory.
-www.rosalab.ru
---nextPart2544972.FIcBji60aU
-Content-Disposition: attachment; filename="grub2-ticks-appear-default.patch"
-Content-Transfer-Encoding: 7Bit
-Content-Type: text/x-patch; charset="UTF-8"; name="grub2-ticks-appear-default.patch"
-
-diff -Naur grub-new/grub-core/gfxmenu/gui_circular_progress.c grub-new2/grub-core/gfxmenu/gui_circular_progress.c
---- grub-new/grub-core/gfxmenu/gui_circular_progress.c	2010-12-01 17:45:43.000000000 +0300
-+++ grub-new2/grub-core/gfxmenu/gui_circular_progress.c	2013-02-06 20:31:14.198825969 +0400
-@@ -303,6 +303,7 @@
-   self->visible = 1;
-   self->num_ticks = 64;
-   self->start_angle = -64;
-+  self->ticks_disappear = 0;
- 
-   return (grub_gui_component_t) self;
- }
-
---nextPart2544972.FIcBji60aU
-Content-Disposition: attachment; filename="grub2-ticks-disappear-default.patch"
-Content-Transfer-Encoding: 7Bit
-Content-Type: text/x-patch; charset="UTF-8"; name="grub2-ticks-disappear-default.patch"
-
-diff -Naur grub-new/grub-core/gfxmenu/gui_circular_progress.c grub-new2/grub-core/gfxmenu/gui_circular_progress.c
---- grub-new/grub-core/gfxmenu/gui_circular_progress.c	2010-12-01 17:45:43.000000000 +0300
-+++ grub-new2/grub-core/gfxmenu/gui_circular_progress.c	2013-02-06 20:31:14.198825969 +0400
-@@ -303,6 +303,7 @@
-   self->visible = 1;
-   self->num_ticks = 64;
-   self->start_angle = -64;
-+  self->ticks_disappear = 1;
- 
-   return (grub_gui_component_t) self;
- }
-
---nextPart2544972.FIcBji60aU--
-
+--047d7b603fe64547c304d53974ac--
 
