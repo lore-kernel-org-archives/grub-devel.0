@@ -1,54 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1U3uMo-0002M8-Gw
-	for mharc-grub-devel@gnu.org; Fri, 08 Feb 2013 15:16:14 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:33707)
+	id 1U43pk-0005pF-J5
+	for mharc-grub-devel@gnu.org; Sat, 09 Feb 2013 01:22:44 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:51844)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1U3uMk-0002Lj-VF
-	for grub-devel@gnu.org; Fri, 08 Feb 2013 15:16:12 -0500
+	(envelope-from <lists@colorremedies.com>) id 1U43ph-0005nF-CZ
+	for grub-devel@gnu.org; Sat, 09 Feb 2013 01:22:42 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1U3uMj-0000Rx-Ap
-	for grub-devel@gnu.org; Fri, 08 Feb 2013 15:16:10 -0500
-Received: from mail-la0-x22a.google.com ([2a00:1450:4010:c03::22a]:34379)
+	(envelope-from <lists@colorremedies.com>) id 1U43pe-0002Sc-G1
+	for grub-devel@gnu.org; Sat, 09 Feb 2013 01:22:41 -0500
+Received: from [50.115.112.57] (port=36009 helo=slmp-550-94.slc.westdc.net)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1U3uMj-0000Rj-3P
-	for grub-devel@gnu.org; Fri, 08 Feb 2013 15:16:09 -0500
-Received: by mail-la0-f42.google.com with SMTP id fe20so4197035lab.1
-	for <grub-devel@gnu.org>; Fri, 08 Feb 2013 12:16:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=x-received:date:from:to:subject:message-id:in-reply-to:references
-	:x-mailer:mime-version:content-type:content-transfer-encoding;
-	bh=4CGQyhdMbA1adJBsQXwdAh1F87Rj3pk8UWEwjbPwqFw=;
-	b=em/Bzw6pZkEOmf/hqrgVan4eX01hS1EYMMWV7BATsWCWbCu6PyztD3PdjzugSSSMzn
-	SnJVxbzPXNH39XNHH3GsYDA4/s0lvMjYG/IxLTWJv7oltqh+GeniTySkQWfNaHpgv3B5
-	5NDY4zve0qO3i7CAHc4YD62Lv4UbWVOjjVgKuohQ9eOL/q21h28oHa4OY/wbPu4jFPBx
-	UWHu/DLxBmmAvyYcJfhR4SbAseXgqkrA1Szj8a8HEixhaKvcW1lxhnYEX5zHqhfusLPK
-	4Mx6esRdbldkciro6UWGhrTyBZGYNJz+tnoD7ZdV3YtniFGqmnHyq7cUiudWQoNp9Kgf
-	WBcw==
-X-Received: by 10.112.101.34 with SMTP id fd2mr1927096lbb.100.1360350705501;
-	Fri, 08 Feb 2013 11:11:45 -0800 (PST)
-Received: from opensuse.site (ppp91-78-198-46.pppoe.mtu-net.ru. [91.78.198.46])
-	by mx.google.com with ESMTPS id b13sm7051402lbd.10.2013.02.08.11.11.44
-	(version=SSLv3 cipher=RC4-SHA bits=128/128);
-	Fri, 08 Feb 2013 11:11:44 -0800 (PST)
-Date: Fri, 8 Feb 2013 23:11:43 +0400
-From: Andrey Borzenkov <arvidjaar@gmail.com>
-To: grub-devel@gnu.org
+	(envelope-from <lists@colorremedies.com>) id 1U43pe-0002Ro-7W
+	for grub-devel@gnu.org; Sat, 09 Feb 2013 01:22:38 -0500
+Received: from c-24-9-205-42.hsd1.co.comcast.net ([24.9.205.42]:58559
+	helo=mingisapsycho.hsd1.co.comcast.net)
+	by slmp-550-94.slc.westdc.net with esmtpsa (TLSv1:AES128-SHA:128)
+	(Exim 4.80) (envelope-from <lists@colorremedies.com>)
+	id 1U43pW-002JQW-Hl; Fri, 08 Feb 2013 23:22:32 -0700
+Content-Type: text/plain; charset=us-ascii
+Mime-Version: 1.0 (Mac OS X Mail 6.2 \(1499\))
 Subject: Re: GRUB and the risk of block list corruption in extX
-Message-ID: <20130208231143.3598d51c@opensuse.site>
-In-Reply-To: <20130208185836.GB20462@csclub.uwaterloo.ca>
+From: Chris Murphy <lists@colorremedies.com>
+In-Reply-To: <51153345.2020509@ts.fujitsu.com>
+Date: Fri, 8 Feb 2013 23:22:29 -0700
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <0088990F-66E5-4F51-A9C4-3BD8963A6DA0@colorremedies.com>
 References: <51138645.4050405@ts.fujitsu.com>
 	<CAEaD8JPvEzCy=msDCzezzAn25Nc-n6cLfSTU2Jao1z2MS3UbmA@mail.gmail.com>
 	<51153345.2020509@ts.fujitsu.com>
-	<20130208184239.GA20462@csclub.uwaterloo.ca>
-	<51154A74.3000302@gmail.com>
-	<20130208185836.GB20462@csclub.uwaterloo.ca>
-X-Mailer: Claws Mail 3.9.0 (GTK+ 2.24.10; x86_64-suse-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=KOI8-R
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::22a
+To: The development of GNU GRUB <grub-devel@gnu.org>,
+	Martin Wilck <martin.wilck@ts.fujitsu.com>
+X-Mailer: Apple Mail (2.1499)
+X-AntiAbuse: This header was added to track abuse,
+	please include it with any abuse report
+X-AntiAbuse: Primary Hostname - slmp-550-94.slc.westdc.net
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - colorremedies.com
+X-Get-Message-Sender-Via: slmp-550-94.slc.westdc.net: authenticated_id:
+	whatever@colorremedies.com
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
+X-Received-From: 50.115.112.57
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,21 +56,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 08 Feb 2013 20:16:12 -0000
+X-List-Received-Date: Sat, 09 Feb 2013 06:22:42 -0000
 
-В Fri, 8 Feb 2013 13:58:36 -0500
-"Lennart Sorensen" <lsorense@csclub.uwaterloo.ca> пишет:
 
-> On Fri, Feb 08, 2013 at 12:56:52PM -0600, Bruce Dubbs wrote:
-> > You don't need an EFI system to give GRUB enough space.  You just
-> > need to partition the drive so the first partition starts at 1MB
-> > instead of sector 63.  I think using a GPT partition scheme is quite
-> > preferred over the MSDOS scheme designed 30 years ago.
-> 
-> That's true.  Does grub-install check the partition table to see how much
-> room there is before placing itself after the MBR?
+On Feb 8, 2013, at 10:17 AM, Martin Wilck <martin.wilck@ts.fujitsu.com> =
+wrote:
 
-Yes. It even checks whether it has other known software that installs
-something in post-MBR gap and can install itself in free space
-(assuming it is enough).
+>> This is not a complete answer but one of my problems is that such
+>> requests don't even suply any kind of reason to go into such =
+installs.
+>> We nerd to consider usecases before even considering using an =
+approach
+>> which is known for some pretty serious problems. Will answer in more
+>> details later.
+>=20
+> In my case, the reason is a multiboot setup based on chainloading the
+> indiviual installed OS's bootloaders from a central, primary =
+bootloader.
+
+
+Why do you specifically want a blocklist method of getting the primary =
+bootloader to load the second? What is your primary bootloader and =
+version? The only reason I can think of that you would need a blocklist, =
+is if your primary bootloader is so old that it doesn't understand the =
+file system the 2nd bootloader is installed on. In the case of Fedora =
+18, default is /boot on it's own partition, on ext4; so if your primary =
+bootloader understands ext4, it doesn't need a blocklist to load GRUB2. =
+It can directly find and load /boot/grub2/i-386-pc/core.img.
+
+If the primary boot loader is GRUB2, it's capable of reading many file =
+systems, and then finding a distribution specific grub configuration =
+file and consuming it. Even legacy formats.
+
+
+> Recent GRUB2-based distributions like Fedora have removed this option,
+> and some users are dissatisfied with that.=20
+
+If the enhancement in bug 886502 were to happen, would this enable your =
+primary boot loader to find either Fedora's grub.cfg, or core.img =
+instead of depending on a blocklist?
+
+https://bugzilla.redhat.com/show_bug.cgi?id=3D886502
+
+Chris Murphy=
 
