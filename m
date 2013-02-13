@@ -1,36 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1U5LO8-00014E-GR
-	for mharc-grub-devel@gnu.org; Tue, 12 Feb 2013 14:19:32 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:49616)
+	id 1U5lKM-00065B-8f
+	for mharc-grub-devel@gnu.org; Wed, 13 Feb 2013 18:01:22 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:53120)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <starous@volny.cz>) id 1U5LO2-00013p-Lc
-	for grub-devel@gnu.org; Tue, 12 Feb 2013 14:19:31 -0500
+	(envelope-from <ethinwoolf09@hotmail.com>) id 1U5lKD-00062h-QD
+	for grub-devel@gnu.org; Wed, 13 Feb 2013 18:01:20 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <starous@volny.cz>) id 1U5LO0-0001uK-Bj
-	for grub-devel@gnu.org; Tue, 12 Feb 2013 14:19:26 -0500
-Received: from smtp.volny.cz ([2001:4de8:71c:62::33]:46540)
+	(envelope-from <ethinwoolf09@hotmail.com>) id 1U5lK8-0000fU-UA
+	for grub-devel@gnu.org; Wed, 13 Feb 2013 18:01:13 -0500
+Received: from snt0-omc3-s34.snt0.hotmail.com ([65.55.90.173]:9222)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <starous@volny.cz>) id 1U5LO0-0001u3-4e
-	for grub-devel@gnu.org; Tue, 12 Feb 2013 14:19:24 -0500
-Received: from [192.168.6.162] (unknown [193.86.90.90])
-	(using SSLv3 with cipher DHE-RSA-CAMELLIA256-SHA (256/256 bits))
-	(No client certificate requested) (Authenticated sender: starous)
-	by smtp.volny.cz (Postfix) with ESMTPSA id BD831260B59
-	for <grub-devel@gnu.org>; Tue, 12 Feb 2013 20:19:21 +0100 (CET)
-Subject: Re: USB3 3TB HDD boot
-From: =?UTF-8?Q?Ale=C5=A1?= Nesrsta <starous@volny.cz>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-In-Reply-To: <CAN+r_45iPQV6yKAopDX4L5i3-E3AOttVtsYSzWz9dRZ0nsYQoQ@mail.gmail.com>
-References: <CAN+r_45iPQV6yKAopDX4L5i3-E3AOttVtsYSzWz9dRZ0nsYQoQ@mail.gmail.com>
-Content-Type: text/plain; charset="ISO-8859-2"
-Date: Tue, 12 Feb 2013 20:19:15 +0100
-Message-ID: <1360696755.21718.53.camel@pracovna>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.30.3 
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2001:4de8:71c:62::33
+	(envelope-from <ethinwoolf09@hotmail.com>) id 1U5lK8-0000fP-Op
+	for grub-devel@gnu.org; Wed, 13 Feb 2013 18:01:08 -0500
+Received: from SNT135-DS13 ([65.55.90.137]) by snt0-omc3-s34.snt0.hotmail.com
+	with Microsoft SMTPSVC(6.0.3790.4675); 
+	Wed, 13 Feb 2013 14:41:07 -0800
+X-EIP: [wBVhv4h0SY7rO4PmjhhH9IqFvBhJn2n+]
+X-Originating-Email: [ethinwoolf09@hotmail.com]
+Message-ID: <SNT135-ds1357636C38B169AEB93EBDC5080@phx.gbl>
+From: "Ethin" <Ethinwoolf09@hotmail.com>
+To: <grub-devel@gnu.org>
+Subject: I may have a solution to Bob's question
+Date: Wed, 13 Feb 2013 16:40:52 -0600
+MIME-Version: 1.0
+Content-Type: multipart/mixed;
+	boundary="----=_NextPart_000_000B_01CE0A08.E31FA0C0"
+X-Priority: 3
+X-MSMail-Priority: Normal
+Importance: Normal
+X-Mailer: Microsoft Windows Live Mail 15.4.3508.1109
+X-MimeOLE: Produced By Microsoft MimeOLE V15.4.3508.1109
+X-OriginalArrivalTime: 13 Feb 2013 22:41:07.0255 (UTC)
+	FILETIME=[36696C70:01CE0A3B]
+X-detected-operating-system: by eggs.gnu.org: Windows XP
+X-Received-From: 65.55.90.173
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -43,73 +46,80 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 12 Feb 2013 19:19:31 -0000
+X-List-Received-Date: Wed, 13 Feb 2013 23:01:20 -0000
 
-Hi Bob,
+This is a multi-part message in MIME format.
 
-it is probably not GRUB bug according to Your description - it looks to
-be BIOS problem.
+------=_NextPart_000_000B_01CE0A08.E31FA0C0
+Content-Type: multipart/alternative;
+	boundary="----=_NextPart_001_000C_01CE0A08.E31FA0C0"
 
-1.
-Currently I have no idea about Your HW, but it looks like Your xHCI (USB
-3.0 controller) is not "native" part of the PC handled by BIOS, i.e.
-BIOS cannot boot from any device connected to USB 3.0 port.
 
-Or, if You are able to boot some another USB 3.0 devices on the same USB
-3.0 port, BIOS probably cannot handle such huge device (4K sectors and
->2TB) - or has some another problem with Your new device.
-But, unfortunately, the final result is the same - BIOS cannot load GRUB
-and any other boot loader from Your new SEAGATE drive => You cannot boot
-anything directly from such device.
+------=_NextPart_001_000C_01CE0A08.E31FA0C0
+Content-Type: text/plain;
+	charset="utf-8"
+Content-Transfer-Encoding: base64
 
-There is no (easy) solution for such situation - it looks to be similar
-situation like e.g. if You want boot from CD on some very old machine
-where BIOS is able to boot only from floppy and it doesn't support
-booting from CD...
+SGksIGhlcmXigJlzIHdoYXQgeW91IGhhdmUgdG8gZG8uDQpGaXJzdGx5LCBkb2VzIHlvdXIgQklP
+UyBzdXBwb3J0IFVTQiAyLjAgb3IgMS4wIHN1cHBvcnQ/DQpTZWNvbmRseSwgaXMgeW91ciBVU0Ig
+cG9ydCBhIFVTQjIuMC8zLjAgcG9ydD8gSWYgc28sIHRoYW4gdGhlcmXigJlzIGEgcHJvYmxlbSB3
+aXRoIHlvdXIgbW90aGVyYm9hcmQuIElmIGl0cyBub3QgYSBVU0IgMi4wLzMuMCBwb3J0LCB0aGVu
+IHRoYXTigJlzIHlvdXIgcHJvYmxlbS4gSWYgaXTigJlzIGEgVVNCMy4wIHBvcnQsIGdvIGluIHlv
+dXIgQklPUyBhbmQgbG9vayBmb3IgdmlydHVhbCBVU0IgU3VwcG9ydCBvciBzb21ldGhpbmcgbGlr
+ZSB0aGF0IGluIGFkdmFuY2VkIG9yIGJvb3QuIElmIHRoYXTigJlzIGRpc2FibGVkIHByZXNzIHRo
+ZSBrZXkgdG8gY2hhbmdlIHZhbHVlcyB1cCwgZWl0aGVyIGY1b3IgZjYsIGY3LCBvciBmOCwgb3Ig
+d2hhdGV2ZXIgaXQgaXMsIHRoZW4gZ28gdG8gZXhpdCBvciBqdXN0IHByZXNzIGYxMC4gQXQgdGhl
+IHByb21wdCwgYXJyb3cgZG93biB0byB5ZXMgYW5kIHByZXNzIGVudGVyLiBJZiBmMTAgZG9lc27i
+gJl0IHdvcmssIGluIGV4aXQgY2hvc2UgZXhpdCBhbmQgc2F2ZSBjaGFuZ2VzIGFuZCBzZWxlY3Qg
+eWVzIHRoZW4gcHJlc3MgZW50ZXIu
 
-Possibly You can use some additional small USB flash disc connected to
-USB port where it can be handled by BIOS. Install GRUB manually on this
-additional device together with copy of linux and initrd images from
-SEAGATE Expansion, properly modify grub.cfg and boot Linux kernel from
-it. I am afraid there is no better way. :-(
+------=_NextPart_001_000C_01CE0A08.E31FA0C0
+Content-Type: text/html;
+	charset="utf-8"
+Content-Transfer-Encoding: base64
 
-2.
-Maybe is better to use GRUB BugTracker for such things, this case looks
-more like bug report than developer's talk.. :-)
+PEhUTUw+PEhFQUQ+PC9IRUFEPg0KPEJPRFkgZGlyPWx0cj4NCjxESVYgZGlyPWx0cj4NCjxESVYg
+c3R5bGU9IkZPTlQtRkFNSUxZOiAnQ2FsaWJyaSc7IENPTE9SOiAjMDAwMDAwOyBGT05ULVNJWkU6
+IDEycHQiPg0KPERJVj5IaSwgaGVyZeKAmXMgd2hhdCB5b3UgaGF2ZSB0byBkby48L0RJVj4NCjxE
+SVYgc3R5bGU9IkZPTlQtRkFNSUxZOiAnQ2FsaWJyaSc7IENPTE9SOiAjMDAwMDAwOyBGT05ULVNJ
+WkU6IDEycHQiPkZpcnN0bHksIA0KZG9lcyB5b3VyIEJJT1Mgc3VwcG9ydCBVU0IgMi4wIG9yIDEu
+MCBzdXBwb3J0PzwvRElWPg0KPERJViBzdHlsZT0iRk9OVC1GQU1JTFk6ICdDYWxpYnJpJzsgQ09M
+T1I6ICMwMDAwMDA7IEZPTlQtU0laRTogMTJwdCI+U2Vjb25kbHksIA0KaXMgeW91ciBVU0IgcG9y
+dCBhIFVTQjIuMC8zLjAgcG9ydD8gSWYgc28sIHRoYW4gdGhlcmXigJlzIGEgcHJvYmxlbSB3aXRo
+IHlvdXIgDQptb3RoZXJib2FyZC4gSWYgaXRzIG5vdCBhIFVTQiAyLjAvMy4wIHBvcnQsIHRoZW4g
+dGhhdOKAmXMgeW91ciBwcm9ibGVtLiBJZiBpdOKAmXMgYSANClVTQjMuMCBwb3J0LCBnbyBpbiB5
+b3VyIEJJT1MgYW5kIGxvb2sgZm9yIHZpcnR1YWwgVVNCIFN1cHBvcnQgb3Igc29tZXRoaW5nIGxp
+a2UgDQp0aGF0IGluIGFkdmFuY2VkIG9yIGJvb3QuIElmIHRoYXTigJlzIGRpc2FibGVkIHByZXNz
+IHRoZSBrZXkgdG8gY2hhbmdlIHZhbHVlcyB1cCwgDQplaXRoZXIgZjVvciBmNiwgZjcsIG9yIGY4
+LCBvciB3aGF0ZXZlciBpdCBpcywgdGhlbiBnbyB0byBleGl0IG9yIGp1c3QgcHJlc3MgZjEwLiAN
+CkF0IHRoZSBwcm9tcHQsIGFycm93IGRvd24gdG8geWVzIGFuZCBwcmVzcyBlbnRlci4gSWYgZjEw
+IGRvZXNu4oCZdCB3b3JrLCBpbiBleGl0IA0KY2hvc2UgZXhpdCBhbmQgc2F2ZSBjaGFuZ2VzIGFu
+ZCBzZWxlY3QgeWVzIHRoZW4gcHJlc3MgDQplbnRlci48L0RJVj48L0RJVj48L0RJVj48L0JPRFk+
+PC9IVE1MPg0K
 
-BR,
-Ales
+------=_NextPart_001_000C_01CE0A08.E31FA0C0--
 
-Bob Lemar wrote:
-> Hi, guys
-> 
-> I got new SEAGATE Expansion USB 3.0 and want to boot linux from it.
-> 
-> I have successfully booted various linuxes before with different
-> loaders from USB thumb flashes. But I cannot do it with this external
-> drive.
-> 
-> There are three problems: USB3, 4K sectors and >2TB.
-> 
-> I try grub2 (fedora 17). Grub2 doesn't power on external USB drive.
-> The drive is spinning up only after some OS is starting to load after
-> grub2. So grub2 and BIOS don't see external HDD.
-> 
-> 
-> Can someone point me out:
-> 
-> 1. either how to turn on external USB3 driver while computer is in grub2?
-> 
-> 2. or how to load OS with kexec from external USB3 4K sector drive
-> (from OS which is located at internal HDD)?
-> 
-> --
-> Best regards, Bob
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+------=_NextPart_000_000B_01CE0A08.E31FA0C0
+Content-Type: text/x-vcard;
+	name="Ethin Probst.vcf"
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: attachment;
+	filename="Ethin Probst.vcf"
 
+BEGIN:VCARD
+VERSION:2.1
+N:Probst;Ethin
+FN:Ethin Probst
+TEL;CELL;VOICE:17015090166
+ADR;HOME:;;1311 golden valley lane;Minot;ND;58701;United States
+LABEL;HOME;ENCODING=3DQUOTED-PRINTABLE:1311 golden valley =
+lane=3D0D=3D0AMinot, ND 58701=3D0D=3D0AUnited States
+BDAY:19110420
+X-WAB-WEDDING_ANNIVERSARY:19110417
+EMAIL;PREF;INTERNET:ethinwoolf09@hotmail.com
+REV:20130213T224052Z
+END:VCARD
+
+------=_NextPart_000_000B_01CE0A08.E31FA0C0--
 
 
