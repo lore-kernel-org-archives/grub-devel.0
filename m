@@ -1,52 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1U613H-0000OM-1y
-	for mharc-grub-devel@gnu.org; Thu, 14 Feb 2013 10:48:47 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:33638)
+	id 1U64I3-0005iW-Oo
+	for mharc-grub-devel@gnu.org; Thu, 14 Feb 2013 14:16:15 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:60804)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1U6139-0000Mv-GZ
-	for grub-devel@gnu.org; Thu, 14 Feb 2013 10:48:45 -0500
+	(envelope-from <psusi@ubuntu.com>) id 1U64Hz-0005gt-KQ
+	for grub-devel@gnu.org; Thu, 14 Feb 2013 14:16:14 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1U6133-00055r-5u
-	for grub-devel@gnu.org; Thu, 14 Feb 2013 10:48:39 -0500
-Received: from mail-wi0-f174.google.com ([209.85.212.174]:40159)
+	(envelope-from <psusi@ubuntu.com>) id 1U64Hu-0007pO-Ri
+	for grub-devel@gnu.org; Thu, 14 Feb 2013 14:16:11 -0500
+Received: from cdptpa-omtalb.mail.rr.com ([75.180.132.120]:48781)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1U6132-00055c-SF
-	for grub-devel@gnu.org; Thu, 14 Feb 2013 10:48:33 -0500
-Received: by mail-wi0-f174.google.com with SMTP id hi8so20357wib.13
-	for <grub-devel@gnu.org>; Thu, 14 Feb 2013 07:48:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=x-received:message-id:date:from:user-agent:mime-version:to:subject
-	:references:in-reply-to:x-enigmail-version:content-type;
-	bh=mIELEY5DKXypccH+1LtHUG1RGAe3RRKX5I9HzjLiDag=;
-	b=tWAo+za+fHiqqAvi/5k8eik+nBCk2wbRD6VS5pDaGGgK0qF0bR0GIjZBI9m0ECx8fM
-	jZvkxuAK+CZE78cqJg+ermner0uEkUQv83+DbGhilDGydpYlrBDRPOKLSLCh8WQbvMJK
-	7Cdr4mFmkKNx/J1CIHZiQ60AsnJV3XhKik1wObQ39vEJJPn+lv8s9lQa72vGCTM4lWIm
-	OTYTwWi7ZdBdJsxcwIMAHEd9yfh+U1EJhMvjX+eU9hl/o2irxlE0g4iSuyG86KPAFPVB
-	sQMEK2CIP23dbO4RTUtGBJO03XvJVwj1zYPJbwMND16hFUIUOMqtQ9P/JNXENB90ke7G
-	ixzQ==
-X-Received: by 10.194.122.131 with SMTP id ls3mr46739588wjb.55.1360856911213; 
-	Thu, 14 Feb 2013 07:48:31 -0800 (PST)
-Received: from debian.x201.phnet ([217.193.148.98])
-	by mx.google.com with ESMTPS id q13sm611941wie.0.2013.02.14.07.48.29
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Thu, 14 Feb 2013 07:48:30 -0800 (PST)
-Message-ID: <511D073D.2040005@gmail.com>
-Date: Thu, 14 Feb 2013 16:48:13 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:10.0.12) Gecko/20130116 Icedove/10.0.12
+	(envelope-from <psusi@ubuntu.com>) id 1U5zx5-0003Fz-53
+	for grub-devel@gnu.org; Thu, 14 Feb 2013 09:38:19 -0500
+X-Authority-Analysis: v=2.0 cv=R9WB6KtX c=1 sm=0 a=/DbS/tiKggfTkRRHPZEB4g==:17
+	a=Qsx_du5GiBkA:10 a=qvxnG7FKX0EA:10 a=S1A5HrydsesA:10
+	a=8nJEP1OIZ-IA:10 a=fxJcL_dCAAAA:8 a=zRB_BeqRzPwA:10
+	a=QfKxxUxMAAAA:8 a=Z_1S6s8LqTZBCHfUpKcA:9 a=wPNLvfGTeEIA:10
+	a=/DbS/tiKggfTkRRHPZEB4g==:117
+X-Cloudmark-Score: 0
+X-Authenticated-User: 
+X-Originating-IP: 67.78.168.186
+Received: from [67.78.168.186] ([67.78.168.186:49432] helo=[10.1.1.235])
+	by cdptpa-oedge02.mail.rr.com (envelope-from <psusi@ubuntu.com>)
+	(ecelerity 2.2.3.46 r()) with ESMTP
+	id 83/FA-22260-9D6FC115; Thu, 14 Feb 2013 14:38:18 +0000
+Message-ID: <511CF6D9.3080406@ubuntu.com>
+Date: Thu, 14 Feb 2013 09:38:17 -0500
+From: Phillip Susi <psusi@ubuntu.com>
+User-Agent: Mozilla/5.0 (Windows NT 6.1;
+	rv:17.0) Gecko/20130107 Thunderbird/17.0.2
 MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: Everything and the kitchen sink
-References: <511CFD54.1050401@ubuntu.com>
-In-Reply-To: <511CFD54.1050401@ubuntu.com>
-X-Enigmail-Version: 1.4.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig32363493293E888B7A8F097A"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
-X-Received-From: 209.85.212.174
+Subject: Re: Hardening the LVM support
+References: <5107992E.60307@redhat.com>
+In-Reply-To: <5107992E.60307@redhat.com>
+X-Enigmail-Version: 1.5
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 75.180.132.120
+Cc: Peter Rajnoha <prajnoha@redhat.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -59,53 +53,87 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 14 Feb 2013 15:48:45 -0000
+X-List-Received-Date: Thu, 14 Feb 2013 19:16:14 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig32363493293E888B7A8F097A
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA1
 
-On 14.02.2013 16:05, Phillip Susi wrote:
+On 1/29/2013 4:41 AM, Peter Rajnoha wrote:
+> Currently, the lvm module seems to recognize striped/linear, raid
+> and mirror segment types. As I was looking at the code, I noticed a
+> few things that would require looking at. Most notably, it's about
+> LVM metadata handling where the parser used in the grub module can
+> handle only a subset of what the LVM metadata parser can recognize
+> and digest. If any changes are made in the LVM, this could end up
+> with errors on the grub module side as a consequence and thus
+> causing inability to boot such a system. The possible problems that
+> might appear is about handling whitespaces, metadata field order
+> processing (the grub module seems to be expecting the fields to be
+> in one concrete order which might not be the case all the time),
+> also there's missing checksumming (to check whether metadata are
+> not corrupted in some way) or processing any new flags we might add
+> and which might be usefull when processing such devices and which
+> might help grub to process the metadata in a more reliable and
+> effective way.
+> 
+> So the question is whether you are OK with reviewing this code with
+> us thouroughly and then doing all the necessary changes that would
+> make this solution more robust and error-prone?
 
-> I recently had an incident that reminded me that while the grub rescue
-> shell is better than nothing when there's a problem, it often isn't
-> enough to troubleshoot and work around the error.  These days most
-> disks start the first partition at 1 MiB, so there is no need to keep
-> the core.img slim and trim, so it would be really nice to throw all of
-> the modules in there, so you can have a fully functional grub to help
-> troubleshoot when things go wrong.
->=20
-> Now I realize that I can manually build a ramdisk image to contain all
-> modules, and pass that to grub-mkimage, but then as soon as grub is
-> updated, and grub-install is re-run automatically, my changes would be
-> wiped out.
->=20
-> So I think what needs to happen is for grub-install to grow an
-> --everything option where it would build the ramdisk and attach it
-> automatically.  Additionally there needs to be a conf file or
-> something where this could be enabled so that it will be applied when
-> grub is updated.  It may also be nice to have this enabled by default
-> when the embed area is detected to be large enough.
->=20
-> Thoughts?
+I'm sure a patch would be welcome.
 
-GRUB diskboot.S runs in real mode. No way it can load more than ~512K
+> Now, for starters, thinking about the metadata parser and all the
+> checks needed, we would like to provide a simple library that grub
+> could use/link with. Such a solution would remove the duplication
+> of the work done on these parts and we will always have the proper
+> code to reflect any changes done in the LVM code or any
+> enhancements we might come up with and that grub can directly make
+> use of through the interface we would provide (and its use won't be
+> bound to grub only, it could be reused in other projects as well).
 
+I think this might be a bit overkill.  The code to parse the metadata
+isn't complex, and isn't really likely to change, so it's probably not
+worth making a library for.  It may be nice though to make sure it is
+just a straight copy of the code from lvm to the grub module, so that
+if there are changes in the future, the same patch can be applied to grub.
 
---------------enig32363493293E888B7A8F097A
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+> An alternative solution might be for the grub to export an
+> interface for creating modules "externally" so LVM upstream can
+> make use of that and provide the module based on this interface. As
+> it seems there's no support for this in grub yet (the modules are
+> all created directly by grub team), is there any plan for
+> supporting externally built modules in the future, if possible at
+> all?
+
+The ABI is not fixed so no, it is not possible to create an external
+module since any time you build a new version of the kernel, it may
+break the ability to load such a module.
+
+> The aim is simply to move the responsibility for the LVM metadata
+> parsing and checking to LVM directly so LVM would maintain that and
+> take full responsibility for it. At the moment, it seems the first
+> suggestion would work the best (LVM team providing the interface
+> for processing LVM volumes and then the lvm grub module linking
+> with this interface).
+
+Parsing the metadata and "processing" the volumes are two different
+things.  LVM is going to be using all sorts of LVM only code to
+manipulate device-mapper and handle things like merging snapshots.
+None of this applies to grub.  Once the metadata is parsed, grub just
+sets up diskfilter structures to identify the mapping between logical
+and physical sectors.
+
 
 -----BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.12 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+Version: GnuPG v2.0.17 (MingW32)
+Comment: Using GnuPG with Thunderbird - http://www.enigmail.net/
 
-iF4EAREKAAYFAlEdB0QACgkQNak7dOguQgmfMQD/ZQH5KaOYZKjhc9BxJBVRJWWh
-Bv5vSngdEOSBu8LD/nsBAJuvdL3Exu1RmMoWR2adterJ05aFbzcUVSClFj6E3bNf
-=RecX
+iQEcBAEBAgAGBQJRHPbZAAoJEJrBOlT6nu75d98H/0t4Z9hClsdHXIrlzWxma94f
+sy00+St3HpJLVluYhDoZVds38CKT0rB0O00652pWKYT3eQLDVPKPCissv7t6pgdq
+HeZcbSNIS/6IXxmRemuikkL69PJkeZ9NCnhYEvc+X7Hc7JIAPljr0KHVe2QoB0VW
+IL2xyXz/Z3sTYXJcJ8iJIMMg3yaaGBRNTr6RVo4nvYYqJ5nWBHcYNUCbp4Wia5vd
+sLqotzYHcjamMNei8xj20QThXZ7hqfWNqrg+DtW2XAckxn9ATpJusU68WupfYNPA
+rgOMs15n9YUgm/a+xenEpolN/wFgbLH5arhDN9okUUL6gBSbaSakBfDj008b+pc=
+=YdJT
 -----END PGP SIGNATURE-----
-
---------------enig32363493293E888B7A8F097A--
 
