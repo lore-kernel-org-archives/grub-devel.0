@@ -1,48 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1U7BKo-0007XR-Bu
-	for mharc-grub-devel@gnu.org; Sun, 17 Feb 2013 15:59:42 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:56938)
+	id 1U7Srk-0005Vf-PJ
+	for mharc-grub-devel@gnu.org; Mon, 18 Feb 2013 10:42:52 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:57497)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <gnutoo@no-log.org>) id 1U7BDv-0006UK-0v
-	for grub-devel@gnu.org; Sun, 17 Feb 2013 15:52:36 -0500
+	(envelope-from <martin.wilck@ts.fujitsu.com>) id 1U7Srf-0005UM-Ry
+	for grub-devel@gnu.org; Mon, 18 Feb 2013 10:42:50 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <gnutoo@no-log.org>) id 1U7BDt-0004Vv-Qz
-	for grub-devel@gnu.org; Sun, 17 Feb 2013 15:52:34 -0500
-Received: from 6.mo5.mail-out.ovh.net ([178.32.119.138]:49321
-	helo=mo5.mail-out.ovh.net) by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <gnutoo@no-log.org>) id 1U7BDt-0004Vi-Gw
-	for grub-devel@gnu.org; Sun, 17 Feb 2013 15:52:33 -0500
-Received: from mail98.ha.ovh.net (b9.ovh.net [213.186.33.59])
-	by mo5.mail-out.ovh.net (Postfix) with SMTP id 0310CFFACFD
-	for <grub-devel@gnu.org>; Sun, 17 Feb 2013 22:03:12 +0100 (CET)
-Received: from b0.ovh.net (HELO queueout) (213.186.33.50)
-	by b0.ovh.net with SMTP; 17 Feb 2013 22:52:31 +0200
-Received: from host99-45-dynamic.117-80-r.retail.telecomitalia.it (HELO
-	m4a785t-m.gnutoo.workgroup) (denis%eukrea.com@80.117.45.99)
-	by ns0.ovh.net with SMTP; 17 Feb 2013 22:52:30 +0200
-Date: Sun, 17 Feb 2013 21:52:09 +0100
-From: Denis 'GNUtoo' Carikli <GNUtoo@no-log.org>
+	(envelope-from <martin.wilck@ts.fujitsu.com>) id 1U7SrW-0002Yd-1C
+	for grub-devel@gnu.org; Mon, 18 Feb 2013 10:42:47 -0500
+Received: from dgate10.ts.fujitsu.com ([80.70.172.49]:2099)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <martin.wilck@ts.fujitsu.com>) id 1U7SrV-0002XU-Lw
+	for grub-devel@gnu.org; Mon, 18 Feb 2013 10:42:37 -0500
+DomainKey-Signature: s=s1536a; d=ts.fujitsu.com; c=nofws; q=dns;
+	h=X-SBRSScore:X-IronPort-AV:Received:X-IronPort-AV:
+	Received:Message-ID:Date:From:Organization:User-Agent:
+	MIME-Version:To:Subject:References:In-Reply-To:
+	X-Enigmail-Version:Content-Type:Content-Transfer-Encoding;
+	b=iQzD9/+xfi/JZaEtuatNzhynIxN4cBfYTF1BOhPt1j+9uMMceakwbcbu
+	qfvVJ3xmOKdsVXEtcmIZ+fosEQnE0W52rYzGvzHENiEE3tCJggj8HE87u
+	G1DfSzWtkVMj4hvNCcRjGgtYsgD8r9d6EguF4YUDlVBA0hcQgDUW4eE0w
+	7VGmAHaT05FXgilGjVxuBxtAgMKkK+g2foFlUQSuu5mTgelXktsHCvyb5
+	R39AkVqLLD12oPYOaLE95UhVeX498;
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
+	d=ts.fujitsu.com; i=@ts.fujitsu.com; q=dns/txt;
+	s=s1536b; t=1361202157; x=1392738157;
+	h=message-id:date:from:mime-version:to:subject:references:
+	in-reply-to:content-transfer-encoding;
+	bh=4EWgXUXJhX05qPhZClQwbIdBujUexxrWSkEQVfcQoCU=;
+	b=juNkCY8j3abALj9Nr1SG11kfxxpZ7ndsaJdLYEOpJREyBZsStbUjwlOj
+	Qbq/VOxxsbTPxG5mEPsmJNFhus/48ckcwiIKze1QxM1t0zZF7FdXY/5k1
+	Q9G5zStneqHm+dTmgL5fZmYxybA8/km3DfKLstmHp2gnJWO/Gm2whPNTJ
+	SlT8gjVfFj1f7opQAlOjD1auv8JbByMtgbj5KcPmR/TkX9Fq71j32k1qI
+	qBE5feXHdJ9gjUOETWiq7T6RpRN/Q;
+X-SBRSScore: None
+X-IronPort-AV: E=Sophos;i="4.84,688,1355094000"; d="scan'208";a="137270803"
+Received: from unknown (HELO abgdgate60u.abg.fsc.net) ([172.25.138.90])
+	by dgate10u.abg.fsc.net with ESMTP; 18 Feb 2013 16:42:34 +0100
+X-IronPort-AV: E=Sophos;i="4.84,688,1355094000"; d="scan'208";a="54937413"
+Received: from unknown (HELO cooper.psw.pdbps.fsc.net) ([172.25.253.64])
+	by abgdgate60u.abg.fsc.net with ESMTP; 18 Feb 2013 16:42:34 +0100
+Message-ID: <51224BE9.2020707@ts.fujitsu.com>
+Date: Mon, 18 Feb 2013 16:42:33 +0100
+From: Martin Wilck <martin.wilck@ts.fujitsu.com>
+Organization: Fujitsu Technology Solutions
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:17.0) Gecko/20130110 Thunderbird/17.0.2
+MIME-Version: 1.0
 To: grub-devel@gnu.org
-X-Ovh-Mailout: 178.32.228.5 (mo5.mail-out.ovh.net)
-Subject: [MERGE] * grub-core/Makefile.core.def: permit to build linux16 for
-	coreboot.
-Message-ID: <20130217215209.24c80653@m4a785t-m.gnutoo.workgroup>
-X-Mailer: Claws Mail 3.9.0 (GTK+ 2.24.15; i686-pc-linux-gnu)
-Mime-Version: 1.0
-Content-Type: multipart/mixed; boundary="MP_/DA+BU9AbemakpuQ=pUafKte"
-X-Ovh-Tracer-Id: 4831799451027603086
-X-Ovh-Remote: 80.117.45.99 (host99-45-dynamic.117-80-r.retail.telecomitalia.it)
-X-Ovh-Local: 213.186.33.20 (ns0.ovh.net)
-X-OVH-SPAMSTATE: OK
-X-OVH-SPAMSCORE: 0
-X-OVH-SPAMCAUSE: gggruggvucftvghtrhhoucdtuddrfeeitddrfeduucetufdoteggodetrfcurfhrohhfihhlvgemucfqggfjnecuuegrihhlohhuthemuceftddtnecu
-X-VR-SPAMSTATE: OK
-X-VR-SPAMSCORE: 0
-X-VR-SPAMCAUSE: gggruggvucftvghtrhhoucdtuddrfeeitddrfeduucetufdoteggodetrfcurfhrohhfihhlvgemucfqggfjnecuuegrihhlohhuthemuceftddtnecu
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
-	timestamps) [generic]
-X-Received-From: 178.32.119.138
-X-Mailman-Approved-At: Sun, 17 Feb 2013 15:59:40 -0500
+Subject: Re: GRUB and the risk of block list corruption in extX
+References: <51138645.4050405@ts.fujitsu.com>
+	<CAEaD8JPvEzCy=msDCzezzAn25Nc-n6cLfSTU2Jao1z2MS3UbmA@mail.gmail.com>
+	<51153345.2020509@ts.fujitsu.com>
+	<20130208184239.GA20462@csclub.uwaterloo.ca>
+In-Reply-To: <20130208184239.GA20462@csclub.uwaterloo.ca>
+X-Enigmail-Version: 1.5.0
+Content-Type: text/plain; charset=ISO-8859-15
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 80.70.172.49
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -55,71 +72,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 17 Feb 2013 20:52:36 -0000
+X-List-Received-Date: Mon, 18 Feb 2013 15:42:51 -0000
 
---MP_/DA+BU9AbemakpuQ=pUafKte
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+On 02/08/2013 07:42 PM, Lennart Sorensen wrote:
 
-Hi,
+> Of course the block list breaks if the file in the filesystem is modified
+> or moved without updating the block list, which used to break lilo all the
+> time whenever one forgot to run the lilo command after making a change.
 
-Here's a small change for enabling the linux16 command(needed for ipxe)
-with the coreboot target.
+True. lilo accessed the conf file itself via block list, IIRC.  The conf
+file is typically changed often. GRUB's "core.img", on the contrary,
+tends to be pretty static. Moreover, it's usually created using
+grub2-install, which runs grub-setup anyway after core.img is rewritten
+(thus recreating the block list if necessary).
 
-As stated in the commit message linux16 doesn't work yet.
+> Sure grub 0.9x was a bit less fragile than lilo, but block lists for
+> files that could potentially be changed is fragile.
 
-Denis.
---MP_/DA+BU9AbemakpuQ=pUafKte
-Content-Type: text/x-patch
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename=grub-4695.patch
+"files that could potentially be changed" is important here. As long as
+"core.img" itself isn't touched, the risk of the block list being
+corrupted is very small; at least that's what the ext4 developers said
+on the parallel thread on ext4-devel. The risk can be further reduced
+with "chattr +i core.img". Grub 0.9x' stage1_5_* files are 100% static,
+and thus practically safe.
 
-# Bazaar merge directive format 2 (Bazaar 0.90)
-# revision_id: gnutoo@no-log.org-20130217204650-bshkr0dhq5paqdwr
-# target_branch: http://bzr.savannah.gnu.org/r/grub/trunk/grub/
-# testament_sha1: 53580e95df91a29167d3b8747810d6e53a1c7029
-# timestamp: 2013-02-17 21:50:09 +0100
-# base_revision_id: phcoder@gmail.com-20130206163729-9hvyp8zymvilwmao
-# 
-# Begin patch
-=== modified file 'grub-core/Makefile.core.def'
---- grub-core/Makefile.core.def	2013-02-01 20:49:29 +0000
-+++ grub-core/Makefile.core.def	2013-02-17 20:46:50 +0000
-@@ -1384,9 +1384,10 @@
- 
- module = {
-   name = linux16;
--  i386_pc = loader/i386/pc/linux.c;
--  i386_pc = lib/cmdline.c;
-+  common = loader/i386/pc/linux.c;
-+  common = lib/cmdline.c;
-   enable = i386_pc;
-+  enable = i386_coreboot;
- };
- 
- module = {
+> Embedding enough of grub in the first track or a boot partition (as EFI
+> systems support, as do a number of non x86 architectures) gives a much
+> more reliable system since it can read anything else it needs using the
+> filesystem and hence doesn't break if files are changed.
 
-# Begin bundle
-IyBCYXphYXIgcmV2aXNpb24gYnVuZGxlIHY0CiMKQlpoOTFBWSZTWSkyhLgAAZRfgAAQUPP//16D
-AgC/7//wUAP+5123Y3Gjm7bNwSiJMGjUNGRqeU9CaniZhU2gnqMgkoTTU2jQ1PUyYUanqAHqD1DQ
-AEoIJoamqfkap7JNTxIPUAyHqMgGA0AAA0AAAAAASSQ0TCbQptMjU0NAaDTRoA2fC8bhDiaK2fHa
-rq7paUDYZpWjvHOHsvj+fbuezMuNv2Tj5SsV1ORFoOz+Fg/Ds+uXccKt42x7beftletHa5oXZ1Zt
-VJKV32ylB6rr6vvvzo+CMqFd2Cmk9k7DYp+Q7C2CAvK2ckvvPXYfLzxG/3YGrUZglk3DC51OrL/f
-SwRV2a4REg+ipPruB1EPcFFEUvcSqy4gyYxvLvSJHJEaBGOWcf0VE9eEIbqz0e+X6gzRHCClog+X
-EehWmz/MW8tS9cMR4u2ZnwNzBXwics7mbsVGCNxWOS0zZEpfYRJpXZQHN/8nAQW0phvjri2SmCbi
-o8Rgwopxg696zlrtZMJmLsQjO9tJS/NYlMP5xtVZqpzhE8x+xZ3Wjx0Nhjk0e8LRRpJUkrY2u0x6
-k4V3swrMAHIbT2YTwvTyFXTx8Ly7B0HFo1XsXjwurlSLiOp1UqGwaX1GJlS041yd1xrQx+K/mSbp
-z6cJsem3X5YtJ1zYmyQBpLEmE4rl1Xj9RUfS1deanHxn1yDciRuVFPmHfBl3c76JPBXRplQwygOO
-1oecf5Iy3pUTTbA9gl/pk12i6LyzJMJeqHhtAp7fmXZ83MiYcxZ8on0nG8SHchRZD1K5DsPO5K3e
-SP7Y4XbJl6WhOFLz1aVN/0rcru+nqyxmZ2LnBNeucMQ9Fx6w2FudOUX1dxp9RUOe+bvpzDUWCLuv
-DAw0WbSdksgcJjXytsbnXRcHubtcr8Vm8ML7KfP7kMUVIXpXtYGeXWu03VPHBIjM/laMGa8OPIzb
-KlvjLTOe8RqjsVL4FoE1Ii80PsMTEWGNb9JYGJrCSIWQqiVQDLfmLKqrHtbv3ppqiTmDZih21PKD
-tCmH05ar47wlsnB20jmxg2cuDLcJ6cGkJgc0He5iMiks9OLpWQbU2o0SZZaxbh2C/2qiupKPOJLO
-5PRzctpYeCUsINVzEUnfIkhBcY96IqDqlDEUQtmwmMkupyV5oDRcVrCRLzHpSFIbqUGROX5NqDKw
-XdLeCndBTPJmNWStmLZrF4PO2D7Kw3lxdn0E0E2lnc6uOzdBGR1BQ0VEhFCzpUiiT75OD74bOEKi
-y5ChhpAp0bLA2rXISgNYnLGiTQwMbFZvnpgRO4EI3U0FjEsk9BGv+0TThQD2VWmIgFrG8hKY3NE5
-KnWdiXJUFNaRmqlGPEp6juyi2uTGkKCOo6JcUpBWSYp/xdyRThQkCkyhLgA=
+I understand that, but sometimes it's just not enough.
 
---MP_/DA+BU9AbemakpuQ=pUafKte--
+Martin
+
+-- 
+Dr. Martin Wilck
+PRIMERGY System Software Engineer
+x86 Server Engineering
+
+FUJITSU
+Fujitsu Technology Solutions GmbH
+Heinz-Nixdorf-Ring 1
+33106 Paderborn, Germany
+Phone:			++49 5251 525 2796
+Fax:			++49 5251 525 2820
+Email:			martin.wilck@ts.fujitsu.com
+Internet:		http://ts.fujitsu.com
+Company Details:	http://ts.fujitsu.com/imprint
 
