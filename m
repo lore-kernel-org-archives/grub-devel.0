@@ -1,47 +1,47 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1U7Srk-0005Vf-PJ
-	for mharc-grub-devel@gnu.org; Mon, 18 Feb 2013 10:42:52 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:57497)
+	id 1U7V6L-0000hr-Cd
+	for mharc-grub-devel@gnu.org; Mon, 18 Feb 2013 13:06:05 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:59656)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <martin.wilck@ts.fujitsu.com>) id 1U7Srf-0005UM-Ry
-	for grub-devel@gnu.org; Mon, 18 Feb 2013 10:42:50 -0500
+	(envelope-from <martin.wilck@ts.fujitsu.com>) id 1U7UKj-0002LJ-Co
+	for grub-devel@gnu.org; Mon, 18 Feb 2013 12:16:58 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <martin.wilck@ts.fujitsu.com>) id 1U7SrW-0002Yd-1C
-	for grub-devel@gnu.org; Mon, 18 Feb 2013 10:42:47 -0500
-Received: from dgate10.ts.fujitsu.com ([80.70.172.49]:2099)
+	(envelope-from <martin.wilck@ts.fujitsu.com>) id 1U7UKf-0005m2-PP
+	for grub-devel@gnu.org; Mon, 18 Feb 2013 12:16:53 -0500
+Received: from dgate10.ts.fujitsu.com ([80.70.172.49]:48773)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <martin.wilck@ts.fujitsu.com>) id 1U7SrV-0002XU-Lw
-	for grub-devel@gnu.org; Mon, 18 Feb 2013 10:42:37 -0500
+	(envelope-from <martin.wilck@ts.fujitsu.com>) id 1U7UKf-0005lW-Fa
+	for grub-devel@gnu.org; Mon, 18 Feb 2013 12:16:49 -0500
 DomainKey-Signature: s=s1536a; d=ts.fujitsu.com; c=nofws; q=dns;
 	h=X-SBRSScore:X-IronPort-AV:Received:X-IronPort-AV:
 	Received:Message-ID:Date:From:Organization:User-Agent:
 	MIME-Version:To:Subject:References:In-Reply-To:
 	X-Enigmail-Version:Content-Type:Content-Transfer-Encoding;
-	b=iQzD9/+xfi/JZaEtuatNzhynIxN4cBfYTF1BOhPt1j+9uMMceakwbcbu
-	qfvVJ3xmOKdsVXEtcmIZ+fosEQnE0W52rYzGvzHENiEE3tCJggj8HE87u
-	G1DfSzWtkVMj4hvNCcRjGgtYsgD8r9d6EguF4YUDlVBA0hcQgDUW4eE0w
-	7VGmAHaT05FXgilGjVxuBxtAgMKkK+g2foFlUQSuu5mTgelXktsHCvyb5
-	R39AkVqLLD12oPYOaLE95UhVeX498;
+	b=gwcRB2VaAO1N8EVKwcOF02StK7pbVC9dKhkCxHSfOjHJq98OIp8HN1va
+	OKL3dyrizMiiDh648swS8oz/D93U+unCWaMiR33jF1bvzzDC5FoszdpG2
+	nu40TOSUqoUDHL4GBsOptRfu3uwiKC39URH6DOXLkoPykRsD5F4yS5Sxa
+	6I9xKQo2aneM35m6bWqm1UyTNkM6gUrOl+wi1c98Ngj/HW0F7BQ/klNW/
+	euodnAhQJ5imdqp7NJrieGn7HkBtq;
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
 	d=ts.fujitsu.com; i=@ts.fujitsu.com; q=dns/txt;
-	s=s1536b; t=1361202157; x=1392738157;
+	s=s1536b; t=1361207810; x=1392743810;
 	h=message-id:date:from:mime-version:to:subject:references:
 	in-reply-to:content-transfer-encoding;
-	bh=4EWgXUXJhX05qPhZClQwbIdBujUexxrWSkEQVfcQoCU=;
-	b=juNkCY8j3abALj9Nr1SG11kfxxpZ7ndsaJdLYEOpJREyBZsStbUjwlOj
-	Qbq/VOxxsbTPxG5mEPsmJNFhus/48ckcwiIKze1QxM1t0zZF7FdXY/5k1
-	Q9G5zStneqHm+dTmgL5fZmYxybA8/km3DfKLstmHp2gnJWO/Gm2whPNTJ
-	SlT8gjVfFj1f7opQAlOjD1auv8JbByMtgbj5KcPmR/TkX9Fq71j32k1qI
-	qBE5feXHdJ9gjUOETWiq7T6RpRN/Q;
+	bh=WXoQenWAqCUGvXwLplbR0aaFdBIx3EVXZimvFwR26wg=;
+	b=DTLdaTzL3/4oDqfx47MxDUptb9YvorDQrvJwSDyZCgcz/94NHg4iFggU
+	j5GXzOHlpIAvCXiiof/8IfppH3vyidqqyxeJf1Ws/ky/veY1r8oT01MU1
+	76A6w9szRw1eJdwp/4Zpo0BHHdx8p78pe0xAaG+L92y0Wp9xo5HyLndj8
+	r4+thSY/ODf0E9cqL3guFmprdeqH0qVLmTao1o5ODTAR0KRJe7N5ak0HK
+	oPOTCuQsSKFaf2M8qDFD+qXPf9qqE;
 X-SBRSScore: None
-X-IronPort-AV: E=Sophos;i="4.84,688,1355094000"; d="scan'208";a="137270803"
+X-IronPort-AV: E=Sophos;i="4.84,688,1355094000"; d="scan'208";a="137282032"
 Received: from unknown (HELO abgdgate60u.abg.fsc.net) ([172.25.138.90])
-	by dgate10u.abg.fsc.net with ESMTP; 18 Feb 2013 16:42:34 +0100
-X-IronPort-AV: E=Sophos;i="4.84,688,1355094000"; d="scan'208";a="54937413"
+	by dgate10u.abg.fsc.net with ESMTP; 18 Feb 2013 18:16:47 +0100
+X-IronPort-AV: E=Sophos;i="4.84,688,1355094000"; d="scan'208";a="54942421"
 Received: from unknown (HELO cooper.psw.pdbps.fsc.net) ([172.25.253.64])
-	by abgdgate60u.abg.fsc.net with ESMTP; 18 Feb 2013 16:42:34 +0100
-Message-ID: <51224BE9.2020707@ts.fujitsu.com>
-Date: Mon, 18 Feb 2013 16:42:33 +0100
+	by abgdgate60u.abg.fsc.net with ESMTP; 18 Feb 2013 18:16:47 +0100
+Message-ID: <512261FE.2090604@ts.fujitsu.com>
+Date: Mon, 18 Feb 2013 18:16:46 +0100
 From: Martin Wilck <martin.wilck@ts.fujitsu.com>
 Organization: Fujitsu Technology Solutions
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
@@ -52,8 +52,8 @@ Subject: Re: GRUB and the risk of block list corruption in extX
 References: <51138645.4050405@ts.fujitsu.com>
 	<CAEaD8JPvEzCy=msDCzezzAn25Nc-n6cLfSTU2Jao1z2MS3UbmA@mail.gmail.com>
 	<51153345.2020509@ts.fujitsu.com>
-	<20130208184239.GA20462@csclub.uwaterloo.ca>
-In-Reply-To: <20130208184239.GA20462@csclub.uwaterloo.ca>
+	<0088990F-66E5-4F51-A9C4-3BD8963A6DA0@colorremedies.com>
+In-Reply-To: <0088990F-66E5-4F51-A9C4-3BD8963A6DA0@colorremedies.com>
 X-Enigmail-Version: 1.5.0
 Content-Type: text/plain; charset=ISO-8859-15
 Content-Transfer-Encoding: 7bit
@@ -72,36 +72,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 18 Feb 2013 15:42:51 -0000
+X-List-Received-Date: Mon, 18 Feb 2013 18:06:03 -0000
 
-On 02/08/2013 07:42 PM, Lennart Sorensen wrote:
+Chris,
 
-> Of course the block list breaks if the file in the filesystem is modified
-> or moved without updating the block list, which used to break lilo all the
-> time whenever one forgot to run the lilo command after making a change.
+> Why do you specifically want a blocklist method of getting the primary bootloader to load the second? 
 
-True. lilo accessed the conf file itself via block list, IIRC.  The conf
-file is typically changed often. GRUB's "core.img", on the contrary,
-tends to be pretty static. Moreover, it's usually created using
-grub2-install, which runs grub-setup anyway after core.img is rewritten
-(thus recreating the block list if necessary).
+I may have expressed myself unclearly.
 
-> Sure grub 0.9x was a bit less fragile than lilo, but block lists for
-> files that could potentially be changed is fragile.
+What I want is the *secondary* boot loader to be able to load *its own
+code* from a partition header (e.g. ext4) using block lists. The primary
+boot loader in the setup I prefer is actually embedded in the MBR and
+thus doesn't use block lists. It will use "chainloader" command to
+access the boot sector of the secondary boot loader (well I guess that's
+also a primitve "block list" if you want to see it that way).
 
-"files that could potentially be changed" is important here. As long as
-"core.img" itself isn't touched, the risk of the block list being
-corrupted is very small; at least that's what the ext4 developers said
-on the parallel thread on ext4-devel. The risk can be further reduced
-with "chattr +i core.img". Grub 0.9x' stage1_5_* files are 100% static,
-and thus practically safe.
+> If the primary boot loader is GRUB2, it's capable of reading many
+> file systems, and then finding a distribution specific grub
+> configuration file and consuming it. Even legacy formats.
 
-> Embedding enough of grub in the first track or a boot partition (as EFI
-> systems support, as do a number of non x86 architectures) gives a much
-> more reliable system since it can read anything else it needs using the
-> filesystem and hence doesn't break if files are changed.
+Using chainloading has the advantage that the primary bootloader (it's
+indeed GRUB 0.9x in my case) doesn't have to understand the more
+advanced filesystems of newer distros. It's no problem to boot a btrfs
+distro in this way, and when Fedora 31 comes out with KlingonFS as
+default filesystem, my stupid Grub 0.9X will still be able to chainload
+it, as long as KlingonFS supports embedding a boot loader in its
+partition header. Fedora 18's GRUB2 will not be able to do that using a
+secondary "grub.cfg", unless someone backports a KlingonFS module for it
+(fortunately, GRUB2 would be able to chainload, too).
 
-I understand that, but sometimes it's just not enough.
+I like the fact that GRUB2 is able to detect foreign installations and
+offer auto-generated boot menu entries for them. But there are some
+scenarios for which the primitive chainloading mechanism is better suited.
+
+> If the enhancement in bug 886502 were to happen, would this enable your primary boot loader to find either Fedora's grub.cfg, or core.img instead of depending on a blocklist?
+> 
+> https://bugzilla.redhat.com/show_bug.cgi?id=886502
+
+As long as I install F18 on extX, yes. But as explained above, it
+wouldn't be my preferred solution.
 
 Martin
 
