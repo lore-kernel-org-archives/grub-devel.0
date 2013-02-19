@@ -1,55 +1,68 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1U7inp-0000P0-VH
-	for mharc-grub-devel@gnu.org; Tue, 19 Feb 2013 03:43:53 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:36274)
+	id 1U7irn-0001CR-Se
+	for mharc-grub-devel@gnu.org; Tue, 19 Feb 2013 03:47:59 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:37260)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mchang.novell@gmail.com>) id 1U7inm-0000O3-Rc
-	for grub-devel@gnu.org; Tue, 19 Feb 2013 03:43:52 -0500
+	(envelope-from <martin.wilck@ts.fujitsu.com>) id 1U7irg-00019B-1K
+	for grub-devel@gnu.org; Tue, 19 Feb 2013 03:47:58 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <mchang.novell@gmail.com>) id 1U7inl-0002ky-7S
-	for grub-devel@gnu.org; Tue, 19 Feb 2013 03:43:50 -0500
-Received: from mail-ie0-x229.google.com ([2607:f8b0:4001:c03::229]:46213)
+	(envelope-from <martin.wilck@ts.fujitsu.com>) id 1U7ird-0003mm-6v
+	for grub-devel@gnu.org; Tue, 19 Feb 2013 03:47:51 -0500
+Received: from dgate10.ts.fujitsu.com ([80.70.172.49]:63039)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mchang.novell@gmail.com>) id 1U7inl-0002ko-0s
-	for grub-devel@gnu.org; Tue, 19 Feb 2013 03:43:49 -0500
-Received: by mail-ie0-f169.google.com with SMTP id 13so8315149iea.0
-	for <grub-devel@gnu.org>; Tue, 19 Feb 2013 00:43:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:x-received:sender:in-reply-to:references:date
-	:x-google-sender-auth:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=e1fDeBYdZpuW41q4a4loIVWP2AJNl2E1mrv4SqFbs6s=;
-	b=MCB3Og2yc8FfVQbqE1NK+nQ+ny6F/we42doS993wKBWZyQjWBOoZw9HL7nTmyYVIsR
-	85dvjxHZCk/k+iSK+QjdIvUMK0XWRnVQDEuKu1q2i/3ULKz9cFuE5PNC8PitQS20O8Sa
-	qFBxX22IwSseARRF9o0dLBmm5MlWa/XbyAYnT1Ea+EnLQOBly+OZJuJrVqlsXCq5HFDN
-	9DUysRQlr0M++aGn/KuTWTV/M3HYXb4Wt9XrZDEKQKIlnqzNm95BXbUtCwQ0v2qtlsXC
-	u36iaJBbLRQwiAn67ss7WcVcia0tkczFKSRYxZjNumBKMBql27sDfeymwMYRt5jd6+VL
-	95Yg==
+	(envelope-from <martin.wilck@ts.fujitsu.com>) id 1U7irc-0003ma-S9
+	for grub-devel@gnu.org; Tue, 19 Feb 2013 03:47:49 -0500
+DomainKey-Signature: s=s1536a; d=ts.fujitsu.com; c=nofws; q=dns;
+	h=X-SBRSScore:X-IronPort-AV:Received:X-IronPort-AV:
+	Received:Message-ID:Date:From:Organization:User-Agent:
+	MIME-Version:To:Subject:References:In-Reply-To:
+	X-Enigmail-Version:Content-Type:Content-Transfer-Encoding;
+	b=jw+7PSyXVcLkNaDQbEauYEA+fep//EJYRLEsanjx+OcfasQA8m01pONF
+	xc13z3F+vEJfb4V7rXtFQ1K5KDGdumsVU4BGnJTbAJK8s1aSg99AWDxua
+	cqsWwyGUoxK1mLWJFgfpcmybiK/2l2UdlUXOnt0Updze3Gk/eJIu5B8a6
+	QtXpjdGFzWRTFrOo89FQLE6ZO6rJQjr9lAAcFo1Ct9yge/LdUcYkvNWew
+	kllhH/kT/HNM6cteCVpv/m1lbGXgV;
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
+	d=ts.fujitsu.com; i=@ts.fujitsu.com; q=dns/txt;
+	s=s1536b; t=1361263669; x=1392799669;
+	h=message-id:date:from:mime-version:to:subject:references:
+	in-reply-to:content-transfer-encoding;
+	bh=nzA2oVyz+CnGdcA4sYhC2XcXpDke1x764/HoF0t+Sng=;
+	b=liDbBd+hW/DXZ1DAJcJfCnzM53h/+htn29yi9jTn/UcPt5qAncrkIizZ
+	6CqBq++akVohOL5OBmPMDu62fLX6BxUksdgyNRhlYI3EJ3e+8MMiSswnn
+	yD58yLZs3eIlah8OX/V6LlSsg6fAR1ys50/QfdN3TH6y49gQkGtytZiG8
+	o5jcSG8wZOTyf7WRTmMwVYz6cQ6bWg1TI0QaMWVuC0tbYMFLhCMEMc082
+	VFp6Mcx+oeYtyWbXDqGlmYM/c+2Od;
+X-SBRSScore: None
+X-IronPort-AV: E=Sophos;i="4.84,693,1355094000"; d="scan'208";a="137327580"
+Received: from unknown (HELO abgdate50u.abg.fsc.net) ([172.25.138.66])
+	by dgate10u.abg.fsc.net with ESMTP; 19 Feb 2013 09:47:32 +0100
+X-IronPort-AV: E=Sophos;i="4.84,693,1355094000"; 
+   d="scan'208";a="4426089"
+Received: from unknown (HELO cooper.psw.pdbps.fsc.net) ([172.25.253.64])
+	by abgdate50u.abg.fsc.net with ESMTP; 19 Feb 2013 09:47:31 +0100
+Message-ID: <51233C23.1040602@ts.fujitsu.com>
+Date: Tue, 19 Feb 2013 09:47:31 +0100
+From: Martin Wilck <martin.wilck@ts.fujitsu.com>
+Organization: Fujitsu Technology Solutions
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:17.0) Gecko/20130110 Thunderbird/17.0.2
 MIME-Version: 1.0
-X-Received: by 10.50.214.67 with SMTP id ny3mr8801783igc.13.1361263427466;
-	Tue, 19 Feb 2013 00:43:47 -0800 (PST)
-Sender: mchang.novell@gmail.com
-Received: by 10.64.147.65 with HTTP; Tue, 19 Feb 2013 00:43:47 -0800 (PST)
-In-Reply-To: <6F446F2C-5CEE-4516-8F03-5B6F16AEA251@colorremedies.com>
+To: grub-devel@gnu.org
+Subject: Re: GRUB and the risk of block list corruption in extX
 References: <51138645.4050405@ts.fujitsu.com>
 	<CAEaD8JPvEzCy=msDCzezzAn25Nc-n6cLfSTU2Jao1z2MS3UbmA@mail.gmail.com>
 	<51153345.2020509@ts.fujitsu.com>
 	<0088990F-66E5-4F51-A9C4-3BD8963A6DA0@colorremedies.com>
 	<512261FE.2090604@ts.fujitsu.com>
 	<E2C68865-294D-47A5-846A-0C7CBDFBA9E5@colorremedies.com>
-	<CAA91j0XOtgcqiF2DHy9AT1tickwWLsqt2P3ayf8HSL7bxYJf8g@mail.gmail.com>
-	<6F446F2C-5CEE-4516-8F03-5B6F16AEA251@colorremedies.com>
-Date: Tue, 19 Feb 2013 16:43:47 +0800
-X-Google-Sender-Auth: j25pEgPVFE_o-G3aVy7QW6vGm14
-Message-ID: <CAOx4COVKJFX0FzEVWdj1Da7OSwU7iJ_+KtzLfZpP1+ot1EpAnA@mail.gmail.com>
-Subject: Re: GRUB and the risk of block list corruption in extX
-From: Michael Chang <mchang@suse.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2607:f8b0:4001:c03::229
+In-Reply-To: <E2C68865-294D-47A5-846A-0C7CBDFBA9E5@colorremedies.com>
+X-Enigmail-Version: 1.5.0
+Content-Type: text/plain; charset=ISO-8859-15
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 80.70.172.49
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,120 +75,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 19 Feb 2013 08:43:52 -0000
+X-List-Received-Date: Tue, 19 Feb 2013 08:47:58 -0000
 
-2013/2/19 Chris Murphy <lists@colorremedies.com>:
->
-> On Feb 18, 2013, at 10:02 PM, Andrey Borzenkov <arvidjaar@gmail.com> wrot=
-e:
->
->>
->> Chainloading is actually the only sane way to do multiboot. While it
->> may have started due to BIOS limitations, today chainloading is simply
->> passing control to another bootloader.
->
-> If a system has only linux, chain loading doesn't need to be used at all.=
- In particular if GRUB2 is employed.
->
-> The only case I know of that necessitates chain loading with GRUB2 is Win=
-dows on BIOS hardware because there isn't a GRUB boot loader to replace the=
- Windows OSLoader processes.
->
->> If you want to have "master" bootloader that loads everything else,
->> you have to ensure that when "something else" changes, it is reflected
->> in master bootloader configuration. That's unrealistic.
->
-> It's also untrue. GRUB can first load a grub.cfg pointing to the grub.cfg=
- of each distribution; those distribution specific grub.cfg's are updated b=
-y those distributions. The first grub.cfg only needs updating when a distri=
-bution is added/subtracted - which is no different than what you'd have to =
-do with the first boot loaders config if you were chain loading to a 2nd bo=
-otloader rather than to merely a configuration file.
+Chris,
 
-This is based on assumption that all foreign distribution must
-maintain a grub.cfg which is not true.  If they offer options of other
-bootloader than grub2 why bother them to maintain grub.cfg ?
+> Effectively you're asking for indefinitely supporting GRUB 0.9, by requiring other dependencies so that can happen.
 
->
->> I have test VM with Windows/Fedora/openSUSE. I installed openSUSE
->
->> after Fedora. Wanna guess if openSUSE kerenls are present in Fedora
->> grub.cfg?
->
-> The lack of cooperation on inter-distribution multiboot experience is ort=
-hogonal to chain loading.
->
->>
->>> Name something you can only do via chainloading that you cannot do by k=
-eeping a singular
->>> primary boot loader up-to-date.
+The only other dependency I am asking for is the ability for the distro
+boot loader to be installed in the root or boot partition. That's not much.
 
-Some people who use standard mbr boot code to manage their booting,.
-The reason they would like to keep that old practice is they don't
-want to bet their destiny on any primary bootloader of any
-distribution as it fails for whatever reasons would render your entire
-system un-bootable. They could still booting to other distribution via
-togging the active flag and perform the rescue of data.
+The biggest argument for Fedora not being able to do this has been the
+claimed danger of block list corruption. I started this thread in order
+to clarify what this warning about fragility actually means, and what
+the actual risk scenario is.
 
-In this case they require grub2 be chainloaded as secondary bootloader
-not the master one.
+That's the only aspect of this discussion that is worth bothering the
+GRUB developers with. The validity of my use case should be discussed
+elsewhere.
 
-Regards,
-Michael
+Martin
 
->>
->> This requires close cooperation between *all* installed OSes that is
->> simply not going to happen.
->
-> Chainloading doesn't solve this problem. You still have a primary bootloa=
-der that doesn't know anything about the 2nd, 3rd, 4th bootloaders. You sti=
-ll have to rewrite some configuration file to make it aware of the distribu=
-tion specific boot loader.
->
->>
->> Oh, and how to you add options for Windows loader to you primary grub2
->> bootloader?
->
-> Windows on BIOS does necessitate chain loading, that's its legacy.
->
->>
->>> Chainloading is a relic of BIOS limitations. It's a relic of boot secto=
-rs. That's not how things
->>> work with UEFI. The way forward is precisely the end to chainloading.
->>
->> Huh? EFI has master bootloader which *chainloads* other bootladers. If
->> anything, this is "chainloading made right".
->
->
-> OK I think that's a broad use of chain loading. UEFI defines a boot manag=
-er, which is used to choose a boot loader application, which loads a kernel=
-. In that envisioned sequence there's no actual replacement of a block of i=
-nstructions with another. The boot manager runs within UEFI, the OS loader =
-application runs along side the boot manager as part of boot services, and =
-the kernel is loaded by the OS loader into a separate area of memory too - =
-it's not wholesale replaced. So I wouldn't call it chain loading unless you=
-'re going to significantly broaden the definition of chain loading.
->
-> In the case of Fedora and Secure Boot, shim.efi loads grubx64.efi, and th=
-at might be chainloading if grubx64.efi actually replaces shim.efi. I don't=
- know if it does, it seems they'd have to be independently located in memor=
-y because shim.efi needs to confirm/deny the signed status of grubx64.efi b=
-efore it's executed.
->
-> In the case of GRUB Legacy chain loading GRUB2 or winload.exe, yeah sure =
-it's real mode so code in a 512KB is literally being replaced with read in =
-code. That's chain loading.
->
-> And in any case, UEFI doesn't rely on boot sectors, let alone block lists=
-. The one and only boot loader you choose via the boot manager is expected =
-to be capable of reading the file system that contains the kernel and initr=
-amfs.
->
->
-> Chris Murphy
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
+-- 
+Dr. Martin Wilck
+PRIMERGY System Software Engineer
+x86 Server Engineering
+
+FUJITSU
+Fujitsu Technology Solutions GmbH
+Heinz-Nixdorf-Ring 1
+33106 Paderborn, Germany
+Phone:			++49 5251 525 2796
+Fax:			++49 5251 525 2820
+Email:			martin.wilck@ts.fujitsu.com
+Internet:		http://ts.fujitsu.com
+Company Details:	http://ts.fujitsu.com/imprint
 
