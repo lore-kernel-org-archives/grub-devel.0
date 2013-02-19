@@ -1,57 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1U7jeM-0002ti-1F
-	for mharc-grub-devel@gnu.org; Tue, 19 Feb 2013 04:38:10 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:52608)
+	id 1U7kqw-0006fV-Dd
+	for mharc-grub-devel@gnu.org; Tue, 19 Feb 2013 05:55:14 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:44697)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1U7jeD-0002qn-Be
-	for grub-devel@gnu.org; Tue, 19 Feb 2013 04:38:08 -0500
+	(envelope-from <martin.wilck@ts.fujitsu.com>) id 1U7kqn-0006bF-6S
+	for grub-devel@gnu.org; Tue, 19 Feb 2013 05:55:12 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1U7jeB-0000bx-V0
-	for grub-devel@gnu.org; Tue, 19 Feb 2013 04:38:01 -0500
-Received: from mail-wg0-f48.google.com ([74.125.82.48]:55769)
+	(envelope-from <martin.wilck@ts.fujitsu.com>) id 1U7kqe-00048o-7w
+	for grub-devel@gnu.org; Tue, 19 Feb 2013 05:55:05 -0500
+Received: from dgate10.ts.fujitsu.com ([80.70.172.49]:12097)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1U7jeB-0000br-Nz
-	for grub-devel@gnu.org; Tue, 19 Feb 2013 04:37:59 -0500
-Received: by mail-wg0-f48.google.com with SMTP id 16so5347906wgi.27
-	for <grub-devel@gnu.org>; Tue, 19 Feb 2013 01:37:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=x-received:message-id:date:from:user-agent:mime-version:to:subject
-	:references:in-reply-to:x-enigmail-version:content-type;
-	bh=pRGBl8GV13eJNffUdko3GBculne16TUMZObePbTcUCQ=;
-	b=mGuzI+0uLiR7FAjQttEJXz245T/L9FPm0fmI2dkUfXJd5KZXWdgSS5vgGJ1CZ55vnU
-	4cwy1fg0GaTY7uTWDmC1WfFclKaNFeB6BfWQ8KwPpFK2RGSzaenhyrQPYYInSJoitPez
-	Zld3hMMnXBjv0sGD+Wj7kuihYVruzCy+7wU+lOO/sKZyT/VTl/wznDxNm189vAQOCOeU
-	ftbEGl/l3S5pA+23dgzDbkhV+u5PdbQ4FlBlLMKN5k6uvz0LnkJtr9NG4RbNxbqW+/02
-	YzQqBZrOzvFTS/NWfCj+iYgpxNFSzIToED2yLKElNinFNPlOMycBfZ88bhglas8QP4qp
-	vxhQ==
-X-Received: by 10.194.9.166 with SMTP id a6mr24964517wjb.2.1361266678698;
-	Tue, 19 Feb 2013 01:37:58 -0800 (PST)
-Received: from debian.x201.phnet ([217.193.148.98])
-	by mx.google.com with ESMTPS id bj9sm24449744wib.4.2013.02.19.01.37.57
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Tue, 19 Feb 2013 01:37:57 -0800 (PST)
-Message-ID: <512347F2.4070901@gmail.com>
-Date: Tue, 19 Feb 2013 10:37:54 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
+	(envelope-from <martin.wilck@ts.fujitsu.com>) id 1U7kqd-00048H-SH
+	for grub-devel@gnu.org; Tue, 19 Feb 2013 05:54:56 -0500
+DomainKey-Signature: s=s1536a; d=ts.fujitsu.com; c=nofws; q=dns;
+	h=X-SBRSScore:X-IronPort-AV:Received:X-IronPort-AV:
+	Received:Message-ID:Date:From:Organization:User-Agent:
+	MIME-Version:To:Subject:References:In-Reply-To:
+	X-Enigmail-Version:Content-Type:Content-Transfer-Encoding;
+	b=UCBwAxxdDVqbioayLBJuWskGfMHavexAgfOUiUhgMDKnNXcpaSv1TSLZ
+	YyGKUdg2nCx2QRwEMVU9F1i2tGFXuNY7O8X587idEDvgMdPQGy2ldYzLc
+	sT45GZUfzwTJeUzY8FMk7TafAn2X41/AhsewNNNma6phBdRkcNpLQ1GhR
+	/+Zv9SX+MYS7bQTmVm6LCCZ2c9hiVzUV+ZhTHyMvEIl72P1ZJwf+8SrVF
+	h6FINPvxItO+0qgTl45pa1txSAyez;
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
+	d=ts.fujitsu.com; i=@ts.fujitsu.com; q=dns/txt;
+	s=s1536b; t=1361271295; x=1392807295;
+	h=message-id:date:from:mime-version:to:subject:references:
+	in-reply-to:content-transfer-encoding;
+	bh=oFRwzSWLj5ObIj5VgLBxGR8ieEb7NKncX3uLjAAuawc=;
+	b=ipPXVR+D7Sg0BFPhJwPCk5B3EOxKiLLMm7xN3X/9NxxB2VbRLemPv96g
+	VJBQOmcxkwhSBATScjuvRPWzuKLgLdiO6fJ+KJg5fiDT4xzzcnvR6ChwM
+	bWqvQEg4Ms7eQtcBGjZW/mAJnaoil5tz6Dft20hGe8MWf3izAqKKBZLG7
+	Qwk6IG96Sgui4xem7Nhd1qBQR/0QwtHC+Duc8642hPR9UwKEZbQDaweFH
+	St8UzrWrRWFYqIdVwVt8o1MjN9zb/;
+X-SBRSScore: None
+X-IronPort-AV: E=Sophos;i="4.84,694,1355094000"; d="scan'208";a="137352907"
+Received: from unknown (HELO abgdate50u.abg.fsc.net) ([172.25.138.66])
+	by dgate10u.abg.fsc.net with ESMTP; 19 Feb 2013 11:54:51 +0100
+X-IronPort-AV: E=Sophos;i="4.84,694,1355094000"; 
+   d="scan'208";a="4444689"
+Received: from unknown (HELO cooper.psw.pdbps.fsc.net) ([172.25.253.64])
+	by abgdate50u.abg.fsc.net with ESMTP; 19 Feb 2013 11:54:52 +0100
+Message-ID: <512359FB.4050407@ts.fujitsu.com>
+Date: Tue, 19 Feb 2013 11:54:51 +0100
+From: Martin Wilck <martin.wilck@ts.fujitsu.com>
+Organization: Fujitsu Technology Solutions
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:10.0.12) Gecko/20130116 Icedove/10.0.12
+	rv:17.0) Gecko/20130110 Thunderbird/17.0.2
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
+To: grub-devel@gnu.org
 Subject: Re: GRUB and the risk of block list corruption in extX
 References: <51138645.4050405@ts.fujitsu.com>
-	<CAEaD8JPvEzCy=msDCzezzAn25Nc-n6cLfSTU2Jao1z2MS3UbmA@mail.gmail.com>
-	<51153345.2020509@ts.fujitsu.com>
-	<0088990F-66E5-4F51-A9C4-3BD8963A6DA0@colorremedies.com>
-	<512261FE.2090604@ts.fujitsu.com>
-	<E2C68865-294D-47A5-846A-0C7CBDFBA9E5@colorremedies.com>
-In-Reply-To: <E2C68865-294D-47A5-846A-0C7CBDFBA9E5@colorremedies.com>
-X-Enigmail-Version: 1.4.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enigC5C7EF855C71CEAC21192A97"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
-X-Received-From: 74.125.82.48
+	<CAA91j0Vs2H1ofaLzJRV9EHXQBMKOtukD+Utaed9nqhEyB+PgLw@mail.gmail.com>
+In-Reply-To: <CAA91j0Vs2H1ofaLzJRV9EHXQBMKOtukD+Utaed9nqhEyB+PgLw@mail.gmail.com>
+X-Enigmail-Version: 1.5.0
+Content-Type: text/plain; charset=ISO-8859-15
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 80.70.172.49
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -64,62 +71,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 19 Feb 2013 09:38:08 -0000
+X-List-Received-Date: Tue, 19 Feb 2013 10:55:13 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigC5C7EF855C71CEAC21192A97
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Andrey,
 
-I haven't gone through this whole thread yet but this is one of problems
-with blocklist installs:
-Suppose blocklist changes because of e.g. user mistake. Yet at the old
-location there is still the old core.img. For the time being. So this
-problem may go unnoticed for years yet if someone has the ability to
-create new files on the disk in question, he creates ton of files with
-copies of malicious sector, one of them will overwrite core and be
-executed on next reboot.
-This is a securitxy problem coming from the fact that in normal
-environment blocklists are abstracted away into files and are no longer
-either visible or considered, yet they are still manipulated. embedding
-zone doesn't have this problem since it's by definition never manipulated=
-=2E
-Another trouble is that ext4 devs control only their own implementation.
-But there are several more floating around. Once we had problems because
-hurd ext2 behaviour is different from Linux one. Additionally, as long
-as behaviour of not modifying blocklists of core.img isn't specified as
-official implementations which would do so (specifically the cow
-flavours) are within their rights.
-It's possible to add ext4 parsing to boot sector but it's not sure that
-it will be maintainable in face of new ext* features.
-A possibility is to use 2 unused sectors in front of ext* to store
-initial stage but it doesn't help if embedding isn't available for other
-reasons than installing to partition.
-Having embedded zone described by an inode is unusual but is usable as
-long as:
-1) special sector allocation. It must be (at least, preferably more)
-4K-aligned (necessary for supporting 4K-sector disks) and contiguous.
-Either:
-2a) miniature parser in boot.S to find this file. Greatly simplified if
-inode is fixed, since fs parameters are fixed it would be a
-straightforward of value read.
-2b) immutability of blocklist. This also implies that this file can't be
-shrunk or deleted.
+> I think this is simply the wrong question for upstream. The primary
+> consideration is, what happens inside filesystem is outside of grub
+> scope, so grub simply cannot commit itself to saying "it's fine and we
+> support it everywhere". Because grub has no control over what happens.
+
+But isn't the question about a real world corruption scenario legitimate
+nonetheless? And who else but the GRUB developers would be able to
+answer it?
+
+Upstream possibly underestimates the unsettledness that the strong
+wording of grub2-install's warning and the constraint to allow block
+lists only with "--force" has caused among users and other developers.
+The Fedora developers took this warning so seriously that the option of
+installing anywhere else but in the MBR has been removed from the installer.
+
+> grub2 does not stop you from doing it. It just wants you to do it
+> consciously :)
+
+Good :)
+
+Martin
 
 
---------------enigC5C7EF855C71CEAC21192A97
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+-- 
+Dr. Martin Wilck
+PRIMERGY System Software Engineer
+x86 Server Engineering
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.12 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iF4EAREKAAYFAlEjR/MACgkQNak7dOguQglNOQD/Ywn8Rvbq/AfZtifT94eWMp2C
-3kq3yguTaIyNn7FDdx8A/ilsIkFf/3mJ+sDVXJQGYM5uh+ZDvNQQevPujDZa7K/s
-=d91z
------END PGP SIGNATURE-----
-
---------------enigC5C7EF855C71CEAC21192A97--
+FUJITSU
+Fujitsu Technology Solutions GmbH
+Heinz-Nixdorf-Ring 1
+33106 Paderborn, Germany
+Phone:			++49 5251 525 2796
+Fax:			++49 5251 525 2820
+Email:			martin.wilck@ts.fujitsu.com
+Internet:		http://ts.fujitsu.com
+Company Details:	http://ts.fujitsu.com/imprint
 
