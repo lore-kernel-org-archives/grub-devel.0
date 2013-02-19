@@ -1,44 +1,69 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1U7q0Y-0001ej-Pt
-	for mharc-grub-devel@gnu.org; Tue, 19 Feb 2013 11:25:30 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:43666)
+	id 1U7qpL-0005DS-NA
+	for mharc-grub-devel@gnu.org; Tue, 19 Feb 2013 12:17:59 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:34370)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1U7q0S-0001d0-4f
-	for grub-devel@gnu.org; Tue, 19 Feb 2013 11:25:29 -0500
+	(envelope-from <martin.wilck@ts.fujitsu.com>) id 1U7qpG-0005Ce-07
+	for grub-devel@gnu.org; Tue, 19 Feb 2013 12:17:58 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1U7q0K-0006hB-Uz
-	for grub-devel@gnu.org; Tue, 19 Feb 2013 11:25:24 -0500
-Received: from mail-la0-x235.google.com ([2a00:1450:4010:c03::235]:40262)
+	(envelope-from <martin.wilck@ts.fujitsu.com>) id 1U7qpC-0007u1-AH
+	for grub-devel@gnu.org; Tue, 19 Feb 2013 12:17:53 -0500
+Received: from dgate10.ts.fujitsu.com ([80.70.172.49]:6075)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1U7q0J-0006dU-VV
-	for grub-devel@gnu.org; Tue, 19 Feb 2013 11:25:16 -0500
-Received: by mail-la0-f53.google.com with SMTP id fr10so6578354lab.26
-	for <grub-devel@gnu.org>; Tue, 19 Feb 2013 08:25:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=x-received:from:to:subject:date:message-id:x-mailer;
-	bh=uyQ+PWC5GNyy4yR6L2KQ9AGaK2SI7l2BZXrs1cI5Qow=;
-	b=rKt/DotncW9WJNrGYMc6+kHT6WPkOm7oC0OlTRq8ZZtcD+41y+z6470icmNx1bm/lo
-	K09Df2xhhWdeaYfVciRzzDTUyomFxNGnoeEm8TLHRoiZGkpXJtzklsQGGv4jNGiMYsha
-	z+sKFQkNmuYGGoe6pSzCzVRRABL5jZDZcLli55dbyegxXj4qIJmPbI/v2pHXOHUZQD/v
-	qrtGhLk+t4LNjIzez+NJMoWOEni2jPENtzHaXuyPvXlicxMwhtkHvNYiSOftcwzxwIM0
-	sEXoc3+1ybIriSLd3IFXnEYbuBwZFsX8WVywZ2YfWe6M4T0TnpMGBxU0FXkMm3fylW7R
-	K9qA==
-X-Received: by 10.112.41.101 with SMTP id e5mr7206592lbl.120.1361291111323;
-	Tue, 19 Feb 2013 08:25:11 -0800 (PST)
-Received: from localhost.localdomain (ppp91-78-198-46.pppoe.mtu-net.ru.
-	[91.78.198.46]) by mx.google.com with ESMTPS id
-	tm10sm37402760lab.10.2013.02.19.08.25.10
-	(version=TLSv1.2 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Tue, 19 Feb 2013 08:25:10 -0800 (PST)
-From: Andrey Borzenkov <arvidjaar@gmail.com>
+	(envelope-from <martin.wilck@ts.fujitsu.com>) id 1U7qpB-0007tH-Sm
+	for grub-devel@gnu.org; Tue, 19 Feb 2013 12:17:50 -0500
+DomainKey-Signature: s=s1536a; d=ts.fujitsu.com; c=nofws; q=dns;
+	h=X-SBRSScore:X-IronPort-AV:Received:X-IronPort-AV:
+	Received:Message-ID:Date:From:Organization:User-Agent:
+	MIME-Version:To:Subject:References:In-Reply-To:
+	X-Enigmail-Version:Content-Type:Content-Transfer-Encoding;
+	b=WGIpzVlYY8fPjdHx6t1BZhMib/26evcbX7szP8S0lJfzLah68WDv4Woq
+	9BFM8tQ3upMAfZFNzt+0gxM2vOy7ISxPbtAV5gRiJZsnbPOudKgIO3Uj4
+	PJ0fVh4d8KbK50LGfVHGCFUBsYmQ5RPgRm5MCpR66vSTegVbJpO8mpa4a
+	YiUWwT8dl7W2QfeDH+5Erv71dV9Mf/mNJLWNa0V9/jDmbWDVmDLadXqq7
+	DY1T3YVgQwnC/I1IWPYyMyY/sOuPm;
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
+	d=ts.fujitsu.com; i=@ts.fujitsu.com; q=dns/txt;
+	s=s1536b; t=1361294269; x=1392830269;
+	h=message-id:date:from:mime-version:to:subject:references:
+	in-reply-to:content-transfer-encoding;
+	bh=SWjAB7jMepNid5P3tvqU8jGUMBSxHJ7a2PAYwot7JKE=;
+	b=M9r66vrr24DAxvjgJbwoJ5b2emkxiyaHmcb/vyDvdprI1RLb7G0/dZLj
+	wFBbhxwmMZw+VLpWos4hCmbPMMC110ZPhFwyK/GJd3zKy0SYusnfWzZER
+	DXbmA1I0bwdyrKm9vjdTvb8NauZIqbT21ldDMnsVOorCuXadhw89oEilE
+	J5c6/OV7aOKO7A04MB5C2Z6ZZB72/qMpZBs4DXzkDABwhEb/wtTFrzSUa
+	f52H2B+RzrbSYQ8iwSW1lR1EPvvqY;
+X-SBRSScore: None
+X-IronPort-AV: E=Sophos;i="4.84,696,1355094000"; d="scan'208";a="137413173"
+Received: from unknown (HELO abgdgate60u.abg.fsc.net) ([172.25.138.90])
+	by dgate10u.abg.fsc.net with ESMTP; 19 Feb 2013 18:17:46 +0100
+X-IronPort-AV: E=Sophos;i="4.84,696,1355094000"; d="scan'208";a="55031256"
+Received: from unknown (HELO cooper.psw.pdbps.fsc.net) ([172.25.253.64])
+	by abgdgate60u.abg.fsc.net with ESMTP; 19 Feb 2013 18:17:46 +0100
+Message-ID: <5123B3BA.3060702@ts.fujitsu.com>
+Date: Tue, 19 Feb 2013 18:17:46 +0100
+From: Martin Wilck <martin.wilck@ts.fujitsu.com>
+Organization: Fujitsu Technology Solutions
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:17.0) Gecko/20130110 Thunderbird/17.0.2
+MIME-Version: 1.0
 To: grub-devel@gnu.org
-Subject: [PATCH] Fix unallocated memory access in insert_string
-Date: Tue, 19 Feb 2013 20:23:52 +0400
-Message-Id: <1361291032-15157-1-git-send-email-arvidjaar@gmail.com>
-X-Mailer: git-send-email 1.7.10.4
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::235
+Subject: Re: GRUB and the risk of block list corruption in extX
+References: <51138645.4050405@ts.fujitsu.com>
+	<CAEaD8JPvEzCy=msDCzezzAn25Nc-n6cLfSTU2Jao1z2MS3UbmA@mail.gmail.com>
+	<51153345.2020509@ts.fujitsu.com>
+	<0088990F-66E5-4F51-A9C4-3BD8963A6DA0@colorremedies.com>
+	<512261FE.2090604@ts.fujitsu.com>
+	<E2C68865-294D-47A5-846A-0C7CBDFBA9E5@colorremedies.com>
+	<512347F2.4070901@gmail.com> <512376DB.6000908@ts.fujitsu.com>
+	<51239EC2.5040203@gmail.com>
+In-Reply-To: <51239EC2.5040203@gmail.com>
+X-Enigmail-Version: 1.5.0
+Content-Type: text/plain; charset=ISO-8859-15
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 80.70.172.49
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -51,53 +76,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 19 Feb 2013 16:25:30 -0000
+X-List-Received-Date: Tue, 19 Feb 2013 17:17:58 -0000
 
-When appending string at the end, there is nothing to shift down and
-(screen->line + 2) points beyond allocated array.
+>> Am I understanding correctly that the user mistake you describe must be
+>> some manipulation of "core.img" itself (e.g. running grub2-mkimage but
+>> now grub2-setup, which would classify as "mistake" in a blocklist setup)?
+> 
+> Yes. Such kind of mistakes. Or deleting GRUB and restoring it from backup.
 
-Signed-off-by: Andrey Borzenkov <arvidjaar@gmail.com>
+I agree that this is a serious scenario that everybody using block lists
+should be wary about.
 
----
- ChangeLog                     |    5 +++++
- grub-core/normal/menu_entry.c |   11 ++++++-----
- 2 files changed, 11 insertions(+), 5 deletions(-)
+But I am not fully convinced that it justfies the strong warning
+grub2-setup emits, let alone the conclusions the Fedora team drew from
+it. After all, this scenario requires the user to make a serious mistake
+as root, and we all know that this can have all kinds of really bad
+consequences.
 
-diff --git a/ChangeLog b/ChangeLog
-index 654ebcb..2be5967 100644
---- a/ChangeLog
-+++ b/ChangeLog
-@@ -1,3 +1,8 @@
-+2013-02-19  Andrey Borzenkov <arvidjaar@gmail.com>
-+
-+	* grub-core/normal/menu_entry.c (insert_string): fix off by one
-+	access to unallocated memory.
-+
- 2013-02-19  Paulo Flabiano Smorigo <pfsmorigo@br.ibm.com>
- 
- 	Support Openfirmware disks with non-512B sectors.
-diff --git a/grub-core/normal/menu_entry.c b/grub-core/normal/menu_entry.c
-index 7cd67f3..85f97da 100644
---- a/grub-core/normal/menu_entry.c
-+++ b/grub-core/normal/menu_entry.c
-@@ -393,11 +393,12 @@ insert_string (struct screen *screen, const char *s, int update)
- 	  if (! screen->lines)
- 	    return 0;
- 
--	  /* Scroll down. */
--	  grub_memmove (screen->lines + screen->line + 2,
--			screen->lines + screen->line + 1,
--			((screen->num_lines - screen->line - 2)
--			 * sizeof (struct line)));
-+	  /* Shift down if not appending after the last line. */
-+	  if (screen->line < screen->num_lines - 2)
-+	    grub_memmove (screen->lines + screen->line + 2,
-+			  screen->lines + screen->line + 1,
-+			  ((screen->num_lines - screen->line - 2)
-+			   * sizeof (struct line)));
- 
- 	  if (! init_line (screen, screen->lines + screen->line + 1))
- 	    return 0;
+AFAICS, for extX/Linux at least, there is no risk scenario that doesn't
+involve this kind of serious user mistake.
+
+Martin
+
 -- 
-tg: (cc35b49..) fu/insert_string-unallocated-memory (depends on: master)
+Dr. Martin Wilck
+PRIMERGY System Software Engineer
+x86 Server Engineering
+
+FUJITSU
+Fujitsu Technology Solutions GmbH
+Heinz-Nixdorf-Ring 1
+33106 Paderborn, Germany
+Phone:			++49 5251 525 2796
+Fax:			++49 5251 525 2820
+Email:			martin.wilck@ts.fujitsu.com
+Internet:		http://ts.fujitsu.com
+Company Details:	http://ts.fujitsu.com/imprint
 
