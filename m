@@ -1,37 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1U7jAJ-00089f-Sl
-	for mharc-grub-devel@gnu.org; Tue, 19 Feb 2013 04:07:07 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:44030)
+	id 1U7jeM-0002ti-1F
+	for mharc-grub-devel@gnu.org; Tue, 19 Feb 2013 04:38:10 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:52608)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1U7j9q-000876-47
-	for grub-devel@gnu.org; Tue, 19 Feb 2013 04:06:44 -0500
+	(envelope-from <phcoder@gmail.com>) id 1U7jeD-0002qn-Be
+	for grub-devel@gnu.org; Tue, 19 Feb 2013 04:38:08 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1U7j9g-0000eY-Jc
-	for grub-devel@gnu.org; Tue, 19 Feb 2013 04:06:38 -0500
-Received: from mail-we0-x233.google.com ([2a00:1450:400c:c03::233]:61784)
+	(envelope-from <phcoder@gmail.com>) id 1U7jeB-0000bx-V0
+	for grub-devel@gnu.org; Tue, 19 Feb 2013 04:38:01 -0500
+Received: from mail-wg0-f48.google.com ([74.125.82.48]:55769)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1U7j9g-0000eC-Dc
-	for grub-devel@gnu.org; Tue, 19 Feb 2013 04:06:28 -0500
-Received: by mail-we0-f179.google.com with SMTP id p43so3705185wea.24
-	for <grub-devel@gnu.org>; Tue, 19 Feb 2013 01:06:27 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1U7jeB-0000br-Nz
+	for grub-devel@gnu.org; Tue, 19 Feb 2013 04:37:59 -0500
+Received: by mail-wg0-f48.google.com with SMTP id 16so5347906wgi.27
+	for <grub-devel@gnu.org>; Tue, 19 Feb 2013 01:37:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=x-received:message-id:date:from:user-agent:mime-version:to:subject
 	:references:in-reply-to:x-enigmail-version:content-type;
-	bh=CdYPJZKCOaxU6dk9dB6lZBUbmrJ3Qocgln3LrgNYFlg=;
-	b=hTlUb1742ZjrjBut4ovUGs/6M2xd1vy71z7TiFzhvdV9yu/XeVj5Kc7lNyOu0rlMuZ
-	BS0y4P6jc5zIMPcfVO9xnbGoQTTWHCeR4k2Fa8SyW+aVDh9Ztht6+j6ZwAwlrVUZW2LV
-	/jHBsjtugQ8hxLx+PJ4tZZ5HI19pK4ZvteTbXvcVV8phD/2VBrSFMEcpWyXwMGREFBSJ
-	n7mHrLwdLDTeewgZc+hrbZ1rLbH0O/QOHVDd+bpTRmrWC4BE0D7pg9u3Fu8u4gkZAq10
-	0bNurAvAtT5fVxjbGeGDC+/06TbkQA4yvQ18iP6roAX0akdAVM/yQsz4vb/CxcjVuj8J
-	0xjw==
-X-Received: by 10.181.11.164 with SMTP id ej4mr9396547wid.29.1361264787663;
-	Tue, 19 Feb 2013 01:06:27 -0800 (PST)
+	bh=pRGBl8GV13eJNffUdko3GBculne16TUMZObePbTcUCQ=;
+	b=mGuzI+0uLiR7FAjQttEJXz245T/L9FPm0fmI2dkUfXJd5KZXWdgSS5vgGJ1CZ55vnU
+	4cwy1fg0GaTY7uTWDmC1WfFclKaNFeB6BfWQ8KwPpFK2RGSzaenhyrQPYYInSJoitPez
+	Zld3hMMnXBjv0sGD+Wj7kuihYVruzCy+7wU+lOO/sKZyT/VTl/wznDxNm189vAQOCOeU
+	ftbEGl/l3S5pA+23dgzDbkhV+u5PdbQ4FlBlLMKN5k6uvz0LnkJtr9NG4RbNxbqW+/02
+	YzQqBZrOzvFTS/NWfCj+iYgpxNFSzIToED2yLKElNinFNPlOMycBfZ88bhglas8QP4qp
+	vxhQ==
+X-Received: by 10.194.9.166 with SMTP id a6mr24964517wjb.2.1361266678698;
+	Tue, 19 Feb 2013 01:37:58 -0800 (PST)
 Received: from debian.x201.phnet ([217.193.148.98])
-	by mx.google.com with ESMTPS id eo1sm24285913wib.8.2013.02.19.01.06.23
+	by mx.google.com with ESMTPS id bj9sm24449744wib.4.2013.02.19.01.37.57
 	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Tue, 19 Feb 2013 01:06:26 -0800 (PST)
-Message-ID: <5123408C.1090005@gmail.com>
-Date: Tue, 19 Feb 2013 10:06:20 +0100
+	Tue, 19 Feb 2013 01:37:57 -0800 (PST)
+Message-ID: <512347F2.4070901@gmail.com>
+Date: Tue, 19 Feb 2013 10:37:54 +0100
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
@@ -45,17 +45,13 @@ References: <51138645.4050405@ts.fujitsu.com>
 	<0088990F-66E5-4F51-A9C4-3BD8963A6DA0@colorremedies.com>
 	<512261FE.2090604@ts.fujitsu.com>
 	<E2C68865-294D-47A5-846A-0C7CBDFBA9E5@colorremedies.com>
-	<CAA91j0XOtgcqiF2DHy9AT1tickwWLsqt2P3ayf8HSL7bxYJf8g@mail.gmail.com>
-	<6F446F2C-5CEE-4516-8F03-5B6F16AEA251@colorremedies.com>
-	<CAOx4COVKJFX0FzEVWdj1Da7OSwU7iJ_+KtzLfZpP1+ot1EpAnA@mail.gmail.com>
-In-Reply-To: <CAOx4COVKJFX0FzEVWdj1Da7OSwU7iJ_+KtzLfZpP1+ot1EpAnA@mail.gmail.com>
+In-Reply-To: <E2C68865-294D-47A5-846A-0C7CBDFBA9E5@colorremedies.com>
 X-Enigmail-Version: 1.4.1
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="------------enig84B8A19AD10E6CFD05139744"
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:400c:c03::233
+	boundary="------------enigC5C7EF855C71CEAC21192A97"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
+X-Received-From: 74.125.82.48
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -68,23 +64,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 19 Feb 2013 09:06:45 -0000
+X-List-Received-Date: Tue, 19 Feb 2013 09:38:08 -0000
 
 This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig84B8A19AD10E6CFD05139744
+--------------enigC5C7EF855C71CEAC21192A97
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On 19.02.2013 09:43, Michael Chang wrote:
+I haven't gone through this whole thread yet but this is one of problems
+with blocklist installs:
+Suppose blocklist changes because of e.g. user mistake. Yet at the old
+location there is still the old core.img. For the time being. So this
+problem may go unnoticed for years yet if someone has the ability to
+create new files on the disk in question, he creates ton of files with
+copies of malicious sector, one of them will overwrite core and be
+executed on next reboot.
+This is a securitxy problem coming from the fact that in normal
+environment blocklists are abstracted away into files and are no longer
+either visible or considered, yet they are still manipulated. embedding
+zone doesn't have this problem since it's by definition never manipulated=
+=2E
+Another trouble is that ext4 devs control only their own implementation.
+But there are several more floating around. Once we had problems because
+hurd ext2 behaviour is different from Linux one. Additionally, as long
+as behaviour of not modifying blocklists of core.img isn't specified as
+official implementations which would do so (specifically the cow
+flavours) are within their rights.
+It's possible to add ext4 parsing to boot sector but it's not sure that
+it will be maintainable in face of new ext* features.
+A possibility is to use 2 unused sectors in front of ext* to store
+initial stage but it doesn't help if embedding isn't available for other
+reasons than installing to partition.
+Having embedded zone described by an inode is unusual but is usable as
+long as:
+1) special sector allocation. It must be (at least, preferably more)
+4K-aligned (necessary for supporting 4K-sector disks) and contiguous.
+Either:
+2a) miniature parser in boot.S to find this file. Greatly simplified if
+inode is fixed, since fs parameters are fixed it would be a
+straightforward of value read.
+2b) immutability of blocklist. This also implies that this file can't be
+shrunk or deleted.
 
->  They could still booting to other distribution via
-> togging the active flag and perform the rescue of data.
 
-If they have the ability to toggle this flag, why don't they have the
-ability to simply reinstall bootloader?
-
-
---------------enig84B8A19AD10E6CFD05139744
+--------------enigC5C7EF855C71CEAC21192A97
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -93,10 +116,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.12 (GNU/Linux)
 Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-iF4EAREKAAYFAlEjQIwACgkQNak7dOguQgnIwgD/XStxPCt1Fxr2ALN/AoM8TSfo
-RQUf9yYmv3sfE5Di/DsBALxCknBusfIxaF9CBkmvQBUEN/egUdrJ5sbwYmX0KOS5
-=tSv0
+iF4EAREKAAYFAlEjR/MACgkQNak7dOguQglNOQD/Ywn8Rvbq/AfZtifT94eWMp2C
+3kq3yguTaIyNn7FDdx8A/ilsIkFf/3mJ+sDVXJQGYM5uh+ZDvNQQevPujDZa7K/s
+=d91z
 -----END PGP SIGNATURE-----
 
---------------enig84B8A19AD10E6CFD05139744--
+--------------enigC5C7EF855C71CEAC21192A97--
 
