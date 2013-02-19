@@ -1,48 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1U7fLM-0002rU-Jq
-	for mharc-grub-devel@gnu.org; Tue, 19 Feb 2013 00:02:16 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:37580)
+	id 1U7fiU-0007GJ-Kd
+	for mharc-grub-devel@gnu.org; Tue, 19 Feb 2013 00:26:10 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:43297)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1U7fLJ-0002rE-V4
-	for grub-devel@gnu.org; Tue, 19 Feb 2013 00:02:15 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1U7fiR-0007G7-TI
+	for grub-devel@gnu.org; Tue, 19 Feb 2013 00:26:08 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1U7fLI-0004fW-HH
-	for grub-devel@gnu.org; Tue, 19 Feb 2013 00:02:13 -0500
-Received: from mail-lb0-f174.google.com ([209.85.217.174]:49657)
+	(envelope-from <arvidjaar@gmail.com>) id 1U7fiP-0001pZ-Lz
+	for grub-devel@gnu.org; Tue, 19 Feb 2013 00:26:07 -0500
+Received: from mail-lb0-f178.google.com ([209.85.217.178]:64027)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1U7fLI-0004fC-8O
-	for grub-devel@gnu.org; Tue, 19 Feb 2013 00:02:12 -0500
-Received: by mail-lb0-f174.google.com with SMTP id l12so4720766lbo.5
-	for <grub-devel@gnu.org>; Mon, 18 Feb 2013 21:02:10 -0800 (PST)
+	(envelope-from <arvidjaar@gmail.com>) id 1U7fiP-0001pT-EP
+	for grub-devel@gnu.org; Tue, 19 Feb 2013 00:26:05 -0500
+Received: by mail-lb0-f178.google.com with SMTP id n1so4855457lba.9
+	for <grub-devel@gnu.org>; Mon, 18 Feb 2013 21:26:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=mime-version:x-received:in-reply-to:references:date:message-id
 	:subject:from:to:content-type;
-	bh=DZFtTprk0eHWgFSdCj4+xru445UhnseN9lb0JyblcfE=;
-	b=SCJj/TFcBbL9rSjuwkMP/mDlnZbAUuwHLF/eQr5oaTLqyCJcwcT1bqrrRB+16ClBLm
-	esSvFS+A0uCxnVui1PLmw3xHxjPSq0J4zGWlT6f8txnn/Nq7FTHhoPt3ZxGqwonR6kem
-	b1YVnXMys0nvxUAEyc6j7/L9E0kWnpCHbJlbR9XOtaRoXBMFlJCURRfeVPjTzXPmLVnB
-	bb/8qHSeH7mY7fxo4hJ+2MY6onefA6Mv0ZVV6mwyMdTD2w7WSotLHPUwAea07Y5I8PTl
-	diY4OAjG+JvCWB6LnOZSjZwOFt7fZFvubjCQNRtv6dmRBI3wxG9T0JU4/WvDkOaQt6zK
-	WdjA==
+	bh=ae8AYPR9VoQi3G/y9rChtsOLGfK12ckeqZE66XkvvbE=;
+	b=iYqqHAdpd/33iCYBKLOoPj6ZDZCfqJUOhAChSLMjIAJxZpTfYN34NFS46wesY0JWWW
+	BdshBb6e74bfTx7fyWp0f+h+99nuYha8ks0eWxcYksVLiP2VA9exFbRWAR1wAdcu18CS
+	5NDSXp0/E3DY1sUMGmaCMGdTvaVpytVUcGrhFf7DLjjWRRzyrdkaFQJI2KYHah6/YhUd
+	VNn0FFefmY3MGq+s0tWSPrS3cU/N63vzh9/thnqptv8SFe+3Ie13GrDaAXILnooThj/q
+	Y/X1JfzPZHx7aX8NFIB3s0e4z/elJjjNOgLUfGRueDK5GUotJSaSs0Ig75dWpgdOGIs7
+	sEbw==
 MIME-Version: 1.0
-X-Received: by 10.112.43.38 with SMTP id t6mr6192649lbl.69.1361250130365; Mon,
-	18 Feb 2013 21:02:10 -0800 (PST)
-Received: by 10.112.43.230 with HTTP; Mon, 18 Feb 2013 21:02:10 -0800 (PST)
-In-Reply-To: <E2C68865-294D-47A5-846A-0C7CBDFBA9E5@colorremedies.com>
+X-Received: by 10.152.109.112 with SMTP id hr16mr13017531lab.38.1361251564305; 
+	Mon, 18 Feb 2013 21:26:04 -0800 (PST)
+Received: by 10.112.43.230 with HTTP; Mon, 18 Feb 2013 21:26:04 -0800 (PST)
+In-Reply-To: <51138645.4050405@ts.fujitsu.com>
 References: <51138645.4050405@ts.fujitsu.com>
-	<CAEaD8JPvEzCy=msDCzezzAn25Nc-n6cLfSTU2Jao1z2MS3UbmA@mail.gmail.com>
-	<51153345.2020509@ts.fujitsu.com>
-	<0088990F-66E5-4F51-A9C4-3BD8963A6DA0@colorremedies.com>
-	<512261FE.2090604@ts.fujitsu.com>
-	<E2C68865-294D-47A5-846A-0C7CBDFBA9E5@colorremedies.com>
-Date: Tue, 19 Feb 2013 09:02:10 +0400
-Message-ID: <CAA91j0XOtgcqiF2DHy9AT1tickwWLsqt2P3ayf8HSL7bxYJf8g@mail.gmail.com>
+Date: Tue, 19 Feb 2013 09:26:04 +0400
+Message-ID: <CAA91j0Vs2H1ofaLzJRV9EHXQBMKOtukD+Utaed9nqhEyB+PgLw@mail.gmail.com>
 Subject: Re: GRUB and the risk of block list corruption in extX
 From: Andrey Borzenkov <arvidjaar@gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
 Content-Type: text/plain; charset=ISO-8859-1
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
-X-Received-From: 209.85.217.174
+X-Received-From: 209.85.217.178
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -55,39 +50,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 19 Feb 2013 05:02:15 -0000
+X-List-Received-Date: Tue, 19 Feb 2013 05:26:09 -0000
 
-On Tue, Feb 19, 2013 at 1:07 AM, Chris Murphy <lists@colorremedies.com> wrote:
+On Thu, Feb 7, 2013 at 2:47 PM, Martin Wilck
+<martin.wilck@ts.fujitsu.com> wrote:
+> Hello,
 >
-> Chainloading was never a good idea, it was the only idea for supporting multiboot on hardware with a brain dead BIOS that was never designed with multiboot in mind.
+Hi Martin
+
+> this is a question about the long-running topic of installing GRUB in
+> partitions or partitionless disks.
+>
+> Recently I have been involved in discussions about this on
+> https://bugzilla.redhat.com/show_bug.cgi?id=872826. The Fedora boot
+> loader can't be installed in partition headers any more. The major
+> reason given by the Fedora developers is the famous GRUB warning
+> "blocklists are UNRELIABLE and their use is discouraged."
+>
+> The Grub manual says "installing to a filesystem means that GRUB is
+> vulnerable to its blocks being moved around by filesystem features such
+> as tail packing, or even by aggressive fsck implementations".
+>
+> I'd like to understand how this blocklist corruption might come to pass
+> (except for cases where "core.img" itself is moved, deleted, or
+> overwritten by user space tools). Also, it has been recommended to
+> prevent accidental corruption by setting the IMMUTABLE flag on core.img,
+> and I'd like to ask for the GRUB experts' opinion about that.
+> Finally I'd like to know if it's true that the GRUB team plans to drop
+> block list support altogether in a future version.
 >
 
-Chainloading is actually the only sane way to do multiboot. While it
-may have started due to BIOS limitations, today chainloading is simply
-passing control to another bootloader.
 
-If you want to have "master" bootloader that loads everything else,
-you have to ensure that when "something else" changes, it is reflected
-in master bootloader configuration. That's unrealistic. You do not go
-and run os-prober in chroot on every other Linux you may have when you
-install additional kernel.
+I think this is simply the wrong question for upstream. The primary
+consideration is, what happens inside filesystem is outside of grub
+scope, so grub simply cannot commit itself to saying "it's fine and we
+support it everywhere". Because grub has no control over what happens.
 
-I have test VM with Windows/Fedora/openSUSE. I installed openSUSE
-after Fedora. Wanna guess if openSUSE kerenls are present in Fedora
-grub.cfg?
+If you are sure in your environment corruption cannot happen (e.g.
+because you use filesystem that is known to be not susceptible to such
+corruption) then by all means do it.
 
-> Name something you can only do via chainloading that you cannot do by keeping a singular
-> primary boot loader up-to-date.
-
-This requires close cooperation between *all* installed OSes that is
-simply not going to happen.
-
-Oh, and how to you add options for Windows loader to you primary grub2
-bootloader?
-
-> Chainloading is a relic of BIOS limitations. It's a relic of boot sectors. That's not how things
-> work with UEFI. The way forward is precisely the end to chainloading.
-
-Huh? EFI has master bootloader which *chainloads* other bootladers. If
-anything, this is "chainloading made right".
+grub2 does not stop you from doing it. It just wants you to do it consciously :)
 
