@@ -1,39 +1,48 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1U8T0W-00068S-Ra
-	for mharc-grub-devel@gnu.org; Thu, 21 Feb 2013 05:04:04 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:36302)
+	id 1U8Uuw-0007wP-Uu
+	for mharc-grub-devel@gnu.org; Thu, 21 Feb 2013 07:06:26 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:46416)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <vladimir.testov@rosalab.ru>) id 1U8T0O-00067X-5k
-	for grub-devel@gnu.org; Thu, 21 Feb 2013 05:04:03 -0500
+	(envelope-from <prarit@redhat.com>) id 1U8Uum-0007tH-No
+	for grub-devel@gnu.org; Thu, 21 Feb 2013 07:06:24 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <vladimir.testov@rosalab.ru>) id 1U8T0H-0003Uz-QL
-	for grub-devel@gnu.org; Thu, 21 Feb 2013 05:03:56 -0500
-Received: from collab.rosalab.ru ([217.199.216.181]:50484)
+	(envelope-from <prarit@redhat.com>) id 1U8Uue-0000RF-QC
+	for grub-devel@gnu.org; Thu, 21 Feb 2013 07:06:16 -0500
+Received: from mx1.redhat.com ([209.132.183.28]:11215)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <vladimir.testov@rosalab.ru>) id 1U8T0H-0003UE-Ip
-	for grub-devel@gnu.org; Thu, 21 Feb 2013 05:03:49 -0500
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by collab.rosalab.ru (Postfix) with ESMTP id 1A8E829C287
-	for <grub-devel@gnu.org>; Thu, 21 Feb 2013 14:03:47 +0400 (MSK)
-X-Virus-Scanned: amavisd-new at rosalab.ru
-Received: from collab.rosalab.ru ([127.0.0.1])
-	by localhost (collab.rosalab.ru [127.0.0.1]) (amavisd-new, port 10024)
-	with ESMTP id 9Vuxz8O1U8xt for <grub-devel@gnu.org>;
-	Thu, 21 Feb 2013 14:03:46 +0400 (MSK)
-Received: from icedphoenix.localnet (unknown [10.168.1.56])
-	by collab.rosalab.ru (Postfix) with ESMTPSA id 79BB929C249
-	for <grub-devel@gnu.org>; Thu, 21 Feb 2013 14:03:46 +0400 (MSK)
-From: Vladimir Testov <vladimir.testov@rosalab.ru>
-To: grub-devel@gnu.org
-Subject: Once again, about unset parameter in circular progress bar.
-Date: Thu, 21 Feb 2013 14:03:46 +0400
-Message-ID: <1377473.GTu5nuBXb5@icedphoenix>
-User-Agent: KMail/4.9.4 (Linux/3.5.0-23-generic; KDE/4.9.4; x86_64; ; )
+	(envelope-from <prarit@redhat.com>) id 1U8Uue-0000Qw-Ic
+	for grub-devel@gnu.org; Thu, 21 Feb 2013 07:06:08 -0500
+Received: from int-mx12.intmail.prod.int.phx2.redhat.com
+	(int-mx12.intmail.prod.int.phx2.redhat.com [10.5.11.25])
+	by mx1.redhat.com (8.14.4/8.14.4) with ESMTP id r1LC65vi008448
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
+	Thu, 21 Feb 2013 07:06:05 -0500
+Received: from prarit.bos.redhat.com (prarit.bos.redhat.com [10.16.184.34])
+	by int-mx12.intmail.prod.int.phx2.redhat.com (8.14.4/8.14.4) with ESMTP
+	id r1LC6409028177; Thu, 21 Feb 2013 07:06:04 -0500
+Message-ID: <51260DAC.5000804@redhat.com>
+Date: Thu, 21 Feb 2013 07:06:04 -0500
+From: Prarit Bhargava <prarit@redhat.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US;
+	rv:1.9.2.17) Gecko/20110419 Red Hat/3.1.10-1.el6_0
+	Thunderbird/3.1.10
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7Bit
-Content-Type: text/plain; charset="us-ascii"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
-X-Received-From: 217.199.216.181
+To: poma <pomidorabelisima@gmail.com>
+Subject: Re: at boot-time echoed kernel is older that started kernel
+References: <51209386.7070600@alice.it> <5120A3F8.4050702@rhrk.uni-kl.de>
+	<5120AA9E.20709@alice.it> <5122903E.8060601@netspace.net.au>
+	<5122919B.3040607@thelounge.net> <5123E112.8050009@gmail.com>
+In-Reply-To: <5123E112.8050009@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+X-Scanned-By: MIMEDefang 2.68 on 10.5.11.25
+Content-Transfer-Encoding: quoted-printable
+X-MIME-Autoconverted: from 8bit to quoted-printable by mx1.redhat.com id
+	r1LC65vi008448
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 209.132.183.28
+Cc: The development of GNU GRUB <grub-devel@gnu.org>,
+	Reindl Harald <h.reindl@thelounge.net>,
+	Community support for Fedora users <users@lists.fedoraproject.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -46,34 +55,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 21 Feb 2013 10:04:03 -0000
+X-List-Received-Date: Thu, 21 Feb 2013 12:06:25 -0000
 
-1)
-I've send message to grub-devel some time ago, but received no answer.
-I've opened update-request on bugzilla
-https://savannah.gnu.org/bugs/index.php?38363
+On 02/19/2013 03:31 PM, poma wrote:
+> On 02/18/13 21:39, Reindl Harald wrote:
+> [=E2=80=A6]
+>=20
+>> i would be thankful if even "grub2-mkconfig" would not create
+>> this "advanced" submenu at all
+>>
+>=20
+>=20
+> Actually there is a patch proposal at 'grub-devel' by Prarit Bhargava,
+> for such a case - disable submenu[1][2].
 
-2)
-Also I want to discuss some thoughts about the boot menu list. I've written a 
-message about than (one long message) but it also wasn't answered.
+Reindl and poma,
 
-The last is about gfxmenu/gui_list.c
-I see two ways of the modifications I did mention - either make item_height a 
-overall item's height (with boxing) or make some corrections to selected 
-item's height (now it's item_height-1 ), function get_num_shown_items (now 
-it's incorrect, see previous message) and overall menu boxing (now it's drawn 
-inside selected rectangle, but not outside - so we don't have "boxing" effect)
+FYI the latest fedora (it might be in rawhide by now) built grub2 has
+GRUB_DISABLE_SUBMENU functionality.  It would be good to get testing on t=
+his...
 
-I would gladly make patches for either way.
+http://koji.fedoraproject.org/koji/buildinfo?buildID=3D386531
 
-3)
-Am I beeing ignored? Or did I say something wrong? I'm just wish to help.
+* Thu Feb 14 2013 Peter Jones <pjones@redhat.com> - 2.00-16
+- Allow the user to disable submenu generation
 
-Waiting for feedback.
+You can simply add 'GRUB_DISABLE_SUBMENU=3D"true"' to /etc/default/grub a=
+nd it
+magically works :)
 
--- 
-With best regards,
-_______________________________
-Vladimir Testov, ROSA Laboratory.
-www.rosalab.ru
+P.
 
