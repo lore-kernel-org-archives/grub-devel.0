@@ -1,43 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1U8YuL-0001e7-QL
-	for mharc-grub-devel@gnu.org; Thu, 21 Feb 2013 11:22:05 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:47099)
+	id 1U8aBj-0008WT-Ms
+	for mharc-grub-devel@gnu.org; Thu, 21 Feb 2013 12:44:07 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:46547)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1U8YuE-0001dR-DX
-	for grub-devel@gnu.org; Thu, 21 Feb 2013 11:22:04 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1U8aBa-0008SF-99
+	for grub-devel@gnu.org; Thu, 21 Feb 2013 12:44:05 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1U8Yu7-0007rw-Rp
-	for grub-devel@gnu.org; Thu, 21 Feb 2013 11:21:58 -0500
-Received: from mail-lb0-f181.google.com ([209.85.217.181]:56049)
+	(envelope-from <arvidjaar@gmail.com>) id 1U8aBV-0006Ah-QX
+	for grub-devel@gnu.org; Thu, 21 Feb 2013 12:43:58 -0500
+Received: from mail-lb0-f176.google.com ([209.85.217.176]:54571)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1U8Yu7-0007ql-Gm
-	for grub-devel@gnu.org; Thu, 21 Feb 2013 11:21:51 -0500
-Received: by mail-lb0-f181.google.com with SMTP id gm6so7045416lbb.12
-	for <grub-devel@gnu.org>; Thu, 21 Feb 2013 08:21:49 -0800 (PST)
+	(envelope-from <arvidjaar@gmail.com>) id 1U8aBV-0006AD-JE
+	for grub-devel@gnu.org; Thu, 21 Feb 2013 12:43:53 -0500
+Received: by mail-lb0-f176.google.com with SMTP id s4so6940473lbc.21
+	for <grub-devel@gnu.org>; Thu, 21 Feb 2013 09:43:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=x-received:from:to:subject:date:message-id:x-mailer;
-	bh=aomHjUJstliWUC8kX7oDu2FYrpzHZgAiF3OCr7Qciws=;
-	b=iVoBXTPlMNM0jd5fFCp9rT2VUieLSVc/ar8vKDKkN/6jEE46VvLmHEeb/ZAanwtvEx
-	OJqpA8qteyVXGMlXx0dbo10DWsyCZRyD5Sqp2kAsb2r8iLN8PK21xMunsuBIn1dwOUJm
-	t4qMmKNth1OTbvM3NL6seDi9Hw1IR7ZVMcq9L6N1vIQyXHAkzAdxmrtAYYK+B5LIyfVV
-	NWKm66mCbGe570bX4FuNpotVL0/mDMBrEsWLUURVM1LkHdoeHy2mebiQkUEtiK5iv8u8
-	JB3CQFwpv1zwE0nWY47sbxurAdRnPuDyDNOmGJn2bZonmwdaDoq/GOyxS7K+LlgmJp5l
-	2APQ==
-X-Received: by 10.112.49.131 with SMTP id u3mr7312464lbn.60.1361463709770;
-	Thu, 21 Feb 2013 08:21:49 -0800 (PST)
+	bh=Qc7o7hnRE64otUmZ6+J+x5gcuRqyTU8Z+iKozOkTWLo=;
+	b=F7CDSnR/rBF7lYi0LM3mxR1EpOTtYei2wMiaB5lai1geeGr6hklv0Df5ZpoFvH5YSh
+	1QI2MUjgsgCASlrwJDIP1goJYaspY8hr1VfcuAUstIGVNwKhbO1B1DVJQWqFjtrxgCny
+	t84cg40lhKt1m4vwHZgj/U/FCRji6xx8mwlx5xrr8VaUnlxh6HocGJcc6meMGhmNpIgK
+	NdVf98MISRXDeslpv7LjNzDupYJSOUPMsdegGwLOnk6Wj5nroq58OzdhE7L12mXoeIGY
+	CzfQzZu7GVqkf2Ze4ewL8JVT2wCl9XB5GOqafepgrqgOFU/3pasfhz+z5PQxk4ktPjSE
+	Fogg==
+X-Received: by 10.112.54.42 with SMTP id g10mr10541714lbp.55.1361468205325;
+	Thu, 21 Feb 2013 09:36:45 -0800 (PST)
 Received: from localhost.localdomain (ppp79-139-243-180.pppoe.spdop.ru.
 	[79.139.243.180])
-	by mx.google.com with ESMTPS id m1sm3719990lbh.5.2013.02.21.08.21.48
+	by mx.google.com with ESMTPS id oy10sm41360908lab.8.2013.02.21.09.36.44
 	(version=TLSv1.2 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Thu, 21 Feb 2013 08:21:48 -0800 (PST)
+	Thu, 21 Feb 2013 09:36:44 -0800 (PST)
 From: Andrey Borzenkov <arvidjaar@gmail.com>
 To: grub-devel@gnu.org
-Subject: [PATCH] fix last column in BIOS console
-Date: Thu, 21 Feb 2013 20:20:23 +0400
-Message-Id: <1361463623-25266-1-git-send-email-arvidjaar@gmail.com>
+Subject: [PATCH] fix menu size calculation in presence of selected item pixmap
+Date: Thu, 21 Feb 2013 21:36:41 +0400
+Message-Id: <1361468201-26961-1-git-send-email-arvidjaar@gmail.com>
 X-Mailer: git-send-email 1.7.10.4
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
-X-Received-From: 209.85.217.181
+X-Received-From: 209.85.217.176
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -50,69 +50,58 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 21 Feb 2013 16:22:05 -0000
+X-List-Received-Date: Thu, 21 Feb 2013 17:44:05 -0000
 
-BIOS console wrapped line at 79 characters. It became the issue
-after recent changes when extra column for scrolling indications was
-removed. The effect was that up/down arrows were printed in the first
-column of the next line.
+draw_menu() acconted for upper border of selected item pixmap, but not
+for lower. So it could happen that lower border was visually cut off.
 
-May be it would be easier to simply use INT10 AH=13. Available
-documentation indicates that it is available since 1986, so I guess
-any system that exists today should implement it.
+Also various calculations of menu vertical size did not account for
+space for lower border
 
 Signed-off-by: Andrey Borzenkov <arvidjaar@gmail.com>
 
 ---
- grub-core/term/i386/pc/console.c |   21 ++++++++-------------
- 1 file changed, 8 insertions(+), 13 deletions(-)
+ grub-core/gfxmenu/gui_list.c |   11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/grub-core/term/i386/pc/console.c b/grub-core/term/i386/pc/console.c
-index 2aa1943..358611a 100644
---- a/grub-core/term/i386/pc/console.c
-+++ b/grub-core/term/i386/pc/console.c
-@@ -86,13 +86,9 @@ grub_console_gotoxy (struct grub_term_output *term __attribute__ ((unused)),
-  * Put the character C on the console. Because GRUB wants to write a
-  * character with an attribute, this implementation is a bit tricky.
-  * If C is a control character (CR, LF, BEL, BS), use INT 10, AH = 0Eh
-- * (TELETYPE OUTPUT). Otherwise, save the original position, put a space,
-- * save the current position, restore the original position, write the
-- * character and the attribute, and restore the current position.
-- *
-- * The reason why this is so complicated is that there is no easy way to
-- * get the height of the screen, and the TELETYPE OUTPUT BIOS call doesn't
-- * support setting a background attribute.
-+ * (TELETYPE OUTPUT). Otherwise, use INT 10, AH = 9 to write character
-+ * with attributes and advance cursor. If we are on the last column,
-+ * let BIOS to wrap line correctly.
-  */
- static void
- grub_console_putchar_real (grub_uint8_t c)
-@@ -112,19 +108,18 @@ grub_console_putchar_real (grub_uint8_t c)
-   /* get the current position */
-   pos = grub_console_getxy (NULL);
-   
-+  /* write the character with the attribute */
-+  int10_9 (c, 1);
+diff --git a/grub-core/gfxmenu/gui_list.c b/grub-core/gfxmenu/gui_list.c
+index 1982d9a..5c83383 100644
+--- a/grub-core/gfxmenu/gui_list.c
++++ b/grub-core/gfxmenu/gui_list.c
+@@ -97,8 +97,14 @@ get_num_shown_items (list_impl_t self)
+   grub_gfxmenu_box_t box = self->menu_box;
+   int box_top_pad = box->get_top_pad (box);
+   int box_bottom_pad = box->get_bottom_pad (box);
 +
-   /* check the column with the width */
-   if ((pos & 0xff00) >= (79 << 8))
-     {
-       grub_console_putchar_real (0x0d);
-       grub_console_putchar_real (0x0a);
--      /* get the current position */
--      pos = grub_console_getxy (NULL);
-     }
-+  else
-+    grub_console_gotoxy (NULL, ((pos & 0xff00) >> 8) + 1, (pos & 0xff));
- 
--  /* write the character with the attribute */
--  int10_9 (c, 1);
--
--  grub_console_gotoxy (NULL, ((pos & 0xff00) >> 8) + 1, (pos & 0xff));
++  grub_gfxmenu_box_t selbox = self->selected_item_box;
++  int sel_top_pad = selbox->get_top_pad (selbox);
++  int sel_bottom_pad = selbox->get_bottom_pad (selbox);
++      
+       
+   return (self->bounds.height + item_vspace - 2 * boxpad
++	  - sel_top_pad - sel_bottom_pad
+ 	  - box_top_pad - box_bottom_pad) / (item_height + item_vspace);
  }
  
- static void
+@@ -392,7 +398,8 @@ list_get_minimal_size (void *vself, unsigned *width, unsigned *height)
+       unsigned width_s;
+ 
+       grub_gfxmenu_box_t selbox = self->selected_item_box;
+-      int sel_toppad = selbox->get_top_pad (selbox);
++      int sel_top_pad = selbox->get_top_pad (selbox);
++      int sel_bottom_pad = selbox->get_bottom_pad (selbox);
+       
+       *width = grub_font_get_string_width (self->item_font, "Typical OS");
+       width_s = grub_font_get_string_width (self->selected_item_font,
+@@ -406,7 +413,7 @@ list_get_minimal_size (void *vself, unsigned *width, unsigned *height)
+       *height = (item_height * num_items
+                  + item_vspace * (num_items - 1)
+                  + 2 * boxpad
+-                 + box_top_pad + box_bottom_pad + sel_toppad);
++                 + box_top_pad + box_bottom_pad + sel_top_pad + sel_bottom_pad);
+     }
+   else
+     {
 -- 
-tg: (cc35b49..) u/console-last-column (depends on: master)
+tg: (cc35b49..) e/menu-selected-pad (depends on: master)
 
