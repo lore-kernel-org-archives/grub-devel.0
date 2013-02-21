@@ -1,51 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1U8arx-0002QD-5m
-	for mharc-grub-devel@gnu.org; Thu, 21 Feb 2013 13:27:45 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:33332)
+	id 1U8eC6-00008f-Ji
+	for mharc-grub-devel@gnu.org; Thu, 21 Feb 2013 17:00:46 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:33899)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1U8arq-0002O4-6V
-	for grub-devel@gnu.org; Thu, 21 Feb 2013 13:27:43 -0500
+	(envelope-from <djringjr@gmail.com>) id 1U8eBz-00007W-P8
+	for grub-devel@gnu.org; Thu, 21 Feb 2013 17:00:45 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1U8arn-0006Zt-Jz
-	for grub-devel@gnu.org; Thu, 21 Feb 2013 13:27:38 -0500
-Received: from mail-lb0-f172.google.com ([209.85.217.172]:52059)
+	(envelope-from <djringjr@gmail.com>) id 1U8eBj-00060W-B5
+	for grub-devel@gnu.org; Thu, 21 Feb 2013 17:00:39 -0500
+Received: from mail-oa0-f54.google.com ([209.85.219.54]:33268)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1U8arn-0006Zh-CC
-	for grub-devel@gnu.org; Thu, 21 Feb 2013 13:27:35 -0500
-Received: by mail-lb0-f172.google.com with SMTP id n8so7153918lbj.17
-	for <grub-devel@gnu.org>; Thu, 21 Feb 2013 10:27:34 -0800 (PST)
+	(envelope-from <djringjr@gmail.com>) id 1U8eBj-0005x8-5n
+	for grub-devel@gnu.org; Thu, 21 Feb 2013 17:00:23 -0500
+Received: by mail-oa0-f54.google.com with SMTP id n12so13085oag.13
+	for <grub-devel@gnu.org>; Thu, 21 Feb 2013 14:00:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=x-received:date:from:to:cc:subject:message-id:in-reply-to
-	:references:x-mailer:mime-version:content-type
-	:content-transfer-encoding;
-	bh=9r3yzlbIzbpVcs8eedfxqlsHpqfmJNWsjGy3hXbOum4=;
-	b=EpDEEvizuEmRgdc+Jnb7ckNAa8rYWxEHkj2TtSJinTinUgAPD2PBkK20Nl1SzfutbH
-	UBxoAcDqyOlypkUvQ2jjgqT4oJWSoytGCS407SaUdmhcVzQgsp4hEXYPEp/JhduXeL/b
-	CMEOJiIMyVaPmWy4IS27kZbIQ1yN8qZITP0+gR2s/ptvEFtuBapCz5sUNxXLe3g5b+0p
-	nQR2R70WezPwdhDYlJO1IwkhA++hJbCq02yjMXbpvM/8QdJULwmPyIK2Mi/qQR1wKAz9
-	NhDy8u2VpdfvWEkJhfWKJ9mxew0ixQFdMLALObDs3jQEN4gtAyBlVKOlbYX4eG+u9FYh
-	ph1A==
-X-Received: by 10.152.46.131 with SMTP id v3mr21944447lam.57.1361469370263;
-	Thu, 21 Feb 2013 09:56:10 -0800 (PST)
-Received: from opensuse.site (ppp79-139-243-180.pppoe.spdop.ru.
-	[79.139.243.180])
-	by mx.google.com with ESMTPS id c6sm15835900lbo.3.2013.02.21.09.56.08
-	(version=SSLv3 cipher=RC4-SHA bits=128/128);
-	Thu, 21 Feb 2013 09:56:09 -0800 (PST)
-Date: Thu, 21 Feb 2013 21:56:07 +0400
-From: Andrey Borzenkov <arvidjaar@gmail.com>
+	h=x-received:mime-version:sender:in-reply-to:references:from:date
+	:x-google-sender-auth:message-id:subject:to:content-type;
+	bh=afNvp9F9hoisfwYBWnFVye25yaHXiW9tweNJuOwrews=;
+	b=ZPwgDeH2MCIZ2XVLlPQduynkito2pkEbHmV3KFX7DNk1aU6nD5wO5w0TTJGU13tpA9
+	2xb4te/BDibepFyVVSKaWrrkKvZxfpIU70/+FwwHIm36FWgES//6LT1tRDbvU2dLo2Q6
+	qltZvlok4Pa+dc+u6vrIeTw9xE+Zvq7kypmozx1z1PC+H+B4JJzV31TFQwkcUtdbBQ+L
+	zaRzwQPbv6MNyzh07fz8od6Qt1i5DHHMs1ueS1mUsa5CBhrcYrwDhjstHl5dz2b0qUAk
+	YJoyiojgea7MyU0gBgFGN04sX6NewrS89OZBGzqYp0FMzy0emS/btoYoV3JMjJojkqVW
+	HPMw==
+X-Received: by 10.182.17.70 with SMTP id m6mr11397757obd.39.1361484018563;
+	Thu, 21 Feb 2013 14:00:18 -0800 (PST)
+MIME-Version: 1.0
+Sender: djringjr@gmail.com
+Received: by 10.76.171.202 with HTTP; Thu, 21 Feb 2013 13:59:38 -0800 (PST)
+In-Reply-To: <CADO5Rbh_-CkZCco-iC3XFE-xGVbA30HUrU-pJuvY6zLfhCLdsA@mail.gmail.com>
+References: <CADO5Rbh-=WhzRaJ3kX8KPNcoOwQDnWQ-9vUykOPYPYmRn9b55w@mail.gmail.com>
+	<7BA83AD3-3A95-48E9-A48D-32A2EA555D7C@colorremedies.com>
+	<5110B696.6040705@gmail.com>
+	<CADO5Rbhi5Z80MeDv5X58f8r1VBqG9pGr1PnZMMaCw6wZ=g4KpQ@mail.gmail.com>
+	<CADO5Rbi_0sC33nSfohfFFALRVHPoftPmNx7FAbtWmSwoxiYoUw@mail.gmail.com>
+	<CADO5RbjxQpxaJStfYva47UP3RFWvS0+V-P-T7GzWscgfT4RRUw@mail.gmail.com>
+	<5112DCBA.2070003@catcity.dyndns.org>
+	<CADO5Rbh_-CkZCco-iC3XFE-xGVbA30HUrU-pJuvY6zLfhCLdsA@mail.gmail.com>
+From: "D.J.J. Ring, Jr." <n1ea@arrl.net>
+Date: Thu, 21 Feb 2013 16:59:38 -0500
+X-Google-Sender-Auth: QcgPMvJUukxBlSsL7q4uwVVq6zY
+Message-ID: <CADO5Rbhh27+AzN3ZdPeokPWHfwRO179n7LpytYz7rgAgfd-CiA@mail.gmail.com>
+Subject: Re: Console Resolution with GRUB2
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: fixed item-height, item-spacing, max-elements-shown etc
-Message-ID: <20130221215607.59adc7b3@opensuse.site>
-In-Reply-To: <42509525.u0FQyoZF34@icedphoenix>
-References: <42509525.u0FQyoZF34@icedphoenix>
-X-Mailer: Claws Mail 3.9.0 (GTK+ 2.24.10; x86_64-suse-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=KOI8-R
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/alternative; boundary=f46d044473ef4b44de04d6433399
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
-X-Received-From: 209.85.217.172
-Cc: vladimir.testov@rosalab.ru
+X-Received-From: 209.85.219.54
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -58,71 +59,86 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 21 Feb 2013 18:27:43 -0000
+X-List-Received-Date: Thu, 21 Feb 2013 22:00:45 -0000
 
-Sorry for delay.
+--f46d044473ef4b44de04d6433399
+Content-Type: text/plain; charset=UTF-8
 
-В Thu, 07 Feb 2013 14:07:08 +0400
-Vladimir Testov <vladimir.testov@rosalab.ru> пишет:
+Hello Peter and the rest of the group.
 
-> >I am not sure whether it is appropriate fix. After your patch "box
-> >effect" on selected item is effectively lost (it makes
-> >selected_item_box the same height as selected item itself).
-> About "box effect" - there is no "box effect" in menu_box. The menu's box is 
-> drawn inside given area. So the idea of "box effect" was unclear to me. (Also, 
-> the height of selected element (with box) is item_height + box_pad_top + 
-> box_pad_bottom - 1... that "-1" makes the "box effect" totally unclear. My idea 
-> was to make GRUB theme be countable to pixel.
+I appreciate Peter's efforts to help.
 
-But it is. You know exactly which size you need. But in practice most
-themes would probably use dynamic sizing by specifying screen
-size percentage. I am not sure if grub2 currently dynamically adjusts
-size to ensure whole number of items fit into it.  
- 
->                                              Also, with my patch (when we can 
-> have a box for every unselected element) item_spacing loses it's meaning 
-> totally. It has uncertain meaning in current GRUB state too.
-> 
+However, nothing so far works as needed.
 
-It is pretty much certain meaning. Of course I agree that having more
-detailed "style guide" for writing grub theme would definitely help.
+With the old grub users who needed larger size characters simply added a
+vga= line to the boot code.  It was simple.
 
-As I understand current code, it lays out quite predictably
+Now it seems to be very complex.
 
-outer image top border
-selected item box top border
-item 1
-inter-item space
-item 2
-iter-item space
-...
-item n
-selected item box lower border
-outer image lower border
+In fact all the answers I can find on the various newsgroups no longer
+work.  Also there is no one answer, but many answers, and then there are
+comments like "this no longer works".
+font
+Would someone make it so that users can make large fonts in the console?
+There are those of us who are nearly blind but still like to see the
+characters on the screen.  We are comfortable using 640 x 480 configuration.
 
-selected item box itself is overlayed (or, rather, underlayed). It does
-not change layout. So you, as theme author, has to ensure suitable
-space to draw selected item box so that it fits without changing
-existing layout.
+Completely blind people of course have no need to change the font size.  I
+understand and have changed the font size in the grub menu, but unless I
+can keep that resolution in the console, it is not what I want and need.
 
-Your patch changes text layout for selected item (by reducing available
-space). As text is vertically aligned, this results in "jumping effect"
-or part of text may be cut off.
+If I could keep that character size in console while running the screen at
+high resolution it would be perfect.
 
-In your example setting menu size to 118 provides for full 4 items +
-selected item box.
+However, the problem still remains:  It is very difficult to do for a new
+user who wishes to use a console only system as many blind users wish to.
 
-> I thought that idea of menu's box was more valuable because it has influence to 
-> the code.
-> 
-> So, when we need to calculate exact values so the result will request our 
-> expectations, the idea of item_height as total height is more acceptable.
-> 
+I am disappointed that I cannot find an answer to this question, if there
+is a better place to ask, I would be most happy to know of it, and I will
+ask there.
 
-selected item box is not really used to layout items. Only to adjust
-where the first item is placed, to allow for full top border to be
-displayed. Patch I just sent also adds space for lower border.
+Thank you for your work.
 
-Anyway, this is just my 2c. Hopefully somebody with commit rights
-or one of original theme authors can chime in :)
+David
+One of the www.vinuxproject.org team
+
+--f46d044473ef4b44de04d6433399
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+Hello Peter and the rest of the group.<div><br></div><div>I appreciate Pete=
+r&#39;s efforts to help.</div><div><br></div><div>However, nothing so far w=
+orks as needed.</div><div><br></div><div>With the old grub users who needed=
+ larger size characters simply added a vga=3D line to the boot code. =C2=A0=
+It was simple.</div>
+
+
+<div><br></div><div>Now it seems to be very complex.</div><div><br></div><d=
+iv>In fact all the answers I can find on the various newsgroups no longer w=
+ork.=C2=A0 Also there is no one answer, but many answers, and then there ar=
+e comments like &quot;this no longer works&quot;.<br>
+
+font<br>Would someone make it so that users can make large fonts in the con=
+sole?=C2=A0 There are those of us who are nearly blind but still like to se=
+e the characters on the screen.=C2=A0 We are comfortable using 640 x 480 co=
+nfiguration.<br>
+
+<br>Completely blind people of course have no need to change the font size.=
+=C2=A0 I understand and have changed the font size in the grub menu, but un=
+less I can keep that resolution in the console, it is not what I want and n=
+eed.<br>
+
+<br>If I could keep that character size in console while running the screen=
+ at high resolution it would be perfect.<br><br>However, the problem still =
+remains:=C2=A0 It is very difficult to do for a new user who wishes to use =
+a console only system as many blind users wish to.<br>
+
+<br>I am disappointed that I cannot find an answer to this question, if the=
+re is a better place to ask, I would be most happy to know of it, and I wil=
+l ask there.<br><br>Thank you for your work.<br><br>David<br>One of the <a =
+href=3D"http://www.vinuxproject.org">www.vinuxproject.org</a> team<br>
+
+<br></div>
+
+--f46d044473ef4b44de04d6433399--
 
