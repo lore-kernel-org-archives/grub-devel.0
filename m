@@ -1,50 +1,40 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1U9lHT-0008LR-2R
-	for mharc-grub-devel@gnu.org; Sun, 24 Feb 2013 18:46:55 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:55610)
+	id 1U9xly-0001ci-6b
+	for mharc-grub-devel@gnu.org; Mon, 25 Feb 2013 08:07:14 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:39187)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <seth.goldberg@oracle.com>) id 1U9lHQ-0008Ja-Dj
-	for grub-devel@gnu.org; Sun, 24 Feb 2013 18:46:53 -0500
+	(envelope-from <vladimir.testov@rosalab.ru>) id 1U9xlu-0001bk-HL
+	for grub-devel@gnu.org; Mon, 25 Feb 2013 08:07:12 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <seth.goldberg@oracle.com>) id 1U9lHP-0006Yo-56
-	for grub-devel@gnu.org; Sun, 24 Feb 2013 18:46:52 -0500
-Received: from aserp1040.oracle.com ([141.146.126.69]:45561)
+	(envelope-from <vladimir.testov@rosalab.ru>) id 1U9xlr-0006Uv-OV
+	for grub-devel@gnu.org; Mon, 25 Feb 2013 08:07:10 -0500
+Received: from collab.rosalab.ru ([217.199.216.181]:54951)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <seth.goldberg@oracle.com>) id 1U9lHO-0006Yi-V9
-	for grub-devel@gnu.org; Sun, 24 Feb 2013 18:46:51 -0500
-Received: from acsinet22.oracle.com (acsinet22.oracle.com [141.146.126.238])
-	by aserp1040.oracle.com (Sentrion-MTA-4.3.1/Sentrion-MTA-4.3.1) with
-	ESMTP id r1ONkmR9031122
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
-	for <grub-devel@gnu.org>; Sun, 24 Feb 2013 23:46:49 GMT
-Received: from acsmt356.oracle.com (acsmt356.oracle.com [141.146.40.156])
-	by acsinet22.oracle.com (8.14.4+Sun/8.14.4) with ESMTP id
-	r1ONkmfD013899
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NO)
-	for <grub-devel@gnu.org>; Sun, 24 Feb 2013 23:46:48 GMT
-Received: from abhmt119.oracle.com (abhmt119.oracle.com [141.146.116.71])
-	by acsmt356.oracle.com (8.12.11.20060308/8.12.11) with ESMTP id
-	r1ONkljx026433
-	for <grub-devel@gnu.org>; Sun, 24 Feb 2013 17:46:47 -0600
-Received: from [10.132.115.229] (/166.137.184.52)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Sun, 24 Feb 2013 15:46:47 -0800
-Subject: Re: grub_efi_finish_boot_services not spec-compliant
-References: <B60BAA2E-E206-4FDC-B3EC-6365535B78AA@ORACLE.COM>
-	<20130224091320.470adfd1@opensuse.site>
-From: Seth Goldberg <seth.goldberg@oracle.com>
-Content-Type: text/plain;
-	charset=utf-8
-X-Mailer: iPhone Mail (10B143)
-In-Reply-To: <20130224091320.470adfd1@opensuse.site>
-Message-Id: <86086DEB-17EB-4B4F-B04B-13AFA7EB85FE@oracle.com>
-Date: Sun, 24 Feb 2013 15:46:47 -0800
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Transfer-Encoding: quoted-printable
-Mime-Version: 1.0 (1.0)
-X-Source-IP: acsinet22.oracle.com [141.146.126.238]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 141.146.126.69
+	(envelope-from <vladimir.testov@rosalab.ru>) id 1U9xlr-0006Tv-EZ
+	for grub-devel@gnu.org; Mon, 25 Feb 2013 08:07:07 -0500
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by collab.rosalab.ru (Postfix) with ESMTP id 27B0B29C2FD
+	for <grub-devel@gnu.org>; Mon, 25 Feb 2013 17:07:05 +0400 (MSK)
+X-Virus-Scanned: amavisd-new at rosalab.ru
+Received: from collab.rosalab.ru ([127.0.0.1])
+	by localhost (collab.rosalab.ru [127.0.0.1]) (amavisd-new, port 10024)
+	with ESMTP id 0ZavADI4vjZ8 for <grub-devel@gnu.org>;
+	Mon, 25 Feb 2013 17:07:04 +0400 (MSK)
+Received: from icedphoenix.localnet (unknown [10.168.1.56])
+	by collab.rosalab.ru (Postfix) with ESMTPSA id BB58329C2D4
+	for <grub-devel@gnu.org>; Mon, 25 Feb 2013 17:07:04 +0400 (MSK)
+From: Vladimir Testov <vladimir.testov@rosalab.ru>
+To: grub-devel@gnu.org
+Subject: I would like to contact with theming authors or to get commit rights
+	and became responsible for grub2 theming.
+Date: Mon, 25 Feb 2013 17:07:03 +0400
+Message-ID: <17687939.D05DH11mYN@icedphoenix>
+User-Agent: KMail/4.9.4 (Linux/3.5.0-23-generic; KDE/4.9.4; x86_64; ; )
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/plain; charset="us-ascii"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
+X-Received-From: 217.199.216.181
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -57,47 +47,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 24 Feb 2013 23:46:53 -0000
+X-List-Received-Date: Mon, 25 Feb 2013 13:07:12 -0000
 
+I would like to contact with the authors for discussing some ideas.
 
+Is there anyone responsible for this part of grub2?
 
-On Feb 23, 2013, at 9:13 PM, Andrey Borzenkov <arvidjaar@gmail.com> wrote:
+Looks like messages and patches connected with grub2 theming are not beeing 
+considered at all. At least I don't see any activity or reply from someone 
+beeing responsible of grub2 theming. Andrey's patch wasn't commited too (and I 
+find this patch adequate)
 
-> =D0=92 Sat, 23 Feb 2013 20:35:17 -0800
-> Seth Goldberg <SETH.GOLDBERG@ORACLE.COM> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
->=20
->> Hi there,
->>=20
->>  On some systems, ExitBootServices() will fail due to a change in the mem=
-ory map during execution of the boot services call.   The UEFI spec says tha=
-t in that event, GetMemoryMap() should be repeated, then the new key passed t=
-o another call to ExitBootServices().  Note that the spec doesn't give an up=
-per bound on the number of times to do this dance.  The logic in grub_efi_fi=
-nish_boot_services() just tries once, leading to a failure to properly shut d=
-own boot services and various issue booting UEFI-compliant operating systems=
-.
->=20
-> I have seen reports about ELILO failing due to changed memory map too,
-> but ELILO does retry GetMemoryMap() and still fails
-> (https://bugzilla.novell.com/show_bug.cgi?id=3D800035). Did you test if
-> increasing number of attempts to get memory map fixes it in your case?
-> What hardware is it?
+Is there possibility to became responsible myself? (with commit rights or smth 
+like that)
 
-  Actually, ELILO violates the UEFI spec by calling other UEFI APIs (like me=
-mory allocation APIs) after the failed call to ExitBootServices, which is pr=
-obably why it fails on those systems that require the retry.  The spec expli=
-citly states that ONLY GetMemoryMap is safe to call after a failed call to E=
-xitBootServices.
+There are a lot of things in grub2 theming waiting for being corrected, fixed 
+or updated. And I have many ideas to share.
 
-In my case, it is necessary to repeat the GetMemoryMap / ExitBootServices pa=
-ir an additional time for it to succeed.
+I wish to participate in developing. (maybe not only theming)
 
-  --S
+:)
 
-
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+-- 
+With best regards,
+_______________________________
+Vladimir Testov, ROSA Laboratory.
+www.rosalab.ru
 
