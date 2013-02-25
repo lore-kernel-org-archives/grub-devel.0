@@ -1,53 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UA05P-0008Ta-6s
-	for mharc-grub-devel@gnu.org; Mon, 25 Feb 2013 10:35:27 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:48834)
+	id 1UA5y2-0003bC-3T
+	for mharc-grub-devel@gnu.org; Mon, 25 Feb 2013 16:52:14 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:34267)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1UA05E-0008Mo-6v
-	for grub-devel@gnu.org; Mon, 25 Feb 2013 10:35:25 -0500
+	(envelope-from <phcoder@gmail.com>) id 1UA5xy-0003ZQ-Vf
+	for grub-devel@gnu.org; Mon, 25 Feb 2013 16:52:12 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1UA054-0003so-Jb
-	for grub-devel@gnu.org; Mon, 25 Feb 2013 10:35:16 -0500
-Received: from mail-wg0-f52.google.com ([74.125.82.52]:48682)
+	(envelope-from <phcoder@gmail.com>) id 1UA5xx-0008Mx-Bb
+	for grub-devel@gnu.org; Mon, 25 Feb 2013 16:52:10 -0500
+Received: from mail-wi0-x22a.google.com ([2a00:1450:400c:c05::22a]:39740)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1UA054-0003rm-Dq
-	for grub-devel@gnu.org; Mon, 25 Feb 2013 10:35:06 -0500
-Received: by mail-wg0-f52.google.com with SMTP id 12so2543375wgh.19
-	for <grub-devel@gnu.org>; Mon, 25 Feb 2013 07:35:05 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1UA5xx-0008MY-5B
+	for grub-devel@gnu.org; Mon, 25 Feb 2013 16:52:09 -0500
+Received: by mail-wi0-f170.google.com with SMTP id hm11so5278763wib.5
+	for <grub-devel@gnu.org>; Mon, 25 Feb 2013 13:52:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=x-received:message-id:date:from:user-agent:mime-version:to:subject
 	:references:in-reply-to:x-enigmail-version:content-type;
-	bh=XlFHOSUhdSuMY+gb7apvRTJTvyiaTQLHiB4oOB7kp9Y=;
-	b=BV5/EIRyiKBIWAsFuSu5NOqcWMqEvgsNGlYRax4XmHUteXNPestKxZO1SyZPjnT56W
-	H7Nk0iT6endiHuUi6m0PBg1B4X0t4XfeCz18Lu5hRxB5/i633YVQBCD5FiTVs41C4LZC
-	zotC+XiUachnMWKIN55xo3O47JDOJm+gx3EJNELQ6rTdxhjbvdHPdbqYotSle0O7JyZK
-	YjpbkXqVn6QncoSgJLsJr9UMwe20tH4mUGq3tn5YtFUfRN9TqizdswSm1/uAP2NOe5bH
-	s7zmbl6c512cZwVd3AJd93rR+Q8konfG4/Mv6Hh2zGYT4EwVtUOsvyC6YS71r+1reLVS
-	lRdA==
-X-Received: by 10.180.103.161 with SMTP id fx1mr13016840wib.25.1361806503014; 
-	Mon, 25 Feb 2013 07:35:03 -0800 (PST)
+	bh=H2pxZIjmGNxUs5cJZZ1fEGlOYuFusLyoUSU3Z1qQcSM=;
+	b=RtzIUfVB6U8tg6cdSkR0gSJCqP8WS1rWny/5IRsMi+WzA+obVi+ZOBkUZeljqU6TmY
+	qaunZpRCXdr45Nj/hatmtxI2ULzbJwfwr0gro4PTdLaakvAMGtr3pyJXcV7ljyA8l+E7
+	lAdv9h/rb3/Tjej7tiuNxJHxYJDWWmUtAcAjO1VTCYH4FHBfKu1NRgbztDHS09xaJiZI
+	azQkGdJL5/xAb2FEP71xWbzfBgMz+ce9AJh1B3Kg4/V8vxwZPdmae3YxazFVR8G1qT+7
+	suaITzFuBwyL3xuGD4Fs4flzwcG5yDCTm5CwgIqGmtS8udnPzZGac0iD2CxMKq+OoG6a
+	mICg==
+X-Received: by 10.194.77.129 with SMTP id s1mr22268006wjw.17.1361829127774;
+	Mon, 25 Feb 2013 13:52:07 -0800 (PST)
 Received: from debian.x201.phnet ([217.193.148.98])
-	by mx.google.com with ESMTPS id er3sm15611165wib.1.2013.02.25.07.35.01
+	by mx.google.com with ESMTPS id ek4sm17568595wib.11.2013.02.25.13.52.06
 	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Mon, 25 Feb 2013 07:35:02 -0800 (PST)
-Message-ID: <512B84A2.7030904@gmail.com>
-Date: Mon, 25 Feb 2013 16:34:58 +0100
+	Mon, 25 Feb 2013 13:52:07 -0800 (PST)
+Message-ID: <512BDD02.7020806@gmail.com>
+Date: Mon, 25 Feb 2013 22:52:02 +0100
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
 	rv:10.0.12) Gecko/20130116 Icedove/10.0.12
 MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: I would like to contact with theming authors or to get commit
-	rights and became responsible for grub2 theming.
-References: <17687939.D05DH11mYN@icedphoenix>
-In-Reply-To: <17687939.D05DH11mYN@icedphoenix>
+Subject: Re: [MERGE] * grub-core/Makefile.core.def: permit to build linux16
+	for coreboot.
+References: <20130217215209.24c80653@m4a785t-m.gnutoo.workgroup>
+In-Reply-To: <20130217215209.24c80653@m4a785t-m.gnutoo.workgroup>
 X-Enigmail-Version: 1.4.1
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="------------enig4D4085393F93A123E7E2A809"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
-X-Received-From: 74.125.82.52
+	boundary="------------enig465FBE2AAD65DCEA81866D0A"
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:400c:c05::22a
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -60,49 +61,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 25 Feb 2013 15:35:25 -0000
+X-List-Received-Date: Mon, 25 Feb 2013 21:52:12 -0000
 
 This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig4D4085393F93A123E7E2A809
+--------------enig465FBE2AAD65DCEA81866D0A
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On 25.02.2013 14:07, Vladimir Testov wrote:
+On 17.02.2013 21:52, Denis 'GNUtoo' Carikli wrote:
 
-> I would like to contact with the authors for discussing some ideas.
+> Hi,
 >=20
-> Is there anyone responsible for this part of grub2?
+> Here's a small change for enabling the linux16 command(needed for ipxe)=
+
+> with the coreboot target.
+>=20
+> As stated in the commit message linux16 doesn't work yet.
 >=20
 
-Sorry, for delay. HDD failure has reduced my activity a lot (still got a
-pile of 2GiB of mostly useless lost+found files). I'll answer e-mails
-when I get to it.
+Do you know of any target supporting only linux16 protocol (i.a. no
+multiboot, no linux32) which doesn't need BIOS calls?
 
-> Looks like messages and patches connected with grub2 theming are not be=
-eing=20
-> considered at all. At least I don't see any activity or reply from some=
-one=20
-> beeing responsible of grub2 theming. Andrey's patch wasn't commited too=
- (and I=20
-> find this patch adequate)
+> Denis.
 >=20
-> Is there possibility to became responsible myself? (with commit rights =
-or smth=20
-> like that)
 >=20
-> There are a lot of things in grub2 theming waiting for being corrected,=
- fixed=20
-> or updated. And I have many ideas to share.
 >=20
-> I wish to participate in developing. (maybe not only theming)
->=20
-> :)
->=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
 
 
 
---------------enig4D4085393F93A123E7E2A809
+--------------enig465FBE2AAD65DCEA81866D0A
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -111,10 +103,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.12 (GNU/Linux)
 Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-iF4EAREKAAYFAlErhKIACgkQNak7dOguQgnnoAEApvLdAxxmzPbntG5u/MC8zhMX
-bZ+tR3/6M2Bre7kK6B8A/00/hLuuiphzC8WzecRIVer83TSguY5w44HEuLe6381W
-=PjrX
+iF4EAREKAAYFAlEr3QIACgkQNak7dOguQgkuUgD+M5kqj81macsyBSuBDWNw0tHd
+6b+jcz2BH1RODSSYA60A/j//ZG1+NtFyay3Wy1+JittP2PzDwbn+6SG72ZuStRo+
+=ynT3
 -----END PGP SIGNATURE-----
 
---------------enig4D4085393F93A123E7E2A809--
+--------------enig465FBE2AAD65DCEA81866D0A--
 
