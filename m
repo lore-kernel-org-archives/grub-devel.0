@@ -1,38 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UA6xi-0002je-LY
-	for mharc-grub-devel@gnu.org; Mon, 25 Feb 2013 17:55:58 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:37428)
+	id 1UAG1q-0006bG-Gu
+	for mharc-grub-devel@gnu.org; Tue, 26 Feb 2013 03:36:50 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:44860)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <legendary_bibo@hotmail.com>) id 1UA6xf-0002h9-P3
-	for grub-devel@gnu.org; Mon, 25 Feb 2013 17:55:56 -0500
+	(envelope-from <phcoder@gmail.com>) id 1UAG1j-0006Sd-CA
+	for grub-devel@gnu.org; Tue, 26 Feb 2013 03:36:48 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <legendary_bibo@hotmail.com>) id 1UA6xe-0001sF-7z
-	for grub-devel@gnu.org; Mon, 25 Feb 2013 17:55:55 -0500
-Received: from blu0-omc3-s30.blu0.hotmail.com ([65.55.116.105]:62599)
+	(envelope-from <phcoder@gmail.com>) id 1UAG1f-0002Hz-7f
+	for grub-devel@gnu.org; Tue, 26 Feb 2013 03:36:43 -0500
+Received: from mail-wi0-f181.google.com ([209.85.212.181]:50980)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <legendary_bibo@hotmail.com>) id 1UA6xe-0001s3-3f
-	for grub-devel@gnu.org; Mon, 25 Feb 2013 17:55:54 -0500
-Received: from BLU002-W36 ([65.55.116.74]) by blu0-omc3-s30.blu0.hotmail.com
-	with Microsoft SMTPSVC(6.0.3790.4675); 
-	Mon, 25 Feb 2013 14:35:53 -0800
-X-EIP: [Ix5Qy9/ap2VWOolLmg5hdLgf7jO6FVkN]
-X-Originating-Email: [legendary_bibo@hotmail.com]
-Message-ID: <BLU002-W36F4D27096971625E40FAAFDF30@phx.gbl>
-Content-Type: multipart/alternative;
-	boundary="_4edbf844-d207-4f00-b055-16cc82b25082_"
-From: Gerard Butler <legendary_bibo@hotmail.com>
-To: "grub-devel@gnu.org" <grub-devel@gnu.org>
-Subject: RE: I would like to contact with theming authors or to get commit
-	rights and became responsible for grub2 theming.
-Date: Mon, 25 Feb 2013 15:35:52 -0700
-Importance: Normal
-In-Reply-To: <512B84A2.7030904@gmail.com>
-References: <17687939.D05DH11mYN@icedphoenix>,<512B84A2.7030904@gmail.com>
+	(envelope-from <phcoder@gmail.com>) id 1UAG1e-0002Hk-WF
+	for grub-devel@gnu.org; Tue, 26 Feb 2013 03:36:39 -0500
+Received: by mail-wi0-f181.google.com with SMTP id hm6so4296800wib.8
+	for <grub-devel@gnu.org>; Tue, 26 Feb 2013 00:36:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=x-received:message-id:date:from:user-agent:mime-version:to:subject
+	:references:in-reply-to:x-enigmail-version:content-type;
+	bh=s9xfri89J7PH3Fiunnf+K3SbOtJQrGV3HTz0pin9XD0=;
+	b=dJxl21I3GF7ioOsDWsYCeo2DPuAG/xNHlSNDczjp4ne3eNVPPnwsQDtTMo4GCpc8pr
+	TDGAVaQZ2GhOg6YU/WJ5BIWiVCrkmMTYT9uDnMOxVj7ehibkCQmZLyHKnFLHzuqMKKb8
+	on+c3EG6u8ogAKO6HuWdm+Yr9ahNUl6rQocEiqMI4M5Lsp0TUayWStiugZ1DwfXO9Prq
+	NpZJASgkJO5E8sf++2uRYrXYvLByi644O/HKEF1bjVfj3XO/b22lnJG7JdgCal+fF34O
+	LIuTNkYcGHxBv3WFO2iKh5s+KooA1wNeuQQ6VrJiUWpA2msKoOy4GpNzh1f0pI9B27+3
+	Vi1Q==
+X-Received: by 10.180.74.228 with SMTP id x4mr17766221wiv.0.1361867798091;
+	Tue, 26 Feb 2013 00:36:38 -0800 (PST)
+Received: from debian.x201.phnet ([217.193.148.98])
+	by mx.google.com with ESMTPS id eo1sm19612810wib.8.2013.02.26.00.36.37
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Tue, 26 Feb 2013 00:36:37 -0800 (PST)
+Message-ID: <512C7410.50306@gmail.com>
+Date: Tue, 26 Feb 2013 09:36:32 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:10.0.12) Gecko/20130116 Icedove/10.0.12
 MIME-Version: 1.0
-X-OriginalArrivalTime: 25 Feb 2013 22:35:53.0040 (UTC)
-	FILETIME=[78150500:01CE13A8]
-X-detected-operating-system: by eggs.gnu.org: Windows XP
-X-Received-From: 65.55.116.105
+To: grub-devel@gnu.org
+Subject: Re: I would like to contact with theming authors or to get commit
+	rights and became responsible for grub2 theming.
+References: <17687939.D05DH11mYN@icedphoenix>, <512B84A2.7030904@gmail.com>
+	<BLU002-W36F4D27096971625E40FAAFDF30@phx.gbl>
+In-Reply-To: <BLU002-W36F4D27096971625E40FAAFDF30@phx.gbl>
+X-Enigmail-Version: 1.4.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig60087FF3CDD98AAF54A00DFE"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
+X-Received-From: 209.85.212.181
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -45,104 +61,95 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 25 Feb 2013 22:55:57 -0000
+X-List-Received-Date: Tue, 26 Feb 2013 08:36:48 -0000
 
---_4edbf844-d207-4f00-b055-16cc82b25082_
-Content-Type: text/plain; charset="iso-8859-1"
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig60087FF3CDD98AAF54A00DFE
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-Can I be the official themer? I've already created a ton of grub themes.
+On 25.02.2013 23:35, Gerard Butler wrote:
 
-Date: Mon=2C 25 Feb 2013 16:34:58 +0100
-From: phcoder@gmail.com
-To: grub-devel@gnu.org
-Subject: Re: I would like to contact with theming authors or to get commit	=
-rights and became responsible for grub2 theming.
+> Can I be the official themer? I've already created a ton of grub themes=
+=2E
 
-On 25.02.2013 14:07=2C Vladimir Testov wrote:
-=20
-> I would like to contact with the authors for discussing some ideas.
->=20
-> Is there anyone responsible for this part of grub2?
->=20
-=20
-Sorry=2C for delay. HDD failure has reduced my activity a lot (still got a
-pile of 2GiB of mostly useless lost+found files). I'll answer e-mails
-when I get to it.
-=20
-> Looks like messages and patches connected with grub2 theming are not beei=
-ng=20
-> considered at all. At least I don't see any activity or reply from someon=
-e=20
-> beeing responsible of grub2 theming. Andrey's patch wasn't commited too (=
-and I=20
-> find this patch adequate)
->=20
-> Is there possibility to became responsible myself? (with commit rights or=
- smth=20
-> like that)
->=20
-> There are a lot of things in grub2 theming waiting for being corrected=2C=
- fixed=20
-> or updated. And I have many ideas to share.
->=20
-> I wish to participate in developing. (maybe not only theming)
->=20
-> :)
->=20
-=20
-=20
-=20
+Here we were speaking about code part, not theme itself. In order for
+the theme to be accepted official it needs to adhere to very strict
+liberty and copyright standards which i.a. excludes non-free fonts and
+images. I think it would be better to have separate repository for
+themes. If you want to create and maintain one, feel free to register a
+project on savannah.
 
-_______________________________________________=0A=
-Grub-devel mailing list=0A=
-Grub-devel@gnu.org=0A=
-https://lists.gnu.org/mailman/listinfo/grub-devel 		 	   		  =
+>=20
+> Date: Mon, 25 Feb 2013 16:34:58 +0100
+> From: phcoder@gmail.com
+> To: grub-devel@gnu.org
+> Subject: Re: I would like to contact with theming authors or to get
+> commit rights and became responsible for grub2 theming.
+>=20
+> On 25.02.2013 14:07, Vladimir Testov wrote:
+> =20
+>> I would like to contact with the authors for discussing some ideas.
+>>=20
+>> Is there anyone responsible for this part of grub2?
+>>=20
+> =20
+> Sorry, for delay. HDD failure has reduced my activity a lot (still got =
+a
+> pile of 2GiB of mostly useless lost+found files). I'll answer e-mails
+> when I get to it.
+> =20
+>> Looks like messages and patches connected with grub2 theming are not b=
+eeing=20
+>> considered at all. At least I don't see any activity or reply from som=
+eone=20
+>> beeing responsible of grub2 theming. Andrey's patch wasn't commited to=
+o (and I=20
+>> find this patch adequate)
+>>=20
+>> Is there possibility to became responsible myself? (with commit rights=
+ or smth=20
+>> like that)
+>>=20
+>> There are a lot of things in grub2 theming waiting for being corrected=
+, fixed=20
+>> or updated. And I have many ideas to share.
+>>=20
+>> I wish to participate in developing. (maybe not only theming)
+>>=20
+>> :)
+>>=20
+> =20
+> =20
+> =20
+>=20
+>=20
+> _______________________________________________ Grub-devel mailing list=
 
---_4edbf844-d207-4f00-b055-16cc82b25082_
-Content-Type: text/html; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+> Grub-devel@gnu.org https://lists.gnu.org/mailman/listinfo/grub-devel
+>=20
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
-<html>
-<head>
-<style><!--
-.hmmessage P
-{
-margin:0px=3B
-padding:0px
-}
-body.hmmessage
-{
-font-size: 12pt=3B
-font-family:Calibri
-}
---></style></head>
-<body class=3D'hmmessage'><div dir=3D'ltr'>Can I be the official themer? I'=
-ve already created a ton of grub themes.<br><br><div><div id=3D"SkyDrivePla=
-ceholder"></div>Date: Mon=2C 25 Feb 2013 16:34:58 +0100<br>From: phcoder@gm=
-ail.com<br>To: grub-devel@gnu.org<br>Subject: Re: I would like to contact w=
-ith theming authors or to get commit	rights and became responsible for grub=
-2 theming.<br><br><pre>On 25.02.2013 14:07=2C Vladimir Testov wrote:<br> <b=
-r>&gt=3B I would like to contact with the authors for discussing some ideas=
-.<br>&gt=3B <br>&gt=3B Is there anyone responsible for this part of grub2?<=
-br>&gt=3B <br> <br>Sorry=2C for delay. HDD failure has reduced my activity =
-a lot (still got a<br>pile of 2GiB of mostly useless lost+found files). I'l=
-l answer e-mails<br>when I get to it.<br> <br>&gt=3B Looks like messages an=
-d patches connected with grub2 theming are not beeing <br>&gt=3B considered=
- at all. At least I don't see any activity or reply from someone <br>&gt=3B=
- beeing responsible of grub2 theming. Andrey's patch wasn't commited too (a=
-nd I <br>&gt=3B find this patch adequate)<br>&gt=3B <br>&gt=3B Is there pos=
-sibility to became responsible myself? (with commit rights or smth <br>&gt=
-=3B like that)<br>&gt=3B <br>&gt=3B There are a lot of things in grub2 them=
-ing waiting for being corrected=2C fixed <br>&gt=3B or updated. And I have =
-many ideas to share.<br>&gt=3B <br>&gt=3B I wish to participate in developi=
-ng. (maybe not only theming)<br>&gt=3B <br>&gt=3B :)<br>&gt=3B <br> <br> <b=
-r> <br></pre><br>_______________________________________________=0A=
-Grub-devel mailing list=0A=
-Grub-devel@gnu.org=0A=
-https://lists.gnu.org/mailman/listinfo/grub-devel</div> 		 	   		  </div></=
-body>
-</html>=
 
---_4edbf844-d207-4f00-b055-16cc82b25082_--
+
+
+--------------enig60087FF3CDD98AAF54A00DFE
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.12 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+
+iF4EAREKAAYFAlEsdBAACgkQNak7dOguQgmAjgEAgJXpSyK+/sK7x/9d+jGTGEXv
+ORbdjd2AnT+HQyC8ixMBAJyvm0LbaK/A/zpwaF5agGVi7H1LC/04iNVmwT02nWN9
+=iHRX
+-----END PGP SIGNATURE-----
+
+--------------enig60087FF3CDD98AAF54A00DFE--
 
