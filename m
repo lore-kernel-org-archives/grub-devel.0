@@ -1,48 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UAUwe-0001Lt-5l
-	for mharc-grub-devel@gnu.org; Tue, 26 Feb 2013 19:32:28 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:50834)
+	id 1UAXy0-00078F-Sm
+	for mharc-grub-devel@gnu.org; Tue, 26 Feb 2013 22:46:04 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:49759)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <psusi@ubuntu.com>) id 1UAUwb-0001Lf-A5
-	for grub-devel@gnu.org; Tue, 26 Feb 2013 19:32:27 -0500
+	(envelope-from <legendary_bibo@hotmail.com>) id 1UAXxo-00076S-CO
+	for grub-devel@gnu.org; Tue, 26 Feb 2013 22:46:03 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <psusi@ubuntu.com>) id 1UAUwY-0001vC-9g
-	for grub-devel@gnu.org; Tue, 26 Feb 2013 19:32:25 -0500
-Received: from cdptpa-omtalb.mail.rr.com ([75.180.132.120]:49337)
+	(envelope-from <legendary_bibo@hotmail.com>) id 1UAXxQ-0006W4-NV
+	for grub-devel@gnu.org; Tue, 26 Feb 2013 22:45:52 -0500
+Received: from blu0-omc3-s6.blu0.hotmail.com ([65.55.116.81]:26891)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <psusi@ubuntu.com>) id 1UAUq3-0006yY-QO
-	for grub-devel@gnu.org; Tue, 26 Feb 2013 19:25:39 -0500
-X-Authority-Analysis: v=2.0 cv=XL2yuHdE c=1 sm=0 a=C56BoFkcj+OI1kjAe8jE5A==:17
-	a=MtVMNMWb1ewA:10 a=mBswGg73kkcA:10 a=Teg0PMMbSGUA:10
-	a=S1A5HrydsesA:10 a=8nJEP1OIZ-IA:10 a=fxJcL_dCAAAA:8
-	a=i7n6lW_OkrYA:10 a=QfKxxUxMAAAA:8 a=IsfwetuLZHbiwz_t2FUA:9
-	a=wPNLvfGTeEIA:10 a=C56BoFkcj+OI1kjAe8jE5A==:117
-X-Cloudmark-Score: 0
-X-Authenticated-User: 
-X-Originating-IP: 142.196.87.46
-Received: from [142.196.87.46] ([142.196.87.46:47286] helo=[192.168.1.6])
-	by cdptpa-oedge04.mail.rr.com (envelope-from <psusi@ubuntu.com>)
-	(ecelerity 2.2.3.46 r()) with ESMTP
-	id 0B/47-25887-2825D215; Wed, 27 Feb 2013 00:25:38 +0000
-Message-ID: <512D5282.9030707@ubuntu.com>
-Date: Tue, 26 Feb 2013 19:25:38 -0500
-From: Phillip Susi <psusi@ubuntu.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20130105 Thunderbird/17.0.2
-MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: I would like to contact with theming authors or to get commit
+	(envelope-from <legendary_bibo@hotmail.com>) id 1UAXxQ-0006Vg-I6
+	for grub-devel@gnu.org; Tue, 26 Feb 2013 22:45:28 -0500
+Received: from BLU002-W235 ([65.55.116.73]) by blu0-omc3-s6.blu0.hotmail.com
+	with Microsoft SMTPSVC(6.0.3790.4675); 
+	Tue, 26 Feb 2013 19:45:27 -0800
+X-EIP: [thPqgOZc2TRwzMZ4BYaBTE3HCZ0/w27k]
+X-Originating-Email: [legendary_bibo@hotmail.com]
+Message-ID: <BLU002-W2356D52ACBD2F051CCB64C0FDFD0@phx.gbl>
+Content-Type: multipart/alternative;
+	boundary="_e2a00386-efee-4f29-ba72-675ef30247ab_"
+From: Gerard Butler <legendary_bibo@hotmail.com>
+To: <grub-devel@gnu.org>
+Subject: RE: I would like to contact with theming authors or to get commit
 	rights and became responsible for grub2 theming.
-References: <17687939.D05DH11mYN@icedphoenix>, <512B84A2.7030904@gmail.com>
-	<BLU002-W36F4D27096971625E40FAAFDF30@phx.gbl>
-In-Reply-To: <BLU002-W36F4D27096971625E40FAAFDF30@phx.gbl>
-X-Enigmail-Version: 1.4.6
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 75.180.132.120
-Cc: Gerard Butler <legendary_bibo@hotmail.com>
+Date: Tue, 26 Feb 2013 20:45:27 -0700
+Importance: Normal
+MIME-Version: 1.0
+X-OriginalArrivalTime: 27 Feb 2013 03:45:27.0504 (UTC)
+	FILETIME=[E1BD0D00:01CE149C]
+X-detected-operating-system: by eggs.gnu.org: Windows XP
+X-Received-From: 65.55.116.81
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -55,30 +43,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 27 Feb 2013 00:32:27 -0000
+X-List-Received-Date: Wed, 27 Feb 2013 03:46:03 -0000
 
------BEGIN PGP SIGNED MESSAGE-----
-Hash: SHA1
+--_e2a00386-efee-4f29-ba72-675ef30247ab_
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 
-On 02/25/2013 05:35 PM, Gerard Butler wrote:
-> Can I be the official themer? I've already created a ton of grub
-> themes.
+I don't really have a repository=2C but I have a public Drop box folder tha=
+t I distribute them out of.
+ 		 	   		  =
 
-Is there a repository of them somewhere?  It might be nice to play
-around with that.
+--_e2a00386-efee-4f29-ba72-675ef30247ab_
+Content-Type: text/html; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 
+<html>
+<head>
+<style><!--
+.hmmessage P
+{
+margin:0px=3B
+padding:0px
+}
+body.hmmessage
+{
+font-size: 12pt=3B
+font-family:Calibri
+}
+--></style></head>
+<body class=3D'hmmessage'><div dir=3D'ltr'>I don&#39=3Bt really have a repo=
+sitory=2C but I have a public Drop box folder that I distribute them out of=
+.<br> 		 	   		  </div></body>
+</html>=
 
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.12 (GNU/Linux)
-Comment: Using GnuPG with undefined - http://www.enigmail.net/
-
-iQEcBAEBAgAGBQJRLVKCAAoJEJrBOlT6nu75DgkH/jJDvdHHyNmhPCfLHOGu9SIr
-qzVjfDYkt/yxhH5J05dreStSeUksmEmxbzE6e/WnGyk26bfhIsg4I5HcSQkzQwJA
-G3d9zBGXL1wftwN93hQwZ5MEjco85PST9ZFxuqHXNuxEu/V70Iox+0tpCd0coS8n
-gdCP6sknaMlWsnUNLqv00cDlLrLVHx67G4D3/4z/pZjfeXsIWXrl1VFtdc7z7T6p
-OE72bYS4B3Y+6wkaHKOjIBXEzWa7xke6TmWaZgQCmFHMrCjxbQ/5FN6G9XzUL/rl
-k4S1mPXCIzv13bnsF/GXOT4ioAKIgz+9lHCRkvzmbFV16P0oQDUsNroVvhAwvHA=
-=5ieV
------END PGP SIGNATURE-----
+--_e2a00386-efee-4f29-ba72-675ef30247ab_--
 
