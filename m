@@ -1,43 +1,31 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UBFw9-0001PB-1d
-	for mharc-grub-devel@gnu.org; Thu, 28 Feb 2013 21:43:05 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:60497)
+	id 1UBUeF-000578-L8
+	for mharc-grub-devel@gnu.org; Fri, 01 Mar 2013 13:25:35 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:55125)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1UBFw5-0001Op-QN
-	for grub-devel@gnu.org; Thu, 28 Feb 2013 21:43:04 -0500
+	(envelope-from <lists@colorremedies.com>) id 1UBUeD-000546-0F
+	for grub-devel@gnu.org; Fri, 01 Mar 2013 13:25:33 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1UBFw4-00077e-Ix
-	for grub-devel@gnu.org; Thu, 28 Feb 2013 21:43:01 -0500
-Received: from mail-lb0-f170.google.com ([209.85.217.170]:49254)
+	(envelope-from <lists@colorremedies.com>) id 1UBUeB-0001Xi-6f
+	for grub-devel@gnu.org; Fri, 01 Mar 2013 13:25:32 -0500
+Received: from [50.115.112.57] (port=47833 helo=slmp-550-94.slc.westdc.net)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1UBFw4-00077O-Bj
-	for grub-devel@gnu.org; Thu, 28 Feb 2013 21:43:00 -0500
-Received: by mail-lb0-f170.google.com with SMTP id ge1so1913722lbb.1
-	for <grub-devel@gnu.org>; Thu, 28 Feb 2013 18:42:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=x-received:date:from:to:cc:subject:message-id:in-reply-to
-	:references:x-mailer:mime-version:content-type
-	:content-transfer-encoding;
-	bh=XFXi4PZtsPBIe2qx7scBewZnGAbX87YCCqn23xLeqdw=;
-	b=lb6eL6qLIYiVBIAtOGXnDny4bykB3tzyN8cFPeMrRl4iuFW1kJUhCox+N1RRxR3nU4
-	cZ657SUedf/BiMjogdjxCxJgc4gct9EnBSSbGXwkQ31iWp+r9YyRINlSlbQvkF6kNao1
-	nyT/R51TfcWR9Vb7VXRfAXwYks0xeFvTF2m4aZ9iHn+PC5PnjAQbpYWZQcN6OU3XO25C
-	gw0GAIw3Ji+ob8NhwP4V9FD+kGJOSwDg5xQBwL/4+K5PAOvDc6rXiGjbU+OnzM9MyESx
-	37mpH4SdrTHztHKE4TZPYTCOXYzPZA/upBnrGl9CNVq/TBORYUtgxZzlTnaA3KLjZ+Bf
-	MrpQ==
-X-Received: by 10.152.105.244 with SMTP id gp20mr7546962lab.34.1362105779352; 
-	Thu, 28 Feb 2013 18:42:59 -0800 (PST)
-Received: from opensuse.site (ppp79-139-243-180.pppoe.spdop.ru.
-	[79.139.243.180])
-	by mx.google.com with ESMTPS id l1sm3544105lbn.8.2013.02.28.18.42.58
-	(version=SSLv3 cipher=RC4-SHA bits=128/128);
-	Thu, 28 Feb 2013 18:42:58 -0800 (PST)
-Date: Fri, 1 Mar 2013 06:42:56 +0400
-From: Andrey Borzenkov <arvidjaar@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
+	(envelope-from <lists@colorremedies.com>) id 1UBUeA-0001XR-TA
+	for grub-devel@gnu.org; Fri, 01 Mar 2013 13:25:31 -0500
+Received: from c-24-9-205-42.hsd1.co.comcast.net ([24.9.205.42]:56460
+	helo=mingisapsycho.hsd1.co.comcast.net)
+	by slmp-550-94.slc.westdc.net with esmtpsa (TLSv1:AES128-SHA:128)
+	(Exim 4.80) (envelope-from <lists@colorremedies.com>)
+	id 1UBUe8-0048Jr-4d
+	for grub-devel@gnu.org; Fri, 01 Mar 2013 11:25:28 -0700
+Content-Type: text/plain; charset=us-ascii
+Mime-Version: 1.0 (Mac OS X Mail 6.2 \(1499\))
 Subject: Re: Console Resolution with GRUB2
-Message-ID: <20130301064256.007a7cf7@opensuse.site>
-In-Reply-To: <512FF2BB.3020100@gmail.com>
+From: Chris Murphy <lists@colorremedies.com>
+In-Reply-To: <CADO5Rbibm4EQZ3t7kpQvEnGQHcHeAZgp2BGo+KoFqaingEOkqg@mail.gmail.com>
+Date: Fri, 1 Mar 2013 11:25:26 -0700
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <B3F100E8-1AD8-4C40-9B8A-454B0C521B44@colorremedies.com>
 References: <CADO5Rbh-=WhzRaJ3kX8KPNcoOwQDnWQ-9vUykOPYPYmRn9b55w@mail.gmail.com>
 	<7BA83AD3-3A95-48E9-A48D-32A2EA555D7C@colorremedies.com>
 	<5110B696.6040705@gmail.com>
@@ -49,14 +37,21 @@ References: <CADO5Rbh-=WhzRaJ3kX8KPNcoOwQDnWQ-9vUykOPYPYmRn9b55w@mail.gmail.com>
 	<CADO5Rbhh27+AzN3ZdPeokPWHfwRO179n7LpytYz7rgAgfd-CiA@mail.gmail.com>
 	<51269D62.4050604@gmail.com>
 	<CADO5Rbibm4EQZ3t7kpQvEnGQHcHeAZgp2BGo+KoFqaingEOkqg@mail.gmail.com>
-	<512FF2BB.3020100@gmail.com>
-X-Mailer: Claws Mail 3.9.0 (GTK+ 2.24.10; x86_64-suse-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=KOI8-R
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
-X-Received-From: 209.85.217.170
-Cc: bruce.dubbs@gmail.com
+To: The development of GNU GRUB <grub-devel@gnu.org>
+X-Mailer: Apple Mail (2.1499)
+X-AntiAbuse: This header was added to track abuse,
+	please include it with any abuse report
+X-AntiAbuse: Primary Hostname - slmp-550-94.slc.westdc.net
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - colorremedies.com
+X-Get-Message-Sender-Via: slmp-550-94.slc.westdc.net: authenticated_id:
+	whatever@colorremedies.com
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
+X-Received-From: 50.115.112.57
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -69,24 +64,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 01 Mar 2013 02:43:04 -0000
+X-List-Received-Date: Fri, 01 Mar 2013 18:25:34 -0000
 
-В Thu, 28 Feb 2013 18:13:47 -0600
-Bruce Dubbs <bruce.dubbs@gmail.com> пишет:
 
-> D.J.J. Ring, Jr. wrote:
-> > Hello Bruce,
-> >
-> > The "problem" with this is that grub.cfg says "Do Not Edit this File".
-> 
-> The reason it says this is that it is embedded in the script 
-> grub-mkconfig.  It overwrites the grub.cfg, but if you don't run that 
-> and only do manual edits, then it's not there.  The problem is that many 
-> distros think they know more than the user (usually true, but not 
-> always) and always run grub-mkconfig every time the they update the 
-> kernel whether you want that or not.
-> 
+On Feb 28, 2013, at 4:44 PM, "D.J.J. Ring, Jr." <n1ea@arrl.net> wrote:
 
-How are you going to add new kernel to grub.cfg without recreating
-grub.cfg?
+> Hello Bruce,
+>=20
+> The "problem" with this is that grub.cfg says "Do Not Edit this File".
+>=20
+> Why cannot grub2 have an easy way to change console resolution?
+>=20
+> When I open console programs, the display is tiny.  Also console =
+programs with ncurses graphics are tiny.  These would be full screen if =
+I could make console mode 640x480.
+
+This sounds familiar. I can't remember if it's in help or devel, but =
+changing the console resolution is the wrong way to fix this because =
+invariably that makes LCDs (and most any non-CRT display technology) =
+look like crap because in fact you can't change their resolution like =
+you could with a CRT. Maybe the simplest thing to do is replace the =
+default fonts, with rebuilt larger ones. There is a grub font utility, =
+I'm spacing the name of it at the moment.
+
+If you need a simpler boot loader, with a simpler scripting language, =
+check out extlinux. But I'm not sure if it supports variable font sizes.
+
+
+Chris Murphy=
 
