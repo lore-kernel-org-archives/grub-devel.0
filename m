@@ -1,35 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UBD9n-0000yV-3Y
-	for mharc-grub-devel@gnu.org; Thu, 28 Feb 2013 18:44:59 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:52575)
+	id 1UBDbn-0005oB-PG
+	for mharc-grub-devel@gnu.org; Thu, 28 Feb 2013 19:13:55 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:57823)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <djringjr@gmail.com>) id 1UBD9g-0000xV-Re
-	for grub-devel@gnu.org; Thu, 28 Feb 2013 18:44:58 -0500
+	(envelope-from <bruce.dubbs@gmail.com>) id 1UBDbk-0005nk-HM
+	for grub-devel@gnu.org; Thu, 28 Feb 2013 19:13:54 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <djringjr@gmail.com>) id 1UBD9c-0003yh-9F
-	for grub-devel@gnu.org; Thu, 28 Feb 2013 18:44:52 -0500
-Received: from mail-ob0-x229.google.com ([2607:f8b0:4003:c01::229]:34173)
+	(envelope-from <bruce.dubbs@gmail.com>) id 1UBDbj-0003aq-DP
+	for grub-devel@gnu.org; Thu, 28 Feb 2013 19:13:52 -0500
+Received: from mail-oa0-f54.google.com ([209.85.219.54]:55639)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <djringjr@gmail.com>) id 1UBD9c-0003yL-1u
-	for grub-devel@gnu.org; Thu, 28 Feb 2013 18:44:48 -0500
-Received: by mail-ob0-f169.google.com with SMTP id ta14so593175obb.0
-	for <grub-devel@gnu.org>; Thu, 28 Feb 2013 15:44:46 -0800 (PST)
+	(envelope-from <bruce.dubbs@gmail.com>) id 1UBDbj-0003aH-7i
+	for grub-devel@gnu.org; Thu, 28 Feb 2013 19:13:51 -0500
+Received: by mail-oa0-f54.google.com with SMTP id n12so4715603oag.41
+	for <grub-devel@gnu.org>; Thu, 28 Feb 2013 16:13:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=x-received:mime-version:sender:in-reply-to:references:from:date
-	:x-google-sender-auth:message-id:subject:to:content-type;
-	bh=I+IyoDZDpxG3AyiCj+kjwzGf6rvsudrLCuKoxuT6+pg=;
-	b=jQacs9dX3hFRPHnbOav7nf0U5CHd/XkEO/dpbAEAlWMyog6xMPoWhhNbRkikUhG7lT
-	kWGr2rUMAtvpYCp52r2Hb4xVHxJwTJxzzJI0y0CuKBuWvwqS27UsrjAVmgF6yw3T8VQD
-	b5Q5QDkDJEZvEyykrALAbqrUjxNTCzppfMD4xPJZHzuB+qnN6M56jWpynyX2rJMxF7r+
-	hGaUb+Ljut1q/vQjGQc5Hh/bIFcGeQ/FD8iSS248I1ScO0FCkzPYOg4cUI7X4jQ4h41l
-	3IQ7EhBQZc2FFNYmABraqC58Uk4WWTmX3dg++WX05+OdVLWv7LLasBSn4n+E3xu5Kkua
-	bEcw==
-X-Received: by 10.60.9.1 with SMTP id v1mr6885657oea.130.1362095086546; Thu,
-	28 Feb 2013 15:44:46 -0800 (PST)
+	h=x-received:message-id:date:from:user-agent:mime-version:to:subject
+	:references:in-reply-to:content-type:content-transfer-encoding;
+	bh=J2HrqoI08xmF1uNc49bx6CV5Nhafe9Vyc784B1TAm8s=;
+	b=nIZpgAsYZSVwK+zEvD8IXO4Cvx3bi8AITM1KUr3mOlCjmJ67yQeVo+Dlu8+3sKSj3Q
+	6V1U5TpxMQA4fM7wwrF1Hdwdk3yrIqcm8L1r1goCwf3C5OHfSjZoZZrpFb0op3m6m8yZ
+	llqzuWQs0VvhGaibrvUrk+FTMDML15pYGAwqCetoq4s+bE/8oAxX4syWW23pVcO+GDkf
+	Ni9H/FTRqQYcG7IO8Gd4OeOOvfqIhvewfzG1K1ry5+q0oJTBGiflZ2zYCbPJllZ9rYLp
+	wANnF+8Qe7woSu7SaZLkn8U2I/pfATW1W/Q4OF7EK2JFVYMZQ3UFDtXAu4Ujnb8W7AK4
+	XKKA==
+X-Received: by 10.60.30.33 with SMTP id p1mr7274555oeh.66.1362096830108;
+	Thu, 28 Feb 2013 16:13:50 -0800 (PST)
+Received: from [192.168.0.75] (cpe-70-123-218-92.satx.res.rr.com.
+	[70.123.218.92])
+	by mx.google.com with ESMTPS id ad19sm15625342oec.0.2013.02.28.16.13.48
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Thu, 28 Feb 2013 16:13:48 -0800 (PST)
+Message-ID: <512FF2BB.3020100@gmail.com>
+Date: Thu, 28 Feb 2013 18:13:47 -0600
+From: Bruce Dubbs <bruce.dubbs@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux i686;
+	rv:13.0) Gecko/20120628 Firefox/13.0.1 SeaMonkey/2.10.1
 MIME-Version: 1.0
-Sender: djringjr@gmail.com
-Received: by 10.76.87.5 with HTTP; Thu, 28 Feb 2013 15:44:05 -0800 (PST)
-In-Reply-To: <51269D62.4050604@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: Console Resolution with GRUB2
 References: <CADO5Rbh-=WhzRaJ3kX8KPNcoOwQDnWQ-9vUykOPYPYmRn9b55w@mail.gmail.com>
 	<7BA83AD3-3A95-48E9-A48D-32A2EA555D7C@colorremedies.com>
 	<5110B696.6040705@gmail.com>
@@ -40,16 +49,12 @@ References: <CADO5Rbh-=WhzRaJ3kX8KPNcoOwQDnWQ-9vUykOPYPYmRn9b55w@mail.gmail.com>
 	<CADO5Rbh_-CkZCco-iC3XFE-xGVbA30HUrU-pJuvY6zLfhCLdsA@mail.gmail.com>
 	<CADO5Rbhh27+AzN3ZdPeokPWHfwRO179n7LpytYz7rgAgfd-CiA@mail.gmail.com>
 	<51269D62.4050604@gmail.com>
-From: "D.J.J. Ring, Jr." <n1ea@arrl.net>
-Date: Thu, 28 Feb 2013 18:44:05 -0500
-X-Google-Sender-Auth: 0D-KiMnTfmnvBdiJJsVWhT0ImWk
-Message-ID: <CADO5Rbibm4EQZ3t7kpQvEnGQHcHeAZgp2BGo+KoFqaingEOkqg@mail.gmail.com>
-Subject: Re: Console Resolution with GRUB2
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=e89a8fb20318c9c4b504d6d17904
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2607:f8b0:4003:c01::229
+	<CADO5Rbibm4EQZ3t7kpQvEnGQHcHeAZgp2BGo+KoFqaingEOkqg@mail.gmail.com>
+In-Reply-To: <CADO5Rbibm4EQZ3t7kpQvEnGQHcHeAZgp2BGo+KoFqaingEOkqg@mail.gmail.com>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
+X-Received-From: 209.85.219.54
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,199 +67,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 28 Feb 2013 23:44:58 -0000
+X-List-Received-Date: Fri, 01 Mar 2013 00:13:54 -0000
 
---e89a8fb20318c9c4b504d6d17904
-Content-Type: text/plain; charset=UTF-8
-
-Hello Bruce,
-
-The "problem" with this is that grub.cfg says "Do Not Edit this File".
-
-Why cannot grub2 have an easy way to change console resolution?
-
-When I open console programs, the display is tiny.  Also console programs
-with ncurses graphics are tiny.  These would be full screen if I could make
-console mode 640x480.
-
-Grub had an easy way to do this.  I haven't tried Bruce's method because it
-says not to edit the file.
-
-Also when I upgrade a kernel and regenerate the grub menu, the settings
-will be overwritten.
-
-Any suggestions?
-
-David
-
-On Thu, Feb 21, 2013 at 5:19 PM, Bruce Dubbs <bruce.dubbs@gmail.com> wrote:
-
-> D.J.J. Ring, Jr. wrote:
+D.J.J. Ring, Jr. wrote:
+> Hello Bruce,
 >
->> Hello Peter and the rest of the group.
->>
->> I appreciate Peter's efforts to help.
->>
->> However, nothing so far works as needed.
->>
->> With the old grub users who needed larger size characters simply added a
->> vga= line to the boot code.  It was simple.
->>
->> Now it seems to be very complex.
->>
->> In fact all the answers I can find on the various newsgroups no longer
->> work.  Also there is no one answer, but many answers, and then there are
->> comments like "this no longer works".
->> font
->> Would someone make it so that users can make large fonts in the console?
->> There are those of us who are nearly blind but still like to see the
->> characters on the screen.  We are comfortable using 640 x 480
->> configuration.
->>
->> Completely blind people of course have no need to change the font size.  I
->> understand and have changed the font size in the grub menu, but unless I
->> can keep that resolution in the console, it is not what I want and need.
->>
->> If I could keep that character size in console while running the screen at
->> high resolution it would be perfect.
->>
->> However, the problem still remains:  It is very difficult to do for a new
->> user who wishes to use a console only system as many blind users wish to.
->>
->> I am disappointed that I cannot find an answer to this question, if there
->> is a better place to ask, I would be most happy to know of it, and I will
->> ask there.
->>
->
-> I don't know what others may say, but I just use a custom grub.cfg file.
->  Avoid the scripts in /etc/grub.d.  After all the only thing really needed
-> in grub.cfg is:
->
-> ### grub.cfg
-> set default=0
-> set timeout=5
->
-> insmod ext2
-> set root=(hd0,1)
->
-> menuentry "entry1" {}
-> menuentry "entry2" {}
->
-> etc.  Adjust values to need.
->
-> Using this simple configuration, grub never changes the screen resolution.
->  Any other changes are OS specific.
->
->   -- Bruce
->
->
-> ______________________________**_________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/**listinfo/grub-devel<https://lists.gnu.org/mailman/listinfo/grub-devel>
->
+> The "problem" with this is that grub.cfg says "Do Not Edit this File".
 
---e89a8fb20318c9c4b504d6d17904
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+The reason it says this is that it is embedded in the script 
+grub-mkconfig.  It overwrites the grub.cfg, but if you don't run that 
+and only do manual edits, then it's not there.  The problem is that many 
+distros think they know more than the user (usually true, but not 
+always) and always run grub-mkconfig every time the they update the 
+kernel whether you want that or not.
 
-Hello Bruce,<div><br></div><div>The &quot;problem&quot; with this is that g=
-rub.cfg says &quot;Do Not Edit this File&quot;.</div><div><br></div><div>Wh=
-y cannot grub2 have an easy way to change console resolution?</div><div>
+> Why cannot grub2 have an easy way to change console resolution?
 
-<br></div><div>When I open console programs, the display is tiny. =C2=A0Als=
-o console programs with ncurses graphics are tiny. =C2=A0These would be ful=
-l screen if I could make console mode 640x480.</div><div><br></div><div>Gru=
-b had an easy way to do this. =C2=A0I haven&#39;t tried Bruce&#39;s method =
-because it says not to edit the file.</div>
+I believe that's hardware dependent.
 
-<div><br></div><div>Also when I upgrade a kernel and regenerate the grub me=
-nu, the settings will be overwritten.</div><div><br></div><div>Any suggesti=
-ons?</div><div><br></div><div>David<br><br><div class=3D"gmail_quote">On Th=
-u, Feb 21, 2013 at 5:19 PM, Bruce Dubbs <span dir=3D"ltr">&lt;<a href=3D"ma=
-ilto:bruce.dubbs@gmail.com" target=3D"_blank">bruce.dubbs@gmail.com</a>&gt;=
-</span> wrote:<br>
+> When I open console programs, the display is tiny.  Also console programs
+> with ncurses graphics are tiny.  These would be full screen if I could make
+> console mode 640x480.
 
-<blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1p=
-x #ccc solid;padding-left:1ex"><div class=3D"HOEnZb"><div class=3D"h5">D.J.=
-J. Ring, Jr. wrote:<br>
-<blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1p=
-x #ccc solid;padding-left:1ex">
-Hello Peter and the rest of the group.<br>
-<br>
-I appreciate Peter&#39;s efforts to help.<br>
-<br>
-However, nothing so far works as needed.<br>
-<br>
-With the old grub users who needed larger size characters simply added a<br=
+That's probably because the kernel is configured to use a framebuffer by 
+default.  It's not a grub issue at that point.
+
+To disable the freamebuffer, see the advice in 
+https://wiki.ubuntu.com/FrameBuffer
+
+> Grub had an easy way to do this.  I haven't tried Bruce's method because it
+> says not to edit the file.
 >
-vga=3D line to the boot code. =C2=A0It was simple.<br>
-<br>
-Now it seems to be very complex.<br>
-<br>
-In fact all the answers I can find on the various newsgroups no longer<br>
-work. =C2=A0Also there is no one answer, but many answers, and then there a=
-re<br>
-comments like &quot;this no longer works&quot;.<br>
-font<br>
-Would someone make it so that users can make large fonts in the console?<br=
->
-There are those of us who are nearly blind but still like to see the<br>
-characters on the screen. =C2=A0We are comfortable using 640 x 480 configur=
-ation.<br>
-<br>
-Completely blind people of course have no need to change the font size. =C2=
-=A0I<br>
-understand and have changed the font size in the grub menu, but unless I<br=
->
-can keep that resolution in the console, it is not what I want and need.<br=
->
-<br>
-If I could keep that character size in console while running the screen at<=
-br>
-high resolution it would be perfect.<br>
-<br>
-However, the problem still remains: =C2=A0It is very difficult to do for a =
-new<br>
-user who wishes to use a console only system as many blind users wish to.<b=
-r>
-<br>
-I am disappointed that I cannot find an answer to this question, if there<b=
-r>
-is a better place to ask, I would be most happy to know of it, and I will<b=
-r>
-ask there.<br>
-</blockquote>
-<br></div></div>
-I don&#39;t know what others may say, but I just use a custom grub.cfg file=
-. =C2=A0Avoid the scripts in /etc/grub.d. =C2=A0After all the only thing re=
-ally needed in grub.cfg is:<br>
-<br>
-### grub.cfg<br>
-set default=3D0<br>
-set timeout=3D5<br>
-<br>
-insmod ext2<br>
-set root=3D(hd0,1)<br>
-<br>
-menuentry &quot;entry1&quot; {}<br>
-menuentry &quot;entry2&quot; {}<br>
-<br>
-etc. =C2=A0Adjust values to need.<br>
-<br>
-Using this simple configuration, grub never changes the screen resolution. =
-=C2=A0Any other changes are OS specific.<span class=3D"HOEnZb"><font color=
-=3D"#888888"><br>
-<br>
-=C2=A0 -- Bruce</font></span><div class=3D"HOEnZb"><div class=3D"h5"><br>
-<br>
-______________________________<u></u>_________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
-/a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bl=
-ank">https://lists.gnu.org/mailman/<u></u>listinfo/grub-devel</a><br>
-</div></div></blockquote></div><br></div>
+> Also when I upgrade a kernel and regenerate the grub menu, the settings
+> will be overwritten.
 
---e89a8fb20318c9c4b504d6d17904--
+Keep a backup of /boot/grub/grub.cfg and restore it after upgrading the 
+kernel.  Then edit the file to add the new kernel.
+
+   -- Bruce
 
