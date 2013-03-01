@@ -1,50 +1,61 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UBFjw-00061B-U9
-	for mharc-grub-devel@gnu.org; Thu, 28 Feb 2013 21:30:28 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:55292)
+	id 1UBFvT-0000lH-Ps
+	for mharc-grub-devel@gnu.org; Thu, 28 Feb 2013 21:42:23 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:60201)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <legendary_bibo@hotmail.com>) id 1UBFjt-00060s-4g
-	for grub-devel@gnu.org; Thu, 28 Feb 2013 21:30:27 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1UBFvR-0000l3-Ia
+	for grub-devel@gnu.org; Thu, 28 Feb 2013 21:42:22 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <legendary_bibo@hotmail.com>) id 1UBFjo-0002ZF-SO
-	for grub-devel@gnu.org; Thu, 28 Feb 2013 21:30:25 -0500
-Received: from blu0-omc3-s16.blu0.hotmail.com ([65.55.116.91]:1879)
+	(envelope-from <arvidjaar@gmail.com>) id 1UBFvQ-0006uO-Fv
+	for grub-devel@gnu.org; Thu, 28 Feb 2013 21:42:21 -0500
+Received: from mail-lb0-f176.google.com ([209.85.217.176]:33701)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <legendary_bibo@hotmail.com>) id 1UBFjo-0002YZ-NQ
-	for grub-devel@gnu.org; Thu, 28 Feb 2013 21:30:20 -0500
-Received: from BLU002-W144 ([65.55.116.73]) by blu0-omc3-s16.blu0.hotmail.com
-	with Microsoft SMTPSVC(6.0.3790.4675); 
-	Thu, 28 Feb 2013 18:30:19 -0800
-X-EIP: [dAGqX/8JmfO6cFfit74zYbJkMUDp3lwV]
-X-Originating-Email: [legendary_bibo@hotmail.com]
-Message-ID: <BLU002-W144E605075DFCEBDEFCFACFFDFF0@phx.gbl>
-Content-Type: multipart/alternative;
-	boundary="_5081fd1d-91fe-4209-b831-f9920ab52847_"
-From: Gerard Butler <legendary_bibo@hotmail.com>
-To: "grub-devel@gnu.org" <grub-devel@gnu.org>
-Subject: RE: Console Resolution with GRUB2
-Date: Thu, 28 Feb 2013 19:30:19 -0700
-Importance: Normal
-In-Reply-To: <513008FD.6030400@gmail.com>
-References: <CADO5Rbh-=WhzRaJ3kX8KPNcoOwQDnWQ-9vUykOPYPYmRn9b55w@mail.gmail.com>,
-	<7BA83AD3-3A95-48E9-A48D-32A2EA555D7C@colorremedies.com>,
-	<5110B696.6040705@gmail.com>,
-	<CADO5Rbhi5Z80MeDv5X58f8r1VBqG9pGr1PnZMMaCw6wZ=g4KpQ@mail.gmail.com>,
-	<CADO5Rbi_0sC33nSfohfFFALRVHPoftPmNx7FAbtWmSwoxiYoUw@mail.gmail.com>,
-	<CADO5RbjxQpxaJStfYva47UP3RFWvS0+V-P-T7GzWscgfT4RRUw@mail.gmail.com>,
-	<5112DCBA.2070003@catcity.dyndns.org>,
-	<CADO5Rbh_-CkZCco-iC3XFE-xGVbA30HUrU-pJuvY6zLfhCLdsA@mail.gmail.com>,
-	<CADO5Rbhh27+AzN3ZdPeokPWHfwRO179n7LpytYz7rgAgfd-CiA@mail.gmail.com>,
-	<51269D62.4050604@gmail.com>,
-	<CADO5Rbibm4EQZ3t7kpQvEnGQHcHeAZgp2BGo+KoFqaingEOkqg@mail.gmail.com>,
-	<512FF2BB.3020100@gmail.com>,
-	<CADO5Rbi9Fbh-WD+902b6Eu_grERdzqQDXfjoCz_F9G+7gh0n0w@mail.gmail.com>,
-	<513008FD.6030400@gmail.com>
-MIME-Version: 1.0
-X-OriginalArrivalTime: 01 Mar 2013 02:30:19.0502 (UTC)
-	FILETIME=[B79608E0:01CE1624]
-X-detected-operating-system: by eggs.gnu.org: Windows XP
-X-Received-From: 65.55.116.91
+	(envelope-from <arvidjaar@gmail.com>) id 1UBFvQ-0006uF-8f
+	for grub-devel@gnu.org; Thu, 28 Feb 2013 21:42:20 -0500
+Received: by mail-lb0-f176.google.com with SMTP id s4so1873897lbc.21
+	for <grub-devel@gnu.org>; Thu, 28 Feb 2013 18:42:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=x-received:date:from:to:cc:subject:message-id:in-reply-to
+	:references:x-mailer:mime-version:content-type
+	:content-transfer-encoding;
+	bh=kI/30tXUsOpO0ZEs3VSe/RtA1TiryUGbntLuQWBxbqs=;
+	b=yaTEG3L6h6WNum6gcCAlcpKVX2bwSGDte6lad0idNxkwSctU/2dovyhA851BUtEgaG
+	W84WE+l2vnmlt6hstSAJirJEFoDvJ8nIPqNl1q+tKv8ILyTRk6Mkqpku3pFcocSr2/Gw
+	bGNTglf3fuDbDpnvQ5zKQdlOhry/Xy3bagt7QwGcbetF4u606D44Ew0HzY9bQ/i1drFZ
+	kgixSaSFYJbJP3H05rQvaYL7f5TWldOli9ViVqWzgZ0L3Q+Udpj0RidFrZ8cJ/zeXtDf
+	v6vXDQkQ3nt7mGjVBDMF+VqKY7MobdZfhjlOvE2Gm7RevZz+dOIXd4A9p/XfQ8GRc+iA
+	NWwQ==
+X-Received: by 10.112.87.66 with SMTP id v2mr79486lbz.130.1362105739093;
+	Thu, 28 Feb 2013 18:42:19 -0800 (PST)
+Received: from opensuse.site (ppp79-139-243-180.pppoe.spdop.ru.
+	[79.139.243.180])
+	by mx.google.com with ESMTPS id g6sm3539048lbd.14.2013.02.28.18.42.17
+	(version=SSLv3 cipher=RC4-SHA bits=128/128);
+	Thu, 28 Feb 2013 18:42:18 -0800 (PST)
+Date: Fri, 1 Mar 2013 06:42:16 +0400
+From: Andrey Borzenkov <arvidjaar@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: Console Resolution with GRUB2
+Message-ID: <20130301064216.2dfd3a88@opensuse.site>
+In-Reply-To: <CADO5Rbibm4EQZ3t7kpQvEnGQHcHeAZgp2BGo+KoFqaingEOkqg@mail.gmail.com>
+References: <CADO5Rbh-=WhzRaJ3kX8KPNcoOwQDnWQ-9vUykOPYPYmRn9b55w@mail.gmail.com>
+	<7BA83AD3-3A95-48E9-A48D-32A2EA555D7C@colorremedies.com>
+	<5110B696.6040705@gmail.com>
+	<CADO5Rbhi5Z80MeDv5X58f8r1VBqG9pGr1PnZMMaCw6wZ=g4KpQ@mail.gmail.com>
+	<CADO5Rbi_0sC33nSfohfFFALRVHPoftPmNx7FAbtWmSwoxiYoUw@mail.gmail.com>
+	<CADO5RbjxQpxaJStfYva47UP3RFWvS0+V-P-T7GzWscgfT4RRUw@mail.gmail.com>
+	<5112DCBA.2070003@catcity.dyndns.org>
+	<CADO5Rbh_-CkZCco-iC3XFE-xGVbA30HUrU-pJuvY6zLfhCLdsA@mail.gmail.com>
+	<CADO5Rbhh27+AzN3ZdPeokPWHfwRO179n7LpytYz7rgAgfd-CiA@mail.gmail.com>
+	<51269D62.4050604@gmail.com>
+	<CADO5Rbibm4EQZ3t7kpQvEnGQHcHeAZgp2BGo+KoFqaingEOkqg@mail.gmail.com>
+X-Mailer: Claws Mail 3.9.0 (GTK+ 2.24.10; x86_64-suse-linux-gnu)
+Mime-Version: 1.0
+Content-Type: text/plain; charset=KOI8-R
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
+X-Received-From: 209.85.217.176
+Cc: n1ea@arrl.net
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -57,214 +68,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 01 Mar 2013 02:30:27 -0000
+X-List-Received-Date: Fri, 01 Mar 2013 02:42:22 -0000
 
---_5081fd1d-91fe-4209-b831-f9920ab52847_
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+В Thu, 28 Feb 2013 18:44:05 -0500
+"D.J.J. Ring, Jr." <n1ea@arrl.net> пишет:
 
-Wasn't there a graphical application that let you select the resolution for=
- grub? I know KDE had it built into the system settings.
+> Hello Bruce,
+> 
+> The "problem" with this is that grub.cfg says "Do Not Edit this File".
+> 
+> Why cannot grub2 have an easy way to change console resolution?
+> 
 
-> Date: Thu=2C 28 Feb 2013 19:48:45 -0600
-> From: bruce.dubbs@gmail.com
-> To: grub-devel@gnu.org
-> Subject: Re: Console Resolution with GRUB2
->=20
-> D.J.J. Ring=2C Jr. wrote:
-> > This is way too complicated for the average user.
->=20
-> Yes.  I have to agree with that.  My comments were directed at advanced=20
-> users.
->=20
-> > Also some distro's don't have menu.list - I have none for example with =
-Arch
-> > Linux.
->=20
-> menu.lst was the configuration file for Grub Legacy.  GRUB2 uses grub.cfg=
-.
->=20
-> > GRUB used to have a way of just adding at the grub menu the vga mode.  =
-It
-> > was simple.
-> >
-> > Can't that be done with GRUB2?
->=20
-> I believe that's a distro issue.  They all do the grub configuration a=20
-> little differently.  You either do a custom configuration file or use=20
-> the distro's method of building it.
->=20
->     -- Bruce
->=20
-> > On Thu=2C Feb 28=2C 2013 at 7:13 PM=2C Bruce Dubbs <bruce.dubbs@gmail.c=
-om> wrote:
-> >
-> >> D.J.J. Ring=2C Jr. wrote:
-> >>
-> >>> Hello Bruce=2C
-> >>>
-> >>> The "problem" with this is that grub.cfg says "Do Not Edit this File"=
-.
-> >>>
-> >>
-> >> The reason it says this is that it is embedded in the script
-> >> grub-mkconfig.  It overwrites the grub.cfg=2C but if you don't run tha=
-t and
-> >> only do manual edits=2C then it's not there.  The problem is that many
-> >> distros think they know more than the user (usually true=2C but not al=
-ways)
-> >> and always run grub-mkconfig every time the they update the kernel whe=
-ther
-> >> you want that or not.
-> >>
-> >>
-> >>   Why cannot grub2 have an easy way to change console resolution?
-> >>>
-> >>
-> >> I believe that's hardware dependent.
-> >>
-> >>
-> >>   When I open console programs=2C the display is tiny.  Also console p=
-rograms
-> >>> with ncurses graphics are tiny.  These would be full screen if I coul=
-d
-> >>> make
-> >>> console mode 640x480.
-> >>>
-> >>
-> >> That's probably because the kernel is configured to use a framebuffer =
-by
-> >> default.  It's not a grub issue at that point.
-> >>
-> >> To disable the freamebuffer=2C see the advice in https://wiki.ubuntu.c=
-om/**
-> >> FrameBuffer <https://wiki.ubuntu.com/FrameBuffer>
-> >>
-> >>
-> >>   Grub had an easy way to do this.  I haven't tried Bruce's method bec=
-ause
-> >>> it
-> >>> says not to edit the file.
-> >>>
-> >>> Also when I upgrade a kernel and regenerate the grub menu=2C the sett=
-ings
-> >>> will be overwritten.
-> >>>
-> >>
-> >> Keep a backup of /boot/grub/grub.cfg and restore it after upgrading th=
-e
-> >> kernel.  Then edit the file to add the new kernel.
-> >>
-> >>
-> >>    -- Bruce
-> >>
-> >> ______________________________**_________________
-> >> Grub-devel mailing list
-> >> Grub-devel@gnu.org
-> >> https://lists.gnu.org/mailman/**listinfo/grub-devel<https://lists.gnu.=
-org/mailman/listinfo/grub-devel>
-> >>
-> >
-> >
-> >
-> > _______________________________________________
-> > Grub-devel mailing list
-> > Grub-devel@gnu.org
-> > https://lists.gnu.org/mailman/listinfo/grub-devel
-> >
->=20
->=20
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
- 		 	   		  =
+info grub2 > Configuration > Simple configuration
 
---_5081fd1d-91fe-4209-b831-f9920ab52847_
-Content-Type: text/html; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
-
-<html>
-<head>
-<style><!--
-.hmmessage P
-{
-margin:0px=3B
-padding:0px
-}
-body.hmmessage
-{
-font-size: 12pt=3B
-font-family:Calibri
-}
---></style></head>
-<body class=3D'hmmessage'><div dir=3D'ltr'>Wasn't there a graphical applica=
-tion that let you select the resolution for grub? I know KDE had it built i=
-nto the system settings.<br><br><div><div id=3D"SkyDrivePlaceholder"></div>=
-&gt=3B Date: Thu=2C 28 Feb 2013 19:48:45 -0600<br>&gt=3B From: bruce.dubbs@=
-gmail.com<br>&gt=3B To: grub-devel@gnu.org<br>&gt=3B Subject: Re: Console R=
-esolution with GRUB2<br>&gt=3B <br>&gt=3B D.J.J. Ring=2C Jr. wrote:<br>&gt=
-=3B &gt=3B This is way too complicated for the average user.<br>&gt=3B <br>=
-&gt=3B Yes.  I have to agree with that.  My comments were directed at advan=
-ced <br>&gt=3B users.<br>&gt=3B <br>&gt=3B &gt=3B Also some distro's don't =
-have menu.list - I have none for example with Arch<br>&gt=3B &gt=3B Linux.<=
-br>&gt=3B <br>&gt=3B menu.lst was the configuration file for Grub Legacy.  =
-GRUB2 uses grub.cfg.<br>&gt=3B <br>&gt=3B &gt=3B GRUB used to have a way of=
- just adding at the grub menu the vga mode.  It<br>&gt=3B &gt=3B was simple=
-.<br>&gt=3B &gt=3B<br>&gt=3B &gt=3B Can't that be done with GRUB2?<br>&gt=
-=3B <br>&gt=3B I believe that's a distro issue.  They all do the grub confi=
-guration a <br>&gt=3B little differently.  You either do a custom configura=
-tion file or use <br>&gt=3B the distro's method of building it.<br>&gt=3B <=
-br>&gt=3B     -- Bruce<br>&gt=3B <br>&gt=3B &gt=3B On Thu=2C Feb 28=2C 2013=
- at 7:13 PM=2C Bruce Dubbs &lt=3Bbruce.dubbs@gmail.com&gt=3B wrote:<br>&gt=
-=3B &gt=3B<br>&gt=3B &gt=3B&gt=3B D.J.J. Ring=2C Jr. wrote:<br>&gt=3B &gt=
-=3B&gt=3B<br>&gt=3B &gt=3B&gt=3B&gt=3B Hello Bruce=2C<br>&gt=3B &gt=3B&gt=
-=3B&gt=3B<br>&gt=3B &gt=3B&gt=3B&gt=3B The "problem" with this is that grub=
-.cfg says "Do Not Edit this File".<br>&gt=3B &gt=3B&gt=3B&gt=3B<br>&gt=3B &=
-gt=3B&gt=3B<br>&gt=3B &gt=3B&gt=3B The reason it says this is that it is em=
-bedded in the script<br>&gt=3B &gt=3B&gt=3B grub-mkconfig.  It overwrites t=
-he grub.cfg=2C but if you don't run that and<br>&gt=3B &gt=3B&gt=3B only do=
- manual edits=2C then it's not there.  The problem is that many<br>&gt=3B &=
-gt=3B&gt=3B distros think they know more than the user (usually true=2C but=
- not always)<br>&gt=3B &gt=3B&gt=3B and always run grub-mkconfig every time=
- the they update the kernel whether<br>&gt=3B &gt=3B&gt=3B you want that or=
- not.<br>&gt=3B &gt=3B&gt=3B<br>&gt=3B &gt=3B&gt=3B<br>&gt=3B &gt=3B&gt=3B =
-  Why cannot grub2 have an easy way to change console resolution?<br>&gt=3B=
- &gt=3B&gt=3B&gt=3B<br>&gt=3B &gt=3B&gt=3B<br>&gt=3B &gt=3B&gt=3B I believe=
- that's hardware dependent.<br>&gt=3B &gt=3B&gt=3B<br>&gt=3B &gt=3B&gt=3B<b=
-r>&gt=3B &gt=3B&gt=3B   When I open console programs=2C the display is tiny=
-.  Also console programs<br>&gt=3B &gt=3B&gt=3B&gt=3B with ncurses graphics=
- are tiny.  These would be full screen if I could<br>&gt=3B &gt=3B&gt=3B&gt=
-=3B make<br>&gt=3B &gt=3B&gt=3B&gt=3B console mode 640x480.<br>&gt=3B &gt=
-=3B&gt=3B&gt=3B<br>&gt=3B &gt=3B&gt=3B<br>&gt=3B &gt=3B&gt=3B That's probab=
-ly because the kernel is configured to use a framebuffer by<br>&gt=3B &gt=
-=3B&gt=3B default.  It's not a grub issue at that point.<br>&gt=3B &gt=3B&g=
-t=3B<br>&gt=3B &gt=3B&gt=3B To disable the freamebuffer=2C see the advice i=
-n https://wiki.ubuntu.com/**<br>&gt=3B &gt=3B&gt=3B FrameBuffer &lt=3Bhttps=
-://wiki.ubuntu.com/FrameBuffer&gt=3B<br>&gt=3B &gt=3B&gt=3B<br>&gt=3B &gt=
-=3B&gt=3B<br>&gt=3B &gt=3B&gt=3B   Grub had an easy way to do this.  I have=
-n't tried Bruce's method because<br>&gt=3B &gt=3B&gt=3B&gt=3B it<br>&gt=3B =
-&gt=3B&gt=3B&gt=3B says not to edit the file.<br>&gt=3B &gt=3B&gt=3B&gt=3B<=
-br>&gt=3B &gt=3B&gt=3B&gt=3B Also when I upgrade a kernel and regenerate th=
-e grub menu=2C the settings<br>&gt=3B &gt=3B&gt=3B&gt=3B will be overwritte=
-n.<br>&gt=3B &gt=3B&gt=3B&gt=3B<br>&gt=3B &gt=3B&gt=3B<br>&gt=3B &gt=3B&gt=
-=3B Keep a backup of /boot/grub/grub.cfg and restore it after upgrading the=
-<br>&gt=3B &gt=3B&gt=3B kernel.  Then edit the file to add the new kernel.<=
-br>&gt=3B &gt=3B&gt=3B<br>&gt=3B &gt=3B&gt=3B<br>&gt=3B &gt=3B&gt=3B    -- =
-Bruce<br>&gt=3B &gt=3B&gt=3B<br>&gt=3B &gt=3B&gt=3B _______________________=
-_______**_________________<br>&gt=3B &gt=3B&gt=3B Grub-devel mailing list<b=
-r>&gt=3B &gt=3B&gt=3B Grub-devel@gnu.org<br>&gt=3B &gt=3B&gt=3B https://lis=
-ts.gnu.org/mailman/**listinfo/grub-devel&lt=3Bhttps://lists.gnu.org/mailman=
-/listinfo/grub-devel&gt=3B<br>&gt=3B &gt=3B&gt=3B<br>&gt=3B &gt=3B<br>&gt=
-=3B &gt=3B<br>&gt=3B &gt=3B<br>&gt=3B &gt=3B ______________________________=
-_________________<br>&gt=3B &gt=3B Grub-devel mailing list<br>&gt=3B &gt=3B=
- Grub-devel@gnu.org<br>&gt=3B &gt=3B https://lists.gnu.org/mailman/listinfo=
-/grub-devel<br>&gt=3B &gt=3B<br>&gt=3B <br>&gt=3B <br>&gt=3B <br>&gt=3B ___=
-____________________________________________<br>&gt=3B Grub-devel mailing l=
-ist<br>&gt=3B Grub-devel@gnu.org<br>&gt=3B https://lists.gnu.org/mailman/li=
-stinfo/grub-devel<br></div> 		 	   		  </div></body>
-</html>=
-
---_5081fd1d-91fe-4209-b831-f9920ab52847_--
+`GRUB_GFXMODE'
+     Set the resolution used on the `gfxterm' graphical terminal.  Note
+     that you can only use modes which your graphics card supports via
+     VESA BIOS Extensions (VBE), so for example native LCD panel
+     resolutions may not be available.  The default is `auto', which
+     tries to select a preferred resolution.  *Note gfxmode::.
 
