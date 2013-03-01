@@ -1,43 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UBFvT-0000lH-Ps
-	for mharc-grub-devel@gnu.org; Thu, 28 Feb 2013 21:42:23 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:60201)
+	id 1UBFw9-0001PB-1d
+	for mharc-grub-devel@gnu.org; Thu, 28 Feb 2013 21:43:05 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:60497)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1UBFvR-0000l3-Ia
-	for grub-devel@gnu.org; Thu, 28 Feb 2013 21:42:22 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1UBFw5-0001Op-QN
+	for grub-devel@gnu.org; Thu, 28 Feb 2013 21:43:04 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1UBFvQ-0006uO-Fv
-	for grub-devel@gnu.org; Thu, 28 Feb 2013 21:42:21 -0500
-Received: from mail-lb0-f176.google.com ([209.85.217.176]:33701)
+	(envelope-from <arvidjaar@gmail.com>) id 1UBFw4-00077e-Ix
+	for grub-devel@gnu.org; Thu, 28 Feb 2013 21:43:01 -0500
+Received: from mail-lb0-f170.google.com ([209.85.217.170]:49254)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1UBFvQ-0006uF-8f
-	for grub-devel@gnu.org; Thu, 28 Feb 2013 21:42:20 -0500
-Received: by mail-lb0-f176.google.com with SMTP id s4so1873897lbc.21
-	for <grub-devel@gnu.org>; Thu, 28 Feb 2013 18:42:19 -0800 (PST)
+	(envelope-from <arvidjaar@gmail.com>) id 1UBFw4-00077O-Bj
+	for grub-devel@gnu.org; Thu, 28 Feb 2013 21:43:00 -0500
+Received: by mail-lb0-f170.google.com with SMTP id ge1so1913722lbb.1
+	for <grub-devel@gnu.org>; Thu, 28 Feb 2013 18:42:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=x-received:date:from:to:cc:subject:message-id:in-reply-to
 	:references:x-mailer:mime-version:content-type
 	:content-transfer-encoding;
-	bh=kI/30tXUsOpO0ZEs3VSe/RtA1TiryUGbntLuQWBxbqs=;
-	b=yaTEG3L6h6WNum6gcCAlcpKVX2bwSGDte6lad0idNxkwSctU/2dovyhA851BUtEgaG
-	W84WE+l2vnmlt6hstSAJirJEFoDvJ8nIPqNl1q+tKv8ILyTRk6Mkqpku3pFcocSr2/Gw
-	bGNTglf3fuDbDpnvQ5zKQdlOhry/Xy3bagt7QwGcbetF4u606D44Ew0HzY9bQ/i1drFZ
-	kgixSaSFYJbJP3H05rQvaYL7f5TWldOli9ViVqWzgZ0L3Q+Udpj0RidFrZ8cJ/zeXtDf
-	v6vXDQkQ3nt7mGjVBDMF+VqKY7MobdZfhjlOvE2Gm7RevZz+dOIXd4A9p/XfQ8GRc+iA
-	NWwQ==
-X-Received: by 10.112.87.66 with SMTP id v2mr79486lbz.130.1362105739093;
-	Thu, 28 Feb 2013 18:42:19 -0800 (PST)
+	bh=XFXi4PZtsPBIe2qx7scBewZnGAbX87YCCqn23xLeqdw=;
+	b=lb6eL6qLIYiVBIAtOGXnDny4bykB3tzyN8cFPeMrRl4iuFW1kJUhCox+N1RRxR3nU4
+	cZ657SUedf/BiMjogdjxCxJgc4gct9EnBSSbGXwkQ31iWp+r9YyRINlSlbQvkF6kNao1
+	nyT/R51TfcWR9Vb7VXRfAXwYks0xeFvTF2m4aZ9iHn+PC5PnjAQbpYWZQcN6OU3XO25C
+	gw0GAIw3Ji+ob8NhwP4V9FD+kGJOSwDg5xQBwL/4+K5PAOvDc6rXiGjbU+OnzM9MyESx
+	37mpH4SdrTHztHKE4TZPYTCOXYzPZA/upBnrGl9CNVq/TBORYUtgxZzlTnaA3KLjZ+Bf
+	MrpQ==
+X-Received: by 10.152.105.244 with SMTP id gp20mr7546962lab.34.1362105779352; 
+	Thu, 28 Feb 2013 18:42:59 -0800 (PST)
 Received: from opensuse.site (ppp79-139-243-180.pppoe.spdop.ru.
 	[79.139.243.180])
-	by mx.google.com with ESMTPS id g6sm3539048lbd.14.2013.02.28.18.42.17
+	by mx.google.com with ESMTPS id l1sm3544105lbn.8.2013.02.28.18.42.58
 	(version=SSLv3 cipher=RC4-SHA bits=128/128);
-	Thu, 28 Feb 2013 18:42:18 -0800 (PST)
-Date: Fri, 1 Mar 2013 06:42:16 +0400
+	Thu, 28 Feb 2013 18:42:58 -0800 (PST)
+Date: Fri, 1 Mar 2013 06:42:56 +0400
 From: Andrey Borzenkov <arvidjaar@gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
 Subject: Re: Console Resolution with GRUB2
-Message-ID: <20130301064216.2dfd3a88@opensuse.site>
-In-Reply-To: <CADO5Rbibm4EQZ3t7kpQvEnGQHcHeAZgp2BGo+KoFqaingEOkqg@mail.gmail.com>
+Message-ID: <20130301064256.007a7cf7@opensuse.site>
+In-Reply-To: <512FF2BB.3020100@gmail.com>
 References: <CADO5Rbh-=WhzRaJ3kX8KPNcoOwQDnWQ-9vUykOPYPYmRn9b55w@mail.gmail.com>
 	<7BA83AD3-3A95-48E9-A48D-32A2EA555D7C@colorremedies.com>
 	<5110B696.6040705@gmail.com>
@@ -49,13 +49,14 @@ References: <CADO5Rbh-=WhzRaJ3kX8KPNcoOwQDnWQ-9vUykOPYPYmRn9b55w@mail.gmail.com>
 	<CADO5Rbhh27+AzN3ZdPeokPWHfwRO179n7LpytYz7rgAgfd-CiA@mail.gmail.com>
 	<51269D62.4050604@gmail.com>
 	<CADO5Rbibm4EQZ3t7kpQvEnGQHcHeAZgp2BGo+KoFqaingEOkqg@mail.gmail.com>
+	<512FF2BB.3020100@gmail.com>
 X-Mailer: Claws Mail 3.9.0 (GTK+ 2.24.10; x86_64-suse-linux-gnu)
 Mime-Version: 1.0
 Content-Type: text/plain; charset=KOI8-R
 Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
-X-Received-From: 209.85.217.176
-Cc: n1ea@arrl.net
+X-Received-From: 209.85.217.170
+Cc: bruce.dubbs@gmail.com
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -68,24 +69,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 01 Mar 2013 02:42:22 -0000
+X-List-Received-Date: Fri, 01 Mar 2013 02:43:04 -0000
 
-В Thu, 28 Feb 2013 18:44:05 -0500
-"D.J.J. Ring, Jr." <n1ea@arrl.net> пишет:
+В Thu, 28 Feb 2013 18:13:47 -0600
+Bruce Dubbs <bruce.dubbs@gmail.com> пишет:
 
-> Hello Bruce,
+> D.J.J. Ring, Jr. wrote:
+> > Hello Bruce,
+> >
+> > The "problem" with this is that grub.cfg says "Do Not Edit this File".
 > 
-> The "problem" with this is that grub.cfg says "Do Not Edit this File".
-> 
-> Why cannot grub2 have an easy way to change console resolution?
+> The reason it says this is that it is embedded in the script 
+> grub-mkconfig.  It overwrites the grub.cfg, but if you don't run that 
+> and only do manual edits, then it's not there.  The problem is that many 
+> distros think they know more than the user (usually true, but not 
+> always) and always run grub-mkconfig every time the they update the 
+> kernel whether you want that or not.
 > 
 
-info grub2 > Configuration > Simple configuration
-
-`GRUB_GFXMODE'
-     Set the resolution used on the `gfxterm' graphical terminal.  Note
-     that you can only use modes which your graphics card supports via
-     VESA BIOS Extensions (VBE), so for example native LCD panel
-     resolutions may not be available.  The default is `auto', which
-     tries to select a preferred resolution.  *Note gfxmode::.
+How are you going to add new kernel to grub.cfg without recreating
+grub.cfg?
 
