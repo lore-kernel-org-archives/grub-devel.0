@@ -1,44 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UBDbn-0005oB-PG
-	for mharc-grub-devel@gnu.org; Thu, 28 Feb 2013 19:13:55 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:57823)
+	id 1UBEpJ-0004Iq-6M
+	for mharc-grub-devel@gnu.org; Thu, 28 Feb 2013 20:31:57 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:58795)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <bruce.dubbs@gmail.com>) id 1UBDbk-0005nk-HM
-	for grub-devel@gnu.org; Thu, 28 Feb 2013 19:13:54 -0500
+	(envelope-from <djringjr@gmail.com>) id 1UBEpE-0004IW-Iu
+	for grub-devel@gnu.org; Thu, 28 Feb 2013 20:31:56 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <bruce.dubbs@gmail.com>) id 1UBDbj-0003aq-DP
-	for grub-devel@gnu.org; Thu, 28 Feb 2013 19:13:52 -0500
-Received: from mail-oa0-f54.google.com ([209.85.219.54]:55639)
+	(envelope-from <djringjr@gmail.com>) id 1UBEpA-0003un-6J
+	for grub-devel@gnu.org; Thu, 28 Feb 2013 20:31:52 -0500
+Received: from mail-oa0-f52.google.com ([209.85.219.52]:50812)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <bruce.dubbs@gmail.com>) id 1UBDbj-0003aH-7i
-	for grub-devel@gnu.org; Thu, 28 Feb 2013 19:13:51 -0500
-Received: by mail-oa0-f54.google.com with SMTP id n12so4715603oag.41
-	for <grub-devel@gnu.org>; Thu, 28 Feb 2013 16:13:50 -0800 (PST)
+	(envelope-from <djringjr@gmail.com>) id 1UBEp9-0003uX-VT
+	for grub-devel@gnu.org; Thu, 28 Feb 2013 20:31:48 -0500
+Received: by mail-oa0-f52.google.com with SMTP id k14so4751488oag.25
+	for <grub-devel@gnu.org>; Thu, 28 Feb 2013 17:31:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=x-received:message-id:date:from:user-agent:mime-version:to:subject
-	:references:in-reply-to:content-type:content-transfer-encoding;
-	bh=J2HrqoI08xmF1uNc49bx6CV5Nhafe9Vyc784B1TAm8s=;
-	b=nIZpgAsYZSVwK+zEvD8IXO4Cvx3bi8AITM1KUr3mOlCjmJ67yQeVo+Dlu8+3sKSj3Q
-	6V1U5TpxMQA4fM7wwrF1Hdwdk3yrIqcm8L1r1goCwf3C5OHfSjZoZZrpFb0op3m6m8yZ
-	llqzuWQs0VvhGaibrvUrk+FTMDML15pYGAwqCetoq4s+bE/8oAxX4syWW23pVcO+GDkf
-	Ni9H/FTRqQYcG7IO8Gd4OeOOvfqIhvewfzG1K1ry5+q0oJTBGiflZ2zYCbPJllZ9rYLp
-	wANnF+8Qe7woSu7SaZLkn8U2I/pfATW1W/Q4OF7EK2JFVYMZQ3UFDtXAu4Ujnb8W7AK4
-	XKKA==
-X-Received: by 10.60.30.33 with SMTP id p1mr7274555oeh.66.1362096830108;
-	Thu, 28 Feb 2013 16:13:50 -0800 (PST)
-Received: from [192.168.0.75] (cpe-70-123-218-92.satx.res.rr.com.
-	[70.123.218.92])
-	by mx.google.com with ESMTPS id ad19sm15625342oec.0.2013.02.28.16.13.48
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Thu, 28 Feb 2013 16:13:48 -0800 (PST)
-Message-ID: <512FF2BB.3020100@gmail.com>
-Date: Thu, 28 Feb 2013 18:13:47 -0600
-From: Bruce Dubbs <bruce.dubbs@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux i686;
-	rv:13.0) Gecko/20120628 Firefox/13.0.1 SeaMonkey/2.10.1
+	h=x-received:mime-version:sender:in-reply-to:references:from:date
+	:x-google-sender-auth:message-id:subject:to:content-type;
+	bh=ARdiROMy9s48xsX4ULNRE4aT8vOzItcg4+4UpmkIyRg=;
+	b=lD1wyvQaWf/pJ/7aHbKEBr5dGzh2iPLwiu4c9VXAaY2jOiMvyyRo+xTOIjNvM2gnsK
+	vrFhUTanX7VN8cwXDAHrRRWocloARFqZplLdmNEETqQH/pdfbfgFRAURtO5RIzWcmwFS
+	ML5/lBr3E78Wu9fYkQlyI3V5trBXIYjMy1T9rOvQv7f3d3Ww5/2L5CJcZxxcxVxOVJlG
+	L57xzxKqOyGavPFedmdAnNj6E32o0giZg8+Otq8h4hPJNYkVYxtcaVllAo2klvrTwJxB
+	I+PpT9MvJ6BUK+djY5VnSEhZ8ygDP3LNa9zTdLZzF3KQcdyX6lOPUbzPde86XjvSkBdj
+	xqUw==
+X-Received: by 10.182.117.7 with SMTP id ka7mr7371945obb.29.1362101507322;
+	Thu, 28 Feb 2013 17:31:47 -0800 (PST)
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: Console Resolution with GRUB2
+Sender: djringjr@gmail.com
+Received: by 10.76.87.5 with HTTP; Thu, 28 Feb 2013 17:31:07 -0800 (PST)
+In-Reply-To: <512FF2BB.3020100@gmail.com>
 References: <CADO5Rbh-=WhzRaJ3kX8KPNcoOwQDnWQ-9vUykOPYPYmRn9b55w@mail.gmail.com>
 	<7BA83AD3-3A95-48E9-A48D-32A2EA555D7C@colorremedies.com>
 	<5110B696.6040705@gmail.com>
@@ -50,11 +41,16 @@ References: <CADO5Rbh-=WhzRaJ3kX8KPNcoOwQDnWQ-9vUykOPYPYmRn9b55w@mail.gmail.com>
 	<CADO5Rbhh27+AzN3ZdPeokPWHfwRO179n7LpytYz7rgAgfd-CiA@mail.gmail.com>
 	<51269D62.4050604@gmail.com>
 	<CADO5Rbibm4EQZ3t7kpQvEnGQHcHeAZgp2BGo+KoFqaingEOkqg@mail.gmail.com>
-In-Reply-To: <CADO5Rbibm4EQZ3t7kpQvEnGQHcHeAZgp2BGo+KoFqaingEOkqg@mail.gmail.com>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
+	<512FF2BB.3020100@gmail.com>
+From: "D.J.J. Ring, Jr." <n1ea@arrl.net>
+Date: Thu, 28 Feb 2013 20:31:07 -0500
+X-Google-Sender-Auth: w_p2R6-aLzGbaNpUuV_V2W12m7g
+Message-ID: <CADO5Rbi9Fbh-WD+902b6Eu_grERdzqQDXfjoCz_F9G+7gh0n0w@mail.gmail.com>
+Subject: Re: Console Resolution with GRUB2
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary=f46d0447878f7e001004d6d2f87c
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
-X-Received-From: 209.85.219.54
+X-Received-From: 209.85.219.52
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -67,42 +63,159 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 01 Mar 2013 00:13:54 -0000
+X-List-Received-Date: Fri, 01 Mar 2013 01:31:56 -0000
 
-D.J.J. Ring, Jr. wrote:
-> Hello Bruce,
+--f46d0447878f7e001004d6d2f87c
+Content-Type: text/plain; charset=UTF-8
+
+This is way too complicated for the average user.
+
+Also some distro's don't have menu.list - I have none for example with Arch
+Linux.
+
+GRUB used to have a way of just adding at the grub menu the vga mode.  It
+was simple.
+
+Can't that be done with GRUB2?
+
+David
+
+On Thu, Feb 28, 2013 at 7:13 PM, Bruce Dubbs <bruce.dubbs@gmail.com> wrote:
+
+> D.J.J. Ring, Jr. wrote:
 >
-> The "problem" with this is that grub.cfg says "Do Not Edit this File".
-
-The reason it says this is that it is embedded in the script 
-grub-mkconfig.  It overwrites the grub.cfg, but if you don't run that 
-and only do manual edits, then it's not there.  The problem is that many 
-distros think they know more than the user (usually true, but not 
-always) and always run grub-mkconfig every time the they update the 
-kernel whether you want that or not.
-
-> Why cannot grub2 have an easy way to change console resolution?
-
-I believe that's hardware dependent.
-
-> When I open console programs, the display is tiny.  Also console programs
-> with ncurses graphics are tiny.  These would be full screen if I could make
-> console mode 640x480.
-
-That's probably because the kernel is configured to use a framebuffer by 
-default.  It's not a grub issue at that point.
-
-To disable the freamebuffer, see the advice in 
-https://wiki.ubuntu.com/FrameBuffer
-
-> Grub had an easy way to do this.  I haven't tried Bruce's method because it
-> says not to edit the file.
+>> Hello Bruce,
+>>
+>> The "problem" with this is that grub.cfg says "Do Not Edit this File".
+>>
 >
-> Also when I upgrade a kernel and regenerate the grub menu, the settings
-> will be overwritten.
+> The reason it says this is that it is embedded in the script
+> grub-mkconfig.  It overwrites the grub.cfg, but if you don't run that and
+> only do manual edits, then it's not there.  The problem is that many
+> distros think they know more than the user (usually true, but not always)
+> and always run grub-mkconfig every time the they update the kernel whether
+> you want that or not.
+>
+>
+>  Why cannot grub2 have an easy way to change console resolution?
+>>
+>
+> I believe that's hardware dependent.
+>
+>
+>  When I open console programs, the display is tiny.  Also console programs
+>> with ncurses graphics are tiny.  These would be full screen if I could
+>> make
+>> console mode 640x480.
+>>
+>
+> That's probably because the kernel is configured to use a framebuffer by
+> default.  It's not a grub issue at that point.
+>
+> To disable the freamebuffer, see the advice in https://wiki.ubuntu.com/**
+> FrameBuffer <https://wiki.ubuntu.com/FrameBuffer>
+>
+>
+>  Grub had an easy way to do this.  I haven't tried Bruce's method because
+>> it
+>> says not to edit the file.
+>>
+>> Also when I upgrade a kernel and regenerate the grub menu, the settings
+>> will be overwritten.
+>>
+>
+> Keep a backup of /boot/grub/grub.cfg and restore it after upgrading the
+> kernel.  Then edit the file to add the new kernel.
+>
+>
+>   -- Bruce
+>
+> ______________________________**_________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/**listinfo/grub-devel<https://lists.gnu.org/mailman/listinfo/grub-devel>
+>
 
-Keep a backup of /boot/grub/grub.cfg and restore it after upgrading the 
-kernel.  Then edit the file to add the new kernel.
+--f46d0447878f7e001004d6d2f87c
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-   -- Bruce
+This is way too complicated for the average user.<div><br></div><div>Also s=
+ome distro&#39;s don&#39;t have menu.list - I have none for example with Ar=
+ch Linux.<br><div><br></div><div>GRUB used to have a way of just adding at =
+the grub menu the vga mode. =C2=A0It was simple.</div>
+
+<div><br></div><div>Can&#39;t that be done with GRUB2?</div><div><br></div>=
+<div>David<br><br><div class=3D"gmail_quote">On Thu, Feb 28, 2013 at 7:13 P=
+M, Bruce Dubbs <span dir=3D"ltr">&lt;<a href=3D"mailto:bruce.dubbs@gmail.co=
+m" target=3D"_blank">bruce.dubbs@gmail.com</a>&gt;</span> wrote:<br>
+
+<blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1p=
+x #ccc solid;padding-left:1ex"><div class=3D"im">D.J.J. Ring, Jr. wrote:<br=
+>
+<blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1p=
+x #ccc solid;padding-left:1ex">
+Hello Bruce,<br>
+<br>
+The &quot;problem&quot; with this is that grub.cfg says &quot;Do Not Edit t=
+his File&quot;.<br>
+</blockquote>
+<br></div>
+The reason it says this is that it is embedded in the script grub-mkconfig.=
+ =C2=A0It overwrites the grub.cfg, but if you don&#39;t run that and only d=
+o manual edits, then it&#39;s not there. =C2=A0The problem is that many dis=
+tros think they know more than the user (usually true, but not always) and =
+always run grub-mkconfig every time the they update the kernel whether you =
+want that or not.<div class=3D"im">
+
+<br>
+<br>
+<blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1p=
+x #ccc solid;padding-left:1ex">
+Why cannot grub2 have an easy way to change console resolution?<br>
+</blockquote>
+<br></div>
+I believe that&#39;s hardware dependent.<div class=3D"im"><br>
+<br>
+<blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1p=
+x #ccc solid;padding-left:1ex">
+When I open console programs, the display is tiny. =C2=A0Also console progr=
+ams<br>
+with ncurses graphics are tiny. =C2=A0These would be full screen if I could=
+ make<br>
+console mode 640x480.<br>
+</blockquote>
+<br></div>
+That&#39;s probably because the kernel is configured to use a framebuffer b=
+y default. =C2=A0It&#39;s not a grub issue at that point.<br>
+<br>
+To disable the freamebuffer, see the advice in <a href=3D"https://wiki.ubun=
+tu.com/FrameBuffer" target=3D"_blank">https://wiki.ubuntu.com/<u></u>FrameB=
+uffer</a><div class=3D"im"><br>
+<br>
+<blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1p=
+x #ccc solid;padding-left:1ex">
+Grub had an easy way to do this. =C2=A0I haven&#39;t tried Bruce&#39;s meth=
+od because it<br>
+says not to edit the file.<br>
+<br>
+Also when I upgrade a kernel and regenerate the grub menu, the settings<br>
+will be overwritten.<br>
+</blockquote>
+<br></div>
+Keep a backup of /boot/grub/grub.cfg and restore it after upgrading the ker=
+nel. =C2=A0Then edit the file to add the new kernel.<div class=3D"HOEnZb"><=
+div class=3D"h5"><br>
+<br>
+=C2=A0 -- Bruce<br>
+<br>
+______________________________<u></u>_________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
+/a><br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bl=
+ank">https://lists.gnu.org/mailman/<u></u>listinfo/grub-devel</a><br>
+</div></div></blockquote></div><br></div></div>
+
+--f46d0447878f7e001004d6d2f87c--
 
