@@ -1,46 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UBhbS-0005jU-Iz
-	for mharc-grub-devel@gnu.org; Sat, 02 Mar 2013 03:15:34 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:48979)
+	id 1UBhtw-0000YZ-Sx
+	for mharc-grub-devel@gnu.org; Sat, 02 Mar 2013 03:34:40 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:51207)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jordan.uggla@gmail.com>) id 1UBhbP-0005j1-6l
-	for grub-devel@gnu.org; Sat, 02 Mar 2013 03:15:32 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1UBhtu-0000YB-Qj
+	for grub-devel@gnu.org; Sat, 02 Mar 2013 03:34:39 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jordan.uggla@gmail.com>) id 1UBhbN-0003Az-AB
-	for grub-devel@gnu.org; Sat, 02 Mar 2013 03:15:30 -0500
-Received: from mail-pb0-f41.google.com ([209.85.160.41]:33605)
+	(envelope-from <arvidjaar@gmail.com>) id 1UBhtt-0000uK-LI
+	for grub-devel@gnu.org; Sat, 02 Mar 2013 03:34:38 -0500
+Received: from mail-lb0-f181.google.com ([209.85.217.181]:47750)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jordan.uggla@gmail.com>) id 1UBhbN-0003As-3s
-	for grub-devel@gnu.org; Sat, 02 Mar 2013 03:15:29 -0500
-Received: by mail-pb0-f41.google.com with SMTP id um15so2203459pbc.28
-	for <grub-devel@gnu.org>; Sat, 02 Mar 2013 00:15:28 -0800 (PST)
+	(envelope-from <arvidjaar@gmail.com>) id 1UBhtt-0000u6-DK
+	for grub-devel@gnu.org; Sat, 02 Mar 2013 03:34:37 -0500
+Received: by mail-lb0-f181.google.com with SMTP id gm6so2830658lbb.12
+	for <grub-devel@gnu.org>; Sat, 02 Mar 2013 00:34:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=x-received:mime-version:in-reply-to:references:from:date:message-id
-	:subject:to:content-type;
-	bh=vwYeIj0VYBhBQ7dPpwIC+XE2Fx4GP3uAH19GaXVmw/4=;
-	b=KY9Y2tEsiFcm8Aj3Gb7pFAXkk3zVJ4/kdduzeIJhtPND75GVFvjF+Wr+lc3/A3/atS
-	tNY4ZFX4SKQTXEP2Du6JvAmC8OhrNlKm4aAMeLOR/jMIws25ERMSZohmNpeZmXalTNGb
-	HnUZ6g0N5DwIiWEyTnebrdz0FVYpCq9/caMHBSEyLHdIyK+Zj7W3DFLbaCHqW10/GBZ8
-	tjLf/wLUb/F7trVslpimGySoqvZEmeSSRtgBVVzQDC0EUYXqzjFcqGp18n4ffdRL9cHG
-	yhPVVPGI7m9ecmtj2qnCUobszjdjIhl13slDZwTrQaO5oxqkpYHlaxbJuPjFm+ziuhI/
-	7v4Q==
-X-Received: by 10.66.164.133 with SMTP id yq5mr22210805pab.160.1362212128497; 
-	Sat, 02 Mar 2013 00:15:28 -0800 (PST)
-MIME-Version: 1.0
-Received: by 10.70.45.2 with HTTP; Sat, 2 Mar 2013 00:14:48 -0800 (PST)
+	h=x-received:date:from:to:cc:subject:message-id:in-reply-to
+	:references:x-mailer:mime-version:content-type
+	:content-transfer-encoding;
+	bh=M60s7EuZr2VddMhMFy5vFoTwGZq5sPw3Q4A47B0FtIY=;
+	b=OjvatggOXfQJnDrsWIkKJqcsD/xmONVmtL4m3WFN3xcc/OAj/v+7kVLCe2RHSXndy4
+	knjq3AAN04v8/Fq1lXkuHKChM2k+eRCrlbrgX4zvTPx8a7RkPzueJ1PnaE2LM4Qsgrt+
+	jmWeXu14+FvrJqP0pbOVjeTWfvS1bleL0VbhN32VEZicr1SC1fwxHy54TMen9alekzTu
+	ulG+jqztEAnrO/6uXrl6DsV2KiWvMSXVfRaOyXsfHLzSePlXhANPPnBtn4IaCfMExoSf
+	NL/JL1b85OTxyEhCq4N00iN/+RNczhdU5o/5AL+BdpxTj78pU7XZhY2zUhcyxAVobsAM
+	fsrQ==
+X-Received: by 10.112.9.10 with SMTP id v10mr1844422lba.47.1362213276347;
+	Sat, 02 Mar 2013 00:34:36 -0800 (PST)
+Received: from opensuse.site (ppp79-139-243-180.pppoe.spdop.ru.
+	[79.139.243.180])
+	by mx.google.com with ESMTPS id v7sm4937282lbg.13.2013.03.02.00.34.35
+	(version=SSLv3 cipher=RC4-SHA bits=128/128);
+	Sat, 02 Mar 2013 00:34:35 -0800 (PST)
+Date: Sat, 2 Mar 2013 12:34:34 +0400
+From: Andrey Borzenkov <arvidjaar@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: Console Resolution with GRUB2
+Message-ID: <20130302123434.0801394a@opensuse.site>
 In-Reply-To: <CADO5RbhY=vx_H5WSsb61yCohwDGnDPzoaCE7dYitn4eMWL9L_Q@mail.gmail.com>
 References: <BLU002-W38C02C7D622E3B031DD59CFDF80@phx.gbl>
 	<CADO5Rbi-zbcqSPzJG=hThG+vZWtp4mA_6QZzZe8DtmJ=_SUeSg@mail.gmail.com>
 	<4ECA22CA-4356-4352-81DC-DDD59B8FA635@colorremedies.com>
 	<CADO5RbhY=vx_H5WSsb61yCohwDGnDPzoaCE7dYitn4eMWL9L_Q@mail.gmail.com>
-From: Jordan Uggla <jordan.uggla@gmail.com>
-Date: Sat, 2 Mar 2013 00:14:48 -0800
-Message-ID: <CAHh2SOSEXdxi2XEvYce_5iiQ=ggqp5FMKeX_NE70Tq5G3Das2A@mail.gmail.com>
-Subject: Re: Console Resolution with GRUB2
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
+X-Mailer: Claws Mail 3.9.0 (GTK+ 2.24.10; x86_64-suse-linux-gnu)
+Mime-Version: 1.0
+Content-Type: text/plain; charset=KOI8-R
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
-X-Received-From: 209.85.160.41
+X-Received-From: 209.85.217.181
+Cc: n1ea@arrl.net
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -53,54 +61,13 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 02 Mar 2013 08:15:33 -0000
+X-List-Received-Date: Sat, 02 Mar 2013 08:34:40 -0000
 
-On Fri, Mar 1, 2013 at 10:56 PM, D.J.J. Ring, Jr. <n1ea@arrl.net> wrote:
-> Chris,
->
-> That doesn't explain why if I go back to grub-legacy everything works.  I
+В Sat, 2 Mar 2013 01:56:32 -0500
+"D.J.J. Ring, Jr." <n1ea@arrl.net> пишет:
 
-My guess is that you simply didn't have the same mode configured in
-grub legacy as you do in grub2. If you don't think that's the case
-then please give us some data to work with to determine what the
-difference actually is.
+> Replacing the old linux kernel boot arg vga=791 (for example), 
 
-Assuming that you're currently using grub2, and that you want a
-console and grub menu resolution of 1024x768 please do the following,
-in the order given:
-
-1: Ensure that GRUB_GFXMODE in /etc/default/grub is set to "1024x768",
-that GRUB_GFXPAYLOAD is either not set, set to "keep" or also set to
-"1024x768"
-
-2: Run "grub-mkconfig -o /boot/grub/grub.cfg" to ensure that these
-settings have been applied to the grub.cfg in use.
-
-3: Save the full contents of both /etc/default/grub and
-/boot/grub/grub.cfg so that you can include them in your reply email.
-
-4: Save the output of "grub-install --version".
-
-5: Reboot and confirm that your console resolution is not 1024x768.
-
-6: Install grub legacy.
-
-7: Configure grub legacy to hand off a mode of 1024x768.
-
-8: Save the full contents of your /boot/grub/menu.lst .
-
-9: Save the output of "grub-install --version" again.
-
-10: Reboot and confirm that your console resolution *is* 1024x768.
-
-Then reply with the two saved outputs of "grub-install --version" and
-the full contents of /etc/default/grub, /boot/grub/grub.cfg, and
-/boot/grub/menu.lst .
-
-Please do not reply with any other unrelated discussion for now, I
-would like to stick to one thing at a time to prevent this thread from
-getting more chaotic.
-
--- 
-Jordan Uggla (Jordan_U on irc.freenode.net)
+kernel boot arg vga=791 still works as intended with grub2 so I am not
+sure what exactly you complain about.
 
