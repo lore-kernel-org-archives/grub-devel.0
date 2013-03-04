@@ -1,45 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UCYF1-000213-Op
-	for mharc-grub-devel@gnu.org; Mon, 04 Mar 2013 11:27:55 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:52853)
+	id 1UCaP1-0002Yc-G1
+	for mharc-grub-devel@gnu.org; Mon, 04 Mar 2013 13:46:23 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:37059)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <forega17@gmail.com>) id 1UCYEv-0001zj-1D
-	for grub-devel@gnu.org; Mon, 04 Mar 2013 11:27:54 -0500
+	(envelope-from <phcoder@gmail.com>) id 1UCaOx-0002X6-6H
+	for grub-devel@gnu.org; Mon, 04 Mar 2013 13:46:21 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <forega17@gmail.com>) id 1UCYEo-00034S-F5
-	for grub-devel@gnu.org; Mon, 04 Mar 2013 11:27:48 -0500
-Received: from mail-qa0-f49.google.com ([209.85.216.49]:56769)
+	(envelope-from <phcoder@gmail.com>) id 1UCaOv-0007Uj-GB
+	for grub-devel@gnu.org; Mon, 04 Mar 2013 13:46:19 -0500
+Received: from mail-ea0-x22d.google.com ([2a00:1450:4013:c01::22d]:63886)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <forega17@gmail.com>) id 1UCYEo-00034M-AU
-	for grub-devel@gnu.org; Mon, 04 Mar 2013 11:27:42 -0500
-Received: by mail-qa0-f49.google.com with SMTP id o13so1268240qaj.15
-	for <grub-devel@gnu.org>; Mon, 04 Mar 2013 08:27:41 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1UCaOv-0007UM-9t
+	for grub-devel@gnu.org; Mon, 04 Mar 2013 13:46:17 -0500
+Received: by mail-ea0-f173.google.com with SMTP id i1so939634eaa.32
+	for <grub-devel@gnu.org>; Mon, 04 Mar 2013 10:46:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:x-received:in-reply-to:references:date:message-id
-	:subject:from:to:content-type:content-transfer-encoding;
-	bh=qWMl1kS+orXWK6qmujj8M7HfU4qqdH5S8rIuf+t/CRU=;
-	b=Nr2f/sovoBUsI7Vt3xkXdQoUNL7hqpBtrZVZS7PTRq8ll6iG0L7MTvn66XAkILBx9m
-	ZMYPBceBSAi8yD2zfd49x9YJJo+jNUlnUCiGAED/x1M1wW2TtjBz5FHls0MvI8lXjqrf
-	UnglNtNUW4m8uAf3qDNzM4JjHttwrYDtvKy4F0zefRoTBXiUsXLLeQWyrukKsGR0hNo+
-	EcIXX2P0IDBLd2bxrS67c7QhsEHetPBIdaoXLsEhO1G+KEEUBSPWU/aZHFZOfTaXOzev
-	JM9voHjUkJF6qc9hKYnk2NubnHORZeng0eM4FhuA4Swu5wrZGhGpLT1FRPkFf0g2d69d
-	D1Qg==
+	h=x-received:message-id:date:from:user-agent:mime-version:to:subject
+	:references:in-reply-to:x-enigmail-version:content-type;
+	bh=96Fk2B2u2i2bgrlV0Ou2DsF0XVLJqRRrkehZOSL3c00=;
+	b=fx2BViqfJHLI7BoaUGvBBMcpDjkROfF4Maq10X6ZLxzbEg0lev+Q8CBDLRQ3yhVrgw
+	cS9ZV3WDiLRaUy3gK65VseWW5kdrEua5WonRVDxHOtzIr0t4++xSHFUUz5RnsoKlGTbc
+	FKlwSmnFVyPb6lPeV0dt0Zp9pjTkqDtvNebdtPjjdySqZxxoXDQr2rMy8JWnYc+wvidx
+	wgOF5KxhfkHQ0t3XdGLGJ6KjVmgjxom0NXFbGWrkp0+meK+8NyduC/nQu+88eZVlBRCX
+	nXOJ6GYeeQJsrZeBywmY9vBNdCyUjoLnFde5GbZIL4w5S/DFS92pA6X5CiqwAn5OQSwn
+	rIXA==
+X-Received: by 10.14.183.198 with SMTP id q46mr28029377eem.1.1362422775975;
+	Mon, 04 Mar 2013 10:46:15 -0800 (PST)
+Received: from debian.x201.phnet ([217.193.148.98])
+	by mx.google.com with ESMTPS id 44sm33508206eek.5.2013.03.04.10.46.14
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Mon, 04 Mar 2013 10:46:14 -0800 (PST)
+Message-ID: <5134EBEA.5030400@gmail.com>
+Date: Mon, 04 Mar 2013 19:46:02 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:10.0.12) Gecko/20130116 Icedove/10.0.12
 MIME-Version: 1.0
-X-Received: by 10.49.120.225 with SMTP id lf1mr35332584qeb.14.1362414461438;
-	Mon, 04 Mar 2013 08:27:41 -0800 (PST)
-Received: by 10.49.15.137 with HTTP; Mon, 4 Mar 2013 08:27:41 -0800 (PST)
-In-Reply-To: <1360696755.21718.53.camel@pracovna>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: USB3 3TB HDD boot
 References: <CAN+r_45iPQV6yKAopDX4L5i3-E3AOttVtsYSzWz9dRZ0nsYQoQ@mail.gmail.com>
 	<1360696755.21718.53.camel@pracovna>
-Date: Mon, 4 Mar 2013 20:27:41 +0400
-Message-ID: <CAN+r_44uOX0WarOGAu8XhbyZUfEohxzSBScB+it_woKUR0sfoQ@mail.gmail.com>
-Subject: Re: USB3 3TB HDD boot
-From: Bob Lemar <forega17@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
-X-Received-From: 209.85.216.49
+	<CAN+r_44uOX0WarOGAu8XhbyZUfEohxzSBScB+it_woKUR0sfoQ@mail.gmail.com>
+In-Reply-To: <CAN+r_44uOX0WarOGAu8XhbyZUfEohxzSBScB+it_woKUR0sfoQ@mail.gmail.com>
+X-Enigmail-Version: 1.4.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig65C3BF91586F99439504C8BE"
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4013:c01::22d
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -52,140 +62,61 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 04 Mar 2013 16:27:54 -0000
+X-List-Received-Date: Mon, 04 Mar 2013 18:46:21 -0000
 
-Thank you for your replies.
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig65C3BF91586F99439504C8BE
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
+On 04.03.2013 17:27, Bob Lemar wrote:
 
-Yes, it is definitely BIOS problems as it doesn't allow to boot from
-external drive directly (via BIOS boot order settings). It doesn't
-show this drive at <F10> boot menu even after soft reboot. So BIOS
-doesn't provide access to GRUB like to any other drives or USB
-flashes.
-
-And I suppose to think that it is not a bug, it is a feature. And
-feature of external drive, not a BIOS. Vendors of spinning external
-drive try to limit "uptime" of theirs HDD. External HDD could start as
-soon as USB is powered but do not want to do it. It only starts when
-OS tell it to start up (this commands are magic for me).
-
-Facts:
-
-- External drive is logically 4K (not a 512e thing). It is not a problem ye=
-t.
-
-- USB 3 is not a problem yet. The drive doesn't work with USB 2 just
-the same way. So it is not "nativeness" BIOS-USB hub communication
-problem.
-
-- BIOS behavior is correct (it power up USB);
-
-- external drive behavior is correct (it is powered but starts only on
-demand and it is sleeping in many cases including PC start);
-
-- GRUB behavior is correct (it boots from drives that BIOS told him
-about; only OS can detect this device as mass storage because it was
-designed that way).
-
-- Ales, you were absolutely right with floppy for booting CD trick
-example. While MB, HDD firmwares and bootloader have predictable and
-correct behavior some users would like to have bootloader feature
-(GRUB command) that wake up external HDDs and re-detect drives.
-
-Resolution:
-
-- Boot USB thumb and use kexec to boot external HDD.
-I did: (1) clone linux to external drive; (2) correct fstab at
-external; (3) boot into internal drive OS; (4) mount external HDD
-which became visible; (5) kexec images and boot external drive. // I
-am not sure that only external drive files were used at second boot --
-need to do clear experiment with minimal os at internal device or
-thumb flash. kboot and petitboot are possible solve this problem.
-
-- It is good point to create feature request at BugTracker. I wish
-GRUB has command to power up external USB HDD and do manual redetect.
-But I don't know what is happening technically when OS do it. I guess
-I should find out it to be more specific while filling bug.
-
-On Tue, Feb 12, 2013 at 11:19 PM, Ale=C5=A1 Nesrsta <starous@volny.cz> wrot=
-e:
-> Hi Bob,
->
-> it is probably not GRUB bug according to Your description - it looks to
-> be BIOS problem.
->
-> 1.
-> Currently I have no idea about Your HW, but it looks like Your xHCI (USB
-> 3.0 controller) is not "native" part of the PC handled by BIOS, i.e.
-> BIOS cannot boot from any device connected to USB 3.0 port.
->
-> Or, if You are able to boot some another USB 3.0 devices on the same USB
-> 3.0 port, BIOS probably cannot handle such huge device (4K sectors and
->>2TB) - or has some another problem with Your new device.
-> But, unfortunately, the final result is the same - BIOS cannot load GRUB
-> and any other boot loader from Your new SEAGATE drive =3D> You cannot boo=
-t
-> anything directly from such device.
->
-> There is no (easy) solution for such situation - it looks to be similar
-> situation like e.g. if You want boot from CD on some very old machine
-> where BIOS is able to boot only from floppy and it doesn't support
-> booting from CD...
->
-> Possibly You can use some additional small USB flash disc connected to
-> USB port where it can be handled by BIOS. Install GRUB manually on this
-> additional device together with copy of linux and initrd images from
-> SEAGATE Expansion, properly modify grub.cfg and boot Linux kernel from
-> it. I am afraid there is no better way. :-(
->
-> 2.
-> Maybe is better to use GRUB BugTracker for such things, this case looks
-> more like bug report than developer's talk.. :-)
->
-> BR,
-> Ales
->
-> Bob Lemar wrote:
->> Hi, guys
->>
->> I got new SEAGATE Expansion USB 3.0 and want to boot linux from it.
->>
->> I have successfully booted various linuxes before with different
->> loaders from USB thumb flashes. But I cannot do it with this external
->> drive.
->>
->> There are three problems: USB3, 4K sectors and >2TB.
->>
->> I try grub2 (fedora 17). Grub2 doesn't power on external USB drive.
->> The drive is spinning up only after some OS is starting to load after
->> grub2. So grub2 and BIOS don't see external HDD.
->>
->>
->> Can someone point me out:
->>
->> 1. either how to turn on external USB3 driver while computer is in grub2=
-?
->>
->> 2. or how to load OS with kexec from external USB3 4K sector drive
->> (from OS which is located at internal HDD)?
->>
->> --
->> Best regards, Bob
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> https://lists.gnu.org/mailman/listinfo/grub-devel
->
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+> Thank you for your replies.
+>=20
+>=20
+> Yes, it is definitely BIOS problems as it doesn't allow to boot from
+> external drive directly (via BIOS boot order settings). It doesn't
+> show this drive at <F10> boot menu even after soft reboot. So BIOS
+> doesn't provide access to GRUB like to any other drives or USB
+> flashes.
+>=20
+> And I suppose to think that it is not a bug, it is a feature. And
+> feature of external drive, not a BIOS.
 
 
+Wrong. Not supporting 4K disks is simply a lack of support, nothing
+else. As for manufacturers producing such drives reasons are several and
+partially in an attempt to mitigate msdos partition limitation.
 
---=20
-Best regards, Bob
+> - BIOS behavior is correct (it power up USB);
+
+It has also to propose the disk to boot from and if chosen, boot from it.=
+
+> - Ales, you were absolutely right with floppy for booting CD trick
+
+> example. While MB, HDD firmwares and bootloader have predictable and
+> correct behavior some users would like to have bootloader feature
+> (GRUB command) that wake up external HDDs and re-detect drives.
+
+BIOS accessing disks is already wakeup enough.> I did: (1) clone linux
+to external drive; (2) correct fstab at.
+You can access the disk in GRUB using own GRUB modules but you can't
+chainload on such drives as it would require BIOS support.
+
+
+--------------enig65C3BF91586F99439504C8BE
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.12 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+
+iF4EAREKAAYFAlE06/MACgkQNak7dOguQglxYAD+Pea0Eq0Iaytv8nXYZSpSdZdp
+WEUKLI4FQDY4tae0zVABAIMAkdvqr9jVCQrQei746bcYPKvejT6Yrsae99h1qYax
+=Kgqp
+-----END PGP SIGNATURE-----
+
+--------------enig65C3BF91586F99439504C8BE--
 
