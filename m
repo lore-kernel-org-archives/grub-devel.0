@@ -1,43 +1,45 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UCXqe-0000BA-Or
-	for mharc-grub-devel@gnu.org; Mon, 04 Mar 2013 11:02:44 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:45351)
+	id 1UCYF1-000213-Op
+	for mharc-grub-devel@gnu.org; Mon, 04 Mar 2013 11:27:55 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:52853)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1UCXqY-0000Au-Cn
-	for grub-devel@gnu.org; Mon, 04 Mar 2013 11:02:43 -0500
+	(envelope-from <forega17@gmail.com>) id 1UCYEv-0001zj-1D
+	for grub-devel@gnu.org; Mon, 04 Mar 2013 11:27:54 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1UCXqT-000369-Cz
-	for grub-devel@gnu.org; Mon, 04 Mar 2013 11:02:38 -0500
-Received: from mail-bk0-f49.google.com ([209.85.214.49]:56069)
+	(envelope-from <forega17@gmail.com>) id 1UCYEo-00034S-F5
+	for grub-devel@gnu.org; Mon, 04 Mar 2013 11:27:48 -0500
+Received: from mail-qa0-f49.google.com ([209.85.216.49]:56769)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1UCXqT-00035s-6Q
-	for grub-devel@gnu.org; Mon, 04 Mar 2013 11:02:33 -0500
-Received: by mail-bk0-f49.google.com with SMTP id w11so2482009bku.8
-	for <grub-devel@gnu.org>; Mon, 04 Mar 2013 08:02:31 -0800 (PST)
+	(envelope-from <forega17@gmail.com>) id 1UCYEo-00034M-AU
+	for grub-devel@gnu.org; Mon, 04 Mar 2013 11:27:42 -0500
+Received: by mail-qa0-f49.google.com with SMTP id o13so1268240qaj.15
+	for <grub-devel@gnu.org>; Mon, 04 Mar 2013 08:27:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=x-received:from:to:subject:date:message-id:x-mailer;
-	bh=H2SVY6lCa06wAszfvtRoTw8BKMcMYXmm7XDjrGwZpuI=;
-	b=mAX3uKRJB+7coTdcdDE4KwjSXobPTjvsK8vzYvuSI2w8R0WpnIHDBBUo9OUWeyl7rb
-	98DDqYzUJkBsIIuuGosa677VSNYp0G5q/Wwa80okTRnz+OgEd5Jq185QH7ACYzDF/XNI
-	amMblNqLP5pzz9IDAYwqCy1+FIWB9gSDP2kcXwbNxccUp8Cw6rYlx6LlbeRWhpk0W4Xk
-	AF6EEpYa3vXZz3of1TN6q3JY4ueotwF53sDMWDztPI2RAtH8u2xKZTfDzye5bakMa77S
-	uKTitHbM891Uowac4EY235rlAcWhPrZbLYq6DWBZSZM6q6EQ4NiIMvNvxJwki+uDLGn+
-	pxVA==
-X-Received: by 10.204.145.145 with SMTP id d17mr7780792bkv.31.1362412951419;
-	Mon, 04 Mar 2013 08:02:31 -0800 (PST)
-Received: from localhost.localdomain (ppp79-139-243-180.pppoe.spdop.ru.
-	[79.139.243.180])
-	by mx.google.com with ESMTPS id ge12sm6020445bkc.19.2013.03.04.08.02.28
-	(version=TLSv1.2 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Mon, 04 Mar 2013 08:02:28 -0800 (PST)
-From: Andrey Borzenkov <arvidjaar@gmail.com>
-To: grub-devel@gnu.org
-Subject: [PATCH] remove always_inline from fs/iso9660.c, caused gcc error
-Date: Mon,  4 Mar 2013 20:01:07 +0400
-Message-Id: <1362412867-29833-1-git-send-email-arvidjaar@gmail.com>
-X-Mailer: git-send-email 1.7.10.4
+	h=mime-version:x-received:in-reply-to:references:date:message-id
+	:subject:from:to:content-type:content-transfer-encoding;
+	bh=qWMl1kS+orXWK6qmujj8M7HfU4qqdH5S8rIuf+t/CRU=;
+	b=Nr2f/sovoBUsI7Vt3xkXdQoUNL7hqpBtrZVZS7PTRq8ll6iG0L7MTvn66XAkILBx9m
+	ZMYPBceBSAi8yD2zfd49x9YJJo+jNUlnUCiGAED/x1M1wW2TtjBz5FHls0MvI8lXjqrf
+	UnglNtNUW4m8uAf3qDNzM4JjHttwrYDtvKy4F0zefRoTBXiUsXLLeQWyrukKsGR0hNo+
+	EcIXX2P0IDBLd2bxrS67c7QhsEHetPBIdaoXLsEhO1G+KEEUBSPWU/aZHFZOfTaXOzev
+	JM9voHjUkJF6qc9hKYnk2NubnHORZeng0eM4FhuA4Swu5wrZGhGpLT1FRPkFf0g2d69d
+	D1Qg==
+MIME-Version: 1.0
+X-Received: by 10.49.120.225 with SMTP id lf1mr35332584qeb.14.1362414461438;
+	Mon, 04 Mar 2013 08:27:41 -0800 (PST)
+Received: by 10.49.15.137 with HTTP; Mon, 4 Mar 2013 08:27:41 -0800 (PST)
+In-Reply-To: <1360696755.21718.53.camel@pracovna>
+References: <CAN+r_45iPQV6yKAopDX4L5i3-E3AOttVtsYSzWz9dRZ0nsYQoQ@mail.gmail.com>
+	<1360696755.21718.53.camel@pracovna>
+Date: Mon, 4 Mar 2013 20:27:41 +0400
+Message-ID: <CAN+r_44uOX0WarOGAu8XhbyZUfEohxzSBScB+it_woKUR0sfoQ@mail.gmail.com>
+Subject: Re: USB3 3TB HDD boot
+From: Bob Lemar <forega17@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
-X-Received-From: 209.85.214.49
+X-Received-From: 209.85.216.49
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -50,53 +52,140 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 04 Mar 2013 16:02:43 -0000
+X-List-Received-Date: Mon, 04 Mar 2013 16:27:54 -0000
 
-gcc -DHAVE_CONFIG_H -I.   -Wall -W -I./include -DGRUB_UTIL=1 -DGRUB_LIBDIR=\"/usr/local/lib64/grub\" -DLOCALEDIR=\"/usr/local/share/locale\" -DGRUB_FILE=\"grub-core/fs/iso9660.c\" -I. -I. -I. -I. -I./include -I./include -I./grub-core/lib/libgcrypt-grub/include -I./grub-core/lib/libgcrypt-grub/src/  -I./grub-core/lib/minilzo -I./grub-core/lib/xzembed -DMINILZO_HAVE_CONFIG_H \
-              -Wall -W -Wshadow -Wold-style-definition -Wpointer-arith -Wundef -Wextra -Waddress -Wattributes -Wcast-align -Wchar-subscripts -Wcomment -Wdeprecated-declarations -Wdisabled-optimization -Wdiv-by-zero -Wempty-body -Wendif-labels -Wfloat-equal -Wformat-extra-args -Wformat-security -Wformat-y2k -Wimplicit -Wimplicit-function-declaration -Wimplicit-int -Winit-self -Wint-to-pointer-cast -Winvalid-pch -Wmain -Wmissing-braces -Wmissing-field-initializers -Wmissing-format-attribute -Wmissing-noreturn -Wmultichar -Wnonnull -Woverflow -Wparentheses -Wpointer-arith -Wpointer-to-int-cast -Wreturn-type -Wsequence-point -Wshadow -Wsign-compare -Wstrict-aliasing -Wswitch -Wtrigraphs -Wundef -Wunknown-pragmas -Wunused -Wunused-function -Wunused-label -Wunused-parameter -Wunused-value  -Wunused-variable -Wvariadic-macros -Wvolatile-register-var -Wwrite-strings -Wnested-externs -Wstrict-prototypes -Wpointer-sign -Werror  -fno-builtin -Wno-undef -Wno-error=missing-noreturn \
-             -MT grub-core/fs/libgrubmods_a-iso9660.o -MD -MP -MF grub-core/fs/.deps-util/libgrubmods_a-iso9660.Tpo -c -o grub-core/fs/libgrubmods_a-iso9660.o `test -f 'grub-core/fs/iso9660.c' || echo './'`grub-core/fs/iso9660.c
-grub-core/fs/iso9660.c:528:1: error: always_inline function might not be inlinable [-Werror=attributes]
-cc1: all warnings being treated as errors
+Thank you for your replies.
 
-bor@opensuse:~/build/grub> gcc --version
-gcc (SUSE Linux) 4.7.1 20120723 [gcc-4_7-branch revision 189773]
-Copyright (C) 2012 Free Software Foundation, Inc.
-This is free software; see the source for copying conditions.  There is NO
-warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 
-Signed-off-by: Andrey Borzenkov <arvidjaar@gmail.com>
+Yes, it is definitely BIOS problems as it doesn't allow to boot from
+external drive directly (via BIOS boot order settings). It doesn't
+show this drive at <F10> boot menu even after soft reboot. So BIOS
+doesn't provide access to GRUB like to any other drives or USB
+flashes.
 
----
- ChangeLog              |    5 +++++
- grub-core/fs/iso9660.c |    2 +-
- 2 files changed, 6 insertions(+), 1 deletion(-)
+And I suppose to think that it is not a bug, it is a feature. And
+feature of external drive, not a BIOS. Vendors of spinning external
+drive try to limit "uptime" of theirs HDD. External HDD could start as
+soon as USB is powered but do not want to do it. It only starts when
+OS tell it to start up (this commands are magic for me).
 
-diff --git a/ChangeLog b/ChangeLog
-index cacba37..9cab5c7 100644
---- a/ChangeLog
-+++ b/ChangeLog
-@@ -1,3 +1,8 @@
-+2013-03-04  Andrey Borzenkov <arvidjaar@gmail.com>
-+
-+	* grub-core/fs/iso9660.c (add_part): Remove always_inline attribute
-+	causing gcc error with gcc 4.7.1.
-+
- 2013-03-03  Vladimir Serbinenko  <phcoder@gmail.com>
- 
- 	Remove all trampoline support. Add -Wtrampolines when
-diff --git a/grub-core/fs/iso9660.c b/grub-core/fs/iso9660.c
-index 01a07b8..cdbd6dc 100644
---- a/grub-core/fs/iso9660.c
-+++ b/grub-core/fs/iso9660.c
-@@ -524,7 +524,7 @@ struct iterate_dir_ctx
- };
- 
-   /* Extend the symlink.  */
--static void  __attribute__ ((always_inline))
-+static void
- add_part (struct iterate_dir_ctx *ctx,
- 	  const char *part,
- 	  int len2)
--- 
-tg: (ddda55c..) fu/iso9660_always_inline (depends on: master)
+Facts:
+
+- External drive is logically 4K (not a 512e thing). It is not a problem ye=
+t.
+
+- USB 3 is not a problem yet. The drive doesn't work with USB 2 just
+the same way. So it is not "nativeness" BIOS-USB hub communication
+problem.
+
+- BIOS behavior is correct (it power up USB);
+
+- external drive behavior is correct (it is powered but starts only on
+demand and it is sleeping in many cases including PC start);
+
+- GRUB behavior is correct (it boots from drives that BIOS told him
+about; only OS can detect this device as mass storage because it was
+designed that way).
+
+- Ales, you were absolutely right with floppy for booting CD trick
+example. While MB, HDD firmwares and bootloader have predictable and
+correct behavior some users would like to have bootloader feature
+(GRUB command) that wake up external HDDs and re-detect drives.
+
+Resolution:
+
+- Boot USB thumb and use kexec to boot external HDD.
+I did: (1) clone linux to external drive; (2) correct fstab at
+external; (3) boot into internal drive OS; (4) mount external HDD
+which became visible; (5) kexec images and boot external drive. // I
+am not sure that only external drive files were used at second boot --
+need to do clear experiment with minimal os at internal device or
+thumb flash. kboot and petitboot are possible solve this problem.
+
+- It is good point to create feature request at BugTracker. I wish
+GRUB has command to power up external USB HDD and do manual redetect.
+But I don't know what is happening technically when OS do it. I guess
+I should find out it to be more specific while filling bug.
+
+On Tue, Feb 12, 2013 at 11:19 PM, Ale=C5=A1 Nesrsta <starous@volny.cz> wrot=
+e:
+> Hi Bob,
+>
+> it is probably not GRUB bug according to Your description - it looks to
+> be BIOS problem.
+>
+> 1.
+> Currently I have no idea about Your HW, but it looks like Your xHCI (USB
+> 3.0 controller) is not "native" part of the PC handled by BIOS, i.e.
+> BIOS cannot boot from any device connected to USB 3.0 port.
+>
+> Or, if You are able to boot some another USB 3.0 devices on the same USB
+> 3.0 port, BIOS probably cannot handle such huge device (4K sectors and
+>>2TB) - or has some another problem with Your new device.
+> But, unfortunately, the final result is the same - BIOS cannot load GRUB
+> and any other boot loader from Your new SEAGATE drive =3D> You cannot boo=
+t
+> anything directly from such device.
+>
+> There is no (easy) solution for such situation - it looks to be similar
+> situation like e.g. if You want boot from CD on some very old machine
+> where BIOS is able to boot only from floppy and it doesn't support
+> booting from CD...
+>
+> Possibly You can use some additional small USB flash disc connected to
+> USB port where it can be handled by BIOS. Install GRUB manually on this
+> additional device together with copy of linux and initrd images from
+> SEAGATE Expansion, properly modify grub.cfg and boot Linux kernel from
+> it. I am afraid there is no better way. :-(
+>
+> 2.
+> Maybe is better to use GRUB BugTracker for such things, this case looks
+> more like bug report than developer's talk.. :-)
+>
+> BR,
+> Ales
+>
+> Bob Lemar wrote:
+>> Hi, guys
+>>
+>> I got new SEAGATE Expansion USB 3.0 and want to boot linux from it.
+>>
+>> I have successfully booted various linuxes before with different
+>> loaders from USB thumb flashes. But I cannot do it with this external
+>> drive.
+>>
+>> There are three problems: USB3, 4K sectors and >2TB.
+>>
+>> I try grub2 (fedora 17). Grub2 doesn't power on external USB drive.
+>> The drive is spinning up only after some OS is starting to load after
+>> grub2. So grub2 and BIOS don't see external HDD.
+>>
+>>
+>> Can someone point me out:
+>>
+>> 1. either how to turn on external USB3 driver while computer is in grub2=
+?
+>>
+>> 2. or how to load OS with kexec from external USB3 4K sector drive
+>> (from OS which is located at internal HDD)?
+>>
+>> --
+>> Best regards, Bob
+>>
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+
+
+
+--=20
+Best regards, Bob
 
