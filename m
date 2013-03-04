@@ -1,39 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UCTYq-0000XV-V8
-	for mharc-grub-devel@gnu.org; Mon, 04 Mar 2013 06:28:04 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:59827)
+	id 1UCXqe-0000BA-Or
+	for mharc-grub-devel@gnu.org; Mon, 04 Mar 2013 11:02:44 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:45351)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <vladimir.testov@rosalab.ru>) id 1UCTYj-0000OS-SV
-	for grub-devel@gnu.org; Mon, 04 Mar 2013 06:28:02 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1UCXqY-0000Au-Cn
+	for grub-devel@gnu.org; Mon, 04 Mar 2013 11:02:43 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <vladimir.testov@rosalab.ru>) id 1UCTYi-0003hZ-Bb
-	for grub-devel@gnu.org; Mon, 04 Mar 2013 06:27:57 -0500
-Received: from collab.rosalab.ru ([217.199.216.181]:54272)
+	(envelope-from <arvidjaar@gmail.com>) id 1UCXqT-000369-Cz
+	for grub-devel@gnu.org; Mon, 04 Mar 2013 11:02:38 -0500
+Received: from mail-bk0-f49.google.com ([209.85.214.49]:56069)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <vladimir.testov@rosalab.ru>) id 1UCTYh-0003hH-W8
-	for grub-devel@gnu.org; Mon, 04 Mar 2013 06:27:56 -0500
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by collab.rosalab.ru (Postfix) with ESMTP id BDCD629C333
-	for <grub-devel@gnu.org>; Mon,  4 Mar 2013 15:27:52 +0400 (MSK)
-X-Virus-Scanned: amavisd-new at rosalab.ru
-Received: from collab.rosalab.ru ([127.0.0.1])
-	by localhost (collab.rosalab.ru [127.0.0.1]) (amavisd-new, port 10024)
-	with ESMTP id L7-FY7VnqLRr for <grub-devel@gnu.org>;
-	Mon,  4 Mar 2013 15:27:51 +0400 (MSK)
-Received: from icedphoenix.localnet (unknown [10.168.1.56])
-	by collab.rosalab.ru (Postfix) with ESMTPSA id E32B129C316
-	for <grub-devel@gnu.org>; Mon,  4 Mar 2013 15:27:51 +0400 (MSK)
-From: Vladimir Testov <vladimir.testov@rosalab.ru>
+	(envelope-from <arvidjaar@gmail.com>) id 1UCXqT-00035s-6Q
+	for grub-devel@gnu.org; Mon, 04 Mar 2013 11:02:33 -0500
+Received: by mail-bk0-f49.google.com with SMTP id w11so2482009bku.8
+	for <grub-devel@gnu.org>; Mon, 04 Mar 2013 08:02:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=x-received:from:to:subject:date:message-id:x-mailer;
+	bh=H2SVY6lCa06wAszfvtRoTw8BKMcMYXmm7XDjrGwZpuI=;
+	b=mAX3uKRJB+7coTdcdDE4KwjSXobPTjvsK8vzYvuSI2w8R0WpnIHDBBUo9OUWeyl7rb
+	98DDqYzUJkBsIIuuGosa677VSNYp0G5q/Wwa80okTRnz+OgEd5Jq185QH7ACYzDF/XNI
+	amMblNqLP5pzz9IDAYwqCy1+FIWB9gSDP2kcXwbNxccUp8Cw6rYlx6LlbeRWhpk0W4Xk
+	AF6EEpYa3vXZz3of1TN6q3JY4ueotwF53sDMWDztPI2RAtH8u2xKZTfDzye5bakMa77S
+	uKTitHbM891Uowac4EY235rlAcWhPrZbLYq6DWBZSZM6q6EQ4NiIMvNvxJwki+uDLGn+
+	pxVA==
+X-Received: by 10.204.145.145 with SMTP id d17mr7780792bkv.31.1362412951419;
+	Mon, 04 Mar 2013 08:02:31 -0800 (PST)
+Received: from localhost.localdomain (ppp79-139-243-180.pppoe.spdop.ru.
+	[79.139.243.180])
+	by mx.google.com with ESMTPS id ge12sm6020445bkc.19.2013.03.04.08.02.28
+	(version=TLSv1.2 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Mon, 04 Mar 2013 08:02:28 -0800 (PST)
+From: Andrey Borzenkov <arvidjaar@gmail.com>
 To: grub-devel@gnu.org
-Subject: [PATCH] gfxterm: check elements' properties and hadle errors.
-Date: Mon, 04 Mar 2013 15:27:51 +0400
-Message-ID: <3230726.ejrxcKfAuV@icedphoenix>
-User-Agent: KMail/4.9.4 (Linux/3.5.0-23-generic; KDE/4.9.4; x86_64; ; )
-MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="nextPart30277776.3vJkVcEj6o"
-Content-Transfer-Encoding: 7Bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
-X-Received-From: 217.199.216.181
+Subject: [PATCH] remove always_inline from fs/iso9660.c, caused gcc error
+Date: Mon,  4 Mar 2013 20:01:07 +0400
+Message-Id: <1362412867-29833-1-git-send-email-arvidjaar@gmail.com>
+X-Mailer: git-send-email 1.7.10.4
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
+X-Received-From: 209.85.214.49
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -46,149 +50,53 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 04 Mar 2013 11:28:03 -0000
+X-List-Received-Date: Mon, 04 Mar 2013 16:02:43 -0000
 
-This is a multi-part message in MIME format.
+gcc -DHAVE_CONFIG_H -I.   -Wall -W -I./include -DGRUB_UTIL=1 -DGRUB_LIBDIR=\"/usr/local/lib64/grub\" -DLOCALEDIR=\"/usr/local/share/locale\" -DGRUB_FILE=\"grub-core/fs/iso9660.c\" -I. -I. -I. -I. -I./include -I./include -I./grub-core/lib/libgcrypt-grub/include -I./grub-core/lib/libgcrypt-grub/src/  -I./grub-core/lib/minilzo -I./grub-core/lib/xzembed -DMINILZO_HAVE_CONFIG_H \
+              -Wall -W -Wshadow -Wold-style-definition -Wpointer-arith -Wundef -Wextra -Waddress -Wattributes -Wcast-align -Wchar-subscripts -Wcomment -Wdeprecated-declarations -Wdisabled-optimization -Wdiv-by-zero -Wempty-body -Wendif-labels -Wfloat-equal -Wformat-extra-args -Wformat-security -Wformat-y2k -Wimplicit -Wimplicit-function-declaration -Wimplicit-int -Winit-self -Wint-to-pointer-cast -Winvalid-pch -Wmain -Wmissing-braces -Wmissing-field-initializers -Wmissing-format-attribute -Wmissing-noreturn -Wmultichar -Wnonnull -Woverflow -Wparentheses -Wpointer-arith -Wpointer-to-int-cast -Wreturn-type -Wsequence-point -Wshadow -Wsign-compare -Wstrict-aliasing -Wswitch -Wtrigraphs -Wundef -Wunknown-pragmas -Wunused -Wunused-function -Wunused-label -Wunused-parameter -Wunused-value  -Wunused-variable -Wvariadic-macros -Wvolatile-register-var -Wwrite-strings -Wnested-externs -Wstrict-prototypes -Wpointer-sign -Werror  -fno-builtin -Wno-undef -Wno-error=missing-noreturn \
+             -MT grub-core/fs/libgrubmods_a-iso9660.o -MD -MP -MF grub-core/fs/.deps-util/libgrubmods_a-iso9660.Tpo -c -o grub-core/fs/libgrubmods_a-iso9660.o `test -f 'grub-core/fs/iso9660.c' || echo './'`grub-core/fs/iso9660.c
+grub-core/fs/iso9660.c:528:1: error: always_inline function might not be inlinable [-Werror=attributes]
+cc1: all warnings being treated as errors
 
---nextPart30277776.3vJkVcEj6o
-Content-Transfer-Encoding: 7Bit
-Content-Type: text/plain; charset="us-ascii"
+bor@opensuse:~/build/grub> gcc --version
+gcc (SUSE Linux) 4.7.1 20120723 [gcc-4_7-branch revision 189773]
+Copyright (C) 2012 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 
-GRUB does not show errors about non-existing properties or wrong values.
-property name and error hadling works only for global properties
+Signed-off-by: Andrey Borzenkov <arvidjaar@gmail.com>
 
-This patch fixes this misbehavior.
+---
+ ChangeLog              |    5 +++++
+ grub-core/fs/iso9660.c |    2 +-
+ 2 files changed, 6 insertions(+), 1 deletion(-)
 
+diff --git a/ChangeLog b/ChangeLog
+index cacba37..9cab5c7 100644
+--- a/ChangeLog
++++ b/ChangeLog
+@@ -1,3 +1,8 @@
++2013-03-04  Andrey Borzenkov <arvidjaar@gmail.com>
++
++	* grub-core/fs/iso9660.c (add_part): Remove always_inline attribute
++	causing gcc error with gcc 4.7.1.
++
+ 2013-03-03  Vladimir Serbinenko  <phcoder@gmail.com>
+ 
+ 	Remove all trampoline support. Add -Wtrampolines when
+diff --git a/grub-core/fs/iso9660.c b/grub-core/fs/iso9660.c
+index 01a07b8..cdbd6dc 100644
+--- a/grub-core/fs/iso9660.c
++++ b/grub-core/fs/iso9660.c
+@@ -524,7 +524,7 @@ struct iterate_dir_ctx
+ };
+ 
+   /* Extend the symlink.  */
+-static void  __attribute__ ((always_inline))
++static void
+ add_part (struct iterate_dir_ctx *ctx,
+ 	  const char *part,
+ 	  int len2)
 -- 
-With best regards,
-_______________________________
-Vladimir Testov, ROSA Laboratory.
-www.rosalab.ru
---nextPart30277776.3vJkVcEj6o
-Content-Disposition: attachment; filename="grub-2.00-check-properties.patch"
-Content-Transfer-Encoding: 7Bit
-Content-Type: text/x-patch; charset="UTF-8"; name="grub-2.00-check-properties.patch"
-
-diff -Naur grub-2.00/grub-core/gfxmenu/gui_box.c grub-patch/grub-core/gfxmenu/gui_box.c
---- grub-2.00/grub-core/gfxmenu/gui_box.c	2010-12-01 17:45:43.000000000 +0300
-+++ grub-patch/grub-core/gfxmenu/gui_box.c	2013-03-04 14:17:51.423471466 +0400
-@@ -300,6 +300,10 @@
-       else
-         self->id = 0;
-     }
-+  else
-+    {
-+      return GRUB_ERR_IO;
-+    }
- 
-   return grub_errno;
- }
-diff -Naur grub-2.00/grub-core/gfxmenu/gui_canvas.c grub-patch/grub-core/gfxmenu/gui_canvas.c
---- grub-2.00/grub-core/gfxmenu/gui_canvas.c	2010-12-01 17:45:43.000000000 +0300
-+++ grub-patch/grub-core/gfxmenu/gui_canvas.c	2013-03-04 14:16:32.200770137 +0400
-@@ -186,6 +186,10 @@
-       else
-         self->id = 0;
-     }
-+  else
-+    {
-+      return GRUB_ERR_IO;
-+    }
-   return grub_errno;
- }
- 
-diff -Naur grub-2.00/grub-core/gfxmenu/gui_circular_progress.c grub-patch/grub-core/gfxmenu/gui_circular_progress.c
---- grub-2.00/grub-core/gfxmenu/gui_circular_progress.c	2010-12-01 17:45:43.000000000 +0300
-+++ grub-patch/grub-core/gfxmenu/gui_circular_progress.c	2013-03-04 14:15:57.352997914 +0400
-@@ -270,6 +270,10 @@
- 	grub_gfxmenu_timeout_register ((grub_gui_component_t) self,
- 				       circprog_set_state);
-     }
-+  else
-+    {
-+      return GRUB_ERR_IO;
-+    }
-   return grub_errno;
- }
- 
-diff -Naur grub-2.00/grub-core/gfxmenu/gui_image.c grub-patch/grub-core/gfxmenu/gui_image.c
---- grub-2.00/grub-core/gfxmenu/gui_image.c	2012-02-08 16:41:16.000000000 +0400
-+++ grub-patch/grub-core/gfxmenu/gui_image.c	2013-03-04 14:15:17.657499911 +0400
-@@ -237,6 +237,10 @@
-       else
-         self->id = 0;
-     }
-+  else
-+    {
-+      return GRUB_ERR_IO;
-+    }
-   return grub_errno;
- }
- 
-diff -Naur grub-2.00/grub-core/gfxmenu/gui_label.c grub-patch/grub-core/gfxmenu/gui_label.c
---- grub-2.00/grub-core/gfxmenu/gui_label.c	2012-03-03 16:00:50.000000000 +0400
-+++ grub-patch/grub-core/gfxmenu/gui_label.c	2013-03-04 14:14:53.121066492 +0400
-@@ -231,6 +231,10 @@
- 	grub_gfxmenu_timeout_register ((grub_gui_component_t) self,
- 				       label_set_state);
-     }
-+  else
-+    {
-+      return GRUB_ERR_IO;
-+    }
-   return GRUB_ERR_NONE;
- }
- 
-diff -Naur grub-2.00/grub-core/gfxmenu/gui_list.c grub-patch/grub-core/gfxmenu/gui_list.c
---- grub-2.00/grub-core/gfxmenu/gui_list.c	2011-12-14 14:36:07.000000000 +0400
-+++ grub-patch/grub-core/gfxmenu/gui_list.c	2013-03-04 12:54:31.311035573 +0400
-@@ -527,6 +527,10 @@
-       else
-         self->id = 0;
-     }
-+  else
-+    {
-+      return GRUB_ERR_IO;
-+    }
-   return grub_errno;
- }
- 
-diff -Naur grub-2.00/grub-core/gfxmenu/gui_progress_bar.c grub-patch/grub-core/gfxmenu/gui_progress_bar.c
---- grub-2.00/grub-core/gfxmenu/gui_progress_bar.c	2012-03-10 22:37:48.000000000 +0400
-+++ grub-patch/grub-core/gfxmenu/gui_progress_bar.c	2013-03-04 14:16:57.169163072 +0400
-@@ -345,6 +345,10 @@
- 	grub_gfxmenu_timeout_register ((grub_gui_component_t) self,
- 				       progress_bar_set_state);
-     }
-+  else
-+    {
-+      return GRUB_ERR_IO;
-+    }
-   return grub_errno;
- }
- 
-diff -Naur grub-2.00/grub-core/gfxmenu/theme_loader.c grub-patch/grub-core/gfxmenu/theme_loader.c
---- grub-2.00/grub-core/gfxmenu/theme_loader.c	2012-02-24 14:19:45.000000000 +0400
-+++ grub-patch/grub-core/gfxmenu/theme_loader.c	2013-03-04 15:01:36.112753989 +0400
-@@ -557,7 +557,16 @@
- 	parse_proportional_spec (value, &component->h, &component->hfrac);
-       else
- 	/* General property handling.  */
--	component->ops->set_property (component, property, value);
-+        {
-+          grub_err_t error = component->ops->set_property (component, property, value);
-+          if (error != GRUB_ERR_NONE)
-+            {
-+              grub_error (GRUB_ERR_IO,
-+                          "%s:%d:%d unknown property or wrong value `%s'=`%s'",
-+                          p->filename, p->line_num, p->col_num,
-+                          property, value);
-+            }
-+        }
- 
-       grub_free (value);
-       grub_free (property);
-
---nextPart30277776.3vJkVcEj6o--
-
+tg: (ddda55c..) fu/iso9660_always_inline (depends on: master)
 
