@@ -1,39 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UDE58-00031j-6c
-	for mharc-grub-devel@gnu.org; Wed, 06 Mar 2013 08:08:30 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:53921)
+	id 1UDIxj-0004DP-0E
+	for mharc-grub-devel@gnu.org; Wed, 06 Mar 2013 13:21:11 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:52328)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <vladimir.testov@rosalab.ru>) id 1UDE55-0002ww-2K
-	for grub-devel@gnu.org; Wed, 06 Mar 2013 08:08:28 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1UDIxd-00045J-MW
+	for grub-devel@gnu.org; Wed, 06 Mar 2013 13:21:10 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <vladimir.testov@rosalab.ru>) id 1UDE4z-0002wR-Uj
-	for grub-devel@gnu.org; Wed, 06 Mar 2013 08:08:26 -0500
-Received: from collab.rosalab.ru ([217.199.216.181]:51984)
+	(envelope-from <arvidjaar@gmail.com>) id 1UDIxZ-0007Q6-8M
+	for grub-devel@gnu.org; Wed, 06 Mar 2013 13:21:05 -0500
+Received: from mail-bk0-x233.google.com ([2a00:1450:4008:c01::233]:42712)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <vladimir.testov@rosalab.ru>) id 1UDE4z-0002vT-EZ
-	for grub-devel@gnu.org; Wed, 06 Mar 2013 08:08:21 -0500
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by collab.rosalab.ru (Postfix) with ESMTP id 4CA8F29C347
-	for <grub-devel@gnu.org>; Wed,  6 Mar 2013 17:08:18 +0400 (MSK)
-X-Virus-Scanned: amavisd-new at rosalab.ru
-Received: from collab.rosalab.ru ([127.0.0.1])
-	by localhost (collab.rosalab.ru [127.0.0.1]) (amavisd-new, port 10024)
-	with ESMTP id dAIwJ9QtNJ-Q for <grub-devel@gnu.org>;
-	Wed,  6 Mar 2013 17:08:17 +0400 (MSK)
-Received: from icedphoenix.localnet (unknown [10.168.1.56])
-	by collab.rosalab.ru (Postfix) with ESMTPSA id A676829C32F
-	for <grub-devel@gnu.org>; Wed,  6 Mar 2013 17:08:17 +0400 (MSK)
-From: Vladimir Testov <vladimir.testov@rosalab.ru>
+	(envelope-from <arvidjaar@gmail.com>) id 1UDIxZ-0007Pk-22
+	for grub-devel@gnu.org; Wed, 06 Mar 2013 13:21:01 -0500
+Received: by mail-bk0-f51.google.com with SMTP id ik5so405739bkc.24
+	for <grub-devel@gnu.org>; Wed, 06 Mar 2013 10:21:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=x-received:date:from:to:subject:message-id:in-reply-to:references
+	:x-mailer:mime-version:content-type:content-transfer-encoding;
+	bh=3V8DR7EiqXbdhMPJhq6UOOWw0FevD5cx9m+vITZ9nLI=;
+	b=hQ8rYHXL4ypvZAsp5nsvtC67rYvjzzBTaJfm0Ap3Ppwiv801h/wirVImWMgUnOJgxH
+	YiZ9sxQKg/Z0XYRmg/dN0YFImYdcrl57Q+eZevyVmg+ehor9A8UF/VUmGTWldvjBeGuB
+	vFzRLz0YKey2LxsavOJL3nLoIHvv8kWROyu6KfGKvg9ZJOf/EFSKUyaihTf72hbd2o0i
+	2MBSVdNUn6Q/BGtXd88XhB7q6/c/98QeyOapT5HfwFaycC1cRq+q8gz51/393REWoHPP
+	O4Uf8w+Wm7ENf/ZY/WTJNHM7yrCnuKYLcOWK6Q4BGKhRN/3/KiJ73CeGy+U9uPg/ptDq
+	FKFA==
+X-Received: by 10.204.8.219 with SMTP id i27mr11925751bki.21.1362594059966;
+	Wed, 06 Mar 2013 10:20:59 -0800 (PST)
+Received: from opensuse.site (ppp79-139-243-180.pppoe.spdop.ru.
+	[79.139.243.180])
+	by mx.google.com with ESMTPS id gu14sm8655836bkc.1.2013.03.06.10.20.58
+	(version=SSLv3 cipher=RC4-SHA bits=128/128);
+	Wed, 06 Mar 2013 10:20:59 -0800 (PST)
+Date: Wed, 6 Mar 2013 22:20:56 +0400
+From: Andrey Borzenkov <arvidjaar@gmail.com>
 To: grub-devel@gnu.org
-Subject: [PATCH] fixed progress_bar highlight_style box displaying
-Date: Wed, 06 Mar 2013 17:08:16 +0400
-Message-ID: <272517394.NKOXnIMaqQ@icedphoenix>
-User-Agent: KMail/4.9.4 (Linux/3.5.0-23-generic; KDE/4.9.4; x86_64; ; )
-MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="nextPart4106477.uS0jrkTO8I"
-Content-Transfer-Encoding: 7Bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
-X-Received-From: 217.199.216.181
+Subject: Re: [PATCH] fixed progress_bar highlight_style box displaying
+Message-ID: <20130306222056.2a6aee1d@opensuse.site>
+In-Reply-To: <272517394.NKOXnIMaqQ@icedphoenix>
+References: <272517394.NKOXnIMaqQ@icedphoenix>
+X-Mailer: Claws Mail 3.9.0 (GTK+ 2.24.10; x86_64-suse-linux-gnu)
+Mime-Version: 1.0
+Content-Type: text/plain; charset=KOI8-R
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4008:c01::233
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -46,56 +57,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 06 Mar 2013 13:08:28 -0000
+X-List-Received-Date: Wed, 06 Mar 2013 18:21:10 -0000
 
-This is a multi-part message in MIME format.
+В Wed, 06 Mar 2013 17:08:16 +0400
+Vladimir Testov <vladimir.testov@rosalab.ru> пишет:
 
---nextPart4106477.uS0jrkTO8I
-Content-Transfer-Encoding: 7Bit
-Content-Type: text/plain; charset="us-ascii"
+> In current state we could not correctly use styled box for highlight_style.
+> 
+> We could set only center slice for highlight_style. Otherwise highlighted area 
+> won't be correctly displayed.
+> 
+> Patch included.
 
-In current state we could not correctly use styled box for highlight_style.
-
-We could set only center slice for highlight_style. Otherwise highlighted area 
-won't be correctly displayed.
-
-Patch included.
--- 
-With best regards,
-_______________________________
-Vladimir Testov, ROSA Laboratory.
-www.rosalab.ru
---nextPart4106477.uS0jrkTO8I
-Content-Disposition: attachment; filename="grub-2.00-fix-progress-bar-highligh.patch"
-Content-Transfer-Encoding: 7Bit
-Content-Type: text/x-patch; charset="UTF-8"; name="grub-2.00-fix-progress-bar-highligh.patch"
-
-diff -Naur grub-2.00/grub-core/gfxmenu/gui_progress_bar.c grub-new/grub-core/gfxmenu/gui_progress_bar.c
---- grub-2.00/grub-core/gfxmenu/gui_progress_bar.c	2012-03-10 22:37:48.000000000 +0400
-+++ grub-new/grub-core/gfxmenu/gui_progress_bar.c	2013-03-06 16:55:17.444044638 +0400
-@@ -139,6 +139,12 @@
-   int bar_b_pad = bar->get_bottom_pad (bar);
-   int bar_h_pad = bar_l_pad + bar_r_pad;
-   int bar_v_pad = bar_t_pad + bar_b_pad;
-+  int hl_l_pad = hl->get_left_pad (hl);
-+  int hl_r_pad = hl->get_right_pad (hl);
-+  int hl_t_pad = hl->get_top_pad (hl);
-+  int hl_b_pad = hl->get_bottom_pad (hl);
-+  int hl_h_pad = hl_l_pad + hl_r_pad;
-+  int hl_v_pad = hl_t_pad + hl_b_pad;
-   int tracklen = w - bar_h_pad;
-   int trackheight = h - bar_v_pad;
-   int barwidth;
-@@ -148,7 +154,7 @@
-   barwidth = (tracklen * (self->value - self->start) 
- 	      / (self->end - self->start));
- 
--  hl->set_content_size (hl, barwidth, h - bar_v_pad);
-+  hl->set_content_size (hl, barwidth - hl_h_pad, h - bar_v_pad - hl_v_pad);
- 
-   bar->draw (bar, 0, 0);
-   hl->draw (hl, bar_l_pad, bar_t_pad);
-
---nextPart4106477.uS0jrkTO8I--
-
+I am curious why would you need border elements. To me having left and
+right padding sounds like being wrong for horizontal progress bar. It
+draws something when there is zero content.
 
