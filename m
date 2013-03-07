@@ -1,48 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UDXIg-00079B-UZ
-	for mharc-grub-devel@gnu.org; Thu, 07 Mar 2013 04:39:46 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:37916)
+	id 1UDY7v-0003qz-LI
+	for mharc-grub-devel@gnu.org; Thu, 07 Mar 2013 05:32:43 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:51756)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jordan.uggla@gmail.com>) id 1UDXId-000741-Fy
-	for grub-devel@gnu.org; Thu, 07 Mar 2013 04:39:44 -0500
+	(envelope-from <vladimir.testov@rosalab.ru>) id 1UDY7s-0003oi-2k
+	for grub-devel@gnu.org; Thu, 07 Mar 2013 05:32:41 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jordan.uggla@gmail.com>) id 1UDXIb-00054S-6z
-	for grub-devel@gnu.org; Thu, 07 Mar 2013 04:39:43 -0500
-Received: from mail-pb0-f46.google.com ([209.85.160.46]:64137)
+	(envelope-from <vladimir.testov@rosalab.ru>) id 1UDY7q-00070H-2x
+	for grub-devel@gnu.org; Thu, 07 Mar 2013 05:32:40 -0500
+Received: from collab.rosalab.ru ([217.199.216.181]:40038)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jordan.uggla@gmail.com>) id 1UDXIb-000549-0u
-	for grub-devel@gnu.org; Thu, 07 Mar 2013 04:39:41 -0500
-Received: by mail-pb0-f46.google.com with SMTP id uo15so249844pbc.5
-	for <grub-devel@gnu.org>; Thu, 07 Mar 2013 01:39:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=x-received:mime-version:in-reply-to:references:from:date:message-id
-	:subject:to:content-type;
-	bh=5QDvxjE8kKyz3xQpZuGvS4/pTP5UoPsT9WdMuNgvTu4=;
-	b=teVjI13KV0lGM5usb85F0dAPWx8juFlyALaHrCkZd8mHyJCdeCX5JNzIoOaOqaSDE6
-	FfbdDii/1zx10On1QoZqjMe/IeidSvQjxNqGstjp2drxUJ1wh0T+g8YJfcv3QoLsrv38
-	TUZOxMHV/+qwQ2zNT+D06vyRj0e3Awt6l7urxQ24uX6exT07GQlxV6QtsTptc0pgub1I
-	1t4nJB0lGfzrJe5sZ3lc6834BohrXXgGoZL1p5bHzZqMB/cQCyfrgP24IMpz1dhi9b2f
-	v+bUdCjmPhQNh1AgI0oryVVjn9bNYVGPeE0FzBjzzhJGKV4IbocC0FxGACuPFX9To9FG
-	fToA==
-X-Received: by 10.68.196.35 with SMTP id ij3mr51841851pbc.56.1362649179929;
-	Thu, 07 Mar 2013 01:39:39 -0800 (PST)
+	(envelope-from <vladimir.testov@rosalab.ru>) id 1UDY7p-0006zZ-NS
+	for grub-devel@gnu.org; Thu, 07 Mar 2013 05:32:38 -0500
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by collab.rosalab.ru (Postfix) with ESMTP id 886E129C2FA
+	for <grub-devel@gnu.org>; Thu,  7 Mar 2013 14:32:35 +0400 (MSK)
+X-Virus-Scanned: amavisd-new at rosalab.ru
+Received: from collab.rosalab.ru ([127.0.0.1])
+	by localhost (collab.rosalab.ru [127.0.0.1]) (amavisd-new, port 10024)
+	with ESMTP id WY1tiGcJfOT6 for <grub-devel@gnu.org>;
+	Thu,  7 Mar 2013 14:32:35 +0400 (MSK)
+Received: from icedphoenix.localnet (unknown [10.168.1.56])
+	by collab.rosalab.ru (Postfix) with ESMTPSA id 05B4529C2EC
+	for <grub-devel@gnu.org>; Thu,  7 Mar 2013 14:32:35 +0400 (MSK)
+From: Vladimir Testov <vladimir.testov@rosalab.ru>
+To: grub-devel@gnu.org
+Subject: Re: [PATCH] missed grub_free in icon_manager
+Date: Thu, 07 Mar 2013 14:32:34 +0400
+Message-ID: <3616787.7In1L3aHOc@icedphoenix>
+User-Agent: KMail/4.9.4 (Linux/3.5.0-23-generic; KDE/4.9.4; x86_64; ; )
 MIME-Version: 1.0
-Received: by 10.70.45.2 with HTTP; Thu, 7 Mar 2013 01:38:59 -0800 (PST)
-In-Reply-To: <CADO5Rbj0FMpsWG0tiBL6KK56dJ0WbY5r21GkTb9EH8=0ouA+Uw@mail.gmail.com>
-References: <BLU002-W38C02C7D622E3B031DD59CFDF80@phx.gbl>
-	<CADO5Rbi-zbcqSPzJG=hThG+vZWtp4mA_6QZzZe8DtmJ=_SUeSg@mail.gmail.com>
-	<4ECA22CA-4356-4352-81DC-DDD59B8FA635@colorremedies.com>
-	<CADO5RbhY=vx_H5WSsb61yCohwDGnDPzoaCE7dYitn4eMWL9L_Q@mail.gmail.com>
-	<CAHh2SOSEXdxi2XEvYce_5iiQ=ggqp5FMKeX_NE70Tq5G3Das2A@mail.gmail.com>
-	<CADO5Rbj0FMpsWG0tiBL6KK56dJ0WbY5r21GkTb9EH8=0ouA+Uw@mail.gmail.com>
-From: Jordan Uggla <jordan.uggla@gmail.com>
-Date: Thu, 7 Mar 2013 09:38:59 +0000
-Message-ID: <CAHh2SOS7pKyYdfUD9JEKKS2HL1n+yYDF9_x1CSmNwOdNgGgaFw@mail.gmail.com>
-Subject: Re: Console Resolution with GRUB2
-To: The development of GNU GRUB <grub-devel@gnu.org>, n1ea@arrl.net
-Content-Type: text/plain; charset=ISO-8859-1
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
-X-Received-From: 209.85.160.46
+Content-Type: multipart/alternative; boundary="nextPart34068633.zIK6prdpS1"
+Content-Transfer-Encoding: 7Bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
+X-Received-From: 217.199.216.181
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -55,67 +46,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 07 Mar 2013 09:39:44 -0000
+X-List-Received-Date: Thu, 07 Mar 2013 10:32:41 -0000
 
-On Wed, Mar 6, 2013 at 8:00 PM, D.J.J. Ring, Jr. <n1ea@arrl.net> wrote:
->
-> Hello Jordan,
->
-> Thanks for your kind help.
->
-> Unfortunately I was in terrible pain due to illness and I'm blaming it for
-> overlooking a dependency or step I needed to follow when installing
-> grub-legacy.
->
-> It failed and I can no longer boot  my computer.  Since the program
-> doesn't seem to have set up correctly SuperGrub and the other Grub fixing
-> CDs won't work.  Also since I have no native driver for either eth0 or wifi
+This is a multi-part message in MIME format.
 
-If all that's missing is a proper grub installation, then Super GRUB2
-Disk should be able to boot your system without any issues (if not,
-then I'd like to know why so that I can fix it) . Please start a
-thread on help-grub@gnu.org or supergrub-english@mail.berlios.de, or
-join #grub or #sgrub on irc.freenode.net and I should be able to get
-you running again one way or another without too much trouble (I'd
-personally recommend IRC, this type of thing is usually most easily
-solved with real time questions and discussion).
+--nextPart34068633.zIK6prdpS1
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/plain; charset="us-ascii"
 
-> on the computer, I cannot just reinstall the system.  I need to but the hard
-> drive on another computer and install the kernel modules then pop it in my
-> computer, but this takes time and another computer. I hope I can borrow my
-> friend's computer where I write this.
->
-> I saved grub and grub-install --version from GRUB2 on my gmail account in
-> case I had problems putting Grub Legacy back on this computer.
->
-> I should have tried Andrey Borzenkov's suggeston about vga= line now
-> working.  Has it worked for the start, we would not have had such trouble.
-
-vga= has always worked exactly the same way in grub2 as it did in grub
-legacy, it just gives a deprecation warning with grub2.
-
-> The command line community has been hacking up keep gfxpayload and other
-> parameters.   Hopefully the developers of GRUB will put in a line # To Keep
-> GRUB console resolution in virtual consoles uncomment the next line by
-> removing #.  Would solve the problem for us.
-
-GFXPAYLOAD=keep is the default, so you shouldn't need to uncomment
-anything to get what you're asking for *from grub*, but that doesn't
-prevent the kernel from discarding the mode that grub hands off to it
-and setting its own (as is the default with newer kernels and KMS).
-I've said this many times now, and I still stand by it: I think that
-what you're noticing is *NOT* a change in grub, but a change in the
-linux kernel with the advent of kernel mode setting. Please at least
-entertain the possibility that that is the case and stop stating the
-contrary as if it were fact.
-
->
-> More later.
->
-> Thanks again to all.
-
-You're welcome, and I hope you are able to get your system working again soon.
-
+>And actually it is. Did you disable warnings and/or -Werror? As this
+>shouldn't even compile.
+Sorry for wasting your time...
 -- 
-Jordan Uggla (Jordan_U on irc.freenode.net)
+With best regards,
+_______________________________
+Vladimir Testov, ROSA Laboratory.
+www.rosalab.ru
+--nextPart34068633.zIK6prdpS1
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/html; charset="us-ascii"
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html><head><meta name="qrichtext" content="1" /><style type="text/css">
+p, li { white-space: pre-wrap; }
+</style></head><body style=" font-family:'Ubuntu'; font-size:9pt; font-weight:400; font-style:normal;">
+<pre style=" margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; -qt-user-state:0;"><span style=" font-family:'Courier New,courier';">&gt;And actually it is. Did you disable warnings and/or -Werror? As this</span></pre>
+<pre style=" margin-top:0px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; -qt-user-state:0;"><span style=" font-family:'Courier New,courier';">&gt;shouldn't even compile.</span></pre>
+<pre style=" margin-top:0px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; -qt-user-state:0;"><span style=" font-family:'Courier New,courier';">Sorry for wasting your time...</span></pre>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; -qt-user-state:0;">-- </p>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; -qt-user-state:0;">With best regards,</p>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; -qt-user-state:0;">_______________________________</p>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; -qt-user-state:0;">Vladimir Testov, ROSA Laboratory.</p>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; -qt-user-state:0;">www.rosalab.ru</p></body></html>
+--nextPart34068633.zIK6prdpS1--
+
 
