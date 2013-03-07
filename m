@@ -1,53 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UDVT8-0000nW-2a
-	for mharc-grub-devel@gnu.org; Thu, 07 Mar 2013 02:42:26 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:39239)
+	id 1UDVWx-0002M5-4X
+	for mharc-grub-devel@gnu.org; Thu, 07 Mar 2013 02:46:23 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:40023)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1UDVT5-0000k9-6o
-	for grub-devel@gnu.org; Thu, 07 Mar 2013 02:42:25 -0500
+	(envelope-from <vladimir.testov@rosalab.ru>) id 1UDVWu-0002Lb-Ia
+	for grub-devel@gnu.org; Thu, 07 Mar 2013 02:46:21 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1UDVT4-0007pz-3s
-	for grub-devel@gnu.org; Thu, 07 Mar 2013 02:42:23 -0500
-Received: from mail-wi0-x234.google.com ([2a00:1450:400c:c05::234]:36521)
+	(envelope-from <vladimir.testov@rosalab.ru>) id 1UDVWt-0000st-8X
+	for grub-devel@gnu.org; Thu, 07 Mar 2013 02:46:20 -0500
+Received: from collab.rosalab.ru ([217.199.216.181]:44934)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1UDVT3-0007pq-Ui
-	for grub-devel@gnu.org; Thu, 07 Mar 2013 02:42:22 -0500
-Received: by mail-wi0-f180.google.com with SMTP id hi8so40854wib.1
-	for <grub-devel@gnu.org>; Wed, 06 Mar 2013 23:42:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=x-received:message-id:date:from:user-agent:mime-version:to:subject
-	:references:in-reply-to:x-enigmail-version:content-type;
-	bh=Hz7gvcLqhiYINgKeXkoNwdU+nW1xgmCtOiMss79u75k=;
-	b=aV4869BJfXhr0X2SVBdGeODi57GyimERf43ZU8EZclx9wkSsSoTMfV5FVMBnqQnwcI
-	Zz/9vHp8Xl6bSw2RARI3fKo0MQxvyDIkftOTdUr90d5qzXJuuRW13DGupKDHs0ZGN/rL
-	hLRY2FH2zes7TYu9vvmKxWquswc7aJ1xy0SpAfULpBMusjJAvKqNPUFZirDlxRX1f8Qz
-	0SBeSDqLied1Mp+fmKhxBjtHl7xmhwKB5SnAbnFg4LY3/qJAAcuGH+Bl9zqUJ1LpsZwT
-	sp5G/uGwS7lHHDyxxakBrP6MvgHcj9+JIrfbVkFJ6FxcLyqc8lEWFoSWAyW3exXZ9sQw
-	XJvg==
-X-Received: by 10.180.103.167 with SMTP id fx7mr30986152wib.15.1362642141212; 
-	Wed, 06 Mar 2013 23:42:21 -0800 (PST)
-Received: from debian.x201.phnet ([217.193.148.98])
-	by mx.google.com with ESMTPS id k5sm932891wiy.5.2013.03.06.23.42.20
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Wed, 06 Mar 2013 23:42:20 -0800 (PST)
-Message-ID: <513844D5.9040203@gmail.com>
-Date: Thu, 07 Mar 2013 08:42:13 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:10.0.12) Gecko/20130116 Icedove/10.0.12
+	(envelope-from <vladimir.testov@rosalab.ru>) id 1UDVWs-0000sg-ST
+	for grub-devel@gnu.org; Thu, 07 Mar 2013 02:46:19 -0500
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by collab.rosalab.ru (Postfix) with ESMTP id EB11629C2EE
+	for <grub-devel@gnu.org>; Thu,  7 Mar 2013 11:46:16 +0400 (MSK)
+X-Virus-Scanned: amavisd-new at rosalab.ru
+Received: from collab.rosalab.ru ([127.0.0.1])
+	by localhost (collab.rosalab.ru [127.0.0.1]) (amavisd-new, port 10024)
+	with ESMTP id KZ6t40ls-HW0 for <grub-devel@gnu.org>;
+	Thu,  7 Mar 2013 11:46:16 +0400 (MSK)
+Received: from icedphoenix.localnet (unknown [10.168.1.56])
+	by collab.rosalab.ru (Postfix) with ESMTPSA id 57D2A29C2EC
+	for <grub-devel@gnu.org>; Thu,  7 Mar 2013 11:46:16 +0400 (MSK)
+From: Vladimir Testov <vladimir.testov@rosalab.ru>
+To: grub-devel@gnu.org
+Subject: Re: [PATCH] gfxterm: check elements' properties and hadle errors.
+Date: Thu, 07 Mar 2013 11:46:15 +0400
+Message-ID: <2544568.Y50qHJl12c@icedphoenix>
+User-Agent: KMail/4.9.4 (Linux/3.5.0-23-generic; KDE/4.9.4; x86_64; ; )
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] fix two out-of-memory checks
-References: <alpine.DEB.2.02.1303032255010.25050@localhost6.localdomain6>
-In-Reply-To: <alpine.DEB.2.02.1303032255010.25050@localhost6.localdomain6>
-X-Enigmail-Version: 1.4.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig7D9B00573B5E35ED15F180FF"
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:400c:c05::234
+Content-Type: multipart/alternative; boundary="nextPart2351708.dEoljbk0f7"
+Content-Transfer-Encoding: 7Bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
+X-Received-From: 217.199.216.181
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -60,77 +46,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 07 Mar 2013 07:42:25 -0000
+X-List-Received-Date: Thu, 07 Mar 2013 07:46:21 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig7D9B00573B5E35ED15F180FF
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+This is a multi-part message in MIME format.
 
-On 04.03.2013 05:07, Nickolai Zeldovich wrote:
+--nextPart2351708.dEoljbk0f7
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/plain; charset="us-ascii"
 
-> read_terminal_list() and read_crypto_list() both call
->=20
->   cur->name =3D grub_strdup (name);
->=20
-> and both incorrectly check whether it failed by using "if (!name)"
-> instead of "if (!cur->name)".  The patch below fixes these two issues.
->=20
+>This is not a correct error handling. You should never return an error
+>without calling grub_error. Also in all these contexts you handle the
+>cases of unknown property name. I don't feel like refusing to load a
+>theme because of unknown property is a good idea. This would i.a.
+>exclude older GRUB versions for newer themes even if property in
+>question is minor in meaning. Compare this to a browser refusing to show
+>a page because of unknown tag attribute. Also GRUB_ERR_IO hardly
+>describes a condition of unknown property.
+Thanks for the reply. :) This subject is closed.
+-- 
+With best regards,
+_______________________________
+Vladimir Testov, ROSA Laboratory.
+www.rosalab.ru
+--nextPart2351708.dEoljbk0f7
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/html; charset="us-ascii"
 
-Applied thanks. Your patch was garbled though. Please send as text
-attachement next time.
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html><head><meta name="qrichtext" content="1" /><style type="text/css">
+p, li { white-space: pre-wrap; }
+</style></head><body style=" font-family:'Ubuntu'; font-size:9pt; font-weight:400; font-style:normal;">
+<pre style=" margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; -qt-user-state:0;"><span style=" font-family:'Courier New,courier';">&gt;This is not a correct error handling. You should never return an error</span></pre>
+<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; -qt-user-state:0;"><span style=" font-family:'Courier New,courier';">&gt;without calling grub_error. Also in all these contexts you handle the</span></pre>
+<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; -qt-user-state:0;"><span style=" font-family:'Courier New,courier';">&gt;cases of unknown property name. I don't feel like refusing to load a</span></pre>
+<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; -qt-user-state:0;"><span style=" font-family:'Courier New,courier';">&gt;theme because of unknown property is a good idea. This would i.a.</span></pre>
+<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; -qt-user-state:0;"><span style=" font-family:'Courier New,courier';">&gt;exclude older GRUB versions for newer themes even if property in</span></pre>
+<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; -qt-user-state:0;"><span style=" font-family:'Courier New,courier';">&gt;question is minor in meaning. Compare this to a browser refusing to show</span></pre>
+<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; -qt-user-state:0;"><span style=" font-family:'Courier New,courier';">&gt;a page because of unknown tag attribute. Also GRUB_ERR_IO hardly</span></pre>
+<pre style=" margin-top:0px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; -qt-user-state:0;"><span style=" font-family:'Courier New,courier';">&gt;describes a condition of unknown property.</span></pre>
+<pre style=" margin-top:0px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; -qt-user-state:0;"><span style=" font-family:'Courier New,courier';">Thanks for the reply. :) This subject is closed.</span></pre>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; -qt-user-state:0;">-- </p>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; -qt-user-state:0;">With best regards,</p>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; -qt-user-state:0;">_______________________________</p>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; -qt-user-state:0;">Vladimir Testov, ROSA Laboratory.</p>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; -qt-user-state:0;">www.rosalab.ru</p></body></html>
+--nextPart2351708.dEoljbk0f7--
 
-> Nickolai.
->=20
-> ---
->=20
-> --- grub-core/normal/crypto.c    2012-03-11 13:43:18 +0000
-> +++ grub-core/normal/crypto.c    2013-03-04 03:46:35 +0000
-> @@ -136,7 +136,7 @@
->      }
->=20
->        cur->name =3D grub_strdup (name);
-> -      if (! name)
-> +      if (! cur->name)
->      {
->        grub_errno =3D GRUB_ERR_NONE;
->        grub_free (cur);
->=20
-> --- grub-core/normal/term.c    2013-03-02 10:47:59 +0000
-> +++ grub-core/normal/term.c    2013-03-04 03:46:23 +0000
-> @@ -389,7 +389,7 @@
->      }
->=20
->        cur->name =3D grub_strdup (name);
-> -      if (! name)
-> +      if (! cur->name)
->      {
->        grub_errno =3D GRUB_ERR_NONE;
->        grub_free (cur);
->=20
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->=20
-
-
-
-
---------------enig7D9B00573B5E35ED15F180FF
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.12 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iF4EAREKAAYFAlE4RNUACgkQNak7dOguQgksFQD/fmvBX+7FlNO+es7lz4w4kXzO
-+pgycDpW9yKO5qwgSg8BAMESjtbsU1fVteDRnPHFLyw+6tAbi7dFq1duzGoHHh7i
-=ZF+B
------END PGP SIGNATURE-----
-
---------------enig7D9B00573B5E35ED15F180FF--
 
