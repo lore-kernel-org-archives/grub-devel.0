@@ -1,36 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UDVWx-0002M5-4X
-	for mharc-grub-devel@gnu.org; Thu, 07 Mar 2013 02:46:23 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:40023)
+	id 1UDVb0-0003AW-HD
+	for mharc-grub-devel@gnu.org; Thu, 07 Mar 2013 02:50:34 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:40855)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <vladimir.testov@rosalab.ru>) id 1UDVWu-0002Lb-Ia
-	for grub-devel@gnu.org; Thu, 07 Mar 2013 02:46:21 -0500
+	(envelope-from <vladimir.testov@rosalab.ru>) id 1UDVay-00039a-H1
+	for grub-devel@gnu.org; Thu, 07 Mar 2013 02:50:33 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <vladimir.testov@rosalab.ru>) id 1UDVWt-0000st-8X
-	for grub-devel@gnu.org; Thu, 07 Mar 2013 02:46:20 -0500
-Received: from collab.rosalab.ru ([217.199.216.181]:44934)
+	(envelope-from <vladimir.testov@rosalab.ru>) id 1UDVaw-0002NI-5n
+	for grub-devel@gnu.org; Thu, 07 Mar 2013 02:50:32 -0500
+Received: from collab.rosalab.ru ([217.199.216.181]:59560)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <vladimir.testov@rosalab.ru>) id 1UDVWs-0000sg-ST
-	for grub-devel@gnu.org; Thu, 07 Mar 2013 02:46:19 -0500
+	(envelope-from <vladimir.testov@rosalab.ru>) id 1UDVav-0002NC-Jz
+	for grub-devel@gnu.org; Thu, 07 Mar 2013 02:50:30 -0500
 Received: from localhost (localhost.localdomain [127.0.0.1])
-	by collab.rosalab.ru (Postfix) with ESMTP id EB11629C2EE
-	for <grub-devel@gnu.org>; Thu,  7 Mar 2013 11:46:16 +0400 (MSK)
+	by collab.rosalab.ru (Postfix) with ESMTP id D1C4229C2EE
+	for <grub-devel@gnu.org>; Thu,  7 Mar 2013 11:50:28 +0400 (MSK)
 X-Virus-Scanned: amavisd-new at rosalab.ru
 Received: from collab.rosalab.ru ([127.0.0.1])
 	by localhost (collab.rosalab.ru [127.0.0.1]) (amavisd-new, port 10024)
-	with ESMTP id KZ6t40ls-HW0 for <grub-devel@gnu.org>;
-	Thu,  7 Mar 2013 11:46:16 +0400 (MSK)
+	with ESMTP id sHMOemGuHnGd for <grub-devel@gnu.org>;
+	Thu,  7 Mar 2013 11:50:28 +0400 (MSK)
 Received: from icedphoenix.localnet (unknown [10.168.1.56])
-	by collab.rosalab.ru (Postfix) with ESMTPSA id 57D2A29C2EC
-	for <grub-devel@gnu.org>; Thu,  7 Mar 2013 11:46:16 +0400 (MSK)
+	by collab.rosalab.ru (Postfix) with ESMTPSA id 65ADB29C2EC
+	for <grub-devel@gnu.org>; Thu,  7 Mar 2013 11:50:28 +0400 (MSK)
 From: Vladimir Testov <vladimir.testov@rosalab.ru>
 To: grub-devel@gnu.org
-Subject: Re: [PATCH] gfxterm: check elements' properties and hadle errors.
-Date: Thu, 07 Mar 2013 11:46:15 +0400
-Message-ID: <2544568.Y50qHJl12c@icedphoenix>
+Subject: Re: [PATCH] fixed progress_bar highlight_style box displaying
+Date: Thu, 07 Mar 2013 11:50:27 +0400
+Message-ID: <1630332.B8ZgL5cPhD@icedphoenix>
 User-Agent: KMail/4.9.4 (Linux/3.5.0-23-generic; KDE/4.9.4; x86_64; ; )
 MIME-Version: 1.0
-Content-Type: multipart/alternative; boundary="nextPart2351708.dEoljbk0f7"
+Content-Type: multipart/mixed; boundary="nextPart5452895.WXt42mpx3O"
 Content-Transfer-Encoding: 7Bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
 X-Received-From: 217.199.216.181
@@ -46,50 +46,194 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 07 Mar 2013 07:46:21 -0000
+X-List-Received-Date: Thu, 07 Mar 2013 07:50:33 -0000
 
 This is a multi-part message in MIME format.
 
---nextPart2351708.dEoljbk0f7
+--nextPart5452895.WXt42mpx3O
 Content-Transfer-Encoding: 7Bit
 Content-Type: text/plain; charset="us-ascii"
 
->This is not a correct error handling. You should never return an error
->without calling grub_error. Also in all these contexts you handle the
->cases of unknown property name. I don't feel like refusing to load a
->theme because of unknown property is a good idea. This would i.a.
->exclude older GRUB versions for newer themes even if property in
->question is minor in meaning. Compare this to a browser refusing to show
->a page because of unknown tag attribute. Also GRUB_ERR_IO hardly
->describes a condition of unknown property.
-Thanks for the reply. :) This subject is closed.
+Before - without patch.
+After - with patch.
+
+bar_style and highlight_style - both set to different pixmap boxes with 9 
+slices.
+
+Though the color scheme is not ideal, screenshots are demonstrating my idea.
+
+The differences are in bottom and right sides.
+
+See screenshots.
+
 -- 
 With best regards,
 _______________________________
 Vladimir Testov, ROSA Laboratory.
 www.rosalab.ru
---nextPart2351708.dEoljbk0f7
-Content-Transfer-Encoding: 7Bit
-Content-Type: text/html; charset="us-ascii"
+--nextPart5452895.WXt42mpx3O
+Content-Disposition: attachment; filename="before-1.png"
+Content-Transfer-Encoding: base64
+Content-Type: image/png; name="before-1.png"
 
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
-<html><head><meta name="qrichtext" content="1" /><style type="text/css">
-p, li { white-space: pre-wrap; }
-</style></head><body style=" font-family:'Ubuntu'; font-size:9pt; font-weight:400; font-style:normal;">
-<pre style=" margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; -qt-user-state:0;"><span style=" font-family:'Courier New,courier';">&gt;This is not a correct error handling. You should never return an error</span></pre>
-<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; -qt-user-state:0;"><span style=" font-family:'Courier New,courier';">&gt;without calling grub_error. Also in all these contexts you handle the</span></pre>
-<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; -qt-user-state:0;"><span style=" font-family:'Courier New,courier';">&gt;cases of unknown property name. I don't feel like refusing to load a</span></pre>
-<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; -qt-user-state:0;"><span style=" font-family:'Courier New,courier';">&gt;theme because of unknown property is a good idea. This would i.a.</span></pre>
-<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; -qt-user-state:0;"><span style=" font-family:'Courier New,courier';">&gt;exclude older GRUB versions for newer themes even if property in</span></pre>
-<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; -qt-user-state:0;"><span style=" font-family:'Courier New,courier';">&gt;question is minor in meaning. Compare this to a browser refusing to show</span></pre>
-<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; -qt-user-state:0;"><span style=" font-family:'Courier New,courier';">&gt;a page because of unknown tag attribute. Also GRUB_ERR_IO hardly</span></pre>
-<pre style=" margin-top:0px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; -qt-user-state:0;"><span style=" font-family:'Courier New,courier';">&gt;describes a condition of unknown property.</span></pre>
-<pre style=" margin-top:0px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; -qt-user-state:0;"><span style=" font-family:'Courier New,courier';">Thanks for the reply. :) This subject is closed.</span></pre>
-<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; -qt-user-state:0;">-- </p>
-<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; -qt-user-state:0;">With best regards,</p>
-<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; -qt-user-state:0;">_______________________________</p>
-<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; -qt-user-state:0;">Vladimir Testov, ROSA Laboratory.</p>
-<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; -qt-user-state:0;">www.rosalab.ru</p></body></html>
---nextPart2351708.dEoljbk0f7--
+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
+AMzZ/y2g158fyhbsAAAAAElFTkSuQmCC
+
+--nextPart5452895.WXt42mpx3O
+Content-Disposition: attachment; filename="before-2.png"
+Content-Transfer-Encoding: base64
+Content-Type: image/png; name="before-2.png"
+
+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
+
+--nextPart5452895.WXt42mpx3O
+Content-Disposition: attachment; filename="after-2.png"
+Content-Transfer-Encoding: base64
+Content-Type: image/png; name="after-2.png"
+
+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
+
+--nextPart5452895.WXt42mpx3O
+Content-Disposition: attachment; filename="after-1.png"
+Content-Transfer-Encoding: base64
+Content-Type: image/png; name="after-1.png"
+
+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
+
+--nextPart5452895.WXt42mpx3O--
 
 
