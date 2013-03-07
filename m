@@ -1,53 +1,48 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UDWnz-0004S1-9I
-	for mharc-grub-devel@gnu.org; Thu, 07 Mar 2013 04:08:03 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:57587)
+	id 1UDXIg-00079B-UZ
+	for mharc-grub-devel@gnu.org; Thu, 07 Mar 2013 04:39:46 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:37916)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1UDWnv-0004Ny-Nr
-	for grub-devel@gnu.org; Thu, 07 Mar 2013 04:08:01 -0500
+	(envelope-from <jordan.uggla@gmail.com>) id 1UDXId-000741-Fy
+	for grub-devel@gnu.org; Thu, 07 Mar 2013 04:39:44 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1UDWnu-0002cn-Hl
-	for grub-devel@gnu.org; Thu, 07 Mar 2013 04:07:59 -0500
-Received: from mail-wi0-x22c.google.com ([2a00:1450:400c:c05::22c]:63869)
+	(envelope-from <jordan.uggla@gmail.com>) id 1UDXIb-00054S-6z
+	for grub-devel@gnu.org; Thu, 07 Mar 2013 04:39:43 -0500
+Received: from mail-pb0-f46.google.com ([209.85.160.46]:64137)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1UDWnu-0002cg-BA
-	for grub-devel@gnu.org; Thu, 07 Mar 2013 04:07:58 -0500
-Received: by mail-wi0-f172.google.com with SMTP id ez12so607739wid.11
-	for <grub-devel@gnu.org>; Thu, 07 Mar 2013 01:07:57 -0800 (PST)
+	(envelope-from <jordan.uggla@gmail.com>) id 1UDXIb-000549-0u
+	for grub-devel@gnu.org; Thu, 07 Mar 2013 04:39:41 -0500
+Received: by mail-pb0-f46.google.com with SMTP id uo15so249844pbc.5
+	for <grub-devel@gnu.org>; Thu, 07 Mar 2013 01:39:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=x-received:message-id:date:from:user-agent:mime-version:to:subject
-	:references:in-reply-to:x-enigmail-version:content-type;
-	bh=jNli+UNXb0k8d9c/dLMmtX0mZpufIGiSYxdvLnDU4qs=;
-	b=ZtPAUGuM04LhiiiGTDgUiGkLsjjUOoSAgD/vrHRN6RGTcbTuCwTVm0kA55pm0EoZy8
-	KpM6YRREx4W/YKTKVRJ5X206yZJhk0JMeEQTZ42Z1902T01ToJwfgkPp2pynLDUMt8q4
-	7WIhsOLDKoozHmEhpWe7gj5DpllQHpsmLdSb+2625EOGOkeev33qV3z/otzQxo2gzh9f
-	YdkwN5GkTs/QWa4i+WX6CEDNr6fSEVC/PmxGklubrs4JjziCEnhHblM9/D+ewTU12dGY
-	t8UJhCvUOou78zGiaB9k64xAbjz8tOWVRzZ5Q4G8ydthRXwAlEsHEOHEfOG4vB6jT8Nm
-	HLsw==
-X-Received: by 10.180.38.101 with SMTP id f5mr1708788wik.25.1362647277698;
-	Thu, 07 Mar 2013 01:07:57 -0800 (PST)
-Received: from debian.x201.phnet ([217.193.148.98])
-	by mx.google.com with ESMTPS id fv2sm1415779wib.6.2013.03.07.01.07.56
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Thu, 07 Mar 2013 01:07:57 -0800 (PST)
-Message-ID: <513858E6.4030105@gmail.com>
-Date: Thu, 07 Mar 2013 10:07:50 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:10.0.12) Gecko/20130116 Icedove/10.0.12
+	h=x-received:mime-version:in-reply-to:references:from:date:message-id
+	:subject:to:content-type;
+	bh=5QDvxjE8kKyz3xQpZuGvS4/pTP5UoPsT9WdMuNgvTu4=;
+	b=teVjI13KV0lGM5usb85F0dAPWx8juFlyALaHrCkZd8mHyJCdeCX5JNzIoOaOqaSDE6
+	FfbdDii/1zx10On1QoZqjMe/IeidSvQjxNqGstjp2drxUJ1wh0T+g8YJfcv3QoLsrv38
+	TUZOxMHV/+qwQ2zNT+D06vyRj0e3Awt6l7urxQ24uX6exT07GQlxV6QtsTptc0pgub1I
+	1t4nJB0lGfzrJe5sZ3lc6834BohrXXgGoZL1p5bHzZqMB/cQCyfrgP24IMpz1dhi9b2f
+	v+bUdCjmPhQNh1AgI0oryVVjn9bNYVGPeE0FzBjzzhJGKV4IbocC0FxGACuPFX9To9FG
+	fToA==
+X-Received: by 10.68.196.35 with SMTP id ij3mr51841851pbc.56.1362649179929;
+	Thu, 07 Mar 2013 01:39:39 -0800 (PST)
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] missed grub_free in icon_manager
-References: <1572194.u8tUiaEOFG@icedphoenix> <51385876.1080508@gmail.com>
-In-Reply-To: <51385876.1080508@gmail.com>
-X-Enigmail-Version: 1.4.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enigAC6FA78AECA4CB74204CAB5C"
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:400c:c05::22c
+Received: by 10.70.45.2 with HTTP; Thu, 7 Mar 2013 01:38:59 -0800 (PST)
+In-Reply-To: <CADO5Rbj0FMpsWG0tiBL6KK56dJ0WbY5r21GkTb9EH8=0ouA+Uw@mail.gmail.com>
+References: <BLU002-W38C02C7D622E3B031DD59CFDF80@phx.gbl>
+	<CADO5Rbi-zbcqSPzJG=hThG+vZWtp4mA_6QZzZe8DtmJ=_SUeSg@mail.gmail.com>
+	<4ECA22CA-4356-4352-81DC-DDD59B8FA635@colorremedies.com>
+	<CADO5RbhY=vx_H5WSsb61yCohwDGnDPzoaCE7dYitn4eMWL9L_Q@mail.gmail.com>
+	<CAHh2SOSEXdxi2XEvYce_5iiQ=ggqp5FMKeX_NE70Tq5G3Das2A@mail.gmail.com>
+	<CADO5Rbj0FMpsWG0tiBL6KK56dJ0WbY5r21GkTb9EH8=0ouA+Uw@mail.gmail.com>
+From: Jordan Uggla <jordan.uggla@gmail.com>
+Date: Thu, 7 Mar 2013 09:38:59 +0000
+Message-ID: <CAHh2SOS7pKyYdfUD9JEKKS2HL1n+yYDF9_x1CSmNwOdNgGgaFw@mail.gmail.com>
+Subject: Re: Console Resolution with GRUB2
+To: The development of GNU GRUB <grub-devel@gnu.org>, n1ea@arrl.net
+Content-Type: text/plain; charset=ISO-8859-1
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
+X-Received-From: 209.85.160.46
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -60,44 +55,67 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 07 Mar 2013 09:08:01 -0000
+X-List-Received-Date: Thu, 07 Mar 2013 09:39:44 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigAC6FA78AECA4CB74204CAB5C
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+On Wed, Mar 6, 2013 at 8:00 PM, D.J.J. Ring, Jr. <n1ea@arrl.net> wrote:
+>
+> Hello Jordan,
+>
+> Thanks for your kind help.
+>
+> Unfortunately I was in terrible pain due to illness and I'm blaming it for
+> overlooking a dependency or step I needed to follow when installing
+> grub-legacy.
+>
+> It failed and I can no longer boot  my computer.  Since the program
+> doesn't seem to have set up correctly SuperGrub and the other Grub fixing
+> CDs won't work.  Also since I have no native driver for either eth0 or wifi
 
-On 07.03.2013 10:05, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
+If all that's missing is a proper grub installation, then Super GRUB2
+Disk should be able to boot your system without any issues (if not,
+then I'd like to know why so that I can fix it) . Please start a
+thread on help-grub@gnu.org or supergrub-english@mail.berlios.de, or
+join #grub or #sgrub on irc.freenode.net and I should be able to get
+you running again one way or another without too much trouble (I'd
+personally recommend IRC, this type of thing is usually most easily
+solved with real time questions and discussion).
 
-> On 07.03.2013 09:53, Vladimir Testov wrote:
->=20
->>        icondir =3D grub_env_get ("icondir");
->>        if (icondir)
->>  	icon =3D try_loading_icon (mgr, icondir, class_name);
->> +      grub_free(icondir);
->=20
-> grub_env_get doesn't give you a personal copy but the common one. You
-> should not free it. In fact it should have been declared as returning
-> const char *.
->=20
+> on the computer, I cannot just reinstall the system.  I need to but the hard
+> drive on another computer and install the kernel modules then pop it in my
+> computer, but this takes time and another computer. I hope I can borrow my
+> friend's computer where I write this.
+>
+> I saved grub and grub-install --version from GRUB2 on my gmail account in
+> case I had problems putting Grub Legacy back on this computer.
+>
+> I should have tried Andrey Borzenkov's suggeston about vga= line now
+> working.  Has it worked for the start, we would not have had such trouble.
 
-And actually it is. Did you disable warnings and/or -Werror? As this
-shouldn't even compile.
+vga= has always worked exactly the same way in grub2 as it did in grub
+legacy, it just gives a deprecation warning with grub2.
 
+> The command line community has been hacking up keep gfxpayload and other
+> parameters.   Hopefully the developers of GRUB will put in a line # To Keep
+> GRUB console resolution in virtual consoles uncomment the next line by
+> removing #.  Would solve the problem for us.
 
---------------enigAC6FA78AECA4CB74204CAB5C
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+GFXPAYLOAD=keep is the default, so you shouldn't need to uncomment
+anything to get what you're asking for *from grub*, but that doesn't
+prevent the kernel from discarding the mode that grub hands off to it
+and setting its own (as is the default with newer kernels and KMS).
+I've said this many times now, and I still stand by it: I think that
+what you're noticing is *NOT* a change in grub, but a change in the
+linux kernel with the advent of kernel mode setting. Please at least
+entertain the possibility that that is the case and stop stating the
+contrary as if it were fact.
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.12 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+>
+> More later.
+>
+> Thanks again to all.
 
-iF4EAREKAAYFAlE4WOYACgkQNak7dOguQgnS/QEAow94CvJGs4fZLMPkLOn2o/7t
-f+bVYHtlSMKg3TBi/zEBAItTM7MstFNu1vNloQUacCi2q+qaZJ+o/Dy/uHke8W7d
-=yr/k
------END PGP SIGNATURE-----
+You're welcome, and I hope you are able to get your system working again soon.
 
---------------enigAC6FA78AECA4CB74204CAB5C--
+-- 
+Jordan Uggla (Jordan_U on irc.freenode.net)
 
