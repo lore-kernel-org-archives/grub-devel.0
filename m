@@ -1,56 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UDvjf-0003WH-7u
-	for mharc-grub-devel@gnu.org; Fri, 08 Mar 2013 06:45:15 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:55925)
+	id 1UDws6-0006T4-S7
+	for mharc-grub-devel@gnu.org; Fri, 08 Mar 2013 07:58:02 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:41999)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1UDvjc-0003Ud-CM
-	for grub-devel@gnu.org; Fri, 08 Mar 2013 06:45:14 -0500
+	(envelope-from <legendary_bibo@hotmail.com>) id 1UDws0-0006Qp-UM
+	for grub-devel@gnu.org; Fri, 08 Mar 2013 07:58:01 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1UDvjW-0000pY-HN
-	for grub-devel@gnu.org; Fri, 08 Mar 2013 06:45:12 -0500
-Received: from mail-wi0-x229.google.com ([2a00:1450:400c:c05::229]:58112)
+	(envelope-from <legendary_bibo@hotmail.com>) id 1UDwrw-0007IW-3n
+	for grub-devel@gnu.org; Fri, 08 Mar 2013 07:57:56 -0500
+Received: from blu0-omc3-s2.blu0.hotmail.com ([65.55.116.77]:9451)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1UDvjW-0000oJ-7M
-	for grub-devel@gnu.org; Fri, 08 Mar 2013 06:45:06 -0500
-Received: by mail-wi0-f169.google.com with SMTP id l13so4173580wie.2
-	for <grub-devel@gnu.org>; Fri, 08 Mar 2013 03:45:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=x-received:date:from:to:subject:message-id:in-reply-to:references
-	:x-mailer:mime-version:content-type;
-	bh=kYD6bdjcF9s+mYQ2IPJFRFoa4XYUNWicJDRvWPCvlRQ=;
-	b=ejcab56kPJL9U51Q+Jd2HD7Jn+uofy1UTYBy+OLKgrb0T+/XnK42eMUB9yw16W8GAf
-	xT7dkqVMGf3RZ+x8jsWzcENGlnbUBR6gboC0rbn7+aDk7t/9lGlw8U77LQ9L1JvhPi8z
-	ZTFIaVb8rpB3aT3RQBci0QtfCRYGxjlUsKn6iUl0IuvqMw6aKseXRQwowZ/DAT19Y+0u
-	9jw3utUMuG7K6tgtSvnhjuiTFiMIwGEnf5aq472umhbteyW2Ijv8+EEdRQdAVqrdt/49
-	HIvm3mwvfc01grokJhxWeMw9qklW4lHmLkzYbFuI4/EzUFohy60txjEsjPhFEJqc4KEK
-	JaVQ==
-X-Received: by 10.180.100.10 with SMTP id eu10mr13149106wib.4.1362743105432;
-	Fri, 08 Mar 2013 03:45:05 -0800 (PST)
-Received: from opensuse.site (ppp79-139-243-180.pppoe.spdop.ru.
-	[79.139.243.180])
-	by mx.google.com with ESMTPS id ej8sm38832077wib.9.2013.03.08.03.45.04
-	(version=SSLv3 cipher=RC4-SHA bits=128/128);
-	Fri, 08 Mar 2013 03:45:04 -0800 (PST)
-Date: Fri, 8 Mar 2013 15:45:02 +0400
-From: Andrey Borzenkov <arvidjaar@gmail.com>
-To: grub-devel@gnu.org
-Subject: Re: Command documentation part 1.
-Message-ID: <20130308154502.72dda706@opensuse.site>
-In-Reply-To: <513874D0.7090306@gmail.com>
-References: <20130122170851.1bb50f87@opensuse.site>
-	<20130122171218.GA9543@riva.dynamic.greenend.org.uk>
-	<20130129142517.44838703@opensuse.site>
-	<51163783.7030006@gmail.com>
-	<20130224114056.4cd4a5b0@opensuse.site>
-	<513874D0.7090306@gmail.com>
-X-Mailer: Claws Mail 3.9.0 (GTK+ 2.24.10; x86_64-suse-linux-gnu)
-Mime-Version: 1.0
-Content-Type: multipart/signed; micalg=PGP-SHA1;
-	boundary="Sig_/Ubo0tA29LA8f/v1F_jp_pSw";
-	protocol="application/pgp-signature"
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:400c:c05::229
+	(envelope-from <legendary_bibo@hotmail.com>) id 1UDwrv-0007HZ-W7
+	for grub-devel@gnu.org; Fri, 08 Mar 2013 07:57:52 -0500
+Received: from BLU173-W5 ([65.55.116.72]) by blu0-omc3-s2.blu0.hotmail.com
+	with Microsoft SMTPSVC(6.0.3790.4675); 
+	Fri, 8 Mar 2013 04:57:51 -0800
+X-EIP: [f8mvg5D+CUjyQg9LqvbNtpL06Nsk2OC/]
+X-Originating-Email: [legendary_bibo@hotmail.com]
+Message-ID: <BLU173-W59852D42CEE65FE1F8981FDE60@phx.gbl>
+Content-Type: multipart/alternative;
+	boundary="_bac4d992-b064-4186-a4d0-1d5f475f4311_"
+From: Gerard Butler <legendary_bibo@hotmail.com>
+To: "grub-devel@gnu.org" <grub-devel@gnu.org>
+Subject: I have made a new grub theme for you guys
+Date: Fri, 8 Mar 2013 05:57:51 -0700
+Importance: Normal
+MIME-Version: 1.0
+X-OriginalArrivalTime: 08 Mar 2013 12:57:51.0392 (UTC)
+	FILETIME=[8AC0C200:01CE1BFC]
+X-detected-operating-system: by eggs.gnu.org: Windows XP
+X-Received-From: 65.55.116.77
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,166 +42,75 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 08 Mar 2013 11:45:14 -0000
+X-List-Received-Date: Fri, 08 Mar 2013 12:58:01 -0000
 
---Sig_/Ubo0tA29LA8f/v1F_jp_pSw
-Content-Type: text/plain; charset=UTF-8
+--_bac4d992-b064-4186-a4d0-1d5f475f4311_
+Content-Type: text/plain; charset="iso-8859-1"
 Content-Transfer-Encoding: quoted-printable
 
-=D0=92 Thu, 07 Mar 2013 12:06:56 +0100
-Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=B8=
-=D1=88=D0=B5=D1=82:
+So I made a new theme that you guys can use and I've gone around and got al=
+l the licensing information in it. So yeah if you want to use it as the new=
+ theme you're more than welcome to. If you want something changed due to ae=
+sthetics or licensing conflicts just let me know and I'll fix it.
+Download Link:http://dl.dropbox.com/u/40152532/GrubThemes/Raindrops.tar.gz
 
-> On 24.02.2013 08:40, Andrey Borzenkov wrote:
->=20
-> > =20
-> >  @menu
-> > +* [::                           Check file types and compare values
-> >  * acpi::                        Load ACPI tables
-> > +* authenticate::                Check whether user is in user list
-> > +* background_color::            Set background color for active termin=
-al
-> > +* background_image::            Load background image for active termi=
-nal
->=20
-> These are specific to gfxterm, not generic how your patch would suggest.
+I've also attached some screenshots of it at 800x600 and 1600x1200. I thoug=
+ht about making it work for 640x480=2C which I can do if it's needed.
+http://i.imgur.com/xpQDoAf.jpghttp://i.imgur.com/hfTEOS5.pnghttp://i.imgur.=
+com/uazu4iV.pnghttp://i.imgur.com/lFxWaKc.png
+If I want to maintain a repository on Savannah do I need special permission=
+s or something? 		 	   		  =
 
-Is it enough to mention that in command description or we need separate
-section for gfxterm-specific commands?
+--_bac4d992-b064-4186-a4d0-1d5f475f4311_
+Content-Type: text/html; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 
-> > +* vbeinfo::                     List available video modes
->=20
-> vbeinfo is a compatibility alias and is reserved for VBE.
-> Perhaps we should start having commands specifically excluded from help
-> lists to discourage their use
->=20
+<html>
+<head>
+<style><!--
+.hmmessage P
+{
+margin:0px=3B
+padding:0px
+}
+body.hmmessage
+{
+font-size: 12pt=3B
+font-family:Calibri
+}
+--></style></head>
+<body class=3D'hmmessage'><div dir=3D'ltr'><span style=3D"line-height: 21px=
+=3B color: rgb(68=2C 68=2C 68)=3B font-size: 15px=3B">So I made a new theme=
+ that you guys can use and I've gone around and got all the licensing infor=
+mation in it. So yeah if you want to use it as the new theme you're more th=
+an welcome to. If you want something changed due to aesthetics or licensing=
+ conflicts just let me know and I'll fix it.</span><div><font color=3D"#444=
+444"><span style=3D"font-size: 15px=3B line-height: 21px=3B"><br></span></f=
+ont></div><div><font color=3D"#444444"><span style=3D"font-size: 15px=3B li=
+ne-height: 21px=3B">Download Link:</span></font></div><div><a href=3D"http:=
+//dl.dropbox.com/u/40152532/GrubThemes/Raindrops.tar.gz">http://dl.dropbox.=
+com/u/40152532/GrubThemes/Raindrops.tar.gz</a><font color=3D"#444444"><span=
+ style=3D"font-size: 15px=3B line-height: 21px=3B"><br></span></font><div s=
+tyle=3D"line-height: 21px=3B color: rgb(68=2C 68=2C 68)=3B font-size: 15px=
+=3B"><br></div><div style=3D"line-height: 21px=3B color: rgb(68=2C 68=2C 68=
+)=3B font-size: 15px=3B">I've also attached some screenshots of it at 800x6=
+00 and 1600x1200. I thought about making it work for 640x480=2C which I can=
+ do if it's needed.</div><div style=3D"line-height: 21px=3B color: rgb(68=
+=2C 68=2C 68)=3B font-size: 15px=3B"><br></div><div style=3D"line-height: 2=
+1px=3B color: rgb(68=2C 68=2C 68)=3B font-size: 15px=3B"><a href=3D"http://=
+i.imgur.com/xpQDoAf.jpg">http://i.imgur.com/xpQDoAf.jpg</a></div><div style=
+=3D"line-height: 21px=3B color: rgb(68=2C 68=2C 68)=3B font-size: 15px=3B">=
+<a href=3D"http://i.imgur.com/hfTEOS5.png">http://i.imgur.com/hfTEOS5.png</=
+a></div><div style=3D"line-height: 21px=3B color: rgb(68=2C 68=2C 68)=3B fo=
+nt-size: 15px=3B"><a href=3D"http://i.imgur.com/uazu4iV.png">http://i.imgur=
+.com/uazu4iV.png</a></div><div style=3D"line-height: 21px=3B color: rgb(68=
+=2C 68=2C 68)=3B font-size: 15px=3B"><a href=3D"http://i.imgur.com/lFxWaKc.=
+png">http://i.imgur.com/lFxWaKc.png</a></div><div style=3D"line-height: 21p=
+x=3B color: rgb(68=2C 68=2C 68)=3B font-size: 15px=3B"><br></div><div style=
+=3D"line-height: 21px=3B color: rgb(68=2C 68=2C 68)=3B font-size: 15px=3B">=
+If I want to maintain a repository on Savannah do I need special permission=
+s or something?</div></div> 		 	   		  </div></body>
+</html>=
 
-Is it OK to leave them as comments as Colin suggested (so that they
-won't be re-added over and over again)?
-
->=20
-> > +@node cmosclean
-> > +@subsection cmosclean
-> > +
-> > +@deffn Command cmosclean byte:bit
-> > +Clear value of bit in CMOS at location @var{byte}:@var{bit}.  This com=
-mand
-> > +is available only on PC BIOS platform.
-> > +@end deffn
->=20
-> It's available on all platforms featuring CMOS which are all x86
-> (including EFI, coreboot, ieeee1275, and so on), Loongson, Qemu-mips and
-> some IEEE1275 platforms (determined at runtime).
->=20
-
-Is it OK to change it into "This command is available only on platforms
-that support CMOS"?
-
-> > -@deffn Command crc file
-> > -Display the CRC32 checksum of @var{file}.
-> > +@deffn Command crc arg @dots{}
-> > +Alias for @code{hashsum --hash crc32 arg @dots{}}. See command @comman=
-d{hashsum}
-> > +(@pxref{hashsum}) for full description.
-> > +@end deffn
-> > +
-> > +
-> > +@node cryptomount
-> > +@subsection cryptomount
-> > +
-> > +@deffn Command cryptomount device|@option{-u} uuid|@option{-a}|@option=
-{-b}
-> > +Setup access to encrypted device. If necessary, passphrase
-> > +is requested interactively. Option @var{device} configures specific gr=
-ub device
-> > +(@pxref{Naming convention}); option @option{-u} @var{uuid} configures =
-device
-> > +with specified @var{uuid}; option @option{-a} configures all encrypted=
- devices;
->=20
-> Only the ones GRUB supports
->=20
-> > +option @option{-b} configures all partitions that have boot flag set.
->=20
-> Last part is wrong. It refers to boot flag in geli container, not the
-> one in partmap.
-
-To be honest, this is taken directly from command help; I do not know
-myself what geli is. Could you suggest correct description for this
-option?
-
-> Also I think it's worth mentioning that luks/geli/... aren't autoloaded.
->=20
-
-OK
-
-> > +@node hashsum
-> > +@subsection hashsum
-> > +
-> > +@deffn Command hashsum @option{--hash} hash @option{--keep-going} @opt=
-ion{--uncompress} @option{--check} file [@option{--prefix} dir]|file @dots{}
-> > +Compute or verify file hashes. Hash type is selected with option @opti=
-on{--hash}.
-> > +Supported hashes are @samp{crc32}, @samp{md5}, @samp{sha1}, @samp{sha2=
-56},
-> > +@samp{sha512}.
->=20
-> Much more hashes are supported. Currently:
->=20
-
-OK, I see.
-
-
-> > +When option @option{--check} is given, it points to a file that contai=
-ns
-> > +list of @var{hash name} pairs. File hash and file name are separated by
-> > +single @key{SPACE} or @key{TAB}, one pair on a line. Option @option{--=
-prefix}
-> > +may be used to give directory where files are located. Hash verificati=
-on
-> > +stops after the first mismatch was found unless option @option{--keep-=
-going}
-> > +was given.
-> > +@end deffn
->=20
-> This is the same format as used by standard UNIX tools.
->=20
-
-Sure; do you mean there is no need to document it?
-
-> > @@ -4147,6 +4372,74 @@ will not be shown immediately.
-> >  @end deffn
-> > =20
-> > =20
-> > +@node test
-> > +@subsection test
-> > +
-> > +@deffn Command test expression
-> > +Evaluate @var{expression} and return zero exit status if result is tru=
-e,
-> > +non zero status otherwise.
-> > +
-> > +@var{expression} is one of:
->=20
->=20
-> Did you copy it from somewhere else? Please specify all parts copied
-> from anywhere else.
->=20
-
-I used "man test" as template. I think the only part that was directly
-copied was this sentence.
-
---Sig_/Ubo0tA29LA8f/v1F_jp_pSw
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Disposition: attachment; filename=signature.asc
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2.0.19 (GNU/Linux)
-
-iEYEARECAAYFAlE5zz4ACgkQR6LMutpd94x9HgCgx9DXeoIf2U601YAQM5d/Q9KF
-FiAAoNHehZlBGnyTrGv1uRuBB8ssi6O8
-=MIZp
------END PGP SIGNATURE-----
-
---Sig_/Ubo0tA29LA8f/v1F_jp_pSw--
+--_bac4d992-b064-4186-a4d0-1d5f475f4311_--
 
