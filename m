@@ -1,47 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UE6NV-0003rc-H4
-	for mharc-grub-devel@gnu.org; Fri, 08 Mar 2013 18:07:05 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:57163)
+	id 1UEErJ-0005P6-8R
+	for mharc-grub-devel@gnu.org; Sat, 09 Mar 2013 03:10:25 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:50404)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <scameron@beardog.cce.hp.com>) id 1UE6NM-0003rP-VN
-	for grub-devel@gnu.org; Fri, 08 Mar 2013 18:07:04 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1UEErC-0005Oh-2f
+	for grub-devel@gnu.org; Sat, 09 Mar 2013 03:10:23 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <scameron@beardog.cce.hp.com>) id 1UE6NF-0000AK-So
-	for grub-devel@gnu.org; Fri, 08 Mar 2013 18:06:56 -0500
-Received: from g5t0009.atlanta.hp.com ([15.192.0.46]:47867)
+	(envelope-from <arvidjaar@gmail.com>) id 1UEEr7-0004dX-25
+	for grub-devel@gnu.org; Sat, 09 Mar 2013 03:10:18 -0500
+Received: from mail-bk0-x235.google.com ([2a00:1450:4008:c01::235]:54416)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <scameron@beardog.cce.hp.com>) id 1UE6NF-0000AG-Nu
-	for grub-devel@gnu.org; Fri, 08 Mar 2013 18:06:49 -0500
-Received: from g5t0029.atlanta.hp.com (g5t0029.atlanta.hp.com [16.228.8.141])
-	by g5t0009.atlanta.hp.com (Postfix) with ESMTP id AE6AC30262;
-	Fri,  8 Mar 2013 23:06:48 +0000 (UTC)
-Received: from beardog.cce.hp.com (beardog.cce.hp.com [16.84.84.24])
-	by g5t0029.atlanta.hp.com (Postfix) with ESMTP id 8DC2C202F4;
-	Fri,  8 Mar 2013 23:06:48 +0000 (UTC)
-Received: from beardog.cce.hp.com (beardog.cce.hp.com [127.0.0.1])
-	by beardog.cce.hp.com (8.13.8/8.13.8) with ESMTP id r28N5X10001235;
-	Fri, 8 Mar 2013 17:05:33 -0600
-Received: (from scameron@localhost)
-	by beardog.cce.hp.com (8.13.8/8.13.8/Submit) id r28N5Xwj001234;
-	Fri, 8 Mar 2013 17:05:33 -0600
-Date: Fri, 8 Mar 2013 17:05:33 -0600
-From: scameron@beardog.cce.hp.com
-To: Lennart Sorensen <lsorense@csclub.uwaterloo.ca>
-Subject: Re: Best practice for new linux block driver device naming?
-Message-ID: <20130308230533.GM28545@beardog.cce.hp.com>
-References: <20130308200718.GK28545@beardog.cce.hp.com>
-	<20130308215632.GA11989@csclub.uwaterloo.ca>
-	<20130308223428.GL28545@beardog.cce.hp.com>
-	<20130308224911.GB11989@csclub.uwaterloo.ca>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20130308224911.GB11989@csclub.uwaterloo.ca>
-User-Agent: Mutt/1.4.2.2i
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x
-X-Received-From: 15.192.0.46
-Cc: The development of GNU GRUB <grub-devel@gnu.org>, dab@hp.com,
-	scameron@beardog.cce.hp.com
+	(envelope-from <arvidjaar@gmail.com>) id 1UEEr6-0004ck-Rt
+	for grub-devel@gnu.org; Sat, 09 Mar 2013 03:10:13 -0500
+Received: by mail-bk0-f53.google.com with SMTP id j10so1029799bkw.26
+	for <grub-devel@gnu.org>; Sat, 09 Mar 2013 00:10:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=x-received:from:to:subject:date:message-id:x-mailer;
+	bh=/I1dd5Hxmo3xDDyIc2UNvvjJHPSd6/+hKoewW2L/a+c=;
+	b=SONaDKk006RhDY3oWOldefGYLeT6+onDZf0+J5SzschjpAU0ZTsCUDKy+lt+8W+Xna
+	yvMrRDmU7nGugoJViBmkiiwrTAtvFu2ouPU9EYkmI5M/Zf+5AINVrpdAeU9CBt+H6Oe/
+	HxrfflB5sUiPOHy6sw0dShgQPUGLRJb1o1YoKyMPvXsG7RVDMyboubRkJMSZvLsMKHNa
+	KuHzaNmTBSGTBmB69Fh3Co//A3tfCJNpn8vdUhDSQfrOLYXW7LbZ9iGVoYy0s+K4NX9p
+	LJNAJtAkWQ83VvWCJXQa3D5wrFySodg6S+WktvakojGNqlEubpMlNBrcbjELnzd1jvyJ
+	Y1Kg==
+X-Received: by 10.205.64.199 with SMTP id xj7mr1995896bkb.76.1362816611674;
+	Sat, 09 Mar 2013 00:10:11 -0800 (PST)
+Received: from localhost.localdomain (ppp79-139-243-180.pppoe.spdop.ru.
+	[79.139.243.180])
+	by mx.google.com with ESMTPS id fw3sm2140188bkc.9.2013.03.09.00.10.10
+	(version=TLSv1.2 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Sat, 09 Mar 2013 00:10:10 -0800 (PST)
+From: Andrey Borzenkov <arvidjaar@gmail.com>
+To: grub-devel@gnu.org
+Subject: [PATCH] return failure from grub-mount if fuse_main failed
+Date: Sat,  9 Mar 2013 12:08:51 +0400
+Message-Id: <1362816531-2222-1-git-send-email-arvidjaar@gmail.com>
+X-Mailer: git-send-email 1.7.10.4
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4008:c01::235
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -54,71 +51,60 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 08 Mar 2013 23:07:04 -0000
+X-List-Received-Date: Sat, 09 Mar 2013 08:10:24 -0000
 
-On Fri, Mar 08, 2013 at 05:49:11PM -0500, Lennart Sorensen wrote:
-> On Fri, Mar 08, 2013 at 04:34:28PM -0600, scameron@beardog.cce.hp.com wrote:
-> > I get ~4x the IOPSs with a block driver vs. scsi driver due to contention
-> > for locks in the scsi mid layer (in scsi_request_fn).  It's the
-> > difference between the device being worth manufacturing vs. not.
-> 
-> Well that starts to qualify as a good reason I suppose.  Of course it
-> also makes you wonder if perhaps some work on optimizing that part of
-> the scsi stack is oin order (I have no idea if that's even plausible).
-> 
-> > See this thread: http://marc.info/?l=linux-scsi&m=135518042125008&w=2
-> > 
-> > Driver is similar to nvme (also a new block driver), but this one is
-> > for SCSI over PCIe, basically highly parallelized access to very low
-> > latency devices and trying to use the SCSI midlayer kills the IOPS.
-> 
-> Some nifty hardware that's for sure.
-> 
-> > There were reasons back then for doing that one as a block driver
-> > which are no longer extant (hence the existence of the hpsa driver
-> > which supplanted cciss for new smart array devices.)
-> > 
-> > All other things being equal, I would also prefer a scsi driver.
-> > Heck, it's called SCSI over PCIe -- I tried like hell to get it 
-> > to perform adequately as a SCSI driver but all other things are
-> > not equal, not even close, the block driver was ~4x as fast.
-> > 
-> > So we reluctantly go with a block driver, just like nvme did.
-> 
-> Makes sense.  Perhaps that does mean having to teach grub about it then.
+Currently there is no way to check that mount was successful. It caused
+problem with os-prober which did not try kernel mount fallback.
 
-We are not expecting to be able to boot from the device in the first iteration,
-so it's not as if we would need support instantly (not that I imagine we could
-get it instantly anyway), and it's not clear that it makes sense for such a high
-IOPS device to be used as a boot device in most imaginable use cases anyway, but
-OTOH, we would prefer not to rule out booting from it.
+Return value of fuse_init is currenty unused, but still it looks wrong
+to always return success. In this case it should simply be void; if it
+returns value, let value be correct.
 
-So, that being said, are there any best practices for naming new block device nodes?
-Or is any scheme like /dev/sop[0-9a-z] about as good/bad as any other?
+Ref: https://bugzilla.novell.com/show_bug.cgi?id=802983
 
-And, is it a worthwhile idea to pursue adding some sort of shared device namespace
-for block devices to the kernel (maintaining backwards compatibility of device node
-names would of course be required) so that block devices could have some shared
-namespace as scsi devices do?
+Signed-off-by: Andrey Borzenkov <arvidjaar@gmail.com>
 
-Typically the block devices themselves don't care what the device nodes are named, 
-only the userland apps do, though it falls to the block drivers to specify a device
-name via struct gendisk's ->disk_name member being set prior to calling add_disk().
+---
+ ChangeLog         |    5 +++++
+ util/grub-mount.c |    5 +++--
+ 2 files changed, 8 insertions(+), 2 deletions(-)
 
-If there were some kernel interface the block driver could use to get a disk name
-assigned from a shared name space, something like blk_get_new_disk_name(disk->disk_name);
-that could hand out device names like b%s, so you'd get all the block devices which use
-this interface having device names like /dev/bda, /dev/bdb, /dev/bdc, analogous to
-/dev/sda, /dev/sdb, etc. -- the specifics here don't matter to me, the above is just
-an idea off the top of my head -- then, we teach grub about this new block device
-namespace *once*, and force all new block drivers to use it.  Thereafter, adding a
-block driver to the kernel causes no more grub related pain to grub and distro
-developers and users than adding a new scsi hba driver -- i.e. none. 
-
-Would such a thing be worth pursuing?  Or is there some good reason such a thing
-doesn't already exist?  (Maybe this is more a question for lkml.)
-
--- steve
-
+diff --git a/ChangeLog b/ChangeLog
+index 3b4b3b4..bb9f431 100644
+--- a/ChangeLog
++++ b/ChangeLog
+@@ -1,3 +1,8 @@
++2013-03-09  Andrey Borzenkov <arvidjaar@gmail.com>
++
++	* util/grub-mount.c (fuse_init): Return error if fuse_main
++	failed.
++
+ 2013-03-07  Andrey Borzenkov <arvidjaar@gmail.com>
  
+ 	* grub-core/fs/iso9660.c (add_part): Remove always_inline attribute
+diff --git a/util/grub-mount.c b/util/grub-mount.c
+index d0ab6a2..1c59c59 100644
+--- a/util/grub-mount.c
++++ b/util/grub-mount.c
+@@ -407,7 +407,8 @@ fuse_init (void)
+       return grub_errno;
+     }
+ 
+-  fuse_main (fuse_argc, fuse_args, &grub_opers, NULL);
++  if (fuse_main (fuse_argc, fuse_args, &grub_opers, NULL))
++    grub_error (GRUB_ERR_UNKNOWN_FS, "fuse_main failed");
+ 
+   for (i = 0; i < num_disks; i++)
+     {
+@@ -427,7 +428,7 @@ fuse_init (void)
+       grub_free (loop_name);
+     }
+ 
+-  return GRUB_ERR_NONE;
++  return grub_errno;
+ }
+ 
+ static struct argp_option options[] = {  
+-- 
+tg: (475ef5e..) bnc/802983 (depends on: master)
 
