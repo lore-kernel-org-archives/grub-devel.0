@@ -1,53 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UEfuD-0000I0-O0
-	for mharc-grub-devel@gnu.org; Sun, 10 Mar 2013 09:03:13 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:49893)
+	id 1UEjNV-0003jW-7e
+	for mharc-grub-devel@gnu.org; Sun, 10 Mar 2013 12:45:41 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:42080)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1UEfu9-00009t-TU
-	for grub-devel@gnu.org; Sun, 10 Mar 2013 09:03:12 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1UEjNP-0003iu-Hz
+	for grub-devel@gnu.org; Sun, 10 Mar 2013 12:45:40 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1UEfu5-0005K4-6e
-	for grub-devel@gnu.org; Sun, 10 Mar 2013 09:03:09 -0400
-Received: from mail-wg0-f46.google.com ([74.125.82.46]:37322)
+	(envelope-from <arvidjaar@gmail.com>) id 1UEjNK-0000II-R4
+	for grub-devel@gnu.org; Sun, 10 Mar 2013 12:45:35 -0400
+Received: from mail-bk0-x236.google.com ([2a00:1450:4008:c01::236]:45044)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1UEfu4-0005Ju-U8
-	for grub-devel@gnu.org; Sun, 10 Mar 2013 09:03:05 -0400
-Received: by mail-wg0-f46.google.com with SMTP id fg15so3955081wgb.13
-	for <grub-devel@gnu.org>; Sun, 10 Mar 2013 06:03:04 -0700 (PDT)
+	(envelope-from <arvidjaar@gmail.com>) id 1UEjNK-0000I3-CI
+	for grub-devel@gnu.org; Sun, 10 Mar 2013 12:45:30 -0400
+Received: by mail-bk0-f54.google.com with SMTP id w5so1380383bku.27
+	for <grub-devel@gnu.org>; Sun, 10 Mar 2013 09:45:28 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=x-received:message-id:date:from:user-agent:mime-version:to:subject
-	:references:in-reply-to:x-enigmail-version:content-type;
-	bh=GHJUmMEwhLopGW8h+E0USXm2JjR9gGKRq8wSCXHvwew=;
-	b=WPxWj9I7AP5O8PyY4WL2wCZWy+z88aqpyyoHjuitbYs+sKsYUsj9/oddAax+W89Dnh
-	hPRHLLTlwVQP5cR2h4CiQItwGxFz6nsGRDLXYrqFAgZloVI1p5e6KzubopVJkG8ZfArM
-	Ix5VaOHAKodkQ/AutYauyMyInOK796tC7ndY8ATjudoun3Jyy2RE5p16NU3Y6aTPUGbW
-	dvIYgIFxuwRV0QQvYzRV0bTzErKpdep7g2j18ECcpDbKUZ+Dq7UfGd4v8V56bbI7Us58
-	R/xTX/JPBdSRoFdvdWpFUEGETQQaSfjSrrihWL/q9dPCT9PTsWScvRbUD/azQalKN6Jb
-	unQA==
-X-Received: by 10.181.12.5 with SMTP id em5mr7250564wid.24.1362920584218;
-	Sun, 10 Mar 2013 06:03:04 -0700 (PDT)
-Received: from debian.x201.phnet (245-188.1-85.cust.bluewin.ch. [85.1.188.245])
-	by mx.google.com with ESMTPS id n10sm10501644wia.0.2013.03.10.06.03.03
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Sun, 10 Mar 2013 06:03:03 -0700 (PDT)
-Message-ID: <513C847C.602@gmail.com>
-Date: Sun, 10 Mar 2013 14:02:52 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:10.0.12) Gecko/20130116 Icedove/10.0.12
-MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] Ignore symlink traversal failures in grub-mount readdir
-References: <20121012160954.GH17188@riva.dynamic.greenend.org.uk>
-	<20130309204726.5e70c448@opensuse.site> <513C8441.60106@gmail.com>
-In-Reply-To: <513C8441.60106@gmail.com>
-X-Enigmail-Version: 1.4.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enigD8DC1CA4CC16439F9ED18D15"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
-X-Received-From: 74.125.82.46
+	h=x-received:date:from:to:subject:message-id:in-reply-to:references
+	:x-mailer:mime-version:content-type;
+	bh=pIp1YI3r1FXlDG3haSWbcz+8Jrgmtto6tcWa/Xruc1E=;
+	b=AcFaasTDaJf9IGp7fSTUjebbNu3J840DyWLG5thwQIkv9pfbe7FQdaOTay/iwrCRhl
+	2aFLmIlZNP5OLTpRot/fhHbyupmqZKBF+mNVxdIS21y/xfo77SrkUKjlPge8HtQ2z1zE
+	3lGczDWl//Wl/yqjhv2vbIOA7WNLzvN7RVr2u6F6r6QsBLGuY5A2ap5vEysc9yYs6eeh
+	j6dYthyWAcmzlSCdQtro0ystrtnjJnwYq/c+/jtNUAxcluB5neK6CFeMYYCSDjgywcjR
+	JRI9MYfPRhQ16b7QtQ/Xt0pOwGlRV8X+yqV3FjzJUgJedxdR+ILCzYpLP9yib0gqX6OR
+	VK5g==
+X-Received: by 10.204.169.144 with SMTP id z16mr3550217bky.109.1362933928513; 
+	Sun, 10 Mar 2013 09:45:28 -0700 (PDT)
+Received: from opensuse.site (ppp79-139-243-180.pppoe.spdop.ru.
+	[79.139.243.180])
+	by mx.google.com with ESMTPS id v2sm3224277bkw.5.2013.03.10.09.45.27
+	(version=SSLv3 cipher=RC4-SHA bits=128/128);
+	Sun, 10 Mar 2013 09:45:27 -0700 (PDT)
+Date: Sun, 10 Mar 2013 20:45:23 +0400
+From: Andrey Borzenkov <arvidjaar@gmail.com>
+To: grub-devel@gnu.org
+Subject: Re: Command documentation part 1.
+Message-ID: <20130310204523.78d800fe@opensuse.site>
+In-Reply-To: <513874D0.7090306@gmail.com>
+References: <20130122170851.1bb50f87@opensuse.site>
+	<20130122171218.GA9543@riva.dynamic.greenend.org.uk>
+	<20130129142517.44838703@opensuse.site>
+	<51163783.7030006@gmail.com>
+	<20130224114056.4cd4a5b0@opensuse.site>
+	<513874D0.7090306@gmail.com>
+X-Mailer: Claws Mail 3.9.0 (GTK+ 2.24.10; x86_64-suse-linux-gnu)
+Mime-Version: 1.0
+Content-Type: multipart/signed; micalg=PGP-SHA1;
+	boundary="Sig_/suItc_5V8jXQQ1ZMgRd3mqQ";
+	protocol="application/pgp-signature"
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4008:c01::236
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -60,501 +63,749 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 10 Mar 2013 13:03:12 -0000
+X-List-Received-Date: Sun, 10 Mar 2013 16:45:40 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigD8DC1CA4CC16439F9ED18D15
-Content-Type: multipart/mixed;
- boundary="------------020407010201010500000808"
-
-This is a multi-part message in MIME format.
---------------020407010201010500000808
+--Sig_/suItc_5V8jXQQ1ZMgRd3mqQ
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On 10.03.2013 14:01, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
+=D0=92 Thu, 07 Mar 2013 12:06:56 +0100
+Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=B8=
+=D1=88=D0=B5=D1=82:
 
-> On 09.03.2013 17:47, Andrey Borzenkov wrote:
+> > +* background_color::            Set background color for active termin=
+al
+> > +* background_image::            Load background image for active termi=
+nal
 >=20
->> =D0=92 Fri, 12 Oct 2012 17:09:54 +0100
->> Colin Watson <cjwatson@ubuntu.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
->>
->>> This is very much a temporary hack, so I'm sending it here for
->>> discussion rather than just committing it even though it's quite simp=
-le.
->>>
->>> r3036.1.15 introduced support for filling in the attributes of files =
-in
->>> fuse_readdir.  However, symlinks to directories are passed to call_fi=
-ll
->>> with info.dir unset; call_fill will then try to open them with
->>> grub_file_open, and get GRUB_ERR_BAD_FILE_TYPE because it's ultimatel=
-y a
->>> directory not a regular file.  It then causes the whole readdir call =
-to
->>> fail.  The net effect is that if you, for example, have a symlink
->>> anywhere in the top level of a filesystem, then the entire filesystem=
+> These are specific to gfxterm, not generic how your patch would suggest.
 
->>> appears empty in grub-mount.  This is the root cause of
->>> https://bugs.launchpad.net/bugs/1051306.
->>>
->>> I think that the proper solution is to pass the full
->>> grub_fshelp_filetype to dirhook functions, which would permit
->>> implementing true symlink support in grub-mount.  That would be a fai=
-rly
->>> large change that I don't have time for at the moment.  As a stopgap,=
- I
->>> suggest that we ignore errors from individual grub_file_open calls
->>> during fuse_readdir.  How does this patch look?
->>>
->>
->> The only reason to call grub_file_open() is to fetch file size, and fi=
-le
->> size is already available when hooks are called. So what about patch
->> below? It fixes problem for me, and it trivial enough. This allows
->> directory listing to work again. I can extend it with info.is_link to
->> return proper filetype to FUSE, but implementing full support needs
->> adding readlink that is a separate topic.
->>
->> I tested it with ext4 and cpio and it works. Testing on more systems
->> (in particular, NTFS, which is the only one with non-trivial change) i=
-s
->> appreciated.
->>
->=20
-> Some time ago I made a similar patch but for another motivation: curren=
-t
-> code is way too inefficient for large directories as you have to rescan=
+Fixed
 
-> directory for every file. The problem with this patch is 10 bytes
-> increase of core.img. This may be acceptable given this problem (it
-> happens in ls on runtime as well) and inefficency of scanning.
+> It also checks. This is an alias to hashsum
 >=20
 
+Fixed
 
+> > +* vbeinfo::                     List available video modes
+>=20
+> vbeinfo is a compatibility alias and is reserved for VBE.
+> Perhaps we should start having commands specifically excluded from help
+> lists to discourage their use
+>
 
---------------020407010201010500000808
-Content-Type: text/x-diff;
- name="size.diff"
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: attachment;
- filename="size.diff"
-
-=3D=3D=3D modified file 'grub-core/commands/ls.c'
---- grub-core/commands/ls.c	2013-01-21 16:46:24 +0000
-+++ grub-core/commands/ls.c	2013-03-10 00:21:42 +0000
-@@ -118,34 +118,12 @@
+Commented out using @comment and @ignore.
 =20
-   if (! info->dir)
-     {
--      grub_file_t file;
--      char *pathname;
--
--      if (ctx->dirname[grub_strlen (ctx->dirname) - 1] =3D=3D '/')
--	pathname =3D grub_xasprintf ("%s%s", ctx->dirname, filename);
--      else
--	pathname =3D grub_xasprintf ("%s/%s", ctx->dirname, filename);
--
--      if (!pathname)
--	return 1;
--
--      /* XXX: For ext2fs symlinks are detected as files while they
--	 should be reported as directories.  */
--      grub_file_filter_disable_compression ();
--      file =3D grub_file_open (pathname);
--      if (! file)
--	{
--	  grub_errno =3D 0;
--	  grub_free (pathname);
--	  return 0;
--	}
--
-       if (! ctx->human)
--	grub_printf ("%-12llu", (unsigned long long) file->size);
-+	grub_printf ("%-12llu", (unsigned long long) info->size);
-       else
- 	{
--	  grub_uint64_t fsize =3D file->size * 100ULL;
--	  grub_uint64_t fsz =3D file->size;
-+	  grub_uint64_t fsize =3D info->size * 100ULL;
-+	  grub_uint64_t fsz =3D info->size;
- 	  int units =3D 0;
- 	  char buf[20];
+> > +@node cmosclean
+> It's available on all platforms featuring CMOS which are all x86
+> (including EFI, coreboot, ieeee1275, and so on), Loongson, Qemu-mips and
+> some IEEE1275 platforms (determined at runtime).
+>=20
+> GROUPS["cmos"] =3D GROUPS["x86"][:] + ["mips_loongson", "mips_qemu_mips",
+>                                      "sparc64_ieee1275", "powerpc_ieee127=
+5"]
+>
+
+I'm not sure whether explicitly listing them here is needed, just added
+note that it may be available everywhere.=20
+
+> > +@node cmostest
+>=20
+> Ditto.
+>=20
+
+Too.
+
+> > +@node cryptomount
+> > +@subsection cryptomount
+> > +
+> > +@deffn Command cryptomount device|@option{-u} uuid|@option{-a}|@option=
+{-b}
+> > +Setup access to encrypted device. If necessary, passphrase
+> > +is requested interactively. Option @var{device} configures specific gr=
+ub device
+> > +(@pxref{Naming convention}); option @option{-u} @var{uuid} configures =
+device
+> > +with specified @var{uuid}; option @option{-a} configures all encrypted=
+ devices;
+>=20
+> Only the ones GRUB supports
+>
+
+Rephrased as "all detected encrypted devices"
 =20
-@@ -168,11 +146,9 @@
- 	      grub_printf ("%-12s", buf);
- 	    }
- 	  else
--	    grub_printf ("%-12llu", (unsigned long long) file->size);
-+	    grub_printf ("%-12llu", (unsigned long long) info->size);
+> > +option @option{-b} configures all partitions that have boot flag set.
+>=20
+> Last part is wrong. It refers to boot flag in geli container, not the
+> one in partmap.
+
+changed
+
+> Also I think it's worth mentioning that luks/geli/... aren't autoloaded.
+>=20
+
+Is there any other encryption container that is currently supported? I
+see only LUKS and geli.
+
+Also changed installation part that says encrypted devices are not
+supported.
+
+> Much more hashes are supported. Currently:
+>=20
+> ADLER32: adler32
+> CRC64: crc64
+> CRC32: gcry_crc
+> CRC32RFC1510: gcry_crc
+> CRC24RFC2440: gcry_crc
+> MD4: gcry_md4
+> MD5: gcry_md5
+> RIPEMD160: gcry_rmd160
+> SHA1: gcry_sha1
+> SHA224: gcry_sha256
+> SHA256: gcry_sha256
+> SHA512: gcry_sha512
+> SHA384: gcry_sha512
+> TIGER192: gcry_tiger
+> TIGER: gcry_tiger
+> TIGER2: gcry_tiger
+> WHIRLPOOL: gcry_whirlpool
+>=20
+
+Added all.
+
+> > +When option @option{--check} is given, it points to a file that contai=
+ns
+> > +list of @var{hash name} pairs. File hash and file name are separated by
+> > +single @key{SPACE} or @key{TAB}, one pair on a line. Option @option{--=
+prefix}
+> > +may be used to give directory where files are located. Hash verificati=
+on
+> > +stops after the first mismatch was found unless option @option{--keep-=
+going}
+> > +was given.
+> > +@end deffn
+>=20
+> This is the same format as used by standard UNIX tools.
+>=20
+
+Not sure what change is needed so left alone :)
+
+> > @@ -4147,6 +4372,74 @@ will not be shown immediately.
+> >  @end deffn
+> > =20
+> > =20
+> > +@node test
+> > +@subsection test
+> > +
+> > +@deffn Command test expression
+> > +Evaluate @var{expression} and return zero exit status if result is tru=
+e,
+> > +non zero status otherwise.
+> > +
+> > +@var{expression} is one of:
+>=20
+>=20
+> Did you copy it from somewhere else? Please specify all parts copied
+> from anywhere else.
+>=20
+
+As mentioned, used "man test" as template.
+
+---
+
+From: Andrey Borzenkov <arvidjaar@gmail.com>
+Subject: [PATCH v3] document grub commands
+
+Add documentation for grub commands
+
+Signed-off-by: Andrey Borzenkov <arvidjaar@gmail.com>
+
+---
+ docs/grub.texi |  348 ++++++++++++++++++++++++++++++++++++++++++++++++++++=
+++--
+ 1 file changed, 339 insertions(+), 9 deletions(-)
+
+diff --git a/docs/grub.texi b/docs/grub.texi
+index 0b66827..d45b637 100644
+--- a/docs/grub.texi
++++ b/docs/grub.texi
+@@ -1554,6 +1554,10 @@ Causes a function to exit with the return value spec=
+ified by @code{n}.  If
+ in the function body.  If used outside a function the return status is
+ false.
 =20
- 	}
--      grub_file_close (file);
--      grub_free (pathname);
-     }
-   else
-     grub_printf ("%-12s", _("DIR"));
-
-=3D=3D=3D modified file 'grub-core/fs/affs.c'
---- grub-core/fs/affs.c	2013-02-27 16:19:15 +0000
-+++ grub-core/fs/affs.c	2013-03-10 00:21:07 +0000
-@@ -565,6 +565,7 @@
-   info.dir =3D ((filetype & GRUB_FSHELP_TYPE_MASK) =3D=3D GRUB_FSHELP_DI=
-R);
-   info.mtimeset =3D 1;
-   info.mtime =3D aftime2ctime (&node->di.mtime);
-+  info.size =3D grub_be_to_cpu32 (node->di.size);
-   grub_free (node);
-   return ctx->hook (filename, &info, ctx->hook_data);
- }
-
-=3D=3D=3D modified file 'grub-core/fs/bfs.c'
---- grub-core/fs/bfs.c	2013-02-27 16:19:15 +0000
-+++ grub-core/fs/bfs.c	2013-03-10 00:11:14 +0000
-@@ -890,6 +890,7 @@
- #else
-   info.mtime =3D grub_bfs_to_cpu64 (ino.ino.mtime) >> 16;
- #endif
-+  info.size =3D grub_bfs_to_cpu64 (ino.ino.size);
-   info.dir =3D ((grub_bfs_to_cpu32 (ino.ino.mode) & ATTR_TYPE) =3D=3D AT=
-TR_DIR);
-   return ctx->hook (name, &info, ctx->hook_data);
- }
-
-=3D=3D=3D modified file 'grub-core/fs/btrfs.c'
---- grub-core/fs/btrfs.c	2013-01-21 01:33:46 +0000
-+++ grub-core/fs/btrfs.c	2013-03-10 00:05:22 +0000
-@@ -1581,6 +1581,7 @@
- 	    {
- 	      info.mtime =3D grub_le_to_cpu64 (inode.mtime.sec);
- 	      info.mtimeset =3D 1;
-+	      info.size =3D grub_le_to_cpu64 (inode.size);
- 	    }
- 	  c =3D cdirel->name[grub_le_to_cpu16 (cdirel->n)];
- 	  cdirel->name[grub_le_to_cpu16 (cdirel->n)] =3D 0;
-
-=3D=3D=3D modified file 'grub-core/fs/cpio.c'
---- grub-core/fs/cpio.c	2013-01-21 01:33:46 +0000
-+++ grub-core/fs/cpio.c	2013-03-10 00:05:22 +0000
-@@ -573,6 +573,7 @@
- 	      info.dir =3D (p !=3D NULL) || ((mode & ATTR_TYPE) =3D=3D ATTR_DIR=
-);
- 	      info.mtime =3D mtime;
- 	      info.mtimeset =3D 1;
-+	      info.size =3D data->size;
-=20
- 	      if (hook (n, &info, hook_data))
- 		{
-
-=3D=3D=3D modified file 'grub-core/fs/ext2.c'
---- grub-core/fs/ext2.c	2013-02-27 16:19:15 +0000
-+++ grub-core/fs/ext2.c	2013-03-10 12:08:40 +0000
-@@ -884,6 +884,8 @@
-     {
-       info.mtimeset =3D 1;
-       info.mtime =3D grub_le_to_cpu32 (node->inode.mtime);
-+      info.size =3D grub_le_to_cpu32 (node->inode.size)
-+	| (((grub_off_t) grub_le_to_cpu32 (node->inode.size_high)) << 32);
-     }
-=20
-   info.dir =3D ((filetype & GRUB_FSHELP_TYPE_MASK) =3D=3D GRUB_FSHELP_DI=
-R);
-
-=3D=3D=3D modified file 'grub-core/fs/fat.c'
---- grub-core/fs/fat.c	2013-02-27 16:19:15 +0000
-+++ grub-core/fs/fat.c	2013-03-10 12:46:55 +0000
-@@ -894,6 +894,7 @@
-=20
-       info.dir =3D !! (ctxt.dir.attr & GRUB_FAT_ATTR_DIRECTORY);
-       info.case_insensitive =3D 1;
-+      info.size =3D ctxt.dir.file_size;
-=20
- #ifdef MODE_EXFAT
-       if (!ctxt.dir.have_stream)
-
-=3D=3D=3D modified file 'grub-core/fs/hfs.c'
---- grub-core/fs/hfs.c	2013-03-02 10:31:00 +0000
-+++ grub-core/fs/hfs.c	2013-03-10 00:13:16 +0000
-@@ -1225,6 +1225,7 @@
-       info.dir =3D 0;
-       info.mtimeset =3D 1;
-       info.mtime =3D grub_be_to_cpu32 (frec->mtime) - 2082844800;
-+      info.size =3D grub_be_to_cpu32 (frec->size);
-       return ctx->hook (fname, &info, ctx->hook_data);
-     }
-=20
-
-=3D=3D=3D modified file 'grub-core/fs/hfsplus.c'
---- grub-core/fs/hfsplus.c	2013-03-01 13:02:27 +0000
-+++ grub-core/fs/hfsplus.c	2013-03-10 00:13:52 +0000
-@@ -1012,6 +1012,7 @@
-   info.dir =3D ((filetype & GRUB_FSHELP_TYPE_MASK) =3D=3D GRUB_FSHELP_DI=
-R);
-   info.mtimeset =3D 1;
-   info.mtime =3D node->mtime;
-+  info.size =3D node->size;
-   info.case_insensitive =3D !! (filetype & GRUB_FSHELP_CASE_INSENSITIVE)=
-;
-   grub_free (node);
-   return ctx->hook (filename, &info, ctx->hook_data);
-
-=3D=3D=3D modified file 'grub-core/fs/iso9660.c'
---- grub-core/fs/iso9660.c	2013-03-07 08:11:36 +0000
-+++ grub-core/fs/iso9660.c	2013-03-10 00:14:17 +0000
-@@ -861,6 +861,7 @@
-   grub_memset (&info, 0, sizeof (info));
-   info.dir =3D ((filetype & GRUB_FSHELP_TYPE_MASK) =3D=3D GRUB_FSHELP_DI=
-R);
-   info.mtimeset =3D !!iso9660_to_unixtime2 (&node->dirents[0].mtime, &in=
-fo.mtime);
-+  info.size =3D get_node_size (node);
-=20
-   grub_free (node);
-   return ctx->hook (filename, &info, ctx->hook_data);
-
-=3D=3D=3D modified file 'grub-core/fs/jfs.c'
---- grub-core/fs/jfs.c	2013-02-28 09:51:32 +0000
-+++ grub-core/fs/jfs.c	2013-03-10 00:14:41 +0000
-@@ -832,6 +832,7 @@
- 		  & GRUB_JFS_FILETYPE_MASK) =3D=3D GRUB_JFS_FILETYPE_DIR;
-       info.mtimeset =3D 1;
-       info.mtime =3D grub_le_to_cpu32 (inode.mtime.sec);
-+      info.size =3D grub_le_to_cpu64 (inode.size);
-       if (hook (diro->name, &info, hook_data))
- 	goto fail;
-     }
-
-=3D=3D=3D modified file 'grub-core/fs/minix.c'
---- grub-core/fs/minix.c	2013-02-28 09:50:01 +0000
-+++ grub-core/fs/minix.c	2013-03-10 00:05:22 +0000
-@@ -587,6 +587,7 @@
- 		   & GRUB_MINIX_IFDIR) =3D=3D GRUB_MINIX_IFDIR);
-       info.mtimeset =3D 1;
-       info.mtime =3D grub_minix_to_cpu32 (data->inode.mtime);
-+      info.size =3D GRUB_MINIX_INODE_SIZE (data);
-=20
-       if (hook (filename, &info, hook_data) ? 1 : 0)
- 	break;
-
-=3D=3D=3D modified file 'grub-core/fs/nilfs2.c'
---- grub-core/fs/nilfs2.c	2013-02-27 16:19:15 +0000
-+++ grub-core/fs/nilfs2.c	2013-03-10 00:15:05 +0000
-@@ -1056,6 +1056,7 @@
-     {
-       info.mtimeset =3D 1;
-       info.mtime =3D grub_le_to_cpu64 (node->inode.i_mtime);
-+      info.size =3D grub_le_to_cpu64 (node->inode.i_size);
-     }
-=20
-   info.dir =3D ((filetype & GRUB_FSHELP_TYPE_MASK) =3D=3D GRUB_FSHELP_DI=
-R);
-
-=3D=3D=3D modified file 'grub-core/fs/ntfs.c'
---- grub-core/fs/ntfs.c	2013-02-27 16:19:15 +0000
-+++ grub-core/fs/ntfs.c	2013-03-10 00:15:49 +0000
-@@ -1019,10 +1019,13 @@
-=20
-   grub_memset (&info, 0, sizeof (info));
-   info.dir =3D ((filetype & GRUB_FSHELP_TYPE_MASK) =3D=3D GRUB_FSHELP_DI=
-R);
-+  init_file (node, node->ino);
-   info.mtimeset =3D 1;
-   info.mtime =3D grub_divmod64 (node->mtime, 10000000, 0)=20
-     - 86400ULL * 365 * (1970 - 1601)
-     - 86400ULL * ((1970 - 1601) / 4) + 86400ULL * ((1970 - 1601) / 100);=
-
-+  info.size =3D node->size;
-+  free_file (node);
-   grub_free (node);
-   return ctx->hook (filename, &info, ctx->hook_data);
- }
-
-=3D=3D=3D modified file 'grub-core/fs/reiserfs.c'
---- grub-core/fs/reiserfs.c	2013-02-27 16:19:15 +0000
-+++ grub-core/fs/reiserfs.c	2013-03-10 00:05:22 +0000
-@@ -875,6 +875,7 @@
- 				    entry_v1_stat.rdev,
- 				    entry_v1_stat.first_direct_byte);
- #endif
-+		      entry_item->size =3D (grub_off_t) grub_le_to_cpu64 (entry_v1_sta=
-t.size);
- 		      entry_item->mtime =3D grub_le_to_cpu32 (entry_v1_stat.mtime);
- 		      if ((grub_le_to_cpu16 (entry_v1_stat.mode) & S_IFLNK)
- 			  =3D=3D S_IFLNK)
-@@ -923,6 +924,7 @@
- 				    entry_v2_stat.blocks,
- 				    entry_v2_stat.first_direct_byte);
- #endif
-+		      entry_item->size =3D (grub_off_t) grub_le_to_cpu64 (entry_v2_sta=
-t.size);
- 		      entry_item->mtime =3D grub_le_to_cpu32 (entry_v2_stat.mtime);
- 		      entry_item->size =3D (grub_off_t) grub_le_to_cpu64 (entry_v2_sta=
-t.size);
- 		      if ((grub_le_to_cpu16 (entry_v2_stat.mode) & S_IFLNK)
-
-=3D=3D=3D modified file 'grub-core/fs/romfs.c'
---- grub-core/fs/romfs.c	2013-02-27 16:19:15 +0000
-+++ grub-core/fs/romfs.c	2013-03-10 00:16:08 +0000
-@@ -331,6 +331,7 @@
-   grub_memset (&info, 0, sizeof (info));
-=20
-   info.dir =3D ((filetype & GRUB_FSHELP_TYPE_MASK) =3D=3D GRUB_FSHELP_DI=
-R);
-+  info.size =3D grub_be_to_cpu32 (node->file.size);
-   grub_free (node);
-   return ctx->hook (filename, &info, ctx->hook_data);
- }
-
-=3D=3D=3D modified file 'grub-core/fs/sfs.c'
---- grub-core/fs/sfs.c	2013-02-27 16:19:15 +0000
-+++ grub-core/fs/sfs.c	2013-03-10 00:16:47 +0000
-@@ -671,6 +671,7 @@
-   info.dir =3D ((filetype & GRUB_FSHELP_TYPE_MASK) =3D=3D GRUB_FSHELP_DI=
-R);
-   info.mtime =3D node->mtime + 8 * 365 * 86400 + 86400 * 2;
-   info.mtimeset =3D 1;
-+  info.size =3D node->size;
-   grub_free (node->cache);
-   grub_free (node);
-   return ctx->hook (filename, &info, ctx->hook_data);
-
-=3D=3D=3D modified file 'grub-core/fs/squash4.c'
---- grub-core/fs/squash4.c	2013-01-21 01:33:46 +0000
-+++ grub-core/fs/squash4.c	2013-03-10 00:17:17 +0000
-@@ -656,6 +656,16 @@
-   info.dir =3D ((filetype & GRUB_FSHELP_TYPE_MASK) =3D=3D GRUB_FSHELP_DI=
-R);
-   info.mtimeset =3D 1;
-   info.mtime =3D grub_le_to_cpu32 (node->ino.mtime);
-+  switch (node->ino.type)
-+    {
-+    case grub_cpu_to_le16_compile_time (SQUASH_TYPE_LONG_REGULAR):
-+      info.size =3D grub_le_to_cpu64 (node->ino.long_file.size);
-+      break;
-+    case grub_cpu_to_le16_compile_time (SQUASH_TYPE_REGULAR):
-+      info.size =3D grub_le_to_cpu32 (node->ino.file.size);
-+      break;
-+    }
++@item setparams [@code{arg}] @dots{}
++Replace positional parameters starting with @code{$1} with arguments to
++@command{setparams}.
 +
-   grub_free (node);
-   return ctx->hook (filename, &info, ctx->hook_data);
- }
-
-=3D=3D=3D modified file 'grub-core/fs/udf.c'
---- grub-core/fs/udf.c	2013-02-27 16:19:15 +0000
-+++ grub-core/fs/udf.c	2013-03-10 00:17:39 +0000
-@@ -1026,6 +1026,7 @@
+ @item shift [@code{n}]
+ The positional parameters from @code{n}+1 @dots{} are renamed to
+ @code{$1}@dots{}.  Parameters represented by the numbers @code{$#} down to
+@@ -1751,8 +1755,8 @@ Colors can be specified in several ways:
+ The fonts GRUB uses ``PFF2 font format'' bitmap fonts.  Fonts are specified
+ with full font names.  Currently there is no
+ provision for a preference list of fonts, or deriving one font from anothe=
+r.
+-Fonts are loaded with the ``loadfont'' command in GRUB.  To see the list of
+-loaded fonts, execute the ``lsfonts'' command.  If there are too many font=
+s to
++Fonts are loaded with the ``loadfont'' command in GRUB (@ref{loadfont}).  =
+To see the list of
++loaded fonts, execute the ``lsfonts'' command (@ref{lsfonts}).  If there a=
+re too many fonts to
+ fit on screen, do ``set pager=3D1'' before executing ``lsfonts''.
 =20
-   grub_memset (&info, 0, sizeof (info));
-   info.dir =3D ((filetype & GRUB_FSHELP_TYPE_MASK) =3D=3D GRUB_FSHELP_DI=
-R);
-+  info.size =3D U64 (node->block.fe.file_size);
-   if (U16 (node->block.fe.tag.tag_ident) =3D=3D GRUB_UDF_TAG_IDENT_FE)
-     tstamp =3D &node->block.fe.modification_time;
-   else if (U16 (node->block.fe.tag.tag_ident) =3D=3D GRUB_UDF_TAG_IDENT_=
-EFE)
-
-=3D=3D=3D modified file 'grub-core/fs/ufs.c'
---- grub-core/fs/ufs.c	2013-02-27 16:19:15 +0000
-+++ grub-core/fs/ufs.c	2013-03-10 00:17:58 +0000
-@@ -696,6 +696,12 @@
- #endif
- 	info.mtimeset =3D 1;
 =20
-+#ifdef MODE_UFS2
-+	info.size =3D grub_le_to_cpu64 (inode.size);
-+#else
-+	info.size =3D grub_le_to_cpu32 (inode.size);
-+#endif
+@@ -3361,16 +3365,25 @@ you forget a command, you can run the command @comm=
+and{help}
+ (@pxref{help}).
+=20
+ @menu
++* [::                           Check file types and compare values
+ * acpi::                        Load ACPI tables
++* authenticate::                Check whether user is in user list
++* background_color::            Set background color for active terminal
++* background_image::            Load background image for active terminal
+ * badram::                      Filter out bad regions of RAM
+ * blocklist::                   Print a block list
+ * boot::                        Start up your operating system
+ * cat::                         Show the contents of a file
+ * chainloader::                 Chain-load another boot loader
++* clear::                       Clear the screen
++* cmosclean::                   Clear bit in CMOS
++* cmosdump::                    Dump CMOS contents
++* cmostest::                    Test bit in CMOS
+ * cmp::                         Compare two files
+ * configfile::                  Load a configuration file
+ * cpuid::                       Check for CPU features
+-* crc::                         Calculate CRC32 checksums
++* crc::                         Compute or check CRC32 checksums
++* cryptomount::                 Mount a crypto device
+ * date::                        Display or set current date and time
+ * drivemap::                    Map a drive to another
+ * echo::                        Display a line of text
+@@ -3379,6 +3392,7 @@ you forget a command, you can run the command @comman=
+d{help}
+ * gettext::                     Translate a string
+ * gptsync::                     Fill an MBR based on GPT entries
+ * halt::                        Shut down your computer
++* hashsum::                     Compute or check hash checksum
+ * help::                        Show help messages
+ * initrd::                      Load a Linux initrd
+ * initrd16::                    Load a Linux initrd (16-bit mode)
+@@ -3387,29 +3401,50 @@ you forget a command, you can run the command @comm=
+and{help}
+ * linux::                       Load a Linux kernel
+ * linux16::                     Load a Linux kernel (16-bit mode)
+ * list_env::                    List variables in environment block
++* loadfont::                    Load font files
+ * load_env::                    Load variables from environment block
+ * loopback::                    Make a device from a filesystem image
+ * ls::                          List devices or files
++* lsfonts::                     List loaded fonts
++* lsmod::                       Show loaded modules
++* md5sum::                      Compute or check MD5 hash
+ * normal::                      Enter normal mode
+ * normal_exit::                 Exit from normal mode
+ * parttool::                    Modify partition table entries
+ * password::                    Set a clear-text password
+ * password_pbkdf2::             Set a hashed password
+ * play::                        Play a tune
++* probe::                       Retrieve device info
+ * pxe_unload::                  Unload the PXE environment
+ * read::                        Read user input
+ * reboot::                      Reboot your computer
++* regexp::                      Test if regular expression matches string
++* rmmod::                       Remove a module
+ * save_env::                    Save variables to environment block
+ * search::                      Search devices by file, label, or UUID
+ * sendkey::                     Emulate keystrokes
+ * set::                         Set an environment variable
++* sha1sum::                     Compute or check SHA1 hash
++* sha256sum::                   Compute or check SHA256 hash
++* sha512sum::                   Compute or check SHA512 hash
++* sleep::                       Wait for a specified number of seconds
+ * source::                      Read a configuration file in same context
++* test::                        Check file types and compare values
+ * true::                        Do nothing, successfully
+ * unset::                       Unset an environment variable
+ * uppermem::                    Set the upper memory size
++@comment * vbeinfo::                     List available video modes
++* videoinfo::                   List available video modes
+ @end menu
+=20
+=20
++@node [
++@subsection [
++@deffn Command @code{[} expression @code{]}
++Alias for @code{test @var{expression}} (@pxref{test}).
++@end deffn
 +
- 	if (hook (filename, &info, hook_data))
- 	  break;
-       }
-
-=3D=3D=3D modified file 'grub-core/fs/xfs.c'
---- grub-core/fs/xfs.c	2013-02-27 16:19:15 +0000
-+++ grub-core/fs/xfs.c	2013-03-10 00:18:18 +0000
-@@ -731,6 +731,7 @@
-     {
-       info.mtimeset =3D 1;
-       info.mtime =3D grub_be_to_cpu32 (node->inode.mtime.sec);
-+      info.size =3D grub_be_to_cpu64 (node->inode.size);
-     }
-   info.dir =3D ((filetype & GRUB_FSHELP_TYPE_MASK) =3D=3D GRUB_FSHELP_DI=
-R);
-   grub_free (node);
-
-=3D=3D=3D modified file 'grub-core/fs/zfs/zfs.c'
---- grub-core/fs/zfs/zfs.c	2013-01-21 01:33:46 +0000
-+++ grub-core/fs/zfs/zfs.c	2013-03-10 00:05:22 +0000
-@@ -3768,12 +3768,14 @@
-       hdrsize =3D SA_HDR_SIZE (((sa_hdr_phys_t *) sahdrp));
-       info->mtimeset =3D 1;
-       info->mtime =3D grub_zfs_to_cpu64 (grub_get_unaligned64 ((char *) =
-sahdrp + hdrsize + SA_MTIME_OFFSET), dn.endian);
-+      info->size =3D grub_zfs_to_cpu64 (grub_get_unaligned64 ((char *) s=
-ahdrp + hdrsize + SA_SIZE_OFFSET), dn.endian);
-     }
++
+ @node acpi
+ @subsection acpi
 =20
-   if (dn.dn.dn_bonustype =3D=3D DMU_OT_ZNODE)
-     {
-       info->mtimeset =3D 1;
-       info->mtime =3D grub_zfs_to_cpu64 (((znode_phys_t *) DN_BONUS (&dn=
-=2Edn))->zp_mtime[0], dn.endian);
-+      info->size =3D grub_zfs_to_cpu64 (((znode_phys_t *) DN_BONUS (&dat=
-a->dnode.dn))->zp_size, dn.endian);
-     }
-   return;
- }
-
-=3D=3D=3D modified file 'include/grub/fs.h'
---- include/grub/fs.h	2013-01-21 01:33:46 +0000
-+++ include/grub/fs.h	2013-03-10 00:05:22 +0000
-@@ -39,6 +39,7 @@
-   unsigned mtimeset:1;
-   unsigned case_insensitive:1;
-   grub_int32_t mtime;
-+  grub_off_t size;
- };
+@@ -3431,6 +3466,38 @@ Normally, this command will replace the Root System =
+Description Pointer
+ GRUB, but may be used by GRUB's EFI emulation.
+ @end deffn
 =20
- typedef int (*grub_fs_dir_hook_t) (const char *filename,
++
++@node authenticate
++@subsection authenticate
++@deffn Command authenticate [userlist]
++Check whether user is in @var{userlist} or listed in the value of variable
++@samp{superusers}. See @pxref{superusers} for valid user list format.
++If @samp{superusers} is empty, this command returns true. @xref{Security}.
++@end deffn
++
++
++@node background_color
++@subsection background_color
++
++@deffn Command background_color color
++Set background color for active terminal. For valid color specifications s=
+ee
++@pxref{Theme file format, ,Colors}. Background color can be changed only w=
+hen
++using @samp{gfxterm} for terminal output.
++@end deffn
++
++
++@node background_image
++@subsection background_image
++
++@deffn Command background_image [[@option{--mode} @samp{stretch}|@samp{nor=
+mal}] file]
++Load background image for active terminal from @var{file}. Image is stretc=
+hed
++to fill up entire screen unless option @option{--mode} @samp{normal} is gi=
+ven.
++Without arguments remove currently loaded background image. Background ima=
+ge
++can be changed only when using @samp{gfxterm} for terminal output.
++
++@end deffn
++
++
+ @node badram
+ @subsection badram
+=20
+@@ -3503,6 +3570,42 @@ load a defective boot loader, such as SCO UnixWare 7=
+.1.
+ @end deffn
+=20
+=20
++@node clear
++@subsection clear
++
++@deffn Command clear
++Clear the screen.
++@end deffn
++
++
++@node cmosclean
++@subsection cmosclean
++
++@deffn Command cmosclean byte:bit
++Clear value of bit in CMOS at location @var{byte}:@var{bit}. This command
++is available only on platforms that support CMOS.
++@end deffn
++
++
++@node cmosdump
++@subsection cmosdump
++
++@deffn Dump CMOS contents
++Dump full CMOS contents as hexadecimal values. This command is available o=
+nly
++on platforms that support CMOS.
++@end deffn
++
++
++@node cmostest
++@subsection cmostest
++
++@deffn Command cmostest byte:bit
++Test value of bit in CMOS at location @var{byte}:@var{bit}. Exit status
++is zero if bit is set, non zero otherwise. This command is available only
++on platforms that support CMOS.
++@end deffn
++
++
+ @node cmp
+ @subsection cmp
+=20
+@@ -3553,8 +3656,24 @@ invoked with @option{-l}.  This may change in the fu=
+ture.
+ @node crc
+ @subsection crc
+=20
+-@deffn Command crc file
+-Display the CRC32 checksum of @var{file}.
++@deffn Command crc arg @dots{}
++Alias for @code{hashsum --hash crc32 arg @dots{}}. See command @command{ha=
+shsum}
++(@pxref{hashsum}) for full description.
++@end deffn
++
++
++@node cryptomount
++@subsection cryptomount
++
++@deffn Command cryptomount device|@option{-u} uuid|@option{-a}|@option{-b}
++Setup access to encrypted device. If necessary, passphrase
++is requested interactively. Option @var{device} configures specific grub d=
+evice
++(@pxref{Naming convention}); option @option{-u} @var{uuid} configures devi=
+ce
++with specified @var{uuid}; option @option{-a} configures all detected encr=
+ypted
++devices; option @option{-b} configures all geli containers that have boot =
+flag set.
++
++GRUB suports devices encrypted using LUKS and geli. Note that necessary mo=
+dules (@var{luks} and @var{geli}) have to be loaded manually before this co=
+mmand can
++be used.
+ @end deffn
+=20
+=20
+@@ -3700,6 +3819,29 @@ is shut down using APM.
+ @end deffn
+=20
+=20
++@node hashsum
++@subsection hashsum
++
++@deffn Command hashsum @option{--hash} hash @option{--keep-going} @option{=
+--uncompress} @option{--check} file [@option{--prefix} dir]|file @dots{}
++Compute or verify file hashes. Hash type is selected with option @option{-=
+-hash}.
++Supported hashes are: @samp{adler32}, @samp{crc64}, @samp{crc32},
++@samp{crc32rfc1510}, @samp{crc24rfc2440}, @samp{md4}, @samp{md5},
++@samp{ripemd160}, @samp{sha1}, @samp{sha224}, @samp{sha256}, @samp{sha512},
++@samp{sha384}, @samp{tiger192}, @samp{tiger}, @samp{tiger2}, @samp{whirlpo=
+ol}.
++Option @option{--uncompress} uncompresses files before computing hash.
++
++When list of files is given, hash of each file is computed and printed,
++followed by file name, each file on a new line.
++
++When option @option{--check} is given, it points to a file that contains
++list of @var{hash name} pairs. File hash and file name are separated by
++single @key{SPACE} or @key{TAB}, one pair on a line. Option @option{--pref=
+ix}
++may be used to give directory where files are located. Hash verification
++stops after the first mismatch was found unless option @option{--keep-goin=
+g}
++was given.
++@end deffn
++
++
+ @node help
+ @subsection help
+=20
+@@ -3818,6 +3960,16 @@ block.
+ @end deffn
+=20
+=20
++@node loadfont
++@subsection loadfont
++
++@deffn Command loadfont file @dots{}
++Load specified font files. Unless absolute pathname is given, @var{file}
++is assumed to be in directory @samp{$prefix/fonts} with
++suffix @samp{.pf2} appended. @xref{Theme file format,,Fonts}.
++@end deffn
++
++
+ @node loopback
+ @subsection loopback
+=20
+@@ -3851,6 +4003,31 @@ name syntax}), then list the contents of that direct=
+ory.
+ @end deffn
+=20
+=20
++@node lsfonts
++@subsection lsfonts
++
++@deffn Command lsfonts
++List loaded fonts.
++@end deffn
++
++
++@node lsmod
++@subsection lsmod
++
++@deffn Command lsmod
++Show list of loaded modules.
++@end deffn
++
++
++@node md5sum
++@subsection md5sum
++
++@deffn Command md5sum arg @dots{}
++Alias for @code{hashsum --hash md5 arg @dots{}}. See command @command{hash=
+sum}
++(@pxref{hashsum}) for full description.
++@end deffn
++
++
+ @node normal
+ @subsection normal
+=20
+@@ -3936,7 +4113,7 @@ to generate password hashes.  @xref{Security}.
+ @node play
+ @subsection play
+=20
+-@deffn Command play file | tempo [pitch1 duration1] [pitch2 duration2] ...
++@deffn Command play file | tempo [pitch1 duration1] [pitch2 duration2] @do=
+ts{}
+ Plays a tune
+=20
+ If the argument is a file name (@pxref{File name syntax}), play the tune
+@@ -3952,6 +4129,15 @@ a rest.
+ @end deffn
+=20
+=20
++@node probe
++@subsection probe
++
++@deffn Command probe [@option{--set} var] @option{--driver}|@option{--part=
+map}|@option{--fs}|@option{--fs-uuid}|@option{--label} device
++Retrieve device information. If option @option{--set} is given, assign res=
+ult
++to variable @var{var}, otherwise print information on the screen.
++@end deffn
++
++
+ @node pxe_unload
+ @subsection pxe_unload
+=20
+@@ -3980,6 +4166,26 @@ Reboot the computer.
+ @end deffn
+=20
+=20
++@node regexp
++@subsection regexp
++
++@deffn Command regexp [@option{--set} [number:]var] regexp string
++Test if regular expression @var{regexp} matches @var{string}. Supported
++regular expressions are POSIX.2 Extended Regular Expressions. If option
++@option{--set} is given, store @var{number}th matched subexpression in
++variable @var{var}. Subexpressions are numbered in order of their opening
++parentheses starting from @samp{1}.  @var{number} defaults to @samp{1}.
++@end deffn
++
++
++@node rmmod
++@subsection rmmod
++
++@deffn Command rmmod module
++Remove a loaded @var{module}.
++@end deffn
++
++
+ @node save_env
+ @subsection save_env
+=20
+@@ -4172,6 +4378,43 @@ arguments, print all environment variables with thei=
+r values.
+ @end deffn
+=20
+=20
++@node sha1sum
++@subsection sha1sum
++
++@deffn Command sha1sum arg @dots{}
++Alias for @code{hashsum --hash sha1 arg @dots{}}. See command @command{has=
+hsum}
++(@pxref{hashsum}) for full description.
++@end deffn
++
++
++@node sha256sum
++@subsection sha256sum
++
++@deffn Command sha256sum arg @dots{}
++Alias for @code{hashsum --hash sha256 arg @dots{}}. See command @command{h=
+ashsum}
++(@pxref{hashsum}) for full description.
++@end deffn
++
++
++@node sha512sum
++@subsection sha512sum
++
++@deffn Command sha512sum arg @dots{}
++Alias for @code{hashsum --hash sha512 arg @dots{}}. See command @command{h=
+ashsum}
++(@pxref{hashsum}) for full description.
++@end deffn
++
++
++@node sleep
++@subsection sleep
++
++@deffn Command sleep [@option{--verbose}] [@option{--interruptible}] count
++Sleep for @var{count} seconds. If option @option{--interruptible} is given,
++allow @key{ESC} to interrupt sleep. With @option{--verbose} show countdown
++of remaining seconds.
++@end deffn
++
++
+ @node source
+ @subsection source
+=20
+@@ -4185,6 +4428,74 @@ will not be shown immediately.
+ @end deffn
+=20
+=20
++@node test
++@subsection test
++
++@deffn Command test expression
++Evaluate @var{expression} and return zero exit status if result is true,
++non zero status otherwise.
++
++@var{expression} is one of:
++
++@table @asis
++@item @var{string1} @code{=3D=3D} @var{string2}
++the strings are equal
++@item @var{string1} @code{!=3D} @var{string2}
++the strings are not equal
++@item @var{string1} @code{<} @var{string2}
++@var{string1} is lexicographically less than @var{string2}
++@item @var{string1} @code{<=3D} @var{string2}
++@var{string1} is lexicographically less or equal than @var{string2}
++@item @var{string1} @code{>} @var{string2}
++@var{string1} is lexicographically greater than @var{string2}
++@item @var{string1} @code{>=3D} @var{string2}
++@var{string1} is lexicographically greater or equal than @var{string2}
++@item @var{integer1} @code{-eq} @var{integer2}
++@var{integer1} is equal to @var{integer2}
++@item @var{integer1} @code{-ge} @var{integer2}
++@var{integer1} is greater than or equal to @var{integer2}
++@item @var{integer1} @code{-gt} @var{integer2}
++@var{integer1} is greater than @var{integer2}
++@item @var{integer1} @code{-le} @var{integer2}
++@var{integer1} is less than or equal to @var{integer2}
++@item @var{integer1} @code{-lt} @var{integer2}
++@var{integer1} is less than @var{integer2}
++@item @var{integer1} @code{-ne} @var{integer2}
++@var{integer1} is not equal to @var{integer2}
++@item @var{prefix}@var{integer1} @code{-pgt} @var{prefix}@var{integer2}
++@var{integer1} is greater than @var{integer2} after stripping off common n=
+on-numeric @var{prefix}.
++@item @var{prefix}@var{integer1} @code{-plt} @var{prefix}@var{integer2}
++@var{integer1} is less than @var{integer2} after stripping off common non-=
+numeric @var{prefix}.
++@item @var{file1} @code{-nt} @var{file2}
++@var{file1} is newer than @var{file2} (modification time). Optionally nume=
+ric @var{bias} may be directly appended to @code{-nt} in which case it is a=
+dded to the first file modification time.
++@item @var{file1} @code{-ot} @var{file2}
++@var{file1} is older than @var{file2} (modification time). Optionally nume=
+ric @var{bias} may be directly appended to @code{-ot} in which case it is a=
+dded to the first file modification time.
++@item @code{-d} @var{file}
++@var{file} exists and is a directory
++@item @code{-e} @var{file}
++@var{file} exists
++@item @code{-f} @var{file}
++@var{file} exists and is not a directory
++@item @code{-s} @var{file}
++@var{file} exists and has a size greater than zero
++@item @code{-n} @var{string}
++the length of @var{string} is nonzero
++@item @var{string}
++@var{string} is equivalent to @code{-n @var{string}}
++@item @code{-z} @var{string}
++the length of @var{string} is zero
++@item @code{(} @var{expression} @code{)}
++@var{expression} is true
++@item @code{!} @var{expression}
++@var{expression} is false
++@item @var{expression1} @code{-a} @var{expression2}
++both @var{expression1} and @var{expression2} are true
++@item @var{expression1} @code{-o} @var{expression2}
++either @var{expression1} or @var{expression2} is true
++@end table
++@end deffn
++
++
+ @node true
+ @subsection true
+=20
+@@ -4207,6 +4518,25 @@ Unset the environment variable @var{envvar}.
+=20
+ This command is not yet implemented for GRUB 2, although it is planned.
+=20
++
++@ignore
++@node vbeinfo
++@subsection vbeinfo
++
++@deffn Command vbeinfo [[WxH]xD]
++Alias for command @command{videoinfo} (@pxref{videoinfo}). It is available
++only on PC BIOS platforms.
++@end deffn
++@endignore
++
++
++@node videoinfo
++@subsection videoinfo
++
++@deffn Command videoinfo [[WxH]xD]
++List available video modes. If resolution is given, show only matching mod=
+es.
++@end deffn
++
+ @node Internationalisation
+ @chapter Charset
+ GRUB uses UTF-8 internally other than in rendering where some GRUB-specific
+@@ -4307,7 +4637,7 @@ Identifiers containing non-ASCII may work but aren't =
+supported.
+ Only the ASCII space characters (space U+0020, tab U+000b, CR U+000d and
+ LF U+000a) are recognised. Other unicode space characters aren't a valid
+ field separator.
+-@command{test} tests <, >, <=3D, >=3D, -pgt and -plt compare the strings i=
+n the
++@command{test} (@pxref{test}) tests <, >, <=3D, >=3D, -pgt and -plt compar=
+e the strings in the
+ lexicographical order of unicode codepoints, replicating the behaviour of
+ test from coreutils.
+ environment variables and commands are listed in the same order.
+@@ -4765,8 +5095,8 @@ Installing to the whole disk device is normally more =
+robust.
+ @item
+ Check that GRUB actually knows how to read from the device and file system
+ containing @file{/boot/grub}.  It will not be able to read from encrypted
+-devices, nor from file systems for which support has not yet been added to
+-GRUB.
++devices with unsupported encryption scheme, nor from file systems for which
++support has not yet been added to GRUB.
+ @end itemize
+=20
+=20
+--=20
+tg: (475ef5e..) u/cmd-doc (depends on: master)
 
-=3D=3D=3D modified file 'util/grub-mount.c'
---- util/grub-mount.c	2013-01-21 01:33:46 +0000
-+++ util/grub-mount.c	2013-03-10 00:10:49 +0000
-@@ -206,14 +206,7 @@
-   st->st_gid =3D 0;
-   st->st_rdev =3D 0;
-   if (!ctx.file_info.dir)
--    {
--      grub_file_t file;
--      file =3D grub_file_open (path);
--      if (! file)
--	return translate_error ();
--      st->st_size =3D file->size;
--      grub_file_close (file);
--    }
-+    st->st_size =3D ctx.file_info.size;
-   else
-     st->st_size =3D 0;
-   st->st_blksize =3D 512;
-
-
---------------020407010201010500000808--
-
---------------enigD8DC1CA4CC16439F9ED18D15
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+--Sig_/suItc_5V8jXQQ1ZMgRd3mqQ
+Content-Type: application/pgp-signature; name=signature.asc
+Content-Disposition: attachment; filename=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.12 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+Version: GnuPG v2.0.19 (GNU/Linux)
 
-iF4EAREKAAYFAlE8hHwACgkQNak7dOguQgkjAwEAkxXrC2KnVb5hGg4V0jzICFLy
-IU0n6hhXJLJq1xhwDKkA/2CA4+uMLNmr/3UQjCixZPRBui5/Th5Yo09UKEmkBfuk
-=Iv1O
+iEYEARECAAYFAlE8uKQACgkQR6LMutpd94xVZwCfV8EyykdXIKCQseaZ7NFxeBVd
+oNYAoIKgvFyRZ7XJUKw4INLGpIWvreUH
+=faGe
 -----END PGP SIGNATURE-----
 
---------------enigD8DC1CA4CC16439F9ED18D15--
+--Sig_/suItc_5V8jXQQ1ZMgRd3mqQ--
 
