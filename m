@@ -1,38 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UFZCE-00043r-TC
-	for mharc-grub-devel@gnu.org; Tue, 12 Mar 2013 20:05:30 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:58073)
+	id 1UFjHt-0000bw-VR
+	for mharc-grub-devel@gnu.org; Wed, 13 Mar 2013 06:52:01 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:45739)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1UFZC9-00043S-3B
-	for grub-devel@gnu.org; Tue, 12 Mar 2013 20:05:28 -0400
+	(envelope-from <vladimir.testov@rosalab.ru>) id 1UFjHo-0000bh-Ou
+	for grub-devel@gnu.org; Wed, 13 Mar 2013 06:52:00 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1UFZC6-0008Ey-Q8
-	for grub-devel@gnu.org; Tue, 12 Mar 2013 20:05:25 -0400
-Received: from v6.chiark.greenend.org.uk ([2001:ba8:1e3::]:46799
-	helo=chiark.greenend.org.uk) by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1UFZC6-0008Ek-IF
-	for grub-devel@gnu.org; Tue, 12 Mar 2013 20:05:22 -0400
-Received: from [172.20.153.9] (helo=riva.pelham.vpn.ucam.org)
-	by chiark.greenend.org.uk (Debian Exim 4.72 #1) with esmtps
-	(return-path cjwatson@ubuntu.com) id 1UFZC5-0005o4-04
-	for grub-devel@gnu.org; Wed, 13 Mar 2013 00:05:21 +0000
-Received: from ns1.pelham.vpn.ucam.org ([172.20.153.2] helo=riva.ucam.org)
-	by riva.pelham.vpn.ucam.org with esmtps
-	(TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128) (Exim 4.80)
-	(envelope-from <cjwatson@ubuntu.com>) id 1UFZC3-0007kQ-TK
-	for grub-devel@gnu.org; Wed, 13 Mar 2013 00:05:19 +0000
-Date: Wed, 13 Mar 2013 00:05:18 +0000
-From: Colin Watson <cjwatson@ubuntu.com>
+	(envelope-from <vladimir.testov@rosalab.ru>) id 1UFjHn-0006WK-0j
+	for grub-devel@gnu.org; Wed, 13 Mar 2013 06:51:56 -0400
+Received: from collab.rosalab.ru ([217.199.216.181]:59370)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <vladimir.testov@rosalab.ru>) id 1UFjHm-0006Vj-CJ
+	for grub-devel@gnu.org; Wed, 13 Mar 2013 06:51:54 -0400
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by collab.rosalab.ru (Postfix) with ESMTP id 72DE829C31F
+	for <grub-devel@gnu.org>; Wed, 13 Mar 2013 14:51:51 +0400 (MSK)
+X-Virus-Scanned: amavisd-new at rosalab.ru
+Received: from collab.rosalab.ru ([127.0.0.1])
+	by localhost (collab.rosalab.ru [127.0.0.1]) (amavisd-new, port 10024)
+	with ESMTP id fybS0QddLEpo for <grub-devel@gnu.org>;
+	Wed, 13 Mar 2013 14:51:50 +0400 (MSK)
+Received: from icedphoenix.localnet (unknown [10.168.1.56])
+	by collab.rosalab.ru (Postfix) with ESMTPSA id D871829C1B8
+	for <grub-devel@gnu.org>; Wed, 13 Mar 2013 14:51:50 +0400 (MSK)
+From: Vladimir Testov <vladimir.testov@rosalab.ru>
 To: grub-devel@gnu.org
-Subject: [PATCH] acpihalt: expand parser to handle SSDTs and some more opcodes
-Message-ID: <20130313000518.GQ8882@riva.ucam.org>
+Subject: [1/4] [PATCH] circular progress bar: one tick is always missed
+Date: Wed, 13 Mar 2013 14:51:50 +0400
+Message-ID: <2200963.rvgdJmOe3c@icedphoenix>
+User-Agent: KMail/4.9.4 (Linux/3.5.0-23-generic; KDE/4.9.4; x86_64; ; )
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2001:ba8:1e3::
+Content-Type: multipart/mixed; boundary="nextPart54529175.X91M5O9YRi"
+Content-Transfer-Encoding: 7Bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
+X-Received-From: 217.199.216.181
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -45,229 +46,250 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 13 Mar 2013 00:05:29 -0000
+X-List-Received-Date: Wed, 13 Mar 2013 10:52:00 -0000
 
-GRUB hangs in 'make check' with seabios 1.7.2 (and I think also 1.7.1,
-although I haven't tested that specifically).  The immediate cause of
-this is that the _S5 object has been moved from the DSDT into an SSDT as
-part of some clever integration with qemu.  After adding support for
-SSDTs, to make things work again with the current seabios I also had to
-add some basic support for scopes and to fill in knowledge of how to
-skip a few more extended opcodes.
+This is a multi-part message in MIME format.
 
-As a result of supporting scopes, it may be necessary to add support for
-even more opcodes later, since we may not be skipping over them in one
-big block any more.  To the extent that we've got away with the current
-limited implementation it's probably only by luck anyway.  I felt that
-this was an acceptable risk to take to get the test suite working again,
-which is the main case where we actually *have* to be able to halt.
+--nextPart54529175.X91M5O9YRi
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/plain; charset="us-ascii"
 
-I initially used a non-recursive implementation of scopes involving
-grub_list.  However, this made it a pain to link the userspace test
-program (-DGRUB_DSDT_TEST), so I switched to a recursive implementation.
-I think this is probably clearer anyway, and the diff is certainly
-shorter than my previous attempt, even if the extra arguments do make
-the entry points a bit more complicated.
+Number of printed ticks is always decreased by 1. (see screenshots)
 
-2013-03-13  Colin Watson  <cjwatson@ubuntu.com>
+num_ticks = 8
 
-	* grub-core/commands/acpihalt.c (skip_ext_op): Add support for
-	  skipping Event, Device, Processor, PowerRes, ThermalZone, and
-	  BankField extended opcodes.
-	  (get_sleep_type): Add minimal scope handling (just enough to
-	  handle setting the scope to the root path).
-	  (grub_acpi_halt): Parse any SSDTs as well as the DSDT.
-	* include/grub/acpi.h: Add enumeration values for Event, Device,
-	  Processor, PowerRes, ThermalZone, and BankField extended opcodes.
-
-=== modified file 'grub-core/commands/acpihalt.c'
---- grub-core/commands/acpihalt.c	2012-03-03 11:59:28 +0000
-+++ grub-core/commands/acpihalt.c	2013-03-13 00:02:38 +0000
-@@ -41,6 +41,7 @@ typedef uint8_t grub_uint8_t;
- #endif
- 
- #ifndef GRUB_DSDT_TEST
-+#include <grub/mm.h>
- #include <grub/misc.h>
- #include <grub/time.h>
- #include <grub/cpu/io.h>
-@@ -146,6 +147,10 @@ skip_ext_op (const grub_uint8_t *ptr, co
-       ptr += skip_name_string (ptr, end);
-       ptr++;
-       break;
-+    case GRUB_ACPI_EXTOPCODE_EVENT_OP:
-+      ptr++;
-+      ptr += skip_name_string (ptr, end);
-+      break;
-     case GRUB_ACPI_EXTOPCODE_OPERATION_REGION:
-       ptr++;
-       ptr += skip_name_string (ptr, end);
-@@ -158,7 +163,12 @@ skip_ext_op (const grub_uint8_t *ptr, co
- 	return 0;
-       break;
-     case GRUB_ACPI_EXTOPCODE_FIELD_OP:
-+    case GRUB_ACPI_EXTOPCODE_DEVICE_OP:
-+    case GRUB_ACPI_EXTOPCODE_PROCESSOR_OP:
-+    case GRUB_ACPI_EXTOPCODE_POWER_RES_OP:
-+    case GRUB_ACPI_EXTOPCODE_THERMAL_ZONE_OP:
-     case GRUB_ACPI_EXTOPCODE_INDEX_FIELD_OP:
-+    case GRUB_ACPI_EXTOPCODE_BANK_FIELD_OP:
-       ptr++;
-       ptr += decode_length (ptr, 0);
-       break;
-@@ -170,12 +180,14 @@ skip_ext_op (const grub_uint8_t *ptr, co
- }
- 
- static int
--get_sleep_type (grub_uint8_t *table, grub_uint8_t *end)
-+get_sleep_type (grub_uint8_t *table, grub_uint8_t *ptr, grub_uint8_t *end,
-+		grub_uint8_t *scope, int scope_len)
- {
--  grub_uint8_t *ptr, *prev = table;
--  int sleep_type = -1;
-+  grub_uint8_t *prev = table;
-+  int sleep_type = -2;
-   
--  ptr = table + sizeof (struct grub_acpi_table_header);
-+  if (!ptr)
-+    ptr = table + sizeof (struct grub_acpi_table_header);
-   while (ptr < end && prev < ptr)
-     {
-       int add;
-@@ -202,7 +214,8 @@ get_sleep_type (grub_uint8_t *table, gru
- 	  }
- 	case GRUB_ACPI_OPCODE_NAME:
- 	  ptr++;
--	  if (memcmp (ptr, "_S5_", 4) == 0 || memcmp (ptr, "\\_S5_", 4) == 0)
-+	  if ((!scope || memcmp (scope, "\\", scope_len) == 0) &&
-+	      (memcmp (ptr, "_S5_", 4) == 0 || memcmp (ptr, "\\_S5_", 4) == 0))
- 	    {
- 	      int ll;
- 	      grub_uint8_t *ptr2 = ptr;
-@@ -241,6 +254,25 @@ get_sleep_type (grub_uint8_t *table, gru
- 	    return -1;
- 	  break;
- 	case GRUB_ACPI_OPCODE_SCOPE:
-+	  {
-+	    int scope_sleep_type;
-+	    int ll;
-+	    grub_uint8_t *name;
-+	    int name_len;
-+
-+	    ptr++;
-+	    add = decode_length (ptr, &ll);
-+	    name = ptr + ll;
-+	    name_len = skip_name_string (name, ptr + add);
-+	    if (!name_len)
-+	      return -1;
-+	    scope_sleep_type = get_sleep_type (table, name + name_len,
-+					       ptr + add, name, name_len);
-+	    if (scope_sleep_type != -2)
-+	      return scope_sleep_type;
-+	    ptr += add;
-+	    break;
-+	  }
- 	case GRUB_ACPI_OPCODE_IF:
- 	case GRUB_ACPI_OPCODE_METHOD:
- 	  {
-@@ -291,7 +323,7 @@ main (int argc, char **argv)
-       return 2;
-     }
- 
--  printf ("Sleep type = %d\n", get_sleep_type (buf, buf + len));
-+  printf ("Sleep type = %d\n", get_sleep_type (buf, NULL, buf + len, NULL, 0));
-   free (buf);
-   fclose (f);
-   return 0;
-@@ -304,8 +336,10 @@ grub_acpi_halt (void)
- {
-   struct grub_acpi_rsdp_v20 *rsdp2;
-   struct grub_acpi_rsdp_v10 *rsdp1;
--      struct grub_acpi_table_header *rsdt;
--      grub_uint32_t *entry_ptr;
-+  struct grub_acpi_table_header *rsdt;
-+  grub_uint32_t *entry_ptr;
-+  grub_uint32_t port = 0;
-+  int sleep_type = -1;
- 
-   rsdp2 = grub_acpi_get_rsdpv2 ();
-   if (rsdp2)
-@@ -324,33 +358,39 @@ grub_acpi_halt (void)
-     {
-       if (grub_memcmp ((void *) (grub_addr_t) *entry_ptr, "FACP", 4) == 0)
- 	{
--	  grub_uint32_t port;
- 	  struct grub_acpi_fadt *fadt
- 	    = ((struct grub_acpi_fadt *) (grub_addr_t) *entry_ptr);
- 	  struct grub_acpi_table_header *dsdt
- 	    = (struct grub_acpi_table_header *) (grub_addr_t) fadt->dsdt_addr;
--	  int sleep_type = -1;
-+	  grub_uint8_t *buf = (grub_uint8_t *) dsdt;
- 
- 	  port = fadt->pm1a;
- 
- 	  grub_dprintf ("acpi", "PM1a port=%x\n", port);
- 
- 	  if (grub_memcmp (dsdt->signature, "DSDT",
--			   sizeof (dsdt->signature)) != 0)
--	    break;
-+			   sizeof (dsdt->signature)) == 0)
-+	    sleep_type = get_sleep_type (buf, NULL, buf + dsdt->length,
-+					 NULL, 0);
-+	}
-+      else if (grub_memcmp ((void *) (grub_addr_t) *entry_ptr, "SSDT", 4) == 0)
-+	{
-+	  struct grub_acpi_table_header *ssdt
-+	    = (struct grub_acpi_table_header *) (grub_addr_t) *entry_ptr;
-+	  grub_uint8_t *buf = (grub_uint8_t *) ssdt;
- 
--	  sleep_type = get_sleep_type ((grub_uint8_t *) dsdt,
--				       (grub_uint8_t *) dsdt + dsdt->length);
-+	  grub_dprintf ("acpi", "SSDT = %p\n", ssdt);
- 
--	  if (sleep_type < 0 || sleep_type >= 8)
--	    break;
-+	  sleep_type = get_sleep_type (buf, NULL, buf + ssdt->length, NULL, 0);
-+	}
-+    }
- 
--	  grub_dprintf ("acpi", "SLP_TYP = %d, port = 0x%x\n",
--			sleep_type, port);
-+  if (port && sleep_type >= 0 && sleep_type < 8)
-+    {
-+      grub_dprintf ("acpi", "SLP_TYP = %d, port = 0x%x\n", sleep_type, port);
- 
--	  grub_outw (GRUB_ACPI_SLP_EN
--	  	     | (sleep_type << GRUB_ACPI_SLP_TYP_OFFSET), port & 0xffff);
--	}
-+      grub_outw (GRUB_ACPI_SLP_EN | (sleep_type << GRUB_ACPI_SLP_TYP_OFFSET),
-+		 port & 0xffff);
-     }
- 
-   grub_millisleep (1500);
-
-=== modified file 'include/grub/acpi.h'
---- include/grub/acpi.h	2013-02-01 20:48:01 +0000
-+++ include/grub/acpi.h	2013-03-12 22:51:59 +0000
-@@ -203,9 +203,15 @@ enum
- enum
-   {
-     GRUB_ACPI_EXTOPCODE_MUTEX = 0x01,
-+    GRUB_ACPI_EXTOPCODE_EVENT_OP = 0x02,
-     GRUB_ACPI_EXTOPCODE_OPERATION_REGION = 0x80,
-     GRUB_ACPI_EXTOPCODE_FIELD_OP = 0x81,
-+    GRUB_ACPI_EXTOPCODE_DEVICE_OP = 0x82,
-+    GRUB_ACPI_EXTOPCODE_PROCESSOR_OP = 0x83,
-+    GRUB_ACPI_EXTOPCODE_POWER_RES_OP = 0x84,
-+    GRUB_ACPI_EXTOPCODE_THERMAL_ZONE_OP = 0x85,
-     GRUB_ACPI_EXTOPCODE_INDEX_FIELD_OP = 0x86,
-+    GRUB_ACPI_EXTOPCODE_BANK_FIELD_OP = 0x87,
-   };
- 
- #endif /* ! GRUB_ACPI_HEADER */
-
-Thanks,
-
+Before - current state.
+After - after applying the patch.
+Appear - ticks are appearing.
+Disappear - ticks are disappearing.
 -- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+With best regards,
+_______________________________
+Vladimir Testov, ROSA Laboratory.
+www.rosalab.ru
+--nextPart54529175.X91M5O9YRi
+Content-Disposition: attachment; filename="grub-guide-before-appear.png"
+Content-Transfer-Encoding: base64
+Content-Type: image/png; name="grub-guide-before-appear.png"
+
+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
+TkSuQmCC
+
+--nextPart54529175.X91M5O9YRi
+Content-Disposition: attachment; filename="grub-guide-before-disappear.png"
+Content-Transfer-Encoding: base64
+Content-Type: image/png; name="grub-guide-before-disappear.png"
+
+iVBORw0KGgoAAAANSUhEUgAAAOYAAAAyCAYAAABIxaeCAAAABmJLR0QAAAAAAAD5Q7t/AAAACXBI
+WXMAAA7EAAAOxAGVKw4bAAAAB3RJTUUH3QMLCwUafpW6XgAACMJJREFUeNrtncty48YVhj+AIKXR
+/WJZI0czkpzEi9iL2AtXZZ9sUq48g7TIM2THxVSeIis8Qqqy8CLZp5JUpbJIKldTQ4+t0cgidbEk
+ShpRyAKnBy0MMQRBiAQ8p6tQIEio+3yA8Pfp0+hu5yMIyDHNpzzvhHzT38FJc57yKm8ZeL1hM5gE
+JoAFYFa+M8e90jFwBTwCvrWOLylHUl7lHQWv1x1CSRaAOWDa+uzJfiLh766AU+BG9sfAufX55J4v
+vPIqbxl4vSwAq2LsO7J/VwxfAmrAlBx7RP5HIMZfARfANdCW4wMBOZT9ixHcQOVV3iLzpn4wJ0VF
+1gVgVfbviMLMAQ/kvJpk7MZAbgXmWqr6jhj+PYE4FIg54CtRnHG5QMqrvOPk9QZRlYcCsiYAy/Lb
+tCjKJFCRzZW/tUEQmK5sl5LPueRlLsxzUan9Mamr8irvuHn7PpgPgRVgE9iQ6n1dAIyq1ICqBeCQ
+HEILLLWZBF4CM5LXvABNSznzcoG+EahRJOVV3iLwev0gjKJ8X6roVSlkRgqpJShKUjK/u1J4VfKZ
+kIsyLYAvLONMw3t/BDdNeZW3CLxeGogPJBy8BixKYUZV3B7G94MJrHPMRahYYDUx3qiWnfZHcNOU
+V3nHzduzu2RBVGQV+CHwvlT/S5YCVGJGOwNcJKcHlGtFvlzrAlUtV+FC/PfjnMPpyqu8ReP1ekWr
+VoEt4Afih69Y1f1kTFWcPoYmKUzSuRVxAezvb6wLbiJgeUXzlFd5i8jr9VKXRwJh++CzogBJEMMo
+jPnOVptJ67xbwv4hRGVOcnR5lFd5i8jrxSHWBWRR/PIlK3ycB0QvqCSYCYG4FWW5ENtMf9BxDjdN
+eZW3iLx3HsxV4D3ZrwnE1BuqeycnVXNi/nlcabpiS0d88hbRe4nDJOVV3qLyur0ayCuEfS6muq9k
+gHAStjRA9r4iNsyKTSuWO7IwpJoqr/IWlffOg7ki1f28VP0mxMsAEE4Ov8fLMH1Di2Kb6SQe9sYp
+r/IWldc1katZ66ldlEiS3a+TVlEGqe7T5umKLQ/EtgWrAT+ZMVKnvMpbZF73lrADdN56gmeJOkPT
+dLYO21ju951xAaqWC2BsrUljOm1SXuUtA6+LpSpzlh9e5fXXkvKGSANjv/JUtfzzOUttsrg5yqu8
+ReZ1kS9NxGrCaiAXLVUs+6bE5rkM+Siv8had112wGqSz4ve6KX1xJ0cj0zSwjV0PLPeEAVVVeZW3
+DLyvXNkZS1myvMh7H6mXDa6lNDNDuDrKq7xF5nUhGqJSJXzjoDKkItyHytjVv2dFtSYylKO8ylt0
+3lf9mDWisWjjUJNBYCuWvVmT8ipvkXldgJ/X6/yi0eBhvU6Z0kf1Ok8aDX45oN1l5c2a3jbe70Jy
+b4Gf7OwwvbnJ0s5OaQwPgPd3dlje3OSzAewuM689jYXyJvPaf1tWXhfgj77PebNJy/dLpSoN36fd
+bPK7Ae0uK2/W9LbxfheS8wkEnwKfOg4fBgGPiN5AsMPLo4pqBQnHRk2uCcevPQP+AfzFcfhTEPDX
+lCaVnffPsilvH17gQygtrwvhoM1OEHDD3dHVRUxdsfGGcNjMZTC4w1Jm3qsMebyVvFY+ZeR1AY6A
+MwvmNoV/HoxAXXr9fmtBnIntgyblVd6i87pmcOY14aDNa6JR1vGqdxwNYntvj/42tsJgA2qVV3nL
+wOtCOK17m3AUdYdw0tpRq0xadXkpNn4rNp9mKEt5lbfovG6XcGqDtlSlJ4Tzj7zs8YQH9wQTpFCX
+QGy6FBvPxObWgG0I5VXeMvC6yI9HhKsUXRCtXtRNaWhwj8pizukSTWB0IbYekW2aQ+VV3qLzvnow
+T+VpNUuIXUujNI3KZIXpl5e9N6sqnYqNLfmc9cYpr/IWmde1I1kHhCsTmVm7LhNU5k0GpFWMtBfE
+qMul2NQSGw8yRuyUV3nLwOva0aw24cSzB+L3mn6Vbo/CgxSGJm1pFCewIEy/1InYti+2DjO9ofIq
+b5F578wru0+0sq5ZMiy++hG8Pm9m3lEsG9o0kNvAHuEbEnvkM1O38ipvUXm9uMo8I5x7xKyCNEU0
+dKaWAMMQQMEb1Onaai8cAF+Lfc8YfjJg5VXeIvN6vXzzJuGgTY/Xpw+Mj5HLCpTmHcKO2LMPNID/
+im1H5JeUV3mLyOuaZarNdi5P8hfAf4C5ep1HjQbU63R6hJ2DPv54v+/jEF0Log1U63U+bjTYrNf5
+Qmw7j9k8aD9XkXmfA0/FllHwPpUy22KD8haD11lPaL+uAY+B3+zusrixwVWzyZdbW8yL6tREgeIT
+HGVRmCAWQjadrvvAJ7u7TG9s8E2zyWdbWzxPyO+rlEUXnbcJ/E32X8qNvE/eDeDHsjezlivv+HkT
+V5Q2f/B73+dn29vs+j4tgVkmWqves3x2h8H6f+xI1Y2lLC0LouP7fLy9zW99PxEij1QU3n+luGl5
+8ppk1mhU3mLwJtaYttJsOA5rQcAHojTvSmPaTOnuWUDuG9TGLuiWu0NeTL+O6X9qSnW/BzxzHPb6
+DO8aVlGLxJvmnzRP3seEq2Ipb3F4vVRKEwQcS6i3Tbg677KEoReIljYzy1r3cgniVfytBXAhUalD
+UZddKfd/4gI8D0Y3FqAQvDBaXilXeYvD66WFObKiXIcC0xKgZVGbGtG683G1iavKlVT15u2HluS7
+S/SK0lPyW/J70JunvMo7Tl4vLcyl+MdrEkU6EYVZJ5yodkn8dLOufZW7S54hCmU6WM+sSNVZ6Kpw
+KMcvRqyiyqu8ReP1sqrNIuGCm18TrVS0KhmaWbAngB/V6zze3qbp+/zzyROuxPAbMfhE8juX46Mx
+qajyZuOtWN0UV7Ip7/C8zntDjHKZJFrjb04AZkRZpmT/K+l+OGo2+fXWFheiMmeynYrxnSFv2F7K
+4IDy5ssbr0GUNx9ebxi1MSHnIwvqgXw2qxZ97vv8dHubP/g+/yYa2tLJwfhxuD/Ke5c3npQ3n/R/
+1AKBg8pBN1kAAAAASUVORK5CYII=
+
+--nextPart54529175.X91M5O9YRi
+Content-Disposition: attachment; filename="grub-guide-after-appear.png"
+Content-Transfer-Encoding: base64
+Content-Type: image/png; name="grub-guide-after-appear.png"
+
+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
+
+--nextPart54529175.X91M5O9YRi
+Content-Disposition: attachment; filename="grub-guide-after-disappear.png"
+Content-Transfer-Encoding: base64
+Content-Type: image/png; name="grub-guide-after-disappear.png"
+
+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
+
+--nextPart54529175.X91M5O9YRi
+Content-Disposition: attachment; filename="grub-2.00-unprinted-tick.patch"
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/x-patch; charset="UTF-8"; name="grub-2.00-unprinted-tick.patch"
+
+diff -Naur grub-2.00/grub-core/gfxmenu/gui_circular_progress.c grub-new/grub-core/gfxmenu/gui_circular_progress.c
+--- grub-2.00/grub-core/gfxmenu/gui_circular_progress.c	2010-12-01 17:45:43.000000000 +0300
++++ grub-new/grub-core/gfxmenu/gui_circular_progress.c	2013-03-11 12:52:06.993973802 +0400
+@@ -152,12 +152,12 @@
+   if (self->ticks_disappear)
+     {
+       tick_begin = nticks;
+-      tick_end = self->num_ticks - 1;
++      tick_end = self->num_ticks;
+     }
+   else
+     {
+       tick_begin = 0;
+-      tick_end = nticks - 1;
++      tick_end = nticks;
+     }
+ 
+   int i;
+
+--nextPart54529175.X91M5O9YRi--
+
 
