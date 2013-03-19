@@ -1,53 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UHqSD-0001Dw-Bo
-	for mharc-grub-devel@gnu.org; Tue, 19 Mar 2013 02:55:25 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:49760)
+	id 1UHqUO-00024F-FA
+	for mharc-grub-devel@gnu.org; Tue, 19 Mar 2013 02:57:40 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:50216)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1UHqSA-0001Dq-A2
-	for grub-devel@gnu.org; Tue, 19 Mar 2013 02:55:24 -0400
+	(envelope-from <phcoder@gmail.com>) id 1UHqUM-00021m-5M
+	for grub-devel@gnu.org; Tue, 19 Mar 2013 02:57:39 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1UHqS9-0006Zh-D5
-	for grub-devel@gnu.org; Tue, 19 Mar 2013 02:55:22 -0400
-Received: from mail-ee0-f52.google.com ([74.125.83.52]:61179)
+	(envelope-from <phcoder@gmail.com>) id 1UHqUK-0006tB-35
+	for grub-devel@gnu.org; Tue, 19 Mar 2013 02:57:38 -0400
+Received: from mail-ea0-x229.google.com ([2a00:1450:4013:c01::229]:61367)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1UHqS9-0006Za-6H
-	for grub-devel@gnu.org; Tue, 19 Mar 2013 02:55:21 -0400
-Received: by mail-ee0-f52.google.com with SMTP id b15so51140eek.25
-	for <grub-devel@gnu.org>; Mon, 18 Mar 2013 23:55:20 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1UHqUJ-0006t3-Tn
+	for grub-devel@gnu.org; Tue, 19 Mar 2013 02:57:36 -0400
+Received: by mail-ea0-f169.google.com with SMTP id z7so54837eaf.14
+	for <grub-devel@gnu.org>; Mon, 18 Mar 2013 23:57:35 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=x-received:message-id:date:from:user-agent:mime-version:to:subject
 	:references:in-reply-to:x-enigmail-version:content-type;
-	bh=rW73pCPgxaUtn/7z2m9JF/AtKV1cpb6uXvYzVrdw2r0=;
-	b=x3z+tf6Cjc4Ql4mBTJefbwafw3Rvyyz69lmd13HZBZ7/ZkjG/Y1DlyWADenQ5HQIlQ
-	2Xliqy64UTk49PKVh3Hsr/tUrwqA9m5+ctNRATqXBbRQoVGh0qG7NFSmAF7ytaPpTawc
-	GxO/ad5d+W7BWLBZLZnfvUlDdckDW2ztMd22UnJGJP36QR65UygWSptQhXgc/92KfCeg
-	jOCeClvmBaLbz/Kwiq1LnQKDVA4Xyq3rIDdOU5d0XwdFXsh5fIbfo36XM8MiX9flX1Eo
-	d7j/nz8i08HvuH+ZlXhIR57155EGXO092g6JJxM2YfP6Os2HmwQ9LfvIY5CvMyYaB9y8
-	oD1A==
-X-Received: by 10.14.210.8 with SMTP id t8mr57228981eeo.35.1363676120340;
-	Mon, 18 Mar 2013 23:55:20 -0700 (PDT)
+	bh=HfJb+VDA0Jghq8whZviANMzxYfpq3erK8I99Ad7GGUA=;
+	b=uF7IeqCLFqlTxhwNTwMVA2prgb6+VaPwtTblxuRtw7lPMuu5QPyVqzIPaYLegGXlcE
+	TBNRjPMU4lGaAQeL/9TfX8w3dqV/l7qYNK3JSvFhd1mo34mVP3zdvQJWqKSVQasWRZ2v
+	Tdd8rnTszh2QlaiaaYSPn5GUhLw+9U2R/facoaX043BnbKdeHTdWUQaYmirQiqyo8gFN
+	VS6pJ25DoCONcBFzAfG7Nnm3LBD5zOMfMC4YBVST527DAhNLbNYd2I0d+tMyj5dbvtN3
+	Bazv3o6AksJ9ALT4NnR+T5zP5cdwVyQkw2F0oQ7ZpGPob/xhvBZrhKdsG02h0iy7rxus
+	r6DA==
+X-Received: by 10.14.220.135 with SMTP id o7mr57694202eep.3.1363676255073;
+	Mon, 18 Mar 2013 23:57:35 -0700 (PDT)
 Received: from debian.x201.phnet ([217.193.148.98])
-	by mx.google.com with ESMTPS id t4sm31231637eel.0.2013.03.18.23.55.19
+	by mx.google.com with ESMTPS id t4sm31239666eel.0.2013.03.18.23.57.34
 	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Mon, 18 Mar 2013 23:55:19 -0700 (PDT)
-Message-ID: <51480BD4.8050507@gmail.com>
-Date: Tue, 19 Mar 2013 07:55:16 +0100
+	Mon, 18 Mar 2013 23:57:34 -0700 (PDT)
+Message-ID: <51480C5B.6080002@gmail.com>
+Date: Tue, 19 Mar 2013 07:57:31 +0100
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
 	rv:10.0.12) Gecko/20130116 Icedove/10.0.12
 MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [4/4] [PATCH] incorrect calculation of radius in
-	circular_progress.
-References: <8469205.Z2B8CHPVqt@icedphoenix>
-In-Reply-To: <8469205.Z2B8CHPVqt@icedphoenix>
+Subject: Re: [3/4] [PATCH] start angle (option of circular_progress) is
+	measured in unusual quantities
+References: <1777262.HjMq9z6GjJ@icedphoenix>
+In-Reply-To: <1777262.HjMq9z6GjJ@icedphoenix>
 X-Enigmail-Version: 1.4.1
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="------------enigF8EEFD8AB9EFE8723BA9CD33"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
-X-Received-From: 74.125.83.52
+	boundary="------------enigB94AA7A7675C275A58234050"
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4013:c01::229
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -60,25 +61,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 19 Mar 2013 06:55:24 -0000
+X-List-Received-Date: Tue, 19 Mar 2013 06:57:39 -0000
 
 This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigF8EEFD8AB9EFE8723BA9CD33
+--------------enigB94AA7A7675C275A58234050
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On 13.03.2013 11:53, Vladimir Testov wrote:
+On 13.03.2013 11:52, Vladimir Testov wrote:
 
-> +  int min =3D width;
-> +  if (height < min) {
-> +    min =3D height;
-> +  }
+> In current state, start angle is measured in "parrots", where 1 "parrot=
+" =3D 1 /=20
+> 256 of full circle.
+>=20
+> With simple patch we can set start angle in degrees (which makes no dif=
+ference=20
+> for the program, but makes configuration to be more user-friendly)
+>=20
+>=20
+> theme.txt:
+>=20
+> before:
+>     start_angle =3D -64
+> after:
+>     start_angle =3D -90
+>=20
+> nothing else is affected
+>=20
+>=20
 
-Please avoid using variables like max/min which can easily conflict with
-macros defined on some systems
+This breaks backward compatibility with already existing themes.
+
+>=20
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
 
---------------enigF8EEFD8AB9EFE8723BA9CD33
+
+
+--------------enigB94AA7A7675C275A58234050
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -87,10 +111,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.12 (GNU/Linux)
 Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-iF4EAREKAAYFAlFIC9QACgkQNak7dOguQgmMyAEAhpTCAMDrdojFAbH47LEubtd4
-Rqo/1ccLgwj+6aQSG7MBALcvoYMITVtYIv4xsGwdTECQHHTwuBSRrFIHo1Ar93QO
-=hpwX
+iF4EAREKAAYFAlFIDFsACgkQNak7dOguQglFxgD/Rva5Y7lQP0YtDIR8hOOY0JsE
+eC+GdNMDImtlqZB6UYIA/iSdCMcDXG85etDuBWHa+vK6GlGny3eZaLYKuEpTOZjK
+=/GZr
 -----END PGP SIGNATURE-----
 
---------------enigF8EEFD8AB9EFE8723BA9CD33--
+--------------enigB94AA7A7675C275A58234050--
 
