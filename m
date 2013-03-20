@@ -1,56 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UHqYV-0003Ug-0I
-	for mharc-grub-devel@gnu.org; Tue, 19 Mar 2013 03:01:55 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:51477)
+	id 1UIDec-00048z-DH
+	for mharc-grub-devel@gnu.org; Wed, 20 Mar 2013 03:41:46 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:59058)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1UHqYS-0003UW-EA
-	for grub-devel@gnu.org; Tue, 19 Mar 2013 03:01:53 -0400
+	(envelope-from <vladimir.testov@rosalab.ru>) id 1UIDea-00048h-9L
+	for grub-devel@gnu.org; Wed, 20 Mar 2013 03:41:45 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1UHqYR-0008Rz-3f
-	for grub-devel@gnu.org; Tue, 19 Mar 2013 03:01:52 -0400
-Received: from mail-ea0-x229.google.com ([2a00:1450:4013:c01::229]:46625)
+	(envelope-from <vladimir.testov@rosalab.ru>) id 1UIDeY-0002I3-Tl
+	for grub-devel@gnu.org; Wed, 20 Mar 2013 03:41:44 -0400
+Received: from collab.rosalab.ru ([217.199.216.181]:35417)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1UHqYQ-0008R0-SS
-	for grub-devel@gnu.org; Tue, 19 Mar 2013 03:01:51 -0400
-Received: by mail-ea0-f169.google.com with SMTP id z7so56093eaf.14
-	for <grub-devel@gnu.org>; Tue, 19 Mar 2013 00:01:50 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=x-received:message-id:date:from:user-agent:mime-version:to:subject
-	:references:in-reply-to:x-enigmail-version:content-type;
-	bh=91g6VL9bAKWdcGXqP2V5pz3bhL0+SiJN26VHJt++tXc=;
-	b=GG3z33EcGJsztNHHa0wotD4RoPs5sktfdhS8Ct8aFwj7jqZtF+leqs4m4kg9tFz2my
-	DBIPQUArt5U1Hefag2/3UQxLO4AWcZ6NNzVy1xkwrGK6R9sdtcGS5IkDMXjAFrw6TScF
-	s/KDWgZyM6uoau7qntGn/Y1q4JgEe8ea3qn9X/IRQk02MWQoeTNntKW2N3USnz/PF41n
-	BzVyItJnjzhNMtxO1U/ZEoSkWnv75i9yubmcNB5MSR07qh1jpisjhuDNPgsqJd5BWnO6
-	KKGKCnXi4clYj5Et5/MCS31igRpko4OnZ8RAeZt05vebktlSubl+UHgzr0SOV8GFUjRj
-	tjJQ==
-X-Received: by 10.14.0.135 with SMTP id 7mr56988959eeb.5.1363676510075;
-	Tue, 19 Mar 2013 00:01:50 -0700 (PDT)
-Received: from debian.x201.phnet ([217.193.148.98])
-	by mx.google.com with ESMTPS id z45sm31236444eeu.10.2013.03.19.00.01.49
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Tue, 19 Mar 2013 00:01:49 -0700 (PDT)
-Message-ID: <51480D5A.7010705@gmail.com>
-Date: Tue, 19 Mar 2013 08:01:46 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:10.0.12) Gecko/20130116 Icedove/10.0.12
+	(envelope-from <vladimir.testov@rosalab.ru>) id 1UIDeY-0002HW-Mj
+	for grub-devel@gnu.org; Wed, 20 Mar 2013 03:41:42 -0400
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by collab.rosalab.ru (Postfix) with ESMTP id 3A29829C31A
+	for <grub-devel@gnu.org>; Wed, 20 Mar 2013 11:41:40 +0400 (MSK)
+X-Virus-Scanned: amavisd-new at rosalab.ru
+Received: from collab.rosalab.ru ([127.0.0.1])
+	by localhost (collab.rosalab.ru [127.0.0.1]) (amavisd-new, port 10024)
+	with ESMTP id 6Ca+4DzlxpqC for <grub-devel@gnu.org>;
+	Wed, 20 Mar 2013 11:41:39 +0400 (MSK)
+Received: from icedphoenix.localnet (unknown [10.168.1.56])
+	by collab.rosalab.ru (Postfix) with ESMTPSA id 7B98A29C318
+	for <grub-devel@gnu.org>; Wed, 20 Mar 2013 11:41:39 +0400 (MSK)
+From: Vladimir Testov <vladimir.testov@rosalab.ru>
+To: grub-devel@gnu.org
+Subject: Re: [3/4] [PATCH] start angle (option of circular_progress)
+Date: Wed, 20 Mar 2013 11:41:39 +0400
+Message-ID: <4304399.fJKCCsUPOJ@icedphoenix>
+User-Agent: KMail/4.9.4 (Linux/3.5.0-23-generic; KDE/4.9.4; x86_64; ; )
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [3/4] [PATCH] start angle (option of circular_progress) is
-	measured in unusual quantities
-References: <1777262.HjMq9z6GjJ@icedphoenix>
-	<20130315205208.43080e84@opensuse.site>
-	<20130315175655.GC1271@csclub.uwaterloo.ca>
-In-Reply-To: <20130315175655.GC1271@csclub.uwaterloo.ca>
-X-Enigmail-Version: 1.4.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig3D6575B50EC83FF4F59407E5"
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4013:c01::229
+Content-Type: multipart/mixed; boundary="nextPart1629705.lgW03y7n4I"
+Content-Transfer-Encoding: 7Bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
+X-Received-From: 217.199.216.181
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,65 +46,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 19 Mar 2013 07:01:53 -0000
+X-List-Received-Date: Wed, 20 Mar 2013 07:41:45 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig3D6575B50EC83FF4F59407E5
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+This is a multi-part message in MIME format.
 
-On 15.03.2013 18:56, Lennart Sorensen wrote:
+--nextPart1629705.lgW03y7n4I
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/plain; charset="us-ascii"
 
-> On Fri, Mar 15, 2013 at 08:52:08PM +0400, Andrey Borzenkov wrote:
->> =D0=92 Wed, 13 Mar 2013 14:52:13 +0400
->> Vladimir Testov <vladimir.testov@rosalab.ru> =D0=BF=D0=B8=D1=88=D0=B5=D1=
-=82:
->>
->>> In current state, start angle is measured in "parrots", where 1 "parr=
-ot" =3D 1 /=20
->>> 256 of full circle.
->>>
->>> With simple patch we can set start angle in degrees (which makes no d=
-ifference=20
->>> for the program, but makes configuration to be more user-friendly)
->>>
->>
->> This has compatibility issue and probably cannot be done without
->> introducing theme file format version.
->>
->> What about adding new parameter name instead (although start_angle_ang=
-le
->> looks rather silly)?
->=20
-> start_angle_degrees?
->=20
-> Could have start_angle_radians too (although it would need floating
-> point to be useful).
+new option: start_angle_degrees
 
-GRUB doesn't use floats at all as it would decrease compatibility and
-brings nothing useful to us.
+maybe like that? :)
 
->=20
-> Could even have start_angle_gradians
->=20
+-- 
+With best regards,
+_______________________________
+Vladimir Testov, ROSA Laboratory.
+www.rosalab.ru
+--nextPart1629705.lgW03y7n4I
+Content-Disposition: attachment; filename="grub-2.00-parrots-to-degrees.patch"
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/x-patch; charset="UTF-8"; name="grub-2.00-parrots-to-degrees.patch"
 
-This would be featuritus
+diff -Naur grub-2.00/grub-core/gfxmenu/gui_circular_progress.c grub-new2/grub-core/gfxmenu/gui_circular_progress.c
+--- grub-2.00/grub-core/gfxmenu/gui_circular_progress.c	2010-12-01 17:45:43.000000000 +0300
++++ grub-new2/grub-core/gfxmenu/gui_circular_progress.c	2013-03-20 09:38:55.919520096 +0400
+@@ -235,6 +235,10 @@
+     {
+       self->start_angle = grub_strtol (value, 0, 10);
+     }
++  else if (grub_strcmp (name, "start_angle_degrees") == 0)
++    {
++      self->start_angle = grub_strtol (value, 0, 10) * 64 / 90;
++    }
+   else if (grub_strcmp (name, "ticks_disappear") == 0)
+     {
+       self->ticks_disappear = grub_strcmp (value, "false") != 0;
 
+--nextPart1629705.lgW03y7n4I--
 
-
---------------enig3D6575B50EC83FF4F59407E5
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.12 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iF4EAREKAAYFAlFIDVoACgkQNak7dOguQglrWgD+LcS7Ox752H6h7UMCdmLAGbJ9
-JsHu3vifDDDJRQBw7h8A/RimYb3ozoGqky3MUaEF9KE6eGabyxE6y7okDGWvFyNY
-=yPJD
------END PGP SIGNATURE-----
-
---------------enig3D6575B50EC83FF4F59407E5--
 
