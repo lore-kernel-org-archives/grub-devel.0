@@ -1,28 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UIKCO-0008Ur-0v
-	for mharc-grub-devel@gnu.org; Wed, 20 Mar 2013 10:41:04 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:38987)
+	id 1UIj1F-00060R-0w
+	for mharc-grub-devel@gnu.org; Thu, 21 Mar 2013 13:11:13 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:36113)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <psusi@iriserv.iradimed.com>) id 1UIKCF-0008Mi-UY
-	for grub-devel@gnu.org; Wed, 20 Mar 2013 10:41:02 -0400
+	(envelope-from <vladimir.testov@rosalab.ru>) id 1UIj1A-0005yq-03
+	for grub-devel@gnu.org; Thu, 21 Mar 2013 13:11:11 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <psusi@iriserv.iradimed.com>) id 1UIKCC-0003th-IG
-	for grub-devel@gnu.org; Wed, 20 Mar 2013 10:40:55 -0400
-Received: from rrcs-67-78-168-186.se.biz.rr.com ([67.78.168.186]:55723
-	helo=iriserv.iradimed.com) by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <psusi@iriserv.iradimed.com>) id 1UIKCC-0003om-D5
-	for grub-devel@gnu.org; Wed, 20 Mar 2013 10:40:52 -0400
-Received: by iriserv.iradimed.com (Postfix, from userid 1000)
-	id 00AA942DD2; Wed, 20 Mar 2013 10:15:58 -0400 (EDT)
-From: Phillip Susi <psusi@ubuntu.com>
+	(envelope-from <vladimir.testov@rosalab.ru>) id 1UIj18-0006TP-90
+	for grub-devel@gnu.org; Thu, 21 Mar 2013 13:11:07 -0400
+Received: from collab.rosalab.ru ([217.199.216.181]:56742)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <vladimir.testov@rosalab.ru>) id 1UIj18-0006Sg-31
+	for grub-devel@gnu.org; Thu, 21 Mar 2013 13:11:06 -0400
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by collab.rosalab.ru (Postfix) with ESMTP id BCD6429C358
+	for <grub-devel@gnu.org>; Thu, 21 Mar 2013 21:11:03 +0400 (MSK)
+X-Virus-Scanned: amavisd-new at rosalab.ru
+Received: from collab.rosalab.ru ([127.0.0.1])
+	by localhost (collab.rosalab.ru [127.0.0.1]) (amavisd-new, port 10024)
+	with ESMTP id txk6Bg6TJeGI for <grub-devel@gnu.org>;
+	Thu, 21 Mar 2013 21:11:03 +0400 (MSK)
+Received: from icedphoenix.localnet (unknown [10.168.1.56])
+	by collab.rosalab.ru (Postfix) with ESMTPSA id 0986429C356
+	for <grub-devel@gnu.org>; Thu, 21 Mar 2013 21:11:03 +0400 (MSK)
+From: Vladimir Testov <vladimir.testov@rosalab.ru>
 To: grub-devel@gnu.org
-Subject: Do not use O_SYNC
-In-Reply-To: <511D4CAE.1060403@ubuntu.com>
-Message-Id: <20130320141559.00AA942DD2@iriserv.iradimed.com>
-Date: Wed, 20 Mar 2013 10:15:58 -0400 (EDT)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 67.78.168.186
-Cc: phcoder@gmail.com
+Subject: [PATCH] seems to be missed grub_free (new one)
+Date: Thu, 21 Mar 2013 21:11:01 +0400
+Message-ID: <3801414.WI2NbnSuZA@icedphoenix>
+User-Agent: KMail/4.9.5 (Linux/3.5.0-26-generic; KDE/4.9.5; x86_64; ; )
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="nextPart4373719.6f8Cxf2oxp"
+Content-Transfer-Encoding: 7Bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
+X-Received-From: 217.199.216.181
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -35,30 +46,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 20 Mar 2013 14:41:02 -0000
+X-List-Received-Date: Thu, 21 Mar 2013 17:11:11 -0000
 
-revno: 164
-committer: Phillip Susi <psusi@ubuntu.com>
-branch nick: raring
-timestamp: Wed 2013-03-20 10:00:03 -0400
-message:
-  Do not use O_SYNC
+This is a multi-part message in MIME format.
 
-  The disk was being opened with O_SYNC, and written to one sector
-  at a time.  This has a huge time penalty, causing at least one
-  revolution of the disk per sector written.
-diff:
-=== modified file 'grub-core/kern/emu/hostdisk.c'
---- grub-core/kern/emu/hostdisk.c       2012-09-27 16:16:51 +0000
-+++ grub-core/kern/emu/hostdisk.c       2013-03-20 14:00:03 +0000
-@@ -848,9 +848,6 @@
- #ifdef O_LARGEFILE
-   flags |= O_LARGEFILE;
- #endif
--#ifdef O_SYNC
--  flags |= O_SYNC;
--#endif
- #ifdef O_FSYNC
-   flags |= O_FSYNC;
- #endif
+--nextPart4373719.6f8Cxf2oxp
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/plain; charset="us-ascii"
+
+This time grub is building with this patch and I've rechecked twice.
+
+In the nearby function grub_free is present in similar case.
+-- 
+With best regards,
+_______________________________
+Vladimir Testov, ROSA Laboratory.
+www.rosalab.ru
+--nextPart4373719.6f8Cxf2oxp
+Content-Disposition: attachment; filename="grub-2.00-missed-grub-free.patch"
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/x-patch; charset="UTF-8"; name="grub-2.00-missed-grub-free.patch"
+
+diff -Naur grub-2.00/grub-core/gfxmenu/font.c grub-new2/grub-core/gfxmenu/font.c
+--- grub-2.00/grub-core/gfxmenu/font.c	2012-03-27 18:29:43.000000000 +0400
++++ grub-new2/grub-core/gfxmenu/font.c	2013-03-21 20:38:10.716362935 +0400
+@@ -104,6 +104,7 @@
+ 
+       grub_free (glyph.combining);
+     }
++  grub_free (logical);
+ 
+   return width;
+ }
+
+--nextPart4373719.6f8Cxf2oxp--
+
 
