@@ -1,44 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UJoIM-0002bb-Ge
-	for mharc-grub-devel@gnu.org; Sun, 24 Mar 2013 13:01:22 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:48925)
+	id 1UJoIh-0002tA-O4
+	for mharc-grub-devel@gnu.org; Sun, 24 Mar 2013 13:01:43 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:49066)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1UJoID-0002YS-Ok
-	for grub-devel@gnu.org; Sun, 24 Mar 2013 13:01:21 -0400
+	(envelope-from <leif.lindholm@linaro.org>) id 1UJoIX-0002s8-0N
+	for grub-devel@gnu.org; Sun, 24 Mar 2013 13:01:42 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1UJoIB-0001rY-4K
-	for grub-devel@gnu.org; Sun, 24 Mar 2013 13:01:13 -0400
-Received: from mail-ie0-x22d.google.com ([2607:f8b0:4001:c03::22d]:34374)
+	(envelope-from <leif.lindholm@linaro.org>) id 1UJoIH-0001wJ-7R
+	for grub-devel@gnu.org; Sun, 24 Mar 2013 13:01:32 -0400
+Received: from mail-ie0-x235.google.com ([2607:f8b0:4001:c03::235]:52484)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1UJoIB-0001rR-0s
-	for grub-devel@gnu.org; Sun, 24 Mar 2013 13:01:11 -0400
-Received: by mail-ie0-f173.google.com with SMTP id 9so6574258iec.4
-	for <grub-devel@gnu.org>; Sun, 24 Mar 2013 10:01:10 -0700 (PDT)
+	(envelope-from <leif.lindholm@linaro.org>) id 1UJoIG-0001w8-WF
+	for grub-devel@gnu.org; Sun, 24 Mar 2013 13:01:17 -0400
+Received: by mail-ie0-f181.google.com with SMTP id 17so6510250iea.26
+	for <grub-devel@gnu.org>; Sun, 24 Mar 2013 10:01:16 -0700 (PDT)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=google.com; s=20120113;
 	h=mime-version:x-received:date:message-id:subject:from:to
 	:content-type:x-gm-message-state;
-	bh=10Todxo5fczcsDJQknuV3JzY/eaCzWCaBGK8tbk0UG0=;
-	b=Ro4vQYqY6Bmv3b9DFTYISjMWa0vWmHkCpgQqexWBlGVvla8lqJevoUoy3dSplPdey+
-	NKFliOvc8zocpVU3Xffn9UYuHTJis0lrAY/+UAobjrLcC9hteSnET2P3fnkjOuDJQDAt
-	R2FZvSV3D1ByYhrBRTO+TwtnNw+85OOvC2UcEVvvqV4ITrFXoL9S79+veWuPlBM2yWiY
-	xdlEtx1rLheaXGHZsVXHqjpG4NYTIuXur/EduRTBX9kPCyq5fLYRkQv0I3gVHagYS6ue
-	he/Sch0oNHVTmOdb6SRHAcVzSX8Dg9DFK+U4YYc/9W0/mdVvavKKcC4AEZouoSDm4KCq
-	+BkQ==
+	bh=ao3/PpmMpCN/XEiDBg46bWeQ28qwwdyDfSxKqJP91uo=;
+	b=isaMMA6ZJbnyUqK85yfo/Gz5wQddF53PV+vWW/DaWzYCJJ6oOZzOlVw2/oU4prCxQA
+	iTT+JKkrR1xwcUX+tHlbQmcogJVO+oo0XoqPsk08UwxuBK6mxw9dcviHI1/0fzoG5RC1
+	TwwMMJzDFzlfdBzbKcfB1LxIvZ1PNRw2245TEpczGhvmR8kROdlhMuedyNHIIoLAzs9G
+	XeVJedH72dvOkfAkJsFvx+Sq8fVRlmnsamO5Z7OUiEwo22jnyAXWpJG72IMhMJQuMX3w
+	HW/SVNW1n8kASgKiEIkYcJyxBZGy5LX6tgISGK1WmkFh3qeWwq6jMQIndoRITWJzZsdy
+	9FAw==
 MIME-Version: 1.0
-X-Received: by 10.50.216.168 with SMTP id or8mr9419503igc.83.1364144470071;
-	Sun, 24 Mar 2013 10:01:10 -0700 (PDT)
-Received: by 10.64.73.138 with HTTP; Sun, 24 Mar 2013 10:01:09 -0700 (PDT)
-Date: Sun, 24 Mar 2013 17:01:09 +0000
-Message-ID: <CAF7UmSxFmShLpqwyZTx7sPYzD-Qw+6T-eMmAcskGGPMHW+3_HA@mail.gmail.com>
-Subject: [PATCH 0/7] add support for ARMv7
+X-Received: by 10.50.6.3 with SMTP id w3mr9339232igw.76.1364144476448; Sun, 24
+	Mar 2013 10:01:16 -0700 (PDT)
+Received: by 10.64.73.138 with HTTP; Sun, 24 Mar 2013 10:01:16 -0700 (PDT)
+Date: Sun, 24 Mar 2013 17:01:16 +0000
+Message-ID: <CAF7UmSxYa_oLCHHUic9hFBDZoB4MMgaJAhBvHnCaxwur5dJGrw@mail.gmail.com>
+Subject: [PATCH 1/7] ARM/U-Boot basic build system additions
 From: Leif Lindholm <leif.lindholm@linaro.org>
 To: grub-devel@gnu.org
-Content-Type: text/plain; charset=ISO-8859-1
-X-Gm-Message-State: ALoCoQkOdPZRRvYqSPPKKtEVPiRsWxOhdY/alXBw9WkMpoyCPxdJTlbBHPVmlHcIrLYxA8AGQ67h
+Content-Type: multipart/mixed; boundary=047d7bdc166ef1126404d8aea223
+X-Gm-Message-State: ALoCoQl0AD7Lemf6MGymuVYfJ6zaznDguKZiPgIThaFmYqmwkucEUxKj1xkDS6QZQKi4W7fWxQDb
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2607:f8b0:4001:c03::22d
+X-Received-From: 2607:f8b0:4001:c03::235
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -51,61 +51,111 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 24 Mar 2013 17:01:21 -0000
+X-List-Received-Date: Sun, 24 Mar 2013 17:01:42 -0000
 
-Hi,
+--047d7bdc166ef1126404d8aea223
+Content-Type: text/plain; charset=ISO-8859-1
 
-This is the evolution of the patches I submitted as an RFC at the end
-of last year. Since then, I have been seconded into the Linaro
-organisation - which required another contribution agreement to be
-signed... Since the paperwork dragged out a bit, I actually got the
-port to ARMv7 UEFI working in the meantime. Therefore I am including a
-separate patch for that as the last one in the series (seems silly to
-not send it when I have it, but I don't want it to distract from the
-primary port which is to U-Boot).
 
-U-Boot port contains a few less strange hacks than in previous
-submissions, although a new one has appeared in the form of
-get_real_bss_start () - for information as to why, have a look at
-https://bugs.launchpad.net/binutils-linaro/+bug/1157906.
 
-Known limitations for U-Boot port:
-- Statically linked to 0x08000000 (validated functional on Samsung
-Arndale with changing the hardcoded values)
-- Based on the U-Boot API, so will only work on U-Boot with the API enabled.
-- U-Boot API does not provide a write capable block interface, so
-filesystems are read-only.
-- Network support has not been implemented.
+--047d7bdc166ef1126404d8aea223
+Content-Type: application/octet-stream; 
+	name="0001-arm-uboot-build-support.patch"
+Content-Disposition: attachment; 
+	filename="0001-arm-uboot-build-support.patch"
+Content-Transfer-Encoding: base64
+X-Attachment-Id: f_heofnk270
 
-Known limitations for UEFI port:
-- Requires at least edk2 revision 14163 in order to run on debug
-builds of UEFI -
-http://comments.gmane.org/gmane.comp.bios.tianocore.scm/633
-- Kernel booting so far validated successfully on Samsung Arndale only.
-- Network support has not been tested.
-
-The patch split is somewhat arbitrary; since patches 1-6 are all
-required in order to build something useful, the split is more along
-the lines of "what might make sense to review together":
-0001 - ARM/Uboot build support
-0002 - ARMv7 architecture support for GRUB
-0003 - U-Boot platform support for GRUB
-0004 - ARMv7-specific support for U-Boot platforms
-0005 - libfdt: imports libfdt and builds it as a module (called
-"fdt"). Required for Linux loader.
-0006 - linux loader (shared between U-Boot/UEFI platforms)
-0007 - ARMv7 support for EFI platforms.
-
-Documentation can be found at
-https://wiki.linaro.org/LEG/Engineering/Kernel/GRUB, although the EFI
-documentation is almost nonexistent (this will be improved
-today/tomorrow).
-
-No ChangeLog entries included, since I wasn't certain in what logical
-grouping you'd like the patches in, Vladimir.
-
-(Almost) any feedback appreciated.
-
-/
-    Leif
+PT09IG1vZGlmaWVkIGZpbGUgJ2NvbmYvTWFrZWZpbGUuY29tbW9uJwotLS0gY29uZi9NYWtlZmls
+ZS5jb21tb24JMjAxMy0wMy0wMyAxNDo1NzozMCArMDAwMAorKysgY29uZi9NYWtlZmlsZS5jb21t
+b24JMjAxMy0wMy0yNCAxMTowMDoyOSArMDAwMApAQCAtMzcsNiArMzcsMTMgQEAKICAgQ0ZMQUdT
+X1BMQVRGT1JNICs9IC1tbm8tYXBwLXJlZ3MKICAgTERGTEFHU19QTEFURk9STSA9IC1XbCwtbWVs
+ZjY0X3NwYXJjIC1tbm8tcmVsYXgKIGVuZGlmCitpZiBDT05EX2FybQorIyBJbWFnZSBlbnRyeSBw
+b2ludCBhbHdheXMgaW4gQVJNIChBMzIpIHN0YXRlIC0gZW5zdXJlIHByb3BlciBmdW5jdGlvbmFs
+aXR5IGlmCisjIHRoZSByZXN0IGlzIGJ1aWx0IGZvciB0aGUgVGh1bWIgKFQzMikgc3RhdGUuCisg
+IENGTEFHU19QTEFURk9STSArPSAtbXRodW1iLWludGVyd29yayAtbW5vLXVuYWxpZ25lZC1hY2Nl
+c3MgLW1sb25nLWNhbGxzCisgIENDQVNGTEFHU19QTEFURk9STSA9IC1XYSwtbWltcGxpY2l0LWl0
+PXRodW1iCisgIExERkxBR1NfUExBVEZPUk0gPSAtV2wsLS13cmFwPV9fY2xlYXJfY2FjaGUKK2Vu
+ZGlmCiAKICMgT3RoZXIgb3B0aW9ucwogCgo9PT0gbW9kaWZpZWQgZmlsZSAnY29uZmlndXJlLmFj
+JwotLS0gY29uZmlndXJlLmFjCTIwMTMtMDMtMTkgMTk6MjU6MDkgKzAwMDAKKysrIGNvbmZpZ3Vy
+ZS5hYwkyMDEzLTAzLTI0IDExOjAwOjI5ICswMDAwCkBAIC05NCw2ICs5NCw5IEBACiAgICAgICAg
+ICAgICAgICAgdGFyZ2V0X2NwdT1taXBzOwogCQltYWNoaW5lX0NQUEZMQUdTPSIkbWFjaGluZV9D
+UFBGTEFHUyAtREdSVUJfQ1BVX01JUFM9MSI7CiAJCTs7CisgIGFybSopCisJCXRhcmdldF9jcHU9
+YXJtOworCQk7OwogZXNhYwogCiAjIFNwZWNpZnkgdGhlIHBsYXRmb3JtIChzdWNoIGFzIGZpcm13
+YXJlKS4KQEAgLTExNCw2ICsxMTcsNyBAQAogICAgIG1pcHNlbC0qKSBwbGF0Zm9ybT1sb29uZ3Nv
+biA7OwogICAgIG1pcHMtKikgcGxhdGZvcm09YXJjIDs7CiAgICAgaWE2NC0qKSBwbGF0Zm9ybT1l
+ZmkgOzsKKyAgICBhcm0tKikgcGxhdGZvcm09dWJvb3QgOzsKICAgICAqKSBBQ19NU0dfRVJST1Io
+W3Vuc3VwcG9ydGVkIENQVTogIiR0YXJnZXRfY3B1Il0pIDs7CiAgIGVzYWMKIGVsc2UKQEAgLTE0
+OCw2ICsxNTIsNyBAQAogICBtaXBzZWwteWVlbG9vbmcpIHBsYXRmb3JtPWxvb25nc29uIDs7CiAg
+IG1pcHNlbC1mdWxvb25nKSBwbGF0Zm9ybT1sb29uZ3NvbiA7OwogICBtaXBzZWwtbG9vbmdzb24p
+IDs7CisgIGFybS11Ym9vdCkgOzsKICAgKi1lbXUpIDs7CiAgICopIEFDX01TR19FUlJPUihbcGxh
+dGZvcm0gIiRwbGF0Zm9ybSIgaXMgbm90IHN1cHBvcnRlZCBmb3IgdGFyZ2V0IENQVSAiJHRhcmdl
+dF9jcHUiXSkgOzsKIGVzYWMKQEAgLTE3OSw2ICsxODQsNyBAQAogICBtdWx0aWJvb3QpCW1hY2hp
+bmVfQ1BQRkxBR1M9IiRtYWNoaW5lX0NQUEZMQUdTIC1ER1JVQl9NQUNISU5FX01VTFRJQk9PVD0x
+IiA7OwogICBlZmkpCQltYWNoaW5lX0NQUEZMQUdTPSIkbWFjaGluZV9DUFBGTEFHUyAtREdSVUJf
+TUFDSElORV9FRkk9MSIgOzsKICAgaWVlZTEyNzUpCW1hY2hpbmVfQ1BQRkxBR1M9IiRtYWNoaW5l
+X0NQUEZMQUdTIC1ER1JVQl9NQUNISU5FX0lFRUUxMjc1PTEiIDs7CisgIHVib290KQltYWNoaW5l
+X0NQUEZMQUdTPSIkbWFjaGluZV9DUFBGTEFHUyAtREdSVUJfTUFDSElORV9VQk9PVD0xIiA7Owog
+ICBxZW11KQkJbWFjaGluZV9DUFBGTEFHUz0iJG1hY2hpbmVfQ1BQRkxBR1MgLURHUlVCX01BQ0hJ
+TkVfUUVNVT0xIiA7OwogICBwYykJCW1hY2hpbmVfQ1BQRkxBR1M9IiRtYWNoaW5lX0NQUEZMQUdT
+IC1ER1JVQl9NQUNISU5FX1BDQklPUz0xIiA7OwogICBlbXUpCQltYWNoaW5lX0NQUEZMQUdTPSIk
+bWFjaGluZV9DUFBGTEFHUyAtREdSVUJfTUFDSElORV9FTVU9MSIgOzsKQEAgLTE4Nyw2ICsxOTMs
+NyBAQAogICBhcmMpCW1hY2hpbmVfQ1BQRkxBR1M9IiRtYWNoaW5lX0NQUEZMQUdTIC1ER1JVQl9N
+QUNISU5FX0FSQz0xIiA7OwogZXNhYwogY2FzZSAiJHRhcmdldF9jcHUiIGluCisgIGFybSkgICAg
+ICAJbWFjaGluZV9DUFBGTEFHUz0iJG1hY2hpbmVfQ1BQRkxBR1MgLURHUlVCX01BQ0hJTkVfQVJN
+PTEiIDs7CiAgIG1pcHMgfG1pcHNlbCkgICAgICAJbWFjaGluZV9DUFBGTEFHUz0iJG1hY2hpbmVf
+Q1BQRkxBR1MgLURHUlVCX01BQ0hJTkVfTUlQUz0xIiA7OwogICBzcGFyYzY0KSAgICAgIG1hY2hp
+bmVfQ1BQRkxBR1M9IiRtYWNoaW5lX0NQUEZMQUdTIC1ER1JVQl9NQUNISU5FX1NQQVJDNjQ9MSIg
+OzsKIGVzYWMKQEAgLTExNTAsNiArMTE1Nyw4IEBACiBBTV9DT05ESVRJT05BTChbQ09ORF9taXBz
+XSwgW3Rlc3QgeCR0YXJnZXRfY3B1ID0geG1pcHMgLW8geCR0YXJnZXRfY3B1ID0geG1pcHNlbF0p
+CiBBTV9DT05ESVRJT05BTChbQ09ORF9taXBzZWxdLCBbdGVzdCB4JHRhcmdldF9jcHUgPSB4bWlw
+c2VsXSkKIEFNX0NPTkRJVElPTkFMKFtDT05EX21pcHNlYl0sIFt0ZXN0IHgkdGFyZ2V0X2NwdSA9
+IHhtaXBzXSkKK0FNX0NPTkRJVElPTkFMKFtDT05EX2FybV0sIFt0ZXN0IHgkdGFyZ2V0X2NwdSA9
+IHhhcm0gXSkKK0FNX0NPTkRJVElPTkFMKFtDT05EX2FybV91Ym9vdF0sIFt0ZXN0IHgkdGFyZ2V0
+X2NwdSA9IHhhcm0gLWEgeCRwbGF0Zm9ybSA9IHh1Ym9vdF0pCiAKIEFNX0NPTkRJVElPTkFMKFtD
+T05EX0hPU1RfSFVSRF0sIFt0ZXN0IHgkaG9zdF9rZXJuZWwgPSB4aHVyZF0pCiBBTV9DT05ESVRJ
+T05BTChbQ09ORF9IT1NUX0xJTlVYXSwgW3Rlc3QgeCRob3N0X2tlcm5lbCA9IHhsaW51eF0pCgo9
+PT0gbW9kaWZpZWQgZmlsZSAnZ2VudHBsLnB5JwotLS0gZ2VudHBsLnB5CTIwMTItMDktMTIgMDY6
+Mjc6MjYgKzAwMDAKKysrIGdlbnRwbC5weQkyMDEzLTAzLTI0IDExOjAwOjI5ICswMDAwCkBAIC0y
+Myw3ICsyMyw3IEBACiAgICAgICAgICAgICAgICAgICAgImkzODZfbXVsdGlib290IiwgImkzODZf
+aWVlZTEyNzUiLCAieDg2XzY0X2VmaSIsCiAgICAgICAgICAgICAgICAgICAgIm1pcHNfbG9vbmdz
+b24iLCAic3BhcmM2NF9pZWVlMTI3NSIsCiAgICAgICAgICAgICAgICAgICAgInBvd2VycGNfaWVl
+ZTEyNzUiLCAibWlwc19hcmMiLCAiaWE2NF9lZmkiLAotICAgICAgICAgICAgICAgICAgICJtaXBz
+X3FlbXVfbWlwcyIgXQorICAgICAgICAgICAgICAgICAgICJtaXBzX3FlbXVfbWlwcyIsICJhcm1f
+dWJvb3QiIF0KIAogR1JPVVBTID0ge30KIApAQCAtMzYsMTAgKzM2LDEyIEBACiBHUk9VUFNbIm1p
+cHMiXSAgICAgPSBbICJtaXBzX2xvb25nc29uIiwgIm1pcHNfcWVtdV9taXBzIiwgIm1pcHNfYXJj
+IiBdCiBHUk9VUFNbInNwYXJjNjQiXSAgPSBbICJzcGFyYzY0X2llZWUxMjc1IiBdCiBHUk9VUFNb
+InBvd2VycGMiXSAgPSBbICJwb3dlcnBjX2llZWUxMjc1IiBdCitHUk9VUFNbImFybSJdICAgICAg
+PSBbICJhcm1fdWJvb3QiIF0KIAogIyBHcm91cHMgYmFzZWQgb24gZmlybXdhcmUKIEdST1VQU1si
+ZWZpIl0gID0gWyAiaTM4Nl9lZmkiLCAieDg2XzY0X2VmaSIsICJpYTY0X2VmaSIgXQogR1JPVVBT
+WyJpZWVlMTI3NSJdICAgPSBbICJpMzg2X2llZWUxMjc1IiwgInNwYXJjNjRfaWVlZTEyNzUiLCAi
+cG93ZXJwY19pZWVlMTI3NSIgXQorR1JPVVBTWyJ1Ym9vdCJdID0gWyAiYXJtX3Vib290IiBdCiAK
+ICMgZW11IGlzIGEgc3BlY2lhbCBjYXNlIHNvIG1hbnkgY29yZSBmdW5jdGlvbmFsaXR5IGlzbid0
+IG5lZWRlZCBvbiB0aGlzIHBsYXRmb3JtCiBHUk9VUFNbIm5vZW11Il0gICA9IEdSVUJfUExBVEZP
+Uk1TWzpdOyBHUk9VUFNbIm5vZW11Il0ucmVtb3ZlKCJlbXUiKQpAQCAtNTcsMTAgKzU5LDEzIEBA
+CiBmb3IgaSBpbiBHUk9VUFNbInZpZGVvaW5rZXJuZWwiXTogR1JPVVBTWyJ2aWRlb21vZHVsZXMi
+XS5yZW1vdmUoaSkKIAogIyBTaW1pbGFyIGZvciB0ZXJtaW5mbwotR1JPVVBTWyJ0ZXJtaW5mb2lu
+a2VybmVsIl0gPSBbIm1pcHNfbG9vbmdzb24iLCAibWlwc19hcmMiLCAibWlwc19xZW11X21pcHMi
+IF0gKyBHUk9VUFNbImllZWUxMjc1Il07CitHUk9VUFNbInRlcm1pbmZvaW5rZXJuZWwiXSA9IFsi
+bWlwc19sb29uZ3NvbiIsICJtaXBzX2FyYyIsICJtaXBzX3FlbXVfbWlwcyIgXSArIEdST1VQU1si
+aWVlZTEyNzUiXSArIEdST1VQU1sidWJvb3QiXTsKIEdST1VQU1sidGVybWluZm9tb2R1bGUiXSAg
+ID0gR1JVQl9QTEFURk9STVNbOl07CiBmb3IgaSBpbiBHUk9VUFNbInRlcm1pbmZvaW5rZXJuZWwi
+XTogR1JPVVBTWyJ0ZXJtaW5mb21vZHVsZSJdLnJlbW92ZShpKQogCisjIEZsYXR0ZW5lZCBEZXZp
+Y2UgVHJlZXMgKEZEVCkKK0dST1VQU1siZmR0Il0gPSBbICJhcm1fdWJvb3QiIF0KKwogIyBNaXNj
+ZWxhbmVvdXMgZ3JvdXBzIHNjaGVkdWxkZWQgdG8gZGlzYXBwZWFyIGluIGZ1dHVyZQogR1JPVVBT
+WyJpMzg2X2NvcmVib290X211bHRpYm9vdF9xZW11Il0gPSBbImkzODZfY29yZWJvb3QiLCAiaTM4
+Nl9tdWx0aWJvb3QiLCAiaTM4Nl9xZW11Il0KIEdST1VQU1sibm9wYyJdID0gR1JVQl9QTEFURk9S
+TVNbOl07IEdST1VQU1sibm9wYyJdLnJlbW92ZSgiaTM4Nl9wYyIpCgo9PT0gbW9kaWZpZWQgZmls
+ZSAnZ3J1Yi1jb3JlL01ha2VmaWxlLmNvcmUuZGVmJwotLS0gZ3J1Yi1jb3JlL01ha2VmaWxlLmNv
+cmUuZGVmCTIwMTMtMDMtMjIgMjA6MDE6MjggKzAwMDAKKysrIGdydWItY29yZS9NYWtlZmlsZS5j
+b3JlLmRlZgkyMDEzLTAzLTI0IDExOjAwOjI5ICswMDAwCkBAIC02Niw2ICs2Niw4IEBACiAgIGkz
+ODZfcWVtdV9jcHBmbGFncyAgICAgPSAnLURHUlVCX0JPT1RfTUFDSElORV9MSU5LX0FERFI9JChH
+UlVCX0JPT1RfTUFDSElORV9MSU5LX0FERFIpJzsKICAgZW11X2NmbGFncyA9ICckKENGTEFHU19H
+TlVMSUIpJzsKICAgZW11X2NwcGZsYWdzID0gJyQoQ1BQRkxBR1NfR05VTElCKSc7CisgIGFybV91
+Ym9vdF9sZGZsYWdzICAgICAgID0gJy1XbCwtVHRleHQ9MHgwODAwMDAwMCc7CisgIGFybV91Ym9v
+dF9zdHJpcGZsYWdzICAgID0gJy0tc3RyaXAtdW5uZWVkZWQgLUsgc3RhcnQgLVIgLm5vdGUgLVIg
+LmNvbW1lbnQgLVIgLm5vdGUuZ251LmdvbGQtdmVyc2lvbic7CiAKICAgaTM4Nl9wY19zdGFydHVw
+ID0ga2Vybi9pMzg2L3BjL3N0YXJ0dXAuUzsKICAgaTM4Nl9lZmlfc3RhcnR1cCA9IGtlcm4vaTM4
+Ni9lZmkvc3RhcnR1cC5TOwoK
+--047d7bdc166ef1126404d8aea223--
 
