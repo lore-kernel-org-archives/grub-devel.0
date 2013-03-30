@@ -1,49 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ULyWZ-0004hV-OC
-	for mharc-grub-devel@gnu.org; Sat, 30 Mar 2013 12:20:59 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:55251)
+	id 1ULysc-0001AF-K4
+	for mharc-grub-devel@gnu.org; Sat, 30 Mar 2013 12:43:46 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:58432)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <francescolavra.fl@gmail.com>) id 1ULyWU-0004h6-Pd
-	for grub-devel@gnu.org; Sat, 30 Mar 2013 12:20:59 -0400
+	(envelope-from <phcoder@gmail.com>) id 1ULysU-0001A0-6t
+	for grub-devel@gnu.org; Sat, 30 Mar 2013 12:43:45 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <francescolavra.fl@gmail.com>) id 1ULyWQ-0006VN-J0
-	for grub-devel@gnu.org; Sat, 30 Mar 2013 12:20:54 -0400
-Received: from mail-ee0-f45.google.com ([74.125.83.45]:50117)
+	(envelope-from <phcoder@gmail.com>) id 1ULysQ-0004IK-Q5
+	for grub-devel@gnu.org; Sat, 30 Mar 2013 12:43:38 -0400
+Received: from mail-ea0-x234.google.com ([2a00:1450:4013:c01::234]:62657)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <francescolavra.fl@gmail.com>) id 1ULyWP-0006VB-Uj
-	for grub-devel@gnu.org; Sat, 30 Mar 2013 12:20:50 -0400
-Received: by mail-ee0-f45.google.com with SMTP id b57so583050eek.32
-	for <grub-devel@gnu.org>; Sat, 30 Mar 2013 09:20:49 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1ULysQ-0004ID-JV
+	for grub-devel@gnu.org; Sat, 30 Mar 2013 12:43:34 -0400
+Received: by mail-ea0-f180.google.com with SMTP id d10so554978eaj.11
+	for <grub-devel@gnu.org>; Sat, 30 Mar 2013 09:43:33 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=x-received:message-id:date:from:user-agent:mime-version:to:subject
-	:references:in-reply-to:content-type:content-transfer-encoding;
-	bh=MzgZzglTEAEHPkdSbE3gk4V8Gh7v9T9PlAomZ9Oc6WY=;
-	b=hWyiqbj5kWXpjkMhOjcS00jN7UfDRDczPdxH0tZ9WnAzRSadI92oeyckAJqZMEe+vt
-	9JWTxFZFU+e8W2SxmxjWrYbGf+OvHTuNRKEC9tev8gjMJIN+eSX0Tfh/ghxP+qFKWuje
-	QSzh/kGe6pqiDQV+n7tK6gwn/uMsSryNizvFI+N6qKQZp0uL5ruq7zRk4Ywen+ITFYNr
-	bwbTUwtJbdwXIBdLMibrfrnQWzWLgL2s+uXScNGbWJPxpRtxXk2/+QZYlTIUs0xK8nCG
-	30hH08d9ndysx8Mr4sBavaILzX/xTirhU71MKW7np8n+1z5MGRoFLyEQJ+QZmUxq5/lP
-	cUjw==
-X-Received: by 10.15.43.132 with SMTP id x4mr19535389eev.31.1364660449194;
-	Sat, 30 Mar 2013 09:20:49 -0700 (PDT)
-Received: from [192.168.56.2] ([81.81.226.53])
-	by mx.google.com with ESMTPS id r4sm10711321eeo.12.2013.03.30.09.20.47
+	:references:in-reply-to:x-enigmail-version:content-type;
+	bh=6gtAM/xnM1egjnpwoVfRiKJ5IonJnb6J9yq3ZIbi8Qo=;
+	b=qgA17dbdgCXtgnmgT+wKewdVN+JbZemGpLmBQhMb1gX/sCLxD+QjJ0QV1Df7qRDTql
+	yf+58hvZPI2FPfFf8TFE9xrcJzo8+3MUr49HHGOamnlSqe7ysvaGLzIuIUU+V0J3VDQW
+	nq9t5+XWoC82JoSY/wcWTqyixOzncVXTmrqmotwGLzvvFxKDB9Tr6yZDyxmnBl1tV7Ds
+	EIWii+q8HbjZJD5cqh19fuAhrNHRfbNdKL2iA/QbpR1XbCXmnbGyMjl17CErvEyGpDqw
+	C6/eqghJkxVjj9OZ1WZ2meyWhR+v2sfZZ3mvAmuZtQisSMbhhueldc/cyW5jpelXZoYL
+	jSCg==
+X-Received: by 10.14.109.71 with SMTP id r47mr19607460eeg.25.1364661813170;
+	Sat, 30 Mar 2013 09:43:33 -0700 (PDT)
+Received: from debian.x201.phnet (245-188.1-85.cust.bluewin.ch. [85.1.188.245])
+	by mx.google.com with ESMTPS id n2sm10838201eeo.10.2013.03.30.09.43.31
 	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Sat, 30 Mar 2013 09:20:48 -0700 (PDT)
-Message-ID: <515710E6.6090500@gmail.com>
-Date: Sat, 30 Mar 2013 17:20:54 +0100
-From: Francesco Lavra <francescolavra.fl@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux i686;
-	rv:7.0.1) Gecko/20110929 Thunderbird/7.0.1
+	Sat, 30 Mar 2013 09:43:32 -0700 (PDT)
+Message-ID: <5157162B.604@gmail.com>
+Date: Sat, 30 Mar 2013 17:43:23 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:10.0.12) Gecko/20130116 Icedove/10.0.12
 MIME-Version: 1.0
-To: grub-devel@gnu.org
+To: The development of GNU GRUB <grub-devel@gnu.org>
 Subject: Re: [PATCH 3/7] Initial support for U-Boot platforms
 References: <CAF7UmSxMHnoT6fy7bMoAMxJVta=es2Ona_CfYOghncONg_dA4g@mail.gmail.com>
-In-Reply-To: <CAF7UmSxMHnoT6fy7bMoAMxJVta=es2Ona_CfYOghncONg_dA4g@mail.gmail.com>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
-X-Received-From: 74.125.83.45
+	<515710E6.6090500@gmail.com>
+In-Reply-To: <515710E6.6090500@gmail.com>
+X-Enigmail-Version: 1.4.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig4E2FCB020EEAF11DFB43CB49"
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4013:c01::234
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -56,175 +61,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 30 Mar 2013 16:20:59 -0000
+X-List-Received-Date: Sat, 30 Mar 2013 16:43:45 -0000
 
-Mostly cosmetic comments from my side here...
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig4E2FCB020EEAF11DFB43CB49
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-On 03/24/2013 06:01 PM, Leif Lindholm wrote:
-[...]
-> === added file 'grub-core/disk/uboot/ubootdisk.c'
-> --- grub-core/disk/uboot/ubootdisk.c	1970-01-01 00:00:00 +0000
-> +++ grub-core/disk/uboot/ubootdisk.c	2013-03-24 12:58:23 +0000
-[...]
-> +/*
-> + * uboot_disk_iterate():
-> + *   Itarator over enumerated disk devices.
+On 30.03.2013 17:20, Francesco Lavra wrote:
 
-s/Itarator/Iterator
+> Why not simply call grub_strcpy (*device, tmp)?
 
-[...]
-> === added file 'grub-core/kern/uboot/init.c'
-> --- grub-core/kern/uboot/init.c	1970-01-01 00:00:00 +0000
-> +++ grub-core/kern/uboot/init.c	2013-03-24 12:58:23 +0000
-[...]
-> +/*
-> + * grub_machine_get_bootlocation():
-> + *   Called from kern/main.c, which expects a device name (minus parentheses)
-> + *   and a filesystem path back, if any are known.
-> + *   Any returned values must be pointers to dynamically allocated strings.
-> + */
-> +void
-> +grub_machine_get_bootlocation (char **device, char **path)
-> +{
-> +  char *tmp;
-> +
-> +  tmp = uboot_env_get ("grub_bootdev");
-> +  if (tmp)
-> +    {
-> +      *device = grub_malloc (grub_strlen (tmp) + 1);
-> +      if (*device == NULL)
-> +	return;
-> +      grub_strncpy (*device, tmp, grub_strlen (tmp) + 1);
+Here you should use grub_Strdup actually
 
-Why not simply call grub_strcpy (*device, tmp)?
 
-> +    }
-> +  else
-> +    *device = NULL;
-> +
-> +  tmp = uboot_env_get ("grub_bootpath");
-> +  if (tmp)
-> +    {
-> +      *path = grub_malloc (grub_strlen (tmp) + 1);
-> +      if (*path == NULL)
-> +	return;
-> +      grub_strncpy (*path, tmp, grub_strlen (tmp) + 1);
+--------------enig4E2FCB020EEAF11DFB43CB49
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
-Ditto, grub_strncpy is not needed.
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.12 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-> +    }
-> +  else
-> +    *path = NULL;
-> +}
-> +
-> +void
-> +grub_uboot_fini (void)
-> +{
-> +  grub_ubootdisk_fini ();
-> +  grub_console_fini ();
-> +}
-> 
-> === added file 'grub-core/kern/uboot/uboot.c'
-> --- grub-core/kern/uboot/uboot.c	1970-01-01 00:00:00 +0000
-> +++ grub-core/kern/uboot/uboot.c	2013-03-24 12:58:23 +0000
-[...]
-> +/* All functions below are wrappers around the uboot_syscall() function */
-> +
-> +/*
-> + * int API_getc(int *c)
-> + */
-> +int
-> +uboot_getc (void)
+iF4EAREKAAYFAlFXFjIACgkQNak7dOguQgnQ2AD+LzrUtq6z/qZYbm4yichQVk2j
+V74BNnrZGzwQ6oFQ9qAA+wX9DK3RJG3oHbk7z7lgy2iBAQoTrcX+hqcbcciW0JsP
+=LVTn
+-----END PGP SIGNATURE-----
 
-The comment preceding the function does not correspond to the function
-prototype. This applies as well to all the subsequent functions in this
-file.
-
-[...]
-> +int
-> +uboot_dev_enum (void)
-> +{
-> +  int max;
-> +
-> +  grub_memset (&uboot_devices, 0, sizeof (uboot_devices));
-> +  max = sizeof (uboot_devices) / sizeof (struct device_info);
-> +
-> +  /*
-> +   * The API_DEV_ENUM call starts a fresh enumeration when passed a
-> +   * struct device_info with a NULL cookie, and then depends on having
-> +   * the prevoiusly enumerated device cookie "seeded" into the target
-
-s/prevoiusly/previously.
-
-[...]
-> === added file 'include/grub/uboot/uboot.h'
-> --- include/grub/uboot/uboot.h	1970-01-01 00:00:00 +0000
-> +++ include/grub/uboot/uboot.h	2013-03-24 12:58:23 +0000
-> @@ -0,0 +1,150 @@
-> +/* uboot.h - declare variables and functions for U-Boot support */
-> +/*
-> + *  GRUB  --  GRand Unified Bootloader
-> + *  Copyright (C) 2013 Free Software Foundation, Inc.
-> + *
-> + *  GRUB is free software: you can redistribute it and/or modify
-> + *  it under the terms of the GNU General Public License as published by
-> + *  the Free Software Foundation, either version 3 of the License, or
-> + *  (at your option) any later version.
-> + *
-> + *  GRUB is distributed in the hope that it will be useful,
-> + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-> + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-> + *  GNU General Public License for more details.
-> + *
-> + *  You should have received a copy of the GNU General Public License
-> + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-> + */
-> +
-> +#ifndef GRUB_UBOOT_UBOOT_HEADER
-> +#define GRUB_UBOOT_UBOOT_HEADER	1
-> +
-> +#include <grub/types.h>
-> +#include <grub/dl.h>
-> +
-> +/* Functions.  */
-> +void grub_uboot_mm_init (void);
-> +void grub_uboot_init (void);
-> +void grub_uboot_fini (void);
-> +
-> +void uboot_return (int) __attribute__ ((noreturn));
-> +
-> +grub_addr_t uboot_get_real_bss_start (void);
-> +
-> +grub_err_t grub_uboot_probe_hardware (void);
-> +
-> +extern grub_addr_t EXPORT_VAR (start_of_ram);
-> +
-> +grub_uint32_t EXPORT_FUNC (uboot_get_machine_type) (void);
-> +grub_addr_t EXPORT_FUNC (uboot_get_boot_data) (void);
-> +
-> +
-> +/*
-> + * The U-Boot API operates through a "syscall" interface, consisting of an
-> + * entry point address and a set of syscall numbers. The location of this
-> + * entry point is described in a structure allocated on the U-Boot heap.
-> + * We scan through a defined region around the hint address passed to us
-> + * from U-Boot.
-> + */
-> +#include <grub/uboot/api_public.h>
-> +
-> +#define UBOOT_API_SEARCH_LEN (3 * 1024 * 1024)
-> +int uboot_api_init (void);
-> +
-> +/* All functions below are wrappers around the uboot_syscall() function */
-> +
-> +/*
-> + * int API_getc(int *c)
-> + */
-> +int uboot_getc (void);
-
-Same as for kern/uboot/uboot.c: the comments preceding the functions do
-not correspond to the function prototypes.
-
---
-Francesco
+--------------enig4E2FCB020EEAF11DFB43CB49--
 
