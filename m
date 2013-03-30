@@ -1,50 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ULugD-0005Kp-JI
-	for mharc-grub-devel@gnu.org; Sat, 30 Mar 2013 08:14:41 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:42298)
+	id 1ULxPS-0003CZ-PG
+	for mharc-grub-devel@gnu.org; Sat, 30 Mar 2013 11:09:34 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:45672)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ULug9-0005HZ-MD
-	for grub-devel@gnu.org; Sat, 30 Mar 2013 08:14:40 -0400
+	(envelope-from <francescolavra.fl@gmail.com>) id 1ULxPO-0003C1-97
+	for grub-devel@gnu.org; Sat, 30 Mar 2013 11:09:33 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ULug8-0000PM-5a
-	for grub-devel@gnu.org; Sat, 30 Mar 2013 08:14:37 -0400
-Received: from mail-la0-x22d.google.com ([2a00:1450:4010:c03::22d]:61060)
+	(envelope-from <francescolavra.fl@gmail.com>) id 1ULxPI-0001U7-3G
+	for grub-devel@gnu.org; Sat, 30 Mar 2013 11:09:30 -0400
+Received: from mail-ea0-x22d.google.com ([2a00:1450:4013:c01::22d]:35652)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ULug7-0000MS-Se
-	for grub-devel@gnu.org; Sat, 30 Mar 2013 08:14:36 -0400
-Received: by mail-la0-f45.google.com with SMTP id er20so1092039lab.32
-	for <grub-devel@gnu.org>; Sat, 30 Mar 2013 05:14:34 -0700 (PDT)
+	(envelope-from <francescolavra.fl@gmail.com>) id 1ULxPH-0001Tq-Tb
+	for grub-devel@gnu.org; Sat, 30 Mar 2013 11:09:24 -0400
+Received: by mail-ea0-f173.google.com with SMTP id k11so536028eaj.18
+	for <grub-devel@gnu.org>; Sat, 30 Mar 2013 08:09:22 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=x-received:date:from:to:subject:message-id:in-reply-to:references
-	:x-mailer:mime-version:content-type:content-transfer-encoding;
-	bh=iOZBYiBMu/Rm+XfMx+Cns7eYdN9k6X0Sj6EhkU2tzmo=;
-	b=AlNoKTnzkZmc6gq1QuvJ0912/uLpzJuU9N60aBI2MXMMSuZ4dRLwrx6wSV6SBm9gPf
-	/vOKuXPgf9tdcUImOfDZDekJV0PdEeU37fMjJn/3xeyAqtyWKVULXvL4QkE+B9yu+OuK
-	uvtABRIU+r1cw5ExDjqltKa8xDtHFOCapq8zdxM0mn/uoR3EkkllxamOcQAqvrQBXfG7
-	Z5NEMjixcTrXx/HmZoo3lxIdOKoghI3rtvtp/WqAF195GPJFBz9iRsO4g6JMzNqs33fg
-	uUgTJrPsumOAE7+tw4hNyg3BXBUUms7vMQrGrpnTxRkRunnPjLrxUHFZgXGGXIt76wQv
-	tG3Q==
-X-Received: by 10.112.101.130 with SMTP id fg2mr2834633lbb.64.1364645674684;
-	Sat, 30 Mar 2013 05:14:34 -0700 (PDT)
-Received: from opensuse.site (ppp79-139-243-180.pppoe.spdop.ru.
-	[79.139.243.180])
-	by mx.google.com with ESMTPS id mq7sm2480064lab.1.2013.03.30.05.14.33
-	(version=SSLv3 cipher=RC4-SHA bits=128/128);
-	Sat, 30 Mar 2013 05:14:34 -0700 (PDT)
-Date: Sat, 30 Mar 2013 16:14:32 +0400
-From: Andrey Borzenkov <arvidjaar@gmail.com>
+	h=x-received:message-id:date:from:user-agent:mime-version:to:subject
+	:references:in-reply-to:content-type:content-transfer-encoding;
+	bh=gN2eF9G0agt30hyhrYisW/CTCXsN51IUTaTj7op0GDY=;
+	b=jmIuly6PjNJgwmK8M8r+W1jUUedDkvi9P1ggY94me59m1M2m8A02XdFBsngmyFyInQ
+	8onA61DbPnc5E0DWzwW+dPKn6+gJM0gkWsv4fjItx5XIkluqu4vUiFgue/MJd52bcyL+
+	uO14ZMaSdCq9tKJzYN0jfbSSFAQbmr0P5nQDGV1yiQUVd6MyH83QOMuaVRXhMJvGWXPe
+	drA2OtXHTU2n8Y2ocg0Be/xQtENbn4W5KI8BVXwdpmhgTuPUh3H2YvK1MI9ExaRRuEV+
+	0EcrW7SBWd8/vkSpokd3KreLyPdd+YpEBZWk6mtsmh95TSMeUqgC+9MjftDE/BsRcn51
+	LCSQ==
+X-Received: by 10.15.32.67 with SMTP id z43mr19078043eeu.24.1364656162618;
+	Sat, 30 Mar 2013 08:09:22 -0700 (PDT)
+Received: from [192.168.56.2] ([81.81.226.53])
+	by mx.google.com with ESMTPS id h5sm10517926eem.1.2013.03.30.08.09.21
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Sat, 30 Mar 2013 08:09:21 -0700 (PDT)
+Message-ID: <51570028.8090202@gmail.com>
+Date: Sat, 30 Mar 2013 16:09:28 +0100
+From: Francesco Lavra <francescolavra.fl@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux i686;
+	rv:7.0.1) Gecko/20110929 Thunderbird/7.0.1
+MIME-Version: 1.0
 To: grub-devel@gnu.org
-Subject: Re: Grub verify module failed to verify a signed file
-Message-ID: <20130330161432.3de09500@opensuse.site>
-In-Reply-To: <5BA5293F2AE26249A73BD98C735FBBD0043E8F1358@sxnghq01-v>
-References: <5BA5293F2AE26249A73BD98C735FBBD0043E8F1358@sxnghq01-v>
-X-Mailer: Claws Mail 3.9.0 (GTK+ 2.24.14; x86_64-suse-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=KOI8-R
-Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH 1/7] ARM/U-Boot basic build system additions
+References: <CAF7UmSxYa_oLCHHUic9hFBDZoB4MMgaJAhBvHnCaxwur5dJGrw@mail.gmail.com>
+In-Reply-To: <CAF7UmSxYa_oLCHHUic9hFBDZoB4MMgaJAhBvHnCaxwur5dJGrw@mail.gmail.com>
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::22d
+X-Received-From: 2a00:1450:4013:c01::22d
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -57,78 +57,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 30 Mar 2013 12:14:40 -0000
+X-List-Received-Date: Sat, 30 Mar 2013 15:09:33 -0000
 
-В Thu, 28 Mar 2013 16:15:09 -0700
-Wei Hu <whu@mokafive.com> пишет:
+Hi,
 
-> Hi,
-> 
-> I am trying to use the grub verify module to verify a detached signature I signed using gpg on Linux. I did two different signings. Both of them failed, but at the different places in grub_verify_signature(). I am wonder if I did something wrong or the module has some bugs in it. Let me detail my procedure here. The text file, signature file and my public key are all attached.
-> 
-> Signing Approach 1
-> -----------------------
-> 
-> On my Ubuntu system, say I want to detached sign myfile.txt
-> 
-> > gpg --detach-sign myfile.txt
-> 
-> It creates the signature file myfile.txt.sig. I noticed it uses ripemd160 hash algorithm. Then I export my public key as
-> 
-> > gpg --output my.pubkey --export 'whu@moka5.com'
-> 
-> The my.pubkey file contains my public key.  Then I create a grub rescue cd image with all these three file myfile.txt myfile.txt.sig and my.pubkey.
-> 
-> > grub-mkrescue -o image.iso ./myfile.txt ./myfile.txt.sig ./my.pubkey
-> 
-> After this, I booted the image and at the grub prompt I did
-> 
-> grub > verify_detached /myfile.txt /myfile.txt.sig /my.pubkey
-> 
-> It returns bad signature in grub_verify_signature() after following line:
->    ...
->     hash->final (context);
->     grub_dprintf ("crypt", "alive\n");
->     hval = hash->read (context);
->     if (grub_file_read (sig, hash_start, sizeof (hash_start)) != sizeof (hash_start))
->          return grub_error (GRUB_ERR_BAD_SIGNATURE, N_("bad signature"));      
->     if (grub_memcmp (hval, hash_start, sizeof (hash_start)) != 0)
->       return grub_error (GRUB_ERR_BAD_SIGNATURE, N_("bad signature"));         <-- - failed here
-> 
-> My understanding is it calls ripemd160 algorithm to verify a two byte hash value and it failed.
+On 03/24/2013 06:01 PM, Leif Lindholm wrote:
+> === modified file 'conf/Makefile.common'
+> --- conf/Makefile.common	2013-03-03 14:57:30 +0000
+> +++ conf/Makefile.common	2013-03-24 11:00:29 +0000
+> @@ -37,6 +37,13 @@
+>    CFLAGS_PLATFORM += -mno-app-regs
+>    LDFLAGS_PLATFORM = -Wl,-melf64_sparc -mno-relax
+>  endif
+> +if COND_arm
+> +# Image entry point always in ARM (A32) state - ensure proper functionality if
+> +# the rest is built for the Thumb (T32) state.
+> +  CFLAGS_PLATFORM += -mthumb-interwork -mno-unaligned-access -mlong-calls
+> +  CCASFLAGS_PLATFORM = -Wa,-mimplicit-it=thumb
 
-Yes, fails here as well. Adding debug output, it reads correct bytes at
-correct offset from signature, but the first two bytes of hval differ.
+The -mimplicit-it=thumb assembler option is generally frowned upon and
+is used mostly to convert existing pieces of code from ARM to Thumb
+encoding.
+Since you are writing new code, it's better to avoid this option and
+manually insert IT instructions in the assembly where appropriate.
 
-> So I try to change the algorithm using in gpg for hashing as follows:
-> 
-> Signing Approch 2
-> ---------------------
-> 
-> I just sign the myfile.txt with sha512 like this:
-> 
-> > gpg --digest-algo sha512 --detach-sign myfile.txt
-> 
-> It creates a myfile.txt.sig file. Then a created the iso image and boot just as in approach 1.
-> 
-> grub > verify_detached /myfile.txt /myfile.txt.sig /my.pubkey
-> 
-> This time I went much further in grub_verify_signature(). It seem failed at last when calling dsa verify routine:
-> 
->     unsigned nbits = gcry_mpi_get_nbits (sk->mpis[1]);
->     grub_dprintf ("crypt", "must be %u bits got %d bits\n", nbits,
->                   (int)(8 * hash->mdlen));                                                   <---- Here debug output is: must be 17 bits got 512 bits
->    ....
->     if (!grub_crypto_pk_dsa)
->       return grub_error (GRUB_ERR_BAD_SIGNATURE, N_("module `%s' isn't loaded"), "gcry_dsa");
->     if (grub_crypto_pk_dsa->verify (0, hmpi, mpis, sk->mpis, 0, 0))                                 <------ failed here.
->       return grub_error (GRUB_ERR_BAD_SIGNATURE, N_("bad signature"));                           
-> 
-> So I guess I was not doing right somewhere? Have you tested this verification module? The grub_dprintf() output (expecting 17bits but got 512 bits) is very suspicious.
-> 
-> For this Verify module to work, what tool and what procedure should I follow to sign a file?
-> 
-> Thanks so much,
-> 
-> Wei
+> +  LDFLAGS_PLATFORM = -Wl,--wrap=__clear_cache
+> +endif
+>  
+>  # Other options
+>  
+
+--Francesco
+
+
 
