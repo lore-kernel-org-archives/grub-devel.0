@@ -1,50 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ULz2A-0003ay-3L
-	for mharc-grub-devel@gnu.org; Sat, 30 Mar 2013 12:53:38 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:60690)
+	id 1UMHKg-0006Me-KA
+	for mharc-grub-devel@gnu.org; Sun, 31 Mar 2013 08:25:58 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:58072)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <francescolavra.fl@gmail.com>) id 1ULz26-0003Wc-LF
-	for grub-devel@gnu.org; Sat, 30 Mar 2013 12:53:37 -0400
+	(envelope-from <phcoder@gmail.com>) id 1UMHKX-0006Ly-Kn
+	for grub-devel@gnu.org; Sun, 31 Mar 2013 08:25:56 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <francescolavra.fl@gmail.com>) id 1ULz22-00077g-AV
-	for grub-devel@gnu.org; Sat, 30 Mar 2013 12:53:34 -0400
-Received: from mail-ee0-f48.google.com ([74.125.83.48]:54190)
+	(envelope-from <phcoder@gmail.com>) id 1UMHKT-0003XW-0q
+	for grub-devel@gnu.org; Sun, 31 Mar 2013 08:25:49 -0400
+Received: from mail-ea0-x232.google.com ([2a00:1450:4013:c01::232]:50806)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <francescolavra.fl@gmail.com>) id 1ULz22-00077D-48
-	for grub-devel@gnu.org; Sat, 30 Mar 2013 12:53:30 -0400
-Received: by mail-ee0-f48.google.com with SMTP id b15so559118eek.7
-	for <grub-devel@gnu.org>; Sat, 30 Mar 2013 09:53:29 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1UMHKS-0003XG-MG
+	for grub-devel@gnu.org; Sun, 31 Mar 2013 08:25:44 -0400
+Received: by mail-ea0-f178.google.com with SMTP id o10so745179eaj.23
+	for <grub-devel@gnu.org>; Sun, 31 Mar 2013 05:25:43 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=x-received:message-id:date:from:user-agent:mime-version:to:subject
-	:references:in-reply-to:content-type:content-transfer-encoding;
-	bh=yW3YK7xfD7w4Hl7QBd+u01Zk3uYMnvtFYS/kISrFl/A=;
-	b=q6D89braQRjcnKbs1z+8Sn+hCf8rC9LgPaawnJlqFLGMA65uVCMiJoYnIHg5U3PiUS
-	ly/Ofr0qzJgu4Th2AndK5hLxyzkMZIRNY2O9GayYTNrri+nESoNo7o3oq8OZDfQCrxQV
-	YsTV3cGcxEwugAs8/AWeNeIA4VVgzSo2znfJ+XXbjq7M3tvgnXaGzUJ19V83mrV2JIVZ
-	6Y9KfT4Gn5jYQW3uunJagbrWGho406bLrtq+hk/UNWpcfXtCz+RZkTHIhA3NOacjLKct
-	Hd+5M1T8AoyR1LTtXYbOG3ozb9pYkuB9cWSmrgPqsB0b/TxqMEMCb+vGpJR++DFiB843
-	AZkw==
-X-Received: by 10.15.22.197 with SMTP id f45mr19468892eeu.46.1364662409248;
-	Sat, 30 Mar 2013 09:53:29 -0700 (PDT)
-Received: from [192.168.56.2] ([81.81.226.53])
-	by mx.google.com with ESMTPS id r4sm10850151eeo.12.2013.03.30.09.53.27
+	:references:in-reply-to:x-enigmail-version:content-type;
+	bh=IPE7aQkqcnQbkoyxwpqSXC8uiSi1CfIyjcpDpUw3VMs=;
+	b=U48hpbGpTvR9VHuYGQHoKs7+F07JMXNJnvluh/aGF/XpmNC5bpBxLBiaQXc/KaDfuD
+	u5U5Th2j26JeolQzPLRGvGn8P23s69RCUWBdSryJg1D9bqdw7k4nWDPWuP1tWWYNeITX
+	S+rYGvPlZwhre8ccChXchWSibM/KRYLkJSCHoxTg2wBfkhdalWngBxw6fyYeobiY/qWn
+	ZMWoY6Q4ETQhiV0iPwbSoJOohW4EF1c3n9Tn7tDrum/0hIGO2FDLe9lCLxZNUHxcOnHv
+	AnwAzlB4qh705SelFoId+exT7SvNYacBaRCxhgr9KtEQPbYkaiSOPAtrE/oZhj/FD+Kf
+	t69A==
+X-Received: by 10.14.193.134 with SMTP id k6mr27067453een.37.1364732743849;
+	Sun, 31 Mar 2013 05:25:43 -0700 (PDT)
+Received: from debian.x201.phnet (245-188.1-85.cust.bluewin.ch. [85.1.188.245])
+	by mx.google.com with ESMTPS id 3sm15314953eej.6.2013.03.31.05.25.42
 	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Sat, 30 Mar 2013 09:53:28 -0700 (PDT)
-Message-ID: <51571890.6050704@gmail.com>
-Date: Sat, 30 Mar 2013 17:53:36 +0100
-From: Francesco Lavra <francescolavra.fl@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux i686;
-	rv:7.0.1) Gecko/20110929 Thunderbird/7.0.1
+	Sun, 31 Mar 2013 05:25:43 -0700 (PDT)
+Message-ID: <51582B3F.5030004@gmail.com>
+Date: Sun, 31 Mar 2013 14:25:35 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:10.0.12) Gecko/20130116 Icedove/10.0.12
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Subject: Re: [PATCH 5/7] add imported "FDT" module for flattened device tree
-	operations
-References: <CAF7UmSz+Fz0ZNhK_UKGZefe=W0qJVEsK0SKrTJwqm_4-F8g5Tw@mail.gmail.com>
-In-Reply-To: <CAF7UmSz+Fz0ZNhK_UKGZefe=W0qJVEsK0SKrTJwqm_4-F8g5Tw@mail.gmail.com>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
-X-Received-From: 74.125.83.48
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: Grub verify module failed to verify a signed file
+References: <5BA5293F2AE26249A73BD98C735FBBD0043E8F1358@sxnghq01-v>
+In-Reply-To: <5BA5293F2AE26249A73BD98C735FBBD0043E8F1358@sxnghq01-v>
+X-Enigmail-Version: 1.4.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enigBA5A222966CA0D3235D5279D"
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4013:c01::232
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -57,36 +60,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 30 Mar 2013 16:53:37 -0000
+X-List-Received-Date: Sun, 31 Mar 2013 12:25:56 -0000
 
-On 03/24/2013 06:01 PM, Leif Lindholm wrote:
-> === modified file 'docs/grub.texi'
-> --- docs/grub.texi	2013-03-07 07:17:24 +0000
-> +++ docs/grub.texi	2013-03-24 13:24:52 +0000
-> @@ -3372,6 +3372,7 @@
->  * cpuid::                       Check for CPU features
->  * crc::                         Calculate CRC32 checksums
->  * date::                        Display or set current date and time
-> +* devicetree::                  Load a device tree blob
->  * drivemap::                    Map a drive to another
->  * echo::                        Display a line of text
->  * export::                      Export an environment variable
-> @@ -3571,6 +3572,17 @@
->  @end deffn
->  
->  
-> +@node devicetree
-> +@subsection linux
-> +
-> +@deffn Command devicetree file
-> +Load a device tree blob (.dtb) from a filesystem, for later use by a Linux
-> +kernel. Does not perform merging with any device tree supplied by firmware,
-> +but rather replaces it completely.
-> +@ref{GNU/Linux}.
-> +@end deffn
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enigBA5A222966CA0D3235D5279D
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-It should be mentioned that this command is only available on ARM systems.
+Only DSA is supported for now and your key is RSA.
 
---
-Francesco
+
+--------------enigBA5A222966CA0D3235D5279D
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.12 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+
+iF4EAREKAAYFAlFYK0UACgkQNak7dOguQgnVewD+Pl4AIcgvbAbJNu7HqDXWTBpy
+vdFCpyS1dS8Gg8EbC7EA/1W1LbGGsfKiQLTQk3gIaIh16OEZvfvcEjmzeqvOI882
+=E0dJ
+-----END PGP SIGNATURE-----
+
+--------------enigBA5A222966CA0D3235D5279D--
 
