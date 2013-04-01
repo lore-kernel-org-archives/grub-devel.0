@@ -1,52 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UMbA0-0002jj-1h
-	for mharc-grub-devel@gnu.org; Mon, 01 Apr 2013 05:36:16 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:50969)
+	id 1UMbQX-0008WT-DX
+	for mharc-grub-devel@gnu.org; Mon, 01 Apr 2013 05:53:21 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:56794)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <francescolavra.fl@gmail.com>) id 1UMb9v-0002hx-UN
-	for grub-devel@gnu.org; Mon, 01 Apr 2013 05:36:14 -0400
+	(envelope-from <francescolavra.fl@gmail.com>) id 1UMbQQ-0008Nh-KC
+	for grub-devel@gnu.org; Mon, 01 Apr 2013 05:53:20 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <francescolavra.fl@gmail.com>) id 1UMb9s-0001T5-O2
-	for grub-devel@gnu.org; Mon, 01 Apr 2013 05:36:11 -0400
-Received: from mail-ea0-x22a.google.com ([2a00:1450:4013:c01::22a]:41218)
+	(envelope-from <francescolavra.fl@gmail.com>) id 1UMbQJ-0007Qb-UW
+	for grub-devel@gnu.org; Mon, 01 Apr 2013 05:53:14 -0400
+Received: from mail-ea0-x229.google.com ([2a00:1450:4013:c01::229]:38525)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <francescolavra.fl@gmail.com>) id 1UMb9s-0001Sg-Gs
-	for grub-devel@gnu.org; Mon, 01 Apr 2013 05:36:08 -0400
-Received: by mail-ea0-f170.google.com with SMTP id a15so934074eae.1
-	for <grub-devel@gnu.org>; Mon, 01 Apr 2013 02:36:06 -0700 (PDT)
+	(envelope-from <francescolavra.fl@gmail.com>) id 1UMbQJ-0007QO-O7
+	for grub-devel@gnu.org; Mon, 01 Apr 2013 05:53:07 -0400
+Received: by mail-ea0-f169.google.com with SMTP id n15so943758ead.14
+	for <grub-devel@gnu.org>; Mon, 01 Apr 2013 02:53:06 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=x-received:message-id:date:from:user-agent:mime-version:to:subject
 	:references:in-reply-to:content-type:content-transfer-encoding;
-	bh=PSmbU3mLo3ujX1VZ/SutS9bDV+Jwy5M0PX9nf76NeVk=;
-	b=EkT4U+EfNvyrOGO6dFVR5iz+AdlVSe5jFZsAfmz4wzo1tqjXj9RgIJOKoo9DPG6NFA
-	Pxrc526LtnQsiNQ9XrGq5O/ze9jkNT4AKvNBG4fxK8fdBSrQE8bK0vyaBQgn7KUuId2W
-	h9jqiiAEjWedRuMhPgvpMtYQylWfpv6d7uljOMQvLr+ZbdU0cQpnwXFzUCptSTYb/b2I
-	0OpGZQBMKGmw2wdkZnPIy3bfFNCV86VLT0mukpf8b81JLCEA1MTs0C0AVf9gnKimHaEo
-	G8qODAciPZzgjCm3QHop2BhN5KrVYiqjBaEjLkZlhfSY5fBZ4xWBlx5VYTeFuW343106
-	IGGg==
-X-Received: by 10.15.32.67 with SMTP id z43mr35988829eeu.24.1364808966693;
-	Mon, 01 Apr 2013 02:36:06 -0700 (PDT)
+	bh=siCtstg+zpjON5hWFFSrR2PqUPGezHltBNrr0AL4JJ8=;
+	b=KIHfzeO9s9AamsaDrX91sv7ZqCakTtx8YMHdDQgLuu+XOk7ppz15MSvhNj3vNuPWvV
+	FL8a0RjztSNP+Y6vAP6NthQ9RIZzlKcPjzh3qq9i2O7SoyUEzNqxNiVVT99i3jyc6A+4
+	t53KqoSxpBoIEh9l5UxWBV0B/heF9qA8RyjAuFbtpNikYNuJ75yQUDauXLkSr3hcQxhQ
+	spCPIql3z9CKN7Vxrp6feFQeUAPglEXFIR8yfI2ToiTjiAxpzoxnGo0Sn3D933prMhZJ
+	g2la9vrlSI+WMuj/V9dhUCNRS1g/o8grzCfAerxI0jbZsr4OHGGf52kCKuESAaNjKWMA
+	iM6w==
+X-Received: by 10.15.111.202 with SMTP id cj50mr35929197eeb.6.1364809986877;
+	Mon, 01 Apr 2013 02:53:06 -0700 (PDT)
 Received: from [192.168.56.2] (adsl-ull-215-77.47-151.net24.it.
 	[151.47.77.215])
-	by mx.google.com with ESMTPS id q5sm19975754eeo.17.2013.04.01.02.36.04
+	by mx.google.com with ESMTPS id n2sm20124311eeo.10.2013.04.01.02.53.05
 	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Mon, 01 Apr 2013 02:36:05 -0700 (PDT)
-Message-ID: <5159550B.1020706@gmail.com>
-Date: Mon, 01 Apr 2013 11:36:11 +0200
+	Mon, 01 Apr 2013 02:53:06 -0700 (PDT)
+Message-ID: <51595908.8040604@gmail.com>
+Date: Mon, 01 Apr 2013 11:53:12 +0200
 From: Francesco Lavra <francescolavra.fl@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux i686;
 	rv:7.0.1) Gecko/20110929 Thunderbird/7.0.1
 MIME-Version: 1.0
 To: grub-devel@gnu.org
-Subject: Re: [PATCH 2/7] Initial support for ARMv7 architecture
-References: <CAF7UmSxf2JAP9tGmCrbxii6953nXjGFswie=ybUUbUO1N+fN=A@mail.gmail.com>
-	<5158E2B1.4040505@gmail.com>
-In-Reply-To: <5158E2B1.4040505@gmail.com>
+Subject: Re: [PATCH 4/7] Support for ARM/U-Boot platforms
+References: <CAF7UmSwm_MMp7Kw4+ozEt4TNQRNTydBFoG_FSA2GuK5ZMSjF2A@mail.gmail.com>
+	<5158EDA7.2040906@gmail.com>
+In-Reply-To: <5158EDA7.2040906@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4013:c01::22a
+X-Received-From: 2a00:1450:4013:c01::229
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -59,48 +59,69 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 01 Apr 2013 09:36:14 -0000
+X-List-Received-Date: Mon, 01 Apr 2013 09:53:20 -0000
 
-On 04/01/2013 03:28 AM, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
->> +grub_err_t
->> +reloc_thm_call (grub_uint16_t *target, Elf32_Addr sym_addr)
->> +{
->> +  grub_int32_t offset, offset_low, offset_high;
->> +  grub_uint32_t sign, j1, j2, is_blx;
->> +  grub_uint32_t insword, insmask;
->> +
->> +  /* Extract instruction word in alignment-safe manner */
->> +  insword = (*target << 16) | (*(target + 1));
-> 
-> Why not use grub_get_unaligned32
+On 04/01/2013 04:15 AM, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
+> Which architecture is raspberry pie? I have one here and it would be
+> good if I could use it for testing.
 
-It's not a simple unaligned access, it's actually about accessing two
-naturally aligned 16-bit halfwords, and concatenating them by putting
-the first value in the most significant bytes. Each halfword is encoded
-in little endian, but the set of two halfwords is encoded "most
-significant halfword first".
-The problem here is in the GRUB_UTIL case, where accessing each of the
-two halfwords could cause endianness issues. In this case two calls to
-grub_target_to_host16() should be used to retrieve the instruction word.
-
->> +#ifdef GRUB_UTIL
->> +#pragma GCC diagnostic ignored "-Wcast-align"
->> +  grub_util_info ("    *target = 0x%08x", *((unsigned int *)target));
->> +#endif
-> 
-> grub_get_unaligned.
-
-Ditto, it's not a simple unaligned access.
+It's ARMv6, so unfortunately it's not supported by this port, which
+works only on ARMv7.
 
 > 
->> +  *addr = insword >> 16;
->> +  *(addr + 1) = insword & 0xffff;
+>> +#define GRUB_KERNEL_MACHINE_STACK_SIZE 0x40000
+>> +#define GRUB_KERNEL_MACHINE_HEAP_SIZE  (grub_size_t) (2 * 1024 * 1024)
 > 
-> Use grub_set_unaligned+
+> Why so small heap?
+> 
+>> === modified file 'util/grub-install.in'
+>> --- util/grub-install.in	2013-01-27 15:17:21 +0000
+>> +++ util/grub-install.in	2013-03-24 13:03:31 +0000
+>> @@ -319,6 +319,8 @@
+>>  		    target=i386-pc
+>>  		fi
+>>  		;;
+>> +	    x"arm"*)
+>> +		target="arm-uboot";;
+>>  	    *)
+>>  		gettext "Unable to determine your platform. Use --target." ;
+>>  		echo	;;
+>> @@ -338,7 +340,7 @@
+>>      if [ x$disk_module = xunspecified ]; then
+>>  	disk_module=biosdisk
+>>      fi
+>> -elif [ "${grub_modinfo_platform}" = "ieee1275" ] || [ "${grub_modinfo_platform}" = "efi" ] || [ "${grub_modinfo_platform}" = "arc" ] ; then
+>> +elif [ "${grub_modinfo_platform}" = "ieee1275" ] || [ "${grub_modinfo_platform}" = "efi" ] || [ "${grub_modinfo_platform}" = "arc" ] || [ "${grub_modinfo_platform}" = "uboot" ] ; then
+>>      disk_module=
+>>  else
+>>      disk_module=native
+>> @@ -854,6 +856,14 @@
+>>  		-L "$bootloader_id" -l "\\EFI\\$efi_distributor\\$efi_file"
+>>  	fi
+>>      fi
+>> +elif [ x"${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = xarm-uboot ]; then
+>> +    grub_imgname="${grubdir}/${grub_modinfo_target_cpu}-$grub_modinfo_platform/core.${imgext}"
+>> +    raw_imgname="${uboot_imgname}.raw"
+> 
+> Where is uboot_imgname set?
+> 
+>> +    mv "$grub_imgname" "$raw_imgname"
+>> +    mkimage -T kernel -A ARM -O Linux -a 0x08000000 -e 0x08000000 -C none -d "$raw_imgname" "$grub_imgname"
+> 
+> Is it from uboot? You need to check for its availability
+> 
+>> @@ -1687,6 +1707,9 @@
+>>  	core_size = program_size + header_size + footer_size;
+>>        }
+>>        break;
+>> +    case IMAGE_UBOOT:
+>> +      /* Raw image, header added by grub-install */
+>> +      break;
+> 
+> What is this additional header? Is it just ELF? Why not use ELF codepath?
 
-The same applies here, in the util case a couple of
-grub_host_to_target16() calls must be used to store back the instruction
-word.
+No, it's not an ELF header, it's a U-Boot-specific header added by the
+mkimage utility launched by grub-install.
 
 --
 Francesco
