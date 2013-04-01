@@ -1,52 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UMUBI-000300-Ko
-	for mharc-grub-devel@gnu.org; Sun, 31 Mar 2013 22:09:08 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:35928)
+	id 1UMUHB-0004fS-1x
+	for mharc-grub-devel@gnu.org; Sun, 31 Mar 2013 22:15:13 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:36579)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1UMUBF-0002vj-14
-	for grub-devel@gnu.org; Sun, 31 Mar 2013 22:09:06 -0400
+	(envelope-from <phcoder@gmail.com>) id 1UMUH7-0004eN-P3
+	for grub-devel@gnu.org; Sun, 31 Mar 2013 22:15:12 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1UMUBD-0003bc-66
-	for grub-devel@gnu.org; Sun, 31 Mar 2013 22:09:04 -0400
-Received: from mail-ee0-f44.google.com ([74.125.83.44]:61959)
+	(envelope-from <phcoder@gmail.com>) id 1UMUH4-0005V9-IX
+	for grub-devel@gnu.org; Sun, 31 Mar 2013 22:15:09 -0400
+Received: from mail-ee0-f47.google.com ([74.125.83.47]:54068)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1UMUBC-0003bY-Ro
-	for grub-devel@gnu.org; Sun, 31 Mar 2013 22:09:03 -0400
-Received: by mail-ee0-f44.google.com with SMTP id l10so860865eei.17
-	for <grub-devel@gnu.org>; Sun, 31 Mar 2013 19:09:02 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1UMUH4-0005Ug-Ck
+	for grub-devel@gnu.org; Sun, 31 Mar 2013 22:15:06 -0400
+Received: by mail-ee0-f47.google.com with SMTP id t10so865882eei.20
+	for <grub-devel@gnu.org>; Sun, 31 Mar 2013 19:15:05 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=x-received:message-id:date:from:user-agent:mime-version:to:subject
 	:references:in-reply-to:x-enigmail-version:content-type;
-	bh=7hzPdnC5g+KcsyTBTwdQjzjBz4KADCfJnSB0L1UUB9Q=;
-	b=wp5WnWIN6foMh8Jjz3b76RLHZMMGBkWKZeL9+LhIoo2DudIcBFzBAQkg2vxBERSbPA
-	HrVfmLYpw9st3+otU7c/9bvZpY4wR95ZfiAXEST1Xa/s+OYGJRHGFB0rYhjFkQbKIlg1
-	HHv/bw4IFjC1A5gEwhCK8IUjT0fkdijBcDr73+azp5PpHKvOJA3CAMp3AYDBHyFmCgwS
-	ThRxLefHHSJCqW6F1862kr7dYd284obvBVJKsItZ3rzN47FrvAJhBmtob7cDSFbX3kgW
-	9f8NZvzTl6HQLJq3SyWE7yKvBD+y/cb28JsAJjA1kmEW4XyTaMPRnVxqNCToadx4ws/8
-	qn1Q==
-X-Received: by 10.14.223.69 with SMTP id u45mr32450235eep.23.1364782142035;
-	Sun, 31 Mar 2013 19:09:02 -0700 (PDT)
+	bh=avapoIsi/7llNk9NG2d0glyBjgtRMsGYwrF+Jo3fkTc=;
+	b=W98lX2z6kkFu0/NrhuAaU/ix4PZIRwxj92qt0d4Otl13B/QPpmxivpJoRZ8snsY3wY
+	FJr3Zsb914YVK23WrdKlwZPEy5RqIj3Cb5S1UysFhIOE7JQxLd2F7AaYN4khdnL3Z0+N
+	KGHUik+KehU7ClqcYmPZhz1Xl3BwPSKBw1wQVj0GQCxzXIb9UG+vDnpcuNHMYj4md4Qt
+	vHI9TSsJHhWqOAslNQkJFr6qQ7CAc1MAR6P/skd6yGVe2PbwAVs8W0vHzCt6yNciKZJB
+	hrpR5u6fXpXdUalIlvPY31BkyB9oPecZ2StTQRR1ZjeYHFQX8VgMcrjQsvj9cZmdPI4x
+	KwwA==
+X-Received: by 10.15.101.200 with SMTP id bp48mr32257893eeb.38.1364782505664; 
+	Sun, 31 Mar 2013 19:15:05 -0700 (PDT)
 Received: from debian.x201.phnet (245-188.1-85.cust.bluewin.ch. [85.1.188.245])
-	by mx.google.com with ESMTPS id d47sm18537205eem.9.2013.03.31.19.09.00
+	by mx.google.com with ESMTPS id bc1sm18531982eeb.11.2013.03.31.19.15.04
 	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Sun, 31 Mar 2013 19:09:01 -0700 (PDT)
-Message-ID: <5158EC3B.8050504@gmail.com>
-Date: Mon, 01 Apr 2013 04:08:59 +0200
+	Sun, 31 Mar 2013 19:15:05 -0700 (PDT)
+Message-ID: <5158EDA7.2040906@gmail.com>
+Date: Mon, 01 Apr 2013 04:15:03 +0200
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
 	rv:10.0.12) Gecko/20130116 Icedove/10.0.12
 MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH 3/7] Initial support for U-Boot platforms
-References: <CAF7UmSxMHnoT6fy7bMoAMxJVta=es2Ona_CfYOghncONg_dA4g@mail.gmail.com>
-In-Reply-To: <CAF7UmSxMHnoT6fy7bMoAMxJVta=es2Ona_CfYOghncONg_dA4g@mail.gmail.com>
+Subject: Re: [PATCH 4/7] Support for ARM/U-Boot platforms
+References: <CAF7UmSwm_MMp7Kw4+ozEt4TNQRNTydBFoG_FSA2GuK5ZMSjF2A@mail.gmail.com>
+In-Reply-To: <CAF7UmSwm_MMp7Kw4+ozEt4TNQRNTydBFoG_FSA2GuK5ZMSjF2A@mail.gmail.com>
 X-Enigmail-Version: 1.4.1
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="------------enig26CCABEAD10EA2095BC41891"
+	boundary="------------enig5CD0CE7461E11E21D7CAE2CB"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
-X-Received-From: 74.125.83.44
+X-Received-From: 74.125.83.47
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -59,253 +59,78 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 01 Apr 2013 02:09:07 -0000
+X-List-Received-Date: Mon, 01 Apr 2013 02:15:12 -0000
 
 This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig26CCABEAD10EA2095BC41891
+--------------enig5CD0CE7461E11E21D7CAE2CB
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On 24.03.2013 18:01, Leif Lindholm wrote:
-About memory map:
-It would make sense to put modules right before heap as module space is
-reused later as heap if this is enabled.
+Which architecture is raspberry pie? I have one here and it would be
+good if I could use it for testing.
 
-> +#define STOR_TYPE(x) ((x) & 0x0ff0)
-> +  switch (STOR_TYPE (newdev->type))
-> +    {
-> +    case DT_STOR_IDE:
-> +    case DT_STOR_SATA:
-> +      /* hd */
-> +      type =3D hd;
+> +#define GRUB_KERNEL_MACHINE_STACK_SIZE 0x40000
+> +#define GRUB_KERNEL_MACHINE_HEAP_SIZE  (grub_size_t) (2 * 1024 * 1024)=
+
+
+Why so small heap?
+
+> =3D=3D=3D modified file 'util/grub-install.in'
+> --- util/grub-install.in	2013-01-27 15:17:21 +0000
+> +++ util/grub-install.in	2013-03-24 13:03:31 +0000
+> @@ -319,6 +319,8 @@
+>  		    target=3Di386-pc
+>  		fi
+>  		;;
+> +	    x"arm"*)
+> +		target=3D"arm-uboot";;
+>  	    *)
+>  		gettext "Unable to determine your platform. Use --target." ;
+>  		echo	;;
+> @@ -338,7 +340,7 @@
+>      if [ x$disk_module =3D xunspecified ]; then
+>  	disk_module=3Dbiosdisk
+>      fi
+> -elif [ "${grub_modinfo_platform}" =3D "ieee1275" ] || [ "${grub_modinf=
+o_platform}" =3D "efi" ] || [ "${grub_modinfo_platform}" =3D "arc" ] ; th=
+en
+> +elif [ "${grub_modinfo_platform}" =3D "ieee1275" ] || [ "${grub_modinf=
+o_platform}" =3D "efi" ] || [ "${grub_modinfo_platform}" =3D "arc" ] || [=
+ "${grub_modinfo_platform}" =3D "uboot" ] ; then
+>      disk_module=3D
+>  else
+>      disk_module=3Dnative
+> @@ -854,6 +856,14 @@
+>  		-L "$bootloader_id" -l "\\EFI\\$efi_distributor\\$efi_file"
+>  	fi
+>      fi
+> +elif [ x"${grub_modinfo_target_cpu}-${grub_modinfo_platform}" =3D xarm=
+-uboot ]; then
+> +    grub_imgname=3D"${grubdir}/${grub_modinfo_target_cpu}-$grub_modinf=
+o_platform/core.${imgext}"
+> +    raw_imgname=3D"${uboot_imgname}.raw"
+
+Where is uboot_imgname set?
+
+> +    mv "$grub_imgname" "$raw_imgname"
+> +    mkimage -T kernel -A ARM -O Linux -a 0x08000000 -e 0x08000000 -C n=
+one -d "$raw_imgname" "$grub_imgname"
+
+Is it from uboot? You need to check for its availability
+
+> @@ -1687,6 +1707,9 @@
+>  	core_size =3D program_size + header_size + footer_size;
+>        }
+>        break;
+> +    case IMAGE_UBOOT:
+> +      /* Raw image, header added by grub-install */
 > +      break;
-> +    case DT_STOR_MMC:
-> +    case DT_STOR_USB:
-> +      /* fd */
-> +      type =3D fd;
-> +      break;
 
-Problem is that --no-floppy would skip all those devices. This is
-problem that uboot will be different from other platforms
-
-> +  d =3D (struct ubootdisk_data *) grub_malloc (sizeof (struct ubootdis=
-k_data));
-> +  if (!d)
-> +    return GRUB_ERR_OUT_OF_MEMORY;
-
-Just "return grub_errno;"
-
-> +/* Helper function for uboot_disk_open. */
-> +static struct ubootdisk_data *
-> +get_device (struct ubootdisk_data *devices, int num)
-> +{
-> +  struct ubootdisk_data *d;
-> +
-> +  for (d =3D devices; d && num; d =3D d->next, num--)
-> +    ;
-
-Why not just use an array and either double iteration to fill it (first
-count, allocate, then fill) or double its size every time as needed
-(like x2realloc)
-
-> +  /* Device has previously been enumerated, so this should never fail =
-*/
-> +  if ((devinfo =3D uboot_dev_get (d->handle)) =3D=3D NULL)
-> +    goto fail;
-
-Please put assignment before if.
-
-> +  disk->total_sectors =3D GRUB_DISK_SIZE_UNKNOWN;
-
-Is there any way to get size from uboot?
-
-> +static grub_err_t
-> +uboot_disk_write (struct grub_disk *disk __attribute__ ((unused)),
-> +		  grub_disk_addr_t sector __attribute__ ((unused)),
-> +		  grub_size_t size __attribute__ ((unused)),
-> +		  const char *buf __attribute__ ((unused)))
-> +{
-> +  grub_dprintf ("ubootdisk", "attempt to write\n");
-> +  return GRUB_ERR_NOT_IMPLEMENTED_YET;
-> +}
-
-Could you make it use grub_error ?> +grub_uint32_t
-
-> +uboot_get_machine_type (void)
-> +{
-> +  return uboot_machine_type;
-> +}
-> +
-
-Please use grub_ prefix for all global functions.
-
-> +/*
-> + * grub_machine_get_bootlocation():
-> + *   Called from kern/main.c, which expects a device name (minus paren=
-theses)
-> + *   and a filesystem path back, if any are known.
-> + *   Any returned values must be pointers to dynamically allocated str=
-ings.
-> + */
-> +void
-> +grub_machine_get_bootlocation (char **device, char **path)
-> +{
-> +  char *tmp;
-> +
-> +  tmp =3D uboot_env_get ("grub_bootdev");
-> +  if (tmp)
-> +    {
-> +      *device =3D grub_malloc (grub_strlen (tmp) + 1);
-> +      if (*device =3D=3D NULL)
-> +	return;
-> +      grub_strncpy (*device, tmp, grub_strlen (tmp) + 1);
-> +    }
-> +  else
-> +    *device =3D NULL;
-> +
-> +  tmp =3D uboot_env_get ("grub_bootpath");
-> +  if (tmp)
-> +    {
-> +      *path =3D grub_malloc (grub_strlen (tmp) + 1);
-> +      if (*path =3D=3D NULL)
-> +	return;
-> +      grub_strncpy (*path, tmp, grub_strlen (tmp) + 1);
-> +    }
-> +  else
-> +    *path =3D NULL;
-> +}
-
-Why special variables for GRUB? Doesn't uboot tell where .elf was loaded
-from.
-
-> +extern int (*uboot_syscall_ptr) (int, int *, ...);
-> +extern int uboot_syscall (int, int *, ...);
-> +extern grub_addr_t uboot_search_hint;
-
-Please grub_ prefix
-
-> +/*
-> + * int API_puts(const char *s)
-> + */
-> +void
-> +uboot_puts (const char *s)
-> +{
-> +  uboot_syscall (API_PUTS, NULL, s);
-> +}
-
-Why do you need puts rather than use xputs?
-
-> +  grub_memset (&uboot_sys_info, 0, sizeof (uboot_sys_info));
-> +  grub_memset (&uboot_mem_info, 0, sizeof (uboot_mem_info));
-> +  uboot_sys_info.mr =3D uboot_mem_info;
-> +  uboot_sys_info.mr_no =3D sizeof (uboot_mem_info) / sizeof (struct me=
-m_region);
-
-How is the size of this table chosen? Shouldn't you retry the call with
-more entries if it fails?
-> + * int API_dev_enum(struct device_info *)
-
-> + *
-> + */
-> +int
-> +uboot_dev_enum (void)
-> +{
-> +  int max;
-> +
-> +  grub_memset (&uboot_devices, 0, sizeof (uboot_devices));
-> +  max =3D sizeof (uboot_devices) / sizeof (struct device_info);
-> +
-
-Please avoid arbitrary limits. In this case it's better to export
-iterator as-is and allow all users to store the results it uses.
-Or use realloc in x2realloc algorithm
-
-> +struct device_info *
-> +uboot_dev_get (int handle)
-> +{
-> +  if (VALID_DEV (handle))
-> +    return &uboot_devices[handle];
-> +
-> +  return NULL;
-> +}
-> +
-
-Why have handles and not just pass the structure through?
-
-> +/* No simple platform-independent RTC access exists in U-Boot. */
-> +
-> +grub_err_t
-> +grub_get_datetime (struct grub_datetime *datetime __attribute__ ((unus=
-ed)))
-> +{
-> +  return grub_error (GRUB_ERR_INVALID_COMMAND,
-> +		     "can\'t get datetime using U-Boot");
-
-GRUB_ERR_IO, not GRUB_ERR_INVALID_COMMAND. Perhaps it would be a good
-thing to skip compiling all datetime users on uboot by defining a group
-"datetime"
-
-> +void
-> +grub_halt (void)
-> +{
-> +  grub_machine_fini ();
-> +
-> +  /* Just stop here */
-> +
-
-Doesn't uboot have a way to shutdown a machine?
-
-> +static void
-> +uboot_console_setcursor (struct grub_term_output *term
-> +			 __attribute__ ((unused)), int on
-> +			 __attribute__ ((unused)))
-> +{
-> +  grub_terminfo_setcursor (term, on);
-> +}
-
-Just use grub_terminfo_setcursor directly
-
-> +
-> +static grub_err_t
-> +uboot_console_init_input (struct grub_term_input *term)
-> +{
-> +  return grub_terminfo_input_init (term);
-> +}
-
-Likewise
-
-> +static void
-> +uboot_console_dimensions (void)
-> +{
-> +  /* Use a small console by default.  */
-> +  if (!uboot_console_terminfo_output.width)
-> +    uboot_console_terminfo_output.width =3D 80;
-> +  if (!uboot_console_terminfo_output.height)
-> +    uboot_console_terminfo_output.height =3D 24;
-> +}
+What is this additional header? Is it just ELF? Why not use ELF codepath?=
 
 
-Does uboot interpret this consoel to the screen? You don't need to set
-80x24 since it's already statically set to this value.
 
-> + */
-> +void
-> +grub_console_init_lately (void)
-> +{
-> +  const char *type;
-> +
-> +  /* See if explicitly set by U-Boot environment */
-> +  type =3D uboot_env_get ("grub_term");
-> +  if (!type)
-> +    type =3D "vt100";
-
-Why do you go for a variable rather than adding terminfo in configfile
-if needed?
-Does uboot interpret this console or is it relayed by serial? In former
-case we probably need more appropriate console type
-
-
---------------enig26CCABEAD10EA2095BC41891
+--------------enig5CD0CE7461E11E21D7CAE2CB
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -314,10 +139,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.12 (GNU/Linux)
 Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-iF4EAREKAAYFAlFY7DwACgkQNak7dOguQgkU/gEAqQVPyIBljIzU50B422aJrM/w
-vQIUr/YljgaHbeId/ukA/0dM+sjgiWmPgJIGxhQ4b72xE1aKfYN8ok3HIEOPkr2V
-=+/qN
+iF4EAREKAAYFAlFY7acACgkQNak7dOguQgk2yAD/W9jKH1OHSYQ5JGIO7rVsrHoW
+6PCTWS0it8tpQhlZ45oA/3NLYVM4fTebV/9JPvz+uu0rbMQ4H9pA55PW8BoObmtd
+=FYzX
 -----END PGP SIGNATURE-----
 
---------------enig26CCABEAD10EA2095BC41891--
+--------------enig5CD0CE7461E11E21D7CAE2CB--
 
