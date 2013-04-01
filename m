@@ -1,53 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UMUWt-0000SE-OE
-	for mharc-grub-devel@gnu.org; Sun, 31 Mar 2013 22:31:27 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:38925)
+	id 1UMbA0-0002jj-1h
+	for mharc-grub-devel@gnu.org; Mon, 01 Apr 2013 05:36:16 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:50969)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1UMUWn-0000QB-SD
-	for grub-devel@gnu.org; Sun, 31 Mar 2013 22:31:24 -0400
+	(envelope-from <francescolavra.fl@gmail.com>) id 1UMb9v-0002hx-UN
+	for grub-devel@gnu.org; Mon, 01 Apr 2013 05:36:14 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1UMUWi-0001Dy-Hk
-	for grub-devel@gnu.org; Sun, 31 Mar 2013 22:31:21 -0400
-Received: from mail-ea0-x231.google.com ([2a00:1450:4013:c01::231]:55839)
+	(envelope-from <francescolavra.fl@gmail.com>) id 1UMb9s-0001T5-O2
+	for grub-devel@gnu.org; Mon, 01 Apr 2013 05:36:11 -0400
+Received: from mail-ea0-x22a.google.com ([2a00:1450:4013:c01::22a]:41218)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1UMUWi-0001Dt-BC
-	for grub-devel@gnu.org; Sun, 31 Mar 2013 22:31:16 -0400
-Received: by mail-ea0-f177.google.com with SMTP id q14so847716eaj.36
-	for <grub-devel@gnu.org>; Sun, 31 Mar 2013 19:31:15 -0700 (PDT)
+	(envelope-from <francescolavra.fl@gmail.com>) id 1UMb9s-0001Sg-Gs
+	for grub-devel@gnu.org; Mon, 01 Apr 2013 05:36:08 -0400
+Received: by mail-ea0-f170.google.com with SMTP id a15so934074eae.1
+	for <grub-devel@gnu.org>; Mon, 01 Apr 2013 02:36:06 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=x-received:message-id:date:from:user-agent:mime-version:to:subject
-	:references:in-reply-to:x-enigmail-version:content-type;
-	bh=fCj1AsKKX1Sz8XIptpgXHplAHqVT8BcR/ND+5/l+sjQ=;
-	b=pmn1sbbnM2g5blhp1KEvKJHqztA/TjcfnodiqDvwrnfDV0YKGmaWS4YmqbYiZpS8xe
-	cXMQ/DlhPBIRp8Tm3PZODz6TgLFm4etZ+m3+KvCMhlLK/K5VIoPwDDwd+yPN70oPtCtb
-	G6P9OZbtNOW6varlPu1LuUZJxAFaRsDxRguCBlNXBYvmFCoSZj1PiQ+bBfZyCpJ2OBeR
-	pruc62+36cQ5CkD63wmriWNBBq6tGdJh/M3YuuU+i0qoR4xWwV1Hijbx80DOHzts1H2f
-	XgSpf4udfn3TNkN0gL2yxkioJe9AGE2vObv62yG4vyJzNEj2cxlIt2pku6BykYQCVEcA
-	MG7w==
-X-Received: by 10.14.210.8 with SMTP id t8mr32614593eeo.35.1364783475566;
-	Sun, 31 Mar 2013 19:31:15 -0700 (PDT)
-Received: from debian.x201.phnet (245-188.1-85.cust.bluewin.ch. [85.1.188.245])
-	by mx.google.com with ESMTPS id bc1sm18572632eeb.11.2013.03.31.19.31.14
+	:references:in-reply-to:content-type:content-transfer-encoding;
+	bh=PSmbU3mLo3ujX1VZ/SutS9bDV+Jwy5M0PX9nf76NeVk=;
+	b=EkT4U+EfNvyrOGO6dFVR5iz+AdlVSe5jFZsAfmz4wzo1tqjXj9RgIJOKoo9DPG6NFA
+	Pxrc526LtnQsiNQ9XrGq5O/ze9jkNT4AKvNBG4fxK8fdBSrQE8bK0vyaBQgn7KUuId2W
+	h9jqiiAEjWedRuMhPgvpMtYQylWfpv6d7uljOMQvLr+ZbdU0cQpnwXFzUCptSTYb/b2I
+	0OpGZQBMKGmw2wdkZnPIy3bfFNCV86VLT0mukpf8b81JLCEA1MTs0C0AVf9gnKimHaEo
+	G8qODAciPZzgjCm3QHop2BhN5KrVYiqjBaEjLkZlhfSY5fBZ4xWBlx5VYTeFuW343106
+	IGGg==
+X-Received: by 10.15.32.67 with SMTP id z43mr35988829eeu.24.1364808966693;
+	Mon, 01 Apr 2013 02:36:06 -0700 (PDT)
+Received: from [192.168.56.2] (adsl-ull-215-77.47-151.net24.it.
+	[151.47.77.215])
+	by mx.google.com with ESMTPS id q5sm19975754eeo.17.2013.04.01.02.36.04
 	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Sun, 31 Mar 2013 19:31:14 -0700 (PDT)
-Message-ID: <5158F171.6030702@gmail.com>
-Date: Mon, 01 Apr 2013 04:31:13 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:10.0.12) Gecko/20130116 Icedove/10.0.12
+	Mon, 01 Apr 2013 02:36:05 -0700 (PDT)
+Message-ID: <5159550B.1020706@gmail.com>
+Date: Mon, 01 Apr 2013 11:36:11 +0200
+From: Francesco Lavra <francescolavra.fl@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux i686;
+	rv:7.0.1) Gecko/20110929 Thunderbird/7.0.1
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH 7/7] Add support for ARM UEFI ("EFI") platforms
-References: <CAF7UmSwNhDDbgthWQJF-jVJhPp_Fjy8C7sD7UhFoih79PHjS6g@mail.gmail.com>
-In-Reply-To: <CAF7UmSwNhDDbgthWQJF-jVJhPp_Fjy8C7sD7UhFoih79PHjS6g@mail.gmail.com>
-X-Enigmail-Version: 1.4.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enigE04B080A73857AFC8C9E416F"
+To: grub-devel@gnu.org
+Subject: Re: [PATCH 2/7] Initial support for ARMv7 architecture
+References: <CAF7UmSxf2JAP9tGmCrbxii6953nXjGFswie=ybUUbUO1N+fN=A@mail.gmail.com>
+	<5158E2B1.4040505@gmail.com>
+In-Reply-To: <5158E2B1.4040505@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4013:c01::231
+X-Received-From: 2a00:1450:4013:c01::22a
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -60,75 +59,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 01 Apr 2013 02:31:24 -0000
+X-List-Received-Date: Mon, 01 Apr 2013 09:36:14 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigE04B080A73857AFC8C9E416F
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+On 04/01/2013 03:28 AM, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
+>> +grub_err_t
+>> +reloc_thm_call (grub_uint16_t *target, Elf32_Addr sym_addr)
+>> +{
+>> +  grub_int32_t offset, offset_low, offset_high;
+>> +  grub_uint32_t sign, j1, j2, is_blx;
+>> +  grub_uint32_t insword, insmask;
+>> +
+>> +  /* Extract instruction word in alignment-safe manner */
+>> +  insword = (*target << 16) | (*(target + 1));
+> 
+> Why not use grub_get_unaligned32
 
-> +static grub_uint64_t
+It's not a simple unaligned access, it's actually about accessing two
+naturally aligned 16-bit halfwords, and concatenating them by putting
+the first value in the most significant bytes. Each halfword is encoded
+in little endian, but the set of two halfwords is encoded "most
+significant halfword first".
+The problem here is in the GRUB_UTIL case, where accessing each of the
+two halfwords could cause endianness issues. In this case two calls to
+grub_target_to_host16() should be used to retrieve the instruction word.
 
-> +grub_efi_get_time_ms(void)
-> +{
-> +  grub_efi_time_t now;
-> +  grub_uint64_t retval;
-> +  grub_efi_status_t status;
-> +
-> +  status =3D efi_call_2 (grub_efi_system_table->runtime_services->get_=
-time,
-> +		       &now, NULL);
-> +  if (status !=3D GRUB_EFI_SUCCESS)
-> +    {
-> +      grub_printf("No time!\n");
-> +      return 0;
+>> +#ifdef GRUB_UTIL
+>> +#pragma GCC diagnostic ignored "-Wcast-align"
+>> +  grub_util_info ("    *target = 0x%08x", *((unsigned int *)target));
+>> +#endif
+> 
+> grub_get_unaligned.
 
-This is about the worse thing you can do. It will make any timeout go wro=
-ng.
+Ditto, it's not a simple unaligned access.
 
-> +    }
-> +  retval =3D now.year * 365 * 24 * 60 * 60 * 1000;
-> +  retval +=3D now.month * 30 * 24 * 60 * 60 * 1000;
-> +  retval +=3D now.day * 24 * 60 * 60 * 1000;
-> +  retval +=3D now.hour * 60 * 60 * 1000;
-> +  retval +=3D now.minute * 60 * 1000;
-> +  retval +=3D now.second * 1000;
-> +  retval +=3D now.nanosecond / 1000;
-> +=20
-> +  grub_dprintf("timer", "timestamp: 0x%llx\n", retval);
-> +
-> +  return retval;
+> 
+>> +  *addr = insword >> 16;
+>> +  *(addr + 1) = insword & 0xffff;
+> 
+> Use grub_set_unaligned+
 
-This is almost a verbatim copy of what we had for i386 efi before but it
-went haywire in many ways. Like jumps forward or backward around end of
-month or when one sets datetime. Or around the summer/winter timezone
-transition.
-Does ARM have anything like TSC?
+The same applies here, in the util case a couple of
+grub_host_to_target16() calls must be used to store back the instruction
+word.
 
-> +static inline grub_size_t
-> +page_align (grub_size_t size)
-> +{
-> +  return (size + (1 << 12) - 1) & (~((1 << 12) - 1));
-> +}
-
-We already have ALIGN_UP
-
-
-
-
---------------enigE04B080A73857AFC8C9E416F
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.12 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iF4EAREKAAYFAlFY8XEACgkQNak7dOguQgnEfAEAkB55sHo9wGs97l3pZeLYtPyN
-ZBM5f7k6Fc3WUwFPEXEA/0DwYk+kGoh22g97/tv5HciV4/wS71OtjjDHdeLhbfWc
-=NiB8
------END PGP SIGNATURE-----
-
---------------enigE04B080A73857AFC8C9E416F--
+--
+Francesco
 
