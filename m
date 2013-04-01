@@ -1,54 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UMcqp-0005ou-LT
-	for mharc-grub-devel@gnu.org; Mon, 01 Apr 2013 07:24:35 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:47841)
+	id 1UMd96-0000R2-HF
+	for mharc-grub-devel@gnu.org; Mon, 01 Apr 2013 07:43:28 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:51704)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1UMcqi-0005jV-N9
-	for grub-devel@gnu.org; Mon, 01 Apr 2013 07:24:34 -0400
+	(envelope-from <lavrin@gmail.com>) id 1UMd8z-0000Qm-HS
+	for grub-devel@gnu.org; Mon, 01 Apr 2013 07:43:26 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1UMcqe-0003PJ-KS
-	for grub-devel@gnu.org; Mon, 01 Apr 2013 07:24:28 -0400
-Received: from mail-ea0-x22d.google.com ([2a00:1450:4013:c01::22d]:45674)
+	(envelope-from <lavrin@gmail.com>) id 1UMd8v-0001Uy-Dr
+	for grub-devel@gnu.org; Mon, 01 Apr 2013 07:43:21 -0400
+Received: from mail-pb0-f42.google.com ([209.85.160.42]:45737)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1UMcqe-0003PB-Dg
-	for grub-devel@gnu.org; Mon, 01 Apr 2013 07:24:24 -0400
-Received: by mail-ea0-f173.google.com with SMTP id k11so967411eaj.4
-	for <grub-devel@gnu.org>; Mon, 01 Apr 2013 04:24:23 -0700 (PDT)
+	(envelope-from <lavrin@gmail.com>) id 1UMd8v-0001Uq-6q
+	for grub-devel@gnu.org; Mon, 01 Apr 2013 07:43:17 -0400
+Received: by mail-pb0-f42.google.com with SMTP id up7so501566pbc.29
+	for <grub-devel@gnu.org>; Mon, 01 Apr 2013 04:43:16 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=x-received:message-id:date:from:user-agent:mime-version:to:subject
-	:references:in-reply-to:x-enigmail-version:content-type;
-	bh=XWFEq/qzo7bWX4pYhH8CE/jOo2pPVxafiGnB61HFE78=;
-	b=iZZSJ7RgmWujCQyTVUjDXhsV2oEjtD7eilU/AoZq/eEf0d93aaufhWkuWT9qxqP+zy
-	hBw2jvGqHAEFaFUCrUNL7ZAJwGwZ5fj5xoEPeHZFocGY5N+s3pnVquJ996cCxXKQmdl+
-	VE+KcQXfwC99qBWRWKl3lMgY5tUV9OuPv3oiBYXEi2oxvHSQfwJVHIvc3pKQQ+B+BF1i
-	wgUDIold4h2EIli0lEXCOGoRFYOGbYG5TyFxjY4aPoTZkmoi0ogdxFt3VnOWrV1zEcpg
-	R/TI61aSWI99TJmKkrl2AG4j9i8xaiU0BzV4LG0fyI8hkkahV79SnvESAqPannnUY4Gs
-	DK4Q==
-X-Received: by 10.14.193.134 with SMTP id k6mr36704375een.37.1364815463717;
-	Mon, 01 Apr 2013 04:24:23 -0700 (PDT)
-Received: from debian.x201.phnet (245-188.1-85.cust.bluewin.ch. [85.1.188.245])
-	by mx.google.com with ESMTPS id 44sm20605198eek.5.2013.04.01.04.24.22
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Mon, 01 Apr 2013 04:24:23 -0700 (PDT)
-Message-ID: <51596E66.5080202@gmail.com>
-Date: Mon, 01 Apr 2013 13:24:22 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:10.0.12) Gecko/20130116 Icedove/10.0.12
+	h=mime-version:x-received:in-reply-to:references:date:message-id
+	:subject:from:to:content-type;
+	bh=yf3+plzwrU8TPZr8d6GLJpRd28WxCNcPLen3E1IwD2o=;
+	b=y6ck5rtDIv6e3Cj44HR8yvDpQ0tf8hFdZi9x6leMlgeGw7GGEruHPTlYEBwT3yLCjr
+	jpgwj8UazT87Ib4nb+UfKkO4bQYJ5YRv6byPFW/hcovCriiqmvXA5NdzY/HSuhSChZs+
+	m7P0osBUBasB/Xd+87Od88oVKiwVpL2V6EZZSQ98m8aoh1EX4dpgUYJ+/A2TwcM84Zn4
+	lVjikcMIiTckknO+UnHI8scbAzLd6X6iP0kXrr5dWejbGjqkmbfUV1SRZLxlQEP8MxhK
+	I9t6ciMkSOpBRyfi+gfpULpQibhfRuuSk0o88NGbgDEG7eqxmCrTW18wDwdJNDsPkf5K
+	bLDw==
 MIME-Version: 1.0
+X-Received: by 10.68.226.201 with SMTP id ru9mr17819833pbc.102.1364816596041; 
+	Mon, 01 Apr 2013 04:43:16 -0700 (PDT)
+Received: by 10.70.15.226 with HTTP; Mon, 1 Apr 2013 04:43:15 -0700 (PDT)
+In-Reply-To: <5158D082.9080008@gmail.com>
+References: <CAG=dCO3baBCPAdu7HjkktVsJb3YsfTb16BR_erYGJP27osioMQ@mail.gmail.com>
+	<5158D082.9080008@gmail.com>
+Date: Mon, 1 Apr 2013 13:43:15 +0200
+Message-ID: <CAG=dCO3EYjXz-jWaTTcT4JBjyvjdMyxSn7mkD9bJj01OFh1ZYw@mail.gmail.com>
+Subject: Re: [PATCH] Add DragonFly BSD disklabel64 support
+From: =?UTF-8?Q?Rados=C5=82aw_Szymczyszyn?= <lavrin@gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH 4/7] Support for ARM/U-Boot platforms
-References: <CAF7UmSwm_MMp7Kw4+ozEt4TNQRNTydBFoG_FSA2GuK5ZMSjF2A@mail.gmail.com>
-	<5158EDA7.2040906@gmail.com> <51595908.8040604@gmail.com>
-In-Reply-To: <51595908.8040604@gmail.com>
-X-Enigmail-Version: 1.4.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enigC73D57C5D1D326479C407404"
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4013:c01::22d
+Content-Type: multipart/alternative; boundary=e89a8ff249dd64064104d94b2036
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
+X-Received-From: 209.85.160.42
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,40 +51,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 01 Apr 2013 11:24:34 -0000
+X-List-Received-Date: Mon, 01 Apr 2013 11:43:26 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigC73D57C5D1D326479C407404
+--e89a8ff249dd64064104d94b2036
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On 01.04.2013 11:53, Francesco Lavra wrote:
+2013/4/1 Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com>
 
-> On 04/01/2013 04:15 AM, Vladimir '=CF=86-coder/phcoder' Serbinenko wrot=
-e:
->> > Which architecture is raspberry pie? I have one here and it would be=
+> On 26.03.2013 15:44, Rados=C5=82aw Szymczyszyn wrote:
+>
+> > +      if (! (dpart.boffset && dpart.bsize))
+> > +     continue;
+>
+> Why do you exclude partitions starting at 0?
+>
 
->> > good if I could use it for testing.
-> It's ARMv6, so unfortunately it's not supported by this port, which
-> works only on ARMv7.
->=20
+Sorry, my mistake. The contract says that "an uninitialized partition has a
+boffset and bsize of 0." So the correct condition would be (!
+(dpart.boffset || dpart.bsize)), but given that a zero-sized partition is
+of little use it's best to just use (dpart.bsize =3D=3D 0).
 
-Which parts prevent it from working on ARMv6?
+--e89a8ff249dd64064104d94b2036
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
+<div dir=3D"ltr"><div class=3D"gmail_extra"><div class=3D"gmail_quote">2013=
+/4/1 Vladimir &#39;=CF=86-coder/phcoder&#39; Serbinenko <span dir=3D"ltr">&=
+lt;<a href=3D"mailto:phcoder@gmail.com" target=3D"_blank">phcoder@gmail.com=
+</a>&gt;</span><br>
+<blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1p=
+x #ccc solid;padding-left:1ex">On 26.03.2013 15:44, Rados=C5=82aw Szymczysz=
+yn wrote:<br>
+<br>
+&gt; + =C2=A0 =C2=A0 =C2=A0if (! (dpart.boffset &amp;&amp; dpart.bsize))<br=
+>
+&gt; + =C2=A0 =C2=A0 continue;<br>
+<br>
+Why do you exclude partitions starting at 0?<br></blockquote><div><br>Sorry=
+, my mistake. The contract says that &quot;an uninitialized partition has a=
+ boffset and bsize of 0.&quot; So the correct condition would be (! (dpart.=
+boffset || dpart.bsize)), but given that a zero-sized partition is of littl=
+e use it&#39;s best to just use (dpart.bsize =3D=3D 0).<br>
+</div></div></div></div>
 
---------------enigC73D57C5D1D326479C407404
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.12 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iF4EAREKAAYFAlFZbmYACgkQNak7dOguQgmk5wEAufAV2FtYsOzWDQcbt08rx1MP
-K1zo1WGwa2ehxGL04jcA/11xdByZGzSh4D9cxUM/g+4jHwI/nKhLo6dC6IqdMKER
-=yLoF
------END PGP SIGNATURE-----
-
---------------enigC73D57C5D1D326479C407404--
+--e89a8ff249dd64064104d94b2036--
 
