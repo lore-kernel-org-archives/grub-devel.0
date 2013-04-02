@@ -1,49 +1,48 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UMhrL-0004Vt-3i
-	for mharc-grub-devel@gnu.org; Mon, 01 Apr 2013 12:45:27 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:42563)
+	id 1UN7zQ-0004VR-TX
+	for mharc-grub-devel@gnu.org; Tue, 02 Apr 2013 16:39:32 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:48423)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <francescolavra.fl@gmail.com>) id 1UMhrC-0004Pk-0A
-	for grub-devel@gnu.org; Mon, 01 Apr 2013 12:45:26 -0400
+	(envelope-from <psusi@ubuntu.com>) id 1UN7zN-0004Nq-4t
+	for grub-devel@gnu.org; Tue, 02 Apr 2013 16:39:30 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <francescolavra.fl@gmail.com>) id 1UMhr4-0002NX-5b
-	for grub-devel@gnu.org; Mon, 01 Apr 2013 12:45:17 -0400
-Received: from mail-ee0-f44.google.com ([74.125.83.44]:56957)
+	(envelope-from <psusi@ubuntu.com>) id 1UN7zH-0002Ep-43
+	for grub-devel@gnu.org; Tue, 02 Apr 2013 16:39:29 -0400
+Received: from cdptpa-omtalb.mail.rr.com ([75.180.132.120]:40138)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <francescolavra.fl@gmail.com>) id 1UMhr3-0002My-VK
-	for grub-devel@gnu.org; Mon, 01 Apr 2013 12:45:10 -0400
-Received: by mail-ee0-f44.google.com with SMTP id l10so1140994eei.31
-	for <grub-devel@gnu.org>; Mon, 01 Apr 2013 09:45:09 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=x-received:message-id:date:from:user-agent:mime-version:to:subject
-	:references:in-reply-to:content-type:content-transfer-encoding;
-	bh=X3UG+j77htm3E8T5Vn9CKXZvS2zc2YEPH3Ug21j44v8=;
-	b=byJNrFWcACNVFpRrETWjx1WXyq83sKNdJREfbvyRkQewWC7eTFUYL5lcJ3N5dd9IUE
-	gAZqx4bIHVxfCSFypra0+aGcXWECuHzlmVEB7t02Gofme9aKVbHPOACbiVnxlzSOXE9V
-	coplXQkwW/lEEL6D3n0KSVWLNPx6ziHSmQAaY0Kq2O5P2Z7wihcDRZy8VYe3r8Lsu8xi
-	SBePLHxyW7NPNPtqe71lbWMwvPxS77R0/PYns/MWUPVInhVbs0R6iVr17aoJYyLoLvf+
-	HdeKeInOOTHHdvkWrwNbRAw+LN2F9vnRq4nPjybhQls75Nzgo/7mRIPnwdcmnl6HVAb9
-	lqJA==
-X-Received: by 10.15.61.8 with SMTP id h8mr272112eex.33.1364834709105;
-	Mon, 01 Apr 2013 09:45:09 -0700 (PDT)
-Received: from [192.168.56.2] ([151.36.245.148])
-	by mx.google.com with ESMTPS id u44sm22067104eel.7.2013.04.01.09.45.07
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Mon, 01 Apr 2013 09:45:08 -0700 (PDT)
-Message-ID: <5159B99C.9030304@gmail.com>
-Date: Mon, 01 Apr 2013 18:45:16 +0200
-From: Francesco Lavra <francescolavra.fl@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux i686;
-	rv:7.0.1) Gecko/20110929 Thunderbird/7.0.1
+	(envelope-from <psusi@ubuntu.com>) id 1UN7zH-0002Ei-0l
+	for grub-devel@gnu.org; Tue, 02 Apr 2013 16:39:23 -0400
+X-Authority-Analysis: v=2.0 cv=XL2yuHdE c=1 sm=0 a=/DbS/tiKggfTkRRHPZEB4g==:17
+	a=Qsx_du5GiBkA:10 a=z55uD49gxukA:10 a=8yPQW6LNhb8A:10
+	a=S1A5HrydsesA:10 a=8nJEP1OIZ-IA:10 a=fxJcL_dCAAAA:8
+	a=gI-ExQyv8DYA:10 a=QfKxxUxMAAAA:8 a=pGLkceISAAAA:8
+	a=pq1tI7ZqKAwRDUQY90sA:9 a=wPNLvfGTeEIA:10
+	a=/DbS/tiKggfTkRRHPZEB4g==:117
+X-Cloudmark-Score: 0
+X-Authenticated-User: 
+X-Originating-IP: 67.78.168.186
+Received: from [67.78.168.186] ([67.78.168.186:49562] helo=[10.1.1.236])
+	by cdptpa-oedge04.mail.rr.com (envelope-from <psusi@ubuntu.com>)
+	(ecelerity 2.2.3.46 r()) with ESMTP
+	id DF/D0-25887-9F14B515; Tue, 02 Apr 2013 20:39:22 +0000
+Message-ID: <515B41F9.1080409@ubuntu.com>
+Date: Tue, 02 Apr 2013 16:39:21 -0400
+From: Phillip Susi <psusi@ubuntu.com>
+User-Agent: Mozilla/5.0 (Windows NT 6.1;
+	rv:17.0) Gecko/20130307 Thunderbird/17.0.4
 MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] Add missing ARM relocation codes and fix existing ones
-References: <51462936.1020106@gmail.com>
-In-Reply-To: <51462936.1020106@gmail.com>
+Subject: Re: [PATCH 5/7] add imported "FDT" module for flattened device tree
+	operations
+References: <CAF7UmSz+Fz0ZNhK_UKGZefe=W0qJVEsK0SKrTJwqm_4-F8g5Tw@mail.gmail.com>
+In-Reply-To: <CAF7UmSz+Fz0ZNhK_UKGZefe=W0qJVEsK0SKrTJwqm_4-F8g5Tw@mail.gmail.com>
+X-Enigmail-Version: 1.5.1
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
-X-Received-From: 74.125.83.44
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 75.180.132.120
+Cc: Leif Lindholm <leif.lindholm@linaro.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -56,23 +55,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 01 Apr 2013 16:45:26 -0000
+X-List-Received-Date: Tue, 02 Apr 2013 20:39:31 -0000
 
-On 03/17/2013 09:36 PM, Francesco Lavra wrote:
-> I'm working on the GRUB port to ARM using the EFI platform. When
-> generating a relocatable ARM image, some relocation entries use a
-> relocation code (0x33) which is not defined in include/grub/elf.h. So I
-> went through the latest edition of the ELF specification for the ARM
-> architecture (ARM IHI 0044E) and added the missing definitions to the
-> header file. I also noticed some differences between the existing
-> definitions and the spec: some relocation names are different from the
-> spec, some definitions aren't in the spec at all, and one
-> (R_ARM_IRELATIVE) has a different value than that from the spec. So
-> while at it I fixed those differences as well. Hence this patch.
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA1
 
-Ping?
-Do you see any merit in this patch?
+Your patches can not be reviewed inline because your mail client is
+incorrectly setting the mime type to application/octet-stream and the
+disposition to attachment.  Please fix this.
 
-Thanks,
-Francesco
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2.0.17 (MingW32)
+Comment: Using GnuPG with Thunderbird - http://www.enigmail.net/
+
+iQEcBAEBAgAGBQJRW0H5AAoJEJrBOlT6nu75eQ8H/jb5IzgyChXT/UMkT7ZtS/SG
+oWeN/abnRXp8Zo16Xo2saT+MiddnTfq8jpwSOvGBAAMsbd6Jdj/4aDgkusyhO0fh
+7n+VuzBIDSVXnlSbMEr9RhMlHKyucJDAAmKmiMzpqHz/Uqrt4yNXWBVOGZGg6Y8N
+l3T0Ne3cxc2DRgXb0TgH8vDiRkTEVDHxAp1U/o98maOtLg7+rbXNsiDkPRUYkXcJ
+A3xDnwbzkTKamPuX9ChHwGJkQceeAG6nCFbrof+5ypWaFI7Zx7NjNciEHA5wY/zx
+BDGSrhFL77mDtVPsfYXA8GMooL+ia+3wTWYarhPrtFPi7mq/ny266tQJKk47xOU=
+=3yGf
+-----END PGP SIGNATURE-----
 
