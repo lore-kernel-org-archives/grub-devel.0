@@ -1,54 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UNKwE-0007xm-1a
-	for mharc-grub-devel@gnu.org; Wed, 03 Apr 2013 06:29:06 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:39231)
+	id 1UNOsk-0001bY-Fg
+	for mharc-grub-devel@gnu.org; Wed, 03 Apr 2013 10:41:46 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:55481)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1UNKw5-0007we-0x
-	for grub-devel@gnu.org; Wed, 03 Apr 2013 06:29:04 -0400
+	(envelope-from <leif.lindholm@linaro.org>) id 1UNOsZ-0001NS-7t
+	for grub-devel@gnu.org; Wed, 03 Apr 2013 10:41:45 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1UNKvz-0002bv-Cn
-	for grub-devel@gnu.org; Wed, 03 Apr 2013 06:28:56 -0400
-Received: from mail-wi0-x22b.google.com ([2a00:1450:400c:c05::22b]:48108)
+	(envelope-from <leif.lindholm@linaro.org>) id 1UNOsT-0002Yj-AH
+	for grub-devel@gnu.org; Wed, 03 Apr 2013 10:41:35 -0400
+Received: from mail-wg0-x229.google.com ([2a00:1450:400c:c00::229]:43376)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1UNKvz-0002bn-6S
-	for grub-devel@gnu.org; Wed, 03 Apr 2013 06:28:51 -0400
-Received: by mail-wi0-f171.google.com with SMTP id hn17so3454306wib.4
-	for <grub-devel@gnu.org>; Wed, 03 Apr 2013 03:28:50 -0700 (PDT)
+	(envelope-from <leif.lindholm@linaro.org>) id 1UNOsS-0002Ya-VY
+	for grub-devel@gnu.org; Wed, 03 Apr 2013 10:41:29 -0400
+Received: by mail-wg0-f41.google.com with SMTP id y10so4308447wgg.4
+	for <grub-devel@gnu.org>; Wed, 03 Apr 2013 07:41:28 -0700 (PDT)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=google.com; s=20120113;
-	h=x-received:date:from:to:subject:message-id:references:mime-version
-	:content-type:content-disposition:in-reply-to:user-agent
-	:x-gm-message-state;
-	bh=yw6lzJln3dnYVZNB4V/fl4ve0F1eknIJ4eDmgolCLrI=;
-	b=Sj86EV+f+VNIeCP9HuYIs3Zhpj9L2iPPwpDppL9ndRS79MKDJHMugfDEyKyYZ8HzU8
-	/ZyOuMnLFUr5LNWi6/TxDnAy5cldXA4eCvTRB1brlpyjOVtpGZnsR6iX/KlFXL2TJE4K
-	D5pU50ehCXXhbMfepf5tWR3HoUpYoflws2xgc/b+1ltkuQZyrLml1khLMJ1XoQJ2EkDR
-	xPAjLq06CM0SuGUZBpAL1ewmO+XDfBNGE+LC71AkwoKG7JqlCZkvJTe1W7yNjwTamgP8
-	wV2yJq8qDGxBXELnnhjUWnyj2TfXa4o/mb2OyEiUylWYXz8bVwAMPf6ipW8tMJcKp85u
-	gbYg==
-X-Received: by 10.194.63.109 with SMTP id f13mr229698wjs.11.1364984930431;
-	Wed, 03 Apr 2013 03:28:50 -0700 (PDT)
+	h=x-received:date:from:to:cc:subject:message-id:references
+	:mime-version:content-type:content-disposition:in-reply-to
+	:user-agent:x-gm-message-state;
+	bh=w/mhdB1uuR3Ijr+WqfxbYYMSbG2jcDRkKBIpvb9af5A=;
+	b=ULBHii9KTYelbRp46OkYWwuXdHvA7V3Qz59e9LAAUL5JofMGstZNjA5187lQuPD77I
+	wfq8uM/FhPjYPGFMUc2B4ffPsXQjPwgCw4BuAUlY36PSYW+47ccLW3+S+/NqnaBacPGl
+	e0gxph6PV9bI8swuwCwCfinrBjmr158ZrZ+IyPiavzY5Ch44G2ZGhDdXnQWqSR6FGNOh
+	BDeYRGXbGc7cU2nuHhb3JOTXreXxCukKXMuhe25qIzLHDbln8Llpa/Mayyu0EjVFWx76
+	jRazYBeVQyEGY/qbf2nkkkj2sX4T+KLZujY4VjA9JKSQBEnsoo+z0bKEueLGHvPpiBP/
+	aArg==
+X-Received: by 10.180.188.141 with SMTP id ga13mr23465130wic.9.1365000088047; 
+	Wed, 03 Apr 2013 07:41:28 -0700 (PDT)
 Received: from rocoto.smurfnet.nu ([2001:4b98:dc0:41:216:3eff:fea7:75f3])
-	by mx.google.com with ESMTPS id gl11sm23945949wic.8.2013.04.03.03.28.48
+	by mx.google.com with ESMTPS id fg6sm9574884wib.10.2013.04.03.07.41.26
 	(version=TLSv1 cipher=RC4-SHA bits=128/128);
-	Wed, 03 Apr 2013 03:28:49 -0700 (PDT)
-Date: Wed, 3 Apr 2013 10:29:19 +0000
+	Wed, 03 Apr 2013 07:41:27 -0700 (PDT)
+Date: Wed, 3 Apr 2013 14:41:57 +0000
 From: Leif Lindholm <leif.lindholm@linaro.org>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH 4/7] Support for ARM/U-Boot platforms
-Message-ID: <20130403102919.GE23069@rocoto.smurfnet.nu>
-References: <CAF7UmSwm_MMp7Kw4+ozEt4TNQRNTydBFoG_FSA2GuK5ZMSjF2A@mail.gmail.com>
-	<5158EDA7.2040906@gmail.com> <51595908.8040604@gmail.com>
-	<51596E66.5080202@gmail.com> <515999AE.8080708@gmail.com>
+Subject: Re: [PATCH 1/7] ARM/U-Boot basic build system additions
+Message-ID: <20130403144157.GG23069@rocoto.smurfnet.nu>
+References: <CAF7UmSxYa_oLCHHUic9hFBDZoB4MMgaJAhBvHnCaxwur5dJGrw@mail.gmail.com>
+	<51570028.8090202@gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <515999AE.8080708@gmail.com>
+In-Reply-To: <51570028.8090202@gmail.com>
 User-Agent: Mutt/1.5.20 (2009-06-14)
-X-Gm-Message-State: ALoCoQmUNL0OJr2nI9nCqvA76Y7F1Tj2+SSigo/JD4Bz+S3kSdWtB6WnSi01Kf33W84FwuZdvFcN
+X-Gm-Message-State: ALoCoQnrA0DxK9uOpd6/wSP0Orn+5Z8aENP+osbQxjgKiaWL0V1invnQ4NonAVkNzDzyAgb/PP+t
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:400c:c05::22b
+X-Received-From: 2a00:1450:400c:c00::229
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,28 +60,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 03 Apr 2013 10:29:04 -0000
+X-List-Received-Date: Wed, 03 Apr 2013 14:41:45 -0000
 
-On Mon, Apr 01, 2013 at 04:29:02PM +0200, Francesco Lavra wrote:
-> >> On 04/01/2013 04:15 AM, Vladimir '??-coder/phcoder' Serbinenko wrote:
-> >>>> Which architecture is raspberry pie? I have one here and it would be
-> >>>> good if I could use it for testing.
-> >> It's ARMv6, so unfortunately it's not supported by this port, which
-> >> works only on ARMv7.
-> > 
-> > Which parts prevent it from working on ARMv6?
+On Sat, Mar 30, 2013 at 04:09:28PM +0100, Francesco Lavra wrote:
+> > +  CFLAGS_PLATFORM += -mthumb-interwork -mno-unaligned-access -mlong-calls
+> > +  CCASFLAGS_PLATFORM = -Wa,-mimplicit-it=thumb
 > 
-> I haven't studied ARMv6, but I can say that at least some assembly
-> instructions used by the cache maintenance code in kern/arm/cache.S
-> (such as DMB, DSB and ISB) have been introduced in ARMv7, as well as
-> some coprocessor operations (specifically, I'm looking at those used in
-> the clean_invalidate_dcache routine in the same file).
+> The -mimplicit-it=thumb assembler option is generally frowned upon and
+> is used mostly to convert existing pieces of code from ARM to Thumb
+> encoding.
+> Since you are writing new code, it's better to avoid this option and
+> manually insert IT instructions in the assembly where appropriate.
 
-That pretty much sums it up.
-Plus, with the ARM1176 not supporting Thumb-2 extensions of Thumb
-instruction set, you would also need to ensure all of the ASM could
-build as ARM, and that all relocations required for an ARM build were
-implemented.
+Sure, quite a simple change.
+Will be in next version of patches.
 
 /
     Leif
