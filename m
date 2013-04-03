@@ -1,53 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UNJDf-0003iG-40
-	for mharc-grub-devel@gnu.org; Wed, 03 Apr 2013 04:38:59 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:36675)
+	id 1UNJgW-0000h7-Sz
+	for mharc-grub-devel@gnu.org; Wed, 03 Apr 2013 05:08:48 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:46723)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1UNJDX-0003eC-JM
-	for grub-devel@gnu.org; Wed, 03 Apr 2013 04:38:57 -0400
+	(envelope-from <phcoder@gmail.com>) id 1UNJgO-0000gv-Sg
+	for grub-devel@gnu.org; Wed, 03 Apr 2013 05:08:48 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1UNJDR-0004VB-J2
-	for grub-devel@gnu.org; Wed, 03 Apr 2013 04:38:51 -0400
-Received: from mail-ea0-x231.google.com ([2a00:1450:4013:c01::231]:56108)
+	(envelope-from <phcoder@gmail.com>) id 1UNJgJ-00084W-St
+	for grub-devel@gnu.org; Wed, 03 Apr 2013 05:08:40 -0400
+Received: from mail-ea0-x22c.google.com ([2a00:1450:4013:c01::22c]:60190)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1UNJDR-0004Ut-BL
-	for grub-devel@gnu.org; Wed, 03 Apr 2013 04:38:45 -0400
-Received: by mail-ea0-f177.google.com with SMTP id q14so545503eaj.8
-	for <grub-devel@gnu.org>; Wed, 03 Apr 2013 01:38:44 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1UNJgJ-00084S-Jp
+	for grub-devel@gnu.org; Wed, 03 Apr 2013 05:08:35 -0400
+Received: by mail-ea0-f172.google.com with SMTP id z7so582546eaf.3
+	for <grub-devel@gnu.org>; Wed, 03 Apr 2013 02:08:34 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=x-received:message-id:date:from:user-agent:mime-version:to:subject
 	:references:in-reply-to:x-enigmail-version:content-type;
-	bh=uOdO0/lY80MHXWRyaNasQJMgOXPiNUrUgxBivtPManw=;
-	b=fn5YWcuqEAfCWR0qNzMkb9o29LsqP9dLqt3p14CxA7YfcKyMqgdckq3ARFouVEDW+2
-	mEvxojtm8QDJSKPxznh/uSQEohNoT7jSqf5DUT3mMrYmGP4gu0MNS+wy3/s9rCaRSDtI
-	KZKU+nOCnPUViEO3AViicYh8XHQtRKuehU7tIg+uUPfPGs6mGfdNO39LIomS7Fj8xpgr
-	7ek3PRKJ6mKPa9X1GQENWoouJzSidTqWjxCtjVRuTe6gXYM7VAEWOFT9FPnFA0e9mglL
-	BcmmibLP8EfrRIjyH5KOmNY0Dl7WwUSBqejLLE7C8Thmc4I/UOR+qMixaJS3Y5x6m6fJ
-	5Swg==
-X-Received: by 10.15.36.135 with SMTP id i7mr1724140eev.34.1364978324549;
-	Wed, 03 Apr 2013 01:38:44 -0700 (PDT)
+	bh=qsLDp2BIqf1nXddRig21lX4ACqc9c2hZBG2fNtlLhVs=;
+	b=iT5/L0026od4Ovj0CiCALIIPEnSztdWUEZWYqiS1ctAaN0cudE/EVpuQ7TyfmWQfBw
+	N2PS+PwIglOUf5mxYMdumWVUZrQPYbF2GKqZPbZ3lhoIf+7ZEa+FX2e6Ck3n7WIpJD+B
+	1NlYNURF3x4QHdQjWqPHi9nZFhVJtvM1rSe0p7KleZ0J2RWajlZN9AexTgtDq+SawK3q
+	xH8NLRp0kTU00M72TrHSGp97GmhJkjCKYyUUjgXxsVmM9x8OnbB477dW8hO4fcVYsK2a
+	mjXQhJ3lW5Gy7LAgiiRCwxK5hR8TtnxZp/wO+WgUQ2Z/PZsIFG7kBM5PWMxTt/4uk3Z3
+	KIFw==
+X-Received: by 10.15.111.202 with SMTP id cj50mr2050600eeb.6.1364980114752;
+	Wed, 03 Apr 2013 02:08:34 -0700 (PDT)
 Received: from debian.x201.phnet (77-88.1-85.cust.bluewin.ch. [85.1.88.77])
-	by mx.google.com with ESMTPS id q5sm6818773eeo.17.2013.04.03.01.38.42
+	by mx.google.com with ESMTPS id f47sm6930916eep.13.2013.04.03.02.08.33
 	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Wed, 03 Apr 2013 01:38:43 -0700 (PDT)
-Message-ID: <515BD82E.6080805@gmail.com>
-Date: Wed, 03 Apr 2013 09:20:14 +0200
+	Wed, 03 Apr 2013 02:08:34 -0700 (PDT)
+Message-ID: <515BF190.2010604@gmail.com>
+Date: Wed, 03 Apr 2013 11:08:32 +0200
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
 	rv:10.0.12) Gecko/20130116 Icedove/10.0.12
 MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] multistring support in gui_label
-References: <1433564.XLGijaNbUn@icedphoenix>
-In-Reply-To: <1433564.XLGijaNbUn@icedphoenix>
+Subject: Re: [PATCH] Add DragonFly BSD disklabel64 support
+References: <CAG=dCO3baBCPAdu7HjkktVsJb3YsfTb16BR_erYGJP27osioMQ@mail.gmail.com>
+In-Reply-To: <CAG=dCO3baBCPAdu7HjkktVsJb3YsfTb16BR_erYGJP27osioMQ@mail.gmail.com>
 X-Enigmail-Version: 1.4.1
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="------------enigD738E76A5F5E4719ED6E4C9F"
+	boundary="------------enig2FD9800F18C107735DFD8C82"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4013:c01::231
+X-Received-From: 2a00:1450:4013:c01::22c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -60,30 +60,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 03 Apr 2013 08:38:57 -0000
+X-List-Received-Date: Wed, 03 Apr 2013 09:08:48 -0000
 
 This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigD738E76A5F5E4719ED6E4C9F
+--------------enig2FD9800F18C107735DFD8C82
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On 22.03.2013 16:58, Vladimir Testov wrote:
+On 26.03.2013 15:44, Rados=C5=82aw Szymczyszyn wrote:
 
-> +    word_width =3D label_string_width (buf, font, l_lastend, end);
-> +    if (isvertical || (str_width + word_width > l_width)) // can't add=
- new word
-> +      {
+> +fail:
+> +  return grub_error (GRUB_ERR_BAD_PART_TABLE, "disklabel64 not found")=
+;
+> +}
 
-Please don't use // comments. This code completely forgets the cases
-when even the first word doesn't fit in the available space.
-The code as whole breaks some unicode concepts like e.g. bidi stack.
-Could you reuse the already available line-vreaking algorithm in
-normal/term.c and normal/charset.c ? Since the line-breaking is
-artificially disabled for labels it should require only minor
-adjustments to be reenabled.
+There is only one user for this label. Please put this part directly at
+where it's used
 
 
---------------enigD738E76A5F5E4719ED6E4C9F
+--------------enig2FD9800F18C107735DFD8C82
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -92,10 +87,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.12 (GNU/Linux)
 Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-iF4EAREKAAYFAlFb2C4ACgkQNak7dOguQgm8lwD8C1GS/jE0mOlo2i64SdScXsIB
-h1dgLlDXvy9EsPbVGDEBAJq932EWu+wb7bqMV51xYAwZMqbMg4VqYUHpyON12AZJ
-=WpSL
+iF4EAREKAAYFAlFb8ZEACgkQNak7dOguQgmGMAEAqBwbhXVvvSbVhSKrJmv4IRUK
+48nOrF1PuXADCMDslcYA/iwN4Du+BQxOn6g/Acocm7hyovsJaVARENjkACevnlBP
+=Vyfv
 -----END PGP SIGNATURE-----
 
---------------enigD738E76A5F5E4719ED6E4C9F--
+--------------enig2FD9800F18C107735DFD8C82--
 
