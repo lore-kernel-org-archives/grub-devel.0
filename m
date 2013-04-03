@@ -1,53 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UNIj1-0003O6-NP
-	for mharc-grub-devel@gnu.org; Wed, 03 Apr 2013 04:07:19 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:52299)
+	id 1UNJDf-0003iG-40
+	for mharc-grub-devel@gnu.org; Wed, 03 Apr 2013 04:38:59 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:36675)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1UNIix-0003Ig-Qa
-	for grub-devel@gnu.org; Wed, 03 Apr 2013 04:07:18 -0400
+	(envelope-from <phcoder@gmail.com>) id 1UNJDX-0003eC-JM
+	for grub-devel@gnu.org; Wed, 03 Apr 2013 04:38:57 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1UNIiv-0008QG-2Y
-	for grub-devel@gnu.org; Wed, 03 Apr 2013 04:07:15 -0400
-Received: from mail-wi0-x229.google.com ([2a00:1450:400c:c05::229]:57970)
+	(envelope-from <phcoder@gmail.com>) id 1UNJDR-0004VB-J2
+	for grub-devel@gnu.org; Wed, 03 Apr 2013 04:38:51 -0400
+Received: from mail-ea0-x231.google.com ([2a00:1450:4013:c01::231]:56108)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1UNIiu-0008Pt-S3
-	for grub-devel@gnu.org; Wed, 03 Apr 2013 04:07:12 -0400
-Received: by mail-wi0-f169.google.com with SMTP id c10so4016778wiw.4
-	for <grub-devel@gnu.org>; Wed, 03 Apr 2013 01:07:11 -0700 (PDT)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=google.com; s=20120113;
-	h=x-received:date:from:to:cc:subject:message-id:references
-	:mime-version:content-type:content-disposition:in-reply-to
-	:user-agent:x-gm-message-state;
-	bh=cLlY+efKwIJbgWAlq2r/qOCXgwtJo9KMMI1c69K7N+g=;
-	b=K5nm2y+KDxVGTVRfxZ3NiuLvjGA2OrZiuQzR6f+NFs09DEuTeFuv1Jz33vPOHeUwUR
-	GEIsE0rfPw0J9k7DzEHlf5itHfqSlY9OkvJv9815pgRUVAwm23Dcs4hpec88GdD4Tr/V
-	13gEW6qlDR+wyghb7mNc1ki2ymu90vwH0eRgU3aT3hACYdXiSxvDEvOXUS9flWlwDMQs
-	bVawy3ITPCIRbXvisGcGfFYDfGPsCdVkflvvvMZLsyTvtKaNyIk56MSMxw/iC4bI7cUw
-	aqNSA/8MnTAzsukKk3H+MMIknQ3Emfw6FIbsamkqN+Ft0FrzByFziihzlXEceJR5r9OI
-	Ka/g==
-X-Received: by 10.194.173.228 with SMTP id bn4mr1139358wjc.20.1364976431808;
-	Wed, 03 Apr 2013 01:07:11 -0700 (PDT)
-Received: from rocoto.smurfnet.nu ([2001:4b98:dc0:41:216:3eff:fea7:75f3])
-	by mx.google.com with ESMTPS id h10sm7285654wic.8.2013.04.03.01.07.09
-	(version=TLSv1 cipher=RC4-SHA bits=128/128);
-	Wed, 03 Apr 2013 01:07:11 -0700 (PDT)
-Date: Wed, 3 Apr 2013 08:07:41 +0000
-From: Leif Lindholm <leif.lindholm@linaro.org>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] Add missing ARM relocation codes and fix existing ones
-Message-ID: <20130403080741.GD23069@rocoto.smurfnet.nu>
-References: <51462936.1020106@gmail.com>
- <5159B99C.9030304@gmail.com>
+	(envelope-from <phcoder@gmail.com>) id 1UNJDR-0004Ut-BL
+	for grub-devel@gnu.org; Wed, 03 Apr 2013 04:38:45 -0400
+Received: by mail-ea0-f177.google.com with SMTP id q14so545503eaj.8
+	for <grub-devel@gnu.org>; Wed, 03 Apr 2013 01:38:44 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=x-received:message-id:date:from:user-agent:mime-version:to:subject
+	:references:in-reply-to:x-enigmail-version:content-type;
+	bh=uOdO0/lY80MHXWRyaNasQJMgOXPiNUrUgxBivtPManw=;
+	b=fn5YWcuqEAfCWR0qNzMkb9o29LsqP9dLqt3p14CxA7YfcKyMqgdckq3ARFouVEDW+2
+	mEvxojtm8QDJSKPxznh/uSQEohNoT7jSqf5DUT3mMrYmGP4gu0MNS+wy3/s9rCaRSDtI
+	KZKU+nOCnPUViEO3AViicYh8XHQtRKuehU7tIg+uUPfPGs6mGfdNO39LIomS7Fj8xpgr
+	7ek3PRKJ6mKPa9X1GQENWoouJzSidTqWjxCtjVRuTe6gXYM7VAEWOFT9FPnFA0e9mglL
+	BcmmibLP8EfrRIjyH5KOmNY0Dl7WwUSBqejLLE7C8Thmc4I/UOR+qMixaJS3Y5x6m6fJ
+	5Swg==
+X-Received: by 10.15.36.135 with SMTP id i7mr1724140eev.34.1364978324549;
+	Wed, 03 Apr 2013 01:38:44 -0700 (PDT)
+Received: from debian.x201.phnet (77-88.1-85.cust.bluewin.ch. [85.1.88.77])
+	by mx.google.com with ESMTPS id q5sm6818773eeo.17.2013.04.03.01.38.42
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Wed, 03 Apr 2013 01:38:43 -0700 (PDT)
+Message-ID: <515BD82E.6080805@gmail.com>
+Date: Wed, 03 Apr 2013 09:20:14 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:10.0.12) Gecko/20130116 Icedove/10.0.12
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <5159B99C.9030304@gmail.com>
-User-Agent: Mutt/1.5.20 (2009-06-14)
-X-Gm-Message-State: ALoCoQntDWPAvVGcn8YQAHPeYQBimgHPTM4x1sRysnU/DpQYhcpLlqsS2cGXSjz5t4b8zHd+7BTM
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH] multistring support in gui_label
+References: <1433564.XLGijaNbUn@icedphoenix>
+In-Reply-To: <1433564.XLGijaNbUn@icedphoenix>
+X-Enigmail-Version: 1.4.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enigD738E76A5F5E4719ED6E4C9F"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:400c:c05::229
+X-Received-From: 2a00:1450:4013:c01::231
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -60,31 +60,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 03 Apr 2013 08:07:18 -0000
+X-List-Received-Date: Wed, 03 Apr 2013 08:38:57 -0000
 
-On Mon, Apr 01, 2013 at 06:45:16PM +0200, Francesco Lavra wrote:
-> On 03/17/2013 09:36 PM, Francesco Lavra wrote:
-> > I'm working on the GRUB port to ARM using the EFI platform. When
-> > generating a relocatable ARM image, some relocation entries use a
-> > relocation code (0x33) which is not defined in include/grub/elf.h. So I
-> > went through the latest edition of the ELF specification for the ARM
-> > architecture (ARM IHI 0044E) and added the missing definitions to the
-> > header file. I also noticed some differences between the existing
-> > definitions and the spec: some relocation names are different from the
-> > spec, some definitions aren't in the spec at all, and one
-> > (R_ARM_IRELATIVE) has a different value than that from the spec. So
-> > while at it I fixed those differences as well. Hence this patch.
-> 
-> Ping?
-> Do you see any merit in this patch?
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enigD738E76A5F5E4719ED6E4C9F
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Apologies, was moving desks at the office, and moved my mailing list
-subscription to @linaro.org at the same time, so managed to miss this
-one completely.
+On 22.03.2013 16:58, Vladimir Testov wrote:
 
-I'm happy for it to go in - it adds THM_JUMP19, which means I can drop
-that from my patches.
+> +    word_width =3D label_string_width (buf, font, l_lastend, end);
+> +    if (isvertical || (str_width + word_width > l_width)) // can't add=
+ new word
+> +      {
 
-/
-    Leif
+Please don't use // comments. This code completely forgets the cases
+when even the first word doesn't fit in the available space.
+The code as whole breaks some unicode concepts like e.g. bidi stack.
+Could you reuse the already available line-vreaking algorithm in
+normal/term.c and normal/charset.c ? Since the line-breaking is
+artificially disabled for labels it should require only minor
+adjustments to be reenabled.
+
+
+--------------enigD738E76A5F5E4719ED6E4C9F
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.12 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+
+iF4EAREKAAYFAlFb2C4ACgkQNak7dOguQgm8lwD8C1GS/jE0mOlo2i64SdScXsIB
+h1dgLlDXvy9EsPbVGDEBAJq932EWu+wb7bqMV51xYAwZMqbMg4VqYUHpyON12AZJ
+=WpSL
+-----END PGP SIGNATURE-----
+
+--------------enigD738E76A5F5E4719ED6E4C9F--
 
