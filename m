@@ -1,55 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UNTso-0002Tj-CH
-	for mharc-grub-devel@gnu.org; Wed, 03 Apr 2013 16:02:10 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:58154)
+	id 1UNjfu-0006Lt-Qx
+	for mharc-grub-devel@gnu.org; Thu, 04 Apr 2013 08:53:54 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:48682)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1UNTsk-0002K0-4u
-	for grub-devel@gnu.org; Wed, 03 Apr 2013 16:02:08 -0400
+	(envelope-from <leif.lindholm@linaro.org>) id 1UNjfp-0006Ib-Gw
+	for grub-devel@gnu.org; Thu, 04 Apr 2013 08:53:53 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1UNTsh-0003nJ-6H
-	for grub-devel@gnu.org; Wed, 03 Apr 2013 16:02:06 -0400
-Received: from mail-ea0-x232.google.com ([2a00:1450:4013:c01::232]:63358)
+	(envelope-from <leif.lindholm@linaro.org>) id 1UNjfm-0007YW-M3
+	for grub-devel@gnu.org; Thu, 04 Apr 2013 08:53:49 -0400
+Received: from mail-we0-x22b.google.com ([2a00:1450:400c:c03::22b]:45680)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1UNTsg-0003n1-WC
-	for grub-devel@gnu.org; Wed, 03 Apr 2013 16:02:03 -0400
-Received: by mail-ea0-f178.google.com with SMTP id o10so803700eaj.23
-	for <grub-devel@gnu.org>; Wed, 03 Apr 2013 13:02:02 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=x-received:message-id:date:from:user-agent:mime-version:to:subject
-	:references:in-reply-to:x-enigmail-version:content-type;
-	bh=J27LeUv8GOw0HPSkIpjOda+73vBelk23BNdi2J5aQa4=;
-	b=sBSkF2CoXzpfA0vpbOIs4PRnjGOeCf1SOOMfgKkrWx4Ow+XXsseWPw9knSnO9DhcHb
-	S18+zYG4MEuxwSGhHJ18pPkYzFenucF/CL4kIbRQp9jV5zH9RBnPKRqmrcPZkQgzo4vC
-	tT1tBYDAXYsDZk4t9Tif0WSLx9EHA0Z9y47IXTIAFeioBoGgoL1bY3wGXsVZP5BXJhbT
-	s92E6Gck/8xTsAg+yI23FyNViBE1AGWhOWoW0Q7BnvDbTkYfSJ5FwjToREwotpYZX/k9
-	wiBPnydlp8IU3qzyQO8L0SArXpYxoMGOXB/SeNBVRO0xIdYxI3z+375BvrJpxezP3DpX
-	6kqA==
-X-Received: by 10.14.183.198 with SMTP id q46mr5956365eem.1.1365019322180;
-	Wed, 03 Apr 2013 13:02:02 -0700 (PDT)
-Received: from debian.x201.phnet (77-88.1-85.cust.bluewin.ch. [85.1.88.77])
-	by mx.google.com with ESMTPS id f47sm8961923eep.13.2013.04.03.13.02.00
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Wed, 03 Apr 2013 13:02:01 -0700 (PDT)
-Message-ID: <515C8AB7.7000602@gmail.com>
-Date: Wed, 03 Apr 2013 22:01:59 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:10.0.12) Gecko/20130116 Icedove/10.0.12
-MIME-Version: 1.0
+	(envelope-from <leif.lindholm@linaro.org>) id 1UNjfm-0007YH-FS
+	for grub-devel@gnu.org; Thu, 04 Apr 2013 08:53:46 -0400
+Received: by mail-we0-f171.google.com with SMTP id d46so1946729wer.2
+	for <grub-devel@gnu.org>; Thu, 04 Apr 2013 05:53:45 -0700 (PDT)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=google.com; s=20120113;
+	h=x-received:date:from:to:cc:subject:message-id:references
+	:mime-version:content-type:content-disposition:in-reply-to
+	:user-agent:x-gm-message-state;
+	bh=TG2KE6oX1o3bX5WRfcUdE/u2aJhJiSZRmJ+tg9fHi/Y=;
+	b=hITrF9Ts6jx/dAVQ+lBw0utiumK+WD4BpqxkMqs723ebywAGTZE8eZSijLFWtNCSjK
+	F+N2EA968A8pFYRBU3dbeYuaopnvrfve+4cbvty/fsBISY5TLCzq8Du955h3KahVO6vL
+	ZrN5vYf1gwsyKd5ZHwm9RTwMYnaSmoJOnOgu9bicp3xVhyY+3pwCDYc3NQl1sWaZjQmG
+	OnPoTDNrt4GRWFouY/tU3V2qQWZeskoCQ1CPGpkM8FannzVFCuKvyx4WKlsKVYLwne+w
+	c8iOtApsS4XbHPFoiZ8wjTGULtLbAZO6AMkg+Yr0B3cCWfMuB+YEomfEBa+bEuiAfLdB
+	an7w==
+X-Received: by 10.180.185.176 with SMTP id fd16mr9108935wic.31.1365080025083; 
+	Thu, 04 Apr 2013 05:53:45 -0700 (PDT)
+Received: from rocoto.smurfnet.nu ([2001:4b98:dc0:41:216:3eff:fea7:75f3])
+	by mx.google.com with ESMTPS id bq19sm15914672wib.7.2013.04.04.05.53.43
+	(version=TLSv1 cipher=RC4-SHA bits=128/128);
+	Thu, 04 Apr 2013 05:53:44 -0700 (PDT)
+Date: Thu, 4 Apr 2013 12:54:14 +0000
+From: Leif Lindholm <leif.lindholm@linaro.org>
 To: The development of GNU GRUB <grub-devel@gnu.org>
 Subject: Re: [PATCH 7/7] Add support for ARM UEFI ("EFI") platforms
+Message-ID: <20130404125414.GP23069@rocoto.smurfnet.nu>
 References: <CAF7UmSwNhDDbgthWQJF-jVJhPp_Fjy8C7sD7UhFoih79PHjS6g@mail.gmail.com>
 	<5159B4CB.2040300@gmail.com>
 	<20130403180757.GO23069@rocoto.smurfnet.nu>
-In-Reply-To: <20130403180757.GO23069@rocoto.smurfnet.nu>
-X-Enigmail-Version: 1.4.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig79B23ABDB6666D5E6CDB899A"
+	<515C8AB7.7000602@gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <515C8AB7.7000602@gmail.com>
+User-Agent: Mutt/1.5.20 (2009-06-14)
+X-Gm-Message-State: ALoCoQkMiY+OQ1cO8aPuDEiDudCiWPkJKeHxVnHVuU0okeYhUpddzYu+0QN/IXvCVnao4pw/r8EK
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4013:c01::232
+X-Received-From: 2a00:1450:400c:c03::22b
+Cc: phcoder@gmail.com
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,37 +63,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 03 Apr 2013 20:02:08 -0000
+X-List-Received-Date: Thu, 04 Apr 2013 12:53:53 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig79B23ABDB6666D5E6CDB899A
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+On Wed, Apr 03, 2013 at 10:01:59PM +0200, Vladimir '??-coder/phcoder' Serbinenko wrote:
+> > I don't see grub-mkimage currently being fully cross-platform anyway,
+> > so I would (as mentioned in previous email) prefer to postpone any
+> > such adjustments until the basic support is in. I have the patches
+> > for it, if not entirely up to date.
+> 
+> grub-mkimage is fully cross-platform and is intended to be usable this
+> way. If you see a problem, please tell.
 
-On 03.04.2013 20:07, Leif Lindholm wrote:
+Well, the straightforward relocations for EM_386 and EM_X86_64 look OK,
+but much of the fiddly IA64 patching that goes on in grub-mkimagexx.c
+(add_value_to_slot_* and make_trampoline) does not appear
+endianess-safe to me.
 
-> I don't see grub-mkimage currently being fully cross-platform anyway,
-> so I would (as mentioned in previous email) prefer to postpone any
-> such adjustments until the basic support is in. I have the patches
-> for it, if not entirely up to date.
+Since I didn't want to have to duplicate my relocation handling
+between kernel and grub-mkimage, I use kern/arm/dl.c for both.
 
-grub-mkimage is fully cross-platform and is intended to be usable this
-way. If you see a problem, please tell.
+In order to do that in an endianess-safe way, I need to be able to
+export target platform information over there, as well as the
+host_to_target/target_to_host macros. This would involve moving these
+macros, as well as the struct image_target_desc definition, out of
+grub-mkimage.c.
 
+However, this would also make it possible to do the same for IA64,
+and get rid of some code duplication between grub-mkimagexx.c and
+kern/ia64/dl.c.
 
---------------enig79B23ABDB6666D5E6CDB899A
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.12 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iF4EAREKAAYFAlFcirgACgkQNak7dOguQgnhcAEAvt4rfRGWFFaN4yedUCaJSBCl
-Nj2oCzHciCK5LLx6+9kA/0W4BaSnf37ytawdr8DMKtX7VhrSigcRNIRXtR6QO8yZ
-=xyXJ
------END PGP SIGNATURE-----
-
---------------enig79B23ABDB6666D5E6CDB899A--
+/
+    Leif
 
