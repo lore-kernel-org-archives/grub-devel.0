@@ -1,56 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UNjfu-0006Lt-Qx
-	for mharc-grub-devel@gnu.org; Thu, 04 Apr 2013 08:53:54 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:48682)
+	id 1UNoKm-00041K-HA
+	for mharc-grub-devel@gnu.org; Thu, 04 Apr 2013 13:52:24 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:49880)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1UNjfp-0006Ib-Gw
-	for grub-devel@gnu.org; Thu, 04 Apr 2013 08:53:53 -0400
+	(envelope-from <pjones@redhat.com>) id 1UNoKg-00040f-Ee
+	for grub-devel@gnu.org; Thu, 04 Apr 2013 13:52:23 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1UNjfm-0007YW-M3
-	for grub-devel@gnu.org; Thu, 04 Apr 2013 08:53:49 -0400
-Received: from mail-we0-x22b.google.com ([2a00:1450:400c:c03::22b]:45680)
+	(envelope-from <pjones@redhat.com>) id 1UNoKZ-00016G-9o
+	for grub-devel@gnu.org; Thu, 04 Apr 2013 13:52:18 -0400
+Received: from mx1.redhat.com ([209.132.183.28]:5440)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1UNjfm-0007YH-FS
-	for grub-devel@gnu.org; Thu, 04 Apr 2013 08:53:46 -0400
-Received: by mail-we0-f171.google.com with SMTP id d46so1946729wer.2
-	for <grub-devel@gnu.org>; Thu, 04 Apr 2013 05:53:45 -0700 (PDT)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=google.com; s=20120113;
-	h=x-received:date:from:to:cc:subject:message-id:references
-	:mime-version:content-type:content-disposition:in-reply-to
-	:user-agent:x-gm-message-state;
-	bh=TG2KE6oX1o3bX5WRfcUdE/u2aJhJiSZRmJ+tg9fHi/Y=;
-	b=hITrF9Ts6jx/dAVQ+lBw0utiumK+WD4BpqxkMqs723ebywAGTZE8eZSijLFWtNCSjK
-	F+N2EA968A8pFYRBU3dbeYuaopnvrfve+4cbvty/fsBISY5TLCzq8Du955h3KahVO6vL
-	ZrN5vYf1gwsyKd5ZHwm9RTwMYnaSmoJOnOgu9bicp3xVhyY+3pwCDYc3NQl1sWaZjQmG
-	OnPoTDNrt4GRWFouY/tU3V2qQWZeskoCQ1CPGpkM8FannzVFCuKvyx4WKlsKVYLwne+w
-	c8iOtApsS4XbHPFoiZ8wjTGULtLbAZO6AMkg+Yr0B3cCWfMuB+YEomfEBa+bEuiAfLdB
-	an7w==
-X-Received: by 10.180.185.176 with SMTP id fd16mr9108935wic.31.1365080025083; 
-	Thu, 04 Apr 2013 05:53:45 -0700 (PDT)
-Received: from rocoto.smurfnet.nu ([2001:4b98:dc0:41:216:3eff:fea7:75f3])
-	by mx.google.com with ESMTPS id bq19sm15914672wib.7.2013.04.04.05.53.43
-	(version=TLSv1 cipher=RC4-SHA bits=128/128);
-	Thu, 04 Apr 2013 05:53:44 -0700 (PDT)
-Date: Thu, 4 Apr 2013 12:54:14 +0000
-From: Leif Lindholm <leif.lindholm@linaro.org>
+	(envelope-from <pjones@redhat.com>) id 1UNoKZ-00015v-24
+	for grub-devel@gnu.org; Thu, 04 Apr 2013 13:52:11 -0400
+Received: from int-mx09.intmail.prod.int.phx2.redhat.com
+	(int-mx09.intmail.prod.int.phx2.redhat.com [10.5.11.22])
+	by mx1.redhat.com (8.14.4/8.14.4) with ESMTP id r34Hq9aJ018984
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
+	for <grub-devel@gnu.org>; Thu, 4 Apr 2013 13:52:09 -0400
+Received: from fenchurch.internal.datastacks.com ([10.3.113.11])
+	by int-mx09.intmail.prod.int.phx2.redhat.com (8.14.4/8.14.4) with ESMTP
+	id r34Hq6g1030119
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES128-SHA bits=128 verify=NO)
+	for <grub-devel@gnu.org>; Thu, 4 Apr 2013 13:52:08 -0400
+Date: Thu, 4 Apr 2013 13:52:05 -0400
+From: Peter Jones <pjones@redhat.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH 7/7] Add support for ARM UEFI ("EFI") platforms
-Message-ID: <20130404125414.GP23069@rocoto.smurfnet.nu>
-References: <CAF7UmSwNhDDbgthWQJF-jVJhPp_Fjy8C7sD7UhFoih79PHjS6g@mail.gmail.com>
-	<5159B4CB.2040300@gmail.com>
-	<20130403180757.GO23069@rocoto.smurfnet.nu>
-	<515C8AB7.7000602@gmail.com>
+Subject: Re: [PATCH] Make grub_efidisk_get_device_name() work on 4K native
+	disks.
+Message-ID: <20130404174117.GC1202@fenchurch.internal.datastacks.com>
+References: <1365004386-24760-1-git-send-email-pjones@redhat.com>
+	<20130403230346.01b981c2@opensuse.site>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <515C8AB7.7000602@gmail.com>
-User-Agent: Mutt/1.5.20 (2009-06-14)
-X-Gm-Message-State: ALoCoQkMiY+OQ1cO8aPuDEiDudCiWPkJKeHxVnHVuU0okeYhUpddzYu+0QN/IXvCVnao4pw/r8EK
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:400c:c03::22b
-Cc: phcoder@gmail.com
+In-Reply-To: <20130403230346.01b981c2@opensuse.site>
+User-Agent: Mutt/1.5.21 (2010-09-15)
+X-Scanned-By: MIMEDefang 2.68 on 10.5.11.22
+Content-Transfer-Encoding: quoted-printable
+X-MIME-Autoconverted: from 8bit to quoted-printable by mx1.redhat.com id
+	r34Hq9aJ018984
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 209.132.183.28
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,35 +53,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 04 Apr 2013 12:53:53 -0000
+X-List-Received-Date: Thu, 04 Apr 2013 17:52:23 -0000
 
-On Wed, Apr 03, 2013 at 10:01:59PM +0200, Vladimir '??-coder/phcoder' Serbinenko wrote:
-> > I don't see grub-mkimage currently being fully cross-platform anyway,
-> > so I would (as mentioned in previous email) prefer to postpone any
-> > such adjustments until the basic support is in. I have the patches
-> > for it, if not entirely up to date.
-> 
-> grub-mkimage is fully cross-platform and is intended to be usable this
-> way. If you see a problem, please tell.
+On Wed, Apr 03, 2013 at 11:03:46PM +0400, Andrey Borzenkov wrote:
+> =D0=92 Wed,  3 Apr 2013 11:53:06 -0400
+> Peter Jones <pjones@redhat.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+>=20
+> > When we have 4kB sectors instead of 512b sectors, hd.partition_start =
+and
+> > grub_partition_get_start() won't match - the latter assumes 512-byte
+> > sectors, and the former gives us the correct number based on the
+> > physical media's sector size.  So when we have to compare them, we ne=
+ed
+> > to compensate.
+> >=20
+> > Signed-off-by: Peter Jones <pjones@redhat.com>
+> > ---
+> >  grub-core/disk/efi/efidisk.c | 10 ++++++----
+> >  1 file changed, 6 insertions(+), 4 deletions(-)
+> >=20
+> > diff --git a/grub-core/disk/efi/efidisk.c b/grub-core/disk/efi/efidis=
+k.c
+> > index 77ab5b0..a905b52 100644
+> > --- a/grub-core/disk/efi/efidisk.c
+> > +++ b/grub-core/disk/efi/efidisk.c
+> > @@ -791,11 +791,13 @@ grub_efidisk_get_device_name (grub_efi_handle_t=
+ *handle)
+> >        auto int find_partition (grub_disk_t disk, const grub_partitio=
+n_t part);
+> > =20
+>=20
+> You need to rebase to current trunk which does not use nested functions
+> anymore. Also in current trunk there is second use of
+> grub_partition_get_start() which looks like it has the same issue.
 
-Well, the straightforward relocations for EM_386 and EM_X86_64 look OK,
-but much of the fiddly IA64 patching that goes on in grub-mkimagexx.c
-(add_value_to_slot_* and make_trampoline) does not appear
-endianess-safe to me.
+Oh, indeed, you're right, that has changed.  Although the current tree lo=
+oks
+like it already takes this in to consideration.
 
-Since I didn't want to have to duplicate my relocation handling
-between kernel and grub-mkimage, I use kern/arm/dl.c for both.
+So nevermind then :)
 
-In order to do that in an endianess-safe way, I need to be able to
-export target platform information over there, as well as the
-host_to_target/target_to_host macros. This would involve moving these
-macros, as well as the struct image_target_desc definition, out of
-grub-mkimage.c.
-
-However, this would also make it possible to do the same for IA64,
-and get rid of some code duplication between grub-mkimagexx.c and
-kern/ia64/dl.c.
-
-/
-    Leif
+Thanks for having a look.
+--=20
+        Peter
 
