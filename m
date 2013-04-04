@@ -1,54 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UNq6t-0002KT-5k
-	for mharc-grub-devel@gnu.org; Thu, 04 Apr 2013 15:46:11 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:53916)
+	id 1UNqQp-0000LU-Db
+	for mharc-grub-devel@gnu.org; Thu, 04 Apr 2013 16:06:47 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:50307)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <francescolavra.fl@gmail.com>) id 1UNq6o-0002It-FM
-	for grub-devel@gnu.org; Thu, 04 Apr 2013 15:46:09 -0400
+	(envelope-from <psusi@ubuntu.com>) id 1UNpuh-0007wN-BE
+	for grub-devel@gnu.org; Thu, 04 Apr 2013 15:33:40 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <francescolavra.fl@gmail.com>) id 1UNq6k-0002CX-Ge
-	for grub-devel@gnu.org; Thu, 04 Apr 2013 15:46:06 -0400
-Received: from mail-ee0-f53.google.com ([74.125.83.53]:46869)
+	(envelope-from <psusi@ubuntu.com>) id 1UNpub-0005gv-UZ
+	for grub-devel@gnu.org; Thu, 04 Apr 2013 15:33:35 -0400
+Received: from cdptpa-omtalb.mail.rr.com ([75.180.132.120]:34760)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <francescolavra.fl@gmail.com>) id 1UNq6k-0002C6-9y
-	for grub-devel@gnu.org; Thu, 04 Apr 2013 15:46:02 -0400
-Received: by mail-ee0-f53.google.com with SMTP id c13so1126701eek.12
-	for <grub-devel@gnu.org>; Thu, 04 Apr 2013 12:46:01 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=x-received:message-id:date:from:user-agent:mime-version:to:cc
-	:subject:references:in-reply-to:content-type
-	:content-transfer-encoding;
-	bh=HBouE5JRm6M/ZIaKzySNc/lR+Yc/uxIBadfBiQtWSPg=;
-	b=BFj4WYr/hqxAVdfMEA4K+UsYvW1n7+H0xyli1S+UqWn6RjanE9X1XNyserfyCg3E7t
-	v8Cr9SQM1sVsABdtOX7uNo7LSMExNIXYeSbyTz9y9zLkM7+z55S66gt3PMAvIRyxeNmd
-	QglKw7t9tFO6rI6QA+Hbr1MP68ej2x53WL88pp4GmFCE6AL/r15q7GOnjbCpRjltZmWR
-	dFVfo4JqViGZ6oZk62Nt+CBRkbLgeaCtD8W1j9dF64xvQJfDZ/GpgLOBghb3v5JG3E0L
-	9afbM/aQFQLjVJrVJ4btOxtWiJORTJhkaeOqURkI1bhaKQ6xDAT/vQqBP8Qu4I5B+kMf
-	XE2g==
-X-Received: by 10.15.23.193 with SMTP id h41mr13478824eeu.17.1365104761459;
-	Thu, 04 Apr 2013 12:46:01 -0700 (PDT)
-Received: from [192.168.56.2] (ba-19-129-205.service.infuturo.it.
-	[151.19.129.205])
-	by mx.google.com with ESMTPS id t4sm12342995eel.0.2013.04.04.12.45.59
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Thu, 04 Apr 2013 12:46:00 -0700 (PDT)
-Message-ID: <515DD885.2090807@gmail.com>
-Date: Thu, 04 Apr 2013 21:46:13 +0200
-From: Francesco Lavra <francescolavra.fl@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux i686;
-	rv:7.0.1) Gecko/20110929 Thunderbird/7.0.1
+	(envelope-from <psusi@ubuntu.com>) id 1UNpub-0005gq-QC
+	for grub-devel@gnu.org; Thu, 04 Apr 2013 15:33:29 -0400
+X-Authority-Analysis: v=2.0 cv=XL2yuHdE c=1 sm=0 a=/DbS/tiKggfTkRRHPZEB4g==:17
+	a=Qsx_du5GiBkA:10 a=z55uD49gxukA:10 a=gH2l33NO9zgA:10
+	a=8yPQW6LNhb8A:10 a=S1A5HrydsesA:10 a=Fdkxr_5KmFUA:10
+	a=fxJcL_dCAAAA:8 a=gI-ExQyv8DYA:10 a=-gd0-ZQsAAAA:8
+	a=QfKxxUxMAAAA:8 a=LNxtPt8qvq8uEzBQ1sUA:9 a=pvA44qeTxYYA:10
+	a=sqgUTMtBlRwA:10 a=/DbS/tiKggfTkRRHPZEB4g==:117
+X-Cloudmark-Score: 0
+X-Authenticated-User: 
+X-Originating-IP: 67.78.168.186
+Received: from [67.78.168.186] ([67.78.168.186:53571] helo=[10.1.1.236])
+	by cdptpa-oedge04.mail.rr.com (envelope-from <psusi@ubuntu.com>)
+	(ecelerity 2.2.3.46 r()) with ESMTP
+	id DB/DC-25887-885DD515; Thu, 04 Apr 2013 19:33:29 +0000
+Message-ID: <515DD588.5020804@ubuntu.com>
+Date: Thu, 04 Apr 2013 15:33:28 -0400
+From: Phillip Susi <psusi@ubuntu.com>
+User-Agent: Mozilla/5.0 (Windows NT 6.1;
+	rv:17.0) Gecko/20130307 Thunderbird/17.0.4
 MIME-Version: 1.0
-To: Phillip Susi <psusi@ubuntu.com>
+To: Andrey Borzenkov <arvidjaar@gmail.com>
 Subject: Re: [PATCH 5/7] add imported "FDT" module for flattened device tree
 	operations
 References: <CAF7UmSz+Fz0ZNhK_UKGZefe=W0qJVEsK0SKrTJwqm_4-F8g5Tw@mail.gmail.com>
 	<515B41F9.1080409@ubuntu.com> <515DC4CB.8030606@gmail.com>
 	<515DCE35.7070501@ubuntu.com>
-In-Reply-To: <515DCE35.7070501@ubuntu.com>
-Content-Type: text/plain; charset=ISO-8859-1
+	<20130404231526.65f76aab@opensuse.site>
+In-Reply-To: <20130404231526.65f76aab@opensuse.site>
+X-Enigmail-Version: 1.5.1
+Content-Type: text/plain; charset=KOI8-R
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
-X-Received-From: 74.125.83.53
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 75.180.132.120
 Cc: The development of GNU GRUB <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
@@ -62,32 +58,52 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 04 Apr 2013 19:46:09 -0000
+X-List-Received-Date: Thu, 04 Apr 2013 20:06:45 -0000
 
-[Using reply-to-all now...]
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA1
 
-On 04/04/2013 09:02 PM, Phillip Susi wrote:
-> -----BEGIN PGP SIGNED MESSAGE-----
-> Hash: SHA1
-> 
-> On 4/4/2013 2:22 PM, Francesco Lavra wrote:
->> On 04/02/2013 10:39 PM, Phillip Susi wrote:
->>> -----BEGIN PGP SIGNED MESSAGE----- Hash: SHA1
->>>
->>> Your patches can not be reviewed inline because your mail client
->>> is incorrectly setting the mime type to application/octet-stream
->>> and the disposition to attachment.  Please fix this.
->>
->> Actually the mime types are correct (text/x-csrc and text/x-cdhr).
->> You are right about the content disposition though, my mail client
->> ignores this option when displaying e-mails so I can actually view
->> attachments inline even though the message source says
->> differently. Will make sure to have this fixed next time.
-> 
-> Quoting the headers from your original message:
-> 
-> Content-Type: application/octet-stream; name="0005-fdt-support.patch"
+On 4/4/2013 3:15 PM, Andrey Borzenkov wrote:
+> Actually list sets Reply-To, so it is not necessary reply-to-list.
 
-I realize now that your comments were addressed to Leif and not me.
-Sorry for the noise.
+Only badly behaved ones do.  This field is for the SENDER to set ( for
+instance, if they do not want to get a duplicate reply and have the
+reply only to to the mailing list ), not the mailing list.  See
+http://www.unicom.com/pw/reply-to-harmful.html.
+
+>> so please use reply-to-all instead.
+> And I was so often chastised exactly for using reply-to-all.
+
+Then they were wrong.
+
+> So what do you suggest when one subscriber requests reply-to-list
+> and another - reply-to-all?
+
+Always use reply-to-all.  If a subscriber does not want to get a
+direct reply, they can simply set the reply-to header to point to the
+mailing list and they won't get a duplicate reply, but other people
+who want the reply, or messages cross posted to multiple mailing lists
+will not be broken.  Alternatively they can set up a filter to notice
+when the message has been sent to both them and a mailing list they
+subscribe to and delete the duplicate.  Another alternative is offered
+by most mailing lists where you can configure it to not send you a
+copy of the message if you are already listed in the to or cc.
+
+Any way you do it, the onus is on the person not wanting the duplicate
+to avoid it, not on everyone else, especially when doing so causes
+some people who should get a copy of the message not to, which is much
+more harmful than someone getting a duplicate copy they don't want.
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2.0.17 (MingW32)
+Comment: Using GnuPG with Thunderbird - http://www.enigmail.net/
+
+iQEcBAEBAgAGBQJRXdWIAAoJEJrBOlT6nu7543QIAMs3qO2yqDRVVChrUGtv54wt
+M2VZx1+fyq3JJB3lvNQ1AfNAzqMFUZFK+rj3ugEdg1dCF0J+16kyMV4XO68wm4eb
+k1vHxfrjFxL+6wzMLun5LYTDU1u2NjlYhnTktKxlsMJd6xslB8vC9MwnXrsCe1Xc
+QCId4v5+FlM2Gt1kyf2MZzBEJ6CJfvds8i3DEA4GJJNGcylqd5gYLH5vyH9sveIP
+mP+ahqdPT1xnKN4q/+TrZtnKwXIRIg/rSVBBNt9Rru4GFwv5zZ5bZyLNyq8ilc13
+wR1l6EDB5SHBZp/7Tgk1/ZHBb8S9Wcwu4kK6BeTs+SwkTcIuMA9mN4l4AGI/klc=
+=P+7M
+-----END PGP SIGNATURE-----
 
