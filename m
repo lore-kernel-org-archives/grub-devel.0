@@ -1,53 +1,48 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UNonY-0008AK-Hq
-	for mharc-grub-devel@gnu.org; Thu, 04 Apr 2013 14:22:08 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:59723)
+	id 1UNpQj-0001yu-7y
+	for mharc-grub-devel@gnu.org; Thu, 04 Apr 2013 15:02:37 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:41629)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <francescolavra.fl@gmail.com>) id 1UNonQ-0007zp-Jh
-	for grub-devel@gnu.org; Thu, 04 Apr 2013 14:22:07 -0400
+	(envelope-from <psusi@ubuntu.com>) id 1UNpQW-0001xd-Gh
+	for grub-devel@gnu.org; Thu, 04 Apr 2013 15:02:34 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <francescolavra.fl@gmail.com>) id 1UNonJ-0004O0-Ig
-	for grub-devel@gnu.org; Thu, 04 Apr 2013 14:22:00 -0400
-Received: from mail-ea0-x22c.google.com ([2a00:1450:4013:c01::22c]:45746)
+	(envelope-from <psusi@ubuntu.com>) id 1UNpQM-0002H0-RG
+	for grub-devel@gnu.org; Thu, 04 Apr 2013 15:02:24 -0400
+Received: from cdptpa-omtalb.mail.rr.com ([75.180.132.120]:49052)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <francescolavra.fl@gmail.com>) id 1UNonJ-0004N3-7o
-	for grub-devel@gnu.org; Thu, 04 Apr 2013 14:21:53 -0400
-Received: by mail-ea0-f172.google.com with SMTP id z7so1097619eaf.17
-	for <grub-devel@gnu.org>; Thu, 04 Apr 2013 11:21:51 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=x-received:message-id:date:from:user-agent:mime-version:to:subject
-	:references:in-reply-to:content-type:content-transfer-encoding;
-	bh=d8gHxd3GoTPU0hlsSGpFk1MkH3MtD6sBtLrYmn00lxA=;
-	b=cLneUP6+vdAMDJlB8Kg6HQDaFv6dtaWPVJwChMKqgENXZ4aqiUyr67WsPiu4zF7IB6
-	qe/2yEQuQJHAKwPD5Qju404pnOY4DYtglvLGgcRdDmFwtL7Spk4D4jmFyDKSfCAh7wGs
-	KvTG25V0X8YT4BruoGa0IsXOwdOhATOfryZboCVigfCWG8t2FBBxTpMQhzcKLNirSWX2
-	pnPCr8vktV6SfUIGJGX0mMwBpqWk/8CWLPzHrlnCnqIcGL5QerhoNflbuMZXEAVhCvdP
-	rxGqEJAsG4Z2PJWJt1z5ZMM7ZTrjXs8tzuqAblA8Y/+TIykI/aQflQrnBKUDq6Wvn80d
-	hiyw==
-X-Received: by 10.15.32.67 with SMTP id z43mr3438207eeu.24.1365099711674;
-	Thu, 04 Apr 2013 11:21:51 -0700 (PDT)
-Received: from [192.168.56.2] (ba-19-129-205.service.infuturo.it.
-	[151.19.129.205])
-	by mx.google.com with ESMTPS id ba11sm1550922eeb.3.2013.04.04.11.21.49
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Thu, 04 Apr 2013 11:21:50 -0700 (PDT)
-Message-ID: <515DC4CB.8030606@gmail.com>
-Date: Thu, 04 Apr 2013 20:22:03 +0200
-From: Francesco Lavra <francescolavra.fl@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux i686;
-	rv:7.0.1) Gecko/20110929 Thunderbird/7.0.1
+	(envelope-from <psusi@ubuntu.com>) id 1UNpQM-0002Gl-N6
+	for grub-devel@gnu.org; Thu, 04 Apr 2013 15:02:14 -0400
+X-Authority-Analysis: v=2.0 cv=cYNQXw/M c=1 sm=0 a=/DbS/tiKggfTkRRHPZEB4g==:17
+	a=Qsx_du5GiBkA:10 a=z55uD49gxukA:10 a=8yPQW6LNhb8A:10
+	a=S1A5HrydsesA:10 a=8nJEP1OIZ-IA:10 a=fxJcL_dCAAAA:8
+	a=gI-ExQyv8DYA:10 a=h_8AZ40KAAAA:8 a=QfKxxUxMAAAA:8
+	a=96iEZbaQBnWtZfryVUoA:9 a=wPNLvfGTeEIA:10 a=ow39OyFOxgQA:10
+	a=/DbS/tiKggfTkRRHPZEB4g==:117
+X-Cloudmark-Score: 0
+X-Authenticated-User: 
+X-Originating-IP: 67.78.168.186
+Received: from [67.78.168.186] ([67.78.168.186:53450] helo=[10.1.1.236])
+	by cdptpa-oedge03.mail.rr.com (envelope-from <psusi@ubuntu.com>)
+	(ecelerity 2.2.3.46 r()) with ESMTP
+	id AB/D7-11869-53ECD515; Thu, 04 Apr 2013 19:02:13 +0000
+Message-ID: <515DCE35.7070501@ubuntu.com>
+Date: Thu, 04 Apr 2013 15:02:13 -0400
+From: Phillip Susi <psusi@ubuntu.com>
+User-Agent: Mozilla/5.0 (Windows NT 6.1;
+	rv:17.0) Gecko/20130307 Thunderbird/17.0.4
 MIME-Version: 1.0
-To: grub-devel@gnu.org
+To: The development of GNU GRUB <grub-devel@gnu.org>
 Subject: Re: [PATCH 5/7] add imported "FDT" module for flattened device tree
 	operations
 References: <CAF7UmSz+Fz0ZNhK_UKGZefe=W0qJVEsK0SKrTJwqm_4-F8g5Tw@mail.gmail.com>
-	<515B41F9.1080409@ubuntu.com>
-In-Reply-To: <515B41F9.1080409@ubuntu.com>
+	<515B41F9.1080409@ubuntu.com> <515DC4CB.8030606@gmail.com>
+In-Reply-To: <515DC4CB.8030606@gmail.com>
+X-Enigmail-Version: 1.5.1
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4013:c01::22c
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 75.180.132.120
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -60,22 +55,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 04 Apr 2013 18:22:08 -0000
+X-List-Received-Date: Thu, 04 Apr 2013 19:02:35 -0000
 
-On 04/02/2013 10:39 PM, Phillip Susi wrote:
-> -----BEGIN PGP SIGNED MESSAGE-----
-> Hash: SHA1
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA1
+
+On 4/4/2013 2:22 PM, Francesco Lavra wrote:
+> On 04/02/2013 10:39 PM, Phillip Susi wrote:
+>> -----BEGIN PGP SIGNED MESSAGE----- Hash: SHA1
+>> 
+>> Your patches can not be reviewed inline because your mail client
+>> is incorrectly setting the mime type to application/octet-stream
+>> and the disposition to attachment.  Please fix this.
 > 
-> Your patches can not be reviewed inline because your mail client is
-> incorrectly setting the mime type to application/octet-stream and the
-> disposition to attachment.  Please fix this.
+> Actually the mime types are correct (text/x-csrc and text/x-cdhr).
+> You are right about the content disposition though, my mail client
+> ignores this option when displaying e-mails so I can actually view
+> attachments inline even though the message source says
+> differently. Will make sure to have this fixed next time.
 
-Actually the mime types are correct (text/x-csrc and text/x-cdhr). You
-are right about the content disposition though, my mail client ignores
-this option when displaying e-mails so I can actually view attachments
-inline even though the message source says differently.
-Will make sure to have this fixed next time.
+Quoting the headers from your original message:
 
---
-Francesco
+Content-Type: application/octet-stream; name="0005-fdt-support.patch"
+
+Additionally it used base64 encoding so it was treating the file as
+binary data, and encoding it to use more space that needed.  Also you
+appear to be using the now popular and vile reply-to-list function to
+send replies only to the mailing list.  This misfeature breaks cross
+posting, non subscribed posters, and delays people from seeing your
+response when they do not frequently check all of the mailing lists
+they are subscribed to, so please use reply-to-all instead.
+
+See http://david.woodhou.se/reply-to-list.html for more information.
+
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2.0.17 (MingW32)
+Comment: Using GnuPG with Thunderbird - http://www.enigmail.net/
+
+iQEcBAEBAgAGBQJRXc41AAoJEJrBOlT6nu75qH8H/0DRzBi5mJp5jhCTOSvFVOJl
+9GlA20pad+IV9qMAKAV1OKe5zCe8izr24uG0Vc8+cH4p8CkieEMwyT36t/4oQ3hl
+kkQhJYnlNK9rodsIEoX8jbYvR/7iBbc6g8Bv8EoomAwgEcTVoERD4hpsYgrzZf73
+AeSLf/HQAtnOptSwcf9JEHnhXFEubK30DmU7vqW187Brgx2PONwcvv7lLsw8mBXV
+Zmk9HOlSAH8fZ1eZ1yX42eN8vlaCEa6VldMpY1ijx2LNaHVBTjXlKTlJvltHyTxU
+VXOpEDNjkcNQRpf5oqt9h86O5vt1q86KJQowLauZubcK+K4XED8m8OYaB7CxAQo=
+=AaaX
+-----END PGP SIGNATURE-----
 
