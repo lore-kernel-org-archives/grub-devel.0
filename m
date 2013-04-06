@@ -1,52 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UOZUL-0007MS-Ko
-	for mharc-grub-devel@gnu.org; Sat, 06 Apr 2013 16:13:25 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:34093)
+	id 1UOZeG-0001No-87
+	for mharc-grub-devel@gnu.org; Sat, 06 Apr 2013 16:23:40 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:36010)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <bryanhundven@gmail.com>) id 1UOZUB-0007AH-8c
-	for grub-devel@gnu.org; Sat, 06 Apr 2013 16:13:23 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1UOZeD-0001Mh-C5
+	for grub-devel@gnu.org; Sat, 06 Apr 2013 16:23:38 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <bryanhundven@gmail.com>) id 1UOZU3-00043P-By
-	for grub-devel@gnu.org; Sat, 06 Apr 2013 16:13:15 -0400
-Received: from mail-pa0-f50.google.com ([209.85.220.50]:40681)
+	(envelope-from <arvidjaar@gmail.com>) id 1UOZeC-0007NP-0h
+	for grub-devel@gnu.org; Sat, 06 Apr 2013 16:23:37 -0400
+Received: from mail-la0-x22e.google.com ([2a00:1450:4010:c03::22e]:62647)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <bryanhundven@gmail.com>) id 1UOZU3-00043A-4C
-	for grub-devel@gnu.org; Sat, 06 Apr 2013 16:13:07 -0400
-Received: by mail-pa0-f50.google.com with SMTP id bg2so2588598pad.37
-	for <grub-devel@gnu.org>; Sat, 06 Apr 2013 13:13:06 -0700 (PDT)
+	(envelope-from <arvidjaar@gmail.com>) id 1UOZeB-0007NB-OG
+	for grub-devel@gnu.org; Sat, 06 Apr 2013 16:23:35 -0400
+Received: by mail-la0-f46.google.com with SMTP id fq12so4378878lab.33
+	for <grub-devel@gnu.org>; Sat, 06 Apr 2013 13:23:34 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=x-received:content-type:mime-version:subject:from:in-reply-to:date
-	:content-transfer-encoding:message-id:references:to:x-mailer;
-	bh=P+X/c46Et9ysw3zHGaNIHrUj0mIJFQw26TxmxOxdiUY=;
-	b=mQ1BEX1j7bKC9Eq9VxmezG+SWUgU2DXsVvfc9TtZGB7oky9Wdr1Gz+EL4B2KDq7MJF
-	/BzeyIyGcCgp4rfAFqkB4RfNx1PP95M62QwzBqCTZfVCMtBt9jHT3ec0oKnCh0VnsMyl
-	f2qUoZeK94p2V6F5y32peVtu8GZRRQx5yQl/ys9i7LCcP1IJAf38GSROS5quPFciLrxz
-	d2DNEPsHGQzotUG1Eoui4Zs7NEJUKov3706Sy9E68lzB9WzJSVALNXM5takPutbTragO
-	rCytZtXQLMxjGQjZv31kpcQDhqKFmoRYrCp2hblPVJZ93eADWRGiLZ7kxqPsZdvZjFKv
-	FIGg==
-X-Received: by 10.66.228.74 with SMTP id sg10mr1296359pac.48.1365279186158;
-	Sat, 06 Apr 2013 13:13:06 -0700 (PDT)
-Received: from funtasia.pk5001z (174-21-151-40.tukw.qwest.net. [174.21.151.40])
-	by mx.google.com with ESMTPS id to7sm22378844pab.0.2013.04.06.13.13.03
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Sat, 06 Apr 2013 13:13:04 -0700 (PDT)
-Content-Type: text/plain; charset=utf-8
-Mime-Version: 1.0 (Mac OS X Mail 6.3 \(1503\))
-Subject: Re: [PATCH] docs/grub-dev.texi: Fix out of place @itemize and fix
-	makeinfo warnings
-From: Bryan Hundven <bryanhundven@gmail.com>
-In-Reply-To: <5160816E.5020405@gmail.com>
-Date: Sat, 6 Apr 2013 13:13:02 -0700
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <EA668640-B16F-4FF3-9315-EB6A61241E41@gmail.com>
-References: <95B3256D-334D-45E6-AE41-5A1BD5FDBB02@gmail.com>
-	<51607C38.7010101@gmail.com>
-	<B9655C5E-7326-4CE2-A82F-CA1CD41D435A@gmail.com>
-	<5160816E.5020405@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-X-Mailer: Apple Mail (2.1503)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
-X-Received-From: 209.85.220.50
+	h=x-received:from:to:subject:date:message-id:x-mailer;
+	bh=hVr4JTZjclhE9kVaaDwEC8Zs6xTvh3c1Biuj59PmHm8=;
+	b=td0+ua9bWxBUQ9JPwwCNaI46/O133UJ9FLQVq7OedEdudnaDGyD0vY+DHwZ9ISIg2B
+	gAfOyR8/qp6uW2/FScf9Yf6lYX65073eBriH4/VUVVswSF9Fs7+P/V2ll5sKP3G6b01T
+	Ns/MusF8C8igScqdsUN5max0DUewSys+nsasBLQfJGGfhHkqJm8femNzkWdEy5xodLNw
+	2C2mC8q9o8VcwpsSPSY2wuu2LK2qt55MFb6uWtSJg4gQLo5h2qKgWBRWrr5PF7ofe3bY
+	m+uiuE8qJxGhwhCv30b09e6x+e2G8ohRanQ0N5tyeqKaJb6mJ5Wk7inS16GXvFR1nQKW
+	EamQ==
+X-Received: by 10.112.173.39 with SMTP id bh7mr8794174lbc.62.1365279814050;
+	Sat, 06 Apr 2013 13:23:34 -0700 (PDT)
+Received: from localhost.localdomain ([94.29.72.160])
+	by mx.google.com with ESMTPS id m9sm6263574lbm.3.2013.04.06.13.23.33
+	(version=TLSv1.2 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Sat, 06 Apr 2013 13:23:33 -0700 (PDT)
+From: Andrey Borzenkov <arvidjaar@gmail.com>
+To: grub-devel@gnu.org
+Subject: [PATCH] add elfXX.c as extra_dist to grub-core/Makefile.core.def
+Date: Sun,  7 Apr 2013 00:22:33 +0400
+Message-Id: <1365279753-4915-1-git-send-email-arvidjaar@gmail.com>
+X-Mailer: git-send-email 1.8.1.4
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4010:c03::22e
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -59,47 +50,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 06 Apr 2013 20:13:23 -0000
+X-List-Received-Date: Sat, 06 Apr 2013 20:23:38 -0000
 
-On Apr 6, 2013, at 1:11 PM, Vladimir '=CF=86-coder/phcoder' Serbinenko =
-<phcoder@gmail.com> wrote:
+[  327s] gcc -E -DGRUB_LST_GENERATOR -Dgrub_fs_register=FS_LIST_MARKER -Dgrub_video_register=VIDEO_LIST_MARKER -Dgrub_parttool_register=PARTTOOL_LIST_MARKER -Dgrub_partition_map_register=PARTMAP_LIST_MARKER \
+'-Dgrub_term_register_input(...)=INPUT_TERMINAL_LIST_MARKER(__VA_ARGS__)' '-Dgrub_term_register_output(...)=OUTPUT_TERMINAL_LIST_MARKER(__VA_ARGS__)' '-Dgrub_register_command(...)=COMMAND_LIST_MARKER(__VA_ARGS__)' '-Dgrub_register_extcmd(...)=EXTCOMMAND_LIST_MARKER(__VA_ARGS__)' '-Dgrub_register_command_p1(...)=P1COMMAND_LIST_MARKER(__VA_ARGS__)' \
+-DHAVE_CONFIG_H -I. -I../../grub-core -I..  -Wall -W -I../../include -I../include  -DGRUB_MACHINE_EFI=1 -DGRUB_MACHINE=X86_64_EFI -DGRUB_TARGET_CPU_X86_64=1 -m64 -nostdinc -isystem /usr/lib64/gcc/x86_64-suse-linux/4.7/include -DGRUB_FILE=\"kern/elf.c\" -I. -I../../grub-core -I.. -I../.. -I../../include -I../include -I../../grub-core/lib/libgcrypt-grub/include -I../../grub-core/lib/libgcrypt-grub/src/     ../../grub-core/kern/elf.c > elf.marker.new || (rm -f elf.marker; exit 1)
+[  327s] ../../grub-core/kern/elf.c:132:19: fatal error: elfXX.c: No such file or directory
 
-> On 06.04.2013 21:58, Bryan Hundven wrote:
->=20
->> On Apr 6, 2013, at 12:49 PM, Vladimir '=CF=86-coder/phcoder' =
-Serbinenko <phcoder@gmail.com> wrote:
->>=20
->>> On 04.04.2013 22:19, Bryan Hundven wrote:
->>>=20
->>>> In @node Bitmap_API, @itemize is not in the @subsection, and causes =
-makeinfo to return 1.
->>>=20
->>> I wasn't able to reproduce this. At all.
->>=20
->> I got this issue with texinfo-5.1. If I move this @itemize after the =
-@subsection, the build for grub completes for me.
->> Maybe previous version of makeinfo are less lenient on the placement =
-of @itemize?
->>=20
->=20
-> Upgrading to 5.1 made this problem appear here as well
->=20
->>>> Fix this and move sections in the texi to match the menu order to =
-get rid of the warnings.
->>>>=20
->>>=20
->>> It's better to change menu to match, than the other way round.
->>=20
->> Ok.
->>=20
->=20
-> Can you preapre the patch for it, so I'll commit it.
+Signed-off-by: Andrey Borzenkov <arvidjaar@gmail.com>
 
-Will do.
+---
+ ChangeLog                   | 5 +++++
+ grub-core/Makefile.core.def | 2 ++
+ 2 files changed, 7 insertions(+)
 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
-
+diff --git a/ChangeLog b/ChangeLog
+index 9163911..486271b 100644
+--- a/ChangeLog
++++ b/ChangeLog
+@@ -1,3 +1,8 @@
++2013-04-07  Andrey Borzenkov <arvidjaar@gmail.com>
++
++	* grub-core/Makefile.core.def: Add kern/elfXX.c to elf module
++	as extra_dist.
++
+ 2013-04-06  Andrey Borzenkov <arvidjaar@gmail.com>
+ 
+ 	* conf/Makefile.extra-dist (EXTRA_DIST): Add
+diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+index 4b4c024..fece882 100644
+--- a/grub-core/Makefile.core.def
++++ b/grub-core/Makefile.core.def
+@@ -1316,6 +1316,8 @@ module = {
+ module = {
+   name = elf;
+   common = kern/elf.c;
++
++  extra_dist = kern/elfXX.c;
+ };
+ 
+ module = {
+-- 
+tg: (a636801..) u/elfXX (depends on: master)
 
