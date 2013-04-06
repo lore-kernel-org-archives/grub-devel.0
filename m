@@ -1,54 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UOZ7C-0006P2-E8
-	for mharc-grub-devel@gnu.org; Sat, 06 Apr 2013 15:49:30 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:53022)
+	id 1UOZA9-0007sC-HH
+	for mharc-grub-devel@gnu.org; Sat, 06 Apr 2013 15:52:33 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:54450)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1UOZ73-0006OJ-U5
-	for grub-devel@gnu.org; Sat, 06 Apr 2013 15:49:28 -0400
+	(envelope-from <phcoder@gmail.com>) id 1UOZA1-0007r8-BC
+	for grub-devel@gnu.org; Sat, 06 Apr 2013 15:52:31 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1UOZ6x-0002eg-If
-	for grub-devel@gnu.org; Sat, 06 Apr 2013 15:49:21 -0400
-Received: from mail-ea0-x22f.google.com ([2a00:1450:4013:c01::22f]:35773)
+	(envelope-from <phcoder@gmail.com>) id 1UOZ9t-0003w2-UV
+	for grub-devel@gnu.org; Sat, 06 Apr 2013 15:52:25 -0400
+Received: from mail-ee0-f51.google.com ([74.125.83.51]:61023)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1UOZ6x-0002ca-65
-	for grub-devel@gnu.org; Sat, 06 Apr 2013 15:49:15 -0400
-Received: by mail-ea0-f175.google.com with SMTP id r16so1724605ead.20
-	for <grub-devel@gnu.org>; Sat, 06 Apr 2013 12:49:14 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1UOZ9t-0003vj-LN
+	for grub-devel@gnu.org; Sat, 06 Apr 2013 15:52:17 -0400
+Received: by mail-ee0-f51.google.com with SMTP id c4so1741109eek.38
+	for <grub-devel@gnu.org>; Sat, 06 Apr 2013 12:52:16 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=x-received:message-id:date:from:user-agent:mime-version:to:subject
 	:references:in-reply-to:x-enigmail-version:content-type;
-	bh=K6GUUQBqRZOulMjlbjw/tyyu35wXLOrgAbTOvfZhcVM=;
-	b=kNgLGVq02REUUEFJPIRAlN7YhznSMlWQXnISMm/QgoIwEKWrPModuLq667DwP5Wiyk
-	/i+DM3UHRCrDKSnB8KHGRiSpOEB/xyNssuGYTjjHZajwhcrlVkfOLmG+XmJaBzLMeCyQ
-	yiQMGw84co7Y4/C8/fD823LlglPLvLqL54CPhJDzKE0QcvquO0rc4U4L8x6Vc03ttU2p
-	IhJo/Ee5GZRVXhxrxSQ1IZNwfVMs3ppxfCJvmybVG6A1PI9s6hHwxQtZKVywDos9CYXg
-	dfWEh8Og54DPh7NgATip3a98ryYI8ASsizWyh8/VHt41mrZTU8D/Br6ehbVb9LB/PNCO
-	NqTA==
-X-Received: by 10.14.207.200 with SMTP id n48mr19836464eeo.4.1365277754382;
-	Sat, 06 Apr 2013 12:49:14 -0700 (PDT)
+	bh=f+3dtvaYdi4nv4BmPtB7LJ45nPcLcv+MBAgxrUg0azE=;
+	b=kH6GrM0BpxSkWj2XIlqCzVjMZklErTziKwO0cuiSkdtpjoOsnAiT3RzczNSnIKEvWM
+	FWijdJKbZBaD9AlKfkcsoRgkOJveMaLVU5dUQ4wklLxJDmOf6QAxxHh0TVT3hmE/UTho
+	eoZ+EABCQ1k0HPxsFoNLtmAhHQMPyJiDbELXn9cmpmW6J4GCH5+1whR5ho8K9PizwkXn
+	5ed7yEhIfbejHLqelH6OW6y8aymre5SWksM8cjaaaEkl19XjYTL6dnrQXunrBLmMW3Nr
+	WLrTHahi7s7zcbhuTptLZkqqqYqaX0hhwfFWxCeZ410gIeIFwRqv2Xyxjr2u5gt+TA3A
+	R3Bg==
+X-Received: by 10.14.4.69 with SMTP id 45mr32689432eei.0.1365277936771;
+	Sat, 06 Apr 2013 12:52:16 -0700 (PDT)
 Received: from debian.x201.phnet (245-188.1-85.cust.bluewin.ch. [85.1.188.245])
-	by mx.google.com with ESMTPS id 44sm22652640eek.5.2013.04.06.12.49.13
+	by mx.google.com with ESMTPS id bk42sm4416712eeb.3.2013.04.06.12.52.16
 	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Sat, 06 Apr 2013 12:49:13 -0700 (PDT)
-Message-ID: <51607C38.7010101@gmail.com>
-Date: Sat, 06 Apr 2013 21:49:12 +0200
+	Sat, 06 Apr 2013 12:52:16 -0700 (PDT)
+Message-ID: <51607CEF.2030408@gmail.com>
+Date: Sat, 06 Apr 2013 21:52:15 +0200
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
 	rv:10.0.12) Gecko/20130116 Icedove/10.0.12
 MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] docs/grub-dev.texi: Fix out of place @itemize and fix
-	makeinfo warnings
-References: <95B3256D-334D-45E6-AE41-5A1BD5FDBB02@gmail.com>
-In-Reply-To: <95B3256D-334D-45E6-AE41-5A1BD5FDBB02@gmail.com>
+Subject: Re: [PATCH] reimplement grub-reboot to nor depend on
+	GRUB_DEFAULT=saved
+References: <1359536919-25986-1-git-send-email-arvidjaar@gmail.com>
+In-Reply-To: <1359536919-25986-1-git-send-email-arvidjaar@gmail.com>
 X-Enigmail-Version: 1.4.1
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="------------enigDDF9615367231B51A726CC36"
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4013:c01::22f
+	boundary="------------enigBDC49C696597C9E5D654D720"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
+X-Received-From: 74.125.83.51
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,50 +60,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 06 Apr 2013 19:49:28 -0000
+X-List-Received-Date: Sat, 06 Apr 2013 19:52:32 -0000
 
 This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigDDF9615367231B51A726CC36
+--------------enigBDC49C696597C9E5D654D720
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On 04.04.2013 22:19, Bryan Hundven wrote:
+On 30.01.2013 10:08, Andrey Borzenkov wrote:
 
-> In @node Bitmap_API, @itemize is not in the @subsection, and causes mak=
-einfo to return 1.
+> +   savenev next_entry
+> +   savenev next_entry
 
-I wasn't able to reproduce this. At all.
-
-> Fix this and move sections in the texi to match the menu order to get r=
-id of the warnings.
->=20
-
-It's better to change menu to match, than the other way round.
-
-> I'm new to bzr and contributing to grub. This unified patch applies aga=
-inst trunk/grub.
->=20
-> I've looked around and found a contribution workflow from 2010 in the M=
-L archives, and followed those directions. If there is a better way, plea=
-se advise.
->=20
-> Thanks,
->=20
-> -Bryan
->=20
->=20
->=20
->=20
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+Have you actually tested this patch? This is not a correct comand name.
 
 
-
-
---------------enigDDF9615367231B51A726CC36
+--------------enigBDC49C696597C9E5D654D720
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -113,10 +84,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.12 (GNU/Linux)
 Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-iF4EAREKAAYFAlFgfDgACgkQNak7dOguQgnNlQEAtggUV9uzZ5lCBrJUD/U/2ItI
-L3s3lMM9UOw6zYgKi4EBAJsJk4C/dzxTl2s02spx/qscizNmonJA+CJL0O0WuhUz
-=VOge
+iF4EAREKAAYFAlFgfO8ACgkQNak7dOguQgm40wEAwexkelLjc41b91PRPcOtRMvg
+7ULnKpYiIIQQnhL5X5YA/jPCS95MImh/eApxKxmbQoQ2+6C+p4ybEprQfVHIe1Cu
+=xtBC
 -----END PGP SIGNATURE-----
 
---------------enigDDF9615367231B51A726CC36--
+--------------enigBDC49C696597C9E5D654D720--
 
