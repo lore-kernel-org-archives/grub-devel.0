@@ -1,50 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UO8Yz-0005dw-Eu
-	for mharc-grub-devel@gnu.org; Fri, 05 Apr 2013 11:28:25 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:57495)
+	id 1UOYxj-0002bU-MO
+	for mharc-grub-devel@gnu.org; Sat, 06 Apr 2013 15:39:43 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:48863)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1UO8Yv-0005dH-NZ
-	for grub-devel@gnu.org; Fri, 05 Apr 2013 11:28:23 -0400
+	(envelope-from <phcoder@gmail.com>) id 1UOYxb-0002aD-7f
+	for grub-devel@gnu.org; Sat, 06 Apr 2013 15:39:42 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1UO8Yl-0007Tc-4l
-	for grub-devel@gnu.org; Fri, 05 Apr 2013 11:28:21 -0400
-Received: from mail-lb0-f171.google.com ([209.85.217.171]:32820)
+	(envelope-from <phcoder@gmail.com>) id 1UOYxU-0007TI-Qk
+	for grub-devel@gnu.org; Sat, 06 Apr 2013 15:39:35 -0400
+Received: from mail-ea0-x22d.google.com ([2a00:1450:4013:c01::22d]:43691)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1UO8Yk-0007Su-QD
-	for grub-devel@gnu.org; Fri, 05 Apr 2013 11:28:11 -0400
-Received: by mail-lb0-f171.google.com with SMTP id v10so3851043lbd.2
-	for <grub-devel@gnu.org>; Fri, 05 Apr 2013 08:28:09 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1UOYxU-0007T3-KZ
+	for grub-devel@gnu.org; Sat, 06 Apr 2013 15:39:28 -0400
+Received: by mail-ea0-f173.google.com with SMTP id k11so1793209eaj.32
+	for <grub-devel@gnu.org>; Sat, 06 Apr 2013 12:39:27 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=x-received:date:from:to:subject:message-id:in-reply-to:references
-	:x-mailer:mime-version:content-type;
-	bh=AmjxL/udGP9F+a4IdLmSRY8FmgkfY/s9ysjBqad2uU4=;
-	b=TOjanOhJgaYXcJAnhAVNHbdVH65ErWaDZigu6tS2f+JTZxWsEWks0Cy3GDQBVh8m/t
-	lkWP/oGcPxHOQkabqA+rc8pHQx2aSfIjct4/byEDV2Cq1pA3r7L60Y0AhF4NZ64Ko9OY
-	UoLPokR7bknRaEy2jS40qrjlQRsuXkX2jFdhlHXDF0ZZuLV+KaIy8CnXHSTW9vOLxzTx
-	nKXDbSKLf0IsU+7q1QE6Mcee5uPo8cJQCsG6+KwwS6WspTHn9dufLKKiBeYu7WlRF2P7
-	b3IChHRbkPHB0hadXeZKRfV1WCVT0rYfn8Z/uW29EN2dNEwDftqqcwDpQiQMaKBoMB5R
-	7eaw==
-X-Received: by 10.152.6.229 with SMTP id e5mr2001815laa.6.1365175689071;
-	Fri, 05 Apr 2013 08:28:09 -0700 (PDT)
-Received: from opensuse.site ([94.29.72.160])
-	by mx.google.com with ESMTPS id fz10sm5625754lbb.12.2013.04.05.08.28.08
-	(version=SSLv3 cipher=RC4-SHA bits=128/128);
-	Fri, 05 Apr 2013 08:28:08 -0700 (PDT)
-Date: Fri, 5 Apr 2013 19:28:06 +0400
-From: Andrey Borzenkov <arvidjaar@gmail.com>
-To: grub-devel@gnu.org
-Subject: Re: [PATCH] Fix prefix autodetection when booting from EFI CD-ROM
-Message-ID: <20130405192806.71aa4014@opensuse.site>
-In-Reply-To: <515ECDBA.40507@gmail.com>
-References: <1359635040-23786-1-git-send-email-arvidjaar@gmail.com>
-	<515ECDBA.40507@gmail.com>
-X-Mailer: Claws Mail 3.9.0 (GTK+ 2.24.14; x86_64-suse-linux-gnu)
-Mime-Version: 1.0
-Content-Type: multipart/signed; micalg=PGP-SHA1;
-	boundary="Sig_/7lw9mDT59EJOvFVwZa_8IU5";
-	protocol="application/pgp-signature"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
-X-Received-From: 209.85.217.171
+	h=x-received:message-id:date:from:user-agent:mime-version:to:subject
+	:references:in-reply-to:x-enigmail-version:content-type;
+	bh=ajDk3xw9nv0ucJIlNDXM3Iy1U6Hd8tXPTrLC0MtMV1M=;
+	b=im6qYSF8aU7VqDUDN9s6q3CBKLDPZHs2h7ft+oTq9uL1XWHVB/440WZfYXtRDzrc9y
+	s/eELlorjuMZc0LeKTJA7uOvychuYVA6nUXUw1/06sLb8YOtS3RF1rKRgCSKc7ofaiOW
+	/D1Nol1MO8e95SRC0bCqT0soe7ZTiB50PqQsPu4UW4FyjoTlJGaPmlKxLnKEckcKoC/p
+	muDGXq7Jbug3fDH3UXkgyV4LZ9P/NFiPKLl7DhfpOQ3f7lemKHJUewCWDk131jALENHN
+	m/96dVAwJ8cnZ7aAgHEc6C3+4VJYm2VTTJzwfwrWRZrtiLyDEzbztn+54ydgCXCqUzUG
+	0CHQ==
+X-Received: by 10.14.1.130 with SMTP id 2mr32177930eed.15.1365277167165;
+	Sat, 06 Apr 2013 12:39:27 -0700 (PDT)
+Received: from debian.x201.phnet (245-188.1-85.cust.bluewin.ch. [85.1.188.245])
+	by mx.google.com with ESMTPS id bc1sm22576362eeb.11.2013.04.06.12.39.26
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Sat, 06 Apr 2013 12:39:26 -0700 (PDT)
+Message-ID: <516079EC.50609@gmail.com>
+Date: Sat, 06 Apr 2013 21:39:24 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:10.0.12) Gecko/20130116 Icedove/10.0.12
+MIME-Version: 1.0
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH] 30_os-prober: add $onstr ot top level Linux entries too
+References: <1365147045-4958-1-git-send-email-arvidjaar@gmail.com>
+In-Reply-To: <1365147045-4958-1-git-send-email-arvidjaar@gmail.com>
+X-Enigmail-Version: 1.4.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enigE97A1E9F7832517CC143910B"
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4013:c01::22d
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -57,99 +60,90 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 05 Apr 2013 15:28:23 -0000
+X-List-Received-Date: Sat, 06 Apr 2013 19:39:42 -0000
 
---Sig_/7lw9mDT59EJOvFVwZa_8IU5
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enigE97A1E9F7832517CC143910B
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-=D0=92 Fri, 05 Apr 2013 15:12:26 +0200
-Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=B8=
-=D1=88=D0=B5=D1=82:
+On 05.04.2013 09:30, Andrey Borzenkov wrote:
 
-> On 31.01.2013 13:24, Andrey Borzenkov wrote:
+> This fixes two issues
 >=20
-> > Fix autodetection of $prefix when booted from EFI CD-ROM.
-> >=20
-> > Based on patch from Matthew Garrett, modified to not overwrite
-> > memory returned by device path protocol handler and rebased to
-> > current trunk.
-> >=20
-> > Additionally fixes potential memory leak - dup_dp was not deallocated
-> > if device path was not found.
->=20
-> Why any special treatement for CD-ROMs? They can have partitions and do
-> so on CD-ROMs intended for macs. What about following patch:
+> 1. It visually distinguishes between multiple installations of the
+> same OS version. Currently all of them get identical titles.
 >=20
 
-CD-ROM media device path in UEFI is defined for a single boot catalog
-entry - EFI system partition. EFI will *always* return this when booted
-from CD. But we do *not* want this "partition" - we want full CD
-access here. This ESP image normally exists just to load grub off it.
-Everything else is part of normal ISO on CD-ROM.
+I don't know how "speaking" the device names are in practice. They are
+not stable and what is sda1 under one install can be sdb1 under another
+one. Perhaps we should use some other kind of identifier for this.
 
-Also there is no partition label that can be detected and points to
-this boot catalog entry; so partition matching code will simply fail.
+> 2. linux prober is using "(on /dev/xxx)" as indication that entry has
+> to be skipped. Top level entries should be skipped too.
 
-So we want a) skip partition search based on media device subpath and
-b) strip media device subpath.
+This is improper. This string can be translated and e.g. '(=D0=BD=D0=B0 /=
+dev/xxx)'
+or '(auf /dev/xxx)' won't match '(on /dev/xxx)'. "$menuentry_id_option
+'osprober-" should be used instead (and (on ...) be kept in or-way for
+backward compatibility).
 
-I'm not sure what partitions on MAC are but I suspect they are not boot
-catalog entries.
-
-> phcoder@debian.x201.phnet:15:02:18:~/grub2/bzr/mainline$ bzr diff
-> =3D=3D=3D modified file 'grub-core/disk/efi/efidisk.c'
-> --- grub-core/disk/efi/efidisk.c	2013-04-05 08:59:26 +0000
-> +++ grub-core/disk/efi/efidisk.c	2013-04-05 13:07:39 +0000
-> @@ -633,9 +633,6 @@
->        return d->handle;
 >=20
->      case 'c':
-> -      /* FIXME: probably this is not correct.  */
-> -      return d->handle;
-> -
->      case 'h':
->        /* If this is the whole disk, just return its own data.  */
->        if (! disk->partition)
-> @@ -657,7 +654,9 @@
->  	    if ((GRUB_EFI_DEVICE_PATH_TYPE (c->last_device_path)
->  		 =3D=3D GRUB_EFI_MEDIA_DEVICE_PATH_TYPE)
->  		&& (GRUB_EFI_DEVICE_PATH_SUBTYPE (c->last_device_path)
-> -		    =3D=3D GRUB_EFI_HARD_DRIVE_DEVICE_PATH_SUBTYPE)
-> +		    =3D=3D GRUB_EFI_HARD_DRIVE_DEVICE_PATH_SUBTYPE
-> +		    || GRUB_EFI_DEVICE_PATH_SUBTYPE (c->last_device_path)
-> +		    =3D=3D GRUB_EFI_CDROM_DEVICE_PATH_SUBTYPE)
->  		&& (grub_partition_get_start (disk->partition)
->  		    =3D=3D (hd.partition_start << (disk->log_sector_size
->  					       - GRUB_DISK_SECTOR_BITS)))
-> @@ -770,7 +769,9 @@
+> $onstr was already appended to all other generated Linux menu entries.
 >=20
->    if (GRUB_EFI_DEVICE_PATH_TYPE (ldp) =3D=3D GRUB_EFI_MEDIA_DEVICE_PATH_=
-TYPE
->        && (GRUB_EFI_DEVICE_PATH_SUBTYPE (ldp)
-> -	  =3D=3D GRUB_EFI_HARD_DRIVE_DEVICE_PATH_SUBTYPE))
-> +	  =3D=3D GRUB_EFI_HARD_DRIVE_DEVICE_PATH_SUBTYPE
-> +	  || GRUB_EFI_DEVICE_PATH_SUBTYPE (ldp)
-> +	  =3D=3D GRUB_EFI_CDROM_DEVICE_PATH_SUBTYPE))
->      {
->        struct grub_efidisk_get_device_name_ctx ctx;
->        char *dev_name;
+> Signed-off-by: Andrey Borzenkov <arvidjaar@gmail.com>
 >=20
+> ---
+>  util/grub.d/30_os-prober.in | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
 >=20
->=20
+> diff --git a/util/grub.d/30_os-prober.in b/util/grub.d/30_os-prober.in
+> index bf47dc3..4cd45e8 100644
+> --- a/util/grub.d/30_os-prober.in
+> +++ b/util/grub.d/30_os-prober.in
+> @@ -186,7 +186,7 @@ EOF
+> =20
+>  	if [ "x$is_first_entry" =3D xtrue ]; then
+>              cat << EOF
+> -menuentry '$(echo "$OS" | grub_quote)' --class gnu-linux --class gnu -=
+-class os \$menuentry_id_option 'osprober-gnulinux-simple-$boot_device_id=
+' {
+> +menuentry '$(echo "$OS $onstr" | grub_quote)' --class gnu-linux --clas=
+s gnu --class os \$menuentry_id_option 'osprober-gnulinux-simple-$boot_de=
+vice_id' {
+>  EOF
+>  	    save_default_entry | grub_add_tab
+>  	    printf '%s\n' "${prepare_boot_cache}"
+> @@ -201,7 +201,7 @@ EOF
+>          cat << EOF
+>  }
+>  EOF
+> -	    echo "submenu '$(gettext_printf "Advanced options for %s" "${OS}"=
+ | grub_quote)' \$menuentry_id_option 'osprober-gnulinux-advanced-$boot_d=
+evice_id' {"
+> +	    echo "submenu '$(gettext_printf "Advanced options for %s" "${OS} =
+$onstr" | grub_quote)' \$menuentry_id_option 'osprober-gnulinux-advanced-=
+$boot_device_id' {"
+>  	    is_first_entry=3Dfalse
+>  	fi
+>  	title=3D"${LLABEL} $onstr"
 
 
---Sig_/7lw9mDT59EJOvFVwZa_8IU5
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Disposition: attachment; filename=signature.asc
+
+
+--------------enigE97A1E9F7832517CC143910B
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
-Version: GnuPG v2.0.19 (GNU/Linux)
+Version: GnuPG v1.4.12 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-iEYEARECAAYFAlFe7YYACgkQR6LMutpd94zx8gCgqiSClg+RuMa3pqP6ifCu3GOt
-l9MAn3kI+TFvOrSga/ZypKD8GyWzUPTW
-=cEWA
+iF4EAREKAAYFAlFgee0ACgkQNak7dOguQgnK2QEAmz4Y/jsRadmbxNjWiuY6L05C
+O+Selm2q4CchqibgYxUBAMRIQIU1a1MQ7rbtzKrVp5nb4EaiKxevT2qco7vL7c/h
+=TkPZ
 -----END PGP SIGNATURE-----
 
---Sig_/7lw9mDT59EJOvFVwZa_8IU5--
+--------------enigE97A1E9F7832517CC143910B--
 
