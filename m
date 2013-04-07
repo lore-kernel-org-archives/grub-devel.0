@@ -1,42 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UOos6-00088s-DT
-	for mharc-grub-devel@gnu.org; Sun, 07 Apr 2013 08:38:58 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:33647)
+	id 1UOreT-0007wT-9g
+	for mharc-grub-devel@gnu.org; Sun, 07 Apr 2013 11:37:05 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:44055)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <paulepanter@users.sourceforge.net>)
-	id 1UOos2-00088E-Qy
-	for grub-devel@gnu.org; Sun, 07 Apr 2013 08:38:57 -0400
+	(envelope-from <dkg@fifthhorseman.net>) id 1UOreL-0007o8-P0
+	for grub-devel@gnu.org; Sun, 07 Apr 2013 11:37:03 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <paulepanter@users.sourceforge.net>)
-	id 1UOorw-0003iM-Vd
-	for grub-devel@gnu.org; Sun, 07 Apr 2013 08:38:54 -0400
-Received: from mail.gw90.de ([188.40.100.199]:42684)
+	(envelope-from <dkg@fifthhorseman.net>) id 1UOreF-000624-J3
+	for grub-devel@gnu.org; Sun, 07 Apr 2013 11:36:57 -0400
+Received: from che.mayfirst.org ([209.234.253.108]:59331)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <paulepanter@users.sourceforge.net>)
-	id 1UOorw-0003fZ-Lx
-	for grub-devel@gnu.org; Sun, 07 Apr 2013 08:38:48 -0400
-Received: from e178075116.adsl.alicedsl.de ([85.178.75.116]
-	helo=[192.168.2.49])
-	by mail.gw90.de with esmtpsa (TLS1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.72) (envelope-from <paulepanter@users.sourceforge.net>)
-	id 1UOorr-0003dQ-0J
-	for grub-devel@gnu.org; Sun, 07 Apr 2013 12:38:43 +0000
-Message-ID: <1365338320.7207.35.camel@mattotaupa>
-Subject: Re: [PATCH] reimplement grub-reboot to nor depend on
-	GRUB_DEFAULT=saved
-From: Paul Menzel <paulepanter@users.sourceforge.net>
-To: grub-devel@gnu.org
-Date: Sun, 07 Apr 2013 14:38:40 +0200
-In-Reply-To: <20130407143439.6675fd5a@opensuse.site>
-References: <1359536919-25986-1-git-send-email-arvidjaar@gmail.com>
-	<51607CEF.2030408@gmail.com> <20130407143439.6675fd5a@opensuse.site>
-Content-Type: multipart/signed; micalg="pgp-sha1";
-	protocol="application/pgp-signature"; 
-	boundary="=-rBgsSI4F0jRgDsYqMMr+"
-X-Mailer: Evolution 3.4.4-3 
-Mime-Version: 1.0
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
-X-Received-From: 188.40.100.199
+	(envelope-from <dkg@fifthhorseman.net>) id 1UOreF-00061d-Dr
+	for grub-devel@gnu.org; Sun, 07 Apr 2013 11:36:51 -0400
+Received: from [192.168.13.147] (lair.fifthhorseman.net [108.58.6.98])
+	by che.mayfirst.org (Postfix) with ESMTPSA id 58386F979;
+	Sun,  7 Apr 2013 11:36:48 -0400 (EDT)
+Message-ID: <5161928E.10206@fifthhorseman.net>
+Date: Sun, 07 Apr 2013 11:36:46 -0400
+From: Daniel Kahn Gillmor <dkg@fifthhorseman.net>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:17.0) Gecko/20130315 Icedove/17.0.4
+MIME-Version: 1.0
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: autogen.sh from bzr failed : configure.ac:382: error: expected
+	source file, required through AC_LIBSOURCES, not found
+References: <87vc7zuguf.fsf@alice.fifthhorseman.net>
+	<20130407102252.1428a2a8@opensuse.site>
+In-Reply-To: <20130407102252.1428a2a8@opensuse.site>
+X-Enigmail-Version: 1.6a1pre
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="----enig2NBXQKGKJCPKDSARISTDK"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+X-Received-From: 209.234.253.108
+Cc: Andrey Borzenkov <arvidjaar@gmail.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -49,189 +46,64 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 07 Apr 2013 12:38:57 -0000
+X-List-Received-Date: Sun, 07 Apr 2013 15:37:04 -0000
 
-
---=-rBgsSI4F0jRgDsYqMMr+
-Content-Type: text/plain; charset="UTF-8"
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+------enig2NBXQKGKJCPKDSARISTDK
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-Am Sonntag, den 07.04.2013, 14:34 +0400 schrieb Andrey Borzenkov:
-> =D0=92 Sat, 06 Apr 2013 21:52:15 +0200
-> Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=
-=B8=D1=88=D0=B5=D1=82:
+On 04/07/2013 02:22 AM, Andrey Borzenkov wrote:
+> =D0=92 Sun, 07 Apr 2013 00:04:08 -0400 Daniel Kahn Gillmor <dkg@fifthho=
+rseman.net> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+  [...]
+>> missing file grub-core/gnulib/getopt1.c
 >=20
-> > On 30.01.2013 10:08, Andrey Borzenkov wrote:
-> >=20
-> > > +   savenev next_entry
-> > > +   savenev next_entry
-> >=20
-> > Have you actually tested this patch? This is not a correct comand name.
-> >=20
->=20
-> Not really; it was more a question "would this even be considered".
->=20
-> Here is updated patch which I actually did test :)
->=20
-> From: Andrey Borzenkov <arvidjaar@gmail.com>
-> Subject: [PATCH] reimplement grub-reboot to nor depend on GRUB_DEFAULT=3D=
-saved
+> Do you actually have this file? Just to be sure?
 
-s,nor,not,
+hm, good call, the file wasn't there.  after checking at the bzr webview
+[0] to see that it's actually supposed to be on trunk in the first place
+(and not generated by some previous autotools step or something), i did
+a bit of further digging.  it was a problem with my use of git-bzr,
+reported now at http://bugs.debian.org/704913
 
-> To: grub-devel@gnu.org
->=20
-> Use separate environment variable next_entry to indicate one time
-> boot entry. CMOS button still takes precedent. It makes grub-reboot
-> usable also when GRUB_DEFAULT is set to explicit value.
->=20
-> It retains support for prev_saved_entry for compatibility. Also
-> grub-reboot will restore saved_entry from prev_saved_entry first time
-> it is called.
->=20
-> As a side effect it also fixes a problem that saved_entry is lost
-> after two consequitive grub-reboot calls.
+i'm now using standard bzr instead of git-bzr to do the repository work,
+and the build seems to be working fine.
 
-s,consequitive,consecutive,
+Sorry about the false alarm,
 
->=20
-> Signed-off-by: Andrey Borzenkov <arvidjaar@gmail.com>
->=20
-> ---
->  ChangeLog                |  5 +++++
->  util/grub-reboot.in      | 17 ++++++-----------
->  util/grub-set-default.in |  1 +
->  util/grub.d/00_header.in | 14 +++++++++++++-
->  4 files changed, 25 insertions(+), 12 deletions(-)
->=20
-> diff --git a/ChangeLog b/ChangeLog
-> index 9163911..df12f4b 100644
-> --- a/ChangeLog
-> +++ b/ChangeLog
-> @@ -1,3 +1,8 @@
-> +2013-04-07  Andrey Borzenkov <arvidjaar@gmail.com>
-> +
-> +	Reimplement grub-reboot to not depend on saved_entry. Use next_entry
-> +	variabe for one time boot menu entry.
+	--dkg
 
-*variab*l*e
-
-> +
->  2013-04-06  Andrey Borzenkov <arvidjaar@gmail.com>
-> =20
->  	* conf/Makefile.extra-dist (EXTRA_DIST): Add
-> diff --git a/util/grub-reboot.in b/util/grub-reboot.in
-> index 1a91d36..d132e4f 100644
-> --- a/util/grub-reboot.in
-> +++ b/util/grub-reboot.in
-> @@ -46,8 +46,6 @@ export TEXTDOMAINDIR=3D"@localedir@"
->  usage () {
->      gettext_printf "Usage: %s [OPTION] MENU_ENTRY\n" "$self"
->      gettext "Set the default boot menu entry for GRUB, for the next boot=
- only."; echo
-> -    gettext_printf "This requires setting GRUB_DEFAULT=3Dsaved in %s/def=
-ault/grub.\n" "$sysconfdir"
-> -    echo
->      print_option_help "-h, --help" "$(gettext "print this message and ex=
-it")"
->      print_option_help "-v, --version" "$(gettext "print the version info=
-rmation and exit")"
->      dirmsg=3D"$(gettext_printf "expect GRUB images under the directory D=
-IR/%s instead of the %s directory" "@grubdirname@" "$grubdir")"
-> @@ -129,17 +127,14 @@ fi
-> =20
->  grubdir=3D`echo "${bootdir}/@grubdirname@" | sed 's,//*,/,g'`
-> =20
-> -prev_saved_entry=3D`$grub_editenv ${grubdir}/grubenv list | sed -n 's/^s=
-aved_entry=3D//p'`
-> +# Restore saved_entry if it was set by previous version
-> +prev_saved_entry=3D`$grub_editenv ${grubdir}/grubenv list | sed -n 's/^p=
-rev_saved_entry=3D//p'`
->  if [ "$prev_saved_entry" ]; then
-> -    $grub_editenv ${grubdir}/grubenv set prev_saved_entry=3D"$prev_saved=
-_entry"
-> -else
-> -    # We need some non-empty value for prev_saved_entry so that GRUB wil=
-l
-> -    # recognise that grub-reboot has been used and restore the previous
-> -    # saved entry. "0" is the same as an empty value, i.e. the first men=
-u
-> -    # entry.
-> -    $grub_editenv ${grubdir}/grubenv set prev_saved_entry=3D0
-> +    $grub_editenv ${grubdir}/grubenv set saved_entry=3D"$prev_saved_entr=
-y"
-> +    $grub_editenv ${grubdir}/grubenv unset prev_saved_entry
->  fi
-> -$grub_editenv ${grubdir}/grubenv set saved_entry=3D"$entry"
-> +
-> +$grub_editenv ${grubdir}/grubenv set next_entry=3D"$entry"
-> =20
->  # Bye.
->  exit 0
-> diff --git a/util/grub-set-default.in b/util/grub-set-default.in
-> index ea18da1..d607318 100644
-> --- a/util/grub-set-default.in
-> +++ b/util/grub-set-default.in
-> @@ -130,6 +130,7 @@ fi
->  grubdir=3D`echo "${bootdir}/@grubdirname@" | sed 's,//*,/,g'`
-> =20
->  $grub_editenv ${grubdir}/grubenv unset prev_saved_entry
-> +$grub_editenv ${grubdir}/grubenv unset next_entry
->  $grub_editenv ${grubdir}/grubenv set saved_entry=3D"$entry"
-> =20
->  # Bye.
-> diff --git a/util/grub.d/00_header.in b/util/grub.d/00_header.in
-> index 3da5d12..2c4bb0a 100644
-> --- a/util/grub.d/00_header.in
-> +++ b/util/grub.d/00_header.in
-> @@ -51,13 +51,25 @@ if [ "x$GRUB_BUTTON_CMOS_ADDRESS" !=3D "x" ]; then
->      cat <<EOF
->  if cmostest $GRUB_BUTTON_CMOS_ADDRESS ; then
->     set default=3D"${GRUB_DEFAULT_BUTTON}"
-> +elif [ "\${next_entry}" ] ; then
-> +   set default=3D"\${next_entry}"
-> +   set next_entry=3D
-> +   save_env next_entry
-> +   set boot_once=3Dtrue
->  else
->     set default=3D"${GRUB_DEFAULT}"
->  fi
->  EOF
->  else
->      cat <<EOF
-> -set default=3D"${GRUB_DEFAULT}"
-> +if [ "\${next_entry}" ] ; then
-> +   set default=3D"\${next_entry}"
-> +   set next_entry=3D
-> +   save_env next_entry
-> +   set boot_once=3Dtrue
-> +else
-> +   set default=3D"${GRUB_DEFAULT}"
-> +fi
->  EOF
->  fi
->  cat <<EOF
-
-Otherwise I did not spot anything.
+[0]
+http://bzr.savannah.gnu.org/lh/grub/trunk/grub/annotate/head:/grub-core/g=
+nulib/getopt1.c
 
 
-Thanks,
-
-Paul
-
---=-rBgsSI4F0jRgDsYqMMr+
+------enig2NBXQKGKJCPKDSARISTDK
 Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part
-Content-Transfer-Encoding: 7bit
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 Version: GnuPG v1.4.12 (GNU/Linux)
+Comment: Using GnuPG with Icedove - http://www.enigmail.net/
 
-iEYEABECAAYFAlFhaNAACgkQPX1aK2wOHVjLHgCffboJzHLlTXNE9DZ/HRSsjU+J
-5moAn1NuaYlW4L3z3FIvJBpuUdSp48OI
-=1Ebe
+iQJ8BAEBCgBmBQJRYZKOXxSAAAAAAC4AKGlzc3Vlci1mcHJAbm90YXRpb25zLm9w
+ZW5wZ3AuZmlmdGhob3JzZW1hbi5uZXRFQjk2OTEyODdBN0FEREUzNzU3RDkxMUVB
+NTI0MDFCMTFCRkRGQTVDAAoJEKUkAbEb/fpcUBkP/3sFBqH35lO7J2apTETCRc7L
+QBlnSlUyikYb0/jTPKR2GxIwLPUodKxztVmPdpJjVnxkbYl4/RDB9f65m0Uno5b/
+ZhdGcamDmPLNuQxKlnAySaE4GZtFENXMi+2ASY/WgynlOHcLMqm6blI5k3mzohWl
+LeIxd/cAXQnyQeN3a7SGJCxtoToKuYe4cn9b9Hj/VmWFzyoLmoBZAegjJe0folAB
+78Q8EWa1NbJEYqafpo4R0Tm/5/1hHoykZVG0Rd6czfBTqtTh0nUNhuORnou+tXsm
+tks3jvgfWTDGFOUFMA6mdiwz4T+FxkwCZUxUoBnbMAR3TgzeKVYlrZDJakL1lgcI
+ZU4AWdrQNzzG/CMBMyD5QYBwNAqu1rH5hES9RFCu6JnyIHyusCK8XC+DCAevhE+P
+Iup2Vj7uJTf+nel2pmuqFJIgkGwHYo3k9LPdILMNC2NAj1G0CVuEv7rD+dgS6xyN
+ZGGxgFQib8zH37KWyUGRe/32CCjXNf+kk5DffTWgIXJits+w8h+hzfNHLgzmhvoR
+i/OPE9KVdxGD68x+vfXEqMOtiyOVbqSuDfntHKmo36in1FsNxGemuHpATlWp56bX
+ySttt1iP/qN8NnwExXOCAhrLcJBG5LL5iIlCz0VIMffiW2vz96eXFOfWeJW328Ak
+krP2d4R4FYzM4+C93k92
+=mDBB
 -----END PGP SIGNATURE-----
 
---=-rBgsSI4F0jRgDsYqMMr+--
-
+------enig2NBXQKGKJCPKDSARISTDK--
 
