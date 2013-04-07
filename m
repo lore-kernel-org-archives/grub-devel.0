@@ -1,35 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UOgq9-0001wX-Fp
-	for mharc-grub-devel@gnu.org; Sun, 07 Apr 2013 00:04:25 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:54055)
+	id 1UOj0M-0006v8-MT
+	for mharc-grub-devel@gnu.org; Sun, 07 Apr 2013 02:23:06 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:46326)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkg@fifthhorseman.net>) id 1UOgq5-0001wN-Cb
-	for grub-devel@gnu.org; Sun, 07 Apr 2013 00:04:24 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1UOj0F-0006tR-Od
+	for grub-devel@gnu.org; Sun, 07 Apr 2013 02:23:05 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkg@fifthhorseman.net>) id 1UOgpz-0003qB-Bk
-	for grub-devel@gnu.org; Sun, 07 Apr 2013 00:04:21 -0400
-Received: from che.mayfirst.org ([209.234.253.108]:57831)
+	(envelope-from <arvidjaar@gmail.com>) id 1UOj0C-00018a-13
+	for grub-devel@gnu.org; Sun, 07 Apr 2013 02:22:59 -0400
+Received: from mail-la0-x232.google.com ([2a00:1450:4010:c03::232]:60035)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkg@fifthhorseman.net>) id 1UOgpz-0003nP-8V
-	for grub-devel@gnu.org; Sun, 07 Apr 2013 00:04:15 -0400
-Received: from fifthhorseman.net (lair.fifthhorseman.net [108.58.6.98])
-	by che.mayfirst.org (Postfix) with ESMTPSA id E9922F979
-	for <grub-devel@gnu.org>; Sun,  7 Apr 2013 00:04:11 -0400 (EDT)
-Received: by fifthhorseman.net (Postfix, from userid 1000)
-	id D9B782037D; Sun,  7 Apr 2013 00:04:11 -0400 (EDT)
-From: Daniel Kahn Gillmor <dkg@fifthhorseman.net>
-To: Grub 2 Development List <grub-devel@gnu.org>
-Subject: autogen.sh from bzr failed : configure.ac:382: error: expected source
-	file, required through AC_LIBSOURCES, not found
-User-Agent: Notmuch/0.15.2 (http://notmuchmail.org) Emacs/23.4.1
-	(x86_64-pc-linux-gnu)
-Date: Sun, 07 Apr 2013 00:04:08 -0400
-Message-ID: <87vc7zuguf.fsf@alice.fifthhorseman.net>
-MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="=-=-=";
-	micalg=pgp-sha512; protocol="application/pgp-signature"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 209.234.253.108
+	(envelope-from <arvidjaar@gmail.com>) id 1UOj0B-00018U-Pv
+	for grub-devel@gnu.org; Sun, 07 Apr 2013 02:22:55 -0400
+Received: by mail-la0-f50.google.com with SMTP id em20so105400lab.37
+	for <grub-devel@gnu.org>; Sat, 06 Apr 2013 23:22:54 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=x-received:date:from:to:subject:message-id:in-reply-to:references
+	:x-mailer:mime-version:content-type;
+	bh=8F8ZRYKghOcgYUkuHWI1l6YV1KkrIc0qObaAGOnZY5E=;
+	b=hhX1PRwqhIyIBtd1a4Hd+jjmlH71f1O4Rp60GtRlVbvdJeOfq8GVQmtBb1aiGd7D9Z
+	6yTH+8aAyOtIsY9M5nfwRiYmywQa2gNOvfE8lqVqONHBYWN3WnHFHuGjoOJ3XD/Wibb2
+	S7tGgJrY3IQsaJ/Z5T609ZHV9Ckvia0SPIzv8wf1iN9+iQjuK7Is3+UR3srY/QlpMGT0
+	03xAIf2bCvFoHebQF0fLUKYawMGsgOY9AxQnOnV5EHYJALGyokz7PvnS15W+/jxHNm4m
+	21TgDF/2MNlgTkXOYJVNv0eaUMK98Q7Us8HTbOT+SIGswAbiJpg9Kqb2gcHjwRW/yIvL
+	JP2A==
+X-Received: by 10.112.8.164 with SMTP id s4mr9019307lba.106.1365315774637;
+	Sat, 06 Apr 2013 23:22:54 -0700 (PDT)
+Received: from opensuse.site ([94.29.72.160])
+	by mx.google.com with ESMTPS id xx3sm1091336lbb.14.2013.04.06.23.22.53
+	(version=SSLv3 cipher=RC4-SHA bits=128/128);
+	Sat, 06 Apr 2013 23:22:54 -0700 (PDT)
+Date: Sun, 7 Apr 2013 10:22:52 +0400
+From: Andrey Borzenkov <arvidjaar@gmail.com>
+To: grub-devel@gnu.org
+Subject: Re: autogen.sh from bzr failed : configure.ac:382: error: expected
+	source file, required through AC_LIBSOURCES, not found
+Message-ID: <20130407102252.1428a2a8@opensuse.site>
+In-Reply-To: <87vc7zuguf.fsf@alice.fifthhorseman.net>
+References: <87vc7zuguf.fsf@alice.fifthhorseman.net>
+X-Mailer: Claws Mail 3.9.0 (GTK+ 2.24.14; x86_64-suse-linux-gnu)
+Mime-Version: 1.0
+Content-Type: multipart/signed; micalg=PGP-SHA1;
+	boundary="Sig_/ctAEKteYj_c./IfsN7Q2tb0";
+	protocol="application/pgp-signature"
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4010:c03::232
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -42,100 +58,97 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 07 Apr 2013 04:04:24 -0000
+X-List-Received-Date: Sun, 07 Apr 2013 06:23:06 -0000
 
---=-=-=
-Content-Type: text/plain
+--Sig_/ctAEKteYj_c./IfsN7Q2tb0
+Content-Type: text/plain; charset=KOI8-R
 Content-Transfer-Encoding: quoted-printable
 
-hi grub folk--
+=F7 Sun, 07 Apr 2013 00:04:08 -0400
+Daniel Kahn Gillmor <dkg@fifthhorseman.net> =D0=C9=DB=C5=D4:
 
-I'm trying to build grub from the current bzr head on a powerpc64 debian
-unstable system.  I'm afraid i'm getting stuck right at the beginning,
-as i try to autogen:
+> hi grub folk--
+>=20
+> I'm trying to build grub from the current bzr head on a powerpc64 debian
+> unstable system.  I'm afraid i'm getting stuck right at the beginning,
+> as i try to autogen:
+>=20
+> 0 dkg@reason:~/src/grub/grub$ ./autogen.sh=20
+> Importing unicode...
+> Importing libgcrypt...
+> Creating Makefile.tpl...
+> Running autogen...
+> Saving timestamps...
+> Running autoreconf...
+> autoreconf: Entering directory `.'
+> autoreconf: configure.ac: not using Gettext
+> autoreconf: running: aclocal -I m4
+> missing file grub-core/gnulib/getopt1.c
 
-0 dkg@reason:~/src/grub/grub$ ./autogen.sh=20
-Importing unicode...
-Importing libgcrypt...
-Creating Makefile.tpl...
-Running autogen...
-Saving timestamps...
-Running autoreconf...
-autoreconf: Entering directory `.'
-autoreconf: configure.ac: not using Gettext
-autoreconf: running: aclocal -I m4
-missing file grub-core/gnulib/getopt1.c
-configure.ac:382: error: expected source file, required through AC_LIBSOURC=
-ES, not found
-m4/gnulib-comp.m4:100: gl_INIT is expanded from...
-configure.ac:382: the top level
-autom4te: /usr/bin/m4 failed with exit status: 1
-aclocal: /usr/bin/autom4te failed with exit status: 1
-autoreconf: aclocal failed with exit status: 1
-1 dkg@reason:~/src/grub/grub$=20
+Do you actually have this file? Just to be sure?
 
-I don't know what this error means; i've got gnulib and the various
-auto* packages installed:
+> configure.ac:382: error: expected source file, required through AC_LIBSOU=
+RCES, not found
+> m4/gnulib-comp.m4:100: gl_INIT is expanded from...
+> configure.ac:382: the top level
+> autom4te: /usr/bin/m4 failed with exit status: 1
+> aclocal: /usr/bin/autom4te failed with exit status: 1
+> autoreconf: aclocal failed with exit status: 1
+> 1 dkg@reason:~/src/grub/grub$=20
+>=20
+> I don't know what this error means; i've got gnulib and the various
+> auto* packages installed:
+>=20
+> 0 dkg@reason:~/src/grub/grub$ dpkg -l 'auto*' gnulib
+> Desired=3DUnknown/Install/Remove/Purge/Hold
+> | Status=3DNot/Inst/Conf-files/Unpacked/halF-conf/Half-inst/trig-aWait/Tr=
+ig-pend
+> |/ Err?=3D(none)/Reinst-required (Status,Err: uppercase=3Dbad)
+> ||/ Name           Version      Architecture Description
+> +++-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D-=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D-=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> ii  autoconf       2.69-1       all          automatic configure script b=
+uilde
+> un  autoconf-archi <none>                    (no description available)
+> un  autoconf-doc   <none>                    (no description available)
+> un  autoconf2.13   <none>                    (no description available)
+> un  autofs         <none>                    (no description available)
+> ii  autogen        1:5.17.2-1   powerpc      automated text file generator
+> ii  automake       1:1.12.6-2   all          Tool for generating GNU Stan=
+dards
+> un  automake1.10-d <none>                    (no description available)
+> un  automake1.12   <none>                    (no description available)
+> un  automake1.5    <none>                    (no description available)
+> un  automake1.6    <none>                    (no description available)
+> un  automake1.9    <none>                    (no description available)
+> un  automaken      <none>                    (no description available)
+> ii  autopoint      0.18.1.1-10  all          The autopoint program from G=
+NU ge
+> ii  autotools-dev  20120608.1   all          Update infrastructure for co=
+nfig.
+> ii  gnulib         20120404+sta all          GNU Portability Library
+> 0 dkg@reason:~/src/grub/grub$=20
+>=20
+> i've also tried it with automake 1:1.11.6-1 and autogen 1:5.12-0.1, and
+> i get the same error messages when doing ./autogen.sh from a clean copy.
+>=20
+> what am i missing?
+>=20
+>      --dkg
 
-0 dkg@reason:~/src/grub/grub$ dpkg -l 'auto*' gnulib
-Desired=3DUnknown/Install/Remove/Purge/Hold
-| Status=3DNot/Inst/Conf-files/Unpacked/halF-conf/Half-inst/trig-aWait/Trig=
--pend
-|/ Err?=3D(none)/Reinst-required (Status,Err: uppercase=3Dbad)
-||/ Name           Version      Architecture Description
-+++-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D-=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D-=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-ii  autoconf       2.69-1       all          automatic configure script bui=
-lde
-un  autoconf-archi <none>                    (no description available)
-un  autoconf-doc   <none>                    (no description available)
-un  autoconf2.13   <none>                    (no description available)
-un  autofs         <none>                    (no description available)
-ii  autogen        1:5.17.2-1   powerpc      automated text file generator
-ii  automake       1:1.12.6-2   all          Tool for generating GNU Standa=
-rds
-un  automake1.10-d <none>                    (no description available)
-un  automake1.12   <none>                    (no description available)
-un  automake1.5    <none>                    (no description available)
-un  automake1.6    <none>                    (no description available)
-un  automake1.9    <none>                    (no description available)
-un  automaken      <none>                    (no description available)
-ii  autopoint      0.18.1.1-10  all          The autopoint program from GNU=
- ge
-ii  autotools-dev  20120608.1   all          Update infrastructure for conf=
-ig.
-ii  gnulib         20120404+sta all          GNU Portability Library
-0 dkg@reason:~/src/grub/grub$=20
 
-i've also tried it with automake 1:1.11.6-1 and autogen 1:5.12-0.1, and
-i get the same error messages when doing ./autogen.sh from a clean copy.
-
-what am i missing?
-
-     --dkg
-
---=-=-=
-Content-Type: application/pgp-signature
+--Sig_/ctAEKteYj_c./IfsN7Q2tb0
+Content-Type: application/pgp-signature; name=signature.asc
+Content-Disposition: attachment; filename=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.12 (GNU/Linux)
+Version: GnuPG v2.0.19 (GNU/Linux)
 
-iQJ8BAEBCgBmBQJRYPA4XxSAAAAAAC4AKGlzc3Vlci1mcHJAbm90YXRpb25zLm9w
-ZW5wZ3AuZmlmdGhob3JzZW1hbi5uZXRFQjk2OTEyODdBN0FEREUzNzU3RDkxMUVB
-NTI0MDFCMTFCRkRGQTVDAAoJEKUkAbEb/fpcWM4P/206/a3GIuDiRVITEM9YQrY9
-d+sMiB8lEZL33mOlnUAJKc+sh1u2D4j1Z3lDGfs1B9N0bPpyHCb5XkVDxrA3RdEL
-KBrcvOImMsLo39zEWybHj9NLBme3RWu0+gRSxnMfagiS7Iq1oB5kklUYCQhyKYGb
-2cA6MyJOg4ydROXq0//uUzhmD/9zFgohOWZKG7aVizXKKFOJgBrSmwGzgSt1K5gy
-QWLeKON0Uox/WPIO6FzJLZQQ/InmRkiM0V5y3QYuf34SDwxIXuxPd75Fik+MFWlg
-19+O3RDF5STsIXH07JMdGmyf2RO2Z3ZIfxvwRSo897B1ZeOF+eLSkfJyOz+CxMil
-J60yLsaBvfihy53ss4jmtTsMnim93rC4PCEHYfNdO9EizvYEU6DeW4FCqbUSWZR9
-LBvFvyytdQS7l/h2hyZ1f4OEepA1Qy/Yna25oh53YQjT5GEF41PVz55XrD90eEsr
-t8a9hh/ri4y0SSqN5W6lPrD75GqSvZzuo3LaQ/RLfG8KZbhqp88a8OQbaYwF2bl5
-W4xQCiy/USkNjtgVKrjC2uCgZGm2dVIULLEuOmrU+Je8W7Eef3DYnZmR0jecojs7
-lLbtL6LSrrYFefvDMS3ttM1j8n9YxXPpZUVAKpeTBOw6jKtRyAvQWvYJLX8ceHiH
-p9bQIcoes5UW+D7ldhX+
-=7iPj
+iEYEARECAAYFAlFhELwACgkQR6LMutpd94yeFACfYCZtVFhCiZGOZpek1N1koqpa
+W9oAnjtgPb/gwhNSeMT81j2wc7Fi11If
+=vbfc
 -----END PGP SIGNATURE-----
---=-=-=--
+
+--Sig_/ctAEKteYj_c./IfsN7Q2tb0--
 
