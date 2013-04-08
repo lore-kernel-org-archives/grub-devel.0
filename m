@@ -1,53 +1,40 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UP22k-0002iw-2p
-	for mharc-grub-devel@gnu.org; Sun, 07 Apr 2013 22:42:50 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:41513)
+	id 1UP2qx-0003u7-J9
+	for mharc-grub-devel@gnu.org; Sun, 07 Apr 2013 23:34:43 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:42324)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1UP22d-0002ip-2G
-	for grub-devel@gnu.org; Sun, 07 Apr 2013 22:42:49 -0400
+	(envelope-from <wmb@laptop.org>) id 1UOzna-0004sP-Vf
+	for grub-devel@gnu.org; Sun, 07 Apr 2013 20:19:10 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1UP22W-00056a-La
-	for grub-devel@gnu.org; Sun, 07 Apr 2013 22:42:42 -0400
-Received: from mail-la0-x22a.google.com ([2a00:1450:4010:c03::22a]:39198)
+	(envelope-from <wmb@laptop.org>) id 1UOznV-00009y-Qr
+	for grub-devel@gnu.org; Sun, 07 Apr 2013 20:19:02 -0400
+Received: from solarsail.media.mit.edu ([18.85.2.155]:56216)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1UP22W-00056M-Dx
-	for grub-devel@gnu.org; Sun, 07 Apr 2013 22:42:36 -0400
-Received: by mail-la0-f42.google.com with SMTP id fe20so4962457lab.15
-	for <grub-devel@gnu.org>; Sun, 07 Apr 2013 19:42:34 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=x-received:date:from:to:subject:message-id:in-reply-to:references
-	:x-mailer:mime-version:content-type;
-	bh=FCDNDJIdvy9g6aov0DlY5ASR9cHa5ljjUcd+1l9XIU0=;
-	b=jmnjUg61Qt8g3ir+DA+Ss6XTw3FXhaL9YSq8xtArUc3FaNZrhggXgQpb+B0yzJ9Y2Q
-	DMHYlF7vb/3AdjIuMUFSqsP2wzWWFNY9Lvq5O6rMAal42l0sVauWuth00NQWJVdeCNCA
-	2S1aLakyK3cNi/Ycsd3TYazVJOvAPbzWp9B7ENnzpv1HDV9rFQYUhp0hxlyRbSKctfJ1
-	4lv80M30WPx2RqolVAs2TGyiIY/uw6DOyAjgqFtVOYumsq9g8VZeEWfzgUQFgnKKUHvS
-	9xLF+GTS0QPFqtMi7G4qBWXLaTdQiQ0+4UFndXz9sGS0089fzIYN/nQsMNkA6vOQzUsW
-	Wfpg==
-X-Received: by 10.112.4.10 with SMTP id g10mr10632727lbg.41.1365388954601;
-	Sun, 07 Apr 2013 19:42:34 -0700 (PDT)
-Received: from opensuse.site ([94.29.72.160])
-	by mx.google.com with ESMTPS id pk1sm10231608lab.0.2013.04.07.19.42.33
-	(version=SSLv3 cipher=RC4-SHA bits=128/128);
-	Sun, 07 Apr 2013 19:42:33 -0700 (PDT)
-Date: Mon, 8 Apr 2013 06:42:32 +0400
-From: Andrey Borzenkov <arvidjaar@gmail.com>
-To: grub-devel@gnu.org
-Subject: Re: [PATCH] fix entry editor screen screen layout corruption in trunk
-Message-ID: <20130408064232.6f538a2f@opensuse.site>
-In-Reply-To: <20130407225029.79b6795e@opensuse.site>
-References: <20130217191559.1de3c574@opensuse.site>
-	<515C2D17.2040800@gmail.com>
-	<20130407162652.72df7a1f@opensuse.site> <51619575.50309@gmail.com>
-	<20130407225029.79b6795e@opensuse.site>
-X-Mailer: Claws Mail 3.9.0 (GTK+ 2.24.14; x86_64-suse-linux-gnu)
-Mime-Version: 1.0
-Content-Type: multipart/signed; micalg=PGP-SHA1;
-	boundary="Sig_/wm5BR4wWTbIT70n=tZ2mhX+";
-	protocol="application/pgp-signature"
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::22a
+	(envelope-from <wmb@laptop.org>) id 1UOznV-00009J-Na
+	for grub-devel@gnu.org; Sun, 07 Apr 2013 20:18:57 -0400
+Received: from [192.168.200.4] (udp177014uds.hawaiiantel.net [72.234.42.146])
+	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
+	(No client certificate requested)
+	by solarsail.media.mit.edu (Postfix) with ESMTPSA id 61F597BC372;
+	Sun,  7 Apr 2013 20:18:55 -0400 (EDT)
+Message-ID: <51620CEB.7080809@laptop.org>
+Date: Sun, 07 Apr 2013 14:18:51 -1000
+From: Mitch Bradley <wmb@laptop.org>
+User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64;
+	rv:17.0) Gecko/20130307 Thunderbird/17.0.4
+MIME-Version: 1.0
+To: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+Subject: Re: [Testing] GRUB and OLPC
+References: <5161F705.4050605@gmail.com>
+In-Reply-To: <5161F705.4050605@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
+X-Received-From: 18.85.2.155
+X-Mailman-Approved-At: Sun, 07 Apr 2013 23:34:41 -0400
+Cc: testing@lists.laptop.org, The development of GRUB 2 <grub-devel@gnu.org>,
+	devel@lists.laptop.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -60,63 +47,68 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 08 Apr 2013 02:42:49 -0000
+X-List-Received-Date: Mon, 08 Apr 2013 00:19:10 -0000
 
---Sig_/wm5BR4wWTbIT70n=tZ2mhX+
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+OLPC stopped making x86 machines some time ago.  XO-1 machines have
+reached or exceeded their design lifetime.  I expect that, if there are
+any active users of GRUB on OLPC machines, upgrading to new versions of
+GRUB-booted OSs is becoming less and less attractive due to resource
+constraints and hardware aging.
 
-=D0=92 Sun, 7 Apr 2013 22:50:29 +0400
-Andrey Borzenkov <arvidjaar@gmail.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+OLPC was targeted toward a very specific audience, and the overwhelming
+number of active users is within that target audience.  In the early
+days there was a lot of interest from developers of other OSs, but as
+far as I can tell, that waned years ago as other platforms started to
+capture peoples interest.
 
-> =D0=92 Sun, 07 Apr 2013 17:49:09 +0200
-> Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=
-=B8=D1=88=D0=B5=D1=82:
+That being the case, I don't see any compelling reason to continue
+maintaining the support.  Existing users could continue to use their
+working builds.  It is hard to imagine that there are many (if any)
+people who have a real need to install a fresh new version.
+
+I would say that it is time to move on.
+
+On 4/7/2013 12:45 PM, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
+> Hello, all. GRUB has supported OLPC for quite some time but I don't kno=
+w
+> if there are any remaining users. Given how small the intersection
+> between geeks and XO-1 owners nowadays is, continuing support is
+> problematic. Among other things it's likely to degrade over time unless
+> at least minimum maintainance is done. AFAIK none of the active GRUB
+> maintainers even possesses one. The current regular testing is limited
+> to checking whether it builds. The underlying OLPC ieee1275 firmware
+> implementation OFW supposedly supports also qemu and coreboot. While
+> it's still somewhat functional in qemu, it lacks important drivers for
+> modern system when booted with coreboot, most notably AHCI. Some basic
+> automated testing can be performed with OFW on qemu. They currently
+> aren't, another gap needed to fill.
+> Half of the drivers for OLPC aren't included in this OFW-qemu, each of
+> them with specific interface. As a matter of fact we have some
+> workarounds enabled for real OLPC which are not needed in qemu but
+> without them GRUB would hang on real machine. I don't know if they stil=
+l
+> work. So tests on qemu are better than nothing but give very small
+> guarantee. Also OLPC is at intersection of generic i386
+> XT-almost-compatible and OFW. Whether ieee1275 or i386 functions work
+> better can be inferred from testing on real hardware but failing that
+> none is used and corresponding functionality is just disabled. Because
+> of all these reasons i386-ieee1275 lags behind and missing features
+> often require special case-checking in other parts. E.g. write-back to
+> nand is probably trivial to implement but can't be so without testing.
+> Supporting jffs2 on nand without testing isn't realistic either.
+> Because of all these reasons it may be time to either find solutions to
+> at least some of problems (mainly lack of testing) or to retire the por=
+t
+> altogether.
 >=20
-> > On 07.04.2013 14:26, Andrey Borzenkov wrote:
-> >=20
-> > > =D0=92 Wed, 03 Apr 2013 15:22:31 +0200
-> > > Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=
-=D0=B8=D1=88=D0=B5=D1=82:
-> > >=20
-> > >> On 17.02.2013 16:15, Andrey Borzenkov wrote:
-> > >>
-> > >>> See screenshot for what I get using current trunk.
-> > >>>
-> > >>> I do not pretend to fully understand all this code so review is
-> > >>> appreciated. So far it does fix both gfxterm and console cases for =
-me.
-> > >>
-> > >> I've fixed the same problem by much smaller logic change
-> > >>
-> > >=20
-> > > Unfortunately now gfxterm case it completely broken. IIRC with my pat=
-ch
-> > > it worked right in both cases ...
-> > >=20
-> >=20
-> > Thank you for reporting this. Fixed.
-> >=20
-> >=20
+> P.S: attitude of OFW devs of rejecting even an idea of GRUB for OLPC
+> like I've just experienced on IRC isn't helpful.
 >=20
-> Not quite. Better, but ...
 >=20
-
-Mail was rejected due to size so here link to screenshot:
-
-http://susepaste.org/49485899=20
-
---Sig_/wm5BR4wWTbIT70n=tZ2mhX+
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Disposition: attachment; filename=signature.asc
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2.0.19 (GNU/Linux)
-
-iEYEARECAAYFAlFiLpgACgkQR6LMutpd94zWAgCfXoLev5SclWkvFuCbD233LpXq
-vzEAnjD20VgEfAP3fg1Tfjz3b66O1JFD
-=KWxg
------END PGP SIGNATURE-----
-
---Sig_/wm5BR4wWTbIT70n=tZ2mhX+--
+>=20
+> _______________________________________________
+> Testing mailing list
+> Testing@lists.laptop.org
+> http://lists.laptop.org/listinfo/testing
+>=20
 
