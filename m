@@ -1,45 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UOyxT-0004nC-Dx
-	for mharc-grub-devel@gnu.org; Sun, 07 Apr 2013 19:25:11 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:50257)
+	id 1UP22k-0002iw-2p
+	for mharc-grub-devel@gnu.org; Sun, 07 Apr 2013 22:42:50 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:41513)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <quozl@laptop.org>) id 1UOylC-00030n-OK
-	for grub-devel@gnu.org; Sun, 07 Apr 2013 19:12:36 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1UP22d-0002ip-2G
+	for grub-devel@gnu.org; Sun, 07 Apr 2013 22:42:49 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <quozl@laptop.org>) id 1UOyl6-0002bv-IO
-	for grub-devel@gnu.org; Sun, 07 Apr 2013 19:12:30 -0400
-Received: from enchanter.real-time.com ([63.170.91.11]:4688)
+	(envelope-from <arvidjaar@gmail.com>) id 1UP22W-00056a-La
+	for grub-devel@gnu.org; Sun, 07 Apr 2013 22:42:42 -0400
+Received: from mail-la0-x22a.google.com ([2a00:1450:4010:c03::22a]:39198)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <quozl@laptop.org>) id 1UOyl6-0002bp-C7
-	for grub-devel@gnu.org; Sun, 07 Apr 2013 19:12:24 -0400
-Received: from dors.lan (quozl2.real-time.com [65.165.43.5])
-	by enchanter.real-time.com (8.12.10/8.12.10) with ESMTP id
-	r37NCJXe012174; Sun, 7 Apr 2013 18:12:20 -0500
-Received: from james by dors.lan with local (Exim 4.80)
-	(envelope-from <quozl@laptop.org>)
-	id 1UOykk-0006Ij-HX; Mon, 08 Apr 2013 09:12:02 +1000
-Date: Mon, 8 Apr 2013 09:12:02 +1000
-From: James Cameron <quozl@laptop.org>
-To: "Vladimir '??-coder/phcoder' Serbinenko" <phcoder@gmail.com>
-Subject: Re: GRUB and OLPC
-Message-ID: <20130407231202.GC15519@us.netrek.org>
-Mail-Followup-To: James Cameron <quozl@laptop.org>,
-	Vladimir '??-coder/phcoder' Serbinenko <phcoder@gmail.com>,
-	The development of GRUB 2 <grub-devel@gnu.org>,
-	devel@lists.laptop.org, testing@lists.laptop.org
-References: <5161F705.4050605@gmail.com>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <5161F705.4050605@gmail.com>
-Organization: Netrek Vanilla Server Dictator
-Sender: quozl@us.netrek.org
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x
-X-Received-From: 63.170.91.11
-X-Mailman-Approved-At: Sun, 07 Apr 2013 19:25:10 -0400
-Cc: testing@lists.laptop.org, The development of GRUB 2 <grub-devel@gnu.org>,
-	devel@lists.laptop.org
+	(envelope-from <arvidjaar@gmail.com>) id 1UP22W-00056M-Dx
+	for grub-devel@gnu.org; Sun, 07 Apr 2013 22:42:36 -0400
+Received: by mail-la0-f42.google.com with SMTP id fe20so4962457lab.15
+	for <grub-devel@gnu.org>; Sun, 07 Apr 2013 19:42:34 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=x-received:date:from:to:subject:message-id:in-reply-to:references
+	:x-mailer:mime-version:content-type;
+	bh=FCDNDJIdvy9g6aov0DlY5ASR9cHa5ljjUcd+1l9XIU0=;
+	b=jmnjUg61Qt8g3ir+DA+Ss6XTw3FXhaL9YSq8xtArUc3FaNZrhggXgQpb+B0yzJ9Y2Q
+	DMHYlF7vb/3AdjIuMUFSqsP2wzWWFNY9Lvq5O6rMAal42l0sVauWuth00NQWJVdeCNCA
+	2S1aLakyK3cNi/Ycsd3TYazVJOvAPbzWp9B7ENnzpv1HDV9rFQYUhp0hxlyRbSKctfJ1
+	4lv80M30WPx2RqolVAs2TGyiIY/uw6DOyAjgqFtVOYumsq9g8VZeEWfzgUQFgnKKUHvS
+	9xLF+GTS0QPFqtMi7G4qBWXLaTdQiQ0+4UFndXz9sGS0089fzIYN/nQsMNkA6vOQzUsW
+	Wfpg==
+X-Received: by 10.112.4.10 with SMTP id g10mr10632727lbg.41.1365388954601;
+	Sun, 07 Apr 2013 19:42:34 -0700 (PDT)
+Received: from opensuse.site ([94.29.72.160])
+	by mx.google.com with ESMTPS id pk1sm10231608lab.0.2013.04.07.19.42.33
+	(version=SSLv3 cipher=RC4-SHA bits=128/128);
+	Sun, 07 Apr 2013 19:42:33 -0700 (PDT)
+Date: Mon, 8 Apr 2013 06:42:32 +0400
+From: Andrey Borzenkov <arvidjaar@gmail.com>
+To: grub-devel@gnu.org
+Subject: Re: [PATCH] fix entry editor screen screen layout corruption in trunk
+Message-ID: <20130408064232.6f538a2f@opensuse.site>
+In-Reply-To: <20130407225029.79b6795e@opensuse.site>
+References: <20130217191559.1de3c574@opensuse.site>
+	<515C2D17.2040800@gmail.com>
+	<20130407162652.72df7a1f@opensuse.site> <51619575.50309@gmail.com>
+	<20130407225029.79b6795e@opensuse.site>
+X-Mailer: Claws Mail 3.9.0 (GTK+ 2.24.14; x86_64-suse-linux-gnu)
+Mime-Version: 1.0
+Content-Type: multipart/signed; micalg=PGP-SHA1;
+	boundary="Sig_/wm5BR4wWTbIT70n=tZ2mhX+";
+	protocol="application/pgp-signature"
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4010:c03::22a
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -52,69 +60,63 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 07 Apr 2013 23:12:37 -0000
+X-List-Received-Date: Mon, 08 Apr 2013 02:42:49 -0000
 
-On Mon, Apr 08, 2013 at 12:45:25AM +0200, Vladimir '??-coder/phcoder' Serbinenko wrote:
-> P.S: attitude of OFW devs of rejecting even an idea of GRUB for OLPC
-> like I've just experienced on IRC isn't helpful.
+--Sig_/wm5BR4wWTbIT70n=tZ2mhX+
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-I do apologise if my seeking for information appeared to be rejecting
-the idea of GRUB for OLPC XO-1.  I really had no idea what you were
-talking about, and you had to teach me first.  Since I am very
-familiar with how OFW boots Linux, and not at all familiar how GRUB
-boots FreeBSD, I am obviously biased toward OFW doing the task.
+=D0=92 Sun, 7 Apr 2013 22:50:29 +0400
+Andrey Borzenkov <arvidjaar@gmail.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
 
-I look forward to hearing from users of GRUB booting on XO-1.  It
-sounds like an interesting challenge.
+> =D0=92 Sun, 07 Apr 2013 17:49:09 +0200
+> Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=
+=B8=D1=88=D0=B5=D1=82:
+>=20
+> > On 07.04.2013 14:26, Andrey Borzenkov wrote:
+> >=20
+> > > =D0=92 Wed, 03 Apr 2013 15:22:31 +0200
+> > > Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=
+=D0=B8=D1=88=D0=B5=D1=82:
+> > >=20
+> > >> On 17.02.2013 16:15, Andrey Borzenkov wrote:
+> > >>
+> > >>> See screenshot for what I get using current trunk.
+> > >>>
+> > >>> I do not pretend to fully understand all this code so review is
+> > >>> appreciated. So far it does fix both gfxterm and console cases for =
+me.
+> > >>
+> > >> I've fixed the same problem by much smaller logic change
+> > >>
+> > >=20
+> > > Unfortunately now gfxterm case it completely broken. IIRC with my pat=
+ch
+> > > it worked right in both cases ...
+> > >=20
+> >=20
+> > Thank you for reporting this. Fixed.
+> >=20
+> >=20
+>=20
+> Not quite. Better, but ...
+>=20
 
---> phcoder (~phcoder@245-188.1-85.cust.bluewin.ch) has joined #olpc
-<phcoder> Hello, all. Is anybody uses / is interested / finds interesting / ... GRUB2 OLPC support?
-<-- PhoenixSTF has quit (Ping timeout: 276 seconds)
-<Quozl> grub is for PC BIOS, but OLPC XO has non-PC BIOS, therefore grub seems irrelevant.  what feature of grub are you looking for?
-<phcoder> Quozl: wrong. Platforms currently supported by GRUB:
-<phcoder> GRUB_PLATFORMS = [ "emu", "i386_pc", "i386_efi", "i386_qemu", "i386_coreboot",
-<phcoder>                    "i386_multiboot", "i386_ieee1275", "x86_64_efi",
-<phcoder>                    "mips_loongson", "sparc64_ieee1275",
-<phcoder>                    "powerpc_ieee1275", "mips_arc", "ia64_efi",
-<phcoder>                    "mips_qemu_mips" ]
-<phcoder> 2 more in merge queue, yet one more in developpement
-<Quozl> What would be the point?
-<Quozl> (i'm willing to be convinced there is a valid purpose, but for the moment i can't see one).
-<phcoder> I think you don't see the current situation: OLPC is supported by GRUB2. The question is whether this support should be dropped as OLPC dies out and distances itself from geeks.
-<Quozl> I can't see OLPC in the GRUB_PLATFORMS, can you?
-<phcoder> i386-ieee1275 is OLPC
-<Quozl> Neato.  How could I have known that?
-<phcoder> ieee1275 is openfirmware
-<Quozl> I couldn't speak for the users of said support.  I've never used it, since the Open Firmware we have includes the necessary code to load kernel and ramdisk of any number of Linux instances.
-<Quozl> Why was i386-ieee1275 added?
-<phcoder> But not e.g. FreeBSD
-<phcoder> And it's easier to adapt existing distro by simply changing installed GRUB flavour that dancing with OFW.
-<Quozl> I'm sure Open Firmware could boot FreeBSD if somebody tried hard enough.
---> PhoenixSTF (~rudi@83.240.154.11) has joined #olpc
-<Quozl> So the choice is between dancing with GRUB or dancing with Open Firmware?  I'm biased, I'd always dance with Open Firmware.  So you should not ask me my opinion, as I have no relevant experience.
-<Quozl> Seems like a waste of time to have Open Firmware transfer control to GRUB only to have GRUB ask Open Firmware to read certain sectors and transfer control to something else.
-<Quozl> How quickly does this combination boot?
-<Quozl> No ARM support?
-<phcoder> Quozl: let me explain: all OLPC-grub devs have gone inactive, that's why the question of retiring the port is on the table in the first place. None of devs even has OLPC. The tests on i386-ieee1275 are performed at best in qemu but your OFW flavour seems to work well only with OLPC, despite claiming to work on qemu and coreboot as well (I tested both)
-<Quozl> Show me the tests?
-<phcoder> On coreboot it plainly doesn't see the disks (no AHCI support). Couldn't go any further from there.
-<phcoder> On qemu it overwrites 1M-1.5M range despite it being marked as usable
-<cjb> phcoder: someone on devel@lists.laptop.org might be interested in helping
-<phcoder> perhaps sth more. I workarounded the ofw-qemu bugs to make our automated tests run.
-<cjb> it seems clear that Quozl isn't :-)
-<Quozl> Are you sure this isn't breakage caused by qemu?  ;-)
-<Quozl> I've not used coreboot.  I'm just grabbing grub2 sources to find these tests.
-<phcoder> cjb: I'm composing a mail now to grub-devel, devel@lists.laptop.org and testing@lists.laptop.org to see if there is a way to reasonably keep it around
-<cjb> sounds good, thanks
-<phcoder> Quozl: on ofw-i386 they are not automated: I gave up when searching for a way to boot grub.elf directly rather than going to prompt
-<Quozl> Automate by creating a directory boot and a file olpc.fth in it that names grub.elf in place of the kernel?
-<phcoder> Shipping price to Europe doubles the price of OLPC XO-1
-<phcoder> I don't speak forth
-<Quozl> You can learn.
-<phcoder> Quozl: I'm not interested in it.
-<Quozl> Okay.
+Mail was rejected due to size so here link to screenshot:
 
--- 
-James Cameron
-http://quozl.linux.org.au/
+http://susepaste.org/49485899=20
+
+--Sig_/wm5BR4wWTbIT70n=tZ2mhX+
+Content-Type: application/pgp-signature; name=signature.asc
+Content-Disposition: attachment; filename=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2.0.19 (GNU/Linux)
+
+iEYEARECAAYFAlFiLpgACgkQR6LMutpd94zWAgCfXoLev5SclWkvFuCbD233LpXq
+vzEAnjD20VgEfAP3fg1Tfjz3b66O1JFD
+=KWxg
+-----END PGP SIGNATURE-----
+
+--Sig_/wm5BR4wWTbIT70n=tZ2mhX+--
 
