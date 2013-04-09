@@ -1,52 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UPasS-0003wy-C9
-	for mharc-grub-devel@gnu.org; Tue, 09 Apr 2013 11:54:32 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:36806)
+	id 1UPbIa-0008WG-C5
+	for mharc-grub-devel@gnu.org; Tue, 09 Apr 2013 12:21:32 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:44929)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1UPasL-0003mN-KB
-	for grub-devel@gnu.org; Tue, 09 Apr 2013 11:54:30 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1UPbIV-0008Sw-Mo
+	for grub-devel@gnu.org; Tue, 09 Apr 2013 12:21:29 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1UPasG-0008Fw-IS
-	for grub-devel@gnu.org; Tue, 09 Apr 2013 11:54:25 -0400
-Received: from mail-la0-x234.google.com ([2a00:1450:4010:c03::234]:64473)
+	(envelope-from <arvidjaar@gmail.com>) id 1UPbIU-0000eg-Aa
+	for grub-devel@gnu.org; Tue, 09 Apr 2013 12:21:27 -0400
+Received: from mail-la0-x232.google.com ([2a00:1450:4010:c03::232]:60725)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1UPasG-0008Ff-8P
-	for grub-devel@gnu.org; Tue, 09 Apr 2013 11:54:20 -0400
-Received: by mail-la0-f52.google.com with SMTP id ej20so2325581lab.25
-	for <grub-devel@gnu.org>; Tue, 09 Apr 2013 08:54:19 -0700 (PDT)
+	(envelope-from <arvidjaar@gmail.com>) id 1UPbIU-0000eR-2z
+	for grub-devel@gnu.org; Tue, 09 Apr 2013 12:21:26 -0400
+Received: by mail-la0-f50.google.com with SMTP id el20so2106451lab.37
+	for <grub-devel@gnu.org>; Tue, 09 Apr 2013 09:21:24 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=x-received:date:from:to:subject:message-id:in-reply-to:references
-	:x-mailer:mime-version:content-type;
-	bh=J8H/zR6yoHDjSa4imxHgRPfFFd7ODHBKoNLAYJeHagY=;
-	b=d9Fbd9RaY/gPEDTWMCRGDqgVRmIAxMTE7hPmhNSw3n+aeKR40phcKzAgeZLhG5h7vA
-	yLnmSj6Rdjo5AQDCOU7FPzCHFNdHn6Genb6wFjW4BjEvt0xqRaUjEMcZhlZAQs4AkfdL
-	Q7XcDmH2yrfNIO1LzgLUFxpRZYpdrYfq2hP4uVKfbzCd0VxKYzyGkL4oLkAOZmIRx3DT
-	JKsVFjsI6QsIOSpWX39Ng1i0I73Cdcrd9xV4veokSx9Bx8hk8+VY23RPYKt51p7UzwgH
-	+phi/l87sR/wVa1/znIQoanyp54TdNep4vMh5jSZCGX1kfFqvVIpG2qDiOKV49ZGC3Ia
-	HLuA==
-X-Received: by 10.152.29.232 with SMTP id n8mr14343133lah.55.1365522859128;
-	Tue, 09 Apr 2013 08:54:19 -0700 (PDT)
-Received: from opensuse.site ([94.29.72.160])
-	by mx.google.com with ESMTPS id vs6sm65263lbb.7.2013.04.09.08.54.18
-	(version=SSLv3 cipher=RC4-SHA bits=128/128);
-	Tue, 09 Apr 2013 08:54:18 -0700 (PDT)
-Date: Tue, 9 Apr 2013 19:54:16 +0400
+	h=x-received:from:to:subject:date:message-id:x-mailer;
+	bh=+TZ/ceP7En6YEM5evtkVwQTPrD4idsmwQN9yHIP5oVE=;
+	b=FqyreBpkAcPYy2h3q/aIlLyLAK7J5X0zGRw5vqhW/b7NCpT11tY/t4uIaXS7rtsNp3
+	ckiUZqwp+IGZ9+QFTrwtE8K9uL+pmb56wiXuhuO2iJKDX8WS/ZQmoSe1TTyDnbo+aWQj
+	nXDIYOUzdpeYJU93R81dSQJXdDEmTMKD/pwoyb845I2BFcp7CvolqTI2nXctDoyQvMYY
+	eYkALo4WoqRIQjMGQ9WVA0txHOelx9cfKkdVnMxsJ/NPHS3PdO1+Tu1myi9LWGiMbnFy
+	hSDGWW9XftCbAMXe7riUCf6lxb7ATrWngRovoy3bdRH3dHBZ2KBxOiDUfBMF7ZOITWws
+	aQ3w==
+X-Received: by 10.152.134.164 with SMTP id pl4mr14493234lab.54.1365524484626; 
+	Tue, 09 Apr 2013 09:21:24 -0700 (PDT)
+Received: from localhost.localdomain ([94.29.72.160])
+	by mx.google.com with ESMTPS id t17sm2857438lbd.11.2013.04.09.09.21.23
+	(version=TLSv1.2 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Tue, 09 Apr 2013 09:21:24 -0700 (PDT)
 From: Andrey Borzenkov <arvidjaar@gmail.com>
 To: grub-devel@gnu.org
-Subject: Re: [PATCH] fix menu size calculation in presence of selected item
-	pixmap
-Message-ID: <20130409195416.6a76b5ff@opensuse.site>
-In-Reply-To: <516311A5.3090506@gmail.com>
-References: <1361468201-26961-1-git-send-email-arvidjaar@gmail.com>
-	<516311A5.3090506@gmail.com>
-X-Mailer: Claws Mail 3.9.0 (GTK+ 2.24.14; x86_64-suse-linux-gnu)
-Mime-Version: 1.0
-Content-Type: multipart/signed; micalg=PGP-SHA1;
-	boundary="Sig_/BhuTw6yrTLCgrSinzCe3s.T";
-	protocol="application/pgp-signature"
+Subject: [PATCH] fix autogen.sh on "dirty" tree
+Date: Tue,  9 Apr 2013 20:20:26 +0400
+Message-Id: <1365524426-534-1-git-send-email-arvidjaar@gmail.com>
+X-Mailer: git-send-email 1.8.1.4
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::234
+X-Received-From: 2a00:1450:4010:c03::232
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -59,114 +50,53 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 09 Apr 2013 15:54:30 -0000
+X-List-Received-Date: Tue, 09 Apr 2013 16:21:30 -0000
 
---Sig_/BhuTw6yrTLCgrSinzCe3s.T
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+bor@opensuse:~/obs/home:arvidjaar:grub2-next/grub2/grub-2.00> LC_MESSAGES=C ./autogen.sh 
+Importing unicode...
+Importing libgcrypt...
+WARNING: grub-core/lib/libgcrypt-grub already exists
+WARNING: grub-core/lib/libgcrypt-grub/cipher already exists
+WARNING: grub-core/lib/libgcrypt-grub/mpi already exists
+WARNING: grub-core/lib/libgcrypt-grub/src already exists
+ln: failed to create symbolic link 'grub-core/lib/libgcrypt-grub/mpi/mpih-add1.c': File exists
 
-=D0=92 Mon, 08 Apr 2013 20:51:17 +0200
-Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=B8=
-=D1=88=D0=B5=D1=82:
+These files are symbolic links, so was not caught by "test -f". Use
+"test -h".
 
-> On 21.02.2013 18:36, Andrey Borzenkov wrote:
->=20
-> > draw_menu() acconted for upper border of selected item pixmap, but not
-> > for lower. So it could happen that lower border was visually cut off.
-> >=20
-> > Also various calculations of menu vertical size did not account for
-> > space for lower border
-> >=20
-> > Signed-off-by: Andrey Borzenkov <arvidjaar@gmail.com>
-> >=20
-> > ---
-> >  grub-core/gfxmenu/gui_list.c |   11 +++++++++--
-> >  1 file changed, 9 insertions(+), 2 deletions(-)
-> >=20
-> > diff --git a/grub-core/gfxmenu/gui_list.c b/grub-core/gfxmenu/gui_list.c
-> > index 1982d9a..5c83383 100644
-> > --- a/grub-core/gfxmenu/gui_list.c
-> > +++ b/grub-core/gfxmenu/gui_list.c
-> > @@ -97,8 +97,14 @@ get_num_shown_items (list_impl_t self)
-> >    grub_gfxmenu_box_t box =3D self->menu_box;
-> >    int box_top_pad =3D box->get_top_pad (box);
-> >    int box_bottom_pad =3D box->get_bottom_pad (box);
-> > +
-> > +  grub_gfxmenu_box_t selbox =3D self->selected_item_box;
-> > +  int sel_top_pad =3D selbox->get_top_pad (selbox);
-> > +  int sel_bottom_pad =3D selbox->get_bottom_pad (selbox);
-> > +     =20
-> >       =20
-> >    return (self->bounds.height + item_vspace - 2 * boxpad
-> > +	  - sel_top_pad - sel_bottom_pad
->=20
-> I don't see the logic behind this. item_top in draw_menu doesn't
-> increase more on selected item than on any other one.
->=20
+Signed-off-by: Andrey Borzenkov <arvidjaar@gmail.com>
 
-Layout of menu entries used by draw_menu
+---
+ ChangeLog  | 5 +++++
+ autogen.sh | 2 +-
+ 2 files changed, 6 insertions(+), 1 deletion(-)
 
-sel_top_pad
-entry 1
-item_vspace
-entry 2
-item_vspace
-...
-entry n
-sel_bottom_pad
-
-draw_menu() explicitly offsets start of the first menu entry by
-sel_top_pad (int item_top =3D sel_toppad;)
-
-Currently get_num_shown_items can return more items than would fit
-using above scheme. Which results in cut off image below last visible
-entry. The updated formula ensures all elements are always displayed in
-full.
-
-Vladimir already demonstrated it a while back with screenshots.
-
-> >  	  - box_top_pad - box_bottom_pad) / (item_height + item_vspace);
-> >  }
-> > =20
-> > @@ -392,7 +398,8 @@ list_get_minimal_size (void *vself, unsigned *width=
-, unsigned *height)
-> >        unsigned width_s;
-> > =20
-> >        grub_gfxmenu_box_t selbox =3D self->selected_item_box;
-> > -      int sel_toppad =3D selbox->get_top_pad (selbox);
-> > +      int sel_top_pad =3D selbox->get_top_pad (selbox);
-> > +      int sel_bottom_pad =3D selbox->get_bottom_pad (selbox);
-> >       =20
-> >        *width =3D grub_font_get_string_width (self->item_font, "Typical=
- OS");
-> >        width_s =3D grub_font_get_string_width (self->selected_item_font,
-> > @@ -406,7 +413,7 @@ list_get_minimal_size (void *vself, unsigned *width=
-, unsigned *height)
-> >        *height =3D (item_height * num_items
-> >                   + item_vspace * (num_items - 1)
-> >                   + 2 * boxpad
-> > -                 + box_top_pad + box_bottom_pad + sel_toppad);
-> > +                 + box_top_pad + box_bottom_pad + sel_top_pad + sel_bo=
-ttom_pad);
-> >      }
-> >    else
-> >      {
->=20
->=20
->=20
-
-
---Sig_/BhuTw6yrTLCgrSinzCe3s.T
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Disposition: attachment; filename=signature.asc
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2.0.19 (GNU/Linux)
-
-iEYEARECAAYFAlFkOagACgkQR6LMutpd94yzXACgrSAfn8Jt5TKkLo4R2aYRKnh7
-MVkAniSXnm7gIWscBoHAhbTJDzVZ60Aw
-=eU0a
------END PGP SIGNATURE-----
-
---Sig_/BhuTw6yrTLCgrSinzCe3s.T--
+diff --git a/ChangeLog b/ChangeLog
+index 083d86a..ecd6752 100644
+--- a/ChangeLog
++++ b/ChangeLog
+@@ -1,3 +1,8 @@
++2013-04-09  Andrey Borzenkov <arvidjaar@gmail.com>
++
++	* autogen.sh: Use "-h", not "-f", to test for existence of symbolic
++	links under grub-core/lib/libgcrypt-grub/mpi.
++
+ 2013-04-08  Andrey Borzenkov <arvidjaar@gmail.com>
+ 
+ 	* grub-core/Makefile.core.def: Add kern/elfXX.c to elf module
+diff --git a/autogen.sh b/autogen.sh
+index 7a4b5c8..d47650b 100755
+--- a/autogen.sh
++++ b/autogen.sh
+@@ -24,7 +24,7 @@ ln -s ../../../grub-core/lib/libgcrypt-grub/src/g10lib.h include/grub/gcrypt/g10
+ cp -R grub-core/lib/libgcrypt/mpi/generic grub-core/lib/libgcrypt-grub/mpi/generic
+ 
+ for x in mpi-asm-defs.h mpih-add1.c mpih-sub1.c mpih-mul1.c mpih-mul2.c mpih-mul3.c mpih-lshift.c mpih-rshift.c; do
+-    if [ -f grub-core/lib/libgcrypt-grub/mpi/"$x" ]; then
++    if [ -h grub-core/lib/libgcrypt-grub/mpi/"$x" ]; then
+ 	rm grub-core/lib/libgcrypt-grub/mpi/"$x"
+     fi
+     ln -s generic/"$x" grub-core/lib/libgcrypt-grub/mpi/"$x"
+-- 
+tg: (d051a42..) u/libcrypt-autogen (depends on: master)
 
