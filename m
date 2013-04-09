@@ -1,43 +1,57 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UPbIa-0008WG-C5
-	for mharc-grub-devel@gnu.org; Tue, 09 Apr 2013 12:21:32 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:44929)
+	id 1UPcK3-0005rj-B3
+	for mharc-grub-devel@gnu.org; Tue, 09 Apr 2013 13:27:07 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:39952)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1UPbIV-0008Sw-Mo
-	for grub-devel@gnu.org; Tue, 09 Apr 2013 12:21:29 -0400
+	(envelope-from <phcoder@gmail.com>) id 1UPcJy-0005e7-AX
+	for grub-devel@gnu.org; Tue, 09 Apr 2013 13:27:03 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1UPbIU-0000eg-Aa
-	for grub-devel@gnu.org; Tue, 09 Apr 2013 12:21:27 -0400
-Received: from mail-la0-x232.google.com ([2a00:1450:4010:c03::232]:60725)
+	(envelope-from <phcoder@gmail.com>) id 1UPcJw-0000Qy-KX
+	for grub-devel@gnu.org; Tue, 09 Apr 2013 13:27:02 -0400
+Received: from mail-ee0-f49.google.com ([74.125.83.49]:49101)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1UPbIU-0000eR-2z
-	for grub-devel@gnu.org; Tue, 09 Apr 2013 12:21:26 -0400
-Received: by mail-la0-f50.google.com with SMTP id el20so2106451lab.37
-	for <grub-devel@gnu.org>; Tue, 09 Apr 2013 09:21:24 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1UPcJw-0000PY-EP
+	for grub-devel@gnu.org; Tue, 09 Apr 2013 13:27:00 -0400
+Received: by mail-ee0-f49.google.com with SMTP id l10so1771644eei.36
+	for <grub-devel@gnu.org>; Tue, 09 Apr 2013 10:26:59 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=x-received:from:to:subject:date:message-id:x-mailer;
-	bh=+TZ/ceP7En6YEM5evtkVwQTPrD4idsmwQN9yHIP5oVE=;
-	b=FqyreBpkAcPYy2h3q/aIlLyLAK7J5X0zGRw5vqhW/b7NCpT11tY/t4uIaXS7rtsNp3
-	ckiUZqwp+IGZ9+QFTrwtE8K9uL+pmb56wiXuhuO2iJKDX8WS/ZQmoSe1TTyDnbo+aWQj
-	nXDIYOUzdpeYJU93R81dSQJXdDEmTMKD/pwoyb845I2BFcp7CvolqTI2nXctDoyQvMYY
-	eYkALo4WoqRIQjMGQ9WVA0txHOelx9cfKkdVnMxsJ/NPHS3PdO1+Tu1myi9LWGiMbnFy
-	hSDGWW9XftCbAMXe7riUCf6lxb7ATrWngRovoy3bdRH3dHBZ2KBxOiDUfBMF7ZOITWws
-	aQ3w==
-X-Received: by 10.152.134.164 with SMTP id pl4mr14493234lab.54.1365524484626; 
-	Tue, 09 Apr 2013 09:21:24 -0700 (PDT)
-Received: from localhost.localdomain ([94.29.72.160])
-	by mx.google.com with ESMTPS id t17sm2857438lbd.11.2013.04.09.09.21.23
-	(version=TLSv1.2 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Tue, 09 Apr 2013 09:21:24 -0700 (PDT)
-From: Andrey Borzenkov <arvidjaar@gmail.com>
-To: grub-devel@gnu.org
-Subject: [PATCH] fix autogen.sh on "dirty" tree
-Date: Tue,  9 Apr 2013 20:20:26 +0400
-Message-Id: <1365524426-534-1-git-send-email-arvidjaar@gmail.com>
-X-Mailer: git-send-email 1.8.1.4
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::232
+	h=x-received:message-id:date:from:user-agent:mime-version:to:cc
+	:subject:references:in-reply-to:x-enigmail-version:content-type;
+	bh=ZtBHWs7OgGkFkf4yKOX1MtxtI28UgwYxm7VKsLx62+E=;
+	b=JSPvrUkjRdpCXE1NWuPqsPrmSfvVlEXcog/DaHg5VyYpHlYKEcPkWhTjhbpbhHQhM5
+	NrJAd84w6sv9x/YXNrwq8zf/UYZuiJ/P91t0i3pMNCOP0Kts+wIeivmnxN3g2KttG4Sn
+	jbyZg9b6MT+BHQHuPP65i+NN43+yROwCUNIAXlJA2WDB8lNDwjP4WItfg054FdijmiQv
+	BUEPetBczWB4u1/CM6R7Q/RDS7+FKF8BARxEoAcjVqU4zOUnBaB2mJUv3PYj0TC1BevF
+	2ZuGtIuX9cVDhzWjkd8Whqv/5aPDVFwyDf/LNF69trP0yVdU+PdlJsiwkJB0qcfZ9tPh
+	kJNA==
+X-Received: by 10.15.35.193 with SMTP id g41mr16929713eev.45.1365528419608;
+	Tue, 09 Apr 2013 10:26:59 -0700 (PDT)
+Received: from debian.x201.phnet (245-188.1-85.cust.bluewin.ch. [85.1.188.245])
+	by mx.google.com with ESMTPS id v6sm1057741eel.10.2013.04.09.10.26.58
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Tue, 09 Apr 2013 10:26:58 -0700 (PDT)
+Message-ID: <51644F61.6040804@gmail.com>
+Date: Tue, 09 Apr 2013 19:26:57 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:10.0.12) Gecko/20130116 Icedove/10.0.12
+MIME-Version: 1.0
+To: Leif Lindholm <leif.lindholm@linaro.org>
+Subject: Re: [PATCH 4/7] Support for ARM/U-Boot platforms
+References: <CAF7UmSwm_MMp7Kw4+ozEt4TNQRNTydBFoG_FSA2GuK5ZMSjF2A@mail.gmail.com>
+	<5158EDA7.2040906@gmail.com>
+	<20130403163238.GL23069@rocoto.smurfnet.nu>
+	<5162A054.5090502@gmail.com>
+	<20130409102613.GU23069@rocoto.smurfnet.nu>
+In-Reply-To: <20130409102613.GU23069@rocoto.smurfnet.nu>
+X-Enigmail-Version: 1.4.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig87FF358826336A0F3B2B13B7"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
+X-Received-From: 74.125.83.49
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -50,53 +64,85 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 09 Apr 2013 16:21:30 -0000
+X-List-Received-Date: Tue, 09 Apr 2013 17:27:04 -0000
 
-bor@opensuse:~/obs/home:arvidjaar:grub2-next/grub2/grub-2.00> LC_MESSAGES=C ./autogen.sh 
-Importing unicode...
-Importing libgcrypt...
-WARNING: grub-core/lib/libgcrypt-grub already exists
-WARNING: grub-core/lib/libgcrypt-grub/cipher already exists
-WARNING: grub-core/lib/libgcrypt-grub/mpi already exists
-WARNING: grub-core/lib/libgcrypt-grub/src already exists
-ln: failed to create symbolic link 'grub-core/lib/libgcrypt-grub/mpi/mpih-add1.c': File exists
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig87FF358826336A0F3B2B13B7
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-These files are symbolic links, so was not caught by "test -f". Use
-"test -h".
+>> Trouble is that grub-install now rightfully warns about the lack of
 
-Signed-off-by: Andrey Borzenkov <arvidjaar@gmail.com>
+>> platform-specific install.
+>> What do we have to do to register the image at u-boot?
+>> Put it in specific location?
+>=20
+> EFI provides three very nice things:
+> - Standardised partition and filesystem type for bootloaders.
+> - Standardised runtime services for updating selected boot image.
+> - Standardised "removable media" bootloader path.
+>=20
+> U-Boot has neither, and different platforms use different mechanisms to=
 
----
- ChangeLog  | 5 +++++
- autogen.sh | 2 +-
- 2 files changed, 6 insertions(+), 1 deletion(-)
+> affect boot images - some "prime" the enviroment with a uEnv.txt, some
+> search around a predefined set of filesystems for boot scripts, some
+> require you to manually "setenv" from within U-Boot.
 
-diff --git a/ChangeLog b/ChangeLog
-index 083d86a..ecd6752 100644
---- a/ChangeLog
-+++ b/ChangeLog
-@@ -1,3 +1,8 @@
-+2013-04-09  Andrey Borzenkov <arvidjaar@gmail.com>
-+
-+	* autogen.sh: Use "-h", not "-f", to test for existence of symbolic
-+	links under grub-core/lib/libgcrypt-grub/mpi.
-+
- 2013-04-08  Andrey Borzenkov <arvidjaar@gmail.com>
- 
- 	* grub-core/Makefile.core.def: Add kern/elfXX.c to elf module
-diff --git a/autogen.sh b/autogen.sh
-index 7a4b5c8..d47650b 100755
---- a/autogen.sh
-+++ b/autogen.sh
-@@ -24,7 +24,7 @@ ln -s ../../../grub-core/lib/libgcrypt-grub/src/g10lib.h include/grub/gcrypt/g10
- cp -R grub-core/lib/libgcrypt/mpi/generic grub-core/lib/libgcrypt-grub/mpi/generic
- 
- for x in mpi-asm-defs.h mpih-add1.c mpih-sub1.c mpih-mul1.c mpih-mul2.c mpih-mul3.c mpih-lshift.c mpih-rshift.c; do
--    if [ -f grub-core/lib/libgcrypt-grub/mpi/"$x" ]; then
-+    if [ -h grub-core/lib/libgcrypt-grub/mpi/"$x" ]; then
- 	rm grub-core/lib/libgcrypt-grub/mpi/"$x"
-     fi
-     ln -s generic/"$x" grub-core/lib/libgcrypt-grub/mpi/"$x"
--- 
-tg: (d051a42..) u/libcrypt-autogen (depends on: master)
+Is environment stored in flash?
+
+>=20
+> Debian use a special package called flash-kernel to abstract these thin=
+gs
+> away.
+>=20
+
+Can we use it?
+
+> So in short, I think the only sane thing grub-install can do for arm-ub=
+oot,
+> is what I already have it do - generate an image with the required modu=
+les
+> embedded.
+
+If that's the only thing we do, then the warning should be kept.
+
+> Now, maybe it shouldn't be grub/arm-uboot/core.img, but that was
+> what I ended up using.
+>=20
+
+I'd prefer to keep this file and make a copy if necessarry.
+
+>> Also you spoke about relocatable image but AFAICT header always
+>> specifies load address. Do you have a way around it?
+>=20
+> Well, it's not so much a way around it as somthing that almost ampounts=
+
+> to a new port (certainly a new image type).
+> The proper fix would be to generate it as an ELF image _instead_, and u=
+se
+> U-Boot's ELF loader support to load it properly.
+>=20
+
+It's not really a new port. We already have ports using several image
+formats, e.g. i386-pc, sparc64-ieee1275, mips-loongson.
+Doesn't U-boot terminate services if it loads an ELF? How good is its
+ELF support? Does it handle relocations correctly? If it doesn't we can
+use -fPIC for kernel.
+
+
+--------------enig87FF358826336A0F3B2B13B7
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.12 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+
+iF4EAREKAAYFAlFkT2EACgkQNak7dOguQgn8hgD/TRZ6cRZ643XfOlzhSgN05Qng
+LyWaSSqBjSNKc2slPncA/3mZpYKE45PDXnc4ee60E0TX726U8/9UlvYlELwRoZeR
+=Hyra
+-----END PGP SIGNATURE-----
+
+--------------enig87FF358826336A0F3B2B13B7--
 
