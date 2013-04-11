@@ -1,36 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UQFXf-00081f-28
-	for mharc-grub-devel@gnu.org; Thu, 11 Apr 2013 07:19:47 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:33795)
+	id 1UQFjz-0008O0-MM
+	for mharc-grub-devel@gnu.org; Thu, 11 Apr 2013 07:32:31 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:37615)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <vladimir.testov@rosalab.ru>) id 1UQFXY-0007sR-8c
-	for grub-devel@gnu.org; Thu, 11 Apr 2013 07:19:45 -0400
+	(envelope-from <vladimir.testov@rosalab.ru>) id 1UQFjt-0008NE-4T
+	for grub-devel@gnu.org; Thu, 11 Apr 2013 07:32:30 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <vladimir.testov@rosalab.ru>) id 1UQFXW-0003PN-Nl
-	for grub-devel@gnu.org; Thu, 11 Apr 2013 07:19:40 -0400
-Received: from collab.rosalab.ru ([217.199.216.181]:51379)
+	(envelope-from <vladimir.testov@rosalab.ru>) id 1UQFjr-0007wt-Nj
+	for grub-devel@gnu.org; Thu, 11 Apr 2013 07:32:24 -0400
+Received: from collab.rosalab.ru ([217.199.216.181]:52980)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <vladimir.testov@rosalab.ru>) id 1UQFXW-0003Ox-AA
-	for grub-devel@gnu.org; Thu, 11 Apr 2013 07:19:38 -0400
+	(envelope-from <vladimir.testov@rosalab.ru>) id 1UQFjr-0007wS-9z
+	for grub-devel@gnu.org; Thu, 11 Apr 2013 07:32:23 -0400
 Received: from localhost (localhost.localdomain [127.0.0.1])
-	by collab.rosalab.ru (Postfix) with ESMTP id 8A28829C33C
-	for <grub-devel@gnu.org>; Thu, 11 Apr 2013 15:19:37 +0400 (MSK)
+	by collab.rosalab.ru (Postfix) with ESMTP id 2F9C5F0002
+	for <grub-devel@gnu.org>; Thu, 11 Apr 2013 15:32:21 +0400 (MSK)
 X-Virus-Scanned: amavisd-new at rosalab.ru
 Received: from collab.rosalab.ru ([127.0.0.1])
 	by localhost (collab.rosalab.ru [127.0.0.1]) (amavisd-new, port 10024)
-	with ESMTP id uhqrvnhLy8dH for <grub-devel@gnu.org>;
-	Thu, 11 Apr 2013 15:19:36 +0400 (MSK)
+	with ESMTP id DRMcTHkmWSxH for <grub-devel@gnu.org>;
+	Thu, 11 Apr 2013 15:32:20 +0400 (MSK)
 Received: from icedphoenix.localnet (unknown [10.168.1.56])
-	by collab.rosalab.ru (Postfix) with ESMTPSA id E4EC029C14B
-	for <grub-devel@gnu.org>; Thu, 11 Apr 2013 15:19:36 +0400 (MSK)
+	by collab.rosalab.ru (Postfix) with ESMTPSA id 93AAA29C33E
+	for <grub-devel@gnu.org>; Thu, 11 Apr 2013 15:32:20 +0400 (MSK)
 From: Vladimir Testov <vladimir.testov@rosalab.ru>
 To: grub-devel@gnu.org
-Subject: [PATCH] [7/11] [gfxmenu/list] scrollbar padding
-Date: Thu, 11 Apr 2013 15:19:36 +0400
-Message-ID: <3893181.cedFTOVlW5@icedphoenix>
+Subject: [PATCH] [8/11] [gfxmenu/list] scrollbar_thumb_offset
+Date: Thu, 11 Apr 2013 15:32:20 +0400
+Message-ID: <2394091.YctMkpr2mY@icedphoenix>
 User-Agent: KMail/4.9.5 (Linux/3.5.0-26-generic; KDE/4.9.5; x86_64; ; )
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="nextPart1639863.LNvkXbjnpr"
+Content-Type: multipart/mixed; boundary="nextPart2197984.QKESaPX5fb"
 Content-Transfer-Encoding: 7Bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
 X-Received-From: 217.199.216.181
@@ -46,133 +46,108 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 11 Apr 2013 11:19:45 -0000
+X-List-Received-Date: Thu, 11 Apr 2013 11:32:30 -0000
 
 This is a multi-part message in MIME format.
 
---nextPart1639863.LNvkXbjnpr
+--nextPart2197984.QKESaPX5fb
 Content-Transfer-Encoding: 7Bit
 Content-Type: text/plain; charset="us-ascii"
 
-New options to manage scrollbar's padding.
+I've found that I miss this options if I want to do something like scrollvar 
+thumb, rounded on the edges. (see screenshots)
 
-Ask if it should be commented and supported with screenshots.
+tmp1 - the bottom position - before
+
+tmp2 - the bottom position - after (with offsets)
 
 -- 
 With best regards,
 _______________________________
 Vladimir Testov, ROSA Laboratory.
 www.rosalab.ru
---nextPart1639863.LNvkXbjnpr
-Content-Disposition: attachment; filename="grub-2.00-list-scrollbar-padding.patch"
+--nextPart2197984.QKESaPX5fb
+Content-Disposition: attachment; filename="grub-2.00-list-scrollbar-thumb-offset.patch"
 Content-Transfer-Encoding: 7Bit
-Content-Type: text/x-patch; charset="UTF-8"; name="grub-2.00-list-scrollbar-padding.patch"
+Content-Type: text/x-patch; charset="UTF-8"; name="grub-2.00-list-scrollbar-thumb-offset.patch"
 
-diff -Naur grub-new7/grub-core/gfxmenu/gui_list.c grub-new8/grub-core/gfxmenu/gui_list.c
---- grub-new7/grub-core/gfxmenu/gui_list.c	2013-03-28 14:56:58.157916412 +0400
-+++ grub-new8/grub-core/gfxmenu/gui_list.c	2013-04-03 17:46:21.953921226 +0400
-@@ -54,6 +54,10 @@
+diff -Naur grub-new8/grub-core/gfxmenu/gui_list.c grub-new9/grub-core/gfxmenu/gui_list.c
+--- grub-new8/grub-core/gfxmenu/gui_list.c	2013-03-26 20:50:56.171267835 +0400
++++ grub-new9/grub-core/gfxmenu/gui_list.c	2013-03-27 11:27:43.851690260 +0400
+@@ -53,6 +53,8 @@
+   char *scrollbar_thumb_pattern;
    grub_gfxmenu_box_t scrollbar_frame;
    grub_gfxmenu_box_t scrollbar_thumb;
++  int thumb_top_offset;
++  int thumb_bottom_offset;
    int scrollbar_width;
-+  int scrollbar_left_pad;
-+  int scrollbar_right_pad;
-+  int scrollbar_top_pad;
-+  int scrollbar_bottom_pad;
- 
-   int first_shown_index;
- 
-@@ -254,7 +258,11 @@
- 			   oviewport.width - 2 * boxpad,
- 			   oviewport.height - 2 * boxpad);
- 
--  int cwidth = oviewport.width - 2 * boxpad - 2;
-+  int cwidth;
-+  if (self->list_version == 0)
-+    cwidth = oviewport.width - 2 * boxpad - 2;
-+  else
-+    cwidth = oviewport.width - 2 * boxpad - self->scrollbar_left_pad;
-   if (selbox->get_border_width)
-     cwidth -= selbox->get_border_width (selbox);
-   if (self->list_version == 0)
-@@ -381,6 +389,8 @@
-     int drawing_scrollbar = (self->draw_scrollbar
- 			     && (num_shown_items < self->view->menu->size)
- 			     && check_scrollbar (self));
-+    if (!drawing_scrollbar)
-+      self->scrollbar_left_pad = 0;
- 
-     content_rect.x = box_left_pad;
-     content_rect.y = box_top_pad;
-@@ -396,7 +406,7 @@
-         grub_gfxmenu_box_t frame = self->scrollbar_frame;
-         int frame_horizontal_pad = frame->get_left_pad (frame)
-                                    + frame->get_right_pad (frame);
--        content_rect.width -= frame_horizontal_pad + self->scrollbar_width;
-+        content_rect.width -= frame_horizontal_pad + self->scrollbar_width - self->scrollbar_right_pad;
-       }
- 
-     grub_gui_set_viewport (&content_rect, &vpsave2);
-@@ -406,13 +416,22 @@
-     int rightx = self->bounds.width - box_right_pad;
-     if (self->list_version == 0)
-       rightx += self->scrollbar_width;
-+    else
-+      rightx -= self->scrollbar_right_pad;
-+    int topy = box_top_pad;
-+    int height = self->bounds.height - box_top_pad - box_bottom_pad;
-+    if (self->list_version > 0)
-+      {
-+        topy += self->scrollbar_top_pad;
-+        height -= self->scrollbar_top_pad + self->scrollbar_bottom_pad;
-+      }
-     if (drawing_scrollbar)
-       draw_scrollbar (self,
- 		      self->first_shown_index, num_shown_items,
- 		      0, self->view->menu->size,
- 		      rightx,
--		      box_top_pad,
--		      self->bounds.height - box_top_pad - box_bottom_pad);
-+		      topy,
-+		      height);
-   }
- 
-   grub_gui_restore_viewport (&vpsave);
-@@ -599,6 +618,22 @@
+   int scrollbar_left_pad;
+   int scrollbar_right_pad;
+@@ -212,6 +214,11 @@
+   int tracktop = topy + frame->get_top_pad (frame);
+   int tracklen = height - frame_vertical_pad;
+   frame->set_content_size (frame, self->scrollbar_width, tracklen);
++  if (self->list_version > 0)
++    {
++      tracktop += self->thumb_top_offset;
++      tracklen += self->thumb_bottom_offset - self->thumb_top_offset;
++    }
+   int thumby = tracktop + tracklen * (value - min) / (max - min);
+   int thumbheight = tracklen * extent / (max - min) + 1;
+   thumb->set_content_size (thumb,
+@@ -612,6 +619,14 @@
+       grub_free (self->scrollbar_thumb_pattern);
+       self->scrollbar_thumb_pattern = value ? grub_strdup (value) : 0;
+     }
++  else if (grub_strcmp (name, "thumb_top_offset") == 0)
++    {
++      self->thumb_top_offset = grub_strtol (value, 0, 10);
++    }
++  else if (grub_strcmp (name, "thumb_bottom_offset") == 0)
++    {
++      self->thumb_bottom_offset = grub_strtol (value, 0, 10);
++    }
+   else if (grub_strcmp (name, "scrollbar_width") == 0)
      {
        self->scrollbar_width = grub_strtol (value, 0, 10);
-     }
-+  else if (grub_strcmp (name, "scrollbar_left_pad") == 0)
-+    {
-+      self->scrollbar_left_pad = grub_strtol (value, 0, 10);
-+    }
-+  else if (grub_strcmp (name, "scrollbar_right_pad") == 0)
-+    {
-+      self->scrollbar_right_pad = grub_strtol (value, 0, 10);
-+    }
-+  else if (grub_strcmp (name, "scrollbar_top_pad") == 0)
-+    {
-+      self->scrollbar_top_pad = grub_strtol (value, 0, 10);
-+    }
-+  else if (grub_strcmp (name, "scrollbar_bottom_pad") == 0)
-+    {
-+      self->scrollbar_bottom_pad = grub_strtol (value, 0, 10);
-+    }
-   else if (grub_strcmp (name, "scrollbar") == 0)
-     {
-       self->draw_scrollbar = grub_strcmp (value, "false") != 0;
-@@ -694,6 +729,10 @@
+@@ -726,6 +741,8 @@
+   self->scrollbar_thumb = 0;
    self->scrollbar_frame_pattern = 0;
    self->scrollbar_thumb_pattern = 0;
++  self->thumb_top_offset = 0;
++  self->thumb_bottom_offset = 0;
    self->scrollbar_width = 16;
-+  self->scrollbar_left_pad = 2;
-+  self->scrollbar_right_pad = 0;
-+  self->scrollbar_top_pad = 0;
-+  self->scrollbar_bottom_pad = 0;
- 
-   self->first_shown_index = 0;
- 
+   self->scrollbar_left_pad = 2;
+   self->scrollbar_right_pad = 0;
 
---nextPart1639863.LNvkXbjnpr--
+--nextPart2197984.QKESaPX5fb
+Content-Disposition: attachment; filename="tmp1.png"
+Content-Transfer-Encoding: base64
+Content-Type: image/png; name="tmp1.png"
+
+iVBORw0KGgoAAAANSUhEUgAAAAoAAACvCAYAAADE40/gAAAABmJLR0QA/wD/AP+gvaeTAAAACXBI
+WXMAAA7EAAAOxAGVKw4bAAAAB3RJTUUH3QQLCxwHNLOjjwAAATpJREFUWMPtmeFtxCAMhd9DTHY3
+R6GT9SB7wM3SBdoNzv3RJkpMQlIpqtTW/kWcJwwfRoGYb7UKdmzIGZ4kckpdYR4GOO1MOSMPQyN2
+WgQAItKInRaNpsV+bDzH2B2nzyk1vWkjCb7f7yIi+3jGxol4nDuEx8vjgXGEovDM/Zscx7Gtroy2
+OQ2Hg/YbhF6+OG2ttmiOf2HWJrQ0M6Hlo+Wj4TGOJrQ0+zccSeJWK26ltMKJIYmXUj5vQ87hVgpk
+iyPJ+cN6aB2OJFKtrZCqB+2zJbTtahxNeKawl4uWj4bHhJaP9nU14Y7w6XJZghZZ+L7/h33eg4gg
+XK/Ltd4Kp6sXvhdudTIxhOblvMLSPbCvblcBEEKY2jHGxaXC6yP/VkHneCHn9exCzjTGtfAkJ2xd
+jnPf4s71s3g+ANHV16TFiY5+AAAAAElFTkSuQmCC
+
+--nextPart2197984.QKESaPX5fb
+Content-Disposition: attachment; filename="tmp2.png"
+Content-Transfer-Encoding: base64
+Content-Type: image/png; name="tmp2.png"
+
+iVBORw0KGgoAAAANSUhEUgAAAAoAAAC0CAYAAACt8r24AAAABmJLR0QA/wD/AP+gvaeTAAAACXBI
+WXMAAA7EAAAOxAGVKw4bAAAAB3RJTUUH3QQLCx8zPioE+QAAATRJREFUWMPtmU1uhDAMhZ+j3IHc
+Ltxitj0IC5yZHVxnZlupvQfupkHB4U8tm1b2CpkvjvVAmOjRx/MpOIjEDE9EYOZdkJnhdLLv+9WF
+TkMAICIV7DSUQ8M+X7Rtu9unZ+aqmg4CQJ+vl4jIsTwAkFK6UB5y7pQ8fpom5A5FyVPmN3XMva0+
+GR2lGg4nw0ADDTTQQAP/Fujle3pu/QOInq6mo4EGGvj/wZ9/9ogIj3HEYxy3QSLCfRhARPOC3YqH
+W9+HAWttrG5dnQeLnL0UF4F7k9Wmq4EGGmiggQbadDXQwF+DIYTqZmiaGkxdV4Fc5GZQRBZVy2pV
+j6nrEEJAaJpFNQCgt9tNSm8mnzi0AUXvV7tSs3O2Zg0REWKMyy9FjLECy5zTq3Nob87rrbbMu1Om
+HQB8AbI6jySDjEHMAAAAAElFTkSuQmCC
+
+--nextPart2197984.QKESaPX5fb--
 
 
