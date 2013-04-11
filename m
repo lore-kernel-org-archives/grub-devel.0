@@ -1,50 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UQJr9-0005tB-09
-	for mharc-grub-devel@gnu.org; Thu, 11 Apr 2013 11:56:11 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:38724)
+	id 1UQJvW-0001H1-K4
+	for mharc-grub-devel@gnu.org; Thu, 11 Apr 2013 12:00:43 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:40631)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1UQJr4-0005or-Hm
-	for grub-devel@gnu.org; Thu, 11 Apr 2013 11:56:08 -0400
+	(envelope-from <vladimir.testov@rosalab.ru>) id 1UQJvT-0001Ct-Kl
+	for grub-devel@gnu.org; Thu, 11 Apr 2013 12:00:41 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1UQJr2-0006Um-VO
-	for grub-devel@gnu.org; Thu, 11 Apr 2013 11:56:06 -0400
-Received: from mail-la0-x233.google.com ([2a00:1450:4010:c03::233]:43773)
+	(envelope-from <vladimir.testov@rosalab.ru>) id 1UQJvS-0008Qh-61
+	for grub-devel@gnu.org; Thu, 11 Apr 2013 12:00:39 -0400
+Received: from collab.rosalab.ru ([217.199.216.181]:38242)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1UQJr2-0006Ua-Mv
-	for grub-devel@gnu.org; Thu, 11 Apr 2013 11:56:04 -0400
-Received: by mail-la0-f51.google.com with SMTP id fo12so1643829lab.10
-	for <grub-devel@gnu.org>; Thu, 11 Apr 2013 08:56:03 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=x-received:date:from:to:subject:message-id:in-reply-to:references
-	:x-mailer:mime-version:content-type:content-transfer-encoding;
-	bh=vcC/oEq+aGqU5h0TvM4FvjYSLbzT1vntlx2NB+6aZVo=;
-	b=OSnkVLzU5pNaMZu06M33bP01QQcMIR95F65rj9lIOT16UjxoUqCKO5Y+eDvXU3inpX
-	sSiv8ItieLtHikjd4h3NQAmQgj3TSDdJLp3EooMZOTVUDo5t5k3VLGvJD0AmR3WoRafL
-	xfh4V7hYMJpNmGP6u1mJhiFESDKc1sV5dRPvr54iri6+NtkSWB+4sLTA1ffc1FLBrtfc
-	+HEVjuSbKnbsDry8hSBF4yc7lM+638dYgdV1gChM+V+yNLQmnd1kWdsVsYnzoSIx1KoD
-	YHTo95calpDqqgQF+7uoLTuzp1IGOoqNyx6hLA0zJarS/VMUMiElNbptySzzrAuWq7Zi
-	yICg==
-X-Received: by 10.112.133.137 with SMTP id pc9mr3561351lbb.74.1365695763566;
-	Thu, 11 Apr 2013 08:56:03 -0700 (PDT)
-Received: from opensuse.site ([94.29.72.160])
-	by mx.google.com with ESMTPS id t20sm1943564lbi.5.2013.04.11.08.56.02
-	(version=SSLv3 cipher=RC4-SHA bits=128/128);
-	Thu, 11 Apr 2013 08:56:02 -0700 (PDT)
-Date: Thu, 11 Apr 2013 19:56:01 +0400
-From: Andrey Borzenkov <arvidjaar@gmail.com>
+	(envelope-from <vladimir.testov@rosalab.ru>) id 1UQJvR-0008QN-RE
+	for grub-devel@gnu.org; Thu, 11 Apr 2013 12:00:38 -0400
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by collab.rosalab.ru (Postfix) with ESMTP id 16E9A29C266
+	for <grub-devel@gnu.org>; Thu, 11 Apr 2013 20:00:36 +0400 (MSK)
+X-Virus-Scanned: amavisd-new at rosalab.ru
+Received: from collab.rosalab.ru ([127.0.0.1])
+	by localhost (collab.rosalab.ru [127.0.0.1]) (amavisd-new, port 10024)
+	with ESMTP id UM1Jokzf4eZa for <grub-devel@gnu.org>;
+	Thu, 11 Apr 2013 20:00:35 +0400 (MSK)
+Received: from icedphoenix.localnet (unknown [10.168.1.56])
+	by collab.rosalab.ru (Postfix) with ESMTPSA id 51DA029C265
+	for <grub-devel@gnu.org>; Thu, 11 Apr 2013 20:00:35 +0400 (MSK)
+From: Vladimir Testov <vladimir.testov@rosalab.ru>
 To: grub-devel@gnu.org
 Subject: Re: [3/4] [PATCH] start angle (option of circular_progress) is
 	measured in unusual quantities
-Message-ID: <20130411195601.00838cdf@opensuse.site>
+Date: Thu, 11 Apr 2013 20:00:34 +0400
+Message-ID: <13391534.dFkmsgxtKD@icedphoenix>
+User-Agent: KMail/4.9.5 (Linux/3.5.0-26-generic; KDE/4.9.5; x86_64; ; )
 In-Reply-To: <3795956.oYbqbziuJu@icedphoenix>
 References: <1777262.HjMq9z6GjJ@icedphoenix> <3795956.oYbqbziuJu@icedphoenix>
-X-Mailer: Claws Mail 3.9.0 (GTK+ 2.24.14; x86_64-suse-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=KOI8-R
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::233
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="nextPart3468591.exICHBAp3f"
+Content-Transfer-Encoding: 7Bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
+X-Received-From: 217.199.216.181
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -57,32 +49,74 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 11 Apr 2013 15:56:08 -0000
+X-List-Received-Date: Thu, 11 Apr 2013 16:00:41 -0000
 
-В Thu, 11 Apr 2013 19:48:35 +0400
-Vladimir Testov <vladimir.testov@rosalab.ru> пишет:
+This is a multi-part message in MIME format.
 
-> Like that? :)
-> 
-> use
-> start_angle = "XXX degree"
-> or start_angle = "XXX degrees"
+--nextPart3468591.exICHBAp3f
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/plain; charset="us-ascii"
 
-I think "XXX deg" is enough. It avoids confusion with single/plural
-forms and we just need something to distinguish from plain number.
+Oh, I think that version of patch is safer.
 
-Please add also documentation for it.
+--
+With best regards,
+_______________________________
+Vladimir Testov, ROSA Laboratory.
+www.rosalab.ru
+--nextPart3468591.exICHBAp3f
+Content-Disposition: attachment; filename="grub-2.00-angle-translation.patch"
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/x-patch; charset="UTF-8"; name="grub-2.00-angle-translation.patch"
 
-> for setting angle in degrees
-> 
-> use
-> start_angle = "XXX rad"
-> or start_angle = "XXX rads"
-> for setting angle int rads
-> 
-> or use
-> start_angle = XXX
-> for setting angle in "parrots", like it was before
-> 
+diff -Naur grub-2.00/grub-core/gfxmenu/gui_circular_progress.c grub-new/grub-core/gfxmenu/gui_circular_progress.c
+--- grub-2.00/grub-core/gfxmenu/gui_circular_progress.c	2010-12-01 17:45:43.000000000 +0300
++++ grub-new/grub-core/gfxmenu/gui_circular_progress.c	2013-04-11 19:58:24.459060324 +0400
+@@ -223,6 +223,34 @@
+   self->end = end;
+ }
+ 
++static int
++parse_angle (const char *value)
++{
++  int pos = 0;
++  int len = grub_strlen (value);
++  int angle = grub_strtol (value, 0, 10);
++  /* Find space symbol */
++  while (pos < len && value[pos] != ' ')
++    pos++;
++  /* Skip spaces */
++  while (pos < len && value[pos] == ' ')
++    pos++;
++  if (pos < len)
++    {
++      char *unit = grub_new_substring (value, pos, len);
++      if (!unit)
++        return angle;
++      if ((grub_strcmp (unit, "degree") == 0)
++          || (grub_strcmp (unit, "degrees") == 0))
++        angle = angle * 64 / 90;
++      else if ((grub_strcmp (unit, "rad") == 0)
++               || grub_strcmp (unit, "rads") == 0)
++        angle = angle * 64 / 100;
++      grub_free (unit);
++    }
++  return angle;
++}
++
+ static grub_err_t
+ circprog_set_property (void *vself, const char *name, const char *value)
+ {
+@@ -233,7 +261,7 @@
+     }
+   else if (grub_strcmp (name, "start_angle") == 0)
+     {
+-      self->start_angle = grub_strtol (value, 0, 10);
++      self->start_angle = parse_angle(value);
+     }
+   else if (grub_strcmp (name, "ticks_disappear") == 0)
+     {
+
+--nextPart3468591.exICHBAp3f--
 
 
