@@ -1,49 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1US9Oy-00008f-ER
-	for mharc-grub-devel@gnu.org; Tue, 16 Apr 2013 13:10:40 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:58311)
+	id 1US9rU-0002S9-Fl
+	for mharc-grub-devel@gnu.org; Tue, 16 Apr 2013 13:40:08 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:41129)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1US9Oq-0008VS-Qp
-	for grub-devel@gnu.org; Tue, 16 Apr 2013 13:10:38 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1US9rP-0002HH-NE
+	for grub-devel@gnu.org; Tue, 16 Apr 2013 13:40:06 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1US9Ol-00069o-CY
-	for grub-devel@gnu.org; Tue, 16 Apr 2013 13:10:32 -0400
-Received: from mail-la0-x22e.google.com ([2a00:1450:4010:c03::22e]:34285)
+	(envelope-from <arvidjaar@gmail.com>) id 1US9rM-0001ga-Pv
+	for grub-devel@gnu.org; Tue, 16 Apr 2013 13:40:03 -0400
+Received: from mail-la0-x234.google.com ([2a00:1450:4010:c03::234]:36751)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1US9Ol-00069G-3A
-	for grub-devel@gnu.org; Tue, 16 Apr 2013 13:10:27 -0400
-Received: by mail-la0-f46.google.com with SMTP id ea20so668469lab.5
-	for <grub-devel@gnu.org>; Tue, 16 Apr 2013 10:10:25 -0700 (PDT)
+	(envelope-from <arvidjaar@gmail.com>) id 1US9rM-0001gC-CD
+	for grub-devel@gnu.org; Tue, 16 Apr 2013 13:40:00 -0400
+Received: by mail-la0-f52.google.com with SMTP id ek20so697482lab.39
+	for <grub-devel@gnu.org>; Tue, 16 Apr 2013 10:39:59 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=x-received:date:from:to:subject:message-id:in-reply-to:references
-	:x-mailer:mime-version:content-type:content-transfer-encoding;
-	bh=JY+xXq3bWVYV56wNaYvmMdcLxV0vgQW5RfSIusbnde0=;
-	b=TOBbH3NXxLDIsHX7G3HkAS1YZGmklck6q3nITdphkdLho+Ea6n4J1iuxOeugYRyIpH
-	DBZ5uB733sO/lDfi7/WRw6Os9E1/rR1HEaQ6Mq58CN1nhBo+MifqzI1BNd46mKIjVARt
-	RhoZxLNgLxFBYNZHCooOuY648UPx69VsTyb2Geog/+iiqwhyEddw0HakrUyRdfITFUf5
-	ecUoviYZhzGjNpwSW4XVUGGCv1pWYP/z8LjtWXoXC348tSfHa44fdR85gj3pFU41q7x2
-	gVoh9UMul0Iqq2o9Z3Ntf0Hmz/f3Xde10nsouUfQJZ3e1sLzU0r5v73zaGQXMTzVbPme
-	BdGQ==
-X-Received: by 10.112.150.4 with SMTP id ue4mr1834039lbb.28.1366132225417;
-	Tue, 16 Apr 2013 10:10:25 -0700 (PDT)
-Received: from opensuse.site ([94.29.72.160])
-	by mx.google.com with ESMTPS id q4sm1220285lbi.14.2013.04.16.10.10.24
-	(version=SSLv3 cipher=RC4-SHA bits=128/128);
-	Tue, 16 Apr 2013 10:10:24 -0700 (PDT)
-Date: Tue, 16 Apr 2013 21:10:23 +0400
+	h=x-received:from:to:subject:date:message-id:x-mailer;
+	bh=3gxTZMzlix3XzuCdaEXUYkQeGEcehfoQwV+EfPw9AbU=;
+	b=l8cdsb+QQf9yfgR0bo6GqU54QbmK3u7LEqfPl24w67KR0BFHojtNOtFHxBm3XXUYzD
+	3WTONnK3alftwMSrD0l/Q0VZ3vGh83j0jzQ3ATW3x9vGylDoSwDl5PhuUX3+XZirW60q
+	Um1yRINAt40zIPrFxad6SwwxznoPPOuYSR19GKPSUUDJIud2c9M+GXR4F7lnN4Ap4+Jp
+	y2Qo9P6RgaSlSv02YxZAnZ9KqpB4/3gG/d+RBBSrtq4hgQ7DOWXUsM21uXp7o+OBUKvr
+	RFTihsE2AuYB1XnwDQPSNLMC3INLu4EJNoc2WLDI01yv/DqbMko+Cm2o2Ih/q0Wp6EDv
+	TM5Q==
+X-Received: by 10.112.141.38 with SMTP id rl6mr1121082lbb.101.1366133999295;
+	Tue, 16 Apr 2013 10:39:59 -0700 (PDT)
+Received: from localhost.localdomain ([94.29.72.160])
+	by mx.google.com with ESMTPS id 6sm1282043lbp.0.2013.04.16.10.39.57
+	(version=TLSv1.2 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Tue, 16 Apr 2013 10:39:58 -0700 (PDT)
 From: Andrey Borzenkov <arvidjaar@gmail.com>
 To: grub-devel@gnu.org
-Subject: Re: [PATCH] multistring support in gui_label
-Message-ID: <20130416211023.34876656@opensuse.site>
-In-Reply-To: <1720724.fd4NVO69U8@icedphoenix>
-References: <1720724.fd4NVO69U8@icedphoenix>
-X-Mailer: Claws Mail 3.9.0 (GTK+ 2.24.14; x86_64-suse-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=KOI8-R
-Content-Transfer-Encoding: 8bit
+Subject: [PATCH] really limit size of efidisk transfer to 0x500
+Date: Tue, 16 Apr 2013 21:39:54 +0400
+Message-Id: <1366133994-12986-1-git-send-email-arvidjaar@gmail.com>
+X-Mailer: git-send-email 1.8.1.4
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::22e
+X-Received-From: 2a00:1450:4010:c03::234
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -56,53 +50,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 16 Apr 2013 17:10:39 -0000
+X-List-Received-Date: Tue, 16 Apr 2013 17:40:07 -0000
 
-В Tue, 16 Apr 2013 13:04:28 +0400
-Vladimir Testov <vladimir.testov@rosalab.ru> пишет:
+Rev 4859 failed to actually limit transfer size.
 
-> >Please don't use // comments.
-> O.k. I won't.
-> >This code completely forgets the cases
-> >when even the first word doesn't fit in the available space.
-> 
-> Mmm. It can handle this case actually.
-> 
-> >The code as whole breaks some unicode concepts like e.g. bidi stack.
-> 
-> Didn't get what you mean.
-> 
-> >Could you reuse the already available line-vreaking algorithm in
-> >normal/term.c and normal/charset.c ? Since the line-breaking is
-> >artificially disabled for labels it should require only minor
-> >adjustments to be reenabled.
-> 
-> Yep! Here it is (patch included)!
-> 
+Signed-off-by: Andrey Borzenkov <arvidjaar@gmail.com>
 
-> +/* Differs from grub_font_draw_line only in multiline output */
+---
+ ChangeLog                    | 4 ++++
+ grub-core/disk/efi/efidisk.c | 2 +-
+ 2 files changed, 5 insertions(+), 1 deletion(-)
 
-You mean grub_font_draw_string? Is it possible to extend this function
-instead of duplicating it?
-
-> +grub_err_t
-> +grub_font_draw_multiline (const char *str, grub_font_t font,
-> +                          grub_video_color_t color,
-> +                          int baseline_y, int font_height,
-> +                          int max_width, int max_height,
-> +                          int align)
-
-> +
-> +  grub_err_t print_line ()
-> +  {
-> +    while (pos != ptr)
-
-> +  auto grub_ssize_t getcharwidth (const struct grub_unicode_glyph *c);
-> +  grub_ssize_t getcharwidth (const struct grub_unicode_glyph *c)
-> +  {
-> +    return grub_font_get_constructed_device_width (font, c);
-> +  }
-
-All nested functions were removed from trunk. Please do not reintroduce
-them. This should not even compile.
+diff --git a/ChangeLog b/ChangeLog
+index 6f33ff1..77a0819 100644
+--- a/ChangeLog
++++ b/ChangeLog
+@@ -1,3 +1,7 @@
++2013-04-16  Andrey Borzenkov <arvidjaar@gmail.com>
++
++	* grub-core/disk/efi/efidisk.c: Really limit transfer chunk size.
++
+ 2013-04-15  Vladimir Serbinenko  <phcoder@gmail.com>
+ 2013-04-15  Peter Jones <pjones@redhat.com>
+ 
+diff --git a/grub-core/disk/efi/efidisk.c b/grub-core/disk/efi/efidisk.c
+index 5a6fc63..0e08d3b 100644
+--- a/grub-core/disk/efi/efidisk.c
++++ b/grub-core/disk/efi/efidisk.c
+@@ -549,7 +549,7 @@ grub_efidisk_readwrite (struct grub_disk *disk, grub_disk_addr_t sector,
+       status = efi_call_5 ((wr ? bio->write_blocks : bio->read_blocks), bio,
+ 			   bio->media->media_id,
+ 			   (grub_efi_uint64_t) sector,
+-			   (grub_efi_uintn_t) size << disk->log_sector_size,
++			   (grub_efi_uintn_t) len << disk->log_sector_size,
+ 			   buf);
+       size -= len;
+       buf += len << disk->log_sector_size;
+-- 
+tg: (1f1bfdf..) u/efi-disk-0x500 (depends on: master)
 
