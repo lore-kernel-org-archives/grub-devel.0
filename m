@@ -1,43 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1USQiZ-0003mO-IX
-	for mharc-grub-devel@gnu.org; Wed, 17 Apr 2013 07:40:03 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:49092)
+	id 1USRgO-0002u7-6V
+	for mharc-grub-devel@gnu.org; Wed, 17 Apr 2013 08:41:52 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:35752)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <vladimir.testov@rosalab.ru>) id 1USQiV-0003kP-Uh
-	for grub-devel@gnu.org; Wed, 17 Apr 2013 07:40:01 -0400
+	(envelope-from <phcoder@gmail.com>) id 1USRgJ-0002rp-Ef
+	for grub-devel@gnu.org; Wed, 17 Apr 2013 08:41:48 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <vladimir.testov@rosalab.ru>) id 1USQiT-0003Eb-8U
-	for grub-devel@gnu.org; Wed, 17 Apr 2013 07:39:59 -0400
-Received: from collab.rosalab.ru ([217.199.216.181]:58661)
+	(envelope-from <phcoder@gmail.com>) id 1USRgI-0007OP-Ad
+	for grub-devel@gnu.org; Wed, 17 Apr 2013 08:41:47 -0400
+Received: from mail-ea0-x22f.google.com ([2a00:1450:4013:c01::22f]:33660)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <vladimir.testov@rosalab.ru>) id 1USQiS-0003EU-Sl
-	for grub-devel@gnu.org; Wed, 17 Apr 2013 07:39:57 -0400
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by collab.rosalab.ru (Postfix) with ESMTP id 4982F29C286;
-	Wed, 17 Apr 2013 15:39:55 +0400 (MSK)
-X-Virus-Scanned: amavisd-new at rosalab.ru
-Received: from collab.rosalab.ru ([127.0.0.1])
-	by localhost (collab.rosalab.ru [127.0.0.1]) (amavisd-new, port 10024)
-	with ESMTP id cFzuzZfMA2DM; Wed, 17 Apr 2013 15:39:54 +0400 (MSK)
-Received: from icedphoenix.localnet (unknown [10.168.1.56])
-	by collab.rosalab.ru (Postfix) with ESMTPSA id AF4A629C1BD;
-	Wed, 17 Apr 2013 15:39:54 +0400 (MSK)
-From: Vladimir Testov <vladimir.testov@rosalab.ru>
-To: grub-devel@gnu.org
-Subject: Re: [PATCH] multistring support in gui_label
-Date: Wed, 17 Apr 2013 15:39:54 +0400
-Message-ID: <1369975.AMEnTUhb9u@icedphoenix>
-User-Agent: KMail/4.9.5 (Linux/3.5.0-26-generic; KDE/4.9.5; x86_64; ; )
-In-Reply-To: <21349117.1Nj3dUL9Cm@icedphoenix>
-References: <1720724.fd4NVO69U8@icedphoenix> <516E48DB.8070506@gmail.com>
-	<21349117.1Nj3dUL9Cm@icedphoenix>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7Bit
-Content-Type: text/plain; charset="us-ascii"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
-X-Received-From: 217.199.216.181
-Cc: Vladimir =?utf-8?B?J8+GLWNvZGVyL3BoY29kZXIn?= Serbinenko
+	(envelope-from <phcoder@gmail.com>) id 1USRgI-0007OA-4d
+	for grub-devel@gnu.org; Wed, 17 Apr 2013 08:41:46 -0400
+Received: by mail-ea0-f175.google.com with SMTP id r16so705491ead.34
+	for <grub-devel@gnu.org>; Wed, 17 Apr 2013 05:41:45 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=x-received:message-id:date:from:user-agent:mime-version:to:cc
+	:subject:references:in-reply-to:x-enigmail-version:content-type;
+	bh=dUzGnp7NgXof1iFaQ0u6N6Ww5zJfrnM1lKyYUntNIXY=;
+	b=h9NiG27zoMXw3h1ZrWXno2+vQi1/BMcjZ5Rn3b6jpvGs9PPSfN76kL5H255sueN3T0
+	Z3j12Sh8Bou+Y5ww2p2FQ0O63LijvYoQWJcDstRzsmhRjuyRpUZFtq5HARpo9panyfxf
+	uAflXKvWKaH/MPxHEswR3EMy/GKg3D4+7cZGKS66SIkIWlI3E0BXqULj+xFViwC/bPpY
+	9UMqkPgZfjReDUQWuZljUlvYcnvWXFl2qzXp99j0nnLHxzFsSQ5qR/Fdnwad9Pb8d7C9
+	m28BVJk7eXhbPCNB07Pp6ls1/Fevuq3jtxM2IXDOUPqlkvcRvvWnVc6TZ+pB+Iswbggk
+	sd5w==
+X-Received: by 10.15.36.135 with SMTP id i7mr17901476eev.34.1366202505172;
+	Wed, 17 Apr 2013 05:41:45 -0700 (PDT)
+Received: from debian.x201.phnet (public-docking-cx-4-104.ethz.ch.
+	[129.132.171.104])
+	by mx.google.com with ESMTPS id a2sm8734504eem.11.2013.04.17.05.41.44
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Wed, 17 Apr 2013 05:41:44 -0700 (PDT)
+Message-ID: <516E987F.40801@gmail.com>
+Date: Wed, 17 Apr 2013 14:41:35 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:10.0.12) Gecko/20130116 Icedove/10.0.12
+MIME-Version: 1.0
+To: Vladimir Testov <vladimir.testov@rosalab.ru>
+Subject: Re: [PATCH] multistring support in gui_label
+References: <1720724.fd4NVO69U8@icedphoenix> <516E48DB.8070506@gmail.com>
+	<21349117.1Nj3dUL9Cm@icedphoenix> <1369975.AMEnTUhb9u@icedphoenix>
+In-Reply-To: <1369975.AMEnTUhb9u@icedphoenix>
+X-Enigmail-Version: 1.4.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig72E26802D3BB4FEDB6D85315"
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4013:c01::22f
+Cc: grub-devel@gnu.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -50,119 +63,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 17 Apr 2013 11:40:01 -0000
+X-List-Received-Date: Wed, 17 Apr 2013 12:41:48 -0000
 
-On Wednesday, April 17, 2013 01:02:44 PM Vladimir Testov wrote:
-> O.k. Here it is.
-> 
-> from grub-core/font/font.c  line 1387 function blit_comb :
-> >            do_blit (combining_glyphs[i],
-> >            
-> >                    main_glyph->device_width
-> >                    
-> >                     + combining_glyphs[i]->offset_x,
-> >                     -(combining_glyphs[i]->height
-> >                     
-> >                       + combining_glyphs[i]->offset_y), &ctx);
-> >            
-> >            add_device_width (combining_glyphs[i]->device_width, &ctx);
-> >          
-> >          }
-> >        
-> >        }
-> >    
-> >    }
-> >  
-> >  add_device_width ((above_rightx >
-> >  
-> >                     below_rightx ? above_rightx : below_rightx) -
-> >                    
-> >                    (main_glyph->offset_x + main_glyph->width), &ctx);
-> >  
-> >  add_device_width (above_leftx - main_glyph->offset_x, &ctx);
-> >  if (glyph && glyph->device_width < min_devwidth)
-> >  
-> >    glyph->device_width = min_devwidth;
-> >  
-> >  if (device_width && *device_width < min_devwidth)
-> >  
-> >    *device_width = min_devwidth;
-> 
-> ***device_width is changed sometimes.
-> 
-> from grub-core/font/font.c line 1458 function  grub_font_construct_dry_run :
-> >  if (device_width)
-> >  
-> >    *device_width = main_glyph->device_width;
-> >  
-> >  if (!glyph_id->ncomb && !glyph_id->attributes)
-> >  
-> >    return main_glyph;
-> >  
-> >  combining_glyphs = grub_malloc (sizeof (combining_glyphs[0])
-> >  
-> >                                  * glyph_id->ncomb);
-> >  
-> >  if (glyph_id->ncomb && !combining_glyphs)
-> >  
-> >    {
-> >    
-> >      grub_errno = GRUB_ERR_NONE;
-> >      return main_glyph;
-> >    
-> >    }
-> >  
-> >  for (i = 0; i < glyph_id->ncomb; i++)
-> >  
-> >    combining_glyphs[i]
-> >    
-> >      = grub_font_get_glyph_with_fallback (main_glyph->font,
-> >      
-> >                                           glyph_id->combining[i].code);
-> >  
-> >  blit_comb (glyph_id, NULL, bounds, main_glyph, combining_glyphs,
-> >  
-> >             device_width);
-> >  
-> >  if (combining_glyphs_out)
-> >  
-> >    *combining_glyphs_out = combining_glyphs;
-> >  
-> >  else
-> >  
-> >    grub_free (combining_glyphs);
-> >  
-> >  return main_glyph;
-> 
-> ***return value *device_width set to main_glyph->device_width before
-> main_glyph->device_width is changed during execution of blit_comb
-> 
-> If we want to get device_width of some glyph - we use function
-> get_constructed_device_width. It returns device_width parameter of the asked
-> glyph with parameter *device_width of the function
-> grub_font_construct_dry_run.
-> 
-> When we actually construct glyph, we take device_width from glyph-
-> 
-> >device_width.
-> 
-> The most adequate way to find device_width of grub_unicode_glyph is to call
-> grub_font_get_constructed_device_width. But it is miscalculated in some
-> cases.
-> 
-> So these two values are different in some cases (This is all about problem
-> 2)
-> 
-> Suggested patch to fix this problem (second one) is attached.
-> 
-> I will remake the patch for multistring support for the upstream version.
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig72E26802D3BB4FEDB6D85315
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Looks like I've misunderstood something... Sorry. Can't see where the problem 
-is...
 
--- 
-With best regards,
-_______________________________
-Vladimir Testov, ROSA Laboratory.
-www.rosalab.ru
+> Looks like I've misunderstood something... Sorry. Can't see where the p=
+roblem=20
+> is...
+>=20
+
+blit_comb has dry run mode and it's what's used to get constructed length=
+=2E
+
+
+--------------enig72E26802D3BB4FEDB6D85315
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.12 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+
+iF4EAREKAAYFAlFumH8ACgkQNak7dOguQgk6kwD7B/VpghD9gCX38/5YsWw3CiJG
+47RXRsTK8HxqShkxf28BAJPTEuYCqSUxg6Uk0yhLMlhdsoIEcuN5EkSoN+a6AjYS
+=99O1
+-----END PGP SIGNATURE-----
+
+--------------enig72E26802D3BB4FEDB6D85315--
 
