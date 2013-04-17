@@ -1,54 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1USMNX-0008Vc-P4
-	for mharc-grub-devel@gnu.org; Wed, 17 Apr 2013 03:02:03 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:52838)
+	id 1USOGY-0008HQ-MY
+	for mharc-grub-devel@gnu.org; Wed, 17 Apr 2013 05:02:58 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:56127)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1USMNP-0008V3-KX
-	for grub-devel@gnu.org; Wed, 17 Apr 2013 03:02:01 -0400
+	(envelope-from <vladimir.testov@rosalab.ru>) id 1USOGT-0008CU-0i
+	for grub-devel@gnu.org; Wed, 17 Apr 2013 05:02:57 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1USMNK-0008D2-Mu
-	for grub-devel@gnu.org; Wed, 17 Apr 2013 03:01:55 -0400
-Received: from mail-ea0-x22a.google.com ([2a00:1450:4013:c01::22a]:61523)
+	(envelope-from <vladimir.testov@rosalab.ru>) id 1USOGO-0002xe-RQ
+	for grub-devel@gnu.org; Wed, 17 Apr 2013 05:02:52 -0400
+Received: from collab.rosalab.ru ([217.199.216.181]:37524)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1USMNK-0008Ct-FU
-	for grub-devel@gnu.org; Wed, 17 Apr 2013 03:01:50 -0400
-Received: by mail-ea0-f170.google.com with SMTP id a15so550139eae.1
-	for <grub-devel@gnu.org>; Wed, 17 Apr 2013 00:01:49 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=x-received:message-id:date:from:user-agent:mime-version:to:subject
-	:references:in-reply-to:x-enigmail-version:content-type;
-	bh=KYUha1PzqUgBeRh4gUFCFUrAZ1ptwAKFY4m73wpCDd8=;
-	b=n2RO6a4NCJCwZrIfmbEP9+V+XvO1939tsKcxhv3MFZe/3Ynmvi4HKSfbyOo8HWydJ+
-	ClIptjYCal38mg6jt2qxW1q0s9n4QmeigV2x4lm93odC89eMCQagaqpFPG3IyUrynG9t
-	DDd5TKtASHX+Mc3BKb7r/ukh/L7cX7XnJGCDUbjzSdOL3fsY7vjwZPUlUpCcDD8y8D2D
-	7/UExg0p6jaJ1uzzs7eMpq/Q8ZesUjZk7wpEWDhAKPhTB3rnJ8+ZUaD4CtLAMjBZ1Auc
-	/QEXZiZoupxcketOUaM5wqAi2gDpTrmTymniDTIkokHqGV7QEJwZJBpuQrLCdO5Nv1sq
-	TfcQ==
-X-Received: by 10.15.32.142 with SMTP id a14mr15163388eev.22.1366182109576;
-	Wed, 17 Apr 2013 00:01:49 -0700 (PDT)
-Received: from debian.x201.phnet (public-docking-cx-5-167.ethz.ch.
-	[195.176.112.167])
-	by mx.google.com with ESMTPS id x42sm6887608eee.0.2013.04.17.00.01.48
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Wed, 17 Apr 2013 00:01:49 -0700 (PDT)
-Message-ID: <516E48DB.8070506@gmail.com>
-Date: Wed, 17 Apr 2013 09:01:47 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:10.0.12) Gecko/20130116 Icedove/10.0.12
-MIME-Version: 1.0
+	(envelope-from <vladimir.testov@rosalab.ru>) id 1USOGO-0002xN-Gi
+	for grub-devel@gnu.org; Wed, 17 Apr 2013 05:02:48 -0400
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by collab.rosalab.ru (Postfix) with ESMTP id D49FD29C286;
+	Wed, 17 Apr 2013 13:02:46 +0400 (MSK)
+X-Virus-Scanned: amavisd-new at rosalab.ru
+Received: from collab.rosalab.ru ([127.0.0.1])
+	by localhost (collab.rosalab.ru [127.0.0.1]) (amavisd-new, port 10024)
+	with ESMTP id d2zbPpncr1mE; Wed, 17 Apr 2013 13:02:44 +0400 (MSK)
+Received: from icedphoenix.localnet (unknown [10.168.1.56])
+	by collab.rosalab.ru (Postfix) with ESMTPSA id 7AC7429C284;
+	Wed, 17 Apr 2013 13:02:44 +0400 (MSK)
+From: Vladimir Testov <vladimir.testov@rosalab.ru>
 To: grub-devel@gnu.org
 Subject: Re: [PATCH] multistring support in gui_label
-References: <1720724.fd4NVO69U8@icedphoenix>
-In-Reply-To: <1720724.fd4NVO69U8@icedphoenix>
-X-Enigmail-Version: 1.4.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enigF96C0BABC5A3E67BDD19B8F7"
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4013:c01::22a
+Date: Wed, 17 Apr 2013 13:02:44 +0400
+Message-ID: <21349117.1Nj3dUL9Cm@icedphoenix>
+User-Agent: KMail/4.9.5 (Linux/3.5.0-26-generic; KDE/4.9.5; x86_64; ; )
+In-Reply-To: <516E48DB.8070506@gmail.com>
+References: <1720724.fd4NVO69U8@icedphoenix> <516E48DB.8070506@gmail.com>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="nextPart75901818.hG6jyt70gf"
+Content-Transfer-Encoding: 7Bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
+X-Received-From: 217.199.216.181
+Cc: Vladimir =?utf-8?B?J8+GLWNvZGVyL3BoY29kZXIn?= Serbinenko
+	<phcoder@gmail.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,102 +49,145 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 17 Apr 2013 07:02:01 -0000
+X-List-Received-Date: Wed, 17 Apr 2013 09:02:57 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigF96C0BABC5A3E67BDD19B8F7
-Content-Type: text/plain; charset=UTF-8
+This is a multi-part message in MIME format.
+
+--nextPart75901818.hG6jyt70gf
 Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
 
-On 16.04.2013 11:04, Vladimir Testov wrote:
+On Wednesday, April 17, 2013 09:01:47 AM Vladimir '=CF=86-coder/phcoder=
+' Serbinenko=20
+wrote:
 
->> Please don't use // comments.
-> O.k. I won't.
->> This code completely forgets the cases
->> when even the first word doesn't fit in the available space.
+> Don't write any line-breaking at all yourself.
+
+I did not write any line-breaking. It is existing line-breaking. And it=
+ have=20
+one algorithmic problem. Do not see any problem if I will fix the probl=
+em.
+
+The problem persists when we have some long word which cannot be printe=
+d=20
+entirely on one line...
+
+> > 2) There is funny handling of UTF-8 symbols. Each symbol have
+> > "device_width" parameter,
+> > which is used in calculation of string's length.
 >=20
-> Mmm. It can handle this case actually.
->=20
->> The code as whole breaks some unicode concepts like e.g. bidi stack.
->=20
-> Didn't get what you mean.
->=20
->> Could you reuse the already available line-vreaking algorithm in
->> normal/term.c and normal/charset.c ? Since the line-breaking is
->> artificially disabled for labels it should require only minor
->> adjustments to be reenabled.
->=20
-> Yep! Here it is (patch included)!
->=20
-> Nevertheless, two problems appeared and I don't sure how exactly should=
- I fix=20
-> them.
-> 1) Handling of some long word. If this word is not first in line and it=
-'s=20
-> length is more than label's width
-> then the length of the first fragment of the word will be counted as if=
- it will=20
-> be drawn on the same line,
-> but actually it will be printed on the next line.
+> Where is it used? Show exactly. It must be some leftover code.
 
-Don't write any line-breaking at all yourself.
+> We don't do any kerning. No need to change algorithm.
 
-> 2) There is funny handling of UTF-8 symbols. Each symbol have "device_w=
-idth"=20
-> parameter,
-> which is used in calculation of string's length.
+O.k. Here it is.
 
-Where is it used? Show exactly. It must be some leftover code.
+from grub-core/font/font.c  line 1387 function blit_comb :
+>            do_blit (combining_glyphs[i],
+>                    main_glyph->device_width
+>                     + combining_glyphs[i]->offset_x,
+>                     -(combining_glyphs[i]->height
+>                       + combining_glyphs[i]->offset_y), &ctx);
+>            add_device_width (combining_glyphs[i]->device_width, &ctx)=
+;
+>          }
+>        }
+>    }
+>  add_device_width ((above_rightx >
+>                     below_rightx ? above_rightx : below_rightx) -
+>                    (main_glyph->offset_x + main_glyph->width), &ctx);=
 
+>  add_device_width (above_leftx - main_glyph->offset_x, &ctx);
+>  if (glyph && glyph->device_width < min_devwidth)
+>    glyph->device_width =3D min_devwidth;
+>  if (device_width && *device_width < min_devwidth)
+>    *device_width =3D min_devwidth;
 
-> How should I fix these problems?
-> 1st one - for example, I can slightly update line-breaking mechanism.
-> 2nd one - more interesting, harder. I suggest utf-8 printing mechanism =
+***device_width is changed sometimes.
 
-> (charset.c unicode.c etc) should be remade. So symbol connections will =
-be=20
-> counted in more intelligent way (e.g. while counting spaces - take into=
-=20
-> consideration nearby symbols). It is interesting. :) I can do it. Would=
- be=20
-> happy, if someone could give me some advices.
+from grub-core/font/font.c line 1458 function  grub_font_construct_dry_=
+run :
+>  if (device_width)
+>    *device_width =3D main_glyph->device_width;
+>
+>  if (!glyph_id->ncomb && !glyph_id->attributes)
+>    return main_glyph;
+>
+>  combining_glyphs =3D grub_malloc (sizeof (combining_glyphs[0])
+>                                  * glyph_id->ncomb);
+>  if (glyph_id->ncomb && !combining_glyphs)
+>    {
+>      grub_errno =3D GRUB_ERR_NONE;
+>      return main_glyph;
+>    }
+>
+>  for (i =3D 0; i < glyph_id->ncomb; i++)
+>    combining_glyphs[i]
+>      =3D grub_font_get_glyph_with_fallback (main_glyph->font,
+>                                           glyph_id->combining[i].code=
+);
+>
+>  blit_comb (glyph_id, NULL, bounds, main_glyph, combining_glyphs,
+>             device_width);
+>  if (combining_glyphs_out)
+>    *combining_glyphs_out =3D combining_glyphs;
+>  else
+>    grub_free (combining_glyphs);
+>
+>  return main_glyph;
 
-We don't do any kerning. No need to change algorithm.
+***return value *device_width set to main_glyph->device_width before=20=
 
->=20
-> Problem2.png=20
-> text =3D "@KEYMAP_LONG@"
-> t is misprinted
->=20
-> Problem1.png
-> text =3D "short short short=20
-> HereWeHaveSomeVeryLongWordSoItCannotBePrintedEntirelyOnOneLine"
-> See how the line-breaking works.
->=20
->=20
->=20
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+main_glyph->device_width is changed during execution of blit_comb
 
+If we want to get device_width of some glyph - we use function=20
+get_constructed_device_width. It returns device_width parameter of the =
+asked=20
+glyph with parameter *device_width of the function=20
+grub_font_construct_dry_run.
 
+When we actually construct glyph, we take device_width from glyph-
+>device_width.
 
+The most adequate way to find device_width of grub_unicode_glyph is to =
+call=20
+grub_font_get_constructed_device_width. But it is miscalculated in some=
+ cases.
 
---------------enigF96C0BABC5A3E67BDD19B8F7
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+So these two values are different in some cases (This is all about prob=
+lem 2)
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.12 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+Suggested patch to fix this problem (second one) is attached.
 
-iF4EAREKAAYFAlFuSNsACgkQNak7dOguQgkI+wD/WghiNWWkgzvqp88ITbr7LIpx
-phO4kr8a+V2gpxCHrAwBAIylcFkeCUkj97Jbh4k4T3YipTwQDKl0eNlHjCU6w6ux
-=x/jB
------END PGP SIGNATURE-----
+I will remake the patch for multistring support for the upstream versio=
+n.
 
---------------enigF96C0BABC5A3E67BDD19B8F7--
+--=20
+With best regards,
+_______________________________
+Vladimir Testov, ROSA Laboratory.
+www.rosalab.ru
+--nextPart75901818.hG6jyt70gf
+Content-Disposition: attachment; filename="grub-get_constructed_device_width-fixed.patch"
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/x-patch; charset="UTF-8"; name="grub-get_constructed_device_width-fixed.patch"
+
+diff -Naur grub/grub-core/font/font.c grub-new/grub-core/font/font.c
+--- grub/grub-core/font/font.c	2013-03-28 23:28:47.784178000 +0400
++++ grub-new/grub-core/font/font.c	2013-04-17 12:21:53.682367388 +0400
+@@ -1476,6 +1476,11 @@
+ 
+   blit_comb (glyph_id, NULL, bounds, main_glyph, combining_glyphs,
+ 	     device_width);
++
++  /* The value could have been changed */
++  if (device_width)
++    *device_width = main_glyph->device_width;
++
+   if (combining_glyphs_out)
+     *combining_glyphs_out = combining_glyphs;
+   else
+
+--nextPart75901818.hG6jyt70gf--
+
 
