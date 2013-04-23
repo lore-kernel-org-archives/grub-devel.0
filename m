@@ -1,39 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UUaFG-0000H7-27
-	for mharc-grub-devel@gnu.org; Tue, 23 Apr 2013 06:14:42 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:59684)
+	id 1UUaNF-0002Gx-QU
+	for mharc-grub-devel@gnu.org; Tue, 23 Apr 2013 06:22:57 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:35155)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <vladimir.testov@rosalab.ru>) id 1UUaFC-0000Gg-DL
-	for grub-devel@gnu.org; Tue, 23 Apr 2013 06:14:40 -0400
+	(envelope-from <vladimir.testov@rosalab.ru>) id 1UUaNC-0002GG-Kr
+	for grub-devel@gnu.org; Tue, 23 Apr 2013 06:22:56 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <vladimir.testov@rosalab.ru>) id 1UUaF9-00030T-Rf
-	for grub-devel@gnu.org; Tue, 23 Apr 2013 06:14:38 -0400
-Received: from collab.rosalab.ru ([217.199.216.181]:34452)
+	(envelope-from <vladimir.testov@rosalab.ru>) id 1UUaNA-0006Qe-Vm
+	for grub-devel@gnu.org; Tue, 23 Apr 2013 06:22:54 -0400
+Received: from collab.rosalab.ru ([217.199.216.181]:34347)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <vladimir.testov@rosalab.ru>) id 1UUaF9-0002wc-9a
-	for grub-devel@gnu.org; Tue, 23 Apr 2013 06:14:35 -0400
+	(envelope-from <vladimir.testov@rosalab.ru>) id 1UUaNA-0006Q5-Jh
+	for grub-devel@gnu.org; Tue, 23 Apr 2013 06:22:52 -0400
 Received: from localhost (localhost.localdomain [127.0.0.1])
-	by collab.rosalab.ru (Postfix) with ESMTP id A0A3029C35C
-	for <grub-devel@gnu.org>; Tue, 23 Apr 2013 14:14:32 +0400 (MSK)
+	by collab.rosalab.ru (Postfix) with ESMTP id 642B329C35C;
+	Tue, 23 Apr 2013 14:22:50 +0400 (MSK)
 X-Virus-Scanned: amavisd-new at rosalab.ru
 Received: from collab.rosalab.ru ([127.0.0.1])
 	by localhost (collab.rosalab.ru [127.0.0.1]) (amavisd-new, port 10024)
-	with ESMTP id W3eLV9yiayDn for <grub-devel@gnu.org>;
-	Tue, 23 Apr 2013 14:14:29 +0400 (MSK)
+	with ESMTP id J8hTfF80Np89; Tue, 23 Apr 2013 14:22:49 +0400 (MSK)
 Received: from icedphoenix.localnet (unknown [10.168.1.56])
-	by collab.rosalab.ru (Postfix) with ESMTPSA id 65D9F29C2B8
-	for <grub-devel@gnu.org>; Tue, 23 Apr 2013 14:14:29 +0400 (MSK)
+	by collab.rosalab.ru (Postfix) with ESMTPSA id 832AC29C2BC;
+	Tue, 23 Apr 2013 14:22:49 +0400 (MSK)
 From: Vladimir Testov <vladimir.testov@rosalab.ru>
 To: grub-devel@gnu.org
-Subject: [PATCH] documentation update - draft
-Date: Tue, 23 Apr 2013 14:14:28 +0400
-Message-ID: <2595738.eKyERY89We@icedphoenix>
+Subject: Re: [3/4] [PATCH] start angle (option of circular_progress) is
+	measured in unusual quantities
+Date: Tue, 23 Apr 2013 14:22:49 +0400
+Message-ID: <7857026.WXShG2GPYX@icedphoenix>
 User-Agent: KMail/4.9.5 (Linux/3.5.0-26-generic; KDE/4.9.5; x86_64; ; )
+In-Reply-To: <20130419181636.0621e195@opensuse.site>
+References: <2436865.mmQVWtOiim@icedphoenix>
+	<20130419181636.0621e195@opensuse.site>
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="nextPart29713488.Vu9bSPUyKG"
+Content-Type: multipart/mixed; boundary="nextPart7637622.Yt4V8Gfgpm"
 Content-Transfer-Encoding: 7Bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
 X-Received-From: 217.199.216.181
+Cc: Andrey Borzenkov <arvidjaar@gmail.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -46,183 +50,113 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 23 Apr 2013 10:14:40 -0000
+X-List-Received-Date: Tue, 23 Apr 2013 10:22:56 -0000
 
 This is a multi-part message in MIME format.
 
---nextPart29713488.Vu9bSPUyKG
-Content-Transfer-Encoding: 7Bit
-Content-Type: text/plain; charset="us-ascii"
+--nextPart7637622.Yt4V8Gfgpm
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
 
-subj
+Smth like that?
 
-see attached file
+(presumed "documentation update - draft" patch is applied)
 
--- 
+On Friday, April 19, 2013 06:16:36 PM Andrey Borzenkov wrote:
+> =D0=92 Fri, 12 Apr 2013 11:27:21 +0400
+>=20
+> Vladimir Testov <vladimir.testov@rosalab.ru> =D0=BF=D0=B8=D1=88=D0=B5=
+=D1=82:
+> > >I think "XXX deg" is enough. It avoids confusion with single/plura=
+l
+> > >forms and we just need something to distinguish from plain number.=
+
+> >=20
+> > Maybe we should use all three keywords - "deg", "degree", "degrees"=
+ ?
+>=20
+> I do not see any real need for it.
+>=20
+> > >Please add also documentation for it.
+> >=20
+> > Ok. Please tell me where and how should I do it. :)
+>=20
+> docs/grub.texi, section Theme file format. I assume it should go
+> somewhere in Component properties.
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+--=20
 With best regards,
 _______________________________
 Vladimir Testov, ROSA Laboratory.
 www.rosalab.ru
---nextPart29713488.Vu9bSPUyKG
-Content-Disposition: attachment; filename="grub-documentation.patch"
+--nextPart7637622.Yt4V8Gfgpm
+Content-Disposition: attachment; filename="grub-angle-translation.patch"
 Content-Transfer-Encoding: 7Bit
-Content-Type: text/x-patch; charset="UTF-8"; name="grub-documentation.patch"
+Content-Type: text/x-patch; charset="UTF-8"; name="grub-angle-translation.patch"
 
-diff -Naur grub-2.01/docs/grub.texi grub-new/docs/grub.texi
---- grub-2.01/docs/grub.texi	2013-03-28 23:28:47.000000000 +0400
-+++ grub-new/docs/grub.texi	2013-04-19 03:45:33.641661014 +0400
-@@ -1934,19 +1934,30 @@
- @itemize
- @item label
-    A label displays a line of text.
--   
+diff -Naur grub-new/docs/grub.texi grub-new2/docs/grub.texi
+--- grub-new/docs/grub.texi	2013-04-19 03:45:33.641661014 +0400
++++ grub-new2/docs/grub.texi	2013-04-19 03:55:05.026961965 +0400
+@@ -2035,6 +2035,9 @@
+    @item start_angle
+       @tab The position of the first tick mark to appear or disappear. Measured in
+       ``parrots``, where 1 ``parrot`` equals to 1 / 256 of the full circle.
++      The value of this property could be set in degrees if used value pattern
++      ``XXX deg``. Also the value could be set in rads if used value pattern
++      ``XXX rad``.
+    @item theme_dir
+       @tab The full path to the directory where bitmaps are holded.
+       This property should be set if bitmaps are not placed in the
+diff -Naur grub-new/grub-core/gfxmenu/gui_circular_progress.c grub-new2/grub-core/gfxmenu/gui_circular_progress.c
+--- grub-new/grub-core/gfxmenu/gui_circular_progress.c	2013-04-08 13:00:36.000000000 +0400
++++ grub-new2/grub-core/gfxmenu/gui_circular_progress.c	2013-04-19 03:51:38.075342193 +0400
+@@ -223,6 +223,32 @@
+   self->end = end;
+ }
+ 
++static int
++parse_angle (const char *value)
++{
++  int pos = 0;
++  int len = grub_strlen (value);
++  int angle = grub_strtol (value, 0, 10);
++  /* Find space symbol */
++  while (pos < len && value[pos] != ' ')
++    pos++;
++  /* Skip spaces */
++  while (pos < len && value[pos] == ' ')
++    pos++;
++  if (pos < len)
++    {
++      char *unit = grub_new_substring (value, pos, len);
++      if (!unit)
++        return angle;
++      if (grub_strcmp (unit, "deg") == 0)
++        angle = angle * 64 / 90;
++      else if (grub_strcmp (unit, "rad") == 0)
++        angle = angle * 64 / 100;
++      grub_free (unit);
++    }
++  return angle;
++}
 +
-    Properties:
-+
-    @multitable @columnfractions 0.2 0.7
--   @item text @tab The text to display.
--   @item font @tab The font to use for text display.
--   @item color @tab The color of the text.
--   @item align @tab The horizontal alignment of the text within the component. Options are ``left``, ``center``, and ``right``.
-+   @item id
-+      @tab Set id to ``__timeout__`` to display time, elapsed to booting
-+      the default entry.
-+   @item text
-+      @tab The text to display. If ID is set to ``__timeout__`` and no ``text``
-+      property is set then amount of seconds will be shown. If the value of
-+      this property is set to ``@@KEYMAP_SHORT@@``, ``@@KEYMAP_MIDDLE@@`` or
-+      ``@@KEYMAP_LONG@@`` then predefined hotkey information will be shown.
-+   @item font
-+      @tab The font to use for text display.
-+   @item color
-+      @tab The color of the text.
-+   @item align
-+      @tab The horizontal alignment of the text within the component. Options
-+      are ``left``, ``center``, and ``right``.
-    @end multitable
- 
- @item image
-    A component that displays an image.  The image is scaled to fit the
--   component, although the preferred size defaults to the image's original
--   size unless the ``preferred_size`` property is explicitly set.
-+   component.
- 
-    Properties:
- 
-@@ -1961,17 +1972,40 @@
-    Properties:
- 
-    @multitable @columnfractions 0.2 0.7
--   @item fg_color @tab The foreground color for plain solid color rendering.
--   @item bg_color @tab The background color for plain solid color rendering.
--   @item border_color @tab The border color for plain solid color rendering.
--   @item text_color @tab The text color.
--   @item show_text @tab Boolean value indicating whether or not text should be displayed on the progress bar.  If set to *false*, then no text will be displayed on the bar.  If set to any other value, text will be displayed on the bar.
--   @item bar_style @tab The styled box specification for the frame of the progress bar. Example: ``progress_frame_*.png``
--   @item highlight_style @tab The styled box specification for the highlighted region of the progress bar. This box will be used to paint just the highlighted region of the bar, and will be increased in size as the bar nears completion. Example: ``progress_hl_*.png``.
--   @item text @tab The text to display on the progress bar.  If the progress bar's ID is set to ``__timeout__``, then GRUB will updated this property with an informative message as the timeout approaches.
--   @item value @tab The progress bar current value.  Normally not set manually.
--   @item start @tab The progress bar start value.  Normally not set manually.
--   @item end @tab The progress bar end value.  Normally not set manually.
-+   @item id
-+      @tab Set id to ``__timeout__`` to display time, elapsed to booting
-+      the default entry.
-+   @item fg_color
-+      @tab The foreground color for plain solid color rendering.
-+   @item bg_color
-+      @tab The background color for plain solid color rendering.
-+   @item border_color
-+      @tab The border color for plain solid color rendering.
-+   @item text_color
-+      @tab The text color.
-+   @item font
-+      @tab The font to use for the progress bar.
-+   @item bar_style
-+      @tab The styled box specification for the frame of the progress bar.
-+      Example: ``progress_frame_*.png``
-+   @item highlight_style
-+      @tab The styled box specification for the highlighted region of the
-+      progress bar. This box will be used to paint just the highlighted region
-+      of the bar, and will be increased in size as the bar nears completion.
-+      Example: ``progress_hl_*.png``.
-+      If the value of the ``bar_style`` property is equal to 
-+      the value of the ``highlight_style`` property
-+      then no styled boxes will be drawn.
-+   @item text
-+      @tab The text to display on the progress bar.  If the progress bar's ID
-+      is set to ``__timeout__`` and the value of this property is set to
-+      ``@@TIMEOUT_NOTIFICATION_SHORT@@``, ``@@TIMEOUT_NOTIFICATION_MIDDLE@@``
-+      or ``@@TIMEOUT_NOTIFICATION_LONG@@``, then GRUB will update this
-+      property with an informative message as the timeout approaches.
-+   @item theme_dir
-+      @tab The full path to the directory where styled boxes are holded.
-+      This property should be set if styled boxes are not placed in the
-+      default directory.
-    @end multitable
- 
- @item circular_progress
-@@ -1985,6 +2019,9 @@
-    Properties:
- 
-    @multitable @columnfractions 0.3 0.6
-+   @item id
-+      @tab Set id to ``__timeout__`` to display time, elapsed to booting
-+      the default entry.
-    @item center_bitmap
-       @tab The file name of the image to draw in the center of the component.
-    @item tick_bitmap
-@@ -1994,14 +2031,16 @@
-    @item ticks_disappear
-       @tab Boolean value indicating whether tick marks should progressively appear,
-       or progressively disappear as *value* approaches *end*.  Specify
--      ``true`` or ``false``.
--   @item value
--      @tab The progress indicator current value.  Normally not set manually.
--   @item start
--      @tab The progress indicator start value.  Normally not set manually.
--   @item end
--      @tab The progress indicator end value.  Normally not set manually.
-+      ``true`` or ``false``. Default value is ``false``.
-+   @item start_angle
-+      @tab The position of the first tick mark to appear or disappear. Measured in
-+      ``parrots``, where 1 ``parrot`` equals to 1 / 256 of the full circle.
-+   @item theme_dir
-+      @tab The full path to the directory where bitmaps are holded.
-+      This property should be set if bitmaps are not placed in the
-+      default directory.
-    @end multitable
-+
- @item boot_menu
-    Displays the GRUB boot menu.  It allows selecting items and executing them.
- 
-@@ -2047,10 +2086,13 @@
-       @tab The image file pattern for the scroll bar thumb (the part of the scroll
-       bar that moves as scrolling occurs).
-       Example:  ``scrollbar_thumb_*.png``
--   @item max_items_shown
--      @tab The maximum number of items to show on the menu.  If there are more than
--      *max_items_shown* items in the menu, the list will scroll to make all
--      items accessible.
-+   @item visible
-+      @tab Show or hide boot menu. Specify ``true`` or ``false``.
-+      Default value is ``true``.
-+   @item theme_dir
-+      @tab The full path to the directory where slyled boxes are holded.
-+      This property should be set if styled boxes are not placed in the
-+      default directory.
-    @end multitable
- 
- @item canvas
-@@ -2062,7 +2104,7 @@
-    The *hbox* container lays out its children from left to right, giving each
-    one its preferred width.  The height of each child is set to the maximum of
-    the preferred heights of all children.
--   
-+
- @item vbox
-    The *vbox* container lays out its children from top to bottom, giving each
-    one its preferred height.  The width of each child is set to the maximum of
+ static grub_err_t
+ circprog_set_property (void *vself, const char *name, const char *value)
+ {
+@@ -233,7 +259,7 @@
+     }
+   else if (grub_strcmp (name, "start_angle") == 0)
+     {
+-      self->start_angle = grub_strtol (value, 0, 10);
++      self->start_angle = parse_angle(value);
+     }
+   else if (grub_strcmp (name, "ticks_disappear") == 0)
+     {
 
---nextPart29713488.Vu9bSPUyKG--
+--nextPart7637622.Yt4V8Gfgpm--
 
 
