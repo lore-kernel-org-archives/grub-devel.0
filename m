@@ -1,43 +1,40 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UUbrp-0002Zj-T6
-	for mharc-grub-devel@gnu.org; Tue, 23 Apr 2013 07:58:37 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:57714)
+	id 1UUd2l-0001w7-2g
+	for mharc-grub-devel@gnu.org; Tue, 23 Apr 2013 09:13:59 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:51768)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <vladimir.testov@rosalab.ru>) id 1UUbrh-0002Qt-Pj
-	for grub-devel@gnu.org; Tue, 23 Apr 2013 07:58:35 -0400
+	(envelope-from <paulepanter@users.sourceforge.net>)
+	id 1UUd2f-0001qZ-IQ
+	for grub-devel@gnu.org; Tue, 23 Apr 2013 09:13:56 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <vladimir.testov@rosalab.ru>) id 1UUbrg-0003UA-3P
-	for grub-devel@gnu.org; Tue, 23 Apr 2013 07:58:29 -0400
-Received: from collab.rosalab.ru ([217.199.216.181]:33890)
+	(envelope-from <paulepanter@users.sourceforge.net>)
+	id 1UUd2X-0004r7-EC
+	for grub-devel@gnu.org; Tue, 23 Apr 2013 09:13:53 -0400
+Received: from mail.gw90.de ([188.40.100.199]:35365)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <vladimir.testov@rosalab.ru>) id 1UUbrf-0003Tw-Jx
-	for grub-devel@gnu.org; Tue, 23 Apr 2013 07:58:28 -0400
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by collab.rosalab.ru (Postfix) with ESMTP id CA02C29C2BC;
-	Tue, 23 Apr 2013 15:58:25 +0400 (MSK)
-X-Virus-Scanned: amavisd-new at rosalab.ru
-Received: from collab.rosalab.ru ([127.0.0.1])
-	by localhost (collab.rosalab.ru [127.0.0.1]) (amavisd-new, port 10024)
-	with ESMTP id q1XMixUwYyvB; Tue, 23 Apr 2013 15:58:25 +0400 (MSK)
-Received: from icedphoenix.localnet (unknown [10.168.1.56])
-	by collab.rosalab.ru (Postfix) with ESMTPSA id E2E7929C2A9;
-	Tue, 23 Apr 2013 15:58:24 +0400 (MSK)
-From: Vladimir Testov <vladimir.testov@rosalab.ru>
-To: grub-devel@gnu.org, arvidjaar@gmail.com
-Subject: Re: [PATCH] multistring support in gui_label
-Date: Tue, 23 Apr 2013 15:58:24 +0400
-Message-ID: <13948462.rjQ5e5TBHI@icedphoenix>
-User-Agent: KMail/4.9.5 (Linux/3.5.0-26-generic; KDE/4.9.5; x86_64; ; )
-In-Reply-To: <1369975.AMEnTUhb9u@icedphoenix>
-References: <1720724.fd4NVO69U8@icedphoenix> <21349117.1Nj3dUL9Cm@icedphoenix>
-	<1369975.AMEnTUhb9u@icedphoenix>
-MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="nextPart1389888.DKEBjCDbVe"
-Content-Transfer-Encoding: 7Bit
+	(envelope-from <paulepanter@users.sourceforge.net>)
+	id 1UUd2X-0004q3-3g
+	for grub-devel@gnu.org; Tue, 23 Apr 2013 09:13:45 -0400
+Received: from e178079183.adsl.alicedsl.de ([85.178.79.183]
+	helo=[192.168.2.49])
+	by mail.gw90.de with esmtpsa (TLS1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.72) (envelope-from <paulepanter@users.sourceforge.net>)
+	id 1UUd2R-0001iV-Fp
+	for grub-devel@gnu.org; Tue, 23 Apr 2013 13:13:39 +0000
+Message-ID: <1366722817.14205.17.camel@mattotaupa>
+Subject: [RFC][PATCH] documentation update
+From: Paul Menzel <paulepanter@users.sourceforge.net>
+To: grub-devel@gnu.org
+Date: Tue, 23 Apr 2013 15:13:37 +0200
+In-Reply-To: <2595738.eKyERY89We@icedphoenix>
+References: <2595738.eKyERY89We@icedphoenix>
+Content-Type: multipart/signed; micalg="pgp-sha1";
+	protocol="application/pgp-signature"; 
+	boundary="=-XB1HhoaUJ2rYv5yuf4pk"
+X-Mailer: Evolution 3.4.4-3 
+Mime-Version: 1.0
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
-X-Received-From: 217.199.216.181
-Cc: Vladimir =?utf-8?B?J8+GLWNvZGVyL3BoY29kZXIn?= Serbinenko
-	<phcoder@gmail.com>
+X-Received-From: 188.40.100.199
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -50,260 +47,266 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 23 Apr 2013 11:58:35 -0000
+X-List-Received-Date: Tue, 23 Apr 2013 13:13:57 -0000
 
-This is a multi-part message in MIME format.
 
---nextPart1389888.DKEBjCDbVe
-Content-Transfer-Encoding: 7Bit
-Content-Type: text/plain; charset="us-ascii"
+--=-XB1HhoaUJ2rYv5yuf4pk
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Meanwhile, 
+Dear Vladimir,
 
-patch was rebuild for upstream version
 
-still has two problems I've mentioned before
+you can use the [RFC] tag (*r*equest *f*or *c*omments) to mark draf
+patches.
 
--- 
-With best regards,
-_______________________________
-Vladimir Testov, ROSA Laboratory.
-www.rosalab.ru
---nextPart1389888.DKEBjCDbVe
-Content-Disposition: attachment; filename="grub-label-multistring.patch"
-Content-Transfer-Encoding: 7Bit
-Content-Type: text/x-patch; charset="UTF-8"; name="grub-label-multistring.patch"
+Also inline patches (not sure how to do this with Bazaar) would it make
+easier for me to comment them.
 
-diff -Naur grub-new2/grub-core/gfxmenu/font.c grub-new3/grub-core/gfxmenu/font.c
---- grub-new2/grub-core/gfxmenu/font.c	2013-04-08 13:00:36.000000000 +0400
-+++ grub-new3/grub-core/gfxmenu/font.c	2013-04-23 15:55:02.793444845 +0400
-@@ -75,6 +75,95 @@
-   return GRUB_ERR_NONE;
- }
- 
-+/* Printing function for grub_font_draw_multiline. */
-+static grub_err_t
-+print_line (grub_font_t font, grub_video_color_t color,
-+            int start_x, int baseline_y,
-+            struct grub_unicode_glyph *pos, struct grub_unicode_glyph *end)
-+{
-+  struct grub_font_glyph *glyph;
-+  while (pos != end)
-+    {
-+      grub_err_t err;
-+      glyph = grub_font_construct_glyph (font, pos);
-+      if (!glyph)
-+        return grub_errno;
-+      err = grub_font_draw_glyph (glyph, color, start_x, baseline_y);
-+      start_x += glyph->device_width;
-+      grub_free (glyph);
-+      if (err)
-+        return err;
-+      pos ++;
-+    }
-+  return GRUB_ERR_NONE;
-+}
-+
-+/* Get character's printing width. */
-+static grub_ssize_t
-+font_getcharwidth (const struct grub_unicode_glyph *c, void *font)
-+{
-+  return grub_font_get_constructed_device_width (font, c);
-+}
-+
-+/* Analog of grub_font_draw_line with multiline output. */
-+grub_err_t
-+grub_font_draw_multiline (const char *str, grub_font_t font,
-+                          grub_video_color_t color,
-+                          int baseline_y, int font_height,
-+                          int max_width, int max_height,
-+                          int align)
-+{
-+  int x;
-+  grub_uint32_t *logical;
-+  grub_ssize_t logical_len, visual_len;
-+  struct grub_unicode_glyph *visual, *ptr, *pos;
-+
-+  logical_len = grub_utf8_to_ucs4_alloc (str, &logical, 0);
-+  if (logical_len < 0)
-+    return grub_errno;
-+
-+  visual_len = grub_bidi_logical_to_visual (logical, logical_len, &visual,
-+					    font_getcharwidth, font, max_width, 0, 0, 0, 0);
-+  grub_free (logical);
-+  if (visual_len < 0)
-+    return grub_errno;
-+
-+  pos = visual;
-+  for (ptr = visual, x = 0; ptr <= visual + visual_len; ptr++)
-+    {
-+      if (baseline_y > max_height)
-+        break;
-+      if (ptr->base == '\n' || ptr == visual + visual_len)
-+        {
-+          if (align == 1)
-+            x = (max_width - x) / 2;
-+          else if (align == 2)
-+            x = max_width - x;
-+          else
-+            x = 0;
-+
-+          grub_err_t err;
-+          err = print_line(font, color, x, baseline_y, pos, ptr);
-+          if (err != GRUB_ERR_NONE)
-+            return err;
-+
-+          baseline_y += font_height;
-+          x = 0;
-+          while ((ptr + 1 < visual + visual_len)
-+                 && ((ptr + 1)->base == ' '
-+                     || (ptr + 1)->base == '\t'))
-+            ptr ++;
-+          pos = ptr + 1;
-+        }
-+      else
-+        x += grub_font_get_constructed_device_width (font, ptr);
-+    }
-+
-+  grub_free (visual);
-+
-+  return GRUB_ERR_NONE;
-+}
-+
- /* Get the width in pixels of the specified UTF-8 string, when rendered in
-    in the specified font (but falling back on other fonts for glyphs that
-    are missing).  */
-diff -Naur grub-new2/grub-core/gfxmenu/gui_label.c grub-new3/grub-core/gfxmenu/gui_label.c
---- grub-new2/grub-core/gfxmenu/gui_label.c	2013-02-25 16:54:27.000000000 +0400
-+++ grub-new3/grub-core/gfxmenu/gui_label.c	2013-04-19 04:01:17.925936541 +0400
-@@ -46,6 +46,7 @@
-   grub_video_rect_t bounds;
-   char *id;
-   int visible;
-+  int multiline;
-   char *text;
-   char *template;
-   grub_font_t font;
-@@ -91,28 +92,46 @@
-     return;
- 
-   /* Calculate the starting x coordinate.  */
--  int left_x;
--  if (self->align == align_left)
--    left_x = 0;
--  else if (self->align == align_center)
--    left_x = (self->bounds.width
--	      - grub_font_get_string_width (self->font, self->text)) / 2;
--  else if (self->align == align_right)
--    left_x = (self->bounds.width
--              - grub_font_get_string_width (self->font, self->text));
--  else
--    return;   /* Invalid alignment.  */
-+  int left_x = 0;
-+  if (!self->multiline)
-+    {
-+      if (self->align == align_left)
-+        left_x = 0;
-+      else if (self->align == align_center)
-+        left_x = (self->bounds.width
-+                  - grub_font_get_string_width (self->font, self->text)) / 2;
-+      else if (self->align == align_right)
-+        left_x = (self->bounds.width
-+                  - grub_font_get_string_width (self->font, self->text));
-+      else
-+        return;   /* Invalid alignment.  */
- 
--  if (left_x < 0 || left_x > (int) self->bounds.width)
--    left_x = 0;
-+      if (left_x < 0 || left_x > (int) self->bounds.width)
-+        left_x = 0;
-+    }
- 
-   grub_video_rect_t vpsave;
-   grub_gui_set_viewport (&self->bounds, &vpsave);
--  grub_font_draw_string (self->text,
--                         self->font,
--                         grub_video_map_rgba_color (self->color),
--                         left_x,
--                         grub_font_get_ascent (self->font));
-+  if (!self->multiline)
-+    grub_font_draw_string (self->text,
-+                           self->font,
-+                           grub_video_map_rgba_color (self->color),
-+                           left_x,
-+                           grub_font_get_ascent (self->font));
-+  else
-+    {
-+      int font_height = grub_font_get_max_char_height (self->font);
-+      int max_width = self->bounds.width;
-+      int max_height = self->bounds.height;
-+      grub_font_draw_multiline (self->text,
-+                                self->font,
-+                                grub_video_map_rgba_color (self->color),
-+                                grub_font_get_ascent (self->font),
-+                                font_height,
-+                                max_width,
-+                                max_height,
-+                                self->align);
-+    }
-   grub_gui_restore_viewport (&vpsave);
- }
- 
-@@ -148,9 +167,15 @@
- label_get_minimal_size (void *vself, unsigned *width, unsigned *height)
- {
-   grub_gui_label_t self = vself;
--  *width = grub_font_get_string_width (self->font, self->text);
--  *height = (grub_font_get_ascent (self->font)
--             + grub_font_get_descent (self->font));
-+  if (self->multiline)
-+    {
-+      *width = grub_font_get_max_char_width (self->font);
-+      *height = grub_font_get_max_char_height (self->font);
-+    } else {
-+      *width = grub_font_get_string_width (self->font, self->text);
-+      *height = (grub_font_get_ascent (self->font)
-+                 + grub_font_get_descent (self->font));
-+    }
- }
- 
- static void
-@@ -218,6 +243,10 @@
-     {
-       self->visible = grub_strcmp (value, "false") != 0;
-     }
-+  else if (grub_strcmp (name, "multiline") == 0)
-+    {
-+      self->multiline = grub_strcmp (value, "false") != 0;
-+    }
-   else if (grub_strcmp (name, "id") == 0)
-     {
-       grub_gfxmenu_timeout_unregister ((grub_gui_component_t) self);
-@@ -257,6 +286,7 @@
-     return 0;
-   label->comp.ops = &label_ops;
-   label->visible = 1;
-+  label->multiline = 0;
-   label->text = grub_strdup ("");
-   label->font = grub_font_get ("Unknown Regular 16");
-   label->color.red = 0;
-diff -Naur grub-new2/include/grub/gfxmenu_view.h grub-new3/include/grub/gfxmenu_view.h
---- grub-new2/include/grub/gfxmenu_view.h	2013-02-25 16:54:27.000000000 +0400
-+++ grub-new3/include/grub/gfxmenu_view.h	2013-04-19 04:01:17.926936694 +0400
-@@ -66,6 +66,12 @@
- 				  grub_font_t font,
- 				  grub_video_color_t color,
- 				  int left_x, int baseline_y);
-+grub_err_t grub_font_draw_multiline (const char *str,
-+				     grub_font_t font,
-+				     grub_video_color_t color,
-+				     int baseline_y, int font_height,
-+				     int max_width, int max_height,
-+				     int align);
- int grub_font_get_string_width (grub_font_t font,
- 				const char *str);
- 
 
---nextPart1389888.DKEBjCDbVe--
+Am Dienstag, den 23.04.2013, 14:14 +0400 schrieb Vladimir Testov:
+> diff -Naur grub-2.01/docs/grub.texi grub-new/docs/grub.texi
+> --- grub-2.01/docs/grub.texi    2013-03-28 23:28:47.000000000 +0400
+> +++ grub-new/docs/grub.texi     2013-04-19 03:45:33.641661014 +0400
+> @@ -1934,19 +1934,30 @@
+>  @itemize
+>  @item label
+>     A label displays a line of text.
+> -  =20
+> +
+>     Properties:
+> +
+>     @multitable @columnfractions 0.2 0.7
+> -   @item text @tab The text to display.
+> -   @item font @tab The font to use for text display.
+> -   @item color @tab The color of the text.
+> -   @item align @tab The horizontal alignment of the text within the comp=
+onent. Options are ``left``, ``center``, and ``right``.
+> +   @item id
+> +      @tab Set id to ``__timeout__`` to display time, elapsed to booting
+> +      the default entry.
+
+Set id to ``__timeout__`` to display the elapsed time to booting the
+default entry.
+
+> +   @item text
+> +      @tab The text to display. If ID is set to ``__timeout__`` and no `=
+`text``
+
+ID or id or ``id``?
+
+> +      property is set then amount of seconds will be shown. If the value=
+ of
+
+=C2=BB=E2=80=A6 then *the* amount of =E2=80=A6=C2=AB or just =C2=BB=E2=80=
+=A6 the amount of seconds=E2=80=A6=C2=AB
+
+> +      this property is set to ``@@KEYMAP_SHORT@@``, ``@@KEYMAP_MIDDLE@@`=
+` or
+> +      ``@@KEYMAP_LONG@@`` then predefined hotkey information will be sho=
+wn.
+
+Reading that, I have a hard time to understand the implications. Is it
+easy to add examples?
+
+> +   @item font
+> +      @tab The font to use for text display.
+> +   @item color
+> +      @tab The color of the text.
+> +   @item align
+> +      @tab The horizontal alignment of the text within the component. Op=
+tions
+> +      are ``left``, ``center``, and ``right``.
+>     @end multitable
+> =20
+>  @item image
+>     A component that displays an image.  The image is scaled to fit the
+> -   component, although the preferred size defaults to the image's origin=
+al
+> -   size unless the ``preferred_size`` property is explicitly set.
+> +   component.
+> =20
+>     Properties:
+> =20
+> @@ -1961,17 +1972,40 @@
+>     Properties:
+> =20
+>     @multitable @columnfractions 0.2 0.7
+> -   @item fg_color @tab The foreground color for plain solid color render=
+ing.
+> -   @item bg_color @tab The background color for plain solid color render=
+ing.
+> -   @item border_color @tab The border color for plain solid color render=
+ing.
+> -   @item text_color @tab The text color.
+> -   @item show_text @tab Boolean value indicating whether or not text sho=
+uld be displayed on the progress bar.  If set to *false*, then no text will=
+ be displayed on the bar.  If set to any other value, text will be displaye=
+d on the bar.
+> -   @item bar_style @tab The styled box specification for the frame of th=
+e progress bar. Example: ``progress_frame_*.png``
+> -   @item highlight_style @tab The styled box specification for the highl=
+ighted region of the progress bar. This box will be used to paint just the =
+highlighted region of the bar, and will be increased in size as the bar nea=
+rs completion. Example: ``progress_hl_*.png``.
+> -   @item text @tab The text to display on the progress bar.  If the prog=
+ress bar's ID is set to ``__timeout__``, then GRUB will updated this proper=
+ty with an informative message as the timeout approaches.
+> -   @item value @tab The progress bar current value.  Normally not set ma=
+nually.
+> -   @item start @tab The progress bar start value.  Normally not set manu=
+ally.
+> -   @item end @tab The progress bar end value.  Normally not set manually=
+.
+> +   @item id
+> +      @tab Set id to ``__timeout__`` to display time, elapsed to booting
+> +      the default entry.
+
+See above.
+
+> +   @item fg_color
+> +      @tab The foreground color for plain solid color rendering.
+> +   @item bg_color
+> +      @tab The background color for plain solid color rendering.
+> +   @item border_color
+> +      @tab The border color for plain solid color rendering.
+> +   @item text_color
+> +      @tab The text color.
+> +   @item font
+> +      @tab The font to use for the progress bar.
+> +   @item bar_style
+> +      @tab The styled box specification for the frame of the progress ba=
+r.
+> +      Example: ``progress_frame_*.png``
+> +   @item highlight_style
+> +      @tab The styled box specification for the highlighted region of th=
+e
+> +      progress bar. This box will be used to paint just the highlighted =
+region
+> +      of the bar, and will be increased in size as the bar nears complet=
+ion.
+> +      Example: ``progress_hl_*.png``.
+> +      If the value of the ``bar_style`` property is equal to=20
+> +      the value of the ``highlight_style`` property
+> +      then no styled boxes will be drawn.
+> +   @item text
+> +      @tab The text to display on the progress bar.  If the progress bar=
+'s ID
+> +      is set to ``__timeout__`` and the value of this property is set to
+> +      ``@@TIMEOUT_NOTIFICATION_SHORT@@``, ``@@TIMEOUT_NOTIFICATION_MIDDL=
+E@@``
+> +      or ``@@TIMEOUT_NOTIFICATION_LONG@@``, then GRUB will update this
+> +      property with an informative message as the timeout approaches.
+> +   @item theme_dir
+> +      @tab The full path to the directory where styled boxes are holded.
+
+=C2=BB=E2=80=A6 are hold.=C2=AB or =C2=BBare stored/saved/placed=C2=AB?
+
+> +      This property should be set if styled boxes are not placed in the
+> +      default directory.
+>     @end multitable
+> =20
+>  @item circular_progress
+> @@ -1985,6 +2019,9 @@
+>     Properties:
+> =20
+>     @multitable @columnfractions 0.3 0.6
+> +   @item id
+> +      @tab Set id to ``__timeout__`` to display time, elapsed to booting
+> +      the default entry.
+
+See above.
+
+>     @item center_bitmap
+>        @tab The file name of the image to draw in the center of the compo=
+nent.
+>     @item tick_bitmap
+> @@ -1994,14 +2031,16 @@
+>     @item ticks_disappear
+>        @tab Boolean value indicating whether tick marks should progressiv=
+ely appear,
+>        or progressively disappear as *value* approaches *end*.  Specify
+> -      ``true`` or ``false``.
+> -   @item value
+> -      @tab The progress indicator current value.  Normally not set manua=
+lly.
+> -   @item start
+> -      @tab The progress indicator start value.  Normally not set manuall=
+y.
+> -   @item end
+> -      @tab The progress indicator end value.  Normally not set manually.
+> +      ``true`` or ``false``. Default value is ``false``.
+> +   @item start_angle
+> +      @tab The position of the first tick mark to appear or disappear. M=
+easured in
+> +      ``parrots``, where 1 ``parrot`` equals to 1 / 256 of the full circ=
+le.
+> +   @item theme_dir
+> +      @tab The full path to the directory where bitmaps are holded.
+
+See above.
+
+> +      This property should be set if bitmaps are not placed in the
+> +      default directory.
+>     @end multitable
+> +
+>  @item boot_menu
+>     Displays the GRUB boot menu.  It allows selecting items and executing=
+ them.
+> =20
+> @@ -2047,10 +2086,13 @@
+>        @tab The image file pattern for the scroll bar thumb (the part of =
+the scroll
+>        bar that moves as scrolling occurs).
+>        Example:  ``scrollbar_thumb_*.png``
+> -   @item max_items_shown
+> -      @tab The maximum number of items to show on the menu.  If there ar=
+e more than
+> -      *max_items_shown* items in the menu, the list will scroll to make =
+all
+> -      items accessible.
+> +   @item visible
+> +      @tab Show or hide boot menu. Specify ``true`` or ``false``.
+> +      Default value is ``true``.
+> +   @item theme_dir
+> +      @tab The full path to the directory where slyled boxes are holded.
+> +      This property should be set if styled boxes are not placed in the
+> +      default directory.
+>     @end multitable
+> =20
+>  @item canvas
+> @@ -2062,7 +2104,7 @@
+>     The *hbox* container lays out its children from left to right, giving=
+ each
+>     one its preferred width.  The height of each child is set to the maxi=
+mum of
+>     the preferred heights of all children.
+> -  =20
+> +
+>  @item vbox
+>     The *vbox* container lays out its children from top to bottom, giving=
+ each
+>     one its preferred height.  The width of each child is set to the maxi=
+mum of
+
+
+Thanks,
+
+Paul
+
+--=-XB1HhoaUJ2rYv5yuf4pk
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part
+Content-Transfer-Encoding: 7bit
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.12 (GNU/Linux)
+
+iEYEABECAAYFAlF2iQEACgkQPX1aK2wOHVgflQCghcPPKRXE4Dzd5fNcOShyryfZ
+/5kAnjUcdRadhsHyb7nkB9KLoeUPQNik
+=4Rn3
+-----END PGP SIGNATURE-----
+
+--=-XB1HhoaUJ2rYv5yuf4pk--
 
 
