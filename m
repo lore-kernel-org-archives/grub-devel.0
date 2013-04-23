@@ -1,43 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UUaNF-0002Gx-QU
-	for mharc-grub-devel@gnu.org; Tue, 23 Apr 2013 06:22:57 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:35155)
+	id 1UUbrp-0002Zj-T6
+	for mharc-grub-devel@gnu.org; Tue, 23 Apr 2013 07:58:37 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:57714)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <vladimir.testov@rosalab.ru>) id 1UUaNC-0002GG-Kr
-	for grub-devel@gnu.org; Tue, 23 Apr 2013 06:22:56 -0400
+	(envelope-from <vladimir.testov@rosalab.ru>) id 1UUbrh-0002Qt-Pj
+	for grub-devel@gnu.org; Tue, 23 Apr 2013 07:58:35 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <vladimir.testov@rosalab.ru>) id 1UUaNA-0006Qe-Vm
-	for grub-devel@gnu.org; Tue, 23 Apr 2013 06:22:54 -0400
-Received: from collab.rosalab.ru ([217.199.216.181]:34347)
+	(envelope-from <vladimir.testov@rosalab.ru>) id 1UUbrg-0003UA-3P
+	for grub-devel@gnu.org; Tue, 23 Apr 2013 07:58:29 -0400
+Received: from collab.rosalab.ru ([217.199.216.181]:33890)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <vladimir.testov@rosalab.ru>) id 1UUaNA-0006Q5-Jh
-	for grub-devel@gnu.org; Tue, 23 Apr 2013 06:22:52 -0400
+	(envelope-from <vladimir.testov@rosalab.ru>) id 1UUbrf-0003Tw-Jx
+	for grub-devel@gnu.org; Tue, 23 Apr 2013 07:58:28 -0400
 Received: from localhost (localhost.localdomain [127.0.0.1])
-	by collab.rosalab.ru (Postfix) with ESMTP id 642B329C35C;
-	Tue, 23 Apr 2013 14:22:50 +0400 (MSK)
+	by collab.rosalab.ru (Postfix) with ESMTP id CA02C29C2BC;
+	Tue, 23 Apr 2013 15:58:25 +0400 (MSK)
 X-Virus-Scanned: amavisd-new at rosalab.ru
 Received: from collab.rosalab.ru ([127.0.0.1])
 	by localhost (collab.rosalab.ru [127.0.0.1]) (amavisd-new, port 10024)
-	with ESMTP id J8hTfF80Np89; Tue, 23 Apr 2013 14:22:49 +0400 (MSK)
+	with ESMTP id q1XMixUwYyvB; Tue, 23 Apr 2013 15:58:25 +0400 (MSK)
 Received: from icedphoenix.localnet (unknown [10.168.1.56])
-	by collab.rosalab.ru (Postfix) with ESMTPSA id 832AC29C2BC;
-	Tue, 23 Apr 2013 14:22:49 +0400 (MSK)
+	by collab.rosalab.ru (Postfix) with ESMTPSA id E2E7929C2A9;
+	Tue, 23 Apr 2013 15:58:24 +0400 (MSK)
 From: Vladimir Testov <vladimir.testov@rosalab.ru>
-To: grub-devel@gnu.org
-Subject: Re: [3/4] [PATCH] start angle (option of circular_progress) is
-	measured in unusual quantities
-Date: Tue, 23 Apr 2013 14:22:49 +0400
-Message-ID: <7857026.WXShG2GPYX@icedphoenix>
+To: grub-devel@gnu.org, arvidjaar@gmail.com
+Subject: Re: [PATCH] multistring support in gui_label
+Date: Tue, 23 Apr 2013 15:58:24 +0400
+Message-ID: <13948462.rjQ5e5TBHI@icedphoenix>
 User-Agent: KMail/4.9.5 (Linux/3.5.0-26-generic; KDE/4.9.5; x86_64; ; )
-In-Reply-To: <20130419181636.0621e195@opensuse.site>
-References: <2436865.mmQVWtOiim@icedphoenix>
-	<20130419181636.0621e195@opensuse.site>
+In-Reply-To: <1369975.AMEnTUhb9u@icedphoenix>
+References: <1720724.fd4NVO69U8@icedphoenix> <21349117.1Nj3dUL9Cm@icedphoenix>
+	<1369975.AMEnTUhb9u@icedphoenix>
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="nextPart7637622.Yt4V8Gfgpm"
+Content-Type: multipart/mixed; boundary="nextPart1389888.DKEBjCDbVe"
 Content-Transfer-Encoding: 7Bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
 X-Received-From: 217.199.216.181
-Cc: Andrey Borzenkov <arvidjaar@gmail.com>
+Cc: Vladimir =?utf-8?B?J8+GLWNvZGVyL3BoY29kZXIn?= Serbinenko
+	<phcoder@gmail.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -50,113 +50,260 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 23 Apr 2013 10:22:56 -0000
+X-List-Received-Date: Tue, 23 Apr 2013 11:58:35 -0000
 
 This is a multi-part message in MIME format.
 
---nextPart7637622.Yt4V8Gfgpm
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
+--nextPart1389888.DKEBjCDbVe
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/plain; charset="us-ascii"
 
-Smth like that?
+Meanwhile, 
 
-(presumed "documentation update - draft" patch is applied)
+patch was rebuild for upstream version
 
-On Friday, April 19, 2013 06:16:36 PM Andrey Borzenkov wrote:
-> =D0=92 Fri, 12 Apr 2013 11:27:21 +0400
->=20
-> Vladimir Testov <vladimir.testov@rosalab.ru> =D0=BF=D0=B8=D1=88=D0=B5=
-=D1=82:
-> > >I think "XXX deg" is enough. It avoids confusion with single/plura=
-l
-> > >forms and we just need something to distinguish from plain number.=
+still has two problems I've mentioned before
 
-> >=20
-> > Maybe we should use all three keywords - "deg", "degree", "degrees"=
- ?
->=20
-> I do not see any real need for it.
->=20
-> > >Please add also documentation for it.
-> >=20
-> > Ok. Please tell me where and how should I do it. :)
->=20
-> docs/grub.texi, section Theme file format. I assume it should go
-> somewhere in Component properties.
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
---=20
+-- 
 With best regards,
 _______________________________
 Vladimir Testov, ROSA Laboratory.
 www.rosalab.ru
---nextPart7637622.Yt4V8Gfgpm
-Content-Disposition: attachment; filename="grub-angle-translation.patch"
+--nextPart1389888.DKEBjCDbVe
+Content-Disposition: attachment; filename="grub-label-multistring.patch"
 Content-Transfer-Encoding: 7Bit
-Content-Type: text/x-patch; charset="UTF-8"; name="grub-angle-translation.patch"
+Content-Type: text/x-patch; charset="UTF-8"; name="grub-label-multistring.patch"
 
-diff -Naur grub-new/docs/grub.texi grub-new2/docs/grub.texi
---- grub-new/docs/grub.texi	2013-04-19 03:45:33.641661014 +0400
-+++ grub-new2/docs/grub.texi	2013-04-19 03:55:05.026961965 +0400
-@@ -2035,6 +2035,9 @@
-    @item start_angle
-       @tab The position of the first tick mark to appear or disappear. Measured in
-       ``parrots``, where 1 ``parrot`` equals to 1 / 256 of the full circle.
-+      The value of this property could be set in degrees if used value pattern
-+      ``XXX deg``. Also the value could be set in rads if used value pattern
-+      ``XXX rad``.
-    @item theme_dir
-       @tab The full path to the directory where bitmaps are holded.
-       This property should be set if bitmaps are not placed in the
-diff -Naur grub-new/grub-core/gfxmenu/gui_circular_progress.c grub-new2/grub-core/gfxmenu/gui_circular_progress.c
---- grub-new/grub-core/gfxmenu/gui_circular_progress.c	2013-04-08 13:00:36.000000000 +0400
-+++ grub-new2/grub-core/gfxmenu/gui_circular_progress.c	2013-04-19 03:51:38.075342193 +0400
-@@ -223,6 +223,32 @@
-   self->end = end;
+diff -Naur grub-new2/grub-core/gfxmenu/font.c grub-new3/grub-core/gfxmenu/font.c
+--- grub-new2/grub-core/gfxmenu/font.c	2013-04-08 13:00:36.000000000 +0400
++++ grub-new3/grub-core/gfxmenu/font.c	2013-04-23 15:55:02.793444845 +0400
+@@ -75,6 +75,95 @@
+   return GRUB_ERR_NONE;
  }
  
-+static int
-+parse_angle (const char *value)
++/* Printing function for grub_font_draw_multiline. */
++static grub_err_t
++print_line (grub_font_t font, grub_video_color_t color,
++            int start_x, int baseline_y,
++            struct grub_unicode_glyph *pos, struct grub_unicode_glyph *end)
 +{
-+  int pos = 0;
-+  int len = grub_strlen (value);
-+  int angle = grub_strtol (value, 0, 10);
-+  /* Find space symbol */
-+  while (pos < len && value[pos] != ' ')
-+    pos++;
-+  /* Skip spaces */
-+  while (pos < len && value[pos] == ' ')
-+    pos++;
-+  if (pos < len)
++  struct grub_font_glyph *glyph;
++  while (pos != end)
 +    {
-+      char *unit = grub_new_substring (value, pos, len);
-+      if (!unit)
-+        return angle;
-+      if (grub_strcmp (unit, "deg") == 0)
-+        angle = angle * 64 / 90;
-+      else if (grub_strcmp (unit, "rad") == 0)
-+        angle = angle * 64 / 100;
-+      grub_free (unit);
++      grub_err_t err;
++      glyph = grub_font_construct_glyph (font, pos);
++      if (!glyph)
++        return grub_errno;
++      err = grub_font_draw_glyph (glyph, color, start_x, baseline_y);
++      start_x += glyph->device_width;
++      grub_free (glyph);
++      if (err)
++        return err;
++      pos ++;
 +    }
-+  return angle;
++  return GRUB_ERR_NONE;
 +}
 +
- static grub_err_t
- circprog_set_property (void *vself, const char *name, const char *value)
++/* Get character's printing width. */
++static grub_ssize_t
++font_getcharwidth (const struct grub_unicode_glyph *c, void *font)
++{
++  return grub_font_get_constructed_device_width (font, c);
++}
++
++/* Analog of grub_font_draw_line with multiline output. */
++grub_err_t
++grub_font_draw_multiline (const char *str, grub_font_t font,
++                          grub_video_color_t color,
++                          int baseline_y, int font_height,
++                          int max_width, int max_height,
++                          int align)
++{
++  int x;
++  grub_uint32_t *logical;
++  grub_ssize_t logical_len, visual_len;
++  struct grub_unicode_glyph *visual, *ptr, *pos;
++
++  logical_len = grub_utf8_to_ucs4_alloc (str, &logical, 0);
++  if (logical_len < 0)
++    return grub_errno;
++
++  visual_len = grub_bidi_logical_to_visual (logical, logical_len, &visual,
++					    font_getcharwidth, font, max_width, 0, 0, 0, 0);
++  grub_free (logical);
++  if (visual_len < 0)
++    return grub_errno;
++
++  pos = visual;
++  for (ptr = visual, x = 0; ptr <= visual + visual_len; ptr++)
++    {
++      if (baseline_y > max_height)
++        break;
++      if (ptr->base == '\n' || ptr == visual + visual_len)
++        {
++          if (align == 1)
++            x = (max_width - x) / 2;
++          else if (align == 2)
++            x = max_width - x;
++          else
++            x = 0;
++
++          grub_err_t err;
++          err = print_line(font, color, x, baseline_y, pos, ptr);
++          if (err != GRUB_ERR_NONE)
++            return err;
++
++          baseline_y += font_height;
++          x = 0;
++          while ((ptr + 1 < visual + visual_len)
++                 && ((ptr + 1)->base == ' '
++                     || (ptr + 1)->base == '\t'))
++            ptr ++;
++          pos = ptr + 1;
++        }
++      else
++        x += grub_font_get_constructed_device_width (font, ptr);
++    }
++
++  grub_free (visual);
++
++  return GRUB_ERR_NONE;
++}
++
+ /* Get the width in pixels of the specified UTF-8 string, when rendered in
+    in the specified font (but falling back on other fonts for glyphs that
+    are missing).  */
+diff -Naur grub-new2/grub-core/gfxmenu/gui_label.c grub-new3/grub-core/gfxmenu/gui_label.c
+--- grub-new2/grub-core/gfxmenu/gui_label.c	2013-02-25 16:54:27.000000000 +0400
++++ grub-new3/grub-core/gfxmenu/gui_label.c	2013-04-19 04:01:17.925936541 +0400
+@@ -46,6 +46,7 @@
+   grub_video_rect_t bounds;
+   char *id;
+   int visible;
++  int multiline;
+   char *text;
+   char *template;
+   grub_font_t font;
+@@ -91,28 +92,46 @@
+     return;
+ 
+   /* Calculate the starting x coordinate.  */
+-  int left_x;
+-  if (self->align == align_left)
+-    left_x = 0;
+-  else if (self->align == align_center)
+-    left_x = (self->bounds.width
+-	      - grub_font_get_string_width (self->font, self->text)) / 2;
+-  else if (self->align == align_right)
+-    left_x = (self->bounds.width
+-              - grub_font_get_string_width (self->font, self->text));
+-  else
+-    return;   /* Invalid alignment.  */
++  int left_x = 0;
++  if (!self->multiline)
++    {
++      if (self->align == align_left)
++        left_x = 0;
++      else if (self->align == align_center)
++        left_x = (self->bounds.width
++                  - grub_font_get_string_width (self->font, self->text)) / 2;
++      else if (self->align == align_right)
++        left_x = (self->bounds.width
++                  - grub_font_get_string_width (self->font, self->text));
++      else
++        return;   /* Invalid alignment.  */
+ 
+-  if (left_x < 0 || left_x > (int) self->bounds.width)
+-    left_x = 0;
++      if (left_x < 0 || left_x > (int) self->bounds.width)
++        left_x = 0;
++    }
+ 
+   grub_video_rect_t vpsave;
+   grub_gui_set_viewport (&self->bounds, &vpsave);
+-  grub_font_draw_string (self->text,
+-                         self->font,
+-                         grub_video_map_rgba_color (self->color),
+-                         left_x,
+-                         grub_font_get_ascent (self->font));
++  if (!self->multiline)
++    grub_font_draw_string (self->text,
++                           self->font,
++                           grub_video_map_rgba_color (self->color),
++                           left_x,
++                           grub_font_get_ascent (self->font));
++  else
++    {
++      int font_height = grub_font_get_max_char_height (self->font);
++      int max_width = self->bounds.width;
++      int max_height = self->bounds.height;
++      grub_font_draw_multiline (self->text,
++                                self->font,
++                                grub_video_map_rgba_color (self->color),
++                                grub_font_get_ascent (self->font),
++                                font_height,
++                                max_width,
++                                max_height,
++                                self->align);
++    }
+   grub_gui_restore_viewport (&vpsave);
+ }
+ 
+@@ -148,9 +167,15 @@
+ label_get_minimal_size (void *vself, unsigned *width, unsigned *height)
  {
-@@ -233,7 +259,7 @@
-     }
-   else if (grub_strcmp (name, "start_angle") == 0)
+   grub_gui_label_t self = vself;
+-  *width = grub_font_get_string_width (self->font, self->text);
+-  *height = (grub_font_get_ascent (self->font)
+-             + grub_font_get_descent (self->font));
++  if (self->multiline)
++    {
++      *width = grub_font_get_max_char_width (self->font);
++      *height = grub_font_get_max_char_height (self->font);
++    } else {
++      *width = grub_font_get_string_width (self->font, self->text);
++      *height = (grub_font_get_ascent (self->font)
++                 + grub_font_get_descent (self->font));
++    }
+ }
+ 
+ static void
+@@ -218,6 +243,10 @@
      {
--      self->start_angle = grub_strtol (value, 0, 10);
-+      self->start_angle = parse_angle(value);
+       self->visible = grub_strcmp (value, "false") != 0;
      }
-   else if (grub_strcmp (name, "ticks_disappear") == 0)
++  else if (grub_strcmp (name, "multiline") == 0)
++    {
++      self->multiline = grub_strcmp (value, "false") != 0;
++    }
+   else if (grub_strcmp (name, "id") == 0)
      {
+       grub_gfxmenu_timeout_unregister ((grub_gui_component_t) self);
+@@ -257,6 +286,7 @@
+     return 0;
+   label->comp.ops = &label_ops;
+   label->visible = 1;
++  label->multiline = 0;
+   label->text = grub_strdup ("");
+   label->font = grub_font_get ("Unknown Regular 16");
+   label->color.red = 0;
+diff -Naur grub-new2/include/grub/gfxmenu_view.h grub-new3/include/grub/gfxmenu_view.h
+--- grub-new2/include/grub/gfxmenu_view.h	2013-02-25 16:54:27.000000000 +0400
++++ grub-new3/include/grub/gfxmenu_view.h	2013-04-19 04:01:17.926936694 +0400
+@@ -66,6 +66,12 @@
+ 				  grub_font_t font,
+ 				  grub_video_color_t color,
+ 				  int left_x, int baseline_y);
++grub_err_t grub_font_draw_multiline (const char *str,
++				     grub_font_t font,
++				     grub_video_color_t color,
++				     int baseline_y, int font_height,
++				     int max_width, int max_height,
++				     int align);
+ int grub_font_get_string_width (grub_font_t font,
+ 				const char *str);
+ 
 
---nextPart7637622.Yt4V8Gfgpm--
+--nextPart1389888.DKEBjCDbVe--
 
 
