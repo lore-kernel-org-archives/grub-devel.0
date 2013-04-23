@@ -1,44 +1,45 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UUg3o-0007eO-G7
-	for mharc-grub-devel@gnu.org; Tue, 23 Apr 2013 12:27:16 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:57861)
+	id 1UUkkd-0001Nf-Bq
+	for mharc-grub-devel@gnu.org; Tue, 23 Apr 2013 17:27:47 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:50188)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <vladimir.testov@rosalab.ru>) id 1UUg3l-0007WJ-LB
-	for grub-devel@gnu.org; Tue, 23 Apr 2013 12:27:14 -0400
+	(envelope-from <wei.xu.prc@gmail.com>) id 1UUW93-00009W-5d
+	for grub-devel@gnu.org; Tue, 23 Apr 2013 01:52:02 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <vladimir.testov@rosalab.ru>) id 1UUg3j-0001BV-Nj
-	for grub-devel@gnu.org; Tue, 23 Apr 2013 12:27:13 -0400
-Received: from collab.rosalab.ru ([217.199.216.181]:49747)
+	(envelope-from <wei.xu.prc@gmail.com>) id 1UUW91-0000eY-Jl
+	for grub-devel@gnu.org; Tue, 23 Apr 2013 01:52:01 -0400
+Received: from mail-wg0-x229.google.com ([2a00:1450:400c:c00::229]:61496)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <vladimir.testov@rosalab.ru>) id 1UUg3j-0001BA-Bg
-	for grub-devel@gnu.org; Tue, 23 Apr 2013 12:27:11 -0400
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by collab.rosalab.ru (Postfix) with ESMTP id D2707E8003;
-	Tue, 23 Apr 2013 20:27:08 +0400 (MSK)
-X-Virus-Scanned: amavisd-new at rosalab.ru
-Received: from collab.rosalab.ru ([127.0.0.1])
-	by localhost (collab.rosalab.ru [127.0.0.1]) (amavisd-new, port 10024)
-	with ESMTP id 8yHM+p31vzWB; Tue, 23 Apr 2013 20:27:07 +0400 (MSK)
-Received: from icedphoenix.localnet (unknown [10.168.1.56])
-	by collab.rosalab.ru (Postfix) with ESMTPSA id 2FEA529C2A5;
-	Tue, 23 Apr 2013 20:26:56 +0400 (MSK)
-From: Vladimir Testov <vladimir.testov@rosalab.ru>
-To: grub-devel@gnu.org
-Subject: [RFC][PATCH] multistring support in gui_label
-Date: Tue, 23 Apr 2013 20:26:55 +0400
-Message-ID: <4010375.9v6BXJtM39@icedphoenix>
-User-Agent: KMail/4.9.5 (Linux/3.5.0-26-generic; KDE/4.9.5; x86_64; ; )
-In-Reply-To: <13948462.rjQ5e5TBHI@icedphoenix>
-References: <1720724.fd4NVO69U8@icedphoenix> <1369975.AMEnTUhb9u@icedphoenix>
-	<13948462.rjQ5e5TBHI@icedphoenix>
+	(envelope-from <wei.xu.prc@gmail.com>) id 1UUW91-0000eH-8R
+	for grub-devel@gnu.org; Tue, 23 Apr 2013 01:51:59 -0400
+Received: by mail-wg0-f41.google.com with SMTP id e11so1360252wgh.4
+	for <grub-devel@gnu.org>; Mon, 22 Apr 2013 22:51:58 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=mime-version:x-received:in-reply-to:references:date:message-id
+	:subject:from:to:content-type;
+	bh=z+wbN7ZXdo4hF2DiZxI2/pt86IYNsX+8ce+Se0pm8X8=;
+	b=d/gESZ56SDB43ZodpJ140iUwU29y4fzvqpjMDERZ6A4vwpqYL3M9KHeI6Pcur4N3Rt
+	/Qd0Lxw/cWyxC0Kauyp1fI6jNzDTdZXMkTIraONakv+EbJXZQvnCXnq3K26bVaq9MCIL
+	Nd7FCl3XWXrb0C0FT1xXA3n9bo4XfoV5Z+wjVa7gl+bqGLcJAbMtpJ9aABM6TuhEWanL
+	iTpEPRR4QOcZgRExnlmMOjLoAxU16/hxWNk+uE5Fp2IBxTYelCgcFJgAI/+oaeFDB1k1
+	0ywhnPneNA+lfoiEHcg/wiEwPI7ZJ3VRlEx4CbgV2IKXbhUoUatPo8w0XeSADCrjdLNr
+	Qd1A==
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="nextPart2519363.vNrnlTDtG9"
-Content-Transfer-Encoding: 7Bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
-X-Received-From: 217.199.216.181
-Cc: arvidjaar@gmail.com,
-	Vladimir =?utf-8?B?J8+GLWNvZGVyL3BoY29kZXIn?= Serbinenko
-	<phcoder@gmail.com>
+X-Received: by 10.194.171.74 with SMTP id as10mr58256528wjc.0.1366696318311;
+	Mon, 22 Apr 2013 22:51:58 -0700 (PDT)
+Received: by 10.216.32.200 with HTTP; Mon, 22 Apr 2013 22:51:58 -0700 (PDT)
+In-Reply-To: <CAH=9XOYz1ipLxcKEf7MNbGezxW2W=aqV7mij6BtiuqkD2XXPuA@mail.gmail.com>
+References: <CAH=9XOYz1ipLxcKEf7MNbGezxW2W=aqV7mij6BtiuqkD2XXPuA@mail.gmail.com>
+Date: Tue, 23 Apr 2013 13:51:58 +0800
+Message-ID: <CAH=9XOawNrRKnhr-cYWR0Xgu1Sew5L2J348aF4HcbQQRHk=tng@mail.gmail.com>
+Subject: Fwd: Questions about multiboot of grub2 about Xen&Ubuntu
+From: Wei Xu <wei.xu.prc@gmail.com>
+To: grub-devel@gnu.org
+Content-Type: multipart/alternative; boundary=089e013c6c0e91a33204db00c86d
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:400c:c00::229
+X-Mailman-Approved-At: Tue, 23 Apr 2013 17:27:45 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -51,97 +52,230 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 23 Apr 2013 16:27:15 -0000
+X-List-Received-Date: Tue, 23 Apr 2013 05:52:03 -0000
 
-This is a multi-part message in MIME format.
+--089e013c6c0e91a33204db00c86d
+Content-Type: text/plain; charset=ISO-8859-1
 
---nextPart2519363.vNrnlTDtG9
-Content-Transfer-Encoding: 7Bit
-Content-Type: text/plain; charset="us-ascii"
+Hi All,
+I have posted it to to grub help mail list, but nobody answer, can some one
+help to answer it?
 
-Hi, folks!
+Thanks,
+Wei
 
-On Tuesday, April 23, 2013 03:58:24 PM Vladimir Testov wrote:
-> still has two problems I've mentioned before
+---------- Forwarded message ----------
+From: Wei Xu <wei.xu.prc@gmail.com>
+Date: Mon, Apr 22, 2013 at 5:29 PM
+Subject: Questions about multiboot of grub2 about Xen&Ubuntu
+To: help-grub@gnu.org
 
-I can't get what I have missed.
 
-text = "@KEYMAP_LONG@"
-muiltiline = "true"
+Hi,
+I'm running Xen & Ubuntu with grub2 recently, after running for some time
+and read grub user guide document and multiboot specification, i got 2
+questions.
 
-the problem lays in the first quote near 'e'. (see screenshot attached)
-This symbol's length during bidi_line_wrap is less than it's font symbol's 
-device_width.
+Q1:
+my grub entry is like below.
+submenu "Xen xen" {
+menuentry 'GNU/Linux, with Xen xen and Linux 3.2.0' --class gnu-linux
+--class gnu --class os --class xen {
+    insmod part_msdos
+    insmod ext2
+    set root='(hd0,msdos6)'
+    search --no-floppy --fs-uuid --set=root
+cc10bb0a-f7ca-4aea-bbdc-052e182ed36c
+    echo    'Loading Xen xen ...'
+    multiboot    /boot/xen.gz placeholder
+    echo    'Loading Linux 3.2.0 ...'
+    module    /boot/vmlinuz-3.2.0 placeholder root=/dev/sda6 ro
+}
 
-I suppose it is somehow connected with bidi \ join algorithms. Can't get 
-through.
+I'm wondering about the system bootup sequence, why 'initrd' is not need
+here? normally a single linux OS in grub should like this:
+gnu-linux --class gnu --class os {
+...
+    linux /boot/vmlinuz-2.6.32-33-generic
+root=UUID=5f9bfa20-5574-4c53-98ee-e910b90a79a9 ro quiet splash
+    initrd /boot/initrd.img-2.6.32-33-generic
+}
 
-Please help!
+Q2:
+i checked multiboot specification, it told there is a multiboot header, but
+i checked both 'xen' and 'linux kernel' file with 'readelf -e', there's
+nothing about the header, is it right? if that's true, is this 'multiboot'
+the same with the 'multiboot' in the grub entry?
 
-Did I make some mistake in printing alrorithm? Or have I misunderstood smth?
+    multiboot    /boot/xen.gz placeholder
+    echo    'Loading Linux 3.2.0 ...'
+    module    /boot/vmlinuz-3.2.0 placeholder root=/dev/sda6 ro
 
--- 
-With best regards,
-_______________________________
-Vladimir Testov, ROSA Laboratory.
-www.rosalab.ru
---nextPart2519363.vNrnlTDtG9
-Content-Disposition: attachment; filename="tmp28.png"
-Content-Transfer-Encoding: base64
-Content-Type: image/png; name="tmp28.png"
+output of kernel:
+# readelf  -e vmlinux
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              EXEC (Executable file)
+  Machine:                           Advanced Micro Devices X86-64
+  Version:                           0x1
+  Entry point address:               0x1000000
+  Start of program headers:          64 (bytes into file)
+  Start of section headers:          147264472 (bytes into file)
+  Flags:                             0x0
+  Size of this header:               64 (bytes)
+  Size of program headers:           56 (bytes)
+  Number of program headers:         5
+  Size of section headers:           64 (bytes)
+  Number of section headers:         46
+  Section header string table index: 43
 
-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
 
---nextPart2519363.vNrnlTDtG9--
+output of xen:
+# readelf -e  ./xen-4.1.3.build/xen/xen
+ELF Header:
+  Magic:   7f 45 4c 46 01 01 01 00 00 00 00 00 00 00 00 00
+  Class:                             ELF32
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              EXEC (Executable file)
+  Machine:                           Intel 80386
+  Version:                           0x1
+  Entry point address:               0x100000
+  Start of program headers:          52 (bytes into file)
+  Start of section headers:          1527912 (bytes into file)
+  Flags:                             0x0
+  Size of this header:               52 (bytes)
+  Size of program headers:           32 (bytes)
+  Number of program headers:         1
+  Size of section headers:           40 (bytes)
+  Number of section headers:         3
+  Section header string table index: 2
 
+Can anyone help to answer? any help will be greatly appreciated.
+
+Regards,
+Wei
+
+--089e013c6c0e91a33204db00c86d
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr">Hi All,<br>I have posted it to to grub help mail list, but=
+ nobody answer, can some one help to answer it?<br><div><br></div><div>Than=
+ks,<br></div><div>Wei<br><br></div><div><div class=3D"gmail_quote">--------=
+-- Forwarded message ----------<br>
+From: <b class=3D"gmail_sendername">Wei Xu</b> <span dir=3D"ltr">&lt;<a hre=
+f=3D"mailto:wei.xu.prc@gmail.com">wei.xu.prc@gmail.com</a>&gt;</span><br>Da=
+te: Mon, Apr 22, 2013 at 5:29 PM<br>Subject: Questions about multiboot of g=
+rub2 about Xen&amp;Ubuntu<br>
+To: <a href=3D"mailto:help-grub@gnu.org">help-grub@gnu.org</a><br><br><br><=
+div dir=3D"ltr"><div><div>Hi,<br></div>I&#39;m running Xen &amp; Ubuntu wit=
+h grub2 recently, after running for some time and read grub user guide docu=
+ment and multiboot specification, i got 2 questions.<br>
+</div><div><br>Q1: <br>
+</div>my grub entry is like below.<br><div><div><div>submenu &quot;Xen xen&=
+quot; {<br>menuentry &#39;GNU/Linux, with Xen xen and Linux 3.2.0&#39; --cl=
+ass gnu-linux --class gnu --class os --class xen {<br>=A0=A0=A0 insmod part=
+_msdos<br>
+
+=A0=A0=A0 insmod ext2<br>=A0=A0=A0 set root=3D&#39;(hd0,msdos6)&#39;<br>=A0=
+=A0=A0 search --no-floppy --fs-uuid --set=3Droot cc10bb0a-f7ca-4aea-bbdc-05=
+2e182ed36c<br>=A0=A0=A0 echo=A0=A0=A0 &#39;Loading Xen xen ...&#39;<br>=A0=
+=A0=A0 multiboot=A0=A0=A0 /boot/xen.gz placeholder=A0 <br>
+
+=A0=A0=A0 echo=A0=A0=A0 &#39;Loading Linux 3.2.0 ...&#39;<br>=A0=A0=A0 modu=
+le=A0=A0=A0 /boot/vmlinuz-3.2.0 placeholder root=3D/dev/sda6 ro=A0 <br>}<br=
+><br></div><div>I&#39;m wondering about the system bootup sequence, why &#3=
+9;initrd&#39; is not need here? normally a single linux OS in grub should l=
+ike this:<br>
+
+gnu-linux --class gnu --class os {<br>... <br>=A0=A0=A0 linux /boot/vmlinuz=
+-2.6.32-33-generic root=3DUUID=3D5f9bfa20-5574-4c53-98ee-e910b90a79a9 ro qu=
+iet splash<br>=A0=A0=A0 initrd /boot/initrd.img-2.6.32-33-generic<br>}<br><=
+br></div><div>
+
+Q2:<br></div><div>i checked multiboot specification, it told there is a mul=
+tiboot header, but i checked both &#39;xen&#39; and &#39;linux kernel&#39; =
+file with &#39;readelf -e&#39;, there&#39;s nothing about the header, is it=
+ right? if that&#39;s true, is this &#39;multiboot&#39; the same with the &=
+#39;multiboot&#39; in the grub entry?<br>
+
+</div><div><br></div><div>=A0=A0=A0 multiboot=A0=A0=A0 /boot/xen.gz placeho=
+lder=A0 <br>=A0=A0=A0 echo=A0=A0=A0 &#39;Loading Linux 3.2.0 ...&#39;<br>=
+=A0=A0=A0 module=A0=A0=A0 /boot/vmlinuz-3.2.0 placeholder root=3D/dev/sda6 =
+ro<br><br>output of kernel:<br># readelf=A0 -e vmlinux <br>
+
+ELF Header:<br>=A0 Magic:=A0=A0 7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 0=
+0 00 <br>=A0 Class:=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=
+=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 ELF64<br>=A0 Data:=A0=A0=A0=A0=A0=A0=A0=A0=
+=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 2&#39;s com=
+plement, little endian<br>=A0 Version:=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=
+=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 1 (current)<br>
+
+=A0 OS/ABI:=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=
+=A0=A0=A0=A0=A0=A0 UNIX - System V<br>=A0 ABI Version:=A0=A0=A0=A0=A0=A0=A0=
+=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 0<br>=A0 Type:=A0=A0=A0=A0=A0=
+=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 EX=
+EC (Executable file)<br>=A0 Machine:=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=
+=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 Advanced Micro Devices X86-64<br>
+
+=A0 Version:=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=
+=A0=A0=A0=A0=A0 0x1<br>=A0 Entry point address:=A0=A0=A0=A0=A0=A0=A0=A0=A0=
+=A0=A0=A0=A0=A0 0x1000000<br>=A0 Start of program headers:=A0=A0=A0=A0=A0=
+=A0=A0=A0=A0 64 (bytes into file)<br>=A0 Start of section headers:=A0=A0=A0=
+=A0=A0=A0=A0=A0=A0 147264472 (bytes into file)<br>
+
+=A0 Flags:=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=
+=A0=A0=A0=A0=A0=A0=A0 0x0<br>=A0 Size of this header:=A0=A0=A0=A0=A0=A0=A0=
+=A0=A0=A0=A0=A0=A0=A0 64 (bytes)<br>=A0 Size of program headers:=A0=A0=A0=
+=A0=A0=A0=A0=A0=A0=A0 56 (bytes)<br>=A0 Number of program headers:=A0=A0=A0=
+=A0=A0=A0=A0=A0 5<br>=A0 Size of section headers:=A0=A0=A0=A0=A0=A0=A0=A0=
+=A0=A0 64 (bytes)<br>
+
+=A0 Number of section headers:=A0=A0=A0=A0=A0=A0=A0=A0 46<br>=A0 Section he=
+ader string table index: 43<br><br><br></div><div>output of xen:<br># reade=
+lf -e=A0 ./xen-4.1.3.build/xen/xen<br>ELF Header:<br>=A0 Magic:=A0=A0 7f 45=
+ 4c 46 01 01 01 00 00 00 00 00 00 00 00 00 <br>
+
+=A0 Class:=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=
+=A0=A0=A0=A0=A0=A0=A0 ELF32<br>=A0 Data:=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=
+=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 2&#39;s complement, =
+little endian<br>=A0 Version:=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=
+=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 1 (current)<br>=A0 OS/ABI:=A0=A0=A0=A0=A0=
+=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 UNIX - S=
+ystem V<br>
+
+=A0 ABI Version:=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=
+=A0=A0=A0 0<br>=A0 Type:=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=
+=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 EXEC (Executable file)<br>=A0 Machine:=
+=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=
+=A0 Intel 80386<br>=A0 Version:=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=
+=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 0x1<br>=A0 Entry point address:=A0=A0=
+=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 0x100000<br>
+
+=A0 Start of program headers:=A0=A0=A0=A0=A0=A0=A0=A0=A0 52 (bytes into fil=
+e)<br>=A0 Start of section headers:=A0=A0=A0=A0=A0=A0=A0=A0=A0 1527912 (byt=
+es into file)<br>=A0 Flags:=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=
+=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 0x0<br>=A0 Size of this header:=A0=A0=
+=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 52 (bytes)<br>
+
+=A0 Size of program headers:=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 32 (bytes)<br>=
+=A0 Number of program headers:=A0=A0=A0=A0=A0=A0=A0=A0 1<br>=A0 Size of sec=
+tion headers:=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 40 (bytes)<br>=A0 Number of sec=
+tion headers:=A0=A0=A0=A0=A0=A0=A0=A0 3<br>=A0 Section header string table =
+index: 2<br>
+
+<br></div><div>Can anyone help to answer? any help will be greatly apprecia=
+ted.<br><br></div><div>Regards,<br></div><div>Wei<br></div></div></div></di=
+v>
+</div><br></div></div>
+
+--089e013c6c0e91a33204db00c86d--
 
