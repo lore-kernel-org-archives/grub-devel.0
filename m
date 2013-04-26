@@ -1,45 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UUkkd-0001Nf-Bq
-	for mharc-grub-devel@gnu.org; Tue, 23 Apr 2013 17:27:47 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:50188)
+	id 1UViIW-0008Ni-Pk
+	for mharc-grub-devel@gnu.org; Fri, 26 Apr 2013 09:02:44 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:48520)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <wei.xu.prc@gmail.com>) id 1UUW93-00009W-5d
-	for grub-devel@gnu.org; Tue, 23 Apr 2013 01:52:02 -0400
+	(envelope-from <vladimir.testov@rosalab.ru>) id 1UViIT-0008K1-VY
+	for grub-devel@gnu.org; Fri, 26 Apr 2013 09:02:43 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <wei.xu.prc@gmail.com>) id 1UUW91-0000eY-Jl
-	for grub-devel@gnu.org; Tue, 23 Apr 2013 01:52:01 -0400
-Received: from mail-wg0-x229.google.com ([2a00:1450:400c:c00::229]:61496)
+	(envelope-from <vladimir.testov@rosalab.ru>) id 1UViIO-0004BX-GL
+	for grub-devel@gnu.org; Fri, 26 Apr 2013 09:02:41 -0400
+Received: from collab.rosalab.ru ([217.199.216.181]:56439)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <wei.xu.prc@gmail.com>) id 1UUW91-0000eH-8R
-	for grub-devel@gnu.org; Tue, 23 Apr 2013 01:51:59 -0400
-Received: by mail-wg0-f41.google.com with SMTP id e11so1360252wgh.4
-	for <grub-devel@gnu.org>; Mon, 22 Apr 2013 22:51:58 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:x-received:in-reply-to:references:date:message-id
-	:subject:from:to:content-type;
-	bh=z+wbN7ZXdo4hF2DiZxI2/pt86IYNsX+8ce+Se0pm8X8=;
-	b=d/gESZ56SDB43ZodpJ140iUwU29y4fzvqpjMDERZ6A4vwpqYL3M9KHeI6Pcur4N3Rt
-	/Qd0Lxw/cWyxC0Kauyp1fI6jNzDTdZXMkTIraONakv+EbJXZQvnCXnq3K26bVaq9MCIL
-	Nd7FCl3XWXrb0C0FT1xXA3n9bo4XfoV5Z+wjVa7gl+bqGLcJAbMtpJ9aABM6TuhEWanL
-	iTpEPRR4QOcZgRExnlmMOjLoAxU16/hxWNk+uE5Fp2IBxTYelCgcFJgAI/+oaeFDB1k1
-	0ywhnPneNA+lfoiEHcg/wiEwPI7ZJ3VRlEx4CbgV2IKXbhUoUatPo8w0XeSADCrjdLNr
-	Qd1A==
-MIME-Version: 1.0
-X-Received: by 10.194.171.74 with SMTP id as10mr58256528wjc.0.1366696318311;
-	Mon, 22 Apr 2013 22:51:58 -0700 (PDT)
-Received: by 10.216.32.200 with HTTP; Mon, 22 Apr 2013 22:51:58 -0700 (PDT)
-In-Reply-To: <CAH=9XOYz1ipLxcKEf7MNbGezxW2W=aqV7mij6BtiuqkD2XXPuA@mail.gmail.com>
-References: <CAH=9XOYz1ipLxcKEf7MNbGezxW2W=aqV7mij6BtiuqkD2XXPuA@mail.gmail.com>
-Date: Tue, 23 Apr 2013 13:51:58 +0800
-Message-ID: <CAH=9XOawNrRKnhr-cYWR0Xgu1Sew5L2J348aF4HcbQQRHk=tng@mail.gmail.com>
-Subject: Fwd: Questions about multiboot of grub2 about Xen&Ubuntu
-From: Wei Xu <wei.xu.prc@gmail.com>
+	(envelope-from <vladimir.testov@rosalab.ru>) id 1UViIO-00049U-0j
+	for grub-devel@gnu.org; Fri, 26 Apr 2013 09:02:36 -0400
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by collab.rosalab.ru (Postfix) with ESMTP id 3885629C2D8
+	for <grub-devel@gnu.org>; Fri, 26 Apr 2013 17:02:33 +0400 (MSK)
+X-Virus-Scanned: amavisd-new at rosalab.ru
+Received: from collab.rosalab.ru ([127.0.0.1])
+	by localhost (collab.rosalab.ru [127.0.0.1]) (amavisd-new, port 10024)
+	with ESMTP id G6JXTqdK8YV3 for <grub-devel@gnu.org>;
+	Fri, 26 Apr 2013 17:02:26 +0400 (MSK)
+Received: from icedphoenix.localnet (unknown [10.168.1.56])
+	by collab.rosalab.ru (Postfix) with ESMTPSA id C47E429C25F
+	for <grub-devel@gnu.org>; Fri, 26 Apr 2013 17:02:26 +0400 (MSK)
+From: Vladimir Testov <vladimir.testov@rosalab.ru>
 To: grub-devel@gnu.org
-Content-Type: multipart/alternative; boundary=089e013c6c0e91a33204db00c86d
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:400c:c00::229
-X-Mailman-Approved-At: Tue, 23 Apr 2013 17:27:45 -0400
+Subject: [RFC][PATCH] [1/2] remove outdated code
+Date: Fri, 26 Apr 2013 17:02:26 +0400
+Message-ID: <5448241.n3eBNpiEnS@icedphoenix>
+User-Agent: KMail/4.10.2 (Linux/3.8.0-19-generic; KDE/4.10.2; x86_64; ; )
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="nextPart1531162.LeoTrbjnYu"
+Content-Transfer-Encoding: 7Bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
+X-Received-From: 217.199.216.181
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -52,230 +46,263 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 23 Apr 2013 05:52:03 -0000
+X-List-Received-Date: Fri, 26 Apr 2013 13:02:43 -0000
 
---089e013c6c0e91a33204db00c86d
-Content-Type: text/plain; charset=ISO-8859-1
+This is a multi-part message in MIME format.
 
-Hi All,
-I have posted it to to grub help mail list, but nobody answer, can some one
-help to answer it?
+--nextPart1531162.LeoTrbjnYu
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/plain; charset="us-ascii"
 
-Thanks,
-Wei
+Hi folks,
 
----------- Forwarded message ----------
-From: Wei Xu <wei.xu.prc@gmail.com>
-Date: Mon, Apr 22, 2013 at 5:29 PM
-Subject: Questions about multiboot of grub2 about Xen&Ubuntu
-To: help-grub@gnu.org
+There is some oudated and unused code.
 
+I suggest we should remove it.
 
-Hi,
-I'm running Xen & Ubuntu with grub2 recently, after running for some time
-and read grub user guide document and multiboot specification, i got 2
-questions.
+-- 
+With best regards,
+_______________________________
+Vladimir Testov, ROSA Laboratory.
+www.rosalab.ru
+--nextPart1531162.LeoTrbjnYu
+Content-Disposition: attachment; filename="grub-remove-outdated-code.patch"
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/x-patch; charset="UTF-8"; name="grub-remove-outdated-code.patch"
 
-Q1:
-my grub entry is like below.
-submenu "Xen xen" {
-menuentry 'GNU/Linux, with Xen xen and Linux 3.2.0' --class gnu-linux
---class gnu --class os --class xen {
-    insmod part_msdos
-    insmod ext2
-    set root='(hd0,msdos6)'
-    search --no-floppy --fs-uuid --set=root
-cc10bb0a-f7ca-4aea-bbdc-052e182ed36c
-    echo    'Loading Xen xen ...'
-    multiboot    /boot/xen.gz placeholder
-    echo    'Loading Linux 3.2.0 ...'
-    module    /boot/vmlinuz-3.2.0 placeholder root=/dev/sda6 ro
-}
+diff -Naur grub-new3/docs/grub.texi grub-new4/docs/grub.texi
+--- grub-new3/docs/grub.texi	2013-04-19 03:55:05.000000000 +0400
++++ grub-new4/docs/grub.texi	2013-04-26 11:58:20.041859276 +0400
+@@ -1898,9 +1898,6 @@
+ @item title-text @tab Specifies the text to display at the top center of the screen as a title.
+ @item title-font @tab Defines the font used for the title message at the top of the screen.
+ @item title-color @tab Defines the color of the title message.
+-@item message-font @tab Defines the font used for messages, such as when GRUB is unable to automatically boot an entry.
+-@item message-color @tab Defines the color of the message text.
+-@item message-bg-color @tab Defines the background color of the message text area.
+ @item desktop-image @tab Specifies the image to use as the background.  It will be scaled to fit the screen size.
+ @item desktop-color @tab Specifies the color for the background if *desktop-image* is not specified.
+ @item terminal-box @tab Specifies the file name pattern for the styled box slices used for the command line terminal window.  For example, ``terminal-box: terminal_*.png'' will use the images ``terminal_c.png`` as the center area, ``terminal_n.png`` as the north (top) edge, ``terminal_nw.png`` as the northwest (upper left) corner, and so on.  If the image for any slice is not found, it will simply be left empty.
+diff -Naur grub-new3/grub-core/gfxmenu/theme_loader.c grub-new4/grub-core/gfxmenu/theme_loader.c
+--- grub-new3/grub-core/gfxmenu/theme_loader.c	2013-02-25 16:54:27.000000000 +0400
++++ grub-new4/grub-core/gfxmenu/theme_loader.c	2013-04-24 12:50:05.143117525 +0400
+@@ -126,7 +126,7 @@
+   if (! grub_strcmp ("title-font", name))
+     view->title_font = grub_font_get (value);
+   else if (! grub_strcmp ("message-font", name))
+-    view->message_font = grub_font_get (value);
++    return GRUB_ERR_NONE;
+   else if (! grub_strcmp ("terminal-font", name))
+     {
+       grub_free (view->terminal_font_name);
+@@ -137,9 +137,9 @@
+   else if (! grub_strcmp ("title-color", name))
+     grub_video_parse_color (value, &view->title_color);
+   else if (! grub_strcmp ("message-color", name))
+-    grub_video_parse_color (value, &view->message_color);
++    return GRUB_ERR_NONE;
+   else if (! grub_strcmp ("message-bg-color", name))
+-    grub_video_parse_color (value, &view->message_bg_color);
++    return GRUB_ERR_NONE;
+   else if (! grub_strcmp ("desktop-image", name))
+     {
+       struct grub_video_bitmap *raw_bitmap;
+diff -Naur grub-new3/grub-core/gfxmenu/view.c grub-new4/grub-core/gfxmenu/view.c
+--- grub-new3/grub-core/gfxmenu/view.c	2013-04-08 13:00:36.000000000 +0400
++++ grub-new4/grub-core/gfxmenu/view.c	2013-04-24 12:34:44.999051941 +0400
+@@ -70,26 +70,14 @@
+   view->canvas = 0;
+ 
+   view->title_font = default_font;
+-  view->message_font = default_font;
+   view->terminal_font_name = grub_strdup ("Fixed 10");
+   view->title_color = default_fg_color;
+-  view->message_color = default_bg_color;
+-  view->message_bg_color = default_fg_color;
+   view->desktop_image = 0;
+   view->desktop_color = default_bg_color;
+   view->terminal_box = grub_gfxmenu_create_box (0, 0);
+   view->title_text = grub_strdup (_("GRUB Boot Menu"));
+-  view->progress_message_text = 0;
+   view->theme_path = 0;
+ 
+-  /* Set the timeout bar's frame.  */
+-  view->progress_message_frame.width = view->screen.width * 4 / 5;
+-  view->progress_message_frame.height = 50;
+-  view->progress_message_frame.x = view->screen.x
+-    + (view->screen.width - view->progress_message_frame.width) / 2;
+-  view->progress_message_frame.y = view->screen.y
+-    + view->screen.height - 90 - 20 - view->progress_message_frame.height;
+-
+   if (grub_gfxmenu_view_load_theme (view, theme_path) != 0)
+     {
+       grub_gfxmenu_view_destroy (view);
+@@ -110,7 +98,6 @@
+     view->terminal_box->destroy (view->terminal_box);
+   grub_free (view->terminal_font_name);
+   grub_free (view->title_text);
+-  grub_free (view->progress_message_text);
+   grub_free (view->theme_path);
+   if (view->canvas)
+     view->canvas->component.ops->destroy (view->canvas);
+@@ -155,14 +142,6 @@
+                          x, y);
+ }
+ 
+-struct progress_value_data
+-{
+-  int visible;
+-  int start;
+-  int end;
+-  int value;
+-};
+-
+ struct grub_gfxmenu_timeout_notify *grub_gfxmenu_timeout_notifications;
+ 
+ static void
+@@ -236,32 +215,6 @@
+                                 update_menu_visit, view);
+ }
+ 
+-static void
+-draw_message (grub_gfxmenu_view_t view)
+-{
+-  char *text = view->progress_message_text;
+-  grub_video_rect_t f = view->progress_message_frame;
+-  if (! text)
+-    return;
+-
+-  grub_font_t font = view->message_font;
+-  grub_video_color_t color = grub_video_map_rgba_color (view->message_color);
+-
+-  /* Border.  */
+-  grub_video_fill_rect (color,
+-                        f.x-1, f.y-1, f.width+2, f.height+2);
+-  /* Fill.  */
+-  grub_video_fill_rect (grub_video_map_rgba_color (view->message_bg_color),
+-                        f.x, f.y, f.width, f.height);
+-
+-  /* Center the text. */
+-  int text_width = grub_font_get_string_width (font, text);
+-  int x = f.x + (f.width - text_width) / 2;
+-  int y = (f.y + (f.height - grub_font_get_descent (font)) / 2
+-           + grub_font_get_ascent (font) / 2);
+-  grub_font_draw_string (text, font, color, x, y);
+-}
+-
+ void
+ grub_gfxmenu_view_redraw (grub_gfxmenu_view_t view,
+ 			  const grub_video_rect_t *region)
+@@ -275,8 +228,6 @@
+   if (view->canvas)
+     view->canvas->component.ops->paint (view->canvas, region);
+   draw_title (view);
+-  if (grub_video_have_common_points (&view->progress_message_frame, region))
+-    draw_message (view);
+ }
+ 
+ void
+@@ -410,70 +361,3 @@
+ 			   border_width);
+   grub_gfxterm_decorator_hook = grub_gfxmenu_draw_terminal_box;
+ }
+-
+-/* FIXME: previously notifications were displayed in special case.
+-   Is it necessary?
+- */
+-#if 0
+-/* Sets MESSAGE as the progress message for the view.
+-   MESSAGE can be 0, in which case no message is displayed.  */
+-static void
+-set_progress_message (grub_gfxmenu_view_t view, const char *message)
+-{
+-  grub_free (view->progress_message_text);
+-  if (message)
+-    view->progress_message_text = grub_strdup (message);
+-  else
+-    view->progress_message_text = 0;
+-}
+-
+-static void
+-notify_booting (grub_menu_entry_t entry, void *userdata)
+-{
+-  grub_gfxmenu_view_t view = (grub_gfxmenu_view_t) userdata;
+-
+-  char *s = grub_malloc (100 + grub_strlen (entry->title));
+-  if (!s)
+-    return;
+-
+-  grub_sprintf (s, "Booting '%s'", entry->title);
+-  set_progress_message (view, s);
+-  grub_free (s);
+-  grub_gfxmenu_view_redraw (view, &view->progress_message_frame);
+-  grub_video_swap_buffers ();
+-  if (view->double_repaint)
+-    grub_gfxmenu_view_redraw (view, &view->progress_message_frame);
+-}
+-
+-static void
+-notify_fallback (grub_menu_entry_t entry, void *userdata)
+-{
+-  grub_gfxmenu_view_t view = (grub_gfxmenu_view_t) userdata;
+-
+-  char *s = grub_malloc (100 + grub_strlen (entry->title));
+-  if (!s)
+-    return;
+-
+-  grub_sprintf (s, "Falling back to '%s'", entry->title);
+-  set_progress_message (view, s);
+-  grub_free (s);
+-  grub_gfxmenu_view_redraw (view, &view->progress_message_frame);
+-  grub_video_swap_buffers ();
+-  if (view->double_repaint)
+-    grub_gfxmenu_view_redraw (view, &view->progress_message_frame);
+-}
+-
+-static void
+-notify_execution_failure (void *userdata __attribute__ ((unused)))
+-{
+-}
+-
+-
+-static struct grub_menu_execute_callback execute_callback =
+-{
+-  .notify_booting = notify_booting,
+-  .notify_fallback = notify_fallback,
+-  .notify_failure = notify_execution_failure
+-};
+-
+-#endif
+diff -Naur grub-new3/include/grub/gfxmenu_view.h grub-new4/include/grub/gfxmenu_view.h
+--- grub-new3/include/grub/gfxmenu_view.h	2013-04-19 04:01:17.926936694 +0400
++++ grub-new4/include/grub/gfxmenu_view.h	2013-04-24 12:29:40.203816750 +0400
+@@ -91,16 +91,12 @@
+   grub_video_rect_t screen;
+ 
+   grub_font_t title_font;
+-  grub_font_t message_font;
+   char *terminal_font_name;
+   grub_video_rgba_color_t title_color;
+-  grub_video_rgba_color_t message_color;
+-  grub_video_rgba_color_t message_bg_color;
+   struct grub_video_bitmap *desktop_image;
+   grub_video_rgba_color_t desktop_color;
+   grub_gfxmenu_box_t terminal_box;
+   char *title_text;
+-  char *progress_message_text;
+   char *theme_path;
+ 
+   grub_gui_container_t canvas;
+@@ -109,8 +105,6 @@
+ 
+   int selected;
+ 
+-  grub_video_rect_t progress_message_frame;
+-
+   grub_menu_t menu;
+ 
+   int nested;
 
-I'm wondering about the system bootup sequence, why 'initrd' is not need
-here? normally a single linux OS in grub should like this:
-gnu-linux --class gnu --class os {
-...
-    linux /boot/vmlinuz-2.6.32-33-generic
-root=UUID=5f9bfa20-5574-4c53-98ee-e910b90a79a9 ro quiet splash
-    initrd /boot/initrd.img-2.6.32-33-generic
-}
+--nextPart1531162.LeoTrbjnYu--
 
-Q2:
-i checked multiboot specification, it told there is a multiboot header, but
-i checked both 'xen' and 'linux kernel' file with 'readelf -e', there's
-nothing about the header, is it right? if that's true, is this 'multiboot'
-the same with the 'multiboot' in the grub entry?
-
-    multiboot    /boot/xen.gz placeholder
-    echo    'Loading Linux 3.2.0 ...'
-    module    /boot/vmlinuz-3.2.0 placeholder root=/dev/sda6 ro
-
-output of kernel:
-# readelf  -e vmlinux
-ELF Header:
-  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00
-  Class:                             ELF64
-  Data:                              2's complement, little endian
-  Version:                           1 (current)
-  OS/ABI:                            UNIX - System V
-  ABI Version:                       0
-  Type:                              EXEC (Executable file)
-  Machine:                           Advanced Micro Devices X86-64
-  Version:                           0x1
-  Entry point address:               0x1000000
-  Start of program headers:          64 (bytes into file)
-  Start of section headers:          147264472 (bytes into file)
-  Flags:                             0x0
-  Size of this header:               64 (bytes)
-  Size of program headers:           56 (bytes)
-  Number of program headers:         5
-  Size of section headers:           64 (bytes)
-  Number of section headers:         46
-  Section header string table index: 43
-
-
-output of xen:
-# readelf -e  ./xen-4.1.3.build/xen/xen
-ELF Header:
-  Magic:   7f 45 4c 46 01 01 01 00 00 00 00 00 00 00 00 00
-  Class:                             ELF32
-  Data:                              2's complement, little endian
-  Version:                           1 (current)
-  OS/ABI:                            UNIX - System V
-  ABI Version:                       0
-  Type:                              EXEC (Executable file)
-  Machine:                           Intel 80386
-  Version:                           0x1
-  Entry point address:               0x100000
-  Start of program headers:          52 (bytes into file)
-  Start of section headers:          1527912 (bytes into file)
-  Flags:                             0x0
-  Size of this header:               52 (bytes)
-  Size of program headers:           32 (bytes)
-  Number of program headers:         1
-  Size of section headers:           40 (bytes)
-  Number of section headers:         3
-  Section header string table index: 2
-
-Can anyone help to answer? any help will be greatly appreciated.
-
-Regards,
-Wei
-
---089e013c6c0e91a33204db00c86d
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr">Hi All,<br>I have posted it to to grub help mail list, but=
- nobody answer, can some one help to answer it?<br><div><br></div><div>Than=
-ks,<br></div><div>Wei<br><br></div><div><div class=3D"gmail_quote">--------=
--- Forwarded message ----------<br>
-From: <b class=3D"gmail_sendername">Wei Xu</b> <span dir=3D"ltr">&lt;<a hre=
-f=3D"mailto:wei.xu.prc@gmail.com">wei.xu.prc@gmail.com</a>&gt;</span><br>Da=
-te: Mon, Apr 22, 2013 at 5:29 PM<br>Subject: Questions about multiboot of g=
-rub2 about Xen&amp;Ubuntu<br>
-To: <a href=3D"mailto:help-grub@gnu.org">help-grub@gnu.org</a><br><br><br><=
-div dir=3D"ltr"><div><div>Hi,<br></div>I&#39;m running Xen &amp; Ubuntu wit=
-h grub2 recently, after running for some time and read grub user guide docu=
-ment and multiboot specification, i got 2 questions.<br>
-</div><div><br>Q1: <br>
-</div>my grub entry is like below.<br><div><div><div>submenu &quot;Xen xen&=
-quot; {<br>menuentry &#39;GNU/Linux, with Xen xen and Linux 3.2.0&#39; --cl=
-ass gnu-linux --class gnu --class os --class xen {<br>=A0=A0=A0 insmod part=
-_msdos<br>
-
-=A0=A0=A0 insmod ext2<br>=A0=A0=A0 set root=3D&#39;(hd0,msdos6)&#39;<br>=A0=
-=A0=A0 search --no-floppy --fs-uuid --set=3Droot cc10bb0a-f7ca-4aea-bbdc-05=
-2e182ed36c<br>=A0=A0=A0 echo=A0=A0=A0 &#39;Loading Xen xen ...&#39;<br>=A0=
-=A0=A0 multiboot=A0=A0=A0 /boot/xen.gz placeholder=A0 <br>
-
-=A0=A0=A0 echo=A0=A0=A0 &#39;Loading Linux 3.2.0 ...&#39;<br>=A0=A0=A0 modu=
-le=A0=A0=A0 /boot/vmlinuz-3.2.0 placeholder root=3D/dev/sda6 ro=A0 <br>}<br=
-><br></div><div>I&#39;m wondering about the system bootup sequence, why &#3=
-9;initrd&#39; is not need here? normally a single linux OS in grub should l=
-ike this:<br>
-
-gnu-linux --class gnu --class os {<br>... <br>=A0=A0=A0 linux /boot/vmlinuz=
--2.6.32-33-generic root=3DUUID=3D5f9bfa20-5574-4c53-98ee-e910b90a79a9 ro qu=
-iet splash<br>=A0=A0=A0 initrd /boot/initrd.img-2.6.32-33-generic<br>}<br><=
-br></div><div>
-
-Q2:<br></div><div>i checked multiboot specification, it told there is a mul=
-tiboot header, but i checked both &#39;xen&#39; and &#39;linux kernel&#39; =
-file with &#39;readelf -e&#39;, there&#39;s nothing about the header, is it=
- right? if that&#39;s true, is this &#39;multiboot&#39; the same with the &=
-#39;multiboot&#39; in the grub entry?<br>
-
-</div><div><br></div><div>=A0=A0=A0 multiboot=A0=A0=A0 /boot/xen.gz placeho=
-lder=A0 <br>=A0=A0=A0 echo=A0=A0=A0 &#39;Loading Linux 3.2.0 ...&#39;<br>=
-=A0=A0=A0 module=A0=A0=A0 /boot/vmlinuz-3.2.0 placeholder root=3D/dev/sda6 =
-ro<br><br>output of kernel:<br># readelf=A0 -e vmlinux <br>
-
-ELF Header:<br>=A0 Magic:=A0=A0 7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 0=
-0 00 <br>=A0 Class:=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=
-=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 ELF64<br>=A0 Data:=A0=A0=A0=A0=A0=A0=A0=A0=
-=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 2&#39;s com=
-plement, little endian<br>=A0 Version:=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=
-=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 1 (current)<br>
-
-=A0 OS/ABI:=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=
-=A0=A0=A0=A0=A0=A0 UNIX - System V<br>=A0 ABI Version:=A0=A0=A0=A0=A0=A0=A0=
-=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 0<br>=A0 Type:=A0=A0=A0=A0=A0=
-=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 EX=
-EC (Executable file)<br>=A0 Machine:=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=
-=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 Advanced Micro Devices X86-64<br>
-
-=A0 Version:=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=
-=A0=A0=A0=A0=A0 0x1<br>=A0 Entry point address:=A0=A0=A0=A0=A0=A0=A0=A0=A0=
-=A0=A0=A0=A0=A0 0x1000000<br>=A0 Start of program headers:=A0=A0=A0=A0=A0=
-=A0=A0=A0=A0 64 (bytes into file)<br>=A0 Start of section headers:=A0=A0=A0=
-=A0=A0=A0=A0=A0=A0 147264472 (bytes into file)<br>
-
-=A0 Flags:=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=
-=A0=A0=A0=A0=A0=A0=A0 0x0<br>=A0 Size of this header:=A0=A0=A0=A0=A0=A0=A0=
-=A0=A0=A0=A0=A0=A0=A0 64 (bytes)<br>=A0 Size of program headers:=A0=A0=A0=
-=A0=A0=A0=A0=A0=A0=A0 56 (bytes)<br>=A0 Number of program headers:=A0=A0=A0=
-=A0=A0=A0=A0=A0 5<br>=A0 Size of section headers:=A0=A0=A0=A0=A0=A0=A0=A0=
-=A0=A0 64 (bytes)<br>
-
-=A0 Number of section headers:=A0=A0=A0=A0=A0=A0=A0=A0 46<br>=A0 Section he=
-ader string table index: 43<br><br><br></div><div>output of xen:<br># reade=
-lf -e=A0 ./xen-4.1.3.build/xen/xen<br>ELF Header:<br>=A0 Magic:=A0=A0 7f 45=
- 4c 46 01 01 01 00 00 00 00 00 00 00 00 00 <br>
-
-=A0 Class:=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=
-=A0=A0=A0=A0=A0=A0=A0 ELF32<br>=A0 Data:=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=
-=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 2&#39;s complement, =
-little endian<br>=A0 Version:=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=
-=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 1 (current)<br>=A0 OS/ABI:=A0=A0=A0=A0=A0=
-=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 UNIX - S=
-ystem V<br>
-
-=A0 ABI Version:=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=
-=A0=A0=A0 0<br>=A0 Type:=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=
-=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 EXEC (Executable file)<br>=A0 Machine:=
-=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=
-=A0 Intel 80386<br>=A0 Version:=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=
-=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 0x1<br>=A0 Entry point address:=A0=A0=
-=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 0x100000<br>
-
-=A0 Start of program headers:=A0=A0=A0=A0=A0=A0=A0=A0=A0 52 (bytes into fil=
-e)<br>=A0 Start of section headers:=A0=A0=A0=A0=A0=A0=A0=A0=A0 1527912 (byt=
-es into file)<br>=A0 Flags:=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=
-=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 0x0<br>=A0 Size of this header:=A0=A0=
-=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 52 (bytes)<br>
-
-=A0 Size of program headers:=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 32 (bytes)<br>=
-=A0 Number of program headers:=A0=A0=A0=A0=A0=A0=A0=A0 1<br>=A0 Size of sec=
-tion headers:=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 40 (bytes)<br>=A0 Number of sec=
-tion headers:=A0=A0=A0=A0=A0=A0=A0=A0 3<br>=A0 Section header string table =
-index: 2<br>
-
-<br></div><div>Can anyone help to answer? any help will be greatly apprecia=
-ted.<br><br></div><div>Regards,<br></div><div>Wei<br></div></div></div></di=
-v>
-</div><br></div></div>
-
---089e013c6c0e91a33204db00c86d--
 
