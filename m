@@ -1,55 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UXsHs-00042s-J4
-	for mharc-grub-devel@gnu.org; Thu, 02 May 2013 08:07:00 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:52606)
+	id 1UXsVJ-00075C-6q
+	for mharc-grub-devel@gnu.org; Thu, 02 May 2013 08:20:53 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:57494)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1UXsHm-0003vS-2F
-	for grub-devel@gnu.org; Thu, 02 May 2013 08:06:58 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1UXsVE-0006yV-Pi
+	for grub-devel@gnu.org; Thu, 02 May 2013 08:20:50 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1UXsHk-0003uN-Pw
-	for grub-devel@gnu.org; Thu, 02 May 2013 08:06:53 -0400
-Received: from mail-ee0-f49.google.com ([74.125.83.49]:37237)
+	(envelope-from <arvidjaar@gmail.com>) id 1UXsVD-0003dt-Dh
+	for grub-devel@gnu.org; Thu, 02 May 2013 08:20:48 -0400
+Received: from mail-lb0-f178.google.com ([209.85.217.178]:37410)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1UXsHk-0003uB-JY
-	for grub-devel@gnu.org; Thu, 02 May 2013 08:06:52 -0400
-Received: by mail-ee0-f49.google.com with SMTP id c41so234424eek.22
-	for <grub-devel@gnu.org>; Thu, 02 May 2013 05:06:51 -0700 (PDT)
+	(envelope-from <arvidjaar@gmail.com>) id 1UXsVD-0003dS-4Q
+	for grub-devel@gnu.org; Thu, 02 May 2013 08:20:47 -0400
+Received: by mail-lb0-f178.google.com with SMTP id x10so452880lbi.9
+	for <grub-devel@gnu.org>; Thu, 02 May 2013 05:20:46 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=x-received:message-id:date:from:user-agent:mime-version:to:subject
-	:references:in-reply-to:x-enigmail-version:content-type;
-	bh=yzVMKq0yTL9Ju2uyTyEbi0PmWhZH2GiQ0/EsQcfs1ec=;
-	b=W+46U6kpiBGDnNxjWj2SGtpcrS4DuM0BjKv5WoBTuouW7glDtPCHUFITArsSnFzOiE
-	7yktvwM+mGYMln5lcf3oT1BmkbIXMdnfAL4b3gG+vmeMRiXOTjCnGzT0WrvlQUYYoBKg
-	zLTiTzoWHgBV8ZCsG/vPGkRynyE7ZObsE3qHyISw0jIyOOQnSS5VFAv/jh2WDhfIv4Vp
-	dLqAW2JbOKucb0YJAJU4+VQYH5sEXcARvh92aJIi3f5YPdZXZE+vNplT+sLJf9XehPGr
-	IyPffnpf9xhqaTE8WVzOMHMTMJOrRINLxyb5SwOvAJuXWlmpyznJ7HR4piEV43yMJ6P8
-	LOyQ==
-X-Received: by 10.15.26.6 with SMTP id m6mr19234472eeu.4.1367496411281;
-	Thu, 02 May 2013 05:06:51 -0700 (PDT)
-Received: from debian.x201.phnet (245-188.1-85.cust.bluewin.ch. [85.1.188.245])
-	by mx.google.com with ESMTPSA id bk42sm9350911eeb.3.2013.05.02.05.06.50
-	for <grub-devel@gnu.org>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Thu, 02 May 2013 05:06:50 -0700 (PDT)
-Message-ID: <518256D0.40107@gmail.com>
-Date: Thu, 02 May 2013 14:06:40 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:10.0.12) Gecko/20130116 Icedove/10.0.12
-MIME-Version: 1.0
+	h=x-received:date:from:to:subject:message-id:in-reply-to:references
+	:x-mailer:mime-version:content-type;
+	bh=u1kSKOB+PEyuDqo5rrGIjcdhQ/KSVDeH+1EYMU6dZZc=;
+	b=E0CKrYUiRSk4l+MyqTdkl4pKpyi6wxzNkx2krgja1/lwNKLc2+Bi/Dp9acsOWfy93g
+	bvq9GRxTaQ8rzTIHjKu4CW4DkT5UVYSPdK9/ieyGZCfl1YoxOIbiJ6SSbDqrGvW1adPV
+	xnnue2LuXIvo+EU5+55MjNW8Qzt/Mn+Abr3IX6yH+nmqyV/mjR7jYetPjBz7UtmHZufN
+	XsLOassHZ7h3OE52vdQwAl02RrET6/30DkMCX4KIQ7Udc6Ughwzozkhjat7jaVYCLEDX
+	xCzCoz000cevj5qmAhaTEpO9T/WBWpDmDCRd58qhosedMSrqNnpljyQlaUGcxiBo7+h/
+	5EMw==
+X-Received: by 10.112.155.99 with SMTP id vv3mr2576679lbb.67.1367497246140;
+	Thu, 02 May 2013 05:20:46 -0700 (PDT)
+Received: from opensuse.site ([94.29.72.160])
+	by mx.google.com with ESMTPSA id t17sm2656019lbd.11.2013.05.02.05.20.45
+	for <grub-devel@gnu.org> (version=SSLv3 cipher=RC4-SHA bits=128/128);
+	Thu, 02 May 2013 05:20:45 -0700 (PDT)
+Date: Thu, 2 May 2013 16:20:41 +0400
+From: Andrey Borzenkov <arvidjaar@gmail.com>
 To: grub-devel@gnu.org
 Subject: Re: [PATCH] define rs_decoder.S and sm712_start.S as nodist header
 	files
+Message-ID: <20130502162041.5e63c621@opensuse.site>
+In-Reply-To: <518256D0.40107@gmail.com>
 References: <1367495553-19655-1-git-send-email-arvidjaar@gmail.com>
-In-Reply-To: <1367495553-19655-1-git-send-email-arvidjaar@gmail.com>
-X-Enigmail-Version: 1.4.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig6DEEC86198A67E783A52025B"
+	<518256D0.40107@gmail.com>
+X-Mailer: Claws Mail 3.9.0 (GTK+ 2.24.14; x86_64-suse-linux-gnu)
+Mime-Version: 1.0
+Content-Type: multipart/signed; micalg=PGP-SHA1;
+	boundary="Sig_/9JZpi9fAvST4mOutSKx180w";
+	protocol="application/pgp-signature"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
-X-Received-From: 74.125.83.49
+X-Received-From: 209.85.217.178
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,37 +59,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 02 May 2013 12:06:59 -0000
+X-List-Received-Date: Thu, 02 May 2013 12:20:50 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig6DEEC86198A67E783A52025B
+--Sig_/9JZpi9fAvST4mOutSKx180w
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On 02.05.2013 13:52, Andrey Borzenkov wrote:
+=D0=92 Thu, 02 May 2013 14:06:40 +0200
+Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=B8=
+=D1=88=D0=B5=D1=82:
 
-> =20
-> -boot/i386/pc/startup_raw.S: $(builddir)/rs_decoder.S
-> -boot/mips/loongson/fwstart.S: $(builddir)/sm712_start.S
-> -
+> On 02.05.2013 13:52, Andrey Borzenkov wrote:
+>=20
+> > =20
+> > -boot/i386/pc/startup_raw.S: $(builddir)/rs_decoder.S
+> > -boot/mips/loongson/fwstart.S: $(builddir)/sm712_start.S
+> > -
+>=20
+> Did you check that after your patch touching rs_decoder.h/sm712_start.h
+> or their respective dependencies triggers relevant rebuild?
+>=20
 
-Did you check that after your patch touching rs_decoder.h/sm712_start.h
-or their respective dependencies triggers relevant rebuild?
+Yes for i386-pc. In both cases lzma_decompress.img is regenerated. I do
+not have MIPS environment to test, unfortunately.
 
-
---------------enig6DEEC86198A67E783A52025B
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+--Sig_/9JZpi9fAvST4mOutSKx180w
+Content-Type: application/pgp-signature; name=signature.asc
+Content-Disposition: attachment; filename=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.12 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+Version: GnuPG v2.0.19 (GNU/Linux)
 
-iF4EAREKAAYFAlGCVtcACgkQNak7dOguQglahQD/ZCwDhyEE0HuDleIH2QWzYNb2
-wj5mjywOuvWukBUPYkQBAIoqC1MBCHYzs1qxSmy8otCUSxY7QpCovbUQmYZMllk3
-=NjzQ
+iEYEARECAAYFAlGCWhsACgkQR6LMutpd94zgQACgnzyosppqjYZ0bSEivdfydTqq
+4IwAoNEalCSe8Lni3LTz4p07fbKywccv
+=KFfs
 -----END PGP SIGNATURE-----
 
---------------enig6DEEC86198A67E783A52025B--
+--Sig_/9JZpi9fAvST4mOutSKx180w--
 
