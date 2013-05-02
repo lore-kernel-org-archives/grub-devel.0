@@ -1,50 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UXxOt-0002mt-Ov
-	for mharc-grub-devel@gnu.org; Thu, 02 May 2013 13:34:35 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:57999)
+	id 1UXz81-0000Qk-Vv
+	for mharc-grub-devel@gnu.org; Thu, 02 May 2013 15:25:17 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:55991)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1UXxOp-0002k9-8X
-	for grub-devel@gnu.org; Thu, 02 May 2013 13:34:34 -0400
+	(envelope-from <phcoder@gmail.com>) id 1UXz7z-0000MR-KW
+	for grub-devel@gnu.org; Thu, 02 May 2013 15:25:16 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1UXxOi-0002H7-6h
-	for grub-devel@gnu.org; Thu, 02 May 2013 13:34:31 -0400
-Received: from mail-ea0-x22a.google.com ([2a00:1450:4013:c01::22a]:56866)
+	(envelope-from <phcoder@gmail.com>) id 1UXz7y-0004qb-O4
+	for grub-devel@gnu.org; Thu, 02 May 2013 15:25:15 -0400
+Received: from mail-ee0-f47.google.com ([74.125.83.47]:43038)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1UXxOi-0002Gp-0C
-	for grub-devel@gnu.org; Thu, 02 May 2013 13:34:24 -0400
-Received: by mail-ea0-f170.google.com with SMTP id z7so389363eaf.1
-	for <grub-devel@gnu.org>; Thu, 02 May 2013 10:34:23 -0700 (PDT)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=google.com; s=20120113;
-	h=x-received:date:from:to:subject:message-id:mime-version
-	:content-type:content-disposition:user-agent:x-gm-message-state;
-	bh=MesapuV7TvIy+CfwCepIzTxr+qQtsJTiT2KFgLBd0tY=;
-	b=Jd+7XP9gzCQlK0oUykVDja30pnT/Ry0Je9nnRWaQchJkXf2D42M7K/w0iO5/0D83Ea
-	cOObk17LDhtQ0UCx61DbutVvDckjk5OGaUQTHhgQ8Yg2PAN7+gWL68fu2DSSTLoaM5G8
-	vifaEeSNcuApXnHdS+a1V0UvYkggwBc7OXmlip3tDkJsTqbZa583B7Il1hRYXYIEQNP/
-	lSjnXC+5xQGTqHawxJjyAz7KkbN6dC7zu18KbBUbax5s311e9iSgcru5+9Hzrn87Yija
-	cSfRxS6FHo0AH5iprQILCcHJWKDcYg5k+R/NjhqZd13cb3FI0bWzvQTPWE1D3AqUrqcp
-	k3rA==
-X-Received: by 10.14.38.198 with SMTP id a46mr22077716eeb.11.1367516062770;
-	Thu, 02 May 2013 10:34:22 -0700 (PDT)
-Received: from rocoto.smurfnet.nu ([2001:4b98:dc0:41:216:3eff:fea7:75f3])
+	(envelope-from <phcoder@gmail.com>) id 1UXz7y-0004qQ-Ix
+	for grub-devel@gnu.org; Thu, 02 May 2013 15:25:14 -0400
+Received: by mail-ee0-f47.google.com with SMTP id b47so446710eek.34
+	for <grub-devel@gnu.org>; Thu, 02 May 2013 12:25:13 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=x-received:message-id:date:from:user-agent:mime-version:to:subject
+	:references:in-reply-to:x-enigmail-version:content-type;
+	bh=bMW6b4t408ca9tn38GkEer8+7+kYDFS1fEucucFoGa8=;
+	b=WZLuwX2IoGt8aYrWsaO1punyvI5N9YbulNnwDxIT0NM/9jqotVhXOXp5ywVJwMO+Xa
+	x4lxM92WZoZ1+epbxlhC0KoIaEX3xs1WcikylVMu4FdfJ+WTTSLAqAPA+ZjPEUtuCrs0
+	lmSN5mKz6AzAgGQVzz3ysABrFlDxP/8xNDCSK11Zx16Dt741JRwz31xelPH4HY9RMmjL
+	o8TlKoMNgd1bGpPfrCRxVFGDcwT1eHk/ZOVBELZ2O/aG3lIQWJ/UcD7rpOI8ZUryRSMh
+	kh66pFgqU15JhNbMLrWbJ01ZNi9aThUGPvfEhzmRaeatT05ILVz+F4uRmXOBzIb9iuhu
+	v+tw==
+X-Received: by 10.15.27.195 with SMTP id p43mr23044399eeu.8.1367522713899;
+	Thu, 02 May 2013 12:25:13 -0700 (PDT)
+Received: from debian.x201.phnet (245-188.1-85.cust.bluewin.ch. [85.1.188.245])
 	by mx.google.com with ESMTPSA id
-	bk42sm11073620eeb.3.2013.05.02.10.34.21 for <grub-devel@gnu.org>
-	(version=TLSv1 cipher=RC4-SHA bits=128/128);
-	Thu, 02 May 2013 10:34:22 -0700 (PDT)
-Date: Thu, 2 May 2013 17:34:54 +0000
-From: Leif Lindholm <leif.lindholm@linaro.org>
-To: grub-devel@gnu.org
-Subject: [PATCH] ARM U-Boot heap updates
-Message-ID: <20130502173454.GD28516@rocoto.smurfnet.nu>
+	bn53sm11560344eeb.7.2013.05.02.12.25.12 for <grub-devel@gnu.org>
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Thu, 02 May 2013 12:25:12 -0700 (PDT)
+Message-ID: <5182BD97.4010409@gmail.com>
+Date: Thu, 02 May 2013 21:25:11 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:10.0.12) Gecko/20130116 Icedove/10.0.12
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="CblX+4bnyfN0pR09"
-Content-Disposition: inline
-User-Agent: Mutt/1.5.20 (2009-06-14)
-X-Gm-Message-State: ALoCoQn2Iaoh9teL1rB/a5Tu2JfpB2ld8XNq24pBxeoLOe8MgDxs+/47BI/cPGVh4Z51POhyEW31
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4013:c01::22a
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH 3/7] Initial support for U-Boot platforms
+References: <CAF7UmSxMHnoT6fy7bMoAMxJVta=es2Ona_CfYOghncONg_dA4g@mail.gmail.com>
+	<5158EC3B.8050504@gmail.com>
+In-Reply-To: <5158EC3B.8050504@gmail.com>
+X-Enigmail-Version: 1.4.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig2E73131555C3105DABAEAEB9"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 74.125.83.47
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -57,87 +62,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 02 May 2013 17:34:34 -0000
+X-List-Received-Date: Thu, 02 May 2013 19:25:16 -0000
+
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig2E73131555C3105DABAEAEB9
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+On 01.04.2013 04:08, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
+
+> GRUB_ERR_IO, not GRUB_ERR_INVALID_COMMAND. Perhaps it would be a good
+> thing to skip compiling all datetime users on uboot by defining a group=
+
+> "datetime"
+
+After thinking, skipping compiling is probably not a good idea as it
+will single-out U-boot even more.
 
 
---CblX+4bnyfN0pR09
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+--------------enig2E73131555C3105DABAEAEB9
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
-Again, patch is against http://bzr.savannah.gnu.org/r/grub/branches/arm 
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.12 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-- Increases heap size to 8MB.
-- Moves heap from after the stack in memory to before the stack,
-  in order to be able to grow into the modules region post load.
+iF4EAREKAAYFAlGCvZcACgkQNak7dOguQgkWngD6A0TRGlFot4nfBKFdLNF8KGzj
+Tr36IryFdpjyRAsHQkUA/3NzqbbBftnDCKLCJH26644EJkECdF/rCawkv9qkt2/O
+=Y0Pd
+-----END PGP SIGNATURE-----
 
---CblX+4bnyfN0pR09
-Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="arm-uboot-heap-updates.patch"
-
-=== modified file 'grub-core/kern/arm/uboot/startup.S'
---- grub-core/kern/arm/uboot/startup.S	2013-04-28 22:14:05 +0000
-+++ grub-core/kern/arm/uboot/startup.S	2013-04-28 23:46:37 +0000
-@@ -43,8 +43,8 @@
-  *              Any part of the module blob that extends beyond _end.
-  * <modules>:
-  *              Loadable modules, post relocation.
-+ * <heap>:
-  * <stack>:     
-- * <heap>:
-  */
- 	
- 	.text
-@@ -85,10 +85,12 @@
- 	subs	r2, #4				@ remaining -= 4
- 	bne	1b				@ while remaining != 0
- 	
--	@ Set up a new stack, beyond the end of copied modules.
-+	@ Set up a new stack, beyond the end of heap.
-+	ldr	r2, =GRUB_KERNEL_MACHINE_HEAP_SIZE
- 	ldr	r3, =GRUB_KERNEL_MACHINE_STACK_SIZE
--	add	r3, r1, r3	@ Place stack beyond end of modules
--	and	sp, r3, #~0x7	@ Ensure 8-byte alignment
-+	add	r3, r3, r2
-+	add	r3, r1, r3	@ Place stack beyond end of heap
-+	bic	sp, r3, #0x7	@ Ensure 8-byte alignment
- 
- 	@ Since we _are_ the C run-time, we need to manually zero the BSS
- 	@ region before continuing
-
-=== modified file 'grub-core/kern/uboot/hw.c'
---- grub-core/kern/uboot/hw.c	2013-04-28 22:14:05 +0000
-+++ grub-core/kern/uboot/hw.c	2013-04-28 23:59:16 +0000
-@@ -33,15 +33,14 @@
-  * grub_uboot_probe_memory():
-  *   Queries U-Boot for available memory regions.
-  *
-- *   Sets up heap near the image in memory and sets up "start_of_ram".
-+ *   Sets up heap beyond the modules area in memory and sets up "start_of_ram".
-  */
- void
- grub_uboot_mm_init (void)
- {
-   struct sys_info *si = grub_uboot_get_sys_info ();
- 
--  grub_mm_init_region ((void *) (grub_modules_get_end ()
--				 + GRUB_KERNEL_MACHINE_STACK_SIZE),
-+  grub_mm_init_region ((void *) grub_modules_get_end (),
- 		       GRUB_KERNEL_MACHINE_HEAP_SIZE);
- 
-   if (si && (si->mr_no != 0))
-
-=== modified file 'include/grub/arm/uboot/kernel.h'
---- include/grub/arm/uboot/kernel.h	2013-04-07 00:41:07 +0000
-+++ include/grub/arm/uboot/kernel.h	2013-04-28 23:41:37 +0000
-@@ -27,6 +27,6 @@
- #endif /* ! ASM_FILE */
- 
- #define GRUB_KERNEL_MACHINE_STACK_SIZE 0x40000
--#define GRUB_KERNEL_MACHINE_HEAP_SIZE  (grub_size_t) (2 * 1024 * 1024)
-+#define GRUB_KERNEL_MACHINE_HEAP_SIZE  (8 * 1024 * 1024)
- 
- #endif /* ! GRUB_KERNEL_MACHINE_HEADER */
-
-
---CblX+4bnyfN0pR09--
+--------------enig2E73131555C3105DABAEAEB9--
 
