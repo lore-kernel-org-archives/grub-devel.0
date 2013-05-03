@@ -1,52 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UY87e-0007JJ-Ca
-	for mharc-grub-devel@gnu.org; Fri, 03 May 2013 01:01:30 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:37456)
+	id 1UYEUw-0002Ud-2q
+	for mharc-grub-devel@gnu.org; Fri, 03 May 2013 07:49:58 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:40232)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1UY87b-0007IJ-K7
-	for grub-devel@gnu.org; Fri, 03 May 2013 01:01:29 -0400
+	(envelope-from <phcoder@gmail.com>) id 1UYEUo-0002Sw-Jp
+	for grub-devel@gnu.org; Fri, 03 May 2013 07:49:55 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1UY87a-0001tA-M9
-	for grub-devel@gnu.org; Fri, 03 May 2013 01:01:27 -0400
-Received: from mail-la0-x22c.google.com ([2a00:1450:4010:c03::22c]:41705)
+	(envelope-from <phcoder@gmail.com>) id 1UYEUk-00007F-0c
+	for grub-devel@gnu.org; Fri, 03 May 2013 07:49:50 -0400
+Received: from mail-ea0-x232.google.com ([2a00:1450:4013:c01::232]:52202)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1UY87a-0001t5-F4
-	for grub-devel@gnu.org; Fri, 03 May 2013 01:01:26 -0400
-Received: by mail-la0-f44.google.com with SMTP id ed20so1200397lab.3
-	for <grub-devel@gnu.org>; Thu, 02 May 2013 22:01:25 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1UYEUj-000071-QY
+	for grub-devel@gnu.org; Fri, 03 May 2013 07:49:45 -0400
+Received: by mail-ea0-f178.google.com with SMTP id m14so732921eaj.9
+	for <grub-devel@gnu.org>; Fri, 03 May 2013 04:49:44 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=x-received:date:from:to:cc:subject:message-id:in-reply-to
-	:references:x-mailer:mime-version:content-type
-	:content-transfer-encoding;
-	bh=0wF7FkgKwwbtqu+nHhwaFdHkX3avSHn8WTcMC9cfk9c=;
-	b=ee9d8XKlotDlOp4g3xNeD6UGqZB8NEQQF7Z+JLcDdRPFSwjr0vKfU3q0ERFY6kW3mg
-	R54vuKH7RmJMAKc4xxgdGHloGYl26dEZcBi2tCvDaKlxH+Z3X8/nLEqV6E8II2rYGq3Y
-	qDgueYryHwYkGlrj1B6o2fNYIWHHNyK7X2gd4XNcrF2/9gg7KkP4iqZUhHIXdyXkG8y+
-	/Bjdg2Dn/jdcBYSF8DhhhMNu2aCWS5SUcOpy1rpIz2GfDBTC5236+rYzoZr5wNsJEJ0N
-	VMExTlU6x14bMUafMpkIDwMaSaY/VrLt2qNdkkXs8JA+AsbnYwQ2k3WVWSYS3mYwM8HG
-	Mktw==
-X-Received: by 10.152.21.74 with SMTP id t10mr3565133lae.52.1367557285303;
-	Thu, 02 May 2013 22:01:25 -0700 (PDT)
-Received: from opensuse.site ([94.29.72.160])
-	by mx.google.com with ESMTPSA id w9sm3615151lbe.6.2013.05.02.22.01.24
+	h=x-received:message-id:date:from:user-agent:mime-version:to:subject
+	:x-enigmail-version:content-type;
+	bh=jvZ/txbxVxSbtXhIjISg/WMmQrP2vt8/y3LsdjOouow=;
+	b=uBmILuQ2WNMtFV8AOnuTLYOwUkG4/leRc3MeOPXb1B/40OFghxoxFC55lIUiWj1HXl
+	uLFZkRwe7EHrwVP1Js+AI6Tt+Qgy9hjhfcMxl/VvIZz09XoSueMKa+/3DQXC6TdWXqT2
+	4tXG5fcaFCMxltFVo7+g7eKaAiX1ClkF7wn2pMMRbaimUDeG+mpRveyt22qVKJQ8Wl0e
+	zM8s4y7gCZEk9zxrg/cBVBuVrk20Fe4WamhJgxrMjydxhC92ry9V4bnuA0gYEUuC7N8j
+	yjvq9tPgWDqS610+0qRD5QJaJqfSFdABllbVc3rtmkyd5exAXZV+3KX5PwEbXvcgu8+6
+	17dQ==
+X-Received: by 10.15.23.133 with SMTP id h5mr8186674eeu.12.1367581784935;
+	Fri, 03 May 2013 04:49:44 -0700 (PDT)
+Received: from debian.x201.phnet (245-188.1-85.cust.bluewin.ch. [85.1.188.245])
+	by mx.google.com with ESMTPSA id w43sm8898453eeg.14.2013.05.03.04.49.43
 	for <multiple recipients>
-	(version=SSLv3 cipher=RC4-SHA bits=128/128);
-	Thu, 02 May 2013 22:01:24 -0700 (PDT)
-Date: Fri, 3 May 2013 09:01:23 +0400
-From: Andrey Borzenkov <arvidjaar@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: GRUB and the risk of block list corruption in extX
-Message-ID: <20130503090123.3b1f3c4d@opensuse.site>
-In-Reply-To: <51138645.4050405@ts.fujitsu.com>
-References: <51138645.4050405@ts.fujitsu.com>
-X-Mailer: Claws Mail 3.9.0 (GTK+ 2.24.14; x86_64-suse-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=KOI8-R
-Content-Transfer-Encoding: 8bit
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Fri, 03 May 2013 04:49:44 -0700 (PDT)
+Message-ID: <5183A44E.3070102@gmail.com>
+Date: Fri, 03 May 2013 13:49:34 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:10.0.12) Gecko/20130116 Icedove/10.0.12
+MIME-Version: 1.0
+To: Leif Lindholm <leif.lindholm@linaro.org>, 
+	The development of GRUB 2 <grub-devel@gnu.org>, tim.lists@majoroak.f2s.com
+Subject: RISC OS port
+X-Enigmail-Version: 1.4.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enigB3561DDE7FFB5794BCE9E61F"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::22c
-Cc: martin.wilck@ts.fujitsu.com
+X-Received-From: 2a00:1450:4013:c01::232
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -59,30 +60,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 03 May 2013 05:01:29 -0000
+X-List-Received-Date: Fri, 03 May 2013 11:49:55 -0000
 
-В Thu, 07 Feb 2013 11:47:33 +0100
-Martin Wilck <martin.wilck@ts.fujitsu.com> пишет:
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enigB3561DDE7FFB5794BCE9E61F
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-> Hello,
-> 
-> this is a question about the long-running topic of installing GRUB in
-> partitions or partitionless disks.
-> 
+Hello, all. When writing tests for GRUB I've noticed that 'acorn'
+partition table wasn't testes at all, digging deeper I found out that it
+was part of RISC OS port proposed by Timothy Baldwin in 2005. I haven't
+looked through complete port yet but what is its target machine and
+would there be benefits of resurecting those patches on top of current
+ARM patches?
 
-Here is example how using filesystem blocklists may lead to unbootable
-system without any extX corruption involved.
 
-- user sets up multiboot system with Windows as primary bootloader
-- standard technique to add Linux loaders has always been - copy
-  partition boot sector and "launch" it from Windows loader
-- user copies Linux partition boot sector which points to core.imng
-  absolute disk position
-- user updates grub in Linux. core.img is rewritten and its position
-  changes
-- next time user tries to boot Linux (s)he gets blinking cursor
+--------------enigB3561DDE7FFB5794BCE9E61F
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
-So *any* third party bootloader that relies on being able to
-"chainload" *copy* of boot sector will give you the same issue.
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.12 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
+iF4EAREKAAYFAlGDpFYACgkQNak7dOguQglqKAD+OB8SGy4+Oss2NmoBw6yiubcm
+Pij3Woq46GxgtEM3l2oA+gMmokGPNan1FOC11Q3W+/+qchdyutAsgURB6vXWjvOE
+=Cc25
+-----END PGP SIGNATURE-----
+
+--------------enigB3561DDE7FFB5794BCE9E61F--
 
