@@ -1,55 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UYFBq-0006jJ-Qb
-	for mharc-grub-devel@gnu.org; Fri, 03 May 2013 08:34:18 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:51508)
+	id 1UYKKi-0007iS-Sz
+	for mharc-grub-devel@gnu.org; Fri, 03 May 2013 14:03:48 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:47239)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1UYFBo-0006ir-1E
-	for grub-devel@gnu.org; Fri, 03 May 2013 08:34:17 -0400
+	(envelope-from <martin.wilck@ts.fujitsu.com>) id 1UYBFu-0004Ox-Dl
+	for grub-devel@gnu.org; Fri, 03 May 2013 04:22:18 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1UYFBm-0006ib-LH
-	for grub-devel@gnu.org; Fri, 03 May 2013 08:34:15 -0400
-Received: from mail-ee0-f45.google.com ([74.125.83.45]:35888)
+	(envelope-from <martin.wilck@ts.fujitsu.com>) id 1UYBFr-0001gO-CB
+	for grub-devel@gnu.org; Fri, 03 May 2013 04:22:14 -0400
+Received: from dgate10.ts.fujitsu.com ([80.70.172.49]:4199)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1UYFBm-0006i8-ER
-	for grub-devel@gnu.org; Fri, 03 May 2013 08:34:14 -0400
-Received: by mail-ee0-f45.google.com with SMTP id l10so731742eei.18
-	for <grub-devel@gnu.org>; Fri, 03 May 2013 05:34:13 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=x-received:message-id:date:from:user-agent:mime-version:to:cc
-	:subject:references:in-reply-to:x-enigmail-version:content-type;
-	bh=4dQ0KfUj7XJuyA3hfDks4XzfZapiaHrZKnY+RooMByw=;
-	b=EpQOGdMWhIZEf/CGFR101UFrJcIyORtNwmNmtulsiOgTD4LdwMY2d0HbxWvPAMG1vN
-	nYGDgMJUA5rKHgO4GJJ6uw3HoQ+X2rkKZnv8u3xImlipp56dAC55LfZgIPcglWWUin2g
-	W8//R2TfCaOfVFyBkmRSr5oHLMDRufbHnhopdlc+TK2XA5g4gwCJ0Av+yFBZLxtSNZ6v
-	0CQjCQgzr67XUoehlh34fHAH1mFEPasO7IH88sldYhuevDYKpNmSRIwGUqSY+ZF7A3Bh
-	0NaDZYcWCjizTY/OlCzQ5j1u4eALg5EWI7Ij8Ihaf9L4jrz1Z89md+fA9dYBSgHeeE4V
-	I3FA==
-X-Received: by 10.15.36.2 with SMTP id h2mr31255803eev.2.1367584453508;
-	Fri, 03 May 2013 05:34:13 -0700 (PDT)
-Received: from debian.x201.phnet (245-188.1-85.cust.bluewin.ch. [85.1.188.245])
-	by mx.google.com with ESMTPSA id
-	bk42sm15662534eeb.3.2013.05.03.05.34.12 for <multiple recipients>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Fri, 03 May 2013 05:34:12 -0700 (PDT)
-Message-ID: <5183AEC3.50408@gmail.com>
-Date: Fri, 03 May 2013 14:34:11 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
+	(envelope-from <martin.wilck@ts.fujitsu.com>) id 1UYBFr-0001fn-13
+	for grub-devel@gnu.org; Fri, 03 May 2013 04:22:11 -0400
+DomainKey-Signature: s=s1536a; d=ts.fujitsu.com; c=nofws; q=dns;
+	h=X-SBRSScore:X-IronPort-AV:Received:X-IronPort-AV:
+	Received:Message-ID:Date:From:Organization:User-Agent:
+	MIME-Version:To:CC:Subject:References:In-Reply-To:
+	X-Enigmail-Version:Content-Type:Content-Transfer-Encoding;
+	b=ftvwLePfathzlqNLL10Z7LIGQi5hyRfJ9982HCKngeg49lWc9Te+3/nE
+	udJfIfxAThYBi5aBEjhz7EOjaESa8rnzHFrObX/Qx7JE0emOOMLER4kgc
+	9v2h2lauq2j9ZKBsvioz1t/pRcu/s4V2pWVpfkqMHXC7H5UQMhR5yizSd
+	l2OIejFox8CcqTBziO3N4gz0HDNN+DvyjR8IeiQkVkAaWSb8jBgdCfDA+
+	uaVUfxja0kByrTH+hzKdaVFdWfGI9;
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
+	d=ts.fujitsu.com; i=@ts.fujitsu.com; q=dns/txt;
+	s=s1536b; t=1367569331; x=1399105331;
+	h=message-id:date:from:mime-version:to:cc:subject:
+	references:in-reply-to:content-transfer-encoding;
+	bh=rQn5IRLN/O1S8YZZZ8afytYnsaR6VbdWwAFpKe9ztSs=;
+	b=bV5R+CbF5HK3of5zU7jng3C8+tPYTxhGyJsuNJQoCXP1kU2FSJgJLw9d
+	3lfUv2a51xTmkpDiU1QGuA9UpTwY/wyfljR33RT1J2HlfazBllP6M3dCu
+	r0x9UJdszP3nqF3Az4V9CRbI9JgQXpCrhVWygwRGaAN1ANMzcBtErt5GE
+	NsjXAg70EHDQWZL0GxCBYxBb9QtUyBvRHo/oFS5BRmH+a0TY1qDsOLP25
+	N7oG6FZFHxLnE5+mUE4TzRPamtrMS;
+X-SBRSScore: None
+X-IronPort-AV: E=Sophos;i="4.87,602,1363129200"; d="scan'208";a="145270514"
+Received: from unknown (HELO abgdate50u.abg.fsc.net) ([172.25.138.66])
+	by dgate10u.abg.fsc.net with ESMTP; 03 May 2013 10:21:55 +0200
+X-IronPort-AV: E=Sophos;i="4.87,602,1363129200"; 
+   d="scan'208";a="9771260"
+Received: from unknown (HELO cooper.psw.pdbps.fsc.net) ([172.25.253.64])
+	by abgdate50u.abg.fsc.net with ESMTP; 03 May 2013 10:21:55 +0200
+Message-ID: <518373A2.1030300@ts.fujitsu.com>
+Date: Fri, 03 May 2013 10:21:54 +0200
+From: Martin Wilck <martin.wilck@ts.fujitsu.com>
+Organization: Fujitsu Technology Solutions
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:10.0.12) Gecko/20130116 Icedove/10.0.12
+	rv:17.0) Gecko/20130402 Thunderbird/17.0.5
 MIME-Version: 1.0
-To: Leif Lindholm <leif.lindholm@linaro.org>
-Subject: Re: ARM branch
-References: <51684561.1040002@gmail.com>
-	<20130501183258.GB28516@rocoto.smurfnet.nu>
-In-Reply-To: <20130501183258.GB28516@rocoto.smurfnet.nu>
-X-Enigmail-Version: 1.4.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig19D33F3408770FA266E14C06"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-	[fuzzy]
-X-Received-From: 74.125.83.45
+To: Andrey Borzenkov <arvidjaar@gmail.com>
+Subject: Re: GRUB and the risk of block list corruption in extX
+References: <51138645.4050405@ts.fujitsu.com>
+	<20130503090123.3b1f3c4d@opensuse.site>
+In-Reply-To: <20130503090123.3b1f3c4d@opensuse.site>
+X-Enigmail-Version: 1.5.1
+Content-Type: text/plain; charset=ISO-8859-15
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 80.70.172.49
+X-Mailman-Approved-At: Fri, 03 May 2013 14:03:47 -0400
 Cc: The development of GNU GRUB <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
@@ -63,50 +73,53 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 03 May 2013 12:34:17 -0000
+X-List-Received-Date: Fri, 03 May 2013 08:22:18 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig19D33F3408770FA266E14C06
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Andrey,
 
-On 01.05.2013 20:32, Leif Lindholm wrote:
+> Here is example how using filesystem blocklists may lead to unbootable
+> system without any extX corruption involved.
+> 
+> - user sets up multiboot system with Windows as primary bootloader
+> - standard technique to add Linux loaders has always been - copy
+>   partition boot sector and "launch" it from Windows loader
+> - user copies Linux partition boot sector which points to core.imng
+>   absolute disk position
+> - user updates grub in Linux. core.img is rewritten and its position
+>   changes
+> - next time user tries to boot Linux (s)he gets blinking cursor
+> 
+> So *any* third party bootloader that relies on being able to
+> "chainload" *copy* of boot sector will give you the same issue.
 
-> On Fri, Apr 12, 2013 at 07:33:21PM +0200, Vladimir '=CF=86-coder/phcode=
-r' Serbinenko wrote:
->> > Hello, all. I've uploaded Leif's and my ARM code to
->> > http://bzr.savannah.gnu.org/lh/grub/branches/arm/changes. Francesco'=
-s
->> > code will be added as well once his papers are done. The only dirty =
-part
->> > for Raspberry pi that I didn't upload is:
-> I have attached a patch (against this branch) that contains build
-> system fixes and changes to the assembly files in order to permit the=20
-> same target-platform combination to build correctly on both ARMv6 and
-> ARMv7, with no special options required.
->=20
-> It does also revert the removal of uboot_get_real_bss_start, since
-> this causes GRUB to fail even reaching "Welcome to GRUB!" on my
-> Trimslice. It may not be the best solution, but it is in there for a
-> reason.
+I understand. It's generally understood that updating core.img without
+updating the boot sector is a bad idea. In this particular case updating
+the boot sector is not enough because the copy needs to be updated, too.
 
-Why was this revert necessary? The C code and asm code seem to mirror
-each other
+The background for my question was a different scenario, with a
+chainload-capable boot loader in the MBR and secondary boot loaders in
+partition boot sectors. It is that scenario that the new anaconda
+installer doesn't support any more, and the major argument from the
+Fedora devs for this (apart from sparing dev and QA resources) was the
+warning emitted by GRUB when users try to install using block lists.
 
+I am still convinced that the risk of boot loader corruption in that
+scenario is extremely low.
 
---------------enig19D33F3408770FA266E14C06
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+Martin
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.12 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+-- 
+Dr. Martin Wilck
+PRIMERGY System Software Engineer
+x86 Server Engineering
 
-iF4EAREKAAYFAlGDrsMACgkQNak7dOguQgn2egEApSmOedymvpyvoF1SJq54aK7b
-mqKoG0klHEUS+l5RAP0BAJUoI2T9va+8AdfrL/i8fS2J3/bpe0Y97vVQVx9xeII8
-=g5gV
------END PGP SIGNATURE-----
-
---------------enig19D33F3408770FA266E14C06--
+FUJITSU
+Fujitsu Technology Solutions GmbH
+Heinz-Nixdorf-Ring 1
+33106 Paderborn, Germany
+Phone:			++49 5251 525 2796
+Fax:			++49 5251 525 2820
+Email:			martin.wilck@ts.fujitsu.com
+Internet:		http://ts.fujitsu.com
+Company Details:	http://ts.fujitsu.com/imprint
 
