@@ -1,57 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UYkn8-0001il-KP
-	for mharc-grub-devel@gnu.org; Sat, 04 May 2013 18:18:54 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:45093)
+	id 1UYlPO-00070d-8P
+	for mharc-grub-devel@gnu.org; Sat, 04 May 2013 18:58:26 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:51945)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1UYkn5-0001iE-F7
-	for grub-devel@gnu.org; Sat, 04 May 2013 18:18:52 -0400
+	(envelope-from <phcoder@gmail.com>) id 1UYlPL-00070U-5r
+	for grub-devel@gnu.org; Sat, 04 May 2013 18:58:25 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1UYkn4-0003YZ-17
-	for grub-devel@gnu.org; Sat, 04 May 2013 18:18:51 -0400
-Received: from mail-ee0-f42.google.com ([74.125.83.42]:39604)
+	(envelope-from <phcoder@gmail.com>) id 1UYlPK-0006XM-4H
+	for grub-devel@gnu.org; Sat, 04 May 2013 18:58:23 -0400
+Received: from mail-ea0-x22c.google.com ([2a00:1450:4013:c01::22c]:48963)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1UYkn3-0003YV-OO
-	for grub-devel@gnu.org; Sat, 04 May 2013 18:18:49 -0400
-Received: by mail-ee0-f42.google.com with SMTP id c13so1207811eek.1
-	for <grub-devel@gnu.org>; Sat, 04 May 2013 15:18:49 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1UYlPJ-0006XH-UG
+	for grub-devel@gnu.org; Sat, 04 May 2013 18:58:22 -0400
+Received: by mail-ea0-f172.google.com with SMTP id r16so1199140ead.17
+	for <grub-devel@gnu.org>; Sat, 04 May 2013 15:58:21 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=x-received:message-id:date:from:user-agent:mime-version:to:subject
 	:references:in-reply-to:x-enigmail-version:content-type;
-	bh=CQWRNAVwLU6xciti0JPN+aTJ9prU5QT4rn+MJ0Tz1Y4=;
-	b=ZD5+kBHijncc0wlu1RyGKIv7cRACbw4cGS3FNil9B18Z+3/w5GUZZBCX7fwg3GxPHm
-	GSFQUDALEJzyr3j2HeD5HmlcQ1GOEctou594vHTL700XqNqxUF/u9EFCYjpZFrpR0faY
-	tMRSSvZlfSnDahWMcvVc8OxJwiTJjeEz1H+FPAm2mhyWRmKIuYJtOEYM7DkM/jx7wnP4
-	2RWB5xLOmFRcgGtUANkT1KigC4ZygcOVkL7kOhf4R7H4/xOi+4g4oFGCcQQX7YUv3n79
-	JDFjcWBWoVc3TEfQLAkUUX98TKOe2DCEeXIZ1Vp0aJ4m9emQowWtf3juhWswxLVP36mR
-	ZnJA==
-X-Received: by 10.15.33.195 with SMTP id c43mr4191912eev.2.1367705929002;
-	Sat, 04 May 2013 15:18:49 -0700 (PDT)
+	bh=AztZunaUgi4Z8PNkYB+fdCJ0tq695HfpsbT6oPnwgOM=;
+	b=0ykmYtezFQs+yGt6UVuoJfG4XRFjxb3CgDNtHQ7g7MPY4pC9dtoNt7VmfjN+LO76my
+	P0cok87p5F426KGZlBJXZuOtMN3tY0iyXKTGSBhTWwXGiUrc23mrTWCpbzEhR/eBkfNy
+	i0cTMc6cDnUczhfL1PcGmwnM/Wt+KraYVyIAb6OhMNjpeX53rLavTOX0sQIaNf9YOgpQ
+	YH0rB78cVEP1kOrc72QJRCDhKnCsF1fJfpwSHiVLvYdhb3fV4uPi7lD4um8ff+o+8aP9
+	Joe1VA4ooxHMC55tY0Vu1wypTnmRBiuqEL0CEww60lRjLgdWgC26n4bi1A5lWQ66Gjwt
+	DB6g==
+X-Received: by 10.14.115.131 with SMTP id e3mr45171569eeh.43.1367708301026;
+	Sat, 04 May 2013 15:58:21 -0700 (PDT)
 Received: from debian.x201.phnet (245-188.1-85.cust.bluewin.ch. [85.1.188.245])
-	by mx.google.com with ESMTPSA id e2sm12971821eem.16.2013.05.04.15.18.47
-	for <grub-devel@gnu.org>
+	by mx.google.com with ESMTPSA id
+	bn53sm24198615eeb.7.2013.05.04.15.58.19 for <multiple recipients>
 	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Sat, 04 May 2013 15:18:48 -0700 (PDT)
-Message-ID: <51858946.9030401@gmail.com>
-Date: Sun, 05 May 2013 00:18:46 +0200
+	Sat, 04 May 2013 15:58:20 -0700 (PDT)
+Message-ID: <5185928A.9060905@gmail.com>
+Date: Sun, 05 May 2013 00:58:18 +0200
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
 	rv:10.0.12) Gecko/20130116 Icedove/10.0.12
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Subject: Re: [PATCH] reimplement grub-reboot to nor depend on
-	GRUB_DEFAULT=saved
-References: <1359536919-25986-1-git-send-email-arvidjaar@gmail.com>
-	<51607CEF.2030408@gmail.com>
-	<20130407143439.6675fd5a@opensuse.site>
-In-Reply-To: <20130407143439.6675fd5a@opensuse.site>
+To: grub-devel@gnu.org, Massimo Maggi <me@massimo-maggi.eu>
+Subject: Re: [PATCH 1/5] Fix reporting of RAIDZ vdevs in zfsinfo
+References: <cover.1359973957.git.me@massimo-maggi.eu>
+	<510F96B1.6080509@massimo-maggi.eu>
+In-Reply-To: <510F96B1.6080509@massimo-maggi.eu>
 X-Enigmail-Version: 1.4.1
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="------------enigC48D01F0261B920965E9D5EB"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-	[fuzzy]
-X-Received-From: 74.125.83.42
+	boundary="------------enig9E7A290F533BE1670DF5FE96"
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4013:c01::22c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -64,163 +62,78 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 04 May 2013 22:18:53 -0000
+X-List-Received-Date: Sat, 04 May 2013 22:58:25 -0000
 
 This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigC48D01F0261B920965E9D5EB
+--------------enig9E7A290F533BE1670DF5FE96
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-Go ahead.
-On 07.04.2013 12:34, Andrey Borzenkov wrote:
+The patches look ok. The patches it's based on look like original work.
+However your patches are corrupted by your mailer beyond recovery. Can
+you resend them as attachements with changelog mentionning the origin?
 
-> =D0=92 Sat, 06 Apr 2013 21:52:15 +0200
-> Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=
-=B8=D1=88=D0=B5=D1=82:
->=20
->> On 30.01.2013 10:08, Andrey Borzenkov wrote:
->>
->>> +   savenev next_entry
->>> +   savenev next_entry
->>
->> Have you actually tested this patch? This is not a correct comand name=
-=2E
->>
->=20
-> Not really; it was more a question "would this even be considered".
->=20
-> Here is updated patch which I actually did test :)
->=20
-> From: Andrey Borzenkov <arvidjaar@gmail.com>
-> Subject: [PATCH] reimplement grub-reboot to nor depend on GRUB_DEFAULT=3D=
-saved
-> To: grub-devel@gnu.org
->=20
-> Use separate environment variable next_entry to indicate one time
-> boot entry. CMOS button still takes precedent. It makes grub-reboot
-> usable also when GRUB_DEFAULT is set to explicit value.
->=20
-> It retains support for prev_saved_entry for compatibility. Also
-> grub-reboot will restore saved_entry from prev_saved_entry first time
-> it is called.
->=20
-> As a side effect it also fixes a problem that saved_entry is lost
-> after two consequitive grub-reboot calls.
->=20
-> Signed-off-by: Andrey Borzenkov <arvidjaar@gmail.com>
->=20
+On 04.02.2013 12:08, Massimo Maggi wrote:
+
+> Author: Massimo Maggi <me@massimo-maggi.eu>
 > ---
->  ChangeLog                |  5 +++++
->  util/grub-reboot.in      | 17 ++++++-----------
->  util/grub-set-default.in |  1 +
->  util/grub.d/00_header.in | 14 +++++++++++++-
->  4 files changed, 25 insertions(+), 12 deletions(-)
+>  grub-core/fs/zfs/zfsinfo.c | 20 +++++++++++++++-----
+>  1 file changed, 15 insertions(+), 5 deletions(-)
 >=20
-> diff --git a/ChangeLog b/ChangeLog
-> index 9163911..df12f4b 100644
-> --- a/ChangeLog
-> +++ b/ChangeLog
-> @@ -1,3 +1,8 @@
-> +2013-04-07  Andrey Borzenkov <arvidjaar@gmail.com>
-> +
-> +	Reimplement grub-reboot to not depend on saved_entry. Use next_entry
-> +	variabe for one time boot menu entry.
-> +
->  2013-04-06  Andrey Borzenkov <arvidjaar@gmail.com>
-> =20
->  	* conf/Makefile.extra-dist (EXTRA_DIST): Add
-> diff --git a/util/grub-reboot.in b/util/grub-reboot.in
-> index 1a91d36..d132e4f 100644
-> --- a/util/grub-reboot.in
-> +++ b/util/grub-reboot.in
-> @@ -46,8 +46,6 @@ export TEXTDOMAINDIR=3D"@localedir@"
->  usage () {
->      gettext_printf "Usage: %s [OPTION] MENU_ENTRY\n" "$self"
->      gettext "Set the default boot menu entry for GRUB, for the next bo=
-ot only."; echo
-> -    gettext_printf "This requires setting GRUB_DEFAULT=3Dsaved in %s/d=
-efault/grub.\n" "$sysconfdir"
-> -    echo
->      print_option_help "-h, --help" "$(gettext "print this message and =
-exit")"
->      print_option_help "-v, --version" "$(gettext "print the version in=
-formation and exit")"
->      dirmsg=3D"$(gettext_printf "expect GRUB images under the directory=
- DIR/%s instead of the %s directory" "@grubdirname@" "$grubdir")"
-> @@ -129,17 +127,14 @@ fi
-> =20
->  grubdir=3D`echo "${bootdir}/@grubdirname@" | sed 's,//*,/,g'`
-> =20
-> -prev_saved_entry=3D`$grub_editenv ${grubdir}/grubenv list | sed -n 's/=
-^saved_entry=3D//p'`
-> +# Restore saved_entry if it was set by previous version
-> +prev_saved_entry=3D`$grub_editenv ${grubdir}/grubenv list | sed -n 's/=
-^prev_saved_entry=3D//p'`
->  if [ "$prev_saved_entry" ]; then
-> -    $grub_editenv ${grubdir}/grubenv set prev_saved_entry=3D"$prev_sav=
-ed_entry"
-> -else
-> -    # We need some non-empty value for prev_saved_entry so that GRUB w=
-ill
-> -    # recognise that grub-reboot has been used and restore the previou=
-s
-> -    # saved entry. "0" is the same as an empty value, i.e. the first m=
-enu
-> -    # entry.
-> -    $grub_editenv ${grubdir}/grubenv set prev_saved_entry=3D0
-> +    $grub_editenv ${grubdir}/grubenv set saved_entry=3D"$prev_saved_en=
-try"
-> +    $grub_editenv ${grubdir}/grubenv unset prev_saved_entry
->  fi
-> -$grub_editenv ${grubdir}/grubenv set saved_entry=3D"$entry"
-> +
-> +$grub_editenv ${grubdir}/grubenv set next_entry=3D"$entry"
-> =20
->  # Bye.
->  exit 0
-> diff --git a/util/grub-set-default.in b/util/grub-set-default.in
-> index ea18da1..d607318 100644
-> --- a/util/grub-set-default.in
-> +++ b/util/grub-set-default.in
-> @@ -130,6 +130,7 @@ fi
->  grubdir=3D`echo "${bootdir}/@grubdirname@" | sed 's,//*,/,g'`
-> =20
->  $grub_editenv ${grubdir}/grubenv unset prev_saved_entry
-> +$grub_editenv ${grubdir}/grubenv unset next_entry
->  $grub_editenv ${grubdir}/grubenv set saved_entry=3D"$entry"
-> =20
->  # Bye.
-> diff --git a/util/grub.d/00_header.in b/util/grub.d/00_header.in
-> index 3da5d12..2c4bb0a 100644
-> --- a/util/grub.d/00_header.in
-> +++ b/util/grub.d/00_header.in
-> @@ -51,13 +51,25 @@ if [ "x$GRUB_BUTTON_CMOS_ADDRESS" !=3D "x" ]; then
->      cat <<EOF
->  if cmostest $GRUB_BUTTON_CMOS_ADDRESS ; then
->     set default=3D"${GRUB_DEFAULT_BUTTON}"
-> +elif [ "\${next_entry}" ] ; then
-> +   set default=3D"\${next_entry}"
-> +   set next_entry=3D
-> +   save_env next_entry
-> +   set boot_once=3Dtrue
->  else
->     set default=3D"${GRUB_DEFAULT}"
->  fi
->  EOF
->  else
->      cat <<EOF
-> -set default=3D"${GRUB_DEFAULT}"
-> +if [ "\${next_entry}" ] ; then
-> +   set default=3D"\${next_entry}"
-> +   set next_entry=3D
-> +   save_env next_entry
-> +   set boot_once=3Dtrue
-> +else
-> +   set default=3D"${GRUB_DEFAULT}"
-> +fi
->  EOF
->  fi
->  cat <<EOF
+> diff --git a/grub-core/fs/zfs/zfsinfo.c b/grub-core/fs/zfs/zfsinfo.c
+> index fdb587a..c96bf21 100644
+> --- a/grub-core/fs/zfs/zfsinfo.c
+> +++ b/grub-core/fs/zfs/zfsinfo.c
+> @@ -132,21 +132,31 @@ print_vdev_info (char *nvlist, int tab)
+>        grub_free (path);
+>        return GRUB_ERR_NONE;
+>      }
+> +  char is_mirror=3D(grub_strcmp(type,VDEV_TYPE_MIRROR) =3D=3D 0);
+> +  char is_raidz=3D(grub_strcmp(type,VDEV_TYPE_RAIDZ) =3D=3D 0);
+>  -  if (grub_strcmp (type, VDEV_TYPE_MIRROR) =3D=3D 0)
+> +  if (is_mirror || is_raidz)
+>      {
+>        int nelm, i;
+>         nelm =3D grub_zfs_nvlist_lookup_nvlist_array_get_nelm
+>  	(nvlist, ZPOOL_CONFIG_CHILDREN);
+>  +      if(is_mirror){
+> +	 grub_puts_ (N_("This VDEV is a mirror"));
+> +      }
+> +      else if(is_raidz){
+> +	 grub_uint64_t parity;
+> +	 grub_zfs_nvlist_lookup_uint64(nvlist,"nparity",&parity);
+> +	 grub_printf_ (N_("This VDEV is a RAIDZ%llu\n"),(unsigned long
+> long)parity);
+> +      }
+>        print_tabs (tab);
+>        if (nelm <=3D 0)
+>  	{
+> -	  grub_puts_ (N_("Incorrect mirror"));
+> +	  grub_puts_ (N_("Incorrect VDEV"));
+>  	  return GRUB_ERR_NONE;
+>  	}
+> -      grub_printf_ (N_("Mirror with %d children\n"), nelm);
+> +      grub_printf_ (N_("VDEV with %d children\n"), nelm);
+>        print_state (nvlist, tab);
+>        for (i =3D 0; i < nelm; i++)
+>  	{
+> @@ -162,14 +172,14 @@ print_vdev_info (char *nvlist, int tab)
+>  		 total element number. And the number itself is fine,
+>  		 only the element isn't.
+>  	      */
+> -	      grub_printf_ (N_("Mirror element number %d isn't correct\n"), i=
+);
+> +	      grub_printf_ (N_("VDEV element number %d isn't correct\n"), i);=
+
+>  	      continue;
+>  	    }
+>   	  /* TRANSLATORS: it's the element carying the number %d, not
+>  	     total element number. This is used in enumeration
+>  	     "Element number 1", "Element number 2", ... */
+> -	  grub_printf_ (N_("Mirror element number %d:\n"), i);
+> +	  grub_printf_ (N_("VDEV element number %d:\n"), i);
+>  	  print_vdev_info (child, tab + 1);
+>   	  grub_free (child);
 >=20
 >=20
 >=20
@@ -232,7 +145,7 @@ try"
 
 
 
---------------enigC48D01F0261B920965E9D5EB
+--------------enig9E7A290F533BE1670DF5FE96
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -241,10 +154,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.12 (GNU/Linux)
 Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-iF4EAREKAAYFAlGFiUYACgkQNak7dOguQgnovwEAn3kvB+x9vu1RSwPnRIUNTi8b
-nz9UPBSLyrNRz6lzu0QBAIWKT336hIrfSKP3PnJdwzsj4t0UeSnraBarL4cCrQDK
-=sIdx
+iF4EAREKAAYFAlGFkooACgkQNak7dOguQglqcQEAlZdWevwPbLwDyAvrCuzKuOPL
++lL+YtvZ6aNmcSTHs78A+QE2NBAYwuECWhUp2DxmqVcmwyI8HL528X7ccqxSu1E6
+=UyZS
 -----END PGP SIGNATURE-----
 
---------------enigC48D01F0261B920965E9D5EB--
+--------------enig9E7A290F533BE1670DF5FE96--
 
