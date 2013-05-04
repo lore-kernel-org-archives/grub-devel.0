@@ -1,55 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UYga4-0004YK-TM
-	for mharc-grub-devel@gnu.org; Sat, 04 May 2013 13:49:08 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:55747)
+	id 1UYjgh-0008E6-25
+	for mharc-grub-devel@gnu.org; Sat, 04 May 2013 17:08:11 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:35157)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <francescolavra.fl@gmail.com>) id 1UYga0-0004YD-Ns
-	for grub-devel@gnu.org; Sat, 04 May 2013 13:49:07 -0400
+	(envelope-from <phcoder@gmail.com>) id 1UYjge-0008CV-BK
+	for grub-devel@gnu.org; Sat, 04 May 2013 17:08:09 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <francescolavra.fl@gmail.com>) id 1UYgZy-0003CG-Aj
-	for grub-devel@gnu.org; Sat, 04 May 2013 13:49:04 -0400
-Received: from mail-ee0-f48.google.com ([74.125.83.48]:62264)
+	(envelope-from <phcoder@gmail.com>) id 1UYjgd-0001K5-9X
+	for grub-devel@gnu.org; Sat, 04 May 2013 17:08:08 -0400
+Received: from mail-ea0-x22c.google.com ([2a00:1450:4013:c01::22c]:44530)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <francescolavra.fl@gmail.com>) id 1UYgZy-0003BE-45
-	for grub-devel@gnu.org; Sat, 04 May 2013 13:49:02 -0400
-Received: by mail-ee0-f48.google.com with SMTP id d4so1206267eek.35
-	for <grub-devel@gnu.org>; Sat, 04 May 2013 10:49:00 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1UYjgd-0001IQ-32
+	for grub-devel@gnu.org; Sat, 04 May 2013 17:08:07 -0400
+Received: by mail-ea0-f172.google.com with SMTP id r16so1236872ead.31
+	for <grub-devel@gnu.org>; Sat, 04 May 2013 14:08:06 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=x-received:message-id:date:from:user-agent:mime-version:to:cc
-	:subject:references:in-reply-to:content-type
-	:content-transfer-encoding;
-	bh=76S2P+TR9xVLipfGj1ht3UQ1KkZKdkR2SfZNgpa+r+k=;
-	b=mVKlNY44+1H22HXt9oyQg7t5b55cv8s6WLcLYAl4xh66gzhTMYmEwtonMPgNxQIvtD
-	Vkudlp/MxvZTUdxkEXsiv7ocro8SvaVp4X09APf8VL3F4G/uYZb/i8uxDKMfsMj8uo56
-	I0FcC+EHxxldkSYHSo0SUT9VZdUzKzgV9AmV0aHRERs49d03dikUdkyTzDcDDoYajHIA
-	HiiWVd0UP76T2HxX5lDuOWwziQj/yvWve69lcDxziazPVA9OFU3dHCCQ6qqS9l1LAQ4y
-	ns3WmH4HN/P8T9/McS21rEoUoWJlyA/fZt73cRu5ZfjJEfOpL8mWjMNegAwm55juJh8W
-	4XLA==
-X-Received: by 10.15.95.74 with SMTP id bc50mr43465661eeb.36.1367689740434;
-	Sat, 04 May 2013 10:49:00 -0700 (PDT)
-Received: from [192.168.56.2] (mi-18-14-101.service.infuturo.it.
-	[151.18.14.101])
-	by mx.google.com with ESMTPSA id k43sm22940484een.2.2013.05.04.10.48.57
-	for <multiple recipients>
+	h=x-received:message-id:date:from:user-agent:mime-version:to:subject
+	:references:in-reply-to:x-enigmail-version:content-type;
+	bh=1CquXksnzbU+FjqUc+xjmundezVLweUIigdpPJQP5xs=;
+	b=U+cfS51eTBfd61penXLnbWp7BPjIZ4WNrAwSAmUZDakhePSuNisZVOz5TzTlN1MTpx
+	cC68mUQ+7Hf2NKCisTW1PCVcTV5AzVKQIBnsFOlLcAbkpgwfWjVxAClNdwUB7FLix4gA
+	gJgrwinuaLSaZaFbN8pv3UYjs2B04O9YC/P4DmGc8pLS0rWG7I1+/xeK7qcF+tTDjE6g
+	2zbtAc+kURaWqfbf3ZFgfP3pkkvVbaEZu/hxcE+khPpRKgGk88xmDfPbM0k0OF+GeIe4
+	cFizxa1MRu9LvI7SKUy4ScgmsndnoEh/zzv/q9hi/qr571BCQpiKObOTHre5+zTKme21
+	c/0A==
+X-Received: by 10.14.203.73 with SMTP id e49mr44820042eeo.20.1367701685890;
+	Sat, 04 May 2013 14:08:05 -0700 (PDT)
+Received: from debian.x201.phnet (245-188.1-85.cust.bluewin.ch. [85.1.188.245])
+	by mx.google.com with ESMTPSA id
+	bp51sm21863270eeb.5.2013.05.04.14.08.04 for <grub-devel@gnu.org>
 	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Sat, 04 May 2013 10:48:59 -0700 (PDT)
-Message-ID: <51854A4A.2030401@gmail.com>
-Date: Sat, 04 May 2013 19:50:02 +0200
-From: Francesco Lavra <francescolavra.fl@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux i686;
-	rv:7.0.1) Gecko/20110929 Thunderbird/7.0.1
+	Sat, 04 May 2013 14:08:05 -0700 (PDT)
+Message-ID: <518578B3.5040003@gmail.com>
+Date: Sat, 04 May 2013 23:08:03 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:10.0.12) Gecko/20130116 Icedove/10.0.12
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: ARM branch
-References: <51684561.1040002@gmail.com>
-	<20130501183258.GB28516@rocoto.smurfnet.nu>
-In-Reply-To: <20130501183258.GB28516@rocoto.smurfnet.nu>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-	[fuzzy]
-X-Received-From: 74.125.83.48
-Cc: phcoder@gmail.com, Leif Lindholm <leif.lindholm@linaro.org>
+To: grub-devel@gnu.org
+Subject: Re: Obtaining the MAC address of the boot NIC for a PXE boot
+References: <1367240132.58582.YahooMailNeo@web120204.mail.ne1.yahoo.com>
+	<20130501185934.3f2b9c28@opensuse.site>
+In-Reply-To: <20130501185934.3f2b9c28@opensuse.site>
+X-Enigmail-Version: 1.4.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig5CD6F21B5280C2ECB4B959A9"
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4013:c01::22c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,54 +62,94 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 04 May 2013 17:49:07 -0000
+X-List-Received-Date: Sat, 04 May 2013 21:08:09 -0000
 
-Hi,
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig5CD6F21B5280C2ECB4B959A9
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-On 05/01/2013 08:32 PM, Leif Lindholm wrote:
-> On Fri, Apr 12, 2013 at 07:33:21PM +0200, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
->> Hello, all. I've uploaded Leif's and my ARM code to
->> http://bzr.savannah.gnu.org/lh/grub/branches/arm/changes. Francesco's
->> code will be added as well once his papers are done. The only dirty part
->> for Raspberry pi that I didn't upload is:
-> 
-> I have attached a patch (against this branch) that contains build
-> system fixes and changes to the assembly files in order to permit the 
-> same target-platform combination to build correctly on both ARMv6 and
-> ARMv7, with no special options required.
-[...]
-> === modified file 'grub-core/kern/arm/cache.S'
-> --- grub-core/kern/arm/cache.S	2013-04-07 00:41:07 +0000
-> +++ grub-core/kern/arm/cache.S	2013-04-28 12:48:56 +0000
-[...]
-> @@ -149,21 +137,26 @@
->  clean_invalidate_dcache:
->  	push	{r4-r12, lr}
->  	mrc 	p15, 1, r0, c0, c0, 1	@ Read CLIDR
-> -	ubfx	r1, r0, #24, #3		@ Extract LoC
-> -	
-> +	lsr	r1, r0, #24		@ Extract LoC
-> +	and	r1, r1, #0x7
-> +
->  	mov	r2, #0			@ First level, L1
->  2:	and	r8, r0, #7		@ cache type at current level
->  	cmp	r8, #2
->  	blt	5f			@ instruction only, or none, skip level
->  
-> -	@ set current cache level/type (for CSSIDR read)
-> +	@ set current cache level/type (for CCSIDR read)
->  	lsl	r8, r2, #1
->  	mcr	p15, 2, r8, c0, c0, 0	@ Write CSSELR (level, type: data/uni)
->  
->  	@ read current cache information
-> -	mrc	p15, 1, r8, c0, c0, 0	@ Read CSSIDR
-> -	ubfx	r3, r8, #13, #14	@ Number of sets -1
-> -	ubfx	r4, r8, #3, #9		@ Number of ways -1
-> +	mrc	p15, 1, r8, c0, c0, 0	@ Read CCSIDR
 
-Unfortunately, in ARMv6 there are no such things as CLIDR, CSSELR and
-CCSIDR.
+> As it stands currently, net_pxe_* variables are defined on PC BIOS
+> platform only. For UEFI (which you apparently have) GRUB2 defines
+> net_efinetNN_* variables where efinetNN is symbolic name for interface
+> that was used to boot GRUB2.
+>=20
+> May be GRUB2 should also define net_pxe_* namespace for the case of
+> UEFI.
 
---
-Francesco
+
+"pxe" is the name of drivers used for BIOS. But it's ok to define
+net_boot_* on all platforms and make it alias to the boot interface.
+
+	> There is no real way to find out which interface was used for
+> booting and even if there were, grub does not support nested
+> variables substitution or eval'ing (like ${net_${boot_if}_mac).
+>=20
+
+Bash doesn't support such construction either. We generally prefer to
+stay reasonably close to bash to allow for easy reference and testing.
+
+> Probably, adding "eval" support is really the most simple. Could you
+> test the patch below. What it does, is
+>=20
+> - it adds "eval" command (same as known from UNIX shells) which
+>   executes its argument
+
+eval is generally good
+
+>=20
+> - it exports boot interface as "efi_boot_interface" variable
+>=20
+
+This is needlessly EFI-specific. Similar variable would be useful on
+many platforms. But a possible problem is that it's not known when using
+native drivers (and on some platforms you have to). Perhaps making
+something similar to "root" partition would be useful:
+E.g.
+net_default_interface=3Dpxe
+echo $net_default_mac
+With net_default_interface defined to boot one on boot.
+This would parallel net_default_server.
+
+> This should allow you to do
+>=20
+> if $grub_platform =3D efi ; then
+>   eval "set net_pxe_mac=3D\$net_${efi_boot_interface}_mac"=20
+> fi
+>=20
+
+Defining system variables manually looks dirty.
+
+> +static grub_err_t
+> +grub_cmd_eval (grub_extcmd_context_t ctxt __attribute__((__unused__)),=
+
+> +	       int argc, char *argv[])
+> +{
+
+You don't use any argument parsing. It's better to use command and not
+extcmd in this case. Also "eval" in bash concatenates its arguments.
+
+> +  cmd =3D grub_register_extcmd ("eval", grub_cmd_eval, 0,
+> +			      N_("[STRING]"), N_("Evaluate commands"),
+
+This description seems a bit vague for either human-reading or translatio=
+n.
+
+
+--------------enig5CD6F21B5280C2ECB4B959A9
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.12 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+
+iF4EAREKAAYFAlGFeLMACgkQNak7dOguQgny4QD9EDmD7JUAsf41r/Bv9DSLhc6l
+KF/+wIRwKESYmK6L5QUA/AuN+ILiPuYbBHSJ8RbTKHe//7QAT34gi+mq2krb13M4
+=Xf6v
+-----END PGP SIGNATURE-----
+
+--------------enig5CD6F21B5280C2ECB4B959A9--
 
