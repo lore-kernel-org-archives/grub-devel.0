@@ -1,56 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UZgpy-00043R-86
-	for mharc-grub-devel@gnu.org; Tue, 07 May 2013 08:17:42 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:48127)
+	id 1UZm25-0001A7-Fj
+	for mharc-grub-devel@gnu.org; Tue, 07 May 2013 13:50:33 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:40175)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1UZgpu-00043H-Ab
-	for grub-devel@gnu.org; Tue, 07 May 2013 08:17:41 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1UZm1z-00012y-Qg
+	for grub-devel@gnu.org; Tue, 07 May 2013 13:50:30 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1UZgpp-0005W2-LJ
-	for grub-devel@gnu.org; Tue, 07 May 2013 08:17:38 -0400
-Received: from mail-ee0-f51.google.com ([74.125.83.51]:62751)
+	(envelope-from <arvidjaar@gmail.com>) id 1UZm1x-0001yD-AC
+	for grub-devel@gnu.org; Tue, 07 May 2013 13:50:27 -0400
+Received: from mail-lb0-f174.google.com ([209.85.217.174]:51724)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1UZgpp-0005Vm-F2
-	for grub-devel@gnu.org; Tue, 07 May 2013 08:17:33 -0400
-Received: by mail-ee0-f51.google.com with SMTP id c1so270011eek.24
-	for <grub-devel@gnu.org>; Tue, 07 May 2013 05:17:32 -0700 (PDT)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=google.com; s=20120113;
-	h=x-received:date:from:to:cc:subject:message-id:references
-	:mime-version:content-type:content-disposition:in-reply-to
-	:user-agent:x-gm-message-state;
-	bh=9jo67AaazcHl+2LO2Iw3idyMPrUm3OqsRof8RnhQwpg=;
-	b=dp0SDRb7HnPfCROOJ0o5J7ZpEdrTQQoyp5GLwGCrGaN20yV50bapeLIzNlNyY20pI7
-	rAJxlptoDOamlIYyFsZy0Hj7jK+aNe4znkqtJBPS9fUSSH22i7ZF6+GaYYfOPGAGfawW
-	Hof2cekiz6xoIN0kmwHXyJICwnVv4N4XiFpvq9TGtZKHJZHldRxX2AlmTHCNJ5iDtfBp
-	wPAASPLcQJTU+xqF5meibtWb8txymJCgHdE9ehNSp/cjkQ54ItMPk2aND2igX5089+qV
-	9xcUIvkSFRt2J+3dRBFHEMAdl1xjBKKJ9ShAnvAcH63sZaP/K0JrQuwX/exWsRg28whz
-	34dg==
-X-Received: by 10.14.3.137 with SMTP id 9mr5034831eeh.0.1367929052601;
-	Tue, 07 May 2013 05:17:32 -0700 (PDT)
-Received: from rocoto.smurfnet.nu ([2001:4b98:dc0:41:216:3eff:fea7:75f3])
-	by mx.google.com with ESMTPSA id
-	w43sm32519070eeg.14.2013.05.07.05.17.30 for <multiple recipients>
-	(version=TLSv1 cipher=RC4-SHA bits=128/128);
-	Tue, 07 May 2013 05:17:31 -0700 (PDT)
-Date: Tue, 7 May 2013 12:18:05 +0000
-From: Leif Lindholm <leif.lindholm@linaro.org>
-To: Francesco Lavra <francescolavra.fl@gmail.com>
-Subject: Re: ARM branch
-Message-ID: <20130507121805.GF28516@rocoto.smurfnet.nu>
-References: <51684561.1040002@gmail.com>
-	<20130501183258.GB28516@rocoto.smurfnet.nu>
-	<51854A4A.2030401@gmail.com>
-MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="RpqchZ26BWispMcB"
-Content-Disposition: inline
-In-Reply-To: <51854A4A.2030401@gmail.com>
-User-Agent: Mutt/1.5.20 (2009-06-14)
-X-Gm-Message-State: ALoCoQk+tmgZZMkirN+/DMlvrjuFw0StENk5Rh/MxXReuvZuYDsQyCa90H3hI1uEb7H5A8W1N4ah
+	(envelope-from <arvidjaar@gmail.com>) id 1UZm1w-0001xL-Lt
+	for grub-devel@gnu.org; Tue, 07 May 2013 13:50:25 -0400
+Received: by mail-lb0-f174.google.com with SMTP id r10so1008924lbi.5
+	for <grub-devel@gnu.org>; Tue, 07 May 2013 10:50:23 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=x-received:date:from:to:subject:message-id:in-reply-to:references
+	:x-mailer:mime-version:content-type;
+	bh=dkHHKoVc75Cq7FRFkL1d58YMzHwHCkROuH1xzeZErCU=;
+	b=oecTjCBtmJsL0lc6TCn5VaAiCBFA4lyez0MBXpJbR5ocAUa0izJNunLBD9HID81aku
+	w5sd3fBRB4Ha8zsV2G4sc50ORONHT9Yv4Nghn4SP99i4wpwY6R1QBgP1qATcVuvTKoHs
+	XsLw1Jn2PQNtnGsop+2McUoCBOQ9JajyLBxwDwLsKnlIMHRNgMVk4QeikQOo9e0TGP7b
+	2jHZKS6AArrem8MVuzQNmvn3kgHPEgHNbBmfDdP1jklMwzJRd1jNII82ZFjQtN+EZ7OF
+	AhO3jSDP/1m2RxEYwux0uLCAnwqyZ5HJd5pOf3BRUTva6A08SKGqM+ExWEbeb+PGeG1d
+	AF4Q==
+X-Received: by 10.112.148.166 with SMTP id tt6mr1466326lbb.129.1367949022262; 
+	Tue, 07 May 2013 10:50:22 -0700 (PDT)
+Received: from opensuse.site ([94.29.72.160])
+	by mx.google.com with ESMTPSA id n5sm6132559lbe.15.2013.05.07.10.50.21
+	for <grub-devel@gnu.org> (version=SSLv3 cipher=RC4-SHA bits=128/128);
+	Tue, 07 May 2013 10:50:21 -0700 (PDT)
+Date: Tue, 7 May 2013 21:50:20 +0400
+From: Andrey Borzenkov <arvidjaar@gmail.com>
+To: grub-devel@gnu.org
+Subject: Documentation for (Re: Obtaining the MAC address of the boot NIC
+	for a PXE boot)
+Message-ID: <20130507215020.5771cd87@opensuse.site>
+In-Reply-To: <5188D187.3040302@gmail.com>
+References: <1367240132.58582.YahooMailNeo@web120204.mail.ne1.yahoo.com>
+	<20130501185934.3f2b9c28@opensuse.site>
+	<518578B3.5040003@gmail.com> <51857B76.6080001@gmail.com>
+	<20130505091708.13b0a8c8@opensuse.site>
+	<5188D187.3040302@gmail.com>
+X-Mailer: Claws Mail 3.9.0 (GTK+ 2.24.14; x86_64-suse-linux-gnu)
+Mime-Version: 1.0
+Content-Type: multipart/signed; micalg=PGP-SHA1;
+	boundary="Sig_/7Yb8b0H65OaFuQLmH75yESL";
+	protocol="application/pgp-signature"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
-X-Received-From: 74.125.83.51
-Cc: The development of GNU GRUB <grub-devel@gnu.org>, phcoder@gmail.com
+X-Received-From: 209.85.217.174
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,140 +62,237 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 07 May 2013 12:17:41 -0000
+X-List-Received-Date: Tue, 07 May 2013 17:50:31 -0000
 
+--Sig_/7Yb8b0H65OaFuQLmH75yESL
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
---RpqchZ26BWispMcB
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+=D0=92 Tue, 07 May 2013 12:03:51 +0200
+Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=B8=
+=D1=88=D0=B5=D1=82:
 
-On Sat, May 04, 2013 at 07:50:02PM +0200, Francesco Lavra wrote:
-> > I have attached a patch (against this branch) that contains build
-> > system fixes and changes to the assembly files in order to permit the 
-> > same target-platform combination to build correctly on both ARMv6 and
-> > ARMv7, with no special options required.
+> Fixed this and another problem with it, tested and now comitting.
+>=20
 
-[...]
+Below documentation for new variables. It also changes variables
+description to indicate that they contain variable interface name (do
+we need to list possible values?). OK to commit?
 
-> Unfortunately, in ARMv6 there are no such things as CLIDR, CSSELR and
-> CCSIDR.
+From: Andrey Borzenkov <arvidjaar@gmail.com>
+To: grub-devel@gnu.org
+Subject: [PATCH] document new net_default_(interface|ip|mac) variables
 
-Doh!
-On the plus side, there is a magic "clean/invalidate the whole D-cache"
-instruction...
+Also generalize description to indicate that other variables may apply
+to more than pxe interface.
 
-I have no ARMv6 platform handy, but attached is a conditionalised version,
-including some additional changes, that _should_ work on ARMv6. Could
-someone give it a go?
+Signed-off-by: Andrey Borzenkov <arvidjaar@gmail.com>
 
-/
-    Leif
+---
+ docs/grub.texi | 111 +++++++++++++++++++++++++++++++++++++++--------------=
+----
+ 1 file changed, 76 insertions(+), 35 deletions(-)
 
---RpqchZ26BWispMcB
-Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="armv6_cache_support.patch"
+diff --git a/docs/grub.texi b/docs/grub.texi
+index bfd42ee..79bbcb0 100644
+--- a/docs/grub.texi
++++ b/docs/grub.texi
+@@ -2134,36 +2134,49 @@ this should be changed both in the prefix and in an=
+y references to the
+ device name in the configuration file.
+=20
+ GRUB provides several environment variables which may be used to inspect or
+-change the behaviour of the PXE device:
++change the behaviour of the PXE device. In the following description
++@var{<interface>} is placeholder for the name of network interface (platfo=
+rm
++dependent):
+=20
+ @table @samp
+-@item net_pxe_ip
+-The IP address of this machine.  Read-only.
++@item net_@var{<interface>}_ip
++The network interface's IP address.  Read-only.
+=20
+-@item net_pxe_mac
++@item net_@var{<interface>}_mac
+ The network interface's MAC address.  Read-only.
+=20
+-@item net_pxe_hostname
++@item net_@var{<interface>}_hostname
+ The client host name provided by DHCP.  Read-only.
+=20
+-@item net_pxe_domain
++@item net_@var{<interface>}_domain
+ The client domain name provided by DHCP.  Read-only.
+=20
+-@item net_pxe_rootpath
++@item net_@var{<interface>}_rootpath
+ The path to the client's root disk provided by DHCP.  Read-only.
+=20
+-@item net_pxe_extensionspath
++@item net_@var{<interface>}_extensionspath
+ The path to additional DHCP vendor extensions provided by DHCP.  Read-only.
+=20
+-@item net_pxe_boot_file
++@item net_@var{<interface>}_boot_file
+ The boot file name provided by DHCP.  Read-only.
+=20
+-@item net_pxe_dhcp_server_name
++@item net_@var{<interface>}_dhcp_server_name
+ The name of the DHCP server responsible for these boot parameters.
+ Read-only.
+=20
++@item net_default_interface
++The name of interface that was used to load grub.  Read-only.
++
++@item net_default_ip
++The IP address of default interface. Read-only. This is alias for the
++@samp{net_$@{net_default_interface@}_ip}.
++
++@item net_default_mac
++The default interface's MAC address.  Read-only.  This is alias for the
++@samp{net_$@{net_default_interface@}_mac}.
++
+ @item net_default_server
+-The default server.  Read-write, although setting this is only useful
++The default TFTP server.  Read-write, although setting this is only useful
+ before opening a network device.
+=20
+ @end table
+@@ -2735,14 +2748,18 @@ These variables have special meaning to GRUB.
+ * locale_dir::
+ * menu_color_highlight::
+ * menu_color_normal::
+-* net_pxe_boot_file::
+-* net_pxe_dhcp_server_name::
+-* net_pxe_domain::
+-* net_pxe_extensionspath::
+-* net_pxe_hostname::
+-* net_pxe_ip::
+-* net_pxe_mac::
+-* net_pxe_rootpath::
++* net_@var{<interface>}_boot_file::
++* net_@var{<interface>}_dhcp_server_name::
++* net_@var{<interface>}_domain::
++* net_@var{<interface>}_extensionspath::
++* net_@var{<interface>}_hostname::
++* net_@var{<interface>}_ip::
++* net_@var{<interface>}_mac::
++* net_@var{<interface>}_rootpath::
++* net_default_interface::
++* net_default_ip::
++* net_default_mac::
++* net_default_server::
+ * pager::
+ * prefix::
+ * pxe_blksize::
+@@ -3009,50 +3026,74 @@ variable changes those colors.  For the available c=
+olor names,
+ The default is the value of @samp{color_normal} (@pxref{color_normal}).
+=20
+=20
+-@node net_pxe_boot_file
+-@subsection net_pxe_boot_file
++@node net_@var{<interface>}_boot_file
++@subsection net_@var{<interface>}_boot_file
++
++@xref{Network}.
++
++
++@node net_@var{<interface>}_dhcp_server_name
++@subsection net_@var{<interface>}_dhcp_server_name
++
++@xref{Network}.
++
++
++@node net_@var{<interface>}_domain
++@subsection net_@var{<interface>}_domain
++
++@xref{Network}.
++
++
++@node net_@var{<interface>}_extensionspath
++@subsection net_@var{<interface>}_extensionspath
++
++@xref{Network}.
++
++
++@node net_@var{<interface>}_hostname
++@subsection net_@var{<interface>}_hostname
+=20
+ @xref{Network}.
+=20
+=20
+-@node net_pxe_dhcp_server_name
+-@subsection net_pxe_dhcp_server_name
++@node net_@var{<interface>}_ip
++@subsection net_@var{<interface>}_ip
+=20
+ @xref{Network}.
+=20
+=20
+-@node net_pxe_domain
+-@subsection net_pxe_domain
++@node net_@var{<interface>}_mac
++@subsection net_@var{<interface>}_mac
+=20
+ @xref{Network}.
+=20
+=20
+-@node net_pxe_extensionspath
+-@subsection net_pxe_extensionspath
++@node net_@var{<interface>}_rootpath
++@subsection net_@var{<interface>}_rootpath
+=20
+ @xref{Network}.
+=20
+=20
+-@node net_pxe_hostname
+-@subsection net_pxe_hostname
++@node net_default_interface
++@subsection net_default_interface
+=20
+ @xref{Network}.
+=20
+=20
+-@node net_pxe_ip
+-@subsection net_pxe_ip
++@node net_default_ip
++@subsection net_default_ip
+=20
+ @xref{Network}.
+=20
+=20
+-@node net_pxe_mac
+-@subsection net_pxe_mac
++@node net_default_mac
++@subsection net_default_mac
+=20
+ @xref{Network}.
+=20
+=20
+-@node net_pxe_rootpath
+-@subsection net_pxe_rootpath
++@node net_default_server
++@subsection net_default_server
+=20
+ @xref{Network}.
+=20
+--=20
+tg: (48f959f..) u/default_interface (depends on: master)
 
-=== modified file 'grub-core/kern/arm/cache.S'
---- grub-core/kern/arm/cache.S	2013-04-28 20:47:19 +0000
-+++ grub-core/kern/arm/cache.S	2013-05-07 11:51:37 +0000
-@@ -51,7 +51,11 @@
- 	and	r0, r0, r3
- 1:	cmp	r0, r1
- 	bge	2f
-+#if (__ARM_ARCH_6__ == 1)
-+	mcr	p15, 0, r0, c7, c10, 1	@ Clean data cache line by MVA
-+#else
- 	mcr	p15, 0, r0, c7, c11, 1	@ DCCMVAU
-+#endif
- 	add	r0, r0, r2		@ Next line
- 	b	1b
- 2:	DSB
-@@ -77,37 +81,47 @@
- 	bx	lr
- 
- sync_caches:
--	DMB
- 	DSB
--	push	{r4-r6, lr}
-+	push	{r0-r1, r4-r6, lr}
- 	ldr	r2, probed	@ If first call, probe cache sizes
- 	cmp	r2, #0
--	bleq	probe_caches	@ This call corrupts r3
--	mov	r4, r0
--	mov	r5, r1
-+	bleq	probe_caches
-+	ldrdeq	r0, r1, [sp]
- 	bl	clean_dcache_range
--	mov	r0, r4
--	mov	r1, r5
-+	pop	{r0, r1}
- 	bl	invalidate_icache_range
- 	pop	{r4-r6, pc}
- 
- probe_caches:
- 	push	{r4-r6, lr}
--	mrc 	p15, 0, r4, c0, c0, 1	@ Read Cache Type Register
--	mov	r5, #1
--	lsr	r6, r4, #16		@ Extract min D-cache num word log2
--	and	r6, r6, #0xf
--	add	r6, r6, #2		@ words->bytes
--	lsl	r6, r5, r6		@ Convert to num bytes
-+	mrc 	p15, 0, r0, c0, c0, 1	@ Read Cache Type Register
-+	mov	r1, #1
-+@ Cache Type Register format changed in ARMv7
-+@ r5 - dlinesz
-+@ r6 - ilinesz
-+#if (__ARM_ARCH_6__ == 1)
-+	lsl	r2, r0, #12
-+	and	r2, r2, #3		@ Dsize 'len'
-+	lsl	r2, r1, r2		@ Convert to num 8-byte blocks
-+	lsl	r5, r2, #3		@ Convert to num bytes
-+	and	r2, r0, #3		@ Isize 'len'
-+	lsl	r2, r1, r2		@ Convert to num 8-byte blocks
-+	lsl	r6, r2, #3		@ Convert to num bytes
-+#else
-+	lsr	r2, r0, #16		@ Extract min D-cache num word log2
-+	and	r2, r2, #0xf
-+	add	r2, r2, #2		@ words->bytes
-+	lsl	r5, r1, r2		@ Convert to num bytes
-+	and	r2, r0, #0xf		@ Extract min I-cache num word log2
-+	add	r2, r2, #2		@ words->bytes
-+	lsl	r6, r1, r2		@ Convert to num bytes
-+#endif
- 	ldr	r3, =dlinesz
--	str	r6, [r3]
--	and	r6, r4, #0xf		@ Extract min I-cache num word log2
--	add	r6, r6, #2		@ words->bytes
--	lsl	r6, r5, r6		@ Convert to num bytes
-+	str	r5, [r3]
- 	ldr	r3, =ilinesz
- 	str	r6, [r3]
- 	ldr	r3, =probed		@ Flag cache probing done
--	str	r5, [r3]
-+	str	r1, [r3]
- 	pop	{r4-r6, pc}
- 
- 	.align	3
-@@ -135,6 +149,10 @@
- 	@ r10 - scratch
- 	@ r11 - scratch
- clean_invalidate_dcache:
-+#if (__ARM_ARCH_6__ == 1)
-+	mcr	p15, 0, r0, c7, c14, 0	@ Clean/Invalidate D-cache
-+	bx	lr
-+#elif (__ARM_ARCH_7A__ == 1)
- 	push	{r4-r12, lr}
- 	mrc 	p15, 1, r0, c0, c0, 1	@ Read CLIDR
- 	lsr	r1, r0, #24		@ Extract LoC
-@@ -204,6 +222,7 @@
- 6:	DSB
- 	ISB
- 	pop	{r4-r12, pc}
-+#endif
- 
- FUNCTION(grub_arm_disable_caches_mmu)
- 	push	{r4, lr}
+--Sig_/7Yb8b0H65OaFuQLmH75yESL
+Content-Type: application/pgp-signature; name=signature.asc
+Content-Disposition: attachment; filename=signature.asc
 
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2.0.19 (GNU/Linux)
 
---RpqchZ26BWispMcB--
+iEYEARECAAYFAlGJPtwACgkQR6LMutpd94yLewCgrAM3hTyJssJJPK63Ryad7Qob
+0mMAoNDnDdVz9fJrGOeXV/BQgM28XX/2
+=OmLU
+-----END PGP SIGNATURE-----
+
+--Sig_/7Yb8b0H65OaFuQLmH75yESL--
 
