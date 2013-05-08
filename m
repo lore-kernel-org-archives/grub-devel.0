@@ -1,60 +1,57 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UZnpD-0005u8-Cl
-	for mharc-grub-devel@gnu.org; Tue, 07 May 2013 15:45:23 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:51493)
+	id 1Ua5jq-0001DY-L1
+	for mharc-grub-devel@gnu.org; Wed, 08 May 2013 10:53:02 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:57210)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1UZnp9-0005oE-9I
-	for grub-devel@gnu.org; Tue, 07 May 2013 15:45:20 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1Ua5jj-0001D1-HF
+	for grub-devel@gnu.org; Wed, 08 May 2013 10:53:00 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1UZnp7-0002NB-Tt
-	for grub-devel@gnu.org; Tue, 07 May 2013 15:45:19 -0400
-Received: from mail-ee0-f54.google.com ([74.125.83.54]:64362)
+	(envelope-from <arvidjaar@gmail.com>) id 1Ua5jg-0005on-5k
+	for grub-devel@gnu.org; Wed, 08 May 2013 10:52:55 -0400
+Received: from mail-lb0-f170.google.com ([209.85.217.170]:36242)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1UZnp7-0002N5-Gw
-	for grub-devel@gnu.org; Tue, 07 May 2013 15:45:17 -0400
-Received: by mail-ee0-f54.google.com with SMTP id e49so547557eek.13
-	for <grub-devel@gnu.org>; Tue, 07 May 2013 12:45:16 -0700 (PDT)
+	(envelope-from <arvidjaar@gmail.com>) id 1Ua5jf-0005oP-UM
+	for grub-devel@gnu.org; Wed, 08 May 2013 10:52:52 -0400
+Received: by mail-lb0-f170.google.com with SMTP id t11so2065702lbd.15
+	for <grub-devel@gnu.org>; Wed, 08 May 2013 07:52:50 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=x-received:message-id:date:from:user-agent:mime-version:to:subject
-	:references:in-reply-to:x-enigmail-version:content-type;
-	bh=H5vlebAHB53y6qIAE1w8kg8g0Nf5+nTt9i808Qa5aKQ=;
-	b=TMivzdewSC7dtjapHQYiLzoQpU9tRDyD2n50YvR4MYPj4zdfNCXm38rFEc0moNKrgn
-	uO+lnoeOX2U9od/GuKbQ3WLvCThc2d+P55Gi433oWCqV/DVjTAScxzXX5yABHe25vu4Y
-	tcvhpwCWRecgn3ZHfHnKnSjaq1p1sJPgCYWgTT1QYQru6s/t9EF1IgmrrLBa+bPkB5+i
-	UhAhMw0DE69f4fprgM9VAirMzpRydRIwjOh2JL6yjjPX8ZGJ+fF8D+hOK+PyhAaVX/Xc
-	BK6B7sFeMu1MM03ASYxJe48eqJ0fV/qmZmgNR6WsD3Zncyhmb6/4c77OpbIBGTfRD+xR
-	4JxA==
-X-Received: by 10.14.108.1 with SMTP id p1mr8593993eeg.31.1367955916185;
-	Tue, 07 May 2013 12:45:16 -0700 (PDT)
-Received: from debian.x201.phnet (245-188.1-85.cust.bluewin.ch. [85.1.188.245])
-	by mx.google.com with ESMTPSA id m4sm15352426eeu.15.2013.05.07.12.45.15
-	for <grub-devel@gnu.org>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Tue, 07 May 2013 12:45:15 -0700 (PDT)
-Message-ID: <518959CA.2010608@gmail.com>
-Date: Tue, 07 May 2013 21:45:14 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:10.0.12) Gecko/20130116 Icedove/10.0.12
-MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
+	h=x-received:date:from:to:subject:message-id:in-reply-to:references
+	:x-mailer:mime-version:content-type;
+	bh=XZYU2PVQPoAdCWlHyHwuPtEsnOde+L7GOmRWN37Jl5s=;
+	b=olVX06mGWzNeTxcgc0s9v3gpvU9FRaoM4a79FM+WxXJKq7vYZK/edIDAlq7MYIQpgk
+	y3JayGrlgbHJcwQP3k4QOPf8WVYohdraGQuoZMTosGS6bgsqLwQOTZ75t2QF50sixokl
+	xYqgny+4I/juAv0RNmpSzxPzUkkUNidC1agsv3wZckCqb0v56MNmpiKc0vp1Z1hazFmB
+	P5K9cXhTPpErrpgzMwJ2iAn1q1mR7D7ogCPLShmBibMCN4rCngTT1ruY+t0ejtiXRHbL
+	51VKW/nP8t9WF7EDTPz64ej8Kb/FyYKZUeADF3Klyqz8URbnlCgUz2xnHvdjufvujb6w
+	qjog==
+X-Received: by 10.112.126.9 with SMTP id mu9mr3410831lbb.99.1368024770321;
+	Wed, 08 May 2013 07:52:50 -0700 (PDT)
+Received: from opensuse.site ([94.29.72.160])
+	by mx.google.com with ESMTPSA id 4sm5271507lbi.16.2013.05.08.07.52.49
+	for <grub-devel@gnu.org> (version=SSLv3 cipher=RC4-SHA bits=128/128);
+	Wed, 08 May 2013 07:52:49 -0700 (PDT)
+Date: Wed, 8 May 2013 18:52:48 +0400
+From: Andrey Borzenkov <arvidjaar@gmail.com>
+To: grub-devel@gnu.org
 Subject: Re: Documentation for (Re: Obtaining the MAC address of the boot
 	NIC for a PXE boot)
+Message-ID: <20130508185248.62840b3e@opensuse.site>
+In-Reply-To: <518959CA.2010608@gmail.com>
 References: <1367240132.58582.YahooMailNeo@web120204.mail.ne1.yahoo.com>
 	<20130501185934.3f2b9c28@opensuse.site>
 	<518578B3.5040003@gmail.com> <51857B76.6080001@gmail.com>
 	<20130505091708.13b0a8c8@opensuse.site>
 	<5188D187.3040302@gmail.com>
 	<20130507215020.5771cd87@opensuse.site>
-In-Reply-To: <20130507215020.5771cd87@opensuse.site>
-X-Enigmail-Version: 1.4.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enigA7BD506A9ED32D80BD0A0E20"
+	<518959CA.2010608@gmail.com>
+X-Mailer: Claws Mail 3.9.0 (GTK+ 2.24.14; x86_64-suse-linux-gnu)
+Mime-Version: 1.0
+Content-Type: multipart/signed; micalg=PGP-SHA1;
+	boundary="Sig_/StXfs3sPRB_gff0D_rvdiwR";
+	protocol="application/pgp-signature"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
-X-Received-From: 74.125.83.54
+X-Received-From: 209.85.217.170
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -67,46 +64,53 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 07 May 2013 19:45:21 -0000
+X-List-Received-Date: Wed, 08 May 2013 14:53:00 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigA7BD506A9ED32D80BD0A0E20
+--Sig_/StXfs3sPRB_gff0D_rvdiwR
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
+=D0=92 Tue, 07 May 2013 21:45:14 +0200
+Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=B8=
+=D1=88=D0=B5=D1=82:
 
-> +@item net_default_interface
-> +The name of interface that was used to load grub.  Read-only.
-> +
+>=20
+> > +@item net_default_interface
+> > +The name of interface that was used to load grub.  Read-only.
+> > +
+>=20
+> It's read-write. Also its value doesn't influence anything other than
+> net_default_* variables.
 
-It's read-write. Also its value doesn't influence anything other than
-net_default_* variables. The real card is determined from routing table
-and server.
+Added clarification.
 
->  @item net_default_server
-> -The default server.  Read-write, although setting this is only useful
-> +The default TFTP server.  Read-write, although setting this is only us=
+>=20
+> >  @item net_default_server
+> > -The default server.  Read-write, although setting this is only useful
+> > +The default TFTP server.  Read-write, although setting this is only us=
 eful
->  before opening a network device.
+> >  before opening a network device.
+>=20
+> It's not restricted to tftp. You can do e.g. cat (http)/boot/grub/grub.cfg
 
-It's not restricted to tftp. You can do e.g. cat (http)/boot/grub/grub.cf=
-g
-Other than these 2 problems patch is ok to commit.
+OK, reverted and reference to Device syntax section
 
+> Other than these 2 problems patch is ok to commit.
+>=20
 
---------------enigA7BD506A9ED32D80BD0A0E20
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+pushed with above changes.
+
+--Sig_/StXfs3sPRB_gff0D_rvdiwR
+Content-Type: application/pgp-signature; name=signature.asc
+Content-Disposition: attachment; filename=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.12 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+Version: GnuPG v2.0.19 (GNU/Linux)
 
-iF4EAREKAAYFAlGJWcoACgkQNak7dOguQgk2HAD/Ub+Ta65+9a3IHkD2lYzwnKX+
-eyTdNq1F2BsHxUY36bQBAL6tITIJ3UN6lWwPBvrRQ9DEgGkjwEc3muRpYEUyIma7
-=VTTt
+iEYEARECAAYFAlGKZsAACgkQR6LMutpd94wjlgCg0x9In40uoTdNJMxkGU/4VbzD
+7qcAnA0RWDIgq0Cbin4XhVj+R8OGzDbc
+=ccYk
 -----END PGP SIGNATURE-----
 
---------------enigA7BD506A9ED32D80BD0A0E20--
+--Sig_/StXfs3sPRB_gff0D_rvdiwR--
 
