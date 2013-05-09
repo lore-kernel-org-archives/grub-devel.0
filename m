@@ -1,53 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UaGw9-0000Wr-8b
-	for mharc-grub-devel@gnu.org; Wed, 08 May 2013 22:50:29 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:42581)
+	id 1UaOKZ-00057z-PE
+	for mharc-grub-devel@gnu.org; Thu, 09 May 2013 06:44:11 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:35051)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <rsitze@gmail.com>) id 1UaGw4-0000WD-RY
-	for grub-devel@gnu.org; Wed, 08 May 2013 22:50:27 -0400
+	(envelope-from <leif.lindholm@linaro.org>) id 1UaOKU-000560-JP
+	for grub-devel@gnu.org; Thu, 09 May 2013 06:44:09 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <rsitze@gmail.com>) id 1UaGw1-00047X-Tc
-	for grub-devel@gnu.org; Wed, 08 May 2013 22:50:24 -0400
-Received: from mail-ob0-x22a.google.com ([2607:f8b0:4003:c01::22a]:46549)
+	(envelope-from <leif.lindholm@linaro.org>) id 1UaOKS-0004NJ-80
+	for grub-devel@gnu.org; Thu, 09 May 2013 06:44:06 -0400
+Received: from mail-ee0-f42.google.com ([74.125.83.42]:52892)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <rsitze@gmail.com>) id 1UaGw1-00047D-NM
-	for grub-devel@gnu.org; Wed, 08 May 2013 22:50:21 -0400
-Received: by mail-ob0-f170.google.com with SMTP id er7so1097372obc.29
-	for <grub-devel@gnu.org>; Wed, 08 May 2013 19:50:20 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=x-received:message-id:date:from:user-agent:mime-version:to:subject
-	:references:in-reply-to:content-type;
-	bh=w5ewXRrK5iPJCjdgdxKuZV5q1ifHcZfuPAhkAG/Da6g=;
-	b=WOzehRTgFRRftdOJXImurhvw4anu92/7eQ4wXXFCtX0NVTPSlyITKBq1HHmgInDklq
-	Sw6//dJLEsqzqR55lfK1QbtRw2+fVblxiyJ3L9LY+4UKg2v6Z1NGmYQHBBhKZTp6zpQP
-	07C9plcb0k6iNfW+w4Tm0YYSBqKK59rs0Q0D1qNnxC3sQ+Dq5mNd8tCPtNuSYJDvTpC0
-	QloWxERtTiQcc7j1oCMHvMzyaXWqMKwqixpibrV2WkPoi0HCRdJtOMyXKOqvc76ok62i
-	v5hv6nl2QvwTkYSaM9k1Uv4xeG9cIgRZ+d62yym6gfCOlPiVAp/g68TaAyZVyKDXxESj
-	cS3g==
-X-Received: by 10.60.116.99 with SMTP id jv3mr3133420oeb.7.1368067820384;
-	Wed, 08 May 2013 19:50:20 -0700 (PDT)
-Received: from [192.168.1.78] (adsl-71-145-131-243.dsl.austtx.sbcglobal.net.
-	[71.145.131.243])
-	by mx.google.com with ESMTPSA id n5sm1424747obi.8.2013.05.08.19.50.19
-	for <grub-devel@gnu.org>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Wed, 08 May 2013 19:50:19 -0700 (PDT)
-Message-ID: <518B0EE8.9070006@gmail.com>
-Date: Wed, 08 May 2013 21:50:16 -0500
-From: "Richard A. Sitze" <rsitze@gmail.com>
-User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64;
-	rv:17.0) Gecko/20130328 Thunderbird/17.0.5
-MIME-Version: 1.0
+	(envelope-from <leif.lindholm@linaro.org>) id 1UaOKS-0004NB-1M
+	for grub-devel@gnu.org; Thu, 09 May 2013 06:44:04 -0400
+Received: by mail-ee0-f42.google.com with SMTP id c13so1561211eek.29
+	for <grub-devel@gnu.org>; Thu, 09 May 2013 03:44:02 -0700 (PDT)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=google.com; s=20120113;
+	h=x-received:date:from:to:subject:message-id:mime-version
+	:content-type:content-disposition:user-agent:x-gm-message-state;
+	bh=WA+l9Cb7W5T30WAlb60pTUF0quPUv3M7IcVr7qMw2lY=;
+	b=cInTXhrQmsOkFP5eKEGjlo9mz+dQqh+NpTszlfz2hBQhTI6Q2rwp+Ml3UmjpbcwSIC
+	Kloslq0IN70orZj/p1x1iCnu4jJoiNdJzJGoTQJuqZnHAh+nHXzeGlxlnnAWuMemhk1W
+	X5XMzyjOQRSGDxdB8Qv3Xo559OB7K2atYMXhdrVJQBSj0NzXIAUEJDKC+2M0zFv0PvIt
+	bsNpLSJBJLMjLV+aAeaopdJz/dFI4qwYCJ9rU4vQ9xuxWF9HDs/flUVND7XdxsFpSEma
+	ur6ib0qIiKF+q0pZDWSxGe2SHtsgeDh2SjPLK1Pq2PxcJTAjOy0BmwI8WqZC5fv/c39V
+	kWOg==
+X-Received: by 10.14.205.194 with SMTP id j42mr27846153eeo.41.1368096242693;
+	Thu, 09 May 2013 03:44:02 -0700 (PDT)
+Received: from rocoto.smurfnet.nu ([2001:4b98:dc0:41:216:3eff:fea7:75f3])
+	by mx.google.com with ESMTPSA id t9sm3331726eeo.11.2013.05.09.03.44.00
+	for <grub-devel@gnu.org> (version=TLSv1 cipher=RC4-SHA bits=128/128);
+	Thu, 09 May 2013 03:44:01 -0700 (PDT)
+Date: Thu, 9 May 2013 10:44:35 +0000
+From: Leif Lindholm <leif.lindholm@linaro.org>
 To: grub-devel@gnu.org
-Subject: Re: Would it be possible to have a version of grub with all of Vladmir
-	Testov's patches
-References: <BLU173-W456FB217AD898B98260C0FFDA40@phx.gbl>
-In-Reply-To: <BLU173-W456FB217AD898B98260C0FFDA40@phx.gbl>
-Content-Type: multipart/alternative;
-	boundary="------------050704070703030501080806"
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2607:f8b0:4003:c01::22a
+Subject: [PATCH] fix grub-install efibootmgr presence test with --removable
+Message-ID: <20130509104434.GG28516@rocoto.smurfnet.nu>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="UBnjLfzoMQYIXCvq"
+Content-Disposition: inline
+User-Agent: Mutt/1.5.20 (2009-06-14)
+X-Gm-Message-State: ALoCoQkMvMudBQmPLfl7leK2lTgal9ruQsMFDzrHarQaJhEQUZjESJh/LkSywOtjZWC0Sv7Yulr9
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 74.125.83.42
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -60,97 +56,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 09 May 2013 02:50:27 -0000
-
-This is a multi-part message in MIME format.
---------------050704070703030501080806
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-
-I'd be nice to have a version of Grub2 that will PXE boot over TFTP; I 
-know there's a patch on the trunk.
-
-Are there plans for a stable release of Grub2 with some defined set of 
-new features along with bug patches?
-
--- Richard Sitze
-
-On 5/8/2013 9:22 PM, Gerard Butler wrote:
-> Whenever I've made themes for grub I always get asked to do certain 
-> things which aren't possible with stock grub, but would be possible 
-> with his patches applied that Vladmir Testov has written. I've watched 
-> the discussion and know some have their bugs, but I think it'd be nice 
-> to have a branch with these experimental theme features applied. I'm 
-> not suggesting a fork or anything (as what BURG was), just a way for 
-> people to have an easier way to play with those features, or some sort 
-> of experimental theme package that can be applied easily by users. 
-> Perhaps, there could even be a plugin of sorts that a user could just 
-> easily install.
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+X-List-Received-Date: Thu, 09 May 2013 10:44:09 -0000
 
 
---------------050704070703030501080806
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+--UBnjLfzoMQYIXCvq
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-<html>
-  <head>
-    <meta content="text/html; charset=ISO-8859-1"
-      http-equiv="Content-Type">
-  </head>
-  <body text="#000000" bgcolor="#FFFFFF">
-    <div class="moz-cite-prefix">I'd be nice to have a version of Grub2
-      that will PXE boot over TFTP; I know there's a patch on the trunk.<br>
-      <br>
-      Are there plans for a stable release of Grub2 with some defined
-      set of new features along with bug patches?<br>
-      <pre class="moz-signature" cols="72">-- Richard Sitze
+When executed for an EFI target, grub-install checks for the path of
+efibootmgr - however, this utility is not required (or used) when
+installing to a removable media (with --removable).
 
-</pre>
-      On 5/8/2013 9:22 PM, Gerard Butler wrote:<br>
-    </div>
-    <blockquote cite="mid:BLU173-W456FB217AD898B98260C0FFDA40@phx.gbl"
-      type="cite">
-      <style><!--
-.hmmessage P
-{
-margin:0px;
-padding:0px
-}
-body.hmmessage
-{
-font-size: 12pt;
-font-family:Calibri
-}
---></style>
-      <div dir="ltr">Whenever I've made themes for grub I always get
-        asked to do certain things which aren't possible with stock
-        grub, but would be possible with his patches applied that
-        Vladmir Testov has written. I've watched the discussion and know
-        some have their bugs, but I think it'd be nice to have a branch
-        with these experimental theme features applied. I'm not
-        suggesting a fork or anything (as what BURG was), just a way for
-        people to have an easier way to play with those features, or
-        some sort of experimental theme package that can be applied
-        easily by users. Perhaps, there could even be a plugin of sorts
-        that a user could just easily install. </div>
-      <br>
-      <fieldset class="mimeAttachmentHeader"></fieldset>
-      <br>
-      <pre wrap="">_______________________________________________
-Grub-devel mailing list
-<a class="moz-txt-link-abbreviated" href="mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a>
-<a class="moz-txt-link-freetext" href="https://lists.gnu.org/mailman/listinfo/grub-devel">https://lists.gnu.org/mailman/listinfo/grub-devel</a>
-</pre>
-    </blockquote>
-    <br>
-  </body>
-</html>
+However, since grub-install does "set -e", the absence of efibootmgr
+on the system causes the install script to exit with an error code,
+without any message, after a successful installation.
 
---------------050704070703030501080806--
+(Found because I'm doing EFI builds on my chromebook.)
+
+Trivial patch attached.
+
+/
+    Leif
+
+--UBnjLfzoMQYIXCvq
+Content-Type: text/x-diff; charset=us-ascii
+Content-Disposition: attachment; filename="efibootmgr-check.patch"
+
+=== modified file 'util/grub-install.in'
+--- util/grub-install.in	2013-04-29 10:26:43 +0000
++++ util/grub-install.in	2013-05-09 10:23:06 +0000
+@@ -754,7 +754,7 @@
+     fi
+ 
+     # Try to make this image bootable using the EFI Boot Manager, if available.
+-    efibootmgr="`which efibootmgr`"
++    efibootmgr="`which efibootmgr`" || true
+     if test "$removable" = no && test -n "$efi_distributor" && \
+ 	test -n "$efibootmgr"; then
+         # On Linux, we need the efivars kernel modules.
+
+
+--UBnjLfzoMQYIXCvq--
 
