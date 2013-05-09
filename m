@@ -1,49 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UaOKZ-00057z-PE
-	for mharc-grub-devel@gnu.org; Thu, 09 May 2013 06:44:11 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:35051)
+	id 1UaRst-0004rJ-0W
+	for mharc-grub-devel@gnu.org; Thu, 09 May 2013 10:31:51 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:35135)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1UaOKU-000560-JP
-	for grub-devel@gnu.org; Thu, 09 May 2013 06:44:09 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1UaRsq-0004r8-BI
+	for grub-devel@gnu.org; Thu, 09 May 2013 10:31:49 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1UaOKS-0004NJ-80
-	for grub-devel@gnu.org; Thu, 09 May 2013 06:44:06 -0400
-Received: from mail-ee0-f42.google.com ([74.125.83.42]:52892)
+	(envelope-from <arvidjaar@gmail.com>) id 1UaRsp-0000sf-32
+	for grub-devel@gnu.org; Thu, 09 May 2013 10:31:48 -0400
+Received: from mail-lb0-f174.google.com ([209.85.217.174]:35418)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1UaOKS-0004NB-1M
-	for grub-devel@gnu.org; Thu, 09 May 2013 06:44:04 -0400
-Received: by mail-ee0-f42.google.com with SMTP id c13so1561211eek.29
-	for <grub-devel@gnu.org>; Thu, 09 May 2013 03:44:02 -0700 (PDT)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=google.com; s=20120113;
-	h=x-received:date:from:to:subject:message-id:mime-version
-	:content-type:content-disposition:user-agent:x-gm-message-state;
-	bh=WA+l9Cb7W5T30WAlb60pTUF0quPUv3M7IcVr7qMw2lY=;
-	b=cInTXhrQmsOkFP5eKEGjlo9mz+dQqh+NpTszlfz2hBQhTI6Q2rwp+Ml3UmjpbcwSIC
-	Kloslq0IN70orZj/p1x1iCnu4jJoiNdJzJGoTQJuqZnHAh+nHXzeGlxlnnAWuMemhk1W
-	X5XMzyjOQRSGDxdB8Qv3Xo559OB7K2atYMXhdrVJQBSj0NzXIAUEJDKC+2M0zFv0PvIt
-	bsNpLSJBJLMjLV+aAeaopdJz/dFI4qwYCJ9rU4vQ9xuxWF9HDs/flUVND7XdxsFpSEma
-	ur6ib0qIiKF+q0pZDWSxGe2SHtsgeDh2SjPLK1Pq2PxcJTAjOy0BmwI8WqZC5fv/c39V
-	kWOg==
-X-Received: by 10.14.205.194 with SMTP id j42mr27846153eeo.41.1368096242693;
-	Thu, 09 May 2013 03:44:02 -0700 (PDT)
-Received: from rocoto.smurfnet.nu ([2001:4b98:dc0:41:216:3eff:fea7:75f3])
-	by mx.google.com with ESMTPSA id t9sm3331726eeo.11.2013.05.09.03.44.00
-	for <grub-devel@gnu.org> (version=TLSv1 cipher=RC4-SHA bits=128/128);
-	Thu, 09 May 2013 03:44:01 -0700 (PDT)
-Date: Thu, 9 May 2013 10:44:35 +0000
-From: Leif Lindholm <leif.lindholm@linaro.org>
+	(envelope-from <arvidjaar@gmail.com>) id 1UaRso-0000sV-SL
+	for grub-devel@gnu.org; Thu, 09 May 2013 10:31:47 -0400
+Received: by mail-lb0-f174.google.com with SMTP id r10so3111061lbi.19
+	for <grub-devel@gnu.org>; Thu, 09 May 2013 07:31:45 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=x-received:from:to:subject:date:message-id:x-mailer;
+	bh=kAj8LMoUvcJfUXJoCe09WtREEX9yj5wznmxSfisCtVM=;
+	b=NYxAKc1YE3sgB2tNnvI4VX9Y1ZoUCKKgOPlhB17yMhqspxwa9gN45EqIVz4kRGg3kG
+	NwsbWeE+3dtqRIZTE1KgwMyeF6SEf/kELkrN4OT3xiiQd4GYl18nDm93AiYehZd4nStz
+	+Txm6bErRku/kxSqtZW00UMHX2lRp0wpOnrAuZjq9J27GpYZeRX6rgl8ADpGY8lzw3EQ
+	hhcgcfvwNtSvpWZ1XNe0UERtG5m824U2DsmFzqoSMjtQUvcOHN580HBAG5hBXCVVw9h5
+	2jfs+/I4byNmajc9I7vGmuX0dkMQ62MUGQrFcUvQ8A7K7znCiK7Xk/WtEBnO6Mh/XgOR
+	IcHQ==
+X-Received: by 10.112.145.7 with SMTP id sq7mr2214796lbb.20.1368109905845;
+	Thu, 09 May 2013 07:31:45 -0700 (PDT)
+Received: from localhost.localdomain ([94.29.72.160])
+	by mx.google.com with ESMTPSA id i1sm1267129lbi.9.2013.05.09.07.31.45
+	for <grub-devel@gnu.org>
+	(version=TLSv1.2 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Thu, 09 May 2013 07:31:45 -0700 (PDT)
+From: Andrey Borzenkov <arvidjaar@gmail.com>
 To: grub-devel@gnu.org
-Subject: [PATCH] fix grub-install efibootmgr presence test with --removable
-Message-ID: <20130509104434.GG28516@rocoto.smurfnet.nu>
-MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="UBnjLfzoMQYIXCvq"
-Content-Disposition: inline
-User-Agent: Mutt/1.5.20 (2009-06-14)
-X-Gm-Message-State: ALoCoQkMvMudBQmPLfl7leK2lTgal9ruQsMFDzrHarQaJhEQUZjESJh/LkSywOtjZWC0Sv7Yulr9
+Subject: [PATCH] clarify network drive description
+Date: Thu,  9 May 2013 18:31:40 +0400
+Message-Id: <1368109900-5375-1-git-send-email-arvidjaar@gmail.com>
+X-Mailer: git-send-email 1.8.1.4
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
-X-Received-From: 74.125.83.42
+X-Received-From: 209.85.217.174
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -56,45 +51,52 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 09 May 2013 10:44:09 -0000
+X-List-Received-Date: Thu, 09 May 2013 14:31:49 -0000
 
+Mention that network drives can include server address and that
+necessary modules are not autoloaded and must be loaded manually. Also
+cross-reference to net_default_server.
 
---UBnjLfzoMQYIXCvq
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Signed-off-by: Andrey Borzenkov <arvidjaar@gmail.com>
 
-When executed for an EFI target, grub-install checks for the path of
-efibootmgr - however, this utility is not required (or used) when
-installing to a removable media (with --removable).
+---
+ ChangeLog      | 5 +++++
+ docs/grub.texi | 9 ++++++---
+ 2 files changed, 11 insertions(+), 3 deletions(-)
 
-However, since grub-install does "set -e", the absence of efibootmgr
-on the system causes the install script to exit with an error code,
-without any message, after a successful installation.
-
-(Found because I'm doing EFI builds on my chromebook.)
-
-Trivial patch attached.
-
-/
-    Leif
-
---UBnjLfzoMQYIXCvq
-Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="efibootmgr-check.patch"
-
-=== modified file 'util/grub-install.in'
---- util/grub-install.in	2013-04-29 10:26:43 +0000
-+++ util/grub-install.in	2013-05-09 10:23:06 +0000
-@@ -754,7 +754,7 @@
-     fi
+diff --git a/ChangeLog b/ChangeLog
+index 33d1265..d661157 100644
+--- a/ChangeLog
++++ b/ChangeLog
+@@ -1,3 +1,8 @@
++2013-05-09  Andrey Borzenkov <arvidjaar@gmail.com>
++
++	* docs/grub.texi (Device syntax): Clarify description of network
++	drives.
++
+ 2013-05-08  Andrey Borzenkov <arvidjaar@gmail.com>
  
-     # Try to make this image bootable using the EFI Boot Manager, if available.
--    efibootmgr="`which efibootmgr`"
-+    efibootmgr="`which efibootmgr`" || true
-     if test "$removable" = no && test -n "$efi_distributor" && \
- 	test -n "$efibootmgr"; then
-         # On Linux, we need the efivars kernel modules.
-
-
---UBnjLfzoMQYIXCvq--
+ 	* docs/grub.texi (Network): Add description of net_default_interface,
+diff --git a/docs/grub.texi b/docs/grub.texi
+index 70c0de8..95b74d8 100644
+--- a/docs/grub.texi
++++ b/docs/grub.texi
+@@ -2531,9 +2531,12 @@ of the partition when installing GRUB).
+ (hd0,1,3)
+ @end example
+ 
+-If you enabled the network support, the special drives @samp{(tftp)},
+-@samp{(http)} and so on ars also available.
+-Before using the network drive, you must initialize the network.
++If you enabled the network support, the special drives
++@code{(@var{protocol}[,@var{server}])} are also available. Supported protocols
++are @samp{http} and @samp{tftp}. If @var{server} is omitted, value of
++environment variable @samp{net_default_server} is used.
++Note that necessary modules (@samp{http} and @samp{tftp}) have to be loaded
++manually. Before using the network drive, you must initialize the network.
+ @xref{Network}, for more information.
+ 
+ If you boot GRUB from a CD-ROM, @samp{(cd)} is available. @xref{Making
+-- 
+tg: (e33686c..) u/net_drive (depends on: master)
 
