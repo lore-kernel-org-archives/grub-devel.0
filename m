@@ -1,49 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UaX23-0005qk-KQ
-	for mharc-grub-devel@gnu.org; Thu, 09 May 2013 16:01:39 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:42875)
+	id 1UaX5U-0006kF-MM
+	for mharc-grub-devel@gnu.org; Thu, 09 May 2013 16:05:12 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:43689)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1UaX1v-0005nB-6W
-	for grub-devel@gnu.org; Thu, 09 May 2013 16:01:36 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1UaX5Q-0006iD-Ms
+	for grub-devel@gnu.org; Thu, 09 May 2013 16:05:10 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1UaX1t-0008WN-6k
-	for grub-devel@gnu.org; Thu, 09 May 2013 16:01:31 -0400
-Received: from mail-lb0-f181.google.com ([209.85.217.181]:45445)
+	(envelope-from <arvidjaar@gmail.com>) id 1UaX5P-0001Z1-MO
+	for grub-devel@gnu.org; Thu, 09 May 2013 16:05:08 -0400
+Received: from mail-lb0-f178.google.com ([209.85.217.178]:65274)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1UaX1t-0008WC-0D
-	for grub-devel@gnu.org; Thu, 09 May 2013 16:01:29 -0400
-Received: by mail-lb0-f181.google.com with SMTP id w10so3430275lbi.26
-	for <grub-devel@gnu.org>; Thu, 09 May 2013 13:01:27 -0700 (PDT)
+	(envelope-from <arvidjaar@gmail.com>) id 1UaX5P-0001Yi-Fv
+	for grub-devel@gnu.org; Thu, 09 May 2013 16:05:07 -0400
+Received: by mail-lb0-f178.google.com with SMTP id x10so3509863lbi.9
+	for <grub-devel@gnu.org>; Thu, 09 May 2013 13:05:06 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=x-received:date:from:to:subject:message-id:in-reply-to:references
-	:x-mailer:mime-version:content-type:content-transfer-encoding;
-	bh=4BTX1wyW4IMXcBtRCxezPWxX3xfk7dkqc6o5Tb51VQY=;
-	b=wlL15J2j1p6jFFX+kmt570ccQubnjiffQ5+jDpKyBZnPSm1ZEy6jRV+UlqGTg1yhXW
-	lN2enQq059x96kTbIKjsk5dnHdOgJ1RNvSxAPq8oAvQZvTmuP71UMSp6yKRbaYqyGFVW
-	xyWY0QrYZ0klsGjI65TGKbq1ehRjij8wHjn7+Fc9PpWPj32NSnvoVtnhbQuZZmqKyh1a
-	TnYVWJ909oEOhAZndtHPsNOsya+X5GypqDb+hjOkouCQSmPfYV4kWb4mfwgi1CKAfjMI
-	6YRlkU1KSn80HOdzLJ0Vg7YZGk04KL+zoW47zKadqRUdL9/KHE7N/fzPce+cXFqiDE7t
-	+hJA==
-X-Received: by 10.152.120.4 with SMTP id ky4mr6207332lab.5.1368129687499;
-	Thu, 09 May 2013 13:01:27 -0700 (PDT)
+	h=x-received:date:from:to:message-id:in-reply-to:references:x-mailer
+	:mime-version:content-type:content-transfer-encoding:resent-date
+	:resent-from:subject:resent-message-id:resent-to;
+	bh=vkNIvYetUIUAAM0ubzim1RiLykoqoIcGmbKJ+WiQsYc=;
+	b=hXM/QY5na9nkCgZCpUCVMBD2kiOZd47AT46eYnmu17RilrEvsRbU6EPpTw3CQkV90h
+	oGNMI75hcAPljPINLHTWeMkVdDpOzl9GJ9Xs8hyhkbVtWWjS8Iqg4BUsxb9MPAx9BU8R
+	4hTSLj6hX3WinbbHht4K0cIo4uhA9GRdK0JppUKsoFr4/mm/JCSvL4YWb+JiDB3CRq4o
+	znu4qlat5xNlwfoWxgCoOosoyp9hx7QeUEHqvH3YkWx+ETQiz53DCF9ZV3WcAAJ13cPM
+	4Ldh7XkyUBCYPRWryLGCaXwcfQEqAUM2fzZ4BHsJVDnGQYvtcQDQZCbc5olDGVHjdKQV
+	fN1w==
+X-Received: by 10.112.204.100 with SMTP id kx4mr1682723lbc.17.1368129906373;
+	Thu, 09 May 2013 13:05:06 -0700 (PDT)
 Received: from opensuse.site ([94.29.72.160])
-	by mx.google.com with ESMTPSA id mp1sm1664199lbb.5.2013.05.09.13.01.26
+	by mx.google.com with ESMTPSA id i1sm1657208lbi.9.2013.05.09.13.05.05
 	for <grub-devel@gnu.org> (version=SSLv3 cipher=RC4-SHA bits=128/128);
-	Thu, 09 May 2013 13:01:26 -0700 (PDT)
-Date: Fri, 10 May 2013 00:01:25 +0400
-From: Andrey Borzenkov <arvidjaar@gmail.com>
-To: grub-devel@gnu.org
-Subject: Re: [PATCH] fix grub-install efibootmgr presence test with --removable
-Message-ID: <20130510000125.46e6b43e@opensuse.site>
-In-Reply-To: <20130509104434.GG28516@rocoto.smurfnet.nu>
-References: <20130509104434.GG28516@rocoto.smurfnet.nu>
+	Thu, 09 May 2013 13:05:06 -0700 (PDT)
+Date: Fri, 10 May 2013 00:03:47 +0400
+From: Andrey Borzenkov <arvidjaar@gmail.com> (by way of Andrey Borzenkov
+	<arvidjaar@gmail.com>)
+To: Andrey Borzenkov <arvidjaar@gmail.com>
+Message-ID: <20130510000347.682005d0@opensuse.site>
+In-Reply-To: <20130509223205.2ce91646@opensuse.site>
+References: <20130509223205.2ce91646@opensuse.site>
 X-Mailer: Claws Mail 3.9.0 (GTK+ 2.24.14; x86_64-suse-linux-gnu)
 Mime-Version: 1.0
 Content-Type: text/plain; charset=KOI8-R
 Content-Transfer-Encoding: 8bit
+Resent-Date: Fri, 10 May 2013 00:05:05 +0400
+Resent-From: Andrey Borzenkov <arvidjaar@gmail.com>
+Subject: Re: Loading OS/X 10.7 by grub x86_64-efi fails
+Resent-Message-ID: <20130510000505.392f7d5d@opensuse.site>
+Resent-To: grub-devel@gnu.org
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
-X-Received-From: 209.85.217.181
+X-Received-From: 209.85.217.178
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -56,27 +62,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 09 May 2013 20:01:36 -0000
+X-List-Received-Date: Thu, 09 May 2013 20:05:11 -0000
 
-В Thu, 9 May 2013 10:44:35 +0000
-Leif Lindholm <leif.lindholm@linaro.org> пишет:
+В Thu, 9 May 2013 22:32:05 +0400
+Andrey Borzenkov <arvidjaar@gmail.com> пишет:
 
-> When executed for an EFI target, grub-install checks for the path of
-> efibootmgr - however, this utility is not required (or used) when
-> installing to a removable media (with --removable).
+> I have MacBook (Pro?) 3.1 with OS/X 10.7. I installed as second OS
+> openSUSE 12.3 using EFI CD boot (worked just fine) and x86_64-efi
+> grub2. I had to manually bless grub on EFI partition to actually boot
+> it. os-prober also found installed OS/X and added to boot menu.
 > 
-> However, since grub-install does "set -e", the absence of efibootmgr
-> on the system causes the install script to exit with an error code,
-> without any message, after a successful installation.
-> 
+> The problem is, both 32 and 64 menu options crash during boot. Is it
+> supposed to work in the first place? If yes, which diagnostic I can
+> collect to debug it further?
 
-Yes, was hit by this as well. Makes sense really. 
-
-> (Found because I'm doing EFI builds on my chromebook.)
-> 
-> Trivial patch attached.
-> 
-> /
->     Leif
-
+To add - 30_os-prober is using xnu_* commands to boot OS X, and they
+failed. Chainloading of /usr/standalone/i386/boot.efi works in current
+trunk.
 
