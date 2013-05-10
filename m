@@ -1,51 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Uan88-0005WG-MV
-	for mharc-grub-devel@gnu.org; Fri, 10 May 2013 09:13:00 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:56681)
+	id 1UaolV-0006aF-G5
+	for mharc-grub-devel@gnu.org; Fri, 10 May 2013 10:57:45 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:33164)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Uan85-0005Tf-Su
-	for grub-devel@gnu.org; Fri, 10 May 2013 09:12:59 -0400
+	(envelope-from <phcoder@gmail.com>) id 1UaolS-0006Zr-VG
+	for grub-devel@gnu.org; Fri, 10 May 2013 10:57:44 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Uan83-0002Zf-PJ
-	for grub-devel@gnu.org; Fri, 10 May 2013 09:12:57 -0400
-Received: from mail-la0-x22c.google.com ([2a00:1450:4010:c03::22c]:47058)
+	(envelope-from <phcoder@gmail.com>) id 1UaolR-0006SX-V6
+	for grub-devel@gnu.org; Fri, 10 May 2013 10:57:42 -0400
+Received: from mail-ee0-f49.google.com ([74.125.83.49]:62909)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Uan83-0002ZA-IP
-	for grub-devel@gnu.org; Fri, 10 May 2013 09:12:55 -0400
-Received: by mail-la0-f44.google.com with SMTP id ed20so3971612lab.17
-	for <grub-devel@gnu.org>; Fri, 10 May 2013 06:12:54 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1UaolR-0006SS-P0
+	for grub-devel@gnu.org; Fri, 10 May 2013 10:57:41 -0400
+Received: by mail-ee0-f49.google.com with SMTP id d17so2263181eek.36
+	for <grub-devel@gnu.org>; Fri, 10 May 2013 07:57:41 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=x-received:date:from:to:subject:message-id:in-reply-to:references
-	:x-mailer:mime-version:content-type;
-	bh=VO7TxQBxXMDT2JDR/cokhWiPqJJFyfhAAlhVEbK/fd4=;
-	b=xgJzYjNXGeOTPmdeg6AMcSOHOGbcZ+sdCGxSDj/c61kU9q7MzTca9MYU/0zV0NBuYH
-	8nk9Cny3ZBOXvG7t/hugApn30z/eX+44DpElMMZWyvOYroGBdb0KgMOIw52JpIuL4phr
-	TqcdNgCd/f3fct488+TnluiiotfOPcYgpnr+SckJ7umvgZClBo8qwAZIVE8qE/OsBB6H
-	pLb6b09N1PohoHmN2K24q+HsM38XG/USCZR229OEnjEwIYUbpR5XDco3f+zbJwbU64fO
-	TFkrdXySE74YgaYJjKnaZCr81WMI3RoNI9P2/tE7LT2SilwGiIqzTGJdlmC/FpiKp4I9
-	4Kiw==
-X-Received: by 10.112.163.167 with SMTP id yj7mr3052579lbb.107.1368191574641; 
-	Fri, 10 May 2013 06:12:54 -0700 (PDT)
-Received: from opensuse.site ([94.29.72.160])
-	by mx.google.com with ESMTPSA id jr19sm919901lab.0.2013.05.10.06.12.54
-	for <grub-devel@gnu.org> (version=SSLv3 cipher=RC4-SHA bits=128/128);
-	Fri, 10 May 2013 06:12:54 -0700 (PDT)
-Date: Fri, 10 May 2013 17:12:50 +0400
-From: Andrey Borzenkov <arvidjaar@gmail.com>
+	h=x-received:message-id:date:from:user-agent:mime-version:to:subject
+	:references:in-reply-to:x-enigmail-version:content-type;
+	bh=u7tE1/Qi3I3ZMFrQQrNOID1YtSgsNbLjFeLhyJLYLyk=;
+	b=wSnrmI1uxVOckjQNTgmJye47hWrxSg0cVaq1khNkeR9rF2z/2jTNcduOLCN+aOoA19
+	HZYxRaGvcNnwRFRBke8FZ4CD0SIMbJpBu3W2PU/WHbEzJEE4wAIhXZW1zVrv9epQPoYm
+	M5ZK2wejtO5kryLWRett87am4teH9ipa1OcRIdLltYKcJvr7Wx+LvLCiu/rKu6gyzno+
+	YmvqlhoWZkWRB2dVGAUke/htybEuJw5pZkD+lqyDPHhD9+1gf+OAA/kGsPm10AmpgtAI
+	hIbRfHVD+YqMTfoCM6NTxc69cNcSKTpk27YJv0fVyL6qmwoDEzGoWYKIwZjTHct6Pf2R
+	53qg==
+X-Received: by 10.14.0.129 with SMTP id 1mr41907922eeb.43.1368197860436;
+	Fri, 10 May 2013 07:57:40 -0700 (PDT)
+Received: from debian.x201.phnet (245-188.1-85.cust.bluewin.ch. [85.1.188.245])
+	by mx.google.com with ESMTPSA id w52sm3998094eev.12.2013.05.10.07.57.39
+	for <grub-devel@gnu.org>
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Fri, 10 May 2013 07:57:39 -0700 (PDT)
+Message-ID: <518D0AE2.4010606@gmail.com>
+Date: Fri, 10 May 2013 16:57:38 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:10.0.12) Gecko/20130116 Icedove/10.0.12
+MIME-Version: 1.0
 To: grub-devel@gnu.org
-Subject: Re: Loading OS/X 10.7 by grub x86_64-efi fails
-Message-ID: <20130510171250.1f7c17e6@opensuse.site>
-In-Reply-To: <518CE5A2.3060500@gmail.com>
-References: <20130509223205.2ce91646@opensuse.site>
-	<518CE5A2.3060500@gmail.com>
-X-Mailer: Claws Mail 3.9.0 (GTK+ 2.24.14; x86_64-suse-linux-gnu)
-Mime-Version: 1.0
-Content-Type: multipart/signed; micalg=PGP-SHA1;
-	boundary="Sig_/RNG+lUbDdEyV/wClSTfxScD";
-	protocol="application/pgp-signature"
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::22c
+Subject: Re: [PATCH] fix grub-install efibootmgr presence test with --removable
+References: <20130509104434.GG28516@rocoto.smurfnet.nu>
+In-Reply-To: <20130509104434.GG28516@rocoto.smurfnet.nu>
+X-Enigmail-Version: 1.4.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enigD3FF600666DE7AD67C6C5FA8"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 74.125.83.49
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -58,47 +61,57 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 10 May 2013 13:12:59 -0000
+X-List-Received-Date: Fri, 10 May 2013 14:57:44 -0000
 
---Sig_/RNG+lUbDdEyV/wClSTfxScD
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enigD3FF600666DE7AD67C6C5FA8
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-=D0=92 Fri, 10 May 2013 14:18:42 +0200
-Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=B8=
-=D1=88=D0=B5=D1=82:
+On 09.05.2013 12:44, Leif Lindholm wrote:
 
-> On 09.05.2013 20:32, Andrey Borzenkov wrote:
->=20
-> > I have MacBook (Pro?) 3.1 with OS/X 10.7. I installed as second OS
-> > openSUSE 12.3 using EFI CD boot (worked just fine) and x86_64-efi
-> > grub2. I had to manually bless grub on EFI partition to actually boot
-> > it. os-prober also found installed OS/X and added to boot menu.
-> >=20
-> > The problem is, both 32 and 64 menu options crash during boot. Is it
-> > supposed to work in the first place? If yes, which diagnostic I can
-> > collect to debug it further?
->=20
-> I suppose that the bootargs structure may have changed. I'll look into
-> it, thank you for reporting.
+> When executed for an EFI target, grub-install checks for the path of
+> efibootmgr - however, this utility is not required (or used) when
+> installing to a removable media (with --removable).
 >=20
 
-BTW I succeeded to boot OS X by
-chainloading /usr/standalone/i386/boot.efi. This needed current trunk
-with multiarch format support (on stock 2.00 I simply got unknown error
-back).
+This patch would simply ignore the problem. I comitted another fix which
+is cleaner.
 
---Sig_/RNG+lUbDdEyV/wClSTfxScD
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Disposition: attachment; filename=signature.asc
+> However, since grub-install does "set -e", the absence of efibootmgr
+> on the system causes the install script to exit with an error code,
+> without any message, after a successful installation.
+>=20
+> (Found because I'm doing EFI builds on my chromebook.)
+>=20
+> Trivial patch attached.
+>=20
+> /
+>     Leif
+>=20
+>=20
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+
+
+
+
+--------------enigD3FF600666DE7AD67C6C5FA8
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
-Version: GnuPG v2.0.19 (GNU/Linux)
+Version: GnuPG v1.4.12 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
 
-iEYEARECAAYFAlGM8lUACgkQR6LMutpd94zjQQCfRo0/t5tXejWT5kAkD5h4c6qw
-rH8AoLfyYi4aISUE8T/OGyzNOKTwFBUJ
-=TYeq
+iF4EAREKAAYFAlGNCuIACgkQNak7dOguQgnJXgD5AQPF9n9ibOxVl/m8Y4WtdtjR
+iwbpT6VERPSMp2WrFycA/jXjEQiQLxg+TEg0Kkbj26zCdM3NHz1XIw3aiquVaxVC
+=Uaw3
 -----END PGP SIGNATURE-----
 
---Sig_/RNG+lUbDdEyV/wClSTfxScD--
+--------------enigD3FF600666DE7AD67C6C5FA8--
 
