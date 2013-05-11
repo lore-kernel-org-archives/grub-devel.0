@@ -1,57 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Ub1iA-0006Gr-6c
-	for mharc-grub-devel@gnu.org; Sat, 11 May 2013 00:47:10 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:53678)
+	id 1Ub3cW-0003QJ-QH
+	for mharc-grub-devel@gnu.org; Sat, 11 May 2013 02:49:28 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:42787)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Ub1i7-0006Ei-Sy
-	for grub-devel@gnu.org; Sat, 11 May 2013 00:47:08 -0400
+	(envelope-from <phcoder@gmail.com>) id 1Ub3cU-0003Pa-5b
+	for grub-devel@gnu.org; Sat, 11 May 2013 02:49:27 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Ub1i7-0002u0-2U
-	for grub-devel@gnu.org; Sat, 11 May 2013 00:47:07 -0400
-Received: from mail-lb0-f180.google.com ([209.85.217.180]:61853)
+	(envelope-from <phcoder@gmail.com>) id 1Ub3cT-0005Br-7t
+	for grub-devel@gnu.org; Sat, 11 May 2013 02:49:26 -0400
+Received: from mail-ea0-x22f.google.com ([2a00:1450:4013:c01::22f]:45765)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>)
-	id 1Ub1i5-0002sf-2n; Sat, 11 May 2013 00:47:05 -0400
-Received: by mail-lb0-f180.google.com with SMTP id v1so4763378lbd.25
-	for <multiple recipients>; Fri, 10 May 2013 21:47:03 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1Ub3cT-0005Bi-26
+	for grub-devel@gnu.org; Sat, 11 May 2013 02:49:25 -0400
+Received: by mail-ea0-f175.google.com with SMTP id q10so2550295eaj.20
+	for <grub-devel@gnu.org>; Fri, 10 May 2013 23:49:24 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=x-received:date:from:to:cc:subject:message-id:in-reply-to
-	:references:x-mailer:mime-version:content-type
-	:content-transfer-encoding;
-	bh=yJauPF67HC9QwCa+UDs/vsTKI5DUo4czomiobYEA/gU=;
-	b=EhgEtNdjNEQeVwqn+rG3Cpp9GUO7RhWblU1dbUCpB9kGLVcdPcftFYJzSA8q1OlU/6
-	kPT0pvRbFtFMx9RfcWMPUXGfj8xPuZQlM8vVkenvpMIr5nWi75NlPL8ePTK33qmny2Av
-	xshDdSpN0XjbnlNr1z5eKpOgT5mWIGi+37jLVr0MEA93HFaiTAyCt+7i7CWYVxXJqbQ5
-	EtUx3gtQeoL8MXgBhuul1BAyxy7l+apUaDbhoaIvfDeZswDOz0zP0d23oBj2swP6BImi
-	fh5AYh+12xjD9f0y8fgjsUSF4H7AalKxPJ2VLoSkNVilEBvq2zpRq0+H4kvMV/8i1T1m
-	r3tw==
-X-Received: by 10.152.7.102 with SMTP id i6mr8888650laa.18.1368247623906;
-	Fri, 10 May 2013 21:47:03 -0700 (PDT)
-Received: from opensuse.site ([94.29.72.160])
-	by mx.google.com with ESMTPSA id r9sm1783547lbr.3.2013.05.10.21.47.03
-	for <multiple recipients>
-	(version=SSLv3 cipher=RC4-SHA bits=128/128);
-	Fri, 10 May 2013 21:47:03 -0700 (PDT)
-Date: Sat, 11 May 2013 08:47:02 +0400
-From: Andrey Borzenkov <arvidjaar@gmail.com>
-To: Rigoberto Corujo <rcorujo@yahoo.com>
-Subject: Re: Obtaining the MAC address of the boot NIC for a PXE boot
-Message-ID: <20130511084702.3b23ee24@opensuse.site>
-In-Reply-To: <1368202377.58319.YahooMailNeo@web120202.mail.ne1.yahoo.com>
-References: <1367240132.58582.YahooMailNeo@web120204.mail.ne1.yahoo.com>
-	<20130501185934.3f2b9c28@opensuse.site>
-	<1368034067.35751.YahooMailNeo@web120203.mail.ne1.yahoo.com>
-	<20130508232529.45088742@opensuse.site>
-	<1368202377.58319.YahooMailNeo@web120202.mail.ne1.yahoo.com>
-X-Mailer: Claws Mail 3.9.0 (GTK+ 2.24.14; x86_64-suse-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=KOI8-R
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-	[fuzzy]
-X-Received-From: 209.85.217.180
-Cc: "help-grub@gnu.org" <help-grub@gnu.org>,
-	"grub-devel@gnu.org" <grub-devel@gnu.org>
+	h=x-received:message-id:date:from:user-agent:mime-version:to:subject
+	:references:in-reply-to:x-enigmail-version:content-type;
+	bh=+Os3l/tauxcT2awVcI1a5p5smCMBCPqpxt/XBL+JWpE=;
+	b=kH5wpAlCFjT5mkJoudOK4nNf2bFGH+R7rqR5WWbE6UotwWDqA27Mg+Mc7p16tkwZ6l
+	yT85irPwMQPI41J1yb6txXe7UjITbi5BcPyMUT47PvFdz6CBgOGIk2BM1AXBmGEYQZQq
+	czreAz5SAs/4A7+RWrEesmIsFXgRb1v4l8sGQmmEctULG4+zQ5LulAXTUb0M/j4lhAO4
+	HAT2CzAPPjW5y6We9uASrq3uP+4g96KN3jv6V+WbX+VAH+9ierFbTyKs8CjMrpGmtA79
+	f9owzWiqGV6bJRiW+7yasL8wfJ46DJG7AoZOv38C55UWaTs9U8hoQmUSJqIG5ZXByDt8
+	VLpA==
+X-Received: by 10.15.93.193 with SMTP id w41mr39456033eez.22.1368254964216;
+	Fri, 10 May 2013 23:49:24 -0700 (PDT)
+Received: from debian.x201.phnet (245-188.1-85.cust.bluewin.ch. [85.1.188.245])
+	by mx.google.com with ESMTPSA id e50sm8061537eev.13.2013.05.10.23.49.22
+	for <grub-devel@gnu.org>
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Fri, 10 May 2013 23:49:23 -0700 (PDT)
+Message-ID: <518DE9DC.1040005@gmail.com>
+Date: Sat, 11 May 2013 08:49:00 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:10.0.12) Gecko/20130116 Icedove/10.0.12
+MIME-Version: 1.0
+To: grub-devel@gnu.org
+Subject: Re: [PATCH] fix grub-install efibootmgr presence test with --removable
+References: <20130509104434.GG28516@rocoto.smurfnet.nu>
+	<518D0AE2.4010606@gmail.com>
+	<20130511084312.4bfc9ac6@opensuse.site>
+In-Reply-To: <20130511084312.4bfc9ac6@opensuse.site>
+X-Enigmail-Version: 1.4.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig3327F7C61DD305ACFA57B895"
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4013:c01::22f
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -64,28 +63,63 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 11 May 2013 04:47:09 -0000
+X-List-Received-Date: Sat, 11 May 2013 06:49:27 -0000
 
-÷ Fri, 10 May 2013 09:12:57 -0700 (PDT)
-Rigoberto Corujo <rcorujo@yahoo.com> ÐÉÛÅÔ:
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig3327F7C61DD305ACFA57B895
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-> 
-> Thank you Andrey. šI can confirm that the net_default_interface, net_default_ip, and net_default_mac variables worked as expected. šI did notice, however, then when I'm in the grub shell and I type "set", these variables show up in the list, but they have no values, which makes it appear as if something is wrong. šIf I echo the variables, however, I do see their correct values.
-> 
+On 11.05.2013 06:43, Andrey Borzenkov wrote:
 
-Does it behave better with patch below?
+> =D0=92 Fri, 10 May 2013 16:57:38 +0200
+> Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=
+=B8=D1=88=D0=B5=D1=82:
+>=20
+>> On 09.05.2013 12:44, Leif Lindholm wrote:
+>>
+>>> When executed for an EFI target, grub-install checks for the path of
+>>> efibootmgr - however, this utility is not required (or used) when
+>>> installing to a removable media (with --removable).
+>>>
+>>
+>> This patch would simply ignore the problem. I comitted another fix whi=
+ch
+>> is cleaner.
+>>
+>=20
+> Note that "which command" already prints error message when command was=
 
-diff --git a/grub-core/kern/corecmd.c b/grub-core/kern/corecmd.c
-index cfab676..1700eb4 100644
---- a/grub-core/kern/corecmd.c
-+++ b/grub-core/kern/corecmd.c
-@@ -40,7 +40,7 @@ grub_core_cmd_set (struct grub_command *cmd __attribute__ ((unused)),
-     {
-       struct grub_env_var *env;
-       FOR_SORTED_ENV (env)
--	grub_printf ("%s=%s\n", env->name, env->value);
-+	grub_printf ("%s=%s\n", env->name, grub_env_get (env->name));
-       return 0;
-     }
- 
+> not found, so additional error output is strictly speaking redundant.
+>=20
+
+It doesn't.
+phcoder@debian.x201.phnet:08:48:40:~$ which ttt
+phcoder@debian.x201.phnet:08:48:41:~$
+
+>=20
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+
+
+
+
+--------------enig3327F7C61DD305ACFA57B895
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.12 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+
+iF4EAREKAAYFAlGN6e0ACgkQNak7dOguQgmrugD7BEtZxztg8d0tDhtTgupv2xXk
+Hsk2VdSYpsr/drLA2vIBAJXz/6jAFiOFw8mtYYMCm6ROzjb8bE6uRzd508C/M267
+=fRqK
+-----END PGP SIGNATURE-----
+
+--------------enig3327F7C61DD305ACFA57B895--
 
