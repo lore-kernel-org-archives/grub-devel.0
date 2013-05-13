@@ -1,51 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UbuoJ-0001fO-Od
-	for mharc-grub-devel@gnu.org; Mon, 13 May 2013 11:37:11 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:49819)
+	id 1UbvJW-0005sF-0Z
+	for mharc-grub-devel@gnu.org; Mon, 13 May 2013 12:09:26 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:59614)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1UbuoD-0001db-5S
-	for grub-devel@gnu.org; Mon, 13 May 2013 11:37:09 -0400
+	(envelope-from <phcoder@gmail.com>) id 1UbvJT-0005s7-I7
+	for grub-devel@gnu.org; Mon, 13 May 2013 12:09:24 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1Ubuo9-00057f-V9
-	for grub-devel@gnu.org; Mon, 13 May 2013 11:37:05 -0400
-Received: from mail-ea0-x22e.google.com ([2a00:1450:4013:c01::22e]:48308)
+	(envelope-from <phcoder@gmail.com>) id 1UbvJP-00086W-8q
+	for grub-devel@gnu.org; Mon, 13 May 2013 12:09:21 -0400
+Received: from mail-ea0-x22d.google.com ([2a00:1450:4013:c01::22d]:44751)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1Ubuo9-00057W-Ok
-	for grub-devel@gnu.org; Mon, 13 May 2013 11:37:01 -0400
-Received: by mail-ea0-f174.google.com with SMTP id z7so2648173eaf.5
-	for <grub-devel@gnu.org>; Mon, 13 May 2013 08:37:00 -0700 (PDT)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=google.com; s=20120113;
-	h=x-received:date:from:to:cc:subject:message-id:mime-version
-	:content-type:content-disposition:user-agent:x-gm-message-state;
-	bh=7z4lgTubPLkGzol2TgGyiyczX3AS4I8ld0egAkiKjLY=;
-	b=AMviaJz1tMX/Mss85Qt5UTaphzFGMjGnUq4RnUe0hNr88MecRRvjZC/T7EK3vZ9u+m
-	ZeQrqWZgvcYdzwnQKYij2tYHWoAY05tdqa9sl0KsbXKrlg1iZBo5maVw5q9OUS0SybZN
-	FH7xC9JBjYYCGdyAFCjxA7BgNq49B3qcCqYbY5EaQUr0/2qOUFBRLSNY24rOcFeS2Mse
-	XjSl+hDC9UfkdI9oyVxCQ9nkLPUAsqm8sq0jl4UfP6xJsgiuZnLy2FxuUBMmlSMbyuZG
-	tJSrGNKv/G7yKaFnrDTZe8lzBxxxqulghnzVv89qlqJ2NZGkJfnoajYRygnseTw4ZLup
-	+PEQ==
-X-Received: by 10.14.0.129 with SMTP id 1mr79282621eeb.43.1368459420583;
-	Mon, 13 May 2013 08:37:00 -0700 (PDT)
-Received: from rocoto.smurfnet.nu ([2001:4b98:dc0:41:216:3eff:fea7:75f3])
-	by mx.google.com with ESMTPSA id c42sm3255170eeb.10.2013.05.13.08.36.58
-	for <multiple recipients>
-	(version=TLSv1 cipher=RC4-SHA bits=128/128);
-	Mon, 13 May 2013 08:36:59 -0700 (PDT)
-Date: Mon, 13 May 2013 15:37:32 +0000
-From: Leif Lindholm <leif.lindholm@linaro.org>
-To: grub-devel@gnu.org
-Subject: [PATCH] ARM U-Boot BSS zeroing
-Message-ID: <20130513153729.GL28516@rocoto.smurfnet.nu>
+	(envelope-from <phcoder@gmail.com>) id 1UbvJP-000866-2b
+	for grub-devel@gnu.org; Mon, 13 May 2013 12:09:19 -0400
+Received: by mail-ea0-f173.google.com with SMTP id n15so788357ead.4
+	for <grub-devel@gnu.org>; Mon, 13 May 2013 09:09:17 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=x-received:message-id:date:from:user-agent:mime-version:to:subject
+	:references:in-reply-to:x-enigmail-version:content-type;
+	bh=no/a5mzO0J6M8Rrw91jPiYuZ/eN18x8BChTYoucwpKA=;
+	b=eMaH/Af/KInXe/M8oeuBXOH0Y1ankVvOGMobUdXkEplj3/l8ikaHjhP9tpk29xcgsf
+	CXyJIu/0BurJkJ1LanwaiSR5G4nBbK+Svw2aRgZ3qfScGHvol6S5XZqxn1Xu0sSi9teL
+	WT5j/ugZf51/Z8D+ZDIVBq/eiyx3I4qUMU1AvADoOPx8L1Pdr65hhLFCyGPmcLPdogKF
+	7HjhdHm4aUPUkPADVnm7EskFblMk2f1TnCOBpKx3EvGutLzSPGmAwftyV9ZQsGQ9jKRe
+	a+voMjxUVAE92HXaw8kQaXkbyIE5HpfT7taIE8N/9MkjjQbO++PPFqT1Thop+GoXp/Tb
+	mBmA==
+X-Received: by 10.14.100.1 with SMTP id y1mr80634444eef.9.1368461357832;
+	Mon, 13 May 2013 09:09:17 -0700 (PDT)
+Received: from debian.x201.phnet (245-188.1-85.cust.bluewin.ch. [85.1.188.245])
+	by mx.google.com with ESMTPSA id q1sm23901917eez.6.2013.05.13.09.09.16
+	for <grub-devel@gnu.org>
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Mon, 13 May 2013 09:09:16 -0700 (PDT)
+Message-ID: <5191101D.80502@gmail.com>
+Date: Mon, 13 May 2013 18:09:01 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:10.0.12) Gecko/20130116 Icedove/10.0.12
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="WIIRZ1HQ6FgrlPgb"
-Content-Disposition: inline
-User-Agent: Mutt/1.5.20 (2009-06-14)
-X-Gm-Message-State: ALoCoQnfGgXA9zNIoIR0Xx6+JxfiCTo1Vh3tsUEgZbsGtOYASUC0cMgdZbChA5eK5XS3Fo47oTAB
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH] ARM U-Boot BSS zeroing
+References: <20130513153729.GL28516@rocoto.smurfnet.nu>
+In-Reply-To: <20130513153729.GL28516@rocoto.smurfnet.nu>
+X-Enigmail-Version: 1.4.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig09660CFD823F3E276E4637CB"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4013:c01::22e
-Cc: patches@linaro.org
+X-Received-From: 2a00:1450:4013:c01::22d
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -58,49 +61,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 13 May 2013 15:37:09 -0000
+X-List-Received-Date: Mon, 13 May 2013 16:09:25 -0000
+
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig09660CFD823F3E276E4637CB
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+Could you request savannah membership so you have commit rights to this
+branch?
+Will you be at LinuxTag?
+On 13.05.2013 17:37, Leif Lindholm wrote:
+
+> The import into the collaborative branch discarded the call to
+> get_real_bss_start before starting the BSS zeroing operation.
+>=20
+> While get_real_bss_start might have been a bit of an ugly hack,
+> simply discarding it means that we now end up doing unaligned
+> STR operations, and any platform with MMU disabled fails to boot.
+>=20
+> The attached patch prepends a bytewise zeroing loop until
+> word-aligned, and then continue as before.
+>=20
+> /
+>     Leif
+>=20
+>=20
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
 
---WIIRZ1HQ6FgrlPgb
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-
-The import into the collaborative branch discarded the call to
-get_real_bss_start before starting the BSS zeroing operation.
-
-While get_real_bss_start might have been a bit of an ugly hack,
-simply discarding it means that we now end up doing unaligned
-STR operations, and any platform with MMU disabled fails to boot.
-
-The attached patch prepends a bytewise zeroing loop until
-word-aligned, and then continue as before.
-
-/
-    Leif
-
---WIIRZ1HQ6FgrlPgb
-Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="bss_zero_fix.patch"
-
-=== modified file 'grub-core/kern/arm/uboot/startup.S'
---- grub-core/kern/arm/uboot/startup.S	2013-05-03 13:07:39 +0000
-+++ grub-core/kern/arm/uboot/startup.S	2013-05-13 14:59:43 +0000
-@@ -100,7 +100,13 @@
- 	@ Since we _are_ the C run-time, we need to manually zero the BSS
- 	@ region before continuing
- 	ldr	r0, =EXT_C(__bss_start)	@ zero from here
--	ldr	r1, =EXT_C(_end)		@ to here
-+	@ If unaligned, bytewise zero until base address aligned.
-+	mov	r1, #0
-+1:	tst	r0, #3
-+	beq	2f
-+	strb	r1, [r0], #1
-+	b	1b
-+2:	ldr	r1, =EXT_C(_end)		@ to here
- 	mov	r2, #0
- 1:	str	r2, [r0], #4
- 	cmp	r0, r1
 
 
---WIIRZ1HQ6FgrlPgb--
+--------------enig09660CFD823F3E276E4637CB
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.12 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+
+iF4EAREKAAYFAlGRECsACgkQNak7dOguQglCzAD+NghHGZuGHPVaXT48dJX0efuv
+b/YKU1M1IbBKa+Cbh4oA/26pCsCUVnQrQ4oarCvELSHmfo/7AM9RqOSKlONZqxpL
+=FqjP
+-----END PGP SIGNATURE-----
+
+--------------enig09660CFD823F3E276E4637CB--
 
