@@ -1,46 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UcEyQ-00072O-Ks
-	for mharc-grub-devel@gnu.org; Tue, 14 May 2013 09:08:58 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:54598)
+	id 1UcHmu-0003Np-Ir
+	for mharc-grub-devel@gnu.org; Tue, 14 May 2013 12:09:16 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:35367)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <goswin-v-b@web.de>) id 1UcEyJ-0006sl-9j
-	for grub-devel@gnu.org; Tue, 14 May 2013 09:08:56 -0400
+	(envelope-from <phcoder@gmail.com>) id 1UcHmr-0003MQ-HJ
+	for grub-devel@gnu.org; Tue, 14 May 2013 12:09:15 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <goswin-v-b@web.de>) id 1UcEyD-0003Wx-Om
-	for grub-devel@gnu.org; Tue, 14 May 2013 09:08:51 -0400
-Received: from mout.web.de ([212.227.17.11]:57318)
+	(envelope-from <phcoder@gmail.com>) id 1UcHmm-00012L-Lm
+	for grub-devel@gnu.org; Tue, 14 May 2013 12:09:13 -0400
+Received: from mail-ee0-f48.google.com ([74.125.83.48]:46306)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <goswin-v-b@web.de>) id 1UcExM-00031O-FJ
-	for grub-devel@gnu.org; Tue, 14 May 2013 09:07:52 -0400
-Received: from frosties.localnet ([95.208.119.3]) by smtp.web.de (mrweb102)
-	with ESMTPSA (Nemesis) id 0LjJL9-1U6CrI1MDP-00d7fq for
-	<grub-devel@gnu.org>; Tue, 14 May 2013 15:07:51 +0200
-Received: from mrvn by frosties.localnet with local (Exim 4.80)
-	(envelope-from <goswin-v-b@web.de>) id 1UcExC-00083B-5j
-	for grub-devel@gnu.org; Tue, 14 May 2013 15:07:42 +0200
-Date: Tue, 14 May 2013 15:07:42 +0200
-From: Goswin von Brederlow <goswin-v-b@web.de>
-To: grub-devel@gnu.org
-Subject: Re: Where is GRUB development?
-Message-ID: <20130514130742.GD27079@frosties>
-References: <CAKRnqN+x-DHm69TyKM-XCPQ6MeJWpa29ALe77o5aLGh+sFTd8w@mail.gmail.com>
-	<20130513170714.GC14305@csclub.uwaterloo.ca>
-	<20130513220941.391f464d@opensuse.site>
-	<20130513181650.GD14305@csclub.uwaterloo.ca>
-	<CAKRnqNLmybeNepT93g3aHJnzOveseyPRywYRy+jr2OZB0VL3zg@mail.gmail.com>
-	<20130513195446.GE14305@csclub.uwaterloo.ca>
+	(envelope-from <phcoder@gmail.com>) id 1UcHmm-00012H-CW
+	for grub-devel@gnu.org; Tue, 14 May 2013 12:09:08 -0400
+Received: by mail-ee0-f48.google.com with SMTP id b47so439234eek.7
+	for <grub-devel@gnu.org>; Tue, 14 May 2013 09:09:07 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=mime-version:x-received:in-reply-to:references:date:message-id
+	:subject:from:to:content-type;
+	bh=orXN8HUhwWk1C3ohJlmqURE58nnus2u/McMZm2k9CqQ=;
+	b=yiUhRm3AcbAyauQVJUqDIOcGF5zrhkcCsiBhxPeEtrC6xSF67D8DZT1tGGkRnXNH6O
+	jX9mqFfW15Q8XJ54ZUXTeKMPu9EY0OqYfeM8paHoiBBsmyr98EfG8VWLxZRLem9m2jTJ
+	EuunLhUECGpBBfrk6T66YFH9RaZJHWVINutG34AfFnNyjMOB77GjXCkwUFikUQymtIMp
+	vZmMrhH+tpuhDo3VcTmT1wxF44RYTGJmlHMi00THq9FbQprAMSoQDa0zam7DQcYmSkXV
+	5S/iRtNRTpqeB2E2RHgeDmp392NkQBPA/dKnSrQgnzxcqBI9fs7Ar4InBPMgEweBRdpO
+	UHTw==
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20130513195446.GE14305@csclub.uwaterloo.ca>
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-Provags-ID: V02:K0:A2yLF1TERUJD0JTaPzc+iKVjZ6qqaXrb/0XVl/y6ZDg
-	rlLake8bi0snHIpaKSSlJPoGwEZv/08kSy/4w9Gsnw53yCTgq8
-	1YsgXs/mwbmqij/gVbSdsj3WXglykiDaJ7BrKDuh4t0Dcjbf7i
-	A9ln3uLP2AFUTYp3y+hxxnd41yWtQA/sZY2BjuMzzVrDA9HQ9P
-	SlDbF36c7sD1zM4qr4Nrg==
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 212.227.17.11
+X-Received: by 10.15.93.193 with SMTP id w41mr82193012eez.22.1368547747582;
+	Tue, 14 May 2013 09:09:07 -0700 (PDT)
+Received: by 10.223.4.155 with HTTP; Tue, 14 May 2013 09:09:07 -0700 (PDT)
+Received: by 10.223.4.155 with HTTP; Tue, 14 May 2013 09:09:07 -0700 (PDT)
+In-Reply-To: <20130514130231.GC27079@frosties>
+References: <20130513153729.GL28516@rocoto.smurfnet.nu>
+	<20130514130231.GC27079@frosties>
+Date: Tue, 14 May 2013 18:09:07 +0200
+Message-ID: <CAEaD8JN9EMWjkNowpdpnnS+UfvahWLTQyOCQRj2gkRyM8K41_Q@mail.gmail.com>
+Subject: Re: [PATCH] ARM U-Boot BSS zeroing
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary=089e0168144a5aba3604dcafda1a
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 74.125.83.48
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -53,47 +53,126 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 14 May 2013 13:08:56 -0000
+X-List-Received-Date: Tue, 14 May 2013 16:09:15 -0000
 
-On Mon, May 13, 2013 at 03:54:46PM -0400, Lennart Sorensen wrote:
-> On Mon, May 13, 2013 at 11:43:50AM -0700, Bruce Korb wrote:
-> > Well, my distro (openSuSE) generates a special entry for "rescue"
-> > mode, too.  But it rescues me into run level 5.  "init 3" will,
-> > indeed, drop me back to multi-user and "init 1" back to single user,
-> > but without a reboot, various dinkleberries were an interference. (I
-> > forget why -- perhaps a misperception.  I'm not at home right now.)
-> 
-> Well runlevels and their meanings are a user space issue.  1 is only
-> single user by tradition, it doesn't have to be.
-> 
-> Really not something a boot loader can know or care about.
-> 
-> > I have learned that in the grub2 menu mode, you can press "e" and all
-> > of a sudden you can edit the command line.  It seems my request boils
-> > down to some documentation.  In the menu code so when I'm looking at
-> > the menu, there should be something to indicate that I can press "e"
-> > and edit the line to include a "1" at the end of the line.  I know
-> > that theoretically every operating system can have command line
-> > operands that are completely different.  In practicality, however,
-> > they are 99.99% UNIX derivatives so pressing five keys to get to
-> > single user mode ought not be a big issue:   e<enter><space>1<enter>
-> > -- right?  Not at home to try???.
-> 
-> Hmm, I thought it was right on the screen that e was edit.  I guess if
-> you use a graphical menu it might not be there.
-> 
-> And of course you ahve to hit control-x to boot your custom entry as
-> far as I remember.
+--089e0168144a5aba3604dcafda1a
+Content-Type: text/plain; charset=ISO-8859-1
 
-I do remember the e for edit text too and once you are in edit mode
-the special keys like ctrl-x are listed too. Editing is also self
-explanatory. Cursor keys work, backspace and del work and other keys
-simply insert the text. But I use text mode too.
+On May 14, 2013 3:02 PM, "Goswin von Brederlow" <goswin-v-b@web.de> wrote:
+>
+> On Mon, May 13, 2013 at 03:37:32PM +0000, Leif Lindholm wrote:
+> > The import into the collaborative branch discarded the call to
+> > get_real_bss_start before starting the BSS zeroing operation.
+> >
+> > While get_real_bss_start might have been a bit of an ugly hack,
+> > simply discarding it means that we now end up doing unaligned
+> > STR operations, and any platform with MMU disabled fails to boot.
+> >
+> > The attached patch prepends a bytewise zeroing loop until
+> > word-aligned, and then continue as before.
+> >
+> > /
+> >     Leif
+>
+> > === modified file 'grub-core/kern/arm/uboot/startup.S'
+> > --- grub-core/kern/arm/uboot/startup.S        2013-05-03 13:07:39 +0000
+> > +++ grub-core/kern/arm/uboot/startup.S        2013-05-13 14:59:43 +0000
+> > @@ -100,7 +100,13 @@
+> >       @ Since we _are_ the C run-time, we need to manually zero the BSS
+> >       @ region before continuing
+> >       ldr     r0, =EXT_C(__bss_start) @ zero from here
+> > -     ldr     r1, =EXT_C(_end)                @ to here
+> > +     @ If unaligned, bytewise zero until base address aligned.
+> > +     mov     r1, #0
+> > +1:   tst     r0, #3
+> > +     beq     2f
+> > +     strb    r1, [r0], #1
+> > +     b       1b
+> > +2:   ldr     r1, =EXT_C(_end)                @ to here
+> >       mov     r2, #0
+> >  1:   str     r2, [r0], #4
+> >       cmp     r0, r1
+>
+> What if I have a 1 byte BSS aligned at 1 byte? You would zero 3 bytes
+> and overshoot _end and then what happens after the cmp in the last line?
+>
+Abaolutely irrelevant. our BSS isn't that small
 
+> MfG
+>         Goswin
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
-So might the bug be that the graphical menu is missing the help text
-at the bottom?
+--089e0168144a5aba3604dcafda1a
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
 
-MfG
-	Goswin
+<p><br>
+On May 14, 2013 3:02 PM, &quot;Goswin von Brederlow&quot; &lt;<a href=3D"ma=
+ilto:goswin-v-b@web.de">goswin-v-b@web.de</a>&gt; wrote:<br>
+&gt;<br>
+&gt; On Mon, May 13, 2013 at 03:37:32PM +0000, Leif Lindholm wrote:<br>
+&gt; &gt; The import into the collaborative branch discarded the call to<br=
+>
+&gt; &gt; get_real_bss_start before starting the BSS zeroing operation.<br>
+&gt; &gt;<br>
+&gt; &gt; While get_real_bss_start might have been a bit of an ugly hack,<b=
+r>
+&gt; &gt; simply discarding it means that we now end up doing unaligned<br>
+&gt; &gt; STR operations, and any platform with MMU disabled fails to boot.=
+<br>
+&gt; &gt;<br>
+&gt; &gt; The attached patch prepends a bytewise zeroing loop until<br>
+&gt; &gt; word-aligned, and then continue as before.<br>
+&gt; &gt;<br>
+&gt; &gt; /<br>
+&gt; &gt; =A0 =A0 Leif<br>
+&gt;<br>
+&gt; &gt; =3D=3D=3D modified file &#39;grub-core/kern/arm/uboot/startup.S&#=
+39;<br>
+&gt; &gt; --- grub-core/kern/arm/uboot/startup.S =A0 =A0 =A0 =A02013-05-03 =
+13:07:39 +0000<br>
+&gt; &gt; +++ grub-core/kern/arm/uboot/startup.S =A0 =A0 =A0 =A02013-05-13 =
+14:59:43 +0000<br>
+&gt; &gt; @@ -100,7 +100,13 @@<br>
+&gt; &gt; =A0 =A0 =A0 @ Since we _are_ the C run-time, we need to manually =
+zero the BSS<br>
+&gt; &gt; =A0 =A0 =A0 @ region before continuing<br>
+&gt; &gt; =A0 =A0 =A0 ldr =A0 =A0 r0, =3DEXT_C(__bss_start) @ zero from her=
+e<br>
+&gt; &gt; - =A0 =A0 ldr =A0 =A0 r1, =3DEXT_C(_end) =A0 =A0 =A0 =A0 =A0 =A0 =
+=A0 =A0@ to here<br>
+&gt; &gt; + =A0 =A0 @ If unaligned, bytewise zero until base address aligne=
+d.<br>
+&gt; &gt; + =A0 =A0 mov =A0 =A0 r1, #0<br>
+&gt; &gt; +1: =A0 tst =A0 =A0 r0, #3<br>
+&gt; &gt; + =A0 =A0 beq =A0 =A0 2f<br>
+&gt; &gt; + =A0 =A0 strb =A0 =A0r1, [r0], #1<br>
+&gt; &gt; + =A0 =A0 b =A0 =A0 =A0 1b<br>
+&gt; &gt; +2: =A0 ldr =A0 =A0 r1, =3DEXT_C(_end) =A0 =A0 =A0 =A0 =A0 =A0 =
+=A0 =A0@ to here<br>
+&gt; &gt; =A0 =A0 =A0 mov =A0 =A0 r2, #0<br>
+&gt; &gt; =A01: =A0 str =A0 =A0 r2, [r0], #4<br>
+&gt; &gt; =A0 =A0 =A0 cmp =A0 =A0 r0, r1<br>
+&gt;<br>
+&gt; What if I have a 1 byte BSS aligned at 1 byte? You would zero 3 bytes<=
+br>
+&gt; and overshoot _end and then what happens after the cmp in the last lin=
+e?<br>
+&gt;<br>
+Abaolutely irrelevant. our BSS isn&#39;t that small</p>
+<p>&gt; MfG<br>
+&gt; =A0 =A0 =A0 =A0 Goswin<br>
+&gt;<br>
+&gt; _______________________________________________<br>
+&gt; Grub-devel mailing list<br>
+&gt; <a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
+&gt; <a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel">https://=
+lists.gnu.org/mailman/listinfo/grub-devel</a><br>
+</p>
+
+--089e0168144a5aba3604dcafda1a--
 
