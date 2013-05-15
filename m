@@ -1,54 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UcLDw-0007PP-RF
-	for mharc-grub-devel@gnu.org; Tue, 14 May 2013 15:49:24 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:43847)
+	id 1Uce0l-0005QM-JY
+	for mharc-grub-devel@gnu.org; Wed, 15 May 2013 11:53:03 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:46456)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lists@colorremedies.com>) id 1UcLDs-0007Ov-T3
-	for grub-devel@gnu.org; Tue, 14 May 2013 15:49:23 -0400
+	(envelope-from <phcoder@gmail.com>) id 1Uce0d-0005BO-9e
+	for grub-devel@gnu.org; Wed, 15 May 2013 11:53:01 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <lists@colorremedies.com>) id 1UcLDp-0006Ny-NU
-	for grub-devel@gnu.org; Tue, 14 May 2013 15:49:20 -0400
-Received: from [50.115.112.57] (port=23097 helo=slmp-550-94.slc.westdc.net)
+	(envelope-from <phcoder@gmail.com>) id 1Uce0Y-00018D-JH
+	for grub-devel@gnu.org; Wed, 15 May 2013 11:52:55 -0400
+Received: from mail-ee0-f42.google.com ([74.125.83.42]:45251)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lists@colorremedies.com>) id 1UcLDp-0006Nc-Ej
-	for grub-devel@gnu.org; Tue, 14 May 2013 15:49:17 -0400
-Received: from c-67-165-243-162.hsd1.co.comcast.net ([67.165.243.162]:61834
-	helo=[192.168.1.126])
-	by slmp-550-94.slc.westdc.net with esmtpsa (TLSv1:AES128-SHA:128)
-	(Exim 4.80) (envelope-from <lists@colorremedies.com>)
-	id 1UcLDm-000ZKi-CG
-	for grub-devel@gnu.org; Tue, 14 May 2013 13:49:14 -0600
-Content-Type: text/plain; charset=utf-8
-Mime-Version: 1.0 (Mac OS X Mail 6.3 \(1503\))
-Subject: Re: Where is GRUB development?
-From: Chris Murphy <lists@colorremedies.com>
-In-Reply-To: <51927C6E.5080102@gmail.com>
-Date: Tue, 14 May 2013 13:49:11 -0600
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <D1E09175-9F22-465D-AD99-5FE6E0BAA6AE@colorremedies.com>
-References: <CAKRnqN+x-DHm69TyKM-XCPQ6MeJWpa29ALe77o5aLGh+sFTd8w@mail.gmail.com>
-	<20130513170714.GC14305@csclub.uwaterloo.ca>
-	<20130513220941.391f464d@opensuse.site>
-	<20130513181650.GD14305@csclub.uwaterloo.ca>
-	<CAKRnqNLmybeNepT93g3aHJnzOveseyPRywYRy+jr2OZB0VL3zg@mail.gmail.com>
-	<20130513195446.GE14305@csclub.uwaterloo.ca>
-	<CAKRnqNL4pvdOvnQ5Nvvf1D2AW3du0+XPW1pdazuUTZez9FrxPA@mail.gmail.com>
-	<51927C6E.5080102@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-X-Mailer: Apple Mail (2.1503)
-X-AntiAbuse: This header was added to track abuse,
-	please include it with any abuse report
-X-AntiAbuse: Primary Hostname - slmp-550-94.slc.westdc.net
-X-AntiAbuse: Original Domain - gnu.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - colorremedies.com
-X-Get-Message-Sender-Via: slmp-550-94.slc.westdc.net: authenticated_id:
-	whatever@colorremedies.com
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 50.115.112.57
+	(envelope-from <phcoder@gmail.com>) id 1Uce0Y-000183-D3
+	for grub-devel@gnu.org; Wed, 15 May 2013 11:52:50 -0400
+Received: by mail-ee0-f42.google.com with SMTP id c50so1204201eek.29
+	for <grub-devel@gnu.org>; Wed, 15 May 2013 08:52:49 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=x-received:message-id:date:from:user-agent:mime-version:to:subject
+	:references:in-reply-to:x-enigmail-version:content-type;
+	bh=xT21vlm01puk7ihkSrmTwD4SY4x9Vkpkn5DtRmGMdE0=;
+	b=ho/CkmrcrOKjlUlWXkCLlTE4MLEZ7gsjMMykrG5NFZpHmZoGXxJoBS6Fzb/ThAelcC
+	GrRsOX50P1rZl8wpT6ZerkZAn7JM8Xti3v1sNmK/jBpI4paAI9orpfyr2pL3q2Nj60uc
+	21qGTpQi6FuLMHqFaqIB+QkoSjs/lVAy7yQ8iU3nGx+KWgfh19b+VIFHQzotzW+XgBoH
+	MeWZ6ukPek1qhPRDmWPT9o9AvDcS2azD2PMaSj0yBJGEvNDcwoOoIlP1Sq3X1uId1CYG
+	yEnGH6F6UkD1GXFyWba4/7XegSLAQ1+dYYAnkWlGEOHvWMiyDWB0CTON7/zo3qFNLlL3
+	FV0A==
+X-Received: by 10.14.4.199 with SMTP id 47mr77066292eej.29.1368633169475;
+	Wed, 15 May 2013 08:52:49 -0700 (PDT)
+Received: from debian.x201.phnet (245-188.1-85.cust.bluewin.ch. [85.1.188.245])
+	by mx.google.com with ESMTPSA id g7sm4756020eew.15.2013.05.15.08.52.47
+	for <grub-devel@gnu.org>
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Wed, 15 May 2013 08:52:48 -0700 (PDT)
+Message-ID: <5193AF4E.80101@gmail.com>
+Date: Wed, 15 May 2013 17:52:46 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:10.0.12) Gecko/20130116 Icedove/10.0.12
+MIME-Version: 1.0
+To: grub-devel@gnu.org
+Subject: Re: [PATCH] Add DragonFly BSD disklabel64 support
+References: <CAG=dCO3baBCPAdu7HjkktVsJb3YsfTb16BR_erYGJP27osioMQ@mail.gmail.com>
+	<515BF190.2010604@gmail.com>
+	<CAG=dCO3U6WVuAxr+izuycWHQePK-gVcRN9AXvDfiR4eZ87Y3eg@mail.gmail.com>
+In-Reply-To: <CAG=dCO3U6WVuAxr+izuycWHQePK-gVcRN9AXvDfiR4eZ87Y3eg@mail.gmail.com>
+X-Enigmail-Version: 1.4.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="------------enig63421ABA242C2E2118928347"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 74.125.83.42
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,36 +63,55 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 14 May 2013 19:49:23 -0000
+X-List-Received-Date: Wed, 15 May 2013 15:53:01 -0000
 
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig63421ABA242C2E2118928347
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-On May 14, 2013, at 12:03 PM, Vladimir '=CF=86-coder/phcoder' Serbinenko =
-<phcoder@gmail.com> wrote:
+Comitted after correcting several problems including the fact that image
+you provided contained bootloader.
+On 03.04.2013 19:59, Rados=C5=82aw Szymczyszyn wrote:
 
-> On 14.05.2013 18:33, Bruce Korb wrote:
+>> Please email the following information [...]
 >=20
->> Whatever.  No indicator
->> that pressing "e" does anything, but pressing "e" gets you to an
->> edit-the-menu-entry screen.
+> Done.
 >=20
-> Read at the bottom of the screen.
->> For folks who just want to get their Linux
->> up and running, requiring them to learn and understand the mysterious
-> ways of
->> the grub boot menu is just too much.  Just a tiny hint alongside the
-> "control-x"
->> hint would be very helpful:
-> A user who doesn't know anything about administration going to single
-> mode is a recipe for disaster
+>>> +fail:
+>>> +  return grub_error (GRUB_ERR_BAD_PART_TABLE, "disklabel64 not found=
+");
+>>> +}
+>=20
+>> There is only one user for this label. Please put this part directly a=
+t
+>> where it's used
+>=20
+> Fixed.
+>=20
+>=20
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
-Knowing something about administration in single user mode is orthogonal =
-to the boot process.
 
-However, a significant amount of the boot related difficulties are due =
-to craptastic firmware implementations. If boot managers like GRUB did =
-less to smooth over the utter dog vomit firmware in the world, users =
-would direct their irritation elsewhere, where it properly belongs. But =
-then we'd also have far fewer bootable systems.
 
-Chris Murphy=
+
+--------------enig63421ABA242C2E2118928347
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.12 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
+
+iF4EAREKAAYFAlGTr08ACgkQNak7dOguQgmr0AEAjehNy6sYS4zVKcMdNXteGylO
+fTg6te4OeruAeo3p7WMBAIX7XFrYRvBMEHgu21p6RZ1Ugi0FPE5CCNWFG/4lY0nk
+=MKJj
+-----END PGP SIGNATURE-----
+
+--------------enig63421ABA242C2E2118928347--
 
