@@ -1,56 +1,67 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Uce0l-0005QM-JY
-	for mharc-grub-devel@gnu.org; Wed, 15 May 2013 11:53:03 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:46456)
+	id 1UcfCw-0001cR-Gw
+	for mharc-grub-devel@gnu.org; Wed, 15 May 2013 13:09:42 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:40390)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Uce0d-0005BO-9e
-	for grub-devel@gnu.org; Wed, 15 May 2013 11:53:01 -0400
+	(envelope-from <rcorujo@yahoo.com>) id 1UcfCr-0001Ts-4O
+	for grub-devel@gnu.org; Wed, 15 May 2013 13:09:40 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Uce0Y-00018D-JH
-	for grub-devel@gnu.org; Wed, 15 May 2013 11:52:55 -0400
-Received: from mail-ee0-f42.google.com ([74.125.83.42]:45251)
+	(envelope-from <rcorujo@yahoo.com>) id 1UcfCk-0001NH-Hj
+	for grub-devel@gnu.org; Wed, 15 May 2013 13:09:36 -0400
+Received: from nm28-vm4.bullet.mail.ne1.yahoo.com ([98.138.91.188]:47583)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Uce0Y-000183-D3
-	for grub-devel@gnu.org; Wed, 15 May 2013 11:52:50 -0400
-Received: by mail-ee0-f42.google.com with SMTP id c50so1204201eek.29
-	for <grub-devel@gnu.org>; Wed, 15 May 2013 08:52:49 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=x-received:message-id:date:from:user-agent:mime-version:to:subject
-	:references:in-reply-to:x-enigmail-version:content-type;
-	bh=xT21vlm01puk7ihkSrmTwD4SY4x9Vkpkn5DtRmGMdE0=;
-	b=ho/CkmrcrOKjlUlWXkCLlTE4MLEZ7gsjMMykrG5NFZpHmZoGXxJoBS6Fzb/ThAelcC
-	GrRsOX50P1rZl8wpT6ZerkZAn7JM8Xti3v1sNmK/jBpI4paAI9orpfyr2pL3q2Nj60uc
-	21qGTpQi6FuLMHqFaqIB+QkoSjs/lVAy7yQ8iU3nGx+KWgfh19b+VIFHQzotzW+XgBoH
-	MeWZ6ukPek1qhPRDmWPT9o9AvDcS2azD2PMaSj0yBJGEvNDcwoOoIlP1Sq3X1uId1CYG
-	yEnGH6F6UkD1GXFyWba4/7XegSLAQ1+dYYAnkWlGEOHvWMiyDWB0CTON7/zo3qFNLlL3
-	FV0A==
-X-Received: by 10.14.4.199 with SMTP id 47mr77066292eej.29.1368633169475;
-	Wed, 15 May 2013 08:52:49 -0700 (PDT)
-Received: from debian.x201.phnet (245-188.1-85.cust.bluewin.ch. [85.1.188.245])
-	by mx.google.com with ESMTPSA id g7sm4756020eew.15.2013.05.15.08.52.47
-	for <grub-devel@gnu.org>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Wed, 15 May 2013 08:52:48 -0700 (PDT)
-Message-ID: <5193AF4E.80101@gmail.com>
-Date: Wed, 15 May 2013 17:52:46 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:10.0.12) Gecko/20130116 Icedove/10.0.12
+	(envelope-from <rcorujo@yahoo.com>) id 1UcfCk-0001N3-4L
+	for grub-devel@gnu.org; Wed, 15 May 2013 13:09:30 -0400
+Received: from [98.138.90.49] by nm28.bullet.mail.ne1.yahoo.com with NNFMP;
+	15 May 2013 17:09:29 -0000
+Received: from [98.138.89.195] by tm2.bullet.mail.ne1.yahoo.com with NNFMP;
+	15 May 2013 17:09:29 -0000
+Received: from [127.0.0.1] by omp1053.mail.ne1.yahoo.com with NNFMP;
+	15 May 2013 17:09:29 -0000
+X-Yahoo-Newman-Property: ymail-3
+X-Yahoo-Newman-Id: 308416.87701.bm@omp1053.mail.ne1.yahoo.com
+Received: (qmail 22178 invoked by uid 60001); 15 May 2013 17:09:29 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s1024;
+	t=1368637769; bh=2a5JdHuUGlxqAcIMg1V8F+coH3zsC1VuOsme9Bb62Dc=;
+	h=X-YMail-OSG:Received:X-Rocket-MIMEInfo:X-Mailer:References:Message-ID:Date:From:Reply-To:Subject:To:Cc:In-Reply-To:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	b=CBd8vbPgRmf99zN9CDQKzhAd+v3pDAtR3fs83yifb8/+m3n7/c8pDg1ZwvjRn4HiAFpK/Wij3UUm1VR6F4DB6HRclO/ZcBV33KjjG3Al5x9PCy1HJRuPmiz6h7JcL6PNw2qyX+LVSdv3LvHEzWFg99pU4g8qqe+OnZtpPH6obA4=
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.com;
+	h=X-YMail-OSG:Received:X-Rocket-MIMEInfo:X-Mailer:References:Message-ID:Date:From:Reply-To:Subject:To:Cc:In-Reply-To:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	b=X2LRDnVfOlofB//xnYOXmBN/h5yVdv6/SHfDYhusDt+iRXZol1+y7YgKPR/b3OVHBuEBBmWmxm4i1Xcc9uqX79LCTfgvGCKjz6BAoNkYmzgU5Lp6Q3pcyJac4HuMJThaHtJPm0p5IkwYMIq2xK5oXMTnGO/uiVCbPqIZV/iui6Y=;
+X-YMail-OSG: 6VblssoVM1nbeBtvXguNHIbG4rT.NATYxVvZ0.YTkaHqFEw
+	3IuEvwQxWPRvy791Cr6RMbOE4n8q3ipFUnC0wuBuVQHQW0mg.LWHjpwMKhWB
+	oVIO3hK0Kxin3BUgmh89JWj7LZoPt.UzKnwVbjhgyspS._9uoZUt.yUwV288
+	8def6k9kgCnl42.u8RY_xTKN09BveOMvZmCsYT8JOvDK0CTefCCZMexE0Aey
+	.gWaEezRZmMRtXcsGUF3o6IfzuwAcsUAoaN6ORQ5xr1dfMoMFEEx._CbvY_i
+	_FOSJ0S1nsOKeNi4aUV7I3S9ZXoznWJhAdH.2074IItGVfMzi63VGpdFn4KR
+	iODYTFn3IzqNEjuXz4SE4RRZQ5VSm79wlZgX0C5QKKYJbRm1WK4kkTw_cF8r
+	aNZ9ASIhv0c2i8jnteuS_V2JX9E4m1QwyhBuopuQx6G4JoJdpIwEXrMKPEIH
+	QXwks306zIZPiFcMaSHcLAXiGMbg0TAIymdAkfZ0D_74C8yFUGuXOQb64pUE
+	0gLtVpFAnuht59gJIt9wvFOLCb0BcfF0-
+Received: from [15.203.233.79] by web120202.mail.ne1.yahoo.com via HTTP;
+	Wed, 15 May 2013 10:09:28 PDT
+X-Rocket-MIMEInfo: 002.001,
+	Pl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCj4gRnJvbTogQW5kcmV5IEJvcnplbmtvdiA8YXJ2aWRqYWFyQGdtYWlsLmNvbT4KPlRvOiBSaWdvYmVydG8gQ29ydWpvIDxyY29ydWpvQHlhaG9vLmNvbT4gCj5DYzogImhlbHAtZ3J1YkBnbnUub3JnIiA8aGVscC1ncnViQGdudS5vcmc.OyAiZ3J1Yi1kZXZlbEBnbnUub3JnIiA8Z3J1Yi1kZXZlbEBnbnUub3JnPiAKPlNlbnQ6IFNhdHVyZGF5LCBNYXkgMTEsIDIwMTMgMTI6NDcgQU0KPlN1YmplY3Q6IFJlOiBPYnRhaW5pbmcgdGhlIE1BQyBhZGRyZXMBMAEBAQE-
+X-Mailer: YahooMailWebService/0.8.141.536
+References: <1367240132.58582.YahooMailNeo@web120204.mail.ne1.yahoo.com>
+	<20130501185934.3f2b9c28@opensuse.site>
+	<1368034067.35751.YahooMailNeo@web120203.mail.ne1.yahoo.com>
+	<20130508232529.45088742@opensuse.site>
+	<1368202377.58319.YahooMailNeo@web120202.mail.ne1.yahoo.com>
+	<20130511084702.3b23ee24@opensuse.site>
+Message-ID: <1368637768.22116.YahooMailNeo@web120202.mail.ne1.yahoo.com>
+Date: Wed, 15 May 2013 10:09:28 -0700 (PDT)
+From: Rigoberto Corujo <rcorujo@yahoo.com>
+Subject: Re: Obtaining the MAC address of the boot NIC for a PXE boot
+To: Andrey Borzenkov <arvidjaar@gmail.com>
+In-Reply-To: <20130511084702.3b23ee24@opensuse.site>
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Subject: Re: [PATCH] Add DragonFly BSD disklabel64 support
-References: <CAG=dCO3baBCPAdu7HjkktVsJb3YsfTb16BR_erYGJP27osioMQ@mail.gmail.com>
-	<515BF190.2010604@gmail.com>
-	<CAG=dCO3U6WVuAxr+izuycWHQePK-gVcRN9AXvDfiR4eZ87Y3eg@mail.gmail.com>
-In-Reply-To: <CAG=dCO3U6WVuAxr+izuycWHQePK-gVcRN9AXvDfiR4eZ87Y3eg@mail.gmail.com>
-X-Enigmail-Version: 1.4.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enig63421ABA242C2E2118928347"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-	[fuzzy]
-X-Received-From: 74.125.83.42
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: FreeBSD 8.x
+X-Received-From: 98.138.91.188
+Cc: "help-grub@gnu.org" <help-grub@gnu.org>,
+	"grub-devel@gnu.org" <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,55 +74,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 15 May 2013 15:53:01 -0000
+X-List-Received-Date: Wed, 15 May 2013 17:09:40 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enig63421ABA242C2E2118928347
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-Comitted after correcting several problems including the fact that image
-you provided contained bootloader.
-On 03.04.2013 19:59, Rados=C5=82aw Szymczyszyn wrote:
-
->> Please email the following information [...]
->=20
-> Done.
->=20
->>> +fail:
->>> +  return grub_error (GRUB_ERR_BAD_PART_TABLE, "disklabel64 not found=
-");
->>> +}
->=20
->> There is only one user for this label. Please put this part directly a=
-t
->> where it's used
->=20
-> Fixed.
->=20
->=20
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
-
-
-
-
---------------enig63421ABA242C2E2118928347
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.12 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iF4EAREKAAYFAlGTr08ACgkQNak7dOguQgmr0AEAjehNy6sYS4zVKcMdNXteGylO
-fTg6te4OeruAeo3p7WMBAIX7XFrYRvBMEHgu21p6RZ1Ugi0FPE5CCNWFG/4lY0nk
-=MKJj
------END PGP SIGNATURE-----
-
---------------enig63421ABA242C2E2118928347--
+>________________________________=0A> From: Andrey Borzenkov <arvidjaar@gma=
+il.com>=0A>To: Rigoberto Corujo <rcorujo@yahoo.com> =0A>Cc: "help-grub@gnu.=
+org" <help-grub@gnu.org>; "grub-devel@gnu.org" <grub-devel@gnu.org> =0A>Sen=
+t: Saturday, May 11, 2013 12:47 AM=0A>Subject: Re: Obtaining the MAC addres=
+s of the boot NIC for a PXE boot=0A> =0A>=0A>=D0=92 Fri, 10 May 2013 09:12:=
+57 -0700 (PDT)=0A>Rigoberto Corujo <rcorujo@yahoo.com> =D0=BF=D0=B8=D1=88=
+=D0=B5=D1=82:=0A>=0A>> =0A>> Thank you Andrey. =C2=A0I can confirm that the=
+ net_default_interface, net_default_ip, and net_default_mac variables worke=
+d as expected. =C2=A0I did notice, however, then when I'm in the grub shell=
+ and I type "set", these variables show up in the list, but they have no va=
+lues, which makes it appear as if something is wrong. =C2=A0If I echo the v=
+ariables, however, I do see their correct values.=0A>> =0A>=0A>Does it beha=
+ve better with patch below?=0A>=0A>diff --git a/grub-core/kern/corecmd.c b/=
+grub-core/kern/corecmd.c=0A>index cfab676..1700eb4 100644=0A>--- a/grub-cor=
+e/kern/corecmd.c=0A>+++ b/grub-core/kern/corecmd.c=0A>@@ -40,7 +40,7 @@ gru=
+b_core_cmd_set (struct grub_command *cmd __attribute__ ((unused)),=0A>=C2=
+=A0 =C2=A0=C2=A0=C2=A0{=0A>=C2=A0 =C2=A0 =C2=A0=C2=A0=C2=A0struct grub_env_=
+var *env;=0A>=C2=A0 =C2=A0 =C2=A0=C2=A0=C2=A0FOR_SORTED_ENV (env)=0A>-=C2=
+=A0=C2=A0=C2=A0 grub_printf ("%s=3D%s\n", env->name, env->value);=0A>+=C2=
+=A0=C2=A0=C2=A0 grub_printf ("%s=3D%s\n", env->name, grub_env_get (env->nam=
+e));=0A>=C2=A0 =C2=A0 =C2=A0=C2=A0=C2=A0return 0;=0A>=C2=A0 =C2=A0=C2=A0=C2=
+=A0}=0A>=0A=0A=0AYes, Andrey. =C2=A0With the patch, I can now see the value=
+s of the net_default_interface, net_default_ip, and net_default_mac variabl=
+es when I type "set" at the grub shell.=0A=0AThank you.=0A=0ARigoberto
 
