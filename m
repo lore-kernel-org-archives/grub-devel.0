@@ -1,53 +1,48 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UdJAL-0000QO-V9
-	for mharc-grub-devel@gnu.org; Fri, 17 May 2013 07:49:41 -0400
-Received: from eggs.gnu.org ([208.118.235.92]:45031)
+	id 1UdeK1-0007jV-AC
+	for mharc-grub-devel@gnu.org; Sat, 18 May 2013 06:25:05 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:52509)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1UdJAJ-0000QG-24
-	for grub-devel@gnu.org; Fri, 17 May 2013 07:49:40 -0400
+	(envelope-from <francescolavra.fl@gmail.com>) id 1UdeJw-0007hb-Gb
+	for grub-devel@gnu.org; Sat, 18 May 2013 06:25:03 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1UdJAI-0005Ag-36
-	for grub-devel@gnu.org; Fri, 17 May 2013 07:49:38 -0400
-Received: from mail-ea0-x236.google.com ([2a00:1450:4013:c01::236]:62801)
+	(envelope-from <francescolavra.fl@gmail.com>) id 1UdeJt-0003Kf-Mu
+	for grub-devel@gnu.org; Sat, 18 May 2013 06:25:00 -0400
+Received: from mail-ea0-x236.google.com ([2a00:1450:4013:c01::236]:54195)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1UdJAH-0005AU-Sl
-	for grub-devel@gnu.org; Fri, 17 May 2013 07:49:38 -0400
-Received: by mail-ea0-f182.google.com with SMTP id r16so2512920ead.13
-	for <grub-devel@gnu.org>; Fri, 17 May 2013 04:49:37 -0700 (PDT)
+	(envelope-from <francescolavra.fl@gmail.com>) id 1UdeJt-0003KK-G2
+	for grub-devel@gnu.org; Sat, 18 May 2013 06:24:57 -0400
+Received: by mail-ea0-f182.google.com with SMTP id r16so3095858ead.13
+	for <grub-devel@gnu.org>; Sat, 18 May 2013 03:24:56 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=x-received:message-id:date:from:user-agent:mime-version:to:subject
-	:references:in-reply-to:x-enigmail-version:content-type;
-	bh=+73r/eXJUZv9Ye2S+PS/6AiEWV7y3j1WTP4/rLCzUp8=;
-	b=jrl/BU3AbpupXONG5N4CyJrhkTeTm7q6NGKUrhTmzwe+RawcuiU7XZL5WlJerskI3C
-	QVXUu15Hz7vJCj5xYFePEstyme9t6Fho/cT2zb7k4kYsU/6NT30PGrnROFrxeCS3KOVs
-	BdsFZFqK9m2IXoCsrWX8sRye/Ri5G2bmD6BECDNtbQmYwQU0J0FQs9eaWJkhtToOA0KD
-	PLh6IpigpAS1i600At5O1GmlbHEqBSfBs68Kws18UBS6tzfIpCBT8pdcLhbTorgkd5mN
-	9deZgjwzsWtVl/bqaEAyIzpo1CGWnnE9k5pqL+3uPnOrFWTfRLZE/7IjbZHT6UPLYQir
-	4EJA==
-X-Received: by 10.15.35.71 with SMTP id f47mr90645691eev.15.1368791376942;
-	Fri, 17 May 2013 04:49:36 -0700 (PDT)
-Received: from debian.x201.phnet (245-188.1-85.cust.bluewin.ch. [85.1.188.245])
-	by mx.google.com with ESMTPSA id
-	c42sm18153761eeb.10.2013.05.17.04.49.35 for <grub-devel@gnu.org>
+	:references:in-reply-to:content-type:content-transfer-encoding;
+	bh=6d8NRDaBnUsmQcfbvB4Yp3EA2GAuxGJRO1LaHpqa3qw=;
+	b=a3CUv4t79Ily1ss+k9VwiwypA4dPGXMGq+xohVPlVJyBp/zfT/8pJJBIGV+uEqatc9
+	JG1iamna72I/Yq8oHCtE5ZN+PK0lLhc3/MOa7oaPVgYUK3rZALinQX6BpNDkYBJvbCzC
+	LS+495I3Ojgpv3Jk4fkS5fxIUCOTTui/D7PIURuImWbR1AEOgBmmD6b122JedrfUhKh1
+	ia2jZJLTE8/paO3p/fETD/6Z5CL7DLcaAe9otS2BwH7X5UtEb56EyifjwbYxrAePk5Hf
+	haEZ6U+4Eu8WHxIGLVp1oHr9yJXHCcMCM2Q4B77xtp8pJCLbuMUnHEHWd8RaXEL02LFi
+	CxvA==
+X-Received: by 10.14.69.138 with SMTP id n10mr140676250eed.32.1368872696175;
+	Sat, 18 May 2013 03:24:56 -0700 (PDT)
+Received: from [192.168.56.2] (adsl-ull-91-218.46-151.net24.it.
+	[151.46.218.91]) by mx.google.com with ESMTPSA id
+	e50sm24977309eev.13.2013.05.18.03.24.54 for <grub-devel@gnu.org>
 	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Fri, 17 May 2013 04:49:35 -0700 (PDT)
-Message-ID: <5196194E.4020600@gmail.com>
-Date: Fri, 17 May 2013 13:49:34 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:10.0.12) Gecko/20130116 Icedove/10.0.12
+	Sat, 18 May 2013 03:24:55 -0700 (PDT)
+Message-ID: <51975749.6030501@gmail.com>
+Date: Sat, 18 May 2013 12:26:17 +0200
+From: Francesco Lavra <francescolavra.fl@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux i686;
+	rv:7.0.1) Gecko/20110929 Thunderbird/7.0.1
 MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH 5/7] add imported "FDT" module for flattened device tree
-	operations
-References: <CAF7UmSz+Fz0ZNhK_UKGZefe=W0qJVEsK0SKrTJwqm_4-F8g5Tw@mail.gmail.com>
-	<5158EDEC.1030606@gmail.com> <5159B905.9040601@gmail.com>
-In-Reply-To: <5159B905.9040601@gmail.com>
-X-Enigmail-Version: 1.4.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="------------enigDE26402D1F6D733A58E781BF"
+Subject: Re: [PATCH 2/2] ls core command: handle listing of the root directory
+References: <518F74AA.6090907@gmail.com> <518F7544.5020202@gmail.com>
+In-Reply-To: <518F7544.5020202@gmail.com>
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
 X-Received-From: 2a00:1450:4013:c01::236
@@ -63,65 +58,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 17 May 2013 11:49:40 -0000
+X-List-Received-Date: Sat, 18 May 2013 10:25:03 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigDE26402D1F6D733A58E781BF
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+On 05/12/2013 12:56 PM, Francesco Lavra wrote:
+> Currently, listing of the root directory of a device with the command:
+> ls (device_name)
+> requires the underlying filesystem driver to handle an empty path 
+> string as if it was the root directory path "/". This introduces 
+> duplicated code across the different filesystem drivers. If a given 
+> filesystem driver does not implement special handling of the empty 
+> path string, the above command gives "error: invalid file name `'."
+> This error happens for instance with the ext4 filesystem.
+> The best place to handle correctly the empty path string and transform 
+> it in "/" is the function grub_core_cmd_ls(), so that handling from 
+> each filesystem driver is not required anymore.
 
-I applied this to ARM branch after fixing several grave problems
-including attempts to free statically allocated memory. The files
-originally didn't even compile.
-On 01.04.2013 18:42, Francesco Lavra wrote:
+After revision 5010, issuing the ls command with a device name as
+parameter gives a response such as:
+(device_name): Filesystem is <filesystem name>.
+But grub.texi says:
+"
+@deffn Command ls [arg @dots{}]
+List devices or files.
 
-> On 04/01/2013 04:16 AM, Vladimir '=CF=86-coder/phcoder' Serbinenko wrot=
-e:
->> Could you put the library itself into a separate tar rather than patch=
-?
->=20
-> I recall you saying a few months ago that you'd prefer rather without
-> libfdt. In fact, libfdt contains much more than what is needed by GRUB.=
+With no arguments, print all devices known to GRUB.
 
-> I rewrote the FDT-related functions needed by GRUB (using GRUB's naming=
+If the argument is a device name enclosed in parentheses (@pxref{Device
+syntax}), then list all files at the root directory of that device.
 
-> convention) and put them in the standalone files grub-core/lib/fdt.c an=
-d
-> include/grub/fdt.h. The .c file would need to be included in the linux
-> loader module. I also changed loader/arm/linux.c to use the new functio=
-ns.
-> Attached are the needed files; the loader code already contains the
-> changes which I proposed in my review of Leif's patch, but supports EFI=
+If the argument is a directory given as an absolute file name (@pxref{File
+name syntax}), then list the contents of that directory.
+@end deffn
+"
 
-> only, not U-Boot. Also, my code is not completely tested yet, I just
-> wanted to send it out to get your feedback.
->=20
-> Regards,
-> Francesco
->=20
->=20
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
-
-
-
-
---------------enigDE26402D1F6D733A58E781BF
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.12 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org/
-
-iF4EAREKAAYFAlGWGU8ACgkQNak7dOguQgkAswD+JbKnnMXQz40zp/4a71rOVOYA
-Y3OjfzKFbJbmdOK+2KgBAJQsCK7Igw5IGQE4csOVQ+mmxKBSv88Ebiw2+vf37S8P
-=yNnl
------END PGP SIGNATURE-----
-
---------------enigDE26402D1F6D733A58E781BF--
+Which is the correct behavior?
 
