@@ -1,44 +1,47 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UjqgN-0004PB-QD
-	for mharc-grub-devel@gnu.org; Tue, 04 Jun 2013 08:49:47 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:35775)
+	id 1Ujsiv-0004MH-CX
+	for mharc-grub-devel@gnu.org; Tue, 04 Jun 2013 11:00:33 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:60754)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <laila.manuelle@gmail.com>) id 1UjfJU-0003xS-0M
-	for grub-devel@gnu.org; Mon, 03 Jun 2013 20:41:26 -0400
+	(envelope-from <lists@colorremedies.com>) id 1Ujsir-0004LM-Vo
+	for grub-devel@gnu.org; Tue, 04 Jun 2013 11:00:31 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <laila.manuelle@gmail.com>) id 1UjfJR-0006pI-3L
-	for grub-devel@gnu.org; Mon, 03 Jun 2013 20:41:23 -0400
-Received: from mail-ie0-x22f.google.com ([2607:f8b0:4001:c03::22f]:37944)
+	(envelope-from <lists@colorremedies.com>) id 1Ujsih-0007qz-7a
+	for grub-devel@gnu.org; Tue, 04 Jun 2013 11:00:29 -0400
+Received: from [50.115.112.57] (port=60810 helo=slmp-550-94.slc.westdc.net)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <laila.manuelle@gmail.com>) id 1UjfJQ-0006pB-Tm
-	for grub-devel@gnu.org; Mon, 03 Jun 2013 20:41:21 -0400
-Received: by mail-ie0-f175.google.com with SMTP id a11so895288iee.20
-	for <grub-devel@gnu.org>; Mon, 03 Jun 2013 17:41:20 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:date:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=zwoE8pZWCxYbko+yqsOCe9560M5NoF7oPTz00rTMcw8=;
-	b=u2PX5tjCEkvhvbUJFz4bsrgPvaVykN4L39dBD3oSMQymEhAkIwmdFqtTSh8IeDetVm
-	Eny3PdNsAId/GGXrhzBripa30AoNSRhl3jYb7k6A7aU0+qMRIvmQg9GMm8SzxqRt6s0V
-	hObk/ALBdeLCQ0lbYBJY2t535Heq2bZJFc5fozNdesNOX6galUKtL7Z8y91rCfyg9fKb
-	AaqP6kPezB8q04aq55aFQHxAMJ+lprnoGU9PEUUhaNl1GqcqWWM4iZFiEswM/V2Pwkjg
-	3ZvYJZPo8YRtWMC0navUttOGDe9UdQW5ycEHRJxo1P+iOLjkr8UA3Ck8ftgfSj9z9ydh
-	DUug==
-MIME-Version: 1.0
-X-Received: by 10.50.153.47 with SMTP id vd15mr284956igb.92.1370306479922;
-	Mon, 03 Jun 2013 17:41:19 -0700 (PDT)
-Received: by 10.50.112.65 with HTTP; Mon, 3 Jun 2013 17:41:19 -0700 (PDT)
-Date: Mon, 3 Jun 2013 21:41:19 -0300
-Message-ID: <CAMGJWzktVD6zCznFE8_ztLrdjKd6P3Z93G7Z+UG1WjqW=JtJoQ@mail.gmail.com>
-Subject: installing GRUB 2 MBP with GPT and MBR
-From: Laila Manuelle <laila.manuelle@gmail.com>
-To: grub-devel@gnu.org
-Content-Type: text/plain; charset=ISO-8859-1
+	(envelope-from <lists@colorremedies.com>) id 1Ujsig-0007q1-U7
+	for grub-devel@gnu.org; Tue, 04 Jun 2013 11:00:19 -0400
+Received: from cablestat1-27.stoweaccess.com ([199.188.177.155]:61563
+	helo=[192.168.21.121])
+	by slmp-550-94.slc.westdc.net with esmtpsa (TLSv1:AES128-SHA:128)
+	(Exim 4.80) (envelope-from <lists@colorremedies.com>)
+	id 1UjsiY-002N7B-Js; Tue, 04 Jun 2013 09:00:10 -0600
+Content-Type: text/plain; charset=iso-8859-1
+Mime-Version: 1.0 (Mac OS X Mail 6.3 \(1503\))
+Subject: Re: installing GRUB 2 MBP with GPT and MBR
+From: Chris Murphy <lists@colorremedies.com>
+In-Reply-To: <CAMGJWzktVD6zCznFE8_ztLrdjKd6P3Z93G7Z+UG1WjqW=JtJoQ@mail.gmail.com>
+Date: Tue, 4 Jun 2013 11:00:09 -0400
 Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2607:f8b0:4001:c03::22f
-X-Mailman-Approved-At: Tue, 04 Jun 2013 08:49:46 -0400
+Message-Id: <E5AE206E-4555-4707-A43B-D4E99FB5927F@colorremedies.com>
+References: <CAMGJWzktVD6zCznFE8_ztLrdjKd6P3Z93G7Z+UG1WjqW=JtJoQ@mail.gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>,
+	Laila Manuelle <laila.manuelle@gmail.com>
+X-Mailer: Apple Mail (2.1503)
+X-AntiAbuse: This header was added to track abuse,
+	please include it with any abuse report
+X-AntiAbuse: Primary Hostname - slmp-550-94.slc.westdc.net
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - colorremedies.com
+X-Get-Message-Sender-Via: slmp-550-94.slc.westdc.net: authenticated_id:
+	whatever@colorremedies.com
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 50.115.112.57
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -51,24 +54,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 04 Jun 2013 00:41:26 -0000
-
-hi
-
-i'm starting here
-
-reading arch_wiki and documents from the grub-1.99 package
-
-thanks
-
---=20
-Laila Manuelle
-Cidad=E3 Multi
-
-Contato - (11) 992513316
+X-List-Received-Date: Tue, 04 Jun 2013 15:00:32 -0000
 
 
-Intera na Cinestrage
+On Jun 3, 2013, at 8:41 PM, Laila Manuelle <laila.manuelle@gmail.com> =
+wrote:
 
-; )
+> hi
+>=20
+> i'm starting here
+>=20
+> reading arch_wiki and documents from the grub-1.99 package
+
+
+I don't understand the subject or the comment. grub 1.99 is kinda old. =
+The only case of GPT and MBR I know of in the context of the acronym MBP =
+would be a "MacBookPro" since Apple uses hybrid MBRs with Windows. So =
+what's the question?
+
+Chris Murphy=
 
