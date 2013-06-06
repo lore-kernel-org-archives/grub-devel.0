@@ -1,61 +1,60 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UkJOc-0007CV-Dd
-	for mharc-grub-devel@gnu.org; Wed, 05 Jun 2013 15:29:22 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:52196)
+	id 1UkcCB-0007E7-Rr
+	for mharc-grub-devel@gnu.org; Thu, 06 Jun 2013 11:33:47 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:46277)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1UkJOZ-0007B6-CD
-	for grub-devel@gnu.org; Wed, 05 Jun 2013 15:29:20 -0400
+	(envelope-from <tomdavies04@yahoo.co.uk>) id 1UkcC9-0007Da-GA
+	for grub-devel@gnu.org; Thu, 06 Jun 2013 11:33:46 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1UkJOY-0003fa-7j
-	for grub-devel@gnu.org; Wed, 05 Jun 2013 15:29:19 -0400
-Received: from mail-ee0-x232.google.com ([2a00:1450:4013:c00::232]:54670)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1UkJOX-0003fU-VA
-	for grub-devel@gnu.org; Wed, 05 Jun 2013 15:29:18 -0400
-Received: by mail-ee0-f50.google.com with SMTP id d49so599687eek.23
-	for <grub-devel@gnu.org>; Wed, 05 Jun 2013 12:29:16 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	bh=0nmA3N1lQVIkD4R7WsphDXKtl3k4R5Vdr6SrkhIYiuc=;
-	b=Ix3ezb+5RYaqo0nlv6RMQldfNhfNv/m+a5WKq2e2iMEaVqoLPMR5fr7CMCKS+r16Al
-	Gpw61RjIO6O1qsZI0AG8xtfR7nz7Uwlqf9tTklAlfwrBpUp3Y0C7YvqHP3D8HzPeYfCi
-	f3hB98MSwmnwfrgdXk2/PQXjBW8NRXkOGaoZBRTE1Qqzj09HFsRrS4JEDPkbZOsrc0bU
-	duKMwU6Axfs1gUaKUEXCb0Q2YbNjk6wDGQ8idYybC0qfolPxM4zZMEdJsbawDQjcZUjV
-	JmgmSlfRjd8TKSGG7Quof1UOBnb5ZIKwgXhXxZ6tMYC5cHYq6kd655sLEWlE5rB8HIzS
-	4hlw==
-X-Received: by 10.14.95.4 with SMTP id o4mr30251393eef.2.1370460556892;
-	Wed, 05 Jun 2013 12:29:16 -0700 (PDT)
-Received: from [192.168.1.113] (31-249.1-85.cust.bluewin.ch. [85.1.249.31])
-	by mx.google.com with ESMTPSA id z52sm99482233eea.1.2013.06.05.12.29.15
-	for <grub-devel@gnu.org>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Wed, 05 Jun 2013 12:29:16 -0700 (PDT)
-Message-ID: <51AF918A.4000007@gmail.com>
-Date: Wed, 05 Jun 2013 21:29:14 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20130518 Icedove/17.0.5
-MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
+	(envelope-from <tomdavies04@yahoo.co.uk>) id 1UkcC8-0003qX-8J
+	for grub-devel@gnu.org; Thu, 06 Jun 2013 11:33:45 -0400
+Received: from nm6.bullet.mail.ird.yahoo.com ([77.238.189.63]:30425)
+	by eggs.gnu.org with smtp (Exim 4.71)
+	(envelope-from <tomdavies04@yahoo.co.uk>) id 1UkcC7-0003pP-O7
+	for grub-devel@gnu.org; Thu, 06 Jun 2013 11:33:44 -0400
+Received: from [77.238.189.231] by nm6.bullet.mail.ird.yahoo.com with NNFMP;
+	06 Jun 2013 15:33:42 -0000
+Received: from [212.82.98.106] by tm12.bullet.mail.ird.yahoo.com with NNFMP;
+	06 Jun 2013 15:33:42 -0000
+Received: from [127.0.0.1] by omp1043.mail.ir2.yahoo.com with NNFMP;
+	06 Jun 2013 15:33:42 -0000
+X-Yahoo-Newman-Property: ymail-3
+X-Yahoo-Newman-Id: 189314.8195.bm@omp1043.mail.ir2.yahoo.com
+Received: (qmail 73111 invoked by uid 60001); 6 Jun 2013 15:33:41 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.co.uk; s=s1024;
+	t=1370532821; bh=TDGluceTarRIorgFiLxvJ2lpVejVfsM+bIUOPlwUJ9g=;
+	h=X-YMail-OSG:Received:X-Rocket-MIMEInfo:X-Mailer:References:Message-ID:Date:From:Reply-To:Subject:To:In-Reply-To:MIME-Version:Content-Type;
+	b=b7DYMhyclKFre3hwyuW7oHHVCXKIpAuHCUvG2G/YaAT29cliRDjwRmqiDxzY0EzrSmCv+HdHOCpCXw04MG0ywbkvOatwKjCM/lqXcC1+xzHDwjklFXYdU2aWIq8laGq74Oh6HzHNm+P7OfdTlq/lLisQ9G8jdLs38jZISTkHiHg=
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.co.uk;
+	h=X-YMail-OSG:Received:X-Rocket-MIMEInfo:X-Mailer:References:Message-ID:Date:From:Reply-To:Subject:To:In-Reply-To:MIME-Version:Content-Type;
+	b=C4EGb4AuV2ZY+nmaddmpwCbHzL8uD7zMYdwso9sd9qHPbK72swHEOgrEqmjEmMbuASRVg8Wh5BwLEkBIUyQABDdZqY0b7VMmjcGoZflfqI5HFxfgL0MSOC9T/pzQV2d7cFkT0vSAKkv0V9hnFkxr0Kh5zZIYx5sJsAg/jD2x0Pc=;
+X-YMail-OSG: 5FqIcRUVM1lczW8dZ.pxxAWUG1XFWzd45qsNT.fd55YAQtS
+	JaXc5KgJ4aPFsf1EC3V7l3Dr1PxQbAIxVWFs5K8nk5t.rTJ8.GF_lcOCzxd0
+	MHUUHb8hkTU44vtkhrA1J2Dmbgfl12Snw_vMygQ2hwx_NLwh9ondJk6Xo895
+	f5WKb8gBsKiH4I87WacpXuiqACh7H_M6PkapQKWpvNV.ZF837yhuObILLkIu
+	T7cVpe4wiCGd2QxtCaDZ2lG.HGoBXKUcoGtRAnpcxrSB6dObR_xF23JFEQH2
+	yi4eFOMly.iG74bKUgYx3vZCsisscMkghjkRNNKCDWtLZl2XK8AcXZKxCLch
+	BZJq9TF1U_GENRcHoVCTy1N85KjUXxl0bG8jDcwVar0lKwIhtwfNGZnt3Wd8
+	cvxLGxZWzYtYCjQxPeYOxwIBaZoNri6s3gYHbe3nnYnBPG4hyJG0PbggLAYH
+	.6PGV4WGnCFVetULzoARE87QskCNNOJvR.nHvIrvNqRyH408Nn_uwuv6hRbV
+	ZkjSZ1W9VGvH9p1Fq5qilj6m9sNJc4.zrehOVMw3JiMtr
+Received: from [78.105.201.166] by web28903.mail.ir2.yahoo.com via HTTP;
+	Thu, 06 Jun 2013 16:33:41 BST
+X-Rocket-MIMEInfo: 002.001,
+	SGkgOikKRnJvbSBhIHVzZXJzIHBvdi7CoCAKCgpUaGUgdGhpbmcgaSBsaWtlIGFib3V0IHRoZSBjdXJyZW50IHN5c3RlbSBpcyB0aGF0IGl0IG5vdyBzdWNjZXNzZnVsbHkgcGlja3MtdXAgdGhlIHZhcmlvdXMgIlJlY292ZXJ5IiBwYXJ0aXRpb25zIGNyZWF0ZWQgYnkgT0VNcyBvciBieSBXaW5kb3dzIDcgKHByb2JhYmx5IG90aGVycyB0b28pCgpJZGVhbGx5IGkgd291bGQgbGlrZSB0aGUgbWFpbiBXaW5kb3dzIHBhcnRpdGlvbnMgbmVhciB0aGUgdG9wIG9mIHRoZSBtZW51IGFuZCB0aG9zZSAiUmVjb3ZlcnkBMAEBAQE-
+X-Mailer: YahooMailWebService/0.8.144.546
+References: <mailman.26139.1370458399.22519.grub-devel@gnu.org>
+Message-ID: <1370532821.69103.YahooMailNeo@web28903.mail.ir2.yahoo.com>
+Date: Thu, 6 Jun 2013 16:33:41 +0100 (BST)
+From: Tom Davies <tomdavies04@yahoo.co.uk>
 Subject: Re: [RFC] Support for UEFI ESP in os-prober
-References: <1348931070.2008.14.camel@opensuse.site>
-	<CAEaD8JPoYzrKdG1uw6pfV_iFeeLEAvK7bbAqXCJiEv6UyikyYQ@mail.gmail.com>
-	<20130531184843.235759e8@opensuse.site>
-	<51A8CC08.8060303@gmail.com> <51A8D7E6.8030501@gmail.com>
-	<51AF5FB8.6060101@kiilerich.com> <51AF73B2.5070109@gmail.com>
-	<20130605215815.10b7954b@opensuse.site>
-	<51AF86EE.2040905@gmail.com>
-	<20130605230319.24d6323b@opensuse.site>
-In-Reply-To: <20130605230319.24d6323b@opensuse.site>
-X-Enigmail-Version: 1.5.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="----enig2QQUOXQBMAOTPWDBLMBNT"
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4013:c00::232
+To: "grub-devel@gnu.org" <grub-devel@gnu.org>
+In-Reply-To: <mailman.26139.1370458399.22519.grub-devel@gnu.org>
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+	boundary="1089906027-355911882-1370532821=:69103"
+X-detected-operating-system: by eggs.gnu.org: FreeBSD 8.x
+X-Received-From: 77.238.189.63
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -68,121 +67,63 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 05 Jun 2013 19:29:20 -0000
+X-List-Received-Date: Thu, 06 Jun 2013 15:33:46 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
-------enig2QQUOXQBMAOTPWDBLMBNT
-Content-Type: text/plain; charset=UTF-8
+--1089906027-355911882-1370532821=:69103
+Content-Type: text/plain; charset=iso-8859-1
 Content-Transfer-Encoding: quoted-printable
 
-On 05.06.2013 21:03, Andrey Borzenkov wrote:
-> =D0=92 Wed, 05 Jun 2013 20:43:58 +0200
-> Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=
-=B8=D1=88=D0=B5=D1=82:
->=20
->> On 05.06.2013 19:58, Andrey Borzenkov wrote:
->>> =D0=92 Wed, 05 Jun 2013 12:21:54 -0500
->>> Bruce Dubbs <bruce.dubbs@gmail.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
->>>
->>>> Mads Kiilerich wrote:
->>>>> On 05/31/2013 07:03 PM, Bruce Dubbs wrote:
->>>>>> Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
->>>>>>
->>>>>>> I must say I'm generally disappointed with os-prober and have
->>>>>>> ideas to move away from it. I'll start another topic for it.
->>>>>>
->>>>>> I agree.  I would prefer adding an include command so grub.cfg cou=
-ld
->>>>>> just do something like:
->>>>>>
->>>>>> include /boot/grub/grub.d/*.cfg
->>>>>>
->>>>>> and have an install procedure drop in one or more menu items inste=
-ad
->>>>>> of every os install or update rewriting the entire grub.cfg every =
-time.
->>>>>
->>>>> http://www.freedesktop.org/wiki/Specifications/BootLoaderSpec/ desc=
-ribes
->>>>> such a configuration structure, and
->>>>> http://pkgs.fedoraproject.org/cgit/grub2.git/plain/0362-blscfg-add-=
-blscfg-module-to-parse-Boot-Loader-Specif.patch
->>>>> implements it as a grub command.
->>>>
->>>> Although that's a good start, it seems a little too specific.  What =
-I=20
->>>> had in mind would be the equivalent to the source command in bash.
->>>
->>> grub already has "source" command.
->>>
->>>>                                                                    F=
-or=20
->>>> example,
->>>>
->>>> if condition; then
->>>>    include (hd0,3)/grub/custom/themes/themeA.cfg
->>>> else
->>>>    include (hd0,2)/boot/grub/themes/themeB.cfg
->>>> fi
->>>>
->>>> # Get menuentries
->>>> include /boot/grub/grub.d/*.cfg
->>>>
->>>
->>> Implementing full-fledged globbing in grub is probably overkill; addi=
-ng
->>> "source_dir" command looks more doable. Something like
->>>
->> We already have globbing.
->=20
-> Ehh .. you mean that
->=20
-> for i in /boot/grub/grub.d/*.cfg; do
->   source $i
-> done
->=20
-> already works?
->=20
-Yes, just make sure that regexp module is loaded.
->>                           Trouble with this approach is that ->dir
->> method may be slow or (especially on network systems) absent. It shoul=
-d
->> not be relied upon unless absolutely necessary.
->>> source_dir --suffix .cfg /boot/grub/grub.d=20
->>>
->>> Any takers? :)
->>>
->>> _______________________________________________
->>> Grub-devel mailing list
->>> Grub-devel@gnu.org
->>> https://lists.gnu.org/mailman/listinfo/grub-devel
->>>
->>
->>
->=20
->=20
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->=20
+Hi :)=0AFrom a users pov.=A0 =0A=0A=0AThe thing i like about the current sy=
+stem is that it now successfully picks-up the various "Recovery" partitions=
+ created by OEMs or by Windows 7 (probably others too)=0A=0AIdeally i would=
+ like the main Windows partitions near the top of the menu and those "Recov=
+ery" ones near the bottom along with options to test memory and stuff.=A0 =
+=0A=0A=0AI still find it frustrating that older kernels don't get hidden aw=
+ay but i gather that is dealt with by a more recent version than the one i =
+am using.=A0 =0A=0A=0AHowever, Grub2 is pretty fantastic as it is.=A0 It se=
+ems a lot more robust and sophisticated than Grub-legacy and Lilo.=A0 Even =
+those 2 were far more robust and advanced than the Windows ones.=A0 So, goo=
+d work all!=A0 =0A=0AMany thanks and regards from =0A=0ATom :)=A0 =0A
+--1089906027-355911882-1370532821=:69103
+Content-Type: text/html; charset=iso-8859-1
+Content-Transfer-Encoding: quoted-printable
 
-
-
-------enig2QQUOXQBMAOTPWDBLMBNT
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.12 (GNU/Linux)
-Comment: Using GnuPG with Icedove - http://www.enigmail.net/
-
-iF4EAREKAAYFAlGvkYoACgkQNak7dOguQgkzXgD+MmiLkWwbxTDtO2YWfb4EHRri
-tas1W7YZibpqsGsNNp4A/iRn6iNOA9mapxyNesiX23zSms6IXKILKyYKVANYwnf+
-=iNFB
------END PGP SIGNATURE-----
-
-------enig2QQUOXQBMAOTPWDBLMBNT--
+<html><body><div style=3D"color:#000; background-color:#fff; font-family:ve=
+rdana, helvetica, sans-serif;font-size:10pt"><div>Hi :)</div><div>From a us=
+ers pov.&nbsp; <br></div><div style=3D"color: rgb(0, 0, 0); font-size: 13.3=
+333px; font-family: verdana,helvetica,sans-serif; background-color: transpa=
+rent; font-style: normal;"><br></div><div style=3D"color: rgb(0, 0, 0); fon=
+t-size: 13.3333px; font-family: verdana,helvetica,sans-serif; background-co=
+lor: transparent; font-style: normal;"><span>The thing i like about the cur=
+rent system is that it now successfully picks-up the various "Recovery" par=
+titions created by OEMs or by Windows 7 (probably others too)</span></div><=
+div style=3D"color: rgb(0, 0, 0); font-size: 13.3333px; font-family: verdan=
+a,helvetica,sans-serif; background-color: transparent; font-style: normal;"=
+><br><span></span></div><div style=3D"color: rgb(0, 0, 0); font-size: 13.33=
+33px; font-family: verdana,helvetica,sans-serif; background-color:
+ transparent; font-style: normal;"><span>Ideally i would like the main Wind=
+ows partitions near the top of the menu and those "Recovery" ones near the =
+bottom along with options to test memory and stuff.&nbsp; <br></span></div>=
+<div style=3D"color: rgb(0, 0, 0); font-size: 13.3333px; font-family: verda=
+na,helvetica,sans-serif; background-color: transparent; font-style: normal;=
+"><span><br></span></div><div style=3D"color: rgb(0, 0, 0); font-size: 13.3=
+333px; font-family: verdana,helvetica,sans-serif; background-color: transpa=
+rent; font-style: normal;"><span>I still find it frustrating that older ker=
+nels don't get hidden away but i gather that is dealt with by a more recent=
+ version than the one i am using.&nbsp; <br></span></div><div style=3D"colo=
+r: rgb(0, 0, 0); font-size: 13.3333px; font-family: verdana,helvetica,sans-=
+serif; background-color: transparent; font-style: normal;"><br><span></span=
+></div><div style=3D"color: rgb(0, 0, 0); font-size: 13.3333px; font-family=
+:
+ verdana,helvetica,sans-serif; background-color: transparent; font-style: n=
+ormal;">However, Grub2 is pretty fantastic as it is.&nbsp; It seems a lot m=
+ore robust and sophisticated than Grub-legacy and Lilo.&nbsp; Even those 2 =
+were far more robust and advanced than the Windows ones.&nbsp; <span>So, go=
+od work all!&nbsp; <br></span></div><div style=3D"color: rgb(0, 0, 0); font=
+-size: 13.3333px; font-family: verdana,helvetica,sans-serif; background-col=
+or: transparent; font-style: normal;"><span>Many thanks and regards from <b=
+r></span></div><div style=3D"color: rgb(0, 0, 0); font-size: 13.3333px; fon=
+t-family: verdana,helvetica,sans-serif; background-color: transparent; font=
+-style: normal;"><span>Tom :)&nbsp; </span></div></div></body></html>
+--1089906027-355911882-1370532821=:69103--
 
