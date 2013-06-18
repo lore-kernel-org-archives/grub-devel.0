@@ -1,46 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Up16i-0007tV-Mj
-	for mharc-grub-devel@gnu.org; Tue, 18 Jun 2013 14:58:20 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:58625)
+	id 1Up18q-0002I5-CV
+	for mharc-grub-devel@gnu.org; Tue, 18 Jun 2013 15:00:32 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:59268)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <psusi@ubuntu.com>) id 1Up16g-0007r2-5K
-	for grub-devel@gnu.org; Tue, 18 Jun 2013 14:58:19 -0400
+	(envelope-from <psusi@ubuntu.com>) id 1Up18n-0002Ec-0n
+	for grub-devel@gnu.org; Tue, 18 Jun 2013 15:00:30 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <psusi@ubuntu.com>) id 1Up15W-0006PR-Gg
-	for grub-devel@gnu.org; Tue, 18 Jun 2013 14:57:20 -0400
-Received: from cdptpa-omtalb.mail.rr.com ([75.180.132.120]:58009)
+	(envelope-from <psusi@ubuntu.com>) id 1Up18l-0007Us-4N
+	for grub-devel@gnu.org; Tue, 18 Jun 2013 15:00:28 -0400
+Received: from cdptpa-omtalb.mail.rr.com ([75.180.132.120]:35038)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <psusi@ubuntu.com>) id 1Up15W-0006Oy-AE
-	for grub-devel@gnu.org; Tue, 18 Jun 2013 14:57:06 -0400
+	(envelope-from <psusi@ubuntu.com>) id 1Up18k-0007Ud-Vg
+	for grub-devel@gnu.org; Tue, 18 Jun 2013 15:00:27 -0400
 X-Authority-Analysis: v=2.0 cv=f9nK9ZOM c=1 sm=0 a=/DbS/tiKggfTkRRHPZEB4g==:17
-	a=Qsx_du5GiBkA:10 a=bfzWQn4VrGAA:10 a=S1A5HrydsesA:10
-	a=8nJEP1OIZ-IA:10 a=fxJcL_dCAAAA:8 a=KGjhK52YXX0A:10
-	a=TkxFCGUkWWEA:10 a=QfKxxUxMAAAA:8 a=28sGBZRNY2Tq6CXygkwA:9
-	a=wPNLvfGTeEIA:10 a=/DbS/tiKggfTkRRHPZEB4g==:117
+	a=Qsx_du5GiBkA:10 a=bfzWQn4VrGAA:10 a=pLDucpp4W1YA:10
+	a=S1A5HrydsesA:10 a=IkcTkHD0fZMA:10 a=fxJcL_dCAAAA:8
+	a=KGjhK52YXX0A:10 a=S9qRBENXw4oA:10 a=pGLkceISAAAA:8
+	a=QfKxxUxMAAAA:8 a=DQQN12X7bswv_a_xocYA:9 a=QEXdDO2ut3YA:10
+	a=MSl-tDqOz04A:10 a=/DbS/tiKggfTkRRHPZEB4g==:117
 X-Cloudmark-Score: 0
 X-Authenticated-User: 
 X-Originating-IP: 67.78.168.186
-Received: from [67.78.168.186] ([67.78.168.186:52820] helo=[10.1.1.236])
+Received: from [67.78.168.186] ([67.78.168.186:52831] helo=[10.1.1.236])
 	by cdptpa-oedge03.mail.rr.com (envelope-from <psusi@ubuntu.com>)
 	(ecelerity 2.2.3.46 r()) with ESMTP
-	id 7B/99-05415-18DA0C15; Tue, 18 Jun 2013 18:57:05 +0000
-Message-ID: <51C0AD80.9010606@ubuntu.com>
-Date: Tue, 18 Jun 2013 14:57:04 -0400
+	id 3E/0D-05415-A4EA0C15; Tue, 18 Jun 2013 19:00:26 +0000
+Message-ID: <51C0AE4A.30509@ubuntu.com>
+Date: Tue, 18 Jun 2013 15:00:26 -0400
 From: Phillip Susi <psusi@ubuntu.com>
 User-Agent: Mozilla/5.0 (Windows NT 6.1;
 	rv:17.0) Gecko/20130509 Thunderbird/17.0.6
 MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: grubenv vs. diskfilter
-References: <20130603084818.74125432@opensuse.site>
-In-Reply-To: <20130603084818.74125432@opensuse.site>
+Subject: Re: [RFC] Dedicated LVM volume as alternative to embedding
+References: <CAFzhf4pWu1Pbz7hYT7vXcCKZemjC8p-rMFgkiBRygm8VSQ0G1A@mail.gmail.com>
+	<51ABF0BF.6050508@gmail.com>
+	<20130603084241.495befc5@opensuse.site>
+	<51AC6B66.4030700@gmail.com>
+In-Reply-To: <51AC6B66.4030700@gmail.com>
 X-Enigmail-Version: 1.5.1
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
 X-Received-From: 75.180.132.120
-Cc: Andrey Borzenkov <arvidjaar@gmail.com>
+Cc: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -53,34 +58,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 18 Jun 2013 18:58:19 -0000
+X-List-Received-Date: Tue, 18 Jun 2013 19:00:30 -0000
 
 -----BEGIN PGP SIGNED MESSAGE-----
 Hash: SHA1
 
-On 6/3/2013 12:48 AM, Andrey Borzenkov wrote:
-> While grub itself can be installed on diskfilter devices (LVM,
-> Linux MD, ...), diskfilter devices are read-only. As grubenv is
-> automatically assumed to be in /boot/grub, this makes it impossible
-> to set variables from within grub. So grub cannot reset boot once
-> indicator, cannot save currently selected menu entry etc.
+On 6/3/2013 6:09 AM, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
+> On 03.06.2013 06:42, Andrey Borzenkov wrote:
+>> В Mon, 03 Jun 2013 03:26:23 +0200 Vladimir 'φ-coder/phcoder'
+>> Serbinenko <phcoder@gmail.com> пишет:
+>> 
+>>> This solution wouldn't play well with LVM layers. A better
+>>> solution is being jointly developped with lvm guys.
+>> 
+>> Do you have pointers to this discussion?
+>> 
+>> 
+> meatspace://berlin/linuxtag
 
-I've been kicking around the thought that grub-pc should just put
-grubenv in the embed area attached to the core img, and grub-efi
-should put it in the ESP.  That would solve grubenv not working on
-btrfs too.
+What kind of URL is that?
+
 
 
 -----BEGIN PGP SIGNATURE-----
 Version: GnuPG v2.0.17 (MingW32)
 Comment: Using GnuPG with Thunderbird - http://www.enigmail.net/
 
-iQEcBAEBAgAGBQJRwK2AAAoJEJrBOlT6nu758j8H/iQGytxyoqnlaMmesaDSc40Y
-yRcG4jDIpbkRuo0jM+Hh+hQKYXU2P3yvQOM38BAzaPsdL5we6oqjQsJcjGchsdhu
-7JhOrM7uxFsInJ03FS1obOeOjR89iXoGXuR8bEcq2RMq4aLF5Enh6XK7Sm7Hq/od
-Zm4/k0H+notE2R3GBaFO7eyrQiHUKR5trJBkuBjOshCv2mXFO6nP9/bKooq8y1de
-xVJNrXaZDNs9quICLVWkRZfI259lrzQFXI3dZtSVpE2sBISGu132nzIB56m6nMVL
-efE6sMl2YZTs+X3G62caYboeTlN9QH4py/NaleDQgwMdJqqNoo9D3GDs5uJ4kCE=
-=eRAC
+iQEcBAEBAgAGBQJRwK5KAAoJEJrBOlT6nu75dQwH/jqqMkiK0wtdDE3dCkqt9z5/
+fOmuARt4u0XeQ4T7IXUJ19DDbi6ZNSs/7XiVQZFixhkfhmUrlhjRiVlsffATtIU0
+lHT+rJYlLRexaIisfVATaH925l+chA6k1lXkAmXbiev2OfGQdPh8DOL4Ztoa9jOJ
+zZd90eWJVB6ZSFZizVQ3ETKjTzxFp6VRCO0NmyyugnFL8BQ9/hTyX6XkoMAgDZN2
+UV84d3Tn+2KVxT2yAtYin8cD0Ac7JSzv2O01KhVLaV1inNqoeFxeqtj1P4oQ5GHf
+XzDxYMUOa4YxzAC9PUeeH5Mrg2j7haFahR47hnynURj3nnEQKGQuZUku17PPxUE=
+=7oIa
 -----END PGP SIGNATURE-----
 
