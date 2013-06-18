@@ -1,54 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UoBKx-0004pf-G1
-	for mharc-grub-devel@gnu.org; Sun, 16 Jun 2013 07:41:35 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:47331)
+	id 1Up16i-0007tV-Mj
+	for mharc-grub-devel@gnu.org; Tue, 18 Jun 2013 14:58:20 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:58625)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1UoBKv-0004pN-9U
-	for grub-devel@gnu.org; Sun, 16 Jun 2013 07:41:34 -0400
+	(envelope-from <psusi@ubuntu.com>) id 1Up16g-0007r2-5K
+	for grub-devel@gnu.org; Tue, 18 Jun 2013 14:58:19 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1UoBKt-0004FF-Hg
-	for grub-devel@gnu.org; Sun, 16 Jun 2013 07:41:33 -0400
-Received: from mail-ee0-x22b.google.com ([2a00:1450:4013:c00::22b]:48617)
+	(envelope-from <psusi@ubuntu.com>) id 1Up15W-0006PR-Gg
+	for grub-devel@gnu.org; Tue, 18 Jun 2013 14:57:20 -0400
+Received: from cdptpa-omtalb.mail.rr.com ([75.180.132.120]:58009)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1UoBKt-0004Ex-B8
-	for grub-devel@gnu.org; Sun, 16 Jun 2013 07:41:31 -0400
-Received: by mail-ee0-f43.google.com with SMTP id l10so1207824eei.2
-	for <grub-devel@gnu.org>; Sun, 16 Jun 2013 04:41:30 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:x-enigmail-version:content-type;
-	bh=+wqdPYZkire68qvCURR57VaezTKXZ1IgoP9JvTkFn/Q=;
-	b=Z6YH14oWR9WTsv059mTY+pZR4ztEr2AAf472iBuWTSzqXGp8wque+fEwETUh0CqX8Q
-	1gPreVeCpycH+oD342edTUzg1vEXU6xrpVuxMocfDjFRUe1x2DhSMQNG1lkMtf+WjCyD
-	xPKHtSWIuw4ZxvZl7wz31WjqD8lyYc6v3DSr5VQOY6NXBxSrI0WySaeY4qD07z8vFNRA
-	wX4oVngXvDCY1qyaQlRhMHYJ/4D2qT4qqkn13gMlmZ11Aq/5Jg7q3h+3QNI0A6mrCcv0
-	if7SVOAoa3NAB1OxBPhKPcZsZXehwsvaMkdheSpt1TPwEa8BxDauRXK3l2udx+Fk/H82
-	QDPg==
-X-Received: by 10.14.251.73 with SMTP id a49mr11846165ees.45.1371382890561;
-	Sun, 16 Jun 2013 04:41:30 -0700 (PDT)
-Received: from [192.168.1.113] (31-249.1-85.cust.bluewin.ch. [85.1.249.31])
-	by mx.google.com with ESMTPSA id
-	y44sm16383377eel.10.2013.06.16.04.41.29 for <grub-devel@gnu.org>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Sun, 16 Jun 2013 04:41:29 -0700 (PDT)
-Message-ID: <51BDA464.7090408@gmail.com>
-Date: Sun, 16 Jun 2013 13:41:24 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20130518 Icedove/17.0.5
+	(envelope-from <psusi@ubuntu.com>) id 1Up15W-0006Oy-AE
+	for grub-devel@gnu.org; Tue, 18 Jun 2013 14:57:06 -0400
+X-Authority-Analysis: v=2.0 cv=f9nK9ZOM c=1 sm=0 a=/DbS/tiKggfTkRRHPZEB4g==:17
+	a=Qsx_du5GiBkA:10 a=bfzWQn4VrGAA:10 a=S1A5HrydsesA:10
+	a=8nJEP1OIZ-IA:10 a=fxJcL_dCAAAA:8 a=KGjhK52YXX0A:10
+	a=TkxFCGUkWWEA:10 a=QfKxxUxMAAAA:8 a=28sGBZRNY2Tq6CXygkwA:9
+	a=wPNLvfGTeEIA:10 a=/DbS/tiKggfTkRRHPZEB4g==:117
+X-Cloudmark-Score: 0
+X-Authenticated-User: 
+X-Originating-IP: 67.78.168.186
+Received: from [67.78.168.186] ([67.78.168.186:52820] helo=[10.1.1.236])
+	by cdptpa-oedge03.mail.rr.com (envelope-from <psusi@ubuntu.com>)
+	(ecelerity 2.2.3.46 r()) with ESMTP
+	id 7B/99-05415-18DA0C15; Tue, 18 Jun 2013 18:57:05 +0000
+Message-ID: <51C0AD80.9010606@ubuntu.com>
+Date: Tue, 18 Jun 2013 14:57:04 -0400
+From: Phillip Susi <psusi@ubuntu.com>
+User-Agent: Mozilla/5.0 (Windows NT 6.1;
+	rv:17.0) Gecko/20130509 Thunderbird/17.0.6
 MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] do not hardcode color in gfxterm
-References: <1371379506-30318-1-git-send-email-arvidjaar@gmail.com>
-In-Reply-To: <1371379506-30318-1-git-send-email-arvidjaar@gmail.com>
+Subject: Re: grubenv vs. diskfilter
+References: <20130603084818.74125432@opensuse.site>
+In-Reply-To: <20130603084818.74125432@opensuse.site>
 X-Enigmail-Version: 1.5.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="----enig2NFAJNXBBCPQWKJHHAQKH"
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4013:c00::22b
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 75.180.132.120
+Cc: Andrey Borzenkov <arvidjaar@gmail.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,73 +53,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 16 Jun 2013 11:41:34 -0000
+X-List-Received-Date: Tue, 18 Jun 2013 18:58:19 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
-------enig2NFAJNXBBCPQWKJHHAQKH
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA1
 
-On 16.06.2013 12:45, Andrey Borzenkov wrote:
-> gfxterm was using hardcoded color on intialization. So first colors
-> were set in normal to white/black and then gfxterm was loaded and set
-> colors to light-gray/black.
->=20
-> Make sure gfxterm is using current colors during initialization.
->=20
-Go ahead.
-> Signed-off-by: Andrey Borzenkov <arvidjaar@gmail.com>
->=20
-> ---
->  ChangeLog                | 5 +++++
->  grub-core/term/gfxterm.c | 2 +-
->  2 files changed, 6 insertions(+), 1 deletion(-)
->=20
-> diff --git a/ChangeLog b/ChangeLog
-> index e71a848..33de282 100644
-> --- a/ChangeLog
-> +++ b/ChangeLog
-> @@ -1,3 +1,8 @@
-> +2013-06-16  Andrey Borzenkov <arvidjaar@gmail.com>
-> +
-> +	* grub-core/term/gfxterm.c (grub_virtual_screen_setup): Use
-> +	grub_term_normal_color, do not hardcode GRUB_TERM_DEFAULT_NORMAL_COLO=
-R.
-> +
->  2013-06-16  Vladimir Serbinenko  <phcoder@gmail.com>
-> =20
->  	Fix casts when compiling coreboot-specific code for 64-bit EFI.
-> diff --git a/grub-core/term/gfxterm.c b/grub-core/term/gfxterm.c
-> index b1d0707..7e00678 100644
-> --- a/grub-core/term/gfxterm.c
-> +++ b/grub-core/term/gfxterm.c
-> @@ -249,7 +249,7 @@ grub_virtual_screen_setup (unsigned int x, unsigned=
- int y,
-> =20
->    virtual_screen.standard_color_setting =3D DEFAULT_STANDARD_COLOR;
-> =20
-> -  virtual_screen.term_color =3D GRUB_TERM_DEFAULT_NORMAL_COLOR;
-> +  virtual_screen.term_color =3D grub_term_normal_color;
-> =20
->    set_term_color (virtual_screen.term_color);
-> =20
->=20
+On 6/3/2013 12:48 AM, Andrey Borzenkov wrote:
+> While grub itself can be installed on diskfilter devices (LVM,
+> Linux MD, ...), diskfilter devices are read-only. As grubenv is
+> automatically assumed to be in /boot/grub, this makes it impossible
+> to set variables from within grub. So grub cannot reset boot once
+> indicator, cannot save currently selected menu entry etc.
 
+I've been kicking around the thought that grub-pc should just put
+grubenv in the embed area attached to the core img, and grub-efi
+should put it in the ESP.  That would solve grubenv not working on
+btrfs too.
 
-
-------enig2NFAJNXBBCPQWKJHHAQKH
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.12 (GNU/Linux)
-Comment: Using GnuPG with Icedove - http://www.enigmail.net/
+Version: GnuPG v2.0.17 (MingW32)
+Comment: Using GnuPG with Thunderbird - http://www.enigmail.net/
 
-iF4EAREKAAYFAlG9pGQACgkQNak7dOguQgmadQEAtpW6Jb/dEWCGmcoLEvEdcS2e
-fk07ofRgiaoVXiubj90BAJ7aBpxxjxJJBQayIaE9YjT5k+x3uDYZ6jE0+idZOPT3
-=/VKZ
+iQEcBAEBAgAGBQJRwK2AAAoJEJrBOlT6nu758j8H/iQGytxyoqnlaMmesaDSc40Y
+yRcG4jDIpbkRuo0jM+Hh+hQKYXU2P3yvQOM38BAzaPsdL5we6oqjQsJcjGchsdhu
+7JhOrM7uxFsInJ03FS1obOeOjR89iXoGXuR8bEcq2RMq4aLF5Enh6XK7Sm7Hq/od
+Zm4/k0H+notE2R3GBaFO7eyrQiHUKR5trJBkuBjOshCv2mXFO6nP9/bKooq8y1de
+xVJNrXaZDNs9quICLVWkRZfI259lrzQFXI3dZtSVpE2sBISGu132nzIB56m6nMVL
+efE6sMl2YZTs+X3G62caYboeTlN9QH4py/NaleDQgwMdJqqNoo9D3GDs5uJ4kCE=
+=eRAC
 -----END PGP SIGNATURE-----
-
-------enig2NFAJNXBBCPQWKJHHAQKH--
 
