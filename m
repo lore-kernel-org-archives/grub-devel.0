@@ -1,50 +1,45 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Uqhlb-0001on-QS
-	for mharc-grub-devel@gnu.org; Sun, 23 Jun 2013 06:43:31 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:50377)
+	id 1UqqDb-0007Yx-Fq
+	for mharc-grub-devel@gnu.org; Sun, 23 Jun 2013 15:44:59 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:45027)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mchang.novell@gmail.com>) id 1UqhlZ-0001of-Ff
-	for grub-devel@gnu.org; Sun, 23 Jun 2013 06:43:30 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1UqqDY-0007YW-Lg
+	for grub-devel@gnu.org; Sun, 23 Jun 2013 15:44:57 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <mchang.novell@gmail.com>) id 1UqhlY-0005yN-Fu
-	for grub-devel@gnu.org; Sun, 23 Jun 2013 06:43:29 -0400
-Received: from mail-ie0-x22c.google.com ([2607:f8b0:4001:c03::22c]:40902)
+	(envelope-from <arvidjaar@gmail.com>) id 1UqqDX-00020n-IU
+	for grub-devel@gnu.org; Sun, 23 Jun 2013 15:44:56 -0400
+Received: from mail-la0-x233.google.com ([2a00:1450:4010:c03::233]:53173)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mchang.novell@gmail.com>) id 1UqhlY-0005yA-C3
-	for grub-devel@gnu.org; Sun, 23 Jun 2013 06:43:28 -0400
-Received: by mail-ie0-f172.google.com with SMTP id 16so22585176iea.17
-	for <grub-devel@gnu.org>; Sun, 23 Jun 2013 03:43:27 -0700 (PDT)
+	(envelope-from <arvidjaar@gmail.com>) id 1UqqDX-00020N-Aj
+	for grub-devel@gnu.org; Sun, 23 Jun 2013 15:44:55 -0400
+Received: by mail-la0-f51.google.com with SMTP id fq12so9254929lab.24
+	for <grub-devel@gnu.org>; Sun, 23 Jun 2013 12:44:53 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:sender:in-reply-to:references:date
-	:x-google-sender-auth:message-id:subject:from:to:content-type
-	:content-transfer-encoding;
-	bh=eEmzvkf3JWIIvlDTqcENjYMn9+O6lNriIAbiHeI7anw=;
-	b=CNf9aF2PSinUo3y/fhZNRuXW6Xza8QKQj2V86OP/Jp2AMP7M070FjfgWpHcRH3gopd
-	8QI2zEmBxCaJwmOY3SnWDlFfmY4LXno0WmDqu6AcdUUnytvs+n02Lk83cKsEMsz9Q/nP
-	V9ozpojLs3PR5atqzwslJitF6aGJXOznYcsyHq2OXft1WgUXnC2nAkmy9U7OP0CwLqOQ
-	jWAEriT5MvCz5YHlXk+dJk2t9T5aMTexgWWWEXOXi/VGKpiy7lgkdhZexWs/iBspq5M6
-	JwjJQRRVoGcR57ES5y+7r1IWVjUwEGROOtRaEhu9cZaqM4LdkLOVezZB731YxIlbyn3j
-	cXiQ==
-MIME-Version: 1.0
-X-Received: by 10.42.80.9 with SMTP id t9mr9632249ick.14.1371984207352; Sun,
-	23 Jun 2013 03:43:27 -0700 (PDT)
-Sender: mchang.novell@gmail.com
-Received: by 10.64.170.104 with HTTP; Sun, 23 Jun 2013 03:43:27 -0700 (PDT)
-In-Reply-To: <51C43D96.2010201@gmail.com>
-References: <CAOx4COVgfbdjQnJzNOPmkfJq_Mk+EodqOWrsBt-B7T55kp7acw@mail.gmail.com>
-	<51C43D96.2010201@gmail.com>
-Date: Sun, 23 Jun 2013 18:43:27 +0800
-X-Google-Sender-Auth: v9OlgofW50fTNvVAW6sol6XsG2c
-Message-ID: <CAOx4COUQ-xUZNJsQ4XU3caZdSi35YsfsC1iAC+HWdnc=wLR6jA@mail.gmail.com>
-Subject: Re: i386/pc/chainloader.c fails with syntax like chainloader (hd1,
-	msdos1)+1
-From: Michael Chang <mchang@suse.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-7
-Content-Transfer-Encoding: quoted-printable
+	h=from:to:subject:date:message-id:x-mailer;
+	bh=uqIrbtl7WXhrqkL67cGLOmHCsu97Z399wK/K32xO2Qo=;
+	b=J+Zzs7Fmi0wsze0yiegYugBlMCz1whKyTTucs8jeNXn5dFcMJFxC4zUJ19mf6XAV6J
+	DOP0zvfu7G2O06NQjEDT6OzeeaSB7s+8s84o30puZ9GLQbUTlCfDEyysDu6JbHwu3gAJ
+	iy/Q724hnwZhVINcl8BCr3IGORlP9YU/GcHtCg0qsVVcmmnAC/pSKeZOPs6HbDhEZYJH
+	xpjSMaF+OyzD2Luv4x+UyUZ+A5kHyxvj4wzTkNthOsZ2StKDZP1iLM4FCP00p111WT6p
+	+TaKLRQPUL4x3XKq9Sse6vEi+CUm6pdYVXcIr9v7HRAzpV3+HlEoUfkT90Xu8D8A9NwE
+	VYlg==
+X-Received: by 10.152.8.198 with SMTP id t6mr10011101laa.36.1372016693698;
+	Sun, 23 Jun 2013 12:44:53 -0700 (PDT)
+Received: from localhost.localdomain (ppp79-139-160-84.pppoe.spdop.ru.
+	[79.139.160.84])
+	by mx.google.com with ESMTPSA id 6sm5298038lbu.13.2013.06.23.12.44.53
+	for <grub-devel@gnu.org>
+	(version=TLSv1.2 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Sun, 23 Jun 2013 12:44:53 -0700 (PDT)
+From: Andrey Borzenkov <arvidjaar@gmail.com>
+To: grub-devel@gnu.org
+Subject: [PATCH] export net_* variables by default
+Date: Sun, 23 Jun 2013 23:44:50 +0400
+Message-Id: <1372016690-24114-1-git-send-email-arvidjaar@gmail.com>
+X-Mailer: git-send-email 1.8.1.4
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2607:f8b0:4001:c03::22c
+X-Received-From: 2a00:1450:4010:c03::233
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -57,69 +52,79 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 23 Jun 2013 10:43:30 -0000
+X-List-Received-Date: Sun, 23 Jun 2013 19:44:57 -0000
 
-2013/6/21 Vladimir '=F6-coder/phcoder' Serbinenko <phcoder@gmail.com>:
-> On 21.06.2013 11:23, Michael Chang wrote:
->> Hi,
->>
->> The i386/pc/chainloader.c hangs when attempting to chainload other
->> disk's boot sector (or mbr) with a syntax like this. Say if current
->> environment setting root=3Dhd0,msdos2.
->>
->>   $ chainloader (hd1,msdos1)+1
->>
->> However doing it this way always works.
->>
->>   $ set root=3Dhd1,msdos1
->>   $ chainloader +1
->>
->> I suppose the first syntax is valid as it should override $root [1]
->> thus two cases should have identical result. But looking into the
->> chainloader source it seems that the $root is always used to obtain
->> the boot drive number and partition table. So there's a discrepancy if
->> root is not set to the chainloader device which is explicitly
->> specified in file.
-> No, the behaviour you see is intended consider someone copying
-> bootsector from (hd1,1) to (hd0,2)/boot.bin. It can still be booted with:
-> root=3Dhd1,1
-> chainloader (hd0,2)/boot.bin
-> The disk passed in %dl and where the sector is loaded from isn't
-> necessarily the same.
+All those variables reflect physical interface properties, so they are
+global by nature. Export them by default.
 
-Thanks to your explaination. I now realize what has happened.
+Signed-off-by: Andrey Borzenkov <arvidjaar@gmail.com>
 
-Although it's sensible to me, but in syntax wise it would confuse
-people if they map their experience from other commands to this one.
-Not a big deal really, but will be great if could have some highlight
-about this case in the documentation.
+---
+ grub-core/net/bootp.c | 6 +++++-
+ grub-core/net/net.c   | 6 ++++++
+ 2 files changed, 11 insertions(+), 1 deletion(-)
 
-Thanks,
-Michael
-
->>
->> The attached file fixes the problem for me, I'd like to contribute if
->> you think this is a problem or how to improve the patch.
->>
->> [1] http://www.gnu.org/software/grub/manual/grub.html#root
->> [2] http://www.gnu.org/software/grub/manual/grub.html#chainloader
->>
->> Thanks,
->> Michael
->>
->>
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> https://lists.gnu.org/mailman/listinfo/grub-devel
->>
->
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
+diff --git a/grub-core/net/bootp.c b/grub-core/net/bootp.c
+index e0ab47e..72edc21 100644
+--- a/grub-core/net/bootp.c
++++ b/grub-core/net/bootp.c
+@@ -49,6 +49,7 @@ set_env_limn_ro (const char *intername, const char *suffix,
+   grub_env_set (varname, value);
+   value[len] = c;
+   grub_register_variable_hook (varname, 0, grub_env_write_readonly);
++  grub_env_export (varname);
+ }
+ 
+ static void
+@@ -212,7 +213,10 @@ grub_net_configure_by_dhcp_ack (const char *name,
+     }
+ 
+   if (is_def)
+-    grub_env_set ("net_default_interface", name);
++    {
++      grub_env_set ("net_default_interface", name);
++      grub_env_export ("net_default_interface");
++    }
+ 
+   if (device && !*device && bp->server_ip)
+     {
+diff --git a/grub-core/net/net.c b/grub-core/net/net.c
+index 5d2c2f0..4810319 100644
+--- a/grub-core/net/net.c
++++ b/grub-core/net/net.c
+@@ -891,6 +891,7 @@ grub_net_network_level_interface_register (struct grub_net_network_level_interfa
+ 	*ptr = '_';    
+     grub_env_set (name, buf);
+     grub_register_variable_hook (name, 0, hwaddr_set_env);
++    grub_env_export (name);
+   }
+ 
+   {
+@@ -904,6 +905,7 @@ grub_net_network_level_interface_register (struct grub_net_network_level_interfa
+ 	*ptr = '_';    
+     grub_env_set (name, buf);
+     grub_register_variable_hook (name, 0, addr_set_env);
++    grub_env_export (name);
+   }
+ 
+   inter->card->num_ifaces++;
+@@ -1643,12 +1645,16 @@ GRUB_MOD_INIT(net)
+ {
+   grub_register_variable_hook ("net_default_server", defserver_get_env,
+ 			       defserver_set_env);
++  grub_env_export ("net_default_server");
+   grub_register_variable_hook ("pxe_default_server", defserver_get_env,
+ 			       defserver_set_env);
++  grub_env_export ("pxe_default_server");
+   grub_register_variable_hook ("net_default_ip", defip_get_env,
+ 			       defip_set_env);
++  grub_env_export ("net_default_ip");
+   grub_register_variable_hook ("net_default_mac", defmac_get_env,
+ 			       defmac_set_env);
++  grub_env_export ("net_default_mac");
+ 
+   cmd_addaddr = grub_register_command ("net_add_addr", grub_cmd_addaddr,
+ 					/* TRANSLATORS: HWADDRESS stands for
+-- 
+tg: (2cca311..) u/net_var_export (depends on: master)
 
