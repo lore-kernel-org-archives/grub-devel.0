@@ -1,47 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UrWh8-0001nq-GN
-	for mharc-grub-devel@gnu.org; Tue, 25 Jun 2013 13:06:18 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:33462)
+	id 1UrZR9-00057A-8P
+	for mharc-grub-devel@gnu.org; Tue, 25 Jun 2013 16:01:59 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:35326)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1UrWh5-0001ly-7x
-	for grub-devel@gnu.org; Tue, 25 Jun 2013 13:06:16 -0400
+	(envelope-from <dajhorn@vanadac.com>) id 1UrZR5-00052V-GI
+	for grub-devel@gnu.org; Tue, 25 Jun 2013 16:01:57 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1UrWh3-0000dj-PC
-	for grub-devel@gnu.org; Tue, 25 Jun 2013 13:06:15 -0400
-Received: from mail-lb0-x232.google.com ([2a00:1450:4010:c04::232]:56983)
+	(envelope-from <dajhorn@vanadac.com>) id 1UrZR4-0007yY-97
+	for grub-devel@gnu.org; Tue, 25 Jun 2013 16:01:55 -0400
+Received: from mail-lb0-x234.google.com ([2a00:1450:4010:c04::234]:34983)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1UrWh3-0000db-HP
-	for grub-devel@gnu.org; Tue, 25 Jun 2013 13:06:13 -0400
-Received: by mail-lb0-f178.google.com with SMTP id y6so1017533lbh.23
-	for <grub-devel@gnu.org>; Tue, 25 Jun 2013 10:06:12 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=from:to:cc:subject:date:message-id:x-mailer;
-	bh=d3NNWQVNQFRQVwZN5RtyNWUGvMh6N5577qmBWxWYFAM=;
-	b=fp/HelLAHrds2bhHHmzB52yWrm0GM0/BCPF678LKOsVqZk0dQ/FgD87m8tVgCrSSQP
-	n09Tt9hfenaKv3vrxqDkbo0mAgwyycEAjLMimThbnKuaYxHvMw/UOW0ni/iLdBeGAc36
-	OXQ2+Bx92nA0m0b2hO098nCcShTwzKeeUggEu9xczMSjBl0rmrULUGSuYkvvJE80wFaG
-	RH6bAUOdbEVynD7FIRyN4wWbn8xtpSQjgsQeIioBk2l5THDWmjPSKtLOmYvokAEg5gVA
-	4BXaPi8Vr/VixJWw8DTl4lTOJJ1+ew01h5UmOdApsOn6OpJi6QI04QZEwzfGlHiC9NC4
-	5wCQ==
-X-Received: by 10.112.156.68 with SMTP id wc4mr330293lbb.38.1372179972505;
-	Tue, 25 Jun 2013 10:06:12 -0700 (PDT)
-Received: from localhost.localdomain (ppp79-139-160-84.pppoe.spdop.ru.
-	[79.139.160.84])
-	by mx.google.com with ESMTPSA id a3sm9135600lbg.2.2013.06.25.10.06.11
-	for <multiple recipients>
-	(version=TLSv1.2 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Tue, 25 Jun 2013 10:06:12 -0700 (PDT)
-From: Andrey Borzenkov <arvidjaar@gmail.com>
-To: grub-devel@gnu.org
-Subject: [PATCH] document that menuentry takes positional arguments
-Date: Tue, 25 Jun 2013 21:06:05 +0400
-Message-Id: <1372179965-17980-1-git-send-email-arvidjaar@gmail.com>
-X-Mailer: git-send-email 1.8.1.4
+	(envelope-from <dajhorn@vanadac.com>) id 1UrZR3-0007yJ-Vj
+	for grub-devel@gnu.org; Tue, 25 Jun 2013 16:01:54 -0400
+Received: by mail-lb0-f180.google.com with SMTP id o10so1092710lbi.25
+	for <grub-devel@gnu.org>; Tue, 25 Jun 2013 13:01:52 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vanadac.com; s=google;
+	h=mime-version:x-originating-ip:in-reply-to:references:date
+	:message-id:subject:from:to:content-type;
+	bh=7P/e6IQFEBBf7aeREartABTApZPRczLoirbjfx2lblw=;
+	b=Z90Gmxa150S7CgywPOQUsMYhCVuF6925HS25yfgZqfhiRMl/28Xka577gYAw54XpeT
+	m7R2UDdvVxezkFDuuMP+yDNw1mBxkFHYOB6TmX6/VNH4EcIP8My+HFKLr523nGzwqtie
+	MuHOYQBdPIvTJU6apOCEK25JnDIUw8x0KxtpE=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=google.com; s=20120113;
+	h=mime-version:x-originating-ip:in-reply-to:references:date
+	:message-id:subject:from:to:content-type:x-gm-message-state;
+	bh=7P/e6IQFEBBf7aeREartABTApZPRczLoirbjfx2lblw=;
+	b=bPZJITYJzpnIJvK9LLfyDi54oV4R+1SdnmFdRXCy90jVq6Ibu4vlBp8u5O+nTxlhLS
+	eGbyUTe/SOIThgZaB3ZT9JcvdhXIrPJqpWBIrVMadsX4otpqpuAqL/B7RDpqC4+2WGVM
+	0YHPC+LPNn6JoOaDCB8a5/V9/xs+wz4l+Tcvrektc0o6Ua32wz9Dxk8bnUEa3LnX5WP4
+	BMQ9ObVf8Xlrq+dAdtP3amVliRg6cHhrdDCsXaFo9TElOMnbXxBDBAe/9NZxQsq/vaXD
+	+URhkNiJv2bdTEQVMro/nCBokC7S1fcbWKcshxPUnvF3NPNAapMfm4RGyuEEjCQEKe3d
+	sfJw==
+MIME-Version: 1.0
+X-Received: by 10.112.50.236 with SMTP id f12mr642497lbo.15.1372190512003;
+	Tue, 25 Jun 2013 13:01:52 -0700 (PDT)
+Received: by 10.152.114.8 with HTTP; Tue, 25 Jun 2013 13:01:51 -0700 (PDT)
+X-Originating-IP: [99.74.253.20]
+In-Reply-To: <alpine.DEB.2.02.1306241839240.8008@salmon-of-wisdom.skyblue-technologies.com>
+References: <1371924016.6521.24.camel@mattotaupa>
+	<alpine.DEB.2.02.1306241839240.8008@salmon-of-wisdom.skyblue-technologies.com>
+Date: Tue, 25 Jun 2013 15:01:51 -0500
+Message-ID: <CAPbcu1NHJVv6q-uXm_=_=CjGnd43ebAQtDA-Fc7X6aYg7QT5Vg@mail.gmail.com>
+Subject: Re: [RFC] Moving from Bazaar (bzr) to git
+From: Darik Horn <dajhorn@vanadac.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
+X-Gm-Message-State: ALoCoQmv8XFgMnLZ2R7oTuOFrjloiqVHblUi0C5N7qC/9x9tbXGlpW3cPNlE9a+KPlIok3hakvbG
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c04::232
-Cc: =?UTF-8?q?Jo=C3=A3o=20Ricardo=20Sares=20Teles=20de=20Matos?=
-	<joao.matos@rnl.ist.utl.pt>
+X-Received-From: 2a00:1450:4010:c04::234
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -54,35 +62,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 25 Jun 2013 17:06:16 -0000
+X-List-Received-Date: Tue, 25 Jun 2013 20:01:57 -0000
 
----
- docs/grub.texi | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+On Mon, Jun 24, 2013 at 9:50 PM, Geoffrey Thomas <gthomas@mokafive.com> wrote:
+>
+> * A couple of commits (like
+> cjwatson@ubuntu.com-20110330103133-rwadssw622rhkogw / b38045f in my import)
+> seem to have an empty author name or email, when fast-exported, but a valid
+> committer. So I set the author to the committer.
 
-diff --git a/docs/grub.texi b/docs/grub.texi
-index 9dcfa2d..1e53364 100644
---- a/docs/grub.texi
-+++ b/docs/grub.texi
-@@ -3264,7 +3264,7 @@ These commands can only be used in the menu:
- @deffn Command menuentry @var{title} @
-  [@option{--class=class} @dots{}] [@option{--users=users}] @
-  [@option{--unrestricted}] [@option{--hotkey=key}] [@option{--id=id}] @
-- @{ @var{command}; @dots{} @}
-+ [@var{arg} @dots{}] @{ @var{command}; @dots{} @}
- This defines a GRUB menu entry named @var{title}.  When this entry is
- selected from the menu, GRUB will set the @var{chosen} environment variable
- to value of @option{--id} if @option{--id} is given, execute the list of
-@@ -3288,6 +3288,9 @@ The @option{--hotkey} option associates a hotkey with a menu entry.
- The @option{--id} may be used to associate unique identifier with a menu entry.
- @var{id} is string of ASCII aphanumeric characters, underscore and hyphen
- and should not start with a digit.
-+
-+All other arguments including @var{title} are passed as positional parameters
-+when list of commands is executed with @var{title} always assigned to @code{$1}.
- @end deffn
- 
- 
+The latest git import helper correctly handles all of these bzr
+records.  If you put this file in /usr/local/bin, then you can move
+the entire GRUB history from bzr to git without any manual edits:
+
+https://github.com/felipec/git/blob/fc/master/contrib/remote-helpers/git-remote-bzr.py
+
 -- 
-tg: (2cca311..) u/menuentry-args (depends on: master)
+Darik Horn <dajhorn@vanadac.com>
 
