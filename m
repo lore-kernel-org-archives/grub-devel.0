@@ -1,43 +1,28 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Uz9RX-0000jV-22
-	for mharc-grub-devel@gnu.org; Tue, 16 Jul 2013 13:53:43 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:47444)
+	id 1UzAsQ-0005G5-MX
+	for mharc-grub-devel@gnu.org; Tue, 16 Jul 2013 15:25:34 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:48120)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Uz9RS-0000av-IG
-	for grub-devel@gnu.org; Tue, 16 Jul 2013 13:53:40 -0400
+	(envelope-from <starous@volny.cz>) id 1UzAsM-00058i-VT
+	for grub-devel@gnu.org; Tue, 16 Jul 2013 15:25:32 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Uz9RR-0000P4-Ab
-	for grub-devel@gnu.org; Tue, 16 Jul 2013 13:53:38 -0400
-Received: from mail-wi0-x230.google.com ([2a00:1450:400c:c05::230]:61024)
+	(envelope-from <starous@volny.cz>) id 1UzAsL-0006WW-C4
+	for grub-devel@gnu.org; Tue, 16 Jul 2013 15:25:30 -0400
+Received: from smtp.volny.cz ([2001:4de8:71c:62::33]:36204)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Uz9RR-0000OO-45
-	for grub-devel@gnu.org; Tue, 16 Jul 2013 13:53:37 -0400
-Received: by mail-wi0-f176.google.com with SMTP id ey16so4458905wid.3
-	for <grub-devel@gnu.org>; Tue, 16 Jul 2013 10:53:36 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	bh=OXPBo1OqWZpK7KkykmBrLfvaLpxVY0cJfvXhAV9C2Sw=;
-	b=0iSai7GdXlqKd7uYuPIKAIJ/sWkk1FJKGPaom7GTlCfycsMyq9Qz4Xl35wqpwPCTOX
-	BCU8WyxRYZ5uRz07oa4RKTXYb0bVVyzXyV0rlFYdpPQ4FORMgLKv5uw0gC+Ih/VnKWwI
-	jHCyW3QknPt8P2p+MPR97zlXkbbYcx7Hs/L5Y0GJ3qF5FBBNGGENpGIVVDw07UD/ELyl
-	leKAvInMW6i5MiFSr2e1/AmbUL//K250btqDtESWsozNXYneuG/af7tRJosL6hred4i7
-	kCSC2prA7GMVTsH921s+S2V7aclkDyXF83L7CAgDu5ucUsGS2uyI4Qc67cb/R8RseV+P
-	n31Q==
-X-Received: by 10.194.77.99 with SMTP id r3mr2167164wjw.5.1373997216336;
-	Tue, 16 Jul 2013 10:53:36 -0700 (PDT)
-Received: from [192.168.42.127] (240-236.197-178.cust.bluewin.ch.
-	[178.197.236.240])
-	by mx.google.com with ESMTPSA id fs8sm29513113wib.0.2013.07.16.10.53.33
-	for <grub-devel@gnu.org>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Tue, 16 Jul 2013 10:53:35 -0700 (PDT)
-Message-ID: <51E5888D.7070609@gmail.com>
-Date: Tue, 16 Jul 2013 19:53:17 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
+	(envelope-from <starous@volny.cz>) id 1UzAsL-0006Vc-3L
+	for grub-devel@gnu.org; Tue, 16 Jul 2013 15:25:29 -0400
+Received: from [192.168.6.11] (unknown [193.86.90.90])
+	(using TLSv1 with cipher DHE-RSA-CAMELLIA256-SHA (256/256 bits))
+	(No client certificate requested)
+	(Authenticated sender: starous@volny.cz)
+	by smtp.volny.cz (Postfix) with ESMTPSA id DFF70260B69
+	for <grub-devel@gnu.org>; Tue, 16 Jul 2013 21:25:26 +0200 (CEST)
+Message-ID: <51E59E32.4080608@volny.cz>
+Date: Tue, 16 Jul 2013 21:25:38 +0200
+From: =?windows-1252?Q?Ale=9A_Nesrsta?= <starous@volny.cz>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20130630 Icedove/17.0.7
+	rv:17.0) Gecko/20130625 Thunderbird/17.0.7
 MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
 Subject: Re: [grub-devel] loongson-2f mini-pc (fuloong) elf image generation.
@@ -48,20 +33,13 @@ References: <CALUrRGf91+tjCd99Vo=900=7JStbEaOqmGsF7babf-C_f3=zvg@mail.gmail.com>
 	<CALUrRGd9Z8B+xka5-9b5bpLMEf7ymYyUHb13=wqGw681hzbFYA@mail.gmail.com>
 	<1351628069.2535.33.camel@king.jenpiliny.cz>
 	<CALUrRGcU=ou9DnYMcaxnHjWLGgxMHBBPZbFhwiTut8-4mFeEjQ@mail.gmail.com>
-	<51E00C7F.6080700@gmail.com> <51E02E16.5020404@volny.cz>
-	<51E10C46.2070605@gmail.com> <51E197FC.7060905@volny.cz>
-	<51E1B066.4010800@gmail.com> <51E1C52B.10204@volny.cz>
-	<CALUrRGeqT560KmT6-Y_o62-v34Z8M4KM1yD2NgLcZinYP2Qz2g@mail.gmail.com>
-	<CALUrRGdZJ8dVCN5mK4QFk0jB13YiUOEaHL6yC0-HFi6mE1-7kg@mail.gmail.com>
-	<51E3CE3E.70009@gmail.com>
-	<CALUrRGddioBmQq7nPwF4UYPMKPr0KWVs-BRMq7pqHc95hJzVaA@mail.gmail.com>
-	<CALUrRGdha4rWUP8v9QJjZtfeuRcwFV2MDo5XHBKSrqHmAqDk4A@mail.gmail.com>
-In-Reply-To: <CALUrRGdha4rWUP8v9QJjZtfeuRcwFV2MDo5XHBKSrqHmAqDk4A@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+	<51E00C7F.6080700@gmail.com> <51E45E19.6080401@volny.cz>
+In-Reply-To: <51E45E19.6080401@volny.cz>
+Content-Type: text/plain; charset=windows-1252; format=flowed
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:400c:c05::230
+X-Received-From: 2001:4de8:71c:62::33
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -74,50 +52,125 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 16 Jul 2013 17:53:40 -0000
+X-List-Received-Date: Tue, 16 Jul 2013 19:25:33 -0000
 
-On 16.07.2013 15:50, Javier Vasquez wrote:
-> On 7/16/13, Javier Vasquez <j.e.vasquez.v@gmail.com> wrote:
->> On 7/15/13, Vladimir 'φ-coder/phcoder' Serbinenko <phcoder@gmail.com>
->> wrote:
->>>> And using the grub.elf provided by grub-install, that didn't change a
->>>> thing, :-)  I still can't use the usb keyboard, :-(
->>>>
->>> You need to preload ehci and ohci.
->>
->> Now I have this:
->>
->> GRUB_PRELOAD_MODULES="ehci ohci"
->>
->> which generates in the menu:
->>
->> insmod ehci
->> insmod ohci
->> ...
->>
->> and that doesn't help either.  Am I missing something still?
->>
->> Thanks,
->>
->> --
->> Javier.
->>
->
-> Having:
->
-> GRUB_PRELOAD_MODULES="ehci ohci usb_keyboard"
->
-> and, combining with preload of usb_keyboard didn't do the magic either...
->
-Try different ports and try with/without hub, different keyboards etc. 
-There is no problem on my system (but unlike you I don't use pmon).
-> Notice I'm loading the grub.elf from pmon like this:
->
-> title   Boot with GNU GRUB2
->          kernel  (wd0,0)/grub.elf
->          args    console=tty no_auto_cmd
->
-> Thanks,
->
+Hi Vladimir,
 
+I have some additional information - results of some today's experiments.
+The main important thing related to USB keyboard:
+
+USB keyboard doesn't work if it is connected as first device to the same 
+non-root hub port, where was connected USBMS device previously!
+If the keyboard is disconnected and connected again to the same port, it 
+works.
+this behavior is systematical, it can be repeated at any time (at least 
+on my PC).
+
+What is very interesting, USB keyboard is listed by command "usb".
+And it doesn't matter if previously connected USBMS device was HIGH of 
+FULL device.
+
+I.e., according these test results, even if the USB keybord is not 
+working, it is connected to port and addressed properly and its control 
+pipe is working, but device itself is not working - maybe there is 
+something wrong in "high level" driver (usb_keyboard) - ?
+
+
+There is also another bad thing - after some number of 
+connecting/disconnecting of the keyboard (at least about 20 and more) 
+the GRUB crashes - more properly, it reboots PC, i.e. there is probably 
+also some memory leak...
+
+BR,
+Ales
+
+>
+> 1.
+> Some of my USBMS devices have problems to work properly. It seems to be
+> some regression because they worked well on some older revisions... :-(
+> I did not make any investigation it this direction yet, as this problem
+> is probably not related to latest changes (fix of root ports) - so I
+> ignore them for now.
+>
+> 2.
+> Sometimes some devices are not recognized (not working) in the case when
+> they are connected before USB "starting" time (before the moment when
+> USB modules/drivers are loaded) or when hub with this device is connected.
+> Additionally, it seems to happen only if device is connected via hub(s),
+> not directly into root port - at least it was behavior during my tests
+> (but I did only few tests on root ports, I focused my tests to USB
+> keyboard connected via hub(s) etc.).
+> It looks like, in some rare cases, usbhub.c maybe miss some non-root hub
+> port change(s). Unfortunately I had no enough time to try debug these
+> situations.
+>
+> So I went through Your changes in usbhub.c and other USB related files.
+> Unfortunately, I did not found reason of the problem mentioned above in
+> point 2. yet.
+> But I found some another points to discuss:
+>
+> a)
+> I found my old mistake related to variable "pending_reset".
+> Meaning of this variable is to avoid concurrent reset on devices which
+> are connected to the same controller HW instance.
+> This variable is stored in wrong place - it should be located not in
+> "struct grub_usb_controller_dev" but in "struct grub_*hci" (i.e.
+> grub_uhci, grub_ohci etc.).
+> In fact, its current location is not totally bad - it is also working,
+> but it can slow down handling of USB devices (mainly in USB "starting"
+> phase) in case when there are more controllers of the same type.
+>
+>
+> b)
+> There is missing waiting for device stable power in case when device is
+> connected to ROOT hub later than in USB "starting" time.
+> This could possibly lead to wrong device reset and malfunction.
+>
+> I.e. the "first half" of "grub_usb_poll_devices" should be little bit
+> changed, it is not correct to call "attach_root_port" immediately when
+> "detect_dev" detected device connection - it should be done e.g. in
+> similar way as in "grub_usb_controller_dev_register" (or maybe better in
+> some another, "background" way, like You did for non-root hub - to
+> prevent unwanted delay in execution of another GRUB parts).
+>
+>
+> c)
+> I thought about this old code:
+>
+> "...
+> poll_nonroot_hub (grub_usb_device_t dev)
+> {
+>    grub_usb_err_t err;
+>    unsigned i;
+>    grub_uint8_t changed;
+>    grub_size_t actual, len;
+>
+>    if (!dev->hub_transfer)
+>      return;
+> ..."
+>
+> I think, as the possible "error recovery", the better than current
+> immediate return could be to try to call "grub_usb_bulk_read_background"
+> to schedule new background transfer for this hub before return - ?
+>
+>
+> d)
+> Cosmetic thing:
+> It will be fine to rename declaration
+> static struct grub_usb_hub *hubs;
+> to
+> static struct grub_usb_hub *root_hubs;
+> to be more self explanative... :-)
+>
+>
+> What do You think about the points a)-d) ?
+>
+> BR,
+> Ales
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
