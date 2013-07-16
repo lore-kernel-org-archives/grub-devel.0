@@ -1,45 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UypZ0-0007yu-Vz
-	for mharc-grub-devel@gnu.org; Mon, 15 Jul 2013 16:40:06 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:58521)
+	id 1Uyy71-0004AG-EC
+	for mharc-grub-devel@gnu.org; Tue, 16 Jul 2013 01:47:47 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:42998)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <starous@volny.cz>) id 1UypYy-0007ue-1o
-	for grub-devel@gnu.org; Mon, 15 Jul 2013 16:40:05 -0400
+	(envelope-from <phcoder@gmail.com>) id 1Uyy6y-0004AA-9p
+	for grub-devel@gnu.org; Tue, 16 Jul 2013 01:47:46 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <starous@volny.cz>) id 1UypYw-0004v5-FH
-	for grub-devel@gnu.org; Mon, 15 Jul 2013 16:40:04 -0400
-Received: from smtp.volny.cz ([2001:4de8:71c:62::33]:40286)
+	(envelope-from <phcoder@gmail.com>) id 1Uyy6w-0008Da-N1
+	for grub-devel@gnu.org; Tue, 16 Jul 2013 01:47:44 -0400
+Received: from mail-ee0-x22c.google.com ([2a00:1450:4013:c00::22c]:35127)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <starous@volny.cz>) id 1UypYv-0004p0-Rl
-	for grub-devel@gnu.org; Mon, 15 Jul 2013 16:40:02 -0400
-Received: from [192.168.6.11] (unknown [193.86.90.90])
-	(using TLSv1 with cipher DHE-RSA-CAMELLIA256-SHA (256/256 bits))
-	(No client certificate requested)
-	(Authenticated sender: starous@volny.cz)
-	by smtp.volny.cz (Postfix) with ESMTPSA id B244A260A98
-	for <grub-devel@gnu.org>; Mon, 15 Jul 2013 22:39:53 +0200 (CEST)
-Message-ID: <51E45E19.6080401@volny.cz>
-Date: Mon, 15 Jul 2013 22:39:53 +0200
-From: =?UTF-8?B?QWxlxaEgTmVzcnN0YQ==?= <starous@volny.cz>
+	(envelope-from <phcoder@gmail.com>) id 1Uyy6w-0008DD-Gn
+	for grub-devel@gnu.org; Tue, 16 Jul 2013 01:47:42 -0400
+Received: by mail-ee0-f44.google.com with SMTP id c13so113268eek.17
+	for <grub-devel@gnu.org>; Mon, 15 Jul 2013 22:47:41 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	bh=wpvbNawAN6XgUbWH0usv4XtBIW2sqmW+zRyrw7xdZrs=;
+	b=Kliv3uABo3uIJUgs6nFlZMBDDXtE1C3ZDHx4VYOMYVnq7lewiBxErHpYHDfFi7Zhjy
+	aO1tFZXSeNFaOgcO4q0FVdjV5YBHJ3CTvljQj7UdZlkCX/VFTKCBoJk7Ag9fksBaTR3z
+	ZnhvQCLkhJU60HzAguO0sbcvkPB8R8tYDtwgjmwr9393fzfdIrv8CUstZHNY+B/mUDXc
+	hF5uFUylX3XSGsQlr9AM2AsCZw9zjaRfeemXACT3sXWE5dKnkpI13aXdVYxNVFVUMez0
+	QPpNPWcnIYnan/70FPckYr/quHyqlHOlxip4zEH7NqoWO+jQXvruxMUQFmmxyZPHKK/X
+	sGng==
+X-Received: by 10.15.99.2 with SMTP id bk2mr62187248eeb.76.1373953661371;
+	Mon, 15 Jul 2013 22:47:41 -0700 (PDT)
+Received: from [192.168.42.127] (175-227.197-178.cust.bluewin.ch.
+	[178.197.227.175])
+	by mx.google.com with ESMTPSA id c3sm44523451eev.3.2013.07.15.22.47.37
+	for <grub-devel@gnu.org>
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Mon, 15 Jul 2013 22:47:40 -0700 (PDT)
+Message-ID: <51E4DE77.40402@gmail.com>
+Date: Tue, 16 Jul 2013 07:47:35 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20130625 Thunderbird/17.0.7
+	rv:17.0) Gecko/20130630 Icedove/17.0.7
 MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [grub-devel] loongson-2f mini-pc (fuloong) elf image generation.
-References: <CALUrRGf91+tjCd99Vo=900=7JStbEaOqmGsF7babf-C_f3=zvg@mail.gmail.com>
-	<508D6906.5000100@gmail.com>
-	<CALUrRGdndtiR60Sut5yHn20v90UOkeUOgK59vOQPStfCsgTnew@mail.gmail.com>
-	<1351547244.2511.11.camel@king.jenpiliny.cz>
-	<CALUrRGd9Z8B+xka5-9b5bpLMEf7ymYyUHb13=wqGw681hzbFYA@mail.gmail.com>
-	<1351628069.2535.33.camel@king.jenpiliny.cz>
-	<CALUrRGcU=ou9DnYMcaxnHjWLGgxMHBBPZbFhwiTut8-4mFeEjQ@mail.gmail.com>
-	<51E00C7F.6080700@gmail.com>
-In-Reply-To: <51E00C7F.6080700@gmail.com>
+Subject: Re: [PATCH] powerpc: fix startup bss cleaning
+References: <20130715151237.Horde.RWhdgZir309R5EmlUhPR2GA@imap.linux.ibm.com>
+In-Reply-To: <20130715151237.Horde.RWhdgZir309R5EmlUhPR2GA@imap.linux.ibm.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2001:4de8:71c:62::33
+X-Received-From: 2a00:1450:4013:c00::22c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -52,95 +60,76 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 15 Jul 2013 20:40:06 -0000
+X-List-Received-Date: Tue, 16 Jul 2013 05:47:46 -0000
 
-> I fixed the usb keyboard bug on fuloong. Looks like some "antivirus"
-> software blocked my message with GRUB binary. Also thers is grub.elf
-> (from 2.00~rc1) in downloads section.
+On 15.07.2013 21:12, Paulo Flabiano Smorigo/Brazil/IBM wrote:
+> Hi,
+>
+> The trunk version of GRUB is crashing on power machines. Openfirmware
+> returns the following message:
+> Welcome to GRUB!
+>
+> DEFAULT CATCH!, exception-handler=fff00700
+> at   %SRR0: 0000000000003940   %SRR1: 0000000000083002
+> Open Firmware exception handler entered from non-OF code
+>
+> Client's Fix Pt Regs:
+>   00 000000000020a074 0000000001a3ff40 0000000000000000 00000000001e3de0
+>   04 00000000001e3eb0 0000000000000004 00000000001d1fd0 000000000000007c
+>   08 0000000000004000 0000000000003940 00000000001d4810 0000000001a3ff40
+>   0c 0000000040000084 0000000000000000 0000000000000000 0000000000000000
+>   10 0000000000000000 0000000000000000 0000000000000000 0000000000000000
+>   14 0000000000c00000 0000000000000008 0000000000000000 0000000000000000
+>   18 0000000000000000 0000000000000000 0000000000000000 0000000000000000
+>   1c 0000000000219620 00000000001e3eb0 0000000000219620 00000000001e3de0
+> Special Regs:
+>      %IV: 00000700     %CR: 20000084    %XER: 00000000  %DSISR: 00000000
+>    %SRR0: 0000000000003940   %SRR1: 0000000000083002
+>      %LR: 000000000020a0a4    %CTR: 0000000000003940
+>     %DAR: 0000000000000000
+> Virtual PID = 0
+>   ok
+> 0 >
+>
+> After some investigation, my colleague Gustavo Duarte discover that the
+> problem is caused by grub_file_filters_enabled. Its initial value isn't
+> zero:
+> grub_file_filters_enabled[0]@0x219614 0x0
+> grub_file_filters_enabled[1]@0x219618 0x0
+> grub_file_filters_enabled[2]@0x21961c 0x0
+> grub_file_filters_enabled[3]@0x219620 0x3940
+>
+>
+> Using objdump I noticed that this variable is the last one from the bss
+> section:
+> $objdump -t grub-core/kernel.exec | sort
+> ...
+> 00218d14 l     O .bss   00000004 count.2347
+> 00218d18 l     O .bss   00000100 buf.1909
+> 00218e18 l     O .bss   00000100 linebuf
+> 00218f18 g     O .bss   00000100 grub_errmsg
+> 00219018 g     O .bss   00000010 grub_file_filters_all
+> 00219028 g     O .bss   00000010 grub_file_filters_enabled
+> 00219038 g       .bss   00000000 _end
+>
+> It seems that startup.S for powerpc skips the last bytes, so I made a
+> patch to fix it. Tried again and the problem was gone:
+> grub_file_filters_enabled[0]@0x219614 0x0
+> grub_file_filters_enabled[1]@0x219618 0x0
+> grub_file_filters_enabled[2]@0x21961c 0x0
+> grub_file_filters_enabled[3]@0x219620 0x0
+>
+As discussed on IRC this patch was wrong. The real problem was handling 
+unaligned BSS. Fixed in trunk now.
+>
+>
+> Best regards!
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
-Hi Vladimir,
-I made some tests with the last changes of USB and there are results:
-
-1.
-Some of my USBMS devices have problems to work properly. It seems to be 
-some regression because they worked well on some older revisions... :-(
-I did not make any investigation it this direction yet, as this problem 
-is probably not related to latest changes (fix of root ports) - so I 
-ignore them for now.
-
-2.
-Sometimes some devices are not recognized (not working) in the case when 
-they are connected before USB "starting" time (before the moment when 
-USB modules/drivers are loaded) or when hub with this device is connected.
-Additionally, it seems to happen only if device is connected via hub(s), 
-not directly into root port - at least it was behavior during my tests 
-(but I did only few tests on root ports, I focused my tests to USB 
-keyboard connected via hub(s) etc.).
-It looks like, in some rare cases, usbhub.c maybe miss some non-root hub 
-port change(s). Unfortunately I had no enough time to try debug these 
-situations.
-
-So I went through Your changes in usbhub.c and other USB related files.
-Unfortunately, I did not found reason of the problem mentioned above in 
-point 2. yet.
-But I found some another points to discuss:
-
-a)
-I found my old mistake related to variable "pending_reset".
-Meaning of this variable is to avoid concurrent reset on devices which 
-are connected to the same controller HW instance.
-This variable is stored in wrong place - it should be located not in 
-"struct grub_usb_controller_dev" but in "struct grub_*hci" (i.e. 
-grub_uhci, grub_ohci etc.).
-In fact, its current location is not totally bad - it is also working, 
-but it can slow down handling of USB devices (mainly in USB "starting" 
-phase) in case when there are more controllers of the same type.
-
-
-b)
-There is missing waiting for device stable power in case when device is 
-connected to ROOT hub later than in USB "starting" time.
-This could possibly lead to wrong device reset and malfunction.
-
-I.e. the "first half" of "grub_usb_poll_devices" should be little bit 
-changed, it is not correct to call "attach_root_port" immediately when 
-"detect_dev" detected device connection - it should be done e.g. in 
-similar way as in "grub_usb_controller_dev_register" (or maybe better in 
-some another, "background" way, like You did for non-root hub - to 
-prevent unwanted delay in execution of another GRUB parts).
-
-
-c)
-I thought about this old code:
-
-"...
-poll_nonroot_hub (grub_usb_device_t dev)
-{
-   grub_usb_err_t err;
-   unsigned i;
-   grub_uint8_t changed;
-   grub_size_t actual, len;
-
-   if (!dev->hub_transfer)
-     return;
-..."
-
-I think, as the possible "error recovery", the better than current 
-immediate return could be to try to call "grub_usb_bulk_read_background" 
-to schedule new background transfer for this hub before return - ?
-
-
-d)
-Cosmetic thing:
-It will be fine to rename declaration
-static struct grub_usb_hub *hubs;
-to
-static struct grub_usb_hub *root_hubs;
-to be more self explanative... :-)
-
-
-What do You think about the points a)-d) ?
-
-BR,
-Ales
 
