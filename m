@@ -1,39 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Uzqa5-00048K-VB
-	for mharc-grub-devel@gnu.org; Thu, 18 Jul 2013 11:57:25 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:45346)
+	id 1Uzqmc-00020u-JD
+	for mharc-grub-devel@gnu.org; Thu, 18 Jul 2013 12:10:22 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:50727)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <vladimir.testov@rosalab.ru>) id 1Uzqa1-00046Y-8M
-	for grub-devel@gnu.org; Thu, 18 Jul 2013 11:57:24 -0400
+	(envelope-from <starous@volny.cz>) id 1UzqmR-0001lc-B0
+	for grub-devel@gnu.org; Thu, 18 Jul 2013 12:10:20 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <vladimir.testov@rosalab.ru>) id 1UzqZy-0007VQ-Ow
-	for grub-devel@gnu.org; Thu, 18 Jul 2013 11:57:21 -0400
-Received: from collab.rosalab.ru ([195.19.76.181]:52628)
+	(envelope-from <starous@volny.cz>) id 1UzqmL-00042Q-3X
+	for grub-devel@gnu.org; Thu, 18 Jul 2013 12:10:11 -0400
+Received: from smtp.volny.cz ([2001:4de8:71c:62::33]:54195)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <vladimir.testov@rosalab.ru>) id 1UzqZy-0007Ua-7R
-	for grub-devel@gnu.org; Thu, 18 Jul 2013 11:57:18 -0400
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by collab.rosalab.ru (Postfix) with ESMTP id 336C329C234
-	for <grub-devel@gnu.org>; Thu, 18 Jul 2013 19:57:16 +0400 (MSK)
-X-Virus-Scanned: amavisd-new at rosalab.ru
-Received: from collab.rosalab.ru ([127.0.0.1])
-	by localhost (collab.rosalab.ru [127.0.0.1]) (amavisd-new, port 10024)
-	with ESMTP id 8JSaI9XgLkBu for <grub-devel@gnu.org>;
-	Thu, 18 Jul 2013 19:57:15 +0400 (MSK)
-Received: from icedphoenix.localnet (unknown [217.199.216.178])
-	by collab.rosalab.ru (Postfix) with ESMTPSA id 7165829C1AA
-	for <grub-devel@gnu.org>; Thu, 18 Jul 2013 19:57:15 +0400 (MSK)
-From: Vladimir Testov <vladimir.testov@rosalab.ru>
-To: grub-devel@gnu.org
-Subject: [PATCH] [7/?] grub-core/gfxmenu/gui_list.c - scrollbar thumb offsets
-Date: Thu, 18 Jul 2013 19:57:14 +0400
-Message-ID: <29239602.0j2IXQlNj4@icedphoenix>
-User-Agent: KMail/4.10.4 (Linux/3.8.0-26-generic; KDE/4.10.4; x86_64; ; )
+	(envelope-from <starous@volny.cz>) id 1UzqmK-0003sV-Mi
+	for grub-devel@gnu.org; Thu, 18 Jul 2013 12:10:04 -0400
+Received: from [192.168.6.11] (unknown [193.86.90.90])
+	(using TLSv1 with cipher DHE-RSA-CAMELLIA256-SHA (256/256 bits))
+	(No client certificate requested)
+	(Authenticated sender: starous@volny.cz)
+	by smtp.volny.cz (Postfix) with ESMTPSA id 84C98260A7C
+	for <grub-devel@gnu.org>; Thu, 18 Jul 2013 18:10:01 +0200 (CEST)
+Message-ID: <51E81366.10804@volny.cz>
+Date: Thu, 18 Jul 2013 18:10:14 +0200
+From: =?windows-1252?Q?Ale=9A_Nesrsta?= <starous@volny.cz>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:17.0) Gecko/20130625 Thunderbird/17.0.7
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="nextPart11549679.DIpBuyrX2j"
-Content-Transfer-Encoding: 7Bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
-X-Received-From: 195.19.76.181
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: [PATCH] Re: [grub-devel] loongson-2f mini-pc (fuloong) elf image
+	generation.
+References: <CALUrRGf91+tjCd99Vo=900=7JStbEaOqmGsF7babf-C_f3=zvg@mail.gmail.com>
+	<508D6906.5000100@gmail.com>
+	<CALUrRGdndtiR60Sut5yHn20v90UOkeUOgK59vOQPStfCsgTnew@mail.gmail.com>
+	<1351547244.2511.11.camel@king.jenpiliny.cz>
+	<CALUrRGd9Z8B+xka5-9b5bpLMEf7ymYyUHb13=wqGw681hzbFYA@mail.gmail.com>
+	<1351628069.2535.33.camel@king.jenpiliny.cz>
+	<CALUrRGcU=ou9DnYMcaxnHjWLGgxMHBBPZbFhwiTut8-4mFeEjQ@mail.gmail.com>
+	<51E00C7F.6080700@gmail.com> <51E45E19.6080401@volny.cz>
+	<51E59E32.4080608@volny.cz> <51E59EFE.6080301@volny.cz>
+In-Reply-To: <51E59EFE.6080301@volny.cz>
+Content-Type: multipart/mixed; boundary="------------020908060901090709030305"
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2001:4de8:71c:62::33
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -46,186 +53,348 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 18 Jul 2013 15:57:24 -0000
+X-List-Received-Date: Thu, 18 Jul 2013 16:10:20 -0000
 
 This is a multi-part message in MIME format.
+--------------020908060901090709030305
+Content-Type: text/plain; charset=windows-1252; format=flowed
+Content-Transfer-Encoding: 7bit
 
---nextPart11549679.DIpBuyrX2j
-Content-Transfer-Encoding: 7Bit
-Content-Type: text/plain; charset="us-ascii"
+Hi,
 
-New options
-scrollbar_thumb_top_offset
-scrollbar_thumb_bottom_offset
+after some debugging I have found bug(s) in handling of QHs related to 
+EHCI low speed split interrupt transfers.
 
-With these two options we can make scrollbar thumb with round edges so it will 
-fit to the scrollbar frame. See screenshots.
+Attached patch seems to solve problem described below (non-working USB 
+keyboard attached to the same port where was USB disk previously).
 
-offset is a number of pixels to indent from the edge of the center slice of the 
-scrollbar's frame.
-positive value means we move to the bottom
-negative value means we move to the top
+Please try it - maybe it solves also reported keyboard problem on 
+fuloong/loongson.
 
-in the example given (see screenshots)
-scrollbar_thumb_top_offset = -5
-scrollbar_thumb_bottom_offset = 5
+BR,
+Ales
 
-Sanity checks are present.
+> I forgot one more thing - if You want to try repeat USBMS/USB keyboard
+> problem described below, You need to access the connected USB disk (e.g.
+> by "ls" command) before removing it.
+>
+>> Hi Vladimir,
+>>
+>> I have some additional information - results of some today's experiments.
+>> The main important thing related to USB keyboard:
+>>
+>> USB keyboard doesn't work if it is connected as first device to the same
+>> non-root hub port, where was connected USBMS device previously!
+>> If the keyboard is disconnected and connected again to the same port, it
+>> works.
+>> this behavior is systematical, it can be repeated at any time (at least
+>> on my PC).
+>>
+>> What is very interesting, USB keyboard is listed by command "usb".
+>> And it doesn't matter if previously connected USBMS device was HIGH of
+>> FULL device.
+>>
+>> I.e., according these test results, even if the USB keybord is not
+>> working, it is connected to port and addressed properly and its control
+>> pipe is working, but device itself is not working - maybe there is
+>> something wrong in "high level" driver (usb_keyboard) - ?
+>>
+>>
+>> There is also another bad thing - after some number of
+>> connecting/disconnecting of the keyboard (at least about 20 and more)
+>> the GRUB crashes - more properly, it reboots PC, i.e. there is probably
+>> also some memory leak...
+>>
+>> BR,
+>> Ales
+>>
+>>>
+>>> 1.
+>>> Some of my USBMS devices have problems to work properly. It seems to be
+>>> some regression because they worked well on some older revisions... :-(
+>>> I did not make any investigation it this direction yet, as this problem
+>>> is probably not related to latest changes (fix of root ports) - so I
+>>> ignore them for now.
+>>>
+>>> 2.
+>>> Sometimes some devices are not recognized (not working) in the case when
+>>> they are connected before USB "starting" time (before the moment when
+>>> USB modules/drivers are loaded) or when hub with this device is
+>>> connected.
+>>> Additionally, it seems to happen only if device is connected via hub(s),
+>>> not directly into root port - at least it was behavior during my tests
+>>> (but I did only few tests on root ports, I focused my tests to USB
+>>> keyboard connected via hub(s) etc.).
+>>> It looks like, in some rare cases, usbhub.c maybe miss some non-root hub
+>>> port change(s). Unfortunately I had no enough time to try debug these
+>>> situations.
+>>>
+>>> So I went through Your changes in usbhub.c and other USB related files.
+>>> Unfortunately, I did not found reason of the problem mentioned above in
+>>> point 2. yet.
+>>> But I found some another points to discuss:
+>>>
+>>> a)
+>>> I found my old mistake related to variable "pending_reset".
+>>> Meaning of this variable is to avoid concurrent reset on devices which
+>>> are connected to the same controller HW instance.
+>>> This variable is stored in wrong place - it should be located not in
+>>> "struct grub_usb_controller_dev" but in "struct grub_*hci" (i.e.
+>>> grub_uhci, grub_ohci etc.).
+>>> In fact, its current location is not totally bad - it is also working,
+>>> but it can slow down handling of USB devices (mainly in USB "starting"
+>>> phase) in case when there are more controllers of the same type.
+>>>
+>>>
+>>> b)
+>>> There is missing waiting for device stable power in case when device is
+>>> connected to ROOT hub later than in USB "starting" time.
+>>> This could possibly lead to wrong device reset and malfunction.
+>>>
+>>> I.e. the "first half" of "grub_usb_poll_devices" should be little bit
+>>> changed, it is not correct to call "attach_root_port" immediately when
+>>> "detect_dev" detected device connection - it should be done e.g. in
+>>> similar way as in "grub_usb_controller_dev_register" (or maybe better in
+>>> some another, "background" way, like You did for non-root hub - to
+>>> prevent unwanted delay in execution of another GRUB parts).
+>>>
+>>>
+>>> c)
+>>> I thought about this old code:
+>>>
+>>> "...
+>>> poll_nonroot_hub (grub_usb_device_t dev)
+>>> {
+>>>    grub_usb_err_t err;
+>>>    unsigned i;
+>>>    grub_uint8_t changed;
+>>>    grub_size_t actual, len;
+>>>
+>>>    if (!dev->hub_transfer)
+>>>      return;
+>>> ..."
+>>>
+>>> I think, as the possible "error recovery", the better than current
+>>> immediate return could be to try to call "grub_usb_bulk_read_background"
+>>> to schedule new background transfer for this hub before return - ?
+>>>
+>>>
+>>> d)
+>>> Cosmetic thing:
+>>> It will be fine to rename declaration
+>>> static struct grub_usb_hub *hubs;
+>>> to
+>>> static struct grub_usb_hub *root_hubs;
+>>> to be more self explanative... :-)
+>>>
+>>>
+>>> What do You think about the points a)-d) ?
+>>>
+>>> BR,
+>>> Ales
+>>>
+>>> _______________________________________________
+>>> Grub-devel mailing list
+>>> Grub-devel@gnu.org
+>>> https://lists.gnu.org/mailman/listinfo/grub-devel
+>>>
+>>
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> https://lists.gnu.org/mailman/listinfo/grub-devel
+>>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
--- 
-With best regards,
-_______________________________
-Vladimir Testov, ROSA Laboratory.
-www.rosalab.ru
---nextPart11549679.DIpBuyrX2j
-Content-Disposition: attachment; filename="before-scrollbar-thumb-offset.png"
-Content-Transfer-Encoding: base64
-Content-Type: image/png; name="before-scrollbar-thumb-offset.png"
+--------------020908060901090709030305
+Content-Type: text/x-patch;
+ name="usb_ehci_patch_130718.diff"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment;
+ filename="usb_ehci_patch_130718.diff"
 
-iVBORw0KGgoAAAANSUhEUgAAAF4AAABeCAYAAACq0qNuAAAABmJLR0QA/wD/AP+gvaeTAAAACXBI
-WXMAAA7EAAAOxAGVKw4bAAAAB3RJTUUH3QcSDzICImaUNQAAAflJREFUeNrtnMFtwjAYRj9H6RRd
-oKMwQw+xpQ7BONi+dYgwD0sQ91JURBBBKLWT+D0pB0guPH6+fHEizLeUBNlpUFCG9owDJh7xgHjE
-A+IRD4inxwMTj3hAPOIRD4ivCPPBjZA/GZJs1+k9RiY+J9Zadc4pSf++If4XZ62sczJkfH7pnFw3
-Ll2SWmftJoV2T3yuGEIR6ZLUbrahGKPg/cNjQozFxFcTNT4EhQw18WnxOapT6e0QgpKkISX5GCeP
-P2fYmhom/ZqU0iImv926+KWWh82KD96Ppv3eCRjxc1/+OzdZKePEF4P4F5kSS52ssU5u9gKqaUbN
-ZimNZtNRk4bh/vtp+vbDmYmfv8dfsp2oKfFrSAnxWfLeGPnjUb7vObnmlH7oexljZJpmMfKrmfir
-F4jPweFmwi+xg/ic0/7gvew9fqsP1VzW1qf2p0I9vv3c74tVuhij3k6nGhttuaiJMSoUXB2scskg
-hCA/cSOaiUf6+sUj/SpqcuYs0gtn/G2tW1qdHLiAIuMB8YgHxCMeEE+PXx083kHUAOIRD4hHPCCe
-Hv8Y1uOBqEE8IB7xgPhV18mcTwunAnUyvbCfZWGiBhCPeED8GlsNT/Ay8XVNPArGsCxM1MDsUfO1
-22GBiUc8IB7xMOfJlX/vGMN6PFEDiEc8IB7x8Cw/KFEYWcbNKR8AAAAASUVORK5CYII=
-
---nextPart11549679.DIpBuyrX2j
-Content-Disposition: attachment; filename="after-scrollbar-thumb-offset.png"
-Content-Transfer-Encoding: base64
-Content-Type: image/png; name="after-scrollbar-thumb-offset.png"
-
-iVBORw0KGgoAAAANSUhEUgAAAF4AAABeCAYAAACq0qNuAAAABmJLR0QA/wD/AP+gvaeTAAAACXBI
-WXMAAA7EAAAOxAGVKw4bAAAAB3RJTUUH3QcSDzITSNa0xwAAAdlJREFUeNrtnEFugzAUBR+InqIX
-6DHaXc7QBbbUQ+Q49feuN8slgrtp1DRUIYqIDWZGYhU2mXw9P4yV5ktKguy0KChDd8QBE494QDzi
-AfGIB8TT44GJRzwgHvGIB8RviOaFFyG/MiS5vtdzjEx8Tpxz6r1Xkh5+If4H75yc92rI+PzSWVwr
-ly5JnXeuSqH9Dd8rmhWRLkldtQ2laWQhXL3HYiwmfjNRE8xkGWrizeJzVKfS16eZkqQhJYUYJ+8/
-ZrjaLUz6OSmlRUx+V7v4pZaHasVbCKNp/28BRvzcj//eT1bKOPHDIP5OpsRSJzPw5r1eF5T31Ypv
-2vaP9FOmL0V+tVGThuHuBfXIxM8TMZcsYeo3uTtZskZuWjyLK+IB8YiHh/b4Wg/VnPbWpz5PhXp8
-977flxGTkmKMejociJqcxBhlBXcHN7llYGYKEy+imXikr1880s+iJmfOIr1wxl/WuqXVyYEHKDIe
-EI94QDziAfH0+NXB8Q6iBhCPeEA84gHx9PjrsB8PRA3iAfGIB8Svuk7mPC2cCtTJdMfnbAsTNYB4
-xAPi19hqOMHLxG9r4lEwhm1hogZmj5qP3Q4LTDziAfGIhzkXV/69Ywz78UQNIB7xgHjEw618A7Ty
-/UpdrrYCAAAAAElFTkSuQmCC
-
---nextPart11549679.DIpBuyrX2j
-Content-Disposition: attachment; filename="grub-list-scrollbar-thumb-offset.patch"
-Content-Transfer-Encoding: 7Bit
-Content-Type: text/x-patch; charset="UTF-8"; name="grub-list-scrollbar-thumb-offset.patch"
-
-diff -Naur grub-new6/grub-core/gfxmenu/gui_list.c grub-new7/grub-core/gfxmenu/gui_list.c
---- grub-new6/grub-core/gfxmenu/gui_list.c	2013-07-17 20:07:37.664064169 +0400
-+++ grub-new7/grub-core/gfxmenu/gui_list.c	2013-07-18 17:50:44.251123544 +0400
-@@ -56,6 +56,8 @@
-   char *scrollbar_thumb_pattern;
-   grub_gfxmenu_box_t scrollbar_frame;
-   grub_gfxmenu_box_t scrollbar_thumb;
-+  int scrollbar_thumb_top_offset;
-+  int scrollbar_thumb_bottom_offset;
-   int scrollbar_width;
+--- ./grub/grub-core/bus/usb/ehci.c	2013-05-12 23:15:17.857567000 +0200
++++ ./grub2/grub-core/bus/usb/ehci.c	2013-07-18 17:07:04.378692409 +0200
+@@ -670,7 +670,7 @@ grub_ehci_pci_iter (grub_pci_device_t de
+     grub_cpu_to_le32 (GRUB_EHCI_TERMINATE);
+   e->tdfree_virt = e->td_virt;
+   /* Set Terminate in first QH, which is used in framelist */
+-  e->qh_virt[0].qh_hptr = grub_cpu_to_le32 (GRUB_EHCI_TERMINATE);
++  e->qh_virt[0].qh_hptr = grub_cpu_to_le32 (GRUB_EHCI_TERMINATE | GRUB_EHCI_HPTR_TYPE_QH);
+   e->qh_virt[0].td_overlay.next_td = grub_cpu_to_le32 (GRUB_EHCI_TERMINATE);
+   e->qh_virt[0].td_overlay.alt_next_td =
+     grub_cpu_to_le32 (GRUB_EHCI_TERMINATE);
+@@ -977,6 +977,10 @@ grub_ehci_find_qh (struct grub_ehci *e,
+   int i;
+   grub_ehci_qh_t qh = e->qh_virt;
+   grub_ehci_qh_t head;
++  grub_uint32_t qh_phys;
++  grub_uint32_t qh_terminate =
++    GRUB_EHCI_TERMINATE | GRUB_EHCI_HPTR_TYPE_QH;
++  grub_ehci_qh_t qh_iter;
  
-   int first_shown_index;
-@@ -149,22 +151,26 @@
+   /* Prepare part of EP Characteristic to find existing QH */
+   target = ((transfer->endpoint << GRUB_EHCI_EP_NUM_OFF) |
+@@ -984,21 +988,58 @@ grub_ehci_find_qh (struct grub_ehci *e,
+   target = grub_cpu_to_le32 (target);
+   mask = grub_cpu_to_le32 (GRUB_EHCI_TARGET_MASK);
  
-       self->need_to_recreate_scrollbar = 0;
- 
+-  /* First try to find existing QH with proper target */
+-  for (i = 2; i < GRUB_EHCI_N_QH; i++)	/* We ignore zero and first QH */
++  /* low speed interrupt transfers are linked to the periodic */
++  /* schedule, everything else to the asynchronous schedule */
++  if (transfer->dev->speed == GRUB_USB_SPEED_LOW
++      && transfer->type != GRUB_USB_TRANSACTION_TYPE_CONTROL)
++    head = &qh[0];
++  else
++    head = &qh[1];
 +
-       /* Sanity checks. */
-       if (self->scrollbar_frame != 0 && self->scrollbar_thumb != 0)
-         {
-           grub_gfxmenu_box_t box = self->menu_box;
-           grub_gfxmenu_box_t frame = self->scrollbar_frame;
-           grub_gfxmenu_box_t thumb = self->scrollbar_thumb;
--          int box_vertical_pad = (box->get_top_pad (box)
--                                  + box->get_bottom_pad (box));
++  /* First try to find existing QH with proper target in proper list */
++  qh_phys = grub_le_to_cpu32( head->qh_hptr );
++  if (qh_phys != qh_terminate)
++    qh_iter = grub_dma_phys2virt ( qh_phys & GRUB_EHCI_QHTDPTR_MASK,
++      e->qh_chunk );
++  else
++    qh_iter = NULL;
 +
-+          int box_top_pad = box->get_top_pad (box);
-+          int box_bottom_pad = box->get_bottom_pad (box);
-+          int box_vertical_pad = box_top_pad + box_bottom_pad;
-+          int frame_top_pad = frame->get_top_pad (frame);
-+          int frame_bottom_pad = frame->get_bottom_pad (frame);
-+          int frame_vertical_pad = frame_top_pad + frame_bottom_pad;
-           int frame_horizontal_pad = (frame->get_left_pad (frame)
-                                       + frame->get_right_pad (frame));
--          int frame_vertical_pad = (frame->get_top_pad (frame)
--                                    + frame->get_bottom_pad (frame));
-+          int thumb_vertical_pad = (thumb->get_top_pad (thumb)
-+                                + thumb->get_bottom_pad (thumb));
-           int thumb_horizontal_pad = (thumb->get_left_pad (thumb)
-                                       + thumb->get_right_pad (thumb));
--          int thumb_vertical_pad = (thumb->get_top_pad (thumb)
--                                    + thumb->get_bottom_pad (thumb));
-           int scrollbar_height = self->bounds.height - box_vertical_pad;
- 
-           if (self->scrollbar_width < frame_horizontal_pad
-@@ -174,6 +180,22 @@
-               self->draw_scrollbar = 0;
-               return 0;
-             }
-+
-+          /* Check offsets.  */
-+          /* Offset from the top of the scrollbar viewport. */
-+          int thumb_top = frame_top_pad
-+                          + self->scrollbar_thumb_top_offset;
-+          /* Offset from the bottom of the scrollbar viewport. */
-+          int thumb_bottom = - frame_bottom_pad
-+                             + self->scrollbar_thumb_bottom_offset;
-+
-+          int real_height = scrollbar_height - thumb_top + thumb_bottom;
-+          if (thumb_top < 0 || thumb_bottom > 0
-+              || real_height < thumb_vertical_pad)
-+            {
-+              self->scrollbar_thumb_top_offset = 0;
-+              self->scrollbar_thumb_bottom_offset = 0;
-+            }
-         }
-     }
- 
-@@ -250,11 +272,13 @@
-                             + thumb->get_bottom_pad (thumb));
-   int thumb_horizontal_pad = (thumb->get_left_pad (thumb)
-                               + thumb->get_right_pad (thumb));
--  int tracktop = frame->get_top_pad (frame);
-+  int tracktop = frame->get_top_pad (frame) + self->scrollbar_thumb_top_offset;
-   int tracklen = scrollbar_height - frame_vertical_pad;
-   frame->set_content_size (frame,
-                            scrollbar_width - frame_horizontal_pad,
-                            tracklen);
-+  tracklen += - self->scrollbar_thumb_top_offset
-+                  + self->scrollbar_thumb_bottom_offset;
-   int thumby;
-   int thumbheight = tracklen * extent / (max - min) + 1;
-   if (thumbheight >= thumb_vertical_pad)
-@@ -619,6 +643,16 @@
-       grub_free (self->scrollbar_thumb_pattern);
-       self->scrollbar_thumb_pattern = value ? grub_strdup (value) : 0;
-     }
-+  else if (grub_strcmp (name, "scrollbar_thumb_top_offset") == 0)
-+    {
-+      self->need_to_recreate_scrollbar = 1;
-+      self->scrollbar_thumb_top_offset = grub_strtol (value, 0, 10);
-+    }
-+  else if (grub_strcmp (name, "scrollbar_thumb_bottom_offset") == 0)
-+    {
-+      self->need_to_recreate_scrollbar = 1;
-+      self->scrollbar_thumb_bottom_offset = grub_strtol (value, 0, 10);
-+    }
-   else if (grub_strcmp (name, "scrollbar_width") == 0)
++  for (
++    i = 0;
++    (qh_phys != qh_terminate) && (qh_iter != NULL) &&
++    (qh_iter != head) && (i < GRUB_EHCI_N_QH);
++    i++ )
      {
-       self->scrollbar_width = grub_strtoul (value, 0, 10);
-@@ -727,6 +761,8 @@
-   self->scrollbar_thumb = 0;
-   self->scrollbar_frame_pattern = 0;
-   self->scrollbar_thumb_pattern = 0;
-+  self->scrollbar_thumb_top_offset = 0;
-+  self->scrollbar_thumb_bottom_offset = 0;
-   self->scrollbar_width = 16;
+-      if (!qh[i].ep_char)
+-	break;			/* Found first not-allocated QH, finish */
+-      if (target == (qh[i].ep_char & mask))
++      if (target == (qh_iter->ep_char & mask))
+ 	{		
+ 	  /* Found proper existing (and linked) QH, do setup of QH */
+-	  grub_dprintf ("ehci", "find_qh: found, i=%d, QH=%p\n",
+-			i, &qh[i]);
+-	  grub_ehci_setup_qh (&qh[i], transfer);
+-	  return &qh[i];
++	  grub_dprintf ("ehci", "find_qh: found, QH=%p\n", qh_iter);
++	  grub_ehci_setup_qh (qh_iter, transfer);
++	  return qh_iter;
+ 	}
++
++      qh_phys = grub_le_to_cpu32( qh_iter->qh_hptr );
++      if (qh_phys != qh_terminate)
++        qh_iter = grub_dma_phys2virt ( qh_phys & GRUB_EHCI_QHTDPTR_MASK,
++	  e->qh_chunk );
++      else
++        qh_iter = NULL;
++    }
++
++  /* variable "i" should be never equal to GRUB_EHCI_N_QH here */
++  if (i >= GRUB_EHCI_N_QH)
++    { /* Something very bad happened in QH list(s) ! */
++      grub_dprintf ("ehci", "find_qh: Mismatch in QH list! head=%p\n",
++        head);
+     }
+-  /* QH with target_addr does not exist, we have to add it */
++
++  /* QH with target_addr does not exist, we have to find and add it */
++  for (i = 2; i < GRUB_EHCI_N_QH; i++) /* We ignore zero and first QH */
++    {
++      if (!qh[i].ep_char)
++	break;	             /* Found first not-allocated QH, finish */
++    }
++
+   /* Have we any free QH in array ? */
+   if (i >= GRUB_EHCI_N_QH)	/* No. */
+     {
+@@ -1013,14 +1054,6 @@ grub_ehci_find_qh (struct grub_ehci *e,
+   /* We should preset new QH and link it into AL */
+   grub_ehci_setup_qh (&qh[i], transfer);
  
-   self->first_shown_index = 0;
+-  /* low speed interrupt transfers are linked to the periodic
+-   * scheudle, everything else to the asynchronous schedule */
+-  if (transfer->dev->speed == GRUB_USB_SPEED_LOW
+-      && transfer->type != GRUB_USB_TRANSACTION_TYPE_CONTROL)
+-    head = &qh[0];
+-  else
+-    head = &qh[1];
+-
+   /* Linking - this new (last) QH will copy the QH from the head QH */
+   qh[i].qh_hptr = head->qh_hptr;
+   /* Linking - the head QH will point to this new QH */
+@@ -1538,17 +1571,20 @@ grub_ehci_cancel_transfer (grub_usb_cont
+   int i;
+   grub_uint64_t maxtime;
+   grub_uint32_t qh_phys;
++  grub_uint32_t interrupt =
++    cdata->qh_virt->ep_cap & GRUB_EHCI_SMASK_MASK;
+ 
+   /* QH can be active and should be de-activated and halted */
+ 
+   grub_dprintf ("ehci", "cancel_transfer: begin\n");
+ 
+-  /* First check if EHCI is running and AL is enabled and if not,
+-   * there is no problem... */
+-  if (((grub_ehci_oper_read32 (e, GRUB_EHCI_STATUS)
+-	& GRUB_EHCI_ST_HC_HALTED) != 0) ||
+-      ((grub_ehci_oper_read32 (e, GRUB_EHCI_STATUS)
+-	& (GRUB_EHCI_ST_AS_STATUS | GRUB_EHCI_ST_PS_STATUS)) == 0))
++  /* First check if EHCI is running - if not, there is no problem */
++  /* to cancel any transfer. Or, if transfer is asynchronous, check */
++  /* if AL is enabled - if not, transfer can be canceled also. */
++  if (((grub_ehci_oper_read32 (e, GRUB_EHCI_STATUS) &
++      GRUB_EHCI_ST_HC_HALTED) != 0) ||
++    (!interrupt && ((grub_ehci_oper_read32 (e, GRUB_EHCI_STATUS) &
++      (GRUB_EHCI_ST_AS_STATUS | GRUB_EHCI_ST_PS_STATUS)) == 0)))
+     {
+       grub_ehci_pre_finish_transfer (transfer);
+       grub_ehci_free_tds (e, cdata->td_first_virt, transfer, &actual);
+@@ -1558,13 +1594,14 @@ grub_ehci_cancel_transfer (grub_usb_cont
+       return GRUB_USB_ERR_NONE;
+     }
+ 
+-  /* EHCI and AL are running. What to do?
+-   * Try to Halt QH via de-scheduling QH. */
++  /* EHCI and (AL or SL) are running. What to do? */
++  /* Try to Halt QH via de-scheduling QH. */
+   /* Find index of previous QH */
+   qh_phys = grub_dma_virt2phys(cdata->qh_virt, e->qh_chunk);
+   for (i = 0; i < GRUB_EHCI_N_QH; i++)
+     {
+-      if ((e->qh_virt[i].qh_hptr & GRUB_EHCI_QHTDPTR_MASK) == qh_phys)
++      if ((grub_le_to_cpu32(e->qh_virt[i].qh_hptr)
++        & GRUB_EHCI_QHTDPTR_MASK) == qh_phys)
+         break;
+     }
+   if (i == GRUB_EHCI_N_QH)
+@@ -1618,24 +1655,12 @@ grub_ehci_cancel_transfer (grub_usb_cont
+   grub_ehci_free_tds (e, cdata->td_first_virt, transfer, &actual);
+   grub_ehci_free_td (e, cdata->td_alt_virt);
+ 
+-  /* FIXME Putting the QH back on the list should work, but for some
+-   * strange reason doing that will affect other QHs on the periodic
+-   * list.  So free the QH instead of putting it back on the list
+-   * which does seem to work, but I would like to know why. */
+-
+-#if 0
+-  /* Finaly we should return QH back to the AL... */
+-  e->qh_virt[i].qh_hptr =
+-    grub_cpu_to_le32 (grub_dma_virt2phys
+-		      (cdata->qh_virt, e->qh_chunk));
+-#else
+-  /* Free the QH */
++  /* "Free" the QH - link it to itself */
+   cdata->qh_virt->ep_char = 0;
+   cdata->qh_virt->qh_hptr =
+     grub_cpu_to_le32 ((grub_dma_virt2phys (cdata->qh_virt,
+                                            e->qh_chunk)
+                        & GRUB_EHCI_POINTER_MASK) | GRUB_EHCI_HPTR_TYPE_QH);
+-#endif
+ 
+   grub_free (cdata);
+ 
 
---nextPart11549679.DIpBuyrX2j--
-
+--------------020908060901090709030305--
 
