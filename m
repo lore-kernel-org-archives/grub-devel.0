@@ -1,45 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1UzoYx-0000fn-72
-	for mharc-grub-devel@gnu.org; Thu, 18 Jul 2013 09:48:07 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:35992)
+	id 1Uzqa5-00048K-VB
+	for mharc-grub-devel@gnu.org; Thu, 18 Jul 2013 11:57:25 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:45346)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <zoran.stojsavljevic@intel.com>) id 1UzoYo-0000fZ-Jn
-	for grub-devel@gnu.org; Thu, 18 Jul 2013 09:48:06 -0400
+	(envelope-from <vladimir.testov@rosalab.ru>) id 1Uzqa1-00046Y-8M
+	for grub-devel@gnu.org; Thu, 18 Jul 2013 11:57:24 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <zoran.stojsavljevic@intel.com>) id 1UzoYf-0003MI-1Q
-	for grub-devel@gnu.org; Thu, 18 Jul 2013 09:47:58 -0400
-Received: from mga01.intel.com ([192.55.52.88]:37912)
+	(envelope-from <vladimir.testov@rosalab.ru>) id 1UzqZy-0007VQ-Ow
+	for grub-devel@gnu.org; Thu, 18 Jul 2013 11:57:21 -0400
+Received: from collab.rosalab.ru ([195.19.76.181]:52628)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <zoran.stojsavljevic@intel.com>) id 1UzoYe-0003Ly-L0
-	for grub-devel@gnu.org; Thu, 18 Jul 2013 09:47:48 -0400
-Received: from fmsmga002.fm.intel.com ([10.253.24.26])
-	by fmsmga101.fm.intel.com with ESMTP; 18 Jul 2013 06:47:46 -0700
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="4.89,693,1367996400"; 
-	d="scan'208,217";a="372385001"
-Received: from irsmsx103.ger.corp.intel.com ([163.33.3.157])
-	by fmsmga002.fm.intel.com with ESMTP; 18 Jul 2013 06:47:44 -0700
-Received: from irsmsx104.ger.corp.intel.com ([169.254.5.127]) by
-	IRSMSX103.ger.corp.intel.com ([169.254.3.35]) with mapi id
-	14.03.0123.003; Thu, 18 Jul 2013 14:47:43 +0100
-From: "Stojsavljevic, Zoran" <zoran.stojsavljevic@intel.com>
-To: "grub-devel@gnu.org" <grub-devel@gnu.org>
-Subject: How to make/compile and link Open Source gnu-2.00 package?
-Thread-Topic: How to make/compile and link Open Source gnu-2.00 package?
-Thread-Index: Ac6DvUscMbR3RnxwReWsrDcZg2AN0A==
-Date: Thu, 18 Jul 2013 13:47:42 +0000
-Message-ID: <67BFA875989E5748A862DFF55409F2A21B0CC310@IRSMSX104.ger.corp.intel.com>
-Accept-Language: en-GB, en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-x-originating-ip: [163.33.239.182]
-Content-Type: multipart/alternative;
-	boundary="_000_67BFA875989E5748A862DFF55409F2A21B0CC310IRSMSX104gercor_"
+	(envelope-from <vladimir.testov@rosalab.ru>) id 1UzqZy-0007Ua-7R
+	for grub-devel@gnu.org; Thu, 18 Jul 2013 11:57:18 -0400
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by collab.rosalab.ru (Postfix) with ESMTP id 336C329C234
+	for <grub-devel@gnu.org>; Thu, 18 Jul 2013 19:57:16 +0400 (MSK)
+X-Virus-Scanned: amavisd-new at rosalab.ru
+Received: from collab.rosalab.ru ([127.0.0.1])
+	by localhost (collab.rosalab.ru [127.0.0.1]) (amavisd-new, port 10024)
+	with ESMTP id 8JSaI9XgLkBu for <grub-devel@gnu.org>;
+	Thu, 18 Jul 2013 19:57:15 +0400 (MSK)
+Received: from icedphoenix.localnet (unknown [217.199.216.178])
+	by collab.rosalab.ru (Postfix) with ESMTPSA id 7165829C1AA
+	for <grub-devel@gnu.org>; Thu, 18 Jul 2013 19:57:15 +0400 (MSK)
+From: Vladimir Testov <vladimir.testov@rosalab.ru>
+To: grub-devel@gnu.org
+Subject: [PATCH] [7/?] grub-core/gfxmenu/gui_list.c - scrollbar thumb offsets
+Date: Thu, 18 Jul 2013 19:57:14 +0400
+Message-ID: <29239602.0j2IXQlNj4@icedphoenix>
+User-Agent: KMail/4.10.4 (Linux/3.8.0-26-generic; KDE/4.10.4; x86_64; ; )
 MIME-Version: 1.0
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 192.55.52.88
+Content-Type: multipart/mixed; boundary="nextPart11549679.DIpBuyrX2j"
+Content-Transfer-Encoding: 7Bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
+X-Received-From: 195.19.76.181
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -52,280 +46,186 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 18 Jul 2013 13:48:06 -0000
+X-List-Received-Date: Thu, 18 Jul 2013 15:57:24 -0000
 
---_000_67BFA875989E5748A862DFF55409F2A21B0CC310IRSMSX104gercor_
+This is a multi-part message in MIME format.
+
+--nextPart11549679.DIpBuyrX2j
+Content-Transfer-Encoding: 7Bit
 Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
 
-Hello,
+New options
+scrollbar_thumb_top_offset
+scrollbar_thumb_bottom_offset
 
-I would like to set/configure Open Source gnu-2.00 package (or later) in or=
-der to be able to support the following configuration on my target HDD:
+With these two options we can make scrollbar thumb with round edges so it will 
+fit to the scrollbar frame. See screenshots.
 
-Directory /boot:
-[zorans@localhost boot]$ ls -al
-total 84580
-drwxr-xr-x.  3 root root     4096 Jul 12 14:27 .
-drwxr-xr-x. 22 root root     4096 Jul 17 15:41 ..
--rw-------.  1 root root      512 Feb  6  2012 backup_mbr
-lrwxrwxrwx.  1 root root        1 Feb  6  2012 boot -> .
--rw-r--r--.  1 root root     1236 May 10  2010 boot.readme
--rw-r--r--.  1 root root   107874 May 20  2010 config-2.6.32.12-0.7-default
-drwxr-xr-x.  2 root root     4096 Mar 27 15:26 grub
-lrwxrwxrwx.  1 root root       28 Feb  6  2012 initrd -> initrd-2.6.32.12-0=
-.7-default
--rw-r--r--.  1 root root  6514736 Feb  6  2012 initrd-2.6.32.12-0.7-default=
- -rw-r--r--.  1 root root  6667077 Mar 25 23:14 initrd-3.0.13default2 -rw--=
------.  1 root root 22243322 Mar 27 14:17 initrd-3.4.37-0.27-default -rw---=
-----.  1 root root 22539906 Mar 27 15:17 initrd-3.8.4-0.27-default
--rw-r--r--.  1 root root   435712 Feb  6  2012 message
--rw-r--r--.  1 root root   189729 May 20  2010 symsets-2.6.32.12-0.7-defaul=
-t.tar.gz
--rw-r--r--.  1 root root   495291 May 20  2010 symtypes-2.6.32.12-0.7-defau=
-lt.gz
--rw-r--r--.  1 root root   178468 May 20  2010 symvers-2.6.32.12-0.7-defaul=
-t.gz
--rw-r--r--.  1 root root  1651761 May 20  2010 System.map-2.6.32.12-0.7-def=
-ault -rw-r--r--.  1 root root  2332527 Mar 25 23:14 System.map-3.0.13defaul=
-t2 -rw-r--r--.  1 root root  2041118 Mar 27 14:17 System.map-3.4.37-0.27-de=
-fault -rw-r--r--.  1 root root  2133832 Mar 27 15:17 System.map-3.8.4-0.27-=
-default -rw-r--r--.  1 root root  3774506 May 20  2010 vmlinux-2.6.32.12-0.=
-7-default.gz
-lrwxrwxrwx.  1 root root       29 Feb  6  2012 vmlinuz -> vmlinuz-2.6.32.12=
--0.7-default
--rw-r--r--.  1 root root  3231872 May 20  2010 vmlinuz-2.6.32.12-0.7-defaul=
-t -rw-r--r--.  1 root root  4779280 Mar 25 23:14 vmlinuz-3.0.13default2 -rw=
--r--r--.  1 root root  3454320 Mar 27 14:17 vmlinuz-3.4.37-0.27-default -rw=
--r--r--.  1 root root  3635840 Mar 27 15:17 vmlinuz-3.8.4-0.27-default
+offset is a number of pixels to indent from the edge of the center slice of the 
+scrollbar's frame.
+positive value means we move to the bottom
+negative value means we move to the top
 
-I would like to have in /boot/grub/ the following (similar) directory on my=
- target HDD as result of the grub-install command (in /usr/local/sbin on my=
- development system):
+in the example given (see screenshots)
+scrollbar_thumb_top_offset = -5
+scrollbar_thumb_bottom_offset = 5
 
-drwxr-xr-x. 2 root root   4096 Mar 27 15:26 .
-drwxr-xr-x. 3 root root   4096 Jul 12 14:27 ..
--rw-------. 1 root root     10 Feb  6  2012 default
--rw-------. 1 root root     47 Feb  6  2012 device.map
--rw-r--r--. 1 root root     46 Feb  6  2012 device.map.old
--rw-r--r--. 1 root root   8576 May 11  2010 e2fs_stage1_5
--rw-r--r--. 1 root root   7840 May 11  2010 fat_stage1_5
--rw-r--r--. 1 root root   7104 May 11  2010 ffs_stage1_5
--rw-r--r--. 1 root root   7104 May 11  2010 iso9660_stage1_5
--rw-r--r--. 1 root root   8576 May 11  2010 jfs_stage1_5
--rw-------. 1 root root   1701 Mar 27 15:26 menu.lst
--rw-------. 1 root root   1694 Feb  6  2012 menu.lst.old
--rw-r--r--. 1 root root   7264 May 11  2010 minix_stage1_5
--rw-r--r--. 1 root root   9600 May 11  2010 reiserfs_stage1_5
--rw-r--r--. 1 root root    512 May 11  2010 stage1
--rw-r--r--. 1 root root 101962 Feb  6  2012 stage2
--rw-r--r--. 1 root root   7456 May 11  2010 ufs2_stage1_5
--rw-r--r--. 1 root root   6656 May 11  2010 vstafs_stage1_5
--rw-r--r--. 1 root root   9288 May 11  2010 xfs_stage1_5
+Sanity checks are present.
 
-And would be able to jump from Coreboot to start executing stage1 (MBR)?
+-- 
+With best regards,
+_______________________________
+Vladimir Testov, ROSA Laboratory.
+www.rosalab.ru
+--nextPart11549679.DIpBuyrX2j
+Content-Disposition: attachment; filename="before-scrollbar-thumb-offset.png"
+Content-Transfer-Encoding: base64
+Content-Type: image/png; name="before-scrollbar-thumb-offset.png"
 
-Actually, I don't mind having *.elf which will somehow jump to /boot/grub (=
-?) from Coreboot to see in the /boot all these kernels?
+iVBORw0KGgoAAAANSUhEUgAAAF4AAABeCAYAAACq0qNuAAAABmJLR0QA/wD/AP+gvaeTAAAACXBI
+WXMAAA7EAAAOxAGVKw4bAAAAB3RJTUUH3QcSDzICImaUNQAAAflJREFUeNrtnMFtwjAYRj9H6RRd
+oKMwQw+xpQ7BONi+dYgwD0sQ91JURBBBKLWT+D0pB0guPH6+fHEizLeUBNlpUFCG9owDJh7xgHjE
+A+IRD4inxwMTj3hAPOIRD4ivCPPBjZA/GZJs1+k9RiY+J9Zadc4pSf++If4XZ62sczJkfH7pnFw3
+Ll2SWmftJoV2T3yuGEIR6ZLUbrahGKPg/cNjQozFxFcTNT4EhQw18WnxOapT6e0QgpKkISX5GCeP
+P2fYmhom/ZqU0iImv926+KWWh82KD96Ppv3eCRjxc1/+OzdZKePEF4P4F5kSS52ssU5u9gKqaUbN
+ZimNZtNRk4bh/vtp+vbDmYmfv8dfsp2oKfFrSAnxWfLeGPnjUb7vObnmlH7oexljZJpmMfKrmfir
+F4jPweFmwi+xg/ic0/7gvew9fqsP1VzW1qf2p0I9vv3c74tVuhij3k6nGhttuaiJMSoUXB2scskg
+hCA/cSOaiUf6+sUj/SpqcuYs0gtn/G2tW1qdHLiAIuMB8YgHxCMeEE+PXx083kHUAOIRD4hHPCCe
+Hv8Y1uOBqEE8IB7xgPhV18mcTwunAnUyvbCfZWGiBhCPeED8GlsNT/Ay8XVNPArGsCxM1MDsUfO1
+22GBiUc8IB7xMOfJlX/vGMN6PFEDiEc8IB7x8Cw/KFEYWcbNKR8AAAAASUVORK5CYII=
 
-Any GRUB BKM web page for that?
+--nextPart11549679.DIpBuyrX2j
+Content-Disposition: attachment; filename="after-scrollbar-thumb-offset.png"
+Content-Transfer-Encoding: base64
+Content-Type: image/png; name="after-scrollbar-thumb-offset.png"
 
-Thank you,
-Zoran
-_______
-Most of The Time you should be "intel inside" to be capable to think "out o=
-f the box".
+iVBORw0KGgoAAAANSUhEUgAAAF4AAABeCAYAAACq0qNuAAAABmJLR0QA/wD/AP+gvaeTAAAACXBI
+WXMAAA7EAAAOxAGVKw4bAAAAB3RJTUUH3QcSDzITSNa0xwAAAdlJREFUeNrtnEFugzAUBR+InqIX
+6DHaXc7QBbbUQ+Q49feuN8slgrtp1DRUIYqIDWZGYhU2mXw9P4yV5ktKguy0KChDd8QBE494QDzi
+AfGIB8TT44GJRzwgHvGIB8RviOaFFyG/MiS5vtdzjEx8Tpxz6r1Xkh5+If4H75yc92rI+PzSWVwr
+ly5JnXeuSqH9Dd8rmhWRLkldtQ2laWQhXL3HYiwmfjNRE8xkGWrizeJzVKfS16eZkqQhJYUYJ+8/
+ZrjaLUz6OSmlRUx+V7v4pZaHasVbCKNp/28BRvzcj//eT1bKOPHDIP5OpsRSJzPw5r1eF5T31Ypv
+2vaP9FOmL0V+tVGThuHuBfXIxM8TMZcsYeo3uTtZskZuWjyLK+IB8YiHh/b4Wg/VnPbWpz5PhXp8
+977flxGTkmKMejociJqcxBhlBXcHN7llYGYKEy+imXikr1880s+iJmfOIr1wxl/WuqXVyYEHKDIe
+EI94QDziAfH0+NXB8Q6iBhCPeEA84gHx9PjrsB8PRA3iAfGIB8Svuk7mPC2cCtTJdMfnbAsTNYB4
+xAPi19hqOMHLxG9r4lEwhm1hogZmj5qP3Q4LTDziAfGIhzkXV/69Ywz78UQNIB7xgHjEw618A7Ty
+/UpdrrYCAAAAAElFTkSuQmCC
 
-Intel GmbH
-Dornacher Strasse 1
-85622 Feldkirchen/Muenchen, Deutschland
-Sitz der Gesellschaft: Feldkirchen bei Muenchen
-Geschaeftsfuehrer: Christian Lamprechter, Hannes Schwaderer, Douglas Lusk
-Registergericht: Muenchen HRB 47456
-Ust.-IdNr./VAT Registration No.: DE129385895
-Citibank Frankfurt a.M. (BLZ 502 109 00) 600119052
+--nextPart11549679.DIpBuyrX2j
+Content-Disposition: attachment; filename="grub-list-scrollbar-thumb-offset.patch"
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/x-patch; charset="UTF-8"; name="grub-list-scrollbar-thumb-offset.patch"
 
---_000_67BFA875989E5748A862DFF55409F2A21B0CC310IRSMSX104gercor_
-Content-Type: text/html; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+diff -Naur grub-new6/grub-core/gfxmenu/gui_list.c grub-new7/grub-core/gfxmenu/gui_list.c
+--- grub-new6/grub-core/gfxmenu/gui_list.c	2013-07-17 20:07:37.664064169 +0400
++++ grub-new7/grub-core/gfxmenu/gui_list.c	2013-07-18 17:50:44.251123544 +0400
+@@ -56,6 +56,8 @@
+   char *scrollbar_thumb_pattern;
+   grub_gfxmenu_box_t scrollbar_frame;
+   grub_gfxmenu_box_t scrollbar_thumb;
++  int scrollbar_thumb_top_offset;
++  int scrollbar_thumb_bottom_offset;
+   int scrollbar_width;
+ 
+   int first_shown_index;
+@@ -149,22 +151,26 @@
+ 
+       self->need_to_recreate_scrollbar = 0;
+ 
++
+       /* Sanity checks. */
+       if (self->scrollbar_frame != 0 && self->scrollbar_thumb != 0)
+         {
+           grub_gfxmenu_box_t box = self->menu_box;
+           grub_gfxmenu_box_t frame = self->scrollbar_frame;
+           grub_gfxmenu_box_t thumb = self->scrollbar_thumb;
+-          int box_vertical_pad = (box->get_top_pad (box)
+-                                  + box->get_bottom_pad (box));
++
++          int box_top_pad = box->get_top_pad (box);
++          int box_bottom_pad = box->get_bottom_pad (box);
++          int box_vertical_pad = box_top_pad + box_bottom_pad;
++          int frame_top_pad = frame->get_top_pad (frame);
++          int frame_bottom_pad = frame->get_bottom_pad (frame);
++          int frame_vertical_pad = frame_top_pad + frame_bottom_pad;
+           int frame_horizontal_pad = (frame->get_left_pad (frame)
+                                       + frame->get_right_pad (frame));
+-          int frame_vertical_pad = (frame->get_top_pad (frame)
+-                                    + frame->get_bottom_pad (frame));
++          int thumb_vertical_pad = (thumb->get_top_pad (thumb)
++                                + thumb->get_bottom_pad (thumb));
+           int thumb_horizontal_pad = (thumb->get_left_pad (thumb)
+                                       + thumb->get_right_pad (thumb));
+-          int thumb_vertical_pad = (thumb->get_top_pad (thumb)
+-                                    + thumb->get_bottom_pad (thumb));
+           int scrollbar_height = self->bounds.height - box_vertical_pad;
+ 
+           if (self->scrollbar_width < frame_horizontal_pad
+@@ -174,6 +180,22 @@
+               self->draw_scrollbar = 0;
+               return 0;
+             }
++
++          /* Check offsets.  */
++          /* Offset from the top of the scrollbar viewport. */
++          int thumb_top = frame_top_pad
++                          + self->scrollbar_thumb_top_offset;
++          /* Offset from the bottom of the scrollbar viewport. */
++          int thumb_bottom = - frame_bottom_pad
++                             + self->scrollbar_thumb_bottom_offset;
++
++          int real_height = scrollbar_height - thumb_top + thumb_bottom;
++          if (thumb_top < 0 || thumb_bottom > 0
++              || real_height < thumb_vertical_pad)
++            {
++              self->scrollbar_thumb_top_offset = 0;
++              self->scrollbar_thumb_bottom_offset = 0;
++            }
+         }
+     }
+ 
+@@ -250,11 +272,13 @@
+                             + thumb->get_bottom_pad (thumb));
+   int thumb_horizontal_pad = (thumb->get_left_pad (thumb)
+                               + thumb->get_right_pad (thumb));
+-  int tracktop = frame->get_top_pad (frame);
++  int tracktop = frame->get_top_pad (frame) + self->scrollbar_thumb_top_offset;
+   int tracklen = scrollbar_height - frame_vertical_pad;
+   frame->set_content_size (frame,
+                            scrollbar_width - frame_horizontal_pad,
+                            tracklen);
++  tracklen += - self->scrollbar_thumb_top_offset
++                  + self->scrollbar_thumb_bottom_offset;
+   int thumby;
+   int thumbheight = tracklen * extent / (max - min) + 1;
+   if (thumbheight >= thumb_vertical_pad)
+@@ -619,6 +643,16 @@
+       grub_free (self->scrollbar_thumb_pattern);
+       self->scrollbar_thumb_pattern = value ? grub_strdup (value) : 0;
+     }
++  else if (grub_strcmp (name, "scrollbar_thumb_top_offset") == 0)
++    {
++      self->need_to_recreate_scrollbar = 1;
++      self->scrollbar_thumb_top_offset = grub_strtol (value, 0, 10);
++    }
++  else if (grub_strcmp (name, "scrollbar_thumb_bottom_offset") == 0)
++    {
++      self->need_to_recreate_scrollbar = 1;
++      self->scrollbar_thumb_bottom_offset = grub_strtol (value, 0, 10);
++    }
+   else if (grub_strcmp (name, "scrollbar_width") == 0)
+     {
+       self->scrollbar_width = grub_strtoul (value, 0, 10);
+@@ -727,6 +761,8 @@
+   self->scrollbar_thumb = 0;
+   self->scrollbar_frame_pattern = 0;
+   self->scrollbar_thumb_pattern = 0;
++  self->scrollbar_thumb_top_offset = 0;
++  self->scrollbar_thumb_bottom_offset = 0;
+   self->scrollbar_width = 16;
+ 
+   self->first_shown_index = 0;
 
-<html xmlns:v=3D"urn:schemas-microsoft-com:vml" xmlns:o=3D"urn:schemas-micr=
-osoft-com:office:office" xmlns:w=3D"urn:schemas-microsoft-com:office:word" =
-xmlns:m=3D"http://schemas.microsoft.com/office/2004/12/omml" xmlns=3D"http:=
-//www.w3.org/TR/REC-html40">
-<head>
-<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dus-ascii">
-<meta name=3D"Generator" content=3D"Microsoft Word 14 (filtered medium)">
-<style><!--
-/* Font Definitions */
-@font-face
-	{font-family:Calibri;
-	panose-1:2 15 5 2 2 2 4 3 2 4;}
-/* Style Definitions */
-p.MsoNormal, li.MsoNormal, div.MsoNormal
-	{margin:0in;
-	margin-bottom:.0001pt;
-	font-size:11.0pt;
-	font-family:"Calibri","sans-serif";}
-a:link, span.MsoHyperlink
-	{mso-style-priority:99;
-	color:blue;
-	text-decoration:underline;}
-a:visited, span.MsoHyperlinkFollowed
-	{mso-style-priority:99;
-	color:purple;
-	text-decoration:underline;}
-span.EmailStyle17
-	{mso-style-type:personal-compose;
-	font-family:"Calibri","sans-serif";
-	color:windowtext;}
-.MsoChpDefault
-	{mso-style-type:export-only;
-	font-family:"Calibri","sans-serif";}
-@page WordSection1
-	{size:8.5in 11.0in;
-	margin:1.0in 1.0in 1.0in 1.0in;}
-div.WordSection1
-	{page:WordSection1;}
---></style><!--[if gte mso 9]><xml>
-<o:shapedefaults v:ext=3D"edit" spidmax=3D"1026" />
-</xml><![endif]--><!--[if gte mso 9]><xml>
-<o:shapelayout v:ext=3D"edit">
-<o:idmap v:ext=3D"edit" data=3D"1" />
-</o:shapelayout></xml><![endif]-->
-</head>
-<body lang=3D"EN-US" link=3D"blue" vlink=3D"purple">
-<div class=3D"WordSection1">
-<p class=3D"MsoNormal">Hello,<o:p></o:p></p>
-<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
-<p class=3D"MsoNormal">I would like to set/configure Open Source gnu-2.00 p=
-ackage (or later) in order to be able to support the following configuratio=
-n on my target HDD:<o:p></o:p></p>
-<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
-<p class=3D"MsoNormal">Directory /boot:<o:p></o:p></p>
-<p class=3D"MsoNormal">[zorans@localhost boot]$ ls -al<o:p></o:p></p>
-<p class=3D"MsoNormal">total 84580<o:p></o:p></p>
-<p class=3D"MsoNormal">drwxr-xr-x.&nbsp; 3 root root&nbsp;&nbsp;&nbsp;&nbsp=
-; 4096 Jul 12 14:27 .<o:p></o:p></p>
-<p class=3D"MsoNormal">drwxr-xr-x. 22 root root&nbsp;&nbsp;&nbsp;&nbsp; 409=
-6 Jul 17 15:41 ..<o:p></o:p></p>
-<p class=3D"MsoNormal">-rw-------.&nbsp; 1 root root&nbsp;&nbsp;&nbsp;&nbsp=
-;&nbsp; 512 Feb&nbsp; 6&nbsp; 2012 backup_mbr<o:p></o:p></p>
-<p class=3D"MsoNormal">lrwxrwxrwx.&nbsp; 1 root root&nbsp;&nbsp;&nbsp;&nbsp=
-;&nbsp;&nbsp;&nbsp; 1 Feb&nbsp; 6&nbsp; 2012 boot -&gt; .<o:p></o:p></p>
-<p class=3D"MsoNormal">-rw-r--r--.&nbsp; 1 root root&nbsp;&nbsp;&nbsp;&nbsp=
-; 1236 May 10&nbsp; 2010 boot.readme<o:p></o:p></p>
-<p class=3D"MsoNormal">-rw-r--r--.&nbsp; 1 root root&nbsp;&nbsp; 107874 May=
- 20&nbsp; 2010 config-2.6.32.12-0.7-default<o:p></o:p></p>
-<p class=3D"MsoNormal">drwxr-xr-x.&nbsp; 2 root root&nbsp;&nbsp;&nbsp;&nbsp=
-; 4096 Mar 27 15:26 grub<o:p></o:p></p>
-<p class=3D"MsoNormal">lrwxrwxrwx.&nbsp; 1 root root&nbsp;&nbsp;&nbsp;&nbsp=
-;&nbsp;&nbsp; 28 Feb&nbsp; 6&nbsp; 2012 initrd -&gt; initrd-2.6.32.12-0.7-d=
-efault<o:p></o:p></p>
-<p class=3D"MsoNormal">-rw-r--r--.&nbsp; 1 root root&nbsp; 6514736 Feb&nbsp=
-; 6&nbsp; 2012 initrd-2.6.32.12-0.7-default -rw-r--r--.&nbsp; 1 root root&n=
-bsp; 6667077 Mar 25 23:14 initrd-3.0.13default2 -rw-------.&nbsp; 1 root ro=
-ot 22243322 Mar 27 14:17 initrd-3.4.37-0.27-default -rw-------.&nbsp; 1 root
- root 22539906 Mar 27 15:17 initrd-3.8.4-0.27-default<o:p></o:p></p>
-<p class=3D"MsoNormal">-rw-r--r--.&nbsp; 1 root root&nbsp;&nbsp; 435712 Feb=
-&nbsp; 6&nbsp; 2012 message<o:p></o:p></p>
-<p class=3D"MsoNormal">-rw-r--r--.&nbsp; 1 root root&nbsp;&nbsp; 189729 May=
- 20&nbsp; 2010 symsets-2.6.32.12-0.7-default.tar.gz<o:p></o:p></p>
-<p class=3D"MsoNormal">-rw-r--r--.&nbsp; 1 root root&nbsp;&nbsp; 495291 May=
- 20&nbsp; 2010 symtypes-2.6.32.12-0.7-default.gz<o:p></o:p></p>
-<p class=3D"MsoNormal">-rw-r--r--.&nbsp; 1 root root&nbsp;&nbsp; 178468 May=
- 20&nbsp; 2010 symvers-2.6.32.12-0.7-default.gz<o:p></o:p></p>
-<p class=3D"MsoNormal">-rw-r--r--.&nbsp; 1 root root&nbsp; 1651761 May 20&n=
-bsp; 2010 System.map-2.6.32.12-0.7-default -rw-r--r--.&nbsp; 1 root root&nb=
-sp; 2332527 Mar 25 23:14 System.map-3.0.13default2 -rw-r--r--.&nbsp; 1 root=
- root&nbsp; 2041118 Mar 27 14:17 System.map-3.4.37-0.27-default -rw-r--r--.=
-&nbsp;
- 1 root root&nbsp; 2133832 Mar 27 15:17 System.map-3.8.4-0.27-default -rw-r=
---r--.&nbsp; 1 root root&nbsp; 3774506 May 20&nbsp; 2010 vmlinux-2.6.32.12-=
-0.7-default.gz<o:p></o:p></p>
-<p class=3D"MsoNormal">lrwxrwxrwx.&nbsp; 1 root root&nbsp;&nbsp;&nbsp;&nbsp=
-;&nbsp;&nbsp; 29 Feb&nbsp; 6&nbsp; 2012 vmlinuz -&gt; vmlinuz-2.6.32.12-0.7=
--default<o:p></o:p></p>
-<p class=3D"MsoNormal">-rw-r--r--.&nbsp; 1 root root&nbsp; 3231872 May 20&n=
-bsp; 2010 vmlinuz-2.6.32.12-0.7-default -rw-r--r--.&nbsp; 1 root root&nbsp;=
- 4779280 Mar 25 23:14 vmlinuz-3.0.13default2 -rw-r--r--.&nbsp; 1 root root&=
-nbsp; 3454320 Mar 27 14:17 vmlinuz-3.4.37-0.27-default -rw-r--r--.&nbsp; 1
- root root&nbsp; 3635840 Mar 27 15:17 vmlinuz-3.8.4-0.27-default<o:p></o:p>=
-</p>
-<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
-<p class=3D"MsoNormal">I would like to have in /boot/grub/ the following (s=
-imilar) directory on my target HDD as result of the grub-install command (i=
-n /usr/local/sbin on my development system):<o:p></o:p></p>
-<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
-<p class=3D"MsoNormal">drwxr-xr-x. 2 root root&nbsp;&nbsp; 4096 Mar 27 15:2=
-6 .<o:p></o:p></p>
-<p class=3D"MsoNormal">drwxr-xr-x. 3 root root&nbsp;&nbsp; 4096 Jul 12 14:2=
-7 ..<o:p></o:p></p>
-<p class=3D"MsoNormal">-rw-------. 1 root root&nbsp;&nbsp;&nbsp;&nbsp; 10 F=
-eb&nbsp; 6&nbsp; 2012 default<o:p></o:p></p>
-<p class=3D"MsoNormal">-rw-------. 1 root root&nbsp;&nbsp;&nbsp;&nbsp; 47 F=
-eb&nbsp; 6&nbsp; 2012 device.map<o:p></o:p></p>
-<p class=3D"MsoNormal">-rw-r--r--. 1 root root&nbsp;&nbsp;&nbsp;&nbsp; 46 F=
-eb&nbsp; 6&nbsp; 2012 device.map.old<o:p></o:p></p>
-<p class=3D"MsoNormal">-rw-r--r--. 1 root root&nbsp;&nbsp; 8576 May 11&nbsp=
-; 2010 e2fs_stage1_5<o:p></o:p></p>
-<p class=3D"MsoNormal">-rw-r--r--. 1 root root&nbsp;&nbsp; 7840 May 11&nbsp=
-; 2010 fat_stage1_5<o:p></o:p></p>
-<p class=3D"MsoNormal">-rw-r--r--. 1 root root&nbsp;&nbsp; 7104 May 11&nbsp=
-; 2010 ffs_stage1_5<o:p></o:p></p>
-<p class=3D"MsoNormal">-rw-r--r--. 1 root root&nbsp;&nbsp; 7104 May 11&nbsp=
-; 2010 iso9660_stage1_5<o:p></o:p></p>
-<p class=3D"MsoNormal">-rw-r--r--. 1 root root&nbsp;&nbsp; 8576 May 11&nbsp=
-; 2010 jfs_stage1_5<o:p></o:p></p>
-<p class=3D"MsoNormal">-rw-------. 1 root root&nbsp;&nbsp; 1701 Mar 27 15:2=
-6 menu.lst<o:p></o:p></p>
-<p class=3D"MsoNormal">-rw-------. 1 root root&nbsp;&nbsp; 1694 Feb&nbsp; 6=
-&nbsp; 2012 menu.lst.old<o:p></o:p></p>
-<p class=3D"MsoNormal">-rw-r--r--. 1 root root&nbsp;&nbsp; 7264 May 11&nbsp=
-; 2010 minix_stage1_5<o:p></o:p></p>
-<p class=3D"MsoNormal">-rw-r--r--. 1 root root&nbsp;&nbsp; 9600 May 11&nbsp=
-; 2010 reiserfs_stage1_5<o:p></o:p></p>
-<p class=3D"MsoNormal">-rw-r--r--. 1 root root&nbsp;&nbsp;&nbsp; 512 May 11=
-&nbsp; 2010 stage1<o:p></o:p></p>
-<p class=3D"MsoNormal">-rw-r--r--. 1 root root 101962 Feb&nbsp; 6&nbsp; 201=
-2 stage2<o:p></o:p></p>
-<p class=3D"MsoNormal">-rw-r--r--. 1 root root&nbsp;&nbsp; 7456 May 11&nbsp=
-; 2010 ufs2_stage1_5<o:p></o:p></p>
-<p class=3D"MsoNormal">-rw-r--r--. 1 root root&nbsp;&nbsp; 6656 May 11&nbsp=
-; 2010 vstafs_stage1_5<o:p></o:p></p>
-<p class=3D"MsoNormal">-rw-r--r--. 1 root root&nbsp;&nbsp; 9288 May 11&nbsp=
-; 2010 xfs_stage1_5<o:p></o:p></p>
-<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
-<p class=3D"MsoNormal">And would be able to jump from Coreboot to start exe=
-cuting stage1 (MBR)?<o:p></o:p></p>
-<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
-<p class=3D"MsoNormal">Actually, I don&#8217;t mind having *.elf which will=
- somehow jump to /boot/grub (?) from Coreboot to see in the /boot all these=
- kernels?<o:p></o:p></p>
-<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
-<p class=3D"MsoNormal">Any GRUB BKM web page for that?<o:p></o:p></p>
-<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
-<p class=3D"MsoNormal">Thank you,<o:p></o:p></p>
-<p class=3D"MsoNormal">Zoran<o:p></o:p></p>
-<p class=3D"MsoNormal">_______<o:p></o:p></p>
-<p class=3D"MsoNormal">Most of The Time you should be &#8220;intel inside&#=
-8221; to be capable to think &#8220;out of the box&#8221;.<o:p></o:p></p>
-<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
-</div>
-<p>Intel GmbH<br>
-Dornacher Strasse 1<br>
-85622 Feldkirchen/Muenchen, Deutschland<br>
-Sitz der Gesellschaft: Feldkirchen bei Muenchen<br>
-Geschaeftsfuehrer: Christian Lamprechter, Hannes Schwaderer, Douglas Lusk<b=
-r>
-Registergericht: Muenchen HRB 47456<br>
-Ust.-IdNr./VAT Registration No.: DE129385895<br>
-Citibank Frankfurt a.M. (BLZ 502 109 00) 600119052</p>
-</body>
-</html>
-
---_000_67BFA875989E5748A862DFF55409F2A21B0CC310IRSMSX104gercor_--
+--nextPart11549679.DIpBuyrX2j--
 
 
