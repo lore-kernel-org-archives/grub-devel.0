@@ -1,43 +1,48 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1V0BcN-0004aR-VJ
-	for mharc-grub-devel@gnu.org; Fri, 19 Jul 2013 10:25:11 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:40857)
+	id 1V0DaR-0001Vz-Vx
+	for mharc-grub-devel@gnu.org; Fri, 19 Jul 2013 12:31:19 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:51783)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <holgerg@hgsys.de>) id 1V0BcK-0004X5-4s
-	for Grub-devel@gnu.org; Fri, 19 Jul 2013 10:25:11 -0400
+	(envelope-from <fedora.dm0@gmail.com>) id 1V0DaN-0001U9-4X
+	for Grub-devel@gnu.org; Fri, 19 Jul 2013 12:31:18 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <holgerg@hgsys.de>) id 1V0BcD-0005m6-2A
-	for Grub-devel@gnu.org; Fri, 19 Jul 2013 10:25:08 -0400
-Received: from moutng.kundenserver.de ([212.227.126.187]:56040)
+	(envelope-from <fedora.dm0@gmail.com>) id 1V0DaI-0000IH-MV
+	for Grub-devel@gnu.org; Fri, 19 Jul 2013 12:31:15 -0400
+Received: from mail-pb0-x233.google.com ([2607:f8b0:400e:c01::233]:46753)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <holgerg@hgsys.de>) id 1V0BcC-0005lu-P5
-	for Grub-devel@gnu.org; Fri, 19 Jul 2013 10:25:00 -0400
-Received: from [10.0.0.100] (p508CDCC5.dip0.t-ipconnect.de [80.140.220.197])
-	by mrelayeu.kundenserver.de (node=mrbap0) with ESMTP (Nemesis)
-	id 0LgvCQ-1UOQTX1iCc-00oDb0; Fri, 19 Jul 2013 16:24:57 +0200
-Message-ID: <51E94C37.4030300@hgsys.de>
-Date: Fri, 19 Jul 2013 16:24:55 +0200
-From: Holger Goetz <holgerg@hgsys.de>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:23.0) Gecko/20100101 Thunderbird/23.0
+	(envelope-from <fedora.dm0@gmail.com>) id 1V0DaI-0000I3-GH
+	for Grub-devel@gnu.org; Fri, 19 Jul 2013 12:31:10 -0400
+Received: by mail-pb0-f51.google.com with SMTP id um15so4582674pbc.38
+	for <Grub-devel@gnu.org>; Fri, 19 Jul 2013 09:31:09 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:cc:content-type;
+	bh=Js+o9hnIKt/ibiZGGQuycUunHDKkKIYMrQgmpMFkobg=;
+	b=UlIldmTlhMlMw2UFmK9+MotHBAlytBFHhwCdeccRAwQ9yty5ZKVTzwkxUMDfQetbDY
+	fHGfqS+503y/QxHxf5VH4fwKKziNb/lA/a+hiv8SG7Zf40/ED2q7je8ojx9Nf11wg3fq
+	OMdAr7+5EgZacOScoTqvm733gUEKFGDjPmVALZ5p6mqz44Bx1fggwP0ku+9ZsERK0sbC
+	n8+Uhq7GE2CV2gDYokUWHNC7SonemA7xGpPElmbRqJaJb3RZR1zIrbS8/qUngrzsYvXF
+	KjxOc5CIhbYPE3tOI7k/jj7hl0FlUO3GfQ3n3yN5PoycoqZdkizsQfC8zsfewjKGdKC7
+	eRfg==
 MIME-Version: 1.0
-To: Andrey Borzenkov <arvidjaar@gmail.com>
+X-Received: by 10.68.40.170 with SMTP id y10mr18100655pbk.155.1374251469257;
+	Fri, 19 Jul 2013 09:31:09 -0700 (PDT)
+Received: by 10.70.102.235 with HTTP; Fri, 19 Jul 2013 09:31:09 -0700 (PDT)
+In-Reply-To: <51E94C37.4030300@hgsys.de>
+References: <51E67DC2.1090609@hgsys.de>
+	<CAA91j0XETaDEh16K0WJ3p5hNxxVXWk-PDBh2Gp-TYq6UjvRetw@mail.gmail.com>
+	<51E7C5F0.5000308@hgsys.de> <20130718193501.629d9c69@opensuse.site>
+	<51E94C37.4030300@hgsys.de>
+Date: Fri, 19 Jul 2013 12:31:09 -0400
+Message-ID: <CAEvUa7mkRNuRMTk3=eN63w1sxAm4K2BE3qFGT1Frmj233p3rWg@mail.gmail.com>
 Subject: Re: Obtaining the UUID of the system for a PXE boot
-References: <51E67DC2.1090609@hgsys.de>	<CAA91j0XETaDEh16K0WJ3p5hNxxVXWk-PDBh2Gp-TYq6UjvRetw@mail.gmail.com>	<51E7C5F0.5000308@hgsys.de>
-	<20130718193501.629d9c69@opensuse.site>
-In-Reply-To: <20130718193501.629d9c69@opensuse.site>
-Content-Type: text/plain; charset=KOI8-R; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Provags-ID: V02:K0:30NLrHap3lLPNoYm9F+37uU0jskjV8U6s9Z+umVxHdu
-	E7XxeffuXDm2YY6nSwbH1e1tMNA8YzBvkkLlCN9tqLThgjMxY3
-	BRUEmviQHaB19msjPKxWrAJg9OfvJ77+f84L6kQ+KsoZfKpHxk
-	HR1d9A3514W8xOET5YCc3viA3WhJHpxy4aVwfr+VjwIUiTZWqN
-	8SZ6id0xy5h8CJmwH88/wwskuB791cIwViUusKhFDDE8sRRU6a
-	1MwepGy/YOzLpMlEDOTzUa3mQbtCgFSOfQb7GXEze4V3aVmN9K
-	i3zHqq9hObrQGVMTHNqnpatzlQ9vtBUodg7gFyXhNTUFXeQpA= =
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 212.227.126.187
-Cc: Grub-devel@gnu.org, fedora.dm0@gmail.com
+From: David Michael <fedora.dm0@gmail.com>
+To: Holger Goetz <holgerg@hgsys.de>
+Content-Type: text/plain; charset=UTF-8
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2607:f8b0:400e:c01::233
+Cc: Andrey Borzenkov <arvidjaar@gmail.com>, Grub-devel@gnu.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -50,129 +55,58 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 19 Jul 2013 14:25:11 -0000
+X-List-Received-Date: Fri, 19 Jul 2013 16:31:18 -0000
 
 Hi,
 
-ok posting on grub-devel list now. Further answer(s) at the bottom.
+On Fri, Jul 19, 2013 at 10:24 AM, Holger Goetz <holgerg@hgsys.de> wrote:
+> Yes it's towards the right direction. But it is 32bit only if i understand
+> correctly, and it basically is a memory access to fixed/hardcoded  MEMORY
+> address (0x80000001). to pick the veondor id and machine info.
 
+It's true that I've mostly been using the module on 32-bit virtual
+machines, so it hasn't really been tested elsewhere.  However, I'm not
+sure I understand what you mean by the hard-coded memory address.  The
+first function grub_smbios_locate_eps searches for the SMBIOS entry
+point structure as described in the spec.  The table entries are then
+read at the table address found in the EPS, not a hard-coded location.
 
-On 18.07.2013 17:35, Andrey Borzenkov wrote:
-> I guess further discussion should be really moved to grub-devel
->
-> В Thu, 18 Jul 2013 12:39:44 +0200
-> Holger Goetz <holgerg@hgsys.de> пишет:
->
->> On 17.07.2013 16:31, Andrey Borzenkov wrote:
->>> On Wed, Jul 17, 2013 at 3:19 PM, Holger Goetz<holgerg@hgsys.de>  wrote:
->>>> Hello all,
->>>>
->>>> i've started to use grub.efi as boot loader for UEFI based systems and am
->>>> getting slowly familiar w/ grub2.Now i've come across a problem w/ assigning
->>>> individual boot configurations to target system identification.
->>>> The BIOS line of systems gets booted through pxelinux and get their PXE
->>>> configuration through files w/ names based on the individual UUID of the
->>>> system.
->>>> The same should be possible for UEFI booted systems, but i couldn't find a
->>>> way to get hold of the system-UUID yet. The MAC addresse(s) is/are not
->>>> available and possibly have changed since the definition of the
->>>> configuration, so even the lately introduced net_default_mac variable
->>>> doesn't work here. Having the UUID as unique system identifyer across NICs
->>>> which can be changed would be of big help.
->>>>
->>>> Any pointer/help would be greatly appreciated.
->>>>
->>> So, you need to fetch system GUID used by PXE, right? To be honest, I
->>> do not even know how (if it is possible at all) to obtain it. The only
->>> words about PXE GUID in EFI allow to switch between using GUID and MAC
->>> for client identification, but that's all:
->>>
->>> ===
->>> SendGUIDThis field is used to change the Client Hardware Address
->>> (chaddr) field in the DHCP and Discovery packets. Set to TRUE to send
->>> the SystemGuid (if one is available).
->>> ===
->>>
->>> Do you know how to get this information?
->>>
->>>
->> Hi Andrey,
->>
->> the system UUID is part of the SMBIOS structure which can be searched
->> between 0xf000 and 0x100000 in memory. It has a signature string "_SM_".
->> With in the SMBIOS table (memory block)  the table type 1 identifys the
->> UUID table and it contains a 16byte binary number which typically is
->> returned in a form like 00112233-4455-6677-8899-AABBCCDDEEFF. See the
->> SMBIOS specs here: http://www.dmtf.org/standards/smbios.
->>
->
-> David Michael posted patch to grub-devel which provides access to SM
-> BIOS information. You may be interested in checking to which extent it
-> could be used in your case. Thread title is
->
-> [PATCH/RFC] cpuid.c: Provide CPU model information
->
->> Also in the spec is some discussions around byte swappig parts of the
->> uuid, for consistency probably a byte by byte representation as a string
->> would be best.
->>
->> One implementation can be found in eg. syslinux's core/dmi.c - including
->> a rudimentary validation check.
->> Other implementations under Linux (eg. dmidecode) often take
->> /proc/efi/systab or /sys/firmware/efi/systab as starting points to the
->> SMBIOS structure, but that's obviously not available at the time grub
->> starts ;-)
->>
-> I'm still not sure what exactly you need. There are three steps in
-> booting grub2 over network
->
-> 1. Firmware loads core.img using PXE. At this point it may provide MAC
-> or GUID as client identification
->
-> 2. core.img loads normal.mod which loads grub.cfg. This is done using
-> location hardcoded in core.img.
->
-> 3. Finally grub.cfg loads other files, loads OS kernel and executes it.
-> It is using whatever features and commands grub2 provides and may
-> decide location dynamically.
->
-> Now, at which step exactly you need to know and use system GUID from SM
-> BIOS?
->
-> _______________________________________________
-> Help-grub mailing list
-> Help-grub@gnu.org
-> https://lists.gnu.org/mailman/listinfo/help-grub
+> I have only 64bit - UEFI here - therefore the approach w/ first searching
+> the SMBIOS infoblock in memory is probably required. And then properly walk
+> through the info-tables/blocks to get to the UUID entry. It doesn'T need to
+> be a fixed info to be retrieved from the SMBIOS memory - maybe a generic
+> function to query/search a specific entry and return that to be assigned to
+> a variable would be more flexible.
 
-Hi Andrey,
+The module's command-line interface does use a (dumb) query/search
+method.  You can specify the desired entry's type and/or handle and
+the data to retrieve from it.  For example the following command
+prints the machine name (i.e. the string at offset 5 in an entry with
+type 1).
 
-i've checked David Michel's patch.
-Yes it's towards the right direction. But it is 32bit only if i 
-understand correctly, and it basically is a memory access to 
-fixed/hardcoded  MEMORY address (0x80000001). to pick the veondor id and 
-machine info.
-I have only 64bit - UEFI here - therefore the approach w/ first 
-searching the SMBIOS infoblock in memory is probably required. And then 
-properly walk through the info-tables/blocks to get to the UUID entry. 
-It doesn'T need to be a fixed info to be retrieved from the SMBIOS 
-memory - maybe a generic function to query/search a specific entry and 
-return that to be assigned to a variable would be more flexible.
+        smbios -t 1 -s 5
 
-You asked where exactly the uuid is needed - let me explain:
-At stage 3 of your list aabove - where the default grub.cfg is 
-interpreted. There a target machine specific grub.cfg file needs to be 
-found on the tftpserver which carries different OS (Linux / Windows) and 
-different (kernel) parameters on a per machine basis. This target 
-specific grub.cfg file is named after the System UUID of the target. 
-UUID is used as it's not known which NIC (so it's MAC) will be used to 
-connect to the network, but it's UUID is. Having the UUID the matching 
-cfg would be loaded from the tftpserver.
+I think you may have found the first patch I sent in that old thread,
+which was for different functionality.  The SMBIOS module can be
+downloaded from the list archive[1].
 
-Thanks,
-Holger
+Unfortunately it doesn't have any convenient functions to output a
+usable UUID.  It shouldn't take much to add one: the variable "entry"
+in the "main" function is a pointer to the matched entry, so entry[8]
+through entry[23] is the UUID in a call "smbios -t 1 ...".  I've
+verified these bytes correspond to dmidecode output on my physical
+hardware with the following.
 
+        for i in 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23
+        do smbios -t 1 -b $i
+        done
 
+If the module isn't salvageable on UEFI, maybe I can send out an
+updated version whenever I upgrade to such a system.
 
+Thanks.
 
+David
 
+[1] https://lists.gnu.org/archive/html/grub-devel/2013-04/binx8am8MvVSh.bin
 
