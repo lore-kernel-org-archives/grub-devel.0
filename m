@@ -1,57 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1V0frm-0006zb-Q8
-	for mharc-grub-devel@gnu.org; Sat, 20 Jul 2013 18:43:06 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:53602)
+	id 1V0fwr-0007tw-FG
+	for mharc-grub-devel@gnu.org; Sat, 20 Jul 2013 18:48:21 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:54623)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <j.e.vasquez.v@gmail.com>) id 1V0frk-0006zN-EC
-	for grub-devel@gnu.org; Sat, 20 Jul 2013 18:43:05 -0400
+	(envelope-from <phcoder@gmail.com>) id 1V0fwn-0007sC-Q7
+	for grub-devel@gnu.org; Sat, 20 Jul 2013 18:48:19 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <j.e.vasquez.v@gmail.com>) id 1V0frj-0004UZ-Ff
-	for grub-devel@gnu.org; Sat, 20 Jul 2013 18:43:04 -0400
-Received: from mail-vc0-x22c.google.com ([2607:f8b0:400c:c03::22c]:48069)
+	(envelope-from <phcoder@gmail.com>) id 1V0fwn-0005wZ-13
+	for grub-devel@gnu.org; Sat, 20 Jul 2013 18:48:17 -0400
+Received: from mail-ea0-x230.google.com ([2a00:1450:4013:c01::230]:55622)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <j.e.vasquez.v@gmail.com>) id 1V0frj-0004UV-C1
-	for grub-devel@gnu.org; Sat, 20 Jul 2013 18:43:03 -0400
-Received: by mail-vc0-f172.google.com with SMTP id m17so2304115vca.3
-	for <grub-devel@gnu.org>; Sat, 20 Jul 2013 15:43:02 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1V0fwm-0005wU-RF
+	for grub-devel@gnu.org; Sat, 20 Jul 2013 18:48:16 -0400
+Received: by mail-ea0-f176.google.com with SMTP id z15so3066708ead.35
+	for <grub-devel@gnu.org>; Sat, 20 Jul 2013 15:48:15 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	bh=GpZLMb4xDnU6swacoSGLpyX9RQ2cDgUlHjynlH3w7wM=;
-	b=dYDeBb45wyiyfVEcWHFihzNKwBwXGTbYz/a+bLmZxXFSm/DLaxpSIGWRjBkbtoM91J
-	qAbV1KdfzzybN4c1i1dMfbQJEpAlgSzNyW6tF9UnJyQ9tc7X63Vb2saH6ZgDkbMoEAPo
-	W686eqWzLwKSyu+a/9fYOJnjpIYesnuM3r8hWTesWOuDKKrNm6k1SL8pcExVSNJ/f4UT
-	YOuuZ14lhMB1bwwxcyWZ0zYe1+dJTbGwbKz6AaaVL5Q95WO/ec2Cava9qAa9GN+XEEZg
-	q93zuyXSedc8reKnpjM3F5NyjWx7kSWpnU9gdUYdS1/GssGtCtdRxyXFttUpy3ozKU0c
-	D+KQ==
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	bh=3px+89N9aZiBUpfXN/vhUx0PRhknGH5Cm721pSjF0Do=;
+	b=r3+3KQihzDXN7cWdb9fLhroekn2ioA1Y+udhkuee1quPtmUwpcD+hiK9WUCnDQVlht
+	qPRGWD5oVIr+C+/zEkNjK1hAfdB3NdgFOK6V46MZ/xEpNZkNBqLbQ1S3Lg7+yWUXXMo4
+	pFvYnBYcvkZT8xMtS6mqIEC45I3nIfmr2DF6WZ7/+meMmsR3696zWullXSm2GfEh6zFm
+	5d4H/rnZrOTaMArVb15FFaOzwBDJf8FG4AIJpcXdLBMr+mMzA5BEap57C0nLGw1/majD
+	GK6k7fJfNAKh+QuB++QddG6my1DM4CvQSC1CeJM193AG1NlqnZdPVLRuNidaWOiMC1vs
+	u5/w==
+X-Received: by 10.14.184.4 with SMTP id r4mr21407730eem.100.1374360495568;
+	Sat, 20 Jul 2013 15:48:15 -0700 (PDT)
+Received: from [192.168.1.113] (31-249.1-85.cust.bluewin.ch. [85.1.249.31])
+	by mx.google.com with ESMTPSA id
+	l42sm38532337eeo.14.2013.07.20.15.48.14 for <grub-devel@gnu.org>
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Sat, 20 Jul 2013 15:48:14 -0700 (PDT)
+Message-ID: <51E9AADB.2090603@gmail.com>
+Date: Fri, 19 Jul 2013 23:08:43 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:17.0) Gecko/20130630 Icedove/17.0.7
 MIME-Version: 1.0
-X-Received: by 10.221.64.18 with SMTP id xg18mr7640798vcb.57.1374360182627;
-	Sat, 20 Jul 2013 15:43:02 -0700 (PDT)
-Received: by 10.220.163.70 with HTTP; Sat, 20 Jul 2013 15:43:02 -0700 (PDT)
-In-Reply-To: <51EB078D.3070303@volny.cz>
-References: <CALUrRGf91+tjCd99Vo=900=7JStbEaOqmGsF7babf-C_f3=zvg@mail.gmail.com>
-	<508D6906.5000100@gmail.com>
-	<CALUrRGdndtiR60Sut5yHn20v90UOkeUOgK59vOQPStfCsgTnew@mail.gmail.com>
-	<1351547244.2511.11.camel@king.jenpiliny.cz>
-	<CALUrRGd9Z8B+xka5-9b5bpLMEf7ymYyUHb13=wqGw681hzbFYA@mail.gmail.com>
-	<1351628069.2535.33.camel@king.jenpiliny.cz>
-	<CALUrRGcU=ou9DnYMcaxnHjWLGgxMHBBPZbFhwiTut8-4mFeEjQ@mail.gmail.com>
-	<51E00C7F.6080700@gmail.com> <51E45E19.6080401@volny.cz>
-	<51E59E32.4080608@volny.cz> <51E59EFE.6080301@volny.cz>
-	<51E81366.10804@volny.cz>
-	<CALUrRGcBdVTyi6Ppo2sOsE8kCAVCNiHNABqrS5SewBqr6uTBBg@mail.gmail.com>
-	<51EB078D.3070303@volny.cz>
-Date: Sat, 20 Jul 2013 16:43:02 -0600
-Message-ID: <CALUrRGeeL2VCjZW+oPBjA3KKzoBHp2LKNpm55rxOU-y2tfDG4Q@mail.gmail.com>
-Subject: Re: [PATCH] Re: [grub-devel] loongson-2f mini-pc (fuloong) elf image
-	generation.
-From: Javier Vasquez <j.e.vasquez.v@gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Subject: Re: Obtaining the UUID of the system for a PXE boot
+References: <51E67DC2.1090609@hgsys.de>
+	<CAA91j0XETaDEh16K0WJ3p5hNxxVXWk-PDBh2Gp-TYq6UjvRetw@mail.gmail.com>
+	<51E7C5F0.5000308@hgsys.de> <20130718193501.629d9c69@opensuse.site>
+	<51E94C37.4030300@hgsys.de>
+	<CAEvUa7mkRNuRMTk3=eN63w1sxAm4K2BE3qFGT1Frmj233p3rWg@mail.gmail.com>
+In-Reply-To: <CAEvUa7mkRNuRMTk3=eN63w1sxAm4K2BE3qFGT1Frmj233p3rWg@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2607:f8b0:400c:c03::22c
+X-Received-From: 2a00:1450:4013:c01::230
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -64,23 +63,10 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 20 Jul 2013 22:43:05 -0000
+X-List-Received-Date: Sat, 20 Jul 2013 22:48:19 -0000
 
-On 7/20/13, Ale=C5=A1 Nesrsta <starous@volny.cz> wrote:
->
-> Hm, it's pity. So, there is at least one additional bug somewhere... :-(
->
-> ...
-> Could You test if Your keyboard will work on fuloong when You use only
-> OHCI module (don't include/load EHCI module in GRUB)?
-> (EHCI module is not needed for USB keyboard in the case when keyboard is
-> connected to root port - and it is Your case, according to Your lsusb
-> output.)
 
-It doesn't work either, :-(
-
-Thanks,
-
---=20
-Javier.
+> If the module isn't salvageable on UEFI, maybe I can send out an
+> updated version whenever I upgrade to such a system.
+Change to retrieve SMBIOS on EFI is minor. See ACPI for comparison.
 
