@@ -1,44 +1,45 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1V0gbB-0004VW-EB
-	for mharc-grub-devel@gnu.org; Sat, 20 Jul 2013 19:30:01 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:35153)
+	id 1V0kpz-0000vv-6D
+	for mharc-grub-devel@gnu.org; Sun, 21 Jul 2013 00:01:35 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:41734)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <calestyo@scientia.net>) id 1V0gb9-0004So-SO
-	for grub-devel@gnu.org; Sat, 20 Jul 2013 19:30:00 -0400
+	(envelope-from <calestyo@scientia.net>) id 1V0eot-0001li-0y
+	for grub-devel@gnu.org; Sat, 20 Jul 2013 17:36:03 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <calestyo@scientia.net>) id 1V0gb8-0000l4-T3
-	for grub-devel@gnu.org; Sat, 20 Jul 2013 19:29:59 -0400
-Received: from mailgw02.dd24.net ([193.46.215.43]:49493)
+	(envelope-from <calestyo@scientia.net>) id 1V0eos-0002dh-0p
+	for grub-devel@gnu.org; Sat, 20 Jul 2013 17:36:02 -0400
+Received: from mailgw01.dd24.net ([193.46.215.41]:41732)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <calestyo@scientia.net>) id 1V0gb8-0000l0-Jl
-	for grub-devel@gnu.org; Sat, 20 Jul 2013 19:29:58 -0400
-Received: from localhost (amavis02.dd24.net [192.168.1.113])
-	by mailgw02.dd24.net (Postfix) with ESMTP id 8A95E35681D
-	for <grub-devel@gnu.org>; Sat, 20 Jul 2013 23:29:57 +0000 (GMT)
+	(envelope-from <calestyo@scientia.net>) id 1V0eor-0002db-OX
+	for grub-devel@gnu.org; Sat, 20 Jul 2013 17:36:01 -0400
+Received: from localhost (amavis01.dd24.net [192.168.1.111])
+	by mailgw01.dd24.net (Postfix) with ESMTP id DF8067CC185
+	for <grub-devel@gnu.org>; Sat, 20 Jul 2013 21:35:59 +0000 (GMT)
 X-Virus-Scanned: domaindiscount24.com mail filter gateway
-Received: from mailgw02.dd24.net ([192.168.1.197])
-	by localhost (amavis02.dd24.net [192.168.1.106]) (amavisd-new,
-	port 10197) with ESMTP id ZX5fgIy-QX8K for <grub-devel@gnu.org>;
-	Sat, 20 Jul 2013 23:29:52 +0000 (GMT)
+Received: from mailgw01.dd24.net ([192.168.1.191])
+	by localhost (amavis01.dd24.net [192.168.1.105]) (amavisd-new,
+	port 10191) with ESMTP id 88GGc3Uet5aY for <grub-devel@gnu.org>;
+	Sat, 20 Jul 2013 21:35:54 +0000 (GMT)
 Received: from [192.168.0.101] (ppp-93-104-16-20.dynamic.mnet-online.de
 	[93.104.16.20])
 	(using TLSv1 with cipher DHE-RSA-CAMELLIA256-SHA (256/256 bits))
 	(No client certificate requested)
-	by mailgw02.dd24.net (Postfix) with ESMTPSA id 36C333567AF
-	for <grub-devel@gnu.org>; Sat, 20 Jul 2013 23:29:52 +0000 (GMT)
-Subject: GRUB should register a namespace at the EFI System Partition
+	by mailgw01.dd24.net (Postfix) with ESMTPSA id 66F587CC184
+	for <grub-devel@gnu.org>; Sat, 20 Jul 2013 21:35:54 +0000 (GMT)
+Subject: Debian should register a namespace at the EFI System Partition
 	Subdirectory Registry
 From: Christoph Anton Mitterer <calestyo@scientia.net>
 To: grub-devel@gnu.org
 Content-Type: multipart/signed; micalg="sha1";
 	protocol="application/x-pkcs7-signature";
-	boundary="=-G1v/n3HzywygJjU0PbH0"
-Date: Sun, 21 Jul 2013 01:29:51 +0200
-Message-ID: <1374362991.5384.9.camel@fermat.scientia.net>
+	boundary="=-qDBRLl3Aqe5CQTCoReAa"
+Date: Sat, 20 Jul 2013 23:35:52 +0200
+Message-ID: <1374356152.5384.6.camel@fermat.scientia.net>
 Mime-Version: 1.0
 X-Mailer: Evolution 2.32.3 
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
-X-Received-From: 193.46.215.43
+X-Received-From: 193.46.215.41
+X-Mailman-Approved-At: Sun, 21 Jul 2013 00:01:33 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -51,10 +52,10 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 20 Jul 2013 23:30:00 -0000
+X-List-Received-Date: Sat, 20 Jul 2013 21:36:04 -0000
 
 
---=-G1v/n3HzywygJjU0PbH0
+--=-qDBRLl3Aqe5CQTCoReAa
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
@@ -65,6 +66,8 @@ voluntary), that GRUB registers it's
 name at the "EFI System Partition Subdirectory Registry":
 http://www.uefi.org/specs/esp_registry
 
+
+
 I guess that probably needs to be done by some officially authorised
 GRUB person...
 
@@ -73,8 +76,7 @@ GRUB person...
 Cheers,
 Chris.
 
-
---=-G1v/n3HzywygJjU0PbH0
+--=-qDBRLl3Aqe5CQTCoReAa
 Content-Type: application/x-pkcs7-signature; name="smime.p7s"
 Content-Disposition: attachment; filename="smime.p7s"
 Content-Transfer-Encoding: base64
@@ -159,18 +161,18 @@ duOhWVf3cbLEbhRcbW1BZt8bk7HUAMPuy888PSGAqV9jZfzd4F+k9CvwhXFB1Gcl+xqxl67WmYIT
 QdJupRuZJ4DnC6moADGCAr0wggK5AgEBMFswVDEUMBIGA1UEChMLQ0FjZXJ0IEluYy4xHjAcBgNV
 BAsTFWh0dHA6Ly93d3cuQ0FjZXJ0Lm9yZzEcMBoGA1UEAxMTQ0FjZXJ0IENsYXNzIDMgUm9vdAID
 AQGCMAkGBSsOAwIaBQCgggE3MBgGCSqGSIb3DQEJAzELBgkqhkiG9w0BBwEwHAYJKoZIhvcNAQkF
-MQ8XDTEzMDcyMDIzMjk1MVowIwYJKoZIhvcNAQkEMRYEFA6B9jCLNX5aYdTjLDYWZRV974psMGoG
+MQ8XDTEzMDcyMDIxMzU1MlowIwYJKoZIhvcNAQkEMRYEFMLQlwf89r9dfnZMna4F8J0RrM9bMGoG
 CSsGAQQBgjcQBDFdMFswVDEUMBIGA1UEChMLQ0FjZXJ0IEluYy4xHjAcBgNVBAsTFWh0dHA6Ly93
 d3cuQ0FjZXJ0Lm9yZzEcMBoGA1UEAxMTQ0FjZXJ0IENsYXNzIDMgUm9vdAIDAQGCMGwGCyqGSIb3
 DQEJEAILMV2gWzBUMRQwEgYDVQQKEwtDQWNlcnQgSW5jLjEeMBwGA1UECxMVaHR0cDovL3d3dy5D
 QWNlcnQub3JnMRwwGgYDVQQDExNDQWNlcnQgQ2xhc3MgMyBSb290AgMBAYIwDQYJKoZIhvcNAQEB
-BQAEggEAEJkuehn4GX+Ju6Mp+kTTg8x+V2IxLlGlvtU6KxkqwyMQ6zm3uSXZk6jgcErZ+2/MMpSo
-+Lia5ZMaqWMAjJjboCEFGRmCmXbtTzIL5do1tNZd3pvwMPIFHQYJs1BXkTHahoj/e0FaxEl18Vd+
-NJgIB/swyBOd6o2Xlp1K6xvR6HEcfKx1H3TXyUJeLMwXPGceTEnPQrST8He4qqO8cI+32GIwFWm7
-Po/gQiFTYnLrTQJ8Mgo5Oi+Eja5eE+flt9NEMJtOUAVFMF1jiNmy6qY7g2eyuwL9393EfRd6YG34
-uCigYp2CRErhtpeAGzMZ7oTGhN+LECC96aDbB4OG3JqHzAAAAAAAAA==
+BQAEggEAVDDSbfNCCPfdSdndRGwNUisI+7h8nlEYlCH/HhK7xzJh7ilM7SZQRhKQi46RnobRMOT7
+X9xV3jmc2B2/H9vX8UzhdJvR1ROeb1JVrmZ+PPf+gUrpKo9BWWmHfbAB4fShDspTVGPkwFJ49H/t
+OexgQ02eu1emAtJX7yZxgKW4mn39IVTZ7Bk0jcIVNdv7+RT1t4lStRO6X8ewYNQ7NC3J1HKqx1s3
+T+m7ZUTdABpGGOkOhm581FRf0ePeycyUqCjA3Ko/LLvJUPnYbI9UGVKT9E5+qnWqjsIT0awJ1+5M
+Sfhx/wohIUmYFI0QOpM/GIHQjbLYgvqwwTGbD1LjQhHevwAAAAAAAA==
 
 
---=-G1v/n3HzywygJjU0PbH0--
+--=-qDBRLl3Aqe5CQTCoReAa--
 
 
