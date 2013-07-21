@@ -1,47 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1V0uPu-0004xE-Ba
-	for mharc-grub-devel@gnu.org; Sun, 21 Jul 2013 10:15:18 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:39549)
+	id 1V0vZO-0007Pa-GT
+	for mharc-grub-devel@gnu.org; Sun, 21 Jul 2013 11:29:10 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:56657)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1V0uPr-0004wh-Bq
-	for grub-devel@gnu.org; Sun, 21 Jul 2013 10:15:16 -0400
+	(envelope-from <starous@volny.cz>) id 1V0vZL-0007OV-Qs
+	for grub-devel@gnu.org; Sun, 21 Jul 2013 11:29:09 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1V0uPq-0007c5-Ia
-	for grub-devel@gnu.org; Sun, 21 Jul 2013 10:15:15 -0400
-Received: from mail-lb0-x230.google.com ([2a00:1450:4010:c04::230]:59514)
+	(envelope-from <starous@volny.cz>) id 1V0vZJ-0005ED-WE
+	for grub-devel@gnu.org; Sun, 21 Jul 2013 11:29:07 -0400
+Received: from smtp.volny.cz ([2001:4de8:71c:62::33]:52885)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1V0uPq-0007bu-CI
-	for grub-devel@gnu.org; Sun, 21 Jul 2013 10:15:14 -0400
-Received: by mail-lb0-f176.google.com with SMTP id z5so4514610lbh.7
-	for <grub-devel@gnu.org>; Sun, 21 Jul 2013 07:15:12 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=from:to:subject:date:message-id:x-mailer:in-reply-to:references;
-	bh=GW65e0YKctSDcPzVjY5YJ2CkydJI5tD00+58gKBsz1g=;
-	b=mqu7QAGdVT1OUSEPQpmFTk8xvXE1oHar3y7tRSYhHZ0PZW1YlmyH5FhS7xwlyBq9Rg
-	E/coYB77kRNqUrmNEOoNVSBm6my7/24LwuIJqIUe0aDCISfudZ1/+CgOMRHp2dJcLqcK
-	4sdvgul/avs8IaSH7fIUblgH0cYIc8wy/T1gGdvEicnfCJg7cnkiunDp5mEJfMGdMmEp
-	RSOXhBG9FPBg0Veqy1ahDsiMlhLeUdrL96y3TlByz0dmPaSySJathBBmUb+M03fhmmpa
-	aFTre6gWxwjX75reuFvj6a86Y9ZSeVeSeX2ffMlEF9JR0PlpD4OlNvBrqlaJoclmYjDp
-	mMxQ==
-X-Received: by 10.152.44.197 with SMTP id g5mr10599977lam.0.1374416112868;
-	Sun, 21 Jul 2013 07:15:12 -0700 (PDT)
-Received: from localhost.localdomain (ppp79-139-160-84.pppoe.spdop.ru.
-	[79.139.160.84])
-	by mx.google.com with ESMTPSA id 8sm9311873lbq.4.2013.07.21.07.15.11
-	for <grub-devel@gnu.org>
-	(version=TLSv1.2 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Sun, 21 Jul 2013 07:15:12 -0700 (PDT)
-From: Andrey Borzenkov <arvidjaar@gmail.com>
-To: grub-devel@gnu.org
-Subject: [PATCH] remove Makefile.libfdt.def from EXTRA_DIST
-Date: Sun, 21 Jul 2013 18:15:06 +0400
-Message-Id: <1374416106-31741-1-git-send-email-arvidjaar@gmail.com>
-X-Mailer: git-send-email 1.8.1.4
-In-Reply-To: <51EBE459.7070808@gmail.com>
-References: <51EBE459.7070808@gmail.com>
+	(envelope-from <starous@volny.cz>) id 1V0vZJ-0005DQ-PY
+	for grub-devel@gnu.org; Sun, 21 Jul 2013 11:29:05 -0400
+Received: from [192.168.6.11] (unknown [193.86.90.90])
+	(using TLSv1 with cipher DHE-RSA-CAMELLIA256-SHA (256/256 bits))
+	(No client certificate requested)
+	(Authenticated sender: starous@volny.cz)
+	by smtp.volny.cz (Postfix) with ESMTPSA id 476D7260A78
+	for <grub-devel@gnu.org>; Sun, 21 Jul 2013 17:29:03 +0200 (CEST)
+Message-ID: <51EBFE3F.2020509@volny.cz>
+Date: Sun, 21 Jul 2013 17:29:03 +0200
+From: =?UTF-8?B?QWxlxaEgTmVzcnN0YQ==?= <starous@volny.cz>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:17.0) Gecko/20130625 Thunderbird/17.0.7
+MIME-Version: 1.0
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH] Re: [grub-devel] loongson-2f mini-pc (fuloong) elf image
+	generation.
+References: <CALUrRGf91+tjCd99Vo=900=7JStbEaOqmGsF7babf-C_f3=zvg@mail.gmail.com>
+	<508D6906.5000100@gmail.com>
+	<CALUrRGdndtiR60Sut5yHn20v90UOkeUOgK59vOQPStfCsgTnew@mail.gmail.com>
+	<1351547244.2511.11.camel@king.jenpiliny.cz>
+	<CALUrRGd9Z8B+xka5-9b5bpLMEf7ymYyUHb13=wqGw681hzbFYA@mail.gmail.com>
+	<1351628069.2535.33.camel@king.jenpiliny.cz>
+	<CALUrRGcU=ou9DnYMcaxnHjWLGgxMHBBPZbFhwiTut8-4mFeEjQ@mail.gmail.com>
+	<51E00C7F.6080700@gmail.com> <51E45E19.6080401@volny.cz>
+	<51E59E32.4080608@volny.cz> <51E59EFE.6080301@volny.cz>
+	<51E81366.10804@volny.cz>
+	<CALUrRGcBdVTyi6Ppo2sOsE8kCAVCNiHNABqrS5SewBqr6uTBBg@mail.gmail.com>
+	<51EB078D.3070303@volny.cz>
+	<CALUrRGeeL2VCjZW+oPBjA3KKzoBHp2LKNpm55rxOU-y2tfDG4Q@mail.gmail.com>
+In-Reply-To: <CALUrRGeeL2VCjZW+oPBjA3KKzoBHp2LKNpm55rxOU-y2tfDG4Q@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c04::230
+X-Received-From: 2001:4de8:71c:62::33
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -54,46 +58,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 21 Jul 2013 14:15:16 -0000
+X-List-Received-Date: Sun, 21 Jul 2013 15:29:09 -0000
 
-libfdt was removed in phcoder@gmail.com-20130517115847-6gr15337m1ge8zh3
-Makefile.libfdt.def was missed from cleanup.
 
-Also remove libfdt related entries from .bzrignore as suggested by
-Francesco Lavra.
+>> Hm, it's pity. So, there is at least one additional bug somewhere... :-(
+>>
+>> ...
+>> Could You test if Your keyboard will work on fuloong when You use only
+>> OHCI module (don't include/load EHCI module in GRUB)?
+>> (EHCI module is not needed for USB keyboard in the case when keyboard is
+>> connected to root port - and it is Your case, according to Your lsusb
+>> output.)
+>
+> It doesn't work either, :-(
 
-Signed-off-by: Andrey Borzenkov <arvidjaar@gmail.com>
+Hm.
+Could You make following additional test?
 
----
- .bzrignore               | 2 --
- conf/Makefile.extra-dist | 1 -
- 2 files changed, 3 deletions(-)
+1.
+Use the image with OHCI only module as in last OHCI-only test.
 
-diff --git a/.bzrignore b/.bzrignore
-index d4e3d2d..40c2065 100644
---- a/.bzrignore
-+++ b/.bzrignore
-@@ -206,8 +206,6 @@ po/*.gmo
- po/LINGUAS
- include/grub/gcrypt/gcrypt.h
- include/grub/gcrypt/g10lib.h
--grub-core/lib/dtc-grub
--grub-core/Makefile.libfdt.def
- po/POTFILES.in
- po/POTFILES-shell.in
- grub-glue-efi
-diff --git a/conf/Makefile.extra-dist b/conf/Makefile.extra-dist
-index ac5b90a..a76083b 100644
---- a/conf/Makefile.extra-dist
-+++ b/conf/Makefile.extra-dist
-@@ -18,7 +18,6 @@ EXTRA_DIST += conf/i386-pc-cygwin-img-ld.sc
- 
- EXTRA_DIST += grub-core/Makefile.core.def
- EXTRA_DIST += grub-core/Makefile.gcry.def
--EXTRA_DIST += grub-core/Makefile.libfdt.def
- 
- EXTRA_DIST += grub-core/genmoddep.awk
- EXTRA_DIST += grub-core/genmod.sh.in
--- 
-tg: (af5fa18..) u/libfdt (depends on: master)
+2.
+Modify grub.cfg in this way:
+Add "ls" command immediately after "insmod ohci", i.e.
+...
+insmod ohci
+ls
+...
+
+3.
+Switch off the PC.
+Connect to some USB port some working USB disk (e.g. any flash disk with 
+one partition with some filesystem).
+
+4.
+Boot the PC. During boot check this:
+- If USB disk blinks when ls command is issued (i.e. if USB disk is 
+accessed by GRUB).
+- If ls command output contains somewhere at least "usb(0)" or "usb(0) 
+usb(0,msdos1)" or whatever similar.
+
+5.
+Send the result to us. :-)
+
+BR,
+Ales
 
