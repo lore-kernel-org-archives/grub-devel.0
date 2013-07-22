@@ -1,42 +1,60 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1V1GAa-0000fq-Kx
-	for mharc-grub-devel@gnu.org; Mon, 22 Jul 2013 09:28:56 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:38143)
-	by lists.gnu.org with esmtp (Exim 4.71) (envelope-from <eyak@wp.pl>)
-	id 1V1GAR-0000Yx-4S
-	for grub-devel@gnu.org; Mon, 22 Jul 2013 09:28:55 -0400
+	id 1V1McV-0001c1-Cc
+	for mharc-grub-devel@gnu.org; Mon, 22 Jul 2013 16:22:11 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:56839)
+	by lists.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <starous@volny.cz>) id 1V1McN-0001Rt-H6
+	for grub-devel@gnu.org; Mon, 22 Jul 2013 16:22:09 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <eyak@wp.pl>) id 1V1GAM-0003co-HO
-	for grub-devel@gnu.org; Mon, 22 Jul 2013 09:28:47 -0400
-Received: from mx4.wp.pl ([212.77.101.8]:17362)
-	by eggs.gnu.org with esmtp (Exim 4.71) (envelope-from <eyak@wp.pl>)
-	id 1V1GAM-0003cK-5x
-	for grub-devel@gnu.org; Mon, 22 Jul 2013 09:28:42 -0400
-Received: (wp-smtpd smtp.wp.pl 19014 invoked from network);
-	22 Jul 2013 15:28:39 +0200
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wp.pl; s=1024a;
-	t=1374499719; bh=EBYnImgcZXABNGR5+yfEVvNfr90qDrTUMcDZ/8qh8PM=;
-	h=From:To:Subject;
-	b=nsLeyRoVyxIZqhf3b57335DBpblS9BtRlZJ9n6atybrqtwoUr/l8nbSzjmVOehNgF
-	7DVt8w1We/NeAldRaSed0oYzgf5HL8U4BrzWeEpYrorIqQ7qkTQoaONnUt9nTMjf3W
-	rw/vuy4iu1cljHbIAWl9twCj8x1XF2y6ON6KYEqY=
-Received: from mail.kontron.pl (eyak@[217.153.153.212])
-	(envelope-sender <eyak@wp.pl>) by smtp.wp.pl (WP-SMTPD) with SMTP
-	for <grub-devel@gnu.org>; 22 Jul 2013 15:28:39 +0200
-Message-ID: <51ED3387.6060901@wp.pl>
-Date: Mon, 22 Jul 2013 15:28:39 +0200
-From: Pawel Wojtalczyk <eyak@wp.pl>
+	(envelope-from <starous@volny.cz>) id 1V1McJ-0000dG-LY
+	for grub-devel@gnu.org; Mon, 22 Jul 2013 16:22:03 -0400
+Received: from smtpout.volny.cz ([62.44.29.26]:36086)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <starous@volny.cz>) id 1V1MVN-0006Gx-Tn
+	for grub-devel@gnu.org; Mon, 22 Jul 2013 16:14:50 -0400
+Received: from webm2.volny.internal (webm2.volny.internal [172.20.100.65])
+	by smtpout.volny.cz (Postfix) with ESMTP id DBBB11E0510
+	for <grub-devel@gnu.org>; Mon, 22 Jul 2013 22:14:41 +0200 (CEST)
+Received: by webm2.volny.internal (Postfix, from userid 48)
+	id D94E2100C6D; Mon, 22 Jul 2013 22:14:41 +0200 (CEST)
+Received: from 80.121.171.238 (80.121.171.238 [80.121.171.238])
+	by mail.volny.cz (mail.volny.cz [172.20.100.65]) with HTTP;
+	Mon, 22 Jul 2013 22:14:41 +0200 (CEST)
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Subject: Re: Problem with loading 64-bit ELF image with multiboot2
-References: <51ED1B81.8000509@wp.pl> <51ED2570.3040107@gmail.com>
-In-Reply-To: <51ED2570.3040107@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-WP-AV: skaner antywirusowy poczty Wirtualnej Polski S. A.
-X-WP-SPAM: NO 0000000 [wXM0]                               
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 212.77.101.8
+Subject: =?iso-8859-2?Q?Re:_[PATCH]_Re:_[grub-devel]_loongson-2f_mini-pc_=28fuloong=29_elf_image_generation.?=
+From: starous@volny.cz
+X-Originating-Account: starous/volny.cz
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Date: Mon, 22 Jul 2013 22:14:41 +0200 (CEST)
+Message-ID: <754db81ef5b348866aa9285809d3889d@mail.volny.cz>
+X-Mailer: Volny.cz Webmail2 2.147
+X-Originating-Ip: 80.121.171.238
+X-Originating-Agent: Mozilla/5.0 (Windows NT 6.0;
+	rv:22.0) Gecko/20100101 Firefox/22.0
+X-Webmail2-Origin: starous/volny.cz [80.121.171.238]
+X-Originating-X-Forwarded-For: 80.121.171.238
+X-Priority: 3
+In-Reply-To: <CALUrRGfOaz=kOjmshpWqr3PJwFcrB5aB37Ewa426RtbsgjrOgw@mail.gmail.com>
+References: <CALUrRGf91+tjCd99Vo=900=7JStbEaOqmGsF7babf-C_f3=zvg@mail.gmail.com>
+	<508D6906.5000100@gmail.com>
+	<CALUrRGdndtiR60Sut5yHn20v90UOkeUOgK59vOQPStfCsgTnew@mail.gmail.com>
+	<1351547244.2511.11.camel@king.jenpiliny.cz>
+	<CALUrRGd9Z8B+xka5-9b5bpLMEf7ymYyUHb13=wqGw681hzbFYA@mail.gmail.com>
+	<1351628069.2535.33.camel@king.jenpiliny.cz>
+	<CALUrRGcU=ou9DnYMcaxnHjWLGgxMHBBPZbFhwiTut8-4mFeEjQ@mail.gmail.com>
+	<51E00C7F.6080700@gmail.com> <51E45E19.6080401@volny.cz>
+	<51E59E32.4080608@volny.cz> <51E59EFE.6080301@volny.cz>
+	<51E81366.10804@volny.cz>
+	<CALUrRGcBdVTyi6Ppo2sOsE8kCAVCNiHNABqrS5SewBqr6uTBBg@mail.gmail.com>
+	<51EB078D.3070303@volny.cz>
+	<CALUrRGeeL2VCjZW+oPBjA3KKzoBHp2LKNpm55rxOU-y2tfDG4Q@mail.gmail.com>
+	<51EBFE3F.2020509@volny.cz>
+	<CALUrRGfOaz=kOjmshpWqr3PJwFcrB5aB37Ewa426RtbsgjrOgw@mail.gmail.com>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 62.44.29.26
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -49,104 +67,53 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 22 Jul 2013 13:28:55 -0000
+X-List-Received-Date: Mon, 22 Jul 2013 20:22:09 -0000
 
-Hello Vladimir,
+Hi,
+thanks for the test(s).
 
-I just do not understand current implementation and would not discuss as 
-a bug, because you rejected this issue as a bug.
+It looks like there are two possible cases:
+- OHCI driver is not working on fuloong 2f
+- root hub events handling is still not correct on fuloong 2f
 
-But I see that you have modified the code to allow loading 64-bit ELFs 
-linked in high address and did not received the notification about it.
+Fortunately fuloong 2F has more or less classic serial interface so we probably can capture debug output from whole USB subsystem.
+Do You have some another PC which can capture debug output from Fuloong 2f via serial cable?
+If yes, we will contiue with tests at the end of week, currently I am busy.
 
-Thank you.
+BR,
+Ales
 
-Regards
-Pawel
-
-
-On 22.07.2013 14:28, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
-> On 22.07.2013 13:46, Pawel Wojtalczyk wrote:
->> Hello,
->>
->> I use x86 64-bit GRUB2 under EFI and would like to load 64-bit ELF
->> image. The image looks as following:
->>
-> Rather than bringing the issue once more time in a different place, 
-> look that this was already fixed in trunk.
->> $ objdump -h Image
->>
->> Image: file format elf64-x86-64
->>
->> Sections:
->> Idx Name Size VMA LMA File
->> off Algn
->> 0 .text 0019d870 ffffffff90008000 0000000010008000
->> 00000120 2**5
->> CONTENTS, ALLOC, LOAD, CODE
->> 1 .wrs_build_vars 00000150 ffffffff901a5870 00000000101a5870
->> 0019d990 2**0
->> CONTENTS, ALLOC, LOAD, READONLY, DATA
->> 2 .data 0000db50 ffffffff901a59c0 00000000101a59c0
->> 0019db00 2**6
->> CONTENTS, ALLOC, LOAD, DATA
->> 3 .bss 01016e40 ffffffff901b3520 00000000101b3520
->> 001ab660 2**5
->> ALLOC
->> $ objdump -f Image
->>
->> Image: file format elf64-x86-64
->> architecture: i386:x86-64, flags 0x00000012:
->> EXEC_P, HAS_SYMS
->> start address 0xffffffff90008000
->>
->> I tried to load it via GRUB2, but unfortunately it displays 'invalid
->> entry point for ELF64'. The problem is that for 64-bit ELF images the
->> multiboot_elfxx.c library still requires 32-bit virtual address:
->>
->> #ifdef MULTIBOOT_LOAD_ELF64
->> # if defined( __mips)
->> /* We still in 32-bit mode. */
->> if (ehdr->e_entry < 0xffffffff80000000ULL)
->> return grub_error (GRUB_ERR_BAD_OS, "invalid entry point for ELF64");
->> # else
->> /* We still in 32-bit mode. */
->> if (ehdr->e_entry > 0xffffffff)
->> return grub_error (GRUB_ERR_BAD_OS, "invalid entry point for ELF64");
->> # endif
->> #endif
->>
->> Could you tell me why this assumption is required? The virtual address
->> (e_entry is virtual following ELF specification) is related to the image
->> itself, how it setup MMU, not the loader (GRUB2). GRUB2 should check
->> only if the physical location of loaded image is in 32-bit physical 
->> memory.
->>
->> Besides if we skip thich e_entry check, the image is properly loaded,
->> because grub_multiboot_payload_eip is properly computed few lines below.
->>
->> grub_multiboot_payload_eip = (ehdr->e_entry - phdr(i)->p_vaddr)
->> + phdr(i)->p_paddr;
->>
->> Could you tell me why GRUB2 checks for 64-bit images this e_entry
->> virtual address (which can be everywhere in the 64-bit address space)
->> and requires it to be 32-bit address space only?
->>
->> Regards
->> Pawel Wojtalczyk
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> https://lists.gnu.org/mailman/listinfo/grub-devel
->>
->
->
+> | Hm.
+> | Could You make following additional test?
+> | ...
+> |
+> | 4.
+> | Boot the PC. During boot check this:
+> | - If USB disk blinks when ls command is issued (i.e. if USB disk is
+> | accessed by GRUB).
+> 
+> No, it doesn't.
+> 
+> | - If ls command output contains somewhere at least "usb(0)" or "usb(0)
+> | usb(0,msdos1)" or whatever similar.
+> 
+> Unfortunately no.
+> 
+> |
+> | 5.
+> | Send the result to us. :-)
+> 
+> Done, :-)
+> 
+> Thanks,
+> 
+> -- 
+> Javier.
+> 
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > https://lists.gnu.org/mailman/listinfo/grub-devel
->
->
+
 
 
