@@ -1,43 +1,40 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1V1AqQ-0004fZ-7w
-	for mharc-grub-devel@gnu.org; Mon, 22 Jul 2013 03:47:46 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:43918)
-	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <vladimir.testov@rosalab.ru>) id 1V1AqM-0004fJ-SS
-	for grub-devel@gnu.org; Mon, 22 Jul 2013 03:47:45 -0400
+	id 1V1EZI-0001Lv-TM
+	for mharc-grub-devel@gnu.org; Mon, 22 Jul 2013 07:46:20 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:51017)
+	by lists.gnu.org with esmtp (Exim 4.71) (envelope-from <eyak@wp.pl>)
+	id 1V1EZD-0001Bk-Cy
+	for grub-devel@gnu.org; Mon, 22 Jul 2013 07:46:19 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <vladimir.testov@rosalab.ru>) id 1V1AqL-0003lE-Sx
-	for grub-devel@gnu.org; Mon, 22 Jul 2013 03:47:42 -0400
-Received: from collab.rosalab.ru ([195.19.76.181]:44673)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <vladimir.testov@rosalab.ru>) id 1V1AqL-0003kV-LQ
-	for grub-devel@gnu.org; Mon, 22 Jul 2013 03:47:41 -0400
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by collab.rosalab.ru (Postfix) with ESMTP id B282E29C230;
-	Mon, 22 Jul 2013 11:47:39 +0400 (MSK)
-X-Virus-Scanned: amavisd-new at rosalab.ru
-Received: from collab.rosalab.ru ([127.0.0.1])
-	by localhost (collab.rosalab.ru [127.0.0.1]) (amavisd-new, port 10024)
-	with ESMTP id uRQDJ8jWppxw; Mon, 22 Jul 2013 11:47:39 +0400 (MSK)
-Received: from icedphoenix.localnet (unknown [217.199.216.178])
-	by collab.rosalab.ru (Postfix) with ESMTPSA id 2D18429C1AA;
-	Mon, 22 Jul 2013 11:47:39 +0400 (MSK)
-From: Vladimir Testov <vladimir.testov@rosalab.ru>
-To: grub-devel@gnu.org
-Subject: Re: [PATCH] [4/?] grub-core/gfxmenu/gui_list.c - baseline centering
-	bug
-Date: Mon, 22 Jul 2013 11:47:38 +0400
-Message-ID: <3338260.RxHFEyJKGm@icedphoenix>
-User-Agent: KMail/4.10.4 (Linux/3.8.0-26-generic; KDE/4.10.4; x86_64; ; )
-In-Reply-To: <20130720174758.285fa56e@opensuse.site>
-References: <1673590.C5H8tbIV1b@icedphoenix>
-	<20130720174758.285fa56e@opensuse.site>
+	(envelope-from <eyak@wp.pl>) id 1V1EZA-0006x6-JO
+	for grub-devel@gnu.org; Mon, 22 Jul 2013 07:46:15 -0400
+Received: from mx3.wp.pl ([212.77.101.7]:58086)
+	by eggs.gnu.org with esmtp (Exim 4.71) (envelope-from <eyak@wp.pl>)
+	id 1V1EZA-0006wU-3l
+	for grub-devel@gnu.org; Mon, 22 Jul 2013 07:46:12 -0400
+Received: (wp-smtpd smtp.wp.pl 9928 invoked from network);
+	22 Jul 2013 13:46:10 +0200
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wp.pl; s=1024a;
+	t=1374493570; bh=kLWneTEDGNi1In4eg9LkXhLUr/MPCf1++MuZS0m4VJg=;
+	h=From:To:Subject;
+	b=yoksBDwhnwAKZjAx0FkqGfPSfbCbUGuA/lEOjdK5kO8Vh4meP/dWIBrDLUbgFp2AP
+	t4ZJokEa92KNnn4TWDI9ku0vmnkGN+WA/sVw5BJ/98aWhVZfysqXFvkV+cW3rEjHod
+	U9ccCQVNr+A/gKJv4qVKyyytjJz88dQkSUkVqTqo=
+Received: from mail.kontron.pl (eyak@[217.153.153.212])
+	(envelope-sender <eyak@wp.pl>) by smtp.wp.pl (WP-SMTPD) with SMTP
+	for <grub-devel@gnu.org>; 22 Jul 2013 13:46:09 +0200
+Message-ID: <51ED1B81.8000509@wp.pl>
+Date: Mon, 22 Jul 2013 13:46:09 +0200
+From: Pawel Wojtalczyk <eyak@wp.pl>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7Bit
-Content-Type: text/plain; charset="us-ascii"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
-X-Received-From: 195.19.76.181
-Cc: Andrey Borzenkov <arvidjaar@gmail.com>
+To: grub-devel@gnu.org
+Subject: Problem with loading 64-bit ELF image with multiboot2
+Content-Type: text/plain; charset=ISO-8859-2; format=flowed
+Content-Transfer-Encoding: 7bit
+X-WP-AV: skaner antywirusowy poczty Wirtualnej Polski S. A.
+X-WP-SPAM: NO 0000000 [AQM0]                               
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 212.77.101.7
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -50,32 +47,70 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 22 Jul 2013 07:47:45 -0000
+X-List-Received-Date: Mon, 22 Jul 2013 11:46:19 -0000
 
-On Saturday, July 20, 2013 05:47:57 PM Andrey Borzenkov wrote:
+Hello,
 
-> > -  int string_left_offset = self->icon_width + icon_text_space;
-> > -  int string_top_offset = (item_height - (ascent + descent)) / 2 +
-> > ascent;
-> > +  int item_left_offset = self->icon_width + icon_text_space;
-> > +  int item_top_offset = (item_height - (ascent + descent)) / 2 + ascent;
+I use x86 64-bit GRUB2 under EFI and would like to load 64-bit ELF 
+image. The image looks as following:
 
-> Is there any reason for renaming? Such changes usually obfuscate main
-> patch content and better done as separate patch with clear explanation.
+$ objdump -h Image
 
-I have renamed these values to differ left and top offsets for non-selected item 
-and for selected item.
+Image:     file format elf64-x86-64
 
-So the meanings of the values are cleared and easy-to-get.
+Sections:
+Idx Name          Size      VMA               LMA               File 
+off  Algn
+   0 .text         0019d870  ffffffff90008000  0000000010008000  
+00000120  2**5
+                   CONTENTS, ALLOC, LOAD, CODE
+   1 .wrs_build_vars 00000150  ffffffff901a5870  00000000101a5870  
+0019d990  2**0
+                   CONTENTS, ALLOC, LOAD, READONLY, DATA
+   2 .data         0000db50  ffffffff901a59c0  00000000101a59c0  
+0019db00  2**6
+                   CONTENTS, ALLOC, LOAD, DATA
+   3 .bss          01016e40  ffffffff901b3520  00000000101b3520  
+001ab660  2**5
+                   ALLOC
+$ objdump -f Image
 
-I can do these changes in a separate patch if it's needed.
+Image:     file format elf64-x86-64
+architecture: i386:x86-64, flags 0x00000012:
+EXEC_P, HAS_SYMS
+start address 0xffffffff90008000
 
-Just the patch and the renaming are about the same concept so it should be 
-applied together.
+I tried to load it via GRUB2, but unfortunately it displays 'invalid 
+entry point for ELF64'. The problem is that for 64-bit ELF images the 
+multiboot_elfxx.c library still requires 32-bit virtual address:
 
--- 
-With best regards,
-_______________________________
-Vladimir Testov, ROSA Laboratory.
-www.rosalab.ru
+#ifdef MULTIBOOT_LOAD_ELF64
+# if defined( __mips)
+   /* We still in 32-bit mode.  */
+   if (ehdr->e_entry < 0xffffffff80000000ULL)
+     return grub_error (GRUB_ERR_BAD_OS, "invalid entry point for ELF64");
+# else
+   /* We still in 32-bit mode.  */
+   if (ehdr->e_entry > 0xffffffff)
+     return grub_error (GRUB_ERR_BAD_OS, "invalid entry point for ELF64");
+# endif
+#endif
+
+Could you tell me why this assumption is required? The virtual address 
+(e_entry is virtual following ELF specification) is related to the image 
+itself, how it setup MMU, not the loader (GRUB2). GRUB2 should check 
+only if the physical location of loaded image is in 32-bit physical memory.
+
+Besides if we skip thich e_entry check, the image is properly loaded, 
+because grub_multiboot_payload_eip is properly computed few lines below.
+
+grub_multiboot_payload_eip = (ehdr->e_entry - phdr(i)->p_vaddr)
+       + phdr(i)->p_paddr;
+
+Could you tell me why GRUB2 checks for 64-bit images this e_entry 
+virtual address (which can be everywhere in the 64-bit address space) 
+and requires it to be 32-bit address space only?
+
+Regards
+Pawel Wojtalczyk
 
