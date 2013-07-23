@@ -1,56 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1V1fi4-00060Y-W9
-	for mharc-grub-devel@gnu.org; Tue, 23 Jul 2013 12:45:13 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:49051)
+	id 1V1fvM-0003Ns-SU
+	for mharc-grub-devel@gnu.org; Tue, 23 Jul 2013 12:58:56 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:53001)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1V1fi2-0005xd-8q
-	for grub-devel@gnu.org; Tue, 23 Jul 2013 12:45:11 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1V1fvJ-0003M3-Hq
+	for grub-devel@gnu.org; Tue, 23 Jul 2013 12:58:55 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1V1fhz-00079N-R7
-	for grub-devel@gnu.org; Tue, 23 Jul 2013 12:45:10 -0400
-Received: from mail-lb0-x229.google.com ([2a00:1450:4010:c04::229]:65105)
+	(envelope-from <arvidjaar@gmail.com>) id 1V1fvH-0003Xn-Ko
+	for grub-devel@gnu.org; Tue, 23 Jul 2013 12:58:53 -0400
+Received: from mail-lb0-x236.google.com ([2a00:1450:4010:c04::236]:61081)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1V1fhz-00078O-HB
-	for grub-devel@gnu.org; Tue, 23 Jul 2013 12:45:07 -0400
-Received: by mail-lb0-f169.google.com with SMTP id d10so6489726lbj.14
-	for <grub-devel@gnu.org>; Tue, 23 Jul 2013 09:45:06 -0700 (PDT)
+	(envelope-from <arvidjaar@gmail.com>) id 1V1fvH-0003Xc-7k
+	for grub-devel@gnu.org; Tue, 23 Jul 2013 12:58:51 -0400
+Received: by mail-lb0-f182.google.com with SMTP id r11so6585712lbv.27
+	for <grub-devel@gnu.org>; Tue, 23 Jul 2013 09:58:50 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=date:from:to:cc:subject:message-id:in-reply-to:references:x-mailer
 	:mime-version:content-type:content-transfer-encoding;
-	bh=dS+dD1gjWVLCiPliCakFdztIqHq9p0x+rcVX5i68qv4=;
-	b=rLyxZXluo3TW8f9WyU9xlKhATU2Yqo5AWF6CqgttieB2Tv4meWGTDUPjE08aD9lUsZ
-	+gEpTB2SYczA/cSC/XTdIbzFV2SKH5U9mXzG3lTtwT3iGnWTCImO3iIEo7Q5lYYaunaM
-	YeK1hIqmYJ3Em2H1Jut9S4QzkXOLiQlm5jdukb/3TB5OdGNqPdCmQBBM4AECqGTcjRMb
-	csGU6A5w0rzxwn/XmyBxGn6/bFyNuuSwlYhs2oh17DpExT4B8Nkm4UFRbfDaj8zB0BsB
-	5/73ikBzlV7oDcbD9Gc4od/IWb0pnf38tQdjpr/g0MoGZe11fiTlu8VUE/NiBgEQAjW5
-	tGpA==
-X-Received: by 10.152.4.232 with SMTP id n8mr15316828lan.29.1374597906011;
-	Tue, 23 Jul 2013 09:45:06 -0700 (PDT)
+	bh=9TX4zG+XpUL471wBHwXDl5204dJR2cbO/6sCm0wvc9o=;
+	b=VYK9htgAFHqzAw6Dtfj8FScFr3r1A1v2TdNtN2++pukEMWW/2+e8IPAispVi2T78PN
+	e5dlmrgnQMNgtYaThLVUmes5UPe35bc1yKKiPzkGZ/B/vl6+4EdOJuE11RcpBMX238y6
+	j70m9uu4UdCqEW0kLsUd+A9xLSytHHFF4A+E0W83Kv7R4pG+H8DtIY1GI0Kb9ARHrz1c
+	tM1m0lJNyjeAzpv15BxYQpJff+6f4Kl9O8UOv23jAv0nrP+fmBWtmHAk5xtIT2zLO5vV
+	ZyY9TURPES/8uXPQZdyGQxBV2p0IM1VrMIILa/qnGuKk+5W3nuUxwOYdvznC5il0Iq6q
+	a/5w==
+X-Received: by 10.112.61.199 with SMTP id s7mr14753572lbr.53.1374598730030;
+	Tue, 23 Jul 2013 09:58:50 -0700 (PDT)
 Received: from opensuse.site (ppp79-139-160-84.pppoe.spdop.ru. [79.139.160.84])
-	by mx.google.com with ESMTPSA id u1sm13408135lag.5.2013.07.23.09.45.04
-	for <multiple recipients>
+	by mx.google.com with ESMTPSA id
+	p17sm13094220lbv.11.2013.07.23.09.58.49 for <multiple recipients>
 	(version=SSLv3 cipher=RC4-SHA bits=128/128);
-	Tue, 23 Jul 2013 09:45:05 -0700 (PDT)
-Date: Tue, 23 Jul 2013 20:45:03 +0400
+	Tue, 23 Jul 2013 09:58:49 -0700 (PDT)
+Date: Tue, 23 Jul 2013 20:58:48 +0400
 From: Andrey Borzenkov <arvidjaar@gmail.com>
-To: Holger Goetz <holgerg@hgsys.de>
-Subject: Re: Obtaining the UUID of the system for a PXE boot
-Message-ID: <20130723204503.16520724@opensuse.site>
-In-Reply-To: <51EEAE57.8070700@hgsys.de>
-References: <51E67DC2.1090609@hgsys.de>
-	<CAA91j0XETaDEh16K0WJ3p5hNxxVXWk-PDBh2Gp-TYq6UjvRetw@mail.gmail.com>
-	<51E7C5F0.5000308@hgsys.de> <20130718193501.629d9c69@opensuse.site>
-	<51E94C37.4030300@hgsys.de>
-	<CAEvUa7mkRNuRMTk3=eN63w1sxAm4K2BE3qFGT1Frmj233p3rWg@mail.gmail.com>
-	<51EEAE57.8070700@hgsys.de>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: How to make/compile and link Open Source gnu-2.00 package?
+Message-ID: <20130723205848.228fcdab@opensuse.site>
+In-Reply-To: <67BFA875989E5748A862DFF55409F2A21B0D42E2@IRSMSX104.ger.corp.intel.com>
+References: <67BFA875989E5748A862DFF55409F2A21B0CC310@IRSMSX104.ger.corp.intel.com>
+	<67BFA875989E5748A862DFF55409F2A21B0D42E2@IRSMSX104.ger.corp.intel.com>
 X-Mailer: Claws Mail 3.9.0 (GTK+ 2.24.18; x86_64-suse-linux-gnu)
 Mime-Version: 1.0
 Content-Type: text/plain; charset=KOI8-R
 Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c04::229
-Cc: grub-devel@gnu.org
+X-Received-From: 2a00:1450:4010:c04::236
+Cc: zoran.stojsavljevic@intel.com
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,98 +59,126 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 23 Jul 2013 16:45:12 -0000
+X-List-Received-Date: Tue, 23 Jul 2013 16:58:55 -0000
 
-В Tue, 23 Jul 2013 18:24:55 +0200
-Holger Goetz <holgerg@hgsys.de> пишет:
+В Tue, 23 Jul 2013 14:15:49 +0000
+"Stojsavljevic, Zoran" <zoran.stojsavljevic@intel.com> пишет:
 
-> Hi,
+> Hello to GRUB community,
 > 
-> looks i could need some help here.
+> I continued to explore and read the documentations, and so far I was not able to boot from my GRUB made and install from original GRUB package.
 > 
-> I've moved the smbios module from commands/i386 to commands and added 
-> some casts to make the compiler happy. As I need a x86_64-efi grub.
-> What i see now is that the "_SM_" signature is not found: "Failed to 
-> locate entry point structure"  some added grub_dprintf's show all zeros 
-> in the memory area.
-> Actually when i use the "dump" command to display the memory in the area 
-> that gets swiped (0xf0000..0x10000) it (also) only displays "00"s.
-> Is there some memory mapping required in x86_64 mode to access the 
-> memory area properly? I did cross check w/ the Linux kernel efi code and 
-> syslinux all basically do the same searching.
+> I had all tools installed in /usr/local/sbin (all relevant tools), and then executed the following command:
+> grub-install --boot-directory=/media/rootfs/boot --directory=/usr/local/lib/grub/i386-coreboot target=x86_64
 > 
 
-You need to fetch SMBIOS table address from EFI system table. See as
-example
-https://git.ipxe.org/ipxe.git/blob/HEAD:/src/interface/efi/efi_smbios.c
+--directory and --target are mutually exclusive and normally none is
+needed - grub-install will autodetect current platform. Only if you
+want to install GRUB for platform different from current (e.g. install
+GRUB for EFI while running in legacy BIOS mode).
 
-You can use grub_machine_acpi_get_rsdpv2() as example implementation.
-Just add SMBIOS GUID and any sanity checks as required.
+--target means use modules from standard system-wide location and is
+normally used after grub is installed. --directory overrides module
+location and is usually used before installation.
 
+> It installed for me everything on the target HDD (mounted on /media/rootfs), in the directory /media/rootfs/boot/grub/i386-coreboot (I found there file core.elf, size 105K).
+> 
+> But I also used the following command from the same /usb/local/sbin:
+> grub-mkimage --directory=/usr/local/lib/grub/i386-coreboot -o /media/rootfs/boot/grub/core.img -O i386-coreboot
+>
+> And this command built for me core.img in /media/rootfs/boot/grub of size 27K.
+> 
+> It seems that these two files are identical,
 
-> Thanks,
-> Holger
+grub-install detects which drivers are needed to access
+--boot-directory and adds them to core.img. When using grub-mkimage
+directly it is up to you to specify correct drivers.
+
+>       till the end of file, where core.img has directory in ascii: /boot/grub
 > 
+> I try to embed both files consecutively in coreboot as payload, in sincere hope to boot to MBR and get the grub> prompt.
 > 
+> But I did not succeed, and my IVB platform stopped at Post Code 0x00F8 (PEI_RECOVERY_PPI_NOT_FOUND) instead stopping to (0x00A3) DXE IDE Detect.
 > 
-> On 19.07.2013 18:31, David Michael wrote:
-> > Hi,
-> >
-> > On Fri, Jul 19, 2013 at 10:24 AM, Holger Goetz <holgerg@hgsys.de> wrote:
-> >> Yes it's towards the right direction. But it is 32bit only if i understand
-> >> correctly, and it basically is a memory access to fixed/hardcoded  MEMORY
-> >> address (0x80000001). to pick the veondor id and machine info.
-> > It's true that I've mostly been using the module on 32-bit virtual
-> > machines, so it hasn't really been tested elsewhere.  However, I'm not
-> > sure I understand what you mean by the hard-coded memory address.  The
-> > first function grub_smbios_locate_eps searches for the SMBIOS entry
-> > point structure as described in the spec.  The table entries are then
-> > read at the table address found in the EPS, not a hard-coded location.
-> >
-> >> I have only 64bit - UEFI here - therefore the approach w/ first searching
-> >> the SMBIOS infoblock in memory is probably required. And then properly walk
-> >> through the info-tables/blocks to get to the UUID entry. It doesn'T need to
-> >> be a fixed info to be retrieved from the SMBIOS memory - maybe a generic
-> >> function to query/search a specific entry and return that to be assigned to
-> >> a variable would be more flexible.
-> > The module's command-line interface does use a (dumb) query/search
-> > method.  You can specify the desired entry's type and/or handle and
-> > the data to retrieve from it.  For example the following command
-> > prints the machine name (i.e. the string at offset 5 in an entry with
-> > type 1).
-> >
-> >          smbios -t 1 -s 5
-> >
-> > I think you may have found the first patch I sent in that old thread,
-> > which was for different functionality.  The SMBIOS module can be
-> > downloaded from the list archive[1].
-> >
-> > Unfortunately it doesn't have any convenient functions to output a
-> > usable UUID.  It shouldn't take much to add one: the variable "entry"
-> > in the "main" function is a pointer to the matched entry, so entry[8]
-> > through entry[23] is the UUID in a call "smbios -t 1 ...".  I've
-> > verified these bytes correspond to dmidecode output on my physical
-> > hardware with the following.
-> >
-> >          for i in 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23
-> >          do smbios -t 1 -b $i
-> >          done
-> >
-> > If the module isn't salvageable on UEFI, maybe I can send out an
-> > updated version whenever I upgrade to such a system.
-> >
-> > Thanks.
-> >
-> > David
-> >
-> > [1] https://lists.gnu.org/archive/html/grub-devel/2013-04/binx8am8MvVSh.bin
-> >
-> > _______________________________________________
-> > Grub-devel mailing list
-> > Grub-devel@gnu.org
-> > https://lists.gnu.org/mailman/listinfo/grub-devel
-> >
-> >
+
+Can't help you here, sorry.
+
+> Any clue what I am doing wrong?
 > 
+> Thank you,
+> Zoran
+> _______
+> Most of The Time you should be "intel inside" to be capable to think "out of the box".
+> 
+> From: Stojsavljevic, Zoran
+> Sent: Thursday, July 18, 2013 3:48 PM
+> To: grub-devel@gnu.org
+> Subject: How to make/compile and link Open Source gnu-2.00 package?
+> 
+> Hello,
+> 
+> I would like to set/configure Open Source gnu-2.00 package (or later) in order to be able to support the following configuration on my target HDD:
+> 
+> Directory /boot:
+> [zorans@localhost boot]$ ls -al
+> total 84580
+> drwxr-xr-x.  3 root root     4096 Jul 12 14:27 .
+> drwxr-xr-x. 22 root root     4096 Jul 17 15:41 ..
+> -rw-------.  1 root root      512 Feb  6  2012 backup_mbr
+> lrwxrwxrwx.  1 root root        1 Feb  6  2012 boot -> .
+> -rw-r--r--.  1 root root     1236 May 10  2010 boot.readme
+> -rw-r--r--.  1 root root   107874 May 20  2010 config-2.6.32.12-0.7-default
+> drwxr-xr-x.  2 root root     4096 Mar 27 15:26 grub
+> lrwxrwxrwx.  1 root root       28 Feb  6  2012 initrd -> initrd-2.6.32.12-0.7-default
+> -rw-r--r--.  1 root root  6514736 Feb  6  2012 initrd-2.6.32.12-0.7-default -rw-r--r--.  1 root root  6667077 Mar 25 23:14 initrd-3.0.13default2 -rw-------.  1 root root 22243322 Mar 27 14:17 initrd-3.4.37-0.27-default -rw-------.  1 root root 22539906 Mar 27 15:17 initrd-3.8.4-0.27-default
+> -rw-r--r--.  1 root root   435712 Feb  6  2012 message
+> -rw-r--r--.  1 root root   189729 May 20  2010 symsets-2.6.32.12-0.7-default.tar.gz
+> -rw-r--r--.  1 root root   495291 May 20  2010 symtypes-2.6.32.12-0.7-default.gz
+> -rw-r--r--.  1 root root   178468 May 20  2010 symvers-2.6.32.12-0.7-default.gz
+> -rw-r--r--.  1 root root  1651761 May 20  2010 System.map-2.6.32.12-0.7-default -rw-r--r--.  1 root root  2332527 Mar 25 23:14 System.map-3.0.13default2 -rw-r--r--.  1 root root  2041118 Mar 27 14:17 System.map-3.4.37-0.27-default -rw-r--r--.  1 root root  2133832 Mar 27 15:17 System.map-3.8.4-0.27-default -rw-r--r--.  1 root root  3774506 May 20  2010 vmlinux-2.6.32.12-0.7-default.gz
+> lrwxrwxrwx.  1 root root       29 Feb  6  2012 vmlinuz -> vmlinuz-2.6.32.12-0.7-default
+> -rw-r--r--.  1 root root  3231872 May 20  2010 vmlinuz-2.6.32.12-0.7-default -rw-r--r--.  1 root root  4779280 Mar 25 23:14 vmlinuz-3.0.13default2 -rw-r--r--.  1 root root  3454320 Mar 27 14:17 vmlinuz-3.4.37-0.27-default -rw-r--r--.  1 root root  3635840 Mar 27 15:17 vmlinuz-3.8.4-0.27-default
+> 
+> I would like to have in /boot/grub/ the following (similar) directory on my target HDD as result of the grub-install command (in /usr/local/sbin on my development system):
+> 
+> drwxr-xr-x. 2 root root   4096 Mar 27 15:26 .
+> drwxr-xr-x. 3 root root   4096 Jul 12 14:27 ..
+> -rw-------. 1 root root     10 Feb  6  2012 default
+> -rw-------. 1 root root     47 Feb  6  2012 device.map
+> -rw-r--r--. 1 root root     46 Feb  6  2012 device.map.old
+> -rw-r--r--. 1 root root   8576 May 11  2010 e2fs_stage1_5
+> -rw-r--r--. 1 root root   7840 May 11  2010 fat_stage1_5
+> -rw-r--r--. 1 root root   7104 May 11  2010 ffs_stage1_5
+> -rw-r--r--. 1 root root   7104 May 11  2010 iso9660_stage1_5
+> -rw-r--r--. 1 root root   8576 May 11  2010 jfs_stage1_5
+> -rw-------. 1 root root   1701 Mar 27 15:26 menu.lst
+> -rw-------. 1 root root   1694 Feb  6  2012 menu.lst.old
+> -rw-r--r--. 1 root root   7264 May 11  2010 minix_stage1_5
+> -rw-r--r--. 1 root root   9600 May 11  2010 reiserfs_stage1_5
+> -rw-r--r--. 1 root root    512 May 11  2010 stage1
+> -rw-r--r--. 1 root root 101962 Feb  6  2012 stage2
+> -rw-r--r--. 1 root root   7456 May 11  2010 ufs2_stage1_5
+> -rw-r--r--. 1 root root   6656 May 11  2010 vstafs_stage1_5
+> -rw-r--r--. 1 root root   9288 May 11  2010 xfs_stage1_5
+> 
+> And would be able to jump from Coreboot to start executing stage1 (MBR)?
+> 
+> Actually, I don't mind having *.elf which will somehow jump to /boot/grub (?) from Coreboot to see in the /boot all these kernels?
+> 
+> Any GRUB BKM web page for that?
+> 
+> Thank you,
+> Zoran
+> _______
+> Most of The Time you should be "intel inside" to be capable to think "out of the box".
+> 
+> Intel GmbH
+> Dornacher Strasse 1
+> 85622 Feldkirchen/Muenchen, Deutschland
+> Sitz der Gesellschaft: Feldkirchen bei Muenchen
+> Geschaeftsfuehrer: Christian Lamprechter, Hannes Schwaderer, Douglas Lusk
+> Registergericht: Muenchen HRB 47456
+> Ust.-IdNr./VAT Registration No.: DE129385895
+> Citibank Frankfurt a.M. (BLZ 502 109 00) 600119052
 
 
