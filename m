@@ -1,50 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1V2P09-0008TI-Ps
-	for mharc-grub-devel@gnu.org; Thu, 25 Jul 2013 13:06:53 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:32872)
+	id 1V2SUY-0005p1-HE
+	for mharc-grub-devel@gnu.org; Thu, 25 Jul 2013 16:50:30 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:48552)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1V2P06-0008Os-WF
-	for grub-devel@gnu.org; Thu, 25 Jul 2013 13:06:52 -0400
+	(envelope-from <tilmann@bubecks.de>) id 1V2ROf-0006em-LZ
+	for grub-devel@gnu.org; Thu, 25 Jul 2013 15:40:24 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1V2P04-0003oM-R5
-	for grub-devel@gnu.org; Thu, 25 Jul 2013 13:06:50 -0400
-Received: from mail-la0-x235.google.com ([2a00:1450:4010:c03::235]:42911)
+	(envelope-from <tilmann@bubecks.de>) id 1V2ROc-0003bD-MX
+	for grub-devel@gnu.org; Thu, 25 Jul 2013 15:40:21 -0400
+Received: from mo6-p00-ob.rzone.de ([2a01:238:20a:202:5300::1]:19942)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1V2P04-0003o8-Kp
-	for grub-devel@gnu.org; Thu, 25 Jul 2013 13:06:48 -0400
-Received: by mail-la0-f53.google.com with SMTP id fj20so1554372lab.26
-	for <grub-devel@gnu.org>; Thu, 25 Jul 2013 10:06:47 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:subject:message-id:in-reply-to:references:x-mailer
-	:mime-version:content-type:content-transfer-encoding;
-	bh=M8PZWGozVw+V+a2lFacj3LsxvSsxmvLjCyY96Q91UDU=;
-	b=Jjci4mo2x1uCXLzVK7d+C3bMSmJLz4KXuUrUsiclWCXVckf5mIDYiXIlVmpn+hk5fv
-	rJQhu7XDFjU2xIbHmbCj9A7Dp7tYs/UemNfw0ZvI5mLodDXf4sWoY/2zEIkLB5Yz2frp
-	XEaQVhwnt5YKwvMWZIZbUYQL8NM+ScwnxEWWfbkIePwXod8yFTyfPWQXVZkI2fGNTlLt
-	lMCdyTxyn/DJbdyOuVJs1qoxdv4wiPmMc+VImRAgUEdJeE2E177sd25JrNIHSiMzIfmm
-	/iA18XGLVo1YDq1cq3TBRhhZEkswFb/qtJ2NN6xUk8xUrOI1ANov0YxT80ujNbbBSB4y
-	etYQ==
-X-Received: by 10.112.167.136 with SMTP id zo8mr18598735lbb.33.1374772007293; 
-	Thu, 25 Jul 2013 10:06:47 -0700 (PDT)
-Received: from opensuse.site (ppp79-139-160-84.pppoe.spdop.ru. [79.139.160.84])
-	by mx.google.com with ESMTPSA id 8sm16777026lbq.4.2013.07.25.10.06.46
-	for <grub-devel@gnu.org> (version=SSLv3 cipher=RC4-SHA bits=128/128);
-	Thu, 25 Jul 2013 10:06:46 -0700 (PDT)
-Date: Thu, 25 Jul 2013 21:06:45 +0400
-From: Andrey Borzenkov <arvidjaar@gmail.com>
+	(envelope-from <tilmann@bubecks.de>) id 1V2ROc-0003a4-Am
+	for grub-devel@gnu.org; Thu, 25 Jul 2013 15:40:18 -0400
+X-RZG-AUTH: :OGUIeEGmdd9LocaRWNUrTCqIQctGnGgg+eszxi8Zzh68aZhTiI3aYTRTQoeQ2ZsVPw==
+X-RZG-CLASS-ID: mo00
+Received: from brain.bubecks.de (p3E9E841B.dip0.t-ipconnect.de [62.158.132.27])
+	by smtp.strato.de (joses mo25) (RZmta 31.30 DYNA|AUTH)
+	with (DHE-RSA-CAMELLIA256-SHA encrypted) ESMTPA id 2015dbp6PJ12Ea ;
+	Thu, 25 Jul 2013 21:40:15 +0200 (CEST)
+Received: from t420.wid.reinform.de (fw.wid.reinform.de [10.2.1.254])
+	(using TLSv1 with cipher DHE-RSA-CAMELLIA256-SHA (256/256 bits))
+	(No client certificate requested)
+	by brain.bubecks.de (Postfix) with ESMTPSA id 1A13187C39
+	for <grub-devel@gnu.org>; Thu, 25 Jul 2013 21:40:15 +0200 (CEST)
+Message-ID: <51F17F1E.4050400@bubecks.de>
+Date: Thu, 25 Jul 2013 21:40:14 +0200
+From: "Dr. Tilmann Bubeck" <tilmann@bubecks.de>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:17.0) Gecko/20130514 Thunderbird/17.0.6
+MIME-Version: 1.0
 To: grub-devel@gnu.org
-Subject: Re: [PATCH] enable emuusb and emupci on emu platform only
-Message-ID: <20130725210645.100a1ae5@opensuse.site>
-In-Reply-To: <51F139B8.7000500@gmail.com>
-References: <1374389627-26694-1-git-send-email-arvidjaar@gmail.com>
-	<51F139B8.7000500@gmail.com>
-X-Mailer: Claws Mail 3.9.0 (GTK+ 2.24.18; x86_64-suse-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Subject: Re: Why special linux code in grub2/util/grub-setup.c
+References: <8513f87fd2e877871174acaf00583071.squirrel@bubecks.de>
+	<51DFAAB0.2040908@gmail.com> <51DFF9EC.7010801@bubecks.de>
+	<51F14448.2050103@gmail.com>
+In-Reply-To: <51F14448.2050103@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::235
+X-Received-From: 2a01:238:20a:202:5300::1
+X-Mailman-Approved-At: Thu, 25 Jul 2013 16:50:29 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -57,65 +53,104 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 25 Jul 2013 17:06:52 -0000
+X-List-Received-Date: Thu, 25 Jul 2013 19:40:25 -0000
 
-=D0=92 Thu, 25 Jul 2013 16:44:08 +0200
-Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=B8=
-=D1=88=D0=B5=D1=82:
 
-> On 21.07.2013 08:53, Andrey Borzenkov wrote:
-> > Is there any reason we may want to build them when not building
-> > --with-platform=3Demu?
-> >
-> I think it's better to reset COND_EMU_PCI/COND_EMU_USB to false in=20
-> configure state when not compiling for emu as usage of both enable and=20
-> consition simultaneously is marginal and it's beter not to rely on it=20
-> (so to i.a. permit its removal if necessary)
 
-I think it makes sense to use both. "enable =3D emu" makes it obvious
-that module should not be built on other platform. It also makes
-resulting Makefile.am slightly more readable.
+Am 25.07.2013 17:29, schrieb Vladimir 'φ-coder/phcoder' Serbinenko:
+> On 12.07.2013 14:43, Dr. Tilmann Bubeck wrote:
+>> Hi Vladimir,
+>>
+>> Am 12.07.2013 09:05, schrieb Vladimir 'φ-coder/phcoder' Serbinenko:
+>>> On 12.07.2013 08:52, Dr. Tilmann Bubeck wrote:
+>>>> Hi Vladimir,
+>>>>
+>>>> I am curently preparing an improvement for GRUB2 to let it embed into
+>>>> ext4
+>>>> based upon the new ioctl EXT4_IOC_SWAP_BOOT which I wrote for linux
+>>>> 3.10.
+>>>> This would allow to install GRUB SAFELY into a file system and omit the
+>>>> warning about block list being unreliable (for ext4).
+>>>>
+>>> What does this ioctl do?
+>>
+>> It was discussed with Ted T'so and modelled after his suggestion and
+>> included in 3.10. It takes the file associated with the file descriptor
+>> passed to the ioctl and stores the data blocks of that file in a special
+>> (reserved) inode called "BOOT_IMAGE_INO". This inode is reserved
+>> specifically for storing boot loaders inside the filesystem. Technically
+>> it copies the inodes data block pointers and some more data like
+>> timestamps from the given file's inode to the BOOT_IMAGE_INO.
+>>
+>> This means, that we have a reserved area for storing the boot file and
+>> that area is never touched again and therefore "sealed". No user tool is
+>> able to get access to that data (except debug2fs and similar). It is not
+>> visible in any directory and not destroyed or reported by e2fsck. It is
+>> similar to the reserved area for booting in btrfs.
+>>
+>> It is called "SWAP", because the previous content of the BOOT_IMAGE_INO
+>> is linked back to the given fd. Therefore one is able to get the
+>> previous boot code in exchange. GRUB would delete that right away.
+>>
+>> Using this ioctl we could make ext4 able to embed reliably which would
+>> allow installing GRUB into a partition without requiring "--force".
+>>
+>>>> To do so I need code to get the blocks of a file. I found that this is
+>>>> already present in grub2/util/grub-setup.c. I have a few questons based
+>>>> upon your changes in revision 4033.
+>>>>
+>>>> 1. Why did you add additional (linux only) methods to get block list
+>>>> based
+>>>> upon FS_IOC_FIEMAP and FIBMAP instead of sticking with the existing
+>>>> (generic) code based upon  file->read_hook = save_blocklists?
+>>>>
+>>> Because Linux buffering and caching is piece of shit and even issuing
+>>> flush, sync and flushing ioctl doesn't make metadata go to disk.
+>>  >
+>>>> 2. I would like to refactor the above code, so that there is a new
+>>>> method
+>>>> called "grub_getblocklist(dir, core_file, &blocklist);". This method
+>>>> move
+>>>> contain your code together with the generic code to find the blocklist.
+>>>> This method would then be called from the existing place (and my new
+>>>> place
+>>>> in fs/ext2.c if GRUB_UTIL).
+>>>>
+>>>> What do you think?
+>>>>
+>>> Relying on blocklist retrieving is likely wrong  and doesn't solve any
+>>> of blocklist problems. But I lack details to know for sure and right now
+>>> I'm under a lot of stress with my thesis on neural learning.
+>>
+>> I would use the blocklist of the above BOOT_IMAGE_INO which will never
+>> change and therefore will never break. However, I need a way to know
+>> where the blocks are stored, even if they are "save".
+>>
+>> Would you accept a patch from me, using the above IOCTL to make
+>> embedding to ext4 work reliable? Sure, we have to discuss the details
+>> but before I start I would like to get a feeling, if this would have a
+>> chance for inclusion.
+>>
 
-Actually it is already used this way for SDL.
+> What's with the allocation issues? The blocks have to be as near to the
+> beginning as possible. Is it possible to modify the embedding zone
+> without doing the "swapping"? There is a parallel issues in LVM which
+> would prompt for the ability of overwrite only part of embedded zone.
 
-Like this?
+The embedding zone is not accessible and could not be changed. This 
+ensure, that block lists keep stable.
 
-diff --git a/configure.ac b/configure.ac
-index 4fe20a3..acd37f2 100644
---- a/configure.ac
-+++ b/configure.ac
-@@ -949,6 +949,13 @@ fi
- AC_SUBST([enable_grub_emu_sdl])
- AC_SUBST([enable_grub_emu_usb])
- AC_SUBST([enable_grub_emu_pci])
-+
-+else
-+
-+# Ignore --enable-emu-* if platform is not emu
-+enable_grub_emu_sdl=3Dno
-+enable_grub_emu_usb=3Dno
-+enable_grub_emu_pci=3Dno
- fi
-=20
- AC_ARG_ENABLE([grub-mkfont],
-diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-index 06617d7..230bed5 100644
---- a/grub-core/Makefile.core.def
-+++ b/grub-core/Makefile.core.def
-@@ -477,6 +477,7 @@ module =3D {
- module =3D {
-   name =3D emuusb;
-   common =3D bus/usb/usb.c;
-+  enable =3D emu;
-   condition =3D COND_GRUB_EMU_USB;
- };
-=20
-@@ -546,6 +547,7 @@ module =3D {
-   common =3D bus/emu/pci.c;
-   common =3D commands/lspci.c;
-=20
-+  enable =3D emu;
-   condition =3D COND_GRUB_EMU_PCI;
- };
-=20
+If you want to change the content, then you have to install a new file 
+using IOCTL (and you will get back the previous embedded file in exchange).
+
+-- 
+Mit freundlichen Gruessen,
+   Tilmann Bubeck
+
+
+//// dr. tilmann bubeck, it professional & geek
+////
+//// till@bubecks.de       /  http://www.bubecks.de
+//// mobile: 0172-8842972  /  fon: 0711-7227719     /  fax: 0711-7227734
+//// widmaierstr. 58       /  70567 stuttgart       /  germany
 
