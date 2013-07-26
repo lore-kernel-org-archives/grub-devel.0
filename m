@@ -1,31 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1V2jyS-000818-8k
-	for mharc-grub-devel@gnu.org; Fri, 26 Jul 2013 11:30:32 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:57225)
+	id 1V2lNC-0001uX-VD
+	for mharc-grub-devel@gnu.org; Fri, 26 Jul 2013 13:00:10 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:54305)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <starous@volny.cz>) id 1V2jyO-0007tF-5z
-	for grub-devel@gnu.org; Fri, 26 Jul 2013 11:30:30 -0400
+	(envelope-from <j.e.vasquez.v@gmail.com>) id 1V2lNA-0001rb-06
+	for grub-devel@gnu.org; Fri, 26 Jul 2013 13:00:09 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <starous@volny.cz>) id 1V2jyM-0003Ce-Ii
-	for grub-devel@gnu.org; Fri, 26 Jul 2013 11:30:28 -0400
-Received: from smtp.volny.cz ([2001:4de8:71c:62::33]:53014)
+	(envelope-from <j.e.vasquez.v@gmail.com>) id 1V2lN0-0002Js-Cd
+	for grub-devel@gnu.org; Fri, 26 Jul 2013 13:00:07 -0400
+Received: from mail-ve0-x236.google.com ([2607:f8b0:400c:c01::236]:62284)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <starous@volny.cz>) id 1V2jyM-0003Bb-8K
-	for grub-devel@gnu.org; Fri, 26 Jul 2013 11:30:26 -0400
-Received: from [192.168.6.11] (unknown [193.86.90.90])
-	(using TLSv1 with cipher DHE-RSA-CAMELLIA256-SHA (256/256 bits))
-	(No client certificate requested)
-	(Authenticated sender: starous@volny.cz)
-	by smtp.volny.cz (Postfix) with ESMTPSA id 21322260A8F
-	for <grub-devel@gnu.org>; Fri, 26 Jul 2013 17:30:18 +0200 (CEST)
-Message-ID: <51F2960A.6030805@volny.cz>
-Date: Fri, 26 Jul 2013 17:30:18 +0200
-From: =?windows-1252?Q?Ale=9A_Nesrsta?= <starous@volny.cz>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20130625 Thunderbird/17.0.7
+	(envelope-from <j.e.vasquez.v@gmail.com>) id 1V2lN0-0002Jk-2w
+	for grub-devel@gnu.org; Fri, 26 Jul 2013 12:59:58 -0400
+Received: by mail-ve0-f182.google.com with SMTP id m1so1020704ves.41
+	for <grub-devel@gnu.org>; Fri, 26 Jul 2013 09:59:57 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	bh=MFzPVzKigB7lXfwHloUFCQIS8WbuhBExHzIOgP8KPm4=;
+	b=Sx75lP89VPHV8stKVkQ3Rp/vBB9kclu/gABRVfiYoCd2OcHCXlBKnlNn6GqAEMQydF
+	mqbjgLUlGBM+rF2eHp0tWfLQHIl4cOwC7scQYwtIhwtdvtrCnP+o+ReOEAFHLa0KS5e+
+	3DngazA46TpO12PcNX5tbq0kewm55ZB2JGXmLjePWEMi3ZREd7LQ5ZnIQP/W7Ibli3DB
+	B/0xXH5IXniDHz2nNdcRFJMFzmGHGjip8ty6C6WfypxEpQI5IWM56a1Q0FA7MUvz36XZ
+	8Q/c5AyDRBlmU+kDGkO7KKPBMgyG2RwymZKm7v4EhvLB6im1FZV1H/6pV/Y6bjZvfs3i
+	Klzg==
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [grub-devel] loongson-2f mini-pc (fuloong) elf image generation.
+X-Received: by 10.52.227.69 with SMTP id ry5mr6523697vdc.83.1374857997011;
+	Fri, 26 Jul 2013 09:59:57 -0700 (PDT)
+Received: by 10.220.163.70 with HTTP; Fri, 26 Jul 2013 09:59:56 -0700 (PDT)
+In-Reply-To: <51F2960A.6030805@volny.cz>
 References: <CALUrRGf91+tjCd99Vo=900=7JStbEaOqmGsF7babf-C_f3=zvg@mail.gmail.com>
 	<508D6906.5000100@gmail.com>
 	<CALUrRGdndtiR60Sut5yHn20v90UOkeUOgK59vOQPStfCsgTnew@mail.gmail.com>
@@ -42,12 +45,17 @@ References: <CALUrRGf91+tjCd99Vo=900=7JStbEaOqmGsF7babf-C_f3=zvg@mail.gmail.com>
 	<51EBFE3F.2020509@volny.cz>
 	<CALUrRGfOaz=kOjmshpWqr3PJwFcrB5aB37Ewa426RtbsgjrOgw@mail.gmail.com>
 	<754db81ef5b348866aa9285809d3889d@mail.volny.cz>
-In-Reply-To: <754db81ef5b348866aa9285809d3889d@mail.volny.cz>
-Content-Type: text/plain; charset=windows-1252; format=flowed
-Content-Transfer-Encoding: 7bit
+	<51F2960A.6030805@volny.cz>
+Date: Fri, 26 Jul 2013 10:59:56 -0600
+Message-ID: <CALUrRGfQ4LEuSRGmotvT6odFwy7nh+WkDXjSDzFmPEtqJWjYJA@mail.gmail.com>
+Subject: Re: [grub-devel] loongson-2f mini-pc (fuloong) elf image generation.
+From: Javier Vasquez <j.e.vasquez.v@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2001:4de8:71c:62::33
+X-Received-From: 2607:f8b0:400c:c01::236
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -60,153 +68,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 26 Jul 2013 15:30:30 -0000
+X-List-Received-Date: Fri, 26 Jul 2013 17:00:09 -0000
 
-Hi Javier,
-
-probably last chance to find the reason of Your GRUB USB keyboard 
-trouble is the debugging.
-
-I don't know how much debugging experience do You have, so there is 
-short "manual" what You need to have/to do:
-
-1.
-You'll need to have some another computer with serial port (or working 
-USB to serial converter) and serial null-modem cable.
-
-2.
-You should connect serial port of Fuloong 2F with second computer by 
-null-modem serial cable.
-
-3.
-You should configure properly serial port on second PC to be:
-speed 9600
-data bits 8
-stop bits 1
-parity none
-HW handshake none
-SW handshake none
-(no echo)
-
-e.g. on Linux it should be enough to run for port /dev/ttyS0 (as root or 
-via sudo):
-stty -F /dev/ttyS0 9600 -echo
-(Be sure that serial port is not used by some another application, like 
-e.g. UPS daemon "nut" etc.)
-
-4.
-Start capturing on second PC, e.g. on Linux simply by:
-cat /dev/ttyS0 > capture_file
-
-5.
-Prepare Fuloong 2F for debugging:
-
-- we try to use Your "normal" image in first debugging try, i.e. image 
-with both OHCI and EHCI modules
-
-- add "serial" module into Your GRUB image if it is not already there
-
-- add following three commands BEFORE "insmod ohci" in grub.cfg, i.e. it 
-should look like that:
-...
-serial
-terminal_output console serial
-debug=all
-insmod ohci
-insmod ehci
-...
-
-- if You will have connected USB disk as I recommend below, add also 
-"ls" command AFTER "insmod ehci" (similarly as in previous test), i.e. 
-it should look finally like that:
-...
-serial
-terminal_output console serial
-debug=all
-insmod ohci
-insmod ehci
-ls
-...
-
-
-6.
-Connect USB keyboard (and possibly also USB disk) to Fuloong 2F and
-boot GRUB.
-
-You should see lot of scrolling debugging texts during GRUB booting (and 
-the same texts should be included in capture file on second PC).
-
-Be patient - the booting of GRUB takes long time when debugging via 
-serial line is enabled (specially with "all").
-If all USB related things are OK, the debugging output will never stop - 
-but You can stop capturing after approx. at least one or maybe better 
-two minute(s) or more.
-If the debugging texts stops (it should not normally happen), then You 
-can stop capturing also.
-
-7.
-Send captured debugging text to me.
-
-
-I hope I didn't forget any important part and I didn't write any 
-nonsense in "manual" above and You will have not problem with debugging 
-and capturing...
-
-BR,
-Ales
-
-
-> Hi,
-> thanks for the test(s).
+On Fri, Jul 26, 2013 at 9:30 AM, Ale=C5=A1 Nesrsta <starous@volny.cz> wrote=
+:
+> Hi Javier,
 >
-> It looks like there are two possible cases:
-> - OHCI driver is not working on fuloong 2f
-> - root hub events handling is still not correct on fuloong 2f
+> probably last chance to find the reason of Your GRUB USB keyboard trouble=
+ is
+> the debugging.
 >
-> Fortunately fuloong 2F has more or less classic serial interface so we probably can capture debug output from whole USB subsystem.
-> Do You have some another PC which can capture debug output from Fuloong 2f via serial cable?
-> If yes, we will contiue with tests at the end of week, currently I am busy.
->
-> BR,
-> Ales
->
->> | Hm.
->> | Could You make following additional test?
->> | ...
->> |
->> | 4.
->> | Boot the PC. During boot check this:
->> | - If USB disk blinks when ls command is issued (i.e. if USB disk is
->> | accessed by GRUB).
->>
->> No, it doesn't.
->>
->> | - If ls command output contains somewhere at least "usb(0)" or "usb(0)
->> | usb(0,msdos1)" or whatever similar.
->>
->> Unfortunately no.
->>
->> |
->> | 5.
->> | Send the result to us. :-)
->>
->> Done, :-)
->>
->> Thanks,
->>
->> --
->> Javier.
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> https://lists.gnu.org/mailman/listinfo/grub-devel
->
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
+> I don't know how much debugging experience do You have, so there is short
+> "manual" what You need to have/to do:
+
+Hmm, I can access one laptop with 9 pins RS-232 port.  The mini-pc is
+a 3 pins serial port.  I don't currently have a way to connect them.
+
+I'll have to buy a some cable/converter...
+
+And I'm not experienced debugging through serial interfaces, but I can
+try to learn, :-)
+
+I'll let you know when having such a cable/converter...
+
+Thanks,
+
+Javier.
 
