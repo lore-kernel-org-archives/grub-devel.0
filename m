@@ -1,80 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1V2lal-0006i0-O3
-	for mharc-grub-devel@gnu.org; Fri, 26 Jul 2013 13:14:11 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:57727)
+	id 1V2n6F-0007wW-P3
+	for mharc-grub-devel@gnu.org; Fri, 26 Jul 2013 14:50:47 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:56037)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1V2laj-0006hM-Lw
-	for grub-devel@gnu.org; Fri, 26 Jul 2013 13:14:10 -0400
+	(envelope-from <konrad.wilk@oracle.com>) id 1V2n6A-0007vY-M2
+	for grub-devel@gnu.org; Fri, 26 Jul 2013 14:50:46 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1V2lai-0007Bm-FR
-	for grub-devel@gnu.org; Fri, 26 Jul 2013 13:14:09 -0400
-Received: from mail-we0-x234.google.com ([2a00:1450:400c:c03::234]:50821)
+	(envelope-from <konrad.wilk@oracle.com>) id 1V2n67-0000mm-FR
+	for grub-devel@gnu.org; Fri, 26 Jul 2013 14:50:42 -0400
+Received: from userp1040.oracle.com ([156.151.31.81]:40812)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1V2lai-0007BQ-9E
-	for grub-devel@gnu.org; Fri, 26 Jul 2013 13:14:08 -0400
-Received: by mail-we0-f180.google.com with SMTP id p61so1887903wes.25
-	for <grub-devel@gnu.org>; Fri, 26 Jul 2013 10:14:07 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	bh=tkpyEflYLDu+xnO1LPgvcj4Yj8sIPXIL+kWKvuB9z8U=;
-	b=hiCrHDYy34jrYEn3XgJpuubUgQAjHLA+mVu7OjwunJpPWpLEqr77gnmFZaqeKpRL93
-	DpiXRPs0cJYR7yaFoK5oaJKCt8/5g1XXHBEDdtcdb49u3K6AYL6eHQ8Tho8bmyp4fZ/e
-	jB4lQBGzStu/R1R2J2K971fBsd+0pvVFCTSQpz+W8JArv+HoxS85M35f3HSSFCYNc5En
-	syKLBBPNzRMv/EZ+mzYv+JCUbFjzWetVLC+O0CWzuAuWK8bfQh1DDTUU6YqwuYv3HMRN
-	MI/S4S8tpcuC3gSUtkxG0UrL6ZxQF2rhhiPZ4Lhhbi8FMZ8474Q3fE+FKLe3l8NCcGtX
-	5DtQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=google.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	bh=tkpyEflYLDu+xnO1LPgvcj4Yj8sIPXIL+kWKvuB9z8U=;
-	b=cYMYFeTYZ5wDt4zNjZwASc+uv5jk9chYMUtqzq+X9WTbLzzOnKJ99M8tAMmu+wQrTq
-	/aAHNv2UTQCkWgi2o4hR86sGDBkOhnZJ4oEE0ys/3XoFJMj8UuAYDCyEWhnCvjeRiw/I
-	QUHHZBdWL84Rj+YSespn2KCu8oGJ8ueQAAs4PAcTK4K+PMo6wK484UZuElMkCASv+0le
-	4zt7uS0WP/9Qp5cR+27kcKJ4D5odewnCDJiqj6ZgJaRCtQgYANxRnzNJK1VHIB/kUmiN
-	efSsnmg6nObRczFq5dYrrASRMOHKpk16wOzDT0Coz/Dq7FzS0x5/Ro8QHOknFUJXECxN
-	KmQg==
-X-Received: by 10.180.38.37 with SMTP id d5mr6424186wik.37.1374858847608;
-	Fri, 26 Jul 2013 10:14:07 -0700 (PDT)
-Received: from [192.168.1.113] (31-249.1-85.cust.bluewin.ch. [85.1.249.31])
-	by mx.google.com with ESMTPSA id d8sm6118608wiz.0.2013.07.26.10.14.06
-	for <grub-devel@gnu.org>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Fri, 26 Jul 2013 10:14:06 -0700 (PDT)
-Message-ID: <51F2AE5E.5070700@gmail.com>
-Date: Fri, 26 Jul 2013 19:14:06 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20130630 Icedove/17.0.7
+	(envelope-from <konrad.wilk@oracle.com>) id 1V2n67-0000hF-5A
+	for grub-devel@gnu.org; Fri, 26 Jul 2013 14:50:39 -0400
+Received: from acsinet22.oracle.com (acsinet22.oracle.com [141.146.126.238])
+	by userp1040.oracle.com (Sentrion-MTA-4.3.1/Sentrion-MTA-4.3.1) with
+	ESMTP id r6QIoYfN020053
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
+	Fri, 26 Jul 2013 18:50:35 GMT
+Received: from aserz7022.oracle.com (aserz7022.oracle.com [141.146.126.231])
+	by acsinet22.oracle.com (8.14.4+Sun/8.14.4) with ESMTP id
+	r6QIoXPx000845
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NO);
+	Fri, 26 Jul 2013 18:50:34 GMT
+Received: from abhmt107.oracle.com (abhmt107.oracle.com [141.146.116.59])
+	by aserz7022.oracle.com (8.14.4+Sun/8.14.4) with ESMTP id
+	r6QIoX8m000836; Fri, 26 Jul 2013 18:50:33 GMT
+Received: from [10.159.229.113] (/10.159.229.113)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Fri, 26 Jul 2013 11:50:33 -0700
+Message-ID: <51F2C4F7.30206@oracle.com>
+Date: Fri, 26 Jul 2013 14:50:31 -0400
+From: konrad wilk <konrad.wilk@oracle.com>
+Organization: Oracle Corporation
+User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64;
+	rv:17.0) Gecko/20130307 Thunderbird/17.0.4
 MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [grub-devel] loongson-2f mini-pc (fuloong) elf image generation.
-References: <CALUrRGf91+tjCd99Vo=900=7JStbEaOqmGsF7babf-C_f3=zvg@mail.gmail.com>
-	<508D6906.5000100@gmail.com>
-	<CALUrRGdndtiR60Sut5yHn20v90UOkeUOgK59vOQPStfCsgTnew@mail.gmail.com>
-	<1351547244.2511.11.camel@king.jenpiliny.cz>
-	<CALUrRGd9Z8B+xka5-9b5bpLMEf7ymYyUHb13=wqGw681hzbFYA@mail.gmail.com>
-	<1351628069.2535.33.camel@king.jenpiliny.cz>
-	<CALUrRGcU=ou9DnYMcaxnHjWLGgxMHBBPZbFhwiTut8-4mFeEjQ@mail.gmail.com>
-	<51E00C7F.6080700@gmail.com> <51E45E19.6080401@volny.cz>
-	<51E59E32.4080608@volny.cz> <51E59EFE.6080301@volny.cz>
-	<51E81366.10804@volny.cz>
-	<CALUrRGcBdVTyi6Ppo2sOsE8kCAVCNiHNABqrS5SewBqr6uTBBg@mail.gmail.com>
-	<51EB078D.3070303@volny.cz>
-	<CALUrRGeeL2VCjZW+oPBjA3KKzoBHp2LKNpm55rxOU-y2tfDG4Q@mail.gmail.com>
-	<51EBFE3F.2020509@volny.cz>
-	<CALUrRGfOaz=kOjmshpWqr3PJwFcrB5aB37Ewa426RtbsgjrOgw@mail.gmail.com>
-	<754db81ef5b348866aa9285809d3889d@mail.volny.cz>
-	<51F2960A.6030805@volny.cz>
-	<CALUrRGfQ4LEuSRGmotvT6odFwy7nh+WkDXjSDzFmPEtqJWjYJA@mail.gmail.com>
-In-Reply-To: <CALUrRGfQ4LEuSRGmotvT6odFwy7nh+WkDXjSDzFmPEtqJWjYJA@mail.gmail.com>
+Subject: Re: [PATCH] remove dependency on /boot/config-* in grub.d/20_linux_xen
+References: <20130715180006.GA2433@phenom.dumpdata.com>
+	<51F19775.5060305@gmail.com>
+In-Reply-To: <51F19775.5060305@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:400c:c03::234
+X-Source-IP: acsinet22.oracle.com [141.146.126.238]
+Content-Transfer-Encoding: quoted-printable
+X-MIME-Autoconverted: from 8bit to quoted-printable by userp1040.oracle.com id
+	r6QIoYfN020053
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+X-Received-From: 156.151.31.81
+Cc: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -87,37 +61,103 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 26 Jul 2013 17:14:10 -0000
+X-List-Received-Date: Fri, 26 Jul 2013 18:50:46 -0000
 
-On 26.07.2013 18:59, Javier Vasquez wrote:
-> On Fri, Jul 26, 2013 at 9:30 AM, Aleš Nesrsta <starous@volny.cz> wrote:
->> Hi Javier,
+
+On 7/25/2013 5:24 PM, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
+> On 15.07.2013 20:00, Konrad Rzeszutek Wilk wrote:
+>> Hey,
 >>
->> probably last chance to find the reason of Your GRUB USB keyboard trouble is
->> the debugging.
+>> There is a discussion on the linux-kernel mailing list in which the
+>> Linus states that "if you depend on any config file, you're broken
+>> by definition" (https://lkml.org/lkml/2013/7/15/368).
 >>
->> I don't know how much debugging experience do You have, so there is short
->> "manual" what You need to have/to do:
+> The world is broken by definition sometimes you just can't avoid being=20
+> broken unless a good facility for your needs is supplied. In this case=20
+> it would be a documentation on how to detect dom0 pv_ops. We could=20
+> ship a detector as a GRUB tool if appropriate documentation is provided.
+One suggestion was to use readelf to see if the binary has an .Xen ELF=20
+note in it. But then
+that creates a dependency of grub tools on 'libelf' and that is probably=20
+unwise for just one
+case. I guess one could write a grub-detection code without depending on=20
+libelf to do this too?
+
+The .Xen ELF header is documented=20
+here:http://wiki.xenproject.org/wiki/X86_Paravirtualised_Memory_Managemen=
+t#Start_Of_Day
+
+>> The 20_linux_xen does that however it should not do it. In all fairnes=
+s
+>> this check is a bit of old as pretty much any upstream kernel
+>> is being built by default from distros to boot with Xen. If it does
+>> not, Xen will print a message telling the user that Linux does not
+>> have the required components.
+>>
+> It depends on kernel config. Not everybody uses one-size-fits-all=20
+> major distro kernels (no offense for distros but sometimes you need or=20
+> prefer customized kernels).
+> What happens if one tries to load a kernel without pv_ops on top of=20
+> xen? Does he at least get a decent error message or just black screen?
+Yes, there is an decent error message on the VGA console.
+> Some distros increase xen_linux priority above those of standard linux=20
+> and it may happen that xen is inadvertently installed but no pv_ops=20
+> kernel is available. With proposed change such setup becomes=20
+> needlessly unbootable.
+Correct. That is the unfortunate part. But I am not sure how different=20
+that is from somebody configuring the kernel and forgetting to compile=20
+in a SATA controller.
+If a person does build their customized kernel they should surely know=20
+what they would like or not?
+
+>> This patch removes said check.
+>>
+>> Signed-off-by: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
+>>
+>> =3D=3D=3D modified file 'util/grub.d/20_linux_xen.in'
+>> --- util/grub.d/20_linux_xen.in    2013-03-24 13:03:33 +0000
+>> +++ util/grub.d/20_linux_xen.in    2013-07-15 17:34:32 +0000
+>> @@ -144,20 +144,8 @@
+>>   }
+>>
+>>   linux_list=3D`for i in /boot/vmlinu[xz]-* /vmlinu[xz]-*=20
+>> /boot/kernel-*; do
+>> -    if grub_file_is_not_garbage "$i"; then
+>> -        basename=3D$(basename $i)
+>> -    version=3D$(echo $basename | sed -e "s,^[^0-9]*-,,g")
+>> -    dirname=3D$(dirname $i)
+>> -    config=3D
+>> -    for j in "${dirname}/config-${version}"=20
+>> "${dirname}/config-${alt_version}"=20
+>> "/etc/kernels/kernel-config-${version}" ; do
+>> -        if test -e "${j}" ; then
+>> -        config=3D"${j}"
+>> -        break
+>> -        fi
+>> -    done
+>> -        if (grep -qx "CONFIG_XEN_DOM0=3Dy" "${config}" 2> /dev/null |=
+|=20
+>> grep -qx "CONFIG_XEN_PRIVILEGED_GUEST=3Dy" "${config}" 2> /dev/null);=20
+>> then echo -n "$i " ; fi
+>> -    fi
+>> -    done`
+>> +    if grub_file_is_not_garbage "$i"; then echo -n "$i "; fi
+>> +        done`
+>>   if [ "x${linux_list}" =3D "x" ] ; then
+>>       exit 0
+>>   fi
+>>
+>>
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> https://lists.gnu.org/mailman/listinfo/grub-devel
+>>
 >
-> Hmm, I can access one laptop with 9 pins RS-232 port.  The mini-pc is
-> a 3 pins serial port.  I don't currently have a way to connect them.
->
-> I'll have to buy a some cable/converter...
->
-Cable is shipped with fuloong. It's straight passive cable to RS-232.
-> And I'm not experienced debugging through serial interfaces, but I can
-> try to learn, :-)
->
-> I'll let you know when having such a cable/converter...
->
-> Thanks,
->
-> Javier.
 >
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > https://lists.gnu.org/mailman/listinfo/grub-devel
->
 
 
