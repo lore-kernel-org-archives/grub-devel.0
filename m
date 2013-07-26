@@ -1,34 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1V2lNC-0001uX-VD
-	for mharc-grub-devel@gnu.org; Fri, 26 Jul 2013 13:00:10 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:54305)
+	id 1V2lal-0006i0-O3
+	for mharc-grub-devel@gnu.org; Fri, 26 Jul 2013 13:14:11 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:57727)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <j.e.vasquez.v@gmail.com>) id 1V2lNA-0001rb-06
-	for grub-devel@gnu.org; Fri, 26 Jul 2013 13:00:09 -0400
+	(envelope-from <phcoder@gmail.com>) id 1V2laj-0006hM-Lw
+	for grub-devel@gnu.org; Fri, 26 Jul 2013 13:14:10 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <j.e.vasquez.v@gmail.com>) id 1V2lN0-0002Js-Cd
-	for grub-devel@gnu.org; Fri, 26 Jul 2013 13:00:07 -0400
-Received: from mail-ve0-x236.google.com ([2607:f8b0:400c:c01::236]:62284)
+	(envelope-from <phcoder@gmail.com>) id 1V2lai-0007Bm-FR
+	for grub-devel@gnu.org; Fri, 26 Jul 2013 13:14:09 -0400
+Received: from mail-we0-x234.google.com ([2a00:1450:400c:c03::234]:50821)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <j.e.vasquez.v@gmail.com>) id 1V2lN0-0002Jk-2w
-	for grub-devel@gnu.org; Fri, 26 Jul 2013 12:59:58 -0400
-Received: by mail-ve0-f182.google.com with SMTP id m1so1020704ves.41
-	for <grub-devel@gnu.org>; Fri, 26 Jul 2013 09:59:57 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1V2lai-0007BQ-9E
+	for grub-devel@gnu.org; Fri, 26 Jul 2013 13:14:08 -0400
+Received: by mail-we0-f180.google.com with SMTP id p61so1887903wes.25
+	for <grub-devel@gnu.org>; Fri, 26 Jul 2013 10:14:07 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	bh=MFzPVzKigB7lXfwHloUFCQIS8WbuhBExHzIOgP8KPm4=;
-	b=Sx75lP89VPHV8stKVkQ3Rp/vBB9kclu/gABRVfiYoCd2OcHCXlBKnlNn6GqAEMQydF
-	mqbjgLUlGBM+rF2eHp0tWfLQHIl4cOwC7scQYwtIhwtdvtrCnP+o+ReOEAFHLa0KS5e+
-	3DngazA46TpO12PcNX5tbq0kewm55ZB2JGXmLjePWEMi3ZREd7LQ5ZnIQP/W7Ibli3DB
-	B/0xXH5IXniDHz2nNdcRFJMFzmGHGjip8ty6C6WfypxEpQI5IWM56a1Q0FA7MUvz36XZ
-	8Q/c5AyDRBlmU+kDGkO7KKPBMgyG2RwymZKm7v4EhvLB6im1FZV1H/6pV/Y6bjZvfs3i
-	Klzg==
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	bh=tkpyEflYLDu+xnO1LPgvcj4Yj8sIPXIL+kWKvuB9z8U=;
+	b=hiCrHDYy34jrYEn3XgJpuubUgQAjHLA+mVu7OjwunJpPWpLEqr77gnmFZaqeKpRL93
+	DpiXRPs0cJYR7yaFoK5oaJKCt8/5g1XXHBEDdtcdb49u3K6AYL6eHQ8Tho8bmyp4fZ/e
+	jB4lQBGzStu/R1R2J2K971fBsd+0pvVFCTSQpz+W8JArv+HoxS85M35f3HSSFCYNc5En
+	syKLBBPNzRMv/EZ+mzYv+JCUbFjzWetVLC+O0CWzuAuWK8bfQh1DDTUU6YqwuYv3HMRN
+	MI/S4S8tpcuC3gSUtkxG0UrL6ZxQF2rhhiPZ4Lhhbi8FMZ8474Q3fE+FKLe3l8NCcGtX
+	5DtQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=google.com; s=20120113;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	bh=tkpyEflYLDu+xnO1LPgvcj4Yj8sIPXIL+kWKvuB9z8U=;
+	b=cYMYFeTYZ5wDt4zNjZwASc+uv5jk9chYMUtqzq+X9WTbLzzOnKJ99M8tAMmu+wQrTq
+	/aAHNv2UTQCkWgi2o4hR86sGDBkOhnZJ4oEE0ys/3XoFJMj8UuAYDCyEWhnCvjeRiw/I
+	QUHHZBdWL84Rj+YSespn2KCu8oGJ8ueQAAs4PAcTK4K+PMo6wK484UZuElMkCASv+0le
+	4zt7uS0WP/9Qp5cR+27kcKJ4D5odewnCDJiqj6ZgJaRCtQgYANxRnzNJK1VHIB/kUmiN
+	efSsnmg6nObRczFq5dYrrASRMOHKpk16wOzDT0Coz/Dq7FzS0x5/Ro8QHOknFUJXECxN
+	KmQg==
+X-Received: by 10.180.38.37 with SMTP id d5mr6424186wik.37.1374858847608;
+	Fri, 26 Jul 2013 10:14:07 -0700 (PDT)
+Received: from [192.168.1.113] (31-249.1-85.cust.bluewin.ch. [85.1.249.31])
+	by mx.google.com with ESMTPSA id d8sm6118608wiz.0.2013.07.26.10.14.06
+	for <grub-devel@gnu.org>
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Fri, 26 Jul 2013 10:14:06 -0700 (PDT)
+Message-ID: <51F2AE5E.5070700@gmail.com>
+Date: Fri, 26 Jul 2013 19:14:06 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:17.0) Gecko/20130630 Icedove/17.0.7
 MIME-Version: 1.0
-X-Received: by 10.52.227.69 with SMTP id ry5mr6523697vdc.83.1374857997011;
-	Fri, 26 Jul 2013 09:59:57 -0700 (PDT)
-Received: by 10.220.163.70 with HTTP; Fri, 26 Jul 2013 09:59:56 -0700 (PDT)
-In-Reply-To: <51F2960A.6030805@volny.cz>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [grub-devel] loongson-2f mini-pc (fuloong) elf image generation.
 References: <CALUrRGf91+tjCd99Vo=900=7JStbEaOqmGsF7babf-C_f3=zvg@mail.gmail.com>
 	<508D6906.5000100@gmail.com>
 	<CALUrRGdndtiR60Sut5yHn20v90UOkeUOgK59vOQPStfCsgTnew@mail.gmail.com>
@@ -46,16 +68,13 @@ References: <CALUrRGf91+tjCd99Vo=900=7JStbEaOqmGsF7babf-C_f3=zvg@mail.gmail.com>
 	<CALUrRGfOaz=kOjmshpWqr3PJwFcrB5aB37Ewa426RtbsgjrOgw@mail.gmail.com>
 	<754db81ef5b348866aa9285809d3889d@mail.volny.cz>
 	<51F2960A.6030805@volny.cz>
-Date: Fri, 26 Jul 2013 10:59:56 -0600
-Message-ID: <CALUrRGfQ4LEuSRGmotvT6odFwy7nh+WkDXjSDzFmPEtqJWjYJA@mail.gmail.com>
-Subject: Re: [grub-devel] loongson-2f mini-pc (fuloong) elf image generation.
-From: Javier Vasquez <j.e.vasquez.v@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+	<CALUrRGfQ4LEuSRGmotvT6odFwy7nh+WkDXjSDzFmPEtqJWjYJA@mail.gmail.com>
+In-Reply-To: <CALUrRGfQ4LEuSRGmotvT6odFwy7nh+WkDXjSDzFmPEtqJWjYJA@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2607:f8b0:400c:c01::236
+X-Received-From: 2a00:1450:400c:c03::234
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -68,30 +87,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 26 Jul 2013 17:00:09 -0000
+X-List-Received-Date: Fri, 26 Jul 2013 17:14:10 -0000
 
-On Fri, Jul 26, 2013 at 9:30 AM, Ale=C5=A1 Nesrsta <starous@volny.cz> wrote=
-:
-> Hi Javier,
+On 26.07.2013 18:59, Javier Vasquez wrote:
+> On Fri, Jul 26, 2013 at 9:30 AM, Aleš Nesrsta <starous@volny.cz> wrote:
+>> Hi Javier,
+>>
+>> probably last chance to find the reason of Your GRUB USB keyboard trouble is
+>> the debugging.
+>>
+>> I don't know how much debugging experience do You have, so there is short
+>> "manual" what You need to have/to do:
 >
-> probably last chance to find the reason of Your GRUB USB keyboard trouble=
- is
-> the debugging.
+> Hmm, I can access one laptop with 9 pins RS-232 port.  The mini-pc is
+> a 3 pins serial port.  I don't currently have a way to connect them.
 >
-> I don't know how much debugging experience do You have, so there is short
-> "manual" what You need to have/to do:
+> I'll have to buy a some cable/converter...
+>
+Cable is shipped with fuloong. It's straight passive cable to RS-232.
+> And I'm not experienced debugging through serial interfaces, but I can
+> try to learn, :-)
+>
+> I'll let you know when having such a cable/converter...
+>
+> Thanks,
+>
+> Javier.
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
-Hmm, I can access one laptop with 9 pins RS-232 port.  The mini-pc is
-a 3 pins serial port.  I don't currently have a way to connect them.
-
-I'll have to buy a some cable/converter...
-
-And I'm not experienced debugging through serial interfaces, but I can
-try to learn, :-)
-
-I'll let you know when having such a cable/converter...
-
-Thanks,
-
-Javier.
 
