@@ -1,56 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1V37T5-00082T-JL
-	for mharc-grub-devel@gnu.org; Sat, 27 Jul 2013 12:35:44 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:59329)
+	id 1V3DAY-0005B2-OU
+	for mharc-grub-devel@gnu.org; Sat, 27 Jul 2013 18:40:58 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:59991)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1V37Sv-0007tz-Di
-	for grub-devel@gnu.org; Sat, 27 Jul 2013 12:35:41 -0400
+	(envelope-from <j.e.vasquez.v@gmail.com>) id 1V3DAW-0005Aw-Bw
+	for grub-devel@gnu.org; Sat, 27 Jul 2013 18:40:57 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1V35jc-0008LC-Qm
-	for grub-devel@gnu.org; Sat, 27 Jul 2013 10:44:42 -0400
-Received: from mail-ee0-x230.google.com ([2a00:1450:4013:c00::230]:49278)
+	(envelope-from <j.e.vasquez.v@gmail.com>) id 1V3DAU-0002Wc-60
+	for grub-devel@gnu.org; Sat, 27 Jul 2013 18:40:56 -0400
+Received: from mail-vb0-x230.google.com ([2607:f8b0:400c:c02::230]:43664)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1V35jc-0008L2-KD
-	for grub-devel@gnu.org; Sat, 27 Jul 2013 10:44:40 -0400
-Received: by mail-ee0-f48.google.com with SMTP id l10so68025eei.21
-	for <grub-devel@gnu.org>; Sat, 27 Jul 2013 07:44:39 -0700 (PDT)
+	(envelope-from <j.e.vasquez.v@gmail.com>) id 1V3DAU-0002WP-1l
+	for grub-devel@gnu.org; Sat, 27 Jul 2013 18:40:54 -0400
+Received: by mail-vb0-f48.google.com with SMTP id w15so2003951vbf.21
+	for <grub-devel@gnu.org>; Sat, 27 Jul 2013 15:40:53 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	bh=uAH0He3Mqn5cn261pHIjUQhaftDbiLrXMCqILbtCy/A=;
-	b=UAUWquUYCRBiewb19RrJquiGjlJexMcMMH2fTQgoFE80Hja01ujkNawSQPUJqsCgXJ
-	OeJqY4w3DBSP5rBKly/EAUue9LUNDOKfxfNjSdrz2UgAguwbJ+0dtbodmcoS5Ap3VAOr
-	zY4Qrm4Hv2biisEpFVCCQ8P5GXvzR5jr2tqtKhLhiS7H1EHhwQDkUH76zntAO0zAdbMa
-	F3sR300ozQrCMiANKx0izhYLFZeaF712KgaZ2PvcchGmjCuAosMxXtSmwgyBFNuTcHu/
-	ccFpUy9CWgm+SH9VpUlh2PMIr/b5ElJ/nHcshWNbgxuG6UyOgvAQto7cbnc3P8V/7mTY
-	c7Jg==
-X-Received: by 10.14.1.70 with SMTP id 46mr52008209eec.82.1374936279646;
-	Sat, 27 Jul 2013 07:44:39 -0700 (PDT)
-Received: from [192.168.1.113] (31-249.1-85.cust.bluewin.ch. [85.1.249.31])
-	by mx.google.com with ESMTPSA id k3sm17036270een.16.2013.07.27.07.44.38
-	for <grub-devel@gnu.org>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Sat, 27 Jul 2013 07:44:38 -0700 (PDT)
-Message-ID: <51F3DCD7.7090407@gmail.com>
-Date: Sat, 27 Jul 2013 16:44:39 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20130630 Icedove/17.0.7
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	bh=SyJjp7LDIPXGjLMEoXmMnm2s39ZQl85UFwWMi06wqjo=;
+	b=BK6viftEE1qOY44hhdwlngNnpIbVrIAKeBVM9iXzzvcnBurELdSDUXtuXcrMbL5GsF
+	dO3wmTTk5mMcSDBzwAHPrFDdUSJpG7FWzEW2ldGUmiSz1cjYWSQjkjsKtIFZ+3RulzIY
+	xqTgujHYrtD8T/DIJy7fRR57nZgR1WeAPFAoQPhRHtFYsCR/wdFq3esgDdQXgKw4v8KL
+	LwQyYspj4YgM4w5PdTedyjFwyIgiiaVhkSnQ87YEohVaZyJiiFva94dHt6c/UXCo5tzS
+	WtICcYz83k22jLLdvFsAQ0l6RmACPKvrunygTOg7fgOsQvUP+/YLb1Ct10/q1SY3u1/X
+	nUSg==
 MIME-Version: 1.0
+X-Received: by 10.52.22.4 with SMTP id z4mr8084554vde.115.1374964853344; Sat,
+	27 Jul 2013 15:40:53 -0700 (PDT)
+Received: by 10.220.163.70 with HTTP; Sat, 27 Jul 2013 15:40:53 -0700 (PDT)
+In-Reply-To: <51F2AE5E.5070700@gmail.com>
+References: <CALUrRGf91+tjCd99Vo=900=7JStbEaOqmGsF7babf-C_f3=zvg@mail.gmail.com>
+	<508D6906.5000100@gmail.com>
+	<CALUrRGdndtiR60Sut5yHn20v90UOkeUOgK59vOQPStfCsgTnew@mail.gmail.com>
+	<1351547244.2511.11.camel@king.jenpiliny.cz>
+	<CALUrRGd9Z8B+xka5-9b5bpLMEf7ymYyUHb13=wqGw681hzbFYA@mail.gmail.com>
+	<1351628069.2535.33.camel@king.jenpiliny.cz>
+	<CALUrRGcU=ou9DnYMcaxnHjWLGgxMHBBPZbFhwiTut8-4mFeEjQ@mail.gmail.com>
+	<51E00C7F.6080700@gmail.com> <51E45E19.6080401@volny.cz>
+	<51E59E32.4080608@volny.cz> <51E59EFE.6080301@volny.cz>
+	<51E81366.10804@volny.cz>
+	<CALUrRGcBdVTyi6Ppo2sOsE8kCAVCNiHNABqrS5SewBqr6uTBBg@mail.gmail.com>
+	<51EB078D.3070303@volny.cz>
+	<CALUrRGeeL2VCjZW+oPBjA3KKzoBHp2LKNpm55rxOU-y2tfDG4Q@mail.gmail.com>
+	<51EBFE3F.2020509@volny.cz>
+	<CALUrRGfOaz=kOjmshpWqr3PJwFcrB5aB37Ewa426RtbsgjrOgw@mail.gmail.com>
+	<754db81ef5b348866aa9285809d3889d@mail.volny.cz>
+	<51F2960A.6030805@volny.cz>
+	<CALUrRGfQ4LEuSRGmotvT6odFwy7nh+WkDXjSDzFmPEtqJWjYJA@mail.gmail.com>
+	<51F2AE5E.5070700@gmail.com>
+Date: Sat, 27 Jul 2013 16:40:53 -0600
+Message-ID: <CALUrRGchN_chd5L_A0BVHyZ7e3LJ0gv7tqry0q8yFeKffZVyDQ@mail.gmail.com>
+Subject: Re: [grub-devel] loongson-2f mini-pc (fuloong) elf image generation.
+From: Javier Vasquez <j.e.vasquez.v@gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] [ARM] Enable boot module for arm
-References: <51EBE025.6040302@gmail.com> <51F137FE.4030102@gmail.com>
-	<51F139FF.2030402@gmail.com> <51F13E82.7040207@gmail.com>
-	<20130727074625.64ad89d2@opensuse.site>
-	<51F34AE4.1080709@gmail.com>
-	<20130727091936.20e9a978@opensuse.site>
-In-Reply-To: <20130727091936.20e9a978@opensuse.site>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4013:c00::230
+X-Received-From: 2607:f8b0:400c:c02::230
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,16 +70,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 27 Jul 2013 16:35:42 -0000
+X-List-Received-Date: Sat, 27 Jul 2013 22:40:57 -0000
 
-> It would be the first step, but my problem is, I cannot make it work
-> even using concatenation. u-boot does show me correct image info for
-> embedded grub, but I cannot launch it. Using default load address
-> 0x08000000 qemu errors out because address is not in RAM (and it will
-> not let me change amount of RAM for versatilepb); I tried to change
-> load address to something else, like 0x04000000 and it just immediately
-> resets in this case after "bootm 0x04000000".
->
-You probably have to change GRUB link address. And not that the address 
-is where to find the source image not where to load to.
+> On Fri, Jul 26, 2013 at 11:14 AM, Vladimir '=CF=86-coder/phcoder' Serbine=
+nko <phcoder@gmail.com> wrote:
+>> On 26.07.2013 18:59, Javier Vasquez wrote:
+>> ...
+>> Hmm, I can access one laptop with 9 pins RS-232 port.  The mini-pc is
+>> a 3 pins serial port.  I don't currently have a way to connect them.
+>>
+>> I'll have to buy a some cable/converter...
+>>
+> Cable is shipped with fuloong. It's straight passive cable to RS-232.
+
+Thanks for that...  I just found it (took me a while, since I totally
+forgot about it)...
+
+I still need to buy a male to female adapter, and/or a serial to usb
+converter.  The laptop has a male port, and the lemote cable has a
+RS-232 male port also, :-(  Perhaps those are easier to find...
+
+Thanks,
+
+--=20
+Javier.
 
