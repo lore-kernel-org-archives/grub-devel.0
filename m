@@ -1,52 +1,47 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1V2wus-0006ZT-Kv
-	for mharc-grub-devel@gnu.org; Sat, 27 Jul 2013 01:19:42 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:48382)
+	id 1V31mi-0006bk-TF
+	for mharc-grub-devel@gnu.org; Sat, 27 Jul 2013 06:31:36 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:42705)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1V2wuq-0006ZK-LT
-	for grub-devel@gnu.org; Sat, 27 Jul 2013 01:19:41 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1V31mf-0006Al-FL
+	for grub-devel@gnu.org; Sat, 27 Jul 2013 06:31:35 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1V2wup-0007Ht-NG
-	for grub-devel@gnu.org; Sat, 27 Jul 2013 01:19:40 -0400
-Received: from mail-la0-x234.google.com ([2a00:1450:4010:c03::234]:56237)
+	(envelope-from <arvidjaar@gmail.com>) id 1V31Rz-0003WK-5t
+	for grub-devel@gnu.org; Sat, 27 Jul 2013 06:10:12 -0400
+Received: from mail-lb0-x235.google.com ([2a00:1450:4010:c04::235]:32936)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1V2wup-0007Hn-Ft
-	for grub-devel@gnu.org; Sat, 27 Jul 2013 01:19:39 -0400
-Received: by mail-la0-f52.google.com with SMTP id fq13so2007773lab.25
-	for <grub-devel@gnu.org>; Fri, 26 Jul 2013 22:19:38 -0700 (PDT)
+	(envelope-from <arvidjaar@gmail.com>) id 1V31Ry-0003WB-UB
+	for grub-devel@gnu.org; Sat, 27 Jul 2013 06:10:11 -0400
+Received: by mail-lb0-f181.google.com with SMTP id o10so1950540lbi.12
+	for <grub-devel@gnu.org>; Sat, 27 Jul 2013 03:10:09 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:subject:message-id:in-reply-to:references:x-mailer
-	:mime-version:content-type:content-transfer-encoding;
-	bh=1CzJZTwPHYepVgCreE4eJNBno05WhNob0MJ6aQLBi+c=;
-	b=pvprKkMPy9Gk/9zfh8O/B3gwJXhKhztuPUxXw2ZHqkgaTFfx8GOlOmyxtC6LhK4M3k
-	ZJmJi9LDLMjrm/yGrUj0LdqM+BQDb5B4OPsZ+cvDBtlpcoZ21Parsg66sV57BH5RB1lJ
-	o/PEHxAPpm3dLYCSUMjKqTl0sv5ObU4i0aS5qdTtgZq+EO+8R4kFQDhJVrUmg7Mf1Q7F
-	ZMwN8JKGAw9jlpHwLdCVMPaQQaVu5Nw88G9+I7r8SAknWQrXP9Ffzq40+bAvKQpb2m5i
-	MKzoZ/361Zv1RU20SUf0cTt57raTFubRjz3qJK3nK/QHa5izctVF+Rp9eF++aeYcvu9t
-	3CcA==
-X-Received: by 10.112.52.97 with SMTP id s1mr21809696lbo.8.1374902378161;
-	Fri, 26 Jul 2013 22:19:38 -0700 (PDT)
-Received: from opensuse.site (ppp79-139-160-84.pppoe.spdop.ru. [79.139.160.84])
-	by mx.google.com with ESMTPSA id v18sm2065586lbd.5.2013.07.26.22.19.37
-	for <grub-devel@gnu.org> (version=SSLv3 cipher=RC4-SHA bits=128/128);
-	Fri, 26 Jul 2013 22:19:37 -0700 (PDT)
-Date: Sat, 27 Jul 2013 09:19:36 +0400
+	h=from:to:subject:date:message-id:x-mailer:in-reply-to:references;
+	bh=UY6OBVVezY3BPq9T8twl/3SGRhQCOBTD9zbHYd+p13U=;
+	b=TDCR5xFuMubaqd/BmshMsfxuiZ/Z/RUA77PnQP3mtNkLB9lpK4Nt2/yjjYvEOyON0Q
+	g4QsQDz6PDLZhBGFwqoWTK78qj3Db5cB4ZqvTpc1XLQWZ/XBBOsDnNz14kHcU/jDpC+6
+	YBvItG+2mSfyJWWWcTCf3E5OCsL2NAhLLDIFb+IM/YgfFn8pqIp4evSQknQgFSERbQv5
+	a2MHxsfRXgfzwoKi2Gx16rs/GAmkAYFBYvSKqEz+lUTF/VOU/t/2uOThxKOMfcF6Za97
+	gv8cM9+ghbaGsrkNJDN9BU8kcZEzFlHu2RAU5r0MwkQoPzV32o1WCk5aJ/QqPBHD21KC
+	7bAA==
+X-Received: by 10.112.132.98 with SMTP id ot2mr7901828lbb.15.1374919809771;
+	Sat, 27 Jul 2013 03:10:09 -0700 (PDT)
+Received: from localhost.localdomain (ppp79-139-160-84.pppoe.spdop.ru.
+	[79.139.160.84])
+	by mx.google.com with ESMTPSA id p20sm2408308lbb.17.2013.07.27.03.10.08
+	for <grub-devel@gnu.org>
+	(version=TLSv1.2 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Sat, 27 Jul 2013 03:10:09 -0700 (PDT)
 From: Andrey Borzenkov <arvidjaar@gmail.com>
 To: grub-devel@gnu.org
-Subject: Re: [PATCH] [ARM] Enable boot module for arm
-Message-ID: <20130727091936.20e9a978@opensuse.site>
-In-Reply-To: <51F34AE4.1080709@gmail.com>
-References: <51EBE025.6040302@gmail.com> <51F137FE.4030102@gmail.com>
-	<51F139FF.2030402@gmail.com> <51F13E82.7040207@gmail.com>
-	<20130727074625.64ad89d2@opensuse.site>
-	<51F34AE4.1080709@gmail.com>
-X-Mailer: Claws Mail 3.9.0 (GTK+ 2.24.18; x86_64-suse-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Subject: [PATCH] fix parsing of LVM PV names for short names
+Date: Sat, 27 Jul 2013 14:09:58 +0400
+Message-Id: <1374919798-21531-1-git-send-email-arvidjaar@gmail.com>
+X-Mailer: git-send-email 1.8.1.4
+In-Reply-To: <1374217896-21412-1-git-send-email-arvidjaar@gmail.com>
+References: <1374217896-21412-1-git-send-email-arvidjaar@gmail.com>
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::234
+X-Received-From: 2a00:1450:4010:c04::235
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -59,37 +54,77 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 27 Jul 2013 05:19:41 -0000
+X-List-Received-Date: Sat, 27 Jul 2013 10:31:35 -0000
 
-=D0=92 Sat, 27 Jul 2013 06:21:56 +0200
-Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=B8=
-=D1=88=D0=B5=D1=82:
+Default format of vgs output is
 
-> On 27.07.2013 05:46, Andrey Borzenkov wrote:
-> > =D0=92 Thu, 25 Jul 2013 17:04:34 +0200
-> > Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=
-=D0=B8=D1=88=D0=B5=D1=82:
-> >
-> >>>
-> >> ARM branch won't be maintained anymore. My main problem with arm
-> >> currently is that testsuite works neither for arm-efi nor for arm-uboot
-> >> and I didn't find a way to make qemu load file from iso from either
-> >> u-boot or efi.
-> >
-> >
-> > Could you show command line used to run grub under qemu? So far I was
-> > unsuccessful to find working combination. Do you need special u-boot
-> > build?
-> I have exactly the same problem. It's possible to support verstile/pb=20
-> with armv5 but available u-boot tutorials for qemu ask you to=20
-> concatenate payload with u-boot itself which is annoying to handle.
+- two spaces as standard prefix
+- PV name left aligned to field width which is 10 characters
 
+This means that if PV name has less than 10 chacaters it has some spaces at
+the end.
 
-It would be the first step, but my problem is, I cannot make it work
-even using concatenation. u-boot does show me correct image info for
-embedded grub, but I cannot launch it. Using default load address
-0x08000000 qemu errors out because address is not in RAM (and it will
-not let me change amount of RAM for versatilepb); I tried to change
-load address to something else, like 0x04000000 and it just immediately
-resets in this case after "bootm 0x04000000".
+Example:
+
+linux-chxo:~ # vgs -o pv_name --noheadings | cat -E
+  /dev/md1  $
+  /dev/md101$
+linux-chxo:~ # 
+
+There is no explicit option to turn off alignment; it is implicitly
+disabled if one of --separator or --nameprefixes option is used.
+
+--separator was added in 2007, --nameprefixes - in 2009. So let's use
+--separator to extend range of versions we are compatible with. Note that
+one or another must be used, current parsing is broken otherwise.
+
+Signed-off-by: Andrey Borzenkov <arvidjaar@gmail.com>
+
+---
+ util/getroot.c | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/util/getroot.c b/util/getroot.c
+index 2ad8a55..3afcf96 100644
+--- a/util/getroot.c
++++ b/util/getroot.c
+@@ -1322,7 +1322,7 @@ grub_util_get_dev_abstraction (const char *os_dev)
+ static void
+ pull_lvm_by_command (const char *os_dev)
+ {
+-  char *argv[6];
++  char *argv[8];
+   int fd;
+   pid_t pid;
+   FILE *mdadm;
+@@ -1351,12 +1351,17 @@ pull_lvm_by_command (const char *os_dev)
+ 
+   /* execvp has inconvenient types, hence the casts.  None of these
+      strings will actually be modified.  */
++  /* by default PV name is left aligned in 10 character field, meaning that
++     we do not know where name ends. Using dummy --separator disables
++     alignment. We have a single field, so separator itself is not output */
+   argv[0] = (char *) "vgs";
+   argv[1] = (char *) "--options";
+   argv[2] = (char *) "pv_name";
+   argv[3] = (char *) "--noheadings";
+-  argv[4] = vgname;
+-  argv[5] = NULL;
++  argv[4] = (char *) "--separator";
++  argv[5] = (char *) ":";
++  argv[6] = vgname;
++  argv[7] = NULL;
+ 
+   pid = exec_pipe (argv, &fd);
+   free (vgname);
+@@ -1376,6 +1381,7 @@ pull_lvm_by_command (const char *os_dev)
+   while (getline (&buf, &len, mdadm) > 0)
+     {
+       char *ptr;
++      /* LVM adds two spaces as standard prefix */
+       for (ptr = buf; ptr < buf + 2 && *ptr == ' '; ptr++);
+       if (*ptr == '\0')
+ 	continue;
+-- 
+tg: (ebd40b6..) u/strip-pv-trailing-blanks (depends on: master)
 
