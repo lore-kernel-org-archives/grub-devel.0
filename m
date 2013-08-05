@@ -1,45 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1V5xHb-0001W4-Un
-	for mharc-grub-devel@gnu.org; Sun, 04 Aug 2013 08:19:35 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:50652)
+	id 1V6Od9-0004wE-D0
+	for mharc-grub-devel@gnu.org; Mon, 05 Aug 2013 13:31:39 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:56945)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1V5xHQ-0001Vv-RJ
-	for grub-devel@gnu.org; Sun, 04 Aug 2013 08:19:34 -0400
+	(envelope-from <chris@colorremedies.com>) id 1V6Od0-0004q4-Ji
+	for grub-devel@gnu.org; Mon, 05 Aug 2013 13:31:37 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1V5xHI-0008FW-DX
-	for grub-devel@gnu.org; Sun, 04 Aug 2013 08:19:24 -0400
-Received: from mail-lb0-x22f.google.com ([2a00:1450:4010:c04::22f]:47711)
+	(envelope-from <chris@colorremedies.com>) id 1V6Oct-0002S7-Ad
+	for grub-devel@gnu.org; Mon, 05 Aug 2013 13:31:30 -0400
+Received: from [50.115.112.57] (port=46869 helo=slmp-550-94.slc.westdc.net)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1V5xHI-0008FL-5Y
-	for grub-devel@gnu.org; Sun, 04 Aug 2013 08:19:16 -0400
-Received: by mail-lb0-f175.google.com with SMTP id 13so1445427lba.34
-	for <grub-devel@gnu.org>; Sun, 04 Aug 2013 05:19:15 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=from:to:subject:date:message-id:x-mailer;
-	bh=9M/nbEEc8Da7kxA+wOoHzfnYm7TMQdV6mMosALBLEus=;
-	b=IEADojw9vkmf7L8wLoUiqGIHRxNsBGTfballz8Wj5lo6ARnF9g7xicU2NrXEGhjkdt
-	7Q90Hd1qRCOmqDqeTutxtJnqJ/Znym1ySyIA/Bjtj4yF+m9z9f6vnd5kWzSBTRc56WL8
-	4lyKHWDamxN/QUC8NR6ckPbKpSsNU1izuBsMHa6aJijUajdJ9Rf5KMzikp3ZGQuBLgwZ
-	Va1yONMAmb9Cpqex9B7k+OySpQeLkuv6b0/WCiKY1vkOcFjUIXkqDd3mFfcjfM3R4MC7
-	Yozl7mSsUmavDVQ0wYixt0XqhJVWJUKn7UxWsj1IE2C0xUrELjxuLMEVT1LYEC3og/AL
-	dMBw==
-X-Received: by 10.152.29.103 with SMTP id j7mr6443725lah.7.1375618755060;
-	Sun, 04 Aug 2013 05:19:15 -0700 (PDT)
-Received: from localhost.localdomain (ppp79-139-160-84.pppoe.spdop.ru.
-	[79.139.160.84]) by mx.google.com with ESMTPSA id
-	eb20sm6912661lbb.15.2013.08.04.05.19.14 for <grub-devel@gnu.org>
-	(version=TLSv1.2 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Sun, 04 Aug 2013 05:19:14 -0700 (PDT)
-From: Andrey Borzenkov <arvidjaar@gmail.com>
-To: grub-devel@gnu.org
-Subject: [PATCH] remove unused attribute from grub_biosdisk_iterate pull
-	argument
-Date: Sun,  4 Aug 2013 16:19:10 +0400
-Message-Id: <1375618750-16210-1-git-send-email-arvidjaar@gmail.com>
-X-Mailer: git-send-email 1.8.1.4
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4010:c04::22f
+	(envelope-from <chris@colorremedies.com>) id 1V6Oct-0002RO-1C
+	for grub-devel@gnu.org; Mon, 05 Aug 2013 13:31:23 -0400
+Received: from c-67-165-243-162.hsd1.co.comcast.net ([67.165.243.162]:60051
+	helo=[192.168.1.126])
+	by slmp-550-94.slc.westdc.net with esmtpsa (TLSv1:AES128-SHA:128)
+	(Exim 4.80.1) (envelope-from <chris@colorremedies.com>)
+	id 1V6O3v-001cOq-DH
+	for grub-devel@gnu.org; Mon, 05 Aug 2013 10:55:15 -0600
+Content-Type: text/plain; charset=utf-8
+Mime-Version: 1.0 (Mac OS X Mail 6.5 \(1508\))
+Subject: Re: Why special linux code in grub2/util/grub-setup.c
+From: Chris Murphy <chris@colorremedies.com>
+In-Reply-To: <51F195D2.1070007@gmail.com>
+Date: Mon, 5 Aug 2013 10:55:13 -0600
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <3EE519E1-EDE9-4D41-B510-B7BD729E915F@colorremedies.com>
+References: <8513f87fd2e877871174acaf00583071.squirrel@bubecks.de>
+	<51DFAAB0.2040908@gmail.com> <51DFF9EC.7010801@bubecks.de>
+	<51F14448.2050103@gmail.com> <51F17F1E.4050400@bubecks.de>
+	<51F195D2.1070007@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+X-Mailer: Apple Mail (2.1508)
+X-AntiAbuse: This header was added to track abuse,
+	please include it with any abuse report
+X-AntiAbuse: Primary Hostname - slmp-550-94.slc.westdc.net
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - colorremedies.com
+X-Get-Message-Sender-Via: slmp-550-94.slc.westdc.net: authenticated_id:
+	whatever@colorremedies.com
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 50.115.112.57
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -52,29 +57,52 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 04 Aug 2013 12:19:34 -0000
+X-List-Received-Date: Mon, 05 Aug 2013 17:31:38 -0000
 
-It is not unused anymore.
+Summary: a way for grub-install to support installation to a partition =
+when formatted ext[234], without --force and blocklists.
 
-Signed-off-by: Andrey Borzenkov <arvidjaar@gmail.com>
 
----
- grub-core/disk/i386/pc/biosdisk.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+On Jul 25, 2013, at 3:17 PM, Vladimir '=CF=86-coder/phcoder' Serbinenko =
+<phcoder@gmail.com> wrote:
+>>=20
+>> The embedding zone is not accessible and could not be changed. This
+>> ensure, that block lists keep stable.
+>>=20
+>> If you want to change the content, then you have to install a new =
+file
+>> using IOCTL (and you will get back the previous embedded file in =
+exchange).
+>>=20
+> That's a problem since the old zone will stay here and it's one of big =
+vectors of problems with blocklists. This approach actually *ensures* =
+that blocklist will *change* every time so it makes some simultaneous =
+installations impossible and will create an illusion that any lingering =
+bootsector is still active. Better way would be:
+> 1) have a way to reserve some space, near the beginning. E.g. IOCTL =
+CREATE_EMBEDDING_ZONE with argument size=3D5M (number coming from my =
+draft on LVM zones). This has to have synchronous semantics. Blocklist =
+is fixed after this operation.
+> 2) A way to retrieve its blocklist
+> 3) A way to overwrite parts of its contents in a way that ensures =
+bypassing journal, COW, compression, encryption, hyperspace or any other =
+advanced features.
 
-diff --git a/grub-core/disk/i386/pc/biosdisk.c b/grub-core/disk/i386/pc/biosdisk.c
-index 7c8dca3..5e6d060 100644
---- a/grub-core/disk/i386/pc/biosdisk.c
-+++ b/grub-core/disk/i386/pc/biosdisk.c
-@@ -287,7 +287,7 @@ grub_biosdisk_call_hook (grub_disk_dev_iterate_hook_t hook, void *hook_data,
- 
- static int
- grub_biosdisk_iterate (grub_disk_dev_iterate_hook_t hook, void *hook_data,
--		       grub_disk_pull_t pull __attribute__ ((unused)))
-+		       grub_disk_pull_t pull)
- {
-   int num_floppies;
-   int drive;
--- 
-tg: (30313bb..) u/biosdisk_pull_unused (depends on: master)
+5MB? The current BIOS Boot is 1MB. And the Btrfs pad is 64KB. Are these =
+still sufficient?
+
+I'm uncertain of the scope, but the following bug indicates potentially =
+widespread use of LBA 36 as a start LBA by Dell, which leaves a totally =
+insufficiently sized MBR gap to install GRUB:
+
+https://bugzilla.redhat.com/show_bug.cgi?id=3D986431
+
+It seems there should be a way to accommodate this automagically by any =
+installer, presently they'll fail when installing to the disk device, =
+i.e. /dev/sda, where --force isn't applicable. It seems there'd need to =
+be a test for a sufficiently large MBR gap, and if not fallback to a way =
+to embed into a boot partition.
+
+
+Chris Murphy=
 
