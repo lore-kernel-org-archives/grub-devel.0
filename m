@@ -1,50 +1,40 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1V6Od9-0004wE-D0
-	for mharc-grub-devel@gnu.org; Mon, 05 Aug 2013 13:31:39 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:56945)
-	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <chris@colorremedies.com>) id 1V6Od0-0004q4-Ji
-	for grub-devel@gnu.org; Mon, 05 Aug 2013 13:31:37 -0400
+	id 1V6ckA-0001kb-Hw
+	for mharc-grub-devel@gnu.org; Tue, 06 Aug 2013 04:35:50 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:46558)
+	by lists.gnu.org with esmtp (Exim 4.71) (envelope-from <eyak@wp.pl>)
+	id 1V6ck1-0001jQ-Pv
+	for grub-devel@gnu.org; Tue, 06 Aug 2013 04:35:48 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <chris@colorremedies.com>) id 1V6Oct-0002S7-Ad
-	for grub-devel@gnu.org; Mon, 05 Aug 2013 13:31:30 -0400
-Received: from [50.115.112.57] (port=46869 helo=slmp-550-94.slc.westdc.net)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <chris@colorremedies.com>) id 1V6Oct-0002RO-1C
-	for grub-devel@gnu.org; Mon, 05 Aug 2013 13:31:23 -0400
-Received: from c-67-165-243-162.hsd1.co.comcast.net ([67.165.243.162]:60051
-	helo=[192.168.1.126])
-	by slmp-550-94.slc.westdc.net with esmtpsa (TLSv1:AES128-SHA:128)
-	(Exim 4.80.1) (envelope-from <chris@colorremedies.com>)
-	id 1V6O3v-001cOq-DH
-	for grub-devel@gnu.org; Mon, 05 Aug 2013 10:55:15 -0600
-Content-Type: text/plain; charset=utf-8
-Mime-Version: 1.0 (Mac OS X Mail 6.5 \(1508\))
-Subject: Re: Why special linux code in grub2/util/grub-setup.c
-From: Chris Murphy <chris@colorremedies.com>
-In-Reply-To: <51F195D2.1070007@gmail.com>
-Date: Mon, 5 Aug 2013 10:55:13 -0600
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <3EE519E1-EDE9-4D41-B510-B7BD729E915F@colorremedies.com>
-References: <8513f87fd2e877871174acaf00583071.squirrel@bubecks.de>
-	<51DFAAB0.2040908@gmail.com> <51DFF9EC.7010801@bubecks.de>
-	<51F14448.2050103@gmail.com> <51F17F1E.4050400@bubecks.de>
-	<51F195D2.1070007@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-X-Mailer: Apple Mail (2.1508)
-X-AntiAbuse: This header was added to track abuse,
-	please include it with any abuse report
-X-AntiAbuse: Primary Hostname - slmp-550-94.slc.westdc.net
-X-AntiAbuse: Original Domain - gnu.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - colorremedies.com
-X-Get-Message-Sender-Via: slmp-550-94.slc.westdc.net: authenticated_id:
-	whatever@colorremedies.com
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
+	(envelope-from <eyak@wp.pl>) id 1V6cjv-0006rR-B9
+	for grub-devel@gnu.org; Tue, 06 Aug 2013 04:35:41 -0400
+Received: from mx3.wp.pl ([212.77.101.7]:25363)
+	by eggs.gnu.org with esmtp (Exim 4.71) (envelope-from <eyak@wp.pl>)
+	id 1V6cju-0006qn-Rn
+	for grub-devel@gnu.org; Tue, 06 Aug 2013 04:35:35 -0400
+Received: (wp-smtpd smtp.wp.pl 18054 invoked from network);
+	6 Aug 2013 10:35:30 +0200
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wp.pl; s=1024a;
+	t=1375778130; bh=5jyn32AnjwyARbgGgk1CEDxVbH0JvZEjxqxB4DnudWY=;
+	h=From:To:Subject;
+	b=gnU9lW0GZvRoK44C3uSOwshuFe56fpDwERA6lHFxdkOvs8OP310l9Z5b7fHVN5HuB
+	ynQa3g0j5PvE6WfJwMgvAq5D67qbY51wNYV8dMj9NouGtsk1sU90tgkV7/AsuJReF/
+	/Q4hmaKZ0j93wCicVEpCsurdQjezobfLTF7ZycPY=
+Received: from mail.kontron.pl (eyak@[217.153.153.212])
+	(envelope-sender <eyak@wp.pl>) by smtp.wp.pl (WP-SMTPD) with SMTP
+	for <grub-devel@gnu.org>; 6 Aug 2013 10:35:30 +0200
+Message-ID: <5200B552.4020705@wp.pl>
+Date: Tue, 06 Aug 2013 10:35:30 +0200
+From: Pawel Wojtalczyk <eyak@wp.pl>
+MIME-Version: 1.0
+To: grub-devel@gnu.org
+Subject: ctrl-x / ctrl-c may not work under GRUB2 with EFI
+Content-Type: multipart/alternative;
+	boundary="------------010300070404020802020508"
+X-WP-AV: skaner antywirusowy poczty Wirtualnej Polski S. A.
+X-WP-SPAM: NO 0000000 [YeP0]                               
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 50.115.112.57
+X-Received-From: 212.77.101.7
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -57,52 +47,137 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 05 Aug 2013 17:31:38 -0000
+X-List-Received-Date: Tue, 06 Aug 2013 08:35:48 -0000
 
-Summary: a way for grub-install to support installation to a partition =
-when formatted ext[234], without --force and blocklists.
+This is a multi-part message in MIME format.
+--------------010300070404020802020508
+Content-Type: text/plain; charset=ISO-8859-2; format=flowed
+Content-Transfer-Encoding: 7bit
 
+Hello,
 
-On Jul 25, 2013, at 3:17 PM, Vladimir '=CF=86-coder/phcoder' Serbinenko =
-<phcoder@gmail.com> wrote:
->>=20
->> The embedding zone is not accessible and could not be changed. This
->> ensure, that block lists keep stable.
->>=20
->> If you want to change the content, then you have to install a new =
-file
->> using IOCTL (and you will get back the previous embedded file in =
-exchange).
->>=20
-> That's a problem since the old zone will stay here and it's one of big =
-vectors of problems with blocklists. This approach actually *ensures* =
-that blocklist will *change* every time so it makes some simultaneous =
-installations impossible and will create an illusion that any lingering =
-bootsector is still active. Better way would be:
-> 1) have a way to reserve some space, near the beginning. E.g. IOCTL =
-CREATE_EMBEDDING_ZONE with argument size=3D5M (number coming from my =
-draft on LVM zones). This has to have synchronous semantics. Blocklist =
-is fixed after this operation.
-> 2) A way to retrieve its blocklist
-> 3) A way to overwrite parts of its contents in a way that ensures =
-bypassing journal, COW, compression, encryption, hyperspace or any other =
-advanced features.
+I run GRUB2 as 64-bit EFI application and I use gfxterm and serial as 
+output.
 
-5MB? The current BIOS Boot is 1MB. And the Btrfs pad is 64KB. Are these =
-still sufficient?
+I would like to edit commands before boot by type 'e' command. Then I 
+would like to boot by press ctrl-x, but unfortunately the boot does not 
+appears.
 
-I'm uncertain of the scope, but the following bug indicates potentially =
-widespread use of LBA 36 as a start LBA by Dell, which leaves a totally =
-insufficiently sized MBR gap to install GRUB:
+The reason is that in AMI and Phoenix BIOSes when ctrl key is pressed 
+then EFI_SIMPLE_TEXT_INPUT_PROTOCOL protocol returns VT100 style 
+encoding of pressed unicode character ( 
+http://www.vt100.net/docs/vt100-ug/table3-5.html).
 
-https://bugzilla.redhat.com/show_bug.cgi?id=3D986431
+I tried to use EFI_SIMPLE_TEXT_INPUT_EX_PROTOCOL to get the pressed key 
+modifier (ctrl, alt, etc), but in case when serial console redirection 
+enabled in Phoenix BIOS, none characters are received via serial with 
+EFI_SIMPLE_TEXT_INPUT_EX_PROTOCOL(with AMI BIOS characters are received 
+in VT100 encoding style).
 
-It seems there should be a way to accommodate this automagically by any =
-installer, presently they'll fail when installing to the disk device, =
-i.e. /dev/sda, where --force isn't applicable. It seems there'd need to =
-be a test for a sufficiently large MBR gap, and if not fallback to a way =
-to embed into a boot partition.
+So maybe we can do another way. Maybe we can explicitly set key modifier 
+(as in grub_terminfo_getkey() with 
+http://wiki.phoenix.com/wiki/index.php/Unicode_Control_Characters 
+restrictions) as following:
 
+--- grub.orig/grub-core/term/efi/console.c      2013-07-31 
+07:50:52.000000000 +0200
++++ grub/grub-core/term/efi/console.c   2013-08-06 10:28:26.117499386 +0200
+@@ -125,7 +125,12 @@
+      return GRUB_TERM_NO_KEY;
 
-Chris Murphy=
+    if (key.scan_code == 0)
+-    return key.unicode_char;
++#if defined (__i386__) || defined (__x86_64__)
++    if (key.unicode_char < 0x20 && key.unicode_char != 0 && 
+key.unicode_char != '\t' && key.unicode_char != '\b' && key.unicode_char 
+!= '\n' && key.unicode_char != '\r')
++      return GRUB_TERM_CTRL | (key.unicode_char - 1 + 'a');
++    else
++#endif /* defined (__i386__) || defined (__x86_64__) */
++      return key.unicode_char;
+    else if (key.scan_code < ARRAY_SIZE (efi_codes))
+      return efi_codes[key.scan_code];
+
+In some remote systems EFI serial redirection must be enabled and thus 
+we cannot use serial (as termianl_input) module in GRUB2 and in such 
+case it would be good to allow add support for ctrl-x/ctrl-c under GRUB2 
+via serial console redirection enabled in EFI and attached USB keyboard.
+
+Regrads
+Pawel Wojtalczyk
+
+--------------010300070404020802020508
+Content-Type: text/html; charset=ISO-8859-2
+Content-Transfer-Encoding: 8bit
+
+<html>
+  <head>
+
+    <meta http-equiv="content-type" content="text/html; charset=ISO-8859-2">
+  </head>
+  <body bgcolor="#FFFFFF" text="#000000">
+    Hello,<br>
+    <br>
+    I run GRUB2 as 64-bit EFI application and I use gfxterm and serial
+    as output. <br>
+    <br>
+    I would like to edit commands before boot by type 'e' command. Then
+    I would like to boot by press ctrl-x, but unfortunately the boot
+    does not appears. <br>
+    <br>
+    The reason is that in AMI and Phoenix BIOSes when ctrl key is
+    pressed then EFI_SIMPLE_TEXT_INPUT_PROTOCOL protocol returns VT100
+    style encoding of pressed unicode character (
+    <meta http-equiv="content-type" content="text/html;
+      charset=ISO-8859-2">
+    <a href="http://www.vt100.net/docs/vt100-ug/table3-5.html">http://www.vt100.net/docs/vt100-ug/table3-5.html</a>).
+    <br>
+    <br>
+    I tried to use EFI_SIMPLE_TEXT_INPUT_EX_PROTOCOL to get the pressed
+    key modifier (ctrl, alt, etc), but in case when serial console
+    redirection enabled in Phoenix BIOS, none characters are received
+    via serial with EFI_SIMPLE_TEXT_INPUT_EX_PROTOCOL(with AMI BIOS
+    characters are received in VT100 encoding style).<br>
+    <br>
+    So maybe we can do another way. Maybe we can explicitly set key
+    modifier (as in grub_terminfo_getkey() with
+    <meta http-equiv="content-type" content="text/html;
+      charset=ISO-8859-2">
+    <a
+      href="http://wiki.phoenix.com/wiki/index.php/Unicode_Control_Characters">http://wiki.phoenix.com/wiki/index.php/Unicode_Control_Characters</a>
+    restrictions) as following:<br>
+    <br>
+    <tt>--- grub.orig/grub-core/term/efi/console.c      2013-07-31
+      07:50:52.000000000 +0200<br>
+      +++ grub/grub-core/term/efi/console.c   2013-08-06
+      10:28:26.117499386 +0200<br>
+      @@ -125,7 +125,12 @@<br>
+           return GRUB_TERM_NO_KEY;<br>
+       <br>
+         if (key.scan_code == 0)<br>
+      -    return key.unicode_char;<br>
+      +#if defined (__i386__) || defined (__x86_64__)<br>
+      +    if (key.unicode_char &lt; 0x20 &amp;&amp; key.unicode_char !=
+      0 &amp;&amp; key.unicode_char != '\t' &amp;&amp; key.unicode_char
+      != '\b' &amp;&amp; key.unicode_char != '\n' &amp;&amp;
+      key.unicode_char != '\r')<br>
+      +      return GRUB_TERM_CTRL | (key.unicode_char - 1 + 'a');<br>
+      +    else<br>
+      +#endif /* defined (__i386__) || defined (__x86_64__) */<br>
+      +      return key.unicode_char;<br>
+         else if (key.scan_code &lt; ARRAY_SIZE (efi_codes))<br>
+           return efi_codes[key.scan_code];</tt><br>
+    <br>
+    In some remote systems EFI serial redirection must be enabled and
+    thus we cannot use serial (as termianl_input) module in GRUB2 and in
+    such case it would be good to allow add support for ctrl-x/ctrl-c
+    under GRUB2 via serial console redirection enabled in EFI and
+    attached USB keyboard.<br>
+    <br>
+    Regrads<br>
+    Pawel Wojtalczyk<br>
+  </body>
+</html>
+
+--------------010300070404020802020508--
 
