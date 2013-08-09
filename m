@@ -1,56 +1,40 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1V7ccJ-0007M3-9T
-	for mharc-grub-devel@gnu.org; Thu, 08 Aug 2013 22:39:51 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:55247)
+	id 1V7rPq-0007rR-53
+	for mharc-grub-devel@gnu.org; Fri, 09 Aug 2013 14:27:58 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:51648)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1V7ccD-0007L6-9l
-	for grub-devel@gnu.org; Thu, 08 Aug 2013 22:39:50 -0400
+	(envelope-from <starous@volny.cz>) id 1V7rPi-0007q7-28
+	for grub-devel@gnu.org; Fri, 09 Aug 2013 14:27:56 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1V7cc8-0001Xw-DC
-	for grub-devel@gnu.org; Thu, 08 Aug 2013 22:39:45 -0400
-Received: from mail-lb0-x233.google.com ([2a00:1450:4010:c04::233]:38697)
+	(envelope-from <starous@volny.cz>) id 1V7rPc-0005tw-JN
+	for grub-devel@gnu.org; Fri, 09 Aug 2013 14:27:49 -0400
+Received: from smtp.volny.cz ([2001:4de8:71c:62::33]:60319)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1V7cc8-0001Xh-4v
-	for grub-devel@gnu.org; Thu, 08 Aug 2013 22:39:40 -0400
-Received: by mail-lb0-f179.google.com with SMTP id v1so2920791lbd.38
-	for <grub-devel@gnu.org>; Thu, 08 Aug 2013 19:39:39 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:cc:subject:message-id:in-reply-to:references
-	:mime-version:content-type;
-	bh=YVip1TxI4Q7OQfmdo8KBOyskMQrAvrER9YrAAoNcW7k=;
-	b=Yz5YdxVirrh/SWqVqdeL2PeUiOc5g2GCE524UgJB2ACQRGWOWallKArw06IofidG4q
-	eDHedrFMzH2IXrNIzUw4Cf7aNxJ2aaKNG3KbIPYoJyvrc4636eyKHkkHpctc61zGV+sl
-	Vmc01lSZRTrdffcvG+i63tfE1AlX176mo0awq1vcnO77QFrIieDIjDkGs3namyV2vBBo
-	T1Dq/mqzgG1mPzAkLDe8VDuYn56yxshHd8Ime55VmzHIcrveiyvvksuyjY8IIEt1LlKd
-	xBXtR8upZGfxCEKC1WDrJVK0ejC9rAXCaeQwtIACTrJK6CLQ7Hg5HzKgTg6ppL5xNfO3
-	pL1Q==
-X-Received: by 10.152.18.164 with SMTP id x4mr4934083lad.71.1376015979120;
-	Thu, 08 Aug 2013 19:39:39 -0700 (PDT)
-Received: from opensuse.site (ppp79-139-160-84.pppoe.spdop.ru. [79.139.160.84])
-	by mx.google.com with ESMTPSA id p10sm5721399lap.8.2013.08.08.19.39.38
-	for <multiple recipients>
-	(version=SSLv3 cipher=RC4-SHA bits=128/128);
-	Thu, 08 Aug 2013 19:39:38 -0700 (PDT)
-Date: Fri, 9 Aug 2013 06:39:35 +0400
-From: Andrey Borzenkov <arvidjaar@gmail.com>
+	(envelope-from <starous@volny.cz>) id 1V7rPc-0005tV-D3
+	for grub-devel@gnu.org; Fri, 09 Aug 2013 14:27:44 -0400
+Received: from [192.168.6.11] (unknown [193.86.90.90])
+	(using TLSv1 with cipher DHE-RSA-CAMELLIA256-SHA (256/256 bits))
+	(No client certificate requested)
+	(Authenticated sender: starous@volny.cz)
+	by smtp.volny.cz (Postfix) with ESMTPSA id DD546260A79
+	for <grub-devel@gnu.org>; Fri,  9 Aug 2013 20:27:40 +0200 (CEST)
+Message-ID: <520534A0.4030009@volny.cz>
+Date: Fri, 09 Aug 2013 20:27:44 +0200
+From: =?windows-1252?Q?Ale=9A_Nesrsta?= <starous@volny.cz>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:17.0) Gecko/20130625 Thunderbird/17.0.7
+MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH 1/5] Fix reporting of RAIDZ vdevs in zfsinfo
-Message-ID: <20130809063935.0396c64f@opensuse.site>
-In-Reply-To: <52043133.6080603@massimo-maggi.eu>
-References: <cover.1359973957.git.me@massimo-maggi.eu>
-	<510F96B1.6080509@massimo-maggi.eu> <5185928A.9060905@gmail.com>
-	<5187C6B6.1060709@massimo-maggi.eu> <5187F205.8000105@gmail.com>
-	<51881A91.6050603@massimo-maggi.eu>
-	<52043133.6080603@massimo-maggi.eu>
-X-Mailer: Claws Mail 3.9.0 (GTK+ 2.24.18; x86_64-suse-linux-gnu)
-Mime-Version: 1.0
-Content-Type: multipart/signed; micalg=PGP-SHA1;
-	boundary="Sig_/jsAaKbrWbb4asURmCf2+ARo";
-	protocol="application/pgp-signature"
+Subject: Re: Missing USB devices.
+References: <BBCDB0B9B472124D9EED8CB900AA04CA1420D64F@corpappl747.corp.saab.se>
+	<20130807201137.08332daf@opensuse.site>
+	<BBCDB0B9B472124D9EED8CB900AA04CA1420D68D@corpappl747.corp.saab.se>
+In-Reply-To: <BBCDB0B9B472124D9EED8CB900AA04CA1420D68D@corpappl747.corp.saab.se>
+Content-Type: text/plain; charset=windows-1252; format=flowed
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c04::233
-Cc: me@massimo-maggi.eu
+X-Received-From: 2001:4de8:71c:62::33
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,63 +47,85 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 09 Aug 2013 02:39:50 -0000
+X-List-Received-Date: Fri, 09 Aug 2013 18:27:56 -0000
 
---Sig_/jsAaKbrWbb4asURmCf2+ARo
-Content-Type: text/plain; charset=KOI8-R
-Content-Transfer-Encoding: quoted-printable
+Hi,
 
-=F7 Fri, 09 Aug 2013 02:00:51 +0200
-Massimo Maggi <me@massimo-maggi.eu> =D0=C9=DB=C5=D4:
+please send output of
+lspci -vvv
+lsusb -vvv
+Run it as root or via sudo.
 
-> On 06/05/2013 23:03, Massimo Maggi wrote:
-> >=20
-> > When the issue about the infinite loop gets fully understood and fixed,
-> > I'll send an updated set of patches.
->=20
-> Sorry for the long wait, I was really busy.
-> I've seen that the previous patches were merged. :)
-> In https://github.com/maxximino/grub2/issues/1,
-> Christopher Siden suggested as a proper fix to check the zio_eck_t
-> structure inside the vdev_phys_t structure, which includes a magic
-> number, to be sure that the code is looking as a real ZFS filesystem.
-> I've added also the validation of the SHA256 checksum of the structure
-> itself, so we know that we are not dealing with corrupted or improper dat=
-a.
-> You can find the patch attached.
+Some general advices:
 
-> +  phys=3D(vdev_phys_t*)nvlist;
-> +  if( grub_zfs_to_cpu64(phys->vp_zbt.zec_magic,
-> +	  GRUB_ZFS_LITTLE_ENDIAN) =3D=3D ZEC_MAGIC)
-> +    {
-> +      endian =3D GRUB_ZFS_LITTLE_ENDIAN;
-> +    }
-> +  else if(grub_zfs_to_cpu64(phys->vp_zbt.zec_magic,
-> +	  GRUB_ZFS_BIG_ENDIAN) !=3D ZEC_MAGIC)
+1.
+Do not include "insmod usb_keyboard" - this module should be loaded 
+automatically from usb module.
 
-This condition sounds strange. Should it not be " =3D=3D ZEC_MAGIC"?
+2.
+If Your keyboard is connected to USB controller via hub (it can be 
+internal, integrated in PC), try my patch which I sent in thread
+"[PATCH] Re: [grub-devel] loongson-2f mini-pc (fuloong) elf image 
+generation." (sent at 18.7.2013 18:10 CET).
+AFAIK, this patch is not included in trunk yet (I didn't commit it yet - 
+and probably nobody else) - it may help (if it is Your case).
 
-> +    {
-> +      endian =3D GRUB_ZFS_BIG_ENDIAN;
-> +    }
+BR,
+Ales
 
-
-> Regards,
-> Massimo Maggi
->=20
-
-
---Sig_/jsAaKbrWbb4asURmCf2+ARo
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Disposition: attachment; filename=signature.asc
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2.0.19 (GNU/Linux)
-
-iEYEARECAAYFAlIEVmcACgkQR6LMutpd94w5AACffLe3VPAg+/h2OM0Ioo9pPb+K
-XHYAninWrmC3qR4PVrGHV8G5xmy3lX1D
-=xtzy
------END PGP SIGNATURE-----
-
---Sig_/jsAaKbrWbb4asURmCf2+ARo--
+Dne 8.8.2013 09:22, Melki Christian (consultant) napsal(a):
+>>> Hi.
+>>>
+>>> I'm running trunk version 5079 on a rather normal PC. EHCI + UHCI
+>> controller.
+>>
+>> Did it work in earlier versions?
+>
+> I made a rather big jump...
+> from a backported usb stack on 1.99 to trunk. :(
+> Anyway, I solved both my problems.
+> I solved them both with letting devices settle before using them.
+> Don't know why, and I don't like the solution either (letting devices settle that is...)
+> The keyboard seems just to take a while to get identified properly.
+> So I do a sleep interruptible to drive the getkey -> usb_poll and let the devices get detected.
+>
+> If I just do:
+>
+> insmod ehci
+> insmod uhci
+> insmod usb_keyboard
+>
+> <use getkey here in some program>
+>
+> things just break... and I get stalls forever from grub when it is trying to talk to the keyboard.
+>
+> If I insert a sleep -i  5 before using it and look at the debug from the keyboards I can see that
+> the keyboards get initialized (takes a while) and then it is perfectly fine to use it.
+>
+> This is ugly, I don't like it and there is atleast one bug or an archtectural problem somewhere.
+> Btw, normal sleep should do the same as interruptible?
+> Just do the same and throw away the getkey result.
+> I don't get why they are assymetrical? There is no halt or powersaving anyway.
+> Normal sleep just stops processing anything since grub is driven from the term layer.
+> That's just annoying.
+>
+>>
+>>> I load all USB drivers including OHCI. Now with this latest version GRUB
+>> doesn't seem to want to talk to my keyboard anymore.
+>>> If I replug the device and reload usb_keyboard then it might work, but not
+>> right off the bat.
+>>> I also have a CCID smartcard reader and it is the same story there.
+>>> A normal keyboard plugged while running seems to work just fine though.
+>>> All devices are listed with the "usb" command. It looks like it can do
+>>> control transfers but not real transfers. (lost configuration, reset device?) I
+>> noticed that Ales had a similar problem with the fuloong device with OHCI. I
+>> don't run OHCI so...
+>>>
+>>> I am a little bit lost
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
