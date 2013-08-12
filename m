@@ -1,43 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1V8ty6-0005Ww-NX
-	for mharc-grub-devel@gnu.org; Mon, 12 Aug 2013 11:23:38 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:57245)
+	id 1V8tyA-0005cF-65
+	for mharc-grub-devel@gnu.org; Mon, 12 Aug 2013 11:23:42 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:59786)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mirabarukaso@hotmail.com>) id 1V8lNU-0000rX-3N
-	for grub-devel@gnu.org; Mon, 12 Aug 2013 02:13:21 -0400
+	(envelope-from <dank@x263.net>) id 1V8lYl-0004Fk-A2
+	for grub-devel@gnu.org; Mon, 12 Aug 2013 02:25:00 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <mirabarukaso@hotmail.com>) id 1V8lNL-0007s7-Fj
-	for grub-devel@gnu.org; Mon, 12 Aug 2013 02:13:16 -0400
-Resent-Message-Id: <E1V8lNL-0007s7-Fj@eggs.gnu.org>
-Received: from blu0-omc3-s22.blu0.hotmail.com ([65.55.116.97]:52986)
+	(envelope-from <dank@x263.net>) id 1V8lYg-0004Pe-3F
+	for grub-devel@gnu.org; Mon, 12 Aug 2013 02:24:55 -0400
+Received: from [211.150.72.20] (port=42541 helo=smtp.263.net)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mirabarukaso@hotmail.com>) id 1V8lNL-0007rh-3Z
-	for grub-devel@gnu.org; Mon, 12 Aug 2013 02:13:07 -0400
-Received: from BLU0-SMTP141 ([65.55.116.72]) by blu0-omc3-s22.blu0.hotmail.com
-	with Microsoft SMTPSVC(6.0.3790.4675); 
-	Sun, 11 Aug 2013 23:13:06 -0700
-X-TMN: [MhSn+uDVEVjDqE/wtIRJdzD3s+nB/Otr]
-X-Originating-Email: [mirabarukaso@hotmail.com]
-Message-ID: <BLU0-SMTP14110C4F81D0EE3242F523BCA5B0@phx.gbl>
-Received: from [192.168.50.49] ([124.205.50.106]) by BLU0-SMTP141.phx.gbl over
-	TLS secured channel with Microsoft SMTPSVC(6.0.3790.4675); 
-	Sun, 11 Aug 2013 23:12:57 -0700
+	(envelope-from <dank@x263.net>) id 1V8lYc-0004NC-Uu
+	for grub-devel@gnu.org; Mon, 12 Aug 2013 02:24:50 -0400
+Received: from smtp.263.net (localhost.localdomain [127.0.0.1])
+	by smtp2.263.net (Postfix) with ESMTP id CD207A091
+	for <grub-devel@gnu.org>; Mon, 12 Aug 2013 14:24:35 +0800 (CST)
+X-263anti-spam: KSV:0;
+X-KSVirus-check: 0
+X-SENDER: dank@x263.net
+Received: from [192.168.50.49] (localhost.localdomain [127.0.0.1])
+	by smtp.263.net (Postfix) with ESMTP id 5088B456
+	for <grub-devel@gnu.org>; Mon, 12 Aug 2013 14:24:35 +0800 (CST)
+X-SENDER-IP: 124.205.50.106
+X-LOGIN-NAME: dank@x263.net
+X-ATTACHMENT-NUM: 0
+X-SENDER: dank@x263.net
+X-DNS-TYPE: 0
+Received: from [192.168.50.49] (unknown [124.205.50.106])
+	by smtp.263.net (Postfix) whith ESMTP id 3406HX2IQL;
+	Mon, 12 Aug 2013 14:24:35 +0800 (CST)
+From: oOkami <dank@x263.net>
 Content-Type: multipart/alternative;
-	boundary="Apple-Mail=_828D1ABD-B4D7-4ADA-AF30-1C05FB04F125"
-MIME-Version: 1.0 (Mac OS X Mail 6.5 \(1508\))
+	boundary="Apple-Mail=_448AD9AD-B9E4-4F11-ADCB-E749DA5B03C6"
 Subject: Packing mods problem on Loonson 3A/B
-From: oOkami <mirabarukaso@hotmail.com>
-Resent-From: oOkami <mirabarukaso@hotmail.com>
-Date: Mon, 12 Aug 2013 13:53:56 +0800
-Resent-Date: Mon, 12 Aug 2013 14:12:50 +0800
-Resent-To: "grub-devel@gnu.org" <grub-devel@gnu.org>
-To: grub-devel@gnu.org
+Message-Id: <F74B540F-2392-4C8B-9AA6-AC28C1E4A860@x263.net>
+Date: Mon, 12 Aug 2013 14:24:34 +0800
+To: "grub-devel@gnu.org" <grub-devel@gnu.org>
+Mime-Version: 1.0 (Mac OS X Mail 6.5 \(1508\))
 X-Mailer: Apple Mail (2.1508)
-X-OriginalArrivalTime: 12 Aug 2013 06:13:01.0037 (UTC)
-	FILETIME=[FF6D79D0:01CE9722]
-X-detected-operating-system: by eggs.gnu.org: Windows XP
-X-Received-From: 65.55.116.97
-X-Mailman-Approved-At: Mon, 12 Aug 2013 11:23:36 -0400
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
+X-Received-From: 211.150.72.20
+X-Mailman-Approved-At: Mon, 12 Aug 2013 11:23:40 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -50,11 +53,13 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 12 Aug 2013 06:13:22 -0000
+X-List-Received-Date: Mon, 12 Aug 2013 06:25:00 -0000
 
---Apple-Mail=_828D1ABD-B4D7-4ADA-AF30-1C05FB04F125
+
+--Apple-Mail=_448AD9AD-B9E4-4F11-ADCB-E749DA5B03C6
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="us-ascii"
+Content-Type: text/plain;
+	charset=us-ascii
 
 Hello,
 
@@ -98,48 +103,49 @@ unknown capability 0x70100 =3D 0x1040000, not stripped
 
 
 
-
---Apple-Mail=_828D1ABD-B4D7-4ADA-AF30-1C05FB04F125
+--Apple-Mail=_448AD9AD-B9E4-4F11-ADCB-E749DA5B03C6
 Content-Type: multipart/mixed;
-	boundary="Apple-Mail=_B786CB12-5AD9-4AAC-BBD7-C2D962E65125"
+	boundary="Apple-Mail=_BAAA8D24-A39E-4D69-A052-09F9D37C0574"
 
---Apple-Mail=_B786CB12-5AD9-4AAC-BBD7-C2D962E65125
+
+--Apple-Mail=_BAAA8D24-A39E-4D69-A052-09F9D37C0574
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/html; charset="us-ascii"
+Content-Type: text/html;
+	charset=us-ascii
 
 <html><head><meta http-equiv=3D"Content-Type" content=3D"text/html =
 charset=3Dus-ascii"></head><body style=3D"word-wrap: break-word; =
--webkit-nbsp-mode: space; -webkit-line-break: after-white-space; "><meta =
-http-equiv=3D"Content-Type" content=3D"text/html charset=3Dus-ascii"><div =
+-webkit-nbsp-mode: space; -webkit-line-break: after-white-space; "><div =
 style=3D"word-wrap: break-word; -webkit-nbsp-mode: space; =
--webkit-line-break: after-white-space; "><meta http-equiv=3D"Content-Type"=
- content=3D"text/html charset=3Dus-ascii"><div style=3D"word-wrap: =
+-webkit-line-break: after-white-space; "><div style=3D"word-wrap: =
 break-word; -webkit-nbsp-mode: space; -webkit-line-break: =
-after-white-space; "><font face=3D"Helvetica">Hello,</font><div><font =
+after-white-space; "><div style=3D"word-wrap: break-word; =
+-webkit-nbsp-mode: space; -webkit-line-break: after-white-space; "><font =
+face=3D"Helvetica">Hello,</font><div><font =
 face=3D"Helvetica"><br></font></div><div><font face=3D"Helvetica"><span =
-class=3D"Apple-tab-span" style=3D"white-space:pre">	</span>I'm =
+class=3D"Apple-tab-span" style=3D"white-space: pre; ">	</span>I'm =
 working on 2.00src for Loongson 3A/B. So far, I can compiled them and =
 run into "grub rescue" screen(by UEFI Bios LoadImage kernel.img), see =
 attach.</font></div><div><font face=3D"Helvetica"><span =
-class=3D"Apple-tab-span" style=3D"white-space:pre">	</span>The =
+class=3D"Apple-tab-span" style=3D"white-space: pre; ">	</span>The =
 problem is I can't pack mods with grub-mkimage command, it doesn't work =
 neither loongson(2F?) &nbsp;nor EFI mode.&nbsp;For&nbsp;1.99rc1 we used =
 to pack mods into mips/efi/init.c and compile to a stand along =
 kernel.img, it's not a smart idea at all.&nbsp;</font></div><div><font =
-face=3D"Helvetica"><span class=3D"Apple-tab-span" =
-style=3D"white-space:pre">	</span>Now we are on the whole new =
-source and 4.8.1 mips64el gcc, in my point of view we must build it in =
-correct way like others.&nbsp;</font></div><div><font =
+face=3D"Helvetica"><span class=3D"Apple-tab-span" style=3D"white-space: =
+pre; ">	</span>Now we are on the whole new source and 4.8.1 mips64el =
+gcc, in my point of view we must build it in correct way like =
+others.&nbsp;</font></div><div><font =
 face=3D"Helvetica"><br></font></div><div><font face=3D"Helvetica"><b><span=
- class=3D"Apple-tab-span" style=3D"white-space:pre">	</span>I need =
+ class=3D"Apple-tab-span" style=3D"white-space: pre; ">	</span>I need =
 your suggestions about how to packing kernel.img with other =
 mods</b>,&nbsp;seems&nbsp; "objcopy" didn't work for me. Last week, I =
 was tired to build my own mkimage tools, this website may help:&nbsp;<a =
 href=3D"https://dmz-portal.mips.com/wiki/MIPS_relocation_types">https://dm=
-z-portal.mips.com/wiki/MIPS_relocation_types</a> , really hard and I =
-don't know what if it's a wrong way or not.</font></div><div><font =
+z-portal.mips.com/wiki/MIPS_relocation_types</a>&nbsp;, really hard and =
+I don't know what if it's a wrong way or not.</font></div><div><font =
 face=3D"Helvetica"><br></font></div><div><font face=3D"Helvetica"><span =
-class=3D"Apple-tab-span" style=3D"white-space:pre">	</span>Awaiting =
+class=3D"Apple-tab-span" style=3D"white-space: pre; ">	</span>Awaiting =
 for your reply, thanks.</font></div><div><br></div><div><font =
 face=3D"Helvetica">Regards,</font></div><div><font =
 face=3D"Helvetica"><br></font></div><div><font =
@@ -159,11 +165,14 @@ grub-core/part_msdos.mod</div><div>grub-core/part_msdos.mod: ELF 32-bit =
 LSB relocatable, MIPS, N32 MIPS-III version 1 (SYSV), with unknown =
 capability 0xf41 =3D 0x756e6700, with unknown capability 0x70100 =3D =
 0x1040000, not stripped</div></font></div><div><br></div><div><font =
-face=3D"Helvetica"><br></font></div><div></div></div></div></body></html>=
+face=3D"Helvetica"><br></font></div><div></div></div></div></div></body></=
+html>=
 
---Apple-Mail=_B786CB12-5AD9-4AAC-BBD7-C2D962E65125
-Content-Disposition: attachment; filename="kernel.txt"
-Content-Type: text/plain; name="kernel.txt"
+--Apple-Mail=_BAAA8D24-A39E-4D69-A052-09F9D37C0574
+Content-Disposition: attachment;
+	filename=kernel.txt
+Content-Type: text/plain;
+	name="kernel.txt"
 Content-Transfer-Encoding: quoted-printable
 
 argc=3D2
@@ -509,14 +518,17 @@ There are no Symbol Table in this file.
 ********** Relocation Section START **********=20
 There are no Symbol Table in this file.
 
---Apple-Mail=_B786CB12-5AD9-4AAC-BBD7-C2D962E65125
+--Apple-Mail=_BAAA8D24-A39E-4D69-A052-09F9D37C0574
 Content-Transfer-Encoding: 7bit
-Content-Type: text/html; charset="us-ascii"
+Content-Type: text/html;
+	charset=us-ascii
 
-<html><body style="word-wrap: break-word; -webkit-nbsp-mode: space; -webkit-line-break: after-white-space; "><head><meta http-equiv="Content-Type" content="text/html charset=us-ascii"></head><div style="word-wrap: break-word; -webkit-nbsp-mode: space; -webkit-line-break: after-white-space; "><meta http-equiv="Content-Type" content="text/html charset=us-ascii"><div style="word-wrap: break-word; -webkit-nbsp-mode: space; -webkit-line-break: after-white-space; "><meta http-equiv="Content-Type" content="text/html charset=us-ascii"><div></div></div></div></body></html>
---Apple-Mail=_B786CB12-5AD9-4AAC-BBD7-C2D962E65125
-Content-Disposition: attachment; filename="part_msdos.txt"
-Content-Type: text/plain; name="part_msdos.txt"
+<html><body style="word-wrap: break-word; -webkit-nbsp-mode: space; -webkit-line-break: after-white-space; "><head><meta http-equiv="Content-Type" content="text/html charset=us-ascii"></head><div style="word-wrap: break-word; -webkit-nbsp-mode: space; -webkit-line-break: after-white-space; "><div style="word-wrap: break-word; -webkit-nbsp-mode: space; -webkit-line-break: after-white-space; "><div style="word-wrap: break-word; -webkit-nbsp-mode: space; -webkit-line-break: after-white-space; "><div></div></div></div></div></body></html>
+--Apple-Mail=_BAAA8D24-A39E-4D69-A052-09F9D37C0574
+Content-Disposition: attachment;
+	filename=part_msdos.txt
+Content-Type: text/plain;
+	name="part_msdos.txt"
 Content-Transfer-Encoding: quoted-printable
 
 argc=3D2
@@ -1095,15 +1107,16 @@ grub_partition_msdos_iterate
 0x00000370=20
 
 
---Apple-Mail=_B786CB12-5AD9-4AAC-BBD7-C2D962E65125
+--Apple-Mail=_BAAA8D24-A39E-4D69-A052-09F9D37C0574
 Content-Transfer-Encoding: 7bit
-Content-Type: text/html; charset="us-ascii"
+Content-Type: text/html;
+	charset=us-ascii
 
-<html><body style="word-wrap: break-word; -webkit-nbsp-mode: space; -webkit-line-break: after-white-space; "><head><meta http-equiv="Content-Type" content="text/html charset=us-ascii"></head><div style="word-wrap: break-word; -webkit-nbsp-mode: space; -webkit-line-break: after-white-space; "><meta http-equiv="Content-Type" content="text/html charset=us-ascii"><div style="word-wrap: break-word; -webkit-nbsp-mode: space; -webkit-line-break: after-white-space; "><meta http-equiv="Content-Type" content="text/html charset=us-ascii"><div></div></div></div></body></html>
---Apple-Mail=_B786CB12-5AD9-4AAC-BBD7-C2D962E65125
+<html><body style="word-wrap: break-word; -webkit-nbsp-mode: space; -webkit-line-break: after-white-space; "><head><meta http-equiv="Content-Type" content="text/html charset=us-ascii"></head><div style="word-wrap: break-word; -webkit-nbsp-mode: space; -webkit-line-break: after-white-space; "><div style="word-wrap: break-word; -webkit-nbsp-mode: space; -webkit-line-break: after-white-space; "><div style="word-wrap: break-word; -webkit-nbsp-mode: space; -webkit-line-break: after-white-space; "><div></div></div></div></div></body></html>
+--Apple-Mail=_BAAA8D24-A39E-4D69-A052-09F9D37C0574
 Content-Disposition: inline;
-	filename="FC1CC272-595A-42C1-BD63-794EAD0C1836.png"
-Content-Type: image/png; x-unix-mode=0644;
+	filename=FC1CC272-595A-42C1-BD63-794EAD0C1836.png
+Content-Type: image/png;
 	name="FC1CC272-595A-42C1-BD63-794EAD0C1836.png"
 Content-Transfer-Encoding: base64
 
@@ -3087,12 +3100,13 @@ UyCXQYf9WP8APanJ0SiiktkQtkOfrUA/j+tFFUtilsPBOByakX7rfQUUUxit91voP50Dv9TRRSex
 MiWH7o/3z/Kmj7/+fU0UVPQb2FP+pP8AvH+VPb7invtFFFIgG/48m+o/lSIB9nk4HUfyooqehtTH
 4Hkvx6UUUUnuSf/Z
 
---Apple-Mail=_B786CB12-5AD9-4AAC-BBD7-C2D962E65125
+--Apple-Mail=_BAAA8D24-A39E-4D69-A052-09F9D37C0574
 Content-Transfer-Encoding: 7bit
-Content-Type: text/html; charset="us-ascii"
+Content-Type: text/html;
+	charset=us-ascii
 
-<html><head><meta http-equiv="Content-Type" content="text/html charset=us-ascii"></head><body style="word-wrap: break-word; -webkit-nbsp-mode: space; -webkit-line-break: after-white-space; "><meta http-equiv="Content-Type" content="text/html charset=us-ascii"><div style="word-wrap: break-word; -webkit-nbsp-mode: space; -webkit-line-break: after-white-space; "><meta http-equiv="Content-Type" content="text/html charset=us-ascii"><div style="word-wrap: break-word; -webkit-nbsp-mode: space; -webkit-line-break: after-white-space; "><div></div><div></div></div></div></body></html>
---Apple-Mail=_B786CB12-5AD9-4AAC-BBD7-C2D962E65125--
+<html><head><meta http-equiv="Content-Type" content="text/html charset=us-ascii"></head><body style="word-wrap: break-word; -webkit-nbsp-mode: space; -webkit-line-break: after-white-space; "></body></html>
+--Apple-Mail=_BAAA8D24-A39E-4D69-A052-09F9D37C0574--
 
---Apple-Mail=_828D1ABD-B4D7-4ADA-AF30-1C05FB04F125--
+--Apple-Mail=_448AD9AD-B9E4-4F11-ADCB-E749DA5B03C6--
 
