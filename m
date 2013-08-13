@@ -1,50 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1V9BJd-0003gQ-U6
-	for mharc-grub-devel@gnu.org; Tue, 13 Aug 2013 05:55:01 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:37794)
+	id 1V9DJr-0008Rt-2t
+	for mharc-grub-devel@gnu.org; Tue, 13 Aug 2013 08:03:23 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:40937)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <zoran.stojsavljevic@intel.com>) id 1V9BJV-0003ev-4L
-	for grub-devel@gnu.org; Tue, 13 Aug 2013 05:54:59 -0400
+	(envelope-from <zoran.stojsavljevic@intel.com>) id 1V9DJh-0008Pw-Uk
+	for grub-devel@gnu.org; Tue, 13 Aug 2013 08:03:20 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <zoran.stojsavljevic@intel.com>) id 1V9BJO-0008Dv-GW
-	for grub-devel@gnu.org; Tue, 13 Aug 2013 05:54:53 -0400
-Received: from mga14.intel.com ([143.182.124.37]:36386)
+	(envelope-from <zoran.stojsavljevic@intel.com>) id 1V9DJZ-0005pC-Rs
+	for grub-devel@gnu.org; Tue, 13 Aug 2013 08:03:13 -0400
+Received: from mga03.intel.com ([143.182.124.21]:43957)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <zoran.stojsavljevic@intel.com>) id 1V9BJO-0008Db-A3
-	for grub-devel@gnu.org; Tue, 13 Aug 2013 05:54:46 -0400
+	(envelope-from <zoran.stojsavljevic@intel.com>) id 1V9DJZ-0005od-IH
+	for grub-devel@gnu.org; Tue, 13 Aug 2013 08:03:05 -0400
 Received: from azsmga001.ch.intel.com ([10.2.17.19])
-	by azsmga102.ch.intel.com with ESMTP; 13 Aug 2013 02:54:40 -0700
+	by azsmga101.ch.intel.com with ESMTP; 13 Aug 2013 05:03:02 -0700
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="4.89,868,1367996400"; d="scan'208";a="345592457"
-Received: from irsmsx102.ger.corp.intel.com ([163.33.3.155])
-	by azsmga001.ch.intel.com with ESMTP; 13 Aug 2013 02:54:13 -0700
+X-IronPort-AV: E=Sophos;i="4.89,868,1367996400"; d="scan'208";a="345658898"
+Received: from irsmsx103.ger.corp.intel.com ([163.33.3.157])
+	by azsmga001.ch.intel.com with ESMTP; 13 Aug 2013 05:03:01 -0700
 Received: from irsmsx104.ger.corp.intel.com ([169.254.5.157]) by
-	IRSMSX102.ger.corp.intel.com ([169.254.2.58]) with mapi id
-	14.03.0123.003; Tue, 13 Aug 2013 10:54:10 +0100
+	IRSMSX103.ger.corp.intel.com ([169.254.3.49]) with mapi id
+	14.03.0123.003; Tue, 13 Aug 2013 13:03:00 +0100
 From: "Stojsavljevic, Zoran" <zoran.stojsavljevic@intel.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>, "Vladimir
 	'f-coder/phcoder' Serbinenko" <phcoder@gmail.com>
 Subject: RE: Some questions about GRUB
 Thread-Topic: Some questions about GRUB
-Thread-Index: Ac6IdaCw1mFaPENdTAWTgWtwKxAl2wAC73sAAC/9/7D///omAP/ibvig
-Date: Tue, 13 Aug 2013 09:54:10 +0000
-Message-ID: <67BFA875989E5748A862DFF55409F2A21B0D7B1A@IRSMSX104.ger.corp.intel.com>
+Thread-Index: Ac6IdaCw1mFaPENdTAWTgWtwKxAl2wAC73sAAC/9/7D///omAP/ibvig/8Sx9hA=
+Date: Tue, 13 Aug 2013 12:02:59 +0000
+Message-ID: <67BFA875989E5748A862DFF55409F2A21B0D7BA2@IRSMSX104.ger.corp.intel.com>
 References: <67BFA875989E5748A862DFF55409F2A21B0D4B5C@IRSMSX104.ger.corp.intel.com>
 	<51EFFEDE.60202@gmail.com>
 	<67BFA875989E5748A862DFF55409F2A21B0D4F6A@IRSMSX104.ger.corp.intel.com>
 	<51F13C08.1080201@gmail.com>
-In-Reply-To: <51F13C08.1080201@gmail.com>
+	<67BFA875989E5748A862DFF55409F2A21B0D7B1A@IRSMSX104.ger.corp.intel.com>
+In-Reply-To: <67BFA875989E5748A862DFF55409F2A21B0D7B1A@IRSMSX104.ger.corp.intel.com>
 Accept-Language: en-GB, en-US
 Content-Language: en-US
 X-MS-Has-Attach: 
 X-MS-TNEF-Correlator: 
 x-originating-ip: [163.33.239.181]
-Content-Type: text/plain; charset="iso-8859-7"
+Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
-Content-Transfer-Encoding: base64
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 143.182.124.37
+X-Received-From: 143.182.124.21
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -57,40 +58,84 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 13 Aug 2013 09:54:59 -0000
+X-List-Received-Date: Tue, 13 Aug 2013 12:03:21 -0000
 
-SGVsbG8gVmxhZGltaXIsCgpJIG1hbmFnZWQgdG8gZG93bmxvYWQgR05VIGJhemFhciBienIgYW5k
-IHVwZ3JhZGUgbXkgRmVkb3JhIDE4IFZNIHdpdGggdGhpcyBwYWNrYWdlLiBUaGVuIEkgZXhlY3V0
-ZWQgdGhlIGNvbW1hbmQ6CmJ6ciBicmFuY2ggaHR0cDovL2J6ci5zYXZhbm5haC5nbnUub3JnL3Iv
-Z3J1Yi90cnVuay9ncnViCgpBbmQgZG93bmxvYWRlZCBsYXRlc3QgR1JVQiA1MDkxIHNvdXJjZSBj
-b2RlIHRyZWUgcmV2aXNpb24sIGFzIHlvdSBwb2ludGVkIHRvIG1lOgpodHRwOi8vYnpyLnNhdmFu
-bmFoLmdudS5vcmcvbGgvZ3J1Yi90cnVuay9ncnViL2NoYW5nZXMKCkkgZXhlY3V0ZWQgY29uZmln
-dXJlIGFzOiBbem9yYW5AbG9jYWxob3N0IGdydWJdJCAuL2NvbmZpZ3VyZSAtLXdpdGgtcGxhdGZv
-cm09Y29yZWJvb3QgLS1wcmVmaXg9L3Vzci9sb2NhbCAtLXN5c2NvbmZkaXI9L2V0YwpUaGVuIEkg
-c3RhcnRlZCBtYWtlLiBUaGUgZm9sbG93aW5nIGVycm9yIGFwcGVhcmVkOgptYWtlWzRdOiBMZWF2
-aW5nIGRpcmVjdG9yeSBgL2hvbWUvem9yYW4vcHJvamVjdHMvZ3J1Yi1kZXZlbC9ncnViL2dydWIt
-Y29yZS9nbnVsaWInCm1ha2VbM106IExlYXZpbmcgZGlyZWN0b3J5IGAvaG9tZS96b3Jhbi9wcm9q
-ZWN0cy9ncnViLWRldmVsL2dydWIvZ3J1Yi1jb3JlL2dudWxpYicKbWFrZVsyXTogTGVhdmluZyBk
-aXJlY3RvcnkgYC9ob21lL3pvcmFuL3Byb2plY3RzL2dydWItZGV2ZWwvZ3J1Yi9ncnViLWNvcmUv
-Z251bGliJwpNYWtpbmcgYWxsIGluIC4KbWFrZVsyXTogRW50ZXJpbmcgZGlyZWN0b3J5IGAvaG9t
-ZS96b3Jhbi9wcm9qZWN0cy9ncnViLWRldmVsL2dydWInCm1ha2VbMl06ICoqKiBObyBydWxlIHRv
-IG1ha2UgdGFyZ2V0IGBncnViLW1rY29uZmlnX2xpYicsIG5lZWRlZCBieSBgYWxsLWFtJy4gIFN0
-b3AuCm1ha2VbMl06IExlYXZpbmcgZGlyZWN0b3J5IGAvaG9tZS96b3Jhbi9wcm9qZWN0cy9ncnVi
-LWRldmVsL2dydWInCm1ha2VbMV06ICoqKiBbYWxsLXJlY3Vyc2l2ZV0gRXJyb3IgMQptYWtlWzFd
-OiBMZWF2aW5nIGRpcmVjdG9yeSBgL2hvbWUvem9yYW4vcHJvamVjdHMvZ3J1Yi1kZXZlbC9ncnVi
-JwptYWtlOiAqKiogW2FsbF0gRXJyb3IgMgoKSSB1c2UgbGF0ZXN0IHVwZ3JhZGVzIGZyb20gRmVk
-b3JhIDE4IChzb21lIHBhY2thZ2VzIHZlcnNpb24pOgpnY2MgdmVyc2lvbiA0LjcuMiAyMDEyMTEw
-OSAoUmVkIEhhdCA0LjcuMi04KSAoR0NDKSAKR05VIE1ha2UgMy44MgpnZXR0ZXh0IChHTlUgZ2V0
-dGV4dC1ydW50aW1lKSAwLjE4LjEKZmxleCAyLjUuMzYKUHl0aG9uIDIuNy4zCmF1dG9jb25mIChH
-TlUgQXV0b2NvbmYpIDIuNjkKYXV0b21ha2UgKEdOVSBhdXRvbWFrZSkgMS4xMi4yCgpBbnkgY2x1
-ZSAoYW55Ym9keSkgd2h5IHRoaXMgZG9lcyBoYXBwZW4/CgpUaGFuayB5b3UsClpvcmFuCl9fX19f
-X18KTW9zdCBvZiBUaGUgVGltZSB5b3Ugc2hvdWxkIGJlICJpbnRlbCBpbnNpZGUiIHRvIGJlIGNh
-cGFibGUgdG8gdGhpbmsgIm91dCBvZiB0aGUgYm94Ii4KCkludGVsIEdtYkgKRG9ybmFjaGVyIFN0
-cmFzc2UgMQo4NTYyMiBGZWxka2lyY2hlbi9NdWVuY2hlbiwgRGV1dHNjaGxhbmQKU2l0eiBkZXIg
-R2VzZWxsc2NoYWZ0OiBGZWxka2lyY2hlbiBiZWkgTXVlbmNoZW4KR2VzY2hhZWZ0c2Z1ZWhyZXI6
-IENocmlzdGlhbiBMYW1wcmVjaHRlciwgSGFubmVzIFNjaHdhZGVyZXIsIERvdWdsYXMgTHVzawpS
-ZWdpc3RlcmdlcmljaHQ6IE11ZW5jaGVuIEhSQiA0NzQ1NgpVc3QuLUlkTnIuL1ZBVCBSZWdpc3Ry
-YXRpb24gTm8uOiBERTEyOTM4NTg5NQpDaXRpYmFuayBGcmFua2Z1cnQgYS5NLiAoQkxaIDUwMiAx
-MDkgMDApIDYwMDExOTA1Mgo=
+Hvuuuuussssh... I am missing entire autogen 5.10.x package!
+
+Sorry! :(
+
+Zoran
+_______
+Most of The Time you should be "intel inside" to be capable to think "out o=
+f the box".
+
+-----Original Message-----
+From: grub-devel-bounces+zoran.stojsavljevic=3Dintel.com@gnu.org [mailto:gr=
+ub-devel-bounces+zoran.stojsavljevic=3Dintel.com@gnu.org] On Behalf Of Stoj=
+savljevic, Zoran
+Sent: Tuesday, August 13, 2013 11:54 AM
+To: The development of GNU GRUB; Vladimir 'f-coder/phcoder' Serbinenko
+Subject: RE: Some questions about GRUB
+
+Hello Vladimir,
+
+I managed to download GNU bazaar bzr and upgrade my Fedora 18 VM with this =
+package. Then I executed the command:
+bzr branch http://bzr.savannah.gnu.org/r/grub/trunk/grub
+
+And downloaded latest GRUB 5091 source code tree revision, as you pointed t=
+o me:
+http://bzr.savannah.gnu.org/lh/grub/trunk/grub/changes
+
+I executed configure as: [zoran@localhost grub]$ ./configure --with-platfor=
+m=3Dcoreboot --prefix=3D/usr/local --sysconfdir=3D/etc Then I started make.=
+ The following error appeared:
+make[4]: Leaving directory `/home/zoran/projects/grub-devel/grub/grub-core/=
+gnulib'
+make[3]: Leaving directory `/home/zoran/projects/grub-devel/grub/grub-core/=
+gnulib'
+make[2]: Leaving directory `/home/zoran/projects/grub-devel/grub/grub-core/=
+gnulib'
+Making all in .
+make[2]: Entering directory `/home/zoran/projects/grub-devel/grub'
+make[2]: *** No rule to make target `grub-mkconfig_lib', needed by `all-am'=
+.  Stop.
+make[2]: Leaving directory `/home/zoran/projects/grub-devel/grub'
+make[1]: *** [all-recursive] Error 1
+make[1]: Leaving directory `/home/zoran/projects/grub-devel/grub'
+make: *** [all] Error 2
+
+I use latest upgrades from Fedora 18 (some packages version):
+gcc version 4.7.2 20121109 (Red Hat 4.7.2-8) (GCC) GNU Make 3.82 gettext (G=
+NU gettext-runtime) 0.18.1 flex 2.5.36 Python 2.7.3 autoconf (GNU Autoconf)=
+ 2.69 automake (GNU automake) 1.12.2
+
+Any clue (anybody) why this does happen?
+
+Thank you,
+Zoran
+_______
+Most of The Time you should be "intel inside" to be capable to think "out o=
+f the box".
+
+Intel GmbH
+Dornacher Strasse 1
+85622 Feldkirchen/Muenchen, Deutschland
+Sitz der Gesellschaft: Feldkirchen bei Muenchen
+Geschaeftsfuehrer: Christian Lamprechter, Hannes Schwaderer, Douglas Lusk
+Registergericht: Muenchen HRB 47456
+Ust.-IdNr./VAT Registration No.: DE129385895 Citibank Frankfurt a.M. (BLZ 5=
+02 109 00) 600119052 _______________________________________________
+Grub-devel mailing list
+Grub-devel@gnu.org
+https://lists.gnu.org/mailman/listinfo/grub-devel
+Intel GmbH
+Dornacher Strasse 1
+85622 Feldkirchen/Muenchen, Deutschland
+Sitz der Gesellschaft: Feldkirchen bei Muenchen
+Geschaeftsfuehrer: Christian Lamprechter, Hannes Schwaderer, Douglas Lusk
+Registergericht: Muenchen HRB 47456
+Ust.-IdNr./VAT Registration No.: DE129385895
+Citibank Frankfurt a.M. (BLZ 502 109 00) 600119052
 
 
