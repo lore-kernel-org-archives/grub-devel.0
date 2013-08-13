@@ -1,51 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1V8wsv-0001qu-Kr
-	for mharc-grub-devel@gnu.org; Mon, 12 Aug 2013 14:30:29 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:50634)
+	id 1V9BJd-0003gQ-U6
+	for mharc-grub-devel@gnu.org; Tue, 13 Aug 2013 05:55:01 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:37794)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1V8wso-0001qV-Go
-	for grub-devel@gnu.org; Mon, 12 Aug 2013 14:30:28 -0400
+	(envelope-from <zoran.stojsavljevic@intel.com>) id 1V9BJV-0003ev-4L
+	for grub-devel@gnu.org; Tue, 13 Aug 2013 05:54:59 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1V8wsj-0007kD-FF
-	for grub-devel@gnu.org; Mon, 12 Aug 2013 14:30:22 -0400
-Received: from mail-lb0-x22d.google.com ([2a00:1450:4010:c04::22d]:60143)
+	(envelope-from <zoran.stojsavljevic@intel.com>) id 1V9BJO-0008Dv-GW
+	for grub-devel@gnu.org; Tue, 13 Aug 2013 05:54:53 -0400
+Received: from mga14.intel.com ([143.182.124.37]:36386)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1V8wsj-0007jq-8R
-	for grub-devel@gnu.org; Mon, 12 Aug 2013 14:30:17 -0400
-Received: by mail-lb0-f173.google.com with SMTP id 10so5118177lbf.4
-	for <grub-devel@gnu.org>; Mon, 12 Aug 2013 11:30:15 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:subject:message-id:in-reply-to:references:mime-version
-	:content-type:content-transfer-encoding;
-	bh=A9Sw/4ZgxlstLOp/uOKhdkylHRYAV/R3rNILIjc0wbU=;
-	b=r205sUqnercYiKK9NJrY1NVINNvaRppvQUHk9Z2MIaaa1dfojKZxtI1t/r3uEqhCs5
-	abGyXmsHNikxdXuemDwxEh8Ef32JTS9darM1+++BcFcZ3Ov5a8v8K2l5/3rTg3AVlvs/
-	vUj7GdTHIbefrut+kEAf0e/dKfSY+fWbSwKZFgjiIAjX2HsE170cxkE7qQ/4emW/QyYA
-	oICa956KHwLiUKQ0TFss4GM4JjQfi59x7dh03IqqixM4KefqHs8L6eNdINnoKRTlrAPN
-	UFoaD8H/UslH0sfecaZhedHpVjxyaiiS/5zjQ6UhxqgPGeaE+DVAEfo+LK9v1s5M0ws2
-	dcHQ==
-X-Received: by 10.152.29.201 with SMTP id m9mr218195lah.6.1376332215722;
-	Mon, 12 Aug 2013 11:30:15 -0700 (PDT)
-Received: from opensuse.site (ppp79-139-160-84.pppoe.spdop.ru. [79.139.160.84])
-	by mx.google.com with ESMTPSA id i9sm12322852lba.0.2013.08.12.11.30.14
-	for <grub-devel@gnu.org> (version=SSLv3 cipher=RC4-SHA bits=128/128);
-	Mon, 12 Aug 2013 11:30:14 -0700 (PDT)
-Date: Mon, 12 Aug 2013 22:30:13 +0400
-From: Andrey Borzenkov <arvidjaar@gmail.com>
-To: grub-devel@gnu.org
-Subject: Re: Bug#709097: grub-pc: Boot failure after updating to 2.00-14 -
-	cannot find normal.mod, grub-rescue reports /boot empty
-Message-ID: <20130812223013.33dd022f@opensuse.site>
-In-Reply-To: <20130811135306.GL27110@riva.ucam.org>
-References: <20130520185519.5798.65190.reportbug@wormtail.bear-cave.org.uk>
-	<20130811135306.GL27110@riva.ucam.org>
-X-Mailer: Claws Mail 3.9.0 (GTK+ 2.24.18; x86_64-suse-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=KOI8-R
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4010:c04::22d
+	(envelope-from <zoran.stojsavljevic@intel.com>) id 1V9BJO-0008Db-A3
+	for grub-devel@gnu.org; Tue, 13 Aug 2013 05:54:46 -0400
+Received: from azsmga001.ch.intel.com ([10.2.17.19])
+	by azsmga102.ch.intel.com with ESMTP; 13 Aug 2013 02:54:40 -0700
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="4.89,868,1367996400"; d="scan'208";a="345592457"
+Received: from irsmsx102.ger.corp.intel.com ([163.33.3.155])
+	by azsmga001.ch.intel.com with ESMTP; 13 Aug 2013 02:54:13 -0700
+Received: from irsmsx104.ger.corp.intel.com ([169.254.5.157]) by
+	IRSMSX102.ger.corp.intel.com ([169.254.2.58]) with mapi id
+	14.03.0123.003; Tue, 13 Aug 2013 10:54:10 +0100
+From: "Stojsavljevic, Zoran" <zoran.stojsavljevic@intel.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>, "Vladimir
+	'f-coder/phcoder' Serbinenko" <phcoder@gmail.com>
+Subject: RE: Some questions about GRUB
+Thread-Topic: Some questions about GRUB
+Thread-Index: Ac6IdaCw1mFaPENdTAWTgWtwKxAl2wAC73sAAC/9/7D///omAP/ibvig
+Date: Tue, 13 Aug 2013 09:54:10 +0000
+Message-ID: <67BFA875989E5748A862DFF55409F2A21B0D7B1A@IRSMSX104.ger.corp.intel.com>
+References: <67BFA875989E5748A862DFF55409F2A21B0D4B5C@IRSMSX104.ger.corp.intel.com>
+	<51EFFEDE.60202@gmail.com>
+	<67BFA875989E5748A862DFF55409F2A21B0D4F6A@IRSMSX104.ger.corp.intel.com>
+	<51F13C08.1080201@gmail.com>
+In-Reply-To: <51F13C08.1080201@gmail.com>
+Accept-Language: en-GB, en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+x-originating-ip: [163.33.239.181]
+Content-Type: text/plain; charset="iso-8859-7"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 143.182.124.37
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -58,34 +57,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 12 Aug 2013 18:30:28 -0000
+X-List-Received-Date: Tue, 13 Aug 2013 09:54:59 -0000
 
-В Sun, 11 Aug 2013 14:53:06 +0100
-Colin Watson <cjwatson@debian.org> пишет:
+SGVsbG8gVmxhZGltaXIsCgpJIG1hbmFnZWQgdG8gZG93bmxvYWQgR05VIGJhemFhciBienIgYW5k
+IHVwZ3JhZGUgbXkgRmVkb3JhIDE4IFZNIHdpdGggdGhpcyBwYWNrYWdlLiBUaGVuIEkgZXhlY3V0
+ZWQgdGhlIGNvbW1hbmQ6CmJ6ciBicmFuY2ggaHR0cDovL2J6ci5zYXZhbm5haC5nbnUub3JnL3Iv
+Z3J1Yi90cnVuay9ncnViCgpBbmQgZG93bmxvYWRlZCBsYXRlc3QgR1JVQiA1MDkxIHNvdXJjZSBj
+b2RlIHRyZWUgcmV2aXNpb24sIGFzIHlvdSBwb2ludGVkIHRvIG1lOgpodHRwOi8vYnpyLnNhdmFu
+bmFoLmdudS5vcmcvbGgvZ3J1Yi90cnVuay9ncnViL2NoYW5nZXMKCkkgZXhlY3V0ZWQgY29uZmln
+dXJlIGFzOiBbem9yYW5AbG9jYWxob3N0IGdydWJdJCAuL2NvbmZpZ3VyZSAtLXdpdGgtcGxhdGZv
+cm09Y29yZWJvb3QgLS1wcmVmaXg9L3Vzci9sb2NhbCAtLXN5c2NvbmZkaXI9L2V0YwpUaGVuIEkg
+c3RhcnRlZCBtYWtlLiBUaGUgZm9sbG93aW5nIGVycm9yIGFwcGVhcmVkOgptYWtlWzRdOiBMZWF2
+aW5nIGRpcmVjdG9yeSBgL2hvbWUvem9yYW4vcHJvamVjdHMvZ3J1Yi1kZXZlbC9ncnViL2dydWIt
+Y29yZS9nbnVsaWInCm1ha2VbM106IExlYXZpbmcgZGlyZWN0b3J5IGAvaG9tZS96b3Jhbi9wcm9q
+ZWN0cy9ncnViLWRldmVsL2dydWIvZ3J1Yi1jb3JlL2dudWxpYicKbWFrZVsyXTogTGVhdmluZyBk
+aXJlY3RvcnkgYC9ob21lL3pvcmFuL3Byb2plY3RzL2dydWItZGV2ZWwvZ3J1Yi9ncnViLWNvcmUv
+Z251bGliJwpNYWtpbmcgYWxsIGluIC4KbWFrZVsyXTogRW50ZXJpbmcgZGlyZWN0b3J5IGAvaG9t
+ZS96b3Jhbi9wcm9qZWN0cy9ncnViLWRldmVsL2dydWInCm1ha2VbMl06ICoqKiBObyBydWxlIHRv
+IG1ha2UgdGFyZ2V0IGBncnViLW1rY29uZmlnX2xpYicsIG5lZWRlZCBieSBgYWxsLWFtJy4gIFN0
+b3AuCm1ha2VbMl06IExlYXZpbmcgZGlyZWN0b3J5IGAvaG9tZS96b3Jhbi9wcm9qZWN0cy9ncnVi
+LWRldmVsL2dydWInCm1ha2VbMV06ICoqKiBbYWxsLXJlY3Vyc2l2ZV0gRXJyb3IgMQptYWtlWzFd
+OiBMZWF2aW5nIGRpcmVjdG9yeSBgL2hvbWUvem9yYW4vcHJvamVjdHMvZ3J1Yi1kZXZlbC9ncnVi
+JwptYWtlOiAqKiogW2FsbF0gRXJyb3IgMgoKSSB1c2UgbGF0ZXN0IHVwZ3JhZGVzIGZyb20gRmVk
+b3JhIDE4IChzb21lIHBhY2thZ2VzIHZlcnNpb24pOgpnY2MgdmVyc2lvbiA0LjcuMiAyMDEyMTEw
+OSAoUmVkIEhhdCA0LjcuMi04KSAoR0NDKSAKR05VIE1ha2UgMy44MgpnZXR0ZXh0IChHTlUgZ2V0
+dGV4dC1ydW50aW1lKSAwLjE4LjEKZmxleCAyLjUuMzYKUHl0aG9uIDIuNy4zCmF1dG9jb25mIChH
+TlUgQXV0b2NvbmYpIDIuNjkKYXV0b21ha2UgKEdOVSBhdXRvbWFrZSkgMS4xMi4yCgpBbnkgY2x1
+ZSAoYW55Ym9keSkgd2h5IHRoaXMgZG9lcyBoYXBwZW4/CgpUaGFuayB5b3UsClpvcmFuCl9fX19f
+X18KTW9zdCBvZiBUaGUgVGltZSB5b3Ugc2hvdWxkIGJlICJpbnRlbCBpbnNpZGUiIHRvIGJlIGNh
+cGFibGUgdG8gdGhpbmsgIm91dCBvZiB0aGUgYm94Ii4KCkludGVsIEdtYkgKRG9ybmFjaGVyIFN0
+cmFzc2UgMQo4NTYyMiBGZWxka2lyY2hlbi9NdWVuY2hlbiwgRGV1dHNjaGxhbmQKU2l0eiBkZXIg
+R2VzZWxsc2NoYWZ0OiBGZWxka2lyY2hlbiBiZWkgTXVlbmNoZW4KR2VzY2hhZWZ0c2Z1ZWhyZXI6
+IENocmlzdGlhbiBMYW1wcmVjaHRlciwgSGFubmVzIFNjaHdhZGVyZXIsIERvdWdsYXMgTHVzawpS
+ZWdpc3RlcmdlcmljaHQ6IE11ZW5jaGVuIEhSQiA0NzQ1NgpVc3QuLUlkTnIuL1ZBVCBSZWdpc3Ry
+YXRpb24gTm8uOiBERTEyOTM4NTg5NQpDaXRpYmFuayBGcmFua2Z1cnQgYS5NLiAoQkxaIDUwMiAx
+MDkgMDApIDYwMDExOTA1Mgo=
 
-> > 
-> > A copy of the offening boot partition (saved with 'dd if=/dev/sda1 of=<file>
-> > bs=1M') is at http://www.lunch.org.uk/grub2-empty-partition.bz2.
-> 
-> This is a pretty specialised (hence the severity downgrade), but
-> interesting, corner case.  It appears that the partition in question
-> used to be a FAT filesystem 
-
-It still is. Linux kernel silently mounts it as vfat. It looks like an
-empty FAT.
-
-bor@opensuse:~> /sbin/losetup  -a
-/dev/loop0: []: (/home/bor/tmp/grub2-empty-partition)
-bor@opensuse:~> grep loop0 /proc/mounts 
-/dev/loop0 /tmp/xx vfat rw,relatime,fmask=0022,dmask=0022,codepage=cp437,iocharset=iso8859-1,shortname=mixed,errors=remount-ro 0 0
-bor@opensuse:~> LC_ALL=C ls -l /tmp/xx
-total 0
-bor@opensuse:~> dmesg | tail -2
-[124630.727150] EXT4-fs (dm-3): re-mounted. Opts: acl,user_xattr,commit=600
-[129578.577311] loop: module loaded
-bor@opensuse:~> 
-
-blkid does check BPB signature and so it does not detect is as a FAT.
-
-I'm not sure what can be done here.
 
