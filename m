@@ -1,58 +1,58 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1V9bUr-00013Q-B2
-	for mharc-grub-devel@gnu.org; Wed, 14 Aug 2013 09:52:21 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:50934)
+	id 1V9bYk-0002lo-Ui
+	for mharc-grub-devel@gnu.org; Wed, 14 Aug 2013 09:56:23 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:51920)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <pfsmorigo@br.ibm.com>) id 1V9bUg-000115-28
-	for grub-devel@gnu.org; Wed, 14 Aug 2013 09:52:20 -0400
+	(envelope-from <pfsmorigo@br.ibm.com>) id 1V9bYX-0002FF-PA
+	for grub-devel@gnu.org; Wed, 14 Aug 2013 09:56:19 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <pfsmorigo@br.ibm.com>) id 1V9bUU-00014G-1W
-	for grub-devel@gnu.org; Wed, 14 Aug 2013 09:52:09 -0400
-Received: from e8.ny.us.ibm.com ([32.97.182.138]:54688)
+	(envelope-from <pfsmorigo@br.ibm.com>) id 1V9bYN-0002vA-3t
+	for grub-devel@gnu.org; Wed, 14 Aug 2013 09:56:09 -0400
+Received: from e9.ny.us.ibm.com ([32.97.182.139]:52838)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <pfsmorigo@br.ibm.com>) id 1V9bUT-00012l-T9
-	for grub-devel@gnu.org; Wed, 14 Aug 2013 09:51:57 -0400
+	(envelope-from <pfsmorigo@br.ibm.com>) id 1V9bYN-0002uz-0L
+	for grub-devel@gnu.org; Wed, 14 Aug 2013 09:55:59 -0400
 Received: from /spool/local
-	by e8.ny.us.ibm.com with IBM ESMTP SMTP Gateway: Authorized Use Only!
+	by e9.ny.us.ibm.com with IBM ESMTP SMTP Gateway: Authorized Use Only!
 	Violators will be prosecuted
 	for <grub-devel@gnu.org> from <pfsmorigo@br.ibm.com>;
-	Wed, 14 Aug 2013 14:51:54 +0100
-Received: from d01dlp02.pok.ibm.com (9.56.250.167)
-	by e8.ny.us.ibm.com (192.168.1.108) with IBM ESMTP SMTP Gateway:
+	Wed, 14 Aug 2013 09:55:58 -0400
+Received: from d01dlp01.pok.ibm.com (9.56.250.166)
+	by e9.ny.us.ibm.com (192.168.1.109) with IBM ESMTP SMTP Gateway:
 	Authorized Use Only! Violators will be prosecuted; 
-	Wed, 14 Aug 2013 14:51:52 +0100
-Received: from d01relay02.pok.ibm.com (d01relay02.pok.ibm.com [9.56.227.234])
-	by d01dlp02.pok.ibm.com (Postfix) with ESMTP id 874886E803C
-	for <grub-devel@gnu.org>; Wed, 14 Aug 2013 09:51:46 -0400 (EDT)
-Received: from d01av01.pok.ibm.com (d01av01.pok.ibm.com [9.56.224.215])
-	by d01relay02.pok.ibm.com (8.13.8/8.13.8/NCO v10.0) with ESMTP id
-	r7EDppSY172250
-	for <grub-devel@gnu.org>; Wed, 14 Aug 2013 09:51:51 -0400
-Received: from d01av01.pok.ibm.com (loopback [127.0.0.1])
-	by d01av01.pok.ibm.com (8.14.4/8.13.1/NCO v10.0 AVout) with ESMTP id
-	r7EDppfJ005350
-	for <grub-devel@gnu.org>; Wed, 14 Aug 2013 09:51:51 -0400
+	Wed, 14 Aug 2013 09:55:54 -0400
+Received: from d01relay01.pok.ibm.com (d01relay01.pok.ibm.com [9.56.227.233])
+	by d01dlp01.pok.ibm.com (Postfix) with ESMTP id 30DAA38C804A
+	for <grub-devel@gnu.org>; Wed, 14 Aug 2013 09:55:52 -0400 (EDT)
+Received: from d01av05.pok.ibm.com (d01av05.pok.ibm.com [9.56.224.195])
+	by d01relay01.pok.ibm.com (8.13.8/8.13.8/NCO v10.0) with ESMTP id
+	r7EDtrrG122448
+	for <grub-devel@gnu.org>; Wed, 14 Aug 2013 09:55:53 -0400
+Received: from d01av05.pok.ibm.com (loopback [127.0.0.1])
+	by d01av05.pok.ibm.com (8.14.4/8.13.1/NCO v10.0 AVout) with ESMTP id
+	r7EDtqPw019980
+	for <grub-devel@gnu.org>; Wed, 14 Aug 2013 09:55:52 -0400
 Received: from imap.linux.ibm.com (maier.raleigh.ibm.com [9.37.253.158])
-	by d01av01.pok.ibm.com (8.14.4/8.13.1/NCO v10.0 AVin) with ESMTP id
-	r7EDppXf005343
-	for <grub-devel@gnu.org>; Wed, 14 Aug 2013 09:51:51 -0400
+	by d01av05.pok.ibm.com (8.14.4/8.13.1/NCO v10.0 AVin) with ESMTP id
+	r7EDtqIA019977
+	for <grub-devel@gnu.org>; Wed, 14 Aug 2013 09:55:52 -0400
 Received: by imap.linux.ibm.com (Postfix, from userid 48)
-	id 205211600003; Wed, 14 Aug 2013 09:51:51 -0400 (EDT)
+	id 96DCB1600002; Wed, 14 Aug 2013 09:55:52 -0400 (EDT)
 Received: from 9.8.8.244 ([9.8.8.244]) by imap.linux.ibm.com (Horde
-	Framework) with HTTP; Wed, 14 Aug 2013 09:51:50 -0400
-Date: Wed, 14 Aug 2013 09:51:50 -0400
-Message-ID: <20130814095150.Horde.D6IPSJir309SC4t21xgyeAA@imap.linux.ibm.com>
+	Framework) with HTTP; Wed, 14 Aug 2013 09:55:52 -0400
+Date: Wed, 14 Aug 2013 09:55:52 -0400
+Message-ID: <20130814095552.Horde.V1o0VZir309SC4xoRJuBrdA@imap.linux.ibm.com>
 From: Paulo Flabiano Smorigo/Brazil/IBM <pfsmorigo@br.ibm.com>
 To: grub-devel@gnu.org
-Subject: [PATCH] Get proper mac address when using qemu
+Subject: [PATCH] Send tftp ack packet before closing the socket
 User-Agent: Internet Messaging Program (IMP) H4 (5.0.22)
-Content-Type: multipart/mixed; boundary="=_UofakJir309SC4t21vMieAA"
+Content-Type: multipart/mixed; boundary="=_NrpQDJir309SC4xoRHWhrdA"
 MIME-Version: 1.0
 X-TM-AS-MML: No
 X-Content-Scanned: Fidelis XPS MAILER
-x-cbid: 13081413-0320-0000-0000-000000AB576D
+x-cbid: 13081413-7182-0000-0000-000008159A84
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 32.97.182.138
+X-Received-From: 32.97.182.139
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -65,90 +65,81 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 14 Aug 2013 13:52:20 -0000
+X-List-Received-Date: Wed, 14 Aug 2013 13:56:20 -0000
 
 This message is in MIME format.
 
---=_UofakJir309SC4t21vMieAA
+--=_NrpQDJir309SC4xoRHWhrdA
 Content-Type: text/plain; charset=ISO-8859-1; format=flowed; DelSp=Yes
 Content-Disposition: inline
 
 Hi all,
 
-This patch fixes an issue when net booting GRUB with QEMU. It was made  
-by Avik Sil, a colleague from IBM.
+This is another patch from Avik Sil. Bellow are the bug explanation:
 
-QEMU uses the local-mac-address property to store the mac address but  
-it uses a 64bit property for it. This patch makes a proper treatment.
+I found another grub bug in tftp transfer. The issue comes for a  
+subtle corner case.
 
-To illustrate, this is the property from our tests:
+While grub sends tftp acks, it maintains a 'count' variable that is  
+incremented on each data packet received from tftp server. On every  
+data packet received, if 'count' is less than 50, it
+sends an ack, otherwise it wont. So for this '50'th packet the ack is  
+sent by another function 'tftp_packets_pulled' that is called later  
+from net read routine through a function pointer.
 
-0 > dev /vdevice/l-lan@71000002   ok
-0 > .properties
-...
-local-mac-address                00005254  00123456
-...
+When the last block of a file is received as a data packet it is  
+verified that it's the last block and the socket is closed.
+
+Now there is a corner case. In case the last block happens to be that  
+'50'th block the ack is not sent (as usual) and the socket is closed.  
+Afterwards, when the net read routine calls 'tftp_packets_pulled' it
+tries to send the ack using that closed socket, resulting in failure  
+in sending the ack packet! This happened to be the case for the  
+vmlinuz file I'm trying to load.
+
+The attached patch fixes this issue by checking if the ack packet is  
+already sent before closing the packet; if not sent call the ack  
+routine.
 
 -- 
 Paulo Flabiano Smorigo
 Software Engineer
 Linux Technology Center - IBM Systems & Technology Group
 
---=_UofakJir309SC4t21vMieAA
+--=_NrpQDJir309SC4xoRHWhrdA
 Content-Type: text/x-patch; charset=us-ascii;
- name=grub_get_proper_mac_address.patch
-Content-Disposition: attachment; filename=grub_get_proper_mac_address.patch;
- size=1439
+ name=grub_send_tftp_ack_packet.patch
+Content-Disposition: attachment; filename=grub_send_tftp_ack_packet.patch;
+ size=776
 
 === modified file 'ChangeLog'
---- ChangeLog	2013-08-14 09:10:09 +0000
-+++ ChangeLog	2013-08-14 13:35:34 +0000
-@@ -1,3 +1,8 @@
+--- ChangeLog	2013-08-14 13:36:18 +0000
++++ ChangeLog	2013-08-14 13:38:05 +0000
+@@ -1,5 +1,9 @@
+ 2013-08-14 Avik Sil <aviksil@in.ibm.com>
+ 
++	* grub-core/net/tftp.c: Send tftp ack packet before closing the socket.
++
 +2013-08-14 Avik Sil <aviksil@in.ibm.com>
 +
-+	* grub-core/net/drivers/ieee1275/ofnet.c: Get proper mac address when
-+	using qemu.
-+
- 2013-08-14  Vladimir Serbinenko  <phcoder@gmail.com>
- 
- 	* include/grub/i386/pc/biosdisk.h (grub_biosdisk_drp): Fix device_path
-
-=== modified file 'grub-core/net/drivers/ieee1275/ofnet.c'
---- grub-core/net/drivers/ieee1275/ofnet.c	2013-04-13 18:12:11 +0000
-+++ grub-core/net/drivers/ieee1275/ofnet.c	2013-08-14 13:30:17 +0000
-@@ -202,6 +202,8 @@
-   struct grub_net_card *card;
-   grub_ieee1275_phandle_t devhandle;
-   grub_net_link_level_address_t lla;
-+  grub_ssize_t prop_size;
-+  grub_uint8_t prop_array[8], *pprop;
-   char *shortname;
- 
-   if (grub_strcmp (alias->type, "network") != 0)
-@@ -235,16 +237,20 @@
-       card->mtu = t;
-   }
- 
-+  pprop = &prop_array[0];
-   if (grub_ieee1275_get_property (devhandle, "mac-address",
- 				  &(lla.mac), 6, 0)
-       && grub_ieee1275_get_property (devhandle, "local-mac-address",
--				     &(lla.mac), 6, 0))
-+				     pprop, 8, &prop_size))
-     {
-       grub_error (GRUB_ERR_IO, "Couldn't retrieve mac address.");
-       grub_print_error ();
-       return 0;
-     }
- 
-+  if (prop_size == 8) {
-+    grub_memcpy(&lla.mac, &prop_array[2], 6);
-+  }
-   lla.type = GRUB_NET_LINK_LEVEL_PROTOCOL_ETHERNET;
-   card->default_address = lla;
+ 	* grub-core/net/drivers/ieee1275/ofnet.c: Get proper mac address when
+ 	using qemu.
  
 
+=== modified file 'grub-core/net/tftp.c'
+--- grub-core/net/tftp.c	2012-07-02 09:22:50 +0000
++++ grub-core/net/tftp.c	2013-08-14 13:36:51 +0000
+@@ -243,6 +243,8 @@
+ 	    data->block++;
+ 	    if (size < data->block_size)
+ 	      {
++		if (data->ack_sent < data->block)
++		  ack (data, data->block);
+ 		file->device->net->eof = 1;
+ 		file->device->net->stall = 1;
+ 		grub_net_udp_close (data->sock);
 
---=_UofakJir309SC4t21vMieAA--
+
+--=_NrpQDJir309SC4xoRHWhrdA--
 
 
