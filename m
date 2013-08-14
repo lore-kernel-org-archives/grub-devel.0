@@ -1,47 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1V9bqm-0006vj-NC
-	for mharc-grub-devel@gnu.org; Wed, 14 Aug 2013 10:15:00 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:58188)
+	id 1V9buP-0000N7-KH
+	for mharc-grub-devel@gnu.org; Wed, 14 Aug 2013 10:18:45 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:59208)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <zoran.stojsavljevic@intel.com>) id 1V9bqc-0006jh-Og
-	for grub-devel@gnu.org; Wed, 14 Aug 2013 10:14:58 -0400
+	(envelope-from <phcoder@gmail.com>) id 1V9buE-0000L8-Hy
+	for grub-devel@gnu.org; Wed, 14 Aug 2013 10:18:43 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <zoran.stojsavljevic@intel.com>) id 1V9bqS-0002TW-Fa
-	for grub-devel@gnu.org; Wed, 14 Aug 2013 10:14:50 -0400
-Received: from mga01.intel.com ([192.55.52.88]:43737)
+	(envelope-from <phcoder@gmail.com>) id 1V9bu6-0003yf-5c
+	for grub-devel@gnu.org; Wed, 14 Aug 2013 10:18:34 -0400
+Received: from mail-wg0-x22d.google.com ([2a00:1450:400c:c00::22d]:33834)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <zoran.stojsavljevic@intel.com>) id 1V9bqS-0002T3-An
-	for grub-devel@gnu.org; Wed, 14 Aug 2013 10:14:40 -0400
-Received: from fmsmga001.fm.intel.com ([10.253.24.23])
-	by fmsmga101.fm.intel.com with ESMTP; 14 Aug 2013 07:14:34 -0700
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="4.89,877,1367996400"; d="scan'208";a="380876638"
-Received: from irsmsx102.ger.corp.intel.com ([163.33.3.155])
-	by fmsmga001.fm.intel.com with ESMTP; 14 Aug 2013 07:14:33 -0700
-Received: from irsmsx104.ger.corp.intel.com ([169.254.5.157]) by
-	IRSMSX102.ger.corp.intel.com ([169.254.2.58]) with mapi id
-	14.03.0123.003; Wed, 14 Aug 2013 15:14:15 +0100
-From: "Stojsavljevic, Zoran" <zoran.stojsavljevic@intel.com>
-To: Vladimir 'f-coder/phcoder' Serbinenko <phcoder@gmail.com>
-Subject: RE: Some questions about GRUB
-Thread-Topic: Some questions about GRUB
-Thread-Index: Ac6Y84dJCrmnPE8AQxyTTSU1/Pt7H///91iA///uF7A=
-Date: Wed, 14 Aug 2013 14:14:15 +0000
-Message-ID: <67BFA875989E5748A862DFF55409F2A21B0D807A@IRSMSX104.ger.corp.intel.com>
+	(envelope-from <phcoder@gmail.com>) id 1V9bu5-0003yR-RU
+	for grub-devel@gnu.org; Wed, 14 Aug 2013 10:18:26 -0400
+Received: by mail-wg0-f45.google.com with SMTP id x12so7588704wgg.0
+	for <grub-devel@gnu.org>; Wed, 14 Aug 2013 07:18:25 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=message-id:date:from:user-agent:mime-version:to:cc:subject
+	:references:in-reply-to:content-type:content-transfer-encoding;
+	bh=EnLb7OuGoVg4dpAH99MDCBcEEGOCpxCmD2v9TSXc8jY=;
+	b=iOmGeISPf226UfmsTMzErvWArrysd0z64jyZNHiRknvL+yuCz7T9/WT+il1FnKOyDZ
+	1siT3NIqODV4KxaHhvSAV8sU54ChH9/tclt+wpIxlEfdQlxCuo7ezuj8QJGZr8tweaWK
+	BwJ21L55iJL9CaIs6VZoh5fWueSLXr/0NPTgkQP1Lb87DIFD7+WtyVaiZwSmRSpOaNaG
+	XsmhQf8STZki1IKQ4VFKMqLn6jgDrzVBM/7jVkv649YXnYS6gR15YcKwmeKN0Y2xiDKG
+	DkY4YWX72kNBzNbHKIhNpzXKsCYiI7vK6XRDvxlgoCoCOmYdNo/E51ZInEODiX5HUiC1
+	YwyQ==
+X-Received: by 10.180.189.37 with SMTP id gf5mr983001wic.31.1376489905045;
+	Wed, 14 Aug 2013 07:18:25 -0700 (PDT)
+Received: from [192.168.42.216] (223-226.197-178.cust.bluewin.ch.
+	[178.197.226.223])
+	by mx.google.com with ESMTPSA id nb12sm3335837wic.3.2013.08.14.07.18.22
+	for <multiple recipients>
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Wed, 14 Aug 2013 07:18:24 -0700 (PDT)
+Message-ID: <520B91A6.1060507@gmail.com>
+Date: Wed, 14 Aug 2013 16:18:14 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:17.0) Gecko/20130630 Icedove/17.0.7
+MIME-Version: 1.0
+To: "Stojsavljevic, Zoran" <zoran.stojsavljevic@intel.com>
+Subject: Re: Some questions about GRUB
 References: <67BFA875989E5748A862DFF55409F2A21B0D8030@IRSMSX104.ger.corp.intel.com>
 	<520B8F15.4080706@gmail.com>
-In-Reply-To: <520B8F15.4080706@gmail.com>
-Accept-Language: en-GB, en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-x-originating-ip: [163.33.239.180]
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 192.55.52.88
+	<67BFA875989E5748A862DFF55409F2A21B0D807A@IRSMSX104.ger.corp.intel.com>
+In-Reply-To: <67BFA875989E5748A862DFF55409F2A21B0D807A@IRSMSX104.ger.corp.intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:400c:c00::22d
 Cc: 'The development of GNU GRUB' <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
@@ -55,20 +63,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 14 Aug 2013 14:14:58 -0000
+X-List-Received-Date: Wed, 14 Aug 2013 14:18:43 -0000
 
-SGVsbG8gVmxhZGltaXIsDQoNCkNvdWxkIHlvdSwgcGxlYXNlLCBleHBsYWluIHRvIG1lIGJpdCBt
-b3JlIGhvdyBJIGNhbiB0cnkgd2l0aCBxZW11PyBJIGFtIG5vdmljZSB3aXRoIEdSVUIsIGJ1dCBs
-b3Qgb2YgZXhwZXJpZW5jZSB3aXRoIE9wZW4gU291cmNlLg0KDQpab3Jhbg0KX19fX19fXw0KTW9z
-dCBvZiBUaGUgVGltZSB5b3Ugc2hvdWxkIGJlIOKAnGludGVsIGluc2lkZeKAnSB0byBiZSBjYXBh
-YmxlIHRvIHRoaW5rIOKAnG91dCBvZiB0aGUgYm944oCdLg0KDQotLS0tLU9yaWdpbmFsIE1lc3Nh
-Z2UtLS0tLQ0KSSBkb24ndCBzZWUgYW55dGhpbmcgd3Jvbmcgd2l0aCB0aGlzLiBIYXZlIHlvdSB0
-cmllZGl0IHdpdGggcWVtdT8NCg0KSW50ZWwgR21iSApEb3JuYWNoZXIgU3RyYXNzZSAxCjg1NjIy
-IEZlbGRraXJjaGVuL011ZW5jaGVuLCBEZXV0c2NobGFuZApTaXR6IGRlciBHZXNlbGxzY2hhZnQ6
-IEZlbGRraXJjaGVuIGJlaSBNdWVuY2hlbgpHZXNjaGFlZnRzZnVlaHJlcjogQ2hyaXN0aWFuIExh
-bXByZWNodGVyLCBIYW5uZXMgU2Nod2FkZXJlciwgRG91Z2xhcyBMdXNrClJlZ2lzdGVyZ2VyaWNo
-dDogTXVlbmNoZW4gSFJCIDQ3NDU2ClVzdC4tSWROci4vVkFUIFJlZ2lzdHJhdGlvbiBOby46IERF
-MTI5Mzg1ODk1CkNpdGliYW5rIEZyYW5rZnVydCBhLk0uIChCTFogNTAyIDEwOSAwMCkgNjAwMTE5
-MDUyCg==
+On 14.08.2013 16:14, Stojsavljevic, Zoran wrote:
+> Hello Vladimir,
+>
+> Could you, please, explain to me bit more how I can try with qemu? I am novice with GRUB, but lot of experience with Open Source.
+>
+There is qemu port of coreboot. I'd try with this.
+> Zoran
+> _______
+> Most of The Time you should be “intel inside” to be capable to think “out of the box”.
+>
+> -----Original Message-----
+> I don't see anything wrong with this. Have you triedit with qemu?
+>
+> Intel GmbH
+> Dornacher Strasse 1
+> 85622 Feldkirchen/Muenchen, Deutschland
+> Sitz der Gesellschaft: Feldkirchen bei Muenchen
+> Geschaeftsfuehrer: Christian Lamprechter, Hannes Schwaderer, Douglas Lusk
+> Registergericht: Muenchen HRB 47456
+> Ust.-IdNr./VAT Registration No.: DE129385895
+> Citibank Frankfurt a.M. (BLZ 502 109 00) 600119052
+>
 
 
