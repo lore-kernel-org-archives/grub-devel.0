@@ -1,51 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1V9DJr-0008Rt-2t
-	for mharc-grub-devel@gnu.org; Tue, 13 Aug 2013 08:03:23 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:40937)
+	id 1V9WuJ-00050K-Gb
+	for mharc-grub-devel@gnu.org; Wed, 14 Aug 2013 04:58:19 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:41525)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <zoran.stojsavljevic@intel.com>) id 1V9DJh-0008Pw-Uk
-	for grub-devel@gnu.org; Tue, 13 Aug 2013 08:03:20 -0400
+	(envelope-from <phcoder@gmail.com>) id 1V9Wu9-0004zK-Ml
+	for grub-devel@gnu.org; Wed, 14 Aug 2013 04:58:18 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <zoran.stojsavljevic@intel.com>) id 1V9DJZ-0005pC-Rs
-	for grub-devel@gnu.org; Tue, 13 Aug 2013 08:03:13 -0400
-Received: from mga03.intel.com ([143.182.124.21]:43957)
+	(envelope-from <phcoder@gmail.com>) id 1V9Wtx-0006pI-Vv
+	for grub-devel@gnu.org; Wed, 14 Aug 2013 04:58:09 -0400
+Received: from mail-ee0-x231.google.com ([2a00:1450:4013:c00::231]:35193)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <zoran.stojsavljevic@intel.com>) id 1V9DJZ-0005od-IH
-	for grub-devel@gnu.org; Tue, 13 Aug 2013 08:03:05 -0400
-Received: from azsmga001.ch.intel.com ([10.2.17.19])
-	by azsmga101.ch.intel.com with ESMTP; 13 Aug 2013 05:03:02 -0700
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="4.89,868,1367996400"; d="scan'208";a="345658898"
-Received: from irsmsx103.ger.corp.intel.com ([163.33.3.157])
-	by azsmga001.ch.intel.com with ESMTP; 13 Aug 2013 05:03:01 -0700
-Received: from irsmsx104.ger.corp.intel.com ([169.254.5.157]) by
-	IRSMSX103.ger.corp.intel.com ([169.254.3.49]) with mapi id
-	14.03.0123.003; Tue, 13 Aug 2013 13:03:00 +0100
-From: "Stojsavljevic, Zoran" <zoran.stojsavljevic@intel.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>, "Vladimir
-	'f-coder/phcoder' Serbinenko" <phcoder@gmail.com>
-Subject: RE: Some questions about GRUB
-Thread-Topic: Some questions about GRUB
-Thread-Index: Ac6IdaCw1mFaPENdTAWTgWtwKxAl2wAC73sAAC/9/7D///omAP/ibvig/8Sx9hA=
-Date: Tue, 13 Aug 2013 12:02:59 +0000
-Message-ID: <67BFA875989E5748A862DFF55409F2A21B0D7BA2@IRSMSX104.ger.corp.intel.com>
-References: <67BFA875989E5748A862DFF55409F2A21B0D4B5C@IRSMSX104.ger.corp.intel.com>
-	<51EFFEDE.60202@gmail.com>
-	<67BFA875989E5748A862DFF55409F2A21B0D4F6A@IRSMSX104.ger.corp.intel.com>
-	<51F13C08.1080201@gmail.com>
-	<67BFA875989E5748A862DFF55409F2A21B0D7B1A@IRSMSX104.ger.corp.intel.com>
-In-Reply-To: <67BFA875989E5748A862DFF55409F2A21B0D7B1A@IRSMSX104.ger.corp.intel.com>
-Accept-Language: en-GB, en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-x-originating-ip: [163.33.239.181]
-Content-Type: text/plain; charset="us-ascii"
+	(envelope-from <phcoder@gmail.com>) id 1V9Wtx-0006p2-PV
+	for grub-devel@gnu.org; Wed, 14 Aug 2013 04:57:57 -0400
+Received: by mail-ee0-f49.google.com with SMTP id d41so4694344eek.22
+	for <grub-devel@gnu.org>; Wed, 14 Aug 2013 01:57:56 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	bh=712aummTYOG7NDn5j1ODsPAjYRRetDS2UjaQWgms5Yo=;
+	b=km13N66sHrntearj4S2gOxS+tDMk/Ed0PPeu5iGpebGythFemx3KfCUuja6oK2Okw6
+	63LH2Vf8dK0ALcmWLqhnXXueofvYXlBbibfyhxKKancJvdSD8wMdBHMOkVrJP7bX4utZ
+	rGwfs3BlOOhI6ZCgI6D7C+le6YSEkqzFPIF0+LN39DXIGv3l8BJM7XbD6Iuk4w3uOsn7
+	R9IGqIORhPvwkPpc3IxgQ38ZHNO2k+SU31rqWHIgh8QKkKaY1Axd/Q96gcQ1+6nCwUyz
+	dvAmtomb/Jnw6oq9CUdkAtYCaoPMeV3vC9oRXHjV1ZDx2xqgniNyIVcX24P2M72vxi5y
+	og6w==
+X-Received: by 10.15.91.3 with SMTP id r3mr13558968eez.4.1376470676194;
+	Wed, 14 Aug 2013 01:57:56 -0700 (PDT)
+Received: from [192.168.42.216] (51-227.197-178.cust.bluewin.ch.
+	[178.197.227.51])
+	by mx.google.com with ESMTPSA id k7sm73354613eeg.13.2013.08.14.01.57.54
+	for <grub-devel@gnu.org>
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Wed, 14 Aug 2013 01:57:55 -0700 (PDT)
+Message-ID: <520B4686.6090007@gmail.com>
+Date: Wed, 14 Aug 2013 10:57:42 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:17.0) Gecko/20130630 Icedove/17.0.7
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 143.182.124.21
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH] remove unused attribute from grub_biosdisk_iterate pull
+	argument
+References: <1375618750-16210-1-git-send-email-arvidjaar@gmail.com>
+In-Reply-To: <1375618750-16210-1-git-send-email-arvidjaar@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4013:c00::231
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -58,84 +61,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 13 Aug 2013 12:03:21 -0000
+X-List-Received-Date: Wed, 14 Aug 2013 08:58:18 -0000
 
-Hvuuuuussssh... I am missing entire autogen 5.10.x package!
-
-Sorry! :(
-
-Zoran
-_______
-Most of The Time you should be "intel inside" to be capable to think "out o=
-f the box".
-
------Original Message-----
-From: grub-devel-bounces+zoran.stojsavljevic=3Dintel.com@gnu.org [mailto:gr=
-ub-devel-bounces+zoran.stojsavljevic=3Dintel.com@gnu.org] On Behalf Of Stoj=
-savljevic, Zoran
-Sent: Tuesday, August 13, 2013 11:54 AM
-To: The development of GNU GRUB; Vladimir 'f-coder/phcoder' Serbinenko
-Subject: RE: Some questions about GRUB
-
-Hello Vladimir,
-
-I managed to download GNU bazaar bzr and upgrade my Fedora 18 VM with this =
-package. Then I executed the command:
-bzr branch http://bzr.savannah.gnu.org/r/grub/trunk/grub
-
-And downloaded latest GRUB 5091 source code tree revision, as you pointed t=
-o me:
-http://bzr.savannah.gnu.org/lh/grub/trunk/grub/changes
-
-I executed configure as: [zoran@localhost grub]$ ./configure --with-platfor=
-m=3Dcoreboot --prefix=3D/usr/local --sysconfdir=3D/etc Then I started make.=
- The following error appeared:
-make[4]: Leaving directory `/home/zoran/projects/grub-devel/grub/grub-core/=
-gnulib'
-make[3]: Leaving directory `/home/zoran/projects/grub-devel/grub/grub-core/=
-gnulib'
-make[2]: Leaving directory `/home/zoran/projects/grub-devel/grub/grub-core/=
-gnulib'
-Making all in .
-make[2]: Entering directory `/home/zoran/projects/grub-devel/grub'
-make[2]: *** No rule to make target `grub-mkconfig_lib', needed by `all-am'=
-.  Stop.
-make[2]: Leaving directory `/home/zoran/projects/grub-devel/grub'
-make[1]: *** [all-recursive] Error 1
-make[1]: Leaving directory `/home/zoran/projects/grub-devel/grub'
-make: *** [all] Error 2
-
-I use latest upgrades from Fedora 18 (some packages version):
-gcc version 4.7.2 20121109 (Red Hat 4.7.2-8) (GCC) GNU Make 3.82 gettext (G=
-NU gettext-runtime) 0.18.1 flex 2.5.36 Python 2.7.3 autoconf (GNU Autoconf)=
- 2.69 automake (GNU automake) 1.12.2
-
-Any clue (anybody) why this does happen?
-
-Thank you,
-Zoran
-_______
-Most of The Time you should be "intel inside" to be capable to think "out o=
-f the box".
-
-Intel GmbH
-Dornacher Strasse 1
-85622 Feldkirchen/Muenchen, Deutschland
-Sitz der Gesellschaft: Feldkirchen bei Muenchen
-Geschaeftsfuehrer: Christian Lamprechter, Hannes Schwaderer, Douglas Lusk
-Registergericht: Muenchen HRB 47456
-Ust.-IdNr./VAT Registration No.: DE129385895 Citibank Frankfurt a.M. (BLZ 5=
-02 109 00) 600119052 _______________________________________________
-Grub-devel mailing list
-Grub-devel@gnu.org
-https://lists.gnu.org/mailman/listinfo/grub-devel
-Intel GmbH
-Dornacher Strasse 1
-85622 Feldkirchen/Muenchen, Deutschland
-Sitz der Gesellschaft: Feldkirchen bei Muenchen
-Geschaeftsfuehrer: Christian Lamprechter, Hannes Schwaderer, Douglas Lusk
-Registergericht: Muenchen HRB 47456
-Ust.-IdNr./VAT Registration No.: DE129385895
-Citibank Frankfurt a.M. (BLZ 502 109 00) 600119052
+On 04.08.2013 14:19, Andrey Borzenkov wrote:
+> It is not unused anymore.
+>
+Go ahead
+> Signed-off-by: Andrey Borzenkov <arvidjaar@gmail.com>
+>
+> ---
+>   grub-core/disk/i386/pc/biosdisk.c | 2 +-
+>   1 file changed, 1 insertion(+), 1 deletion(-)
+>
+> diff --git a/grub-core/disk/i386/pc/biosdisk.c b/grub-core/disk/i386/pc/biosdisk.c
+> index 7c8dca3..5e6d060 100644
+> --- a/grub-core/disk/i386/pc/biosdisk.c
+> +++ b/grub-core/disk/i386/pc/biosdisk.c
+> @@ -287,7 +287,7 @@ grub_biosdisk_call_hook (grub_disk_dev_iterate_hook_t hook, void *hook_data,
+>
+>   static int
+>   grub_biosdisk_iterate (grub_disk_dev_iterate_hook_t hook, void *hook_data,
+> -		       grub_disk_pull_t pull __attribute__ ((unused)))
+> +		       grub_disk_pull_t pull)
+>   {
+>     int num_floppies;
+>     int drive;
+>
 
 
