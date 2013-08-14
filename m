@@ -1,58 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1V9bYk-0002lo-Ui
-	for mharc-grub-devel@gnu.org; Wed, 14 Aug 2013 09:56:23 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:51920)
+	id 1V9bjj-00022S-O7
+	for mharc-grub-devel@gnu.org; Wed, 14 Aug 2013 10:07:43 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:55660)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <pfsmorigo@br.ibm.com>) id 1V9bYX-0002FF-PA
-	for grub-devel@gnu.org; Wed, 14 Aug 2013 09:56:19 -0400
+	(envelope-from <phcoder@gmail.com>) id 1V9bjc-00020s-8I
+	for grub-devel@gnu.org; Wed, 14 Aug 2013 10:07:42 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <pfsmorigo@br.ibm.com>) id 1V9bYN-0002vA-3t
-	for grub-devel@gnu.org; Wed, 14 Aug 2013 09:56:09 -0400
-Received: from e9.ny.us.ibm.com ([32.97.182.139]:52838)
+	(envelope-from <phcoder@gmail.com>) id 1V9bjT-0007fR-SR
+	for grub-devel@gnu.org; Wed, 14 Aug 2013 10:07:36 -0400
+Received: from mail-ea0-x22f.google.com ([2a00:1450:4013:c01::22f]:53130)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <pfsmorigo@br.ibm.com>) id 1V9bYN-0002uz-0L
-	for grub-devel@gnu.org; Wed, 14 Aug 2013 09:55:59 -0400
-Received: from /spool/local
-	by e9.ny.us.ibm.com with IBM ESMTP SMTP Gateway: Authorized Use Only!
-	Violators will be prosecuted
-	for <grub-devel@gnu.org> from <pfsmorigo@br.ibm.com>;
-	Wed, 14 Aug 2013 09:55:58 -0400
-Received: from d01dlp01.pok.ibm.com (9.56.250.166)
-	by e9.ny.us.ibm.com (192.168.1.109) with IBM ESMTP SMTP Gateway:
-	Authorized Use Only! Violators will be prosecuted; 
-	Wed, 14 Aug 2013 09:55:54 -0400
-Received: from d01relay01.pok.ibm.com (d01relay01.pok.ibm.com [9.56.227.233])
-	by d01dlp01.pok.ibm.com (Postfix) with ESMTP id 30DAA38C804A
-	for <grub-devel@gnu.org>; Wed, 14 Aug 2013 09:55:52 -0400 (EDT)
-Received: from d01av05.pok.ibm.com (d01av05.pok.ibm.com [9.56.224.195])
-	by d01relay01.pok.ibm.com (8.13.8/8.13.8/NCO v10.0) with ESMTP id
-	r7EDtrrG122448
-	for <grub-devel@gnu.org>; Wed, 14 Aug 2013 09:55:53 -0400
-Received: from d01av05.pok.ibm.com (loopback [127.0.0.1])
-	by d01av05.pok.ibm.com (8.14.4/8.13.1/NCO v10.0 AVout) with ESMTP id
-	r7EDtqPw019980
-	for <grub-devel@gnu.org>; Wed, 14 Aug 2013 09:55:52 -0400
-Received: from imap.linux.ibm.com (maier.raleigh.ibm.com [9.37.253.158])
-	by d01av05.pok.ibm.com (8.14.4/8.13.1/NCO v10.0 AVin) with ESMTP id
-	r7EDtqIA019977
-	for <grub-devel@gnu.org>; Wed, 14 Aug 2013 09:55:52 -0400
-Received: by imap.linux.ibm.com (Postfix, from userid 48)
-	id 96DCB1600002; Wed, 14 Aug 2013 09:55:52 -0400 (EDT)
-Received: from 9.8.8.244 ([9.8.8.244]) by imap.linux.ibm.com (Horde
-	Framework) with HTTP; Wed, 14 Aug 2013 09:55:52 -0400
-Date: Wed, 14 Aug 2013 09:55:52 -0400
-Message-ID: <20130814095552.Horde.V1o0VZir309SC4xoRJuBrdA@imap.linux.ibm.com>
-From: Paulo Flabiano Smorigo/Brazil/IBM <pfsmorigo@br.ibm.com>
-To: grub-devel@gnu.org
-Subject: [PATCH] Send tftp ack packet before closing the socket
-User-Agent: Internet Messaging Program (IMP) H4 (5.0.22)
-Content-Type: multipart/mixed; boundary="=_NrpQDJir309SC4xoRHWhrdA"
+	(envelope-from <phcoder@gmail.com>) id 1V9bjT-0007f9-Le
+	for grub-devel@gnu.org; Wed, 14 Aug 2013 10:07:27 -0400
+Received: by mail-ea0-f175.google.com with SMTP id m14so2216031eaj.6
+	for <grub-devel@gnu.org>; Wed, 14 Aug 2013 07:07:26 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=message-id:date:from:user-agent:mime-version:to:cc:subject
+	:references:in-reply-to:content-type:content-transfer-encoding;
+	bh=4krF8RhNF7IONuxhPEZSOqqmqLql27PUULXRm/TKOwU=;
+	b=sp+MDd4ghcYiKXV/xB9YhaC95LB1IybyHzjGFdq93KM+aG1cM+ubPTcyz0SLOzTg58
+	RTyp5bbAfZ4vLRLzCOQwuQrLHoWJHg+0BQHye1YPvGQA5sdcW2HN84e/Owm6vmnF5J3n
+	cIvcnGYabVsBpKlze8fo/2fUTD6rqqDFVgTjIHFMH1Z6IgSnQcl8J53jMjQ8BOs/Zifm
+	VOnu8ZchBG1EQv0TJaTxq7DjXtRyik0220GkGx/L2O89383admauEPNUZoPpPBHjdosm
+	2nsDpI8pRheV6WXjHFBBFnC1nmNZjr6Quv2C8EeHtPZGnGv1IcGJQ5weuAU3TDMEolV3
+	PZQA==
+X-Received: by 10.14.104.130 with SMTP id i2mr273744eeg.120.1376489246678;
+	Wed, 14 Aug 2013 07:07:26 -0700 (PDT)
+Received: from [192.168.42.216] (223-226.197-178.cust.bluewin.ch.
+	[178.197.226.223])
+	by mx.google.com with ESMTPSA id a4sm75427937eez.0.2013.08.14.07.07.24
+	for <multiple recipients>
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Wed, 14 Aug 2013 07:07:26 -0700 (PDT)
+Message-ID: <520B8F15.4080706@gmail.com>
+Date: Wed, 14 Aug 2013 16:07:17 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:17.0) Gecko/20130630 Icedove/17.0.7
 MIME-Version: 1.0
-X-TM-AS-MML: No
-X-Content-Scanned: Fidelis XPS MAILER
-x-cbid: 13081413-7182-0000-0000-000008159A84
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 32.97.182.139
+To: "Stojsavljevic, Zoran" <zoran.stojsavljevic@intel.com>
+Subject: Re: Some questions about GRUB
+References: <67BFA875989E5748A862DFF55409F2A21B0D8030@IRSMSX104.ger.corp.intel.com>
+In-Reply-To: <67BFA875989E5748A862DFF55409F2A21B0D8030@IRSMSX104.ger.corp.intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4013:c01::22f
+Cc: 'The development of GNU GRUB' <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -65,81 +61,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 14 Aug 2013 13:56:20 -0000
+X-List-Received-Date: Wed, 14 Aug 2013 14:07:42 -0000
 
-This message is in MIME format.
-
---=_NrpQDJir309SC4xoRHWhrdA
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed; DelSp=Yes
-Content-Disposition: inline
-
-Hi all,
-
-This is another patch from Avik Sil. Bellow are the bug explanation:
-
-I found another grub bug in tftp transfer. The issue comes for a  
-subtle corner case.
-
-While grub sends tftp acks, it maintains a 'count' variable that is  
-incremented on each data packet received from tftp server. On every  
-data packet received, if 'count' is less than 50, it
-sends an ack, otherwise it wont. So for this '50'th packet the ack is  
-sent by another function 'tftp_packets_pulled' that is called later  
-from net read routine through a function pointer.
-
-When the last block of a file is received as a data packet it is  
-verified that it's the last block and the socket is closed.
-
-Now there is a corner case. In case the last block happens to be that  
-'50'th block the ack is not sent (as usual) and the socket is closed.  
-Afterwards, when the net read routine calls 'tftp_packets_pulled' it
-tries to send the ack using that closed socket, resulting in failure  
-in sending the ack packet! This happened to be the case for the  
-vmlinuz file I'm trying to load.
-
-The attached patch fixes this issue by checking if the ack packet is  
-already sent before closing the packet; if not sent call the ack  
-routine.
-
--- 
-Paulo Flabiano Smorigo
-Software Engineer
-Linux Technology Center - IBM Systems & Technology Group
-
---=_NrpQDJir309SC4xoRHWhrdA
-Content-Type: text/x-patch; charset=us-ascii;
- name=grub_send_tftp_ack_packet.patch
-Content-Disposition: attachment; filename=grub_send_tftp_ack_packet.patch;
- size=776
-
-=== modified file 'ChangeLog'
---- ChangeLog	2013-08-14 13:36:18 +0000
-+++ ChangeLog	2013-08-14 13:38:05 +0000
-@@ -1,5 +1,9 @@
- 2013-08-14 Avik Sil <aviksil@in.ibm.com>
- 
-+	* grub-core/net/tftp.c: Send tftp ack packet before closing the socket.
-+
-+2013-08-14 Avik Sil <aviksil@in.ibm.com>
-+
- 	* grub-core/net/drivers/ieee1275/ofnet.c: Get proper mac address when
- 	using qemu.
- 
-
-=== modified file 'grub-core/net/tftp.c'
---- grub-core/net/tftp.c	2012-07-02 09:22:50 +0000
-+++ grub-core/net/tftp.c	2013-08-14 13:36:51 +0000
-@@ -243,6 +243,8 @@
- 	    data->block++;
- 	    if (size < data->block_size)
- 	      {
-+		if (data->ack_sent < data->block)
-+		  ack (data, data->block);
- 		file->device->net->eof = 1;
- 		file->device->net->stall = 1;
- 		grub_net_udp_close (data->sock);
-
-
---=_NrpQDJir309SC4xoRHWhrdA--
+On 14.08.2013 15:38, Stojsavljevic, Zoran wrote:
+> Hello Vladimir,
+>
+> Again me… This time with more precise info.
+>
+> I managed to download GNU bazaar bzr and upgrade my Fedora 18 VM with
+> this package. Then I executed the command:
+>
+> bzr branch http://bzr.savannah.gnu.org/r/grub/trunk/grub
+>
+> And downloaded latest GRUB 5091 source code tree revision, as you
+> pointed to me:
+>
+> http://bzr.savannah.gnu.org/lh/grub/trunk/grub/changes
+>
+> I made with script ./autogen.sh and installed autogen configure and
+> makefile.*, then I executed configure as:
+>
+> [zoran@localhost grub]$ ./configure --with-platform=coreboot
+> --prefix=/usr/local --sysconfdir=/etc
+>
+> Then I did make, changed to superuser and did make install. Everything
+> worked as expected (no errors).
+>
+> Then instead to use install, I used your modified command:
+>
+> [root@localhost bin]# pwd
+>
+> /usr/local/bin
+>
+> [root@localhost bin]# ./grub-mkstandalone --grub-mkimage=./grub-mkimage
+> -O i386-coreboot -o ~/projects/payload.elf --modules='ahci ehci usbms
+> part_msdos ext2 fat at_keyboard part_gpt usbserial_usbdebug cbfs'
+> --fonts= --themes= --locales= -d /usr/local/lib/grub/i386-coreboot
+>
+I don't see anything wrong with this. Have you triedit with qemu?
 
 
