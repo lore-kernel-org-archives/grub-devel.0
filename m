@@ -1,53 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VA1LQ-0005qc-4I
-	for mharc-grub-devel@gnu.org; Thu, 15 Aug 2013 13:28:20 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:37076)
+	id 1VA6jE-0001yX-28
+	for mharc-grub-devel@gnu.org; Thu, 15 Aug 2013 19:13:16 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:50488)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VA1LF-0005Zq-Rf
-	for grub-devel@gnu.org; Thu, 15 Aug 2013 13:28:18 -0400
+	(envelope-from <gregoire.sutre@gmail.com>) id 1VA6j3-0001wb-Ul
+	for grub-devel@gnu.org; Thu, 15 Aug 2013 19:13:14 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VA1L7-0002t2-Cx
-	for grub-devel@gnu.org; Thu, 15 Aug 2013 13:28:09 -0400
-Received: from mail-ee0-x235.google.com ([2a00:1450:4013:c00::235]:43624)
+	(envelope-from <gregoire.sutre@gmail.com>) id 1VA6it-0004QR-IQ
+	for grub-devel@gnu.org; Thu, 15 Aug 2013 19:13:05 -0400
+Received: from mail-wi0-x229.google.com ([2a00:1450:400c:c05::229]:53893)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VA1L7-0002sp-73
-	for grub-devel@gnu.org; Thu, 15 Aug 2013 13:28:01 -0400
-Received: by mail-ee0-f53.google.com with SMTP id b15so495974eek.26
-	for <grub-devel@gnu.org>; Thu, 15 Aug 2013 10:28:00 -0700 (PDT)
+	(envelope-from <gregoire.sutre@gmail.com>) id 1VA6it-0004OY-Ba
+	for grub-devel@gnu.org; Thu, 15 Aug 2013 19:12:55 -0400
+Received: by mail-wi0-f169.google.com with SMTP id f14so957180wiw.4
+	for <grub-devel@gnu.org>; Thu, 15 Aug 2013 16:12:54 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:content-type:content-transfer-encoding;
-	bh=y3dt/iBV4tJrLqC/75Nti0IpVVPG+RtBL7639nWlQ/8=;
-	b=mGZ6EFkV9WP9uwYfCjcYxRBvnvPuF1O/ZU3ZFtvtspoDl7DGLCePeyutYUoYSNkSXJ
-	dpECA/9KUSpcZN9M2ECVoM1l1RKZtQ0hEonrClgMR48ojvsUqisYaUo/E9UDdmkroEwa
-	er5Cin9z7VbSnsqgV6aqq9hfvXWl2WQX5WMFw1xnHAtX1CU7HfuuyAwzLE5wF3OzCBPA
-	JL7igzodEA8yIz5NkRpTSliMadpAbNmHrj+GKi2RP6+CS/cm5vrA5h/K5yiCFKN8TtLG
-	jIk4uej4LFJevq5FMb/tMn/10mm7jK/SGU5hSHcLG/HthzbtlJYb3nuCnglRPP+v6pT3
-	fYsA==
-X-Received: by 10.14.210.8 with SMTP id t8mr24003987eeo.39.1376587680476;
-	Thu, 15 Aug 2013 10:28:00 -0700 (PDT)
-Received: from [192.168.42.216] (212-228.197-178.cust.bluewin.ch.
-	[178.197.228.212])
-	by mx.google.com with ESMTPSA id a6sm43949eei.10.2013.08.15.10.27.58
+	bh=pvPVipS3wiBWzBAqRCWprEV+8mxCHOvSuNt5PpeIoIk=;
+	b=Qmv2EOB81ZVVJZ1U95p297QcDnW6/rQAzghYaXZetGKYt/HXds99a93M6BGt548p5t
+	KiPTtxtKMNndfVhFxduMVEZN/l0eVlBrnq6jkwrPa+mX574tRFviy7UdD6Z4JQURkPgX
+	bBqpoFJyZvQtR7YrfpAAphxBDbtE4TUTKCAuPn/sEHT64BE7Q4HkOwmoOXJWBvKDGQ3a
+	75Xl8QD0Bm3oSjArD4mtzfY/GhN/1QnURFSPX0tZl0pEejhQoVRdt3URQAIRiRK5Od1k
+	QPxj1+aivXsc7/y01ShepiIRomEVfSTfi04ABLCU1X2TD5KDoHSGuNgcIHVJXLYqYx+0
+	MBDQ==
+X-Received: by 10.194.122.129 with SMTP id ls1mr2063046wjb.37.1376608374148;
+	Thu, 15 Aug 2013 16:12:54 -0700 (PDT)
+Received: from [192.168.1.37] (c2433-1-88-160-112-182.fbx.proxad.net.
+	[88.160.112.182])
+	by mx.google.com with ESMTPSA id e7sm1819070wiy.4.2013.08.15.16.12.52
 	for <grub-devel@gnu.org>
 	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Thu, 15 Aug 2013 10:27:59 -0700 (PDT)
-Message-ID: <520D0F98.1050208@gmail.com>
-Date: Thu, 15 Aug 2013 19:27:52 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
+	Thu, 15 Aug 2013 16:12:53 -0700 (PDT)
+Message-ID: <520D6074.5010207@gmail.com>
+Date: Fri, 16 Aug 2013 01:12:52 +0200
+From: =?UTF-8?B?R3LDqWdvaXJlIFN1dHJl?= <gregoire.sutre@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20130630 Icedove/17.0.7
+	rv:10.0.12) Gecko/20130116 Icedove/10.0.12
 MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: LUKS Encryption and Fingerprint readers?
-References: <520D06F7.5030900@iam.tj>
-In-Reply-To: <520D06F7.5030900@iam.tj>
+Subject: Re: GRUB2 on OpenBSD 5.3-amd64: linking problem
+References: <201308091537.37473.Ilya_Bakulin@genua.de>
+	<520A9F30.6080901@gmail.com> <520B46EC.1000600@gmail.com>
+	<201308141509.16841.Ilya_Bakulin@genua.de>
+	<520B86BB.20208@gmail.com> <520B8ACF.4010309@gmail.com>
+	<520CED0F.4070008@gmail.com>
+In-Reply-To: <520CED0F.4070008@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4013:c00::235
+X-Received-From: 2a00:1450:400c:c05::229
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -60,19 +63,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 15 Aug 2013 17:28:18 -0000
+X-List-Received-Date: Thu, 15 Aug 2013 23:13:14 -0000
 
-On 15.08.2013 18:51, TJ wrote:
-> I was searching for any hint that GRUB might support using a fingerprint reading device as input for unlocking encryption.
+On 08/15/2013 05:00 PM, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
 
-It's not possible to do securely as fingerprints are not secret. In 
-fact, there are plenty of owner fingerprints on the laptop.
-But encryption key has to be secret. You can't derive secret key from 
-non-secret data only, it would be like writing encryption key on the 
-laptop itself.
-To retrieve the fingerprint from laptop and reply it into fingerprint 
-reader is within a reach of computer security student with cheap equipment.
-There is some research in using biometrics to derive keys. Best result 
-is with handwriting: a person writes a secret word on special reader but 
-even this is pretty weak as researches show.
+> This is not right fix. Many systems incorrectly define wchar_t as 16-bit
+> type whil GRUB needs at least 21 as we handle all unicode characters.
+> Please try:
+> === modified file 'grub-core/lib/posix_wrap/wchar.h'
+> --- grub-core/lib/posix_wrap/wchar.h 2012-02-09 13:24:55 +0000
+> +++ grub-core/lib/posix_wrap/wchar.h 2013-08-15 14:55:59 +0000
+> @@ -21,6 +21,11 @@
+>
+> #include <grub/charset.h>
+>
+> +#if defined(__NetBSD__) || defined(__OPENBSD__)
+> +#define wchar_t grub_posix_wchar_t
+> +#define mbstate_t grub_posix_mbstate_t
+> +#endif
+> +
+> /* UCS-4. */
+> typedef grub_int32_t wint_t;
+> enum
+
+Yes, this patch fixes the build problem on NetBSD.
+
+Grégoire
 
