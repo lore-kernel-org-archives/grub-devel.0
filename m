@@ -1,34 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VA0le-0003QM-4L
-	for mharc-grub-devel@gnu.org; Thu, 15 Aug 2013 12:51:22 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:56735)
+	id 1VA1LQ-0005qc-4I
+	for mharc-grub-devel@gnu.org; Thu, 15 Aug 2013 13:28:20 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:37076)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <grub-devel@iam.tj>) id 1VA0lV-0003Oa-L8
-	for grub-devel@gnu.org; Thu, 15 Aug 2013 12:51:20 -0400
+	(envelope-from <phcoder@gmail.com>) id 1VA1LF-0005Zq-Rf
+	for grub-devel@gnu.org; Thu, 15 Aug 2013 13:28:18 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <grub-devel@iam.tj>) id 1VA0lP-0004x3-Lj
-	for grub-devel@gnu.org; Thu, 15 Aug 2013 12:51:13 -0400
-Received: from yes.iam.tj ([109.74.197.121]:50597 helo=iam.tj)
+	(envelope-from <phcoder@gmail.com>) id 1VA1L7-0002t2-Cx
+	for grub-devel@gnu.org; Thu, 15 Aug 2013 13:28:09 -0400
+Received: from mail-ee0-x235.google.com ([2a00:1450:4013:c00::235]:43624)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <grub-devel@iam.tj>) id 1VA0lP-0004wT-Fz
-	for grub-devel@gnu.org; Thu, 15 Aug 2013 12:51:07 -0400
-Received: from [10.254.251.50] (jeeves.iam.tj [82.71.24.87])
-	(using TLSv1 with cipher ECDHE-RSA-AES256-SHA (256/256 bits))
-	(No client certificate requested)
-	by iam.tj (Postfix) with ESMTPSA id D78463407B
-	for <grub-devel@gnu.org>; Thu, 15 Aug 2013 17:51:04 +0100 (BST)
-Message-ID: <520D06F7.5030900@iam.tj>
-Date: Thu, 15 Aug 2013 17:51:03 +0100
-From: TJ <grub-devel@iam.tj>
+	(envelope-from <phcoder@gmail.com>) id 1VA1L7-0002sp-73
+	for grub-devel@gnu.org; Thu, 15 Aug 2013 13:28:01 -0400
+Received: by mail-ee0-f53.google.com with SMTP id b15so495974eek.26
+	for <grub-devel@gnu.org>; Thu, 15 Aug 2013 10:28:00 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	bh=y3dt/iBV4tJrLqC/75Nti0IpVVPG+RtBL7639nWlQ/8=;
+	b=mGZ6EFkV9WP9uwYfCjcYxRBvnvPuF1O/ZU3ZFtvtspoDl7DGLCePeyutYUoYSNkSXJ
+	dpECA/9KUSpcZN9M2ECVoM1l1RKZtQ0hEonrClgMR48ojvsUqisYaUo/E9UDdmkroEwa
+	er5Cin9z7VbSnsqgV6aqq9hfvXWl2WQX5WMFw1xnHAtX1CU7HfuuyAwzLE5wF3OzCBPA
+	JL7igzodEA8yIz5NkRpTSliMadpAbNmHrj+GKi2RP6+CS/cm5vrA5h/K5yiCFKN8TtLG
+	jIk4uej4LFJevq5FMb/tMn/10mm7jK/SGU5hSHcLG/HthzbtlJYb3nuCnglRPP+v6pT3
+	fYsA==
+X-Received: by 10.14.210.8 with SMTP id t8mr24003987eeo.39.1376587680476;
+	Thu, 15 Aug 2013 10:28:00 -0700 (PDT)
+Received: from [192.168.42.216] (212-228.197-178.cust.bluewin.ch.
+	[178.197.228.212])
+	by mx.google.com with ESMTPSA id a6sm43949eei.10.2013.08.15.10.27.58
+	for <grub-devel@gnu.org>
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Thu, 15 Aug 2013 10:27:59 -0700 (PDT)
+Message-ID: <520D0F98.1050208@gmail.com>
+Date: Thu, 15 Aug 2013 19:27:52 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20130803 Thunderbird/17.0.8
+	rv:17.0) Gecko/20130630 Icedove/17.0.7
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Subject: LUKS Encryption and Fingerprint readers?
-Content-Type: text/plain; charset=UTF-8
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: LUKS Encryption and Fingerprint readers?
+References: <520D06F7.5030900@iam.tj>
+In-Reply-To: <520D06F7.5030900@iam.tj>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 109.74.197.121
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4013:c00::235
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -41,21 +60,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 15 Aug 2013 16:51:20 -0000
+X-List-Received-Date: Thu, 15 Aug 2013 17:28:18 -0000
 
-I was searching for any hint that GRUB might support using a fingerprint reading device as input for unlocking encryption.
+On 15.08.2013 18:51, TJ wrote:
+> I was searching for any hint that GRUB might support using a fingerprint reading device as input for unlocking encryption.
 
-I found discussion on the mailing list from 2009 centred mostly around TPM which didn't seem to go anywhere, so I wondered what the current thoughts are on supporting one?
-
-The use-case I have is a fleet of laptops equipped with fingerprint readers running Linux which need to be secure in the event of theft. BIOS passwords will be used. The hard disks will be using
-full-disk LUKS encryption.  I'd like to avoid using pass-phrases since complex phrases inevitably end up being forgotten by users, which points to using a key-file.
-
-I've been unsuccessful in determining if support for a key-file via an external USB device is supported, but that led me to thinking that using the built-in fingerprint reader as a source of the key
-(via integration of the libfprint [1]) might also be possible.
-
-So I'd like to know what support for key-files and/or fingerprint reading is/could be as input for LUKS unlocking?
-
-My other thought, to keep things simple, is to encrypt the entire hard drive and install GRUB and the /boot/ files on the removable USB key. More clunky but maybe easier to achieve.
-
-[1] http://www.freedesktop.org/wiki/Software/fprint/libfprint/
+It's not possible to do securely as fingerprints are not secret. In 
+fact, there are plenty of owner fingerprints on the laptop.
+But encryption key has to be secret. You can't derive secret key from 
+non-secret data only, it would be like writing encryption key on the 
+laptop itself.
+To retrieve the fingerprint from laptop and reply it into fingerprint 
+reader is within a reach of computer security student with cheap equipment.
+There is some research in using biometrics to derive keys. Best result 
+is with handwriting: a person writes a secret word on special reader but 
+even this is pretty weak as researches show.
 
