@@ -1,44 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VAL6N-0004ZE-P0
-	for mharc-grub-devel@gnu.org; Fri, 16 Aug 2013 10:34:07 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:49065)
+	id 1VALED-0006dE-4f
+	for mharc-grub-devel@gnu.org; Fri, 16 Aug 2013 10:42:13 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:50357)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <ilya_bakulin@genua.de>) id 1VAL6H-0004PJ-Qw
-	for grub-devel@gnu.org; Fri, 16 Aug 2013 10:34:06 -0400
+	(envelope-from <gregoire.sutre@gmail.com>) id 1VALE1-0006cc-VI
+	for grub-devel@gnu.org; Fri, 16 Aug 2013 10:42:11 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <ilya_bakulin@genua.de>) id 1VAL6D-0005l3-AZ
-	for grub-devel@gnu.org; Fri, 16 Aug 2013 10:34:01 -0400
-Received: from gg6.genua.de ([2001:a60:f08e:c000::1]:10165 helo=gg.genua.de)
+	(envelope-from <gregoire.sutre@gmail.com>) id 1VALDt-0007vL-Hk
+	for grub-devel@gnu.org; Fri, 16 Aug 2013 10:42:01 -0400
+Received: from mail-wg0-x231.google.com ([2a00:1450:400c:c00::231]:37698)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <ilya_bakulin@genua.de>) id 1VAL6C-0005kT-TL
-	for grub-devel@gnu.org; Fri, 16 Aug 2013 10:33:57 -0400
-Received: from gg.genua.de (localhost.genua.de [127.0.0.1])
-	by gg.genua.de (8.14.5/8.14.5) with ESMTP id r7GEXqt6000035
-	for <grub-devel@gnu.org>; Fri, 16 Aug 2013 16:33:52 +0200 (CEST)
-Received: (from localhost) by gg.genua.de (MSCAN) id
-	3/gg.genua.de/smtp-gw/mscan; Fri Aug 16 16:33:52 2013
-From: Ilya Bakulin <Ilya_Bakulin@genua.de>
-To: grub-devel@gnu.org
+	(envelope-from <gregoire.sutre@gmail.com>) id 1VALDt-0007vC-Bg
+	for grub-devel@gnu.org; Fri, 16 Aug 2013 10:41:53 -0400
+Received: by mail-wg0-f49.google.com with SMTP id y10so1593786wgg.28
+	for <grub-devel@gnu.org>; Fri, 16 Aug 2013 07:41:52 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	bh=zE2k4nkMelWclJEsHxW4lC8+bl0cVGC453kG0ZTumuI=;
+	b=0HvEJfoKH2w2Vy2uqwjuFY4vUwH+tvgacDigolYVeI64Zfa+yW/ZJe0fjzYh/Fmw94
+	lSdnd7NG5iFKc9EkaD6SrNzIenbBsqlngqRzMnqZDPlDSZmWR/vrSTAPIPB/Cr7KoReQ
+	0AGZgS7D7v+8Yio1FqwYpzJPUif2qbZOkQiXWFstokkPkqNqrSTIdC4xJI47iQhtU0tI
+	TSWzlOX7lAyGiyuWMMz5KPwS9TRQRhTIio25jnPukBdO+8MdP8HlF33Tp1CpgErMpxaW
+	Wu5JAXr8N4Mj+VaWYfkkR/2fYwExajCZvxFLOJINtTxJkkoIXxGaPmInuwEU98C4s4RA
+	Rdug==
+X-Received: by 10.194.176.98 with SMTP id ch2mr891870wjc.60.1376664112620;
+	Fri, 16 Aug 2013 07:41:52 -0700 (PDT)
+Received: from [192.168.1.37] (c2433-1-88-160-112-182.fbx.proxad.net.
+	[88.160.112.182])
+	by mx.google.com with ESMTPSA id jf9sm8778794wic.5.1969.12.31.16.00.00
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Fri, 16 Aug 2013 07:41:51 -0700 (PDT)
+Message-ID: <520E3A2F.8060200@gmail.com>
+Date: Fri, 16 Aug 2013 16:41:51 +0200
+From: =?UTF-8?B?R3LDqWdvaXJlIFN1dHJl?= <gregoire.sutre@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:10.0.12) Gecko/20130116 Icedove/10.0.12
+MIME-Version: 1.0
+To: The development of GNU GRUB <grub-devel@gnu.org>
 Subject: Re: GRUB2 on OpenBSD 5.3-amd64: linking problem
-Date: Fri, 16 Aug 2013 16:33:38 +0200
-User-Agent: KMail/1.9.10 (enterprise35
-	20120322.0d8ab49a133482885a7a6ae00ec4472b1859206f)
 References: <201308091537.37473.Ilya_Bakulin@genua.de>
 	<201308141716.45205.Ilya_Bakulin@genua.de>
 	<520BB03D.4050907@gmail.com>
-In-Reply-To: <520BB03D.4050907@gmail.com>
-X-KMail-QuotePrefix: > 
-MIME-Version: 1.0
-Content-Type: Text/Plain;
-  charset="utf-8"
-Content-Transfer-Encoding: base64
-Content-Disposition: inline
-Message-ID: <201308161633.39403.Ilya_Bakulin@genua.de>
+	<201308161633.39403.Ilya_Bakulin@genua.de>
+In-Reply-To: <201308161633.39403.Ilya_Bakulin@genua.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2001:a60:f08e:c000::1
-Cc: Vladimir =?utf-8?q?=27=CF=86-coder/phcoder=27?= Serbinenko
-	<phcoder@gmail.com>
+X-Received-From: 2a00:1450:400c:c00::231
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -51,70 +61,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 16 Aug 2013 14:34:06 -0000
+X-List-Received-Date: Fri, 16 Aug 2013 14:42:11 -0000
 
-SGkgVmxhZGltaXIsCgpzbyBJJ20gdHJ5aW5nIHRoZSBsYXRlc3QgdmVyc2lvbiBmcm9tIEJaUiBu
-b3cuIFJ1bm5pbmcgLi9jb25maWd1cmUgd2l0aG91dCAKQ0ZMQUdTIHN1Y2NlZWRzIG5vdywgdGhh
-bmtzIQoKT24gV2VkbmVzZGF5IDE0IEF1Z3VzdCAyMDEzIDE4OjI4OjQ1IFZsYWRpbWlyICfPhi1j
-b2Rlci9waGNvZGVyJyBTZXJiaW5lbmtvIAp3cm90ZToKPiAjaWZkZWYgX19PcGVuQlNEX18KPiAj
-ZGVmaW5lIG1ic3RhdGVfdCBncnViX3Bvc2l4X21ic3RhdGVfdAo+ICNlbmRpZgoKWWVzLCB0aGlz
-IHNlZW1zIHRvIGhlbHAhClRoZSBjb3JyZWN0IHdheSB0byBkZXRlY3QgT3BlbkJTRCBzeXN0ZW0g
-aXMgX19PcGVuQlNEX18sIG5vdCAgX19PUEVOQlNEX18uCgpOb3cgSSBoYXZlIHRoZSBmb2xsb3dp
-bmcgZXJyb3I6CmdtYWtlWzNdOiBFbnRlcmluZyBkaXJlY3RvcnkgYC9ob21lL2tpYmFiL3JlcG9z
-L2dydWIvZ3J1Yi1jb3JlJwpnY2MgLURIQVZFX0NPTkZJR19IIC1JLiAtSS4uICAgLVdhbGwgLVcg
-LUkuLi9pbmNsdWRlIC1JLi4vaW5jbHVkZSAgLURHUlVCX01BQ0hJTkVfUENCSU9TPTEgLURHUlVC
-X01BQ0hJTkU9STM4Nl9QQyAtREdSVUJfVEFSR0VUX0NQVV9JMzg2PTEgLW0zMiAtREdSVUJfRklM
-RT1cImdudWxpYi9yZWdleC5jXCIgLUkuIC1JLiAtSS4uIC1JLi4gLUkuLi9pbmNsdWRlIC1JLi4v
-aW5jbHVkZSAtSS4uL2dydWItY29yZS9saWIvbGliZ2NyeXB0LWdydWIvaW5jbHVkZSAtSS4uL2dy
-dWItY29yZS9saWIvbGliZ2NyeXB0LWdydWIvc3JjLyAgLUkuLi9ncnViLWNvcmUvbGliL3Bvc2l4
-X3dyYXAgLUkuLi9ncnViLWNvcmUvZ251bGliIC1JLi4vZ3J1Yi1jb3JlL2dudWxpYiAgICAgICAg
-ICAgICAgICAgIC1PcyAtV2FsbCAtVyAtV3NoYWRvdyAtV29sZC1zdHlsZS1kZWZpbml0aW9uIC1X
-cG9pbnRlci1hcml0aCAtV3VuZGVmIC1XZXh0cmEgLVdhZGRyZXNzIC1XYXR0cmlidXRlcyAtV2Nh
-c3QtYWxpZ24gLVdjaGFyLXN1YnNjcmlwdHMgLVdjb21tZW50IC1XZGVwcmVjYXRlZC1kZWNsYXJh
-dGlvbnMgLVdkaXNhYmxlZC1vcHRpbWl6YXRpb24gLVdkaXYtYnktemVybyAtV2VuZGlmLWxhYmVs
-cyAtV2Zsb2F0LWVxdWFsIC1XZm9ybWF0LWV4dHJhLWFyZ3MgLVdmb3JtYXQtc2VjdXJpdHkgLVdm
-b3JtYXQteTJrIC1XaW1wbGljaXQgLVdpbXBsaWNpdC1mdW5jdGlvbi1kZWNsYXJhdGlvbiAtV2lt
-cGxpY2l0LWludCAtV2luaXQtc2VsZiAtV2ludC10by1wb2ludGVyLWNhc3QgLVdpbnZhbGlkLXBj
-aCAtV21haW4gLVdtaXNzaW5nLWJyYWNlcyAtV21pc3NpbmctZmllbGQtaW5pdGlhbGl6ZXJzIC1X
-bWlzc2luZy1mb3JtYXQtYXR0cmlidXRlIC1XbWlzc2luZy1ub3JldHVybiAtV211bHRpY2hhciAt
-V25vbm51bGwgLVdvdmVyZmxvdyAtV3BhcmVudGhlc2VzIC1XcG9pbnRlci1hcml0aCAtV3BvaW50
-ZXItdG8taW50LWNhc3QgLVdyZXR1cm4tdHlwZSAtV3NlcXVlbmNlLXBvaW50IC1Xc2hhZG93IC1X
-c2lnbi1jb21wYXJlIC1Xc3RyaWN0LWFsaWFzaW5nIC1Xc3dpdGNoIC1XdHJpZ3JhcGhzIC1XdW5k
-ZWYgLVd1bmtub3duLXByYWdtYXMgLVd1bnVzZWQgLVd1bnVzZWQtZnVuY3Rpb24gLVd1bnVzZWQt
-bGFiZWwgLVd1bnVzZWQtcGFyYW1ldGVyIC1XdW51c2VkLXZhbHVlICAtV3VudXNlZC12YXJpYWJs
-ZSAtV3ZhcmlhZGljLW1hY3JvcyAtV3ZvbGF0aWxlLXJlZ2lzdGVyLXZhciAtV3dyaXRlLXN0cmlu
-Z3MgLVduZXN0ZWQtZXh0ZXJucyAtV3N0cmljdC1wcm90b3R5cGVzIC1XcG9pbnRlci1zaWduIC1n
-IC1XcmVkdW5kYW50LWRlY2xzIC1XbWlzc2luZy1wcm90b3R5cGVzIC1XbWlzc2luZy1kZWNsYXJh
-dGlvbnMgLWZhbGlnbi1qdW1wcz0xIC1mYWxpZ24tbG9vcHM9MSAtZmFsaWduLWZ1bmN0aW9ucz0x
-IC1tbm8tbW14IC1tbm8tc3NlIC1tbm8tc3NlMiAtbW5vLTNkbm93IC1tMzIgLWZuby1QSUUgLWZu
-by1QSUMgLWZuby1zdGFjay1wcm90ZWN0b3IgLVdlcnJvciAtV3RyYW1wb2xpbmVzICAtbXJ0ZCAt
-bXJlZ3Bhcm09MyAgICAgICAgLURmbG9hdD1fX2dydWJfcG9pc2lvbiAtRGRvdWJsZT1fX2dydWJf
-cG9pc2lvbiAtZm5vLWJ1aWx0aW4gLWZuby1idWlsdGluIC1Xbm8tdW5kZWYgLVduby1zaWduLWNv
-bXBhcmUgLVduby11bnVzZWQgLVduby11bnVzZWQtcGFyYW1ldGVyIC1Xbm8tcmVkdW5kYW50LWRl
-Y2xzIC1Xbm8tdW5yZWFjaGFibGUtY29kZSAtV25vLWNvbnZlcnNpb24gLVduby1vbGQtc3R5bGUt
-ZGVmaW5pdGlvbiAtV25vLXVuc2FmZS1sb29wLW9wdGltaXphdGlvbnMgICAgICAgICAgICAgICAg
-IC1NVCAKZ251bGliL2xpYmdudWxpYl9hLXJlZ2V4Lm8gLU1EIC1NUCAtTUYgCmdudWxpYi8uZGVw
-cy1jb3JlL2xpYmdudWxpYl9hLXJlZ2V4LlRwbyAtYyAtbyBnbnVsaWIvbGliZ251bGliX2EtcmVn
-ZXgubyAKYHRlc3QgLWYgJ2dudWxpYi9yZWdleC5jJyB8fCBlY2hvICcuLydgZ251bGliL3JlZ2V4
-LmMKSW4gZmlsZSBpbmNsdWRlZCBmcm9tIC91c3IvaW5jbHVkZS9zeXMvX3R5cGVzLmg6MzcsCiAg
-ICAgICAgICAgICAgICAgZnJvbSAvdXNyL2luY2x1ZGUvc3RkZGVmLmg6MzksCiAgICAgICAgICAg
-ICAgICAgZnJvbSAuLi9ncnViLWNvcmUvbGliL3Bvc2l4X3dyYXAvc3lzL3R5cGVzLmg6MjcsCiAg
-ICAgICAgICAgICAgICAgZnJvbSAuLi9ncnViLWNvcmUvZ251bGliL3JlZ2V4Lmg6MjQsCiAgICAg
-ICAgICAgICAgICAgZnJvbSBnbnVsaWIvcmVnZXguYzo2NzoKL3Vzci9pbmNsdWRlL21hY2hpbmUv
-X3R5cGVzLmg6MTIyOiBlcnJvcjogZXhwZWN0ZWQgJz0nLCAnLCcsICc7JywgJ2FzbScgCm9yICdf
-X2F0dHJpYnV0ZV9fJyBiZWZvcmUgJ19fZG91YmxlX3QnCi91c3IvaW5jbHVkZS9tYWNoaW5lL190
-eXBlcy5oOjEyMzogZXJyb3I6IGV4cGVjdGVkICc9JywgJywnLCAnOycsICdhc20nIApvciAnX19h
-dHRyaWJ1dGVfXycgYmVmb3JlICdfX2Zsb2F0X3QnCmdtYWtlWzNdOiAqKiogW2dudWxpYi9saWJn
-bnVsaWJfYS1yZWdleC5vXSBFcnJvciAxCmdtYWtlWzNdOiBMZWF2aW5nIGRpcmVjdG9yeSBgL2hv
-bWUva2liYWIvcmVwb3MvZ3J1Yi9ncnViLWNvcmUnCmdtYWtlWzJdOiAqKiogW2FsbF0gRXJyb3Ig
-MgpnbWFrZVsyXTogTGVhdmluZyBkaXJlY3RvcnkgYC9ob21lL2tpYmFiL3JlcG9zL2dydWIvZ3J1
-Yi1jb3JlJwpnbWFrZVsxXTogKioqIFthbGwtcmVjdXJzaXZlXSBFcnJvciAxCmdtYWtlWzFdOiBM
-ZWF2aW5nIGRpcmVjdG9yeSBgL2hvbWUva2liYWIvcmVwb3MvZ3J1YicKZ21ha2U6ICoqKiBbYWxs
-XSBFcnJvciAyCgpMaW5lcyAxMjIgYW5kIDEyMyBpbiAvdXNyL2luY2x1ZGUvc3lzL190eXBlcy5o
-IGFyZToKdHlwZWRlZiBkb3VibGUgICAgICAgICAgICAgICAgICBfX2RvdWJsZV90Owp0eXBlZGVm
-IGZsb2F0ICAgICAgICAgICAgICAgICAgIF9fZmxvYXRfdDsKClNvIHRoZSB0eXBlcyAiZG91Ymxl
-IiBhbmQgImZsb2F0IiBhcmUgbm90IHJlY29nbml6ZWQuCgpDb3VsZCB5b3UgcGxlYXNlIGhlbHAg
-bWUgdG8gZGVidWcgdGhpcz8KCgpHb29kIG5ld3MgaXMgdGhhdCB0aGUgdG9vbHMgbGlrZSBncnVi
-LWJpb3Mtc2V0dXAgYW5kIGdydWItbWtpbWFnZSBhbHJlYWR5IAp3b3JrLCBJIHdhcyBhYmxlIHRv
-IGluc3RhbGwgR1JVQiBpbnRvIE1CUiBqdXN0IGZpbmUuCgotLQpJbHlhCg==
+On 08/16/2013 04:33 PM, Ilya Bakulin wrote:
+
+> So the types "double" and "float" are not recognized.
+>
+> Could you please help me to debug this?
+
+I get the exact same problem on NetBSD.  A simple (temporary)
+work-around is to remove the flags:
+
+-Dfloat=__grub_poision -Ddouble=__grub_poision
+
+Those are set in conf/Makefile.common.
+
+Grégoire
 
