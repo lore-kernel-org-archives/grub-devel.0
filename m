@@ -1,44 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VDa1S-0005ts-2A
-	for mharc-grub-devel@gnu.org; Sun, 25 Aug 2013 09:06:26 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:44031)
+	id 1VE0I5-00046t-S3
+	for mharc-grub-devel@gnu.org; Mon, 26 Aug 2013 13:09:21 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:59943)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VDa1I-0005q5-DG
-	for grub-devel@gnu.org; Sun, 25 Aug 2013 09:06:24 -0400
+	(envelope-from <jonmccune@google.com>) id 1VE0I2-00045u-Cw
+	for grub-devel@gnu.org; Mon, 26 Aug 2013 13:09:20 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VDa19-0004LH-PV
-	for grub-devel@gnu.org; Sun, 25 Aug 2013 09:06:16 -0400
-Received: from mail-la0-x231.google.com ([2a00:1450:4010:c03::231]:64736)
+	(envelope-from <jonmccune@google.com>) id 1VE0I0-0004SL-PF
+	for grub-devel@gnu.org; Mon, 26 Aug 2013 13:09:18 -0400
+Received: from mail-ob0-x232.google.com ([2607:f8b0:4003:c01::232]:46052)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VDa19-0004L9-ET
-	for grub-devel@gnu.org; Sun, 25 Aug 2013 09:06:07 -0400
-Received: by mail-la0-f49.google.com with SMTP id ev20so1641558lab.22
-	for <grub-devel@gnu.org>; Sun, 25 Aug 2013 06:06:06 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=from:to:subject:date:message-id;
-	bh=N6gEchuRvQYrErH6uxEFJuwejGkRlv1Yzv4tMrqs6FY=;
-	b=XhH3euZdA8j/Xw+7NlTkEg078s2jeEdktnifxt4m/pH81IiHMLEJ9WX8jO8CrVxp7f
-	kd3QY3OrT+Vv8bP2IVZl6MiWOt//YYqkmaXx1HXWRlb/QbeqBMh+cgFR2RKtGAVjUumS
-	UGU3gApbgv5D5EjjNh+YUkrn9rq8hh2+FLsXKBVKzn9o5wPyeHIkmNvgSXxNMc8xm5fi
-	4ENs2TfR9Bbv16+d6iHJJvRf0AFQdESz++b5ZpIrGA1WwOhmuMcYJHEvKeZzp/UQ4IPm
-	Pd5tljO1WfHMWS/lLDmG+jOmIgfHBYLGIZbaGNeiF7j8Y2gDB21TPojZr0ShGbqI2+hw
-	F0rg==
-X-Received: by 10.112.143.3 with SMTP id sa3mr8025766lbb.12.1377435966007;
-	Sun, 25 Aug 2013 06:06:06 -0700 (PDT)
-Received: from localhost.localdomain (ppp79-139-160-84.pppoe.spdop.ru.
-	[79.139.160.84])
-	by mx.google.com with ESMTPSA id f17sm3352202lbo.12.1969.12.31.16.00.00
-	(version=TLSv1.2 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Sun, 25 Aug 2013 06:06:05 -0700 (PDT)
-From: Andrey Borzenkov <arvidjaar@gmail.com>
+	(envelope-from <jonmccune@google.com>) id 1VE0I0-0004SC-HX
+	for grub-devel@gnu.org; Mon, 26 Aug 2013 13:09:16 -0400
+Received: by mail-ob0-f178.google.com with SMTP id ef5so3474006obb.23
+	for <grub-devel@gnu.org>; Mon, 26 Aug 2013 10:09:15 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=20120113;
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	bh=OcTMU1rn2/+l+xkKRBMzo5yPfKuo9gYG4okz/B+rqq8=;
+	b=oJ+WgShzgh146erAJ6mxDUb6rHapE9eixhbs84yYUrcsaVhEAHzFEUwCF/FmvRsmIy
+	yJliy37F8pEVei1ExIyfRUk7uDwumYet7OFcy9wl21zg/FP34mb49GeACnubrSvARhJB
+	zrKb+b93c6N/4KI4XC3T4/GCs9F1lCJBCwRXOPQNMQRnDBsX+QrfeFOUrK8wroH8BW3J
+	MgTJuXwkPwtiO7GojPXmJZv3Mgj0Sz4eM6Oh9AnIEeH7CQSN6R0gbq5pW/6lNjALPEXV
+	MW0PIcSk0m8u97l+50i/eC+SdBqLa08jeYKtZcaKx2OLxP8adsJk0PwLJqa7KjSjXomp
+	xERg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=google.com; s=20120113;
+	h=x-gm-message-state:mime-version:date:message-id:subject:from:to
+	:content-type;
+	bh=OcTMU1rn2/+l+xkKRBMzo5yPfKuo9gYG4okz/B+rqq8=;
+	b=OAMYzlSv+e3O2yK53oQIbnX2g2JvMsP9a5P5piy1CuEiGPaVvuVd1hM1IQfKMtpXBy
+	XNgLt3gNeZDsJHrLTRTNw3ciLe6LyR8znHAhLz7v3VBg+ApdQZN97da72ZOUwEC0h08N
+	B/MQ5mLrJDkHz8jCptI5QkSYPLDMrppb4qp+UhnTn7IgcVr8P9BddfmQodSBvLLENvyS
+	Tl5INBjkfP7KaCZuqO/ChV31SK1H7kNoq1cRap23fwzgjPiW2wMW9rRwa89kWkRp5i3l
+	j+J7i1erJZdluLdUBz0QIW81yGUINR3xXzEQUtcn6czNHAOnX4Gna8ZhO7XvCfZMahid
+	ejjA==
+X-Gm-Message-State: ALoCoQlW/97LJ+K3/Vn2IF+0mIAz6HqCcqIKU+MVgBHHkL6/HTnvtKv/8Aw67XPux6lKGvPnupsEj5auu4881tH+01TNu9bUX7Nu+r8UYa02k2HjUo7IA9c5d1Zm2oc2L3CgZbOh15WjWcd42oRjwULTqCketI46OZb9GoLFTydTAyoX+7tZPjcHris/CltIstuxw7xxNe7O
+MIME-Version: 1.0
+X-Received: by 10.60.51.196 with SMTP id m4mr14961835oeo.1.1377536955571; Mon,
+	26 Aug 2013 10:09:15 -0700 (PDT)
+Received: by 10.182.111.161 with HTTP; Mon, 26 Aug 2013 10:09:15 -0700 (PDT)
+Date: Mon, 26 Aug 2013 10:09:15 -0700
+Message-ID: <CADtfRCWrxr57Eu4g6t3T9eeuHt=n-mPV_MSyU7W0ZZh-t_Ms9g@mail.gmail.com>
+Subject: Proposal to enable savedefault, one-shot reboot,
+	etc with check_signatures=enforce
+From: Jonathan McCune <jonmccune@google.com>
 To: grub-devel@gnu.org
-Subject: [PATCH] add documentation for net commands
-Date: Sun, 25 Aug 2013 17:05:59 +0400
-Message-Id: <1377435959-23334-1-git-send-email-arvidjaar@gmail.com>
-X-Mailer: git-send-email 1.8.1.4
+Content-Type: multipart/alternative; boundary=001a11c30920e6fe8004e4dcd072
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::231
+X-Received-From: 2607:f8b0:4003:c01::232
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -51,211 +61,129 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 25 Aug 2013 13:06:25 -0000
+X-List-Received-Date: Mon, 26 Aug 2013 17:09:20 -0000
 
-texinfo provides command index by default, so there is no need to list them
-all in single list, it is much easier found in index if needed. Introduce
-new section Networking commands to make it easier to find related entries.
+--001a11c30920e6fe8004e4dcd072
+Content-Type: text/plain; charset=ISO-8859-1
 
-Signed-off-by: Andrey Borzenkov <arvidjaar@gmail.com>
+Hello,
 
----
- docs/grub.texi | 175 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 175 insertions(+)
+First, thanks for adding signature checking capabilities to grub!
 
-diff --git a/docs/grub.texi b/docs/grub.texi
-index d5ed014..3cf924b 100644
---- a/docs/grub.texi
-+++ b/docs/grub.texi
-@@ -3231,6 +3231,7 @@ shell}.
- * Menu-specific commands::
- * General commands::
- * Command-line and menu entry commands::
-+* Networking commands::
- @end menu
- 
- 
-@@ -4631,6 +4632,180 @@ only on PC BIOS platforms.
- List available video modes. If resolution is given, show only matching modes.
- @end deffn
- 
-+@node Networking commands
-+@section The list of networking commands
-+
-+@menu
-+* net_add_addr::                Add a network address
-+* net_add_dns::                 Add a DNS server
-+* net_add_route::               Add routing entry
-+* net_bootp::                   Perform a bootp autoconfiguration
-+* net_del_addr::                Remove IP address from interface
-+* net_del_dns::                 Remove a DNS server
-+* net_del_route::               Remove a route entry
-+* net_get_dhcp_option::         Retrieve DHCP options
-+* net_ipv6_autoconf::           Perform IPv6 autoconfiguration
-+* net_ls_addr::                 List interfaces
-+* net_ls_cards::                List network cards
-+* net_ls_dns::                  List DNS servers
-+* net_ls_routes::               List routing entries
-+* net_nslookup::                Perform a DNS lookup
-+@end menu
-+
-+
-+@node net_add_addr
-+@subsection net_add_addr
-+
-+@deffn Command net_add_addr @var{interface} @var{card} @var{address}
-+Configure additional network @var{interface} with @var{address} on a
-+network @var{card}. @var{address} can be either IP in dotted decimal notation,
-+or symbolic name which is resolved using DNS lookup. If successful, this command
-+also adds local link routing entry to the default subnet of @var{address}
-+with name @var{interface}@samp{:local} via @var{interface}.
-+@end deffn
-+
-+
-+@node net_add_dns
-+@subsection net_add_dns
-+
-+@deffn Command net_add_dns @var{server}
-+Resolve @var{server} IP address and add to the list of DNS servers used during
-+name lookup.
-+@end deffn
-+
-+
-+@node net_add_route
-+@subsection net_add_route
-+
-+@deffn Command net_add_route @var{shortname} @var{ip}[/@var{prefix}] [@var{interface} | @samp{gw} @var{gateway}]
-+Add route to network with address @var{ip} as modified by @var{prefix} via
-+either local @var{interface} or @var{gateway}. @var{prefix} is optional and
-+defaults to 32 for IPv4 address and 128 for IPv6 address. Router is identified
-+by @var{shortname} which can be used to remove it (@pxref{net_del_route}).
-+@end deffn
-+
-+
-+@node net_bootp
-+@subsection net_bootp
-+
-+@deffn Command net_bootp [@var{card}]
-+Perform configuration of @var{card} using DHCP protocol. If no card name
-+is specified, try to configure all existing cards. If configuration was
-+successful, interface with name @var{card}@samp{:dhcp} and configured
-+address is added to @var{card}. If server provided gateway information in
-+DHCP ACK packet, it is added as route entry with the name @var{card}@samp{:dhcp:gw}. Additionally the following DHCP options are recognized and processed:
-+
-+@table @samp
-+@item 1 (Subnet Mask)
-+Used to calculate network local routing entry for interface @var{card}@samp{:dhcp}.
-+@item 3 (Router)
-+Adds default route entry with the name @var{card}@samp{:dhcp:default} via gateway
-+from DHCP option. Note that only option with single route is accepted.
-+@item 6 (Domain Name Server)
-+Adds all servers from option value to the list of servers used during name resolution.
-+@item 12 (Host Name)
-+Sets environment variable @samp{net_}@var{<card>}@samp{_dhcp_hostname}
-+(@pxref{net_@var{<interface>}_hostname}) to the value of option.
-+@item 15 (Domain Name)
-+Sets environment variable @samp{net_}@var{<card>}@samp{_dhcp_domain}
-+(@pxref{net_@var{<interface>}_domain}) to the value of option.
-+@item 17 (Root Path)
-+Sets environment variable @samp{net_}@var{<card>}@samp{_dhcp_rootpath}
-+(@pxref{net_@var{<interface>}_rootpath}) to the value of option.
-+@item 18 (Extensions Path)
-+Sets environment variable @samp{net_}@var{<card>}@samp{_dhcp_extensionspath}
-+(@pxref{net_@var{<interface>}_extensionspath}) to the value of option.
-+@end table
-+
-+@end deffn
-+
-+
-+@node net_del_addr
-+@subsection net_del_addr
-+
-+@deffn Command net_del_addr @var{interface}
-+Remove configured @var{interface} with associated address.
-+@end deffn
-+
-+
-+@node net_del_dns
-+@subsection net_del_dns
-+
-+@deffn Command net_del_dns @var{address}
-+Remove @var{address} from list of servers used during name lookup.
-+@end deffn
-+
-+
-+@node net_del_route
-+@subsection net_del_route
-+
-+@deffn Command net_del_route @var{shortname}
-+Remove route entry identified by @var{shortname}.
-+@end deffn
-+
-+
-+@node net_get_dhcp_option
-+@subsection net_get_dhcp_option
-+
-+@deffn Command net_get_dhcp_option @var{var} @var{interface} @var{number} @var{type}
-+Request DHCP option @var{number} of @var{type} via @var{interface}. @var{type}
-+can be one of @samp{string}, @samp{number} or @samp{hex}. If option is found,
-+assign its value to variable @var{var}. Values of types @samp{number} and @samp{hex}
-+are converted to string representation.
-+@end deffn
-+
-+
-+@node net_ipv6_autoconf
-+@subsection net_ipv6_autoconf
-+
-+@deffn Command net_ipv6_autoconf [@var{card}]
-+Perform IPv6 autoconfiguration by adding to the @var{card} interface with name
-+@var{card}@samp{:link} and link local MAC-based address. If no card is specified,
-+perform autoconfiguration for all existing cards.
-+@end deffn
-+
-+
-+@node net_ls_addr
-+@subsection net_ls_addr
-+
-+@deffn Command net_ls_addr
-+List all configured interfaces with their MAC and IP addresses.
-+@end deffn
-+
-+
-+@node net_ls_cards
-+@subsection net_ls_cards
-+
-+@deffn Command net_ls_cards
-+List all detected network cards with their MAC address.
-+@end deffn
-+
-+
-+@node net_ls_dns
-+@subsection net_ls_dns
-+
-+@deffn Command net_ls_dns
-+List addresses of DNS servers used during name lookup.
-+@end deffn
-+
-+
-+@node net_ls_routes
-+@subsection net_ls_routes
-+
-+@deffn Command net_ls_routes
-+List routing entries.
-+@end deffn
-+
-+
-+@node net_nslookup
-+@subsection net_nslookup
-+
-+@deffn Command net_nslookup @var{name} [@var{server}]
-+Resolve address of @var{name} using DNS server @var{server}. If no server
-+is given, use default list of servers.
-+@end deffn
-+
-+
- @node Internationalisation
- @chapter Charset
- GRUB uses UTF-8 internally other than in rendering where some GRUB-specific
--- 
-tg: (65777ed..) u/doc/net_cmd (depends on: master)
+However, on a machine that has two or more valid signed kernels, there is
+currently no way to support savedefault, attempt a one-shot boot, etc. This
+is because, with check_signatures=enforce, only a properly signed grubenv
+file will be loaded (by commands load_env and save_env (save_env reads the
+file before overwriting it)).  Even if it were possible to write to grubenv
+while check_signatures=enforce, that new grubenv would not load
+successfully since the signature would be invalid over the modified file.
+
+I propose the following resolution:
+
+Fully parsing an untrusted grubenv file is probably too risky, because
+logic would be necessary to prevent critical environment variables (e.g.,
+check_signatures itself, or prefix, or ...) from being overwritten by
+values in the grubenv file.  This seems like it would lead to an overly
+complex set of rules about what variables can or cannot be modified.
+
+So, instead of storing name=value pairs in an untrusted file, what about
+just storing a single environment variable's value in a file?  This way,
+the environment variable name that is (possibly overwritten) written on
+load can be specified in the signed, verified config file (grub.cfg).  An
+arbitrarily malicious 'value' in the file could only impact the value of
+the environment variable of interest.
+
+I further propose constraining both the name and value for such commands to
+a safe subset of allowable characters (since right now some potentially
+dangerous characters are legal in the name of grub environment variables --
+think of bobby tables).  Perhaps [A-Za-z0-9_] (upper and lowercase letters,
+numbers, and underscore).
+
+This would result in the addition of two new commands:
+
+load_env_untrusted [VARIABLE_NAME] [PATH_TO_FILE]
+save_env_untrusted [VARIABLE_NAME] [PATH_TO_FILE]
+
+load_env_untrusted would assign to the grub environment variable
+VARIABLE_NAME the first 0 or more bytes of PATH_TO_FILE that comply with
+the [A-Za-z0-9_] policy.
+
+save_env_untrusted would write the first 0 or more bytes currently assigned
+to VARIABLE_NAME and that comply with [A-Za-z0-9_] into the file
+PATH_TO_FILE, followed by a terminator.  I propose using newline '\n' as
+terminator to keep the file ASCII and human-readable.
+
+These commands (load_env_untrusted, save_env_untrusted) would be invoked
+from a signed, verified grub.cfg.  The name of the environment variable
+that is modified or stored is controlled only by the signed, verified
+grub.cfg.
+
+I propose that the file that is read or written must already exist and must
+be exactly 1024 bytes in size, just like the existing grubenv.  This minor
+amount of wasted space (since I presume most legitimate environment
+variable values will be significantly less than 1024 bytes, e.g., a few
+bytes in the case of savedefault storing a small integer) is basically
+harmless.
+
+If these ideas are agreeable I will follow up with a patch that implements
+this functionality.
+
+Thanks!
+-Jon
+
+--001a11c30920e6fe8004e4dcd072
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div>Hello,</div><div><br></div><div>First, thanks for add=
+ing signature checking capabilities to grub!</div><div><br></div><div>Howev=
+er, on a machine that has two or more valid signed kernels, there is curren=
+tly no way to support savedefault, attempt a one-shot boot, etc. This is be=
+cause, with check_signatures=3Denforce, only a properly signed grubenv file=
+ will be loaded (by commands load_env and save_env (save_env reads the file=
+ before overwriting it)). =A0Even if it were possible to write to grubenv w=
+hile check_signatures=3Denforce, that new grubenv would not load successful=
+ly since the signature would be invalid over the modified file.</div>
+<div><br></div><div>I propose the following resolution:</div><div><br></div=
+><div>Fully parsing an untrusted grubenv file is probably too risky, becaus=
+e logic would be necessary to prevent critical environment variables (e.g.,=
+ check_signatures itself, or prefix, or ...) from being overwritten by valu=
+es in the grubenv file. =A0This seems like it would lead to an overly compl=
+ex set of rules about what variables can or cannot be modified.</div>
+<div><br></div><div>So, instead of storing name=3Dvalue pairs in an untrust=
+ed file, what about just storing a single environment variable&#39;s value =
+in a file? =A0This way, the environment variable name that is (possibly ove=
+rwritten) written on load can be specified in the signed, verified config f=
+ile (grub.cfg). =A0An arbitrarily malicious &#39;value&#39; in the file cou=
+ld only impact the value of the environment variable of interest.</div>
+<div><br></div><div>I further propose constraining both the name and value =
+for such commands to a safe subset of allowable characters (since right now=
+ some potentially dangerous characters are legal in the name of grub enviro=
+nment variables -- think of bobby tables). =A0Perhaps [A-Za-z0-9_] (upper a=
+nd lowercase letters, numbers, and underscore). =A0</div>
+<div><br></div><div>This would result in the addition of two new commands:<=
+/div><div><br></div><div>load_env_untrusted [VARIABLE_NAME] [PATH_TO_FILE]<=
+/div><div>save_env_untrusted [VARIABLE_NAME] [PATH_TO_FILE]</div><div><br>
+</div><div>load_env_untrusted would assign to the grub environment variable=
+ VARIABLE_NAME the first 0 or more bytes of PATH_TO_FILE that comply with t=
+he [A-Za-z0-9_] policy.</div><div><br></div><div>save_env_untrusted would w=
+rite the first 0 or more bytes currently assigned to VARIABLE_NAME and that=
+ comply with [A-Za-z0-9_] into the file PATH_TO_FILE, followed by a termina=
+tor. =A0I propose using newline &#39;\n&#39; as terminator to keep the file=
+ ASCII and human-readable.</div>
+<div><br></div><div>These commands (load_env_untrusted, save_env_untrusted)=
+ would be invoked from a signed, verified grub.cfg. =A0The name of the envi=
+ronment variable that is modified or stored is controlled only by the signe=
+d, verified grub.cfg.</div>
+<div><br></div><div>I propose that the file that is read or written must al=
+ready exist and must be exactly 1024 bytes in size, just like the existing =
+grubenv. =A0This minor amount of wasted space (since I presume most legitim=
+ate environment variable values will be significantly less than 1024 bytes,=
+ e.g., a few bytes in the case of savedefault storing a small integer) is b=
+asically harmless.</div>
+<div><br></div><div>If these ideas are agreeable I will follow up with a pa=
+tch that implements this functionality.</div><div><br></div><div>Thanks!</d=
+iv><div>-Jon</div></div>
+
+--001a11c30920e6fe8004e4dcd072--
 
