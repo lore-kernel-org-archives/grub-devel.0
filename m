@@ -1,36 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VEgv1-00009x-Hv
-	for mharc-grub-devel@gnu.org; Wed, 28 Aug 2013 10:40:23 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:57107)
+	id 1VEh5t-0005wJ-IS
+	for mharc-grub-devel@gnu.org; Wed, 28 Aug 2013 10:51:37 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:59454)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1VEguv-00007k-19
-	for grub-devel@gnu.org; Wed, 28 Aug 2013 10:40:22 -0400
+	(envelope-from <phcoder@gmail.com>) id 1VEh5l-0005uZ-OL
+	for grub-devel@gnu.org; Wed, 28 Aug 2013 10:51:35 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1VEgup-0007nw-Jn
-	for grub-devel@gnu.org; Wed, 28 Aug 2013 10:40:16 -0400
-Received: from mail.csclub.uwaterloo.ca ([129.97.134.52]:56314)
+	(envelope-from <phcoder@gmail.com>) id 1VEh5f-0002b8-SK
+	for grub-devel@gnu.org; Wed, 28 Aug 2013 10:51:29 -0400
+Received: from mail-ee0-f48.google.com ([74.125.83.48]:43022)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1VEgup-0007nq-GH
-	for grub-devel@gnu.org; Wed, 28 Aug 2013 10:40:11 -0400
-Received: from caffeine.csclub.uwaterloo.ca (caffeine.csclub.uwaterloo.ca
-	[129.97.134.17])
-	by mail.csclub.uwaterloo.ca (Postfix) with SMTP id 17C272B868
-	for <grub-devel@gnu.org>; Wed, 28 Aug 2013 10:43:43 -0400 (EDT)
-Received: by caffeine.csclub.uwaterloo.ca (sSMTP sendmail emulation);
-	Wed, 28 Aug 2013 10:43:43 -0400
-From: "Lennart Sorensen" <lsorense@csclub.uwaterloo.ca>
-Date: Wed, 28 Aug 2013 10:43:42 -0400
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: grub2 boot freedos kernel.sys
-Message-ID: <20130828144342.GI12616@csclub.uwaterloo.ca>
-References: <CAPSTsksNaYcSDPCkz0NoyjgJu784oLBz0bduzo4MH-AMK4pNQA@mail.gmail.com>
+	(envelope-from <phcoder@gmail.com>) id 1VEh5f-0002az-Ls
+	for grub-devel@gnu.org; Wed, 28 Aug 2013 10:51:23 -0400
+Received: by mail-ee0-f48.google.com with SMTP id l10so2987436eei.21
+	for <grub-devel@gnu.org>; Wed, 28 Aug 2013 07:51:07 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type;
+	bh=LjwHqyH209YPINdMSMHrTf2jI8PWLFoG15a0Byb8Rv4=;
+	b=j78jnq6mEJILjlSm1ZfwaRGtBMX2cS+jKVl7sl6JirFeMUrs1GT5OA9SniS4J0sckk
+	j/8jIzmVZFIedrRQS+Qdgh6UWMmsvdV9Uiusso2oqCKNxJZqIYwxYtiHmyMxZnpzJNYo
+	b4rolF9R3YS/5/f6EEtTH3+iHirPOWJsLk3eBVvBInhaSnVj5NU9UUfbUAqO2ZIiNpb1
+	aIYOLTZXwiYgxmp8rdNCkzuf3QG5hdnwLYkzk5BiT649KKndzAPOuMlmoHaYIyF//bAV
+	5GvHryLq9o3GFJkgNqndn0foySTMEq7RZEQ7ygFXujtuclAdqcKfn9kSbUc0O8mC1nL8
+	J/cQ==
+X-Received: by 10.14.198.72 with SMTP id u48mr3774720een.55.1377701467818;
+	Wed, 28 Aug 2013 07:51:07 -0700 (PDT)
+Received: from [192.168.1.113] (31-249.1-85.cust.bluewin.ch. [85.1.249.31])
+	by mx.google.com with ESMTPSA id t6sm38023232eel.12.1969.12.31.16.00.00
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Wed, 28 Aug 2013 07:51:07 -0700 (PDT)
+Message-ID: <521E0E54.6000703@gmail.com>
+Date: Wed, 28 Aug 2013 16:51:00 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:17.0) Gecko/20130821 Icedove/17.0.8
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAPSTsksNaYcSDPCkz0NoyjgJu784oLBz0bduzo4MH-AMK4pNQA@mail.gmail.com>
-User-Agent: Mutt/1.5.20 (2009-06-14)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
-X-Received-From: 129.97.134.52
+To: grub-devel@gnu.org
+Subject: Re: GRUB_CRYPTODISK_ENABLE undocumented
+References: <20130329164335.6d89ab0a@opensuse.site>
+	<CAOx4COUHBGsbPx0nC7B1HK20TZvn6FmNp-=2FJb4Y6xOkDy86A@mail.gmail.com>
+In-Reply-To: <CAOx4COUHBGsbPx0nC7B1HK20TZvn6FmNp-=2FJb4Y6xOkDy86A@mail.gmail.com>
+X-Enigmail-Version: 1.5.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="----enig2BCWRSFQFVNXHWTATRESB"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 74.125.83.48
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -43,68 +61,64 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 28 Aug 2013 14:40:22 -0000
+X-List-Received-Date: Wed, 28 Aug 2013 14:51:35 -0000
 
-On Wed, Aug 28, 2013 at 12:04:31PM +0300, Beeblebrox wrote:
-> I would like to know if the following is possible:
-> 
-> * USB thumb drive has grub-1.98 on hd(0,1) gpt layout (boot-bios is hd0,2)
-> * hd(0,1)/boot/freedos has files
-> autoexec.bat, command.com, config.sys, kernel.sys, sys.com
-> Un-tarred from freedos FDOEM.144 and copied into folder
-> * Boot into USB drive's grub2 boot menu and try to boot freedos by:
-> menuentry "DOS kernel" {
->    root=UUID=8D40-EC8D
->    chainloader --ebx=0x0180 (hd0,1)/boot/freedos/kernel.sys
->    boot  }
-> gives err msg: "wrong signature". Probably expected, since files being
-> booted are for a "virtual floppy", but I also tried it with the files from
-> ke386f32 .zip as well.
-> 
-> Q: Is what I'm trying to do possible?
-> I don't want to boot into a ram-limited 1.44 or 2.88 virtual floppy. My
-> purpose for this is to be able to make mobo BIOS-updates (place BIOS
-> dosflash.exe + bios.rom files on USB drive, boot into grub2 -> chainload to
-> dos, mount thumbdrive in dos to make files visible, run dosflash.exe)
-> 
-> I asked this question on the freedos mail list, but they could not help
-> much because of insufficient grub2 expertise. The feasibility of the
-> concept is described here:
-> http://www.novell.com/coolsolutions/feature/3612.html
-> I would appreciate some help on how to get this done, or if someone has
-> ideas on how to flash the BIOS using the grub2 menu, that would also work.
-> Regards.
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+------enig2BCWRSFQFVNXHWTATRESB
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-I don't see how that describes any such thing.  It is perfectly known
-how to boot linux kernel and a ramdisk of arbitrary size.  linux was
-designed to allow exactly that.  DOS was NOT designed to have ramdisks
-loaded along with the OS.  DOS doesn't even have much of a clue about
-devices without the BIOS doing all the work unless you add device drivers
-to help it.
+On 28.08.2013 09:05, Michael Chang wrote:
+> Hi Andrey,
+>=20
+> 2013/3/29 Andrey Borzenkov <arvidjaar@gmail.com>:
+>> Is it intentional? I hit it when testing grub on encrypted partition.
+>> When no, I'll submit a patch.
+>=20
+> Do you have any progress on this? Besides document it, IMHO why not we
+> consider to remove it or make it default enable to receive more
+> testing from downstream ? Is there any consequence to enable it or
+> because it's not officially supported yet?
+>=20
+This option authorizes GRUB to ask user for password and wait until the
+password is supplied which can break unattended and remote boot. Think
+of theme in /usr. With the option disabled GRUB would simply skip theme
+and boot successfully. But with this option enabled it will wait for
+password until user supplies it or presses ESC.
+> Even if it's immature, more testing is welcome to get all bugs sorted
+> and resolved.
+>=20
+> Thanks,
+> Michael
+>=20
+>>
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> https://lists.gnu.org/mailman/listinfo/grub-devel
+>>
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>=20
 
-I think the most practical thing to do would be to make a bootable USB
-key and use that along with the USBASPI.SYS driver to get access to the
-rest of the USB key after booting DOS.  That should work, and I see
-no practical difference from what you were proposing in terms of what
-it accomplishes.  Sure you boot to a virtual floppy but then the virtual
-floppy can load the USB driver and mount the rest of the USB drive as
-a harddisk to access the BIOS file.
 
-You are trying to make it way too complicated.  DOS doesn't like
-complicated.
 
-Remember DOS needs access to config.sys and autoexec.bat using primitive
-BIOS disk access calls.  That is why the BIOS emulates a floppy drive
-while booting from USB.  DOS has no idea how to access a USB drive
-normally.  now if you could have the BIOS emulate a harddisk using the
-USB key, DOS could boot from that too and use it directly I suspect, but
-that would involve the BIOS booting the USB drive directly, not using
-grub as far as I know, since the BIOS has to setup the disk emulation
-so that the BIOS calls needed by DOS to access the disk are present.
+------enig2BCWRSFQFVNXHWTATRESB
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
-I doubt grub can ask the BIOS to setup such emulation, and grub does
-not stick around in memory after loading the OS to provide such access.
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.14 (GNU/Linux)
+Comment: Using GnuPG with Icedove - http://www.enigmail.net/
 
--- 
-Len Sorensen
+iF4EAREKAAYFAlIeDloACgkQNak7dOguQglDJQD/XRFWrtRwYSpmGspuCWOTxdlk
+uwphczt7vBGtw6xBv9IA/i5StOoiRqihddO2SBG3GQksRgMyGSuTEZVgGfDLaPte
+=jqbh
+-----END PGP SIGNATURE-----
+
+------enig2BCWRSFQFVNXHWTATRESB--
 
