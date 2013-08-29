@@ -1,38 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VElE9-00065Z-4a
-	for mharc-grub-devel@gnu.org; Wed, 28 Aug 2013 15:16:25 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:43095)
+	id 1VEwOJ-0001Ie-Uh
+	for mharc-grub-devel@gnu.org; Thu, 29 Aug 2013 03:11:39 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:47175)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1VElDz-00064O-Qf
-	for grub-devel@gnu.org; Wed, 28 Aug 2013 15:16:23 -0400
+	(envelope-from <Christian.melki@saabgroup.com>) id 1VEwO9-0001IK-Da
+	for grub-devel@gnu.org; Thu, 29 Aug 2013 03:11:37 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1VElDo-0007W9-Io
-	for grub-devel@gnu.org; Wed, 28 Aug 2013 15:16:15 -0400
-Received: from mail.csclub.uwaterloo.ca ([129.97.134.52]:35758)
+	(envelope-from <Christian.melki@saabgroup.com>) id 1VEwNz-0007lj-84
+	for grub-devel@gnu.org; Thu, 29 Aug 2013 03:11:29 -0400
+Received: from weald.air.saab.se ([136.163.212.3]:46439)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1VElDo-0007Vq-FG
-	for grub-devel@gnu.org; Wed, 28 Aug 2013 15:16:04 -0400
-Received: from caffeine.csclub.uwaterloo.ca (caffeine.csclub.uwaterloo.ca
-	[129.97.134.17])
-	by mail.csclub.uwaterloo.ca (Postfix) with SMTP id 13E492B8C4
-	for <grub-devel@gnu.org>; Wed, 28 Aug 2013 15:19:39 -0400 (EDT)
-Received: by caffeine.csclub.uwaterloo.ca (sSMTP sendmail emulation);
-	Wed, 28 Aug 2013 15:19:39 -0400
-From: "Lennart Sorensen" <lsorense@csclub.uwaterloo.ca>
-Date: Wed, 28 Aug 2013 15:19:39 -0400
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: grub2 boot freedos kernel.sys
-Message-ID: <20130828191939.GL12616@csclub.uwaterloo.ca>
-References: <CAPSTsksNaYcSDPCkz0NoyjgJu784oLBz0bduzo4MH-AMK4pNQA@mail.gmail.com>
-	<521E31A6.8070205@gmail.com>
+	(envelope-from <Christian.melki@saabgroup.com>) id 1VEwNy-0007jw-T1
+	for grub-devel@gnu.org; Thu, 29 Aug 2013 03:11:19 -0400
+Received: from mailhub1.air.saab.se ([136.163.213.4])
+	by weald.air.saab.se (8.14.4/8.14.4) with ESMTP id r7T7B7OT018813
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NO)
+	for <grub-devel@gnu.org>; Thu, 29 Aug 2013 09:11:07 +0200
+Received: from corpappl742.corp.saab.se ([136.163.101.17])
+	by mailhub1.air.saab.se (8.13.8/8.13.8) with ESMTP id r7T7Axtm010244
+	for <grub-devel@gnu.org>; Thu, 29 Aug 2013 09:10:59 +0200
+Received: from CORPAPPL747.corp.saab.se ([169.254.4.137]) by
+	corpappl742.corp.saab.se ([136.163.101.17]) with mapi id 14.03.0158.001;
+	Thu, 29 Aug 2013 09:10:58 +0200
+From: "Melki Christian (consultant)" <Christian.melki@saabgroup.com>
+To: "grub-devel@gnu.org" <grub-devel@gnu.org>
+Subject: USB 1.0/1.1 devices on modern machines with only EHCI/XHCI.
+Thread-Topic: USB 1.0/1.1 devices on modern machines with only EHCI/XHCI.
+Thread-Index: Ac6khhy+4ZMkjubhSL6AzAk+3ww5eQ==
+Date: Thu, 29 Aug 2013 07:10:58 +0000
+Message-ID: <BBCDB0B9B472124D9EED8CB900AA04CA1F91C424@corpappl747.corp.saab.se>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+x-originating-ip: [139.58.76.39]
+Content-Type: multipart/alternative;
+	boundary="_000_BBCDB0B9B472124D9EED8CB900AA04CA1F91C424corpappl747corp_"
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <521E31A6.8070205@gmail.com>
-User-Agent: Mutt/1.5.20 (2009-06-14)
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
-X-Received-From: 129.97.134.52
+X-Saab-MailScanner-Information: Please contact the ISP for more information
+X-Saab-MailScanner-ID: r7T7Axtm010244
+X-Saab-MailScanner: Found to be clean
+X-Saab-MailScanner-SpamCheck: not spam (whitelisted),
+	SpamAssassin (not cached, score=2.594, required 5, BAYES_50 0.80,
+	HTML_MESSAGE 0.00, PB_NE_FROMS 1.00, RDNS_NONE 0.79)
+X-Saab-MailScanner-From: christian.melki@saabgroup.com
+X-Saab-MailScanner-Watermark: 1378365060.52667@RExkBo+BeZ4lz4oD6ki58w
+X-Greylist: Sender IP whitelisted, not delayed by milter-greylist-4.2.7
+	(weald.air.saab.se [136.163.212.3]);
+	Thu, 29 Aug 2013 09:11:07 +0200 (CEST)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 136.163.212.3
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -45,24 +62,102 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 28 Aug 2013 19:16:24 -0000
+X-List-Received-Date: Thu, 29 Aug 2013 07:11:38 -0000
 
-On Wed, Aug 28, 2013 at 07:21:42PM +0200, Vladimir '=CF=86-coder/phcoder'=
- Serbinenko wrote:
-> On 28.08.2013 11:04, Beeblebrox wrote:
-> >    chainloader --ebx=3D0x0180 (hd0,1)/boot/freedos/kernel.sys
-> The command to load freedos kernel is "freedos". It can load kernel fro=
-m
-> any place accessible by GRUB. As to what FreeDOS kernel expects in orde=
-r
-> to load the rest you have to consult FreeDOS documenttion or contact
-> their devs.
-> FreeDOS requirement may or may not be different from IBM-/MS-DOS
-> requirements as described by Lennart. You can always modify FreeDOS to
-> suit your needs: you have full source.
+--_000_BBCDB0B9B472124D9EED8CB900AA04CA1F91C424corpappl747corp_
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 
-That is a good point. :)
+Hi,
 
---=20
-Len Sorensen
+Is there a known problem with these devices in GRUB?
+I have a core i7 based Dell Latitude 6430 with an integrated broadcom smart=
+ card reader. The devices looks like it is a USB 1.0/1.1 device, probably s=
+itting behind some hub to the EHCI-controller.
+As far as I can tell, this machine does not have a companion UHCI controlle=
+r at all.
+GRUB does not detect this device. I had a older machine with the same broad=
+com smart card reader but sitting on a companion controller UHCI. That work=
+ed just fine.
+
+Regards,
+Christian
+
+
+--_000_BBCDB0B9B472124D9EED8CB900AA04CA1F91C424corpappl747corp_
+Content-Type: text/html; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
+
+<html xmlns:v=3D"urn:schemas-microsoft-com:vml" xmlns:o=3D"urn:schemas-micr=
+osoft-com:office:office" xmlns:w=3D"urn:schemas-microsoft-com:office:word" =
+xmlns:m=3D"http://schemas.microsoft.com/office/2004/12/omml" xmlns=3D"http:=
+//www.w3.org/TR/REC-html40">
+<head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dus-ascii"=
+>
+<meta name=3D"Generator" content=3D"Microsoft Word 14 (filtered medium)">
+<style><!--
+/* Font Definitions */
+@font-face
+	{font-family:Calibri;
+	panose-1:2 15 5 2 2 2 4 3 2 4;}
+/* Style Definitions */
+p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{margin:0cm;
+	margin-bottom:.0001pt;
+	font-size:11.0pt;
+	font-family:"Calibri","sans-serif";
+	mso-fareast-language:EN-US;}
+a:link, span.MsoHyperlink
+	{mso-style-priority:99;
+	color:blue;
+	text-decoration:underline;}
+a:visited, span.MsoHyperlinkFollowed
+	{mso-style-priority:99;
+	color:purple;
+	text-decoration:underline;}
+span.EmailStyle17
+	{mso-style-type:personal-compose;
+	font-family:"Calibri","sans-serif";
+	color:windowtext;}
+.MsoChpDefault
+	{mso-style-type:export-only;
+	font-family:"Calibri","sans-serif";
+	mso-fareast-language:EN-US;}
+@page WordSection1
+	{size:612.0pt 792.0pt;
+	margin:70.85pt 70.85pt 70.85pt 70.85pt;}
+div.WordSection1
+	{page:WordSection1;}
+--></style><!--[if gte mso 9]><xml>
+<o:shapedefaults v:ext=3D"edit" spidmax=3D"1026" />
+</xml><![endif]--><!--[if gte mso 9]><xml>
+<o:shapelayout v:ext=3D"edit">
+<o:idmap v:ext=3D"edit" data=3D"1" />
+</o:shapelayout></xml><![endif]-->
+</head>
+<body lang=3D"SV" link=3D"blue" vlink=3D"purple">
+<div class=3D"WordSection1">
+<p class=3D"MsoNormal">Hi,<o:p></o:p></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoNormal">Is there a known problem with these devices in GRUB?=
+ <o:p></o:p></p>
+<p class=3D"MsoNormal">I have a core i7 based Dell Latitude 6430 with an in=
+tegrated broadcom smart card reader. The devices looks like it is a USB 1.0=
+/1.1 device, probably sitting behind some hub to the EHCI-controller.<o:p><=
+/o:p></p>
+<p class=3D"MsoNormal">As far as I can tell, this machine does not have a c=
+ompanion UHCI controller at all.<o:p></o:p></p>
+<p class=3D"MsoNormal">GRUB does not detect this device. I had a older mach=
+ine with the same broadcom smart card reader but sitting on a companion con=
+troller UHCI. That worked just fine.<o:p></o:p></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoNormal">Regards,<o:p></o:p></p>
+<p class=3D"MsoNormal">Christian<o:p></o:p></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+</div>
+</body>
+</html>
+
+--_000_BBCDB0B9B472124D9EED8CB900AA04CA1F91C424corpappl747corp_--
 
