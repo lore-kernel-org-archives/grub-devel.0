@@ -1,54 +1,40 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VFIlx-0000Gx-EZ
-	for mharc-grub-devel@gnu.org; Fri, 30 Aug 2013 03:05:33 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:50951)
+	id 1VFKjV-0001at-32
+	for mharc-grub-devel@gnu.org; Fri, 30 Aug 2013 05:11:09 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:47158)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <rsb@berentweb.com>) id 1VFIlq-0000Gi-MA
-	for grub-devel@gnu.org; Fri, 30 Aug 2013 03:05:32 -0400
+	(envelope-from <J.Witvliet@mindef.nl>) id 1VFKjM-0001Wk-VF
+	for grub-devel@gnu.org; Fri, 30 Aug 2013 05:11:05 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <rsb@berentweb.com>) id 1VFIld-0008Hd-2W
-	for grub-devel@gnu.org; Fri, 30 Aug 2013 03:05:26 -0400
-Received: from mail-ve0-x229.google.com ([2607:f8b0:400c:c01::229]:45408)
+	(envelope-from <J.Witvliet@mindef.nl>) id 1VFKjI-0006h2-OG
+	for grub-devel@gnu.org; Fri, 30 Aug 2013 05:11:00 -0400
+Received: from mx3-out.mindef.nl ([217.169.229.19]:59413)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <rsb@berentweb.com>) id 1VFIlc-0008HP-SX
-	for grub-devel@gnu.org; Fri, 30 Aug 2013 03:05:13 -0400
-Received: by mail-ve0-f169.google.com with SMTP id db10so1089500veb.14
-	for <grub-devel@gnu.org>; Fri, 30 Aug 2013 00:05:12 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=berentweb.com; s=google;
-	h=mime-version:reply-to:sender:date:message-id:subject:from:to
-	:content-type; bh=+aorHkLKrjFIST9tCGWY1SF2BuBBxliPR9yuQ+hX8FM=;
-	b=GrUPNQtyfWKcj1VpOheBucrtsd8a3OCow8CGV+3/VCU9tw2xgt5a84tEcDVfjHj2V/
-	YGOhZOGSJacqDI6oED3ZYnNGzSHSMbTyhXkiJs1kTs0bRe3NNEQaTSueiSQE6EESwaSD
-	OY62PhUymlncsX1YP7tkLDJyMUSf1pNFJfTIM=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:reply-to:sender:date:message-id
-	:subject:from:to:content-type;
-	bh=+aorHkLKrjFIST9tCGWY1SF2BuBBxliPR9yuQ+hX8FM=;
-	b=gdHDpAkRyZwQj7SDyxJFfOBV+KqqN6bi9MRi/i4W4XhGHUTNH6GWBtbdEWbzWPXuQL
-	LNLQ4XGebAI9Py5y0fOgsul7SM3vYYJE9QHTigfzr4SXJ70nd5/87LG61K8oTuMD8vpC
-	4ERFIO71akmaE2/91R+lNtLUMAr6qZuSBI4zNx44AOu/8SpPsXxRuIVmTqNzRNex0Kil
-	wn9ChxhDNlRZPiLIuTxuOufNcFxohj54RvnCl2csihrn3h194AzRdGATSGAR/ncmwqNU
-	XN32hBYbA4mXsRkhX5XbR/opAyB2Ay0KJX1ZdaD62+elWrQAaRx7zrRaB3BlZmIjskuG
-	wyHA==
-X-Gm-Message-State: ALoCoQm9SKCI7ZMT8UK3W6GGzaCx1oJdmRAkAvD6ibAtjAnlt8GxbnBsHA2+QiUAhnoiGGBkfSlj
+	(envelope-from <J.Witvliet@mindef.nl>) id 1VFKjI-0006fj-EZ
+	for grub-devel@gnu.org; Fri, 30 Aug 2013 05:10:56 -0400
+Received: from somewhere by someone
+Received: from somewhere by someone
+Received: from somewhere by someone
+Received: from somewhere by someone
+Received: from somewhere by someone
+Received: from somewhere by someone
+From: <J.Witvliet@mindef.nl>
+To: <grub-devel@gnu.org>
+Date: Fri, 30 Aug 2013 11:10:39 +0200
+Subject: RE: LUKS Encryption and Fingerprint readers?
+References: <520D06F7.5030900@iam.tj>
+	<20130829141327.25173ac9@crass-Ideapad-Z570>
+	<20130829202042.F058E193308@jmr5021.mindef.local>
+In-Reply-To: <20130829202042.F058E193308@jmr5021.mindef.local>
+Accept-Language: en-US, nl-NL
+Content-Language: en-US
+acceptlanguage: en-US, nl-NL
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 MIME-Version: 1.0
-X-Received: by 10.220.145.132 with SMTP id d4mr6954689vcv.9.1377846312201;
-	Fri, 30 Aug 2013 00:05:12 -0700 (PDT)
-Sender: rsb@berentweb.com
-Received: by 10.220.76.68 with HTTP; Fri, 30 Aug 2013 00:05:12 -0700 (PDT)
-X-Originating-IP: [83.66.201.163]
-Date: Fri, 30 Aug 2013 10:05:12 +0300
-X-Google-Sender-Auth: B5GhDVYaViq1FZHJ3Vqs7bh6fUA
-Message-ID: <CAPSTsktkXc+fbL8QEVx7UoivA2UVh6amN2awXLkeiTo5fyTyhg@mail.gmail.com>
-Subject: grub2 boot freedos kernel.sys
-From: Beeblebrox <zaphod@berentweb.com>
-To: grub-devel@gnu.org
-Content-Type: multipart/alternative; boundary=047d7b34347cfe8dc504e524d79b
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2607:f8b0:400c:c01::229
+Message-Id: <20130830091044.38CAE17CCB5@mx3-out.mindef.nl>
+X-detected-operating-system: by eggs.gnu.org: Mac OS X 10.x
+X-Received-From: 217.169.229.19
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,69 +47,91 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 30 Aug 2013 07:05:32 -0000
+X-List-Received-Date: Fri, 30 Aug 2013 09:11:05 -0000
 
---047d7b34347cfe8dc504e524d79b
-Content-Type: text/plain; charset=ISO-8859-1
+-----Original Message-----
+From: grub-devel-bounces+j.witvliet=3Dmindef.nl@gnu.org [mailto:grub-devel-=
+bounces+j.witvliet=3Dmindef.nl@gnu.org] On Behalf Of TJ
+Sent: Thursday, August 29, 2013 10:20 PM
+To: grub-devel@gnu.org
+Subject: Re: LUKS Encryption and Fingerprint readers?
 
-Len & Vladimir:
+On 29/08/13 20:13, Glenn Washburn wrote:
+> On Thu, 15 Aug 2013 17:51:03 +0100
+> TJ <grub-devel@iam.tj> wrote:
+>=20
+>> So I'd like to know what support for key-files and/or fingerprint
+>> reading is/could be as input for LUKS unlocking?
+>>
+>> My other thought, to keep things simple, is to encrypt the entire
+>> hard drive and install GRUB and the /boot/ files on the removable USB
+>> key. More clunky but maybe easier to achieve.
+>=20
+> Based on this comment I assume you currently have an unencrypted boot
+> area on the harddrive and using an initrd.
 
-I just sent a repeat of the first message by mistake - please disregard.
+I've been using a classical unencrypted boot-loader and kernel/initrd with =
+LUKS key-file protected file-systems on the servers and desktops.
 
->> You are trying to make it way too complicated. DOS doesn't like
-complicated.
+I've recently decided to standardise on a single model laptop, the Dell XPS=
+ m1530, which includes a fingerprint reader. A primary reason for selecting=
+ this model is its 3 mini-PCIe internal slots and
+good range of external interfaces, coupled with 8GB RAM, VDPAU-supporting N=
+vidia 8600M, 1920x1200 LCD, Blue-ray disc, proper MMC card reader, and Expr=
+essCard/54. The laptops are easy to strip down and
+repair and parts are cheap and easy to come-by.
 
-I'm fine with that. I just went about it in that manner because I was not
-very sure how to get this done and more or less fumbling around.
+The fingerprint reader is quite useful for trivial unlock and sudo authoris=
+ation and that made me think maybe more use could be made of it. The points=
+ about fingerprints being lifted from the keys to
+unlock it hadn't occurred to me - that'd be silly so I'm now moving to whol=
+e-disc encryption with the boot-loader, kernel, and initrd on a key-fob USB.
 
->> I think the most practical thing to do would be to make a bootable USB
-key and use that along with the USBASPI.SYS driver to get access to the
-rest of the USB key after booting DOS.
+I'd still like GRUB to be able to read a key-file rather than a typed pass-=
+phrase, and have the key-file hidden on a (second) small (1GB) randomised-d=
+ata USB flash device (no file-system) so even the
+operator can't be sure where to find the bytes that unlock it.
 
-You of course mean by this that I would have to have a dedicated USB drive
-just for this task - is that correct? I really don't want to have a USB
-dedicated and limited to upgrading of BIOS.
+If we can figure it out we'd like to be able to configure/unlock different =
+LVM volumes based on which LUKS slot is used to unlock, too, and log the LU=
+KS attempts from GRUB.
 
->>* You can always modify FreeDOS to* >* suit your needs
+Tall order I know, but the technology is there - we just have to join it up!
 
-*
-*Just to confirm: What I am trying to get done is possible then? Not that I
-want to make things complicated, I just want to be able to use a
-grub2-bootlader USB to multi-boot various tools (including BIOS flash
-utility from dos).
-*
-*Sadly, flashrom does not work on my hardware as yet.
-*
-*Thanks again.
-*
-*
-*
+-----Original Message-----
 
---047d7b34347cfe8dc504e524d79b
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
+Hi TJ,
 
-<div dir=3D"ltr"><div><div><div><div><div><div>Len &amp; Vladimir:<br><br><=
-/div>I just sent a repeat of the first message by mistake - please disregar=
-d.<br><br>&gt;&gt; You are trying to make it way too complicated.  DOS does=
-n&#39;t like
-complicated.<br><br></div>I&#39;m fine with that. I just went about it in t=
-hat manner because I was not very sure how to get this done and more or les=
-s fumbling around.<br><br>&gt;&gt; I think the most practical thing to do w=
-ould be to make a bootable USB
-key and use that along with the USBASPI.SYS driver to get access to the
-rest of the USB key after booting DOS.<br><br></div>You of course mean by t=
-his that I would have to have a dedicated USB drive just for this task - is=
- that correct? I really don&#39;t want to have a USB dedicated and limited =
-to upgrading of BIOS.<br>
-<br>&gt;&gt;<i> You can always modify FreeDOS to</i>
-&gt;<i> suit your needs<br><br></i></div><i>Just to confirm: What I am tryi=
-ng to get done is possible then? Not that I want to make things complicated=
-, I just want to be able to use a grub2-bootlader USB to multi-boot various=
- tools (including BIOS flash utility from dos).<br>
-</i></div><i>Sadly, flashrom does not work on my hardware as yet.<br></i></=
-div><i>Thanks again.<br></i><div><div><div><i><br></i></div></div></div></d=
-iv>
+Are you very sure wanting this?
+Some time ago i=B4ve been experimenting with fingerprints, and the result w=
+as not encouraging...
+From security point of view no that many problems (besides all well known g=
+eneral issue=B4s with fingerprints).
+I mean no false positive=B4s, but the huge amount of false-negatives:  nine=
+ times out of ten, I did not recognize correctly. Always glad I could still=
+ use  username & pwd.
+As I was testing on IBM-Lenovo laptops, I think (hope) that those readers w=
+ere of decent quality...
 
---047d7b34347cfe8dc504e524d79b--
+So unless the quality of the readers has improved drastically last five yea=
+rs, you better think twice before embarking on such trip...
+
+Hw
+
+
+
+
+______________________________________________________________________
+Dit bericht kan informatie bevatten die niet voor u is bestemd. Indien u ni=
+et de geadresseerde bent of dit bericht abusievelijk aan u is toegezonden, =
+wordt u verzocht dat aan de afzender te melden en het bericht te verwijdere=
+n. De Staat aanvaardt geen aansprakelijkheid voor schade, van welke aard oo=
+k, die verband houdt met risico's verbonden aan het electronisch verzenden =
+van berichten.
+
+This message may contain information that is not intended for you. If you a=
+re not the addressee or if this message was sent to you by mistake, you are=
+ requested to inform the sender and delete the message. The State accepts n=
+o liability for damage of any kind resulting from the risks inherent in the=
+ electronic transmission of messages.
 
