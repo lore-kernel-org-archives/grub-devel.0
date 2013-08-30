@@ -1,53 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VFOxG-0000nU-Oy
-	for mharc-grub-devel@gnu.org; Fri, 30 Aug 2013 09:41:38 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:53546)
+	id 1VFPjf-0000Z8-J1
+	for mharc-grub-devel@gnu.org; Fri, 30 Aug 2013 10:31:39 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:48629)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <rsb@berentweb.com>) id 1VFJ3c-0004OW-Ae
-	for grub-devel@gnu.org; Fri, 30 Aug 2013 03:23:54 -0400
+	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1VFPjR-000074-1l
+	for grub-devel@gnu.org; Fri, 30 Aug 2013 10:31:30 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <rsb@berentweb.com>) id 1VFJ3W-0005ma-Gm
-	for grub-devel@gnu.org; Fri, 30 Aug 2013 03:23:48 -0400
-Received: from mail-ve0-x235.google.com ([2607:f8b0:400c:c01::235]:38011)
+	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1VFPjL-0002n4-0l
+	for grub-devel@gnu.org; Fri, 30 Aug 2013 10:31:24 -0400
+Received: from mail.csclub.uwaterloo.ca ([129.97.134.52]:51047)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <rsb@berentweb.com>) id 1VFJ3W-0005mP-AK
-	for grub-devel@gnu.org; Fri, 30 Aug 2013 03:23:42 -0400
-Received: by mail-ve0-f181.google.com with SMTP id jz10so1084140veb.40
-	for <grub-devel@gnu.org>; Fri, 30 Aug 2013 00:23:41 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=berentweb.com; s=google;
-	h=mime-version:date:message-id:subject:from:to:content-type;
-	bh=GDK6yZOCHHtSyT3S5w/TepPa+PTBUYj5XETitL2su8Y=;
-	b=AEbEYEJOYHVUt+vZnAOI45w4SMhwnL6+a5lCMHx//fkuxXEBLnk+Ihzd/FaXhpfJQB
-	aYdptMoMKt1Oaax6vYpvqpWW2BfZX4VDfD38M1Tx2YmWvoKb8TQ2PDiMveAeMpwW90U3
-	GN8lSLEbnA/PDoXcxnFiyxATU+t0fPgCaQaiM=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:date:message-id:subject:from:to
-	:content-type;
-	bh=GDK6yZOCHHtSyT3S5w/TepPa+PTBUYj5XETitL2su8Y=;
-	b=Y2owlvxyrernNytDSmjuEi9GQ+xXfOMCWxLt4uZ+Tq6yl8QXpYC/Xm/Mt3gJFBomI/
-	G956VRo3pldqgv4wZCZVR/AVqJze4FWr0bdYkC5TwkXAPWrCUCvsflQutxx0JvnTf3sa
-	21yQYkm6HL8rQCT0zXPE3V7wZeTC2Hr6NvKF26wS0SCdEqmteJ8TZMcKu/h2AyUZFunO
-	pyaKNoyjJlUHD7SxYE0GiwbYhXu8pJhoiD/wjSZWDOPfDBBb97GKIEAzpR7vPGbDDBe4
-	qZII8GEoqDbSclZj/TNxBi0w7o0MgMYoqM/+WmixR5SDdL3lg0I7tinC0n5jPQ1PYT8A
-	hj+g==
-X-Gm-Message-State: ALoCoQnoCduXcki7amaO+U79NQjHEjcV6area+uIRD6t2xXe9A6HPyV23lA6KiB4y9QAMkzpYEl4
+	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1VFPjK-0002mZ-Tj
+	for grub-devel@gnu.org; Fri, 30 Aug 2013 10:31:18 -0400
+Received: from caffeine.csclub.uwaterloo.ca (caffeine.csclub.uwaterloo.ca
+	[129.97.134.17])
+	by mail.csclub.uwaterloo.ca (Postfix) with SMTP id C69A82B9D6
+	for <grub-devel@gnu.org>; Fri, 30 Aug 2013 10:35:13 -0400 (EDT)
+Received: by caffeine.csclub.uwaterloo.ca (sSMTP sendmail emulation);
+	Fri, 30 Aug 2013 10:35:13 -0400
+From: "Lennart Sorensen" <lsorense@csclub.uwaterloo.ca>
+Date: Fri, 30 Aug 2013 10:35:13 -0400
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: grub2 boot freedos kernel.sys
+Message-ID: <20130830143513.GR12616@csclub.uwaterloo.ca>
+References: <CAPSTsktkXc+fbL8QEVx7UoivA2UVh6amN2awXLkeiTo5fyTyhg@mail.gmail.com>
 MIME-Version: 1.0
-X-Received: by 10.52.99.66 with SMTP id eo2mr5344009vdb.18.1377847421528; Fri,
-	30 Aug 2013 00:23:41 -0700 (PDT)
-Received: by 10.220.76.68 with HTTP; Fri, 30 Aug 2013 00:23:41 -0700 (PDT)
-X-Originating-IP: [83.66.201.163]
-Date: Fri, 30 Aug 2013 10:23:41 +0300
-Message-ID: <CAPSTskuR14ZOh45rVpyD4Xg2RtUD3F_J-w8R5hu0xcBfWmSAaQ@mail.gmail.com>
-Subject: grub2 boot root-on-zfs errors
-From: "Raif S. Berent" <rsb@berentweb.com>
-To: grub-devel@gnu.org
-Content-Type: multipart/alternative; boundary=20cf307f37c21d7f3b04e5251a78
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2607:f8b0:400c:c01::235
-X-Mailman-Approved-At: Fri, 30 Aug 2013 09:41:37 -0400
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAPSTsktkXc+fbL8QEVx7UoivA2UVh6amN2awXLkeiTo5fyTyhg@mail.gmail.com>
+User-Agent: Mutt/1.5.20 (2009-06-14)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
+X-Received-From: 129.97.134.52
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -60,42 +43,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 30 Aug 2013 07:23:54 -0000
+X-List-Received-Date: Fri, 30 Aug 2013 14:31:31 -0000
 
---20cf307f37c21d7f3b04e5251a78
-Content-Type: text/plain; charset=ISO-8859-1
+On Fri, Aug 30, 2013 at 10:05:12AM +0300, Beeblebrox wrote:
+> Len & Vladimir:
+> 
+> I just sent a repeat of the first message by mistake - please disregard.
+> 
+> >> You are trying to make it way too complicated. DOS doesn't like
+> complicated.
+> 
+> I'm fine with that. I just went about it in that manner because I was not
+> very sure how to get this done and more or less fumbling around.
+> 
+> >> I think the most practical thing to do would be to make a bootable USB
+> key and use that along with the USBASPI.SYS driver to get access to the
+> rest of the USB key after booting DOS.
+> 
+> You of course mean by this that I would have to have a dedicated USB drive
+> just for this task - is that correct? I really don't want to have a USB
+> dedicated and limited to upgrading of BIOS.
+> 
+> >>* You can always modify FreeDOS to* >* suit your needs
+> 
+> *
+> *Just to confirm: What I am trying to get done is possible then? Not that I
+> want to make things complicated, I just want to be able to use a
+> grub2-bootlader USB to multi-boot various tools (including BIOS flash
+> utility from dos).
+> *
+> *Sadly, flashrom does not work on my hardware as yet.
 
-My system is FreeBSD_9.2-stable_amd64_HDD-layout=GPT
-grub version=grub2-2.00_1, and grub is on its own partition (/boot/grub)
-zpool version: 5000, with root on the zpool
-FreeBSD's bootloader is able to boot this pool, while various grub2
-attempts have failed. I think the reason is that grub2 has problems with
-recognizing FreeBSD's zpools. As an example of why I think this:
+Does this give you any ideas:
 
-# grub-probe /dev/ada0p2 (partition where zpool resides)
-grub-probe: error: cannot find a device for /dev/ada0p2 (is /dev mounted?).
+http://ubuntuforums.org/showthread.php?t=1545929
 
-# ls /dev/ada0*
-/dev/ada0   /dev/ada0p1  /dev/ada0p2  /dev/ada0p3
+It uses a ramdisk as far as I can tell, rather than USB, but you can find
+USB drivers for DOS that you could add to give you access to a USB key.
 
-Regards.
-
---20cf307f37c21d7f3b04e5251a78
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr"><div><div>My system is FreeBSD_9.2-stable_amd64_HDD-layout=
-=3DGPT<br></div>grub version=3Dgrub2-2.00_1, and grub is on its own partiti=
-on (/boot/grub)<br></div>zpool version: 5000, with root on the zpool<br><di=
-v></div>
-<div>FreeBSD&#39;s bootloader is able to boot this pool, while various grub=
-2 attempts have failed. I think the reason is that grub2 has problems with =
-recognizing FreeBSD&#39;s zpools. As an example of why I think this:<br>
-<br># grub-probe /dev/ada0p2 (partition where zpool resides)<br>grub-probe:=
- error: cannot find a device for /dev/ada0p2 (is /dev mounted?).<br><br># l=
-s /dev/ada0*<br>/dev/ada0=A0=A0 /dev/ada0p1=A0 /dev/ada0p2=A0 /dev/ada0p3<b=
-r><br>
-</div><div>Regards.<br></div></div>
-
---20cf307f37c21d7f3b04e5251a78--
+-- 
+Len Sorensen
 
