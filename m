@@ -1,39 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VFiq2-00087a-Qy
-	for mharc-grub-devel@gnu.org; Sat, 31 Aug 2013 06:55:30 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:38353)
+	id 1VFjDq-0003Tf-HF
+	for mharc-grub-devel@gnu.org; Sat, 31 Aug 2013 07:20:06 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:41746)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <starous@volny.cz>) id 1VFipw-00080Q-PP
-	for grub-devel@gnu.org; Sat, 31 Aug 2013 06:55:30 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1VFjDg-0003RJ-5F
+	for grub-devel@gnu.org; Sat, 31 Aug 2013 07:20:04 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <starous@volny.cz>) id 1VFipr-0001CV-DN
-	for grub-devel@gnu.org; Sat, 31 Aug 2013 06:55:24 -0400
-Received: from smtp.volny.cz ([2001:4de8:71c:62::33]:52260)
+	(envelope-from <arvidjaar@gmail.com>) id 1VFjDX-0000MG-OR
+	for grub-devel@gnu.org; Sat, 31 Aug 2013 07:19:56 -0400
+Received: from mail-la0-x22e.google.com ([2a00:1450:4010:c03::22e]:63749)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <starous@volny.cz>) id 1VFipr-00018b-35
-	for grub-devel@gnu.org; Sat, 31 Aug 2013 06:55:19 -0400
-Received: from [192.168.6.11] (unknown [193.86.90.90])
-	(using TLSv1 with cipher DHE-RSA-CAMELLIA256-SHA (256/256 bits))
-	(No client certificate requested)
-	(Authenticated sender: starous@volny.cz)
-	by smtp.volny.cz (Postfix) with ESMTPSA id 94E6D260AE7
-	for <grub-devel@gnu.org>; Sat, 31 Aug 2013 12:55:16 +0200 (CEST)
-Message-ID: <5221CB9F.2070809@volny.cz>
-Date: Sat, 31 Aug 2013 12:55:27 +0200
-From: =?windows-1252?Q?Ale=9A_Nesrsta?= <starous@volny.cz>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20130806 Thunderbird/17.0.8
-MIME-Version: 1.0
+	(envelope-from <arvidjaar@gmail.com>) id 1VFjDX-0000MC-FL
+	for grub-devel@gnu.org; Sat, 31 Aug 2013 07:19:47 -0400
+Received: by mail-la0-f46.google.com with SMTP id eh20so2254334lab.5
+	for <grub-devel@gnu.org>; Sat, 31 Aug 2013 04:19:46 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=date:from:to:cc:subject:message-id:in-reply-to:references
+	:mime-version:content-type:content-transfer-encoding;
+	bh=Ki3HrGRPi+JVkoJx6vOaeAtHhe6rAW/CSbgV6Zva7Ek=;
+	b=DB9CsW1vsjwWJnMe1PtpVW7aFRCxPN8oWEE2AchHESBrY+DngLqd7nnkUzMVhZ3tts
+	Ddd+8LoSmlLoaGQEzY6Q2EXXRBayNAe2DHrjh7N+kWdk48amXyjSAlKb1yBwN6f/BlvV
+	tLkJBgwzkZdSzKEVvONc/sSN/TpdmKS/hJ1SeWgLhhp0+ZvPr1SDRaT7yB5sPRFe2u1D
+	ruWUC/XmiulDLJ4Z3O/sDt7Xe+826J5yRKJb+/HdxEGfAikIyla9VYQciBpGzmphGB35
+	BsT9+NjsV7sJy+xXJtE3hWfYb12auzvErndFA70L0M9gbIuX2niY71jS/fnprxlyh1MG
+	RwSA==
+X-Received: by 10.152.30.74 with SMTP id q10mr1646673lah.27.1377947985995;
+	Sat, 31 Aug 2013 04:19:45 -0700 (PDT)
+Received: from opensuse.site (ppp79-139-160-84.pppoe.spdop.ru. [79.139.160.84])
+	by mx.google.com with ESMTPSA id w10sm1223577lbv.6.1969.12.31.16.00.00
+	(version=SSLv3 cipher=RC4-SHA bits=128/128);
+	Sat, 31 Aug 2013 04:19:45 -0700 (PDT)
+Date: Sat, 31 Aug 2013 15:19:44 +0400
+From: Andrey Borzenkov <arvidjaar@gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: USB 1.0/1.1 devices on modern machines with only EHCI/XHCI.
-References: <BBCDB0B9B472124D9EED8CB900AA04CA1F91C424@corpappl747.corp.saab.se>
-	<522127F7.3050903@volny.cz>
-In-Reply-To: <522127F7.3050903@volny.cz>
-Content-Type: text/plain; charset=windows-1252; format=flowed
-Content-Transfer-Encoding: 7bit
+Subject: Re: How to develop and integrate brand new module into GRUB2?
+Message-ID: <20130831151944.53a86b21@opensuse.site>
+In-Reply-To: <CAA0a8nWpac3zO18X5oGv9nw8y7nd4xErKPZzQtSZONADKXXyDg@mail.gmail.com>
+References: <CAA0a8nWpac3zO18X5oGv9nw8y7nd4xErKPZzQtSZONADKXXyDg@mail.gmail.com>
+X-Mailer: Claws Mail 3.9.0 (GTK+ 2.24.18; x86_64-suse-linux-gnu)
+Mime-Version: 1.0
+Content-Type: text/plain; charset=KOI8-R
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2001:4de8:71c:62::33
+X-Received-From: 2a00:1450:4010:c03::22e
+Cc: mattroisang@gmail.com
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -46,109 +57,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 31 Aug 2013 10:55:30 -0000
+X-List-Received-Date: Sat, 31 Aug 2013 11:20:04 -0000
 
-Hi again,
-
-probably did you mean SD card reader instead of smart card reader?
-
-In this case:
-
-1) SD card reader is PCI device, not USB device:
-lspci
-...
-03:01.2 SD Host controller: Ricoh Co Ltd R5C822 SD/SDIO/MMC/MS/MSPro 
-Host Adapter (rev 21) (prog-if 01)
-...
-AFAIK, it needs SDHCI PCI driver.
-
-2) Similarly as smart card reader, SD reader is also usually not
-recognized by BIOS (it is not possible to boot from this device - at
-least on my notebook - but I did not check if there exists some BIOS 
-settings which can enable another behavior).
-
-
-BR,
-Ales
-
+В Tue, 27 Aug 2013 17:21:01 -0700
+Mat Troi <mattroisang@gmail.com> пишет:
 
 > Hi,
-> what do you mean exactly by "GRUB does not detect this device"?
-> 1) Do you mean it is not listed by "usb" command?
-> 2) Or do you mean it is not listed by "ls" command as disk?
->
-> In the case 2) it is most probably caused by this: Such device is not
-> mass storage class device. I.e., it probably needs some additional
-> special driver.
-> You can check this by lsusb -v
-> Mass storage device should have something like this (important are
-> values in last three rows):
-> ...
->      Interface Descriptor:
->        bLength                 9
->        bDescriptorType         4
->        bInterfaceNumber        0
->        bAlternateSetting       0
->        bNumEndpoints           2
->        bInterfaceClass         8 Mass Storage
->        bInterfaceSubClass      6 SCSI
->        bInterfaceProtocol     80 Bulk-Only
-> ...
->
-> I have Dell Latitude E6500 - there is also smart card reader (connected
-> directly to UHCI controller) and its interface descriptor unfortunately
-> looks like this:
-> ...
->      Interface Descriptor:
->        bLength                 9
->        bDescriptorType         4
->        bInterfaceNumber        0
->        bAlternateSetting       0
->        bNumEndpoints           3
->        bInterfaceClass       254 Application Specific Interface
->        bInterfaceSubClass      0
->        bInterfaceProtocol      0
-> ...
->
-> Additionally - this smart card reader device is (AFAIK) also usually not
-> recognized by BIOS (it is not possible to boot from this device - at
-> least on my notebook).
->
->
-> BR,
-> Ales
->
-> Dne 29.8.2013 09:10, Melki Christian (consultant) napsal(a):
->> Hi,
->>
->> Is there a known problem with these devices in GRUB?
->>
->> I have a core i7 based Dell Latitude 6430 with an integrated broadcom
->> smart card reader. The devices looks like it is a USB 1.0/1.1 device,
->> probably sitting behind some hub to the EHCI-controller.
->>
->> As far as I can tell, this machine does not have a companion UHCI
->> controller at all.
->>
->> GRUB does not detect this device. I had a older machine with the same
->> broadcom smart card reader but sitting on a companion controller UHCI.
->> That worked just fine.
->>
->> Regards,
->>
->> Christian
->>
->>
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> https://lists.gnu.org/mailman/listinfo/grub-devel
->>
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
+> 
+> I need to develop a new module and integrate into GRUB2. I already have the
+> code written, my question is how to integrate the code into the existing
+> GRUB2 build system so that the code gets built when make is entered at
+> GRUB2's top level directory?
+> 
+> My module is located at <Working
+> directory>/grub2/grub-core/testmodule/testmodule.c
+> 
+
+At the minimum you need to add
+
+module = {
+  name = testmodule;
+  common = testmodule/testmodule.c;
+}
+
+to grub-core/Makefile.core.def
+
 
