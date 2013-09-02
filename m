@@ -1,65 +1,58 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VGOP1-0004C4-0T
-	for mharc-grub-devel@gnu.org; Mon, 02 Sep 2013 03:18:23 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:56465)
+	id 1VGPqM-0007Z6-84
+	for mharc-grub-devel@gnu.org; Mon, 02 Sep 2013 04:50:42 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:46165)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <Christian.melki@saabgroup.com>) id 1VGOOs-00046G-Ab
-	for grub-devel@gnu.org; Mon, 02 Sep 2013 03:18:21 -0400
+	(envelope-from <Christian.melki@saabgroup.com>) id 1VGPqC-0007Qr-Bk
+	for grub-devel@gnu.org; Mon, 02 Sep 2013 04:50:40 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <Christian.melki@saabgroup.com>) id 1VGOOl-0001fV-6k
-	for grub-devel@gnu.org; Mon, 02 Sep 2013 03:18:14 -0400
-Received: from weald.air.saab.se ([136.163.212.3]:55245)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <Christian.melki@saabgroup.com>) id 1VGOOk-0001fP-RD
-	for grub-devel@gnu.org; Mon, 02 Sep 2013 03:18:07 -0400
-Received: from mailhub2.air.saab.se ([136.163.213.5])
-	by weald.air.saab.se (8.14.4/8.14.4) with ESMTP id r827I5JV011389
+	(envelope-from <Christian.melki@saabgroup.com>) id 1VGPq3-0005DC-BO
+	for grub-devel@gnu.org; Mon, 02 Sep 2013 04:50:32 -0400
+Received: from gate2.combitech.se ([146.75.247.197]:41361
+	helo=weald2.air.saab.se) by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <Christian.melki@saabgroup.com>) id 1VGPq2-0005Bj-VS
+	for grub-devel@gnu.org; Mon, 02 Sep 2013 04:50:23 -0400
+Received: from mailhub1.air.saab.se ([136.163.213.4])
+	by weald2.air.saab.se (8.14.4/8.14.4) with ESMTP id r828oHQF008330
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NO)
-	for <grub-devel@gnu.org>; Mon, 2 Sep 2013 09:18:06 +0200
-Received: from corpappl743.corp.saab.se ([136.163.101.18])
-	by mailhub2.air.saab.se (8.13.8/8.13.8) with ESMTP id r827I0Mn004221
-	for <grub-devel@gnu.org>; Mon, 2 Sep 2013 09:18:00 +0200
+	for <grub-devel@gnu.org>; Mon, 2 Sep 2013 10:50:17 +0200
+Received: from corpappl741.corp.saab.se ([136.163.101.16])
+	by mailhub1.air.saab.se (8.13.8/8.13.8) with ESMTP id r828ndMN015165
+	for <grub-devel@gnu.org>; Mon, 2 Sep 2013 10:49:39 +0200
 Received: from CORPAPPL747.corp.saab.se ([169.254.4.137]) by
-	corpappl743.corp.saab.se ([136.163.101.18]) with mapi id 14.03.0158.001;
-	Mon, 2 Sep 2013 09:18:00 +0200
+	corpappl741.corp.saab.se ([136.163.101.16]) with mapi id 14.03.0158.001;
+	Mon, 2 Sep 2013 10:49:39 +0200
 From: "Melki Christian (consultant)" <Christian.melki@saabgroup.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: RE: [PATCH] Re: Missing USB devices.
-Thread-Topic: [PATCH] Re: Missing USB devices.
-Thread-Index: Ac6TQeSPsiRvd5OnQnWx8mdmtClr3gANiLaAACPQaiAARYXFAAAIRQKAA3ZfHzAADpMkgAAaL+HAAKpr7AAAAB4/gAAGOYiAAEtsTOA=
-Date: Mon, 2 Sep 2013 07:17:59 +0000
-Message-ID: <BBCDB0B9B472124D9EED8CB900AA04CA1F91C599@corpappl747.corp.saab.se>
-References: <BBCDB0B9B472124D9EED8CB900AA04CA1420D64F@corpappl747.corp.saab.se>
-	<20130807201137.08332daf@opensuse.site>
-	<BBCDB0B9B472124D9EED8CB900AA04CA1420D68D@corpappl747.corp.saab.se>
-	<520534A0.4030009@volny.cz> <52056C1F.5070003@volny.cz>
-	<BBCDB0B9B472124D9EED8CB900AA04CA1F91C30C@corpappl747.corp.saab.se>
-	<521D0A45.5000407@volny.cz>
-	<BBCDB0B9B472124D9EED8CB900AA04CA1F91C35E@corpappl747.corp.saab.se>
-	<522231B0.8080106@volny.cz> <5222327B.7090103@volny.cz>
-	<52225C41.2080509@volny.cz>
-In-Reply-To: <52225C41.2080509@volny.cz>
+Subject: RE: USB 1.0/1.1 devices on modern machines with only EHCI/XHCI.
+Thread-Topic: USB 1.0/1.1 devices on modern machines with only EHCI/XHCI.
+Thread-Index: Ac6khhy+4ZMkjubhSL6AzAk+3ww5eQBQC2eAAHy6cCA=
+Date: Mon, 2 Sep 2013 08:49:39 +0000
+Message-ID: <BBCDB0B9B472124D9EED8CB900AA04CA1F91C5C5@corpappl747.corp.saab.se>
+References: <BBCDB0B9B472124D9EED8CB900AA04CA1F91C424@corpappl747.corp.saab.se>
+	<522127F7.3050903@volny.cz>
+In-Reply-To: <522127F7.3050903@volny.cz>
 Accept-Language: en-US
 Content-Language: en-US
-X-MS-Has-Attach: 
+X-MS-Has-Attach: yes
 X-MS-TNEF-Correlator: 
 x-originating-ip: [139.58.76.39]
-Content-Type: text/plain; charset="iso-8859-2"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: multipart/mixed;
+	boundary="_002_BBCDB0B9B472124D9EED8CB900AA04CA1F91C5C5corpappl747corp_"
 MIME-Version: 1.0
 X-Saab-MailScanner-Information: Please contact the ISP for more information
-X-Saab-MailScanner-ID: r827I0Mn004221
+X-Saab-MailScanner-ID: r828ndMN015165
 X-Saab-MailScanner: Found to be clean
 X-Saab-MailScanner-SpamCheck: not spam (whitelisted),
-	SpamAssassin (not cached, score=1.793, required 5, PB_NE_FROMS 1.00,
-	RDNS_NONE 0.79)
+	SpamAssassin (not cached, score=2.593, required 5, BAYES_50 0.80,
+	PB_NE_FROMS 1.00, RDNS_NONE 0.79)
 X-Saab-MailScanner-From: christian.melki@saabgroup.com
-X-Saab-MailScanner-Watermark: 1378711080.9271@Ca2nm0wFFaBt6ng+RLCHbg
+X-Saab-MailScanner-Watermark: 1378716581.2324@sRRAD6DY46v3fLI0hMx82w
 X-Greylist: Sender IP whitelisted, not delayed by milter-greylist-4.2.7
-	(weald.air.saab.se [136.163.212.3]);
-	Mon, 02 Sep 2013 09:18:06 +0200 (CEST)
+	(weald2.air.saab.se [136.163.212.4]);
+	Mon, 02 Sep 2013 10:50:17 +0200 (CEST)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 136.163.212.3
+X-Received-From: 146.75.247.197
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -72,59 +65,70 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 02 Sep 2013 07:18:21 -0000
+X-List-Received-Date: Mon, 02 Sep 2013 08:50:41 -0000
 
-Yes. My patch looked exactly like that. Minus the comment changes. ;)
-I can not see any harm from this while running. Maybe this needs to be test=
-ed more?
-Linux looks like it has it as default.
-linux-3.10/drivers/usb/host/pci-quirks.c. Looks like it hands over from BIO=
-S and disable the ehci-controller in preparation for the EHCI driver.
+--_002_BBCDB0B9B472124D9EED8CB900AA04CA1F91C5C5corpappl747corp_
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 
-Regards,
+Sorry Ales,
+
+Here is a lsusb -vvv dump of the E6430 machine.
+I meant to include it the first time.
+
+BR,
 Christian
 
-> -----Original Message-----
-> From: grub-devel-bounces+christian.melki=3Dsaabgroup.com@gnu.org
-> [mailto:grub-devel-bounces+christian.melki=3Dsaabgroup.com@gnu.org] On
-> Behalf Of Ale=B9 Nesrsta
-> Sent: den 31 augusti 2013 23:13
-> To: The development of GNU GRUB
-> Subject: [PATCH] Re: Missing USB devices.
->=20
-> Hmmm, today is not a good day - I sent wrong patch with mistake, sorry...=
- :-(
->=20
-> I hope attached patch is finally OK...
->=20
-> BR,
-> Ales
->=20
-> > Sorry, I missed the patch... :-)
-> > There it is.
-> >
-> >> 28.8.2013 08:59, Melki Christian (consultant) wrote:
-> >>> I'm thinking of the EHCI hand-over. In the case of EHCI handover
-> >>> beeing successful within the timeout, you never clear the
-> >>> USBLEGCTLSTS register (SMI's). You do that in the other cases
-> >>> however. Why? I can not think of any case of a successful handover
-> >>> with SMI's still enabled. To what purpose? A buggy BIOS would maybe
-> >>> act upon such stuff? Maybe thats a case for lost devices etc?
-> >> Ok, I made a short look into Linux USB source code and I saw there is
-> >> USBLEGCTLSTS register reset in any case.
-> >> (What is maybe more interesting, Linux driver DOES NOT handover on
-> >> some
-> >> (broken) devices, only reset SMI...)
-> >>
-> >> So I prepared simple "SMI" patch (attached).
-> >>
-> >> BR,
-> >> Ales
-> >
-> >
-> > _______________________________________________
-> > Grub-devel mailing list
-> > Grub-devel@gnu.org
-> > https://lists.gnu.org/mailman/listinfo/grub-devel
-> >
+
+--_002_BBCDB0B9B472124D9EED8CB900AA04CA1F91C5C5corpappl747corp_
+Content-Type: application/x-gzip; name="dump.gz"
+Content-Description: dump.gz
+Content-Disposition: attachment; filename="dump.gz"; size=2290;
+	creation-date="Mon, 02 Sep 2013 00:51:33 GMT";
+	modification-date="Mon, 02 Sep 2013 00:51:32 GMT"
+Content-Transfer-Encoding: base64
+
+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
+/D8CVc4YXHMAAA==
+
+--_002_BBCDB0B9B472124D9EED8CB900AA04CA1F91C5C5corpappl747corp_--
 
