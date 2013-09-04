@@ -1,53 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VHJhJ-0006Gv-U6
-	for mharc-grub-devel@gnu.org; Wed, 04 Sep 2013 16:29:05 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:40090)
-	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VHJhC-0006GU-Pm
-	for grub-devel@gnu.org; Wed, 04 Sep 2013 16:29:04 -0400
+	id 1VHLAo-0005DU-Mj
+	for mharc-grub-devel@gnu.org; Wed, 04 Sep 2013 18:03:38 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:34712)
+	by lists.gnu.org with esmtp (Exim 4.71) (envelope-from
+	<s-u90Y2wA2HdRqCDR6X15etvAtMu4zp_DYZf0Wz6Gi2wlQFccZGE355d@bounce.linkedin.com>)
+	id 1VHLAj-0005BJ-Hi
+	for grub-devel@gnu.org; Wed, 04 Sep 2013 18:03:37 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VHJh7-000850-F5
-	for grub-devel@gnu.org; Wed, 04 Sep 2013 16:28:58 -0400
-Received: from mail-ee0-x233.google.com ([2a00:1450:4013:c00::233]:64142)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VHJh7-00084u-7b
-	for grub-devel@gnu.org; Wed, 04 Sep 2013 16:28:53 -0400
-Received: by mail-ee0-f51.google.com with SMTP id c1so452607eek.10
-	for <grub-devel@gnu.org>; Wed, 04 Sep 2013 13:28:51 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=/i3Xg78ZsELiqcDrLum2aFr+/PICt+YftiTZmzjq9Ig=;
-	b=qolpnWk6wPbGy25Tn0eq0m8j2+6zRUMqZkQTCzDUMIShFlaa29vVLMFwjk0Dzppjzq
-	fdvLVeaJ+7JfADyYtxFxi2H97eInX3iCHIERIQjENoyX6adJRWRxSvr27x1S2cl7BCby
-	xSHJA9tHn9W2mmhHzIhGoeF9iEBO9Vcrbv61vfElRHjirY6VHUaYnulSsrYALltOXVM2
-	EsjgJ8v4k5C6G1oZyqRU+raB5G/1lf8QrcGHk9UHT8V9yhW9o2FOXU9shPg5cvX7u4vJ
-	+3101CD+Ls2DCmKgwBh0z+xXECHsFADQpdZ0AIsWCayraMgafmnnvXelG6h5zB08MMMZ
-	CLMQ==
-X-Received: by 10.14.223.1 with SMTP id u1mr7609729eep.10.1378326531684;
-	Wed, 04 Sep 2013 13:28:51 -0700 (PDT)
-Received: from [192.168.1.113] (31-249.1-85.cust.bluewin.ch. [85.1.249.31])
-	by mx.google.com with ESMTPSA id d8sm42924700eeh.8.1969.12.31.16.00.00
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Wed, 04 Sep 2013 13:28:51 -0700 (PDT)
-Message-ID: <522797FA.8090308@gmail.com>
-Date: Wed, 04 Sep 2013 22:28:42 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20130821 Icedove/17.0.8
+	(envelope-from
+	<s-u90Y2wA2HdRqCDR6X15etvAtMu4zp_DYZf0Wz6Gi2wlQFccZGE355d@bounce.linkedin.com>)
+	id 1VHLAf-0003Vb-BP
+	for grub-devel@gnu.org; Wed, 04 Sep 2013 18:03:33 -0400
+Received: from mailb-eb.linkedin.com ([199.101.162.40]:48662)
+	by eggs.gnu.org with esmtp (Exim 4.71) (envelope-from
+	<s-u90Y2wA2HdRqCDR6X15etvAtMu4zp_DYZf0Wz6Gi2wlQFccZGE355d@bounce.linkedin.com>)
+	id 1VHLAf-0003VE-1y
+	for grub-devel@gnu.org; Wed, 04 Sep 2013 18:03:29 -0400
+DomainKey-Signature: q=dns; a=rsa-sha1; c=nofws; s=prod; d=linkedin.com;
+	h=DKIM-Signature:Sender:Date:From:Reply-To:To:Message-ID:Subject:MIME-Version:Content-Type:X-LinkedIn-Template:X-LinkedIn-Class:X-LinkedIn-fbl;
+	b=DxAzuky+U7Uzj2iEzk4YeQ6vBSaF9+33K62/BSW5ZzGZKdPk1o7W5CIibk3sJgug
+	ttdseEzIaJ9tI80KzBs4ycSCSSU7ZVAvF/BLyKU1owc82KymYZGgk61oV1BaA6R9
+DKIM-Signature: v=1; a=rsa-sha1; d=linkedin.com; s=proddkim1024;
+	c=relaxed/relaxed; q=dns/txt; i=@linkedin.com; t=1378332205;
+	h=From:Subject:Date:To:MIME-Version:Content-Type:X-LinkedIn-Class:X-LinkedIn-fbl:
+	X-LinkedIn-Template; bh=MovjYt6hzSvjLzPUVHJfn3OFXe8=;
+	b=eAAyiReQH40OQb6JU46i08fJOI6FgG+9F+PpQdO7oPp4MabiWYqnc5+dgJ76YW1h
+	dTcU5wMcH/es6n3f6ibmfjh6g7J2Oum/eNzxlTk+LfXw+sCh1IwWxGxwdXib8JDJ
+	1WIJlFFeuyvhyhd1uSvlCqn/DrGEI6WAAW7UmS6wgqE=;
+Sender: messages-noreply@bounce.linkedin.com
+Date: Wed, 4 Sep 2013 22:03:25 +0000 (UTC)
+From: Aymen Ben Gharbia via LinkedIn <member@linkedin.com>
+To: "Amit B." <grub-devel@gnu.org>
+Message-ID: <1021028049.20679947.1378332205517.JavaMail.app@ela4-app4300.prod>
+Subject: Amit, please add me to your LinkedIn network
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: Patch(es) committing - (stupid) question
-References: <5227816A.70803@volny.cz>
-In-Reply-To: <5227816A.70803@volny.cz>
-X-Enigmail-Version: 1.5.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="----enig2PTEFQMUHEESKLTAUBSFN"
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4013:c00::233
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_20679945_2023186745.1378332205495"
+X-LinkedIn-Template: invite_member_28
+X-LinkedIn-Class: INVITE-MBR
+X-LinkedIn-fbl: s-u90Y2wA2HdRqCDR6X15etvAtMu4zp_DYZf0Wz6Gi2wlQFccZGE355d
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
+X-Received-From: 199.101.162.40
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -60,71 +53,324 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 04 Sep 2013 20:29:04 -0000
+X-List-Received-Date: Wed, 04 Sep 2013 22:03:37 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
-------enig2PTEFQMUHEESKLTAUBSFN
+------=_Part_20679945_2023186745.1378332205495
 Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+
+LinkedIn
+------------
+
+
+
+
+    Aymen Ben Gharbia requested to add you as a connection on LinkedIn:
+  
+
+------------------------------------------
+
+Amit,
+
+I'd like to add you to my professional network on LinkedIn.
+
+- Aymen
+
+Accept invitation from Aymen Ben Gharbia
+http://www.linkedin.com/e/-1h5wad-hl73eobu-4i/vtz5DF4rLu1TuAfZbar7FTs90LBKct/blk/I579768828_60/0UcDpKqiRzolZKqiRybmRSrCBvrmRLoORIrmkZt5YCpnlOt3RApnhMpmdzgmhxrSNBszYMdBYUczwUdzsVdPl9bQxegBdbsPpSbPgTdzkTd34OdjALrCBxbOYWrSlI/eml-comm_invm-b-in_ac-inv28/?hs=false&tok=34AGgEk0MHxRU1
+
+View profile of Aymen Ben Gharbia
+http://www.linkedin.com/e/-1h5wad-hl73eobu-4i/rso/9978331/-I-y/name/61179719_I579768828_60/?hs=false&tok=0CW39JyBQHxRU1
+------------------------------------------
+You are receiving Invitation emails.
+
+
+This email was intended for Amit Bhorania.
+Learn why this is included: http://www.linkedin.com/e/-1h5wad-hl73eobu-4i/plh/http%3A%2F%2Fhelp%2Elinkedin%2Ecom%2Fapp%2Fanswers%2Fdetail%2Fa_id%2F4788/-GXI/?hs=false&tok=0SCiHPzKMHxRU1
+
+(c) 2012, LinkedIn Corporation. 2029 Stierlin Ct, Mountain View, CA 94043, USA.
+
+
+  
+
+------=_Part_20679945_2023186745.1378332205495
+Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On 04.09.2013 20:52, Ale=C5=A1 Nesrsta wrote:
-> Hi,
->=20
-> I have stupid question related to organization of committing of patches=
 
-> - I am currently little bit confused.
->
-Sorry for not responding, I have a neural learning paper I have to hand
-in shortly which is very important. I'll stay mostly inactive until 12th
-of September.
+      <html>
+        <head>
+          <style type=3D"text/css">
+            html {-webkit-text-size-adjust:none;}
+            body {background-color: #F4F4F4; padding:0; margin:0; width:100=
+%; margin:0 auto;}
+            *[class].tdwrap{display: inline-block !important;}
+            *[class].vspacer{ margin-left: 50px; }
+            *[class].responsive-50per{ width: 50% !important; }
+            *[class].responsive-75per{ width: 75% !important; }
+            @media all and (max-width: 590px){
+              *[class].responsive{width:320px !important;}
+              *[class].responsive-spacer table{width: 20px !important; }
+              *[class].vspacer{ margin-top: 10px !important; margin-bottom:=
+ 15px !important; margin-left: 0 !important; }
+              *[class].res-font16{font-size:16px !important;}
+              *[class].res-font15{font-size:15px !important;}
+              *[class].res-font12{font-size:12px !important;}
+              *[class].res-font18{font-size:18px !important;}
+              *[class].res-font18 span{font-size: 18px !important;}
+              *[class].res-font28{font-size:28px !important;}
+              *[class].responsive-50per{ width: 100% !important;}
+              *[class].responsive-spacer70{ width: 70px !important; }
+              *[class].hideIMG{ height: 0px !important; width: 0px !importa=
+nt; }
+              *[class].res-height20{ height: 20px !important; }
+              *[class].res-height20 div{ height: 20px !important; }
+              *[class].res-height10{ height: 10px !important; }
+              *[class].res-height10 div{ height: 10px !important; }
+              *[class].res-height0 { height: 0px !important; }
+              *[class].res-height0 div{ height: 0px !important; }
+              *[class].res-width280{ width: 280px !important; }
+              *[class].res-width25{ width: 25px !important; }
+              *[class].res-width10{ width: 10px !important; }
+              *[class].res-width10 table{ width: 10px !important; }
+              *[class].res-width60{width: 60px !important;}
+              *[class].res-padding{ width: 0 !important; }
+              *[class].res-padding table{ width: 0 !important; }
+              *[class].cellpadding-none{ width: 0px !important; }
+              *[class].cellpadding-none table{ border: collapse !important;=
+ }
+              *[class].cellpadding-none table td{ padding: 0 !important; }
+              *[class].display-none{ display: none !important; }
+              *[class].display-block{ display: block !important; }
+              *[class].remove-margin{ margin: 0 !important; }
+              *[class].remove-border{ border: none !important; }
+              *[class].res-img60{width: 60px !important; height: 60px !impo=
+rtant;}
+              *[class].res-img100{ width: 100px !important; height: 100px !=
+important; }
+              *[class].res-img320{width: 320px !important; height: auto !im=
+portant; position: relative;}
+              *[class].res-border{border-top: 1px solid #E1E1E1 !important;=
+}
+              *[class].mobile-hidden{ display: none !important; height: 0px=
+ !important; width:0px !important; }
+              *[class].full-width{ width:100% !important; }
+              *[class].mobile-capitalize{ text-transform: capitalize !impor=
+tant; }
+            }
+            @media only screen and (max-device-width: 480px) {
+              p[class=3Danet-digest-activity],
+              span[class=3Danet-digest-count],
+              td[class=3Danet-digest-right-rail] {
+                display:none;
+              }
+            }
+           =20
+          </style>
+        </head>
+        <body >
+ =20
 
-> Vladimir wrote to me in some latest e-mail :
-> "I don't see any messages in my mailbox from you tagged as pending
-> patches."
->=20
-> And, additionally, I see only Vladimir's commits in trunk ChangeLog in
-> the last time.
->=20
-> I.e. it looks for me like something changed here in the meantime and I
-> missed it - maybe only Vladimir can commit patch(es) and I should ask
-> him in some (for me currently unknown) way - ?
->=20
-> So, my question is:
-> How should I correctly ask commit of my patch(es) into trunk?
->=20
-> (Question is not related to BZR procedure, only to development
-> organization - how to ask commit of patch or how to get permission to d=
-o
-> commit myself, if it is still possible.)
->=20
-> Sorry if it is written somewhere on GRUB web-pages - but for the first
-> look I don't see any related information how the GRUB development is
-> organized.
->=20
-> BR,
-> Ales
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->=20
+
+
+ =20
+ =20
+ =20
+            <table border=3D"0" cellspacing=3D"0" cellpadding=3D"0" style=
+=3D"font-family:Arial;border:solid 1px #DFDFDF;-moz-border-radius:0px;-webk=
+it-border-radius:0px;border-radius:0px;" bgcolor=3D"#DFDFDF" width=3D"100%"=
+ class=3D""><tr><td width=3D"98%" valign=3D"top" align=3D"center"><table bo=
+rder=3D"0" cellspacing=3D"0" cellpadding=3D"0" style=3D"font-family:Arial;b=
+order:solid 1px none;-moz-border-radius:0px;-webkit-border-radius:0px;borde=
+r-radius:0px;border:none" bgcolor=3D"#DFDFDF" width=3D"550" class=3D"respon=
+sive"><tr><td width=3D"98%" valign=3D"top" align=3D"left">
+   =20
+
+
+<table border=3D"0" cellspacing=3D"0" cellpadding=3D"0" style=3D"font-famil=
+y:Arial;" width=3D"100%">
+  <tr><td><table width=3D"1" border=3D"0" cellspacing=3D"0" cellpadding=3D"=
+0" class=3D""><tr><td><div style=3D"height:5px;font-size:5px;line-height:5p=
+x;">&nbsp;</div></td></tr></table></td></tr>
+  <tr>
+    <td align=3D"left" valign=3D"middle">
+      <a href=3D"http://www.linkedin.com/e/-1h5wad-hl73eobu-4i/hom/?hs=3Dfa=
+lse&amp;tok=3D3XhS881fMHxRU1">
+        <img src=3D"http://s.c.lnkd.licdn.com/scds/common/u/images/email/lo=
+gos/logo_linkedin_tm_email_95x21_v1.png" height=3D"21" width=3D"95" alt=3D"=
+LinkedIn" border=3D"0" style=3D"vertical-align:bottom;display:block">
+      </a>
+    </td>
+    <td align=3D"right" style=3D"font-size:11px; font-family:Arial,sans-ser=
+if; color:#999999;" valign=3D"top" width=3D"70%">
+    </td>
+  </tr>
+  <tr><td><table width=3D"1" border=3D"0" cellspacing=3D"0" cellpadding=3D"=
+0" class=3D""><tr><td><div style=3D"height:5px;font-size:5px;line-height:5p=
+x;">&nbsp;</div></td></tr></table></td></tr>
+</table>
 
 
 
-------enig2PTEFQMUHEESKLTAUBSFN
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.14 (GNU/Linux)
-Comment: Using GnuPG with Icedove - http://www.enigmail.net/
 
-iF4EAREKAAYFAlInmAIACgkQNak7dOguQgkFxQEAqaC25KBNGBOsnp6Z9ZBeErVN
-f9Cpx3tDaxg6Oq85v2oA/1mStaeQzeglmw2N6pYN6w3cBHres9Y8W1szkOzFlU/p
-=Szdt
------END PGP SIGNATURE-----
 
-------enig2PTEFQMUHEESKLTAUBSFN--
+  <table border=3D"0" cellspacing=3D"0" cellpadding=3D"0" style=3D"font-fam=
+ily:Arial;border:solid 1px #FFFFFF;-moz-border-radius:0px;-webkit-border-ra=
+dius:0px;border-radius:0px;border:none;background:#333" bgcolor=3D"#333333"=
+ width=3D"100%" class=3D""><tr><td width=3D"98%" valign=3D"top" align=3D"le=
+ft">
+    <table width=3D"1" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" cla=
+ss=3D""><tr><td><div style=3D"height:10px;font-size:10px;line-height:10px;"=
+>&nbsp;</div></td></tr></table>
+  </td></tr></table>
+ =20
+    <table border=3D"0" cellspacing=3D"0" cellpadding=3D"0" style=3D"font-f=
+amily:Arial;" width=3D"100%" bgcolor=3D"#ffffff">
+      <tr><td height=3D"20" colspan=3D"3"><table width=3D"1" border=3D"0" c=
+ellspacing=3D"0" cellpadding=3D"0" class=3D""><tr><td><div style=3D"height:=
+20px;font-size:20px;line-height:20px;">&nbsp;</div></td></tr></table></td><=
+/tr>
+      <tr>
+        <td width=3D"100%">
+          <table border=3D"0" cellspacing=3D"0" cellpadding=3D"0" style=3D"=
+font-family:Arial;" width=3D"100%">
+            <tr>
+              <td width=3D"20"><table width=3D"20" border=3D"0" cellspacing=
+=3D"0" cellpadding=3D"0" class=3D""><tr><td><div style=3D"height:0px;font-s=
+ize:0px;line-height:0px;">&nbsp;</div></td></tr></table></td>
+              <td width=3D"80" valign=3D"top" class=3D"res-width60">
+                  <a href=3D"http://www.linkedin.com/e/-1h5wad-hl73eobu-4i/=
+rso/9978331/-I-y/name/61179719_I579768828_60/eml-comm_invm-b-photo-newinvit=
+e/?hs=3Dfalse&amp;tok=3D0QeVKJGAcHxRU1">
+                    <img src=3D"http://m.c.lnkd.licdn.com/mpr/mpr/shrink_80=
+_80/p/3/000/038/2f4/2842257.jpg" width=3D"80" height=3D"80" border=3D"0" st=
+yle=3D"border:1px solid #e3e3e3;" class=3D"res-img60">=20
+                  </a>
+              </td>
+              <td width=3D"15"><table width=3D"15" border=3D"0" cellspacing=
+=3D"0" cellpadding=3D"0" class=3D""><tr><td><div style=3D"height:0px;font-s=
+ize:0px;line-height:0px;">&nbsp;</div></td></tr></table></td>
+              <td width=3D"100%">
+                  <span style=3D"font-family: Helvetica, Arial, sans-serif;=
+ color:#333333; font-size:16px;">Hi Amit,</span>
+                  <table width=3D"1" border=3D"0" cellspacing=3D"0" cellpad=
+ding=3D"0" class=3D""><tr><td><div style=3D"height:10px;font-size:10px;line=
+-height:10px;">&nbsp;</div></td></tr></table>
+                <span style=3D"font-family: Helvetica, Arial, sans-serif; c=
+olor:#333333; font-size:16px;">
+                          I'd like to connect with you on LinkedIn.
+                </span>
+                <table width=3D"1" border=3D"0" cellspacing=3D"0" cellpaddi=
+ng=3D"0" class=3D""><tr><td><div style=3D"height:20px;font-size:20px;line-h=
+eight:20px;">&nbsp;</div></td></tr></table>
+                <a href=3D"http://www.linkedin.com/e/-1h5wad-hl73eobu-4i/rs=
+o/9978331/-I-y/name/61179719_I579768828_60/eml-comm_invm-b-name-newinvite/?=
+hs=3Dfalse&amp;tok=3D1wMUXr4TcHxRU1" style=3D"text-decoration:none;"><span =
+style=3D"font-size: 14px; font-family: Helvetica, Arial, sans-serif; color:=
+#333333; font-weight: bold;">Aymen Ben Gharbia</span></a>
+                <table width=3D"1" border=3D"0" cellspacing=3D"0" cellpaddi=
+ng=3D"0" class=3D""><tr><td><div style=3D"height:3px;font-size:3px;line-hei=
+ght:3px;">&nbsp;</div></td></tr></table>
+                  <span style=3D"font-size: 14px; font-family: Helvetica, A=
+rial, sans-serif; color:#666666;">IN Expert at Orange Tunisie</span>
+                <table width=3D"1" border=3D"0" cellspacing=3D"0" cellpaddi=
+ng=3D"0" class=3D""><tr><td><div style=3D"height:20px;font-size:20px;line-h=
+eight:20px;">&nbsp;</div></td></tr></table>
+                  <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" a=
+lign=3D"left"><tr><td align=3D"center" height=3D"30" valign=3D"middle" bgco=
+lor=3D"#287BBC" background=3D"http://s.c.lnkd.licdn.com/scds/common/u/img/e=
+mail/bg_btn_katy_blue_medium.png" style=3D"background:url(http://s.c.lnkd.l=
+icdn.com/scds/common/u/img/email/bg_btn_katy_blue_medium.png) repeat-x scro=
+ll 100% 0 #287BBC;background-color:#287BBC;border:1px solid #1B5480;-moz-bo=
+rder-radius:3px;-webkit-border-radius:3px;border-radius:3px;"><div style=3D=
+"padding-right:13px;padding-left:13px;"><a href=3D"http://www.linkedin.com/=
+e/-1h5wad-hl73eobu-4i/vtz5DF4rLu1TuAfZbar7FTs90LBKct/blk/I579768828_60/pnhF=
+tCVFtSlKbnhMpmdzoiRybmRSrCBvrmRLoORIrmkZt5YCpnlOt3RApnhMpmdzgmhxrSNBszYMdBY=
+UczwUdzsVdPl9bQxegBdbsPpSbPgTdzkTd34OdjALrCBxbOYWrSlI/eml-comm_invm-b-accep=
+t-newinvite/?hs=3Dfalse&amp;tok=3D06_1xwIfUHxRU1" style=3D"text-decoration:=
+none;"><span style=3D"font-size:13px;font-family:Arial;font-weight:bold;col=
+or:#ffffff;white-space:nowrap;display:block;">Accept</span></a></div></td><=
+/tr></table>
+                <table border=3D"0" cellspacing=3D"0" cellpadding=3D"1" sty=
+le=3D"font-family:Arial;" width=3D"10" align=3D"left"><tr><td width=3D"10">=
+<table width=3D"10" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" class=
+=3D""><tr><td><div style=3D"height:0px;font-size:0px;line-height:0px;">&nbs=
+p;</div></td></tr></table></td></tr></table>
+                <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" ali=
+gn=3D""><tr><td align=3D"center" height=3D"30" valign=3D"middle" bgcolor=3D=
+"#EBEBEB" background=3D"http://s.c.lnkd.licdn.com/scds/common/u/images/emai=
+l/textures/texture_button_secondary_v1.png" style=3D"background:url(http://=
+s.c.lnkd.licdn.com/scds/common/u/images/email/textures/texture_button_secon=
+dary_v1.png) repeat-x scroll 100% 0 #287BBC;background-color:#EBEBEB;border=
+:1px solid #A7A7A7;-moz-border-radius:3px;-webkit-border-radius:3px;border-=
+radius:3px;"><div style=3D"padding-right:13px;padding-left:13px;"><a href=
+=3D"http://www.linkedin.com/e/-1h5wad-hl73eobu-4i/rso/9978331/-I-y/name/611=
+79719_I579768828_60/eml-comm_invm-b-profile-newinvite/?hs=3Dfalse&amp;tok=
+=3D0LqQDh1N8HxRU1" style=3D"text-decoration:none;"><span style=3D"font-size=
+:13px;font-family:Arial;font-weight:bold;color:#444444;white-space:nowrap;d=
+isplay:block;">View Profile</span></a></div></td></tr></table>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+      <tr><td height=3D"40" colspan=3D"3"><table width=3D"1" border=3D"0" c=
+ellspacing=3D"0" cellpadding=3D"0" class=3D""><tr><td><div style=3D"height:=
+20px;font-size:20px;line-height:20px;">&nbsp;</div></td></tr></table></td><=
+/tr>
+    </table>
+
+
+            </td></tr></table></td></tr></table>
+    <table border=3D"0" cellspacing=3D"0" cellpadding=3D"0" style=3D"font-f=
+amily:Arial;border:solid 1px #DFDFDF;-moz-border-radius:0px;-webkit-border-=
+radius:0px;border-radius:0px;" bgcolor=3D"#DFDFDF" width=3D"100%" class=3D"=
+"><tr><td width=3D"98%" valign=3D"top" align=3D"center"><table border=3D"0"=
+ cellspacing=3D"0" cellpadding=3D"0" style=3D"font-family:Arial;border:soli=
+d 1px none;-moz-border-radius:0px;-webkit-border-radius:0px;border-radius:0=
+px;border:none" bgcolor=3D"#DFDFDF" width=3D"550" class=3D"responsive"><tr>=
+<td width=3D"98%" valign=3D"top" align=3D"left">
+
+
+
+<table border=3D"0" cellspacing=3D"0" cellpadding=3D"0" style=3D"font-famil=
+y:Arial;" width=3D"550" class=3D"responsive">
+  <tr><td><table width=3D"1" border=3D"0" cellspacing=3D"0" cellpadding=3D"=
+0" class=3D""><tr><td><div style=3D"height:10px;font-size:10px;line-height:=
+10px;">&nbsp;</div></td></tr></table></td></tr>
+  <tr>
+    <td align=3D"left" style=3D"font-size:11px; font-family:Arial,sans-seri=
+f; color:#999999;">
+            You are receiving Invitation emails. <a style=3D"color:#006699;=
+text-decoration:underline;" href=3D"https://www.linkedin.com/e/-1h5wad-hl73=
+eobu-4i/vtz5DF4rLu1TuAfZbar7FTs90LBKct/uns/20008/61179719/4m4d9of3ufcmm6a/g=
+rub-devel%40gnu%2Eorg/-1h5wad-hl73eobu-4i/eml-comm_invm-f-unsub-inv28/?hs=
+=3Dfalse&tok=3D2rbJAeesQHxRU1">Unsubscribe</a>.
+        <table width=3D"1" border=3D"0" cellspacing=3D"0" cellpadding=3D"0"=
+ class=3D""><tr><td><div style=3D"height:10px;font-size:10px;line-height:10=
+px;">&nbsp;</div></td></tr></table>
+
+                This email was intended for Amit Bhorania (Member of Techni=
+cal Staff, Embedded Division at Sibridge Technologies). <a style=3D"color: =
+#006699" href=3D"http://www.linkedin.com/e/-1h5wad-hl73eobu-4i/plh/http%3A%=
+2F%2Flinkedin%2Ecusthelp%2Ecom%2Fapp%2Fanswers%2Fdetail%2Fa_id%2F4788/2t30/=
+?hs=3Dfalse&tok=3D0j1a0eIjUHxRU1">Learn why we included this</a>. &copy; 20=
+13, LinkedIn Corporation. 2029 Stierlin Ct. Mountain View, CA 94043, USA
+    </td>
+  </tr>
+  <tr><td><table width=3D"1" border=3D"0" cellspacing=3D"0" cellpadding=3D"=
+0" class=3D""><tr><td><div style=3D"height:10px;font-size:10px;line-height:=
+10px;">&nbsp;</div></td></tr></table></td></tr>
+</table>
+
+    </td></tr></table></td></tr></table>
+
+
+
+
+ =20
+</body>
+      </html>
+------=_Part_20679945_2023186745.1378332205495--
 
