@@ -1,58 +1,62 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VI3J0-0005AU-S7
-	for mharc-grub-devel@gnu.org; Fri, 06 Sep 2013 17:11:02 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:59412)
+	id 1VI5w5-0000M0-3i
+	for mharc-grub-devel@gnu.org; Fri, 06 Sep 2013 19:59:33 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:54683)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jonmccune@google.com>) id 1VI3Iz-0005AE-1x
-	for grub-devel@gnu.org; Fri, 06 Sep 2013 17:11:01 -0400
+	(envelope-from <jonmccune@google.com>) id 1VI5w2-0000Ld-Gw
+	for grub-devel@gnu.org; Fri, 06 Sep 2013 19:59:31 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jonmccune@google.com>) id 1VI3Iw-0007Bi-30
-	for grub-devel@gnu.org; Fri, 06 Sep 2013 17:11:00 -0400
-Received: from mail-ie0-x22f.google.com ([2607:f8b0:4001:c03::22f]:60026)
+	(envelope-from <jonmccune@google.com>) id 1VI5w1-0002gN-Pj
+	for grub-devel@gnu.org; Fri, 06 Sep 2013 19:59:30 -0400
+Received: from mail-vb0-x24a.google.com ([2607:f8b0:400c:c02::24a]:33339)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jonmccune@google.com>) id 1VI3Iv-0007BW-KQ
-	for grub-devel@gnu.org; Fri, 06 Sep 2013 17:10:57 -0400
-Received: by mail-ie0-f175.google.com with SMTP id u16so7712241iet.6
-	for <grub-devel@gnu.org>; Fri, 06 Sep 2013 14:10:57 -0700 (PDT)
+	(envelope-from <jonmccune@google.com>) id 1VI5w1-0002gF-KR
+	for grub-devel@gnu.org; Fri, 06 Sep 2013 19:59:29 -0400
+Received: by mail-vb0-f74.google.com with SMTP id w16so454391vbf.3
+	for <grub-devel@gnu.org>; Fri, 06 Sep 2013 16:59:28 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type; bh=d4zXI5unIOjnkgQ1IeC5ZwSXS19H2sB5SUU9T8lpiKk=;
-	b=YP695DnzO2r8nfXIL7sxaEL8usKkXSTewhJcA3Is61EuIp3QK6uDQJCAFAtr3tEVDg
-	wChVThINYtvFBYBJSTtxw36Wc/fx+yPVxYynA0Fnvm0b8ax9BoQZQ9wEEolN8BwJ0fCG
-	c0QR8cKjAow9qSgr8mukLRISEF+ZewjoFkyQkiYG0Fzy8yEUKNs/prKRXYMwBdXFVC3D
-	zPbDTYg/c8FCVFELtt8Oasqah9w/loULWE/VQcw++M1s6XS/KBUh9FGaAk7Ho0tOOpMv
-	Gtw7e7WI0JwQfiwZYzyo6+shVCrVHFsqBHdDckKPI9QOWWMgqvwSygb9Mcd2wI9b3UC+
-	PW8w==
+	h=from:to:cc:subject:date:message-id;
+	bh=dwwHd/ge2Tc4JvhnCS9NMNlcsU+OOtjDJnmdQi5vc+I=;
+	b=AgokH5TJbojxWtqomEgMjLvVVTlgd5t+vXdjoNAFJW5wq57lnYbhlb83zlzNLLX0Uv
+	ZvNuCHGcXJHGLORg9MSn/PLG7605ch6pJCnkSVI+RoQvG4t+/4vBLXhp6BT43PKKde5Y
+	AnFykWPG+JMG1G3lNqy4IxKUpwH4xWJjdKfHMbjt09AKXBnjgKBJ5Fk3H3H0vN63NQ4u
+	SH4TB8k7jcLejSBNO1bniQ/c9naGfUAtMy7LMQi+T6WpuVkZNXmSCztIEbXFTQkNCe/U
+	0EKAhpziCcNINP01YsQ46l/6dxfFtwlnlcMM+IzE7HitbcEEG9vHG2cJJTkE52Mrai7L
+	+0IA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:in-reply-to:references:date
-	:message-id:subject:from:to:content-type;
-	bh=d4zXI5unIOjnkgQ1IeC5ZwSXS19H2sB5SUU9T8lpiKk=;
-	b=FuAepY3Bax8oFVx/cn7Ux710hBPR1LAUBsthtvFHMKgRt/Cx/FDnuGa7QEjARXNv7W
-	HC9RzR/U4BftQOrpHhvtIbXiPMQcetoQfp3vw4cY+62o/0mJ+/qANzeWsJofLU1qIiyk
-	elYixjUVnp2jt3zh86/kcRiDfeZs9wdL43ohnU0igVc9NTtbRaP+RUZlTtHSEHGaOYRZ
-	2KkYBv1GyTj8oC/pmwCkwPqX0bXEw4s0BVCRzI0eX80Ou2a4D3hhi3jly6aVLFvrMr1G
-	QvlE0y7GUCqF65beRJ59maS0j7WMHIKs89LGjIj9gPiPwERdExhuRy/Gp+zJcawJ8TQ4
-	ooeg==
-X-Gm-Message-State: ALoCoQkjVyC51NF5LUUJvAfQNdFaDUgyqzdLmkYgPQcS/2b0fPV55UhjXoVIfxzilR08LIA9EpZLmti6Tn1mUIbd7EkcdS067T1hJPt5MGfDfv8E5UzWyzmdTLkO6SsVkmks2iPnukR9P5QjXfeOT6TyqbkavdbaymrpTxboa8ImG+djicClKRgmQHWlz70NQD1Ewz/T9zzu
-MIME-Version: 1.0
-X-Received: by 10.43.117.194 with SMTP id fn2mr22523icc.65.1378501857140; Fri,
-	06 Sep 2013 14:10:57 -0700 (PDT)
-Received: by 10.64.232.9 with HTTP; Fri, 6 Sep 2013 14:10:57 -0700 (PDT)
-In-Reply-To: <20130906234010.72e07031@opensuse.site>
-References: <1378484333-13577-1-git-send-email-jonmccune@google.com>
-	<1378484333-13577-5-git-send-email-jonmccune@google.com>
-	<20130906234010.72e07031@opensuse.site>
-Date: Fri, 6 Sep 2013 14:10:57 -0700
-Message-ID: <CADtfRCVkvOTPiP-N0hN=w7tQs9pRdepyzvM_URr0y3NhaxuaNQ@mail.gmail.com>
-Subject: Re: [PATCH v2 4/5] Add -k,
-	--pubkey=FILE support to grub-install command
-From: Jonathan McCune <jonmccune@google.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=bcaec5186cbe847bf804e5bd792c
+	h=x-gm-message-state:from:to:cc:subject:date:message-id;
+	bh=dwwHd/ge2Tc4JvhnCS9NMNlcsU+OOtjDJnmdQi5vc+I=;
+	b=UOrkbZZAB7WbJ2g3+Fcn18b+ToTaJ34YsY0qVKDKRANnyx5y1FfCCymg9TRPqB1IUb
+	hTSEQICB55l5sSo0MDR+P3lcqmwPf9c8Rh87YKFqzHzrgFwlJazjSi8xysfDTHfxSXax
+	+E4F4s11h1kvIqp/B9SwB9acryOmzSRGPbBLTairml5JRuYY0Wit7dTDFChaiJMGMUIk
+	svlDfVMIgrPDJVr6YxNRoJqSZy5Nbp7idNLEtMYPHFVwKOtU06fBFynlHPASzJvZo0Ic
+	V0wnpHVhWf0a9fZK4+F59UHYlSqED52jsIAt23OmmhsnjLbXdU6SbS+ZnSJcObsMkyPM
+	uSvA==
+X-Gm-Message-State: ALoCoQkOXxdYVcxV5wYWIpooZnzdP8rEq3+WcwAk0+GSvBYMyk/iedpjgMNJpFy2y8190jH3fz+yqVabMk6WzxkecUJ/98WEWR3CrToOnEbb/eXjuF6uKpjKOUmfEoRjkD7TndTNI11gPPGA+ecpVMh4YkdYZIO7UrhAagdwSK64B6H58YdDDqFhgQpAiQ7mR98B0jn3bAnl2w9Sh6Wpa65T6Zff6fBT0ekNcwuQjyHj/AQ4i3s8dqI=
+X-Received: by 10.236.209.103 with SMTP id r67mr1790215yho.35.1378511968404;
+	Fri, 06 Sep 2013 16:59:28 -0700 (PDT)
+Received: from corp2gmr1-1.hot.corp.google.com
+	(corp2gmr1-1.hot.corp.google.com [172.24.189.92])
+	by gmr-mx.google.com with ESMTPS id g50si19962yhd.0.1969.12.31.16.00.00
+	(version=TLSv1.1 cipher=AES128-SHA bits=128/128);
+	Fri, 06 Sep 2013 16:59:28 -0700 (PDT)
+Received: from yinz.mtv.corp.google.com (yinz.mtv.corp.google.com
+	[172.17.81.122])
+	by corp2gmr1-1.hot.corp.google.com (Postfix) with ESMTP id 3AE8531C254; 
+	Fri,  6 Sep 2013 16:59:28 -0700 (PDT)
+Received: by yinz.mtv.corp.google.com (Postfix, from userid 184367)
+	id D5FEDC0763; Fri,  6 Sep 2013 16:59:27 -0700 (PDT)
+From: Jon McCune <jonmccune@google.com>
+To: grub-devel@gnu.org
+Subject: [PATCH v3 0/3] Add whitelisting support for load_env
+Date: Fri,  6 Sep 2013 16:59:15 -0700
+Message-Id: <1378511958-19974-1-git-send-email-jonmccune@google.com>
+X-Mailer: git-send-email 1.8.4
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2607:f8b0:4001:c03::22f
+X-Received-From: 2607:f8b0:400c:c02::24a
+Cc: Jon McCune <jonmccune@google.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -65,93 +69,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 06 Sep 2013 21:11:02 -0000
+X-List-Received-Date: Fri, 06 Sep 2013 23:59:31 -0000
 
---bcaec5186cbe847bf804e5bd792c
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+This is an iteration of the code that was discussed in the v2 patch.
+I have not yet updated the documentation to match these changes, since
+I would prefer to conclude discussion of the suitability of these
+changes first.
 
-Good points, I'll fix these and send a new version of the patch after I
-hear what folks think about the more substantial changes.
+Jon McCune (3):
+  style: indent --no-tabs --gnu-style grub-core/commands/loadenv.c
+  load_env support for whitelisting which variables are read
+  Add (multiple) -k, --pubkey=FILE support to grub-install command
 
-On Fri, Sep 6, 2013 at 12:40 PM, Andrey Borzenkov <arvidjaar@gmail.com>wrot=
-e:
+ grub-core/commands/loadenv.c | 140 +++++++++++++++++++++++++++++--------------
+ util/grub-install.in         |  19 ++++--
+ util/grub-install_header     |   6 ++
+ 3 files changed, 115 insertions(+), 50 deletions(-)
 
-> =D0=92 Fri,  6 Sep 2013 09:18:52 -0700
-> Jon McCune <jonmccune@google.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
->
->
-> > +pubkey_file_arg=3D""
-> > +if [ -e "$pubkey_file" ]; then
-> > +    pubkey_file_arg=3D"--pubkey=3D$pubkey_file"
-> > +fi
-> > +
->
-> You should return an error if file does not exist, not silently ignore
-> it.
+-- 
+1.8.4
 
-
-Will fix.
-
-
-> > +     --pubkey | -k)
-> > +         pubkey_file=3D`argument $option "$@"`;
-> grub_process_install_options_consumed=3D2 ;;
-> > +     --pubkey=3D*)
-> > +         pubkey_file=3D`echo "$option" | sed 's/--pubkey=3D//'`
-> grub_process_install_options_consumed=3D1;;
->
-> grub-mkimage supports multiple keys. This will work only for exactly
-> one.
->
->
-Will fix.
-
-Thanks,
--Jon
-
---bcaec5186cbe847bf804e5bd792c
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr">Good points, I&#39;ll fix these and send a new version of =
-the patch after I hear what folks think about the more substantial changes.=
-<br><div class=3D"gmail_extra"><br><div class=3D"gmail_quote">On Fri, Sep 6=
-, 2013 at 12:40 PM, Andrey Borzenkov <span dir=3D"ltr">&lt;<a href=3D"mailt=
-o:arvidjaar@gmail.com" target=3D"_blank">arvidjaar@gmail.com</a>&gt;</span>=
- wrote:<br>
-
-<blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1p=
-x #ccc solid;padding-left:1ex">=D0=92 Fri, =C2=A06 Sep 2013 09:18:52 -0700<=
-br>
-Jon McCune &lt;<a href=3D"mailto:jonmccune@google.com" target=3D"_blank">jo=
-nmccune@google.com</a>&gt; =D0=BF=D0=B8=D1=88=D0=B5=D1=82:<br>
-<div><br><br>
-&gt; +pubkey_file_arg=3D&quot;&quot;<br>
-&gt; +if [ -e &quot;$pubkey_file&quot; ]; then<br>
-&gt; + =C2=A0 =C2=A0pubkey_file_arg=3D&quot;--pubkey=3D$pubkey_file&quot;<b=
-r>
-&gt; +fi<br>
-&gt; +<br>
-<br>
-</div>You should return an error if file does not exist, not silently ignor=
-e<br>
-it.</blockquote><div><br></div><div>Will fix.</div><div>=C2=A0<br></div><bl=
-ockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #=
-ccc solid;padding-left:1ex"><div>
-&gt; + =C2=A0 =C2=A0 --pubkey | -k)<br>
-&gt; + =C2=A0 =C2=A0 =C2=A0 =C2=A0 pubkey_file=3D`argument $option &quot;$@=
-&quot;`; grub_process_install_options_consumed=3D2 ;;<br>
-&gt; + =C2=A0 =C2=A0 --pubkey=3D*)<br>
-&gt; + =C2=A0 =C2=A0 =C2=A0 =C2=A0 pubkey_file=3D`echo &quot;$option&quot; =
-| sed &#39;s/--pubkey=3D//&#39;` grub_process_install_options_consumed=3D1;=
-;<br>
-<br>
-</div>grub-mkimage supports multiple keys. This will work only for exactly<=
-br>
-one.<br>
-<div><br></div></blockquote><div><br></div><div>Will fix.</div><div><br></d=
-iv><div>Thanks,</div><div>-Jon</div><div><br></div></div></div></div>
-
---bcaec5186cbe847bf804e5bd792c--
 
