@@ -1,66 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VI5wU-0000rp-Vi
-	for mharc-grub-devel@gnu.org; Fri, 06 Sep 2013 19:59:59 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:54838)
+	id 1VIEuU-0003mQ-Na
+	for mharc-grub-devel@gnu.org; Sat, 07 Sep 2013 05:34:30 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:38458)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jonmccune@google.com>) id 1VI5wS-0000ov-4S
-	for grub-devel@gnu.org; Fri, 06 Sep 2013 19:59:57 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1VIEuK-0003mG-Gl
+	for grub-devel@gnu.org; Sat, 07 Sep 2013 05:34:28 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jonmccune@google.com>) id 1VI5wQ-0002lr-VW
-	for grub-devel@gnu.org; Fri, 06 Sep 2013 19:59:56 -0400
-Received: from mail-yh0-x249.google.com ([2607:f8b0:4002:c01::249]:41698)
+	(envelope-from <arvidjaar@gmail.com>) id 1VIEtt-0002L1-1S
+	for grub-devel@gnu.org; Sat, 07 Sep 2013 05:34:01 -0400
+Received: from mail-la0-x230.google.com ([2a00:1450:4010:c03::230]:55266)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jonmccune@google.com>) id 1VI5wQ-0002ln-QO
-	for grub-devel@gnu.org; Fri, 06 Sep 2013 19:59:54 -0400
-Received: by mail-yh0-f73.google.com with SMTP id z20so379482yhz.4
-	for <grub-devel@gnu.org>; Fri, 06 Sep 2013 16:59:54 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=20120113;
-	h=from:to:cc:subject:date:message-id:in-reply-to:references;
-	bh=lDTHmdF3BAoxbKZdGDoj/pZl8SoNCaXveNSrygJRP8k=;
-	b=VvS/CI2ZfCGbKqidO+1vnvOTHLJR6A+Mu7YQnvBEtQFIO3B9Vfp6U0IW8wfMVIZWT5
-	h4T+8u+q+krF+02oUAArsDczqO+4SCCDDIRxxupAgaWCyQx8GVVTwE5Z1F9vondKH9h4
-	1WVRdBfXoUJSoWhiIjVaYZbsT/2dxaFI3t4FqOmp10DKaLk50xQ5CSZY/l/Wdmk5v1cu
-	lcJ9vNHCv7Y+6Hphvo1gRg/PPNIHHkYdy1njibk4SpM65kvkqYbdmWfO/UNWnMQ+9AZa
-	SZzIV3dJl57oNrpNSDyxxihnxi7ZDAqCidlouJnTlaiC8IpfsV1oY1b0TThfceYnZqvU
-	qwxg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
-	:references;
-	bh=lDTHmdF3BAoxbKZdGDoj/pZl8SoNCaXveNSrygJRP8k=;
-	b=czf93xHrkhYTPUS+keWW1FHN1NNsSxuPY+eAg/Z72F8hsDw+zRYc1y+eYqeBIm9VXS
-	2rVM46q6p9X3rL69wG/ACC9wWjmwnN+v5ozjwBPy3VRajDbtz6w1treggN3HeqS6Am7k
-	XMkkS6i8PR4aTLsjKb12P67B8l5HFs4rCUmKUwzealixpwcyxrbj5Qk/j3NdxgNM9PJ4
-	LXwl1SECqP4yIkvRrZbzwftfIeEVlUuCcOpnJ3knvIE7OdlubRmisUFQVwnrlP4u5P6h
-	hJDJX+XSqXARQRsAETUwJT2cXM+DekJ8B35cLeekJlmW3XhgEvrmmv4ITY8HSfDrgU5j
-	fVcw==
-X-Gm-Message-State: ALoCoQnqU4neo+op1Dpj3AVsNNgYsbH6Md/feYYJVosYQN34ffNe5SIBKcL+WaXr0pnrb5ZJE31z+BuiRnFo79aFVgSCtYvQYZn9igC6GDSv1hy6mmlh2KUwhzgY9eB8/hhM4ezb1NFE5FupBcpxdXRCAQVEbVIuDYMPiujt7QnARoJH5Qy/aPbBAZti8rGBCXYm5fp132IiD9nJpKGUSjokjPVHaKxi6dw3GaeMb2KIh5hYZIdKH20=
-X-Received: by 10.236.56.70 with SMTP id l46mr1797008yhc.2.1378511994318;
-	Fri, 06 Sep 2013 16:59:54 -0700 (PDT)
-Received: from corp2gmr1-2.hot.corp.google.com
-	(corp2gmr1-2.hot.corp.google.com [172.24.189.93])
-	by gmr-mx.google.com with ESMTPS id z45si18069yha.7.1969.12.31.16.00.00
-	(version=TLSv1.1 cipher=AES128-SHA bits=128/128);
-	Fri, 06 Sep 2013 16:59:54 -0700 (PDT)
-Received: from yinz.mtv.corp.google.com (yinz.mtv.corp.google.com
-	[172.17.81.122])
-	by corp2gmr1-2.hot.corp.google.com (Postfix) with ESMTP id 128CB5A41A3; 
-	Fri,  6 Sep 2013 16:59:54 -0700 (PDT)
-Received: by yinz.mtv.corp.google.com (Postfix, from userid 184367)
-	id C6E4EC0763; Fri,  6 Sep 2013 16:59:53 -0700 (PDT)
-From: Jon McCune <jonmccune@google.com>
+	(envelope-from <arvidjaar@gmail.com>) id 1VIEts-0002K7-LI
+	for grub-devel@gnu.org; Sat, 07 Sep 2013 05:33:52 -0400
+Received: by mail-la0-f48.google.com with SMTP id er20so3525990lab.35
+	for <grub-devel@gnu.org>; Sat, 07 Sep 2013 02:33:51 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=date:from:to:subject:message-id:in-reply-to:references:mime-version
+	:content-type:content-transfer-encoding;
+	bh=Ns/5PTQzEIZwq6pA9noMeueMrXexDUWVj/hWGJoK9Fk=;
+	b=nME5k0w8Pb/oFI2sIklmZSxACeWY74g3hSVY1F8k/woHck4+ogoqExacAhf1CsbHE9
+	3uA5TCCMyBL6GnQyFPEbUMp+e8oML70KkipDDiNjbgRHjtyEdduZ5Nu9xPB1a1+IFmII
+	6KM64/nFBYoLZoN0lj9xpiI/BPBURo+p3hO/JmGgcU8Fed8guqIIPiuNSPtpFmwJJNV7
+	UsPr5b8by380Z3XWtvAqy3w4gcHwa6XonRV+ZsPVjkj+CqTDgu4E+nSq4fNjJ5CVVjKF
+	mYyv/lFQKoT4AAkq800ssxz3nTofzvnR3DbxWuu3MbDXKpO+Ubo4Fi5YRPo6CyAqoCsC
+	OjRw==
+X-Received: by 10.152.87.143 with SMTP id ay15mr6351473lab.2.1378546431283;
+	Sat, 07 Sep 2013 02:33:51 -0700 (PDT)
+Received: from opensuse.site (ppp79-139-160-84.pppoe.spdop.ru. [79.139.160.84])
+	by mx.google.com with ESMTPSA id n15sm972809laa.2.1969.12.31.16.00.00
+	(version=SSLv3 cipher=RC4-SHA bits=128/128);
+	Sat, 07 Sep 2013 02:33:50 -0700 (PDT)
+Date: Sat, 7 Sep 2013 13:33:50 +0400
+From: Andrey Borzenkov <arvidjaar@gmail.com>
 To: grub-devel@gnu.org
-Subject: [PATCH v3 3/3] Add (multiple) -k,
-	--pubkey=FILE support to grub-install command
-Date: Fri,  6 Sep 2013 16:59:18 -0700
-Message-Id: <1378511958-19974-4-git-send-email-jonmccune@google.com>
-X-Mailer: git-send-email 1.8.4
-In-Reply-To: <1378511958-19974-1-git-send-email-jonmccune@google.com>
-References: <1378511958-19974-1-git-send-email-jonmccune@google.com>
+Subject: Re: [PATCH v2 2/5] load_env support for whitelisting which
+	variables are read from an env file, even if check_signatures=enforce
+Message-ID: <20130907133350.0a9f7c5d@opensuse.site>
+In-Reply-To: <CADtfRCW-6SaxdTnC9KBBikOao1Ngspir8q7iLf3SLyGG-ZhkHw@mail.gmail.com>
+References: <1378484333-13577-1-git-send-email-jonmccune@google.com>
+	<1378484333-13577-3-git-send-email-jonmccune@google.com>
+	<20130906234845.4eb45795@opensuse.site>
+	<CADtfRCW-6SaxdTnC9KBBikOao1Ngspir8q7iLf3SLyGG-ZhkHw@mail.gmail.com>
+X-Mailer: Claws Mail 3.9.0 (GTK+ 2.24.18; x86_64-suse-linux-gnu)
+Mime-Version: 1.0
+Content-Type: text/plain; charset=KOI8-R
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2607:f8b0:4002:c01::249
-Cc: Jon McCune <jonmccune@google.com>
+X-Received-From: 2a00:1450:4010:c03::230
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -73,88 +60,124 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 06 Sep 2013 23:59:57 -0000
+X-List-Received-Date: Sat, 07 Sep 2013 09:34:29 -0000
 
-Passes along one or more public keys to the grub-mkimage invocation
+В Fri, 6 Sep 2013 14:10:01 -0700
+Jonathan McCune <jonmccune@google.com> пишет:
 
-Signed-off-by: Jon McCune <jonmccune@google.com>
----
- util/grub-install.in     | 19 +++++++++++++++----
- util/grub-install_header |  6 ++++++
- 2 files changed, 21 insertions(+), 4 deletions(-)
+> Thanks for the feedback, inline:
+> 
+> On Fri, Sep 6, 2013 at 12:48 PM, Andrey Borzenkov <arvidjaar@gmail.com>wrote:
+> 
+> > В Fri,  6 Sep 2013 09:18:50 -0700
+> > Jon McCune <jonmccune@google.com> пишет:
+> >
+> > > This works by adding an open_envblk_file_untrusted() method that bypasses
+> > > signature checking, but only if the invocation of load_env includes a
+> > > whitelist of one or more environment variables that are to be read from
+> > the
+> > > file.
+> >
+> > What is the use case? load_env is called exactly once at the beginning
+> > of configfile processing. At this point file still has valid signature
+> > assuming grub-editenv (or some other tool) computed one. When do you
+> > need to load environment more than once?
+> >
+> 
+> I agree that the default grub.cfg behaves such as you describe, but
+> consider a configuration where the signing key is not available during
+> every boot cycle.  E.g., it is password-protected by a password that I
+> know, but that other users of the machine do not know.  Let's assume it's a
+> server in a physically secure location so that, e.g., booting from a CD or
+> USB drive is not a viable attack.  Let us also assume that the attacker may
+> gain root privileges in the OS at some point after the bootloader
+> configuration is completed and the signing key is secured.
+> 
+> Now suppose I want to enable "savedefault" functionality, so that users can
+> control which of several installed OSes, kernels, kernel configurations,
+> ... to boot.  I don't care which configuration boots, or which one is the
+> default, but I want to make sure the machine only boots known
+> configurations.
+> 
 
-diff --git a/util/grub-install.in b/util/grub-install.in
-index 1816bb1..034cf10 100644
---- a/util/grub-install.in
-+++ b/util/grub-install.in
-@@ -650,10 +650,21 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
-     *) imgext=img ;;
- esac
- 
-+pubkey_file_arg=""
-+if [ x"$pubkey_file_list" != x ]; then
-+    for file in $pubkey_file_list; do
-+      if [ ! -e "$file" ]; then
-+        gettext_printf "Public key file %s not found.\n" "${file}" 1>&2
-+        exit 1
-+      fi
-+      pubkey_file_arg="$pubkey_file_arg --pubkey=$file"
-+    done
-+fi
-+
- if [ x"$config_opt_file" = x ]; then
--    "$grub_mkimage" -d "${source_directory}" -O "${mkimage_target}" --output="${grubdir}/${grub_modinfo_target_cpu}-$grub_modinfo_platform/core.${imgext}" --prefix="${prefix_drive}${relative_grubdir}" $grub_decompression_module $modules || exit 1
-+    "$grub_mkimage" $pubkey_file_arg -d "${source_directory}" -O "${mkimage_target}" --output="${grubdir}/${grub_modinfo_target_cpu}-$grub_modinfo_platform/core.${imgext}" --prefix="${prefix_drive}${relative_grubdir}" $grub_decompression_module $modules || exit 1
- else
--    "$grub_mkimage" -c "${config_opt_file}" -d "${source_directory}" -O "${mkimage_target}" --output="${grubdir}/${grub_modinfo_target_cpu}-$grub_modinfo_platform/core.${imgext}" --prefix="${prefix_drive}${relative_grubdir}" $grub_decompression_module $modules || exit 1
-+    "$grub_mkimage" -c "${config_opt_file}" $pubkey_file_arg -d "${source_directory}" -O "${mkimage_target}" --output="${grubdir}/${grub_modinfo_target_cpu}-$grub_modinfo_platform/core.${imgext}" --prefix="${prefix_drive}${relative_grubdir}" $grub_decompression_module $modules || exit 1
- fi
- 
- # Backward-compatibility kludges
-@@ -664,9 +675,9 @@ elif [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = "i386-ieee1275" ]
- elif [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = "i386-efi" ] || [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = "x86_64-efi" ]; then
- 
-     if [ x"$config_opt_file" = x ]; then
--	"$grub_mkimage" -d "${source_directory}" -O "${mkimage_target}" --output="${grubdir}/${grub_modinfo_target_cpu}-$grub_modinfo_platform/grub.efi" --prefix="" $grub_decompression_module $modules || exit 1
-+	"$grub_mkimage" $pubkey_file_arg -d "${source_directory}" -O "${mkimage_target}" --output="${grubdir}/${grub_modinfo_target_cpu}-$grub_modinfo_platform/grub.efi" --prefix="" $grub_decompression_module $modules || exit 1
-     else
--	"$grub_mkimage" -c "${config_opt_file}" -d "${source_directory}" -O "${mkimage_target}" --output="${grubdir}/${grub_modinfo_target_cpu}-$grub_modinfo_platform/grub.efi" --prefix="" $grub_decompression_module $modules || exit 1
-+	"$grub_mkimage" -c "${config_opt_file}" $pubkey_file_arg -d "${source_directory}" -O "${mkimage_target}" --output="${grubdir}/${grub_modinfo_target_cpu}-$grub_modinfo_platform/grub.efi" --prefix="" $grub_decompression_module $modules || exit 1
-     fi
- fi
- 
-diff --git a/util/grub-install_header b/util/grub-install_header
-index cf7fa9d..5ea27d6 100644
---- a/util/grub-install_header
-+++ b/util/grub-install_header
-@@ -156,6 +156,7 @@ grub_print_install_files_help () {
-     dir_msg="$(gettext_printf "use images and modules under DIR [default=%s/<platform>]" "${libdir}/@PACKAGE@")"
-     print_option_help "-d, --directory=$(gettext "DIR")" "$dir_msg"
-     print_option_help  "--grub-mkimage=$(gettext "FILE")" "$(gettext "use FILE as grub-mkimage")"
-+    print_option_help  "-k, --pubkey=$(gettext "FILE")" "$(gettext "embed FILE as public key for signature checking")"
-     print_option_help "-v, --version" "$(gettext "print the version information and exit")"
- }
- 
-@@ -168,6 +169,7 @@ grub_decompression_module=""
- compressor=""
- compressor_opts=""
- source_directory=""
-+pubkey_file_list=""
- 
- argument () {
-   opt=$1
-@@ -245,6 +247,10 @@ grub_process_install_options () {
- 	    grub_mkimage=`argument $option "$@"`; grub_process_install_options_consumed=2 ;;
-         --grub-mkimage=*)
- 	    grub_mkimage=`echo "$option" | sed 's/--grub-mkimage=//'`;grub_process_install_options_consumed=1 ;;
-+	--pubkey | -k)
-+	    pubkey_file_list=`echo -n "$pubkey_file_list "; argument $option "$@"`; grub_process_install_options_consumed=2;;
-+	--pubkey=*)
-+	    pubkey_file_list=`echo -n "$pubkey_file_list "; echo "$option" | sed 's/--pubkey=//'` grub_process_install_options_consumed=1;;
-         --modules)
- 	    modules=`argument $option "$@"`; grub_process_install_options_consumed=2;;
-         --modules=*)
--- 
-1.8.4
+So just use another environment block for untrusted variables, that's
+all. I do not see why any change in sources is required.
+
+Now if you could come up with solution that maintains compatibility
+with existing grub.cfg, that would be valid reason. But right now
+grub.cfg must be changed anyway at which point just save untrusted
+variables separately from trusted. 
+
+> If I attempt such a configuration today, with check_signatures=enforce, it
+> becomes impossible to save_env any kind of default (or next_entry, or
+> boot_once) variable.  I might try to cope with this by writing my (signed)
+> grub.cfg to temporarily disable check_signatures:
+> 
+> set check_signatures=no
+> save_env next_entry boot_once prev_next_entry
+> set check_signatures=yes
+> 
+> Unfortunately, the grubenv file has now changed.  If it was previously
+> signed, that signature is no longer valid.  Thus, in order to load in any
+> environment variables (on the next reboot), I again have to disable
+> check_signatures.
+> 
+> set check_signatures=no
+> load_env
+> set check_signatures=yes
+> 
+> In the default commodity grub.cfg, where load_env is called exactly once at
+> the top, I agree that this is not an especially serious limitation
+> (although changing, e.g., root or prefix could lead to availability
+> problems, but an attacker who can modify grubenv (i.e., they're root) can
+> already cause availability problems).
+> 
+> However, this opens up an attack for any more complex configurations:  I
+> have no idea what variables an attacker may have written into the grubenv
+> file during the previous boot.  Thus, after an untrusted load_env, I must
+> write the remainder of my grub.cfg not to depend on any pre-existing
+> variables that may now be attacker-controlled.  An untrusted load_env is
+> essentially a barrier across which any already-set environment variables
+> have to be discarded.  There's no way to securely save and restore them
+> across the untrusted load_env (as an attacker might guess the "saved_foo"
+> name or simply read it out of the .cfg file).
+> 
+> This "barrier" unnecessarily constrains the author of grub.cfg, and
+> negatively impacts more complex configurations.  Consider, e.g., using
+> multiple different signing keys to cover different configuration files that
+> are sourced by a primary configuration file, each of which may have their
+> own associated grubenv file.  Such a configuration cannot be created
+> securely with today's load_env and save_env.  My patch is intended to
+> remedy situations such as this.
+> 
+> Perhaps it is desirable to eliminate the changes to load_env and save_env
+> that control whether the PUBKEY filter is active, and simply add the
+> ability to specify that only certain variables will be set based on the
+> arguments to a load_env command?  This corresponds to the existing
+> functionality of save_env.  This would require an idiom in grub.cfg that
+> calls to save_env and load_env (if a previous save_env could have possibly
+> modified the relevant grubenv file) are wrapped in explicit disabling of
+> signature checking:
+> 
+> check_signatures=no
+> save_env foo bar baz
+> check_signatures=enforce
+> 
+> ...
+> 
+> set check_signatures=no
+> load_env foo bar baz
+> set check_signatures=enforce
+> 
+> However, without my modifications (or something else offering equivalent
+> functionality) to load_env, I don't see a way for it to be possible to
+> securely load only selected configuration settings from more than one
+> untrusted environment file.
+> 
+> I hope this is clear, and I'm certainly open to alternatives if there's a
+> simpler approach available.
+> 
+> Thanks,
+> -Jon
 
 
