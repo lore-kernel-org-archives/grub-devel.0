@@ -1,41 +1,61 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VLwu7-0008OK-3t
-	for mharc-grub-devel@gnu.org; Tue, 17 Sep 2013 11:09:27 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:34257)
+	id 1VLz11-0000Fw-OH
+	for mharc-grub-devel@gnu.org; Tue, 17 Sep 2013 13:24:43 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:52605)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mail@jan-reiss.de>) id 1VLg95-0002Im-8G
-	for grub-devel@gnu.org; Mon, 16 Sep 2013 17:15:55 -0400
+	(envelope-from <j.e.vasquez.v@gmail.com>) id 1VLz0y-0000AI-J5
+	for grub-devel@gnu.org; Tue, 17 Sep 2013 13:24:41 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <mail@jan-reiss.de>) id 1VLg8x-0001bp-2C
-	for grub-devel@gnu.org; Mon, 16 Sep 2013 17:15:47 -0400
-Received: from mx01.busymouse.de ([83.246.107.204]:54352)
+	(envelope-from <j.e.vasquez.v@gmail.com>) id 1VLz0x-00059W-Fx
+	for grub-devel@gnu.org; Tue, 17 Sep 2013 13:24:40 -0400
+Received: from mail-ve0-x22a.google.com ([2607:f8b0:400c:c01::22a]:57608)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mail@jan-reiss.de>) id 1VLg8w-0001ba-Qs
-	for grub-devel@gnu.org; Mon, 16 Sep 2013 17:15:38 -0400
-Received: from [83.246.107.112] (helo=SRV112.busymouse.de)
-	by mx01.busymouse.de stage1 with esmtpsa (Exim MailCleaner) 
-	id 1VLg8u-0007qk-Do for <grub-devel@gnu.org> 
-	from <mail@jan-reiss.de>; Mon, 16 Sep 2013 23:15:36 +0200
-Received: from [10.8.0.6] (85.214.235.23) by owa.busymouse.de (83.246.107.112)
-	with Microsoft SMTP Server (TLS) id 14.2.247.3;
-	Mon, 16 Sep 2013 23:16:11 +0200
-X-MailCleaner-SPF: none
-Message-ID: <523774F1.2050203@jan-reiss.de>
-Date: Mon, 16 Sep 2013 23:15:29 +0200
-From: Jan Reiss <mail@jan-reiss.de>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20130804 Thunderbird/17.0.8
+	(envelope-from <j.e.vasquez.v@gmail.com>) id 1VLz0x-00059J-Ba
+	for grub-devel@gnu.org; Tue, 17 Sep 2013 13:24:39 -0400
+Received: by mail-ve0-f170.google.com with SMTP id c14so4688372vea.1
+	for <grub-devel@gnu.org>; Tue, 17 Sep 2013 10:24:38 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type; bh=Y/asEtzbNFc1Dq8PNJ9jfCxpHITUiX599N42LcNP3Cg=;
+	b=09UN3xQwBl7fAYypkhd4C7ud7e+ePafMqYzQDdjBa4GUqeAZd4EYwxlu4kvVDpJG2p
+	ZY5Fnrf3dOltG7IL1V9wUrETgG66yQUbDXhwWdCl0NpKAQ8fJRAWi8mLydGLoaUVKrdd
+	UOTfoUR/xNngECtTkprtpa+wunpy8NKAfuiRCO9ZwUovsTIK1fUjXKSUQ7hON336XFIQ
+	hR3KqN5XomUpAKiNypFMqEuqE1nO9Aj7+s2y0miZWRZCryJBz24ml3PvSnQP9RGOHdkO
+	AH11L3kE9iepSkP7fc33VQ+5o4mOnSZmCJTcQX1vGGKWi3qyCP7/OZMjzdAqw3E/cgZ2
+	5Ofg==
 MIME-Version: 1.0
-To: <grub-devel@gnu.org>
-Subject: grub as option rom
-X-Enigmail-Version: 1.5.2
-Content-Type: text/plain; charset="ISO-8859-1"
-Content-Transfer-Encoding: 7bit
-X-Originating-IP: [85.214.235.23]
-X-EXCLAIMER-MD-CONFIG: f48db94a-1a25-4260-9150-52be1c9e1871
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 83.246.107.204
-X-Mailman-Approved-At: Tue, 17 Sep 2013 11:09:25 -0400
+X-Received: by 10.58.220.162 with SMTP id px2mr160667vec.53.1379438678415;
+	Tue, 17 Sep 2013 10:24:38 -0700 (PDT)
+Received: by 10.220.185.138 with HTTP; Tue, 17 Sep 2013 10:24:38 -0700 (PDT)
+In-Reply-To: <51F524DE.4040903@volny.cz>
+References: <CALUrRGf91+tjCd99Vo=900=7JStbEaOqmGsF7babf-C_f3=zvg@mail.gmail.com>
+	<1351547244.2511.11.camel@king.jenpiliny.cz>
+	<CALUrRGd9Z8B+xka5-9b5bpLMEf7ymYyUHb13=wqGw681hzbFYA@mail.gmail.com>
+	<1351628069.2535.33.camel@king.jenpiliny.cz>
+	<CALUrRGcU=ou9DnYMcaxnHjWLGgxMHBBPZbFhwiTut8-4mFeEjQ@mail.gmail.com>
+	<51E00C7F.6080700@gmail.com> <51E45E19.6080401@volny.cz>
+	<51E59E32.4080608@volny.cz> <51E59EFE.6080301@volny.cz>
+	<51E81366.10804@volny.cz>
+	<CALUrRGcBdVTyi6Ppo2sOsE8kCAVCNiHNABqrS5SewBqr6uTBBg@mail.gmail.com>
+	<51EB078D.3070303@volny.cz>
+	<CALUrRGeeL2VCjZW+oPBjA3KKzoBHp2LKNpm55rxOU-y2tfDG4Q@mail.gmail.com>
+	<51EBFE3F.2020509@volny.cz>
+	<CALUrRGfOaz=kOjmshpWqr3PJwFcrB5aB37Ewa426RtbsgjrOgw@mail.gmail.com>
+	<754db81ef5b348866aa9285809d3889d@mail.volny.cz>
+	<51F2960A.6030805@volny.cz>
+	<CALUrRGfQ4LEuSRGmotvT6odFwy7nh+WkDXjSDzFmPEtqJWjYJA@mail.gmail.com>
+	<51F2AE5E.5070700@gmail.com>
+	<CALUrRGchN_chd5L_A0BVHyZ7e3LJ0gv7tqry0q8yFeKffZVyDQ@mail.gmail.com>
+	<51F522F1.1030507@volny.cz> <51F524DE.4040903@volny.cz>
+Date: Tue, 17 Sep 2013 11:24:38 -0600
+Message-ID: <CALUrRGeS7zMGhz6A_SRrv0YLo5gvwoaPZngoKGn69Puu5a6kbw@mail.gmail.com>
+Subject: Re: [grub-devel] loongson-2f mini-pc (fuloong) elf image generation.
+From: Javier Vasquez <j.e.vasquez.v@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2607:f8b0:400c:c01::22a
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -48,40 +68,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 16 Sep 2013 21:15:55 -0000
+X-List-Received-Date: Tue, 17 Sep 2013 17:24:41 -0000
 
+Finally I got the HW setup, but I'm not capturing anything, :-(
 
------BEGIN PGP SIGNED MESSAGE-----
-Hash: SHA1
+See, I had to acquire a serial to usb cable adpater, given the laptop
+with serial interface no longer works.  It's kind of under a short or
+something, ever since I tried to hook the serial ports.  It just
+doesn't start anymore...
 
-Hi there,
+Any ways, I got the serial to usb cable, and the male to female
+adapter (2 female interfaces), and hooked everything.
 
-as more and more mainboards become dual bios compatible and are
-flashable online via flashrom.
-i thought it might be a good idea if grub could be compiled as option
-rom to be included into the standard bios firmware.
-Does anyone have an idea how to achive this, i found plop as a
-bootmanager which is capable to be installed as option rom,  so i
-thought maybe grub is able to do this too?
+As root on the 2nd computer:
 
-Best Regards from GER,
-JR
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2.0.17 (GNU/Linux)
+# stty -F /dev/ttyUSB0 9600 -echo
+# cat /dev/ttyUSB0 > ttyUSB0.txt
 
-iQIcBAEBAgAGBQJSN3TxAAoJELCQ8YnvhKnRd6YQAJycD2w6m38FgcT3XuMamVxp
-3ByqbkZoyN9+Hyt5aSTwwPPk+kVt2hytCTvoSWXwpCEbuTeoHKEoTroZB/9+TJRC
-DFT3OwUYBHh62c1CQ5n1V3DIbJl2fp0J58ycmhYjoJUZtTR/V5sNUFNe/W7zlRER
-RQNIb1KvHPovaaXT3j6eK+CwsqLtHljXXE10Jm3J01TSDspAkOxItiMo58wrAIq1
-eKoQ1Sp3wInEN6c2MpghKflrD072QdRXnS66EUrG92XDUDGD0lk506gu82QtJ6Lm
-6PckrShJ/PVf1o1f3p8IPDcThDVQtYegPK7mHKtriW+7qIXsWqka+Bx24mqeTMLY
-z1McUk+QxAUgJPmQFz0d9GqVpPg7Q0y9I0J3J9yWF9YcGjbxe26ALfh/p22mGGn5
-Jivzjp1IbqriXAq5JQf8WZSAQpJt160TpElUOCkovD5njsE0FeViv7BA+0gV6Gst
-axRTmFNbWEu9NmMaaK16oXBuohzZrxe4ydnLKn08uVpVeHfe94l5ElHz9dihcMJX
-Fcok3ItCPBfPi0UZqX7Pvc8QMACEkQnUqP51sH8FoN/KrM59v9xdZ4zkBuEvx+Kw
-zo/zip79Xqk+YWZqZ/Q1YzTojJFa2mwtplzFPomw3BJ/XxGbUAKnFCWULwO90vk5
-ycw8qfIU4qO66B+zxeLX
-=SizY
------END PGP SIGNATURE-----
+But it's not capturing a thing (tail -f ttyUSB0.txt doesn't show a thing).
 
+On the mini-pc monitor, I see a lot of debug messages printed on
+screen.  Would it be that the "serial" stuff on the grub side is not
+working either?
+
+I do have in grub.cfg:
+
+serial
+terminal_output console serial
+debug=all
+insmod ohci
+insmod ehci
+ls
+
+Anything missing?
+
+Thanks,
+
+Javier.
 
