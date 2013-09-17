@@ -1,44 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VM0vq-0001mJ-8Q
-	for mharc-grub-devel@gnu.org; Tue, 17 Sep 2013 15:27:30 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:50445)
+	id 1VM1xR-0004rK-HP
+	for mharc-grub-devel@gnu.org; Tue, 17 Sep 2013 16:33:13 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:35926)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VM0vf-0001iv-TV
-	for grub-devel@gnu.org; Tue, 17 Sep 2013 15:27:28 -0400
+	(envelope-from <j.e.vasquez.v@gmail.com>) id 1VM1xP-0004py-L6
+	for grub-devel@gnu.org; Tue, 17 Sep 2013 16:33:12 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VM0vX-00033C-Gg
-	for grub-devel@gnu.org; Tue, 17 Sep 2013 15:27:19 -0400
-Received: from mail-ee0-x232.google.com ([2a00:1450:4013:c00::232]:60269)
+	(envelope-from <j.e.vasquez.v@gmail.com>) id 1VM1xO-0006at-LZ
+	for grub-devel@gnu.org; Tue, 17 Sep 2013 16:33:11 -0400
+Received: from mail-vc0-x233.google.com ([2607:f8b0:400c:c03::233]:55583)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VM0vX-00030j-9q
-	for grub-devel@gnu.org; Tue, 17 Sep 2013 15:27:11 -0400
-Received: by mail-ee0-f50.google.com with SMTP id d51so2939170eek.23
-	for <grub-devel@gnu.org>; Tue, 17 Sep 2013 12:27:10 -0700 (PDT)
+	(envelope-from <j.e.vasquez.v@gmail.com>) id 1VM1xO-0006ak-IG
+	for grub-devel@gnu.org; Tue, 17 Sep 2013 16:33:10 -0400
+Received: by mail-vc0-f179.google.com with SMTP id ht10so4621399vcb.10
+	for <grub-devel@gnu.org>; Tue, 17 Sep 2013 13:33:10 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=/8GEBmQNtjkURo8nJHr5G641NX81/bFqpZArEg+QmVM=;
-	b=hP6XTdCCt5luVzDd1ON6zLOGAenOmmn8AgZcSaPsrZZofvF92bq/W5v0X2B8lluDxE
-	WIoxI2NC2GoQ584tAx2WH1uxc11FjDjeLGu78hNGxTXt8XeLxRIfk2ScxNenLBmxqfsd
-	uOXC+SztN8/wzWQJPMBUptDgjTf9SWEtCacNr2GQ/n4wSuwfyF6omNHUTsidmmjhKx7q
-	4PD7PpMnZhRyj9nd7qyhqbOvZK3poE3rn3p/UnkM/nsn9xg/BqE+2KcccstAQjuteoIi
-	mWWBCsuNxDPZVocG+709RZ8vztRDd2CGHc4RI/pWNunDuDOrAlmo0kJK5meidCmduSL/
-	S/7g==
-X-Received: by 10.14.204.195 with SMTP id h43mr2907238eeo.111.1379446030082;
-	Tue, 17 Sep 2013 12:27:10 -0700 (PDT)
-Received: from [192.168.1.113] (31-249.1-85.cust.bluewin.ch. [85.1.249.31])
-	by mx.google.com with ESMTPSA id b45sm53607836eef.4.1969.12.31.16.00.00
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Tue, 17 Sep 2013 12:27:09 -0700 (PDT)
-Message-ID: <5238AD0C.60608@gmail.com>
-Date: Tue, 17 Sep 2013 21:27:08 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20130821 Icedove/17.0.8
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	bh=W8PI1gGe9tNgwo4KiyLpW4Zm1/i6DzMYPihvFPMmrJE=;
+	b=t4CvO4rPMYwD8tjs+u9xMo6z1youSz2WgeWWoNQ8xD+iGSFrMw7nxcVfoi+O+iEjy8
+	Q6EVWGB79GYksn88QAyMTbsH1YOePBzVjFF4VdrcA8PD51k3XxCBZgiXmBNgy13GhIQM
+	qlSQCqKL+QxE+2rBX3shfaCXOxL1SWGcRZ/9sJQ/12Tgq+6b/qC7YsZTcLPeIcdywOGu
+	UaoesZEZK7IwHfQjzYa+YQddpQGDpykFwni9mGVm/1HH01sZrofWhitat2DCvY8RXr02
+	zaxnxH5svUk9HOmTbw1+bZQ8QQYG1V5MQSFH9IPfJsDI53qQFchqiJtWeRMKyJOlxofS
+	crcQ==
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [grub-devel] loongson-2f mini-pc (fuloong) elf image generation.
+X-Received: by 10.220.182.69 with SMTP id cb5mr1815992vcb.41.1379449990153;
+	Tue, 17 Sep 2013 13:33:10 -0700 (PDT)
+Received: by 10.220.185.138 with HTTP; Tue, 17 Sep 2013 13:33:10 -0700 (PDT)
+In-Reply-To: <5238AD0C.60608@gmail.com>
 References: <CALUrRGf91+tjCd99Vo=900=7JStbEaOqmGsF7babf-C_f3=zvg@mail.gmail.com>
 	<1351628069.2535.33.camel@king.jenpiliny.cz>
 	<CALUrRGcU=ou9DnYMcaxnHjWLGgxMHBBPZbFhwiTut8-4mFeEjQ@mail.gmail.com>
@@ -57,14 +47,17 @@ References: <CALUrRGf91+tjCd99Vo=900=7JStbEaOqmGsF7babf-C_f3=zvg@mail.gmail.com>
 	<CALUrRGchN_chd5L_A0BVHyZ7e3LJ0gv7tqry0q8yFeKffZVyDQ@mail.gmail.com>
 	<51F522F1.1030507@volny.cz> <51F524DE.4040903@volny.cz>
 	<CALUrRGeS7zMGhz6A_SRrv0YLo5gvwoaPZngoKGn69Puu5a6kbw@mail.gmail.com>
-In-Reply-To: <CALUrRGeS7zMGhz6A_SRrv0YLo5gvwoaPZngoKGn69Puu5a6kbw@mail.gmail.com>
-X-Enigmail-Version: 1.5.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="----enig2PEMCXTNRVJQBKBTRSXDW"
+	<5238AD0C.60608@gmail.com>
+Date: Tue, 17 Sep 2013 14:33:10 -0600
+Message-ID: <CALUrRGeduz4CEZmCq-oQRVp=u+6uRNP2UqZOQuVjxLe0FKWG=A@mail.gmail.com>
+Subject: Re: [grub-devel] loongson-2f mini-pc (fuloong) elf image generation.
+From: Javier Vasquez <j.e.vasquez.v@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4013:c00::232
+X-Received-From: 2607:f8b0:400c:c03::233
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -77,32 +70,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 17 Sep 2013 19:27:28 -0000
+X-List-Received-Date: Tue, 17 Sep 2013 20:33:12 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
-------enig2PEMCXTNRVJQBKBTRSXDW
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+On Tue, Sep 17, 2013 at 1:27 PM, Vladimir '=CF=86-coder/phcoder' Serbinenko
+<phcoder@gmail.com> wrote:
+> On 17.09.2013 19:24, Javier Vasquez wrote:
+>> # stty -F /dev/ttyUSB0 9600 -echo
+>> # cat /dev/ttyUSB0 > ttyUSB0.txt
+> It's 115200 not 9600
 
-On 17.09.2013 19:24, Javier Vasquez wrote:
-> # stty -F /dev/ttyUSB0 9600 -echo
-> # cat /dev/ttyUSB0 > ttyUSB0.txt
-It's 115200 not 9600
+My mistake, the adapter is not a null modem.
+
+It'll take me more time then, :-(
 
 
-------enig2PEMCXTNRVJQBKBTRSXDW
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.14 (GNU/Linux)
-Comment: Using GnuPG with Icedove - http://www.enigmail.net/
-
-iF4EAREKAAYFAlI4rQwACgkQNak7dOguQglK/QEAubPno9VPxlrrRu1rJe1eH8a4
-VnHINYvQBHQoN++mIUoBALgxup1to4Wr1M0roOkUw+C85nvHL/1cX/uUsOwrc5jc
-=AyrG
------END PGP SIGNATURE-----
-
-------enig2PEMCXTNRVJQBKBTRSXDW--
+--=20
+Javier.
 
