@@ -1,36 +1,32 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VM1xR-0004rK-HP
-	for mharc-grub-devel@gnu.org; Tue, 17 Sep 2013 16:33:13 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:35926)
+	id 1VM2Xx-0006Pa-Eh
+	for mharc-grub-devel@gnu.org; Tue, 17 Sep 2013 17:10:57 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:42248)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <j.e.vasquez.v@gmail.com>) id 1VM1xP-0004py-L6
-	for grub-devel@gnu.org; Tue, 17 Sep 2013 16:33:12 -0400
+	(envelope-from <starous@volny.cz>) id 1VM2Xn-0006Ja-OR
+	for grub-devel@gnu.org; Tue, 17 Sep 2013 17:10:56 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <j.e.vasquez.v@gmail.com>) id 1VM1xO-0006at-LZ
-	for grub-devel@gnu.org; Tue, 17 Sep 2013 16:33:11 -0400
-Received: from mail-vc0-x233.google.com ([2607:f8b0:400c:c03::233]:55583)
+	(envelope-from <starous@volny.cz>) id 1VM2Xf-0000Wt-AN
+	for grub-devel@gnu.org; Tue, 17 Sep 2013 17:10:47 -0400
+Received: from smtp.volny.cz ([2001:4de8:71c:62::33]:34433)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <j.e.vasquez.v@gmail.com>) id 1VM1xO-0006ak-IG
-	for grub-devel@gnu.org; Tue, 17 Sep 2013 16:33:10 -0400
-Received: by mail-vc0-f179.google.com with SMTP id ht10so4621399vcb.10
-	for <grub-devel@gnu.org>; Tue, 17 Sep 2013 13:33:10 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	bh=W8PI1gGe9tNgwo4KiyLpW4Zm1/i6DzMYPihvFPMmrJE=;
-	b=t4CvO4rPMYwD8tjs+u9xMo6z1youSz2WgeWWoNQ8xD+iGSFrMw7nxcVfoi+O+iEjy8
-	Q6EVWGB79GYksn88QAyMTbsH1YOePBzVjFF4VdrcA8PD51k3XxCBZgiXmBNgy13GhIQM
-	qlSQCqKL+QxE+2rBX3shfaCXOxL1SWGcRZ/9sJQ/12Tgq+6b/qC7YsZTcLPeIcdywOGu
-	UaoesZEZK7IwHfQjzYa+YQddpQGDpykFwni9mGVm/1HH01sZrofWhitat2DCvY8RXr02
-	zaxnxH5svUk9HOmTbw1+bZQ8QQYG1V5MQSFH9IPfJsDI53qQFchqiJtWeRMKyJOlxofS
-	crcQ==
+	(envelope-from <starous@volny.cz>) id 1VM2Xe-0000Wh-UR
+	for grub-devel@gnu.org; Tue, 17 Sep 2013 17:10:39 -0400
+Received: from [192.168.6.11] (unknown [193.86.90.90])
+	(using TLSv1 with cipher DHE-RSA-CAMELLIA256-SHA (256/256 bits))
+	(No client certificate requested)
+	(Authenticated sender: starous@volny.cz)
+	by smtp.volny.cz (Postfix) with ESMTPSA id 9E6B8260886
+	for <grub-devel@gnu.org>; Tue, 17 Sep 2013 23:10:35 +0200 (CEST)
+Message-ID: <5238C54A.7090600@volny.cz>
+Date: Tue, 17 Sep 2013 23:10:34 +0200
+From: =?windows-1252?Q?Ale=9A_Nesrsta?= <starous@volny.cz>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:17.0) Gecko/20130806 Thunderbird/17.0.8
 MIME-Version: 1.0
-X-Received: by 10.220.182.69 with SMTP id cb5mr1815992vcb.41.1379449990153;
-	Tue, 17 Sep 2013 13:33:10 -0700 (PDT)
-Received: by 10.220.185.138 with HTTP; Tue, 17 Sep 2013 13:33:10 -0700 (PDT)
-In-Reply-To: <5238AD0C.60608@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [grub-devel] loongson-2f mini-pc (fuloong) elf image generation.
 References: <CALUrRGf91+tjCd99Vo=900=7JStbEaOqmGsF7babf-C_f3=zvg@mail.gmail.com>
-	<1351628069.2535.33.camel@king.jenpiliny.cz>
 	<CALUrRGcU=ou9DnYMcaxnHjWLGgxMHBBPZbFhwiTut8-4mFeEjQ@mail.gmail.com>
 	<51E00C7F.6080700@gmail.com> <51E45E19.6080401@volny.cz>
 	<51E59E32.4080608@volny.cz> <51E59EFE.6080301@volny.cz>
@@ -47,17 +43,13 @@ References: <CALUrRGf91+tjCd99Vo=900=7JStbEaOqmGsF7babf-C_f3=zvg@mail.gmail.com>
 	<CALUrRGchN_chd5L_A0BVHyZ7e3LJ0gv7tqry0q8yFeKffZVyDQ@mail.gmail.com>
 	<51F522F1.1030507@volny.cz> <51F524DE.4040903@volny.cz>
 	<CALUrRGeS7zMGhz6A_SRrv0YLo5gvwoaPZngoKGn69Puu5a6kbw@mail.gmail.com>
-	<5238AD0C.60608@gmail.com>
-Date: Tue, 17 Sep 2013 14:33:10 -0600
-Message-ID: <CALUrRGeduz4CEZmCq-oQRVp=u+6uRNP2UqZOQuVjxLe0FKWG=A@mail.gmail.com>
-Subject: Re: [grub-devel] loongson-2f mini-pc (fuloong) elf image generation.
-From: Javier Vasquez <j.e.vasquez.v@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+	<CALUrRGcV+M5qYAE24KtyNnm_O5KEcyHnd-L_b3H5vU_YL_mYwg@mail.gmail.com>
+In-Reply-To: <CALUrRGcV+M5qYAE24KtyNnm_O5KEcyHnd-L_b3H5vU_YL_mYwg@mail.gmail.com>
+Content-Type: text/plain; charset=windows-1252; format=flowed
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2607:f8b0:400c:c03::233
+X-Received-From: 2001:4de8:71c:62::33
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -70,20 +62,53 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 17 Sep 2013 20:33:12 -0000
+X-List-Received-Date: Tue, 17 Sep 2013 21:10:56 -0000
 
-On Tue, Sep 17, 2013 at 1:27 PM, Vladimir '=CF=86-coder/phcoder' Serbinenko
-<phcoder@gmail.com> wrote:
-> On 17.09.2013 19:24, Javier Vasquez wrote:
 >> # stty -F /dev/ttyUSB0 9600 -echo
 >> # cat /dev/ttyUSB0 > ttyUSB0.txt
-> It's 115200 not 9600
 
-My mistake, the adapter is not a null modem.
+It was 9600 usually, but probably it should be 112500 now, as Vladimir 
+wrote.
+If you want, you can ensure some speed on GRUB side by parameter -s ,e.g.:
+serial -s 112500
 
-It'll take me more time then, :-(
+
+>> serial
+>> terminal_output console serial
+>> debug=all
+>> insmod ohci
+>> insmod ehci
+>> ls
+> I didn't get anything captured, sorry...  But with the serial setup,
+> grub seems to freeze on:
+>
+> disk/pata.c:274:  status=0x50, error=0x0, sectors=0x0
+> kern/disk.c:326:  Closing `ata0'.
+
+Something changed in GRUB in the meantime, so try this for current trunk 
+code:
+
+serial
+terminal_output console serial
+debug=all
+nativedisk
+ls
 
 
---=20
-Javier.
+ > My mistake, the adapter is not a null modem.
+
+At least these pins must be connected by null-modem cable:
+3 - 2
+2 - 3
+5 - 5
+This is valid for "classic" 9pin PC connectors on both sides of cable. 
+You can check the cable by ohmmeter if it is correct.
+
+
+Additionally:
+There exist some important USB related patches which are not included in 
+trunk yet - see the history of mail list and search for posts from me 
+and Melki Christian some weeks ago.
+
+BR, Ales
 
