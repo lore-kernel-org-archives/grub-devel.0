@@ -1,57 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VMGGR-0006Ks-Sz
-	for mharc-grub-devel@gnu.org; Wed, 18 Sep 2013 07:49:47 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:39988)
+	id 1VMOmC-0005ZE-Ea
+	for mharc-grub-devel@gnu.org; Wed, 18 Sep 2013 16:55:08 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:60921)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VMGGP-0006KR-Bc
-	for grub-devel@gnu.org; Wed, 18 Sep 2013 07:49:46 -0400
+	(envelope-from <beanhams@gmail.com>) id 1VMNaO-0000ul-6m
+	for grub-devel@gnu.org; Wed, 18 Sep 2013 15:38:58 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VMGGL-0003Xj-NG
-	for grub-devel@gnu.org; Wed, 18 Sep 2013 07:49:45 -0400
-Received: from mail-we0-x22f.google.com ([2a00:1450:400c:c03::22f]:38336)
+	(envelope-from <beanhams@gmail.com>) id 1VMNaI-0003rS-5C
+	for grub-devel@gnu.org; Wed, 18 Sep 2013 15:38:52 -0400
+Received: from mail-lb0-f174.google.com ([209.85.217.174]:38219)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VMGGL-0003Xb-FS
-	for grub-devel@gnu.org; Wed, 18 Sep 2013 07:49:41 -0400
-Received: by mail-we0-f175.google.com with SMTP id q59so6276346wes.20
-	for <grub-devel@gnu.org>; Wed, 18 Sep 2013 04:49:40 -0700 (PDT)
+	(envelope-from <beanhams@gmail.com>) id 1VMNaH-0003qy-UD
+	for grub-devel@gnu.org; Wed, 18 Sep 2013 15:38:46 -0400
+Received: by mail-lb0-f174.google.com with SMTP id w6so7031325lbh.33
+	for <grub-devel@gnu.org>; Wed, 18 Sep 2013 12:38:29 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=jrwLQY5/aPpTu3qphWsI6/JrnpZh6mCITaizrra0mhU=;
-	b=x3gk50992ATwE9PN6BEVFNuR3meiWXYT/Pxfs9X+rMqgasH8hwAsn9WI6lgPsZpoht
-	QTvkOVITqi4lDzRRECS6UltpyBZFVFzW2y7bpbgYdKhEp9Zq4B3GTUdXFuA57LGpUnnN
-	4V8Q692kalb2u58Vio5JyvET9Q4lqayBUv2WFDzmudtjtaygeM5PwMWLjY/SL9pC0wXm
-	Nk8iUVg5m+RtmCtS9MQHWZ3pIgqbNOtfxnYtVeEyIdSReitXSZF+yVbatddoPkktGYMw
-	aLEFEK0IxGQL8hLvx+S524H0TEoMmgo9TiKM4HoCZu5MdZWr92mhnud4bTceXZ7Wtk0v
-	GSyA==
-X-Received: by 10.194.75.165 with SMTP id d5mr31194654wjw.18.1379504980551;
-	Wed, 18 Sep 2013 04:49:40 -0700 (PDT)
-Received: from ?IPv6:2001:67c:10ec:3ec2:8000::1c14?
-	([2001:67c:10ec:3ec2:8000::1c14]) by mx.google.com with ESMTPSA id
-	dq11sm11089574wid.3.1969.12.31.16.00.00
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Wed, 18 Sep 2013 04:49:39 -0700 (PDT)
-Message-ID: <52399352.2020705@gmail.com>
-Date: Wed, 18 Sep 2013 13:49:38 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20130821 Icedove/17.0.8
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	bh=CIUoJOD6b8wFXXwhH2qKsgms2xq+5281SKc4chlrSXo=;
+	b=AV5j2Af25mbuwKBN0PvaBZdes07HRgZDc0EbutIGMhL0F8eJaVsSjBuSfl7O7NrvXC
+	ubyGex7rKHpQtjiAzEhX0LK3ibPwrTcrjZ6fU1kjOisu5N662RKQwOiSkz/iEf7bvhf6
+	X59O9x8NrldqhbOAb+ok9kCrNCwwMCMG2/KTWqEYwHVDkErfbZYj8pvx9K0nJ2nEuHpg
+	FtPN9/9j/7n8TtgYH4/h87+DDqwwgp6M2cra+n2LOK1VPmgDlw+2LHKi9JYV0EohPpxc
+	2leC5ezs8y/8GQGGH63bGUurRs6AgCA/POksnW634lk807B86ubZn7zFQH4AoXxxj7RV
+	bmbA==
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: GRUB2 on OpenBSD 5.3-amd64: linking problem
-References: <201308091537.37473.Ilya_Bakulin@genua.de>
-	<52150FC5.3040109@gmail.com> <52165590.4050207@gmail.com>
-	<201308231126.22583.Ilya_Bakulin@genua.de>
-	<52172BDA.4030409@gmail.com> <5220D779.9040106@cpan.org>
-In-Reply-To: <5220D779.9040106@cpan.org>
-X-Enigmail-Version: 1.5.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="----enig2BUPJIHCUFPRWBFIKXJWE"
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:400c:c03::22f
+X-Received: by 10.112.167.230 with SMTP id zr6mr3019027lbb.35.1379533108921;
+	Wed, 18 Sep 2013 12:38:28 -0700 (PDT)
+Received: by 10.114.175.41 with HTTP; Wed, 18 Sep 2013 12:38:28 -0700 (PDT)
+Date: Wed, 18 Sep 2013 15:38:28 -0400
+Message-ID: <CAOs8Z2rQSRRjZOFsvDEpar8G=OAs_uEbiJO4-z4KBRWvHwmWxA@mail.gmail.com>
+Subject: trusted grub2
+From: Samuel Branham <beanhams@gmail.com>
+To: grub-devel@gnu.org
+Content-Type: multipart/alternative; boundary=001a11c342ece9ca7504e6ad94fd
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 209.85.217.174
+X-Mailman-Approved-At: Wed, 18 Sep 2013 16:55:06 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -64,36 +49,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 18 Sep 2013 11:49:46 -0000
+X-List-Received-Date: Wed, 18 Sep 2013 19:38:58 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
-------enig2BUPJIHCUFPRWBFIKXJWE
-Content-Type: text/plain; charset=UTF-8
+--001a11c342ece9ca7504e6ad94fd
+Content-Type: text/plain; charset=ISO-8859-1
+
+I have been thinking of how to modify grub2 to check some files and then
+set PCRs.
+
+My current stumbling block is the directory system. The next problem is the
+amazing build (Makefile) system.
+
+Can some one explain these to me?   Yes I have seen reference to
+autoconfig, autogen yac, ...
+
+I have acopy of grub2.
+
+Thanks
+
+Sam
+
+--001a11c342ece9ca7504e6ad94fd
+Content-Type: text/html; charset=ISO-8859-1
 Content-Transfer-Encoding: quoted-printable
 
-On 30.08.2013 19:33, Douglas Ray wrote:
->=20
-> calomel.org asserts that, as of OpenBSD 5.1, all their random devices
-> use the arc4 library;  /dev/urandom now gives as good as /dev/arandom.
-This is good enough. We are not crypto society which goes into security
-holes in other software. Also impact of bad random is minor in GRUB
-case. If X is considered the right to get random on given OS then it's ok=
-=2E
+<div dir=3D"ltr"><div><div><br>I have been thinking of how to modify grub2 =
+to check some files and then set PCRs.<br><br>My current stumbling block is=
+ the directory system. The next problem is the amazing build (Makefile) sys=
+tem.<br>
+<br>Can some one explain these to me?=A0=A0 Yes I have seen reference to au=
+toconfig, autogen yac, ...<br><br></div><div>I have acopy of grub2. <br></d=
+iv><div><br></div>Thanks<br><br></div>Sam<br></div>
 
-
-------enig2BUPJIHCUFPRWBFIKXJWE
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.14 (GNU/Linux)
-Comment: Using GnuPG with Icedove - http://www.enigmail.net/
-
-iF4EAREKAAYFAlI5k1IACgkQNak7dOguQglF2AD9Hom+Cyzdizn8gX/oMu6X5jHl
-sP37ATGqOux/SrMO/FIA/1BB6z23UzBsn3nG3ezr+3e+95EvBAybFrnqKpJenopu
-=KP/t
------END PGP SIGNATURE-----
-
-------enig2BUPJIHCUFPRWBFIKXJWE--
+--001a11c342ece9ca7504e6ad94fd--
 
