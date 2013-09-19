@@ -1,56 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VMbEG-0008Ra-2a
-	for mharc-grub-devel@gnu.org; Thu, 19 Sep 2013 06:12:56 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:48766)
+	id 1VMiVS-00012r-Fm
+	for mharc-grub-devel@gnu.org; Thu, 19 Sep 2013 13:59:10 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:60322)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VMbE6-0008Qx-UF
-	for grub-devel@gnu.org; Thu, 19 Sep 2013 06:12:54 -0400
+	(envelope-from <phcoder@gmail.com>) id 1VMiVM-00012D-AL
+	for grub-devel@gnu.org; Thu, 19 Sep 2013 13:59:09 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VMbDz-0005dr-K6
-	for grub-devel@gnu.org; Thu, 19 Sep 2013 06:12:46 -0400
-Received: from mail-lb0-f172.google.com ([209.85.217.172]:57121)
+	(envelope-from <phcoder@gmail.com>) id 1VMiVG-0003py-U2
+	for grub-devel@gnu.org; Thu, 19 Sep 2013 13:59:04 -0400
+Received: from mail-ea0-x22a.google.com ([2a00:1450:4013:c01::22a]:38649)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VMbDz-0005dh-D4
-	for grub-devel@gnu.org; Thu, 19 Sep 2013 06:12:39 -0400
-Received: by mail-lb0-f172.google.com with SMTP id x18so7787075lbi.3
-	for <grub-devel@gnu.org>; Thu, 19 Sep 2013 03:12:23 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1VMiVG-0003ps-M0
+	for grub-devel@gnu.org; Thu, 19 Sep 2013 13:58:58 -0400
+Received: by mail-ea0-f170.google.com with SMTP id h14so4355246eak.29
+	for <grub-devel@gnu.org>; Thu, 19 Sep 2013 10:58:57 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:subject:message-id:in-reply-to:references:mime-version
-	:content-type:content-transfer-encoding;
-	bh=tl/w+0TG3924ir2nnu4EK2GYxa3MLsrLZWpVxkMDKBM=;
-	b=QLVUEK7dZfjHNVJurrBxfy5aPNAPb7YJmPRPNKJDg+dLZ/I42b5TlKVEMQ4jsp7K3U
-	8U+X4LapCEgYmiBv7t5dy3hKC3jbOwf94gJMdKoONvZYYc+QuzGXlcwM+6XLW9RrFY1q
-	+me5ZUqi4OOLW4S1W2UEqM6SQBMcgFG3rgU7x0YLXTNkPYKzg1tKRMMCE2oaftQpnrSs
-	KYxjHo+jMzSgU6WRv0zO61KpOW3OAh2U8k27q0lbSQtUO7AmpqNPmbgvpbF3D2T1m2vK
-	uSdrbISzLrZRqH8HxW9mS8vQ1vQ+4IksD8LJSXZekIInHjan5sspwi5TDZKTpqqTbN3g
-	JX4Q==
-X-Received: by 10.152.4.6 with SMTP id g6mr38346lag.50.1379585543385;
-	Thu, 19 Sep 2013 03:12:23 -0700 (PDT)
-Received: from opensuse.site (ppp91-76-143-238.pppoe.mtu-net.ru.
-	[91.76.143.238])
-	by mx.google.com with ESMTPSA id m13sm3546810lbo.11.1969.12.31.16.00.00
-	(version=SSLv3 cipher=RC4-SHA bits=128/128);
-	Thu, 19 Sep 2013 03:12:23 -0700 (PDT)
-Date: Thu, 19 Sep 2013 14:12:22 +0400
-From: Andrey Borzenkov <arvidjaar@gmail.com>
-To: grub-devel@gnu.org
-Subject: Re: [PATCH v2 2/5] load_env support for whitelisting which
-	variables are read from an env file, even if check_signatures=enforce
-Message-ID: <20130919141222.3c8ad589@opensuse.site>
-In-Reply-To: <CADtfRCW2Ae2Gh3=AP9dtf1YR=C2aHtZzYT0NjQ-Bci2dSve-mQ@mail.gmail.com>
-References: <1378484333-13577-1-git-send-email-jonmccune@google.com>
-	<1378484333-13577-3-git-send-email-jonmccune@google.com>
-	<20130906234845.4eb45795@opensuse.site>
-	<CADtfRCW-6SaxdTnC9KBBikOao1Ngspir8q7iLf3SLyGG-ZhkHw@mail.gmail.com>
-	<20130907133350.0a9f7c5d@opensuse.site>
-	<CADtfRCW2Ae2Gh3=AP9dtf1YR=C2aHtZzYT0NjQ-Bci2dSve-mQ@mail.gmail.com>
-X-Mailer: Claws Mail 3.9.0 (GTK+ 2.24.18; x86_64-suse-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=KOI8-R
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-	[fuzzy]
-X-Received-From: 209.85.217.172
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type;
+	bh=ZZMyx+MHkKtWrqyAmzipEV4wNZSGR17BtDmf+/VR5nU=;
+	b=NAFDTZAtJC/bfxO6I1icQbsUGtOFQaEcFGRLHTN/h5fqlMFb9kDQ/lVi2QThpw0BjV
+	rkCW27/6di3AQKGtr81dNiUuH3lGDBcOlpO0W1tAt3Ni94AM6iK3fo6iFSrRA71HzBBp
+	cS3/U7wB5TYSoL1C7H2uhgtPxTQ/VEy26TUJNNFbKD3A2vOnQp75H25woB5sk9QODa/K
+	WSDrg/Jmr6FX5wkhJF0d4SLIMxOEMV2eNCB1VTOul2Dl3ebFaRSSj5GOPowuuxppDeX+
+	eqG6MF66Xtm796+OWXdete6B6qisNUFQ98grdxAo8UlXcMrPeBif4hfRDooB9zcAzWHO
+	fUVQ==
+X-Received: by 10.15.108.202 with SMTP id cd50mr3662428eeb.68.1379613537588;
+	Thu, 19 Sep 2013 10:58:57 -0700 (PDT)
+Received: from [192.168.1.113] (31-249.1-85.cust.bluewin.ch. [85.1.249.31])
+	by mx.google.com with ESMTPSA id i1sm13153973eeg.0.1969.12.31.16.00.00
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Thu, 19 Sep 2013 10:58:56 -0700 (PDT)
+Message-ID: <523B3B53.9030204@gmail.com>
+Date: Thu, 19 Sep 2013 19:58:43 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:17.0) Gecko/20130821 Icedove/17.0.8
+MIME-Version: 1.0
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: grub as option rom
+References: <523774F1.2050203@jan-reiss.de>
+In-Reply-To: <523774F1.2050203@jan-reiss.de>
+X-Enigmail-Version: 1.5.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="----enig2QJWPAIJBASLSWJMPEFTG"
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4013:c01::22a
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,22 +60,55 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 19 Sep 2013 10:12:54 -0000
+X-List-Received-Date: Thu, 19 Sep 2013 17:59:09 -0000
 
-В Mon, 9 Sep 2013 08:34:10 -0700
-Jonathan McCune <jonmccune@google.com> пишет:
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+------enig2QJWPAIJBASLSWJMPEFTG
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-> 
-> > Now if you could come up with solution that maintains compatibility
-> > with existing grub.cfg, that would be valid reason. But right now
-> > grub.cfg must be changed anyway at which point just save untrusted
-> > variables separately from trusted.
-> >
-> >
-> I don't think my changes break compatibility with anybody's existing
-> grub.cfg.  Can you be more specific?
-> 
+On 16.09.2013 23:15, Jan Reiss wrote:
+>=20
+> Hi there,
+>=20
+> as more and more mainboards become dual bios compatible and are
+> flashable online via flashrom.
+> i thought it might be a good idea if grub could be compiled as option
+> rom to be included into the standard bios firmware.
+> Does anyone have an idea how to achive this, i found plop as a
+> bootmanager which is capable to be installed as option rom,  so i
+> thought maybe grub is able to do this too?
+>
+This was attempted by Robert Milan in the past. While this does work,
+option roms are very limited in size (typically few KiBs for non-VGA
+option roms) which limits usefullness a lot
+You can hwever use GRUB as coreboot payload.
 
-Currently grub.cfg loads all variables from environment block. Your
-change would require changing it to load only whitelisted variables.
+> Best Regards from GER,
+> JR
+>=20
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>=20
+
+
+
+------enig2QJWPAIJBASLSWJMPEFTG
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.14 (GNU/Linux)
+Comment: Using GnuPG with Icedove - http://www.enigmail.net/
+
+iF4EAREKAAYFAlI7O2AACgkQNak7dOguQgnQDAD9FEmxfJk/WQZ1Bf2TP3T4EtwP
+90Q1X6xVxj4oANYM4+kA/RdH4xI91y1EdwcQrREC2Mx8O0TzmpT2FUaeOh1AxgV+
+=+leJ
+-----END PGP SIGNATURE-----
+
+------enig2QJWPAIJBASLSWJMPEFTG--
 
