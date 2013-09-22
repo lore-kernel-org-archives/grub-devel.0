@@ -1,48 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VNmFX-0008WM-HQ
-	for mharc-grub-devel@gnu.org; Sun, 22 Sep 2013 12:11:07 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:42042)
+	id 1VNmPg-0004j2-Hu
+	for mharc-grub-devel@gnu.org; Sun, 22 Sep 2013 12:21:36 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:56045)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jstkf2012@126.com>) id 1VNdtk-0007Sj-OM
-	for grub-devel@gnu.org; Sun, 22 Sep 2013 03:16:12 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1VNmPV-0004hi-SS
+	for grub-devel@gnu.org; Sun, 22 Sep 2013 12:21:34 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jstkf2012@126.com>) id 1VNdtd-0001Za-7d
-	for grub-devel@gnu.org; Sun, 22 Sep 2013 03:16:04 -0400
-Received: from m15-114.126.com ([220.181.15.114]:45036)
+	(envelope-from <arvidjaar@gmail.com>) id 1VNmPN-0004TZ-El
+	for grub-devel@gnu.org; Sun, 22 Sep 2013 12:21:25 -0400
+Received: from mail-la0-x236.google.com ([2a00:1450:4010:c03::236]:58894)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jstkf2012@126.com>) id 1VNdta-0001YR-CP
-	for grub-devel@gnu.org; Sun, 22 Sep 2013 03:15:57 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
-	s=s110527; h=Received:Date:From:To:Subject:Mime-Version:
-	Message-ID:Content-Type; bh=NVIce4U7nGQCZw54nF9fSYMkXPlC7DFtXh4s
-	U2Z+HOA=; b=S56FIxBb9Fh1iTpSTs0VG00H8A3sx2rGmEuoVFZxnqAeU1zQev11
-	LlEAIVn6jERWz/z4XbCDQraHqU2sIjlSDlu5jYUQza/JMfYfUUNhVBmEHQDpaTi5
-	QH+xddPJqugV2e6XQ2Y4rZSxmXj/yBs3eohsaSrYa3I1MmPgpv7i+ps=
-Received: from TANGKEFENG (unknown [58.240.74.243])
-	by smtp7 (Coremail) with SMTP id DsmowEDpH2AcmT5SbbHKDQ--.80S2;
-	Sun, 22 Sep 2013 15:15:42 +0800 (CST)
-X-Coremail-DSSMTP: 58.240.74.243
-Date: Sun, 22 Sep 2013 15:14:37 +0800
-From: "jstkf2012@126.com" <jstkf2012@126.com>
-To: grub-devel <grub-devel@gnu.org>
-Subject: grub2 as coreboot's payload need serial port debug
-X-Priority: 3
-X-GUID: 3806F9C7-BD1D-41DE-855A-FBA48828E343
-X-Has-Attach: no
-X-Mailer: Foxmail 7, 1, 2, 36[cn]
-Mime-Version: 1.0
-Message-ID: <523E9883.2000604@126.com>
-Content-Type: multipart/alternative;
-	boundary="----=_001_NextPart852846765650_=----"
-X-CM-TRANSID: DsmowEDpH2AcmT5SbbHKDQ--.80S2
-X-Coremail-Antispam: 1Uf129KBjvdXoW7JF4rZrW3tw18WF4kKF1Dtrb_yoW3urb_u3
-	sYkFnrJ34UXr1UtwnrJFyDJrn3AFWUXFy5Jw1UJas8A34kAay8XF4kXrnavry5JrWDtr98
-	Zr1UZFnrGr1UJjkaLaAFLSUrUUUUUb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IU1OB_UUUUUU==
-X-CM-SenderInfo: pmvwywasqrjqqrswhudrp/1tbiWAag7E3ATd0DOQAAs1
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
-X-Received-From: 220.181.15.114
-X-Mailman-Approved-At: Sun, 22 Sep 2013 12:11:06 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1VNmPN-0004TS-6Z
+	for grub-devel@gnu.org; Sun, 22 Sep 2013 12:21:17 -0400
+Received: by mail-la0-f54.google.com with SMTP id ea20so1807257lab.13
+	for <grub-devel@gnu.org>; Sun, 22 Sep 2013 09:21:15 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=from:to:subject:date:message-id;
+	bh=rcIAf91zWZtBnKLuxK7ZVEUyZZmINMJ8IqMKQ3Hmp4k=;
+	b=qHT36D4l8BqL3L2O4tV3qhSACu0klS2MqaQ0S+bxRa0L0hPnC7UypnXVgNNPIS5Rzx
+	qJ59FmIrH1/O53j1FwPgK2dB7FCp7BkjXDVz4rQpkHOIvnz8Ikwep1qIUh0wBZYrJuZt
+	M4tRqVifAl8Haf4o+oCHYz9Ne2u+op1oIyahGFBnDlo+wmUw3YEzA8gamskTNL+TdAqV
+	9rEKV/V+Bp7QE//5RcFlFB1VSIEm/+dugkTVu8I+J+HGA+XLdTnV3IllTWbORYz2/yWY
+	IYZc4b8ZIcVaup99HAR++kd+VMj9GpSckwzcjY/GwEsl1TGZxcLUGUf1A72KvUDqeoEl
+	IdWw==
+X-Received: by 10.152.228.130 with SMTP id si2mr1360917lac.32.1379866875184;
+	Sun, 22 Sep 2013 09:21:15 -0700 (PDT)
+Received: from localhost.localdomain (ppp91-76-150-246.pppoe.mtu-net.ru.
+	[91.76.150.246])
+	by mx.google.com with ESMTPSA id yl7sm10260087lbb.0.1969.12.31.16.00.00
+	(version=TLSv1.2 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Sun, 22 Sep 2013 09:21:14 -0700 (PDT)
+From: Andrey Borzenkov <arvidjaar@gmail.com>
+To: grub-devel@gnu.org
+Subject: [PATCH] LVM UUID grub-probe fix and documentation update
+Date: Sun, 22 Sep 2013 20:21:08 +0400
+Message-Id: <1379866868-15811-1-git-send-email-arvidjaar@gmail.com>
+X-Mailer: git-send-email 1.8.1.4
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4010:c03::236
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -55,96 +51,67 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 22 Sep 2013 07:16:12 -0000
+X-List-Received-Date: Sun, 22 Sep 2013 16:21:34 -0000
 
-This is a multi-part message in MIME format.
-
-------=_001_NextPart852846765650_=----
-Content-Type: text/plain;
-	charset="GB2312"
-Content-Transfer-Encoding: base64
-
-RGVhciBNYWlsbGlzdCwNCkkgYW0gYSBiaW9zIGVuZ2luZWVyIGZyb20gQnlvc29mdC4NCkkgaGF2
-ZSAzIHF1ZXN0aW9ucyBhYm91dCAiZ3J1YjIgYXMgY29yZWJvb3QncyBwYXlsb2FkIi4NCigxKS5o
-b3cgY2FuIEkgZW5hYmxlIHNlcmlhbCBwb3J0IGR1cmluZyBwb3N0Pw0KbCBhZGQgZm9sbG93aW5n
-IGluIGdydWIuY2ZnICxidXQgaXQgc2VlbXMgZG9lc24ndCBtYWtlIHNlbnNlLg0KLy8+Pj4+Pj4+
-Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pg0KIyBFbmFibGUgc2Vy
-aWFsIGNvbnNvbGUNCnNlcmlhbCAtLXNwZWVkPTExNTIwMCAtLXVuaXQ9MCAtLXdvcmQ9OCAtLXBh
-cml0eT1ubyAtLXN0b3A9MQ0KdGVybWluYWxfaW5wdXQgLS1hcHBlbmQgc2VyaWFsDQp0ZXJtaW5h
-bF9vdXRwdXQgLS1hcHBlbmQgc2VyaWFsDQovLzw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8
-PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PA0KdGhlIGxvZyBzaG93cyB0aGUgc2VyaWFsIGRlYnVn
-IG1lc3NhZ2UgaW4gY29yZWJvb3QgcGhyYXNlLGJ1dCB0aGVyZSdzIG5vDQptZXNzYWdlIGFib3V0
-IHRoZSBwYXlsb2FkOmdydWIyIC4NCigyKS5VU0IgJiBQUzIgZGV2aWNlIGNhbid0IGJlIHVzZWQg
-dW5kZXIgR1JVQiBzaGVsbA0KSSBjYW4gYm9vdCB0byBHUlVCIFNIRUxMIHVuZGVyIFFFTVUgZW11
-bGF0aW9uLGJ1dCB0aGUgdXNiICYgcHMyIEtleUJvcmFkDQpjYW4ndCBiZSB1c2VkLg0KRG8gSSBu
-ZWVkIHRvIGFkZCBzb21ldGhpbmcgdG8gc3VwcG9ydCB0aGlzPw0KDQpUaGFua3MsDQpUYW5rVGFu
-Zw==
-
-------=_001_NextPart852846765650_=----
-Content-Type: text/html;
-	charset="GB2312"
-Content-Transfer-Encoding: quoted-printable
-
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
-<HTML><HEAD>
-<META content=3D"text/html; charset=3Dgb2312" http-equiv=3DContent-Type>
-<META name=3DGENERATOR content=3D"MSHTML 8.00.6001.19394"><LINK rel=3Dstyl=
-esheet=20
-href=3D"Body{}">
-<STYLE>BLOCKQUOTE {
-	MARGIN-TOP: 0px; MARGIN-BOTTOM: 0px; MARGIN-LEFT: 2em
-}
-OL {
-	MARGIN-TOP: 0px; MARGIN-BOTTOM: 0px
-}
-UL {
-	MARGIN-TOP: 0px; MARGIN-BOTTOM: 0px
-}
-P {
-	MARGIN-TOP: 0px; MARGIN-BOTTOM: 0px
-}
-</STYLE>
-</HEAD>
-<BODY>
-<DIV id=3Diframe_8589934817 class=3Diframe_content mailid=3D"8589934817"=20
-name=3D"iframe_8589934817" headOnly=3D"0">
-<DIV class=3DFoxDIV_20130922151406117>
-<DIV=20
-style=3D"BORDER-RIGHT-WIDTH: 0px; BORDER-TOP-WIDTH: 0px; BORDER-BOTTOM-WID=
-TH: 0px; BORDER-LEFT-WIDTH: 0px"=20
-foxmail_class=3D"mail_content_body">
-<DIV>Dear Maillist,</DIV>
-<DIV>I am a bios engineer from Byosoft.</DIV>
-<DIV>I have 3 questions about "grub2 as coreboot's payload".</DIV>
-<DIV>(1).how can I enable serial port during post?</DIV>
-<DIV>l add following in grub.cfg ,but it seems doesn't make sense.</DIV>
-<DIV>//&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt=
-;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&=
-gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;</DIV>
-<DIV># Enable serial console</DIV>
-<DIV>serial --speed=3D115200 --unit=3D0 --word=3D8 --parity=3Dno --stop=3D=
-1</DIV>
-<DIV>terminal_input --append serial</DIV>
-<DIV>terminal_output --append serial</DIV>
-<DIV>//&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt=
-;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&=
-lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt=
-;</DIV>
-<DIV>the log shows the serial debug message in coreboot phrase,but there's=
-=20
-no</DIV>
-<DIV>message about the payload:grub2 .</DIV>
-<DIV>(2).USB &amp; PS2 device can't be used under GRUB shell</DIV>
-<DIV>I can boot to GRUB SHELL under QEMU emulation,but the usb &amp; ps2=20
-KeyBorad</DIV>
-<DIV>can't be used.</DIV>
-<DIV>Do I need to add something to support this?</DIV>
-<DIV>&nbsp;</DIV>
-<DIV>Thanks,</DIV>
-<DIV>TankTang</DIV>
-<DIV>&nbsp;</DIV></DIV></DIV></DIV></BODY></HTML>
-
-------=_001_NextPart852846765650_=------
+1. Update documentation to mention it. Also fix docs (lv => lvm).
+2. Fix grub-probe -t abstraction not returning anything for LVM - as it now
+   prefers LVM UUID based devices, also check for correct name.
 
 
+Signed-off-by: Andrey Borzenkov <arvidjaar@gmail.com>
+
+---
+ docs/grub.texi    | 8 +++++---
+ util/grub-probe.c | 3 ++-
+ 2 files changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/docs/grub.texi b/docs/grub.texi
+index 894b97f..574f602 100644
+--- a/docs/grub.texi
++++ b/docs/grub.texi
+@@ -2484,7 +2484,7 @@ by a digit, like @samp{fd0}, or @samp{cd}.
+ AHCI, PATA (ata), crypto, USB use the name of driver followed by a number.
+ Memdisk and host are limited to one disk and so it's refered just by driver
+ name.
+-RAID (md), ofdisk (ieee1275 and nand), LVM (lv), LDM and arcdisk (arc) use
++RAID (md), ofdisk (ieee1275 and nand), LVM (lvm), LDM and arcdisk (arc) use
+ intrinsic name of disk prefixed by driver name. Additionally just ``nand''
+ refers to the disk aliased as ``nand''.
+ Conflicts are solved by suffixing a number if necessarry.
+@@ -2493,7 +2493,8 @@ Loopback uses whatever name specified to @command{loopback} command.
+ Hostdisk uses names specified in device.map as long as it's of the form
+ [fhc]d[0-9]* or hostdisk/<OS DEVICE>.
+ For crypto and RAID (md) additionally you can use the syntax
+-<driver name>uuid/<uuid>.
++<driver name>uuid/<uuid>.  For LVM additionally you can use the syntax
++lvmid/<volume-group-uuid>/<volume-uuid>.
+ 
+ @example
+ (fd0)
+@@ -2505,7 +2506,8 @@ For crypto and RAID (md) additionally you can use the syntax
+ (usb0)
+ (cryptouuid/123456789abcdef0123456789abcdef0)
+ (mduuid/123456789abcdef0123456789abcdef0)
+-(lv/system-root)
++(lvm/system-root)
++(lvmid/F1ikgD-2RES-306G-il9M-7iwa-4NKW-EbV1NV/eLGuCQ-L4Ka-XUgR-sjtJ-ffch-bajr-fCNfz5)
+ (md/myraid)
+ (md/0)
+ (ieee1275/disk2)
+diff --git a/util/grub-probe.c b/util/grub-probe.c
+index a46f0b1..0978e0a 100644
+--- a/util/grub-probe.c
++++ b/util/grub-probe.c
+@@ -292,7 +292,8 @@ probe_abstraction (grub_disk_t disk)
+     }
+ 
+   if (disk->dev->id == GRUB_DISK_DEVICE_DISKFILTER_ID
+-      && grub_memcmp (disk->name, "lvm/", sizeof ("lvm/") - 1) == 0)
++      && (grub_memcmp (disk->name, "lvm/", sizeof ("lvm/") - 1) == 0 ||
++	  grub_memcmp (disk->name, "lvmid/", sizeof ("lvmid/") - 1) == 0))
+     printf ("lvm ");
+ 
+   if (disk->dev->id == GRUB_DISK_DEVICE_DISKFILTER_ID
+-- 
+tg: (4ae2625..) u/lvm-uuid (depends on: master)
 
