@@ -1,56 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VOBLm-0004Z9-TT
-	for mharc-grub-devel@gnu.org; Mon, 23 Sep 2013 14:59:14 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:46443)
+	id 1VOBlG-0001LF-Kz
+	for mharc-grub-devel@gnu.org; Mon, 23 Sep 2013 15:25:34 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:51532)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <rsb@berentweb.com>) id 1VOBLf-0004Xb-Mu
-	for grub-devel@gnu.org; Mon, 23 Sep 2013 14:59:13 -0400
+	(envelope-from <me@massimo-maggi.eu>) id 1VOBlA-0001H1-0D
+	for grub-devel@gnu.org; Mon, 23 Sep 2013 15:25:32 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <rsb@berentweb.com>) id 1VOBLZ-00045K-TR
-	for grub-devel@gnu.org; Mon, 23 Sep 2013 14:59:07 -0400
-Received: from mail-qe0-x22b.google.com ([2607:f8b0:400d:c02::22b]:38714)
+	(envelope-from <me@massimo-maggi.eu>) id 1VOBl4-0003xW-WA
+	for grub-devel@gnu.org; Mon, 23 Sep 2013 15:25:27 -0400
+Received: from mmserver.massimo-maggi.eu ([94.23.66.90]:56711)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <rsb@berentweb.com>) id 1VOBLZ-000454-Oj
-	for grub-devel@gnu.org; Mon, 23 Sep 2013 14:59:01 -0400
-Received: by mail-qe0-f43.google.com with SMTP id gh4so2471349qeb.30
-	for <grub-devel@gnu.org>; Mon, 23 Sep 2013 11:59:01 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=berentweb.com; s=google;
-	h=mime-version:reply-to:sender:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	bh=pDmdLdp7QOkMp7DtKooCpmHCsRQiqm6o4C1Jrvezgw4=;
-	b=hcwhsQNNTzNE3fX7/6NnRazq3trSDp1kYZexjlYxRHKvjPVDmpTqZTv/kF5iIs/yzi
-	dqg2dVO+rcootGuBmrw2jqzFNqSttdqPevkhkEVogE+2jpdVceEpHfUkb3nkzU4CQH6/
-	6ba+HSUmyLNCh9m6q+Qau7QtvkWhlrAR4B89Y=
+	(envelope-from <me@massimo-maggi.eu>) id 1VOBl4-0003wl-NX
+	for grub-devel@gnu.org; Mon, 23 Sep 2013 15:25:22 -0400
+Received: from mail-ve0-x234.google.com (mail-ve0-x234.google.com
+	[IPv6:2607:f8b0:400c:c01::234])
+	by mmserver.massimo-maggi.eu (Postfix) with ESMTPSA id 173903C0
+	for <grub-devel@gnu.org>; Mon, 23 Sep 2013 21:25:13 +0200 (CEST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=massimo-maggi.eu;
+	s=mmserver; t=1379964314;
+	bh=G5H6mYZhtI1Uppj7tkUgUecDmBfvHxUR8/phii4FMvM=;
+	h=In-Reply-To:References:From:Date:Subject:To;
+	b=Ae1yzNMYdunBJx91mwIT8CKfgP+2OCKldB9aujN4f8ikjMcqdUkP+VkdiosaTiH8N
+	k6AshK/zeSeql+rzX4Q9YbnpmXj682zx8/HCh5RESp+Nm2yBZrGczxmoJwNDDSadd5
+	JQKInkpXYCu1F4gsSki/FIxEyzk5UWS1aveWZJMM=
+Received: by mail-ve0-f180.google.com with SMTP id jz11so2598996veb.25
+	for <grub-devel@gnu.org>; Mon, 23 Sep 2013 12:25:12 -0700 (PDT)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:reply-to:sender:date:message-id
-	:subject:from:to:content-type:content-transfer-encoding;
-	bh=pDmdLdp7QOkMp7DtKooCpmHCsRQiqm6o4C1Jrvezgw4=;
-	b=gNyTdHKK/sYAm3hoPacOFg/FUqic5kegBP7mWNLo53+HSzc0ynZNCtWFZXOOUv+JqP
-	89iy98YqP3zbvAqz3/Sn8y5JUEh0y3+ODuyqy6nbhwfh/QNfESyFqsfUlOKql+wcw5tT
-	Ge175YG5Pn5mOW1rUayJtv85zw0TA1eW7/gerIlxlhuw4RP93/kzFH9XCtpPph48q0YY
-	biYT7ANMJlCGWvCCRWilOgtKqUGYn3hEJpCs8l8N657huSn9KI1Qjw/JHPtmpDhQ1tKZ
-	vhDzUq4eTL40qVIGQUZtSbEgmGvoKXjRTPlLJ041L64o5UZ6UUad+bxvfzy+N47/+I5N
-	bqkg==
-X-Gm-Message-State: ALoCoQmgxV513cW9Ne+YEmIuQTUtLY60TmcZjfLfZUM+FKtUgRaq30nqnPV7GTLozt/SjphyFQ/a
+	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
+	:content-type;
+	bh=2FiTFTIj85DWByjXaLVVH1beXkKcnrAeR66MTi08bEs=;
+	b=hlj6WSJ5bSf8sOHQ/EsHs9M7m8z9QOPapOheJbhudT2lk3lmZs9Y4AW9a7R1sIkQ0Z
+	bII8NgN6WtwcEBd5vsXiygXolEKlEpRH5SkOcMFMMuxlvOK6vdTrNQBUfzIKR64h04Iq
+	IUSREcYKiKtYWIZPPoOV/fVzYi7KEGx9uR9v3dT8kOrpu7w0YxWYZ5JOFRInBYPfZvJ7
+	xyyNlSLFXI1mPMKEKDMuCTBnZxtPS4nFVINc7AcymsaJE6T8os3o0kR7knXUsz5Srla5
+	ghja7vuSTU1eMVKDprWZH4cHWzCSEfy1SszXdUVa0dEnM7+E2UaLXLx6a080uUn7RRRO
+	3VCQ==
+X-Received: by 10.220.76.201 with SMTP id d9mr178615vck.49.1379964312684; Mon,
+	23 Sep 2013 12:25:12 -0700 (PDT)
 MIME-Version: 1.0
-X-Received: by 10.229.191.7 with SMTP id dk7mr32230305qcb.4.1379962741003;
-	Mon, 23 Sep 2013 11:59:01 -0700 (PDT)
-Sender: rsb@berentweb.com
-Received: by 10.224.206.130 with HTTP; Mon, 23 Sep 2013 11:59:00 -0700 (PDT)
-X-Originating-IP: [83.66.202.198]
-Date: Mon, 23 Sep 2013 21:59:00 +0300
-X-Google-Sender-Auth: tJwEZIRIK0AusVNrFpASbU-Fm7U
-Message-ID: <CAPSTsksxvxjfjRNAKRzuEeb534OxyVE77XjEN1pVAh7Q1Ej4gg@mail.gmail.com>
-Subject: grub2 boot root-on-zfs errors
-From: Beeblebrox <zaphod@berentweb.com>
+Received: by 10.52.231.136 with HTTP; Mon, 23 Sep 2013 12:24:32 -0700 (PDT)
+In-Reply-To: <CAPSTsksxvxjfjRNAKRzuEeb534OxyVE77XjEN1pVAh7Q1Ej4gg@mail.gmail.com>
+References: <CAPSTsksxvxjfjRNAKRzuEeb534OxyVE77XjEN1pVAh7Q1Ej4gg@mail.gmail.com>
+From: Massimo Maggi <me@massimo-maggi.eu>
+Date: Mon, 23 Sep 2013 21:24:32 +0200
+Message-ID: <CAOPrR7poxhCuGWg+MCMbEUMgMLw1rkz4Gdzr+BP3GZT+W4-2XQ@mail.gmail.com>
+Subject: Re: grub2 boot root-on-zfs errors
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2607:f8b0:400d:c02::22b
+Content-Type: multipart/alternative; boundary=001a11c2cfb0a910cd04e711fade
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 94.23.66.90
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,33 +62,58 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 23 Sep 2013 18:59:13 -0000
+X-List-Received-Date: Mon, 23 Sep 2013 19:25:32 -0000
 
->>  This doesn't demonstrate anything else than that you didn't use tools
-correctly. It's:  grub-probe -d /dev/ada0p2
+--001a11c2cfb0a910cd04e711fade
+Content-Type: text/plain; charset=UTF-8
 
-Thank you very much - I ran the command you instructed and see that
-the FS is identified correctly.
-$ grub-probe -d /dev/ada0p2
-zfs
+2013/9/23 Beeblebrox <zaphod@berentweb.com>
 
-I cannot, however, boot from grub directly into zfs-root. After the
-grub menu comes up, and I fall to command-prompt, listing the drives
-shows no ZFS paths and the various menu variations I have tried do not
-work.
+> menuentry 'FreeBSD-ZFS' {
+>     insmod zfs
+>     set root='hd0,gpt2'
+>     kfreebsd /boot/loader      }
+>
+> Fails because grub cannot find bootloader and gives "no such file" error.
+>
 
-Unfortunately, there is not much accurate documentation for
-FreeBSD+ZFS+grub, and the linux solutions to the problem do not work
-for FreeBSD.
+You didn't specify the dataset (or snapshot) which has the /boot/loader
+file you're interested in.
+For instance:
+tankpool/mydataset/myfolder/myfile
+should be written as (hd0,gpt2)/mydataset/@/myfolder/myfile.
+You can check the syntax by using the Grub interactive command line and
+tab-completion.
+Regards,
+Massimo Maggi
 
-The main problem form the grub loader / command line, is that I cannot
-get any code loaded which is located on a ZPOOL:
+--001a11c2cfb0a910cd04e711fade
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-menuentry 'FreeBSD-ZFS' {
-    insmod zfs
-    set root=3D'hd0,gpt2'
-    kfreebsd /boot/loader      }
+<div dir=3D"ltr">2013/9/23 Beeblebrox <span dir=3D"ltr">&lt;<a href=3D"mail=
+to:zaphod@berentweb.com" target=3D"_blank">zaphod@berentweb.com</a>&gt;</sp=
+an><br><div class=3D"gmail_extra"><div class=3D"gmail_quote"><blockquote cl=
+ass=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;p=
+adding-left:1ex">
 
-Fails because grub cannot find bootloader and gives "no such file" error.
-Please let me know what =C4=B1ther info I can provide to debug the problem.
+menuentry &#39;FreeBSD-ZFS&#39; {<br>
+=C2=A0 =C2=A0 insmod zfs<br>
+=C2=A0 =C2=A0 set root=3D&#39;hd0,gpt2&#39;<br>
+=C2=A0 =C2=A0 kfreebsd /boot/loader =C2=A0 =C2=A0 =C2=A0}<br>
+<br>
+Fails because grub cannot find bootloader and gives &quot;no such file&quot=
+; error.<br></blockquote><div><br></div><div>You didn&#39;t specify the dat=
+aset (or snapshot) which has the /boot/loader file you&#39;re interested in=
+.</div>
+
+<div>For instance:</div><div>tankpool/mydataset/myfolder/myfile</div><div>s=
+hould be written as (hd0,gpt2)/mydataset/@/myfolder/myfile.</div><div>You c=
+an check the syntax by using the Grub interactive command line and tab-comp=
+letion.</div>
+
+<div>Regards,</div><div>Massimo Maggi</div><div>=C2=A0</div></div></div></d=
+iv>
+
+--001a11c2cfb0a910cd04e711fade--
 
