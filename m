@@ -1,55 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VOBlG-0001LF-Kz
-	for mharc-grub-devel@gnu.org; Mon, 23 Sep 2013 15:25:34 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:51532)
+	id 1VOBoX-0002hs-GJ
+	for mharc-grub-devel@gnu.org; Mon, 23 Sep 2013 15:28:57 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:52352)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <me@massimo-maggi.eu>) id 1VOBlA-0001H1-0D
-	for grub-devel@gnu.org; Mon, 23 Sep 2013 15:25:32 -0400
+	(envelope-from <phcoder@gmail.com>) id 1VOBoQ-0002hg-PM
+	for grub-devel@gnu.org; Mon, 23 Sep 2013 15:28:56 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <me@massimo-maggi.eu>) id 1VOBl4-0003xW-WA
-	for grub-devel@gnu.org; Mon, 23 Sep 2013 15:25:27 -0400
-Received: from mmserver.massimo-maggi.eu ([94.23.66.90]:56711)
+	(envelope-from <phcoder@gmail.com>) id 1VOBoK-0004uj-RR
+	for grub-devel@gnu.org; Mon, 23 Sep 2013 15:28:50 -0400
+Received: from mail-ea0-x22e.google.com ([2a00:1450:4013:c01::22e]:33088)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <me@massimo-maggi.eu>) id 1VOBl4-0003wl-NX
-	for grub-devel@gnu.org; Mon, 23 Sep 2013 15:25:22 -0400
-Received: from mail-ve0-x234.google.com (mail-ve0-x234.google.com
-	[IPv6:2607:f8b0:400c:c01::234])
-	by mmserver.massimo-maggi.eu (Postfix) with ESMTPSA id 173903C0
-	for <grub-devel@gnu.org>; Mon, 23 Sep 2013 21:25:13 +0200 (CEST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=massimo-maggi.eu;
-	s=mmserver; t=1379964314;
-	bh=G5H6mYZhtI1Uppj7tkUgUecDmBfvHxUR8/phii4FMvM=;
-	h=In-Reply-To:References:From:Date:Subject:To;
-	b=Ae1yzNMYdunBJx91mwIT8CKfgP+2OCKldB9aujN4f8ikjMcqdUkP+VkdiosaTiH8N
-	k6AshK/zeSeql+rzX4Q9YbnpmXj682zx8/HCh5RESp+Nm2yBZrGczxmoJwNDDSadd5
-	JQKInkpXYCu1F4gsSki/FIxEyzk5UWS1aveWZJMM=
-Received: by mail-ve0-f180.google.com with SMTP id jz11so2598996veb.25
-	for <grub-devel@gnu.org>; Mon, 23 Sep 2013 12:25:12 -0700 (PDT)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
-	:content-type;
-	bh=2FiTFTIj85DWByjXaLVVH1beXkKcnrAeR66MTi08bEs=;
-	b=hlj6WSJ5bSf8sOHQ/EsHs9M7m8z9QOPapOheJbhudT2lk3lmZs9Y4AW9a7R1sIkQ0Z
-	bII8NgN6WtwcEBd5vsXiygXolEKlEpRH5SkOcMFMMuxlvOK6vdTrNQBUfzIKR64h04Iq
-	IUSREcYKiKtYWIZPPoOV/fVzYi7KEGx9uR9v3dT8kOrpu7w0YxWYZ5JOFRInBYPfZvJ7
-	xyyNlSLFXI1mPMKEKDMuCTBnZxtPS4nFVINc7AcymsaJE6T8os3o0kR7knXUsz5Srla5
-	ghja7vuSTU1eMVKDprWZH4cHWzCSEfy1SszXdUVa0dEnM7+E2UaLXLx6a080uUn7RRRO
-	3VCQ==
-X-Received: by 10.220.76.201 with SMTP id d9mr178615vck.49.1379964312684; Mon,
-	23 Sep 2013 12:25:12 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1VOBoK-0004uK-KP
+	for grub-devel@gnu.org; Mon, 23 Sep 2013 15:28:44 -0400
+Received: by mail-ea0-f174.google.com with SMTP id z15so1979344ead.5
+	for <grub-devel@gnu.org>; Mon, 23 Sep 2013 12:28:43 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type;
+	bh=uW15epXaP2+pstpOsYl6r6L0m/dJ0V78i24Tt2D+C4Y=;
+	b=hOCHmGxqFlK46FJwlMAVHcAA45wDy51c0SB9t2++AilVF4oAQsWFZ4eUdWxKtcmKhw
+	MeSv2vTvYQhp6JydIUNxtaaz88epAwfhxTCvEWboeg3BWmCMrJ9xzvHeQpqix5WDeh7Y
+	Q3Ec8Sb89KJ8AoreLlj5hmtmn1qC871SdEIXQKcpZAw1h14Paws6mCeCgGVIC3BJR9QO
+	DwoHtOu5OhvrTn5NdkMJNSRAgHtsf52WflZCHTgh2RHBV38bl6YJrnhnQHhHAprsqUer
+	aZEqtjIp2PhODesB0ol/HoLmwWK92VphBK15clvNsAj6zNblt9LZIw3UgOUkCBip0Pxx
+	ZIQg==
+X-Received: by 10.14.225.199 with SMTP id z47mr40037079eep.24.1379964523108;
+	Mon, 23 Sep 2013 12:28:43 -0700 (PDT)
+Received: from [192.168.1.113] (31-249.1-85.cust.bluewin.ch. [85.1.249.31])
+	by mx.google.com with ESMTPSA id h45sm36279348eeg.5.1969.12.31.16.00.00
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Mon, 23 Sep 2013 12:28:42 -0700 (PDT)
+Message-ID: <52409669.4020804@gmail.com>
+Date: Mon, 23 Sep 2013 21:28:41 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:17.0) Gecko/20130821 Icedove/17.0.8
 MIME-Version: 1.0
-Received: by 10.52.231.136 with HTTP; Mon, 23 Sep 2013 12:24:32 -0700 (PDT)
-In-Reply-To: <CAPSTsksxvxjfjRNAKRzuEeb534OxyVE77XjEN1pVAh7Q1Ej4gg@mail.gmail.com>
-References: <CAPSTsksxvxjfjRNAKRzuEeb534OxyVE77XjEN1pVAh7Q1Ej4gg@mail.gmail.com>
-From: Massimo Maggi <me@massimo-maggi.eu>
-Date: Mon, 23 Sep 2013 21:24:32 +0200
-Message-ID: <CAOPrR7poxhCuGWg+MCMbEUMgMLw1rkz4Gdzr+BP3GZT+W4-2XQ@mail.gmail.com>
-Subject: Re: grub2 boot root-on-zfs errors
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=001a11c2cfb0a910cd04e711fade
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 94.23.66.90
+Subject: Re: grub2 boot root-on-zfs errors
+References: <CAPSTsksxvxjfjRNAKRzuEeb534OxyVE77XjEN1pVAh7Q1Ej4gg@mail.gmail.com>
+In-Reply-To: <CAPSTsksxvxjfjRNAKRzuEeb534OxyVE77XjEN1pVAh7Q1Ej4gg@mail.gmail.com>
+X-Enigmail-Version: 1.5.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="----enig2JDBFGTBFLAKFSJKLMOIE"
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4013:c01::22e
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,58 +60,69 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 23 Sep 2013 19:25:32 -0000
+X-List-Received-Date: Mon, 23 Sep 2013 19:28:56 -0000
 
---001a11c2cfb0a910cd04e711fade
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+------enig2JDBFGTBFLAKFSJKLMOIE
 Content-Type: text/plain; charset=UTF-8
-
-2013/9/23 Beeblebrox <zaphod@berentweb.com>
-
-> menuentry 'FreeBSD-ZFS' {
->     insmod zfs
->     set root='hd0,gpt2'
->     kfreebsd /boot/loader      }
->
-> Fails because grub cannot find bootloader and gives "no such file" error.
->
-
-You didn't specify the dataset (or snapshot) which has the /boot/loader
-file you're interested in.
-For instance:
-tankpool/mydataset/myfolder/myfile
-should be written as (hd0,gpt2)/mydataset/@/myfolder/myfile.
-You can check the syntax by using the Grub interactive command line and
-tab-completion.
-Regards,
-Massimo Maggi
-
---001a11c2cfb0a910cd04e711fade
-Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-<div dir=3D"ltr">2013/9/23 Beeblebrox <span dir=3D"ltr">&lt;<a href=3D"mail=
-to:zaphod@berentweb.com" target=3D"_blank">zaphod@berentweb.com</a>&gt;</sp=
-an><br><div class=3D"gmail_extra"><div class=3D"gmail_quote"><blockquote cl=
-ass=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;p=
-adding-left:1ex">
+On 23.09.2013 20:59, Beeblebrox wrote:
+>>>  This doesn't demonstrate anything else than that you didn't use tool=
+s
+> correctly. It's:  grub-probe -d /dev/ada0p2
+>=20
+> Thank you very much - I ran the command you instructed and see that
+> the FS is identified correctly.
+> $ grub-probe -d /dev/ada0p2
+> zfs
+>=20
+> I cannot, however, boot from grub directly into zfs-root. After the
+> grub menu comes up, and I fall to command-prompt, listing the drives
+> shows no ZFS paths and the various menu variations I have tried do not
+> work.
+>=20
+> Unfortunately, there is not much accurate documentation for
+> FreeBSD+ZFS+grub, and the linux solutions to the problem do not work
+> for FreeBSD.
+>=20
+> The main problem form the grub loader / command line, is that I cannot
+> get any code loaded which is located on a ZPOOL:
+>=20
+> menuentry 'FreeBSD-ZFS' {
+>     insmod zfs
+>     set root=3D'hd0,gpt2'
+>     kfreebsd /boot/loader      }
+>=20
+> Fails because grub cannot find bootloader and gives "no such file" erro=
+r.
+> Please let me know what =C4=B1ther info I can provide to debug the prob=
+lem.
+>=20
+Syntax is:
+(DISK)/VOLUME@[SNAPSHOT]/FILE
+I think it's described somewhere in manual
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>=20
 
-menuentry &#39;FreeBSD-ZFS&#39; {<br>
-=C2=A0 =C2=A0 insmod zfs<br>
-=C2=A0 =C2=A0 set root=3D&#39;hd0,gpt2&#39;<br>
-=C2=A0 =C2=A0 kfreebsd /boot/loader =C2=A0 =C2=A0 =C2=A0}<br>
-<br>
-Fails because grub cannot find bootloader and gives &quot;no such file&quot=
-; error.<br></blockquote><div><br></div><div>You didn&#39;t specify the dat=
-aset (or snapshot) which has the /boot/loader file you&#39;re interested in=
-.</div>
 
-<div>For instance:</div><div>tankpool/mydataset/myfolder/myfile</div><div>s=
-hould be written as (hd0,gpt2)/mydataset/@/myfolder/myfile.</div><div>You c=
-an check the syntax by using the Grub interactive command line and tab-comp=
-letion.</div>
 
-<div>Regards,</div><div>Massimo Maggi</div><div>=C2=A0</div></div></div></d=
-iv>
+------enig2JDBFGTBFLAKFSJKLMOIE
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
---001a11c2cfb0a910cd04e711fade--
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.14 (GNU/Linux)
+Comment: Using GnuPG with Icedove - http://www.enigmail.net/
+
+iF4EAREKAAYFAlJAlmkACgkQNak7dOguQglknAD/TqGcXeIB9zrhW8LiPo+bTveo
+y1D/Tsz/PKvtnEQdg4wA/1N0q6iNlnC4YZFIB3TfAtIsZW70sQ6fM74WHIHCbdn3
+=Hd+X
+-----END PGP SIGNATURE-----
+
+------enig2JDBFGTBFLAKFSJKLMOIE--
 
