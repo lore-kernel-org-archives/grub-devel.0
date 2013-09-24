@@ -1,55 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VONDp-0006kN-6o
-	for mharc-grub-devel@gnu.org; Tue, 24 Sep 2013 03:39:49 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:54214)
+	id 1VOQ23-0006pI-9P
+	for mharc-grub-devel@gnu.org; Tue, 24 Sep 2013 06:39:51 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:39439)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <Christian.melki@saabgroup.com>) id 1VONDf-0006in-6p
-	for grub-devel@gnu.org; Tue, 24 Sep 2013 03:39:47 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1VOQ1x-0006ii-G4
+	for grub-devel@gnu.org; Tue, 24 Sep 2013 06:39:50 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <Christian.melki@saabgroup.com>) id 1VONDW-0000yx-KY
-	for grub-devel@gnu.org; Tue, 24 Sep 2013 03:39:39 -0400
-Received: from weald.air.saab.se ([136.163.212.3]:36720)
+	(envelope-from <arvidjaar@gmail.com>) id 1VOQ1o-0005JV-HH
+	for grub-devel@gnu.org; Tue, 24 Sep 2013 06:39:45 -0400
+Received: from mail-la0-x229.google.com ([2a00:1450:4010:c03::229]:59697)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <Christian.melki@saabgroup.com>) id 1VONDW-0000xr-9x
-	for grub-devel@gnu.org; Tue, 24 Sep 2013 03:39:30 -0400
-Received: from mailhub2.air.saab.se ([136.163.213.5])
-	by weald.air.saab.se (8.14.4/8.14.4) with ESMTP id r8O7dI9K004257
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NO)
-	for <grub-devel@gnu.org>; Tue, 24 Sep 2013 09:39:18 +0200
-Received: from corpappl741.corp.saab.se ([136.163.101.16])
-	by mailhub2.air.saab.se (8.13.8/8.13.8) with ESMTP id r8O7dA2x015081
-	for <grub-devel@gnu.org>; Tue, 24 Sep 2013 09:39:11 +0200
-Received: from CORPAPPL747.corp.saab.se ([169.254.4.152]) by
-	corpappl741.corp.saab.se ([136.163.101.16]) with mapi id 14.03.0158.001;
-	Tue, 24 Sep 2013 09:39:10 +0200
-From: "Melki Christian (consultant)" <Christian.melki@saabgroup.com>
-To: "grub-devel@gnu.org" <grub-devel@gnu.org>
-Subject: grub_video_blit_bitmap - mouse pointer implementation.
-Thread-Topic: grub_video_blit_bitmap - mouse pointer implementation.
-Thread-Index: Ac64+IIlkng7iyoxRri5fcbxe3l43Q==
-Date: Tue, 24 Sep 2013 07:39:10 +0000
-Message-ID: <BBCDB0B9B472124D9EED8CB900AA04CA1F929E2A@corpappl747.corp.saab.se>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-x-originating-ip: [139.58.76.39]
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
-MIME-Version: 1.0
-X-Saab-MailScanner-Information: Please contact the ISP for more information
-X-Saab-MailScanner-ID: r8O7dA2x015081
-X-Saab-MailScanner: Found to be clean
-X-Saab-MailScanner-SpamCheck: not spam (whitelisted),
-	SpamAssassin (not cached, score=1.293, required 5, BAYES_00 -0.50,
-	PB_NE_FROMS 1.00, RDNS_NONE 0.79)
-X-Saab-MailScanner-From: christian.melki@saabgroup.com
-X-Saab-MailScanner-Watermark: 1380613151.52273@ZFtEcnjjUR7epTh0ds6R/w
-X-Greylist: Sender IP whitelisted, not delayed by milter-greylist-4.2.7
-	(weald.air.saab.se [136.163.212.3]);
-	Tue, 24 Sep 2013 09:39:18 +0200 (CEST)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 136.163.212.3
+	(envelope-from <arvidjaar@gmail.com>) id 1VOQ1o-0005JE-72
+	for grub-devel@gnu.org; Tue, 24 Sep 2013 06:39:36 -0400
+Received: by mail-la0-f41.google.com with SMTP id ec20so3466222lab.14
+	for <grub-devel@gnu.org>; Tue, 24 Sep 2013 03:39:34 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=date:from:to:cc:subject:message-id:in-reply-to:references
+	:mime-version:content-type:content-transfer-encoding;
+	bh=+j4NifhWls0j1nhbPRnmII/d2ZbhcH0t93HHt5L7efw=;
+	b=JsWJoNwg7lg3KsaUrhMGYqBzPBOB6HhiyALRgfE89bwNp6enXFZZPSacCzW84rS5BU
+	MIwOoDvFuh5YDWuDmDj3BmTgo//uP9VYwb56g79c6FqLl76itTSesnx8V+lLKEppiWek
+	LlW4s3Uh8C22UL9SLJy/JNgHr6kFAc0tk+inrXKY6vE9flQOqkn9viojLQjsVw3DeYIW
+	WXRqETCVIh2hygoreT1XZfttyFtJMHsDeNVCzQItn4XNV0dcHGinzEKF3M+GnaA95I7Y
+	zE9xZXQqguBK2FKZUPb05gpXdfzpxLVG/mYdOLT3iDCJCYVXZbxliiXQBlRVq0c5zG20
+	9Q0g==
+X-Received: by 10.152.2.4 with SMTP id 4mr24554217laq.0.1380019174702;
+	Tue, 24 Sep 2013 03:39:34 -0700 (PDT)
+Received: from opensuse.site (ppp91-76-150-246.pppoe.mtu-net.ru.
+	[91.76.150.246]) by mx.google.com with ESMTPSA id
+	ac2sm14891603lbc.10.1969.12.31.16.00.00
+	(version=SSLv3 cipher=RC4-SHA bits=128/128);
+	Tue, 24 Sep 2013 03:39:34 -0700 (PDT)
+Date: Tue, 24 Sep 2013 14:39:33 +0400
+From: Andrey Borzenkov <arvidjaar@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: GRUB_CRYPTODISK_ENABLE undocumented
+Message-ID: <20130924143933.2f133939@opensuse.site>
+In-Reply-To: <CAOx4COUZq=_7sXjJhf=NH5sezXYJ8gEiFuGuH1D5OtA2HqP_ig@mail.gmail.com>
+References: <20130329164335.6d89ab0a@opensuse.site>
+	<CAOx4COUZq=_7sXjJhf=NH5sezXYJ8gEiFuGuH1D5OtA2HqP_ig@mail.gmail.com>
+X-Mailer: Claws Mail 3.9.0 (GTK+ 2.24.18; x86_64-suse-linux-gnu)
+Mime-Version: 1.0
+Content-Type: text/plain; charset=KOI8-R
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4010:c03::229
+Cc: mchang@suse.com
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,26 +59,59 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 24 Sep 2013 07:39:47 -0000
+X-List-Received-Date: Tue, 24 Sep 2013 10:39:50 -0000
 
-Hi.
+В Wed, 28 Aug 2013 15:04:44 +0800
+Michael Chang <mchang@suse.com> пишет:
 
-I'm trying to draw a mouse pointer in GRUB. My problem is that the mouse is=
- a little bit special.
-I would like to draw that bitmap last and ask damaged bitmaps to do refresh=
- when refreshing the mouse pointer.
-But GRUB does not work that way (Or have I misunderstood? I'd prefer not to=
- refresh all bitmaps!)
-So what I would temporarily want is a way to copy framebuffer data for the =
-mouse-driver to store when undoing the damage.
-This probably won't work in all situations, but it's still better than noth=
-ing.
-GRUB has no functions to extract framebuffer data into a bitmap for the hig=
-er levels to use later.
-So far I have a fully working mouse but it leaves "snail trails" on other b=
-itmaps. :)
-Does anyone have any hints?
+> Hi Andrey,
+> 
+> 2013/3/29 Andrey Borzenkov <arvidjaar@gmail.com>:
+> > Is it intentional? I hit it when testing grub on encrypted partition.
+> > When no, I'll submit a patch.
+> 
+> Do you have any progress on this? Besides document it, IMHO why not we
+> consider to remove it or make it default enable to receive more
+> testing from downstream ? Is there any consequence to enable it or
+> because it's not officially supported yet?
+> 
+> Even if it's immature, more testing is welcome to get all bugs sorted
+> and resolved.
+> 
 
-/Christian
+Well, I'm not sure which progress can be. I do not have any preference
+whether it should be default or not, I just think it should be
+documented.
 
+Vladimir, is it OK?
+
+From: Andrey Borzenkov <arvidjaar@gmail.com>
+To: grub-devel@gnu.org
+Subject: [PATCH] document GRUB_ENABLE_CRYPTODISK configuration option
+
+Signed-off-by: Andrey Borzenkov <arvidjaar@gmail.com>
+
+---
+ docs/grub.texi | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/docs/grub.texi b/docs/grub.texi
+index 574f602..9903a36 100644
+--- a/docs/grub.texi
++++ b/docs/grub.texi
+@@ -1354,6 +1354,12 @@ Normally, @command{grub-mkconfig} will try to use the external
+ systems installed on the same system and generate appropriate menu entries
+ for them.  Set this option to @samp{true} to disable this.
+ 
++@item GRUB_ENABLE_CRYPTODISK
++If set to @samp{y}, @command{grub-mkconfig} and @command{grub-install} will
++check for encrypted disks and generate additional commands needed to access
++them during boot.  Note that in this case unattended boot is not possible
++because GRUB will wait for passphrase to unlock encrypted container.
++
+ @item GRUB_INIT_TUNE
+ Play a tune on the speaker when GRUB starts.  This is particularly useful
+ for users unable to see the screen.  The value of this option is passed
+-- 
+tg: (321e011..) u/crypto_eable (depends on: master)
 
