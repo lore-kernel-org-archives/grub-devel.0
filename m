@@ -1,52 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VOQ23-0006pI-9P
-	for mharc-grub-devel@gnu.org; Tue, 24 Sep 2013 06:39:51 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:39439)
+	id 1VOQNk-00042v-Dv
+	for mharc-grub-devel@gnu.org; Tue, 24 Sep 2013 07:02:16 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:43394)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VOQ1x-0006ii-G4
-	for grub-devel@gnu.org; Tue, 24 Sep 2013 06:39:50 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1VOQNd-00040u-Gx
+	for grub-devel@gnu.org; Tue, 24 Sep 2013 07:02:14 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VOQ1o-0005JV-HH
-	for grub-devel@gnu.org; Tue, 24 Sep 2013 06:39:45 -0400
-Received: from mail-la0-x229.google.com ([2a00:1450:4010:c03::229]:59697)
+	(envelope-from <arvidjaar@gmail.com>) id 1VOQNV-0005NP-Mo
+	for grub-devel@gnu.org; Tue, 24 Sep 2013 07:02:09 -0400
+Received: from mail-la0-x22c.google.com ([2a00:1450:4010:c03::22c]:60940)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VOQ1o-0005JE-72
-	for grub-devel@gnu.org; Tue, 24 Sep 2013 06:39:36 -0400
-Received: by mail-la0-f41.google.com with SMTP id ec20so3466222lab.14
-	for <grub-devel@gnu.org>; Tue, 24 Sep 2013 03:39:34 -0700 (PDT)
+	(envelope-from <arvidjaar@gmail.com>) id 1VOQNV-0005N4-Da
+	for grub-devel@gnu.org; Tue, 24 Sep 2013 07:02:01 -0400
+Received: by mail-la0-f44.google.com with SMTP id eo20so3560460lab.31
+	for <grub-devel@gnu.org>; Tue, 24 Sep 2013 04:02:00 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:cc:subject:message-id:in-reply-to:references
-	:mime-version:content-type:content-transfer-encoding;
-	bh=+j4NifhWls0j1nhbPRnmII/d2ZbhcH0t93HHt5L7efw=;
-	b=JsWJoNwg7lg3KsaUrhMGYqBzPBOB6HhiyALRgfE89bwNp6enXFZZPSacCzW84rS5BU
-	MIwOoDvFuh5YDWuDmDj3BmTgo//uP9VYwb56g79c6FqLl76itTSesnx8V+lLKEppiWek
-	LlW4s3Uh8C22UL9SLJy/JNgHr6kFAc0tk+inrXKY6vE9flQOqkn9viojLQjsVw3DeYIW
-	WXRqETCVIh2hygoreT1XZfttyFtJMHsDeNVCzQItn4XNV0dcHGinzEKF3M+GnaA95I7Y
-	zE9xZXQqguBK2FKZUPb05gpXdfzpxLVG/mYdOLT3iDCJCYVXZbxliiXQBlRVq0c5zG20
-	9Q0g==
-X-Received: by 10.152.2.4 with SMTP id 4mr24554217laq.0.1380019174702;
-	Tue, 24 Sep 2013 03:39:34 -0700 (PDT)
+	h=date:from:to:subject:message-id:in-reply-to:references:mime-version
+	:content-type; bh=JOSCN8SJc1MW9aPutT+XcoqTqLpAbRx2fNFHyUWdkjA=;
+	b=w7O30d0WDPlok2EQmV3oeB9iK9mbzow8ej3y49s75ZHppLIXmVKgkTjvsG9jvKu1fu
+	LLyJZpGPoQq1hHl65ht9ap8z13jZ0TY0EP7e7lSIsze+fyO5V/kzhtHg/DR/bIXHwkW1
+	0HwoDVFK+aDhpJZ5/DsB5lRE/SvcoOJ3jdqzet+ATVqUuMfUwMJvW9IxVZIupm43rIxb
+	bEgjOrz7On+NvVu9g418BN5jILhegG858duP34uSKyGHCpUU6kPX61PjYlgcuuPHpEbP
+	WxLhVmQtOSenZhkHhVn3cf3G+eAQYWD/fkmVcuD3uLzF1VPIxYjNOPue+kLTZKTZFxi2
+	RHFw==
+X-Received: by 10.152.45.106 with SMTP id l10mr25029870lam.12.1380020520169;
+	Tue, 24 Sep 2013 04:02:00 -0700 (PDT)
 Received: from opensuse.site (ppp91-76-150-246.pppoe.mtu-net.ru.
 	[91.76.150.246]) by mx.google.com with ESMTPSA id
-	ac2sm14891603lbc.10.1969.12.31.16.00.00
+	l10sm14950866lbh.13.1969.12.31.16.00.00
 	(version=SSLv3 cipher=RC4-SHA bits=128/128);
-	Tue, 24 Sep 2013 03:39:34 -0700 (PDT)
-Date: Tue, 24 Sep 2013 14:39:33 +0400
+	Tue, 24 Sep 2013 04:01:59 -0700 (PDT)
+Date: Tue, 24 Sep 2013 15:01:58 +0400
 From: Andrey Borzenkov <arvidjaar@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: GRUB_CRYPTODISK_ENABLE undocumented
-Message-ID: <20130924143933.2f133939@opensuse.site>
-In-Reply-To: <CAOx4COUZq=_7sXjJhf=NH5sezXYJ8gEiFuGuH1D5OtA2HqP_ig@mail.gmail.com>
-References: <20130329164335.6d89ab0a@opensuse.site>
-	<CAOx4COUZq=_7sXjJhf=NH5sezXYJ8gEiFuGuH1D5OtA2HqP_ig@mail.gmail.com>
+To: grub-devel@gnu.org
+Subject: Re: grub2 boot root-on-zfs errors
+Message-ID: <20130924150158.78bb8798@opensuse.site>
+In-Reply-To: <20130924075636.3f3d8696@opensuse.site>
+References: <CAPSTsksxvxjfjRNAKRzuEeb534OxyVE77XjEN1pVAh7Q1Ej4gg@mail.gmail.com>
+	<52409669.4020804@gmail.com>
+	<20130924075636.3f3d8696@opensuse.site>
 X-Mailer: Claws Mail 3.9.0 (GTK+ 2.24.18; x86_64-suse-linux-gnu)
 Mime-Version: 1.0
-Content-Type: text/plain; charset=KOI8-R
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=PGP-SHA1;
+	boundary="Sig_/RnYdN3Q6QffsiiiuYHaLgH0";
+	protocol="application/pgp-signature"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::229
-Cc: mchang@suse.com
+X-Received-From: 2a00:1450:4010:c03::22c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -59,59 +59,105 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 24 Sep 2013 10:39:50 -0000
+X-List-Received-Date: Tue, 24 Sep 2013 11:02:15 -0000
 
-В Wed, 28 Aug 2013 15:04:44 +0800
-Michael Chang <mchang@suse.com> пишет:
+--Sig_/RnYdN3Q6QffsiiiuYHaLgH0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-> Hi Andrey,
-> 
-> 2013/3/29 Andrey Borzenkov <arvidjaar@gmail.com>:
-> > Is it intentional? I hit it when testing grub on encrypted partition.
-> > When no, I'll submit a patch.
-> 
-> Do you have any progress on this? Besides document it, IMHO why not we
-> consider to remove it or make it default enable to receive more
-> testing from downstream ? Is there any consequence to enable it or
-> because it's not officially supported yet?
-> 
-> Even if it's immature, more testing is welcome to get all bugs sorted
-> and resolved.
-> 
+=D0=92 Tue, 24 Sep 2013 07:56:36 +0400
+Andrey Borzenkov <arvidjaar@gmail.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
 
-Well, I'm not sure which progress can be. I do not have any preference
-whether it should be default or not, I just think it should be
-documented.
+> =D0=92 Mon, 23 Sep 2013 21:28:41 +0200
+> Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=
+=B8=D1=88=D0=B5=D1=82:
+>=20
+> > On 23.09.2013 20:59, Beeblebrox wrote:
+> > >>>  This doesn't demonstrate anything else than that you didn't use to=
+ols
+> > > correctly. It's:  grub-probe -d /dev/ada0p2
+> > >=20
+> > > Thank you very much - I ran the command you instructed and see that
+> > > the FS is identified correctly.
+> > > $ grub-probe -d /dev/ada0p2
+> > > zfs
+> > >=20
+> > > I cannot, however, boot from grub directly into zfs-root. After the
+> > > grub menu comes up, and I fall to command-prompt, listing the drives
+> > > shows no ZFS paths and the various menu variations I have tried do not
+> > > work.
+> > >=20
+> > > Unfortunately, there is not much accurate documentation for
+> > > FreeBSD+ZFS+grub, and the linux solutions to the problem do not work
+> > > for FreeBSD.
+> > >=20
+> > > The main problem form the grub loader / command line, is that I cannot
+> > > get any code loaded which is located on a ZPOOL:
+> > >=20
+> > > menuentry 'FreeBSD-ZFS' {
+> > >     insmod zfs
+> > >     set root=3D'hd0,gpt2'
+> > >     kfreebsd /boot/loader      }
+> > >=20
+> > > Fails because grub cannot find bootloader and gives "no such file" er=
+ror.
+> > > Please let me know what =C4=B1ther info I can provide to debug the pr=
+oblem.
+> > >=20
+> > Syntax is:
+> > (DISK)/VOLUME@[SNAPSHOT]/FILE
+> > I think it's described somewhere in manual
+>=20
+> No, it is not. There are examples using zfs with this syntax (but
+> without snapshot)s).
+>=20
+> I'm not sure where should it go ... in "File name syntax" probably?
 
-Vladimir, is it OK?
+Like this?
 
 From: Andrey Borzenkov <arvidjaar@gmail.com>
 To: grub-devel@gnu.org
-Subject: [PATCH] document GRUB_ENABLE_CRYPTODISK configuration option
+Subject: [PATCH] document ZFS filename syntax.
 
 Signed-off-by: Andrey Borzenkov <arvidjaar@gmail.com>
 
 ---
- docs/grub.texi | 6 ++++++
- 1 file changed, 6 insertions(+)
+ docs/grub.texi | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/docs/grub.texi b/docs/grub.texi
-index 574f602..9903a36 100644
+index 574f602..1cef528 100644
 --- a/docs/grub.texi
 +++ b/docs/grub.texi
-@@ -1354,6 +1354,12 @@ Normally, @command{grub-mkconfig} will try to use the external
- systems installed on the same system and generate appropriate menu entries
- for them.  Set this option to @samp{true} to disable this.
- 
-+@item GRUB_ENABLE_CRYPTODISK
-+If set to @samp{y}, @command{grub-mkconfig} and @command{grub-install} will
-+check for encrypted disks and generate additional commands needed to access
-+them during boot.  Note that in this case unattended boot is not possible
-+because GRUB will wait for passphrase to unlock encrypted container.
+@@ -2564,6 +2564,13 @@ GRUB's @dfn{root device} implicitly. So if you set t=
+he root device to,
+ say, @samp{(hd1,1)} by the command @samp{set root=3D(hd1,1)} (@pxref{set}),
+ then @code{/boot/kernel} is the same as @code{(hd1,1)/boot/kernel}.
+=20
++On ZFS filesystem the first path component must be
++@var{volume}@samp{@@}[@var{snapshot}].
++So @samp{/rootvol@snap-129/boot/grub/grub.cfg} refers to file
++@samp{/boot/grub/grub.cfg} in snapshot of volume @samp{rootvol} with name
++@samp{snap-129}.  Trailing @samp{@@} after volume name is mandatory even if
++snapshot name is omitted.
 +
- @item GRUB_INIT_TUNE
- Play a tune on the speaker when GRUB starts.  This is particularly useful
- for users unable to see the screen.  The value of this option is passed
--- 
-tg: (321e011..) u/crypto_eable (depends on: master)
+=20
+ @node Block list syntax
+ @section How to specify block lists
+--=20
+tg: (321e011..) u/zfs_file_names (depends on: master)
+
+--Sig_/RnYdN3Q6QffsiiiuYHaLgH0
+Content-Type: application/pgp-signature; name=signature.asc
+Content-Disposition: attachment; filename=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2.0.19 (GNU/Linux)
+
+iEYEARECAAYFAlJBcSYACgkQR6LMutpd94yCGgCgmnkFPh2n9gNT9M5Ini+p2A5O
+74IAn1KvQUn9DafVYdL/pqKBOOTojZ/G
+=Xh0h
+-----END PGP SIGNATURE-----
+
+--Sig_/RnYdN3Q6QffsiiiuYHaLgH0--
 
