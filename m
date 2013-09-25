@@ -1,51 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VOk75-0008Pp-Cl
-	for mharc-grub-devel@gnu.org; Wed, 25 Sep 2013 04:06:23 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:35553)
+	id 1VOmPu-0001t7-UY
+	for mharc-grub-devel@gnu.org; Wed, 25 Sep 2013 06:33:58 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:42245)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VOk6z-0008OL-W0
-	for grub-devel@gnu.org; Wed, 25 Sep 2013 04:06:22 -0400
+	(envelope-from <phcoder@gmail.com>) id 1VOmPk-0001iJ-Tt
+	for grub-devel@gnu.org; Wed, 25 Sep 2013 06:33:57 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VOk6u-0000ZJ-VW
-	for grub-devel@gnu.org; Wed, 25 Sep 2013 04:06:17 -0400
-Received: from mail-lb0-x231.google.com ([2a00:1450:4010:c04::231]:55685)
+	(envelope-from <phcoder@gmail.com>) id 1VOmPc-0004Ra-5g
+	for grub-devel@gnu.org; Wed, 25 Sep 2013 06:33:48 -0400
+Received: from mail-ee0-x22c.google.com ([2a00:1450:4013:c00::22c]:43307)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VOk6u-0000Z8-Nc
-	for grub-devel@gnu.org; Wed, 25 Sep 2013 04:06:12 -0400
-Received: by mail-lb0-f177.google.com with SMTP id w7so4653322lbi.36
-	for <grub-devel@gnu.org>; Wed, 25 Sep 2013 01:06:11 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1VOmPb-0004RO-VK
+	for grub-devel@gnu.org; Wed, 25 Sep 2013 06:33:40 -0400
+Received: by mail-ee0-f44.google.com with SMTP id b47so3092497eek.17
+	for <grub-devel@gnu.org>; Wed, 25 Sep 2013 03:33:38 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:cc:subject:message-id:in-reply-to:references
-	:mime-version:content-type:content-transfer-encoding;
-	bh=mHQIFQK1IDHosnCBXxmsPJi7HKcDUuF9jQxRo9FeAsM=;
-	b=K/czBC6NDJSTj+K++wncXBThO57sNAAvl8D/9x7+mGp3XRUlZkIRBnG4errhtZR/tP
-	ResnrQ4EHmbkVFJNdInm7oLXtVLk8C0a1hk6SIQe65SfJZih7XIrEyd1pQifPx6+td/j
-	5QEPuMPgaEsu4xunzVIKutoccCyAa/+U9yBa2U5j0Fi9hiu4Mlm/QE56wyC0SkSNSDW4
-	/qs6AE7xp+UiczD2SZxC08pZ+Hz3/sLZJ/odI90HtsxPtx6oaW56Y9d0AVlobTzFfsH1
-	tkDAJhArdfyi3ZWg+NgPUbpZYqZa/ylbZaCtaBVZdaja4TRNOVkLoXcgscrkOPJ8lweW
-	5jog==
-X-Received: by 10.112.64.7 with SMTP id k7mr281934lbs.43.1380096371705;
-	Wed, 25 Sep 2013 01:06:11 -0700 (PDT)
-Received: from opensuse.site (ppp91-76-150-246.pppoe.mtu-net.ru.
-	[91.76.150.246]) by mx.google.com with ESMTPSA id
-	js17sm19924649lab.5.1969.12.31.16.00.00
-	(version=SSLv3 cipher=RC4-SHA bits=128/128);
-	Wed, 25 Sep 2013 01:06:11 -0700 (PDT)
-Date: Wed, 25 Sep 2013 12:06:09 +0400
-From: Andrey Borzenkov <arvidjaar@gmail.com>
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type;
+	bh=ajBy5E2KgPKsN3my3cRCESipfxct9cYHoED7lTUo8rk=;
+	b=XLqhJCYHvIlw6ubphY2nIJcYDJTymbufWF8TkYeoe+T68dSZB7MV3kTZx2OKNV/Tzz
+	b0lyR7agBggoTjVkvZSXZ8us7vto+nc1RudwIyl8xnhTYvxLXWoJU+wRUYC0iqnOMfN9
+	Q6aAHILTMUKJsR64Ojda6L71d7rsQMRHgH/9/vARByqnPOFxV1JTaUNhOHOx3c5qGJle
+	HJxZvHX/s1omt/zvJVHQBjOOHhyrP5lxnCiWXcgdGBbay/eVP+Bts2idPEzfgG7tS2c3
+	U210NgAL1dHqXY3x3kG50QonGNlDsvqtquQprE9Cs+AFmJ1KV3fur15da1wHmAQEtfJk
+	SxvA==
+X-Received: by 10.14.218.197 with SMTP id k45mr54513453eep.32.1380105218404;
+	Wed, 25 Sep 2013 03:33:38 -0700 (PDT)
+Received: from [192.168.1.113] (31-249.1-85.cust.bluewin.ch. [85.1.249.31])
+	by mx.google.com with ESMTPSA id f49sm63944531eec.7.1969.12.31.16.00.00
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Wed, 25 Sep 2013 03:33:37 -0700 (PDT)
+Message-ID: <5242BC00.6060806@gmail.com>
+Date: Wed, 25 Sep 2013 12:33:36 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:17.0) Gecko/20130821 Icedove/17.0.8
+MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
 Subject: Re: grub2 boot root-on-zfs errors
-Message-ID: <20130925120609.75a64bae@opensuse.site>
-In-Reply-To: <CAPSTskuAURc6M7JkBdi9DMyvqZyXGz_B5VpSq-_Fh3WJR4PJEw@mail.gmail.com>
 References: <CAPSTskuAURc6M7JkBdi9DMyvqZyXGz_B5VpSq-_Fh3WJR4PJEw@mail.gmail.com>
-X-Mailer: Claws Mail 3.9.0 (GTK+ 2.24.18; x86_64-suse-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=KOI8-R
-Content-Transfer-Encoding: 8bit
+	<20130925120609.75a64bae@opensuse.site>
+In-Reply-To: <20130925120609.75a64bae@opensuse.site>
+X-Enigmail-Version: 1.5.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="----enig2NELEIKUSIRGKQITNJWCT"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c04::231
-Cc: zaphod@berentweb.com
+X-Received-From: 2a00:1450:4013:c00::22c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -58,65 +61,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 25 Sep 2013 08:06:22 -0000
+X-List-Received-Date: Wed, 25 Sep 2013 10:33:57 -0000
 
-В Wed, 25 Sep 2013 09:58:47 +0300
-Beeblebrox <zaphod@berentweb.com> пишет:
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+------enig2NELEIKUSIRGKQITNJWCT
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-> @Andrey:
-> >> Should not it be (hd0,gpt2)/bsds@/boot/kernel/kernel
-> Tried that also, same error
-> 
-> @Vladimir:
-> >> Please reread what Andrey said. poolname is not part of the path.
-> Somehow, I missed Andrey's answer...
-> I don't understand however, how "poolname is not part of path". If we
-> have tank0 as pool and root as dataset, (tank0/root) then from what
-> Andrey has written, entry should be:
-> (hd0,gpt2)/root@/boot/kernel/kernel ?
+On 25.09.2013 10:06, Andrey Borzenkov wrote:
+>> Andrey has written, entry should be:
+>> > (hd0,gpt2)/root@/boot/kernel/kernel ?
+> I'm not sure now. Could you try
+>=20
+> (hd0,gpt2)tank0/root@/boot/kernel/kernel
+It's (hd0,gpt2)/root@/boot/kernel/kernel
 
-I'm not sure now. Could you try
 
-(hd0,gpt2)tank0/root@/boot/kernel/kernel
+------enig2NELEIKUSIRGKQITNJWCT
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
-? I will update documentation then.
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.14 (GNU/Linux)
+Comment: Using GnuPG with Icedove - http://www.enigmail.net/
 
-> or is it (hd0,gpt2)/@root/boot/kernel/kernel ?
-> whereas if there is no separate root dataset and root resides directly
-> on tank0 dataset, entry becomes:
-> (hd0,gpt2)/@/boot/kernel/kernel ?
-> 
+iF4EAREKAAYFAlJCvAAACgkQNak7dOguQgnWbAEAgoUVZPvr49yE90fkHHU7O0Yv
+bfJK+nVY7UIHEnjL0pEBAJ0CVNxLCM+LZK/smDBypUVFDd30sZINCmISkj0pcvmV
+=WDum
+-----END PGP SIGNATURE-----
 
-Actually I start to suspect that the correct name would be
-
-(hd0,gpt2)tank0@/boot/kernel/kernel
-
-Looking at code it does not strip initial slash and it is not part
-of dataset name ...
-
-> >> grub 2.00 is not enough for version 5000. You need current trunk
-> In order to correctly install a binary in FreeBSD, I must first create
-> a custom port and a Makefile for it. To do so, I need the source code
-> to be in tar.bz format. Is there a tar format available, or should I
-> checkout http://bzr.savannah.gnu.org/r/grub/trunk/grub and tar the
-> result?
-> 
-
-I usually do
-
-./autogen.sh
-./configure
-make dist-bz
-
-configure options do not matter as make dist is supposed to produce
-exactly the same result on every platform. If you find some missing
-files, please report.
-
-> Thanks again for your patience.
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
-
+------enig2NELEIKUSIRGKQITNJWCT--
 
