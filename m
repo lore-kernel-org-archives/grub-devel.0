@@ -1,55 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VOVDR-0006gV-HO
-	for mharc-grub-devel@gnu.org; Tue, 24 Sep 2013 12:11:57 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:60641)
+	id 1VOePm-0002P2-4x
+	for mharc-grub-devel@gnu.org; Tue, 24 Sep 2013 22:01:18 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:35533)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VOVDC-0006fQ-Di
-	for grub-devel@gnu.org; Tue, 24 Sep 2013 12:11:55 -0400
+	(envelope-from <jonmccune@google.com>) id 1VOePi-0002OZ-CB
+	for grub-devel@gnu.org; Tue, 24 Sep 2013 22:01:16 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VOVD3-0003gT-Va
-	for grub-devel@gnu.org; Tue, 24 Sep 2013 12:11:42 -0400
-Received: from mail-ea0-x233.google.com ([2a00:1450:4013:c01::233]:40203)
+	(envelope-from <jonmccune@google.com>) id 1VOePh-0001Qg-1S
+	for grub-devel@gnu.org; Tue, 24 Sep 2013 22:01:14 -0400
+Received: from mail-yh0-x24a.google.com ([2607:f8b0:4002:c01::24a]:44525)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VOVD3-0003gK-OZ
-	for grub-devel@gnu.org; Tue, 24 Sep 2013 12:11:33 -0400
-Received: by mail-ea0-f179.google.com with SMTP id b10so2557842eae.24
-	for <grub-devel@gnu.org>; Tue, 24 Sep 2013 09:11:32 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=nsHJjx0zcK7CvXf/g7z25X8DneqnUarvyyanPZGrblY=;
-	b=lVfwLn0YTscSRiVCyDmJudX+AnfhhtaQwkCkrnbP+ZsrsfJjY0/igMoVpKCNlEfAD/
-	wyCaG6VmS5hACRxXRXY7suSFgon3Sk6lOtYF/86CFgOeAesiJvYK7MjRS8OJR0E7/BLv
-	ejnGgXa0EKFbXLQIjyK2sd3mcrQ9axG8HH6SkRc68Qr7jmKGN0pEE4zeH+B/AcnB+/nD
-	iLt+cYGOkQlOanwzrygXfYdOqf2G7vpO4KSLecWmyqv4gWkmTHrNV8u4ZJkFh78gc7UB
-	i3YHYHQxUVmvsBSCAdiA4X9V8O+wB3acgLOnHRkYhCfD4pDvjGa/He/KMIIozD5N0z8I
-	lv0A==
-X-Received: by 10.15.102.71 with SMTP id bq47mr4445032eeb.66.1380039092855;
-	Tue, 24 Sep 2013 09:11:32 -0700 (PDT)
-Received: from [192.168.1.113] (31-249.1-85.cust.bluewin.ch. [85.1.249.31])
-	by mx.google.com with ESMTPSA id
-	bn13sm54803508eeb.11.1969.12.31.16.00.00
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Tue, 24 Sep 2013 09:11:32 -0700 (PDT)
-Message-ID: <5241B9B3.3000402@gmail.com>
-Date: Tue, 24 Sep 2013 18:11:31 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20130821 Icedove/17.0.8
-MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: grub2 boot root-on-zfs errors
-References: <CAPSTsksxvxjfjRNAKRzuEeb534OxyVE77XjEN1pVAh7Q1Ej4gg@mail.gmail.com>
-	<CAPSTskujZ10jENh-mDbKLoEQQXHSk7=z498u1_uiOE87aWWuUA@mail.gmail.com>
-In-Reply-To: <CAPSTskujZ10jENh-mDbKLoEQQXHSk7=z498u1_uiOE87aWWuUA@mail.gmail.com>
-X-Enigmail-Version: 1.5.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="----enig2IEPMHQHVFISACLFVMMCV"
+	(envelope-from <jonmccune@google.com>) id 1VOePg-0001QU-Sr
+	for grub-devel@gnu.org; Tue, 24 Sep 2013 22:01:12 -0400
+Received: by mail-yh0-f74.google.com with SMTP id c41so623380yho.5
+	for <grub-devel@gnu.org>; Tue, 24 Sep 2013 19:01:11 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=20120113;
+	h=from:to:cc:subject:date:message-id;
+	bh=wDJf06b/rZgtDc0ot43/ujEhd8bOddr9xY35BkyjNDc=;
+	b=Z2mGvEfAMIoXEleCJsuc9bClVa2vBHG51esOoiFOo7tThffB6p0+CsuYcINNwT264c
+	EhEqC8YaZiGiTfrQ4Wky2ZVQqvFkmIvgjdH5I9SjnW7s+z/Vm5wZhJUCvW3mVO+74beE
+	503TSHTO2F//qwRMFarvB6UaOzWd9gcgzBc4tMAt/WPSU7+q5VTnvzQ0uM3pmCM7vUwy
+	bjnQwIEmfY6MY2wExkmysVfLJl3gZi4HInJLMEbTy6EryDaVGGpMKo7Wi6fYUVsUHqjj
+	OCyoT+Xspv5J864WaS7DJvZzaWTs5Cf1qLlGr6F1Hi07OTff/SGZOPzcF1EnuPCncLGn
+	XTxA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:from:to:cc:subject:date:message-id;
+	bh=wDJf06b/rZgtDc0ot43/ujEhd8bOddr9xY35BkyjNDc=;
+	b=aWCcf9zhtXuGRmzSWgGFxiugKBQjRJ+0T61W7boGWhuAx17ZYX2HkIdkJUfuMCeycd
+	29xYq01BwBBmEkO9jDXQlYyeg8JKi5i8n3x6ku86fRaLl07RBthlehfkQw/lLZ3roj8C
+	T1AZvKMuTIOVlw661JJi57q2gPozQ7d4vxRF5hcAHVEHjFAAv9EXsmU7nAoxg6hTMdh7
+	y958L4YIQ437mDcKccc4rgfeMLBOLFjJdnffSudcRfaPvVQ+AhRAGWv8UqrZfh2e90IB
+	BhpNznYom18UaUGRsuzCidwE6pWYSdClEYq6Wz0VcobX7WD+zm8CS+KUl+dPV0bmVUCr
+	M9tw==
+X-Gm-Message-State: ALoCoQlFGT/hap6KiwxFqdgLrtPCXcEw6bRkyoi3IYIhMTAS8BvedX020aPO8BewoyfBNneHCsINcl8K6CPxS6sEB2nIKtuiyoLYyyRFO3py+hePn/ZiuETYL1u9gkpUibxAWzqNqe3ilH98FHO/qfo9JkP+4Z9QpLFJXCVk7uaginS745HImlpjvyPy2oyAfpS6m/p0kMbjf97oKLNobPOJeFyx33cAts1EYRrDxPJWhZmPV4rxiVQ=
+X-Received: by 10.236.93.45 with SMTP id k33mr10425739yhf.19.1380074471893;
+	Tue, 24 Sep 2013 19:01:11 -0700 (PDT)
+Received: from corp2gmr1-2.hot.corp.google.com
+	(corp2gmr1-2.hot.corp.google.com [172.24.189.93])
+	by gmr-mx.google.com with ESMTPS id
+	d23si5009146yhn.2.1969.12.31.16.00.00
+	(version=TLSv1.1 cipher=AES128-SHA bits=128/128);
+	Tue, 24 Sep 2013 19:01:11 -0700 (PDT)
+Received: from yinz.mtv.corp.google.com (yinz.mtv.corp.google.com
+	[172.17.81.122])
+	by corp2gmr1-2.hot.corp.google.com (Postfix) with ESMTP id 7E7D55A4288; 
+	Tue, 24 Sep 2013 19:01:11 -0700 (PDT)
+Received: by yinz.mtv.corp.google.com (Postfix, from userid 184367)
+	id 28C20C3E8E; Tue, 24 Sep 2013 19:01:11 -0700 (PDT)
+From: Jon McCune <jonmccune@google.com>
+To: grub-devel@gnu.org
+Subject: [PATCH v4 0/4] Add whitelisting support for load_env
+Date: Tue, 24 Sep 2013 19:00:28 -0700
+Message-Id: <1380074432-27299-1-git-send-email-jonmccune@google.com>
+X-Mailer: git-send-email 1.8.4
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4013:c01::233
+X-Received-From: 2607:f8b0:4002:c01::24a
+Cc: Jon McCune <jonmccune@google.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,33 +70,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 24 Sep 2013 16:11:56 -0000
+X-List-Received-Date: Wed, 25 Sep 2013 02:01:16 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
-------enig2IEPMHQHVFISACLFVMMCV
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+These patches add support to load_env and save_env to work nicely
+in concert with check_signatures=enforce.  This represents an
+evolution from the design in my email to grub-devel entitled
+"Proposal to enable savedefault, one-shot reboot, etc with
+check_signatures=enforce".  In particular, no new commands are added.
+Instead, the behavior of load_env is modified based on the presence
+of a whitelist of environment variables to be updated from an
+untrusted grubenv-style file.
 
-On 24.09.2013 17:49, Beeblebrox wrote:
-> Neither of the above entries work.
-Neither of them is correct. Please reread what Andrey said. poolname is
-not part of the path.
-Also grub 2.00 is not enough for version 5000. You need current trunk
+Some additional work is done to make this support usable:
+A {-k, --pubkey} option is added to:
+grub-install, grub-mkrescue, grub-mkstandalone, grub-mknetdir.
+See the individual patch descriptions for more specifics.
 
+Jon McCune (4):
+  style: indent --no-tabs --gnu-style grub-core/commands/loadenv.c
+  load_env support for whitelisting which variables are read from an env
+    file, even if check_signatures=enforce
+  save_env should work, even if check_signatures=enforce
+  Add (multiple) -k, --pubkey=FILE support to installation commands.
 
-------enig2IEPMHQHVFISACLFVMMCV
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+ grub-core/commands/loadenv.c | 139 ++++++++++++++++++++++++++++---------------
+ grub-core/lib/envblk.c       |  20 ++++++-
+ include/grub/lib/envblk.h    |   8 +++
+ util/grub-editenv.c          |   2 +-
+ util/grub-install.in         |   8 +--
+ util/grub-install_header     |  17 ++++++
+ util/grub-mknetdir.in        |   2 +-
+ util/grub-mkrescue.in        |  12 ++--
+ util/grub-mkstandalone.in    |   2 +-
+ 9 files changed, 146 insertions(+), 64 deletions(-)
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.14 (GNU/Linux)
-Comment: Using GnuPG with Icedove - http://www.enigmail.net/
+-- 
+1.8.4
 
-iF4EAREKAAYFAlJBubMACgkQNak7dOguQgmqtgD/RhXKDzyPvFk+Nn2mb4l4cRTJ
-W2+ZPcDaXLan10c1lgwA/2Sykg8n9yUbY8wgvx/uFR0DcEpEDFsnoUqU58eTqBDI
-=yn0q
------END PGP SIGNATURE-----
-
-------enig2IEPMHQHVFISACLFVMMCV--
 
