@@ -1,56 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VPGjv-0007sO-BU
-	for mharc-grub-devel@gnu.org; Thu, 26 Sep 2013 14:56:39 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:57771)
+	id 1VPGo1-00017m-Pl
+	for mharc-grub-devel@gnu.org; Thu, 26 Sep 2013 15:00:53 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:58590)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <Darren.Moffat@Oracle.COM>) id 1VPGjk-0007iZ-RW
-	for grub-devel@gnu.org; Thu, 26 Sep 2013 14:56:37 -0400
+	(envelope-from <seth.goldberg@oracle.com>) id 1VPGns-00014Z-3S
+	for grub-devel@gnu.org; Thu, 26 Sep 2013 15:00:52 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <Darren.Moffat@Oracle.COM>) id 1VPGjb-00047b-U1
-	for grub-devel@gnu.org; Thu, 26 Sep 2013 14:56:28 -0400
-Received: from aserp1040.oracle.com ([141.146.126.69]:35702)
+	(envelope-from <seth.goldberg@oracle.com>) id 1VPGnj-0005VB-42
+	for grub-devel@gnu.org; Thu, 26 Sep 2013 15:00:43 -0400
+Received: from aserp1040.oracle.com ([141.146.126.69]:37920)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <Darren.Moffat@Oracle.COM>) id 1VPGjb-00047F-OT
-	for grub-devel@gnu.org; Thu, 26 Sep 2013 14:56:19 -0400
+	(envelope-from <seth.goldberg@oracle.com>) id 1VPGni-0005V7-UA
+	for grub-devel@gnu.org; Thu, 26 Sep 2013 15:00:35 -0400
 Received: from ucsinet22.oracle.com (ucsinet22.oracle.com [156.151.31.94])
 	by aserp1040.oracle.com (Sentrion-MTA-4.3.1/Sentrion-MTA-4.3.1) with
-	ESMTP id r8QIuDRC029609
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
-	Thu, 26 Sep 2013 18:56:14 GMT
-Received: from aserz7021.oracle.com (aserz7021.oracle.com [141.146.126.230])
+	ESMTP id r8QJ0Xn3001776
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
+	for <grub-devel@gnu.org>; Thu, 26 Sep 2013 19:00:34 GMT
+Received: from aserz7022.oracle.com (aserz7022.oracle.com [141.146.126.231])
 	by ucsinet22.oracle.com (8.14.4+Sun/8.14.4) with ESMTP id
-	r8QIuDFF001913
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NO);
-	Thu, 26 Sep 2013 18:56:13 GMT
-Received: from abhmt108.oracle.com (abhmt108.oracle.com [141.146.116.60])
-	by aserz7021.oracle.com (8.14.4+Sun/8.14.4) with ESMTP id
-	r8QIuCZP019580; Thu, 26 Sep 2013 18:56:12 GMT
-Received: from [10.163.198.80] (/10.163.198.80)
+	r8QJ0WYV012728
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NO)
+	for <grub-devel@gnu.org>; Thu, 26 Sep 2013 19:00:32 GMT
+Received: from abhmt110.oracle.com (abhmt110.oracle.com [141.146.116.62])
+	by aserz7022.oracle.com (8.14.4+Sun/8.14.4) with ESMTP id
+	r8QJ0WMm014900
+	for <grub-devel@gnu.org>; Thu, 26 Sep 2013 19:00:32 GMT
+Received: from bergsoft (/10.132.136.136)
 	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Thu, 26 Sep 2013 11:56:12 -0700
-Message-ID: <52448345.5050407@Oracle.COM>
-Date: Thu, 26 Sep 2013 19:56:05 +0100
-From: Darren J Moffat <Darren.Moffat@Oracle.COM>
-Organization: Oracle Solaris Security
-User-Agent: Mozilla/5.0 (X11; SunOS i86pc;
-	rv:17.0) Gecko/20130718 Thunderbird/17.0.6
-MIME-Version: 1.0
+	with ESMTP ; Thu, 26 Sep 2013 12:00:31 -0700
+Date: Thu, 26 Sep 2013 11:57:06 -0700 (PDT)
+From: Seth Goldberg <seth.goldberg@oracle.com>
+X-X-Sender: sethg@bergsoft
 To: The development of GNU GRUB <grub-devel@gnu.org>
 Subject: Re: [RFC] grub-install C rewrite
+In-Reply-To: <52448222.4010608@gmail.com>
+Message-ID: <alpine.GSO.2.00.1309261153250.12024@oretfbsg>
 References: <524431E6.60807@gmail.com>
 	<20130926133504.GQ13097@csclub.uwaterloo.ca>
 	<6B80BB20-BE16-4296-9175-CBC0DD12D004@oracle.com>
 	<52448222.4010608@gmail.com>
-In-Reply-To: <52448222.4010608@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+User-Agent: Alpine 2.00 (GSO 1167 2008-08-23)
+MIME-Version: 1.0
+Content-Type: MULTIPART/MIXED;
+	BOUNDARY="-559023410-1250535321-1380221827=:12024"
 X-Source-IP: ucsinet22.oracle.com [156.151.31.94]
-Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by aserp1040.oracle.com id
-	r8QIuDRC029609
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
 X-Received-From: 141.146.126.69
-Cc: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,27 +59,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 26 Sep 2013 18:56:37 -0000
+X-List-Received-Date: Thu, 26 Sep 2013 19:00:52 -0000
+
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
+
+---559023410-1250535321-1380221827=:12024
+Content-Type: TEXT/PLAIN; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: QUOTED-PRINTABLE
 
 
 
-On 09/26/13 19:51, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
+Quoting Vladimir '=CF=86-coder/phcoder' Serbinenko, who wrote the following=
+ on...:
+
 > On 26.09.2013 19:10, Seth Goldberg wrote:
 >>
->>   Ditto here.  I'd prefer it stay *sh.
+>>  Ditto here.  I'd prefer it stay *sh.
 >>
 > Even if it would mean to go with bash?
 > Solaris was one of the worst platforms for making grub-install work
 > there due to its very limited shell and standard tools behaving
 > differently. Frankly I wouldn't be surprised if it got broken for
 > solaris again.
-> I see Solaris as one of platforms which can benefit a lot from this mov=
-e.
+> I see Solaris as one of platforms which can benefit a lot from this move.
 
-bash is always installed on Solaris 11 onwards (11.1 is when it moved=20
-from legacy GRUB to GRU2) - not least of which because it is root's=20
-login shell.
+  My motivation was mainly from a maintenance perspective, but it really=20
+depends on how well-structured the C is.  In the past, some essential code=
+=20
+(*cough* relocator) was implemented monolithically and was extremely diffic=
+ult=20
+to understand.  There are certainly a lot of positives to implementing it i=
+n C=20
+(the tons of forks from the file-copies can be eliminated, for example).
 
---=20
-Darren J Moffat
+  NB: bash is a first-class shell on Solaris these days, so I'm not too=20
+concerned about that.
+
+  Thanks,
+  --S
+---559023410-1250535321-1380221827=:12024--
 
