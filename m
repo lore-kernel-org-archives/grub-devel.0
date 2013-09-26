@@ -1,55 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VPGUR-0002QP-Ce
-	for mharc-grub-devel@gnu.org; Thu, 26 Sep 2013 14:40:39 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:53802)
+	id 1VPGdh-0004ZA-V9
+	for mharc-grub-devel@gnu.org; Thu, 26 Sep 2013 14:50:13 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:55836)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jonmccune@google.com>) id 1VPGUK-0002Q8-9Z
-	for grub-devel@gnu.org; Thu, 26 Sep 2013 14:40:37 -0400
+	(envelope-from <phcoder@gmail.com>) id 1VPGdX-0004U3-Vx
+	for grub-devel@gnu.org; Thu, 26 Sep 2013 14:50:12 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jonmccune@google.com>) id 1VPGUG-0007ZJ-5m
-	for grub-devel@gnu.org; Thu, 26 Sep 2013 14:40:32 -0400
-Received: from mail-ie0-x235.google.com ([2607:f8b0:4001:c03::235]:49678)
+	(envelope-from <phcoder@gmail.com>) id 1VPGdP-0001eM-JZ
+	for grub-devel@gnu.org; Thu, 26 Sep 2013 14:50:03 -0400
+Received: from mail-ee0-x230.google.com ([2a00:1450:4013:c00::230]:65531)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jonmccune@google.com>) id 1VPGUG-0007ZC-0A
-	for grub-devel@gnu.org; Thu, 26 Sep 2013 14:40:28 -0400
-Received: by mail-ie0-f181.google.com with SMTP id tp5so1946008ieb.26
-	for <grub-devel@gnu.org>; Thu, 26 Sep 2013 11:40:26 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type; bh=kS1n1uibeHIo/0Kqs2q5kBoj71GnABOiTwYPYW4GgAw=;
-	b=J3gpLYuf9q9KlQasXBw66tuH2mY85/LD73/zQ9NlGjlH8vPqH38Gs7i/CeIKinQ3x0
-	bKLNVsssYWzvydPvaNfa05HwQFbjn6tSiPZKyHdpmVEqOkhSRvPtTp/OIW/lZ5t0ouZo
-	Cqxp0KyUBa+89D8oH9bE3hKu5EHF3PfmkFJgEdywHJtuhhumolt8ObarYcRPIhu4KFiC
-	VMIgr1ib7K86diqgGIcUGZ+gnri0Dmahv5hoS4CfCHwxgWv1jXz8dHaQxg+vbMIgnUhI
-	O/n3UrgzQtKJkeH7GKJjJTjBVe/rSVtaFfUyAk4OsC4G+qX2v0jlGM7c8NlVmi72xuPF
-	lK/w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:in-reply-to:references:date
-	:message-id:subject:from:to:content-type;
-	bh=kS1n1uibeHIo/0Kqs2q5kBoj71GnABOiTwYPYW4GgAw=;
-	b=LwYhKLCgg1r+vr0tYtPR9cJjxpa1gBhNM2KHs2J5ofnjuZPdF8PqIy9ZC5mCokVljA
-	DCHykkVKf1LGVBJw4o3eLYypzjsELDf1NTjMoloCX18B03floPNc7So6wYj9/tmnvbfe
-	5VWBYdHgRzz5WSm9PBinzTO7QEmlIaCIraC1D3OIVKgr9lF8Z41z/h5HIk8WgI5j0lwJ
-	MJV2ncCqvaP07zrnnuOzzVcVytj0l2CxCerE5wC1eKm0cXQZxRDuwrzSpO9eoNKTpI5c
-	90NF4DWAB7nUPRGT1Z3sz3HlGL6i8Y+6H5+corBzp938C8y435S4KW9FS1UzulfkUTrC
-	qTXg==
-X-Gm-Message-State: ALoCoQlgBZr7Nqiuw0eWrpC6vKCEE661hl4aDP+MryB+2OnsAXxPmxHmLqB4Wplp1G25Fpm4Vi+I9QmOAxLO8uy7GCcSLc7FooYsvvF2skaFtJFCV1EUcFHsF9pn4ljHluwz0g/cWZr/NUHqrKcmBTmtxHaQERAMet7sjiUZIwo/V6Bin+fw72qwsXWrwmAD71ShAD/c6TnU
+	(envelope-from <phcoder@gmail.com>) id 1VPGdP-0001e7-CS
+	for grub-devel@gnu.org; Thu, 26 Sep 2013 14:49:55 -0400
+Received: by mail-ee0-f48.google.com with SMTP id l10so736304eei.7
+	for <grub-devel@gnu.org>; Thu, 26 Sep 2013 11:49:54 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type;
+	bh=Eny+5UcTPjklKIomu0vKdPLdmdW0/q/JTDhDC/EBRmc=;
+	b=pth4CIIL36XG/QdmxrPZhUn0yFljQ2+cf0uUBnk+W7YPZlEF0kiPARfQcCOVkBH6DL
+	5B87SojYp2s8plrZviMJ/gMIudu3pXEzyA+/VqoCAjqEmWJSdbojxUlth88sW7rq5eBG
+	Knf9Lts7PlKpcjEb9B9MfPUh7r7JKOikvQDgm0f6ObDT+byW2FWfqDMwjHLAf5kYbGtD
+	o3iVTRMfTcUBJGPebcBdw1vWXK4/ieV0hmph/gkqK1wLn71fEM7IvlIBC5SiRK+q/kNL
+	q9Y2AfBHD9ONZKhkrKM//Qe7hop1ZEgJUclMU0aDzjVPVcZGGsmoLZe1Oh0xMbSCTHYY
+	WJ5w==
+X-Received: by 10.14.109.66 with SMTP id r42mr3482002eeg.43.1380221394212;
+	Thu, 26 Sep 2013 11:49:54 -0700 (PDT)
+Received: from [192.168.1.113] (31-249.1-85.cust.bluewin.ch. [85.1.249.31])
+	by mx.google.com with ESMTPSA id h45sm7122117eeg.5.1969.12.31.16.00.00
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Thu, 26 Sep 2013 11:49:53 -0700 (PDT)
+Message-ID: <524481D0.80206@gmail.com>
+Date: Thu, 26 Sep 2013 20:49:52 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:17.0) Gecko/20130821 Icedove/17.0.8
 MIME-Version: 1.0
-X-Received: by 10.43.63.15 with SMTP id xc15mr2713708icb.67.1380220826539;
-	Thu, 26 Sep 2013 11:40:26 -0700 (PDT)
-Received: by 10.64.232.9 with HTTP; Thu, 26 Sep 2013 11:40:26 -0700 (PDT)
-In-Reply-To: <CAPSTsks13z4HTQ5yH8M+39H-qWc4UrZA+Uc7WJn4R3dF4p4Whw@mail.gmail.com>
-References: <CAPSTsks13z4HTQ5yH8M+39H-qWc4UrZA+Uc7WJn4R3dF4p4Whw@mail.gmail.com>
-Date: Thu, 26 Sep 2013 11:40:26 -0700
-Message-ID: <CADtfRCVT997bbwJ+KvnQ3wK6aY9pe-JPkQZm7+tiq1cUJ42Tbw@mail.gmail.com>
-Subject: Re: trunk download choices
-From: Jonathan McCune <jonmccune@google.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=bcaec51d2a3413fca804e74db44c
+Subject: Re: [RFC] grub-install C rewrite
+References: <524431E6.60807@gmail.com>
+	<20130926133504.GQ13097@csclub.uwaterloo.ca>
+	<52443DA7.1030707@gmail.com>
+	<20130926144400.GR13097@csclub.uwaterloo.ca>
+In-Reply-To: <20130926144400.GR13097@csclub.uwaterloo.ca>
+X-Enigmail-Version: 1.5.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="----enig2XEFOUDDJNDVDWDDXVDWB"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2607:f8b0:4001:c03::235
+X-Received-From: 2a00:1450:4013:c00::230
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,68 +63,92 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 26 Sep 2013 18:40:37 -0000
+X-List-Received-Date: Thu, 26 Sep 2013 18:50:12 -0000
 
---bcaec51d2a3413fca804e74db44c
-Content-Type: text/plain; charset=ISO-8859-1
-
-sudo apt-get install git-bzr
-git clone bzr::http://bzr.savannah.gnu.org/r/grub/trunk/grub
-
-... works as one would expect a git repo to work.
-
-
-On Thu, Sep 26, 2013 at 11:12 AM, Beeblebrox <zaphod@berentweb.com> wrote:
-
-> How can I checkout/download grub trunk?
-> Is bzr the only option (http://bzr.savannah.gnu.org/r/grub/trunk/grub/)?
-> Or is there any other alternative including svn, git, tarball?
->
-> An alternative, even if not the latest version of what is in trunk,
-> would be acceptable.
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
-
---bcaec51d2a3413fca804e74db44c
-Content-Type: text/html; charset=ISO-8859-1
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+------enig2XEFOUDDJNDVDWDDXVDWB
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-<div dir=3D"ltr"><div style=3D"font-family:arial,sans-serif;font-size:13px"=
->sudo apt-get install git-<span class=3D"">bzr</span></div><span style=3D"f=
-ont-family:arial,sans-serif;font-size:13px">git clone=A0</span><span class=
-=3D"" style=3D"font-family:arial,sans-serif;font-size:13px">bzr</span><span=
- style=3D"font-family:arial,sans-serif;font-size:13px">::</span><a href=3D"=
-http://bzr.savannah.gnu.org/r/grub/trunk/grub" target=3D"_blank" style=3D"f=
-ont-family:arial,sans-serif;font-size:13px">http://<span class=3D"">bzr</sp=
-an>.savannah.gnu.org/r/grub/trunk/grub</a><br style=3D"font-family:arial,sa=
-ns-serif;font-size:13px">
-<div style=3D"font-family:arial,sans-serif;font-size:13px"><br></div><div s=
-tyle=3D"font-family:arial,sans-serif;font-size:13px">... works as one would=
- expect a git repo to work.</div></div><div class=3D"gmail_extra"><br><br><=
-div class=3D"gmail_quote">
-On Thu, Sep 26, 2013 at 11:12 AM, Beeblebrox <span dir=3D"ltr">&lt;<a href=
-=3D"mailto:zaphod@berentweb.com" target=3D"_blank">zaphod@berentweb.com</a>=
-&gt;</span> wrote:<br><blockquote class=3D"gmail_quote" style=3D"margin:0 0=
- 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">
-How can I checkout/download grub trunk?<br>
-Is bzr the only option (<a href=3D"http://bzr.savannah.gnu.org/r/grub/trunk=
-/grub/" target=3D"_blank">http://bzr.savannah.gnu.org/r/grub/trunk/grub/</a=
->)?<br>
-Or is there any other alternative including svn, git, tarball?<br>
-<br>
-An alternative, even if not the latest version of what is in trunk,<br>
-would be acceptable.<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bl=
-ank">https://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
-</blockquote></div><br></div>
+On 26.09.2013 16:44, Lennart Sorensen wrote:
+>> windows is low priority and more of a bonus. The problems of handling
+>> anything that looks like a list (e.g. list of devices where / resides =
+on
+>> in case of btrfs) and code becoming hairy to handle those cases is
+>> bigger reason.
+>=20
+> Sure lists can be a hassle.
+>=20
+> I didn't check lately, but does grub-install understand a list of devic=
+es
+> to install to yet?
+>=20
+> ie:  grub-install /dev/sda /dev/sdb
+>=20
+> After all if I have software raid, both those devices contain /boot and=
 
---bcaec51d2a3413fca804e74db44c--
+> are valid to boot from.  And since on things like IBM powerpc,
+> grub-install likes to update the firmware with the list of boot devices=
+,
+> they do all have to be specified at once or you end up with the wrong
+> list (which so far I have worked around by manually fixing the firmware=
+
+> settings after updating grub, which doesn't happen very often lately).
+>=20
+> So calling grub-install for each device in turn (as I believe Debian
+> does on x86 if you tell it multiple boot devices), does not actually
+> give the correct result.
+>=20
+This is interesting testcase which wasn't brought before. This would
+potentially involve creating several core.img or forcing UUID when using
+multiple devices. Again, pretty easy in C and hairy in bash due to list
+handling.
+> So really my main objection is that it is much harder to debug and fix
+> C code than it is to fix a script calling a bunch of external commands.=
+
+>=20
+> At the very least a C version of grub-install must have an option to
+> list every command it is attempting to execute externally.  Certainly
+> adding 'set -x' to grub-install has often been helpful.
+
+It's surely sth we can do. grub-install does only following that is
+affecting system:
+1) mkdir -p
+2) copy files. We can write exact copy commands
+3) grub-mkimage. We can do the same.
+4) grub-setup. Ditto
+5) Create load.cfg. Ditto.
+6) calling external commands.
+ We can have 4 levels of verbosity:
+0) quiet,
+1) write to stderr the commands
+2) like 1 but show grub_util_info
+3) additionally show grub_dprintf
+
+It's also possible to have options --dry-run (doesn't really do the
+changes, except, perhaps, "mkdir -p") and --gen-script which would
+generate a list of commands which when executed would do exactly as if
+grub-install was run. So you can do
+grub-install --dry-run --gen-script=3D/tmp/myinstall ...
+<change /tmp/myinstall to will>
+/tmp/myinstall
+This has additional advantage of see which commands are really executed
+without having to understand the whole command flow.
+
+
+------enig2XEFOUDDJNDVDWDDXVDWB
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.14 (GNU/Linux)
+Comment: Using GnuPG with Icedove - http://www.enigmail.net/
+
+iF4EAREKAAYFAlJEgdAACgkQNak7dOguQgnDFAD6Am5FiEwH1BIixTofsW6sWwgg
+aVG4sntUnXPdB3v3E+AA/AgXXVPFX49F2e6/cBmkXm8Og2L90JHZ/BN479+vTdG3
+=pDIh
+-----END PGP SIGNATURE-----
+
+------enig2XEFOUDDJNDVDWDDXVDWB--
 
