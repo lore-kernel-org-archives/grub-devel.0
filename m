@@ -1,54 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VPOSD-00063g-JZ
-	for mharc-grub-devel@gnu.org; Thu, 26 Sep 2013 23:10:53 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:35870)
+	id 1VPVSG-0003Hd-07
+	for mharc-grub-devel@gnu.org; Fri, 27 Sep 2013 06:39:24 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:37600)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VPOS3-00062r-Fc
-	for grub-devel@gnu.org; Thu, 26 Sep 2013 23:10:51 -0400
+	(envelope-from <g2p.code@gmail.com>) id 1VPVSD-0003HN-T7
+	for grub-devel@gnu.org; Fri, 27 Sep 2013 06:39:22 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VPORv-00039B-1w
-	for grub-devel@gnu.org; Thu, 26 Sep 2013 23:10:43 -0400
-Received: from mail-la0-x231.google.com ([2a00:1450:4010:c03::231]:37391)
+	(envelope-from <g2p.code@gmail.com>) id 1VPVSD-0004dk-47
+	for grub-devel@gnu.org; Fri, 27 Sep 2013 06:39:21 -0400
+Received: from mail-we0-x232.google.com ([2a00:1450:400c:c03::232]:48076)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VPORu-000393-Q4
-	for grub-devel@gnu.org; Thu, 26 Sep 2013 23:10:34 -0400
-Received: by mail-la0-f49.google.com with SMTP id ev20so1634960lab.8
-	for <grub-devel@gnu.org>; Thu, 26 Sep 2013 20:10:33 -0700 (PDT)
+	(envelope-from <g2p.code@gmail.com>) id 1VPVSC-0004dc-UX
+	for grub-devel@gnu.org; Fri, 27 Sep 2013 06:39:21 -0400
+Received: by mail-we0-f178.google.com with SMTP id u57so2495945wes.9
+	for <grub-devel@gnu.org>; Fri, 27 Sep 2013 03:39:19 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:subject:message-id:in-reply-to:references:mime-version
-	:content-type; bh=uKkXslc2gOLlHLzhG8/LyvzsApmHmLQYV83tPP5IaIw=;
-	b=dfoivcaOpmyHuqDkbZ10xko7MV84T3YDhNVQzq1oXOvPzb1jkBbpjkCIzgj66mb2Dd
-	BW0T0zKbnX5J/XvT1pQbIoF2KUHCxmXWBJAXjZ468VWRyl21dtLWlmm9R2D0TLcXUXE4
-	jdNZMB2G14ChJhp6EkAhyCYE3wBNziFdcjWItsXtEGznOBdiPAKvHpx/JOdALfhdt7bI
-	n2nL+pIe6348zbvu8ebke2hU4BvJLwA9VkqrTTiZBPWcN4x7rFLubjOUH85QmBOIEyTm
-	bv/HMU57C2pAuY7A1Qq9kZ10srfxU4ryE4Rqf4rvoZ8v2v3wIUbX7JJUWRq3bGUHItUL
-	nFzg==
-X-Received: by 10.112.29.147 with SMTP id k19mr6696408lbh.9.1380251433839;
-	Thu, 26 Sep 2013 20:10:33 -0700 (PDT)
-Received: from opensuse.site (ppp91-76-150-246.pppoe.mtu-net.ru.
-	[91.76.150.246])
-	by mx.google.com with ESMTPSA id ao4sm4018914lac.1.1969.12.31.16.00.00
-	(version=SSLv3 cipher=RC4-SHA bits=128/128);
-	Thu, 26 Sep 2013 20:10:33 -0700 (PDT)
-Date: Fri, 27 Sep 2013 07:10:32 +0400
-From: Andrey Borzenkov <arvidjaar@gmail.com>
-To: grub-devel@gnu.org
-Subject: Re: [RFC] grub-install C rewrite
-Message-ID: <20130927071032.13c85a56@opensuse.site>
-In-Reply-To: <524481D0.80206@gmail.com>
-References: <524431E6.60807@gmail.com>
-	<20130926133504.GQ13097@csclub.uwaterloo.ca>
-	<52443DA7.1030707@gmail.com>
-	<20130926144400.GR13097@csclub.uwaterloo.ca>
-	<524481D0.80206@gmail.com>
-X-Mailer: Claws Mail 3.9.0 (GTK+ 2.24.18; x86_64-suse-linux-gnu)
-Mime-Version: 1.0
-Content-Type: multipart/signed; micalg=PGP-SHA1;
-	boundary="Sig_/zKRsCntiB4C/r9=2JO/Y2RP";
-	protocol="application/pgp-signature"
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	bh=IujnFpceJXnf0xUB4RP/GV+d6Vj8US2LCvHNRdwArtQ=;
+	b=T13nkmGlU7SECKqIPWuafn0VCfHBnv+Fd1Ws9OLaY9q/X3tsXNa6TIljcNjkt3JUrn
+	M1+AlJzej4Lu1suz5lOq31k+s37SJ8rYXepqqqHd1EsOtvF3j4J+eYh21nL+1M3N+/cq
+	fPn7OMUxbdJ3Hx7V+YplYihmPUK2wMjGktsWo8GFGSgwZN/xz1h8gtGcVrvi/C3/Hzx5
+	YYuikMPgcS3buOstqAwteVM/UvGs8w9l5mYw4vrVMbaTWWDdguyzHaPLExIc/Ol9YFeC
+	rxJYYtjnU43ymNa2yTISRohgnbcOYDPraKdtd0+xRQ94gHOxwIVTt+4xscmnoqGlmSXi
+	o5IQ==
+X-Received: by 10.180.38.36 with SMTP id d4mr2006706wik.7.1380278359624;
+	Fri, 27 Sep 2013 03:39:19 -0700 (PDT)
+Received: from ?IPv6:2a01:e35:8a2c:b230:2408:120:9d59:eb5c?
+	([2a01:e35:8a2c:b230:2408:120:9d59:eb5c])
+	by mx.google.com with ESMTPSA id
+	iz19sm12620313wic.9.1969.12.31.16.00.00
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Fri, 27 Sep 2013 03:39:19 -0700 (PDT)
+Message-ID: <52456056.1030101@gmail.com>
+Date: Fri, 27 Sep 2013 12:39:18 +0200
+From: Gabriel de Perthuis <g2p.code@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:24.0) Gecko/20100101 Thunderbird/24.0
+MIME-Version: 1.0
+To: GRUB development <grub-devel@gnu.org>, 
+	LVM2 development <lvm-devel@redhat.com>,
+	Peter Rajnoha <prajnoha@redhat.com>
+Subject: Re: [PATCH] Install to LVM PVs
+References: <l1ulib$iun$1@ger.gmane.org> <5243F5FF.4000804@gmail.com>
+In-Reply-To: <5243F5FF.4000804@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::231
+X-Received-From: 2a00:1450:400c:c03::232
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,88 +61,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 27 Sep 2013 03:10:52 -0000
+X-List-Received-Date: Fri, 27 Sep 2013 10:39:23 -0000
 
---Sig_/zKRsCntiB4C/r9=2JO/Y2RP
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Le 26/09/2013 10:53, Vladimir 'φ-coder/phcoder' Serbinenko a écrit:
+> On 25.09.2013 14:39, Gabriel de Perthuis wrote:
+>> Hello,
+>> This patch lets grub install to a reserved area in LVM physical volumes.
+>> These bootloader areas can be created with LVM 2.02.99 and the
+>> --bootloaderareasize argument to pvcreate and vgconvert.
+>> I tested it in QEMU, installing to and booting a disk that contains a PV
+>> and no partition table.
+>>
+> This is not how the use of this area was imagined. There are couple of
+> subtleties which your patch didn't take in account.
+> Currently there is joint developpement with LVM guys but it wasn't
+> published yet.
 
-=D0=92 Thu, 26 Sep 2013 20:49:52 +0200
-Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=B8=
-=D1=88=D0=B5=D1=82:
+For anyone else who may be interested, apparently patches exist and are
+waiting for Peter Rajnoha to finish them.  They haven't been posted or
+discussed publicly and I've never seen them.
 
-> On 26.09.2013 16:44, Lennart Sorensen wrote:
-> >> windows is low priority and more of a bonus. The problems of handling
-> >> anything that looks like a list (e.g. list of devices where / resides =
-on
-> >> in case of btrfs) and code becoming hairy to handle those cases is
-> >> bigger reason.
-> >=20
-> > Sure lists can be a hassle.
-> >=20
-> > I didn't check lately, but does grub-install understand a list of devic=
-es
-> > to install to yet?
-> >=20
-> > ie:  grub-install /dev/sda /dev/sdb
-> >=20
-> > After all if I have software raid, both those devices contain /boot and
-> > are valid to boot from.  And since on things like IBM powerpc,
-> > grub-install likes to update the firmware with the list of boot devices,
-> > they do all have to be specified at once or you end up with the wrong
-> > list (which so far I have worked around by manually fixing the firmware
-> > settings after updating grub, which doesn't happen very often lately).
-> >=20
-> > So calling grub-install for each device in turn (as I believe Debian
-> > does on x86 if you tell it multiple boot devices), does not actually
-> > give the correct result.
-> >=20
+According to Vladimir:
+> the zone will be subdivided to cover more cases and the agreement was
+to use "pvs" to get offsets rather than having own code for this
 
-This will break in blocklist install because every time core.img is
-recreated, but I do not see why it should not work if embedding is
-possible. Challenge is to atomically detect whether this is possible or
-not for all devices before you have clobbered half of them.
-
-Although right now we first rewrite /boot/grub and then try to install;
-if installation fails, /boot/grub no more matches embedded core.img
-anyway.
-
-> This is interesting testcase which wasn't brought before. This would
-> potentially involve creating several core.img or forcing UUID when using
-> multiple devices. Again, pretty easy in C and hairy in bash due to list
-> handling.
-
-Why it would require separate core.img? core.img needs to know how
-access /boot/grub, and /boot/grub remains the same. Same with UUID. Or
-do I miss something here?
-
->=20
-> It's also possible to have options --dry-run (doesn't really do the
-> changes, except, perhaps, "mkdir -p") and --gen-script which would
-> generate a list of commands which when executed would do exactly as if
-> grub-install was run. So you can do
-> grub-install --dry-run --gen-script=3D/tmp/myinstall ...
-> <change /tmp/myinstall to will>
-> /tmp/myinstall
-> This has additional advantage of see which commands are really executed
-> without having to understand the whole command flow.
->=20
-
-That would definitely be useful irrespectively of which language is
-used to implement. In particular, this would allow to see list of
-modules required for a system.
-
---Sig_/zKRsCntiB4C/r9=2JO/Y2RP
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Disposition: attachment; filename=signature.asc
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2.0.19 (GNU/Linux)
-
-iEYEARECAAYFAlJE9ygACgkQR6LMutpd94zgpgCfXYtXE0qbcpzTrqy1z5OP5HJi
-sKkAoIupbjXfxzbWILyNC8GVKHsjQldW
-=rEEk
------END PGP SIGNATURE-----
-
---Sig_/zKRsCntiB4C/r9=2JO/Y2RP--
+As shipped in 2.02.99, pvs exposes exactly one ba_start/ba_size area.
+Other areas will have to use extra extension fields and extra fields in
+the pvs output, to be compatible with released versions of LVM.
+Parsing pvs output would be easy, and will behave exactly the same as
+this patch.
 
