@@ -1,50 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VRrfw-0008DD-Hq
-	for mharc-grub-devel@gnu.org; Thu, 03 Oct 2013 18:47:16 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:50749)
+	id 1VRwOE-0005Pn-Ty
+	for mharc-grub-devel@gnu.org; Thu, 03 Oct 2013 23:49:18 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:34978)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VRrfm-0008Cv-8I
-	for grub-devel@gnu.org; Thu, 03 Oct 2013 18:47:14 -0400
+	(envelope-from <dkg@fifthhorseman.net>) id 1VRwO6-0005P3-4B
+	for grub-devel@gnu.org; Thu, 03 Oct 2013 23:49:17 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VRrfd-0004dD-P5
-	for grub-devel@gnu.org; Thu, 03 Oct 2013 18:47:06 -0400
-Received: from mail-ea0-x234.google.com ([2a00:1450:4013:c01::234]:34791)
+	(envelope-from <dkg@fifthhorseman.net>) id 1VRwNy-0002kO-Q8
+	for grub-devel@gnu.org; Thu, 03 Oct 2013 23:49:10 -0400
+Received: from che.mayfirst.org ([209.234.253.108]:53484)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VRrfd-0004d9-Hv
-	for grub-devel@gnu.org; Thu, 03 Oct 2013 18:46:57 -0400
-Received: by mail-ea0-f180.google.com with SMTP id h10so1404874eaj.39
-	for <grub-devel@gnu.org>; Thu, 03 Oct 2013 15:46:55 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject
-	:content-type; bh=wtlI3Z9hymuUfXAOR+k7167IgkyIiMQSN2IxL407sz0=;
-	b=vWwHTQqNwYJVoVqltNumAFBt6MaaSDkltrO2H8pDTTzWAkf0v/R0pOh1AAPZine9J9
-	eFxldpMif7hisf/fdgnNP03191XUxcqN5xFUOry27gDOPoS6xYfgZw5RLUHJDPm+F76f
-	oLsMsLigVsX78btATLh0z49MIpQnw+6fPIJuP4v4JS84cxiyufau4/Ut+BBMzYirZWm4
-	cVvp9f+OCB403HBUsZSjJR2c4LFIufAoLTPUTIDnMyscKM5MMXIttHSWRVF23GyDIgK1
-	jRtvVTeFhnwu61x23rU4cd3ucLSCCkGTXff0yIsteFIn16VIFH1SmYcFeGxRbHnzJ8ah
-	E9bQ==
-X-Received: by 10.14.214.136 with SMTP id c8mr16161878eep.6.1380840415422;
-	Thu, 03 Oct 2013 15:46:55 -0700 (PDT)
-Received: from [192.168.1.113] (31-249.1-85.cust.bluewin.ch. [85.1.249.31])
-	by mx.google.com with ESMTPSA id b45sm20746607eef.4.1969.12.31.16.00.00
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Thu, 03 Oct 2013 15:46:54 -0700 (PDT)
-Message-ID: <524DF3DD.9030208@gmail.com>
-Date: Fri, 04 Oct 2013 00:46:53 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
+	(envelope-from <dkg@fifthhorseman.net>) id 1VRwNy-0002kE-LQ
+	for grub-devel@gnu.org; Thu, 03 Oct 2013 23:49:02 -0400
+Received: from [192.168.13.172] (lair.fifthhorseman.net [108.58.6.98])
+	by che.mayfirst.org (Postfix) with ESMTPSA id 13A1AF983
+	for <grub-devel@gnu.org>; Thu,  3 Oct 2013 23:48:58 -0400 (EDT)
+Message-ID: <524E3AAA.501@fifthhorseman.net>
+Date: Thu, 03 Oct 2013 23:48:58 -0400
+From: Daniel Kahn Gillmor <dkg@fifthhorseman.net>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
 	rv:17.0) Gecko/20130821 Icedove/17.0.8
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Subject: [RFT] Rewrite timer on arm efi and remove leftover in startup code
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: trouble (very slow reads -- disk or controller resets?) with Marvell
+	88SE92xx PCIe card
 X-Enigmail-Version: 1.5.1
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="----enig2ANVPAIGIJUNONDVLPVRC"
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4013:c01::234
+	boundary="----enig2USHWMRMUHIOVSLRODQGU"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 209.234.253.108
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -57,123 +42,59 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 03 Oct 2013 22:47:14 -0000
+X-List-Received-Date: Fri, 04 Oct 2013 03:49:17 -0000
 
 This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
-------enig2ANVPAIGIJUNONDVLPVRC
-Content-Type: multipart/mixed;
- boundary="------------060102060108090108050108"
-
-This is a multi-part message in MIME format.
---------------060102060108090108050108
+------enig2USHWMRMUHIOVSLRODQGU
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-Current timer code for ARM EFI is horror. Can anyone test this?
+hi there--
 
---------------060102060108090108050108
-Content-Type: text/x-diff;
- name="arm_efi.diff"
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: attachment;
- filename="arm_efi.diff"
+i'm trying to boot a machine with grub-pc 2.00-19 (from debian sid), off
+of two SATA disks connected to a PCIe controller.
 
-=3D=3D=3D modified file 'grub-core/kern/arm/efi/init.c'
---- grub-core/kern/arm/efi/init.c	2013-04-07 00:41:07 +0000
-+++ grub-core/kern/arm/efi/init.c	2013-10-03 22:19:23 +0000
-@@ -24,45 +24,47 @@
- #include <grub/time.h>
- #include <grub/efi/efi.h>
-=20
--/*
-- * A bit ugly, but functional - and should be completely portable.
-- */
-+static grub_uint64_t tmr;
-+static grub_efi_event_t tmr_evt;
-+
- static grub_uint64_t
--grub_efi_get_time_ms(void)
--{
--  grub_efi_time_t now;
--  grub_uint64_t retval;
--  grub_efi_status_t status;
--
--  status =3D efi_call_2 (grub_efi_system_table->runtime_services->get_ti=
-me,
--		       &now, NULL);
--  if (status !=3D GRUB_EFI_SUCCESS)
--    {
--      grub_printf("No time!\n");
--      return 0;
--    }
--  retval =3D now.year * 365 * 24 * 60 * 60 * 1000;
--  retval +=3D now.month * 30 * 24 * 60 * 60 * 1000;
--  retval +=3D now.day * 24 * 60 * 60 * 1000;
--  retval +=3D now.hour * 60 * 60 * 1000;
--  retval +=3D now.minute * 60 * 1000;
--  retval +=3D now.second * 1000;
--  retval +=3D now.nanosecond / 1000;
--=20
--  grub_dprintf("timer", "timestamp: 0x%llx\n", retval);
--
--  return retval;
-+grub_efi_get_time_ms (void)
-+{
-+  return tmr;
-+}
-+
-+static void=20
-+increment_timer (grub_efi_event_t event __attribute__ ((unused)),
-+		 void *context __attribute__ ((unused)))
-+{
-+  tmr++;
- }
-=20
- void
- grub_machine_init (void)
- {
-+  grub_efi_boot_services_t *b;
-+
-   grub_efi_init ();
-+
-+  b =3D grub_efi_system_table->boot_services;
-+
-+  efi_call_5 (b->create_event, GRUB_EFI_EVT_TIMER | GRUB_EFI_EVT_NOTIFY_=
-SIGNAL,
-+	      GRUB_EFI_TPL_CALLBACK, increment_timer, NULL, &tmr_evt);
-+  efi_call_3 (b->set_timer, tmr_evt, GRUB_EFI_TIMER_PERIODIC, 10000);
-+
-   grub_install_get_time_ms (grub_efi_get_time_ms);
- }
-=20
- void
- grub_machine_fini (void)
- {
-+  grub_efi_boot_services_t *b;
-+
-+  b =3D grub_efi_system_table->boot_services;
-+
-+  efi_call_3 (b->set_timer, tmr_evt, GRUB_EFI_TIMER_PERIODIC, 0);
-+  efi_call_1 (b->close_event, tmr_evt);
-+
-   grub_efi_fini ();
- }
+The PCIe controller is a "=E2=80=8BSYBA SI-PEX40064", and upon boot it an=
+nounces
+itself as:
 
-=3D=3D=3D modified file 'grub-core/kern/arm/efi/startup.S'
---- grub-core/kern/arm/efi/startup.S	2013-04-07 00:41:07 +0000
-+++ grub-core/kern/arm/efi/startup.S	2013-10-03 22:20:58 +0000
-@@ -33,6 +33,4 @@
- 	str	r1, [ip]
- 	ldr	ip, =3DEXT_C(grub_main)
- 	bx	ip
--	.thumb		@ For relocation debugging
--	blx	_start
- 	.end
+Marvell 88SE92xx Adapter - BIOS Version 1.0.0.1010
+PCIe x1 2.5Gbps
+Mode: PassThru AHCI
+Disks Information:
+Port     Disk Name                            Size    Speed
+S0       SATA: WDC WD2003FYYS-02W0B0          2TB     3Gb/s
+S1       SATA: ST32000644NS                   2TB     3Gb/s
+
+Both of these disks have grub installed on them, and they hang with just
+the output "GRUB" on the video console.
+
+If i boot grub 2.00-19 from a USB stick, i can get into a grub rescue
+shell just fine.  But when i do "ls" to get a listing of the disks, it
+pauses for over a minute after printing:
+
+(hd0) (hd0,msdos1) (hd1) (hd2)
+
+and before giving me back a grub> prompt.
+
+after "insmod part_gpt" and another "ls", i get:
+
+(hd0) (hd0,msdos1) (hd1) (hd1,gpt3) (hd1,gpt2) (hd1,gpt1) (hd2)
+
+and then another long hang.
+
+this makes me think that grub is causing the SATA controller to reset
+itself with every disk read or something, and then grub is waiting for
+it to come back to life before carrying on.
+
+Is this something i can debug better somehow?  is there a way to tell
+grub to be "gentler" with the controller or something to avoid these hang=
+s?
+
+	--dkg
 
 
---------------060102060108090108050108--
-
-------enig2ANVPAIGIJUNONDVLPVRC
+------enig2USHWMRMUHIOVSLRODQGU
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -182,10 +103,22 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.14 (GNU/Linux)
 Comment: Using GnuPG with Icedove - http://www.enigmail.net/
 
-iF4EAREKAAYFAlJN890ACgkQNak7dOguQgmMfQD/eFkf7VQ6A4cFxxWLF66G3M6Q
-lqIJIUXc45mYTxZMjqEBAK5Dud+EirxQ9avUIOCuL0lrSZSJGeO1sAoFV43tuMoc
-=JNXV
+iQJ8BAEBCgBmBQJSTjqqXxSAAAAAAC4AKGlzc3Vlci1mcHJAbm90YXRpb25zLm9w
+ZW5wZ3AuZmlmdGhob3JzZW1hbi5uZXRFQjk2OTEyODdBN0FEREUzNzU3RDkxMUVB
+NTI0MDFCMTFCRkRGQTVDAAoJEKUkAbEb/fpcaa4QANJF8bXEYQdaE76/veZUL0lt
+l9c7FA0PW1l4IUdfoLHhH6iJesESHzCYXk30/4EdDbLinxuYlTkAhNASQsQVuHau
+b0hwhPA6BOqKDS1PHYMJ83RN+0zrgoH4QX9oqSyydWivbOIRa3mk9JKJ0Wk0vY4I
+E5+6HIFNRg06ciGpGySHny4yvZsOPk+imhFrcjLWUZUvTRWvSM+TmWMuZxZACR/s
+lty/g0EVT14/EUm1PH8UX1wbv4smTNjED/HddCAL1q992JykwSmV+mzJv1Nbnkw1
+CZEks6nUF4UamOmAMG4hPurhh3JeeYdbbv3Z+qe5x4i1oe/j0JHSWXwDyCpVGq3P
+8e3hfcSv4a1W8WunZHBos4A0U8yyNbU36ixnf0QsF3L4wFn31LPAtyB5rWbo702x
+xovQG2dgF4vUFjjkmLx/6GHvqYGMFh/38tgYC/R2apAu7AANVyCnpWaQoh80vZ1C
+WEgtPwEFQwUVd0+pqJCZRbVojTB4hddj3BOjs703wk5+0V7hLsLJBG9C25eWz3Yv
+mYXSzUSXURNYwKcKY5ygOGr6qZkUqmpx49TUqJZFMksyCjVkuacWID8lfiqqjeIA
+JeUqyISlq3YXUpfJkhTFB1kTklnt73zESEGA+zgQZzc93tO9pFAtce2Kj8NHKBzL
+rsgQkxVBJPI34yObJ7A3
+=gAud
 -----END PGP SIGNATURE-----
 
-------enig2ANVPAIGIJUNONDVLPVRC--
+------enig2USHWMRMUHIOVSLRODQGU--
 
