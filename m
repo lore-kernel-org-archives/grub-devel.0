@@ -1,54 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VTqup-0003rE-0C
-	for mharc-grub-devel@gnu.org; Wed, 09 Oct 2013 06:22:51 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:57590)
+	id 1VTtTx-0005n4-TM
+	for mharc-grub-devel@gnu.org; Wed, 09 Oct 2013 09:07:17 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:41035)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VTqui-0003jH-JQ
-	for grub-devel@gnu.org; Wed, 09 Oct 2013 06:22:49 -0400
+	(envelope-from <ilya_bakulin@genua.de>) id 1VTtTk-0005kG-BK
+	for grub-devel@gnu.org; Wed, 09 Oct 2013 09:07:16 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VTqud-00069T-8a
-	for grub-devel@gnu.org; Wed, 09 Oct 2013 06:22:44 -0400
-Received: from mail-ea0-x231.google.com ([2a00:1450:4013:c01::231]:33806)
+	(envelope-from <ilya_bakulin@genua.de>) id 1VTtTJ-0001gs-Q8
+	for grub-devel@gnu.org; Wed, 09 Oct 2013 09:07:04 -0400
+Received: from gg6-2.genua.de ([2001:a60:f08e:c000::2]:29776 helo=gg.genua.de)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VTquc-00069C-TK
-	for grub-devel@gnu.org; Wed, 09 Oct 2013 06:22:39 -0400
-Received: by mail-ea0-f177.google.com with SMTP id f15so284402eak.8
-	for <grub-devel@gnu.org>; Wed, 09 Oct 2013 03:22:37 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=G3sDyvas/NbnfjSTlm9HD8xdmnY1wV7pXfCP0KIulGE=;
-	b=QChY0SrwfCfA/Wdw9Wf5UYB/bxmvfT5xf6dMjlJDG7N4zv9ozsTMegyj6WORrxyqXV
-	zLIJQug7K1gMQ/G3d8ZvbXfLVf0tpDZ2gsAo0+qKEhqFPKvLjG6KKzK6DDAMP4T0FLYt
-	UhPp8Zjx9QA726uT8dMu9jCxn1+5BSN9XFR68lsvwv528Y1LQA2kiX4iozwzLpw11sP3
-	eZip9ybf7rxabyLg+H0zP9SaYKNOPlBD/QOwpreCGU51XT0YKK0POHgPLBMEkUMk7/ih
-	efIIiUrUIVQ4QovnTJz8eY88d3+DIM2XsfBXWVxT/yweNsViT357IaquznL6G4w9F767
-	50TA==
-X-Received: by 10.14.246.11 with SMTP id p11mr10567846eer.9.1381314157470;
-	Wed, 09 Oct 2013 03:22:37 -0700 (PDT)
-Received: from [192.168.42.25] (215-226.197-178.cust.bluewin.ch.
-	[178.197.226.215])
-	by mx.google.com with ESMTPSA id z12sm87035943eev.6.1969.12.31.16.00.00
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Wed, 09 Oct 2013 03:22:36 -0700 (PDT)
-Message-ID: <52552E67.80700@gmail.com>
-Date: Wed, 09 Oct 2013 12:22:31 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20130821 Icedove/17.0.8
-MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
+	(envelope-from <ilya_bakulin@genua.de>) id 1VTtTJ-0001bT-J9
+	for grub-devel@gnu.org; Wed, 09 Oct 2013 09:06:37 -0400
+Received: from gg.genua.de (localhost.genua.de [127.0.0.1])
+	by gg.genua.de (8.14.5/8.14.5) with ESMTP id r99D6TQf024049
+	for <grub-devel@gnu.org>; Wed, 9 Oct 2013 15:06:29 +0200 (CEST)
+Received: (from localhost) by gg.genua.de (MSCAN) id
+	3/gg.genua.de/smtp-gw/mscan; Wed Oct  9 15:06:29 2013
+From: Ilya Bakulin <Ilya_Bakulin@genua.de>
+To: grub-devel@gnu.org
 Subject: Re: [PATCH] A couple of fixes for OpenBSD
+Date: Wed, 9 Oct 2013 15:06:25 +0200
+User-Agent: KMail/1.9.10 (enterprise35
+	20120322.0d8ab49a133482885a7a6ae00ec4472b1859206f)
 References: <201310091139.26628.Ilya_Bakulin@genua.de>
-In-Reply-To: <201310091139.26628.Ilya_Bakulin@genua.de>
-X-Enigmail-Version: 1.5.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="----enig2BTFWFBDOOKAWFWUVVHUS"
+	<52552E67.80700@gmail.com>
+In-Reply-To: <52552E67.80700@gmail.com>
+X-KMail-QuotePrefix: > 
+MIME-Version: 1.0
+Content-Type: Text/Plain;
+  charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
+Message-ID: <201310091506.25529.Ilya_Bakulin@genua.de>
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4013:c01::231
+X-Received-From: 2001:a60:f08e:c000::2
+Cc: Vladimir =?utf-8?q?=27=CF=86-coder/phcoder=27?= Serbinenko
+	<phcoder@gmail.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,82 +50,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 09 Oct 2013 10:22:50 -0000
+X-List-Received-Date: Wed, 09 Oct 2013 13:07:17 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
-------enig2BTFWFBDOOKAWFWUVVHUS
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+On Wednesday 09 October 2013 12:22:31 Vladimir '=CF=86-coder/phcoder' Serbi=
+nenko=20
+wrote:
+> On 09.10.2013 11:39, Ilya Bakulin wrote:
+> > Hi,
+> > attached is a small fix for getroot.c to make the conversion between
+> > partition names and drive names work correctly on OpenBSD.
+>
+> This patch looks like one of the numerous fixes I've done recently. Do I
+> get it correctly that you used some older version? Is there a problem
+> with current trunk?
 
-On 09.10.2013 11:39, Ilya Bakulin wrote:
-> Hi,
-> attached is a small fix for getroot.c to make the conversion between pa=
-rtition=20
-> names and drive names work correctly on OpenBSD.
-This patch looks like one of the numerous fixes I've done recently. Do I
-get it correctly that you used some older version? Is there a problem
-with current trunk?
-> After applying this and previous patch, I am able to build GRUB2 both o=
-n=20
-> 5.3/amd64 and 5.3/i386 and invoke grub-install, and the GRUB2 gets inst=
-alled=20
-> in the MBR and then able to load the L4 kernel + tons of modules from F=
-AT32=20
-> filesystem (using multiboot).
->=20
-> Thanks!
->=20
-> diff --git a/contrib/grub2/util/getroot.c b/contrib/grub2/util/getroot.=
-c
-> index 103a3d2..2dd8486 100644
-> --- a/contrib/grub2/util/getroot.c
-> +++ b/contrib/grub2/util/getroot.c
-> @@ -913,7 +913,7 @@ grub_find_device (const char *dir, dev_t dev)
->           /* Found!  */
->           char *res;
->           char *cwd;
-> -#if defined(__NetBSD__)
-> +#if defined(__NetBSD__) || defined(__OpenBSD__)
->           /* Convert this block device to its character (raw) device.  =
-*/
->           const char *template =3D "%s/r%s";
->  #else
-> @@ -2360,7 +2360,7 @@ grub_util_biosdisk_get_grub_dev (const char *os_d=
-ev)
->      }
->    free (sys_disk);
-> =20
-> -#if defined(__FreeBSD__) || defined(__FreeBSD_kernel__) ||=20
-> defined(__APPLE__) || defined(__NetBSD__) || defined (__s
-> +#if defined(__FreeBSD__) || defined(__FreeBSD_kernel__) ||=20
-> defined(__APPLE__) || defined(__NetBSD__) || defined (__s
->    if (! S_ISCHR (st.st_mode))
->  #else
->    if (! S_ISBLK (st.st_mode))
->=20
->=20
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->=20
+You're right, we have imported the revision #5152 into our private tree and=
+=20
+use it as the base revision to build GRUB images.
 
+I will try to test the trunk version within the next few days, and then upd=
+ate=20
+our in-tree version if everything goes well.
 
+Thank you for your work!
 
-------enig2BTFWFBDOOKAWFWUVVHUS
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.14 (GNU/Linux)
-Comment: Using GnuPG with Icedove - http://www.enigmail.net/
-
-iF4EAREKAAYFAlJVLmcACgkQNak7dOguQgnwUwD/YcB+uqpwTgVjAsd4POrWxq1o
-Upm3FvLhsnrN2vZtjzMBAKJ/ltdxqu4akzltviLwL+N2jL5ORuAdfqzCVEKGnWpK
-=CFsE
------END PGP SIGNATURE-----
-
-------enig2BTFWFBDOOKAWFWUVVHUS--
+=2D-
+Ilya
 
