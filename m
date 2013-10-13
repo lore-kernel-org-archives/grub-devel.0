@@ -1,43 +1,45 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VTtTx-0005n4-TM
-	for mharc-grub-devel@gnu.org; Wed, 09 Oct 2013 09:07:17 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:41035)
+	id 1VVQ1y-0007yY-2x
+	for mharc-grub-devel@gnu.org; Sun, 13 Oct 2013 14:04:42 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:42909)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <ilya_bakulin@genua.de>) id 1VTtTk-0005kG-BK
-	for grub-devel@gnu.org; Wed, 09 Oct 2013 09:07:16 -0400
+	(envelope-from <lists@colorremedies.com>) id 1VVQ1p-0007y3-45
+	for grub-devel@gnu.org; Sun, 13 Oct 2013 14:04:40 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <ilya_bakulin@genua.de>) id 1VTtTJ-0001gs-Q8
-	for grub-devel@gnu.org; Wed, 09 Oct 2013 09:07:04 -0400
-Received: from gg6-2.genua.de ([2001:a60:f08e:c000::2]:29776 helo=gg.genua.de)
+	(envelope-from <lists@colorremedies.com>) id 1VVQ1h-0005DX-Qb
+	for grub-devel@gnu.org; Sun, 13 Oct 2013 14:04:33 -0400
+Received: from [50.115.112.57] (port=28145 helo=slmp-550-94.slc.westdc.net)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <ilya_bakulin@genua.de>) id 1VTtTJ-0001bT-J9
-	for grub-devel@gnu.org; Wed, 09 Oct 2013 09:06:37 -0400
-Received: from gg.genua.de (localhost.genua.de [127.0.0.1])
-	by gg.genua.de (8.14.5/8.14.5) with ESMTP id r99D6TQf024049
-	for <grub-devel@gnu.org>; Wed, 9 Oct 2013 15:06:29 +0200 (CEST)
-Received: (from localhost) by gg.genua.de (MSCAN) id
-	3/gg.genua.de/smtp-gw/mscan; Wed Oct  9 15:06:29 2013
-From: Ilya Bakulin <Ilya_Bakulin@genua.de>
-To: grub-devel@gnu.org
-Subject: Re: [PATCH] A couple of fixes for OpenBSD
-Date: Wed, 9 Oct 2013 15:06:25 +0200
-User-Agent: KMail/1.9.10 (enterprise35
-	20120322.0d8ab49a133482885a7a6ae00ec4472b1859206f)
-References: <201310091139.26628.Ilya_Bakulin@genua.de>
-	<52552E67.80700@gmail.com>
-In-Reply-To: <52552E67.80700@gmail.com>
-X-KMail-QuotePrefix: > 
-MIME-Version: 1.0
-Content-Type: Text/Plain;
-  charset="utf-8"
+	(envelope-from <lists@colorremedies.com>) id 1VVQ1Y-0005AR-Dd
+	for grub-devel@gnu.org; Sun, 13 Oct 2013 14:04:25 -0400
+Received: from c-67-165-243-162.hsd1.co.comcast.net ([67.165.243.162]:60607
+	helo=[192.168.1.126])
+	by slmp-550-94.slc.westdc.net with esmtpsa (TLSv1:AES128-SHA:128)
+	(Exim 4.80.1) (envelope-from <lists@colorremedies.com>)
+	id 1VVQ1K-003Yaq-EY
+	for grub-devel@gnu.org; Sun, 13 Oct 2013 12:04:02 -0600
+From: Chris Murphy <lists@colorremedies.com>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Content-Disposition: inline
-Message-ID: <201310091506.25529.Ilya_Bakulin@genua.de>
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2001:a60:f08e:c000::2
-Cc: Vladimir =?utf-8?q?=27=CF=86-coder/phcoder=27?= Serbinenko
-	<phcoder@gmail.com>
+Subject: booting btrfs
+Message-Id: <0C284942-C2D0-4520-93B1-3982E6AA38DF@colorremedies.com>
+Date: Sun, 13 Oct 2013 12:04:01 -0600
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Mime-Version: 1.0 (Mac OS X Mail 6.6 \(1510\))
+X-Mailer: Apple Mail (2.1510)
+X-AntiAbuse: This header was added to track abuse,
+	please include it with any abuse report
+X-AntiAbuse: Primary Hostname - slmp-550-94.slc.westdc.net
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - colorremedies.com
+X-Get-Message-Sender-Via: slmp-550-94.slc.westdc.net: authenticated_id:
+	whatever@colorremedies.com
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 50.115.112.57
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -50,30 +52,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 09 Oct 2013 13:07:17 -0000
+X-List-Received-Date: Sun, 13 Oct 2013 18:04:40 -0000
 
-On Wednesday 09 October 2013 12:22:31 Vladimir '=CF=86-coder/phcoder' Serbi=
-nenko=20
-wrote:
-> On 09.10.2013 11:39, Ilya Bakulin wrote:
-> > Hi,
-> > attached is a small fix for getroot.c to make the conversion between
-> > partition names and drive names work correctly on OpenBSD.
->
-> This patch looks like one of the numerous fixes I've done recently. Do I
-> get it correctly that you used some older version? Is there a problem
-> with current trunk?
+On Sep 26, 2013, at 4:15 PM, Vladimir '=CF=86-coder/phcoder' Serbinenko =
+<phcoder@gmail.com> wrote:
 
-You're right, we have imported the revision #5152 into our private tree and=
-=20
-use it as the base revision to build GRUB images.
+> On 26.09.2013 22:51, Chris Murphy wrote:
+>>=20
+>> Open question is if on BIOS hardware, if a 1MB BIOSBoot is preferred =
+over the 64KB Btrfs bootloader pad? I don't know off hand if each member =
+disk, or subsequently added disks, each have this 64KB pad or just the =
+first member.
+>>=20
+> This is besides the point. I'm fine to discuss such things but in a
+> separate thread.
 
-I will try to test the trunk version within the next few days, and then upd=
-ate=20
-our in-tree version if everything goes well.
+2nd question is whether additional things are needed for /boot on btrfs. =
+Using qemu/kvm and vbox I've tested maybe 6 virtual disks using btrfs =
+single, raid0, raid1, and raid10 configurations, and consistently GRUB =
+can boot /boot as a subvolume. I don't know how resilient this is as the =
+file system is used and chunks end up on different devices or if this is =
+sufficiently abstracted that it doesn't matter and just works; including =
+if devices are removed and added.
 
-Thank you for your work!
+3rd question, related, is if it's needed and planned work for GRUB to =
+know about subvolid such as (hd0,gpt5,sv218) so that it can directly =
+locate a subvolume regardless if it's been moved or renamed or if the =
+default subvolume has been changed.
 
-=2D-
-Ilya
+
+
+Chris Murphy=
 
