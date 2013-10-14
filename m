@@ -1,54 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VVlUe-0004em-IE
-	for mharc-grub-devel@gnu.org; Mon, 14 Oct 2013 12:59:44 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:53106)
+	id 1VVn3j-0005vw-4e
+	for mharc-grub-devel@gnu.org; Mon, 14 Oct 2013 14:40:03 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:49447)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VVlUU-0004dx-8w
-	for grub-devel@gnu.org; Mon, 14 Oct 2013 12:59:42 -0400
+	(envelope-from <lists@colorremedies.com>) id 1VVn3b-0005u4-9z
+	for grub-devel@gnu.org; Mon, 14 Oct 2013 14:40:01 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VVlUL-0003u1-Cv
-	for grub-devel@gnu.org; Mon, 14 Oct 2013 12:59:34 -0400
-Received: from mail-ee0-x235.google.com ([2a00:1450:4013:c00::235]:46582)
+	(envelope-from <lists@colorremedies.com>) id 1VVn3U-0002A2-8M
+	for grub-devel@gnu.org; Mon, 14 Oct 2013 14:39:55 -0400
+Received: from [50.115.112.57] (port=55500 helo=slmp-550-94.slc.westdc.net)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VVlUL-0003tx-58
-	for grub-devel@gnu.org; Mon, 14 Oct 2013 12:59:25 -0400
-Received: by mail-ee0-f53.google.com with SMTP id b15so3582473eek.12
-	for <grub-devel@gnu.org>; Mon, 14 Oct 2013 09:59:24 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=o/UG3KvgEbWDIzHyq1deH9jFaGDNCnpGG/NjL5PPpnA=;
-	b=m1RZrCLP2AOtg8FppDfdsLBhWG8RGRudo0MQMx4mN50iLX7kolsnHzDRzX3nwh6FVG
-	UYwiQ3V0TL/CnfCDmVVpOXGcebRE2MgK2fQPwfFjnnwkLZ/o6DelnKxyZd5eECw6lqae
-	zUUXbtVfn9WwxpSDAZ9kWzOlF4AFasdFJAMpz6omRUe4VNAoPGYpNiQxEn6SKFGrzFeK
-	RLjz1aBdOglM04nfXa6f0OS76vHmsdk5TP4ApRLlcb/nH0YF/zr5I5ArH879wDL4lx8U
-	KdLD1lj9bIuI60WKqMEgRNeayUCRBMuFuoqpsxRL9hNUKq5krDs828WNQpqlqZFk4W4x
-	2K5w==
-X-Received: by 10.15.81.137 with SMTP id x9mr3669935eey.77.1381769964127;
-	Mon, 14 Oct 2013 09:59:24 -0700 (PDT)
-Received: from [192.168.1.113] (31-249.1-85.cust.bluewin.ch. [85.1.249.31])
-	by mx.google.com with ESMTPSA id
-	m54sm155575776eex.2.1969.12.31.16.00.00
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Mon, 14 Oct 2013 09:59:23 -0700 (PDT)
-Message-ID: <525C22EA.50309@gmail.com>
-Date: Mon, 14 Oct 2013 18:59:22 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20131005 Icedove/17.0.9
-MIME-Version: 1.0
+	(envelope-from <lists@colorremedies.com>) id 1VVn3U-00029I-00
+	for grub-devel@gnu.org; Mon, 14 Oct 2013 14:39:48 -0400
+Received: from c-67-165-243-162.hsd1.co.comcast.net ([67.165.243.162]:52637
+	helo=[192.168.1.126])
+	by slmp-550-94.slc.westdc.net with esmtpsa (TLSv1:AES128-SHA:128)
+	(Exim 4.80.1) (envelope-from <lists@colorremedies.com>)
+	id 1VVn3P-003Lzg-Rk
+	for grub-devel@gnu.org; Mon, 14 Oct 2013 12:39:44 -0600
+Content-Type: text/plain; charset=utf-8
+Mime-Version: 1.0 (Mac OS X Mail 6.6 \(1510\))
+Subject: Re: booting btrfs
+From: Chris Murphy <lists@colorremedies.com>
+In-Reply-To: <20131014092807.6917958c@opensuse.site>
+Date: Mon, 14 Oct 2013 12:39:41 -0600
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <3D77CF50-285F-42C2-9325-47AC5ACF5FDC@colorremedies.com>
+References: <0C284942-C2D0-4520-93B1-3982E6AA38DF@colorremedies.com>
+	<525AF8CD.7050100@gmail.com>
+	<F443F299-87EC-4862-8662-A95989134A67@colorremedies.com>
+	<525B2D55.8060502@gmail.com>
+	<339EF7EB-F50A-47F6-99BA-F46ABFECCF74@colorremedies.com>
+	<20131014092807.6917958c@opensuse.site>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] add osdep/*/init.c to EXTRA_DIST
-References: <1381768126-23027-1-git-send-email-arvidjaar@gmail.com>
-In-Reply-To: <1381768126-23027-1-git-send-email-arvidjaar@gmail.com>
-X-Enigmail-Version: 1.5.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="----enig2ILAHTKVOFDEAEDJNBUPG"
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4013:c00::235
+X-Mailer: Apple Mail (2.1510)
+X-AntiAbuse: This header was added to track abuse,
+	please include it with any abuse report
+X-AntiAbuse: Primary Hostname - slmp-550-94.slc.westdc.net
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - colorremedies.com
+X-Get-Message-Sender-Via: slmp-550-94.slc.westdc.net: authenticated_id:
+	whatever@colorremedies.com
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 50.115.112.57
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,64 +59,150 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 14 Oct 2013 16:59:42 -0000
+X-List-Received-Date: Mon, 14 Oct 2013 18:40:01 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
-------enig2ILAHTKVOFDEAEDJNBUPG
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
 
-Go ahead.
-On 14.10.2013 18:28, Andrey Borzenkov wrote:
-> gcc -E -DHAVE_CONFIG_H -I.  -Wall -W -I./include -DGRUB_UTIL=3D1 -DGRUB=
-_LIBDIR=3D\"/usr/local/lib64/grub\" -DLOCALEDIR=3D\"/usr/local/share/loca=
-le\" -DGRUB_FILE=3D\"util/grub-fstest.c\" -I. -I. -I. -I. -I./include -I.=
-/include -I./grub-core/lib/libgcrypt-grub/include -I./grub-core/lib/libgc=
-rypt-grub/src/ -I./grub-core/gnulib -I./grub-core/gnulib   \
->   -D'GRUB_MOD_INIT(x)=3D@MARKER@x@' util/grub-fstest.c grub-core/kern/e=
-mu/hostfs.c grub-core/disk/host.c grub-core/osdep/init.c > grub_fstest.pp=
- || (rm -f grub_fstest.pp; exit 1)
-> grub-core/osdep/init.c:4:24: fatal error: basic/init.c: No such file or=
- directory
-> compilation terminated.
+On Oct 13, 2013, at 11:28 PM, Andrey Borzenkov <arvidjaar@gmail.com> =
+wrote:
+
+> =D0=92 Sun, 13 Oct 2013 17:58:41 -0600
+> Chris Murphy <lists@colorremedies.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
 >=20
-> Signed-off-by: Andrey Borzenkov <arvidjaar@gmail.com>
+>>=20
+>> On Oct 13, 2013, at 5:31 PM, Vladimir '=CF=86-coder/phcoder' =
+Serbinenko <phcoder@gmail.com> wrote:
+>>=20
+>>> On 13.10.2013 22:59, Chris Murphy wrote:
+>>>>=20
+>>>> How does one create a subvolume without a name? All subvolumes have =
+had ID's since at least 2008, and it's been possible to mount by name or =
+ID for quite a few years at least as well.
+>>>>=20
+>>> Then this illusion was created by the /proc/mountinfo listing =
+mounted
+>>> subdirectory as "/" when mounted by id (or something like that).
+>>=20
+>> The top level subvolume (id 5) is likely reported as "/" just like is =
+the case when mounting any file system.
+>>=20
+>> It's possible that changing the default subvolume causes this same =
+behavior rather than mount reporting the full path. I haven't tested =
+this.
+>>=20
 >=20
-> ---
->  conf/Makefile.extra-dist | 3 +++
->  1 file changed, 3 insertions(+)
+> No, it is inconsistent behavior for named subvolume and subvolume ids
+> mounts.
 >=20
-> diff --git a/conf/Makefile.extra-dist b/conf/Makefile.extra-dist
-> index 237473b..666efc6 100644
-> --- a/conf/Makefile.extra-dist
-> +++ b/conf/Makefile.extra-dist
-> @@ -72,6 +72,9 @@ EXTRA_DIST +=3D grub-core/osdep/linux/hostdisk.c
->  EXTRA_DIST +=3D grub-core/osdep/windows/hostdisk.c
->  EXTRA_DIST +=3D grub-core/osdep/sun/hostdisk.c
-> =20
-> +EXTRA_DIST +=3D grub-core/osdep/basic/init.c
-> +EXTRA_DIST +=3D grub-core/osdep/windows/init.c
-> +
->  EXTRA_DIST +=3D grub-core/osdep/apple/getroot.c
->  EXTRA_DIST +=3D grub-core/osdep/aros/getroot.c
->  EXTRA_DIST +=3D grub-core/osdep/basic/getroot.c
+> For named subvolume btrfs internally mounts top level directory
+> (actually using subvolid=3D0 for this internal mount) and then =
+performs
+> equivalent of bind mount on subvolume. For subvolid it actually
+> sets root of filesystem to subvolume during mount. As mountinfo
+> displays path relative to filesystem root, it is always "/" if =
+subvolid
+> was used. I do not know if there are practical differences between the
+> two.
+
+I'm finding partial corroboration with this. Mounting subvolid=3D does =
+not show either subvolume id or name, which seems like a problem.
+
+At the moment, I'm unable to confirm/deny that mountinfo correctly shows =
+full path because when I change the default subvolume, I'm dropped to a =
+grub rescue prompt on the next boot. This isn't expected because set =
+reveals:
+
+prefix=3D(hd0,msdos1)/boot/grub2
+root=3Djd0,msdos1
+
+In fact, /boot is a subvolume under top level 5. So if GRUB is using =
+full paths, which it seems to be, it should be able to still resolve =
+this even though the default subvolume is not the top level 5 subvolume. =
+Yet it's not working. So it seems that GRUB is using relative pathnames =
+to the default subvolume. That's a problem also because it effectively =
+means btrfs subvolume set-default can't be used without breaking =
+bootability.
+
+
 >=20
+> Why full paths are cumbersome? The
+>=20
+> mount -o subvol=3Dpath/to/boot /dev/sdX /mnt
+> vi /mnt/grub/boot.cfg
+>=20
+> is 100% equivalent to
+>=20
+> mount -o subvolid=3D0 /dev/sdX /mnt
+> vi /mnt/path/to/boot/grub/boot.cfg
+
+It's not 100% equivalent in behavior. For one, paths can become quite =
+long depending on the snapshotting strategy and complexity of the =
+hierarchy. If that hierarchy ever changes, now the mount option must =
+change and the grub.cfg must change or the system is unbootable. That's =
+not the case with ids; the system remains bootable without having to =
+modify fstab or grub.cfg.
+
+
+>=20
+> And GRUB is concerned only with value of $prefix. So as long as
+> grub-install can resolve path name of /boot/grub to full path from
+> btrfs root including subvolumes it is OK.
+
+I'm uncertain about this, because upon changing the default subvolume, I =
+can't boot. Hence at least core.img appears to treat what looks like a =
+full path, as relative to the default subvolume, whereas full paths =
+should always be treated relative to top level 5 subvolume.
+
+> And to use subvolume ID you
+> will need to detect that path is on subvolume anyway.
+
+I don't know what this means. The file system clearly can resolve the =
+location of a subvolume independent of path.
+
+>=20
+>> Today, maybe it's not the best scenario to have two or three OS's =
+installed on one btrfs volume, in separate subvolumes, each with =
+hundreds of snapshots. But it's designed to enable such a workflow once =
+it's stable. I think using full paths (always relative to the top level =
+subvolume which never changes even if the default subvolume is changed) =
+is fine in the near term. And it may be some workflows simply prefer the =
+(human user) transparency that comes with full paths. But from my =
+perspective, a fixed number means I can completely reorganize a =
+hierarchy with no other changes.
+>>=20
+>=20
+> Could you please provide example of what you mean here?
+
+If I use subvolid's everywhere, it means I could grab Fedora's default =
+hierarchy: boot root home, which are subvolumes, and move them into a =
+either a folder or subvolume called "Fedora 20" and upon reboot =
+everything still works. Right now, that's not the case. If I move these =
+things, or rename them, boot breaks.
+
+It's sortof like using volume labels or partition names to quality =
+paths. There's a reason why UUID is preferred to labels, because if the =
+user depends on labels, then relabels a volume, they can't boot. So =
+there's a better way to do this that preserves the user's ability to =
+name user domain things like volume labels, while not breaking system =
+domain things like an immutable way of booting the system.
+
+It's about making bootability more robust.
 
 
 
-------enig2ILAHTKVOFDEAEDJNBUPG
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+>>> The rename may very well be
+>>> intentional in order to make other OS and/or version to boot.
+>>=20
+>> Yes, and I'm not suggesting the end to supporting either full path, =
+or relative path referencing of subvolumes. Just that it's also possible =
+to use subvolid.
+>>=20
+>=20
+> What about grub-mkconfig? It does not pass explicit subvolume if it is
+> not present in mountinfo, which means a) if someone changes default
+> subvolume it will end up mounting wrong root and b) it breaks if mount
+> by subvolid is used.
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.15 (GNU/Linux)
-Comment: Using GnuPG with Icedove - http://www.enigmail.net/
-
-iF4EAREKAAYFAlJcIuoACgkQNak7dOguQgkJ3QD/aelqWP0UAgbpRW2+9TmZNEd6
-RQy75Iwye8VhzVPujLYA/3+1SKhXMia3rU1NxG3NuSZ4jW1EvD7bIXyGdFMmAnQr
-=Hsfn
------END PGP SIGNATURE-----
-
-------enig2ILAHTKVOFDEAEDJNBUPG--
+Clearly there are some things returned by mountinfo that need fixing and =
+enhancement. The same can be said about the mount command. And tools =
+like gnome-disk-utility need some things about=20=
 
