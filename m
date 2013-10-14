@@ -1,60 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VVnpu-0006m1-Oj
-	for mharc-grub-devel@gnu.org; Mon, 14 Oct 2013 15:29:50 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:59098)
+	id 1VVoSd-0004Lu-BL
+	for mharc-grub-devel@gnu.org; Mon, 14 Oct 2013 16:09:51 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:38836)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VVnpk-0006kr-R6
-	for grub-devel@gnu.org; Mon, 14 Oct 2013 15:29:49 -0400
+	(envelope-from <starous@volny.cz>) id 1VVoSW-0004Ld-MM
+	for grub-devel@gnu.org; Mon, 14 Oct 2013 16:09:50 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VVnpY-0000Kt-AL
-	for grub-devel@gnu.org; Mon, 14 Oct 2013 15:29:40 -0400
-Received: from mail-ee0-x22a.google.com ([2a00:1450:4013:c00::22a]:44581)
+	(envelope-from <starous@volny.cz>) id 1VVoSR-0003su-AR
+	for grub-devel@gnu.org; Mon, 14 Oct 2013 16:09:44 -0400
+Received: from smtp.volny.cz ([2001:4de8:71c:62::33]:34117)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VVnpY-0000Kn-2w
-	for grub-devel@gnu.org; Mon, 14 Oct 2013 15:29:28 -0400
-Received: by mail-ee0-f42.google.com with SMTP id b45so3625636eek.29
-	for <grub-devel@gnu.org>; Mon, 14 Oct 2013 12:29:27 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=cEzVL4l/U8vDq4kHp2hX8F1MNiB5O1lw5T9JreI4rm4=;
-	b=BszSzDuakq38qNdD6euFJMJfW+9gB1D2Q7j32KxSwbT/OocDZAHXbkkXXbUN8Y3pIo
-	FEKV7xCGgXHMNCSZTGuGj7Rdsle5RgzrDb1SYkrWiO6msUTjXrQ6WtcOCb8vdG672lv4
-	C5aXJ1Un58EHd7Pug7GG4jbLqkVf8j6iZrMsWp4Am1SMo2C8Ibh2vHv16BgdReTJAoK5
-	VX53io8nlNYBDkKz7O2Z7/pPk7wqqxRuQ604Wsg1dSqwtZuTUb1Ix+/Nho8nmbOef8kV
-	YYceUGMuWr3T4wS1iYNqk4PWzIGxYYZ4nqNq3MxFkX4kqnP+WI8CR9LszR1s3rtUDIu2
-	dK9Q==
-X-Received: by 10.15.44.8 with SMTP id y8mr19132447eev.38.1381778967259;
-	Mon, 14 Oct 2013 12:29:27 -0700 (PDT)
-Received: from [192.168.1.113] (31-249.1-85.cust.bluewin.ch. [85.1.249.31])
-	by mx.google.com with ESMTPSA id
-	b45sm156965022eef.4.1969.12.31.16.00.00
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Mon, 14 Oct 2013 12:29:26 -0700 (PDT)
-Message-ID: <525C4615.5080803@gmail.com>
-Date: Mon, 14 Oct 2013 21:29:25 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
+	(envelope-from <starous@volny.cz>) id 1VVoSQ-0003sT-Ve
+	for grub-devel@gnu.org; Mon, 14 Oct 2013 16:09:39 -0400
+Received: from [10.81.212.58] (37-48-38-104.tmcz.cz [37.48.38.104])
+	(using TLSv1 with cipher DHE-RSA-CAMELLIA256-SHA (256/256 bits))
+	(No client certificate requested) (Authenticated sender: starous)
+	by smtp.volny.cz (Postfix) with ESMTPSA id CE5BF260C00
+	for <grub-devel@gnu.org>; Mon, 14 Oct 2013 22:09:34 +0200 (CEST)
+Message-ID: <525C4F7C.9000409@volny.cz>
+Date: Mon, 14 Oct 2013 22:09:32 +0200
+From: =?windows-1252?Q?Ale=9A_Nesrsta?= <starous@volny.cz>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20131005 Icedove/17.0.9
+	rv:17.0) Gecko/20130922 Icedove/17.0.9
 MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: booting btrfs
-References: <0C284942-C2D0-4520-93B1-3982E6AA38DF@colorremedies.com>
-	<525AF8CD.7050100@gmail.com>
-	<F443F299-87EC-4862-8662-A95989134A67@colorremedies.com>
-	<525B2D55.8060502@gmail.com>
-	<339EF7EB-F50A-47F6-99BA-F46ABFECCF74@colorremedies.com>
-	<20131014092807.6917958c@opensuse.site>
-	<3D77CF50-285F-42C2-9325-47AC5ACF5FDC@colorremedies.com>
-In-Reply-To: <3D77CF50-285F-42C2-9325-47AC5ACF5FDC@colorremedies.com>
-X-Enigmail-Version: 1.5.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="----enig2LAKEUCFGKVGVRSEKEEMO"
+Subject: Re: EHCI handoff & AMI BIOS EHCI Handoff support.
+References: <BBCDB0B9B472124D9EED8CB900AA04CA1F92A97B@corpappl747.corp.saab.se>
+In-Reply-To: <BBCDB0B9B472124D9EED8CB900AA04CA1F92A97B@corpappl747.corp.saab.se>
+Content-Type: text/plain; charset=windows-1252; format=flowed
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4013:c00::22a
+X-Received-From: 2001:4de8:71c:62::33
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -67,38 +44,85 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 14 Oct 2013 19:29:49 -0000
+X-List-Received-Date: Mon, 14 Oct 2013 20:09:50 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
-------enig2LAKEUCFGKVGVRSEKEEMO
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Hi Christian,
 
-> So it seems that GRUB is using relative pathnames to the default subvol=
-ume.
-This is not intentional. When this part of code was written there was no
-set-default available at all so this couldn't be tested and I simply
-followed the specification. It told to take root_tree and
-root_dir_objectid from superblock then go to "default" directory. What
-of this needs to be changed? Just remove "default" and make it part of
-path? We would need to change grub-mkrelpath to match runtime behaviour.
-Is there a way to detect that mountinfo gives garbage and somehow get
-where the real root points?
+yes, I have seen such BIOS feature somewhere some time ago.
+I think the best workaround is to disable this feature... :-)
+Of course, if you have installed some OS without proper support of EHCI 
+handoff, you cannot do this - but, from the opposite side, do you need 
+GRUB in this case?
+You are doing something little bit exotic, doesn't? :-)
+(OK, it may happen e.g. in the case when you do some emergency/rescue 
+boot from CD-ROM or USB on machine with some older OS.)
 
 
-------enig2LAKEUCFGKVGVRSEKEEMO
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+More seriously (if I good understood your e-mail...):
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.15 (GNU/Linux)
-Comment: Using GnuPG with Icedove - http://www.enigmail.net/
+I am not sure that proposed change(s) will help. Did you try it?
+BIOS probably will not expect that the OS will "touch"/use the USBLEGSUP 
+register in this case.
+There is also the question, if the USBLEGSUP ownership is really set to 
+OS at the BIOS usage time when EHCI handoff feature is enabled.
+ From the opposite side - proposed EHCI code change(s) will probably 
+don't cause any harm on other "normal" machines - but, to be sure, I 
+recommend to test first it on some different machines.
 
-iF4EAREKAAYFAlJcRhUACgkQNak7dOguQglEAgEAtusEsEzYoCbWAkCcUvh8hAq+
-g5Tm5UUFW1Zm8IoH6RoA/RnKn5rEU6UzJ9koSjj8LFjdmAuZH8exAVg+6wbI4Mjw
-=B1My
------END PGP SIGNATURE-----
 
-------enig2LAKEUCFGKVGVRSEKEEMO--
+ From my point of view - my guess:
+If this feature is enabled, BIOS have to detect the moment when 
+"somebody else" accessed EHCI - to "unlink" BIOS from EHCI. So, I think 
+we should first have to know the answer of the question: how the BIOS 
+detects that OS wants to use EHCI - ?
+And, additionally - does it all BIOSes in the same way?
+
+Could be the OS access detection done e.g. by BIOS SMI - ? If yes, then 
+we probably should to do some access to EHCI register(s) first with SMI 
+enabled and wait if happens some BIOS-itself handoff - ???
+But such code may be possibly dangerous and should be used only in 
+related cases - can we reliably detect such case?
+
+I am afraid we cannot do anything useful if we don't have more detailed 
+information about this BIOS feature. (Maybe we can try to look inside 
+Linux EHCI driver if there is solved such case - ? There is lot of 
+"quirks" - but I didn't mentioned something like "BIOS handoff support" 
+there in past...)
+
+BR,
+Ales
+
+On 10/14/13 09:58, Melki Christian (consultant) wrote:
+> Hi.
+>
+> Im having trouble on one machine which has an AMI-BIOS with a function called "EHCI Handoff support". Sometimes the machine hangs in usb controller init.
+> Technically I think the function is meant to support OS without proper handoff support (windows xp pre sp2 or something). The problem is that I dont know how they do it.
+> USB Legacy support is meant to be disabled once OS gets EHCI control otherwise all hell will break loose with two drivers managing one EHCI controller.
+> This function (I think) makes BIOS set OS_OWNED bit and release the control once it thinks someone is trying to manage the controller besides BIOS.
+> The problem (again, I think) is that GRUB does not do anything if the OS_OWNED flag is set thereby sending no signal at all, relying on BIOS getting it right to stop playing with the controller.
+> A solution would be in EHCI initialization instead of doing:
+>
+> if (usblegsup & GRUB_EHCI_BIOS_OWNED)
+>
+> it should be:
+>
+> if (usblegsup & (GRUB_EHCI_BIOS_OWNED || GRUB_EHCI_OS_OWNED))
+>
+> because technically, GRUB is running and nothing really should matter.
+> We could even do:
+>
+> if (usblegsup) { ...}
+>
+> Because all cases are the same. We need to send a signal, no matter the state of the current settings.
+> The relevant part is to test the settings once the signal has been sent, it should contain GRUB_EHCI_OS_OWNED only.
+> But I think we cannot ignore to write the register even if it's already set because of the above specified function.
+>
+> regards,
+> Christian
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
