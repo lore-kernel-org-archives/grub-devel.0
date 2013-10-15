@@ -1,57 +1,58 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VVv3b-00075n-1W
-	for mharc-grub-devel@gnu.org; Mon, 14 Oct 2013 23:12:27 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:52028)
+	id 1VW02s-0003KO-5n
+	for mharc-grub-devel@gnu.org; Tue, 15 Oct 2013 04:32:02 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:50032)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lists@colorremedies.com>) id 1VVv3U-00074n-7Q
-	for grub-devel@gnu.org; Mon, 14 Oct 2013 23:12:25 -0400
+	(envelope-from <Christian.melki@saabgroup.com>) id 1VW02j-0003KD-Cq
+	for grub-devel@gnu.org; Tue, 15 Oct 2013 04:32:00 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <lists@colorremedies.com>) id 1VVv3M-0003J6-NH
-	for grub-devel@gnu.org; Mon, 14 Oct 2013 23:12:20 -0400
-Received: from [50.115.112.57] (port=10906 helo=slmp-550-94.slc.westdc.net)
+	(envelope-from <Christian.melki@saabgroup.com>) id 1VW02c-00087d-6T
+	for grub-devel@gnu.org; Tue, 15 Oct 2013 04:31:53 -0400
+Received: from weald.air.saab.se ([136.163.212.3]:50072)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lists@colorremedies.com>) id 1VVv3M-0003Ic-EU
-	for grub-devel@gnu.org; Mon, 14 Oct 2013 23:12:12 -0400
-Received: from c-67-165-243-162.hsd1.co.comcast.net ([67.165.243.162]:60775
-	helo=[192.168.1.126])
-	by slmp-550-94.slc.westdc.net with esmtpsa (TLSv1:AES128-SHA:128)
-	(Exim 4.80.1) (envelope-from <lists@colorremedies.com>)
-	id 1VVv3J-002JUL-R7
-	for grub-devel@gnu.org; Mon, 14 Oct 2013 21:12:10 -0600
-Content-Type: text/plain; charset=utf-8
-Mime-Version: 1.0 (Mac OS X Mail 6.6 \(1510\))
-Subject: Re: booting btrfs
-From: Chris Murphy <lists@colorremedies.com>
-In-Reply-To: <20131015063327.4f44ced2@opensuse.site>
-Date: Mon, 14 Oct 2013 21:12:06 -0600
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <F80C3F37-5BF7-4A23-B136-DA23413CFCEB@colorremedies.com>
-References: <0C284942-C2D0-4520-93B1-3982E6AA38DF@colorremedies.com>
-	<525AF8CD.7050100@gmail.com>
-	<F443F299-87EC-4862-8662-A95989134A67@colorremedies.com>
-	<525B2D55.8060502@gmail.com>
-	<339EF7EB-F50A-47F6-99BA-F46ABFECCF74@colorremedies.com>
-	<20131014092807.6917958c@opensuse.site>
-	<3D77CF50-285F-42C2-9325-47AC5ACF5FDC@colorremedies.com>
-	<525C4615.5080803@gmail.com>
-	<04468BB2-5F2D-47BA-8CFC-7C5604FBE315@colorremedies.com>
-	<525C5902.3050104@gmail.com>
-	<20131015063327.4f44ced2@opensuse.site>
+	(envelope-from <Christian.melki@saabgroup.com>) id 1VW02b-00086h-T0
+	for grub-devel@gnu.org; Tue, 15 Oct 2013 04:31:46 -0400
+Received: from mailhub1.air.saab.se ([136.163.213.4])
+	by weald.air.saab.se (8.14.4/8.14.4) with ESMTP id r9F8VYTG022900
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NO)
+	for <grub-devel@gnu.org>; Tue, 15 Oct 2013 10:31:34 +0200
+Received: from corpappl740.corp.saab.se ([136.163.101.15])
+	by mailhub1.air.saab.se (8.13.8/8.13.8) with ESMTP id r9F8VAdu008010
+	for <grub-devel@gnu.org>; Tue, 15 Oct 2013 10:31:10 +0200
+Received: from CORPAPPL747.corp.saab.se ([169.254.4.152]) by
+	corpappl740.corp.saab.se ([136.163.101.15]) with mapi id 14.03.0158.001;
+	Tue, 15 Oct 2013 10:31:10 +0200
+From: "Melki Christian (consultant)" <Christian.melki@saabgroup.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-X-Mailer: Apple Mail (2.1510)
-X-AntiAbuse: This header was added to track abuse,
-	please include it with any abuse report
-X-AntiAbuse: Primary Hostname - slmp-550-94.slc.westdc.net
-X-AntiAbuse: Original Domain - gnu.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - colorremedies.com
-X-Get-Message-Sender-Via: slmp-550-94.slc.westdc.net: authenticated_id:
-	whatever@colorremedies.com
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
+Subject: RE: EHCI handoff & AMI BIOS EHCI Handoff support.
+Thread-Topic: EHCI handoff & AMI BIOS EHCI Handoff support.
+Thread-Index: Ac7IsXlpSNHNZD30RN2tf4lo7t9zOwAVw6kAAByT9fA=
+Date: Tue, 15 Oct 2013 08:31:09 +0000
+Message-ID: <BBCDB0B9B472124D9EED8CB900AA04CA1F92AA10@corpappl747.corp.saab.se>
+References: <BBCDB0B9B472124D9EED8CB900AA04CA1F92A97B@corpappl747.corp.saab.se>
+	<525C4F7C.9000409@volny.cz>
+In-Reply-To: <525C4F7C.9000409@volny.cz>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+x-originating-ip: [139.58.76.39]
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+X-Saab-MailScanner-Information: Please contact the ISP for more information
+X-Saab-MailScanner-ID: r9F8VAdu008010
+X-Saab-MailScanner: Found to be clean
+X-Saab-MailScanner-SpamCheck: not spam (whitelisted),
+	SpamAssassin (not cached, score=2.593, required 5, BAYES_50 0.80,
+	PB_NE_FROMS 1.00, RDNS_NONE 0.79)
+X-Saab-MailScanner-From: christian.melki@saabgroup.com
+X-Saab-MailScanner-Watermark: 1382430672.02852@NWTZHBrLg4nNOxBeoMA9Ag
+X-Greylist: Sender IP whitelisted, not delayed by milter-greylist-4.2.7
+	(weald.air.saab.se [136.163.212.3]);
+	Tue, 15 Oct 2013 10:31:34 +0200 (CEST)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 50.115.112.57
+X-Received-From: 136.163.212.3
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -64,102 +65,133 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 15 Oct 2013 03:12:26 -0000
+X-List-Received-Date: Tue, 15 Oct 2013 08:32:00 -0000
 
+Ales,
 
-On Oct 14, 2013, at 8:33 PM, Andrey Borzenkov <arvidjaar@gmail.com> =
-wrote:
+This is a little bit exotic yes. :)
+I have recommended the feature be turned off for machines that have this op=
+tion in BIOS. Running GRUB (with EHCI module loaded), which is capable of p=
+roper handover, this feature should not be turned on. I think regardless of=
+ OS GRUB is booting. Since we leave the controller in OS_OWNED when booting=
+, it should be safe for any OS to start using it. GRUB does not try to do h=
+andback, even though I'd like such a feature. :) I have changed the code fl=
+ow a bit and while it seems to help, I cannot guarantee that all BIOS code =
+behaves the same. Im trying to get more information on the code from AMI. B=
+ut you are right, changing this code without more information is likely to =
+break more things than fixing it. Linux does not care about this case. The =
+handover is quite identical as it stands now.
 
-> =D0=92 Mon, 14 Oct 2013 22:50:10 +0200
-> Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =
-=D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+Regards,
+Christian
+
+> Hi Christian,
 >=20
->> On 14.10.2013 22:45, Chris Murphy wrote:
->>>=20
->>> On Oct 14, 2013, at 1:29 PM, Vladimir '=CF=86-coder/phcoder' =
-Serbinenko <phcoder@gmail.com> wrote:
->>>=20
->>>>> So it seems that GRUB is using relative pathnames to the default =
-subvolume.
->>>> This is not intentional. When this part of code was written there =
-was no
->>>> set-default available at all so this couldn't be tested and I =
-simply
->>>> followed the specification. It told to take root_tree and
->>>> root_dir_objectid from superblock then go to "default" directory. =
-What
->>>> of this needs to be changed? Just remove "default" and make it part =
-of
->>>> path? We would need to change grub-mkrelpath to match runtime =
-behaviour.
->>>> Is there a way to detect that mountinfo gives garbage and somehow =
-get
->>>> where the real root points?
->>>=20
->>> Here's the response. It seems similar but not identical to what you =
-described above.
->>>=20
->>> =
-http://www.mail-archive.com/linux-btrfs@vger.kernel.org/msg27955.html
->>>=20
->> I don't see what is the difference between that and what GRUB =
-currently
->> does. Will look tomorrow morning.
+> yes, I have seen such BIOS feature somewhere some time ago.
+> I think the best workaround is to disable this feature... :-) Of course, =
+if you
+> have installed some OS without proper support of EHCI handoff, you cannot
+> do this - but, from the opposite side, do you need GRUB in this case?
+> You are doing something little bit exotic, doesn't? :-) (OK, it may happe=
+n e.g.
+> in the case when you do some emergency/rescue boot from CD-ROM or USB
+> on machine with some older OS.)
 >=20
 >=20
-> I have a feeling that there was some misunderstanding about the
-> problem. Or btrfs developers do not really intend to have multiple
-> "active filesystems" at the same time and see "set-default" as the =
-only
-> legal way to switch between filesystem instances.
-
-
-There are a number of use cases, and already for a while Fedora and =
-openSuse leverage it, where boot, root, and home, are each subvolumes =
-and each is mounted at the proper mount points. In effect three file =
-systems are mounted at the same time.
-
-A possible use of set-default would be as follows, each of the items is =
-a subvolume:
-
-[top level 5]
-	home ID 274
-	Fedora 19 ID 259
-		boot ID 260
-		root ID 261
-		home ID 262
-	Fedora 20 ID 270
-		boot ID 271
-		root ID 272
-		home ID 273
-	openSuse ID 265
-		boot ID 266
-		home ID 267
-		usr ID 268
-		var ID 269
-
-
-By merely changing the set-default subvolume from 259 to 270, I'm =
-booting a different version of Fedora. The same principle can work for =
-making a subvolume "Fedora19-snapshot<date>" and then snapshotting the =
-subvolumes in the Fedora 19 subvolume. Now I can use set-default to =
-rollback to the snapshotted version.
-
-This works because at least Fedora's kernel command line, and fstab use =
-relative subvolume  paths. So by changing the default subvolume, the =
-relative paths are valid for a different version/snapshot of Fedora. And =
-actually it works because of the unintended behavior I've found, where =
-what looks like an absolute path for prefix, is relative. If it were =
-followed absolutely regardless of default subvolume, prefix=3D would =
-always point to the exact same grub folder and hence the same grub.cfg.
-
-So actually, this is a bit more than somewhat messy, whether the prefix =
-should be formatted relative to the default subvolume, or absolute from =
-top level 5 subvolume. It depends on the use case.
-
-So just like '-o subvol=3Droot' has a different meaning than '-o =
-subvol=3D/root' there is a difference between =
-prefix=3D(hd0,msdos1)boot/grub/ and prefix=3D(hd0,msdos1)/boot/grub/
-
-Chris Murphy=
+> More seriously (if I good understood your e-mail...):
+>=20
+> I am not sure that proposed change(s) will help. Did you try it?
+> BIOS probably will not expect that the OS will "touch"/use the USBLEGSUP
+> register in this case.
+> There is also the question, if the USBLEGSUP ownership is really set to O=
+S at
+> the BIOS usage time when EHCI handoff feature is enabled.
+>  From the opposite side - proposed EHCI code change(s) will probably don'=
+t
+> cause any harm on other "normal" machines - but, to be sure, I recommend
+> to test first it on some different machines.
+>=20
+>=20
+>  From my point of view - my guess:
+> If this feature is enabled, BIOS have to detect the moment when "somebody
+> else" accessed EHCI - to "unlink" BIOS from EHCI. So, I think we should f=
+irst
+> have to know the answer of the question: how the BIOS detects that OS
+> wants to use EHCI - ?
+> And, additionally - does it all BIOSes in the same way?
+>=20
+> Could be the OS access detection done e.g. by BIOS SMI - ? If yes, then w=
+e
+> probably should to do some access to EHCI register(s) first with SMI enab=
+led
+> and wait if happens some BIOS-itself handoff - ???
+> But such code may be possibly dangerous and should be used only in relate=
+d
+> cases - can we reliably detect such case?
+>=20
+> I am afraid we cannot do anything useful if we don't have more detailed
+> information about this BIOS feature. (Maybe we can try to look inside Lin=
+ux
+> EHCI driver if there is solved such case - ? There is lot of "quirks" - b=
+ut I didn't
+> mentioned something like "BIOS handoff support"
+> there in past...)
+>=20
+> BR,
+> Ales
+>=20
+> On 10/14/13 09:58, Melki Christian (consultant) wrote:
+> > Hi.
+> >
+> > Im having trouble on one machine which has an AMI-BIOS with a function
+> called "EHCI Handoff support". Sometimes the machine hangs in usb
+> controller init.
+> > Technically I think the function is meant to support OS without proper
+> handoff support (windows xp pre sp2 or something). The problem is that I
+> dont know how they do it.
+> > USB Legacy support is meant to be disabled once OS gets EHCI control
+> otherwise all hell will break loose with two drivers managing one EHCI
+> controller.
+> > This function (I think) makes BIOS set OS_OWNED bit and release the
+> control once it thinks someone is trying to manage the controller besides
+> BIOS.
+> > The problem (again, I think) is that GRUB does not do anything if the
+> OS_OWNED flag is set thereby sending no signal at all, relying on BIOS ge=
+tting
+> it right to stop playing with the controller.
+> > A solution would be in EHCI initialization instead of doing:
+> >
+> > if (usblegsup & GRUB_EHCI_BIOS_OWNED)
+> >
+> > it should be:
+> >
+> > if (usblegsup & (GRUB_EHCI_BIOS_OWNED || GRUB_EHCI_OS_OWNED))
+> >
+> > because technically, GRUB is running and nothing really should matter.
+> > We could even do:
+> >
+> > if (usblegsup) { ...}
+> >
+> > Because all cases are the same. We need to send a signal, no matter the
+> state of the current settings.
+> > The relevant part is to test the settings once the signal has been sent=
+, it
+> should contain GRUB_EHCI_OS_OWNED only.
+> > But I think we cannot ignore to write the register even if it's already=
+ set
+> because of the above specified function.
+> >
+> > regards,
+> > Christian
+> >
+> > _______________________________________________
+> > Grub-devel mailing list
+> > Grub-devel@gnu.org
+> > https://lists.gnu.org/mailman/listinfo/grub-devel
+> >
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
