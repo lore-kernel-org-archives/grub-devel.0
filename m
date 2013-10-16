@@ -1,31 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VWCaF-0002db-Vk
-	for mharc-grub-devel@gnu.org; Tue, 15 Oct 2013 17:55:19 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:57787)
+	id 1VWH7E-00035h-1w
+	for mharc-grub-devel@gnu.org; Tue, 15 Oct 2013 22:45:40 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:49174)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lists@colorremedies.com>) id 1VWCa7-0002d6-8D
-	for grub-devel@gnu.org; Tue, 15 Oct 2013 17:55:18 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1VWH76-00034n-Iw
+	for grub-devel@gnu.org; Tue, 15 Oct 2013 22:45:38 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <lists@colorremedies.com>) id 1VWCZz-0006Fg-UP
-	for grub-devel@gnu.org; Tue, 15 Oct 2013 17:55:11 -0400
-Received: from [50.115.112.57] (port=21438 helo=slmp-550-94.slc.westdc.net)
+	(envelope-from <arvidjaar@gmail.com>) id 1VWH70-0004dB-Is
+	for grub-devel@gnu.org; Tue, 15 Oct 2013 22:45:32 -0400
+Received: from mail-lb0-x22f.google.com ([2a00:1450:4010:c04::22f]:35781)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lists@colorremedies.com>) id 1VWCZz-00066I-Lw
-	for grub-devel@gnu.org; Tue, 15 Oct 2013 17:55:03 -0400
-Received: from c-67-165-243-162.hsd1.co.comcast.net ([67.165.243.162]:62914
-	helo=[192.168.1.126])
-	by slmp-550-94.slc.westdc.net with esmtpsa (TLSv1:AES128-SHA:128)
-	(Exim 4.80.1) (envelope-from <lists@colorremedies.com>)
-	id 1VWCZv-0017UM-CC
-	for grub-devel@gnu.org; Tue, 15 Oct 2013 15:54:59 -0600
-Content-Type: text/plain; charset=koi8-r
-Mime-Version: 1.0 (Mac OS X Mail 6.6 \(1510\))
+	(envelope-from <arvidjaar@gmail.com>) id 1VWH70-0004bt-AO
+	for grub-devel@gnu.org; Tue, 15 Oct 2013 22:45:26 -0400
+Received: by mail-lb0-f175.google.com with SMTP id y6so209353lbh.20
+	for <grub-devel@gnu.org>; Tue, 15 Oct 2013 19:45:24 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=date:from:to:subject:message-id:in-reply-to:references:mime-version
+	:content-type:content-transfer-encoding;
+	bh=RI5YtX/FGTsuoSdfgMkbWAKtaj8/lNGa2QnbsDhVT6w=;
+	b=wVBz5JMnl0aRqTxSJcrs5diqdyghp8wvbvstUkcINDXPqJVsWfR7CuTkA+iOFmOtdd
+	cWcdUNMQQHJf9crydf/csTzxIv7TaYXEpVv4HaUENIWHIX16EsXFUqQQqVQZUyEPzS41
+	Gw5wdacoZTSmA5qtanPaJ7JHKcicfxXeL0kY8ZRzFQgebcJ0l96Ye2AazhIT1jM6jHcr
+	rlkxLPWQccezMQD2u0t7/wxjIx5rATIUU1xKN1Zk19fI2/z7ZOyC8aUm0apxdPg2WLyL
+	AXDQzoofnUcVdnwXFbVfFRhocLJh1PtmM6VCyqKsX56jLnSn4Z4+L+Km+7YxSjCWHC4N
+	guWQ==
+X-Received: by 10.112.168.35 with SMTP id zt3mr641053lbb.11.1381891524866;
+	Tue, 15 Oct 2013 19:45:24 -0700 (PDT)
+Received: from opensuse.site (ppp91-76-150-246.pppoe.mtu-net.ru.
+	[91.76.150.246])
+	by mx.google.com with ESMTPSA id u18sm49483762lbp.4.1969.12.31.16.00.00
+	(version=SSLv3 cipher=RC4-SHA bits=128/128);
+	Tue, 15 Oct 2013 19:45:24 -0700 (PDT)
+Date: Wed, 16 Oct 2013 06:45:22 +0400
+From: Andrey Borzenkov <arvidjaar@gmail.com>
+To: grub-devel@gnu.org
 Subject: Re: booting btrfs
-From: Chris Murphy <lists@colorremedies.com>
-In-Reply-To: <20131015205844.661393b1@opensuse.site>
-Date: Tue, 15 Oct 2013 15:55:01 -0600
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <49689598-BDDF-487D-ADAF-714252F3B552@colorremedies.com>
+Message-ID: <20131016064522.46a5e739@opensuse.site>
+In-Reply-To: <5DE05F7F-50B6-4726-9341-B8532A10FD56@colorremedies.com>
 References: <0C284942-C2D0-4520-93B1-3982E6AA38DF@colorremedies.com>
 	<525AF8CD.7050100@gmail.com>
 	<F443F299-87EC-4862-8662-A95989134A67@colorremedies.com>
@@ -39,21 +50,14 @@ References: <0C284942-C2D0-4520-93B1-3982E6AA38DF@colorremedies.com>
 	<20131015063327.4f44ced2@opensuse.site>
 	<F80C3F37-5BF7-4A23-B136-DA23413CFCEB@colorremedies.com>
 	<20131015205844.661393b1@opensuse.site>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-X-Mailer: Apple Mail (2.1510)
-X-AntiAbuse: This header was added to track abuse,
-	please include it with any abuse report
-X-AntiAbuse: Primary Hostname - slmp-550-94.slc.westdc.net
-X-AntiAbuse: Original Domain - gnu.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - colorremedies.com
-X-Get-Message-Sender-Via: slmp-550-94.slc.westdc.net: authenticated_id:
-	whatever@colorremedies.com
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 50.115.112.57
+	<5DE05F7F-50B6-4726-9341-B8532A10FD56@colorremedies.com>
+X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.18; x86_64-suse-linux-gnu)
+Mime-Version: 1.0
+Content-Type: text/plain; charset=KOI8-R
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4010:c04::22f
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -66,28 +70,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 15 Oct 2013 21:55:18 -0000
+X-List-Received-Date: Wed, 16 Oct 2013 02:45:38 -0000
 
+В Tue, 15 Oct 2013 13:47:14 -0600
+Chris Murphy <lists@colorremedies.com> пишет:
 
-On Oct 15, 2013, at 10:58 AM, Andrey Borzenkov <arvidjaar@gmail.com> =
-wrote:
->=20
-> I do not know whether it was the case in the past, but today there is
-> *no* difference between using absolute or relative form.
+> 
+> > I'm not sure when and how top level may become != 5.
+> 
+> starting where you left off with the sub2 subvolume mounted
+> 
+> # btrfs subvol create /mnt/nested
+> # btrfs subvol list /mnt
+> ID 262 gen 135 top level 5 path dir1/sub1
+> ID 263 gen 140 top level 5 path dir2/sub2
+> ID 264 gen 140 top level 263 path nested
+> 
 
-OK so it's confirmed that with kernel 3.2 the subvol=3D behavior changed =
-from relative to set-default subvolume to always being absolute whether =
-it starts with / or not.
+Now try to remount with subvolid=0 and you will see that all subvolumes
+have top level == 5. So it appears to be some run-time property. I do
+not know why it is exposed (i.e. how user space can or should make use
+of it).
 
-And subvolume set-default is intended to affect the mount command absent =
-usage of subvol option.
-
-So the change needed for GRUB is it should ignore the set-default and =
-always treat prefix paths as absolute starting from top level 5 =
-subvolume. That makes things more clear and less complicated and also =
-won't break bootability if the user wants to e.g. always mount their =
-current home subvolume by default, then nothing else is affected.
-
-
-Chris Murphy=
+Now "parent" is more interesting because it really tells us parent
+subvolume and it permanent on-disk property.
 
