@@ -1,55 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VWvMo-0000s8-FI
-	for mharc-grub-devel@gnu.org; Thu, 17 Oct 2013 17:44:26 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:41390)
+	id 1VWvMt-0000yZ-LV
+	for mharc-grub-devel@gnu.org; Thu, 17 Oct 2013 17:44:31 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:41405)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VWvMh-0000rf-CD
-	for grub-devel@gnu.org; Thu, 17 Oct 2013 17:44:24 -0400
+	(envelope-from <phcoder@gmail.com>) id 1VWvMm-0000rs-Hw
+	for grub-devel@gnu.org; Thu, 17 Oct 2013 17:44:31 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VWvMc-0004Tt-0M
-	for grub-devel@gnu.org; Thu, 17 Oct 2013 17:44:19 -0400
-Received: from mail-ee0-x22b.google.com ([2a00:1450:4013:c00::22b]:54626)
+	(envelope-from <phcoder@gmail.com>) id 1VWvMf-0004Uv-W5
+	for grub-devel@gnu.org; Thu, 17 Oct 2013 17:44:24 -0400
+Received: from mail-ea0-x230.google.com ([2a00:1450:4013:c01::230]:34661)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VWvMb-0004Tm-P6
-	for grub-devel@gnu.org; Thu, 17 Oct 2013 17:44:13 -0400
-Received: by mail-ee0-f43.google.com with SMTP id e52so1465522eek.30
-	for <grub-devel@gnu.org>; Thu, 17 Oct 2013 14:44:12 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1VWvMf-0004U0-P6
+	for grub-devel@gnu.org; Thu, 17 Oct 2013 17:44:17 -0400
+Received: by mail-ea0-f176.google.com with SMTP id q16so1440636ead.35
+	for <grub-devel@gnu.org>; Thu, 17 Oct 2013 14:44:16 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:content-type;
-	bh=IMY2TwpxlvyIWv7YhIkBsSyVkb2+4CH8lfmguJEjrpA=;
-	b=YkbkMYM2vpj2Y57Scxx6n9gqqcEQIAKnA30qXXHt5zz1LnZYmqesixwpfoLoPQeX0A
-	TswtxW20aMInRgKK0yS4K09QnGybEZYoHu4iQh5W1mTFfAFXC4KMwZ9cRe2b8WEe6stT
-	cknqbXiUX17K3KBhpbnXwud05O8tOitCXkmFd0xpr/W7OSGHZVott1E43k8IhO5L2U7+
-	TnmTCene3NeU86exZgo2QUlnHsAqKoBiruq/W/QQms33xO56PhbaLaInCrKYoy7+jy3e
-	9QhFn/cF7x8RN/ZYqjxNv/EMSJT1jik5ToN1FjiQcOxt1vFeil6IkXj8Vfv3Lo+sDQj0
-	cy/Q==
-X-Received: by 10.15.35.196 with SMTP id g44mr15821917eev.18.1382046252853;
-	Thu, 17 Oct 2013 14:44:12 -0700 (PDT)
+	bh=/BJKr99+tMmqZ6ohzGieod808GWSA5iVpDS/uTrkOpI=;
+	b=s6QIhaOpSizebS8v/pkUL+OoqWHs0Arq7QjbyYwdspHiHBnP8d66DvS9DjPOsbY1vx
+	jF0woVGI0aiq0WwU1x2WFyd6T7uiJ+TAGS7AFy5hVrl50V6/myzkAMW18NCNuP+QUQDi
+	QxYmfhoMeVUE3XyDuChOw7F7gtm40Q6kBOfWtL++HW5V2dAYKgQqUJ9qfXi6b48uOZ0f
+	aQtH9rDNHU5i2NkQHiDjdxTsGwAv3TVvDkpYCkJt7uJZpRqzvfBIOCOpOIed7Ub5xSoA
+	XFraRJvkOsQ+HTqJuK+Harxjt2GvhHJWqZdhekNeatvuDNx1SlWpzTiGRFDJlSNZXL5U
+	wMrw==
+X-Received: by 10.14.32.196 with SMTP id o44mr11165420eea.43.1382046256916;
+	Thu, 17 Oct 2013 14:44:16 -0700 (PDT)
 Received: from [192.168.42.243] (236-224.197-178.cust.bluewin.ch.
 	[178.197.224.236]) by mx.google.com with ESMTPSA id
-	bn13sm198121137eeb.11.1969.12.31.16.00.00
+	a6sm198109364eei.10.1969.12.31.16.00.00
 	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Thu, 17 Oct 2013 14:44:12 -0700 (PDT)
-Message-ID: <52605A25.5040300@gmail.com>
-Date: Thu, 17 Oct 2013 23:44:05 +0200
+	Thu, 17 Oct 2013 14:44:16 -0700 (PDT)
+Message-ID: <52605A2E.4010107@gmail.com>
+Date: Thu, 17 Oct 2013 23:44:14 +0200
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
 	rv:17.0) Gecko/20131005 Icedove/17.0.9
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Subject: Re: RFC: should the 'trust' and 'verify_detached' commands respect
-	'check_signatures=enforce'?
-References: <CADtfRCUUA_h4+VmoBiSj+qX2FD-XrQMqFcW8nSboo0ZoRNGyZA@mail.gmail.com>
-In-Reply-To: <CADtfRCUUA_h4+VmoBiSj+qX2FD-XrQMqFcW8nSboo0ZoRNGyZA@mail.gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH v0] Additional security-relevant documentation
+References: <1380301237-19071-1-git-send-email-jonmccune@google.com>
+	<20130929132921.4b0d9a76@opensuse.site>
+	<CADtfRCVgUFWkTLnr7fXczvZZk5a5+Oi-rf==v+7-TRXmJhydkQ@mail.gmail.com>
+In-Reply-To: <CADtfRCVgUFWkTLnr7fXczvZZk5a5+Oi-rf==v+7-TRXmJhydkQ@mail.gmail.com>
 X-Enigmail-Version: 1.5.1
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="----enig2GJPLGPEMEKILPBOBIEMT"
+	boundary="----enig2ICHTWOPIWBFXNLXXPMVE"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4013:c00::22b
+X-Received-From: 2a00:1450:4013:c01::230
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,83 +63,65 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 17 Oct 2013 21:44:24 -0000
+X-List-Received-Date: Thu, 17 Oct 2013 21:44:31 -0000
 
 This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
-------enig2GJPLGPEMEKILPBOBIEMT
+------enig2ICHTWOPIWBFXNLXXPMVE
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On 17.10.2013 20:28, Jonathan McCune wrote:
-> Presently the 'trust' and 'verify_detached' commands disable all filter=
-s
-> (e.g., verify.c:grub_cmd_trust() calls grub_file_filter_disable_all())
-> when opening a file containing a public key (note the distinction from
-> verify_detached implicitly using an already-loaded key).
-
-This is the intended behaviour. Usecase to manually add keys when
-needed. Your proposal is for other usecases which would probably require
-special arguments or separate functions.
-
->  This makes it
-> cumbersome to construct a public key hierarchy at boot time, by loading=
-
-> other signed public keys.  To do this securely, the author of grub.cfg
-> would need to explicitly invoke 'verify_detached' (using an implicit
-> public key that was embedded in core.img using "grub-mkimage --pubkey")=
-
-> and check the return value before invoking 'trust'.
->=20
-> Arguments in favor of trust respecting 'check_signatures=3Denforce' (i.=
-e.,
-> making a change):
-> * Consistency with behavior in nearly all other file-opening scenarios
-> when check_signatures=3Denforce
-> * Results in cleaner grub.cfg files
->=20
-> Arguments against (i.e., leaving things as-is):
-> * Desired functionality can already be obtained with appropriate script=
-
-> code in grub.cfg
-> * Makes it impossible (unless I'm missing something) to experiment with=
-
-> check_signatures=3Denforce without first providing a public key using t=
-he
-> --pubkey option to grub-mkimage (and presumably soon grub-install).
-> * Most users will never look at the C code but will see grub.cfg, and i=
-t
-> may be useful to put the public key validation logic right in front of
-> their eyes
->=20
-> As I mistakenly assumed that 'trust' *did* respect
-> 'check_signatures=3Denforce' upon first encountering this code, I tend =
-to
-> favor the position that this is the preferred functionality.  I think
-> the right way to proceed is probably:  (1) fix grub-install to support
-> --pubkey, (2) alter the behavior of 'trust' and 'verify_detached' to
-> respect 'check_signatures=3Denforce', and then (3) update the
-> documentation to make this clear.
->=20
-> As mentioned, the desired functionality can be obtained either way, so
-> as I currently understand things this is more a matter of aesthetics
-> than functionality.  Note that grub.cfg files that manually validate
-> public keys before loading them would continue to behave correctly in
-> the face of these changes (though their validation efforts would be
-> redundant).
->=20
-> Best,
-> -Jon
+On 17.10.2013 20:03, Jonathan McCune wrote:
+>     grub-mkimage is internal implementation detail. It should not be
+>     mentioned here.
 >=20
 >=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+> I tend to agree, but right now it's necessary to understand this.  When=
+
+> grub-install support for --pubkey matures, this can be removed.
+> =20
 >=20
+>     >                                                                  =
+This
+>     > +can be done using the @code{--pubkey} option to
+>     @command{grub-mkimage}
+>     > +and manually specifying that the modules required for signature
+>     > +verification be embedded in @file{core.img}.  For example:
+>     > +
+>     > +@example
+>     > +# First, wrap grub-mkimage to include your public key(s).
+>     > +cat <<EOF > /root/grub-mkimage-pubkey.sh
+>     > +#!/bin/sh
+>     > +/usr/bin/grub-mkimage --pubkey=3D/boot/pubkey.gpg $@@
+>     > +EOF
+>     > +chmod +x /root/grub-mkimage-pubkey.sh
+>     > +# Then, invoke grub-install, explicitly including the `verify'
+>     > +# module and its dependencies (as verify cannot signature-check
+>     > +# itself).
+>     > +grub-install \
+>     > +  --grub-mkimage=3D/root/grub-mkimage-pubkey.sh \
+>     > +  --modules=3D"verify gcry_rsa gcry_dsa gcry_sha256 hashsum"\
+>     > +"gcry_sha1 mpi echo loadenv" \
+>     > +  /dev/sda
+>     > +@end example
+>     > +
+>=20
+>     Nor should this example really be included.
+>=20
+>=20
+> Same thoughts as above.  This should get dropped as part of some future=
+
+> cleanup, but for the moment I think it's necessary.  It's also already
+> committed so somewhat moot.
+
+Not true
+a) This part was removed
+b) I actually forgot Andrey's message when I committed your patch. Sorry
+for this. Most of problems he mentions are valid and should be fixed.
+Also, interestingly, I removed most of parts he had problem with even
+though I didn't look at his email at that time.
 
 
-
-------enig2GJPLGPEMEKILPBOBIEMT
+------enig2ICHTWOPIWBFXNLXXPMVE
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -147,10 +130,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.15 (GNU/Linux)
 Comment: Using GnuPG with Icedove - http://www.enigmail.net/
 
-iF4EAREKAAYFAlJgWiUACgkQNak7dOguQglt0gEAr7x+ZkNu03pNLIuBaq4OsrfA
-YVxrk6YhDcw0o11zynIA/0mZR97aB5Yj7+ZJIeweIHqHYaCiEaaean+0lbMVYxdU
-=gBUg
+iF4EAREKAAYFAlJgWi4ACgkQNak7dOguQglzuwEAk4c6l5u2iy5CCWtKQezQ5wGP
+I/TnoPoJkxFyA3gJHsIBAKZpmYq+o+47mUIpZRzjj22aUItSn0UJRneXDOh3qtOu
+=OF90
 -----END PGP SIGNATURE-----
 
-------enig2GJPLGPEMEKILPBOBIEMT--
+------enig2ICHTWOPIWBFXNLXXPMVE--
 
