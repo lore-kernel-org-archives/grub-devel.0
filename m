@@ -1,54 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VWwiF-0003Qg-Is
-	for mharc-grub-devel@gnu.org; Thu, 17 Oct 2013 19:10:39 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:56681)
+	id 1VX032-0003mF-Qc
+	for mharc-grub-devel@gnu.org; Thu, 17 Oct 2013 22:44:20 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:54753)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VWwi6-0003H7-5z
-	for grub-devel@gnu.org; Thu, 17 Oct 2013 19:10:38 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1VX02w-0003lV-1c
+	for grub-devel@gnu.org; Thu, 17 Oct 2013 22:44:19 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VWwhx-0006QK-P7
-	for grub-devel@gnu.org; Thu, 17 Oct 2013 19:10:30 -0400
-Received: from mail-ee0-x230.google.com ([2a00:1450:4013:c00::230]:54288)
+	(envelope-from <arvidjaar@gmail.com>) id 1VX02q-000811-Fp
+	for grub-devel@gnu.org; Thu, 17 Oct 2013 22:44:13 -0400
+Received: from mail-la0-x22c.google.com ([2a00:1450:4010:c03::22c]:49409)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VWwhx-0006QA-Id
-	for grub-devel@gnu.org; Thu, 17 Oct 2013 19:10:21 -0400
-Received: by mail-ee0-f48.google.com with SMTP id e50so491907eek.21
-	for <grub-devel@gnu.org>; Thu, 17 Oct 2013 16:10:20 -0700 (PDT)
+	(envelope-from <arvidjaar@gmail.com>) id 1VX02q-00080v-23
+	for grub-devel@gnu.org; Thu, 17 Oct 2013 22:44:08 -0400
+Received: by mail-la0-f44.google.com with SMTP id ep20so154646lab.17
+	for <grub-devel@gnu.org>; Thu, 17 Oct 2013 19:44:06 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=3Wzcjd30MMslHh74Ktv42H85zYIAR1SywtvGVkiHn4g=;
-	b=AUewJAwBvtX7rO2PtzvYTU8KbPxTmiAxN1EHHBkrlp2x5WnLAaxkN9j5WEXJ0eTbFQ
-	408N5yXW7AxPmZ8ucPtiv9zOsf3qZQYX5gNAuZYuqKylIQZSFepKgNfzuMPr7mnUR660
-	ql/JRTtx2jTMehCztLX2+zO7ZMM6GeGgOOjq4fkpPzdT6qrX40ww/r2qGArZ8S8OA1iy
-	vRIK8zaivtQnAIqcBmQt0ZAxPAlLzzZLJZQPl2Cx9HeCqFtlOuloiOBySYd0a5QotLsj
-	yBKFKa9gD2M3v/zwg9CdqLJnO58oj00BHhuyopHdaQns0zDt0F6zq0ZMgm8RlkQWeJlk
-	/BSQ==
-X-Received: by 10.14.119.196 with SMTP id n44mr23522eeh.116.1382051420849;
-	Thu, 17 Oct 2013 16:10:20 -0700 (PDT)
-Received: from [192.168.1.16] (31-249.1-85.cust.bluewin.ch. [85.1.249.31])
-	by mx.google.com with ESMTPSA id
-	j7sm198982701eeo.15.1969.12.31.16.00.00
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Thu, 17 Oct 2013 16:10:20 -0700 (PDT)
-Message-ID: <52606E5B.2090309@gmail.com>
-Date: Fri, 18 Oct 2013 01:10:19 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20131005 Icedove/17.0.9
-MIME-Version: 1.0
-To: grub-devel@gnu.org, cyrille.lefevre-lists@laposte.net
-Subject: Re: grub2-rc1-emu under cygwin
-References: <510AEE21.20104@laposte.net>
-In-Reply-To: <510AEE21.20104@laposte.net>
-X-Enigmail-Version: 1.5.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="----enig2NLFATTHJPFTLECWFUMKJ"
+	h=date:from:to:subject:message-id:in-reply-to:references:mime-version
+	:content-type; bh=Dp6GPiYjc/AyxJvhIRyT+CbdeWbS2dBGc9GR+reuKis=;
+	b=PP4aS7N3IOzA6o+1IyX2r1tpQg0+TsEw4k4etKDVBYA8bgWbL9MMILznveLBDZJv9T
+	Qwrv2J02M/QJqB3CfioqnjS9+q2uffp91GvthFI59wjkU0zwNuypnla+r51K58kZmVmo
+	K0pYmqg7wTjv3iXHmqL8iHEOBfOSIv8KK0dNiuSJnPblD+Mhru//LgHs/fzE2KMvEd7q
+	LSZ71DhjtGFRVtxGMqbZL34kuRDCN70WCBti2MhamGwwVqF5kRTyXChmzyHNGqhu36h+
+	P0R4zih2T3kt8IKzNItad9wcAwW2nBkIfrhmAoDzU4bH6RtKyHo7WgS0h9jWrSepMHWH
+	VSwA==
+X-Received: by 10.152.8.115 with SMTP id q19mr455858laa.16.1382064246336;
+	Thu, 17 Oct 2013 19:44:06 -0700 (PDT)
+Received: from opensuse.site (ppp91-76-150-246.pppoe.mtu-net.ru.
+	[91.76.150.246])
+	by mx.google.com with ESMTPSA id m13sm194900lbo.11.2013.10.17.19.44.05
+	for <grub-devel@gnu.org> (version=SSLv3 cipher=RC4-SHA bits=128/128);
+	Thu, 17 Oct 2013 19:44:05 -0700 (PDT)
+Date: Fri, 18 Oct 2013 06:44:04 +0400
+From: Andrey Borzenkov <arvidjaar@gmail.com>
+To: grub-devel@gnu.org
+Subject: Re: RFC: should the 'trust' and 'verify_detached' commands respect
+	'check_signatures=enforce'?
+Message-ID: <20131018064404.4f7983fc@opensuse.site>
+In-Reply-To: <52605A25.5040300@gmail.com>
+References: <CADtfRCUUA_h4+VmoBiSj+qX2FD-XrQMqFcW8nSboo0ZoRNGyZA@mail.gmail.com>
+	<52605A25.5040300@gmail.com>
+X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.18; x86_64-suse-linux-gnu)
+Mime-Version: 1.0
+Content-Type: multipart/signed; micalg=PGP-SHA1;
+	boundary="Sig_/M=iF2rA2u=Q7v7vzEr.rtLG";
+	protocol="application/pgp-signature"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4013:c00::230
+X-Received-From: 2a00:1450:4010:c03::22c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,77 +59,105 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 17 Oct 2013 23:10:38 -0000
+X-List-Received-Date: Fri, 18 Oct 2013 02:44:19 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
-------enig2NLFATTHJPFTLECWFUMKJ
+--Sig_/M=iF2rA2u=Q7v7vzEr.rtLG
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-Additional response to this older thread, now that few things changed.
-> CC=3Dgcc-4 ./configure --with-platform=3Demu --enable-grub-emu-usb
-> --enable-grub-emu-sdl
+=D0=92 Thu, 17 Oct 2013 23:44:05 +0200
+Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=B8=
+=D1=88=D0=B5=D1=82:
+
+> On 17.10.2013 20:28, Jonathan McCune wrote:
+> > Presently the 'trust' and 'verify_detached' commands disable all filters
+> > (e.g., verify.c:grub_cmd_trust() calls grub_file_filter_disable_all())
+> > when opening a file containing a public key (note the distinction from
+> > verify_detached implicitly using an already-loaded key).
 >=20
---enable-grub-emu-usb doesn't work. It's not important enough to fix it
-given large amount of work it needs and not so useless as to remove it
-alltogether.
-> and the make command :
+> This is the intended behaviour. Usecase to manually add keys when
+> needed. Your proposal is for other usecases which would probably require
+> special arguments or separate functions.
 >=20
-> make -j 1 -k
+
+This has the same MITM problem we already discussed and that was fixed
+if pubkey filter is used - you cannot actually know that key you trust
+is the same as key you verified. So I think that at least by default
+"trust" should not disable pubkey filter.
+
+verify_detached probably should, but may be only for file that is
+verified itself, bit for pubkey.
+
+> >  This makes it
+> > cumbersome to construct a public key hierarchy at boot time, by loading
+> > other signed public keys.  To do this securely, the author of grub.cfg
+> > would need to explicitly invoke 'verify_detached' (using an implicit
+> > public key that was embedded in core.img using "grub-mkimage --pubkey")
+> > and check the return value before invoking 'trust'.
+> >=20
+> > Arguments in favor of trust respecting 'check_signatures=3Denforce' (i.=
+e.,
+> > making a change):
+> > * Consistency with behavior in nearly all other file-opening scenarios
+> > when check_signatures=3Denforce
+> > * Results in cleaner grub.cfg files
+> >=20
+> > Arguments against (i.e., leaving things as-is):
+> > * Desired functionality can already be obtained with appropriate script
+> > code in grub.cfg
+> > * Makes it impossible (unless I'm missing something) to experiment with
+> > check_signatures=3Denforce without first providing a public key using t=
+he
+> > --pubkey option to grub-mkimage (and presumably soon grub-install).
+> > * Most users will never look at the C code but will see grub.cfg, and it
+> > may be useful to put the public key validation logic right in front of
+> > their eyes
+> >=20
+> > As I mistakenly assumed that 'trust' *did* respect
+> > 'check_signatures=3Denforce' upon first encountering this code, I tend =
+to
+> > favor the position that this is the preferred functionality.  I think
+> > the right way to proceed is probably:  (1) fix grub-install to support
+> > --pubkey, (2) alter the behavior of 'trust' and 'verify_detached' to
+> > respect 'check_signatures=3Denforce', and then (3) update the
+> > documentation to make this clear.
+> >=20
+> > As mentioned, the desired functionality can be obtained either way, so
+> > as I currently understand things this is more a matter of aesthetics
+> > than functionality.=20
+
+Two step approach (verify than trust) is susceptible to MITM. Less
+relevant for disks, but quite so for networks.
+
+>                         Note that grub.cfg files that manually validate
+> > public keys before loading them would continue to behave correctly in
+> > the face of these changes (though their validation efforts would be
+> > redundant).
+> >=20
+> > Best,
+> > -Jon
+> >=20
+> >=20
+> > _______________________________________________
+> > Grub-devel mailing list
+> > Grub-devel@gnu.org
+> > https://lists.gnu.org/mailman/listinfo/grub-devel
+> >=20
 >=20
-> -j 1 is to avoid fork failures.
 >=20
-> what's wrong is :
->=20
-> cat syminfo.lst | sort | awk -f ./genmoddep.awk > moddep.lst || (rm -f
-> moddep.lst; exit 1)
-> __imp__CloseHandle@4 in emunet is not defined
-> __imp__CreateEventA@16 in emunet is not defined
-> __imp__CreateFileA@28 in emunet is not defined
-> __imp__DeviceIoControl@32 in emunet is not defined
-> __imp__GetLastError@0 in emunet is not defined
-> __imp__GetOverlappedResult@16 in emunet is not defined
-> __imp__ReadFile@20 in emunet is not defined
-> __imp__RegCloseKey@4 in emunet is not defined
-> __imp__RegEnumKeyExA@32 in emunet is not defined
-> __imp__RegOpenKeyExA@20 in emunet is not defined
-> __imp__RegQueryValueExA@24 in emunet is not defined
-> __imp__ResetEvent@4 in emunet is not defined
-> __imp__WaitForSingleObject@8 in emunet is not defined
-> __imp__WriteFile@20 in emunet is not defined
-> _cygwin_attach_handle_to_fd in emunet is not defined
-> _get_osfhandle in emunet is not defined
-> Makefile:81312: recipe for target `moddep.lst' failed
->=20
-I moved now this part to grub-devel/osdep/*/emunet.c. There is no
-problem to access host functions anymore. Now it should be as easy
-implementing grub-devel/osdep/windows/emunet.c and registering it in
-grub-devel/osdep/emunet.c.
-However some of the code you copied isn't license-compatible (namely it
-states GPLv2-only), other files lack copyright headers altogether.
-Copying files from external projects for secondary objectives isn't well
-accepted in GNU projects under best of times. In case of copyright
-problem like here it's a no-go in any project.
-You can try clear-up the copyright situation by e.g. asking authors to
-relicense tap-win32.h or rewriting it. However it still doesn't feel
-important enough to grant an exception to guideline regarding regarding
-external code.
-How difficult is it to use the kernel driver without copying any code?
 
 
-------enig2NLFATTHJPFTLECWFUMKJ
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+--Sig_/M=iF2rA2u=Q7v7vzEr.rtLG
+Content-Type: application/pgp-signature; name=signature.asc
+Content-Disposition: attachment; filename=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.15 (GNU/Linux)
-Comment: Using GnuPG with Icedove - http://www.enigmail.net/
+Version: GnuPG v2.0.19 (GNU/Linux)
 
-iF4EAREKAAYFAlJgblsACgkQNak7dOguQgnXlwEAllG/0uQVZW5P8O05NViW+wVP
-5Kx6BFH/bT/FE0exhsEBAIlQ89HxLpTvC/b/d6TSBrNuy/qhEnsuYHqxyAmRyYzX
-=Oc4b
+iEYEARECAAYFAlJgoHQACgkQR6LMutpd94y7uQCgxqNZHub5aGpOwOseDU1KwP7b
+TMsAnRzVMNumF67yf9YQQJG4SxwWFpMg
+=Trk/
 -----END PGP SIGNATURE-----
 
-------enig2NLFATTHJPFTLECWFUMKJ--
+--Sig_/M=iF2rA2u=Q7v7vzEr.rtLG--
 
