@@ -1,59 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VYJXA-0006LF-En
-	for mharc-grub-devel@gnu.org; Mon, 21 Oct 2013 13:44:52 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:58139)
+	id 1VYMNd-0002am-FZ
+	for mharc-grub-devel@gnu.org; Mon, 21 Oct 2013 16:47:13 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:46118)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jonmccune@google.com>) id 1VYJX7-0006Kz-Cl
-	for grub-devel@gnu.org; Mon, 21 Oct 2013 13:44:50 -0400
+	(envelope-from <daniel.kiper@oracle.com>) id 1VYF3q-0005uX-6c
+	for grub-devel@gnu.org; Mon, 21 Oct 2013 08:58:26 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jonmccune@google.com>) id 1VYJX5-0003Cg-3S
-	for grub-devel@gnu.org; Mon, 21 Oct 2013 13:44:49 -0400
-Received: from mail-ie0-x22a.google.com ([2607:f8b0:4001:c03::22a]:63546)
+	(envelope-from <daniel.kiper@oracle.com>) id 1VYF3h-0003Gi-KO
+	for grub-devel@gnu.org; Mon, 21 Oct 2013 08:58:18 -0400
+Received: from aserp1040.oracle.com ([141.146.126.69]:19638)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jonmccune@google.com>) id 1VYJX4-0003Ca-Rj
-	for grub-devel@gnu.org; Mon, 21 Oct 2013 13:44:47 -0400
-Received: by mail-ie0-f170.google.com with SMTP id at1so12391753iec.15
-	for <grub-devel@gnu.org>; Mon, 21 Oct 2013 10:44:46 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type; bh=e+kKD4ETucSrOGlZ8eMhUu9CMKbnLkTzq8iYE93g98Q=;
-	b=Vzi53LYw1UqtXO7AObRi8RCb0HNwkzoadyLMKy+2e4/juI5WqYWw44Rg1/hgKWYHBy
-	T+Y4U1GUpR6tbQaJEfXs/88/dAIQB8mNqd2rFqXJte1QAO9SZUKSLraJBoUnY4og/YDn
-	y/tdqUxkjpDkTbQkKaPANXQjyW0g5Q6/43HYMSCqmx0A6MYKRlp01/qnOhYR5nFTuu1c
-	jRtfewXi2Cv42DVMIxM9upzXOC1eLdv7+7Mn/CkwZrpMe85OnGJERIsuIPh+CHQ8lolR
-	0aDaMXtAIzOQVtPBn+ZTOFJafhUnh6FbjdtaIM6AKKU6MzfhmqGk7Sou6B1tmFTW/83i
-	hCeQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:in-reply-to:references:date
-	:message-id:subject:from:to:content-type;
-	bh=e+kKD4ETucSrOGlZ8eMhUu9CMKbnLkTzq8iYE93g98Q=;
-	b=CeJq5v2aP0YaJVn4D+8R+RlA1dgLQ23AdJbsDT/76UjKejYCTuh+SzXzI8hxWacm79
-	LMU+vWllVeZTP1ykcJcoF//B+iDd6QmAS4t24aVN1kH0Es5py25qw43S49VUnpEke9qZ
-	AaYekOqH0umO9cofolXPuzKK6ZjPru9rMnRkIUfD8jmdiOs7qbCnznKmdVwT9ceszdwa
-	nnFM4++V2Xwu8OmjtPB1MeIarSENbHEzQCtrcbXsPEPaBFU7xrIBnSPruWprwlFs+Kgd
-	Ia60h+461ikvO7TP74iuaWlTdYSGPjZLciO1Bm3/POrijJBbEiBDVNOjk8oY6Z31obZb
-	YMJQ==
-X-Gm-Message-State: ALoCoQkJecc6UXBnJJkm6htjgQFe7vwbxw34DZ6yNBbABkdA+l0vUXfIoGa8AJZRfRiM0mO1iq1zk0Tt3J6ig1+aPgvmSdAar024Z5zGVEdf2eR0LdCNKmDFNCYWgKClsGx4cnXPlOI9rQw4oqN1oSTD0aXVtpnxheLDNohi5rmhtdaqNfrl45KkdOtB6ajHF35/N7dqlIqs
+	(envelope-from <daniel.kiper@oracle.com>) id 1VYF3h-0003GX-E5
+	for grub-devel@gnu.org; Mon, 21 Oct 2013 08:58:09 -0400
+Received: from acsinet21.oracle.com (acsinet21.oracle.com [141.146.126.237])
+	by aserp1040.oracle.com (Sentrion-MTA-4.3.1/Sentrion-MTA-4.3.1) with
+	ESMTP id r9LCw4qZ026547
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
+	Mon, 21 Oct 2013 12:58:04 GMT
+Received: from aserz7022.oracle.com (aserz7022.oracle.com [141.146.126.231])
+	by acsinet21.oracle.com (8.14.4+Sun/8.14.4) with ESMTP id
+	r9LCw2S3002025
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NO);
+	Mon, 21 Oct 2013 12:58:03 GMT
+Received: from abhmt114.oracle.com (abhmt114.oracle.com [141.146.116.66])
+	by aserz7022.oracle.com (8.14.4+Sun/8.14.4) with ESMTP id
+	r9LCw2cY012555; Mon, 21 Oct 2013 12:58:02 GMT
+Received: from debian70-amd64.local.net-space.pl (/89.174.63.77)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Mon, 21 Oct 2013 05:58:02 -0700
+Date: Mon, 21 Oct 2013 14:57:56 +0200
+From: Daniel Kiper <daniel.kiper@oracle.com>
+To: boris.ostrovsky@oracle.com, david.woodhouse@intel.com,
+	ian.campbell@citrix.com, jbeulich@suse.com, keir@xen.org,
+	konrad.wilk@oracle.com, pjones@redhat.com,
+	richard.l.maliszewski@intel.com, ross.philipson@citrix.com,
+	stefano.stabellini@eu.citrix.com, xen-devel@lists.xen.org,
+	grub-devel@gnu.org, linux-kernel@vger.kernel.org
+Subject: EFI and multiboot2 devlopment work for Xen
+Message-ID: <20131021125756.GA3626@debian70-amd64.local.net-space.pl>
 MIME-Version: 1.0
-X-Received: by 10.50.178.167 with SMTP id cz7mr10104066igc.7.1382377486021;
-	Mon, 21 Oct 2013 10:44:46 -0700 (PDT)
-Received: by 10.64.232.9 with HTTP; Mon, 21 Oct 2013 10:44:45 -0700 (PDT)
-In-Reply-To: <52656587.6040201@gmail.com>
-References: <CADtfRCUUA_h4+VmoBiSj+qX2FD-XrQMqFcW8nSboo0ZoRNGyZA@mail.gmail.com>
-	<52605A25.5040300@gmail.com>
-	<20131018064404.4f7983fc@opensuse.site>
-	<52656587.6040201@gmail.com>
-Date: Mon, 21 Oct 2013 10:44:45 -0700
-Message-ID: <CADtfRCX2ptTNphUA8_eAkKqj=eLXXjwXFydGaDum=Lv-MZ8Mpg@mail.gmail.com>
-Subject: Re: RFC: should the 'trust' and 'verify_detached' commands respect
-	'check_signatures=enforce'?
-From: Jonathan McCune <jonmccune@google.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=089e0158b2e2000f8304e943d770
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2607:f8b0:4001:c03::22a
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/1.5.21 (2010-09-15)
+X-Source-IP: acsinet21.oracle.com [141.146.126.237]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+X-Received-From: 141.146.126.69
+X-Mailman-Approved-At: Mon, 21 Oct 2013 16:47:11 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -66,126 +58,61 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 21 Oct 2013 17:44:50 -0000
+X-List-Received-Date: Mon, 21 Oct 2013 12:58:26 -0000
 
---089e0158b2e2000f8304e943d770
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Hi,
 
-On Mon, Oct 21, 2013 at 10:33 AM, Vladimir '=CF=86-coder/phcoder' Serbinenk=
-o <
-phcoder@gmail.com> wrote:
+During work on multiboot2 protocol support for Xen it was discovered
+that memory map passed via relevant tag could not represent wide range
+of memory types available on EFI platforms. Additionally, GRUB2
+implementation calls ExitBootServices() on them just before jumping
+into loaded image. In this situation loaded system could not clearly
+identify reserved memory regions, EFI runtime services regions and others.
 
-> On 18.10.2013 04:44, Andrey Borzenkov wrote:
-> > =D0=92 Thu, 17 Oct 2013 23:44:05 +0200
-> > Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=
-=D0=B8=D1=88=D0=B5=D1=82:
-> >
-> >> On 17.10.2013 20:28, Jonathan McCune wrote:
-> >>> Presently the 'trust' and 'verify_detached' commands disable all
-> filters
-> >>> (e.g., verify.c:grub_cmd_trust() calls grub_file_filter_disable_all()=
-)
-> >>> when opening a file containing a public key (note the distinction fro=
-m
-> >>> verify_detached implicitly using an already-loaded key).
-> >>
-> >> This is the intended behaviour. Usecase to manually add keys when
-> >> needed. Your proposal is for other usecases which would probably requi=
-re
-> >> special arguments or separate functions.
-> >>
-> >
-> > This has the same MITM problem we already discussed and that was fixed
-> > if pubkey filter is used - you cannot actually know that key you trust
-> > is the same as key you verified. So I think that at least by default
-> > "trust" should not disable pubkey filter.
-> >
-> > verify_detached probably should, but may be only for file that is
-> > verified itself, bit for pubkey.
-> >
-> I didn't oppose to a command or options having the described
-> functionality. Thinking about it, I have to agree that default behaviour
-> should be paranoid with options to relax it. Would you or Jonathan
-> prepare a patch to change the behaviour with an option to restore
-> current behaviour?
->
+Normally, on EFI platform, system requires access to at least EFI runtime
+services. However, it is not possible to identify them in GRUB2
+implementation of multiboot2 protocol because they are marked as reserved,
+like memory mapped IO regions, really reserved memory regions and others.
+Additionally, it is not possible to get memory map directly from EFI (similar
+solution is used on legacy BIOS platforms in Xen case) because ExitBootServices()
+was earlier called by GRUB2. So there is only one chance to do that today.
+Loaded image could map all reserved regions. However, this is not final
+solution because it could be dangerous. So this is rather workaround which
+should be used on currently existing multiboot2 protocol implementation only.
+At this stage extra tag could be added to multiboot2 protocol to pass plain
+EFI memory map to loaded image too. However, this solution requires some
+coordination with GRUB2 upstream and could take some time.
 
-How about addressing this by adding a --skip-sig option to both trust and
-verify_detached, that disables signature checking for the loaded public
-key?  This would be similar in structure to the --skip-sig option to
-load_env, and the consistent use of --skip-sig would hopefully make things
-easier on the author of a .cfg file.  It's mildly confusing to say
-verify_detached --skip-sig since the whole point of that command is to
-check a signature, but the documentation can make it clear.
+Additionally, it should be mentioned that there is no possibility or it could
+be very difficult to implement secure boot on EFI platforms using GRUB2 as boot
+loader because, as it was mentioned earlier, it calls ExitBootServices().
 
-I can prepare a patch but it could be a week or more before I have time to
-do so.
+At first there was a plan to use upstream GRUB2 as a reference multiboot2 protocol
+implementation. However, during discussion on LPC 2013 it was stated that every
+distribution uses tons of patches for GRUB2. So distros GRUB2 implementation
+substantially deviates form upstream. One of this deviation is linuxefi module
+which enables usage of secure boot protocol on EFI platforms with shim. However,
+it should be mentioned that this module still uses Linux x86 boot protocol.
+So I think that similar solution could be used in multiboot2 protocol case.
 
-Thanks,
--Jon
+Separate multiboot2efi module should be established. It should verify system
+kernel and all loaded modules using shim on EFI platforms with enabled secure boot
+(this step should be omitted on platforms without secure boot). If verification
+is successfully completed GRUB2 should transfer control to loaded image. Later
+it should get system memory map directly from EFI, do other needed things, call
+ExitBootServices() and finally start loaded system. I think that this proposal
+could solve above mentioned problems. Additionally, I think that multiboot2 protocol
+should be extended by adding extra tag which will be used to pass plain EFI memory
+map to loaded image. Just in case (we could also use this as transitional thing
+as I mentioned above). Work on this solution should be coordinated with upstream
+GRUB2 guys to ease its later introduction in distros and to avoid another deviation.
 
---089e0158b2e2000f8304e943d770
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+At first I am going to prepare multiboot2 protocol implementation for Xen (there
+is about 80% of code ready) with above mentioned workaround. Later I am going
+to work on multiboot2efi module.
 
-<div dir=3D"ltr">On Mon, Oct 21, 2013 at 10:33 AM, Vladimir &#39;=CF=86-cod=
-er/phcoder&#39; Serbinenko <span dir=3D"ltr">&lt;<a href=3D"mailto:phcoder@=
-gmail.com" target=3D"_blank">phcoder@gmail.com</a>&gt;</span> wrote:<br><di=
-v class=3D"gmail_extra">
-<div class=3D"gmail_quote"><blockquote class=3D"gmail_quote" style=3D"margi=
-n:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex"><div class=3D"im"=
->On 18.10.2013 04:44, Andrey Borzenkov wrote:<br>
-&gt; =D0=92 Thu, 17 Oct 2013 23:44:05 +0200<br>
-&gt; Vladimir &#39;=CF=86-coder/phcoder&#39; Serbinenko &lt;<a href=3D"mail=
-to:phcoder@gmail.com">phcoder@gmail.com</a>&gt; =D0=BF=D0=B8=D1=88=D0=B5=D1=
-=82:<br>
-&gt;<br>
-&gt;&gt; On 17.10.2013 20:28, Jonathan McCune wrote:<br>
-&gt;&gt;&gt; Presently the &#39;trust&#39; and &#39;verify_detached&#39; co=
-mmands disable all filters<br>
-&gt;&gt;&gt; (e.g., verify.c:grub_cmd_trust() calls grub_file_filter_disabl=
-e_all())<br>
-&gt;&gt;&gt; when opening a file containing a public key (note the distinct=
-ion from<br>
-&gt;&gt;&gt; verify_detached implicitly using an already-loaded key).<br>
-&gt;&gt;<br>
-&gt;&gt; This is the intended behaviour. Usecase to manually add keys when<=
-br>
-&gt;&gt; needed. Your proposal is for other usecases which would probably r=
-equire<br>
-&gt;&gt; special arguments or separate functions.<br>
-&gt;&gt;<br>
-&gt;<br>
-&gt; This has the same MITM problem we already discussed and that was fixed=
-<br>
-&gt; if pubkey filter is used - you cannot actually know that key you trust=
-<br>
-&gt; is the same as key you verified. So I think that at least by default<b=
-r>
-&gt; &quot;trust&quot; should not disable pubkey filter.<br>
-&gt;<br>
-&gt; verify_detached probably should, but may be only for file that is<br>
-&gt; verified itself, bit for pubkey.<br>
-&gt;<br>
-</div>I didn&#39;t oppose to a command or options having the described<br>
-functionality. Thinking about it, I have to agree that default behaviour<br=
->
-should be paranoid with options to relax it. Would you or Jonathan<br>
-prepare a patch to change the behaviour with an option to restore<br>
-current behaviour?<br></blockquote><div><br></div><div>How about addressing=
- this by adding a --skip-sig option to both trust and verify_detached, that=
- disables signature checking for the loaded public key? =C2=A0This would be=
- similar in structure to the --skip-sig option to load_env, and the consist=
-ent use of --skip-sig would hopefully make things easier on the author of a=
- .cfg file. =C2=A0It&#39;s mildly confusing to say verify_detached --skip-s=
-ig since the whole point of that command is to check a signature, but the d=
-ocumentation can make it clear.</div>
-<div><br></div><div>I can prepare a patch but it could be a week or more be=
-fore I have time to do so.</div><div><br></div><div>Thanks,</div><div>-Jon<=
-/div><div><br></div><div><br></div><div><br></div><div>=C2=A0</div></div></=
-div>
-</div>
+What do you think about that?
+Any comments, suggestions, objections?
 
---089e0158b2e2000f8304e943d770--
+Daniel
 
