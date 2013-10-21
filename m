@@ -1,41 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VYH2f-0006Le-HN
-	for mharc-grub-devel@gnu.org; Mon, 21 Oct 2013 11:05:13 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:47498)
+	id 1VYIjl-0001pQ-I5
+	for mharc-grub-devel@gnu.org; Mon, 21 Oct 2013 12:53:49 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:45761)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <vengantivijay@gmail.com>) id 1VYH2Z-0006Jm-LC
-	for grub-devel@gnu.org; Mon, 21 Oct 2013 11:05:12 -0400
+	(envelope-from <jonmccune@google.com>) id 1VYIjh-0001nJ-DZ
+	for grub-devel@gnu.org; Mon, 21 Oct 2013 12:53:48 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <vengantivijay@gmail.com>) id 1VYH2U-0000MQ-RM
-	for grub-devel@gnu.org; Mon, 21 Oct 2013 11:05:07 -0400
-Received: from mail-wg0-x22e.google.com ([2a00:1450:400c:c00::22e]:33835)
+	(envelope-from <jonmccune@google.com>) id 1VYIje-0003Kg-OJ
+	for grub-devel@gnu.org; Mon, 21 Oct 2013 12:53:45 -0400
+Received: from mail-yh0-x249.google.com ([2607:f8b0:4002:c01::249]:64212)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <vengantivijay@gmail.com>) id 1VYH2U-0000D6-Jn
-	for grub-devel@gnu.org; Mon, 21 Oct 2013 11:05:02 -0400
-Received: by mail-wg0-f46.google.com with SMTP id m15so6665894wgh.25
-	for <grub-devel@gnu.org>; Mon, 21 Oct 2013 08:04:55 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:from:date:message-id:subject:to:content-type;
-	bh=RV3z+kwLsUcVRYC193OYjbDCkyILK00lJEFsrOf4F1g=;
-	b=ZF6rBRl115oPGDr2W5JzsrTQMGH3VjnjnnLuuf//xQ/8hqpuvxr3N6+b/cgB30X83B
-	T06moVsZ7/oENM4NIHzehKyY0eXl+7YBY2Xvf3X4zXVYohZ5tFXL8YDHuQR/80kHL3yt
-	JFTLeB/noFbyUP5cPVLENAbGWmsfaIsIgva6AamHxG/0oY0Inf8CIBsk7JQKKvYYvmiQ
-	tXTcKGDhJEcSjghgUXP3oUxyYd+ob0En6C9YjjrraWCf+OVyqddGTPaqO2ycnAM4yUpC
-	rUx1raKC9KhlXxARGMvzLOJbt/nD30QFmRyLDLG+l/3mgqM6pSArHU3Y4+j9dVtVyInP
-	vrbQ==
-X-Received: by 10.180.219.33 with SMTP id pl1mr10330192wic.49.1382367895453;
-	Mon, 21 Oct 2013 08:04:55 -0700 (PDT)
-MIME-Version: 1.0
-Received: by 10.216.194.10 with HTTP; Mon, 21 Oct 2013 08:04:15 -0700 (PDT)
-From: Vijayakumar Venganti <vengantivijay@gmail.com>
-Date: Mon, 21 Oct 2013 20:34:15 +0530
-Message-ID: <CACixeCg_=W2kwKFqzwj+8nNHA=nYw+MKVpWiqzc=ugBJWhFDqQ@mail.gmail.com>
-Subject: Adding secure boot to the GRUB
+	(envelope-from <jonmccune@google.com>) id 1VYIje-0003KL-Hv
+	for grub-devel@gnu.org; Mon, 21 Oct 2013 12:53:42 -0400
+Received: by mail-yh0-f73.google.com with SMTP id z20so601865yhz.2
+	for <grub-devel@gnu.org>; Mon, 21 Oct 2013 09:53:41 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=20120113;
+	h=from:to:cc:subject:date:message-id;
+	bh=ZBwhpOpkycDExB+h/v77zChSjUTAo/TKeL0Ig3xh/9M=;
+	b=ZRg0P2Sbgv6OMdGC755z3LBJZ7GrLYFjitsiO3uUb4ByLOh7p/OiMe/Mro9icVp1l9
+	rQCaZdP6il3Zr7oe1aOSGgilzLZ1PIAnmFp2zEdbn7wNUYUDf5ou0r3GEtNq8LzrgvUb
+	9tGEmcF5abZAsC55JbYSqPNS2oxEA/nAkq7XYj3FrF+9Gu6zwMVWM+knrhXDdS9CrC93
+	2cEtqVB9JjIZMNacNwV7KafNDNHTCY0rgiWYs9hr8LqsY+fpTA3B/BvWVYaDSUjHvPs+
+	NiO5ubp0dF3vepOB5erT6DgqCQ99fTiv70iXyxRViAeMNpKyVdhKC8vegOxe4JiAmifQ
+	iK5g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:from:to:cc:subject:date:message-id;
+	bh=ZBwhpOpkycDExB+h/v77zChSjUTAo/TKeL0Ig3xh/9M=;
+	b=eqPPteiWPsgfQCJQVCAB6R4lZObqqhEnz65CyeHEpjiZfJ98Vwc4ckYIIOyiRf5Q8V
+	HRVShwfbc7ClxMbi2g+Vm+laP7tIOgEIzd8mDnQiPjdEqpxwxXSgD5aeZS4i9cboHuwh
+	ZdGT2SccxYF6hnZPQV7WzNsUarPKdkNiOzB8o/s4qez686liLQS6oQsxX0iG2A4EpbYF
+	pAvPiTkKJnqIMD1MBeJCiRkNfInSqgHETXt1ZwaYw6wzYFXdZDH6T4rXVWJuhipJnCHp
+	Sj2DfqwjqxUKSRFLH0yGTxU/gdbJMXau5+l87gnn32/4dylsjmorkW4vtZ7Vk0zkxzWd
+	iYSA==
+X-Gm-Message-State: ALoCoQk6r9iXJ13WLRoMCKcR7D9FMiEdaQKKRJMzdPfgIx+XRTNW+VPSG0nmUfG7U/hYjwZ+B18xv/v9jqG1VveINL3J5Pobak4uCKfAxZ8lHZTc0uj0DZFQBhbUPrxQM9+suXXlJegA21o3ymGo5HTw/6P15VK6kUyDW/yg25x15rMxgNI/mzcoiE5cI4GllI0GvJD2wL2E/A8bz4Ga1Lyqgnai7uztOCox1zJ68XtABo7TWAgj5eE=
+X-Received: by 10.236.134.169 with SMTP id s29mr7923184yhi.47.1382374421489;
+	Mon, 21 Oct 2013 09:53:41 -0700 (PDT)
+Received: from corp2gmr1-2.hot.corp.google.com
+	(corp2gmr1-2.hot.corp.google.com [172.24.189.93])
+	by gmr-mx.google.com with ESMTPS id
+	k45si1011964yhn.4.2013.10.21.09.53.41 for <multiple recipients>
+	(version=TLSv1.1 cipher=ECDHE-RSA-AES128-SHA bits=128/128);
+	Mon, 21 Oct 2013 09:53:41 -0700 (PDT)
+Received: from yinz.mtv.corp.google.com (yinz.mtv.corp.google.com
+	[172.17.81.122])
+	by corp2gmr1-2.hot.corp.google.com (Postfix) with ESMTP id 39AD05A4191; 
+	Mon, 21 Oct 2013 09:53:41 -0700 (PDT)
+Received: by yinz.mtv.corp.google.com (Postfix, from userid 184367)
+	id D34DFC08E3; Mon, 21 Oct 2013 09:53:40 -0700 (PDT)
+From: Jon McCune <jonmccune@google.com>
 To: grub-devel@gnu.org
-Content-Type: multipart/alternative; boundary=001a1134c9285b88b204e9419b1c
+Subject: [PATCH v2] Documentation cleanup in response to ML discussion.
+Date: Mon, 21 Oct 2013 09:53:28 -0700
+Message-Id: <1382374408-15134-1-git-send-email-jonmccune@google.com>
+X-Mailer: git-send-email 1.8.4
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:400c:c00::22e
+X-Received-From: 2607:f8b0:4002:c01::249
+Cc: Jon McCune <jonmccune@google.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -48,52 +70,337 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 21 Oct 2013 15:05:12 -0000
+X-List-Received-Date: Mon, 21 Oct 2013 16:53:48 -0000
 
---001a1134c9285b88b204e9419b1c
-Content-Type: text/plain; charset=ISO-8859-1
+ - Introduce subsections within Security
+ - Correct errors regarding public key files not being automatically signature-checked in trust and verify_detached
+ - Replace check_signatures=enforce with check_signatures set to enforce
+ - Move detailed discussion of using signatures out of check_signatures environment variable description
+ - Use long form for option flags to security-relevant commands
+ - Explain the key fingerprint format for distrust and list_trusted.
+ - Eliminates references to grub-mkimage and UEFI Secure Boot.
 
-Hi Friends,
+Signed-off-by: Jon McCune <jonmccune@google.com>
+---
+ docs/grub.texi | 196 ++++++++++++++++++++++++++++++++++-----------------------
+ 1 file changed, 116 insertions(+), 80 deletions(-)
 
-I want to add "secure boot" library to the GRUB boot loader to sign the
-linux image.
+diff --git a/docs/grub.texi b/docs/grub.texi
+index 40eb9ed..008cf5f 100644
+--- a/docs/grub.texi
++++ b/docs/grub.texi
+@@ -98,8 +98,7 @@ This edition documents version @value{VERSION}.
+ * Environment::                 GRUB environment variables
+ * Commands::                    The list of available builtin commands
+ * Internationalisation::        Topics relating to language support
+-* Security::                    Authentication and authorisation
+-* Security and signatures::     Verifying digital signatures in GRUB
++* Security::                    Authentication, authorisation, and signatures
+ * Platform limitations::        The list of platform-specific limitations
+ * Platform-specific operations:: Platform-specific operations
+ * Supported kernels::           The list of supported kernels
+@@ -3006,20 +3005,7 @@ chain-loaded system, @pxref{drivemap}.
+ @subsection check_signatures
+ 
+ This variable controls whether GRUB enforces digital signature
+-validation (@pxref{Security and signatures}) on all loaded files.  If
+-@code{check_signatures=enforce}, then every attempt by the GRUB
+-@file{core.img} to load another file @file{foo} (e.g., a loadable
+-module, a configuration file, or a Linux kernel) implicitly invokes
+-@code{verify_detached foo foo.sig} (@pxref{verify_detached}).
+-@code{foo.sig} must contain a valid digital signature over the
+-contents of @code{foo}, which can be verified with a public key
+-currently trusted by GRUB (@pxref{list_trusted}, @pxref{trust}, and
+-@pxref{distrust}).  If validation fails, then file @file{foo} cannot
+-be opened.  This failure may halt or otherwise impact the boot
+-process.  An initial trusted public key can be embedded within the
+-GRUB @file{core.img} using the @code{--pubkey} option to
+-@command{grub-mkimage} (@pxref{Invoking grub-install}).
+-
++validation on loaded files. @xref{Using digital signatures}.
+ 
+ @node chosen
+ @subsection chosen
+@@ -3998,10 +3984,15 @@ but rather replaces it completely.
+ 
+ @deffn Command distrust pubkey_id
+ Remove public key @var{pubkey_id} from GRUB's keyring of trusted keys.
+-These keys are used to validate signatures when
+-@code{check_signatures=enforce} (@pxref{check_signatures}), and by some
+-invocations of @command{verify_detached} (@pxref{verify_detached}).
+-@xref{Security and signatures} for more information.
++@var{pubkey_id} is the last four bytes (eight hexadecimal digits) of
++the GPG v4 key id, which is also the output of @command{list_trusted}
++(@pxref{list_trusted}).  Outside of GRUB, the key id can be obtained
++using @code{gpg --fingerprint}).
++These keys are used to validate signatures when environment variable
++@code{check_signatures} is set to @code{enforce}
++(@pxref{check_signatures}), and by some invocations of
++@command{verify_detached} (@pxref{verify_detached}).  @xref{Using
++digital signatures}, for more information.
+ @end deffn
+ 
+ @node drivemap
+@@ -4264,56 +4255,58 @@ This command is only available on x86 systems.
+ @node list_env
+ @subsection list_env
+ 
+-@deffn Command list_env [@option{-f} file]
++@deffn Command list_env [@option{--file} file]
+ List all variables in the environment block file.  @xref{Environment block}.
+ 
+-The @option{-f} option overrides the default location of the environment
+-block.
++The @option{--file} option overrides the default location of the
++environment block.
+ @end deffn
+ 
+ @node list_trusted
+ @subsection list_trusted
+ 
+ @deffn Command list_trusted
+-List all public keys trusted by GRUB for validating signatures. These
+-public keys are used implicitly when environment variable
+-@code{check_signatures=enforce} (@pxref{check_signatures}), and by some
+-invocations of @command{verify_detached}.  @xref{Security and
+-signatures} for more information.
++List all public keys trusted by GRUB for validating signatures.
++The output is in GPG's v4 key fingerprint format (i.e., the output of
++@code{gpg --fingerprint}).  The least significant four bytes (last
++eight hexadecimal digits) can be used as an argument to
++@command{distrust} (@pxref{distrust}).
++@xref{Using digital signatures}, for more information about uses for
++these keys.
+ @end deffn
+ 
+ @node load_env
+ @subsection load_env
+ 
+-@deffn Command load_env [@option{-f} file] [@option{-s}] [whitelisted_variable_name] @dots{}
++@deffn Command load_env [@option{--file} file] [@option{--skip-sig}] [whitelisted_variable_name] @dots{}
+ Load all variables from the environment block file into the environment.
+ @xref{Environment block}.
+ 
+-The @option{-f} option overrides the default location of the environment
++The @option{--file} option overrides the default location of the environment
+ block.
+ 
+-The @option{-s} (long form @option{--skip-sig}) option skips signature
+-checking even when the value of @code{check_signatures=enforce}
+-(@pxref{check_signatures}).
++The @option{--skip-sig} option skips signature checking even when the
++value of environment variable @code{check_signatures} is set to
++@code{enforce} (@pxref{check_signatures}).
+ 
+ If one or more variable names are provided as arguments, they are
+ interpreted as a whitelist of variables to load from the environment
+ block file.  Variables set in the file but not present in the
+ whitelist are ignored.
+ 
+-The @option{-s} option should be used with care, and should always be
+-used in concert with a whitelist of acceptable variables whose values
+-should be set.  Failure to employ a carefully constructed whitelist
+-could result in reading a malicious value of critical environment
+-variables from the file, such as setting @code{check_signatures=no},
+-modifying @code{prefix} to boot from an unexpected location or not at
+-all, etc.
++The @option{--skip-sig} option should be used with care, and should
++always be used in concert with a whitelist of acceptable variables
++whose values should be set.  Failure to employ a carefully constructed
++whitelist could result in reading a malicious value into critical
++environment variables from the file, such as setting
++@code{check_signatures=no}, modifying @code{prefix} to boot from an
++unexpected location or not at all, etc.
+ 
+-When used with care, @option{-s} and the whitelist enable an
++When used with care, @option{--skip-sig} and the whitelist enable an
+ administrator to configure a system to boot only signed
+ configurations, but to allow the user to select from among multiple
+ configurations, and to enable ``one-shot'' boot attempts and
+-``savedefault'' behavior.  @xref{Security and signatures} for more
++``savedefault'' behavior.  @xref{Using digital signatures}, for more
+ information.
+ @end deffn
+ 
+@@ -4558,22 +4551,22 @@ Remove a loaded @var{module}.
+ @node save_env
+ @subsection save_env
+ 
+-@deffn Command save_env [@option{-f} file] var @dots{}
++@deffn Command save_env [@option{--file} file] var @dots{}
+ Save the named variables from the environment to the environment block file.
+ @xref{Environment block}.
+ 
+-The @option{-f} option overrides the default location of the environment
++The @option{--file} option overrides the default location of the environment
+ block.
+ 
+-This command will operate successfully even when
+-@code{check_signatures=enforce} (@pxref{check_signatures}), since it
+-writes to disk and does not alter the behavior of GRUB based on any
+-contents of disk that have been read.  It is possible to modify a
+-digitally signed environment block file from within GRUB using this
+-command, such that its signature will no longer be valid on subsequent
+-boots.  Care should be taken in such advanced configurations to avoid
+-rendering the system unbootable. @xref{Security and signatures} for
+-more information.
++This command will operate successfully even when environment variable
++@code{check_signatures} is set to @code{enforce}
++(@pxref{check_signatures}), since it writes to disk and does not alter
++the behavior of GRUB based on any contents of disk that have been
++read.  It is possible to modify a digitally signed environment block
++file from within GRUB using this command, such that its signature will
++no longer be valid on subsequent boots.  Care should be taken in such
++advanced configurations to avoid rendering the system
++unbootable. @xref{Using digital signatures}, for more information.
+ @end deffn
+ 
+ 
+@@ -4889,8 +4882,14 @@ as @code{if} and @code{while} (@pxref{Shell-like scripting}).
+ @deffn Command trust pubkey_file
+ Read public key from @var{pubkey_file} and add it to GRUB's internal
+ list of trusted public keys.  These keys are used to validate digital
+-signatures when @code{check_signatures=enforce}.
+-@xref{Security and signatures} for more information.
++signatures when environment variable @code{check_signatures} is set to
++@code{enforce}.  Note that this command implicitly disables
++signature-checking when reading @var{pubkey_file} itself.  Thus, to
++construct a public key hierarchy at runtime, one must use
++@command{verify_detached} (@pxref{verify_detached}) and explicitly
++write their @code{grub.cfg} to check the result before invoking
++@command{trust}.  @xref{Using digital signatures}, for more
++information.
+ @end deffn
+ 
+ 
+@@ -4928,14 +4927,19 @@ Verifies a GPG-style detached signature, where the signed file is
+ Optionally, a specific public key to use can be specified using
+ @var{pubkey_file}.  Otherwise, public keys from GRUB's trusted keys
+ (@pxref{list_trusted}, @pxref{trust}, and @pxref{distrust}) are
+-tried.  Note that, when @code{check_signatures=enforce}, an explicitly
+-identified @var{pubkey_file} must itself be signed by an
+-already-trusted key.
++tried.  
++
++Note that the option of providing a @var{pubkey_file} is primarily for
++testing, as the @var{pubkey_file} is never signature-checked itself,
++even if there are already one or more trusted public keys loaded into
++GRUB, and environment variable @code{check_signatures} is set to
++@code{enforce}.
+ 
+ Exit code @code{$?} is set to 0 if the signature validates
+ successfully.  If validation fails, it is set to a non-zero value.
+ 
+-@xref{Security and signatures} for more information.
++@xref{Using digital signatures}, for more information, including a
++discussion of dynamically loading a public key hierarchy.
+ @end deffn
+ 
+ @node videoinfo
+@@ -5234,7 +5238,15 @@ test from coreutils.
+ environment variables and commands are listed in the same order.
+ 
+ @node Security
+-@chapter Authentication and authorisation
++@chapter Security
++
++@menu
++* Authentication and authorisation:: Users and access control
++* Using digital signatures::         Booting digitally signed code
++@end menu
++
++@node Authentication and authorisation
++@section Authentication and authorisation in GRUB
+ 
+ By default, the boot loader interface is accessible to anyone with physical
+ access to the console: anyone can select and edit any menu entry, and anyone
+@@ -5301,17 +5313,39 @@ generating configuration files with authentication.  You can use
+ adding @kbd{set superusers=} and @kbd{password} or @kbd{password_pbkdf2}
+ commands.
+ 
+-@node Security and signatures
+-@chapter Security considerations when using digital signatures
++@node Using digital signatures
++@section Using digital signatures in GRUB
++
++GRUB's @file{core.img} can optionally provide enforcement that files
++subsequently read from disk are covered by a valid digital signature.
++This includes all files, with the following exceptions: the public key
++file specified as an argument to @command{trust} (@pxref{trust}), and
++the public key file optionally specified as an argument to direct
++invocation of @command{verify_detached} (@pxref{verify_detached}).
++This document does @strong{not} cover how to ensure that your
++platform's firmware (e.g., Coreboot) validates @file{core.img}.
++
++If environment variable @code{check_signatures}
++(@pxref{check_signatures}) is set to @code{enforce}, then every
++attempt (modulo the exceptions mentioned above) by the GRUB
++@file{core.img} to load another file @file{foo} implicitly invokes
++@code{verify_detached foo foo.sig} (@pxref{verify_detached}).
++@code{foo.sig} must contain a valid digital signature over the
++contents of @code{foo}, which can be verified with a public key
++currently trusted by GRUB (@pxref{list_trusted}, @pxref{trust}, and
++@pxref{distrust}).  If validation fails, then file @file{foo} cannot
++be opened.  This failure may halt or otherwise impact the boot
++process.
++
++@comment Unfortunately --pubkey is not yet supported by grub-install,
++@comment but we should not bring up internal detail grub-mkimage here
++@comment in the user guide (as opposed to developer's manual).
+ 
+-GRUB's @file{core.img} can optionally provide enforcement that all
+-files subsequently read from disk are covered by a valid digital
+-signature.  This includes GRUB configuration files, the GRUB
+-environment block, GRUB loadable modules and their dependency files,
+-and loaded operating system files such as a Linux kernel.  This
+-document does @strong{not} cover how to ensure that your platform's
+-firmware (e.g., Coreboot) validates
+-@file{core.img}.
++@comment An initial trusted public key can be embedded within the GRUB
++@comment @file{core.img} using the @code{--pubkey} option to
++@comment @command{grub-mkimage} (@pxref{Invoking grub-install}).  Presently it
++@comment is necessary to write a custom wrapper around @command{grub-mkimage}
++@comment using the @code{--grub-mkimage} flag to @command{grub-install}.
+ 
+ GRUB uses GPG-style detached signatures (meaning that a file
+ @file{foo.sig} will be produced when file @file{foo} is signed), and
+@@ -5353,10 +5387,11 @@ See also: @ref{check_signatures}, @ref{verify_detached}, @ref{trust},
+ @ref{list_trusted}, @ref{distrust}, @ref{load_env}, @ref{save_env}.
+ 
+ Note that internally signature enforcement is controlled by setting
+-the environment variable @code{check_signatures=enforce}.  Passing one
+-or more @code{--pubkey} options to @command{grub-mkimage} implicitly
+-sets @code{check_signatures=enforce} in @file{core.img} prior to
+-processing any configuration files.
++the environment variable @code{check_signatures} equal to
++@code{enforce}.  Passing one or more @code{--pubkey} options to
++@command{grub-mkimage} implicitly defines @code{check_signatures}
++equal to @code{enforce} in @file{core.img} prior to processing any
++configuration files.
+ 
+ Note that signature checking does @strong{not} prevent an attacker
+ with (serial, physical, ...) console access from dropping manually to
+@@ -5366,12 +5401,13 @@ the GRUB console and executing:
+ set check_signatures=no
+ @end example
+ 
+-To prevent this, password-protection (@pxref{Security}) is essential.
+-Note that even with GRUB password protection, GRUB itself cannot
+-prevent someone with physical access to the machine from altering that
+-machine's firmware (e.g., Coreboot or BIOS) configuration to cause
+-the machine to boot from a different (attacker-controlled) device.
+-GRUB is at best only one link in a secure boot chain.
++To prevent this, password-protection (@pxref{Authentication and
++authorisation}) is essential.  Note that even with GRUB password
++protection, GRUB itself cannot prevent someone with physical access to
++the machine from altering that machine's firmware (e.g., Coreboot
++or BIOS) configuration to cause the machine to boot from a different
++(attacker-controlled) device.  GRUB is at best only one link in a
++secure boot chain.
+ 
+ @node Platform limitations
+ @chapter Platform limitations
+-- 
+1.8.4
 
-My secure boot code base is
-       Secure boot Directoty -> contains set of .C and .H file and a "Make
-file" which generates a BINARY under  /bin folder.
-When it is integrated with GRUB i want to pass the linux image to the
-secure boot binary to sign the Linux image.
-
-
-So my question is how to integrate the Secureboot Library into GRUB so that
-every time when grub starts,Secure boot library has to be recompiled and
-generate the secure boot BINARY which can sign the linux image.
-
-I will be grateful for the immediate response as i am blocked on this issue.
-
-Thanks in Advance,
-Vijay
-
---001a1134c9285b88b204e9419b1c
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr">Hi Friends,<div><br></div><div>I want to add &quot;secure =
-boot&quot; library to the GRUB boot loader to sign the linux image.</div><d=
-iv><br></div><div>My secure boot code base is=A0</div><div>=A0 =A0 =A0 =A0S=
-ecure boot Directoty -&gt; contains set of .C and .H file and a &quot;Make =
-file&quot; which generates a BINARY under =A0/bin folder.=A0</div>
-
-<div>When it is integrated with GRUB i want to pass the linux image to the =
-secure boot binary to sign the Linux image.<br></div><div><br></div><div><b=
-r></div><div>So my question is how to integrate the Secureboot Library into=
- GRUB so that every time when grub starts,Secure boot library has to be rec=
-ompiled and generate the secure boot BINARY which can sign the linux image.=
-</div>
-
-<div><br></div><div>I will be grateful for the immediate response as i am b=
-locked on this issue.</div><div><br></div><div>Thanks in Advance,</div><div=
->Vijay</div><div><br></div></div>
-
---001a1134c9285b88b204e9419b1c--
 
