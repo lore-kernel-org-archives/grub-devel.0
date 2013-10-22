@@ -1,42 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VYchn-0008W0-5V
-	for mharc-grub-devel@gnu.org; Tue, 22 Oct 2013 10:13:07 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:33361)
+	id 1VYchk-0008R9-Ft
+	for mharc-grub-devel@gnu.org; Tue, 22 Oct 2013 10:13:04 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:33899)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <JBeulich@suse.com>) id 1VYcfX-00071Z-Hl
-	for grub-devel@gnu.org; Tue, 22 Oct 2013 10:10:52 -0400
+	(envelope-from <Ian.Campbell@citrix.com>) id 1VYYWw-0006nI-4F
+	for grub-devel@gnu.org; Tue, 22 Oct 2013 05:45:42 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <JBeulich@suse.com>) id 1VYcfS-0003K6-KP
-	for grub-devel@gnu.org; Tue, 22 Oct 2013 10:10:47 -0400
-Received: from nat28.tlf.novell.com ([130.57.49.28]:43752)
+	(envelope-from <Ian.Campbell@citrix.com>) id 1VYYWq-0004SG-1c
+	for grub-devel@gnu.org; Tue, 22 Oct 2013 05:45:37 -0400
+Received: from smtp02.citrix.com ([66.165.176.63]:25115)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <JBeulich@suse.com>) id 1VYcfR-0003JN-Mc
-	for grub-devel@gnu.org; Tue, 22 Oct 2013 10:10:42 -0400
-Received: from EMEA1-MTA by nat28.tlf.novell.com
-	with Novell_GroupWise; Tue, 22 Oct 2013 15:10:34 +0100
-Message-Id: <5266A37802000078000FCB2D@nat28.tlf.novell.com>
-X-Mailer: Novell GroupWise Internet Agent 12.0.2 
-Date: Tue, 22 Oct 2013 15:10:32 +0100
-From: "Jan Beulich" <JBeulich@suse.com>
-To: "Ian Campbell" <ian.campbell@citrix.com>,
-	"Konrad Rzeszutek Wilk" <konrad.wilk@oracle.com>
+	(envelope-from <Ian.Campbell@citrix.com>) id 1VYYWp-0004Ru-Pa
+	for grub-devel@gnu.org; Tue, 22 Oct 2013 05:45:31 -0400
+X-IronPort-AV: E=Sophos;i="4.93,547,1378857600"; d="scan'208";a="63272525"
+Received: from accessns.citrite.net (HELO FTLPEX01CL03.citrite.net)
+	([10.9.154.239])
+	by FTLPIPO02.CITRIX.COM with ESMTP; 22 Oct 2013 09:45:30 +0000
+Received: from [127.0.0.1] (10.80.16.47) by smtprelay.citrix.com
+	(10.13.107.80) with Microsoft SMTP Server id 14.2.342.4;
+	Tue, 22 Oct 2013 05:45:29 -0400
+Message-ID: <1382435127.1657.70.camel@hastur.hellion.org.uk>
 Subject: Re: EFI and multiboot2 devlopment work for Xen
+From: Ian Campbell <ian.campbell@citrix.com>
+To: Jan Beulich <JBeulich@suse.com>
+Date: Tue, 22 Oct 2013 10:45:27 +0100
+In-Reply-To: <5266620602000078000FCA48@nat28.tlf.novell.com>
 References: <20131021125756.GA3626@debian70-amd64.local.net-space.pl>
 	<20131021135437.GD1283@fenchurch.internal.datastacks.com>
 	<20131021185758.GD3626@debian70-amd64.local.net-space.pl>
 	<1382433990.1657.66.camel@hastur.hellion.org.uk>
 	<5266620602000078000FCA48@nat28.tlf.novell.com>
-	<1382435127.1657.70.camel@hastur.hellion.org.uk>
-	<526668A502000078000FCA7B@nat28.tlf.novell.com>
-	<20131022134252.GA27302@phenom.dumpdata.com>
-	<1382449985.18283.12.camel@hastur.hellion.org.uk>
-In-Reply-To: <1382449985.18283.12.camel@hastur.hellion.org.uk>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: inline
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x
-X-Received-From: 130.57.49.28
+Content-Type: text/plain; charset="UTF-8"
+X-Mailer: Evolution 3.4.4-4+b1 
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+X-DLP: MIA2
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 66.165.176.63
 X-Mailman-Approved-At: Tue, 22 Oct 2013 10:13:01 -0400
 Cc: grub-devel@gnu.org, keir@xen.org, david.woodhouse@intel.com,
 	stefano.stabellini@eu.citrix.com, Daniel Kiper <daniel.kiper@oracle.com>,
@@ -55,29 +56,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 22 Oct 2013 14:10:52 -0000
+X-List-Received-Date: Tue, 22 Oct 2013 09:45:43 -0000
 
->>> On 22.10.13 at 15:53, Ian Campbell <ian.campbell@citrix.com> wrote:
-> On Tue, 2013-10-22 at 09:42 -0400, Konrad Rzeszutek Wilk wrote:
->=20
->> Looking at the Fedora GRUB2 source, the 'struct linux_kernel_header' =
-is=20
-> defined
->> in the linux/Documentation/x86/boot.txt and hpa is pretty strict
->> about making it backwards compatible. It also seems to support Xen!
->>=20
->> (Interestingly enough we do have this structure in the code: see
->> setup_header in arch/x86/bzimage.c)
->=20
-> There will be another usage in tools/libxc/...bzimage too
->=20
-> FWIW I think we only use this stuff for the magic number/version and the
-> payload_offset/length fields, which we do in order to extract the
-> payload (ELF file) for booting dom0 and domU. It's not AFAIK used for
-> booting Xen itself or lets say, that's not why I added it ;-)).
+On Tue, 2013-10-22 at 10:31 +0100, Jan Beulich wrote:
+> >>> On 22.10.13 at 11:26, Ian Campbell <ian.campbell@citrix.com> wrote:
+> > AIUI "efilinux" is somewhat badly named and does not use the Linux Boot
+> > Protocol (i.e. the (b)zImage stuff with real mode entry point) either.
+> > It actually loads and executes the kernel binary as a PE/COFF executable
+> > (the native UEFI binary executable format). xen.efi is a PE/COFF binary
+> > too and could equally well be launched by linuxefi in this way.
+> 
+> Except that unless I'm mistaken "linuxefi" still expects to find certain
+> Linux-specific internal data structures inside the PE image, which I
+> don't see us wanting to be emulating. That's the main difference to
+> "chainloader" afaict.
 
-Indeed, we only use this to handle bzImage type kernels.
+Ah, I'd been led to believe it was just the lack of a call to
+ExitBootServices, but I didn't check. What you say sounds completely
+plausible.
 
-Jan
+Do you know what sort of Linux specific data structures are we talking
+about?
+
+Ian.
 
 
