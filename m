@@ -1,36 +1,60 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VYgfe-0001Ag-9j
-	for mharc-grub-devel@gnu.org; Tue, 22 Oct 2013 14:27:10 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:37697)
+	id 1VYl7H-0006YM-3M
+	for mharc-grub-devel@gnu.org; Tue, 22 Oct 2013 19:11:59 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:59681)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkg@fifthhorseman.net>) id 1VYgfV-0001AQ-Tc
-	for grub-devel@gnu.org; Tue, 22 Oct 2013 14:27:09 -0400
+	(envelope-from <pfsmorigo@br.ibm.com>) id 1VYl76-0006Xq-W5
+	for grub-devel@gnu.org; Tue, 22 Oct 2013 19:11:56 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkg@fifthhorseman.net>) id 1VYgfO-0003KB-Ko
-	for grub-devel@gnu.org; Tue, 22 Oct 2013 14:27:01 -0400
-Received: from che.mayfirst.org ([209.234.253.108]:34057)
+	(envelope-from <pfsmorigo@br.ibm.com>) id 1VYl6z-0000z9-34
+	for grub-devel@gnu.org; Tue, 22 Oct 2013 19:11:48 -0400
+Received: from e9.ny.us.ibm.com ([32.97.182.139]:33958)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkg@fifthhorseman.net>) id 1VYgfO-0003K0-Gd
-	for grub-devel@gnu.org; Tue, 22 Oct 2013 14:26:54 -0400
-Received: from [192.168.13.156] (lair.fifthhorseman.net [108.58.6.98])
-	by che.mayfirst.org (Postfix) with ESMTPSA id 41468F984
-	for <grub-devel@gnu.org>; Tue, 22 Oct 2013 14:26:52 -0400 (EDT)
-Message-ID: <5266C369.9080902@fifthhorseman.net>
-Date: Tue, 22 Oct 2013 14:26:49 -0400
-From: Daniel Kahn Gillmor <dkg@fifthhorseman.net>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20131005 Icedove/17.0.9
+	(envelope-from <pfsmorigo@br.ibm.com>) id 1VYl6y-0000yA-U8
+	for grub-devel@gnu.org; Tue, 22 Oct 2013 19:11:41 -0400
+Received: from /spool/local
+	by e9.ny.us.ibm.com with IBM ESMTP SMTP Gateway: Authorized Use Only!
+	Violators will be prosecuted
+	for <grub-devel@gnu.org> from <pfsmorigo@br.ibm.com>;
+	Tue, 22 Oct 2013 19:11:36 -0400
+Received: from d01dlp02.pok.ibm.com (9.56.250.167)
+	by e9.ny.us.ibm.com (192.168.1.109) with IBM ESMTP SMTP Gateway:
+	Authorized Use Only! Violators will be prosecuted; 
+	Tue, 22 Oct 2013 19:11:35 -0400
+Received: from b01cxnp23032.gho.pok.ibm.com (b01cxnp23032.gho.pok.ibm.com
+	[9.57.198.27])
+	by d01dlp02.pok.ibm.com (Postfix) with ESMTP id 5D2F16E803F
+	for <grub-devel@gnu.org>; Tue, 22 Oct 2013 19:11:33 -0400 (EDT)
+Received: from d01av02.pok.ibm.com (d01av02.pok.ibm.com [9.56.224.216])
+	by b01cxnp23032.gho.pok.ibm.com (8.13.8/8.13.8/NCO v10.0) with ESMTP id
+	r9MNBYoZ66453734
+	for <grub-devel@gnu.org>; Tue, 22 Oct 2013 23:11:34 GMT
+Received: from d01av02.pok.ibm.com (loopback [127.0.0.1])
+	by d01av02.pok.ibm.com (8.14.4/8.13.1/NCO v10.0 AVout) with ESMTP id
+	r9MNBYc4031921
+	for <grub-devel@gnu.org>; Tue, 22 Oct 2013 21:11:34 -0200
+Received: from imap.linux.ibm.com (maier.raleigh.ibm.com [9.37.253.158])
+	by d01av02.pok.ibm.com (8.14.4/8.13.1/NCO v10.0 AVin) with ESMTP id
+	r9MNBX1n031875
+	for <grub-devel@gnu.org>; Tue, 22 Oct 2013 21:11:34 -0200
+Received: by imap.linux.ibm.com (Postfix, from userid 48)
+	id 3F11D1600127; Tue, 22 Oct 2013 19:11:33 -0400 (EDT)
+Received: from 9.78.134.214 ([9.78.134.214]) by imap.linux.ibm.com (Horde
+	Framework) with HTTP; Tue, 22 Oct 2013 19:11:33 -0400
+Date: Tue, 22 Oct 2013 19:11:32 -0400
+Message-ID: <20131022191132.Horde.XcjG25ir309SZwYk2RxA69A@imap.linux.ibm.com>
+From: Paulo Flabiano Smorigo/Brazil/IBM <pfsmorigo@br.ibm.com>
+To: grub-devel@gnu.org
+Subject: New module added: load progress
+User-Agent: Internet Messaging Program (IMP) H4 (5.0.22)
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed; DelSp=Yes
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: Experiments with git. Hold your commits for today
-References: <5266467F.2060508@gmail.com> <5266C2CB.3000202@gmail.com>
-In-Reply-To: <5266C2CB.3000202@gmail.com>
-X-Enigmail-Version: 1.5.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="----enig2HUHTXSXOQPQNTXNVEEVT"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 209.234.253.108
+Content-Disposition: inline
+X-TM-AS-MML: No
+X-Content-Scanned: Fidelis XPS MAILER
+x-cbid: 13102223-7182-0000-0000-000008D953E3
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+X-Received-From: 32.97.182.139
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -43,53 +67,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 22 Oct 2013 18:27:09 -0000
+X-List-Received-Date: Tue, 22 Oct 2013 23:11:57 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
-------enig2HUHTXSXOQPQNTXNVEEVT
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Hi All,
 
-On 10/22/2013 02:24 PM, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:=
+After a couple of weeks of development and with a great help from  
+Vladimir Serbinenko I committed today [1] the load progress module.  
+The idea is to display the current status of a loading file in grub.  
+It works both for local and remote files (network).
 
-> GIT repo is up and running now it's main repo. You can commit your
-> patches to it. Keep a copy of any patch you commit in case I have to
-> reimport repository.
+An example of the progress module in action:
+---
+Loading Linux...
+                              [ vmlinuz-3.6.10-4  16.47MiB  85%  4.49MiB/s ]
+---
 
-Thank you for doing this maintenance work, phcoder!  As a user of the
-project's revision control and (infrequent) contributor I am happy to
-see the change.
+Feel free to test and maybe send some feedbacks. icedphoenix will add  
+the gfx support for the progress module soon.
 
-Regards,
+[1]  
+http://git.savannah.gnu.org/gitweb/?p=grub.git;a=commit;h=0d711431c713741a7e1d9c8c44a74d804855198e
 
-	--dkg
+-- 
+Paulo Flabiano Smorigo
+Software Engineer
+Linux Technology Center - IBM Systems & Technology Group
 
-
-------enig2HUHTXSXOQPQNTXNVEEVT
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.15 (GNU/Linux)
-Comment: Using GnuPG with Icedove - http://www.enigmail.net/
-
-iQJ8BAEBCgBmBQJSZsNpXxSAAAAAAC4AKGlzc3Vlci1mcHJAbm90YXRpb25zLm9w
-ZW5wZ3AuZmlmdGhob3JzZW1hbi5uZXRFQjk2OTEyODdBN0FEREUzNzU3RDkxMUVB
-NTI0MDFCMTFCRkRGQTVDAAoJEKUkAbEb/fpcaukP/j5WSu/vBAhGHHVhdTC55w91
-SfC+HlmgQ4AjMH7SugkYe67IwrPTalTFsPfExbAwpDgdwUl/XUTi7zkoXPR1Gq3q
-XQDwbBwoK9rlRDksysXioN4PDPaDdvIRRMDd30qhGKN2x2lgEtvAYclt84slPqdi
-MfT1g/yESMuNe6Fd+3oQv+HlZ5l+t4Q0f8wEdV5TNppaMz0x06Joqzq22z3f1JXN
-k4+PCuYw73WQk86jB4u4ToK+DaAhLTMA1FaVUi8KfRw2aPFFWB8xlSKlYgCmvfij
-QNHnVuiTxYaoeGs3b7sOd4GhMmhtQN8C8+Ke11kOIv+fMh6YkyP8rqu0ALt+fX0A
-mQrglbNXkjNqJVnBgM/qsYBXhEOw/zWxCIUU4YLNkh4S5Q80281fnoGj+Mf0Ca/I
-qmH85Ryu+V0ee1ZYQGAdF2zC0qCu1wh1ptWVDwVMeqsSSzRrLAKCmNCMmoNleG5n
-jBAoD6x87C003+fsikiA8jPU+6Yo6Y2eT6xNo1IoG0yHOL/E00Jc5NVnAG13Gb7C
-4GPolxfMbsc9YaPI20kauQHntE11ppB8nrCi3V0MNrbOYuHZnAEwJDOCfEyKalyc
-2kNRzst561a68hdpXkRxfhoYektem7mJMfPpK3ymSbTCib4W2cHS85kthCEAOsDx
-ayukx9u6IEW4ZqI1BTwH
-=J8E+
------END PGP SIGNATURE-----
-
-------enig2HUHTXSXOQPQNTXNVEEVT--
 
