@@ -1,34 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VYfih-0003y3-Cz
-	for mharc-grub-devel@gnu.org; Tue, 22 Oct 2013 13:26:15 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:51385)
+	id 1VYfil-00045e-QL
+	for mharc-grub-devel@gnu.org; Tue, 22 Oct 2013 13:26:19 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:56453)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <david.woodhouse@intel.com>) id 1VYdqC-0002Gx-A3
-	for grub-devel@gnu.org; Tue, 22 Oct 2013 11:25:58 -0400
+	(envelope-from <david.woodhouse@intel.com>) id 1VYe7m-0004jp-Fr
+	for grub-devel@gnu.org; Tue, 22 Oct 2013 11:44:08 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <david.woodhouse@intel.com>) id 1VYdq4-0002CO-WE
-	for grub-devel@gnu.org; Tue, 22 Oct 2013 11:25:52 -0400
-Received: from mga14.intel.com ([143.182.124.37]:43410)
+	(envelope-from <david.woodhouse@intel.com>) id 1VYe7g-0007zT-AE
+	for grub-devel@gnu.org; Tue, 22 Oct 2013 11:44:02 -0400
+Received: from mga14.intel.com ([143.182.124.37]:32760)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <david.woodhouse@intel.com>) id 1VYdq4-0002C6-Bd
-	for grub-devel@gnu.org; Tue, 22 Oct 2013 11:25:44 -0400
-Received: from azsmga001.ch.intel.com ([10.2.17.19])
-	by azsmga102.ch.intel.com with ESMTP; 22 Oct 2013 08:25:43 -0700
+	(envelope-from <david.woodhouse@intel.com>) id 1VYe7f-0007yq-QY
+	for grub-devel@gnu.org; Tue, 22 Oct 2013 11:43:56 -0400
+Received: from azsmga002.ch.intel.com ([10.2.17.35])
+	by azsmga102.ch.intel.com with ESMTP; 22 Oct 2013 08:43:54 -0700
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="4.93,535,1378882800"; 
-	d="p7s'?scan'208";a="378350470"
+	d="p7s'?scan'208";a="311148894"
 Received: from irsmsx104.ger.corp.intel.com ([163.33.3.159])
-	by azsmga001.ch.intel.com with ESMTP; 22 Oct 2013 08:25:40 -0700
+	by AZSMGA002.ch.intel.com with ESMTP; 22 Oct 2013 08:43:50 -0700
 Received: from irsmsx105.ger.corp.intel.com ([169.254.7.75]) by
 	IRSMSX104.ger.corp.intel.com ([169.254.5.89]) with mapi id
-	14.03.0123.003; Tue, 22 Oct 2013 16:25:38 +0100
+	14.03.0123.003; Tue, 22 Oct 2013 16:42:43 +0100
 From: "Woodhouse, David" <david.woodhouse@intel.com>
-To: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
+To: Matthew Garrett <mjg59@srcf.ucam.org>
 Subject: Re: EFI and multiboot2 devlopment work for Xen
 Thread-Topic: EFI and multiboot2 devlopment work for Xen
-Thread-Index: AQHOzl025cADmYb3WkedBDuSo7z4BJn/HKwAgABUwACAAPKqAIAAAVcAgAAD9ICAAAPxgIAAPmUAgAAQ2ICAAAvdgA==
-Date: Tue, 22 Oct 2013 15:25:39 +0000
-Message-ID: <1382455537.8512.11.camel@shinybook.infradead.org>
+Thread-Index: AQHOzl025cADmYb3WkedBDuSo7z4BJn/HKwAgABUwACAAPKqAIAAAVcAgAAD9ICAAAPxgIAAPmUAgAAQ2ICAAB7sIf//8bUA
+Date: Tue, 22 Oct 2013 15:42:42 +0000
+Message-ID: <1382456560.8512.24.camel@shinybook.infradead.org>
 References: <20131021125756.GA3626@debian70-amd64.local.net-space.pl>
 	<20131021135437.GD1283@fenchurch.internal.datastacks.com>
 	<20131021185758.GD3626@debian70-amd64.local.net-space.pl>
@@ -38,28 +38,30 @@ References: <20131021125756.GA3626@debian70-amd64.local.net-space.pl>
 	<526668A502000078000FCA7B@nat28.tlf.novell.com>
 	<20131022134252.GA27302@phenom.dumpdata.com>
 	<20131022144309.GA18547@phenom.dumpdata.com>
-In-Reply-To: <20131022144309.GA18547@phenom.dumpdata.com>
+	<1382455537.8512.11.camel@shinybook.infradead.org>
+	<20131022153258.GA12260@srcf.ucam.org>
+In-Reply-To: <20131022153258.GA12260@srcf.ucam.org>
 Accept-Language: en-GB, en-US
 Content-Language: en-GB
 X-MS-Has-Attach: yes
 X-MS-TNEF-Correlator: 
 Content-Type: multipart/signed; micalg=sha-1;
 	protocol="application/x-pkcs7-signature";
-	boundary="=-MoJJ/dleVM6zoKkWJGpG"
+	boundary="=-05YKnCl140wa6WYSvc3z"
 MIME-Version: 1.0
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
 X-Received-From: 143.182.124.37
-X-Mailman-Approved-At: Tue, 22 Oct 2013 13:26:14 -0400
+X-Mailman-Approved-At: Tue, 22 Oct 2013 13:26:15 -0400
 Cc: "grub-devel@gnu.org" <grub-devel@gnu.org>, "keir@xen.org" <keir@xen.org>,
 	Ian Campbell <ian.campbell@citrix.com>,
 	"stefano.stabellini@eu.citrix.com" <stefano.stabellini@eu.citrix.com>,
 	Daniel Kiper <daniel.kiper@oracle.com>,
 	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"ross.philipson@citrix.com" <ross.philipson@citrix.com>,
-	Jan Beulich <JBeulich@suse.com>,
-	"boris.ostrovsky@oracle.com" <boris.ostrovsky@oracle.com>,
 	"xen-devel@lists.xen.org" <xen-devel@lists.xen.org>,
+	Jan Beulich <JBeulich@suse.com>,
+	"ross.philipson@citrix.com" <ross.philipson@citrix.com>,
+	"boris.ostrovsky@oracle.com" <boris.ostrovsky@oracle.com>,
 	"Maliszewski, Richard L" <richard.l.maliszewski@intel.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
@@ -73,44 +75,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 22 Oct 2013 15:25:58 -0000
+X-List-Received-Date: Tue, 22 Oct 2013 15:44:08 -0000
 
---=-MoJJ/dleVM6zoKkWJGpG
+--=-05YKnCl140wa6WYSvc3z
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Tue, 2013-10-22 at 10:43 -0400, Konrad Rzeszutek Wilk wrote:
+On Tue, 2013-10-22 at 16:32 +0100, Matthew Garrett wrote:
 >=20
-> And looking at bit deeper in the x86/linux boot spec:
+> There are two problems with this:
 >=20
-> **** EFI HANDOVER PROTOCOL                                               =
-      =20
->                                                                          =
-      =20
-> This protocol allows boot loaders to defer initialisation to the EFI     =
-      =20
-> boot stub. The boot loader is required to load the kernel/initrd(s)      =
-      =20
-> from the boot media and jump to the EFI handover protocol entry point    =
-      =20
-> which is hdr->handover_offset bytes from the beginning of                =
-      =20
-> startup_{32,64}.     =20
+> 1) The kernel will only boot if it's signed with a key in db, not a key=
+=20
+> in MOK.
+> 2) grub will read the kernel, but the kernel will have to read the=20
+> initramfs using EFI calls. That means your initramfs must be on a FAT=20
+> partition.
+>=20
+> If you're happy with those limitations then just use the chainloader=20
+> command. If you're not, use the linuxefi command.
 
-Oh, ignore that. You want the *actual* PE executable entry point, as it
-would get invoked by a real UEFI firmware.
+Well, we're talking about booting the Xen hypervisor aren't we?
 
-I thought that's what Grub invoked, for 'linuxefi'. Perhaps I mean a
-chainloader method of some kind instead. Either way, make Grub (or
-whatever bootloader you choose) load it as an EFI executable.
-
-Seriously, forget Grub for now. Grub is mostly just an exercise in
-gratuitously doing things the difficult way and wondering why it's
-fragile.
-
-Make your code work as an EFI executable when loaded directly from the
-UEFI firmware. Worry about the insanity of grub later.
- =20
+So yes, there are reasons the Linux kernel uses the 'boot stub' the way
+it does, but I'm not sure we advocate that Xen should emulate that in
+all its 'glory'?
 
 --=20
                    Sent with MeeGo's ActiveSync support.
@@ -121,7 +110,7 @@ David.Woodhouse@intel.com                              Intel Corporation
 
 
 
---=-MoJJ/dleVM6zoKkWJGpG
+--=-05YKnCl140wa6WYSvc3z
 Content-Type: application/x-pkcs7-signature; name="smime.p7s"
 Content-Disposition: attachment; filename="smime.p7s"
 Content-Transfer-Encoding: base64
@@ -197,13 +186,13 @@ j9/HEKo+mktp2A2S5sIwCKlw8nYOaYKe1dpmYtXKfVoOIIZ/LaVEB/XEIEC1x/oPbrH/MYIB6jCC
 AeYCAQEwZDBWMQswCQYDVQQGEwJVUzEaMBgGA1UEChMRSW50ZWwgQ29ycG9yYXRpb24xKzApBgNV
 BAMTIkludGVsIEV4dGVybmFsIEJhc2ljIElzc3VpbmcgQ0EgM0ECChCIT1AAAQAAX2kwCQYFKw4D
 AhoFAKBdMBgGCSqGSIb3DQEJAzELBgkqhkiG9w0BBwEwHAYJKoZIhvcNAQkFMQ8XDTEzMTAyMjE1
-MjUzN1owIwYJKoZIhvcNAQkEMRYEFFNFLwmrgGvMbitSQe42rEHdaBNxMA0GCSqGSIb3DQEBAQUA
-BIIBAHYHKV7YivDrzUmYm6HATYs06WEzuuX7oD4HjpLPSkZp9VvQeZEmCAskyOdWYFKH6SFKzz5s
-XBiMWMxvevRIlMkAiI/YNdhIuMXDbDGMS0TfMifxSZaQReus/Q/Gsrsj3z3qQJ9D3aAWPcD+Lcgq
-enn+n5mZlM4MUhmmMmPEe7aIBvLXlr2gufq4YnLGitzAaUo6KSIbiqIFgPz7yyYuRh2kEYlLLMAq
-EpQky1tHhC3ZcDpbqdrerWWtohR9ltT3wtJ1RauAQvBvRHSQYjYtryIa1VnonNwEElYOjVvvUA6i
-ITZWLztpB0wN5c6d2Noy7vyda74Z7x6g8mFGCn/kgZ0AAAAAAAA=
+NDI0MFowIwYJKoZIhvcNAQkEMRYEFHnIhpVxdZD49ys5UedeJSMrvExSMA0GCSqGSIb3DQEBAQUA
+BIIBAAUKyrtDk6iDnBwsNEDPpoeVlL07AeaC1O7yxusqY1LYOcidtXeqEBdAM9ppEWwQSnMrCEIz
+t122Za4lF4A04aiC8O6+n/RTgjHKv3Jn+LEFJiIWNIcfQG9Io/b4hBJduL7Qurspv+7DT0kI+axc
+ufPc/R6Ur3WuLxBsXz1VUhxqvmtC0YrElMPJ5xDiGboAmLnkFqQ3TFSvh2xM2AfQGlgWoQiUBF3y
+CotBu43mCB8vshADeriV6I5iTlENdrdhWEeWRtSZhtPOSkkdJIi9Yuy194A5646+T/pxKSUV8PXW
+kJEt3dYcjIsxxY+bpJ2LbL7OQXlgPR1MO+mvQKkT3k8AAAAAAAA=
 
 
---=-MoJJ/dleVM6zoKkWJGpG--
+--=-05YKnCl140wa6WYSvc3z--
 
