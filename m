@@ -1,63 +1,67 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VYfdj-0001po-V0
-	for mharc-grub-devel@gnu.org; Tue, 22 Oct 2013 13:21:07 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:52031)
+	id 1VYfig-0003w3-5F
+	for mharc-grub-devel@gnu.org; Tue, 22 Oct 2013 13:26:14 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:35664)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VYfda-0001oc-8T
-	for grub-devel@gnu.org; Tue, 22 Oct 2013 13:21:06 -0400
+	(envelope-from <david.woodhouse@intel.com>) id 1VYcoN-0003It-BC
+	for grub-devel@gnu.org; Tue, 22 Oct 2013 10:20:00 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VYfdR-0007gA-Jw
-	for grub-devel@gnu.org; Tue, 22 Oct 2013 13:20:58 -0400
-Received: from mail-ea0-x22a.google.com ([2a00:1450:4013:c01::22a]:63123)
+	(envelope-from <david.woodhouse@intel.com>) id 1VYcoI-0005qF-Dv
+	for grub-devel@gnu.org; Tue, 22 Oct 2013 10:19:55 -0400
+Received: from mga09.intel.com ([134.134.136.24]:15296)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VYfdR-0007fx-CZ
-	for grub-devel@gnu.org; Tue, 22 Oct 2013 13:20:49 -0400
-Received: by mail-ea0-f170.google.com with SMTP id q10so3548480eaj.29
-	for <grub-devel@gnu.org>; Tue, 22 Oct 2013 10:20:48 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:cc:subject
-	:references:in-reply-to:content-type;
-	bh=PDJeZuNCLXG43GvzDyhNdvSr+MEZM4klZbgFQAck/Ng=;
-	b=OUSaFXYjjwme4aFQvfNYmGGDwb4vAb1Er44z4AEagdQW3kaYQ8PAH/+pzCjjRCfDgw
-	vnhyUr6/dRKvmVcPefZw/zms345SeD7EFGt3v6LSFWUUDOQ56+0PhLaihQCAq0WrcD1v
-	+CFMSYjo/ai8ModHhg4D8sn/AggnuZ+wPzAkEe8KFap2S3pldLGvXdqsE44IrasZKywV
-	4HWKOvhrbL/1k/wLGOe0R2RfdhH7iit2sNaw8bfDN96gMvZ4zeyt8NYvjGTSuw3KnS61
-	eyHqTReMn4/cLwp2nDZCVNhWXiI8aRB8xTNReMBU2fG8Q0chC5wFdtjqQaEvF5Sc9iIU
-	6ghg==
-X-Received: by 10.14.101.6 with SMTP id a6mr1551924eeg.81.1382462448583;
-	Tue, 22 Oct 2013 10:20:48 -0700 (PDT)
-Received: from [192.168.1.16] (31-249.1-85.cust.bluewin.ch. [85.1.249.31])
-	by mx.google.com with ESMTPSA id
-	x47sm59146827eea.16.2013.10.22.10.20.47 for <multiple recipients>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Tue, 22 Oct 2013 10:20:47 -0700 (PDT)
-Message-ID: <5266B3EE.4010901@gmail.com>
-Date: Tue, 22 Oct 2013 19:20:46 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20131005 Icedove/17.0.9
-MIME-Version: 1.0
-To: Andrey Borzenkov <arvidjaar@gmail.com>
+	(envelope-from <david.woodhouse@intel.com>) id 1VYcoI-0005oQ-80
+	for grub-devel@gnu.org; Tue, 22 Oct 2013 10:19:50 -0400
+Received: from orsmga001.jf.intel.com ([10.7.209.18])
+	by orsmga102.jf.intel.com with ESMTP; 22 Oct 2013 07:16:16 -0700
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="4.93,535,1378882800"; d="scan'208";a="396766084"
+Received: from irsmsx102.ger.corp.intel.com ([163.33.3.155])
+	by orsmga001.jf.intel.com with ESMTP; 22 Oct 2013 07:19:33 -0700
+Received: from irsmsx151.ger.corp.intel.com (163.33.192.59) by
+	IRSMSX102.ger.corp.intel.com (163.33.3.155) with Microsoft SMTP Server
+	(TLS) id 14.3.123.3; Tue, 22 Oct 2013 15:18:52 +0100
+Received: from irsmsx105.ger.corp.intel.com ([169.254.7.75]) by
+	IRSMSX151.ger.corp.intel.com ([169.254.4.252]) with mapi id
+	14.03.0123.003; Tue, 22 Oct 2013 15:18:52 +0100
+From: "Woodhouse, David" <david.woodhouse@intel.com>
+To: Ian Campbell <ian.campbell@citrix.com>, Konrad Rzeszutek Wilk
+	<konrad.wilk@oracle.com>
 Subject: Re: EFI and multiboot2 devlopment work for Xen
+Thread-Topic: EFI and multiboot2 devlopment work for Xen
+Thread-Index: AQHOzl025cADmYb3WkedBDuSo7z4BJn/HKwAgABUwACAAPKqAIAAAVcAgAAD9ICAAAPxgIAAPmUAgAAC24CAABf4ug==
+Date: Tue, 22 Oct 2013 14:18:52 +0000
+Message-ID: <7gf8ufyngxh0extp8a0ifnrp.1382451526144@email.android.com>
 References: <20131021125756.GA3626@debian70-amd64.local.net-space.pl>
-	<526599A8.9090501@gmail.com>
-	<20131022211227.367d3997@opensuse.site>
-In-Reply-To: <20131022211227.367d3997@opensuse.site>
-X-Enigmail-Version: 1.5.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="----enig2ICFGSGIHWVNTAFEKMKIX"
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4013:c01::22a
-Cc: The development of GNU GRUB <grub-devel@gnu.org>, keir@xen.org,
-	ian.campbell@citrix.com, stefano.stabellini@eu.citrix.com,
+	<20131021135437.GD1283@fenchurch.internal.datastacks.com>
+	<20131021185758.GD3626@debian70-amd64.local.net-space.pl>
+	<1382433990.1657.66.camel@hastur.hellion.org.uk>
+	<5266620602000078000FCA48@nat28.tlf.novell.com>
+	<1382435127.1657.70.camel@hastur.hellion.org.uk>
+	<526668A502000078000FCA7B@nat28.tlf.novell.com>
+	<20131022134252.GA27302@phenom.dumpdata.com>,
+	<1382449985.18283.12.camel@hastur.hellion.org.uk>
+In-Reply-To: <1382449985.18283.12.camel@hastur.hellion.org.uk>
+Accept-Language: en-GB, en-US
+Content-Language: en-GB
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 134.134.136.24
+X-Mailman-Approved-At: Tue, 22 Oct 2013 13:26:12 -0400
+Cc: "grub-devel@gnu.org" <grub-devel@gnu.org>, "keir@xen.org" <keir@xen.org>,
+	Jan Beulich <JBeulich@suse.com>,
+	"stefano.stabellini@eu.citrix.com" <stefano.stabellini@eu.citrix.com>,
 	Daniel Kiper <daniel.kiper@oracle.com>,
-	linux-kernel@vger.kernel.org, xen-devel@lists.xen.org,
-	jbeulich@suse.com, ross.philipson@citrix.com,
-	boris.ostrovsky@oracle.com, richard.l.maliszewski@intel.com,
-	david.woodhouse@intel.com
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"xen-devel@lists.xen.org" <xen-devel@lists.xen.org>,
+	"ross.philipson@citrix.com" <ross.philipson@citrix.com>,
+	"boris.ostrovsky@oracle.com" <boris.ostrovsky@oracle.com>,
+	"Maliszewski, Richard L" <richard.l.maliszewski@intel.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -70,60 +74,65 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 22 Oct 2013 17:21:06 -0000
+X-List-Received-Date: Tue, 22 Oct 2013 14:20:00 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
-------enig2ICFGSGIHWVNTAFEKMKIX
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
 
-On 22.10.2013 19:12, Andrey Borzenkov wrote:
-> =D0=92 Mon, 21 Oct 2013 23:16:24 +0200
-> Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=
-=B8=D1=88=D0=B5=D1=82:
->=20
->> GRUB has generic support for signing kernels/modules/whatsoever using
->> GnuPG signatures. You'd just have to ship xen.sig and kernel.sig. This=
+> I wonder why Linux can't make the EFI calls to fetch them itself?
 
->> method doesn't have any controversy associated with EFI stuff but at
->> this particular case does exactly the same thing: verify signature.
->> multiboot2 is mainly memory structure specification so probably how th=
-e
->> files are checked is outside of its scope. But it's possible to add
->> specification on how to embed signatures in kernel.
->>
->=20
-> I'm a bit skeptical here. Given that
->=20
-> - EFI secure boot will still be needed to handle Windows
-> - kernel can be launched directly as EFI application
-> - there are other bootloaders with secure boot support
->=20
-> distributions will likely need to carry on EFI secure boot support. At
-> which point it is not clear what advantages second, parallel,
-> infrastructure for the sake of single application will bring.
->=20
-Using PE signatures is possible as I already said which invalidates your
-points.
-> The most compelling reason would be allowing module loading (which is
-> currently disabled by secure boot patches).
->=20
+It can. It does. It prefers to. This is what the "EFI boot stub" is all abo=
+ut. But grub2 is crack-inspired and likes to do all kinds of crap that it s=
+houldn't. It is an exercise in complexity for complexity's sake. The 'linux=
+efi' method is actually not really Linux-specific; it just boots an EFI exe=
+cutable (which the bzImage *is* when compiled that way).
+
+Seriously, forget bootloaders (especially grub2) and make it a COFF/PE exec=
+utable.  Then everything should just work, including Secure Boot etc.
+
+And bootloaders can still load that, of course.
+
+--
+dwmw2
+(Apologies for HTML and top-posting; Android mailer is broken.)
 
 
 
-------enig2ICFGSGIHWVNTAFEKMKIX
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+-------- Original message --------
+From: Ian Campbell <ian.campbell@citrix.com>
+Date: 22/10/2013 2:53 PM (GMT+00:00)
+To: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
+Cc: Jan Beulich <JBeulich@suse.com>,ross.philipson@citrix.com,stefano.stabe=
+llini@eu.citrix.com,grub-devel@gnu.org,"Woodhouse, David" <david.woodhouse@=
+intel.com>,"Maliszewski, Richard L" <richard.l.maliszewski@intel.com>,xen-d=
+evel@lists.xen.org,boris.ostrovsky@oracle.com,Daniel Kiper <daniel.kiper@or=
+acle.com>,Peter Jones <pjones@redhat.com>,linux-kernel@vger.kernel.org,keir=
+@xen.org
+Subject: Re: EFI and multiboot2 devlopment work for Xen
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.15 (GNU/Linux)
-Comment: Using GnuPG with Icedove - http://www.enigmail.net/
 
-iF4EAREKAAYFAlJms+4ACgkQNak7dOguQglysQD+K5RyaK8KFIfMrPNjv/NC45Os
-DYTudeKSJFEAD0AT5BIA/07rsKtiCzQgvfdoMC4uw/pBURSTKp6KmZJTm295mNjI
-=HQdX
------END PGP SIGNATURE-----
+On Tue, 2013-10-22 at 09:42 -0400, Konrad Rzeszutek Wilk wrote:
 
-------enig2ICFGSGIHWVNTAFEKMKIX--
+> Looking at the Fedora GRUB2 source, the 'struct linux_kernel_header' is d=
+efined
+> in the linux/Documentation/x86/boot.txt and hpa is pretty strict
+> about making it backwards compatible. It also seems to support Xen!
+>
+> (Interestingly enough we do have this structure in the code: see
+> setup_header in arch/x86/bzimage.c)
+
+There will be another usage in tools/libxc/...bzimage too
+
+FWIW I think we only use this stuff for the magic number/version and the
+payload_offset/length fields, which we do in order to extract the
+payload (ELF file) for booting dom0 and domU. It's not AFAIK used for
+booting Xen itself or lets say, that's not why I added it ;-)).
+
+> Which in the GRUB2 is being constructed by parsing the EFI
+> data structures. But Linux concentrates on the EFI parts and mostly
+> ignores the rest. So this is more about passing those EFI values
+> downstream.
+
+I wonder why Linux can't make the EFI calls to fetch them itself?
+
+Ian.
+
 
