@@ -1,67 +1,68 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VYesZ-00059F-4v
-	for mharc-grub-devel@gnu.org; Tue, 22 Oct 2013 12:32:23 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:41378)
+	id 1VYevY-0005ju-Ji
+	for mharc-grub-devel@gnu.org; Tue, 22 Oct 2013 12:35:28 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:42288)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <konrad.wilk@oracle.com>) id 1VYesP-00057q-1R
-	for grub-devel@gnu.org; Tue, 22 Oct 2013 12:32:21 -0400
+	(envelope-from <konrad.wilk@oracle.com>) id 1VYevP-0005ix-2X
+	for grub-devel@gnu.org; Tue, 22 Oct 2013 12:35:26 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <konrad.wilk@oracle.com>) id 1VYesG-0000RO-FU
-	for grub-devel@gnu.org; Tue, 22 Oct 2013 12:32:12 -0400
-Received: from userp1040.oracle.com ([156.151.31.81]:21329)
+	(envelope-from <konrad.wilk@oracle.com>) id 1VYevH-0001W7-IG
+	for grub-devel@gnu.org; Tue, 22 Oct 2013 12:35:19 -0400
+Received: from userp1040.oracle.com ([156.151.31.81]:23089)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <konrad.wilk@oracle.com>) id 1VYesG-0000RK-7r
-	for grub-devel@gnu.org; Tue, 22 Oct 2013 12:32:04 -0400
+	(envelope-from <konrad.wilk@oracle.com>) id 1VYevH-0001VE-BT
+	for grub-devel@gnu.org; Tue, 22 Oct 2013 12:35:11 -0400
 Received: from acsinet22.oracle.com (acsinet22.oracle.com [141.146.126.238])
 	by userp1040.oracle.com (Sentrion-MTA-4.3.1/Sentrion-MTA-4.3.1) with
-	ESMTP id r9MGVwoL003751
+	ESMTP id r9MGZ6E1007810
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
-	Tue, 22 Oct 2013 16:31:59 GMT
-Received: from aserz7021.oracle.com (aserz7021.oracle.com [141.146.126.230])
+	Tue, 22 Oct 2013 16:35:07 GMT
+Received: from aserz7022.oracle.com (aserz7022.oracle.com [141.146.126.231])
 	by acsinet22.oracle.com (8.14.4+Sun/8.14.4) with ESMTP id
-	r9MGVvgi005769
+	r9MGZ4uY015690
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NO);
-	Tue, 22 Oct 2013 16:31:58 GMT
-Received: from abhmt110.oracle.com (abhmt110.oracle.com [141.146.116.62])
-	by aserz7021.oracle.com (8.14.4+Sun/8.14.4) with ESMTP id
-	r9MGVvDA014983; Tue, 22 Oct 2013 16:31:57 GMT
+	Tue, 22 Oct 2013 16:35:05 GMT
+Received: from abhmt103.oracle.com (abhmt103.oracle.com [141.146.116.55])
+	by aserz7022.oracle.com (8.14.4+Sun/8.14.4) with ESMTP id
+	r9MGZ4Mj015683; Tue, 22 Oct 2013 16:35:04 GMT
 Received: from phenom.dumpdata.com (/50.195.21.189)
 	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Tue, 22 Oct 2013 09:31:56 -0700
+	with ESMTP ; Tue, 22 Oct 2013 09:35:04 -0700
 Received: by phenom.dumpdata.com (Postfix, from userid 1000)
-	id 5A3FC1C253F; Tue, 22 Oct 2013 12:31:55 -0400 (EDT)
-Date: Tue, 22 Oct 2013 12:31:55 -0400
+	id EB1C71C253F; Tue, 22 Oct 2013 12:35:02 -0400 (EDT)
+Date: Tue, 22 Oct 2013 12:35:02 -0400
 From: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
-To: "Vladimir =?utf-8?Q?'=CF=86-coder=2Fphcoder'?= Serbinenko"
-	<phcoder@gmail.com>
+To: "Woodhouse, David" <david.woodhouse@intel.com>
 Subject: Re: EFI and multiboot2 devlopment work for Xen
-Message-ID: <20131022163155.GC19189@phenom.dumpdata.com>
-References: <1382433990.1657.66.camel@hastur.hellion.org.uk>
+Message-ID: <20131022163502.GD19189@phenom.dumpdata.com>
+References: <20131021125756.GA3626@debian70-amd64.local.net-space.pl>
+	<20131021135437.GD1283@fenchurch.internal.datastacks.com>
+	<20131021185758.GD3626@debian70-amd64.local.net-space.pl>
+	<1382433990.1657.66.camel@hastur.hellion.org.uk>
 	<5266620602000078000FCA48@nat28.tlf.novell.com>
 	<1382435127.1657.70.camel@hastur.hellion.org.uk>
 	<526668A502000078000FCA7B@nat28.tlf.novell.com>
 	<20131022134252.GA27302@phenom.dumpdata.com>
-	<1382449985.18283.12.camel@hastur.hellion.org.uk>
-	<20131022140947.GA17829@phenom.dumpdata.com>
-	<1382451868.18283.21.camel@hastur.hellion.org.uk>
-	<20131022145140.GA18679@phenom.dumpdata.com>
-	<52669C2C.90509@gmail.com>
+	<20131022144309.GA18547@phenom.dumpdata.com>
+	<1382455537.8512.11.camel@shinybook.infradead.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <52669C2C.90509@gmail.com>
+In-Reply-To: <1382455537.8512.11.camel@shinybook.infradead.org>
 User-Agent: Mutt/1.5.21 (2010-09-15)
-Content-Transfer-Encoding: quoted-printable
 X-Source-IP: acsinet22.oracle.com [141.146.126.238]
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
 X-Received-From: 156.151.31.81
-Cc: The development of GNU GRUB <grub-devel@gnu.org>, keir@xen.org,
-	Ian Campbell <ian.campbell@citrix.com>, stefano.stabellini@eu.citrix.com,
+Cc: "grub-devel@gnu.org" <grub-devel@gnu.org>, "keir@xen.org" <keir@xen.org>,
+	Ian Campbell <ian.campbell@citrix.com>,
+	"stefano.stabellini@eu.citrix.com" <stefano.stabellini@eu.citrix.com>,
 	Daniel Kiper <daniel.kiper@oracle.com>,
-	linux-kernel@vger.kernel.org, xen-devel@lists.xen.org,
-	Jan Beulich <JBeulich@suse.com>, ross.philipson@citrix.com,
-	richard.l.maliszewski@intel.com, boris.ostrovsky@oracle.com,
-	david.woodhouse@intel.com
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"ross.philipson@citrix.com" <ross.philipson@citrix.com>,
+	Jan Beulich <JBeulich@suse.com>,
+	"boris.ostrovsky@oracle.com" <boris.ostrovsky@oracle.com>,
+	"xen-devel@lists.xen.org" <xen-devel@lists.xen.org>,
+	"Maliszewski, Richard L" <richard.l.maliszewski@intel.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -74,98 +75,57 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 22 Oct 2013 16:32:21 -0000
+X-List-Received-Date: Tue, 22 Oct 2013 16:35:26 -0000
 
-On Tue, Oct 22, 2013 at 05:39:24PM +0200, Vladimir '=CF=86-coder/phcoder'=
- Serbinenko wrote:
-> On 22.10.2013 16:51, Konrad Rzeszutek Wilk wrote:
-> > If you use 'linux' module, it will call ExitBootService.
-> > If you use 'multiboot' module, it will call ExitBootService too.
-> >=20
-> > So if you don't want to the module to call 'grub_efi_finish_boot_serv=
-ices'
-> > you need to use 'linuxefi' :-)
-> That's a very limited logic. Commands can be modified and protocols can
-> be extended.
-> There was only one e-mail explaining the needs and I answered with
-> proposing possible solutions yet the 2 e-mails in question were
-> completely ignored.
+On Tue, Oct 22, 2013 at 03:25:39PM +0000, Woodhouse, David wrote:
+> On Tue, 2013-10-22 at 10:43 -0400, Konrad Rzeszutek Wilk wrote:
+> > 
+> > And looking at bit deeper in the x86/linux boot spec:
+> > 
+> > **** EFI HANDOVER PROTOCOL                                                      
+> >                                                                                 
+> > This protocol allows boot loaders to defer initialisation to the EFI            
+> > boot stub. The boot loader is required to load the kernel/initrd(s)             
+> > from the boot media and jump to the EFI handover protocol entry point           
+> > which is hdr->handover_offset bytes from the beginning of                       
+> > startup_{32,64}.      
+> 
+> Oh, ignore that. You want the *actual* PE executable entry point, as it
+> would get invoked by a real UEFI firmware.
 
-This was before my time - so I am not exactly sure what was discussed.
-You wouldn't by any chance have any URLs handy?
+Right. The Xen hypervisor can be built in two images: a standard PE/COFF
+that can be executed from the EFI shell, and an multiboot blob that can
+be loaded by multiboot compatible boot loaders (like GRUB).
 
-> What's the need behind not calling ExitBootService? This is a point
-> which was never really explained to me. EFI specification specifically
-> tells to call ExitBootService.
+> 
+> I thought that's what Grub invoked, for 'linuxefi'. Perhaps I mean a
+> chainloader method of some kind instead. Either way, make Grub (or
+> whatever bootloader you choose) load it as an EFI executable.
 
-This commit points to it being a problem with the spec and hardware
-implementations not being in sync:
+Looks like chainloader was it from Peter's answer. But then you can't
+do SecureBoot <sigh>.
 
-commit 916f676f8dc016103f983c7ec54c18ecdbb6e349
-Author: Matthew Garrett <mjg@redhat.com>
-Date:   Wed May 25 09:53:13 2011 -0400
+> 
+> Seriously, forget Grub for now. Grub is mostly just an exercise in
+> gratuitously doing things the difficult way and wondering why it's
+> fragile.
+> 
+> Make your code work as an EFI executable when loaded directly from the
+> UEFI firmware. Worry about the insanity of grub later.
 
-    x86, efi: Retain boot service code until after switching to virtual m=
-ode
-   =20
-    UEFI stands for "Unified Extensible Firmware Interface", where "Firmw=
-are"
-    is an ancient African word meaning "Why do something right when you c=
-an
-    do it so wrong that children will weep and brave adults will cower be=
-fore
-    you", and "UEI" is Celtic for "We missed DOS so we burned it into you=
-r
-    ROMs". The UEFI specification provides for runtime services (ie, anot=
-her
-    way for the operating system to be forced to depend on the firmware) =
-and
-    we rely on these for certain trivial tasks such as setting up the
-    bootloader. But some hardware fails to work if we attempt to use thes=
-e
-    runtime services from physical mode, and so we have to switch into vi=
-rtual
-    mode. So far so dreadful.
-   =20
-    The specification makes it clear that the operating system is free to=
- do
-    whatever it wants with boot services code after ExitBootServices() ha=
-s been
-    called. SetVirtualAddressMap() can't be called until ExitBootServices=
-() has
-    been. So, obviously, a whole bunch of EFI implementations call into b=
-oot
-    services code when we do that. Since we've been charmingly naive and
-    trusted that the specification may be somehow relevant to the real wo=
-rld,
-    we've already stuffed a picture of a penguin or something in that add=
-ress
-    space. And just to make things more entertaining, we've also marked i=
-t
-    non-executable.
-   =20
-    This patch allocates the boot services regions during EFI init and ma=
-kes
-    sure that they're executable. Then, after SetVirtualAddressMap(), it
-    discards them and everyone lives happily ever after. Except for the o=
-nes
-    who have to work on EFI, who live sad lives haunted by the knowledge =
-that
-    someone's eventually going to write yet another firmware specificatio=
-n.
-   =20
-    [ hpa: adding this to urgent with a stable tag since it fixes current=
-ly-broken
-      hardware.  However, I do not know what the dependencies are and so =
-I do
-      not know which -stable versions this may be a candidate for. ]
-   =20
-    Signed-off-by: Matthew Garrett <mjg@redhat.com>
-    Link: http://lkml.kernel.org/r/1306331593-28715-1-git-send-email-mjg@=
-redhat.com
+That has been done by Jan. Now we are at the 'have a shim that launches
+GRUB2, now what?'
 
-
->=20
+>   
+> 
+> -- 
+>                    Sent with MeeGo's ActiveSync support.
+> 
+> David Woodhouse                            Open Source Technology Centre
+> David.Woodhouse@intel.com                              Intel Corporation
+> 
+> 
+> 
 
 
 
