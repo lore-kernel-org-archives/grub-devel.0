@@ -1,54 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VYgd8-0000fZ-KN
-	for mharc-grub-devel@gnu.org; Tue, 22 Oct 2013 14:24:34 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:36863)
+	id 1VYgfe-0001Ag-9j
+	for mharc-grub-devel@gnu.org; Tue, 22 Oct 2013 14:27:10 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:37697)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VYgcx-0000do-Fz
-	for grub-devel@gnu.org; Tue, 22 Oct 2013 14:24:32 -0400
+	(envelope-from <dkg@fifthhorseman.net>) id 1VYgfV-0001AQ-Tc
+	for grub-devel@gnu.org; Tue, 22 Oct 2013 14:27:09 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VYgcp-00025M-28
-	for grub-devel@gnu.org; Tue, 22 Oct 2013 14:24:23 -0400
-Received: from mail-ee0-x22c.google.com ([2a00:1450:4013:c00::22c]:48044)
+	(envelope-from <dkg@fifthhorseman.net>) id 1VYgfO-0003KB-Ko
+	for grub-devel@gnu.org; Tue, 22 Oct 2013 14:27:01 -0400
+Received: from che.mayfirst.org ([209.234.253.108]:34057)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VYgco-000253-R9
-	for grub-devel@gnu.org; Tue, 22 Oct 2013 14:24:14 -0400
-Received: by mail-ee0-f44.google.com with SMTP id b47so4684265eek.31
-	for <grub-devel@gnu.org>; Tue, 22 Oct 2013 11:24:13 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=g35wromCSLxB43A9h5o668duRzO5OHqiAc7UcXcYBC8=;
-	b=weehUcdLrQaYKOVV7CzejfbBf2ZiEE05c5ZbuLptPwKn2Xg8nzcSOjM9oqB78hO+cS
-	wK9Ym+c43TtGTT+NLjcUMZpgP2BynDYxESqy/JUphS89vnOZGnJzgq8CFe9DGJsaosz+
-	iFrrZNOvwG+4XNTkE/uaEnWiEyy+ifcR88NgKRlE0C0EwtLlRkEU/HGlp8AvKUsFfOai
-	OY0KPEvAYBudP5HY/r5rNUlkhQj8CNmQq3P589FTao9vU79WScW4A01/bsEiZEbLydA7
-	dQc7da8nNMGTqvTUvz9n+CzBnILkqlJB4N5JfeB97yz8fPOkVfYCZT3BSZZryEabpqqm
-	uG4g==
-X-Received: by 10.14.180.73 with SMTP id i49mr10052172eem.55.1382466253223;
-	Tue, 22 Oct 2013 11:24:13 -0700 (PDT)
-Received: from [192.168.1.16] (31-249.1-85.cust.bluewin.ch. [85.1.249.31])
-	by mx.google.com with ESMTPSA id i1sm59864005eeg.0.2013.10.22.11.24.12
-	for <grub-devel@gnu.org>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Tue, 22 Oct 2013 11:24:12 -0700 (PDT)
-Message-ID: <5266C2CB.3000202@gmail.com>
-Date: Tue, 22 Oct 2013 20:24:11 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
+	(envelope-from <dkg@fifthhorseman.net>) id 1VYgfO-0003K0-Gd
+	for grub-devel@gnu.org; Tue, 22 Oct 2013 14:26:54 -0400
+Received: from [192.168.13.156] (lair.fifthhorseman.net [108.58.6.98])
+	by che.mayfirst.org (Postfix) with ESMTPSA id 41468F984
+	for <grub-devel@gnu.org>; Tue, 22 Oct 2013 14:26:52 -0400 (EDT)
+Message-ID: <5266C369.9080902@fifthhorseman.net>
+Date: Tue, 22 Oct 2013 14:26:49 -0400
+From: Daniel Kahn Gillmor <dkg@fifthhorseman.net>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
 	rv:17.0) Gecko/20131005 Icedove/17.0.9
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
+To: The development of GNU GRUB <grub-devel@gnu.org>
 Subject: Re: Experiments with git. Hold your commits for today
-References: <5266467F.2060508@gmail.com>
-In-Reply-To: <5266467F.2060508@gmail.com>
+References: <5266467F.2060508@gmail.com> <5266C2CB.3000202@gmail.com>
+In-Reply-To: <5266C2CB.3000202@gmail.com>
 X-Enigmail-Version: 1.5.1
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="----enig2BCFMAMJIKKCJRQWWWEPC"
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4013:c00::22c
+	boundary="----enig2HUHTXSXOQPQNTXNVEEVT"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 209.234.253.108
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,26 +43,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 22 Oct 2013 18:24:32 -0000
+X-List-Received-Date: Tue, 22 Oct 2013 18:27:09 -0000
 
 This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
-------enig2BCFMAMJIKKCJRQWWWEPC
+------enig2HUHTXSXOQPQNTXNVEEVT
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On 22.10.2013 11:33, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
-> As was discussed previously, move to git is generally considered
-> positive with noone opposing it strongly. So I'll try to do the move.
-> 5405 is the latest currect revision. I back up the whole bzr repo
-> including personal branches. After this I'll attempt to do git.
-> Depending on results I'll either move forward or rollback.
->=20
-GIT repo is up and running now it's main repo. You can commit your
-patches to it. Keep a copy of any patch you commit in case I have to
-reimport repository.
+On 10/22/2013 02:24 PM, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:=
+
+> GIT repo is up and running now it's main repo. You can commit your
+> patches to it. Keep a copy of any patch you commit in case I have to
+> reimport repository.
+
+Thank you for doing this maintenance work, phcoder!  As a user of the
+project's revision control and (infrequent) contributor I am happy to
+see the change.
+
+Regards,
+
+	--dkg
 
 
-------enig2BCFMAMJIKKCJRQWWWEPC
+------enig2HUHTXSXOQPQNTXNVEEVT
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -89,10 +74,22 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.15 (GNU/Linux)
 Comment: Using GnuPG with Icedove - http://www.enigmail.net/
 
-iF4EAREKAAYFAlJmwssACgkQNak7dOguQglkyQEAn1YOZdb+efDI9GCHlOehp4RO
-2tikbDxgmqAXbCH/n+gA/jEWgbdY0IRD0dMlsdiip5o3sH38E5fOyhcF5kCVggI/
-=5D+j
+iQJ8BAEBCgBmBQJSZsNpXxSAAAAAAC4AKGlzc3Vlci1mcHJAbm90YXRpb25zLm9w
+ZW5wZ3AuZmlmdGhob3JzZW1hbi5uZXRFQjk2OTEyODdBN0FEREUzNzU3RDkxMUVB
+NTI0MDFCMTFCRkRGQTVDAAoJEKUkAbEb/fpcaukP/j5WSu/vBAhGHHVhdTC55w91
+SfC+HlmgQ4AjMH7SugkYe67IwrPTalTFsPfExbAwpDgdwUl/XUTi7zkoXPR1Gq3q
+XQDwbBwoK9rlRDksysXioN4PDPaDdvIRRMDd30qhGKN2x2lgEtvAYclt84slPqdi
+MfT1g/yESMuNe6Fd+3oQv+HlZ5l+t4Q0f8wEdV5TNppaMz0x06Joqzq22z3f1JXN
+k4+PCuYw73WQk86jB4u4ToK+DaAhLTMA1FaVUi8KfRw2aPFFWB8xlSKlYgCmvfij
+QNHnVuiTxYaoeGs3b7sOd4GhMmhtQN8C8+Ke11kOIv+fMh6YkyP8rqu0ALt+fX0A
+mQrglbNXkjNqJVnBgM/qsYBXhEOw/zWxCIUU4YLNkh4S5Q80281fnoGj+Mf0Ca/I
+qmH85Ryu+V0ee1ZYQGAdF2zC0qCu1wh1ptWVDwVMeqsSSzRrLAKCmNCMmoNleG5n
+jBAoD6x87C003+fsikiA8jPU+6Yo6Y2eT6xNo1IoG0yHOL/E00Jc5NVnAG13Gb7C
+4GPolxfMbsc9YaPI20kauQHntE11ppB8nrCi3V0MNrbOYuHZnAEwJDOCfEyKalyc
+2kNRzst561a68hdpXkRxfhoYektem7mJMfPpK3ymSbTCib4W2cHS85kthCEAOsDx
+ayukx9u6IEW4ZqI1BTwH
+=J8E+
 -----END PGP SIGNATURE-----
 
-------enig2BCFMAMJIKKCJRQWWWEPC--
+------enig2HUHTXSXOQPQNTXNVEEVT--
 
