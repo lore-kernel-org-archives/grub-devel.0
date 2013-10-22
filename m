@@ -1,30 +1,30 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VYdmi-0001EX-Jk
-	for mharc-grub-devel@gnu.org; Tue, 22 Oct 2013 11:22:16 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:50561)
+	id 1VYdnL-0001VE-RG
+	for mharc-grub-devel@gnu.org; Tue, 22 Oct 2013 11:22:55 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:50721)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <Ian.Campbell@citrix.com>) id 1VYdma-000180-Pf
-	for grub-devel@gnu.org; Tue, 22 Oct 2013 11:22:15 -0400
+	(envelope-from <Ian.Campbell@citrix.com>) id 1VYdnE-0001V3-Vs
+	for grub-devel@gnu.org; Tue, 22 Oct 2013 11:22:54 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <Ian.Campbell@citrix.com>) id 1VYdmQ-0000os-Kn
-	for grub-devel@gnu.org; Tue, 22 Oct 2013 11:22:08 -0400
-Received: from smtp02.citrix.com ([66.165.176.63]:33914)
+	(envelope-from <Ian.Campbell@citrix.com>) id 1VYdn9-0000xf-12
+	for grub-devel@gnu.org; Tue, 22 Oct 2013 11:22:48 -0400
+Received: from smtp.citrix.com ([66.165.176.89]:13460)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <Ian.Campbell@citrix.com>) id 1VYdmQ-0000oV-Gb
-	for grub-devel@gnu.org; Tue, 22 Oct 2013 11:21:58 -0400
-X-IronPort-AV: E=Sophos;i="4.93,548,1378857600"; d="scan'208";a="63403984"
+	(envelope-from <Ian.Campbell@citrix.com>) id 1VYdn8-0000xb-S3
+	for grub-devel@gnu.org; Tue, 22 Oct 2013 11:22:42 -0400
+X-IronPort-AV: E=Sophos;i="4.93,548,1378857600"; d="scan'208";a="66072084"
 Received: from accessns.citrite.net (HELO FTLPEX01CL03.citrite.net)
 	([10.9.154.239])
-	by FTLPIPO02.CITRIX.COM with ESMTP; 22 Oct 2013 15:21:57 +0000
+	by FTLPIPO01.CITRIX.COM with ESMTP; 22 Oct 2013 15:22:42 +0000
 Received: from [127.0.0.1] (10.80.16.47) by smtprelay.citrix.com
 	(10.13.107.80) with Microsoft SMTP Server id 14.2.342.4;
-	Tue, 22 Oct 2013 11:21:56 -0400
-Message-ID: <1382455307.18283.30.camel@hastur.hellion.org.uk>
-Subject: Re: EFI and multiboot2 devlopment work for Xen
+	Tue, 22 Oct 2013 11:22:41 -0400
+Message-ID: <1382455358.18283.31.camel@hastur.hellion.org.uk>
+Subject: Re: [Xen-devel] EFI and multiboot2 devlopment work for Xen
 From: Ian Campbell <ian.campbell@citrix.com>
 To: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
-Date: Tue, 22 Oct 2013 16:21:47 +0100
-In-Reply-To: <20131022145724.GA18763@phenom.dumpdata.com>
+Date: Tue, 22 Oct 2013 16:22:38 +0100
+In-Reply-To: <1382451868.18283.21.camel@hastur.hellion.org.uk>
 References: <20131021125756.GA3626@debian70-amd64.local.net-space.pl>
 	<20131021135437.GD1283@fenchurch.internal.datastacks.com>
 	<20131021185758.GD3626@debian70-amd64.local.net-space.pl>
@@ -34,26 +34,21 @@ References: <20131021125756.GA3626@debian70-amd64.local.net-space.pl>
 	<526668A502000078000FCA7B@nat28.tlf.novell.com>
 	<20131022134252.GA27302@phenom.dumpdata.com>
 	<1382449985.18283.12.camel@hastur.hellion.org.uk>
-	<7gf8ufyngxh0extp8a0ifnrp.1382451526144@email.android.com>
-	<20131022145724.GA18763@phenom.dumpdata.com>
+	<20131022140947.GA17829@phenom.dumpdata.com>
+	<1382451868.18283.21.camel@hastur.hellion.org.uk>
 Content-Type: text/plain; charset="UTF-8"
 X-Mailer: Evolution 3.4.4-4+b1 
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
-X-DLP: MIA1
+X-DLP: MIA2
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 66.165.176.63
-Cc: "grub-devel@gnu.org" <grub-devel@gnu.org>, "keir@xen.org" <keir@xen.org>,
-	"Woodhouse, David" <david.woodhouse@intel.com>,
-	"stefano.stabellini@eu.citrix.com" <stefano.stabellini@eu.citrix.com>,
-	Daniel Kiper <daniel.kiper@oracle.com>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"ross.philipson@citrix.com" <ross.philipson@citrix.com>,
-	Jan Beulich <JBeulich@suse.com>,
-	"boris.ostrovsky@oracle.com" <boris.ostrovsky@oracle.com>,
-	"xen-devel@lists.xen.org" <xen-devel@lists.xen.org>,
-	"Maliszewski, Richard L" <richard.l.maliszewski@intel.com>
+X-Received-From: 66.165.176.89
+Cc: grub-devel@gnu.org, keir@xen.org, david.woodhouse@intel.com,
+	stefano.stabellini@eu.citrix.com, Daniel Kiper <daniel.kiper@oracle.com>,
+	linux-kernel@vger.kernel.org, xen-devel@lists.xen.org,
+	Jan Beulich <JBeulich@suse.com>, ross.philipson@citrix.com,
+	richard.l.maliszewski@intel.com, boris.ostrovsky@oracle.com
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -66,19 +61,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 22 Oct 2013 15:22:16 -0000
+X-List-Received-Date: Tue, 22 Oct 2013 15:22:55 -0000
 
-On Tue, 2013-10-22 at 10:57 -0400, Konrad Rzeszutek Wilk wrote:
-> That 'that' is a standard PE/COFF image?  Could you please point me
-> to the code that does that in GRUB2?
+On Tue, 2013-10-22 at 15:24 +0100, Ian Campbell wrote:
+> On Tue, 2013-10-22 at 10:09 -0400, Konrad Rzeszutek Wilk wrote:
+> 
+> > So it can be booted the same way as xen.efi. But my understanding is
+> > that folks prefer a bootloader instead of loading the bzImage in an
+> > NVRAM of a platform with pre-set parameters. Hence that mechanism
+> > is not used by the majority of users.
+> 
+> My understanding is that they prefer a bootloader which can launch Linux
+> as a PE/COFF image, i.e. the linuxefi thing.
 
-As I said earlier in the thread, it's a patch which is being carried by
-all the distros. It is not in upstream grub.
-
-For instance here is Debian's version:
-        http://anonscm.debian.org/loggerhead/pkg-grub/trunk/grub/download/head:/linuxefi.patch-20130129060348-21bhrqmbqj52c28w-1/linuxefi.patch
-        
-AIUI all the distros are carry basically the same patch.
+What I'm trying to say here is that from the xen.efi or linux.efi point
+of view it can't tell if it was launched directly from the EFI shell or
+by some intermediate bootloader (i.e. by grub2's linuxefi command).
 
 Ian.
 
