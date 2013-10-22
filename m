@@ -1,30 +1,30 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VYchl-0008U6-PS
-	for mharc-grub-devel@gnu.org; Tue, 22 Oct 2013 10:13:05 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:57078)
+	id 1VYct4-0003rZ-FI
+	for mharc-grub-devel@gnu.org; Tue, 22 Oct 2013 10:24:46 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:36722)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <Ian.Campbell@citrix.com>) id 1VYcOb-00070H-IS
-	for grub-devel@gnu.org; Tue, 22 Oct 2013 09:53:23 -0400
+	(envelope-from <Ian.Campbell@citrix.com>) id 1VYcsx-0003qU-3n
+	for grub-devel@gnu.org; Tue, 22 Oct 2013 10:24:45 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <Ian.Campbell@citrix.com>) id 1VYcOV-0005Mh-Ie
-	for grub-devel@gnu.org; Tue, 22 Oct 2013 09:53:17 -0400
-Received: from smtp.citrix.com ([66.165.176.89]:44852)
+	(envelope-from <Ian.Campbell@citrix.com>) id 1VYcsr-0007Fr-4B
+	for grub-devel@gnu.org; Tue, 22 Oct 2013 10:24:39 -0400
+Received: from smtp.citrix.com ([66.165.176.89]:50871)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <Ian.Campbell@citrix.com>) id 1VYcOV-0005MT-Dp
-	for grub-devel@gnu.org; Tue, 22 Oct 2013 09:53:11 -0400
-X-IronPort-AV: E=Sophos;i="4.93,548,1378857600"; d="scan'208";a="66024250"
+	(envelope-from <Ian.Campbell@citrix.com>) id 1VYcsq-0007FZ-VO
+	for grub-devel@gnu.org; Tue, 22 Oct 2013 10:24:33 -0400
+X-IronPort-AV: E=Sophos;i="4.93,548,1378857600"; d="scan'208";a="66043285"
 Received: from accessns.citrite.net (HELO FTLPEX01CL03.citrite.net)
 	([10.9.154.239])
-	by FTLPIPO01.CITRIX.COM with ESMTP; 22 Oct 2013 13:53:09 +0000
+	by FTLPIPO01.CITRIX.COM with ESMTP; 22 Oct 2013 14:24:31 +0000
 Received: from [127.0.0.1] (10.80.16.47) by smtprelay.citrix.com
 	(10.13.107.80) with Microsoft SMTP Server id 14.2.342.4;
-	Tue, 22 Oct 2013 09:53:08 -0400
-Message-ID: <1382449985.18283.12.camel@hastur.hellion.org.uk>
+	Tue, 22 Oct 2013 10:24:30 -0400
+Message-ID: <1382451868.18283.21.camel@hastur.hellion.org.uk>
 Subject: Re: EFI and multiboot2 devlopment work for Xen
 From: Ian Campbell <ian.campbell@citrix.com>
 To: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
-Date: Tue, 22 Oct 2013 14:53:05 +0100
-In-Reply-To: <20131022134252.GA27302@phenom.dumpdata.com>
+Date: Tue, 22 Oct 2013 15:24:28 +0100
+In-Reply-To: <20131022140947.GA17829@phenom.dumpdata.com>
 References: <20131021125756.GA3626@debian70-amd64.local.net-space.pl>
 	<20131021135437.GD1283@fenchurch.internal.datastacks.com>
 	<20131021185758.GD3626@debian70-amd64.local.net-space.pl>
@@ -33,6 +33,8 @@ References: <20131021125756.GA3626@debian70-amd64.local.net-space.pl>
 	<1382435127.1657.70.camel@hastur.hellion.org.uk>
 	<526668A502000078000FCA7B@nat28.tlf.novell.com>
 	<20131022134252.GA27302@phenom.dumpdata.com>
+	<1382449985.18283.12.camel@hastur.hellion.org.uk>
+	<20131022140947.GA17829@phenom.dumpdata.com>
 Content-Type: text/plain; charset="UTF-8"
 X-Mailer: Evolution 3.4.4-4+b1 
 MIME-Version: 1.0
@@ -41,7 +43,6 @@ X-DLP: MIA1
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
 X-Received-From: 66.165.176.89
-X-Mailman-Approved-At: Tue, 22 Oct 2013 10:13:01 -0400
 Cc: grub-devel@gnu.org, keir@xen.org, david.woodhouse@intel.com,
 	stefano.stabellini@eu.citrix.com, Daniel Kiper <daniel.kiper@oracle.com>,
 	linux-kernel@vger.kernel.org, xen-devel@lists.xen.org,
@@ -59,30 +60,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 22 Oct 2013 13:53:23 -0000
+X-List-Received-Date: Tue, 22 Oct 2013 14:24:45 -0000
 
-On Tue, 2013-10-22 at 09:42 -0400, Konrad Rzeszutek Wilk wrote:
+On Tue, 2013-10-22 at 10:09 -0400, Konrad Rzeszutek Wilk wrote:
 
-> Looking at the Fedora GRUB2 source, the 'struct linux_kernel_header' is defined
-> in the linux/Documentation/x86/boot.txt and hpa is pretty strict
-> about making it backwards compatible. It also seems to support Xen!
-> 
-> (Interestingly enough we do have this structure in the code: see
-> setup_header in arch/x86/bzimage.c)
+> So it can be booted the same way as xen.efi. But my understanding is
+> that folks prefer a bootloader instead of loading the bzImage in an
+> NVRAM of a platform with pre-set parameters. Hence that mechanism
+> is not used by the majority of users.
 
-There will be another usage in tools/libxc/...bzimage too
+My understanding is that they prefer a bootloader which can launch Linux
+as a PE/COFF image, i.e. the linuxefi thing.
 
-FWIW I think we only use this stuff for the magic number/version and the
-payload_offset/length fields, which we do in order to extract the
-payload (ELF file) for booting dom0 and domU. It's not AFAIK used for
-booting Xen itself or lets say, that's not why I added it ;-)).
+> Instead the majority of users would like to use a bootloader, like
+> GRUB2. And there are certain restrictions - if you launch from it
+> an PE/COFF application GRUB2 will call ExitBootServices. But if
+> you launch the Linux image (so using the linuxefi), it WILL NOT
+> call ExitBootServices.
 
-> Which in the GRUB2 is being constructed by parsing the EFI
-> data structures. But Linux concentrates on the EFI parts and mostly
-> ignores the rest. So this is more about passing those EFI values
-> downstream.
+"linuxefi" won't call ExitBootServices but it will launch as a PE/COFF
+application not as a "Linux image", that's right isn't it? I think that
+is the whole point of it.
 
-I wonder why Linux can't make the EFI calls to fetch them itself?
+The "launch as a Linux image" grub command is called just "linux" (and
+"kernel" may be a synonym).
+
+> But I say that (about ExitBootServices) - and I can't find it in
+> the GRUB2 code, so perhaps I am mistaken.
+
+linuxefi isn't in the upstream grub2 tree -- all the distros are
+carrying it as a patch. So if you are grepping upstream you won't find
+it.
 
 Ian.
 
