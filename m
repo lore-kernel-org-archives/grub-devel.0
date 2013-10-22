@@ -1,60 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VYfim-00046V-3q
-	for mharc-grub-devel@gnu.org; Tue, 22 Oct 2013 13:26:20 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:52158)
+	id 1VYgd8-0000fZ-KN
+	for mharc-grub-devel@gnu.org; Tue, 22 Oct 2013 14:24:34 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:36863)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <richard.l.maliszewski@intel.com>) id 1VYfe3-00023U-HW
-	for grub-devel@gnu.org; Tue, 22 Oct 2013 13:21:32 -0400
+	(envelope-from <phcoder@gmail.com>) id 1VYgcx-0000do-Fz
+	for grub-devel@gnu.org; Tue, 22 Oct 2013 14:24:32 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <richard.l.maliszewski@intel.com>) id 1VYfdz-0007n3-2j
-	for grub-devel@gnu.org; Tue, 22 Oct 2013 13:21:27 -0400
-Received: from mga03.intel.com ([143.182.124.21]:59102)
+	(envelope-from <phcoder@gmail.com>) id 1VYgcp-00025M-28
+	for grub-devel@gnu.org; Tue, 22 Oct 2013 14:24:23 -0400
+Received: from mail-ee0-x22c.google.com ([2a00:1450:4013:c00::22c]:48044)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <richard.l.maliszewski@intel.com>) id 1VYfdy-0007mi-BG
-	for grub-devel@gnu.org; Tue, 22 Oct 2013 13:21:23 -0400
-Received: from azsmga001.ch.intel.com ([10.2.17.19])
-	by azsmga101.ch.intel.com with ESMTP; 22 Oct 2013 10:21:16 -0700
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="4.93,535,1378882800"; d="scan'208";a="378411515"
-Received: from fmsmsx104.amr.corp.intel.com ([10.19.9.35])
-	by azsmga001.ch.intel.com with ESMTP; 22 Oct 2013 10:21:15 -0700
-Received: from fmsmsx105.amr.corp.intel.com ([169.254.5.249]) by
-	FMSMSX104.amr.corp.intel.com ([169.254.4.240]) with mapi id
-	14.03.0123.003; Tue, 22 Oct 2013 10:21:15 -0700
-From: "Maliszewski, Richard L" <richard.l.maliszewski@intel.com>
-To: Daniel Kiper <daniel.kiper@oracle.com>
-Subject: Re: EFI and multiboot2 devlopment work for Xen
-Thread-Topic: EFI and multiboot2 devlopment work for Xen
-Thread-Index: AQHOzl01U2QqStCwI06ZIUY46NKV8Zn/osgAgABUwACAAPKqAIAAAVgAgAAD9ICAAAPwgIAAPmUAgAAQ2ICAAAvggIAAAgsAgAACuACAAAVUAIAABkaA//+N9YCAAHm2AP//kuoA
-Date: Tue, 22 Oct 2013 17:21:15 +0000
-Message-ID: <CE8C01A3.244A%richard.l.maliszewski@intel.com>
-In-Reply-To: <20131022165140.GL3626@debian70-amd64.local.net-space.pl>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-user-agent: Microsoft-MacOutlook/14.3.8.130913
-x-originating-ip: [10.252.138.123]
-Content-Type: text/plain; charset="iso-8859-7"
-Content-ID: <F9771C2F275A674F9DEB742EE49FCF05@intel.com>
-Content-Transfer-Encoding: quoted-printable
+	(envelope-from <phcoder@gmail.com>) id 1VYgco-000253-R9
+	for grub-devel@gnu.org; Tue, 22 Oct 2013 14:24:14 -0400
+Received: by mail-ee0-f44.google.com with SMTP id b47so4684265eek.31
+	for <grub-devel@gnu.org>; Tue, 22 Oct 2013 11:24:13 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type;
+	bh=g35wromCSLxB43A9h5o668duRzO5OHqiAc7UcXcYBC8=;
+	b=weehUcdLrQaYKOVV7CzejfbBf2ZiEE05c5ZbuLptPwKn2Xg8nzcSOjM9oqB78hO+cS
+	wK9Ym+c43TtGTT+NLjcUMZpgP2BynDYxESqy/JUphS89vnOZGnJzgq8CFe9DGJsaosz+
+	iFrrZNOvwG+4XNTkE/uaEnWiEyy+ifcR88NgKRlE0C0EwtLlRkEU/HGlp8AvKUsFfOai
+	OY0KPEvAYBudP5HY/r5rNUlkhQj8CNmQq3P589FTao9vU79WScW4A01/bsEiZEbLydA7
+	dQc7da8nNMGTqvTUvz9n+CzBnILkqlJB4N5JfeB97yz8fPOkVfYCZT3BSZZryEabpqqm
+	uG4g==
+X-Received: by 10.14.180.73 with SMTP id i49mr10052172eem.55.1382466253223;
+	Tue, 22 Oct 2013 11:24:13 -0700 (PDT)
+Received: from [192.168.1.16] (31-249.1-85.cust.bluewin.ch. [85.1.249.31])
+	by mx.google.com with ESMTPSA id i1sm59864005eeg.0.2013.10.22.11.24.12
+	for <grub-devel@gnu.org>
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Tue, 22 Oct 2013 11:24:12 -0700 (PDT)
+Message-ID: <5266C2CB.3000202@gmail.com>
+Date: Tue, 22 Oct 2013 20:24:11 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:17.0) Gecko/20131005 Icedove/17.0.9
 MIME-Version: 1.0
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 143.182.124.21
-X-Mailman-Approved-At: Tue, 22 Oct 2013 13:26:18 -0400
-Cc: Matthew Garrett <mjg59@srcf.ucam.org>, "keir@xen.org" <keir@xen.org>,
-	Ian Campbell <ian.campbell@citrix.com>,
-	The development of GNU GRUB <grub-devel@gnu.org>,
-	=?iso-8859-7?Q?Vladimir_=27=F6-coder/phcoder=27_Serbinenko?=
-	<phcoder@gmail.com>,
-	"stefano.stabellini@eu.citrix.com" <stefano.stabellini@eu.citrix.com>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"xen-devel@lists.xen.org" <xen-devel@lists.xen.org>,
-	Jan Beulich <JBeulich@suse.com>,
-	"ross.philipson@citrix.com" <ross.philipson@citrix.com>,
-	"boris.ostrovsky@oracle.com" <boris.ostrovsky@oracle.com>,
-	"Woodhouse, David" <david.woodhouse@intel.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Subject: Re: Experiments with git. Hold your commits for today
+References: <5266467F.2060508@gmail.com>
+In-Reply-To: <5266467F.2060508@gmail.com>
+X-Enigmail-Version: 1.5.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="----enig2BCFMAMJIKKCJRQWWWEPC"
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4013:c00::22c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -67,25 +61,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 22 Oct 2013 17:21:32 -0000
+X-List-Received-Date: Tue, 22 Oct 2013 18:24:32 -0000
 
-The latter.  The code I was looking at definitely has the linuxefi
-directive.  FWIW, if you install FC18/19 on an EFI system, the grub2
-config file uses the linuxefi and companion initrd directives for launch.
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+------enig2BCFMAMJIKKCJRQWWWEPC
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
---Richard
+On 22.10.2013 11:33, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
+> As was discussed previously, move to git is generally considered
+> positive with noone opposing it strongly. So I'll try to do the move.
+> 5405 is the latest currect revision. I back up the whole bzr repo
+> including personal branches. After this I'll attempt to do git.
+> Depending on results I'll either move forward or rollback.
+>=20
+GIT repo is up and running now it's main repo. You can commit your
+patches to it. Keep a copy of any patch you commit in case I have to
+reimport repository.
 
-On 10/22/13 9:51 AM, "Daniel Kiper" <daniel.kiper@oracle.com> wrote:
 
->On Tue, Oct 22, 2013 at 04:36:04PM +0000, Maliszewski, Richard L wrote:
->> I may be off-base, but when I was wading through the grub2 code earlier
->> this year, it looked to me like it was going to refuse to launch
->>anything
->> via MB1 or MB2 if the current state was a secure boot launch.
->
->Are you talking about upstream GRUB2 or GRUB2 with tons of distros
->patches including linuxefi one. If later one it could be the case.
->
->Daniel
+------enig2BCFMAMJIKKCJRQWWWEPC
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.15 (GNU/Linux)
+Comment: Using GnuPG with Icedove - http://www.enigmail.net/
+
+iF4EAREKAAYFAlJmwssACgkQNak7dOguQglkyQEAn1YOZdb+efDI9GCHlOehp4RO
+2tikbDxgmqAXbCH/n+gA/jEWgbdY0IRD0dMlsdiip5o3sH38E5fOyhcF5kCVggI/
+=5D+j
+-----END PGP SIGNATURE-----
+
+------enig2BCFMAMJIKKCJRQWWWEPC--
 
