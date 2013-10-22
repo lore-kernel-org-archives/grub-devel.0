@@ -1,51 +1,47 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VYYLs-0003IH-55
-	for mharc-grub-devel@gnu.org; Tue, 22 Oct 2013 05:34:12 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:59451)
+	id 1VYchj-0008O0-2t
+	for mharc-grub-devel@gnu.org; Tue, 22 Oct 2013 10:13:03 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:58226)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VYYLh-0003HF-HQ
-	for grub-devel@gnu.org; Tue, 22 Oct 2013 05:34:10 -0400
+	(envelope-from <Ian.Campbell@citrix.com>) id 1VYYEb-0001K5-43
+	for grub-devel@gnu.org; Tue, 22 Oct 2013 05:26:47 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VYYLZ-0000U4-55
-	for grub-devel@gnu.org; Tue, 22 Oct 2013 05:34:01 -0400
-Received: from mail-ee0-x234.google.com ([2a00:1450:4013:c00::234]:60469)
+	(envelope-from <Ian.Campbell@citrix.com>) id 1VYYEV-0007EC-5W
+	for grub-devel@gnu.org; Tue, 22 Oct 2013 05:26:41 -0400
+Received: from smtp02.citrix.com ([66.165.176.63]:27887)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VYYLY-0000TH-TL
-	for grub-devel@gnu.org; Tue, 22 Oct 2013 05:33:53 -0400
-Received: by mail-ee0-f52.google.com with SMTP id d51so1932023eek.25
-	for <grub-devel@gnu.org>; Tue, 22 Oct 2013 02:33:52 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject
-	:content-type; bh=3KyPpEfDK379ZX/Co4jWWW/P/l86lfutK1G4ZwPXLpQ=;
-	b=ifGssDHbVYAhyUW2rofiZY2/fHyQY7WGbQiCZh10JIJR+R4wM0iE3F7Hv0Q80FOdpL
-	Y7VpsF5XpI0Pj5DVIRVTiEOjPhxj+3jgdIwbI+iPQrG/+vdBZ1Q5yw+kHP9pHURG0gbO
-	r32HheyL+VbugkfBwGoCpqE9iUqbDs0QhgylWK70uOANbAclh8MxhQzWSBpjzDAPq7HQ
-	ZddHG/nSqe3r+70BIdQXntd8U4XRCPlnCGy66C8fGJE31JrtgzrCp1X75MDWcC2mpX/q
-	jNf41xo3IsqvR32ZfAab6PAtDwbDI5B/Eu1r1B11pWRJ+JZ4lBeRC6V9fkWHSWxynF85
-	QLqQ==
-X-Received: by 10.14.104.5 with SMTP id h5mr7576445eeg.58.1382434432087;
-	Tue, 22 Oct 2013 02:33:52 -0700 (PDT)
-Received: from [10.2.131.241] (public-docking-pat-cx-mapped-0018.ethz.ch.
-	[195.176.111.19]) by mx.google.com with ESMTPSA id
-	u46sm54521949eep.17.2013.10.22.02.33.51 for <grub-devel@gnu.org>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Tue, 22 Oct 2013 02:33:51 -0700 (PDT)
-Message-ID: <5266467F.2060508@gmail.com>
-Date: Tue, 22 Oct 2013 11:33:51 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20131005 Icedove/17.0.9
+	(envelope-from <Ian.Campbell@citrix.com>) id 1VYYEV-0007E0-0X
+	for grub-devel@gnu.org; Tue, 22 Oct 2013 05:26:35 -0400
+X-IronPort-AV: E=Sophos;i="4.93,547,1378857600"; d="scan'208";a="63266803"
+Received: from accessns.citrite.net (HELO FTLPEX01CL01.citrite.net)
+	([10.9.154.239])
+	by FTLPIPO02.CITRIX.COM with ESMTP; 22 Oct 2013 09:26:33 +0000
+Received: from [127.0.0.1] (10.80.16.47) by smtprelay.citrix.com
+	(10.13.107.78) with Microsoft SMTP Server id 14.2.342.4;
+	Tue, 22 Oct 2013 05:26:32 -0400
+Message-ID: <1382433990.1657.66.camel@hastur.hellion.org.uk>
+Subject: Re: EFI and multiboot2 devlopment work for Xen
+From: Ian Campbell <ian.campbell@citrix.com>
+To: Daniel Kiper <daniel.kiper@oracle.com>
+Date: Tue, 22 Oct 2013 10:26:30 +0100
+In-Reply-To: <20131021185758.GD3626@debian70-amd64.local.net-space.pl>
+References: <20131021125756.GA3626@debian70-amd64.local.net-space.pl>
+	<20131021135437.GD1283@fenchurch.internal.datastacks.com>
+	<20131021185758.GD3626@debian70-amd64.local.net-space.pl>
+Content-Type: text/plain; charset="UTF-8"
+X-Mailer: Evolution 3.4.4-4+b1 
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Subject: Experiments with git. Hold your commits for today
-X-Enigmail-Version: 1.5.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="----enig2KVMXSBEPEMFLPFVJLHEP"
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4013:c00::234
+Content-Transfer-Encoding: 7bit
+X-DLP: MIA1
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 66.165.176.63
+X-Mailman-Approved-At: Tue, 22 Oct 2013 10:13:01 -0400
+Cc: grub-devel@gnu.org, keir@xen.org, david.woodhouse@intel.com,
+	stefano.stabellini@eu.citrix.com, linux-kernel@vger.kernel.org,
+	ross.philipson@citrix.com, jbeulich@suse.com,
+	boris.ostrovsky@oracle.com, xen-devel@lists.xen.org,
+	richard.l.maliszewski@intel.com
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -58,33 +54,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 22 Oct 2013 09:34:10 -0000
+X-List-Received-Date: Tue, 22 Oct 2013 09:26:47 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
-------enig2KVMXSBEPEMFLPFVJLHEP
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+On Mon, 2013-10-21 at 20:57 +0200, Daniel Kiper wrote:
+> On Mon, Oct 21, 2013 at 09:54:38AM -0400, Peter Jones wrote:
+> > On Mon, Oct 21, 2013 at 02:57:56PM +0200, Daniel Kiper wrote:
+> > > Hi,
+> > >
+> > > During work on multiboot2 protocol support for Xen it was discovered
+> > > that memory map passed via relevant tag could not represent wide range
+> > > of memory types available on EFI platforms. Additionally, GRUB2
+> > > implementation calls ExitBootServices() on them just before jumping
+> > > into loaded image. In this situation loaded system could not clearly
+> > > identify reserved memory regions, EFI runtime services regions and others.
+> >
+> > I think you'll find that many distros are shipping patches to grub2 to
+> > add a "linuxefi" command that starts the kernel through its EFISTUB
+> > code.  You may want to look in to that.
+> 
+> I am referring to that patches in my initial email. However, I think that
+> we are not able to use them directly (correct me if I am wrong) because
+> Xen does not use Linux Boot protocol.
 
-As was discussed previously, move to git is generally considered
-positive with noone opposing it strongly. So I'll try to do the move.
-5405 is the latest currect revision. I back up the whole bzr repo
-including personal branches. After this I'll attempt to do git.
-Depending on results I'll either move forward or rollback.
+AIUI "efilinux" is somewhat badly named and does not use the Linux Boot
+Protocol (i.e. the (b)zImage stuff with real mode entry point) either.
+It actually loads and executes the kernel binary as a PE/COFF executable
+(the native UEFI binary executable format). xen.efi is a PE/COFF binary
+too and could equally well be launched by linuxefi in this way.
 
+Ian.
 
-------enig2KVMXSBEPEMFLPFVJLHEP
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.15 (GNU/Linux)
-Comment: Using GnuPG with Icedove - http://www.enigmail.net/
-
-iF4EAREKAAYFAlJmRn8ACgkQNak7dOguQgkoYgD/Ws0DBYp21fLXjglb2WCdntpK
-sqdJ1mvJMm1N3w8EwkQA/jMq06BeOnFKKBzUz0bKtO7okLp+rOKeKxHnOP5/FyQS
-=puYW
------END PGP SIGNATURE-----
-
-------enig2KVMXSBEPEMFLPFVJLHEP--
 
