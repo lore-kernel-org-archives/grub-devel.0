@@ -1,46 +1,28 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VYz6R-0004Du-TT
-	for mharc-grub-devel@gnu.org; Wed, 23 Oct 2013 10:08:03 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:56258)
+	id 1VZ14r-0006Rv-TC
+	for mharc-grub-devel@gnu.org; Wed, 23 Oct 2013 12:14:33 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:57272)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VYz6I-00045N-Fz
-	for grub-devel@gnu.org; Wed, 23 Oct 2013 10:08:02 -0400
+	(envelope-from <jbeulich@suse.com>) id 1VZ14l-0006K5-Jh
+	for grub-devel@gnu.org; Wed, 23 Oct 2013 12:14:32 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VYz65-00035U-Ar
-	for grub-devel@gnu.org; Wed, 23 Oct 2013 10:07:54 -0400
-Received: from mail-ea0-x232.google.com ([2a00:1450:4013:c01::232]:51097)
+	(envelope-from <jbeulich@suse.com>) id 1VZ14g-00022z-Cz
+	for grub-devel@gnu.org; Wed, 23 Oct 2013 12:14:27 -0400
+Received: from nat28.tlf.novell.com ([130.57.49.28]:41251)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VYz65-00035H-3v
-	for grub-devel@gnu.org; Wed, 23 Oct 2013 10:07:41 -0400
-Received: by mail-ea0-f178.google.com with SMTP id a15so460783eae.37
-	for <grub-devel@gnu.org>; Wed, 23 Oct 2013 07:07:40 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:cc:subject
-	:references:in-reply-to:content-type;
-	bh=9Rw0HhwP5/Y/j7mWx1Dd71MUW0PAHrlQ7YynmRlxNZI=;
-	b=U8nIs30opSOp3EcpXLY6TBz6xdJgqa3/KFzSucPFy3NTTdqKDY4bw2y9feZi82QmJh
-	hJ7UhAz/QzxhpOjJh3dlEBiZ/jTYOWoejkQTvzLZr2qN4/fqpZFRhJemTjBT7p9LDf9D
-	xmuaptcp1dXk6TWWCjEe0eWDzH7iPUOCL6aQfcrXpqX5Pl5O9BJlILxrMih5rkfRJFAN
-	/N11CjD5lrFDGdgywxOUR/OcbRA8K875FDkxX61yqMtYQpOMxAXMsuqU9QHhpnWCh0bQ
-	eMxS7i01ghzVzR7vi3FPnWPLwKAhwa4Pm5lf7RD+fCq94VKmaNcWfz2LgqEUGEdC4l+5
-	lSAw==
-X-Received: by 10.15.76.129 with SMTP id n1mr1959079eey.85.1382537260112;
-	Wed, 23 Oct 2013 07:07:40 -0700 (PDT)
-Received: from [192.168.1.16] (31-249.1-85.cust.bluewin.ch. [85.1.249.31])
-	by mx.google.com with ESMTPSA id
-	r48sm70530954eev.14.2013.10.23.07.07.38 for <multiple recipients>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Wed, 23 Oct 2013 07:07:39 -0700 (PDT)
-Message-ID: <5267D82A.3010307@gmail.com>
-Date: Wed, 23 Oct 2013 16:07:38 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20131005 Icedove/17.0.9
-MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
+	(envelope-from <jbeulich@suse.com>) id 1VZ14f-00022Q-V1
+	for grub-devel@gnu.org; Wed, 23 Oct 2013 12:14:22 -0400
+Received: from EMEA1-MTA by nat28.tlf.novell.com
+	with Novell_GroupWise; Wed, 23 Oct 2013 17:14:18 +0100
+Message-Id: <526803E902000078000A56D3@nat28.tlf.novell.com>
+X-Mailer: Novell GroupWise Internet Agent 12.0.2 
+Date: Wed, 23 Oct 2013 17:14:17 +0100
+From: "Jan Beulich" <jbeulich@suse.com>
+To: <ian.campbell@citrix.com>,<konrad.wilk@oracle.com>
 Subject: Re: [Xen-devel] EFI and multiboot2 devlopment work for Xen
-References: <5266620602000078000FCA48@nat28.tlf.novell.com>
+References: <20131021185758.GD3626@debian70-amd64.local.net-space.pl>
+	<1382433990.1657.66.camel@hastur.hellion.org.uk>
+	<5266620602000078000FCA48@nat28.tlf.novell.com>
 	<1382435127.1657.70.camel@hastur.hellion.org.uk>
 	<526668A502000078000FCA7B@nat28.tlf.novell.com>
 	<20131022134252.GA27302@phenom.dumpdata.com>
@@ -50,22 +32,18 @@ References: <5266620602000078000FCA48@nat28.tlf.novell.com>
 	<1382455358.18283.31.camel@hastur.hellion.org.uk>
 	<20131022162632.GB19189@phenom.dumpdata.com>
 	<1382517150.22417.21.camel@hastur.hellion.org.uk>
-	<20131023131348.GA23898@phenom.dumpdata.com>
-In-Reply-To: <20131023131348.GA23898@phenom.dumpdata.com>
-X-Enigmail-Version: 1.5.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="----enig2EGGLESAVBQLOBUFKDFAN"
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4013:c01::232
-Cc: Matthew Garrett <mjg59@srcf.ucam.org>, keir@xen.org,
-	david.woodhouse@intel.com, stefano.stabellini@eu.citrix.com,
-	Daniel Kiper <daniel.kiper@oracle.com>,
-	linux-kernel@vger.kernel.org, xen-devel@lists.xen.org,
-	Jan Beulich <JBeulich@suse.com>, ross.philipson@citrix.com,
-	richard.l.maliszewski@intel.com, boris.ostrovsky@oracle.com,
-	Ian Campbell <ian.campbell@citrix.com>
+In-Reply-To: <1382517150.22417.21.camel@hastur.hellion.org.uk>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x
+X-Received-From: 130.57.49.28
+Cc: grub-devel@gnu.org, keir@xen.org, david.woodhouse@intel.com,
+	stefano.stabellini@eu.citrix.com, daniel.kiper@oracle.com,
+	linux-kernel@vger.kernel.org, mjg59@srcf.ucam.org,
+	xen-devel@lists.xen.org, ross.philipson@citrix.com,
+	boris.ostrovsky@oracle.com, richard.l.maliszewski@intel.com
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -78,42 +56,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 23 Oct 2013 14:08:03 -0000
+X-List-Received-Date: Wed, 23 Oct 2013 16:14:32 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
-------enig2EGGLESAVBQLOBUFKDFAN
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+>>> Ian Campbell <ian.campbell@citrix.com> 10/23/13 10:32 AM >>>
+>The second (standard PE/COFF entry point) can be launched using the UEFI
+>chainloader call. AIUI this should work with xen.efi today. There are
+>some limitations however, firstly there is no way to pass additional
+>blobs and so the launched image must load e.g. dom0 and initrd itself,
+>which Linux does by processing the initrd=3D option in the command line
+>and using UEFI functionality to load the blobs from disk. Xen does by
+>reading its own config file and loading dom0 + initrd based on that. I
+>assume this means that chainload doesn't call ExitBootServices (anyone
+>can confirm?). Another limitation of this is that the UEFI functionality
+>to load stuff from disk can only read from FAT partitions.
 
-On 23.10.2013 15:13, Konrad Rzeszutek Wilk wrote:
->  - not make an ExitBootServices call - which it does right now in the S=
-olaris
->    GRUB2 case and in the Fedora GRUB2 case.
-What about having a special tag in multiboot2 file header "RKEBSIHE":
-"request to keep EFI boot services" and then bootloader will pass
-another (empty, other than header) info tag: "Beware of EFI"
->  - Do the signature verification (hand-waving which one - probably both=
-).
-Can someone throw me the link on the EFI signature specification? Can't
-really find it now.
->  - Pack the right bits in the multiboot2 structure.
-As soon as my patch is tested for compatibility with Solaris, I commit
-it. Tell me if you need sth else.
+Again that's only a pseudo limitation: Rather than implementing support
+for other file systems in GrUB, it should be implemented as EFI module.
+Then any subsequent EFI binary would benefit from this. (Obviously, as
+a half hearted intermediate solution, GrUB - which iiuc stays in memory
+after transferring control - could export its file system support to its
+descendants).
 
+> It's not
+>clear to me if this mechanism limits only the loading of additional
+>blobs from FAT or if that applies to the kernel image itself.
 
-------enig2EGGLESAVBQLOBUFKDFAN
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+Only the additional blobs would be affected.
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.15 (GNU/Linux)
-Comment: Using GnuPG with Icedove - http://www.enigmail.net/
+> The
+>kernel is PIC on entry so no relocations are actually needed. In theory
+>the Linux EFI stub could instead have included a NULL relocation table
+>but doesn't. (I expect Xen is in the same boat WRT relocations).
 
-iF4EAREKAAYFAlJn2CoACgkQNak7dOguQglb5QD+KtDa5y4T4bCajaI/IehayhQ3
-YeRPLrRXQpUCHH36N3AA/0NEXyP01ZoZd7Ez5aJx8MnooeomFHAVX16krDFgK2sw
-=CQ4C
------END PGP SIGNATURE-----
+No, Xen definitely needs its relocations processed.
 
-------enig2EGGLESAVBQLOBUFKDFAN--
+Jan
+
 
