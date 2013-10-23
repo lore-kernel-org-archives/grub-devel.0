@@ -1,60 +1,62 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VYtGC-0007in-AL
-	for mharc-grub-devel@gnu.org; Wed, 23 Oct 2013 03:53:44 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:58589)
+	id 1VYtoS-00057v-Aw
+	for mharc-grub-devel@gnu.org; Wed, 23 Oct 2013 04:29:08 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:40598)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1VYtG4-0007h2-K5
-	for grub-devel@gnu.org; Wed, 23 Oct 2013 03:53:43 -0400
+	(envelope-from <seth.goldberg@oracle.com>) id 1VYtoK-00057L-9t
+	for grub-devel@gnu.org; Wed, 23 Oct 2013 04:29:06 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1VYtFy-0004rD-0A
-	for grub-devel@gnu.org; Wed, 23 Oct 2013 03:53:36 -0400
-Received: from aserp1040.oracle.com ([141.146.126.69]:50803)
+	(envelope-from <seth.goldberg@oracle.com>) id 1VYtoE-0007Ep-Ah
+	for grub-devel@gnu.org; Wed, 23 Oct 2013 04:29:00 -0400
+Received: from userp1040.oracle.com ([156.151.31.81]:17463)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1VYtFx-0004r8-Pi
-	for grub-devel@gnu.org; Wed, 23 Oct 2013 03:53:29 -0400
-Received: from acsinet22.oracle.com (acsinet22.oracle.com [141.146.126.238])
-	by aserp1040.oracle.com (Sentrion-MTA-4.3.1/Sentrion-MTA-4.3.1) with
-	ESMTP id r9N7rOR0002513
+	(envelope-from <seth.goldberg@oracle.com>) id 1VYtoE-0007EZ-3Z
+	for grub-devel@gnu.org; Wed, 23 Oct 2013 04:28:54 -0400
+Received: from acsinet21.oracle.com (acsinet21.oracle.com [141.146.126.237])
+	by userp1040.oracle.com (Sentrion-MTA-4.3.1/Sentrion-MTA-4.3.1) with
+	ESMTP id r9N8SjB8010590
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
-	Wed, 23 Oct 2013 07:53:25 GMT
+	Wed, 23 Oct 2013 08:28:46 GMT
 Received: from aserz7022.oracle.com (aserz7022.oracle.com [141.146.126.231])
-	by acsinet22.oracle.com (8.14.4+Sun/8.14.4) with ESMTP id
-	r9N7rKki002770
+	by acsinet21.oracle.com (8.14.4+Sun/8.14.4) with ESMTP id
+	r9N8ShT7000012
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NO);
-	Wed, 23 Oct 2013 07:53:21 GMT
-Received: from abhmt109.oracle.com (abhmt109.oracle.com [141.146.116.61])
+	Wed, 23 Oct 2013 08:28:44 GMT
+Received: from abhmt117.oracle.com (abhmt117.oracle.com [141.146.116.69])
 	by aserz7022.oracle.com (8.14.4+Sun/8.14.4) with ESMTP id
-	r9N7rKj9002762; Wed, 23 Oct 2013 07:53:20 GMT
-Received: from debian70-amd64.local.net-space.pl (/89.174.63.77)
+	r9N8ShV1024602; Wed, 23 Oct 2013 08:28:43 GMT
+Received: from [192.168.2.7] (/24.5.177.108)
 	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Wed, 23 Oct 2013 00:53:20 -0700
-Date: Wed, 23 Oct 2013 09:53:14 +0200
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: "Maliszewski, Richard L" <richard.l.maliszewski@intel.com>
+	with ESMTP ; Wed, 23 Oct 2013 01:28:43 -0700
+References: <20131021125756.GA3626@debian70-amd64.local.net-space.pl>
+	<526599A8.9090501@gmail.com> <52663D54.2020800@gmail.com>
+	<20131023070528.GQ3626@debian70-amd64.local.net-space.pl>
+Mime-Version: 1.0 (1.0)
+In-Reply-To: <20131023070528.GQ3626@debian70-amd64.local.net-space.pl>
+Content-Type: text/plain;
+	charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <830D780E-6D6A-4398-B736-7E1D87C40EF7@oracle.com>
+X-Mailer: iPad Mail (11B511)
+From: Seth Goldberg <seth.goldberg@oracle.com>
 Subject: Re: EFI and multiboot2 devlopment work for Xen
-Message-ID: <20131023075314.GT3626@debian70-amd64.local.net-space.pl>
-References: <20131022165140.GL3626@debian70-amd64.local.net-space.pl>
-	<CE8C01A3.244A%richard.l.maliszewski@intel.com>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CE8C01A3.244A%richard.l.maliszewski@intel.com>
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-Source-IP: acsinet22.oracle.com [141.146.126.238]
+Date: Wed, 23 Oct 2013 01:28:40 -0700
+To: The development of GNU GRUB <grub-devel@gnu.org>
+X-Source-IP: acsinet21.oracle.com [141.146.126.237]
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 141.146.126.69
-Cc: Matthew Garrett <mjg59@srcf.ucam.org>, "keir@xen.org" <keir@xen.org>,
-	Ian Campbell <ian.campbell@citrix.com>,
-	The development of GNU GRUB <grub-devel@gnu.org>,
-	Vladimir =?utf-8?Q?'=CF=86-coder=2Fphcoder'?= Serbinenko
-	<phcoder@gmail.com>,
+X-Received-From: 156.151.31.81
+Cc: The development of GNU GRUB <grub-devel@gnu.org>,
+	"keir@xen.org" <keir@xen.org>,
+	"david.woodhouse@intel.com" <david.woodhouse@intel.com>,
 	"stefano.stabellini@eu.citrix.com" <stefano.stabellini@eu.citrix.com>,
+	=?utf-8?Q?Vladimir_'=CF=86-coder/phcoder'_Serbinenko?= <phcoder@gmail.com>,
 	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
 	"xen-devel@lists.xen.org" <xen-devel@lists.xen.org>,
-	Jan Beulich <JBeulich@suse.com>,
+	"jbeulich@suse.com" <jbeulich@suse.com>,
 	"ross.philipson@citrix.com" <ross.philipson@citrix.com>,
 	"boris.ostrovsky@oracle.com" <boris.ostrovsky@oracle.com>,
-	"Woodhouse, David" <david.woodhouse@intel.com>
+	"richard.l.maliszewski@intel.com" <richard.l.maliszewski@intel.com>,
+	"ian.campbell@citrix.com" <ian.campbell@citrix.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -67,32 +69,52 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 23 Oct 2013 07:53:43 -0000
+X-List-Received-Date: Wed, 23 Oct 2013 08:29:06 -0000
 
-On Tue, Oct 22, 2013 at 05:21:15PM +0000, Maliszewski, Richard L wrote:
-> The latter.  The code I was looking at definitely has the linuxefi
-> directive.  FWIW, if you install FC18/19 on an EFI system, the grub2
-> config file uses the linuxefi and companion initrd directives for launch.
->
-> --Richard
->
-> On 10/22/13 9:51 AM, "Daniel Kiper" <daniel.kiper@oracle.com> wrote:
->
-> >On Tue, Oct 22, 2013 at 04:36:04PM +0000, Maliszewski, Richard L wrote:
-> >> I may be off-base, but when I was wading through the grub2 code earlier
-> >> this year, it looked to me like it was going to refuse to launch
-> >>anything
-> >> via MB1 or MB2 if the current state was a secure boot launch.
-> >
-> >Are you talking about upstream GRUB2 or GRUB2 with tons of distros
-> >patches including linuxefi one. If later one it could be the case.
 
-I realized that in SB case GRUB2 with linuefi patches does not have
-a lot features (correct me if I am wrong). So you are able to just
-load Linux or something which supports Linux Boot protocol. It is
-not so flexible as it was designed. I think that it should be changed
-and support for others systems/hypervisors should be added without
-breaking SB support of course. GRUB2 upstream solution is preferred.
+> On Oct 23, 2013, at 12:05 AM, Daniel Kiper <daniel.kiper@oracle.com> wrote=
+:
+>=20
+>> On Tue, Oct 22, 2013 at 10:54:44AM +0200, Vladimir '=CF=86-coder/phcoder'=
+ Serbinenko wrote:
+>>> On 21.10.2013 23:16, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
+>>> Mail is big, I think I got your essential points but I didn't read it wh=
+ole.
+>>>> On 21.10.2013 14:57, Daniel Kiper wrote:
+>>>> Hi,
+>>>>=20
+>>>> During work on multiboot2 protocol support for Xen it was discovered
+>>>> that memory map passed via relevant tag could not represent wide range
+>>>> of memory types available on EFI platforms. Additionally, GRUB2
+>>>> implementation calls ExitBootServices() on them just before jumping
+>>>> into loaded image. In this situation loaded system could not clearly
+>>>> identify reserved memory regions, EFI runtime services regions and othe=
+rs.
+>>> Will a multiboot2 tag with whole EFI memory map solve your problem?
+>> I added such a tag in documentation and wrote a patch for it (attached).
+>=20
+> Thanks. Could you send me a pointer to current multiboot2 protocol docs?
+>=20
+>> Awaiting for someone to test it to commit
+>=20
+> On first sight it looks quite nice. However, as I know Solaris guys
+> prepared similar solution. I am not sure it was discussed with GRUB2
+> guys. However, I think that it is worth coordinating both works and
+> do not break existing solution if it is possible.
+>=20
+> I will try to get more details about Solaris implementation.
 
-Daniel
+  It's compatible.  Vladimir based this change on the changes we made; we ju=
+st need to test to verify.
+
+  --S
+
+
+>=20
+> Daniel
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
