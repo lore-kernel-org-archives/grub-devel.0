@@ -1,55 +1,62 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VYts9-0005cy-VG
-	for mharc-grub-devel@gnu.org; Wed, 23 Oct 2013 04:32:57 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:41361)
+	id 1VYu45-0001IX-Uh
+	for mharc-grub-devel@gnu.org; Wed, 23 Oct 2013 04:45:17 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:43719)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <Ian.Campbell@citrix.com>) id 1VYts1-0005cN-UM
-	for grub-devel@gnu.org; Wed, 23 Oct 2013 04:32:55 -0400
+	(envelope-from <phcoder@gmail.com>) id 1VYu3w-00017t-Eo
+	for grub-devel@gnu.org; Wed, 23 Oct 2013 04:45:16 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <Ian.Campbell@citrix.com>) id 1VYtrv-00005K-Ug
-	for grub-devel@gnu.org; Wed, 23 Oct 2013 04:32:49 -0400
-Received: from smtp02.citrix.com ([66.165.176.63]:28348)
+	(envelope-from <phcoder@gmail.com>) id 1VYu3n-0003V7-UC
+	for grub-devel@gnu.org; Wed, 23 Oct 2013 04:45:08 -0400
+Received: from mail-ee0-x22b.google.com ([2a00:1450:4013:c00::22b]:40376)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <Ian.Campbell@citrix.com>) id 1VYtrv-00005E-Ht
-	for grub-devel@gnu.org; Wed, 23 Oct 2013 04:32:43 -0400
-X-IronPort-AV: E=Sophos;i="4.93,553,1378857600"; d="scan'208";a="63712819"
-Received: from accessns.citrite.net (HELO FTLPEX01CL03.citrite.net)
-	([10.9.154.239])
-	by FTLPIPO02.CITRIX.COM with ESMTP; 23 Oct 2013 08:32:34 +0000
-Received: from [127.0.0.1] (10.80.16.47) by smtprelay.citrix.com
-	(10.13.107.80) with Microsoft SMTP Server id 14.2.342.4;
-	Wed, 23 Oct 2013 04:32:33 -0400
-Message-ID: <1382517150.22417.21.camel@hastur.hellion.org.uk>
-Subject: Re: [Xen-devel] EFI and multiboot2 devlopment work for Xen
-From: Ian Campbell <ian.campbell@citrix.com>
-To: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
-Date: Wed, 23 Oct 2013 09:32:30 +0100
-In-Reply-To: <20131022162632.GB19189@phenom.dumpdata.com>
-References: <20131021185758.GD3626@debian70-amd64.local.net-space.pl>
-	<1382433990.1657.66.camel@hastur.hellion.org.uk>
-	<5266620602000078000FCA48@nat28.tlf.novell.com>
-	<1382435127.1657.70.camel@hastur.hellion.org.uk>
-	<526668A502000078000FCA7B@nat28.tlf.novell.com>
-	<20131022134252.GA27302@phenom.dumpdata.com>
-	<1382449985.18283.12.camel@hastur.hellion.org.uk>
-	<20131022140947.GA17829@phenom.dumpdata.com>
-	<1382451868.18283.21.camel@hastur.hellion.org.uk>
-	<1382455358.18283.31.camel@hastur.hellion.org.uk>
-	<20131022162632.GB19189@phenom.dumpdata.com>
-Content-Type: text/plain; charset="UTF-8"
-X-Mailer: Evolution 3.4.4-4+b1 
+	(envelope-from <phcoder@gmail.com>) id 1VYu3n-0003V1-Mh
+	for grub-devel@gnu.org; Wed, 23 Oct 2013 04:44:59 -0400
+Received: by mail-ee0-f43.google.com with SMTP id e52so269669eek.2
+	for <grub-devel@gnu.org>; Wed, 23 Oct 2013 01:44:58 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=message-id:date:from:user-agent:mime-version:to:cc:subject
+	:references:in-reply-to:content-type;
+	bh=BsQPyqHm8ngy1XtGJ/giiZR8SlWx8+2BH9WNPliY3sM=;
+	b=sIk6niT+fFa1vhIjzRww17Tvtih6Zhgi8UwOhi6AdcoOB7Ny8Pu6/TWzSTtwpymv5g
+	W4xNd0Zoli8BvGGQztcbIhcKdEEw2pmdVsrx3mkT7d/NBQE4uTSLEIDSwyL6vmZiZTN8
+	dWHO3Oc2K+znMZZh+e9hxV8LgVqcrhQiwZlBSwefzH+d6vsWxPznaN7IQrwt6tLg5QoG
+	M++GcqoyHeBiCA3hPKinWpTRM7DcUgKf+3X5cbuUGZqrKf8+PzFn3p/26RsNrxUlNcKt
+	7vtLYMMMTfOojkLGNNP2uqEfQuTmlpKWTLsBq5novcmQpbPO/Y2oEjRfrRUcET/UQxUj
+	zeIg==
+X-Received: by 10.14.216.136 with SMTP id g8mr457267eep.61.1382517898845;
+	Wed, 23 Oct 2013 01:44:58 -0700 (PDT)
+Received: from [192.168.1.16] (31-249.1-85.cust.bluewin.ch. [85.1.249.31])
+	by mx.google.com with ESMTPSA id d7sm2870824eem.8.2013.10.23.01.44.57
+	for <multiple recipients>
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Wed, 23 Oct 2013 01:44:58 -0700 (PDT)
+Message-ID: <52678C88.3020504@gmail.com>
+Date: Wed, 23 Oct 2013 10:44:56 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:17.0) Gecko/20131005 Icedove/17.0.9
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-X-DLP: MIA2
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 66.165.176.63
-Cc: grub-devel@gnu.org, keir@xen.org, david.woodhouse@intel.com,
-	stefano.stabellini@eu.citrix.com, Daniel Kiper <daniel.kiper@oracle.com>,
-	linux-kernel@vger.kernel.org,
-	Matthew Garrett <mjg59@srcf.ucam.org>, xen-devel@lists.xen.org,
-	Jan Beulich <JBeulich@suse.com>, ross.philipson@citrix.com,
-	richard.l.maliszewski@intel.com, boris.ostrovsky@oracle.com
+To: Daniel Kiper <daniel.kiper@oracle.com>
+Subject: Re: EFI and multiboot2 devlopment work for Xen
+References: <20131021125756.GA3626@debian70-amd64.local.net-space.pl>
+	<526599A8.9090501@gmail.com>
+	<20131023074334.GS3626@debian70-amd64.local.net-space.pl>
+In-Reply-To: <20131023074334.GS3626@debian70-amd64.local.net-space.pl>
+X-Enigmail-Version: 1.5.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="----enig2UOALIXUABTLUDUWARLFD"
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4013:c00::22b
+Cc: The development of GNU GRUB <grub-devel@gnu.org>, keir@xen.org,
+	david.woodhouse@intel.com, stefano.stabellini@eu.citrix.com,
+	linux-kernel@vger.kernel.org, ross.philipson@citrix.com,
+	jbeulich@suse.com, boris.ostrovsky@oracle.com,
+	xen-devel@lists.xen.org, richard.l.maliszewski@intel.com,
+	ian.campbell@citrix.com
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,83 +69,74 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 23 Oct 2013 08:32:56 -0000
+X-List-Received-Date: Wed, 23 Oct 2013 08:45:17 -0000
 
-On Tue, 2013-10-22 at 12:26 -0400, Konrad Rzeszutek Wilk wrote:
-> It can (at least in Linux). There are two entry points in the Linux kernel
-> and - one when it is launched from 'linuxefi' (See efi_stub_entry in 
-> arch/x86/boot/compressed/head_64.S), the other when it is launched
-> from an EFI shell - see efi_pe_entry in arch/x86/boot/compressed/head_64.S.
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+------enig2UOALIXUABTLUDUWARLFD
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+On 23.10.2013 09:43, Daniel Kiper wrote:
+> On Mon, Oct 21, 2013 at 11:16:24PM +0200, Vladimir '=CF=86-coder/phcode=
+r' Serbinenko wrote:
+>> Mail is big, I think I got your essential points but I didn't read it =
+whole.
+>> On 21.10.2013 14:57, Daniel Kiper wrote:
+>>> Hi,
+>>>
+>>> During work on multiboot2 protocol support for Xen it was discovered
+>>> that memory map passed via relevant tag could not represent wide rang=
+e
+>>> of memory types available on EFI platforms. Additionally, GRUB2
+>>> implementation calls ExitBootServices() on them just before jumping
+>>> into loaded image. In this situation loaded system could not clearly
+>>> identify reserved memory regions, EFI runtime services regions and ot=
+hers.
+>>>
+>> Will a multiboot2 tag with whole EFI memory map solve your problem?
+>>> Additionally, it should be mentioned that there is no possibility or =
+it could
+>>> be very difficult to implement secure boot on EFI platforms using GRU=
+B2 as boot
+>>> loader because, as it was mentioned earlier, it calls ExitBootService=
+s().
+>>>
+>> GRUB has generic support for signing kernels/modules/whatsoever using
+>> GnuPG signatures. You'd just have to ship xen.sig and kernel.sig. This=
+
+>> method doesn't have any controversy associated with EFI stuff but at
+>> this particular case does exactly the same thing: verify signature.
+>> multiboot2 is mainly memory structure specification so probably how th=
+e
+>> files are checked is outside of its scope. But it's possible to add
+>> specification on how to embed signatures in kernel.
+>=20
+> I think that EFI signatures should be supported because they are quite
+> common right now. However, I think that it is also worth to support
+> GnuPG signatures. This way anybody will be able to choose good solution=
+
+> for a given case.
+>=20
+Agreed.
+
+> Daniel
+>=20
 
 
-Yes, it seems I was confused and spreading misinformation. Sorry!
 
-Matthew explained this stuff to me yesterday, let me see if I can
-regurgitate it. Hopefully Matthew can crrect the inevitable mistakes...
+------enig2UOALIXUABTLUDUWARLFD
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
-A kernel binary built with EFI stub support has three entry points:
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.15 (GNU/Linux)
+Comment: Using GnuPG with Icedove - http://www.enigmail.net/
 
-      * The traditional real mode "zImage" entry point
-      * The standard PE/COFF entry point
-      * A "Linux EFI" PE/COFF entry point
+iF4EAREKAAYFAlJnjIgACgkQNak7dOguQgkqjAD+KXCOHoE/gTculbdG4pqsK3cf
+kf2FiGB2O3m9FR/7M9wA/0VOKSoi7JEVY8qoG1RPVsG5ZyhCzqmxorlL6iy5SEeC
+=PvIW
+-----END PGP SIGNATURE-----
 
-I think we can safely ignore the first of these for the purposes of this
-conversation. I'm also going to ignore SB initially and cover it
-separately at the end.
-
-The second (standard PE/COFF entry point) can be launched using the UEFI
-chainloader call. AIUI this should work with xen.efi today. There are
-some limitations however, firstly there is no way to pass additional
-blobs and so the launched image must load e.g. dom0 and initrd itself,
-which Linux does by processing the initrd= option in the command line
-and using UEFI functionality to load the blobs from disk. Xen does by
-reading its own config file and loading dom0 + initrd based on that. I
-assume this means that chainload doesn't call ExitBootServices (anyone
-can confirm?). Another limitation of this is that the UEFI functionality
-to load stuff from disk can only read from FAT partitions.  It's not
-clear to me if this mechanism limits only the loading of additional
-blobs from FAT or if that applies to the kernel image itself. In reality
-the blob and the kernel are usually stored in the same directory anyhow.
-
-Is there a second method which can load standard PE/COFF images i.e.
-some sort of "boot a kernel" method which calls ExitBootServices etc?
-Even if this exists I don't think we can/want to use it.
-
-The third ("Linux EFI" PE/COFF entry) is launched with the "efilinux"
-patch to grub. This does not call ExitBootServices and also passes an
-additional struct to the kernel which contains mostly (exactly? == is
-the same struct) the same stuff as the traditional 16-bit entry point
-would construct and pass to the 32-bit kernel. The EFI stub can also use
-UEFI calls to get most (all?) of the same info. There was some related
-madness about how the framebuffer is detected. Unlike the chainload
-mechanism efilinux does not expect or provide PE/COFF relocation. The
-kernel is PIC on entry so no relocations are actually needed. In theory
-the Linux EFI stub could instead have included a NULL relocation table
-but doesn't. (I expect Xen is in the same boat WRT relocations). I think
-this method also provides a mechanism to provide a blob (AKA the initrd)
-to the kernel, which means it can be loaded from any filesystem which
-grub understands (not just FAT). There is only one which is a not
-sufficient for Xen.
-
-From a SB point of view the major difference between chainload and
-linuxefi is that chainload can only validate signatures against the UEFI
-"core" key db (maintained by UEFI) while linuxefi can also use keys from
-MOK db ("Machine Operator Key", which is a second DB provided and
-maintained by "shim"). Michael was saying elsewhere in this thread that
-SuSE at least have a patch which allow the chainload mechanism to use
-MOK as well.
-
-I hope that is an accurate braindump of what Matthew explained to me
-yesterday, mistakes are naturally all mine ;-)
-
-Am I correct that xen.efi today can be loaded from grub today using the
-chainload command? Whereupon it will parse the xen.cfg and load the dom0
-kernel and load things from FAT etc and everything just works. IOW
-        UEFI -> chainload(Xen)
-and
-        UEFI -> chainload(grub) -> chainload(Xen)
-work equivalently from the POV of Xen?
-
-Ian.
-
+------enig2UOALIXUABTLUDUWARLFD--
 
