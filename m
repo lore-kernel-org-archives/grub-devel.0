@@ -1,54 +1,45 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VZ9OS-0004KH-W9
-	for mharc-grub-devel@gnu.org; Wed, 23 Oct 2013 21:07:21 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:52490)
+	id 1VZ9tJ-00017Y-Rd
+	for mharc-grub-devel@gnu.org; Wed, 23 Oct 2013 21:39:13 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:56276)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VZ9OJ-0004JO-A4
-	for grub-devel@gnu.org; Wed, 23 Oct 2013 21:07:19 -0400
+	(envelope-from <lists@colorremedies.com>) id 1VZ9tB-00017P-8f
+	for grub-devel@gnu.org; Wed, 23 Oct 2013 21:39:12 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VZ9OA-0003jq-TG
-	for grub-devel@gnu.org; Wed, 23 Oct 2013 21:07:11 -0400
-Received: from mail-ee0-x230.google.com ([2a00:1450:4013:c00::230]:55975)
+	(envelope-from <lists@colorremedies.com>) id 1VZ9t3-0003RQ-Qf
+	for grub-devel@gnu.org; Wed, 23 Oct 2013 21:39:05 -0400
+Received: from [50.115.112.57] (port=24890 helo=slmp-550-94.slc.westdc.net)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VZ9OA-0003ji-Kt
-	for grub-devel@gnu.org; Wed, 23 Oct 2013 21:07:02 -0400
-Received: by mail-ee0-f48.google.com with SMTP id e50so742672eek.7
-	for <grub-devel@gnu.org>; Wed, 23 Oct 2013 18:07:01 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=fV2VlVRU1ZbVwcEr3cE9tzIvFI81BF/AnSe8KY32ock=;
-	b=CXOOszl2xkcK43kpkkOzjcltgr/jpTMHbtPu7L+vnOCkLZQ/AegQ4xEBCh6J0QxuFW
-	aQbf+Y/KdObvmqqfpGFx2UTKrfCAUapV/1T3bw88u6JG8AytQNWL7fQApElZyYJfr30z
-	MWwmnBVQGdmuoAJpXCUtSeq9Py0tEYJRx2ZoI3X2ejZOJdEKLTrwLGVrHDspxm2T2Epb
-	C6v24aLfL39RGsi+oHSPdMREpXDjH106VMWJl3uW3TRSy+aGebmx/MudSweV27nPeN4N
-	acqkEO8yFaLYw6MMmQeLRMeJSzJhCQ3/MVGSL1y4o6pqVkArWjYKzVvU5l5bO4RF2YUm
-	OcNw==
-X-Received: by 10.15.53.132 with SMTP id r4mr107196eew.5.1382576821374;
-	Wed, 23 Oct 2013 18:07:01 -0700 (PDT)
-Received: from [192.168.1.16] (31-249.1-85.cust.bluewin.ch. [85.1.249.31])
-	by mx.google.com with ESMTPSA id m54sm76771161eex.2.2013.10.23.18.07.00
-	for <grub-devel@gnu.org>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Wed, 23 Oct 2013 18:07:00 -0700 (PDT)
-Message-ID: <526872B4.4080903@gmail.com>
-Date: Thu, 24 Oct 2013 03:07:00 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20131005 Icedove/17.0.9
-MIME-Version: 1.0
-To: grub-devel@gnu.org
-Subject: Re: Grub PARTUUID vs UUID
-References: <52686BB2.2030004@gmail.com>
-In-Reply-To: <52686BB2.2030004@gmail.com>
-X-Enigmail-Version: 1.5.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="----enig2OFDIWMMNQFPPBUPCISOU"
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4013:c00::230
+	(envelope-from <lists@colorremedies.com>) id 1VZ9t3-0003R5-Ii
+	for grub-devel@gnu.org; Wed, 23 Oct 2013 21:38:57 -0400
+Received: from c-67-165-243-162.hsd1.co.comcast.net ([67.165.243.162]:60814
+	helo=[192.168.1.126])
+	by slmp-550-94.slc.westdc.net with esmtpsa (TLSv1:AES128-SHA:128)
+	(Exim 4.80.1) (envelope-from <lists@colorremedies.com>)
+	id 1VZ9t0-001C7D-IX
+	for grub-devel@gnu.org; Wed, 23 Oct 2013 19:38:54 -0600
+From: Chris Murphy <lists@colorremedies.com>
+Content-Type: multipart/alternative;
+	boundary="Apple-Mail=_F05CDBCE-722A-4DDF-81E7-E6DBB8A7A6BC"
+Subject: grub mishandles corrupt/missing primary GPT
+Message-Id: <9DB3EF6D-6E26-4A9F-BB2D-07CCEF378D7A@colorremedies.com>
+Date: Wed, 23 Oct 2013 19:38:52 -0600
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Mime-Version: 1.0 (Mac OS X Mail 6.6 \(1510\))
+X-Mailer: Apple Mail (2.1510)
+X-AntiAbuse: This header was added to track abuse,
+	please include it with any abuse report
+X-AntiAbuse: Primary Hostname - slmp-550-94.slc.westdc.net
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - colorremedies.com
+X-Get-Message-Sender-Via: slmp-550-94.slc.westdc.net: authenticated_id:
+	whatever@colorremedies.com
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 50.115.112.57
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,78 +52,57 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 24 Oct 2013 01:07:19 -0000
+X-List-Received-Date: Thu, 24 Oct 2013 01:39:12 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
-------enig2OFDIWMMNQFPPBUPCISOU
-Content-Type: text/plain; charset=UTF-8
+
+--Apple-Mail=_F05CDBCE-722A-4DDF-81E7-E6DBB8A7A6BC
 Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain;
+	charset=us-ascii
 
-On 24.10.2013 02:37, FireIcer wrote:
-> Hey
->=20
-> I am looking at the impact in general with changing the grub-mkconfig
-> scan not to pickup and update the grub.cfg with the UUID code but the
-> PARTUUID code instead.
->=20
-> At present the situation forces the user to enable a working initramfs
-> to work around grub2.
->=20
-> Why is this a problem? well because initramfs can be used to decorate
-> ones boot display and many other things other than it's intended use.
-> This means that UUID as a parameter in the grub.cfg wont work. I
-> understand that Windows partitions use a shortened UUID only, so
-> compatibility needs to be able to differentiate between the two types.
-> UUID for windows partitions and PARTUUID for other GPT partitions.
->=20
-> I cant understand why UUID's were used rather than PARTUUID's. If the
-> code was modified to use PARTUUID's instead, what would be the impact
-> on compatibility on a large scale.
->=20
-Please do not confuse how GRUB finds disks itself and what is passed as
-root=3D parameter. Those are separate discussions and second one touches
-exclusively grub-mkconfig.
-> If people enable the option in Grub to use PARTUUID's then surely they
-> would know to setup GPT disks. I feel it should be encouraged to
-> remove the MBR tables as it is old and useless not to mention tied in
-> to microsoft products.
-Completely wrong. MBR partition table does not imply any microsoft
-product. It's used for very different disks in different systems, some
-of them never had windows at all.
-Also this is wrong to say that there is no partition ID in MBR. There is
-MBRID which is concatenated with partition offset to give the ID.
-> Now we have an Intel contribution "GPT" which
-> works much better is it not right that we encourage the use of GPT
-> over MBR?
->=20
-Intel is very low on my esteem with all the crapware which got out of it
-recently.
+https://bugzilla.redhat.com/show_bug.cgi?id=3D1022743
 
-> The point of this post is to raise alarm to the fact UUID's wont work
-> without initramfs or initrd as so to read the UUID but the kernel can
-> read PARTUUID without the use of initrd. Would that not be far better
-> to not rely on init ram filesystem?
->=20
-This sounds like Linux limitation, doesn't it?
-> A option/switch parameter when using mkconfig to output the cfg file
-> maybe?
->=20
-I don't see any patch attached.
+Gist is, starting with a disk with valid PMBR, primary GPT, and backup =
+GPT, if I zero LBA 2, I can no longer boot from the disk. I get a grub =
+rescue prompt.
 
+Instead, if I merely corrupt a portion of the first partitiontypeguid to =
+mimic corruption, I can still boot, whereas this primary GPT fails =
+checksums with both gdisk and parted.=20
 
-------enig2OFDIWMMNQFPPBUPCISOU
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+This tells me that GRUB isn't checking for the validity of the primary =
+GPT. And GRUB doesn't ever use the backup GPT.
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.15 (GNU/Linux)
-Comment: Using GnuPG with Icedove - http://www.enigmail.net/
+Expected behavior is GRUB should check if the MBR is a PMBR (1st and =
+only entry is type 0xEE) and if not then consider the disk MBR. If it is =
+PMBR, check validity of the primary GPT header+table, if valid use it. =
+If invalid, check validity of backup GPT header+table, if valid use it. =
+If invalid, fail.
 
-iF4EAREKAAYFAlJocrQACgkQNak7dOguQgk0hAD+OWtdNFYJnVGeHsWxt91GWhAx
-p/4h95kCVo4MOvLmK+ABAMM4x9c5bikd8w6sghXkXta4wFIGQlFmEcc0/Vs0YMQm
-=Zblk
------END PGP SIGNATURE-----
+Chris Murphy=
 
-------enig2OFDIWMMNQFPPBUPCISOU--
+--Apple-Mail=_F05CDBCE-722A-4DDF-81E7-E6DBB8A7A6BC
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html;
+	charset=us-ascii
+
+<html><body style=3D"word-wrap: break-word; -webkit-nbsp-mode: space; =
+-webkit-line-break: after-white-space; "><a =
+href=3D"https://bugzilla.redhat.com/show_bug.cgi?id=3D1022743">https://bug=
+zilla.redhat.com/show_bug.cgi?id=3D1022743</a><div><br></div><div>Gist =
+is, starting with a disk with valid PMBR, primary GPT, and backup GPT, =
+if I zero LBA 2, I can no longer boot from the disk. I get a grub rescue =
+prompt.</div><div><br></div><div>Instead, if I merely corrupt a portion =
+of the first partitiontypeguid to mimic corruption, I can still boot, =
+whereas this primary GPT fails checksums with both gdisk and =
+parted.&nbsp;</div><div><br></div><div>This tells me that GRUB isn't =
+checking for the validity of the primary GPT. And GRUB doesn't ever use =
+the backup GPT.</div><div><br></div><div>Expected behavior is GRUB =
+should check if the MBR is a PMBR (1st and only entry is type 0xEE) and =
+if not then consider the disk MBR. If it is PMBR, check validity of the =
+primary GPT header+table, if valid use it. If invalid, check validity of =
+backup GPT header+table, if valid use it. If invalid, =
+fail.</div><div><br></div><div>Chris Murphy</div></body></html>=
+
+--Apple-Mail=_F05CDBCE-722A-4DDF-81E7-E6DBB8A7A6BC--
 
