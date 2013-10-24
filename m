@@ -1,50 +1,45 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VZPUB-0002le-Hs
-	for mharc-grub-devel@gnu.org; Thu, 24 Oct 2013 14:18:19 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:58217)
+	id 1VZPdk-0005VJ-SN
+	for mharc-grub-devel@gnu.org; Thu, 24 Oct 2013 14:28:12 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:60546)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lists@colorremedies.com>) id 1VZPU4-0002kS-Hz
-	for grub-devel@gnu.org; Thu, 24 Oct 2013 14:18:18 -0400
+	(envelope-from <roger.cruz@citrix.com>) id 1VZPdd-0005V5-PY
+	for grub-devel@gnu.org; Thu, 24 Oct 2013 14:28:11 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <lists@colorremedies.com>) id 1VZPTy-0004Z8-2B
-	for grub-devel@gnu.org; Thu, 24 Oct 2013 14:18:12 -0400
-Received: from [50.115.112.57] (port=48022 helo=slmp-550-94.slc.westdc.net)
+	(envelope-from <roger.cruz@citrix.com>) id 1VZPdX-0001Gd-Q1
+	for grub-devel@gnu.org; Thu, 24 Oct 2013 14:28:05 -0400
+Received: from smtp02.citrix.com ([66.165.176.63]:60408)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lists@colorremedies.com>) id 1VZPTx-0004Xr-Pk
-	for grub-devel@gnu.org; Thu, 24 Oct 2013 14:18:06 -0400
-Received: from c-67-165-243-162.hsd1.co.comcast.net ([67.165.243.162]:56844
-	helo=[192.168.1.126])
-	by slmp-550-94.slc.westdc.net with esmtpsa (TLSv1:AES128-SHA:128)
-	(Exim 4.80.1) (envelope-from <lists@colorremedies.com>)
-	id 1VZPTr-003FST-Pi
-	for grub-devel@gnu.org; Thu, 24 Oct 2013 12:18:00 -0600
-Content-Type: text/plain; charset=us-ascii
-Mime-Version: 1.0 (Mac OS X Mail 6.6 \(1510\))
-Subject: Re: grub mishandles corrupt/missing primary GPT
-From: Chris Murphy <lists@colorremedies.com>
-In-Reply-To: <20131024133902.GS13097@csclub.uwaterloo.ca>
-Date: Thu, 24 Oct 2013 12:17:56 -0600
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <01317010-522C-4C11-9105-0D536426EE36@colorremedies.com>
-References: <9DB3EF6D-6E26-4A9F-BB2D-07CCEF378D7A@colorremedies.com>
-	<52687CC7.4010605@gmail.com>
-	<6400C778-E3A3-42FD-ABF7-E15DF635FC40@colorremedies.com>
-	<20131024133902.GS13097@csclub.uwaterloo.ca>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-X-Mailer: Apple Mail (2.1510)
-X-AntiAbuse: This header was added to track abuse,
-	please include it with any abuse report
-X-AntiAbuse: Primary Hostname - slmp-550-94.slc.westdc.net
-X-AntiAbuse: Original Domain - gnu.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - colorremedies.com
-X-Get-Message-Sender-Via: slmp-550-94.slc.westdc.net: authenticated_id:
-	whatever@colorremedies.com
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 50.115.112.57
+	(envelope-from <roger.cruz@citrix.com>) id 1VZPdX-0001Ft-J9
+	for grub-devel@gnu.org; Thu, 24 Oct 2013 14:27:59 -0400
+X-IronPort-AV: E=Sophos;i="4.93,564,1378857600"; d="scan'208,217";a="64437935"
+Received: from accessns.citrite.net (HELO FTLPEX01CL03.citrite.net)
+	([10.9.154.239])
+	by FTLPIPO02.CITRIX.COM with ESMTP; 24 Oct 2013 18:27:57 +0000
+Received: from FTLPEX01CL01.citrite.net ([169.254.4.247]) by
+	FTLPEX01CL03.citrite.net ([169.254.1.153]) with mapi id 14.02.0342.004;
+	Thu, 24 Oct 2013 14:27:57 -0400
+From: Roger Cruz <roger.cruz@citrix.com>
+To: "grub-devel@gnu.org" <grub-devel@gnu.org>
+Subject: Windows 7 won't boot properly IF keyboard input is made during grub
+	boot timeout
+Thread-Topic: Windows 7 won't boot properly IF keyboard input is made during
+	grub boot timeout
+Thread-Index: Ac7Q5VyCsr9hDcnZQXGmjqXLIuUvQQ==
+Date: Thu, 24 Oct 2013 18:27:56 +0000
+Message-ID: <4BB4E7FB3D5D7B498824D5E3C1D305651B2234@FTLPEX01CL01.citrite.net>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+x-originating-ip: [10.204.248.160]
+Content-Type: multipart/alternative;
+	boundary="_000_4BB4E7FB3D5D7B498824D5E3C1D305651B2234FTLPEX01CL01citri_"
+MIME-Version: 1.0
+X-DLP: MIA1
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 66.165.176.63
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -57,86 +52,119 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 24 Oct 2013 18:18:18 -0000
+X-List-Received-Date: Thu, 24 Oct 2013 18:28:11 -0000
+
+--_000_4BB4E7FB3D5D7B498824D5E3C1D305651B2234FTLPEX01CL01citri_
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 
 
-On Oct 24, 2013, at 7:39 AM, "Lennart Sorensen" =
-<lsorense@csclub.uwaterloo.ca> wrote:
+I'm seeing a funny behavior which I think is caused by GRUB leaving the HW =
+in some state that Windows is not expecting.  Here is the scenario.
 
-> On Wed, Oct 23, 2013 at 09:07:21PM -0600, Chris Murphy wrote:
->> While technically a violation of the UEFI spec, I think this can be =
-worked around by considering the disk GPT if the first entry in the MBR =
-is type 0xEE. I don't know of a hybrid MBR implementation where an entry =
-other than the first is 0xEE.=20
->=20
-> Well everyone other than Microsoft seems to understand how useful =
-support
-> for hybrid setups can be and hence support them.
+In my new Haswell system, I installed an Ubuntu-based custom OS in a dual-b=
+oot configuration with the existing Win7 OEM.  The grub menu has Ubuntu 1st=
+ and Windows 7 as second choice.   If I power up the machine and use the ar=
+row keys to move the highlighter "cursor" from the Ubuntu entry to the Win7=
+ entry, Windows will choke during loading.  The graphics will be all garble=
+d.  Eventually (many minutes > 10 mins),  windows does boot.   Now, here is=
+ the funny thing.  If I boot and don't touch any keys and simply let the gr=
+ub boot timer expire and boot the selected entry (which happens to be Windo=
+ws 7 since it was the last one I booted), then Windows will boot fine.  Thi=
+s is reproducible about 90% of the time.  Any time a key is touched during =
+the count down,  Windows will chock up during its booting process.  The oth=
+er 10% of the time, Windows will boot normally.
 
-Support is a very strong word. They're basically a craptastic workaround =
-for prior unfortunate choices.
+Is this a known problem with my grub version 1.99 (1.99-21ubuntu3.9)?  Any =
+suggestions on what I should look to try to fix in the source code?
 
-Apple uses them, it hardly supports them. Their tools routinely nuke =
-hybrid MBRs in favor of PMBRs rendering the secondary OS unbootable; if =
-the MBR and GPT aren't sync'd, they will bone the correct MBR with wrong =
-GPT information, rendering the secondary OS unbootable and data =
-inaccessible. And it does this silently.
+Thanks in advance.
 
-I think it's OK to tiptoe around hybrid MBRs, and do something sensible, =
-if possible. Supporting them is out of scope because there's no standard =
-or agreed upon way to interpret them.
+Roger R. Cruz
 
+--_000_4BB4E7FB3D5D7B498824D5E3C1D305651B2234FTLPEX01CL01citri_
+Content-Type: text/html; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 
+<html xmlns:v=3D"urn:schemas-microsoft-com:vml" xmlns:o=3D"urn:schemas-micr=
+osoft-com:office:office" xmlns:w=3D"urn:schemas-microsoft-com:office:word" =
+xmlns:m=3D"http://schemas.microsoft.com/office/2004/12/omml" xmlns=3D"http:=
+//www.w3.org/TR/REC-html40">
+<head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dus-ascii"=
+>
+<meta name=3D"Generator" content=3D"Microsoft Word 14 (filtered medium)">
+<style><!--
+/* Font Definitions */
+@font-face
+	{font-family:Calibri;
+	panose-1:2 15 5 2 2 2 4 3 2 4;}
+/* Style Definitions */
+p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{margin:0in;
+	margin-bottom:.0001pt;
+	font-size:11.0pt;
+	font-family:"Calibri","sans-serif";}
+a:link, span.MsoHyperlink
+	{mso-style-priority:99;
+	color:blue;
+	text-decoration:underline;}
+a:visited, span.MsoHyperlinkFollowed
+	{mso-style-priority:99;
+	color:purple;
+	text-decoration:underline;}
+span.EmailStyle17
+	{mso-style-type:personal-compose;
+	font-family:"Calibri","sans-serif";
+	color:windowtext;}
+.MsoChpDefault
+	{mso-style-type:export-only;
+	font-family:"Calibri","sans-serif";}
+@page WordSection1
+	{size:8.5in 11.0in;
+	margin:1.0in 1.0in 1.0in 1.0in;}
+div.WordSection1
+	{page:WordSection1;}
+--></style><!--[if gte mso 9]><xml>
+<o:shapedefaults v:ext=3D"edit" spidmax=3D"1026" />
+</xml><![endif]--><!--[if gte mso 9]><xml>
+<o:shapelayout v:ext=3D"edit">
+<o:idmap v:ext=3D"edit" data=3D"1" />
+</o:shapelayout></xml><![endif]-->
+</head>
+<body lang=3D"EN-US" link=3D"blue" vlink=3D"purple">
+<div class=3D"WordSection1">
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoNormal">I&#8217;m seeing a funny behavior which I think is c=
+aused by GRUB leaving the HW in some state that Windows is not expecting.&n=
+bsp; Here is the scenario.<o:p></o:p></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoNormal">In my new Haswell system, I installed an Ubuntu-base=
+d custom OS in a dual-boot configuration with the existing Win7 OEM.&nbsp; =
+The grub menu has Ubuntu 1<sup>st</sup> and Windows 7 as second choice.&nbs=
+p;&nbsp; If I power up the machine and use the arrow
+ keys to move the highlighter &#8220;cursor&#8221; from the Ubuntu entry to=
+ the Win7 entry, Windows will choke during loading.&nbsp; The graphics will=
+ be all garbled.&nbsp; Eventually (many minutes &gt; 10 mins),&nbsp; window=
+s does boot.&nbsp;&nbsp; Now, here is the funny thing. &nbsp;If I boot and =
+don&#8217;t
+ touch any keys and simply let the grub boot timer expire and boot the sele=
+cted entry (which happens to be Windows 7 since it was the last one I boote=
+d), then Windows will boot fine.&nbsp; This is reproducible about 90% of th=
+e time.&nbsp; Any time a key is touched during
+ the count down,&nbsp; Windows will chock up during its booting process.&nb=
+sp; The other 10% of the time, Windows will boot normally.<o:p></o:p></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoNormal">Is this a known problem with my grub version 1.99 (1=
+.99-21ubuntu3.9)?&nbsp; Any suggestions on what I should look to try to fix=
+ in the source code?<o:p></o:p></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoNormal">Thanks in advance.<o:p></o:p></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoNormal">Roger R. Cruz<o:p></o:p></p>
+</div>
+</body>
+</html>
 
->=20
->> But if there is no 0xEE entry at all, this is identical to a formerly =
-GPT disk repartitioned as MBR by a utility that doesn't know anything =
-about GPT, and thus doesn't erase the stale GPT data - and therefore =
-must be treated as MBR.
->=20
-> That is true.  That does not mean there must ONLY be a 0xEE entry.
-
-Well, there must be only an 0xEE entry to treat the disk as a pure GPT =
-disk.
-
-Once there's 0xEE and 1-3 additional entries, it's a hybrid logic, very =
-few combinations of which are sane. When the MBR and GPT don't agree =
-with each other, which on Macs is actually somewhat common once you've =
-used Bootcamp Assistant, because users think it's OK to resize OS X =
-volumes in OS X Disk Utility, and then use free space to either create =
-an additional OS X partition, or grow an existing Windows partition from =
-within Windows. Oops, now the MBR and GPT don't agree with each other, =
-so which one is correct? Well, it's ambiguous.
-
-With a few exceptions, there's actually no way to know what's correct, =
-which is why hybrid MBRs are ultimately shit. But again, I'm fine =
-dodging piles of crap rather than cleaning up other people's messes.
-
->=20
-> I do wonder how Windows handles booting with a corrupt primary GPT.
-> Would you happen to know? (A quick google search didn't find an answer
-> to the question unfortunately).
-
-I haven't tested it because I don't have a UEFI machine here, only Apple =
-EFI. So I'm stuck with CSM-BIOS mode booting of Windows, which means it =
-will only use MBR. I haven't figured out UEFI within qemu/kvm, and if =
-that can boot Windows in UEFI mode.
-
-
-
->=20
->> The UEFI spec says "Software should ask a user for confirmation =
-before restoring the primary GPT" and yet it also requires the =
-unspecified software fix the primary GPT if corrupt. The spec actually =
-uses the word "must". So per usual, the spec has rather lofty demands.
->=20
-> So it must fix it after asking the user for confirmation?
-
-Yes it's just being silly. But the take away is that (partitioning) =
-tools are behaving wrongly if they understand GPT, yet ignore or can't =
-fix problems with either GPT. The spec only says software, it doesn't =
-specify what software, so I'm assuming partitioning tools. Obviously the =
-kernel is software, but it's not in a position to ask the user anything.
-
-Chris Murphy=
+--_000_4BB4E7FB3D5D7B498824D5E3C1D305651B2234FTLPEX01CL01citri_--
 
