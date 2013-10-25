@@ -1,54 +1,48 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VZcXx-0005sh-VK
-	for mharc-grub-devel@gnu.org; Fri, 25 Oct 2013 04:15:05 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:56225)
+	id 1VZjtK-0007hc-WA
+	for mharc-grub-devel@gnu.org; Fri, 25 Oct 2013 12:05:39 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:33291)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VZcXq-0005ps-SK
-	for grub-devel@gnu.org; Fri, 25 Oct 2013 04:15:04 -0400
+	(envelope-from <ml@isaac.cedarswampstudios.org>) id 1VZjtE-0007hQ-EK
+	for grub-devel@gnu.org; Fri, 25 Oct 2013 12:05:37 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VZcXl-0008Rr-Go
-	for grub-devel@gnu.org; Fri, 25 Oct 2013 04:14:58 -0400
-Received: from mail-wg0-x231.google.com ([2a00:1450:400c:c00::231]:45186)
+	(envelope-from <ml@isaac.cedarswampstudios.org>) id 1VZjt9-0003Gl-4A
+	for grub-devel@gnu.org; Fri, 25 Oct 2013 12:05:32 -0400
+Received: from out4-smtp.messagingengine.com ([66.111.4.28]:59906)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VZcXl-0008Rm-9b
-	for grub-devel@gnu.org; Fri, 25 Oct 2013 04:14:53 -0400
-Received: by mail-wg0-f49.google.com with SMTP id x12so3393475wgg.28
-	for <grub-devel@gnu.org>; Fri, 25 Oct 2013 01:14:52 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=noKqlOxFimfs9P0zdnJhFViUajOV6w0NU7BEhd1nTAE=;
-	b=o2PmzdMx/62JehlNGm0I3NmMgTeDOApHrf2H4AJzTz4coKpPTuXnEcBK8/PUTO7ifT
-	2/z6ftU+9gWJG+sPmVNMUY9JzSNFEwL0bN9nwwHOJ3fZYuvyfpMzLUUKztTqemU1tvlR
-	A0GF8ndsw41Srj1aTsaVMxiz6nVVSzUOyraxLHS7ttHMvqA0hZK81gOBEGohGoGWF9qe
-	ks30bAa7nvoG7BbEqCGzP+OqNiTqQsc5E24Xavnkea2rcQX5N0QsM+CmEjytdUxsKPK8
-	2TP6KdTq72QZzhUBbNjSbqgld20CR6hQc4o0TUqwpSNbrDt2wFINT4BJfm4c4QNa2hKM
-	V6LA==
-X-Received: by 10.194.122.99 with SMTP id lr3mr5952818wjb.21.1382688891828;
-	Fri, 25 Oct 2013 01:14:51 -0700 (PDT)
-Received: from [192.168.1.16] (31-249.1-85.cust.bluewin.ch. [85.1.249.31])
-	by mx.google.com with ESMTPSA id y11sm3417403wie.7.2013.10.25.01.14.50
-	for <grub-devel@gnu.org>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Fri, 25 Oct 2013 01:14:51 -0700 (PDT)
-Message-ID: <526A2871.1000001@gmail.com>
-Date: Fri, 25 Oct 2013 10:14:41 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
+	(envelope-from <ml@isaac.cedarswampstudios.org>) id 1VZjt8-0003Ga-TS
+	for grub-devel@gnu.org; Fri, 25 Oct 2013 12:05:27 -0400
+Received: from compute2.internal (compute2.nyi.mail.srv.osa [10.202.2.42])
+	by gateway1.nyi.mail.srv.osa (Postfix) with ESMTP id EE5F621488;
+	Fri, 25 Oct 2013 12:05:24 -0400 (EDT)
+Received: from frontend1 ([10.202.2.160])
+	by compute2.internal (MEProxy); Fri, 25 Oct 2013 12:05:24 -0400
+DKIM-Signature: v=1; a=rsa-sha1; c=relaxed/relaxed; d=
+	messagingengine.com; h=message-id:date:from:mime-version:to
+	:subject:references:in-reply-to:content-type
+	:content-transfer-encoding; s=smtpout; bh=tYE9cLc8DUS4nyHPp1R+uA
+	PUtoI=; b=OBeIELJNjLG/sN3h2WpOiz0oNAy+Uzi0NPNm70kNNGBQfMk+48TIkz
+	MoKAUJDNECiZcijt3wdhGAg4gIhsi72ywWRyfSD+d3NNa6dAmG7BrJjoMQ0uuwd9
+	xCnqCbM5XaEXnWxqDeJcdkXo8ebDU9GYpVDFVb7hwbO2Dgdp0R0Dw=
+X-Sasl-enc: iLcDh1lX554DUItaGqamq2qajYoonn0MUfeA30svfwHp 1382717124
+Received: from [192.168.1.101] (unknown [66.189.34.122])
+	by mail.messagingengine.com (Postfix) with ESMTPA id A5B9FC00E83;
+	Fri, 25 Oct 2013 12:05:24 -0400 (EDT)
+Message-ID: <526A96C4.8030700@isaac.cedarswampstudios.org>
+Date: Fri, 25 Oct 2013 12:05:24 -0400
+From: Isaac Dupree <ml@isaac.cedarswampstudios.org>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20131005 Icedove/17.0.9
+	rv:24.0) Gecko/20100101 Thunderbird/24.0
 MIME-Version: 1.0
 To: grub-devel@gnu.org
-Subject: Re: How to pick a kernel to boot ?
-References: <alpine.LFD.2.00.1310241641560.21353@localhost.localdomain>
-In-Reply-To: <alpine.LFD.2.00.1310241641560.21353@localhost.localdomain>
-X-Enigmail-Version: 1.5.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="----enig2CMXOCCUUCVEVVEIPJOKC"
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:400c:c00::231
+Subject: Re: Experiments with git. Hold your commits for today
+References: <5266467F.2060508@gmail.com> <5266C2CB.3000202@gmail.com>
+In-Reply-To: <5266C2CB.3000202@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 66.111.4.28
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,66 +55,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 25 Oct 2013 08:15:04 -0000
+X-List-Received-Date: Fri, 25 Oct 2013 16:05:38 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
-------enig2CMXOCCUUCVEVVEIPJOKC
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+On 10/22/2013 02:24 PM, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
+> On 22.10.2013 11:33, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
+>> As was discussed previously, move to git is generally considered
+>> positive with noone opposing it strongly. So I'll try to do the move.
+>> 5405 is the latest currect revision. I back up the whole bzr repo
+>> including personal branches. After this I'll attempt to do git.
+>> Depending on results I'll either move forward or rollback.
+>>
+> GIT repo is up and running now it's main repo. You can commit your
+> patches to it. Keep a copy of any patch you commit in case I have to
+> reimport repository.
 
-On 24.10.2013 16:46, Luk=C3=A1=C5=A1 Czerner wrote:
-> Hi,
->=20
-> I have a simple question about grub2 which I can not find satisfying
-> answer to.
->=20
-> What is a proper way to pick a kernel to boot from in case I have
-> multiple kernels installed ? Note that picking the right kernel from
-> the menu is not an option I do not always have access to the
-> console.
->=20
-> With grub legacy, this was easy. Simply edit
->=20
->  /boot/grub/menu.lst
->=20
-> and pick the right number. All the information I need are in that
-> file.
->=20
-> So what is a recommended way to do this with grub2 ?
->=20
-You can use numbers but it's a bad idea since they change on update. Use
-ids As you see in menuentry:
-menuentry ... $menuentry_id_option
-'gnulinux-simple-000000000000000000000000000000'
-Or
-menuentry ... --id 'gnulinux-simple-000000000000000000000000000000'
+Where is the new Git repo?  The download page is now out of date:
+https://www.gnu.org/software/grub/grub-download.html
 
->=20
-> Thanks!
-> -Lukas
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
-> .
->=20
+Thanks,
+-Isaac
 
-
-
-------enig2CMXOCCUUCVEVVEIPJOKC
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.15 (GNU/Linux)
-Comment: Using GnuPG with Icedove - http://www.enigmail.net/
-
-iF4EAREKAAYFAlJqKHoACgkQNak7dOguQgmKkQD/UYmw9T8IrxsRkmr6aqZ5uA2t
-Y4T7zkyWH8FwfXvBctIA/0LAu7vFtvTg6yYGniVP6jhJsw/JcqLW9YZke9ed5uFs
-=7knx
------END PGP SIGNATURE-----
-
-------enig2CMXOCCUUCVEVVEIPJOKC--
 
