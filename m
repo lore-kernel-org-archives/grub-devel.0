@@ -1,56 +1,45 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VZliJ-0005D5-4B
-	for mharc-grub-devel@gnu.org; Fri, 25 Oct 2013 14:02:23 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:54702)
+	id 1Va5uz-0004ob-Rw
+	for mharc-grub-devel@gnu.org; Sat, 26 Oct 2013 11:36:49 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:43854)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VZliC-0005Cq-Nr
-	for grub-devel@gnu.org; Fri, 25 Oct 2013 14:02:22 -0400
+	(envelope-from <gene@czarc.net>) id 1Va5us-0004na-Lu
+	for grub-devel@gnu.org; Sat, 26 Oct 2013 11:36:48 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VZli7-00037g-DD
-	for grub-devel@gnu.org; Fri, 25 Oct 2013 14:02:16 -0400
-Received: from mail-wg0-x236.google.com ([2a00:1450:400c:c00::236]:47845)
+	(envelope-from <gene@czarc.net>) id 1Va5un-0001S4-55
+	for grub-devel@gnu.org; Sat, 26 Oct 2013 11:36:42 -0400
+Received: from cdptpa-omtalb.mail.rr.com ([75.180.132.120]:36147)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VZli7-00037b-5x
-	for grub-devel@gnu.org; Fri, 25 Oct 2013 14:02:11 -0400
-Received: by mail-wg0-f54.google.com with SMTP id c11so4110677wgh.21
-	for <grub-devel@gnu.org>; Fri, 25 Oct 2013 11:02:10 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=+yXcTXQbYizzgSJmcpgY0GVNl75ay25HIKvgRt5Vmwg=;
-	b=Kx3pJ3VxGeoXCOu721siqIFuXWpui0khlQNxfTJx7GqL1o8DUh4Y+F0kffIYfTJCfP
-	/2XjMZlg04cSHBswWelQFItmVBAJLXhk0U2gdno3ZCJt7rYjpHN5YWfdDFpD0tlpe+tC
-	Qt8OSFlsMCxh5siGUf0ZwadR4XR8I4Hg8g/zzq+b/x7g29K2eOl0gzP0WJzdZZyVZTZe
-	sg6vcalGRILYc9Q5EVoXskyNgVHKtD1RwxWDUXge0mBtysux4OBmH/wipzV/5hUruKL/
-	QtiQD9DBSmqO6vFROJRaf1ZlSz6lNaBhphkbT6tz8eEDrGcuHM736PE4XIR7vdPQOwJY
-	JeAg==
-X-Received: by 10.194.104.66 with SMTP id gc2mr1404602wjb.75.1382724130332;
-	Fri, 25 Oct 2013 11:02:10 -0700 (PDT)
-Received: from [192.168.1.16] (31-249.1-85.cust.bluewin.ch. [85.1.249.31])
-	by mx.google.com with ESMTPSA id fr4sm8381675wib.0.2013.10.25.11.02.09
-	for <grub-devel@gnu.org>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Fri, 25 Oct 2013 11:02:09 -0700 (PDT)
-Message-ID: <526AB221.1000604@gmail.com>
-Date: Fri, 25 Oct 2013 20:02:09 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
+	(envelope-from <gene@czarc.net>) id 1Va5un-0001Rn-04
+	for grub-devel@gnu.org; Sat, 26 Oct 2013 11:36:37 -0400
+X-Authority-Analysis: v=2.0 cv=WP39rwQR c=1 sm=0 a=AxD31EDPJ9zkilLEVKP7ag==:17
+	a=0e3tnBqgHoYA:10 a=3KVzincvWKMA:10 a=OjrKSnKTdfAA:10
+	a=103jMkqsgCkA:10 a=BIJj-m-0AAAA:8 a=KGjhK52YXX0A:10
+	a=G0cz-s6ul4IA:10 a=20KFwNOVAAAA:8 a=6k2sz-PgDAdT5J5y6RAA:9
+	a=wPNLvfGTeEIA:10 a=vTr9H3xdAAAA:8 a=mnFSM7W8Cd-VzT-5QK8A:9
+	a=DGUv9C6miAAA:10 a=JGOnqIQd8frS8I1J9jAA:9
+	a=AxD31EDPJ9zkilLEVKP7ag==:117
+X-Cloudmark-Score: 0
+X-Authenticated-User: 
+X-Originating-IP: 174.106.200.117
+Received: from [174.106.200.117] ([174.106.200.117:56921] helo=condor.lcl)
+	by cdptpa-oedge04.mail.rr.com (envelope-from <gene@czarc.net>)
+	(ecelerity 2.2.3.46 r()) with ESMTP
+	id 00/43-17346-C71EB625; Sat, 26 Oct 2013 15:36:30 +0000
+Message-ID: <526BE17E.1060802@czarc.net>
+Date: Sat, 26 Oct 2013 11:36:30 -0400
+From: Gene Czarcinski <gene@czarc.net>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20131005 Icedove/17.0.9
+	rv:24.0) Gecko/20100101 Thunderbird/24.0
 MIME-Version: 1.0
 To: grub-devel@gnu.org
-Subject: Re: Experiments with git. Hold your commits for today
-References: <5266467F.2060508@gmail.com> <5266C2CB.3000202@gmail.com>
-	<526A96C4.8030700@isaac.cedarswampstudios.org>
-	<20131025202012.23a6d6e3@opensuse.site>
-In-Reply-To: <20131025202012.23a6d6e3@opensuse.site>
-X-Enigmail-Version: 1.5.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="----enig2QEEVLRJSNHICCIVKSWVV"
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:400c:c00::236
+Subject: BUGS: btrfs multi-device support fixes
+Content-Type: multipart/mixed; boundary="------------050008060501030005040300"
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 75.180.132.120
+Cc: Chris Murphy <bugzilla@colorremedies.com>,
+	Gene Czarcinski <gczarcinski@gmail.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,34 +52,99 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 25 Oct 2013 18:02:22 -0000
+X-List-Received-Date: Sat, 26 Oct 2013 15:36:48 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
-------enig2QEEVLRJSNHICCIVKSWVV
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+This is a multi-part message in MIME format.
+--------------050008060501030005040300
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On 25.10.2013 18:20, Andrey Borzenkov wrote:
-> git remote -v
-phcoder@debian:20:01:34:~/grub2/git$ git remote -v
-origin	phcoder@git.sv.gnu.org:/srv/git/grub.git (fetch)
-origin	phcoder@git.sv.gnu.org:/srv/git/grub.git (push)
+There are two patches needed in grub2 to support multi-device btrfs volumes.
+
+This first patch (previously submitted) involves the parameters passed 
+to grub2-probe.  If not correctly passed, grub2-probe issues an error 
+message.  The related problem report is:
+   https://bugzilla.redhat.com/show_bug.cgi?id=890955
+
+The second problem involves having a multi-device btrfs volume with 
+/boot being on the btrfs volume either as part of the root subvolume or 
+as a separate subvolume.  The result is an error messare at boot time:
+     error: no such device: root.
+     hit any key to continue
+
+The solution is to modify grub-probe.c so that " " is issued rather than 
+"\n" for a hint.   The related problem report is:
+   https://bugzilla.redhat.com/show_bug.cgi?id=1023161
+
+To minimize problems, the two patches have been attached rather than 
+provided inline.
+
+Peter, I cc'ed you so you would be aware of these bug reports.  It would 
+be nice if this was applied to both Fedora 20 and 19.
+
+Gene
 
 
+--------------050008060501030005040300
+Content-Type: text/x-patch;
+ name="0001-support-for-multi-device-btrfs-volume.patch"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment;
+ filename="0001-support-for-multi-device-btrfs-volume.patch"
 
-------enig2QEEVLRJSNHICCIVKSWVV
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+RnJvbSBiOWVkM2U0OTM1NGY1MTU5ZDk2MmMwODNiNjhjZjA2NzIzYTRhZmY1IE1vbiBTZXAg
+MTcgMDA6MDA6MDAgMjAwMQpGcm9tOiBGZWRvcmEgTmluamFzIDxncnViMi1vd25lckBmZWRv
+cmFwcm9qZWN0Lm9yZz4KRGF0ZTogTW9uLCAxNCBPY3QgMjAxMyAxNjoxMTowMCAtMDQwMApT
+dWJqZWN0OiBbUEFUQ0hdIHN1cHBvcnQgZm9yIG11bHRpLWRldmljZSBidHJmcyB2b2x1bWUK
+ClRoZSBjdXJyZW50IGNvZGUgcHJvZHVjZXMgZXJyb3IgbWVzc2FnZXMgaWYgcGFzc2VkIGEg
+ZGV2aWNlCmxpc3Qgd2l0aCBtdWx0aXBsZSBkZXZpY2VzIGZvciBhIGJ0cmZzIHZvbHVtZS4g
+IEl0IHdvcmtlZCBPSwpmb3Igc2luZ2xlIGRldmljZSBidHJmcyB2b2x1bWUuCgpUaGlzIGhh
+cyBiZWVuIHJlZ3Jlc3Npb24gdGVzdGVkIHdpdGggcm9vdC9ib290IG9uIGEgcmVndWxhcgpw
+YXJ0aXRpb24sIHNpbmdsZSBkZXZpY2UgVkcgbG9naWNhbCB2b2x1bWUsIGFuZCBzaW5nbGUK
+ZGV2aWNlIGJ0cmZzIHZvbHVtZS4KClRoZSBuYW1lIHdhcyBjaGFuZ2UgZnJvbSBkZXZpY2Ug
+dG8gZGV2aWNlcyB0byBpbmRpY2F0ZSB0aGF0IGl0CmNvdWxkIGJlIGEgZGV2aWNlIGxpc3Qg
+cGx1cyB0aGUgY29tbWVudHMgd2VyZSBhZGRlZC4KLS0tCiB1dGlsL2dydWItbWtjb25maWdf
+bGliLmluIHwgNyArKysrKy0tCiAxIGZpbGUgY2hhbmdlZCwgNSBpbnNlcnRpb25zKCspLCAy
+IGRlbGV0aW9ucygtKQoKZGlmZiAtLWdpdCBhL3V0aWwvZ3J1Yi1ta2NvbmZpZ19saWIuaW4g
+Yi91dGlsL2dydWItbWtjb25maWdfbGliLmluCmluZGV4IGI0OGUyYWYuLmQ0ZDZiYTAgMTAw
+NjQ0Ci0tLSBhL3V0aWwvZ3J1Yi1ta2NvbmZpZ19saWIuaW4KKysrIGIvdXRpbC9ncnViLW1r
+Y29uZmlnX2xpYi5pbgpAQCAtMjcwLDEwICsyNzAsMTMgQEAgZ2V0dGV4dF9wcmludGYgKCkg
+ewogICBwcmludGYgIiQoZ2V0dGV4dCAiJGdldHRleHRfcHJpbnRmX2Zvcm1hdCIpIiAiJEAi
+CiB9CiAKKyMgJDEgbWF5IGJlIGEgbGlzdCBvZiBkZXZpY2VzIHNlcGFyYXRlZCBieSBibGFu
+a3MuICBncnViX3Byb2JlIGFjY2VwdHMKKyMgbXVsdGlwbGUgYXJndW1lbnRzIGFmdGVyIC0t
+ZGV2aWNlIGJ1dCBlYWNoIGRldmljZSBtdXN0IGJlIGluIGEgc2VwYXJhdGUKKyMgYXJndW1l
+bnQuICBIZW5jZSAke2RldmljZXN9IHJhdGhlciB0aGFuICIke2RldmljZXN9Ii4KIHVzZXNf
+YWJzdHJhY3Rpb24gKCkgewotICBkZXZpY2U9IiQxIgorICBkZXZpY2VzPSIkMSIKIAotICBh
+YnN0cmFjdGlvbj0iYCIke2dydWJfcHJvYmV9IiAtLWRldmljZSAiJHtkZXZpY2V9IiAtLXRh
+cmdldD1hYnN0cmFjdGlvbmAiCisgIGFic3RyYWN0aW9uPSJgIiR7Z3J1Yl9wcm9iZX0iIC0t
+ZGV2aWNlICR7ZGV2aWNlc30gLS10YXJnZXQ9YWJzdHJhY3Rpb25gIgogICBmb3IgbW9kdWxl
+IGluICR7YWJzdHJhY3Rpb259OyBkbwogICAgIGlmIHRlc3QgIngke21vZHVsZX0iID0gIngk
+MiI7IHRoZW4KICAgICAgIHJldHVybiAwCi0tIAoxLjguMy4xCg==
+--------------050008060501030005040300
+Content-Type: text/x-patch;
+ name="0001-fix-for-hint-problem-with-multi-device-btrfs.patch"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment;
+ filename*0="0001-fix-for-hint-problem-with-multi-device-btrfs.patch"
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.15 (GNU/Linux)
-Comment: Using GnuPG with Icedove - http://www.enigmail.net/
-
-iF4EAREKAAYFAlJqsiEACgkQNak7dOguQglDaAD/SB7gL9hAR5LxMd5XhjEU6jOd
-SvhcnA7h3w/GVO4DvtwBAKK1r3nbzob+z3QgVLwC4CEPAvppRZsg36hGZDSKadzG
-=tPBh
------END PGP SIGNATURE-----
-
-------enig2QEEVLRJSNHICCIVKSWVV--
+RnJvbSA0YmUxMjJiMGQzYThmOTYxZWFiYTA4ZDY3NjU2YjBhZmJkNzdmNWE1IE1vbiBTZXAg
+MTcgMDA6MDA6MDAgMjAwMQpGcm9tOiBGZWRvcmEgTmluamFzIDxncnViMi1vd25lckBmZWRv
+cmFwcm9qZWN0Lm9yZz4KRGF0ZTogU2F0LCAyNiBPY3QgMjAxMyAwNjozNzoyOCAtMDQwMApT
+dWJqZWN0OiBbUEFUQ0hdIGZpeCBmb3IgaGludCBwcm9ibGVtIHdpdGggbXVsdGkgZGV2aWNl
+IGJ0cmZzCkNvbnRlbnQtVHlwZTogdGV4dC9wbGFpbjsgY2hhcnNldD0idXRmLTgiCkNvbnRl
+bnQtVHJhbnNmZXItRW5jb2Rpbmc6IDhiaXQKCkEgYnRyZnMgdm9sdW1lIGNhbiBjb25zaXN0
+IG9mIG1vcmUgdGhhbiBvbmUgZGV2aWNlLiAgSGF2aW5nCnRoZSBvdXRwdXQgb24gZGlmZmVy
+ZW50IGxpbmVzIHNjcmV3cyB1cCB0aGUgc2NyaXB0cyB3aGljaCwKZm9yIHRoZSBtb3N0IHBh
+cnQsIGV4cGVjdCBvbmx5IGEgc2luZ2xlIGRldmljZS4KLS0tCiB1dGlsL2dydWItcHJvYmUu
+YyB8IDIgKy0KIDEgZmlsZSBjaGFuZ2VkLCAxIGluc2VydGlvbigrKSwgMSBkZWxldGlvbigt
+KQoKZGlmZiAtLWdpdCBhL3V0aWwvZ3J1Yi1wcm9iZS5jIGIvdXRpbC9ncnViLXByb2JlLmMK
+aW5kZXggYTQ2ZjBiMS4uZGQ1ZGUwMCAxMDA2NDQKLS0tIGEvdXRpbC9ncnViLXByb2JlLmMK
+KysrIGIvdXRpbC9ncnViLXByb2JlLmMKQEAgLTU0Myw3ICs1NDMsNyBAQCBwcm9iZSAoY29u
+c3QgY2hhciAqcGF0aCwgY2hhciAqKmRldmljZV9uYW1lcywgY2hhciBkZWxpbSkKIAkgICAg
+ICBwcmludF9mdWxsX25hbWUgKG1hcCwgZGV2KTsKIAkgICAgICBwcmludGYgKCInICIpOwog
+CSAgICB9Ci0JICBwcmludGYgKCJcbiIpOworCSAgcHJpbnRmICgiICIpOyAvKiBuZXctbGlu
+ZSBjYXVzZXMgcHJvYmxlbXMgZm9yIG11bHRpLWRldmljZSBidHJmcyB2b2x1bWVzICovCiAK
+IAkgIGdydWJfZGV2aWNlX2Nsb3NlIChkZXYpOwogCSAgY29udGludWU7Ci0tIAoxLjguMy4x
+Cgo=
+--------------050008060501030005040300--
 
