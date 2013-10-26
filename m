@@ -1,34 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VaAuh-0003Ue-EE
-	for mharc-grub-devel@gnu.org; Sat, 26 Oct 2013 16:56:51 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:34849)
+	id 1VaJtQ-0003Cv-1w
+	for mharc-grub-devel@gnu.org; Sun, 27 Oct 2013 02:32:08 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:58705)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <hwpeters@jamadots.com>) id 1VaAuZ-0003UT-VH
-	for grub-devel@gnu.org; Sat, 26 Oct 2013 16:56:50 -0400
+	(envelope-from <gczarcinski@gmail.com>) id 1VaAHZ-0008Pu-RU
+	for grub-devel@gnu.org; Sat, 26 Oct 2013 16:16:31 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <hwpeters@jamadots.com>) id 1VaAuT-0005mV-Pm
-	for grub-devel@gnu.org; Sat, 26 Oct 2013 16:56:43 -0400
-Received: from iprelaysmtp2.zcorum.com ([69.60.177.17]:39106)
+	(envelope-from <gczarcinski@gmail.com>) id 1VaAHU-0004hh-FT
+	for grub-devel@gnu.org; Sat, 26 Oct 2013 16:16:25 -0400
+Received: from mail-qe0-x22f.google.com ([2607:f8b0:400d:c02::22f]:58430)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <hwpeters@jamadots.com>) id 1VaAuT-0005mR-KP
-	for grub-devel@gnu.org; Sat, 26 Oct 2013 16:56:37 -0400
-Received: from dsl-pool6-132.jamadots.com ([74.221.57.132] helo=[192.168.1.64])
-	by iprelaysmtp2.zcorum.com with esmtp (Exim 4.63)
-	(envelope-from <hwpeters@jamadots.com>) id 1VaANw-0005no-AZ
-	for grub-devel@gnu.org; Sat, 26 Oct 2013 16:23:01 -0400
-Message-ID: <526C23FA.1090202@jamadots.com>
-Date: Sat, 26 Oct 2013 16:20:10 -0400
-From: "Henry W. Peters" <hwpeters@jamadots.com>
+	(envelope-from <gczarcinski@gmail.com>) id 1VaAHU-0004hX-BC
+	for grub-devel@gnu.org; Sat, 26 Oct 2013 16:16:20 -0400
+Received: by mail-qe0-f47.google.com with SMTP id b4so3141042qen.20
+	for <grub-devel@gnu.org>; Sat, 26 Oct 2013 13:16:19 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=message-id:date:from:user-agent:mime-version:to:cc:subject
+	:references:in-reply-to:content-type:content-transfer-encoding;
+	bh=aUG1vFrnWKFgsRm0K54xaFN9ss9aukIHySeTD/YYQ9k=;
+	b=ww0nyfjuOaHNauGtHxAjmgAFWdiiBkLAkrJb8LM4mRvjkhcCHoRtsWeiFyD9IL4xgV
+	q8qey/FGwVM5Cn0VCNXszoOD5FJGPqPa4/EIBVGojWtEpBDwlWf/WpSAksAEJ4wrLoOk
+	H13EtHT709kX8Ayo+LEORDPN6SnLkp1kZCTXhcf3X3/56Ec5zScR9jNkvvMZz3OFS8qn
+	sfBPVsP1KjF+PCaFDCKYD9iDjJ+pnMl1tTJw6LJL24ib3/OcwD8XxOCTcxsDCHFDDGtG
+	BdaMhFhipmIJDwbWJ4G/mDQEngB6BGAmc9ZHm++R1GwIBa4Yd9gh8IDy9z1x6shDsjvZ
+	JkIQ==
+X-Received: by 10.49.116.19 with SMTP id js19mr19575830qeb.34.1382818579472;
+	Sat, 26 Oct 2013 13:16:19 -0700 (PDT)
+Received: from condor.lcl (cpe-174-106-200-117.ec.res.rr.com.
+	[174.106.200.117])
+	by mx.google.com with ESMTPSA id a9sm26553946qed.6.2013.10.26.13.16.17
+	for <multiple recipients>
+	(version=TLSv1 cipher=RC4-SHA bits=128/128);
+	Sat, 26 Oct 2013 13:16:18 -0700 (PDT)
+Message-ID: <526C2313.9000703@gmail.com>
+Date: Sat, 26 Oct 2013 16:16:19 -0400
+From: Gene Czarcinski <gczarcinski@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
 	rv:24.0) Gecko/20100101 Thunderbird/24.0
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: grub2 & uefi
-Content-Type: multipart/alternative;
-	boundary="------------020206070300010704070207"
-X-detected-operating-system: by eggs.gnu.org: Windows NT kernel [generic]
-	[fuzzy]
-X-Received-From: 69.60.177.17
+To: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>, The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: BUGS: btrfs multi-device support fixes
+References: <526BE17E.1060802@czarc.net> <526BED74.6050502@gmail.com>
+In-Reply-To: <526BED74.6050502@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2607:f8b0:400d:c02::22f
+X-Mailman-Approved-At: Sun, 27 Oct 2013 02:32:07 -0400
+Cc: Chris Murphy <bugzilla@colorremedies.com>, Gene Czarcinski <gene@czarc.net>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -41,88 +62,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 26 Oct 2013 20:56:50 -0000
+X-List-Received-Date: Sat, 26 Oct 2013 20:16:31 -0000
 
-This is a multi-part message in MIME format.
---------------020206070300010704070207
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+On 10/26/2013 12:27 PM, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
+> Rejected, similar patches is in trunk since some time.
+Thanks.  I was not aware that the problem had been addressed.  Can you 
+point me where to look to see what has been addressed?
 
-I am currently running Sabayon 3.10.0 with Grub2 on an external usb hd,
-dual booting with Windows 8... (I believe Grub2 is on my mbr on usb hd),
-& the "new" uefi bios. I am able to boot by turning off (disabling)
-"secure boot," & enabling "legacy." My cpu is an AMD64, HP Pavillion
-desktop, with 8GB ram, 2TB hd (which I have shrunk the Windows 8 os
-partition to 1 TB, in the hopes of installing Gentoo on the other TB
-partition (which has not yet transpired).
+Gene
+> On 26.10.2013 17:36, Gene Czarcinski wrote:
+>> There are two patches needed in grub2 to support multi-device btrfs
+>> volumes.
+>>
+>> This first patch (previously submitted) involves the parameters passed
+>> to grub2-probe.  If not correctly passed, grub2-probe issues an error
+>> message.  The related problem report is:
+>>    https://bugzilla.redhat.com/show_bug.cgi?id=890955
+>>
+>> The second problem involves having a multi-device btrfs volume with
+>> /boot being on the btrfs volume either as part of the root subvolume or
+>> as a separate subvolume.  The result is an error messare at boot time:
+>>      error: no such device: root.
+>>      hit any key to continue
+>>
+>> The solution is to modify grub-probe.c so that " " is issued rather than
+>> "\n" for a hint.   The related problem report is:
+>>    https://bugzilla.redhat.com/show_bug.cgi?id=1023161
+>>
+>> To minimize problems, the two patches have been attached rather than
+>> provided inline.
+>>
+>> Peter, I cc'ed you so you would be aware of these bug reports.  It would
+>> be nice if this was applied to both Fedora 20 and 19.
+>>
+>> Gene
+>>
+>>
+>>
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> https://lists.gnu.org/mailman/listinfo/grub-devel
+>>
+>
 
-I have been trying to research ways to simplify the boot process...
-there is a wiki article, specific to uefi & Sabayon... but it starts of
-with:
-
-"*This content is outdated! Sabayon now supports UEFI and UEFI Secure
-Boot out of the box."
-*
-http://wiki.sabayon.org/index.php?title=UEFI_Boot*
-
-*When I installed Sabayon, from the liveDVD, it would not (apparently)
-install Grub (it may be possible that the initial install was not Grub
-2, that is I think it's possible Grub2 was brought to me by a recent
-"update" of my software) on to the efi partition (in my case /dev/sda2).
-
-So, though I may need to go to other sources for further reference in
-these regards, wondering if any one in the Grub community has any
-pointer, advice, links, etc. that may help clarify... (i.e., is Grub
-relevant to uefi, etc.?).
-
-Thanks much,
-
-Henry
-
---------------020206070300010704070207
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-
-<html>
-  <head>
-
-    <meta http-equiv="content-type" content="text/html; charset=ISO-8859-1">
-  </head>
-  <body text="#000000" bgcolor="#FFFFFF">
-    I am currently running Sabayon 3.10.0 with Grub2 on an external usb
-    hd, dual booting with Windows 8... (I believe Grub2 is on my mbr on
-    usb hd), &amp; the "new" uefi bios. I am able to boot by turning off
-    (disabling) "secure boot," &amp; enabling "legacy." My cpu is an
-    AMD64, HP Pavillion desktop, with 8GB ram, 2TB hd (which I have
-    shrunk the Windows 8 os partition to 1 TB, in the hopes of
-    installing Gentoo on the other TB partition (which has not yet
-    transpired).<br>
-    <br>
-    I have been trying to research ways to simplify the boot process...
-    there is a wiki article, specific to uefi &amp; Sabayon... but it
-    starts of with: <br>
-    <br>
-    "<b>This content is outdated! Sabayon now supports UEFI and UEFI
-      Secure Boot out of the box." <br>
-    </b><br>
-    <a class="moz-txt-link-freetext" href="http://wiki.sabayon.org/index.php?title=UEFI_Boot">http://wiki.sabayon.org/index.php?title=UEFI_Boot</a><b><br>
-      <br>
-    </b>When I installed Sabayon, from the liveDVD, it would not
-    (apparently) install Grub (it may be possible that the initial
-    install was not Grub 2, that is I think it's possible Grub2 was
-    brought to me by a recent "update" of my software) on to the efi
-    partition (in my case /dev/sda2). <br>
-    <br>
-    So, though I may need to go to other sources for further reference
-    in these regards, wondering if any one in the Grub community has any
-    pointer, advice, links, etc. that may help clarify... (i.e., is Grub
-    relevant to uefi, etc.?).<br>
-    <br>
-    Thanks much,<br>
-    <br>
-    Henry <br>
-  </body>
-</html>
-
---------------020206070300010704070207--
 
