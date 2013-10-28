@@ -1,57 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Vars7-0001aK-CS
-	for mharc-grub-devel@gnu.org; Mon, 28 Oct 2013 14:49:03 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:40947)
+	id 1Vas5S-0006Qp-2i
+	for mharc-grub-devel@gnu.org; Mon, 28 Oct 2013 15:02:50 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:39205)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <seth.goldberg@oracle.com>) id 1Varrx-0001Yw-0L
-	for grub-devel@gnu.org; Mon, 28 Oct 2013 14:49:01 -0400
+	(envelope-from <Andrew.Cooper3@citrix.com>) id 1VarjM-0006NC-8M
+	for grub-devel@gnu.org; Mon, 28 Oct 2013 14:40:05 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <seth.goldberg@oracle.com>) id 1Varrl-0006n4-PI
-	for grub-devel@gnu.org; Mon, 28 Oct 2013 14:48:52 -0400
-Received: from aserp1040.oracle.com ([141.146.126.69]:28527)
+	(envelope-from <Andrew.Cooper3@citrix.com>) id 1VarjH-0003tz-AK
+	for grub-devel@gnu.org; Mon, 28 Oct 2013 14:40:00 -0400
+Received: from smtp02.citrix.com ([66.165.176.63]:23338)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <seth.goldberg@oracle.com>) id 1Varrl-0006lU-It
-	for grub-devel@gnu.org; Mon, 28 Oct 2013 14:48:41 -0400
-Received: from acsinet22.oracle.com (acsinet22.oracle.com [141.146.126.238])
-	by aserp1040.oracle.com (Sentrion-MTA-4.3.1/Sentrion-MTA-4.3.1) with
-	ESMTP id r9SIlPfa016402
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
-	Mon, 28 Oct 2013 18:47:25 GMT
-Received: from aserz7021.oracle.com (aserz7021.oracle.com [141.146.126.230])
-	by acsinet22.oracle.com (8.14.4+Sun/8.14.4) with ESMTP id
-	r9SIlMjm002490
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NO);
-	Mon, 28 Oct 2013 18:47:22 GMT
-Received: from abhmt108.oracle.com (abhmt108.oracle.com [141.146.116.60])
-	by aserz7021.oracle.com (8.14.4+Sun/8.14.4) with ESMTP id
-	r9SIlMPk000779; Mon, 28 Oct 2013 18:47:22 GMT
-Received: from bergsoft (/10.132.136.136)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Mon, 28 Oct 2013 11:47:21 -0700
-Date: Mon, 28 Oct 2013 11:42:45 -0700 (PDT)
-From: Seth Goldberg <seth.goldberg@oracle.com>
-X-X-Sender: sethg@bergsoft
-To: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
-Subject: Re: EFI and multiboot2 devlopment work for Xen
-In-Reply-To: <20131028162603.GA4716@phenom.dumpdata.com>
-Message-ID: <alpine.GSO.2.00.1310281142190.2162@oretfbsg>
-References: <20131021125756.GA3626@debian70-amd64.local.net-space.pl>
-	<526599A8.9090501@gmail.com> <52663D54.2020800@gmail.com>
-	<20131028162603.GA4716@phenom.dumpdata.com>
-User-Agent: Alpine 2.00 (GSO 1167 2008-08-23)
+	(envelope-from <Andrew.Cooper3@citrix.com>) id 1VarjH-0003tg-5G
+	for grub-devel@gnu.org; Mon, 28 Oct 2013 14:39:55 -0400
+X-IronPort-AV: E=Sophos;i="4.93,587,1378857600"; d="scan'208,217";a="65496338"
+Received: from accessns.citrite.net (HELO FTLPEX01CL03.citrite.net)
+	([10.9.154.239])
+	by FTLPIPO02.CITRIX.COM with ESMTP; 28 Oct 2013 18:39:53 +0000
+Received: from ukmail1.uk.xensource.com (10.80.16.128) by smtprelay.citrix.com
+	(10.13.107.80) with Microsoft SMTP Server id 14.2.342.4;
+	Mon, 28 Oct 2013 14:39:53 -0400
+Received: from andrewcoop.uk.xensource.com ([10.80.2.18])	by
+	ukmail1.uk.xensource.com with esmtp (Exim 4.69)	(envelope-from
+	<andrew.cooper3@citrix.com>)	id 1VarjE-0001qg-TS;
+	Mon, 28 Oct 2013 18:39:52 +0000
+Message-ID: <526EAF78.2070408@citrix.com>
+Date: Mon, 28 Oct 2013 18:39:52 +0000
+From: Andrew Cooper <andrew.cooper3@citrix.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:17.0) Gecko/20130922 Icedove/17.0.9
 MIME-Version: 1.0
-Content-Type: MULTIPART/MIXED; BOUNDARY="-559023410-435944768-1382985767=:2162"
-X-Source-IP: acsinet22.oracle.com [141.146.126.238]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 141.146.126.69
-Cc: The development of GNU GRUB <grub-devel@gnu.org>, keir@xen.org,
-	david.woodhouse@intel.com, stefano.stabellini@eu.citrix.com,
-	=?ISO-8859-7?Q?Vladimir_'=F6-coder=2Fphcoder'_Serbinenko?=
-	<phcoder@gmail.com>, Daniel Kiper <daniel.kiper@oracle.com>,
-	linux-kernel@vger.kernel.org, ross.philipson@citrix.com,
-	seth.goldberg@oracle.com, jbeulich@suse.com,
-	boris.ostrovsky@oracle.com, xen-devel@lists.xen.org,
-	richard.l.maliszewski@intel.com, ian.campbell@citrix.com
+To: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+Subject: Re: [Xen-devel] Grant table version
+References: <526EA78A.6020104@gmail.com>
+In-Reply-To: <526EA78A.6020104@gmail.com>
+X-Enigmail-Version: 1.5.2
+Content-Type: multipart/alternative;
+	boundary="------------090008030409060006040104"
+X-DLP: MIA2
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 66.165.176.63
+X-Mailman-Approved-At: Mon, 28 Oct 2013 15:02:48 -0400
+Cc: The development of GRUB 2 <grub-devel@gnu.org>,
+	"xen-devel@lists.xen.org" <xen-devel@lists.xen.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -64,49 +56,109 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 28 Oct 2013 18:49:01 -0000
+X-List-Received-Date: Mon, 28 Oct 2013 18:40:05 -0000
 
-  This message is in MIME format.  The first part should be readable text,
-  while the remaining parts are likely unreadable without MIME-aware tools.
+--------------090008030409060006040104
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
----559023410-435944768-1382985767=:2162
-Content-Type: TEXT/PLAIN; charset=utf-8; format=flowed
-Content-Transfer-Encoding: QUOTED-PRINTABLE
+On 28/10/13 18:06, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
+> Hello, all. I'm working on pvgrub2 and my problem is following:
+> When you first use grant tables you commit yourself to a particular
+> grant table version. GRUB has to read from disk and hence use grant
+> tables. By doing so it commits anything that it loads to the same version.
+> Would it be possible to have a hypercall to reset grant table version?
+> Of course, before doing such a call one would need to revoke all grants
+> or this call would discard all current grants.
 
-Hi,
+You can change back and forth with grant table versions using the
+GNTTABOP_set_version hypercall, so long as you have no active grants.
 
-Quoting Konrad Rzeszutek Wilk, who wrote the following on Mon, 28 Oct 2013:
+It is not possible to revoke a grant, as the grant ABI guarantees that a
+successful grant stays mapped until explicitly unmapped.  Otherwise, a
+reset would cause unexpected pagefaults in the mapper domain.
 
-> On Tue, Oct 22, 2013 at 10:54:44AM +0200, Vladimir '=CF=86-coder/phcoder'=
- Serbinenko wrote:
->> On 21.10.2013 23:16, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
->>> Mail is big, I think I got your essential points but I didn't read it w=
-hole.
->>> On 21.10.2013 14:57, Daniel Kiper wrote:
->>>> Hi,
->>>>
->>>> During work on multiboot2 protocol support for Xen it was discovered
->>>> that memory map passed via relevant tag could not represent wide range
->>>> of memory types available on EFI platforms. Additionally, GRUB2
->>>> implementation calls ExitBootServices() on them just before jumping
->>>> into loaded image. In this situation loaded system could not clearly
->>>> identify reserved memory regions, EFI runtime services regions and oth=
-ers.
->>>>
->>> Will a multiboot2 tag with whole EFI memory map solve your problem?
->> I added such a tag in documentation and wrote a patch for it (attached).
->> Awaiting for someone to test it to commit
+For compatibility reasons it is not strictly required, but it is
+certainly expected that a new kernel explicitly chooses a gnttab version
+using the hypercall.  There is certainly an area for problems if pvgrub2
+uses grant v2, then leaves v2 active and hands off to an older kernel
+who expects v1 and doesn't explicitly set the version.
+
+From this point of view, the safe course of action is to use whichever
+type of grants you want, then tear down all the front/back pairs, and
+reset the version to v1 before handing off.
+
+~Andrew
+
 >
-> Great! I think from Xen perspective we first need to have Xen be able
-> to understand multiboot2 - that is something Daniel had been working on.
-> I will let Daniel talk more about it.
 >
-> Seth, would you have any time to test the patch against Solaris to
-> make sure it works?
+>
+> _______________________________________________
+> Xen-devel mailing list
+> Xen-devel@lists.xen.org
+> http://lists.xen.org/xen-devel
 
-   I'd love to, yes.  I'm just a bit short on time this week.
 
-  Thanks,
-  --S
----559023410-435944768-1382985767=:2162--
+--------------090008030409060006040104
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+
+<html>
+  <head>
+    <meta content="text/html; charset=UTF-8" http-equiv="Content-Type">
+  </head>
+  <body text="#000000" bgcolor="#FFFFFF">
+    <div class="moz-cite-prefix">On 28/10/13 18:06, Vladimir
+      'φ-coder/phcoder' Serbinenko wrote:<br>
+    </div>
+    <blockquote cite="mid:526EA78A.6020104@gmail.com" type="cite">
+      <pre wrap="">Hello, all. I'm working on pvgrub2 and my problem is following:
+When you first use grant tables you commit yourself to a particular
+grant table version. GRUB has to read from disk and hence use grant
+tables. By doing so it commits anything that it loads to the same version.
+Would it be possible to have a hypercall to reset grant table version?
+Of course, before doing such a call one would need to revoke all grants
+or this call would discard all current grants.</pre>
+    </blockquote>
+    <br>
+    You can change back and forth with grant table versions using the
+    GNTTABOP_set_version hypercall, so long as you have no active
+    grants.<br>
+    <br>
+    It is not possible to revoke a grant, as the grant ABI guarantees
+    that a successful grant stays mapped until explicitly unmapped. 
+    Otherwise, a reset would cause unexpected pagefaults in the mapper
+    domain.<br>
+    <br>
+    For compatibility reasons it is not strictly required, but it is
+    certainly expected that a new kernel explicitly chooses a gnttab
+    version using the hypercall.  There is certainly an area for
+    problems if pvgrub2 uses grant v2, then leaves v2 active and hands
+    off to an older kernel who expects v1 and doesn't explicitly set the
+    version.<br>
+    <br>
+    From this point of view, the safe course of action is to use
+    whichever type of grants you want, then tear down all the front/back
+    pairs, and reset the version to v1 before handing off.<br>
+    <br>
+    ~Andrew<br>
+    <br>
+    <blockquote cite="mid:526EA78A.6020104@gmail.com" type="cite">
+      <pre wrap="">
+
+</pre>
+      <br>
+      <fieldset class="mimeAttachmentHeader"></fieldset>
+      <br>
+      <pre wrap="">_______________________________________________
+Xen-devel mailing list
+<a class="moz-txt-link-abbreviated" href="mailto:Xen-devel@lists.xen.org">Xen-devel@lists.xen.org</a>
+<a class="moz-txt-link-freetext" href="http://lists.xen.org/xen-devel">http://lists.xen.org/xen-devel</a>
+</pre>
+    </blockquote>
+    <br>
+  </body>
+</html>
+
+--------------090008030409060006040104--
 
